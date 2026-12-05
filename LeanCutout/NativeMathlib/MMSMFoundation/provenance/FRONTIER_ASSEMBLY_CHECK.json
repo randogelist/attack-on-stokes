@@ -1,0 +1,13 @@
+{
+  "original_blob": "ad9bc01b752f9212bcecbeb63011fa46a554e1aa",
+  "removed_import": "import BTierLeanTreeMirror.MMSM.CappedTightness",
+  "non_import_text_identical": true,
+  "public_definitions_and_theorems": [
+    "def MMSM : Prop :=",
+    "theorem MMSM_of_routes",
+    "theorem MMSM_with_exceptions"
+  ],
+  "static_only": true,
+  "base_prefix_modules": 1433,
+  "source_base": "bc12692632497cdea76c383f2795065d114ee762"
+}

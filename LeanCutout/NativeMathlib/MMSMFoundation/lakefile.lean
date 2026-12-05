@@ -1461,6 +1461,7 @@ lean_lib BTierLeanTreeMirror where
   globs := #[
     .one `BTierLeanTreeMirror.MMSM.Action,
     .one `BTierLeanTreeMirror.MMSM.Common,
+    .one `BTierLeanTreeMirror.MMSM.Frontier,
     .one `BTierLeanTreeMirror.MMSM.PrefixTightness,
     .one `BTierLeanTreeMirror.MMSM.Window,
     .one `BTierLeanTreeMirror.NativeImports.Nativizer02.ConstructorCore,
@@ -1485,3 +1486,5 @@ lean_lib MMSMFoundation
 lean_lib MMSMFoundationPrefixImports
 
 lean_lib MMSMFoundationPrefix
+
+lean_lib MMSMFoundationFrontier

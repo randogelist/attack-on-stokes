@@ -1,7 +1,6 @@
 import BTierLeanTreeMirror.MMSM.Window
 import BTierLeanTreeMirror.MMSM.Action
 import BTierLeanTreeMirror.MMSM.PrefixTightness
-import BTierLeanTreeMirror.MMSM.CappedTightness
 
 /-!
 # MMSM all-dimensional frontier endpoint

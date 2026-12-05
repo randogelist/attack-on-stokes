@@ -1,6 +1,6 @@
 {
   "schema": "stokes-mmsm-frontier-extension-v1",
-  "classification": "PREFIX_CLOSED_CAPPED_FRONTIER_PARTIAL_UNCOMPILED",
+  "classification": "FRONTIER_ASSEMBLY_CLOSED_CAPPED_EXTENSION_PARTIAL_UNCOMPILED",
   "source_base": "b149271781fd8e6485163418dead38905854b8a4",
   "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "toolchain": "leanprover/lean4:v4.33.0",
@@ -20,69 +20,61 @@
   ],
   "base_closed_modules": 1431,
   "prefix_closed_modules": 1433,
-  "staged_module_count": 1583,
-  "new_source_modules": 152,
-  "closed_new_subroots": 63,
+  "staged_module_count": 2030,
+  "new_source_modules": 599,
+  "closed_new_subroots": 455,
   "pending": [
-    "Mathlib.Algebra.CharZero.Quotient",
-    "Mathlib.Algebra.Order.Ring.Interval",
-    "Mathlib.Analysis.Complex.Asymptotics",
-    "Mathlib.Analysis.Complex.Trigonometric",
-    "Mathlib.Analysis.Normed.Group.AddCircle",
-    "Mathlib.Analysis.Normed.Operator.BoundedLinearMaps",
-    "Mathlib.Analysis.Normed.Order.Lattice",
-    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
-    "Mathlib.Analysis.SpecificLimits.Normed",
-    "Mathlib.Data.Finsupp.Multiset",
-    "Mathlib.Data.Finsupp.Order",
-    "Mathlib.Data.Nat.PrimeFin",
-    "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
-    "Mathlib.MeasureTheory.Function.LpSeminorm.Basic",
-    "Mathlib.MeasureTheory.Function.LpSeminorm.Indicator",
-    "Mathlib.MeasureTheory.Function.LpSeminorm.SMul",
-    "Mathlib.MeasureTheory.Group.Arithmetic",
-    "Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence",
-    "Mathlib.MeasureTheory.Integral.Lebesgue.Norm",
-    "Mathlib.MeasureTheory.Integral.MeanInequalities",
-    "Mathlib.MeasureTheory.Measure.WithDensity",
-    "Mathlib.MeasureTheory.Order.Lattice",
-    "Mathlib.NumberTheory.Padics.PadicVal.Defs",
-    "Mathlib.Tactic.Group",
-    "Mathlib.Tactic.LinearCombination",
-    "Mathlib.Tactic.Module",
-    "Mathlib.Tactic.NoncommRing",
-    "Mathlib.Tactic.Rify",
-    "Mathlib.Topology.Algebra.Affine",
-    "Mathlib.Topology.Algebra.Equicontinuity",
-    "Mathlib.Topology.Algebra.FilterBasis",
-    "Mathlib.Topology.Algebra.IsUniformGroup.Basic",
-    "Mathlib.Topology.Algebra.MetricSpace.Lipschitz",
-    "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars",
-    "Mathlib.Topology.Algebra.Module.Equiv",
-    "Mathlib.Topology.Algebra.Module.FiniteDimension",
-    "Mathlib.Topology.Algebra.Module.LocallyConvex",
-    "Mathlib.Topology.Algebra.Module.Spaces.UniformConvergenceCLM",
-    "Mathlib.Topology.Algebra.Monoid.FunOnFinite",
-    "Mathlib.Topology.Algebra.UniformMulAction",
-    "Mathlib.Topology.Bornology.Absorbs",
-    "Mathlib.Topology.Connected.PathConnected",
-    "Mathlib.Topology.GDelta.MetrizableSpace",
-    "Mathlib.Topology.IndicatorConstPointwise",
-    "Mathlib.Topology.Instances.Real.Lemmas",
-    "Mathlib.Topology.Instances.Sign",
-    "Mathlib.Topology.MetricSpace.Algebra",
-    "Mathlib.Topology.MetricSpace.CantorScheme",
-    "Mathlib.Topology.MetricSpace.Dilation",
-    "Mathlib.Topology.MetricSpace.DilationEquiv",
-    "Mathlib.Topology.MetricSpace.Equicontinuity",
-    "Mathlib.Topology.MetricSpace.IsometricSMul",
-    "Mathlib.Topology.MetricSpace.Polish",
-    "Mathlib.Topology.MetricSpace.Thickening",
-    "Mathlib.Topology.Metrizable.Real",
-    "Mathlib.Topology.Order.Lattice",
-    "Mathlib.Topology.Order.ProjIcc",
-    "Mathlib.Topology.Perfect",
-    "Mathlib.Topology.Sequences"
+    "Mathlib.Algebra.EuclideanDomain.Basic",
+    "Mathlib.Algebra.EuclideanDomain.Field",
+    "Mathlib.Algebra.Field.Equiv",
+    "Mathlib.Algebra.Field.Subfield.Basic",
+    "Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas",
+    "Mathlib.Algebra.Module.Submodule.IterateMapComap",
+    "Mathlib.Algebra.Order.Interval.Set.Group",
+    "Mathlib.Algebra.Order.Monoid.Canonical.Basic",
+    "Mathlib.Algebra.Order.ToIntervalMod",
+    "Mathlib.Algebra.Ring.AddAut",
+    "Mathlib.Algebra.Star.TensorProduct",
+    "Mathlib.Analysis.Normed.Group.FunctionSeries",
+    "Mathlib.Data.Nat.Totient",
+    "Mathlib.GroupTheory.Divisible",
+    "Mathlib.GroupTheory.Perm.Fin",
+    "Mathlib.GroupTheory.Perm.Option",
+    "Mathlib.GroupTheory.Perm.Sign",
+    "Mathlib.GroupTheory.QuotientGroup.ModEq",
+    "Mathlib.LinearAlgebra.Alternating.Basic",
+    "Mathlib.LinearAlgebra.Dimension.ErdosKaplansky",
+    "Mathlib.LinearAlgebra.Dimension.Finrank",
+    "Mathlib.LinearAlgebra.Matrix.Ideal",
+    "Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber",
+    "Mathlib.LinearAlgebra.Matrix.MvPolynomial",
+    "Mathlib.LinearAlgebra.Matrix.Polynomial",
+    "Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup",
+    "Mathlib.LinearAlgebra.Matrix.Symmetric",
+    "Mathlib.LinearAlgebra.SesquilinearForm.Basic",
+    "Mathlib.Logic.Equiv.Fintype",
+    "Mathlib.Logic.Equiv.PartialEquiv",
+    "Mathlib.Logic.Small.List",
+    "Mathlib.Order.Atoms.Finite",
+    "Mathlib.Order.Cofinal",
+    "Mathlib.Order.CompactlyGenerated.Intervals",
+    "Mathlib.Order.Copy",
+    "Mathlib.Order.JordanHolder",
+    "Mathlib.RingTheory.Adjoin.Basic",
+    "Mathlib.RingTheory.FiniteType",
+    "Mathlib.RingTheory.Finiteness.Defs",
+    "Mathlib.RingTheory.Finiteness.Finsupp",
+    "Mathlib.RingTheory.Finiteness.Lattice",
+    "Mathlib.RingTheory.Finiteness.Projective",
+    "Mathlib.RingTheory.Ideal.Colon",
+    "Mathlib.RingTheory.Localization.Basic",
+    "Mathlib.RingTheory.Localization.Defs",
+    "Mathlib.RingTheory.Noetherian.UniqueFactorizationDomain",
+    "Mathlib.SetTheory.Cardinal.Aleph",
+    "Mathlib.SetTheory.Cardinal.Ordinal",
+    "Mathlib.SetTheory.Ordinal.Enum",
+    "Mathlib.SetTheory.Ordinal.Exponential",
+    "Mathlib.SetTheory.Ordinal.FundamentalSequence"
   ],
   "records": [
     {
@@ -1497,6 +1489,4227 @@
         "Mathlib.MeasureTheory.Measure.WithDensity",
         "Mathlib.Topology.Algebra.Module.FiniteDimension"
       ]
+    },
+    {
+      "module": "Mathlib.Algebra.CharZero.Quotient",
+      "blob": "fa5fdad6d42588feb558761f25e3e497a659f2d5",
+      "imports": [
+        "Mathlib.Algebra.Field.Basic",
+        "Mathlib.Algebra.Group.Subgroup.ZPowers.Basic",
+        "Mathlib.Algebra.Module.NatInt",
+        "Mathlib.Algebra.Order.Group.Unbundled.Int",
+        "Mathlib.GroupTheory.QuotientGroup.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Ring.Interval",
+      "blob": "159a892e78660f20356faa27f88a180db430f935",
+      "imports": [
+        "Mathlib.Algebra.Order.Ring.Cast",
+        "Mathlib.Algebra.Order.Ring.Defs",
+        "Mathlib.Data.Int.Interval"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Complex.Asymptotics",
+      "blob": "f0ca1228ea88088615e1b5bc3cf1e712bb0b1e2b",
+      "imports": [
+        "Mathlib.Analysis.Asymptotics.Theta",
+        "Mathlib.Analysis.Complex.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Complex.Trigonometric",
+      "blob": "3d37f9aa071a00ec1837ddb8084275676bb30ea2",
+      "imports": [
+        "Mathlib.Analysis.Complex.Exponential",
+        "Mathlib.Tactic.NormNum.NatFactorial"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Group.AddCircle",
+      "blob": "a4ef224dc8b9c15e0ed9ac789859270c319adba2",
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Quotient",
+        "Mathlib.Analysis.Normed.Module.Ball.Pointwise",
+        "Mathlib.Topology.Instances.AddCircle.Real"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Operator.BoundedLinearMaps",
+      "blob": "b14f659d85e0a8199b3b0dad378ead71d1ee76bf",
+      "imports": [
+        "Mathlib.Analysis.Normed.Module.Multilinear.Basic",
+        "Mathlib.Analysis.Normed.Operator.Mul",
+        "Mathlib.Analysis.Normed.Ring.Units",
+        "Mathlib.Tactic.CrossRefAttribute"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Order.Lattice",
+      "blob": "2f23e4812bd0892cf59eaa51975c02f3e6aeda72",
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Constructions",
+        "Mathlib.Analysis.Normed.Group.Rat",
+        "Mathlib.Analysis.Normed.Group.Uniform",
+        "Mathlib.Topology.Order.Lattice"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+      "blob": "86ee5817a80feccb86eb9e6fae7b0730007c54c4",
+      "imports": [
+        "Mathlib.Algebra.Field.NegOnePow",
+        "Mathlib.Algebra.Field.Periodic",
+        "Mathlib.Algebra.QuadraticDiscriminant",
+        "Mathlib.Analysis.SpecialFunctions.Exp"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.SpecificLimits.Normed",
+      "blob": "deecc84a1b389905bfddde42a9aa08ebc8ed944a",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Module",
+        "Mathlib.Algebra.Order.Field.Power",
+        "Mathlib.Algebra.Polynomial.Monic",
+        "Mathlib.Analysis.Asymptotics.Lemmas",
+        "Mathlib.Analysis.Normed.Module.Basic",
+        "Mathlib.Analysis.Normed.Order.Lattice",
+        "Mathlib.Analysis.Normed.Ring.InfiniteSum",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Data.List.TFAE",
+        "Mathlib.Data.Nat.Choose.Bounds",
+        "Mathlib.Order.Filter.AtTopBot.ModEq",
+        "Mathlib.RingTheory.Polynomial.Pochhammer",
+        "Mathlib.Tactic.NoncommRing"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Finsupp.Multiset",
+      "blob": "deb70f5487adb98a5774432c00ba72545be71150",
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Finset",
+        "Mathlib.Data.Finsupp.Basic",
+        "Mathlib.Data.Sym.Basic",
+        "Mathlib.Order.Preorder.Finsupp"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Finsupp.Order",
+      "blob": "a8e477592f73e455a357a62d53c0149bf4010e5c",
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.Order.Module.Defs",
+        "Mathlib.Algebra.Order.Pi",
+        "Mathlib.Algebra.Order.Sub.Basic",
+        "Mathlib.Data.Finsupp.Basic",
+        "Mathlib.Data.Finsupp.SMulWithZero",
+        "Mathlib.Order.Preorder.Finsupp"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Nat.PrimeFin",
+      "blob": "91f5c33b25f84f1acea3150f9202d845a65876c1",
+      "imports": [
+        "Mathlib.Data.Countable.Defs",
+        "Mathlib.Data.Nat.Factors",
+        "Mathlib.Data.Nat.Prime.Infinite",
+        "Mathlib.Data.Set.Finite.Lattice"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.ConvergenceInMeasure",
+      "blob": "f606c2867f46c5b2e61ce731eb1f100c1548a194",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.Egorov",
+        "Mathlib.MeasureTheory.Function.LpSpace.Complete"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.LpSeminorm.Basic",
+      "blob": "4d153c2f0274921c63b04eccd3899bb5ebd7e71a",
+      "imports": [
+        "Mathlib.Data.Fintype.Order",
+        "Mathlib.MeasureTheory.Function.AEEqFun",
+        "Mathlib.MeasureTheory.Function.LpSeminorm.Defs",
+        "Mathlib.MeasureTheory.Function.SpecialFunctions.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.BigOperators.Module",
+      "blob": "2ec2870a3c47f7ae81e5894515ff83d421b537da",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Intervals",
+        "Mathlib.Algebra.Module.Defs",
+        "Mathlib.Tactic.Abel"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Field.NegOnePow",
+      "blob": "e386c770d00f89832ba5a1bc46e389e76e372347",
+      "imports": [
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Algebra.Ring.NegOnePow",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Field.Periodic",
+      "blob": "e0587fbccc299d1b4bb0117a90e6448998c700a7",
+      "imports": [
+        "Mathlib.Algebra.Field.Opposite",
+        "Mathlib.Algebra.Module.Opposite",
+        "Mathlib.Algebra.Order.Archimedean.Basic",
+        "Mathlib.Algebra.Ring.Periodic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Field.Power",
+      "blob": "99b8427345bff4353e147be85700e102388dda9e",
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Units.Lemmas",
+        "Mathlib.Algebra.Order.Ring.Abs",
+        "Mathlib.Algebra.Order.Ring.Pow",
+        "Mathlib.Algebra.Ring.CharZero",
+        "Mathlib.Tactic.Positivity.Core"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Group.Finset",
+      "blob": "ec7e458bd1cd7c5f6ffe4a64e2ce0749dd80ce44",
+      "imports": [
+        "Mathlib.Algebra.Order.Group.OrderIso",
+        "Mathlib.Algebra.Order.Monoid.Canonical.Defs",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.MinMax",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.Pow",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.WithTop",
+        "Mathlib.Data.Finset.Lattice.Prod"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Monic",
+      "blob": "57ee0de96fefcaac7ec9e02c0fa70b9edd01c69e",
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Reverse",
+        "Mathlib.Algebra.Regular.SMul"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.QuadraticDiscriminant",
+      "blob": "3b663b49b48ba3a1cb6f0d899b7ee13af867b5af",
+      "imports": [
+        "Mathlib.Order.Filter.AtTopBot.Field",
+        "Mathlib.Tactic.Field",
+        "Mathlib.Tactic.Linarith.Frontend",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Asymptotics.Lemmas",
+      "blob": "6dd234c97c8585ae9e43529e6639f3b4a45d83aa",
+      "imports": [
+        "Mathlib.Analysis.Asymptotics.Defs",
+        "Mathlib.Analysis.Normed.Group.Bounded",
+        "Mathlib.Analysis.Normed.Group.InfiniteSum",
+        "Mathlib.Analysis.Normed.MulAction",
+        "Mathlib.Topology.OpenPartialHomeomorph.Continuity"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Asymptotics.Theta",
+      "blob": "9b2bcb74a399f9e69205db8e9995667dd71d14f5",
+      "imports": [
+        "Mathlib.Analysis.Asymptotics.Lemmas",
+        "Mathlib.Analysis.Normed.Module.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Complex.Basic",
+      "blob": "bc2acadf83f392e9144a7eb142947709381db61d",
+      "imports": [
+        "Mathlib.Analysis.Complex.Order",
+        "Mathlib.Analysis.RCLike.Basic",
+        "Mathlib.Data.Complex.BigOperators",
+        "Mathlib.LinearAlgebra.Complex.Module",
+        "Mathlib.Topology.Algebra.Algebra.Equiv",
+        "Mathlib.Topology.Algebra.InfiniteSum.Module",
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars",
+        "Mathlib.Topology.Instances.RealVectorSpace"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Complex.Exponential",
+      "blob": "b5c9a8950bdd3dd513d39b5aa01738cc7e472a80",
+      "imports": [
+        "Mathlib.Algebra.CharP.Defs",
+        "Mathlib.Algebra.Order.CauSeq.BigOperators",
+        "Mathlib.Algebra.Order.Star.Basic",
+        "Mathlib.Analysis.Complex.Norm",
+        "Mathlib.Data.Complex.BigOperators",
+        "Mathlib.Data.Nat.Choose.Sum",
+        "Mathlib.Tactic.NormNum.BigOperators",
+        "Mathlib.Tactic.NormNum.NatFactorial"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Group.Quotient",
+      "blob": "38dac8b8c09b7792d2a543003c46e5b42b629ddb",
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Hom",
+        "Mathlib.Analysis.Normed.Module.Basic",
+        "Mathlib.Analysis.Normed.Operator.LinearIsometry",
+        "Mathlib.LinearAlgebra.Isomorphisms",
+        "Mathlib.RingTheory.Ideal.Quotient.Operations",
+        "Mathlib.Topology.MetricSpace.HausdorffDistance"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Module.Ball.Pointwise",
+      "blob": "4255404818da1290453fd243608e7a23732ee145",
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Pointwise",
+        "Mathlib.Analysis.Normed.Module.RCLike.Real"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Module.Multilinear.Basic",
+      "blob": "2ab48858ac4d3805e937baf14b4b8a4f12f53756",
+      "imports": [
+        "Mathlib.Analysis.Normed.Operator.Bilinear",
+        "Mathlib.Data.Fintype.CardEmbedding",
+        "Mathlib.Logic.Embedding.Basic",
+        "Mathlib.Topology.Algebra.MetricSpace.Lipschitz",
+        "Mathlib.Topology.Algebra.Module.Multilinear.Topology"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Operator.Mul",
+      "blob": "3cf11c69837973624b46c95b2375911587f94b5f",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Bilinear",
+        "Mathlib.Analysis.Normed.Operator.NormedSpace"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Ring.InfiniteSum",
+      "blob": "d9c1d83eba2ec955c3914387cf1ed15b09f052af",
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.InfiniteSum",
+        "Mathlib.Analysis.Normed.Ring.Lemmas",
+        "Mathlib.Topology.Algebra.InfiniteSum.Real"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.CharP.Defs",
+      "blob": "4e0b15fedbe75fe415b14eddcee7c110754ac85e",
+      "imports": [
+        "Mathlib.Data.Int.Cast.Basic",
+        "Mathlib.Data.Nat.Cast.Basic",
+        "Mathlib.Data.Nat.Find",
+        "Mathlib.Data.Nat.Prime.Defs",
+        "Mathlib.Order.Lattice"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Field.Opposite",
+      "blob": "5ddb52d76c12d129cfe54fd137a76aec38a0282b",
+      "imports": [
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Algebra.Ring.Opposite",
+        "Mathlib.Data.Int.Cast.Lemmas"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Order.CauSeq.BigOperators",
+      "blob": "a306a8d68de5737dc680fe899ad0d9b4e21f9def",
+      "imports": [
+        "Mathlib.Algebra.Field.GeomSum",
+        "Mathlib.Algebra.Order.Archimedean.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.CauSeq.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Star.Basic",
+      "blob": "5e9a7191d7334b59c2a1fb57b4a25f61d455c53a",
+      "imports": [
+        "Mathlib.Algebra.Group.Submonoid.Membership",
+        "Mathlib.Algebra.GroupWithZero.Regular",
+        "Mathlib.Algebra.Order.Group.Nat",
+        "Mathlib.Algebra.Order.Group.Opposite",
+        "Mathlib.Algebra.Order.Module.Defs",
+        "Mathlib.Algebra.Star.SelfAdjoint",
+        "Mathlib.Algebra.Star.StarProjection",
+        "Mathlib.Algebra.Star.StarRingHom",
+        "Mathlib.Tactic.ContinuousFunctionalCalculus"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Reverse",
+      "blob": "64628cd5115ff1e1593644bc0a5d627625ff53e2",
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Degree.TrailingDegree",
+        "Mathlib.Algebra.Polynomial.EraseLead"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.NegOnePow",
+      "blob": "728eb1bd8d56439e34797664dbd02aae95fcedc4",
+      "imports": [
+        "Mathlib.Algebra.Ring.Int.Parity",
+        "Mathlib.Algebra.Ring.Int.Units",
+        "Mathlib.Data.ZMod.IntUnitsPower"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.Periodic",
+      "blob": "71fcf017b9bc3e6a58d2520ebf317ad0abd69b9f",
+      "imports": [
+        "Mathlib.Algebra.Ring.NegOnePow"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Asymptotics.Defs",
+      "blob": "11d00735f6e01026b811d05b93c586c2c12e615d",
+      "imports": [
+        "Mathlib.Analysis.Normed.Field.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Complex.Norm",
+      "blob": "0898fb3ad035a87ee89ce2093780486e857cc5ff",
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Real",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Data.Complex.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Complex.Order",
+      "blob": "43dc270e625bde3b2fccdeef0277dfd2e287cd11",
+      "imports": [
+        "Mathlib.Analysis.Complex.Norm"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Group.Hom",
+      "blob": "d05bc09d7809966bebe503785b84d23ecdefd2a1",
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Int",
+        "Mathlib.Analysis.Normed.Group.Subgroup",
+        "Mathlib.Analysis.Normed.Group.Uniform"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Group.InfiniteSum",
+      "blob": "9b88acb3c7b6034cb118bde2e1c34c5030d0f531",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Intervals",
+        "Mathlib.Analysis.Normed.Group.Real",
+        "Mathlib.Analysis.Normed.Group.Uniform",
+        "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
+        "Mathlib.Topology.Instances.NNReal.Lemmas"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Operator.NormedSpace",
+      "blob": "7272c4bbf258d389716e53a6adcb22874a87edba",
+      "imports": [
+        "Mathlib.Analysis.Normed.Module.Span",
+        "Mathlib.Analysis.Normed.Operator.Bilinear",
+        "Mathlib.Analysis.Normed.Operator.NNNorm"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Ring.Units",
+      "blob": "da3c564517dfb99db2ed7fca9b0d4efbe936ca44",
+      "imports": [
+        "Mathlib.Analysis.SpecificLimits.Normed",
+        "Mathlib.RingTheory.Ideal.Nonunits",
+        "Mathlib.Topology.Algebra.Ring.Ideal"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.RCLike.Basic",
+      "blob": "6dfc89e90b652b1dc963e52a775c091798cfdefc",
+      "imports": [
+        "Mathlib.Algebra.Algebra.IsSimpleRing",
+        "Mathlib.Algebra.BigOperators.Balance",
+        "Mathlib.Algebra.Order.BigOperators.Expect",
+        "Mathlib.Algebra.Order.Star.Basic",
+        "Mathlib.Analysis.CStarAlgebra.Basic",
+        "Mathlib.Analysis.Normed.Operator.ContinuousLinearMap",
+        "Mathlib.Analysis.Normed.Ring.Finite",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Complex.BigOperators",
+      "blob": "aa914de1ebf12b04303a4c03f71b113420195239",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Balance",
+        "Mathlib.Data.Complex.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Algebra.IsSimpleRing",
+      "blob": "d097955c9829039f77264c49518462c2be305f68",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Basic",
+        "Mathlib.RingTheory.SimpleRing.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.BigOperators.Balance",
+      "blob": "d224cc7c0c647c866617b7113962d370e41a82a4",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Expect"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Order.BigOperators.Expect",
+      "blob": "5b72ba801fa25a69be2645c2d512375b207c3ed8",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Expect",
+        "Mathlib.Algebra.Module.Rat",
+        "Mathlib.Algebra.Module.Torsion.Field",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.Module.Field",
+        "Mathlib.Algebra.Order.Module.Rat",
+        "Mathlib.Tactic.GCongr"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Group.Opposite",
+      "blob": "26b6b21486f00c5b44357df13b1825541e63a612",
+      "imports": [
+        "Mathlib.Algebra.Group.Opposite",
+        "Mathlib.Algebra.Order.Monoid.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Degree.TrailingDegree",
+      "blob": "a8cad592992e73baf3c7f26625ba3e1fc3cbb519",
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Degree.Support",
+        "Mathlib.Data.ENat.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.EraseLead",
+      "blob": "df0bffaaa19fec915a08cc21b32483f524ff3410",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.Polynomial.Degree.Lemmas",
+        "Mathlib.Algebra.Polynomial.Degree.Monomial"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Star.SelfAdjoint",
+      "blob": "fce5c46c8fbebe1d7add3913545f1f0c6188e9e8",
+      "imports": [
+        "Mathlib.Algebra.Group.Subgroup.Defs",
+        "Mathlib.Algebra.Module.Defs",
+        "Mathlib.Algebra.Star.Rat"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Star.StarProjection",
+      "blob": "ba66f42f6b85af4f7f77b96c44d217380291523e",
+      "imports": [
+        "Mathlib.Algebra.Group.Idempotent",
+        "Mathlib.Algebra.Ring.Idempotent",
+        "Mathlib.Algebra.Star.SelfAdjoint"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Star.StarRingHom",
+      "blob": "a467648a0737c4cc4ea7a2cdafed0255444e36e2",
+      "imports": [
+        "Mathlib.Algebra.Ring.Defs",
+        "Mathlib.Algebra.Star.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.CStarAlgebra.Basic",
+      "blob": "3ecd3338d80bc0c4793565a93f1a0db994b80d7a",
+      "imports": [
+        "Mathlib.Algebra.Star.Pi",
+        "Mathlib.Algebra.Star.SelfAdjoint",
+        "Mathlib.Algebra.Star.Subalgebra",
+        "Mathlib.Algebra.Star.Unitary",
+        "Mathlib.Analysis.Normed.Group.Hom",
+        "Mathlib.Analysis.Normed.Module.Basic",
+        "Mathlib.Analysis.Normed.Operator.LinearIsometry",
+        "Mathlib.Data.Real.Star",
+        "Mathlib.Topology.Algebra.Module.Star"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Module.Span",
+      "blob": "f0bb564181ed2d7d8e244cb23926c5542f3f21c7",
+      "imports": [
+        "Mathlib.Analysis.Normed.Module.Basic",
+        "Mathlib.Analysis.Normed.Operator.ContinuousLinearMap",
+        "Mathlib.Analysis.Normed.Operator.LinearIsometry"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Ring.Finite",
+      "blob": "028d86fdcc6d0dbd8c88685d455dd5e4b948c239",
+      "imports": [
+        "Mathlib.Algebra.Group.AddChar",
+        "Mathlib.Algebra.Group.TypeTags.Finite",
+        "Mathlib.Analysis.Normed.Ring.Basic",
+        "Mathlib.GroupTheory.OrderOfElement"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Complex.Basic",
+      "blob": "05d0f1c424d5d04e267109290b2ad0ae657b6f00",
+      "imports": [
+        "Mathlib.Algebra.Ring.CharZero",
+        "Mathlib.Algebra.Ring.Torsion",
+        "Mathlib.Algebra.Star.Basic",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Order.Interval.Set.UnorderedInterval",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Util.Qq"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Fintype.CardEmbedding",
+      "blob": "a73e45ac82c8f31013cd9ac909680b0b037f2423",
+      "imports": [
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Nat.Factorial.Basic",
+        "Mathlib.Data.Set.Finite.Range",
+        "Mathlib.Logic.Equiv.Embedding"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Nat.Choose.Bounds",
+      "blob": "6094b487b9e39ba18f1f93ffb60d1674062e4c5a",
+      "imports": [
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Algebra.Order.Ring.Defs",
+        "Mathlib.Data.Nat.Cast.Order.Basic",
+        "Mathlib.Data.Nat.Choose.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Nat.Choose.Sum",
+      "blob": "bd330feba8b9b3cde67575a52d452d77e11daf7c",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Intervals",
+        "Mathlib.Algebra.BigOperators.NatAntidiagonal",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Group.AddChar",
+      "blob": "0c9bc3c17393f14fd740b8f357d65654dc8da09d",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Pi",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Group.Subgroup.Ker",
+        "Mathlib.Algebra.Group.TransferInstance",
+        "Mathlib.Algebra.Group.Units.Equiv"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Group.TypeTags.Finite",
+      "blob": "e3601f1d6a38fd76f180eed5092a9c1e78582149",
+      "imports": [
+        "Mathlib.Algebra.Group.TypeTags.Basic",
+        "Mathlib.Data.Finite.Defs",
+        "Mathlib.Data.Fintype.Card"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Module.Rat",
+      "blob": "a0116131d77bc8efdf21677ff5833b9bb5cace6e",
+      "imports": [
+        "Mathlib.Algebra.Module.Rat",
+        "Mathlib.Algebra.Order.Module.Defs",
+        "Mathlib.Data.Rat.Cast.Order"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Degree.Lemmas",
+      "blob": "5752203baf7fbae78399d6e784cb2505f693bef2",
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Eval.Degree",
+        "Mathlib.Algebra.Prime.Lemmas"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Degree.Monomial",
+      "blob": "8a5ca933b1f434d3c500c68deb1697fac81834dd",
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Degree.Defs",
+        "Mathlib.Algebra.Polynomial.Monomial",
+        "Mathlib.Data.Nat.SuccPred"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Degree.Support",
+      "blob": "a181f6e94922e574d86b5150d5b7693d587928d7",
+      "imports": [
+        "Mathlib.Algebra.MonoidAlgebra.Support",
+        "Mathlib.Algebra.Polynomial.Degree.Operations"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.Torsion",
+      "blob": "09f1d8c88285ea830c4d525cf1283c7477b25e0c",
+      "imports": [
+        "Mathlib.Algebra.CharZero.Defs",
+        "Mathlib.Algebra.Group.Torsion",
+        "Mathlib.Algebra.GroupWithZero.Basic",
+        "Mathlib.Algebra.Ring.Commute"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Star.Pi",
+      "blob": "a500fe16bc9c3efd2915ca15f1f73910577a3ae7",
+      "imports": [
+        "Mathlib.Algebra.Notation.Pi.Defs",
+        "Mathlib.Algebra.Ring.Pi",
+        "Mathlib.Algebra.Star.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Star.Rat",
+      "blob": "ecf07105b20c92ca08e4eb58df8dda80cf04a6e1",
+      "imports": [
+        "Mathlib.Algebra.Field.Opposite",
+        "Mathlib.Algebra.Star.Basic",
+        "Mathlib.Data.NNRat.Defs",
+        "Mathlib.Data.Rat.Cast.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Star.Subalgebra",
+      "blob": "c9039e2bbcc8757f624ca61a02b135c91afb156a",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Subalgebra.Directed",
+        "Mathlib.Algebra.Algebra.Tower",
+        "Mathlib.Algebra.Star.Module",
+        "Mathlib.Algebra.Star.NonUnitalSubalgebra"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Star.Unitary",
+      "blob": "3e33ae62c51776c5b42842e3326a89f8fe0b8503",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Spectrum.Basic",
+        "Mathlib.Algebra.Group.Submonoid.Operations",
+        "Mathlib.Algebra.Star.MonoidHom",
+        "Mathlib.Algebra.Star.SelfAdjoint",
+        "Mathlib.Algebra.Star.StarProjection",
+        "Mathlib.Tactic.ContinuousFunctionalCalculus"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Nat.Factors",
+      "blob": "292355d305be37499c8415d15b430aa241132c9b",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring.List",
+        "Mathlib.Data.List.Perm.Subperm",
+        "Mathlib.Data.List.Prime",
+        "Mathlib.Data.List.Sort",
+        "Mathlib.Data.Nat.GCD.Basic",
+        "Mathlib.Data.Nat.Prime.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Nat.Prime.Defs",
+      "blob": "5a4bb9cd22784d65a0ade53b88c3641f38c19f85",
+      "imports": [
+        "Mathlib.Algebra.Group.Nat.Units",
+        "Mathlib.Algebra.GroupWithZero.Nat",
+        "Mathlib.Algebra.Prime.Defs",
+        "Mathlib.Data.Nat.Sqrt",
+        "Mathlib.Order.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Nat.Prime.Infinite",
+      "blob": "f7a007c806f2ba07b1f09f89339b48f76e9efe9c",
+      "imports": [
+        "Mathlib.Data.Nat.Factorial.Basic",
+        "Mathlib.Data.Nat.Prime.Defs",
+        "Mathlib.Order.Bounds.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Real.Star",
+      "blob": "653c213d6d4844e3961858b94e603391d7b5e32d",
+      "imports": [
+        "Mathlib.Algebra.Star.Basic",
+        "Mathlib.Data.Real.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.ZMod.IntUnitsPower",
+      "blob": "da609972b04ba383df69f51a9463af0b53f25afd",
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Divisibility",
+        "Mathlib.Data.Int.Order.Units",
+        "Mathlib.Data.ZMod.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Algebra.Spectrum.Basic",
+      "blob": "0ba3995b292d3a9f8427434e370da2bf0487801d",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Subalgebra.Basic",
+        "Mathlib.Algebra.Star.Pointwise",
+        "Mathlib.RingTheory.Ideal.Maps",
+        "Mathlib.RingTheory.Ideal.Nonunits",
+        "Mathlib.Tactic.NoncommRing"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Algebra.Subalgebra.Directed",
+      "blob": "d59c692627c51154fd0cc0385027611a1392e412",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+        "Mathlib.Data.Set.UnionLift"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.MonoidAlgebra.Support",
+      "blob": "ca1beaa6f8bebbba2b4b0871c2dc4ff4ac3e762c",
+      "imports": [
+        "Mathlib.Algebra.Group.Embedding",
+        "Mathlib.Algebra.Group.Pointwise.Finset.Basic",
+        "Mathlib.Algebra.MonoidAlgebra.Module",
+        "Mathlib.LinearAlgebra.Finsupp.Supported",
+        "Mathlib.LinearAlgebra.Span.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Degree.Defs",
+      "blob": "f98f77c66b30851b65a50c7f1667ae8f3b550179",
+      "imports": [
+        "Mathlib.Algebra.MonoidAlgebra.Degree",
+        "Mathlib.Algebra.Order.Ring.WithTop",
+        "Mathlib.Algebra.Polynomial.Basic",
+        "Mathlib.Data.Nat.Cast.WithTop",
+        "Mathlib.Data.Nat.SuccPred",
+        "Mathlib.Order.SuccPred.WithBot"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Degree.Operations",
+      "blob": "71f88889a733b0294afe76fed34701b9c6fdbd23",
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Regular",
+        "Mathlib.Algebra.Polynomial.Coeff",
+        "Mathlib.Algebra.Polynomial.Degree.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Eval.Degree",
+      "blob": "2040f65da6643530896f6338edaea22030f5ff0b",
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.NonZeroDivisors",
+        "Mathlib.Algebra.Polynomial.Degree.Support",
+        "Mathlib.Algebra.Polynomial.Degree.Units",
+        "Mathlib.Algebra.Polynomial.Eval.Coeff"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Monomial",
+      "blob": "3ace735bf4c503d130a770ba317a06869cae12ed",
+      "imports": [
+        "Mathlib.Algebra.Group.Nat.Hom",
+        "Mathlib.Algebra.Polynomial.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Star.Module",
+      "blob": "928ae94243f3fa75f63d60aee51c59204bfacbac",
+      "imports": [
+        "Mathlib.Algebra.Module.Basic",
+        "Mathlib.Algebra.Module.Equiv.Defs",
+        "Mathlib.Algebra.Module.LinearMap.Star",
+        "Mathlib.Algebra.Module.Rat",
+        "Mathlib.Algebra.Star.SelfAdjoint",
+        "Mathlib.LinearAlgebra.Prod"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Star.MonoidHom",
+      "blob": "d2ead013f53337d02b26fea30eda6cbdbd7f7843",
+      "imports": [
+        "Mathlib.Algebra.Star.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Star.NonUnitalSubalgebra",
+      "blob": "4f9e0b65f26caf86f37a34c17e9f8a25ef98f6d3",
+      "imports": [
+        "Mathlib.Algebra.Algebra.NonUnitalSubalgebra",
+        "Mathlib.Algebra.Star.Center",
+        "Mathlib.Algebra.Star.Prod",
+        "Mathlib.Algebra.Star.SelfAdjoint",
+        "Mathlib.Algebra.Star.StarAlgHom"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Int.Order.Units",
+      "blob": "aacc4f311f2baddd7de9b9446821a9e167dbcb1a",
+      "imports": [
+        "Mathlib.Algebra.Order.Ring.Abs"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.List.Prime",
+      "blob": "17337ba91fd2f4b2b947301cca165a253662e377",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.List.Lemmas",
+        "Mathlib.Algebra.GroupWithZero.Associated"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Nat.Prime.Basic",
+      "blob": "e059d0ae408fdf5dcf90e34afbcc397a2f880a9b",
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Associated",
+        "Mathlib.Algebra.Ring.Parity",
+        "Mathlib.Data.Nat.Prime.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.ZMod.Basic",
+      "blob": "9049c491aa452af92b1833707270bc914c7d0d4e",
+      "imports": [
+        "Mathlib.Algebra.CharP.Basic",
+        "Mathlib.Algebra.GroupWithZero.Units.Fintype",
+        "Mathlib.Algebra.Ring.Prod",
+        "Mathlib.GroupTheory.GroupAction.SubMulAction",
+        "Mathlib.GroupTheory.OrderOfElement",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "Mathlib.GroupTheory.OrderOfElement",
+      "blob": "7cd8b8787e1b1cf69e75a35ec4c0bfc18c980786",
+      "imports": [
+        "Mathlib.Algebra.CharP.Two",
+        "Mathlib.Algebra.Group.Commute.Basic",
+        "Mathlib.Algebra.Group.Pointwise.Set.Finite",
+        "Mathlib.Algebra.Group.Subgroup.Finite",
+        "Mathlib.Algebra.Group.TransferInstance",
+        "Mathlib.Algebra.Module.NatInt",
+        "Mathlib.Algebra.Order.Group.Action",
+        "Mathlib.Algebra.Order.Ring.Abs",
+        "Mathlib.Data.Int.ModEq",
+        "Mathlib.Dynamics.PeriodicPts.Lemmas",
+        "Mathlib.GroupTheory.Index",
+        "Mathlib.NumberTheory.Divisors",
+        "Mathlib.Order.Interval.Set.Infinite"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Complex.Module",
+      "blob": "ce14d98da1ed4e7ce564d9b13538c2761443c43b",
+      "imports": [
+        "Mathlib.Algebra.Algebra.RestrictScalars",
+        "Mathlib.Algebra.CharP.Invertible",
+        "Mathlib.Algebra.Module.Torsion.Field",
+        "Mathlib.Algebra.Order.Monoid.Submonoid",
+        "Mathlib.Algebra.Order.Star.Basic",
+        "Mathlib.Algebra.Star.Unitary",
+        "Mathlib.Data.Complex.Basic",
+        "Mathlib.Data.Real.Star",
+        "Mathlib.LinearAlgebra.Matrix.ToLin"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.CharP.Basic",
+      "blob": "41e04d7a60168d56f260ed89c4f92e36ab54fd75",
+      "imports": [
+        "Mathlib.Algebra.CharP.Defs",
+        "Mathlib.Algebra.Group.Fin.Basic",
+        "Mathlib.Algebra.Ring.GrindInstances",
+        "Mathlib.Algebra.Ring.Opposite",
+        "Mathlib.Algebra.Ring.ULift",
+        "Mathlib.Data.Int.ModEq",
+        "Mathlib.Data.Nat.Cast.Prod",
+        "Mathlib.Data.ULift",
+        "Mathlib.Order.Interval.Set.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.CharP.Invertible",
+      "blob": "66cb9d757c8a4db6b85c00e9bfa53607fd9fffe2",
+      "imports": [
+        "Mathlib.Algebra.CharP.Defs",
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Algebra.GroupWithZero.Invertible",
+        "Mathlib.Algebra.Ring.Int.Defs",
+        "Mathlib.Algebra.Ring.Parity",
+        "Mathlib.Data.Int.GCD",
+        "Mathlib.Data.Nat.Cast.Commute"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.CharP.Two",
+      "blob": "2d0ccca9a2efa868e766ff815577b48713ac44f9",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+        "Mathlib.Algebra.CharP.Defs",
+        "Mathlib.Algebra.Ring.Parity"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Subgroup.Finite",
+      "blob": "8e1697265de47d8ba2e03450c4bbda78fb521384",
+      "imports": [
+        "Mathlib.Algebra.Group.Subgroup.Basic",
+        "Mathlib.Algebra.Group.Submonoid.BigOperators",
+        "Mathlib.Algebra.Group.Submonoid.Finite",
+        "Mathlib.Data.Set.Finite.Range",
+        "Mathlib.SetTheory.Cardinal.NatCard"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.GroupWithZero.Units.Fintype",
+      "blob": "6a0163e22a0ac90726fe44e02474b43fa800ebca",
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Units.Equiv",
+        "Mathlib.Algebra.Ring.Int.Units",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Data.Fintype.Sum",
+        "Mathlib.SetTheory.Cardinal.Finite"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Module.LinearMap.Star",
+      "blob": "4823ae5033e85e62fa387d22ae9a82f7cd837f2e",
+      "imports": [
+        "Mathlib.Algebra.Module.Equiv.Defs",
+        "Mathlib.Algebra.Star.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.MonoidAlgebra.Degree",
+      "blob": "76b97d8645fc623c1fa75aeb058cb8200bcec6f2",
+      "imports": [
+        "Mathlib.Algebra.Group.Subsemigroup.Operations",
+        "Mathlib.Algebra.MonoidAlgebra.Support",
+        "Mathlib.Order.Filter.Extr"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.MonoidAlgebra.Module",
+      "blob": "f543912d3e6e0e14227f52d1a81eb933208f850d",
+      "imports": [
+        "Mathlib.Algebra.Module.BigOperators",
+        "Mathlib.Algebra.Module.Submodule.Map",
+        "Mathlib.Algebra.Module.TransferInstance",
+        "Mathlib.Algebra.MonoidAlgebra.Lift",
+        "Mathlib.Algebra.MonoidAlgebra.MapDomain",
+        "Mathlib.LinearAlgebra.Basis.Defs",
+        "Mathlib.LinearAlgebra.Finsupp.Supported",
+        "Mathlib.LinearAlgebra.Span.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Monoid.Submonoid",
+      "blob": "c7822538616896754f1ed377dbd05eed83a7f5a6",
+      "imports": [
+        "Mathlib.Algebra.Group.Submonoid.Defs",
+        "Mathlib.Algebra.Order.Monoid.Basic",
+        "Mathlib.Order.Interval.Set.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Basic",
+      "blob": "60c0b97c08c1ba14cdfabdc1677733fbfa380f66",
+      "imports": [
+        "Mathlib.Algebra.Group.AddChar",
+        "Mathlib.Algebra.Group.Submonoid.Operations",
+        "Mathlib.Algebra.MonoidAlgebra.Module",
+        "Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors",
+        "Mathlib.Algebra.Order.Group.Nat",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.WithTop",
+        "Mathlib.Algebra.Ring.Action.Rat",
+        "Mathlib.Data.Finset.Sort",
+        "Mathlib.Data.Finsupp.SMul",
+        "Mathlib.LinearAlgebra.Finsupp.LSum",
+        "Mathlib.Tactic.FastInstance"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Coeff",
+      "blob": "084d9feb1abc0a552d6e04240c47d50ea78dd9c3",
+      "imports": [
+        "Mathlib.Algebra.CharP.Defs",
+        "Mathlib.Algebra.MonoidAlgebra.Support",
+        "Mathlib.Algebra.Polynomial.Basic",
+        "Mathlib.Algebra.Regular.Basic",
+        "Mathlib.Data.Nat.Choose.Sum"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Degree.Units",
+      "blob": "49f930eb19f1db68c054a895345a3a34e855c002",
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Degree.Domain",
+        "Mathlib.Algebra.Polynomial.Degree.SmallDegree"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Eval.Coeff",
+      "blob": "93083ce9d221a682af8d0d006bbeaf611eaa5638",
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Coeff",
+        "Mathlib.Algebra.Polynomial.Eval.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Star.Center",
+      "blob": "491b0276652147a19cdb7143cccd5c1e5ee8909e",
+      "imports": [
+        "Mathlib.Algebra.Group.Center",
+        "Mathlib.Algebra.Star.Basic",
+        "Mathlib.Algebra.Star.Pointwise"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Star.Pointwise",
+      "blob": "7cc613399a5f52feeb9af3540b035876c7088666",
+      "imports": [
+        "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+        "Mathlib.Algebra.Star.Basic",
+        "Mathlib.Data.Set.Finite.Basic",
+        "Mathlib.Data.Set.Lattice.Image"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Star.Prod",
+      "blob": "04fdfc1340187de80e4476ecf3114efc8b8eedf1",
+      "imports": [
+        "Mathlib.Algebra.Ring.Prod",
+        "Mathlib.Algebra.Star.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Submonoid.Finite",
+      "blob": "c7e12348f2b29c5d2681fbacb0fa9c516c21803f",
+      "imports": [
+        "Mathlib.Algebra.Group.Submonoid.Operations",
+        "Mathlib.Data.Fintype.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.MonoidAlgebra.Lift",
+      "blob": "277423aa4c5b84e45a5fd3d6e6004ca3aa9d3f6a",
+      "imports": [
+        "Mathlib.Algebra.MonoidAlgebra.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.MonoidAlgebra.MapDomain",
+      "blob": "36186ecbe9f12838a36add88ecef2f9e069fe572",
+      "imports": [
+        "Mathlib.Algebra.MonoidAlgebra.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors",
+      "blob": "41f4d0293ac46a4ebef79dd3451e250cb2210b05",
+      "imports": [
+        "Mathlib.Algebra.Group.UniqueProds.Basic",
+        "Mathlib.Algebra.MonoidAlgebra.Opposite"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Degree.Domain",
+      "blob": "878ee5dcebc5d90b9a2e93a9bb990a07a62a1686",
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Degree.Operations"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Degree.SmallDegree",
+      "blob": "bd3f8c3b11be3b0bf43d3773acafb2b79ad69322",
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Degree.Operations",
+        "Mathlib.Data.Nat.WithBot"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Eval.Defs",
+      "blob": "c42ff574f952192ec1f14d4e4c4091432ab0aec7",
+      "imports": [
+        "Mathlib.Algebra.Group.Nat.Hom",
+        "Mathlib.Algebra.GroupWithZero.Associated",
+        "Mathlib.Algebra.Polynomial.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Star.StarAlgHom",
+      "blob": "1ab72e19fff62610784edf8924b2965c4466ace2",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Equiv",
+        "Mathlib.Algebra.Algebra.NonUnitalHom",
+        "Mathlib.Algebra.Algebra.Pi",
+        "Mathlib.Algebra.Algebra.Prod",
+        "Mathlib.Algebra.Star.StarRingHom"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Int.ModEq",
+      "blob": "af9eb4fd26e2d10dc7300f7f957f3b1acb173891",
+      "imports": [
+        "Mathlib.Data.Int.Cast.Lemmas",
+        "Mathlib.Data.Nat.ModEq"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Nat.Cast.WithTop",
+      "blob": "99b71bb61593b9d082d864110e8c98bbd9a680d4",
+      "imports": [
+        "Mathlib.Algebra.Order.Monoid.Unbundled.WithTop",
+        "Mathlib.Algebra.Ring.Nat"
+      ]
+    },
+    {
+      "module": "Mathlib.Dynamics.PeriodicPts.Lemmas",
+      "blob": "e773c68226840b352cde1abc2613187e45542076",
+      "imports": [
+        "Mathlib.Algebra.GCDMonoid.Finset",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Data.PNat.Basic",
+        "Mathlib.Dynamics.PeriodicPts.Defs",
+        "Mathlib.Order.Lattice.Nat"
+      ]
+    },
+    {
+      "module": "Mathlib.GroupTheory.Index",
+      "blob": "579a2624ffd741af6c3d1735cc4c8d20a6189ad9",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.GroupWithZero.Finset",
+        "Mathlib.Algebra.Group.Subgroup.ZPowers.Basic",
+        "Mathlib.Algebra.GroupWithZero.Subgroup",
+        "Mathlib.Data.Finite.Prod",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.GroupTheory.Coset.Card",
+        "Mathlib.GroupTheory.GroupAction.Quotient",
+        "Mathlib.GroupTheory.QuotientGroup.Basic",
+        "Mathlib.SetTheory.Cardinal.NatCard"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.ToLin",
+      "blob": "154f6b98d74ac26e67c7251b6bd296cdde4be008",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Subalgebra.Tower",
+        "Mathlib.Algebra.Module.Projective",
+        "Mathlib.Data.Finite.Sum",
+        "Mathlib.Data.Matrix.Block",
+        "Mathlib.LinearAlgebra.Basis.Basic",
+        "Mathlib.LinearAlgebra.Basis.Fin",
+        "Mathlib.LinearAlgebra.Basis.Prod",
+        "Mathlib.LinearAlgebra.Basis.SMul",
+        "Mathlib.LinearAlgebra.Matrix.Notation",
+        "Mathlib.LinearAlgebra.Matrix.StdBasis",
+        "Mathlib.RingTheory.AlgebraTower",
+        "Mathlib.RingTheory.Ideal.Span"
+      ]
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Embedding",
+      "blob": "5c6c7979d37b0bc8ccad84b06e98b5ae49a5237f",
+      "imports": [
+        "Mathlib.Logic.Embedding.Set"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.AEEqFun",
+      "blob": "546c7a7d4bd7332187c74b6af84de15e110ec1e9",
+      "imports": [
+        "Mathlib.Dynamics.Ergodic.MeasurePreserving",
+        "Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Add",
+        "Mathlib.Order.Filter.Germ.Basic",
+        "Mathlib.Topology.ContinuousMap.Algebra"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.Egorov",
+      "blob": "c082381b5d8e03436d5b48bba4c952e8dde05f2e",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Algebra.Subalgebra.Tower",
+      "blob": "1a2d94599704424901da21bd4cf5fb922e87d2b8",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+        "Mathlib.Algebra.Algebra.Tower",
+        "Mathlib.RingTheory.Ideal.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.GCDMonoid.Finset",
+      "blob": "2307eea5f10e0757f205b29aece1869f0c25a8de",
+      "imports": [
+        "Mathlib.Algebra.GCDMonoid.Multiset",
+        "Mathlib.Algebra.GCDMonoid.Nat",
+        "Mathlib.Data.Finset.Fold"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Group.UniqueProds.Basic",
+      "blob": "99dceba3a82621a9c8b8dcb163afec5a6cc0df99",
+      "imports": [
+        "Mathlib.Algebra.Group.Equiv.Opposite",
+        "Mathlib.Algebra.Group.Finsupp",
+        "Mathlib.Algebra.Group.Pi.Lemmas",
+        "Mathlib.Algebra.Group.Pointwise.Finset.Basic",
+        "Mathlib.Algebra.Group.TypeTags.Basic",
+        "Mathlib.Algebra.Group.ULift",
+        "Mathlib.Data.DFinsupp.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Module.Projective",
+      "blob": "c6bd0bb04be016d8db64242a4c6175242c72a927",
+      "imports": [
+        "Mathlib.Algebra.Module.Shrink",
+        "Mathlib.LinearAlgebra.TensorProduct.Basis",
+        "Mathlib.Logic.UnivLE"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+      "blob": "17a0cca0379ccddc3077a9ac0942090b5d058c84",
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Action.TransferInstance",
+        "Mathlib.Algebra.Module.Defs",
+        "Mathlib.Data.Finsupp.Basic",
+        "Mathlib.Data.Finsupp.SMulWithZero"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.MonoidAlgebra.Opposite",
+      "blob": "fe4e061979df4d6907a6366e239a8496636bf885",
+      "imports": [
+        "Mathlib.Algebra.MonoidAlgebra.MapDomain",
+        "Mathlib.Algebra.Ring.Opposite",
+        "Mathlib.Data.Finsupp.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Finite.Sum",
+      "blob": "674e91adacfcb60d6a63257caaee13c7a199b8b3",
+      "imports": [
+        "Mathlib.Data.Fintype.Sum"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Matrix.Block",
+      "blob": "6da760144a3f2bd0704ae4c904c7cd1d9fdac6f7",
+      "imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Composition",
+        "Mathlib.LinearAlgebra.Matrix.ConjTranspose"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Nat.WithBot",
+      "blob": "4758a72d4c5d477c5c91ae332647bfd8b927a267",
+      "imports": [
+        "Mathlib.Data.Nat.Cast.WithTop",
+        "Mathlib.Order.Nat"
+      ]
+    },
+    {
+      "module": "Mathlib.Dynamics.Ergodic.MeasurePreserving",
+      "blob": "f032f13e6b867ce1de2fd1ca1e6d1b62c5ab902f",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.AEMeasurable",
+        "Mathlib.Order.Filter.EventuallyConst"
+      ]
+    },
+    {
+      "module": "Mathlib.GroupTheory.Coset.Card",
+      "blob": "0645afcf406c7377b33f4d02f9e781d5481d5f74",
+      "imports": [
+        "Mathlib.GroupTheory.Coset.Basic",
+        "Mathlib.SetTheory.Cardinal.Finite"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Basis.Fin",
+      "blob": "1320a0a72144a37d2d864400a03117402555f008",
+      "imports": [
+        "Mathlib.LinearAlgebra.Basis.Basic",
+        "Mathlib.LinearAlgebra.Pi"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Basis.Prod",
+      "blob": "03595d952427d429b9f88849ea9f6b749b119e7a",
+      "imports": [
+        "Mathlib.LinearAlgebra.Basis.Defs",
+        "Mathlib.LinearAlgebra.Finsupp.SumProd",
+        "Mathlib.LinearAlgebra.FreeModule.Basic",
+        "Mathlib.LinearAlgebra.Prod"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Notation",
+      "blob": "0508d8071067df2d1a5c168f9a4a09e7c0e23e3e",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.Group.Fin.Tuple",
+        "Mathlib.Data.Fin.VecNotation",
+        "Mathlib.LinearAlgebra.Matrix.Defs",
+        "Mathlib.LinearAlgebra.Matrix.RowCol",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.StdBasis",
+      "blob": "a43a5810ca8761121591fc8ed1dda42887a564e2",
+      "imports": [
+        "Mathlib.Data.Matrix.Basis",
+        "Mathlib.LinearAlgebra.StdBasis"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.LpSeminorm.Defs",
+      "blob": "74d96d2baebf72ad8f0328462425656d182c5b07",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.NNReal",
+        "Mathlib.MeasureTheory.Function.EssSup",
+        "Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasurable"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.GCDMonoid.Multiset",
+      "blob": "621d46f837be2c6f3c1c88b2592f3b04915d0879",
+      "imports": [
+        "Mathlib.Algebra.GCDMonoid.Basic",
+        "Mathlib.Algebra.Order.Group.Multiset",
+        "Mathlib.Data.Multiset.FinsetOps",
+        "Mathlib.Data.Multiset.Fold"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.GCDMonoid.Nat",
+      "blob": "5ab65cf0b87e5febd08797f6b34153e630c0118f",
+      "imports": [
+        "Mathlib.Algebra.GCDMonoid.Basic",
+        "Mathlib.Algebra.GroupWithZero.Nat",
+        "Mathlib.Algebra.Order.Group.Unbundled.Int",
+        "Mathlib.Algebra.Ring.Int.Units"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Matrix.Basic",
+      "blob": "54f5e239dbde0d05d623dbc76a89b45501379fe4",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Opposite",
+        "Mathlib.Algebra.Algebra.Pi",
+        "Mathlib.Algebra.BigOperators.RingEquiv",
+        "Mathlib.Data.Finite.Prod",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.GroupTheory.DedekindFinite",
+        "Mathlib.LinearAlgebra.Pi"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Matrix.Basis",
+      "blob": "4cf260f92e83013775b08ac444af2e685252df62",
+      "imports": [
+        "Mathlib.Data.Matrix.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Matrix.Composition",
+      "blob": "ff6cffa09c5c6894a58361ac6f7f162ae4a4b008",
+      "imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Basis"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.ConjTranspose",
+      "blob": "ff316045d3c17e6fab76725df885f2ea7a07ca24",
+      "imports": [
+        "Mathlib.Algebra.Star.BigOperators",
+        "Mathlib.Algebra.Star.Module",
+        "Mathlib.Algebra.Star.StarAlgHom",
+        "Mathlib.Data.Matrix.Basis"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Defs",
+      "blob": "e5c634e31ac9ec18caaf35af366f5b0b2020f954",
+      "imports": [
+        "Batteries.Data.Fin.Lemmas",
+        "Mathlib.Algebra.Module.Pi",
+        "Mathlib.Data.Fin.Basic",
+        "Mathlib.Logic.Nontrivial.Basic",
+        "Mathlib.Tactic.CrossRefAttribute"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.RowCol",
+      "blob": "8d46f17c0fda13907cf636579784081b0a32c20f",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.ConjTranspose"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.StdBasis",
+      "blob": "173420427c58f23806a16ec34ebfaae41c5b0685",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Pi",
+        "Mathlib.LinearAlgebra.Finsupp.VectorSpace",
+        "Mathlib.LinearAlgebra.FreeModule.Basic",
+        "Mathlib.LinearAlgebra.LinearIndependent.Lemmas"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.TensorProduct.Basis",
+      "blob": "d026a04c23f79ced439d7362baec863b37ad6ba4",
+      "imports": [
+        "Mathlib.LinearAlgebra.Basis.Basic",
+        "Mathlib.LinearAlgebra.DirectSum.Finsupp",
+        "Mathlib.LinearAlgebra.Finsupp.VectorSpace",
+        "Mathlib.LinearAlgebra.FreeModule.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.EssSup",
+      "blob": "daae5e3c3a3c5741ab923d16ccf1acde5b271020",
+      "imports": [
+        "Mathlib.Order.Filter.ENNReal",
+        "Mathlib.Probability.UniformOn"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.LpSeminorm.Indicator",
+      "blob": "1540b803fae1798f218680088ee3825bc2ddb139",
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Indicator",
+        "Mathlib.MeasureTheory.Function.LpSeminorm.Basic",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Sub"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.LpSeminorm.SMul",
+      "blob": "adecdeac2a13d2b55303ba8f1724c4f51780f9d5",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.LpSpace.Complete",
+      "blob": "33c2b7b7b688590fae07d3ce9a8426022804864c",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Continuity",
+        "Mathlib.MeasureTheory.Function.LpSpace.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.SpecialFunctions.Basic",
+      "blob": "00364325dd72b8e94081f84342421f5ef02d225c",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.NNReal",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Complex",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Metric",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Real"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Group.Arithmetic",
+      "blob": "24a3bad3593341c0f31cca445ec9573228dfa4c9",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.AEMeasurable"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.BigOperators.RingEquiv",
+      "blob": "8f06928d78e1ff8e71ae204d177eb7ed5ad92828",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+        "Mathlib.Algebra.Ring.Equiv",
+        "Mathlib.Algebra.Ring.Opposite"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.GCDMonoid.Basic",
+      "blob": "21d09cc04654afda70cf26eacca95c3cf47506ee",
+      "imports": [
+        "Mathlib.Algebra.Ring.Associated"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Star.BigOperators",
+      "blob": "eb273c10b5b329d2614e7161e991ca8e1a0aa1f7",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Finsupp.Basic",
+        "Mathlib.Algebra.Star.SelfAdjoint",
+        "Mathlib.Tactic.ContinuousFunctionalCalculus"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Group.Indicator",
+      "blob": "6b68e51eaaf6f11497625655ab53f9b07959971a",
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Indicator",
+        "Mathlib.Analysis.Normed.Group.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Matrix.Mul",
+      "blob": "35e734e219e8e417d3d3569323aacfe9b2cd160f",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.GroupWithZero.Action",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.Regular.Basic",
+        "Mathlib.Algebra.Ring.Subsemiring.Defs",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Matrix.Diagonal"
+      ]
+    },
+    {
+      "module": "Mathlib.GroupTheory.DedekindFinite",
+      "blob": "6d635e58486189c398288dcb464d879cfac9e727",
+      "imports": [
+        "Mathlib.Algebra.Regular.Basic",
+        "Mathlib.Data.Fintype.Card"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.DirectSum.Finsupp",
+      "blob": "d20ee75742b56578ed68a6c232ad4cb7bc59bfc4",
+      "imports": [
+        "Mathlib.Algebra.DirectSum.Finsupp",
+        "Mathlib.LinearAlgebra.DirectSum.TensorProduct",
+        "Mathlib.LinearAlgebra.Finsupp.SumProd"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Finsupp.VectorSpace",
+      "blob": "e41fa3e544a4f6c3db29511680000c8dd31c3495",
+      "imports": [
+        "Mathlib.Algebra.FreeAbelianGroup.Finsupp",
+        "Mathlib.Algebra.MonoidAlgebra.Defs",
+        "Mathlib.Algebra.Polynomial.Basic",
+        "Mathlib.LinearAlgebra.Basis.Defs",
+        "Mathlib.LinearAlgebra.DFinsupp",
+        "Mathlib.LinearAlgebra.Finsupp.Span",
+        "Mathlib.LinearAlgebra.FreeModule.Basic",
+        "Mathlib.LinearAlgebra.Projection"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Constructions.BorelSpace.Complex",
+      "blob": "0c1ee39dfc2a78f966b2549d90738c4fcc2bf753",
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity",
+      "blob": "6c7f60ab2961c67f58108959fce98b20d849a406",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.LpSeminorm.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Integral.Lebesgue.Add",
+      "blob": "0fba96a44726e29b24d4fbac6506dd28f9fc5eca",
+      "imports": [
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Real",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence",
+      "blob": "808e09449c5376f2789c7211d6a90514399ab478",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Markov",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Sub"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Integral.Lebesgue.Norm",
+      "blob": "4e92c7149a6ad40fe2bf557cb5cf673fbbdb537e",
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Real",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Integral.Lebesgue.Sub",
+      "blob": "14f6f14770cf63d3121dd512ba55e6e4aa137556",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Add"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Integral.MeanInequalities",
+      "blob": "719a35fba6e1e0697fce9770645cdd6a1de7a656",
+      "imports": [
+        "Mathlib.Analysis.MeanInequalities",
+        "Mathlib.Analysis.MeanInequalitiesPow",
+        "Mathlib.MeasureTheory.Function.SpecialFunctions.Basic",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Add"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.AEMeasurable",
+      "blob": "2a3ef8b3c7eadee1cf69bee24aec065914c6d610",
+      "imports": [
+        "Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated",
+        "Mathlib.MeasureTheory.Measure.Trim"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.WithDensity",
+      "blob": "1b004c6bfe3cd7440547db0e3079192261d5c87c",
+      "imports": [
+        "Mathlib.Analysis.LConvolution",
+        "Mathlib.MeasureTheory.Group.Convolution",
+        "Mathlib.MeasureTheory.Measure.Decomposition.Exhaustion"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.DirectSum.Finsupp",
+      "blob": "5f2ef41569ec432583ff14b2484c38ab76518bd1",
+      "imports": [
+        "Mathlib.Algebra.DirectSum.Module",
+        "Mathlib.Data.Finsupp.ToDFinsupp"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.FreeAbelianGroup.Finsupp",
+      "blob": "b0dd2e43443b6d82441b0bde78aed0793e5d0685",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Finsupp.Basic",
+        "Mathlib.Algebra.Module.End",
+        "Mathlib.GroupTheory.FreeAbelianGroup"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.Associated",
+      "blob": "147dcd60f24cf79ed3618f6ecd6608028bc1e1ae",
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Associated",
+        "Mathlib.Algebra.Ring.Units"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.LConvolution",
+      "blob": "b6d5d0eb08461002689a764c45be8345e1600dab",
+      "imports": [
+        "Mathlib.MeasureTheory.Group.LIntegral",
+        "Mathlib.MeasureTheory.Group.Prod"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.MeanInequalities",
+      "blob": "0c75954dab6fd247004ad5cc6578a5479e44c1c2",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Expect",
+        "Mathlib.Algebra.BigOperators.Field",
+        "Mathlib.Analysis.Convex.Jensen",
+        "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.NNReal",
+        "Mathlib.Data.Real.ConjExponents"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.MeanInequalitiesPow",
+      "blob": "18b89c5d8dbae4e403cddf2ee4cc412d66e3015b",
+      "imports": [
+        "Mathlib.Analysis.Convex.Jensen",
+        "Mathlib.Analysis.Convex.Mul",
+        "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.NNReal"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Matrix.Diagonal",
+      "blob": "3def69b28013563a4db5fe1aeb72c41edf798549",
+      "imports": [
+        "Mathlib.Data.Int.Cast.Basic",
+        "Mathlib.Data.Int.Cast.Pi",
+        "Mathlib.Data.Nat.Cast.Basic",
+        "Mathlib.LinearAlgebra.Matrix.Defs",
+        "Mathlib.Logic.Embedding.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.DirectSum.TensorProduct",
+      "blob": "374a08ed1f48682ac70c0194e66d1d31ba8f22ea",
+      "imports": [
+        "Mathlib.Algebra.DirectSum.Module",
+        "Mathlib.LinearAlgebra.TensorProduct.Tower"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Finsupp.Span",
+      "blob": "42f2508aaa93a81edb768983da2f2c95eff6f38f",
+      "imports": [
+        "Mathlib.LinearAlgebra.Finsupp.LSum",
+        "Mathlib.LinearAlgebra.Span.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Group.Convolution",
+      "blob": "9821a43e51b6efcc03fbea1af37b6e92b6dccf5a",
+      "imports": [
+        "Mathlib.MeasureTheory.Group.Defs",
+        "Mathlib.MeasureTheory.Measure.Prod"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Integral.Lebesgue.Basic",
+      "blob": "8611e81e90214ac3fb9ba7e683b33813ab0a5dd6",
+      "imports": [
+        "Mathlib.Algebra.Order.Pi",
+        "Mathlib.MeasureTheory.Function.SimpleFunc"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Integral.Lebesgue.Markov",
+      "blob": "1d7d0e59670eb31b5be7552b3507594c7778a1a6",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Add"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated",
+      "blob": "7782e46859e4ba74a372d5ac85ad8c8199ccca78",
+      "imports": [
+        "Mathlib.Data.Set.MemPartition",
+        "Mathlib.MeasureTheory.MeasurableSpace.Embedding",
+        "Mathlib.Order.Filter.CountableSeparatingOn"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Decomposition.Exhaustion",
+      "blob": "61fe8b8a04804acf8045210eb5be13976c2c2978",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.Typeclasses.SFinite"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Trim",
+      "blob": "8d0dab87fee50ed7f97d59ecd97058639436a007",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.Typeclasses.SFinite"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Order.Lattice",
+      "blob": "ba451d7bb82e4993e7ce31c641f76af6557d027c",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.AEMeasurable"
+      ]
+    },
+    {
+      "module": "Mathlib.NumberTheory.Divisors",
+      "blob": "442b660cf4ab74a220c688e91e59762eb82ad68a",
+      "imports": [
+        "Mathlib.Algebra.IsPrimePow",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.Order.Interval.Finset.SuccPred",
+        "Mathlib.Algebra.Order.Ring.Int",
+        "Mathlib.Algebra.Ring.CharZero",
+        "Mathlib.Data.Finset.NatAntidiagonal",
+        "Mathlib.Data.Nat.Cast.Order.Ring",
+        "Mathlib.Data.Nat.PrimeFin",
+        "Mathlib.Data.Nat.SuccPred",
+        "Mathlib.Order.Interval.Finset.Nat"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.BigOperators.Field",
+      "blob": "f9f0df582b7ef695526ee9c0d6909e01013c02aa",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Data.Finset.Density"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.DirectSum.Module",
+      "blob": "c8301a8fadfc4aec0ae155cd2a01419a1c03cd6c",
+      "imports": [
+        "Mathlib.Algebra.DirectSum.Basic",
+        "Mathlib.LinearAlgebra.Basis.Defs",
+        "Mathlib.LinearAlgebra.DFinsupp"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.IsPrimePow",
+      "blob": "e173af2f72b7cd607eb18990d901b71aeba28875",
+      "imports": [
+        "Mathlib.Algebra.Order.Ring.Nat",
+        "Mathlib.Data.Nat.Log",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Data.Nat.Prime.Pow",
+        "Mathlib.Order.Nat",
+        "Mathlib.Tactic.CrossRefAttribute"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Convex.Mul",
+      "blob": "a579a7a69122899eed5b72964f24cf29aec1da2f",
+      "imports": [
+        "Mathlib.Algebra.Order.Monovary",
+        "Mathlib.Algebra.Order.Ring.Basic",
+        "Mathlib.Analysis.Convex.Function",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+      "blob": "f95cb7777e4985235506a36b0631586c6bb2461f",
+      "imports": [
+        "Mathlib.Analysis.Convex.Slope",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Real.ConjExponents",
+      "blob": "10fe83a6761854049b349df3e8c1e15f8835454d",
+      "imports": [
+        "Mathlib.Data.ENNReal.Holder",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Set.MemPartition",
+      "blob": "6187c7c49ef48562136fdc2019daa7180fbd4ebf",
+      "imports": [
+        "Mathlib.Data.Set.Finite.Lattice"
+      ]
+    },
+    {
+      "module": "Mathlib.GroupTheory.FreeAbelianGroup",
+      "blob": "b9c068cd46ca9147371a9f7614324b646838d498",
+      "imports": [
+        "Mathlib.Algebra.Module.NatInt",
+        "Mathlib.Control.Basic",
+        "Mathlib.GroupTheory.Abelianization.Defs",
+        "Mathlib.GroupTheory.FreeGroup.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.TensorProduct.Tower",
+      "blob": "4fbd614497eb5f14515c2c9de7fc70aea3d7d7ff",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Tower",
+        "Mathlib.LinearAlgebra.TensorProduct.Associator"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Group.Defs",
+      "blob": "5f28013fe99b7a5e462ab1041e8f2186fdca7697",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.Map"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Group.LIntegral",
+      "blob": "76f023b666b4fef3570ce172403977866f14c8b0",
+      "imports": [
+        "Mathlib.MeasureTheory.Group.Measure"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Group.Prod",
+      "blob": "f5676f16cc5dd7af4f4096f73c92d75f85588a3f",
+      "imports": [
+        "Mathlib.MeasureTheory.Group.Measure"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Prod",
+      "blob": "25c0a0fb7a00de99b17f38d2dc45810e40745f06",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.Doubling",
+        "Mathlib.MeasureTheory.Measure.GiryMonad",
+        "Mathlib.MeasureTheory.Measure.OpenPos"
+      ]
+    },
+    {
+      "module": "Mathlib.NumberTheory.Padics.PadicVal.Defs",
+      "blob": "da7b7dc0fe1c824313c34080749493ab640074e7",
+      "imports": [
+        "Mathlib.Data.Nat.Factors",
+        "Mathlib.Data.Nat.MaxPowDiv",
+        "Mathlib.RingTheory.Multiplicity"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Filter.AtTopBot.ModEq",
+      "blob": "cb9c6071fc70ec233d57c5c3064f8106151e3d5c",
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Nat",
+        "Mathlib.Algebra.Order.Ring.Basic",
+        "Mathlib.Algebra.Ring.Divisibility.Basic",
+        "Mathlib.Algebra.Ring.Int.Defs",
+        "Mathlib.Data.Nat.ModEq",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Order.Filter.AtTopBot.Monoid"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Filter.ENNReal",
+      "blob": "f5f4aba83a91a61d0d74014aabb23ab38c6b5063",
+      "imports": [
+        "Mathlib.Topology.Metrizable.Real",
+        "Mathlib.Topology.Order.LiminfLimsup"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Filter.EventuallyConst",
+      "blob": "f7492b7e4c74ad640f2e849d039bf636976a34e2",
+      "imports": [
+        "Mathlib.Algebra.Notation.Indicator",
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.Order.Filter.Subsingleton"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.DirectSum.Basic",
+      "blob": "e9d35aa911a984ac1c429a11d561772930a3b668",
+      "imports": [
+        "Mathlib.Algebra.Group.Submonoid.Operations",
+        "Mathlib.Data.DFinsupp.Sigma",
+        "Mathlib.Data.DFinsupp.Submonoid"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Monovary",
+      "blob": "dc3bcdf620d8e4a53be0185b5bbe0780aaad4158",
+      "imports": [
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Algebra.Order.Module.Defs",
+        "Mathlib.Algebra.Order.Module.Synonym",
+        "Mathlib.Algebra.Order.Monoid.OrderDual",
+        "Mathlib.Order.Monotone.Monovary"
+      ]
+    },
+    {
+      "module": "Mathlib.Analysis.Convex.Slope",
+      "blob": "9fc671d386ac95f196dfdbe55ce2b0492307af1a",
+      "imports": [
+        "Mathlib.Analysis.Convex.Function",
+        "Mathlib.Tactic.AdaptationNote",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.ENNReal.Holder",
+      "blob": "0e30ffba8b3b30500921736d0ad563cfd098ccc8",
+      "imports": [
+        "Mathlib.Data.ENNReal.Inv"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Nat.Log",
+      "blob": "2fc1a49008cd8812482395755b35af809b805b88",
+      "imports": [
+        "Mathlib.Data.Nat.BinaryRec",
+        "Mathlib.Order.Interval.Set.Defs",
+        "Mathlib.Order.Monotone.Basic",
+        "Mathlib.Tactic.Bound.Attribute",
+        "Mathlib.Tactic.Contrapose",
+        "Mathlib.Tactic.Monotonicity.Attr"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Nat.MaxPowDiv",
+      "blob": "caa09ce3da8c4355aa0729780d52c65248780908",
+      "imports": [
+        "Mathlib.Data.Nat.Notation",
+        "Mathlib.Logic.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.Nat.Prime.Pow",
+      "blob": "9a0c05dbcb04e01a810f10dfac1f9903508673bf",
+      "imports": [
+        "Mathlib.Data.Nat.Prime.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.GroupTheory.Abelianization.Defs",
+      "blob": "ef2b4d1b4671943b359b082e28be7f3740cb731c",
+      "imports": [
+        "Mathlib.GroupTheory.Commutator.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.GroupTheory.FreeGroup.Basic",
+      "blob": "54acdc29b3dd21db6a984da236d25e8519ff643a",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.List.Basic",
+        "Mathlib.Algebra.Group.Int.Defs",
+        "Mathlib.Algebra.Group.Nat.Defs",
+        "Mathlib.Algebra.Group.Pi.Basic",
+        "Mathlib.Algebra.Group.Subgroup.Ker",
+        "Mathlib.Data.List.Chain",
+        "Mathlib.Tactic.CrossRefAttribute"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.TensorProduct.Associator",
+      "blob": "7f9e9738aa27e35a8d6f9fb65797f84a967af234",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Hom",
+        "Mathlib.LinearAlgebra.TensorProduct.Map"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Group.Measure",
+      "blob": "b1c9cd3d3004b3afed34bcf15f8605f6252435a2",
+      "imports": [
+        "Mathlib.Algebra.Group.Pointwise.Set.Card",
+        "Mathlib.GroupTheory.Complement",
+        "Mathlib.MeasureTheory.Group.Action",
+        "Mathlib.MeasureTheory.Group.Pointwise",
+        "Mathlib.MeasureTheory.Measure.Prod",
+        "Mathlib.Topology.Algebra.Module.Equiv",
+        "Mathlib.Topology.ContinuousMap.CocompactMap"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Doubling",
+      "blob": "df6db88bb1139407923354b808ac14ea29a5a134",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.MeasureSpaceDef"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.GiryMonad",
+      "blob": "783072dfde0b1d781351e615510c2207a20aff52",
+      "imports": [
+        "Mathlib.MeasureTheory.Constructions.Polish.Basic",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Countable"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.OpenPos",
+      "blob": "cf337d162b0566f1de788627e2cec8abacbdf921",
+      "imports": [
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Basic",
+        "Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass",
+        "Mathlib.MeasureTheory.Measure.Typeclasses.Probability"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Filter.Germ.Basic",
+      "blob": "8f71d1dce1e9b67a94dca838dbe3bd3a45847b11",
+      "imports": [
+        "Mathlib.Algebra.Module.Pi",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE",
+        "Mathlib.Data.Int.Cast.Basic",
+        "Mathlib.Data.Int.Cast.Pi",
+        "Mathlib.Data.Nat.Cast.Basic",
+        "Mathlib.Order.Filter.Tendsto"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Filter.Subsingleton",
+      "blob": "e3df3be6e331c8306722047a0386b9c539d21e60",
+      "imports": [
+        "Mathlib.Order.Filter.CountablyGenerated",
+        "Mathlib.Order.Filter.Prod",
+        "Mathlib.Order.Filter.Ultrafilter.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Interval.Set.Infinite",
+      "blob": "53b12688a0359cac88d8d0783708e2a21225add1",
+      "imports": [
+        "Mathlib.Data.Set.Finite.Basic",
+        "Mathlib.Order.Interval.Set.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Group.Pointwise.Set.Card",
+      "blob": "eb1c75259b6073225e55dd55856f8033fe84c566",
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Basic",
+        "Mathlib.Algebra.Group.Pointwise.Set.Finite",
+        "Mathlib.Data.Set.Card"
+      ]
+    },
+    {
+      "module": "Mathlib.GroupTheory.Complement",
+      "blob": "3612796da5a4f47afdbeb0cf4d3762aea300ad96",
+      "imports": [
+        "Mathlib.GroupTheory.Index"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Group.Action",
+      "blob": "fb4004ac45115185089a84aeab95ce474d0221ce",
+      "imports": [
+        "Mathlib.Dynamics.Ergodic.MeasurePreserving",
+        "Mathlib.Dynamics.Minimal",
+        "Mathlib.MeasureTheory.Group.Defs",
+        "Mathlib.MeasureTheory.Measure.Regular"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Group.Pointwise",
+      "blob": "12c16da8f67702f57285ad50d51803d758957c73",
+      "imports": [
+        "Mathlib.MeasureTheory.Group.Arithmetic"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Integral.Lebesgue.Countable",
+      "blob": "2d3d72d8434f767817c81a5ae719dc2f462e6b95",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Map",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Markov",
+        "Mathlib.MeasureTheory.Measure.Count"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Monotone.Monovary",
+      "blob": "ddfe459831e22ae8adabbe32c2f6860506260d4a",
+      "imports": [
+        "Mathlib.Data.Set.Operations",
+        "Mathlib.Order.Lattice"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.Preorder.Finsupp",
+      "blob": "f56840b8eb13c3bbc0cf843c51194943f64280ff",
+      "imports": [
+        "Mathlib.Data.Finsupp.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Probability.UniformOn",
+      "blob": "dde1c39b4d0397d7c11c58873e79b165ab064103",
+      "imports": [
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.MeasureTheory.Constructions.Pi",
+        "Mathlib.MeasureTheory.Measure.Count",
+        "Mathlib.Probability.ConditionalProbability"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.AlgebraTower",
+      "blob": "115298b1016d527450806833b24e6a0b8f4b9052",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Tower",
+        "Mathlib.LinearAlgebra.Basis.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Defs",
+      "blob": "2bff77320cba98ff3f865ea1c9407d08ea9b73c8",
+      "imports": [
+        "Mathlib.Algebra.Module.Submodule.Defs",
+        "Mathlib.Tactic.Abel"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Maps",
+      "blob": "2dd5b25132441b061b743ff3a1a87873636b9a53",
+      "imports": [
+        "Mathlib.Data.DFinsupp.Module",
+        "Mathlib.Order.KrullDimension",
+        "Mathlib.RingTheory.Ideal.Operations"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Nonunits",
+      "blob": "0c2acbd0278c37fae6b6055c878fe169064a5534",
+      "imports": [
+        "Mathlib.RingTheory.Ideal.Maximal"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Quotient.Operations",
+      "blob": "225f9102da25667f06fe021abc4fb895669d0880",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Subalgebra.Operations",
+        "Mathlib.Algebra.Ring.Fin",
+        "Mathlib.LinearAlgebra.Quotient.Basic",
+        "Mathlib.RingTheory.Ideal.Quotient.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Span",
+      "blob": "ab0d0df7f1a1c29ec6eb9588a3cc0cf2efdfde2a",
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Associated",
+        "Mathlib.Algebra.Ring.Idempotent",
+        "Mathlib.LinearAlgebra.Span.Basic",
+        "Mathlib.RingTheory.Ideal.Lattice",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Multiplicity",
+      "blob": "3738ea2d55ed6c98dbdbcdb898606bb75fa3a7c4",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.GroupWithZero.Associated",
+        "Mathlib.Algebra.Ring.Divisibility.Basic",
+        "Mathlib.Algebra.Ring.Int.Defs",
+        "Mathlib.Data.ENat.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Polynomial.Pochhammer",
+      "blob": "ae098f694678e6164839cf9645093c1acefae5c9",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Basic",
+        "Mathlib.Algebra.CharP.Defs",
+        "Mathlib.Algebra.Polynomial.Degree.Lemmas",
+        "Mathlib.Algebra.Polynomial.Eval.Algebra"
+      ]
+    },
+    {
+      "module": "Mathlib.SetTheory.Cardinal.NatCard",
+      "blob": "c238a719a3a6e4c027f8fd38d4743a7ed2e5c939",
+      "imports": [
+        "Mathlib.SetTheory.Cardinal.Finite"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Algebra.Subalgebra.Operations",
+      "blob": "99a49c9ac46b4025743385c0791e119363446678",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Subalgebra.Basic",
+        "Mathlib.Algebra.Ring.Action.Submonoid",
+        "Mathlib.RingTheory.Ideal.Maps"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Polynomial.Eval.Algebra",
+      "blob": "4d4a438317c98431c7885d8d98bde58c8dac7ce3",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Defs",
+        "Mathlib.Algebra.Polynomial.Eval.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.Fin",
+      "blob": "7e13865e99fa0a62b65498c68fabb1944bd5f778",
+      "imports": [
+        "Mathlib.Algebra.Ring.Equiv",
+        "Mathlib.Data.Fin.Tuple.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Dynamics.Minimal",
+      "blob": "8e8d8a55948231625885d811d967a3355e561dd3",
+      "imports": [
+        "Mathlib.Topology.Algebra.ConstMulAction"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Constructions.Pi",
+      "blob": "277c9469b38ac701ab451167095b926c20c14e5e",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Logic.Encodable.Pi",
+        "Mathlib.MeasureTheory.Group.Measure",
+        "Mathlib.MeasureTheory.MeasurableSpace.Pi"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Integral.Lebesgue.Map",
+      "blob": "251ec24fe6e155849e0627ed86e23cee2babcece",
+      "imports": [
+        "Mathlib.Dynamics.Ergodic.MeasurePreserving",
+        "Mathlib.MeasureTheory.Integral.Lebesgue.Add"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Count",
+      "blob": "ab77e21937e97de6aa2be990517b1ea3888f5456",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.Dirac",
+        "Mathlib.SetTheory.Cardinal.ENNReal"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Regular",
+      "blob": "e7f1eb7f5721a54da49f7f59edecb710cace5811",
+      "imports": [
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Basic",
+        "Mathlib.MeasureTheory.Group.MeasurableEquiv",
+        "Mathlib.Topology.MetricSpace.HausdorffDistance"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.KrullDimension",
+      "blob": "fdedd7636603f384c54fd1887c242ce8fba622d0",
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Int",
+        "Mathlib.Algebra.Order.SuccPred.WithBot",
+        "Mathlib.Data.ENat.Lattice",
+        "Mathlib.Order.Atoms",
+        "Mathlib.Order.RelSeries",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "Mathlib.Probability.ConditionalProbability",
+      "blob": "75bba5fe9df894afe037ddb03daf9d92ee13c033",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.Typeclasses.Probability",
+        "Mathlib.Tactic.CrossRefAttribute"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Lattice",
+      "blob": "ebaa0aa5f20212df39a4c1cc5e7165d688594d9a",
+      "imports": [
+        "Mathlib.Algebra.Module.Submodule.Lattice",
+        "Mathlib.RingTheory.Ideal.Defs",
+        "Mathlib.Tactic.NormNum.Inv",
+        "Mathlib.Tactic.NormNum.Pow"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Maximal",
+      "blob": "5d7eb16cfa983385cdb5447b64ee512268c857b4",
+      "imports": [
+        "Mathlib.RingTheory.Ideal.Prime",
+        "Mathlib.RingTheory.Ideal.Span"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Operations",
+      "blob": "e203e72157425402bc6fd6a96d09bb15bd276086",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Operations",
+        "Mathlib.Algebra.Group.Subgroup.ZPowers.Basic",
+        "Mathlib.Algebra.Module.BigOperators",
+        "Mathlib.Data.Fintype.Lattice",
+        "Mathlib.RingTheory.Coprime.Lemmas",
+        "Mathlib.RingTheory.Ideal.Basic",
+        "Mathlib.RingTheory.NonUnitalSubsemiring.Basic",
+        "Mathlib.Tactic.Order"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Quotient.Basic",
+      "blob": "cf606703c0e42ecc621a9fb70588c2e6741c8ba0",
+      "imports": [
+        "Mathlib.GroupTheory.QuotientGroup.Finite",
+        "Mathlib.LinearAlgebra.Quotient.Basic",
+        "Mathlib.RingTheory.Congruence.Basic",
+        "Mathlib.RingTheory.Ideal.Basic",
+        "Mathlib.RingTheory.Ideal.Quotient.Defs",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.ContinuousFunctionalCalculus",
+      "blob": "91e20a30ac91342ca7611a0106abc6ac31e91988",
+      "imports": [
+        "Aesop",
+        "Mathlib.Tactic.FunProp"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Group",
+      "blob": "69f637aea793cb7678e82dc6a45052976e6ca2b3",
+      "imports": [
+        "Mathlib.Algebra.Group.Commutator",
+        "Mathlib.Algebra.Order.Sub.Basic",
+        "Mathlib.Tactic.FailIfNoProgress",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.LinearCombination",
+      "blob": "f6d218b9c8661e1b815ce47ae0bd0b28754d5887",
+      "imports": [
+        "Mathlib.Tactic.LinearCombination.Lemmas",
+        "Mathlib.Tactic.Positivity.Core",
+        "Mathlib.Tactic.Ring.Compare"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Order.SuccPred.WithBot",
+      "blob": "369ba121bd735d11fad17e6b5e0210cd4d56e0e8",
+      "imports": [
+        "Mathlib.Algebra.Order.Monoid.Unbundled.WithTop",
+        "Mathlib.Algebra.Order.SuccPred",
+        "Mathlib.Order.SuccPred.WithBot"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.Action.Submonoid",
+      "blob": "cda62f11849669c395ea06457f06cd944bb8252c",
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Action.Defs",
+        "Mathlib.GroupTheory.GroupAction.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Data.ENat.Lattice",
+      "blob": "b9d43a031df0e33fbd32712bafe20c5d991afd2b",
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Defs",
+        "Mathlib.Data.ENat.Basic",
+        "Mathlib.Order.Lattice.Nat"
+      ]
+    },
+    {
+      "module": "Mathlib.GroupTheory.QuotientGroup.Finite",
+      "blob": "2289fe7e0bcb286e31aae984efc08bbc6dc486c7",
+      "imports": [
+        "Mathlib.Algebra.Group.Subgroup.Finite",
+        "Mathlib.Data.Finite.Prod",
+        "Mathlib.GroupTheory.QuotientGroup.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Logic.Encodable.Pi",
+      "blob": "37545ebd38539f0849442869c654de132dad2d44",
+      "imports": [
+        "Mathlib.Data.Vector.Basic",
+        "Mathlib.Logic.Equiv.Finset"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Group.MeasurableEquiv",
+      "blob": "2ef36ccd37be2f006205b420531b845764a006f0",
+      "imports": [
+        "Mathlib.MeasureTheory.Group.Arithmetic"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.MeasurableSpace.Pi",
+      "blob": "4137c0d7abecaa02ce61a05f0bc69525b92d816d",
+      "imports": [
+        "Mathlib.MeasureTheory.MeasurableSpace.Constructions",
+        "Mathlib.MeasureTheory.PiSystem"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Dirac",
+      "blob": "a773c3402a4c982aad7161722194a6d2b3218205",
+      "imports": [
+        "Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated",
+        "Mathlib.MeasureTheory.Measure.MutuallySingular",
+        "Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass",
+        "Mathlib.MeasureTheory.Measure.Typeclasses.Probability",
+        "Mathlib.MeasureTheory.Measure.Typeclasses.SFinite"
+      ]
+    },
+    {
+      "module": "Mathlib.Order.RelSeries",
+      "blob": "81e19339502fb4bed159f0041b3c611e8a5c7792",
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Nat",
+        "Mathlib.Algebra.Order.Group.Nat",
+        "Mathlib.Algebra.Order.Monoid.NatCast",
+        "Mathlib.Data.Fin.VecNotation",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Data.Fintype.Pigeonhole",
+        "Mathlib.Data.Fintype.Sigma",
+        "Mathlib.Data.Rel",
+        "Mathlib.Order.OrderIsoNat"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Coprime.Lemmas",
+      "blob": "6f47cd085daf754e357658196ca3e5cc1598cced",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Data.Fintype.Basic",
+        "Mathlib.Data.Int.GCD",
+        "Mathlib.RingTheory.Coprime.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Basic",
+      "blob": "4ddfab679349ff0793168d37208edd5448030cc6",
+      "imports": [
+        "Mathlib.Algebra.Field.IsField",
+        "Mathlib.Data.Fin.VecNotation",
+        "Mathlib.Data.Nat.Choose.Sum",
+        "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+        "Mathlib.RingTheory.Ideal.Maximal",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Prime",
+      "blob": "c19bef639068a28f78af7bd9307dda333a447f78",
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.NonZeroDivisors",
+        "Mathlib.RingTheory.Ideal.Lattice"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Quotient.Defs",
+      "blob": "352e9b336639a952b1a01a2bac77cdfdbe7e21d0",
+      "imports": [
+        "Mathlib.LinearAlgebra.Quotient.Defs",
+        "Mathlib.RingTheory.Congruence.Defs",
+        "Mathlib.RingTheory.Ideal.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.SetTheory.Cardinal.ENNReal",
+      "blob": "677a97fa4318ef28b5a87903fe3c40796f62863f",
+      "imports": [
+        "Mathlib.Data.Real.ENatENNReal",
+        "Mathlib.SetTheory.Cardinal.NatCard"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.LinearCombination.Lemmas",
+      "blob": "41de8b84433f292fd7a531320d33b82e6badcb09",
+      "imports": [
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Algebra.Order.Module.Defs",
+        "Mathlib.Data.Ineq",
+        "Mathlib.Tactic.ToAdditive"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Module",
+      "blob": "c894df925e9394ea4c755c95070a825ee5afc4cd",
+      "imports": [
+        "Lean.Meta.Tactic.NormCast",
+        "Mathlib.Algebra.Algebra.Tower",
+        "Mathlib.Algebra.BigOperators.GroupWithZero.Action",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Util.AtomM"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.NoncommRing",
+      "blob": "66735cdb5bc6aed0cfeb845ea034e94a012ab313",
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Defs",
+        "Mathlib.Tactic.Abel"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Field.IsField",
+      "blob": "f6a3085f7edbbb93e9247505cea850ce532698b6",
+      "imports": [
+        "Mathlib.Algebra.Field.Defs",
+        "Mathlib.Tactic.Common"
+      ]
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Finset",
+      "blob": "1ef5a0a23262ee51cfa4e4bf65f09066d11bcad3",
+      "imports": [
+        "Mathlib.Data.Finset.Sort",
+        "Mathlib.Logic.Equiv.Multiset"
+      ]
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.MutuallySingular",
+      "blob": "e5ce715eee3895efc47592e7f5e6d712487d235e",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.Restrict"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Coprime.Basic",
+      "blob": "f1db8a4060789eb11cadbfc516381ed3bdc1b236",
+      "imports": [
+        "Mathlib.Algebra.Group.Action.Units",
+        "Mathlib.Algebra.Group.Nat.Units",
+        "Mathlib.Algebra.GroupWithZero.Associated",
+        "Mathlib.Algebra.Ring.Divisibility.Basic",
+        "Mathlib.Algebra.Ring.Hom.Defs",
+        "Mathlib.Logic.Basic",
+        "Mathlib.Tactic.CrossRefAttribute",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.NormNum.BigOperators",
+      "blob": "1014da66c1f5acd80a5a0cad8b4630503f51e6f4",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Tactic.NormNum.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.NormNum.NatFactorial",
+      "blob": "e7bb3afd199ae78ca942d304b27631096db54665",
+      "imports": [
+        "Mathlib.Data.Nat.Factorial.Basic",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Rify",
+      "blob": "0c3f897c33ebe1d20c43a95d8190e856afd9cdc6",
+      "imports": [
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Qify",
+        "Mathlib.Tactic.Zify"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Ring.Compare",
+      "blob": "7d3f9da5a05e6a354ba554311294b38056a9bb05",
+      "imports": [
+        "Mathlib.Tactic.NormNum.Ineq",
+        "Mathlib.Tactic.Ring.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Affine",
+      "blob": "ba956772db9ebb49f0d385082fe894b0a977181d",
+      "imports": [
+        "Mathlib.LinearAlgebra.AffineSpace.AffineMap",
+        "Mathlib.LinearAlgebra.AffineSpace.Midpoint",
+        "Mathlib.Topology.Algebra.Group.Torsor"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Algebra.Equiv",
+      "blob": "63dbb8b84bdef7d5143c382905a0b6ef85d876d0",
+      "imports": [
+        "Mathlib.Topology.Algebra.Algebra",
+        "Mathlib.Topology.Algebra.Module.Equiv"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Equicontinuity",
+      "blob": "1fe6d377806af9ab462e3e5d045ef06c6564c50e",
+      "imports": [
+        "Mathlib.Topology.Algebra.UniformConvergence",
+        "Mathlib.Topology.UniformSpace.Equicontinuity"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.FilterBasis",
+      "blob": "421e9edbebe51091a708150337d2abaf98e6eb8b",
+      "imports": [
+        "Mathlib.Topology.Algebra.Module.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.InfiniteSum.Module",
+      "blob": "fd734dde59a7fc7f8d64d05c30705fb17cbf197b",
+      "imports": [
+        "Mathlib.Topology.Algebra.InfiniteSum.Constructions",
+        "Mathlib.Topology.Algebra.Module.Equiv"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.IsUniformGroup.Basic",
+      "blob": "8f8d8abf600ab13dae62df2966207ef24d3af92f",
+      "imports": [
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Topology.Algebra.Group.Quotient",
+        "Mathlib.Topology.Algebra.IsUniformGroup.Constructions",
+        "Mathlib.Topology.DiscreteSubset",
+        "Mathlib.Topology.UniformSpace.Compact",
+        "Mathlib.Topology.UniformSpace.CompleteSeparated",
+        "Mathlib.Topology.UniformSpace.HeineCantor",
+        "Mathlib.Topology.UniformSpace.UniformConvergence"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.MetricSpace.Lipschitz",
+      "blob": "8bddf1e17f0debcaf422125ba1f05622dae9c1ec",
+      "imports": [
+        "Mathlib.Topology.Algebra.Order.Field",
+        "Mathlib.Topology.MetricSpace.Lipschitz"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars",
+      "blob": "7c57f0b68852a31967f45b478619288534d81ecd",
+      "imports": [
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.Equiv",
+      "blob": "41e0872183e6e0fc0fb90395e57e5ecd2e6257b7",
+      "imports": [
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd",
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict"
+      ]
+    },
+    {
+      "module": "Mathlib.Logic.Equiv.Multiset",
+      "blob": "b8eba524c061a9553ea92ede49803f0959c86cdb",
+      "imports": [
+        "Mathlib.Data.Multiset.Sort",
+        "Mathlib.Logic.Equiv.List"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Qify",
+      "blob": "7ea740c45f01525af8fa216421dc5d99c946eaa1",
+      "imports": [
+        "Mathlib.Algebra.Order.Ring.Cast",
+        "Mathlib.Algebra.Order.Ring.Unbundled.Rat",
+        "Mathlib.Algebra.Ring.Rat",
+        "Mathlib.Data.Int.Cast.Lemmas",
+        "Mathlib.Tactic.ToAdditive"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Group.Torsor",
+      "blob": "6ac8dfab5b444c45f581ba541bf4dc6242634aeb",
+      "imports": [
+        "Mathlib.Algebra.Torsor.Basic",
+        "Mathlib.Topology.Algebra.Group.Defs",
+        "Mathlib.Topology.Algebra.Monoid"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.IsUniformGroup.Constructions",
+      "blob": "dd48b39c95f9eed1a23881a15251f06dfd89e9aa",
+      "imports": [
+        "Mathlib.Topology.Algebra.IsUniformGroup.Defs",
+        "Mathlib.Topology.UniformSpace.Pi",
+        "Mathlib.Topology.UniformSpace.UniformEmbedding"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd",
+      "blob": "e2445131faa582f4f15918e90a429b48c053b963",
+      "imports": [
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict",
+      "blob": "56ccf8a30b50bf8a3eade73819851ba93a8ec465",
+      "imports": [
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.FiniteDimension",
+      "blob": "384955324b6e02e0622e6e7a92d98511b39cb8c2",
+      "imports": [
+        "Mathlib.Analysis.LocallyConvex.BalancedCoreHull",
+        "Mathlib.Analysis.LocallyConvex.Bounded",
+        "Mathlib.Analysis.Normed.Module.Basic",
+        "Mathlib.Analysis.SpecificLimits.Normed",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.RingTheory.Finiteness.Cofinite",
+        "Mathlib.RingTheory.LocalRing.Basic",
+        "Mathlib.Topology.Algebra.Module.Complement",
+        "Mathlib.Topology.Algebra.Module.Determinant",
+        "Mathlib.Topology.Algebra.Module.ModuleTopology",
+        "Mathlib.Topology.Algebra.Module.Simple",
+        "Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional",
+        "Mathlib.Topology.Maps.Strict.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.LocallyConvex",
+      "blob": "e4cf4206fca136ef3f0ef2a4949d5310b463cc12",
+      "imports": [
+        "Mathlib.Analysis.Convex.PathConnected",
+        "Mathlib.Analysis.Convex.Topology",
+        "Mathlib.Tactic.CrossRefAttribute",
+        "Mathlib.Topology.Connected.LocallyPathConnected"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.Multilinear.Topology",
+      "blob": "bad87a10fb1fb8b30e327ac3281f9ff1cdaec55e",
+      "imports": [
+        "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+        "Mathlib.Topology.Algebra.Module.Equiv",
+        "Mathlib.Topology.Algebra.Module.Multilinear.Bounded",
+        "Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap",
+        "Mathlib.Topology.Algebra.Module.UniformConvergence",
+        "Mathlib.Topology.Algebra.SeparationQuotient.Section",
+        "Mathlib.Topology.Hom.ContinuousEvalConst"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.Spaces.UniformConvergenceCLM",
+      "blob": "7333c8e05c3273424f51513a843e1c9032b13183",
+      "imports": [
+        "Mathlib.Analysis.LocallyConvex.Bounded",
+        "Mathlib.Analysis.Normed.Field.Basic",
+        "Mathlib.Topology.Algebra.Algebra.Equiv",
+        "Mathlib.Topology.Algebra.Module.Equiv",
+        "Mathlib.Topology.Algebra.Module.UniformConvergence",
+        "Mathlib.Topology.Algebra.SeparationQuotient.Section",
+        "Mathlib.Topology.Hom.ContinuousEvalConst",
+        "Mathlib.Topology.UniformSpace.UniformConvergenceTopology"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.Star",
+      "blob": "0aff3206960564039402ebb0edda92ff28785f42",
+      "imports": [
+        "Mathlib.Algebra.Star.Module",
+        "Mathlib.Topology.Algebra.Module.Equiv",
+        "Mathlib.Topology.Algebra.Star"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Monoid.FunOnFinite",
+      "blob": "76da0aca0a4bc378599ab10db0aa619a6fd52d17",
+      "imports": [
+        "Mathlib.LinearAlgebra.Finsupp.Pi",
+        "Mathlib.Topology.Algebra.Monoid"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Ring.Ideal",
+      "blob": "dbae30242a535222e5c8e0b7f3cbe3d7da5eefdc",
+      "imports": [
+        "Mathlib.RingTheory.Ideal.Quotient.Defs",
+        "Mathlib.Topology.Algebra.Group.Quotient",
+        "Mathlib.Topology.Algebra.Ring.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.UniformConvergence",
+      "blob": "91346cd4ff64257ce482e128d2d73926161ccb95",
+      "imports": [
+        "Mathlib.Algebra.Module.Pi",
+        "Mathlib.Topology.Algebra.UniformMulAction",
+        "Mathlib.Topology.UniformSpace.UniformConvergenceTopology"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.UniformMulAction",
+      "blob": "88ca68e321b869e1ddc0fd3c7c47a6f97f8f7b52",
+      "imports": [
+        "Mathlib.Algebra.Module.Opposite",
+        "Mathlib.Topology.Algebra.IsUniformGroup.Defs",
+        "Mathlib.Topology.UniformSpace.Completion"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Bornology.Absorbs",
+      "blob": "9af4ae4a512a2ddf85f9d297d381e43ad8f8e08c",
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set",
+        "Mathlib.Algebra.Ring.Action.Pointwise.Set",
+        "Mathlib.Topology.Bornology.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Connected.PathConnected",
+      "blob": "9654cc6d77187a2a6436811f8093f5a9c6ef3b7e",
+      "imports": [
+        "Mathlib.Topology.Path"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+      "blob": "6c25b2c94354e59763d4c687223144db9a5f66c2",
+      "imports": [
+        "Mathlib.LinearAlgebra.Dimension.DivisionRing",
+        "Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+        "Mathlib.Tactic.IntervalCases"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Finsupp.Pi",
+      "blob": "e7b6192a1346f11ae3cbb32d5cdf0e2db90935f2",
+      "imports": [
+        "Mathlib.Algebra.Order.Group.Nat",
+        "Mathlib.LinearAlgebra.Finsupp.LSum",
+        "Mathlib.LinearAlgebra.Pi"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Finiteness.Cofinite",
+      "blob": "72a66a813a43ae45a1e2eb7d55aecbe96861799a",
+      "imports": [
+        "Mathlib.RingTheory.Noetherian.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.LocalRing.Basic",
+      "blob": "63430eac95cd99d02c6b061eaf783ec0650aa587",
+      "imports": [
+        "Mathlib.RingTheory.Ideal.Nonunits",
+        "Mathlib.RingTheory.LocalRing.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.Complement",
+      "blob": "83cc73d068d98293f3a8044217422406601518ee",
+      "imports": [
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent",
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient",
+        "Mathlib.Topology.Algebra.Module.Equiv"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.Determinant",
+      "blob": "4e5bb0f7ed40cd6621a798cc3a32818e0bea0b0f",
+      "imports": [
+        "Mathlib.LinearAlgebra.Determinant",
+        "Mathlib.Topology.Algebra.Module.Equiv"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.ModuleTopology",
+      "blob": "e0066ae0635c714d2edbc34ebc35d07ad007cf98",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Bilinear",
+        "Mathlib.Algebra.Group.Basic",
+        "Mathlib.RingTheory.Finiteness.Cardinality",
+        "Mathlib.Topology.Algebra.Module.Equiv"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.Multilinear.Bounded",
+      "blob": "1679430b89edc0843cbb6f1780e3295ac6a22de6",
+      "imports": [
+        "Mathlib.Analysis.LocallyConvex.Bounded",
+        "Mathlib.Topology.Algebra.Module.Multilinear.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.Simple",
+      "blob": "666cd3855f5ba7564b7db0d262842a6e8fea6fa3",
+      "imports": [
+        "Mathlib.RingTheory.SimpleModule.Basic",
+        "Mathlib.Topology.Algebra.Module.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.UniformConvergence",
+      "blob": "093a172afc1321f6af646259624b63abd4b35bdd",
+      "imports": [
+        "Mathlib.Analysis.LocallyConvex.Bounded",
+        "Mathlib.Topology.Algebra.FilterBasis",
+        "Mathlib.Topology.Algebra.UniformConvergence"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional",
+      "blob": "59c55a526734248772d5c34d6572c0354bc0f46a",
+      "imports": [
+        "Mathlib.RingTheory.Finiteness.Basic",
+        "Mathlib.Topology.Algebra.SeparationQuotient.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.SeparationQuotient.Section",
+      "blob": "90f662cd96a6f4f3c0dae026826c6f1cf4e8490d",
+      "imports": [
+        "Mathlib.Algebra.Module.Projective",
+        "Mathlib.LinearAlgebra.Basis.VectorSpace",
+        "Mathlib.Topology.Algebra.SeparationQuotient.Basic",
+        "Mathlib.Topology.Maps.OpenQuotient"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Connected.LocallyPathConnected",
+      "blob": "14d2f01fbdc4c39f3d6a44e09da16e821a2466bb",
+      "imports": [
+        "Mathlib.Topology.AlexandrovDiscrete",
+        "Mathlib.Topology.Connected.PathConnected"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.ContinuousMap.Algebra",
+      "blob": "0170d061412772387b6a63c93c543bb9fed61bb8",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Pi",
+        "Mathlib.Algebra.Algebra.Subalgebra.Basic",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic",
+        "Mathlib.Topology.Algebra.Ring.Basic",
+        "Mathlib.Topology.UniformSpace.CompactConvergence"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.ContinuousMap.CocompactMap",
+      "blob": "f884d6c7ee5c76e043e0d2eb067b26564a07ca05",
+      "imports": [
+        "Mathlib.Topology.ContinuousMap.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.GDelta.MetrizableSpace",
+      "blob": "148ea649ff4c6225616e0c6fa5cecae908ca0a69",
+      "imports": [
+        "Mathlib.Topology.Metrizable.Basic",
+        "Mathlib.Topology.Separation.GDelta"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Hom.ContinuousEvalConst",
+      "blob": "1ef561d14af745446190e95bf511ce9b03c849f1",
+      "imports": [
+        "Mathlib.Topology.Constructions"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Determinant",
+      "blob": "8c3b6d97e0749b1afda61a859df04a046509a6e3",
+      "imports": [
+        "Mathlib.LinearAlgebra.Dual.Basis",
+        "Mathlib.LinearAlgebra.FreeModule.StrongRankCondition",
+        "Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv",
+        "Mathlib.LinearAlgebra.GeneralLinearGroup.Basic",
+        "Mathlib.LinearAlgebra.Matrix.Basis",
+        "Mathlib.LinearAlgebra.Matrix.Dual",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.LinearAlgebra.Matrix.Reindex",
+        "Mathlib.LinearAlgebra.Matrix.ToLinearEquiv",
+        "Mathlib.RingTheory.Finiteness.Cardinality",
+        "Mathlib.RingTheory.SimpleRing.Matrix",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dimension.DivisionRing",
+      "blob": "2e6f917a2ce024df6575ccb3b68377ab31bd0f1e",
+      "imports": [
+        "Mathlib.LinearAlgebra.Basis.VectorSpace",
+        "Mathlib.LinearAlgebra.Dimension.Finite",
+        "Mathlib.LinearAlgebra.Dimension.RankNullity"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition",
+      "blob": "5ea999facd4c73517dd9ab3fb50ea445d3a50789",
+      "imports": [
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.Dimension.Subsingleton"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+      "blob": "e6cef9228083a7da5cc1a9e9e3dec00128a63daf",
+      "imports": [
+        "Mathlib.Algebra.Module.Projective",
+        "Mathlib.Algebra.NoZeroSMulDivisors.Basic",
+        "Mathlib.LinearAlgebra.Dimension.Finite",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+        "Mathlib.LinearAlgebra.Matrix.ToLin",
+        "Mathlib.RingTheory.Finiteness.Lattice"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Finiteness.Basic",
+      "blob": "3f21935a1d41da0598e44635bc1af8a167dc5017",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Tower",
+        "Mathlib.Algebra.Module.Shrink",
+        "Mathlib.Algebra.Order.Nonneg.Module",
+        "Mathlib.LinearAlgebra.Pi",
+        "Mathlib.LinearAlgebra.Quotient.Defs",
+        "Mathlib.RingTheory.Finiteness.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Finiteness.Cardinality",
+      "blob": "a97a315cef6e9055272ae4d471293eafb952cf80",
+      "imports": [
+        "Mathlib.Algebra.Module.Congruence.Defs",
+        "Mathlib.LinearAlgebra.Basis.Cardinality",
+        "Mathlib.LinearAlgebra.DFinsupp",
+        "Mathlib.LinearAlgebra.Isomorphisms",
+        "Mathlib.LinearAlgebra.StdBasis",
+        "Mathlib.RingTheory.Finiteness.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.LocalRing.Defs",
+      "blob": "9538400b1f4589161cb70ab43dd534000fa6e1e0",
+      "imports": [
+        "Mathlib.Algebra.Group.Units.Defs",
+        "Mathlib.Algebra.Ring.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Noetherian.Basic",
+      "blob": "e2457ce2c3363d29576ca8202ace38adf5e8ae9a",
+      "imports": [
+        "Mathlib.Algebra.Order.SuccPred.PartialSups",
+        "Mathlib.LinearAlgebra.Finsupp.Pi",
+        "Mathlib.LinearAlgebra.Quotient.Basic",
+        "Mathlib.RingTheory.Finiteness.Cardinality",
+        "Mathlib.RingTheory.Finiteness.Finsupp",
+        "Mathlib.RingTheory.Ideal.Prod",
+        "Mathlib.RingTheory.Noetherian.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.SimpleModule.Basic",
+      "blob": "9d011b5a840eda2d3ac96403795b9cd0dc407053",
+      "imports": [
+        "Mathlib.Algebra.DirectSum.Module",
+        "Mathlib.Algebra.NoZeroSMulDivisors.Basic",
+        "Mathlib.LinearAlgebra.DFinsupp",
+        "Mathlib.LinearAlgebra.Finsupp.Span",
+        "Mathlib.LinearAlgebra.Isomorphisms",
+        "Mathlib.LinearAlgebra.Projection",
+        "Mathlib.Order.Atoms.Finite",
+        "Mathlib.Order.CompactlyGenerated.Intervals",
+        "Mathlib.Order.JordanHolder",
+        "Mathlib.RingTheory.Ideal.Colon",
+        "Mathlib.RingTheory.Noetherian.Defs",
+        "Mathlib.SetTheory.Cardinal.NatCard"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.IntervalCases",
+      "blob": "322522024cf1b9b943902378ea2e7ac1ee9e6bb3",
+      "imports": [
+        "Mathlib.Data.Finset.Attr",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.AlexandrovDiscrete",
+      "blob": "1141cb4ba630baf2fa9be776b768d12150a20455",
+      "imports": [
+        "Mathlib.Data.Set.Image",
+        "Mathlib.Topology.Bases",
+        "Mathlib.Topology.Compactness.NhdsKer",
+        "Mathlib.Topology.Inseparable"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent",
+      "blob": "c71c38da9d1bff199cdf74542706e19fe2e12c6e",
+      "imports": [
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient",
+      "blob": "db51786e65a5db53ef259ed251cbcba76ff6d2b3",
+      "imports": [
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Module.Multilinear.Basic",
+      "blob": "e9e26963455cddd942b17b7b29378a5ba3e826eb",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.LinearAlgebra.Multilinear.Basic",
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.SeparationQuotient.Basic",
+      "blob": "a1816f2c3badd61036aa1897b958b01656698fc0",
+      "imports": [
+        "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.IndicatorConstPointwise",
+      "blob": "cb3c518d5e5009bd7b2551cfdb6700b838268085",
+      "imports": [
+        "Mathlib.Algebra.Notation.Indicator",
+        "Mathlib.Topology.Separation.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Instances.AddCircle.Real",
+      "blob": "b360e250d0d12bdee2fb4a55c63d99790198eefe",
+      "imports": [
+        "Mathlib.Topology.Connected.PathConnected",
+        "Mathlib.Topology.Instances.AddCircle.Defs",
+        "Mathlib.Topology.Instances.ZMultiples"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Module.Congruence.Defs",
+      "blob": "5c8216b2c4c28c62703a71158f5decf10cbd0896",
+      "imports": [
+        "Mathlib.Algebra.Module.Equiv.Defs",
+        "Mathlib.GroupTheory.Congruence.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Order.SuccPred.PartialSups",
+      "blob": "be021e32a91bc270d3f66e46642e2888ca345917",
+      "imports": [
+        "Mathlib.Algebra.Order.SuccPred",
+        "Mathlib.Order.PartialSups",
+        "Mathlib.Order.SuccPred.LinearLocallyFinite"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Basis.Cardinality",
+      "blob": "2e312c3745c929b0d9e9b906c6d7b961aa159782",
+      "imports": [
+        "Mathlib.LinearAlgebra.Basis.Defs",
+        "Mathlib.LinearAlgebra.LinearIndependent.Defs",
+        "Mathlib.LinearAlgebra.Span.Basic",
+        "Mathlib.SetTheory.Cardinal.Pigeonhole"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dimension.Constructions",
+      "blob": "b3f30440e9fa016ac167564f92d2ea54ec34fe5f",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+        "Mathlib.LinearAlgebra.Basis.Prod",
+        "Mathlib.LinearAlgebra.Dimension.Free",
+        "Mathlib.LinearAlgebra.TensorProduct.Basis"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dimension.Finite",
+      "blob": "955efc96d75ad7d01ded94d5866bb1931040ef8a",
+      "imports": [
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
+        "Mathlib.LinearAlgebra.Dimension.Subsingleton",
+        "Mathlib.LinearAlgebra.FreeModule.Finite.Basic",
+        "Mathlib.SetTheory.Cardinal.Cofinality.Ordinal"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dimension.RankNullity",
+      "blob": "b3575ffeac2e2a32143a0fd6ee3f45f68bc0ca05",
+      "imports": [
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.Dimension.Finite",
+        "Mathlib.LinearAlgebra.Isomorphisms",
+        "Mathlib.Logic.Equiv.Fin.Rotate"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dimension.Subsingleton",
+      "blob": "06d50a8fb21c56d004f5fb16f43f5929efa3d93c",
+      "imports": [
+        "Mathlib.LinearAlgebra.Dimension.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dual.Basis",
+      "blob": "e53f0baea62686945bb8057ed40067dcb48978f1",
+      "imports": [
+        "Mathlib.LinearAlgebra.Basis.Defs",
+        "Mathlib.LinearAlgebra.Dual.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.FiniteDimensional.Defs",
+      "blob": "36d8240417d671b2ca1d4e61f147975cf3a024d3",
+      "imports": [
+        "Mathlib.LinearAlgebra.Basis.VectorSpace",
+        "Mathlib.LinearAlgebra.Dimension.Free",
+        "Mathlib.RingTheory.SimpleRing.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.FreeModule.StrongRankCondition",
+      "blob": "6d6e235b90102714d0103dfadb5cdcfcc5f8eff6",
+      "imports": [
+        "Mathlib.LinearAlgebra.InvariantBasisNumber",
+        "Mathlib.RingTheory.FiniteType"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv",
+      "blob": "27ba036b5d0b8884e9eb3f9eee28c9adc27b8cb1",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Equiv",
+        "Mathlib.Algebra.Module.Projective",
+        "Mathlib.Algebra.Ring.Action.ConjAct",
+        "Mathlib.LinearAlgebra.Dual.Lemmas",
+        "Mathlib.LinearAlgebra.GeneralLinearGroup.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Basis",
+      "blob": "b1078913d0f0b9275d1989aa8f6379bf6e57f024",
+      "imports": [
+        "Mathlib.GroupTheory.GroupAction.Ring",
+        "Mathlib.LinearAlgebra.Basis.Submodule",
+        "Mathlib.LinearAlgebra.Matrix.Reindex",
+        "Mathlib.LinearAlgebra.Matrix.ToLin"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Dual",
+      "blob": "7cca7027e5c97ee325b61c37db59eebb0ea46f34",
+      "imports": [
+        "Mathlib.LinearAlgebra.DFinsupp",
+        "Mathlib.LinearAlgebra.Dual.Basis",
+        "Mathlib.LinearAlgebra.Matrix.ToLin"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+      "blob": "b3ea61392d1cea6611deddfcf2c1da7938f3d9e6",
+      "imports": [
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+        "Mathlib.LinearAlgebra.Matrix.Adjugate",
+        "Mathlib.LinearAlgebra.Matrix.Invertible",
+        "Mathlib.LinearAlgebra.Matrix.Kronecker",
+        "Mathlib.LinearAlgebra.Matrix.SemiringInverse",
+        "Mathlib.LinearAlgebra.Matrix.ToLin",
+        "Mathlib.LinearAlgebra.Matrix.Trace"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Reindex",
+      "blob": "4a4a01fbfa0961c47eb577f3346f7994cb240623",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.ToLinearEquiv",
+      "blob": "5aa01b1e6aa10ffbcfef920a8e58e61035f844ca",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs",
+        "Mathlib.LinearAlgebra.Matrix.Nondegenerate",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.LinearAlgebra.Matrix.ToLin",
+        "Mathlib.RingTheory.Localization.FractionRing",
+        "Mathlib.RingTheory.Localization.Integer"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Multilinear.Basic",
+      "blob": "c65bd76e461ac7d80207b626991b9cbf95e909e3",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Powerset",
+        "Mathlib.Algebra.BigOperators.Pi",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Finset.Sort",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Data.Fintype.Powerset",
+        "Mathlib.Data.FunLike.Group",
+        "Mathlib.Data.FunLike.Module",
+        "Mathlib.LinearAlgebra.Pi",
+        "Mathlib.Logic.Equiv.Fintype",
+        "Mathlib.Tactic.Abel"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.BigOperators.Group.Finset.Powerset",
+      "blob": "5bdd415f438b1513298d6efb12f47097526d4978",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Data.Finset.Powerset"
+      ]
+    },
+    {
+      "module": "Mathlib.Algebra.Ring.Action.ConjAct",
+      "blob": "e0789b764970c9d2d37c84aebacec929f205bfc3",
+      "imports": [
+        "Mathlib.Algebra.Ring.Action.Basic",
+        "Mathlib.GroupTheory.GroupAction.ConjAct"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Basis.Submodule",
+      "blob": "9675e3ef19ff73031699ff9ffdf5882a1fc3e531",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Basic",
+        "Mathlib.LinearAlgebra.Basis.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dimension.Basic",
+      "blob": "f6e875d4f717fc1b201b07a83b8e65ecf9963863",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Tower",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.LinearAlgebra.Basis.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dimension.Free",
+      "blob": "0f0b6dcf881b1e1246a9127e0f43f7352b32a541",
+      "imports": [
+        "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
+        "Mathlib.LinearAlgebra.FreeModule.Finite.Basic",
+        "Mathlib.RingTheory.AlgebraTower",
+        "Mathlib.SetTheory.Cardinal.Finsupp"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dimension.StrongRankCondition",
+      "blob": "142d9b679805fad09776456ea850699c0edfa534",
+      "imports": [
+        "Mathlib.LinearAlgebra.Basis.Basic",
+        "Mathlib.LinearAlgebra.Basis.Submodule",
+        "Mathlib.LinearAlgebra.Dimension.Finrank",
+        "Mathlib.LinearAlgebra.Dimension.Subsingleton",
+        "Mathlib.LinearAlgebra.InvariantBasisNumber"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Dual.Lemmas",
+      "blob": "580046e9239464ff8a973831bd195cc4e93fc4ba",
+      "imports": [
+        "Mathlib.Algebra.Module.LinearMap.DivisionRing",
+        "Mathlib.LinearAlgebra.Basis.Basic",
+        "Mathlib.LinearAlgebra.Dimension.ErdosKaplansky",
+        "Mathlib.LinearAlgebra.Dual.Basis",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.LinearAlgebra.FreeModule.Finite.Basic",
+        "Mathlib.LinearAlgebra.FreeModule.StrongRankCondition",
+        "Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber",
+        "Mathlib.LinearAlgebra.Projection",
+        "Mathlib.LinearAlgebra.SesquilinearForm.Basic",
+        "Mathlib.RingTheory.Finiteness.Projective",
+        "Mathlib.RingTheory.LocalRing.Basic",
+        "Mathlib.RingTheory.TensorProduct.Maps"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.FreeModule.Finite.Basic",
+      "blob": "f8947cfa58ba7ba62ec2998db19067637c14467a",
+      "imports": [
+        "Mathlib.LinearAlgebra.FreeModule.Basic",
+        "Mathlib.LinearAlgebra.Matrix.StdBasis",
+        "Mathlib.RingTheory.Finiteness.Cardinality"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.InvariantBasisNumber",
+      "blob": "61512f8a35ca17ddf3cab6a51e544fc574d96ff1",
+      "imports": [
+        "Mathlib.LinearAlgebra.Finsupp.Pi",
+        "Mathlib.RingTheory.Ideal.Quotient.Basic",
+        "Mathlib.RingTheory.Noetherian.Orzech",
+        "Mathlib.RingTheory.OrzechProperty",
+        "Mathlib.RingTheory.PrincipalIdealDomain"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Adjugate",
+      "blob": "6f4e185c30b71c0456eedc2ce671df792c615797",
+      "imports": [
+        "Mathlib.Algebra.Regular.Basic",
+        "Mathlib.GroupTheory.GroupAction.Ring",
+        "Mathlib.LinearAlgebra.Matrix.MvPolynomial",
+        "Mathlib.LinearAlgebra.Matrix.Polynomial",
+        "Mathlib.LinearAlgebra.Matrix.Symmetric"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+      "blob": "9f47c32c8ab7db3de8e5a201746f3b26357590f5",
+      "imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.Matrix.Block",
+        "Mathlib.GroupTheory.Perm.Fin",
+        "Mathlib.LinearAlgebra.Alternating.Basic",
+        "Mathlib.LinearAlgebra.Matrix.Notation",
+        "Mathlib.LinearAlgebra.Matrix.RowCol",
+        "Mathlib.LinearAlgebra.Matrix.SemiringInverse"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs",
+      "blob": "966882903956a887c6c8ba84b7ef722c63e34b5b",
+      "imports": [
+        "Mathlib.Algebra.Ring.Subring.Units",
+        "Mathlib.LinearAlgebra.GeneralLinearGroup.Basic",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Invertible",
+      "blob": "656fe672d4883b65dac62ee470a9cec4c114a21a",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.ConjTranspose",
+        "Mathlib.Tactic.Abel"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Kronecker",
+      "blob": "1d0818a91de942fd7f7d800678df9f1448d58543",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "Mathlib.LinearAlgebra.Matrix.Trace",
+        "Mathlib.RingTheory.TensorProduct.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Nondegenerate",
+      "blob": "c5e738e779ccc13553cb49ca0effb655f3e1d259",
+      "imports": [
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.LinearAlgebra.Matrix.Adjugate",
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.SemiringInverse",
+      "blob": "c88a6e455f8181c62bf5c3ae687296380b9eee4e",
+      "imports": [
+        "Mathlib.Algebra.Group.Embedding",
+        "Mathlib.Algebra.Module.End",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.GroupTheory.Perm.Option",
+        "Mathlib.GroupTheory.Perm.Sign",
+        "Mathlib.LinearAlgebra.Matrix.RowCol",
+        "Mathlib.Tactic.Abel"
+      ]
+    },
+    {
+      "module": "Mathlib.LinearAlgebra.Matrix.Trace",
+      "blob": "e35ad1c22381463a6ffac465e1e3c851858ddf29",
+      "imports": [
+        "Mathlib.Data.Matrix.Basis",
+        "Mathlib.Data.Matrix.Block",
+        "Mathlib.LinearAlgebra.Matrix.Notation",
+        "Mathlib.LinearAlgebra.Matrix.RowCol"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.IsometricSMul",
+      "blob": "a7c1d6541cb20439d7d449d7ad6c2750fa61bc28",
+      "imports": [
+        "Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic",
+        "Mathlib.Topology.Algebra.ConstMulAction",
+        "Mathlib.Topology.MetricSpace.Isometry",
+        "Mathlib.Topology.MetricSpace.Lipschitz"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Lipschitz",
+      "blob": "6907ca8a731bc4f93117c433f16bf390089c00cb",
+      "imports": [
+        "Mathlib.Order.Interval.Set.ProjIcc",
+        "Mathlib.Topology.Bornology.Hom",
+        "Mathlib.Topology.EMetricSpace.Lipschitz",
+        "Mathlib.Topology.Maps.Proper.Basic",
+        "Mathlib.Topology.MetricSpace.Basic",
+        "Mathlib.Topology.MetricSpace.Bounded"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Polish",
+      "blob": "ec205e848d4f8eabd112e1eb2c68327c0fac206a",
+      "imports": [
+        "Mathlib.Topology.MetricSpace.PiNat",
+        "Mathlib.Topology.Metrizable.CompletelyMetrizable",
+        "Mathlib.Topology.Sets.Opens"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Thickening",
+      "blob": "6718f1919ccf033ead3ca6c05e4f94c7d2e06981",
+      "imports": [
+        "Mathlib.Topology.MetricSpace.HausdorffDistance"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Metrizable.Real",
+      "blob": "3b7ab856aabc42f3abcbfc325f4be7d581931b91",
+      "imports": [
+        "Mathlib.Topology.MetricSpace.Basic",
+        "Mathlib.Topology.Metrizable.Basic",
+        "Mathlib.Topology.Order.MonotoneContinuity",
+        "Mathlib.Topology.Order.Real"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.OpenPartialHomeomorph.Continuity",
+      "blob": "c4da199a4c8c6757c5a9cfa48aff1ade7c6a0ec4",
+      "imports": [
+        "Mathlib.Topology.OpenPartialHomeomorph.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Order.Lattice",
+      "blob": "286f893712d3a93e4368e5ecb1d9dd85a7a9477e",
+      "imports": [
+        "Mathlib.Topology.Constructions",
+        "Mathlib.Topology.Order.OrderClosed"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Order.ProjIcc",
+      "blob": "dcc3ce3ef2f4eb6b1327e19eafb7863a900c3864",
+      "imports": [
+        "Mathlib.Order.Interval.Set.ProjIcc",
+        "Mathlib.Topology.Order.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Path",
+      "blob": "a265e1564203ad449a97303bafd7bc4fb06c9fdf",
+      "imports": [
+        "Mathlib.Topology.CompactOpen",
+        "Mathlib.Topology.Order.ProjIcc",
+        "Mathlib.Topology.UnitInterval"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Perfect",
+      "blob": "d84276ea78e025efde8e1ca475c62c4b4be00dd6",
+      "imports": [
+        "Mathlib.Topology.Separation.Regular"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Separation.GDelta",
+      "blob": "0a6c0a5fbd5982c374e67b4bf84e17e5ca6dcb6f",
+      "imports": [
+        "Mathlib.Topology.Compactness.Lindelof",
+        "Mathlib.Topology.Compactness.SigmaCompact",
+        "Mathlib.Topology.GDelta.Basic",
+        "Mathlib.Topology.Inseparable",
+        "Mathlib.Topology.Separation.Regular"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Sequences",
+      "blob": "2825cddf51a682c6035d5574de1ddb8e46f03afc",
+      "imports": [
+        "Mathlib.Topology.Defs.Sequences",
+        "Mathlib.Topology.Metrizable.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.UniformSpace.CompactConvergence",
+      "blob": "37a4ec960de3a4373041f2cca99e722b50490aa2",
+      "imports": [
+        "Mathlib.Topology.CompactOpen",
+        "Mathlib.Topology.Compactness.CompactlyCoherentSpace",
+        "Mathlib.Topology.Maps.Proper.Basic",
+        "Mathlib.Topology.UniformSpace.Compact",
+        "Mathlib.Topology.UniformSpace.UniformConvergenceTopology"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.UniformSpace.Completion",
+      "blob": "71b55c667e8fd1f071c428a8b1ad89026dc0d8b8",
+      "imports": [
+        "Mathlib.Topology.UniformSpace.AbstractCompletion"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.UniformSpace.Equicontinuity",
+      "blob": "047a4a4833d4d22032ab89b41d16e706699c44a0",
+      "imports": [
+        "Mathlib.Topology.UniformSpace.UniformConvergenceTopology"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.UniformSpace.HeineCantor",
+      "blob": "a3c9f8490f96b0056785997fc91987e11e587020",
+      "imports": [
+        "Mathlib.Topology.Algebra.Support",
+        "Mathlib.Topology.UniformSpace.Compact",
+        "Mathlib.Topology.UniformSpace.Equicontinuity"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.UniformSpace.UniformConvergenceTopology",
+      "blob": "0d4026c0018bbc9489e4f9e4e3b7e141a070fe15",
+      "imports": [
+        "Mathlib.Tactic.ApplyFun",
+        "Mathlib.Topology.Coherent",
+        "Mathlib.Topology.UniformSpace.Equiv",
+        "Mathlib.Topology.UniformSpace.Pi",
+        "Mathlib.Topology.UniformSpace.UniformApproximation"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Instances.RealVectorSpace",
+      "blob": "fefd3c27c8a03c5c10f808b72264af966458f0f5",
+      "imports": [
+        "Mathlib.Algebra.Module.Rat",
+        "Mathlib.Topology.Algebra.Module.Equiv",
+        "Mathlib.Topology.Instances.Rat"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Instances.Sign",
+      "blob": "ba17181b42b70306ecb405bcc88bf1ab0afab37e",
+      "imports": [
+        "Mathlib.Data.Sign.Defs",
+        "Mathlib.Topology.Order.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Instances.ZMultiples",
+      "blob": "5bfc1ccb037390646d899323e448233aab49c1bf",
+      "imports": [
+        "Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas",
+        "Mathlib.Algebra.Module.Submodule.Lattice",
+        "Mathlib.Topology.Algebra.IsUniformGroup.Basic",
+        "Mathlib.Topology.Algebra.Ring.Real",
+        "Mathlib.Topology.Metrizable.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Maps.Strict.Basic",
+      "blob": "8489dffef5bae0ea33a2ce6de6a44602e390d1ad",
+      "imports": [
+        "Mathlib.Data.Setoid.Basic",
+        "Mathlib.Topology.Constructions",
+        "Mathlib.Topology.Homeomorph.Quotient",
+        "Mathlib.Topology.Maps.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Algebra",
+      "blob": "7064d168835556e17d27239d4696d2795ca4acf0",
+      "imports": [
+        "Mathlib.Topology.Algebra.MulAction",
+        "Mathlib.Topology.Algebra.SeparationQuotient.Basic",
+        "Mathlib.Topology.Algebra.UniformMulAction",
+        "Mathlib.Topology.MetricSpace.Lipschitz",
+        "Mathlib.Topology.Order.LiminfLimsup"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.CantorScheme",
+      "blob": "0b9977d47176eb860b395b20c82d4c3c2d52719d",
+      "imports": [
+        "Mathlib.Topology.MetricSpace.PiNat"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Dilation",
+      "blob": "2158ba0b0054f0d6fe78c2babc70bd8f97d8a457",
+      "imports": [
+        "Mathlib.Data.FunLike.Basic",
+        "Mathlib.Topology.MetricSpace.Antilipschitz",
+        "Mathlib.Topology.MetricSpace.Isometry",
+        "Mathlib.Topology.MetricSpace.Lipschitz"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.DilationEquiv",
+      "blob": "b6eba13de0165edf561c83cac57c67f1339d88b6",
+      "imports": [
+        "Mathlib.Topology.MetricSpace.Dilation"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Equicontinuity",
+      "blob": "372b881acc63bea86f4cb9c902fcc7b854fb76aa",
+      "imports": [
+        "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+        "Mathlib.Topology.UniformSpace.Equicontinuity"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.HausdorffDistance",
+      "blob": "bc5626fe15264c7f40f61eabc293d066117328ab",
+      "imports": [
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Tactic.Finiteness",
+        "Mathlib.Topology.MetricSpace.IsometricSMul"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.PiNat",
+      "blob": "0ff0d4f59dbc780cdf2d396f2fa86eb68fb1550d",
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.FunctionSeries",
+        "Mathlib.Topology.Algebra.MetricSpace.Lipschitz",
+        "Mathlib.Topology.MetricSpace.HausdorffDistance",
+        "Mathlib.Topology.Order.ProjIcc",
+        "Mathlib.Topology.UnitInterval"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Metrizable.CompletelyMetrizable",
+      "blob": "cfa453081a70f2ccf87a5929e4a29568b0782497",
+      "imports": [
+        "Mathlib.Topology.MetricSpace.Gluing",
+        "Mathlib.Topology.Metrizable.Uniformity"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.OpenPartialHomeomorph.Basic",
+      "blob": "50b6c4a0363edef7dccd4a74c30174ee0c23a6b9",
+      "imports": [
+        "Mathlib.Topology.OpenPartialHomeomorph.Defs",
+        "Mathlib.Topology.PartialHomeomorph.Basic",
+        "Mathlib.Topology.Sets.Opens"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Sets.Opens",
+      "blob": "afc8e565fd3629f73756bfbb11bf1854388fe879",
+      "imports": [
+        "Mathlib.Data.Fintype.Option",
+        "Mathlib.Order.CompactlyGenerated.Basic",
+        "Mathlib.Order.Copy",
+        "Mathlib.Order.Hom.CompleteLattice",
+        "Mathlib.Topology.Compactness.Bases",
+        "Mathlib.Topology.ContinuousMap.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.UniformSpace.AbstractCompletion",
+      "blob": "83a6a2d541fafb57565abeeadd8f471baef497f5",
+      "imports": [
+        "Mathlib.Topology.UniformSpace.Equiv",
+        "Mathlib.Topology.UniformSpace.UniformEmbedding"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.UniformSpace.Equiv",
+      "blob": "a9ebab6a8e1bae351afd15596965c17325b1038c",
+      "imports": [
+        "Mathlib.Logic.Equiv.Fin.Basic",
+        "Mathlib.Topology.UniformSpace.Pi",
+        "Mathlib.Topology.UniformSpace.UniformEmbedding"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.UniformSpace.UniformApproximation",
+      "blob": "7f59c5c22b4f911cce57d000e222504266c53f36",
+      "imports": [
+        "Mathlib.Topology.UniformSpace.LocallyUniformConvergence"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.TensorProduct.Maps",
+      "blob": "ddf98d68e24918292c73d26e49562830d51bde37",
+      "imports": [
+        "Mathlib.Algebra.Algebra.RestrictScalars",
+        "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+        "Mathlib.Algebra.Module.Rat",
+        "Mathlib.RingTheory.TensorProduct.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.SetTheory.Cardinal.Cofinality.Ordinal",
+      "blob": "6935f1b23a243b5567bbdcec3c1a08c9e306bfd2",
+      "imports": [
+        "Mathlib.SetTheory.Cardinal.Arithmetic",
+        "Mathlib.SetTheory.Cardinal.Cofinality.Basic",
+        "Mathlib.SetTheory.Ordinal.FixedPoint"
+      ]
+    },
+    {
+      "module": "Mathlib.SetTheory.Cardinal.Finsupp",
+      "blob": "5eaf8a426849fe92d31c0b4e3ce4b12fa902eb59",
+      "imports": [
+        "Mathlib.Data.Finsupp.Basic",
+        "Mathlib.Data.Finsupp.Multiset",
+        "Mathlib.SetTheory.Cardinal.Arithmetic"
+      ]
+    },
+    {
+      "module": "Mathlib.SetTheory.Cardinal.Pigeonhole",
+      "blob": "a984c3e42cd348b5fb468131eb664f503e30c597",
+      "imports": [
+        "Mathlib.Data.Set.Finite.Lattice",
+        "Mathlib.SetTheory.Cardinal.Regular"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Bornology.Hom",
+      "blob": "ec0e72fe8d41e4f18324d1079f5c9c7943b0168d",
+      "imports": [
+        "Mathlib.Topology.Bornology.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Coherent",
+      "blob": "35e101e166914cd4593355ec7adedc604e368607",
+      "imports": [
+        "Mathlib.Topology.ContinuousOn",
+        "Mathlib.Topology.Defs.Sequences"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.CompactOpen",
+      "blob": "72358cfcca49fb9e41916f095309bc5f605d24ba",
+      "imports": [
+        "Mathlib.Topology.ContinuousMap.Basic",
+        "Mathlib.Topology.Hom.ContinuousEval",
+        "Mathlib.Topology.Separation.Regular"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Compactness.Bases",
+      "blob": "66309ba19d9a7328438713d43883e44287028c5d",
+      "imports": [
+        "Mathlib.Topology.Bases",
+        "Mathlib.Topology.Compactness.Compact"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Compactness.CompactlyCoherentSpace",
+      "blob": "47a4ad332bdbd487873c2b3fe9e5a6a0d4ef2849",
+      "imports": [
+        "Mathlib.Topology.Coherent",
+        "Mathlib.Topology.Compactness.Compact",
+        "Mathlib.Topology.Separation.Hausdorff"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Compactness.NhdsKer",
+      "blob": "9312e6b420b7de761219c8e15ccff0361aea45fc",
+      "imports": [
+        "Mathlib.Tactic.Peel",
+        "Mathlib.Topology.Compactness.Compact",
+        "Mathlib.Topology.NhdsKer"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Defs.Sequences",
+      "blob": "a2cefcb50f17b90c9cd1b2250c6c9de4966749f2",
+      "imports": [
+        "Mathlib.Order.Filter.AtTopBot.Defs",
+        "Mathlib.Topology.Defs.Filter"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Homeomorph.Quotient",
+      "blob": "20449935410a82dc713e3fdfa46957127c4155a8",
+      "imports": [
+        "Mathlib.Topology.Homeomorph.Lemmas"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Instances.AddCircle.Defs",
+      "blob": "1d16654533c69edd23863d6433c465614d44812f",
+      "imports": [
+        "Mathlib.Algebra.Order.Interval.Set.Group",
+        "Mathlib.Algebra.Order.ToIntervalMod",
+        "Mathlib.Algebra.Ring.AddAut",
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.GroupTheory.Divisible",
+        "Mathlib.GroupTheory.QuotientGroup.ModEq",
+        "Mathlib.Topology.Algebra.IsUniformGroup.Basic",
+        "Mathlib.Topology.Algebra.Order.Field",
+        "Mathlib.Topology.OpenPartialHomeomorph.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Instances.Real.Lemmas",
+      "blob": "fb67fbe9ca9a69b60820322ea78c6cd5dee00718",
+      "imports": [
+        "Mathlib.Algebra.Field.Periodic",
+        "Mathlib.Algebra.Field.Subfield.Basic",
+        "Mathlib.Algebra.Order.Monoid.Canonical.Basic",
+        "Mathlib.Topology.Algebra.InfiniteSum.Order",
+        "Mathlib.Topology.Algebra.Order.Archimedean",
+        "Mathlib.Topology.Algebra.Ring.Real"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.MetricSpace.Gluing",
+      "blob": "b2c1bb3b46eb8ae9a81f2fae72c07e1f70b4d79a",
+      "imports": [
+        "Mathlib.Order.ConditionallyCompleteLattice.Group",
+        "Mathlib.Topology.MetricSpace.Isometry"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.OpenPartialHomeomorph.Defs",
+      "blob": "c9563195b3dc36d26b54d38151040f7cec1bd5a4",
+      "imports": [
+        "Mathlib.Topology.PartialHomeomorph.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.PartialHomeomorph.Basic",
+      "blob": "065a60a32b12d08b2acc9d07929360c3e931dfb8",
+      "imports": [
+        "Mathlib.Topology.Homeomorph.Lemmas",
+        "Mathlib.Topology.PartialHomeomorph.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Ideal.Prod",
+      "blob": "97eda3d056ea003db1ccff0eedad31d659d191f7",
+      "imports": [
+        "Mathlib.RingTheory.Ideal.Maps"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Localization.FractionRing",
+      "blob": "1198a37fc342d4628185c1813dac6bff8be379f2",
+      "imports": [
+        "Mathlib.Algebra.Field.Equiv",
+        "Mathlib.Algebra.Field.Subfield.Basic",
+        "Mathlib.Algebra.Order.GroupWithZero.Submonoid",
+        "Mathlib.Algebra.Order.Ring.Int",
+        "Mathlib.Algebra.Ring.CompTypeclasses",
+        "Mathlib.RingTheory.Localization.Basic",
+        "Mathlib.RingTheory.SimpleRing.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Localization.Integer",
+      "blob": "673abe1debab8a1bcf587e536ccdbd9b692d3895",
+      "imports": [
+        "Mathlib.Algebra.Group.Pointwise.Set.Scalar",
+        "Mathlib.Algebra.Ring.Subsemiring.Basic",
+        "Mathlib.RingTheory.Localization.Defs"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Noetherian.Defs",
+      "blob": "2349fb89d4b146497401ef10a2126c7e8eda3813",
+      "imports": [
+        "Mathlib.Order.Filter.AtTopBot.Basic",
+        "Mathlib.RingTheory.Finiteness.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.Noetherian.Orzech",
+      "blob": "eb3f64234d857f965f10ee268d20fe99a4c25462",
+      "imports": [
+        "Mathlib.Algebra.Module.Submodule.IterateMapComap",
+        "Mathlib.Order.PartialSups",
+        "Mathlib.RingTheory.Noetherian.Basic",
+        "Mathlib.RingTheory.OrzechProperty"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.OrzechProperty",
+      "blob": "facc0d1a7bd74db9236f89d9e20dd3b91e1b2c31",
+      "imports": [
+        "Mathlib.Algebra.Module.TransferInstance",
+        "Mathlib.RingTheory.Finiteness.Cardinality"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.PrincipalIdealDomain",
+      "blob": "a3857b75db71ae803869bcad1c43908f6b47c900",
+      "imports": [
+        "Mathlib.Algebra.EuclideanDomain.Basic",
+        "Mathlib.Algebra.EuclideanDomain.Field",
+        "Mathlib.Algebra.GCDMonoid.Finset",
+        "Mathlib.RingTheory.Ideal.Nonunits",
+        "Mathlib.RingTheory.Ideal.Prod",
+        "Mathlib.RingTheory.Noetherian.UniqueFactorizationDomain"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.SimpleRing.Matrix",
+      "blob": "a2aa2796f017165a5a2d27a0688c57a396e98052",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.Ideal",
+        "Mathlib.RingTheory.SimpleRing.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.RingTheory.TensorProduct.Basic",
+      "blob": "3988c596cff296d44ebaf893d129c1066d79edcc",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Operations",
+        "Mathlib.Algebra.Star.TensorProduct",
+        "Mathlib.LinearAlgebra.TensorProduct.Tower",
+        "Mathlib.RingTheory.Adjoin.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.SetTheory.Cardinal.Arithmetic",
+      "blob": "4d4c9ea909db3d395dfe654e3a07e4cc5ffe110c",
+      "imports": [
+        "Mathlib.SetTheory.Cardinal.Aleph"
+      ]
+    },
+    {
+      "module": "Mathlib.SetTheory.Cardinal.Cofinality.Basic",
+      "blob": "945495351dc27fcb481bd878a74b223dc213ca18",
+      "imports": [
+        "Mathlib.Order.Cofinal",
+        "Mathlib.SetTheory.Cardinal.Basic"
+      ]
+    },
+    {
+      "module": "Mathlib.SetTheory.Cardinal.Regular",
+      "blob": "429805d88c6a31bb5cf9251c1e2ff326c136a2f0",
+      "imports": [
+        "Mathlib.SetTheory.Cardinal.Cofinality.Ordinal",
+        "Mathlib.SetTheory.Cardinal.Ordinal",
+        "Mathlib.SetTheory.Ordinal.FixedPoint",
+        "Mathlib.SetTheory.Ordinal.FundamentalSequence"
+      ]
+    },
+    {
+      "module": "Mathlib.SetTheory.Ordinal.FixedPoint",
+      "blob": "374961af0e9f5ec4a94f3eae04ab079ca3832dc4",
+      "imports": [
+        "Mathlib.Logic.Small.List",
+        "Mathlib.SetTheory.Ordinal.Enum",
+        "Mathlib.SetTheory.Ordinal.Exponential"
+      ]
+    },
+    {
+      "module": "Mathlib.Tactic.Peel",
+      "blob": "3cb70c70241a8392ee0e03e9b935a64d6dd0d4d8",
+      "imports": [
+        "Mathlib.Order.Filter.Basic",
+        "Mathlib.Tactic.Basic",
+        "Mathlib.Tactic.ToAdditive",
+        "Mathlib.Tactic.ToDual"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.Hom.ContinuousEval",
+      "blob": "fcab000f376bb0ac1e77000ab5d288aef4020ff5",
+      "imports": [
+        "Mathlib.Topology.ContinuousMap.Defs",
+        "Mathlib.Topology.Hom.ContinuousEvalConst"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.NhdsKer",
+      "blob": "8278230e1c10b3425dda4043731751b1552fbb98",
+      "imports": [
+        "Mathlib.Topology.Inseparable",
+        "Mathlib.Topology.NhdsSet"
+      ]
+    },
+    {
+      "module": "Mathlib.Topology.PartialHomeomorph.Defs",
+      "blob": "3cd827e68cc3152f7368c0a72f9dc83f2fcd63d0",
+      "imports": [
+        "Mathlib.Logic.Equiv.PartialEquiv",
+        "Mathlib.Topology.ContinuousOn"
+      ]
     }
   ],
   "cap_original_blob": "87465f9933746c39e3c49def7bd8f1447b89be5a",
@@ -1507,5 +5720,14 @@
     "Use linarith for positivity of epsilon / 3."
   ],
   "cap_candidate_native_verified": false,
-  "full_frontier_target_enabled": false
+  "full_frontier_target_enabled": false,
+  "checkpoint_parent": "1535d868b21c5236a2bf5541139b6e02fcbe966b",
+  "frontier_assembly_target_prepared": true,
+  "frontier_assembly_import_change": "Removed only BTierLeanTreeMirror.MMSM.CappedTightness from isolated Frontier header; no theorem/definition body changed.",
+  "frontier_original_blob": "ad9bc01b752f9212bcecbeb63011fa46a554e1aa",
+  "mathlib_recorded_edges": 6434,
+  "frontier_assembly_candidate_blob": "4b325a186094a3ba7ba3aa0385f0a4f95c9ec094",
+  "frontier_assembly_target": "+MMSMFoundationFrontier:leanArts",
+  "frontier_assembly_scope": "FRONTIER_ASSEMBLY_SCOPE.json",
+  "mathlib_tree": "5fec2b9caaef614e25e19b273d3e4870e07dfe25"
 }
