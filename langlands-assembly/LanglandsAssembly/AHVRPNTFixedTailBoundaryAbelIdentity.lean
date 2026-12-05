@@ -96,14 +96,11 @@ theorem boundaryAbelBlock_by_parts
         fixedTailStep b ((m + i + 2 : ℕ) : ℝ) •
           (boundaryL1 χ T (m + i + 1) - boundaryL1 χ T m) := by
   rw [boundaryAbelBlock, weightedIncrementBlock_by_parts]
-  rw [sub_eq_add_neg]
+  rw [sub_eq_add_neg, ← sum_neg_distrib]
   congr 1
   apply sum_congr rfl
   intro i hi
-  rw [← neg_smul]
-  congr 1
-  rw [neg_sub]
-  exact boundaryWeight_sub_succ b (m + i)
+  rw [← neg_smul, neg_sub, boundaryWeight_sub_succ]
 
 end AHVRPNTFixedTailBoundaryAbelIdentity
 end LanglandsAssembly
