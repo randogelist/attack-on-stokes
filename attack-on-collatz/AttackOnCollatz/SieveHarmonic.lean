@@ -180,12 +180,14 @@ theorem oddHarmonic_le_squarefree_product (z : ℕ) :
         (fun v _ _ => by dsimp [F]; positivity)
     _=∑ a ∈ D,∑ b ∈ starts z,F (a,b) :=
       Finset.sum_product D (starts z) F
+    _=∑ a ∈ D,(a : ℝ)⁻¹*squareReciprocalSum z := by
+      apply Finset.sum_congr rfl
+      intro a ha
+      unfold squareReciprocalSum
+      rw [Finset.mul_sum] <;> rfl
     _=_ := by
-      dsimp only [F]
-      unfold oddSquarefreeHarmonic squareReciprocalSum
-      change (∑ a ∈ D,∑ b ∈ starts z,
-        (a : ℝ)⁻¹*((b : ℝ)^2)⁻¹)=_
-      simp only [← Finset.mul_sum,Finset.sum_mul]
+      unfold oddSquarefreeHarmonic
+      rw [Finset.sum_mul]
 
 theorem oddHarmonic_le_twice_squarefree (z : ℕ) :
     oddHarmonic z≤2*oddSquarefreeHarmonic z := by

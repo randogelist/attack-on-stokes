@@ -11,3 +11,4 @@ import AttackOnCollatz.DyadicSieveTransfer
 import AttackOnCollatz.SieveEnergy
 import AttackOnCollatz.SieveCRT
 import AttackOnCollatz.SieveHarmonic
+import AttackOnCollatz.TwoInputFrontier
