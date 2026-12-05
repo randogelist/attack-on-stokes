@@ -90,7 +90,7 @@ theorem sharpGrandRHPlus_of_exactGrandRHPlus
 /-- Two-sided alignment identifies the two Grand-RH propositions. -/
 theorem sharpGrandRHPlus_iff_exactGrandRHPlus
     (A : SharpExactBiAlignment) :
-    GRAND_RH_PLUS sharpLanglandsFamily <->
+    GRAND_RH_PLUS sharpLanglandsFamily ↔
       GRAND_RH_PLUS exactLanglandsFamily := by
   constructor
   · exact exactGrandRHPlus_of_sharpGrandRHPlus A.sharpToExact
@@ -137,7 +137,7 @@ interchangeable, without asserting either proposition. -/
 structure SharpExactGrandRHEquivalenceAtlas
     (A : SharpExactBiAlignment) where
   familyEquivalence :
-    GRAND_RH_PLUS sharpLanglandsFamily <->
+    GRAND_RH_PLUS sharpLanglandsFamily ↔
       GRAND_RH_PLUS exactLanglandsFamily
 
 def sharpExactGrandRHEquivalenceAtlas
