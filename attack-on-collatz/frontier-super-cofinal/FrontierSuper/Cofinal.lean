@@ -20,7 +20,7 @@ theorem sigmaStar_onCircle : OnCircle sigmaStar := by
   unfold OnCircle sigmaStar
   have h : (4 / 5 : ℂ) - 1 = ((-(1 / 5 : ℝ)) : ℂ) := by
     norm_num
-  rw [h, Complex.norm_real]
+  rw [h, norm_neg, Complex.norm_real]
   norm_num
 
 def circleSup (J : Spectrum) (X m H Y : ℕ) : ℝ≥0∞ :=
