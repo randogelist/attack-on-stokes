@@ -32,7 +32,7 @@
       "FixedWindowVarianceRate"
     ],
     "arithmetic_normalization": "DERIVED_FROM_MASS_CONSERVATION_CANDIDATE",
-    "sieve_status": "ENERGY_PROOF_CANDIDATE_CRT_HARMONIC_OPEN",
+    "sieve_status": "ENERGY_AND_CRT_PROOF_CANDIDATES_HARMONIC_CUTOFF_OPEN",
     "b_tier_reduced": [
       "BalancedCoalescenceEstimate",
       "FixedWindowVarianceRate"
@@ -46,8 +46,8 @@
     },
     {
       "id": "M2",
-      "target": "Native validate exact energy; construct CRT row counts and harmonic absorption",
-      "status": "SIEVE_ENERGY_SOURCE_CANDIDATE_CRT_HARMONIC_OPEN"
+      "target": "Native validate exact energy and CRT; construct harmonic lower bound and scalar cutoff",
+      "status": "SIEVE_ENERGY_CRT_SOURCE_CANDIDATES_HARMONIC_CUTOFF_OPEN"
     },
     {
       "id": "M3",
@@ -56,7 +56,7 @@
     }
   ],
   "evidence": {
-    "source": "PREPARED_SIEVE_ENERGY_NOT_COMPILED",
+    "source": "PREPARED_SIEVE_CRT_NOT_COMPILED",
     "native_work": "EARLIER_REVISION_FAILED_NEW_REVISION_UNTESTED",
     "final_certification": "NONE",
     "database_admission": "NONE",
@@ -84,11 +84,11 @@
     ]
   },
   "latest_observed_submission": {
-    "id": "collatz-frontier-four-inputs-efa2350-e04-r4",
-    "source": "efa2350434351d732819a40fe19c88c776560861",
+    "id": "collatz-frontier-sieve-energy-1713204-e04-r5",
+    "source": "17132045c673e7ac3d129ffc78d0ac38832a5549",
     "worker": "leaner-e-04",
-    "target": "+AttackOnCollatz.FrontierNative:leanArts",
-    "scheduler_commit": "d1f34651c8bb6987177148c4bffa39f264924614",
+    "target": "+AttackOnCollatz.SieveEnergy:leanArts",
+    "scheduler_commit": "1b49be4fd6a85f402d8657e5afac3e445b87ef07",
     "evidence": "SUBMITTED_NO_RESULT_OBSERVED"
   },
   "additional_candidate_modules": [
@@ -104,9 +104,10 @@
     "AttackOnCollatz.FixedVarianceProvider",
     "AttackOnCollatz.FiniteSquareSieve",
     "AttackOnCollatz.DyadicSieveTransfer",
-    "AttackOnCollatz.SieveEnergy"
+    "AttackOnCollatz.SieveEnergy",
+    "AttackOnCollatz.SieveCRT"
   ],
   "rh_wrapper": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_frontier_reduced",
   "additional_native_target": "+AttackOnCollatz.DyadicSieveTransfer:leanArts",
-  "sieve_native_target": "+AttackOnCollatz.SieveEnergy:leanArts"
+  "sieve_native_target": "+AttackOnCollatz.SieveCRT:leanArts"
 }
