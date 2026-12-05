@@ -7,7 +7,11 @@ namespace LanglandsAssembly
 
 open Hypothesized
 
-/-- The aggregate target can retrieve the exact five native endpoint objects. -/
+/-- The complete copied A-Tierable input registry is available without the target. -/
+example : Nonempty ATierableAxiomEndpoints.AxiomEndpointBatch :=
+  HYPOTHESIZED_A_TIERABLE_AXIOM_ENDPOINTS
+
+/-- The aggregate target can retrieve the exact five historical endpoint objects. -/
 example : QQRHIdentification :=
   currentBatch.qqrh
 
@@ -30,26 +34,32 @@ example : AllSlopeQQRH :=
 example : CofinalSlopeQQRH :=
   standing_cofinalSlopeQQRH
 
-/-- The exact named Cayley package is present in the axiom endpoint registry. -/
+/-- H_XY and both Cayley packages are copied into the same input registry. -/
+example : ATierableAxiomEndpoints.HXYEndpointPackage :=
+  hxyAxiomEndpointPackage
+
+example : ATierableAxiomEndpoints.CayleyClosureEndpointPackage :=
+  cayleyClosureAxiomEndpointPackage
+
 example : ATierGrandRHStructural.CayleyAxiomEndpointPackage :=
   cayleyAxiomEndpointPackage
 
 example : ATierGrandRHStructural.IdentityPackage :=
   cayleyStructuralIdentities
 
-/-- The selected Dedekind family exposes its RH endpoint as a hypothesis. -/
+/-- The selected Dedekind family exposes its RH endpoint as an input hypothesis. -/
 example : DEDEKIND_RH dedekindRHEndpointFamily :=
   HYPOTHESIZED_DEDEKIND_RH
 
-/-- The selected family exposes the frozen GrandRH-plus endpoint as a hypothesis. -/
+/-- The selected family exposes the frozen GrandRH-plus target as a separate hypothesis. -/
 example : GRAND_RH_PLUS grandRHPlusFamily :=
   HYPOTHESIZED_GRAND_RH_PLUS
 
-/-- The native five and GrandRH-plus hypothesis are available as one object. -/
+/-- The historical five and GrandRH-plus target are available as one old object. -/
 example : Nonempty NativeGrandRHPlusBatch :=
   HYPOTHESIZED_NATIVE_ENDPOINTS_AND_GRAND_RH_PLUS
 
-/-- The complete native, Cayley, GrandRH-plus, and Dedekind-RH registry exists. -/
+/-- The full input-and-target registry keeps the A-Tierable subregistry explicit. -/
 example : Nonempty RegisteredAxiomEndpointBatch :=
   HYPOTHESIZED_REGISTERED_AXIOM_ENDPOINTS
 
@@ -87,8 +97,10 @@ example {F : LanglandsFamily}
     GRAND_RH_PLUS F :=
   LANGLANDS_COMPLETION_TO_GRAND_RH_PLUS lift.build
 
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_A_TIERABLE_AXIOM_ENDPOINTS
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINT_BATCH
-#print axioms LanglandsAssembly.ATierGrandRHStructural.cayleyAxiomEndpointPackage
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_HXY_ENDPOINT
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_CAYLEY_CLOSURE_PACKAGE
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_CAYLEY_STRUCTURAL_PACKAGE
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_CAYLEY_STRUCTURAL_IDENTITIES
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_RH
