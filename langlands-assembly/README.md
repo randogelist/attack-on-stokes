@@ -2,7 +2,8 @@
 
 Branch: `langlands-angle`
 
-This package now keeps two evidence layers separate.
+This package keeps A-Tier external identities and B-Tier conditional bridge
+objects visibly separate.
 
 ## A-Tier external theorem layer
 
@@ -27,16 +28,49 @@ HXY X Y := CancellationBudget.Admissible ⟨X, Y⟩
 and the adapter defines `H00 := HXY 0 0`. Therefore the zero-budget theorem is
 derived from the universal endpoint rather than introduced as a separate input.
 
-The proposition symbols and root theorem are visible external declarations
-because this compact package does not import the large historical closure.
-`ATierHXYAudit.lean` prints the dependency of the root and all derived
-specializations. The source package records FIX6 native PASS, exact-type PASS,
-and a standard-only theorem-level axiom audit. This newly extended branch
-revision has not yet received its own native work check.
+`ATierGrandRHStructural` supplies the pointwise Cayley and angular identities
+used to rewrite both `GRAND_RH_PLUS` and `DEDEKIND_RH` as zero-defect
+statements. The external dependencies remain visible in the audit modules.
+
+## Strengthened Dedekind--GrandRH bridge
+
+The exact reduced middle node is
+
+```lean
+FamilyCayleyZeroLoss A F ↔ DedekindCayleyZeroLoss A K
+```
+
+and the strengthening module proves
+
+```lean
+(GRAND_RH_PLUS F ↔ DEDEKIND_RH K) ↔
+  DedekindGrandRHCayleyBridge A K F
+```
+
+Three conditional forward routes are exposed:
+
+1. `PositiveDedekindCayleyReduction`: every family-zero defect is nonnegative
+   and dominated by a genuine Dedekind-zero defect;
+2. `DedekindRealPartZeroCover`: every family zero has the real part of a
+   genuine Dedekind zero, with `DedekindExactZeroCover` as a stronger variant;
+3. `FinitePositiveDedekindCayleyDecomposition`: every family-zero defect is a
+   finite positive linear combination of genuine Dedekind-zero defects.
+
+Each route factors through `DedekindCayleyTransport`. Together with the exact
+`DedekindSubfamilyEmbedding`, each yields
+
+```lean
+GRAND_RH_PLUS F ↔ DEDEKIND_RH K
+```
+
+The selected hypothesis package currently instantiates the positive-domination
+route and exposes the intermediate Cayley bridge explicitly. None of the cover,
+decomposition, transport, RH, or GrandRH statements is proved unconditionally
+by this source organization.
 
 ## B-Tier hypothesis assembly
 
-The existing compiler-facing B-Tier layer targets `LANGLANDS_COMPLETION`. It
+The compiler-facing B-Tier layer also targets `LANGLANDS_COMPLETION`. It
 mirrors the conclusion shapes of five project-native endpoints without
 importing their historical source closures:
 
@@ -51,9 +85,9 @@ five visible axioms and assembles them into
 `Hypothesized.nativeEndpointBatch`. This remains intentional hypothesis-mode
 source and is not promoted by the A-Tier H_XY adapter.
 
-`HypothesizedAudit.lean` prints the dependency of
-`Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINT_BATCH`, so a successful build cannot
-hide the five hypotheses.
+`HypothesizedObjects.lean` also registers one selected abstract Dedekind family
+and a visible `DEDEKIND_RH` endpoint hypothesis. The bridge package reuses that
+exact family instead of silently selecting a second Dedekind family.
 
 ## Conditional Langlands completion
 
@@ -82,5 +116,5 @@ The intended native command is `lake build LanglandsAssembly` from this folder.
 No Lean, Lake, kernel audit, or hashing is authorized in the assistant
 workspace. A native work pass checks the exact submitted source revision; it is
 not final certification, database admission, a fresh proof of the external
-A-Tier source theorem, proof of the five B-Tier hypotheses, or proof of
+A-Tier source theorem, proof of the B-Tier bridge hypotheses, or proof of
 `LANGLANDS_COMPLETION`.
