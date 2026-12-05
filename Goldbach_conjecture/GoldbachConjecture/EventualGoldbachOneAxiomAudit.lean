@@ -1,0 +1,8 @@
+import GoldbachConjecture.EventualGoldbachOneAxiomCandidate
+
+/-! Prepared audit requests only; no observed audit output. -/
+#print axioms GoldbachConjecture.BinaryFourierNativeCandidate.integer_cosine_orthogonality
+#print axioms GoldbachConjecture.BinaryFourierNativeCandidate.integral_binaryIntegrand
+#print axioms GoldbachConjecture.BinaryFourierNativeCandidate.binaryFourierSplit_native
+#print axioms GoldbachConjecture.EventualGoldbachOneAxiomCandidate.EVENTUAL_STRONG_GOLDBACH_OF_UNIVERSAL_RH_ONE_AXIOM
+#print axioms GoldbachConjecture.EventualGoldbachOneAxiomCandidate.GOLDBACH_WEIGHTED_QUARTER_MARGIN_OF_UNIVERSAL_RH_ONE_AXIOM
