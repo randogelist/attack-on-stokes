@@ -1,4 +1,4 @@
-import LanglandsAssembly.DedekindGrandRHStrengthening
+import LanglandsAssembly.DedekindGrandRHFullChain
 import LanglandsAssembly.HypothesizedObjects
 
 set_option autoImplicit false
@@ -21,9 +21,13 @@ family and supplies only the two still-open transfer bridges:
 * exact zero-preserving embedding of every datum of the registered Dedekind
   family into the selected Langlands family.
 
-The strengthening layer factors the positive reduction through the minimal
-Cayley-transport node and assembles an exact zero-loss equivalence before
-returning to the two RH statements.
+The full-chain layer factors the positive reduction through the minimal
+Cayley-transport node and exposes all three adjacent equivalences:
+
+`DEDEKIND_RH`
+  `↔ DedekindCayleyZeroLoss`
+  `↔ FamilyCayleyZeroLoss`
+  `↔ GRAND_RH_PLUS`.
 -/
 
 structure DedekindGrandRHBridgePackage where
@@ -82,14 +86,40 @@ theorem HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE :
     dedekindBridgeCayleyTransport
     dedekindGrandRHBridgePackage.subfamilyEmbedding
 
-/-- The assembled B-Tier equivalence for the selected families. -/
+/-- The selected package exposes the complete four-node equivalence chain. -/
+theorem HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN :
+    DedekindGrandRHFullEquivalenceChain
+      ATierGrandRHStructural.identities
+      dedekindBridgeFamily dedekindBridgeLanglandsFamily :=
+  FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN_OF_CAYLEY_BRIDGE
+    ATierGrandRHStructural.identities
+    dedekindBridgeFamily
+    dedekindBridgeLanglandsFamily
+    HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE
+
+/-- All adjacent links and the total composite, exposed in one theorem type. -/
+theorem HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_COMPONENTS :
+    (DEDEKIND_RH dedekindBridgeFamily ↔
+      DedekindCayleyZeroLoss
+        ATierGrandRHStructural.identities dedekindBridgeFamily) ∧
+    (DedekindCayleyZeroLoss
+        ATierGrandRHStructural.identities dedekindBridgeFamily ↔
+      FamilyCayleyZeroLoss
+        ATierGrandRHStructural.identities dedekindBridgeLanglandsFamily) ∧
+    (FamilyCayleyZeroLoss
+        ATierGrandRHStructural.identities dedekindBridgeLanglandsFamily ↔
+      GRAND_RH_PLUS dedekindBridgeLanglandsFamily) ∧
+    (DEDEKIND_RH dedekindBridgeFamily ↔
+      GRAND_RH_PLUS dedekindBridgeLanglandsFamily) :=
+  DedekindGrandRHFullEquivalenceChain.components
+    HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN
+
+/-- The assembled B-Tier endpoint equivalence, composed through the full chain. -/
 theorem HYPOTHESIZED_GRAND_RH_PLUS_IFF_DEDEKIND_RH :
     GRAND_RH_PLUS dedekindBridgeLanglandsFamily ↔
       DEDEKIND_RH dedekindBridgeFamily :=
-  GRAND_RH_PLUS_IFF_DEDEKIND_RH_OF_CAYLEY_TRANSPORT
-    ATierGrandRHStructural.identities
-    dedekindBridgeCayleyTransport
-    dedekindGrandRHBridgePackage.subfamilyEmbedding
+  DedekindGrandRHFullEquivalenceChain.grandRHPlus_iff_dedekindRH
+    HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN
 
 end Hypothesized
 end LanglandsAssembly
