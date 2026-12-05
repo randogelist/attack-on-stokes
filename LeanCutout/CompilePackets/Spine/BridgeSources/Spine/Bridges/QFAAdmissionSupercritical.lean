@@ -68,7 +68,7 @@ theorem lowCost_budget (hν : 0 < ν) (p : LHPath (euclidean d) ν a)
   unfold lowCost lowBudget
   rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
     ENNReal.ofReal_mul (pow_nonneg hK _)]
-  exact mul_le_mul_left' (gradient_lintegral_budget (euclidean d) hν hT p) _
+  exact mul_le_mul_right (gradient_lintegral_budget (euclidean d) hν hT p) _
 
 theorem lowCost_measurable (p : LHPath (euclidean d) ν a) (K : ℝ)
     {T : ℝ} (hT : 0 < T) :
@@ -90,7 +90,7 @@ theorem critical_split_ae (hd : 4 ≤ d)
   filter_upwards [he] with t ht
   have h := wholeSq_le_cutoff d (d-4) (p.1 t) hK
   rw [show d-4+2 = d-2 by omega] at h
-  exact h.trans (add_le_add (mul_le_mul_left' ht _) le_rfl)
+  exact h.trans (add_le_add (mul_le_mul_right ht _) le_rfl)
 
 /-- Necessary high-frequency concentration in deficit form. The
 selected path is independent of K, and the bound holds for every K. -/
@@ -125,7 +125,7 @@ theorem lowCost_bad_measure (hν : 0 < ν) (p : LHPath (euclidean d) ν a)
   calc
     _ ≤ (∫⁻ t in Ioo (0:ℝ) T, lowCost p K t) / ENNReal.ofReal (η/2) := h
     _ ≤ lowBudget d ν K a / ENNReal.ofReal (η/2) :=
-      div_le_div_right' (lowCost_budget hν p hK hT) _
+      ENNReal.div_le_div_right (lowCost_budget hν p hK hT) _
     _ = _ := by
       unfold lowBudget
       rw [← ENNReal.ofReal_div_of_pos hpos]
