@@ -36,16 +36,16 @@
     {
       "id": "M2",
       "target": "DynamicsScaleAbsorption and exact coalescence specialization",
-      "status": "FINITE_BUDGET_SOURCE_CANDIDATE_SCALAR_ABSORPTION_OPEN"
+      "status": "BALANCED_PERIODICITY_SOURCE_CANDIDATE_SCALAR_ABSORPTION_OPEN"
     },
     {
       "id": "M3",
-      "target": "SelbergFromRH, ChebyshevFromRH, ArithmeticAdapter",
-      "status": "OPEN"
+      "target": "Exact prime kernel reindexing, variance bound, weight normalization and RH adapters",
+      "status": "ARITHMETIC_WINDOW_BUDGET_B_TIER_KERNEL_SOURCE_CANDIDATE"
     }
   ],
   "evidence": {
-    "source": "REPAIR_CANDIDATE_PREPARED_NOT_COMPILED",
+    "source": "PREPARED_PERIODICITY_ARITHMETIC_WINDOW_NOT_COMPILED",
     "native_work": "EARLIER_REVISION_FAILED_NEW_REVISION_UNTESTED",
     "final_certification": "NONE",
     "database_admission": "NONE",
@@ -71,5 +71,17 @@
       "FiniteReindex",
       "PrefixIdentities"
     ]
-  }
+  },
+  "latest_observed_submission": {
+    "id": "collatz-frontier-dynamics-7ae31fd-e04-r2",
+    "source": "7ae31fd777effdff0753fbb340c7ec31d20337f2",
+    "worker": "leaner-e-04",
+    "target": "+AttackOnCollatz.DynamicsClosure:leanArts",
+    "scheduler_commit": "9fbe57ef96cec174440ec742e9f65082cef61358",
+    "evidence": "SUBMITTED_NO_RESULT_OBSERVED"
+  },
+  "additional_candidate_modules": [
+    "AttackOnCollatz.BalancedPeriodicity",
+    "AttackOnCollatz.ArithmeticWindow"
+  ]
 }

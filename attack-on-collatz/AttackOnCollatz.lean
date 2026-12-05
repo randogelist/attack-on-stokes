@@ -1,2 +1,4 @@
 import AttackOnCollatz.DynamicsClosure
 import AttackOnCollatz.ExistingEndpoints
+import AttackOnCollatz.BalancedPeriodicity
+import AttackOnCollatz.ArithmeticWindow
