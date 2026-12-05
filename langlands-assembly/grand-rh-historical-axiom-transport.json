@@ -1,0 +1,52 @@
+{
+  "schema": "grand-rh-historical-axiom-transport-v1",
+  "branch": "langlands-angle",
+  "classification": "CONDITIONAL_SOURCE_PREPARED_NATIVE_RESULT_UNVERIFIED",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.GrandRHArithmeticSkeletonAudit:leanArts",
+  "worker": "leaner-e-01",
+  "historical_inputs": {
+    "hvr": "ATierableAxiomEndpoints.hvrBernsteinEndpoint",
+    "ahvrpnt": "ATierableAxiomEndpoints.principalAHVRPNTEndpoint",
+    "principal_comparison": [
+      "ATierableAxiomEndpoints.qqrhEndpoint",
+      "ATierHXY.HXY_THREE_FUNCTION_SPACE_EQUIVALENCES"
+    ]
+  },
+  "primary_root": "LanglandsAssembly.GrandRHAxiomTransport.GRAND_RH_COMPLETED_FROM_REGISTERED_HVR",
+  "alternative_root": "LanglandsAssembly.GrandRHAxiomTransport.GRAND_RH_COMPLETED_FROM_REGISTERED_AHVRPNT",
+  "external_primary": [
+    "CompletedData",
+    "ExactCompletedCoverage",
+    "ExponentialTail",
+    "TaylorObstruction",
+    "AutomorphicHVRTransfer"
+  ],
+  "external_alternative": [
+    "CompletedData",
+    "ExactCompletedCoverage",
+    "CompletedPLSIData",
+    "AHVRPNTHeightOneLift"
+  ],
+  "derived": [
+    "positivePairs_iff_subexponential",
+    "positiveToeplitz_of_hvrTransfer",
+    "pairPositive_of_toeplitzPositiveAt",
+    "finiteArithmeticBound_of_hvr",
+    "positivePairs_of_circleMoments",
+    "positivePairs_at_of_unitaryOrbit",
+    "criticalLine_of_heightOne_match",
+    "heightOne_match_of_ahvrpnt",
+    "plsiConservation_of_ahvrpnt"
+  ],
+  "external_optional": [
+    "HerglotzProvider",
+    "L2 unitary multiplication construction",
+    "full Toeplitz converse",
+    "resolvent identity"
+  ],
+  "new_custom_axioms": 0,
+  "conditional_only": true,
+  "native_work_pass": false,
+  "final_certification": false
+}
