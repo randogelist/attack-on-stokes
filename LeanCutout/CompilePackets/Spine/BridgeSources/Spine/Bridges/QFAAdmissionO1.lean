@@ -73,7 +73,7 @@ theorem wholeSq_le_cutoff (d q : ℕ) (a : Field (euclidean d))
     _ = ENNReal.ofReal (K^q) * (∫⁻ ξ in L, density d 2 a ξ) :=
       lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
     _ ≤ ENNReal.ofReal (K^q) * wholeSq d 2 a := by
-      apply mul_le_mul_left'
+      apply mul_le_mul_right
       exact lintegral_mono' (Measure.restrict_le_self) le_rfl
 
 section Time
@@ -144,8 +144,12 @@ theorem QFA4_operator_of_gradientCalibration {ν T : ℝ} (hν : 0 < ν) (hT : 0
       ENNReal.ofReal (‖a‖^2 / (2*ν*T)) := by
   apply Q_le_of_mean (euclidean 4) (wholeSq 4 2) hT
   intro p
-  have h := (calibrated a p).filter_mono
-    (ae_mono (Measure.restrict_mono (fun _ ht => ht.1.le) le_rfl))
+  have hsub : Ioo (0 : ℝ) T ⊆ Ici 0 := fun _ ht => ht.1.le
+  have hmeasure : (volume : Measure ℝ).restrict (Ioo 0 T) ≤ volume.restrict (Ici 0) :=
+    Measure.restrict_mono hsub le_rfl
+  have h : ∀ᵐ t ∂volume.restrict (Ioo (0 : ℝ) T),
+      wholeSq 4 2 (p.1 t) ≤ ENNReal.ofReal (dissip (euclidean 4) p.2.grad t) :=
+    (calibrated a p).filter_mono (ae_mono hmeasure)
   calc
     (∫⁻ t in Ioo (0:ℝ) T, wholeSq 4 2 (p.1 t)) ≤
         ∫⁻ t in Ioo (0:ℝ) T, ENNReal.ofReal (dissip (euclidean 4) p.2.grad t) :=
