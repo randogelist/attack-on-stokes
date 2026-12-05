@@ -1,0 +1,161 @@
+{
+  "schema": "stokes-unified-mmsm-mathlib-foundation-v1",
+  "status": "PARTIAL_STATIC_SOURCE_CLOSURE_UNCOMPILED",
+  "source_base": "00ac8fe5e6a957d1296d4c07e233c5c60628a37a",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "lean_toolchain": "leanprover/lean4:v4.33.0",
+  "provider_observed": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "scope": "MMSM Common, Window, Action; excludes PrefixTightness, CappedTightness and full Frontier",
+  "roots": [
+    "Mathlib.Data.Real.Basic",
+    "Mathlib.MeasureTheory.Measure.Typeclasses.Probability",
+    "Mathlib.MeasureTheory.Measure.MeasureSpace",
+    "Mathlib.MeasureTheory.Measure.NullMeasurable",
+    "Mathlib.Analysis.SpecificLimits.Basic",
+    "Mathlib.Topology.Order.MonotoneConvergence",
+    "Mathlib.Algebra.Field.GeomSum",
+    "Mathlib.Topology.Algebra.InfiniteSum.ENNReal"
+  ],
+  "retained_source_manifests": [
+    "LeanCutout/MathlibNative/Nativizer04Measure/MANIFEST.json",
+    "LeanCutout/Nativizer06/ProbabilityStage/SOURCE_MANIFEST.json",
+    "NativeMathlib/Nativizer05/MeasureStage/closure.json",
+    "NativeMathlib/Nativizer05/closure.json"
+  ],
+  "retained_source_trees": [
+    "37b381a316c2afd7a7b0a7efafdceaa4b9f6c10e",
+    "5962616f0878bf35d2d6f3898b1a2fdd780265d7",
+    "df27dedd667a56a95ac267e9d28d3955fe88573c"
+  ],
+  "source_union_modules": 1149,
+  "matched_duplicate_occurrences": 1341,
+  "new_upstream_modules": 20,
+  "module_count": 1169,
+  "mathlib_tree": "12bf280ce7e1a20ce4dfb170f8dddf5331032ef9",
+  "pending": [
+    "Mathlib.Algebra.BigOperators.Expect",
+    "Mathlib.Algebra.BigOperators.NatAntidiagonal",
+    "Mathlib.Algebra.BigOperators.Ring.List",
+    "Mathlib.Algebra.Group.Action.Prod",
+    "Mathlib.Algebra.GroupWithZero.Center",
+    "Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic",
+    "Mathlib.Algebra.GroupWithZero.ULift",
+    "Mathlib.Algebra.Module.Equiv.Defs",
+    "Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite",
+    "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Multiset",
+    "Mathlib.Algebra.Order.BigOperators.Ring.List",
+    "Mathlib.Algebra.Order.Interval.Finset.Basic",
+    "Mathlib.Algebra.Order.Nonneg.Floor",
+    "Mathlib.Algebra.Ring.Center",
+    "Mathlib.Algebra.Ring.Centralizer",
+    "Mathlib.Algebra.Ring.GeomSum",
+    "Mathlib.Algebra.Ring.Submonoid.Basic",
+    "Mathlib.Algebra.Ring.ULift",
+    "Mathlib.Data.Finsupp.Ext",
+    "Mathlib.Data.Finsupp.Indicator",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Fintype.Sigma",
+    "Mathlib.Data.FunLike.Module",
+    "Mathlib.Data.Multiset.Antidiagonal",
+    "Mathlib.Data.Multiset.Sections",
+    "Mathlib.Data.Nat.Factorial.BigOperators",
+    "Mathlib.Data.Rat.Encodable",
+    "Mathlib.Data.Real.Pointwise",
+    "Mathlib.Data.Set.BoolIndicator",
+    "Mathlib.Data.Set.Functor",
+    "Mathlib.GroupTheory.Submonoid.Center",
+    "Mathlib.GroupTheory.Subsemigroup.Centralizer",
+    "Mathlib.Order.ConditionallyCompleteLattice.Group",
+    "Mathlib.Order.Lattice.Nat",
+    "Mathlib.Order.OrderIsoNat",
+    "Mathlib.Order.SetAccumulate",
+    "Mathlib.Order.UpperLower.Closure",
+    "Mathlib.Order.UpperLower.Fibration",
+    "Mathlib.SetTheory.Cardinal.ENat",
+    "Mathlib.SetTheory.Cardinal.ToNat",
+    "Mathlib.Tactic.ApplyFun",
+    "Mathlib.Tactic.Order.CollectFacts",
+    "Mathlib.Tactic.Order.Graph.Basic",
+    "Mathlib.Tactic.Order.Graph.Tarjan",
+    "Mathlib.Tactic.Order.Preprocessing",
+    "Mathlib.Tactic.Order.ToInt",
+    "Mathlib.Topology.Algebra.Algebra",
+    "Mathlib.Topology.Algebra.InfiniteSum.Constructions",
+    "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+    "Mathlib.Topology.Instances.EReal.Lemmas",
+    "Mathlib.Topology.Instances.Rat",
+    "Mathlib.Topology.MetricSpace.Isometry",
+    "Mathlib.Topology.Ultrafilter",
+    "Mathlib.Topology.UniformSpace.DiscreteUniformity"
+  ],
+  "new_source_batches": [
+    "provenance/BATCH_01.json",
+    "provenance/BATCH_02.json"
+  ],
+  "receiver_source": [
+    {
+      "path": "BTierLeanTreeMirror/MMSM/Action.lean",
+      "blob": "c8f178529bdcfbc25b30d33c5f7d930af75ec385"
+    },
+    {
+      "path": "BTierLeanTreeMirror/MMSM/Common.lean",
+      "blob": "5c5c212f4919cb33fad89197cefa8e387f4fe1bb"
+    },
+    {
+      "path": "BTierLeanTreeMirror/MMSM/Window.lean",
+      "blob": "bd2cbfc9b33edb0c8046903a2b724c15b0ae9017"
+    },
+    {
+      "path": "BTierLeanTreeMirror/NativeImports/Nativizer02/ConstructorCore.lean",
+      "blob": "3e8ae0b809aa1d7190dd155a82d8363f7359480b"
+    },
+    {
+      "path": "BTierLeanTreeMirror/NativeImports/Nativizer02/CountableCore.lean",
+      "blob": "2c6a6a8d7c3d1e929b775e56ac5eb268ca95891c"
+    },
+    {
+      "path": "BTierLeanTreeMirror/NativeImports/Nativizer02/HullCore.lean",
+      "blob": "d06560d93e548ed3ac6b86019ea32a987352746e"
+    },
+    {
+      "path": "BTierLeanTreeMirror/NativeImports/Nativizer02/InducedCore.lean",
+      "blob": "7ef0aae646cc700cd6f650ce20eb75e1f4736ac3"
+    },
+    {
+      "path": "BTierLeanTreeMirror/NativeImports/Nativizer02/LICENSE",
+      "blob": "8dada3edaf50dbc082c9a125058f25def75e625a"
+    },
+    {
+      "path": "BTierLeanTreeMirror/NativeImports/Nativizer02/LimitCore.lean",
+      "blob": "ab337a29ef08e6e3138b1c10fe5016ae3ce2bbb2"
+    },
+    {
+      "path": "BTierLeanTreeMirror/NativeImports/Nativizer02/MeasureFoundation.lean",
+      "blob": "01f24d1b3f951283e16a955fb9cff92224985456"
+    },
+    {
+      "path": "BTierLeanTreeMirror/NativeImports/Nativizer02/ProbabilityMass.lean",
+      "blob": "e6c1d9cda586561a2e703099857a6b564ac8bbe0"
+    },
+    {
+      "path": "BTierLeanTreeMirror/NativeImports/Nativizer02/SeriesCore.lean",
+      "blob": "4f757a668af74bd862fb7f259d2d9bc2bb0a7bb1"
+    },
+    {
+      "path": "BTierLeanTreeMirror/NativeImports/Nativizer05/IndexedSetCore.lean",
+      "blob": "294b44eabcfe9c979b87d4ea44d5395ec27c2d3e"
+    },
+    {
+      "path": "BTierLeanTreeMirror/NativeImports/Nativizer05/LICENSE",
+      "blob": "8dada3edaf50dbc082c9a125058f25def75e625a"
+    },
+    {
+      "path": "BTierLeanTreeMirror/NativeImports/Nativizer05/MeasureWindow.lean",
+      "blob": "86f8228af966f6f4e4c1a09776ac081a842cb538"
+    }
+  ],
+  "receiver_entry": "MMSMFoundation.lean",
+  "native_compile": "NOT_REQUESTED",
+  "live_rewired": false,
+  "external_boundary": "Non-Mathlib packages remain at the MMSM lock; recorded combined graph covers Mathlib edges only."
+}

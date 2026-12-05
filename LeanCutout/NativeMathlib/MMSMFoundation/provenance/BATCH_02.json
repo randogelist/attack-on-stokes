@@ -1,0 +1,92 @@
+[
+  {
+    "module": "Mathlib.Algebra.BigOperators.Finsupp.Basic",
+    "blob": "927d687ccb9b31b3c1721130116f81843db65e6e",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+      "Mathlib.Algebra.BigOperators.Pi",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Algebra.Group.Submonoid.BigOperators",
+      "Mathlib.Data.Finsupp.Ext",
+      "Mathlib.Data.Finsupp.Indicator"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.BigOperators.Group.Finset.Pi",
+    "blob": "66b1a277efd624fc88ac4491da87cadbdc18f65c",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+      "Mathlib.Data.Fintype.Pi"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.BigOperators.Ring.Multiset",
+    "blob": "00f86031268edc6128b9450bda8467cf08140ccd",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Multiset.Basic",
+      "Mathlib.Algebra.BigOperators.Ring.List",
+      "Mathlib.Data.Multiset.Antidiagonal",
+      "Mathlib.Data.Multiset.Sections"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.BigOperators.WithTop",
+    "blob": "cb2d1f21249e1a7dc4bd57a55b1c53b77fb8fc59",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.GroupWithZero.Finset",
+      "Mathlib.Algebra.Order.Ring.WithTop"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Center",
+    "blob": "e70bb00a9141c75de2c2be5badf2047ef25d71d0",
+    "imports": [
+      "Mathlib.Algebra.Group.Invertible.Basic",
+      "Mathlib.Algebra.Notation.Prod",
+      "Mathlib.Data.Set.Basic",
+      "Mathlib.Util.Delaborators"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Commute.Hom",
+    "blob": "c545848c1f007b73c108aa19aade55fae246769e",
+    "imports": [
+      "Mathlib.Algebra.Group.Commute.Defs",
+      "Mathlib.Algebra.Group.Hom.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Submonoid.DistribMulAction",
+    "blob": "4e53d3fcfeeda7e6e0482be87eb191d862acc5ce",
+    "imports": [
+      "Mathlib.Algebra.Group.Submonoid.MulAction",
+      "Mathlib.Algebra.GroupWithZero.Action.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Subsemigroup.Membership",
+    "blob": "0156b75d59eabad5b8876f2dfc2ac86062b1a182",
+    "imports": [
+      "Mathlib.Algebra.Group.Subsemigroup.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Subsemigroup.Operations",
+    "blob": "76075f246abc0375a5697ebee380b56a30d05fe6",
+    "imports": [
+      "Mathlib.Algebra.Group.Prod",
+      "Mathlib.Algebra.Group.Subsemigroup.Basic",
+      "Mathlib.Algebra.Group.TypeTags.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Action.Basic",
+    "blob": "0c3ecd9f75ad478ce3a768678399b2945008b765",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.End",
+      "Mathlib.Algebra.Group.Action.Prod",
+      "Mathlib.Algebra.GroupWithZero.Action.Defs",
+      "Mathlib.Algebra.GroupWithZero.Prod"
+    ]
+  }
+]

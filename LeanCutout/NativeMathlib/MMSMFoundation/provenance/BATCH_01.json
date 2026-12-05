@@ -1,0 +1,103 @@
+[
+  {
+    "module": "Mathlib.Algebra.Field.GeomSum",
+    "blob": "506e6aaaa6b713b34d5bd967021b36ccb8717095",
+    "imports": [
+      "Mathlib.Algebra.Field.Basic",
+      "Mathlib.Algebra.Ring.GeomSum"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Order.MonotoneConvergence",
+    "blob": "d74c618daea0800b6b13ecff92885731bc2c22df",
+    "imports": [
+      "Mathlib.Topology.Order.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.InfiniteSum.Real",
+    "blob": "32b87fa4ac3121786c310fa7b31ef263de567d13",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Intervals",
+      "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
+      "Mathlib.Topology.Algebra.InfiniteSum.Order"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.NNReal.Basic",
+    "blob": "06bdfc1b60931d0d822c7ba011330b7ca0c067b1",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Expect",
+      "Mathlib.Algebra.BigOperators.Finsupp.Basic",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+      "Mathlib.Algebra.Order.Field.Canonical",
+      "Mathlib.Algebra.Order.Nonneg.Floor",
+      "Mathlib.Data.NNReal.Defs",
+      "Mathlib.Data.Real.Pointwise",
+      "Mathlib.Order.ConditionallyCompleteLattice.Group",
+      "Mathlib.Order.Lattice.Nat"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Defs.Filter",
+    "blob": "727d0eed71d4e346387c61bace4d5379229719f9",
+    "imports": [
+      "Mathlib.Data.Setoid.Basic",
+      "Mathlib.Order.Filter.Defs",
+      "Mathlib.Tactic.IrreducibleDef",
+      "Mathlib.Tactic.ToAdditive",
+      "Mathlib.Topology.Defs.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Defs.Ultrafilter",
+    "blob": "e18cb8197d2285e6b0650d50f31cef57bb846c35",
+    "imports": [
+      "Mathlib.Data.Set.Lattice",
+      "Mathlib.Order.Filter.Ultrafilter.Defs",
+      "Mathlib.Topology.Defs.Basic",
+      "Mathlib.Topology.Defs.Filter"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Closure",
+    "blob": "a69a307267e848f22ccfaa635da7458ef512f9db",
+    "imports": [
+      "Mathlib.Order.Filter.Lift",
+      "Mathlib.Topology.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.InfiniteSum.Order",
+    "blob": "b4f1deac691bc893b3056879276aee865a530b6c",
+    "imports": [
+      "Mathlib.Algebra.Order.Archimedean.Basic",
+      "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+      "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+      "Mathlib.Topology.Algebra.Order.Field",
+      "Mathlib.Topology.Order.MonotoneConvergence"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.InfiniteSum.Ring",
+    "blob": "e35bbff9e5feaa71d0cb229fa5f9ec6ffbf2be65",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.NatAntidiagonal",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Algebra.Ring.GeomSum",
+      "Mathlib.Topology.Algebra.GroupWithZero",
+      "Mathlib.Topology.Algebra.InfiniteSum.Constructions",
+      "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+      "Mathlib.Topology.Algebra.Ring.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.ENat.Pow",
+    "blob": "b008843be24cacc3efdacff37de0805830df92e9",
+    "imports": [
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Pow",
+      "Mathlib.Data.ENat.Basic"
+    ]
+  }
+]
