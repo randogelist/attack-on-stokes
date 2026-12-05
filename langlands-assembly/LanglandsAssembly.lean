@@ -8,6 +8,7 @@ import LanglandsAssembly.GrandRHEquivalencesAudit
 import LanglandsAssembly.HypothesizedAudit
 import LanglandsAssembly.PotentiallyATierableGrandRHClosureAudit
 import LanglandsAssembly.PotentiallyATierableUniversalClosureAudit
+import LanglandsAssembly.SoftATierClosureContractAudit
 import LanglandsAssembly.SoftATierGrandRHClosureAudit
 import LanglandsAssembly.SoftATierGrandRHInvestigationAudit
 import LanglandsAssembly.SoftATierUniversalClosureAudit
@@ -75,6 +76,13 @@ Compiler-facing aggregate with deliberately separated evidence layers:
   loss, saturation, and unit-energy preservation. A separate optional atlas
   records the three RH-level and five Cayley-normal equivalences without
   asserting unconditional truth of any RH node.
+* `SoftATierClosureContract` freezes the research-facing closure object. Its
+  investigation package contains only the potentially A-Tierable forward
+  conditions and a term deriving the formal property bundle from an explicit
+  Dedekind-RH premise. Named projections expose each Universal, Grand, QQRH,
+  Cayley, saturation, and unit-energy endpoint without introducing a direct RH
+  target axiom. Reverse conditions appear only in the optional replacement
+  equivalence atlas.
 * `DedekindGrandRHBridge` reduces GrandRH-plus to Dedekind RH and back under two
   explicit B-Tier interfaces: positive Cayley-defect reduction and exact
   zero-preserving Dedekind subfamily embedding. The selected bridge uses the
