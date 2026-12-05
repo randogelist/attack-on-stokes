@@ -1,0 +1,28 @@
+{
+  "classification": "SOFT_A_TIER_AHVRPNT_FIXED_TAIL_BOUNDARY_TAIL_RATE_NOT_FULL_FIXED_TAIL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.AHVRPNTFixedTailBoundaryTailRate",
+  "audit": "LanglandsAssembly.AHVRPNTFixedTailBoundaryTailRateAudit",
+  "closed_components": [
+    "boundary L1 receiver",
+    "exact Banach-valued boundary Abel identity",
+    "scalar fixed-tail kernel telescoping",
+    "start-power boundary block decay",
+    "uniform compact-abscissa coefficient",
+    "boundary block decay at exact tailRate b0 X"
+  ],
+  "fixed_tail_target_closed": false,
+  "remaining_fixed_tail_work": [
+    "finite-tail bound for principalCellError",
+    "identify the L1 boundaryAbelBlock with the boundary term in fixedResponse Y-fixedResponse X",
+    "combine boundary and principal contributions",
+    "handle X=0 finite cutoff",
+    "assemble FixedAbscissaTailControl"
+  ],
+  "custom_axioms_added": false,
+  "native_work_pass": false,
+  "final_certification": false,
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1
+}
