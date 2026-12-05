@@ -3,6 +3,7 @@ import LanglandsAssembly.GrandRHAxiomTransport
 import LanglandsAssembly.GrandRHFourierClosure
 import LanglandsAssembly.GrandRHNativeCircle
 import LanglandsAssembly.GrandRHNativeDensity
+import LanglandsAssembly.GrandRHNativeAAUR
 
 set_option autoImplicit false
 noncomputable section
@@ -150,3 +151,31 @@ example (A : AutomorphicData) (C : CompletedData A)
 #print axioms LanglandsAssembly.GrandRHNativeDensity.GRAND_RH_COMPLETED_FROM_CIRCLE_MOMENTS
 
 end LanglandsAssembly.GrandRHNativeDensity
+
+namespace LanglandsAssembly.GrandRHNativeAAUR
+
+open GrandRHArithmeticSkeleton GrandRHAxiomTransport
+  GrandRHFourierClosure GrandRHNativeCircle GrandRHNativeDensity
+
+example (c : ℕ → ℂ) : AAUR c ↔ WeightedL2 c :=
+  aaur_iff_weightedL2 c
+
+example (A : AutomorphicData) (C : CompletedData A)
+    (U : CompletedAutomorphicUniverse) (E : ExactCompletedCoverage C U)
+    (tail : ExponentialTail A) (obs : TaylorObstruction A) :
+    AutomorphicAAUR A → GRAND_RH_COMPLETED_ON U :=
+  GRAND_RH_COMPLETED_FROM_AAUR A C U E tail obs
+
+#print axioms LanglandsAssembly.GrandRHNativeAAUR.unitMultiplierIsometry
+#print axioms LanglandsAssembly.GrandRHNativeAAUR.coordinate_conjugate_cancel
+#print axioms LanglandsAssembly.GrandRHNativeAAUR.circleUnitary
+#print axioms LanglandsAssembly.GrandRHNativeAAUR.inner_circlePower
+#print axioms LanglandsAssembly.GrandRHNativeAAUR.aaurWitness_of_circleMoments
+#print axioms LanglandsAssembly.GrandRHNativeAAUR.aaur_iff_weightedL2
+#print axioms LanglandsAssembly.GrandRHNativeAAUR.aaurResolvent_isUnit
+#print axioms LanglandsAssembly.GrandRHNativeAAUR.aaurResolvent_hasSum
+#print axioms LanglandsAssembly.GrandRHNativeAAUR.aaurScalarResolvent_hasSum
+#print axioms LanglandsAssembly.GrandRHNativeAAUR.completedRH_iff_automorphicAAUR
+#print axioms LanglandsAssembly.GrandRHNativeAAUR.GRAND_RH_COMPLETED_FROM_AAUR
+
+end LanglandsAssembly.GrandRHNativeAAUR
