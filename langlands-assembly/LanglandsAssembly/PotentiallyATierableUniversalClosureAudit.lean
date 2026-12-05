@@ -6,6 +6,7 @@ noncomputable section
 namespace LanglandsAssembly
 
 open ATierGrandRHStructural
+open PotentiallyATierableGrandRHClosure
 open PotentiallyATierableUniversalClosure
 
 /-!
