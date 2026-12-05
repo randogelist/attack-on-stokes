@@ -19,10 +19,14 @@ Compiler-facing aggregate with deliberately separated evidence layers:
 * `ATierGrandRHStructural` supplies the explicit A-Tier structural identity
   hypothesis used by `GrandRHEquivalences` to prove the family all-slope,
   cofinal-slope, Cayley-zero-loss, Cayley-saturation, and unit-energy atlases.
+* `HypothesizedObjects` now registers the exact family-wide `DEDEKIND_RH`
+  proposition as a selected-family axiom endpoint through
+  `DedekindRHEndpointPackage`; its dependency remains visible in the audits.
 * `DedekindGrandRHBridge` reduces GrandRH-plus to Dedekind RH and back under two
   explicit B-Tier interfaces: positive Cayley-defect reduction and exact
-  zero-preserving Dedekind subfamily embedding.
-* `HypothesizedObjects` contains the five explicit B-Tier native endpoint
+  zero-preserving Dedekind subfamily embedding.  The selected bridge uses the
+  same Dedekind family as the registered endpoint.
+* `HypothesizedObjects` also contains the five explicit B-Tier native endpoint
   inhabitants used by the conditional `LANGLANDS_COMPLETION` assembly.
 * `GrandRHPlusPackage` supplies one selected abstract Langlands family together
   with an explicit `GRAND_RH_PLUS` hypothesis.
