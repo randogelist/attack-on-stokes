@@ -89,7 +89,7 @@ FamilyCayleyZeroLoss A F ↔ DedekindCayleyZeroLoss A K
 and the strengthening module proves
 
 ```lean
-(GRAND_RH_PLUS F ↔ DEDEIND_RH K) ↔
+(GRAND_RH_PLUS F ↔ DEDEKIND_RH K) ↔
   DedekindGrandRHCayleyBridge A K F
 ```
 
@@ -125,18 +125,89 @@ Each route factors through `DedekindCayleyTransport`. Together with the exact
 `DedekindSubfamilyEmbedding`, each yields the entire four-node equivalence chain.
 None of these bridge inhabitants is supplied by the A-Tierable axiom registry.
 
+## Chain down to literal RH
+
+`DedekindGrandRHRiemannChain` separates the valid one-way reduction from the
+stronger five-node equivalence.
+
+The existing same-family `GrandRHPlusRiemannSpecialization` yields
+
+```text
+DEDEKIND_RH K
+  ↔ DedekindCayleyZeroLoss A K
+  ↔ FamilyCayleyZeroLoss A F
+  ↔ GRAND_RH_PLUS F
+  → RiemannHypothesis
+```
+
+as the proposition-level object
+
+```lean
+DedekindGrandRHRiemannReductionChain A K F
+```
+
+The selected Dedekind bridge now uses the exact Langlands family already carried
+by `grandRHPlusPackage`; therefore the registered Riemann specialization really
+appends the final arrow to that selected chain. The selected theorem is
+
+```lean
+HYPOTHESIZED_DEDEKIND_GRAND_RH_TO_RIEMANN_REDUCTION_CHAIN
+```
+
+A genuine fifth equivalence node requires the additional bridge
+
+```lean
+DedekindRiemannEquivalence K :
+  DEDEKIND_RH K ↔ RiemannHypothesis
+```
+
+or, equivalently, both
+
+```lean
+DedekindRiemannProjection K
+RiemannToDedekindLift K
+```
+
+Once this is supplied, the full object is
+
+```lean
+DedekindGrandRHRiemannFullEquivalenceChain A K F
+```
+
+and records
+
+```text
+DEDEKIND_RH K
+  ↔ DedekindCayleyZeroLoss A K
+  ↔ FamilyCayleyZeroLoss A F
+  ↔ GRAND_RH_PLUS F
+  ↔ RiemannHypothesis
+  ↔ HXY X Y
+```
+
+for every fixed pair `X Y`.
+
+For a singleton Dedekind family consisting only of the rational field, the
+Dedekind/Riemann equivalence should come from exact identification of its zeta
+datum with the Riemann zeta datum. For a family containing all number fields,
+the reverse `RiemannToDedekindLift` is a substantive additional assertion; the
+source does not silently infer universal Dedekind RH from ordinary RH.
+
 The selected B-Tier package exposes:
 
 ```lean
 HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE
 HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN
 HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_COMPONENTS
+HYPOTHESIZED_DEDEKIND_GRAND_RH_TO_RIEMANN_REDUCTION_CHAIN
+HYPOTHESIZED_DEDEKIND_GRAND_RH_TO_RIEMANN_REDUCTION_COMPONENTS
 HYPOTHESIZED_GRAND_RH_PLUS_IFF_DEDEKIND_RH
 ```
 
-The final endpoint theorem is derived from the full chain. None of the cover,
-decomposition, transport, RH, or GrandRH statements is proved unconditionally
-by this source organization.
+The endpoint equivalence is derived from the four-node chain. The RH projection
+is derived from the same chain plus the registered same-family specialization.
+None of the cover, decomposition, transport, reverse RH lift, RH, or GrandRH
+statements is proved unconditionally by this source organization.
 
 ## Separate B-Tier target layer
 
@@ -149,6 +220,10 @@ GrandRHPlusPackage
 and explicit compatibility bridges. This object is not part of
 `ATierableAxiomEndpoints.AxiomEndpointBatch`; its audit remains separate so it
 cannot be mistaken for an input to a Soft-A conditional proof.
+
+The Dedekind bridge reuses that already registered GrandRH-plus family rather
+than selecting a second abstract Langlands family. This alignment is what makes
+the selected one-way reduction to literal RH well-typed.
 
 ## Conditional Langlands completion
 
