@@ -11,7 +11,7 @@ energy Z_R, and signed flux Phi_R satisfy on paper
     Phi_R = -2 integral (u tensor u) : grad P_{<=R} u.
 
 Here the high inequality is the subtraction of the low-pass energy
-equality from the native strong energy inequality, not a purported
+inequality from the native strong energy inequality, not a purported
 energy equality for an arbitrary weak path.
 
 The low-pass equality has the following native analytic route.
@@ -171,12 +171,15 @@ theorem capped_absorption (d m : ℕ) (a : Field (euclidean d))
     apply (hf.const_mul (L^m)).mono'
       (hw.aestronglyMeasurable.mul hf.aestronglyMeasurable)
     exact .of_forall fun ξ => by
+      change ‖w ξ * ‖f ξ‖^2‖ ≤ L^m * ‖f ξ‖^2
       rw [Real.norm_of_nonneg (mul_nonneg (hw0 ξ) (sq_nonneg _))]
       exact mul_le_mul_of_nonneg_right (hwL ξ) (sq_nonneg _)
   have hd : Integrable (fun ξ : Vec d => radius ξ^2*w ξ*‖f ξ‖^2) volume := by
     apply (gradient.const_mul (L^m)).mono'
       (((hr.pow 2).aestronglyMeasurable.mul hw.aestronglyMeasurable).mul hf.aestronglyMeasurable)
     exact .of_forall fun ξ => by
+      change ‖radius ξ^2*w ξ*‖f ξ‖^2‖ ≤
+        L^m * (radius ξ^2*‖f ξ‖^2)
       rw [Real.norm_of_nonneg (mul_nonneg (mul_nonneg (sq_nonneg _) (hw0 ξ)) (sq_nonneg _))]
       calc
         _ = w ξ*(radius ξ^2*‖f ξ‖^2) := by ring
@@ -191,7 +194,12 @@ theorem capped_absorption (d m : ℕ) (a : Field (euclidean d))
           have h := mul_le_mul_of_nonneg_right
             (clock_absorption m hν hT ht htT (radius_nonneg ξ) hL) (sq_nonneg ‖f ξ‖)
           dsimp [w]
-          convert h using 1 <;> ring)
+          simpa only [add_mul, mul_assoc] using h)
+  change
+    (∫ ξ : Vec d, clockSlope m T t * (w ξ * ‖f ξ‖^2)) ≤
+      (∫ ξ : Vec d,
+        (ν*clockWeight m T t) * (radius ξ^2*w ξ*‖f ξ‖^2) +
+          clockCost m ν T*‖f ξ‖^2) at hi
   rw [integral_add (hd.const_mul _) (hf.const_mul _),
     integral_const_mul,integral_const_mul,integral_const_mul] at hi
   exact hi
