@@ -230,4 +230,61 @@ theorem AHVRPNT_GP_GGH_TPC
   have h := AHVRPNT_GP_SHIFTED_SPECTRAL_MARGIN_2 χ hχ D hD hAHVR hMargin
   exact ⟨TPC_IFF_GP_TAIL_FLOOR.mp h, TPC_IFF_GGH_TAIL_SATURATION.mp h, h⟩
 
+
+/-- Positive lower endpoint of the certified prime-weight interval. -/
+def coordinateLower (χ : DirichletCharacter ℂ 1)
+    (D : MovingTests) (X n : ℕ) : ℝ :=
+  spectralReadout χ D X n - readoutError χ D X n
+
+theorem coordinateLower_le_primeWeight (χ : DirichletCharacter ℂ 1)
+    (D : MovingTests) (hD : FiniteDualInversion χ D)
+    {X n : ℕ} (hn : 2 ≤ n) (hX : n ≤ X) :
+    coordinateLower χ D X n ≤ primeWeight n := by
+  have hb := prime_readout_error_bound χ D hD hn hX
+  have hneg := neg_abs_le (primeWeight n - spectralReadout χ D X n)
+  unfold coordinateLower
+  linarith
+
+theorem prime_of_coordinateLower_pos (χ : DirichletCharacter ℂ 1)
+    (D : MovingTests) (hD : FiniteDualInversion χ D)
+    {X n : ℕ} (hn : 2 ≤ n) (hX : n ≤ X)
+    (h : 0 < coordinateLower χ D X n) : n.Prime := by
+  classical
+  have hp := h.trans_le (coordinateLower_le_primeWeight χ D hD hn hX)
+  by_contra hnprime
+  simpa [primeWeight, hnprime] using hp
+
+/-- Only one pair of positive certified coordinate intervals per tail is
+needed. No errors from unrelated coordinates need to be summed. -/
+def CofinalCoordinateMargin (χ : DirichletCharacter ℂ 1)
+    (D : MovingTests) : Prop :=
+  ∀ R : ℕ, ∃ X n : ℕ, max R 2 ≤ n ∧ n + 2 ≤ X ∧
+    0 < coordinateLower χ D X n ∧ 0 < coordinateLower χ D X (n + 2)
+
+theorem TPC_OF_COFINAL_COORDINATE_MARGIN
+    (χ : DirichletCharacter ℂ 1) (D : MovingTests)
+    (hD : FiniteDualInversion χ D)
+    (h : CofinalCoordinateMargin χ D) : TwinPrimeConjecture := by
+  intro R
+  obtain ⟨X, n, hn, hX, hp, hq⟩ := h R
+  have hn2 : 2 ≤ n := (le_max_right R 2).trans hn
+  exact ⟨n, (le_max_left R 2).trans hn,
+    prime_of_coordinateLower_pos χ D hD hn2 (by omega) hp,
+    prime_of_coordinateLower_pos χ D hD (by omega) hX hq⟩
+
+/-- The remaining analytical provider is now localized at one shifted pair. -/
+def CoordinateMarginProvider (χ : DirichletCharacter ℂ 1)
+    (D : MovingTests) : Prop :=
+  SharpReconstruction χ → CofinalCoordinateMargin χ D
+
+theorem AHVRPNT_GP_GGH_TPC_COORDINATE_FRONTIER
+    (χ : DirichletCharacter ℂ 1) (hχ : χ.IsPrimitive)
+    (D : MovingTests) (hD : FiniteDualInversion χ D)
+    (hAHVR : AHVRPNT_UNCONDITIONAL)
+    (hMargin : CoordinateMarginProvider χ D) :
+    GPTailFloor ∧ GGHTailSaturation ∧ TwinPrimeConjecture := by
+  have h := TPC_OF_COFINAL_COORDINATE_MARGIN χ D hD
+    (hMargin (hAHVR 1 χ hχ))
+  exact ⟨TPC_IFF_GP_TAIL_FLOOR.mp h, TPC_IFF_GGH_TAIL_SATURATION.mp h, h⟩
+
 end AttackOnTPC
