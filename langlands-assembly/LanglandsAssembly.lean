@@ -5,6 +5,7 @@ import LanglandsAssembly.Audit
 import LanglandsAssembly.DedekindGrandRHBridgeAudit
 import LanglandsAssembly.GrandRHEquivalencesAudit
 import LanglandsAssembly.HypothesizedAudit
+import LanglandsAssembly.PotentiallyATierableGrandRHClosureAudit
 import LanglandsAssembly.UniversalGrandDedekindAudit
 
 /-!
@@ -32,6 +33,12 @@ Compiler-facing aggregate with deliberately separated evidence layers:
 * The copied endpoint layer registers the exact family-wide `DEDEKIND_RH`
   proposition as a selected-family axiom endpoint; its dependency remains
   visible in the audits.
+* `PotentiallyATierableGrandRHClosure` isolates the desired Soft-A theorem
+  shape. Its selected condition package contains only a Dedekind family, a
+  Langlands family, and a positive Dedekind Cayley reduction. Neither
+  `DEDEKIND_RH` nor `GRAND_RH_PLUS` is a field. The capstone therefore has the
+  exact conditional type
+  `DEDEKIND_RH selectedDedekindFamily → GRAND_RH_PLUS selectedLanglandsFamily`.
 * `DedekindGrandRHBridge` reduces GrandRH-plus to Dedekind RH and back under two
   explicit B-Tier interfaces: positive Cayley-defect reduction and exact
   zero-preserving Dedekind subfamily embedding. The selected bridge uses the
