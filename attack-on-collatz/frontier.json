@@ -64,7 +64,7 @@
     {
       "id": "M3",
       "target": "Implement principal harmonic lift, common-height unit-zero-count Gram estimate, exact discrete variance and conditional receiver",
-      "status": "PRINCIPAL_SHARP_TO_VARIANCE_B_TIER_DERIVED_LEAN_PROVIDER_OPEN"
+      "status": "PRINCIPAL_RH_SOURCE_CANDIDATE_VARIANCE_PORT_PENDING"
     }
   ],
   "evidence": {
@@ -122,7 +122,9 @@
     "AttackOnCollatz.SieveScalar",
     "AttackOnCollatz.TwoInputFrontier",
     "AttackOnCollatz.CoalescenceProvider",
-    "AttackOnCollatz.OneInputFrontier"
+    "AttackOnCollatz.OneInputFrontier",
+    "AttackOnCollatz.HolomorphicWedge",
+    "AttackOnCollatz.SharpPrincipalBridge"
   ],
   "rh_wrapper": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_RH_reduced",
   "additional_native_target": "+AttackOnCollatz.DyadicSieveTransfer:leanArts",
@@ -130,5 +132,12 @@
   "candidate_root": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_one_input",
   "provider_native_target": "+AttackOnCollatz.Providers.PetojevicTamura.QuantitativeRate:leanArts",
   "one_input_native_target": "+AttackOnCollatz.OneInputFrontier:leanArts",
-  "b_tier_derivation_record": "AHVRPNT_FIXED_WINDOW_VARIANCE_B_TIER.txt"
+  "b_tier_derivation_record": "AHVRPNT_FIXED_WINDOW_VARIANCE_B_TIER.txt",
+  "sharp_principal_candidate": {
+    "root": "AttackOnCollatz.SharpPrincipal.principal_sharp_implies_RH",
+    "native_target": "+AttackOnCollatz.SharpPrincipalBridge:leanArts",
+    "evidence": "SOURCE_ONLY_UNCOMPILED",
+    "premise": "SharpReconstruction (1 : DirichletCharacter ℂ 1)",
+    "method": "real-centered wedge primitive and pole-cleared zeta ODE"
+  }
 }

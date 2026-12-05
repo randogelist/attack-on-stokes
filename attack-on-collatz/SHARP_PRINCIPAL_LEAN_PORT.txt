@@ -1,0 +1,17 @@
+SHARP PRINCIPAL HOLomorphic LIFT SOURCE CANDIDATE
+Scope: explicit hypothesis PrincipalSharp -> RiemannHypothesis.
+Source basis: AHVRPNT_FIXED_WINDOW_VARIANCE_B_TIER.txt (section 2-6).
+Decision: replace area-L1 derivative formula with real-centered wedge
+primitive, Borel-Caratheodory, and Cauchy derivative norm. This is valid for
+the principal character: the corrected prime sum is real on the real axis.
+The gamma correction cancels from every fixed-response difference.
+Use dslope to cover the removable point s=1 in the continuous correction.
+Use the actual pole-cleared zeta from GrandRHPrincipalZeta, not a new
+surrogate. The Euler anchor uses the ordinary absolutely convergent
+von-Mangoldt Dirichlet series. Holomorphic ODE and order-drop exclude
+right zeros; completed zeta reflection excludes left nontrivial zeros.
+All statements in these new files are source proof candidates, not checked
+Lean declarations. No new axiom or intentional proof hole. No use of the
+standing ahvrpntUnconditional inhabitant in the receiving theorem.
+Remaining spectral variance construction and full dependency checks are
+separate. No source status promotion. No local Lean execution.
