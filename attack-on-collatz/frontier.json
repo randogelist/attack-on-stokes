@@ -31,7 +31,12 @@
       "PrimeResidueUpper",
       "FixedWindowVarianceRate"
     ],
-    "arithmetic_normalization": "DERIVED_FROM_MASS_CONSERVATION_CANDIDATE"
+    "arithmetic_normalization": "DERIVED_FROM_MASS_CONSERVATION_CANDIDATE",
+    "sieve_status": "B_TIER_DYADIC_SQUARE_SIEVE_DERIVED_NATIVE_CRT_ENERGY_HARMONIC_OPEN",
+    "b_tier_reduced": [
+      "BalancedCoalescenceEstimate",
+      "FixedWindowVarianceRate"
+    ]
   },
   "microgoals": [
     {
@@ -41,8 +46,8 @@
     },
     {
       "id": "M2",
-      "target": "Native validate dynamical scalar absorption and exact 2026 coalescence specialization",
-      "status": "SCALAR_DYNAMICS_SOURCE_CANDIDATE_COALESCENCE_PROVIDER_OPEN"
+      "target": "Native validate dynamical chain, CRT row counts, weight diagonalization and harmonic absorption",
+      "status": "DYADIC_SIEVE_B_TIER_DERIVED_PARTIAL_LEAN_CANDIDATES"
     },
     {
       "id": "M3",
@@ -51,7 +56,7 @@
     }
   ],
   "evidence": {
-    "source": "PREPARED_THREE_INPUT_RECEIVER_NOT_COMPILED",
+    "source": "PREPARED_DYADIC_SIEVE_PARTIAL_NOT_COMPILED",
     "native_work": "EARLIER_REVISION_FAILED_NEW_REVISION_UNTESTED",
     "final_certification": "NONE",
     "database_admission": "NONE",
@@ -96,7 +101,10 @@
     "AttackOnCollatz.ScalarDynamics",
     "AttackOnCollatz.FrontierNative",
     "AttackOnCollatz.WindowMassNormalization",
-    "AttackOnCollatz.FixedVarianceProvider"
+    "AttackOnCollatz.FixedVarianceProvider",
+    "AttackOnCollatz.FiniteSquareSieve",
+    "AttackOnCollatz.DyadicSieveTransfer"
   ],
-  "rh_wrapper": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_frontier_reduced"
+  "rh_wrapper": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_frontier_reduced",
+  "additional_native_target": "+AttackOnCollatz.DyadicSieveTransfer:leanArts"
 }

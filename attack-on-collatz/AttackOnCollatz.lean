@@ -7,3 +7,4 @@ import AttackOnCollatz.ScalarArithmetic
 import AttackOnCollatz.ScalarDynamics
 import AttackOnCollatz.FrontierNative
 import AttackOnCollatz.FixedVarianceProvider
+import AttackOnCollatz.DyadicSieveTransfer
