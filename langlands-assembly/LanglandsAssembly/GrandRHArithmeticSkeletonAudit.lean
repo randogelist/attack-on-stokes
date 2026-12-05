@@ -4,6 +4,7 @@ import LanglandsAssembly.GrandRHFourierClosure
 import LanglandsAssembly.GrandRHNativeCircle
 import LanglandsAssembly.GrandRHNativeDensity
 import LanglandsAssembly.GrandRHNativeAAUR
+import LanglandsAssembly.GrandRHPrimeTail
 
 set_option autoImplicit false
 noncomputable section
@@ -179,3 +180,11 @@ example (A : AutomorphicData) (C : CompletedData A)
 #print axioms LanglandsAssembly.GrandRHNativeAAUR.GRAND_RH_COMPLETED_FROM_AAUR
 
 end LanglandsAssembly.GrandRHNativeAAUR
+
+namespace LanglandsAssembly.GrandRHPrimeTail
+
+#print axioms LanglandsAssembly.GrandRHPrimeTail.norm_sub_finsetSum_le_majorant
+#print axioms LanglandsAssembly.GrandRHPrimeTail.exponentialTail_of_primeMoment
+#print axioms LanglandsAssembly.GrandRHPrimeTail.GRAND_RH_COMPLETED_FROM_REGISTERED_HVR_AND_PRIME_MOMENT
+
+end LanglandsAssembly.GrandRHPrimeTail
