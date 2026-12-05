@@ -1,0 +1,173 @@
+AHVRPNT_COLLATZ_FIXED_WINDOW_VARIANCE
+B-TIER DERIVATION REGISTER — 2026-12-05
+
+Status: conditional on the literal sharp AHVRPNT reconstruction, on-paper
+derivation of the missing variance implication. A-Tierable route identified;
+no new Lean proof, native result, theorem audit, or certification.
+
+Pinned Collatz source: bafc2d40a091ef9ac29db827a75b55f96aa68ef4
+Exact receiving theorem:
+  AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_one_input
+  (hV : FixedWindowVarianceRate) : TotalVariationBound
+
+For the actual shortcut orbit minimum, P_X is its prime-start distribution
+and Q_X its integer-start distribution. The target is their L1 difference
+O(sqrt(log(log X)/log X)). The sole explicit input of the candidate is
+V(X,H)/(X H^2)=O(log(log X)/log X), where H=1+ceil(log(X)^4) and
+V(X,H)=sum_{n=1}^X (psi(n+H)-psi(n)-H)^2.
+
+1. Principal sharp reconstruction implies RH (on paper).
+
+Use the actual conductor-one primitive trivial character and the definitions
+in LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean:
+  A_X(s)=sum_{n<=X} Lambda(n)n^(-s)-integral_1^X u^(-s) du,
+  c(s)=1/s-log(pi)/2+digamma(s/2)/2,
+  F_X(s)=c(s)-A_X(s),
+  a_X=1/sqrt(log X).
+The hypothesis is convergence of pairings of Re F_X(1/2+a_X+it) against ALL
+compactly supported continuous real tests. Only boundedness of these
+pairings is used. It is not a statement merely about the zero measure.
+
+For any T>0, multiply g in C([-T-1,T+1]) by a continuous cutoff w equal
+to one on [-T,T] and zero at the outer endpoints. The pairings define
+continuous linear functionals, pointwise bounded by the hypothesis.
+Banach-Steinhaus gives a uniform operator-norm bound, and continuous
+regularized sign tests show that this bounds the integral of the
+absolute response over [-T,T]. The correction c is bounded on the
+compact moving-abscissa strip. Thus the moving real part of A_X is
+uniformly locally L1 bounded. This is the existing
+AHVRPNT_TO_LOCAL_L1_BOUNDEDNESS_NATIVE_DUALITY source endpoint.
+
+Let dM=sum Lambda(n) delta_n-du and
+B(x,t)=Re integral_(1,x] u^(-1/2-it) dM(u). Write ||.||_T for L1[-T,T].
+The exact Abel identity is
+  W_X=X^(-a_X)B(X)+a_X integral_1^X u^(-1-a_X) B(u) du,
+where W_X=Re A_X(1/2+a_X+it) and ||W_X||_T<=K_T.
+For real u>=1 and m=floor u, the fractional-cell discrepancy satisfies
+||B(u)-B(m)||_T<=2T. Fix eta>0 and let M_X=max_{1<=m<=X}m^(-eta)||B(m)||_T.
+Then ||B(u)||_T<=M_X u^eta+2T for u<=X. The Abel identity yields
+  X^(-eta)||B(X)||_T <= (K_T+2T)X^(a_X-eta)
+                         + a_X M_X/(eta-a_X).
+For all sufficiently large X, a_X<=eta/4, so the RHS is at most
+K_T+2T+M_X/3. Apply this inequality at an index attaining any finite
+prefix maximum; the maximum is bounded by the initial finite maximum
+or 3(K_T+2T)/2. This gives ||B(x)||_T=O_{eta,T}(x^eta), for every eta>0.
+
+For 0<b0<=b<=b1, eta=b0/2, and integers Y>=X, the fixed Abel tail is
+  Re(A_Y-A_X)(1/2+b+it)
+     =Y^(-b)B(Y)-X^(-b)B(X)+b integral_X^Y u^(-b-1)B(u)du.
+Its L1 norm is O_{b0,b1,T}(X^(-b0/2)), uniformly in b,Y. The c term
+cancels from F_Y-F_X. This is the exact FixedAbscissaCauchy input.
+
+2. Close the outstanding HarmonicLiftTarget on paper.
+
+The source AHVRPNTHarmonicOnlyGRHTarget.lean already identifies this lift
+as the remaining ordinary analytic target in the family-wide source graph.
+For the principal character, each F_X is holomorphic on D={Re s>1/2}.
+By Fubini, the fixed-abscissa L1 Cauchy property gives area-L1 Cauchy
+control of Re F_X on every compact rectangle in D.
+
+For any holomorphic difference g on a neighborhood of a disk of radius r,
+the first Fourier coefficient of Re g on its boundary gives
+  g'(z)=(1/(pi r)) integral_0^(2pi) Re g(z+r exp(i theta))exp(-i theta)dtheta.
+Integrate the absolute bound after multiplying by r^2 from delta/2 to delta:
+  |g'(z)| <= 24/(7 pi delta^3) integral_{B(z,delta)} |Re g(w)| dA(w).
+Choose a compact convex region containing any prescribed compact K and
+anchor 2, and a positive disk radius delta within D. The derivative
+differences converge uniformly to zero there. At 2, F_X(2) is Cauchy by
+absolute convergence. Integration along straight segments gives locally
+uniform Cauchy control of the full complex F_X. Weierstrass gives a
+holomorphic F on D, whose real part is the actual fixed-response limit.
+
+On Re s>1, Euler-product differentiation and the centered integral give
+F=xi'/xi, with xi=s(s-1)pi^(-s/2)Gamma(s/2)zeta(s)/2, the source's
+entireRiemannXi. The identity theorem gives F xi=xi' throughout D.
+A zero of xi of order m>=1 in D would force order>=m on the left but
+order m-1 on the right, impossible. The functional equation reflects
+the left half of the strip. Hence RH. No new RH axiom is used; the
+entire argument remains conditional on the stated sharp hypothesis.
+
+3. RH supplies the exact fixed-window variance.
+
+The pinned source
+LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/
+Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/
+TruncatedExplicitFormula.lean
+exports GlobalTheory.ExplicitFormula.truncated_explicit_formula for
+2<=T<=u. Under RH at conductor one, for y<=u<=3y choose T=y:
+  psi(u)-u=-sum_{|gamma|<y} u^(1/2+i gamma)/(1/2+i gamma)+O(log^2(2y)).
+The same finite zero multiset is used for both endpoints. The source is
+inspected, not newly audited. This is a classical common-height formula.
+
+Classical Riemann-von Mangoldt gives O(log(2+|v|)) zeros in any unit
+interval about v, counted with multiplicity. Therefore
+N(U)=O(U log(2U)), sum_{|gamma|>U}|1/2+i gamma|^(-2)=O(log(2U)/U).
+For |gamma_j|<=T and I of length<=log 3, majorize the interval by
+w(v)=(2-|v-v0|)_+, centered at its midpoint. Its Fourier transform
+is bounded by C/(1+omega^2). The absolute Gram row sum is O(log(2T))
+by the unit zero count; expanding the square and using
+2|b_j b_k|<=|b_j|^2+|b_k|^2 gives
+  integral_I |sum_j b_j exp(i gamma_j v)|^2 dv
+    <= C log(2T) sum_j |b_j|^2.
+Multiplicity is retained; no pair-correlation assumption.
+
+For 1<=h<=y and x in [y,2y], subtract the common-height formulas.
+Split the zero contribution at U=y/h.
+Low part: use integral_0^h (x+r)^(-1/2) sum_{|gamma|<=U,|gamma|<y}
+exp(i gamma log(x+r)) dr. Cauchy-Schwarz in r and v=log(x+r) give
+mean-square O(h^2 U log^2(2y))=O(y h log^2(2y)).
+High part: separate the two endpoints u=x,x+h in [y,3y].
+With v=log u, their energy is bounded by
+  C y^2 log(2y) sum_{|gamma|>U}|1/2+i gamma|^(-2)
+    =O(y h log^2(2y)).
+The squared explicit-formula error is O(y log^4(2y)). Thus the block
+variance is O(y h log^2(2y)+y log^4(2y)).
+
+Integer h makes the prime sum difference constant on [n,n+1).
+Exactly V(X,h)=integral_1^(X+1)|psi(x+h)-psi(x)-h|^2 dx.
+For h=1+ceil(log(X)^4), the initial part [1,h] contributes
+O(h^3 log^2(2h)) by Lambda(n)<=log n. Cover the rest by dyadic blocks
+starting at h; their starting lengths sum to O(X). Then
+  V(X,h) <= C [X h log^2(2X)+X log^4(2X)+h^3 log^2(2h)].
+Consequently V(X,H)/(X H^2)=O(log(X)^(-2)), stronger than the exact
+FixedWindowVarianceRate. No uniform all-window Selberg predicate is
+claimed from this particular small-cutoff estimate.
+
+4. Result and evidence gates.
+
+On paper:
+  actual principal SharpReconstruction -> RH -> FixedWindowVarianceRate.
+Combined with the prior conditional receiving construction and the
+quantitative coalescence result, the proposed exact target is
+  AHVRPNT_COLLATZ_TOTAL_VARIATION_of_principal_sharp :
+    SharpReconstruction(principal conductor-one character) -> TotalVariationBound.
+
+This is a route to an A-Tier proof of the conditional implication, not
+an unconditional proof of AHVRPNT, RH, or the consequent. Existing
+ahvrpntUnconditional is an explicit research axiom; prefer explicit
+hypothesis in the future receiver. The 2026 coalescence preprint abstract
+and pinned upstream proof sources were inspected; the full paper was
+inaccessible and Lean 4.35.0 -> 4.33.0 port compatibility is unverified.
+The local sieve, dynamics and arithmetic chain also lack matching
+current compiler evidence. The unit zero-count lemma must be supplied
+from classical Riemann-von Mangoldt or another exact provider; the
+existing dyadic zero count alone is insufficient.
+
+Next: M1 implement the anchored area-L1 holomorphic limit using pinned
+Mathlib harmonic mean-value / Borel-Caratheodory / locally uniform limit
+theorems. M2 implement the common-height formula + unit-count Gram
+estimate and exact discrete fixed-window bridge. M3 connect to the
+one-input receiver, compile on explicitly assigned E04 and audit the
+exact theorem. E04 R5 remains unknown. No new CI request, no local Lean,
+Lake, kernel audit, hashing, goal change, or evidence promotion.
+
+Source references:
+https://github.com/randogelist/attack-on-stokes/tree/bafc2d40a091ef9ac29db827a75b55f96aa68ef4
+https://github.com/randogelist/AHVRPNT/tree/03d04eadf1a3f54943ee2020a54492f552deaab7
+https://github.com/the-omega-institute/trureturing/tree/431362f17f8059e5003b776357df5895d5b9cdf2
+https://arxiv.org/abs/2611.39424v1
+https://openmaths.org/courses/NT-ZETA/NT-ZETA-10.html
+https://openmaths.org/courses/NT-ZETA/NT-ZETA-19.html
+
+B_TIER_CONDITIONAL_DERIVATION — A_TIERABLE_ROUTE_IDENTIFIED
+NOT_COMPILED_OR_CERTIFIED

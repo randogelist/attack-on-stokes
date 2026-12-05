@@ -46,7 +46,9 @@
     },
     "one_input_candidate": [
       "FixedWindowVarianceRate"
-    ]
+    ],
+    "sharp_to_variance_b_tier": "CONDITIONAL_ON_LITERAL_PRINCIPAL_SHARP_RECONSTRUCTION; HARMONIC_LIFT_AND_VARIANCE_LEAN_PROVIDERS_PENDING",
+    "conditional_fixed_window_normalized_variance": "O(log(X)^(-2))"
   },
   "microgoals": [
     {
@@ -61,8 +63,8 @@
     },
     {
       "id": "M3",
-      "target": "Native validate exact mass conservation, fixed-window corrections and Selberg adapter",
-      "status": "CHEBYSHEV_ERROR_ELIMINATED_SOURCE_CANDIDATE_FIXED_VARIANCE_PROVIDER_OPEN"
+      "target": "Implement principal harmonic lift, common-height unit-zero-count Gram estimate, exact discrete variance and conditional receiver",
+      "status": "PRINCIPAL_SHARP_TO_VARIANCE_B_TIER_DERIVED_LEAN_PROVIDER_OPEN"
     }
   ],
   "evidence": {
@@ -127,5 +129,6 @@
   "sieve_native_target": "+AttackOnCollatz.SieveScalar:leanArts",
   "candidate_root": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_one_input",
   "provider_native_target": "+AttackOnCollatz.Providers.PetojevicTamura.QuantitativeRate:leanArts",
-  "one_input_native_target": "+AttackOnCollatz.OneInputFrontier:leanArts"
+  "one_input_native_target": "+AttackOnCollatz.OneInputFrontier:leanArts",
+  "b_tier_derivation_record": "AHVRPNT_FIXED_WINDOW_VARIANCE_B_TIER.txt"
 }
