@@ -144,7 +144,9 @@ theorem SATAKE_EULER_CRITICAL_LINE_IFF_RAMANUJAN (S : SatakeDatum) :
     obtain ⟨j, hj⟩ := (SATAKE_EULER_ZERO_IFF_EXPONENT S z).mp hz
     have hExp : Real.exp (Real.log S.q * z.re) = 1 :=
       (SATAKE_NORM_OF_EXPONENT S j z hj).symm.trans (h j)
-    exact (mul_eq_zero.mp (Real.exp_eq_one_iff.mp hExp)).resolve_left
+    have hzero : Real.log S.q * z.re = 0 := by
+      simpa only [Real.log_exp, Real.log_one] using (congrArg Real.log hExp)
+    exact (mul_eq_zero.mp hzero).resolve_left
       (ne_of_gt (Real.log_pos S.q_gt_one))
 
 /-- The only local analytic input is the genuine PLSI provider for the
