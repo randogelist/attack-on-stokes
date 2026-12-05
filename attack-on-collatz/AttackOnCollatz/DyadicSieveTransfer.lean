@@ -1,4 +1,5 @@
 import AttackOnCollatz.FiniteSquareSieve
+import AttackOnCollatz.FixedVarianceProvider
 
 set_option autoImplicit false
 noncomputable section

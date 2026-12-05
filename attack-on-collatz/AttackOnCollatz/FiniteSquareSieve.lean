@@ -1,4 +1,4 @@
-import AttackOnCollatz.FixedVarianceProvider
+import AttackOnCollatz.FiniteReindex
 
 set_option autoImplicit false
 noncomputable section
