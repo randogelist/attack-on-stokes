@@ -1,0 +1,28 @@
+{
+  "classification": "SOFT_A_TIER_UNIVERSAL_ARITHMETIC_CLOSURE_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "stage_1": "+LanglandsAssembly.SoftATierUniversalArithmeticClosure:leanArts",
+  "stage_2": "+LanglandsAssembly.SoftATierUniversalArithmeticClosureAudit:leanArts",
+  "dependency": "stage_2_after_stage_1_success",
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1,
+  "derived_nodes": [
+    "project GRAND_RH_PLUS",
+    "project all-slope and cofinal-slope QQRH",
+    "project Cayley zero loss, saturation, and unit-energy preservation",
+    "UNIVERSAL_RH_PLUS",
+    "UniversalCayleyZeroLoss",
+    "arithmetic GRAND_RH",
+    "FiniteArithmeticBound",
+    "all-automorphic GRAND_RH_on",
+    "PrimeLaguerreIdentity"
+  ],
+  "visible_custom_inputs": [
+    "ATierableProjectEndpointAssembly.projectEndpointAssembly",
+    "SoftATierGrandRHArithmeticClosure.arithmeticBridgePackage",
+    "SoftATierUniversalArithmeticClosure.universalBridgePackage"
+  ],
+  "target_rh_nodes_stored_in_input_packages": false,
+  "evidence_scope": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION"
+}
