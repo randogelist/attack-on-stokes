@@ -33,7 +33,7 @@ def anchorTest (M : ℕ) (t : ℝ) : C_c(ℝ, ℝ) :=
 private theorem cutoff_le_one (M : ℕ) (γ : ℝ) :
     compactCutoff (M : ℝ) γ ≤ 1 := by
   change max 0 (min 1 ((M : ℝ) + 1 - |γ|)) ≤ 1
-  exact max_le (by norm_num) (min_le_left _ _)
+  exact max_le_iff.mpr ⟨by norm_num, min_le_left _ _⟩
 
 private theorem cutoff_tendsto (γ : ℝ) :
     Tendsto (fun M : ℕ => compactCutoff (M : ℝ) γ) atTop (𝓝 1) := by
@@ -67,9 +67,8 @@ theorem anchor_cutoff_limit (χ : DirichletCharacter ℂ 1)
     have hc : Tendsto (fun _ : ℕ => (multiplicity χ γ : ℝ) * anchorKernel t γ)
         atTop (𝓝 ((multiplicity χ γ : ℝ) * anchorKernel t γ)) :=
       tendsto_const_nhds
-    convert hc.mul (cutoff_tendsto γ) using 1 <;> try ring
-    · funext M
-      ring
+    convert hc.mul (cutoff_tendsto γ) using 1 <;>
+      first | (funext M; ring) | ring
   · apply Eventually.of_forall
     intro M γ
     have hk := anchorKernel_nonneg t γ
@@ -124,8 +123,9 @@ theorem frequency_eq_target {m n : ℕ} (hn : 2 ≤ n)
   by_cases hm : m = 0
   · subst m
     have hp := frequency_pos hn
+    change 0 < Real.log (n : ℝ) at hp
     simp [frequency] at h
-    linarith [hp]
+    linarith
   · have hmR : 0 < (m : ℝ) := by exact_mod_cast (Nat.pos_of_ne_zero hm)
     have hnR : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
     have he : (m : ℝ) = (n : ℝ) := Real.log_injOn_pos hmR hnR h
@@ -267,7 +267,9 @@ theorem FIXED_ANCHOR_RATIO_READOUT (χ : DirichletCharacter ℂ 1)
   have h := hc.mul ht
   rw [anchorScale_mul_coeff hn] at h
   apply h.congr'
-  filter_upwards [self_mem_nhdsWithin] with ε hε
+  have hpos : ∀ᶠ ε : ℝ in 𝓝[>] (0 : ℝ), ε ∈ Set.Ioi (0 : ℝ) :=
+    self_mem_nhdsWithin
+  filter_upwards [hpos] with ε hε
   change 0 < ε at hε
   simp only [normalizedReadout, hW n hn ε hε]
 
