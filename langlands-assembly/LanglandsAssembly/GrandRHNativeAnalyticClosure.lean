@@ -1,6 +1,7 @@
 import LanglandsAssembly.GrandRHLaguerreEnvelope
 import LanglandsAssembly.GrandRHTaylorObstruction
 import LanglandsAssembly.GrandRHNativeAAUR
+import LanglandsAssembly.GrandRHPoleRegularization
 
 set_option autoImplicit false
 noncomputable section
@@ -60,6 +61,45 @@ theorem GRAND_RH_COMPLETED_FROM_AAUR_AND_ANALYTIC_INPUTS
     (A : AutomorphicData) (C : CompletedData A) (U : CompletedAutomorphicUniverse)
     (coverage : ExactCompletedCoverage C U)
     (P : PrimeCayleyAnalyticInputs A)
+    (h : AutomorphicAAUR A) :
+    GRAND_RH_COMPLETED_ON U :=
+  GRAND_RH_COMPLETED_FROM_AAUR A C U coverage
+    P.exponentialTail P.taylorObstruction h
+
+
+/-- Analytic data allowing genuine removable-singularity values.
+The arithmetic coefficient identity and the absolute prime moment
+are unchanged from the registered statistic. -/
+structure PrimeCayleyContinuationInputs (A : AutomorphicData) where
+  primeIdentity : PrimeLaguerreIdentity A
+  absoluteMoment : AbsolutePrimeMomentSummability A
+  continuation : GrandRHPoleRegularization.CayleyHolomorphicContinuation A
+
+theorem PrimeCayleyContinuationInputs.exponentialTail
+    {A : AutomorphicData} (P : PrimeCayleyContinuationInputs A) :
+    ExponentialTail A :=
+  exponentialTail_of_primeIdentity_and_absoluteMoment A P.primeIdentity P.absoluteMoment
+
+theorem PrimeCayleyContinuationInputs.taylorObstruction
+    {A : AutomorphicData} (P : PrimeCayleyContinuationInputs A) :
+    TaylorObstruction A :=
+  GrandRHPoleRegularization.taylorObstruction_of_continuation A P.continuation
+
+/-- Pole-aware arithmetic receiver with both scalar analytic reductions
+internalized. No historical project axiom is supplied or invoked. -/
+theorem GRAND_RH_COMPLETED_FROM_WEIGHTED_L2_AND_CONTINUATION_INPUTS
+    (A : AutomorphicData) (C : CompletedData A) (U : CompletedAutomorphicUniverse)
+    (coverage : ExactCompletedCoverage C U)
+    (P : PrimeCayleyContinuationInputs A)
+    (h : AutomorphicWeightedL2 A) :
+    GRAND_RH_COMPLETED_ON U :=
+  GRAND_RH_COMPLETED_FROM_WEIGHTED_L2 A C U coverage
+    P.exponentialTail P.taylorObstruction h
+
+theorem GRAND_RH_COMPLETED_FROM_AAUR_AND_CONTINUATION_INPUTS
+    (A : AutomorphicData) (C : CompletedData A) (U : CompletedAutomorphicUniverse)
+    (coverage : ExactCompletedCoverage C U)
+    (P : PrimeCayleyContinuationInputs A)
     (h : AutomorphicAAUR A) :
     GRAND_RH_COMPLETED_ON U :=
   GRAND_RH_COMPLETED_FROM_AAUR A C U coverage
