@@ -11,8 +11,9 @@ namespace ATierGrandRHStructural
 
 This package records the pointwise geometric identities needed to lift the
 Riemann-side Cayley and angular criteria to an arbitrary abstract Langlands
-family.  The package is explicit: the current lightweight assembly does not
-re-import the historical source closures that establish these identities.
+family. The current lightweight assembly does not re-import the historical
+source closures that establish these identities, so the exact package is kept
+as one visible A-Tier axiom endpoint.
 -/
 
 /-- The structural identities used by the family-level GrandRH-plus atlas. -/
@@ -36,11 +37,30 @@ structure IdentityPackage where
       scalarEnergy (cayleyStep σ 1) = scalarEnergy 1 ↔
         σ = (1 : ℝ) / 2
 
+/-- The exact external Cayley theorem package admitted by the lightweight layer. -/
+structure CayleyAxiomEndpointPackage where
+  endpoint : IdentityPackage
+
 /--
-External A-Tier identity package.  It is an allowed theorem adapter for the
-family-equivalence layer and therefore remains visible in the axiom audit.
+Visible A-Tier axiom endpoint for the historical Cayley structural package.
+This replaces a bare identity inhabitant by a named package while preserving
+exactly the same mathematical strength.
 -/
-axiom identities : IdentityPackage
+axiom cayleyAxiomEndpointPackage : CayleyAxiomEndpointPackage
+
+/-- Backward-compatible identity object used by the existing equivalence atlas. -/
+abbrev identities : IdentityPackage :=
+  cayleyAxiomEndpointPackage.endpoint
+
+/-- Public proposition-level witness for the admitted Cayley package. -/
+theorem A_TIER_CAYLEY_STRUCTURAL_PACKAGE :
+    Nonempty CayleyAxiomEndpointPackage :=
+  ⟨cayleyAxiomEndpointPackage⟩
+
+/-- Public proposition-level witness for its exact identity endpoint. -/
+theorem A_TIER_CAYLEY_STRUCTURAL_IDENTITIES :
+    Nonempty IdentityPackage :=
+  ⟨identities⟩
 
 end ATierGrandRHStructural
 end LanglandsAssembly
