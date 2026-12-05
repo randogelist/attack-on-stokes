@@ -24,8 +24,13 @@ Compiler-facing aggregate with deliberately separated evidence layers:
   `DedekindRHEndpointPackage`; its dependency remains visible in the audits.
 * `DedekindGrandRHBridge` reduces GrandRH-plus to Dedekind RH and back under two
   explicit B-Tier interfaces: positive Cayley-defect reduction and exact
-  zero-preserving Dedekind subfamily embedding.  The selected bridge uses the
+  zero-preserving Dedekind subfamily embedding. The selected bridge uses the
   same Dedekind family as the registered endpoint.
+* `DedekindGrandRHStrengthening` identifies the exact reduced middle node
+  `FamilyCayleyZeroLoss ↔ DedekindCayleyZeroLoss`, factors the original positive
+  reduction through a minimal transport structure, and supplies stronger
+  matching-real-part, literal-zero-cover, and finite positive-decomposition
+  routes to the same equivalence.
 * `HypothesizedObjects` also contains the five explicit B-Tier native endpoint
   inhabitants used by the conditional `LANGLANDS_COMPLETION` assembly.
 * `GrandRHPlusPackage` supplies one selected abstract Langlands family together
