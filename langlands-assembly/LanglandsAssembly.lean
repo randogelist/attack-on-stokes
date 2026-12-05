@@ -9,6 +9,7 @@ import LanglandsAssembly.HypothesizedAudit
 import LanglandsAssembly.PotentiallyATierableGrandRHClosureAudit
 import LanglandsAssembly.PotentiallyATierableUniversalClosureAudit
 import LanglandsAssembly.SoftATierGrandRHClosureAudit
+import LanglandsAssembly.SoftATierUniversalClosureAudit
 import LanglandsAssembly.UniversalGrandDedekindAudit
 
 /-!
@@ -57,12 +58,17 @@ Compiler-facing aggregate with deliberately separated evidence layers:
   properties. From the same Dedekind-RH premise it exports GrandRH-plus,
   all-slope and cofinal-slope family QQRH, Cayley zero loss, Cayley saturation,
   and unit-energy preservation in one audited proposition-level capstone.
-* `PotentiallyATierableUniversalClosure` extends that first edge with explicit
-  Dedekind-to-Grand and Grand-to-Universal embeddings and Cayley transport. Its
-  generic root has the exact conditional-formal-closure type
-  `DEDEKIND_RH K → UNIVERSAL_RH_PLUS U`, while the same conditions also produce
-  the complete six-node equivalence chain. No RH target is stored in the
-  condition structure.
+* `PotentiallyATierableUniversalClosure` extends that first edge with the
+  minimal Grand-to-Universal Cayley transport. Its generic root has the exact
+  conditional-formal-closure type
+  `DEDEKIND_RH K → UNIVERSAL_RH_PLUS U`. Optional reverse embeddings are
+  separated into a stronger full-equivalence condition package.
+* `SoftATierUniversalClosure` is the named Soft A-Tier capstone. It preserves
+  Dedekind RH as an explicit premise while exporting Universal-RH-plus,
+  universal Cayley zero loss, GrandRH-plus, both family QQRH forms, Cayley zero
+  loss, saturation, and unit-energy preservation. A separate optional atlas
+  records the three RH-level and five Cayley-normal equivalences without
+  asserting unconditional truth of any RH node.
 * `DedekindGrandRHBridge` reduces GrandRH-plus to Dedekind RH and back under two
   explicit B-Tier interfaces: positive Cayley-defect reduction and exact
   zero-preserving Dedekind subfamily embedding. The selected bridge uses the
