@@ -30,6 +30,14 @@ example : AllSlopeQQRH :=
 example : CofinalSlopeQQRH :=
   standing_cofinalSlopeQQRH
 
+/-- The selected family exposes the frozen GrandRH-plus endpoint as a hypothesis. -/
+example : GRAND_RH_PLUS grandRHPlusFamily :=
+  HYPOTHESIZED_GRAND_RH_PLUS
+
+/-- The native five and GrandRH-plus hypothesis are available as one object. -/
+example : Nonempty NativeGrandRHPlusBatch :=
+  HYPOTHESIZED_NATIVE_ENDPOINTS_AND_GRAND_RH_PLUS
+
 /-- The open Langlands lift remains an explicit argument. -/
 example {F : LanglandsFamily}
     (lift : NativeToLanglandsLift nativeEndpointBatch F) :
@@ -43,5 +51,7 @@ example {F : LanglandsFamily}
   LANGLANDS_COMPLETION_TO_GRAND_RH_PLUS lift.build
 
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINT_BATCH
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_GRAND_RH_PLUS
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINTS_AND_GRAND_RH_PLUS
 
 end LanglandsAssembly
