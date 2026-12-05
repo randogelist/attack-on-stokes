@@ -1,3 +1,4 @@
+import GoldbachConjecture.HypothesizedEndpoints
 import GoldbachConjecture.QuarterScaleReceiving
 
 set_option autoImplicit false
@@ -8,18 +9,11 @@ namespace GoldbachConjecture.EventualGoldbachAxioms
 open FiniteCore QuarterScaleArithmetic QuarterScaleReceiving LanglandsAssembly
 
 /-!
-Two explicit temporary A-Tierable adapters to B-Tier on-paper identities.
-These are not Lean-verified proof imports. The arithmetic certificate and
-Universal RH itself remain theorem parameters, and neither is an axiom here.
+The two existing temporary axiom adapters are now imported from
+HypothesizedEndpoints.lean. Their fully qualified declaration names and
+types are unchanged. The receiving proofs remain separate from that
+endpoint-only native work target.
 -/
-
-/-- B-Tier Fourier coefficient extraction plus complementary-arc integration. -/
-axiom binaryFourierSplit : BinaryFourierSplit
-
-/-- B-Tier conditional quarter-scale major-arc theorem (not the full
-Hardy-Littlewood asymptotic and not a minor-arc estimate). -/
-axiom quarterScaleMajorArc_of_primitiveGRH :
-  PoissonLelong.PrimitiveDirichletGRH → QuarterScaleMajorArcEstimate
 
 /-- Exact soft-A candidate; the only nonstandard axioms used by the receiving
 chain should be the two visible adapters above. Coverage, RH and the
