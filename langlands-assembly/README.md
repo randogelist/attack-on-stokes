@@ -341,3 +341,7 @@ bridges, or proof of `LANGLANDS_COMPLETION`.
 ## PLSI global/local top-level skeleton
 
 See [PLSI_TOP_LEVEL.md](PLSI_TOP_LEVEL.md) and [plsi-top-level.json](plsi-top-level.json). The conditional PLSI module reuses the exact repaired core and connects the existing Grand/Universal families to finite Satake data. New native work evidence is required.
+
+## PLSI axiomatic master extension
+
+See [PLSI_AXIOMATIC_MASTER.md](PLSI_AXIOMATIC_MASTER.md) and [plsi-axiomatic-master.json](plsi-axiomatic-master.json). The new receiving module uses explicit HVR transport, AHVRPNT exhaustion and prime-Laguerre alignment conditions; native work evidence remains pending.
