@@ -94,16 +94,28 @@ theorem disagreement_indicator_le (hCoal : Coalescence2026)
       (if n % (2 ^ (10 * j)) ∈ heavyResidues j then 1 else 0) +
       (if n % (2 ^ t) ∈ badCoalescenceResidues t d then 1 else 0) := by
   classical
-  by_cases hsmall : n ≤ B <;>
-    by_cases hheavy : n % (2 ^ (10 * j)) ∈ heavyResidues j <;>
-    by_cases hbad : n % (2 ^ t) ∈ badCoalescenceResidues t d
-  all_goals simp only [hsmall, hheavy, hbad, if_true, if_false]
-  all_goals try (split <;> norm_num)
+  have hleft : (if orbitMinimum n = orbitMinimum (n + d) then (0 : ℝ) else 1) ≤ 1 := by
+    split <;> norm_num
+  have hS : 0 ≤ (if n ≤ B then (1 : ℝ) else 0) := by
+    split <;> norm_num
+  have hH : 0 ≤ (if n % (2 ^ (10 * j)) ∈ heavyResidues j then (1 : ℝ) else 0) := by
+    split <;> norm_num
+  have hC : 0 ≤ (if n % (2 ^ t) ∈ badCoalescenceResidues t d then (1 : ℝ) else 0) := by
+    split <;> norm_num
+  by_cases hsmall : n ≤ B
+  · simp only [hsmall, if_true]
+    linarith only [hleft, hH, hC]
+  by_cases hheavy : n % (2 ^ (10 * j)) ∈ heavyResidues j
+  · simp only [hsmall, hheavy, if_false, if_true]
+    linarith only [hleft, hC]
+  by_cases hbad : n % (2 ^ t) ∈ badCoalescenceResidues t d
+  · simp only [hsmall, hheavy, hbad, if_false, if_true]
+    linarith only [hleft]
   have hm : balancedMerge t d n := by
     by_contra hh
     exact hbad ((hCoal.periodic t d n hd).mp hh)
   have he := minimum_eq_of_good_row X B t j n d hn (by omega) hscale hheavy hm
-  simp [he]
+  simp [hsmall, hheavy, hbad, he]
 
 /-- Uniform prime means are monotone and linear. -/
 theorem primeMean_mono (X : ℕ) (f g : ℕ → ℝ)
