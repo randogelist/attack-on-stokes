@@ -1,3 +1,4 @@
+import LanglandsAssembly.ATierableAxiomEndpointsAudit
 import LanglandsAssembly.ATierCayleyAudit
 import LanglandsAssembly.ATierHXYAudit
 import LanglandsAssembly.Audit
@@ -10,6 +11,10 @@ import LanglandsAssembly.HypothesizedAudit
 
 Compiler-facing aggregate with deliberately separated evidence layers:
 
+* `ATierableAxiomEndpoints` copies the exact project interfaces for QQRH, both
+  HVR endpoints, principal AHVR, principal AHVRPNT, H_XY, the Cayley closure
+  and structural packages, and selected-family Dedekind RH into one visible
+  A-Tierable axiom registry. `GRAND_RH_PLUS` is excluded from that input batch.
 * `ATierHXY` is a lightweight external-theorem adapter for the exact audited
   FIX6 `HXY_THREE_FUNCTION_SPACE_EQUIVALENCES` source root. It derives `H00`
   definitionally as `HXY 0 0` and keeps its external dependency visible through
@@ -17,15 +22,15 @@ Compiler-facing aggregate with deliberately separated evidence layers:
 * `ATierCayley` records the exact Cayley RH-equivalence atlas without asserting
   any Cayley criterion.
 * `ATierGrandRHStructural` exposes the pointwise Cayley and slope identities as
-  one named `CayleyAxiomEndpointPackage`. `HypothesizedObjects` carries that
-  exact package in the common axiom-endpoint registry, and the Dedekind bridge
-  projects its structural identities from this registered package.
+  one named `CayleyAxiomEndpointPackage`. The copied endpoint registry carries
+  that exact package, and the Dedekind bridge projects its structural identities
+  from the registered package.
 * `GrandRHEquivalences` uses the Cayley structural package to prove the family
   all-slope, cofinal-slope, Cayley-zero-loss, Cayley-saturation, and unit-energy
   equivalence atlases.
-* `HypothesizedObjects` registers the exact family-wide `DEDEKIND_RH`
-  proposition as a selected-family axiom endpoint through
-  `DedekindRHEndpointPackage`; its dependency remains visible in the audits.
+* The copied endpoint layer registers the exact family-wide `DEDEKIND_RH`
+  proposition as a selected-family axiom endpoint; its dependency remains
+  visible in the audits.
 * `DedekindGrandRHBridge` reduces GrandRH-plus to Dedekind RH and back under two
   explicit B-Tier interfaces: positive Cayley-defect reduction and exact
   zero-preserving Dedekind subfamily embedding. The selected bridge uses the
@@ -45,10 +50,10 @@ Compiler-facing aggregate with deliberately separated evidence layers:
   The full five-node chain requires an explicit `DedekindRiemannEquivalence`,
   equivalently a projection to RH plus a reverse `RiemannToDedekindLift`.
   Once supplied, every fixed A-Tier `HXY X Y` node also joins the chain.
-* `HypothesizedObjects` also contains the five explicit B-Tier native endpoint
-  inhabitants used by the conditional `LANGLANDS_COMPLETION` assembly.
-* `GrandRHPlusPackage` supplies one selected abstract Langlands family together
-  with an explicit `GRAND_RH_PLUS` hypothesis.
+* `HypothesizedObjects` preserves the historical public names while sourcing
+  the A-Tierable inputs from the copied registry. Its separate
+  `GrandRHPlusPackage` remains a B-Tier target hypothesis for the older
+  top-down connection package only.
 * `EndpointConnections` derives the Riemann, H_XY, QQRH, Cayley, HVR, AHVR, and
   AHVRPNT consequences only after two explicit bridge hypotheses are supplied:
   selected-family GrandRH-plus specialization and principal-datum compatibility.
