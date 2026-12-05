@@ -36,7 +36,17 @@
       "BalancedCoalescenceEstimate",
       "FixedWindowVarianceRate"
     ],
-    "sieve_class_constant": 144
+    "sieve_class_constant": 144,
+    "coalescence_provider": {
+      "repository": "the-omega-institute/trureturing",
+      "commit": "431362f17f8059e5003b776357df5895d5b9cdf2",
+      "upstream_lean": "v4.35.0",
+      "local_lean": "v4.33.0",
+      "status": "SOURCE_PORT_COMPATIBILITY_UNVERIFIED"
+    },
+    "one_input_candidate": [
+      "FixedWindowVarianceRate"
+    ]
   },
   "microgoals": [
     {
@@ -46,8 +56,8 @@
     },
     {
       "id": "M2",
-      "target": "Native validate exact energy, CRT, harmonic denominator, scalar cutoff and quantitative coalescence specialization",
-      "status": "COMPLETE_SIEVE_SOURCE_CANDIDATE_NATIVE_UNVERIFIED"
+      "target": "Validate upstream compatibility port, exact residue bridge, and local sieve chain",
+      "status": "COMPLETE_SIEVE_AND_COALESCENCE_PROVIDER_SOURCE_CANDIDATES_NATIVE_UNVERIFIED"
     },
     {
       "id": "M3",
@@ -56,7 +66,7 @@
     }
   ],
   "evidence": {
-    "source": "PREPARED_TWO_INPUT_RECEIVER_NOT_COMPILED",
+    "source": "PREPARED_ONE_INPUT_RECEIVER_NOT_COMPILED",
     "native_work": "EARLIER_REVISION_FAILED_NEW_REVISION_UNTESTED",
     "final_certification": "NONE",
     "database_admission": "NONE",
@@ -108,9 +118,14 @@
     "AttackOnCollatz.SieveCRT",
     "AttackOnCollatz.SieveHarmonic",
     "AttackOnCollatz.SieveScalar",
-    "AttackOnCollatz.TwoInputFrontier"
+    "AttackOnCollatz.TwoInputFrontier",
+    "AttackOnCollatz.CoalescenceProvider",
+    "AttackOnCollatz.OneInputFrontier"
   ],
   "rh_wrapper": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_RH_reduced",
   "additional_native_target": "+AttackOnCollatz.DyadicSieveTransfer:leanArts",
-  "sieve_native_target": "+AttackOnCollatz.SieveScalar:leanArts"
+  "sieve_native_target": "+AttackOnCollatz.SieveScalar:leanArts",
+  "candidate_root": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_one_input",
+  "provider_native_target": "+AttackOnCollatz.Providers.PetojevicTamura.QuantitativeRate:leanArts",
+  "one_input_native_target": "+AttackOnCollatz.OneInputFrontier:leanArts"
 }

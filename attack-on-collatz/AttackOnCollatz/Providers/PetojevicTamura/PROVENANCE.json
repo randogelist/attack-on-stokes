@@ -1,0 +1,81 @@
+{
+  "repository": "the-omega-institute/trureturing",
+  "commit": "431362f17f8059e5003b776357df5895d5b9cdf2",
+  "license": "Apache-2.0",
+  "upstream_lean": "v4.35.0",
+  "local_lean": "v4.33.0",
+  "upstream_mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "local_mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "modifications": "Added provenance comments; rewrote internal module imports. Original theorem bodies and namespaces retained.",
+  "files": [
+    {
+      "source": "D5/S3/Analytic/PetojevicTamura/Dynamics/UniformCoalescence.lean",
+      "destination": "AttackOnCollatz/Providers/PetojevicTamura/UniformCoalescence.lean",
+      "lines": 425,
+      "dependencies": [
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Data.Nat.Log",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "source": "D5/S3/Analytic/PetojevicTamura/Dynamics/OriginalBridge/Transitions.lean",
+      "destination": "AttackOnCollatz/Providers/PetojevicTamura/OriginalBridge/Transitions.lean",
+      "lines": 423,
+      "dependencies": [
+        "AttackOnCollatz.Providers.PetojevicTamura.UniformCoalescence",
+        "Mathlib.Data.Int.ModEq",
+        "Mathlib.NumberTheory.Padics.PadicVal.Basic",
+        "Mathlib.NumberTheory.Multiplicity"
+      ]
+    },
+    {
+      "source": "D5/S3/Analytic/PetojevicTamura/Dynamics/OriginalBridge.lean",
+      "destination": "AttackOnCollatz/Providers/PetojevicTamura/OriginalBridge.lean",
+      "lines": 679,
+      "dependencies": [
+        "AttackOnCollatz.Providers.PetojevicTamura.UniformCoalescence",
+        "AttackOnCollatz.Providers.PetojevicTamura.OriginalBridge.Transitions",
+        "Mathlib.NumberTheory.Padics.PadicVal.Basic",
+        "Mathlib.Analysis.SpecificLimits.Normed"
+      ]
+    },
+    {
+      "source": "D5/S3/Analytic/PetojevicTamura/Dynamics/CollatzInvariant.lean",
+      "destination": "AttackOnCollatz/Providers/PetojevicTamura/CollatzInvariant.lean",
+      "lines": 208,
+      "dependencies": [
+        "Mathlib.Data.PNat.Basic",
+        "Mathlib.Data.Set.Finite.Basic",
+        "Mathlib.Data.Set.SymmDiff",
+        "Mathlib.NumberTheory.PrimeCounting",
+        "Mathlib.Algebra.Notation.Indicator",
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Push"
+      ]
+    },
+    {
+      "source": "D5/S3/Analytic/PetojevicTamura/Dynamics/ResidueCorrespondence.lean",
+      "destination": "AttackOnCollatz/Providers/PetojevicTamura/ResidueCorrespondence.lean",
+      "lines": 397,
+      "dependencies": [
+        "AttackOnCollatz.Providers.PetojevicTamura.CollatzInvariant",
+        "AttackOnCollatz.Providers.PetojevicTamura.UniformCoalescence",
+        "Mathlib.Data.Int.ModEq",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    }
+  ],
+  "evidence": "SOURCE_PORT_ONLY_NO_LOCAL_COMPILATION_OR_AUDIT"
+}
