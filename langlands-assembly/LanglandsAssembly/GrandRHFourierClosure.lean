@@ -83,6 +83,7 @@ theorem gapRow_le (w : ℕ → ℝ) (hn : ∀ k, 0 ≤ w k) (hw : Summable w)
     intro a ha b hb hab
     have ha' := (Finset.mem_filter.mp (show a ∈ T from ha)).2
     have hb' := (Finset.mem_filter.mp (show b ∈ T from hb)).2
+    change a - i = b - i at hab
     omega
   calc
     (∑ j ∈ S, gapWeight w i j) = ∑ j ∈ T, w (j - i) := by
@@ -100,6 +101,7 @@ theorem gapColumn_le (w : ℕ → ℝ) (hn : ∀ k, 0 ≤ w k) (hw : Summable w)
     intro a ha b hb hab
     have ha' := (Finset.mem_filter.mp (show a ∈ T from ha)).2
     have hb' := (Finset.mem_filter.mp (show b ∈ T from hb)).2
+    change j - a = j - b at hab
     omega
   calc
     (∑ i ∈ S, gapWeight w i j) = ∑ i ∈ T, w (j - i) := by
