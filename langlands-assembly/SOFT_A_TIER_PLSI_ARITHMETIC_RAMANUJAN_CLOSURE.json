@@ -1,0 +1,29 @@
+{
+  "classification": "SOFT_A_TIER_PLSI_ARITHMETIC_RAMANUJAN_CLOSURE_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "stage_1": "+LanglandsAssembly.SoftATierPoissonLelongArithmeticClosure:leanArts",
+  "stage_2": "+LanglandsAssembly.SoftATierPoissonLelongArithmeticClosureAudit:leanArts",
+  "dependency": "stage_2_after_stage_1_success",
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1,
+  "derived_nodes": [
+    "global Poisson-Lelong spectral identities",
+    "local Satake Poisson-Lelong spectral identities",
+    "global spectral conservation",
+    "finite prime-Laguerre arithmetic bound",
+    "finite-place RAMANUJAN_GL",
+    "local spectral conservation",
+    "joint global-local PLSI conservation",
+    "global conservation iff finite arithmetic bound under reverse zero coverage"
+  ],
+  "visible_custom_inputs": [
+    "ATierableProjectEndpointAssembly.projectEndpointAssembly",
+    "SoftATierGrandRHArithmeticClosure.arithmeticBridgePackage",
+    "SoftATierPoissonLelongArithmeticClosure.plsiArithmeticBridgePackage",
+    "SoftATierPoissonLelongArithmeticClosure.equivalenceExtension"
+  ],
+  "target_rh_nodes_stored_in_plsi_package": false,
+  "reverse_coverage_used_only_for_equivalence_atlas": true,
+  "evidence_scope": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION"
+}
