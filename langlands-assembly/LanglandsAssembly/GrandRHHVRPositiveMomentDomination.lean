@@ -10,7 +10,6 @@ open GrandRHArithmeticSkeleton
 open GrandRHNativeCircle
 open GrandRHNativePrimeMomentReceiving
 open GrandRHPrimeTail
-open GrandRHPositiveMomentLift
 open GrandRHHVRPositiveMomentLift
 open PLSIAxiomatic
 
@@ -96,7 +95,7 @@ def dominationOfExactMomentLift
     have hm := HVR_NORMALIZED_MOMENT_UNIT_INTERVAL (L.endpoint D) k
     rw [L.moment_eq D k, Complex.norm_real, Real.norm_eq_abs,
       abs_of_nonneg hm.1]
-    simpa using hm.2
+    simp
 
 /-- Positive-HVR moment domination plus the explicit prime-tail package closes
 completed Grand RH on the covered automorphic universe. -/
