@@ -1,5 +1,5 @@
 {
-  "schema": "langlands-assembly-mixed-evidence-v4",
+  "schema": "langlands-assembly-mixed-evidence-v5",
   "branch": "langlands-angle",
   "package": "langlands-assembly",
   "target": "LanglandsAssembly",
@@ -17,6 +17,7 @@
     "batch_witness": "LanglandsAssembly.ATierableAxiomEndpoints.A_TIERABLE_AXIOM_ENDPOINT_BATCH",
     "grand_rh_plus_excluded": true,
     "dedekind_to_langlands_bridge_excluded": true,
+    "rh_to_grh_frontier_inhabitant_excluded": true,
     "copied_endpoints": [
       "LanglandsAssembly.ATierableAxiomEndpoints.QQRHEndpoint",
       "LanglandsAssembly.ATierableAxiomEndpoints.HVRBernsteinEndpoint",
@@ -26,6 +27,7 @@
       "LanglandsAssembly.ATierableAxiomEndpoints.HXYEndpointPackage",
       "LanglandsAssembly.ATierableAxiomEndpoints.CayleyClosureEndpointPackage",
       "LanglandsAssembly.ATierableAxiomEndpoints.CayleyStructuralEndpointPackage",
+      "LanglandsAssembly.ATierableAxiomEndpoints.DirichletGRHIdentityEndpoint",
       "LanglandsAssembly.ATierableAxiomEndpoints.DedekindRHEndpoint"
     ],
     "visible_axioms": [
@@ -34,6 +36,7 @@
       "LanglandsAssembly.ATierableAxiomEndpoints.hvrResolventEndpoint",
       "LanglandsAssembly.ATierableAxiomEndpoints.principalAHVREndpoint",
       "LanglandsAssembly.ATierableAxiomEndpoints.principalAHVRPNTEndpoint",
+      "LanglandsAssembly.ATierableDirichletGRHIdentities.identities",
       "LanglandsAssembly.ATierableAxiomEndpoints.dedekindRHEndpointPackage",
       "LanglandsAssembly.ATierGrandRHStructural.cayleyAxiomEndpointPackage",
       "LanglandsAssembly.ATierHXY.HXY",
@@ -70,6 +73,60 @@
     "adapter_root": "LanglandsAssembly.ATierHXY.HXY_THREE_FUNCTION_SPACE_EQUIVALENCES",
     "zero_budget_specialization": "LanglandsAssembly.ATierHXY.H00 := LanglandsAssembly.ATierHXY.HXY 0 0",
     "audit": "LanglandsAssembly.ATierHXYAudit"
+  },
+  "dirichlet_grh_route": {
+    "identity_module": "LanglandsAssembly.ATierableDirichletGRHIdentities",
+    "identity_package": "LanglandsAssembly.ATierableDirichletGRHIdentities.IdentityPackage",
+    "identity_axiom": "LanglandsAssembly.ATierableDirichletGRHIdentities.identities",
+    "registry_projection": "LanglandsAssembly.ATierableAxiomEndpoints.A_TIERABLE_DIRICHLET_GRH_IDENTITY_ENDPOINT",
+    "audit": "LanglandsAssembly.ATierableDirichletGRHAudit",
+    "closed_identity_nodes": [
+      "primitive Dirichlet GRH",
+      "textbook all-character Dirichlet GRH",
+      "DirichletLZerosOnLine",
+      "FiniteDirichletFactorizationGRH",
+      "generalized Dirichlet Cayley zero loss",
+      "generalized Dirichlet Cayley saturation",
+      "generalized Dirichlet Cayley unit-energy preservation",
+      "completed-pair slit-theta zero-freeness",
+      "completed-pair logarithmic-derivative totality",
+      "completed-pair actual-Cayley totality"
+    ],
+    "frontier_equivalent_presentations": [
+      "generalized Cayley lift",
+      "GolPhi cross-Cayley transfer",
+      "zeta cross-Cayley transfer",
+      "first completed-L-factor nonvanishing",
+      "four completed-L-factor nonvanishing",
+      "RH implies primitive Dirichlet GRH"
+    ],
+    "hvr_identity": "relative propagation from conductor one iff global propagation from conductor one",
+    "hvr_route_requires_explicit_adapters": [
+      "divisor decomposition",
+      "RH-to-base-packet readout",
+      "primitive-packet-to-GRH readout",
+      "relative propagation"
+    ],
+    "full_route_module": "LanglandsAssembly.DirichletDedekindGrandRHChain",
+    "full_route_object": "LanglandsAssembly.RHDirichletDedekindGrandFullEquivalenceChain",
+    "full_route_constructor": "LanglandsAssembly.FULL_RH_DIRICHLET_DEDEKIND_GRAND_EQUIVALENCE_CHAIN",
+    "full_route_nodes": [
+      "RiemannHypothesis",
+      "primitive Dirichlet GRH",
+      "textbook Dirichlet GRH",
+      "finite Dirichlet-factorization GRH",
+      "cyclotomic Dedekind RH",
+      "abelian-over-Q Dedekind RH",
+      "selected all-field Dedekind RH",
+      "GRAND_RH_PLUS"
+    ],
+    "open_frontier": "RH to primitive Dirichlet GRH",
+    "open_dedekind_bridges": [
+      "finite factorization iff cyclotomic Dedekind RH",
+      "cyclotomic Dedekind RH iff abelian-over-Q Dedekind RH",
+      "abelian-over-Q Dedekind RH iff selected all-field Dedekind RH"
+    ],
+    "current_revision_native_work_pass": false
   },
   "dedekind_grand_rh_bridge": {
     "dedekind_endpoint_package_axiom": "LanglandsAssembly.ATierableAxiomEndpoints.dedekindRHEndpointPackage",
@@ -124,7 +181,7 @@
     "scheduler_repository": "randogelist/test",
     "run_id": 47513181685,
     "result": "PASS",
-    "scope": "Dedekind-RH endpoint and conditional GrandRH bridge before the copied A-Tierable registry refactor"
+    "scope": "Dedekind-RH endpoint and conditional GrandRH bridge before the copied A-Tierable registry refactor and Dirichlet-GRH route"
   },
   "historical_native_endpoint_batch": "LanglandsAssembly.Hypothesized.nativeEndpointBatch",
   "historical_native_endpoint_witness": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINT_BATCH",
