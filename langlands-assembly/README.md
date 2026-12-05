@@ -337,3 +337,7 @@ workspace. A native work pass checks the exact submitted source revision; it is
 not final certification, database admission, proof of the copied A-Tierable
 source theorems, proof of the RH-to-GRH frontier, proof of the B-Tier Dedekind
 bridges, or proof of `LANGLANDS_COMPLETION`.
+
+## PLSI global/local top-level skeleton
+
+See [PLSI_TOP_LEVEL.md](PLSI_TOP_LEVEL.md) and [plsi-top-level.json](plsi-top-level.json). The conditional PLSI module reuses the exact repaired core and connects the existing Grand/Universal families to finite Satake data. New native work evidence is required.

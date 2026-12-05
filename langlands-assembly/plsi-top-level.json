@@ -1,0 +1,26 @@
+{
+  "schema": "plsi-top-level-conditional-v1",
+  "branch": "langlands-angle",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.PoissonLelongTopLevel:leanArts",
+  "root": "LanglandsAssembly.PoissonLelongTopLevel.PLSI_TOP_LEVEL_CONDITIONAL_FORMAL_CLOSURE",
+  "classification": "CONDITIONAL_FORMAL_CLOSURE_CANDIDATE",
+  "core": {
+    "source_commit": "3b3bb4b309a7fd63e1891287f97e3710d5800578",
+    "source_path": "endpoints/poisson-lelong/PoissonLelong.lean",
+    "historical_native_run": 47524002558,
+    "historical_job": 145686366720,
+    "exact_source_copy": true
+  },
+  "native_work_pass": false,
+  "final_certification": false,
+  "unconditional_claim": false,
+  "open": [
+    "global and universal exact normalization and analytic providers",
+    "actual automorphic family coverage",
+    "local analytic provider and local reflection",
+    "Dedekind Cayley reduction and Grand-to-Universal transport",
+    "Dedekind RH",
+    "LocalZeroDomination or independent cofinal power-transfer bound"
+  ]
+}
