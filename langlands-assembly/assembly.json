@@ -1,15 +1,54 @@
 {
-  "schema": "langlands-assembly-mixed-evidence-v3",
+  "schema": "langlands-assembly-mixed-evidence-v4",
   "branch": "langlands-angle",
   "package": "langlands-assembly",
   "target": "LanglandsAssembly",
   "toolchain": "leanprover/lean4:v4.33.0",
   "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
-  "status": "PREPARED_ATIER_ADAPTER_PLUS_HYPOTHESIS_MODE_SOURCE",
+  "status": "PREPARED_ATIERABLE_AXIOM_REGISTRY_PLUS_HYPOTHESIS_MODE_SOURCE",
   "assistant_local_lean_execution": false,
   "current_revision_native_work_pass": false,
   "final_certification": false,
-  "atier_external_layer": {
+  "atierable_axiom_registry": {
+    "module": "LanglandsAssembly.ATierableAxiomEndpoints",
+    "audit": "LanglandsAssembly.ATierableAxiomEndpointsAudit",
+    "batch_type": "LanglandsAssembly.ATierableAxiomEndpoints.AxiomEndpointBatch",
+    "batch": "LanglandsAssembly.ATierableAxiomEndpoints.endpointBatch",
+    "batch_witness": "LanglandsAssembly.ATierableAxiomEndpoints.A_TIERABLE_AXIOM_ENDPOINT_BATCH",
+    "grand_rh_plus_excluded": true,
+    "dedekind_to_langlands_bridge_excluded": true,
+    "copied_endpoints": [
+      "LanglandsAssembly.ATierableAxiomEndpoints.QQRHEndpoint",
+      "LanglandsAssembly.ATierableAxiomEndpoints.HVRBernsteinEndpoint",
+      "LanglandsAssembly.ATierableAxiomEndpoints.HVRResolventEndpoint",
+      "LanglandsAssembly.ATierableAxiomEndpoints.PrincipalAHVREndpoint",
+      "LanglandsAssembly.ATierableAxiomEndpoints.PrincipalAHVRPNTEndpoint",
+      "LanglandsAssembly.ATierableAxiomEndpoints.HXYEndpointPackage",
+      "LanglandsAssembly.ATierableAxiomEndpoints.CayleyClosureEndpointPackage",
+      "LanglandsAssembly.ATierableAxiomEndpoints.CayleyStructuralEndpointPackage",
+      "LanglandsAssembly.ATierableAxiomEndpoints.DedekindRHEndpoint"
+    ],
+    "visible_axioms": [
+      "LanglandsAssembly.ATierableAxiomEndpoints.qqrhEndpoint",
+      "LanglandsAssembly.ATierableAxiomEndpoints.hvrBernsteinEndpoint",
+      "LanglandsAssembly.ATierableAxiomEndpoints.hvrResolventEndpoint",
+      "LanglandsAssembly.ATierableAxiomEndpoints.principalAHVREndpoint",
+      "LanglandsAssembly.ATierableAxiomEndpoints.principalAHVRPNTEndpoint",
+      "LanglandsAssembly.ATierableAxiomEndpoints.dedekindRHEndpointPackage",
+      "LanglandsAssembly.ATierGrandRHStructural.cayleyAxiomEndpointPackage",
+      "LanglandsAssembly.ATierHXY.HXY",
+      "LanglandsAssembly.ATierHXY.BanachExt",
+      "LanglandsAssembly.ATierHXY.HilbertRep",
+      "LanglandsAssembly.ATierHXY.HolExt",
+      "LanglandsAssembly.ATierHXY.HXY_THREE_FUNCTION_SPACE_EQUIVALENCES",
+      "LanglandsAssembly.ATierCayley.GolPhiCayleyZeroLoss",
+      "LanglandsAssembly.ATierCayley.ZetaCayleyZeroLoss",
+      "LanglandsAssembly.ATierCayley.GolPhiCayleySaturation",
+      "LanglandsAssembly.ATierCayley.GolPhiCayleyUnitEnergyPreservation",
+      "LanglandsAssembly.ATierCayley.CAYLEY_RH_A_TIER_CLOSURE_ATLAS"
+    ]
+  },
+  "atier_external_hxy_layer": {
     "source_repository": "randogelist/Methlib",
     "source_commit": "abd21181073fe1f4083c5a2736ee6324415227bd",
     "source_package": "REEMANIANS/BanachExt",
@@ -30,11 +69,10 @@
     "adapter_module": "LanglandsAssembly.ATierHXY",
     "adapter_root": "LanglandsAssembly.ATierHXY.HXY_THREE_FUNCTION_SPACE_EQUIVALENCES",
     "zero_budget_specialization": "LanglandsAssembly.ATierHXY.H00 := LanglandsAssembly.ATierHXY.HXY 0 0",
-    "audit": "LanglandsAssembly.ATierHXYAudit",
-    "current_adapter_revision_native_work_pass": false
+    "audit": "LanglandsAssembly.ATierHXYAudit"
   },
   "dedekind_grand_rh_bridge": {
-    "dedekind_endpoint_package_axiom": "LanglandsAssembly.Hypothesized.dedekindRHEndpointPackage",
+    "dedekind_endpoint_package_axiom": "LanglandsAssembly.ATierableAxiomEndpoints.dedekindRHEndpointPackage",
     "dedekind_endpoint": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_RH",
     "bridge_package_axiom": "LanglandsAssembly.Hypothesized.dedekindGrandRHBridgePackage",
     "reduced_middle_node": "LanglandsAssembly.DedekindGrandRHCayleyBridge",
@@ -63,33 +101,17 @@
     "current_revision_native_work_pass": false
   },
   "previous_native_work_check": {
-    "source_commit": "3f00b02698e3eef9b7f9bc60fb0b7a50435b5146",
+    "source_commit": "97922c08423990988b95ff63753cdd7a43b63d8d",
     "scheduler_repository": "randogelist/test",
-    "run_id": 47502693407,
+    "run_id": 47513181685,
     "result": "PASS",
-    "scope": "hypothesis-mode assembly before addition of the A-Tier H_XY adapter"
+    "scope": "Dedekind-RH endpoint and conditional GrandRH bridge before the copied A-Tierable registry refactor"
   },
-  "hypothesis_mode_endpoints": [
-    "LanglandsAssembly.QQRHIdentification",
-    "LanglandsAssembly.HVRBernsteinGrowth",
-    "LanglandsAssembly.HVRPositiveResolvent",
-    "LanglandsAssembly.PrincipalAHVR",
-    "LanglandsAssembly.PrincipalAHVRPNT",
-    "LanglandsAssembly.DEDEKIND_RH"
-  ],
-  "hypothesized_axioms": [
-    "LanglandsAssembly.Hypothesized.qqrhIdentification",
-    "LanglandsAssembly.Hypothesized.hvrBernsteinGrowth",
-    "LanglandsAssembly.Hypothesized.hvrPositiveResolvent",
-    "LanglandsAssembly.Hypothesized.principalAHVR",
-    "LanglandsAssembly.Hypothesized.principalAHVRPNT",
-    "LanglandsAssembly.Hypothesized.dedekindRHEndpointPackage",
-    "LanglandsAssembly.Hypothesized.dedekindGrandRHBridgePackage"
-  ],
-  "batch": "LanglandsAssembly.Hypothesized.nativeEndpointBatch",
-  "batch_witness": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINT_BATCH",
+  "historical_native_endpoint_batch": "LanglandsAssembly.Hypothesized.nativeEndpointBatch",
+  "historical_native_endpoint_witness": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINT_BATCH",
   "standing_hypothesis": "LanglandsAssembly.StandingNativeHypotheses",
   "hypothesis_compile_audit": "LanglandsAssembly.HypothesizedAudit",
+  "separate_grand_rh_target_axiom": "LanglandsAssembly.Hypothesized.grandRHPlusPackage",
   "open_lift": "LanglandsAssembly.NativeToLanglandsLift",
   "conditional_root": "LanglandsAssembly.QQRH_HVR_AHVR_AHVRPNT_TO_LANGLANDS_COMPLETION",
   "completion": "LanglandsAssembly.LANGLANDS_COMPLETION",
