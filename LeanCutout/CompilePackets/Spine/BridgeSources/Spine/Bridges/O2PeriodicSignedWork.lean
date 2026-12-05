@@ -233,12 +233,14 @@ theorem weighted_budget {d q : ℕ} {ν T : ℝ} {a : Field (periodic d)}
       _ ≤ _ := by
         dsimp only [E]
         rw [mul_assoc]
-        exact add_le_add_left (mul_le_mul_of_nonneg_left K he) _
+        exact add_le_add_right (mul_le_mul_of_nonneg_left K he) _
   have H := integral_mono_ae (C.rateIntegrable F)
     (((C.weightedIntegrable F).const_mul ν).add hi) hdom
   have hconst : (∫ _ : ℝ in Icc 0 T, E) = T*E := by
     rw [setIntegral_const, Measure.real_def, Real.volume_Icc, sub_zero,
       ENNReal.toReal_ofReal hT.le, smul_eq_mul]
+  change (∫ t in Icc (0 : ℝ) T, momentRate q T t * finiteSq d q F (p.1 t)) ≤
+    ∫ t in Icc (0 : ℝ) T, ν * (momentWeight q T t * finiteSq d (q+2) F (p.1 t)) + E at H
   rw [integral_add ((C.weightedIntegrable F).const_mul ν) hi,
     integral_const_mul, hconst] at H
   have hid := C.identity F
@@ -322,7 +324,8 @@ theorem full_late_budget {d m : ℕ} {T b : ℝ}
   have hm (k : Lattice d) : AEMeasurable
       (fun t => ENNReal.ofReal (modeSq d m (u t) k)) μ := by
     have h : Integrable (fun t => modeSq d m (u t) k) μ := by
-      simpa [finiteSq, μ] using hi ({k} : Finset (Lattice d))
+      change IntegrableOn (fun t => modeSq d m (u t) k) (Ioo (T/2) T)
+      simpa only [finiteSq, Finset.sum_singleton] using hi ({k} : Finset (Lattice d))
     exact h.aestronglyMeasurable.aemeasurable.ennreal_ofReal
   change (∫⁻ t, torusSq d m (u t) ∂μ) ≤ _
   simp_rw [torusSq_modes]

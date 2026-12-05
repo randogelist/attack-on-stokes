@@ -102,11 +102,11 @@ private theorem annulus_moment {p q : ℕ} {R : ℝ} (hR : 0 < R)
     _ = ENNReal.ofReal (l⁻¹^q)*mu (annulus rho R j) := by
       rw [setLIntegral_const]
     _ ≤ ENNReal.ofReal (l⁻¹^q)*(C*ENNReal.ofReal (L^(p+q))) :=
-      mul_le_mul_left ((measure_mono sub).trans (growth L hL)) _
+      mul_le_mul_right ((measure_mono sub).trans (growth L hL)) _
     _ = C*ENNReal.ofReal ((2:ℝ)^q*L^p) := by
       rw [mul_left_comm,← ENNReal.ofReal_mul (by positivity : 0≤l⁻¹^q),hscale]
     _ ≤ C*ENNReal.ofReal ((2:ℝ)^q*R^p*(1/2:ℝ)^j) := by
-      apply mul_le_mul_left _ _
+      apply mul_le_mul_right
       apply ENNReal.ofReal_le_ofReal
       rw [mul_assoc]
       exact mul_le_mul_of_nonneg_left hpow (by positivity)
@@ -186,7 +186,7 @@ private theorem lattice_norm_le_point {n : ℕ} (k : Fin n → ℤ) :
   have h := PiLp.norm_apply_le (LatticeCriticalKernel.point k) i
   have he : ‖k i‖ = ‖LatticeCriticalKernel.point k i‖ := by
     change ‖k i‖ = ‖(k i:ℝ)‖
-    exact Int.norm_cast_real.symm
+    exact (Int.norm_cast_real (k i)).symm
   exact he.le.trans h
 
 def latticeRadius {n : ℕ} (k : Fin n → ℤ) : ℝ :=
@@ -217,7 +217,8 @@ theorem periodic_growth (n : ℕ) :
       _ ≤ C*shellEnergy (n+2) (shell R) := (measure_mono sub).trans (hgrowth _)
       _ ≤ C*ENNReal.ofReal ((2*R)^(n+2)) := by
         unfold shellEnergy
-        gcongr
+        exact mul_le_mul_right
+          (ENNReal.ofReal_le_ofReal (pow_le_pow_left₀ (radius_pos _).le hr _)) C
       _ = _ := by
         rw [mul_pow,ENNReal.ofReal_mul (by positivity : 0≤(2:ℝ)^(n+2))]
         exact (mul_assoc _ _ _).symm
@@ -232,7 +233,7 @@ theorem periodic_growth (n : ℕ) :
         le_mul_of_one_le_left (norm_nonneg _) FourierScale.one_le_two_pi
       exact h ((lattice_point_ne_zero hk0).trans (hlen.trans hk.2))
     rw [empty,measure_empty]
-    exact zero_le _
+    exact zero_le
 
 #check @inverse_moment_bound
 #check @euclidean_growth
