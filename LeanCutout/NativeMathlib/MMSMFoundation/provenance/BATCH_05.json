@@ -1,0 +1,106 @@
+[
+  {
+    "module": "Mathlib.Data.Multiset.Sections",
+    "blob": "bc02b9c24d68019a1c8e1ae0e695daa032a4ffc8",
+    "imports": [
+      "Mathlib.Data.Multiset.Bind"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Nat.Factorial.BigOperators",
+    "blob": "3c2e53c0020c390a2a1a1e10b1a48d4ae7fcbeb9",
+    "imports": [
+      "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+      "Mathlib.Tactic.Zify"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Rat.Encodable",
+    "blob": "d60bacdebca6a85ae43c5e90be3ae5c7083b079c",
+    "imports": [
+      "Mathlib.Data.Rat.Init",
+      "Mathlib.Logic.Encodable.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Real.Pointwise",
+    "blob": "980e28025972762f4f94b3c094ec5658b87486df",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set",
+      "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+      "Mathlib.Algebra.Order.Module.Pointwise",
+      "Mathlib.Order.ConditionallyCompleteLattice.Indexed"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Set.BoolIndicator",
+    "blob": "de803e168a7de20d65316e7956e408ef7aaabeac",
+    "imports": [
+      "Mathlib.Order.BooleanAlgebra.Set"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Set.Functor",
+    "blob": "81676ac0a58c5e35f831a8c0c40f9b66aab9577e",
+    "imports": [
+      "Batteries.Control.AlternativeMonad",
+      "Mathlib.Control.Basic",
+      "Mathlib.Data.Set.Defs",
+      "Mathlib.Data.Set.Lattice.Image",
+      "Mathlib.Data.Set.Notation"
+    ]
+  },
+  {
+    "module": "Mathlib.GroupTheory.Submonoid.Center",
+    "blob": "92dbe17ae4318e5f7d8c35aa769ca0ac3439d5f8",
+    "imports": [
+      "Mathlib.Algebra.Group.Submonoid.Operations",
+      "Mathlib.GroupTheory.Subsemigroup.Center"
+    ]
+  },
+  {
+    "module": "Mathlib.GroupTheory.Subsemigroup.Centralizer",
+    "blob": "e193fc01958494b4f741c4b4086a9ef858a49799",
+    "imports": [
+      "Mathlib.Algebra.Group.Center",
+      "Mathlib.Algebra.Group.Subsemigroup.Basic",
+      "Mathlib.GroupTheory.Subsemigroup.Center"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.ConditionallyCompleteLattice.Group",
+    "blob": "8c04bae12e316e97de4dca8de091a3fff23a1445",
+    "imports": [
+      "Mathlib.Algebra.Order.Group.Unbundled.Basic",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual",
+      "Mathlib.Order.ConditionallyCompleteLattice.Indexed"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Lattice.Nat",
+    "blob": "a16dcb6fe4b5cfebaf1d74107b55a6f4afe47df1",
+    "imports": [
+      "Mathlib.Order.ConditionallyCompleteLattice.Finset",
+      "Mathlib.Order.Interval.Finset.Nat"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.OrderIsoNat",
+    "blob": "894c448ba1d659c524348acb6ad6f533922752a7",
+    "imports": [
+      "Mathlib.Data.Set.Subsingleton",
+      "Mathlib.Logic.Denumerable",
+      "Mathlib.Logic.Function.Iterate",
+      "Mathlib.Order.Hom.Basic",
+      "Mathlib.Order.Lattice.Nat"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.SetAccumulate",
+    "blob": "b4094f35daac2052856b96ac46fabe432b0be5da",
+    "imports": [
+      "Mathlib.Order.Lattice.Nat",
+      "Mathlib.Order.PartialSups"
+    ]
+  }
+]

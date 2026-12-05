@@ -1,0 +1,114 @@
+[
+  {
+    "module": "Mathlib.Algebra.Order.Hom.Ring",
+    "blob": "1b2de031170a8558c78e98e8d4085f535326a69a",
+    "imports": [
+      "Mathlib.Algebra.Order.Hom.MonoidWithZero",
+      "Mathlib.Algebra.Ring.Equiv"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Module.Pointwise",
+    "blob": "4a3bc5d72797c7da32d505d79fb0957dc3cba85f",
+    "imports": [
+      "Mathlib.Algebra.Group.Pointwise.Set.Scalar",
+      "Mathlib.Algebra.Order.Module.Field",
+      "Mathlib.Order.Bounds.OrderIso",
+      "Mathlib.Order.GaloisConnection.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Ring.NNRat",
+    "blob": "2216eed689564064f091285c5ced3736ad75a0dd",
+    "imports": [
+      "Mathlib.Algebra.Order.Nonneg.Ring",
+      "Mathlib.Algebra.Order.Ring.Rat",
+      "Mathlib.Data.NNRat.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.EReal.Inv",
+    "blob": "487d3f4fd09112ec215850b663dd07c29cbdb324",
+    "imports": [
+      "Mathlib.Data.ENNReal.Inv",
+      "Mathlib.Data.EReal.Operations",
+      "Mathlib.Data.Nat.Cast.Order.Field",
+      "Mathlib.Data.Sign.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Finset.Density",
+    "blob": "3c837b046b56fd237f017f63173a4f1450a4ab2d",
+    "imports": [
+      "Mathlib.Algebra.Order.Field.Rat",
+      "Mathlib.Algebra.Order.Ring.NNRat",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Data.Rat.Cast.CharZero",
+      "Mathlib.Tactic.Positivity.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Finset.NatAntidiagonal",
+    "blob": "aaca416e0d4605b5a205bbe71d438ac7c002d43d",
+    "imports": [
+      "Mathlib.Algebra.Order.Antidiag.Prod",
+      "Mathlib.Algebra.Order.Group.Nat",
+      "Mathlib.Data.Multiset.NatAntidiagonal"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Finsupp.Single",
+    "blob": "3addc245e32f4bce91ab152169e9efba407ecbca",
+    "imports": [
+      "Mathlib.Algebra.Group.Indicator",
+      "Mathlib.Data.Finsupp.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Fintype.Lattice",
+    "blob": "8b5a364e5186c154bf59a24a1616574a3e800754",
+    "imports": [
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Fintype.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Fintype.Sum",
+    "blob": "f81e74ea2f2cfcf2c82f3f6629743c4c2e9a19e0",
+    "imports": [
+      "Mathlib.Data.Finset.Sum",
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.Logic.Embedding.Set"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Fintype.Vector",
+    "blob": "95ae9431a43fb2763e5b1f6a77b25d64f6fc644e",
+    "imports": [
+      "Mathlib.Data.Finite.Prod",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Data.Sym.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.FunLike.Group",
+    "blob": "9b4f97249c71df4d42baf998bc1c84a9418a16fe",
+    "imports": [
+      "Mathlib.Algebra.Group.Hom.Defs",
+      "Mathlib.Algebra.Group.InjSurj",
+      "Mathlib.Algebra.Group.Pi.Basic",
+      "Mathlib.Data.FunLike.IsApply"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Filter.AtTopBot.Finset",
+    "blob": "a750c1afea43ba2e02e20b9d8c7c8754f927e6bf",
+    "imports": [
+      "Mathlib.Data.Finset.Order",
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.Order.Filter.AtTopBot.Basic",
+      "Mathlib.Order.Filter.Finite",
+      "Mathlib.Order.Interval.Finset.Defs"
+    ]
+  }
+]

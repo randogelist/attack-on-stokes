@@ -21,3 +21,7 @@ A refresh is a separate workflow action. Do not infer current counts from an
 archive, and do not run Lean, Lake, kernel audits, or hashing in the assistant
 workspace. A verified replacement remains scoped to its exact caller and
 source evidence; it does not by itself close an endpoint.
+
+## Unified MMSM foundation (prepared source)
+
+See [mmsm-foundation.json](mmsm-foundation.json) for the isolated shared foundation, its closed core build target and the unfinished full receiver. This is not a verified `!=!` replacement or native work pass.

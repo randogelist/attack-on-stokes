@@ -1,0 +1,107 @@
+[
+  {
+    "module": "Mathlib.Algebra.Order.Nonneg.Floor",
+    "blob": "dd16b2fd86f7a5ce73af7d9a2ac837fc9f0e0011",
+    "imports": [
+      "Mathlib.Algebra.Order.Floor.Defs",
+      "Mathlib.Algebra.Order.Nonneg.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Center",
+    "blob": "ead89020dc239be278020f3e24f431a92bc4c6a2",
+    "imports": [
+      "Mathlib.Algebra.Group.Center",
+      "Mathlib.Data.Int.Cast.Lemmas"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Centralizer",
+    "blob": "97b15526e2b61040d463742089c0254a0343e0ff",
+    "imports": [
+      "Mathlib.Algebra.Group.Center",
+      "Mathlib.Algebra.Ring.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.GeomSum",
+    "blob": "14c675fd023d5e0e62b207d531a33c339efb1129",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Intervals",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Algebra.Ring.GrindInstances",
+      "Mathlib.Algebra.Ring.Opposite"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Submonoid.Basic",
+    "blob": "59c41df1e3c073ed693b9c802fa1e8adf2785022",
+    "imports": [
+      "Mathlib.Algebra.Group.Submonoid.Basic",
+      "Mathlib.Algebra.Ring.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.ULift",
+    "blob": "97e348e52e05a800a60c8c2469bd3041c15613c4",
+    "imports": [
+      "Mathlib.Algebra.Group.ULift",
+      "Mathlib.Algebra.Ring.Equiv",
+      "Mathlib.Data.Int.Cast.Basic",
+      "Mathlib.Tactic.PPWithUniv"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Finsupp.Ext",
+    "blob": "fcdbad0d388c47adcac5123756b3e56072b67e2c",
+    "imports": [
+      "Mathlib.Algebra.Group.Finsupp",
+      "Mathlib.Algebra.Group.Submonoid.Basic",
+      "Mathlib.Algebra.Group.TypeTags.Hom"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Finsupp.Indicator",
+    "blob": "49b648b96f92001f4d4d9a971c639091e057beb8",
+    "imports": [
+      "Mathlib.Data.Finsupp.Single"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Fintype.BigOperators",
+    "blob": "cbf19a0177656e09af2bf6d87ab2a8a672895817",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+      "Mathlib.Algebra.BigOperators.Option",
+      "Mathlib.Data.Fintype.Option",
+      "Mathlib.Data.Fintype.Prod",
+      "Mathlib.Data.Fintype.Sigma",
+      "Mathlib.Data.Fintype.Sum",
+      "Mathlib.Data.Fintype.Vector"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Fintype.Sigma",
+    "blob": "bad625b1368190b03a88ece60202ba63a53edeec",
+    "imports": [
+      "Mathlib.Data.Finset.Sigma",
+      "Mathlib.Data.Fintype.OfMap"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.FunLike.Module",
+    "blob": "7f9ac587451a8313682c6bc500a60012bd54210f",
+    "imports": [
+      "Mathlib.Algebra.Module.Pi",
+      "Mathlib.Data.FunLike.Group"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Multiset.Antidiagonal",
+    "blob": "4a8aacc3cb59558f1c9a584e35b31f172002464e",
+    "imports": [
+      "Mathlib.Data.Multiset.Powerset"
+    ]
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "module": "Mathlib.Logic.UnivLE",
+    "blob": "5ad77979ed2a6e75d815c83a5b78fd5b8c1817d3",
+    "imports": [
+      "Mathlib.Logic.Small.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.UpperLower.CompleteLattice",
+    "blob": "994b58417d9fff2243fac7fe7ce6e68506c07a42",
+    "imports": [
+      "Mathlib.Data.Set.Lattice.Image",
+      "Mathlib.Data.SetLike.Basic",
+      "Mathlib.Order.UpperLower.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.SetTheory.Cardinal.Order",
+    "blob": "36d8df03d5479ce48ea21100739c918132adbb3b",
+    "imports": [
+      "Mathlib.Algebra.Order.Ring.Canonical",
+      "Mathlib.Data.Fintype.Option",
+      "Mathlib.Order.InitialSeg",
+      "Mathlib.Order.Nat",
+      "Mathlib.Order.SuccPred.CompleteLinearOrder",
+      "Mathlib.SetTheory.Cardinal.Defs",
+      "Mathlib.SetTheory.Cardinal.SchroederBernstein"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.Group.Pointwise",
+    "blob": "36d531e35ef9933a7039dddd916de24da3a9fa67",
+    "imports": [
+      "Mathlib.Topology.Algebra.Group.Basic",
+      "Mathlib.Topology.Maps.Proper.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+    "blob": "2480307ec0476c3b269497f70302a7998f5e79aa",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Indicator",
+      "Mathlib.Algebra.FiniteSupport.Defs",
+      "Mathlib.Algebra.Group.Submonoid.BigOperators",
+      "Mathlib.Algebra.Group.Submonoid.Defs",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Order.Filter.AtTopBot.BigOperators",
+      "Mathlib.Topology.Algebra.InfiniteSum.Defs",
+      "Mathlib.Topology.Algebra.Monoid.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.Module.Basic",
+    "blob": "da0922c92674892f64399d8541de974f7fc3a110",
+    "imports": [
+      "Mathlib.Algebra.Module.Opposite",
+      "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+      "Mathlib.LinearAlgebra.Pi",
+      "Mathlib.LinearAlgebra.Quotient.Defs",
+      "Mathlib.Topology.Algebra.Group.Quotient",
+      "Mathlib.Topology.Algebra.Ring.Basic",
+      "Mathlib.Topology.UniformSpace.UniformEmbedding"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Semicontinuity.Defs",
+    "blob": "d47c66a8651ffb21f904700b0162a24457e64e06",
+    "imports": [
+      "Mathlib.Topology.Constructions.SumProd",
+      "Mathlib.Topology.ContinuousOn",
+      "Mathlib.Topology.Defs.Induced"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.UniformSpace.CompleteSeparated",
+    "blob": "170e355b3118b4899a166998da01c420be37bee1",
+    "imports": [
+      "Mathlib.Topology.UniformSpace.UniformEmbedding"
+    ]
+  }
+]

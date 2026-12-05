@@ -1,0 +1,123 @@
+[
+  {
+    "module": "Mathlib.Algebra.Algebra.Equiv",
+    "blob": "f423163bc8c611260ee4ee0eacbca32078aafc17",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Hom",
+      "Mathlib.Algebra.Ring.Action.Group"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Algebra.Operations",
+    "blob": "388205521e3742a53f9d588b98e829031e830c93",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Bilinear",
+      "Mathlib.Algebra.Algebra.Opposite",
+      "Mathlib.Algebra.Group.Pointwise.Finset.Basic",
+      "Mathlib.Algebra.Group.Pointwise.Set.BigOperators",
+      "Mathlib.Algebra.Module.Submodule.Finsupp",
+      "Mathlib.Algebra.Ring.NonZeroDivisors",
+      "Mathlib.Algebra.Ring.Submonoid.Pointwise",
+      "Mathlib.Data.Set.Semiring",
+      "Mathlib.GroupTheory.GroupAction.SubMulAction.Pointwise"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Algebra.Subalgebra.Basic",
+    "blob": "4c38a04387d2e4e877357a55fd2273bb9f29000e",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Equiv",
+      "Mathlib.Algebra.Algebra.NonUnitalSubalgebra",
+      "Mathlib.Algebra.Module.Submodule.EqLocus",
+      "Mathlib.RingTheory.SimpleRing.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Pointwise.Set.Finite",
+    "blob": "835186f78f36a29b43c873b06a3d08781d3e02d4",
+    "imports": [
+      "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+      "Mathlib.Algebra.Group.Pointwise.Set.Scalar",
+      "Mathlib.Data.Finite.Prod"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Pointwise.Set.ListOfFn",
+    "blob": "43db204af8c9bdd7b52c68579906b98ab32cc794",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.List.Defs",
+      "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+      "Mathlib.Data.List.OfFn"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Action.Pi",
+    "blob": "4ff1e5ac9bacb77d543ae74d5ea73260b6ffb034",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.Pi",
+      "Mathlib.Algebra.GroupWithZero.Action.Defs",
+      "Mathlib.Algebra.GroupWithZero.Defs",
+      "Mathlib.Algebra.GroupWithZero.Pi",
+      "Mathlib.Tactic.Common"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.LinearMap.DivisionRing",
+    "blob": "93715bcffc1caeb3e6f1a683dc7b8ff3877442a4",
+    "imports": [
+      "Mathlib.Algebra.Module.Submodule.Range",
+      "Mathlib.LinearAlgebra.Span.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Submodule.EqLocus",
+    "blob": "0691c6e537e6bbf638ffe3acc32b483b9ab3d1b0",
+    "imports": [
+      "Mathlib.Algebra.Module.Submodule.Ker"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Antidiag.Prod",
+    "blob": "20680f96467c522c8a3d839900bd371e5c81d884",
+    "imports": [
+      "Mathlib.Algebra.Group.TypeTags.Basic",
+      "Mathlib.Algebra.Order.Monoid.Canonical.Defs",
+      "Mathlib.Algebra.Order.Sub.Defs",
+      "Mathlib.Data.Finset.Basic",
+      "Mathlib.Order.Interval.Finset.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Hom.MonoidWithZero",
+    "blob": "13aec3c3e85ba0733f2455d4d42e29482570b039",
+    "imports": [
+      "Mathlib.Algebra.Order.GroupWithZero.Canonical",
+      "Mathlib.Algebra.Order.Hom.Monoid"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Module.Field",
+    "blob": "e09bbc4544fd08bac0d40448e3240160ee25bca4",
+    "imports": [
+      "Mathlib.Algebra.Field.Defs",
+      "Mathlib.Algebra.NoZeroSMulDivisors.Basic",
+      "Mathlib.Algebra.Order.Module.Defs",
+      "Mathlib.Tactic.Positivity.Core"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Star.Basic",
+    "blob": "c109f8adb81226ca23bd6756fd0b38c24ad45ec8",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.Opposite",
+      "Mathlib.Algebra.Group.Action.Units",
+      "Mathlib.Algebra.Group.Invertible.Defs",
+      "Mathlib.Algebra.GroupWithZero.Units.Lemmas",
+      "Mathlib.Algebra.Ring.Aut",
+      "Mathlib.Algebra.Ring.CompTypeclasses",
+      "Mathlib.Algebra.Ring.Opposite",
+      "Mathlib.Data.Int.Cast.Lemmas",
+      "Mathlib.Data.SetLike.Basic"
+    ]
+  }
+]

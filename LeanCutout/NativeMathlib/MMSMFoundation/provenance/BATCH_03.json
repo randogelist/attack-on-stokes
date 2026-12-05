@@ -1,0 +1,113 @@
+[
+  {
+    "module": "Mathlib.Algebra.BigOperators.Expect",
+    "blob": "1c9ee18e86f466ed85ef4ca8f57f5e14cdbd2106",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Rat",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Indicator",
+      "Mathlib.Algebra.BigOperators.GroupWithZero.Action",
+      "Mathlib.Algebra.BigOperators.Pi",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Algebra.Group.Pointwise.Finset.Basic",
+      "Mathlib.Algebra.Module.Pi",
+      "Mathlib.Data.Finset.Density",
+      "Mathlib.Data.Fintype.BigOperators"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.BigOperators.NatAntidiagonal",
+    "blob": "c3e776db57532130c7758a9cc5e26443664f11a5",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Data.Finset.NatAntidiagonal"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.BigOperators.Ring.List",
+    "blob": "f34365300e7f5290d7b413450a5f744e8b5e6325",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.List.Basic",
+      "Mathlib.Algebra.GroupWithZero.Commute",
+      "Mathlib.Algebra.GroupWithZero.Divisibility",
+      "Mathlib.Algebra.Ring.Basic",
+      "Mathlib.Algebra.Ring.Commute",
+      "Mathlib.Algebra.Ring.Divisibility.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Action.Prod",
+    "blob": "36dce450707b2ea4b7cddecda74704d8b292bbcb",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.Faithful",
+      "Mathlib.Algebra.Group.Action.Hom",
+      "Mathlib.Algebra.Group.Prod"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Center",
+    "blob": "91f6a3b978fe1aa7012abc345443ffb365bab6f4",
+    "imports": [
+      "Mathlib.Algebra.Group.Center",
+      "Mathlib.Algebra.GroupWithZero.Units.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic",
+    "blob": "64b2314f287afd7b385aaa991593b4a46ceb2cac",
+    "imports": [
+      "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+      "Mathlib.Algebra.GroupWithZero.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.ULift",
+    "blob": "24f8764b05ce8d07e1d05359977d33acccb0a649",
+    "imports": [
+      "Mathlib.Algebra.Group.ULift",
+      "Mathlib.Algebra.GroupWithZero.InjSurj"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Equiv.Defs",
+    "blob": "14a412f258926e23c5df61bea11e0afc254aaa83",
+    "imports": [
+      "Mathlib.Algebra.Module.LinearMap.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite",
+    "blob": "160df874e13737e1a01ca84ef74e6aba30c2b15b",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+      "Mathlib.Algebra.Order.Interval.Finset.SuccPred",
+      "Mathlib.Data.Nat.SuccPred",
+      "Mathlib.Order.Disjointed",
+      "Mathlib.Order.Interval.Finset.Nat"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Multiset",
+    "blob": "608d839150160a14cacaf4940a65c69130a7cf9f",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Multiset.Defs",
+      "Mathlib.Algebra.Order.BigOperators.GroupWithZero.List"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Order.BigOperators.Ring.List",
+    "blob": "8c6083cf029eda3663890dc8af5086b8640d96a5",
+    "imports": [
+      "Batteries.Data.List.Lemmas",
+      "Mathlib.Algebra.Order.Ring.Canonical"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Interval.Finset.Basic",
+    "blob": "443e5d9b3a7a923d951ac0109acd786cccf750e4",
+    "imports": [
+      "Mathlib.Algebra.Group.Embedding",
+      "Mathlib.Algebra.Order.Interval.Set.Monoid",
+      "Mathlib.Order.Interval.Finset.Defs"
+    ]
+  }
+]

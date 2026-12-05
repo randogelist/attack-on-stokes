@@ -1,0 +1,116 @@
+[
+  {
+    "module": "Mathlib.Data.Countable.Small",
+    "blob": "f70c4deb42dae81ad4be2662de9fcab5a995f7de",
+    "imports": [
+      "Mathlib.Data.Countable.Defs",
+      "Mathlib.Logic.Small.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Finset.NAry",
+    "blob": "7eed08f4e7226a5d4f028bf44aec2b30307a04fa",
+    "imports": [
+      "Mathlib.Data.Finite.Prod",
+      "Mathlib.Data.Finset.Lattice.Prod",
+      "Mathlib.Data.Set.Lattice.Image"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Finsupp.Defs",
+    "blob": "349ef1a0660562b4a0cdfa17ad2648a946ae523e",
+    "imports": [
+      "Mathlib.Algebra.FiniteSupport.Defs",
+      "Mathlib.Data.Multiset.Find"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.FunLike.Ring",
+    "blob": "935248a211142f84146f9659f0741ee72134411e",
+    "imports": [
+      "Mathlib.Algebra.Ring.InjSurj",
+      "Mathlib.Algebra.Ring.Pi",
+      "Mathlib.Data.FunLike.Group"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Multiset.NatAntidiagonal",
+    "blob": "62a3a3fc804de4ab7a09a957772acd48ba446a2a",
+    "imports": [
+      "Mathlib.Data.List.NatAntidiagonal",
+      "Mathlib.Data.Multiset.MapFold"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Nat.Cast.Order.Field",
+    "blob": "ae68ea868b5cc9cd9a1b0408493262e9504e3df1",
+    "imports": [
+      "Mathlib.Algebra.Order.Field.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Sign.Basic",
+    "blob": "b475630e4090714f159da95fa7f2f0caacd10dca",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Units.Lemmas",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.Order.Ring.Cast",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Sign.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Sym.Basic",
+    "blob": "bd3c5d8e2f6dd2922ae34a455d76dbd140c26713",
+    "imports": [
+      "Mathlib.Algebra.Order.Group.Multiset",
+      "Mathlib.Data.Setoid.Basic",
+      "Mathlib.Data.Vector.Basic",
+      "Mathlib.Tactic.ApplyFun"
+    ]
+  },
+  {
+    "module": "Mathlib.GroupTheory.Archimedean",
+    "blob": "7030d408988017b8cf32b516d58bcb5c138463a9",
+    "imports": [
+      "Mathlib.Algebra.Group.Subgroup.Order",
+      "Mathlib.Algebra.Order.Archimedean.Basic",
+      "Mathlib.Algebra.Order.Group.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.Projection",
+    "blob": "04b8f4e112f5df907f3106c950b0af3ac212f2a9",
+    "imports": [
+      "Mathlib.Algebra.Module.Submodule.Invariant",
+      "Mathlib.Algebra.Ring.Idempotent",
+      "Mathlib.LinearAlgebra.GeneralLinearGroup.Basic",
+      "Mathlib.LinearAlgebra.Prod",
+      "Mathlib.LinearAlgebra.Quotient.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.Span.Basic",
+    "blob": "1d7829afd199c4ddcea6593a169deacc06a73e87",
+    "imports": [
+      "Mathlib.Algebra.Field.Basic",
+      "Mathlib.Algebra.GroupWithZero.NonZeroDivisors",
+      "Mathlib.Algebra.Module.Prod",
+      "Mathlib.Algebra.Module.Submodule.EqLocus",
+      "Mathlib.Algebra.Module.Submodule.Equiv",
+      "Mathlib.Algebra.Module.Submodule.Pointwise",
+      "Mathlib.Algebra.Module.Torsion.Field",
+      "Mathlib.LinearAlgebra.Span.Defs",
+      "Mathlib.Order.BourbakiWitt",
+      "Mathlib.Order.CompactlyGenerated.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.Small.Set",
+    "blob": "43cf1543342bf09bebbb964e38cbbe880587e309",
+    "imports": [
+      "Mathlib.Data.Set.Lattice",
+      "Mathlib.Logic.Small.Basic"
+    ]
+  }
+]

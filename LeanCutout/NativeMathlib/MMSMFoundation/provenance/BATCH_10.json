@@ -1,0 +1,116 @@
+[
+  {
+    "module": "Mathlib.Order.Filter.Ultrafilter.Basic",
+    "blob": "be4726c37ad990e9617e1be3ba0f7b1c2c128959",
+    "imports": [
+      "Mathlib.Order.Filter.Cofinite",
+      "Mathlib.Order.Filter.Ultrafilter.Defs",
+      "Mathlib.Order.ZornAtoms"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.UpperLower.Basic",
+    "blob": "73b7dc2c13f4c8b2d58fae8edd6921fe19f7ce88",
+    "imports": [
+      "Mathlib.Logic.Equiv.Set",
+      "Mathlib.Order.Interval.Set.OrderEmbedding",
+      "Mathlib.Order.SetNotation",
+      "Mathlib.Order.WellFounded"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.UpperLower.Principal",
+    "blob": "2e606a1075b8b23c1d41cbeb17b601cb80400e89",
+    "imports": [
+      "Mathlib.Order.Interval.Set.OrderIso",
+      "Mathlib.Order.UpperLower.CompleteLattice"
+    ]
+  },
+  {
+    "module": "Mathlib.SetTheory.Cardinal.Basic",
+    "blob": "7a57624058d4fe13a62a685cbe776672d516ce18",
+    "imports": [
+      "Mathlib.Data.Countable.Small",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Fintype.Powerset",
+      "Mathlib.Data.Nat.Cast.Order.Basic",
+      "Mathlib.Data.Set.Countable",
+      "Mathlib.Logic.Small.Set",
+      "Mathlib.Logic.UnivLE",
+      "Mathlib.SetTheory.Cardinal.Order"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.InfiniteSum.Group",
+    "blob": "089c65ef760b25ccb400042c1f4c7f396328c146",
+    "imports": [
+      "Mathlib.SetTheory.Cardinal.Finite",
+      "Mathlib.Topology.Algebra.Group.Pointwise",
+      "Mathlib.Topology.Algebra.GroupWithZero",
+      "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+      "Mathlib.Topology.Algebra.IsUniformGroup.Defs",
+      "Mathlib.Topology.UniformSpace.Cauchy"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic",
+    "blob": "2f0b3d8ffb97e13cba45754da0d12c4693b84a6b",
+    "imports": [
+      "Mathlib.Algebra.Module.LinearMap.DivisionRing",
+      "Mathlib.Algebra.Module.Submodule.EqLocus",
+      "Mathlib.Data.FunLike.Module",
+      "Mathlib.Data.FunLike.Ring",
+      "Mathlib.LinearAlgebra.Projection",
+      "Mathlib.Topology.Algebra.ContinuousMonoidHom",
+      "Mathlib.Topology.Algebra.IsUniformGroup.Defs",
+      "Mathlib.Topology.Algebra.Module.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.Order.Archimedean",
+    "blob": "4ea10677db17c8d38cc63a13cab89a13acdc36f6",
+    "imports": [
+      "Mathlib.Algebra.Group.Subgroup.ZPowers.Basic",
+      "Mathlib.GroupTheory.Archimedean",
+      "Mathlib.Topology.Algebra.Order.Group",
+      "Mathlib.Topology.Order.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.Star",
+    "blob": "10abb0c630df5ea4c201fc467f92a79a67621784",
+    "imports": [
+      "Mathlib.Algebra.Star.Basic",
+      "Mathlib.Topology.Algebra.Constructions",
+      "Mathlib.Topology.ContinuousMap.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Instances.Nat",
+    "blob": "d14479e55807b7398e83690dc767ecdae36f6806",
+    "imports": [
+      "Mathlib.Order.Lattice.Nat",
+      "Mathlib.Topology.Instances.Int"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.MetricSpace.Antilipschitz",
+    "blob": "e03a6c47b547b9eef4c5a6a98e03f84c586f43f3",
+    "imports": [
+      "Mathlib.Topology.EMetricSpace.Lipschitz",
+      "Mathlib.Topology.MetricSpace.Basic",
+      "Mathlib.Topology.MetricSpace.Bounded",
+      "Mathlib.Topology.UniformSpace.CompleteSeparated"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Semicontinuity.Basic",
+    "blob": "6217107646a186a5c62bee90b275d837206c94a0",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Indicator",
+      "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
+      "Mathlib.Topology.Piecewise",
+      "Mathlib.Topology.Semicontinuity.Defs"
+    ]
+  }
+]

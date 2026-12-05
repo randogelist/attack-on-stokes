@@ -1,0 +1,115 @@
+[
+  {
+    "module": "Mathlib.Algebra.Algebra.Rat",
+    "blob": "6e18b7406c13b7be5b5ba8ab7ccd199603a4f495",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Defs",
+      "Mathlib.Algebra.Module.Equiv.Defs",
+      "Mathlib.Data.Rat.Cast.CharZero"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+    "blob": "141383dfa8ed2b03518de82c478a08e2153b5079",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Operations",
+      "Mathlib.Algebra.Algebra.Subalgebra.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Algebra.Tower",
+    "blob": "ae551c438c7583a07c1925cf32708be2bf985854",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Equiv",
+      "Mathlib.LinearAlgebra.Span.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.BigOperators.Group.Finset.Indicator",
+    "blob": "bd985b8b8a7bdccacc705aa9c0d50f6e6f4e48b2",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.Group.Indicator",
+      "Mathlib.Order.CompleteLattice.Finset"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.BigOperators.GroupWithZero.Action",
+    "blob": "0d0fb1428930a156a680faba5b2772288c79f7cf",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Finprod",
+      "Mathlib.Algebra.Group.Action.Basic",
+      "Mathlib.Algebra.Group.Units.Equiv",
+      "Mathlib.Algebra.GroupWithZero.Action.Defs",
+      "Mathlib.Algebra.Order.Group.Multiset",
+      "Mathlib.Data.Finset.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.BigOperators.Option",
+    "blob": "4a80f4a7dcf056801dc92a8287ea31e042ed6641",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Data.Finset.Option"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.EvenFunction",
+    "blob": "fac96be08157c81d4cc783d19e6e66a0d759a1ae",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.Group.Action.Pi",
+      "Mathlib.Algebra.Module.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Finsupp",
+    "blob": "3d4cdeca1bd8390dac9d27b3fc21e8fadc8a9b83",
+    "imports": [
+      "Mathlib.Algebra.Group.Equiv.Defs",
+      "Mathlib.Algebra.Group.Pi.Lemmas",
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Finsupp.Single"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Pointwise.Finset.Basic",
+    "blob": "4bb215a376f6db5c8b7a556fcef58e66ea4fa2c5",
+    "imports": [
+      "Mathlib.Algebra.Group.Pointwise.Set.Finite",
+      "Mathlib.Algebra.Group.Pointwise.Set.ListOfFn",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.WithTop",
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Finset.NAry",
+      "Mathlib.Data.Finset.Preimage"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Pi",
+    "blob": "fc450fb94766ba8906caad0cf75cbc9941424ed4",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Action.Pi",
+      "Mathlib.Algebra.Module.Defs",
+      "Mathlib.Algebra.Regular.SMul",
+      "Mathlib.Algebra.Ring.Pi"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Rat",
+    "blob": "102c7f57ef9a0c1dabb4b2c8bbb1ce3422b8c67f",
+    "imports": [
+      "Mathlib.Algebra.Field.Rat",
+      "Mathlib.Algebra.Module.Basic",
+      "Mathlib.Algebra.Module.End"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Order.BigOperators.GroupWithZero.List",
+    "blob": "86775f08285af694bfc35d74b85f2163526bb6b0",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.List.Defs",
+      "Mathlib.Algebra.Order.GroupWithZero.Basic",
+      "Mathlib.Data.FunLike.Basic"
+    ]
+  }
+]

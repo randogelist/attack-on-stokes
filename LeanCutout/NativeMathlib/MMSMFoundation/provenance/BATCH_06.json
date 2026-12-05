@@ -1,0 +1,108 @@
+[
+  {
+    "module": "Mathlib.Order.UpperLower.Closure",
+    "blob": "7f860e316b7797b6aecc690aa2fb203c82c6e91d",
+    "imports": [
+      "Mathlib.Order.Interval.Set.OrdConnected",
+      "Mathlib.Order.Minimal",
+      "Mathlib.Order.UpperLower.Principal"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.UpperLower.Fibration",
+    "blob": "9167f11973d065041e2e81031f8d6fed5b6f1e9c",
+    "imports": [
+      "Mathlib.Order.UpperLower.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.SetTheory.Cardinal.ENat",
+    "blob": "fb62164e162911be9492f837567344edf6cecb0a",
+    "imports": [
+      "Mathlib.Algebra.Order.Hom.Ring",
+      "Mathlib.Data.ENat.Basic",
+      "Mathlib.SetTheory.Cardinal.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.SetTheory.Cardinal.ToNat",
+    "blob": "d34858d1a18b28298bc8a692a92233abc54928a7",
+    "imports": [
+      "Mathlib.SetTheory.Cardinal.ENat"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.ApplyFun",
+    "blob": "b06d1fcc9a7e6bd54567a72c3504695a27924f76",
+    "imports": [
+      "Mathlib.Lean.Expr.Basic",
+      "Mathlib.Order.Hom.Basic",
+      "Mathlib.Tactic.ToDual"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Order.CollectFacts",
+    "blob": "54cb6b7afb1cfdc864797c4c9eca3ac3ac4737b3",
+    "imports": [
+      "Mathlib.Order.BoundedOrder.Basic",
+      "Mathlib.Order.Lattice",
+      "Mathlib.Tactic.ToDual",
+      "Mathlib.Util.AtomM",
+      "Qq"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Order.Graph.Basic",
+    "blob": "1a31a74cd23d88d83539486fdc008009de9031f6",
+    "imports": [
+      "Mathlib.Tactic.Order.CollectFacts",
+      "Mathlib.Util.AtomM"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Order.Graph.Tarjan",
+    "blob": "2bf82961a8ad821197b0092d6ce3f92f40ddd441",
+    "imports": [
+      "Mathlib.Tactic.Order.Graph.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Order.Preprocessing",
+    "blob": "430859c61e4d287d5353e759708d19e44a81ef57",
+    "imports": [
+      "Mathlib.Tactic.Order.CollectFacts",
+      "Mathlib.Util.AtomM"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.Order.ToInt",
+    "blob": "4219e062833ad62e8d86a1b1e321a2098c3f35a3",
+    "imports": [
+      "Batteries.Data.List.Pairwise",
+      "Batteries.Tactic.GeneralizeProofs",
+      "Mathlib.Tactic.Order.CollectFacts",
+      "Mathlib.Util.AtomM",
+      "Mathlib.Util.Qq",
+      "Std.Data.HashMap.AdditionalOperations"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.Algebra",
+    "blob": "7b4f51e59c150bf999c671c46f618397026e9a8a",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+      "Mathlib.Algebra.Algebra.Tower",
+      "Mathlib.Algebra.Order.Interval.Set.Instances",
+      "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.InfiniteSum.Constructions",
+    "blob": "0c1829e9cc57418b3746581d8bd9ab86c1bf6a62",
+    "imports": [
+      "Mathlib.Order.Filter.AtTopBot.Finset",
+      "Mathlib.Topology.Algebra.InfiniteSum.Group",
+      "Mathlib.Topology.Algebra.Star"
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "module": "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+    "blob": "87629f9031603fecb9788bed467935004ef7975b",
+    "imports": [
+      "Mathlib.Algebra.Group.EvenFunction",
+      "Mathlib.Logic.Encodable.Lattice",
+      "Mathlib.Order.Filter.AtTopBot.Finset",
+      "Mathlib.Topology.Algebra.InfiniteSum.Group"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Instances.EReal.Lemmas",
+    "blob": "21769f8ca7d518228822f0f49871858b69ef10f7",
+    "imports": [
+      "Mathlib.Data.EReal.Inv",
+      "Mathlib.Topology.Semicontinuity.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Instances.Rat",
+    "blob": "1e2408bbc0fdd66224dd3a5f7710a94d228d00ee",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Rat",
+      "Mathlib.Algebra.Module.Rat",
+      "Mathlib.Algebra.Order.Ring.NNRat",
+      "Mathlib.Topology.Algebra.Order.Archimedean",
+      "Mathlib.Topology.Algebra.Ring.Real",
+      "Mathlib.Topology.Instances.Nat"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.MetricSpace.Isometry",
+    "blob": "b9e0189c095dff0e6733fba8f5ed627d66804afb",
+    "imports": [
+      "Mathlib.Data.Fintype.Lattice",
+      "Mathlib.Data.Fintype.Sum",
+      "Mathlib.Topology.Homeomorph.Lemmas",
+      "Mathlib.Topology.MetricSpace.Antilipschitz"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Ultrafilter",
+    "blob": "4bd744b0937d7dd0b610d11f2f39722b7c997721",
+    "imports": [
+      "Mathlib.Order.Filter.Ultrafilter.Basic",
+      "Mathlib.Topology.Continuous"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.UniformSpace.DiscreteUniformity",
+    "blob": "921a9a550f56a9f0726d75a6c42fd3bb7d71a9e1",
+    "imports": [
+      "Mathlib.Topology.UniformSpace.Basic"
+    ]
+  }
+]
