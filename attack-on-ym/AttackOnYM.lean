@@ -1,5 +1,6 @@
 import AttackOnYM.Axioms
 import AttackOnYM.GPTransfer
+import AttackOnYM.ReducedCapstone
 
 /-!
 # Conditional capstone

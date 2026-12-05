@@ -78,3 +78,17 @@ unformalized analytic providers; O01 is the open physical estimate.
 The capstone concludes absence of a positive spectral gap for the supplied
 physical realization, not nonexistence of all gapped Yang–Mills theories.
 No file in the parent research spine imports the new axiom by this setup.
+
+## Obligation reduction (prepared, not compiled)
+
+- [NSEFourierman.lean](AttackOnYM/NSEFourierman.lean): native cofinal
+  reduction of the Fourierman divergence premise.
+- [EscapeReadout.lean](AttackOnYM/EscapeReadout.lean): joint-law proof of
+  the escape estimate.
+- [ReducedCapstone.lean](AttackOnYM/ReducedCapstone.lean): selected-witness
+  receiving theorem with normalized physical persistence.
+- [Reduction and independence test](B-Tier/OBLIGATION_REDUCTION.md).
+
+The original capstone at 8446ba6 passed the
+[native work check](https://github.com/randogelist/test/actions/runs/47583610105/job/145873518292).
+The reduced candidate has not been compiled or axiom-audited.

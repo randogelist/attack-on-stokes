@@ -15,3 +15,15 @@ path = "../PriorityBase/CanonicalIdentities"
 
 [[lean_lib]]
 name = "AttackOnYM"
+
+# Exact existing cofinal compactness modules; imported foundation is provided
+# by PriorityBaseCanonicalIdentities.
+[[lean_lib]]
+name = "AttackOnYMCofinalNSE"
+srcDir = "../LeanCutout/Library/Modified-NSE-4330-v2.25/src"
+roots = []
+globs = [
+  "ModifiedNSE.CofinalEnergy",
+  "ModifiedNSE.CofinalEstimates",
+  "ModifiedNSE.CofinalLimit",
+]

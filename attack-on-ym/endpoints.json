@@ -22,7 +22,7 @@
     "source": "AttackOnYM.lean",
     "capstone": "AttackOnYM.NSE_YM_QUANTITATIVE_GAP_COLLAPSE",
     "binder_capstone": "AttackOnYM.NSE_YM_QUANTITATIVE_GAP_COLLAPSE_of_obstruction",
-    "source_status": "PREPARED_NOT_COMPILED",
+    "source_status": "REDUCED_CANDIDATE_PREPARED_NOT_COMPILED",
     "lean_toolchain": "leanprover/lean4:v4.33.0",
     "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
     "native_dependency": "../PriorityBase/CanonicalIdentities",
@@ -40,7 +40,33 @@
       "EscapeReadout",
       "QuadraticPersistence"
     ],
-    "dependency_resolution": "UNVERIFIED"
+    "dependency_resolution": "UNVERIFIED",
+    "prior_native_work_pass": {
+      "source_commit": "8446ba6565e6f69ea966febd68d7e40758b2032f",
+      "request_id": "attack-on-ym-8446ba6-e01-r1",
+      "worker": "leaner-e-01",
+      "run": 47583610105,
+      "job": 145873518292,
+      "attempt": 1,
+      "exit_code": 0,
+      "scope": "original module target only"
+    },
+    "reduced": {
+      "capstone": "AttackOnYM.NSE_YM_REDUCED_GAP_COLLAPSE",
+      "source": "AttackOnYM/ReducedCapstone.lean",
+      "status": "PREPARED_NOT_COMPILED",
+      "discharged_candidate_providers": [
+        "NSE_FOURIERMAN_DIVERGENCE_PROVIDER",
+        "EscapeReadout"
+      ],
+      "remaining": [
+        "physical YMMarkovInterface",
+        "actual GPEventAdmission at selectedFouriermanWitness",
+        "NormalizedPersistence"
+      ],
+      "new_custom_axioms": [],
+      "additional_native_library": "AttackOnYMCofinalNSE"
+    }
   },
   "endpoints": [
     {
@@ -84,7 +110,10 @@
       ],
       "formal_status": "EXPLICIT_ANALYTICAL_PROVIDER_NOT_YET_PROVED_IN_LEAN",
       "declaration": "AttackOnYM.NSE_FOURIERMAN_DIVERGENCE_PROVIDER",
-      "source": "AttackOnYM/NSEObstruction.lean"
+      "source": "AttackOnYM/NSEObstruction.lean",
+      "reduced_formal_status": "PROOF_SOURCE_PREPARED_NOT_COMPILED",
+      "reduced_declaration": "AttackOnYM.NSE_FOURIERMAN_DIVERGENCE_NATIVE",
+      "reduced_source": "AttackOnYM/NSEFourierman.lean"
     },
     {
       "id": "B02",
@@ -142,7 +171,10 @@
       ],
       "formal_status": "EXPLICIT_ANALYTICAL_PROVIDER_NOT_YET_PROVED_IN_LEAN",
       "declaration": "AttackOnYM.GPEventAdmission.EscapeReadout",
-      "source": "AttackOnYM/GPTransfer.lean"
+      "source": "AttackOnYM/GPTransfer.lean",
+      "reduced_formal_status": "PROOF_SOURCE_PREPARED_NOT_COMPILED",
+      "reduced_declaration": "AttackOnYM.GPEventAdmission.escapeReadout_of_jointLaw",
+      "reduced_source": "AttackOnYM/EscapeReadout.lean"
     },
     {
       "id": "B06",
@@ -206,6 +238,24 @@
       "status": "OPEN",
       "dependencies": [
         "AX02"
+      ]
+    },
+    {
+      "id": "B10",
+      "name": "NSE_YM_REDUCED_GAP_COLLAPSE",
+      "status": "PREPARED_NOT_COMPILED",
+      "source": "AttackOnYM/ReducedCapstone.lean",
+      "dependencies": [
+        "AX01",
+        "AX02",
+        "AX03",
+        "B01",
+        "B05",
+        "B06",
+        "O01 normalized persistence"
+      ],
+      "limitations": [
+        "actual physical admission and persistence remain open"
       ]
     }
   ],
