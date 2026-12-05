@@ -18,7 +18,8 @@ the exact endpoint interfaces currently admitted as visible axioms:
 6. `HXYEndpointPackage`;
 7. `CayleyClosureEndpointPackage`;
 8. `CayleyStructuralEndpointPackage`;
-9. `DedekindRHEndpoint` for one selected Dedekind family.
+9. `DirichletGRHIdentityEndpoint`;
+10. `DedekindRHEndpoint` for one selected Dedekind family.
 
 They are assembled into
 
@@ -32,14 +33,96 @@ with witness
 ATierableAxiomEndpoints.A_TIERABLE_AXIOM_ENDPOINT_BATCH
 ```
 
-`GRAND_RH_PLUS` and every Dedekind-to-Langlands reduction are deliberately
-absent from this batch. The registry therefore contains inputs only and cannot
-close the target by assumption. `A-Tierable` is classification metadata, not a
-claim that this lightweight package has recompiled each historical proof tree.
-The audit `ATierableAxiomEndpointsAudit` prints every dependency separately.
+`GRAND_RH_PLUS`, an inhabitant of the RH-to-GRH frontier, and every
+Dedekind-to-Langlands reduction are deliberately absent from this batch. The
+registry therefore contains inputs and identity adapters only and cannot close
+the target by assumption. `A-Tierable` is classification metadata, not a claim
+that this lightweight package has recompiled each historical proof tree. The
+audits print every dependency separately.
 
 `HypothesizedObjects` preserves the old public names but now projects them from
 this copied registry rather than declaring a second set of endpoint axioms.
+
+## Dirichlet-GRH identity atlas
+
+`ATierableDirichletGRHIdentities` records the proposition-level identities
+already isolated across the project sources. Its closed layer contains:
+
+```text
+primitive Dirichlet GRH
+  ↔ textbook all-character Dirichlet GRH
+  ↔ DirichletLZerosOnLine
+  ↔ FiniteDirichletFactorizationGRH
+```
+
+and the equivalent generalized Cayley and completed-pair formulations:
+
+```text
+generalized Cayley zero loss
+  ↔ generalized Cayley saturation
+  ↔ generalized Cayley unit-energy preservation
+  ↔ completed-pair slit-theta zero-freeness
+  ↔ completed-pair logarithmic-derivative totality
+  ↔ completed-pair actual-Cayley totality
+  ↔ primitive Dirichlet GRH.
+```
+
+The open RH-to-GRH implication is not assumed. Instead, the identity package
+records that each of the following is an equivalent presentation of that same
+frontier:
+
+```text
+generalized Cayley lift
+a GolPhi-to-generalized cross-Cayley transfer
+a zeta-to-generalized cross-Cayley transfer
+first completed-L-factor nonvanishing
+four completed-L-factor nonvanishing
+RH → primitive Dirichlet GRH
+```
+
+The HVR layer additionally records relative completed-packet propagation iff
+global propagation. Its route to the generalized Cayley lift keeps the divisor
+decomposition, conductor-one RH readout, primitive-packet GRH readout, and
+relative-propagation premise explicit.
+
+`DirichletDedekindGrandRHChain` packages the complete candidate route:
+
+```text
+RiemannHypothesis
+  ↔ primitive Dirichlet GRH
+  ↔ textbook Dirichlet GRH
+  ↔ finite Dirichlet-factorization GRH
+  ↔ cyclotomic Dedekind RH
+  ↔ abelian-over-Q Dedekind RH
+  ↔ selected all-field Dedekind RH
+  ↔ GRAND_RH_PLUS.
+```
+
+Its proposition-level object is
+
+```lean
+RHDirichletDedekindGrandFullEquivalenceChain A D K F
+```
+
+and the principal constructor is
+
+```lean
+FULL_RH_DIRICHLET_DEDEKIND_GRAND_EQUIVALENCE_CHAIN
+```
+
+The constructor requires an inhabitant of the RH-to-GRH frontier, a
+`DirichletDedekindBridgePackage`, and the existing Dedekind/Grand equivalence
+chain. Alternative constructors accept the GolPhi transfer, zeta transfer,
+first-factor condition, four-factor condition, or synchronized HVR propagation.
+
+The three Dedekind-facing identities are intentionally *not* included in the
+A-Tierable identity package. They remain explicit B-Tier obligations:
+
+```text
+finite factorization ↔ cyclotomic Dedekind RH
+cyclotomic Dedekind RH ↔ abelian-over-Q Dedekind RH
+abelian-over-Q Dedekind RH ↔ selected all-field Dedekind RH.
+```
 
 ## H_XY external theorem layer
 
@@ -252,5 +335,5 @@ The intended native command is `lake build LanglandsAssembly` from this folder.
 No Lean, Lake, kernel audit, or hashing is authorized in the assistant
 workspace. A native work pass checks the exact submitted source revision; it is
 not final certification, database admission, proof of the copied A-Tierable
-source theorems, proof of the B-Tier bridge hypotheses, or proof of
-`LANGLANDS_COMPLETION`.
+source theorems, proof of the RH-to-GRH frontier, proof of the B-Tier Dedekind
+bridges, or proof of `LANGLANDS_COMPLETION`.
