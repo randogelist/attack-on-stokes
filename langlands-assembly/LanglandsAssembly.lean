@@ -1,6 +1,7 @@
 import LanglandsAssembly.ATierCayleyAudit
 import LanglandsAssembly.ATierHXYAudit
 import LanglandsAssembly.Audit
+import LanglandsAssembly.DedekindGrandRHBridgeAudit
 import LanglandsAssembly.GrandRHEquivalencesAudit
 import LanglandsAssembly.HypothesizedAudit
 
@@ -18,6 +19,9 @@ Compiler-facing aggregate with deliberately separated evidence layers:
 * `ATierGrandRHStructural` supplies the explicit A-Tier structural identity
   hypothesis used by `GrandRHEquivalences` to prove the family all-slope,
   cofinal-slope, Cayley-zero-loss, Cayley-saturation, and unit-energy atlases.
+* `DedekindGrandRHBridge` reduces GrandRH-plus to Dedekind RH and back under two
+  explicit B-Tier interfaces: positive Cayley-defect reduction and exact
+  zero-preserving Dedekind subfamily embedding.
 * `HypothesizedObjects` contains the five explicit B-Tier native endpoint
   inhabitants used by the conditional `LANGLANDS_COMPLETION` assembly.
 * `GrandRHPlusPackage` supplies one selected abstract Langlands family together
@@ -28,6 +32,6 @@ Compiler-facing aggregate with deliberately separated evidence layers:
 
 The open `NativeToLanglandsLift` remains an explicit argument. Successful
 compilation checks these interfaces and audits; it does not create a new proof
-of the external A-Tier roots, discharge the hypotheses, or prove
-`LANGLANDS_COMPLETION` unconditionally.
+of the external A-Tier roots, discharge the hypotheses, prove Dedekind RH, or
+prove `LANGLANDS_COMPLETION` unconditionally.
 -/
