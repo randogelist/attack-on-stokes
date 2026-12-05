@@ -91,7 +91,10 @@ theorem finitePrimeLaguerre_zero_of_constantPoleFactor
     finitePrimeLaguerre A D 0 = 0 := by
   rw [finitePrimeLaguerre_zero_eq_pole]
   unfold poleTaylorCoefficient poleLogDerivative
-  simp [hq]
+  have he : (fun v : ℂ => A.poleFactor D (primeCayley v)) =
+      (fun _ : ℂ => q) := funext (fun v => hq (primeCayley v))
+  rw [he]
+  simp
 
 theorem hvrNormalizedMoment_zero (H : HVRPositiveResolvent) :
     H.actualNormalizedMoment 0 = 1 := by
