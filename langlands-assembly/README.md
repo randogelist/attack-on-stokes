@@ -5,7 +5,7 @@ Branch: `langlands-angle`
 This package is a compiler-facing B-Tier hypothesis assembly for the frozen
 endpoint `LANGLANDS_COMPLETION`. It mirrors the conclusion shapes of five
 project-native endpoints without importing their large historical source
-closures and without asserting that the hypotheses hold inside this package.
+closures.
 
 ## Five native contracts
 
@@ -29,9 +29,17 @@ closures and without asserting that the hypotheses hold inside this package.
    - premise-free principal prime-power reconstruction against every compactly
      supported continuous real test function.
 
-`NativeEndpointBatch` bundles these five objects. `StandingNativeHypotheses` is
-an explicit typeclass assumption, but this package deliberately supplies no
-global instance. Importing the target therefore creates no new theorem evidence.
+`NativeEndpointBatch` bundles these five objects. The core interface module
+`HypothesizedBatch.lean` remains parameterized by `StandingNativeHypotheses`.
+The aggregate test target additionally imports `HypothesizedObjects.lean`,
+which declares exactly five visible axioms and assembles them into
+`Hypothesized.nativeEndpointBatch`. This is intentional hypothesis-mode source,
+not unconditional theorem evidence.
+
+The axiom-backed batch is checked by `HypothesizedAudit.lean`. Its audit prints
+the axiom dependencies of
+`Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINT_BATCH`, so a successful native build
+cannot be mistaken for an axiom-free proof.
 
 ## Frozen Langlands completion trilogy
 
@@ -49,11 +57,14 @@ QQRH_HVR_AHVR_AHVRPNT_TO_LANGLANDS_COMPLETION
 
 It consumes an `AssemblyInput`. The field `NativeToLanglandsLift` remains the
 explicit open mathematical generalization from the five conductor-one/native
-objects to all admissible Langlands data.
+objects to all admissible Langlands data. The test target does not hypothesize
+or construct that lift.
 
 ## Package target
 
 ```text
+repository: randogelist/attack-on-stokes
+branch: langlands-angle
 package: langlands-assembly
 target: LanglandsAssembly
 toolchain: leanprover/lean4:v4.33.0
@@ -61,6 +72,8 @@ mathlib: db584cd6d46c92f209a44c0f1c829460d327499d
 ```
 
 The intended native command is `lake build LanglandsAssembly` from this folder.
-No Lean, Lake, kernel audit, or hashing was run in the assistant workspace.
-Source publication is not a native work pass, final certification, database
-admission, or proof of `LANGLANDS_COMPLETION`.
+No Lean, Lake, kernel audit, or hashing is authorized in the assistant
+workspace. A successful native work check establishes only that this explicit
+hypothesis-mode package elaborates at its exact source revision; it is not final
+certification, database admission, proof of the five hypotheses, or proof of
+`LANGLANDS_COMPLETION`.
