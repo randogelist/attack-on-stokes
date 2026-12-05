@@ -5,6 +5,7 @@ import LanglandsAssembly.Audit
 import LanglandsAssembly.DedekindGrandRHBridgeAudit
 import LanglandsAssembly.GrandRHEquivalencesAudit
 import LanglandsAssembly.HypothesizedAudit
+import LanglandsAssembly.UniversalGrandDedekindAudit
 
 /-!
 # Langlands Assembly
@@ -44,6 +45,17 @@ Compiler-facing aggregate with deliberately separated evidence layers:
   `DEDEKIND_RH ↔ DedekindCayleyZeroLoss ↔ FamilyCayleyZeroLoss ↔ GRAND_RH_PLUS`,
   exposes every link simultaneously, and derives the endpoint equivalence by
   composition rather than by a separate hidden shortcut.
+* `UniversalGrandRHBridge` introduces `UNIVERSAL_RH_PLUS`, reduces it to
+  `UniversalCayleyZeroLoss`, and proves that the Universal/Grand RH equivalence
+  is exactly the reduced cross-family Cayley bridge.
+* `UniversalGrandDedekindAxioms` registers that Universal/Grand Cayley bridge as
+  one visible A-Tierable project axiom over the selected Grand family. It then
+  reuses the existing B-Tier Grand/Dedekind package and copies the full six-node
+  chain
+  `UNIVERSAL_RH_PLUS ↔ UniversalCayleyZeroLoss ↔ FamilyCayleyZeroLoss ↔`
+  `GRAND_RH_PLUS ↔ DedekindCayleyZeroLoss ↔ DEDEKIND_RH`.
+  The three RH-level equivalence edges are derived by composition, not admitted
+  as additional axioms.
 * `DedekindGrandRHRiemannChain` distinguishes the unconditional logical shape
   of the one-way reduction
   `GRAND_RH_PLUS → RiemannHypothesis` from a genuine fifth equivalence node.
@@ -60,6 +72,6 @@ Compiler-facing aggregate with deliberately separated evidence layers:
 
 The open `NativeToLanglandsLift` remains an explicit argument. Successful
 compilation checks these interfaces and audits; it does not create a new proof
-of the external A-Tier roots, discharge the hypotheses, prove Dedekind RH, or
-prove `LANGLANDS_COMPLETION` unconditionally.
+of the external A-Tier roots, discharge the hypotheses, prove Dedekind RH,
+prove Universal RH-plus, or prove `LANGLANDS_COMPLETION` unconditionally.
 -/
