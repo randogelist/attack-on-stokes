@@ -27,6 +27,9 @@ example : CayleyClosureEndpointPackage :=
 example : CayleyStructuralEndpointPackage :=
   A_TIERABLE_CAYLEY_STRUCTURAL_ENDPOINT
 
+example : DirichletGRHIdentityEndpoint :=
+  A_TIERABLE_DIRICHLET_GRH_IDENTITY_ENDPOINT
+
 example : DedekindRHEndpoint endpointBatch.dedekindRH.family :=
   A_TIERABLE_DEDEKIND_RH_ENDPOINT
 
@@ -42,6 +45,8 @@ example : Nonempty AxiomEndpointBatch :=
 #print axioms LanglandsAssembly.ATierableAxiomEndpoints.hxyEndpointPackage
 #print axioms LanglandsAssembly.ATierableAxiomEndpoints.cayleyClosureEndpointPackage
 #print axioms LanglandsAssembly.ATierableAxiomEndpoints.cayleyStructuralEndpointPackage
+#print axioms LanglandsAssembly.ATierableAxiomEndpoints.dirichletGRHIdentityEndpoint
+#print axioms LanglandsAssembly.ATierableDirichletGRHIdentities.identities
 #print axioms LanglandsAssembly.ATierableAxiomEndpoints.dedekindRHEndpointPackage
 #print axioms LanglandsAssembly.ATierableAxiomEndpoints.endpointBatch
 #print axioms LanglandsAssembly.ATierableAxiomEndpoints.A_TIERABLE_AXIOM_ENDPOINT_BATCH
