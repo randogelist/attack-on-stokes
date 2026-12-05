@@ -92,7 +92,7 @@ theorem laguerreGrid_row (x : ℝ) (w : ℂ) (k : ℕ) :
   have hfin : (∑' j : ℕ, laguerreGrid x w k j) =
       ∑ j ∈ Finset.range (k + 1), laguerreGrid x w k j :=
     tsum_eq_sum (fun j hj => laguerreGrid_zero_of_lt x w k j (by
-      have h := Finset.notMem_range.mp hj
+      have h : ¬ j < k + 1 := fun hh => hj (Finset.mem_range.mpr hh)
       omega))
   rw [hfin]
   unfold laguerreOne
@@ -131,7 +131,8 @@ theorem laguerreGrid_column_hasSum (x : ℝ) (w : ℂ) (j : ℕ)
     rw [show j + 1 + 1 = j + 2 by omega, pow_add (1 - w) j 2]
     have hnj : (1 - w) ^ j ≠ 0 := pow_ne_zero _ hn
     have hn2 : (1 - w) ^ (2 : ℕ) ≠ 0 := pow_ne_zero _ hn
-    have hf : (Nat.factorial j : ℂ) ≠ 0 := by positivity
+    have hf : (Nat.factorial j : ℂ) ≠ 0 := by
+      exact_mod_cast (Nat.factorial_ne_zero j)
     field_simp [hn, hnj, hn2, hf] <;> ring
   have hshift : HasSum (fun k : ℕ => laguerreGrid x w (k + j) j)
       (((-(x : ℂ) * w / (1 - w)) ^ j / (Nat.factorial j : ℂ)) /
