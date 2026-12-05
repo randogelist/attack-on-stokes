@@ -1,0 +1,24 @@
+{
+  "classification": "SOFT_A_TIER_AHVRPNT_FIXED_TAIL_MAIN_RANGE_NOT_FULL_FIXED_TAIL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.AHVRPNTFixedTailMainRange",
+  "audit": "LanglandsAssembly.AHVRPNTFixedTailMainRangeAudit",
+  "closed_components": [
+    "pointwise boundary tail realized by boundaryAbelBlock in compact-height L1",
+    "finite fixedResponse telescoping into boundary plus selected principal tail",
+    "localL1 triangle receiving lemma",
+    "full fixed-response tail bound at exact tailRate for every X >= 2"
+  ],
+  "fixed_tail_target_closed": false,
+  "remaining_fixed_tail_work": [
+    "uniform compact-abscissa bound for initial cutoff X=0",
+    "uniform compact-abscissa bound for initial cutoff X=1",
+    "absorb initial cutoffs into the global FixedAbscissaTailControl constant"
+  ],
+  "custom_axioms_added": false,
+  "native_work_pass": false,
+  "final_certification": false,
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1
+}
