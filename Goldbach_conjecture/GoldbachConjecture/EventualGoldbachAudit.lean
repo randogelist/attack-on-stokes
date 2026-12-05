@@ -1,0 +1,12 @@
+import GoldbachConjecture.EventualGoldbachAxioms
+
+/-!
+Prepared theorem-level audit instructions. These declarations are not yet
+executed; no audit output or native pass is claimed.
+-/
+
+#print axioms GoldbachConjecture.QuarterScaleArithmetic.primitiveGRH_of_universal
+#print axioms GoldbachConjecture.QuarterScaleReceiving.quarterScaleMargin_of_error
+#print axioms GoldbachConjecture.QuarterScaleReceiving.EVENTUAL_STRONG_GOLDBACH_OF_UNIVERSAL_RH_AND_INPUTS
+#print axioms GoldbachConjecture.EventualGoldbachAxioms.EVENTUAL_STRONG_GOLDBACH_OF_UNIVERSAL_RH
+#print axioms GoldbachConjecture.EventualGoldbachAxioms.GOLDBACH_WEIGHTED_QUARTER_MARGIN_OF_UNIVERSAL_RH

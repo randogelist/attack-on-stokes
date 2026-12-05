@@ -34,3 +34,9 @@ The arrows preceding the strict parity gap are research obligations, not proved 
 Prepared source only; no Lean, Lake, kernel audit, native work pass, or certification has been performed for this folder. The package uses the sibling LanglandsAssembly source and the pinned Mathlib foundation. Its Lake manifest and native build integration are not yet generated or verified; a later explicitly authorized E: worker check must resolve the package lock and exact target. No execution request is submitted.
 
 Source baseline: [attack-on-stokes@96c00e2177e89b5e6464c32b3820f2a85596110b](https://github.com/randogelist/attack-on-stokes/tree/96c00e2177e89b5e6464c32b3820f2a85596110b); [attack-on-goldbach@acfc8dba3d56161dc6031d6d849550a944bdb3f7](https://github.com/randogelist/attack-on-goldbach/tree/acfc8dba3d56161dc6031d6d849550a944bdb3f7). No project-goal or workflow-provider pin change.
+
+## Eventual Goldbach conditional formal-closure candidate
+
+[Spine and axiom boundary](EVENTUAL_STRONG_GOLDBACH_SOFT_A.md) · [literal quarter-scale arithmetic](GoldbachConjecture/QuarterScaleArithmetic.lean) · [parameterized receiving theorem](GoldbachConjecture/QuarterScaleReceiving.lean) · [soft-A axiom adapters and capstone](GoldbachConjecture/EventualGoldbachAxioms.lean) · [prepared axiom audit](GoldbachConjecture/EventualGoldbachAudit.lean).
+
+The quarter-scale minor-arc margin remains an explicit open input. The capstone assumes covered Universal RH and does not require finite-base overlap. Prepared source only, not a native work pass.

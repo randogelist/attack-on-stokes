@@ -2,3 +2,4 @@ import GoldbachConjecture.FiniteCore
 import GoldbachConjecture.ExistingEndpoints
 import GoldbachConjecture.RawPrimeEstimate
 import GoldbachConjecture.Investigation
+import GoldbachConjecture.EventualGoldbachAxioms
