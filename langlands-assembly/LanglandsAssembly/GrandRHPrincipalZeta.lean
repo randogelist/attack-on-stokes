@@ -166,7 +166,15 @@ theorem zetaPoleCleared_analyticAt (s : ℂ) (hs : 0 < s.re) :
   have hnum : AnalyticAt ℂ
       (fun z : ℂ => (z - 1) * (completedRiemannZeta₀ z - 1 / z) + 1) s :=
     (hsub.mul (hZ.sub hinv)).add analyticAt_const
-  simpa only [zetaPoleCleared, div_eq_mul_inv] using hnum.mul hGamma
+  have he : zetaPoleCleared =
+      (fun z : ℂ => (z - 1) * (completedRiemannZeta₀ z - 1 / z) + 1) *
+        (fun z : ℂ => (Complex.Gammaℝ z)⁻¹) := by
+    funext z
+    change ((z - 1) * (completedRiemannZeta₀ z - 1 / z) + 1) / Complex.Gammaℝ z =
+      ((z - 1) * (completedRiemannZeta₀ z - 1 / z) + 1) * (Complex.Gammaℝ z)⁻¹
+    exact div_eq_mul_inv _ _
+  rw [he]
+  exact hnum.mul hGamma
 
 theorem zetaPoleCleared_ne_zero_of_one_le_re (s : ℂ) (hs : 1 ≤ s.re) :
     zetaPoleCleared s ≠ 0 := by
