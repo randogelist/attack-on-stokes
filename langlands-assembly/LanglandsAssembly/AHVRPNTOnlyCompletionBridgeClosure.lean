@@ -35,8 +35,9 @@ theorem entireRiemannXi_eq_completedRiemannZeta
     {s : ℂ} (h0 : s ≠ 0) (h1 : s ≠ 1) :
     entireRiemannXi s =
       (1 / 2 : ℂ) * s * (s - 1) * completedRiemannZeta s := by
+  have h10 : 1 - s ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
   rw [completedRiemannZeta_eq]
-  field_simp [h0, h1]
+  field_simp [h0, h10]
   <;> ring
 
 /-- The anchor in the principal branch is nonzero without RH. -/
@@ -49,8 +50,8 @@ theorem entireRiemannXi_two_ne_zero :
   intro hz
   have hzeta : riemannZeta (2 : ℂ) = 0 := by
     rw [riemannZeta_def_of_ne_zero (by norm_num : (2 : ℂ) ≠ 0), hz, zero_div]
-  exact (riemannZeta_ne_zero_of_one_lt_re
-    (by norm_num : (1 : ℝ) < (2 : ℂ).re)) hzeta
+  exact (riemannZeta_ne_zero_of_one_le_re
+    (by norm_num : (1 : ℝ) ≤ (2 : ℂ).re)) hzeta
 
 /-- Nonprincipal completed Dirichlet L-functions are nonzero at s=2 by the
 ordinary Euler-product nonvanishing theorem. -/
@@ -121,6 +122,10 @@ theorem completion_eq_zero_of_LFunction_eq_zero
     norm_num at hs1
   by_cases hχ : χ = 1
   · subst χ
+    have hq : q = 1 := by
+      have hp := (DirichletCharacter.isPrimitive_def _).mp hprim
+      rwa [DirichletCharacter.conductor_one, eq_comm] at hp
+    subst q
     have hGamma : Complex.Gammaℝ s ≠ 0 :=
       Complex.Gammaℝ_ne_zero_of_re_pos hs0
     have hzeta : riemannZeta s = 0 := by
