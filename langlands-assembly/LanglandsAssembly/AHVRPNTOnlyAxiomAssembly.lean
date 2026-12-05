@@ -19,7 +19,7 @@ theorem AHVRPNT_ONLY_AXIOM : AHVRPNTOnlyAxiom :=
   ahvrpntUnconditional
 
 /-- First elimination target: construct the compact-cutoff duality operator. -/
-def LocalDualityTarget : Prop :=
+def LocalDualityTarget : Type 1 :=
   ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),
     χ.IsPrimitive →
     ∀ T : ℝ, 0 < T → LocalDualityProvider χ T
@@ -40,7 +40,7 @@ def HarmonicLiftTarget : Prop :=
     χ.IsPrimitive → HarmonicAnalyticLift χ
 
 /-- Fifth elimination target: identify the literal completion with a Dirichlet PLSI harness. -/
-def ExactNormalizationTarget : Prop :=
+def ExactNormalizationTarget : Type 1 :=
   ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),
     χ.IsPrimitive → ExactDirichletNormalization χ
 
