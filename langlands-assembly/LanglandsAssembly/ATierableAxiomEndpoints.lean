@@ -152,26 +152,26 @@ theorem A_TIERABLE_AXIOM_ENDPOINT_BATCH :
   ⟨endpointBatch⟩
 
 /-- Public exact endpoint projections for downstream packages. -/
-theorem A_TIERABLE_QQRH_ENDPOINT : QQRHEndpoint := endpointBatch.qqrh
+def A_TIERABLE_QQRH_ENDPOINT : QQRHEndpoint := endpointBatch.qqrh
 
-theorem A_TIERABLE_HVR_BERNSTEIN_ENDPOINT : HVRBernsteinEndpoint :=
+def A_TIERABLE_HVR_BERNSTEIN_ENDPOINT : HVRBernsteinEndpoint :=
   endpointBatch.hvrBernstein
 
-theorem A_TIERABLE_HVR_RESOLVENT_ENDPOINT : HVRResolventEndpoint :=
+def A_TIERABLE_HVR_RESOLVENT_ENDPOINT : HVRResolventEndpoint :=
   endpointBatch.hvrResolvent
 
-theorem A_TIERABLE_PRINCIPAL_AHVR_ENDPOINT : PrincipalAHVREndpoint :=
+def A_TIERABLE_PRINCIPAL_AHVR_ENDPOINT : PrincipalAHVREndpoint :=
   endpointBatch.principalAHVR
 
-theorem A_TIERABLE_PRINCIPAL_AHVRPNT_ENDPOINT : PrincipalAHVRPNTEndpoint :=
+def A_TIERABLE_PRINCIPAL_AHVRPNT_ENDPOINT : PrincipalAHVRPNTEndpoint :=
   endpointBatch.principalAHVRPNT
 
-theorem A_TIERABLE_HXY_ENDPOINT : HXYEndpointPackage := endpointBatch.hxy
+def A_TIERABLE_HXY_ENDPOINT : HXYEndpointPackage := endpointBatch.hxy
 
-theorem A_TIERABLE_CAYLEY_CLOSURE_ENDPOINT : CayleyClosureEndpointPackage :=
+def A_TIERABLE_CAYLEY_CLOSURE_ENDPOINT : CayleyClosureEndpointPackage :=
   endpointBatch.cayleyClosure
 
-theorem A_TIERABLE_CAYLEY_STRUCTURAL_ENDPOINT :
+def A_TIERABLE_CAYLEY_STRUCTURAL_ENDPOINT :
     CayleyStructuralEndpointPackage :=
   endpointBatch.cayleyStructural
 
