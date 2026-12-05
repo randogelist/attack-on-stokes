@@ -31,27 +31,27 @@ theorem NSE_YM_QUANTITATIVE_GAP_COLLAPSE_of_obstruction
     (M : YMMarkovInterface Y X)
     (hNSE : ¬ NSE_B_T3)
     (hFourierman : NSE_FOURIERMAN_DIVERGENCE_PROVIDER)
-    (admit : ∀ (d : ObstructedDatum) (W : FouriermanWitness d), GPEventAdmission W M)
+    (gpAdmission : ∀ (d : ObstructedDatum) (W : FouriermanWitness d), GPEventAdmission W M)
     (hEscape : ∀ (d : ObstructedDatum) (W : FouriermanWitness d),
-      (admit d W).EscapeReadout)
+      (gpAdmission d W).EscapeReadout)
     (hPersistence : ∀ (d : ObstructedDatum) (W : FouriermanWitness d),
-      (admit d W).QuadraticPersistence) :
+      (gpAdmission d W).QuadraticPersistence) :
     Y.MassGapObstruction := by
   obtain ⟨d⟩ := obstructed_datum_of_not_NSE_B_T3 hNSE
   obtain ⟨W⟩ := hFourierman d
-  exact (admit d W).gap_collapse_of_quadratic (hEscape d W) (hPersistence d W)
+  exact (gpAdmission d W).gap_collapse_of_quadratic (hEscape d W) (hPersistence d W)
 
 /-- Soft conditional assembly on the user-selected NSE obstruction axiom. -/
 theorem NSE_YM_QUANTITATIVE_GAP_COLLAPSE
     (M : YMMarkovInterface Y X)
     (hFourierman : NSE_FOURIERMAN_DIVERGENCE_PROVIDER)
-    (admit : ∀ (d : ObstructedDatum) (W : FouriermanWitness d), GPEventAdmission W M)
+    (gpAdmission : ∀ (d : ObstructedDatum) (W : FouriermanWitness d), GPEventAdmission W M)
     (hEscape : ∀ (d : ObstructedDatum) (W : FouriermanWitness d),
-      (admit d W).EscapeReadout)
+      (gpAdmission d W).EscapeReadout)
     (hPersistence : ∀ (d : ObstructedDatum) (W : FouriermanWitness d),
-      (admit d W).QuadraticPersistence) :
+      (gpAdmission d W).QuadraticPersistence) :
     Y.MassGapObstruction :=
   NSE_YM_QUANTITATIVE_GAP_COLLAPSE_of_obstruction M
-    AX_NSE_B_T3_OBSTRUCTION hFourierman admit hEscape hPersistence
+    AX_NSE_B_T3_OBSTRUCTION hFourierman gpAdmission hEscape hPersistence
 
 end AttackOnYM

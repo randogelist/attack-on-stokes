@@ -1,4 +1,5 @@
 import MethbokeAddon.EhrenfestObstruction.Definitions
+import SingularClosure.PhysicalEnergy
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
@@ -16,6 +17,7 @@ bridge remains a named explicit provider until formally derived.
 set_option autoImplicit false
 
 open SingularClosure MeasureTheory
+open scoped Interval
 
 namespace AttackOnYM
 
