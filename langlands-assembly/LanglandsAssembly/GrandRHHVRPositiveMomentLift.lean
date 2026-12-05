@@ -60,7 +60,8 @@ private theorem one_le_pow_of_one_lt (b : ℝ) (hb : 1 < b) :
       have hb1 : (1 : ℝ) ≤ b := le_of_lt hb
       calc
         (1 : ℝ) = 1 * 1 := by ring
-        _ ≤ b ^ k * b := mul_le_mul ih hb1 (by norm_num) (by linarith)
+        _ ≤ b ^ k * b :=
+          mul_le_mul ih hb1 (by norm_num) (pow_nonneg (by linarith) k)
         _ = b ^ (k + 1) := by rw [pow_succ]
 
 /-- Every lifted positive-HVR moment sequence is subexponential. -/
