@@ -105,20 +105,15 @@ theorem normalizedTaylor_subexponential_of_analytic_unitBall
   have hdiff : DiffContOnCl ℂ f (ball (0 : ℂ) R) :=
     hf.differentiableOn.diffContOnCl_ball
       (closedBall_subset_ball hR1)
-  have hcont :
-      ContinuousOn (fun z : ℂ => ‖f z‖) (sphere (0 : ℂ) R) :=
-    (hdiff.continuousOn_ball.mono sphere_subset_closedBall).norm
   obtain ⟨M, hM⟩ :=
-    bddAbove_def.mp (isCompact_sphere.bddAbove_image hcont)
+    isCompact_sphere.exists_bound_of_continuousOn
+      (hdiff.continuousOn_ball.mono sphere_subset_closedBall)
   let C : ℝ := max M 0
   have hC : 0 ≤ C := le_max_right _ _
   have hsphere :
       ∀ z ∈ sphere (0 : ℂ) R, ‖f z‖ ≤ C := by
     intro z hz
-    have himg :
-        ‖f z‖ ∈ (fun u : ℂ => ‖f u‖) '' sphere (0 : ℂ) R :=
-      ⟨z, hz, rfl⟩
-    exact (hM himg).trans (le_max_left _ _)
+    exact (hM z hz).trans (le_max_left _ _)
   refine ⟨C, hC, ?_⟩
   intro k
   have hder :=
@@ -138,9 +133,10 @@ theorem normalizedTaylor_subexponential_of_analytic_unitBall
     pow_le_pow_left₀ (by positivity) hRinvb.le k
   calc
     ‖normalizedTaylor f k‖ ≤ C / R ^ k := hcoef
-    _ = C * (1 / R) ^ k := by
-      simp only [div_eq_mul_inv, one_div, inv_pow]
-    _ ≤ C * b ^ k := mul_le_mul_of_nonneg_left hpow hC
+    _ = C * (R⁻¹) ^ k := by
+      rw [div_eq_mul_inv, inv_pow]
+    _ ≤ C * b ^ k := by
+      exact mul_le_mul_of_nonneg_left (by simpa [one_div] using hpow) hC
 
 /-- AHVRPNT holomorphic response written in the fixed prime-Cayley disk. -/
 def cayleyResponse
