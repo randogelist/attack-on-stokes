@@ -345,7 +345,7 @@ theorem mainRangeTailCoefficient_nonneg
     (mul_nonneg hC
       (uniformBoundaryAbelCoefficient_nonneg b0 b1 hb0 hb01))
     (mul_nonneg
-      (mul_nonneg (by linarith) (le_refl T))
+      (mul_nonneg (by norm_num) hT.le)
       (principalCellTailCoefficient_nonneg b0 b1 hb0 hb01))
 
 /-- Full fixed-response tail estimate for every start cutoff X >= 2. -/
