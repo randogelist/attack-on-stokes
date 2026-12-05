@@ -31,7 +31,7 @@
     {
       "id": "M1",
       "target": "Native PrefixInput and FiniteReindexing port",
-      "status": "SOURCE_CANDIDATE_PREPARED_NOT_COMPILED"
+      "status": "NATIVE_FAILURE_DIAGNOSTICS_ADDRESSED_RETRY_REQUIRED"
     },
     {
       "id": "M2",
@@ -45,8 +45,8 @@
     }
   ],
   "evidence": {
-    "source": "PREPARED_FINITE_DYNAMICS_NOT_COMPILED",
-    "native_work": "NOT_RUN",
+    "source": "REPAIR_CANDIDATE_PREPARED_NOT_COMPILED",
+    "native_work": "EARLIER_REVISION_FAILED_NEW_REVISION_UNTESTED",
     "final_certification": "NONE",
     "database_admission": "NONE",
     "publication_of_binary": "NONE"
@@ -58,6 +58,18 @@
     "source": "009f3c823ab0f3d91a751ad310b1a1577a73ee20",
     "worker": "leaner-e-04",
     "target": "+AttackOnCollatz.NativeClosure:leanArts",
-    "evidence": "SUBMITTED_NO_RESULT_OBSERVED"
+    "evidence": "FINISHED_EXIT_1",
+    "run": 47563208312,
+    "attempt": 1,
+    "job": 145809043223,
+    "passed_modules": [
+      "Definitions",
+      "Inputs",
+      "Transfer"
+    ],
+    "failed_modules": [
+      "FiniteReindex",
+      "PrefixIdentities"
+    ]
   }
 }

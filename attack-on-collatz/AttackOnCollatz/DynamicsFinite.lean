@@ -190,12 +190,26 @@ theorem disagreement_eq_shiftAverage (X H : ℕ) :
     disagreement X H = (H : ℝ)⁻¹ * ∑ d ∈ starts H, shiftError X d := by
   classical
   unfold disagreement pairWeight shiftPairs shiftError primeMean
-  rw [Finset.card_product, starts_card, Nat.cast_mul, Finset.sum_product_right]
+  have hc : ((primesUpTo X).product (starts H)).card =
+      (primesUpTo X).card * (starts H).card :=
+    Finset.card_product _ _
+  rw [hc, starts_card, Nat.cast_mul]
+  let w : ℝ := (((primesUpTo X).card : ℝ) * (H : ℝ))⁻¹
+  let e : ℕ → ℕ → ℝ := fun p d =>
+    if orbitMinimum p = orbitMinimum (p + d) then 0 else 1
+  change (∑ z ∈ (primesUpTo X).product (starts H), w * e z.1 z.2) =
+    (H : ℝ)⁻¹ * ∑ d ∈ starts H,
+      ((primesUpTo X).card : ℝ)⁻¹ * ∑ p ∈ primesUpTo X, e p d
+  have hs : (∑ z ∈ (primesUpTo X).product (starts H), w * e z.1 z.2) =
+      ∑ d ∈ starts H, ∑ p ∈ primesUpTo X, w * e p d :=
+    Finset.sum_product_right (primesUpTo X) (starts H) (fun z => w * e z.1 z.2)
+  rw [hs]
   simp only [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro d hd
   apply Finset.sum_congr rfl
   intro p hp
+  dsimp [w]
   rw [mul_inv_rev]
   ring
 

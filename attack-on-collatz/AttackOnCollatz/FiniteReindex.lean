@@ -31,11 +31,22 @@ theorem sourceMean_eq_primeMean (X H : ℕ) (hX : 2 ≤ X) (hH : 0 < H)
   have hp : ((primesUpTo X).card : ℝ) ≠ 0 := by
     exact_mod_cast (Nat.ne_of_gt (primes_card_pos hX))
   unfold sourceMean pairWeight shiftPairs primeMean
-  rw [Finset.card_product, starts_card, Nat.cast_mul, Finset.sum_product, Finset.mul_sum]
+  have hc : ((primesUpTo X).product (starts H)).card =
+      (primesUpTo X).card * (starts H).card :=
+    Finset.card_product _ _
+  rw [hc, starts_card, Nat.cast_mul]
+  let w : ℝ := (((primesUpTo X).card : ℝ) * (H : ℝ))⁻¹
+  change (∑ z ∈ (primesUpTo X).product (starts H), w * f z.1) =
+    ((primesUpTo X).card : ℝ)⁻¹ * ∑ p ∈ primesUpTo X, f p
+  have hs : (∑ z ∈ (primesUpTo X).product (starts H), w * f z.1) =
+      ∑ p ∈ primesUpTo X, ∑ _d ∈ starts H, w * f p :=
+    Finset.sum_product (primesUpTo X) (starts H) (fun z => w * f z.1)
+  rw [hs, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro p hp'
   rw [Finset.sum_const, starts_card, nsmul_eq_mul]
-  field_simp [hp, hh]
+  dsimp [w]
+  field_simp [hp, hh] <;> ring
 
 theorem shiftedMean_eq_window_sum (X H : ℕ) (f : ℕ → ℝ) :
     shiftedMean X H f = ∑ n ∈ starts (X + H), windowMass X H n * f n := by

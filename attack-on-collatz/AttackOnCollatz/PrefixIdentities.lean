@@ -228,7 +228,10 @@ theorem oddCount_modEq (k : ℕ) {n m : ℕ}
 
 theorem oddCount_le_depth (m r : ℕ) : oddCount m r ≤ m := by
   rw [oddCount_eq_card]
-  exact Finset.card_le_card (Finset.filter_subset _ _)
+  have hs : parities m r ⊆ Finset.range m := by
+    unfold parities
+    exact Finset.filter_subset (fun t : ℕ => iterate t r % 2 = 1) (Finset.range m)
+  simpa only [Finset.card_range] using Finset.card_le_card hs
 
 theorem weighted_oddCount_sum (m : ℕ) :
     (∑ r ∈ Finset.range (2 ^ m), 2 ^ oddCount m r) = 3 ^ m := by
@@ -293,7 +296,9 @@ theorem iterate_upper (t n : ℕ) :
         calc
           2 * (3 ^ oddCount t (step n) * (step n + 2 ^ t)) =
               3 ^ oddCount t (step n) * (2 * step n + 2 ^ t * 2) := by ring
-          _ = _ := by rw [two_mul_step_even n he]
+          _ = 3 ^ oddCount t (step n) * (n + 2 ^ t * 2) := by
+            rw [two_mul_step_even n he]
+          _ ≤ _ := le_rfl
       · have ho : n % 2 = 1 := by omega
         simp only [oddCount, if_pos ho]
         rw [show 1 + oddCount t (step n) = oddCount t (step n) + 1 by omega]
