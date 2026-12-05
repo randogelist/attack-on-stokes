@@ -95,7 +95,16 @@ private theorem complexify_weak {u g : Field (euclidean d)} {e : Vec d}
     ((hψ.continuous_fderiv (by simp)).clm_apply continuous_const : Continuous (fun x => fderiv ℝ ψ x e))
     (hc.fderiv_apply ℝ e)
   have hG := test_smul_integrable g hψ.continuous hc
-  rw [integral_complexify u _ hU, integral_complexify g _ hG, h ψ hψ hc, map_neg]
+  calc
+    (∫ x : Vec d, (fderiv ℝ ψ x e) • (complexify d).compLp u x) =
+        complexify d (∫ x : Vec d, (fderiv ℝ ψ x e) • u x) :=
+      integral_complexify u _ hU
+    _ = complexify d (-(∫ x : Vec d, ψ x • g x)) :=
+      congrArg (complexify d) (h ψ hψ hc)
+    _ = -(complexify d (∫ x : Vec d, ψ x • g x)) :=
+      (complexify d).map_neg _
+    _ = -(∫ x : Vec d, ψ x • (complexify d).compLp g x) :=
+      congrArg Neg.neg (integral_complexify g _ hG).symm
 
 /-- The actual directional derivative of a scalar test multiplied by a
 fixed coordinate vector. -/
@@ -105,13 +114,14 @@ private theorem dx_test_smul (ψ : Vec d → ℝ) (hψ : ContDiff ℝ ∞ ψ)
       (fderiv ℝ ψ x (EuclideanSpace.single i 1)) • z := by
   let e : Vec d := EuclideanSpace.single i 1
   have hl : HasDerivAt (fun s : ℝ => x + s • e) e 0 := by
-    have hc : HasDerivAt (fun _ : ℝ => x) 0 0 := hasDerivAt_const _ _
-    simpa only [Pi.add_apply, zero_add, one_smul] using
-      hc.add ((hasDerivAt_id' (0:ℝ)).smul_const e)
+    simpa only [zero_add, one_smul] using
+      (hasDerivAt_const (0 : ℝ) x).add
+        ((hasDerivAt_id' (0 : ℝ)).smul_const e)
   have hh : HasDerivAt (fun s : ℝ => ψ (x + s • e))
       (fderiv ℝ ψ x e) 0 := by
-    have hf := (hψ.differentiable (by simp) (x + (0:ℝ) • e)).hasFDerivAt
-    simpa only [zero_smul, add_zero, Function.comp_apply] using hf.comp_hasDerivAt hl
+    have hf := (hψ.differentiable (by simp) x).hasFDerivAt
+    simpa only [Function.comp_apply, zero_smul, add_zero] using
+      hf.comp_hasDerivAt 0 hl
   change deriv (fun s : ℝ => ψ (x + s • e) • z) 0 = _
   exact (hh.smul_const z).deriv
 
@@ -158,10 +168,18 @@ theorem realTest_of_weakGradient
     rw [hx]
   change P (∫ x : Vec d, (fderiv ℝ ψ x e) • u x) =
     P (-(∫ x : Vec d, ψ x • G i x))
-  rw [map_neg, ← P.integral_comp_comm hv, ← P.integral_comp_comm hg, huPair, hgPair]
-  have h' : (∫ x : Vec d, ⟪g i x, φ x⟫_ℝ) =
-      -(∫ x : Vec d, ⟪v x, dx (euclidean d) φ i x⟫_ℝ) := h
-  linarith only [h']
+  rw [map_neg]
+  calc
+    P (∫ x : Vec d, (fderiv ℝ ψ x e) • u x) =
+        ∫ x : Vec d, P ((fderiv ℝ ψ x e) • u x) :=
+      (P.integral_comp_comm hv).symm
+    _ = ∫ x : Vec d, ⟪v x, dx (euclidean d) φ i x⟫_ℝ := huPair
+    _ = -(∫ x : Vec d, ⟪g i x, φ x⟫_ℝ) := by
+      linarith only [h]
+    _ = -(∫ x : Vec d, P (ψ x • G i x)) :=
+      congrArg Neg.neg hgPair.symm
+    _ = -P (∫ x : Vec d, ψ x • G i x) :=
+      congrArg Neg.neg (P.integral_comp_comm hg)
 
 private theorem real_smul_complexVector (r : ℝ) (z : (CVec d)) :
     r • z = (r : ℂ) • z := by
@@ -280,6 +298,9 @@ theorem temperedDerivative_of_realTestWeakDirectionalDerivative
     ((SchwartzMap.qfa_dense_hasCompactSupport (E := Vec d) (F := ℂ)).mono
       Submodule.subset_span)
   intro φ hφ
+  change
+    (du : 𝓢'((Vec d), (CVec d))) φ =
+      (∂_{e} (u : 𝓢'((Vec d), (CVec d)))) φ
   change HasCompactSupport (φ : (Vec d) → ℂ) at hφ
   let φr : 𝓢((Vec d), ℝ) := φ.postcompCLM Complex.reCLM
   let φi : 𝓢((Vec d), ℝ) := φ.postcompCLM Complex.imCLM
@@ -383,6 +404,7 @@ private theorem sq_integrable {F : Type*} [NormedAddCommGroup F]
 
 private theorem real_energy (u : Field (euclidean d)) :
     (∫ x : Vec d, ‖u x‖^2) = ‖u‖^2 := by
+  change (∫ x : Vec d, ‖u x‖^2 ∂(euclidean d).μ) = ‖u‖^2
   have h := L2.inner_def (𝕜:=ℝ) u u
   simpa only [real_inner_self_eq_norm_sq] using h.symm
 
@@ -427,7 +449,9 @@ theorem wholeSq_two_of_weakGradient
         exact multiplier_norm_sq (ξ i) (wholeFourier d u ξ)
       _ = (2 * Real.pi)^2 * (∑ i : Fin d, (ξ i)^2) * ‖wholeFourier d u ξ‖^2 := by
         rw [← Finset.sum_mul, ← Finset.mul_sum]
-      _ = _ := by rw [← EuclideanSpace.real_norm_sq_eq ξ, mul_pow]
+      _ = _ := by
+        rw [← EuclideanSpace.real_norm_sq_eq ξ]
+        ring
   have hf : Integrable (fun ξ : Vec d => ∑ i : Fin d, ‖wholeFourier d (G i) ξ‖^2) volume :=
     integrable_finsetSum Finset.univ (fun i _ => sq_integrable (wholeFourier d (G i)))
   have hp : (fun x : Vec d => ∑ i : Fin d, ‖G i x‖^2) =ᵐ[volume]
