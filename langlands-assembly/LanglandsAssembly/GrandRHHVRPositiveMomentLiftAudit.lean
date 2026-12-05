@@ -1,0 +1,13 @@
+import LanglandsAssembly.GrandRHHVRPositiveMomentLift
+
+set_option autoImplicit false
+noncomputable section
+
+namespace LanglandsAssembly
+
+#print axioms LanglandsAssembly.GrandRHHVRPositiveMomentLift.subexponential_of_positiveHVRMomentLift
+#print axioms LanglandsAssembly.GrandRHHVRPositiveMomentLift.automorphicWeightedL2_of_positiveHVRMomentLift
+#print axioms LanglandsAssembly.GrandRHHVRPositiveMomentLift.automorphicWeightedL2_of_registeredPositiveHVRMomentLift
+#print axioms LanglandsAssembly.GrandRHHVRPositiveMomentLift.GRAND_RH_COMPLETED_FROM_HVR_POSITIVE_MOMENT_LIFT
+
+end LanglandsAssembly
