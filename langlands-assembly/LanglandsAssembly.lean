@@ -16,10 +16,14 @@ Compiler-facing aggregate with deliberately separated evidence layers:
   `ATierHXYAudit`.
 * `ATierCayley` records the exact Cayley RH-equivalence atlas without asserting
   any Cayley criterion.
-* `ATierGrandRHStructural` supplies the explicit A-Tier structural identity
-  hypothesis used by `GrandRHEquivalences` to prove the family all-slope,
-  cofinal-slope, Cayley-zero-loss, Cayley-saturation, and unit-energy atlases.
-* `HypothesizedObjects` now registers the exact family-wide `DEDEKIND_RH`
+* `ATierGrandRHStructural` exposes the pointwise Cayley and slope identities as
+  one named `CayleyAxiomEndpointPackage`. `HypothesizedObjects` carries that
+  exact package in the common axiom-endpoint registry, and the Dedekind bridge
+  projects its structural identities from this registered package.
+* `GrandRHEquivalences` uses the Cayley structural package to prove the family
+  all-slope, cofinal-slope, Cayley-zero-loss, Cayley-saturation, and unit-energy
+  equivalence atlases.
+* `HypothesizedObjects` registers the exact family-wide `DEDEKIND_RH`
   proposition as a selected-family axiom endpoint through
   `DedekindRHEndpointPackage`; its dependency remains visible in the audits.
 * `DedekindGrandRHBridge` reduces GrandRH-plus to Dedekind RH and back under two
