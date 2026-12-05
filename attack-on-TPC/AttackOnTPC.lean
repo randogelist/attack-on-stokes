@@ -1,4 +1,4 @@
-import LanglandsAssembly.AHVRPNTSharpCutoffClosure
+import AttackOnTPC.FiniteDual
 
 set_option autoImplicit false
 noncomputable section
@@ -286,5 +286,156 @@ theorem AHVRPNT_GP_GGH_TPC_COORDINATE_FRONTIER
   have h := TPC_OF_COFINAL_COORDINATE_MARGIN χ D hD
     (hMargin (hAHVR 1 χ hχ))
   exact ⟨TPC_IFF_GP_TAIL_FLOOR.mp h, TPC_IFF_GGH_TAIL_SATURATION.mp h, h⟩
+
+
+section LiteralFiniteDual
+
+open FiniteDual
+
+private theorem principal_twistCoeff (χ : DirichletCharacter ℂ 1) (m : ℕ) :
+    twistCoeff χ m = (ArithmeticFunction.vonMangoldt m : ℂ) := by
+  unfold twistCoeff
+  rw [show (m : ZMod 1) = 1 from Subsingleton.elim _ _, map_one, one_mul]
+
+private theorem principal_term_real (χ : DirichletCharacter ℂ 1)
+    (X m : ℕ) (t : ℝ) :
+    (LSeries.term (twistCoeff χ) (responsePoint X t) m).re =
+      (ArithmeticFunction.vonMangoldt m * logWeight X m) *
+        Real.cos (t * Real.log (m : ℝ)) := by
+  by_cases hm : m = 0
+  · subst m
+    simp
+  have hmC : (m : ℂ) ≠ 0 := by exact_mod_cast hm
+  rw [LSeries.term_of_ne_zero hm, principal_twistCoeff, div_eq_mul_inv,
+    ← Complex.cpow_neg, Complex.re_ofReal_mul,
+    Complex.cpow_def_of_ne_zero hmC, ← Complex.natCast_log, Complex.exp_re]
+  have hre : ((Real.log (m : ℝ) : ℂ) * -responsePoint X t).re =
+      Real.log (m : ℝ) * -(1 / 2 + width X) := by
+    simp [responsePoint, point, Complex.mul_re]
+  have him : ((Real.log (m : ℝ) : ℂ) * -responsePoint X t).im =
+      -(t * Real.log (m : ℝ)) := by
+    simp [responsePoint, point, Complex.mul_im] <;> ring
+  rw [hre, him, Real.cos_neg]
+  unfold logWeight
+  ring
+
+theorem principal_primeSum_real (χ : DirichletCharacter ℂ 1)
+    (X : ℕ) (t : ℝ) :
+    (primeSum χ X (responsePoint X t)).re =
+      ∑ m ∈ Finset.range (X + 1),
+        (ArithmeticFunction.vonMangoldt m * logWeight X m) *
+          Real.cos (t * Real.log (m : ℝ)) := by
+  unfold primeSum
+  change Complex.reAddGroupHom (∑ m ∈ Finset.range (X + 1),
+    LSeries.term (twistCoeff χ) (responsePoint X t) m) = _
+  rw [map_sum]
+  apply Finset.sum_congr rfl
+  intro m hm
+  exact principal_term_real χ X m t
+
+theorem correction_minus_approx_cosine (χ : DirichletCharacter ℂ 1)
+    (X : ℕ) (t : ℝ) :
+    correctionResponse χ X t - approxResponse χ X t =
+      ∑ m ∈ Finset.range (X + 1),
+        (ArithmeticFunction.vonMangoldt m * logWeight X m) *
+          Real.cos (t * Real.log (m : ℝ)) := by
+  have hp := principal_primeSum_real χ X t
+  unfold correctionResponse approxResponse correctedPrimeSum
+  simp only [if_pos rfl, Complex.add_re, Complex.sub_re]
+  linarith only [hp]
+
+private theorem correctionResponse_continuous (χ : DirichletCharacter ℂ 1) (X : ℕ) :
+    Continuous (correctionResponse χ X) := by
+  have he : correctionResponse χ X = fun t => approxResponse χ X t +
+      ∑ m ∈ Finset.range (X + 1),
+        (ArithmeticFunction.vonMangoldt m * logWeight X m) *
+          Real.cos (t * Real.log (m : ℝ)) := by
+    funext t
+    have h := correction_minus_approx_cosine χ X t
+    linarith
+  rw [he]
+  apply (AHVRPNT_APPROX_RESPONSE_CONTINUOUS χ X).add
+  apply continuous_finsetSum
+  intro m hm
+  fun_prop
+
+theorem finiteReadout_eq_cosine (χ : DirichletCharacter ℂ 1)
+    (D : MovingTests) (X n : ℕ) :
+    finiteReadout χ D X n = ∑ m ∈ Finset.range (X + 1),
+      (ArithmeticFunction.vonMangoldt m * logWeight X m) *
+        moment (D.test X n) (Real.log (m : ℝ)) := by
+  let f := D.test X n
+  have hc : Integrable (fun t : ℝ => f t * correctionResponse χ X t) :=
+    (f.continuous.mul (correctionResponse_continuous χ X)).integrable_of_hasCompactSupport
+      f.hasCompactSupport.mul_right
+  have ha : Integrable (fun t : ℝ => f t * approxResponse χ X t) :=
+    (f.continuous.mul (AHVRPNT_APPROX_RESPONSE_CONTINUOUS χ X)).integrable_of_hasCompactSupport
+      f.hasCompactSupport.mul_right
+  unfold finiteReadout correctionReadout primeStatistic weightedStatistic
+  change Real.pi * (Real.pi⁻¹ * ∫ t : ℝ, f t * correctionResponse χ X t) -
+    Real.pi * (Real.pi⁻¹ * ∫ t : ℝ, f t * approxResponse χ X t) = _
+  simp only [← mul_assoc, mul_inv_cancel₀ Real.pi_ne_zero, one_mul]
+  rw [← integral_sub hc ha]
+  calc
+    _ = ∫ t : ℝ, ∑ m ∈ Finset.range (X + 1),
+        (ArithmeticFunction.vonMangoldt m * logWeight X m) *
+          (f t * Real.cos (t * Real.log (m : ℝ))) := by
+      apply integral_congr_ae
+      filter_upwards [] with t
+      rw [← mul_sub, correction_minus_approx_cosine, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro m hm
+      ring
+    _ = _ := by
+      rw [integral_finsetSum]
+      · apply Finset.sum_congr rfl
+        intro m hm
+        rw [integral_const_mul]
+        rfl
+      · intro m hm
+        exact (moment_integrable f (Real.log (m : ℝ))).const_mul _
+
+/-- Prime-independent exact test family selected from the translation
+annihilator construction. -/
+def logarithmicDualTests : MovingTests :=
+  ⟨Classical.choose exists_logarithmic_test_family⟩
+
+theorem logarithmicDualTests_spec (X n : ℕ) (hn : 2 ≤ n) (hnX : n ≤ X)
+    (m : ℕ) (hm : 2 ≤ m) (hmX : m ≤ X) :
+    logWeight X m * moment (logarithmicDualTests.test X n) (Real.log (m : ℝ)) =
+      if m = n then 1 else 0 :=
+  Classical.choose_spec exists_logarithmic_test_family X n hn hnX m hm hmX
+
+/-- The original finite dual inversion obligation, with no AHVRPNT or
+arithmetic correlation premise. -/
+theorem LOGARITHMIC_FINITE_DUAL_INVERSION (χ : DirichletCharacter ℂ 1) :
+    FiniteDualInversion χ logarithmicDualTests := by
+  classical
+  intro X n hn hnX
+  rw [finiteReadout_eq_cosine, Finset.sum_eq_single n]
+  · rw [mul_assoc, logarithmicDualTests_spec X n hn hnX n hn hnX, if_pos rfl, mul_one]
+  · intro m hm hmn
+    have hmX : m ≤ X := by
+      have hh := Finset.mem_range.mp hm
+      omega
+    by_cases hm2 : 2 ≤ m
+    · rw [mul_assoc, logarithmicDualTests_spec X n hn hnX m hm2 hmX,
+        if_neg hmn, mul_zero]
+    · have hm01 : m = 0 ∨ m = 1 := by omega
+      rcases hm01 with rfl | rfl <;> simp [ArithmeticFunction.vonMangoldt_apply_one]
+  · intro hnot
+    exact False.elim (hnot (Finset.mem_range.mpr (by omega)))
+
+/-- Conditional receiver reduced to one genuinely arithmetic moving-test
+provider, in addition to the standing AHVRPNT premise. -/
+theorem AHVRPNT_GP_GGH_TPC_ONE_PROVIDER
+    (χ : DirichletCharacter ℂ 1) (hχ : χ.IsPrimitive)
+    (hAHVR : AHVRPNT_UNCONDITIONAL)
+    (hMargin : CoordinateMarginProvider χ logarithmicDualTests) :
+    GPTailFloor ∧ GGHTailSaturation ∧ TwinPrimeConjecture :=
+  AHVRPNT_GP_GGH_TPC_COORDINATE_FRONTIER χ hχ logarithmicDualTests
+    (LOGARITHMIC_FINITE_DUAL_INVERSION χ) hAHVR hMargin
+
+end LiteralFiniteDual
 
 end AttackOnTPC
