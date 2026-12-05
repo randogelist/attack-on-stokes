@@ -64,11 +64,11 @@
     {
       "id": "M3",
       "target": "Implement principal harmonic lift, common-height unit-zero-count Gram estimate, exact discrete variance and conditional receiver",
-      "status": "PRINCIPAL_RH_SOURCE_CANDIDATE_VARIANCE_PORT_PENDING"
+      "status": "PRINCIPAL_RH_AND_DISCRETE_VARIANCE_SOURCE_CANDIDATES_CONTINUOUS_BLOCK_PROVIDER_OPEN"
     }
   ],
   "evidence": {
-    "source": "PREPARED_ONE_INPUT_RECEIVER_NOT_COMPILED",
+    "source": "PREPARED_SHARP_VARIANCE_RECEIVER_NOT_COMPILED",
     "native_work": "EARLIER_REVISION_FAILED_NEW_REVISION_UNTESTED",
     "final_certification": "NONE",
     "database_admission": "NONE",
@@ -124,7 +124,10 @@
     "AttackOnCollatz.CoalescenceProvider",
     "AttackOnCollatz.OneInputFrontier",
     "AttackOnCollatz.HolomorphicWedge",
-    "AttackOnCollatz.SharpPrincipalBridge"
+    "AttackOnCollatz.SharpPrincipalBridge",
+    "AttackOnCollatz.SpectralGram",
+    "AttackOnCollatz.DiscreteVarianceBlocks",
+    "AttackOnCollatz.SharpVarianceFrontier"
   ],
   "rh_wrapper": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_RH_reduced",
   "additional_native_target": "+AttackOnCollatz.DyadicSieveTransfer:leanArts",
@@ -139,5 +142,15 @@
     "evidence": "SOURCE_ONLY_UNCOMPILED",
     "premise": "SharpReconstruction (1 : DirichletCharacter ℂ 1)",
     "method": "real-centered wedge primitive and pole-cleared zeta ODE"
+  },
+  "sharp_variance_candidate": {
+    "root": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_of_principal_sharp_and_blocks",
+    "native_target": "+AttackOnCollatz.SharpVarianceFrontier:leanArts",
+    "premises": [
+      "PrincipalSharp",
+      "RHToContinuousDyadicVariance"
+    ],
+    "evidence": "SOURCE_ONLY_UNCOMPILED",
+    "remaining_classical_provider": "common-height formula, unit zero count, triangular Fourier Gram and low/high continuous block estimate"
   }
 }

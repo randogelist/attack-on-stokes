@@ -1,0 +1,33 @@
+AHVRPNT FIXED WINDOW VARIANCE — FIRST FORMAL PORT
+Based on AHVRPNT_FIXED_WINDOW_VARIANCE_B_TIER.txt.
+Exact source candidates, not checked Lean declarations.
+
+Implemented:
+1. HolomorphicWedge: principal real-axis primitive, quantitative local
+   complex norm bound from vertical L1, locally uniform limit.
+2. SharpPrincipalBridge: actual positive-cutoff corrected prime sums,
+   removable pole via dslope, literal sharp hypothesis to fixed Cauchy,
+   Euler anchor, pole-cleared-zeta ODE, order drop, reflection to RH.
+3. SpectralGram: finite symmetric row majorization and complex
+   quadratic-form bound, with multiplicity-compatible indices.
+4. DiscreteVarianceBlocks: exact unit-cell integral, integer dyadic
+   block readout, small-prefix bound, strong-induction global block sum,
+   explicit scalar absorption at H=1+ceil(log(X)^4).
+5. SharpVarianceFrontier: receiving theorem with two explicit premises:
+   PrincipalSharp and RHToContinuousDyadicVariance.
+
+The bound of the supplied continuous dyadic provider is exactly the
+classical block estimate in sections 7-9 of the retained TXT. Its proof
+still needs the common-height actual zeta explicit formula, the unit
+zero count, the triangular Fourier Gram row bound, and continuous
+low/high energy estimates. The finite Schur inequality is supplied,
+not these analytical inputs. The earlier conditional source chain and
+4.35-to-4.33 coalescence port remain unverified. The new source is not
+a proof of the one-premise capstone unless the block theorem is proved.
+
+Discretionary change: use the principal real-axis wedge argument rather
+than the original area derivative identity; use the pole-cleared zeta
+ODE, avoiding the Gamma logarithmic derivative. The explicit assumption
+is exactly the existing sharp principal reconstruction. No new axiom,
+intentional sorry/admit, local Lean/Lake/kernel run, hashing, or
+certification. Default aggregate unchanged to isolate the new candidates.
