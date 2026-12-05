@@ -89,6 +89,19 @@ theorem pairTraceFromSquare_neg_scale_div
   field_simp [hu, h1, hden]
   <;> ring
 
+/-- Direct composition: a squared zero satisfying z = -lambda/u has exactly the
+HVR Mobius half-trace in the prime-Cayley reciprocal pair. -/
+theorem centeredCayleyPairAverage_eq_hvrMobiusTrace
+    (t u : ℂ)
+    (hp : t + (5 : ℂ) / 2 ≠ 0)
+    (hm : t - (5 : ℂ) / 2 ≠ 0)
+    (hu : u ≠ 0)
+    (h1 : 1 + u ≠ 0)
+    (hsquare : t ^ 2 = -(pairScale / u)) :
+    centeredCayleyPairAverage t = hvrMobiusTrace u := by
+  rw [centeredCayleyPairAverage_eq_pairTraceFromSquare t hp hm, hsquare,
+    pairTraceFromSquare_neg_scale_div u hu h1]
+
 /-- The HVR contraction kernel is the squared defect of the Cayley pair
 half-trace. -/
 theorem hvrKernelShape_eq_one_sub_trace_sq
