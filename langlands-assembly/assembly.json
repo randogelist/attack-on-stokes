@@ -1,11 +1,11 @@
 {
-  "schema": "langlands-assembly-hypothesis-batch-v1",
+  "schema": "langlands-assembly-hypothesis-batch-v2",
   "branch": "langlands-angle",
   "package": "langlands-assembly",
   "target": "LanglandsAssembly",
   "toolchain": "leanprover/lean4:v4.33.0",
   "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
-  "status": "PREPARED_SOURCE_ONLY",
+  "status": "PREPARED_HYPOTHESIS_MODE_SOURCE",
   "assistant_local_lean_execution": false,
   "native_work_pass": false,
   "final_certification": false,
@@ -16,8 +16,17 @@
     "LanglandsAssembly.PrincipalAHVR",
     "LanglandsAssembly.PrincipalAHVRPNT"
   ],
-  "batch": "LanglandsAssembly.NativeEndpointBatch",
+  "hypothesized_axioms": [
+    "LanglandsAssembly.Hypothesized.qqrhIdentification",
+    "LanglandsAssembly.Hypothesized.hvrBernsteinGrowth",
+    "LanglandsAssembly.Hypothesized.hvrPositiveResolvent",
+    "LanglandsAssembly.Hypothesized.principalAHVR",
+    "LanglandsAssembly.Hypothesized.principalAHVRPNT"
+  ],
+  "batch": "LanglandsAssembly.Hypothesized.nativeEndpointBatch",
+  "batch_witness": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINT_BATCH",
   "standing_hypothesis": "LanglandsAssembly.StandingNativeHypotheses",
+  "compile_audit": "LanglandsAssembly.HypothesizedAudit",
   "open_lift": "LanglandsAssembly.NativeToLanglandsLift",
   "conditional_root": "LanglandsAssembly.QQRH_HVR_AHVR_AHVRPNT_TO_LANGLANDS_COMPLETION",
   "completion": "LanglandsAssembly.LANGLANDS_COMPLETION",
