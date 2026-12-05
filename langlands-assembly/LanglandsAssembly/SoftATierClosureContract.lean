@@ -29,9 +29,7 @@ forward bridge conditions.  The closure itself is a theorem from the visible
 Dedekind-RH premise.
 -/
 structure InvestigationPackage (A : IdentityPackage) where
-  conditions :
-    _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
-      ConditionalFormalClosureConditions A
+  conditions : _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.ConditionalFormalClosureConditions A
   derive :
     DEDEKIND_RH conditions.dedekindFamily →
       _root_.LanglandsAssembly.SoftATierUniversalClosure.FormalProperties
@@ -40,14 +38,10 @@ structure InvestigationPackage (A : IdentityPackage) where
 /-- Any explicit forward-condition object canonically yields a Soft A-Tier package. -/
 def InvestigationPackage.ofConditions
     {A : IdentityPackage}
-    (C :
-      _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
-        ConditionalFormalClosureConditions A) :
+    (C : _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.ConditionalFormalClosureConditions A) :
     InvestigationPackage A where
   conditions := C
-  derive :=
-    _root_.LanglandsAssembly.SoftATierUniversalClosure.
-      formalPropertiesOfConditions C
+  derive := _root_.LanglandsAssembly.SoftATierUniversalClosure.formalPropertiesOfConditions C
 
 /-- The copied Cayley identity endpoint used by the selected package. -/
 abbrev cayleyIdentities : IdentityPackage :=
@@ -55,17 +49,13 @@ abbrev cayleyIdentities : IdentityPackage :=
 
 /-- The exact proposition classified as the selected Soft A-Tier closure. -/
 def SelectedClosureStatement : Prop :=
-  DEDEKIND_RH
-      _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-        selectedDedekindFamily →
-    _root_.LanglandsAssembly.SoftATierUniversalClosure.
-      SelectedFormalProperties
+  DEDEKIND_RH _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedDedekindFamily →
+    _root_.LanglandsAssembly.SoftATierUniversalClosure.SelectedFormalProperties
 
 /-- The selected package uses only the visible potentially A-Tierable forward conditions. -/
 def selectedInvestigationPackage : InvestigationPackage cayleyIdentities :=
   InvestigationPackage.ofConditions
-    _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
-      selectedConditionalFormalClosureConditions
+    _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.selectedConditionalFormalClosureConditions
 
 /-- A package exists without asserting the truth of its Dedekind-RH premise. -/
 theorem SOFT_A_TIER_INVESTIGATION_PACKAGE :
@@ -78,94 +68,58 @@ theorem SOFT_A_TIER_CLOSURE : SelectedClosureStatement :=
 
 /-- Conditional Universal-RH-plus endpoint projected from the closure package. -/
 theorem SOFT_A_TIER_UNIVERSAL_RH_PLUS
-    (hDedekind :
-      DEDEKIND_RH
-        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-          selectedDedekindFamily) :
-    UNIVERSAL_RH_PLUS
-      _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
-        selectedUniversalFamily :=
+    (hDedekind : DEDEKIND_RH _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedDedekindFamily) :
+    UNIVERSAL_RH_PLUS _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.selectedUniversalFamily :=
   (SOFT_A_TIER_CLOSURE hDedekind).universalRHPlus
 
 /-- Conditional universal Cayley zero-loss endpoint. -/
 theorem SOFT_A_TIER_UNIVERSAL_CAYLEY_ZERO_LOSS
-    (hDedekind :
-      DEDEKIND_RH
-        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-          selectedDedekindFamily) :
+    (hDedekind : DEDEKIND_RH _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedDedekindFamily) :
     UniversalCayleyZeroLoss
       cayleyIdentities
-      _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
-        selectedUniversalFamily :=
+      _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.selectedUniversalFamily :=
   (SOFT_A_TIER_CLOSURE hDedekind).universalCayleyZeroLoss
 
 /-- Conditional GrandRH-plus endpoint projected from the closure package. -/
 theorem SOFT_A_TIER_GRAND_RH_PLUS
-    (hDedekind :
-      DEDEKIND_RH
-        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-          selectedDedekindFamily) :
-    GRAND_RH_PLUS
-      _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-        selectedLanglandsFamily :=
+    (hDedekind : DEDEKIND_RH _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedDedekindFamily) :
+    GRAND_RH_PLUS _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedLanglandsFamily :=
   (SOFT_A_TIER_CLOSURE hDedekind).grand.grandRHPlus
 
 /-- Conditional all-slope family QQRH endpoint. -/
 theorem SOFT_A_TIER_ALL_SLOPE_QQRH
-    (hDedekind :
-      DEDEKIND_RH
-        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-          selectedDedekindFamily) :
-    FamilyAllSlopeQQRH
-      _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-        selectedLanglandsFamily :=
+    (hDedekind : DEDEKIND_RH _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedDedekindFamily) :
+    FamilyAllSlopeQQRH _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedLanglandsFamily :=
   (SOFT_A_TIER_CLOSURE hDedekind).grand.allSlopeQQRH
 
 /-- Conditional cofinal-slope family QQRH endpoint. -/
 theorem SOFT_A_TIER_COFINAL_SLOPE_QQRH
-    (hDedekind :
-      DEDEKIND_RH
-        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-          selectedDedekindFamily) :
-    FamilyCofinalSlopeQQRH
-      _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-        selectedLanglandsFamily :=
+    (hDedekind : DEDEKIND_RH _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedDedekindFamily) :
+    FamilyCofinalSlopeQQRH _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedLanglandsFamily :=
   (SOFT_A_TIER_CLOSURE hDedekind).grand.cofinalSlopeQQRH
 
 /-- Conditional family Cayley zero-loss endpoint. -/
 theorem SOFT_A_TIER_FAMILY_CAYLEY_ZERO_LOSS
-    (hDedekind :
-      DEDEKIND_RH
-        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-          selectedDedekindFamily) :
+    (hDedekind : DEDEKIND_RH _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedDedekindFamily) :
     FamilyCayleyZeroLoss
       cayleyIdentities
-      _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-        selectedLanglandsFamily :=
+      _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedLanglandsFamily :=
   (SOFT_A_TIER_CLOSURE hDedekind).grand.cayleyZeroLoss
 
 /-- Conditional family Cayley saturation endpoint. -/
 theorem SOFT_A_TIER_FAMILY_CAYLEY_SATURATION
-    (hDedekind :
-      DEDEKIND_RH
-        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-          selectedDedekindFamily) :
+    (hDedekind : DEDEKIND_RH _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedDedekindFamily) :
     FamilyCayleySaturation
       cayleyIdentities
-      _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-        selectedLanglandsFamily :=
+      _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedLanglandsFamily :=
   (SOFT_A_TIER_CLOSURE hDedekind).grand.cayleySaturation
 
 /-- Conditional family unit-energy preservation endpoint. -/
 theorem SOFT_A_TIER_FAMILY_UNIT_ENERGY_PRESERVATION
-    (hDedekind :
-      DEDEKIND_RH
-        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-          selectedDedekindFamily) :
+    (hDedekind : DEDEKIND_RH _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedDedekindFamily) :
     FamilyCayleyUnitEnergyPreservation
       cayleyIdentities
-      _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-        selectedLanglandsFamily :=
+      _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedLanglandsFamily :=
   (SOFT_A_TIER_CLOSURE hDedekind).grand.cayleyUnitEnergyPreservation
 
 /--
@@ -173,26 +127,13 @@ Optional replacement atlas.  It uses the separately visible reverse bridge
 conditions and asserts equivalences only; it does not assert an RH node.
 -/
 theorem SOFT_A_TIER_REPLACEMENT_EQUIVALENCE_ATLAS :
-    (UNIVERSAL_RH_PLUS
-        _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
-          selectedUniversalFamily ↔
-      GRAND_RH_PLUS
-        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-          selectedLanglandsFamily) ∧
-    (GRAND_RH_PLUS
-        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-          selectedLanglandsFamily ↔
-      DEDEKIND_RH
-        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-          selectedDedekindFamily) ∧
-    (UNIVERSAL_RH_PLUS
-        _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
-          selectedUniversalFamily ↔
-      DEDEKIND_RH
-        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
-          selectedDedekindFamily) :=
-  _root_.LanglandsAssembly.SoftATierUniversalClosure.
-    SOFT_A_TIER_THREE_NODE_EQUIVALENCE_ATLAS
+    (UNIVERSAL_RH_PLUS _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.selectedUniversalFamily ↔
+      GRAND_RH_PLUS _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedLanglandsFamily) ∧
+    (GRAND_RH_PLUS _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedLanglandsFamily ↔
+      DEDEKIND_RH _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedDedekindFamily) ∧
+    (UNIVERSAL_RH_PLUS _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.selectedUniversalFamily ↔
+      DEDEKIND_RH _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.selectedDedekindFamily) :=
+  _root_.LanglandsAssembly.SoftATierUniversalClosure.SOFT_A_TIER_THREE_NODE_EQUIVALENCE_ATLAS
 
 end SoftATierClosureContract
 end LanglandsAssembly
