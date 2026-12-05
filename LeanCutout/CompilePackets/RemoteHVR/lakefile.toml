@@ -1,0 +1,32 @@
+# Native compile packet for the retained HVR cutout and the generalized H_XY endpoint.
+name = "remoteHVR"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["HXYCutout"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+[[lean_lib]]
+name = "HVRSource"
+srcDir = "../../Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5"
+roots = []
+globs = [
+  "AWPIRH.+",
+  "AngularMaster.+",
+  "Core.+",
+  "Derivations.+",
+  "Frontier.+",
+  "RH_HilbertLimit.+",
+  "RiemannHypothesis.+",
+  "OriginTrace",
+  "HXYThreeSpaces.+",
+]
+
+[[lean_lib]]
+name = "HXYCutout"
+roots = []
+globs = ["HXYCutout.Check"]
