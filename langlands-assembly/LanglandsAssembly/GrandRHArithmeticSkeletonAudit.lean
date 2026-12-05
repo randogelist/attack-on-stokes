@@ -5,6 +5,7 @@ import LanglandsAssembly.GrandRHNativeCircle
 import LanglandsAssembly.GrandRHNativeDensity
 import LanglandsAssembly.GrandRHNativeAAUR
 import LanglandsAssembly.GrandRHPrimeTail
+import LanglandsAssembly.GrandRHCayleyGeometry
 import LanglandsAssembly.GrandRHTaylorObstruction
 
 set_option autoImplicit false
@@ -200,3 +201,14 @@ namespace LanglandsAssembly.GrandRHTaylorObstruction
 #print axioms LanglandsAssembly.GrandRHTaylorObstruction.GRAND_RH_COMPLETED_FROM_REGISTERED_HVR_AND_ANALYTIC_DATA
 
 end LanglandsAssembly.GrandRHTaylorObstruction
+
+namespace LanglandsAssembly.GrandRHCayleyGeometry
+
+#print axioms LanglandsAssembly.GrandRHCayleyGeometry.inversePrimeCayley_normSq_gap
+#print axioms LanglandsAssembly.GrandRHCayleyGeometry.inversePrimeCayley_norm_lt_one
+#print axioms LanglandsAssembly.GrandRHCayleyGeometry.primeCayley_inverse
+#print axioms LanglandsAssembly.GrandRHCayleyGeometry.rightZeroReadout_native
+#print axioms LanglandsAssembly.GrandRHCayleyGeometry.no_raw_normalized_moment_lift_at_constantPoleFactor
+#print axioms LanglandsAssembly.GrandRHTaylorObstruction.taylorObstruction_of_holomorphy
+
+end LanglandsAssembly.GrandRHCayleyGeometry
