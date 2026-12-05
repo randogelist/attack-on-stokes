@@ -39,7 +39,18 @@
     "bridge_package_axiom": "LanglandsAssembly.Hypothesized.dedekindGrandRHBridgePackage",
     "reduced_middle_node": "LanglandsAssembly.DedekindGrandRHCayleyBridge",
     "selected_middle_witness": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE",
+    "full_chain_module": "LanglandsAssembly.DedekindGrandRHFullChain",
+    "full_chain_object": "LanglandsAssembly.DedekindGrandRHFullEquivalenceChain",
+    "selected_full_chain": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN",
+    "selected_full_chain_components": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_COMPONENTS",
+    "full_chain_nodes": [
+      "LanglandsAssembly.DEDEKIND_RH",
+      "LanglandsAssembly.DedekindCayleyZeroLoss",
+      "LanglandsAssembly.FamilyCayleyZeroLoss",
+      "LanglandsAssembly.GRAND_RH_PLUS"
+    ],
     "conditional_equivalence": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_GRAND_RH_PLUS_IFF_DEDEKIND_RH",
+    "conditional_equivalence_derived_from_full_chain": true,
     "generic_routes": [
       "LanglandsAssembly.PositiveDedekindCayleyReduction",
       "LanglandsAssembly.DedekindRealPartZeroCover",
