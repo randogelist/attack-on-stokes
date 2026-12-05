@@ -1,0 +1,15 @@
+import LanglandsAssembly.GrandRHHVRTransferCollapse
+
+set_option autoImplicit false
+noncomputable section
+
+namespace LanglandsAssembly
+
+open GrandRHHVRTransferCollapse
+
+#print axioms LanglandsAssembly.GrandRHHVRTransferCollapse.hvrTransfer_of_positiveToeplitz
+#print axioms LanglandsAssembly.GrandRHHVRTransferCollapse.hvrTransfer_iff_positiveToeplitz
+#print axioms LanglandsAssembly.GrandRHHVRTransferCollapse.automorphicHVRTransfer_iff_weightedL2
+#print axioms LanglandsAssembly.GrandRHHVRTransferCollapse.registeredAutomorphicHVRTransfer_iff_weightedL2
+
+end LanglandsAssembly
