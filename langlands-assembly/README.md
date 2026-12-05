@@ -2,10 +2,46 @@
 
 Branch: `langlands-angle`
 
-This package keeps A-Tier external identities and B-Tier conditional bridge
-objects visibly separate.
+This package keeps copied A-Tierable theorem inputs, B-Tier transfer bridges,
+and the `GRAND_RH_PLUS` target visibly separate.
 
-## A-Tier external theorem layer
+## Copied A-Tierable axiom endpoint layer
+
+`LanglandsAssembly.ATierableAxiomEndpoints` is the project-facing registry for
+the exact endpoint interfaces currently admitted as visible axioms:
+
+1. `QQRHEndpoint := QQRHIdentification`;
+2. `HVRBernsteinEndpoint := HVRBernsteinGrowth`;
+3. `HVRResolventEndpoint := HVRPositiveResolvent`;
+4. `PrincipalAHVREndpoint := PrincipalAHVR`;
+5. `PrincipalAHVRPNTEndpoint := PrincipalAHVRPNT`;
+6. `HXYEndpointPackage`;
+7. `CayleyClosureEndpointPackage`;
+8. `CayleyStructuralEndpointPackage`;
+9. `DedekindRHEndpoint` for one selected Dedekind family.
+
+They are assembled into
+
+```lean
+ATierableAxiomEndpoints.AxiomEndpointBatch
+```
+
+with witness
+
+```lean
+ATierableAxiomEndpoints.A_TIERABLE_AXIOM_ENDPOINT_BATCH
+```
+
+`GRAND_RH_PLUS` and every Dedekind-to-Langlands reduction are deliberately
+absent from this batch. The registry therefore contains inputs only and cannot
+close the target by assumption. `A-Tierable` is classification metadata, not a
+claim that this lightweight package has recompiled each historical proof tree.
+The audit `ATierableAxiomEndpointsAudit` prints every dependency separately.
+
+`HypothesizedObjects` preserves the old public names but now projects them from
+this copied registry rather than declaring a second set of endpoint axioms.
+
+## H_XY external theorem layer
 
 `LanglandsAssembly.ATierHXY` is a lightweight adapter for the frozen FIX6
 package in `randogelist/Methlib` under `REEMANIANS/BanachExt`.
@@ -28,9 +64,19 @@ HXY X Y := CancellationBudget.Admissible ⟨X, Y⟩
 and the adapter defines `H00 := HXY 0 0`. Therefore the zero-budget theorem is
 derived from the universal endpoint rather than introduced as a separate input.
 
+## Cayley packages
+
+`ATierCayley` records the four RH-equivalent Cayley closure predicates.
 `ATierGrandRHStructural` supplies the pointwise Cayley and angular identities
 used to rewrite both `GRAND_RH_PLUS` and `DEDEKIND_RH` as zero-defect
-statements. The external dependencies remain visible in the audit modules.
+statements. The latter is represented by the named visible package
+
+```lean
+ATierGrandRHStructural.CayleyAxiomEndpointPackage
+```
+
+and the copied registry carries that same package rather than introducing a
+duplicate Cayley axiom.
 
 ## Full Dedekind--GrandRH equivalence chain
 
@@ -43,11 +89,11 @@ FamilyCayleyZeroLoss A F ↔ DedekindCayleyZeroLoss A K
 and the strengthening module proves
 
 ```lean
-(GRAND_RH_PLUS F ↔ DEDEKIND_RH K) ↔
+(GRAND_RH_PLUS F ↔ DEDEIND_RH K) ↔
   DedekindGrandRHCayleyBridge A K F
 ```
 
-`DedekindGrandRHFullChain` now packages the complete four-node chain:
+`DedekindGrandRHFullChain` packages the complete four-node chain:
 
 ```text
 DEDEKIND_RH K
@@ -64,14 +110,7 @@ DedekindGrandRHFullEquivalenceChain A K F
 
 and records the three adjacent equivalences separately. Its derived theorems
 compose the first two links, the final two links, all three links, and the
-reverse endpoint orientation. The theorem
-
-```lean
-DedekindGrandRHFullEquivalenceChain.components
-```
-
-exposes the three adjacent equivalences and the total
-`DEDEKIND_RH K ↔ GRAND_RH_PLUS F` composite simultaneously.
+reverse endpoint orientation.
 
 Three conditional forward routes are exposed:
 
@@ -83,8 +122,8 @@ Three conditional forward routes are exposed:
    finite positive linear combination of genuine Dedekind-zero defects.
 
 Each route factors through `DedekindCayleyTransport`. Together with the exact
-`DedekindSubfamilyEmbedding`, each now yields the entire four-node equivalence
-chain rather than only the endpoint equivalence.
+`DedekindSubfamilyEmbedding`, each yields the entire four-node equivalence chain.
+None of these bridge inhabitants is supplied by the A-Tierable axiom registry.
 
 The selected B-Tier package exposes:
 
@@ -99,26 +138,17 @@ The final endpoint theorem is derived from the full chain. None of the cover,
 decomposition, transport, RH, or GrandRH statements is proved unconditionally
 by this source organization.
 
-## B-Tier hypothesis assembly
+## Separate B-Tier target layer
 
-The compiler-facing B-Tier layer also targets `LANGLANDS_COMPLETION`. It
-mirrors the conclusion shapes of five project-native endpoints without
-importing their historical source closures:
+For historical top-down tests, `HypothesizedObjects` still contains a separate
 
-1. `QQRHIdentification`;
-2. `HVRBernsteinGrowth`;
-3. `HVRPositiveResolvent`;
-4. `PrincipalAHVR`;
-5. `PrincipalAHVRPNT`.
+```lean
+GrandRHPlusPackage
+```
 
-`NativeEndpointBatch` bundles these objects. `HypothesizedObjects.lean` declares
-five visible axioms and assembles them into
-`Hypothesized.nativeEndpointBatch`. This remains intentional hypothesis-mode
-source and is not promoted by the A-Tier H_XY adapter.
-
-`HypothesizedObjects.lean` also registers one selected abstract Dedekind family
-and a visible `DEDEKIND_RH` endpoint hypothesis. The bridge package reuses that
-exact family instead of silently selecting a second Dedekind family.
+and explicit compatibility bridges. This object is not part of
+`ATierableAxiomEndpoints.AxiomEndpointBatch`; its audit remains separate so it
+cannot be mistaken for an input to a Soft-A conditional proof.
 
 ## Conditional Langlands completion
 
@@ -129,8 +159,8 @@ QQRH_HVR_AHVR_AHVRPNT_TO_LANGLANDS_COMPLETION
 ```
 
 It consumes an `AssemblyInput`. `NativeToLanglandsLift` remains the explicit
-open generalization from the five native objects to all admissible Langlands
-data. The test target neither hypothesizes nor constructs that lift.
+open generalization from the five historical native objects to all admissible
+Langlands data. The test target neither hypothesizes nor constructs that lift.
 
 ## Package target
 
@@ -146,6 +176,6 @@ mathlib: db584cd6d46c92f209a44c0f1c829460d327499d
 The intended native command is `lake build LanglandsAssembly` from this folder.
 No Lean, Lake, kernel audit, or hashing is authorized in the assistant
 workspace. A native work pass checks the exact submitted source revision; it is
-not final certification, database admission, a fresh proof of the external
-A-Tier source theorem, proof of the B-Tier bridge hypotheses, or proof of
+not final certification, database admission, proof of the copied A-Tierable
+source theorems, proof of the B-Tier bridge hypotheses, or proof of
 `LANGLANDS_COMPLETION`.
