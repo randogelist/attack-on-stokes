@@ -14,8 +14,8 @@
     ]
   },
   "package": "attack-on-collatz",
-  "native_target": "+AttackOnCollatz.FrontierNative:leanArts",
-  "root": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_four_inputs",
+  "native_target": "+AttackOnCollatz.FixedVarianceProvider:leanArts",
+  "root": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_three_inputs",
   "foundation": {
     "lean": "leanprover/lean4:v4.33.0",
     "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
@@ -29,9 +29,9 @@
     "literal_receiver": [
       "BalancedCoalescenceEstimate",
       "PrimeResidueUpper",
-      "ShortIntervalMeanSquare",
-      "PrimeChebyshevError"
-    ]
+      "FixedWindowVarianceRate"
+    ],
+    "arithmetic_normalization": "DERIVED_FROM_MASS_CONSERVATION_CANDIDATE"
   },
   "microgoals": [
     {
@@ -46,12 +46,12 @@
     },
     {
       "id": "M3",
-      "target": "Native validate scalar arithmetic absorption and exact RH-to-arithmetic providers",
-      "status": "SCALAR_ARITHMETIC_SOURCE_CANDIDATE_RH_PROVIDERS_OPEN"
+      "target": "Native validate exact mass conservation, fixed-window corrections and Selberg adapter",
+      "status": "CHEBYSHEV_ERROR_ELIMINATED_SOURCE_CANDIDATE_FIXED_VARIANCE_PROVIDER_OPEN"
     }
   ],
   "evidence": {
-    "source": "PREPARED_FOUR_INPUT_RECEIVER_NOT_COMPILED",
+    "source": "PREPARED_THREE_INPUT_RECEIVER_NOT_COMPILED",
     "native_work": "EARLIER_REVISION_FAILED_NEW_REVISION_UNTESTED",
     "final_certification": "NONE",
     "database_admission": "NONE",
@@ -79,11 +79,11 @@
     ]
   },
   "latest_observed_submission": {
-    "id": "collatz-frontier-aggregate-08e30cd-e04-r3",
-    "source": "08e30cd77b1cd4f6141bb41423930ac6b1eb0907",
+    "id": "collatz-frontier-four-inputs-efa2350-e04-r4",
+    "source": "efa2350434351d732819a40fe19c88c776560861",
     "worker": "leaner-e-04",
-    "target": "+AttackOnCollatz:leanArts",
-    "scheduler_commit": "6f528e60bc4b3ceda17151b07ad952bf47e7d318",
+    "target": "+AttackOnCollatz.FrontierNative:leanArts",
+    "scheduler_commit": "d1f34651c8bb6987177148c4bffa39f264924614",
     "evidence": "SUBMITTED_NO_RESULT_OBSERVED"
   },
   "additional_candidate_modules": [
@@ -94,7 +94,9 @@
     "AttackOnCollatz.ArithmeticClosure",
     "AttackOnCollatz.ScalarArithmetic",
     "AttackOnCollatz.ScalarDynamics",
-    "AttackOnCollatz.FrontierNative"
+    "AttackOnCollatz.FrontierNative",
+    "AttackOnCollatz.WindowMassNormalization",
+    "AttackOnCollatz.FixedVarianceProvider"
   ],
-  "rh_wrapper": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_frontier"
+  "rh_wrapper": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_frontier_reduced"
 }
