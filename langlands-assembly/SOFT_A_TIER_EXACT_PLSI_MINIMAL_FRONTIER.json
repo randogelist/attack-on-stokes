@@ -1,0 +1,43 @@
+{
+  "classification": "SOFT_A_TIER_EXACT_PLSI_MINIMAL_FRONTIER_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.SoftATierExactPLSIMinimalFrontier",
+  "audit": "LanglandsAssembly.SoftATierExactPLSIMinimalFrontierAudit",
+  "pivot": "GRAND_RH_PLUS exactLanglandsFamily",
+  "core_requires_reverse_frontier": false,
+  "independent_reverse_obligations": [
+    "DedekindSubfamilyEmbedding exactDedekindFamily exactLanglandsFamily",
+    "GrandSubfamilyEmbedding exactLanglandsFamily M.universalFamily",
+    "GlobalZeroDominationByLocalSatake exactLanglandsFamily M.satake"
+  ],
+  "core_equivalent_nodes": [
+    "global PLSI conservation",
+    "AHVRPNT universal resolvent exhaustion",
+    "arithmetic GRAND_RH",
+    "FiniteArithmeticBound",
+    "global-local PLSI conservation",
+    "FamilyAllSlopeQQRH",
+    "FamilyCofinalSlopeQQRH",
+    "FamilyCayleyZeroLoss",
+    "FamilyCayleySaturation",
+    "FamilyCayleyUnitEnergyPreservation",
+    "inverse-energy closure",
+    "Hardy approximation",
+    "Gram closure",
+    "Jensen closure"
+  ],
+  "dedekind_extension_closes": "DEDEKIND_RH iff GRAND_RH_PLUS",
+  "universal_extension_closes": [
+    "UNIVERSAL_RH_PLUS iff GRAND_RH_PLUS",
+    "universal PLSI conservation iff GRAND_RH_PLUS"
+  ],
+  "ramanujan_extension_closes": [
+    "GRAND_RH_PLUS iff RAMANUJAN_GL",
+    "local PLSI conservation iff GRAND_RH_PLUS"
+  ],
+  "selected_full_reverse_frontier_asserted": false,
+  "data_bearing_extensions_live_in": "Type",
+  "target_nodes_stored_in_frontier_packages": false,
+  "native_work_pass": false,
+  "final_certification": false
+}
