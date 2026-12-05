@@ -1,12 +1,15 @@
 import LanglandsAssembly.Audit
+import LanglandsAssembly.HypothesizedAudit
 
 /-!
 # Langlands Assembly
 
-Compiler-facing aggregate for the hypothesized native endpoint batch and the
-conditional `LANGLANDS_COMPLETION` trilogy.
+Compiler-facing aggregate for the five explicit hypothesized native endpoint
+objects and the conditional `LANGLANDS_COMPLETION` trilogy.
 
-This target introduces no global instance of `StandingNativeHypotheses` and no
-claim that the open `NativeToLanglandsLift` has been constructed. The imported
-audit module checks the public batch and capstone interfaces at elaboration.
+The five endpoint inhabitants are axioms in
+`LanglandsAssembly.HypothesizedObjects`; the aggregate deliberately exposes
+them so a native work check tests the intended downstream API.  The open
+`NativeToLanglandsLift` remains an explicit argument, and successful
+compilation does not promote any hypothesis to a proved theorem.
 -/
