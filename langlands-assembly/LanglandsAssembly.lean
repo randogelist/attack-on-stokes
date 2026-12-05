@@ -7,6 +7,7 @@ import LanglandsAssembly.GrandRHEquivalencesAudit
 import LanglandsAssembly.HypothesizedAudit
 import LanglandsAssembly.PotentiallyATierableGrandRHClosureAudit
 import LanglandsAssembly.PotentiallyATierableUniversalClosureAudit
+import LanglandsAssembly.SoftATierGrandRHClosureAudit
 import LanglandsAssembly.UniversalGrandDedekindAudit
 
 /-!
@@ -40,6 +41,10 @@ Compiler-facing aggregate with deliberately separated evidence layers:
   `DEDEKIND_RH` nor `GRAND_RH_PLUS` is a field. The capstone therefore has the
   exact conditional type
   `DEDEKIND_RH selectedDedekindFamily → GRAND_RH_PLUS selectedLanglandsFamily`.
+* `SoftATierGrandRHClosure` packages the resulting formal investigation
+  properties. From the same Dedekind-RH premise it exports GrandRH-plus,
+  all-slope and cofinal-slope family QQRH, Cayley zero loss, Cayley saturation,
+  and unit-energy preservation in one audited proposition-level capstone.
 * `PotentiallyATierableUniversalClosure` extends that first edge with explicit
   Dedekind-to-Grand and Grand-to-Universal embeddings and Cayley transport. Its
   generic root has the exact conditional-formal-closure type
