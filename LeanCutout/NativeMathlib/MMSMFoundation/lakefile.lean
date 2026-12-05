@@ -852,9 +852,11 @@ lean_lib Mathlib where
     .one `Mathlib.MeasureTheory.Measure.MeasureSpaceDef,
     .one `Mathlib.MeasureTheory.Measure.NullMeasurable,
     .one `Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving,
+    .one `Mathlib.MeasureTheory.Measure.Real,
     .one `Mathlib.MeasureTheory.Measure.Restrict,
     .one `Mathlib.MeasureTheory.Measure.Typeclasses.Finite,
     .one `Mathlib.MeasureTheory.Measure.Typeclasses.Probability,
+    .one `Mathlib.MeasureTheory.Measure.Typeclasses.SFinite,
     .one `Mathlib.MeasureTheory.OuterMeasure.AE,
     .one `Mathlib.MeasureTheory.OuterMeasure.Basic,
     .one `Mathlib.MeasureTheory.OuterMeasure.BorelCantelli,
@@ -1459,6 +1461,7 @@ lean_lib BTierLeanTreeMirror where
   globs := #[
     .one `BTierLeanTreeMirror.MMSM.Action,
     .one `BTierLeanTreeMirror.MMSM.Common,
+    .one `BTierLeanTreeMirror.MMSM.PrefixTightness,
     .one `BTierLeanTreeMirror.MMSM.Window,
     .one `BTierLeanTreeMirror.NativeImports.Nativizer02.ConstructorCore,
     .one `BTierLeanTreeMirror.NativeImports.Nativizer02.CountableCore,
@@ -1478,3 +1481,7 @@ lean_lib MMSMFoundationCore
 lean_lib MMSMFoundationImports
 
 lean_lib MMSMFoundation
+
+lean_lib MMSMFoundationPrefixImports
+
+lean_lib MMSMFoundationPrefix

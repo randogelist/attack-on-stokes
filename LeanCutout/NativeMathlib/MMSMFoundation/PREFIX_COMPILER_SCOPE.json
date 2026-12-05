@@ -1,0 +1,30 @@
+{
+  "schema": "stokes-mmsm-prefix-compiler-scope-v1",
+  "status": "PREPARED_UNCOMPILED",
+  "package": "LeanCutout/NativeMathlib/MMSMFoundation",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "producer_target": "+MMSMFoundationPrefixImports:leanArts",
+  "receiver_target": "+MMSMFoundationPrefix:leanArts",
+  "base_producer_target": "+MMSMFoundationImports:leanArts",
+  "base_receiver_target": "+MMSMFoundation:leanArts",
+  "mathlib_modules": 1433,
+  "mathlib_edges": 4405,
+  "mathlib_pending": 0,
+  "receiver_project_modules": 14,
+  "added_mathlib_modules": [
+    "Mathlib.MeasureTheory.Measure.Real",
+    "Mathlib.MeasureTheory.Measure.Typeclasses.SFinite"
+  ],
+  "prefix_source_blob": "3fb93b7f8e544b02e9eb6494bad017961b8917ea",
+  "excluded_staged_mathlib_modules": 150,
+  "staged_full_frontier_pending": 59,
+  "source_closure": "PREFIX_SOURCE_CLOSURE.json",
+  "combined_graph": "provenance/PREFIX_GRAPH.json",
+  "external_mathlib_requirement": false,
+  "same_package_single_mathlib_provider": true,
+  "native_compile": "NOT_REQUESTED",
+  "worker": null,
+  "live_rewired": false,
+  "native_pass": false
+}

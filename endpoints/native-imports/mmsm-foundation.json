@@ -1,6 +1,6 @@
 {
   "schema": "stokes-native-import-unified-foundation-v1",
-  "classification": "STATIC_SOURCE_CLOSURE_COMPLETE_PRODUCER_AND_RECEIVER_PREPARED_UNCOMPILED",
+  "classification": "PREFIX_SOURCE_CLOSURE_COMPLETE_CAPPED_EXTENSION_PARTIAL_UNCOMPILED",
   "package": "LeanCutout/NativeMathlib/MMSMFoundation",
   "target": "+MMSMFoundationCore:leanArts",
   "producer_target": "+MMSMFoundationImports:leanArts",
@@ -9,10 +9,18 @@
   "scope": "LeanCutout/NativeMathlib/MMSMFoundation/FULL_COMPILER_SCOPE.json",
   "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
-  "mathlib_staged_modules": 1431,
-  "new_upstream_modules": 282,
+  "mathlib_staged_modules": 1583,
+  "new_upstream_modules": 434,
   "core_modules": 871,
   "full_receiver_unresolved": 0,
   "live_caller_replacement": false,
-  "native_pass": false
+  "native_pass": false,
+  "base_closed_modules": 1431,
+  "prefix_closed_modules": 1433,
+  "prefix_producer_target": "+MMSMFoundationPrefixImports:leanArts",
+  "prefix_receiver_target": "+MMSMFoundationPrefix:leanArts",
+  "prefix_scope": "LeanCutout/NativeMathlib/MMSMFoundation/PREFIX_COMPILER_SCOPE.json",
+  "frontier_stage": "LeanCutout/NativeMathlib/MMSMFoundation/FRONTIER_STAGE.json",
+  "full_frontier_unresolved": 59,
+  "full_frontier_target_enabled": false
 }

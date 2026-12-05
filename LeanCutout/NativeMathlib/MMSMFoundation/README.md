@@ -1,17 +1,19 @@
 # Unified MMSM Mathlib foundation
 
-**Static recorded Mathlib import closure complete; native compilation not run.** The unified canonical `Mathlib.*` source namespace combines the previously separate N04/N05/N06 stages and all subsequently discovered Mathlib imports. The graph contains 1,431 modules and 4,402 internal import edges, with no unresolved edges, cycles or unreachable staged modules. Every source file's existing Git blob identifier matches the pinned Mathlib tree. See `SOURCE_CLOSURE.json`, `MANIFEST.json` and `provenance/COMBINED_GRAPH.json`. This verifies the recorded source header graph, not native elaboration, declaration closure, or a theorem pass. Eight pinned non-Mathlib dependencies and the Lean toolchain remain external.
+**Prefix receiver: static recorded Mathlib import closure complete; native compilation not run. Capped/Frontier extension: partial, uncompiled.** One canonical `Mathlib.*` source namespace with no external Mathlib package requirement. There are 1,583 staged Mathlib modules; the enabled Lake globs select exactly 1,433 modules (4,405 internal Mathlib edges, zero unresolved recorded imports). The 150 other sources are staged but excluded from the build. The prior 1,431-module Common/Window/Action closure, source graph and compiler scopes remain scoped to those original targets. The two additional prefix modules are Measure.Real and Typeclasses.SFinite. New sources match pinned upstream Git blob identifiers; see `PREFIX_SOURCE_CLOSURE.json`, `provenance/PREFIX_GRAPH.json` and `FRONTIER_STAGE.json`. The source header graph is not native elaboration, declaration closure, or theorem evidence. Eight pinned non-Mathlib dependencies remain external.
 
-## Native producer and receiver
-
-One isolated Lake package contains three module targets:
+## Native producer and receiver targets
 
 | Target | Scope |
 | --- | --- |
-| `+MMSMFoundationCore:leanArts` | Original 871-module closed core; default target remains unchanged |
-| `+MMSMFoundationImports:leanArts` | All eight required Mathlib roots (1,431 distinct modules) |
-| `+MMSMFoundation:leanArts` | Producer plus the verbatim 13-module Common/Window/Action receiving chain |
+| `+MMSMFoundationCore:leanArts` | Original 871-module core; default unchanged |
+| `+MMSMFoundationImports:leanArts` | Original 1,431-module Mathlib producer |
+| `+MMSMFoundation:leanArts` | Original Common/Window/Action receiver |
+| `+MMSMFoundationPrefixImports:leanArts` | 1,433-module prefix producer, importing the original producer |
+| `+MMSMFoundationPrefix:leanArts` | Prefix producer and verbatim 14-module project receiver |
 
-`FULL_COMPILER_SCOPE.json` records the exact package/target boundaries. The receiver imports the producer and the existing Window and Action modules. Both use the same local Mathlib library and identical pinned dependency lock. Do not build the aggregate Mathlib library unnecessarily. `CACHE_HANDOFF.md` describes the producer-first, same-worker reuse check. The configuration has not been validated by Lake or Lean.
+See `PREFIX_COMPILER_SCOPE.json` for the newly enabled targets. Use the same exact source revision and assigned E worker for producer then receiver, and establish compatible reuse by matching native evidence. `CACHE_HANDOFF.md` remains the original handoff contract. No duplicate provider, external Mathlib requirement, toolchain or dependency-lock change.
 
-PrefixTightness, CappedTightness (Bochner integration and umbrella tactics), and the complete Frontier are not covered. The original live package is unchanged. Do not mix the local Mathlib provider with a second external Mathlib provider or switch live imports before matching native compilation and reuse evidence. Explicit worker assignment is required. No compiler request, cache mutation, verified caller replacement or evidence promotion is made by this source staging.
+## Capped/Frontier staging
+
+`CappedTightness.lean` is an isolated narrow-import candidate: it replaces the umbrella `Mathlib.Tactic` import with `Mathlib.Tactic.Linarith`, uses the lower-level Bochner.Basic indicator formula via `setToFun_indicator_const`, and preserves the theorem statements. Its proof and module resolution are uncompiled. `Frontier.lean` is a verbatim source copy. Both are excluded from Lake globs and no full Frontier target is enabled until the remaining 59 discovered imports are extracted and the graph is closed. `FRONTIER_STAGE.json` gives the exact incremental graph, source identities and pending frontier. The live production callers and caches remain unchanged. No native compile request or evidence promotion.
