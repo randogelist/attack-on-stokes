@@ -1,5 +1,6 @@
 import LanglandsAssembly.GrandRHArithmeticSkeleton
 import LanglandsAssembly.GrandRHAxiomTransport
+import LanglandsAssembly.GrandRHFourierClosure
 
 set_option autoImplicit false
 noncomputable section
@@ -64,3 +65,34 @@ example (A : AutomorphicData) (C : CompletedData A)
 #print axioms LanglandsAssembly.GrandRHAxiomTransport.REGISTERED_PRINCIPAL_ANCHOR
 
 end LanglandsAssembly.GrandRHAxiomTransport
+
+namespace LanglandsAssembly.GrandRHFourierClosure
+
+open GrandRHArithmeticSkeleton GrandRHAxiomTransport
+
+example (c : ℕ → ℂ) : PositiveToeplitz c ↔ WeightedL1 c :=
+  positiveToeplitz_iff_weightedL1 c
+
+example (V : HVRBernsteinGrowth) (c : ℕ → ℂ) : HVRTransfer V c ↔ WeightedL1 c :=
+  hvrTransfer_iff_weightedL1 V c
+
+example (A : AutomorphicData) (C : CompletedData A)
+    (U : CompletedAutomorphicUniverse) (E : ExactCompletedCoverage C U)
+    (tail : ExponentialTail A) (obs : TaylorObstruction A) :
+    AutomorphicWeightedL1 A → GRAND_RH_COMPLETED_ON U :=
+  GRAND_RH_COMPLETED_FROM_WEIGHTED_L1 A C U E tail obs
+
+#print axioms LanglandsAssembly.GrandRHFourierClosure.weightedL1_iff_subexponential
+#print axioms LanglandsAssembly.GrandRHFourierClosure.gapRow_le
+#print axioms LanglandsAssembly.GrandRHFourierClosure.gapColumn_le
+#print axioms LanglandsAssembly.GrandRHFourierClosure.abs_offDiagonal_le_mass
+#print axioms LanglandsAssembly.GrandRHFourierClosure.positiveToeplitz_iff_weightedL1
+#print axioms LanglandsAssembly.GrandRHFourierClosure.hvrTransfer_iff_weightedL1
+#print axioms LanglandsAssembly.GrandRHFourierClosure.circleDensity_bounds
+#print axioms LanglandsAssembly.GrandRHFourierClosure.densityFourierMoment
+#print axioms LanglandsAssembly.GrandRHFourierClosure.circleMomentWitness_of_density
+#print axioms LanglandsAssembly.GrandRHFourierClosure.circleMoments_iff_weightedL1
+#print axioms LanglandsAssembly.GrandRHFourierClosure.completedRH_iff_automorphicWeightedL1
+#print axioms LanglandsAssembly.GrandRHFourierClosure.GRAND_RH_COMPLETED_FROM_WEIGHTED_L1
+
+end LanglandsAssembly.GrandRHFourierClosure
