@@ -62,8 +62,8 @@ without a reverse Riemann-to-Dedekind theorem.
 -/
 structure DedekindGrandRHRiemannReductionChain
     (A : ATierGrandRHStructural.IdentityPackage)
-    (K : DedekindFamily) (F : LanglandsFamily)
-    extends DedekindGrandRHFullEquivalenceChain A K F : Prop where
+    (K : DedekindFamily) (F : LanglandsFamily) : Prop
+    extends DedekindGrandRHFullEquivalenceChain A K F where
   grandRHPlus_to_nativeRH :
     GRAND_RH_PLUS F → _root_.RiemannHypothesis
 
@@ -120,8 +120,8 @@ The complete five-node equivalence chain
 -/
 structure DedekindGrandRHRiemannFullEquivalenceChain
     (A : ATierGrandRHStructural.IdentityPackage)
-    (K : DedekindFamily) (F : LanglandsFamily)
-    extends DedekindGrandRHFullEquivalenceChain A K F : Prop where
+    (K : DedekindFamily) (F : LanglandsFamily) : Prop
+    extends DedekindGrandRHFullEquivalenceChain A K F where
   grandRHPlus_iff_nativeRH :
     GRAND_RH_PLUS F ↔ _root_.RiemannHypothesis
 
