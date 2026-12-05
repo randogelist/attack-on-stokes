@@ -1,0 +1,36 @@
+{
+  "schema": "ahvrpnt-sharp-cutoff-soft-a-v1",
+  "branch": "langlands-angle",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.AHVRPNTSharpCutoffMaster:leanArts",
+  "classification": "CONDITIONAL_FORMAL_CLOSURE_CANDIDATE",
+  "input": {
+    "name": "AHVRPNT_UNCONDITIONAL",
+    "visible_axiom": "LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional",
+    "historical_commit": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+    "historical_theorem_requires": "ArithmeticHilbertVectorResolvent"
+  },
+  "root": "LanglandsAssembly.AHVRPNTSharpCutoff.REGISTERED_AHVRPNT_SHARP_CUTOFF_MASTER_CLOSURE",
+  "generic_root": "LanglandsAssembly.AHVRPNTSharpCutoff.AHVRPNT_SHARP_CUTOFF_MASTER_CLOSURE",
+  "new_axiom_declarations": 1,
+  "native_work_pass": false,
+  "final_certification": false,
+  "prior_master_pass": {
+    "source": "c5095e7640dc2a2eca8b9b1cff3fb897f12c247a",
+    "run": 47528193608,
+    "job": 145699374420
+  },
+  "open": [
+    "LocalDualityProvider",
+    "MovingAbelControl",
+    "FixedAbscissaTailControl",
+    "HarmonicAnalyticLift",
+    "ExactDirichletNormalization",
+    "LiteralDirichletIdentification",
+    "DirichletDedekindBridgePackage",
+    "existing selected Cayley conditions",
+    "actual automorphic family coverage",
+    "HVR-Satake transport"
+  ],
+  "are_input_required": false
+}
