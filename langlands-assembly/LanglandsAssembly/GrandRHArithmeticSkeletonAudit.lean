@@ -5,6 +5,7 @@ import LanglandsAssembly.GrandRHNativeCircle
 import LanglandsAssembly.GrandRHNativeDensity
 import LanglandsAssembly.GrandRHNativeAAUR
 import LanglandsAssembly.GrandRHPrimeTail
+import LanglandsAssembly.GrandRHTaylorObstruction
 
 set_option autoImplicit false
 noncomputable section
@@ -188,3 +189,14 @@ namespace LanglandsAssembly.GrandRHPrimeTail
 #print axioms LanglandsAssembly.GrandRHPrimeTail.GRAND_RH_COMPLETED_FROM_REGISTERED_HVR_AND_PRIME_MOMENT
 
 end LanglandsAssembly.GrandRHPrimeTail
+
+namespace LanglandsAssembly.GrandRHTaylorObstruction
+
+#print axioms LanglandsAssembly.GrandRHTaylorObstruction.analyticODE_zeroFree
+#print axioms LanglandsAssembly.GrandRHTaylorObstruction.radius_ge_of_coefficientBound
+#print axioms LanglandsAssembly.GrandRHTaylorObstruction.zeroFree_of_logarithmicCoefficientBound
+#print axioms LanglandsAssembly.GrandRHTaylorObstruction.logarithmicTaylor_obstruction_of_diskZero
+#print axioms LanglandsAssembly.GrandRHTaylorObstruction.taylorObstruction_of_cayleyAnalytic
+#print axioms LanglandsAssembly.GrandRHTaylorObstruction.GRAND_RH_COMPLETED_FROM_REGISTERED_HVR_AND_ANALYTIC_DATA
+
+end LanglandsAssembly.GrandRHTaylorObstruction
