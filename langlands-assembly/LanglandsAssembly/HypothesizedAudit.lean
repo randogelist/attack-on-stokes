@@ -30,6 +30,13 @@ example : AllSlopeQQRH :=
 example : CofinalSlopeQQRH :=
   standing_cofinalSlopeQQRH
 
+/-- The exact named Cayley package is present in the axiom endpoint registry. -/
+example : ATierGrandRHStructural.CayleyAxiomEndpointPackage :=
+  cayleyAxiomEndpointPackage
+
+example : ATierGrandRHStructural.IdentityPackage :=
+  cayleyStructuralIdentities
+
 /-- The selected Dedekind family exposes its RH endpoint as a hypothesis. -/
 example : DEDEKIND_RH dedekindRHEndpointFamily :=
   HYPOTHESIZED_DEDEKIND_RH
@@ -42,7 +49,7 @@ example : GRAND_RH_PLUS grandRHPlusFamily :=
 example : Nonempty NativeGrandRHPlusBatch :=
   HYPOTHESIZED_NATIVE_ENDPOINTS_AND_GRAND_RH_PLUS
 
-/-- The complete native, GrandRH-plus, and Dedekind-RH registry is available. -/
+/-- The complete native, Cayley, GrandRH-plus, and Dedekind-RH registry exists. -/
 example : Nonempty RegisteredAxiomEndpointBatch :=
   HYPOTHESIZED_REGISTERED_AXIOM_ENDPOINTS
 
@@ -81,6 +88,9 @@ example {F : LanglandsFamily}
   LANGLANDS_COMPLETION_TO_GRAND_RH_PLUS lift.build
 
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINT_BATCH
+#print axioms LanglandsAssembly.ATierGrandRHStructural.cayleyAxiomEndpointPackage
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_CAYLEY_STRUCTURAL_PACKAGE
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_CAYLEY_STRUCTURAL_IDENTITIES
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_RH
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_GRAND_RH_PLUS
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINTS_AND_GRAND_RH_PLUS
