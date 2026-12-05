@@ -1,0 +1,11 @@
+name = "PublishedTRCMProvenance"
+version = "0.1.0"
+defaultTargets = ["PublishedTRCMProvenance"]
+
+[[require]]
+name = "GRH"
+git = "https://github.com/liubaiying101/extended-riemann-hypothesis-totally-real-CM.git"
+rev = "3f71ab605565308bf9434b48fa0ca38173072cf0"
+
+[[lean_lib]]
+name = "PublishedTRCMProvenance"
