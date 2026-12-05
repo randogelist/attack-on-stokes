@@ -58,27 +58,30 @@ field of `C`; Dedekind RH is the only proposition premise.
 def formalPropertiesOfConditions
     {A : IdentityPackage}
     (C :
-      PotentiallyATierableUniversalClosure.ConditionalFormalClosureConditions A)
+      _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
+        ConditionalFormalClosureConditions A)
     (hDedekind : DEDEKIND_RH C.dedekindFamily) :
     FormalProperties A C.universalFamily C.langlandsFamily := by
   have hGrand : GRAND_RH_PLUS C.langlandsFamily :=
-    PotentiallyATierableUniversalClosure.
+    _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
       DEDEKIND_RH_TO_GRAND_RH_PLUS_OF_FORWARD_CONDITIONS C hDedekind
   have hUniversal : UNIVERSAL_RH_PLUS C.universalFamily :=
-    PotentiallyATierableUniversalClosure.
+    _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
       GRAND_RH_PLUS_TO_UNIVERSAL_RH_PLUS_OF_FORWARD_CONDITIONS C hGrand
   exact formalPropertiesOfTargets A hUniversal hGrand
 
 /-- The selected copied Cayley structural endpoint. -/
 abbrev cayleyIdentities : IdentityPackage :=
-  PotentiallyATierableUniversalClosure.cayleyIdentities
+  _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.cayleyIdentities
 
 /-- The selected formal-property bundle. -/
 abbrev SelectedFormalProperties :=
   FormalProperties
     cayleyIdentities
-    PotentiallyATierableUniversalClosure.selectedUniversalFamily
-    PotentiallyATierableGrandRHClosure.selectedLanglandsFamily
+    _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
+      selectedUniversalFamily
+    _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+      selectedLanglandsFamily
 
 /--
 Selected Soft A-Tier formal properties, still parameterized by the visible
@@ -86,29 +89,38 @@ Dedekind-RH premise.
 -/
 def selectedFormalProperties
     (hDedekind :
-      DEDEKIND_RH PotentiallyATierableGrandRHClosure.selectedDedekindFamily) :
+      DEDEKIND_RH
+        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+          selectedDedekindFamily) :
     SelectedFormalProperties :=
   formalPropertiesOfConditions
-    PotentiallyATierableUniversalClosure.
+    _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
       selectedConditionalFormalClosureConditions
     hDedekind
 
 /-- The exact Soft A-Tier Universal-RH-plus conditional closure. -/
 theorem SOFT_A_TIER_UNIVERSAL_RH_PLUS_CLOSURE :
-    DEDEKIND_RH PotentiallyATierableGrandRHClosure.selectedDedekindFamily →
+    DEDEKIND_RH
+        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+          selectedDedekindFamily →
       UNIVERSAL_RH_PLUS
-        PotentiallyATierableUniversalClosure.selectedUniversalFamily :=
-  PotentiallyATierableUniversalClosure.
+        _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
+          selectedUniversalFamily :=
+  _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
     POTENTIALLY_A_TIERABLE_CONDITIONAL_FORMAL_CLOSURE
 
 /-- The same premise reaches both RH-plus target nodes. -/
 theorem SOFT_A_TIER_THREE_NODE_FORWARD_CLOSURE :
-    DEDEKIND_RH PotentiallyATierableGrandRHClosure.selectedDedekindFamily →
+    DEDEKIND_RH
+        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+          selectedDedekindFamily →
       UNIVERSAL_RH_PLUS
-          PotentiallyATierableUniversalClosure.selectedUniversalFamily ∧
+          _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
+            selectedUniversalFamily ∧
       GRAND_RH_PLUS
-          PotentiallyATierableGrandRHClosure.selectedLanglandsFamily :=
-  PotentiallyATierableUniversalClosure.
+          _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+            selectedLanglandsFamily :=
+  _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
     POTENTIALLY_A_TIERABLE_FULL_THREE_NODE_CLOSURE
 
 /--
@@ -116,27 +128,37 @@ The formal-property capstone used for further investigation.  It does not erase
 its Dedekind-RH premise and it does not claim unconditional proof.
 -/
 theorem SOFT_A_TIER_FORMAL_PROPERTY_CLOSURE :
-    DEDEKIND_RH PotentiallyATierableGrandRHClosure.selectedDedekindFamily →
+    DEDEKIND_RH
+        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+          selectedDedekindFamily →
       UNIVERSAL_RH_PLUS
-          PotentiallyATierableUniversalClosure.selectedUniversalFamily ∧
+          _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
+            selectedUniversalFamily ∧
       UniversalCayleyZeroLoss
           cayleyIdentities
-          PotentiallyATierableUniversalClosure.selectedUniversalFamily ∧
+          _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
+            selectedUniversalFamily ∧
       GRAND_RH_PLUS
-          PotentiallyATierableGrandRHClosure.selectedLanglandsFamily ∧
+          _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+            selectedLanglandsFamily ∧
       FamilyAllSlopeQQRH
-          PotentiallyATierableGrandRHClosure.selectedLanglandsFamily ∧
+          _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+            selectedLanglandsFamily ∧
       FamilyCofinalSlopeQQRH
-          PotentiallyATierableGrandRHClosure.selectedLanglandsFamily ∧
+          _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+            selectedLanglandsFamily ∧
       FamilyCayleyZeroLoss
           cayleyIdentities
-          PotentiallyATierableGrandRHClosure.selectedLanglandsFamily ∧
+          _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+            selectedLanglandsFamily ∧
       FamilyCayleySaturation
           cayleyIdentities
-          PotentiallyATierableGrandRHClosure.selectedLanglandsFamily ∧
+          _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+            selectedLanglandsFamily ∧
       FamilyCayleyUnitEnergyPreservation
           cayleyIdentities
-          PotentiallyATierableGrandRHClosure.selectedLanglandsFamily := by
+          _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+            selectedLanglandsFamily := by
   intro hDedekind
   let P : SelectedFormalProperties := selectedFormalProperties hDedekind
   exact ⟨P.universalRHPlus, P.universalCayleyZeroLoss,
@@ -152,50 +174,66 @@ unconditional truth of any RH node.
 -/
 theorem SOFT_A_TIER_THREE_NODE_EQUIVALENCE_ATLAS :
     (UNIVERSAL_RH_PLUS
-        PotentiallyATierableUniversalClosure.selectedUniversalFamily ↔
+        _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
+          selectedUniversalFamily ↔
       GRAND_RH_PLUS
-        PotentiallyATierableGrandRHClosure.selectedLanglandsFamily) ∧
+        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+          selectedLanglandsFamily) ∧
     (GRAND_RH_PLUS
-        PotentiallyATierableGrandRHClosure.selectedLanglandsFamily ↔
+        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+          selectedLanglandsFamily ↔
       DEDEKIND_RH
-        PotentiallyATierableGrandRHClosure.selectedDedekindFamily) ∧
+        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+          selectedDedekindFamily) ∧
     (UNIVERSAL_RH_PLUS
-        PotentiallyATierableUniversalClosure.selectedUniversalFamily ↔
+        _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
+          selectedUniversalFamily ↔
       DEDEKIND_RH
-        PotentiallyATierableGrandRHClosure.selectedDedekindFamily) :=
-  PotentiallyATierableUniversalClosure.
+        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+          selectedDedekindFamily) :=
+  _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
     POTENTIALLY_A_TIERABLE_THREE_NODE_EQUIVALENCE
 
 /-- The complete Cayley-normal equivalence atlas for replacement work. -/
 theorem SOFT_A_TIER_CAYLEY_EQUIVALENCE_ATLAS :
     (UNIVERSAL_RH_PLUS
-        PotentiallyATierableUniversalClosure.selectedUniversalFamily ↔
+        _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
+          selectedUniversalFamily ↔
       UniversalCayleyZeroLoss
         cayleyIdentities
-        PotentiallyATierableUniversalClosure.selectedUniversalFamily) ∧
+        _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
+          selectedUniversalFamily) ∧
     (UniversalCayleyZeroLoss
         cayleyIdentities
-        PotentiallyATierableUniversalClosure.selectedUniversalFamily ↔
+        _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
+          selectedUniversalFamily ↔
       FamilyCayleyZeroLoss
         cayleyIdentities
-        PotentiallyATierableGrandRHClosure.selectedLanglandsFamily) ∧
+        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+          selectedLanglandsFamily) ∧
     (FamilyCayleyZeroLoss
         cayleyIdentities
-        PotentiallyATierableGrandRHClosure.selectedLanglandsFamily ↔
+        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+          selectedLanglandsFamily ↔
       GRAND_RH_PLUS
-        PotentiallyATierableGrandRHClosure.selectedLanglandsFamily) ∧
+        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+          selectedLanglandsFamily) ∧
     (GRAND_RH_PLUS
-        PotentiallyATierableGrandRHClosure.selectedLanglandsFamily ↔
+        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+          selectedLanglandsFamily ↔
       DedekindCayleyZeroLoss
         cayleyIdentities
-        PotentiallyATierableGrandRHClosure.selectedDedekindFamily) ∧
+        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+          selectedDedekindFamily) ∧
     (DedekindCayleyZeroLoss
         cayleyIdentities
-        PotentiallyATierableGrandRHClosure.selectedDedekindFamily ↔
+        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+          selectedDedekindFamily ↔
       DEDEKIND_RH
-        PotentiallyATierableGrandRHClosure.selectedDedekindFamily) :=
+        _root_.LanglandsAssembly.PotentiallyATierableGrandRHClosure.
+          selectedDedekindFamily) :=
   UniversalGrandDedekindFullEquivalenceChain.adjacentComponents
-    PotentiallyATierableUniversalClosure.
+    _root_.LanglandsAssembly.PotentiallyATierableUniversalClosure.
       POTENTIALLY_A_TIERABLE_FULL_EQUIVALENCE_CHAIN
 
 end SoftATierUniversalClosure
