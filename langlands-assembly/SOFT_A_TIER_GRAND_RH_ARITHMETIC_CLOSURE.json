@@ -1,0 +1,24 @@
+{
+  "classification": "SOFT_A_TIER_GRAND_RH_ARITHMETIC_CLOSURE_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "stage_1": "+LanglandsAssembly.SoftATierGrandRHArithmeticClosure:leanArts",
+  "stage_2": "+LanglandsAssembly.SoftATierGrandRHArithmeticClosureAudit:leanArts",
+  "dependency": "stage_2_after_stage_1_success",
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1,
+  "derived_nodes": [
+    "project GRAND_RH_PLUS",
+    "arithmetic GRAND_RH",
+    "FiniteArithmeticBound",
+    "all-automorphic GRAND_RH_on",
+    "PrimeLaguerreIdentity",
+    "L2/Hardy/Gram/Jensen/finite arithmetic equivalence atlas"
+  ],
+  "visible_custom_inputs": [
+    "ATierableProjectEndpointAssembly.projectEndpointAssembly",
+    "SoftATierGrandRHArithmeticClosure.arithmeticBridgePackage"
+  ],
+  "target_rh_nodes_stored_in_arithmetic_package": false,
+  "evidence_scope": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION"
+}
