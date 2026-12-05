@@ -21,7 +21,7 @@ absolute prime moment, ordinary Dirichlet-series HasSum and strip
 reflection interfaces.
 
 Write Lambda0(s)=completedRiemannZeta₀(s), the entire modification
-Lambda(s)-1/s-1/(1-s) with the signs as encoded in Mathlib's identity
+Lambda(s)+1/s+1/(1-s) away from the poles, as encoded in Mathlib's identity
 Lambda(s)=Lambda0(s)-1/s-1/(1-s). Define
  Z(s)=((s-1)(Lambda0(s)-1/s)+1)/Gamma_R(s).
 For s!=0,1 this is (s-1)zeta(s). It has Z(1)=1 and is holomorphic
