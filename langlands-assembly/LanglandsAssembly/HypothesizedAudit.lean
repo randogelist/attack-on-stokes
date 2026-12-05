@@ -7,7 +7,7 @@ namespace LanglandsAssembly
 
 open Hypothesized
 
-/-- The aggregate target can retrieve the exact five hypothesized objects. -/
+/-- The aggregate target can retrieve the exact five native endpoint objects. -/
 example : QQRHIdentification :=
   currentBatch.qqrh
 
@@ -30,6 +30,10 @@ example : AllSlopeQQRH :=
 example : CofinalSlopeQQRH :=
   standing_cofinalSlopeQQRH
 
+/-- The selected Dedekind family exposes its RH endpoint as a hypothesis. -/
+example : DEDEKIND_RH dedekindRHEndpointFamily :=
+  HYPOTHESIZED_DEDEKIND_RH
+
 /-- The selected family exposes the frozen GrandRH-plus endpoint as a hypothesis. -/
 example : GRAND_RH_PLUS grandRHPlusFamily :=
   HYPOTHESIZED_GRAND_RH_PLUS
@@ -37,6 +41,10 @@ example : GRAND_RH_PLUS grandRHPlusFamily :=
 /-- The native five and GrandRH-plus hypothesis are available as one object. -/
 example : Nonempty NativeGrandRHPlusBatch :=
   HYPOTHESIZED_NATIVE_ENDPOINTS_AND_GRAND_RH_PLUS
+
+/-- The complete native, GrandRH-plus, and Dedekind-RH registry is available. -/
+example : Nonempty RegisteredAxiomEndpointBatch :=
+  HYPOTHESIZED_REGISTERED_AXIOM_ENDPOINTS
 
 /-- The connected layer reaches the common literal-RH hub. -/
 example : _root_.RiemannHypothesis :=
@@ -73,8 +81,10 @@ example {F : LanglandsFamily}
   LANGLANDS_COMPLETION_TO_GRAND_RH_PLUS lift.build
 
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINT_BATCH
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_RH
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_GRAND_RH_PLUS
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINTS_AND_GRAND_RH_PLUS
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_REGISTERED_AXIOM_ENDPOINTS
 #print axioms LanglandsAssembly.Hypothesized.connectedEndpointConsequences
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_CONNECTED_ENDPOINTS
 
