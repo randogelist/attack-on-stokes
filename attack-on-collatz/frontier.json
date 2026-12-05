@@ -14,8 +14,8 @@
     ]
   },
   "package": "attack-on-collatz",
-  "native_target": "+AttackOnCollatz.ScalarDynamics:leanArts",
-  "root": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_scalar_native",
+  "native_target": "+AttackOnCollatz.FrontierNative:leanArts",
+  "root": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_four_inputs",
   "foundation": {
     "lean": "leanprover/lean4:v4.33.0",
     "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
@@ -25,7 +25,13 @@
     "existing_sharp_ahvrpnt": "TYPED_ALIAS_NOT_RH",
     "full_ahvr_bridge": "OPEN",
     "literature_coalescence": "EXPLICIT",
-    "rh": "EXPLICIT"
+    "rh": "EXPLICIT",
+    "literal_receiver": [
+      "BalancedCoalescenceEstimate",
+      "PrimeResidueUpper",
+      "ShortIntervalMeanSquare",
+      "PrimeChebyshevError"
+    ]
   },
   "microgoals": [
     {
@@ -45,7 +51,7 @@
     }
   ],
   "evidence": {
-    "source": "PREPARED_BOTH_SCALAR_ABSORPTIONS_NOT_COMPILED",
+    "source": "PREPARED_FOUR_INPUT_RECEIVER_NOT_COMPILED",
     "native_work": "EARLIER_REVISION_FAILED_NEW_REVISION_UNTESTED",
     "final_certification": "NONE",
     "database_admission": "NONE",
@@ -87,6 +93,8 @@
     "AttackOnCollatz.WindowVariance",
     "AttackOnCollatz.ArithmeticClosure",
     "AttackOnCollatz.ScalarArithmetic",
-    "AttackOnCollatz.ScalarDynamics"
-  ]
+    "AttackOnCollatz.ScalarDynamics",
+    "AttackOnCollatz.FrontierNative"
+  ],
+  "rh_wrapper": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_frontier"
 }

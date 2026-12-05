@@ -5,3 +5,4 @@ import AttackOnCollatz.ArithmeticWindow
 import AttackOnCollatz.ArithmeticClosure
 import AttackOnCollatz.ScalarArithmetic
 import AttackOnCollatz.ScalarDynamics
+import AttackOnCollatz.FrontierNative
