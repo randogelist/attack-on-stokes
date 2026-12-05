@@ -141,7 +141,7 @@ theorem rightSourceNull_iff_noPositiveZero
     change D.divisor rightHalf = 0
     have hle : D.divisor rightHalf ≤ D.divisor (offZero D) := measure_mono hs
     rw [P.offzero_null] at hle
-    exact le_antisymm hle (zero_le _)
+    exact le_antisymm hle zero_le
 
 /-- Reflection excludes the opposite half-plane, without assuming RH. -/
 theorem noPositiveZero_iff_criticalLine
