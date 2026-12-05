@@ -4,6 +4,7 @@ set_option autoImplicit false
 noncomputable section
 
 open MeasureTheory
+open scoped ENNReal
 
 namespace PoissonLelong
 
@@ -127,7 +128,8 @@ theorem rightSourceNull_iff_noPositiveZero
       have he : p = (z.re, z.im) := Set.mem_singleton_iff.mp hp
       subst p
       exact hpos
-    have hle := measure_mono (μ := D.divisor) hs
+    have hle : D.divisor ({(z.re, z.im)} : Set Plane) ≤ D.divisor rightHalf :=
+      measure_mono hs
     change D.divisor rightHalf = 0 at hn
     rw [hn] at hle
     exact (not_lt_of_ge hle) (P.atom_positive z hz)
@@ -137,9 +139,9 @@ theorem rightSourceNull_iff_noPositiveZero
       have hle := h (Complex.mk p.1 p.2) hzero
       exact (not_lt_of_ge hle) hp
     change D.divisor rightHalf = 0
-    exact le_antisymm
-      ((measure_mono (μ := D.divisor) hs).trans_eq P.offzero_null)
-      (zero_le _)
+    have hle : D.divisor rightHalf ≤ D.divisor (offZero D) := measure_mono hs
+    rw [P.offzero_null] at hle
+    exact le_antisymm hle (zero_le _)
 
 /-- Reflection excludes the opposite half-plane, without assuming RH. -/
 theorem noPositiveZero_iff_criticalLine
