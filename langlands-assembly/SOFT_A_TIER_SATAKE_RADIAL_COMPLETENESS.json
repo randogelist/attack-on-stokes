@@ -1,0 +1,18 @@
+{
+  "classification": "SOFT_A_TIER_SATAKE_RADIAL_COMPLETENESS_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.SoftATierExactPLSIRadialCompleteness",
+  "audit": "LanglandsAssembly.SoftATierExactPLSIRadialCompletenessAudit",
+  "condition": "SatakeRadialCompleteness",
+  "formula": "for every selected global zero rho, some selected local Satake parameter alpha at q satisfies |Re(rho)-1/2| <= |log|alpha||/log(q)",
+  "derived_equivalences": [
+    "GRAND_RH_PLUS iff RAMANUJAN_GL",
+    "FiniteArithmeticBound iff RAMANUJAN_GL",
+    "AHVRPNTUniversalResolventExhaustion iff RAMANUJAN_GL"
+  ],
+  "existing_forward_input": "HVRSatakeCofinalTransport plus CentralCharacterUnitary",
+  "new_reverse_condition_asserted": false,
+  "target_nodes_stored_in_condition": false,
+  "native_work_pass": false,
+  "final_certification": false
+}
