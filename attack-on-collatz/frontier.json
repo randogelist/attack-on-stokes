@@ -14,8 +14,8 @@
     ]
   },
   "package": "attack-on-collatz",
-  "native_target": "+AttackOnCollatz.Transfer:leanArts",
-  "root": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_of_rh_inputs",
+  "native_target": "+AttackOnCollatz.NativeClosure:leanArts",
+  "root": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_native_finite",
   "foundation": {
     "lean": "leanprover/lean4:v4.33.0",
     "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
@@ -30,13 +30,13 @@
   "microgoals": [
     {
       "id": "M1",
-      "target": "FiniteReindexing and prefix identity transport",
-      "status": "OPEN"
+      "target": "Native PrefixInput and FiniteReindexing port",
+      "status": "SOURCE_CANDIDATE_PREPARED_NOT_COMPILED"
     },
     {
       "id": "M2",
       "target": "DynamicsAdapter",
-      "status": "OPEN"
+      "status": "FINITE_MINIMUM_COUPLING_PREPARED_ANALYTIC_COUNT_OPEN"
     },
     {
       "id": "M3",
@@ -45,7 +45,7 @@
     }
   ],
   "evidence": {
-    "source": "PREPARED",
+    "source": "PREPARED_FINITE_PORT_NOT_COMPILED",
     "native_work": "NOT_RUN",
     "final_certification": "NONE",
     "database_admission": "NONE",

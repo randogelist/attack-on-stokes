@@ -1,2 +1,2 @@
-import AttackOnCollatz.Transfer
+import AttackOnCollatz.NativeClosure
 import AttackOnCollatz.ExistingEndpoints
