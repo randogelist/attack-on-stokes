@@ -6,6 +6,7 @@ import LanglandsAssembly.DedekindGrandRHBridgeAudit
 import LanglandsAssembly.GrandRHEquivalencesAudit
 import LanglandsAssembly.HypothesizedAudit
 import LanglandsAssembly.PotentiallyATierableGrandRHClosureAudit
+import LanglandsAssembly.PotentiallyATierableUniversalClosureAudit
 import LanglandsAssembly.UniversalGrandDedekindAudit
 
 /-!
@@ -39,6 +40,12 @@ Compiler-facing aggregate with deliberately separated evidence layers:
   `DEDEKIND_RH` nor `GRAND_RH_PLUS` is a field. The capstone therefore has the
   exact conditional type
   `DEDEKIND_RH selectedDedekindFamily → GRAND_RH_PLUS selectedLanglandsFamily`.
+* `PotentiallyATierableUniversalClosure` extends that first edge with explicit
+  Dedekind-to-Grand and Grand-to-Universal embeddings and Cayley transport. Its
+  generic root has the exact conditional-formal-closure type
+  `DEDEKIND_RH K → UNIVERSAL_RH_PLUS U`, while the same conditions also produce
+  the complete six-node equivalence chain. No RH target is stored in the
+  condition structure.
 * `DedekindGrandRHBridge` reduces GrandRH-plus to Dedekind RH and back under two
   explicit B-Tier interfaces: positive Cayley-defect reduction and exact
   zero-preserving Dedekind subfamily embedding. The selected bridge uses the
