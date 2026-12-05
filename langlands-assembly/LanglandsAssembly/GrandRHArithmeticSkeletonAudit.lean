@@ -1,4 +1,5 @@
 import LanglandsAssembly.GrandRHArithmeticSkeleton
+import LanglandsAssembly.GrandRHAxiomTransport
 
 set_option autoImplicit false
 noncomputable section
@@ -29,3 +30,37 @@ example (A : AutomorphicData) (U : AutomorphicUniverse)
 #print axioms LanglandsAssembly.GrandRHArithmeticSkeleton.GRAND_RH_ALL_AUTOMORPHIC_CONDITIONAL
 
 end LanglandsAssembly.GrandRHArithmeticSkeleton
+
+namespace LanglandsAssembly.GrandRHAxiomTransport
+
+open GrandRHArithmeticSkeleton
+
+example (c : ℕ → ℂ) : PositivePairs c ↔ Subexponential c :=
+  positivePairs_iff_subexponential c
+
+example (A : AutomorphicData) (C : CompletedData A)
+    (U : CompletedAutomorphicUniverse) (E : ExactCompletedCoverage C U)
+    (tail : ExponentialTail A) (obstruction : TaylorObstruction A) :
+    AutomorphicHVRTransfer A registeredHVR → GRAND_RH_COMPLETED_ON U :=
+  GRAND_RH_COMPLETED_FROM_REGISTERED_HVR A C U E tail obstruction
+
+example (A : AutomorphicData) (C : CompletedData A)
+    (U : CompletedAutomorphicUniverse) (E : ExactCompletedCoverage C U)
+    (G : CompletedPLSIData C) :
+    AHVRPNTHeightOneLift registeredAHVRPNT G → GRAND_RH_COMPLETED_ON U :=
+  GRAND_RH_COMPLETED_FROM_REGISTERED_AHVRPNT A C U E G
+
+#print axioms LanglandsAssembly.GrandRHAxiomTransport.positivePairs_iff_subexponential
+#print axioms LanglandsAssembly.GrandRHAxiomTransport.pairPositive_of_toeplitzPositiveAt
+#print axioms LanglandsAssembly.GrandRHAxiomTransport.subexponential_of_hvrTransfer
+#print axioms LanglandsAssembly.GrandRHAxiomTransport.positivePairs_of_circleMoments
+#print axioms LanglandsAssembly.GrandRHAxiomTransport.positivePairs_at_of_unitaryOrbit
+#print axioms LanglandsAssembly.GrandRHAxiomTransport.GRAND_RH_FROM_REGISTERED_HVR
+#print axioms LanglandsAssembly.GrandRHAxiomTransport.GRAND_RH_COMPLETED_FROM_REGISTERED_HVR
+#print axioms LanglandsAssembly.GrandRHAxiomTransport.criticalLine_of_heightOne_match
+#print axioms LanglandsAssembly.GrandRHAxiomTransport.heightOne_match_of_ahvrpnt
+#print axioms LanglandsAssembly.GrandRHAxiomTransport.plsiConservation_of_ahvrpnt
+#print axioms LanglandsAssembly.GrandRHAxiomTransport.GRAND_RH_COMPLETED_FROM_REGISTERED_AHVRPNT
+#print axioms LanglandsAssembly.GrandRHAxiomTransport.REGISTERED_PRINCIPAL_ANCHOR
+
+end LanglandsAssembly.GrandRHAxiomTransport
