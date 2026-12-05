@@ -1,0 +1,420 @@
+IRRATIONALITY-SNIPA
+B-TIER DERIVATION AND FROZEN RESEARCH TARGET
+Version: 1.0
+Research target: GENERALIZED_PROBABILISTIC_L1_IRRATIONALITY
+Certificate interface: UNIFORM_SEEDED_SINGLE_NEGATIVE_IRRATIONALITY
+Repository: randogelist/attack-on-stokes
+Branch: main
+Scope: lateral arithmetic research; does not change PROJECT_GOAL.txt.
+Evidence: on-paper derivation; not Lean-verified or finally certified.
+
+================================================================
+1. SELECTED OBJECTIVE
+================================================================
+
+Construct a generalized, one-sided, zero-error probabilistic
+irrationality certificate-search mechanism. Its input is a locally
+analytic real-valued function f, an admissible rational argument r,
+and a finite random seed s. Its only outputs are:
+
+  IRRATIONAL    a deterministically sound certificate was accepted;
+  UNDETERMINED  no accepted certificate was found.
+
+The selected signed-witness contract is
+
+  f(r) in Q  ==>  for every admissible seed s, W_f(r,s) >= 0.
+
+Equivalently,
+
+  W_f(r,s) < 0  ==>  f(r) not in Q.
+
+A single verified negative value is conclusive. Probability is used
+for discovery, not as evidence of irrationality. Failure to find a
+negative seed is never evidence of rationality. Soundness must not
+assume an upper bound on the denominator of a hypothetical rational
+value.
+
+Required properties:
+  (i) finite verification of every individual candidate;
+  (ii) exact deterministic soundness against all rational values;
+  (iii) applicability to a class of locally analytic functions;
+  (iv) explicit finite-data certificate representation;
+  (v) no requirement that every irrational input be discoverable.
+
+The proposed mechanism below proves a sound receiver and an explicit
+nonempty benchmark class. Constructing powerful new certificate
+generators remains the research goal.
+
+================================================================
+2. GENERAL ANALYTIC INPUT AND L1 RECEIVER
+================================================================
+
+Let f(z)=sum_(n>=0) a_n z^n have rational coefficients and converge
+on an open disk containing the segment between 0 and r, where
+r belongs to Q. Write
+
+  S_N(z) = sum_(0<=n<=N) a_n z^n,
+  D_N in Z_{>0},  D_N S_N(r) in Z.
+
+For r=0, f(0)=a_0 is rational, so no negative witness can be accepted.
+For r!=0 define the non-oriented segment I_r=[min(0,r),max(0,r)]
+and
+
+  U_N(f,r) = D_N integral_(I_r) |f'(x)-S_N'(x)| dx.
+
+Because f(0)=S_N(0), the fundamental theorem of calculus gives
+
+  D_N |f(r)-S_N(r)| <= U_N(f,r).
+
+THEOREM: L1_NORMALIZED_REMAINDER_IRRATIONALITY
+
+If
+  A. U_N(f,r) -> 0 as N -> infinity, and
+  B. for every N_0 there exists N>=N_0 with f(r)!=S_N(r),
+then f(r) is irrational.
+
+Proof:
+Suppose f(r)=p/q for integers p,q with q>=1. For every N,
+
+  q D_N (f(r)-S_N(r)) = p D_N - q(D_N S_N(r)) in Z.
+
+Whenever the remainder is nonzero, its absolute value after scaling
+by q D_N is at least one. Hence
+
+  1 <= q D_N |f(r)-S_N(r)| <= q U_N(f,r).
+
+Choose N_0 so that U_N<1/q for all N>=N_0, using A. Condition B
+supplies a nonzero remainder at some N>=N_0, a contradiction.
+This eliminates the unknown denominator q without estimating it.
+QED.
+
+More generally, rational approximants need not be Taylor truncations.
+If exact integer linear forms A_N f(r)+B_N, with A_N!=0, tend to
+zero and are nonzero cofinally, the same denominator argument applies.
+An L1 representation is a sufficient way to certify their smallness.
+
+A single small error at one N cannot replace A and B. In particular,
+a rational value may agree exactly with a partial sum, and a
+hypothetical rational denominator may be arbitrarily large.
+
+================================================================
+3. FINITE CERTIFICATE FORMAT AND NEGATIVE WITNESS
+================================================================
+
+For an admissible (f,r), a seed decodes a finite certificate containing:
+
+  * identification of the actual function and rational argument;
+  * an effective denominator-clearer rule N -> D_N;
+  * a positive rational C, positive rational delta, integer N_0>=1;
+  * a finite proof of D_N>0 and D_N S_N(r) in Z for all N>=N_0;
+  * a finite proof of the analytic identity and uniform estimate
+
+       U_N(f,r) <= C/(N+1)^delta  for every N>=N_0;
+
+  * a finite proof of cofinal nonzero remainders, or a stronger
+    eventual nonzero-remainder statement.
+
+These are proof obligations, not statements to accept on the basis
+of numerical sampling. The verifier may consist of a terminating
+proof checker or a finite collection of sound analytic certificate
+templates with exact rational/integer side conditions. An arbitrary
+claim of a universal bound is not itself a certificate.
+
+Define the signed witness
+
+  W_f(r,s) = C/(N_0+1)^delta - 1    if the certificate is verified;
+           = 1                    otherwise.
+
+The sign of this expression can be checked exactly: for
+delta=u/v>0 and C=A/B>0 in reduced positive rational form,
+W<0 is equivalent to A^v < B^v (N_0+1)^u.
+No numerical tolerance is required. A verified certificate with
+nonnegative W already proves irrationality by the receiver, but
+can be re-encoded with a larger N_0 to produce a negative W.
+
+Soundness theorem:
+  Every accepted negative witness implies f(r) is irrational.
+Proof: the certified estimate tends to zero and the nonvanishing
+obligation supplies condition B of Section 2. Apply that theorem.
+
+For implementation, choose a finite, nonempty seed set S_B, for
+example all B-bit strings with a fixed total decoding convention.
+An invalid encoding or an exhausted verification budget returns
+UNDETERMINED. The verification procedure must terminate for each
+seed; a finite step budget is an acceptable implementation device.
+It may reject valid but too expensive certificates.
+
+One trial:
+  s <- Uniform(S_B)
+  decode and verify s
+  if W_f(r,s)<0 return IRRATIONAL, with the certificate
+  else return UNDETERMINED
+
+For M independent uniform trials with replacement, if p_B denotes
+the fraction of accepted negative seeds,
+
+  Pr(IRRATIONAL by trial M) = 1-(1-p_B)^M.
+  Pr(false IRRATIONAL) = 0, conditional on verifier soundness.
+
+There is no assertion that p_B>0 for arbitrary f,r or that it can
+be estimated from failed trials. Increasing B and the verification
+budget expands the search. Randomness is a search policy; systematic
+enumeration of the same certificates is also possible.
+
+================================================================
+4. EXPLICIT BENCHMARK FAMILY: POLYNOMIAL-FACTORIAL SERIES
+================================================================
+
+For P in Z[X] nonzero, e=degree P, and an integer d>e, define
+
+  f_(P,d)(z) = sum_(n>=0) P(n) z^n/(n!)^d.
+
+The ratio test with polynomial growth shows that this function is
+entire. For every integer b>=1 take r=1/b and
+
+  D_N = b^N (N!)^d.
+
+D_N clears all denominators in S_N(1/b), since each n<=N satisfies
+b^n (n!)^d divides D_N.
+
+Put C_P=sum of the absolute integer coefficients of P, so
+|P(n)|<=C_P n^e for n>=1. On the nonnegative segment the absolute
+derivative remainder integrates to at most the sum of absolute
+value remainders:
+
+  U_N <= D_N sum_(n>N) |P(n)|/[b^n(n!)^d].
+
+For n>=N+1, the ratio of successive envelope terms
+n^e/[b^n(n!)^d] is
+
+  ((n+1)/n)^e / [b(n+1)^d]
+  <= 2^e/[b(n+1)^d].
+
+Choose N_0>=1 so that b(N_0+2)^d>=2^(e+1).
+Then the envelope ratio is at most 1/2 for all n>=N_0+1.
+For every N>=N_0, the resulting geometric tail bound is
+
+  U_N <= 2 C_P D_N (N+1)^e/[b^(N+1)((N+1)!)^d]
+      = 2 C_P/[b(N+1)^(d-e)].
+
+This gives delta=d-e>0 and C=2C_P/b.
+
+To prove eventual nonvanishing, write P(X)=a_e X^e+lower terms.
+If e>0 and n is sufficiently large, specifically
+n>sum_(j<e)|a_j|/|a_e| and n>=1, the absolute value of all lower
+terms is strictly less than |a_e| n^e. Therefore P(n) has the
+nonzero sign of a_e. For e=0 this holds for every n.
+Choose N_0 large enough that every n>N_0 lies in that sign region.
+The tail at r=1/b has this same strict sign; it cannot vanish.
+
+Both uniform decay and eventual nonvanishing are now proved.
+Consequently,
+
+  forall P in Z[X] nonzero, d>degree(P), b>=1:
+      f_(P,d)(1/b) not in Q.
+
+A concrete certificate generator uses the exact input integers
+(P,d,b) and chooses N_0 to meet the ratio bound, the sign bound,
+and b(N_0+1)^(d-e)>2C_P. All these conditions are finite
+integer inequalities. Such N_0 exists and can be found by
+incrementing an integer. The resulting signed witness is negative.
+
+Example: P=1, d=1, b=1 gives f(1)=e.
+N_0=2 yields U_N<=2/(N+1), W<=-1/3, and strictly positive tails.
+This is a nonempty explicit benchmark for certificate discovery.
+It does not rely on an irrationality theorem as an input.
+
+Other proposed benchmarks: pi, log(2), zeta(3). Their independent
+integral/linear-form constructions need separate certificate
+adapters. They are not claimed to be covered by the simple
+polynomial-factorial series template.
+
+================================================================
+5. LOGICAL LIMITATION: NO UNIVERSALLY COMPLETE SEARCH
+================================================================
+
+The generalized target deliberately permits UNDETERMINED.
+
+For example, given a machine M, let a_n(M)=1 when M has not halted
+within its first n steps, and 0 otherwise, for n>=2.
+The function
+
+  f_M(z)=sum_(n>=2) a_n(M) z^(n!)
+
+is effectively specified and computable on every compact subdisk
+of |z|<1. Coefficients and rigorous tails are computable by finite
+simulation and a geometric envelope.
+
+If M halts, f_M(1/2) is a finite dyadic rational sum.
+If M never halts, it is the ordinary factorial-lacunary Liouville
+number and is irrational (by the proof in Section 6).
+Thus a sound effective verifier with a finite accepted certificate
+for every irrational value in this class would semidecide
+nonhalting by enumerating the finite certificates, which is
+impossible. The same issue rules out a finite-test scheme that
+always certifies every irrational input with positive probability
+over finite seeds.
+
+This does not prevent useful sound certificate classes, including
+the explicit benchmark above. It explains why global success,
+positive witness density, and universal completeness must not
+be assumed as properties of the proposed algorithm.
+
+================================================================
+6. DOWNSTREAM TPC APPLICATION: SELECTED LIOUVILLE CONSTANT
+================================================================
+
+Preserve the selected Twin-Prime Liouville Constant and its actual
+analytic function, without importing TPC as a hypothesis:
+
+  TwinAt(n) := n prime AND n+2 prime.
+  t_n := indicator(TwinAt(n)).
+  F_TP(z) := sum_(n>=2) t_n z^(n!),  |z|<1.
+  T_! := F_TP(1/2).
+
+Each t_n is decidable, and the series converges uniformly on compact
+subdisks by domination by a geometric series. The first nonzero
+terms of T_! have n=3,5,11,17. This defines a computable real.
+
+For any rational r=a/b in (0,1) in lowest terms, set
+
+  S_N(r) = sum_(2<=n<=N) t_n r^(n!),
+  Q_N = b^(N!).
+
+The denominator of S_N divides Q_N. The distinct factorial exponents
+give the unconditional tail estimate
+
+  0 <= F_TP(r)-S_N(r) <= r^((N+1)!)/(1-r).
+
+In particular for r=1/2,
+  0 <= T_!-S_N(1/2) <= 2 / Q_N^(N+1).
+
+Since t_n>=0, the derivative tail is nonnegative on [0,r],
+and the normalized L1 error equals the normalized value remainder.
+For general r, with eta=log(b/a)/log(b)>0,
+
+  U_N = Q_N [F_TP(r)-S_N(r)]
+      <= (1-r)^(-1) Q_N^(1-(N+1)eta) -> 0.
+
+The smallness half of the L1 receiver therefore holds without TPC.
+
+For each N>=2, exact nonvanishing is equivalent to a twin-prime tail:
+
+  F_TP(r)-S_N(r)>0
+    iff exists n>N with TwinAt(n).
+
+Consequently cofinal nonzero remainders are equivalent to TPC.
+Under TPC, the L1 receiver first proves irrationality. The same
+tail estimate, with (N+1)eta arbitrarily large, gives the Liouville
+condition: for every m>=1, there is a rational p/q with q>1 and
+0<|F_TP(r)-p/q|<q^(-m). One may reduce the fraction, since its
+reduced denominator is at most Q_N and irrationality ensures
+nonzero error. For large N the denominator is greater than one,
+as the approximants converge to an irrational real. By Liouville's
+theorem, the value is transcendental.
+
+If TPC fails, only finitely many t_n are nonzero; the function is a
+polynomial with integer coefficients, and its rational values
+are rational. Thus, for every fixed rational r in (0,1),
+
+  TPC
+    iff F_TP(r) not in Q
+    iff F_TP(r) is transcendental
+    iff F_TP(r) is a Liouville number.
+
+This equivalence applies in particular to T_!.
+Its satisfaction is not established by this derivation.
+
+A second exact L1 interface follows from nonnegative coefficients:
+
+  integral_0^1 |F_TP'(x)| dx = sum_(n>=2) t_n,
+
+where the integral is allowed to be infinite. Integrate first on
+[0,r] and then let r increase to one, or apply monotone convergence.
+Therefore TPC iff F_TP' is not in L1(0,1).
+
+The analytic jet extension is also available. For fixed r=a/b in
+(0,1) and rational c_0,...,c_d not all zero, the value
+J=sum_(j=0)^d c_j F_TP^(j)(r) expands as
+
+  J = sum_(n>=2) t_n P(n!) r^(n!),
+  P(X)=sum_(j=0)^d c_j r^(-j) X(X-1)...(X-j+1).
+
+The falling-factorial basis makes P a nonzero rational polynomial.
+Clear its fixed denominators by one fixed integer C>0 and clear
+the exponential denominators with b^(N!). Under TPC, the tail
+has a nonzero eventual sign. For any fixed 0<delta<1, the
+polynomial factor satisfies |P(m)|<=C_delta r^(-delta*m)
+for all integers m>=0. Hence the tail is bounded by a constant
+times (r^(1-delta))^((N+1)!), which again gives arbitrarily high
+rational approximation exponents. The same integer linear-form
+receiver proves irrationality before applying Liouville.
+If TPC fails, J is rational. In particular under TPC every nonzero
+rational linear combination of the local derivatives is irrational,
+so 1 and the local derivatives are Q-linearly independent.
+This supplies many evaluation/operator choices, but not a proof
+that a nonzero tail exists.
+
+================================================================
+7. RELATION TO THE PRIME-FIBER FINITENESS PROGRAM
+================================================================
+
+The motivating prime-fiber map is
+  F(p)=least prime factor of 2^p-1, for odd prime p.
+
+For any q=F(p), ord_q(2)=p, so F is injective and q>=2p+1.
+Each odd prime has at most one predecessor and its backwards
+chain terminates. The disjoint forward root fibers therefore
+partition the odd primes.
+
+The geometric lower growth F^j(r)>=2^j r permits engineered
+successor-closed tail sections of all fibers with finite sums
+sum p^(-sigma) for every sigma>0. More generally, selecting
+fiber tails by a diagonal argument enforces countably many
+nonnegative observables that are individually summable on
+each fiber. This provides a way to design arithmetic
+trace/Schatten admission regions around logical predicates.
+
+Such engineering does not establish that the activated
+twin-prime witnesses occur infinitely often. In particular,
+a finiteness condition on a selected section does not transfer
+to the full prime space without a uniform bound. A finite
+twin-prime witness certifies one tail threshold, not TPC.
+The current generalized irrationality algorithm is developed
+independently of these fiber hypotheses or AHVRPNT.
+
+================================================================
+8. ENDPOINTS AND NEXT OBLIGATIONS
+================================================================
+
+B-Tier on-paper receivers:
+  L1_NORMALIZED_REMAINDER_IRRATIONALITY
+  GENERALIZED_PROBABILISTIC_L1_IRRATIONALITY_SOUNDNESS
+  POLYNOMIAL_FACTORIAL_L1_IRRATIONALITY
+  TPC_IFF_TWIN_PRIME_LIOUVILLE_CONSTANT
+  TPC_IFF_TWIN_PRIME_ANALYTIC_L1_EXCLUSION
+
+Selected research frontier:
+  UNIFORM_SEEDED_SINGLE_NEGATIVE_IRRATIONALITY
+
+Next tasks:
+  1. Specify a small exact certificate language and finite verifier.
+  2. Implement the polynomial-factorial template as the first benchmark.
+  3. Add independently justified integral/linear-form templates.
+  4. Search across rational arguments and differential operators.
+  5. Only then attempt an independent TPC nonvanishing certificate.
+
+For the selected Twin-Prime Liouville Constant, normalized
+approximation smallness is already established. The missing
+nonvanishing certificate is TPC-strength. No claim is made that
+a finite negative witness for the actual constant exists in
+the current certificate language, that the search will terminate
+successfully, or that a new irrationality theorem has been proved.
+
+Evidence boundary:
+  This text is a prepared B-Tier mathematical derivation.
+  No Lean compilation, kernel audit, research axiom admission,
+  final certification, database admission, or binary publication.
+  No change to the repository's frozen MMSM project goal.
+  The two-output research target and the selected TPC constant
+  retain their respective definitions and roles.
