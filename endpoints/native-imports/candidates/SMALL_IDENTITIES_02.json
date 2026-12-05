@@ -1,0 +1,94 @@
+{
+  "schema": "stokes-small-declaration-cutouts-v1",
+  "status": "PREPARED_UNCOMPILED",
+  "source_base": "abdba7ce17bd71f8bdf4b9d6c752f2c98730715f",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "package": "B-Tier-Lean-Tree-Mirror",
+  "targets": [
+    "+BTierLeanTreeMirror.NativeImports.SmallIdentities.FiniteSum:leanArts",
+    "+BTierLeanTreeMirror.NativeImports.SmallIdentities.PredicateLeaf:leanArts",
+    "+BTierLeanTreeMirror.NativeImports.SmallIdentities.LeafCompatibility:leanArts"
+  ],
+  "production_slices": [
+    {
+      "module": "BTierLeanTreeMirror.NativeImports.SmallIdentities.FiniteSum",
+      "original": "Mathlib.Algebra.BigOperators.Fin",
+      "original_direct_imports": 5,
+      "candidate_direct_mathlib_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+        "Mathlib.Data.Fintype.Basic"
+      ],
+      "actual_used_endpoints": [
+        "Fin.sum_univ_def",
+        "Fin.sum_univ_one",
+        "Fin.sum_univ_succ",
+        "Fin.sum_univ_three"
+      ],
+      "support_endpoints": [
+        "Fin.sum_ofFn",
+        "Fin.sum_univ_zero",
+        "Fin.sum_univ_two"
+      ],
+      "upstream_source": "Mathlib/Algebra/BigOperators/Fin.lean",
+      "callers": [
+        {
+          "path": "LeanCutout/Library/Modified-NSE-4330-v2.25/src/ModifiedNSE/DimensionOne.lean",
+          "replace": "Fin.sum_univ_one",
+          "direct_import_candidate": "Mathlib.Algebra.BigOperators.Fin"
+        },
+        {
+          "path": "PriorityBase/CanonicalIdentities/Native/SingularClosure/SixChannels.lean",
+          "replace": "Fin.sum_univ_def",
+          "direct_import_candidate": "Mathlib.Algebra.BigOperators.Fin"
+        },
+        {
+          "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/FDSNR3/Helical.lean",
+          "replace": "Fin.sum_univ_three",
+          "direct_import_candidate": null
+        },
+        {
+          "path": "LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/MethbokeAddon/QuasiFeffermanA/PhysicalH1Sectors.lean",
+          "replace": "Fin.sum_univ_succ",
+          "direct_import_candidate": null
+        }
+      ]
+    },
+    {
+      "module": "BTierLeanTreeMirror.NativeImports.SmallIdentities.PredicateLeaf",
+      "original": "Mathlib.Data.Set.Defs; Mathlib.Data.Set.Operations; Mathlib.Order.SetNotation",
+      "candidate_direct_mathlib_imports": [],
+      "retained_project_import": "BTierLeanTreeMirror.NativeImports.Nativizer05.IndexedSetCore",
+      "retained_core_import": "Init",
+      "new_endpoints": [
+        "ext",
+        "mem_range",
+        "range_eq_of_iff",
+        "range_eq_iInter_of_iff"
+      ],
+      "callers": [
+        {
+          "path": "B-Tier-Major-Major/StrongMeasuremanWindowSets.lean",
+          "replace": [
+            "Set.ext",
+            "Set.range",
+            "Set.iInter"
+          ],
+          "direct_import_candidates": [
+            "Mathlib.Data.Set.Basic",
+            "Mathlib.Order.SetNotation"
+          ],
+          "caveat": "Antitone and external set notation/API still require a separate caller compatibility check."
+        }
+      ]
+    }
+  ],
+  "new_lemma_count": 11,
+  "comparison_checks": 10,
+  "transitive_closure": "NOT_MEASURED",
+  "comparison_target_excluded_from_production": true,
+  "live_callers_changed": false,
+  "native_work_pass": false,
+  "final_certification": false,
+  "worker": null
+}
