@@ -15,9 +15,14 @@ The first five declarations are deliberate hypotheses whose result types match
 the five native endpoint contracts exported by `NativeEndpoints`. They are not
 proofs of those endpoints and remain visible in every axiom audit.
 
+The historical Cayley structural input is registered through the exact named
+`CayleyAxiomEndpointPackage`. This is the same A-Tier adapter previously exposed
+as `ATierGrandRHStructural.identities`, now carried in the common endpoint
+registry like the other admitted theorem packages.
+
 `dedekindRHEndpointPackage` registers one selected abstract Dedekind family and
 an inhabitant of the exact `DEDEKIND_RH` endpoint published by
-`DedekindGrandRHBridge`.  It is an explicit hypothesis, not a proof of Dedekind
+`DedekindGrandRHBridge`. It is an explicit hypothesis, not a proof of Dedekind
 RH for every possible family.
 
 `grandRHPlusPackage` is a separate selected-family hypothesis for the frozen
@@ -55,6 +60,26 @@ theorem HYPOTHESIZED_NATIVE_ENDPOINT_BATCH :
 /-- Install the batch only in the explicitly hypothesized aggregate target. -/
 instance standingNativeHypotheses : StandingNativeHypotheses where
   batch := nativeEndpointBatch
+
+/-- The exact named Cayley A-Tier axiom package admitted by this assembly. -/
+abbrev cayleyAxiomEndpointPackage :
+    ATierGrandRHStructural.CayleyAxiomEndpointPackage :=
+  ATierGrandRHStructural.cayleyAxiomEndpointPackage
+
+/-- The structural identities projected from the registered Cayley package. -/
+abbrev cayleyStructuralIdentities :
+    ATierGrandRHStructural.IdentityPackage :=
+  cayleyAxiomEndpointPackage.endpoint
+
+/-- Public witness for the selected Cayley axiom package. -/
+theorem HYPOTHESIZED_CAYLEY_STRUCTURAL_PACKAGE :
+    Nonempty ATierGrandRHStructural.CayleyAxiomEndpointPackage :=
+  ⟨cayleyAxiomEndpointPackage⟩
+
+/-- Public witness for the exact Cayley identity endpoint. -/
+theorem HYPOTHESIZED_CAYLEY_STRUCTURAL_IDENTITIES :
+    Nonempty ATierGrandRHStructural.IdentityPackage :=
+  ⟨cayleyStructuralIdentities⟩
 
 /-- One selected abstract Dedekind family together with its RH endpoint. -/
 structure DedekindRHEndpointPackage where
@@ -115,9 +140,10 @@ theorem HYPOTHESIZED_NATIVE_ENDPOINTS_AND_GRAND_RH_PLUS :
     Nonempty NativeGrandRHPlusBatch :=
   ⟨nativeGrandRHPlusBatch⟩
 
-/-- The native, GrandRH-plus, and Dedekind-RH endpoints in one visible object. -/
+/-- All registered axiom endpoints in one visible compiler-facing object. -/
 structure RegisteredAxiomEndpointBatch where
   native : NativeEndpointBatch
+  cayley : ATierGrandRHStructural.CayleyAxiomEndpointPackage
   langlandsFamily : LanglandsFamily
   grandRHPlus : GRAND_RH_PLUS langlandsFamily
   dedekindFamily : DedekindFamily
@@ -126,6 +152,7 @@ structure RegisteredAxiomEndpointBatch where
 /-- Complete currently registered axiom-endpoint batch. -/
 def registeredAxiomEndpointBatch : RegisteredAxiomEndpointBatch where
   native := nativeEndpointBatch
+  cayley := cayleyAxiomEndpointPackage
   langlandsFamily := grandRHPlusFamily
   grandRHPlus := HYPOTHESIZED_GRAND_RH_PLUS
   dedekindFamily := dedekindRHEndpointFamily
@@ -143,7 +170,7 @@ def connectedEndpointInput : ConnectedEndpointInput grandRHPlusFamily where
   specialization := grandRHPlusRiemannSpecialization
   principal := principalEndpointCompatibility
 
-/-- All registered endpoints connected under the explicit bridge hypotheses. -/
+/-- All registered endpoints connected under the explicit conditional bridges. -/
 def connectedEndpointConsequences :
     ConnectedEndpointConsequences nativeEndpointBatch grandRHPlusFamily :=
   connectEndpoints connectedEndpointInput
