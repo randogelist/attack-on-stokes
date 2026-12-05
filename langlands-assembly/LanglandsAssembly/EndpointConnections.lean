@@ -38,8 +38,8 @@ structure PrincipalEndpointCompatibility
   zeroStatistic_eq_ahvrIntegral :
     ∀ f : TestFunction,
       native.principalAHVRPNT.zeroStatistic f =
-        MeasureTheory.integral (fun t : ℝ => f t)
-          native.principalAHVR.zeroMeasure
+        MeasureTheory.integral native.principalAHVR.zeroMeasure
+          (fun t : ℝ => f t)
 
 /-- Inputs for the conditional top-down endpoint connection. -/
 structure ConnectedEndpointInput (F : LanglandsFamily) where
@@ -84,8 +84,8 @@ structure ConnectedEndpointConsequences
   principalZeroStatistic_eq_ahvrIntegral :
     ∀ f : TestFunction,
       F.zeroStatistic principalDatum f =
-        MeasureTheory.integral (fun t : ℝ => f t)
-          native.principalAHVR.zeroMeasure
+        MeasureTheory.integral native.principalAHVR.zeroMeasure
+          (fun t : ℝ => f t)
 
 /-- Connect all registered endpoints under the explicit conditional bridges. -/
 def connectEndpoints {F : LanglandsFamily}
@@ -134,8 +134,8 @@ def connectEndpoints {F : LanglandsFamily}
       F.zeroStatistic input.principal.datum f =
           input.native.principalAHVRPNT.zeroStatistic f :=
         input.principal.zeroStatistic_eq f
-      _ = MeasureTheory.integral (fun t : ℝ => f t)
-          input.native.principalAHVR.zeroMeasure :=
+      _ = MeasureTheory.integral input.native.principalAHVR.zeroMeasure
+          (fun t : ℝ => f t) :=
         input.principal.zeroStatistic_eq_ahvrIntegral f
 
 end LanglandsAssembly
