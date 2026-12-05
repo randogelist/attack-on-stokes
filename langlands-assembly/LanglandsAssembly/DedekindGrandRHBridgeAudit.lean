@@ -8,6 +8,13 @@ namespace LanglandsAssembly
 open ATierGrandRHStructural
 open Hypothesized
 
+/-- The selected bridge uses the exact registered Cayley package. -/
+example : ATierGrandRHStructural.CayleyAxiomEndpointPackage :=
+  Hypothesized.cayleyAxiomEndpointPackage
+
+example : IdentityPackage :=
+  cayleyStructuralIdentities
+
 /-- The generic forward implication is theorem-parametric in the bridge. -/
 example
     (A : IdentityPackage)
@@ -78,14 +85,14 @@ example : GRAND_RH_PLUS dedekindBridgeLanglandsFamily :=
 /-- The selected package exposes the reduced Cayley middle node. -/
 example :
     DedekindGrandRHCayleyBridge
-      ATierGrandRHStructural.identities
+      cayleyStructuralIdentities
       dedekindBridgeFamily dedekindBridgeLanglandsFamily :=
   HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE
 
 /-- The selected package exposes the complete four-node chain. -/
 example :
     DedekindGrandRHFullEquivalenceChain
-      ATierGrandRHStructural.identities
+      cayleyStructuralIdentities
       dedekindBridgeFamily dedekindBridgeLanglandsFamily :=
   HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN
 
@@ -93,13 +100,13 @@ example :
 example :
     (DEDEKIND_RH dedekindBridgeFamily ↔
       DedekindCayleyZeroLoss
-        ATierGrandRHStructural.identities dedekindBridgeFamily) ∧
+        cayleyStructuralIdentities dedekindBridgeFamily) ∧
     (DedekindCayleyZeroLoss
-        ATierGrandRHStructural.identities dedekindBridgeFamily ↔
+        cayleyStructuralIdentities dedekindBridgeFamily ↔
       FamilyCayleyZeroLoss
-        ATierGrandRHStructural.identities dedekindBridgeLanglandsFamily) ∧
+        cayleyStructuralIdentities dedekindBridgeLanglandsFamily) ∧
     (FamilyCayleyZeroLoss
-        ATierGrandRHStructural.identities dedekindBridgeLanglandsFamily ↔
+        cayleyStructuralIdentities dedekindBridgeLanglandsFamily ↔
       GRAND_RH_PLUS dedekindBridgeLanglandsFamily) ∧
     (DEDEKIND_RH dedekindBridgeFamily ↔
       GRAND_RH_PLUS dedekindBridgeLanglandsFamily) :=
@@ -112,6 +119,9 @@ example :
   HYPOTHESIZED_GRAND_RH_PLUS_IFF_DEDEKIND_RH
 
 /- Keep generic, A-Tier-adapted, endpoint, and B-Tier boundaries visible. -/
+#print axioms LanglandsAssembly.ATierGrandRHStructural.cayleyAxiomEndpointPackage
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_CAYLEY_STRUCTURAL_PACKAGE
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_CAYLEY_STRUCTURAL_IDENTITIES
 #print axioms LanglandsAssembly.DEDEKIND_RH_iff_cayleyZeroLoss
 #print axioms LanglandsAssembly.DEDEKIND_RH_TO_GRAND_RH_PLUS
 #print axioms LanglandsAssembly.GRAND_RH_PLUS_TO_DEDEKIND_RH
