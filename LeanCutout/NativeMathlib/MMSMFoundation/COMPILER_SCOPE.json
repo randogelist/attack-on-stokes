@@ -16,8 +16,8 @@
     "Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated"
   ],
   "distinct_mathlib_modules": 871,
-  "excluded_staged_modules": 419,
-  "full_receiver_pending": 46,
+  "excluded_staged_modules": 560,
+  "full_receiver_pending": 0,
   "isolated_local_mathlib": true,
   "non_mathlib_dependencies": [
     {
@@ -53,7 +53,7 @@
       "revision": "6130a47896ce867c6a4a55373441e59e565bad0f"
     }
   ],
-  "cache_note": "Current ordinary scheduler classifies no-external-Mathlib packages under lean-only. Exact local source and dependency/Lake compatibility must be established before reuse. No cross-foundation reuse assertion. Build this closed target only; do not build the staged full receiver.",
+  "cache_note": "Core target remains available in the unified provider. Existing ordinary scheduler uses lean-only basis for no-external-Mathlib packages. Do not equate that namespace with proven compatible native artifacts; use exact source, toolchain, lock and native reuse readback.",
   "native_compile": "NOT_REQUESTED",
   "native_pass": false
 }

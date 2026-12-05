@@ -24,4 +24,4 @@ source evidence; it does not by itself close an endpoint.
 
 ## Unified MMSM foundation (prepared source)
 
-See [mmsm-foundation.json](mmsm-foundation.json) for the isolated shared foundation, its closed core build target and the unfinished full receiver. This is not a verified `!=!` replacement or native work pass.
+See [mmsm-foundation.json](mmsm-foundation.json) for the isolated shared foundation, its closed import graph and prepared producer/receiver targets. This is not a verified `!=!` replacement or native work pass.

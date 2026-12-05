@@ -1,0 +1,116 @@
+[
+  {
+    "module": "Mathlib.GroupTheory.Commutator.Basic",
+    "blob": "9a0b563f52daabb5cb4406b411c0aac48ac6d456",
+    "imports": [
+      "Mathlib.Algebra.Group.Commutator",
+      "Mathlib.GroupTheory.QuotientGroup.Defs",
+      "Mathlib.GroupTheory.Subgroup.Centralizer"
+    ]
+  },
+  {
+    "module": "Mathlib.GroupTheory.Congruence.Hom",
+    "blob": "362c11bc32f728e4319f00f318646db2caba1ce4",
+    "imports": [
+      "Mathlib.Algebra.Group.Hom.Defs",
+      "Mathlib.GroupTheory.Congruence.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.GroupTheory.Coset.Basic",
+    "blob": "068c187fb61c792217ec32978ec22069dd96255a",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.Pointwise.Set.Basic",
+      "Mathlib.Algebra.Group.Subgroup.Basic",
+      "Mathlib.Data.Setoid.Basic",
+      "Mathlib.GroupTheory.Coset.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.GroupTheory.GroupAction.Basic",
+    "blob": "73dfdc011f2e33a60d4eb25ac332a10b41cbbf6e",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.End",
+      "Mathlib.Algebra.Group.Action.Pointwise.Set.Basic",
+      "Mathlib.Algebra.Group.Action.Prod",
+      "Mathlib.Algebra.Group.Subgroup.Map",
+      "Mathlib.Algebra.Module.Torsion.Free",
+      "Mathlib.Data.Finite.Sigma",
+      "Mathlib.Data.Set.Finite.Range",
+      "Mathlib.Data.Setoid.Basic",
+      "Mathlib.GroupTheory.GroupAction.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.Finsupp.LSum",
+    "blob": "d910e7ca70325868328e6906093cf8f9ca706de6",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.GroupWithZero.Action",
+      "Mathlib.Algebra.Module.Equiv.Basic",
+      "Mathlib.Algebra.Module.Submodule.LinearMap",
+      "Mathlib.LinearAlgebra.Finsupp.Defs",
+      "Mathlib.Tactic.ApplyFun"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.TensorProduct.Basic",
+    "blob": "d88d19595a26d9f2a5768165e4b5fd2b11e9b685",
+    "imports": [
+      "Mathlib.LinearAlgebra.TensorProduct.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Hom.Order",
+    "blob": "92ba67c5c05dda962dace8dfffc86b3a3c329edd",
+    "imports": [
+      "Mathlib.Logic.Function.Iterate",
+      "Mathlib.Order.GaloisConnection.Basic",
+      "Mathlib.Order.Hom.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Part",
+    "blob": "9d21179723f7d7357695938a67eeee40f797c930",
+    "imports": [
+      "Mathlib.Data.Part",
+      "Mathlib.Order.Hom.Basic",
+      "Mathlib.Tactic.Common"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.ScottContinuity",
+    "blob": "3122343272d4e5d384c576ef59417fca3fa5f122",
+    "imports": [
+      "Mathlib.Order.Bounds.Defs",
+      "Mathlib.Order.Bounds.Image",
+      "Mathlib.Order.Directed",
+      "Mathlib.Tactic.FunProp.Attr",
+      "Mathlib.Tactic.ToFun"
+    ]
+  },
+  {
+    "module": "Mathlib.RingTheory.TwoSidedIdeal.Basic",
+    "blob": "b9edc7b3236a650d6c8d6d7244f4bd5bd0aa28f5",
+    "imports": [
+      "Mathlib.Algebra.Ring.Opposite",
+      "Mathlib.GroupTheory.GroupAction.SubMulAction",
+      "Mathlib.RingTheory.Congruence.Opposite",
+      "Mathlib.Tactic.Abel"
+    ]
+  },
+  {
+    "module": "Mathlib.RingTheory.TwoSidedIdeal.Lattice",
+    "blob": "80fa8def42aee534129e33afecd8f195ecdef84a",
+    "imports": [
+      "Mathlib.RingTheory.TwoSidedIdeal.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.ProxyType",
+    "blob": "83491e71d78ce0cdcea667888980a5e5c0f8376d",
+    "imports": [
+      "Mathlib.Logic.Equiv.Defs",
+      "Mathlib.Tactic.Simps.Basic"
+    ]
+  }
+]

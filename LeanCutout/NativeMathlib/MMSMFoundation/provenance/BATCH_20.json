@@ -1,0 +1,142 @@
+[
+  {
+    "module": "Mathlib.Dynamics.FixedPoints.Basic",
+    "blob": "58e4aa9253a1371d17adbf769118044eae7167ac",
+    "imports": [
+      "Mathlib.Algebra.Group.End",
+      "Mathlib.Data.Set.Function",
+      "Mathlib.Dynamics.FixedPoints.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.GroupTheory.GroupAction.Quotient",
+    "blob": "5ccc2b03d5614332e39ad2c835c1ad3a18f9550e",
+    "imports": [
+      "Mathlib.Algebra.Group.Subgroup.Actions",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Dynamics.PeriodicPts.Defs",
+      "Mathlib.GroupTheory.Commutator.Basic",
+      "Mathlib.GroupTheory.Coset.Basic",
+      "Mathlib.GroupTheory.GroupAction.Basic",
+      "Mathlib.GroupTheory.GroupAction.ConjAct",
+      "Mathlib.GroupTheory.GroupAction.Hom",
+      "Mathlib.GroupTheory.Subgroup.Centralizer"
+    ]
+  },
+  {
+    "module": "Mathlib.GroupTheory.QuotientGroup.Basic",
+    "blob": "bbdc8d6ab39546a6ee6bc5856b875c82f4fabd08",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+      "Mathlib.Algebra.Group.Subgroup.Pointwise",
+      "Mathlib.Data.Int.Cast.Lemmas",
+      "Mathlib.GroupTheory.Coset.Basic",
+      "Mathlib.GroupTheory.QuotientGroup.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.GroupTheory.QuotientGroup.Defs",
+    "blob": "dcec9bc41d43c6f5fff7ed7d624f055dd01eb9b1",
+    "imports": [
+      "Mathlib.Algebra.Group.Subgroup.Ker",
+      "Mathlib.GroupTheory.Congruence.Hom",
+      "Mathlib.GroupTheory.Coset.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.Finsupp.Supported",
+    "blob": "b81a6ddf740d1c220bbe0baf23474789c13834f2",
+    "imports": [
+      "Mathlib.Algebra.Module.Submodule.Range",
+      "Mathlib.LinearAlgebra.Finsupp.LSum",
+      "Mathlib.LinearAlgebra.Span.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.TensorProduct.Map",
+    "blob": "60b3091201c93e5e5e5c16f7b44c0ed72b842fe7",
+    "imports": [
+      "Mathlib.LinearAlgebra.TensorProduct.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.FixedPoints",
+    "blob": "955ba2464a191afc177af8b859fa22451dbccecc",
+    "imports": [
+      "Mathlib.Dynamics.FixedPoints.Basic",
+      "Mathlib.Order.BourbakiWitt",
+      "Mathlib.Order.Hom.Order"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Hom.Lex",
+    "blob": "57057ea3f5713a10236d1dda61e0b34a3de93469",
+    "imports": [
+      "Mathlib.Data.Prod.Lex",
+      "Mathlib.Data.Sum.Order",
+      "Mathlib.Order.Hom.Set",
+      "Mathlib.Order.RelIso.Set"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.OmegaCompletePartialOrder",
+    "blob": "099f11bdb9715e44270dbe55d864589f53593146",
+    "imports": [
+      "Mathlib.Control.Monad.Basic",
+      "Mathlib.Dynamics.FixedPoints.Basic",
+      "Mathlib.Order.CompleteLattice.Basic",
+      "Mathlib.Order.Iterate",
+      "Mathlib.Order.Part",
+      "Mathlib.Order.Preorder.Chain",
+      "Mathlib.Order.ScottContinuity"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Sublattice",
+    "blob": "02e7862ccca476bc32d4ae86347f65bb96639759",
+    "imports": [
+      "Mathlib.Order.SupClosed"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.SupIndep",
+    "blob": "13e8872181442b4c74448a3434c7134fd5ce90ba",
+    "imports": [
+      "Mathlib.Data.Finset.Lattice.Prod",
+      "Mathlib.Data.Finset.Lattice.Union",
+      "Mathlib.Data.Finset.Sigma",
+      "Mathlib.Data.Fintype.Basic",
+      "Mathlib.Data.Set.Finite.Basic",
+      "Mathlib.Order.CompleteLatticeIntervals",
+      "Mathlib.Order.ModularLattice",
+      "Mathlib.Tactic.FinCases"
+    ]
+  },
+  {
+    "module": "Mathlib.RingTheory.SimpleRing.Defs",
+    "blob": "1c235d49ea35ab0221c9ce992ed31d1e80a3926e",
+    "imports": [
+      "Mathlib.Order.Atoms",
+      "Mathlib.RingTheory.TwoSidedIdeal.Lattice"
+    ]
+  },
+  {
+    "module": "Mathlib.RingTheory.TwoSidedIdeal.Kernel",
+    "blob": "bc366c492530f21b75f860bc3fa7dc473d0b3004",
+    "imports": [
+      "Mathlib.RingTheory.TwoSidedIdeal.Basic",
+      "Mathlib.RingTheory.TwoSidedIdeal.Lattice"
+    ]
+  },
+  {
+    "module": "Mathlib.Tactic.DeriveFintype",
+    "blob": "9d5cd965c7f22497f67591296c9e9fa578e5fe89",
+    "imports": [
+      "Lean.Elab.Deriving.Util",
+      "Mathlib.Data.Fintype.OfMap",
+      "Mathlib.Tactic.ProxyType",
+      "Mathlib.Tactic.ToAdditive",
+      "Mathlib.Tactic.ToDual"
+    ]
+  }
+]

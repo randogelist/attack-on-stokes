@@ -1,0 +1,128 @@
+[
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Submonoid.Pointwise",
+    "blob": "dcb4842d21fb51ecfd9deef866822ed87fbeb8b7",
+    "imports": [
+      "Mathlib.Algebra.Group.Submonoid.Pointwise",
+      "Mathlib.Algebra.GroupWithZero.Action.Pointwise.Set"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Hom",
+    "blob": "0482e7ef123f8ea6d6bde04bccb3cd2fa4f9671e",
+    "imports": [
+      "Mathlib.Algebra.Group.Hom.Instances",
+      "Mathlib.Algebra.GroupWithZero.Action.End",
+      "Mathlib.Algebra.GroupWithZero.Action.Hom",
+      "Mathlib.Algebra.Module.End",
+      "Mathlib.Algebra.Ring.Opposite",
+      "Mathlib.GroupTheory.GroupAction.DomAct.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.LinearMap.Basic",
+    "blob": "325f4e3c307933961352eaecf9412588c171b53f",
+    "imports": [
+      "Mathlib.Algebra.Module.LinearMap.Defs",
+      "Mathlib.Algebra.Module.Pi",
+      "Mathlib.Algebra.Module.Torsion.Pi",
+      "Mathlib.GroupTheory.GroupAction.DomAct.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.LinearMap.End",
+    "blob": "c60fb89dc6720fdb24fa88a268d46875658feb9d",
+    "imports": [
+      "Mathlib.Algebra.Group.Center",
+      "Mathlib.Algebra.Module.Equiv.Opposite",
+      "Mathlib.Algebra.Module.Torsion.Free"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.PUnit",
+    "blob": "126207e1bf6d019435a161e587612ef465b8267c",
+    "imports": [
+      "Mathlib.Algebra.Module.Defs",
+      "Mathlib.Algebra.Ring.Action.Basic",
+      "Mathlib.Algebra.Ring.PUnit"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Submodule.Basic",
+    "blob": "2c2b74ecbaee7670d865ca6923fa108050bd641a",
+    "imports": [
+      "Mathlib.Algebra.Field.Defs",
+      "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+      "Mathlib.Algebra.Group.Submonoid.BigOperators",
+      "Mathlib.Algebra.Module.Submodule.Defs",
+      "Mathlib.Algebra.Module.Torsion.Free"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Submodule.LinearMap",
+    "blob": "af088ed609c33c1d8cf2658a0000664eb43e88d8",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+      "Mathlib.Algebra.Module.LinearMap.End",
+      "Mathlib.Algebra.Module.Submodule.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Prime.Lemmas",
+    "blob": "70beb3f1460d26ac03d12d4f0cc65809c18b50b6",
+    "imports": [
+      "Mathlib.Algebra.Divisibility.Hom",
+      "Mathlib.Algebra.Group.Irreducible.Lemmas",
+      "Mathlib.Algebra.GroupWithZero.Equiv",
+      "Mathlib.Algebra.Prime.Defs",
+      "Mathlib.Order.Monotone.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Hom.InjSurj",
+    "blob": "a53cc19aae7911b348ac85f3957c81dade0c0ae7",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Hom",
+      "Mathlib.Algebra.GroupWithZero.InjSurj",
+      "Mathlib.Algebra.Ring.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Control.Monad.Basic",
+    "blob": "8e949ddfffc1bbfc474725246b272077ab748178",
+    "imports": [
+      "Batteries.Lean.Except",
+      "Mathlib.Logic.Equiv.Defs",
+      "Mathlib.Tactic.Attr.Register"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Finsupp.Basic",
+    "blob": "777ee5ee3df887cc5341589638aabc33a2deb219",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Finsupp.Basic",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Preimage",
+      "Mathlib.Algebra.Group.Indicator",
+      "Mathlib.Data.Rat.BigOperators"
+    ]
+  },
+  {
+    "module": "Mathlib.Dynamics.FixedPoints.Defs",
+    "blob": "75b64c88005f9c71563ef49f69533be2913e2f7f",
+    "imports": [
+      "Mathlib.Data.Set.Operations"
+    ]
+  },
+  {
+    "module": "Mathlib.Dynamics.PeriodicPts.Defs",
+    "blob": "6d9415caebbd5bd612e9ce24c78e29444a1c8012",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.Defs",
+      "Mathlib.Algebra.Order.Group.Nat",
+      "Mathlib.Algebra.Order.Sub.Basic",
+      "Mathlib.Data.List.Cycle",
+      "Mathlib.Data.PNat.Notation",
+      "Mathlib.Dynamics.FixedPoints.Basic"
+    ]
+  }
+]

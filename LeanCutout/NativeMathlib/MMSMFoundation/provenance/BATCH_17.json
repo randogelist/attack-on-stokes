@@ -1,0 +1,100 @@
+[
+  {
+    "module": "Mathlib.Order.BourbakiWitt",
+    "blob": "beddd537551b2e12eb390b9781ec0fa3e8ad1bd6",
+    "imports": [
+      "Mathlib.Data.Set.Lattice",
+      "Mathlib.Dynamics.FixedPoints.Basic",
+      "Mathlib.Order.OmegaCompletePartialOrder",
+      "Mathlib.Order.Preorder.Chain"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.CompactlyGenerated.Basic",
+    "blob": "3f2f4def8459d9f376f03f69493160a13c473362",
+    "imports": [
+      "Mathlib.Data.Finite.Set",
+      "Mathlib.Data.Finset.Order",
+      "Mathlib.Order.Atoms",
+      "Mathlib.Order.Interval.Set.OrderIso",
+      "Mathlib.Order.OrderIsoNat",
+      "Mathlib.Order.RelIso.Set",
+      "Mathlib.Order.SupClosed",
+      "Mathlib.Order.SupIndep",
+      "Mathlib.Order.Zorn",
+      "Mathlib.Tactic.TFAE"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.Filter.AtTopBot.BigOperators",
+    "blob": "b9a7c43ffc307cd403d38962341441cc9970df4c",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Preimage",
+      "Mathlib.Order.Filter.AtTopBot.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.InitialSeg",
+    "blob": "cdceff71584bf15b75a4318288a8b8f088ad9d7d",
+    "imports": [
+      "Mathlib.Data.Sum.Order",
+      "Mathlib.Order.Hom.Lex",
+      "Mathlib.Order.RelIso.Set",
+      "Mathlib.Order.UpperLower.Basic",
+      "Mathlib.Order.WellFounded"
+    ]
+  },
+  {
+    "module": "Mathlib.Order.SuccPred.CompleteLinearOrder",
+    "blob": "a795a20ac12fef14a6a4aaacbfc757aff8798698",
+    "imports": [
+      "Mathlib.Order.ConditionallyCompleteLattice.Indexed",
+      "Mathlib.Order.SuccPred.Limit"
+    ]
+  },
+  {
+    "module": "Mathlib.RingTheory.SimpleRing.Basic",
+    "blob": "11c4a0c353d51d610fd3774fc8d6e6cb67e942c4",
+    "imports": [
+      "Mathlib.Algebra.Ring.Opposite",
+      "Mathlib.RingTheory.SimpleRing.Defs",
+      "Mathlib.RingTheory.TwoSidedIdeal.Kernel"
+    ]
+  },
+  {
+    "module": "Mathlib.SetTheory.Cardinal.Defs",
+    "blob": "7889e0f375c920413e4ced49ef26ca366d006b47",
+    "imports": [
+      "Mathlib.Data.ULift",
+      "Mathlib.Tactic.CrossRefAttribute",
+      "Mathlib.Tactic.PPWithUniv",
+      "Mathlib.Util.Delaborators"
+    ]
+  },
+  {
+    "module": "Mathlib.SetTheory.Cardinal.SchroederBernstein",
+    "blob": "b723fe84f29f69101e16e7c1841387b97a6e7ced",
+    "imports": [
+      "Mathlib.Data.Set.Piecewise",
+      "Mathlib.Order.FixedPoints",
+      "Mathlib.Order.Zorn"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.Group.Quotient",
+    "blob": "218ecfba0e2974a13031b34e99b1aa80fe1588d0",
+    "imports": [
+      "Mathlib.GroupTheory.GroupAction.Quotient",
+      "Mathlib.GroupTheory.QuotientGroup.Defs",
+      "Mathlib.Topology.Algebra.Group.Pointwise",
+      "Mathlib.Topology.Maps.OpenQuotient"
+    ]
+  },
+  {
+    "module": "Mathlib.Topology.Maps.Proper.Basic",
+    "blob": "52f33b2efe870be6c4f1310db9b2c70bd6bb83b5",
+    "imports": [
+      "Mathlib.Topology.Homeomorph.Lemmas"
+    ]
+  }
+]

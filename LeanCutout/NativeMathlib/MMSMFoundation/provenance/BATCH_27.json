@@ -1,0 +1,11 @@
+[
+  {
+    "module": "Mathlib.Algebra.Group.TransferInstance",
+    "blob": "918e34d382f4df8c6782ecc1c5b97ca03a49344c",
+    "imports": [
+      "Mathlib.Algebra.Group.Equiv.Defs",
+      "Mathlib.Algebra.Group.InjSurj",
+      "Mathlib.Data.Fintype.Basic"
+    ]
+  }
+]

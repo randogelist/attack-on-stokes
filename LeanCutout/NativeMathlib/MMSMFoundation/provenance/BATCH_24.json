@@ -1,0 +1,73 @@
+[
+  {
+    "module": "Mathlib.Algebra.Group.Irreducible.Defs",
+    "blob": "000241400ae3f3d294a071708f7026cc7f7da2f8",
+    "imports": [
+      "Mathlib.Algebra.Group.Units.Defs",
+      "Mathlib.Logic.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.PUnit",
+    "blob": "b77e05d307c42813238864053b86bc0324febcfa",
+    "imports": [
+      "Mathlib.Algebra.Group.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Shrink",
+    "blob": "e3ee90709a74827df526b25eb07a48836488826b",
+    "imports": [
+      "Mathlib.Algebra.Group.Shrink",
+      "Mathlib.Algebra.Module.TransferInstance"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Submodule.Bilinear",
+    "blob": "658cfd25f5e2bc3244b87f156527d46bf4f99d89",
+    "imports": [
+      "Mathlib.LinearAlgebra.BilinearMap",
+      "Mathlib.LinearAlgebra.Span.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Finsupp.SMul",
+    "blob": "064242391b0d2ddaca912e20708065dd1dd4b9b2",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.Basic",
+      "Mathlib.Algebra.Module.Basic",
+      "Mathlib.Algebra.Module.Torsion.Free",
+      "Mathlib.Algebra.Regular.SMul",
+      "Mathlib.Data.Finsupp.Basic",
+      "Mathlib.Data.Finsupp.SMulWithZero",
+      "Mathlib.GroupTheory.GroupAction.Hom"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Fintype.List",
+    "blob": "536953e26212bad70f93f4898d7909ab91a1c6dc",
+    "imports": [
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.Fintype.Defs",
+      "Mathlib.Data.List.Permutation"
+    ]
+  },
+  {
+    "module": "Mathlib.GroupTheory.Congruence.Opposite",
+    "blob": "1bd3fce047f0b167c8875bc2707689bb4963ad59",
+    "imports": [
+      "Mathlib.Algebra.Opposites",
+      "Mathlib.GroupTheory.Congruence.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.RingTheory.Congruence.Basic",
+    "blob": "cbd85e276d1fabf625a1b32372f8946d4fe8ba43",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Hom",
+      "Mathlib.Algebra.Ring.Action.Basic",
+      "Mathlib.GroupTheory.Congruence.Basic",
+      "Mathlib.RingTheory.Congruence.Defs"
+    ]
+  }
+]

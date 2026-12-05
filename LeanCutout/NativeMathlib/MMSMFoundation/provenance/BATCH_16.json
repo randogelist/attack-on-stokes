@@ -1,0 +1,124 @@
+[
+  {
+    "module": "Mathlib.Data.Sign.Defs",
+    "blob": "71820f8607b8489220b7138c1270d35dae540686",
+    "imports": [
+      "Mathlib.Algebra.Group.Equiv.Defs",
+      "Mathlib.Algebra.Group.Int.Defs",
+      "Mathlib.Algebra.GroupWithZero.Defs",
+      "Mathlib.Algebra.Order.Ring.Defs",
+      "Mathlib.Algebra.Ring.Defs",
+      "Mathlib.Data.Fintype.Defs",
+      "Mathlib.Data.Multiset.Defs",
+      "Mathlib.Tactic.DeriveFintype"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Vector.Basic",
+    "blob": "fb17c54d8a9ac6d5229036be7cb3d0f528d92b5e",
+    "imports": [
+      "Batteries.Data.Fin.Lemmas",
+      "Mathlib.Algebra.BigOperators.Group.List.Basic",
+      "Mathlib.Control.Applicative",
+      "Mathlib.Control.Traversable.Basic",
+      "Mathlib.Data.Fin.SuccPred",
+      "Mathlib.Data.List.Nodup",
+      "Mathlib.Data.Vector.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.GroupTheory.GroupAction.SubMulAction.Pointwise",
+    "blob": "1ba9b296cae3a36cd91eef5fa26860ab692dde7a",
+    "imports": [
+      "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+      "Mathlib.GroupTheory.GroupAction.SubMulAction"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+    "blob": "0b39c121234c53105bdbe4d92604d9afb2e3ee3e",
+    "imports": [
+      "Mathlib.Algebra.Module.Submodule.Equiv",
+      "Mathlib.Data.Finsupp.Option",
+      "Mathlib.LinearAlgebra.Finsupp.Supported"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.GeneralLinearGroup.Basic",
+    "blob": "987a5336156c21d534573c452dbc347d2d311ad0",
+    "imports": [
+      "Mathlib.Algebra.Module.Equiv.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.Pi",
+    "blob": "cb62852d4dfebd6c5133267c1fc31e634edeea06",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.GroupWithZero.Action",
+      "Mathlib.Algebra.BigOperators.Pi",
+      "Mathlib.Algebra.Group.Fin.Tuple",
+      "Mathlib.Algebra.Module.Equiv.Basic",
+      "Mathlib.Algebra.Module.Prod",
+      "Mathlib.Algebra.Module.Submodule.Ker",
+      "Mathlib.Algebra.Module.Submodule.Range",
+      "Mathlib.Data.Fintype.Option",
+      "Mathlib.LinearAlgebra.Prod",
+      "Mathlib.Logic.Equiv.Fin.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.Prod",
+    "blob": "181a08d693fcda16848e0ad438441a75123316de",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Prod",
+      "Mathlib.Algebra.Group.Graph",
+      "Mathlib.LinearAlgebra.Span.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.Quotient.Basic",
+    "blob": "d7616ee73dc6c99e9539f8ea2f8ad2b1e4f71729",
+    "imports": [
+      "Mathlib.Algebra.Module.Equiv.Basic",
+      "Mathlib.GroupTheory.QuotientGroup.Basic",
+      "Mathlib.LinearAlgebra.Pi",
+      "Mathlib.LinearAlgebra.Quotient.Defs",
+      "Mathlib.LinearAlgebra.Span.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.Quotient.Defs",
+    "blob": "2c25d9a529dfd044d3bf88361d79a3e8de23fda3",
+    "imports": [
+      "Mathlib.Algebra.Module.Equiv.Defs",
+      "Mathlib.Algebra.Module.Submodule.Defs",
+      "Mathlib.GroupTheory.QuotientGroup.Defs",
+      "Mathlib.Logic.Small.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.Span.Defs",
+    "blob": "451ec1d3bdfbcfdcab853f49996c26555403f0b4",
+    "imports": [
+      "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+      "Mathlib.Algebra.Module.Submodule.Lattice"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.Small.Basic",
+    "blob": "2f947ce5c2af91c7206b3b577643a2562ed16584",
+    "imports": [
+      "Mathlib.Logic.Equiv.Set",
+      "Mathlib.Logic.Small.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Logic.Small.Defs",
+    "blob": "3bea24e2b3513464d35ae3b353a7d8e955e2f92b",
+    "imports": [
+      "Mathlib.Logic.Equiv.Defs",
+      "Mathlib.Tactic.MkIffOfInductiveProp",
+      "Mathlib.Tactic.PPWithUniv"
+    ]
+  }
+]

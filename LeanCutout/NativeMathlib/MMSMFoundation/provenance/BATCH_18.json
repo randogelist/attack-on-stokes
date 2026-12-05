@@ -1,0 +1,123 @@
+[
+  {
+    "module": "Mathlib.Algebra.Algebra.Basic",
+    "blob": "81ec13d6fbf7c0290de4312d704db572f52c7171",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Defs",
+      "Mathlib.Algebra.Module.Equiv.Basic",
+      "Mathlib.Algebra.Module.Submodule.Ker",
+      "Mathlib.Algebra.Module.Submodule.RestrictScalars",
+      "Mathlib.Algebra.Module.ULift",
+      "Mathlib.Algebra.Ring.CharZero",
+      "Mathlib.Algebra.Ring.Hom.InjSurj",
+      "Mathlib.Algebra.Ring.Subring.Basic",
+      "Mathlib.Data.Int.CharZero",
+      "Mathlib.Data.Nat.Cast.Order.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Algebra.NonUnitalHom",
+    "blob": "5ddd9c8393692f417cd5e24493d70ce8da3c1fed",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Hom",
+      "Mathlib.Algebra.GroupWithZero.Action.Prod"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Algebra.Prod",
+    "blob": "66cd3bf80c06aa032cf650caee3e733532193e51",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Equiv",
+      "Mathlib.Algebra.Algebra.Hom",
+      "Mathlib.Algebra.Module.Prod"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Fin.Tuple",
+    "blob": "5c332bc478acc686c6727d65589876a1326ff690",
+    "imports": [
+      "Mathlib.Algebra.Group.Basic",
+      "Mathlib.Algebra.Notation.Pi.Basic",
+      "Mathlib.Data.Fin.VecNotation"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Graph",
+    "blob": "4253578e4e592649f170bf7b0c909a956daa8244",
+    "imports": [
+      "Mathlib.Algebra.Group.Subgroup.Ker"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Action.Prod",
+    "blob": "f20dc6c0fc8b356abc9ad25277a2ad0afc561437",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.Prod",
+      "Mathlib.Algebra.GroupWithZero.Action.End"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Associated",
+    "blob": "e3ffb429a6396f51b63cab9570d1fac18069e5bf",
+    "imports": [
+      "Mathlib.Algebra.Order.IsBotOne",
+      "Mathlib.Algebra.Prime.Lemmas",
+      "Mathlib.Order.BoundedOrder.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Idempotent",
+    "blob": "d73db209753ba6ff60facea88b3c2c7fab76bbb4",
+    "imports": [
+      "Mathlib.Algebra.Group.Idempotent",
+      "Mathlib.Algebra.GroupWithZero.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Subgroup",
+    "blob": "0d305b875c840d0acb743de3b888d4ce7049f776",
+    "imports": [
+      "Mathlib.Algebra.Group.Subgroup.Pointwise",
+      "Mathlib.Algebra.GroupWithZero.Submonoid.Pointwise"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Equiv.Basic",
+    "blob": "a805a427a616882f5688afe6822e9d07d91c7afd",
+    "imports": [
+      "Mathlib.Algebra.Field.Defs",
+      "Mathlib.Algebra.GroupWithZero.Action.Basic",
+      "Mathlib.Algebra.GroupWithZero.Action.Units",
+      "Mathlib.Algebra.Module.Equiv.Defs",
+      "Mathlib.Algebra.Module.Hom",
+      "Mathlib.Algebra.Module.LinearMap.Basic",
+      "Mathlib.Algebra.Module.LinearMap.End",
+      "Mathlib.Algebra.Module.Pi",
+      "Mathlib.Algebra.Module.Prod"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Submodule.Defs",
+    "blob": "4f8673dd42f7487272cf002cb6794cb68e699854",
+    "imports": [
+      "Mathlib.Algebra.Group.Subgroup.Defs",
+      "Mathlib.Algebra.Group.Submonoid.Basic",
+      "Mathlib.GroupTheory.GroupAction.SubMulAction"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Submodule.Lattice",
+    "blob": "1b5678a24211e4176f5c7a7167075d8aea7fb3e7",
+    "imports": [
+      "Mathlib.Algebra.Group.Subgroup.Lattice",
+      "Mathlib.Algebra.Group.Submonoid.BigOperators",
+      "Mathlib.Algebra.Group.Submonoid.Membership",
+      "Mathlib.Algebra.Module.Equiv.Defs",
+      "Mathlib.Algebra.Module.PUnit",
+      "Mathlib.Algebra.Module.Submodule.Defs",
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Mathlib.Data.Set.Subsingleton",
+      "Mathlib.Order.ConditionallyCompleteLattice.Basic"
+    ]
+  }
+]

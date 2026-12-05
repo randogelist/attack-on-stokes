@@ -1,0 +1,72 @@
+[
+  {
+    "module": "Mathlib.Algebra.Group.Shrink",
+    "blob": "91885b0ebca2fe17b09cc671a05b4d67b0e2c458",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.TransferInstance",
+      "Mathlib.Logic.Small.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.TransferInstance",
+    "blob": "11c1737f4af53367103ab963ad2faed7cd79ea78",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Action.TransferInstance",
+      "Mathlib.Algebra.Module.Equiv.Defs",
+      "Mathlib.Algebra.Module.Torsion.Free",
+      "Mathlib.Algebra.NoZeroSMulDivisors.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Finsupp.SMulWithZero",
+    "blob": "d8dd575a12aab412d0168c764eeed34485f16b52",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.Pi",
+      "Mathlib.Algebra.Group.Finsupp",
+      "Mathlib.Algebra.GroupWithZero.Action.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.List.Permutation",
+    "blob": "a4f997525b7aa121cdae7aaa99642c8e33591368",
+    "imports": [
+      "Batteries.Data.List.Perm",
+      "Mathlib.Data.List.Count",
+      "Mathlib.Data.List.Duplicate",
+      "Mathlib.Data.List.Induction",
+      "Mathlib.Data.List.InsertIdx",
+      "Mathlib.Data.List.Perm.Basic",
+      "Mathlib.Data.Nat.Factorial.Basic",
+      "Mathlib.Order.Lattice",
+      "Mathlib.Tactic.Finiteness.Attr"
+    ]
+  },
+  {
+    "module": "Mathlib.GroupTheory.Congruence.Basic",
+    "blob": "25d07eba2193862ac7a89a943c48e4dcc03430bd",
+    "imports": [
+      "Mathlib.Algebra.Group.Submonoid.Operations",
+      "Mathlib.Data.Setoid.Basic",
+      "Mathlib.GroupTheory.Congruence.Hom"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.BilinearMap",
+    "blob": "3e8b3394998a39376747a3ab7fd6465dbad8a229",
+    "imports": [
+      "Mathlib.Algebra.Module.Submodule.Equiv",
+      "Mathlib.Algebra.Module.Torsion.Free",
+      "Mathlib.Tactic.CrossRefAttribute"
+    ]
+  },
+  {
+    "module": "Mathlib.RingTheory.Congruence.Defs",
+    "blob": "a8750b1c846e1bce4fbfb8c35d4a960ca36df08c",
+    "imports": [
+      "Mathlib.Algebra.Ring.Hom.Defs",
+      "Mathlib.Algebra.Ring.InjSurj",
+      "Mathlib.GroupTheory.Congruence.Defs",
+      "Mathlib.Tactic.FastInstance"
+    ]
+  }
+]

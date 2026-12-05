@@ -1,0 +1,109 @@
+[
+  {
+    "module": "Mathlib.Algebra.Module.Submodule.Map",
+    "blob": "bb3e5df6eb879d361a3a6bd1da46d49c8b6581c4",
+    "imports": [
+      "Mathlib.Algebra.Group.Subgroup.Map",
+      "Mathlib.Algebra.Module.Submodule.Basic",
+      "Mathlib.Algebra.Module.Submodule.Lattice",
+      "Mathlib.Algebra.Module.Submodule.LinearMap"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Submodule.RestrictScalars",
+    "blob": "8164d043f5b905e3c7a8a462ce60f3f3b8493d55",
+    "imports": [
+      "Mathlib.Algebra.Module.Submodule.Lattice",
+      "Mathlib.Order.Hom.CompleteLattice"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.NoZeroSMulDivisors.Defs",
+    "blob": "fe27104d47992a4b602418b64d4526f321839bd7",
+    "imports": [
+      "Mathlib.Algebra.Module.Torsion.Free",
+      "Mathlib.Tactic.Contrapose"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Group.Action",
+    "blob": "675df88d4a03b325e379b179dd3fff45f1cd585c",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.Defs",
+      "Mathlib.Algebra.Order.Monoid.Unbundled.Defs",
+      "Mathlib.Order.ConditionallyCompleteLattice.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Kleene",
+    "blob": "31cfca05053b33bd5a6206547c22cdad4d60b712",
+    "imports": [
+      "Mathlib.Algebra.Order.Monoid.Canonical.Defs",
+      "Mathlib.Algebra.Ring.InjSurj",
+      "Mathlib.Algebra.Ring.Pi",
+      "Mathlib.Algebra.Ring.Prod",
+      "Mathlib.Tactic.Monotonicity.Attr"
+    ]
+  },
+  {
+    "module": "Mathlib.Control.Applicative",
+    "blob": "344c7abf37345ab508b391e0f4b3a9ea375c2550",
+    "imports": [
+      "Mathlib.Algebra.Group.Defs",
+      "Mathlib.Control.Basic",
+      "Mathlib.Control.Functor",
+      "Mathlib.Tactic.Attr.Register"
+    ]
+  },
+  {
+    "module": "Mathlib.Control.Traversable.Basic",
+    "blob": "189e665a3e0c4a1a29131e92758947ec6cf85147",
+    "imports": [
+      "Batteries.Data.List.Basic",
+      "Mathlib.Control.Basic",
+      "Mathlib.Control.Functor",
+      "Mathlib.Data.Option.Defs",
+      "Mathlib.Tactic.Attr.Register"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Finite.Set",
+    "blob": "caaaf2e72af1c9860779bbda11ccf1ea4fe81c1d",
+    "imports": [
+      "Mathlib.Data.Fintype.EquivFin"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Finsupp.Option",
+    "blob": "e62a92d206769af0cd773013f8571a04df8d2f49",
+    "imports": [
+      "Mathlib.Algebra.Module.Defs",
+      "Mathlib.Data.Finsupp.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.List.Find",
+    "blob": "524c0314edca333fb741e49753e6537e9b0648dd",
+    "imports": [
+      "Mathlib.Data.Set.Subsingleton"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Sum.Order",
+    "blob": "828e1281302620c1c8b430a1f40e20163fd94e0e",
+    "imports": [
+      "Mathlib.Order.Heyting.Basic",
+      "Mathlib.Order.Hom.Basic",
+      "Mathlib.Order.Lex",
+      "Mathlib.Order.WithBot"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Vector.Defs",
+    "blob": "14cca7251d8c3cf9978127a99dc4cc1fbec3dcbd",
+    "imports": [
+      "Mathlib.Data.List.Defs",
+      "Mathlib.Tactic.Common"
+    ]
+  }
+]

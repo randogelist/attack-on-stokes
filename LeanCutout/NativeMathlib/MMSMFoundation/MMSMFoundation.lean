@@ -1,4 +1,5 @@
+import MMSMFoundationImports
 import BTierLeanTreeMirror.MMSM.Window
 import BTierLeanTreeMirror.MMSM.Action
 
-/-! Isolated, source-only MMSM Common/Window/Action receiving entrypoint. -/
+/-! Isolated MMSM Common/Window/Action receiver using the shared producer. -/

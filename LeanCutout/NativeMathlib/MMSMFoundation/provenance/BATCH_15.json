@@ -1,0 +1,113 @@
+[
+  {
+    "module": "Mathlib.Algebra.Module.Submodule.Pointwise",
+    "blob": "f2da05bf463249c648d4455f9d011a2cfbb0f6f1",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Subgroup",
+      "Mathlib.Algebra.Module.Submodule.Range",
+      "Mathlib.Algebra.Order.Group.Action"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Submodule.Range",
+    "blob": "475edaadb0949112caaaa71fa2232d1c4dc84dad",
+    "imports": [
+      "Mathlib.Algebra.Module.Submodule.Ker",
+      "Mathlib.Data.Set.Finite.Range"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.NoZeroSMulDivisors.Basic",
+    "blob": "6d44e4cbf9bd6a208bde2e5fb9795acbeedd85d9",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Action.Units",
+      "Mathlib.Algebra.NoZeroSMulDivisors.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Hom.Monoid",
+    "blob": "528fc48627f69b2f3d5b27f38e4874f33577cbce",
+    "imports": [
+      "Mathlib.Algebra.Group.Equiv.Defs",
+      "Mathlib.Algebra.Group.Hom.Basic",
+      "Mathlib.Algebra.Order.Group.Unbundled.Basic",
+      "Mathlib.Algebra.Order.Monoid.OrderDual",
+      "Mathlib.Order.Hom.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Action.Group",
+    "blob": "91e4cd7961ba25571dbf12d496ed7d65055a0038",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Action.Basic",
+      "Mathlib.Algebra.Ring.Action.Basic",
+      "Mathlib.Algebra.Ring.Aut",
+      "Mathlib.Algebra.Ring.Equiv"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Aut",
+    "blob": "684a264ccf12834d65f1179bedbd19c62f6e2752",
+    "imports": [
+      "Mathlib.Algebra.Group.End",
+      "Mathlib.Algebra.Ring.Equiv"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Idempotent",
+    "blob": "05999cf2e639595a069b5f100b38d8f53730e1dc",
+    "imports": [
+      "Mathlib.Algebra.Group.Torsion",
+      "Mathlib.Algebra.GroupWithZero.Idempotent",
+      "Mathlib.Algebra.Ring.Defs",
+      "Mathlib.Order.Notation",
+      "Mathlib.Tactic.Convert"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.NonZeroDivisors",
+    "blob": "7286337359edb7fa98b8034f68bca22d483a18ea",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.NonZeroDivisors",
+      "Mathlib.Algebra.Regular.Basic",
+      "Mathlib.Algebra.Regular.Opposite",
+      "Mathlib.Algebra.Ring.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.Submonoid.Pointwise",
+    "blob": "07f5550da9f7d0e61283eb2cf58c760419e639e7",
+    "imports": [
+      "Mathlib.Algebra.Group.Submonoid.Pointwise",
+      "Mathlib.Algebra.Module.Defs",
+      "Mathlib.Data.Nat.Cast.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.List.NatAntidiagonal",
+    "blob": "0bbb9635234614d58711b353371ee00a299cfa86",
+    "imports": [
+      "Mathlib.Data.List.Nodup"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Multiset.Find",
+    "blob": "873d882493e02b819422aae27ce453333b5d4685",
+    "imports": [
+      "Mathlib.Data.List.Find",
+      "Mathlib.Data.Multiset.AddSub",
+      "Mathlib.Data.Multiset.Basic",
+      "Mathlib.Data.Set.Subsingleton"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Set.Semiring",
+    "blob": "228d62fd9af895f5e3441152d60e961713a8faf5",
+    "imports": [
+      "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+      "Mathlib.Algebra.Order.Kleene",
+      "Mathlib.Algebra.Order.Ring.Canonical",
+      "Mathlib.Data.Set.BooleanAlgebra"
+    ]
+  }
+]

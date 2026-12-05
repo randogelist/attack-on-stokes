@@ -1,0 +1,130 @@
+[
+  {
+    "module": "Mathlib.Algebra.Group.Irreducible.Lemmas",
+    "blob": "c02adac78eae177aa393f106f2a6d10b9180d7d7",
+    "imports": [
+      "Mathlib.Algebra.Group.Commute.Units",
+      "Mathlib.Algebra.Group.Even",
+      "Mathlib.Algebra.Group.Irreducible.Defs",
+      "Mathlib.Algebra.Group.Units.Equiv"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Action.Hom",
+    "blob": "55a9f821e7286b669d332cd164eb04d73ff90d3c",
+    "imports": [
+      "Mathlib.Algebra.Group.Hom.Instances",
+      "Mathlib.Algebra.GroupWithZero.Action.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Equiv.Opposite",
+    "blob": "9dd15de6ea38e7b425c5312127cf3e7d414d06f8",
+    "imports": [
+      "Mathlib.Algebra.Module.Equiv.Defs",
+      "Mathlib.Algebra.Module.Opposite"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Torsion.Pi",
+    "blob": "cf66d5b13e73eaec05ff2df59aa5be0c4bfb264c",
+    "imports": [
+      "Mathlib.Algebra.Module.Pi",
+      "Mathlib.Algebra.Module.Torsion.Free"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Prime.Defs",
+    "blob": "dd31ae97589115fccd379917b209e2132836ed06",
+    "imports": [
+      "Mathlib.Algebra.Group.Irreducible.Defs",
+      "Mathlib.Algebra.GroupWithZero.Divisibility"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Ring.PUnit",
+    "blob": "183b53d9265a7a879afbe406483fa0811bc0dace",
+    "imports": [
+      "Mathlib.Algebra.Group.PUnit",
+      "Mathlib.Algebra.Ring.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.List.Cycle",
+    "blob": "986d0000f82106ec0fbdb6b490b79bdd1fb34c16",
+    "imports": [
+      "Mathlib.Data.Fin.Basic",
+      "Mathlib.Data.Fintype.List",
+      "Mathlib.Data.Fintype.OfMap"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Part",
+    "blob": "ef947f903066ed46116d2b6cea0da432971abc55",
+    "imports": [
+      "Mathlib.Algebra.Notation.Defs",
+      "Mathlib.Data.Set.Subsingleton",
+      "Mathlib.Logic.Equiv.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Data.Rat.BigOperators",
+    "blob": "214dd3e391b23ab1687ecbbbfb3b875f4ed3d641",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+      "Mathlib.Data.Rat.Cast.CharZero"
+    ]
+  },
+  {
+    "module": "Mathlib.GroupTheory.Congruence.Defs",
+    "blob": "499a5e8086a810693195bd637a1efcbafd39f863",
+    "imports": [
+      "Mathlib.Algebra.Group.InjSurj",
+      "Mathlib.Algebra.Group.Units.Defs",
+      "Mathlib.Data.Setoid.Basic",
+      "Mathlib.Order.GaloisConnection.Basic",
+      "Mathlib.Tactic.FastInstance"
+    ]
+  },
+  {
+    "module": "Mathlib.GroupTheory.GroupAction.DomAct.Basic",
+    "blob": "c9ed16172396e6ca97162cefa6f4013a6540e6c6",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.Basic",
+      "Mathlib.Algebra.Group.Opposite",
+      "Mathlib.Algebra.Group.Pi.Lemmas",
+      "Mathlib.Algebra.GroupWithZero.Action.Hom",
+      "Mathlib.Algebra.Ring.Defs",
+      "Mathlib.Tactic.ToDual"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.Finsupp.Defs",
+    "blob": "51d89abaf6ff119c1e2c074ac5720d4baec661f0",
+    "imports": [
+      "Mathlib.Algebra.Module.Equiv.Defs",
+      "Mathlib.Algebra.Module.LinearMap.End",
+      "Mathlib.Algebra.Module.Pi",
+      "Mathlib.Data.Finsupp.SMul"
+    ]
+  },
+  {
+    "module": "Mathlib.LinearAlgebra.TensorProduct.Defs",
+    "blob": "0a0180c5d21455903540d6ef1a324ff54732f73d",
+    "imports": [
+      "Mathlib.Algebra.Module.Equiv.Basic",
+      "Mathlib.Algebra.Module.Shrink",
+      "Mathlib.Algebra.Module.Submodule.Bilinear",
+      "Mathlib.GroupTheory.Congruence.Hom",
+      "Mathlib.Tactic.Abel"
+    ]
+  },
+  {
+    "module": "Mathlib.RingTheory.Congruence.Opposite",
+    "blob": "584f92d58f5f153597ed04067b527ba2c7173af7",
+    "imports": [
+      "Mathlib.GroupTheory.Congruence.Opposite",
+      "Mathlib.RingTheory.Congruence.Basic"
+    ]
+  }
+]

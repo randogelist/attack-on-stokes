@@ -1,16 +1,18 @@
 {
   "schema": "stokes-native-import-unified-foundation-v1",
-  "classification": "PREPARED_STATIC_SOURCE_CORE_TARGET_UNCOMPILED",
+  "classification": "STATIC_SOURCE_CLOSURE_COMPLETE_PRODUCER_AND_RECEIVER_PREPARED_UNCOMPILED",
   "package": "LeanCutout/NativeMathlib/MMSMFoundation",
   "target": "+MMSMFoundationCore:leanArts",
+  "producer_target": "+MMSMFoundationImports:leanArts",
+  "receiver_target": "+MMSMFoundation:leanArts",
   "manifest": "LeanCutout/NativeMathlib/MMSMFoundation/MANIFEST.json",
-  "scope": "LeanCutout/NativeMathlib/MMSMFoundation/COMPILER_SCOPE.json",
+  "scope": "LeanCutout/NativeMathlib/MMSMFoundation/FULL_COMPILER_SCOPE.json",
   "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "lean_toolchain": "leanprover/lean4:v4.33.0",
-  "mathlib_staged_modules": 1290,
-  "new_upstream_modules": 141,
+  "mathlib_staged_modules": 1431,
+  "new_upstream_modules": 282,
   "core_modules": 871,
-  "full_receiver_unresolved": 46,
+  "full_receiver_unresolved": 0,
   "live_caller_replacement": false,
   "native_pass": false
 }

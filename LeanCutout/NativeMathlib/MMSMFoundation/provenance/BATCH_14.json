@@ -1,0 +1,110 @@
+[
+  {
+    "module": "Mathlib.Algebra.Algebra.Bilinear",
+    "blob": "d8fe93624f9956ae288e809929536cbdde4867fc",
+    "imports": [
+      "Mathlib.Algebra.Algebra.NonUnitalHom",
+      "Mathlib.LinearAlgebra.TensorProduct.Map"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Algebra.Hom",
+    "blob": "0942fd932ac708bc4210a790565342d18f2118ef",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Algebra.NonUnitalSubalgebra",
+    "blob": "47b6fce6df8a09a7f7afd9c5fa3aca22d8279e7b",
+    "imports": [
+      "Mathlib.Algebra.Algebra.NonUnitalHom",
+      "Mathlib.Data.Set.UnionLift",
+      "Mathlib.LinearAlgebra.Span.Basic",
+      "Mathlib.RingTheory.NonUnitalSubring.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Algebra.Opposite",
+    "blob": "99e8b0f7554cec46708133e908168e6602f67e85",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Equiv",
+      "Mathlib.Algebra.Module.Opposite",
+      "Mathlib.Algebra.Ring.Opposite"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Pointwise.Set.BigOperators",
+    "blob": "31a182bc6edf95bf6bbf570de28bd00eb2dda039",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
+      "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+      "Mathlib.Data.Fintype.Card"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Group.Subgroup.Order",
+    "blob": "9b821ebe9b7d7a318a5586532ac5eeed8fbddc6b",
+    "imports": [
+      "Mathlib.Algebra.Group.Subgroup.Basic",
+      "Mathlib.Algebra.Group.Subsemigroup.Operations",
+      "Mathlib.Algebra.Order.Group.Unbundled.Abs",
+      "Mathlib.Algebra.Order.Monoid.Basic",
+      "Mathlib.Order.Atoms"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.NonZeroDivisors",
+    "blob": "66fd240db88eae122f04583f6b3944cc2cd61bdf",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+      "Mathlib.Algebra.Group.Submonoid.Membership",
+      "Mathlib.Algebra.GroupWithZero.Associated",
+      "Mathlib.Algebra.GroupWithZero.Regular",
+      "Mathlib.Algebra.Regular.SMul"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Prod",
+    "blob": "c01b381e0ad0e0a465818de7d501e0412637f88f",
+    "imports": [
+      "Mathlib.Algebra.GroupWithZero.Action.Prod",
+      "Mathlib.Algebra.Module.Defs"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Submodule.Equiv",
+    "blob": "d72d018102a1d3de2736683481dcae63ab4f50d6",
+    "imports": [
+      "Mathlib.Algebra.Module.Submodule.Range"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Submodule.Finsupp",
+    "blob": "086aff10784c827de1565b8c8ef3c8819542b5d5",
+    "imports": [
+      "Mathlib.Algebra.Module.Submodule.Pointwise",
+      "Mathlib.LinearAlgebra.Finsupp.Supported"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Submodule.Invariant",
+    "blob": "cef50d410e3f7ee335e113c3a84ed49d8b8bf4d2",
+    "imports": [
+      "Mathlib.Algebra.Algebra.Defs",
+      "Mathlib.Algebra.Module.Equiv.Basic",
+      "Mathlib.Algebra.Module.Submodule.Map",
+      "Mathlib.LinearAlgebra.Span.Defs",
+      "Mathlib.Order.Sublattice"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.Module.Submodule.Ker",
+    "blob": "37a58fe84bf4cfa89abbb30d3a3c8a15578a1d09",
+    "imports": [
+      "Mathlib.Algebra.Group.Subgroup.Ker",
+      "Mathlib.Algebra.Module.Submodule.Map",
+      "Mathlib.Algebra.Module.Submodule.RestrictScalars"
+    ]
+  }
+]

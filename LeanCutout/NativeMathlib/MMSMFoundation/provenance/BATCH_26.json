@@ -1,0 +1,21 @@
+[
+  {
+    "module": "Mathlib.Algebra.Group.Action.TransferInstance",
+    "blob": "a5b738297a25d5af464134883b8807906f4cf79a",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.Faithful",
+      "Mathlib.Algebra.Group.Equiv.Defs",
+      "Mathlib.Algebra.Group.InjSurj",
+      "Mathlib.Algebra.Group.TransferInstance",
+      "Mathlib.Data.Fintype.Basic"
+    ]
+  },
+  {
+    "module": "Mathlib.Algebra.GroupWithZero.Action.TransferInstance",
+    "blob": "989181e085def5ab019db7c769776d3f5459fa3b",
+    "imports": [
+      "Mathlib.Algebra.Group.Action.TransferInstance",
+      "Mathlib.Algebra.GroupWithZero.Action.Defs"
+    ]
+  }
+]
