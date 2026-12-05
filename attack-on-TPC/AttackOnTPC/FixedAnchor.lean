@@ -1,3 +1,4 @@
+import AttackOnTPC.FixedAnchorInterface
 import AttackOnTPC.QuarterFrontier
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.NumberTheory.LSeries.Dirichlet
@@ -14,21 +15,9 @@ namespace AttackOnTPC.FixedAnchor
 /-! Fixed abscissa 3/2, ordered AHVRPNT limits, and Abel extraction.
 No uniform moving-cutoff convergence or RH is asserted. -/
 
-def anchorKernel (t γ : ℝ) : ℝ := 1 / (1 + (t - γ)^2)
-
 theorem anchorKernel_nonneg (t γ : ℝ) : 0 ≤ anchorKernel t γ := by
   unfold anchorKernel
   positivity
-
-def anchorTest (M : ℕ) (t : ℝ) : C_c(ℝ, ℝ) :=
-  ⟨⟨fun γ => compactCutoff (M : ℝ) γ * anchorKernel t γ,
-    (compactCutoff (M : ℝ)).continuous.mul (by
-      unfold anchorKernel
-      apply continuous_const.div
-      · fun_prop
-      · intro γ
-        positivity)⟩,
-    (compactCutoff (M : ℝ)).hasCompactSupport.mul_right⟩
 
 private theorem cutoff_le_one (M : ℕ) (γ : ℝ) :
     compactCutoff (M : ℝ) γ ≤ 1 := by
@@ -45,15 +34,6 @@ private theorem cutoff_tendsto (γ : ℝ) :
     exact (compactCutoff_eq_one (M : ℝ) γ
       (abs_le.mp (hN.trans hc))).symm
   exact tendsto_const_nhds.congr' he
-
-def criticalAnchor (χ : DirichletCharacter ℂ 1) (t : ℝ) : ℝ :=
-  ∑' γ : ℝ, (multiplicity χ γ : ℝ) * anchorKernel t γ
-
-/-- Classically follows from the actual zero-counting bound. Native
-summability of the literal analytic multiplicity family is kept explicit. -/
-def AnchorSummable (χ : DirichletCharacter ℂ 1) : Prop :=
-  ∀ t : ℝ, Summable (fun γ : ℝ =>
-    (multiplicity χ γ : ℝ) * anchorKernel t γ)
 
 theorem anchor_cutoff_limit (χ : DirichletCharacter ℂ 1)
     (hS : AnchorSummable χ) (t : ℝ) :
@@ -78,16 +58,6 @@ theorem anchor_cutoff_limit (χ : DirichletCharacter ℂ 1)
     exact mul_le_mul_of_nonneg_left
       (by simpa only [one_mul] using mul_le_mul_of_nonneg_right (cutoff_le_one M γ) hk) hm
 
-/-- Two ordered limits: X tends to infinity for each fixed test, then
-the compact support expands. No simultaneous moving-test assertion. -/
-structure OrderedAnchor (χ : DirichletCharacter ℂ 1) where
-  inner : ℝ → ℕ → ℝ
-  value : ℝ → ℝ
-  inner_limit : ∀ t M, Tendsto
-    (fun X : ℕ => primeStatistic χ X (anchorTest M t))
-    atTop (𝓝 (inner t M))
-  outer_limit : ∀ t, Tendsto (inner t) atTop (𝓝 (value t))
-
 def orderedAnchor (χ : DirichletCharacter ℂ 1)
     (h : SharpReconstruction χ) (hS : AnchorSummable χ) : OrderedAnchor χ where
   inner t M := zeroStatistic χ (anchorTest M t)
@@ -105,8 +75,6 @@ theorem orderedAnchor_value_exact (χ : DirichletCharacter ℂ 1)
   have ho := A.outer_limit t
   rw [he] at ho
   exact tendsto_nhds_unique ho (anchor_cutoff_limit χ hS t)
-
-def frequency (n : ℕ) : ℝ := Real.log (n : ℝ)
 
 theorem frequency_nonneg (n : ℕ) : 0 ≤ frequency n := by
   unfold frequency
@@ -131,10 +99,6 @@ theorem frequency_eq_target {m n : ℕ} (hn : 2 ≤ n)
     have he : (m : ℝ) = (n : ℝ) := Real.log_injOn_pos hmR hnR h
     exact_mod_cast he
 
-/-- Rational Abel frequency kernel, extended at epsilon=0. -/
-def abelKernel (ε u : ℝ) : ℝ :=
-  if u = 0 then 1 else ε^2 / (ε^2 + u^2)
-
 theorem abelKernel_bounds (ε u : ℝ) :
     0 ≤ abelKernel ε u ∧ abelKernel ε u ≤ 1 := by
   by_cases hu : u = 0
@@ -155,11 +119,6 @@ theorem abelKernel_tendsto (u : ℝ) :
         (by positivity)
     simpa [abelKernel, hu] using hcont.tendsto
 
-/-- Absolute coefficients of the actual von Mangoldt L-series at 3/2. -/
-def anchorCoeff (n : ℕ) : ℝ :=
-  ‖LSeries.term (fun m : ℕ => (ArithmeticFunction.vonMangoldt m : ℂ))
-    (((3 : ℝ) / 2 : ℝ) : ℂ) n‖
-
 theorem anchorCoeff_nonneg (n : ℕ) : 0 ≤ anchorCoeff n := norm_nonneg _
 
 theorem anchorCoeff_summable : Summable anchorCoeff := by
@@ -176,11 +135,6 @@ theorem anchorCoeff_eq {n : ℕ} (hn : 2 ≤ n) :
   rw [LSeries.norm_term_eq, if_neg (show n ≠ 0 by omega),
     Complex.norm_of_nonneg ArithmeticFunction.vonMangoldt_nonneg,
     Complex.ofReal_re]
-
-def coefficientAbel (n : ℕ) (ε : ℝ) : ℝ :=
-  ∑' m : ℕ, anchorCoeff m *
-    (abelKernel ε (frequency m - frequency n) +
-      abelKernel ε (frequency m + frequency n))
 
 /-- Tannery extraction with a genuine summable bound. No uniformity
 in the target n is needed: the Abel limit is taken separately for each n. -/
@@ -225,25 +179,6 @@ theorem COEFFICIENT_ABEL_EXACT {n : ℕ} (hn : 2 ≤ n) :
       simp [hm]
   simpa only [coefficientAbel, hsingle] using ht
 
-def anchorSignal (χ : DirichletCharacter ℂ 1) (R : ℝ → ℝ) (t : ℝ) : ℝ :=
-  (completionCorrection χ (point 1 t) + (point 1 t - 1)⁻¹).re - R t
-
-def spectralAbel (χ : DirichletCharacter ℂ 1) (R : ℝ → ℝ)
-    (n : ℕ) (ε : ℝ) : ℝ :=
-  ∫ t : ℝ, ε * Real.exp (-ε * |t|) * Real.cos (t * frequency n) *
-    anchorSignal χ R t
-
-/-- The outstanding fixed-anchor matching: classically derived on paper
-from the critical-line Hadamard resolvent, the Euler log derivative,
-and the elementary Abel cosine integral. It is not a consequence of
-fixed-test reconstruction without the additional resolvent bridge. -/
-def AnchorWindowIdentity (χ : DirichletCharacter ℂ 1) : Prop :=
-  ∀ n : ℕ, 2 ≤ n → ∀ ε : ℝ, 0 < ε →
-    spectralAbel χ (criticalAnchor χ) n ε = coefficientAbel n ε
-
-def anchorScale (n : ℕ) : ℝ :=
-  (n : ℝ) ^ (3 / 2 : ℝ) / frequency n
-
 theorem anchorScale_mul_coeff {n : ℕ} (hn : 2 ≤ n) :
     anchorScale n * anchorCoeff n = QuarterGap.ratio n := by
   have hp : 0 < (n : ℝ) ^ (3 / 2 : ℝ) :=
@@ -252,9 +187,6 @@ theorem anchorScale_mul_coeff {n : ℕ} (hn : 2 ≤ n) :
   rw [anchorCoeff_eq hn]
   unfold anchorScale QuarterGap.ratio frequency at *
   field_simp [hp.ne', hl.ne'] <;> ring
-
-def normalizedReadout (χ : DirichletCharacter ℂ 1) (R : ℝ → ℝ)
-    (n : ℕ) (ε : ℝ) : ℝ := anchorScale n * spectralAbel χ R n ε
 
 theorem FIXED_ANCHOR_RATIO_READOUT (χ : DirichletCharacter ℂ 1)
     (hW : AnchorWindowIdentity χ) {n : ℕ} (hn : 2 ≤ n) :
@@ -273,11 +205,6 @@ theorem FIXED_ANCHOR_RATIO_READOUT (χ : DirichletCharacter ℂ 1)
   change 0 < ε at hε
   simp only [normalizedReadout, hW n hn ε hε]
 
-/-- Pure spectral test of the limit, no moving dual error threshold. -/
-def SpectralPrime (χ : DirichletCharacter ℂ 1) (R : ℝ → ℝ) (n : ℕ) : Prop :=
-  ∃ r : ℝ, (1 / 2 : ℝ) < r ∧
-    Tendsto (normalizedReadout χ R n) (𝓝[>] 0) (𝓝 r)
-
 theorem spectralPrime_iff_prime (χ : DirichletCharacter ℂ 1)
     (hW : AnchorWindowIdentity χ) {n : ℕ} (hn : 2 ≤ n) :
     SpectralPrime χ (criticalAnchor χ) n ↔ n.Prime := by
@@ -288,9 +215,6 @@ theorem spectralPrime_iff_prime (χ : DirichletCharacter ℂ 1)
     exact (QuarterGap.prime_iff_half_lt_ratio hn).mpr (he ▸ hr)
   · intro hp
     exact ⟨QuarterGap.ratio n, (QuarterGap.prime_iff_half_lt_ratio hn).mp hp, hlim⟩
-
-def CofinalSpectralPairs (χ : DirichletCharacter ℂ 1) (R : ℝ → ℝ) : Prop :=
-  ∀ B : ℕ, ∃ n : ℕ, max B 2 ≤ n ∧ SpectralPrime χ R n ∧ SpectralPrime χ R (n + 2)
 
 theorem TPC_IFF_FIXED_ANCHOR_SPECTRAL_PAIRS (χ : DirichletCharacter ℂ 1)
     (hW : AnchorWindowIdentity χ) :
