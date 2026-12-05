@@ -1,15 +1,46 @@
 {
-  "schema": "langlands-assembly-hypothesis-batch-v2",
+  "schema": "langlands-assembly-mixed-evidence-v3",
   "branch": "langlands-angle",
   "package": "langlands-assembly",
   "target": "LanglandsAssembly",
   "toolchain": "leanprover/lean4:v4.33.0",
   "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
-  "status": "PREPARED_HYPOTHESIS_MODE_SOURCE",
+  "status": "PREPARED_ATIER_ADAPTER_PLUS_HYPOTHESIS_MODE_SOURCE",
   "assistant_local_lean_execution": false,
-  "native_work_pass": false,
+  "current_revision_native_work_pass": false,
   "final_certification": false,
-  "endpoints": [
+  "atier_external_layer": {
+    "source_repository": "randogelist/Methlib",
+    "source_commit": "abd21181073fe1f4083c5a2736ee6324415227bd",
+    "source_package": "REEMANIANS/BanachExt",
+    "source_revision": "FIX6",
+    "source_root": "HXY_THREE_FUNCTION_SPACE_EQUIVALENCES",
+    "source_hxy_definition": "HXYThreeSpaces.HXY X Y := CancellationBudget.Admissible ⟨X, Y⟩",
+    "source_evidence": {
+      "native_result": "PASS",
+      "exact_type_check": "PASS",
+      "theorem_level_axiom_audit": "STANDARD_ONLY",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "evidence_origin": "USER_REPORTED_NATIVE_WINDOWS_CONSOLE_EXCERPTS"
+    },
+    "adapter_module": "LanglandsAssembly.ATierHXY",
+    "adapter_root": "LanglandsAssembly.ATierHXY.HXY_THREE_FUNCTION_SPACE_EQUIVALENCES",
+    "zero_budget_specialization": "LanglandsAssembly.ATierHXY.H00 := LanglandsAssembly.ATierHXY.HXY 0 0",
+    "audit": "LanglandsAssembly.ATierHXYAudit",
+    "current_adapter_revision_native_work_pass": false
+  },
+  "previous_native_work_check": {
+    "source_commit": "3f00b02698e3eef9b7f9bc60fb0b7a50435b5146",
+    "scheduler_repository": "randogelist/test",
+    "run_id": 47502693407,
+    "result": "PASS",
+    "scope": "hypothesis-mode assembly before addition of the A-Tier H_XY adapter"
+  },
+  "hypothesis_mode_endpoints": [
     "LanglandsAssembly.QQRHIdentification",
     "LanglandsAssembly.HVRBernsteinGrowth",
     "LanglandsAssembly.HVRPositiveResolvent",
@@ -26,7 +57,7 @@
   "batch": "LanglandsAssembly.Hypothesized.nativeEndpointBatch",
   "batch_witness": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINT_BATCH",
   "standing_hypothesis": "LanglandsAssembly.StandingNativeHypotheses",
-  "compile_audit": "LanglandsAssembly.HypothesizedAudit",
+  "hypothesis_compile_audit": "LanglandsAssembly.HypothesizedAudit",
   "open_lift": "LanglandsAssembly.NativeToLanglandsLift",
   "conditional_root": "LanglandsAssembly.QQRH_HVR_AHVR_AHVRPNT_TO_LANGLANDS_COMPLETION",
   "completion": "LanglandsAssembly.LANGLANDS_COMPLETION",
