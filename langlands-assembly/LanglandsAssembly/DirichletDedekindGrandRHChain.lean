@@ -55,7 +55,7 @@ The complete eight-node chain requested by the project:
 structure RHDirichletDedekindGrandFullEquivalenceChain
     (A : ATierGrandRHStructural.IdentityPackage)
     (D : ATierableDirichletGRHIdentities.IdentityPackage)
-    (K : DedekindFamily) (F : LanglandsFamily) : Prop where
+    (K : DedekindFamily) (F : LanglandsFamily) where
   cyclotomicDedekindRH : Prop
   abelianQDedekindRH : Prop
   nativeRH_iff_primitiveGRH :
@@ -144,7 +144,7 @@ end RHDirichletDedekindGrandFullEquivalenceChain
 A generalized Cayley lift, the three Dedekind bridges, and the existing
 Dedekind/Grand chain assemble the complete route.
 -/
-theorem FULL_RH_DIRICHLET_DEDEKIND_GRAND_EQUIVALENCE_CHAIN
+def FULL_RH_DIRICHLET_DEDEKIND_GRAND_EQUIVALENCE_CHAIN
     (A : ATierGrandRHStructural.IdentityPackage)
     (D : ATierableDirichletGRHIdentities.IdentityPackage)
     {K : DedekindFamily} {F : LanglandsFamily}
@@ -170,7 +170,7 @@ theorem FULL_RH_DIRICHLET_DEDEKIND_GRAND_EQUIVALENCE_CHAIN
     DedekindGrandRHFullEquivalenceChain.dedekindRH_iff_grandRHPlus C
 
 /-- The GolPhi cross-Cayley presentation supplies the same full chain. -/
-theorem FULL_RH_DIRICHLET_DEDEKIND_GRAND_CHAIN_OF_GOLPHI_TRANSFER
+def FULL_RH_DIRICHLET_DEDEKIND_GRAND_CHAIN_OF_GOLPHI_TRANSFER
     (A : ATierGrandRHStructural.IdentityPackage)
     (D : ATierableDirichletGRHIdentities.IdentityPackage)
     {K : DedekindFamily} {F : LanglandsFamily}
@@ -182,7 +182,7 @@ theorem FULL_RH_DIRICHLET_DEDEKIND_GRAND_CHAIN_OF_GOLPHI_TRANSFER
     (D.frontier.generalizedCayleyLift_of_golPhiCrossTransfer hCross)
 
 /-- The literal-zeta cross-Cayley presentation supplies the same full chain. -/
-theorem FULL_RH_DIRICHLET_DEDEKIND_GRAND_CHAIN_OF_ZETA_TRANSFER
+def FULL_RH_DIRICHLET_DEDEKIND_GRAND_CHAIN_OF_ZETA_TRANSFER
     (A : ATierGrandRHStructural.IdentityPackage)
     (D : ATierableDirichletGRHIdentities.IdentityPackage)
     {K : DedekindFamily} {F : LanglandsFamily}
@@ -194,7 +194,7 @@ theorem FULL_RH_DIRICHLET_DEDEKIND_GRAND_CHAIN_OF_ZETA_TRANSFER
     (D.frontier.generalizedCayleyLift_of_zetaCrossTransfer hCross)
 
 /-- First completed-L-factor nonvanishing supplies the same full chain. -/
-theorem FULL_RH_DIRICHLET_DEDEKIND_GRAND_CHAIN_OF_FIRST_FACTOR
+def FULL_RH_DIRICHLET_DEDEKIND_GRAND_CHAIN_OF_FIRST_FACTOR
     (A : ATierGrandRHStructural.IdentityPackage)
     (D : ATierableDirichletGRHIdentities.IdentityPackage)
     {K : DedekindFamily} {F : LanglandsFamily}
@@ -206,7 +206,7 @@ theorem FULL_RH_DIRICHLET_DEDEKIND_GRAND_CHAIN_OF_FIRST_FACTOR
     (D.frontier.generalizedCayleyLift_of_firstFactor hFirst)
 
 /-- Four completed-L-factor nonvanishing supplies the same full chain. -/
-theorem FULL_RH_DIRICHLET_DEDEKIND_GRAND_CHAIN_OF_FOUR_FACTORS
+def FULL_RH_DIRICHLET_DEDEKIND_GRAND_CHAIN_OF_FOUR_FACTORS
     (A : ATierGrandRHStructural.IdentityPackage)
     (D : ATierableDirichletGRHIdentities.IdentityPackage)
     {K : DedekindFamily} {F : LanglandsFamily}
@@ -218,7 +218,7 @@ theorem FULL_RH_DIRICHLET_DEDEKIND_GRAND_CHAIN_OF_FOUR_FACTORS
     (D.frontier.generalizedCayleyLift_of_fourFactors hFour)
 
 /-- The synchronized HVR/cyclotomic frontier supplies the same full chain. -/
-theorem FULL_RH_DIRICHLET_DEDEKIND_GRAND_CHAIN_OF_HVR_PROPAGATION
+def FULL_RH_DIRICHLET_DEDEKIND_GRAND_CHAIN_OF_HVR_PROPAGATION
     (A : ATierGrandRHStructural.IdentityPackage)
     (D : ATierableDirichletGRHIdentities.IdentityPackage)
     {K : DedekindFamily} {F : LanglandsFamily}
