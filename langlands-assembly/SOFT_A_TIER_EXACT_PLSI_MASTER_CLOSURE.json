@@ -1,0 +1,34 @@
+{
+  "classification": "SOFT_A_TIER_EXACT_PLSI_MASTER_CLOSURE_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "stage_1": "+LanglandsAssembly.SoftATierExactPLSIMasterClosure:leanArts",
+  "stage_2": "+LanglandsAssembly.SoftATierExactPLSIMasterClosureAudit:leanArts",
+  "dependency": "stage_2_after_stage_1_success",
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1,
+  "endpoint_reuse": "definitionally_reuses_registered_A_Tierable_endpoints",
+  "derived_nodes": [
+    "published TR/CM DEDEKIND_RH",
+    "exact-family GRAND_RH_PLUS",
+    "UNIVERSAL_RH_PLUS",
+    "global and universal PLSI conservation",
+    "AHVRPNT universal resolvent exhaustion",
+    "HVR-Satake RAMANUJAN_GL",
+    "global-local PLSI conservation",
+    "arithmetic GRAND_RH",
+    "FiniteArithmeticBound",
+    "all-automorphic GRAND_RH_on",
+    "PrimeLaguerreIdentity",
+    "PLSI-Cayley-QQRH equivalence atlas",
+    "L2-Hardy-Gram-Jensen-finite arithmetic atlas"
+  ],
+  "visible_custom_inputs": [
+    "PublishedTRCMDedekindAdapter.publishedEndpointPackage",
+    "ExactATierableEndpointReuseAssembly.trcmPositiveReductionEndpoint",
+    "SoftATierExactPLSIMasterClosure.exactMasterBridgePackage"
+  ],
+  "deprecated_monolithic_inputs_required": false,
+  "target_nodes_stored_in_master_package": false,
+  "evidence_scope": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION"
+}
