@@ -5,7 +5,7 @@ import LanglandsAssembly.UniversalGrandRHBridge
 set_option autoImplicit false
 noncomputable section
 
-open Filter Set
+open Filter Set MeasureTheory
 open scoped Topology
 open LanglandsAssembly
 open LanglandsAssembly.AHVRPNTSharpCutoff

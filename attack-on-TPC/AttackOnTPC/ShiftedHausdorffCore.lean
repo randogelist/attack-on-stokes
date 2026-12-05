@@ -76,7 +76,9 @@ theorem weight_of_not_twin (A : ℕ → ℝ) (hA : ExactRatioReadout A)
 
 theorem normalizer_pos (A : ℕ → ℝ) (hA : ExactRatioReadout A) :
     0 < normalizer A := by
-  have ht : TwinAt 3 := by decide
+  have ht : TwinAt 3 := by
+    change Nat.Prime 3 ∧ Nat.Prime (3 + 2)
+    decide
   have hpos : 0 < atomWeight A 3 := by
     rw [weight_of_twin A hA ht]
     positivity
@@ -124,12 +126,12 @@ theorem shiftedMeasure_probability (A : ℕ → ℝ)
 theorem shiftedMeasure_supported (A : ℕ → ℝ) :
     shiftedMeasure A (Set.Icc (0 : ℝ) 1)ᶜ = 0 := by
   unfold shiftedMeasure
-  apply Measure.sum_apply_eq_zero'.2
+  apply (Measure.sum_apply_eq_zero' (measurableSet_Icc.compl)).2
   intro n
   have hn : edgeNode n ∈ Set.Icc (0 : ℝ) 1 :=
     ⟨(edgeNode_bounds n).1, (edgeNode_bounds n).2.le⟩
   rw [Measure.smul_apply, Measure.dirac_apply]
-  simp [hn]
+  simp [Set.indicator, hn]
 
 def moments (A : ℕ → ℝ) (k : ℕ) : ℝ :=
   ∑' n : ℕ, atomMass A n * (edgeNode n)^k
@@ -139,7 +141,9 @@ theorem moments_integral (A : ℕ → ℝ) (hA : ExactRatioReadout A)
     (∫ t : ℝ, t^k ∂(shiftedMeasure A)) = moments A k := by
   unfold shiftedMeasure moments
   rw [integral_sum_dirac (fun _ => ENNReal.ofReal_ne_top)]
-  simp only [ENNReal.toReal_ofReal (mass_nonneg A hA _), smul_eq_mul]
+  apply tsum_congr
+  intro n
+  rw [ENNReal.toReal_ofReal (mass_nonneg A hA n), smul_eq_mul]
 
 theorem moment_summable (A : ℕ → ℝ) (hA : ExactRatioReadout A)
     (k : ℕ) :
