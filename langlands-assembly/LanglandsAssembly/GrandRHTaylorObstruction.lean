@@ -1,4 +1,5 @@
 import LanglandsAssembly.GrandRHPrimeTail
+import LanglandsAssembly.GrandRHCayleyGeometry
 
 set_option autoImplicit false
 noncomputable section
@@ -197,6 +198,24 @@ theorem GRAND_RH_COMPLETED_FROM_REGISTERED_HVR_AND_ANALYTIC_DATA
     GRAND_RH_COMPLETED_ON U :=
   GRAND_RH_COMPLETED_FROM_REGISTERED_HVR_AND_PRIME_MOMENT A C U coverage I P E
     (taylorObstruction_of_cayleyAnalytic A H) h
+
+
+/-- Only holomorphy and nonvanishing at the fixed Cayley center are
+needed to construct the prior Cayley analytical provider. -/
+def cayleyAnalyticData_of_holomorphy (A : AutomorphicData)
+    (h : ∀ D : A.Datum, AnalyticOnNhd ℂ (cayleyRegularized A D) (Metric.ball 0 1))
+    (h0 : ∀ D : A.Datum, cayleyRegularized A D 0 ≠ 0) :
+    CayleyAnalyticData A where
+  analytic := h
+  centerNonzero := h0
+  rightZeroReadout := fun D ρ hz hr =>
+    GrandRHCayleyGeometry.rightZeroReadout_native A D ρ hz hr
+
+theorem taylorObstruction_of_holomorphy (A : AutomorphicData)
+    (h : ∀ D : A.Datum, AnalyticOnNhd ℂ (cayleyRegularized A D) (Metric.ball 0 1))
+    (h0 : ∀ D : A.Datum, cayleyRegularized A D 0 ≠ 0) :
+    TaylorObstruction A :=
+  taylorObstruction_of_cayleyAnalytic A (cayleyAnalyticData_of_holomorphy A h h0)
 
 end GrandRHTaylorObstruction
 end LanglandsAssembly
