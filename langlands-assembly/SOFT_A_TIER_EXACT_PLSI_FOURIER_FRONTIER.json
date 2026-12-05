@@ -1,0 +1,45 @@
+{
+  "classification": "SOFT_A_TIER_EXACT_PLSI_FOURIER_FRONTIER_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.SoftATierExactPLSIFourierFrontier",
+  "audit": "LanglandsAssembly.SoftATierExactPLSIFourierFrontierAudit",
+  "pivot": "GRAND_RH_PLUS exactLanglandsFamily",
+  "selected_core_requires_new_input": false,
+  "selected_core_nodes": [
+    "AutomorphicWeightedL1",
+    "AutomorphicWeightedL2",
+    "AutomorphicPositiveToeplitz",
+    "AutomorphicHVRTransfer using the exact registered Bernstein HVR endpoint"
+  ],
+  "optional_circle_extension": {
+    "condition": "AutomorphicDensityFourierExchange",
+    "constructed_base": "GrandRHNativeCircle.nativeCircleFourierBase",
+    "closes": "AutomorphicCircleMoments iff GRAND_RH_PLUS"
+  },
+  "optional_completed_extension": {
+    "conditions": [
+      "CompletedData",
+      "CompletedRightExactness",
+      "ExactCompletedCoverage"
+    ],
+    "closes": [
+      "GRAND_RH_COMPLETED iff GRAND_RH_PLUS",
+      "GRAND_RH_PLUS implies GRAND_RH_COMPLETED_ON"
+    ]
+  },
+  "replacement_anchors": [
+    "weighted L1",
+    "weighted L2",
+    "positive Toeplitz",
+    "registered HVR transfer",
+    "native circle moments"
+  ],
+  "selected_density_exchange_asserted": false,
+  "selected_completed_extension_asserted": false,
+  "target_rh_nodes_stored_in_extension_packages": false,
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1,
+  "native_work_pass": false,
+  "final_certification": false
+}
