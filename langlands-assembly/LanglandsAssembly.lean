@@ -1,4 +1,5 @@
 import LanglandsAssembly.ATierableAxiomEndpointsAudit
+import LanglandsAssembly.ATierableDirichletGRHAudit
 import LanglandsAssembly.ATierCayleyAudit
 import LanglandsAssembly.ATierHXYAudit
 import LanglandsAssembly.Audit
@@ -17,8 +18,19 @@ Compiler-facing aggregate with deliberately separated evidence layers:
 
 * `ATierableAxiomEndpoints` copies the exact project interfaces for QQRH, both
   HVR endpoints, principal AHVR, principal AHVRPNT, H_XY, the Cayley closure
-  and structural packages, and selected-family Dedekind RH into one visible
-  A-Tierable axiom registry. `GRAND_RH_PLUS` is excluded from that input batch.
+  and structural packages, the Dirichlet-GRH identity atlas, and selected-family
+  Dedekind RH into one visible A-Tierable axiom registry. `GRAND_RH_PLUS` is
+  excluded from that input batch.
+* `ATierableDirichletGRHIdentities` records the recovered proposition-level
+  equivalences among primitive Dirichlet GRH, textbook all-character GRH,
+  Dirichlet zero localization, finite Dirichlet factorization, generalized
+  Cayley criteria, completed-pair criteria, and the equivalent descriptions of
+  the sole RH-to-GRH frontier. It contains no inhabitant of that frontier.
+* `DirichletDedekindGrandRHChain` packages the eight-node candidate route
+  `RH ↔ primitive GRH ↔ textbook GRH ↔ finite factorization ↔ cyclotomic DRH ↔`
+  `abelian/Q DRH ↔ all-field DRH ↔ GRAND_RH_PLUS`. The first three transitions
+  use the copied identity atlas; the three Dedekind-facing transitions remain
+  explicit B-Tier bridge fields.
 * `ATierHXY` is a lightweight external-theorem adapter for the exact audited
   FIX6 `HXY_THREE_FUNCTION_SPACE_EQUIVALENCES` source root. It derives `H00`
   definitionally as `HXY 0 0` and keeps its external dependency visible through
@@ -91,6 +103,7 @@ Compiler-facing aggregate with deliberately separated evidence layers:
 
 The open `NativeToLanglandsLift` remains an explicit argument. Successful
 compilation checks these interfaces and audits; it does not create a new proof
-of the external A-Tier roots, discharge the hypotheses, prove Dedekind RH,
-prove Universal RH-plus, or prove `LANGLANDS_COMPLETION` unconditionally.
+of the external A-Tier roots, discharge the hypotheses, prove RH-to-GRH,
+construct the Dedekind-facing bridges, prove Dedekind RH, prove Universal
+RH-plus, or prove `LANGLANDS_COMPLETION` unconditionally.
 -/
