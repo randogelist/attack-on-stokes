@@ -14,8 +14,8 @@
     ]
   },
   "package": "attack-on-collatz",
-  "native_target": "+AttackOnCollatz.ArithmeticClosure:leanArts",
-  "root": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_finite_budgets",
+  "native_target": "+AttackOnCollatz.ScalarArithmetic:leanArts",
+  "root": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_arithmetic_native",
   "foundation": {
     "lean": "leanprover/lean4:v4.33.0",
     "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
@@ -40,12 +40,12 @@
     },
     {
       "id": "M3",
-      "target": "ArithmeticBudgetAbsorption and exact RH-to-arithmetic providers",
-      "status": "FINITE_VARIANCE_NORMALIZATION_PROOF_CANDIDATES_SCALAR_ABSORPTION_OPEN"
+      "target": "Native validate scalar arithmetic absorption and exact RH-to-arithmetic providers",
+      "status": "SCALAR_ARITHMETIC_SOURCE_CANDIDATE_RH_PROVIDERS_OPEN"
     }
   ],
   "evidence": {
-    "source": "PREPARED_FINITE_BUDGETS_NOT_COMPILED",
+    "source": "PREPARED_SCALAR_ARITHMETIC_NOT_COMPILED",
     "native_work": "EARLIER_REVISION_FAILED_NEW_REVISION_UNTESTED",
     "final_certification": "NONE",
     "database_admission": "NONE",
@@ -85,6 +85,7 @@
     "AttackOnCollatz.ArithmeticWindow",
     "AttackOnCollatz.ArithmeticFinite",
     "AttackOnCollatz.WindowVariance",
-    "AttackOnCollatz.ArithmeticClosure"
+    "AttackOnCollatz.ArithmeticClosure",
+    "AttackOnCollatz.ScalarArithmetic"
   ]
 }
