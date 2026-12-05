@@ -20,6 +20,8 @@ These snapshots provide source availability only. They are not current compilati
 
 - [Consolidated versioned Library source provenance](LIBRARY_SOURCE_CUTOUTS.md) — C1, C2, and the three recovered AHVR roots; 5/5 provenance records recovered, zero blockers.
 - [AHVRPNT copied source](AHVRPNT/) and [AHVRPNT packet](CompilePackets/AHVRPNT/)
+- [HVR copied source](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/) including the same-layer generalized [`HXYThreeSpaces.HXY`](Hilber-Vector-Resolvent-Theory/29249c8ff158e97b20475320323206a29626e3b5/HXYThreeSpaces/HXY.lean) cutout.
+- [Explicit H_XY native compile target](CompilePackets/RemoteHVR/) — Lake target `HXYCutout`; source preparation alone is not a work pass.
 - [Historical package inventory](HISTORICAL_PACKAGES.json) and [overview](HISTORICAL_PACKAGES.md)
 - [Native FDSN gauge import closure](FDSN_NATIVE_GAUGE_IMPORT_CLOSURE.json)
 - [Copied-source manifest](MANIFEST.json)
