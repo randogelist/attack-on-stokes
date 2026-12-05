@@ -1,0 +1,24 @@
+{
+  "classification": "SOFT_A_TIER_AHVRPNT_FIXED_TAIL_BOUNDARY_ABEL_IDENTITY_NOT_FIXED_TAIL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.AHVRPNTFixedTailBoundaryAbelIdentity",
+  "audit": "LanglandsAssembly.AHVRPNTFixedTailBoundaryAbelIdentityAudit",
+  "closed_components": [
+    "generic shifted Banach-valued summation-by-parts identity",
+    "successor-indexed boundary weight difference equals fixedTailStep",
+    "actual boundary L1 increment block exact Abel identity"
+  ],
+  "fixed_tail_target_closed": false,
+  "remaining_fixed_tail_work": [
+    "norm-bound boundaryAbelBlock using boundary L1 growth and FIXED_TAIL_KERNEL_SUM_LE_START",
+    "translate boundaryAbelBlock to fixedResponse tail",
+    "sum principal cell errors",
+    "assemble FixedAbscissaTailControl"
+  ],
+  "custom_axioms_added": false,
+  "native_work_pass": false,
+  "final_certification": false,
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1
+}
