@@ -129,16 +129,15 @@ def formalPropertiesOfProjectGrandRHPlus
         SoftATierGrandRHArithmeticClosure.arithmeticData :=
     (GRAND_RH_iff_finiteArithmeticBound
       SoftATierGrandRHArithmeticClosure.arithmeticData
-      SoftATierGrandRHArithmeticClosure.arithmeticBridgePackage.
-        equivalenceConditions).1 hArithmetic
+      SoftATierGrandRHArithmeticClosure.arithmeticBridgePackage.equivalenceConditions).1
+      hArithmetic
   have hAll :
       GRAND_RH_on SoftATierGrandRHArithmeticClosure.arithmeticUniverse :=
     GRAND_RH_ALL_AUTOMORPHIC_CONDITIONAL
       SoftATierGrandRHArithmeticClosure.arithmeticData
       SoftATierGrandRHArithmeticClosure.arithmeticUniverse
       SoftATierGrandRHArithmeticClosure.arithmeticBridgePackage.exactCoverage
-      SoftATierGrandRHArithmeticClosure.arithmeticBridgePackage.
-        equivalenceConditions.forward
+      SoftATierGrandRHArithmeticClosure.arithmeticBridgePackage.equivalenceConditions.forward
       hFinite
   exact
     { projectGrandRHPlus := hProject
@@ -154,8 +153,7 @@ def formalPropertiesOfProjectGrandRHPlus
       finiteArithmeticBound := hFinite
       allAutomorphicGrandRH := hAll
       primeLaguerreIdentity :=
-        SoftATierGrandRHArithmeticClosure.
-          SOFT_A_TIER_PRIME_LAGUERRE_IDENTITY }
+        SoftATierGrandRHArithmeticClosure.SOFT_A_TIER_PRIME_LAGUERRE_IDENTITY }
 
 /-- The selected proof-carrying Soft A-Tier consequence object. -/
 def formalProperties : FormalProperties :=
