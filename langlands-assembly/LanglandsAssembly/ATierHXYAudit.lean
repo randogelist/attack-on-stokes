@@ -23,7 +23,7 @@ example (X Y : ℕ) :
   ⟨HXY_iff_banachExt X Y, HXY_iff_hilbertRep X Y,
     HXY_iff_holExt X Y⟩
 
-/-- Keep the external source theorem dependency visible in native output. -/
+/- Keep the external source theorem dependency visible in native output. -/
 #print axioms LanglandsAssembly.ATierHXY.HXY_THREE_FUNCTION_SPACE_EQUIVALENCES
 #print axioms LanglandsAssembly.ATierHXY.H00_iff_nativeRH
 #print axioms LanglandsAssembly.ATierHXY.HXY_iff_banachExt
