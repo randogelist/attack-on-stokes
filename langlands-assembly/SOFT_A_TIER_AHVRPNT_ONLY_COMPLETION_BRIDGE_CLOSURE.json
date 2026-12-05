@@ -1,0 +1,28 @@
+{
+  "classification": "SOFT_A_TIER_AHVRPNT_ONLY_COMPLETION_BRIDGE_CLOSURE_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.AHVRPNTOnlyCompletionBridgeClosure",
+  "audit": "LanglandsAssembly.AHVRPNTOnlyCompletionBridgeClosureAudit",
+  "closed_obligations": [
+    "completion chi 2 != 0",
+    "primitive strip L-zero -> copied completion zero",
+    "primitive completion zero reflection"
+  ],
+  "constructed_bridge": "AHVRPNTOnlyGRHCore.PrimitiveCompletionBridge",
+  "reduced_frontier": [
+    "LocalDualityTarget",
+    "MovingAbelTarget",
+    "FixedTailTarget",
+    "HarmonicLiftTarget"
+  ],
+  "standing_arithmetic_root": "AHVRPNTSharpCutoff.ahvrpntUnconditional",
+  "rh_or_grh_axiom_added": false,
+  "plsi_hvr_ramanujan_axiom_added": false,
+  "primitive_completion_bridge_asserted": false,
+  "anchor_asserted": false,
+  "native_work_pass": false,
+  "final_certification": false,
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1
+}
