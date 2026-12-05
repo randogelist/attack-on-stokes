@@ -1,0 +1,37 @@
+{
+  "schema": "native-small-identity-candidate-v1",
+  "status": "PREPARED_UNCOMPILED",
+  "source_base": "93388a9a9752dd48b73c0f351b5c74d60658ba2f",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "package": "B-Tier-Lean-Tree-Mirror",
+  "candidate_targets": [
+    "+BTierLeanTreeMirror.NativeImports.SmallIdentities.ScalarOrder:leanArts",
+    "+BTierLeanTreeMirror.NativeImports.SmallIdentities.CappedTightness:leanArts"
+  ],
+  "scalar_identities": 11,
+  "caller_shadow": {
+    "original": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/CappedTightness.lean",
+    "candidate": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/SmallIdentities/CappedTightness.lean",
+    "removed_direct_import": "Mathlib.Tactic",
+    "changed_proofs": [
+      "third_pos",
+      "two_thirds_lt"
+    ],
+    "preserves_hypotheses": true,
+    "namespace": "BTierLeanTreeMirror.MMSM.SmallIdentityCandidate",
+    "live_caller_replaced": false
+  },
+  "further_callers": [
+    "Spine/M02/HeatBudgetAdmission.lean",
+    "Spine/M02/CriticalFixedPoint.lean"
+  ],
+  "acceptance": [
+    "Compile scalar target on explicitly assigned E worker",
+    "Compile shadow target on explicitly assigned E worker",
+    "Check exact old and candidate signatures and downstream caller compatibility before changing live imports",
+    "Measure actual transitive closure reduction separately"
+  ],
+  "native_work_pass": false,
+  "final_certification": false
+}
