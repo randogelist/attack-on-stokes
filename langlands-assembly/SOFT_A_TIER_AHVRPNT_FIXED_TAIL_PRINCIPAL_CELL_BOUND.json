@@ -1,0 +1,25 @@
+{
+  "classification": "SOFT_A_TIER_AHVRPNT_FIXED_TAIL_PRINCIPAL_CELL_BOUND_NOT_FIXED_TAIL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.AHVRPNTFixedTailPrincipalCellBound",
+  "audit": "LanglandsAssembly.AHVRPNTFixedTailPrincipalCellBoundAudit",
+  "closed_components": [
+    "negative-rpow unit-cell monotonicity",
+    "mean-value bound u^(-b)-(N+1)^(-b) <= b*N^(-b-1)",
+    "real principal kernel bound b*N^(-b-3/2)",
+    "uniform-in-height principalCellError bound b*N^(-b-3/2)"
+  ],
+  "fixed_tail_target_closed": false,
+  "remaining_fixed_tail_work": [
+    "L1-valued realization of corrected boundary cumulative sums",
+    "Banach-Abel application to weighted boundary increments",
+    "sum principal cell errors over the tail",
+    "dyadic/geometric bookkeeping from subpolynomial growth to tailRate b0"
+  ],
+  "custom_axioms_added": false,
+  "native_work_pass": false,
+  "final_certification": false,
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1
+}
