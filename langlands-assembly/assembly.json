@@ -75,6 +75,7 @@
     "dedekind_endpoint_package_axiom": "LanglandsAssembly.ATierableAxiomEndpoints.dedekindRHEndpointPackage",
     "dedekind_endpoint": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_RH",
     "bridge_package_axiom": "LanglandsAssembly.Hypothesized.dedekindGrandRHBridgePackage",
+    "bridge_langlands_family_aligned_with_grand_rh_plus_package": true,
     "reduced_middle_node": "LanglandsAssembly.DedekindGrandRHCayleyBridge",
     "selected_middle_witness": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE",
     "full_chain_module": "LanglandsAssembly.DedekindGrandRHFullChain",
@@ -87,6 +88,24 @@
       "LanglandsAssembly.FamilyCayleyZeroLoss",
       "LanglandsAssembly.GRAND_RH_PLUS"
     ],
+    "riemann_chain_module": "LanglandsAssembly.DedekindGrandRHRiemannChain",
+    "one_way_riemann_chain_object": "LanglandsAssembly.DedekindGrandRHRiemannReductionChain",
+    "selected_one_way_riemann_chain": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_GRAND_RH_TO_RIEMANN_REDUCTION_CHAIN",
+    "selected_one_way_riemann_components": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_GRAND_RH_TO_RIEMANN_REDUCTION_COMPONENTS",
+    "one_way_riemann_nodes": [
+      "LanglandsAssembly.DEDEKIND_RH",
+      "LanglandsAssembly.DedekindCayleyZeroLoss",
+      "LanglandsAssembly.FamilyCayleyZeroLoss",
+      "LanglandsAssembly.GRAND_RH_PLUS",
+      "RiemannHypothesis"
+    ],
+    "one_way_riemann_final_relation": "implication",
+    "full_riemann_chain_object": "LanglandsAssembly.DedekindGrandRHRiemannFullEquivalenceChain",
+    "full_riemann_chain_constructor": "LanglandsAssembly.FULL_DEDEKIND_GRAND_RH_RIEMANN_EQUIVALENCE_CHAIN",
+    "full_riemann_chain_requires": "LanglandsAssembly.DedekindRiemannEquivalence",
+    "equivalent_reverse_input": "LanglandsAssembly.RiemannToDedekindLift",
+    "reverse_riemann_lift_open": true,
+    "hxy_extension": "LanglandsAssembly.DedekindGrandRHRiemannFullEquivalenceChain.grandRHPlus_iff_hxy",
     "conditional_equivalence": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_GRAND_RH_PLUS_IFF_DEDEKIND_RH",
     "conditional_equivalence_derived_from_full_chain": true,
     "generic_routes": [
