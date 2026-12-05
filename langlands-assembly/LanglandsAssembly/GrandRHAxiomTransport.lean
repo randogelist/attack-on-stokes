@@ -51,8 +51,8 @@ theorem norm_le_of_pairPositive {M : ℝ} {a : ℂ}
         abs_of_nonneg (norm_nonneg a)]
     have hreal :
         (star a * a * ((-‖a‖ : ℝ) : ℂ)).re = -(‖a‖ ^ 2 * ‖a‖) := by
-      rw [hprod]
-      simp [Complex.mul_re] <;> ring
+      rw [hprod, ← Complex.ofReal_mul, Complex.ofReal_re]
+      ring
     have ht := h a ((-‖a‖ : ℝ) : ℂ)
     unfold pairQuadratic at ht
     rw [hynorm, hreal] at ht
@@ -68,7 +68,7 @@ theorem pairPositive_of_norm_le {M : ℝ} {a : ℂ}
     (hM : 0 ≤ M) (ha : ‖a‖ ≤ M) : PairPositive M a := by
   intro x y
   have hn : ‖star x * a * y‖ = ‖x‖ * ‖a‖ * ‖y‖ := by
-    simp [norm_mul]
+    simp
   have hbound : ‖star x * a * y‖ ≤ ‖x‖ * M * ‖y‖ := by
     rw [hn]
     exact mul_le_mul_of_nonneg_right
