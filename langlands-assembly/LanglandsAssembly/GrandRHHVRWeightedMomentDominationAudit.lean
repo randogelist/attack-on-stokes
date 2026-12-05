@@ -1,0 +1,12 @@
+import LanglandsAssembly.GrandRHHVRWeightedMomentDomination
+
+set_option autoImplicit false
+noncomputable section
+
+namespace LanglandsAssembly
+
+#print axioms LanglandsAssembly.GrandRHHVRWeightedMomentDomination.subexponential_of_HVRWeightedMomentDomination
+#print axioms LanglandsAssembly.GrandRHHVRWeightedMomentDomination.automorphicWeightedL2_of_HVRWeightedMomentDomination
+#print axioms LanglandsAssembly.GrandRHHVRWeightedMomentDomination.GRAND_RH_COMPLETED_FROM_HVR_WEIGHTED_MOMENT_DOMINATION
+
+end LanglandsAssembly
