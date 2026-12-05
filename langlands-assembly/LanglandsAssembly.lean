@@ -9,6 +9,7 @@ import LanglandsAssembly.HypothesizedAudit
 import LanglandsAssembly.PotentiallyATierableGrandRHClosureAudit
 import LanglandsAssembly.PotentiallyATierableUniversalClosureAudit
 import LanglandsAssembly.SoftATierGrandRHClosureAudit
+import LanglandsAssembly.SoftATierGrandRHInvestigationAudit
 import LanglandsAssembly.SoftATierUniversalClosureAudit
 import LanglandsAssembly.UniversalGrandDedekindAudit
 
@@ -58,6 +59,11 @@ Compiler-facing aggregate with deliberately separated evidence layers:
   properties. From the same Dedekind-RH premise it exports GrandRH-plus,
   all-slope and cofinal-slope family QQRH, Cayley zero loss, Cayley saturation,
   and unit-energy preservation in one audited proposition-level capstone.
+* `SoftATierGrandRHInvestigation` makes the four constructive forward routes
+  interchangeable through the exact Cayley-transport node. It exports a
+  proof-carrying certificate only after a Dedekind-RH argument is supplied and
+  keeps reverse embedding, same-family Riemann specialization, and the
+  cross-character Dirichlet lift as separate optional investigation layers.
 * `PotentiallyATierableUniversalClosure` extends that first edge with the
   minimal Grand-to-Universal Cayley transport. Its generic root has the exact
   conditional-formal-closure type
