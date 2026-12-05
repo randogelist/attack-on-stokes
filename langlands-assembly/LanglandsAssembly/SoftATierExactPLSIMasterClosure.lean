@@ -12,6 +12,7 @@ open ExactATierableEndpointReuseAssembly
 open GrandRHArithmeticSkeleton
 open PoissonLelongTopLevel
 open PLSIAxiomatic
+open PublishedTRCMDedekindAdapter
 
 /-!
 # Exact-endpoint Soft A-Tier PLSI master closure
