@@ -41,8 +41,7 @@ example :
     dirichletGRHIdentities.frontier.generalizedCayleyLift ↔
       (_root_.RiemannHypothesis →
         dirichletGRHIdentities.closure.primitiveGRH) :=
-  dirichletGRHIdentities.frontier.
-    generalizedCayleyLift_iff_rh_implies_primitiveGRH
+  dirichletGRHIdentities.frontier.generalizedCayleyLift_iff_rh_implies_primitiveGRH
 
 /-- Cross-Cayley and first-factor formulations expose the same frontier. -/
 example :
@@ -52,10 +51,8 @@ example :
     (dirichletGRHIdentities.frontier.firstCompletedLFactorNonzero ↔
       (_root_.RiemannHypothesis →
         dirichletGRHIdentities.closure.primitiveGRH)) :=
-  ⟨dirichletGRHIdentities.frontier.
-      golPhiCrossTransfer_iff_rh_implies_primitiveGRH,
-    dirichletGRHIdentities.frontier.
-      firstFactor_iff_rh_implies_primitiveGRH⟩
+  ⟨dirichletGRHIdentities.frontier.golPhiCrossTransfer_iff_rh_implies_primitiveGRH,
+    dirichletGRHIdentities.frontier.firstFactor_iff_rh_implies_primitiveGRH⟩
 
 /-- HVR relative and global propagation are equivalent before the adapters. -/
 example :
