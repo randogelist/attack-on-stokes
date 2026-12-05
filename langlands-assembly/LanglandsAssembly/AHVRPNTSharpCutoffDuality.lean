@@ -306,6 +306,7 @@ theorem COMPACT_TEST_L1_LE_OPERATOR_NORM (r : ℝ → ℝ) (hr : Continuous r)
       (∫ t in Icc (-T) T, |r t|) = ∫ t in Icc (-T) T, w t * |r t| := by
         apply setIntegral_congr_fun measurableSet_Icc
         intro t ht
+        change |r t| = w t * |r t|
         rw [show w t = 1 from compactCutoff_eq_one T t ht, one_mul]
       _ ≤ _ := setIntegral_le_integral hwi (Filter.Eventually.of_forall
         (fun t => mul_nonneg (compactCutoff_nonneg T t) (abs_nonneg _)))
@@ -325,6 +326,7 @@ theorem COMPACT_TEST_L1_LE_OPERATOR_NORM (r : ℝ → ℝ) (hr : Continuous r)
           rw [show g t = r t / (|r t| + ε) from approximateSign_apply r hr ε he t]
           ring
     have hi := integral_mono hwi (hg.add hw) hpoint
+    change (∫ t, w t * |r t|) ≤ (∫ t, g t * (w t * r t) + ε * w t) at hi
     rw [integral_add hg hw, integral_const_mul] at hi
     have heval : (∫ t, g t * (w t * r t)) = Real.pi * L g := by
       change _ = Real.pi * (Real.pi⁻¹ * (∫ t, g t * (w t * r t)))
