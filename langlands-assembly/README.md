@@ -32,7 +32,7 @@ derived from the universal endpoint rather than introduced as a separate input.
 used to rewrite both `GRAND_RH_PLUS` and `DEDEKIND_RH` as zero-defect
 statements. The external dependencies remain visible in the audit modules.
 
-## Strengthened Dedekind--GrandRH bridge
+## Full Dedekind--GrandRH equivalence chain
 
 The exact reduced middle node is
 
@@ -47,6 +47,32 @@ and the strengthening module proves
   DedekindGrandRHCayleyBridge A K F
 ```
 
+`DedekindGrandRHFullChain` now packages the complete four-node chain:
+
+```text
+DEDEKIND_RH K
+  ↔ DedekindCayleyZeroLoss A K
+  ↔ FamilyCayleyZeroLoss A F
+  ↔ GRAND_RH_PLUS F
+```
+
+The proposition-level object is
+
+```lean
+DedekindGrandRHFullEquivalenceChain A K F
+```
+
+and records the three adjacent equivalences separately. Its derived theorems
+compose the first two links, the final two links, all three links, and the
+reverse endpoint orientation. The theorem
+
+```lean
+DedekindGrandRHFullEquivalenceChain.components
+```
+
+exposes the three adjacent equivalences and the total
+`DEDEKIND_RH K ↔ GRAND_RH_PLUS F` composite simultaneously.
+
 Three conditional forward routes are exposed:
 
 1. `PositiveDedekindCayleyReduction`: every family-zero defect is nonnegative
@@ -57,14 +83,19 @@ Three conditional forward routes are exposed:
    finite positive linear combination of genuine Dedekind-zero defects.
 
 Each route factors through `DedekindCayleyTransport`. Together with the exact
-`DedekindSubfamilyEmbedding`, each yields
+`DedekindSubfamilyEmbedding`, each now yields the entire four-node equivalence
+chain rather than only the endpoint equivalence.
+
+The selected B-Tier package exposes:
 
 ```lean
-GRAND_RH_PLUS F ↔ DEDEKIND_RH K
+HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE
+HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN
+HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_COMPONENTS
+HYPOTHESIZED_GRAND_RH_PLUS_IFF_DEDEKIND_RH
 ```
 
-The selected hypothesis package currently instantiates the positive-domination
-route and exposes the intermediate Cayley bridge explicitly. None of the cover,
+The final endpoint theorem is derived from the full chain. None of the cover,
 decomposition, transport, RH, or GrandRH statements is proved unconditionally
 by this source organization.
 
