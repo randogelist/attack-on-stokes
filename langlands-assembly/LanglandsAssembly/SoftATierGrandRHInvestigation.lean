@@ -19,8 +19,8 @@ This module keeps the Soft A-Tier evidence boundary explicit while exposing the
 formal structures needed for further investigation.
 
 The minimal route object contains no `DEDEKIND_RH`, `GRAND_RH_PLUS`, or
-`RiemannHypothesis` inhabitant.  Dedekind RH remains an explicit theorem
-premise.  Four constructive forward routes are admitted:
+`RiemannHypothesis` inhabitant. Dedekind RH remains an explicit theorem
+premise. Four constructive forward routes are admitted:
 
 * positive Cayley-defect reduction;
 * matching-real-part zero cover;
@@ -70,7 +70,7 @@ def toCayleyTransport :
 end ForwardRoute
 
 /--
-Minimal Soft A-Tier investigation conditions.  The structure stores only
+Minimal Soft A-Tier investigation conditions. The structure stores only
 families and one constructive forward route; it stores no RH-level proposition.
 -/
 structure InvestigationConditions (A : IdentityPackage) where
@@ -184,8 +184,7 @@ def riemannFormalPropertiesOfConditions
       nativeCofinalSlopeQQRH :=
         ATierableAxiomEndpoints.A_TIERABLE_QQRH_ENDPOINT.rh_iff_cofinalSlope.1 hRH
       nativeAllSlopePositivity :=
-        ATierableAxiomEndpoints.A_TIERABLE_QQRH_ENDPOINT
-          .rh_iff_allSlopePositivity.1 hRH
+        ATierableAxiomEndpoints.A_TIERABLE_QQRH_ENDPOINT.rh_iff_allSlopePositivity.1 hRH
       golPhiCayleyZeroLoss :=
         ATierCayley.golPhiZeroLoss_iff_nativeRH.2 hRH
       zetaCayleyZeroLoss :=
@@ -221,16 +220,13 @@ structure DirichletFormalProperties where
   generalizedDirichletCayleySaturation :
     dirichletIdentities.closure.generalizedDirichletCayleySaturation
   generalizedDirichletCayleyUnitEnergyPreservation :
-    dirichletIdentities.closure
-      .generalizedDirichletCayleyUnitEnergyPreservation
+    dirichletIdentities.closure.generalizedDirichletCayleyUnitEnergyPreservation
   completedPairSlitThetaCriticalZeroFree :
     dirichletIdentities.closure.completedPairSlitThetaCriticalZeroFree
   completedPairSlitThetaCriticalLogDerivativeTotal :
-    dirichletIdentities.closure
-      .completedPairSlitThetaCriticalLogDerivativeTotal
+    dirichletIdentities.closure.completedPairSlitThetaCriticalLogDerivativeTotal
   completedPairActualCayleyObservableCriticalTotal :
-    dirichletIdentities.closure
-      .completedPairActualCayleyObservableCriticalTotal
+    dirichletIdentities.closure.completedPairActualCayleyObservableCriticalTotal
 
 /-- Derive the complete copied Dirichlet-GRH closure atlas. -/
 def dirichletFormalPropertiesOfNativeRH
@@ -238,9 +234,8 @@ def dirichletFormalPropertiesOfNativeRH
     (hRH : _root_.RiemannHypothesis) :
     DirichletFormalProperties := by
   have hPrimitive : dirichletIdentities.closure.primitiveGRH :=
-    (dirichletIdentities.frontier
-      .generalizedCayleyLift_iff_rh_implies_primitiveGRH.1
-        D.generalizedCayleyLift) hRH
+    (dirichletIdentities.frontier.generalizedCayleyLift_iff_rh_implies_primitiveGRH.1
+      D.generalizedCayleyLift) hRH
   have hTextbook : dirichletIdentities.closure.textbookGRH :=
     dirichletIdentities.closure.primitiveGRH_iff_textbookGRH.1 hPrimitive
   have hZeros : dirichletIdentities.closure.dirichletLZerosOnLine :=
@@ -251,8 +246,8 @@ def dirichletFormalPropertiesOfNativeRH
       textbookGRH := hTextbook
       dirichletLZerosOnLine := hZeros
       finiteDirichletFactorizationGRH :=
-        dirichletIdentities.closure
-          .dirichletLZerosOnLine_iff_finiteFactorizationGRH.1 hZeros
+        dirichletIdentities.closure.dirichletLZerosOnLine_iff_finiteFactorizationGRH.1
+          hZeros
       generalizedDirichletCayleyZeroLoss :=
         dirichletIdentities.closure.cayleyZeroLoss_iff_primitiveGRH.2
           hPrimitive
@@ -266,8 +261,8 @@ def dirichletFormalPropertiesOfNativeRH
         dirichletIdentities.closure.completedPairZeroFree_iff_primitiveGRH.2
           hPrimitive
       completedPairSlitThetaCriticalLogDerivativeTotal :=
-        dirichletIdentities.closure
-          .completedPairLogDerivativeTotal_iff_primitiveGRH.2 hPrimitive
+        dirichletIdentities.closure.completedPairLogDerivativeTotal_iff_primitiveGRH.2
+          hPrimitive
       completedPairActualCayleyObservableCriticalTotal :=
         dirichletIdentities.closure.completedPairCayleyTotal_iff_primitiveGRH.2
           hPrimitive }
@@ -282,7 +277,7 @@ structure ExtendedInvestigationProperties
 
 /--
 Combine one constructive route, one same-family Riemann specialization, and one
-explicit cross-character lift.  Dedekind RH remains the sole root premise.
+explicit cross-character lift. Dedekind RH remains the sole root premise.
 -/
 def extendedInvestigationPropertiesOfConditions
     {A : IdentityPackage}
@@ -319,7 +314,7 @@ theorem SOFT_A_TIER_ROUTE_CLOSURE :
   DEDEKIND_RH_TO_GRAND_RH_PLUS_OF_ROUTE selectedInvestigationConditions
 
 /--
-Selected proof-carrying investigation certificate.  It remains conditional on
+Selected proof-carrying investigation certificate. It remains conditional on
 an explicit Dedekind-RH argument and carries all six family-level properties.
 -/
 theorem SOFT_A_TIER_INVESTIGATION_CERTIFICATE
