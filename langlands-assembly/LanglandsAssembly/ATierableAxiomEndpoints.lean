@@ -1,6 +1,7 @@
 import LanglandsAssembly.ATierCayley
 import LanglandsAssembly.ATierGrandRHStructural
 import LanglandsAssembly.ATierHXY
+import LanglandsAssembly.ATierableDirichletGRHIdentities
 import LanglandsAssembly.DedekindGrandRHBridge
 import LanglandsAssembly.NativeEndpoints
 
@@ -36,6 +37,10 @@ abbrev PrincipalAHVREndpoint := PrincipalAHVR
 
 /-- Exact copied endpoint type for principal AHVRPNT reconstruction. -/
 abbrev PrincipalAHVRPNTEndpoint := PrincipalAHVRPNT
+
+/-- Exact copied endpoint type for the Dirichlet-GRH identity atlas. -/
+abbrev DirichletGRHIdentityEndpoint :=
+  ATierableDirichletGRHIdentities.IdentityPackage
 
 /-- Exact copied endpoint type for a selected Dedekind family. -/
 abbrev DedekindRHEndpoint (K : DedekindFamily) : Prop :=
@@ -104,6 +109,10 @@ abbrev cayleyStructuralEndpointPackage : CayleyStructuralEndpointPackage :=
 abbrev cayleyStructuralEndpoint : CayleyStructuralEndpoint :=
   cayleyStructuralEndpointPackage.endpoint
 
+/-- Reuse the single Dirichlet-GRH identity adapter; do not duplicate it. -/
+def dirichletGRHIdentityEndpoint : DirichletGRHIdentityEndpoint :=
+  ATierableDirichletGRHIdentities.A_TIERABLE_DIRICHLET_GRH_IDENTITIES
+
 /-- Selected-family Dedekind-RH axiom package. -/
 structure DedekindRHAxiomEndpointPackage where
   family : DedekindFamily
@@ -122,6 +131,8 @@ axiom dedekindRHEndpointPackage : DedekindRHAxiomEndpointPackage
 /--
 The complete A-Tierable input registry.  It contains only inputs; in particular,
 there is no `GRAND_RH_PLUS` inhabitant and no Dedekind-to-Langlands reduction.
+The Dirichlet-GRH package contains identities and frontier equivalences, but no
+inhabitant of the RH-to-GRH frontier.
 -/
 structure AxiomEndpointBatch where
   qqrh : QQRHEndpoint
@@ -132,6 +143,7 @@ structure AxiomEndpointBatch where
   hxy : HXYEndpointPackage
   cayleyClosure : CayleyClosureEndpointPackage
   cayleyStructural : CayleyStructuralEndpointPackage
+  dirichletGRH : DirichletGRHIdentityEndpoint
   dedekindRH : DedekindRHAxiomEndpointPackage
 
 /-- Concrete copied registry assembled from the visible endpoint axioms. -/
@@ -144,6 +156,7 @@ def endpointBatch : AxiomEndpointBatch where
   hxy := hxyEndpointPackage
   cayleyClosure := cayleyClosureEndpointPackage
   cayleyStructural := cayleyStructuralEndpointPackage
+  dirichletGRH := dirichletGRHIdentityEndpoint
   dedekindRH := dedekindRHEndpointPackage
 
 /-- Public witness for the complete copied A-Tierable axiom layer. -/
@@ -174,6 +187,10 @@ def A_TIERABLE_CAYLEY_CLOSURE_ENDPOINT : CayleyClosureEndpointPackage :=
 def A_TIERABLE_CAYLEY_STRUCTURAL_ENDPOINT :
     CayleyStructuralEndpointPackage :=
   endpointBatch.cayleyStructural
+
+def A_TIERABLE_DIRICHLET_GRH_IDENTITY_ENDPOINT :
+    DirichletGRHIdentityEndpoint :=
+  endpointBatch.dirichletGRH
 
 theorem A_TIERABLE_DEDEKIND_RH_ENDPOINT :
     DedekindRHEndpoint endpointBatch.dedekindRH.family :=
