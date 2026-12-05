@@ -44,7 +44,7 @@ theorem analyticODE_zeroFree (F G : ℂ → ℂ) (r : ℝ)
     exact hODE hy
   have hge : analyticOrderAt F z ≤ analyticOrderAt (deriv F) z := by
     rw [analyticOrderAt_congr hgerm, analyticOrderAt_mul (hF z hz) (hG z hz)]
-    exact le_add_of_nonneg_right (zero_le _)
+    exact le_self_add
   have heq : analyticOrderAt (deriv F) z + 1 = analyticOrderAt F z := by
     simpa [hzero] using (hF z hz).analyticOrderAt_deriv_add_one
   have hd : analyticOrderAt (deriv F) z ≠ ⊤ := by
@@ -127,9 +127,15 @@ theorem logarithmicTaylor_obstruction_of_diskZero (F : ℂ → ℂ)
     ∃ b : ℝ, 1 < b ∧ ∀ C : ℝ, 0 ≤ C →
       ∃ k : ℕ, C * b ^ k < ‖logarithmicTaylor F k‖ := by
   let r : ℝ≥0 := ⟨(1 + ‖z‖) / 2, by positivity⟩
-  have hr0 : 0 < (r : ℝ) := by dsimp [r]; positivity
-  have hr1 : (r : ℝ) < 1 := by dsimp [r]; linarith
-  have hzr : ‖z‖ < (r : ℝ) := by dsimp [r]; linarith
+  have hr0 : 0 < (r : ℝ) := by
+    change 0 < (1 + ‖z‖) / 2
+    linarith [norm_nonneg z]
+  have hr1 : (r : ℝ) < 1 := by
+    change (1 + ‖z‖) / 2 < 1
+    linarith
+  have hzr : ‖z‖ < (r : ℝ) := by
+    change ‖z‖ < (1 + ‖z‖) / 2
+    linarith
   let b : ℝ := 1 / (r : ℝ)
   have hbr : b * (r : ℝ) = 1 := by
     dsimp [b]
