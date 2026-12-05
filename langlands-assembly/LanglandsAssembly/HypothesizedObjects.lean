@@ -1,4 +1,5 @@
 import LanglandsAssembly.Assembly
+import LanglandsAssembly.DedekindGrandRHBridge
 import LanglandsAssembly.EndpointConnections
 
 set_option autoImplicit false
@@ -13,6 +14,11 @@ namespace Hypothesized
 The first five declarations are deliberate hypotheses whose result types match
 the five native endpoint contracts exported by `NativeEndpoints`. They are not
 proofs of those endpoints and remain visible in every axiom audit.
+
+`dedekindRHEndpointPackage` registers one selected abstract Dedekind family and
+an inhabitant of the exact `DEDEKIND_RH` endpoint published by
+`DedekindGrandRHBridge`.  It is an explicit hypothesis, not a proof of Dedekind
+RH for every possible family.
 
 `grandRHPlusPackage` is a separate selected-family hypothesis for the frozen
 `GRAND_RH_PLUS` endpoint. It deliberately does not assert `GRAND_RH_PLUS F` for
@@ -49,6 +55,23 @@ theorem HYPOTHESIZED_NATIVE_ENDPOINT_BATCH :
 /-- Install the batch only in the explicitly hypothesized aggregate target. -/
 instance standingNativeHypotheses : StandingNativeHypotheses where
   batch := nativeEndpointBatch
+
+/-- One selected abstract Dedekind family together with its RH endpoint. -/
+structure DedekindRHEndpointPackage where
+  family : DedekindFamily
+  endpoint : DEDEKIND_RH family
+
+/-- Explicit endpoint hypothesis for the selected Dedekind family. -/
+axiom dedekindRHEndpointPackage : DedekindRHEndpointPackage
+
+/-- The selected Dedekind family carried by the endpoint hypothesis. -/
+abbrev dedekindRHEndpointFamily : DedekindFamily :=
+  dedekindRHEndpointPackage.family
+
+/-- Public Dedekind-RH endpoint backed exactly by the visible package axiom. -/
+theorem HYPOTHESIZED_DEDEKIND_RH :
+    DEDEKIND_RH dedekindRHEndpointFamily :=
+  dedekindRHEndpointPackage.endpoint
 
 /-- One selected abstract Langlands family together with the frozen endpoint. -/
 structure GrandRHPlusPackage where
@@ -91,6 +114,27 @@ def nativeGrandRHPlusBatch : NativeGrandRHPlusBatch where
 theorem HYPOTHESIZED_NATIVE_ENDPOINTS_AND_GRAND_RH_PLUS :
     Nonempty NativeGrandRHPlusBatch :=
   ⟨nativeGrandRHPlusBatch⟩
+
+/-- The native, GrandRH-plus, and Dedekind-RH endpoints in one visible object. -/
+structure RegisteredAxiomEndpointBatch where
+  native : NativeEndpointBatch
+  langlandsFamily : LanglandsFamily
+  grandRHPlus : GRAND_RH_PLUS langlandsFamily
+  dedekindFamily : DedekindFamily
+  dedekindRH : DEDEKIND_RH dedekindFamily
+
+/-- Complete currently registered axiom-endpoint batch. -/
+def registeredAxiomEndpointBatch : RegisteredAxiomEndpointBatch where
+  native := nativeEndpointBatch
+  langlandsFamily := grandRHPlusFamily
+  grandRHPlus := HYPOTHESIZED_GRAND_RH_PLUS
+  dedekindFamily := dedekindRHEndpointFamily
+  dedekindRH := HYPOTHESIZED_DEDEKIND_RH
+
+/-- Public witness for the complete registered axiom-endpoint batch. -/
+theorem HYPOTHESIZED_REGISTERED_AXIOM_ENDPOINTS :
+    Nonempty RegisteredAxiomEndpointBatch :=
+  ⟨registeredAxiomEndpointBatch⟩
 
 /-- Exact input object for the top-down conditional endpoint connection. -/
 def connectedEndpointInput : ConnectedEndpointInput grandRHPlusFamily where
