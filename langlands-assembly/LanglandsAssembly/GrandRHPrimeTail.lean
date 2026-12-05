@@ -87,7 +87,8 @@ theorem exponentialTail_of_primeMoment (A : AutomorphicData)
   let S : Finset ℕ := Finset.Icc 2 (primeCutoff k)
   have hf : HasSum (fullPrimeTerm A D k)
       ((poleTaylorCoefficient A D k - taylorCoefficient A D k) / 5) := by
-    simpa only [fullPrimeTerm] using I D k
+    unfold fullPrimeTerm
+    exact I D k
   have htail :
       ‖(poleTaylorCoefficient A D k - taylorCoefficient A D k) / 5 -
         ∑ n ∈ S, fullPrimeTerm A D k n‖ ≤
