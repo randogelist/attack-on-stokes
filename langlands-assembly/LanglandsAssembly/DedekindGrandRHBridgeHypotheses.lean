@@ -1,4 +1,4 @@
-import LanglandsAssembly.DedekindGrandRHBridge
+import LanglandsAssembly.HypothesizedObjects
 
 set_option autoImplicit false
 noncomputable section
@@ -11,24 +11,25 @@ open ATierGrandRHStructural
 /-!
 # B-Tier Dedekind–GrandRH bridge package
 
-The package chooses one abstract Langlands family and one abstract Dedekind
-family, then supplies the two still-open bridges explicitly:
+`dedekindRHEndpointPackage` already selects the Dedekind family and supplies the
+visible `DEDEKIND_RH` endpoint hypothesis.  This package chooses the Langlands
+family and supplies only the two still-open transfer bridges:
 
-* positive Cayley-defect reduction from every Langlands zero to a Dedekind zero;
-* exact zero-preserving embedding of every Dedekind datum into the Langlands
-  family.
-
-Neither RH statement is assumed as a field.
+* positive Cayley-defect reduction from every Langlands zero to a zero of the
+  registered Dedekind family;
+* exact zero-preserving embedding of every datum of the registered Dedekind
+  family into the selected Langlands family.
 -/
 
 structure DedekindGrandRHBridgePackage where
   langlandsFamily : LanglandsFamily
-  dedekindFamily : DedekindFamily
   positiveReduction :
     PositiveDedekindCayleyReduction
-      ATierGrandRHStructural.identities dedekindFamily langlandsFamily
+      ATierGrandRHStructural.identities
+      dedekindRHEndpointFamily langlandsFamily
   subfamilyEmbedding :
-    DedekindSubfamilyEmbedding dedekindFamily langlandsFamily
+    DedekindSubfamilyEmbedding
+      dedekindRHEndpointFamily langlandsFamily
 
 /-- The selected B-Tier bridge package. -/
 axiom dedekindGrandRHBridgePackage : DedekindGrandRHBridgePackage
@@ -36,8 +37,9 @@ axiom dedekindGrandRHBridgePackage : DedekindGrandRHBridgePackage
 abbrev dedekindBridgeLanglandsFamily : LanglandsFamily :=
   dedekindGrandRHBridgePackage.langlandsFamily
 
+/-- The bridge uses exactly the family carried by the registered RH endpoint. -/
 abbrev dedekindBridgeFamily : DedekindFamily :=
-  dedekindGrandRHBridgePackage.dedekindFamily
+  dedekindRHEndpointFamily
 
 /-- Dedekind RH implies GrandRH-plus through the explicit positive reduction. -/
 theorem HYPOTHESIZED_DEDEKIND_RH_TO_GRAND_RH_PLUS
@@ -45,6 +47,12 @@ theorem HYPOTHESIZED_DEDEKIND_RH_TO_GRAND_RH_PLUS
     GRAND_RH_PLUS dedekindBridgeLanglandsFamily :=
   DEDEKIND_RH_TO_GRAND_RH_PLUS
     dedekindGrandRHBridgePackage.positiveReduction hDedekind
+
+/-- The registered Dedekind-RH endpoint closes the forward bridge. -/
+theorem HYPOTHESIZED_DEDEKIND_ENDPOINT_TO_GRAND_RH_PLUS :
+    GRAND_RH_PLUS dedekindBridgeLanglandsFamily :=
+  HYPOTHESIZED_DEDEKIND_RH_TO_GRAND_RH_PLUS
+    HYPOTHESIZED_DEDEKIND_RH
 
 /-- GrandRH-plus implies Dedekind RH through the exact subfamily embedding. -/
 theorem HYPOTHESIZED_GRAND_RH_PLUS_TO_DEDEKIND_RH
