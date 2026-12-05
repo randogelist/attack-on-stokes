@@ -1,6 +1,7 @@
 import LanglandsAssembly.GrandRHArithmeticSkeleton
 import LanglandsAssembly.GrandRHAxiomTransport
 import LanglandsAssembly.GrandRHFourierClosure
+import LanglandsAssembly.GrandRHNativeCircle
 
 set_option autoImplicit false
 noncomputable section
@@ -96,3 +97,29 @@ example (A : AutomorphicData) (C : CompletedData A)
 #print axioms LanglandsAssembly.GrandRHFourierClosure.GRAND_RH_COMPLETED_FROM_WEIGHTED_L1
 
 end LanglandsAssembly.GrandRHFourierClosure
+
+namespace LanglandsAssembly.GrandRHNativeCircle
+
+open GrandRHArithmeticSkeleton GrandRHAxiomTransport GrandRHFourierClosure
+
+example (c : ℕ → ℂ) : WeightedL2 c ↔ WeightedL1 c :=
+  weightedL2_iff_weightedL1 c
+
+example : CircleFourierBase := nativeCircleFourierBase
+
+example (A : AutomorphicData) (C : CompletedData A)
+    (U : CompletedAutomorphicUniverse) (E : ExactCompletedCoverage C U)
+    (tail : ExponentialTail A) (obs : TaylorObstruction A) :
+    AutomorphicWeightedL2 A → GRAND_RH_COMPLETED_ON U :=
+  GRAND_RH_COMPLETED_FROM_WEIGHTED_L2 A C U E tail obs
+
+#print axioms LanglandsAssembly.GrandRHNativeCircle.weightedL2_iff_weightedL1
+#print axioms LanglandsAssembly.GrandRHNativeCircle.positiveToeplitz_iff_weightedL2
+#print axioms LanglandsAssembly.GrandRHNativeCircle.haarIntegral_fourier
+#print axioms LanglandsAssembly.GrandRHNativeCircle.normalizedCircleMeasure_mixedOrthogonal
+#print axioms LanglandsAssembly.GrandRHNativeCircle.nativeCircleFourierBase
+#print axioms LanglandsAssembly.GrandRHNativeCircle.circleMoments_iff_weightedL2_nativeBase
+#print axioms LanglandsAssembly.GrandRHNativeCircle.completedRH_iff_automorphicWeightedL2
+#print axioms LanglandsAssembly.GrandRHNativeCircle.GRAND_RH_COMPLETED_FROM_WEIGHTED_L2
+
+end LanglandsAssembly.GrandRHNativeCircle
