@@ -1,4 +1,4 @@
-import LanglandsAssembly.AHVRPNTSharpCutoffClosure
+import LanglandsAssembly.AHVRPNTSharpCutoffDuality
 
 set_option autoImplicit false
 noncomputable section
@@ -120,6 +120,55 @@ theorem AHVRPNT_DIRICHLET_DEDEKIND_GRAND_EQUIVALENCE
   (LITERAL_GRH_IFF_REGISTERED_DEDEKIND
     C.dirichletIdentification C.dirichletBridges).trans
     selectedConditions.fullEquivalenceChain.grandRHPlus_iff_dedekindRH.symm
+
+
+/-- The reduced master conditions replace the abstract duality provider by
+the actual continuous-functional construction in AHVRPNTSharpCutoffDuality.
+All other analytic and cross-family conditions remain visible. -/
+structure SharpCutoffMasterConditionsWithoutDuality where
+  character : ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),
+    χ.IsPrimitive → CharacterSharpCutoffProvidersWithoutDuality χ
+  dirichletIdentification : LiteralDirichletIdentification
+  dirichletBridges : DirichletBridges
+  globalAdapter : GlobalPLSIAdapter selectedConditions.forward.langlandsFamily.nontrivialZero
+  universalAdapter : GlobalPLSIAdapter selectedConditions.forward.universalFamily.nontrivialZero
+  Place : Type
+  satake : Place → SatakeDatum
+  localAdapter : ∀ v, SatakePLSIAdapter (satake v)
+  hvrTransport : HVRSatakeCofinalTransport registeredHVR
+    selectedConditions.forward.langlandsFamily satake
+  centralCharacterUnitary : ∀ v, CentralCharacterUnitary (satake v)
+
+/-- Expand reduced conditions without assuming any additional mathematical
+claim: the duality field is constructed from the finite response. -/
+def SharpCutoffMasterConditionsWithoutDuality.expand
+    (C : SharpCutoffMasterConditionsWithoutDuality) : SharpCutoffMasterConditions where
+  character q _ χ hp := (C.character q χ hp).expand
+  dirichletIdentification := C.dirichletIdentification
+  dirichletBridges := C.dirichletBridges
+  globalAdapter := C.globalAdapter
+  universalAdapter := C.universalAdapter
+  Place := C.Place
+  satake := C.satake
+  localAdapter := C.localAdapter
+  hvrTransport := C.hvrTransport
+  centralCharacterUnitary := C.centralCharacterUnitary
+
+theorem AHVRPNT_NATIVE_DUALITY_MASTER_CLOSURE
+    (C : SharpCutoffMasterConditionsWithoutDuality) (h : AHVRPNT_UNCONDITIONAL) :
+    MasterConclusions C.expand :=
+  AHVRPNT_SHARP_CUTOFF_MASTER_CLOSURE C.expand h
+
+theorem REGISTERED_AHVRPNT_NATIVE_DUALITY_MASTER_CLOSURE
+    (C : SharpCutoffMasterConditionsWithoutDuality) :
+    MasterConclusions C.expand :=
+  AHVRPNT_NATIVE_DUALITY_MASTER_CLOSURE C ahvrpntUnconditional
+
+#print axioms AHVRPNT_APPROX_RESPONSE_CONTINUOUS
+#print axioms actualLocalDualityProvider
+#print axioms AHVRPNT_TO_LOCAL_L1_BOUNDEDNESS_NATIVE_DUALITY
+#print axioms AHVRPNT_NATIVE_DUALITY_MASTER_CLOSURE
+#print axioms REGISTERED_AHVRPNT_NATIVE_DUALITY_MASTER_CLOSURE
 
 -- These are native compiler-facing audits, not assistant-local execution.
 #print axioms AHVRPNT_TO_LOCAL_L1_BOUNDEDNESS
