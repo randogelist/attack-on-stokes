@@ -1,0 +1,65 @@
+{
+  "schema": "langlands-soft-a-tier-closure-v1",
+  "branch": "langlands-angle",
+  "package": "langlands-assembly",
+  "target": "LanglandsAssembly",
+  "classification": "SOFT_A_TIER_CONDITIONAL_FORMAL_CLOSURE",
+  "unconditional_proof_claimed": false,
+  "native_work_pass_is_unconditional_proof": false,
+  "final_certification": false,
+  "minimal_grand_rh_root": {
+    "module": "LanglandsAssembly.PotentiallyATierableGrandRHClosure",
+    "theorem": "LanglandsAssembly.PotentiallyATierableGrandRHClosure.POTENTIALLY_A_TIERABLE_SOFT_A_CLOSURE",
+    "premise": "DEDEKIND_RH selectedDedekindFamily",
+    "conclusion": "GRAND_RH_PLUS selectedLanglandsFamily",
+    "grand_rh_plus_stored_in_conditions": false,
+    "dedekind_rh_proof_stored_in_conditions": false
+  },
+  "formal_property_bundle": {
+    "module": "LanglandsAssembly.SoftATierGrandRHClosure",
+    "theorem": "LanglandsAssembly.SoftATierGrandRHClosure.SOFT_A_TIER_FORMAL_PROPERTY_CLOSURE",
+    "properties": [
+      "GRAND_RH_PLUS",
+      "FamilyAllSlopeQQRH",
+      "FamilyCofinalSlopeQQRH",
+      "FamilyCayleyZeroLoss",
+      "FamilyCayleySaturation",
+      "FamilyCayleyUnitEnergyPreservation"
+    ]
+  },
+  "investigation_atlas": {
+    "module": "LanglandsAssembly.SoftATierGrandRHInvestigation",
+    "audit": "LanglandsAssembly.SoftATierGrandRHInvestigationAudit",
+    "common_middle_node": "DedekindCayleyTransport",
+    "forward_routes": [
+      "PositiveDedekindCayleyReduction",
+      "DedekindRealPartZeroCover",
+      "DedekindExactZeroCover",
+      "FinitePositiveDedekindCayleyDecomposition"
+    ],
+    "route_theorem": "LanglandsAssembly.SoftATierGrandRHInvestigation.DEDEKIND_RH_TO_GRAND_RH_PLUS_OF_ROUTE",
+    "certificate": "LanglandsAssembly.SoftATierGrandRHInvestigation.InvestigationCertificate",
+    "selected_certificate": "LanglandsAssembly.SoftATierGrandRHInvestigation.SOFT_A_TIER_INVESTIGATION_CERTIFICATE"
+  },
+  "optional_extensions": {
+    "reverse_equivalence": "LanglandsAssembly.SoftATierGrandRHInvestigation.EquivalenceExtension",
+    "riemann_specialization": "LanglandsAssembly.SoftATierGrandRHInvestigation.RiemannExtension",
+    "dirichlet_cross_character_lift": "LanglandsAssembly.SoftATierGrandRHInvestigation.DirichletLiftExtension",
+    "included_in_minimal_selected_certificate": false
+  },
+  "universal_contract": {
+    "module": "LanglandsAssembly.SoftATierClosureContract",
+    "audit": "LanglandsAssembly.SoftATierClosureContractAudit",
+    "package": "LanglandsAssembly.SoftATierClosureContract.InvestigationPackage",
+    "closure": "LanglandsAssembly.SoftATierClosureContract.SOFT_A_TIER_CLOSURE",
+    "unconditional_rh_node_stored": false,
+    "replacement_equivalence_atlas": "LanglandsAssembly.SoftATierClosureContract.SOFT_A_TIER_REPLACEMENT_EQUIVALENCE_ATLAS"
+  },
+  "evidence_boundary": {
+    "prepared_source": true,
+    "current_revision_native_work_pass": false,
+    "database_admission": false,
+    "authorized_unconditional_publication": false,
+    "axiom_and_adapter_dependencies_remain_visible": true
+  }
+}
