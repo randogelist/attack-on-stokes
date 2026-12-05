@@ -4,3 +4,4 @@ import AttackOnCollatz.BalancedPeriodicity
 import AttackOnCollatz.ArithmeticWindow
 import AttackOnCollatz.ArithmeticClosure
 import AttackOnCollatz.ScalarArithmetic
+import AttackOnCollatz.ScalarDynamics
