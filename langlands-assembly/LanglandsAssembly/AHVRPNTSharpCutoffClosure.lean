@@ -236,7 +236,7 @@ def tailRate (b : ℝ) (X : ℕ) : ℝ :=
 
 theorem tailRate_tendsto_zero (b : ℝ) (hb : 0 < b) :
     Tendsto (tailRate b) atTop (𝓝 0) :=
-  (Real.tendsto_rpow_neg_atTop (show 0 < b / 2 by linarith)).comp
+  (tendsto_rpow_neg_atTop (show 0 < b / 2 by linarith)).comp
     (tendsto_natCast_atTop_atTop.comp (tendsto_add_atTop_nat 1))
 
 /-- Explicit fixed-abscissa Abel tail bound. The exponent b0/2 is strictly
@@ -307,7 +307,7 @@ def HarmonicAnalyticLift {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) : 
 private theorem entire_order_finite (F : ℂ → ℂ) (hF : Differentiable ℂ F)
     (h2 : F 2 ≠ 0) (z : ℂ) : analyticOrderAt F z ≠ ⊤ := by
   intro htop
-  have ha : AnalyticOnNhd ℂ F Set.univ := fun w _ => (hF w).analyticAt
+  have ha : AnalyticOnNhd ℂ F Set.univ := fun w _ => hF.analyticAt w
   have hzero := ha.eqOn_zero_of_preconnected_of_eventuallyEq_zero
     isPreconnected_univ (Set.mem_univ z) (analyticOrderAt_eq_top.mp htop)
   exact h2 (hzero (Set.mem_univ (2 : ℂ)))
@@ -320,23 +320,23 @@ theorem HARMONIC_EXTENSION_TO_ZERO_EXCLUSION
     (hH : AnalyticOnNhd ℂ H rightDomain)
     (he : ∀ s : ℂ, 1 < s.re → H s * F s = deriv F s) :
     ∀ z : ℂ, (1 / 2 : ℝ) < z.re → F z ≠ 0 := by
-  have hFa : AnalyticOnNhd ℂ F rightDomain := fun s _ => (hF s).analyticAt
+  have hFa : AnalyticOnNhd ℂ F rightDomain := fun s _ => hF.analyticAt s
   have hDa : AnalyticOnNhd ℂ (deriv F) rightDomain :=
-    fun s _ => (hF s).analyticAt.deriv
+    fun s _ => (hF.analyticAt s).deriv
   have heOpen : IsOpen {s : ℂ | (1 : ℝ) < s.re} :=
     isOpen_lt continuous_const Complex.continuous_re
   have he2 : (2 : ℂ) ∈ {s : ℂ | (1 : ℝ) < s.re} := by norm_num
   have hR2 : (2 : ℂ) ∈ rightDomain := by norm_num [rightDomain]
   have hev : H * F =ᶠ[𝓝 (2 : ℂ)] deriv F :=
-    (heOpen.mem_nhds he2).mono (fun s hs => he s hs)
+    Filter.eventually_of_mem (heOpen.mem_nhds he2) (fun s hs => he s hs)
   have heq := (hH.mul hFa).eqOn_of_preconnected_of_eventuallyEq
     hDa rightDomain_preconnected hR2 hev
   intro z hz hzero
   have hzR : z ∈ rightDomain := hz
   have hlocal : H * F =ᶠ[𝓝 z] deriv F :=
-    (rightDomain_open.mem_nhds hzR).mono (fun w hw => heq hw)
+    Filter.eventually_of_mem (rightDomain_open.mem_nhds hzR) (fun w hw => heq hw)
   have hOrd := analyticOrderAt_congr hlocal
-  have hfz := (hF z).analyticAt
+  have hfz := hF.analyticAt z
   have hdrop : analyticOrderAt (deriv F) z + 1 = analyticOrderAt F z := by
     simpa only [hzero, sub_zero] using hfz.analyticOrderAt_deriv_add_one
   rw [← hOrd, analyticOrderAt_mul (hH z hzR) hfz] at hdrop
