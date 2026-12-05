@@ -1,0 +1,56 @@
+{
+  "schema": "collatz-frontier-source-v1",
+  "target": "AHVRPNT_COLLATZ_TOTAL_VARIATION",
+  "scope": "auxiliary distribution comparison; no universal closure",
+  "frontier_research": {
+    "source": "arXiv",
+    "year": 2026,
+    "inputs": [
+      {
+        "id": "F01",
+        "arxiv": "2611.39424v1",
+        "status": "EXPLICIT_LITERATURE_HYPOTHESIS"
+      }
+    ]
+  },
+  "package": "attack-on-collatz",
+  "native_target": "+AttackOnCollatz.Transfer:leanArts",
+  "root": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_of_rh_inputs",
+  "foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "langlands": "../langlands-assembly"
+  },
+  "inputs": {
+    "existing_sharp_ahvrpnt": "TYPED_ALIAS_NOT_RH",
+    "full_ahvr_bridge": "OPEN",
+    "literature_coalescence": "EXPLICIT",
+    "rh": "EXPLICIT"
+  },
+  "microgoals": [
+    {
+      "id": "M1",
+      "target": "FiniteReindexing and prefix identity transport",
+      "status": "OPEN"
+    },
+    {
+      "id": "M2",
+      "target": "DynamicsAdapter",
+      "status": "OPEN"
+    },
+    {
+      "id": "M3",
+      "target": "SelbergFromRH, ChebyshevFromRH, ArithmeticAdapter",
+      "status": "OPEN"
+    }
+  ],
+  "evidence": {
+    "source": "PREPARED",
+    "native_work": "NOT_RUN",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "publication_of_binary": "NONE"
+  },
+  "root_goal_changed": false,
+  "ci_request_created": false
+}
