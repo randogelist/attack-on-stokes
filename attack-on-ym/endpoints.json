@@ -1,0 +1,165 @@
+{
+  "schema": "attack-on-ym-endpoint-index-v1",
+  "branch": "main",
+  "local_target": "NSE_YM_QUANTITATIVE_GAP_COLLAPSE",
+  "parent_goal_changed": false,
+  "classification": "B_TIER_CONDITIONAL_PREPARATION",
+  "initial_gauge_group": "SU(2)",
+  "nse_domain": "T^3",
+  "ym_target_domain": "R^4",
+  "provider_observed_revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "provider_pin_changed": false,
+  "primary_open_target": "O01a",
+  "formalization": {
+    "candidate": "B07 scalar implication",
+    "mode": "SOFT_CONDITIONAL_CANDIDATE",
+    "compiled": false,
+    "worker": null,
+    "certified": false
+  },
+  "endpoints": [
+    {
+      "id": "AX01",
+      "name": "NSE_B_T3_OBSTRUCTION",
+      "status": "HYPOTHESIS",
+      "dependencies": []
+    },
+    {
+      "id": "AX02",
+      "name": "YM_PHYSICAL_MARKOV_REALIZATION",
+      "status": "OPEN_PHYSICAL_INTERFACE",
+      "dependencies": []
+    },
+    {
+      "id": "AX03",
+      "name": "YM_GP_OBSERVABLE_ADMISSION",
+      "status": "OPEN_PHYSICAL_INTERFACE",
+      "dependencies": [
+        "AX02"
+      ]
+    },
+    {
+      "id": "B01",
+      "name": "NSE_FOURIERMAN_DIVERGENCE",
+      "status": "ON_PAPER_CONDITIONAL",
+      "dependencies": [
+        "AX01",
+        "standard NSE continuation and Galerkin convergence"
+      ]
+    },
+    {
+      "id": "B02",
+      "name": "NSE_GAUGE_CURVATURE_EMBEDDING",
+      "status": "ON_PAPER_IDENTITY",
+      "dependencies": []
+    },
+    {
+      "id": "B03",
+      "name": "GP_INVERSE_CURVATURE_BOUND",
+      "status": "ON_PAPER_DERIVED",
+      "dependencies": [
+        "B02",
+        "Galerkin energy inequality"
+      ]
+    },
+    {
+      "id": "B04",
+      "name": "GP_OCCUPATION_CONCENTRATION",
+      "status": "ON_PAPER_CONDITIONAL",
+      "dependencies": [
+        "B01",
+        "B03"
+      ]
+    },
+    {
+      "id": "O01",
+      "name": "NSE_YM_CONDITIONAL_GP_PERSISTENCE",
+      "status": "OPEN",
+      "dependencies": [
+        "B04",
+        "AX02",
+        "AX03"
+      ]
+    },
+    {
+      "id": "O01a",
+      "name": "NSE_YM_ONE_SIDED_SCALAR_TRANSPORT",
+      "status": "OPEN_SUFFICIENT_ROUTE",
+      "dependencies": [
+        "B04",
+        "AX02",
+        "AX03"
+      ]
+    },
+    {
+      "id": "B05",
+      "name": "YM_NORMALIZED_ESCAPE_BOUND",
+      "status": "ON_PAPER_CONDITIONAL",
+      "dependencies": [
+        "AX02",
+        "AX03"
+      ]
+    },
+    {
+      "id": "B06",
+      "name": "YM_INDICATOR_CORRELATION_IDENTITY",
+      "status": "ON_PAPER_CONDITIONAL",
+      "dependencies": [
+        "AX02"
+      ]
+    },
+    {
+      "id": "B07",
+      "name": "NSE_YM_QUANTITATIVE_GAP_COLLAPSE",
+      "status": "ON_PAPER_CONDITIONAL",
+      "dependencies": [
+        "B04",
+        "B05",
+        "B06",
+        "O01"
+      ]
+    },
+    {
+      "id": "B08",
+      "name": "YM_CONDUCTANCE_OBSTRUCTION_EQUIVALENCE",
+      "status": "ON_PAPER_CONDITIONAL",
+      "dependencies": [
+        "AX02"
+      ]
+    },
+    {
+      "id": "B09",
+      "name": "NSE_YM_POSITIVE_GAP_TRANSFER_OBSTRUCTION",
+      "status": "ON_PAPER_CONDITIONAL",
+      "dependencies": [
+        "B04",
+        "B05",
+        "B06"
+      ]
+    },
+    {
+      "id": "O02",
+      "name": "YM_CONTINUUM_WITNESS_SURVIVAL",
+      "status": "OPEN",
+      "dependencies": [
+        "AX02",
+        "AX03"
+      ]
+    },
+    {
+      "id": "O03",
+      "name": "YM_UNIVERSAL_OR_UNIQUE_PHYSICAL_IDENTIFICATION",
+      "status": "OPEN",
+      "dependencies": [
+        "AX02"
+      ]
+    }
+  ],
+  "skeleton": "B-Tier/NSE_YM_QUANTITATIVE_GAP_COLLAPSE_B_TIER.txt",
+  "limitations": [
+    "AX01 is not an established NSE counterexample",
+    "No proof of physical GP persistence or continuum realization",
+    "No unconditional Yang–Mills conclusion",
+    "No Lean verification"
+  ]
+}

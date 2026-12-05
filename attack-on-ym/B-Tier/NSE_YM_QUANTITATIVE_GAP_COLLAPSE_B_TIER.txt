@@ -1,0 +1,199 @@
+NSE_YM_QUANTITATIVE_GAP_COLLAPSE
+B-TIER MATHEMATICAL SKELETON — CONDITIONAL
+Branch: none (on-paper derivation)
+
+PURPOSE
+Derive a quantitative obstruction to the physical Yang–Mills spectral gap
+from a hypothesized obstruction to unforced periodic 3D Navier–Stokes,
+conditional on an explicit quantum persistence estimate. Neither the NSE
+obstruction nor the quantum persistence estimate is asserted as a theorem.
+Universal RH is not required for this implication.
+
+1. INPUTS AND DOMAINS
+AX01 — NSE_B_T3_OBSTRUCTION.
+There exist ν > 0, a nonzero smooth mean-zero divergence-free u0 on T^3,
+and a maximal smooth solution of the unforced NSE with finite maximal
+lifespan T*. Write u_N for Fourier–Galerkin approximations initialized at
+the projected u0. Use the standard H^1 continuation theorem and convergence
+of these approximations on compact subintervals of [0,T*).
+
+AX02 — YM_PHYSICAL_MARKOV_REALIZATION.
+For a chosen compact simple group (initially SU(2)), assume a correctly
+identified continuum quantum Yang–Mills theory with a reversible Markov
+realization on a probability space (X, μ). Its full physical vacuum sector
+is L^2(μ), H ≥ 0 is self-adjoint, ker H = span{1}, and Tτ = exp(-τ H) is
+a Markov operator for a fixed physical time τ > 0, with joint equilibrium
+law Jτ(dx,dy) = μ(dx)Pτ(x,dy). Let Δ = inf σ(H restricted to 1⊥), and
+assume the nonvacuum subspace is nonzero. Gauge-invariant events are
+measurable events in this physical configuration space.
+
+AX03 — YM_GP_OBSERVABLE_ADMISSION.
+The classical bounded observable X_a defined below admits a measurable,
+gauge-invariant physical version with values in [0,1] at each selected
+scale a_N. This is a separate continuum/observable identification input;
+quantum configurations need not have pointwise square-integrable curvature.
+The selected events S_N have 0 < μ(S_N) < 1. For the simplified rate assume
+μ(S_N) ≤ 1/2 eventually. This may follow if X_{a_N} → 0 in μ-probability,
+but strict positive event probability still needs verification.
+
+O01 — NSE_YM_CONDITIONAL_GP_PERSISTENCE (OPEN).
+For the events and scales constructed below, at fixed physical τ > 0,
+Eμ[1-X_{a_N}(Uτ) | U0 in S_N] ≤ C ε_N² with finite C independent of N.
+A weaker sufficient form is Eμ[1-X_{a_N}(Uτ) | U0 in S_N] =
+o(ε_N (1-μ(S_N))). This is not implied by the classical NSE estimates.
+
+2. B01 — NSE_FOURIERMAN_DIVERGENCE
+Write Y_N(t)=||∇u_N(t)||_2² and D_N=∫_0^{T*} Y_N(t)² dt.
+The unforced energy inequality gives
+sup_t ||u_N||_2² ≤ ||u0||_2²,
+∫_0^{T*}Y_N dt ≤ ||u0||_2²/(2ν).
+For the smooth maximal solution, the enstrophy estimate
+Y' ≤ C ν^(-3)Y³ follows from Sobolev, interpolation and Young inequalities.
+If ∫_0^{T*}Y² were finite, the derivative of log(1+Y) would be integrable
+from above, giving bounded H^1 norm and continuation past T*, a contradiction.
+Hence ∫_0^{T*}Y² = ∞. Galerkin convergence on each compact interval
+[0,t], t<T*, yields liminf_N D_N ≥ ∫_0^t Y². Let t approach T* to obtain
+D_N → ∞. This uses the standard smooth-data Galerkin convergence theorem.
+
+3. B02 — NSE_GAUGE_CURVATURE_EMBEDDING
+Choose a fixed norm-one generator T in su(2), B_N=u_N^flat T.
+F_N=dB_N+B_N∧B_N=du_N^flat T because the embedded sector is Abelian.
+Using the usual two-form norm and the divergence-free condition,
+||F_N||²=Y_N.
+Let L_N=D_B^*D_B+D_B D_B^* on adjoint-valued two-forms. On the neutral
+T-sector it is the ordinary Hodge Laplacian. F_N is exact and orthogonal
+to the harmonic two-forms in this sector. Its inverse quadratic form is
+<F_N,L_N^(-1)F_N>=||u_N||². This follows modewise and uses mean-zero u_N.
+The inverse is taken off the kernel. This is a kinematic embedding, not
+an assertion that the Galerkin solution satisfies source-free Yang–Mills.
+
+4. B03 — GP_INVERSE_CURVATURE_BOUND
+Define Xi_N(t)=sqrt(Y_N(t)) F_N(t)/sqrt(D_N) for D_N>0.
+Then ||Xi_N||_{L²_t L²_x}=1. With M=||u0||_2^4/(2ν)>0,
+∫ <Xi_N,L_N^(-1)Xi_N> dt
+ = D_N^(-1)∫Y_N ||u_N||² dt ≤ M/D_N.
+Thus D_N→∞ implies vanishing inverse-curvature energy.
+
+5. B04 — GP_OCCUPATION_CONCENTRATION
+Let f(s)=(1+3s)/(1+s)^3 for s≥0. Then 0≤f≤1,
+f(s)+f(1/s)=1 for s>0, and 0≤1-f(s)≤s.
+For a smooth connection B and its nonnegative covariant Hodge Laplacian L_B,
+define the bounded gauge-invariant observable
+X_a(B)=<F_B,[I-f(L_B/a)]F_B>/||F_B||², a>0,
+with X_a(B)=0 if F_B=0. In the embedded exact-curvature sector,
+I-f(L_B/a)=f(a L_B^(-1)) off the kernel.
+Gauge invariance follows from unitary covariance of L_B and F_B.
+Let dη_N(t)=Y_N(t)² dt/D_N, a probability measure. Then
+∫[1-X_a(B_N(t))]dη_N ≤ Ma/D_N.
+Fix a reference a0>0 in spectral units. For sufficiently large N set
+z_N=Ma0/D_N, a_N=a0 z_N^(-1/2), ε_N=z_N^(1/4).
+Then a_N→∞, ε_N→0, and ∫[1-X_{a_N}]dη_N≤ε_N².
+Define S_N={B:X_{a_N}(B)≥1-ε_N}.
+Markov's inequality gives η_N(B_N in S_N)≥1-ε_N.
+This is a classical occupation law only, not a quantum vacuum law.
+
+6. B05 — YM_NORMALIZED_ESCAPE_BOUND
+For p_N=μ(S_N), q_N=Jτ(S_N×S_N^c), let
+b_N=Eμ[1-X_{a_N}(Uτ)|U0 in S_N].
+Since 1-X_{a_N}>ε_N on S_N^c,
+q_N/p_N ≤ b_N/ε_N.
+Therefore the normalized conductance c_N=q_N/[p_N(1-p_N)] satisfies
+c_N ≤ b_N/[ε_N(1-p_N)].
+Under O01 and p_N≤1/2, c_N≤2C ε_N→0.
+
+7. B06 — YM_INDICATOR_CORRELATION_IDENTITY
+For any S with p=μ(S) in (0,1), take
+ψ_S=(1_S-p)/sqrt(p(1-p)).
+Then ψ_S is a physical unit vector orthogonal to the vacuum and
+1-<ψ_S,Tτψ_S> = Jτ(S×S^c)/[p(1-p)] = cτ(S).
+This follows by expanding the inner product using Tτ1=1 and stationarity.
+The spectral theorem gives
+1-exp(-τΔ) ≤ 1-<ψ_S,Tτψ_S> = cτ(S).
+No lower bound on p is needed for this implication.
+
+8. B07 — NSE_YM_QUANTITATIVE_GAP_COLLAPSE
+Combine B04-B06 with O01. For all sufficiently large N with 2C ε_N<1,
+Δ ≤ -(1/τ)log(1-2C ε_N)
+  = -(1/τ)log(1-2C(Ma0/D_N)^(1/4)).
+The right side tends to zero, hence Δ=0.
+In particular, when 2C ε_N≤1/2, Δ≤(4C/τ)ε_N.
+The reverse inequality under a positive gap is
+b_N ≥ ε_N(1-p_N)(1-exp(-τΔ))
+    ≥ (ε_N/2)(1-exp(-τΔ)) when p_N≤1/2.
+Thus the O(ε_N²) quantum persistence rate is incompatible with Δ>0.
+
+9. B08 — YM_CONDUCTANCE_OBSTRUCTION_EQUIVALENCE
+Let h=inf_{0<μ(S)<1} cτ(S), over the full physical configuration algebra.
+The upper bound 1-exp(-τΔ)≤h is B06.
+The reverse Cheeger bound is h²/8≤1-exp(-τΔ).
+Self-contained proof: define φ=inf_{0<μ(S)≤1/2} Jτ(S×S^c)/μ(S).
+Then φ≥h/2. For a nonnegative g supported on a set of measure ≤1/2,
+layer-cake and reversibility give
+∫|g(x)^2-g(y)^2|dJτ≥2φ||g||².
+Cauchy–Schwarz bounds the left side by
+(2 E(g))^(1/2) 2||g||, where E(g)=<g,(I-Tτ)g>.
+Therefore E(g)≥φ²||g||²/2. Split a real L² function at a median
+into positive and negative parts, each supported on a set of measure ≤1/2.
+Their Dirichlet energies sum to at most the energy of the original function.
+This gives E(f)≥(φ²/2)Varμ(f). Real and imaginary parts extend the bound.
+Taking the Rayleigh infimum proves the claim.
+Hence Δ=0 iff h=0 iff there exists a sequence of nontrivial events S_N
+with normalized conductance tending to zero. This equivalence presupposes
+AX02; it does not assert existence of that Markov realization for YM.
+Reference: Lawler and Sokal (1988), Trans. Amer. Math. Soc. 309, 557–580.
+
+10. OPTIONAL O01 REDUCTION — SCALAR TRANSPORT DISCREPANCY
+Let ν_N^cl be the pushforward of η_N by the scalar X_{a_N}(B_N(t)),
+and ν_N^q be the law of X_{a_N}(Uτ) conditional on U0 in S_N.
+Both are probability measures on [0,1]. For any coupling π_N of these laws,
+b_N ≤ ε_N²+∫(x-y)_+ dπ_N(x,y).
+Thus a scalar one-sided transport estimate of O(ε_N²) suffices for O01;
+more generally ε_N²+transport=o(ε_N(1-p_N)) suffices for gap collapse.
+Under a positive gap the transport defect is at least
+ε_N(1-p_N)(1-exp(-τΔ))-ε_N² whenever this is positive.
+This reduction does not prove a coupling estimate. Comparing a singular
+classical path measure with a quantum vacuum law requires new dynamics.
+
+11. REGULATOR AND CONTINUUM OBLIGATIONS
+If working on finite lattices first, the construction must use a diagonal
+cutoff admitting nonempty S_N. At fixed spatial lattice, bounded L_B can
+make S_N empty for large a_N. The full physical observables and normalized
+correlations must survive the limits; absolute errors are insufficient if
+p_N tends to zero. For example, matching p_N and q_N between a regulator
+and the physical theory with relative normalization requires
+p_N^reg(1-p_N^reg)/[p_N(1-p_N)]→1 and
+|q_N^reg-q_N|/[p_N(1-p_N)]→0 along the diagonal. Then regulated conductance
+collapse transfers. This presupposes physical event identification.
+Finite-lattice gap collapse alone is not a continuum obstruction.
+The target is the actual nontrivial quantum Yang–Mills theory on R^4,
+not solely the classical periodic Abelian embedding or a model QFT.
+
+12. FORMALIZATION INTERFACE (A-TIERABLE, NOT COMPILED)
+Core scalar inputs: τ>0, Δ≥0, M>0, a0>0, D_N>0, D_N→∞,
+0<p_N<1, ε_N=(Ma0/D_N)^(1/4), b_N≥0, q_N≥0,
+q_N≤p_N b_N/ε_N,
+1-exp(-τΔ)≤q_N/[p_N(1-p_N)],
+b_N/[ε_N(1-p_N)]→0.
+Core scalar conclusion: Δ=0.
+Reusable endpoints: GP_OCCUPATION_CONCENTRATION, YM_INDICATOR_CORRELATION_IDENTITY,
+YM_CONDUCTANCE_GAP_UPPER_BOUND, YM_CONDUCTANCE_OBSTRUCTION_EQUIVALENCE,
+NSE_YM_QUANTITATIVE_GAP_COLLAPSE, NSE_YM_POSITIVE_GAP_TRANSFER_OBSTRUCTION.
+The scalar core should be separated from measure theory, spectral theory,
+NSE continuation, quantum observable admission, and the open persistence input.
+No Lean execution, compilation, axiom audit, or repository mutation performed.
+
+13. STATUS AND LIMITATIONS
+B01–B04 follow from AX01 and classical analytic tools.
+B05–B08 follow under AX02–AX03 and, for collapse, O01.
+AX01 is a hypothesis, not a verified NSE counterexample. AX02/AX03 require
+actual quantum continuum identification. O01 remains the decisive new
+physical estimate. The Abelian curvature embedding and inverse Laplacian
+energy do not establish slow physical quantum correlations. A proof of
+collapse for one matched theory is not by itself a proof that no admissible
+gapped Yang–Mills theory can exist for the group, absent uniqueness or a
+universal transfer theorem. The full Millennium conjecture remains open.
+
+FINAL CONDITIONAL ENDPOINT
+AX01 + AX02 + AX03 + O01 ⇒ Δ_G=0.
+B-Tier conditional skeleton complete. A-Tierable scalar implication only;
+no A-Tier-certified physical obstruction.
