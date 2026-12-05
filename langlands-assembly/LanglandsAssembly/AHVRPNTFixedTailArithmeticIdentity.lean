@@ -98,7 +98,8 @@ theorem principalIntegral_succ_sub
       exact_mod_cast (show 0 < N by omega)
     simp [hN0.ne']
   have hadd := intervalIntegral.integral_add_adjacent_intervals hI₁ hI₂
-  linarith only [hadd]
+  rw [hadd]
+  ring
 
 /-- Exact one-step increment of the corrected prime sum. -/
 def correctedIncrement {q : ℕ}
