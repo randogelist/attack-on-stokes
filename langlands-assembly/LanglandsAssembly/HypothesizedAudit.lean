@@ -38,6 +38,28 @@ example : GRAND_RH_PLUS grandRHPlusFamily :=
 example : Nonempty NativeGrandRHPlusBatch :=
   HYPOTHESIZED_NATIVE_ENDPOINTS_AND_GRAND_RH_PLUS
 
+/-- The connected layer reaches the common literal-RH hub. -/
+example : _root_.RiemannHypothesis :=
+  connectedEndpointConsequences.nativeRH
+
+example (X Y : ℕ) : ATierHXY.HXY X Y :=
+  connectedEndpointConsequences.hxy X Y
+
+example : ATierHXY.H00 :=
+  connectedEndpointConsequences.h00
+
+example : ATierCayley.ZetaCayleyZeroLoss :=
+  connectedEndpointConsequences.cayleyZetaZeroLoss
+
+example : ATierCayley.GolPhiCayleySaturation :=
+  connectedEndpointConsequences.cayleySaturation
+
+/-- The complete connected conditional closure is available as one object. -/
+example :
+    Nonempty
+      (ConnectedEndpointConsequences nativeEndpointBatch grandRHPlusFamily) :=
+  HYPOTHESIZED_CONNECTED_ENDPOINTS
+
 /-- The open Langlands lift remains an explicit argument. -/
 example {F : LanglandsFamily}
     (lift : NativeToLanglandsLift nativeEndpointBatch F) :
@@ -53,5 +75,7 @@ example {F : LanglandsFamily}
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINT_BATCH
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_GRAND_RH_PLUS
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINTS_AND_GRAND_RH_PLUS
+#print axioms LanglandsAssembly.Hypothesized.connectedEndpointConsequences
+#print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_CONNECTED_ENDPOINTS
 
 end LanglandsAssembly
