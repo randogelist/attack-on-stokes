@@ -1,0 +1,28 @@
+{
+  "schema": "grand-rh-weighted-fourier-closure-v1",
+  "branch": "langlands-angle",
+  "classification": "PREPARED_CONDITIONAL_SOURCE",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.GrandRHArithmeticSkeletonAudit:leanArts",
+  "worker": "leaner-e-01",
+  "new_module": "LanglandsAssembly.GrandRHFourierClosure",
+  "root": "LanglandsAssembly.GrandRHFourierClosure.GRAND_RH_COMPLETED_FROM_WEIGHTED_L1",
+  "equivalences": [
+    "weightedL1_iff_subexponential",
+    "positiveToeplitz_iff_weightedL1",
+    "hvrTransfer_iff_weightedL1",
+    "circleMoments_iff_weightedL1 (explicit Fourier base and exchange)",
+    "completedRH_iff_automorphicWeightedL1 (explicit analytic conditions)"
+  ],
+  "remaining": [
+    "universal AutomorphicWeightedL1",
+    "exact completed automorphic coverage",
+    "ExponentialTail",
+    "TaylorObstruction",
+    "NoRightZeroTaylorControl and CompletedRightExactness for converse",
+    "CircleFourierBase and DensityFourierExchange for circle moments"
+  ],
+  "native_work_pass": false,
+  "final_certification": false,
+  "new_custom_axioms": 0
+}
