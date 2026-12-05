@@ -39,6 +39,12 @@ Compiler-facing aggregate with deliberately separated evidence layers:
   `DEDEKIND_RH ↔ DedekindCayleyZeroLoss ↔ FamilyCayleyZeroLoss ↔ GRAND_RH_PLUS`,
   exposes every link simultaneously, and derives the endpoint equivalence by
   composition rather than by a separate hidden shortcut.
+* `DedekindGrandRHRiemannChain` distinguishes the unconditional logical shape
+  of the one-way reduction
+  `GRAND_RH_PLUS → RiemannHypothesis` from a genuine fifth equivalence node.
+  The full five-node chain requires an explicit `DedekindRiemannEquivalence`,
+  equivalently a projection to RH plus a reverse `RiemannToDedekindLift`.
+  Once supplied, every fixed A-Tier `HXY X Y` node also joins the chain.
 * `HypothesizedObjects` also contains the five explicit B-Tier native endpoint
   inhabitants used by the conditional `LANGLANDS_COMPLETION` assembly.
 * `GrandRHPlusPackage` supplies one selected abstract Langlands family together
