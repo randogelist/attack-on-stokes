@@ -13,8 +13,12 @@ axiom, RH premise, or reconstruction input is used to construct the provider. -/
 
 private theorem responsePoint_continuous (X : ℕ) :
     Continuous (responsePoint X) := by
-  unfold responsePoint point
-  fun_prop
+  have he : responsePoint X = fun t : ℝ =>
+      (((1 / 2 : ℝ) + width X : ℝ) : ℂ) + (t : ℂ) * Complex.I := by
+    funext t
+    apply Complex.ext <;> simp [responsePoint, point, Complex.mul_re, Complex.mul_im]
+  rw [he]
+  exact continuous_const.add (Complex.continuous_ofReal.mul continuous_const)
 
 private theorem responsePoint_re_pos (X : ℕ) (t : ℝ) :
     0 < (responsePoint X t).re := by
@@ -34,9 +38,8 @@ private theorem finitePrimeSum_continuous {q : ℕ}
     exact continuous_const
   · simp only [LSeries.term_of_ne_zero h]
     have hn' : (n : ℂ) ≠ 0 := by exact_mod_cast h
-    letI : NeZero (n : ℂ) := ⟨hn'⟩
     exact continuous_const.div₀
-      ((Complex.continuous_const_cpow (n : ℂ)).comp (responsePoint_continuous X))
+      ((responsePoint_continuous X).const_cpow (Or.inl hn'))
       (fun t => Complex.cpow_ne_zero_iff.mpr (.inl hn'))
 
 private theorem principalCorrection_continuous (X : ℕ) :
@@ -81,9 +84,8 @@ private theorem principalCorrection_continuous (X : ℕ) :
       intro u hu
       rw [uIoc_of_le hX1] at hu
       have hu0 : 0 < u := zero_lt_one.trans hu.1
-      letI : NeZero (u : ℂ) := ⟨Complex.ofReal_ne_zero.mpr hu0.ne'⟩
-      exact (Complex.continuous_const_cpow (u : ℂ)).comp
-        (responsePoint_continuous X).neg
+      exact (responsePoint_continuous X).neg.const_cpow
+        (Or.inl (Complex.ofReal_ne_zero.mpr hu0.ne'))
 
 private theorem correctedPrimeSum_continuous {q : ℕ}
     (χ : DirichletCharacter ℂ q) (X : ℕ) :
@@ -112,7 +114,8 @@ private theorem digamma_continuousAt_of_re_pos (z : ℂ) (hz : 0 < z.re) :
     hG.analyticAt (hopen.mem_nhds hz)
   have hc : ContinuousAt (fun w : ℂ => deriv Complex.Gamma w / Complex.Gamma w) z :=
     ha.deriv.continuousAt.div ha.continuousAt (Complex.Gamma_ne_zero_of_re_pos hz)
-  simpa only [Complex.digamma_def, logDeriv_apply] using hc
+  change ContinuousAt (fun w : ℂ => deriv Complex.Gamma w / Complex.Gamma w) z
+  exact hc
 
 private theorem completionCorrection_continuous {q : ℕ}
     (χ : DirichletCharacter ℂ q) (X : ℕ) :
@@ -132,7 +135,10 @@ private theorem completionCorrection_continuous {q : ℕ}
       rw [show (2 : ℂ) = ((2 : ℝ) : ℂ) by norm_num, Complex.div_ofReal_re,
         Complex.add_re]
       positivity
-    exact (digamma_continuousAt_of_re_pos _ hpos).comp ha.continuousAt
+    exact ContinuousAt.comp'
+      (f := fun u : ℝ => (responsePoint X u + parity) / 2)
+      (g := Complex.digamma) (x := t)
+      (digamma_continuousAt_of_re_pos _ hpos) ha.continuousAt
   have hi : Continuous (fun t => (responsePoint X t)⁻¹) :=
     (responsePoint_continuous X).inv₀ (fun t h => by
       have hh := congrArg Complex.re h
@@ -338,7 +344,7 @@ theorem COMPACT_TEST_L1_LE_OPERATOR_NORM (r : ℝ → ℝ) (hr : Continuous r)
       rw [heval]
       apply mul_le_mul_of_nonneg_left _ Real.pi_pos.le
       exact (le_abs_self (L g)).trans (by simpa only [Real.norm_eq_abs] using hop)
-    exact hcut.trans (hi.trans (add_le_add_right hupper _))
+    exact hcut.trans (hi.trans (add_le_add hupper le_rfl))
   have hw0 : 0 ≤ ∫ t, w t := integral_nonneg (compactCutoff_nonneg T)
   by_contra hbad
   have hgap : 0 < localL1 r T - Real.pi * ‖L‖ :=
