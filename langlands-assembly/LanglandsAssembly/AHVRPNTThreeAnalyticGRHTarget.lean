@@ -1,4 +1,5 @@
 import LanglandsAssembly.AHVRPNTFourAnalyticGRHTarget
+import LanglandsAssembly.AHVRPNTOnlyAxiomAssembly
 import LanglandsAssembly.AHVRPNTSharpCutoffDuality
 
 set_option autoImplicit false
