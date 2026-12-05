@@ -28,7 +28,7 @@ private theorem unitMultiplier_memLp (μ : Measure ℂ) (g : ℂ → ℂ)
     (hg : AEStronglyMeasurable g μ) (hu : ∀ᵐ z ∂μ, ‖g z‖ = 1)
     (f : CircleHilbert μ) :
     MemLp (fun z => g z * f z) 2 μ := by
-  apply f.memLp.congr_norm (hg.mul f.aestronglyMeasurable)
+  apply (Lp.memLp f).congr_norm (hg.mul (Lp.aestronglyMeasurable f))
   filter_upwards [hu] with z hz
   simp [norm_mul, hz]
 
@@ -120,12 +120,13 @@ def conjugateIsometry (μ : Measure ℂ) (h : ∀ᵐ z ∂μ, ‖z‖ = 1) :
 theorem coordinateIsometry_coe (μ : Measure ℂ) (h : ∀ᵐ z ∂μ, ‖z‖ = 1)
     (f : CircleHilbert μ) :
     ⇑(coordinateIsometry μ h f) =ᵐ[μ] fun z => z * f z :=
-  unitMultiplier_coe μ _ _ _ f
+  unitMultiplier_coe μ (fun z => z) (coordinate_aemeasurable μ) h f
 
 theorem conjugateIsometry_coe (μ : Measure ℂ) (h : ∀ᵐ z ∂μ, ‖z‖ = 1)
     (f : CircleHilbert μ) :
     ⇑(conjugateIsometry μ h f) =ᵐ[μ] fun z => star z * f z :=
-  unitMultiplier_coe μ _ _ _ f
+  unitMultiplier_coe μ (fun z => star z) (conjugate_aemeasurable μ)
+    (conjugate_onCircle μ h) f
 
 theorem coordinate_conjugate_cancel (μ : Measure ℂ)
     (h : ∀ᵐ z ∂μ, ‖z‖ = 1) (f : CircleHilbert μ) :
@@ -145,8 +146,8 @@ def circleUnitary (μ : Measure ℂ) (h : ∀ᵐ z ∂μ, ‖z‖ = 1) :
 theorem circleUnitary_coe (μ : Measure ℂ) (h : ∀ᵐ z ∂μ, ‖z‖ = 1)
     (f : CircleHilbert μ) :
     ⇑(circleUnitary μ h f) =ᵐ[μ] fun z => z * f z := by
-  unfold circleUnitary
-  rw [LinearIsometryEquiv.coe_ofSurjective]
+  have he : circleUnitary μ h f = coordinateIsometry μ h f := rfl
+  rw [he]
   exact coordinateIsometry_coe μ h f
 
 private theorem circlePower_memLp {c : ℕ → ℂ} {b : ℝ}
