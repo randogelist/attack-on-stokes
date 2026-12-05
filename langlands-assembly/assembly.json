@@ -33,6 +33,24 @@
     "audit": "LanglandsAssembly.ATierHXYAudit",
     "current_adapter_revision_native_work_pass": false
   },
+  "dedekind_grand_rh_bridge": {
+    "dedekind_endpoint_package_axiom": "LanglandsAssembly.Hypothesized.dedekindRHEndpointPackage",
+    "dedekind_endpoint": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_RH",
+    "bridge_package_axiom": "LanglandsAssembly.Hypothesized.dedekindGrandRHBridgePackage",
+    "reduced_middle_node": "LanglandsAssembly.DedekindGrandRHCayleyBridge",
+    "selected_middle_witness": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE",
+    "conditional_equivalence": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_GRAND_RH_PLUS_IFF_DEDEKIND_RH",
+    "generic_routes": [
+      "LanglandsAssembly.PositiveDedekindCayleyReduction",
+      "LanglandsAssembly.DedekindRealPartZeroCover",
+      "LanglandsAssembly.DedekindExactZeroCover",
+      "LanglandsAssembly.FinitePositiveDedekindCayleyDecomposition"
+    ],
+    "reverse_route": "LanglandsAssembly.DedekindSubfamilyEmbedding",
+    "strengthening_module": "LanglandsAssembly.DedekindGrandRHStrengthening",
+    "audit": "LanglandsAssembly.DedekindGrandRHBridgeAudit",
+    "current_revision_native_work_pass": false
+  },
   "previous_native_work_check": {
     "source_commit": "3f00b02698e3eef9b7f9bc60fb0b7a50435b5146",
     "scheduler_repository": "randogelist/test",
@@ -45,14 +63,17 @@
     "LanglandsAssembly.HVRBernsteinGrowth",
     "LanglandsAssembly.HVRPositiveResolvent",
     "LanglandsAssembly.PrincipalAHVR",
-    "LanglandsAssembly.PrincipalAHVRPNT"
+    "LanglandsAssembly.PrincipalAHVRPNT",
+    "LanglandsAssembly.DEDEKIND_RH"
   ],
   "hypothesized_axioms": [
     "LanglandsAssembly.Hypothesized.qqrhIdentification",
     "LanglandsAssembly.Hypothesized.hvrBernsteinGrowth",
     "LanglandsAssembly.Hypothesized.hvrPositiveResolvent",
     "LanglandsAssembly.Hypothesized.principalAHVR",
-    "LanglandsAssembly.Hypothesized.principalAHVRPNT"
+    "LanglandsAssembly.Hypothesized.principalAHVRPNT",
+    "LanglandsAssembly.Hypothesized.dedekindRHEndpointPackage",
+    "LanglandsAssembly.Hypothesized.dedekindGrandRHBridgePackage"
   ],
   "batch": "LanglandsAssembly.Hypothesized.nativeEndpointBatch",
   "batch_witness": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_NATIVE_ENDPOINT_BATCH",
