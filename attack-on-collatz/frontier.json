@@ -14,8 +14,8 @@
     ]
   },
   "package": "attack-on-collatz",
-  "native_target": "+AttackOnCollatz.DynamicsClosure:leanArts",
-  "root": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_finite_dynamics",
+  "native_target": "+AttackOnCollatz.ArithmeticClosure:leanArts",
+  "root": "AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_finite_budgets",
   "foundation": {
     "lean": "leanprover/lean4:v4.33.0",
     "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
@@ -40,12 +40,12 @@
     },
     {
       "id": "M3",
-      "target": "Exact prime kernel reindexing, variance bound, weight normalization and RH adapters",
-      "status": "ARITHMETIC_WINDOW_BUDGET_B_TIER_KERNEL_SOURCE_CANDIDATE"
+      "target": "ArithmeticBudgetAbsorption and exact RH-to-arithmetic providers",
+      "status": "FINITE_VARIANCE_NORMALIZATION_PROOF_CANDIDATES_SCALAR_ABSORPTION_OPEN"
     }
   ],
   "evidence": {
-    "source": "PREPARED_PERIODICITY_ARITHMETIC_WINDOW_NOT_COMPILED",
+    "source": "PREPARED_FINITE_BUDGETS_NOT_COMPILED",
     "native_work": "EARLIER_REVISION_FAILED_NEW_REVISION_UNTESTED",
     "final_certification": "NONE",
     "database_admission": "NONE",
@@ -73,15 +73,18 @@
     ]
   },
   "latest_observed_submission": {
-    "id": "collatz-frontier-dynamics-7ae31fd-e04-r2",
-    "source": "7ae31fd777effdff0753fbb340c7ec31d20337f2",
+    "id": "collatz-frontier-aggregate-08e30cd-e04-r3",
+    "source": "08e30cd77b1cd4f6141bb41423930ac6b1eb0907",
     "worker": "leaner-e-04",
-    "target": "+AttackOnCollatz.DynamicsClosure:leanArts",
-    "scheduler_commit": "9fbe57ef96cec174440ec742e9f65082cef61358",
+    "target": "+AttackOnCollatz:leanArts",
+    "scheduler_commit": "6f528e60bc4b3ceda17151b07ad952bf47e7d318",
     "evidence": "SUBMITTED_NO_RESULT_OBSERVED"
   },
   "additional_candidate_modules": [
     "AttackOnCollatz.BalancedPeriodicity",
-    "AttackOnCollatz.ArithmeticWindow"
+    "AttackOnCollatz.ArithmeticWindow",
+    "AttackOnCollatz.ArithmeticFinite",
+    "AttackOnCollatz.WindowVariance",
+    "AttackOnCollatz.ArithmeticClosure"
   ]
 }
