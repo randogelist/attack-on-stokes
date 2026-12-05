@@ -158,8 +158,7 @@ theorem weightedCount_eq_modeSum (N : ℕ) :
         ∑ p ∈ primesBelow N,
           if (N - p).Prime then pairWeight p (N - p) else 0 := by
       unfold weightedCount
-      rw [hf, Finset.sum_filter]
-      rfl
+      rw [hf, Finset.sum_filter] <;> rfl
     _ = _ := by
       apply Finset.sum_congr rfl
       intro p hp
