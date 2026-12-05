@@ -1,0 +1,11 @@
+import LanglandsAssembly.GrandRHNativePrimeMomentReceiving
+
+set_option autoImplicit false
+noncomputable section
+
+namespace LanglandsAssembly
+
+#print axioms LanglandsAssembly.GrandRHNativePrimeMomentReceiving.GRAND_RH_COMPLETED_FROM_WEIGHTED_L2_AND_PRIME_MOMENT
+#print axioms LanglandsAssembly.GrandRHNativePrimeMomentReceiving.GRAND_RH_COMPLETED_FROM_AAUR_AND_PRIME_MOMENT
+
+end LanglandsAssembly

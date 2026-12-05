@@ -1,0 +1,40 @@
+{
+  "classification": "SOFT_A_TIER_EXACT_PLSI_REPLACEMENT_SPINE_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.SoftATierExactPLSIReplacementSpine",
+  "audit": "LanglandsAssembly.SoftATierExactPLSIReplacementSpineAudit",
+  "pivot": "GRAND_RH_PLUS exactProjectLanglandsFamily",
+  "reverse_frontier": [
+    "DedekindSubfamilyEmbedding publishedTRCMDedekindFamily exactProjectLanglandsFamily",
+    "GrandSubfamilyEmbedding exactProjectLanglandsFamily exactMasterBridgePackage.universalFamily",
+    "GlobalZeroDominationByLocalSatake exactProjectLanglandsFamily exactMasterBridgePackage.satake"
+  ],
+  "normalized_equivalent_nodes": [
+    "published TR/CM DEDEKIND_RH",
+    "UNIVERSAL_RH_PLUS",
+    "universal PLSI conservation",
+    "global PLSI conservation",
+    "AHVRPNT universal resolvent exhaustion",
+    "arithmetic GRAND_RH",
+    "FiniteArithmeticBound",
+    "RAMANUJAN_GL",
+    "local PLSI conservation",
+    "global-local PLSI conservation",
+    "FamilyAllSlopeQQRH",
+    "FamilyCofinalSlopeQQRH",
+    "FamilyCayleyZeroLoss",
+    "FamilyCayleySaturation",
+    "FamilyCayleyUnitEnergyPreservation",
+    "inverse-energy closure",
+    "Hardy approximation",
+    "Gram closure",
+    "Jensen closure"
+  ],
+  "anchor_constructor": "LanglandsAssembly.SoftATierExactPLSIReplacementSpine.ReplacementAnchor",
+  "anchor_normalizer": "LanglandsAssembly.SoftATierExactPLSIReplacementSpine.grandRHPlusOfAnchor",
+  "master_reconstructor": "LanglandsAssembly.SoftATierExactPLSIReplacementSpine.formalPropertiesOfAnchor",
+  "selected_reverse_conditions_asserted": false,
+  "target_nodes_stored_in_reverse_conditions": false,
+  "native_work_pass": false,
+  "final_certification": false
+}

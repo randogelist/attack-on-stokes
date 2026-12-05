@@ -1,0 +1,20 @@
+{
+  "classification": "SOFT_A_TIER_CHARACTERWISE_SHARP_EXACT_MASTER_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.SoftATierCharacterwiseSharpExactMaster",
+  "audit": "LanglandsAssembly.SoftATierCharacterwiseSharpExactMasterAudit",
+  "characterwise_root": "AHVRPNTATierToSharp.CharacterwiseSharpAHVRPNTEndpoint",
+  "sharp_reconstruction": "derived by AHVRPNT_SHARP_OF_CHARACTERWISE_A_TIER_ENDPOINT",
+  "standalone_ahvrpnt_unconditional_required_by_characterwise_route": false,
+  "family_alignment": "SoftATierSharpExactFamilyAlignment.SharpToExactAlignment",
+  "family_alignment_asserted": false,
+  "alternative_anchor": "RAMANUJAN_GL via PrimeWindowPositiveCayleySatakeGramReduction",
+  "prime_window_reduction_asserted": false,
+  "derived_target": "SoftATierExactPLSIMasterClosure.FormalProperties",
+  "target_nodes_stored_in_input_packages": false,
+  "native_work_pass": false,
+  "final_certification": false,
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1
+}

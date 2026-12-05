@@ -1,0 +1,34 @@
+{
+  "schema": "plsi-axiomatic-master-v1",
+  "branch": "langlands-angle",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.PLSIAxiomaticMaster:leanArts",
+  "base_source": "64f90fe5a5193a69d960d70c9faad1ff1ea9b99d",
+  "classification": "SOFT_A_TIER_CONDITIONAL_CANDIDATE",
+  "new_axiom_declarations": 0,
+  "native_work_pass": false,
+  "final_certification": false,
+  "prior_plsi_pass": {
+    "source": "7813d0e7835f4bc640924bcb81573b206489e788",
+    "run": 47526253353,
+    "job": 145693405602
+  },
+  "roots": [
+    "PLSI_HVR_LANGLANDS_RAMANUJAN_MASTER_EQUIVALENCE",
+    "REGISTERED_PLSI_AXIOMATIC_MASTER_CLOSURE",
+    "AHVRPNT_EXHAUSTION_IFF_GLOBAL_PLSI",
+    "PLSI_IFF_FINITE_PRIME_LAGUERRE_BOUND"
+  ],
+  "open": [
+    "HVRSatakeCofinalTransport",
+    "CentralCharacterUnitary actual data",
+    "ResolventDecomposition",
+    "AHVRPNTFamilyExtension",
+    "WeightedArithmeticReadout",
+    "AHVRPNTUniversalResolventExhaustion",
+    "ArithmeticPLSIAlignment",
+    "GrandRHArithmeticSkeleton.EquivalenceConditions",
+    "exact family coverage",
+    "existing full Cayley conditions"
+  ]
+}

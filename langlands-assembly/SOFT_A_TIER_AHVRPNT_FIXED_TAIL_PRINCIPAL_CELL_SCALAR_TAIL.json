@@ -1,0 +1,26 @@
+{
+  "classification": "SOFT_A_TIER_AHVRPNT_FIXED_TAIL_PRINCIPAL_CELL_SCALAR_TAIL_NOT_FULL_FIXED_TAIL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.AHVRPNTFixedTailPrincipalCellTail",
+  "audit": "LanglandsAssembly.AHVRPNTFixedTailPrincipalCellTailAudit",
+  "closed_components": [
+    "uniform compact-abscissa principal-cell term comparison",
+    "finite p-series tail bounded by an improper integral",
+    "improper rpow integral bounded by frozen tailRate",
+    "finite principal-cell scalar tail bounded by principalCellTailCoefficient * tailRate"
+  ],
+  "fixed_tail_target_closed": false,
+  "remaining_fixed_tail_work": [
+    "convert the height-uniform scalar cell tail to compact-height localL1",
+    "identify the boundaryAbelBlock with the boundary contribution to fixedResponse Y - fixedResponse X",
+    "combine boundary and principal tails",
+    "handle finite initial cutoffs X=0,1",
+    "assemble FixedAbscissaTailControl"
+  ],
+  "custom_axioms_added": false,
+  "native_work_pass": false,
+  "final_certification": false,
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1
+}

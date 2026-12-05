@@ -1,0 +1,33 @@
+{
+  "schema": "grand-rh-native-aaur-v1",
+  "branch": "langlands-angle",
+  "classification": "PREPARED_CONDITIONAL_SOURCE",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.GrandRHArithmeticSkeletonAudit:leanArts",
+  "worker": "leaner-e-01",
+  "new_module": "LanglandsAssembly.GrandRHNativeAAUR",
+  "corrected_fourier_gap_proofs": "ca0a2d0d56341ef6fe9bb10ea01e663763c366a9",
+  "root": "LanglandsAssembly.GrandRHNativeAAUR.GRAND_RH_COMPLETED_FROM_AAUR",
+  "derived": [
+    "unitMultiplierIsometry",
+    "circleUnitary",
+    "inner_circlePower",
+    "aaurWitness_of_circleMoments",
+    "aaur_iff_weightedL2",
+    "aaurResolvent_hasSum",
+    "aaurScalarResolvent_hasSum",
+    "completedRH_iff_automorphicAAUR"
+  ],
+  "remaining": [
+    "universal AutomorphicAAUR or equivalent WeightedL2",
+    "CompletedData",
+    "ExactCompletedCoverage",
+    "ExponentialTail",
+    "TaylorObstruction",
+    "NoRightZeroTaylorControl and CompletedRightExactness for converse",
+    "native compile verification"
+  ],
+  "native_work_pass": false,
+  "final_certification": false,
+  "new_custom_axioms": 0
+}

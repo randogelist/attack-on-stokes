@@ -1,0 +1,29 @@
+{
+  "schema": "grand-rh-native-circle-l2-v1",
+  "branch": "langlands-angle",
+  "classification": "PREPARED_CONDITIONAL_SOURCE",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.GrandRHArithmeticSkeletonAudit:leanArts",
+  "worker": "leaner-e-01",
+  "new_module": "LanglandsAssembly.GrandRHNativeCircle",
+  "corrected_transport": "complex-real coercion in norm_le_of_pairPositive",
+  "root": "LanglandsAssembly.GrandRHNativeCircle.GRAND_RH_COMPLETED_FROM_WEIGHTED_L2",
+  "new_equivalences": [
+    "weightedL2_iff_subexponential",
+    "weightedL2_iff_weightedL1",
+    "positiveToeplitz_iff_weightedL2",
+    "completedRH_iff_automorphicWeightedL2 (analytic conditions)"
+  ],
+  "native_circle_base": "nativeCircleFourierBase",
+  "remaining": [
+    "universal AutomorphicWeightedL2",
+    "ExactCompletedCoverage",
+    "ExponentialTail",
+    "TaylorObstruction",
+    "DensityFourierExchange for circle moments",
+    "NoRightZeroTaylorControl and CompletedRightExactness for converse"
+  ],
+  "native_work_pass": false,
+  "final_certification": false,
+  "new_custom_axioms": 0
+}

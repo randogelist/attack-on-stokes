@@ -1,0 +1,12 @@
+import LanglandsAssembly.GrandRHHVRPacketSubexponentialBridge
+
+set_option autoImplicit false
+noncomputable section
+
+namespace LanglandsAssembly
+
+#print axioms LanglandsAssembly.GrandRHHVRPacketSubexponentialBridge.subexponential_of_HVRPacketReadout
+#print axioms LanglandsAssembly.GrandRHHVRPacketSubexponentialBridge.automorphicWeightedL2_of_HVRPacketReadout
+#print axioms LanglandsAssembly.GrandRHHVRPacketSubexponentialBridge.GRAND_RH_COMPLETED_FROM_HVR_PACKET_READOUT
+
+end LanglandsAssembly

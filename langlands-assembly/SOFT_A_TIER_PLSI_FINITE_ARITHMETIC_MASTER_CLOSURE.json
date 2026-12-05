@@ -1,0 +1,46 @@
+{
+  "classification": "SOFT_A_TIER_PLSI_FINITE_ARITHMETIC_MASTER_CLOSURE_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "stage_1": "+LanglandsAssembly.SoftATierPLSIMasterClosure:leanArts",
+  "stage_2": "+LanglandsAssembly.SoftATierPLSIMasterClosureAudit:leanArts",
+  "dependency": "stage_2_after_stage_1_success",
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1,
+  "anchor_routes": [
+    "selected-family DEDEKIND_RH",
+    "AHVRPNT universal resolvent exhaustion",
+    "finite prime-Laguerre arithmetic bound"
+  ],
+  "equivalent_nodes": [
+    "selected-family DEDEKIND_RH",
+    "UNIVERSAL_RH_PLUS",
+    "GRAND_RH_PLUS",
+    "universal global PLSI conservation",
+    "Langlands-family global PLSI conservation",
+    "AHVRPNT universal resolvent exhaustion",
+    "arithmetic GRAND_RH",
+    "finite prime-Laguerre arithmetic bound",
+    "joint global-local PLSI conservation",
+    "GRAND_RH_PLUS and finite-place RAMANUJAN_GL"
+  ],
+  "derived_investigation_nodes": [
+    "FamilyAllSlopeQQRH",
+    "FamilyCofinalSlopeQQRH",
+    "FamilyCayleyZeroLoss",
+    "FamilyCayleySaturation",
+    "FamilyCayleyUnitEnergyPreservation",
+    "finite-place RAMANUJAN_GL",
+    "local PLSI conservation"
+  ],
+  "visible_custom_inputs": [
+    "PotentiallyATierableUniversalClosure.selectedFullEquivalenceConditions",
+    "ATierableAxiomEndpoints.A_TIERABLE_HVR_RESOLVENT_ENDPOINT",
+    "ATierableAxiomEndpoints.A_TIERABLE_PRINCIPAL_AHVR_ENDPOINT",
+    "ATierableAxiomEndpoints.A_TIERABLE_PRINCIPAL_AHVRPNT_ENDPOINT",
+    "SoftATierPLSIMasterClosure.masterBridgePackage"
+  ],
+  "target_nodes_stored_in_master_bridge_package": false,
+  "unconditional_proof_claimed": false,
+  "evidence_scope": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION"
+}

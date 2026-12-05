@@ -1,0 +1,15 @@
+import LanglandsAssembly.GrandRHHVRCayleyKernelBridge
+
+set_option autoImplicit false
+noncomputable section
+
+namespace LanglandsAssembly
+
+#print axioms LanglandsAssembly.GrandRHHVRCayleyKernelBridge.centeredCayleyPairAverage_eq_pairTraceFromSquare
+#print axioms LanglandsAssembly.GrandRHHVRCayleyKernelBridge.pairTraceFromSquare_neg_scale_div
+#print axioms LanglandsAssembly.GrandRHHVRCayleyKernelBridge.centeredCayleyPairAverage_eq_hvrMobiusTrace
+#print axioms LanglandsAssembly.GrandRHHVRCayleyKernelBridge.hvrKernelShape_eq_one_sub_trace_sq
+#print axioms LanglandsAssembly.GrandRHHVRCayleyKernelBridge.real_hvrMobiusTrace_mem_Icc
+#print axioms LanglandsAssembly.GrandRHHVRCayleyKernelBridge.real_hvrKernel_mem_Icc
+
+end LanglandsAssembly

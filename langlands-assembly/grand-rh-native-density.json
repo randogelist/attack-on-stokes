@@ -1,0 +1,33 @@
+{
+  "schema": "grand-rh-native-density-exchange-v1",
+  "branch": "langlands-angle",
+  "classification": "PREPARED_CONDITIONAL_SOURCE",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.GrandRHArithmeticSkeletonAudit:leanArts",
+  "worker": "leaner-e-01",
+  "new_module": "LanglandsAssembly.GrandRHNativeDensity",
+  "derived": [
+    "circleSeries_continuousOn",
+    "circleDensity_aemeasurable",
+    "harmonic_hasSum",
+    "densityCorrection_integral",
+    "densityExpansion_native",
+    "densityMoment_native",
+    "circleMomentWitness_native",
+    "circleMoments_iff_weightedL2_native"
+  ],
+  "root": "LanglandsAssembly.GrandRHNativeDensity.GRAND_RH_COMPLETED_FROM_CIRCLE_MOMENTS",
+  "removed_external_interface": "DensityFourierExchange for the native circle route (source only, build pending)",
+  "remaining": [
+    "actual AutomorphicCircleMoments or equivalent universal WeightedL2",
+    "ExactCompletedCoverage",
+    "CompletedData",
+    "ExponentialTail",
+    "TaylorObstruction",
+    "NoRightZeroTaylorControl and CompletedRightExactness for converse",
+    "L2 multiplication and resolvent construction"
+  ],
+  "native_work_pass": false,
+  "final_certification": false,
+  "new_custom_axioms": 0
+}

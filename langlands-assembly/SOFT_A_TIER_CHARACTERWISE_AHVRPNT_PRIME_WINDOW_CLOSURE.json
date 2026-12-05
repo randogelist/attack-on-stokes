@@ -1,0 +1,16 @@
+{
+  "classification": "SOFT_A_TIER_CHARACTERWISE_AHVRPNT_PRIME_WINDOW_CLOSURE_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.SoftATierCharacterwiseAHVRPNTPrimeWindowClosure",
+  "audit": "LanglandsAssembly.SoftATierCharacterwiseAHVRPNTPrimeWindowClosureAudit",
+  "forward_root": "AHVRPNTATierToSharp.CharacterwiseSharpAHVRPNTEndpoint",
+  "forward_result": "AHVRPNTSharpCutoff.AHVRPNT_UNCONDITIONAL",
+  "standalone_sharp_axiom_required_by_generic_route": false,
+  "replacement_root": "PrimeWindowPositiveCayleySatakeGramReduction",
+  "replacement_anchor": "RAMANUJAN_GL",
+  "shared_result": "AHVRPNTSharpCutoff.MasterConclusions",
+  "inputs_asserted": false,
+  "target_nodes_stored_in_inputs": false,
+  "native_work_pass": false,
+  "final_certification": false
+}

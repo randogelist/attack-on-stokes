@@ -1,0 +1,31 @@
+{
+  "classification": "SOFT_A_TIER_EXACT_PLSI_NATIVE_LOCAL_CLOSURES_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.SoftATierExactPLSINativeLocalClosures",
+  "audit": "LanglandsAssembly.SoftATierExactPLSINativeLocalClosuresAudit",
+  "closed_local_interfaces": [
+    "AutomorphicCircleMoments iff AutomorphicWeightedL2 without DensityFourierExchange",
+    "Satake radial displacement implies balanced-moment excess with fixed k=1",
+    "SatakeRadialCompleteness implies SatakeBalancedMomentCompleteness without amplification provider"
+  ],
+  "native_fourier_core_nodes": [
+    "AutomorphicWeightedL1",
+    "AutomorphicWeightedL2",
+    "AutomorphicPositiveToeplitz",
+    "AutomorphicHVRTransfer using registered Bernstein HVR",
+    "AutomorphicCircleMoments"
+  ],
+  "remaining_global_conditions": [
+    "SatakeRadialCompleteness",
+    "completed-L data, right-zero exactness, and exact coverage",
+    "exact global arithmetic and cross-family providers retained by ExactMasterBridgePackage"
+  ],
+  "selected_density_exchange_asserted": false,
+  "selected_radial_amplification_asserted": false,
+  "target_rh_or_ramanujan_nodes_stored_in_local_package": false,
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1,
+  "native_work_pass": false,
+  "final_certification": false
+}

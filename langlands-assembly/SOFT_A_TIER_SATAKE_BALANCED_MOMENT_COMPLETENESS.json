@@ -1,0 +1,29 @@
+{
+  "classification": "SOFT_A_TIER_SATAKE_BALANCED_MOMENT_COMPLETENESS_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.SoftATierExactPLSIBalancedMomentCompleteness",
+  "audit": "LanglandsAssembly.SoftATierExactPLSIBalancedMomentCompletenessAudit",
+  "local_amplification_module": "LanglandsAssembly.SoftATierExactPLSIBalancedMomentAmplification",
+  "local_amplification_audit": "LanglandsAssembly.SoftATierExactPLSIBalancedMomentAmplificationAudit",
+  "pivot": "GRAND_RH_PLUS exactProjectLanglandsFamily",
+  "positive_local_object": "satakeBalancedPowerMass",
+  "ramanujan_baseline": "2 * rank",
+  "power_one_identity": "satakeBalancedPowerMass S 1 = 2 * rank + sum_j (|alpha_j| - |alpha_j|^-1)^2",
+  "condition": "every selected off-critical global zero forces strict excess of one selected local balanced power mass over 2 * rank",
+  "radial_factorization": {
+    "global_condition": "SatakeRadialCompleteness",
+    "local_amplification": "proved theorem with k = 1",
+    "result": "SatakeBalancedMomentCompleteness"
+  },
+  "derived_equivalences": [
+    "GRAND_RH_PLUS iff RAMANUJAN_GL",
+    "FiniteArithmeticBound iff RAMANUJAN_GL",
+    "AHVRPNTUniversalResolventExhaustion iff RAMANUJAN_GL"
+  ],
+  "interpretation": "positive Gram-style moment growth without signed Satake power-trace cancellation",
+  "selected_global_completeness_asserted": false,
+  "local_amplification_is_custom_axiom": false,
+  "target_nodes_stored_in_condition": false,
+  "native_work_pass": false,
+  "final_certification": false
+}

@@ -1,0 +1,35 @@
+{
+  "classification": "SOFT_A_TIER_AHVRPNT_PRIME_WINDOW_SATAKE_GRAM_REDUCTION_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.SoftATierAHVRPNTPrimeWindowSatakeGramReduction",
+  "audit": "LanglandsAssembly.SoftATierAHVRPNTPrimeWindowSatakeGramReductionAudit",
+  "prime_window_inequality": "0 <= cayleyDefect(Re rho) <= remainder_X + sum_{v in support_X} weight_X(v) * satakeBalancedEnergy(S_v)",
+  "positivity": {
+    "weights_nonnegative": true,
+    "remainder_nonnegative": true,
+    "remainder_arbitrarily_small": true,
+    "local_energy": "sum_j (|alpha_j| - |alpha_j|^-1)^2"
+  },
+  "normal_forms": [
+    "PositiveCayleySatakeGramReduction -> PrimeWindowPositiveCayleySatakeGramReduction",
+    "PrimeWindowPositiveCayleySatakeGramReduction -> AsymptoticPositiveCayleySatakeGramReduction"
+  ],
+  "derived_reverse": "RAMANUJAN_GL -> GRAND_RH_PLUS",
+  "sharp_cutoff_replacement_nodes": [
+    "PrimitiveDirichletGRH",
+    "FiniteDirichletFactorizationGRH",
+    "selected DEDEKIND_RH",
+    "GRAND_RH_PLUS",
+    "UNIVERSAL_RH_PLUS",
+    "global PLSI conservation",
+    "universal PLSI conservation",
+    "local PLSI conservation",
+    "global-local PLSI conservation",
+    "RAMANUJAN_GL"
+  ],
+  "ramanujan_reconstructs_master_conclusions": true,
+  "selected_prime_window_reduction_asserted": false,
+  "target_nodes_stored_in_reduction": false,
+  "native_work_pass": false,
+  "final_certification": false
+}

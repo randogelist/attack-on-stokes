@@ -1,0 +1,21 @@
+{
+  "classification": "SOFT_A_TIER_SHARP_EXACT_FAMILY_ALIGNMENT_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.SoftATierSharpExactFamilyAlignment",
+  "audit": "LanglandsAssembly.SoftATierSharpExactFamilyAlignmentAudit",
+  "source_family": "AHVRPNTSharpCutoff selected Langlands family",
+  "target_family": "ExactATierableEndpointReuseAssembly exactProjectLanglandsFamily",
+  "minimal_alignment": "LanglandsZeroEmbedding exactLanglandsFamily sharpLanglandsFamily",
+  "transport_direction": "sharp GRAND_RH_PLUS -> exact GRAND_RH_PLUS",
+  "derived_endpoint": "REGISTERED_SHARP_CUTOFF_TO_EXACT_MASTER",
+  "standing_input": "AHVRPNTSharpCutoff.ahvrpntUnconditional",
+  "selected_alignment_asserted": false,
+  "grand_rh_stored_in_alignment": false,
+  "exact_master_target_stored_in_alignment": false,
+  "optional_two_sided_alignment": "SharpExactBiAlignment",
+  "native_work_pass": false,
+  "final_certification": false,
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1
+}

@@ -1,0 +1,19 @@
+{
+  "classification": "SOFT_A_TIER_AHVRPNT_FIXED_TAIL_FROM_TWO_NATIVE_EVENTUAL_CONTROL",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.AHVRPNTFixedTailFromTwo",
+  "audit": "LanglandsAssembly.AHVRPNTFixedTailFromTwoAudit",
+  "constructed_provider": "FixedAbscissaTailControlFromTwo",
+  "native_provider": "nativeFixedAbscissaTailControlFromTwo",
+  "downstream_closure": "SUBPOLYNOMIAL_SUM_TO_FIXED_ABSCISSA_CAUCHY_FROM_TWO",
+  "family_target": "FIXED_TAIL_FROM_TWO_TARGET_NATIVE",
+  "starting_cutoff": 2,
+  "old_all_cutoff_fixed_tail_asserted": false,
+  "initial_cutoffs_required_by_cauchy": false,
+  "custom_axioms_added": false,
+  "native_work_pass": false,
+  "final_certification": false,
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1
+}

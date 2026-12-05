@@ -1,0 +1,32 @@
+{
+  "schema": "grand-rh-arithmetic-skeleton-v1",
+  "branch": "langlands-angle",
+  "goal": "GRAND_RH_ALL_STANDARD_UNITARY_CUSPIDAL_AUTOMORPHIC_L_FUNCTIONS",
+  "classification": "PREPARED_CONDITIONAL_SOURCE_NOT_NATIVE_VERIFIED",
+  "package": "langlands-assembly",
+  "source_target": "+LanglandsAssembly.GrandRHArithmeticSkeleton:leanArts",
+  "audit_target": "+LanglandsAssembly.GrandRHArithmeticSkeletonAudit:leanArts",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "capstone": "LanglandsAssembly.GrandRHArithmeticSkeleton.GRAND_RH_ALL_AUTOMORPHIC_CONDITIONAL",
+  "primary_obligations": [
+    "ExactAutomorphicCoverage",
+    "ZeroReflection",
+    "ExponentialTail",
+    "TaylorObstruction",
+    "FiniteArithmeticBound"
+  ],
+  "external_equivalence_only": [
+    "NoRightZeroTaylorControl",
+    "L2AtlasConditions"
+  ],
+  "forward_representation_interface": "CausalL2Conditions",
+  "coefficient_identity_interface": "PrimeLaguerreIdentity",
+  "target_assumed": false,
+  "unconditional_proof_claimed": false,
+  "worker_assignment": null,
+  "request_published": false,
+  "native_work_pass": false,
+  "final_certification": false,
+  "closure_signal": false
+}

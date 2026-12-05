@@ -1,0 +1,13 @@
+import LanglandsAssembly.GrandRHHVRPositiveMomentDomination
+
+set_option autoImplicit false
+noncomputable section
+
+namespace LanglandsAssembly
+
+#print axioms LanglandsAssembly.GrandRHHVRPositiveMomentDomination.subexponential_of_positiveHVRMomentDomination
+#print axioms LanglandsAssembly.GrandRHHVRPositiveMomentDomination.automorphicWeightedL2_of_positiveHVRMomentDomination
+#print axioms LanglandsAssembly.GrandRHHVRPositiveMomentDomination.dominationOfExactMomentLift
+#print axioms LanglandsAssembly.GrandRHHVRPositiveMomentDomination.GRAND_RH_COMPLETED_FROM_HVR_POSITIVE_MOMENT_DOMINATION
+
+end LanglandsAssembly

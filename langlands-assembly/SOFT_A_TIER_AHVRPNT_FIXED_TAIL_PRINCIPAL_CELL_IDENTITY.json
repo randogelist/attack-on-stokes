@@ -1,0 +1,24 @@
+{
+  "classification": "SOFT_A_TIER_AHVRPNT_FIXED_TAIL_PRINCIPAL_CELL_IDENTITY_NOT_FIXED_TAIL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.AHVRPNTFixedTailPrincipalCellIdentity",
+  "audit": "LanglandsAssembly.AHVRPNTFixedTailPrincipalCellIdentityAudit",
+  "closed_components": [
+    "positive-axis horizontal cpow factorization",
+    "critical oscillatory factor norm equals u^(-1/2)",
+    "principalCellError equals interval integral of factored kernel",
+    "principalCellError norm dominated by purely real r-power kernel"
+  ],
+  "remaining_principal_cell_work": [
+    "prove u^(-b) - (N+1)^(-b) <= b*N^(-b-1) on N<=u<=N+1",
+    "integrate to obtain O(b*N^(-b-3/2)) cell error",
+    "sum cells/dyadic blocks uniformly for b in [b0,b1]"
+  ],
+  "fixed_tail_target_closed": false,
+  "custom_axioms_added": false,
+  "native_work_pass": false,
+  "final_certification": false,
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1
+}

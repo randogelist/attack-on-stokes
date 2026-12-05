@@ -1,0 +1,22 @@
+{
+  "classification": "SOFT_A_TIER_SATAKE_GRAM_REDUCTION_NORMALIZATION_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.SoftATierSatakeGramReductionNormalization",
+  "audit": "LanglandsAssembly.SoftATierSatakeGramReductionNormalizationAudit",
+  "normal_form": [
+    "CayleyDefectNonnegativeOnZeros",
+    "SatakeGramEnergyCompleteness"
+  ],
+  "equivalences_under_nonempty_place_type": [
+    "Nonempty PositiveCayleySatakeGramReduction iff normal form",
+    "Nonempty AsymptoticPositiveCayleySatakeGramReduction iff normal form",
+    "Nonempty PrimeWindowPositiveCayleySatakeGramReduction iff normal form"
+  ],
+  "interpretation": "arbitrary zero-dependent scales/supports/weights add no arithmetic content beyond qualitative Gram completeness",
+  "provenance_safe_target": "PrimeWindowSchemeCertificate for a fixed PrimeWindowScheme constructed from actual Euler/Hecke/AHVRPNT formulas",
+  "next_missing_bridge": "coefficient-level transport from literal arithmetic prime data to automorphic/Satake window data",
+  "selected_reduction_asserted": false,
+  "selected_scheme_certificate_asserted": false,
+  "native_work_pass": false,
+  "final_certification": false
+}

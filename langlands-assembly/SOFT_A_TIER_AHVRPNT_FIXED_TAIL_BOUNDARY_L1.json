@@ -1,0 +1,28 @@
+{
+  "classification": "SOFT_A_TIER_AHVRPNT_FIXED_TAIL_BOUNDARY_L1_RECEIVER_NOT_FIXED_TAIL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.AHVRPNTFixedTailBoundaryL1",
+  "audit": "LanglandsAssembly.AHVRPNTFixedTailBoundaryL1Audit",
+  "closed_components": [
+    "criticalPoint continuity",
+    "positive-cutoff corrected critical boundary continuity",
+    "compact-height boundary integrability",
+    "successor-indexed boundary L1 realization",
+    "boundary L1 norm equals localL1 boundary norm",
+    "scaledBoundaryNorm implies explicit L1 growth bound"
+  ],
+  "fixed_tail_target_closed": false,
+  "remaining_fixed_tail_work": [
+    "apply Banach-Abel block estimate to boundaryL1 increments",
+    "translate L1 increment block back to fixedResponse using the arithmetic identity",
+    "sum principal cell errors",
+    "dyadic/geometric bookkeeping to tailRate b0",
+    "assemble FixedAbscissaTailControl"
+  ],
+  "custom_axioms_added": false,
+  "native_work_pass": false,
+  "final_certification": false,
+  "lean_threads_per_stage": 2,
+  "cpu_affinity_per_stage": 2,
+  "max_running_jobs_for_lane": 1
+}
