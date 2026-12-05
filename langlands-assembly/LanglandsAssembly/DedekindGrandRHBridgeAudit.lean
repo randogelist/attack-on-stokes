@@ -1,3 +1,4 @@
+import LanglandsAssembly.DedekindGrandRHRiemannChain
 import LanglandsAssembly.DedekindGrandRHBridgeHypotheses
 
 set_option autoImplicit false
@@ -74,6 +75,36 @@ example
   FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN_OF_FINITE_DECOMPOSITION
     A R E
 
+/-- A same-family GrandRH specialization appends a one-way projection to RH. -/
+example
+    (A : IdentityPackage)
+    (K : DedekindFamily)
+    (F : LanglandsFamily)
+    (C : DedekindGrandRHFullEquivalenceChain A K F)
+    (S : GrandRHPlusRiemannSpecialization F) :
+    DedekindGrandRHRiemannReductionChain A K F :=
+  DEDEKIND_GRAND_RH_TO_RIEMANN_REDUCTION_CHAIN A C S
+
+/-- A Dedekind/Riemann equivalence appends the fifth equivalence node. -/
+example
+    (A : IdentityPackage)
+    (K : DedekindFamily)
+    (F : LanglandsFamily)
+    (C : DedekindGrandRHFullEquivalenceChain A K F)
+    (R : DedekindRiemannEquivalence K) :
+    DedekindGrandRHRiemannFullEquivalenceChain A K F :=
+  FULL_DEDEKIND_GRAND_RH_RIEMANN_EQUIVALENCE_CHAIN A C R
+
+/-- Once the fifth node is supplied, every fixed H_XY node joins the chain. -/
+example
+    (A : IdentityPackage)
+    (K : DedekindFamily)
+    (F : LanglandsFamily)
+    (C : DedekindGrandRHRiemannFullEquivalenceChain A K F)
+    (X Y : ℕ) :
+    GRAND_RH_PLUS F ↔ ATierHXY.HXY X Y :=
+  C.grandRHPlus_iff_hxy X Y
+
 /-- The registered Dedekind endpoint is available on the bridge family. -/
 example : DEDEKIND_RH dedekindBridgeFamily :=
   HYPOTHESIZED_DEDEKIND_RH
@@ -136,6 +167,10 @@ example :
 #print axioms LanglandsAssembly.FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN_OF_REAL_PART_ZERO_COVER
 #print axioms LanglandsAssembly.FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN_OF_FINITE_DECOMPOSITION
 #print axioms LanglandsAssembly.DedekindGrandRHFullEquivalenceChain.dedekindRH_iff_grandRHPlus
+#print axioms LanglandsAssembly.DEDEKIND_GRAND_RH_TO_RIEMANN_REDUCTION_CHAIN
+#print axioms LanglandsAssembly.FULL_DEDEKIND_GRAND_RH_RIEMANN_EQUIVALENCE_CHAIN
+#print axioms LanglandsAssembly.FULL_DEDEKIND_GRAND_RH_RIEMANN_EQUIVALENCE_CHAIN_OF_LIFT
+#print axioms LanglandsAssembly.DedekindGrandRHRiemannFullEquivalenceChain.grandRHPlus_iff_hxy
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_RH
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_ENDPOINT_TO_GRAND_RH_PLUS
 #print axioms LanglandsAssembly.Hypothesized.HYPOTHESIZED_DEDEKIND_GRAND_RH_CAYLEY_BRIDGE
