@@ -1,4 +1,5 @@
 import LanglandsAssembly.Assembly
+import LanglandsAssembly.EndpointConnections
 
 set_option autoImplicit false
 noncomputable section
@@ -16,6 +17,10 @@ proofs of those endpoints and remain visible in every axiom audit.
 `grandRHPlusPackage` is a separate selected-family hypothesis for the frozen
 `GRAND_RH_PLUS` endpoint. It deliberately does not assert `GRAND_RH_PLUS F` for
 every arbitrary `LanglandsFamily`.
+
+The specialization and principal-compatibility declarations are the two
+explicit conditional bridges used to connect the selected GrandRH-plus family
+to the Riemann, HVR, H_XY, AHVR, AHVRPNT, QQRH, and Cayley endpoint layers.
 -/
 
 axiom qqrhIdentification : QQRHIdentification
@@ -62,6 +67,14 @@ theorem HYPOTHESIZED_GRAND_RH_PLUS :
     GRAND_RH_PLUS grandRHPlusFamily :=
   grandRHPlusPackage.endpoint
 
+/-- Explicit specialization of selected-family GrandRH-plus to literal RH. -/
+axiom grandRHPlusRiemannSpecialization :
+  GrandRHPlusRiemannSpecialization grandRHPlusFamily
+
+/-- Explicit identification of the selected principal datum with AHVR/AHVRPNT. -/
+axiom principalEndpointCompatibility :
+  PrincipalEndpointCompatibility nativeEndpointBatch grandRHPlusFamily
+
 /-- The native five and selected-family GrandRH-plus in one compiler-facing object. -/
 structure NativeGrandRHPlusBatch where
   native : NativeEndpointBatch
@@ -78,6 +91,24 @@ def nativeGrandRHPlusBatch : NativeGrandRHPlusBatch where
 theorem HYPOTHESIZED_NATIVE_ENDPOINTS_AND_GRAND_RH_PLUS :
     Nonempty NativeGrandRHPlusBatch :=
   ⟨nativeGrandRHPlusBatch⟩
+
+/-- Exact input object for the top-down conditional endpoint connection. -/
+def connectedEndpointInput : ConnectedEndpointInput grandRHPlusFamily where
+  native := nativeEndpointBatch
+  grandRHPlus := HYPOTHESIZED_GRAND_RH_PLUS
+  specialization := grandRHPlusRiemannSpecialization
+  principal := principalEndpointCompatibility
+
+/-- All registered endpoints connected under the explicit bridge hypotheses. -/
+def connectedEndpointConsequences :
+    ConnectedEndpointConsequences nativeEndpointBatch grandRHPlusFamily :=
+  connectEndpoints connectedEndpointInput
+
+/-- Public proposition-level witness for the connected conditional closure. -/
+theorem HYPOTHESIZED_CONNECTED_ENDPOINTS :
+    Nonempty
+      (ConnectedEndpointConsequences nativeEndpointBatch grandRHPlusFamily) :=
+  ⟨connectedEndpointConsequences⟩
 
 end Hypothesized
 end LanglandsAssembly
