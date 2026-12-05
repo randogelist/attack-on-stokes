@@ -148,7 +148,9 @@ theorem circleCoord_mixed (x : AddCircle (1 : ℝ)) (j k : ℕ) :
           fourier (T := (1 : ℝ)) (k : ℤ) x := by
       rw [Complex.star_def, ← fourier_neg]
     _ = fourier (T := (1 : ℝ)) (-(j : ℤ) + (k : ℤ)) x := fourier_add.symm
-    _ = _ := by congr 1 <;> omega
+    _ = _ := by
+      have hidx : -(j : ℤ) + (k : ℤ) = (k : ℤ) - (j : ℤ) := by ring
+      rw [hidx]
 
 theorem haarIntegral_fourier (n : ℤ) :
     (∫ x : AddCircle (1 : ℝ), fourier (T := (1 : ℝ)) n x ∂unitHaar) =
