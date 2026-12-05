@@ -113,17 +113,14 @@ private theorem dx_test_smul (ψ : Vec d → ℝ) (hψ : ContDiff ℝ ∞ ψ)
     dx (euclidean d) (fun y => ψ y • z) i x =
       (fderiv ℝ ψ x (EuclideanSpace.single i 1)) • z := by
   let e : Vec d := EuclideanSpace.single i 1
-  have hl : HasDerivAt (fun s : ℝ => x + s • e) e 0 := by
-    simpa only [zero_add, one_smul] using
-      (hasDerivAt_const (0 : ℝ) x).add
-        ((hasDerivAt_id' (0 : ℝ)).smul_const e)
-  have hh : HasDerivAt (fun s : ℝ => ψ (x + s • e))
-      (fderiv ℝ ψ x e) 0 := by
-    have hf := (hψ.differentiable (by simp) x).hasFDerivAt
-    simpa only [Function.comp_apply, zero_smul, add_zero] using
-      hf.comp_hasDerivAt 0 hl
+  have hh : HasDerivAt (fun s : ℝ => ψ (x + s • e) • z)
+      ((fderiv ℝ ψ x e) • z) 0 := by
+    change HasLineDerivAt ℝ (fun y : Vec d => ψ y • z)
+      ((fderiv ℝ ψ x e) • z) x e
+    simpa only [ContinuousLinearMap.smulRight_apply] using
+      ((hψ.differentiable (by simp) x).hasFDerivAt.smul_const z).hasLineDerivAt e
   change deriv (fun s : ℝ => ψ (x + s • e) • z) 0 = _
-  exact (hh.smul_const z).deriv
+  exact hh.deriv
 
 /-- Convert the literal physical vector tests to compact scalar tests on
 the actual L2 fields. Both tested scalar-vector products are integrable. -/
@@ -175,7 +172,7 @@ theorem realTest_of_weakGradient
       (P.integral_comp_comm hv).symm
     _ = ∫ x : Vec d, ⟪v x, dx (euclidean d) φ i x⟫_ℝ := huPair
     _ = -(∫ x : Vec d, ⟪g i x, φ x⟫_ℝ) := by
-      linarith only [h]
+      simpa only [neg_neg] using (congrArg Neg.neg h).symm
     _ = -(∫ x : Vec d, P (ψ x • G i x)) :=
       congrArg Neg.neg hgPair.symm
     _ = -P (∫ x : Vec d, ψ x • G i x) :=
