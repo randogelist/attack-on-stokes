@@ -143,7 +143,7 @@ theorem real_principal_kernel_le
             (b * (N : ℝ) ^ (-b - 1)) := by
           exact mul_le_mul hhalf hdiff
             (rpow_cell_difference_nonneg b hb N hN u hu)
-            (Real.rpow_nonneg hu0.le _)
+            (Real.rpow_nonneg hN0.le _)
     _ = b *
         ((N : ℝ) ^ (-(1 / 2 : ℝ)) *
           (N : ℝ) ^ (-b - 1)) := by ring
