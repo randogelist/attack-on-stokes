@@ -169,12 +169,8 @@ theorem MOVING_ABEL_ANCHOR_BOUND_NATIVE
     apply integral_mono
     · exact hint
     · exact integrable_const C
-    · exact Filter.Eventually.of_forall (fun t => by
-        exact hbound b hb.le hbε t (by
-          by_cases ht : t ∈ Icc (-T) T
-          · exact ht
-          · -- Outside the restricted measure this branch is irrelevant.
-            exact ⟨by linarith, by linarith⟩))
+    · filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
+      exact hbound b hb.le hbε t ht
   unfold localL1
   calc
     (∫ t in Icc (-T) T, |fixedResponse χ 1 b t|)
