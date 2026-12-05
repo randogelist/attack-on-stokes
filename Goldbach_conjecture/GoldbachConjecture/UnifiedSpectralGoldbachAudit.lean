@@ -1,0 +1,9 @@
+import GoldbachConjecture.UnifiedSpectralGoldbachAxioms
+
+/-! Prepared audit requests only; no observed output. -/
+#print axioms GoldbachConjecture.UnifiedSpectralCertificate.coveredCoverage
+#print axioms GoldbachConjecture.UnifiedSpectralCertificate.coveredRH_iff
+#print axioms GoldbachConjecture.UnifiedSpectralCertificate.gram_iff_spectral
+#print axioms GoldbachConjecture.UnifiedSpectralCertificate.spectral_iff_coveredRH_and_margin
+#print axioms GoldbachConjecture.UnifiedSpectralCertificate.EVENTUAL_STRONG_GOLDBACH_OF_UNIFIED_SPECTRAL_AND_ADAPTERS
+#print axioms GoldbachConjecture.UnifiedSpectralGoldbachAxioms.EVENTUAL_STRONG_GOLDBACH_OF_UNIFIED_GRAM_CONSTRUCTION
