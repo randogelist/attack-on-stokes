@@ -114,12 +114,14 @@ theorem laguerreTailEnvelope_native (A : AutomorphicData) :
     have hL := laguerreOne_abs_le_exp k (5 * Real.log (n : ℝ)) (by positivity)
     have he : Real.exp (5 * Real.log (n : ℝ) / 4) =
         Real.rpow (n : ℝ) (5 / 4 : ℝ) := by
+      change Real.exp (5 * Real.log (n : ℝ) / 4) = (n : ℝ) ^ (5 / 4 : ℝ)
       rw [Real.rpow_def_of_pos hN]
       congr 1
       ring
     rw [he] at hL
     have hdecay : Real.rpow (n : ℝ) (-1 / 2 : ℝ) ≤
         Real.exp (-(2 : ℝ) * (k : ℝ)) := by
+      change (n : ℝ) ^ (-1 / 2 : ℝ) ≤ Real.exp (-(2 : ℝ) * (k : ℝ))
       rw [Real.rpow_def_of_pos hN]
       apply Real.exp_le_exp.mpr
       linarith [cutoff_log_lower k n hn hout]
@@ -128,8 +130,12 @@ theorem laguerreTailEnvelope_native (A : AutomorphicData) :
           Real.rpow (n : ℝ) (-1 / 2 : ℝ) / Real.rpow (n : ℝ) (5 / 4 : ℝ) := by
       calc
         _ = Real.rpow (n : ℝ) ((5 / 4 : ℝ) - (3 : ℝ)) := by
+          change (n : ℝ) ^ (5 / 4 : ℝ) / (n : ℝ) ^ (3 : ℕ) =
+            (n : ℝ) ^ ((5 / 4 : ℝ) - (3 : ℝ))
           rw [Real.rpow_sub hN]
-          norm_num
+          have h3 : (n : ℝ) ^ (3 : ℝ) = (n : ℝ) ^ (3 : ℕ) := by
+            exact Real.rpow_natCast (n : ℝ) 3
+          rw [h3]
         _ = Real.rpow (n : ℝ) ((-1 / 2 : ℝ) - (5 / 4 : ℝ)) := by
           congr 1
           norm_num
