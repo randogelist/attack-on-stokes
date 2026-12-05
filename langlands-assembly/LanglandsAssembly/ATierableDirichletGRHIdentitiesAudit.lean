@@ -23,17 +23,13 @@ example :
       selectedDirichletIdentities.closure.primitiveGRH) ∧
     (selectedDirichletIdentities.closure.generalizedDirichletCayleySaturation ↔
       selectedDirichletIdentities.closure.primitiveGRH) ∧
-    (selectedDirichletIdentities.closure
-        .generalizedDirichletCayleyUnitEnergyPreservation ↔
+    (selectedDirichletIdentities.closure.generalizedDirichletCayleyUnitEnergyPreservation ↔
       selectedDirichletIdentities.closure.primitiveGRH) ∧
-    (selectedDirichletIdentities.closure
-        .completedPairSlitThetaCriticalZeroFree ↔
+    (selectedDirichletIdentities.closure.completedPairSlitThetaCriticalZeroFree ↔
       selectedDirichletIdentities.closure.primitiveGRH) ∧
-    (selectedDirichletIdentities.closure
-        .completedPairSlitThetaCriticalLogDerivativeTotal ↔
+    (selectedDirichletIdentities.closure.completedPairSlitThetaCriticalLogDerivativeTotal ↔
       selectedDirichletIdentities.closure.primitiveGRH) ∧
-    (selectedDirichletIdentities.closure
-        .completedPairActualCayleyObservableCriticalTotal ↔
+    (selectedDirichletIdentities.closure.completedPairActualCayleyObservableCriticalTotal ↔
       selectedDirichletIdentities.closure.primitiveGRH) ∧
     (selectedDirichletIdentities.closure.primitiveGRH →
       _root_.RiemannHypothesis) :=
@@ -44,8 +40,7 @@ example :
     selectedDirichletIdentities.frontier.fourCompletedLFactorsNonzero ↔
       (_root_.RiemannHypothesis →
         selectedDirichletIdentities.closure.primitiveGRH) :=
-  selectedDirichletIdentities.frontier
-    .fourFactors_iff_rh_implies_primitiveGRH
+  selectedDirichletIdentities.frontier.fourFactors_iff_rh_implies_primitiveGRH
 
 /-- Once an explicit lift is supplied, RH and primitive Dirichlet GRH coincide. -/
 example
