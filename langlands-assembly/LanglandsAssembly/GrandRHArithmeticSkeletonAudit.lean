@@ -14,6 +14,7 @@ import LanglandsAssembly.GrandRHTaylorEquivalence
 import LanglandsAssembly.GrandRHCompletedEquivalence
 import LanglandsAssembly.GrandRHEulerTaylorExchange
 import LanglandsAssembly.GrandRHLaguerreGenerating
+import LanglandsAssembly.GrandRHPrincipalZeta
 
 set_option autoImplicit false
 noncomputable section
@@ -304,3 +305,22 @@ namespace LanglandsAssembly.GrandRHLaguerreGenerating
 #print axioms LanglandsAssembly.GrandRHLaguerreGenerating.continuationInputs_of_eulerGerm
 
 end LanglandsAssembly.GrandRHLaguerreGenerating
+
+namespace LanglandsAssembly.GrandRHPrincipalZeta
+
+#print axioms LanglandsAssembly.GrandRHPrincipalZeta.zeta_absolutePrimeMoment
+#print axioms LanglandsAssembly.GrandRHPrincipalZeta.zeta_logDerivative_hasSum
+#print axioms LanglandsAssembly.GrandRHPrincipalZeta.zeta_zeroReflection
+#print axioms LanglandsAssembly.GrandRHPrincipalZeta.primeCayley_re_gt_half_of_disk
+#print axioms LanglandsAssembly.GrandRHPrincipalZeta.primeCayley_analyticAt_of_disk
+#print axioms LanglandsAssembly.GrandRHPrincipalZeta.zetaPoleCleared_one
+#print axioms LanglandsAssembly.GrandRHPrincipalZeta.zetaPoleCleared_eq
+#print axioms LanglandsAssembly.GrandRHPrincipalZeta.zetaPoleCleared_analyticAt
+#print axioms LanglandsAssembly.GrandRHPrincipalZeta.zetaPoleCleared_ne_zero_of_one_le_re
+#print axioms LanglandsAssembly.GrandRHPrincipalZeta.primeCayley_eventually_one_lt_re
+#print axioms LanglandsAssembly.GrandRHPrincipalZeta.zetaContinuation
+#print axioms LanglandsAssembly.GrandRHPrincipalZeta.zeta_poleLogDerivative_analyticAt
+#print axioms LanglandsAssembly.GrandRHPrincipalZeta.zeta_continuationDiskExactness
+#print axioms LanglandsAssembly.GrandRHPrincipalZeta.ZETA_STRIP_RH_IFF_FINITE_PRIME_LAGUERRE
+
+end LanglandsAssembly.GrandRHPrincipalZeta
