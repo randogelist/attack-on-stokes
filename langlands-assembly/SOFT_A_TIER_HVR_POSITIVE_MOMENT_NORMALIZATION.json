@@ -1,0 +1,19 @@
+{
+  "classification": "SOFT_A_TIER_HVR_POSITIVE_MOMENT_NORMALIZATION_NOT_UNCONDITIONAL_PROOF",
+  "package": "langlands-assembly",
+  "module": "LanglandsAssembly.GrandRHHVRPositiveMomentNormalization",
+  "audit": "LanglandsAssembly.GrandRHHVRPositiveMomentNormalizationAudit",
+  "hierarchy": [
+    "AutomorphicHVRPositiveMomentLift",
+    "AutomorphicRealUnitInterval",
+    "AutomorphicUnitDiskBound",
+    "Subexponential finitePrimeLaguerre",
+    "AutomorphicWeightedL2",
+    "completed Grand RH under explicit prime-tail/obstruction/coverage inputs"
+  ],
+  "key_observation": "the Grand-RH growth step consumes only a scalar norm bound; the full HVR probability/resolvent/germ package is stronger than needed",
+  "selected_positive_hvr_lift_asserted": false,
+  "selected_unit_disk_bound_asserted": false,
+  "native_work_pass": false,
+  "final_certification": false
+}
