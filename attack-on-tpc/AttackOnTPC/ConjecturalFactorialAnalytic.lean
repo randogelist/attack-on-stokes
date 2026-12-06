@@ -78,7 +78,9 @@ theorem TWIN_PRIME_FACTORIAL_TERM_SUMMABLE :
     ((twinPrimeFactorialRatTerm n : ℚ) : ℝ) =
       twinPrimeFactorialTerm n := by
   classical
-  simp [twinPrimeFactorialRatTerm, twinPrimeFactorialTerm]
+  by_cases h : TwinAt n
+  · simp [twinPrimeFactorialRatTerm, twinPrimeFactorialTerm, h]
+  · simp [twinPrimeFactorialRatTerm, twinPrimeFactorialTerm, h]
 
 @[simp] theorem twinPrimeFactorialTruncation_cast (N : ℕ) :
     ((twinPrimeFactorialTruncation N : ℚ) : ℝ) =
@@ -102,7 +104,7 @@ theorem FACTORIAL_TAIL_POSITIVE_IFF_STRICT_TWIN_TAIL (N : ℕ) :
   · intro hpos
     by_contra htail
     unfold StrictTwinTail at htail
-    push_neg at htail
+    push Not at htail
     have hzero :
         (fun i : ℕ => twinPrimeFactorialTerm (i + (N + 1))) =
           fun _ => 0 := by
@@ -123,12 +125,9 @@ theorem FACTORIAL_TAIL_POSITIVE_IFF_STRICT_TWIN_TAIL (N : ℕ) :
       (summable_nat_add_iff (N + 1)).2
         TWIN_PRIME_FACTORIAL_TERM_SUMMABLE
     have hindex : n - (N + 1) + (N + 1) = n := by omega
-    apply hsum.tsum_pos
-    · intro i
-      exact twinPrimeFactorialTerm_nonneg _
-    · exact n - (N + 1)
-    · rw [hindex]
-      simp [twinPrimeFactorialTerm, ht]
+    refine hsum.tsum_pos (fun i => twinPrimeFactorialTerm_nonneg _) (n - (N + 1)) ?_
+    rw [hindex]
+    simp [twinPrimeFactorialTerm, ht]
 
 /-- Use Mathlib's standard Liouville predicate for the selected constant.
 It is the direct input to Mathlib's formal Liouville transcendence theorem. -/
