@@ -600,8 +600,11 @@ C_\beta=
 6\int_0^\beta\int_\beta^1\log(v^2-u^2)\,dv\,du.
 \]
 
-The constant \(C_\beta\) is exactly the normalization constant in
-the retained analytic energy, with the same sign.
+The constant \(C_\beta\) has exactly the same definition as in the
+retained analytic energy. The energy contains \(-C_\beta\), whereas
+the raw moving cost below contains \(+(1-\rho_{q_K})C_\beta\).
+These occurrences cancel to an \(o(1)\) residual when the combined
+raw cost is added to the energy.
 Then
 
 \[
@@ -745,8 +748,13 @@ https://github.com/randogelist/attack-on-stokes/blob/9df9e6065abe10524ba06c92f03
 
 The local-disc basis estimate, its determinant consequence,
 the exact multiplier/trapezoid calculation, and the raw moving
-asymptotic are derived in this note. They are paper results
-requiring review, not native Lean results.
+asymptotic are derived in this note. Independent mathematical review
+checked the full-functional local-disc argument, exact counting,
+endpoint-BV transfer, harmonic expansion, and constant normalization,
+with no concrete defect found in the formulas. The wording about
+the energy constant was clarified to distinguish its opposite
+occurrences in the analytic and arithmetic expressions.
+These are paper results, not native Lean results.
 No numerical experiment, Lean/Lake/kernel execution, hashing,
-runtime-state query, source publication, or worker submission
-was performed in preparing this note.
+runtime-state query, or worker submission was performed in preparing
+this note.
