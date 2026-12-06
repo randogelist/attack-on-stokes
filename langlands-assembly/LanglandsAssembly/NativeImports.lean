@@ -5,6 +5,7 @@ import LanglandsAssembly.NativeImports.Universal
 import LanglandsAssembly.NativeImports.DedekindRoutes
 import LanglandsAssembly.NativeImports.DirichletGRH
 import LanglandsAssembly.NativeImports.ClosureContract
+import LanglandsAssembly.NativeImports.ExactMaster
 
 /-!
 # Stable strict native-import surface
