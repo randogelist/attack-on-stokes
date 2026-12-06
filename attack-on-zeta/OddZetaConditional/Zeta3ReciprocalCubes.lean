@@ -148,12 +148,18 @@ theorem candidate_two : candidate coefficientsTwo = (4887 / 4105 : ℚ) := by
 
 /-- Direct finite calculation: no general affine-determinant input is used. -/
 theorem determinantRoot_one : determinantRoot 3 1 = (8 / 7 : ℚ) := by
-  norm_num [determinantRoot, momentDet, Matrix.det_fin_two, harmonic,
-    Finset.sum_range_succ]
+  have hdet (X : ℚ) : momentDet 3 1 X = (7 / 8 : ℚ) * X - 1 := by
+    change Matrix.det (fun i j : Fin 2 => X - harmonic 3 (i.val + j.val)) = _
+    rw [Matrix.det_fin_two]
+    norm_num [harmonic, Finset.sum_range_succ] <;> ring
+  norm_num [determinantRoot, hdet]
 
 /-- Direct finite calculation linking the order-two seed to the existing root. -/
 theorem determinantRoot_two : determinantRoot 3 2 = (4887 / 4105 : ℚ) := by
-  norm_num [determinantRoot, momentDet, Matrix.det_fin_three, harmonic,
-    Finset.sum_range_succ]
+  have hdet (X : ℚ) : momentDet 3 2 X = (4105 * X - 4887) / 373248 := by
+    change Matrix.det (fun i j : Fin 3 => X - harmonic 3 (i.val + j.val)) = _
+    rw [Matrix.det_fin_three]
+    norm_num [harmonic, Finset.sum_range_succ] <;> ring
+  norm_num [determinantRoot, hdet]
 
 end AttackOnZeta.Zeta3ReciprocalCubes

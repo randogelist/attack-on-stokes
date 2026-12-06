@@ -1,8 +1,9 @@
 # Zeta(3): the existing determinant, exact arithmetic, and the remaining proof
 
 Status: **B-Tier mathematical derivation and prepared Lean source. The independent
-irrationality proof is not closed.** No native elaboration, kernel audit, or
-certification is claimed.
+irrationality proof is not closed.** The first native check failed and its
+source corrections await a matching successful result. No certification is
+claimed. See [the finite-step record](ZETA3_FINITE_STEPS_B_TIER.md).
 
 Follow-up: [the finite-step batch](ZETA3_FINITE_STEPS_B_TIER.md) now
 supplies prepared general affine and positive-slope proof bodies,
@@ -129,7 +130,8 @@ use n>=1.
 This argument removes any need to assume the affine identity or its
 nonzero slope at the paper level. The follow-up modules
 Zeta3AffineDeterminant and Zeta3DeterminantAlgebra now contain general
-proof bodies discharging both inputs. Native elaboration is unobserved.
+proof bodies discharging both inputs. Their downstream native acceptance
+remains unobserved after the first check stopped at two prerequisite modules.
 
 ## 4. Exact integer cofactor construction
 
@@ -541,12 +543,14 @@ the residue (k!U_n) mod V_n and the cofactor sum s_n. The next useful
 result would be an arithmetic recurrence, congruence, or lower bound that
 forces those actual residues outside the narrow band cofinally.
 
-Candidate native integration target, not submitted:
+Current native integration target, assigned and initially submitted:
 
     package: attack-on-zeta
-    target: +OddZetaConditional.Zeta3DeterminantCertificate:leanArts
-    worker: UNASSIGNED
+    target: +OddZetaConditional.Zeta3FiniteProgress:leanArts
+    worker: leaner-e-03
 
-No new compilation request or CI status observation is part of this source
-batch. Prepared source, a native work pass, final certification, and a
-proof of the open cofinal theorem remain separate.
+The first request at source 6e541a4bc17a84f0a832f1bad51b351f9bffe455
+finished with build exit 1; [the bound observation](ZETA3_FINITE_NATIVE_R1.json)
+records the source diagnostics. Corrected source needs its own immutable
+request and matching result. Prepared source, a native work pass, final
+certification, and a proof of the open cofinal theorem remain separate.

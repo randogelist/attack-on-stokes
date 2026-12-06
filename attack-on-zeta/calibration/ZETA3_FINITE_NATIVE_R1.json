@@ -1,0 +1,49 @@
+{
+  "schema": "zeta3-native-work-observation-v1",
+  "classification": "NATIVE_WORK_FAILURE_NOT_CERTIFICATION",
+  "request_id": "zeta3-finite-progress-6e541a4b-e03-r1",
+  "scheduler_repository": "randogelist/test",
+  "scheduler_commit": "d37932b3c713eb6848a99543612819f045fa5b8b",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "6e541a4bc17a84f0a832f1bad51b351f9bffe455",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3FiniteProgress:leanArts",
+  "assigned_worker": "leaner-e-03",
+  "observed_runner": "Leaner-03",
+  "github_run_id": 47646344866,
+  "github_run_attempt": 1,
+  "github_job_id": 146072141029,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47646344866/job/146072141029",
+  "observed_state": "FINISHED",
+  "terminal_phase": "build",
+  "exit_code": 1,
+  "terminal_utc": "2026-12-06T11:56:02.750581+00:00",
+  "evidence_source": "Matching native LEANER_TEST finished record and compiler diagnostics in the completed job log, read once on user continuation.",
+  "compiler_diagnostics": [
+    {
+      "file": "OddZetaConditional/Zeta3CauchyPositivity.lean",
+      "line": 96,
+      "columns": [
+        25,
+        38
+      ],
+      "message": "Unknown identifier `i`",
+      "correction": "Parenthesize the full outer summand so both inner-sum occurrences of i stay in scope."
+    },
+    {
+      "file": "OddZetaConditional/Zeta3ReciprocalCubes.lean",
+      "line": 150,
+      "column": 67,
+      "message": "Unsolved finite determinant goal for determinantRoot 3 1 = 8/7"
+    },
+    {
+      "file": "OddZetaConditional/Zeta3ReciprocalCubes.lean",
+      "line": 155,
+      "column": 73,
+      "message": "Unsolved finite determinant goal for determinantRoot 3 2 = 4887/4105"
+    }
+  ],
+  "downstream_module_acceptance": "UNOBSERVED",
+  "final_certification": false,
+  "irrationality_proof": false
+}

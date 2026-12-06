@@ -1,8 +1,9 @@
 # Finite steps toward the independent zeta(3) proof
 
 Status: B-Tier derivations and prepared Lean source. The new finite
-conclusions have no research-provider arguments. Native elaboration has
-not been observed, and no claim of zeta(3) irrationality is made.
+conclusions have no research-provider arguments. The first assigned native
+check reached Lean and failed in two source modules; the corrections below
+await a matching successful check. No claim of zeta(3) irrationality is made.
 
 Base source: attack-on-stokes/main at
 a22150fec46ed6e159bd9478f65bd95fa99dd53b. The package keeps Lean 4.33.0
@@ -250,10 +251,23 @@ Candidate integration target:
 
     package: attack-on-zeta
     target: +OddZetaConditional.Zeta3FiniteProgress:leanArts
-    worker: UNASSIGNED
+    worker: leaner-e-03 (explicitly assigned by the user)
 
-All source bodies are prepared for the existing pinned foundation.
-This batch uses static inspection only. No local Lean/Lake/kernel
-execution, CI polling, worker assignment, or compile submission is
-created by it. A native work pass would check these finite statements;
-it would not establish the open irrationality theorem.
+The first immutable request was
+`zeta3-finite-progress-6e541a4b-e03-r1`, bound to source
+`6e541a4bc17a84f0a832f1bad51b351f9bffe455`. Its
+[native worker job](https://github.com/randogelist/test/actions/runs/47646344866/job/146072141029)
+finished with build exit 1. The matching request, source, worker, phase,
+and terminal record are retained in [the observation](ZETA3_FINITE_NATIVE_R1.json).
+
+The diagnostics identified an escaped outer summation binder in the Cauchy
+completion-of-square proof and unexpanded finite determinants in the two
+root calculations. The revised source parenthesizes the full summand and
+explicitly expands the concrete Fin 2 / Fin 3 determinants before rational
+normalization. It preserves all theorem statements and mathematical inputs.
+
+All source bodies retain the existing pinned foundation. Preparation and
+correction used static inspection; no assistant-local Lean/Lake/kernel
+execution or CI polling occurred. Downstream module acceptance remains
+unobserved. A native work pass would check these finite statements; it would
+not establish the open cofinal arithmetic theorem or irrationality.

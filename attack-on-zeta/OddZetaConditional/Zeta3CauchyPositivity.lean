@@ -13,8 +13,8 @@ factorization then gives positivity of
 `1/(i+j+1)^3 - 1/(i+j+2)^3`, the matrix that occurs after taking adjacent
 row and column differences of the zeta-three determinant.
 
-PREPARED_SOURCE: static review only. No Lean execution, native
-elaboration, kernel audit, or certification is claimed.
+PREPARED_SOURCE: revised after native compiler diagnostics. No successful
+native work result or certification is claimed for this revision.
 -/
 
 set_option autoImplicit false
@@ -92,8 +92,8 @@ private theorem cauchyForm_succ_split {n : ℕ} (x u : Fin (n + 1) → ℝ)
     simp_rw [Fin.sum_univ_succ]
     change u 0 * u 0 / (s + s) +
         (∑ i : Fin n, u 0 * t i / (s + y i)) +
-        (∑ i : Fin n, t i * u 0 / (y i + s) +
-          ∑ j : Fin n, t i * t j / (y i + y j)) = _
+        (∑ i : Fin n, (t i * u 0 / (y i + s) +
+          ∑ j : Fin n, t i * t j / (y i + y j))) = _
     rw [Finset.sum_add_distrib, hcross₁, hcross₂]
     rw [show s + s = 2 * s by ring]
     ring
