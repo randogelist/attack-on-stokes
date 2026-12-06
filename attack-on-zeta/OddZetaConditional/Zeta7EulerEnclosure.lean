@@ -39,6 +39,10 @@ def decay (t : ℝ) : ℝ := Real.exp (-t)
 
 def reciprocal (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1) ^ (7 : ℕ)
 
+private theorem rate_ge_one (n : ℕ) : 1 ≤ (n : ℝ) + 1 := by
+  have hn : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
+  linarith
+
 private theorem gammaPower (t : ℝ) :
     t ^ ((7 : ℝ) - 1) = t ^ (6 : ℕ) := by
   rw [show (7 : ℝ) - 1 = ((6 : ℕ) : ℝ) by norm_num]
@@ -49,7 +53,7 @@ theorem moment_integral (c : ℝ) (hc : 0 < c) :
   have h := Real.integral_rpow_mul_exp_neg_mul_Ioi
     (a := (7 : ℝ)) (r := c) (by norm_num) hc
   have hG : Real.Gamma (7 : ℝ) = 720 := by
-    norm_num [Nat.factorial] using Real.Gamma_nat_eq_factorial 6
+    norm_num [Nat.factorial]
   have h' : (∫ t, t ^ (6 : ℕ) * Real.exp (-(c * t)) ∂positiveMeasure) =
       (1 / c) ^ (7 : ℕ) * 720 := by
     simpa only [gammaPower, hG, show (7 : ℝ) = ((7 : ℕ) : ℝ) by norm_num,
@@ -110,7 +114,7 @@ theorem reciprocal_summable : Summable reciprocal := by
   have h : Summable (fun n : ℕ => 1 / (n : ℝ) ^ (7 : ℕ)) :=
     Real.summable_one_div_nat_pow.mpr (by decide)
   simpa only [Nat.cast_add, Nat.cast_one, Function.comp_apply] using
-    h.comp_injective (f := fun n : ℕ => n + 1) (by intro a b hab; omega)
+    h.comp_injective (i := fun n : ℕ => n + 1) (by intro a b hab; omega)
 
 theorem zeta7_real_tsum : oddZeta 3 = ∑' n : ℕ, reciprocal n := by
   have h : riemannZeta (7 : ℂ) =
@@ -137,7 +141,7 @@ def etaKernel (t : ℝ) : ℝ := weight t / (1 + decay t)
 
 private theorem etaTerm_integrable (n : ℕ) :
     Integrable (etaTerm n) positiveMeasure := by
-  have h1 : 1 ≤ (n : ℝ) + 1 := by positivity
+  have h1 := rate_ge_one n
   have h2 : 1 ≤ 2 * ((n : ℝ) + 1) := by linarith
   exact (moment_integrable _ h1).sub ((moment_integrable _ h2).const_mul 2)
 
@@ -153,7 +157,7 @@ private theorem twice_rate_integral (n : ℕ) :
 theorem etaTerm_integral (n : ℕ) :
     (∫ t, etaTerm n t ∂positiveMeasure) =
       (63 / 64 : ℝ) * reciprocal n := by
-  have h1 : 1 ≤ (n : ℝ) + 1 := by positivity
+  have h1 := rate_ge_one n
   have h2 : 1 ≤ 2 * ((n : ℝ) + 1) := by linarith
   unfold etaTerm
   rw [integral_sub (moment_integrable _ h1)
@@ -164,7 +168,7 @@ theorem etaTerm_integral (n : ℕ) :
 
 private theorem etaTerm_norm_integral_le (n : ℕ) :
     (∫ t, ‖etaTerm n t‖ ∂positiveMeasure) ≤ 3 * reciprocal n := by
-  have h1 : 1 ≤ (n : ℝ) + 1 := by positivity
+  have h1 := rate_ge_one n
   have h2 : 1 ≤ 2 * ((n : ℝ) + 1) := by linarith
   have hI1 := moment_integrable _ h1
   have hI2 := (moment_integrable _ h2).const_mul (2 : ℝ)
@@ -181,11 +185,14 @@ private theorem etaTerm_norm_integral_le (n : ℕ) :
             rw [Real.norm_eq_abs, abs_of_nonneg (moment_nonneg _ _),
               Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (by norm_num)
                 (moment_nonneg _ _))])
-    _ = _ := by
+    _ = (65 / 64 : ℝ) * reciprocal n := by
       rw [integral_add hI1 hI2, integral_const_mul,
         moment_integral _ (by positivity), twice_rate_integral]
       unfold reciprocal
       ring
+    _ ≤ 3 * reciprocal n := by
+      have hrec : 0 ≤ reciprocal n := by unfold reciprocal; positivity
+      nlinarith
 
 private theorem etaTerm_norm_summable :
     Summable (fun n : ℕ => ∫ t, ‖etaTerm n t‖ ∂positiveMeasure) := by
@@ -289,7 +296,7 @@ private theorem diffKernel_integrable (j : ℕ) :
   rw [he]
   apply integrable_finsetSum
   intro r _
-  exact (moment_integrable _ (by positivity)).const_mul _
+  exact (moment_integrable _ (rate_ge_one r)).const_mul _
 
 theorem diffKernel_integral (j : ℕ) :
     (∫ t, diffKernel j t ∂positiveMeasure) = diff j := by
@@ -301,9 +308,9 @@ theorem diffKernel_integral (j : ℕ) :
     rw [integral_const_mul, moment_integral _ (by positivity)]
     rfl
   · intro r _
-    exact (moment_integrable _ (by positivity)).const_mul _
+    exact (moment_integrable _ (rate_ge_one r)).const_mul _
 
-def partial (J : ℕ) : ℝ :=
+def eulerPartial (J : ℕ) : ℝ :=
   (Finset.range J).sum (fun j => diff j / (2 : ℝ) ^ (j + 1))
 
 def partialKernel (J : ℕ) (t : ℝ) : ℝ :=
@@ -317,8 +324,8 @@ private theorem partialKernel_integrable (J : ℕ) :
   exact (diffKernel_integrable j).div_const _
 
 theorem partialKernel_integral (J : ℕ) :
-    (∫ t, partialKernel J t ∂positiveMeasure) = partial J := by
-  unfold partialKernel partial
+    (∫ t, partialKernel J t ∂positiveMeasure) = eulerPartial J := by
+  unfold partialKernel eulerPartial
   rw [integral_finsetSum]
   · apply Finset.sum_congr rfl
     intro j _
@@ -378,8 +385,8 @@ private theorem remainder_bounds (J : ℕ) (t : ℝ) (ht : 0 < t) :
       _ = _ := by rw [div_pow, one_pow, mul_one_div]
 
 theorem partial_error_bounds (J : ℕ) :
-    0 ≤ (63 / 64 : ℝ) * oddZeta 3 - partial J ∧
-    (63 / 64 : ℝ) * oddZeta 3 - partial J ≤ 1 / (2 : ℝ) ^ J := by
+    0 ≤ (63 / 64 : ℝ) * oddZeta 3 - eulerPartial J ∧
+    (63 / 64 : ℝ) * oddZeta 3 - eulerPartial J ≤ 1 / (2 : ℝ) ^ J := by
   have hI := etaKernel_integrable.sub (partialKernel_integrable J)
   have hL : 0 ≤ ∫ t, etaKernel t - partialKernel J t ∂positiveMeasure := by
     apply integral_nonneg_of_ae
@@ -419,8 +426,8 @@ theorem differenceNumerator_readout (J j : ℕ) (hj : j < J) :
   ring
 
 theorem eulerNum_readout (J : ℕ) :
-    (eulerNum J : ℝ) = 64 * ((2 : ℝ) ^ J * (eulerQ J : ℝ) * partial J) := by
-  unfold eulerNum partial
+    (eulerNum J : ℝ) = 64 * ((2 : ℝ) ^ J * (eulerQ J : ℝ) * eulerPartial J) := by
+  unfold eulerNum eulerPartial
   push_cast
   congr 1
   rw [Finset.mul_sum]
@@ -435,7 +442,7 @@ theorem eulerNum_readout (J : ℕ) :
   field_simp <;> ring
 
 theorem eulerLower_readout (J : ℕ) :
-    (eulerNum J : ℝ) / (eulerDen J : ℝ) = (64 / 63 : ℝ) * partial J := by
+    (eulerNum J : ℝ) / (eulerDen J : ℝ) = (64 / 63 : ℝ) * eulerPartial J := by
   rw [eulerNum_readout]
   unfold eulerDen
   push_cast

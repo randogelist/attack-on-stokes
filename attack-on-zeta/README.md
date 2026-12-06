@@ -3,6 +3,31 @@
 Status: PREPARED_SOURCE / B-Tier conditional receiver. No native work pass,
 kernel audit, certification, or unconditional irrationality claim.
 
+## Zeta(7) Euler route
+
+The phase-independent route now has a prepared fixed-depth equivalence:
+
+```text
+CofinalEulerCertificate
+  <-> DiagonalEulerCertificate (J = k*k)
+  <-> Irrational (oddZeta 3).
+```
+
+`OddZetaConditional/Zeta7EulerEnclosure.lean` supplies the candidate classical
+enclosure proof. `FactorialSeparation.lean` proves the generic factorial-tail
+criterion. `Zeta7DiagonalEuler.lean` reduces each diagonal check to explicit
+integer residue bounds, and `Zeta7DiagonalEquivalence.lean` assembles both
+directions using the enclosure. The equivalence does not prove that the
+cofinal arithmetic certificate holds.
+
+These modules are prepared source with static review only. The identified
+enclosure syntax, API, and majorant-proof defects have been repaired; no
+native work pass is claimed for this source batch. The full target is
+`+OddZetaConditional.Zeta7DiagonalEquivalence:leanArts`.
+See [the exact statement, derivation, and evidence boundary](calibration/ZETA7_DIAGONAL_EULER_EQUIVALENCE.md).
+
+## Original conditional receiver
+
 This independent source package does not change the root MMSM project goal.
 It uses Lean 4.33.0 and the existing exact Mathlib foundation
 `db584cd6d46c92f209a44c0f1c829460d327499d`, with the same locked transitive

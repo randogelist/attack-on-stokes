@@ -4,6 +4,20 @@ Classification: PREPARED_SOURCE. No native compiler result yet.
 New module: OddZetaConditional.Zeta7EulerEnclosure.
 Target: +OddZetaConditional.Zeta7EulerEnclosure:leanArts
 
+## Source repair
+
+Static review of the original candidate identified a false final equality
+in etaTerm_norm_integral_le: the majorizing integral is
+(65/64)*reciprocal(n), not 3*reciprocal(n). The source now calculates
+the exact value and then proves the intended inequality by nonnegativity.
+The same repair batch corrects the Gamma numeral tactic syntax, the
+comp_injective reindexing binder, the explicit rate-at-least-one proofs,
+and the reserved identifier `partial` (renamed `eulerPartial`).
+
+These are source corrections, not native compiler diagnostics or a work pass.
+The fixed-depth extension is documented in
+[ZETA7_DIAGONAL_EULER_EQUIVALENCE.md](ZETA7_DIAGONAL_EULER_EQUIVALENCE.md).
+
 This candidate preserves the existing EulerCertificate definitions at
 6c65d57f2303cdd08186e3ef9b2800b3eedbd6fc. It supplies an explicit proof body of EulerEnclosure,
 rather than adding a custom axiom. The proof uses the pinned
