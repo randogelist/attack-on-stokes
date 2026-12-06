@@ -24,15 +24,19 @@ remains symbolic throughout.
 
 ## Source status
 
-Prepared and statically reviewed; native compilation and the theorem-level
-axiom report are pending. No worker is assigned to this target, and no work
-request has been submitted. No native work pass, final certification,
-database admission, or numerical prime record is claimed.
+**Native work pass confirmed** for source commit
+`6060a31b60d4bceaf8d4f8cbfa4425a604606b72` on the explicitly assigned
+`leaner-e-11`. The full target compiled the primality and admissibility
+modules, printed the theorem-level axiom reports, and recorded native build
+exit `0`. See [NATIVE_WORK.md](NATIVE_WORK.md) and
+[NATIVE_RESULT.json](NATIVE_RESULT.json) for the exact bindings and scope.
+Final certification, database admission and a numerical prime record are
+not claimed.
 
-The source contains no admitted proofs. The unconditional module declares
-no custom axiom. Standard logical dependencies of imported mathlib theorems
-must be distinguished from task-specific arithmetic assumptions; the native
-work-check modules request the actual theorem-level dependency reports.
+The native axiom report for `RECORD_SUCCESSOR_PRIME` is exactly
+`[propext, Classical.choice, Quot.sound]`: no task-specific arithmetic axiom
+and no `sorryAx`. The stronger fixed-seed endpoints report those same logical
+axioms plus `PrimeSeedAdmissibility.RECORD_SEED_IS_PRIME`.
 
 ## Stronger result from the prime-seed input
 
@@ -85,10 +89,11 @@ exact dependency revisions from `PriorityBase/CanonicalIdentities` and
 changes only the package name. Compatible installed imports can be reused by
 the native worker according to the existing CI workflow.
 
-Submission requires the user's explicit E: WSL-Leaner worker assignment.
-The immutable request must bind the published source commit, package,
-module target and worker through [CI_WORKFLOW.md](../CI_WORKFLOW.md).
-The commands in the work-check modules have not been run locally.
+The user assigned `leaner-e-11`. Both immutable requests bind source
+commit `6060a31b60d4bceaf8d4f8cbfa4425a604606b72`, package and target through
+[CI_WORKFLOW.md](../CI_WORKFLOW.md). The full work target has a matching
+successful native result; the separate minimal request's terminal result
+has not been observed. No Lean, Lake or kernel commands were run in the assistant workspace.
 
 A successful native work check and its matching diagnostics remain distinct
 from final certification, database admission and binary publication.
