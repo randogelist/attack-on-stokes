@@ -1,0 +1,180 @@
+{
+  "schema": "zeta3-asymptotic-edges-dual-native-pass-v1",
+  "classification": "DUAL_NATIVE_INTERMEDIATE_EDGE_WORK_PASS",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "eb5d89e1f9e5a1e9c5839eae8377284dda61b26d",
+  "scheduler_commit": "2b459054d3c5d5770d8fc978882a18f67f56e8cb",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3AsymptoticEdgesWorkCheck:leanArts",
+  "run_id": 47658038876,
+  "attempt": 1,
+  "lean": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "observations": [
+    {
+      "slot": "03",
+      "job_id": 146108994887,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47658038876",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-asym-edges-eb5d89e1-e03-r2",
+        "runner_name": "Leaner-03",
+        "slot": "03",
+        "source_commit": "eb5d89e1f9e5a1e9c5839eae8377284dda61b26d",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3AsymptoticEdgesWorkCheck:leanArts",
+        "utc": "2026-12-06T14:00:05.469547+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3AsymptoticSqueezeEdge.tendsto_one_of_deficit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AsymptoticSqueezeEdge.tendsto_zero_of_quartic_scaled_tendsto",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ChristoffelEdge.inverse_mulVec_ones",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ChristoffelEdge.ones_inverse_quadratic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ChristoffelEdge.inverse_column_reproduces_sum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "2026-12-06T13:59:57.9801733Z ⚠ [3695/3699] Built OddZetaConditional.Zeta3AsymptoticSqueezeEdge (46s)",
+        "2026-12-06T13:59:58.0801105Z ✔ [3696/3699] Built OddZetaConditional.Zeta3ChristoffelEdge (46s)",
+        "2026-12-06T14:00:02.7241072Z ℹ [3697/3699] Built OddZetaConditional.Zeta3AsymptoticSqueezeEdgeWorkCheck (4.8s)",
+        "2026-12-06T14:00:02.8401860Z ℹ [3698/3699] Built OddZetaConditional.Zeta3ChristoffelEdgeWorkCheck (4.8s)",
+        "2026-12-06T14:00:05.3721216Z ✔ [3699/3699] Built OddZetaConditional.Zeta3AsymptoticEdgesWorkCheck (2.3s)"
+      ]
+    },
+    {
+      "slot": "04",
+      "job_id": 146108994936,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47658038876",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-asym-edges-eb5d89e1-e04-r2",
+        "runner_name": "Leaner-04",
+        "slot": "04",
+        "source_commit": "eb5d89e1f9e5a1e9c5839eae8377284dda61b26d",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3AsymptoticEdgesWorkCheck:leanArts",
+        "utc": "2026-12-06T14:00:05.189757+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3AsymptoticSqueezeEdge.tendsto_one_of_deficit",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AsymptoticSqueezeEdge.tendsto_zero_of_quartic_scaled_tendsto",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ChristoffelEdge.inverse_mulVec_ones",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ChristoffelEdge.ones_inverse_quadratic",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ChristoffelEdge.inverse_column_reproduces_sum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "2026-12-06T13:59:56.8331913Z ⚠ [3695/3699] Built OddZetaConditional.Zeta3AsymptoticSqueezeEdge (46s)",
+        "2026-12-06T13:59:57.2402118Z ✔ [3696/3699] Built OddZetaConditional.Zeta3ChristoffelEdge (46s)",
+        "2026-12-06T14:00:02.6793604Z ℹ [3697/3699] Built OddZetaConditional.Zeta3AsymptoticSqueezeEdgeWorkCheck (5.9s)",
+        "2026-12-06T14:00:02.7767142Z ℹ [3698/3699] Built OddZetaConditional.Zeta3ChristoffelEdgeWorkCheck (5.5s)",
+        "2026-12-06T14:00:05.0650505Z ✔ [3699/3699] Built OddZetaConditional.Zeta3AsymptoticEdgesWorkCheck (2.1s)"
+      ]
+    }
+  ],
+  "edges": {
+    "E1": {
+      "module": "Zeta3ErrorEnvelopeEdge",
+      "first_built_source": "b99a5609705b29ed1a51ceeec735892ad420c31e",
+      "source_unchanged_in_pass": true,
+      "earlier_receipt": "ZETA3_ASYMPTOTIC_EDGES_NATIVE_R1.json"
+    },
+    "E2": {
+      "module": "Zeta3AsymptoticSqueezeEdge",
+      "built_in_this_batch": true
+    },
+    "E3": {
+      "module": "Zeta3RichardsonEdge",
+      "first_built_source": "b99a5609705b29ed1a51ceeec735892ad420c31e",
+      "source_unchanged_in_pass": true,
+      "earlier_receipt": "ZETA3_ASYMPTOTIC_EDGES_NATIVE_R1.json"
+    },
+    "E4": {
+      "module": "Zeta3ChristoffelEdge",
+      "built_in_this_batch": true
+    }
+  },
+  "bridge_gate": "ALL_FOUR_EDGES_EXIST_AND_PASS_BEFORE_BRIDGE_SOURCE_CONSTRUCTION",
+  "final_certification": false,
+  "database_admission": false,
+  "unconditional_irrationality": false,
+  "local_Lean_execution": false,
+  "explicit_hashing": false,
+  "ci_polling": false
+}

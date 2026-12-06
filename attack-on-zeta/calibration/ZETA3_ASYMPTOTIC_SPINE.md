@@ -14,10 +14,10 @@ or an assertion of irrationality closure.
 
 | ID | Module | Exact mathematical output | Current evidence |
 |---|---|---|---|
-| E1 | Zeta3ErrorEnvelopeEdge | Actual-root deficit: 0 < 1 - n^4(zeta(3)-r_n) < 6/n for n>=1 | Module and diagnostics built on both workers at b99a5609 |
-| E2 | Zeta3AsymptoticSqueezeEdge | A deficit bounded by 6/n tends to zero; quartic scaling with limit one implies the unscaled error tends to zero | Two missing natural-number binder annotations repaired after native diagnostics; new result pending |
-| E3 | Zeta3RichardsonEdge | Exact cancellation of the quartic term and a strictly positive quintic corrected error | Module and diagnostics built on both workers at b99a5609 |
-| E4 | Zeta3ChristoffelEdge | The all-ones inverse moment quadratic form equals the reciprocal distance from the rational root | Prepared; native result pending |
+| E1 | Zeta3ErrorEnvelopeEdge | Actual-root deficit: 0 < 1 - n^4(zeta(3)-r_n) < 6/n for n>=1 | Dual native edge pass at eb5d89e1; unchanged successful module from b99a5609 |
+| E2 | Zeta3AsymptoticSqueezeEdge | A deficit bounded by 6/n tends to zero; quartic scaling with limit one implies the unscaled error tends to zero | Dual native edge pass at eb5d89e1 after two natural-number binder annotations |
+| E3 | Zeta3RichardsonEdge | Exact cancellation of the quartic term and a strictly positive quintic corrected error | Dual native edge pass at eb5d89e1; unchanged successful module from b99a5609 |
+| E4 | Zeta3ChristoffelEdge | The all-ones inverse moment quadratic form equals the reciprocal distance from the rational root | Dual native edge pass at eb5d89e1 |
 
 All four are included in `Zeta3AsymptoticEdgesWorkCheck`. The two requests
 bind the same exact source and target separately to E3 and E4. No new
@@ -35,13 +35,24 @@ failed; E1 and E3 built successfully and printed their standard axiom
 dependencies. Exact evidence is in `ZETA3_ASYMPTOTIC_EDGES_NATIVE_R1.json`.
 No failed whole-target result is promoted to a full edge-batch pass.
 
+Second batch: source `eb5d89e1f9e5a1e9c5839eae8377284dda61b26d`,
+run `47658038876`, attempt 1; E3 job `146108994887`, E4 job `146108994936`.
+Both exact whole-target builds finished with exit 0. E2 and E4 were newly
+built; E1 and E3 retained their unchanged previously built sources.
+See `ZETA3_ASYMPTOTIC_EDGES_DUAL_NATIVE_PASS.json`. The edge loop completed
+before construction of any new bridge source.
+
 ## Second loop: bridge prerequisites
 
 | Bridge | Required edges | Intended exact output | State |
 |---|---|---|---|
-| B1 | E1 and E2 | n^4(zeta(3)-r_n) -> 1, and r_n -> zeta(3) | Not constructed; waits for both edge results |
-| B2 | E1 and E3 | A rational corrected Richardson sequence s_n with 0 < zeta(3)-s_n < 3/(5 n^5) for every n>=1 | Not constructed; waits for the edge loop to complete |
-| B3 | E4 and B1 | Actual Christoffel reciprocal divided by n^4 tends to one | Not constructed; waits for both prerequisites |
+| B1 | E1 and E2 | n^4(zeta(3)-r_n) -> 1, and r_n -> zeta(3) | Prepared after edge pass; native bridge result pending |
+| B2 | E1 and E3 | A rational corrected Richardson sequence s_n with 0 < zeta(3)-s_n < 3/(5 n^5) for every n>=1 | Prepared after edge pass; native bridge result pending |
+| B3 | E4 and B1 | Actual Christoffel reciprocal divided by n^4 tends to one | Not constructed; waits for the exact B1 bridge pass |
+| B4 | E1 and the existing pinned Mathlib rational-denominator theorems | One-root rational compensation u_n=r_n+1/n^4, strict quintic upper error and denominator dividing lcm(den(r_n),n^4) | Prepared after edge pass; native bridge result pending |
+
+B1, B2, and B4 are included in `Zeta3AsymptoticBridgesWorkCheck`.
+B3 is absent until the exact B1 bridge result passes on both workers.
 
 The construction and native check of a bridge are separate from existence
 of its endpoints. A failed or missing endpoint observation blocks that
