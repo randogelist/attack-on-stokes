@@ -1,0 +1,18 @@
+{
+  "schema": "native-olean-mirror-v1",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.NativeImports.ArithmeticWorkCheck:leanArts",
+  "module": "LanglandsAssembly.NativeImports.Arithmetic",
+  "hide": [
+    "LanglandsAssembly.lean",
+    "LanglandsAssembly"
+  ],
+  "declarations": [
+    "LanglandsAssembly.NativeImports.arithmeticFormalPropertiesOfGrandRHPlus",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_ARITHMETIC_GRAND_RH",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_FINITE_ARITHMETIC_BOUND",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_ALL_AUTOMORPHIC_GRAND_RH",
+    "LanglandsAssembly.NativeImports.ARITHMETIC_GRAND_RH_IFF_FINITE_BOUND"
+  ],
+  "completion_marker": "ARITHMETIC_SOURCE_FREE_OLEAN_MIRROR_PASS"
+}
