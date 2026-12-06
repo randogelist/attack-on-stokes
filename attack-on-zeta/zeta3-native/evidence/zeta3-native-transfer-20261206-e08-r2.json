@@ -1,0 +1,282 @@
+{
+  "schema": "zeta3-native-work-evidence-v1",
+  "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "4a5f574490b6b152e05d5fe4ef937970b5fd3abd",
+  "request_id": "zeta3-native-transfer-20261206-e08-r2",
+  "request_commit": "b9591790c0634075c7ab9c729c6c61f8d8829949",
+  "request_url": "https://github.com/randogelist/test/blob/b9591790c0634075c7ab9c729c6c61f8d8829949/requests/zeta3-native-transfer-20261206-e08-r2.json",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "runner_name": "Leaner-08",
+  "run_id": 47699611492,
+  "run_attempt": 1,
+  "job_id": 146240468518,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47699611492/job/146240468518",
+  "job_conclusion": "success",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-06T20:48:28.694895+00:00",
+  "modules_recorded_built": [
+    "OddZetaConditional.Zeta3Native.WeightedKernel",
+    "OddZetaConditional.Zeta3Native.BeukersKernel",
+    "OddZetaConditional.Zeta3Native.BeukersSource.Basic",
+    "OddZetaConditional.Zeta3Native.BeukersReplay",
+    "OddZetaConditional.Zeta3Native.NativeReceiver",
+    "OddZetaConditional.Zeta3Native.NativeAHVR",
+    "OddZetaConditional.Zeta3Native.SoftA",
+    "OddZetaConditional.Zeta3Native.SoftAWorkCheck",
+    "OddZetaConditional.Zeta3Native.NativeWorkCheck"
+  ],
+  "build_jobs_reported": 3198,
+  "printed_axiom_lists": [
+    {
+      "declaration": "Zeta3Native.beukersEndpoints",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.irrational_of_AHVRPNT",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.ZETA3_IRRATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "Zeta3Native.SoftA.AHVRPNT"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.ZETA3_RIEMANN_REALPART",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "Zeta3Native.SoftA.AHVRPNT"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.ZETA3_RIEMANN_NO_RATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "Zeta3Native.SoftA.AHVRPNT"
+      ]
+    },
+    {
+      "declaration": "IrrationalityOperator.Intermediate.E01_integer_form_soundness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.irrational_of_positive_small_integer_forms",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.WeightedKernel.integrable_mul_of_ae_norm_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.exists_norm_bound_on_cube",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.integrable_continuous_mul_bounded_mul_weight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.integrable_continuous_mul_weight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.transferRatio_mem_Icc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.integrable_continuous_transferRatio_pow_mul_weight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Beukers.integrableOn_JJ1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Beukers.integrableOn_JJ2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Beukers.integrableOn_JJ3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.WeightedKernel.integral_pow_mul_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.WeightedKernel.integral_pow_mul_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.integral_weight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.moment_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.moment_upper",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.NativeReceiver.irrational_of_cofinal_denominator",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.FiniteArithmetic.log_denominator_eq_psi",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.ExplicitEnvelope.abs_sub_le_of_exp_threshold",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "completion_markers_observed": [
+    "ZETA3_SOFT_A_AHVRPNT_ONLY_CHECK_COMPLETE",
+    "ZETA3_PROJECT_INTEGER_FORM_RECEIVER_CHECK_COMPLETE",
+    "ZETA3_NATIVE_WEIGHTED_KERNEL_CHECK_COMPLETE",
+    "ZETA3_NATIVE_TRANSFER_INTEGRABILITY_CHECK_COMPLETE",
+    "ZETA3_NATIVE_RECEIVER_NATIVISATION_CHECK_COMPLETE",
+    "ZETA3_FINITE_ARITHMETIC_EXPLICIT_ENVELOPE_CHECK_COMPLETE"
+  ],
+  "native_terminal_event": {
+    "event": "finished",
+    "exit_code": 0,
+    "github_run_attempt": "1",
+    "github_run_id": "47699611492",
+    "package_dir": "attack-on-zeta",
+    "phase": "build",
+    "request_id": "zeta3-native-transfer-20261206-e08-r2",
+    "runner_name": "Leaner-08",
+    "slot": "08",
+    "source_commit": "4a5f574490b6b152e05d5fe4ef937970b5fd3abd",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts",
+    "utc": "2026-12-06T20:48:28.694895+00:00"
+  },
+  "endpoint_axiom_check_completed": true,
+  "finite_environment_exclusion_gate_completed": true,
+  "transfer_integrability_gate_completed": true,
+  "additional_project_axioms_in_closed_endpoints": [
+    "Zeta3Native.SoftA.AHVRPNT"
+  ],
+  "transfer_endpoint_observed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "result_scope": "Exact Raw-input native target at this source. All seven Beukers analytic replacements, generic bounded multiplication/cube adapters, retained arithmetic/receiver chain, full Raw soft-A endpoints and original exclusion gates passed. The separate sharp route requires its own result.",
+  "unconditional_zeta3_endpoint": false,
+  "local_lean_execution": false,
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false
+}

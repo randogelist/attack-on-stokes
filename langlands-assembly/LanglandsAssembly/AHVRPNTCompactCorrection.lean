@@ -75,7 +75,7 @@ theorem CORRECTED_PRIME_SUM_ONE_EQ_ZERO
     {q : ℕ} (χ : DirichletCharacter ℂ q) (s : ℂ) :
     correctedPrimeSum χ 1 s = 0 := by
   unfold correctedPrimeSum primeSum twistCoeff
-  simp
+  simp [Finset.sum_range_succ]
 
 theorem BOUNDARY_SUM_ONE_EQ_ZERO
     {q : ℕ} (χ : DirichletCharacter ℂ q) (t : ℝ) :
@@ -143,8 +143,11 @@ theorem CORRECTION_PAIR_CONTINUOUS_ON
         ((Complex.continuous_ofReal.comp continuous_snd).mul continuous_const)).continuousAt
   have hspos :
       0 < (point p.1 p.2).re := by
-    simp [point]
-    linarith [hp.1]
+    have hp0 : 0 ≤ p.1 := by
+      change 0 ≤ p.1 ∧ True at hp
+      exact hp.1
+    change 0 < 1 / 2 + p.1
+    linarith
   have hi :
       ContinuousAt
         (fun z : ℝ × ℝ => (point z.1 z.2)⁻¹) p :=

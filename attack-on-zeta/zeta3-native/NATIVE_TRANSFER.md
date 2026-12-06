@@ -1,6 +1,6 @@
 # Native integrability for the three Beukers transfer integrands
 
-Status at preparation: **source complete; matching assigned-worker result required**.
+Current status: **native work pass at source `4a5f574490b6b152e05d5fe4ef937970b5fd3abd`**.
 Prepared from the kernel source verified at
 `246379355f0059a0a0eb70da4a0f34bb32faec7c`.
 
@@ -81,3 +81,18 @@ The r2 candidate makes that expression explicit before rewriting. Its theorem
 statement and domination argument are unchanged. The additional normalization
 adds one line to the helper count reported at initial preparation.
 The exact failed request remains in its immutable evidence record.
+## Verified repair and complete raw closure
+
+Request `zeta3-native-transfer-20261206-e08-r2` at source
+`4a5f574490b6b152e05d5fe4ef937970b5fd3abd` finished with native build exit 0
+at `2026-12-06T20:48:28.694895+00:00`. Run `47699611492`, job `146240468518`
+recorded actual builds of the changed kernels, Basic and all downstream raw
+receiver/soft-A checks. It printed the transfer completion marker and all
+five prior markers. All nine additional multiplier/cube/transfer endpoints
+printed only `propext`, `Classical.choice` and `Quot.sound`.
+The complete closed raw endpoints retained exactly `Zeta3Native.SoftA.AHVRPNT`
+in addition to those three standard axioms. The original environment exclusion
+gates completed. Exact evidence is in
+[evidence/zeta3-native-transfer-20261206-e08-r2.json](evidence/zeta3-native-transfer-20261206-e08-r2.json).
+This work pass verifies the additional analytic cut and the complete raw chain;
+it is not final certification or an unconditional AHVR provider result.

@@ -1,12 +1,14 @@
 # Native sharp-AHVRPNT route to zeta-three irrationality
 
 Branch: `main`. Target: soft A-Tier with standard-axiom bridge proofs.
-Current status: **full r2 failed; fixed-response repairs prepared for r3**.
-The finite-prefix/window component gates completed inside r1; its full endpoint
-did not pass. The r2 request subsequently built SharpCosine and exposed the
-fixed-response provider repairs; see the r1 and r2 evidence records. The
-current r3 candidate preserves every provider statement and adds the explicit
-function/AE normalization required by those diagnostics.
+Current status: **r3 built FixedResponseL1, then failed at two compact-provider
+proof steps; r4 repair prepared**. The raw route independently passed all
+seven analytic replacements at source `4a5f574490b6b152e05d5fe4ef937970b5fd3abd`.
+The exact r3 sharp failure is retained in
+[evidence/zeta3-sharp-full-20261206-e08-r3.json](evidence/zeta3-sharp-full-20261206-e08-r3.json).
+The r4 source explicitly expands the zero initial terms and extracts the
+compact-domain lower bound, preserving every provider statement and assumption.
+Only the complete sharp target is requested for this repair.
 
 ## The input boundary
 
@@ -163,7 +165,7 @@ transfer and base-mass calculation remain explicit retained proofs. The new
 generic weighted-kernel theorem handles higher-moment integrability,
 positivity and decay. Three additional transfer-integrability proof bodies
 now use native bounded multiplication and the same base weight; this further
-cut is documented in NATIVE_TRANSFER.md and is pending its own native check. Further native replacements should target those concrete
+cut passed its complete raw native check and is documented in NATIVE_TRANSFER.md. Further native replacements should target those concrete
 retained identities one at a time, keeping exact public statements and the
 same axiom audit. They cannot be removed merely by assuming a prime-statistic
 theorem: they supply the integer linear forms to which arithmetic decay is
