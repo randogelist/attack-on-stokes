@@ -54,7 +54,6 @@ theorem primeLaguerreTerm_eq_dirichlet
   unfold primeLaguerreTerm dirichletLaguerrePrimeTerm
   rw [LSeries.term_of_ne_zero hn0]
   rw [S.vonMangoldt_eq n]
-  simp only [Complex.cpow_natCast]
   ring
 
 /-- Finite windows agree term-by-term under the coefficient specialization. -/
