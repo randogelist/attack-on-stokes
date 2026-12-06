@@ -1,0 +1,50 @@
+{
+  "schema": "prime-root-formalization-obligations-v1",
+  "namespace": "PrimeSeedAdmissibility",
+  "scope": "first-level relative density among odd primes",
+  "remaining_formal_input": "NonrootSieveCountingBound",
+  "definition": "∃ C : ℝ, 0 < C ∧ ∀ᶠ X : ℕ in Filter.atTop, (nonrootCount X : ℝ) ≤ C * (X : ℝ) * Real.log (Real.log (X : ℝ)) / (Real.log (X : ℝ)) ^ 2",
+  "classical_mathematical_status": "Derivable from an established uniform two-prime sieve; no conjectural number-theory input required.",
+  "primary_source": {
+    "authors": [
+      "Florian Luca",
+      "Carl Pomerance"
+    ],
+    "title": "On the range of Carmichael's universal-exponent function",
+    "lemma": "3.1, second assertion",
+    "url": "https://math.dartmouth.edu/~carlp/rangeoflambda13.pdf",
+    "doi": "10.4064/aa162-3-6"
+  },
+  "remaining_steps": [
+    {
+      "id": "uniform_pair_sieve",
+      "statement": "There is an absolute C>0 uniformly for integers a≥1 and real t>1 such that #{p≤t : Prime p and Prime(a*p+1)} ≤ C*(a/φ(a))*t/(log t)^2.",
+      "formal_status": "NOT_PROVED_IN_PACKAGE"
+    },
+    {
+      "id": "reciprocal_totient_sum",
+      "statement": "For integers K≥1, Σ_{n=1}^K 1/φ(n) ≤ exp(1)*(1+log K).",
+      "formal_status": "PAPER_DERIVATION_DOCUMENTED"
+    },
+    {
+      "id": "asymptotic_specialization",
+      "statement": "Specialize finite predecessor split near Y=X/log X and K=log X/2, control floor functions and uniform logarithms, and derive NonrootSieveCountingBound.",
+      "formal_status": "NOT_PROVED_IN_PACKAGE"
+    }
+  ],
+  "available_formal_components": [
+    "fromRootDepth_bijective",
+    "primeRoots_infinite",
+    "nonrootCount_le_small_predecessors_add_primePairs",
+    "rootCount_add_nonrootCount",
+    "eventually_oddPrimeCount_lower",
+    "tendsto_loglog_div_log_nat",
+    "PRIME_ROOT_DENSITY_ONE_OF_SIEVE_BOUND",
+    "PRIME_ROOT_DENSITY_ERROR_OF_SIEVE_BOUND"
+  ],
+  "source_of_component_validation": "See matching native-work receipts; source presence alone is not validation.",
+  "new_axiom_declared": false,
+  "record_seed_primality_used": false,
+  "unconditional_lean_density_claim": false,
+  "macro_goal_changed": false
+}
