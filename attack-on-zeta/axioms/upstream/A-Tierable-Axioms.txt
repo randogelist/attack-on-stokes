@@ -1,0 +1,397 @@
+ATTACK ON ZETA ODD | A-TIERABLE AXIOM AND ENDPOINT REGISTER
+Date: 2026-12-06
+Branch: main
+Scope: zeta(7) conditional irrationality; direct AHVRPNT arithmetic route
+and the already native-compiled circle route.
+Parent MMSM project goal unchanged.
+
+EVIDENCE POLICY
+A-Tierable means a source-grounded candidate for a formal input, not a
+claim that an imported theorem is certified or unconditional. This file
+copies exact declarations/signatures and records their dependencies.
+The five Langlands input objects are existing explicit project axioms;
+their abstract fields are NOT automatically identified with actual zeta,
+Dirichlet or mixed Gauss data. The full AHVR hypothesis and the premise-free
+AHVRPNT hypothesis are standing conditional groundwork, not verified
+unconditional roots. No new unrestricted global axioms are installed.
+Only the requested mathematical interfaces are copied; private donor proof
+bodies, archives, build logs and unrelated materials are not republished.
+
+1. MINIMAL ROUTE SELECTION
+
+PRIMARY: full ArithmeticHilbertVectorResolvent (AHVR)
+   -> textbook Dirichlet GRH
+   -> RawCharacterEstimate chi for each primitive chi (AHVRPNT bridge)
+   -> exact centered Mellin continuation and additive finite Fourier lift
+   -> OPEN mixed additive-phase budget
+   -> irrationality of actual zeta(7).
+
+OPTIONAL: QQRH + HVR principal endpoints + GP Gram identity
+   -> same actual mixed resolvent via explicit identification
+   -> OPEN mixed HVR circle admission
+   -> existing native-compiled conditional receiver.
+
+AHVRPNT_UNCONDITIONAL is also an explicitly requested standing hypothesis:
+   for every nonzero modulus, primitive character and compactly supported
+   real continuous test, the exact primeStatistic converges to zeroStatistic.
+It removes the hAHVR binder in the SHARP RECONSTRUCTION conclusion only.
+It neither asserts RH/GRH by itself nor provides mixed uniform estimates.
+Do not infer the raw-character estimate from this limit alone.
+
+2. ORIGINAL FULL AHVR — EXACT SOURCE EXCERPTS
+
+Source: AHVR-4330-v6.zip, project/src/AHVRBuild.lean and AHVRForward.lean,
+recovered from the user's archived package. These declarations are in
+namespace AHVR. Lean 4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d.
+No archive hashing or compilation was performed. Dependencies in the
+original source (OccurrenceSpace, diagonalResolvent, etc.) are not replaced
+by arbitrary symbols in the new receiver.
+
+structure CharacterWitness (χ : DirichletCharacter ℂ N) (ι : Type) (γ : ι → ℝ) : Prop where
+  selfAdjoint : IsSelfAdjoint (maximalMultiplication γ)
+  referenceSummable : Summable fun i => (1 : ℝ) / (1 + (γ i) ^ 2)
+  referenceCoordinates : ∀ (v : OccurrenceSpace ι) (i : ι),
+    resolventGram γ 0 zero_lt_one v i = (((1 : ℝ) / (1 + (γ i) ^ 2)) : ℂ) * v i
+  referenceTrace : HasSum (fun i => RCLike.re (inner ℂ
+    (lp.single 2 i 1 : OccurrenceSpace ι)
+    (resolventGram γ 0 zero_lt_one (lp.single 2 i 1)))) (resolventTrace γ 0 1)
+  normalized : ∀ τ, Character.amplitude χ τ 1 = 1
+  determinant : ∀ τ a, 0 < a → Character.amplitude χ τ a = diagonalProduct γ τ a
+  ode : ∀ τ a (ha : 0 < a), HasDerivAt (Character.amplitude χ τ)
+    (2 * a * (∑' i, ‖diagonalResolvent γ τ ha (lp.single 2 i 1)‖ ^ 2) *
+      Character.amplitude χ τ a) a
+
+def ArithmeticHilbertVectorResolvent : Prop :=
+  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive →
+    ∃ (ι : Type) (γ : ι → ℝ), CharacterWitness χ ι γ
+
+def NonprincipalDivisorSupply : Prop :=
+  ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive → χ ≠ 1 →
+    ∃ (ι : Type) (γ : ι → ℝ), HasRegularizedExpansion (characterResponse χ) γ
+
+theorem principal_character_ahvr :
+    CharacterWitness (1 : DirichletCharacter ℂ 1) _ xiOrdinate
+
+theorem arithmeticHilbertVectorResolvent_of_nonprincipal_expansions
+    (supply : NonprincipalDivisorSupply) : ArithmeticHilbertVectorResolvent
+
+theorem textbookGRH_of_arithmeticHilbertVectorResolvent
+    (h : ArithmeticHilbertVectorResolvent) : CayleyGRHStrong.TextbookGeneralizedRiemannHypothesis
+
+Classification: full AHVR is a standing hypothesized input. Its forward
+constructor explicitly consumes NonprincipalDivisorSupply. The principal
+character witness is a separate narrower theorem. GRH is a conditional
+consequence of full AHVR. Exact historical theorem-level audit receipts
+have not been independently established in this work batch.
+
+3. AHVRPNT — COPIED EXACT SIGNATURES
+
+Source revision: randogelist/AHVRPNT@03d04eadf1a3f54943ee2020a54492f552deaab7 (main).
+This is the sharp prime-power reconstruction source, not the repository's
+different semi_native_GRH default branch. The signatures below are
+verbatim declaration headers from the identified modules, with proof
+bodies omitted. Names retain their original namespaces/import context;
+this is a source register, not a standalone Lean module.
+
+
+SOURCE: project/src/AHVRPrimeTruncatedImport.lean
+theorem rawCharacterEstimate_of_importedFormula (hAHVR : ArithmeticHilbertVectorResolvent)
+    (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive) : RawCharacterEstimate χ
+
+
+SOURCE: project/src/AHVRPrimeBoundary.lean
+def RawCharacterEstimate {q : ℕ} (χ : DirichletCharacter ℂ q) : Prop :=
+  ∃ L C : ℝ, 0 ≤ L ∧ 0 ≤ C ∧ ∀ t ∈ Ioi (1 : ℝ),
+    ‖psiError χ t‖ ≤ C * (L + Real.log t)^2 * t^(1/2 : ℝ)
+
+theorem boundaryPrimeEstimate_of_characterPNT {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive) (h : RawCharacterEstimate χ) :
+    BoundaryPrimeEstimate χ
+
+theorem zeroCountingMeasure_from_primePowers_of_characterPNT
+    {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive)
+    {ι : Type} {γ : ι → ℝ} (w : CharacterWitness χ ι γ)
+    (h : RawCharacterEstimate χ) (f : C_c(ℝ, ℝ)) :
+    Tendsto (fun X : ℕ => primeStatistic χ X f) atTop (𝓝 (zeroStatistic χ f))
+
+
+SOURCE: project/src/AHVRPrimeContinuation.lean
+theorem fullMellin_eq_correctedResponse {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
+    (hp : χ.IsPrimitive) (L C : ℝ) (hC : 0 ≤ C)
+    (hE : ∀ t ∈ Ioi (1 : ℝ), ‖psiError χ t‖ ≤ C * (L + Real.log t)^2 * t ^ (1 / 2 : ℝ))
+    {s : ℂ} (hs : (1 / 2 : ℝ) < s.re) :
+    fullMellin χ s = completionCorrection χ s - characterResponse χ s
+
+
+SOURCE: project/src/AHVRPNT.lean
+theorem zeroCountingMeasure_from_primePowers (hAHVR : ArithmeticHilbertVectorResolvent)
+    {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive)
+    (f : C_c(ℝ, ℝ)) :
+    Tendsto (fun X : ℕ => primeStatistic χ X f) atTop (𝓝 (zeroStatistic χ f))
+
+
+SOURCE: project/src/AHVRPrimeMoments.lean
+theorem primePowerMoment_summable_norm {q : ℕ} (χ : DirichletCharacter ℂ q)
+    (k : ℕ) {s : ℂ} (hs : 1 < s.re) :
+    Summable (fun n : ℕ => ‖LSeries.term (logWeightedCoeff χ k) s n‖)
+
+theorem eulerGerm_iteratedDeriv_eq_primePowerMoment {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive) (k : ℕ) {s : ℂ} (hs : 1 < s.re) :
+    iteratedDeriv k (eulerGermValue χ) s =
+      iteratedDeriv k (eulerCorrection χ) s - (-1 : ℂ) ^ k * primePowerMoment χ k s
+
+theorem hasSum_primeMomentResponse {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
+    (hp : χ.IsPrimitive) (t : ℝ) {a : ℝ} (ha : 0 < a) (ha' : a < 3) :
+    HasSum (primeMomentTerm χ a t) (characterResponse χ (chart a t))
+
+theorem zeroCountingMeasure_from_primePowerMoments (hAHVR : ArithmeticHilbertVectorResolvent)
+    {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive) (f : C_c(ℝ, ℝ)) :
+    Tendsto (fun X : ℕ => weightedStatistic (fun t => (primeMomentResponse χ (width X) t).re) f)
+      atTop (𝓝 (zeroStatistic χ f))
+
+theorem principal_zeroCountingMeasure_from_primePowerMoments (f : C_c(ℝ, ℝ)) :
+    Tendsto (fun X : ℕ => weightedStatistic
+      (fun t => (primeMomentResponse (1 : DirichletCharacter ℂ 1) (width X) t).re) f)
+      atTop (𝓝 (zeroStatistic (1 : DirichletCharacter ℂ 1) f))
+
+
+SOURCE: project/src/AHVRPrimeCount.lean
+theorem characterDyadicZeroCount_of_ahvr (hAHVR : ArithmeticHilbertVectorResolvent)
+    {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (hp : χ.IsPrimitive) :
+    CharacterDyadicZeroCount χ
+
+
+SOURCE: project/src/AHVRPrimeIdentification.lean
+theorem poissonIdentity_of_characterWitness (w : CharacterWitness χ ι γ) :
+    PoissonIdentity χ γ
+
+theorem multiplicity_eq_spectral_fiber (w : CharacterWitness χ ι γ) (t : ℝ) :
+    (multiplicity χ t : ℝ) = ∑' i, if γ i = t then (1 : ℝ) else 0 :=
+  tendsto_nhds_unique (characterResponse_scaled_tendsto χ t)
+    (poisson_fiber_tendsto (poissonIdentity_of_characterWitness w) t)
+
+private theorem testSpectrumSummable (w : CharacterWitness χ ι γ) (f : C_c(ℝ, ℝ)) :
+    Summable (fun i => f (γ i))
+
+theorem spectrumStatistic_eq_zeroStatistic (w : CharacterWitness χ ι γ) (f : C_c(ℝ, ℝ)) :
+    (∑' i, f (γ i)) = zeroStatistic χ f
+
+
+Important: RawCharacterEstimate permits L and C to depend on chi. The
+imported explicit-formula theorem receives hAHVR. No common bound for
+the growing Gauss-weighted family is supplied by these signatures.
+
+4. LANG LANDS HISTORICAL A-TIERABLE REGISTRY — COPIED TYPES
+
+Source: randogelist/attack-on-stokes@406de8332b5c93bb1767620730c8809d29d37040
+langlands-assembly/LanglandsAssembly/NativeEndpoints.lean.
+The following are exact source type declarations (namespace LanglandsAssembly).
+The source explicitly bundles its selected principal data; the abstract
+statistic fields are not definitionally the actual AHVRPNT statistic.
+
+/-- The compactly supported real test-function class used by the reconstruction contracts. -/
+abbrev TestFunction := C_c(ℝ, ℝ)
+
+/-- The angular cutoff associated with a positive QQRH slope. -/
+def slopeCutoff (m : ℝ) : ℝ :=
+  (1 - m ^ 2) / (1 + m ^ 2)
+
+/-- Zero exclusion in the critical-strip wedge of slope `m`. -/
+def QQRH (m : ℝ) : Prop :=
+  ∀ s : ℂ,
+    0 < s.re →
+    s.re < 1 →
+    |s.im| < m * |s.re - (1 : ℝ) / 2| →
+    riemannZeta s ≠ 0
+
+/-- QQRH at every positive slope. -/
+def AllSlopeQQRH : Prop :=
+  ∀ m : ℝ, 0 < m → QQRH m
+
+/-- QQRH on a cofinal collection of positive slopes. -/
+def CofinalSlopeQQRH : Prop :=
+  ∀ M : ℝ, 0 < M → ∃ m : ℝ, M ≤ m ∧ QQRH m
+
+/-- The slope-indexed angular positivity endpoint, abstracted over the actual profile. -/
+def AllSlopePositivity (profile : ℝ → ℝ → ℝ) : Prop :=
+  ∀ m : ℝ, 0 < m →
+  ∀ r : ℝ, 0 < r →
+  ∀ x : ℝ, slopeCutoff m < x → x < 1 →
+    0 ≤ deriv (profile r) x
+
+/-- Contract matching the compiled RH/QQRH identification package. -/
+structure QQRHIdentification where
+  angularProfile : ℝ → ℝ → ℝ
+  allSlope : AllSlopeQQRH
+  cofinalSlope : CofinalSlopeQQRH
+  allSlopePositivity : AllSlopePositivity angularProfile
+  rh_iff_allSlope : _root_.RiemannHypothesis ↔ AllSlopeQQRH
+  rh_iff_cofinalSlope : _root_.RiemannHypothesis ↔ CofinalSlopeQQRH
+  rh_iff_allSlopePositivity :
+    _root_.RiemannHypothesis ↔ AllSlopePositivity angularProfile
+
+/-- Contract matching the compiled HVR Bernstein-growth endpoint. -/
+structure HVRBernsteinGrowth where
+  actualVariation : ℕ → ℝ
+  rootScale : ℕ → ℝ
+  spectralRadius : ℝ
+  rootScale_tendsto : Tendsto rootScale atTop (𝓝 spectralRadius)
+  variation_one : ∀ N : ℕ, actualVariation N = 1
+
+/-- Contract matching the compiled positive Hausdorff-measure resolvent endpoint. -/
+structure HVRPositiveResolvent where
+  sigma : Measure ℝ
+  probability : IsProbabilityMeasure sigma
+  support_on_unit_interval : sigma (Set.Icc (0 : ℝ) 1) = 1
+  actualNormalizedMoment : ℕ → ℝ
+  actualKappa : ℝ
+  actualKappa_pos : 0 < actualKappa
+  actualLogDerivative : ℂ → ℂ
+  resolvent : ℂ → ℂ
+  moments :
+    ∀ n : ℕ, (∫ q : ℝ, q ^ n ∂sigma) = actualNormalizedMoment n
+  germ : actualLogDerivative =ᶠ[𝓝 (0 : ℂ)] resolvent
+  upperHalfPlane :
+    ∀ z : ℂ, 0 < z.im → actualLogDerivative z = resolvent z
+
+/-- Contract matching the principal AHVR self-adjoint/operator realization. -/
+structure PrincipalAHVR where
+  Hilbert : Type
+  Operator : Type
+  operator : Operator
+  vector : Hilbert
+  selfAdjointPredicate : Operator → Prop
+  selfAdjoint : selfAdjointPredicate operator
+  spectralMeasure : Measure ℝ
+  zeroMeasure : Measure ℝ
+  exactSpectralMeasure : spectralMeasure = zeroMeasure
+  referenceTrace : ℕ → ℝ
+  referenceSummable : Summable (fun n : ℕ => |referenceTrace n|)
+  amplitude : ℂ → ℂ
+  determinant : ℂ → ℂ
+  determinantIdentity : ∀ z : ℂ, determinant z = amplitude z
+  response : ℝ → ℝ
+  responseDerivative : ℝ → ℝ
+  hilbertSchmidtColumnNormSq : ℝ → ℝ
+  scalarODE :
+    ∀ a : ℝ, 0 < a →
+      responseDerivative a = hilbertSchmidtColumnNormSq a * response a
+
+/-- Contract matching premise-free principal prime-power reconstruction. -/
+structure PrincipalAHVRPNT where
+  primeStatistic : ℕ → TestFunction → ℝ
+  zeroStatistic : TestFunction → ℝ
+  reconstruction :
+    ∀ f : TestFunction,
+      Tendsto (fun X : ℕ => primeStatistic X f) atTop (𝓝 (zeroStatistic f))
+  positiveZeroStatistic :
+    ∀ f : TestFunction, (∀ t : ℝ, 0 ≤ f t) → 0 ≤ zeroStatistic f
+
+/-- The five native exotic endpoints, bundled without asserting an inhabitant. -/
+structure NativeEndpointBatch where
+  qqrh : QQRHIdentification
+  hvrBernstein : HVRBernsteinGrowth
+  hvrResolvent : HVRPositiveResolvent
+  principalAHVR : PrincipalAHVR
+  principalAHVRPNT : PrincipalAHVRPNT
+
+The prior registry (ATierableAxiomEndpoints.lean) contains:
+axiom qqrhEndpoint : QQRHEndpoint
+axiom hvrBernsteinEndpoint : HVRBernsteinEndpoint
+axiom hvrResolventEndpoint : HVRResolventEndpoint
+axiom principalAHVREndpoint : PrincipalAHVREndpoint
+axiom principalAHVRPNTEndpoint : PrincipalAHVRPNTEndpoint
+
+These are existing explicit axioms of the historical adapter, not proofs
+of their own content. In the new odd-zeta Lean receiver they are ordinary
+explicit input types, not new global axiom constants. Do not equate
+actualVariation = 1 with a bound on the new mixed Gauss family. QQRH is
+principal ordinary-zeta groundwork and is not by itself the Dirichlet
+cross-character estimate.
+
+5. HVR PACKET GROWTH — EXACT EXISTING INTERFACE
+
+Source: randogelist/attack-on-stokes@e41aa1360b7ad56d3ce523bfedf5c8babdb6292d
+langlands-assembly/LanglandsAssembly/GrandRHHVRPacketCellReadout.lean
+(namespace LanglandsAssembly.GrandRHHVRPacketCellReadout)
+
+abbrev HVRPacket := ℕ → ℕ → ℂ
+
+def hvrPacketVariation (F : HVRPacket) (d : ℕ) : ℝ :=
+  ∑ j ∈ Finset.range (d + 1), ‖F d j‖
+
+def HVRPacketSubexponential (F : HVRPacket) : Prop :=
+  ∀ ε : ℝ, 0 < ε →
+    ∃ C : ℝ, 0 < C ∧
+      ∀ d : ℕ,
+        hvrPacketVariation F d ≤ C * Real.exp (ε * (d : ℝ))
+
+This scalar complex packet predicate is an existing interface. The old
+automorphic cell_eq targets finitePrimeLaguerre, not the odd-zeta mixed
+resolvent. For the circle receiver it would suffice to identify
+norm(F(m,0)) = sqrt(E_m); a literal scalar = L2 function would be ill typed.
+The packet and its compatible growth must be supplied together. No
+historical packet with this new norm readout has been recovered.
+
+6. GP — EXACT ELEMENTARY GRAM REALIZATION, NOT A RECOVERED HISTORICAL ROOT
+
+Take H=L2(circle dtheta/(2*pi)), Z_chi the regularized character resolvents,
+and U the finite bad-prime Euler correction. For the augmented coefficient
+vector v=(g_chi,1) and K_ij=<Z_i,Z_j> (conjugate-linear first argument),
+E=v*Kv=||sum_i v_i Z_i||^2 >=0.
+This is the usual Gram identity. We did not recover an exact independent
+historical GP theorem/audit declaration, so do not mark it certified.
+Its positivity is insufficient for a bound on the direction v.
+
+7. NEW ODD-ZETA ADAPTERS — EXPLICIT OPEN INPUTS
+
+Use the concrete definitions in ZetaOddConditional.lean:
+ z = (riemannZeta 7).re,
+ alpha_m = factorial(floor sqrt m) * determinantApproximant(2^m),
+ q_m = denominator(alpha_m), c_m = mu(q_m)/phi(q_m),
+ P_m(X) = sum_{ell<=X} Lambda(ell)e(alpha_m ell) - c_m X.
+
+Mellin identity (B-Tier under a finite centered budget):
+ R_m(s) = c_m + s integral_1^infty P_m(X) X^(-s-1) dX, Re(s)>1/2.
+
+Mixed arithmetic bound B_m>=0:
+ |P_m(X)| <= B_m sqrt(X) (1+log X)^2 for all X>=1.
+The identity transfers it to the compiled circle receiver:
+ on |s-1|=1/4, |c_m|<=1, |s|<=5/4, Re(s)>=3/4,
+ integral_1^infty X^(-5/4)(1+log X)^2 dX = 164.
+ Thus sqrt(E_m) <= 1 + 205 B_m.
+Subexponential B_m implies subexponential circle norm and hence the
+conditional capstone, provided all CircleProviders are supplied.
+
+Stronger direct B-Tier obstruction:
+ if z=A/B is rational, then for large m the integer h_m z has difference
+ delta_m=alpha_m-h_m z, with |delta_m|=2^(-12m+o(m)).
+ Taking X_m=1/(12|delta_m|), real parts of all phases are >=sqrt(3)/2.
+ The PNT gives Re sum Lambda e >= (sqrt(3)/2)(1+o(1)) X_m;
+ q_m >= 1/|delta_m|, so c_m=o(1). Therefore |P_m(X_m)|>>X_m.
+ Hence B_m>=2^((6-o(1))m), even allowing any nonnegative majorant B_m.
+ It suffices that liminf log(1+B_m)/m < 6 log 2.
+This bound and the corresponding scalar receiver can be used without the
+historical HVR/GP route. It is not a consequence of individual AHVRPNT
+estimates already established in the inspected sources.
+
+MISSING EDGE: AHVRPNT_MIXED_ADDITIVE_PHASE_BUDGET
+ Construct the above B_m with the strict cofinal growth bound. In the
+ circle alternative it suffices to obtain subexponential norm growth.
+ This is a new research admission, NOT a copied A-Tierable historical
+ axiom. No proof of it is asserted. Do not use Irrational zetaSeven as
+ an input. Do not promote conditional receiver compilation into proof
+ of the analytic providers.
+
+8. EVIDENCE AND SCOPE
+
+Existing native work pass: source 562aa6cc11256221d4043aa887069b24ef57b9fb,
+target +ZetaOddConditional:leanArts, worker leaner-e-02, request
+zeta-odd-conditional-562aa6cc-e02-r2,
+run 47596513561, job 145914696217, attempt 1, exit 0.
+https://github.com/randogelist/test/actions/runs/47596513561/job/145914696217
+
+That pass covers the existing conditional receiver only. The new copied
+registry and arithmetic adapter are prepared source, not native-verified.
+No new execution, audit, hashing, provider pin change, or goal change.
+No final certification or unconditional irrationality claim.

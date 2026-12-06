@@ -1,0 +1,130 @@
+{
+  "schema": "odd-zeta-softclosure-register-v1",
+  "classification": "CONDITIONAL_RESEARCH_ASSUMPTIONS_NOT_CERTIFICATION",
+  "donor_commit": "2ee776e74c45f7ac65e15591e3def12dedebbdbd",
+  "baseline_native": {
+    "source_commit": "2ee776e74c45f7ac65e15591e3def12dedebbdbd",
+    "worker": "leaner-e-07",
+    "run": 47597164407,
+    "job": 145916796258,
+    "attempt": 1,
+    "exit": 0,
+    "scope": "OddZetaConditional only"
+  },
+  "new_layer_state": "PREPARED_SOURCE",
+  "remaining_research": "O4",
+  "entries": [
+    {
+      "id": "AX01",
+      "name": "QQRHIdentification",
+      "status": "SOFTCLOSED_ASSUMED",
+      "source": "NativeEndpoints.lean; qqrhEndpoint",
+      "role": "Ordinary RH via assumed allSlope; equivalence receipt does not prove allSlope"
+    },
+    {
+      "id": "AX02",
+      "name": "HVRBernsteinGrowth",
+      "status": "SOFTCLOSED_ASSUMED",
+      "source": "NativeEndpoints.lean; hvrBernsteinEndpoint",
+      "role": "Historical variation one, not mixed packet"
+    },
+    {
+      "id": "AX03",
+      "name": "HVRPositiveResolvent",
+      "status": "SOFTCLOSED_ASSUMED",
+      "source": "NativeEndpoints.lean; hvrResolventEndpoint",
+      "role": "Positive Hausdorff/resolvent model"
+    },
+    {
+      "id": "AX04",
+      "name": "PrincipalAHVR",
+      "status": "SOFTCLOSED_ASSUMED",
+      "source": "NativeEndpoints.lean; principalAHVREndpoint",
+      "role": "Principal spectral realization only"
+    },
+    {
+      "id": "AX05",
+      "name": "PrincipalAHVRPNT",
+      "status": "SOFTCLOSED_ASSUMED",
+      "source": "NativeEndpoints.lean; principalAHVRPNTEndpoint",
+      "role": "Abstract principal statistics"
+    },
+    {
+      "id": "AX06",
+      "name": "AHVRPNT_UNCONDITIONAL",
+      "status": "SOFTCLOSED_ASSUMED",
+      "source": "AHVRPNTSharpCutoffClosure.lean; ahvrpntUnconditional",
+      "role": "Actual characterwise sharp statistic; standing hypothesis, not verified premise-free theorem"
+    },
+    {
+      "id": "AX07",
+      "name": "PrimitiveDirichletGRH",
+      "status": "SOFTCLOSED_STANDING",
+      "source": "PoissonLelongCore.lean; assumedPrimitiveGRH",
+      "role": "Literal GRH separately admitted"
+    },
+    {
+      "id": "AX08",
+      "name": "ATierableDirichletGRHIdentities.IdentityPackage",
+      "status": "SOFTCLOSED_ASSUMED",
+      "source": "ATierableDirichletGRHIdentities.lean; identities",
+      "role": "Optional identity atlas, not GRH inhabitant"
+    },
+    {
+      "id": "AX09",
+      "name": "HXY_THREE_FUNCTION_SPACE_EQUIVALENCES",
+      "status": "SOFTCLOSED_ASSUMED",
+      "source": "ATierHXY.lean",
+      "role": "Optional historical adapter; no mixed readout"
+    },
+    {
+      "id": "AX10",
+      "name": "CAYLEY_RH_A_TIER_CLOSURE_ATLAS",
+      "status": "SOFTCLOSED_ASSUMED",
+      "source": "ATierCayley.lean",
+      "role": "Optional historical adapter; no mixed readout"
+    },
+    {
+      "id": "AX11",
+      "name": "ArithmeticHilbertVectorResolvent",
+      "status": "SOFTCLOSED_STANDING_TEXT_ONLY",
+      "source": "axioms/upstream/A-Tierable-Axioms.txt sections 2–3",
+      "role": "Full AHVR and conditional raw-character estimate signatures; no full donor import or uniform mixed bound"
+    },
+    {
+      "id": "O1",
+      "name": "PhaseData",
+      "status": "SOFTCLOSED_NEW_ADMISSION",
+      "source": "SoftAxioms.phaseData",
+      "role": "Paper construction candidate, not recovered audited donor"
+    },
+    {
+      "id": "O2",
+      "name": "CircleRealization",
+      "status": "SOFTCLOSED_NEW_ADMISSION",
+      "source": "SoftAxioms.circleFromGroundwork",
+      "role": "Actual mixed circle adapter from assumed AHVRPNT, GRH and RH"
+    },
+    {
+      "id": "O3",
+      "name": "JensenInput",
+      "status": "SOFTCLOSED_NEW_ADMISSION",
+      "source": "SoftAxioms.jensenFor",
+      "role": "New quantitative Jensen admission"
+    },
+    {
+      "id": "GP",
+      "name": "mixedCell_le_variation",
+      "status": "NATIVE_WORK_PASS",
+      "source": "OddZetaConditional.lean@2ee776e7; run 47597164407 job 145916796258",
+      "role": "Proved positive cell norm bound; no independent recovered GP root"
+    },
+    {
+      "id": "O4",
+      "name": "HistoricalScalarHVRReadout / HVRMixedPacket",
+      "status": "OPEN_RESEARCH",
+      "source": "HVRPacketContract.lean; SoftAxioms.HistoricalScalarHVRReadout",
+      "role": "Actual growing-conductor packet with exact norm readout and compatible subexponential growth"
+    }
+  ]
+}
