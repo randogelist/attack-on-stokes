@@ -3,7 +3,7 @@
 Branch: main  
 Target: B-Tier
 
-This batch implements dual concurrent intermediate submission: distinct
+The initial batch implements dual concurrent intermediate submission: distinct
 modules are paired on workers 01 and 02 in one scheduler push. All four edges
 were published, read back, and submitted before bridge construction began.
 Every bridge was constructed only after its prerequisite source endpoints
@@ -73,7 +73,7 @@ denominator range. Irrationality uses the cofinal supply in B03.
 
 [Admissions.json](Admissions.json) records exact source revisions, dependency
 existence gates, immutable request IDs, assigned workers, and same-push pairs.
-The pairs are E01/E02, E03/E04, B01/B02, then B03/B04. Paired publication
+The first four pairs are E01/E02, E03/E04, B01/B02, then B03/B04. Paired publication
 requests parallel native execution; actual worker pickup order and overlap
 are not inferred.
 
@@ -98,3 +98,51 @@ Lean remains pinned to 4.33.0 and Mathlib to
 db584cd6d46c92f209a44c0f1c829460d327499d. The existing default package target and
 project goal remain unchanged. No assistant-local Lean/Lake/kernel execution,
 explicit hashing, or CI state polling was performed.
+
+## Continuation: construct the polynomial inputs
+
+The next edge loop consists of two independent Mathlib-only modules:
+
+| Node | Module | Constructed endpoint |
+|---|---|---|
+| E05 | CanonicalNormalization | Exact coefficient-denominator LCM, integer polynomial, least-clearing theorem, degree and evaluation identities, positivity-preserving leading normalization |
+| E06 | AffineMomentDeterminant | Finite Bernoulli/residue moment matrices, rational determinant, degree bound, top and constant coefficients, evaluation through the determinant |
+
+Their connections to the existing receivers are:
+
+```mermaid
+flowchart TD
+  E05["E05 Canonical normalization"] --> B05["B05 Constructed finite certificate"]
+  E06["E06 Explicit moment determinant"] --> B05
+  B04["B04 Denominator receiver"] --> B05
+  E05 --> B06["B06 Constructed zeta-seven receiver"]
+  E06 --> B06
+  B03["B03 Zeta-seven receiver"] --> B06
+```
+
+B05 is `NormalizedFiniteBridge.denominator_lower_bound_of_constructed_moment`.
+B06 is `NormalizedCofinalBridge.zeta7_irrational_of_constructed_moment_budgets`.
+They construct the integer polynomial and its exact value identity from the
+finite input data. They do not receive an arbitrary Q or assume its
+factorization at the target.
+
+The exact split `D(F)=Llarge*Lsmall` is preserved, with
+`F=Delta/abs(leadingCoeff Delta)`. The analytic factor is
+`F(x)*Llarge`; only Lsmall is subject to the square budget. Positivity of
+both integer factors follows from the positive canonical denominator and
+the split.
+
+[Moment construction](MOMENT_POLYNOMIAL_CONSTRUCTION.md) proves the finite
+partial-fraction and Vandermonde identities on paper and states their
+current formalization boundary.
+[Content recovery](CONTENT_RECOVERY_RATE.md) gives the equivalent primitive
+integer normalization, an exact gcd form of the small-prime certificate,
+and the necessary recovery rate across the growing filter-prime set.
+
+The explicit constructors do not prove the positive-integral identification,
+the eventual analytic estimate, or the actual cofinal arithmetic budget.
+All native result states are retained in the ledger without promotion.
+
+Continuation pair 5 submits E05/E06 together; pair 6 submits B05/B06 together.
+All twelve immutable publications are acknowledged and read back. Native
+execution/results remain UNKNOWN for this recorded batch.

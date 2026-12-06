@@ -20,7 +20,8 @@
     "marker": "!=!",
     "marker_scope": "SOURCE_BRIDGE_BUILT only, unless stronger matching evidence is separately recorded",
     "edge_loop_completed_before_bridge_construction": true,
-    "bridge_loop_completed": true
+    "bridge_loop_completed": true,
+    "edge_loop_policy": "Within each dependency batch, publish/read back and submit all selected edges before constructing any bridge in that batch"
   },
   "edge_source": "01885b3a39c1045c07908e3595d560b7e72ac2e8",
   "edges": [
@@ -74,6 +75,34 @@
       "target": "+Zeta7Spine.SquareBudget:leanArts",
       "worker": "leaner-e-02",
       "scheduler_commit": "aa580c3b2371828daff7b5783897f2d40f626c6d",
+      "state": "SUBMITTED",
+      "execution": "UNKNOWN",
+      "result": "UNKNOWN",
+      "source_readback": "EXACT",
+      "request_readback": "EXACT"
+    },
+    {
+      "id": "zeta7-spine-e05-74fb68aa-w01-r1",
+      "edge": "E05",
+      "module": "CanonicalNormalization",
+      "source": "74fb68aa69a3e689cb50cc45cfb1e14adfbc28b5",
+      "target": "+Zeta7Spine.CanonicalNormalization:leanArts",
+      "worker": "leaner-e-01",
+      "scheduler_commit": "4d5ad5cf63d26ef262b4056918338cc39564aa56",
+      "state": "SUBMITTED",
+      "execution": "UNKNOWN",
+      "result": "UNKNOWN",
+      "source_readback": "EXACT",
+      "request_readback": "EXACT"
+    },
+    {
+      "id": "zeta7-spine-e06-74fb68aa-w02-r1",
+      "edge": "E06",
+      "module": "AffineMomentDeterminant",
+      "source": "74fb68aa69a3e689cb50cc45cfb1e14adfbc28b5",
+      "target": "+Zeta7Spine.AffineMomentDeterminant:leanArts",
+      "worker": "leaner-e-02",
+      "scheduler_commit": "4d5ad5cf63d26ef262b4056918338cc39564aa56",
       "state": "SUBMITTED",
       "execution": "UNKNOWN",
       "result": "UNKNOWN",
@@ -193,12 +222,71 @@
         "source_readback": "EXACT",
         "request_readback": "EXACT"
       }
+    },
+    {
+      "id": "B05",
+      "module": "NormalizedFiniteBridge",
+      "prerequisites": [
+        "E05",
+        "E06",
+        "B04"
+      ],
+      "state": "SOURCE_BUILT_PUBLISHED_EXACT_READBACK",
+      "native_result": "UNKNOWN",
+      "prerequisite_source_commit": "74fb68aa69a3e689cb50cc45cfb1e14adfbc28b5",
+      "prerequisite_source_gate": "ALL_ENDPOINTS_EXACT_READBACK_BEFORE_CONSTRUCTION",
+      "source_commit": "85e00d8c686a8217d214bf539f8f79eeba077fe1",
+      "marker": "!=!",
+      "request": {
+        "id": "zeta7-spine-b05-85e00d8c-w01-r1",
+        "bridge": "B05",
+        "module": "NormalizedFiniteBridge",
+        "source": "85e00d8c686a8217d214bf539f8f79eeba077fe1",
+        "target": "+Zeta7Spine.NormalizedFiniteBridge:leanArts",
+        "worker": "leaner-e-01",
+        "scheduler_commit": "4a5440b82a717af95ebb0cfadcda39c789627f41",
+        "state": "SUBMITTED",
+        "execution": "UNKNOWN",
+        "result": "UNKNOWN",
+        "source_readback": "EXACT",
+        "request_readback": "EXACT"
+      }
+    },
+    {
+      "id": "B06",
+      "module": "NormalizedCofinalBridge",
+      "prerequisites": [
+        "E05",
+        "E06",
+        "B03"
+      ],
+      "state": "SOURCE_BUILT_PUBLISHED_EXACT_READBACK",
+      "native_result": "UNKNOWN",
+      "prerequisite_source_commit": "74fb68aa69a3e689cb50cc45cfb1e14adfbc28b5",
+      "prerequisite_source_gate": "ALL_ENDPOINTS_EXACT_READBACK_BEFORE_CONSTRUCTION",
+      "source_commit": "85e00d8c686a8217d214bf539f8f79eeba077fe1",
+      "marker": "!=!",
+      "request": {
+        "id": "zeta7-spine-b06-85e00d8c-w02-r1",
+        "bridge": "B06",
+        "module": "NormalizedCofinalBridge",
+        "source": "85e00d8c686a8217d214bf539f8f79eeba077fe1",
+        "target": "+Zeta7Spine.NormalizedCofinalBridge:leanArts",
+        "worker": "leaner-e-02",
+        "scheduler_commit": "4a5440b82a717af95ebb0cfadcda39c789627f41",
+        "state": "SUBMITTED",
+        "execution": "UNKNOWN",
+        "result": "UNKNOWN",
+        "source_readback": "EXACT",
+        "request_readback": "EXACT"
+      }
     }
   ],
   "open_supplies": [
-    "Integer polynomial realization of the actual determinant family at zeta(7)",
-    "Eventual normalized analytic factor bound",
-    "Cofinal exact square budget for the actual integer factor"
+    "Formal identification of the explicit Bernoulli/residue construction with the actual positive integral and its positivity",
+    "Eventual analytic bound for the normalized moment determinant times the large-prime factor",
+    "Actual canonical denominator split into the intended small-prime and large-prime factors",
+    "Cofinal exact small-prime square budgets, including growing filter-prime content and the remaining moving prime range"
   ],
   "evidence": {
     "native_results": "UNKNOWN",
@@ -264,9 +352,35 @@
         "zeta7-spine-b03-a26932ae-w01-r1",
         "zeta7-spine-b04-a26932ae-w02-r1"
       ]
+    },
+    {
+      "pair": 5,
+      "kind": "EDGES",
+      "nodes": [
+        "E05",
+        "E06"
+      ],
+      "scheduler_commit": "4d5ad5cf63d26ef262b4056918338cc39564aa56",
+      "requests": [
+        "zeta7-spine-e05-74fb68aa-w01-r1",
+        "zeta7-spine-e06-74fb68aa-w02-r1"
+      ]
+    },
+    {
+      "pair": 6,
+      "kind": "BRIDGES",
+      "nodes": [
+        "B05",
+        "B06"
+      ],
+      "scheduler_commit": "4a5440b82a717af95ebb0cfadcda39c789627f41",
+      "requests": [
+        "zeta7-spine-b05-85e00d8c-w01-r1",
+        "zeta7-spine-b06-85e00d8c-w02-r1"
+      ]
     }
   ],
-  "all_modules_source_revision": "a26932ae4d80e477d722d468cb9e272563c7e511",
+  "all_modules_source_revision": "85e00d8c686a8217d214bf539f8f79eeba077fe1",
   "static_import_graph": [
     {
       "module": "PolynomialLattice",
@@ -319,7 +433,64 @@
         "SquareBudgetBridge"
       ],
       "static_match": true
+    },
+    {
+      "module": "CanonicalNormalization",
+      "local_imports": [],
+      "static_match": true
+    },
+    {
+      "module": "AffineMomentDeterminant",
+      "local_imports": [],
+      "static_match": true
+    },
+    {
+      "module": "NormalizedFiniteBridge",
+      "local_imports": [
+        "CanonicalNormalization",
+        "AffineMomentDeterminant",
+        "DenominatorBridge"
+      ],
+      "static_match": true
+    },
+    {
+      "module": "NormalizedCofinalBridge",
+      "local_imports": [
+        "CanonicalNormalization",
+        "AffineMomentDeterminant",
+        "ZetaSevenBridge"
+      ],
+      "static_match": true
     }
   ],
-  "prior_requests_preserved": true
+  "prior_requests_preserved": true,
+  "continuations": [
+    {
+      "batch": 2,
+      "scope": "Construct actual finite rational moment polynomials and preserve canonical denominator normalization",
+      "edge_source": "74fb68aa69a3e689cb50cc45cfb1e14adfbc28b5",
+      "edge_loop_completed": true,
+      "bridge_loop_completed": true,
+      "bridge_source": "85e00d8c686a8217d214bf539f8f79eeba077fe1"
+    }
+  ],
+  "constructed_supplies": [
+    "Explicit rational affine moment polynomial and its degree/evaluation identities",
+    "Exact least coefficient-denominator LCM and its integer polynomial",
+    "Absolute-leading-coefficient normalization preserving positive evaluations"
+  ],
+  "paper_derivations": [
+    {
+      "path": "Zeta7Spine/MOMENT_POLYNOMIAL_CONSTRUCTION.md",
+      "source_commit": "85e00d8c686a8217d214bf539f8f79eeba077fe1",
+      "scope": "Finite partial fractions, slope Vandermonde identity, canonical normalization and exact factor split",
+      "evidence": "PAPER_DERIVATION_AND_INDEPENDENT_REVIEW"
+    },
+    {
+      "path": "Zeta7Spine/CONTENT_RECOVERY_RATE.md",
+      "source_commit": "85e00d8c686a8217d214bf539f8f79eeba077fe1",
+      "scope": "Primitive normalization, exact gcd certificate and required growing-prime content-recovery rate",
+      "evidence": "PAPER_DERIVATION_AND_INDEPENDENT_REVIEW"
+    }
+  ]
 }
