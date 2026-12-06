@@ -18,6 +18,8 @@ research axiom already present in a theorem's kernel dependency closure.
 | `SoftATierGrandRHArithmeticClosure` selected arithmetic bridge and capstone | `LanglandsAssembly.NativeImports.Arithmetic` | The family, arithmetic bridge package, exact coverage, analytic equivalence package, and Grand-RH-plus proof remain explicit. |
 | `SoftATierPoissonLelongArithmeticClosure` selected global/local adapters and capstone | `LanglandsAssembly.NativeImports.PLSI` | Global and local adapters, local-zero domination, and the Grand-RH-plus proof remain explicit. |
 | `SoftATierUniversalClosure` selected Universal/Grand capstones | `LanglandsAssembly.NativeImports.Universal` | Cross-family forward conditions and the Dedekind or Grand-RH proof remain explicit. |
+| `SoftATierGrandRHInvestigation` route closure and certificate | `LanglandsAssembly.NativeImports.DedekindRoutes` | One of four forward routes and the Dedekind-RH proof remain explicit. The copied QQRH/Riemann and selected Dirichlet extensions are excluded. |
+| `ATierableDirichletGRHIdentities` selected copied identity package | `LanglandsAssembly.NativeImports.DirichletGRH` | The complete identity package and any RH-to-GRH lift or HVR adapters remain explicit. The selected `identities` axiom is excluded. |
 
 The strict umbrella is:
 
@@ -34,12 +36,15 @@ objects through a symlink:
 
 - the copied endpoint inhabitants in `ATierableAxiomEndpoints`, including
   QQRH, HVR, AHVR, AHVRPNT, and selected Dedekind-RH axioms;
+- `ATierableDirichletGRHIdentities.identities`;
 - `SoftATierExactPLSIMasterClosure.exactMasterBridgePackage`;
 - selected bridge inhabitants such as
   `SoftATierGrandRHArithmeticClosure.arithmeticBridgePackage`;
 - selected PLSI packages such as
   `SoftATierPoissonLelongArithmeticClosure.plsiArithmeticBridgePackage` and
   `equivalenceExtension`;
+- the Riemann extension in `SoftATierGrandRHInvestigation`, because its formal
+  property constructor consumes the copied QQRH endpoint;
 - any closed theorem whose `#print axioms` output contains one of those names.
 
 An `.olean` file preserves the theorem's type, body or opaque constant, and
@@ -78,6 +83,10 @@ final certification, database admission, or published binary supply.
 - Grand-RH arithmetic interface: source-free mirror submitted.
 - PLSI/Ramanujan interface: source-free mirror submitted.
 - Universal/Grand interface: source-free mirror submitted.
+- Dedekind route interface: source-free mirror submitted.
+- Dirichlet-GRH identity interface: source-free mirror submitted.
+- Strict Langlands umbrella: source-free mirror submitted at one common source
+  revision over representative roots from every strict surface.
 
 Historical Soft-A source files are retained for provenance and bridge research.
 New callers should prefer the strict imports above whenever their required
