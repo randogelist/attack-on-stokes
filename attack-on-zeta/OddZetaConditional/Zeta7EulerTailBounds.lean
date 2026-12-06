@@ -23,7 +23,7 @@ def eulerIncrement (J : ℕ) : ℚ :=
   eulerLower (J + 1) - eulerLower J
 
 theorem harmonic_positive_length (d n : ℕ) :
-    0 < harmonic d (n + 1) := by
+    0 < Zeta7PositiveEuler.harmonic d (n + 1) := by
   induction n with
   | zero => simp
   | succ n ih =>
@@ -32,7 +32,7 @@ theorem harmonic_positive_length (d n : ℕ) :
 /-- The next increment has a positive, exact harmonic readout. -/
 theorem eulerIncrement_eq_harmonic (J : ℕ) :
     eulerIncrement J = (64 / 63 : ℚ) *
-      (harmonic 6 (J + 1) /
+      (Zeta7PositiveEuler.harmonic 6 (J + 1) /
         (((J + 1 : ℕ) : ℚ) * (2 : ℚ) ^ (J + 1))) := by
   unfold eulerIncrement eulerLower positiveEulerPartial
   rw [Finset.sum_range_succ]
