@@ -17,4 +17,7 @@ import Zeta7Spine.WeightedVandermonde
 import Zeta7Spine.PartialFractionBridge
 import Zeta7Spine.LeadingCoefficientBridge
 
+import Zeta7Spine.PositivePolynomialIntegral
+import Zeta7Spine.PolynomialMomentFunctional
+
 /-! Independent source edges for the zeta-seven intermediate admission spine. -/
