@@ -49,7 +49,7 @@ theorem abs_sub_le_of_log_threshold {f : ℝ → ℝ}
           (Real.log x / 2) ^ 3 / (Nat.factorial 3 : ℝ) := by
         norm_num [Nat.factorial] <;> ring
       _ ≤ Real.exp (Real.log x / 2) :=
-        Real.pow_div_factorial_le_exp
+        Real.pow_div_factorial_le_exp (x := Real.log x / 2)
           (div_nonneg hlognonneg (by norm_num)) 3
       _ = x ^ (1 / 2 : ℝ) := by
         rw [Real.rpow_def_of_pos hxpos]

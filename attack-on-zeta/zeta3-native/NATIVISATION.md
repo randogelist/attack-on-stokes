@@ -2,7 +2,7 @@
 
 Branch: `main`. Target: soft A-Tier.
 Recorded source: `86ffad368e3ffca6ed3691da3e60e3766d86eb46`.
-Recorded state: **published and submitted; no matching native result observed**.
+Recorded state: **native work PASS for both first-stage targets at this exact source**.
 Worker: `leaner-e-08`.
 Request identifier: `zeta3-nativisation-20261206-e08-r1`.
 Package: `attack-on-zeta`.
@@ -17,25 +17,31 @@ This document records the first published nativisation stage. The subsequent
 [finite-arithmetic and explicit-envelope stage](FINITE_NATIVE.md) supersedes
 its selected LCM/psi and error-envelope implementation. The earlier requests
 remain immutable at Test commit `ed2ca815a4b7dee09d51653b907a81be0415874d`.
-At the next one-shot inspection, their matching
+The matching
 [workflow](https://github.com/randogelist/test/actions/runs/47688923010) was
-scheduler-queued; this is not a native execution or result observation.
+initially observed as scheduler-queued. Subsequent inspected native results
+record both requests as FINISHED with exit code zero; their exact bindings,
+markers and axiom observations are recorded in section 6 below. The first-stage
+source is now the latest complete native work pass recorded here. The later
+finite stage has a separate failed build and a prepared repair; these passes
+do not transfer to that changed source.
 
-The last passed soft-A source is
+The preceding passed soft-A source is
 [`9255d9ee1617c63af752e086184b21ecd7d38146`](https://github.com/randogelist/attack-on-stokes/tree/9255d9ee1617c63af752e086184b21ecd7d38146/attack-on-zeta).
 Its immutable [r4 result](evidence/zeta3-soft-ahvrpnt-20261206-e08-r4.json)
-is retained unchanged. That result does not verify the new source described here.
+is retained unchanged. The new first-stage passes have their own evidence;
+the r4 result is not relabeled or extended to cover later source.
 
 ## 1. Concrete changes
 
-| Edge in the previous selected proof | Current native replacement | Evidence at preparation |
+| Edge in the previous selected proof | First-stage native replacement | Evidence for the recorded source |
 | --- | --- | --- |
-| Raw arithmetic definitions imported through the legacy module and sharp donor stack | `ArithmeticInput.lean` contains only the five literal definitions; their global names and definition bodies are preserved | Static source comparison; native check pending |
-| `SoftA` imports the mixed StrongPNT/AHVR `Spine` | `SoftA -> NativeAHVR -> NativeReceiver`, with the direct AHVR literal and envelope adapters | Static project import closure; native check pending |
-| Denominator bound required for every sufficiently large index, at fixed base 21 | A generic cofinal denominator contract for any real `0 <= a < 24` | New proof body; native check pending |
-| Scalar-series convergence proved through a special value of zeta at two | Native real p-series summability, shifted by one | Same statements, new proof bodies; native check pending |
-| Cubic divisibility passed through an integrally closed ring equivalence | Elementary `pow_dvd_pow_of_dvd` applied to the retained finite-LCM divisibility proof | Same statement, simpler proof step; native check pending |
-| Full `Mathlib.Tactic` umbrellas and unrelated direct source imports | Specific tactic and mathematical imports in the selected project files | Static source inventory; native check pending |
+| Raw arithmetic definitions imported through the legacy module and sharp donor stack | `ArithmeticInput.lean` contains only the five literal definitions; their global names and definition bodies are preserved | Static source comparison and both native targets passed |
+| `SoftA` imports the mixed StrongPNT/AHVR `Spine` | `SoftA -> NativeAHVR -> NativeReceiver`, with the direct AHVR literal and envelope adapters | Native target and imported-environment exclusion gate passed |
+| Denominator bound required for every sufficiently large index, at fixed base 21 | A generic cofinal denominator contract for any real `0 <= a < 24` | Native target passed; the concrete cofinal receiver's printed axioms are the standard three |
+| Scalar-series convergence proved through a special value of zeta at two | Native real p-series summability, shifted by one | Retained Beukers source compiled within the passed targets |
+| Cubic divisibility passed through an integrally closed ring equivalence | Elementary `pow_dvd_pow_of_dvd` applied to the retained finite-LCM divisibility proof | Retained Beukers source compiled within the passed targets |
+| Full `Mathlib.Tactic` umbrellas and unrelated direct source imports | Specific tactic and mathematical imports in the selected project files | Selected native target compiled; static import inventory retained |
 
 No additional project axiom is introduced. The selected `SoftA.AHVRPNT` name
 and exact type are unchanged. The preserved original package and historical
@@ -162,10 +168,13 @@ historical-provider application.
 
 ## 5. Retained foundations and further native work
 
-The complete Beukers analytic kernel remains source-attached. Its polynomial,
-calculus, integration and measure-theoretic foundations still use Mathlib.
-The exact finite LCM/psi identity also remains the existing Mathlib theorem.
-The actual Riemann-zeta identification remains explicit.
+In this first-stage source, the complete Beukers analytic kernel remains
+source-attached. Its polynomial, calculus, integration and measure-theoretic
+foundations use Mathlib. The exact finite LCM/psi identity is still supplied
+by the existing Mathlib theorem. The actual Riemann-zeta identification is
+explicit. The subsequent finite stage replaces that LCM/psi edge with native
+finite proof bodies; its separate evidence is recorded in
+[FINITE_NATIVE.md](FINITE_NATIVE.md).
 
 The import inventory records direct project imports, not a measured total of
 Mathlib's transitive modules. Removing an unused direct import may leave its
@@ -178,7 +187,7 @@ The useful next native replacements have explicit boundaries:
 | --- | --- |
 | Historical AHVR provider application | Import the pinned provider, identify its literal arithmetic predicate with this preserved predicate, and apply its raw-estimate theorem under the exact AHVR hypothesis |
 | A weaker historical sharp-statistic input, if selected later | Prove its own transfer to the cofinal psi or denominator contract; the new receiver avoids demanding a full all-index raw square-root estimate |
-| Retained finite `log(lcm) = psi` identity | Supply a native finite arithmetic proof with the same literal LCM and Mangoldt sums, if removing this Mathlib dependency is wanted |
+| Retained finite `log(lcm) = psi` identity | Implemented in the subsequent finite stage with the same literal LCM and Mangoldt sums; its finite modules compiled, but the complete changed target has not passed |
 | Further Beukers analytic reduction | Supply actual native polynomial/integral identities with the existing signatures; an unrelated prime-distribution assumption does not replace these proof bodies |
 
 ## 6. Native check and evidence boundaries
@@ -203,14 +212,43 @@ Those legacy imports are deliberately confined to the compatibility target;
 they do not enter `NativeWorkCheck` or the selected theorem's source path.
 Its result is recorded independently from the selected proof check.
 
-The expected new completion marker is:
+The inspected native result reached this completion marker:
 
 ```text
 ZETA3_NATIVE_RECEIVER_NATIVISATION_CHECK_COMPLETE
 ```
 
-Only a matching worker result can establish this candidate's native work pass.
-Publication and immutable request acknowledgment do not establish queue state,
-execution, or success. No assistant-local Lean or Lake execution is used.
-A native work pass remains separate from final certification, database admission,
-or a published theorem binary.
+The exact result bindings are:
+
+| Request | Job | Native result | Finished at UTC | Evidence |
+| --- | --- | --- | --- | --- |
+| `zeta3-nativisation-20261206-e08-r1` | [146206773782](https://github.com/randogelist/test/actions/runs/47688923010/job/146206773782) | FINISHED, phase `build`, exit `0` | `2026-12-06T19:07:27.892269+00:00` | [Native receipt](evidence/zeta3-nativisation-20261206-e08-r1.json) |
+| `zeta3-arithmetic-compat-20261206-e08-r1` | [146206773795](https://github.com/randogelist/test/actions/runs/47688923010/job/146206773795) | FINISHED, exit `0` | `2026-12-06T19:05:30.891311+00:00` | [Compatibility receipt](evidence/zeta3-arithmetic-compat-20261206-e08-r1.json) |
+
+Both receipts bind to source `86ffad368e3ffca6ed3691da3e60e3766d86eb46`,
+Test request commit `ed2ca815a4b7dee09d51653b907a81be0415874d`, workflow run
+`47688923010`, and assigned worker `leaner-e-08`.
+
+The native job printed exactly `propext`, `Classical.choice`, and `Quot.sound`
+for both `Zeta3Native.NativeReceiver.irrational_of_cofinal_denominator` and
+`Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate`. Its completion
+marker also confirms that its additional dependency and import-boundary gates
+were reached.
+
+The compatibility job reached both
+`ZETA3_SOFT_A_AHVRPNT_ONLY_CHECK_COMPLETE` and
+`ZETA3_ARITHMETIC_COMPATIBILITY_CHECK_COMPLETE`. Its inspected axiom lists were:
+
+- `Zeta3Native.beukersEndpoints` and
+  `Zeta3Native.SoftA.irrational_of_AHVRPNT`: exactly the standard three axioms.
+- `Zeta3Native.SoftA.ZETA3_IRRATIONAL`,
+  `Zeta3Native.SoftA.ZETA3_RIEMANN_REALPART`, and
+  `Zeta3Native.SoftA.ZETA3_RIEMANN_NO_RATIONAL`: exactly the standard three
+  plus `Zeta3Native.SoftA.AHVRPNT`.
+
+These are native work passes for the recorded first-stage source. They do not
+discharge the selected AHVRPNT axiom or the historical full-AHVR provider
+hypothesis. They also do not establish a pass for the subsequent finite-stage
+source or its prepared repair. No assistant-local Lean or Lake execution was
+used. Native work pass, final certification, database admission and theorem-binary
+publication remain distinct.

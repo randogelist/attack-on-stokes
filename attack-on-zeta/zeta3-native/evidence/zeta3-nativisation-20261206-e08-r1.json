@@ -1,0 +1,76 @@
+{
+  "schema": "zeta3-native-work-evidence-v1",
+  "classification": "SOFT_A_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "86ffad368e3ffca6ed3691da3e60e3766d86eb46",
+  "request_id": "zeta3-nativisation-20261206-e08-r1",
+  "request_commit": "ed2ca815a4b7dee09d51653b907a81be0415874d",
+  "request_url": "https://github.com/randogelist/test/blob/ed2ca815a4b7dee09d51653b907a81be0415874d/requests/zeta3-nativisation-20261206-e08-r1.json",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "runner_name": "Leaner-08",
+  "run_id": 47688923010,
+  "run_attempt": 1,
+  "job_id": 146206773782,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47688923010/job/146206773782",
+  "job_conclusion": "success",
+  "job_binding_provenance": "The exact request-named worker08 job was selected from run 47688923010; its logs were retrieved by job ID 146206773782. The native terminal event independently confirms request, source, target, worker, run, and attempt.",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-06T19:07:27.892269+00:00",
+  "modules_recorded_built": [
+    "OddZetaConditional.Zeta3Native.NativeWorkCheck"
+  ],
+  "build_jobs_reported": 3203,
+  "printed_axiom_lists": [
+    {
+      "declaration": "Zeta3Native.NativeReceiver.irrational_of_cofinal_denominator",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "completion_markers_observed": [
+    "ZETA3_NATIVE_RECEIVER_NATIVISATION_CHECK_COMPLETE"
+  ],
+  "native_terminal_event": {
+    "event": "finished",
+    "exit_code": 0,
+    "github_run_attempt": "1",
+    "github_run_id": "47688923010",
+    "package_dir": "attack-on-zeta",
+    "phase": "build",
+    "request_id": "zeta3-nativisation-20261206-e08-r1",
+    "runner_name": "Leaner-08",
+    "slot": "08",
+    "source_commit": "86ffad368e3ffca6ed3691da3e60e3766d86eb46",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts",
+    "utc": "2026-12-06T19:07:27.892269+00:00"
+  },
+  "result_scope": "Exact source, package, target, and worker only. This is a native work check, not final certification.",
+  "unconditional_zeta3_endpoint": false,
+  "local_lean_execution": false,
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false,
+  "receiver_axiom_check_completed": true,
+  "closed_endpoint_audit_printed_in_this_job": false,
+  "companion_closed_endpoint_audit_record": "zeta3-arithmetic-compat-20261206-e08-r1.json",
+  "selected_environment_exclusion_gate_completed": true
+}

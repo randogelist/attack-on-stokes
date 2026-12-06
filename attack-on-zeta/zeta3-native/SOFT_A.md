@@ -1,9 +1,8 @@
 # Zeta-three irrationality from the historical AHVR raw-estimate interface
 
-Current source: **native finite arithmetic and explicit-envelope candidate prepared;
-new native check pending**.
+Current source: **finite-native r2 application repair prepared; new native check pending**.
 Last verified principal raw-estimate soft A-Tier source:
-`9255d9ee1617c63af752e086184b21ecd7d38146`.
+`86ffad368e3ffca6ed3691da3e60e3766d86eb46`.
 This is the selected soft A-Tier extension of the native conditional assembly
 that passed worker08 at source `76db21f37cec9d956ef56be8023d1d095a488d85`.
 
@@ -40,14 +39,38 @@ See [FINITE_NATIVE.md](FINITE_NATIVE.md) for the exact statements and threshold.
 See [NATIVISATION.md](NATIVISATION.md) for the exact changed edges and the
 remaining foundations. The next assigned-worker target is
 `+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts`, under request
-`zeta3-native-finite-20261206-e08-r1`. It incorporates the sole-AHVRPNT check
-and a new import-boundary gate. This candidate has no matching compiler result
-yet. All observed axiom lists and passes in the r4 section below refer to the
-recorded r4 source, not to the current changed source.
+`zeta3-native-finite-20261206-e08-r2`, with a separate
+`zeta3-native-finite-compat-20261206-e08-r2` compatibility request. It incorporates
+the sole-AHVRPNT check and a new import-boundary gate.
 
-The prior nativisation and arithmetic-compatibility requests remain bound to
-source `86ffad368e3ffca6ed3691da3e60e3766d86eb46`. Their workflow was queued at
-the latest one-shot inspection; no native result was observed for that source.
+The r1 finite-native source `f601635fdc871a8daa4be7c17443d34f41e8debe`
+failed both complete targets at one application in `ExplicitEnvelope.lean`.
+Its finite arithmetic, denominator bridge, Beukers replay, receiver, and literal
+compatibility modules built successfully, but its final endpoint audit was not
+reached. The r2 source repair adds the explicit argument
+`(x := Real.log x / 2)` to `Real.pow_div_factorial_le_exp`. A matching native
+result is still required for this repair. The exact failures are preserved in
+[native r1 evidence](evidence/zeta3-native-finite-20261206-e08-r1.json) and
+[compatibility r1 evidence](evidence/zeta3-native-finite-compat-20261206-e08-r1.json).
+
+## Verified first nativisation result
+
+Both the nativisation and arithmetic-compatibility requests passed at source
+`86ffad368e3ffca6ed3691da3e60e3766d86eb46`, under Test request commit
+`ed2ca815a4b7dee09d51653b907a81be0415874d`.
+The [native job](https://github.com/randogelist/test/actions/runs/47688923010/job/146206773782)
+finished with build exit 0 and the receiver-nativisation completion marker.
+The [compatibility job](https://github.com/randogelist/test/actions/runs/47688923010/job/146206773795)
+finished with build exit 0 and both the sole-AHVRPNT and compatibility completion
+markers. Exact bindings are in [native evidence](evidence/zeta3-nativisation-20261206-e08-r1.json)
+and [compatibility evidence](evidence/zeta3-arithmetic-compat-20261206-e08-r1.json).
+
+The cofinal receiver, raw-estimate adapter, `beukersEndpoints`, and parameterized
+`SoftA.irrational_of_AHVRPNT` printed only `propext`, `Classical.choice`, and
+`Quot.sound`. Each of the three closed endpoints printed those three axioms
+plus exactly `Zeta3Native.SoftA.AHVRPNT`. This is the latest verified soft A-Tier
+source. It does not attach the historical AHVR provider or discharge the
+selected project axiom, and its pass does not transfer to later source changes.
 
 ## Verified r4 result
 

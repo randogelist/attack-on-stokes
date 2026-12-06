@@ -1,9 +1,8 @@
 # Native zeta-three assembly
 
-Current source: **native finite arithmetic and explicit-envelope candidate prepared;
-new native check pending**.
+Current source: **finite-native r2 application repair prepared; new native check pending**.
 Last verified principal raw-estimate soft A-Tier source:
-`9255d9ee1617c63af752e086184b21ecd7d38146`.
+`86ffad368e3ffca6ed3691da3e60e3766d86eb46`.
 Target: A-Tier, soft, with `SoftA.AHVRPNT` selecting the principal raw estimate.
 Package: `attack-on-zeta`, Lean `4.33.0`, Mathlib
 `db584cd6d46c92f209a44c0f1c829460d327499d`.
@@ -37,8 +36,19 @@ The numerical base-21 margin uses `exp(1) <= 11/4`, replacing the decimal
 exponential certificate. The cofinal receiver and the selected raw axiom retain
 their mathematical roles.
 
-The planned requests are `zeta3-native-finite-20261206-e08-r1` for
-`NativeWorkCheck` and `zeta3-native-finite-compat-20261206-e08-r1` for
+The first finite-native revision, source
+`f601635fdc871a8daa4be7c17443d34f41e8debe`, finished with exit 1 in both
+[the native job](https://github.com/randogelist/test/actions/runs/47691132055/job/146213683959)
+and [the compatibility job](https://github.com/randogelist/test/actions/runs/47691132055/job/146213683969).
+The finite arithmetic identity, denominator bridge, Beukers replay, receiver,
+and literal-object compatibility modules compiled. Both complete targets stopped
+at the same application in `ExplicitEnvelope.lean`: the exponential lemma takes
+an explicit real argument before the nonnegativity proof. The r2 repair supplies
+`(x := Real.log x / 2)` there; no other Lean source changes in this repair batch.
+The full finite-native target and its endpoint audit have not yet passed.
+
+The planned repair requests are `zeta3-native-finite-20261206-e08-r2` for
+`NativeWorkCheck` and `zeta3-native-finite-compat-20261206-e08-r2` for
 `ArithmeticCompatibilityWorkCheck`, both on worker08. The separate compatibility
 target proves equality with the original Mathlib LCM and Chebyshev objects.
 Source preparation is not a native pass.
@@ -59,19 +69,34 @@ selected project modules is replaced by specific tactic imports.
 
 `NativeWorkCheck` includes the existing sole-axiom gate and adds checks of the
 new receiver, AHVR adapters, and absence of the removed project declarations.
-That stage was published at `86ffad368e3ffca6ed3691da3e60e3766d86eb46` and
-submitted as `zeta3-nativisation-20261206-e08-r1` on worker08.
-These source changes do not inherit the earlier r4 compiler pass. A matching
-result is required for the new source; the historical evidence below remains
-bound to its original commits.
+That stage passed at `86ffad368e3ffca6ed3691da3e60e3766d86eb46` under
+`zeta3-nativisation-20261206-e08-r1` on worker08. Its
+[matching native job](https://github.com/randogelist/test/actions/runs/47688923010/job/146206773782)
+finished with build exit 0 and the native-receiver completion marker. The new
+cofinal receiver and raw-estimate adapter printed only `propext`,
+`Classical.choice`, and `Quot.sound` as transitive axioms.
 
 A separate worker08 request, `zeta3-arithmetic-compat-20261206-e08-r1`, checks
 the two modified legacy compatibility modules alongside the shared definitions.
 Those modules remain outside the selected `NativeWorkCheck` import path.
 Both immutable requests were published at Test commit
-`ed2ca815a4b7dee09d51653b907a81be0415874d`. At the next one-shot observation,
-[workflow 47688923010](https://github.com/randogelist/test/actions/runs/47688923010)
-was scheduler-queued; no matching native compiler result was observed.
+`ed2ca815a4b7dee09d51653b907a81be0415874d`. The
+[matching compatibility job](https://github.com/randogelist/test/actions/runs/47688923010/job/146206773795)
+also finished with build exit 0 and completed the sole-AHVRPNT gate. The three
+closed endpoints retained exactly `Zeta3Native.SoftA.AHVRPNT` in addition to
+the three standard axioms. The two exact result bindings are recorded in
+[native evidence](evidence/zeta3-nativisation-20261206-e08-r1.json) and
+[compatibility evidence](evidence/zeta3-arithmetic-compat-20261206-e08-r1.json).
+This verifies the first nativisation source; it does not verify the later
+finite-native revision or its repair.
+
+## Next project endpoint
+
+[NEXT_NATIVE_RECEIVER.md](NEXT_NATIVE_RECEIVER.md) specifies the next separate
+replacement: adapt the existing integer-form witnesses to the project's proved
+`IrrationalityOperator.Intermediate.E01_integer_form_soundness`. This is a
+prepared plan; its cross-package import and witness adapter are not yet checked
+in the zeta package.
 
 ## Historical source-cut work record
 
