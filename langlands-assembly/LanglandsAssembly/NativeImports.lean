@@ -2,6 +2,7 @@ import LanglandsAssembly.NativeImports.GrandRH
 import LanglandsAssembly.NativeImports.Arithmetic
 import LanglandsAssembly.NativeImports.PLSI
 import LanglandsAssembly.NativeImports.Universal
+import LanglandsAssembly.NativeImports.DedekindRoutes
 
 /-!
 # Stable strict native-import surface
