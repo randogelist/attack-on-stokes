@@ -336,10 +336,11 @@ result is claimed here.
 
 ## 8. Evidence and stable meaning
 
-All new Lean files contain proof bodies or transparent definitions and
-remain **PREPARED_SOURCE**, statically reviewed without Lean execution.
-No new research axiom, admitted proof, native pass, or final certification
-is asserted.
+The base anchor, certificate, and consequence modules contain proof bodies
+or transparent definitions. Their preparation and static review do not
+establish a native work pass or final certification. The separate opt-in
+axiom-input module described below deliberately assumes the conjecture;
+the base import spine does not import that module.
 
 The anchor fixes the literal Euler family, the advanced reduced
 denominator, the quantifier order, and the domain \(k,B\ge1\). Later
@@ -353,3 +354,33 @@ Related derivations:
 - [Exact equivalence chain](calibration/ODD_ZETA_EQUIVALENCE_CHAIN.md)
 - [QQRH attachment](calibration/ODD_ZETA_QQRH_ATTACHMENT.md)
 - [Spectral comparison and single scalar closure](calibration/ODD_ZETA_QQRH_SPECTRAL_COMPARISON.md)
+
+## 9. Explicit conjecture input for native work
+
+At the user's request, the opt-in module
+[ConjectureZetaOddAxiomInput.lean](OddZetaConditional/ConjectureZetaOddAxiomInput.lean)
+declares one new research axiom:
+
+```lean
+AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd :
+  AttackOnZeta.CONJECTURE_ZETA_ODD
+```
+
+The declaration inhabits the frozen proposition without changing its
+definition. Its seventh-zeta irrationality theorem has no caller argument
+because the existing seventh-weight structural providers are reused.
+The all-odd irrationality theorem retains
+`ConjectureZetaOdd.StructuralProviders` as an explicit argument.
+No additional structural, QQRH, or RH axiom is introduced.
+
+The native work target is
+`+OddZetaConditional.ConjectureZetaOddAxiomInputWorkCheck:leanArts`
+in package `attack-on-zeta`, assigned by the user to `leaner-e-01`.
+Its source contains `#check` and `#print axioms` commands for the relevant
+endpoints. Those commands are to run only on the assigned native worker.
+The actual printed dependencies and terminal result must be read from
+matching request-bound diagnostics before claiming a native pass.
+
+Assuming the conjecture for this work check is not a proof of the
+conjecture. Any native pass remains scoped to the axiom-dependent
+statements and their explicit remaining arguments.

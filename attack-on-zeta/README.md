@@ -24,6 +24,12 @@ remains an additional condition in combined conclusions.
 These newly added anchor modules are prepared source with static review.
 No native work pass or final certification is claimed for this addition.
 
+The separate [axiom-input work target](OddZetaConditional/ConjectureZetaOddAxiomInputWorkCheck.lean)
+uses one explicit assumption of the frozen conjecture. It is assigned to
+native worker `leaner-e-01`; submission and matching native diagnostics
+determine its execution status. The base import spine remains axiom-free
+with respect to this newly introduced conjecture input.
+
 ## Zeta(3): asymptotic and anchored arithmetic spine
 
 The actual reciprocal-cube determinant route has a constructed all-order
