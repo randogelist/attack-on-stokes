@@ -1,0 +1,111 @@
+ZETA(7) | INTEGER-POLYNOMIAL CONTRACTION RECEIVER
+================================================
+Branch: main
+Tier: B-Tier
+Scope: lateral Number-Theory research; project goal and provider pin unchanged.
+Evidence: prepared Lean source, static inspection only at publication.
+
+1. EXACT ARITHMETIC STATEMENT
+
+Let P be an integer polynomial of degree at most k. For integers a,b with
+b>0, denominator clearing gives
+
+  b^k P(a/b) in Z.
+
+Consequently P(a/b) != 0 implies
+
+  b^k |P(a/b)| >= 1.
+
+If an actual real x satisfies P(x)!=0 and B^k |P(x)|<1, every rational
+representation x=a/b with b>0 has b>B. This is a finite denominator
+certificate. It does not alone establish irrationality.
+
+2. QUANTITATIVE COFINAL RECEIVER
+
+For c>0, suppose arbitrarily large integers k admit integer polynomials
+P of degree at most k satisfying
+
+  0 < P(x) <= exp(-c k^2).
+
+For any proposed rational denominator b, select such a k with
+k>max(0,log(b)/c). Then
+
+  0 < b^k P(x) <= exp(k log(b)-c k^2) < 1,
+
+contradicting the integer identity. Cofinal indices suffice; no assertion
+about every index or polynomial coefficient heights is needed.
+
+The module also exports a more general receiver in which, for every fixed
+b>0, |P_n(x)| b^(degreeBound_n) tends to zero and nonzero evaluations
+occur cofinally. Unscaled convergence P_n(x)->0 does not replace this
+degree-normalized requirement.
+
+3. ACTUAL ZETA(7) ENDPOINT
+
+Module: ZetaSevenPolynomialContraction
+File: ZetaSevenPolynomialContraction.lean
+Native work target: +ZetaSevenPolynomialContraction:leanArts
+
+Public endpoint:
+
+  ZetaSevenPolynomialContraction.zeta7_irrational_of_polynomial_contraction
+
+Its explicit inputs are c>0 and
+
+  CofinalQuadraticContraction (riemannZeta (7 : Complex)).re c.
+
+The target is Mathlib's actual Riemann-zeta value. The module supplies the
+receiver proof only; it does not construct an inhabitant of the contraction
+proposition. There is no declaration of a research axiom or omitted proof.
+No unconditional zeta(7) theorem follows merely from compiling this file.
+
+4. CONNECTION TO THE RETAINED DETERMINANTS
+
+The existing sparse-pole moment family proposes positive primitive integer
+polynomials Q_K of degree h_K<=K after EXACT Gauss denominator clearing.
+The concurrent main update at bab9a5cd09f051f61a2320f48061e747128b1f1b,
+Irrationality-snipa/ZETA7_COLLISION_MINORS_AND_ENERGY.txt, records the
+stronger on-paper bounds
+
+  U_var <= -40067246863/12441600000 < -161/50,
+  limsup K^-2 sum_(p>K/5) c_K(p) log p <= 208507/72000.
+
+With L_small(K)=product_(p<=K/5) p^c_K(p), the remaining sufficient
+arithmetic condition is
+
+  liminf log(L_small(K))/K^2 < 23333/72000.
+
+A stronger, wholly integer sufficient condition is a cofinal supply of
+
+  L_small(K)^15 <= 2^(7 K^2).
+
+Neither a leading-coefficient estimate nor prime distribution alone supplies
+this bound on the actual Gauss denominator exponents. At publication this
+small-prime condition remains open. The new arithmetic/energy derivations
+and their formal connection to the determinant are not included in the Lean
+receiver; checking the receiver alone does not check these providers.
+
+5. SCALAR DUALITY INTERFACE
+
+If the SAME polynomial and real target satisfy P(x) E=1 with E>0, then
+E>=exp(c k^2) implies 0<P(x)<=exp(-c k^2). The module formalizes this
+elementary transfer and its cofinal irrationality consequence. An unrelated
+probability law, a variational energy, or a full-measure event does not supply
+the exact identity P(x) E=1. Both the identity and the quantitative bound
+remain explicit hypotheses.
+
+6. SOURCE AND NATIVE CHECK SCOPE
+
+The rational evaluation helper adapts the private integer-evaluation proof
+from Mathlib/Analysis/Real/Pi/Irrational.lean, with source attribution.
+Pinned foundation: Lean 4.33.0 and Mathlib
+db584cd6d46c92f209a44c0f1c829460d327499d.
+
+The new library is opt-in; existing default targets and dependency pins are
+preserved. The user assigned native E workers 01 and 02 for the same exact
+candidate. Immutable scheduler requests and eventual native receipts are
+recorded separately. Prepared source, native work pass, final certification,
+database admission, and binary publication remain separate evidence stages.
+
+No assistant-local Lean/Lake/kernel execution, numerical pilot, explicit
+hashing, CI/GitHub state polling, or fallback execution was performed.

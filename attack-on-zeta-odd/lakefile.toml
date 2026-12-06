@@ -47,3 +47,7 @@ name = "ZetaSevenTailEnclosure"
 # Opt-in finite rational seed generator and explicit cofinal certificate receiver.
 [[lean_lib]]
 name = "ZetaSevenCertificates"
+
+# Opt-in integer-polynomial contraction receiver for actual zeta(7).
+[[lean_lib]]
+name = "ZetaSevenPolynomialContraction"
