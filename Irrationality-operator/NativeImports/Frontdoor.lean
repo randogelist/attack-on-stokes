@@ -11,6 +11,8 @@ The aliases below delegate directly to the already assembled native endpoint.
 They do not restate or duplicate its proof.
 -/
 
+noncomputable section
+
 namespace NumberTheory.NativeImports
 
 abbrev FrontdoorStatement (b : ℕ) : Prop :=
