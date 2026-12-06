@@ -274,7 +274,75 @@ and growth estimates in the earlier paper. The congruence does not by
 itself control the rounded residue modulo the larger denominator-scaled
 modulus in section 2.
 
-## 8. AHVRPNT bridge still required
+## 8. New diagonal prime-power consequence (paper proof only)
+
+The preceding prime-cut lemma uses primes of the same size as the Euler
+cutoff. In the actual prime-indexed rounding test, the cutoff is `J=p^2`.
+The positive Euler expansion gives a separate exact statement at this
+cutoff. This section is a paper derivation, not part of the compiled Lean
+endpoints in the present batch.
+
+Fix a prime `p>7`. In the localization of the rationals at `p`,
+
+\[
+\boxed{v_p(L_{p^2})=-14,\qquad
+p^{14}L_{p^2}\equiv\frac{32}{63}\pmod p.}
+\]
+
+To see this, expand
+
+\[
+H_6(n)=\sum_{1\le i_1\le\cdots\le i_6\le n}
+\frac1{i_1\cdots i_6}.
+\]
+
+For `n<p^2`, each of the seven factors `n,i_1,...,i_6` has `p`-adic
+valuation at most one, so each summand in the positive Euler expression
+has valuation at least `-7`. At `n=p^2`, the single tuple with all six
+indices equal to `p^2` contributes
+
+\[
+\frac{64}{63\,2^{p^2}p^{14}}.
+\]
+
+Every other tuple has total denominator valuation at most thirteen.
+Multiplying the entire finite sum by `p^14` therefore leaves exactly the
+displayed term modulo `p`. Fermat's congruence gives
+`2^(p^2) = 2 (mod p)`, and `32/63` is a nonzero residue for these primes.
+This proves the exact valuation as well as the congruence.
+
+Put `u_p = p! L_(p^2) + 1/2`, the actual rational whose floor is `t_p`.
+Since `p! = p (p-1)!`, Wilson's congruence gives
+
+\[
+\boxed{v_p(u_p)=-13,\qquad
+p^{13}u_p\equiv-\frac{32}{63}\pmod p.}
+\]
+
+Here Wilson's congruence follows by pairing each nonzero residue with
+its multiplicative inverse; only `1` and `-1` remain. The added half
+vanishes after multiplying by `p^13` and reducing modulo `p`.
+In particular, the lower endpoint being rounded is not an exact
+half-integer at these prime indices.
+
+If `u_p=a/b` is in lowest terms with `b>0`, then `v_p(b)=13`, and
+
+\[
+t_p\bmod p=\left\lfloor\frac{a\bmod(pb)}b\right\rfloor.
+\]
+
+The standard exact recovery modulus `pb` therefore has `p`-adic exponent
+fourteen. Its other prime factors still matter. This describes this
+recovery formula; it is not a lower bound on the information needed by
+every conceivable alternative argument.
+
+The leading unit residue alone leaves the quotient residue undetermined:
+replacing `u_p` by `u_p+m`, for an integer `m`, preserves that leading
+residue and valuation but changes the floor by `m`. This is a limitation
+of the congruence information, not a replacement of the actual zeta
+sequence. Cofinal quotient nonvanishing remains unproved.
+
+## 9. AHVRPNT bridge still required
 
 The existing AHVRPNT donor states a fixed-test prime-to-zero reconstruction
 limit. Its quantitative source controls a specified response approximation
@@ -291,7 +359,7 @@ has been derived here.
 The prior source analysis and exact AHVRPNT references remain in
 [`ZETA7_AHVRPNT_CARRY_BRIDGE.md`](ZETA7_AHVRPNT_CARRY_BRIDGE.md).
 
-## 9. Worker 7/8 evidence scope
+## 10. Worker 7/8 evidence scope
 
 The user assigned workers `leaner-e-07` and `leaner-e-08` for this work.
 The ordinary scheduler supports immutable requests for the same source,

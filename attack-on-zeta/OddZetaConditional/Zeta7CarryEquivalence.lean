@@ -35,7 +35,9 @@ theorem roundedEulerError_eq (k : ℕ) :
   have hsR : (eulerFraction k : ℝ) =
       (k.factorial : ℝ) * (eulerLowerRational (k * k) : ℝ) + 1 / 2 -
         (roundedEuler k : ℝ) := by
-    exact_mod_cast hsQ
+    have h := congrArg (fun q : ℚ => (q : ℝ)) hsQ
+    push_cast at h
+    exact h
   unfold roundedEulerError factorialEulerError
   rw [hsR]
   ring

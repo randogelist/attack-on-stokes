@@ -114,6 +114,82 @@
         "kind": "unfinished_reflexive_cast_goal",
         "repair": "Append rfl after push_cast in lowerRational_cast; theorem statements unchanged."
       }
+    },
+    {
+      "state": "FINISHED",
+      "classification": "NATIVE_WORK_FAIL",
+      "exit_code": 1,
+      "phase": "build",
+      "terminal_utc": "2026-12-06T12:28:28.368010+00:00",
+      "source": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "cf63d6aa6224d572323b105c72608a4a15aeb200",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta7CarryArithmetic:leanArts",
+        "worker": "leaner-e-07"
+      },
+      "request": {
+        "repository": "randogelist/test",
+        "commit": "5bf7699c4750c486baa436920ad95a5f51406ec1",
+        "id": "zeta7-residue-full-cf63d6aa-e07-r2",
+        "path": "requests/zeta7-residue-full-cf63d6aa-e07-r2.json"
+      },
+      "native_job": {
+        "run": 47649315045,
+        "attempt": 1,
+        "job": 146081531665,
+        "worker": "leaner-e-07",
+        "slot": "07",
+        "runner_name": "Leaner-07",
+        "url": "https://github.com/randogelist/test/actions/runs/47649315045/job/146081531665"
+      },
+      "observed_built_modules": [
+        "OddZetaConditional.Zeta7CarryBounds"
+      ],
+      "failure": {
+        "file": "OddZetaConditional/Zeta7CarryEquivalence.lean",
+        "line": 38,
+        "kind": "rational_real_cast_normalization",
+        "repair": "Apply the rational-to-real coercion to hsQ with congrArg, then push_cast at that equality; statements unchanged."
+      }
+    },
+    {
+      "state": "FINISHED",
+      "classification": "NATIVE_WORK_FAIL",
+      "exit_code": 1,
+      "phase": "build",
+      "terminal_utc": "2026-12-06T12:28:18.787554+00:00",
+      "source": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "cf63d6aa6224d572323b105c72608a4a15aeb200",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta7CarryArithmetic:leanArts",
+        "worker": "leaner-e-08"
+      },
+      "request": {
+        "repository": "randogelist/test",
+        "commit": "5bf7699c4750c486baa436920ad95a5f51406ec1",
+        "id": "zeta7-residue-full-cf63d6aa-e08-r2",
+        "path": "requests/zeta7-residue-full-cf63d6aa-e08-r2.json"
+      },
+      "native_job": {
+        "run": 47649315045,
+        "attempt": 1,
+        "job": 146081531697,
+        "worker": "leaner-e-08",
+        "slot": "08",
+        "runner_name": "Leaner-08",
+        "url": "https://github.com/randogelist/test/actions/runs/47649315045/job/146081531697"
+      },
+      "observed_built_modules": [
+        "OddZetaConditional.Zeta7CarryBounds"
+      ],
+      "failure": {
+        "file": "OddZetaConditional/Zeta7CarryEquivalence.lean",
+        "line": 38,
+        "kind": "rational_real_cast_normalization",
+        "repair": "Apply the rational-to-real coercion to hsQ with congrArg, then push_cast at that equality; statements unchanged."
+      }
     }
   ],
   "scope": {
