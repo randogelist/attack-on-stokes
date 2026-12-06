@@ -621,6 +621,19 @@
       "prior_donor_scheduler": "039385b810bbc82bfa087938e128a9439baa7fad",
       "prior_donor_recorded_result": "NATIVE_WORK_PASS",
       "theorem_axiom_audit_recorded": false
+    },
+    "uniform_zeta_paper_batch": {
+      "mathematical_review": "INDEPENDENTLY_REVIEWED",
+      "rational_seed_family": "A_(2M,M)^(r), even M>=2, integer r>=2",
+      "analytic_error_bound": "0 < zeta(r)-A_(2M,M)^(r) < U_(2M,M)^(r) <= 2/27^M",
+      "exact_finite_gate": "D*W <= gcd(abs(n),H), where n=H*A and W=H*U are actual integers",
+      "sufficient_zeta7_gate": "2*D*den(A_(2M,M)^(7)) <= 27^M",
+      "finite_paper_example": "r=7, J=0, M=2, seed=127/126, D=17, D*q*U=2176/2187 < 1",
+      "adjacent_elimination": "Exact collapse to C_J*(zeta(7)-L_(J+1)^(7)); primitive denominator unchanged",
+      "cofinal_arithmetic_supply": false,
+      "formalized": false,
+      "new_native_requests": 0,
+      "native_evidence_promoted": false
     }
   },
   "submission_pairs": [
@@ -1110,6 +1123,34 @@
       "scope": "Actual near-one rational seed L100; exact finite index-ten residue witness with score at least 122/21; same-index nonzero-carry bound; bounded adjacent-certificate transport; conditional cofinal limsup at least two",
       "evidence": "PAPER_DERIVATION_AND_INDEPENDENT_REVIEW_WITH_PRIOR_NATIVE_CARRY_DONOR",
       "formalized": false
+    },
+    {
+      "path": "Zeta7Spine/UNIFORM_ZETA_MOMENT_FAMILY.md",
+      "source_commit": "6c04d6da026786a44d85c1093f82a0bd7103287b",
+      "scope": "Uniform Euler and Hankel error bounds; fixed-law all-weight readout; strictly log-convex normalized errors; positive odd-weight Gram matrices; strict mixed-weight linear forms and quarter-contraction",
+      "evidence": "PAPER_DERIVATION_AND_INDEPENDENT_REVIEW",
+      "formalized": false,
+      "source_readback": "EXACT"
+    },
+    {
+      "path": "Zeta7Spine/UNIFORM_ZETA_RATIONAL_SEEDS.md",
+      "source_commit": "6c04d6da026786a44d85c1093f82a0bd7103287b",
+      "scope": "Exact finite geometric correction, positive rational error width, uniform 2/27^M bound, near-one weight-seven family, integer primitive-content certificate D*W<=g, bounded denominator-17 paper example",
+      "evidence": "PAPER_DERIVATION_AND_INDEPENDENT_REVIEW",
+      "formalized": false,
+      "source_readback": "EXACT"
+    },
+    {
+      "path": "Zeta7Spine/UNIFORM_ZETA_PAIR_AND_CERTIFICATE_BRIDGE.md",
+      "source_revision_binding": "Containing commit of this ledger",
+      "scope": "Exact adjacent mixed-weight elimination collapses to original Euler endpoint; distinct corrected rational seeds feed the polynomial lattice through an explicit primitive denominator/content gate",
+      "evidence": "PAPER_DERIVATION_AND_INDEPENDENT_REVIEW",
+      "formalized": false,
+      "prerequisite_paper_source": "6c04d6da026786a44d85c1093f82a0bd7103287b",
+      "prerequisite_publication_gate": "BOTH_INPUT_NOTES_EXACT_READBACK_BEFORE_BRIDGE_FILE_CONSTRUCTION",
+      "marker": "!=!",
+      "marker_scope": "PAPER_BRIDGE_CONSTRUCTION_AND_SOURCE_PUBLICATION_ONLY",
+      "cofinal_supply": false
     }
   ]
 }

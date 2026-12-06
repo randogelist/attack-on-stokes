@@ -621,3 +621,49 @@ at its exact source. The new finite score and limsup transfer are paper
 results with independent review. This addition changes no native request
 count or native result: the current spine still has 24 immutable requests,
 all with execution/results UNKNOWN.
+
+
+### Uniform zeta inputs and paper certificate bridge !=!
+
+The two inputs were published and read back exactly at
+6c04d6da026786a44d85c1093f82a0bd7103287b before the connecting bridge file
+was constructed:
+
+- [Uniform moment family](UNIFORM_ZETA_MOMENT_FAMILY.md).
+- [Uniform rational seeds](UNIFORM_ZETA_RATIONAL_SEEDS.md).
+
+[The paper bridge](UNIFORM_ZETA_PAIR_AND_CERTIFICATE_BRIDGE.md) records
+the exact adjacent elimination and the new rational certificate interface.
+All three notes have independent mathematical review; none is a newly
+Lean-verified uniform theorem.
+
+For every real r>=2, the actual Euler errors satisfy
+0<E_J^(r)<2^(1-J) and strict half-contraction. The normalized quantities
+Gamma(r)*(1-2^(1-r))*E_J^(r) form positive odd-weight moment sequences.
+The raw errors do not inherit that Hankel positivity without normalization.
+
+For integer r<s, the mixed error determinant is a positive rational linear
+form in zeta(r), zeta(s), and 1, with strict quarter-contraction. Eliminating
+zeta(s) between adjacent forms recovers exactly a positive rational multiple
+of zeta(r)-L_(J+1)^(r). Primitive clearing returns the original endpoint.
+
+The separately constructed seeds A_(2M,M)^(r), for even M>=2, have
+\[
+0<\zeta(r)-A_{2M,M}^{(r)}<U_{2M,M}^{(r)}\le2/27^M.
+\]
+At r=7 they lie between 1 and 97/96. A common clearing denominator H
+gives actual integers n=H*A and W=H*U>0. For a denominator budget D,
+the exact finite test is D*W<=gcd(abs(n),H); the convenient sufficient
+weight-seven test is 2*D*den(A)<=27^M.
+
+A fully explicit bounded paper example uses r=7,J=0,M=2:
+A=127/126 and D=17 give D*q*U=2176/2187<1. This excludes denominators
+at most 17. It is not a cofinal witness, a native work pass, or an
+irrationality proof.
+
+The missing supply is the actual primitive denominator/content inequality
+for unbounded budgets. No AHVR estimate has been used to provide it.
+The marker !=! records this paper bridge's construction and exact source
+publication/readback only. No Lean request or result is added or promoted;
+the existing twenty-four requests retain their execution/result UNKNOWN
+states in this thread. The MMSM project goal and provider pins are unchanged.
