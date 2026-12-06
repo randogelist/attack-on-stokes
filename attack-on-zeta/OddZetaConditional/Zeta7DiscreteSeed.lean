@@ -158,8 +158,9 @@ theorem rowReadout (a : ℤ) (p m t : ℕ) (R : GapRow)
     have htimes := mul_le_mul_of_nonneg_left hloghi htR.le
     have hbudget := mul_le_mul_of_nonneg_right hrate (Nat.cast_nonneg m)
     refine ⟨R.b i, R.q i, hA, hloglo, ?_⟩
-    apply (mul_le_mul_left₀ htR).mp
-    nlinarith only [htimes, hlg, hbudget]
+    by_contra hn
+    have hbad := mul_lt_mul_of_pos_left (lt_of_not_ge hn) htR
+    nlinarith only [htimes, hlg, hbudget, hbad]
 
 /-- Explicit uniform classical Vaughan bound in equivalent log/exp form.
 For X,q>0 the terms are X/sqrt(q), X^(4/5), sqrt(X*q).
@@ -202,7 +203,10 @@ theorem row_to_minorArc (P : PhaseData 3) (K : ℝ) (hK : 0 < K)
     Real.rpow (X : ℝ) (1 - saving)
   have hT : T = Real.exp (e * (m : ℝ) + (399 / 400 : ℝ) * Real.log (X : ℝ)) := by
     dsimp only [T]
-    rw [Real.rpow_def_of_pos hXpos, ← Real.exp_add]
+    have hp : Real.rpow (X : ℝ) (1 - saving) =
+        Real.exp (Real.log (X : ℝ) * (1 - saving)) :=
+      Real.rpow_def_of_pos hXpos (1 - saving)
+    rw [hp, ← Real.exp_add]
     congr 1
     unfold saving
     ring
