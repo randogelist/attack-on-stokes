@@ -22,7 +22,7 @@ open Finset
 open scoped BigOperators
 
 noncomputable def reciprocal (n : ℕ) : ℝ :=
-  1 / ((n : ℝ) + 1) ^ 7
+  1 / ((n : ℝ) + 1) ^ (7 : ℕ)
 
 noncomputable def z7Real : ℝ :=
   ∑' n : ℕ, reciprocal n
@@ -32,10 +32,16 @@ lemma reciprocal_nonneg (n : ℕ) : 0 ≤ reciprocal n := by
   positivity
 
 lemma summable_reciprocal : Summable reciprocal := by
-  have h : Summable (fun n : ℕ => 1 / (n : ℝ) ^ 7) :=
+  unfold reciprocal
+  have h : Summable (fun n : ℕ => 1 / (n : ℝ) ^ (7 : ℕ)) :=
     Real.summable_one_div_nat_pow.mpr (by norm_num)
-  simpa only [reciprocal, Nat.cast_add, Nat.cast_one] using
-    (summable_nat_add_iff (f := fun n : ℕ => 1 / (n : ℝ) ^ 7) 1).2 h
+  have hinj : Function.Injective (fun n : ℕ => n + 1) := by
+    intro a b hab
+    change a + 1 = b + 1 at hab
+    omega
+  have hs := h.comp_injective (i := fun n : ℕ => n + 1) hinj
+  change Summable (fun n : ℕ => 1 / ((n + 1 : ℕ) : ℝ) ^ (7 : ℕ)) at hs
+  simpa only [Nat.cast_add, Nat.cast_one] using hs
 
 private lemma inverse_square_tail_partial_le (N : ℕ) :
     (∑ i ∈ range N, (((i : ℝ) + 6) ^ 2)⁻¹) ≤ (1 : ℝ) / 5 := by
@@ -72,7 +78,7 @@ private lemma reciprocal_tail_comparison (n : ℕ) :
   have hbase : (6 : ℝ) ≤ (n : ℝ) + 6 :=
     le_add_of_nonneg_left (Nat.cast_nonneg n)
   have hpow : (6 : ℝ) ^ 5 ≤ ((n : ℝ) + 6) ^ 5 := by
-    gcongr <;> first | exact hbase | positivity
+    gcongr
   have hden :
       (6 : ℝ) ^ 5 * ((n : ℝ) + 6) ^ 2 ≤ ((n : ℝ) + 6) ^ 7 := by
     calc
@@ -128,7 +134,7 @@ theorem z7Real_bounds :
       z7Real = (∑ n ∈ range 5, reciprocal n) +
           (∑' n : ℕ, reciprocal (n + 5)) := hsplit.symm
       _ ≤ (∑ n ∈ range 5, reciprocal n) + (1 : ℝ) / 38880 :=
-        add_le_add_left tail_after_five_le _
+        add_le_add (le_refl _) tail_after_five_le
       _ < (120 : ℝ) / 119 := hfinite_upper
 
 end ZetaSevenSeriesBounds
