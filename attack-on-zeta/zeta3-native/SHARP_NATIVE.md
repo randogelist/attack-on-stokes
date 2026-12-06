@@ -1,14 +1,13 @@
 # Native sharp-AHVRPNT route to zeta-three irrationality
 
 Branch: `main`. Target: soft A-Tier with standard-axiom bridge proofs.
-Current status: **r3 built FixedResponseL1, then failed at two compact-provider
-proof steps; r4 repair prepared**. The raw route independently passed all
-seven analytic replacements at source `4a5f574490b6b152e05d5fe4ef937970b5fd3abd`.
-The exact r3 sharp failure is retained in
-[evidence/zeta3-sharp-full-20261206-e08-r3.json](evidence/zeta3-sharp-full-20261206-e08-r3.json).
-The r4 source explicitly expands the zero initial terms and extracts the
-compact-domain lower bound, preserving every provider statement and assumption.
-Only the complete sharp target is requested for this repair.
+Current status: **r4 built the compact correction provider, then failed on
+one local-L1 triangle-inequality identifier; r5 repair prepared**.
+The exact r4 result is retained in
+[evidence/zeta3-sharp-full-20261206-e08-r4.json](evidence/zeta3-sharp-full-20261206-e08-r4.json).
+The r5 source replaces `abs_add` with the pinned theorem `abs_add_le`.
+The raw route independently passed all seven analytic replacements at source
+`4a5f574490b6b152e05d5fe4ef937970b5fd3abd` and remains unchanged.
 
 ## The input boundary
 

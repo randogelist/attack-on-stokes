@@ -54,7 +54,7 @@ theorem localL1_sub_le_of_continuous (f g : ℝ → ℝ)
       intro t _
       calc
         |f t - g t| = |f t + (-g t)| := by rw [sub_eq_add_neg]
-        _ ≤ |f t| + |-g t| := abs_add _ _
+        _ ≤ |f t| + |-g t| := abs_add_le _ _
         _ = |f t| + |g t| := by rw [abs_neg]
     _ = (∫ t in Icc (-T) T, |f t|) +
         ∫ t in Icc (-T) T, |g t| := integral_add hfi hgi

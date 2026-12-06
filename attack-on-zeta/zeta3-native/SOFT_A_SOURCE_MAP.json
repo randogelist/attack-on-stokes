@@ -1,6 +1,6 @@
 {
   "schema": "zeta3-soft-a-sole-ahvrpnt-source-v1",
-  "classification": "SOFT_A_RAW_NATIVE_WORK_PASS_SHARP_COMPACT_REPAIR_PREPARED",
+  "classification": "SOFT_A_RAW_NATIVE_WORK_PASS_SHARP_TRIANGLE_REPAIR_PREPARED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "attack-on-zeta",
@@ -733,8 +733,8 @@
     "result": "FINISHED_EXIT_0",
     "record": "attack-on-zeta/zeta3-native/evidence/zeta3-native-transfer-20261206-e08-r2.json"
   },
-  "repair_request_id": "zeta3-sharp-full-20261206-e08-r4",
-  "repair_scope": "Only the sharp compact-provider range-two sum and rectangle-domain positivity proof steps; all raw-route sources remain unchanged from their source4a5 pass.",
+  "repair_request_id": "zeta3-sharp-full-20261206-e08-r5",
+  "repair_scope": "Only the unavailable triangle-inequality identifier in SharpLocalL1; raw route unchanged.",
   "previous_verified_result": {
     "native_work_result": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
     "compiled_source_commit": "246379355f0059a0a0eb70da4a0f34bb32faec7c",
@@ -784,19 +784,19 @@
   },
   "nativisation_record": "attack-on-zeta/zeta3-native/NATIVE_TRANSFER.md",
   "current_candidate": {
-    "prepared_from_commit": "4a5f574490b6b152e05d5fe4ef937970b5fd3abd",
+    "prepared_from_commit": "d0ce69ccceb028f917b4e45c2d2b2774daba6203",
     "state_at_source_publication": "PREPARED",
     "native_result_observed": false,
     "additional_project_axioms_introduced": false,
     "requests": [
       {
-        "request_id": "zeta3-sharp-full-20261206-e08-r4",
+        "request_id": "zeta3-sharp-full-20261206-e08-r5",
         "target": "+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts",
         "package": "attack-on-zeta",
         "worker": "leaner-e-08"
       }
     ],
-    "scope": "Sharp route only; raw route verified at source4a5 and unchanged."
+    "scope": "Sharp local-L1 proof identifier only; raw route remains verified at source4a5."
   },
   "selected_project_import_closure": [
     "Intermediate.Core",
@@ -1230,22 +1230,22 @@
     "denominator_base": 21,
     "kernel_decay_base": 24,
     "compiled_source_commit": null,
-    "native_work_result": "FULL_R3_FAILED_COMPACT_REPAIR_PREPARED",
+    "native_work_result": "FULL_R4_FAILED_LOCAL_L1_IDENTIFIER_REPAIR_PREPARED",
     "historical_provider_application_attached": false,
     "historical_AHVR_hypothesis_discharged": false,
     "unconditional_zeta3_endpoint": false,
     "final_certification": false,
     "last_observed_result": {
-      "request_id": "zeta3-sharp-full-20261206-e08-r3",
-      "source_commit": "4a5f574490b6b152e05d5fe4ef937970b5fd3abd",
-      "request_commit": "b9591790c0634075c7ab9c729c6c61f8d8829949",
-      "run_id": 47699611492,
-      "job_id": 146240468491,
+      "request_id": "zeta3-sharp-full-20261206-e08-r4",
+      "source_commit": "d0ce69ccceb028f917b4e45c2d2b2774daba6203",
+      "request_commit": "31302eda33d25057b0caf2c184b50c985400529e",
+      "run_id": 47700756648,
+      "job_id": 146244078853,
       "target": "+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts",
       "worker": "leaner-e-08",
       "exit_code": 1,
       "result": "FINISHED_EXIT_1",
-      "record": "attack-on-zeta/zeta3-native/evidence/zeta3-sharp-full-20261206-e08-r3.json"
+      "record": "attack-on-zeta/zeta3-native/evidence/zeta3-sharp-full-20261206-e08-r4.json"
     },
     "compact_provider_module": "LanglandsAssembly.AHVRPNTCompactCorrection",
     "incidental_grh_core_exclusion_gate_required": true,
@@ -1264,8 +1264,10 @@
       "Explicit IntegrableOn.integrable conversion",
       "Lp.coeFn_sub and both coeFn_toL1 AE identities",
       "Explicit range-two term sum expansion",
-      "Explicit compact-domain first-coordinate lower bound"
-    ]
+      "Explicit compact-domain first-coordinate lower bound",
+      "Pinned additive triangle inequality abs_add_le in local-L1 bridge"
+    ],
+    "compact_provider_module_built_at_source": "d0ce69ccceb028f917b4e45c2d2b2774daba6203"
   },
   "previous_complete_sharp_candidate": {
     "matching_result": {
@@ -1347,6 +1349,23 @@
           "record": "attack-on-zeta/zeta3-native/evidence/zeta3-sharp-full-20261206-e08-r3.json"
         }
       ]
+    },
+    {
+      "source_commit": "d0ce69ccceb028f917b4e45c2d2b2774daba6203",
+      "matching_results": [
+        {
+          "request_id": "zeta3-sharp-full-20261206-e08-r4",
+          "source_commit": "d0ce69ccceb028f917b4e45c2d2b2774daba6203",
+          "request_commit": "31302eda33d25057b0caf2c184b50c985400529e",
+          "run_id": 47700756648,
+          "job_id": 146244078853,
+          "target": "+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts",
+          "worker": "leaner-e-08",
+          "exit_code": 1,
+          "result": "FINISHED_EXIT_1",
+          "record": "attack-on-zeta/zeta3-native/evidence/zeta3-sharp-full-20261206-e08-r4.json"
+        }
+      ]
     }
   ],
   "top_level_axiom_fields_scope": "The raw NativeWorkCheck route. The separate sharp_route object specifies its distinct existing input axiom; the two inputs are not combined.",
@@ -1363,5 +1382,6 @@
     "record": "attack-on-zeta/zeta3-native/evidence/zeta3-native-transfer-20261206-e08-r2.json"
   },
   "seven_beukers_analytic_replacements_verified": true,
-  "transfer_integrability_gate_completed": true
+  "transfer_integrability_gate_completed": true,
+  "next_native_replacement_plan": "attack-on-zeta/zeta3-native/NATIVE_NEXT.md"
 }

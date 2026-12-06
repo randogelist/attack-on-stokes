@@ -1,6 +1,6 @@
 # Native zeta-three assembly
 
-Current source: **raw native route passed; sharp compact-provider repair prepared**.
+Current source: **raw native route passed; sharp triangle-inequality repair prepared**.
 Last verified principal raw-estimate soft A-Tier source:
 `4a5f574490b6b152e05d5fe4ef937970b5fd3abd`.
 Target: A-Tier, soft, with `SoftA.AHVRPNT` selecting the principal raw estimate.
@@ -22,7 +22,7 @@ provider has an explicit AHVR premise. The current axiom assumes the
 component's conclusion and is not the historical sharp-reconstruction
 capstone's exact statement or a native application of that theorem.
 
-## Current stage: verified transfer cut and sharp compact-provider repair
+## Current stage: verified transfer cut and sharp local-L1 repair
 
 The complete native raw-input target passed at source
 `4a5f574490b6b152e05d5fe4ef937970b5fd3abd`, under Test request commit
@@ -43,17 +43,16 @@ bounded-multiplier theorem and the established cube weight. Their statements
 are unchanged. Basic shrinks from 922 to 700 lines; the helper modules gain
 86 lines, including the verified pointwise-product normalization.
 
-The sharp r3 request at the same source finished with exit 1. Its
-`AHVRPNTFixedResponseL1` provider built successfully after the five concrete
-continuity/function/AE-representative repairs. The next provider,
-`AHVRPNTCompactCorrection`, reported two errors: the range-two term sum needs
-explicit expansion, and the positivity argument needs the compact-domain
-lower-bound projection. The [failed sharp record](evidence/zeta3-sharp-full-20261206-e08-r3.json)
-retains the exact diagnostics and request binding.
+The sharp r4 request at source
+`d0ce69ccceb028f917b4e45c2d2b2774daba6203` finished with exit 1.
+The compact correction provider built successfully (228 seconds); its two
+reported r3 errors are resolved. The next local-L1 bridge reported one unknown
+identifier, `abs_add`. The pinned API provides `abs_add_le`; the next source
+changes that identifier and preserves the theorem statement and argument.
+The [failed sharp record](evidence/zeta3-sharp-full-20261206-e08-r4.json)
+retains the exact diagnostic, build evidence and request binding.
 
-The next source repairs only those compact-provider proof steps, preserving
-all public statements and assumptions. Request
-`zeta3-sharp-full-20261206-e08-r4` targets
+Request `zeta3-sharp-full-20261206-e08-r5` targets
 `+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts` on `leaner-e-08`.
 The full sharp route remains **prepared pending a matching native pass**.
 The verified raw route is unchanged and is not resubmitted for this repair.
@@ -62,6 +61,8 @@ The verified raw route is unchanged and is not resubmitted for this repair.
 its separate input boundary. The compact response bounds retain their original
 global names in the extracted thin provider; the full sharp gate excludes the
 incidental older GRH-core dependency. No new axiom is introduced.
+[The next native replacement plan](NATIVE_NEXT.md) records the remaining
+coefficient, finite-divisibility and analytic-identity boundaries.
 
 ## Verified native kernel and raw closure
 
