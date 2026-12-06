@@ -1,0 +1,65 @@
+# Irrationality-operator
+
+Status: B-Tier research scaffold; no Lean compilation, certification, or database admission.
+
+This is a supporting research directory. It does not change the frozen
+MMSM project goal in ../PROJECT_GOAL.txt or the native execution contract.
+
+## Research interface
+
+For a nonnegative self-adjoint operator D and a unit vector v, set
+
+    R_v(r) = <v, (D + r I)^(-1) v>, r > 0.
+
+The maximal logarithmic resolvent divergence target is
+
+    lim_(r -> 0+) log(R_v(r)) / log(1/r) = 1.
+
+Equivalently, the spectral measure of v has zero upper local dimension at
+the spectral origin. This may hold without a zero eigenvalue.
+
+The intended interfaces are AHVR, AHVRPNT, HVR, positive moment measures,
+Hankel determinants, and Padé approximants. Arithmetic identification and
+quantitative reconstruction hypotheses must be kept explicit.
+
+## Current endpoint
+
+AHVR_ARITHMETIC_DENOMINATOR_ADMISSION
+
+For a positive measure sigma of infinite compact support in [0,infinity),
+let P_n be its monic orthogonal polynomial and Q_(n-1) the associated
+second-kind polynomial. At a fixed negative rational x define
+
+    F(x) = integral (x-u)^(-1) d sigma(u)
+    E_n(x) = |P_n(x) F(x) - Q_(n-1)(x)|.
+
+The target is to construct positive scaling factors c_n with
+
+    c_n P_n(x), c_n Q_(n-1)(x) in Z,
+    liminf_(n -> infinity) c_n E_n(x) = 0.
+
+Strict positivity of E_n then rules out rational F(x).
+This is a conditional criterion, not a proof of irrationality for actual
+Dirichlet-zero spectral resolvents. Denominator admission for those
+independently defined values remains open.
+
+## Benchmark: constructed dyadic spectrum
+
+For an integer p >= 2, the positive trace-class diagonal operator with
+eigenvalues p^(-2^j), j >= 0, gives
+
+    H_p(1) = sum_(j >= 0) 1/(p^(2^j) + 1).
+
+An elementary denominator certificate uses
+A_N = p^(2^(N+1)), q_N = A_N - 1, and the factorization
+
+    q_N = (p-1) product_(j=0)^N (p^(2^j)+1).
+
+If b_N = 1 + q_N sum_(j=0)^N 1/(p^(2^j)+1), then b_N is an integer
+and 0 < b_N - q_N H_p(1) <= 2/(A_N+1). The upper bound follows from
+the first tail term, and strict positivity from comparison of the
+remaining dyadic tail to the full geometric series with ratio 1/A_N.
+Thus H_p(1) is irrational. This is a constructed operator, not the
+original AHVR zero spectrum.
+
+No existing build configuration or endpoint register is modified.
