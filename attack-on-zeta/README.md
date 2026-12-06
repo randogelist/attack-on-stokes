@@ -3,6 +3,32 @@
 Status: PREPARED_SOURCE / B-Tier conditional receiver. No native work pass,
 kernel audit, certification, or unconditional irrationality claim.
 
+## Zeta(3) determinant arithmetic
+
+The first explicit zeta(3) modules are now prepared:
+
+- `OddZetaConditional/Zeta3ReciprocalCubes.lean` connects normalized
+  reciprocal-cube annihilators to the existing moment determinant and
+  includes the exact roots `r_1 = 8/7` and `r_2 = 4887/4105`.
+- `OddZetaConditional/Zeta3DeterminantCertificate.lean` proves finite
+  soundness of an integer remainder check and a conditional cofinal
+  receiver. Its order-two seed excludes denominators at most three,
+  conditional on the explicit analytic enclosure.
+
+[The B-Tier derivation and source map](calibration/ZETA3_INDEPENDENT_DETERMINANT_B_TIER.md)
+give an exact integer cofactor construction, the positive Gram formula,
+the bounds `1/[(n+1)(n+2)]^2 <= zeta(3)-r_n <= 1/[n(n+1)]^2`, and a
+constraint on denominator cancellation. The general enclosure is proved
+on paper but remains an explicit Lean input. Cofinal success of the
+actual remainder checks is still an open mathematical obligation.
+
+This branch uses direct factorial exclusion after the same determinant
+approximation. It does not import `SoftAxioms`, an irrationality measure,
+or a previous irrationality theorem. It does not supply the older prime
+energy or HVR provider. The candidate integration target is
+`+OddZetaConditional.Zeta3DeterminantCertificate:leanArts`; no native
+work pass or unconditional irrationality claim is made.
+
 ## Zeta(7) Euler route
 
 The phase-independent route now has a prepared fixed-depth equivalence:
@@ -122,3 +148,4 @@ commit. No local Lean/Lake, CI polling or fallback is authorized.
 A native work pass would check only this conditional source and is not
 unconditional proof, final certification, database admission or binary
 publication.
+
