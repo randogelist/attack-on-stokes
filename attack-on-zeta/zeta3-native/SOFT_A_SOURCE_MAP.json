@@ -1,6 +1,6 @@
 {
   "schema": "zeta3-soft-a-sole-ahvrpnt-source-v1",
-  "classification": "SOFT_A_NATIVE_WORK_PASS_AT_PINNED_SOURCE",
+  "classification": "SOFT_A_RAW_ESTIMATE_NATIVE_WORK_PASS_AT_PINNED_SOURCE",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "attack-on-zeta",
@@ -11,10 +11,36 @@
   "sole_project_axiom": {
     "name": "Zeta3Native.SoftA.AHVRPNT",
     "type": "AttackOnZeta.Zeta3Framework.NativeArithmetic.RawCharacterEstimate (1 : DirichletCharacter ℂ 1)",
-    "meaning": "Full principal-character square-root prime-power error estimate",
+    "meaning": "Principal conclusion of the historical full-AHVR conditional raw-estimate component, assumed directly",
+    "input_kind": "ASSUMED_CONCLUSION_OF_HISTORICAL_CONDITIONAL_COMPONENT",
     "includes_beukers_facts": false,
     "includes_irrationality": false,
     "inferred_from_weak_sharp_zero_statistic": false
+  },
+  "historical_input_identity": {
+    "record": "attack-on-zeta/zeta3-native/AHVRPNT_PROVENANCE.md",
+    "repository": "randogelist/AHVRPNT",
+    "source_commit": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+    "historical_capstone": "AHVR.zeroCountingMeasure_from_primePowers",
+    "historical_arithmetic_component": "AHVR.PrimeReconstruction.rawCharacterEstimate_of_importedFormula",
+    "historical_provider_hypothesis": "AHVR.ArithmeticHilbertVectorResolvent",
+    "principal_raw_predicate_source_text_match": true,
+    "matched_definitions": [
+      "twistCoeff",
+      "principalIndicator",
+      "psiSum",
+      "psiError",
+      "RawCharacterEstimate"
+    ],
+    "match_scope": "Static text comparison after whitespace and namespace normalization; no new compiled cross-package identity theorem",
+    "selector_type_equals_historical_capstone_type": false,
+    "historical_provider_application_attached": false,
+    "historical_AHVR_hypothesis_discharged_by_r4": false,
+    "sharp_reconstruction_to_cofinal_denominator_native_bridge": false,
+    "historical_user_pass_message_recovered": true,
+    "historical_user_pass_message_at_utc": "2026-11-27T06:41:22Z",
+    "historical_receipt_bytes_recovered": false,
+    "historical_receipt_to_source_binding_independently_verified": false
   },
   "proved_source_package": "Zeta3Native.beukersEndpoints",
   "parameterized_receiver": "Zeta3Native.SoftA.irrational_of_AHVRPNT",

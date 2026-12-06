@@ -1,8 +1,17 @@
-# Zeta-three irrationality with AHVRPNT as the sole project axiom
+# Zeta-three irrationality from the historical AHVR raw-estimate interface
 
-Status: **sole-AHVRPNT soft A-Tier native work pass at source `9255d9ee1617c63af752e086184b21ecd7d38146`**.
+Status: **principal raw-estimate soft A-Tier native work pass at source `9255d9ee1617c63af752e086184b21ecd7d38146`**.
 This is the selected soft A-Tier extension of the native conditional assembly
 that passed worker08 at source `76db21f37cec9d956ef56be8023d1d095a488d85`.
+
+**Historical-input check:** the selector named `SoftA.AHVRPNT` assumes the
+principal conclusion of the historical `rawCharacterEstimate_of_importedFormula`
+component. It is not the historical public sharp-reconstruction theorem's
+type, and r4 does not import or apply that provider with its explicit AHVR
+hypothesis. The five underlying arithmetic definitions match the historical
+source. See [the exact provenance record](AHVRPNT_PROVENANCE.md). The pass below
+verifies the raw-estimate consumer; a historical-provider connection is not
+yet attached.
 
 ## Verified r4 result
 
@@ -30,7 +39,7 @@ selected AHVRPNT axiom in each closed endpoint, and completed the axiom gate.
 No retained-Beukers, StrongPNT, old principal-estimate, sharp-statistic, or
 `sorryAx` dependency is present in those closed endpoints.
 
-This verifies the complete implication from the selected AHVRPNT estimate to
+This verifies the complete implication from the selected raw arithmetic estimate to
 irrationality of the actual zeta value. The closed endpoints retain that one
 project axiom. The result is a native work pass; final certification, database
 admission, and binary publication remain separate evidence stages. The pass is
@@ -112,8 +121,10 @@ C(L+\log x)^2x^{1/2}.
 \]
 
 The previously checked finite arithmetic identification turns this into the
-same bound on `|Chebyshev.psi x - x|`. This is the full principal arithmetic
-AHVRPNT interface used by this proof. The weaker sharp critical-line counting
+same bound on `|Chebyshev.psi x - x|`. This is the principal conclusion of the
+historical raw arithmetic component, assumed directly in this proof. The
+historical component takes `ArithmeticHilbertVectorResolvent` as a hypothesis;
+its provider application has not been attached here. The sharp critical-line counting
 statistic remains a separate statement; no implication from that weaker
 statement to this square-root error bound is asserted.
 
@@ -162,7 +173,7 @@ The retained source modules are isolated under namespace `Zeta3Beukers`.
 | `BeukersReplay.lean` | Proof of `beukersEndpoints : RetainedBeukersEndpoints` from those actual source theorems |
 
 The original prime-counting/PNT tail is removed from this source replay.
-The checked native arithmetic spine consumes AHVRPNT directly:
+The checked native arithmetic spine consumes the assumed raw estimate directly:
 
 \[
 |\psi(x)-x|\le C(L+\log x)^2\sqrt{x}

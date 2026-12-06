@@ -1,7 +1,7 @@
 # Native zeta-three assembly
 
-Status: **sole-AHVRPNT soft A-Tier native work pass at source `9255d9ee1617c63af752e086184b21ecd7d38146`**.
-Target: A-Tier, soft, with AHVRPNT as the sole project axiom.
+Status: **principal raw-estimate soft A-Tier native work pass at source `9255d9ee1617c63af752e086184b21ecd7d38146`**.
+Target: A-Tier, soft, with `SoftA.AHVRPNT` selecting the principal raw estimate.
 Package: `attack-on-zeta`, Lean `4.33.0`, Mathlib
 `db584cd6d46c92f209a44c0f1c829460d327499d`.
 
@@ -13,6 +13,12 @@ Native target:
 
 The assigned worker is `leaner-e-08`. A source publication or a submission
 does not establish queue state, a compiler pass, or final certification.
+
+The [historical-input inspection](AHVRPNT_PROVENANCE.md) identifies that raw
+estimate as a genuine historical AHVRPNT proof component. Its conditional
+provider has an explicit AHVR premise. The current axiom assumes the
+component's conclusion and is not the historical sharp-reconstruction
+capstone's exact statement or a native application of that theorem.
 
 ## Historical source-cut work record
 
@@ -46,7 +52,7 @@ exact endpoint checks and the declared axiom allowlists. Its successful native
 job is [here](https://github.com/randogelist/test/actions/runs/47679399375/job/146176750062),
 with the immutable receipt under `evidence/`.
 
-The [sole-AHVRPNT assembly](SOFT_A.md) attaches the retained Beukers proof
+The [raw-estimate assembly](SOFT_A.md) attaches the retained Beukers proof
 bodies and constructs `Zeta3Native.beukersEndpoints` as a theorem. Its selected
 closed endpoint is `Zeta3Native.SoftA.ZETA3_IRRATIONAL`, whose only additional
 project axiom is `Zeta3Native.SoftA.AHVRPNT`. Request
@@ -117,7 +123,7 @@ the base-21 denominator estimate, or the final geometric contraction.
 | `WorkCheck.lean` | Exact-type examples and separate transitive axiom allowlists for the core and the two wrappers |
 
 These native bridges passed the earlier source-cut target at its recorded r3
-source. The attached Beukers proof bodies and sole-AHVRPNT endpoint passed the
+source. The attached Beukers proof bodies and sole-raw-estimate endpoint passed the
 selected soft A-Tier target at its own recorded r4 source. Each result retains
 its exact source and request binding.
 
