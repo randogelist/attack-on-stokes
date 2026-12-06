@@ -1,0 +1,30 @@
+{
+  "schema": "zeta3-a-tier-native-import-links-v1",
+  "classification": "PREPARED_PENDING_ASSIGNED_WORKER",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "prepared_base_commit": "313aaf20d5712f144d14095ddc64e6411b047db5",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.ATierWorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "request_id": "zeta3-atier-native-imports-20261206-e08-r1",
+  "strict_root": "NumberTheory.NativeImports.ZETA3",
+  "internal_root": "Zeta3Native.ATier.ZETA3_IRRATIONAL",
+  "raw_provider": "AttackOnZeta.Zeta3Framework.NativeArithmetic.RawCharacterEstimate (1 : DirichletCharacter ℂ 1)",
+  "sharp_provider": "LanglandsAssembly.AHVRPNTSharpCutoff.SharpReconstruction (1 : DirichletCharacter ℂ 1)",
+  "expected_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "project_axioms_permitted": false,
+  "closed_unconditional_endpoint_claimed": false,
+  "local_lean_execution": false,
+  "native_result_observed": false,
+  "final_certification": false,
+  "stable_import": "OddZetaConditional.NativeImports",
+  "stable_specific_import": "OddZetaConditional.NativeImports.Zeta3",
+  "stable_interface": "NumberTheory.NativeImports.ZETA3_INTERFACE",
+  "stable_spec": "NumberTheory.NativeImports.ZETA3_SPEC",
+  "stable_evidence": "NumberTheory.NativeImports.ZETA3_EVIDENCE"
+}
