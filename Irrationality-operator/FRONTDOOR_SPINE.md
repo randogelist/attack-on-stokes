@@ -1,182 +1,84 @@
-# FRONTDOOR — assembled project-input spine
+# FRONTDOOR — native proof spine
 
-## Source endpoint and evidence boundary
+## Native endpoint
 
-This source batch assembles the fixed FRONTDOOR construction in
-`Irrationality-operator` on `randogelist/attack-on-stokes/main`. Its endpoint is:
+The full fixed statement has a successful native work check at source
+`0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6`:
 
 ```lean
-theorem NumberTheory.Frontdoor.frontdoor_of_project_axioms
-    (b : ℕ) (hb : 2 ≤ b) :
-    NumberTheory.Frontdoor.Statement b
+theorem NumberTheory.Frontdoor.frontdoor_native
+    (b : ℕ) (hb : 2 ≤ b) : NumberTheory.Frontdoor.Statement b
 ```
 
-The endpoint has a candidate proof body. The concrete admission, endpoints,
-ordinary nesting, common anchor, interval localization, residual adapter,
-topology adapter, and final certificate connections also have candidate
-proof bodies. The interior scale balance now also has a candidate proof
-from the concrete definitions. No clipping, error-summability, or balance
-hypothesis remains in the displayed endpoint. The two authorized project
-research axioms remain its inputs; no axiom-free FRONTDOOR closure is claimed.
+The legacy `frontdoor_of_project_axioms` name delegates to the same native
+theorem. [The final WorkCheck job](https://github.com/randogelist/test/actions/runs/47700591045/job/146243562511) finished with exit code 0
+and printed transitive dependencies for six key declarations. Every
+inspected theorem uses only `propext`, `Classical.choice`, and `Quot.sound`.
+There is no research-axiom or `sorryAx` dependency in those outputs.
 
-The first nine target checks have matching successful native build receipts
-at source `5c2d3056052d0d77d7a1bc027e351ad41638d7a1`. The first localization
-check found a real-order API error; its proof has been repaired for a fresh
-request. New analytic modules and the final closure still await their
-matching native checks. `FRONTDOOR_ADMISSION.json` records exact evidence.
-Static review is not compilation evidence. A native work pass, final
-certification, database admission, and binary publication are distinct.
+All FRONTDOOR dependency gates are closed at the native work-check level.
+There are 45 successful distinct target checks across
+48 source modules; the remaining three modules also
+have actual dependency-build evidence. The 9 failed target
+attempts are retained with their successful fresh-request replacements.
 
-## The two authorized project inputs
+## Fixed theorem and proof map
 
-The user's authorization to use project theorems as axioms is represented
-by exactly two new research declarations in `Frontdoor/ProjectInputs.lean`:
+For every natural base b ≥ 2 and real s ∈ [0,1], the actual family H(b,s)
+is compact, perfect, of cardinality continuum, contained in the irrational
+points of (1/(b+1),1/b), contains the independently defined common anchor,
+and has Hausdorff dimension s. It is strictly nested in s. Its endpoints
+are the independently defined binary and full families. Positive finite
+s-dimensional Hausdorff measure is proved for 0 < s < 1.
 
-| Formal input | Retained hypotheses | Consequences used |
+[FRONTDOOR_NATIVE.md](FRONTDOOR_NATIVE.md) gives the complete mathematical
+construction and proof route. [Definitions.lean](Frontdoor/Definitions.lean)
+contains the exact target structure; its fields have not been weakened.
+
+| Layer | Native ingredients | Output |
 |---|---|---|
-| `General.AX_GENERAL_WITNESSED_FRONTIER_CORE` | Positive nested integer denominators; weights at least four, nondecreasing and tending to infinity; `2*w ≤ r` | Convergence, exact prefixes, positive residuals bounded by `2/w`, compact and perfect coding |
-| `General.AX_FRONTIER_CRITICAL_MEASURE` | The same admission conditions; `0 < s < 1`; eventual positive finite critical scale balance | Positive finite `s`-dimensional Hausdorff measure |
+| Arithmetic edges | Denominators, alphabet clipping, cubic growth, finite prefix clearing | Actual admissible digits and exact integer numerators |
+| Arithmetic bridge | Variable tail, localization, existing E01 soundness, existing B10 summability | Uniform positive integer residuals, irrationality, common anchor |
+| Topology bridge | Uniform convergence on a compact finite-digit product; late digit perturbation | Compactness, perfectness, continuum cardinality |
+| Scale edges | Eventual clipping and summable cubic, ceiling, and floor logarithmic errors | A finite positive limit for the actual cylinder quantity |
+| Upper-measure bridge | Actual finite prefix intervals and the scale limit | Finite critical Hausdorff measure |
+| Coding edges | Uniform product law, finite prefix separation, interval grid count | Full probability mass and a quantitative interval bound |
+| Lower-measure bridge | Adjacent scales, zero singleton masses, Hausdorff measure comparison | Positive critical Hausdorff measure |
+| Dimension and assembly | Positive finite interior measure, nesting, endpoint comparison | Exact dimensions on [0,1], strict nesting, full Statement |
+| Native work check | Imported public entry point and six transitive axiom inspections | Matching source, worker, exit status, and axiom evidence |
 
-These are newly declared formal interfaces to the on-paper project arguments
-in `NUMBER_FRONTIER_General_Theorem.md` and the FRONTDOOR geometry review.
-They are not historical native-checked theorem declarations. The resulting
-assembly remains relative to these exact inputs until checked proofs replace
-them. Neither input asserts FRONTDOOR's concrete admission or scale balance.
+The quantitative strengthening `concrete_scale_product_limit` proves that
+the actual count-times-width-to-the-s quantity tends to an explicit
+positive exponential constant. The upper proof bounds critical measure by
+that constant; it does not identify the two quantities.
 
-The anchor also reuses the existing project theorem
-`IrrationalityOperator.Intermediate.B10_cubic_summable` with its base
-hypothesis intact. The residual-to-irrationality adapter reuses
-`IrrationalityOperator.Intermediate.E01_integer_form_soundness`.
+## Historical inputs and current dependencies
 
-## Concrete edge layer
+The two research declarations remain in `ProjectInputs.lean` as historical
+interfaces. The native endpoint does not invoke either one. Concrete
+convergence, residuals, topology, probability, and Hausdorff estimates now
+supply all three assembly certificates. The primary endpoint requires only
+the base and b ≥ 2. Compatibility adapters retain their former balance
+parameter without using it.
 
-| Module | Prepared content |
-|---|---|
-| `Definitions` | Fixed denominator, ratio, clipped weights, digits, series, endpoint families, and full target proposition |
-| `DenominatorEdge` | Denominator positivity; cubic factorization and recurrence; seed identities |
-| `PrefixEdge` | Exact finite-prefix clearing for arbitrary natural digit sequences |
-| `AlphabetEdge` | Exponent bounds; clipping arithmetic; parameter monotonicity; endpoint alphabets under the cutoff |
-| `CubicGrowthEdge` | The all-index concrete cutoff `(n+3)^2 ≤ ratio b n / 2` for every `b ≥ 2` |
-| `WeightAdmissionEdge` | Monotonicity of denominators, ratios, polynomial cutoff, and clipped weights |
-| `LocalizationEdge` | The initial integer residual places the value strictly between `1/(b+1)` and `1/b` |
-| `GeneralSystem` | Exact generic input data, admission, residual/topology conclusions, and critical-balance predicate |
-| `ConcreteSystem` | Identification of the generic system with FRONTDOOR, including integer prefix casts, counts, and widths |
+## Evidence and retained boundaries
 
-The finite-prefix edge proves
+[FRONTDOOR_ADMISSION.json](FRONTDOOR_ADMISSION.json) records every observed
+native terminal result, failed-request resolutions, immutable submissions,
+the B10 provenance, and the final exact axiom output.
+[FRONTDOOR_SPINE.json](FRONTDOOR_SPINE.json) records the current module graph
+and individual evidence. Earlier gates retain their original source scope;
+the final integrated work check binds the complete endpoint to `0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6`.
 
-\[
-q_n\left(\frac{p_0}{q_0}+\sum_{j<n}\frac{c_j}{q_{j+1}}\right)=P_n,
-\qquad P_{n+1}=r_nP_n+c_n.
-\]
+Lean remains `leanprover/lean4:v4.33.0` and Mathlib remains
+`db584cd6d46c92f209a44c0f1c829460d327499d`. The provider pin remains
+`286f544daf68c3dbb0aba5f3493f105d92157d78`. Builds used only assigned native
+workers 05 and 09. The user expressly authorized 30-second polling for this
+work. No assistant-local Lean/Lake execution, local kernel audit, explicit
+hashing, or provider-pin change occurred.
 
-The code uses zero-based digit and weight indices: `c n` and `weight b s n`
-are the paper's `c_(n+1)` and `w_(n+1)`. A prefix at `n` contains exactly
-`n` variable digits. The denominator `q_n` keeps its paper index.
+Native work-check closure and transitive axiom inspection; not provider final certification, database admission, or binary publication.
 
-## Bridge layer
-
-| Module | Inputs connected | Prepared output |
-|---|---|---|
-| `ConcreteAdmission` | Concrete growth, clipping, and index monotonicity | Every generic admission field for `cubicSystem b s` |
-| `AnchorBridge` | Existing B10 summability and the new seed identity | `value b (fun _ => 1) = alpha b` |
-| `ResidualBridge` | Admitted cubic system, generic core, cutoff, finite localization | Positive residual at every index bounded by `2/(n+3)^2`, plus the exact reciprocal interval |
-| `ArithmeticClosure` | Arithmetic certificate and existing E01 integer-form theorem | Endpoint families, ordinary inclusion, common member, and irrationality |
-| `DimensionClosure` | Interior positive finite measure and ordinary inclusion | All dimensions, including both endpoints, and strict nesting |
-| `PerfectCardinality` | Perfectness and the explicit common member | Continuum cardinality |
-| `Assembly` | Arithmetic, topology, and measure certificates | Complete FRONTDOOR proposition |
-| `ProjectAssembly` | Concrete adapters and the two project inputs | The original receiving theorem, retaining the scale-balance argument |
-| `ConcreteScaleBalance` | Concrete count and width estimates | The required balance for every admitted base and interior parameter |
-| `ProjectClosure` | The receiving theorem and concrete balance | The full statement with only `b` and `2 ≤ b` explicit, relative to the two research axioms |
-
-The current proof reaches irrationality through the explicit residual and
-the existing integer-form soundness theorem. Its concrete residual is
-
-\[
-0<q_nX-P_n\le\frac{2}{(n+3)^2}.
-\]
-
-## Concrete analytic proof chain
-
-The new source proves, for every admitted base and interior parameter,
-
-\[
-0<c_{b,s}\le N_nD_n^s\le C_{b,s}<\infty
-\quad\text{for all sufficiently large }n,
-\]
-
-where the actual definitions are
-
-\[
-N_n=\prod_{j<n}\left\lfloor\frac{r_j}{w_j}\right\rfloor,
-\qquad D_n=\frac{2}{w_nq_n},
-\qquad a(s)=\frac{2(1-s)}{1+2s}.
-\]
-
-The candidate proof establishes eventual interior unclipping
-`w_n = ceil(q_n ^ a(s))`, controls the summable logarithmic rounding errors,
-and obtains
-
-\[
-N_n\asymp q_n^{1-a(s)/2},\qquad
-D_n\asymp q_n^{-(1+a(s))},\qquad
-1-\frac{a(s)}2=s(1+a(s)).
-\]
-
-The modules supplying those arguments are:
-
-| Module | Result |
-|---|---|
-| `GeometricGrowthEdge` | Every positive inverse denominator power is summable, including any fixed polynomial weight |
-| `ClippingCriterionEdge` | Concrete polynomial and subquadratic real-power bounds force the natural ceiling into the clipped alphabet |
-| `InteriorWeightEdge` | Active-ceiling weight and width comparisons |
-| `EventualClippingEdge` | Both clipping inequalities eventually hold for every interior parameter |
-| `CountingEdge` | Exact finite count identities and the normalized logarithmic count transfer |
-| `CubicLogErrorEdge` | The denominator logarithmic error is bounded by `6/q_n` and is summable |
-| `RoundingErrorEdge` | The ceiling and digit-floor logarithmic errors have summable inverse-power bounds |
-| `ScaleBalanceEdge` | The exponent identity converts the count and width comparisons into critical balance |
-| `ScaleLimitEdge` and `ConcreteScaleLimit` | The actual cylinder quantity converges to an explicit finite positive limit |
-
-The quantitative strengthening is
-
-\[
-N_nD_n^s\longrightarrow
-\exp\bigl(\operatorname{countLogConstant}(b,s)+s\log2\bigr)>0.
-\]
-
-The scale and error proofs invoke neither research axiom. Their native
-verification remains pending. They supply the original scale-balance
-argument without introducing a third research axiom. The assembled full
-FRONTDOOR statement still depends on the two authorized generic inputs.
-
-## Native admission order
-
-The first independent edge targets have passed actual native compilation:
-
-| Assigned worker | Target |
-|---|---|
-| `leaner-e-05` | `+Frontdoor.PrefixEdge:leanArts` |
-| `leaner-e-09` | `+Frontdoor.AlphabetEdge:leanArts` |
-
-Those receipts bind source `5c2d3056052d0d77d7a1bc027e351ad41638d7a1`.
-Seven subsequent edge targets passed at that same source; localization is
-being repaired. The ordinary private `randogelist/test` request route
-supplies immutable request IDs for further checks. Publication acknowledgment
-establishes SUBMITTED only. Queue, execution, and result states require
-their own matching observations.
-
-Remaining edge checks precede dependent bridge checks. A bridge check may
-be submitted only after its dependency evidence is available. The marker
-`!=!` is reserved for a matching successful bridge build; this source batch
-does not assert such a result. There is no CI/GitHub state polling.
-
-## Foundation and source integration
-
-- Package: `Irrationality-operator`.
-- Lean: `leanprover/lean4:v4.33.0`.
-- Mathlib: `db584cd6d46c92f209a44c0f1c829460d327499d`.
-- Reuse the package's existing locked manifest and compatible native E: cache.
-- Provider authority retained: `286f544daf68c3dbb0aba5f3493f105d92157d78`.
-- The `Frontdoor` library registration adds the new modules. The existing
-  package default target and dependency pins are preserved.
-- Preparation and review used source reads and static inspection only.
-  No assistant-local Lean, Lake, kernel audit, or explicit hashing was run.
+The fixed target does not assert transcendence, non-Liouville properties,
+specific irrationality exponents, positive finite endpoint measures,
+density over all reals, or classification of constructible numbers.

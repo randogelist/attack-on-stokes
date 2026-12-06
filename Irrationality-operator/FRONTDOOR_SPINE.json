@@ -1,30 +1,28 @@
 {
-  "schema": "frontdoor-project-input-spine-v3",
+  "schema": "frontdoor-native-spine-v4",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "Irrationality-operator",
-  "publication_base_source": "c0beb70f551abd00d9a6cd7191cc05f762f68e02",
+  "foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d"
+  },
   "provider_pin_retained": "286f544daf68c3dbb0aba5f3493f105d92157d78",
-  "lean": "leanprover/lean4:v4.33.0",
-  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
-  "endpoint": "NumberTheory.Frontdoor.frontdoor_of_project_axioms",
-  "endpoint_status": "SOURCE_CANDIDATE_RELATIVE_TO_TWO_RESEARCH_AXIOMS",
-  "explicit_endpoint_arguments": [
-    "b : Nat",
-    "hb : 2 <= b"
-  ],
-  "research_axioms": [
-    {
-      "module": "Frontdoor.ProjectInputs",
-      "declaration": "AX_GENERAL_WITNESSED_FRONTIER_CORE"
-    },
-    {
-      "module": "Frontdoor.ProjectInputs",
-      "declaration": "AX_FRONTIER_CRITICAL_MEASURE"
-    }
-  ],
-  "remaining_explicit_concrete_hypotheses": [],
-  "stronger_quantitative_endpoint": "NumberTheory.Frontdoor.concrete_scale_product_limit",
+  "closure": {
+    "endpoint": "NumberTheory.Frontdoor.frontdoor_native",
+    "legacy_alias": "NumberTheory.Frontdoor.frontdoor_of_project_axioms",
+    "type": "(b : Nat) -> 2 <= b -> NumberTheory.Frontdoor.Statement b",
+    "state": "NATIVE_WORK_PASS_WITHOUT_RESEARCH_AXIOM_DEPENDENCIES",
+    "compiled_source_commit": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+    "request": "frontdoor-workcheck-20261206-r1-e05",
+    "job": 146243562511,
+    "job_url": "https://github.com/randogelist/test/actions/runs/47700591045/job/146243562511",
+    "open_frontdoor_dependency_gates": [],
+    "native_full_closure_observed": true,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false
+  },
   "source_modules": [
     {
       "module": "Frontdoor",
@@ -33,7 +31,16 @@
         "Frontdoor.ConcreteScaleLimit",
         "Frontdoor.PrefixEdge"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+        "request": "frontdoor-entrypoint-20261206-r2-e05",
+        "run": "47700322764",
+        "job": 146242707869,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.AlphabetEdge",
@@ -46,15 +53,16 @@
         "Mathlib.Tactic.Positivity",
         "Lean.Elab.Tactic.Omega"
       ],
-      "native_evidence": [
-        {
-          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
-          "request": "frontdoor-edge-alphabet-20261206-191547-r2-e09",
-          "run": "47691255964",
-          "job": 146214109845,
-          "exit_code": 0
-        }
-      ]
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "request": "frontdoor-edge-alphabet-20261206-191547-r2-e09",
+        "run": "47691255964",
+        "job": 146214109845,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.AnchorBridge",
@@ -63,7 +71,16 @@
         "Intermediate.Bridge10",
         "Mathlib.Topology.Algebra.InfiniteSum.NatInt"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "1854b7c35367dd3f26e6e0489b4c6628c4c739ca",
+        "request": "frontdoor-bridge-anchor-20261206-r1-e09",
+        "run": "47695437644",
+        "job": 146227276511,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.ArithmeticClosure",
@@ -71,7 +88,16 @@
         "Frontdoor.Certificates",
         "Frontdoor.IntegerWitness"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "1854b7c35367dd3f26e6e0489b4c6628c4c739ca",
+        "request": "frontdoor-bridge-arithmetic-20261206-r1-e09",
+        "run": "47695437644",
+        "job": 146227276547,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.Assembly",
@@ -81,14 +107,32 @@
         "Frontdoor.PerfectCardinality",
         "Frontdoor.GeometryContracts"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "9fa3e86da796fd42aab2c7b9fcab97ac10d43acc",
+        "request": "frontdoor-bridge-assembly-20261206-r1-e09",
+        "run": "47697640247",
+        "job": 146234233783,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.Certificates",
       "imports": [
         "Frontdoor.Definitions"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "7d67752c4ccd626b51ba8857bb2e50fe03a61b95",
+        "request": "frontdoor-edge-certificates-20261206-r1-e09",
+        "run": "47693746925",
+        "job": 146221956182,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.ClippingCriterionEdge",
@@ -96,7 +140,39 @@
         "Frontdoor.CubicGrowthEdge",
         "Frontdoor.AlphabetEdge"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "7d67752c4ccd626b51ba8857bb2e50fe03a61b95",
+        "request": "frontdoor-edge-clipcriterion-20261206-r1-e05",
+        "run": "47693746925",
+        "job": 146221956220,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
+    },
+    {
+      "module": "Frontdoor.CodingMeasureEdge",
+      "imports": [
+        "Frontdoor.NativeTopology",
+        "Frontdoor.FiniteCoverEdge",
+        "Frontdoor.CountingEdge",
+        "Mathlib.Data.ENNReal.BigOperators",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Basic",
+        "Mathlib.MeasureTheory.MeasurableSpace.Instances",
+        "Mathlib.Probability.Distributions.Uniform",
+        "Mathlib.Probability.ProductMeasure"
+      ],
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "935c3da4d9cced08ade510758a9b9fa985eaf52c",
+        "request": "frontdoor-edge-codingmeasure-20261206-r2-e05",
+        "run": "47698172841",
+        "job": 146235918649,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.ConcreteAdmission",
@@ -105,7 +181,16 @@
         "Frontdoor.CubicGrowthEdge",
         "Frontdoor.WeightAdmissionEdge"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "1854b7c35367dd3f26e6e0489b4c6628c4c739ca",
+        "request": "frontdoor-bridge-admission-20261206-r1-e05",
+        "run": "47695437644",
+        "job": 146227276593,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.ConcreteScaleBalance",
@@ -115,7 +200,16 @@
         "Frontdoor.ScaleBalanceEdge",
         "Frontdoor.ConcreteSystem"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "a8470321770587dc90a7bfe95f9c3346a870f3bb",
+        "request": "frontdoor-bridge-concretebalance-20261206-r1-e09",
+        "run": "47695878364",
+        "job": 146228684324,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.ConcreteScaleLimit",
@@ -124,7 +218,16 @@
         "Frontdoor.RoundingErrorEdge",
         "Frontdoor.ScaleLimitEdge"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "a8470321770587dc90a7bfe95f9c3346a870f3bb",
+        "request": "frontdoor-bridge-concretelimit-20261206-r1-e05",
+        "run": "47695878364",
+        "job": 146228684144,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.ConcreteSystem",
@@ -132,7 +235,16 @@
         "Frontdoor.ProjectInputs",
         "Frontdoor.GeometryContracts"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "7d67752c4ccd626b51ba8857bb2e50fe03a61b95",
+        "request": "frontdoor-edge-system-20261206-r1-e09",
+        "run": "47693746925",
+        "job": 146221956173,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.CountingEdge",
@@ -143,7 +255,16 @@
         "Mathlib.Analysis.SpecialFunctions.Log.Basic",
         "Mathlib.Topology.Algebra.InfiniteSum.NatInt"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "ae0eb9424b2d7713da6c99ef9fbdb749b5ca282e",
+        "request": "frontdoor-edge-counting-20261206-r2-e05",
+        "run": "47694605174",
+        "job": 146224673610,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.CubicGrowthEdge",
@@ -151,15 +272,16 @@
         "Frontdoor.DenominatorEdge",
         "Lean.Elab.Tactic.Omega"
       ],
-      "native_evidence": [
-        {
-          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
-          "request": "frontdoor-edge-growth-20261206-r1-e05",
-          "run": "47691843536",
-          "job": 146215957780,
-          "exit_code": 0
-        }
-      ]
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "request": "frontdoor-edge-growth-20261206-r1-e05",
+        "run": "47691843536",
+        "job": 146215957780,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.CubicLogErrorEdge",
@@ -169,7 +291,16 @@
         "Frontdoor.ClippingCriterionEdge",
         "Mathlib.Topology.Algebra.InfiniteSum.Ring"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "ae0eb9424b2d7713da6c99ef9fbdb749b5ca282e",
+        "request": "frontdoor-edge-cubiclog-20261206-r1-e05",
+        "run": "47694800020",
+        "job": 146225326047,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.Definitions",
@@ -179,7 +310,16 @@
         "Mathlib.Topology.MetricSpace.Perfect",
         "Mathlib.Analysis.Real.Cardinality"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "ACTUAL_DEPENDENCY_BUILD_IN_SUCCESSFUL_TARGET",
+        "source": "2a6f12f2a22c6f3616c01801fb3195e69b461c41",
+        "request": "frontdoor-bridge-hausdorfflower-20261206-r1-e05",
+        "run": "47699259745",
+        "job": 146239351314,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.DenominatorEdge",
@@ -190,7 +330,16 @@
         "Mathlib.Tactic.Positivity",
         "Mathlib.Tactic.Ring"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "ACTUAL_DEPENDENCY_BUILD_IN_SUCCESSFUL_TARGET",
+        "source": "2a6f12f2a22c6f3616c01801fb3195e69b461c41",
+        "request": "frontdoor-bridge-hausdorfflower-20261206-r1-e05",
+        "run": "47699259745",
+        "job": 146239351314,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.DimensionClosure",
@@ -199,7 +348,16 @@
         "Frontdoor.DimensionOrder",
         "Mathlib.Data.ENNReal.Real"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "ca2b384ff06aca6cbc838e9c5147df739c2507a3",
+        "request": "frontdoor-bridge-dimension-20261206-r4-e05",
+        "run": "47696747496",
+        "job": 146231402792,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.DimensionOrder",
@@ -207,15 +365,16 @@
         "Mathlib.Data.Real.Basic",
         "Mathlib.Tactic.Linarith"
       ],
-      "native_evidence": [
-        {
-          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
-          "request": "frontdoor-edge-order-20261206-r1-e05",
-          "run": "47691843536",
-          "job": 146215957772,
-          "exit_code": 0
-        }
-      ]
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "request": "frontdoor-edge-order-20261206-r1-e05",
+        "run": "47691843536",
+        "job": 146215957772,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.EventualClippingEdge",
@@ -226,14 +385,84 @@
         "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
         "Mathlib.Tactic.Ring"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "ae0eb9424b2d7713da6c99ef9fbdb749b5ca282e",
+        "request": "frontdoor-edge-eventualclip-20261206-r1-e09",
+        "run": "47694605174",
+        "job": 146224673560,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
+    },
+    {
+      "module": "Frontdoor.FiniteCoverEdge",
+      "imports": [
+        "Frontdoor.VariableTailEdge",
+        "Frontdoor.GeometryContracts",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Topology.Instances.ENNReal.Lemmas"
+      ],
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "a8470321770587dc90a7bfe95f9c3346a870f3bb",
+        "request": "frontdoor-edge-finitecover-20261206-r1-e05",
+        "run": "47695878364",
+        "job": 146228684126,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
+    },
+    {
+      "module": "Frontdoor.FrostmanMeasureEdge",
+      "imports": [
+        "Frontdoor.FrostmanScaleEdge"
+      ],
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "4cd2254c17bfa4c60b23fb9a86ad6c74c37453a2",
+        "request": "frontdoor-edge-frostmanmeasure-20261206-r2-e09",
+        "run": "47698975424",
+        "job": 146238445300,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
+    },
+    {
+      "module": "Frontdoor.FrostmanScaleEdge",
+      "imports": [
+        "Frontdoor.NativeHausdorffUpper",
+        "Mathlib.Data.Nat.Find"
+      ],
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "9fa3e86da796fd42aab2c7b9fcab97ac10d43acc",
+        "request": "frontdoor-edge-frostmanscale-20261206-r1-e05",
+        "run": "47697640247",
+        "job": 146234233795,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.GeneralSystem",
       "imports": [
         "Frontdoor.Definitions"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "ACTUAL_DEPENDENCY_BUILD_IN_SUCCESSFUL_TARGET",
+        "source": "2a6f12f2a22c6f3616c01801fb3195e69b461c41",
+        "request": "frontdoor-bridge-projectassembly-20261206-r1-e05",
+        "run": "47699647336",
+        "job": 146240585150,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.GeometricGrowthEdge",
@@ -242,22 +471,32 @@
         "Mathlib.Analysis.SpecialFunctions.Pow.Real",
         "Mathlib.Analysis.SpecificLimits.Normed"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "7d67752c4ccd626b51ba8857bb2e50fe03a61b95",
+        "request": "frontdoor-edge-geometric-20261206-r1-e09",
+        "run": "47693746925",
+        "job": 146221956177,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.GeometryContracts",
       "imports": [
         "Frontdoor.Definitions"
       ],
-      "native_evidence": [
-        {
-          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
-          "request": "frontdoor-edge-geometry-20261206-r1-e09",
-          "run": "47691843536",
-          "job": 146215957669,
-          "exit_code": 0
-        }
-      ]
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "request": "frontdoor-edge-geometry-20261206-r1-e09",
+        "run": "47691843536",
+        "job": 146215957669,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.IntegerWitness",
@@ -267,15 +506,16 @@
         "Mathlib.Tactic.Linarith",
         "Mathlib.Tactic.Positivity"
       ],
-      "native_evidence": [
-        {
-          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
-          "request": "frontdoor-edge-witness-20261206-r1-e09",
-          "run": "47691843536",
-          "job": 146215957706,
-          "exit_code": 0
-        }
-      ]
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "request": "frontdoor-edge-witness-20261206-r1-e09",
+        "run": "47691843536",
+        "job": 146215957706,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.InteriorWeightEdge",
@@ -284,7 +524,16 @@
         "Frontdoor.DenominatorEdge",
         "Frontdoor.GeometryContracts"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "7d67752c4ccd626b51ba8857bb2e50fe03a61b95",
+        "request": "frontdoor-edge-interiorweights-20261206-r1-e09",
+        "run": "47693746925",
+        "job": 146221956146,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.LocalizationEdge",
@@ -292,7 +541,109 @@
         "Frontdoor.DenominatorEdge",
         "Mathlib.Tactic.Linarith"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "7d67752c4ccd626b51ba8857bb2e50fe03a61b95",
+        "request": "frontdoor-edge-location-20261206-r2-e05",
+        "run": "47693746925",
+        "job": 146221956217,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
+    },
+    {
+      "module": "Frontdoor.NativeArithmetic",
+      "imports": [
+        "Frontdoor.VariableTailEdge",
+        "Frontdoor.ArithmeticClosure",
+        "Frontdoor.AnchorBridge",
+        "Frontdoor.LocalizationEdge"
+      ],
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "ca2b384ff06aca6cbc838e9c5147df739c2507a3",
+        "request": "frontdoor-bridge-nativearithmetic-20261206-r2-e09",
+        "run": "47696747496",
+        "job": 146231402798,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
+    },
+    {
+      "module": "Frontdoor.NativeCodingMeasure",
+      "imports": [
+        "Frontdoor.CodingMeasureEdge",
+        "Frontdoor.PrefixGridEdge"
+      ],
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "935c3da4d9cced08ade510758a9b9fa985eaf52c",
+        "request": "frontdoor-bridge-nativecoding-20261206-r1-e05",
+        "run": "47698892630",
+        "job": 146238204346,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
+    },
+    {
+      "module": "Frontdoor.NativeHausdorffLower",
+      "imports": [
+        "Frontdoor.FrostmanMeasureEdge",
+        "Frontdoor.NativeCodingMeasure"
+      ],
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "2a6f12f2a22c6f3616c01801fb3195e69b461c41",
+        "request": "frontdoor-bridge-hausdorfflower-20261206-r1-e05",
+        "run": "47699259745",
+        "job": 146239351314,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
+    },
+    {
+      "module": "Frontdoor.NativeHausdorffUpper",
+      "imports": [
+        "Frontdoor.FiniteCoverEdge",
+        "Frontdoor.ConcreteScaleLimit",
+        "Mathlib.MeasureTheory.Measure.Hausdorff"
+      ],
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "926f9d9a748fa7ed10087f834a2ff391873fc35b",
+        "request": "frontdoor-bridge-hausdorffupper-20261206-r1-e05",
+        "run": "47696306503",
+        "job": 146230035114,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
+    },
+    {
+      "module": "Frontdoor.NativeTopology",
+      "imports": [
+        "Frontdoor.VariableTailEdge",
+        "Frontdoor.Certificates",
+        "Mathlib.Analysis.Normed.Group.FunctionSeries",
+        "Mathlib.Topology.Algebra.InfiniteSum.Group",
+        "Mathlib.Topology.Compactness.Compact",
+        "Mathlib.Topology.Instances.Nat",
+        "Mathlib.Topology.Perfect"
+      ],
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "a8470321770587dc90a7bfe95f9c3346a870f3bb",
+        "request": "frontdoor-bridge-nativetopology-20261206-r1-e09",
+        "run": "47695878364",
+        "job": 146228684120,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.PerfectCardinality",
@@ -300,39 +651,87 @@
         "Mathlib.Topology.MetricSpace.Perfect",
         "Mathlib.Analysis.Real.Cardinality"
       ],
-      "native_evidence": [
-        {
-          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
-          "request": "frontdoor-edge-cardinality-20261206-r1-e09",
-          "run": "47691843536",
-          "job": 146215957678,
-          "exit_code": 0
-        }
-      ]
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "request": "frontdoor-edge-cardinality-20261206-r1-e09",
+        "run": "47691843536",
+        "job": 146215957678,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.PrefixEdge",
       "imports": [
         "Frontdoor.DenominatorEdge"
       ],
-      "native_evidence": [
-        {
-          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
-          "request": "frontdoor-edge-prefix-20261206-191547-r2-e05",
-          "run": "47691255964",
-          "job": 146214109842,
-          "exit_code": 0
-        }
-      ]
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "request": "frontdoor-edge-prefix-20261206-191547-r2-e05",
+        "run": "47691255964",
+        "job": 146214109842,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
+    },
+    {
+      "module": "Frontdoor.PrefixGridEdge",
+      "imports": [
+        "Frontdoor.PrefixSeparationEdge",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Order.Interval.Finset.Nat"
+      ],
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "935c3da4d9cced08ade510758a9b9fa985eaf52c",
+        "request": "frontdoor-edge-prefixgrid-20261206-r1-e09",
+        "run": "47698172841",
+        "job": 146235918495,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
+    },
+    {
+      "module": "Frontdoor.PrefixSeparationEdge",
+      "imports": [
+        "Frontdoor.FiniteCoverEdge"
+      ],
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "9fa3e86da796fd42aab2c7b9fcab97ac10d43acc",
+        "request": "frontdoor-edge-prefixseparation-20261206-r1-e09",
+        "run": "47697640247",
+        "job": 146234233761,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.ProjectAssembly",
       "imports": [
         "Frontdoor.Assembly",
-        "Frontdoor.AnchorBridge",
-        "Frontdoor.ResidualBridge"
+        "Frontdoor.ResidualBridge",
+        "Frontdoor.ConcreteAdmission",
+        "Frontdoor.NativeTopology",
+        "Frontdoor.NativeHausdorffLower"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "2a6f12f2a22c6f3616c01801fb3195e69b461c41",
+        "request": "frontdoor-bridge-projectassembly-20261206-r1-e05",
+        "run": "47699647336",
+        "job": 146240585150,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.ProjectClosure",
@@ -340,30 +739,48 @@
         "Frontdoor.ProjectAssembly",
         "Frontdoor.ConcreteScaleBalance"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "2a6f12f2a22c6f3616c01801fb3195e69b461c41",
+        "request": "frontdoor-bridge-projectclosure-20261206-r1-e05",
+        "run": "47699901296",
+        "job": 146241376119,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.ProjectInputs",
       "imports": [
         "Frontdoor.GeneralSystem"
       ],
-      "native_evidence": [
-        {
-          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
-          "request": "frontdoor-edge-inputs-20261206-r1-e05",
-          "run": "47691843536",
-          "job": 146215957683,
-          "exit_code": 0
-        }
-      ]
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "request": "frontdoor-edge-inputs-20261206-r1-e05",
+        "run": "47691843536",
+        "job": 146215957683,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.ResidualBridge",
       "imports": [
-        "Frontdoor.ConcreteAdmission",
-        "Frontdoor.LocalizationEdge"
+        "Frontdoor.NativeArithmetic"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "9fa3e86da796fd42aab2c7b9fcab97ac10d43acc",
+        "request": "frontdoor-bridge-residual-20261206-r1-e09",
+        "run": "47697640247",
+        "job": 146234233715,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.RoundingErrorEdge",
@@ -374,7 +791,16 @@
         "Frontdoor.ClippingCriterionEdge",
         "Frontdoor.EventualClippingEdge"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "ae0eb9424b2d7713da6c99ef9fbdb749b5ca282e",
+        "request": "frontdoor-edge-rounding-20261206-r1-e09",
+        "run": "47694800020",
+        "job": 146225326058,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.ScaleBalanceEdge",
@@ -384,7 +810,16 @@
         "Mathlib.Tactic.FieldSimp",
         "Mathlib.Tactic.Ring"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "7d67752c4ccd626b51ba8857bb2e50fe03a61b95",
+        "request": "frontdoor-edge-scalebalance-20261206-r1-e05",
+        "run": "47693746925",
+        "job": 146221956185,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.ScaleLimitEdge",
@@ -392,7 +827,38 @@
         "Frontdoor.CountingEdge",
         "Frontdoor.ScaleBalanceEdge"
       ],
-      "native_evidence": []
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "ae0eb9424b2d7713da6c99ef9fbdb749b5ca282e",
+        "request": "frontdoor-edge-scalelimit-20261206-r1-e05",
+        "run": "47694800020",
+        "job": 146225326030,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
+    },
+    {
+      "module": "Frontdoor.VariableTailEdge",
+      "imports": [
+        "Frontdoor.PrefixEdge",
+        "Frontdoor.GeometricGrowthEdge",
+        "Frontdoor.WeightAdmissionEdge",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+        "Mathlib.Topology.Algebra.InfiniteSum.Order",
+        "Mathlib.Topology.Algebra.InfiniteSum.Ring"
+      ],
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "1854b7c35367dd3f26e6e0489b4c6628c4c739ca",
+        "request": "frontdoor-edge-variabletail-20261206-r1-e09",
+        "run": "47695217420",
+        "job": 146226603494,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     },
     {
       "module": "Frontdoor.WeightAdmissionEdge",
@@ -401,82 +867,491 @@
         "Frontdoor.DenominatorEdge",
         "Mathlib.Order.Monotone.Basic"
       ],
-      "native_evidence": [
-        {
-          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
-          "request": "frontdoor-edge-weights-20261206-r1-e09",
-          "run": "47691843536",
-          "job": 146215957732,
-          "exit_code": 0
-        }
-      ]
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "request": "frontdoor-edge-weights-20261206-r1-e09",
+        "run": "47691843536",
+        "job": 146215957732,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
+    },
+    {
+      "module": "Frontdoor.WorkCheck",
+      "imports": [
+        "Frontdoor"
+      ],
+      "native_evidence": {
+        "kind": "DIRECT_TARGET_WORK_PASS",
+        "source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+        "request": "frontdoor-workcheck-20261206-r1-e05",
+        "run": "47700591045",
+        "job": 146243562511,
+        "exit_code": 0
+      },
+      "final_integrated_workcheck_source": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+      "final_integrated_workcheck_job": 146243562511
     }
   ],
   "static_checks": {
-    "internal_imports_resolved": true,
-    "import_graph_acyclic": true,
-    "theorem_declarations": 144,
-    "research_axiom_declarations": 2,
-    "proof_placeholders": 0
+    "modules": [
+      "Frontdoor",
+      "Frontdoor.AlphabetEdge",
+      "Frontdoor.AnchorBridge",
+      "Frontdoor.ArithmeticClosure",
+      "Frontdoor.Assembly",
+      "Frontdoor.Certificates",
+      "Frontdoor.ClippingCriterionEdge",
+      "Frontdoor.CodingMeasureEdge",
+      "Frontdoor.ConcreteAdmission",
+      "Frontdoor.ConcreteScaleBalance",
+      "Frontdoor.ConcreteScaleLimit",
+      "Frontdoor.ConcreteSystem",
+      "Frontdoor.CountingEdge",
+      "Frontdoor.CubicGrowthEdge",
+      "Frontdoor.CubicLogErrorEdge",
+      "Frontdoor.Definitions",
+      "Frontdoor.DenominatorEdge",
+      "Frontdoor.DimensionClosure",
+      "Frontdoor.DimensionOrder",
+      "Frontdoor.EventualClippingEdge",
+      "Frontdoor.FiniteCoverEdge",
+      "Frontdoor.FrostmanMeasureEdge",
+      "Frontdoor.FrostmanScaleEdge",
+      "Frontdoor.GeneralSystem",
+      "Frontdoor.GeometricGrowthEdge",
+      "Frontdoor.GeometryContracts",
+      "Frontdoor.IntegerWitness",
+      "Frontdoor.InteriorWeightEdge",
+      "Frontdoor.LocalizationEdge",
+      "Frontdoor.NativeArithmetic",
+      "Frontdoor.NativeCodingMeasure",
+      "Frontdoor.NativeHausdorffLower",
+      "Frontdoor.NativeHausdorffUpper",
+      "Frontdoor.NativeTopology",
+      "Frontdoor.PerfectCardinality",
+      "Frontdoor.PrefixEdge",
+      "Frontdoor.PrefixGridEdge",
+      "Frontdoor.PrefixSeparationEdge",
+      "Frontdoor.ProjectAssembly",
+      "Frontdoor.ProjectClosure",
+      "Frontdoor.ProjectInputs",
+      "Frontdoor.ResidualBridge",
+      "Frontdoor.RoundingErrorEdge",
+      "Frontdoor.ScaleBalanceEdge",
+      "Frontdoor.ScaleLimitEdge",
+      "Frontdoor.VariableTailEdge",
+      "Frontdoor.WeightAdmissionEdge",
+      "Frontdoor.WorkCheck"
+    ],
+    "imports": {
+      "Frontdoor": [
+        "Frontdoor.ProjectClosure",
+        "Frontdoor.ConcreteScaleLimit",
+        "Frontdoor.PrefixEdge"
+      ],
+      "Frontdoor.AlphabetEdge": [
+        "Frontdoor.Definitions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Algebra.Order.Floor.Semiring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "Frontdoor.AnchorBridge": [
+        "Frontdoor.DenominatorEdge",
+        "Intermediate.Bridge10",
+        "Mathlib.Topology.Algebra.InfiniteSum.NatInt"
+      ],
+      "Frontdoor.ArithmeticClosure": [
+        "Frontdoor.Certificates",
+        "Frontdoor.IntegerWitness"
+      ],
+      "Frontdoor.Assembly": [
+        "Frontdoor.ArithmeticClosure",
+        "Frontdoor.DimensionClosure",
+        "Frontdoor.PerfectCardinality",
+        "Frontdoor.GeometryContracts"
+      ],
+      "Frontdoor.Certificates": [
+        "Frontdoor.Definitions"
+      ],
+      "Frontdoor.ClippingCriterionEdge": [
+        "Frontdoor.CubicGrowthEdge",
+        "Frontdoor.AlphabetEdge"
+      ],
+      "Frontdoor.CodingMeasureEdge": [
+        "Frontdoor.NativeTopology",
+        "Frontdoor.FiniteCoverEdge",
+        "Frontdoor.CountingEdge",
+        "Mathlib.Data.ENNReal.BigOperators",
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Basic",
+        "Mathlib.MeasureTheory.MeasurableSpace.Instances",
+        "Mathlib.Probability.Distributions.Uniform",
+        "Mathlib.Probability.ProductMeasure"
+      ],
+      "Frontdoor.ConcreteAdmission": [
+        "Frontdoor.ConcreteSystem",
+        "Frontdoor.CubicGrowthEdge",
+        "Frontdoor.WeightAdmissionEdge"
+      ],
+      "Frontdoor.ConcreteScaleBalance": [
+        "Frontdoor.CubicLogErrorEdge",
+        "Frontdoor.RoundingErrorEdge",
+        "Frontdoor.ScaleBalanceEdge",
+        "Frontdoor.ConcreteSystem"
+      ],
+      "Frontdoor.ConcreteScaleLimit": [
+        "Frontdoor.CubicLogErrorEdge",
+        "Frontdoor.RoundingErrorEdge",
+        "Frontdoor.ScaleLimitEdge"
+      ],
+      "Frontdoor.ConcreteSystem": [
+        "Frontdoor.ProjectInputs",
+        "Frontdoor.GeometryContracts"
+      ],
+      "Frontdoor.CountingEdge": [
+        "Frontdoor.GeometryContracts",
+        "Frontdoor.CubicGrowthEdge",
+        "Frontdoor.AlphabetEdge",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Topology.Algebra.InfiniteSum.NatInt"
+      ],
+      "Frontdoor.CubicGrowthEdge": [
+        "Frontdoor.DenominatorEdge",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "Frontdoor.CubicLogErrorEdge": [
+        "Frontdoor.CountingEdge",
+        "Frontdoor.GeometricGrowthEdge",
+        "Frontdoor.ClippingCriterionEdge",
+        "Mathlib.Topology.Algebra.InfiniteSum.Ring"
+      ],
+      "Frontdoor.Definitions": [
+        "Mathlib.NumberTheory.Real.Irrational",
+        "Mathlib.Topology.MetricSpace.HausdorffDimension",
+        "Mathlib.Topology.MetricSpace.Perfect",
+        "Mathlib.Analysis.Real.Cardinality"
+      ],
+      "Frontdoor.DenominatorEdge": [
+        "Frontdoor.Definitions",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "Frontdoor.DimensionClosure": [
+        "Frontdoor.Definitions",
+        "Frontdoor.DimensionOrder",
+        "Mathlib.Data.ENNReal.Real"
+      ],
+      "Frontdoor.DimensionOrder": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "Frontdoor.EventualClippingEdge": [
+        "Frontdoor.ClippingCriterionEdge",
+        "Frontdoor.GeometricGrowthEdge",
+        "Frontdoor.InteriorWeightEdge",
+        "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+        "Mathlib.Tactic.Ring"
+      ],
+      "Frontdoor.FiniteCoverEdge": [
+        "Frontdoor.VariableTailEdge",
+        "Frontdoor.GeometryContracts",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Topology.Instances.ENNReal.Lemmas"
+      ],
+      "Frontdoor.FrostmanMeasureEdge": [
+        "Frontdoor.FrostmanScaleEdge"
+      ],
+      "Frontdoor.FrostmanScaleEdge": [
+        "Frontdoor.NativeHausdorffUpper",
+        "Mathlib.Data.Nat.Find"
+      ],
+      "Frontdoor.GeneralSystem": [
+        "Frontdoor.Definitions"
+      ],
+      "Frontdoor.GeometricGrowthEdge": [
+        "Frontdoor.CubicGrowthEdge",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecificLimits.Normed"
+      ],
+      "Frontdoor.GeometryContracts": [
+        "Frontdoor.Definitions"
+      ],
+      "Frontdoor.IntegerWitness": [
+        "Intermediate.Edge01",
+        "Mathlib.Algebra.Order.Archimedean.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "Frontdoor.InteriorWeightEdge": [
+        "Frontdoor.AlphabetEdge",
+        "Frontdoor.DenominatorEdge",
+        "Frontdoor.GeometryContracts"
+      ],
+      "Frontdoor.LocalizationEdge": [
+        "Frontdoor.DenominatorEdge",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "Frontdoor.NativeArithmetic": [
+        "Frontdoor.VariableTailEdge",
+        "Frontdoor.ArithmeticClosure",
+        "Frontdoor.AnchorBridge",
+        "Frontdoor.LocalizationEdge"
+      ],
+      "Frontdoor.NativeCodingMeasure": [
+        "Frontdoor.CodingMeasureEdge",
+        "Frontdoor.PrefixGridEdge"
+      ],
+      "Frontdoor.NativeHausdorffLower": [
+        "Frontdoor.FrostmanMeasureEdge",
+        "Frontdoor.NativeCodingMeasure"
+      ],
+      "Frontdoor.NativeHausdorffUpper": [
+        "Frontdoor.FiniteCoverEdge",
+        "Frontdoor.ConcreteScaleLimit",
+        "Mathlib.MeasureTheory.Measure.Hausdorff"
+      ],
+      "Frontdoor.NativeTopology": [
+        "Frontdoor.VariableTailEdge",
+        "Frontdoor.Certificates",
+        "Mathlib.Analysis.Normed.Group.FunctionSeries",
+        "Mathlib.Topology.Algebra.InfiniteSum.Group",
+        "Mathlib.Topology.Compactness.Compact",
+        "Mathlib.Topology.Instances.Nat",
+        "Mathlib.Topology.Perfect"
+      ],
+      "Frontdoor.PerfectCardinality": [
+        "Mathlib.Topology.MetricSpace.Perfect",
+        "Mathlib.Analysis.Real.Cardinality"
+      ],
+      "Frontdoor.PrefixEdge": [
+        "Frontdoor.DenominatorEdge"
+      ],
+      "Frontdoor.PrefixGridEdge": [
+        "Frontdoor.PrefixSeparationEdge",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Order.Interval.Finset.Nat"
+      ],
+      "Frontdoor.PrefixSeparationEdge": [
+        "Frontdoor.FiniteCoverEdge"
+      ],
+      "Frontdoor.ProjectAssembly": [
+        "Frontdoor.Assembly",
+        "Frontdoor.ResidualBridge",
+        "Frontdoor.ConcreteAdmission",
+        "Frontdoor.NativeTopology",
+        "Frontdoor.NativeHausdorffLower"
+      ],
+      "Frontdoor.ProjectClosure": [
+        "Frontdoor.ProjectAssembly",
+        "Frontdoor.ConcreteScaleBalance"
+      ],
+      "Frontdoor.ProjectInputs": [
+        "Frontdoor.GeneralSystem"
+      ],
+      "Frontdoor.ResidualBridge": [
+        "Frontdoor.NativeArithmetic"
+      ],
+      "Frontdoor.RoundingErrorEdge": [
+        "Frontdoor.CountingEdge",
+        "Frontdoor.InteriorWeightEdge",
+        "Frontdoor.GeometricGrowthEdge",
+        "Frontdoor.ClippingCriterionEdge",
+        "Frontdoor.EventualClippingEdge"
+      ],
+      "Frontdoor.ScaleBalanceEdge": [
+        "Frontdoor.GeometryContracts",
+        "Frontdoor.AlphabetEdge",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring"
+      ],
+      "Frontdoor.ScaleLimitEdge": [
+        "Frontdoor.CountingEdge",
+        "Frontdoor.ScaleBalanceEdge"
+      ],
+      "Frontdoor.VariableTailEdge": [
+        "Frontdoor.PrefixEdge",
+        "Frontdoor.GeometricGrowthEdge",
+        "Frontdoor.WeightAdmissionEdge",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+        "Mathlib.Topology.Algebra.InfiniteSum.Order",
+        "Mathlib.Topology.Algebra.InfiniteSum.Ring"
+      ],
+      "Frontdoor.WeightAdmissionEdge": [
+        "Frontdoor.AlphabetEdge",
+        "Frontdoor.DenominatorEdge",
+        "Mathlib.Order.Monotone.Basic"
+      ],
+      "Frontdoor.WorkCheck": [
+        "Frontdoor"
+      ]
+    },
+    "theorem_bodies": 222,
+    "axiom_declarations": [
+      {
+        "module": "Frontdoor.ProjectInputs",
+        "name": "AX_GENERAL_WITNESSED_FRONTIER_CORE"
+      },
+      {
+        "module": "Frontdoor.ProjectInputs",
+        "name": "AX_FRONTIER_CRITICAL_MEASURE"
+      }
+    ],
+    "research_axiom_references_outside_declarations": [],
+    "proof_placeholders": [],
+    "internal_import_graph_acyclic": true,
+    "workcheck_reachable_modules": [
+      "Frontdoor",
+      "Frontdoor.AlphabetEdge",
+      "Frontdoor.AnchorBridge",
+      "Frontdoor.ArithmeticClosure",
+      "Frontdoor.Assembly",
+      "Frontdoor.Certificates",
+      "Frontdoor.ClippingCriterionEdge",
+      "Frontdoor.CodingMeasureEdge",
+      "Frontdoor.ConcreteAdmission",
+      "Frontdoor.ConcreteScaleBalance",
+      "Frontdoor.ConcreteScaleLimit",
+      "Frontdoor.ConcreteSystem",
+      "Frontdoor.CountingEdge",
+      "Frontdoor.CubicGrowthEdge",
+      "Frontdoor.CubicLogErrorEdge",
+      "Frontdoor.Definitions",
+      "Frontdoor.DenominatorEdge",
+      "Frontdoor.DimensionClosure",
+      "Frontdoor.DimensionOrder",
+      "Frontdoor.EventualClippingEdge",
+      "Frontdoor.FiniteCoverEdge",
+      "Frontdoor.FrostmanMeasureEdge",
+      "Frontdoor.FrostmanScaleEdge",
+      "Frontdoor.GeneralSystem",
+      "Frontdoor.GeometricGrowthEdge",
+      "Frontdoor.GeometryContracts",
+      "Frontdoor.IntegerWitness",
+      "Frontdoor.InteriorWeightEdge",
+      "Frontdoor.LocalizationEdge",
+      "Frontdoor.NativeArithmetic",
+      "Frontdoor.NativeCodingMeasure",
+      "Frontdoor.NativeHausdorffLower",
+      "Frontdoor.NativeHausdorffUpper",
+      "Frontdoor.NativeTopology",
+      "Frontdoor.PerfectCardinality",
+      "Frontdoor.PrefixEdge",
+      "Frontdoor.PrefixGridEdge",
+      "Frontdoor.PrefixSeparationEdge",
+      "Frontdoor.ProjectAssembly",
+      "Frontdoor.ProjectClosure",
+      "Frontdoor.ProjectInputs",
+      "Frontdoor.ResidualBridge",
+      "Frontdoor.RoundingErrorEdge",
+      "Frontdoor.ScaleBalanceEdge",
+      "Frontdoor.ScaleLimitEdge",
+      "Frontdoor.VariableTailEdge",
+      "Frontdoor.WeightAdmissionEdge",
+      "Frontdoor.WorkCheck"
+    ]
   },
-  "admission_record": "FRONTDOOR_ADMISSION.json",
-  "next_edges": [
+  "historical_research_axioms": [
     {
-      "id": "frontdoor-edge-location-20261206-r2-e05",
-      "target": "+Frontdoor.LocalizationEdge:leanArts",
-      "worker": "leaner-e-05",
-      "module": "Frontdoor.LocalizationEdge"
+      "module": "Frontdoor.ProjectInputs",
+      "name": "AX_GENERAL_WITNESSED_FRONTIER_CORE",
+      "used_by_native_endpoint": false
     },
     {
-      "id": "frontdoor-edge-system-20261206-r1-e09",
-      "target": "+Frontdoor.ConcreteSystem:leanArts",
-      "worker": "leaner-e-09",
-      "module": "Frontdoor.ConcreteSystem"
-    },
-    {
-      "id": "frontdoor-edge-clipcriterion-20261206-r1-e05",
-      "target": "+Frontdoor.ClippingCriterionEdge:leanArts",
-      "worker": "leaner-e-05",
-      "module": "Frontdoor.ClippingCriterionEdge"
-    },
-    {
-      "id": "frontdoor-edge-geometric-20261206-r1-e09",
-      "target": "+Frontdoor.GeometricGrowthEdge:leanArts",
-      "worker": "leaner-e-09",
-      "module": "Frontdoor.GeometricGrowthEdge"
-    },
-    {
-      "id": "frontdoor-edge-counting-20261206-r1-e05",
-      "target": "+Frontdoor.CountingEdge:leanArts",
-      "worker": "leaner-e-05",
-      "module": "Frontdoor.CountingEdge"
-    },
-    {
-      "id": "frontdoor-edge-interiorweights-20261206-r1-e09",
-      "target": "+Frontdoor.InteriorWeightEdge:leanArts",
-      "worker": "leaner-e-09",
-      "module": "Frontdoor.InteriorWeightEdge"
-    },
-    {
-      "id": "frontdoor-edge-scalebalance-20261206-r1-e05",
-      "target": "+Frontdoor.ScaleBalanceEdge:leanArts",
-      "worker": "leaner-e-05",
-      "module": "Frontdoor.ScaleBalanceEdge"
-    },
-    {
-      "id": "frontdoor-edge-certificates-20261206-r1-e09",
-      "target": "+Frontdoor.Certificates:leanArts",
-      "worker": "leaner-e-09",
-      "module": "Frontdoor.Certificates"
+      "module": "Frontdoor.ProjectInputs",
+      "name": "AX_FRONTIER_CRITICAL_MEASURE",
+      "used_by_native_endpoint": false
     }
   ],
+  "transitive_axiom_inspection": {
+    "job": 146243562511,
+    "run": "47700591045",
+    "request": "frontdoor-workcheck-20261206-r1-e05",
+    "source_commit": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+    "worker": "leaner-e-05",
+    "native_terminal_utc": "2026-12-06T20:56:20.178092+00:00",
+    "declarations": [
+      {
+        "name": "NumberTheory.Frontdoor.frontdoor_native",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exact_output": "'NumberTheory.Frontdoor.frontdoor_native' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "name": "NumberTheory.Frontdoor.frontdoor_of_project_axioms",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exact_output": "'NumberTheory.Frontdoor.frontdoor_of_project_axioms' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "name": "NumberTheory.Frontdoor.native_hausdorffMeasure_critical",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exact_output": "'NumberTheory.Frontdoor.native_hausdorffMeasure_critical' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "name": "NumberTheory.Frontdoor.family_location_irrational_of_variable_tail",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exact_output": "'NumberTheory.Frontdoor.family_location_irrational_of_variable_tail' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+      },
+      {
+        "name": "NumberTheory.Frontdoor.topologyCertificate_of_variable_tail",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exact_output": "'NumberTheory.Frontdoor.topologyCertificate_of_variable_tail' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      {
+        "name": "NumberTheory.Frontdoor.concrete_scale_product_limit",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "exact_output": "'NumberTheory.Frontdoor.concrete_scale_product_limit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    ],
+    "research_axioms_absent": true,
+    "sorryAx_absent": true,
+    "full_log_binding_verified": true
+  },
+  "admission_record": "FRONTDOOR_ADMISSION.json",
+  "proof_map": "FRONTDOOR_NATIVE.md",
   "admission_rules": {
-    "edges_before_bridges": true,
+    "edges_before_dependent_bridges": true,
     "matching_dependency_evidence_required": true,
-    "no_ci_github_state_polling": true,
+    "assigned_workers": [
+      "leaner-e-05",
+      "leaner-e-09"
+    ],
+    "polling_authorized_by_user": true,
+    "minimum_poll_interval_seconds": 30,
     "local_lean_execution": false,
     "local_kernel_audits": false,
     "explicit_hashing": false
   },
-  "evidence_scope": "Prepared source is not a native work pass; a work pass is not final certification, database admission, or binary publication."
+  "evidence_scope": "Native work-check closure and transitive axiom inspection; not provider final certification, database admission, or binary publication."
 }
