@@ -1,0 +1,26 @@
+{
+  "schema": "native-olean-mirror-v1",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.NativeImports:leanArts",
+  "module": "LanglandsAssembly.NativeImports",
+  "hide": [
+    "LanglandsAssembly.lean",
+    "LanglandsAssembly"
+  ],
+  "declarations": [
+    "LanglandsAssembly.NativeImports.GRAND_RH_FORMAL_PROPERTIES",
+    "LanglandsAssembly.NativeImports.DEDEKIND_TO_GRAND_RH_PLUS",
+    "LanglandsAssembly.NativeImports.arithmeticFormalPropertiesOfGrandRHPlus",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_FINITE_ARITHMETIC_BOUND",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_GLOBAL_LOCAL_PLSI_CONSERVATION",
+    "LanglandsAssembly.NativeImports.GLOBAL_LOCAL_PLSI_IFF_GRAND_RH_AND_RAMANUJAN",
+    "LanglandsAssembly.NativeImports.DEDEKIND_TO_UNIVERSAL_GRAND_FORMAL_PROPERTIES",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_UNIVERSAL_RH_PLUS",
+    "LanglandsAssembly.NativeImports.DEDEKIND_ROUTE_CERTIFICATE",
+    "LanglandsAssembly.NativeImports.DEDEKIND_ROUTE_FULL_EQUIVALENCE_CHAIN",
+    "LanglandsAssembly.NativeImports.DIRICHLET_GRH_CLOSURE_ATLAS",
+    "LanglandsAssembly.NativeImports.RH_IFF_PRIMITIVE_DIRICHLET_GRH",
+    "LanglandsAssembly.NativeImports.GENERALIZED_CAYLEY_LIFT_OF_HVR_PROPAGATION"
+  ],
+  "completion_marker": "LANGLANDS_STRICT_SOURCE_FREE_OLEAN_MIRROR_PASS"
+}
