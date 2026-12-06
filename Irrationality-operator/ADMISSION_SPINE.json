@@ -2,7 +2,7 @@
   "schema": "irrationality-local-spine-v1",
   "source_branch": "main",
   "namespace": "IrrationalityOperator.Intermediate",
-  "source": "90544e9d27c95ad6648e8546d6faf2c19d0193e7",
+  "source": "be0fc3d4c0a4992284678a83eb93f124cfe74c8f",
   "workers": [
     "leaner-e-05",
     "leaner-e-09"
@@ -15,7 +15,9 @@
     "E05",
     "E06",
     "E07",
-    "E08"
+    "E08",
+    "E09",
+    "E10"
   ],
   "bridges": {
     "B01": [
@@ -45,6 +47,14 @@
     "B07": [
       "B03",
       "B06"
+    ],
+    "B08": [
+      "E09",
+      "B07"
+    ],
+    "B09": [
+      "E10",
+      "B08"
     ]
   },
   "edge_before_bridge": true,
@@ -154,6 +164,70 @@
         "leaner-e-05"
       ],
       "scheduler_commit": "abd1bdd967c687793bce7b832d042556affdc16e"
+    },
+    {
+      "order": 9,
+      "kind": "edges",
+      "nodes": [
+        "E09",
+        "E10"
+      ],
+      "source": "ade833873a8227a2acebab340048cd5891ded853",
+      "workers": [
+        "leaner-e-05",
+        "leaner-e-09"
+      ],
+      "scheduler_commit": "8b1fbda77cc6ffe7018d23e899298720d33eb277"
+    },
+    {
+      "order": 10,
+      "kind": "edge_correction",
+      "nodes": [
+        "E09"
+      ],
+      "source": "266ccea12ebe0bd67834c7c34b8bdba690ff2d8c",
+      "workers": [
+        "leaner-e-05"
+      ],
+      "scheduler_commit": "b98dae763bc87891c0a077a99cf3abdfaa9529d8",
+      "reason": "Normalize the indexed constant-one positivity goal instead of decide."
+    },
+    {
+      "order": 11,
+      "kind": "bridge",
+      "nodes": [
+        "B08"
+      ],
+      "source": "266ccea12ebe0bd67834c7c34b8bdba690ff2d8c",
+      "workers": [
+        "leaner-e-05"
+      ],
+      "scheduler_commit": "cf2dd26cfce87561d3afe20cd1c46dbd74337418"
+    },
+    {
+      "order": 12,
+      "kind": "bridge_correction",
+      "nodes": [
+        "B08"
+      ],
+      "source": "be0fc3d4c0a4992284678a83eb93f124cfe74c8f",
+      "workers": [
+        "leaner-e-05"
+      ],
+      "scheduler_commit": "6b78460eb011c682015063ff0888a5afead0cd13",
+      "reason": "Use an explicit equality of weight functions before specializing the family theorem."
+    },
+    {
+      "order": 13,
+      "kind": "bridge",
+      "nodes": [
+        "B09"
+      ],
+      "source": "be0fc3d4c0a4992284678a83eb93f124cfe74c8f",
+      "workers": [
+        "leaner-e-09"
+      ],
+      "scheduler_commit": "fbd0de20b6982b1b7fe7e0bc420069767386228e"
     }
   ],
   "native_concurrency": {
@@ -282,6 +356,58 @@
       "source_commit": "90544e9d27c95ad6648e8546d6faf2c19d0193e7",
       "request_id": "irrationality-bridge-07-90544e9d-e05-r1",
       "evidence_url": "https://github.com/randogelist/test/actions/runs/47659711987/job/146114263576"
+    },
+    "E09": {
+      "kind": "edge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Edge09:leanArts",
+      "source_commit": "266ccea12ebe0bd67834c7c34b8bdba690ff2d8c",
+      "request_id": "irrationality-edge-09-266ccea1-e05-r2",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47661882378/job/146121087653"
+    },
+    "E10": {
+      "kind": "edge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Edge10:leanArts",
+      "source_commit": "ade833873a8227a2acebab340048cd5891ded853",
+      "request_id": "irrationality-edge-10-ade83387-e09-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47661634601/job/146120310936"
+    },
+    "B08": {
+      "kind": "bridge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Bridge08:leanArts",
+      "source_commit": "be0fc3d4c0a4992284678a83eb93f124cfe74c8f",
+      "request_id": "irrationality-bridge-08-be0fc3d4-e05-r2",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47662343281/job/146122541982"
+    },
+    "B09": {
+      "kind": "bridge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Bridge09:leanArts",
+      "source_commit": "be0fc3d4c0a4992284678a83eb93f124cfe74c8f",
+      "request_id": "irrationality-bridge-09-be0fc3d4-e09-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47662586218/job/146123312634"
     }
+  },
+  "family_source": "90544e9d27c95ad6648e8546d6faf2c19d0193e7",
+  "local_targets": {
+    "family": {
+      "endpoint": "B07_lacunary_irrational_iff_cofinal_support",
+      "edges": 8,
+      "bridges": 7,
+      "completed": true
+    },
+    "concrete_cubic_witness": {
+      "endpoint": "B09_ternary_concrete_irrational_witness",
+      "new_edges": 2,
+      "new_bridges": 2,
+      "completed": true
+    }
+  },
+  "counts": {
+    "edges": 10,
+    "bridges": 9,
+    "open_bridges": 0
   }
 }

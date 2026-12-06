@@ -1,0 +1,53 @@
+{
+  "parameters": {
+    "b": 2,
+    "d": 3,
+    "c": 1,
+    "e": 1,
+    "w_j": 1
+  },
+  "rows": [
+    {
+      "n": 0,
+      "p_n": 1,
+      "q_n": 3,
+      "linear_form_upper_bound": "3/4",
+      "excluded_denominators_through": 1
+    },
+    {
+      "n": 1,
+      "p_n": 4,
+      "q_n": 9,
+      "linear_form_upper_bound": "3/64",
+      "excluded_denominators_through": 21
+    },
+    {
+      "n": 2,
+      "p_n": 229,
+      "q_n": 513,
+      "linear_form_upper_bound": "3/262144",
+      "excluded_denominators_through": 87381
+    },
+    {
+      "n": 3,
+      "p_n": 59913958,
+      "q_n": 134217729,
+      "linear_form_upper_bound": "3/18014398509481984",
+      "excluded_denominators_through": 6004799503160661
+    },
+    {
+      "n": 4,
+      "p_n": 1079313907650850932799207,
+      "q_n": 2417851639229258349412353,
+      "linear_form_upper_bound": "3/5846006549323611672814739330865132078623730171904",
+      "excluded_denominators_through": 1948668849774537224271579776955044026207910057301
+    }
+  ],
+  "rigorous_decimal_interval": {
+    "lower": "0.446393769633816408859071483106018317804597168347244806765811",
+    "upper": "0.446393769633816408859071483106018317804597168347244806765812",
+    "partial_sum_last_index": 4,
+    "tail_upper_bound": "1/7067388259113537318333190002971674063309935587502475832486424805170479104"
+  },
+  "calculation_scope": "Exact rational arithmetic for the displayed certificate; no Lean execution."
+}

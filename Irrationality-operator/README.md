@@ -1,9 +1,10 @@
 # Irrationality-operator
 
 Status: supporting research directory. The lacunary-family intermediate spine
-has native Lean work-check evidence; see FAMILY_CERTIFICATE.md and
-ADMISSION_EVIDENCE.json for the exact theorem, hypotheses and current results.
-Final certification and database admission are separate.
+and its concrete cubic specialization have source and native work-check records.
+See FAMILY_CERTIFICATE.md, CONCRETE_WITNESS.md and ADMISSION_EVIDENCE.json for
+the exact statements and current evidence. Final certification and database
+admission are separate.
 
 This is a supporting research directory. It does not change the frozen
 MMSM project goal in ../PROJECT_GOAL.txt or the native execution contract.
@@ -46,6 +47,26 @@ This is a conditional criterion, not a proof of irrationality for actual
 Dirichlet-zero spectral resolvents. Denominator admission for those
 independently defined values remains open.
 
+## Concrete cubic specialization
+
+The explicit value
+
+    alpha = sum_(j >= 0) 1/(2^(3^j)+1)
+
+has integer approximants with
+
+    a_n = 2^(3^n), q_n = a_n+1,
+    p_0 = 1, p_(n+1) = (a_n^2-a_n+1)*p_n+1,
+    0 < q_n*alpha-p_n <= 3/4^(3^n).
+
+Intermediate.Bridge08 specializes the complete family theorem to alpha.
+Intermediate.Bridge09 supplies the explicit all-index residual bounds and
+combines them with irrationality. See [CONCRETE_WITNESS.md](CONCRETE_WITNESS.md)
+for the exact statement, numerical certificate, and evidence. The denominator
+recurrence uses a^3+1=(a+1)(a^2-a+1). This constructed value is a concrete
+specialization; the independently defined AHVR denominator target above remains
+its own research endpoint.
+
 ## Benchmark: constructed dyadic spectrum
 
 For an integer p >= 2, the positive trace-class diagonal operator with
@@ -67,5 +88,6 @@ original AHVR zero spectrum.
 
 The package's independent intermediate targets are registered in lakefile.toml.
 The original conditional FamilyCertificate target remains available; the
-complete family assembly is Intermediate.Bridge07. See INTERMEDIATE_ADMISSION.md
+complete family assembly is Intermediate.Bridge07 and its concrete witness
+extension is Intermediate.Bridge09. See INTERMEDIATE_ADMISSION.md
 for edge-first, bridge-second ordering and the workers 05/09 submission record.
