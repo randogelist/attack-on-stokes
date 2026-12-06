@@ -6,6 +6,7 @@ import Mathlib.Algebra.Divisibility.Basic
 import Mathlib.Analysis.PSeries
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import OddZetaConditional.Zeta3Native.BeukersSource.Bound
+import OddZetaConditional.Zeta3Native.BeukersKernel
 import OddZetaConditional.Zeta3Native.BeukersSource.LegendrePoly
 import OddZetaConditional.Zeta3Native.BeukersSource.LinearForm
 import Lean.Elab.Tactic.NormCast
@@ -23,13 +24,17 @@ import Mathlib.Tactic.Tauto
 import Mathlib.Tactic.Use
 
 /-!
-# Retained Beukers analytic and integrality proof bodies
+# Beukers transfer and integrality with native kernel estimates
 
 Source: `ahhwuhu/zeta_3_irrational` at
 `e8785315a01c8fbcddaa0fc03b3c8b29a61bc1f1`, `Zeta3Irrational/Basic.lean`.
-The original authors' analytic and integrality arguments through `JJ_upper`
-are retained; power divisibility uses the elementary native lemma, and the two
-scalar series lemmas use Mathlib's native p-series criterion.
+The original authors' integral transfer and integrality arguments are retained.
+The higher triple-integral integrability, positivity and geometric upper bounds
+are now supplied by the independently proved native weighted-kernel module;
+its only retained analytic inputs are the base-mass identities from `Integral`
+and the algebraic kernel bound from `Bound`. Power divisibility uses the
+elementary native lemma, and the two scalar series lemmas use Mathlib's native
+p-series criterion.
 The subsequent prime-counting/PNT and irrationality tail is omitted; the checked
 native psi/LCM spine supplies that part from the selected AHVRPNT input.
 This source port declares no axiom and awaits its assigned-worker check.
@@ -120,125 +125,18 @@ lemma pos_aux (x : ℝ × ℝ × ℝ) (hx : (0 < x.1 ∧ x.1 < 1) ∧ (0 < x.2.1
 
 lemma JJENN_upper (n : ℕ) : JJENN n ≤
     ENNReal.ofReal (2 * (1 / 24) ^ n * ∑' n : ℕ , 1 / ((n : ℝ) + 1) ^ 3) := by
-  calc
-  _ ≤ ∫⁻ (x : ℝ × ℝ × ℝ) in Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1,
-    ENNReal.ofReal ((1 / 24) ^ n / (1 - (1 - x.2.1 * x.2.2) * x.1)) := by
-    rw [JJENN, ← MeasureTheory.lintegral_indicator (by measurability),
-        ← MeasureTheory.lintegral_indicator (by measurability)]
-    apply MeasureTheory.lintegral_mono
-    intro x
-    rw [Set.indicator_apply, Set.indicator_apply]
-    by_cases h : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1
-    · simp only [h, ↓reduceIte]
-      simp only [Set.mem_prod, Set.mem_Ioo] at h
-      apply ENNReal.ofReal_le_ofReal
-      rw [div_le_div_iff_of_pos_right]
-      · apply pow_le_pow_left₀
-        · apply div_nonneg
-          · apply mul_nonneg _ (by linarith)
-            apply mul_nonneg _ (by linarith)
-            apply mul_nonneg _ (by linarith)
-            apply mul_nonneg _ (by linarith)
-            apply mul_nonneg (by linarith) (by linarith)
-          · linarith [pos_aux x h]
-        · suffices x.2.1 * (1 - x.2.1) * x.2.2 * (1 - x.2.2) * x.1 * (1 - x.1) /
-            (1 - (1 - x.2.1 * x.2.2) * x.1) < (1 / 24 : ℝ)by linarith
-          apply bound' <;> linarith
-      · exact pos_aux x h
-    · simp only [h, ↓reduceIte, le_refl]
-  _ = ENNReal.ofReal ((1 / 24) ^ n) * ∫⁻ (x : ℝ × ℝ × ℝ) in Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1,
-    ENNReal.ofReal (1 / (1 - (1 - x.2.1 * x.2.2) * x.1)) := by
-    rw [← MeasureTheory.lintegral_const_mul]
-    · rw [← MeasureTheory.lintegral_indicator (by measurability),
-        ← MeasureTheory.lintegral_indicator (by measurability)]
-      congr
-      ext x
-      rw [Set.indicator_apply, Set.indicator_apply]
-      by_cases h : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1
-      · simp only [h, ↓reduceIte]
-        rw [← ENNReal.ofReal_mul, ← mul_one_div]
-        apply pow_nonneg (by norm_num)
-      · simp only [h, ↓reduceIte]
-    · apply Measurable.ennreal_ofReal
-      apply Measurable.const_div
-      apply Measurable.const_sub
-      apply Measurable.mul _ measurable_fst
-      apply Measurable.const_sub
-      apply Measurable.mul
-      apply Measurable.comp' measurable_fst measurable_snd
-      apply Measurable.comp' measurable_snd measurable_snd
-  _ = ENNReal.ofReal (2 * (1 / 24) ^ n * ∑' n : ℕ , 1 / ((n : ℝ) + 1) ^ 3) := by
-    have h := JENN_eq_triple 0 0
-    simp only [pow_zero, mul_one] at h
-    rw [← h, J_ENN_rr]
-    simp only [one_div, inv_pow, zero_lt_one, Finset.Icc_eq_empty_of_lt, Finset.sum_empty, mul_zero,
-      sub_zero]
-    rw [← ENNReal.ofReal_mul (by norm_num), ← mul_assoc]
-    nth_rw 2 [mul_comm]
+  simpa only [JJENN, Zeta3Native.BeukersKernel.cubeMeasure,
+    Zeta3Native.BeukersKernel.cube, Zeta3Native.BeukersKernel.kernel,
+    Zeta3Native.BeukersKernel.weight, Zeta3Native.BeukersKernel.denominator,
+    mul_one_div] using Zeta3Native.BeukersKernel.lintegral_moment_upper n
 
 lemma integrableOn_JJ' (n : ℕ) : MeasureTheory.Integrable (fun (x : ℝ × ℝ × ℝ) ↦
     (x.2.1 * (1 - x.2.1) * x.2.2 * (1 - x.2.2) * x.1 * (1 - x.1) / (1 - (1 - x.2.1 * x.2.2) * x.1)) ^ n /
     (1 - (1 - x.2.1 * x.2.2) * x.1)) (MeasureTheory.volume.restrict (Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1)) := by
-  rw [MeasureTheory.Integrable]
-  constructor
-  · apply AEMeasurable.aestronglyMeasurable
-    rw [← aemeasurable_indicator_iff (by measurability)]
-    apply AEMeasurable.indicator _ (by measurability)
-    apply AEMeasurable.div
-    · apply AEMeasurable.pow_const
-      apply AEMeasurable.div
-      · apply AEMeasurable.mul _ (AEMeasurable.const_sub (AEMeasurable.fst (f := id) aemeasurable_id) _)
-        apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
-        apply AEMeasurable.mul _ (AEMeasurable.const_sub ((measurable_snd.comp measurable_snd).aemeasurable) _)
-        apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
-        apply AEMeasurable.mul _ (AEMeasurable.const_sub ((measurable_fst.comp measurable_snd).aemeasurable) _)
-        exact ((measurable_fst.comp measurable_snd).aemeasurable)
-      · apply AEMeasurable.const_sub
-        apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
-        apply AEMeasurable.const_sub
-        apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
-        exact ((measurable_fst.comp measurable_snd).aemeasurable)
-    · apply AEMeasurable.const_sub
-      apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
-      apply AEMeasurable.const_sub
-      apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
-      exact ((measurable_fst.comp measurable_snd).aemeasurable)
-  · rw [MeasureTheory.hasFiniteIntegral_iff_norm]
-    set k := _
-    change k < ⊤
-    have : k = JJENN n := by
-      simp only [k, JJENN]
-      rw [← MeasureTheory.lintegral_indicator (by measurability),
-        ← MeasureTheory.lintegral_indicator (by measurability)]
-      congr
-      ext x
-      rw [Set.indicator_apply, Set.indicator_apply]
-      by_cases hx : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1
-      · simp only [hx, ↓reduceIte, norm_mul, norm_div, norm_neg, Real.norm_eq_abs, norm_pow]
-        simp only [Set.mem_prod, Set.mem_Ioo] at hx
-        rw [ENNReal.ofReal_eq_ofReal_iff]
-        · congr 3
-          · rw [abs_eq_self.2, abs_eq_self.2, abs_eq_self.2, abs_eq_self.2, abs_eq_self.2,
-              abs_eq_self.2] <;> nlinarith
-          · simp only [abs_eq_self, sub_nonneg]
-            apply mul_le_one₀ (by nlinarith) (by linarith) (by linarith)
-          · simp only [abs_eq_self, sub_nonneg]
-            apply mul_le_one₀ (by nlinarith) (by linarith) (by linarith)
-        · positivity
-        · apply div_nonneg
-          · apply pow_nonneg
-            apply div_nonneg
-            · apply mul_nonneg _ (by linarith)
-              apply mul_nonneg _ (by linarith)
-              apply mul_nonneg _ (by linarith)
-              apply mul_nonneg _ (by linarith)
-              apply mul_nonneg (by linarith) (by linarith)
-            · linarith [pos_aux x hx]
-          · linarith [pos_aux x hx]
-      · simp only [hx, ↓reduceIte]
-    rw [this]
-    apply LE.le.trans_lt (JJENN_upper n)
-    simp only [one_div, inv_pow, ENNReal.ofReal_lt_top]
+  simpa only [Zeta3Native.BeukersKernel.cubeMeasure,
+    Zeta3Native.BeukersKernel.cube, Zeta3Native.BeukersKernel.kernel,
+    Zeta3Native.BeukersKernel.weight, Zeta3Native.BeukersKernel.denominator,
+    mul_one_div] using Zeta3Native.BeukersKernel.integrable_moment n
 
 lemma shiftedLegendre_bound (n : ℕ) (x : ℝ) (hx : 0 < x ∧ x < 1) :
   |eval x (shiftedLegendre n)| ≤ ∑ x_1 ∈ Finset.range (n + 1), (n.choose x_1 : ℝ) * ((n + x_1).choose n) := by
@@ -991,69 +889,12 @@ theorem JJ_eq_form (n : ℕ) : JJ n = JJ' n := by
       exact integrableOn_JJ' n
 
 theorem JJ_pos (n : ℕ) : 0 < JJ n := by
-  rw [JJ_eq_form, JJ']
-  rw [MeasureTheory.integral_pos_iff_support_of_nonneg_ae]
-  · set F := _;
-    change 0 < MeasureTheory.volume.restrict _ (Function.support F)
-    have subset : Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ⊆ Function.support F := by
-      intro a ha
-      change F a ≠ 0
-      simp only [div_pow, ne_eq, _root_.div_eq_zero_iff, pow_eq_zero_iff', mul_eq_zero, not_or,
-        not_and, Decidable.not_not, F]
-      simp only [Set.mem_prod, Set.mem_Ioo] at ha
-      rcases ha with ⟨⟨hx0, hx1⟩, ⟨hy0, hy1⟩, hz0, hz1⟩
-      constructor
-      · constructor
-        · intro h
-          rcases h with (h | h); swap; nlinarith
-          rcases h with (h | h); swap; nlinarith
-          rcases h with (h | h); swap; nlinarith
-          rcases h with (h | h); swap; nlinarith
-          rcases h with (h | h) <;> nlinarith
-        · intro h
-          suffices ¬1 - (1 - a.2.1 * a.2.2) * a.1 = 0 by tauto
-          suffices 1 - (1 - a.2.1 * a.2.2) * a.1 > 0 by linarith
-          simp only [gt_iff_lt, sub_pos]
-          suffices (1 - a.2.1 * a.2.2) * a.1 < a.1 by linarith
-          rw [mul_lt_iff_lt_one_left]
-          · simp only [sub_lt_self_iff]
-            nlinarith
-          · exact hx0
-      · suffices 1 - (1 - a.2.1 * a.2.2) * a.1 > 0 by linarith
-        simp only [gt_iff_lt, sub_pos]
-        suffices (1 - a.2.1 * a.2.2) * a.1 < a.1 by linarith
-        rw [mul_lt_iff_lt_one_left]
-        · simp only [sub_lt_self_iff]
-          nlinarith
-        · exact hx0
-    rw [MeasureTheory.Measure.restrict_apply']
-    rw [Set.inter_eq_right.2 subset]
-    simp only [MeasureTheory.Measure.volume_eq_prod, MeasureTheory.Measure.prod_prod]
-    simp only [Real.volume_Ioo, sub_zero, ENNReal.ofReal_one, mul_one, zero_lt_one]
-    · measurability
-  · apply MeasureTheory.ae_nonneg_restrict_of_forall_setIntegral_nonneg_inter
-    · rw [MeasureTheory.IntegrableOn]
-      exact integrableOn_JJ' n
-    · rintro s hs -
-      apply MeasureTheory.setIntegral_nonneg (by measurability)
-      intro x hx
-      by_cases h : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1
-      · simp only [Set.mem_prod, Set.mem_Ioo] at h
-        apply div_nonneg
-        · apply pow_nonneg
-          apply div_nonneg
-          · apply mul_nonneg _ (by linarith)
-            apply mul_nonneg _ (by linarith)
-            apply mul_nonneg _ (by linarith)
-            apply mul_nonneg _ (by linarith)
-            apply mul_nonneg (by linarith) (by linarith)
-          · simp only [abs_eq_self, sub_nonneg]
-            apply mul_le_one₀ (by nlinarith) (by linarith) (by linarith)
-        · simp only [abs_eq_self, sub_nonneg]
-          apply mul_le_one₀ (by nlinarith) (by linarith) (by linarith)
-      · rw [Set.mem_inter_iff] at hx
-        tauto
-  · exact integrableOn_JJ' n
+  rw [JJ_eq_form]
+  simpa only [JJ', Zeta3Native.BeukersKernel.moment,
+    Zeta3Native.BeukersKernel.cubeMeasure, Zeta3Native.BeukersKernel.cube,
+    Zeta3Native.BeukersKernel.kernel, Zeta3Native.BeukersKernel.weight,
+    Zeta3Native.BeukersKernel.denominator, mul_one_div] using
+    Zeta3Native.BeukersKernel.moment_pos n
 
 lemma Summable_of_zeta_two' : Summable (fun (n : ℕ) ↦ 1 / ((n : ℝ) + 1) ^ 2) := by
   simpa only [Nat.cast_add, Nat.cast_one] using
@@ -1071,57 +912,11 @@ lemma zeta_3_pos : 0 < ∑' (n : ℕ), 1 / ((n : ℝ) + 1) ^ 3 := by
   · positivity
 
 theorem JJ_upper (n : ℕ) : JJ n ≤ 2 * (1 / 24) ^ n * ∑' n : ℕ , 1 / ((n : ℝ) + 1) ^ 3 := by
-  rw [JJ_eq_form, JJ', MeasureTheory.integral_eq_lintegral_of_nonneg_ae]
-  · trans (ENNReal.ofReal (2 * (1 / 24 : ℝ) ^ n * ∑' (n : ℕ), 1 / ((n : ℝ) + 1) ^ 3)).toReal
-    · apply ENNReal.toReal_mono
-      · exact ENNReal.ofReal_ne_top
-      · exact JJENN_upper n
-    · rw [ENNReal.toReal_ofReal]
-      apply mul_nonneg (by norm_num)
-      linarith [zeta_3_pos]
-  · apply MeasureTheory.ae_nonneg_restrict_of_forall_setIntegral_nonneg_inter
-    · rw [MeasureTheory.IntegrableOn]
-      exact integrableOn_JJ' n
-    · rintro s hs -
-      apply MeasureTheory.setIntegral_nonneg (by measurability)
-      intro x hx
-      by_cases h : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1
-      · simp only [Set.mem_prod, Set.mem_Ioo] at h
-        apply div_nonneg
-        · apply pow_nonneg
-          apply div_nonneg
-          · apply mul_nonneg _ (by linarith)
-            apply mul_nonneg _ (by linarith)
-            apply mul_nonneg _ (by linarith)
-            apply mul_nonneg _ (by linarith)
-            apply mul_nonneg (by linarith) (by linarith)
-          · simp only [abs_eq_self, sub_nonneg]
-            apply mul_le_one₀ (by nlinarith) (by linarith) (by linarith)
-        · simp only [abs_eq_self, sub_nonneg]
-          apply mul_le_one₀ (by nlinarith) (by linarith) (by linarith)
-      · rw [Set.mem_inter_iff] at hx
-        tauto
-  · apply AEMeasurable.aestronglyMeasurable
-    rw [← aemeasurable_indicator_iff (by measurability)]
-    apply AEMeasurable.indicator _ (by measurability)
-    apply AEMeasurable.div
-    · apply AEMeasurable.pow_const
-      apply AEMeasurable.div
-      · apply AEMeasurable.mul _ (AEMeasurable.const_sub (AEMeasurable.fst (f := id) aemeasurable_id) _)
-        apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
-        apply AEMeasurable.mul _ (AEMeasurable.const_sub ((measurable_snd.comp measurable_snd).aemeasurable) _)
-        apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
-        apply AEMeasurable.mul _ (AEMeasurable.const_sub ((measurable_fst.comp measurable_snd).aemeasurable) _)
-        exact ((measurable_fst.comp measurable_snd).aemeasurable)
-      · apply AEMeasurable.const_sub
-        apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
-        apply AEMeasurable.const_sub
-        apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
-        exact ((measurable_fst.comp measurable_snd).aemeasurable)
-    · apply AEMeasurable.const_sub
-      apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
-      apply AEMeasurable.const_sub
-      apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
-      exact ((measurable_fst.comp measurable_snd).aemeasurable)
+  rw [JJ_eq_form]
+  simpa only [JJ', Zeta3Native.BeukersKernel.moment,
+    Zeta3Native.BeukersKernel.cubeMeasure, Zeta3Native.BeukersKernel.cube,
+    Zeta3Native.BeukersKernel.kernel, Zeta3Native.BeukersKernel.weight,
+    Zeta3Native.BeukersKernel.denominator, mul_one_div] using
+    Zeta3Native.BeukersKernel.moment_upper n
 
 end Zeta3Beukers

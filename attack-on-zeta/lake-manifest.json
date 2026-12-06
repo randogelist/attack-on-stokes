@@ -118,6 +118,15 @@
       "manifestFile": "lake-manifest.json",
       "inherited": false,
       "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "LanglandsAssembly",
+      "dir": "../langlands-assembly",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
     }
   ],
   "name": "AttackOnZeta",

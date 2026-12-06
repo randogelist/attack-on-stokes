@@ -1,3 +1,4 @@
+import LanglandsAssembly.AHVRArithmeticInput
 import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -7,7 +8,9 @@ import Mathlib.NumberTheory.DirichletCharacter.Basic
 /-!
 # Literal arithmetic definitions used by the native zeta-three proof
 
-These definitions are extracted without changing their global names or bodies.
+These definitions retain their global names and bodies. The literal twist
+coefficient is shared with the sharp-reconstruction package through
+`LanglandsAssembly.AHVRArithmeticInput`.
 The historical source is AHVRPNT@03d04eadf1a3f54943ee2020a54492f552deaab7:
 AHVRPrimeArithmetic, AHVRPrimeMellin, and AHVRPrimeBoundary.
 
@@ -19,13 +22,6 @@ provider, and does not discharge the historical full-AHVR hypothesis.
 set_option autoImplicit false
 noncomputable section
 open scoped BigOperators
-
-namespace LanglandsAssembly.AHVRPNTSharpCutoff
-
-def twistCoeff {q : ℕ} (χ : DirichletCharacter ℂ q) (n : ℕ) : ℂ :=
-  χ (n : ZMod q) * (ArithmeticFunction.vonMangoldt n : ℂ)
-
-end LanglandsAssembly.AHVRPNTSharpCutoff
 
 namespace AttackOnZeta.Zeta3Framework.NativeArithmetic
 

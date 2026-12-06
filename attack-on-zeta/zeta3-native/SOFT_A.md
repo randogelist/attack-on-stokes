@@ -1,8 +1,8 @@
 # Zeta-three irrationality from the historical AHVR raw-estimate interface
 
-Current source: **project integer-form receiver prepared; combined native check pending**.
+Current source: **native weighted-kernel proof and independent sharp-input edges prepared; fresh checks pending**.
 Last verified principal raw-estimate soft A-Tier source:
-`a04b6f559381c01a39841190a220f21ed0e850f5`.
+`8323dcc38c842d13876be6f601099d4c5e0164d6`.
 This is the selected soft A-Tier extension of the native conditional assembly
 that passed worker08 at source `76db21f37cec9d956ef56be8023d1d095a488d85`.
 
@@ -15,19 +15,42 @@ source. See [the exact provenance record](AHVRPNT_PROVENANCE.md). The pass below
 verifies the raw-estimate consumer; a historical-provider connection is not
 yet attached.
 
-## Current nativisation candidate
+## Current stage: native kernel and sharp-input edges
 
-The next source change attaches the existing project theorem
-`IrrationalityOperator.Intermediate.E01_integer_form_soundness` to the final
-integer-form receiver, through the exact coefficient substitution `p=-B`,
-`q=A`. Its public statement, the AHVR raw-input type, and the three closed
-actual-zeta statements are unchanged. No new project axiom is introduced.
-The sibling-package wiring and check obligations are documented in
-[PROJECT_RECEIVER.md](PROJECT_RECEIVER.md).
+[NATIVE_KERNEL.md](NATIVE_KERNEL.md) records the current source batch.
+A general weighted-kernel theorem now supplies the retained Beukers family's
+higher-moment integrability, positivity and geometric decay from the actual
+cube kernel and its independently evaluated base mass. Four public Beukers
+statements retain their signatures and use this new proof provider.
 
-Planned worker08 requests are `zeta3-project-receiver-20261206-e08-r1` and
-`zeta3-project-receiver-compat-20261206-e08-r1`. This combined import and
-adapter still require their matching native checks.
+The raw and sharp arithmetic consumers now share one literal twist coefficient
+in the native Langlands package. Both legacy donor entry points forward to
+their original native modules instead of copying declarations. The nine Git
+dependency pins and the selected raw AHVRPNT axiom type are unchanged.
+
+Three independent proof edges are also prepared: the actual corrected-prime-sum
+local-L1 bound from explicit sharp reconstruction, the finite weighted-prefix
+certificate, and shrinking-window averaging/cosine inequalities. Their own
+targets reject extra project axioms. The complete sharp-to-cofinal-to-zeta
+connection is still a separate assembly obligation; see
+[SHARP_COFINAL_PLAN.md](SHARP_COFINAL_PLAN.md).
+
+The planned worker08 requests are the native-kernel and compatibility checks,
+plus separate sharp-L1, weighted-prefix and shrinking-window checks, listed
+with exact target names in NATIVE_KERNEL.md. No pass is claimed for this batch.
+
+## Verified project receiver
+
+The project E01 receiver attachment passed at source
+`8323dcc38c842d13876be6f601099d4c5e0164d6`, under Test request commit
+`4904eba3c2af10a8a6985c116e7cb9c6843f484f`.
+The [native job](https://github.com/randogelist/test/actions/runs/47693557325/job/146221339760)
+completed the receiver, finite and sole-AHVRPNT gates with actual build exit 0.
+The [compatibility job](https://github.com/randogelist/test/actions/runs/47693557325/job/146221339729)
+also completed with build exit 0. E01 and the attached receiver printed only
+the three standard axioms; each closed endpoint retained exactly the selected
+raw AHVRPNT axiom in addition. [PROJECT_RECEIVER.md](PROJECT_RECEIVER.md)
+retains the exact evidence and coefficient adapter.
 
 ## Verified finite-native result
 
@@ -46,7 +69,7 @@ and raw-estimate adapter printed only `propext`, `Classical.choice`, and
 `Quot.sound`. The Beukers endpoint package and parameterized irrationality
 implication also printed only those standard axioms. Each of the three
 closed endpoints printed those three plus exactly `Zeta3Native.SoftA.AHVRPNT`.
-This is the latest verified soft-A source. Exact evidence is retained in
+This is the verified finite-native source before the project receiver attachment. Exact evidence is retained in
 [native r2](evidence/zeta3-native-finite-20261206-e08-r2.json) and
 [compatibility r2](evidence/zeta3-native-finite-compat-20261206-e08-r2.json).
 

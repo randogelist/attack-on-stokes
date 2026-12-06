@@ -1,7 +1,7 @@
 # Project integer-form receiver for the native zeta-three proof
 
 Branch: `main`. Target: soft A-Tier.
-Current status: **PREPARED; combined native check pending**.
+Current status: **native work PASS at source 8323dcc38c842d13876be6f601099d4c5e0164d6**.
 Prepared from source `a04b6f559381c01a39841190a220f21ed0e850f5`.
 Assigned worker: `leaner-e-08`.
 
@@ -51,7 +51,7 @@ execution, or explicit hashing was used to prepare this source.
 
 ## Work-check obligations
 
-Planned immutable requests:
+Immutable requests (both passed):
 
 | Request | Target |
 | --- | --- |
@@ -74,3 +74,19 @@ Prepared source is not a native pass. Success requires matching request/source/
 worker/target terminal evidence and completion of the actual theorem gates.
 A native work pass remains separate from final certification and database
 admission. The historical AHVR provider application is still a distinct bridge.
+
+## Matching native results
+
+Both requests were published at Test commit
+`4904eba3c2af10a8a6985c116e7cb9c6843f484f`, run `47693557325`.
+The [native job](https://github.com/randogelist/test/actions/runs/47693557325/job/146221339760)
+finished with build exit 0 at `2026-12-06T19:48:22.347411+00:00`. It rebuilt
+the receiver and downstream endpoint modules, printed standard-only axioms
+for E01 and the local receiver, and completed every native and sole-AHVRPNT
+gate. The [compatibility job](https://github.com/randogelist/test/actions/runs/47693557325/job/146221339729)
+finished with build exit 0 at `2026-12-06T19:50:54.440861+00:00`.
+
+Exact evidence: [native](evidence/zeta3-project-receiver-20261206-e08-r1.json)
+and [compatibility](evidence/zeta3-project-receiver-compat-20261206-e08-r1.json).
+These passes cover only the recorded source. The subsequent native-kernel
+changes and independent sharp-input edges require their own work checks.

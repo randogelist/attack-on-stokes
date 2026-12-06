@@ -1,0 +1,157 @@
+{
+  "schema": "zeta3-native-work-evidence-v1",
+  "classification": "SOFT_A_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "8323dcc38c842d13876be6f601099d4c5e0164d6",
+  "request_id": "zeta3-project-receiver-20261206-e08-r1",
+  "request_commit": "4904eba3c2af10a8a6985c116e7cb9c6843f484f",
+  "request_url": "https://github.com/randogelist/test/blob/4904eba3c2af10a8a6985c116e7cb9c6843f484f/requests/zeta3-project-receiver-20261206-e08-r1.json",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "runner_name": "Leaner-08",
+  "run_id": 47693557325,
+  "run_attempt": 1,
+  "job_id": 146221339760,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47693557325/job/146221339760",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-06T19:48:22.347411+00:00",
+  "modules_recorded_built": [
+    "OddZetaConditional.Zeta3Native.IntegerForms",
+    "OddZetaConditional.Zeta3Native.NativeReceiver",
+    "OddZetaConditional.Zeta3Native.NativeAHVR",
+    "OddZetaConditional.Zeta3Native.SoftA",
+    "OddZetaConditional.Zeta3Native.SoftAWorkCheck",
+    "OddZetaConditional.Zeta3Native.NativeWorkCheck"
+  ],
+  "build_jobs_reported": 3194,
+  "printed_axiom_lists": [
+    {
+      "declaration": "Zeta3Native.beukersEndpoints",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.irrational_of_AHVRPNT",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.ZETA3_IRRATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "Zeta3Native.SoftA.AHVRPNT"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.ZETA3_RIEMANN_REALPART",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "Zeta3Native.SoftA.AHVRPNT"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.ZETA3_RIEMANN_NO_RATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "Zeta3Native.SoftA.AHVRPNT"
+      ]
+    },
+    {
+      "declaration": "IrrationalityOperator.Intermediate.E01_integer_form_soundness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.irrational_of_positive_small_integer_forms",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.NativeReceiver.irrational_of_cofinal_denominator",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.FiniteArithmetic.log_denominator_eq_psi",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.ExplicitEnvelope.abs_sub_le_of_exp_threshold",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "completion_markers_observed": [
+    "ZETA3_SOFT_A_AHVRPNT_ONLY_CHECK_COMPLETE",
+    "ZETA3_PROJECT_INTEGER_FORM_RECEIVER_CHECK_COMPLETE",
+    "ZETA3_NATIVE_RECEIVER_NATIVISATION_CHECK_COMPLETE",
+    "ZETA3_FINITE_ARITHMETIC_EXPLICIT_ENVELOPE_CHECK_COMPLETE"
+  ],
+  "native_terminal_event": {
+    "event": "finished",
+    "exit_code": 0,
+    "github_run_attempt": "1",
+    "github_run_id": "47693557325",
+    "package_dir": "attack-on-zeta",
+    "phase": "build",
+    "request_id": "zeta3-project-receiver-20261206-e08-r1",
+    "runner_name": "Leaner-08",
+    "slot": "08",
+    "source_commit": "8323dcc38c842d13876be6f601099d4c5e0164d6",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts",
+    "utc": "2026-12-06T19:48:22.347411+00:00"
+  },
+  "endpoint_axiom_check_completed": true,
+  "selected_environment_exclusion_gate_completed": true,
+  "sole_additional_project_axiom": "Zeta3Native.SoftA.AHVRPNT",
+  "companion_result_record": "zeta3-project-receiver-compat-20261206-e08-r1.json",
+  "result_scope": "Exact E01 receiver attachment source. Native target actually rebuilt the receiver and final endpoints and printed standard-only E01/local receiver axioms plus exactly the selected AHVRPNT axiom for closed endpoints. Separate compatibility target also completed.",
+  "unconditional_zeta3_endpoint": false,
+  "local_lean_execution": false,
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false
+}

@@ -1,8 +1,8 @@
 # Native zeta-three assembly
 
-Current source: **project integer-form receiver prepared; combined native check pending**.
+Current source: **native weighted-kernel proof and independent sharp-input edges prepared; fresh checks pending**.
 Last verified principal raw-estimate soft A-Tier source:
-`a04b6f559381c01a39841190a220f21ed0e850f5`.
+`8323dcc38c842d13876be6f601099d4c5e0164d6`.
 Target: A-Tier, soft, with `SoftA.AHVRPNT` selecting the principal raw estimate.
 Package: `attack-on-zeta`, Lean `4.33.0`, Mathlib
 `db584cd6d46c92f209a44c0f1c829460d327499d`.
@@ -22,21 +22,42 @@ provider has an explicit AHVR premise. The current axiom assumes the
 component's conclusion and is not the historical sharp-reconstruction
 capstone's exact statement or a native application of that theorem.
 
-## Current stage: project integer-form soundness
+## Current stage: native kernel and sharp-input edges
 
-The [project-receiver record](PROJECT_RECEIVER.md) describes the next source
-replacement. `IntegerForms.lean` now imports the existing
-`IrrationalityOperator.Intermediate.E01_integer_form_soundness` theorem from
-the sibling project package. Its coefficient adapter sends `A*x+B` to `q*x-p`
-with `p=-B`, `q=A`. The public receiver statement and all downstream mathematical
-inputs are unchanged. The package configuration and manifest add one local path
-dependency while preserving all nine pinned Git dependencies.
+[NATIVE_KERNEL.md](NATIVE_KERNEL.md) records the current source batch.
+A general weighted-kernel theorem now supplies the retained Beukers family's
+higher-moment integrability, positivity and geometric decay from the actual
+cube kernel and its independently evaluated base mass. Four public Beukers
+statements retain their signatures and use this new proof provider.
 
-The planned worker08 requests are `zeta3-project-receiver-20261206-e08-r1`
-and `zeta3-project-receiver-compat-20261206-e08-r1`. The new native gate checks
-E01 and the attached receiver with only the three standard axioms, alongside
-all existing finite, AHVR, and actual-zeta gates. The combined package has not
-yet received a matching native result.
+The raw and sharp arithmetic consumers now share one literal twist coefficient
+in the native Langlands package. Both legacy donor entry points forward to
+their original native modules instead of copying declarations. The nine Git
+dependency pins and the selected raw AHVRPNT axiom type are unchanged.
+
+Three independent proof edges are also prepared: the actual corrected-prime-sum
+local-L1 bound from explicit sharp reconstruction, the finite weighted-prefix
+certificate, and shrinking-window averaging/cosine inequalities. Their own
+targets reject extra project axioms. The complete sharp-to-cofinal-to-zeta
+connection is still a separate assembly obligation; see
+[SHARP_COFINAL_PLAN.md](SHARP_COFINAL_PLAN.md).
+
+The planned worker08 requests are the native-kernel and compatibility checks,
+plus separate sharp-L1, weighted-prefix and shrinking-window checks, listed
+with exact target names in NATIVE_KERNEL.md. No pass is claimed for this batch.
+
+## Verified project receiver
+
+The project E01 receiver attachment passed at source
+`8323dcc38c842d13876be6f601099d4c5e0164d6`, under Test request commit
+`4904eba3c2af10a8a6985c116e7cb9c6843f484f`.
+The [native job](https://github.com/randogelist/test/actions/runs/47693557325/job/146221339760)
+completed the receiver, finite and sole-AHVRPNT gates with actual build exit 0.
+The [compatibility job](https://github.com/randogelist/test/actions/runs/47693557325/job/146221339729)
+also completed with build exit 0. E01 and the attached receiver printed only
+the three standard axioms; each closed endpoint retained exactly the selected
+raw AHVRPNT axiom in addition. [PROJECT_RECEIVER.md](PROJECT_RECEIVER.md)
+retains the exact evidence and coefficient adapter.
 
 ## Verified stage: finite arithmetic and an explicit AHVR envelope
 
@@ -104,9 +125,8 @@ finite-native revision or its repair.
 [NEXT_NATIVE_RECEIVER.md](NEXT_NATIVE_RECEIVER.md) specifies the next separate
 replacement: adapt the existing integer-form witnesses to the project's proved
 `IrrationalityOperator.Intermediate.E01_integer_form_soundness`. The
-adapter and package wiring are now prepared as described in
-[PROJECT_RECEIVER.md](PROJECT_RECEIVER.md); a matching combined worker check
-is still required.
+adapter and package wiring have matching worker results recorded in
+[PROJECT_RECEIVER.md](PROJECT_RECEIVER.md).
 
 ## Historical source-cut work record
 

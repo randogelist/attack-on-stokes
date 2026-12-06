@@ -1,3 +1,4 @@
+import LanglandsAssembly.AHVRArithmeticInput
 import LanglandsAssembly.PLSIAxiomaticMaster
 import LanglandsAssembly.DirichletDedekindGrandRHChain
 
@@ -58,9 +59,6 @@ def point (b t : ℝ) : ℂ := ⟨1 / 2 + b, t⟩
 def responsePoint (X : ℕ) (t : ℝ) : ℂ := point (width X) t
 
 def criticalPoint (t : ℝ) : ℂ := ((1 / 2 : ℝ) : ℂ) + (t : ℂ) * Complex.I
-
-def twistCoeff {q : ℕ} (χ : DirichletCharacter ℂ q) (n : ℕ) : ℂ :=
-  χ (n : ZMod q) * (ArithmeticFunction.vonMangoldt n : ℂ)
 
 def primeSum {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) (s : ℂ) : ℂ :=
   ∑ n ∈ Finset.range (X + 1), LSeries.term (twistCoeff χ) s n

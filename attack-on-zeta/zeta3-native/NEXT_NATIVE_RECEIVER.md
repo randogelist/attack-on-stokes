@@ -2,11 +2,11 @@
 
 **Branch:** main  
 **Date:** 6 December 2026  
-**Status:** implemented as a prepared source candidate; native verification pending  
+**Status:** implemented and native-work verified at source 8323dcc38c842d13876be6f601099d4c5e0164d6  
 **Batch:** a separate replacement after the current ExplicitEnvelope repair
 
 This is the retained implementation plan. The concrete receiver adapter and
-package wiring are now prepared; see [PROJECT_RECEIVER.md](PROJECT_RECEIVER.md).
+package wiring have matching native work passes; see [PROJECT_RECEIVER.md](PROJECT_RECEIVER.md).
 The plan itself is not compiler evidence, and no new result is inferred here.
 
 ## 1. Complete proof boundary to replace
