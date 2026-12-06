@@ -471,7 +471,8 @@
     "explicit_hash_operations": 0,
     "paper_uniqueness": "FIXED_FAMILY_PAPER_THEOREM; NOT_NATIVE_FORMAL_EVIDENCE",
     "paper_one_pole_width": "EXACT_WIDTH_INCREMENT_WITNESS_SEED_AND_RESULTANT_IDENTITIES; NOT_NATIVE_FORMAL_EVIDENCE",
-    "one_pole_cofinal_supply": "COFINAL_ENCLOSURE_WIDTHS_ON_PAPER; DENOMINATOR_RATIO_GROWTH_NOT_ESTABLISHED"
+    "one_pole_cofinal_supply": "COFINAL_ENCLOSURE_WIDTHS_ON_PAPER; DENOMINATOR_RATIO_GROWTH_NOT_ESTABLISHED",
+    "single_rational_seed_packets": "PAPER_COROLLARY: LOWER_AND_UPPER_GENERATED_RATIONAL_TARGETS_HAVE_EXACT_ZERO_NUMERATOR_CERTIFICATES; NOT_ALL_RATIONAL_EXCLUSION"
   },
   "submission_pairs": [
     {
@@ -858,7 +859,7 @@
     {
       "path": "Zeta7Spine/ONE_POLE_WIDTH_AND_SEEDS.md",
       "source_revision_binding": "Containing commit of this ledger",
-      "scope": "Exact one-pole rational enclosure endpoints, widths and improvements; explicit orthogonal-polynomial witnesses; rational probability law; dyadic cofinal width supply; pointwise integer tests and termination boundary; primitive content/resultant arithmetic condition",
+      "scope": "Exact one-pole rational enclosure endpoints, widths and improvements; explicit orthogonal-polynomial witnesses; rational probability law; dyadic cofinal width supply; pointwise integer tests and termination boundary; primitive content/resultant arithmetic condition; canonical paired endpoint witness packets from one rational seed",
       "evidence": "PAPER_DERIVATION_AND_INDEPENDENT_REVIEW",
       "formalized": false
     }

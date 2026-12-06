@@ -296,6 +296,14 @@ and shifted orthogonal-polynomial witnesses, and the probability masses
 \(m_k=N(u_k)+1\) are cofinal and satisfy
 \(w_{m_k}\le2^{-k}7/(12j^8)\).
 
+With j fixed, a single rational seed rho in [0,1) can also generate two
+pointwise witness packets at m=N(rho)+1: the lower endpoint with the
+ordinary polynomial P_(m-1), and the upper endpoint with the shifted
+polynomial R_(m-1). Both quadratic values are exactly zero, and
+the enclosure width is at most (1-rho)*7/(12*j^8). Strict positivity at
+the actual parameter excludes both generated rational targets. This
+paper corollary does not establish exclusion of every rational target.
+
 For a target q=A/B and endpoints a/b,c/d with positive denominators, the
 two exact integer tests are \(Ab-aB\le0\) and \(cB-Ad\le0\).
 Either test selects a stated witness polynomial. The search terminates

@@ -591,11 +591,52 @@ This gives no bound on \(m_k\) as a function of \(k\), or on the
 reduced endpoint heights, and does not prove the denominator-ratio
 condition in Section 7.
 
-For rational input this is a deterministic map. If instead the input
-is a continuously uniform random variable on \([0,1)\), the map has
-exactly the law (37); its intervals of selection have lengths
+### Paired pointwise witnesses from a single rational input
+
+Fix \(j\) once. A rational \(\rho\in[0,1)\) can be the sole variable
+input: set \(m=N(\rho)+1\). By (38)--(39),
+
+\[
+\boxed{w_m\le(1-\rho)w_1=(1-\rho)\frac7{12j^8}.}
+\]
+
+Return the two rational target and polynomial witness packets
+
+\[
+\boxed{
+\mathsf C^-_\rho=(\ell_m,0,P_{m-1}),\qquad
+\mathsf C^+_\rho=(u_m,1,R_{m-1}).
+}
+\]
+
+The middle coordinate is the shift exponent. Equations (29)--(30)
+give the exact identities
+
+\[
+L_{\ell_m}(P_{m-1}^2)=0,\qquad
+L_{u_m}(tR_{m-1}^2)=0.
+\]
+
+Each packet is therefore a nonpositive rational sign certificate
+with reduced numerator zero and a nonzero monic test polynomial.
+Clearing the polynomial coefficients gives an integer-polynomial
+packet with the same zero value. Strict positivity at the actual
+parameter proves \(\ell_m\ne\xi\) and \(u_m\ne\xi\). All packet
+data come from finite rational moment arithmetic, without a numerical
+value of \(\xi\). Seeds \(1-2^{-k}\) produce cofinal depths and
+both targets approach \(\xi\) within the stated width bound.
+
+These are witnesses for the two rational targets selected by the
+seed. They do not establish termination for every prescribed rational
+target or irrationality of \(\xi\).
+
+For rational input the depth selector \(N\) is deterministic. If
+instead the input is a continuously uniform random variable on
+\([0,1)\), the selector \(N\) has exactly the law (37); its
+intervals of selection have lengths
 \(F_n-F_{n-1}=\pi_n\). The convention at their endpoints does not
-change that law.
+change that law. The packet depth \(m=N+1\) has the correspondingly
+shifted law.
 
 Given a candidate rational \(q\), the selected depth produces
 \(\ell_n,u_n,P_{n-1},R_{n-1}\). Equations (29)--(30) certify
