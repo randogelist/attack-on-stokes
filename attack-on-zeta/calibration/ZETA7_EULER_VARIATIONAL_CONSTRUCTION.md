@@ -1,7 +1,7 @@
 # Constructing the Euler--Hankel determinant and minimum bridge
 
 Date: 6 December 2026  
-Stage: prepared source and complete mathematical derivation; native results are recorded separately  
+Stage: native work pass for the generic edges, actual AX02 construction and one-input receiver  
 Target: AX02 / MomentToDeterminantBridge for the actual zeta(7) Euler data
 
 ## 1. Fixed objects
@@ -151,7 +151,8 @@ B\,\operatorname{den}(\rho_{J+1,m})\,
 }
 $$
 
-For alpha=a/b and b<=B, the positive integer aq-bp would be at most
+Write rho_(J+1,m)=p/q in lowest terms, with q=den(rho_(J+1,m))>0.
+For alpha=a/b and 1<=b<=B, the positive integer aq-bp would be at most
 B*q*delta<1, a contradiction. This is the already checked generic
 rational-separation argument specialized to the constructed structures.
 
@@ -180,3 +181,63 @@ worker, target, run, attempt and terminal receipt. Printed dependency
 reports distinguish ordinary proof parameters from research axioms.
 Prepared source is not a native pass, and a native work pass is not final
 certification, database admission or theorem-binary publication.
+
+## 7. Matching native work evidence
+
+The generic edges passed before the actual adapter was submitted. Their
+checked source is 509d882f84d6620e7f90c2135f581aa83e8b8c0b and their
+[native job](https://github.com/randogelist/test/actions/runs/47671472232/job/146151409734) reports build exit 0. All four
+printed generic dependency reports contain exactly propext, Classical.choice
+and Quot.sound.
+
+The actual adapter and receiving modules then passed the full target:
+
+| Binding | Observed value |
+| --- | --- |
+| Source commit | e69c4083e092def1318ac7479bf0061af504f8cb |
+| Request | zeta7-ax02-variational-e69c4083-e07-r1 |
+| Worker | leaner-e-07 / Leaner-07 / slot 07 |
+| Target | +OddZetaConditional.Zeta7EulerVariationalWorkCheck:leanArts |
+| Native result | FINISHED, build phase, exit 0 |
+| Run / attempt / job | 47671936813 / 1 / 146152890729 |
+| Finished UTC | 2026-12-06T16:17:02.073064+00:00 |
+
+The [matching native job](https://github.com/randogelist/test/actions/runs/47671936813/job/146152890729) and [structured evidence](ZETA7_EULER_VARIATIONAL_CONSTRUCTION.json)
+bind the result to the exact source, request and worker. The five printed
+reports for the moment-to-variational implication, its actual instantiation,
+the unconditional adjacent enclosure, finite exclusion and one-input
+irrationality receiver contain only propext, Classical.choice and Quot.sound.
+The sixth report, for the optional arithmetic wrapper, adds exactly
+AttackOnZeta.Zeta7EulerStructuralClosure.Research.AX04_ADJACENT_ROOT_DENOMINATOR_ADMISSION.
+
+## 8. Current endpoints and frontier
+
+The constructed endpoints are:
+
+    AttackOnZeta.Zeta7EulerVariationalConstruction.ZETA7_EULER_MOMENT_TO_VARIATIONAL
+      : MomentToDeterminantBridge
+
+    AttackOnZeta.Zeta7EulerVariationalConstruction.ZETA7_EULER_HANKEL_VARIATIONAL
+      : EulerHankelVariational
+
+The current adjacent-route receiving theorem is:
+
+    AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_IRRATIONAL_OF_ADJACENT_ADMISSION
+      (A : AdjacentAdmission) : Irrational (oddZeta 3)
+
+The original route is preserved as:
+
+    AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_IRRATIONAL_OF_CHEBYSHEV_AND_DENOMINATOR_ADMISSION
+      (C : MomentToChebyshevBridge) (A : DenominatorAdmission)
+      : Irrational (oddZeta 3)
+
+AX01 and AX02 are now supplied by constructed theorems. The original route
+retains AX03 and its original AX04. The adjacent route retains only its
+distinct sufficient arithmetic admission. No universal witness family or
+reduced-denominator bound is supplied by this construction.
+
+Historical four-input and two-input wrappers retain their declarations and
+their earlier dependency reports. The new one-input wrapper has a separate
+namespace and exact report; earlier evidence has not been rewritten.
+These are native work passes. Final certification, database admission,
+theorem-binary publication and unconditional irrationality remain unclaimed.

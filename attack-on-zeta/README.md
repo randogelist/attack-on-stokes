@@ -193,10 +193,10 @@ The core
 takes these as ordinary arguments. The separate
 [Zeta7EulerHankelAxioms.lean](OddZetaConditional/Zeta7EulerHankelAxioms.lean)
 declares four named research axioms and exports the optional conditional
-closure. AX01 now has a constructed native-checked witness; AX02 and AX03
-remain open formalization bridges with paper derivations. AX04 is the
-unproved arithmetic claim. The original four-axiom wrapper retains its
-historical interface; the current three-input receiver supplies AX01.
+closure. AX01 and AX02 now have constructed native-checked witnesses. AX03
+remains the open Chebyshev formalization bridge; AX04 is the unproved
+arithmetic claim. The original four-axiom wrapper retains its historical
+interface; the current original-route receiver supplies AX01 and AX02.
 
 The full target +OddZetaConditional.Zeta7EulerHankelWorkCheck:leanArts passed
 on leaner-e-07 at source c08b6e118703d4e277dc288fb4943522ee69621e, with native build
@@ -206,8 +206,8 @@ and [native job](https://github.com/randogelist/test/actions/runs/47667713309/jo
 All four new modules were compiled. The parameterized theorem and generic
 receiver report only propext, Classical.choice and Quot.sound; the optional
 wrapper adds exactly AX01–AX04. That report describes the original source.
-The subsequent construction below removes AX01 from the current receiver's
-open inputs. These native work passes do not establish unconditional
+The subsequent constructions below remove AX01 and AX02 from the current
+receiver's open inputs. These native work passes do not establish unconditional
 irrationality or final certification.
 
 ## Zeta(7): strengthened identity edges and adjacent-root route
@@ -231,7 +231,7 @@ degree-zero Hankel root is proved to be exactly L_J. A general rational
 remainder profile can now replace the coarse Euler envelope.
 
 The moment support also contracts every quadratic form by one half under
-J -> J+1. With the still-open determinant/variational bridge, this gives
+J -> J+1. The constructed determinant/variational bridge now gives
 
     0 < zeta(7)-rho_(J+1,m) <= rho_(J+1,m)-rho_(J,m).
 
@@ -239,16 +239,44 @@ Thus the adjacent-root arithmetic test is
 
     B * den(rho_(J+1,m)) * (rho_(J+1,m)-rho_(J,m)) < 1.
 
-The original route now has **three** open inputs: determinant bridge,
-Chebyshev bridge, and original denominator admission. The additional
-adjacent-root route has **two**: determinant bridge and adjacent admission.
+The original route now has **two** open inputs: the Chebyshev bridge and
+original denominator admission. The adjacent-root route has **one**:
+its adjacent arithmetic admission.
 The adjacent admission is a different sufficient condition, with no proved
 cofinal witness family or asserted equivalence to the original admission.
 
-Both receivers passed the [native check](https://github.com/randogelist/test/actions/runs/47670075681/job/146146960242).
-Their printed dependencies contain only the standard axioms; their explicit
-hypotheses remain open. The optional adjacent wrapper reports exactly its
-two named research axioms in addition to the standard axioms.
+The earlier three-input and two-input receivers passed the [identity-stage native check](https://github.com/randogelist/test/actions/runs/47670075681/job/146146960242).
+Their printed dependencies contain only the standard axioms. That historical
+work check exposed the determinant bridge as an input; the construction
+below supplies it. The historical adjacent wrapper retains its two named
+research axioms and its original dependency report.
+
+## Zeta(7): constructed determinant minimum and one-input receiver
+
+The [AX02 construction](calibration/ZETA7_EULER_VARIATIONAL_CONSTRUCTION.md) supplies the exact
+determinant/variational bridge for the actual Euler--Hankel roots.
+For H_(J,m)=[zeta(7)-L_(J+i+j)] and u=(1,...,1), it proves
+
+    slope_(J,m) = det(H_(J,m)) * (u^T H_(J,m)^(-1) u) > 0,
+    0 < zeta(7)-rho_(J,m)
+      = 1/(u^T H_(J,m)^(-1) u)
+      = min_(sum a_i=1) a^T H_(J,m) a.
+
+The generic quadratic-minimum and rank-one determinant edges passed first;
+the actual adapter then passed E07 at source e69c4083e092def1318ac7479bf0061af504f8cb.
+The [native record](calibration/ZETA7_EULER_VARIATIONAL_CONSTRUCTION.json) and [native job](https://github.com/randogelist/test/actions/runs/47671936813/job/146152890729)
+bind the exact source, immutable request and six printed dependency reports.
+
+The adjacent enclosure and finite rational-denominator exclusion now have
+no open structural inputs. The current theorem
+`ZETA7_IRRATIONAL_OF_ADJACENT_ADMISSION` takes only `AdjacentAdmission`.
+The optional arithmetic wrapper adds exactly one research axiom to the
+standard axioms. The original Chebyshev receiver retains its separate
+trial bridge and original denominator admission.
+
+No cofinal arithmetic witness family has been proved. These native work
+passes are separate from unconditional irrationality, final certification,
+database admission and theorem-binary publication.
 
 ## Zeta(7) Euler route
 

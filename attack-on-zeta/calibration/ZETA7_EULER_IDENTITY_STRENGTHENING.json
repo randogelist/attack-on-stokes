@@ -346,21 +346,24 @@
     }
   ],
   "current_frontier": {
-    "original_route_open_inputs": 3,
+    "constructed_inputs": [
+      "EulerMomentModel",
+      "MomentToDeterminantBridge"
+    ],
+    "original_route_open_inputs": 2,
     "original_route_inputs": [
-      "MomentToDeterminantBridge",
       "MomentToChebyshevBridge",
       "DenominatorAdmission"
     ],
-    "adjacent_route_open_inputs": 2,
+    "adjacent_route_open_inputs": 1,
     "adjacent_route_inputs": [
-      "MomentToDeterminantBridge",
       "AdjacentAdmission"
     ],
     "original_arithmetic_admission_preserved": true,
     "adjacent_arithmetic_admission_is_alternative": true,
     "cofinal_arithmetic_admission_proved": false,
-    "historical_four_axiom_wrapper_unchanged": true
+    "historical_four_axiom_wrapper_unchanged": true,
+    "historical_two_axiom_wrapper_unchanged": true
   },
   "modules": [
     {
@@ -391,5 +394,42 @@
   "environment": {
     "lean": "leanprover/lean4:v4.33.0",
     "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d"
-  }
+  },
+  "subsequent_variational_construction": {
+    "document": "calibration/ZETA7_EULER_VARIATIONAL_CONSTRUCTION.md",
+    "evidence": "calibration/ZETA7_EULER_VARIATIONAL_CONSTRUCTION.json",
+    "source_commit": "e69c4083e092def1318ac7479bf0061af504f8cb",
+    "native_status": "NATIVE_WORK_PASS",
+    "job_url": "https://github.com/randogelist/test/actions/runs/47671936813/job/146152890729",
+    "constructed_input": "AX02",
+    "constructed_witness": "AttackOnZeta.Zeta7EulerVariationalConstruction.ZETA7_EULER_MOMENT_TO_VARIATIONAL",
+    "original_route_open_inputs": 2,
+    "adjacent_route_open_inputs": 1
+  },
+  "current_receivers": {
+    "original": {
+      "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_IRRATIONAL_OF_CHEBYSHEV_AND_DENOMINATOR_ADMISSION",
+      "inputs": [
+        "MomentToChebyshevBridge",
+        "DenominatorAdmission"
+      ],
+      "open_input_count": 2,
+      "arithmetic_admission": "DenominatorAdmission",
+      "native_status": "NATIVE_WORK_PASS_WITH_DISPLAYED_INPUTS"
+    },
+    "adjacent": {
+      "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_IRRATIONAL_OF_ADJACENT_ADMISSION",
+      "inputs": [
+        "AdjacentAdmission"
+      ],
+      "open_input_count": 1,
+      "arithmetic_admission": "AdjacentAdmission",
+      "chebyshev_bridge_required": false,
+      "sufficient_only": true,
+      "equivalence_to_original_admission_claimed": false,
+      "cofinal_witness_family_supplied": false,
+      "native_status": "NATIVE_WORK_PASS_WITH_DISPLAYED_INPUTS"
+    }
+  },
+  "historical_receiver_scope": "The receivers, optional wrapper and dependency reports recorded at source 65f83f2b describe the identity-stage source. Current receivers supply AX02 using the subsequent construction."
 }

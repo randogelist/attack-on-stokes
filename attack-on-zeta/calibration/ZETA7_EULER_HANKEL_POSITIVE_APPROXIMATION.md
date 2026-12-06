@@ -11,7 +11,7 @@ The natively checked conditional Lean endpoint is:
 
     AttackOnZeta.Zeta7EulerHankel.ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION
 
-The declaration passed the native E07 work check at source c08b6e118703d4e277dc288fb4943522ee69621e with explicit moment, determinant, and Chebyshev bridge arguments. The actual moment implementation is now constructed and natively checked at source 65f83f2b6275fc8a0b161105ca616c990ec054b1; the determinant and Chebyshev bridge implementations remain open. The unconditional mathematical statement and its proof are given here. The [conditional spine](ZETA7_EULER_HANKEL_CONDITIONAL_SPINE.md) records the source, exact hypotheses, and separate arithmetic admission. The [native evidence](ZETA7_EULER_HANKEL_NATIVE_WORK_PASS.json) records the successful build and printed axiom dependencies; final certification is not established.
+The declaration passed the native E07 work check at source c08b6e118703d4e277dc288fb4943522ee69621e with explicit moment, determinant, and Chebyshev bridge arguments. The actual moment implementation is now constructed and natively checked at source 65f83f2b6275fc8a0b161105ca616c990ec054b1; the determinant/variational bridge is now also constructed and natively checked at source e69c4083e092def1318ac7479bf0061af504f8cb; the Chebyshev trial bridge remains open. See the [AX02 construction](ZETA7_EULER_VARIATIONAL_CONSTRUCTION.md). The unconditional mathematical statement and its proof are given here. The [conditional spine](ZETA7_EULER_HANKEL_CONDITIONAL_SPINE.md) records the source, exact hypotheses, and separate arithmetic admission. The [native evidence](ZETA7_EULER_HANKEL_NATIVE_WORK_PASS.json) records the successful build and printed axiom dependencies; final certification is not established.
 
 ## 1. Exact objects and quantifiers
 
@@ -471,8 +471,9 @@ Proposed preparation graph:
 Each mathematical argument is given in this packet. The conditional Lean assembly
 with explicit open bridge inputs has passed its matching native check. The later moment construction now supplies the scalar identities, energy
 readout and strict positivity, using public integral donors and rederived
-integrability helpers. The determinant and polynomial bridge constructions
-remain future work. See the [identity strengthening](ZETA7_EULER_IDENTITY_STRENGTHENING.md)
+integrability helpers. The generic determinant/minimum edges and actual Euler adapter
+are now also constructed in the [AX02 packet](ZETA7_EULER_VARIATIONAL_CONSTRUCTION.md). The polynomial
+trial bridge remains future work. See the [identity strengthening](ZETA7_EULER_IDENTITY_STRENGTHENING.md)
 for the checked moment theorem and receiving refinements.
 
 The existing nonalternating partial-zeta determinant family and the separate
@@ -486,8 +487,10 @@ receipts do not identify or verify this new Euler family.
   B-Tier proof of the conditional arithmetic receiver.
 - Open research input: actual witnesses for the quantified denominator admission.
 - New Lean declaration: natively checked conditional source with explicit bridge inputs.
-- Subsequent construction: AX01 is supplied by the checked EulerMomentModel theorem;
-  the original route has three open inputs, and the additional adjacent-root route has two.
+- Subsequent constructions: AX01 and AX02 are supplied by checked moment and
+  determinant/variational theorems. The original route has two open inputs;
+  the adjacent route has one sufficient arithmetic input. Its structural enclosure
+  and finite exclusion now have no open structural hypotheses.
 - Native work evidence: E07 build exit 0 at source c08b6e118703d4e277dc288fb4943522ee69621e.
 - Native dependency reports: standard axioms for the explicit-argument receiver;
   exactly AX01–AX04 additionally for the optional wrapper.

@@ -6,7 +6,9 @@ Scope: exact Euler remainder, rational enclosures, moment inequalities, and adja
 
 The strengthened target passed the assigned native E07 check at source
 65f83f2b6275fc8a0b161105ca616c990ec054b1. The actual moment model is constructed.
-The original route now has three open inputs; the adjacent-root route has two.
+At that source the original route had three open inputs and the adjacent route had two.
+The subsequent [AX02 construction](ZETA7_EULER_VARIATIONAL_CONSTRUCTION.md) supplies the determinant bridge,
+leaving two inputs on the original route and one on the adjacent route.
 The [native record](ZETA7_EULER_IDENTITY_STRENGTHENING.json) binds the result
 and printed dependencies. Higher-difference and degree-contraction statements
 identified as paper edges below are not promoted into native claims.
@@ -269,8 +271,9 @@ B\,\operatorname{den}(\rho_{J+1,m})
 $$
 
 This receiver bypasses the separate Chebyshev input. The moment construction
-and receiving implication have passed their native check. Its remaining inputs
-are the determinant bridge and the displayed arithmetic admission.
+and receiving implication passed their native check at the identity-stage source.
+The subsequent [variational construction](ZETA7_EULER_VARIATIONAL_CONSTRUCTION.md) supplies the determinant
+bridge. The current adjacent receiver retains only the displayed arithmetic admission.
 
 The arithmetic admission is sufficient only. It has not been derived, is
 not asserted equivalent to irrationality, and could fail for this particular
@@ -361,7 +364,7 @@ roots throughout. Its native target is:
 | [Zeta7EulerAdjacentAxioms.lean](../OddZetaConditional/Zeta7EulerAdjacentAxioms.lean) | Optional two-axiom wrapper, explicitly conditional |
 | [Zeta7EulerIdentityWorkCheck.lean](../OddZetaConditional/Zeta7EulerIdentityWorkCheck.lean) | Exact signature checks and theorem-level dependency reports |
 
-The formal original-route endpoint is:
+The historical identity-stage original-route endpoint is:
 
     ZETA7_EULER_HANKEL_THREE_INPUT_IRRATIONALITY
       (D : MomentToDeterminantBridge)
@@ -369,7 +372,7 @@ The formal original-route endpoint is:
       (A : DenominatorAdmission) :
       Irrational (oddZeta 3)
 
-The alternate endpoint is:
+The historical identity-stage alternate endpoint is:
 
     ZETA7_EULER_ADJACENT_CONDITIONAL_IRRATIONALITY
       (D : MomentToDeterminantBridge)
@@ -408,8 +411,8 @@ Euler enclosure, original three-input receiver, and adjacent two-input
 receiver are exactly propext, Classical.choice and Quot.sound. The optional
 adjacent wrapper adds exactly its two named research inputs.
 
-AX01 has therefore been supplied by a native-checked theorem. AX02 remains
-open. AX03 remains open on the original route and is not required by the
-adjacent route. Every cofinal arithmetic admission discussed here remains
+AX01 was supplied at the source above. The subsequent [AX02 construction](ZETA7_EULER_VARIATIONAL_CONSTRUCTION.md)
+supplies the determinant/variational model and checks the one-input adjacent receiver.
+AX03 remains open on the original route and is not required by the adjacent route. Every cofinal arithmetic admission discussed here remains
 unproved. Unconditional irrationality, final certification, database
 admission and theorem-binary publication are not established.

@@ -1,0 +1,519 @@
+{
+  "schema": "zeta-euler-variational-construction-v1",
+  "date": "2026-12-06",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "attack-on-zeta",
+  "status": "NATIVE_WORK_PASS",
+  "source_commit": "e69c4083e092def1318ac7479bf0061af504f8cb",
+  "constructed_bridge": {
+    "id": "AX02",
+    "declaration": "AttackOnZeta.Zeta7EulerVariationalConstruction.ZETA7_EULER_MOMENT_TO_VARIATIONAL",
+    "type": "MomentToDeterminantBridge",
+    "actual_instantiation": "AttackOnZeta.Zeta7EulerVariationalConstruction.ZETA7_EULER_HANKEL_VARIATIONAL",
+    "actual_type": "EulerHankelVariational",
+    "proof_fields": 5,
+    "custom_axioms": 0,
+    "native_status": "NATIVE_WORK_PASS",
+    "constructed_moment_input": {
+      "declaration": "AttackOnZeta.Zeta7EulerMomentConstruction.ZETA7_EULER_POSITIVE_MOMENT_IDENTIFICATION",
+      "source_commit": "65f83f2b6275fc8a0b161105ca616c990ec054b1",
+      "evidence": "calibration/ZETA7_EULER_IDENTITY_STRENGTHENING.json"
+    }
+  },
+  "structural_conclusions": [
+    {
+      "statement": "H_(J,m) is positive definite for the actual Euler errors",
+      "declaration": "AttackOnZeta.Zeta7EulerVariationalConstruction.errorGram_posDef",
+      "supplied_input": "constructed EulerMomentModel"
+    },
+    {
+      "statement": "s_(J,m)=det(H_(J,m))*(ones^T H_(J,m)^(-1) ones)>0",
+      "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_EULER_HANKEL_SLOPE_POSITIVE",
+      "supporting_declarations": [
+        "AttackOnZeta.Zeta7EulerVariationalConstruction.pencilSlope_cast_formula",
+        "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_EULER_HANKEL_SLOPE_POSITIVE"
+      ]
+    },
+    {
+      "statement": "rho_(J,m) is a root of the actual rational determinant pencil",
+      "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_EULER_HANKEL_ROOT_IDENTITY"
+    },
+    {
+      "statement": "0<zeta7-rho_(J,m)=1/(ones^T H_(J,m)^(-1) ones)=min_(sum a_i=1) a^T H_(J,m) a",
+      "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_EULER_HANKEL_ERROR_RECIPROCAL",
+      "supporting_declarations": [
+        "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_EULER_HANKEL_STRICT_POSITIVE_ERROR",
+        "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_EULER_HANKEL_ERROR_RECIPROCAL",
+        "AttackOnZeta.Zeta7EulerVariationalConstruction.rootError_le_gramEnergy",
+        "AttackOnZeta.Zeta7EulerVariationalConstruction.rootError_attained"
+      ]
+    },
+    {
+      "statement": "rho_(J+1,m)<zeta7<=2*rho_(J+1,m)-rho_(J,m)",
+      "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_EULER_ADJACENT_ENCLOSURE"
+    },
+    {
+      "statement": "One AdjacentCheck B J m excludes every rational denominator <=B",
+      "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_EULER_ADJACENT_FINITE_DENOMINATOR_EXCLUSION"
+    }
+  ],
+  "remaining_adjacent_admission": {
+    "name": "AdjacentAdmission",
+    "statement": "forall B>=1 exists J,m: B*den(rho_(J+1,m))*(rho_(J+1,m)-rho_(J,m))<1",
+    "sufficient_only": true,
+    "equivalence_to_original_admission_claimed": false,
+    "cofinal_witness_family_supplied": false,
+    "proved": false,
+    "receiver": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_IRRATIONAL_OF_ADJACENT_ADMISSION"
+  },
+  "current_frontier": {
+    "constructed_inputs": [
+      "EulerMomentModel",
+      "MomentToDeterminantBridge"
+    ],
+    "original_route_open_inputs": 2,
+    "original_route_inputs": [
+      "MomentToChebyshevBridge",
+      "DenominatorAdmission"
+    ],
+    "adjacent_route_open_inputs": 1,
+    "adjacent_route_inputs": [
+      "AdjacentAdmission"
+    ],
+    "original_arithmetic_admission_preserved": true,
+    "adjacent_arithmetic_admission_is_alternative": true,
+    "cofinal_arithmetic_admission_proved": false,
+    "historical_four_axiom_wrapper_unchanged": true,
+    "historical_two_axiom_wrapper_unchanged": true
+  },
+  "edge_check": {
+    "request_id": "zeta7-ax02-edges-509d882f-e07-r1",
+    "source": {
+      "repository": "randogelist/attack-on-stokes",
+      "commit": "509d882f84d6620e7f90c2135f581aa83e8b8c0b",
+      "package": "attack-on-zeta",
+      "target": "+OddZetaConditional.PositiveQuadraticRankOneWorkCheck:leanArts",
+      "worker": "leaner-e-07"
+    },
+    "scheduler_commit": "fa6cdf3f893c3d220ae16cb62c0c41de4f824510",
+    "state": "FINISHED",
+    "result": "NATIVE_WORK_PASS",
+    "request_readback_exact": true,
+    "source_readback_exact": true,
+    "run_id": 47671472232,
+    "run_attempt": 1,
+    "job_id": 146151409734,
+    "job_url": "https://github.com/randogelist/test/actions/runs/47671472232/job/146151409734",
+    "terminal_receipt": {
+      "event": "finished",
+      "exit_code": 0,
+      "github_run_attempt": "1",
+      "github_run_id": "47671472232",
+      "package_dir": "attack-on-zeta",
+      "phase": "build",
+      "request_id": "zeta7-ax02-edges-509d882f-e07-r1",
+      "runner_name": "Leaner-07",
+      "slot": "07",
+      "source_commit": "509d882f84d6620e7f90c2135f581aa83e8b8c0b",
+      "source_repo": "randogelist/attack-on-stokes",
+      "target": "+OddZetaConditional.PositiveQuadraticRankOneWorkCheck:leanArts",
+      "utc": "2026-12-06T16:13:27.527681+00:00"
+    },
+    "theorem_dependency_reports": [
+      {
+        "declaration": "AttackOnZeta.PositiveQuadraticMinimum.normalized_minimum_lower",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AttackOnZeta.PositiveQuadraticMinimum.normalized_minimum_attained",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AttackOnZeta.PositiveRankOneDeterminant.det_rankOne_shift",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AttackOnZeta.PositiveRankOneDeterminant.rankOne_slope_pos",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ]
+  },
+  "native_work": {
+    "request_id": "zeta7-ax02-variational-e69c4083-e07-r1",
+    "source": {
+      "repository": "randogelist/attack-on-stokes",
+      "commit": "e69c4083e092def1318ac7479bf0061af504f8cb",
+      "package": "attack-on-zeta",
+      "target": "+OddZetaConditional.Zeta7EulerVariationalWorkCheck:leanArts",
+      "worker": "leaner-e-07"
+    },
+    "scheduler_commit": "c150c3ffbfce146d007b24f069a179c28cc51abe",
+    "state": "FINISHED",
+    "result": "NATIVE_WORK_PASS",
+    "request_readback_exact": true,
+    "source_readback_exact": true,
+    "run_id": 47671936813,
+    "run_attempt": 1,
+    "job_id": 146152890729,
+    "job_url": "https://github.com/randogelist/test/actions/runs/47671936813/job/146152890729",
+    "terminal_receipt": {
+      "event": "finished",
+      "exit_code": 0,
+      "github_run_attempt": "1",
+      "github_run_id": "47671936813",
+      "package_dir": "attack-on-zeta",
+      "phase": "build",
+      "request_id": "zeta7-ax02-variational-e69c4083-e07-r1",
+      "runner_name": "Leaner-07",
+      "slot": "07",
+      "source_commit": "e69c4083e092def1318ac7479bf0061af504f8cb",
+      "source_repo": "randogelist/attack-on-stokes",
+      "target": "+OddZetaConditional.Zeta7EulerVariationalWorkCheck:leanArts",
+      "utc": "2026-12-06T16:17:02.073064+00:00"
+    },
+    "build_log_lines": [
+      "2026-12-06T16:16:54.9506761Z ⚠ [3682/3685] Built OddZetaConditional.Zeta7EulerVariationalConstruction (10s)",
+      "2026-12-06T16:16:57.5586206Z ✔ [3683/3685] Built OddZetaConditional.Zeta7EulerStructuralClosure (2.6s)",
+      "2026-12-06T16:16:59.9704741Z ✔ [3684/3685] Built OddZetaConditional.Zeta7EulerArithmeticAxiom (2.4s)",
+      "2026-12-06T16:17:02.0796580Z ℹ [3685/3685] Built OddZetaConditional.Zeta7EulerVariationalWorkCheck (1.9s)",
+      "2026-12-06T16:17:02.0889317Z Build completed successfully (3685 jobs)."
+    ],
+    "theorem_dependency_reports": [
+      {
+        "declaration": "AttackOnZeta.Zeta7EulerVariationalConstruction.ZETA7_EULER_MOMENT_TO_VARIATIONAL",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AttackOnZeta.Zeta7EulerVariationalConstruction.ZETA7_EULER_HANKEL_VARIATIONAL",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_EULER_ADJACENT_ENCLOSURE",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_EULER_ADJACENT_FINITE_DENOMINATOR_EXCLUSION",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_IRRATIONAL_OF_ADJACENT_ADMISSION",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.Research.ZETA7_EULER_ADJACENT_ARITHMETIC_CLOSURE",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound",
+          "AttackOnZeta.Zeta7EulerStructuralClosure.Research.AX04_ADJACENT_ROOT_DENOMINATOR_ADMISSION"
+        ]
+      }
+    ]
+  },
+  "native_attempts": [
+    {
+      "request_id": "zeta7-ax02-edges-509d882f-e07-r1",
+      "source": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "509d882f84d6620e7f90c2135f581aa83e8b8c0b",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.PositiveQuadraticRankOneWorkCheck:leanArts",
+        "worker": "leaner-e-07"
+      },
+      "scheduler_commit": "fa6cdf3f893c3d220ae16cb62c0c41de4f824510",
+      "state": "FINISHED",
+      "result": "NATIVE_WORK_PASS",
+      "request_readback_exact": true,
+      "source_readback_exact": true,
+      "run_id": 47671472232,
+      "run_attempt": 1,
+      "job_id": 146151409734,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47671472232/job/146151409734",
+      "terminal_receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47671472232",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta7-ax02-edges-509d882f-e07-r1",
+        "runner_name": "Leaner-07",
+        "slot": "07",
+        "source_commit": "509d882f84d6620e7f90c2135f581aa83e8b8c0b",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.PositiveQuadraticRankOneWorkCheck:leanArts",
+        "utc": "2026-12-06T16:13:27.527681+00:00"
+      },
+      "theorem_dependency_reports": [
+        {
+          "declaration": "AttackOnZeta.PositiveQuadraticMinimum.normalized_minimum_lower",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.PositiveQuadraticMinimum.normalized_minimum_attained",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.PositiveRankOneDeterminant.det_rankOne_shift",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.PositiveRankOneDeterminant.rankOne_slope_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "request_id": "zeta7-ax02-variational-e69c4083-e07-r1",
+      "source": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "e69c4083e092def1318ac7479bf0061af504f8cb",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta7EulerVariationalWorkCheck:leanArts",
+        "worker": "leaner-e-07"
+      },
+      "scheduler_commit": "c150c3ffbfce146d007b24f069a179c28cc51abe",
+      "state": "FINISHED",
+      "result": "NATIVE_WORK_PASS",
+      "request_readback_exact": true,
+      "source_readback_exact": true,
+      "run_id": 47671936813,
+      "run_attempt": 1,
+      "job_id": 146152890729,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47671936813/job/146152890729",
+      "terminal_receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47671936813",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta7-ax02-variational-e69c4083-e07-r1",
+        "runner_name": "Leaner-07",
+        "slot": "07",
+        "source_commit": "e69c4083e092def1318ac7479bf0061af504f8cb",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta7EulerVariationalWorkCheck:leanArts",
+        "utc": "2026-12-06T16:17:02.073064+00:00"
+      },
+      "build_log_lines": [
+        "2026-12-06T16:16:54.9506761Z ⚠ [3682/3685] Built OddZetaConditional.Zeta7EulerVariationalConstruction (10s)",
+        "2026-12-06T16:16:57.5586206Z ✔ [3683/3685] Built OddZetaConditional.Zeta7EulerStructuralClosure (2.6s)",
+        "2026-12-06T16:16:59.9704741Z ✔ [3684/3685] Built OddZetaConditional.Zeta7EulerArithmeticAxiom (2.4s)",
+        "2026-12-06T16:17:02.0796580Z ℹ [3685/3685] Built OddZetaConditional.Zeta7EulerVariationalWorkCheck (1.9s)",
+        "2026-12-06T16:17:02.0889317Z Build completed successfully (3685 jobs)."
+      ],
+      "theorem_dependency_reports": [
+        {
+          "declaration": "AttackOnZeta.Zeta7EulerVariationalConstruction.ZETA7_EULER_MOMENT_TO_VARIATIONAL",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta7EulerVariationalConstruction.ZETA7_EULER_HANKEL_VARIATIONAL",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_EULER_ADJACENT_ENCLOSURE",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_EULER_ADJACENT_FINITE_DENOMINATOR_EXCLUSION",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_IRRATIONAL_OF_ADJACENT_ADMISSION",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.Research.ZETA7_EULER_ADJACENT_ARITHMETIC_CLOSURE",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound",
+            "AttackOnZeta.Zeta7EulerStructuralClosure.Research.AX04_ADJACENT_ROOT_DENOMINATOR_ADMISSION"
+          ]
+        }
+      ]
+    }
+  ],
+  "theorem_dependency_reports": [
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerVariationalConstruction.ZETA7_EULER_MOMENT_TO_VARIATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerVariationalConstruction.ZETA7_EULER_HANKEL_VARIATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_EULER_ADJACENT_ENCLOSURE",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_EULER_ADJACENT_FINITE_DENOMINATOR_EXCLUSION",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.ZETA7_IRRATIONAL_OF_ADJACENT_ADMISSION",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerStructuralClosure.Research.ZETA7_EULER_ADJACENT_ARITHMETIC_CLOSURE",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "AttackOnZeta.Zeta7EulerStructuralClosure.Research.AX04_ADJACENT_ROOT_DENOMINATOR_ADMISSION"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "path": "attack-on-zeta/OddZetaConditional/PositiveQuadraticMinimum.lean",
+      "lines": 108
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/PositiveQuadraticRankOneWorkCheck.lean",
+      "lines": 16
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/PositiveRankOneDeterminant.lean",
+      "lines": 60
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta7EulerVariationalConstruction.lean",
+      "lines": 191
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta7EulerStructuralClosure.lean",
+      "lines": 76
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta7EulerArithmeticAxiom.lean",
+      "lines": 24
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta7EulerVariationalWorkCheck.lean",
+      "lines": 23
+    }
+  ],
+  "environment": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d"
+  },
+  "evidence": {
+    "exact_request_and_source_binding": true,
+    "native_work_pass": true,
+    "native_printed_dependencies_observed": true,
+    "constructed_bridge_custom_axioms": 0,
+    "unconditional_adjacent_structure_custom_axioms": 0,
+    "explicit_argument_irrationality_receiver_custom_axioms": 0,
+    "optional_arithmetic_wrapper_custom_axioms": 1,
+    "assistant_local_lean_execution": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_theorem_binary": false,
+    "unconditional_irrationality": false
+  },
+  "workflow": {
+    "worker_authorization": "User: take any compatible; E07 retained for this continued zeta task.",
+    "provider_observed_revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false,
+    "goal_changed": false,
+    "main_only_publication": true
+  },
+  "proof_packet": "calibration/ZETA7_EULER_VARIATIONAL_CONSTRUCTION.md"
+}
