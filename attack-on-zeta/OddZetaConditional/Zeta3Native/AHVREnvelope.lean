@@ -10,7 +10,7 @@ Chebyshev `psi` as an explicit input. Supplying that input from full AHVR is a
 separate project endpoint/projection; no axiom is declared in this module.
 
 The proof uses the pinned Mathlib theorem
-`Real.isLittleO_log_rpow_rpow_atTop` at exponent `1/2` and derives the relative
+`_root_.isLittleO_log_rpow_rpow_atTop` at exponent `1/2` and derives the relative
 Chebyshev bound directly. No ordinary prime-counting PNT is introduced.
 
 Prepared for Lean 4.33.0 / Mathlib
@@ -49,7 +49,7 @@ theorem eventually_abs_psi_sub_le_of_principalSquareRootBound
       (fun x : ℝ => (Real.log x) ^ (2 : ℕ)) =o[atTop]
         (fun x : ℝ => x ^ (1 / 2 : ℝ)) := by
     simpa only [Real.rpow_two] using
-      (Real.isLittleO_log_rpow_rpow_atTop (2 : ℝ)
+      (_root_.isLittleO_log_rpow_rpow_atTop (2 : ℝ)
         (show (0 : ℝ) < 1 / 2 by norm_num))
   have hscaled :
       (fun x : ℝ => (4 * C) * (Real.log x) ^ (2 : ℕ)) =o[atTop]
@@ -99,7 +99,8 @@ theorem eventually_psi_le_linear_of_principalSquareRootBound
     (le_abs_self (Chebyshev.psi x - x)).trans hx
   calc
     Chebyshev.psi x = (Chebyshev.psi x - x) + x := by ring
-    _ ≤ ε * x + x := add_le_add_right hsub x
+    _ ≤ ε * x + x := by
+      simpa only [add_comm] using (add_le_add_right hsub x)
     _ = (1 + ε) * x := by ring
 
 end Zeta3Native

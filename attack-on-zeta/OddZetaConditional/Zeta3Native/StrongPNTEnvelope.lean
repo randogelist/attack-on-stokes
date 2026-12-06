@@ -108,7 +108,10 @@ theorem strongPNTDecay_tendsto_zero (c : ℝ) (hc : 0 < c) :
   have hscaled :
       Tendsto (fun x : ℝ => c * Real.sqrt (Real.log x)) atTop atTop :=
     hsqrtlog.const_mul_atTop hc
-  simpa only [strongPNTDecay, neg_mul] using
+  change Tendsto
+    (fun x : ℝ => Real.exp (-c * Real.sqrt (Real.log x)))
+    atTop (𝓝 (0 : ℝ))
+  simpa only [Function.comp_def, neg_mul] using
     Real.tendsto_exp_neg_atTop_nhds_zero.comp hscaled
 
 namespace StrongPNTExplicitBound
@@ -146,7 +149,8 @@ theorem eventually_psi_le_linear
     (le_abs_self (Chebyshev.psi x - x)).trans hx
   calc
     Chebyshev.psi x = (Chebyshev.psi x - x) + x := by ring
-    _ ≤ ε * x + x := add_le_add_right hsub x
+    _ ≤ ε * x + x := by
+      simpa only [add_comm] using (add_le_add_right hsub x)
     _ = (1 + ε) * x := by ring
 
 end StrongPNTExplicitBound

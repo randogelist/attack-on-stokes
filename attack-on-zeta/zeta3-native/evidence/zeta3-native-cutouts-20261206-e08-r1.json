@@ -1,0 +1,65 @@
+{
+  "schema": "zeta3-native-work-failure-v1",
+  "classification": "NATIVE_WORK_CHECK_FAILURE_NOT_CERTIFICATION",
+  "request_id": "zeta3-native-cutouts-20261206-e08-r1",
+  "request_repository": "randogelist/test",
+  "request_commit": "c37aeb37f93f8e635a43e08a10c128e67f6a21ec",
+  "binding": {
+    "repository": "randogelist/attack-on-stokes",
+    "commit": "66669e703b683bfebab41124bcb7e2404033c9e9",
+    "package": "attack-on-zeta",
+    "target": "+OddZetaConditional.Zeta3Native.WorkCheck:leanArts",
+    "worker": "leaner-e-08"
+  },
+  "run_id": 47678092163,
+  "run_attempt": 1,
+  "job_id": 146172528997,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47678092163/job/146172528997",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 1,
+  "finished_utc": "2026-12-06T17:18:33.061348+00:00",
+  "built_modules_observed": [
+    "OddZetaConditional.Zeta3Native.LCMArithmetic",
+    "OddZetaConditional.Zeta3Native.BeukersCutout",
+    "OddZetaConditional.Zeta3Native.IntegerForms",
+    "OddZetaConditional.Zeta3Framework.NativeArithmetic"
+  ],
+  "errors": [
+    {
+      "module": "OddZetaConditional.Zeta3Native.StrongPNTEnvelope",
+      "line": 111,
+      "column": 2,
+      "diagnostic": "Type mismatch after simplification: composed exp(-x) limit versus Tendsto (strongPNTDecay c).",
+      "repair": "Explicitly change the target to its lambda expression and simplify Function.comp_def and neg_mul."
+    },
+    {
+      "module": "OddZetaConditional.Zeta3Native.StrongPNTEnvelope",
+      "line": 149,
+      "column": 21,
+      "diagnostic": "add_le_add_right places x on the left; calc expects x on the right.",
+      "repair": "Normalize both sides with simpa only [add_comm]."
+    },
+    {
+      "module": "OddZetaConditional.Zeta3Native.AHVREnvelope",
+      "line": 52,
+      "column": 7,
+      "diagnostic": "Unknown constant Real.isLittleO_log_rpow_rpow_atTop.",
+      "repair": "Use the existing pinned declaration _root_.isLittleO_log_rpow_rpow_atTop."
+    },
+    {
+      "module": "OddZetaConditional.Zeta3Native.AHVREnvelope",
+      "line": 102,
+      "column": 21,
+      "diagnostic": "add_le_add_right places x on the left; calc expects x on the right.",
+      "repair": "Normalize both sides with simpa only [add_comm]."
+    }
+  ],
+  "cache_probe_exit_3_is_terminal_failure": false,
+  "combined_target_passed": false,
+  "downstream_axiom_checks_completed": false,
+  "repair_native_result": "UNKNOWN_UNTIL_FRESH_BOUND_OBSERVATION",
+  "endpoint_statements_changed": false,
+  "source_axioms_changed": false,
+  "final_certification": false
+}

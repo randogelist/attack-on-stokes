@@ -62,12 +62,12 @@
   "new_lcm_bound_axiom": false,
   "new_normalization_axiom": false,
   "local_lean_execution": false,
-  "native_result": "UNKNOWN_NOT_OBSERVED",
+  "native_result": "UNKNOWN_FOR_REPAIRED_SOURCE",
   "final_certification": false,
   "files": [
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/AHVREnvelope.lean",
-      "lines": 105,
+      "lines": 106,
       "imports": [
         "Mathlib.NumberTheory.Chebyshev",
         "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
@@ -134,7 +134,7 @@
     },
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/StrongPNTEnvelope.lean",
-      "lines": 167,
+      "lines": 171,
       "imports": [
         "Mathlib.NumberTheory.Chebyshev",
         "Mathlib.Analysis.Asymptotics.Defs",
@@ -153,5 +153,11 @@
         "Lean"
       ]
     }
-  ]
+  ],
+  "last_observed_request": {
+    "request_id": "zeta3-native-cutouts-20261206-e08-r1",
+    "source_commit": "66669e703b683bfebab41124bcb7e2404033c9e9",
+    "result": "FINISHED_EXIT_1",
+    "record": "attack-on-zeta/zeta3-native/evidence/zeta3-native-cutouts-20261206-e08-r1.json"
+  }
 }

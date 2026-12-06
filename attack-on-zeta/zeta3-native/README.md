@@ -1,6 +1,6 @@
 # Native zeta-three assembly
 
-Status: **prepared source; assigned-worker result pending**.
+Status: **repaired source; replacement assigned-worker result pending**.
 Target: A-Tier preparation, with explicit Stage 1 source inputs.
 Package: `attack-on-zeta`, Lean `4.33.0`, Mathlib
 `db584cd6d46c92f209a44c0f1c829460d327499d`.
@@ -13,6 +13,23 @@ Native target:
 
 The assigned worker is `leaner-e-08`. A source publication or a submission
 does not establish queue state, a compiler pass, or final certification.
+
+## Native work record
+
+Request `zeta3-native-cutouts-20261206-e08-r1` compiled source
+`66669e703b683bfebab41124bcb7e2404033c9e9` on `leaner-e-08` and finished
+with compiler exit code 1. Its [matching native log](https://github.com/randogelist/test/actions/runs/47678092163/job/146172528997)
+reported four elaboration errors in `StrongPNTEnvelope.lean` and
+`AHVREnvelope.lean`. The retained Beukers cutout, LCM arithmetic, integer-form
+receiver, and existing framework arithmetic module were recorded as built.
+The downstream combined target was not reached successfully.
+
+This revision corrects the root namespace of the logarithm little-o theorem,
+explicitly unfolds the exponential-limit composition, and normalizes addition
+order in both one-sided psi bounds. The endpoint statements and source inputs
+are unchanged. These repairs await a fresh immutable worker08 request and do
+not establish a native pass. The exact failed binding and diagnostics are
+retained in `evidence/zeta3-native-cutouts-20261206-e08-r1.json`.
 
 ## The assembled theorem
 
