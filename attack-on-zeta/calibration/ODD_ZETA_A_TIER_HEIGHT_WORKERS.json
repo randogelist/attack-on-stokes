@@ -1,0 +1,72 @@
+{
+  "schema": "odd-zeta-a-tier-height-workers-v1",
+  "branch": "main",
+  "classification": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "source_batches": [
+    {
+      "source_commit": "d686b9a6095074782f18d716770155c599c37ea3",
+      "scope": "finite identity, exact height sandwich, primitive Dirichlet Laguerre edge, reduced height frontier",
+      "requests": [
+        {
+          "request_id": "czo-dirichlet-finite-id-w05-d686b9a60950-r1",
+          "request_commit": "c4a62d2e27779ddd656f6d2c5e1e24017d0570f2",
+          "worker": "leaner-e-05",
+          "package": "attack-on-zeta",
+          "target": "+OddZetaConditional.DirichletLaguerreFiniteIdentityWorkCheck:leanArts",
+          "run_id": 47709652573,
+          "observed_state": "RUNNING_OR_IN_PROGRESS"
+        },
+        {
+          "request_id": "czo-height-sandwich-w06-d686b9a60950-r1",
+          "request_commit": "1fed3267dd7931c118dd3c878ccf80c12d6a01a2",
+          "worker": "leaner-e-06",
+          "package": "attack-on-zeta",
+          "target": "+OddZetaConditional.CanonicalHeightSandwichClosureWorkCheck:leanArts",
+          "run_id": 47709662674,
+          "observed_state": "RUNNING_OR_IN_PROGRESS"
+        },
+        {
+          "request_id": "czo-height-frontier-w07-d686b9a60950-r1",
+          "request_commit": "66afb11572ccdc78be426560b3e7bf7484d69d96",
+          "worker": "leaner-e-07",
+          "package": "attack-on-zeta",
+          "target": "+OddZetaConditional.PrimitiveDirichletAdelicClosureWorkCheck:leanArts",
+          "run_id": 47709692868,
+          "observed_state": "RUNNING_OR_IN_PROGRESS"
+        },
+        {
+          "request_id": "czo-dirichlet-laguerre-w08-d686b9a60950-r1",
+          "request_commit": "77689d583ad2b9c7246c8eb4ba2cdaa7fd588232",
+          "worker": "leaner-e-08",
+          "package": "attack-on-zeta",
+          "target": "+OddZetaConditional.PrimitiveDirichletLaguerreBoundsWorkCheck:leanArts",
+          "run_id": 47709678156,
+          "observed_state": "QUEUED"
+        }
+      ]
+    },
+    {
+      "source_commit": "6dd4c4ec8759964156973ec1dc636658069c3bba",
+      "scope": "height-frontier project atlas",
+      "requests": [
+        {
+          "request_id": "czo-height-atlas-w09-6dd4c4ec8759-r1",
+          "request_commit": "911d32055b54018bf390ed2b5c140c008ef6f95d",
+          "worker": "leaner-e-09",
+          "package": "attack-on-zeta",
+          "target": "+OddZetaConditional.CanonicalHeightProjectAtlasWorkCheck:leanArts",
+          "run_id": 47709830407,
+          "observed_state": "QUEUED"
+        }
+      ]
+    }
+  ],
+  "result_boundary": {
+    "terminal_results_observed": false,
+    "native_work_pass_claimed": false,
+    "final_certification_claimed": false,
+    "database_admission_claimed": false,
+    "publication_evidence_claimed": false,
+    "polling_performed": false
+  }
+}
