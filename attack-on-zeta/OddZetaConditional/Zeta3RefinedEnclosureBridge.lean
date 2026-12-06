@@ -195,6 +195,11 @@ theorem midpoint_error_bound (n : ℕ) (hn : 1 ≤ n) :
     field_simp [hnR.ne', h1.ne', h2.ne'] <;> ring
   have h := zeta3_error_bounds n hn
   have hw := refined_interval_width n hn
+  have htwo :
+      (2 : ℝ) / ((n : ℝ) * ((n : ℝ) + 1) ^ 2 * ((n : ℝ) + 2) ^ 2) =
+        2 * (1 / ((n : ℝ) * ((n : ℝ) + 1) ^ 2 * ((n : ℝ) + 2) ^ 2)) := by
+    ring
+  rw [htwo] at hw
   apply abs_lt.mpr
   constructor <;> linarith only [h.1, h.2, hmid, hw]
 
