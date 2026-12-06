@@ -1,7 +1,7 @@
 # HVR_LACUNARY_FAMILY_IRRATIONALITY
 
-Status: B-Tier proved on paper; Lean bridge prepared, not verified.
-The complete analytic provider and finite-support converse are not yet formalized.
+Status: B-Tier proved on paper; full conditional family assembly prepared
+in Lean, not compiler-verified. The analytic provider is an explicit input.
 
 ## Theorem
 Let b,d be integers with b >= 2, d >= 3, z = c/e with c >= 0 and e >= 1
@@ -48,15 +48,43 @@ with the stated growth bound. It is not a claim about actual Dirichlet
 zero spectral values, nor a transcendence theorem.
 
 ## Formal interface and remaining obligation
-FamilyCertificate.lean defines PositiveCertificate, proves its soundness,
-defines the numerator and denominator recurrences, proves their exact
-clearing identity, and connects them to hvrValue through
-HVR_LACUNARY_FAMILY_IRRATIONALITY_of_tail.
-Here the Lean recurrences use the first n terms (n=N+1 above).
-The remaining formal analytic target is to derive its positive
-small-tail hypothesis from the displayed growth and infinite support
-conditions; the finite-support rational direction also remains to be
-formalized. All the above is independent of AHVRPNT or RH.
+
+FamilyCertificate.lean contains the candidate proof of the integer-form
+criterion, exact denominator clearing, strict positivity of the actual
+summable HVR tail for cofinal support, and rationality of the actual
+series for eventually zero multiplicities.
+
+The full conditional capstone is
+
+    IrrationalityOperator.HVR_LACUNARY_FAMILY_IRRATIONALITY
+    IrrationalityOperator.HVR_LACUNARY_ALL_FAMILIES
+
+with the explicit premise LacunaryAnalyticProvider. For every b >= 2,
+d >= 3, e > 0, c >= 0 and subexponential multiplicity w, it supplies
+LacunaryAnalyticInputs. The four fields are:
+
+    AX01  Summable (hvrTerm b d c e w)
+    AX02  Q_n <= U_n for every n
+    AX03  H - S_n <= V_n eventually
+    AX04  for every epsilon > 0, U_n V_n < epsilon eventually
+
+where n denotes the number of initial summands,
+
+    Q_n = product_(j<n) (e*b^(d^j)+c)
+    U_n = (e+c)^n exp(((d^n-1)/(d-1))*log b)
+    V_n = 2 exp(-(3/4)*d^n*log b).
+
+The theorem returns Irrational (hvrValue b d c e w) iff
+InfiniteSupport w, where InfiniteSupport means
+for every n there is j >= n with 0 < w_j.
+The supplied inputs do not assert irrationality or integer-form soundness.
+
+Taking eps=1/4 in the on-paper proof gives these four inputs.
+For d>=3 the remaining exponential margin is at least 1/4, so
+the product vanishes. The only external formal obligation of the capstone
+is constructing LacunaryAnalyticProvider from its stated parameters.
+This is a soft-A candidate; no compiler pass, axiom audit,
+certification, or unconditional formal theorem is claimed.
 
 ## Worker scope
 User granted standing access permission for leaner-e-05 for this
