@@ -13,6 +13,7 @@ import BTierLeanTreeMirror
 | Module | Responsibility |
 |---|---|
 | `MMSM.Common` | Selected trace image, native exact-readout soundness, coverage and frontier. |
+| `MMSM.FiniteTrace` | Finite-budget exhaustion and horizon trace sets, backed by the native predicate proof. |
 | `MMSM.Window` | Finite native witness sections and compatible global realization. |
 | `MMSM.Action` | Existing fixed-law cutoff route. |
 | `MMSM.Frontier` | Assembly over all dimensions, domains and positive viscosities. |
@@ -25,6 +26,10 @@ import BTierLeanTreeMirror
 All module names above have prefix `BTierLeanTreeMirror.`. The two aggregate
 modules are `BTierLeanTreeMirror` and
 `BTierLeanTreeMirror.QUANTUM_EXCLUSION`.
+
+The `+BTierLeanTreeMirror.MMSM.FiniteTraceCheck:leanArts` worker target checks
+the public set interface using the finite-trace module alone. That module uses
+Mathlib's set notation and the native proof in `Nativizer05.IndexedSetCore`.
 
 ## Main source endpoints
 
