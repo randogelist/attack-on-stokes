@@ -17,6 +17,8 @@ verified caller-level replacements.
 | `universal-rh-a-tier.json` | Prepared strict parameterized Universal/Grand consequence interface |
 | `dedekind-routes-a-tier.json` | Prepared strict parameterized Dedekind route and certificate interface |
 | `dirichlet-grh-a-tier.json` | Prepared strict parameterized Dirichlet-GRH identity and frontier interface |
+| `closure-contract-a-tier.json` | Prepared strict parameterized investigation-package contract |
+| `exact-master-a-tier.json` | Prepared strict parameterized PLSI/HVR/AHVRPNT/Universal/arithmetic master |
 | `mirrors/*.json` | Source-pinned manifests for symlinked source-free `.olean` audits |
 
 The former root `MATHLIB_IMPORTS.md` was a dated generated snapshot. It also
@@ -51,7 +53,7 @@ certification, database admission, and published binary supply remain separate.
 
 ## Langlands strict parameterized import surfaces (prepared)
 
-`LanglandsAssembly.NativeImports` now re-exports six parameterized surfaces:
+`LanglandsAssembly.NativeImports` now re-exports eight parameterized surfaces:
 
 - `NativeImports.GrandRH`: structural consequences from an explicit
   `GRAND_RH_PLUS` proof or an explicit Dedekind-transfer package and proof;
@@ -70,17 +72,30 @@ certification, database admission, and published binary supply remain separate.
 - `NativeImports.DirichletGRH`: the closed Dirichlet equivalence atlas and the
   RH-to-GRH frontier theorems from an explicit identity package and explicit
   lift or HVR adapters. The selected copied `identities` inhabitant is not
-  re-exported.
+  re-exported;
+- `NativeImports.ClosureContract`: a generic investigation package built from
+  explicit forward conditions, with every RH-level conclusion projected only
+  after an explicit Dedekind-RH proof;
+- `NativeImports.ExactMaster`: a fully parameterized exact master whose Cayley
+  identities, Langlands family, HVR, AHVR, AHVRPNT, PLSI adapters, local
+  Satake data, arithmetic realization, coverage, and equivalence conditions
+  are all explicit.
 
 The historical `SoftATier...` files remain as provenance and selected-wrapper
 experiments, but their closed axiom-carrying declarations are not re-exported
-by the strict umbrella.  Worker mirror manifests build each strict root, create
-a symlink to the compiled library, remove the original library from
-`LEAN_PATH`, hide the package proof sources, and re-run a transitive kernel
-axiom audit through the symlinked `.olean` tree.
+by the strict umbrella. The default `LanglandsAssembly` aggregate now imports
+the strict umbrella. The former broad aggregate is preserved explicitly as
+`LanglandsAssembly.FullAudit`, and the selected Soft-A subset as
+`LanglandsAssembly.LegacySoftATier`.
+
+Worker mirror manifests build each strict root, create a symlink to the
+compiled library, remove the original library from `LEAN_PATH`, hide the
+package proof sources, reject any transitive local import whose module name
+contains a `SoftATier` component, and re-run a transitive kernel axiom audit
+through the symlinked `.olean` tree.
 
 A symlinked compiled-library mirror cannot remove an axiom already recorded in
-a theorem.  It only proves that the selected parameterized roots are usable
+a theorem. It only proves that the selected parameterized roots are usable
 without their proof sources and that their compiled dependency closures contain
-no nonstandard axiom.  The six Langlands entries remain prepared until their
+no nonstandard axiom. The Langlands entries remain prepared until their
 matching mirror jobs finish successfully.
