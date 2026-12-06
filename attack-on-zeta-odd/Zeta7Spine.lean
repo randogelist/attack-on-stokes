@@ -20,4 +20,7 @@ import Zeta7Spine.LeadingCoefficientBridge
 import Zeta7Spine.PositivePolynomialIntegral
 import Zeta7Spine.PolynomialMomentFunctional
 
+import Zeta7Spine.RationalSeedBridge
+import Zeta7Spine.ActualMomentCertificate
+
 /-! Independent source edges for the zeta-seven intermediate admission spine. -/
