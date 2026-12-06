@@ -19,3 +19,9 @@ name = "PrimeSeedPrimalityWorkCheck"
 
 [[lean_lib]]
 name = "PrimeSeedWorkCheck"
+
+[[lean_lib]]
+name = "PrimeRootDecomposition"
+
+[[lean_lib]]
+name = "PrimeRootDecompositionWorkCheck"
