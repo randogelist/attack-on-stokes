@@ -1,0 +1,41 @@
+{
+  "schema": "conjecture-zeta-odd-axiom-input-native-work-v1",
+  "classification": "AXIOM_DEPENDENT_NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "0e519f146b2d7b19325e11dd495450392656bcae",
+  "source_branch": "main",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.ConjectureZetaOddAxiomInputWorkCheck:leanArts",
+  "worker": "leaner-e-01",
+  "request_id": "czo-axiom-w01-0e519f146b2d-r2",
+  "scheduler_repository": "randogelist/test",
+  "scheduler_branch": "main",
+  "scheduler_request_commit": "cf28bd73032536e04cb95b0eea74ac49c7e7415d",
+  "scheduler_request_path": "requests/czo-axiom-w01-0e519f146b2d-r2.json",
+  "submission_state": "SUBMITTED",
+  "source_readback_exact": true,
+  "request_readback_exact": true,
+  "native_state": "UNKNOWN",
+  "native_exit_code": null,
+  "native_result_observed": false,
+  "lean_toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "research_axiom": "AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd",
+  "research_axiom_type": "AttackOnZeta.CONJECTURE_ZETA_ODD",
+  "previous_attempt": {
+    "request_id": "czo-axiom-w01-c0beb70f551a-r1",
+    "source_commit": "c0beb70f551abd00d9a6cd7191cc05f762f68e02",
+    "run_id": 47693572924,
+    "job_id": 146221394767,
+    "native_exit_code": 1,
+    "record": "CONJECTURE_ZETA_ODD_AXIOM_INPUT_WORK01.json"
+  },
+  "repair": {
+    "file": "OddZetaConditional/UniformAdjacentQQRHObstruction.lean",
+    "theorem": "AttackOnZeta.UniformAdjacentQQRHObstruction.zeroAngularDefect_lt_budget_of_joint_certificate",
+    "change": "Transport the full rational comparison with Rat.cast_lt.mpr, then simplify the explicitly cast reciprocal bound.",
+    "statement_and_hypotheses_unchanged": true,
+    "new_axioms_added": false
+  },
+  "evidence_scope": "Fresh immutable request after the diagnosed cast repair. Native outcome and actual printed axiom dependencies require matching terminal diagnostics. Submission alone is not a pass."
+}
