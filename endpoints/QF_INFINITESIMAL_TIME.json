@@ -1,9 +1,11 @@
 {
-  "schema": "qf-infinitesimal-time-endpoints-v1",
+  "schema": "qf-infinitesimal-time-endpoints-v2",
   "branch": "main",
   "goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
-  "tier_target": "A-Tier native work checks; analytical closure remains conditional",
+  "tier_target": "A-Tier",
+  "evidence_scope": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
   "package": "B-Tier-Lean-Tree-Mirror",
+  "source_commit": "629af800a7277ff6b51faf4789d730a08ae3b4f5",
   "namespace": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime",
   "aggregate_module": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime",
   "core_equivalence": {
@@ -55,12 +57,125 @@
     "Zero-defect, certificate-exhaustion, or observation-vanishing estimate",
     "Selected global GGH witness family and null representation gap"
   ],
+  "native_requests": [
+    {
+      "request_id": "qf-infinitesimal-629af800-core-e01",
+      "scheduler_commit": "a4277dc9545bcbfeaaf190491ce4a4d109cafbf9",
+      "worker": "leaner-e-01",
+      "target": "+BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.Core:leanArts",
+      "state": "SUBMITTED"
+    },
+    {
+      "request_id": "qf-infinitesimal-629af800-t3-e02",
+      "scheduler_commit": "35ec8205865769823506c18ab9576bde636cc199",
+      "worker": "leaner-e-02",
+      "target": "+BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.T3:leanArts",
+      "state": "SUBMITTED"
+    },
+    {
+      "request_id": "qf-infinitesimal-629af800-r3-e03",
+      "scheduler_commit": "3b5608ab663d24e4eee7b51308cd6e619b00daea",
+      "worker": "leaner-e-03",
+      "target": "+BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.R3:leanArts",
+      "state": "SUBMITTED"
+    },
+    {
+      "request_id": "qf-infinitesimal-629af800-alldim-e04",
+      "scheduler_commit": "b4870f3b35aeae9798047c071cfbb248a876c0f0",
+      "worker": "leaner-e-04",
+      "target": "+BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.AllDimensions:leanArts",
+      "state": "SUBMITTED"
+    },
+    {
+      "request_id": "qf-infinitesimal-629af800-action-e05",
+      "scheduler_commit": "847ae090a89d3e0864e69b86a5fb13e46ba18900",
+      "worker": "leaner-e-05",
+      "target": "+BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.ActionMeasure:leanArts",
+      "state": "SUBMITTED"
+    },
+    {
+      "request_id": "qf-infinitesimal-629af800-cert-e06",
+      "scheduler_commit": "17accc02ff495c467286e0032c29722d0f0a5f59",
+      "worker": "leaner-e-06",
+      "target": "+BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.Certificates:leanArts",
+      "state": "SUBMITTED"
+    },
+    {
+      "request_id": "qf-infinitesimal-629af800-obs-e07",
+      "scheduler_commit": "c27b66dc3b5784de8fb860cb2ac9953775612ed1",
+      "worker": "leaner-e-07",
+      "target": "+BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.Observations:leanArts",
+      "state": "SUBMITTED"
+    },
+    {
+      "request_id": "qf-infinitesimal-629af800-mmsm-e08",
+      "scheduler_commit": "5d8bf891e87be2492b67d8e6613d810f090593e9",
+      "worker": "leaner-e-08",
+      "target": "+BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.MMSM:leanArts",
+      "state": "SUBMITTED"
+    },
+    {
+      "request_id": "qf-infinitesimal-629af800-aggregate-e09",
+      "scheduler_commit": "deb83477d25afb996f6527b349ebeb041b53eaaf",
+      "worker": "leaner-e-09",
+      "target": "+BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime:leanArts",
+      "state": "SUBMITTED"
+    },
+    {
+      "request_id": "qf-infinitesimal-629af800-root-e10",
+      "scheduler_commit": "1b3c029be92e08192570cbaae36eadfccbd2c662",
+      "worker": "leaner-e-10",
+      "target": "+BTierLeanTreeMirror:leanArts",
+      "state": "SUBMITTED"
+    },
+    {
+      "request_id": "qf-infinitesimal-629af800-mmsm-xcheck-e11",
+      "scheduler_commit": "154079c432a8168f67d7d37885fb8c2fbe3a75ca",
+      "worker": "leaner-e-11",
+      "target": "+BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.MMSM:leanArts",
+      "state": "SUBMITTED",
+      "single_snapshot_observation": {
+        "github_run_id": 21004242281,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    },
+    {
+      "request_id": "qf-infinitesimal-629af800-root-xcheck-e12",
+      "scheduler_commit": "5e69b4c61a60aced2a2601f54cd5161bdea9a5ab",
+      "worker": "leaner-e-12",
+      "target": "+BTierLeanTreeMirror:leanArts",
+      "state": "SUBMITTED",
+      "single_snapshot_observation": {
+        "github_run_id": 21004249624,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    }
+  ],
   "evidence": {
     "source_published_on_main": true,
-    "native_requests_submitted": false,
+    "native_requests_submitted": true,
+    "request_count": 12,
+    "workers": [
+      "leaner-e-01",
+      "leaner-e-02",
+      "leaner-e-03",
+      "leaner-e-04",
+      "leaner-e-05",
+      "leaner-e-06",
+      "leaner-e-07",
+      "leaner-e-08",
+      "leaner-e-09",
+      "leaner-e-10",
+      "leaner-e-11",
+      "leaner-e-12"
+    ],
     "native_work_passes": [],
+    "unobserved_terminal_states": "UNKNOWN",
     "final_certification": false,
     "database_admission": false,
-    "published_binary": false
+    "published_binary": false,
+    "local_fallback_used": false
   }
 }
