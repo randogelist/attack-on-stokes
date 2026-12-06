@@ -19,3 +19,7 @@ name = "ZetaOddAxiomInputs"
 # Opt-in GRH/AHVRPNT exceptional-phase conditional receiver.
 [[lean_lib]]
 name = "ZetaOddExceptionalPhase"
+
+# Opt-in master with factorial arithmetic and the prior conditional receivers.
+[[lean_lib]]
+name = "ZetaOddSoftMaster"
