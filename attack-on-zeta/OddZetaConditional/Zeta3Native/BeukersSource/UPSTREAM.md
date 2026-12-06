@@ -17,8 +17,12 @@ Foundation: Lean 4.33.0 and Mathlib
 
 - Imports point to the new module locations and to the corresponding pinned
   Mathlib modules. Tactic imports are explicit.
-- Legacy derivative and infinite-sum theorem names are replaced by their
-  current pinned names, preserving their statements and argument order.
+- Derivative and differentiability calls use the current function-form APIs.
+  Infinite-sum and finite-interval identities use their pinned namespaces.
+  Measurable-coordinate witnesses and pointwise integral congruences follow
+  the current interfaces. The affine integral substitution is written directly.
+  Signed multiplication comparisons retain their explicit positivity proofs.
+  These compatibility edits preserve the retained theorem statements.
 - `Basic.lean` retains the source through `JJ_upper`. The subsequent
   prime-counting/PNT and irrationality tail is omitted and supplied by the
   already checked native AHVR/LCM/integer-form spine.

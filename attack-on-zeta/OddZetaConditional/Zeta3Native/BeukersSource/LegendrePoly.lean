@@ -3,7 +3,7 @@ import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.Polynomial.Eval.SMul
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Data.Real.StarOrdered
+import Mathlib.Algebra.Order.Star.Real
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Tactic
 
@@ -165,16 +165,16 @@ theorem differentiableAt_inv_special {x a : ℝ} {n : ℕ}
         suffices 0 < q * a * q by linarith
         exact mul_pos (mul_pos qq ha) qq
       _ < 1 / 2 * q := by
-        rw [mul_lt_mul_right (a := q) qq]
+        rw [mul_lt_mul_iff_left₀ qq]
         linarith
       _ < q := by linarith
     specialize qqq this
     rw [div_lt_iff₀] at qqq
     · have : 1 <  |1 - a * (a * q / 2 * q + x)| ^ (n + 1) := by
-        rwa [← mul_lt_mul_left (a := ↑n ! * |a| ^ n) h₁, mul_one]
+        rwa [← mul_lt_mul_iff_right₀ h₁, mul_one]
       rw [mul_add, add_comm, ← sub_sub, hx, zero_sub, abs_neg] at this
       have : |a * (a * q / 2 * q)| ^ (n + 1) < 1 := by
-        apply pow_lt_one₀ (by simp) _ (by omega)
+        apply pow_lt_one₀ (abs_nonneg _) _ (by omega)
         · nth_rewrite 2 [mul_comm]
           rw [← mul_assoc, ← mul_div_assoc, ← pow_two]
           rw [show |((a * q) ^ 2 / 2 : ℝ)| = ((a * q) ^ 2 / 2 : ℝ) by exact abs_eq_self.2 (by positivity)]
@@ -196,7 +196,7 @@ theorem differentiableAt_inv_special {x a : ℝ} {n : ℕ}
     specialize qqq this
     rw [div_lt_iff₀] at qqq
     · have : 1 <  |1 - a * (q / 2 + x)| ^ (n + 1) := by
-        rwa [← mul_lt_mul_left (a := ↑n ! * |a| ^ n) h₁, mul_one]
+        rwa [← mul_lt_mul_iff_right₀ h₁, mul_one]
       rw [mul_add, add_comm, ← sub_sub, hx, zero_sub, abs_neg, ← mul_div_assoc, h2] at this
       have : 1 < (1 / 2 : ℝ) := by
         suffices (1 : ℝ) ≥ |(1 / 2 : ℝ)| ^ (n + 1) by linarith
@@ -216,7 +216,7 @@ theorem differentiableAt_inv_special {x a : ℝ} {n : ℕ}
     specialize qqq this
     rw [div_lt_iff₀] at qqq
     · have : 1 <  |1 - a * (1 / a + x)| ^ (n + 1) := by
-        rwa [← mul_lt_mul_left (a := ↑n ! * |a| ^ n) h₁, mul_one]
+        rwa [← mul_lt_mul_iff_right₀ h₁, mul_one]
       rw [mul_add, add_comm, ← sub_sub, hx, zero_sub, abs_neg, ← mul_div_assoc, mul_one,
         div_self (by linarith)] at this
       simp only [abs_one, one_pow, lt_self_iff_false] at this
@@ -235,8 +235,8 @@ lemma n_derivative {a : ℝ} (n : ℕ) (ha : a > 0) : deriv^[n] (fun x ↦ 1 / (
       rw [Function.iterate_succ_apply', hn]
       apply deriv_zero_of_not_differentiableAt
       exact differentiableAt_inv_special ha h
-    · rw [Function.iterate_succ_apply', hn, deriv_div]
-      · simp only [differentiableAt_const, deriv_mul, deriv_const', zero_mul, deriv_fun_pow,
+    · rw [Function.iterate_succ_apply', hn, deriv_fun_div]
+      · simp only [differentiableAt_const, deriv_fun_mul, deriv_const', zero_mul, deriv_fun_pow,
         mul_zero, add_zero, zero_sub]
         rw [div_eq_div_iff]
         · rw [deriv_fun_pow, deriv_const_sub, deriv_const_mul]
@@ -246,19 +246,19 @@ lemma n_derivative {a : ℝ} (n : ℕ) (ha : a > 0) : deriv^[n] (fun x ↦ 1 / (
             rw [Nat.factorial_succ, ← pow_mul', Nat.cast_mul]
             ring
           · apply differentiableAt_id
-          · apply DifferentiableAt.sub
+          · apply DifferentiableAt.fun_sub
             · apply differentiableAt_const
-            · apply DifferentiableAt.mul
+            · apply DifferentiableAt.fun_mul
               · apply differentiableAt_const
               · apply differentiableAt_id
         · apply pow_ne_zero
           exact pow_ne_zero (n + 1) hne
         · exact pow_ne_zero (n + 1 + 1) hne
       · apply differentiableAt_const
-      · apply DifferentiableAt.pow
-        apply DifferentiableAt.sub
+      · apply DifferentiableAt.fun_pow
+        apply DifferentiableAt.fun_sub
         · apply differentiableAt_const
-        · apply DifferentiableAt.mul
+        · apply DifferentiableAt.fun_mul
           · apply differentiableAt_const
           · apply differentiableAt_id
       · exact pow_ne_zero (n + 1) hne
@@ -338,8 +338,8 @@ lemma n_derivative' {x z : ℝ} (n : ℕ) (hx : x ∈ Set.Ioo 0 1) (hz : z ∈ S
         · apply pow_ne_zero
           nlinarith
       exact differentiableAt_inv_special' c x y z n hc hx hz h
-    · rw [Function.iterate_succ_apply', hn, deriv_div]
-      · simp only [differentiableAt_const, deriv_mul, deriv_const', zero_mul, deriv_fun_pow,
+    · rw [Function.iterate_succ_apply', hn, deriv_fun_div]
+      · simp only [differentiableAt_const, deriv_fun_mul, deriv_const', zero_mul, deriv_fun_pow,
         mul_zero, add_zero, zero_sub]
         have h : (fun y ↦ (1 - (1 - x * y) * z) ^ (n + 1)) = fun y ↦ (1 - z + x * z * y) ^ (n + 1) := by
           ext _; ring
@@ -351,16 +351,16 @@ lemma n_derivative' {x z : ℝ} (n : ℕ) (hx : x ∈ Set.Ioo 0 1) (hz : z ∈ S
               show ((n + 1)! : ℝ) = (((n : ℕ) + 1) : ℝ) * (n !) by rw [Nat.factorial_succ]; norm_cast]
             ring
           · apply differentiableAt_id
-          · apply DifferentiableAt.add
+          · apply DifferentiableAt.fun_add
             · apply differentiableAt_const
-            · apply DifferentiableAt.mul
+            · apply DifferentiableAt.fun_mul
               · apply differentiableAt_const
               · apply differentiableAt_id
         · apply pow_ne_zero
           exact pow_ne_zero (n + 1) hne
         · exact pow_ne_zero (n + 1 + 1) hne
       · apply differentiableAt_const
-      · apply DifferentiableAt.pow
+      · apply DifferentiableAt.fun_pow
         apply DifferentiableAt.const_sub
         apply DifferentiableAt.mul_const
         apply DifferentiableAt.const_sub
@@ -472,12 +472,12 @@ lemma integral_shiftedLegendre_mul_smooth_eq_aux {x z : ℝ} (n m : ℕ) (h : m 
     · intro x _
       simp_rw [Polynomial.iterate_derivative_mul, Polynomial.eval_finset_sum]
       simp only [Nat.succ_eq_add_one, nsmul_eq_mul, eval_mul, eval_natCast, map_sum, eval_finset_sum]
-      apply HasDerivAt.sum
+      apply HasDerivAt.fun_sum
       intro i _
       simp only [derivative_mul, derivative_natCast, zero_mul, zero_add, eval_mul, eval_natCast,
         eval_add]
       apply HasDerivAt.const_mul
-      apply HasDerivAt.mul
+      apply HasDerivAt.fun_mul
       · rw [Polynomial.iterate_derivative_X_pow_eq_smul]
         simp only [eval_smul, eval_pow, eval_X, smul_eq_mul, LinearMapClass.map_smul,
           derivative_X_pow, map_natCast, eval_mul, eval_natCast]
@@ -501,7 +501,7 @@ lemma integral_shiftedLegendre_mul_smooth_eq_aux {x z : ℝ} (n m : ℕ) (h : m 
         simp only [mul_comp, pow_comp, X_comp, eval_mul, map_natCast, natCast_comp, eval_neg,
           eval_mul, eval_natCast, eval_pow, eval_sub, eval_one, eval_X]
         rw [← mul_neg_one]
-        apply HasDerivAt.pow
+        apply HasDerivAt.fun_pow
         apply HasDerivAt.const_sub
         apply hasDerivAt_id
     · intro y hy
@@ -532,7 +532,7 @@ lemma integral_shiftedLegendre_mul_smooth_eq_aux {x z : ℝ} (n m : ℕ) (h : m 
         · apply pow_ne_zero
           apply pow_ne_zero _ hh
       rw [this]
-      apply HasDerivAt.div
+      apply HasDerivAt.fun_div
       · apply hasDerivAt_const
       · have : (↑m + 1) * (x * z) * (1 - (1 - x * y) * z) ^ m = deriv (fun y ↦ (1 - (1 - x * y) * z) ^ (m + 1)) y := by
           simp only [show 1 - (1 - x * y) * z = 1 - z + x * z * y by ring]
@@ -547,7 +547,7 @@ lemma integral_shiftedLegendre_mul_smooth_eq_aux {x z : ℝ} (n m : ℕ) (h : m 
             · apply DifferentiableAt.const_sub
               apply DifferentiableAt.const_mul differentiableAt_id
         simp only [this, hasDerivAt_deriv_iff]
-        apply DifferentiableAt.pow
+        apply DifferentiableAt.fun_pow
         apply DifferentiableAt.const_sub
         apply DifferentiableAt.mul_const
         · apply DifferentiableAt.const_sub

@@ -1,0 +1,224 @@
+{
+  "schema": "zeta3-native-work-evidence-v1",
+  "classification": "NATIVE_WORK_FAILURE_NOT_CERTIFICATION",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "5b66e4542e9c6ff1ad0c04978f87272c9640ccec",
+  "request_id": "zeta3-soft-ahvrpnt-20261206-e08-r1",
+  "request_commit": "b8b8738c18c6c11cd903ed811fe9f64fd1f7db13",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.SoftAWorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "runner_name": "Leaner-08",
+  "run_id": 47681773576,
+  "run_attempt": 1,
+  "job_id": 146184298162,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47681773576/job/146184298162",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 1,
+  "finished_at_utc": "2026-12-06T17:54:56.306635+00:00",
+  "modules_recorded_built": [
+    "OddZetaConditional.Zeta3Native.BeukersSource.Denominator",
+    "OddZetaConditional.Zeta3Native.BeukersSource.Bound"
+  ],
+  "failed_modules": [
+    "OddZetaConditional.Zeta3Native.BeukersSource.LegendrePoly",
+    "OddZetaConditional.Zeta3Native.BeukersSource.Integral"
+  ],
+  "diagnostics": [
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/LegendrePoly.lean",
+      "line": 168,
+      "column": 12,
+      "message": "failed to synthesize instance of type class"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/LegendrePoly.lean",
+      "line": 167,
+      "column": 23,
+      "message": "unsolved goals"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/LegendrePoly.lean",
+      "line": 174,
+      "column": 15,
+      "message": "failed to synthesize instance of type class"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/LegendrePoly.lean",
+      "line": 177,
+      "column": 27,
+      "message": "unsolved goals"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/LegendrePoly.lean",
+      "line": 199,
+      "column": 15,
+      "message": "failed to synthesize instance of type class"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/LegendrePoly.lean",
+      "line": 219,
+      "column": 15,
+      "message": "failed to synthesize instance of type class"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/LegendrePoly.lean",
+      "line": 238,
+      "column": 44,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/LegendrePoly.lean",
+      "line": 341,
+      "column": 44,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/LegendrePoly.lean",
+      "line": 475,
+      "column": 6,
+      "message": "Tactic `apply` failed: could not unify the conclusion of `@HasDerivAt.sum`"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 334,
+      "column": 10,
+      "message": "Tactic `apply` failed: could not unify the conclusion of `AEMeasurable.snd`"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 336,
+      "column": 10,
+      "message": "Tactic `apply` failed: could not unify the conclusion of `AEMeasurable.snd`"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 336,
+      "column": 58,
+      "message": "Type mismatch"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 342,
+      "column": 4,
+      "message": "Tactic `apply` failed: could not unify the conclusion of `AEMeasurable.snd`"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 342,
+      "column": 52,
+      "message": "Type mismatch"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 360,
+      "column": 5,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 502,
+      "column": 69,
+      "message": "Application type mismatch: The argument"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 503,
+      "column": 10,
+      "message": "No goals to be solved"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 575,
+      "column": 71,
+      "message": "Application type mismatch: The argument"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 576,
+      "column": 6,
+      "message": "No goals to be solved"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 599,
+      "column": 73,
+      "message": "Application type mismatch: The argument"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 600,
+      "column": 8,
+      "message": "No goals to be solved"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 619,
+      "column": 71,
+      "message": "Application type mismatch: The argument"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 620,
+      "column": 12,
+      "message": "No goals to be solved"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 662,
+      "column": 73,
+      "message": "Application type mismatch: The argument"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 663,
+      "column": 8,
+      "message": "No goals to be solved"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 673,
+      "column": 8,
+      "message": "`simp` made no progress"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 752,
+      "column": 14,
+      "message": "Unknown constant `Nat.Ico_succ_right`"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 836,
+      "column": 10,
+      "message": "Unknown constant `Nat.Ico_succ_right`"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 928,
+      "column": 14,
+      "message": "Unknown identifier `tsum_sub`"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 1127,
+      "column": 10,
+      "message": "Unknown constant `Nat.Ico_succ_succ`"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 1145,
+      "column": 10,
+      "message": "Unknown constant `Nat.Ico_succ_succ`"
+    }
+  ],
+  "expected_completion_marker_observed": false,
+  "endpoint_axiom_check_completed": false,
+  "result_scope": "Exact r1 source and target only; the later repair requires its own matching worker result.",
+  "local_lean_execution": false,
+  "final_certification": false
+}

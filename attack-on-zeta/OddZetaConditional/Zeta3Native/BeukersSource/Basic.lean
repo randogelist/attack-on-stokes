@@ -177,28 +177,20 @@ lemma integrableOn_JJ' (n : ℕ) : MeasureTheory.Integrable (fun (x : ℝ × ℝ
       apply AEMeasurable.div
       · apply AEMeasurable.mul _ (AEMeasurable.const_sub (AEMeasurable.fst (f := id) aemeasurable_id) _)
         apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
-        apply AEMeasurable.mul _ (AEMeasurable.const_sub (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-          (AEMeasurable.snd (f := id) aemeasurable_id)) _)
-        apply AEMeasurable.mul _ (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-          (AEMeasurable.snd (f := id) aemeasurable_id))
-        apply AEMeasurable.mul _ (AEMeasurable.const_sub (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1)
-          (AEMeasurable.fst (f := id) aemeasurable_id)) _)
-        exact (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1)
-          (AEMeasurable.fst (f := id) aemeasurable_id))
+        apply AEMeasurable.mul _ (AEMeasurable.const_sub ((measurable_snd.comp measurable_snd).aemeasurable) _)
+        apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
+        apply AEMeasurable.mul _ (AEMeasurable.const_sub ((measurable_fst.comp measurable_snd).aemeasurable) _)
+        exact ((measurable_fst.comp measurable_snd).aemeasurable)
       · apply AEMeasurable.const_sub
         apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
         apply AEMeasurable.const_sub
-        apply AEMeasurable.mul _ (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-          (AEMeasurable.snd (f := id) aemeasurable_id))
-        exact (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1)
-          (AEMeasurable.fst (f := id) aemeasurable_id))
+        apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
+        exact ((measurable_fst.comp measurable_snd).aemeasurable)
     · apply AEMeasurable.const_sub
       apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
       apply AEMeasurable.const_sub
-      apply AEMeasurable.mul _ (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-        (AEMeasurable.snd (f := id) aemeasurable_id))
-      exact (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1)
-        (AEMeasurable.fst (f := id) aemeasurable_id))
+      apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
+      exact ((measurable_fst.comp measurable_snd).aemeasurable)
   · rw [MeasureTheory.hasFiniteIntegral_iff_norm]
     set k := _
     change k < ⊤
@@ -282,21 +274,19 @@ lemma integrableOn_JJ1 (n : ℕ) : MeasureTheory.Integrable
         apply Finset.aemeasurable_sum
         intro i _
         apply AEMeasurable.const_mul
-        apply AEMeasurable.pow_const (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1) _)
-        apply AEMeasurable.fst (f := id) aemeasurable_id
+        apply AEMeasurable.pow_const
+        exact (measurable_fst.comp measurable_snd).aemeasurable
       · simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
         apply Finset.aemeasurable_sum
         intro i _
         apply AEMeasurable.const_mul
-        apply AEMeasurable.pow_const (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2) _)
-        apply AEMeasurable.snd (f := id) aemeasurable_id
+        apply AEMeasurable.pow_const
+        exact (measurable_snd.comp measurable_snd).aemeasurable
     · apply AEMeasurable.const_sub
       apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
       apply AEMeasurable.const_sub
-      apply AEMeasurable.mul _ (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-        (AEMeasurable.snd (f := id) aemeasurable_id))
-      exact (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1)
-        (AEMeasurable.fst (f := id) aemeasurable_id))
+      apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
+      exact ((measurable_fst.comp measurable_snd).aemeasurable)
   · rw [MeasureTheory.hasFiniteIntegral_iff_norm]
     set k := _
     set C := ∑ x_1 ∈ Finset.range (n + 1), (n.choose x_1 : ℝ) * ((n + x_1).choose n)
@@ -352,26 +342,21 @@ lemma integrableOn_JJ2 (n : ℕ) : MeasureTheory.Integrable (Function.uncurry fu
           apply Finset.aemeasurable_sum
           intro i _
           apply AEMeasurable.const_mul
-          apply AEMeasurable.pow_const (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1) _)
-          apply AEMeasurable.fst (f := id) aemeasurable_id
+          apply AEMeasurable.pow_const
+          exact (measurable_fst.comp measurable_snd).aemeasurable
         · apply AEMeasurable.pow_const
           apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
-          apply AEMeasurable.mul _ (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-            (AEMeasurable.snd (f := id) aemeasurable_id))
-          apply AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1)
-          apply AEMeasurable.fst (f := id) aemeasurable_id
+          apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
+          exact (measurable_fst.comp measurable_snd).aemeasurable
       · apply AEMeasurable.pow_const
         apply AEMeasurable.const_sub
-        apply AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-          (AEMeasurable.snd (f := id) aemeasurable_id)
+        exact (measurable_snd.comp measurable_snd).aemeasurable
     · apply AEMeasurable.pow_const
       apply AEMeasurable.const_sub
       apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
       apply AEMeasurable.const_sub
-      apply AEMeasurable.mul _ (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-        (AEMeasurable.snd (f := id) aemeasurable_id))
-      apply AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1)
-      apply AEMeasurable.fst (f := id) aemeasurable_id
+      apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
+      exact (measurable_fst.comp measurable_snd).aemeasurable
   · rw [MeasureTheory.hasFiniteIntegral_iff_norm]
     set k := _
     set C := ∑ x_1 ∈ Finset.range (n + 1), (n.choose x_1 : ℝ) * ((n + x_1).choose n)
@@ -479,22 +464,19 @@ lemma integrableOn_JJ3 (n : ℕ) : MeasureTheory.Integrable
           apply Finset.aemeasurable_sum
           intro i _
           apply AEMeasurable.const_mul
-          apply AEMeasurable.pow_const (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1) _)
-          apply AEMeasurable.fst (f := id) aemeasurable_id
+          apply AEMeasurable.pow_const
+          exact (measurable_fst.comp measurable_snd).aemeasurable
         · apply AEMeasurable.pow_const
           apply AEMeasurable.const_sub
           apply AEMeasurable.fst (f := id) aemeasurable_id
       · apply AEMeasurable.pow_const
         apply AEMeasurable.const_sub
-        apply AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-          (AEMeasurable.snd (f := id) aemeasurable_id)
+        exact (measurable_snd.comp measurable_snd).aemeasurable
     · apply AEMeasurable.const_sub
       apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
       apply AEMeasurable.const_sub
-      apply AEMeasurable.mul _ (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-        (AEMeasurable.snd (f := id) aemeasurable_id))
-      apply AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1)
-      apply AEMeasurable.fst (f := id) aemeasurable_id
+      apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
+      exact (measurable_fst.comp measurable_snd).aemeasurable
   · rw [MeasureTheory.hasFiniteIntegral_iff_norm]
     set k := _
     set C := ∑ x_1 ∈ Finset.range (n + 1), (n.choose x_1 : ℝ) * ((n + x_1).choose n)
@@ -694,7 +676,7 @@ lemma ineq_aux1 (x : ℝ × ℝ) (z : ℝ) (hx : (0 < x.1 ∧ x.1 < 1) ∧ 0 < x
 lemma fun_eq_aux (x : ℝ × ℝ) (y : ℝ) (hx : (0 < x.1 ∧ x.1 < 1) ∧ 0 < x.2 ∧ x.2 < 1) (hy : 0 ≤ y ∧ y ≤ 1) :
     deriv (fun z => (1 - z) / (1 - (1 - x.1 * x.2) * z)) y =
     (fun z => - x.1 * x.2 / (1 - (1 - x.1 * x.2) * z) ^ 2) y := by
-  rw [deriv_div]
+  rw [deriv_fun_div]
   · rw [deriv_const_sub, deriv_const_sub, deriv_const_mul _ differentiableAt_fun_id]
     simp only [deriv_id'', neg_mul, one_mul, neg_sub, mul_one]
     congr
@@ -744,7 +726,7 @@ lemma double_integral_eq2 (n : ℕ) (x : ℝ × ℝ) (hx : x ∈ Set.Ioo 0 1 ×�
     · simp only [Function.comp_apply, div_mul_eq_mul_div, mul_comm]
     · intro y hy
       simp only [hasDerivAt_deriv_iff, g]
-      apply DifferentiableAt.div (DifferentiableAt.const_sub differentiableAt_id _)
+      apply DifferentiableAt.fun_div (DifferentiableAt.const_sub differentiableAt_id _)
       · apply DifferentiableAt.const_sub (DifferentiableAt.const_mul differentiableAt_id _)
       · simp only [zero_le_one, Set.uIcc_of_le, Set.mem_Icc] at hy
         exact ineq_aux1 x y hx hy
@@ -1161,27 +1143,19 @@ theorem JJ_upper (n : ℕ) : JJ n ≤ 2 * (1 / 24) ^ n * ∑' n : ℕ , 1 / ((n 
       apply AEMeasurable.div
       · apply AEMeasurable.mul _ (AEMeasurable.const_sub (AEMeasurable.fst (f := id) aemeasurable_id) _)
         apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
-        apply AEMeasurable.mul _ (AEMeasurable.const_sub (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-          (AEMeasurable.snd (f := id) aemeasurable_id)) _)
-        apply AEMeasurable.mul _ (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-          (AEMeasurable.snd (f := id) aemeasurable_id))
-        apply AEMeasurable.mul _ (AEMeasurable.const_sub (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1)
-          (AEMeasurable.fst (f := id) aemeasurable_id)) _)
-        exact (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1)
-          (AEMeasurable.fst (f := id) aemeasurable_id))
+        apply AEMeasurable.mul _ (AEMeasurable.const_sub ((measurable_snd.comp measurable_snd).aemeasurable) _)
+        apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
+        apply AEMeasurable.mul _ (AEMeasurable.const_sub ((measurable_fst.comp measurable_snd).aemeasurable) _)
+        exact ((measurable_fst.comp measurable_snd).aemeasurable)
       · apply AEMeasurable.const_sub
         apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
         apply AEMeasurable.const_sub
-        apply AEMeasurable.mul _ (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-          (AEMeasurable.snd (f := id) aemeasurable_id))
-        exact (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1)
-          (AEMeasurable.fst (f := id) aemeasurable_id))
+        apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
+        exact ((measurable_fst.comp measurable_snd).aemeasurable)
     · apply AEMeasurable.const_sub
       apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
       apply AEMeasurable.const_sub
-      apply AEMeasurable.mul _ (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-        (AEMeasurable.snd (f := id) aemeasurable_id))
-      exact (AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1)
-        (AEMeasurable.fst (f := id) aemeasurable_id))
+      apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
+      exact ((measurable_fst.comp measurable_snd).aemeasurable)
 
 end Zeta3Beukers

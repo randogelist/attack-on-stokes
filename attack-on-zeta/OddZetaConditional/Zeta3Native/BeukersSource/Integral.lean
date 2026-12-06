@@ -8,6 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Data.Real.StarOrdered
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import Mathlib.Order.Interval.Finset.SuccPred
 import Mathlib.Topology.Algebra.Module.ModuleTopology
 import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
@@ -22,9 +23,10 @@ The original authors are Junqi Liu and Jujian Zhang.
 
 This source port targets the project's pinned Mathlib commit
 `db584cd6d46c92f209a44c0f1c829460d327499d`. The integral definitions and
-mathematical proof bodies are retained. Compatibility edits update two moved
-imports, make the tactic and infinite-sum imports explicit, and qualify the
-renamed protected `Summable.sum_add_tsum_nat_add'` lemma. Declarations are
+mathematical proof construction is retained. Compatibility edits update moved
+imports, measurable projections, pointwise integral congruences, finite interval
+identities and protected infinite-sum lemmas. The affine integral substitution
+is written directly with the current interval-integral API. Declarations are
 isolated in `Zeta3Beukers` for the native reconstruction.
 -/
 
@@ -331,34 +333,23 @@ lemma AEMeasurable_aux : AEMeasurable (fun (x : ℝ × ℝ × ℝ) ↦
       apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
       · apply AEMeasurable.const_sub
         apply AEMeasurable.mul
-        · apply AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1)
-          exact AEMeasurable.fst (f := id) aemeasurable_id
-        · apply AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-          exact AEMeasurable.snd (f := id) aemeasurable_id
+        · exact (measurable_fst.comp measurable_snd).aemeasurable
+        · exact (measurable_snd.comp measurable_snd).aemeasurable
     · apply AEMeasurable.pow_const
-      apply AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.1)
-      exact AEMeasurable.fst (f := id) aemeasurable_id
+      exact (measurable_fst.comp measurable_snd).aemeasurable
   · apply AEMeasurable.pow_const
-    apply AEMeasurable.snd (f := fun (x : ℝ × ℝ) => x.2)
-    exact AEMeasurable.snd (f := id) aemeasurable_id
+    exact (measurable_snd.comp measurable_snd).aemeasurable
 
 lemma integral1 {a : ℝ} (ha : 0 < a) (ha1 : a < 1) :
     ∫ (z : ℝ) in (0)..1, 1 / (1 - (1 - a) * z) = - a.log / (1 - a) := by
   rw[← sub_pos] at ha1
   have eq1 := intervalIntegral.integral_comp_mul_left (a := 0) (b := 1) (c := 1 - a)
     (f := fun z ↦ (1 - z)⁻¹) (by positivity)
-  have eq2 := intervalIntegral.mul_integral_comp_sub_mul (a := 0) (b := 1 - a) (f := fun x ↦ (x)⁻¹)
-    (c := 1) (d := 1)
   have eq3 := integral_inv_of_pos (a := a) (b := 1) ha (by norm_num)
   simp only [mul_zero, mul_one, smul_eq_mul] at eq1
   simp only [one_div]
-  rw [eq1, inv_mul_eq_div]
-  field_simp
-  simp only [one_div]
-  simp only [one_mul, intervalIntegral.integral_comp_sub_left, sub_sub_cancel, sub_zero,
-    mul_zero] at eq2
-  rw[eq3]
-  simp
+  rw [eq1, intervalIntegral.integral_comp_sub_left, sub_sub_cancel, sub_zero,
+    eq3, one_div, Real.log_inv, inv_mul_eq_div]
 
 lemma sub_mul_mul_ne_zero (y : ℝ) (x : ℝ × ℝ)
     (hy : y ∈ Set.Icc 0 1) (h1 : 0 < 1 - (1 - x.1 * x.2)) : 1 - (1 - x.1 * x.2) * y ≠ 0 := by
@@ -499,7 +490,7 @@ lemma JENN_eq_triple (r s : ℕ) : J_ENN r s =
       exact AEMeasurable_aux
   _ = ∫⁻ (x : ℝ × ℝ) in Set.Ioo 0 1 ×ˢ Set.Ioo 0 1,
       ENNReal.ofReal (- (x.1 * x.2).log / (1 - x.1 * x.2) * x.1 ^ r * x.2 ^ s) := by
-    apply MeasureTheory.setLIntegral_congr_fun (by measurability) <| Filter.Eventually.of_forall ?_
+    apply MeasureTheory.setLIntegral_congr_fun (by measurability)
     intro x hx
     rw [JENN_eq_triple_aux _ hx]
 
@@ -572,7 +563,7 @@ lemma aux_lintegral3 (k r s : ℕ) : ∫⁻ (x : ℝ) in Set.Ioo 0 1,
   calc
   _ = (∫⁻ (x : ℝ) in Set.Ioo 0 1, ENNReal.ofReal (-x.log * x ^ (k + r))) * ENNReal.ofReal (1 / (k + s + 1)) := by
     rw [← MeasureTheory.lintegral_mul_const]
-    · apply MeasureTheory.setLIntegral_congr_fun (by measurability) <| Filter.Eventually.of_forall ?_
+    · apply MeasureTheory.setLIntegral_congr_fun (by measurability)
       rintro y ⟨hy1, hy2⟩
       rw [← ENNReal.ofReal_mul]
       · field_simp
@@ -596,7 +587,7 @@ lemma aux_lintegral4 (k r s : ℕ) : ∫⁻ (x : ℝ) in Set.Ioo 0 1,
   calc
   _ = (∫⁻ (x : ℝ) in Set.Ioo 0 1, ENNReal.ofReal (x ^ (k + r))) * ENNReal.ofReal (1 / (k + s + 1) ^ 2) := by
       rw [← MeasureTheory.lintegral_mul_const]
-      · apply MeasureTheory.setLIntegral_congr_fun (by measurability) <| Filter.Eventually.of_forall ?_
+      · apply MeasureTheory.setLIntegral_congr_fun (by measurability)
         rintro y ⟨hy1, hy2⟩
         rw [← ENNReal.ofReal_mul]
         · field_simp
@@ -616,13 +607,13 @@ lemma J_ENN_rs_eq_tsum_aux_intergal (r s k : ℕ):
   · calc
     _ = ∫⁻ (x : ℝ) in Set.Ioo 0 1,
       ENNReal.ofReal (- x.log * x ^ (k + r) / (k + s + 1) + x ^ (k + r) / (k + s + 1) ^ 2) := by
-      apply MeasureTheory.setLIntegral_congr_fun (by measurability) <| Filter.Eventually.of_forall ?_
+      apply MeasureTheory.setLIntegral_congr_fun (by measurability)
       intro x hx
       simp only [neg_mul]
       have h2 : ∫⁻ (y : ℝ) in Set.Ioo 0 1, ENNReal.ofReal (-((x * y).log * x ^ (k + r) * y ^ (k + s)))
         = ∫⁻ (y : ℝ) in Set.Ioo 0 1, ENNReal.ofReal (-(x.log * x ^ (k + r) * y ^ (k + s))) +
         ENNReal.ofReal (-(y.log * x ^ (k + r) * y ^ (k + s))) := by
-        apply MeasureTheory.setLIntegral_congr_fun (by measurability) <| Filter.Eventually.of_forall ?_
+        apply MeasureTheory.setLIntegral_congr_fun (by measurability)
         intro y hy
         simp only [← neg_mul]
         simp only [Set.mem_Ioo] at hx hy
@@ -659,7 +650,7 @@ lemma J_ENN_rs_eq_tsum_aux_intergal (r s k : ℕ):
         ENNReal.ofReal (- x.log * x ^ (k + r) / (k + s + 1) + x ^ (k + r) / (k + s + 1) ^ 2)
         = ∫⁻ (x : ℝ) in Set.Ioo 0 1,
         ENNReal.ofReal (-x.log * x ^ (k + r) / (k + s + 1)) + ENNReal.ofReal (x ^ (k + r) / (k + s + 1) ^ 2) := by
-        apply MeasureTheory.setLIntegral_congr_fun (by measurability) <| Filter.Eventually.of_forall ?_
+        apply MeasureTheory.setLIntegral_congr_fun (by measurability)
         rintro x ⟨hx1, hx2⟩
         rw [ENNReal.ofReal_add]
         · apply div_nonneg _ (by positivity)
@@ -670,8 +661,7 @@ lemma J_ENN_rs_eq_tsum_aux_intergal (r s k : ℕ):
           apply pow_nonneg (by linarith)
 
       rw [h2, MeasureTheory.lintegral_add_left']
-      · simp only [Set.mem_Ioo] at h2
-        rw [aux_lintegral3 k r s, aux_lintegral4 k r s, ENNReal.ofReal_add]
+      · rw [aux_lintegral3 k r s, aux_lintegral4 k r s, ENNReal.ofReal_add]
         · apply div_nonneg (by norm_num) (by positivity)
         · apply div_nonneg (by norm_num) (by positivity)
       · apply AEMeasurable.ennreal_ofReal
@@ -749,7 +739,7 @@ lemma J_ENN_rr (r : ℕ) : J_ENN r r = ENNReal.ofReal
       congr 1
       · norm_cast
       · congr 1
-        rw [← Nat.Ico_succ_right, Nat.succ_eq_add_one]
+        rw [← Finset.Ico_succ_right_eq_Icc, Nat.succ_eq_add_one]
         have h1 := Finset.sum_Ico_eq_sum_range (m := 1) (n := r + 1) (f := fun k => 1 / (k : ℝ) ^ 3)
         simp only [add_tsub_cancel_right, Nat.cast_add, Nat.cast_one] at h1
         simp only [h1, add_comm]
@@ -832,12 +822,13 @@ theorem J_rr (r : ℕ) :
   have h := J_ENN_rr r
   simp only [J_ENN] at h
   rw [J, MeasureTheory.integral_eq_lintegral_of_nonneg_ae, h, ENNReal.toReal_ofReal_eq_iff]
-  · simp only [sub_nonneg, Nat.ofNat_pos, mul_le_mul_left]
-    rw [← Nat.Ico_succ_right, Nat.succ_eq_add_one]
+  · apply sub_nonneg.mpr
+    refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
+    rw [← Finset.Ico_succ_right_eq_Icc, Nat.succ_eq_add_one]
     nth_rw 1 [← zero_add (a := 1)]
     rw [← Finset.sum_Ico_add' (c := 1)]
     norm_cast
-    apply sum_le_tsum
+    apply Summable.sum_le_tsum
     · intro i _; positivity
     · norm_cast
       simp only [add_assoc, Nat.cast_pow]
@@ -925,14 +916,14 @@ lemma J_ENN_rs (r s : ℕ) (h : r > s) :
     rw [← ENNReal.ofReal_tsum_of_nonneg]
     · rw [ENNReal.ofReal_eq_ofReal_iff]
       · simp only [mul_sub]
-        · rw [tsum_sub]
+        · rw [Summable.tsum_sub]
           · simp only [sum_div, div_div, ← one_div_mul_one_div_rev]
             apply sub_eq_of_eq_add
             rw [← Summable.sum_add_tsum_nat_add' (f := fun n => 1 / (r - s) * (1 / (n + (s : ℝ) + 1) ^ 2)) (k := r - s)]
             · congr 1
               · simp only [← Nat.cast_add, add_comm]
                 rw [← Finset.sum_Ico_eq_sum_range (n := r) (m := s)
-                  (f := fun k => 1 / (r - s) * (1 / ((k : ℝ) + 1) ^ 2)), ← Nat.Ico_succ_succ,
+                  (f := fun k => 1 / (r - s) * (1 / ((k : ℝ) + 1) ^ 2)), ← Finset.Ico_succ_succ_eq_Ioc,
                   Nat.succ_eq_add_one, ← Finset.sum_Ico_add' (c := 1) (b := r) (a := s)]
                 norm_cast
               · congr
@@ -1124,16 +1115,16 @@ theorem J_rs {r s : ℕ} (h : r ≠ s) : J r s =
     (∑ m ∈ Icc 1 r, 1 / (m : ℝ) ^ 2 - ∑ m ∈ Icc 1 s, 1 / (m : ℝ) ^ 2) / (r - s) := by
   by_cases h1 : r > s
   · simp only [J_rs' r s h1, sub_div, sum_div]
-    rw [← Nat.Ico_succ_succ, Finset.sum_Ico_eq_sub]
+    rw [← Finset.Ico_succ_succ_eq_Ioc, Finset.sum_Ico_eq_sub]
     · congr 1
       · rw [← Finset.sum_range_add_sum_Ico (n := r + 1) (m := 1) _ (by omega)]
         simp only [range_one, one_div, sum_singleton, CharP.cast_eq_zero, ne_eq,
           OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, inv_zero, zero_div, zero_add]
-        rw [ Nat.Ico_succ_right]
+        rw [Finset.Ico_succ_right_eq_Icc]
       · rw [← Finset.sum_range_add_sum_Ico (n := s + 1) (m := 1) _ (by omega)]
         simp only [range_one, one_div, sum_singleton, CharP.cast_eq_zero, ne_eq,
           OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, inv_zero, zero_div, zero_add]
-        rw [ Nat.Ico_succ_right]
+        rw [Finset.Ico_succ_right_eq_Icc]
     · linarith
   · simp only [gt_iff_lt, not_lt] at h1
     have h2 : s > r := by
@@ -1142,16 +1133,16 @@ theorem J_rs {r s : ℕ} (h : r ≠ s) : J r s =
     nth_rw 2 [← neg_div_neg_eq]
     simp only [neg_sub]
     congr 1
-    rw [← Nat.Ico_succ_succ, Finset.sum_Ico_eq_sub]
+    rw [← Finset.Ico_succ_succ_eq_Ioc, Finset.sum_Ico_eq_sub]
     · congr 1
       · rw [← Finset.sum_range_add_sum_Ico (n := s + 1) (m := 1) _ (by omega)]
         simp only [range_one, one_div, sum_singleton, CharP.cast_eq_zero, ne_eq,
           OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, inv_zero, zero_div, zero_add]
-        rw [ Nat.Ico_succ_right]
+        rw [Finset.Ico_succ_right_eq_Icc]
       · rw [← Finset.sum_range_add_sum_Ico (n := r + 1) (m := 1) _ (by omega)]
         simp only [range_one, one_div, sum_singleton, CharP.cast_eq_zero, ne_eq,
           OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, inv_zero, zero_div, zero_add]
-        rw [ Nat.Ico_succ_right]
+        rw [Finset.Ico_succ_right_eq_Icc]
     · linarith
 
 end Zeta3Beukers

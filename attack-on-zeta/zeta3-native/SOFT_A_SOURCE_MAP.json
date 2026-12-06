@@ -1,6 +1,6 @@
 {
   "schema": "zeta3-soft-a-sole-ahvrpnt-source-v1",
-  "classification": "PREPARED_SOURCE_NOT_NATIVE_PASS",
+  "classification": "REPAIRED_SOURCE_NOT_NATIVE_PASS",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "attack-on-zeta",
@@ -10,7 +10,7 @@
   "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "sole_project_axiom": {
     "name": "Zeta3Native.SoftA.AHVRPNT",
-    "type": "AttackOnZeta.Zeta3Framework.NativeArithmetic.RawCharacterEstimate (1 : DirichletCharacter \u2102 1)",
+    "type": "AttackOnZeta.Zeta3Framework.NativeArithmetic.RawCharacterEstimate (1 : DirichletCharacter ℂ 1)",
     "meaning": "Full principal-character square-root prime-power error estimate",
     "includes_beukers_facts": false,
     "includes_irrationality": false,
@@ -39,13 +39,13 @@
   "upstream_beukers_source": "ahhwuhu/zeta_3_irrational@e8785315a01c8fbcddaa0fc03b3c8b29a61bc1f1",
   "upstream_license": "Apache-2.0",
   "source_tail_removed": "Prime-counting/PNT and old irrationality tail after JJ_upper",
-  "native_work_result": "UNKNOWN_NOT_OBSERVED",
+  "native_work_result": "CURRENT_REPAIR_NOT_OBSERVED",
   "local_lean_execution": false,
   "final_certification": false,
   "files": [
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/BeukersSource/Basic.lean",
-      "lines": 1187,
+      "lines": 1161,
       "imports": [
         "Mathlib.Data.Int.Star",
         "Mathlib.NumberTheory.LSeries.HurwitzZetaValues",
@@ -79,7 +79,7 @@
     },
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
-      "lines": 1157,
+      "lines": 1148,
       "imports": [
         "Mathlib.Analysis.Normed.Field.Instances",
         "Mathlib.Analysis.PSeries",
@@ -87,6 +87,7 @@
         "Mathlib.Data.Real.StarOrdered",
         "Mathlib.MeasureTheory.Function.AEEqOfIntegral",
         "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+        "Mathlib.Order.Interval.Finset.SuccPred",
         "Mathlib.Topology.Algebra.Module.ModuleTopology",
         "Mathlib.Topology.Metrizable.Basic",
         "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
@@ -102,17 +103,18 @@
         "Mathlib.Algebra.Polynomial.Eval.SMul",
         "Mathlib.Analysis.Calculus.Deriv.Inv",
         "Mathlib.Analysis.Calculus.Deriv.Pow",
-        "Mathlib.Data.Real.StarOrdered",
+        "Mathlib.Algebra.Order.Star.Real",
         "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
         "Mathlib.Tactic"
       ]
     },
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/BeukersSource/LinearForm.lean",
-      "lines": 196,
+      "lines": 197,
       "imports": [
         "OddZetaConditional.Zeta3Native.BeukersSource.Integral",
-        "OddZetaConditional.Zeta3Native.BeukersSource.Denominator"
+        "OddZetaConditional.Zeta3Native.BeukersSource.Denominator",
+        "Mathlib.Order.Interval.Finset.SuccPred"
       ]
     },
     {
@@ -140,5 +142,13 @@
         "Lean"
       ]
     }
-  ]
+  ],
+  "last_observed_request": {
+    "request_id": "zeta3-soft-ahvrpnt-20261206-e08-r1",
+    "source_commit": "5b66e4542e9c6ff1ad0c04978f87272c9640ccec",
+    "result": "FINISHED_EXIT_1",
+    "record": "attack-on-zeta/zeta3-native/evidence/zeta3-soft-ahvrpnt-20261206-e08-r1.json"
+  },
+  "repair_request_id": "zeta3-soft-ahvrpnt-20261206-e08-r2",
+  "repair_scope": "Pinned Mathlib compatibility; original theorem signatures and selected sole axiom preserved."
 }

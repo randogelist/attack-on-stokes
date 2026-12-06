@@ -1,5 +1,6 @@
 import OddZetaConditional.Zeta3Native.BeukersSource.Integral
 import OddZetaConditional.Zeta3Native.BeukersSource.Denominator
+import Mathlib.Order.Interval.Finset.SuccPred
 
 /-!
 # Retained Beukers linear-form arithmetic
@@ -65,7 +66,7 @@ lemma one_div_sum_eq {r s : ℕ} (h : r > s) :
       simp_all
     else
       simp_rw [← Nat.cast_add]
-      rw [Icc_diff_Icc h h1, ← Nat.Ico_succ_right, ← Nat.Ico_succ_right,
+      rw [Icc_diff_Icc h h1, ← Finset.Ico_succ_right_eq_Icc, ← Finset.Ico_succ_right_eq_Icc,
         Finset.sum_Ico_add (f := fun (x : ℕ) => 1 / ((x ^ 2) : ℝ)) (c := s), Nat.succ_eq_add_one,
         Nat.succ_eq_add_one, add_comm, show r - s + 1 + s = r + 1 by omega]
   · exact Finset.Icc_subset_Icc_right (LT.lt.le (gt_iff_lt.1 h))

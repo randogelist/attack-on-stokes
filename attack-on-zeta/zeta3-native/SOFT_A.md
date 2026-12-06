@@ -1,8 +1,33 @@
 # Zeta-three irrationality with AHVRPNT as the sole project axiom
 
-Status: **source assembled; assigned-worker result pending**.
+Status: **r1 native build failed; compatibility repair prepared for a fresh worker08 check**.
 This is the selected soft A-Tier extension of the native conditional assembly
 that passed worker08 at source `76db21f37cec9d956ef56be8023d1d095a488d85`.
+
+## Native work record and compatibility repair
+
+Request `zeta3-soft-ahvrpnt-20261206-e08-r1` compiled source
+`5b66e4542e9c6ff1ad0c04978f87272c9640ccec` on `leaner-e-08` and finished
+with exit code 1 in the build phase. The [matching native log](https://github.com/randogelist/test/actions/runs/47681773576/job/146184298162)
+records successful compilation of `Denominator.lean` and `Bound.lean`, followed
+by compatibility errors in `Integral.lean` and `LegendrePoly.lean`.
+The final endpoints and axiom gate were not reached successfully.
+The immutable evidence record is
+[`evidence/zeta3-soft-ahvrpnt-20261206-e08-r1.json`](evidence/zeta3-soft-ahvrpnt-20261206-e08-r1.json).
+
+The r2 candidate repairs the pinned Mathlib API uses while preserving all
+theorem signatures and the sole-AHVRPNT contract:
+
+| Source module | Compatibility repair |
+| --- | --- |
+| `Integral.lean` | Explicit nested-coordinate measurability, direct pointwise integral congruence, affine integral substitution, current finite-interval and infinite-sum lemmas, and explicit positive-factor comparison |
+| `LegendrePoly.lean` | Signed-real multiplication cancellation, function-form derivative and differentiability lemmas, and finite-sum derivative rule |
+| `LinearForm.lean` | Current finite-interval identities in the retained arithmetic proof |
+| `Basic.lean` | The same nested-coordinate and function-form derivative corrections in downstream source not reached by r1 |
+
+`BeukersReplay.lean`, `SoftA.lean`, `SoftAWorkCheck.lean`, and the previously
+passed native arithmetic modules are unchanged. Static source repair is not a
+Lean pass; the fresh immutable r2 request must produce its own matching result.
 
 ## The selected input
 
