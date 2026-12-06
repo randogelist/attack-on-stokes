@@ -1,5 +1,10 @@
 # Exact QQRH spectral comparison and one finite scalar closure test
 
+The uniform arithmetic input in this development is the fixed
+[CONJECTURE_ZETA_ODD](../CONJECTURE_ZETA_ODD.md) anchor. The single scalar
+closure criterion below retains that input together with canonical
+all-slope QQRH.
+
 ## Scope and evidence
 
 This B-Tier development strengthens

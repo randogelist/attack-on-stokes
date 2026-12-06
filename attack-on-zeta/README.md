@@ -6,6 +6,24 @@ native work passes on assigned workers 07 and 08 at source
 unconditional irrationality remain open. Native work checks are separate
 from final certification and production dual admission.
 
+## Uniform odd-zeta conjecture anchor
+
+[CONJECTURE_ZETA_ODD](CONJECTURE_ZETA_ODD.md) fixes the all-odd adjacent
+arithmetic-admission conjecture for the canonical Euler–Hankel roots.
+The name is a transparent proposition, with no supplied axiom or proof.
+It has an exact finite diagonal certificate characterization and an exact
+specialization to the existing zeta(7) roots.
+
+The [single import spine](OddZetaConditional/ConjectureZetaOddSpine.lean)
+collects the canonical definitions, finite certificate checks, and
+conditional irrationality and QQRH receivers. The all-odd irrationality
+receiver retains explicit positive-error and half-contraction providers;
+the zeta(7) receiver uses the existing seventh-weight providers. QQRH
+remains an additional condition in combined conclusions.
+
+These newly added anchor modules are prepared source with static review.
+No native work pass or final certification is claimed for this addition.
+
 ## Zeta(3): asymptotic and anchored arithmetic spine
 
 The actual reciprocal-cube determinant route has a constructed all-order
@@ -564,3 +582,4 @@ are prepared source for the coordinate trial, exact pointwise quadratic
 identities, and seventh-power LCM adapters. The full repeated-polynomial
 integral bound, lower contraction, and weighted moment recurrence are paper
 results here. No new native work pass or cofinal arithmetic supply is claimed.
+

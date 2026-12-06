@@ -1,5 +1,9 @@
 # Uniform odd-zeta admission and QQRH
 
+The base uniform arithmetic conjecture in this attachment is now anchored
+as [CONJECTURE_ZETA_ODD](../CONJECTURE_ZETA_ODD.md). The QQRH-certified
+condition remains its conjunction with all-slope QQRH.
+
 ## Scope and evidence
 
 This B-Tier attachment extends

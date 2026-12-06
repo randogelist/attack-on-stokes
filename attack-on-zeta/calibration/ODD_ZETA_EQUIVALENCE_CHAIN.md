@@ -1,5 +1,10 @@
 # Uniform odd-zeta admission: an exact equivalence chain
 
+The selected name for the uniform arithmetic conjecture (U) in this note
+is [CONJECTURE_ZETA_ODD](../CONJECTURE_ZETA_ODD.md). Its canonical
+all-weight rational family and exact seventh-zeta specialization are now
+defined in the named anchor spine. The mathematical statement is unchanged.
+
 ## Scope, conjecture, and evidence
 
 This is a B-Tier mathematical development of the identities assembled in
