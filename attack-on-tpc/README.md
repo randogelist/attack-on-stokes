@@ -24,9 +24,31 @@ isolates two successive conjectural bridges: reconstruction, then shifted-pair
 closure using that reconstruction. The final admitted wrapper also uses the
 existing standing AHVRPNT admission.
 
-Native work target: `+AttackOnTPC.ConjecturalClosureAdmitted:leanArts`, on the
+Initial native work target: `+AttackOnTPC.ConjecturalClosureAdmitted:leanArts`, on the
 already assigned worker `leaner-e-12`. This is prepared conditional source;
 native verification is pending.
+
+## Existing project axiom attachments
+
+[PROJECT_AXIOM_CLOSURE_ATLAS.md](PROJECT_AXIOM_CLOSURE_ATLAS.md) continues the
+chain through finite and ordered Weil margins, rate-free weighted correlation,
+and a numerical joint certificate for twin-trace closure and project zero loss.
+It connects the actual registered QQRH, HXY, PLSI, arithmetic-resolvent, Cayley,
+HVR transport, inverse-energy, Hardy, Gram, Jensen, and finite-arithmetic
+endpoints on their exact selected objects.
+
+The four new modules introduce no new research axiom. Existing anchor
+summability and window-matching admissions supply the earlier reconstruction
+interface; existing shifted-pair admissions supply terminal witnesses.
+The joint certificate is equivalent to TPC together with the selected
+family's GrandRH, and becomes TPC-equivalent under that registered project
+endpoint. The stronger signed-arc route retains actual Dirichlet GRH as an
+explicit input.
+
+Current native work target:
+`+AttackOnTPC.ConjecturalClosureProjectAxioms:leanArts`, on `leaner-e-12`.
+The target contains dependency-report commands and imports the extension
+modules directly. Source is prepared; native verification is pending.
 
 ## Conditional receiving endpoint
 

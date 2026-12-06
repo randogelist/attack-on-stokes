@@ -2,6 +2,12 @@
 
 Status: prepared conditional Lean spine; native verification pending.
 
+The subsequent [project axiom closure atlas](PROJECT_AXIOM_CLOSURE_ATLAS.md)
+supplies these initial conjecture interfaces from existing registered anchor
+admissions and extends the chain through Weil margins, weighted exhaustion,
+and a numerical TPC/project-zero-loss certificate. Its QQRH, PLSI, Cayley,
+HVR, and arithmetic closure attachments reuse the actual project objects.
+
 ## Selected construction
 
 Start from the literal twin-prime goal and attach consecutive equivalent
