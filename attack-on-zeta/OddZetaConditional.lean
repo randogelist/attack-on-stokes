@@ -199,7 +199,7 @@ theorem HVR_GP_AHVRPNT_ODD_ZETA_IRRATIONALITY {k : ℕ} (hk : 1 ≤ k)
       Real.log (1 + packetVariation H m) :=
     Real.log_le_log
       (add_pos_of_pos_of_nonneg zero_lt_one (Real.sqrt_nonneg _))
-      (add_le_add_left hcell 1)
+      (add_le_add (le_refl (1 : ℝ)) hcell)
   change Real.log (1 + packetVariation H m) ≤ (c / 2) * (m : ℝ) at hs
   have hlt : (c / 2) * (m : ℝ) < c * (m : ℝ) :=
     mul_lt_mul_of_pos_right (half_lt_self hc) hmpos
