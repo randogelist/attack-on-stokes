@@ -1,0 +1,20 @@
+import OddZetaConditional.PrimitiveDirichletLaguerreBoundsCore
+
+set_option autoImplicit false
+noncomputable section
+
+namespace AttackOnZeta.PrimitiveDirichletLaguerreBoundsCoreWorkCheck
+
+open PrimitiveDirichletLaguerreBounds
+
+example (M : Model) :
+    PoissonLelong.PrimitiveDirichletGRH →
+      CharacterwiseFinitePrimeLaguerreBounds M :=
+  characterwiseFiniteBounds_of_primitiveDirichletGRH M
+
+#print axioms AttackOnZeta.PrimitiveDirichletLaguerreBounds.grandRH_of_primitiveDirichletGRH
+#print axioms AttackOnZeta.PrimitiveDirichletLaguerreBounds.finiteCoefficient_eq_finitePrimeLaguerre
+#print axioms AttackOnZeta.PrimitiveDirichletLaguerreBounds.characterwiseFiniteBounds_of_primitiveDirichletGRH
+#print axioms AttackOnZeta.PrimitiveDirichletLaguerreBounds.characterwiseFiniteBounds_of_primitivePLSI
+
+end AttackOnZeta.PrimitiveDirichletLaguerreBoundsCoreWorkCheck
