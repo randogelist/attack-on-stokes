@@ -33,7 +33,12 @@ theorem B08_ternary_irrational : Irrational ternaryValue := by
   have hi := (B07_lacunary_scaled_irrational_iff_cofinal_support 2 3 1 1
     (fun _ : ℕ => 1) (by decide) (by decide) (by decide)
     (by simpa using E09_constant_one_growth)).2 E09_constant_one_cofinal
-  simpa [ternaryValue, lacunaryA] using hi
+  have hA : lacunaryA 1 (fun _ : ℕ => 1) = (fun _ : ℕ => 1) := by
+    funext j
+    simp [lacunaryA]
+  rw [hA] at hi
+  unfold ternaryValue
+  exact hi
 
 theorem B08_ternary_displayed_irrational :
     Irrational (∑' j : ℕ, (1 : ℝ) / ((2 : ℝ)^(3^j) + 1)) := by
