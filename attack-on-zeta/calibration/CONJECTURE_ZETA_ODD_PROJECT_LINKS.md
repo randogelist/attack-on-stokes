@@ -466,3 +466,11 @@ The full determinant/content identities, exterior Padé identification,
 Q-Hilbert transport, and uniform degree restriction are B-Tier paper
 derivations. The new Lean modules are prepared proof source until matching
 native diagnostics verify them. The conjecture itself remains open.
+
+The attachment work target was submitted at source
+`5d0c565fac542b2a8f37fa565189eccae09246c8` to assigned worker 1.
+The [request and evidence record](CONJECTURE_ZETA_ODD_PROJECT_LINKS_WORK01.json)
+binds it to [the native-worker job](https://github.com/randogelist/test/actions/runs/47698263855/job/146236201712).
+The scheduler acknowledged the request and reports the job in progress;
+a matching native terminal result was unavailable at this observation.
+The original uniform pass above is independent of this pending check.
