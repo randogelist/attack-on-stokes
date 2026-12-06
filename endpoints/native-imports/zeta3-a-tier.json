@@ -1,9 +1,10 @@
 {
   "schema": "native-import-link-v1",
-  "classification": "PREPARED_PENDING_NATIVE_WORK_CHECK",
+  "classification": "VERIFIED_NATIVE_WORK_PASS",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "attack-on-zeta",
+  "verified_source_commit": "90630248a6cdb1f3a0b066f4e0b3e65bf7472684",
   "umbrella_import": "OddZetaConditional.NativeImports",
   "specific_import": "OddZetaConditional.NativeImports.Zeta3",
   "implementation_import": "OddZetaConditional.Zeta3Native.ATier",
@@ -15,14 +16,30 @@
   ],
   "workcheck_target": "+OddZetaConditional.Zeta3Native.ATierWorkCheck:leanArts",
   "assigned_worker": "leaner-e-08",
+  "runner_name": "Leaner-08",
   "request_id": "zeta3-atier-native-imports-20261206-e08-r1",
+  "request_commit": "f4b781bc3ea9f28812b11eb42d3a8236ac356b71",
+  "run_id": 47709604601,
+  "job_id": 146272021977,
+  "exit_code": 0,
   "allowed_axioms": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
+  "observed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dependency_closure_checked": true,
   "project_axioms_permitted": false,
+  "project_axioms_observed": [],
   "unconditional_provider_claimed": false,
-  "native_result_observed": false,
-  "final_certification": false
+  "native_result_observed": true,
+  "native_work_pass": true,
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false,
+  "evidence": "attack-on-zeta/zeta3-native/evidence/zeta3-atier-native-imports-20261206-e08-r1.json"
 }
