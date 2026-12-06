@@ -121,3 +121,16 @@ with fixed-physical-time normalized witness survival.
 The concrete covariant lattice regulator is a candidate, not an
 established continuum curvature identification. No new Lean source,
 axiom, native compilation or evidence promotion is made by this extension.
+
+## Local electric response and color alignment (B-Tier)
+
+[LOCAL_ELECTRIC_RESPONSE.md](B-Tier/LOCAL_ELECTRIC_RESPONSE.md)
+removes volume loss in the electric derivative estimate, derives the
+exact local Lie-current norm and its Abelian cancellation, retains
+the GP spectral variance, and obtains a stronger classical occupation
+bound. It also proves the full-resolution obstruction to naive
+cutoff power counting. The remaining target is
+`NSE_YM_LOCAL_COLOR_SPECTRAL_SHELL_TRANSFER`, an actual vacuum shell
+estimate with normalized continuum witness survival. The alternative
+scale family is B-Tier only and does not replace the canonical Lean
+scale endpoint. No new custom axiom or compilation.

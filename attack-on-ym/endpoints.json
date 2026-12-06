@@ -412,6 +412,98 @@
         "O02"
       ],
       "obligation": "(2h/g_h²) p_minus p_plus R -> infinity on actual matched regulator diagonal"
+    },
+    {
+      "id": "B20",
+      "name": "YM_LOCAL_CURVATURE_ELECTRIC_OPERATOR_BOUND",
+      "status": "B_TIER_FINITE_REGULATOR_DERIVED",
+      "source": "B-Tier/LOCAL_ELECTRIC_RESPONSE.md",
+      "dependencies": [
+        "B13",
+        "selected lattice stencil"
+      ]
+    },
+    {
+      "id": "B21",
+      "name": "YM_GP_EXACT_LOCAL_LIE_CURRENT",
+      "status": "B_TIER_FINITE_REGULATOR_DERIVED",
+      "source": "B-Tier/LOCAL_ELECTRIC_RESPONSE.md",
+      "dependencies": [
+        "B16",
+        "Ad-invariant Lie algebra inner product"
+      ]
+    },
+    {
+      "id": "B22",
+      "name": "NSE_YM_ABELIAN_ELECTRIC_CURRENT_CANCELLATION",
+      "status": "B_TIER_FINITE_REGULATOR_DERIVED",
+      "source": "B-Tier/LOCAL_ELECTRIC_RESPONSE.md",
+      "dependencies": [
+        "B02",
+        "B21"
+      ]
+    },
+    {
+      "id": "B23",
+      "name": "YM_GP_SPECTRAL_VARIANCE_LOCAL_ELECTRIC_BOUND",
+      "status": "B_TIER_FINITE_REGULATOR_DERIVED",
+      "source": "B-Tier/LOCAL_ELECTRIC_RESPONSE.md",
+      "dependencies": [
+        "B20",
+        "B21",
+        "B22"
+      ]
+    },
+    {
+      "id": "B24",
+      "name": "YM_LOCAL_COLOR_SPECTRAL_TRIAL_ENERGY",
+      "status": "B_TIER_FINITE_REGULATOR_CONDITIONAL",
+      "source": "B-Tier/LOCAL_ELECTRIC_RESPONSE.md",
+      "dependencies": [
+        "B13",
+        "B17",
+        "B23",
+        "nontrivial vacuum event masses"
+      ]
+    },
+    {
+      "id": "B25",
+      "name": "NSE_GP_JOINT_SPECTRAL_VARIANCE_CONCENTRATION",
+      "status": "B_TIER_CONDITIONAL_ON_AX01",
+      "source": "B-Tier/LOCAL_ELECTRIC_RESPONSE.md",
+      "dependencies": [
+        "AX01",
+        "B01",
+        "B03",
+        "Galerkin energy inequality"
+      ]
+    },
+    {
+      "id": "B26",
+      "name": "NSE_YM_FULL_RESOLUTION_COEFFICIENT_BARRIER",
+      "status": "B_TIER_DERIVED_CONDITIONAL_ON_RESOLUTION",
+      "source": "B-Tier/LOCAL_ELECTRIC_RESPONSE.md",
+      "dependencies": [
+        "canonical Galerkin cutoff",
+        "energy inequality",
+        "full resolution h(N+1) bounded",
+        "L_N=o(D_N)"
+      ]
+    },
+    {
+      "id": "O01f",
+      "name": "NSE_YM_LOCAL_COLOR_SPECTRAL_SHELL_TRANSFER",
+      "status": "OPEN_PHYSICAL_TRANSFER",
+      "source": "B-Tier/LOCAL_ELECTRIC_RESPONSE.md",
+      "dependencies": [
+        "AX01",
+        "B22",
+        "B24",
+        "B25",
+        "O02",
+        "O03"
+      ],
+      "obligation": "actual matched regulator diagonal with positive event masses, g_h²(r_var+r_Y)/(h² L_N) -> 0 and g_h² r_col/(a_N h³ sqrt(e_N)) -> 0, normalized continuum witness survival"
     }
   ],
   "skeleton": "B-Tier/NSE_YM_QUANTITATIVE_GAP_COLLAPSE_B_TIER.txt",
@@ -430,6 +522,17 @@
     "alternative_open_target": "O01e",
     "nse_input": "AX01",
     "new_custom_axioms": [],
+    "continuum_matching": "OPEN",
+    "native_compilation": "NOT_RUN",
+    "parent_goal_changed": false
+  },
+  "local_electric_response": {
+    "status": "B_TIER_FINITE_REGULATOR_DERIVED_PHYSICAL_TRANSFER_OPEN",
+    "source": "B-Tier/LOCAL_ELECTRIC_RESPONSE.md",
+    "primary_open_target": "O01f",
+    "nse_input": "AX01",
+    "new_custom_axioms": [],
+    "scale_policy": "alternative B-Tier scale family; existing canonical Lean endpoint unchanged",
     "continuum_matching": "OPEN",
     "native_compilation": "NOT_RUN",
     "parent_goal_changed": false
