@@ -1,10 +1,10 @@
 {
   "schema": "zeta3-soft-a-sole-ahvrpnt-source-v1",
-  "classification": "SOFT_A_RAW_NATIVE_WORK_PASS_SHARP_PRINCIPAL_IDENTITY_REPAIR_PREPARED",
+  "classification": "SOFT_A_SHARED_NATIVE_ARITHMETIC_CUTS_PREPARED_PENDING_BOTH_COMPLETE_CHECKS",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "attack-on-zeta",
-  "target": "+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts",
+  "target": "+OddZetaConditional.Zeta3Native.NativeArithmeticWorkCheck:leanArts",
   "worker": "leaner-e-08",
   "toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
@@ -65,17 +65,11 @@
   "upstream_beukers_source": "ahhwuhu/zeta_3_irrational@e8785315a01c8fbcddaa0fc03b3c8b29a61bc1f1",
   "upstream_license": "Apache-2.0",
   "source_tail_removed": "Prime-counting/PNT and old irrationality tail after JJ_upper",
-  "native_work_result": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
-  "compiled_source_commit": "4a5f574490b6b152e05d5fe4ef937970b5fd3abd",
-  "endpoint_axiom_check_completed": true,
-  "source_core_observed_axioms": [
-    "propext",
-    "Classical.choice",
-    "Quot.sound"
-  ],
-  "closed_endpoints_observed_additional_axioms": [
-    "Zeta3Native.SoftA.AHVRPNT"
-  ],
+  "native_work_result": "UNOBSERVED_FOR_CURRENT_HASSE_SLICE_LCM_CANDIDATE",
+  "compiled_source_commit": null,
+  "endpoint_axiom_check_completed": false,
+  "source_core_observed_axioms": [],
+  "closed_endpoints_observed_additional_axioms": [],
   "unconditional_zeta3_endpoint": false,
   "local_lean_execution": false,
   "final_certification": false,
@@ -217,7 +211,7 @@
     },
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/BeukersSource/Basic.lean",
-      "lines": 700,
+      "lines": 678,
       "selected_target_dependency": true,
       "imports": [
         "Mathlib.Algebra.Divisibility.Basic",
@@ -299,7 +293,7 @@
     },
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/BeukersSource/LegendrePoly.lean",
-      "lines": 650,
+      "lines": 649,
       "selected_target_dependency": true,
       "imports": [
         "Mathlib.Algebra.Polynomial.Derivative",
@@ -307,6 +301,7 @@
         "Mathlib.Analysis.Calculus.Deriv.Inv",
         "Mathlib.Analysis.Calculus.Deriv.Pow",
         "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+        "OddZetaConditional.Zeta3Native.IntegerRodrigues",
         "Lean.Elab.Tactic.NormCast",
         "Lean.Elab.Tactic.Omega",
         "Mathlib.Tactic.Cases",
@@ -323,7 +318,7 @@
     },
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/BeukersSource/LinearForm.lean",
-      "lines": 211,
+      "lines": 208,
       "selected_target_dependency": true,
       "imports": [
         "OddZetaConditional.Zeta3Native.BeukersSource.Integral",
@@ -719,6 +714,33 @@
       ],
       "selected_target_dependency": false,
       "sharp_route_component": false
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/HasseWorkCheck.lean",
+      "selected_target_dependency": true,
+      "lines": 62,
+      "imports": [
+        "OddZetaConditional.Zeta3Native.NativeWorkCheck"
+      ]
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/IntegerRodrigues.lean",
+      "selected_target_dependency": true,
+      "lines": 101,
+      "imports": [
+        "Mathlib.Algebra.Polynomial.HasseDeriv",
+        "Mathlib.Data.Real.Basic"
+      ]
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/NativeArithmeticWorkCheck.lean",
+      "selected_target_dependency": true,
+      "lines": 105,
+      "imports": [
+        "OddZetaConditional.Zeta3Native.HasseWorkCheck",
+        "Lean.Util.CollectAxioms",
+        "Lean.Util.FoldConsts"
+      ]
     }
   ],
   "last_observed_request": {
@@ -733,70 +755,56 @@
     "result": "FINISHED_EXIT_0",
     "record": "attack-on-zeta/zeta3-native/evidence/zeta3-native-transfer-20261206-e08-r2.json"
   },
-  "repair_request_id": "zeta3-sharp-full-20261206-e08-r6",
-  "repair_scope": "Normal simplification of the literal principal-character correction identity; all statements and raw-route sources unchanged.",
+  "repair_request_id": "zeta3-native-arithmetic-20261206-e08-r1",
+  "repair_scope": "Native integer Hasse coefficients, fixed-slice polynomial continuity, direct finite-LCM clearing, and a remote transitive proof dependency gate.",
   "previous_verified_result": {
-    "native_work_result": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
-    "compiled_source_commit": "246379355f0059a0a0eb70da4a0f34bb32faec7c",
-    "request_commit": "8c3c707e581fc3229e854de61f786ac26aec3325",
-    "targets": [
-      "+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts",
-      "+OddZetaConditional.Zeta3Native.ArithmeticCompatibilityWorkCheck:leanArts"
-    ],
-    "endpoint_axiom_check_completed": true,
-    "finite_environment_exclusion_gate_completed": true,
-    "source_core_observed_axioms": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "closed_endpoints_observed_additional_axioms": [
-      "Zeta3Native.SoftA.AHVRPNT"
-    ],
-    "selected_axiom_required_and_observed": true,
-    "matching_results": [
-      {
-        "request_id": "zeta3-native-kernel-20261206-e08-r2",
-        "source_commit": "246379355f0059a0a0eb70da4a0f34bb32faec7c",
-        "request_commit": "8c3c707e581fc3229e854de61f786ac26aec3325",
-        "run_id": 47696950955,
-        "job_id": 146232066285,
-        "target": "+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts",
-        "worker": "leaner-e-08",
-        "exit_code": 0,
-        "result": "FINISHED_EXIT_0",
-        "record": "attack-on-zeta/zeta3-native/evidence/zeta3-native-kernel-20261206-e08-r2.json"
-      },
-      {
-        "request_id": "zeta3-native-kernel-compat-20261206-e08-r2",
-        "source_commit": "246379355f0059a0a0eb70da4a0f34bb32faec7c",
-        "request_commit": "8c3c707e581fc3229e854de61f786ac26aec3325",
-        "run_id": 47696950955,
-        "job_id": 146232066337,
-        "target": "+OddZetaConditional.Zeta3Native.ArithmeticCompatibilityWorkCheck:leanArts",
-        "worker": "leaner-e-08",
-        "exit_code": 0,
-        "result": "FINISHED_EXIT_0",
-        "record": "attack-on-zeta/zeta3-native/evidence/zeta3-native-kernel-compat-20261206-e08-r2.json"
-      }
-    ],
-    "final_certification": false
+    "raw": {
+      "request_id": "zeta3-native-transfer-20261206-e08-r2",
+      "source_commit": "4a5f574490b6b152e05d5fe4ef937970b5fd3abd",
+      "request_commit": "b9591790c0634075c7ab9c729c6c61f8d8829949",
+      "run_id": 47699611492,
+      "job_id": 146240468518,
+      "target": "+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts",
+      "worker": "leaner-e-08",
+      "exit_code": 0,
+      "result": "FINISHED_EXIT_0",
+      "record": "attack-on-zeta/zeta3-native/evidence/zeta3-native-transfer-20261206-e08-r2.json"
+    },
+    "sharp": {
+      "request_id": "zeta3-sharp-full-20261206-e08-r6",
+      "source_commit": "c5d486b73fce46949df708ea075482508e9b2119",
+      "request_commit": "81ce1a7fddb8c2359569839d8a0da1c01eaa6a64",
+      "run_id": 47702348255,
+      "job_id": 146249069525,
+      "target": "+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts",
+      "worker": "leaner-e-08",
+      "exit_code": 0,
+      "result": "FINISHED_EXIT_0",
+      "record": "attack-on-zeta/zeta3-native/evidence/zeta3-sharp-full-20261206-e08-r6.json"
+    },
+    "scope": "Exact earlier source commits before shared arithmetic replacements."
   },
   "nativisation_record": "attack-on-zeta/zeta3-native/NATIVE_TRANSFER.md",
   "current_candidate": {
-    "prepared_from_commit": "4b24045092aa89c3bd86d7f696695a0dd09dd63b",
+    "prepared_from_commit": "c5d486b73fce46949df708ea075482508e9b2119",
     "state_at_source_publication": "PREPARED",
     "native_result_observed": false,
     "additional_project_axioms_introduced": false,
     "requests": [
       {
-        "request_id": "zeta3-sharp-full-20261206-e08-r6",
+        "request_id": "zeta3-native-arithmetic-20261206-e08-r1",
+        "target": "+OddZetaConditional.Zeta3Native.NativeArithmeticWorkCheck:leanArts",
+        "package": "attack-on-zeta",
+        "worker": "leaner-e-08"
+      },
+      {
+        "request_id": "zeta3-sharp-arithmetic-20261206-e08-r1",
         "target": "+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts",
         "package": "attack-on-zeta",
         "worker": "leaner-e-08"
       }
     ],
-    "scope": "Sharp principal-character identity only; raw route verified at source4a5."
+    "scope": "Shared Beukers producer; both raw and sharp complete endpoints require fresh results."
   },
   "selected_project_import_closure": [
     "Intermediate.Core",
@@ -1230,22 +1238,22 @@
     "denominator_base": 21,
     "kernel_decay_base": 24,
     "compiled_source_commit": null,
-    "native_work_result": "FULL_R5_FAILED_PRINCIPAL_IDENTITY_REPAIR_PREPARED",
+    "native_work_result": "UNOBSERVED_FOR_CURRENT_SHARED_ARITHMETIC_CANDIDATE",
     "historical_provider_application_attached": false,
     "historical_AHVR_hypothesis_discharged": false,
     "unconditional_zeta3_endpoint": false,
     "final_certification": false,
     "last_observed_result": {
-      "request_id": "zeta3-sharp-full-20261206-e08-r5",
-      "source_commit": "4b24045092aa89c3bd86d7f696695a0dd09dd63b",
-      "request_commit": "a07a988c2f5faba066cbff83e7fae3ec86e34cc8",
-      "run_id": 47701668655,
-      "job_id": 146246936114,
+      "request_id": "zeta3-sharp-full-20261206-e08-r6",
+      "source_commit": "c5d486b73fce46949df708ea075482508e9b2119",
+      "request_commit": "81ce1a7fddb8c2359569839d8a0da1c01eaa6a64",
+      "run_id": 47702348255,
+      "job_id": 146249069525,
       "target": "+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts",
       "worker": "leaner-e-08",
-      "exit_code": 1,
-      "result": "FINISHED_EXIT_1",
-      "record": "attack-on-zeta/zeta3-native/evidence/zeta3-sharp-full-20261206-e08-r5.json"
+      "exit_code": 0,
+      "result": "FINISHED_EXIT_0",
+      "record": "attack-on-zeta/zeta3-native/evidence/zeta3-sharp-full-20261206-e08-r6.json"
     },
     "compact_provider_module": "LanglandsAssembly.AHVRPNTCompactCorrection",
     "incidental_grh_core_exclusion_gate_required": true,
@@ -1269,7 +1277,19 @@
       "Normal simplification of principal-character correction if True"
     ],
     "compact_provider_module_built_at_source": "d0ce69ccceb028f917b4e45c2d2b2774daba6203",
-    "local_l1_component_axiom_gate_completed_at_source": "4b24045092aa89c3bd86d7f696695a0dd09dd63b"
+    "local_l1_component_axiom_gate_completed_at_source": "4b24045092aa89c3bd86d7f696695a0dd09dd63b",
+    "last_verified_result": {
+      "request_id": "zeta3-sharp-full-20261206-e08-r6",
+      "source_commit": "c5d486b73fce46949df708ea075482508e9b2119",
+      "request_commit": "81ce1a7fddb8c2359569839d8a0da1c01eaa6a64",
+      "run_id": 47702348255,
+      "job_id": 146249069525,
+      "target": "+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts",
+      "worker": "leaner-e-08",
+      "exit_code": 0,
+      "result": "FINISHED_EXIT_0",
+      "record": "attack-on-zeta/zeta3-native/evidence/zeta3-sharp-full-20261206-e08-r6.json"
+    }
   },
   "previous_complete_sharp_candidate": {
     "matching_result": {
@@ -1402,5 +1422,38 @@
   },
   "seven_beukers_analytic_replacements_verified": true,
   "transfer_integrability_gate_completed": true,
-  "next_native_replacement_plan": "attack-on-zeta/zeta3-native/NATIVE_NEXT.md"
+  "next_native_replacement_plan": "attack-on-zeta/zeta3-native/NATIVE_NEXT.md",
+  "verified_sharp_results": [
+    {
+      "request_id": "zeta3-sharp-full-20261206-e08-r6",
+      "source_commit": "c5d486b73fce46949df708ea075482508e9b2119",
+      "request_commit": "81ce1a7fddb8c2359569839d8a0da1c01eaa6a64",
+      "run_id": 47702348255,
+      "job_id": 146249069525,
+      "target": "+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts",
+      "worker": "leaner-e-08",
+      "exit_code": 0,
+      "result": "FINISHED_EXIT_0",
+      "record": "attack-on-zeta/zeta3-native/evidence/zeta3-sharp-full-20261206-e08-r6.json"
+    }
+  ],
+  "native_arithmetic_candidate": {
+    "record": "attack-on-zeta/zeta3-native/NATIVE_ARITHMETIC.md",
+    "prepared_from_commit": "c5d486b73fce46949df708ea075482508e9b2119",
+    "native_result_observed": false,
+    "public_statements_preserved": true,
+    "forbidden_proof_dependencies": [
+      "Zeta3Beukers.shiftedLegendre_eq_sum",
+      "Zeta3Beukers.Finsum_iterate_deriv",
+      "Zeta3Beukers.d_sq'",
+      "Zeta3Beukers.d_cube'",
+      "Zeta3Beukers.d_pow"
+    ],
+    "dependency_roots": [
+      "Zeta3Native.beukersEndpoints",
+      "Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate"
+    ],
+    "missing_declarations_rejected": true,
+    "remote_only_kernel_inspection": true
+  }
 }

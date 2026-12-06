@@ -1,14 +1,19 @@
 # Native sharp-AHVRPNT route to zeta-three irrationality
 
 Branch: `main`. Target: soft A-Tier with standard-axiom bridge proofs.
-Current status: **r5 passed the local-L1 component gate, then failed at one
-literal principal-character identity simplification; r6 repair prepared**.
-The exact r5 result is retained in
-[evidence/zeta3-sharp-full-20261206-e08-r5.json](evidence/zeta3-sharp-full-20261206-e08-r5.json).
-All three local-L1 bridge theorems printed only the standard three axioms.
-The r6 source finishes the residual `if True` branch with the normal simplifier.
-The raw route independently passed all seven analytic replacements at source
-`4a5f574490b6b152e05d5fe4ef937970b5fd3abd` and remains unchanged.
+First complete native pass: **source `c5d486b73fce46949df708ea075482508e9b2119`**.
+Request `zeta3-sharp-full-20261206-e08-r6`, run `47702348255`, job `146249069525`
+finished with native build exit 0 at `2026-12-06T21:15:36.308856+00:00`.
+All 32 distinct core bridge declarations printed only the standard three axioms;
+all three closed endpoints printed exactly those plus the existing sharp axiom.
+The full route, compact-provider and input-exclusion gates completed.
+[Exact evidence](evidence/zeta3-sharp-full-20261206-e08-r6.json) retains the source,
+request, terminal event and all 40 printed axiom lists.
+
+The current shared Hasse/slice/LCM replacements are a subsequent candidate.
+They require their own full sharp result, requested as
+`zeta3-sharp-arithmetic-20261206-e08-r1`. The sharp analytic spine and its input
+boundary are unchanged. See [NATIVE_ARITHMETIC.md](NATIVE_ARITHMETIC.md).
 
 ## The input boundary
 

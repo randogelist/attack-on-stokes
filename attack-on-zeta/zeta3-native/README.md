@@ -1,9 +1,9 @@
 # Native zeta-three assembly
 
-Current source: **raw native route passed; sharp principal-identity repair prepared**.
-Last verified principal raw-estimate soft A-Tier source:
-`4a5f574490b6b152e05d5fe4ef937970b5fd3abd`.
-Target: A-Tier, soft, with `SoftA.AHVRPNT` selecting the principal raw estimate.
+Current source: **shared native arithmetic cuts prepared; both complete-route checks pending**.
+Last verified principal raw-estimate source: `4a5f574490b6b152e05d5fe4ef937970b5fd3abd`.
+First verified complete native sharp route: `c5d486b73fce46949df708ea075482508e9b2119`.
+Target: A-Tier, soft, with separate raw-estimate and native sharp-reconstruction inputs.
 Package: `attack-on-zeta`, Lean `4.33.0`, Mathlib
 `db584cd6d46c92f209a44c0f1c829460d327499d`.
 
@@ -22,49 +22,47 @@ provider has an explicit AHVR premise. The current axiom assumes the
 component's conclusion and is not the historical sharp-reconstruction
 capstone's exact statement or a native application of that theorem.
 
-## Current stage: local-L1 gate passed; sharp literal-identity repair
+## Current stage: complete sharp pass; native arithmetic cuts prepared
 
-The complete native raw-input target passed at source
-`4a5f574490b6b152e05d5fe4ef937970b5fd3abd`, under Test request commit
-`b9591790c0634075c7ab9c729c6c61f8d8829949`.
-The [native job](https://github.com/randogelist/test/actions/runs/47699611492/job/146240468518)
-recorded fresh builds of the weighted kernel, literal Beukers kernel, Basic,
-receiver and complete soft-A checks, then finished with build exit 0.
-All six completion markers were present. Every new multiplier, cube adapter,
-ratio bound and transfer-integrability endpoint printed only the three standard
-axioms. The closed raw endpoints printed exactly those plus
-`Zeta3Native.SoftA.AHVRPNT`; all original exclusion gates completed.
-The [exact evidence](evidence/zeta3-native-transfer-20261206-e08-r2.json)
-now verifies all seven Beukers analytic replacements.
+The complete sharp route passed at source
+`c5d486b73fce46949df708ea075482508e9b2119`, under Test request commit
+`81ce1a7fddb8c2359569839d8a0da1c01eaa6a64`.
+The [worker08 job](https://github.com/randogelist/test/actions/runs/47702348255/job/146249069525)
+freshly built SharpCofinal, SharpSoftA and both complete check modules, then
+finished with native build exit 0. All five final markers were observed.
+The 32 distinct core bridge declarations printed only the standard three axioms.
+All three closed endpoints printed exactly those plus the existing
+`LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional` axiom.
+The raw-input axiom and incidental GRH core were excluded from the environment.
+The [exact pass record](evidence/zeta3-sharp-full-20261206-e08-r6.json)
+contains all 40 printed axiom lists and the bound native terminal event.
 
-[NATIVE_TRANSFER.md](NATIVE_TRANSFER.md) records the three additional cuts:
-`integrableOn_JJ1`, `integrableOn_JJ2` and `integrableOn_JJ3` use one native
-bounded-multiplier theorem and the established cube weight. Their statements
-are unchanged. Basic shrinks from 922 to 700 lines; the helper modules gain
-86 lines, including the verified pointwise-product normalization.
+The raw route separately passed all seven analytic replacements at source
+`4a5f574490b6b152e05d5fe4ef937970b5fd3abd`; its
+[exact evidence](evidence/zeta3-native-transfer-20261206-e08-r2.json)
+retains the sole raw AHVRPNT input and original exclusion gates.
 
-The sharp r5 request at source
-`4b24045092aa89c3bd86d7f696695a0dd09dd63b` finished with exit 1.
-The local-L1 producer and its work check built successfully. All three printed
-local-L1 endpoint axiom lists contained only the standard three, and
-`ZETA3_SHARP_CORRECTED_L1_BRIDGE_CHECK_COMPLETE` was observed.
-The next cofinal assembly failed at one residual `if True` in the literal
-principal-character correction identity. The next source uses the normal
-simplifier to finish that identity, preserving its statement and assumptions.
-The [failed full-route record](evidence/zeta3-sharp-full-20261206-e08-r5.json)
-retains the component pass and exact failure separately.
+The current source prepares the next shared arithmetic cuts, described in
+[NATIVE_ARITHMETIC.md](NATIVE_ARITHMETIC.md): integer coefficients via the
+actual integer Hasse polynomial, polynomial continuity on each fixed slice,
+and direct finite-LCM divisibility. All original public theorem statements
+are preserved. The new dependency gate follows the actual theorem bodies and
+rejects the old binomial-expansion and denominator-power proof edges.
 
-Request `zeta3-sharp-full-20261206-e08-r6` targets
-`+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts` on `leaner-e-08`.
-The full sharp route remains **prepared pending a matching native pass**.
-The verified raw route is unchanged and is not resubmitted for this repair.
+| Prepared request | Complete target |
+| --- | --- |
+| `zeta3-native-arithmetic-20261206-e08-r1` | `+OddZetaConditional.Zeta3Native.NativeArithmeticWorkCheck:leanArts` |
+| `zeta3-sharp-arithmetic-20261206-e08-r1` | `+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts` |
 
-[SHARP_NATIVE.md](SHARP_NATIVE.md) records the complete sharp proof spine and
-its separate input boundary. The compact response bounds retain their original
-global names in the extracted thin provider; the full sharp gate excludes the
-incidental older GRH-core dependency. No new axiom is introduced.
-[The next native replacement plan](NATIVE_NEXT.md) records the remaining
-coefficient, finite-divisibility and analytic-identity boundaries.
+Both requests are assigned to `leaner-e-08`. These shared source replacements
+remain **prepared pending matching native results**; the earlier raw and sharp
+passes are evidence for their exact source commits.
+The input assumptions remain separate, and no new axiom is introduced.
+The historical AHVR provider premise is not discharged by either soft-A route.
+
+[SHARP_NATIVE.md](SHARP_NATIVE.md) records the verified sharp proof spine.
+[NATIVE_NEXT.md](NATIVE_NEXT.md) records the remaining literal analytic
+identities and generic arithmetic contractions available for later work.
 
 ## Verified native kernel and raw closure
 

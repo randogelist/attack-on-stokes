@@ -49,11 +49,10 @@ lemma J_rr_linear (r : ℕ) :
     nth_rewrite 2 [mul_comm]
     rw [mul_one_div, Int.cast_div]
     · simp only [Int.cast_mul, Int.cast_ofNat, Int.cast_pow, Int.cast_natCast, mul_div_assoc']
-    · rw [← Nat.cast_pow, ← Nat.cast_pow, d_cube', Nat.cast_pow]
-      apply Dvd.dvd.mul_left
+    · apply Dvd.dvd.mul_left
+      apply pow_dvd_pow_of_dvd
       norm_cast
-      apply dvd_d_of_mem
-      simp_all
+      exact Finset.dvd_lcm (f := id) hx
     · simp_all only [Finset.mem_Icc, Int.cast_pow, Int.cast_natCast, ne_eq, OfNat.ofNat_ne_zero,
       not_false_eq_true, pow_eq_zero_iff, Nat.cast_eq_zero]
       linarith
@@ -100,10 +99,9 @@ lemma J_rs_linear {r s : ℕ} (h : r > s) : ∃ a : ℤ, J r s = a / (d (Finset.
       Int.cast_sub]
       rw [mul_div_assoc']
     · norm_cast
-      rw [d_sq']
-      apply dvd_d_of_mem
-      simp_all only [gt_iff_lt, Finset.mem_Icc, Finset.mem_image, ge_iff_le, zero_le, ne_eq,
-        OfNat.ofNat_ne_zero, not_false_eq_true, pow_left_inj₀, exists_eq_right]
+      apply pow_dvd_pow_of_dvd
+      apply Finset.dvd_lcm (f := id)
+      simp only [Finset.mem_Icc] at hi ⊢
       omega
     · simp_all only [gt_iff_lt, Finset.mem_Icc, Int.cast_pow, Int.cast_add, Int.cast_natCast,
       ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, pow_eq_zero_iff]
@@ -112,10 +110,9 @@ lemma J_rs_linear {r s : ℕ} (h : r > s) : ∃ a : ℤ, J r s = a / (d (Finset.
   · apply Dvd.dvd.mul_left
     rw [← Nat.cast_sub (by linarith)]
     norm_cast
-    apply dvd_d_of_mem
-    simp_all only [gt_iff_lt, Finset.mem_Icc, tsub_le_iff_right, le_add_iff_nonneg_right, zero_le,
-      and_true]
-    linarith
+    apply Finset.dvd_lcm (f := id)
+    simp only [Finset.mem_Icc]
+    omega
   · simp_all only [gt_iff_lt, Finset.mem_Icc, Int.cast_sub, Int.cast_natCast]
     rw [← Nat.cast_sub (by linarith)]
     norm_cast; linarith

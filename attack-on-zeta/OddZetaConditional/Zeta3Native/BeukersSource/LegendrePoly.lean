@@ -3,6 +3,7 @@ import Mathlib.Algebra.Polynomial.Eval.SMul
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+import OddZetaConditional.Zeta3Native.IntegerRodrigues
 import Lean.Elab.Tactic.NormCast
 import Lean.Elab.Tactic.Omega
 import Mathlib.Tactic.Cases
@@ -111,10 +112,8 @@ theorem shiftedLegendre_eq_sum (n : ℕ) : shiftedLegendre n = ∑ k ∈ Finset.
 /-- `shiftedLegendre n` is an integer polynomial. -/
 lemma shiftedLegendre_eq_int_poly (n : ℕ) : ∃ a : ℕ → ℤ, shiftedLegendre n =
     ∑ k ∈ Finset.range (n + 1), (a k : ℝ[X]) * X ^ k := by
-  simp_rw [shiftedLegendre_eq_sum]
-  use fun k => (- 1) ^ k * (Nat.choose n k) * (Nat.choose (n + k) n)
-  congr! 1 with x
-  simp
+  refine ⟨fun k => (Zeta3Native.IntegerRodrigues.integerPolynomial n).coeff k, ?_⟩
+  simpa only [shiftedLegendre] using Zeta3Native.IntegerRodrigues.realRodrigues_eq_sum n
 
 lemma deriv_one_sub_X {n i : ℕ} : (⇑derivative)^[i] ((1 - X) ^ n : ℝ[X]) =
     (-1) ^ i * (n.descFactorial i) • ((1 - X) ^ (n - i)) := by

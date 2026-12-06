@@ -220,75 +220,57 @@ lemma integrableOn_JJ3 (n : ℕ) : MeasureTheory.Integrable
 lemma eq1_integrableOn_aux1 (n : ℕ) (z : ℝ) (hz : z ∈ Set.Ioo 0 1) : MeasureTheory.Integrable
     (fun x ↦ eval x.1 (shiftedLegendre n) * eval x.2 (shiftedLegendre n) * (1 / (1 - (1 - x.1 * x.2) * z)))
     ((MeasureTheory.volume.restrict (Set.Ioo 0 1)).prod (MeasureTheory.volume.restrict (Set.Ioo 0 1))) := by
+  have hden : Continuous (fun x : ℝ × ℝ => 1 - (1 - x.1 * x.2) * z) :=
+    continuous_const.sub
+      ((continuous_const.sub (continuous_fst.mul continuous_snd)).mul continuous_const)
+  have hdenLower (x : ℝ × ℝ) (hx : x ∈ Set.Icc 0 1 ×ˢ Set.Icc 0 1) :
+      1 - z ≤ 1 - (1 - x.1 * x.2) * z := by
+    have hxyz : 0 ≤ x.1 * x.2 * z :=
+      mul_nonneg (mul_nonneg hx.1.1 hx.2.1) hz.1.le
+    nlinarith only [hxyz]
+  have hdenPos (x : ℝ × ℝ) (hx : x ∈ Set.Icc 0 1 ×ˢ Set.Icc 0 1) :
+      0 < 1 - (1 - x.1 * x.2) * z :=
+    (sub_pos.mpr hz.2).trans_le (hdenLower x hx)
+  have hnum : Continuous (fun x : ℝ × ℝ =>
+      eval x.1 (shiftedLegendre n) * eval x.2 (shiftedLegendre n)) :=
+    ((shiftedLegendre n).continuous.comp continuous_fst).mul
+      ((shiftedLegendre n).continuous.comp continuous_snd)
   rw [MeasureTheory.Measure.prod_restrict, ← MeasureTheory.Measure.volume_eq_prod]
   apply MeasureTheory.IntegrableOn.integrable
   apply MeasureTheory.IntegrableOn.mono_set (t := Set.Icc 0 1 ×ˢ Set.Icc 0 1)
-  apply ContinuousOn.integrableOn_compact
-  · simp only [Set.mem_Ioo, Set.Icc_prod_Icc, Prod.mk_zero_zero, Prod.mk_one_one,isCompact_Icc]
-  · simp only [shiftedLegendre_eq_sum, map_pow, map_neg, map_one, smul_eq_mul]
-    apply ContinuousOn.mul
-    · apply ContinuousOn.mul
-      · simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-        apply continuousOn_finset_sum
-        intro i _
-        apply ContinuousOn.mul continuousOn_const
-        apply ContinuousOn.pow continuousOn_fst
-      · simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-        apply continuousOn_finset_sum
-        intro i _
-        apply ContinuousOn.mul continuousOn_const
-        apply ContinuousOn.pow continuousOn_snd
-    · apply ContinuousOn.div continuousOn_const
-      · apply ContinuousOn.sub continuousOn_const
-        apply ContinuousOn.mul _ continuousOn_const
-        apply ContinuousOn.sub continuousOn_const
-        apply ContinuousOn.mul continuousOn_fst continuousOn_snd
-      · intro x hx
-        suffices 1 - (1 - x.1 * x.2) * z > 0 by linarith
-        simp only [Set.mem_prod, Set.mem_Icc] at hx
-        simp only [Set.mem_Ioo, gt_iff_lt, sub_pos] at hz ⊢
-        suffices (1 - x.1 * x.2) * z ≤ z by linarith
-        apply mul_le_of_le_one_left (by linarith)
-        simp only [tsub_le_iff_right, le_add_iff_nonneg_right]
-        nlinarith
-  · apply Set.prod_mono Set.Ioo_subset_Icc_self Set.Ioo_subset_Icc_self
+  · apply ContinuousOn.integrableOn_compact
+    · exact isCompact_Icc.prod isCompact_Icc
+    · exact hnum.continuousOn.mul
+        (continuousOn_const.div hden.continuousOn (fun x hx => (hdenPos x hx).ne'))
+  · exact Set.prod_mono Set.Ioo_subset_Icc_self Set.Ioo_subset_Icc_self
 
 lemma eq1_integrableOn_aux2 (n : ℕ) (z : ℝ) (hz : z ∈ Set.Ioo 0 1) : MeasureTheory.Integrable
     (fun x ↦ eval x.1 (shiftedLegendre n) * (x.1 * x.2 * z) ^ n * (1 - x.2) ^ n / (1 - (1 - x.1 * x.2) * z) ^ (n + 1))
     ((MeasureTheory.volume.restrict (Set.Ioo 0 1)).prod (MeasureTheory.volume.restrict (Set.Ioo 0 1))) := by
+  have hden : Continuous (fun x : ℝ × ℝ => 1 - (1 - x.1 * x.2) * z) :=
+    continuous_const.sub
+      ((continuous_const.sub (continuous_fst.mul continuous_snd)).mul continuous_const)
+  have hdenLower (x : ℝ × ℝ) (hx : x ∈ Set.Icc 0 1 ×ˢ Set.Icc 0 1) :
+      1 - z ≤ 1 - (1 - x.1 * x.2) * z := by
+    have hxyz : 0 ≤ x.1 * x.2 * z :=
+      mul_nonneg (mul_nonneg hx.1.1 hx.2.1) hz.1.le
+    nlinarith only [hxyz]
+  have hdenPos (x : ℝ × ℝ) (hx : x ∈ Set.Icc 0 1 ×ˢ Set.Icc 0 1) :
+      0 < 1 - (1 - x.1 * x.2) * z :=
+    (sub_pos.mpr hz.2).trans_le (hdenLower x hx)
+  have hnum : Continuous (fun x : ℝ × ℝ =>
+      eval x.1 (shiftedLegendre n) * (x.1 * x.2 * z) ^ n * (1 - x.2) ^ n) :=
+    (((shiftedLegendre n).continuous.comp continuous_fst).mul
+      (((continuous_fst.mul continuous_snd).mul continuous_const).pow n)).mul
+      ((continuous_const.sub continuous_snd).pow n)
   rw [MeasureTheory.Measure.prod_restrict, ← MeasureTheory.Measure.volume_eq_prod]
   apply MeasureTheory.IntegrableOn.integrable
   apply MeasureTheory.IntegrableOn.mono_set (t := Set.Icc 0 1 ×ˢ Set.Icc 0 1)
-  apply ContinuousOn.integrableOn_compact
-  · simp only [Set.mem_Ioo, Set.Icc_prod_Icc, Prod.mk_zero_zero, Prod.mk_one_one,isCompact_Icc]
-  · simp only [shiftedLegendre_eq_sum, map_pow, map_neg, map_one, smul_eq_mul]
-    apply ContinuousOn.div
-    · apply ContinuousOn.mul
-      · apply ContinuousOn.mul
-        · simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-          apply continuousOn_finset_sum
-          intro i _
-          apply ContinuousOn.mul continuousOn_const
-          apply ContinuousOn.pow continuousOn_fst
-        · apply ContinuousOn.pow
-          apply ContinuousOn.mul _ continuousOn_const
-          apply ContinuousOn.mul continuousOn_fst continuousOn_snd
-      · apply ContinuousOn.pow
-        apply ContinuousOn.sub continuousOn_const continuousOn_snd
-    · apply ContinuousOn.pow
-      apply ContinuousOn.sub continuousOn_const
-      apply ContinuousOn.mul _ continuousOn_const
-      apply ContinuousOn.sub continuousOn_const
-      apply ContinuousOn.mul continuousOn_fst continuousOn_snd
-    · intro x hx
-      suffices 1 - (1 - x.1 * x.2) * z > 0 by positivity
-      simp only [Set.mem_prod, Set.mem_Icc] at hx
-      simp only [Set.mem_Ioo, gt_iff_lt, sub_pos] at hz ⊢
-      suffices (1 - x.1 * x.2) * z ≤ z by linarith
-      apply mul_le_of_le_one_left (by linarith)
-      simp only [tsub_le_iff_right, le_add_iff_nonneg_right]
-      nlinarith
-  · apply Set.prod_mono Set.Ioo_subset_Icc_self Set.Ioo_subset_Icc_self
+  · apply ContinuousOn.integrableOn_compact
+    · exact isCompact_Icc.prod isCompact_Icc
+    · exact hnum.continuousOn.div (hden.pow (n + 1)).continuousOn
+        (fun x hx => pow_ne_zero _ (hdenPos x hx).ne')
+  · exact Set.prod_mono Set.Ioo_subset_Icc_self Set.Ioo_subset_Icc_self
 
 lemma double_integral_eq1 (n : ℕ) (z : ℝ) (hz : z ∈ Set.Ioo 0 1) : ∫ (x : ℝ × ℝ) in Set.Ioo 0 1 ×ˢ Set.Ioo 0 1,
     eval x.1 (shiftedLegendre n) * eval x.2 (shiftedLegendre n) * (1 / (1 - (1 - x.1 * x.2) * z)) =
@@ -496,33 +478,29 @@ lemma double_integral_eq2 (n : ℕ) (x : ℝ × ℝ) (hx : x ∈ Set.Ioo 0 1 ×�
 lemma eq3_integrableOn_aux (n : ℕ) (z : ℝ) (hz : z ∈ Set.Ioo 0 1) :
     MeasureTheory.Integrable (fun x ↦ eval x.1 (shiftedLegendre n) * (1 - x.2) ^ n / (1 - (1 - x.1 * x.2) * z))
     ((MeasureTheory.volume.restrict (Set.Ioo 0 1)).prod (MeasureTheory.volume.restrict (Set.Ioo 0 1))) := by
+  have hden : Continuous (fun x : ℝ × ℝ => 1 - (1 - x.1 * x.2) * z) :=
+    continuous_const.sub
+      ((continuous_const.sub (continuous_fst.mul continuous_snd)).mul continuous_const)
+  have hdenLower (x : ℝ × ℝ) (hx : x ∈ Set.Icc 0 1 ×ˢ Set.Icc 0 1) :
+      1 - z ≤ 1 - (1 - x.1 * x.2) * z := by
+    have hxyz : 0 ≤ x.1 * x.2 * z :=
+      mul_nonneg (mul_nonneg hx.1.1 hx.2.1) hz.1.le
+    nlinarith only [hxyz]
+  have hdenPos (x : ℝ × ℝ) (hx : x ∈ Set.Icc 0 1 ×ˢ Set.Icc 0 1) :
+      0 < 1 - (1 - x.1 * x.2) * z :=
+    (sub_pos.mpr hz.2).trans_le (hdenLower x hx)
+  have hnum : Continuous (fun x : ℝ × ℝ =>
+      eval x.1 (shiftedLegendre n) * (1 - x.2) ^ n) :=
+    ((shiftedLegendre n).continuous.comp continuous_fst).mul
+      ((continuous_const.sub continuous_snd).pow n)
   rw [MeasureTheory.Measure.prod_restrict, ← MeasureTheory.Measure.volume_eq_prod]
   apply MeasureTheory.IntegrableOn.integrable
   apply MeasureTheory.IntegrableOn.mono_set (t := Set.Icc 0 1 ×ˢ Set.Icc 0 1)
-  apply ContinuousOn.integrableOn_compact
-  · simp only [Set.mem_Ioo, Set.Icc_prod_Icc, Prod.mk_zero_zero, Prod.mk_one_one,isCompact_Icc]
-  · simp only [shiftedLegendre_eq_sum, map_pow, map_neg, map_one, smul_eq_mul]
-    apply ContinuousOn.div
-    · apply ContinuousOn.mul
-      simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-      apply continuousOn_finset_sum
-      intro i _
-      apply ContinuousOn.mul continuousOn_const
-      apply ContinuousOn.pow continuousOn_fst
-      apply ContinuousOn.pow (ContinuousOn.sub continuousOn_const continuousOn_snd)
-    · apply ContinuousOn.sub continuousOn_const
-      apply ContinuousOn.mul _ continuousOn_const
-      apply ContinuousOn.sub continuousOn_const
-      apply ContinuousOn.mul continuousOn_fst continuousOn_snd
-    · intro x hx
-      suffices 1 - (1 - x.1 * x.2) * z > 0 by linarith
-      simp only [Set.mem_prod, Set.mem_Icc] at hx
-      simp only [Set.mem_Ioo, gt_iff_lt, sub_pos] at hz ⊢
-      suffices (1 - x.1 * x.2) * z ≤ z by linarith
-      apply mul_le_of_le_one_left (by linarith)
-      simp only [tsub_le_iff_right, le_add_iff_nonneg_right]
-      nlinarith
-  · apply Set.prod_mono Set.Ioo_subset_Icc_self Set.Ioo_subset_Icc_self
+  · apply ContinuousOn.integrableOn_compact
+    · exact isCompact_Icc.prod isCompact_Icc
+    · exact hnum.continuousOn.div hden.continuousOn
+        (fun x hx => (hdenPos x hx).ne')
+  · exact Set.prod_mono Set.Ioo_subset_Icc_self Set.Ioo_subset_Icc_self
 
 lemma double_integral_eq3 (n : ℕ) (z : ℝ) (hz : z ∈ Set.Ioo 0 1) : ∫ (x : ℝ × ℝ) in Set.Ioo 0 1 ×ˢ Set.Ioo 0 1,
     (x.1 * x.2 * z * (1 - x.1) * (1 - x.2)) ^ n / (1 - (1 - x.1 * x.2) * z) ^ (n + 1) =

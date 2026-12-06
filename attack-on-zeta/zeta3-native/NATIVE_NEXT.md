@@ -3,11 +3,16 @@
 ## Evidence boundary
 
 The raw-input native route passed at source
-`4a5f574490b6b152e05d5fe4ef937970b5fd3abd`, including all seven Beukers
-analytic replacements. The sharp route has its own full-target request and
-must receive its own exact native result. Neither soft-A route discharges
-the historical AHVR resolvent premise. This plan adds no assumption and
-makes no certification claim.
+`4a5f574490b6b152e05d5fe4ef937970b5fd3abd`, including all seven Beukers analytic
+replacements. The complete sharp route then passed at source
+`c5d486b73fce46949df708ea075482508e9b2119`. Neither soft-A route discharges the
+historical AHVR resolvent premise.
+
+The Hasse coefficient, fixed-slice continuity and direct finite-LCM parts below
+are now implemented in a subsequent prepared candidate, with both complete
+worker08 checks requested. They are documented in NATIVE_ARITHMETIC.md.
+The generic coefficient contraction and literal analytic identities remain
+future proof work. This plan adds no assumption or certification claim.
 
 ## Replacement order
 
