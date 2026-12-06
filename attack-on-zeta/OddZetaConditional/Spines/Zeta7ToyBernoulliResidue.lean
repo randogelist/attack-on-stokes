@@ -215,6 +215,7 @@ theorem hasResidue13_scaled_monomialMoment (e : ℕ) :
       ((13 : ℚ) * bernoulli (2 * e + 2)) = (13 : ℚ) * monomialMoment e := by
     unfold monomialMoment
     ring
+  simp only [Nat.cast_ofNat] at hr
   rw [heq] at hr
   exact hr
 
@@ -227,6 +228,11 @@ private theorem finite_moment_residue (n : Fin 25) :
     (momentNumerator (65 + n.val) : ZMod 13) / (720 : ZMod 13) *
         (-(if 12 ∣ 2 * (65 + n.val) + 2 then (1 : ZMod 13) else 0)) =
       (Zeta7ThirteenHankel.reducedMoment n.val : ZMod 13) := by
+  have h720 : (720 : ZMod 13) ≠ 0 := by decide
+  have hinv : (720 : ZMod 13)⁻¹ = 8 := by
+    apply mul_left_cancel₀ h720
+    rw [mul_inv_cancel₀ h720] <;> decide
+  simp only [div_eq_mul_inv, hinv]
   fin_cases n <;> decide
 
 /-- The 25 actual scaled moments have exactly the finite Hankel residue sequence. -/
