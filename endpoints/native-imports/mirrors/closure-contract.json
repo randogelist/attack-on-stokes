@@ -1,0 +1,18 @@
+{
+  "schema": "native-olean-mirror-v1",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.NativeImports.ClosureContractWorkCheck:leanArts",
+  "module": "LanglandsAssembly.NativeImports.ClosureContract",
+  "hide": [
+    "LanglandsAssembly.lean",
+    "LanglandsAssembly"
+  ],
+  "declarations": [
+    "LanglandsAssembly.NativeImports.INVESTIGATION_PACKAGE_FORMAL_PROPERTIES",
+    "LanglandsAssembly.NativeImports.INVESTIGATION_PACKAGE_TO_UNIVERSAL_RH_PLUS",
+    "LanglandsAssembly.NativeImports.INVESTIGATION_PACKAGE_TO_GRAND_RH_PLUS",
+    "LanglandsAssembly.NativeImports.INVESTIGATION_PACKAGE_TO_ALL_SLOPE_QQRH",
+    "LanglandsAssembly.NativeImports.INVESTIGATION_PACKAGE_TO_UNIVERSAL_CAYLEY_ZERO_LOSS"
+  ],
+  "completion_marker": "CLOSURE_CONTRACT_SOURCE_FREE_OLEAN_MIRROR_PASS"
+}
