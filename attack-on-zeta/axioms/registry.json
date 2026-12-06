@@ -126,5 +126,62 @@
       "source": "HVRPacketContract.lean; SoftAxioms.HistoricalScalarHVRReadout",
       "role": "Actual growing-conductor packet with exact norm readout and compatible subexponential growth"
     }
-  ]
+  ],
+  "zeta7_seeded_closure": {
+    "classification": "STRONG_A_TIER_CANDIDATE_PREPARED_SOURCE",
+    "source": "OddZetaConditional/Zeta7SeededClosure.lean",
+    "receiver_revision": "e7bb6758be204d6fc15d3dd66c58647ad6997005",
+    "selected_seed": {
+      "delta": "1/400",
+      "rho": "1/500",
+      "minor_arc_exponent": "399/400"
+    },
+    "phase": "SoftAxioms.phaseData 3 (by decide)",
+    "circle": "SoftAxioms.circle 3 (by decide)",
+    "providers": [
+      {
+        "id": "O1",
+        "endpoint": "selectedPhase : PhaseData 3",
+        "status": "SOFTCLOSED_REUSED_ADMISSION"
+      },
+      {
+        "id": "O2",
+        "endpoint": "selectedCircle : CircleRealization selectedPhase",
+        "status": "SOFTCLOSED_REUSED_ADMISSION"
+      },
+      {
+        "id": "O3a",
+        "endpoint": "mellinAtSeed : MellinPointwiseInput selectedPhase selectedCircle radius",
+        "status": "SOFTCLOSED_NEW_ADMISSION",
+        "scope": "Selected radius only"
+      },
+      {
+        "id": "O3b",
+        "endpoint": "jensenAtSeed : JensenInputAt selectedPhase selectedCircle radius",
+        "status": "SOFTCLOSED_NEW_ADMISSION",
+        "scope": "Selected radius only"
+      },
+      {
+        "id": "O4",
+        "endpoint": "SeedAdmission := AHVRPNT_ZETA7_POSITIVE_MINOR_ARC_SAVING selectedPhase",
+        "status": "OPEN_SEED_CERTIFICATE",
+        "scope": "Actual cofinal prime-sum bound; no new axiom"
+      }
+    ],
+    "witness_type": "AttackOnZeta.Zeta7SeededClosure.AdmissibleRealization",
+    "nonemptiness_gate": "AttackOnZeta.Zeta7SeededClosure.ZETA7_ADMISSIBLE_REALIZATION_NONEMPTY_IFF",
+    "single_input_receiver": "AttackOnZeta.Zeta7SeededClosure.ZETA7_IRRATIONALITY_FROM_SEED_ADMISSION",
+    "witnessed_receiver": "AttackOnZeta.Zeta7SeededClosure.ZETA7_SINGLE_SEED_WITNESSED_CLOSURE",
+    "remaining_research": "O4",
+    "new_custom_axioms": [
+      "AttackOnZeta.Zeta7SeededClosure.mellinAtSeed",
+      "AttackOnZeta.Zeta7SeededClosure.jensenAtSeed"
+    ],
+    "seed_admission_inhabited": false,
+    "evidence_state": "PREPARED_SOURCE",
+    "candidate_target": "+OddZetaConditional.Zeta7SeededClosure:leanArts",
+    "native_request": null,
+    "closure_signal": "WITHHELD_UNTIL_MATCHING_WITNESS_EVIDENCE",
+    "note": "The two new axioms are admitted analytic providers, not proved historical A-Tier theorems. Existing generic registry and old receiver remain unchanged."
+  }
 }
