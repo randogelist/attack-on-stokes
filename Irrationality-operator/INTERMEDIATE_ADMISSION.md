@@ -49,8 +49,8 @@ IrrationalityOperator.Intermediate.
 | E04 | +Intermediate.Edge04:leanArts | E04_envelopes_to_tail_admission | Native work pass |
 | E05 | +Intermediate.Edge05:leanArts | E05_lacunary_denominator_envelope | Native work pass |
 | E06 | +Intermediate.Edge06:leanArts | E06_lacunary_envelope_product_vanishes | Native work pass |
-| E07 | +Intermediate.Edge07:leanArts | E07_lacunary_term_envelope; E07_lacunary_summable | Prepared; next worker 05 |
-| E08 | +Intermediate.Edge08:leanArts | E08_lacunary_tail_envelope | Prepared; next worker 09 |
+| E07 | +Intermediate.Edge07:leanArts | E07_lacunary_term_envelope; E07_lacunary_summable | SUBMITTED; worker 05 |
+| E08 | +Intermediate.Edge08:leanArts | E08_lacunary_tail_envelope | SUBMITTED; worker 09 |
 
 Exact native observations for E01-E06 are recorded in ADMISSION_EVIDENCE.json.
 They were inspected once with user authorization on 2026-12-06. All six logs
@@ -84,10 +84,22 @@ works. The E07/E08 candidates introduce no additional analytic assumption.
 | B07 | B03 + B06 | Concrete lacunary-family irrationality iff cofinal nonzero multiplicities |
 
 B01, B02 and B04 have matching successful producer work-checks available.
-Bridge sources and submissions are recorded as their pass is carried out.
+Bridge01, Bridge02 and Bridge04 sources are now prepared after checking all
+endpoint modules at source f653a45b8df30d0ca455cfe008254dec41124063.
+The first bridge request pair is B01/B02 on workers 05/09.
 No bridge result or !=! signal is claimed by this document.
 
 B01/B02/B03 and B04 retain their listed hypotheses. B06/B07 are intended
 to remove the former external analytic-provider premise through proved
 parameter-specific edges. This is not a claim about actual Dirichlet-zero
 spectral values, transcendence, final theorem certification or database supply.
+
+## Current edge-pair submission
+
+Source: f653a45b8df30d0ca455cfe008254dec41124063
+Scheduler publication: 0eb6fee6874c05576677188e4b51c424d4995f75
+
+- E07: irrationality-edge-07-f653a45b-e05-r1; leaner-e-05
+- E08: irrationality-edge-08-f653a45b-e09-r1; leaner-e-09
+
+State: SUBMITTED. Matching native results have not yet been read for this pair.

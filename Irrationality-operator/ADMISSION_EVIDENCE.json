@@ -143,5 +143,27 @@
       ],
       "evidence_url": "https://github.com/randogelist/test/actions/runs/47657397591/job/146106938470"
     }
+  ],
+  "submissions": [
+    {
+      "kind": "edge",
+      "id": "E07",
+      "request_id": "irrationality-edge-07-f653a45b-e05-r1",
+      "source_commit": "f653a45b8df30d0ca455cfe008254dec41124063",
+      "worker": "leaner-e-05",
+      "target": "+Intermediate.Edge07:leanArts",
+      "scheduler_commit": "0eb6fee6874c05576677188e4b51c424d4995f75",
+      "state": "SUBMITTED"
+    },
+    {
+      "kind": "edge",
+      "id": "E08",
+      "request_id": "irrationality-edge-08-f653a45b-e09-r1",
+      "source_commit": "f653a45b8df30d0ca455cfe008254dec41124063",
+      "worker": "leaner-e-09",
+      "target": "+Intermediate.Edge08:leanArts",
+      "scheduler_commit": "0eb6fee6874c05576677188e4b51c424d4995f75",
+      "state": "SUBMITTED"
+    }
   ]
 }
