@@ -1,0 +1,35 @@
+{
+  "schema": "native-import-link-v1",
+  "classification": "PREPARED_PENDING_NATIVE_OLEAN_MIRROR",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "langlands-assembly",
+  "umbrella_import": "LanglandsAssembly.NativeImports",
+  "specific_import": "LanglandsAssembly.NativeImports.Arithmetic",
+  "implementation_import": "LanglandsAssembly.GrandRHArithmeticSkeleton",
+  "parameterized": true,
+  "strict_roots": [
+    "LanglandsAssembly.NativeImports.arithmeticFormalPropertiesOfGrandRHPlus",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_ARITHMETIC_GRAND_RH",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_FINITE_ARITHMETIC_BOUND",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_ALL_AUTOMORPHIC_GRAND_RH",
+    "LanglandsAssembly.NativeImports.ARITHMETIC_GRAND_RH_IFF_FINITE_BOUND"
+  ],
+  "soft_wrappers_not_reexported": [
+    "LanglandsAssembly.SoftATierGrandRHArithmeticClosure.arithmeticBridgePackage",
+    "LanglandsAssembly.SoftATierGrandRHArithmeticClosure.SOFT_A_TIER_ARITHMETIC_GRAND_RH",
+    "LanglandsAssembly.SoftATierGrandRHArithmeticClosure.SOFT_A_TIER_FINITE_ARITHMETIC_BOUND",
+    "LanglandsAssembly.SoftATierGrandRHArithmeticClosure.SOFT_A_TIER_GRAND_RH_ARITHMETIC_CLOSURE"
+  ],
+  "workcheck_target": "+LanglandsAssembly.NativeImports.ArithmeticWorkCheck:leanArts",
+  "mirror_manifest": "endpoints/native-imports/mirrors/grand-rh-arithmetic.json",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "project_axioms_permitted": false,
+  "native_result_observed": false,
+  "source_free_mirror_observed": false,
+  "final_certification": false
+}
