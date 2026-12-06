@@ -49,10 +49,17 @@ theorem toyW_natDegree : toyW.natDegree = 78 :=
   Polynomial.natDegree_pow_X_add_C 78 (169 : ℤ)
 
 theorem toyD_natDegree : toyD.natDegree = 13 := by
+  have hdeg : ∀ b : Fin 13,
+      (X + C ((toyPole b : ℤ) ^ 2) : ℤ[X]).natDegree = 1 := by
+    intro b
+    simpa only [pow_one] using
+      Polynomial.natDegree_pow_X_add_C 1 ((toyPole b : ℤ) ^ 2)
   change (∏ b : Fin 13, (X + C ((toyPole b : ℤ) ^ 2))).natDegree = 13
   rw [Polynomial.natDegree_prod_of_monic Finset.univ
     (fun b : Fin 13 => (X + C ((toyPole b : ℤ) ^ 2) : ℤ[X]))
-    (fun b _ => Polynomial.monic_X_add_C ((toyPole b : ℤ) ^ 2))] <;> simp
+    (fun b _ => Polynomial.monic_X_add_C ((toyPole b : ℤ) ^ 2))]
+  simp only [hdeg, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+    nsmul_eq_mul, mul_one]
 
 theorem toyQ_natDegree (n : ℕ) : (toyQ n).natDegree = 65 + n := by
   unfold toyQ
