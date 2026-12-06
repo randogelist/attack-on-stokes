@@ -24,12 +24,20 @@ reported four elaboration errors in `StrongPNTEnvelope.lean` and
 receiver, and existing framework arithmetic module were recorded as built.
 The downstream combined target was not reached successfully.
 
-This revision corrects the root namespace of the logarithm little-o theorem,
-explicitly unfolds the exponential-limit composition, and normalizes addition
-order in both one-sided psi bounds. The endpoint statements and source inputs
-are unchanged. These repairs await a fresh immutable worker08 request and do
-not establish a native pass. The exact failed binding and diagnostics are
-retained in `evidence/zeta3-native-cutouts-20261206-e08-r1.json`.
+The r2 revision corrected the root namespace of the logarithm little-o theorem,
+explicitly unfolded the exponential-limit composition, and normalized addition
+order in both one-sided psi bounds. Its request
+`zeta3-native-cutouts-20261206-e08-r2`, bound to source
+`d876883f344b510d8e5ec44d77bbee0274438ef3`, built both repaired envelopes and
+`Spine.lean` on worker08. The [matching native log](https://github.com/randogelist/test/actions/runs/47678980089/job/146175375407)
+then reported one unsolved complex-norm/real-absolute-value equality in
+`AHVRLiteralBridge.lean`; the overall build again finished with exit code 1.
+
+This revision replaces that broad simplification with the explicit norm identity
+for the real embedding into the complex numbers. The endpoint statements and
+source inputs are unchanged. The final combined target and its axiom checks
+still require a successful assigned-worker result. Exact failed bindings and
+diagnostics are retained under `evidence/`, one immutable record per request.
 
 ## The assembled theorem
 

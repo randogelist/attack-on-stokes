@@ -53,8 +53,7 @@ theorem principal_psiError_eq (x : ℝ) :
 /-- The complex norm of the principal error is the real absolute Chebyshev error. -/
 theorem norm_principal_psiError_eq (x : ℝ) :
     ‖psiError (1 : DirichletCharacter ℂ 1) x‖ = |Chebyshev.psi x - x| := by
-  rw [principal_psiError_eq]
-  simp
+  rw [principal_psiError_eq, Complex.norm_real, Real.norm_eq_abs]
 
 /--
 The raw principal-character endpoint supplies the literal Chebyshev square-root

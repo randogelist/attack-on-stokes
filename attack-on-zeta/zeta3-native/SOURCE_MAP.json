@@ -76,7 +76,7 @@
     },
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/AHVRLiteralBridge.lean",
-      "lines": 81,
+      "lines": 80,
       "imports": [
         "OddZetaConditional.Zeta3Native.AHVREnvelope",
         "OddZetaConditional.Zeta3Framework.NativeArithmetic"
@@ -155,9 +155,9 @@
     }
   ],
   "last_observed_request": {
-    "request_id": "zeta3-native-cutouts-20261206-e08-r1",
-    "source_commit": "66669e703b683bfebab41124bcb7e2404033c9e9",
+    "request_id": "zeta3-native-cutouts-20261206-e08-r2",
+    "source_commit": "d876883f344b510d8e5ec44d77bbee0274438ef3",
     "result": "FINISHED_EXIT_1",
-    "record": "attack-on-zeta/zeta3-native/evidence/zeta3-native-cutouts-20261206-e08-r1.json"
+    "record": "attack-on-zeta/zeta3-native/evidence/zeta3-native-cutouts-20261206-e08-r2.json"
   }
 }
