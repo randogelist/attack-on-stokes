@@ -11,6 +11,10 @@ verified caller-level replacements.
 | `mathlib-imports.tsv` | Transitive Mathlib-only inventory |
 | `replacements.tsv` | Reviewed `!=!` caller/import replacements |
 | `zeta3-a-tier.json` | Verified stable zeta-three native-import aliases and their exact parameterized A-Tier work-pass binding |
+| `grand-rh-a-tier.json` | Prepared strict parameterized Grand-RH consequence interface |
+| `grand-rh-arithmetic-a-tier.json` | Prepared strict parameterized Grand-RH arithmetic interface |
+| `plsi-a-tier.json` | Prepared strict parameterized PLSI/Ramanujan consequence interface |
+| `mirrors/*.json` | Source-pinned manifests for symlinked source-free `.olean` audits |
 
 The former root `MATHLIB_IMPORTS.md` was a dated generated snapshot. It also
 contained paths to deleted E0-E6 and former B-Tier trees, so it is archived at
@@ -41,3 +45,28 @@ and `Quot.sound`. See [zeta3-a-tier.json](zeta3-a-tier.json) and the exact
 The alias layer is not a closed unconditional theorem until one exact provider
 proposition is supplied by a theorem-backed project endpoint. Final
 certification, database admission, and published binary supply remain separate.
+
+## Langlands strict parameterized import surfaces (prepared)
+
+`LanglandsAssembly.NativeImports` now re-exports three parameterized surfaces:
+
+- `NativeImports.GrandRH`: structural consequences from an explicit
+  `GRAND_RH_PLUS` proof or an explicit Dedekind-transfer package and proof;
+- `NativeImports.Arithmetic`: arithmetic Grand RH, finite prime-Laguerre
+  control, and all-universe transport from an explicit arithmetic bridge
+  package and explicit family theorem;
+- `NativeImports.PLSI`: global/local PLSI conservation and Ramanujan from
+  explicit adapters, local-zero domination, and an explicit family theorem.
+
+The historical `SoftATier...` files remain as provenance and selected-wrapper
+experiments, but their closed axiom-carrying declarations are not re-exported
+by the strict umbrella.  Worker mirror manifests build each strict root, create
+a symlink to the compiled library, remove the original library from
+`LEAN_PATH`, hide the package proof sources, and re-run a transitive kernel
+axiom audit through the symlinked `.olean` tree.
+
+A symlinked compiled-library mirror cannot remove an axiom already recorded in
+a theorem.  It only proves that the selected parameterized roots are usable
+without their proof sources and that their compiled dependency closures contain
+no nonstandard axiom.  The three Langlands entries remain prepared until their
+matching mirror jobs finish successfully.
