@@ -1,0 +1,124 @@
+{
+  "schema": "prime-seed-native-work-receipt-v1",
+  "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "observed_via": "request-bound native controller events and Lean output in the GitHub job log",
+  "worker_assignment": "Explicit user assignment: worker 11",
+  "scheduler": {
+    "repository": "randogelist/test",
+    "request_commit": "7dce0ffb94ba0719095d4f3eb0d57a2183fd5e14",
+    "run_id": 47698402402,
+    "run_attempt": 1,
+    "job_id": 146236624795,
+    "job_url": "https://github.com/randogelist/test/actions/runs/47698402402/job/146236624795"
+  },
+  "native_finished": {
+    "event": "finished",
+    "exit_code": 0,
+    "github_run_attempt": "1",
+    "github_run_id": "47698402402",
+    "package_dir": "attack-on-primes",
+    "phase": "build",
+    "request_id": "prime-admissibility-6060a31-e11-20261206t203320z",
+    "runner_name": "Leaner-11",
+    "slot": "11",
+    "source_commit": "6060a31b60d4bceaf8d4f8cbfa4425a604606b72",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+PrimeSeedWorkCheck:leanArts",
+    "utc": "2026-12-06T20:35:46.195037+00:00"
+  },
+  "source_configuration": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d"
+  },
+  "native_compiled_modules": [
+    "✔ [2844/2846] Built PrimeSeedPrimality (27s)",
+    "⚠ [2845/2846] Built PrimeSeedAdmissibility (2.6s)",
+    "ℹ [2846/2846] Built PrimeSeedWorkCheck (1.8s)"
+  ],
+  "theorem_axioms": [
+    {
+      "declaration": "PrimeSeedAdmissibility.RECORD_SUCCESSOR_PRIME",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "PrimeSeedAdmissibility.MERSENNE_SEED_CANONICAL_PRIME_SUCCESSOR",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "PrimeSeedAdmissibility.record_seed_admissible_of_prime",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "PrimeSeedAdmissibility.RECORD_SEEDED_ADMISSIBLE_PRIME",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "PrimeSeedAdmissibility.RECORD_SEED_IS_PRIME",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "PrimeSeedAdmissibility.RECORD_SEEDED_LARGER_PRIME",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "PrimeSeedAdmissibility.RECORD_SEED_IS_PRIME",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "PrimeSeedAdmissibility.RECORD_SEEDED_DIVISOR_CERTIFICATE",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "PrimeSeedAdmissibility.RECORD_SEED_IS_PRIME",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "PrimeSeedAdmissibility.RECORD_SEEDED_PRIME_CHAIN",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "PrimeSeedAdmissibility.RECORD_SEED_IS_PRIME",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "reported_proof_warnings": [
+    "warning: PrimeSeedAdmissibility.lean:41:2: Try this: ",
+    "warning: PrimeSeedAdmissibility.lean:42:2: Try this: "
+  ],
+  "separate_primality_request": {
+    "request_id": "prime-primality-6060a31-e11-20261206t203320z",
+    "target": "+PrimeSeedPrimalityWorkCheck:leanArts",
+    "worker": "leaner-e-11",
+    "job_id": 146236624879,
+    "job_url": "https://github.com/randogelist/test/actions/runs/47698402402/job/146236624879",
+    "submission": "ACKNOWLEDGED",
+    "last_job_metadata": "in_progress",
+    "native_terminal_result": "UNOBSERVED",
+    "log_retrieval": "one-shot read returned BlobNotFound; no retry or polling"
+  },
+  "scope": {
+    "selected_factor_evaluated": false,
+    "whole_mersenne_number_prime_claimed": false,
+    "final_certification": false,
+    "database_admission": false,
+    "binary_publication": false,
+    "assistant_local_lean_execution": false,
+    "assistant_local_kernel_audit": false
+  }
+}
