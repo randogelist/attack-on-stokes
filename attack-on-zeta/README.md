@@ -6,46 +6,60 @@ native work passes on assigned workers 07 and 08 at source
 unconditional irrationality remain open. Native work checks are separate
 from final certification and production dual admission.
 
-## Zeta(3) determinant arithmetic
+## Zeta(3): admitted asymptotic edges and bridges
 
-The explicit zeta(3) route now has a prepared finite-progress target:
+The actual reciprocal-cube determinant route now has a constructed
+all-order strict enclosure and a dependency-ordered asymptotic spine.
+The user-assigned native workers 03 and 04 have matching intermediate
+work passes for all four independent edges and all five bridges.
 
-- `OddZetaConditional/Zeta3ReciprocalCubes.lean` connects normalized
-  reciprocal-cube annihilators to the existing moment determinant and
-  includes the exact roots `r_1 = 8/7` and `r_2 = 4887/4105`.
-- `OddZetaConditional/Zeta3DeterminantCertificate.lean` proves finite
-  soundness of an integer remainder check and a conditional cofinal
-  receiver. Its general analytic enclosure and cofinal inputs stay explicit.
-- `Zeta3AffineDeterminant.lean`, `Zeta3CauchyPositivity.lean`, and
-  `Zeta3DeterminantAlgebra.lean` prove the general affine identity and
-  positive cubic slope, removing both finite-algebra inputs from the
-  annihilator-to-root bridge.
-- `Zeta3AnnihilatorExistence.lean` constructs the unique normalized
-  reciprocal-cube annihilator at every order and identifies its candidate
-  with the existing determinant root.
-- `Zeta3FiniteEnclosure.lean` supplies an actual positive-series enclosure
-  for zeta(3), with no analytic provider argument.
-- `Zeta3FiniteProgress.lean` uses a refined order-two interval to prove
-  `144 < 120*zeta(3) < 145`, excluding every denominator dividing 120,
-  including all denominators at most six. It has no enclosure or cofinal
-  input in these finite conclusions.
+- The constructed beta optimizer and matrix comparison prove
+  `1/((n+1)^2(n+2)^2) < zeta(3)-r_n < 1/(n^2(n+1)^2)` for every n>=1.
+  The enclosure is no longer an extra hypothesis of this route.
+- The first edge loop builds the actual normalized deficit, the generic
+  limit squeeze, the Richardson cancellation algebra, and the finite
+  inverse-matrix identity.
+- B1 connects the first two edges and proves `n^4*(zeta(3)-r_n) -> 1`
+  and convergence of the unchanged actual rational roots.
+- B2 constructs a rational corrected Richardson sequence with strictly
+  positive error below `3/(5*n^5)`.
+- B4 constructs `u_n=r_n+1/n^4`, proves
+  `0<u_n-zeta(3)<6/n^5`, and proves that its reduced denominator divides
+  `lcm(den(r_n),n^4)`.
+- Only after B1 passed, B3 connected it to the accepted inverse-matrix
+  edge and proved `K_n/n^4 -> 1`, with `K_n=1/(zeta(3)-r_n)`.
+  B5 proved the dyadic block limit `n^4*(r_(2*n)-r_n) -> 15/16`.
 
-[The finite-step derivation](calibration/ZETA3_FINITE_STEPS_B_TIER.md)
-records exactly which inputs have been removed. The candidate integration
-target is `+OddZetaConditional.Zeta3FiniteProgress:leanArts`.
+The exact graph, prerequisite chronology, native targets, and receipts
+are recorded in the [asymptotic spine](calibration/ZETA3_ASYMPTOTIC_SPINE.md)
+and [machine-readable admission map](calibration/ZETA3_ASYMPTOTIC_ADMISSION_SPINE.json).
 
-[The B-Tier derivation and source map](calibration/ZETA3_INDEPENDENT_DETERMINANT_B_TIER.md)
-give an exact integer cofactor construction, the positive Gram formula,
-the bounds `1/[(n+1)(n+2)]^2 <= zeta(3)-r_n <= 1/[n(n+1)]^2`, and a
-constraint on denominator cancellation. The general enclosure is proved
-on paper but remains an explicit Lean input. Cofinal success of the
-actual remainder checks is still an open mathematical obligation.
+| Native scope | Exact checked source | Matching receipt |
+|---|---|---|
+| Four independent edges | `eb5d89e1f9e5a1e9c5839eae8377284dda61b26d` | [Edge passes](calibration/ZETA3_ASYMPTOTIC_EDGES_DUAL_NATIVE_PASS.json) |
+| B1, B2, B4 | `29a745fa6e566500739f54168bb78cd4c0466b29` | [First bridge passes](calibration/ZETA3_ASYMPTOTIC_BRIDGES_DUAL_NATIVE_PASS.json) |
+| B3, B5 | `45c96ad6c69c979a10499d48ab19f73d9d4e2f7a` | [Structural bridge passes](calibration/ZETA3_STRUCTURAL_ASYMPTOTIC_DUAL_NATIVE_PASS.json) |
 
-This branch uses direct factorial exclusion after the same determinant
-approximation. It does not import `SoftAxioms`, an irrationality measure,
-or a previous irrationality theorem. It does not supply the older prime
-energy or HVR provider. These zeta(3) additions are prepared source;
-no native work pass or unconditional irrationality claim is made.
+All reported project declarations use only `propext`, `Classical.choice`,
+and `Quot.sound`. No local Lean execution, research axiom, or existing
+irrationality theorem supplies these constructions. These are native
+intermediate work passes, separate from final certification, database
+admission, production dual admission, or theorem-binary publication.
+
+The earlier explicit root certificate and the order-five multiplier-720
+exclusion also passed on both assigned workers; see the
+[finite certificate record](calibration/ZETA3_EXPLICIT_CERTIFICATE_B_TIER.md).
+The prepared order-seven extension was set aside in favor of the
+all-order asymptotic work and has no claimed native acceptance here.
+
+**The independent irrationality proof remains open.** The
+`CofinalShiftedCertificate` receiver still needs an actual arithmetic
+proof. The [global arithmetic assessment](calibration/ZETA3_GLOBAL_ARITHMETIC_GAP.md)
+identifies precise reduced-gcd and residue alternatives and supplies a
+rational countermodel to the general real asymptotic structure alone.
+The [orthogonal-polynomial derivation](calibration/ZETA3_GLOBAL_ORTHOGONAL_ASYMPTOTIC_SPINE.md)
+separately records the paper proofs of exterior rates, determinant
+scales, coefficient growth, and unreduced-height obstructions.
 
 ## Zeta(7) Euler route
 

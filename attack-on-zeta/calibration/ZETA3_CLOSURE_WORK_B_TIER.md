@@ -9,6 +9,19 @@ work target with build exit 0 at source
 `546af6e9f3321f79d996a0de4e71e41eded00e26`. The independent irrationality
 proof remains unclosed because CofinalShiftedCertificate is not proved.**
 
+## Latest continuation: asymptotic spine
+
+Four independent edges and five bridges now have matching native passes
+on assigned workers 3 and 4, with prerequisite acceptance before each
+bridge construction. See [the complete asymptotic spine](ZETA3_ASYMPTOTIC_SPINE.md)
+and its [machine-readable admission map](ZETA3_ASYMPTOTIC_ADMISSION_SPINE.json).
+The new conclusions include the exact quartic error limit, quintic rational
+corrections, inverse-moment kernel growth, and the dyadic block limit.
+The [global arithmetic assessment](ZETA3_GLOBAL_ARITHMETIC_GAP.md) keeps the
+unproved cube-specific cancellation/residue edge explicit. Irrationality
+remains unclosed. The earlier analytic evidence below retains its exact
+historical scope.
+
 ## Exact closure boundary
 
 The finite beta optimizer and completion supply AllOrderBetaAdmission.

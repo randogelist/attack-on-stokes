@@ -1,0 +1,188 @@
+{
+  "schema": "zeta3-structural-asymptotic-dual-native-pass-v1",
+  "classification": "DUAL_NATIVE_INTERMEDIATE_BRIDGE_WORK_PASS",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "45c96ad6c69c979a10499d48ab19f73d9d4e2f7a",
+  "scheduler_commit": "728544028aa0de52c28179389bcfe11f40e46083",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3StructuralAsymptoticWorkCheck:leanArts",
+  "run_id": 47660571033,
+  "attempt": 1,
+  "lean": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "observations": [
+    {
+      "slot": "03",
+      "job_id": 146116966865,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47660571033",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-structure-45c96ad6-e03-r1",
+        "runner_name": "Leaner-03",
+        "slot": "03",
+        "source_commit": "45c96ad6c69c979a10499d48ab19f73d9d4e2f7a",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3StructuralAsymptoticWorkCheck:leanArts",
+        "utc": "2026-12-06T14:26:16.721095+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3ChristoffelAsymptoticBridge.actualKernel_eq_inverse_error",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ChristoffelAsymptoticBridge.actualKernel_normalized",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ChristoffelAsymptoticBridge.actualKernel_normalized_tendsto",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3DyadicAsymptoticBridge.dyadic_scaled_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3DyadicAsymptoticBridge.dyadic_scaled_tendsto",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "2026-12-06T14:26:05.1817512Z ✔ [3695/3699] Built OddZetaConditional.Zeta3DyadicAsymptoticBridge (34s)",
+        "2026-12-06T14:26:05.2862138Z ✔ [3696/3699] Built OddZetaConditional.Zeta3ChristoffelAsymptoticBridge (35s)",
+        "2026-12-06T14:26:13.2085942Z ℹ [3697/3699] Built OddZetaConditional.Zeta3ChristoffelAsymptoticBridgeWorkCheck (7.9s)",
+        "2026-12-06T14:26:13.3093833Z ℹ [3698/3699] Built OddZetaConditional.Zeta3DyadicAsymptoticBridgeWorkCheck (8.1s)",
+        "2026-12-06T14:26:16.3565632Z ✔ [3699/3699] Built OddZetaConditional.Zeta3StructuralAsymptoticWorkCheck (2.6s)"
+      ]
+    },
+    {
+      "slot": "04",
+      "job_id": 146116966907,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47660571033",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-structure-45c96ad6-e04-r1",
+        "runner_name": "Leaner-04",
+        "slot": "04",
+        "source_commit": "45c96ad6c69c979a10499d48ab19f73d9d4e2f7a",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3StructuralAsymptoticWorkCheck:leanArts",
+        "utc": "2026-12-06T14:26:16.487752+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3DyadicAsymptoticBridge.dyadic_scaled_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3DyadicAsymptoticBridge.dyadic_scaled_tendsto",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ChristoffelAsymptoticBridge.actualKernel_eq_inverse_error",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ChristoffelAsymptoticBridge.actualKernel_normalized",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ChristoffelAsymptoticBridge.actualKernel_normalized_tendsto",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "2026-12-06T14:26:05.6745328Z ✔ [3695/3699] Built OddZetaConditional.Zeta3ChristoffelAsymptoticBridge (35s)",
+        "2026-12-06T14:26:06.6762173Z ✔ [3696/3699] Built OddZetaConditional.Zeta3DyadicAsymptoticBridge (35s)",
+        "2026-12-06T14:26:12.7900855Z ℹ [3697/3699] Built OddZetaConditional.Zeta3DyadicAsymptoticBridgeWorkCheck (7.6s)",
+        "2026-12-06T14:26:13.1020864Z ℹ [3698/3699] Built OddZetaConditional.Zeta3ChristoffelAsymptoticBridgeWorkCheck (7.8s)",
+        "2026-12-06T14:26:16.0813621Z ✔ [3699/3699] Built OddZetaConditional.Zeta3StructuralAsymptoticWorkCheck (2.9s)"
+      ]
+    }
+  ],
+  "prerequisites": {
+    "E4": {
+      "source_commit": "eb5d89e1f9e5a1e9c5839eae8377284dda61b26d",
+      "receipt": "ZETA3_ASYMPTOTIC_EDGES_DUAL_NATIVE_PASS.json"
+    },
+    "B1": {
+      "source_commit": "29a745fa6e566500739f54168bb78cd4c0466b29",
+      "receipt": "ZETA3_ASYMPTOTIC_BRIDGES_DUAL_NATIVE_PASS.json"
+    }
+  },
+  "bridges": {
+    "B3": {
+      "module": "Zeta3ChristoffelAsymptoticBridge",
+      "conclusions": [
+        "actualKernel equals reciprocal actual error for every n",
+        "actualKernel/n^4 tends to one"
+      ],
+      "signal": "!=!"
+    },
+    "B5": {
+      "module": "Zeta3DyadicAsymptoticBridge",
+      "conclusions": [
+        "exact dyadic scaled identity",
+        "n^4*(r_(2*n)-r_n) tends to 15/16"
+      ],
+      "signal": "!=!"
+    }
+  },
+  "constructed_after_prerequisite_dual_pass": true,
+  "arithmetic_cofinality_proved": false,
+  "unconditional_irrationality_proof": false,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "local_Lean_execution": false,
+  "explicit_hashing": false,
+  "ci_polling": false
+}

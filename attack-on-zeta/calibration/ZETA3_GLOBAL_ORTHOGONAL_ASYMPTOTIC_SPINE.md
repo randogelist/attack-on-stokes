@@ -21,6 +21,12 @@ identifications, exterior estimates, determinant scales, and height
 consequences below remain paper-derived unless explicitly listed in
 that native evidence.
 
+The finite inverse-kernel specialization and the normalized growth K_n/n^4->1,
+as well as the dyadic block limit 15/16, subsequently passed on both workers at
+`45c96ad6c69c979a10499d48ab19f73d9d4e2f7a`; see
+`ZETA3_STRUCTURAL_ASYMPTOTIC_DUAL_NATIVE_PASS.json`. The more general
+measure-level and Hankel/exterior assertions retain their paper-only scope.
+
 One optional endpoint profile is explicitly identified as an application
 of a sourced theorem. No full higher-order expansion, irrationality
 claim, or reduced-denominator theorem is asserted.

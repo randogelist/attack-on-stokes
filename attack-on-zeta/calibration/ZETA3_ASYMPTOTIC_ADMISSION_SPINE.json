@@ -1,0 +1,129 @@
+{
+  "schema": "zeta3-asymptotic-intermediate-admission-spine-v1",
+  "branch": "main",
+  "tier": "B-Tier",
+  "goal": "Independent unconditional irrationality proof for actual zeta(3)",
+  "workers": [
+    "leaner-e-03",
+    "leaner-e-04"
+  ],
+  "workflow_provider_observation": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "mode": "ORDINARY_NATIVE_WORK_CHECK_NOT_PRODUCTION_DUAL_ADMISSION",
+  "order": [
+    "EDGES_E1_E2_E3_E4",
+    "BRIDGES_B1_B2_B4",
+    "BRIDGES_B3_B5"
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "module": "OddZetaConditional.Zeta3ErrorEnvelopeEdge",
+      "output": "0 < 1-n^4*(oddZeta1-root_n) < 6/n",
+      "conditions": "n is a natural number with 1 <= n",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "receipt": "ZETA3_ASYMPTOTIC_EDGES_DUAL_NATIVE_PASS.json"
+    },
+    {
+      "id": "E2",
+      "module": "OddZetaConditional.Zeta3AsymptoticSqueezeEdge",
+      "output": "Generic deficit squeeze and unscaled error convergence",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "receipt": "ZETA3_ASYMPTOTIC_EDGES_DUAL_NATIVE_PASS.json"
+    },
+    {
+      "id": "E3",
+      "module": "OddZetaConditional.Zeta3RichardsonEdge",
+      "output": "Generic quartic cancellation and strictly positive quintic correction",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "receipt": "ZETA3_ASYMPTOTIC_EDGES_DUAL_NATIVE_PASS.json"
+    },
+    {
+      "id": "E4",
+      "module": "OddZetaConditional.Zeta3ChristoffelEdge",
+      "output": "Inverse moment quadratic equals reciprocal distance to actual root",
+      "conditions": "n is a natural number and the real parameter X satisfies root_n < X",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "receipt": "ZETA3_ASYMPTOTIC_EDGES_DUAL_NATIVE_PASS.json"
+    }
+  ],
+  "bridges": [
+    {
+      "id": "B1",
+      "module": "OddZetaConditional.Zeta3AsymptoticBridge",
+      "prerequisites": [
+        "E1",
+        "E2"
+      ],
+      "output": "n^4*actual_error tends to 1; actual root tends to oddZeta1",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "receipt": "ZETA3_ASYMPTOTIC_BRIDGES_DUAL_NATIVE_PASS.json",
+      "signal": "!=!"
+    },
+    {
+      "id": "B2",
+      "module": "OddZetaConditional.Zeta3RichardsonBridge",
+      "prerequisites": [
+        "E1",
+        "E3"
+      ],
+      "output": "Rational lower correction has 0<error<3/(5n^5)",
+      "conditions": "n is a natural number with 1 <= n",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "receipt": "ZETA3_ASYMPTOTIC_BRIDGES_DUAL_NATIVE_PASS.json",
+      "signal": "!=!"
+    },
+    {
+      "id": "B4",
+      "module": "OddZetaConditional.Zeta3CompensationBridge",
+      "prerequisites": [
+        "E1",
+        "Mathlib Rat.add_den_dvd_lcm",
+        "Mathlib Rat.inv_natCast_den_of_pos"
+      ],
+      "output": "One-root upper correction with 0<error<6/n^5 and denominator dividing lcm(root.den,n^4)",
+      "conditions": "n is a natural number with 1 <= n",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "receipt": "ZETA3_ASYMPTOTIC_BRIDGES_DUAL_NATIVE_PASS.json",
+      "signal": "!=!"
+    },
+    {
+      "id": "B3",
+      "module": "OddZetaConditional.Zeta3ChristoffelAsymptoticBridge",
+      "prerequisites": [
+        "E4",
+        "B1"
+      ],
+      "output": "K_n=1/actual_error and K_n/n^4 tends to 1",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "receipt": "ZETA3_STRUCTURAL_ASYMPTOTIC_DUAL_NATIVE_PASS.json",
+      "signal": "!=!"
+    },
+    {
+      "id": "B5",
+      "module": "OddZetaConditional.Zeta3DyadicAsymptoticBridge",
+      "prerequisites": [
+        "B1",
+        "Pinned Mathlib cofinality and limit composition theorems"
+      ],
+      "output": "n^4*(root_(2n)-root_n) tends to 15/16",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "receipt": "ZETA3_STRUCTURAL_ASYMPTOTIC_DUAL_NATIVE_PASS.json",
+      "signal": "!=!"
+    }
+  ],
+  "frontier": {
+    "id": "CUBE_SPECIFIC_ARITHMETIC",
+    "status": "OPEN_NO_PROOF_NO_SIGNAL",
+    "alternatives": [
+      "Prove cofinal shifted certificate for actual reciprocal-cube roots",
+      "Prove reduced denominator o(n^4) on an unbounded subsequence for the original positive error",
+      "Prove a sufficiently small exponential reduced-denominator bound for the reflected family"
+    ],
+    "assessment": "ZETA3_GLOBAL_ARITHMETIC_GAP.md"
+  },
+  "paper_only": "ZETA3_GLOBAL_ORTHOGONAL_ASYMPTOTIC_SPINE.md",
+  "unconditional_irrationality_closed": false,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false
+}
