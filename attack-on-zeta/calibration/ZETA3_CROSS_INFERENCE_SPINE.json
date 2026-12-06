@@ -1,0 +1,101 @@
+{
+  "schema": "zeta3-cross-inference-spine-v1",
+  "branch": "main",
+  "tier": "B-Tier",
+  "date": "2026-12-06",
+  "goal": "Independent unconditional irrationality proof for actual zeta(3)",
+  "source_inspection_commit": "1996e8f8a15a0b1aab31dca3522e6bcfd9547bcf",
+  "subsequent_framework_inspection_commit": "547092eb5cbff07c81dcfac0d09c4b8445cd14b4",
+  "workflow_provider_observation": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "assigned_native_workers": ["leaner-e-03", "leaner-e-04"],
+  "batch_status": "INDEPENDENTLY_REVIEWED_PAPER_CROSS_INFERENCE",
+  "new_native_requests": [],
+  "new_native_execution_claimed": false,
+  "previous_native_spine": {
+    "document": "ZETA3_ANCHORED_ARITHMETIC_ADMISSION_SPINE.json",
+    "edges": 10,
+    "bridges": 9,
+    "latest_bridge": "B9",
+    "latest_bridge_source": "f577722ab37e855c7fd120be244b2639c00508a4",
+    "counts_unchanged": true
+  },
+  "paper_results": [
+    {
+      "document": "ZETA3_EULER_COMPACT_CROSS_INFERENCE.md",
+      "results": [
+        "Positive compact Euler measure with actual reciprocal-cube moments",
+        "Exact zero-shift identity rho_(0,n) = reflected_root_n",
+        "S_n = (99873*reflected_root_n - 98504*reflected_root_(2n))/1369",
+        "R^(-n)/(294912*n^9) < zeta3-S_n < 390*R^(-n), R=17+12*sqrt(2)",
+        "Exact error root rate R^(-1)",
+        "S_1=0 and S_n>0 for n>=2",
+        "Good-prime p-integrality and full selected p^3 removal",
+        "Primitive-lcm and explicit Chebyshev-trial raw forms diverge"
+      ],
+      "exceptional_primes": "p<=4 or p divides 7*37*4105*12313",
+      "review": ["noncircular_routes", "root"],
+      "actual_zeta3_native_adapter": false
+    },
+    {
+      "document": "ZETA3_WITNESS_TRANSPORT_CROSS_INFERENCE.md",
+      "results": [
+        "Exact reduced-denominator times error identity under fixed integer Mobius maps",
+        "Transport gcd divides the fixed determinant",
+        "Equivalent small-form convergence on every unbounded subsequence",
+        "Exact open-interval rational exclusion and integer remainder test",
+        "Universal or cofinal factorial success remains a separate arithmetic theorem"
+      ],
+      "review": ["compare_mo_apery", "root"]
+    },
+    {
+      "document": "ZETA3_AHVR_HVR_GP_ARITHMETIC_CROSS_INFERENCE.md",
+      "results": [
+        "Exact finite von Mangoldt readout of actual harmonic determinant roots",
+        "Exact real Laguerre-window interpolation with explicit missing lattice and amplification bounds",
+        "Unreduced HVR domination requires amplification rate at least 12*log(2) at linear packet depth",
+        "Reduced HVR domination with subexponential amplification requires actual integer content rate at least 12*log(2)"
+      ],
+      "review": ["noncircular_routes", "root"]
+    },
+    {
+      "document": "ZETA3_CROSS_INFERENCE_SPINE.md",
+      "results": [
+        "Combined dependency and evidence map",
+        "Current conditional AHVR-to-LCM reassembly identified with its retained Beukers receiver and explicit axiom",
+        "Sufficient reduced exponential-height target and finite denominator-bound test",
+        "Elementary moving-phase near-resonance check",
+        "Rational-target compact-moment countermodel to generic analytic closure"
+      ],
+      "status": "PAPER_SYNTHESIS"
+    }
+  ],
+  "frontiers": [
+    {
+      "id": "EXPONENTIAL_REDUCED_HEIGHT",
+      "status": "OPEN",
+      "sufficient": "An unbounded subsequence n_j with den(S_(n_j))/(17+12*sqrt(2))^(n_j) -> 0",
+      "exact_small_form_goal": "den(S_(n_j))*(zeta3-S_(n_j)) -> 0 with all errors positive",
+      "sufficient_condition_claimed_necessary": false,
+      "full_error_prefactor_known": false
+    },
+    {
+      "id": "ACTUAL_RATIONAL_INTERVAL_SUCCESS",
+      "status": "OPEN",
+      "required": "Passing actual strict interval exclusion for every positive denominator, or cofinal factorial success",
+      "generic_checker_soundness_proves_success": false
+    }
+  ],
+  "next_native_dependency_order": [
+    "CONSTRUCT_ACTUAL_REFLECTED_EULER_EDGE",
+    "CONSTRUCT_ACTUAL_CUBE_DILATION_EDGE_INDEPENDENTLY",
+    "SUBMIT_EDGES_TO_ASSIGNED_WORKERS",
+    "REQUIRE_MATCHING_EDGE_PASSES",
+    "CONSTRUCT_AND_SUBMIT_EXPLICIT_EXPONENTIAL_ANCHORED_BRIDGE",
+    "REQUIRE_MATCHING_BRIDGE_PASSES_BEFORE_SIGNAL"
+  ],
+  "independent_unconditional_irrationality_closed": false,
+  "final_certification": false,
+  "production_dual_admission": false,
+  "database_admission": false,
+  "binary_publication": false
+}

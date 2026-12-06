@@ -122,6 +122,51 @@ The two-sided quintic bounds make this equivalent to shrinking its
 denominator-cleared positive error. No such subsequence is established.
 
 
+### Cross-inference: exponential anchored readout
+
+The [cross-inference spine](calibration/ZETA3_CROSS_INFERENCE_SPINE.md)
+and [register](calibration/ZETA3_CROSS_INFERENCE_SPINE.json) combine the
+actual cube family with the compact Euler structure from the zeta(7) work.
+At zero shift the Euler--Hankel root is exactly the existing reflected
+readout, rho_(0,n)=rtilde_n. It is a different readout of the same
+annihilator, with normalization outside the moment support.
+
+The independently reviewed
+[compact Euler derivation](calibration/ZETA3_EULER_COMPACT_CROSS_INFERENCE.md)
+constructs the explicit family
+
+    S_n=(99873*rtilde_n-98504*rtilde_(2*n))/1369,
+    R=17+12*sqrt(2),
+    R^(-n)/(294912*n^9) < zeta(3)-S_n < 390*R^(-n), n>=1.
+
+Its error has exact exponential root rate 1/R. The anchor S_1=0 transfers
+the actual cube dilation to p not dividing den(S_p), outside
+p<=4 or p dividing 7*37*4105*12313. The full selected p^3 factor is removed
+from 1369*lcm(den(rtilde_p),den(rtilde_(2*p))). The primitive unreduced
+clearing still produces exponentially growing positive forms; no bound
+on the fully reduced denominator is claimed.
+
+A sufficient open target is an unbounded subsequence with den(S_n)/R^n
+tending to zero. This is not asserted to be necessary at the boundary.
+The finite inequality 390*B*den(S_n)<R^n would exclude every rational
+denominator at most B; cofinal success remains unproved.
+
+The [witness transport derivation](calibration/ZETA3_WITNESS_TRANSPORT_CROSS_INFERENCE.md)
+proves that a fixed rational Möbius map preserves the reduced
+denominator-times-error criterion up to fixed constants. It also gives
+a distinct exact rational-interval exclusion route. The
+[AHVR/HVR/Gram audit](calibration/ZETA3_AHVR_HVR_GP_ARITHMETIC_CROSS_INFERENCE.md)
+constructs an actual finite von Mangoldt--Laguerre readout and identifies
+its missing uniform amplification and integer-content control.
+The synthesis also compares the subsequent framework AHVR-to-LCM
+reassembly with its retained Beukers receiver.
+
+All new results in this cross-inference batch are paper proofs or source
+identifications. No new native submission, edge count, bridge count, or
+closure signal is claimed. The existing E3/E4 continuation remains at
+ten named edges and nine named bridges.
+
+
 ### A complete paired alternative on paper
 
 The [paired-moment derivation](calibration/ZETA3_PAIRED_MOMENT_ARITHMETIC_ROUTE.md)
