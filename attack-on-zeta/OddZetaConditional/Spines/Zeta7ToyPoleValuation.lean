@@ -46,7 +46,9 @@ private lemma index_difference_not_dvd (b c : Fin 13) (hcb : c ≠ b) :
 private lemma index_difference_ne_zero (b c : Fin 13) (hcb : c ≠ b) :
     ((c.val + 2 : ℕ) : ℤ) - ((b.val + 2 : ℕ) : ℤ) ≠ 0 := by
   intro hz
-  exact index_difference_not_dvd b c hcb (by simp [hz])
+  apply index_difference_not_dvd b c hcb
+  rw [hz]
+  exact dvd_zero _
 
 private lemma index_sum_ne_zero (b c : Fin 13) :
     ((c.val + 2 : ℕ) : ℤ) + ((b.val + 2 : ℕ) : ℤ) ≠ 0 := by
@@ -100,7 +102,8 @@ theorem toyPoleSquareDifference_valuation (b c : Fin 13) (hcb : c ≠ b) :
       2 + (if (c.val + 2) + (b.val + 2) = 13 ∨
           (c.val + 2) + (b.val + 2) = 26 then 1 else 0) := by
   have hpow : padicValInt 13 ((13 : ℤ) ^ 2) = 2 := by
-    rw [← Nat.cast_pow, padicValInt.of_nat, padicValNat.prime_pow]
+    change padicValNat 13 (13 ^ 2) = 2
+    exact padicValNat.prime_pow 2
   have hdiff : padicValInt 13
       (((c.val + 2 : ℕ) : ℤ) - ((b.val + 2 : ℕ) : ℤ)) = 0 :=
     padicValInt.eq_zero_of_not_dvd (index_difference_not_dvd b c hcb)
@@ -156,7 +159,7 @@ theorem toyDerivativeProduct_valuation (b : Fin 13) :
         rw [if_neg hcb, toyPoleSquareDifference_valuation b c hcb]
       _ = _ := Finset.sum_erase Finset.univ (by simp)
   rw [hsum]
-  fin_cases b <;> norm_num [Fin.sum_univ_succ]
+  fin_cases b <;> decide
 
 theorem toyDerivativeProduct_valuation_le (b : Fin 13) :
     padicValInt 13 (toyDerivativeProduct b) ≤ 25 := by
@@ -233,7 +236,8 @@ theorem harmonicSeven_valuation_ge (j : ℕ) (hj : j ≤ 182) :
   apply val13_sum_lower (-14) (by norm_num)
   intro n hn
   have hnj : n < j := Finset.mem_range.mp hn
-  have hv := val13_nat_le_two (Nat.succ_pos n) (by omega : n + 1 ≤ 182)
+  have hv : padicValNat 13 (n + 1) ≤ 2 :=
+    val13_nat_le_two (n := n + 1) (by omega) (by omega)
   rw [padicValRat.inv, padicValRat.pow, padicValRat.of_nat]
   omega
 
@@ -270,15 +274,21 @@ theorem toyPoleMomentConstant_valuation_ge (b : Fin 13) :
         padicValRat.neg, padicValRat.pow, padicValRat.of_nat]
       omega
   have htwo : padicValRat 13 (2 : ℚ) = 0 := by
-    rw [padicValRat.of_nat,
-      padicValNat.eq_zero_of_not_dvd (by norm_num : ¬ 13 ∣ 2)]
+    have hn : padicValNat 13 2 = 0 :=
+      padicValNat.eq_zero_of_not_dvd (by norm_num : ¬ 13 ∣ 2)
+    simpa only [hn, Nat.cast_ofNat, Nat.cast_zero] using
+      (padicValRat.of_nat (p := 13) (n := 2))
   have hend : -2 ≤ padicValRat 13 (((2 : ℚ) * (toyPole b : ℚ))⁻¹) := by
     rw [padicValRat.inv, padicValRat.mul (by norm_num) hj,
       htwo, zero_add, padicValRat.of_nat]
     exact neg_le_neg hjhi
+  have h6 : padicValRat 13 (6 : ℚ) = 0 := by
+    have hn : padicValNat 13 6 = 0 :=
+      padicValNat.eq_zero_of_not_dvd (by norm_num : ¬ 13 ∣ 6)
+    simpa only [hn, Nat.cast_ofNat, Nat.cast_zero] using
+      (padicValRat.of_nat (p := 13) (n := 6))
   have hsix : padicValRat 13 (-((6 : ℚ)⁻¹)) = 0 := by
-    rw [padicValRat.neg, padicValRat.inv, padicValRat.of_nat,
-      padicValNat.eq_zero_of_not_dvd (by norm_num : ¬ 13 ∣ 6)] <;> norm_num
+    rw [padicValRat.neg, padicValRat.inv, h6]
   unfold toyPoleMomentConstant
   rw [sub_eq_add_neg]
   exact val13_add_lower (-8) (by norm_num) _ _
