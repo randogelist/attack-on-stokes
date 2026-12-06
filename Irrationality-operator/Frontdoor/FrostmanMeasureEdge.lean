@@ -51,7 +51,7 @@ theorem singleton_mass_zero_of_intervalGridBound
   have hzero : ν {x} ≤ (0 : ENNReal) :=
     le_of_tendsto_of_tendsto tendsto_const_nhds hlim
       (Filter.Eventually.of_forall hbound)
-  exact le_antisymm hzero (zero_le _)
+  exact le_antisymm hzero zero_le
 
 /-- The interval estimate controls every small set, including diameter-zero sets. -/
 theorem set_mass_le_of_scale_balance
@@ -86,7 +86,7 @@ theorem set_mass_le_of_scale_balance
     calc
       ν A ≤ ν {x} := measure_mono hsub
       _ = 0 := singleton_mass_zero_of_intervalGridBound b hb s ν hgrid x
-      _ ≤ ENNReal.ofReal (24 / c) * Metric.ediam A ^ s := zero_le _
+      _ ≤ ENNReal.ofReal (24 / c) * Metric.ediam A ^ s := zero_le
   have hδpos : 0 < δ := lt_of_le_of_ne hδnonneg (Ne.symm hδzero)
   have hsub : A ⊆ Set.Icc (x - δ) (x + δ) := by
     intro y hy
@@ -150,7 +150,7 @@ theorem hausdorffMeasure_pos_of_frostman_bound
       μ A = ENNReal.ofReal (K⁻¹) * ν A := by
         simp only [μ, Measure.smul_apply, smul_eq_mul]
       _ ≤ ENNReal.ofReal (K⁻¹) * (ENNReal.ofReal K * Metric.ediam A ^ s) :=
-        mul_le_mul_left' (hbound A hA) _
+        mul_le_mul_of_nonneg_left (hbound A hA) zero_le
       _ = Metric.ediam A ^ s := by rw [← mul_assoc, hscale, one_mul]
   have hμS : μ S = ENNReal.ofReal (K⁻¹) := by
     simp only [μ, Measure.smul_apply, smul_eq_mul, hmass, mul_one]
