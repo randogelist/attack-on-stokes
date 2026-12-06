@@ -1,0 +1,30 @@
+{
+  "schema": "native-import-link-v1",
+  "classification": "PREPARED_PENDING_NATIVE_OLEAN_MIRROR",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "langlands-assembly",
+  "umbrella_import": "LanglandsAssembly.NativeImports",
+  "specific_import": "LanglandsAssembly.NativeImports.ClosureContract",
+  "implementation_import": "LanglandsAssembly.NativeImports.Universal",
+  "parameterized": true,
+  "strict_roots": [
+    "LanglandsAssembly.NativeImports.INVESTIGATION_PACKAGE_FORMAL_PROPERTIES",
+    "LanglandsAssembly.NativeImports.INVESTIGATION_PACKAGE_TO_UNIVERSAL_RH_PLUS",
+    "LanglandsAssembly.NativeImports.INVESTIGATION_PACKAGE_TO_GRAND_RH_PLUS",
+    "LanglandsAssembly.NativeImports.INVESTIGATION_PACKAGE_TO_ALL_SLOPE_QQRH",
+    "LanglandsAssembly.NativeImports.INVESTIGATION_PACKAGE_TO_UNIVERSAL_CAYLEY_ZERO_LOSS"
+  ],
+  "selected_package_not_reexported": "LanglandsAssembly.SoftATierClosureContract.selectedInvestigationPackage",
+  "workcheck_target": "+LanglandsAssembly.NativeImports.ClosureContractWorkCheck:leanArts",
+  "mirror_manifest": "endpoints/native-imports/mirrors/closure-contract.json",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "project_axioms_permitted": false,
+  "native_result_observed": false,
+  "source_free_mirror_observed": false,
+  "final_certification": false
+}
