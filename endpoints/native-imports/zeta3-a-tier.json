@@ -1,0 +1,28 @@
+{
+  "schema": "native-import-link-v1",
+  "classification": "PREPARED_PENDING_NATIVE_WORK_CHECK",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "attack-on-zeta",
+  "umbrella_import": "OddZetaConditional.NativeImports",
+  "specific_import": "OddZetaConditional.NativeImports.Zeta3",
+  "implementation_import": "OddZetaConditional.Zeta3Native.ATier",
+  "strict_root": "NumberTheory.NativeImports.ZETA3",
+  "parameterized": true,
+  "provider_alternatives": [
+    "Zeta3Native.ATier.RawProvider",
+    "Zeta3Native.ATier.SharpProvider"
+  ],
+  "workcheck_target": "+OddZetaConditional.Zeta3Native.ATierWorkCheck:leanArts",
+  "assigned_worker": "leaner-e-08",
+  "request_id": "zeta3-atier-native-imports-20261206-e08-r1",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "project_axioms_permitted": false,
+  "unconditional_provider_claimed": false,
+  "native_result_observed": false,
+  "final_certification": false
+}
