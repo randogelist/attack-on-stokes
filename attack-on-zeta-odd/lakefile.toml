@@ -15,3 +15,7 @@ name = "ZetaOddConditional"
 # Opt-in arithmetic input assembly; preserve the passed default target.
 [[lean_lib]]
 name = "ZetaOddAxiomInputs"
+
+# Opt-in GRH/AHVRPNT exceptional-phase conditional receiver.
+[[lean_lib]]
+name = "ZetaOddExceptionalPhase"
