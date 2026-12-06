@@ -6,6 +6,8 @@ noncomputable section
 
 open LanglandsAssembly
 open LanglandsAssembly.ATierableAxiomEndpoints
+open LanglandsAssembly.ATierGrandRHStructural
+open LanglandsAssembly.PoissonLelongTopLevel
 open LanglandsAssembly.GrandRHArithmeticSkeleton
 open LanglandsAssembly.PLSIAxiomatic
 open AttackOnTPC.ConjecturalClosure
