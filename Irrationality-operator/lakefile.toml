@@ -51,3 +51,32 @@ globs = [
   "Intermediate.FrontierWitness",
   "Intermediate.FrontierCubicBridge",
 ]
+
+# FRONTDOOR source spine; native work evidence remains separate.
+[[lean_lib]]
+name = "Frontdoor"
+roots = ["Frontdoor"]
+globs = [
+  "Frontdoor.AlphabetEdge",
+  "Frontdoor.AnchorBridge",
+  "Frontdoor.ArithmeticClosure",
+  "Frontdoor.Assembly",
+  "Frontdoor.Certificates",
+  "Frontdoor.ConcreteAdmission",
+  "Frontdoor.ConcreteSystem",
+  "Frontdoor.CubicGrowthEdge",
+  "Frontdoor.Definitions",
+  "Frontdoor.DenominatorEdge",
+  "Frontdoor.DimensionClosure",
+  "Frontdoor.DimensionOrder",
+  "Frontdoor.GeneralSystem",
+  "Frontdoor.GeometryContracts",
+  "Frontdoor.IntegerWitness",
+  "Frontdoor.LocalizationEdge",
+  "Frontdoor.PerfectCardinality",
+  "Frontdoor.PrefixEdge",
+  "Frontdoor.ProjectAssembly",
+  "Frontdoor.ProjectInputs",
+  "Frontdoor.ResidualBridge",
+  "Frontdoor.WeightAdmissionEdge",
+]

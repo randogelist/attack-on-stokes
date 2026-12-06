@@ -1,0 +1,279 @@
+{
+  "schema": "frontdoor-project-input-spine-v2",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "Irrationality-operator",
+  "parent_source_inspected": "86ffad368e3ffca6ed3691da3e60e3766d86eb46",
+  "provider_pin_retained": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "lean": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "endpoint": "NumberTheory.Frontdoor.frontdoor_of_project_inputs",
+  "endpoint_status": "CANDIDATE_CONDITIONAL_ON_TWO_RESEARCH_INPUTS_AND_CONCRETE_SCALE_BALANCE",
+  "research_axioms": [
+    {
+      "module": "Frontdoor.ProjectInputs",
+      "declaration": "AX_GENERAL_WITNESSED_FRONTIER_CORE"
+    },
+    {
+      "module": "Frontdoor.ProjectInputs",
+      "declaration": "AX_FRONTIER_CRITICAL_MEASURE"
+    }
+  ],
+  "remaining_explicit_concrete_hypothesis": "forall s : Real, 0 < s -> s < 1 -> General.CriticalBalance (cubicSystem b s) s",
+  "source_modules": [
+    {
+      "module": "Frontdoor",
+      "imports": [
+        "Frontdoor.ProjectAssembly",
+        "Frontdoor.PrefixEdge"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.AlphabetEdge",
+      "imports": [
+        "Frontdoor.Definitions",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Algebra.Order.Floor.Semiring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.AnchorBridge",
+      "imports": [
+        "Frontdoor.DenominatorEdge",
+        "Intermediate.Bridge10",
+        "Mathlib.Topology.Algebra.InfiniteSum.NatInt"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.ArithmeticClosure",
+      "imports": [
+        "Frontdoor.Certificates",
+        "Frontdoor.IntegerWitness"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.Assembly",
+      "imports": [
+        "Frontdoor.ArithmeticClosure",
+        "Frontdoor.DimensionClosure",
+        "Frontdoor.PerfectCardinality",
+        "Frontdoor.GeometryContracts"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.Certificates",
+      "imports": [
+        "Frontdoor.Definitions"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.ConcreteAdmission",
+      "imports": [
+        "Frontdoor.ConcreteSystem",
+        "Frontdoor.CubicGrowthEdge",
+        "Frontdoor.WeightAdmissionEdge"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.ConcreteSystem",
+      "imports": [
+        "Frontdoor.ProjectInputs",
+        "Frontdoor.GeometryContracts"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.CubicGrowthEdge",
+      "imports": [
+        "Frontdoor.DenominatorEdge",
+        "Lean.Elab.Tactic.Omega"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.Definitions",
+      "imports": [
+        "Mathlib.NumberTheory.Real.Irrational",
+        "Mathlib.Topology.MetricSpace.HausdorffDimension",
+        "Mathlib.Topology.MetricSpace.Perfect",
+        "Mathlib.Analysis.Real.Cardinality"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.DenominatorEdge",
+      "imports": [
+        "Frontdoor.Definitions",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.DimensionClosure",
+      "imports": [
+        "Frontdoor.Definitions",
+        "Frontdoor.DimensionOrder",
+        "Mathlib.Data.ENNReal.Real"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.DimensionOrder",
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.GeneralSystem",
+      "imports": [
+        "Frontdoor.Definitions"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.GeometryContracts",
+      "imports": [
+        "Frontdoor.Definitions"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.IntegerWitness",
+      "imports": [
+        "Intermediate.Edge01",
+        "Mathlib.Algebra.Order.Archimedean.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.LocalizationEdge",
+      "imports": [
+        "Frontdoor.DenominatorEdge",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.PerfectCardinality",
+      "imports": [
+        "Mathlib.Topology.MetricSpace.Perfect",
+        "Mathlib.Analysis.Real.Cardinality"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.PrefixEdge",
+      "imports": [
+        "Frontdoor.DenominatorEdge"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.ProjectAssembly",
+      "imports": [
+        "Frontdoor.Assembly",
+        "Frontdoor.AnchorBridge",
+        "Frontdoor.ResidualBridge"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.ProjectInputs",
+      "imports": [
+        "Frontdoor.GeneralSystem"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.ResidualBridge",
+      "imports": [
+        "Frontdoor.ConcreteAdmission",
+        "Frontdoor.LocalizationEdge"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.WeightAdmissionEdge",
+      "imports": [
+        "Frontdoor.AlphabetEdge",
+        "Frontdoor.DenominatorEdge",
+        "Mathlib.Order.Monotone.Basic"
+      ],
+      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    }
+  ],
+  "static_checks": {
+    "internal_imports_resolved": true,
+    "import_graph_acyclic": true,
+    "theorem_declarations": 77,
+    "new_research_axioms": 2,
+    "proof_placeholders": 0
+  },
+  "first_edge_wave": [
+    {
+      "id": "frontdoor-edge-prefix-20261206T191547Z-e05",
+      "target": "+Frontdoor.PrefixEdge:leanArts",
+      "worker": "leaner-e-05",
+      "publication_status_at_source_preparation": "NOT_YET_ACKNOWLEDGED"
+    },
+    {
+      "id": "frontdoor-edge-alphabet-20261206T191547Z-e09",
+      "target": "+Frontdoor.AlphabetEdge:leanArts",
+      "worker": "leaner-e-09",
+      "publication_status_at_source_preparation": "NOT_YET_ACKNOWLEDGED"
+    }
+  ],
+  "admission_rules": {
+    "edges_before_bridges": true,
+    "matching_dependency_evidence_required": true,
+    "bridge_marker": "!=!",
+    "marker_requires_matching_successful_native_bridge_build": true,
+    "no_ci_github_state_polling": true,
+    "local_lean_execution": false,
+    "local_kernel_audits": false,
+    "explicit_hashing": false
+  },
+  "evidence_scope": "Prepared source is not a native work pass; a work pass is not final certification, database admission, or binary publication.",
+  "publication_base_source": "851a9a5264005b431043239723190961739663a4"
+}
