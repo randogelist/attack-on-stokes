@@ -32,7 +32,7 @@ Nat.Prime-based endpoint. This existential axiom is TPC-equivalent,
 not an unconditional proof, and not a derivation from RH/AHVRPNT.
 No equality with the original project's RH H_XY is assumed.
 
-Native package attack-on-TPC; target +AttackOnTPC.HXYAdmitted:leanArts;
+Native package attack-on-tpc; target +AttackOnTPC.HXYAdmitted:leanArts;
 worker leaner-e-01. The old candidates and root project goal are retained.
 The source is prepared for native work verification, not production
 certification, database admission, or unconditional supply.

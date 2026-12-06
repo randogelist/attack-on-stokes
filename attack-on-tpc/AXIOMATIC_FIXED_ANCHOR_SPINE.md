@@ -40,6 +40,6 @@ Native work-pass evidence must be tied to the exact submitted source,
 target, worker and run/attempt. No final certification, database
 admission or unconditional theorem publication is authorized by this test.
 
-Native package: attack-on-TPC
+Native package: attack-on-tpc
 Native target: +AttackOnTPC.AxiomaticFixedAnchor:leanArts
 Worker assigned in the active TPC thread: leaner-e-01.

@@ -611,10 +611,10 @@ remains a separate exact identity.
 
 The TPC theorems
 `TPC_IFF_GGH_TAIL_SATURATION` and `TPC_IFF_GP_TAIL_FLOOR` in
-[ArithmeticCore.lean](../../attack-on-TPC/AttackOnTPC/ArithmeticCore.lean)
+[ArithmeticCore.lean](../../attack-on-tpc/AttackOnTPC/ArithmeticCore.lean)
 use a diagonal already defined from the twin-prime predicate. They are
 not generic positive-operator transfer theorems.
-[AttackOnTPC.lean](../../attack-on-TPC/AttackOnTPC.lean) does provide useful
+[AttackOnTPC.lean](../../attack-on-tpc/AttackOnTPC.lean) does provide useful
 exact-readout/error/margin architecture, including
 `LOGARITHMIC_FINITE_DUAL_INVERSION`, but retains a cofinal arithmetic
 margin provider. For zeta the matching margin is the rational number

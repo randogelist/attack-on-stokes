@@ -1,9 +1,9 @@
-# attack on TPC
+# attack-on-tpc
 
 Lateral AHVRPNT–GP–GGH arithmetic research track; the frozen MMSM project goal is unchanged.
 
-**Source:** [AttackOnTPC.lean](../attack-on-TPC/AttackOnTPC.lean).
-The native scheduler and worker path validators do not accept spaces, so the buildable package is the sibling `attack-on-TPC`. This folder is the exact requested research entry point.
+**Source:** [AttackOnTPC.lean](AttackOnTPC.lean).
+Research notes and the buildable Lean package share this directory.
 
 ## Conditional receiving endpoint
 
@@ -19,4 +19,4 @@ The native scheduler and worker path validators do not accept spaces, so the bui
 This is a qualitative, tail-local refinement of the earlier normalized global spectral-margin candidate. The earlier global asymptotic sufficient condition is not formalized in this module.
 No new axiom or sorry is introduced in the TPC module. The imported project contains admitted axioms; AHVRPNT is an explicit hypothesis, not a certified unconditional theorem. The two providers remain open. No native work pass or final certification is claimed by this source publication.
 
-Package: `attack-on-TPC`; native target: `+AttackOnTPC:leanArts`.
+Package: `attack-on-tpc`; native target: `+AttackOnTPC:leanArts`.
