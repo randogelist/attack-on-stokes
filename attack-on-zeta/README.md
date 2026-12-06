@@ -542,3 +542,25 @@ commit. No local Lean/Lake, CI polling or fallback is authorized.
 A native work pass would check only this conditional source and is not
 unconditional proof, final certification, database admission or binary
 publication.
+
+## Weighted quadratic trial and cube-to-seventh cross
+
+The new [strengthening packet](calibration/ZETA7_WEIGHTED_TRIAL_AND_CUBE_CROSS.md)
+keeps the actual Euler--Hankel roots and derives a rational quadratic trial
+with diagonal exponential base \(10322/121>85\), improving the previous
+Chebyshev envelope's base \(34+24\sqrt2<68\). A lower contraction bound puts
+the adjacent gap within a factor of 17 of the actual error on the relevant
+diagonal pairs and supplies a carry margin from two roots.
+
+The same packet derives a weighted differential adapter from the generic
+cube-moment source, an exact five-term seventh-power moment recurrence,
+and a local congruence modulo \(p^4\). It specializes the existing principal
+prime-estimate-to-LCM bridge at power seven and identifies the improved,
+still-open final gcd margin.
+
+[Zeta7EulerCrossInference.lean](OddZetaConditional/Zeta7EulerCrossInference.lean)
+and its [opt-in WorkCheck](OddZetaConditional/Zeta7EulerCrossInferenceWorkCheck.lean)
+are prepared source for the coordinate trial, exact pointwise quadratic
+identities, and seventh-power LCM adapters. The full repeated-polynomial
+integral bound, lower contraction, and weighted moment recurrence are paper
+results here. No new native work pass or cofinal arithmetic supply is claimed.
