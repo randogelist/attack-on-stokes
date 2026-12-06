@@ -4,6 +4,14 @@ Status: **B-Tier mathematical derivation and prepared Lean source. The independe
 irrationality proof is not closed.** No native elaboration, kernel audit, or
 certification is claimed.
 
+Follow-up: [the finite-step batch](ZETA3_FINITE_STEPS_B_TIER.md) now
+supplies prepared general affine and positive-slope proof bodies,
+all-order normalized coefficients, and an actual finite zeta enclosure.
+It removes the analytic premise from the
+order-two seed and extends the finite exclusion to every denominator
+dividing 120. The all-order error formalization and cofinal arithmetic
+claim remain open.
+
 Source inventory: attack-on-stokes/main at
 b77aa2b2fede16030a0bf6dd42697cd6c8905d67. The package retains Lean 4.33.0 and
 Mathlib db584cd6d46c92f209a44c0f1c829460d327499d. The broader MMSM goal is
@@ -119,9 +127,9 @@ For n=0 one has Delta_0(X)=X and r_0=0. The later bounds and certificates
 use n>=1.
 
 This argument removes any need to assume the affine identity or its
-nonzero slope at the paper level. Their general Lean formalization remains
-to be added; the new finite module states those two hypotheses explicitly
-where it uses the general identification.
+nonzero slope at the paper level. The follow-up modules
+Zeta3AffineDeterminant and Zeta3DeterminantAlgebra now contain general
+proof bodies discharging both inputs. Native elaboration is unobserved.
 
 ## 4. Exact integer cofactor construction
 
@@ -406,11 +414,12 @@ Therefore the paper enclosure proves
 7<6\zeta(3)<8.
 \]
 
-The prepared source includes the exact determinant calculation
-determinantRoot_two, the seed determinantCheck_three_two, and the finite
-consequence ne_rat_den_le_three with the analytic enclosure still explicit.
-This seed excludes a finite set of denominators. It is not an infinite
-irrationality certificate.
+The original certificate source includes the exact determinant calculation
+determinantRoot_two and the seed determinantCheck_three_two.
+Zeta3FiniteEnclosure now supplies the order-two enclosure without an
+analytic input, and Zeta3FiniteProgress derives the finite exclusion and
+a refined factorial-five certificate. These exclude finite sets of
+denominators; they are not infinite irrationality certificates.
 
 ## 7. The precise remaining arithmetic theorem
 
@@ -520,8 +529,10 @@ soundness, and the explicitly conditional receiver.
 
 There are two distinct remaining obligations:
 
-1. Formalize the general cofactor/Gram and moment/Jacobi arguments to
-   construct DeterminantEnclosure, without research axioms.
+1. Formalize the moment/Jacobi minimum arguments to construct the
+   general DeterminantEnclosure. The affine identity, positive slope,
+   and all-order normalized coefficient construction now have prepared
+   proof bodies.
 2. Prove cofinal success of the actual determinant remainder inequality.
    This is the unresolved mathematical step, not merely a formalization task.
 

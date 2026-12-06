@@ -8,15 +8,31 @@ from final certification.
 
 ## Zeta(3) determinant arithmetic
 
-The first explicit zeta(3) modules are now prepared:
+The explicit zeta(3) route now has a prepared finite-progress target:
 
 - `OddZetaConditional/Zeta3ReciprocalCubes.lean` connects normalized
   reciprocal-cube annihilators to the existing moment determinant and
   includes the exact roots `r_1 = 8/7` and `r_2 = 4887/4105`.
 - `OddZetaConditional/Zeta3DeterminantCertificate.lean` proves finite
   soundness of an integer remainder check and a conditional cofinal
-  receiver. Its order-two seed excludes denominators at most three,
-  conditional on the explicit analytic enclosure.
+  receiver. Its general analytic enclosure and cofinal inputs stay explicit.
+- `Zeta3AffineDeterminant.lean`, `Zeta3CauchyPositivity.lean`, and
+  `Zeta3DeterminantAlgebra.lean` prove the general affine identity and
+  positive cubic slope, removing both finite-algebra inputs from the
+  annihilator-to-root bridge.
+- `Zeta3AnnihilatorExistence.lean` constructs the unique normalized
+  reciprocal-cube annihilator at every order and identifies its candidate
+  with the existing determinant root.
+- `Zeta3FiniteEnclosure.lean` supplies an actual positive-series enclosure
+  for zeta(3), with no analytic provider argument.
+- `Zeta3FiniteProgress.lean` uses a refined order-two interval to prove
+  `144 < 120*zeta(3) < 145`, excluding every denominator dividing 120,
+  including all denominators at most six. It has no enclosure or cofinal
+  input in these finite conclusions.
+
+[The finite-step derivation](calibration/ZETA3_FINITE_STEPS_B_TIER.md)
+records exactly which inputs have been removed. The candidate integration
+target is `+OddZetaConditional.Zeta3FiniteProgress:leanArts`.
 
 [The B-Tier derivation and source map](calibration/ZETA3_INDEPENDENT_DETERMINANT_B_TIER.md)
 give an exact integer cofactor construction, the positive Gram formula,
@@ -28,9 +44,8 @@ actual remainder checks is still an open mathematical obligation.
 This branch uses direct factorial exclusion after the same determinant
 approximation. It does not import `SoftAxioms`, an irrationality measure,
 or a previous irrationality theorem. It does not supply the older prime
-energy or HVR provider. The candidate integration target is
-`+OddZetaConditional.Zeta3DeterminantCertificate:leanArts`; no native
-work pass or unconditional irrationality claim is made.
+energy or HVR provider. These zeta(3) additions are prepared source;
+no native work pass or unconditional irrationality claim is made.
 
 ## Zeta(7) Euler route
 
