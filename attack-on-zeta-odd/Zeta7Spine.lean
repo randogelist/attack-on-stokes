@@ -8,5 +8,7 @@ import Zeta7Spine.ZetaSevenBridge
 import Zeta7Spine.DenominatorBridge
 import Zeta7Spine.CanonicalNormalization
 import Zeta7Spine.AffineMomentDeterminant
+import Zeta7Spine.NormalizedFiniteBridge
+import Zeta7Spine.NormalizedCofinalBridge
 
 /-! Independent source edges for the zeta-seven intermediate admission spine. -/
