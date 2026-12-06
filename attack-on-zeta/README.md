@@ -149,8 +149,11 @@ AX04 is the unproved arithmetic claim.
 
 The full prepared target is
 +OddZetaConditional.Zeta7EulerHankelWorkCheck:leanArts.
-No native request or successful elaboration is recorded yet. A theorem using
-the four research axioms remains conditional on them.
+The [immutable native request](calibration/ZETA7_EULER_HANKEL_NATIVE_REQUESTS.json)
+zeta7-euler-hankel-c08b6e11-e07-r1 is SUBMITTED to leaner-e-07 for exact source
+c08b6e118703d4e277dc288fb4943522ee69621e. Its request binding was read back;
+no native result is recorded yet. A theorem using the four research axioms
+remains conditional on them.
 
 ## Zeta(7) Euler route
 

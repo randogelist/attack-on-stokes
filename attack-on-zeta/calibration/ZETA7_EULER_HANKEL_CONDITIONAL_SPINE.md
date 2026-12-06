@@ -1,7 +1,7 @@
 # Euler–Hankel spine towards irrationality of zeta(7)
 
 Date: 6 December 2026  
-Stage: prepared conditional Lean source; no native pass recorded  
+Stage: prepared conditional Lean source; native request submitted; no pass recorded  
 Package: attack-on-zeta  
 Mathematical target: Irrational (AttackOnZeta.oddZeta 3)
 
@@ -281,10 +281,16 @@ its four assumptions remain visible in its type.
 
 ## 7. Evidence and next obligation
 
-All four Lean files are prepared source with proof bodies and explicit
-contracts. Static review is not successful elaboration or a native pass.
-No native request, axiom-audit result, final certification, database admission,
-or theorem binary is claimed by this packet.
+All four Lean files have proof bodies and explicit contracts. Static review
+is not successful elaboration or a native pass. The immutable request
+zeta7-euler-hankel-c08b6e11-e07-r1 was published to private Test/main at scheduler commit
+9f38075264669bdf2e50223446633b4eae70a0a7, targeting source
+c08b6e118703d4e277dc288fb4943522ee69621e on leaner-e-07.
+Its exact five-field binding was read back successfully. The recorded state
+is SUBMITTED; native execution and its result remain unobserved. See the
+[request ledger](ZETA7_EULER_HANKEL_NATIVE_REQUESTS.json).
+No axiom-audit result, final certification, database admission, or theorem
+binary is claimed by this packet.
 
 The first bridge to discharge is AX01, reusing the existing exact remainder
 identity and integrability statements. AX02 and AX03 then construct their

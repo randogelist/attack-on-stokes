@@ -4,7 +4,7 @@
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "attack-on-zeta",
-  "status": "PREPARED_SOURCE_NOT_NATIVE_VERIFIED",
+  "status": "PREPARED_SOURCE_NATIVE_REQUEST_SUBMITTED",
   "actual_target": "Irrational (AttackOnZeta.oddZeta 3)",
   "base_identity": {
     "module": "OddZetaConditional.Zeta7PositiveEuler",
@@ -119,14 +119,39 @@
     }
   ],
   "native_work": {
-    "worker": null,
-    "state": "NOT_SUBMITTED",
-    "requests": [],
+    "worker": "leaner-e-07",
+    "state": "SUBMITTED",
+    "requests": [
+      {
+        "id": "zeta7-euler-hankel-c08b6e11-e07-r1",
+        "state": "SUBMITTED",
+        "source": {
+          "repository": "randogelist/attack-on-stokes",
+          "commit": "c08b6e118703d4e277dc288fb4943522ee69621e",
+          "package": "attack-on-zeta",
+          "target": "+OddZetaConditional.Zeta7EulerHankelWorkCheck:leanArts",
+          "worker": "leaner-e-07"
+        },
+        "scheduler": {
+          "repository": "randogelist/test",
+          "branch": "main",
+          "commit": "9f38075264669bdf2e50223446633b4eae70a0a7",
+          "path": "requests/zeta7-euler-hankel-c08b6e11-e07-r1.json"
+        },
+        "authorization": "User: take any compatible; selected leaner-e-07 from the compatible zeta package worker history.",
+        "immutable_request_publication_acknowledged": true,
+        "exact_request_readback": true,
+        "native_execution_state": "UNKNOWN",
+        "native_exit_code": null,
+        "native_axiom_report": null
+      }
+    ],
     "generic_edge_target": "+OddZetaConditional.PositiveRationalApproximation:leanArts",
     "parameterized_target": "+OddZetaConditional.Zeta7EulerHankel:leanArts",
     "full_target": "+OddZetaConditional.Zeta7EulerHankelWorkCheck:leanArts",
     "lean": "leanprover/lean4:v4.33.0",
-    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d"
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "request_ledger": "calibration/ZETA7_EULER_HANKEL_NATIVE_REQUESTS.json"
   },
   "evidence": {
     "static_review": true,

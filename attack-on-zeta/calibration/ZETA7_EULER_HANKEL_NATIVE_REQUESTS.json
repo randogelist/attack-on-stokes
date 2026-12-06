@@ -1,0 +1,33 @@
+{
+  "schema": "zeta-euler-hankel-native-requests-v1",
+  "classification": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "requests": [
+    {
+      "id": "zeta7-euler-hankel-c08b6e11-e07-r1",
+      "state": "SUBMITTED",
+      "source": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "c08b6e118703d4e277dc288fb4943522ee69621e",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta7EulerHankelWorkCheck:leanArts",
+        "worker": "leaner-e-07"
+      },
+      "scheduler": {
+        "repository": "randogelist/test",
+        "branch": "main",
+        "commit": "9f38075264669bdf2e50223446633b4eae70a0a7",
+        "path": "requests/zeta7-euler-hankel-c08b6e11-e07-r1.json"
+      },
+      "authorization": "User: take any compatible; selected leaner-e-07 from the compatible zeta package worker history.",
+      "immutable_request_publication_acknowledged": true,
+      "exact_request_readback": true,
+      "native_execution_state": "UNKNOWN",
+      "native_exit_code": null,
+      "native_axiom_report": null
+    }
+  ],
+  "current": "zeta7-euler-hankel-c08b6e11-e07-r1",
+  "conditional_research_inputs": 4,
+  "unconditional_irrationality_claimed": false,
+  "final_certification": false
+}

@@ -28,7 +28,7 @@
     ],
     "mathematical_status": "B_TIER_PROOF_IN_PACKET",
     "lean_status": "PREPARED_CONDITIONAL_SOURCE",
-    "native_status": "NOT_SUBMITTED",
+    "native_status": "SUBMITTED",
     "final_certification": false,
     "lean_signature": "(M : EulerMomentModel) (D : MomentToDeterminantBridge) (C : MomentToChebyshevBridge) : EulerHankelVariational ∧ PositiveApproximation",
     "unconditional_lean_bridge_construction_complete": false
@@ -55,7 +55,8 @@
     "conclusion": "Irrational (AttackOnZeta.oddZeta 3)",
     "mathematical_status": "B_TIER_PROOF_IN_PACKET",
     "lean_status": "PREPARED_SOURCE",
-    "additional_formal_input": "PositiveApproximation; constructed conditionally from M, D, C"
+    "additional_formal_input": "PositiveApproximation; constructed conditionally from M, D, C",
+    "native_status": "SUBMITTED"
   },
   "proof_packet": "calibration/ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION.md",
   "existing_dependencies": [
@@ -149,8 +150,8 @@
     "adopted_consumer_pin_identified": false,
     "pin_changed": false,
     "goal_changed": false,
-    "compiler_worker_assignment": null,
-    "compilation_requested": false,
+    "compiler_worker_assignment": "leaner-e-07",
+    "compilation_requested": true,
     "source_publication_does_not_promote_evidence": true
   },
   "conditional_spine": {
