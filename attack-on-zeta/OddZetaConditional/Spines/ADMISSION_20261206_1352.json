@@ -97,12 +97,20 @@
       "endpoint": "AttackOnZeta.Zeta7ToyPolynomialQuotient.toyQ_eq_monomial_add169",
       "statement": "The actual monic quotient equals X^(65+n)+169*S for an integer polynomial S, for every natural n.",
       "source": {
-        "source": "aff12c018da4a6d0f7284e485ef73a868a4b9632",
+        "source": "b3038638688c4001e0ab2bc85836d0cad86c555e",
         "path": "attack-on-zeta/OddZetaConditional/Spines/Zeta7ToyPolynomialQuotient.lean",
-        "blob_sha": "bf6514629d9668bc977f6b8ea0111e59289d40d4",
+        "blob_sha": "a50325a7de52bb3f445675806fb227184cc1bed6",
         "exact_text": true
       },
-      "native_status": "SUBMITTED_BOTH_WORKERS"
+      "native_status": "CORRECTED_SOURCE_SUBMITTED_BOTH_WORKERS",
+      "previous_sources": [
+        {
+          "source": "aff12c018da4a6d0f7284e485ef73a868a4b9632",
+          "path": "attack-on-zeta/OddZetaConditional/Spines/Zeta7ToyPolynomialQuotient.lean",
+          "blob_sha": "bf6514629d9668bc977f6b8ea0111e59289d40d4",
+          "exact_text": true
+        }
+      ]
     },
     {
       "id": "E4",
@@ -131,6 +139,39 @@
         "exact_text": true
       },
       "native_status": "SUBMITTED_BOTH_WORKERS"
+    },
+    {
+      "id": "B2",
+      "kind": "bridge",
+      "module": "OddZetaConditional.Spines.Zeta7ToyPolynomialMomentBridge",
+      "endpoint": "AttackOnZeta.Zeta7ToyPolynomialMomentBridge.scaled_polynomialMomentMatrix_entry_residue",
+      "depends_on": [
+        "E3",
+        "E4"
+      ],
+      "statement": "Every entry of the actual polynomial-part moment matrix, scaled by13, is13-integral and has the explicit reduced Hankel residue.",
+      "source": {
+        "source": "c2a6e5a9371c3d5f91851229243938d10b74a4bc",
+        "path": "attack-on-zeta/OddZetaConditional/Spines/Zeta7ToyPolynomialMomentBridge.lean",
+        "blob_sha": "6022a068d872423eb037372ccde5169092dddcdc",
+        "exact_text": true
+      },
+      "native_status": "SUBMITTED_BOTH_WORKERS",
+      "dependency_exact_readbacks": [
+        {
+          "source": "c2a6e5a9371c3d5f91851229243938d10b74a4bc",
+          "path": "attack-on-zeta/OddZetaConditional/Spines/Zeta7ToyPolynomialQuotient.lean",
+          "blob_sha": "a50325a7de52bb3f445675806fb227184cc1bed6",
+          "exact_text": true
+        },
+        {
+          "source": "c2a6e5a9371c3d5f91851229243938d10b74a4bc",
+          "path": "attack-on-zeta/OddZetaConditional/Spines/Zeta7ToyBernoulliResidue.lean",
+          "blob_sha": "63fe755b8c590104188afa9a09ed1efb6d0ffec8",
+          "exact_text": true
+        }
+      ],
+      "scope_limit": "Only polynomial-part moments. Pole terms, common integral matrix lift, and cofinality are not claimed."
     }
   ],
   "order": {
@@ -140,7 +181,16 @@
     "bridge_imports_both_edges": true,
     "edge_requests_acknowledged_before_bridge_requests": true,
     "scheduler_completion_order_guaranteed": false,
-    "lean_import_dependency_order": true
+    "lean_import_dependency_order": true,
+    "second_cycle": {
+      "edge_sources_published_before_bridge_source": true,
+      "edge_requests_acknowledged_before_bridge_source": true,
+      "corrected_E3_requests_acknowledged_before_bridge_requests": true,
+      "both_edge_sources_exist_at_bridge_revision": true,
+      "exact_endpoint_readbacks": true,
+      "bridge_imports_both_edges": true,
+      "native_completion_order_guaranteed": false
+    }
   },
   "requests": [
     {
@@ -397,7 +447,13 @@
       "submission": {
         "state": "SUBMITTED",
         "scheduler_commit": "ea648186db47d985238df5324c8cd2396ae9238b",
-        "observation": "UNKNOWN",
+        "observation": {
+          "state": "FINISHED",
+          "exit_code": 1,
+          "run_id": "47658906284",
+          "attempt": "1",
+          "job_id": 146111766084
+        },
         "exact_readback": true
       }
     },
@@ -415,7 +471,13 @@
       "submission": {
         "state": "SUBMITTED",
         "scheduler_commit": "ea648186db47d985238df5324c8cd2396ae9238b",
-        "observation": "UNKNOWN",
+        "observation": {
+          "state": "FINISHED",
+          "exit_code": 1,
+          "run_id": "47658906284",
+          "attempt": "1",
+          "job_id": 146111766163
+        },
         "exact_readback": true
       }
     },
@@ -487,6 +549,78 @@
       "submission": {
         "state": "SUBMITTED",
         "scheduler_commit": "80a85ed2dd9945f4193f25459be312fba63ec688",
+        "observation": "UNKNOWN",
+        "exact_readback": true
+      }
+    },
+    {
+      "edge": "E3",
+      "id": "zeta7-p13-e3-quotient-fix1-20261206-1417-w07",
+      "path": "requests/zeta7-p13-e3-quotient-fix1-20261206-1417-w07.json",
+      "payload": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "b3038638688c4001e0ab2bc85836d0cad86c555e",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Spines.Zeta7ToyPolynomialQuotient:leanArts",
+        "worker": "leaner-e-07"
+      },
+      "submission": {
+        "state": "SUBMITTED",
+        "scheduler_commit": "99705ee78729337c944fceb2a79056826a4bdf9f",
+        "observation": "UNKNOWN",
+        "exact_readback": true
+      }
+    },
+    {
+      "edge": "E3",
+      "id": "zeta7-p13-e3-quotient-fix1-20261206-1417-w08",
+      "path": "requests/zeta7-p13-e3-quotient-fix1-20261206-1417-w08.json",
+      "payload": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "b3038638688c4001e0ab2bc85836d0cad86c555e",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Spines.Zeta7ToyPolynomialQuotient:leanArts",
+        "worker": "leaner-e-08"
+      },
+      "submission": {
+        "state": "SUBMITTED",
+        "scheduler_commit": "99705ee78729337c944fceb2a79056826a4bdf9f",
+        "observation": "UNKNOWN",
+        "exact_readback": true
+      }
+    },
+    {
+      "bridge": "B2",
+      "id": "zeta7-p13-b2-moments-20261206-1418-w07",
+      "path": "requests/zeta7-p13-b2-moments-20261206-1418-w07.json",
+      "payload": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "c2a6e5a9371c3d5f91851229243938d10b74a4bc",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Spines.Zeta7ToyPolynomialMomentBridge:leanArts",
+        "worker": "leaner-e-07"
+      },
+      "submission": {
+        "state": "SUBMITTED",
+        "scheduler_commit": "19fe9b51e19148086c0f91d276560b135aff74e1",
+        "observation": "UNKNOWN",
+        "exact_readback": true
+      }
+    },
+    {
+      "bridge": "B2",
+      "id": "zeta7-p13-b2-moments-20261206-1418-w08",
+      "path": "requests/zeta7-p13-b2-moments-20261206-1418-w08.json",
+      "payload": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "c2a6e5a9371c3d5f91851229243938d10b74a4bc",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Spines.Zeta7ToyPolynomialMomentBridge:leanArts",
+        "worker": "leaner-e-08"
+      },
+      "submission": {
+        "state": "SUBMITTED",
+        "scheduler_commit": "19fe9b51e19148086c0f91d276560b135aff74e1",
         "observation": "UNKNOWN",
         "exact_readback": true
       }
@@ -737,6 +871,66 @@
         "matching_publication": true,
         "target_successfully_built": true,
         "diagnostics": []
+      },
+      {
+        "event": "finished",
+        "exit_code": 1,
+        "github_run_attempt": "1",
+        "github_run_id": "47658906284",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta7-p13-e3-quotient-20261206-1407-w07",
+        "runner_name": "Leaner-07",
+        "slot": "07",
+        "source_commit": "aff12c018da4a6d0f7284e485ef73a868a4b9632",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Spines.Zeta7ToyPolynomialQuotient:leanArts",
+        "utc": "2026-12-06T14:14:58.721025+00:00",
+        "job_id": 146111766084,
+        "matching_publication": true,
+        "target_successfully_built": false,
+        "diagnostics": [
+          "error: OddZetaConditional/Spines/Zeta7ToyPolynomialQuotient.lean:54:4: Application type mismatch: The argument",
+          "  fun b x => monic_X_add_C (↑(toyPole b) ^ 2)",
+          "has type",
+          "  ∀ (b : Fin 13) (x : ?m.70 b), (X + C (↑(toyPole b) ^ 2)).Monic",
+          "of sort `Prop` but is expected to have type",
+          "  Finset ?m.59",
+          "of sort `Type ?u.34` in the application",
+          "  @natDegree_prod_of_monic ?m.58 ?m.59 fun b x => monic_X_add_C (↑(toyPole b) ^ 2)",
+          "error: OddZetaConditional/Spines/Zeta7ToyPolynomialQuotient.lean:51:48: unsolved goals",
+          "⊢ (∏ b, (X + C (↑(toyPole b) ^ 2))).natDegree = 13"
+        ]
+      },
+      {
+        "event": "finished",
+        "exit_code": 1,
+        "github_run_attempt": "1",
+        "github_run_id": "47658906284",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta7-p13-e3-quotient-20261206-1407-w08",
+        "runner_name": "Leaner-08",
+        "slot": "08",
+        "source_commit": "aff12c018da4a6d0f7284e485ef73a868a4b9632",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Spines.Zeta7ToyPolynomialQuotient:leanArts",
+        "utc": "2026-12-06T14:14:59.747427+00:00",
+        "job_id": 146111766163,
+        "matching_publication": true,
+        "target_successfully_built": false,
+        "diagnostics": [
+          "error: OddZetaConditional/Spines/Zeta7ToyPolynomialQuotient.lean:54:4: Application type mismatch: The argument",
+          "  fun b x => monic_X_add_C (↑(toyPole b) ^ 2)",
+          "has type",
+          "  ∀ (b : Fin 13) (x : ?m.70 b), (X + C (↑(toyPole b) ^ 2)).Monic",
+          "of sort `Prop` but is expected to have type",
+          "  Finset ?m.59",
+          "of sort `Type ?u.34` in the application",
+          "  @natDegree_prod_of_monic ?m.58 ?m.59 fun b x => monic_X_add_C (↑(toyPole b) ^ 2)",
+          "error: OddZetaConditional/Spines/Zeta7ToyPolynomialQuotient.lean:51:48: unsolved goals",
+          "⊢ (∏ b, (X + C (↑(toyPole b) ^ 2))).natDegree = 13"
+        ]
       }
     ],
     "native_work_pass": {
@@ -745,7 +939,8 @@
       "B1": true,
       "E3": null,
       "E4": null,
-      "E5": null
+      "E5": null,
+      "B2": null
     },
     "intermediate_admission": "B1_DUAL_NATIVE_WORK_PASS_WITH_E1_AND_E2_ENDPOINTS",
     "bridge_success_signal_emitted": true,
@@ -777,16 +972,6 @@
   },
   "next_edges": [
     {
-      "id": "B2",
-      "kind": "bridge",
-      "depends_on": [
-        "E3",
-        "E4"
-      ],
-      "status": "PREPARED_UNDER_STATIC_REVIEW",
-      "scope": "Actual polynomial-part quotient moments have the required scaled Hankel residues."
-    },
-    {
       "id": "B3",
       "kind": "bridge",
       "depends_on": [
@@ -795,7 +980,7 @@
         "B1"
       ],
       "status": "NOT_CONSTRUCTED",
-      "scope": "Transport actual pole contributions and construct a common integral matrix lift. Full polynomial content needs coefficientwise integrality; cofinality remains separate."
+      "scope": "Identify and transport the actual pole contributions, construct the common integral matrix lift, and distinguish the actual constant determinant from full polynomial Gauss content. Cofinality remains open."
     }
   ]
 }

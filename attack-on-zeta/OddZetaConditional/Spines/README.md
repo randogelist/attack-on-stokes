@@ -27,7 +27,7 @@ The source targets use Lean 4.33.0 and Mathlib `db584cd6d46c92f209a44c0f1c829460
 | E3 | `Zeta7ToyPolynomialQuotient` | The actual monic quotient is X^(65+n) plus 169 times an integer polynomial. |
 | E4 | `Zeta7ToyBernoulliResidue` | Von Staudt–Clausen gives all-degree scaled integrality and the 25 actual monomial residues. |
 | E5 | `Zeta7ToyPoleValuation` | Exact derivative-product valuation 24/25 and actual harmonic/pole bounds; constant residue is zero or has valuation at least 123. |
-| B2 | `Zeta7ToyPolynomialMomentBridge` | The actual quotient's polynomial-part moment has the required scaled Hankel residue. Source preparation/review is separate from native admission. |
+| B2 | `Zeta7ToyPolynomialMomentBridge` | The actual quotient's polynomial-part moment has the required scaled Hankel residue. The source and paired requests are published; native admission remains pending. |
 
 E3 and E4 are published and submitted before B2 is published. Both endpoint files must be read back in B2's source revision before its own requests. The subsequent connection of the pole terms and the common integral matrix lift is open. The passage from this fixed finite example to a cofinal family is a distinct mathematical obligation.
 
