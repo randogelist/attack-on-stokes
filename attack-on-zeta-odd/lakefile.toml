@@ -51,3 +51,7 @@ name = "ZetaSevenCertificates"
 # Opt-in integer-polynomial contraction receiver for actual zeta(7).
 [[lean_lib]]
 name = "ZetaSevenPolynomialContraction"
+
+# Opt-in independent edges and dependency-ordered zeta-seven bridges.
+[[lean_lib]]
+name = "Zeta7Spine"
