@@ -1,0 +1,165 @@
+ZETA-SEVEN RATIONAL SEED CERTIFICATES
+Date: 2026-12-06
+Scope: general finite denominator exclusion and an explicit cofinal receiver.
+Status: B-Tier derivation and statically reviewed Lean candidate. Native work
+result pending. No unconditional irrationality claim or final certification.
+
+MODULES
+
+ZetaSevenSeriesBounds.lean: positive seventh-power series and the initial
+five-term enclosure, with the worker-03 diagnostic correction preserved.
+ZetaSevenFarey.lean: identifies the real series with (riemannZeta (7:C)).re.
+ZetaSevenTailEnclosure.lean: general rational enclosure for every N>=1.
+ZetaSevenCertificates.lean: finite checker, one-rational-seed generator,
+finite soundness, and the explicit cofinal irrationality implication.
+
+1. ANALYTIC INPUT SUPPLIED FOR EVERY CUTOFF
+
+Define the exact rationals
+  S_N = sum_(n=1)^N 1/n^7,
+  E_N = 1/[N*(N+1)^5],
+  U_N = S_N + E_N.
+For N>=1 and n>=N+1,
+  1/n^7 <= (N+1)^(-5) * 1/n^2.
+The finite inverse-square estimate gives
+  sum_(n=N+1)^(N+K) 1/n^2 <= 1/N - 1/(N+K) <= 1/N.
+Pass to the summable tail to obtain
+  S_N <= zeta(7) <= U_N.
+This estimate is proved directly in the new candidate; no analytic-provider,
+AHVR, GRH, determinant-tail, or irrationality hypothesis is requested by
+the finite soundness theorem.
+
+The general enclosure includes N=5, where E_5=1/38880. Its rational endpoints
+are cast into the real series and then the actual Mathlib zeta value.
+
+On paper these intervals are nested. S_(N+1)>S_N, while
+  E_(N+1) <= 1/(N+1)^6,
+  E_N - 1/(N+1)^7 - 1/(N+1)^6 = 1/[N*(N+1)^7] > 0,
+so U_(N+1)<U_N. Their widths E_N tend to zero. The monotonicity and limit
+observations are not additional exported Lean theorems in this submission.
+
+This enclosure uses the full positive series, not the earlier prime Euler
+product. The control seed retains the same cutoff interpretation; the
+analytical data and tail bound are recorded explicitly here.
+
+2. FINITE RATIONAL CHECKER
+
+A proposed row contains N in N and a,b,c,d in Z. For a requested B in N,
+Valid B row is the conjunction
+  N>=1,
+  b>0 and d>0,
+  b*c-a*d=1,
+  a/b < S_N,
+  U_N < c/d,
+  B < b+d.
+All comparisons in the checker are rational or integer comparisons.
+The Boolean check function uses ordinary decidability, with an explicit
+decidable instance. No real-number approximation is used by this checker.
+
+Soundness follows from
+  a/b < S_N <= zeta(7) <= U_N < c/d.
+If zeta(7)=p/q with p,q in Z and q>0, the positive integers
+  m=c*q-d*p and n=b*p-a*q
+satisfy
+  q=b*m+d*n >= b+d > B.
+This follows from b*c-a*d=1; p/q need not be reduced.
+
+Main finite endpoint:
+  check B row = true ->
+  for all integers p,q with 0<q<=B,
+  (riemannZeta (7:C)).re != p/q.
+
+The known row (N,a,b,c,d,B)=(5,121,120,120,119,238) is included as a finite
+exact-arithmetic theorem in the candidate. It exercises the general checker.
+It is not a recorded evaluation of the new generator.
+
+3. ONE RATIONAL INPUT SEED
+
+The public generator has type
+  generate : Q -> Option Output,
+where
+  Output = Sigma B:N, {row : Row // Valid B row}.
+Each accepted output carries its denominator bound and its finite proof.
+
+The input family is
+  s_N = 1 + 1/N, N>=1.
+In particular 6/5 selects N=5 and 101/100 selects N=100. The seed selects
+a cutoff; it is not substituted for the value zeta(7).
+
+The parser proposes N from the numerator of 1/(s-1), converted to a natural,
+and checks both N>=1 and the exact round trip 1+1/N=s. It returns a subtype
+carrying these facts. Unsupported inputs return none. Totalized division or
+the integer-to-natural conversion cannot bypass the round-trip check.
+
+For the parsed cutoff, the search starts from the Farey parents 1/1 and 2/1.
+It has finite fuel N+256. At each step set m=(a+c)/(b+d).
+  If m<S_N, replace the left parent by m.
+  Otherwise, if U_N<m, replace the right parent by m.
+  Otherwise stop.
+Equality at an endpoint causes the search to stop. After exhaustion or stop,
+the candidate bound is max(0,b+d-1). The independent checker then validates
+the entire row before any output is constructed.
+
+The particular budget N+256 is an implementation choice. The soundness
+theorem does not assume the search preserves any invariant: the checker
+verifies positivity, adjacency, endpoint containment, and the bound afresh.
+The search is structurally terminating; no practical runtime bound for
+arbitrarily large seeds, optimal denominator bound, or completeness theorem
+is asserted. A none result is inconclusive.
+
+4. THE EXACT UNBOUNDED OBLIGATION
+
+CofinalCertificates is the explicit proposition
+  for every B:N, there exists a finite row with Valid B row.
+The candidate proves
+  CofinalCertificates -> Irrational ((riemannZeta (7:C)).re).
+Indeed, a rational value has a canonical positive denominator q. Taking the
+certificate for B=q forces q>q. The analytic input in this implication is
+already supplied by the general enclosure and actual-zeta identification.
+
+The generator-specific sufficient hypothesis is
+  for every B:N there exist s:Q and out:Output such that
+  generate s=some out and B<=out.bound.
+This is UnboundedGeneratedBounds. The candidate proves that it implies
+CofinalCertificates and then irrationality. Neither proposition is asserted
+to hold. Finite accepted outputs do not discharge either unbounded premise.
+
+5. RANDOM DISCOVERY AND POINTWISE SOUNDNESS
+
+To sample this seed family, sample N uniformly from a finite specified set
+of positive cutoffs and then set s=1+1/N. This uses a finite uniform seed
+space. Uniform continuous sampling of s would almost surely miss this
+countable accepted input family, so it is not the proposed discovery law.
+
+For a fixed denominator target B, let p_B be the fraction of cutoffs in the
+chosen finite set that return an output excluding at least B. Independent
+draws with replacement find such an output within k draws with probability
+1-(1-p_B)^k. No value or positive lower bound for p_B has been established
+by this work. Probability affects discovery only; every accepted output has
+deterministic pointwise finite soundness.
+
+The user's full single-negative irrationality objective remains stronger:
+one finite bound B excludes only finitely many denominator sizes. A proof
+of the unbounded family, or a separately proved denominator-independent
+soundness theorem, is still required for unrestricted irrationality.
+
+6. EVIDENCE AND EXECUTION BOUNDARY
+
+The two new Lean modules and this specification were prepared and reviewed
+statically. The dependency pins and existing default build target are
+preserved. The native target is +ZetaSevenCertificates:leanArts in package
+attack-on-zeta-odd, for the user-assigned leaner-e-03 worker.
+
+The source contains no new research axiom, sorry, admitted proof, local Lean
+execution, local kernel audit, or native_decide shortcut. No evaluation of
+generate(101/100), random sampling experiment, or new denominator bound is
+claimed. The exact immutable request binding and observed state are recorded
+in the cumulative MMSM-Zeta7-Normalized-Gaussian-Bridge report. Native work
+success, if later recorded, is distinct from final certification.
+
+PINNED PRIMARY API SOURCES
+
+https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/PSeries.lean
+https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Data/Rat/BigOperators.lean
+https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/NumberTheory/Real/Irrational.lean
+https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/InfiniteSum/Group.lean

@@ -39,3 +39,11 @@ name = "ZetaSevenSeriesBounds"
 # Opt-in actual-zeta finite denominator certificate; no analytic provider input.
 [[lean_lib]]
 name = "ZetaSevenFarey"
+
+# Opt-in rational enclosures for every positive zeta-seven cutoff.
+[[lean_lib]]
+name = "ZetaSevenTailEnclosure"
+
+# Opt-in finite rational seed generator and explicit cofinal certificate receiver.
+[[lean_lib]]
+name = "ZetaSevenCertificates"
