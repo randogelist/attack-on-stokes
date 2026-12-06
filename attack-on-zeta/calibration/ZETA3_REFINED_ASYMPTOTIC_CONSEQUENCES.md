@@ -105,6 +105,13 @@ It is not a countermodel of the actual reciprocal-cube moment equations.
 
 ## 3. Richardson cancellation is already strictly positive
 
+This section's exact error endpoints, positivity, strict quintic upper
+bound and denominator divisibility now have matching native work passes
+in `OddZetaConditional.Zeta3RefinedRichardsonBridge`, source
+`36de54fb83cbbd94f1c92353491af3eccffbdf5a`, on both E3 and E4.
+See the [exact B8 receipt](ZETA3_REFINED_RICHARDSON_DUAL_NATIVE_PASS.json).
+Sections 1, 2 and 4 retain their stated paper scope.
+
 Use the uncorrected rational combination
 
 \[

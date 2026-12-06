@@ -17,7 +17,9 @@
     "CONSTRUCT_BRIDGES_B6_B7",
     "DUAL_BRIDGE_SUBMISSION",
     "OBSERVE_BOTH_BRIDGE_PASSES",
-    "CONSTRUCT_BRIDGE_B8"
+    "CONSTRUCT_BRIDGE_B8",
+    "DUAL_B8_SUBMISSION",
+    "OBSERVE_BOTH_B8_PASSES"
   ],
   "edges": [
     {
@@ -100,8 +102,15 @@
         "Existing Zeta3RichardsonBridge.richardson"
       ],
       "output": "Positive uncorrected Richardson error below4/(15*n^5) and denominator divisibility",
-      "status": "PREPARED_SOURCE_NATIVE_RESULT_UNOBSERVED",
-      "signal": null
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "signal": "!=!",
+      "source": "36de54fb83cbbd94f1c92353491af3eccffbdf5a",
+      "scheduler_commit": "ff035565ba757788e15caadcb2f0f2ac7bec3ded",
+      "requests": [
+        "zeta3-refined-richardson-36de54fb-e03-r1",
+        "zeta3-refined-richardson-36de54fb-e04-r1"
+      ],
+      "receipt": "ZETA3_REFINED_RICHARDSON_DUAL_NATIVE_PASS.json"
     }
   ],
   "paper_alternative": {
@@ -121,5 +130,9 @@
   "final_certification": false,
   "database_admission": false,
   "binary_publication": false,
-  "paper_consequences": "ZETA3_REFINED_ASYMPTOTIC_CONSEQUENCES.md"
+  "paper_consequences": "ZETA3_REFINED_ASYMPTOTIC_CONSEQUENCES.md",
+  "tracked_spine_counts": {
+    "edges": 8,
+    "bridges": 8
+  }
 }

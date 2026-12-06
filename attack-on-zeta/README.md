@@ -6,60 +6,105 @@ native work passes on assigned workers 07 and 08 at source
 unconditional irrationality remain open. Native work checks are separate
 from final certification and production dual admission.
 
-## Zeta(3): admitted asymptotic edges and bridges
+## Zeta(3): admitted asymptotic and cube-structure bridges
 
-The actual reciprocal-cube determinant route now has a constructed
-all-order strict enclosure and a dependency-ordered asymptotic spine.
-The user-assigned native workers 03 and 04 have matching intermediate
-work passes for all four independent edges and all five bridges.
+The actual reciprocal-cube determinant route has a constructed all-order
+strict enclosure and a dependency-ordered spine. The original independent
+irrationality target remains open. Its analytic enclosures and the
+arithmetic certificate are distinct results.
 
-- The constructed beta optimizer and matrix comparison prove
-  `1/((n+1)^2(n+2)^2) < zeta(3)-r_n < 1/(n^2(n+1)^2)` for every n>=1.
-  The enclosure is no longer an extra hypothesis of this route.
-- The first edge loop builds the actual normalized deficit, the generic
-  limit squeeze, the Richardson cancellation algebra, and the finite
-  inverse-matrix identity.
-- B1 connects the first two edges and proves `n^4*(zeta(3)-r_n) -> 1`
-  and convergence of the unchanged actual rational roots.
-- B2 constructs a rational corrected Richardson sequence with strictly
-  positive error below `3/(5*n^5)`.
-- B4 constructs `u_n=r_n+1/n^4`, proves
-  `0<u_n-zeta(3)<6/n^5`, and proves that its reduced denominator divides
-  `lcm(den(r_n),n^4)`.
-- Only after B1 passed, B3 connected it to the accepted inverse-matrix
-  edge and proved `K_n/n^4 -> 1`, with `K_n=1/(zeta(3)-r_n)`.
-  B5 proved the dyadic block limit `n^4*(r_(2*n)-r_n) -> 15/16`.
+The first four edges and five bridges passed the user-assigned native
+workers 03 and 04. They prove the exact leading error asymptotic
+`n^4*(zeta(3)-r_n) -> 1`, the inverse-moment scale `K_n/n^4 -> 1`,
+the dyadic increment limit `n^4*(r_(2*n)-r_n) -> 15/16`, and positive
+fifth-order corrected readouts. Their chronology and exact receipts are
+preserved in the [first asymptotic spine](calibration/ZETA3_ASYMPTOTIC_SPINE.md)
+and [first admission map](calibration/ZETA3_ASYMPTOTIC_ADMISSION_SPINE.json).
 
-The exact graph, prerequisite chronology, native targets, and receipts
-are recorded in the [asymptotic spine](calibration/ZETA3_ASYMPTOTIC_SPINE.md)
-and [machine-readable admission map](calibration/ZETA3_ASYMPTOTIC_ADMISSION_SPINE.json).
+The next four independent edges were built first: the genuine polynomial
+Euler operator, reciprocal-moment functionals, a shifted beta optimizer,
+and a positive telescoping Cauchy-product comparison. Only after both
+workers accepted all four edges were B6 and B7 constructed.
+
+- **B6 — Euler–moment bridge:** for `E(p)=X*p'+p`,
+  `L_(s+k)(E^k p)=L_s(p)` and `L_3(E^3 p)=p(1)`. The converse uniquely
+  characterizes the reciprocal-cube functional. It also proves
+  `L_3(E^3(X^j*p_n)-X^j*p_n)=1` for the actual canonical annihilator
+  and every `j<n`.
+- **B7 — refined actual enclosure:** for every `n>=1`,
+  `1/((n+1)^2(n+2)^2) < zeta(3)-r_n < 1/(n(n+1)^2(n+2))`.
+  Its exact width is `2/(n(n+1)^2(n+2)^2)`. The midpoint correction
+  has absolute error below half that width; no nonzero claim is made
+  for the midpoint error.
+- **B8 — positive uncorrected Richardson:** after B7 passed, the existing
+  `R_n=(16*r_(2*n)-r_n)/15` was connected to the refined endpoints.
+  It satisfies `0<zeta(3)-R_n<4/(15*n^5)` for every `n>=1`.
+  Its reduced denominator divides
+  `15*lcm(den(r_n),den(r_(2*n)))`, avoiding the additional correction
+  denominator in the earlier positive Richardson construction.
+
+The exact new graph, prerequisite chronology, native targets, repair
+record and theorem endpoints are recorded in the
+[cube-structure spine](calibration/ZETA3_CUBE_STRUCTURE_SPINE.md) and its
+[admission map](calibration/ZETA3_CUBE_STRUCTURE_ADMISSION_SPINE.json).
+The tracked continuation contains eight named edges and eight named
+bridges across the two maps.
 
 | Native scope | Exact checked source | Matching receipt |
 |---|---|---|
-| Four independent edges | `eb5d89e1f9e5a1e9c5839eae8377284dda61b26d` | [Edge passes](calibration/ZETA3_ASYMPTOTIC_EDGES_DUAL_NATIVE_PASS.json) |
+| E1--E4 | `eb5d89e1f9e5a1e9c5839eae8377284dda61b26d` | [First edge passes](calibration/ZETA3_ASYMPTOTIC_EDGES_DUAL_NATIVE_PASS.json) |
 | B1, B2, B4 | `29a745fa6e566500739f54168bb78cd4c0466b29` | [First bridge passes](calibration/ZETA3_ASYMPTOTIC_BRIDGES_DUAL_NATIVE_PASS.json) |
 | B3, B5 | `45c96ad6c69c979a10499d48ab19f73d9d4e2f7a` | [Structural bridge passes](calibration/ZETA3_STRUCTURAL_ASYMPTOTIC_DUAL_NATIVE_PASS.json) |
+| E5--E8 | `46c70e63b5b64216d3df87755665e918dc6c3031` | [Cube-structure edge passes](calibration/ZETA3_CUBE_STRUCTURE_EDGES_DUAL_NATIVE_PASS.json) |
+| B6, B7 | `27cc8a46ca221e8a2264b669e6b19f20bec719fc` | [Cube-structure bridge passes](calibration/ZETA3_CUBE_STRUCTURE_BRIDGES_DUAL_NATIVE_PASS.json) |
+| B8 | `36de54fb83cbbd94f1c92353491af3eccffbdf5a` | [Refined Richardson passes](calibration/ZETA3_REFINED_RICHARDSON_DUAL_NATIVE_PASS.json) |
 
-All reported project declarations use only `propext`, `Classical.choice`,
-and `Quot.sound`. No local Lean execution, research axiom, or existing
-irrationality theorem supplies these constructions. These are native
+All reported declarations use only `propext`, `Classical.choice`, and
+`Quot.sound`. B6 was built with eleven reports per worker in the first
+joint round; after a scoped B7 midpoint-normalization repair, the
+successful joint round reused unchanged B6 and built B7 with seven
+reports per worker. The receipts preserve both rounds. These are native
 intermediate work passes, separate from final certification, database
-admission, production dual admission, or theorem-binary publication.
+admission, production dual admission or theorem-binary publication.
 
-The earlier explicit root certificate and the order-five multiplier-720
-exclusion also passed on both assigned workers; see the
+The [refined asymptotic consequences](calibration/ZETA3_REFINED_ASYMPTOTIC_CONSEQUENCES.md)
+also give, on paper, a next-coefficient band [-6,-4] and exact adjacent
+increment bounds of order n^(-5), with limiting lower/upper constants
+2 and 6. Neither a next coefficient of -5 nor an adjacent-increment
+limit of 4 follows from the enclosure alone.
+
+### A complete paired alternative on paper
+
+The [paired-moment derivation](calibration/ZETA3_PAIRED_MOMENT_ARITHMETIC_ROUTE.md)
+constructs the explicit integer family
+`P_r = D^(3r)[x^(4r)*(x-1)^(3r)]/(3r)!` and forms
+`B_r=A_r*zeta(3)-R_r`, with `lcm(1,...,4r)^3*R_r` integral.
+A justified positive triple integral proves
+`0<B_r<(3/2)*186624^(-r)` and the exact root rate `B_r^(1/r)->1/186624`.
+The integer coefficient height has rate `A_r^(1/r)->186624`.
+The PNT consequence `log(lcm(1,...,N))~N` gives the cleared-form rate
+`e^12/186624<1`, completing the irrationality contradiction on paper.
+
+This family is an exact specialization of the classical Beukers/Rhin–Viola
+integrals. It changes the polynomial family and readout and is not a
+structurally independent proof of the original determinant route. The
+paper uses the stated standard analytic and PNT results; the full paired
+argument has no claimed Lean/native acceptance here.
+
+**The independent original-family proof remains open.** The cofinal
+shifted certificate or a suitable reduced-denominator theorem still needs
+an actual proof. The [global arithmetic assessment](calibration/ZETA3_GLOBAL_ARITHMETIC_GAP.md)
+identifies that gap and gives a rational countermodel to the earlier
+generic asymptotic structure alone. The
+[orthogonal-polynomial derivation](calibration/ZETA3_GLOBAL_ORTHOGONAL_ASYMPTOTIC_SPINE.md)
+records exterior rates, determinant scales, coefficient growth and
+unreduced-height obstructions.
+
+The earlier explicit root certificate and order-five multiplier-720
+exclusion retain their separate
 [finite certificate record](calibration/ZETA3_EXPLICIT_CERTIFICATE_B_TIER.md).
-The prepared order-seven extension was set aside in favor of the
-all-order asymptotic work and has no claimed native acceptance here.
-
-**The independent irrationality proof remains open.** The
-`CofinalShiftedCertificate` receiver still needs an actual arithmetic
-proof. The [global arithmetic assessment](calibration/ZETA3_GLOBAL_ARITHMETIC_GAP.md)
-identifies precise reduced-gcd and residue alternatives and supplies a
-rational countermodel to the general real asymptotic structure alone.
-The [orthogonal-polynomial derivation](calibration/ZETA3_GLOBAL_ORTHOGONAL_ASYMPTOTIC_SPINE.md)
-separately records the paper proofs of exterior rates, determinant
-scales, coefficient growth, and unreduced-height obstructions.
+The prepared order-seven extension was set aside for all-order work and
+has no claimed native acceptance here.
 
 ## Zeta(7): Euler–Hankel positive approximation
 

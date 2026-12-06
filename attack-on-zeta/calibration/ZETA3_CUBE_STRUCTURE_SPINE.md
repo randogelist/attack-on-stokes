@@ -73,6 +73,8 @@ flowchart TD
   E6["E6: reciprocal moments"] --> B6
   E7["E7: shifted optimizer"] --> B7["B7: refined actual enclosure"]
   E8["E8: positive comparison"] --> B7
+  B7 --> B8["B8: positive Richardson"]
+  R["Existing rational Richardson readout"] --> B8
 ```
 
 ### The cube-specific identity
@@ -126,7 +128,7 @@ by the exact B7 receipt above.
 
 ## Continuing after the bridge gate
 
-B8 was prepared only after both B7 work passes. It joins the
+B8 was constructed only after both B7 work passes. It joins the
 accepted refined enclosure to the already existing Richardson readout
 
 \[
@@ -141,7 +143,32 @@ The independently reviewed paper derivation proves
  (\operatorname{den}(r_n),\operatorname{den}(r_{2n})).
 \]
 
-B8 has no native acceptance or built marker yet. The
+**B8: `!=!` — DUAL_NATIVE_WORK_PASS.** Both assigned workers newly built
+`Zeta3RefinedRichardsonBridge` and its WorkCheck at source
+`36de54fb83cbbd94f1c92353491af3eccffbdf5a`.
+
+Target: `+OddZetaConditional.Zeta3RefinedRichardsonBridgeWorkCheck:leanArts`.
+Run `47666763842`, attempt 1.
+
+| Worker | Job | Terminal native result |
+|---|---|---|
+| E3 | [146136459996](https://github.com/randogelist/test/actions/runs/47666763842/job/146136459996) | build exit 0 |
+| E4 | [146136460051](https://github.com/randogelist/test/actions/runs/47666763842/job/146136460051) | build exit 0 |
+
+The four exported declarations are `richardson_error_bounds`,
+`richardson_error_pos`, `richardson_error_lt`, and `richardson_den_dvd`.
+Each has a matching axiom report containing only `propext`,
+`Classical.choice`, and `Quot.sound` on each worker. The denominator theorem
+holds even at n=0; the positive-error bounds assume n>=1.
+
+[ZETA3_REFINED_RICHARDSON_DUAL_NATIVE_PASS.json](ZETA3_REFINED_RICHARDSON_DUAL_NATIVE_PASS.json)
+retains the exact requests, prerequisite gate and terminal observations.
+The tracked continuation now has eight named edges and eight named bridges
+across this map and its predecessor. The
+[machine-readable map](ZETA3_CUBE_STRUCTURE_ADMISSION_SPINE.json) preserves
+that dependency order and the still-open original arithmetic frontier.
+
+The
 [refined asymptotic consequences](ZETA3_REFINED_ASYMPTOTIC_CONSEQUENCES.md)
 also give the next-coefficient band [-6,-4], exact positive adjacent-gap
 bounds of order n^(-5), and a counterexample to inferring a single next

@@ -1,0 +1,155 @@
+{
+  "schema": "zeta3-refined-richardson-dual-native-pass-v1",
+  "classification": "DUAL_NATIVE_INTERMEDIATE_BRIDGE_WORK_PASS",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "36de54fb83cbbd94f1c92353491af3eccffbdf5a",
+  "scheduler_commit": "ff035565ba757788e15caadcb2f0f2ac7bec3ded",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3RefinedRichardsonBridgeWorkCheck:leanArts",
+  "run_id": 47666763842,
+  "attempt": 1,
+  "lean": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "prerequisites": {
+    "refined_enclosure_receipt": "ZETA3_CUBE_STRUCTURE_BRIDGES_DUAL_NATIVE_PASS.json",
+    "refined_enclosure_source": "27cc8a46ca221e8a2264b669e6b19f20bec719fc",
+    "existing_richardson_receipt": "ZETA3_ASYMPTOTIC_BRIDGES_DUAL_NATIVE_PASS.json",
+    "constructed_only_after_both_b7_passes": true
+  },
+  "observations": [
+    {
+      "slot": "03",
+      "job_id": 146136459996,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47666763842",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-refined-richardson-36de54fb-e03-r1",
+        "runner_name": "Leaner-03",
+        "slot": "03",
+        "source_commit": "36de54fb83cbbd94f1c92353491af3eccffbdf5a",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3RefinedRichardsonBridgeWorkCheck:leanArts",
+        "utc": "2026-12-06T15:26:09.594276+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedRichardsonBridge.richardson_error_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedRichardsonBridge.richardson_error_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedRichardsonBridge.richardson_error_lt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedRichardsonBridge.richardson_den_dvd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "\u26a0 [3697/3698] Built OddZetaConditional.Zeta3RefinedRichardsonBridge (18s)",
+        "\u2139 [3698/3698] Built OddZetaConditional.Zeta3RefinedRichardsonBridgeWorkCheck (4.0s)"
+      ]
+    },
+    {
+      "slot": "04",
+      "job_id": 146136460051,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47666763842",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-refined-richardson-36de54fb-e04-r1",
+        "runner_name": "Leaner-04",
+        "slot": "04",
+        "source_commit": "36de54fb83cbbd94f1c92353491af3eccffbdf5a",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3RefinedRichardsonBridgeWorkCheck:leanArts",
+        "utc": "2026-12-06T15:26:09.276526+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedRichardsonBridge.richardson_error_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedRichardsonBridge.richardson_error_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedRichardsonBridge.richardson_error_lt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedRichardsonBridge.richardson_den_dvd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "\u26a0 [3697/3698] Built OddZetaConditional.Zeta3RefinedRichardsonBridge (18s)",
+        "\u2139 [3698/3698] Built OddZetaConditional.Zeta3RefinedRichardsonBridgeWorkCheck (3.7s)"
+      ]
+    }
+  ],
+  "bridge": {
+    "id": "B8",
+    "module": "OddZetaConditional.Zeta3RefinedRichardsonBridge",
+    "declarations": [
+      "AttackOnZeta.Zeta3RefinedRichardsonBridge.richardson_error_bounds",
+      "AttackOnZeta.Zeta3RefinedRichardsonBridge.richardson_error_pos",
+      "AttackOnZeta.Zeta3RefinedRichardsonBridge.richardson_error_lt",
+      "AttackOnZeta.Zeta3RefinedRichardsonBridge.richardson_den_dvd"
+    ],
+    "outputs": [
+      "Exact strict rational endpoints for the actual uncorrected Richardson error",
+      "0 < oddZeta1-richardson(n) < 4/(15*n^5), n>=1",
+      "den(richardson(n)) divides15*lcm(den(root(n)),den(root(2*n))), all n"
+    ],
+    "signal": "!=!"
+  },
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "unconditional_independent_irrationality_closed": false
+}
