@@ -27,6 +27,7 @@ private theorem lowerRational_cast (J : ℕ) :
     (eulerLowerRational J : ℝ) = (eulerNum J : ℝ) / (eulerDen J : ℝ) := by
   dsimp only [eulerLowerRational]
   push_cast
+  rfl
 
 /-- The strict diagonal error bound follows from the already established
 width-plus-margin estimate by dropping its positive margin. -/

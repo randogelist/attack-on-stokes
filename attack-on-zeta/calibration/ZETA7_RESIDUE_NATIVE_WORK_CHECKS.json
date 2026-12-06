@@ -36,6 +36,84 @@
         "OddZetaConditional.Zeta7CarryWindow",
         "OddZetaConditional.Zeta7CarryArithmetic"
       ]
+    },
+    {
+      "state": "FINISHED",
+      "classification": "NATIVE_WORK_FAIL",
+      "exit_code": 1,
+      "phase": "build",
+      "terminal_utc": "2026-12-06T12:24:55.463651+00:00",
+      "source": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "f623d49d7f2c4cbfd7cb9f7c54b8777b403d0192",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta7CarryArithmetic:leanArts",
+        "worker": "leaner-e-07"
+      },
+      "request": {
+        "repository": "randogelist/test",
+        "commit": "ce006a8ba870e21054feb7f4cee6b20dee6c2f3c",
+        "id": "zeta7-residue-full-f623d49d-e07-r1",
+        "path": "requests/zeta7-residue-full-f623d49d-e07-r1.json"
+      },
+      "native_job": {
+        "run": 47648956251,
+        "attempt": 1,
+        "job": 146080400757,
+        "worker": "leaner-e-07",
+        "slot": "07",
+        "runner_name": "Leaner-07",
+        "url": "https://github.com/randogelist/test/actions/runs/47648956251/job/146080400757"
+      },
+      "observed_built_modules": [
+        "OddZetaConditional.Zeta7PrimeCut",
+        "OddZetaConditional.Zeta7FastEuler"
+      ],
+      "failure": {
+        "file": "OddZetaConditional/Zeta7CarryBounds.lean",
+        "line": 27,
+        "kind": "unfinished_reflexive_cast_goal",
+        "repair": "Append rfl after push_cast in lowerRational_cast; theorem statements unchanged."
+      }
+    },
+    {
+      "state": "FINISHED",
+      "classification": "NATIVE_WORK_FAIL",
+      "exit_code": 1,
+      "phase": "build",
+      "terminal_utc": "2026-12-06T12:25:03.378156+00:00",
+      "source": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "f623d49d7f2c4cbfd7cb9f7c54b8777b403d0192",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta7CarryArithmetic:leanArts",
+        "worker": "leaner-e-08"
+      },
+      "request": {
+        "repository": "randogelist/test",
+        "commit": "ce006a8ba870e21054feb7f4cee6b20dee6c2f3c",
+        "id": "zeta7-residue-full-f623d49d-e08-r1",
+        "path": "requests/zeta7-residue-full-f623d49d-e08-r1.json"
+      },
+      "native_job": {
+        "run": 47648956251,
+        "attempt": 1,
+        "job": 146080400795,
+        "worker": "leaner-e-08",
+        "slot": "08",
+        "runner_name": "Leaner-08",
+        "url": "https://github.com/randogelist/test/actions/runs/47648956251/job/146080400795"
+      },
+      "observed_built_modules": [
+        "OddZetaConditional.Zeta7PrimeCut",
+        "OddZetaConditional.Zeta7FastEuler"
+      ],
+      "failure": {
+        "file": "OddZetaConditional/Zeta7CarryBounds.lean",
+        "line": 27,
+        "kind": "unfinished_reflexive_cast_goal",
+        "repair": "Append rfl after push_cast in lowerRational_cast; theorem statements unchanged."
+      }
     }
   ],
   "scope": {
