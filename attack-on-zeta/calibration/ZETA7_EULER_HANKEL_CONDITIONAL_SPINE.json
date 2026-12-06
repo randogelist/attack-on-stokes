@@ -4,7 +4,7 @@
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "attack-on-zeta",
-  "status": "PREPARED_SOURCE_NATIVE_REQUEST_SUBMITTED",
+  "status": "NATIVE_CONDITIONAL_WORK_PASS",
   "actual_target": "Irrational (AttackOnZeta.oddZeta 3)",
   "base_identity": {
     "module": "OddZetaConditional.Zeta7PositiveEuler",
@@ -17,7 +17,13 @@
     "declaration": "AttackOnZeta.Zeta7EulerHankel.ZETA7_EULER_HANKEL_CONDITIONAL_IRRATIONALITY",
     "type": "(M : EulerMomentModel) (D : MomentToDeterminantBridge) (C : MomentToChebyshevBridge) (A : DenominatorAdmission) : Irrational (oddZeta 3)",
     "global_research_axioms_declared": 0,
-    "proof_body_present": true
+    "proof_body_present": true,
+    "native_status": "NATIVE_WORK_PASS",
+    "observed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
   },
   "optional_axiomatic_endpoint": {
     "declaration": "AttackOnZeta.Zeta7EulerHankel.Research.ZETA7_EULER_HANKEL_CONDITIONAL_FORMAL_CLOSURE",
@@ -32,7 +38,9 @@
         "classification": "OPEN_FORMALIZATION_BRIDGE",
         "paper_derivation": "ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION.md",
         "declaration": "AttackOnZeta.Zeta7EulerHankel.Research.AX01_EULER_POSITIVE_MOMENT_IDENTIFICATION",
-        "native_status": "NOT_SUBMITTED"
+        "native_status": "AXIOM_DECLARATION_COMPILED",
+        "proof_status": "OPEN",
+        "bridge_discharged": false
       },
       {
         "id": "AX02",
@@ -44,7 +52,9 @@
           "AX01"
         ],
         "declaration": "AttackOnZeta.Zeta7EulerHankel.Research.AX02_POSITIVE_MOMENTS_TO_HANKEL_VARIATIONAL",
-        "native_status": "NOT_SUBMITTED"
+        "native_status": "AXIOM_DECLARATION_COMPILED",
+        "proof_status": "OPEN",
+        "bridge_discharged": false
       },
       {
         "id": "AX03",
@@ -56,7 +66,9 @@
           "AX01"
         ],
         "declaration": "AttackOnZeta.Zeta7EulerHankel.Research.AX03_EULER_CHEBYSHEV_TRIAL",
-        "native_status": "NOT_SUBMITTED"
+        "native_status": "AXIOM_DECLARATION_COMPILED",
+        "proof_status": "OPEN",
+        "bridge_discharged": false
       },
       {
         "id": "AX04",
@@ -67,12 +79,26 @@
         "sufficient_only": true,
         "equivalence_claimed": false,
         "declaration": "AttackOnZeta.Zeta7EulerHankel.Research.AX04_EULER_HANKEL_DENOMINATOR_ADMISSION",
-        "native_status": "NOT_SUBMITTED"
+        "native_status": "AXIOM_DECLARATION_COMPILED",
+        "proof_status": "OPEN",
+        "bridge_discharged": false
       }
     ],
     "expected_custom_axiom_count": 4,
-    "actual_native_axiom_report": null,
-    "imported_by_parameterized_core": false
+    "actual_native_axiom_report": {
+      "declaration": "AttackOnZeta.Zeta7EulerHankel.Research.ZETA7_EULER_HANKEL_CONDITIONAL_FORMAL_CLOSURE",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "AttackOnZeta.Zeta7EulerHankel.Research.AX01_EULER_POSITIVE_MOMENT_IDENTIFICATION",
+        "AttackOnZeta.Zeta7EulerHankel.Research.AX02_POSITIVE_MOMENTS_TO_HANKEL_VARIATIONAL",
+        "AttackOnZeta.Zeta7EulerHankel.Research.AX03_EULER_CHEBYSHEV_TRIAL",
+        "AttackOnZeta.Zeta7EulerHankel.Research.AX04_EULER_HANKEL_DENOMINATOR_ADMISSION"
+      ]
+    },
+    "imported_by_parameterized_core": false,
+    "native_status": "NATIVE_WORK_PASS_CONDITIONAL_ON_FOUR_AXIOMS"
   },
   "open_input_count": 4,
   "open_formalization_inputs": 3,
@@ -115,16 +141,16 @@
     },
     {
       "path": "OddZetaConditional/Zeta7EulerHankelWorkCheck.lean",
-      "role": "prepared signatures and dependency-report target"
+      "role": "natively checked exported signatures and axiom dependency reports"
     }
   ],
   "native_work": {
     "worker": "leaner-e-07",
-    "state": "SUBMITTED",
+    "state": "FINISHED",
     "requests": [
       {
         "id": "zeta7-euler-hankel-c08b6e11-e07-r1",
-        "state": "SUBMITTED",
+        "state": "FINISHED",
         "source": {
           "repository": "randogelist/attack-on-stokes",
           "commit": "c08b6e118703d4e277dc288fb4943522ee69621e",
@@ -141,9 +167,48 @@
         "authorization": "User: take any compatible; selected leaner-e-07 from the compatible zeta package worker history.",
         "immutable_request_publication_acknowledged": true,
         "exact_request_readback": true,
-        "native_execution_state": "UNKNOWN",
-        "native_exit_code": null,
-        "native_axiom_report": null
+        "native_execution_state": "FINISHED",
+        "native_exit_code": 0,
+        "native_axiom_report": [
+          {
+            "declaration": "AttackOnZeta.PositiveRationalApproximation.irrational_of_integer_envelope_budget",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta7EulerHankel.ZETA7_EULER_HANKEL_CONDITIONAL_IRRATIONALITY",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta7EulerHankel.Research.ZETA7_EULER_HANKEL_CONDITIONAL_FORMAL_CLOSURE",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound",
+              "AttackOnZeta.Zeta7EulerHankel.Research.AX01_EULER_POSITIVE_MOMENT_IDENTIFICATION",
+              "AttackOnZeta.Zeta7EulerHankel.Research.AX02_POSITIVE_MOMENTS_TO_HANKEL_VARIATIONAL",
+              "AttackOnZeta.Zeta7EulerHankel.Research.AX03_EULER_CHEBYSHEV_TRIAL",
+              "AttackOnZeta.Zeta7EulerHankel.Research.AX04_EULER_HANKEL_DENOMINATOR_ADMISSION"
+            ]
+          }
+        ],
+        "result": "NATIVE_WORK_PASS",
+        "native_phase": "build",
+        "native_finished_at_utc": "2026-12-06T15:35:37.258465+00:00",
+        "observation": {
+          "github_run_id": "47667713309",
+          "github_run_attempt": "1",
+          "github_job_id": "146139468429",
+          "job_url": "https://github.com/randogelist/test/actions/runs/47667713309/job/146139468429"
+        },
+        "native_evidence": "calibration/ZETA7_EULER_HANKEL_NATIVE_WORK_PASS.json"
       }
     ],
     "generic_edge_target": "+OddZetaConditional.PositiveRationalApproximation:leanArts",
@@ -151,20 +216,32 @@
     "full_target": "+OddZetaConditional.Zeta7EulerHankelWorkCheck:leanArts",
     "lean": "leanprover/lean4:v4.33.0",
     "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
-    "request_ledger": "calibration/ZETA7_EULER_HANKEL_NATIVE_REQUESTS.json"
+    "request_ledger": "calibration/ZETA7_EULER_HANKEL_NATIVE_REQUESTS.json",
+    "result": "NATIVE_WORK_PASS",
+    "checked_source_commit": "c08b6e118703d4e277dc288fb4943522ee69621e",
+    "exit_code": 0,
+    "evidence": "calibration/ZETA7_EULER_HANKEL_NATIVE_WORK_PASS.json",
+    "job_url": "https://github.com/randogelist/test/actions/runs/47667713309/job/146139468429"
   },
   "evidence": {
     "static_review": true,
-    "lean_executed": false,
-    "native_work_pass": false,
-    "axiom_audit_observed": false,
+    "lean_executed": true,
+    "native_work_pass": true,
+    "axiom_audit_observed": true,
     "final_certification": false,
-    "unconditional_irrationality": false
+    "unconditional_irrationality": false,
+    "lean_execution_host": "assigned native E: worker leaner-e-07",
+    "axiom_audit_scope": "Native #print axioms reports for the generic receiver, parameterized endpoint and four-axiom wrapper.",
+    "native_print_axioms_observed": true,
+    "database_admission": false,
+    "published_theorem_binary": false
   },
   "workflow": {
     "provider_observed_revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
     "adopted_pin_changed": false,
     "goal_changed": false,
     "main_only_publication": true
-  }
+  },
+  "checked_source_commit": "c08b6e118703d4e277dc288fb4943522ee69621e",
+  "proved_source_compositions_native_status": "NATIVE_WORK_PASS"
 }

@@ -1,0 +1,137 @@
+{
+  "schema": "zeta-euler-hankel-native-work-pass-v1",
+  "classification": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "date": "2026-12-06",
+  "result": "NATIVE_WORK_PASS",
+  "source": {
+    "repository": "randogelist/attack-on-stokes",
+    "commit": "c08b6e118703d4e277dc288fb4943522ee69621e",
+    "package": "attack-on-zeta",
+    "target": "+OddZetaConditional.Zeta7EulerHankelWorkCheck:leanArts",
+    "worker": "leaner-e-07"
+  },
+  "request": {
+    "id": "zeta7-euler-hankel-c08b6e11-e07-r1",
+    "scheduler": {
+      "repository": "randogelist/test",
+      "branch": "main",
+      "commit": "9f38075264669bdf2e50223446633b4eae70a0a7",
+      "path": "requests/zeta7-euler-hankel-c08b6e11-e07-r1.json"
+    },
+    "immutable_request_publication_acknowledged": true,
+    "exact_request_readback": true,
+    "authorization": "User: take any compatible; selected leaner-e-07 from the compatible zeta package worker history."
+  },
+  "native": {
+    "state": "FINISHED",
+    "phase": "build",
+    "exit_code": 0,
+    "finished_at_utc": "2026-12-06T15:35:37.258465+00:00",
+    "runner_name": "Leaner-07",
+    "slot": "07",
+    "github_run_id": "47667713309",
+    "github_run_attempt": "1",
+    "github_job_id": "146139468429",
+    "job_url": "https://github.com/randogelist/test/actions/runs/47667713309/job/146139468429"
+  },
+  "environment": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d"
+  },
+  "freshly_built_modules": [
+    "OddZetaConditional.PositiveRationalApproximation",
+    "OddZetaConditional.Zeta7EulerHankel",
+    "OddZetaConditional.Zeta7EulerHankelAxioms",
+    "OddZetaConditional.Zeta7EulerHankelWorkCheck"
+  ],
+  "theorem_dependency_reports": [
+    {
+      "declaration": "AttackOnZeta.PositiveRationalApproximation.irrational_of_integer_envelope_budget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerHankel.ZETA7_EULER_HANKEL_CONDITIONAL_IRRATIONALITY",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerHankel.Research.ZETA7_EULER_HANKEL_CONDITIONAL_FORMAL_CLOSURE",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "AttackOnZeta.Zeta7EulerHankel.Research.AX01_EULER_POSITIVE_MOMENT_IDENTIFICATION",
+        "AttackOnZeta.Zeta7EulerHankel.Research.AX02_POSITIVE_MOMENTS_TO_HANKEL_VARIATIONAL",
+        "AttackOnZeta.Zeta7EulerHankel.Research.AX03_EULER_CHEBYSHEV_TRIAL",
+        "AttackOnZeta.Zeta7EulerHankel.Research.AX04_EULER_HANKEL_DENOMINATOR_ADMISSION"
+      ]
+    }
+  ],
+  "log_evidence": {
+    "observation": "One matching native job-log read; subsequent extraction used the stored result.",
+    "terminal_receipt": {
+      "event": "finished",
+      "exit_code": 0,
+      "github_run_attempt": "1",
+      "github_run_id": "47667713309",
+      "package_dir": "attack-on-zeta",
+      "phase": "build",
+      "request_id": "zeta7-euler-hankel-c08b6e11-e07-r1",
+      "runner_name": "Leaner-07",
+      "slot": "07",
+      "source_commit": "c08b6e118703d4e277dc288fb4943522ee69621e",
+      "source_repo": "randogelist/attack-on-stokes",
+      "target": "+OddZetaConditional.Zeta7EulerHankelWorkCheck:leanArts",
+      "utc": "2026-12-06T15:35:37.258465+00:00"
+    },
+    "build_lines": [
+      "2026-12-06T15:35:28.4364586Z ⚠ [3674/3677] Built OddZetaConditional.PositiveRationalApproximation (11s)",
+      "2026-12-06T15:35:32.7400863Z ⚠ [3675/3677] Built OddZetaConditional.Zeta7EulerHankel (4.3s)",
+      "2026-12-06T15:35:35.0634308Z ✔ [3676/3677] Built OddZetaConditional.Zeta7EulerHankelAxioms (2.3s)",
+      "2026-12-06T15:35:37.1363475Z ℹ [3677/3677] Built OddZetaConditional.Zeta7EulerHankelWorkCheck (2.1s)"
+    ],
+    "print_axioms_lines": [
+      "2026-12-06T15:35:37.2237263Z info: OddZetaConditional/Zeta7EulerHankelWorkCheck.lean:23:0: 'AttackOnZeta.PositiveRationalApproximation.irrational_of_integer_envelope_budget' depends on axioms: [propext,",
+      "2026-12-06T15:35:37.2237661Z  Classical.choice,",
+      "2026-12-06T15:35:37.2237813Z  Quot.sound]",
+      "2026-12-06T15:35:37.2238163Z info: OddZetaConditional/Zeta7EulerHankelWorkCheck.lean:24:0: 'AttackOnZeta.Zeta7EulerHankel.ZETA7_EULER_HANKEL_CONDITIONAL_IRRATIONALITY' depends on axioms: [propext,",
+      "2026-12-06T15:35:37.2238534Z  Classical.choice,",
+      "2026-12-06T15:35:37.2238689Z  Quot.sound]",
+      "2026-12-06T15:35:37.2239052Z info: OddZetaConditional/Zeta7EulerHankelWorkCheck.lean:25:0: 'AttackOnZeta.Zeta7EulerHankel.Research.ZETA7_EULER_HANKEL_CONDITIONAL_FORMAL_CLOSURE' depends on axioms: [propext,",
+      "2026-12-06T15:35:37.2239435Z  Classical.choice,",
+      "2026-12-06T15:35:37.2239583Z  Quot.sound,",
+      "2026-12-06T15:35:37.2239803Z  AttackOnZeta.Zeta7EulerHankel.Research.AX01_EULER_POSITIVE_MOMENT_IDENTIFICATION,",
+      "2026-12-06T15:35:37.2240134Z  AttackOnZeta.Zeta7EulerHankel.Research.AX02_POSITIVE_MOMENTS_TO_HANKEL_VARIATIONAL,",
+      "2026-12-06T15:35:37.2240438Z  AttackOnZeta.Zeta7EulerHankel.Research.AX03_EULER_CHEBYSHEV_TRIAL,",
+      "2026-12-06T15:35:37.2241101Z  AttackOnZeta.Zeta7EulerHankel.Research.AX04_EULER_HANKEL_DENOMINATOR_ADMISSION]"
+    ]
+  },
+  "scope": {
+    "conditional_composition_checked": true,
+    "generic_integer_contradiction_checked": true,
+    "parameterized_endpoint_research_axioms": 0,
+    "parameterized_endpoint_explicit_inputs": 4,
+    "wrapper_named_research_axioms": 4,
+    "formalization_bridge_inputs_open": 3,
+    "arithmetic_admission_open": true,
+    "bridge_inputs_constructed_by_this_build": false,
+    "axiom_dependency_scope": "Native #print axioms output for the named declarations, not final certification.",
+    "unconditional_zeta7_irrationality": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_theorem_binary": false
+  },
+  "publication": {
+    "checked_source_commit": "c08b6e118703d4e277dc288fb4943522ee69621e",
+    "subsequent_update_scope": "Evidence and documentation only; checked Lean source bytes remain unchanged.",
+    "assistant_local_lean_execution": false,
+    "assistant_local_lake_execution": false
+  }
+}

@@ -4,7 +4,7 @@
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "attack-on-zeta",
-  "scope": "B_TIER_FOUNDATION_WITH_PREPARED_CONDITIONAL_LEAN_SPINE",
+  "scope": "B_TIER_FOUNDATION_WITH_NATIVE_CONDITIONAL_LEAN_WORK_PASS",
   "source_dependencies_inspected_at": "f66a5798fbeae07e548db84a3edd30011e779347",
   "theorem": {
     "name": "ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION",
@@ -27,11 +27,12 @@
       "For m>=1, rho_(J,m) = L_J + (64/63)*2^(-J)*b_(J,m)^T*B_(J,m)^(-1)*b_(J,m)."
     ],
     "mathematical_status": "B_TIER_PROOF_IN_PACKET",
-    "lean_status": "PREPARED_CONDITIONAL_SOURCE",
-    "native_status": "SUBMITTED",
+    "lean_status": "NATIVE_CHECKED_CONDITIONAL_SOURCE",
+    "native_status": "NATIVE_WORK_PASS",
     "final_certification": false,
     "lean_signature": "(M : EulerMomentModel) (D : MomentToDeterminantBridge) (C : MomentToChebyshevBridge) : EulerHankelVariational ∧ PositiveApproximation",
-    "unconditional_lean_bridge_construction_complete": false
+    "unconditional_lean_bridge_construction_complete": false,
+    "checked_source_commit": "c08b6e118703d4e277dc288fb4943522ee69621e"
   },
   "finite_certificate": {
     "name": "ZETA7_EULER_HANKEL_FINITE_DENOMINATOR_EXCLUSION",
@@ -39,7 +40,10 @@
     "integer_test": "64*B*q_(J,m) < 63*2^J*C_m^2",
     "conclusion": "No A in Int and b in Nat with 1<=b<=B satisfy oddZeta 3 = A/b.",
     "mathematical_status": "B_TIER_PROOF_IN_PACKET",
-    "lean_status": "PREPARED_SOURCE"
+    "lean_status": "NATIVE_CHECKED_CONDITIONAL_RECEIVER",
+    "native_status": "NATIVE_WORK_PASS",
+    "additional_formal_input": "PositiveApproximation; constructed conditionally from M, D, C",
+    "checked_source_commit": "c08b6e118703d4e277dc288fb4943522ee69621e"
   },
   "arithmetic_admission": {
     "name": "ZETA7_EULER_HANKEL_DENOMINATOR_ADMISSION",
@@ -54,9 +58,10 @@
     "hypothesis": "ZETA7_EULER_HANKEL_DENOMINATOR_ADMISSION",
     "conclusion": "Irrational (AttackOnZeta.oddZeta 3)",
     "mathematical_status": "B_TIER_PROOF_IN_PACKET",
-    "lean_status": "PREPARED_SOURCE",
+    "lean_status": "NATIVE_CHECKED_CONDITIONAL_RECEIVER",
     "additional_formal_input": "PositiveApproximation; constructed conditionally from M, D, C",
-    "native_status": "SUBMITTED"
+    "native_status": "NATIVE_WORK_PASS",
+    "checked_source_commit": "c08b6e118703d4e277dc288fb4943522ee69621e"
   },
   "proof_packet": "calibration/ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION.md",
   "existing_dependencies": [
@@ -159,6 +164,9 @@
     "register": "calibration/ZETA7_EULER_HANKEL_CONDITIONAL_SPINE.json",
     "parameterized_endpoint": "AttackOnZeta.Zeta7EulerHankel.ZETA7_EULER_HANKEL_CONDITIONAL_IRRATIONALITY",
     "optional_axiomatic_endpoint": "AttackOnZeta.Zeta7EulerHankel.Research.ZETA7_EULER_HANKEL_CONDITIONAL_FORMAL_CLOSURE",
-    "open_input_count": 4
-  }
+    "open_input_count": 4,
+    "native_status": "NATIVE_WORK_PASS",
+    "bridge_inputs_discharged": false
+  },
+  "native_work_evidence": "calibration/ZETA7_EULER_HANKEL_NATIVE_WORK_PASS.json"
 }

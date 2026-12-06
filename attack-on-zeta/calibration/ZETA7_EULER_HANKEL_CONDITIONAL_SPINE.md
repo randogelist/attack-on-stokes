@@ -1,7 +1,7 @@
 # Euler–Hankel spine towards irrationality of zeta(7)
 
 Date: 6 December 2026  
-Stage: prepared conditional Lean source; native request submitted; no pass recorded  
+Stage: native conditional work pass; four open bridge inputs remain  
 Package: attack-on-zeta  
 Mathematical target: Irrational (AttackOnZeta.oddZeta 3)
 
@@ -29,8 +29,9 @@ research-axiom module.
 
 The underlying structural theorem and its complete on-paper proof remain
 in [the foundation packet](ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION.md).
-The present source implements a conditional assembly of that structure.
-It does not claim the open bridge proofs have been constructed.
+The conditional assembly passed the assigned native E07 work check at source
+c08b6e118703d4e277dc288fb4943522ee69621e. The open bridge proofs remain
+unconstructed.
 
 ## 2. Concrete shared data
 
@@ -252,9 +253,9 @@ implemented independently of the three analytic/algebraic bridge inputs.
 | [PositiveRationalApproximation.lean](../OddZetaConditional/PositiveRationalApproximation.lean) | Generic proved receiving argument; no new research axioms |
 | [Zeta7EulerHankel.lean](../OddZetaConditional/Zeta7EulerHankel.lean) | Concrete data, bridge contracts, structural composition, finite soundness, explicit-argument closure |
 | [Zeta7EulerHankelAxioms.lean](../OddZetaConditional/Zeta7EulerHankelAxioms.lean) | Optional four-axiom assembly, explicitly conditional |
-| [Zeta7EulerHankelWorkCheck.lean](../OddZetaConditional/Zeta7EulerHankelWorkCheck.lean) | Future native checks of exported signatures and axiom dependencies |
+| [Zeta7EulerHankelWorkCheck.lean](../OddZetaConditional/Zeta7EulerHankelWorkCheck.lean) | Natively checked exported signatures and axiom dependencies |
 
-The intended package is attack-on-zeta, with existing Lean 4.33.0 and
+The checked package is attack-on-zeta, with existing Lean 4.33.0 and
 Mathlib db584cd6d46c92f209a44c0f1c829460d327499d.
 
 Independent generic edge target:
@@ -269,28 +270,42 @@ Full conditional source and dependency-report target:
 
     +OddZetaConditional.Zeta7EulerHankelWorkCheck:leanArts
 
-No existing passed root imports the optional research-axiom module.
-A native work check must be bound to the exact published source and an
-explicitly assigned E: worker. The work-check module records no execution by
-its mere presence.
+The parameterized core does not import the optional research-axiom module.
+The observed native work pass is bound to the published source commit above,
+the full work-check target, and the assigned native E07 worker.
 
-Expected custom dependencies of the optional wrapper are AX01–AX04.
-The actual printed list remains to be observed on the native worker.
-The parameterized receiver should contain no custom global research axiom;
-its four assumptions remain visible in its type.
+The native dependency reports show only propext, Classical.choice and
+Quot.sound for the generic irrationality receiver and the parameterized
+capstone. Its four hypotheses remain visible in its type. The optional
+wrapper reports those standard axioms plus exactly AX01–AX04; compiling its
+axiom declarations does not construct proofs of the four inputs.
 
 ## 7. Evidence and next obligation
 
-All four Lean files have proof bodies and explicit contracts. Static review
-is not successful elaboration or a native pass. The immutable request
-zeta7-euler-hankel-c08b6e11-e07-r1 was published to private Test/main at scheduler commit
-9f38075264669bdf2e50223446633b4eae70a0a7, targeting source
-c08b6e118703d4e277dc288fb4943522ee69621e on leaner-e-07.
-Its exact five-field binding was read back successfully. The recorded state
-is SUBMITTED; native execution and its result remain unobserved. See the
-[request ledger](ZETA7_EULER_HANKEL_NATIVE_REQUESTS.json).
-No axiom-audit result, final certification, database admission, or theorem
-binary is claimed by this packet.
+The assigned native E07 build finished successfully for the exact published
+source. All four new modules were actually compiled, including the final
+signature and dependency-report target.
+
+| Binding | Observed value |
+| --- | --- |
+| Source commit | c08b6e118703d4e277dc288fb4943522ee69621e |
+| Request | zeta7-euler-hankel-c08b6e11-e07-r1 |
+| Worker | leaner-e-07 / Leaner-07 / slot 07 |
+| Target | +OddZetaConditional.Zeta7EulerHankelWorkCheck:leanArts |
+| Native result | FINISHED, build phase, exit 0 |
+| Workflow run / attempt / job | 47667713309 / 1 / 146139468429 |
+| Finished UTC | 2026-12-06T15:35:37.258465+00:00 |
+
+The [native job](https://github.com/randogelist/test/actions/runs/47667713309/job/146139468429),
+[immutable request ledger](ZETA7_EULER_HANKEL_NATIVE_REQUESTS.json) and
+[matching native evidence](ZETA7_EULER_HANKEL_NATIVE_WORK_PASS.json) preserve
+the exact binding, freshly compiled module names, terminal receipt, and
+three theorem-level dependency reports.
+
+The native pass establishes the conditional composition and its reported
+axiom dependencies. It does not discharge AX01–AX04. Final certification,
+database admission, a published theorem binary, and unconditional
+irrationality of zeta(7) are not established by this work check.
 
 The first bridge to discharge is AX01, reusing the existing exact remainder
 identity and integrability statements. AX02 and AX03 then construct their

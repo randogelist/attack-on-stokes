@@ -133,7 +133,7 @@ The [theorem register and formalization graph](calibration/ZETA7_EULER_HANKEL_TH
 record the exact objects and existing source interfaces.
 
 The [conditional Lean spine](calibration/ZETA7_EULER_HANKEL_CONDITIONAL_SPINE.md)
-now has prepared source for the generic rational-separation receiver, the
+now has a native conditional work pass for the generic rational-separation receiver, the
 actual Euler–Hankel data, the positive-error bound, finite checker soundness,
 and the conditional irrationality composition. Its four explicit inputs are
 the actual positive moment model, the determinant/variational bridge, the
@@ -147,13 +147,16 @@ declares four named research axioms and exports the optional conditional
 closure. AX01–AX03 are open formalization bridges with paper derivations;
 AX04 is the unproved arithmetic claim.
 
-The full prepared target is
-+OddZetaConditional.Zeta7EulerHankelWorkCheck:leanArts.
-The [immutable native request](calibration/ZETA7_EULER_HANKEL_NATIVE_REQUESTS.json)
-zeta7-euler-hankel-c08b6e11-e07-r1 is SUBMITTED to leaner-e-07 for exact source
-c08b6e118703d4e277dc288fb4943522ee69621e. Its request binding was read back;
-no native result is recorded yet. A theorem using the four research axioms
-remains conditional on them.
+The full target +OddZetaConditional.Zeta7EulerHankelWorkCheck:leanArts passed
+on leaner-e-07 at source c08b6e118703d4e277dc288fb4943522ee69621e, with native build
+exit 0. See the [request ledger](calibration/ZETA7_EULER_HANKEL_NATIVE_REQUESTS.json),
+[matching native evidence](calibration/ZETA7_EULER_HANKEL_NATIVE_WORK_PASS.json),
+and [native job](https://github.com/randogelist/test/actions/runs/47667713309/job/146139468429).
+All four new modules were compiled. The parameterized theorem and generic
+receiver report only propext, Classical.choice and Quot.sound; the optional
+wrapper adds exactly AX01–AX04. All four bridge inputs remain open.
+This native conditional work pass does not establish unconditional
+irrationality or final certification.
 
 ## Zeta(7) Euler route
 

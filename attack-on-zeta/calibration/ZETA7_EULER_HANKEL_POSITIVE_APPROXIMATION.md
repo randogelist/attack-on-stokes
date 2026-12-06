@@ -7,11 +7,11 @@ Actual target: AttackOnZeta.oddZeta 3 = Re(riemannZeta 7)
 
 This packet identifies the theorem to formalize first. Its foundational conclusion is an unconditional positive rational approximation theorem for the actual zeta value. The separate irrationality corollary has an explicit, presently open arithmetic input.
 
-The prepared conditional Lean endpoint is:
+The natively checked conditional Lean endpoint is:
 
     AttackOnZeta.Zeta7EulerHankel.ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION
 
-The declaration is now prepared in Lean with explicit moment, determinant, and Chebyshev bridge arguments. Those bridge implementations remain open; the unconditional mathematical statement and its proof are given here. The [conditional spine](ZETA7_EULER_HANKEL_CONDITIONAL_SPINE.md) records the source, exact hypotheses, and separate arithmetic admission. No new native build, theorem audit, or final certification is recorded.
+The declaration passed the native E07 work check at source c08b6e118703d4e277dc288fb4943522ee69621e with explicit moment, determinant, and Chebyshev bridge arguments. Those bridge implementations remain open; the unconditional mathematical statement and its proof are given here. The [conditional spine](ZETA7_EULER_HANKEL_CONDITIONAL_SPINE.md) records the source, exact hypotheses, and separate arithmetic admission. The [native evidence](ZETA7_EULER_HANKEL_NATIVE_WORK_PASS.json) records the successful build and printed axiom dependencies; final certification is not established.
 
 ## 1. Exact objects and quantifiers
 
@@ -468,9 +468,10 @@ Proposed preparation graph:
 | B3 | Main positive approximation theorem and resolvent identification | B2 + E3 |
 | B4 | Finite HankelCheck soundness and conditional irrationality receiver | B3 + E4 |
 
-Each mathematical argument is given in this packet. A conditional Lean assembly
-with explicit open bridge inputs is now prepared. Constructing those bridge
-proofs and obtaining matching native checks remain future work. The currently private
+Each mathematical argument is given in this packet. The conditional Lean assembly
+with explicit open bridge inputs has passed its matching native check. Constructing
+those bridge proofs and checking the resulting constructions remain future work.
+The currently private
 etaKernel_integrable helper must be exposed deliberately or rederived from
 public integrability bounds; it must not be referenced by an unavailable
 private name.
@@ -485,9 +486,11 @@ receipts do not identify or verify this new Euler family.
 - Mathematical stage: unconditional B-Tier proof of the structural theorem;
   B-Tier proof of the conditional arithmetic receiver.
 - Open research input: actual witnesses for the quantified denominator admission.
-- New Lean declaration: prepared conditional source with explicit bridge inputs;
-  not yet native-checked.
-- New compilation, audit, or final certification: none claimed.
+- New Lean declaration: natively checked conditional source with explicit bridge inputs.
+- Native work evidence: E07 build exit 0 at source c08b6e118703d4e277dc288fb4943522ee69621e.
+- Native dependency reports: standard axioms for the explicit-argument receiver;
+  exactly AX01–AX04 additionally for the optional wrapper.
+- Final certification, database admission, and published theorem binary: not established.
 - Broader repository project goal: unchanged.
 - Workflow provenance: the recorded provider observed revision
   286f544daf68c3dbb0aba5f3493f105d92157d78 and current patch notes were read.
