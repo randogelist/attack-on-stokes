@@ -85,8 +85,13 @@ theorem E06_lacunary_envelope_product_vanishes
     change (Real.exp ((n : ℝ)*C) *
       Real.exp ((((d : ℝ)^n-1)/((d : ℝ)-1))*L)) *
         (2 * Real.exp (-(3/4 : ℝ)*(d : ℝ)^n*L)) = _
-    rw [sub_eq_add_neg, Real.exp_add, Real.exp_add]
-    ring_nf
+    have harg :
+        (n : ℝ)*C + (((d : ℝ)^n-1)/((d : ℝ)-1))*L -
+          (3/4 : ℝ)*(d : ℝ)^n*L =
+        ((n : ℝ)*C + (((d : ℝ)^n-1)/((d : ℝ)-1))*L) +
+          (-(3/4 : ℝ)*(d : ℝ)^n*L) := by ring
+    rw [harg, Real.exp_add, Real.exp_add]
+    ring
   rw [hproduct]
   calc
     _ < 2 * Real.exp (Real.log (ε/2)) :=
