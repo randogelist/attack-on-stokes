@@ -216,7 +216,7 @@ theorem prefixCount_normalized_tendsto_of_summable_errors
       atTop (nhds (Real.exp (countLogConstant b s))) := by
   have h := (Real.continuous_exp.tendsto (countLogConstant b s)).comp
     (prefixCount_log_tendsto_of_summable_errors b hb s hq hw hM)
-  simpa only [prefixCount_normalized_eq_exp b hb s, Function.comp_apply] using h
+  simpa only [prefixCount_normalized_eq_exp b hb s, Function.comp_def] using h
 
 /-- Concrete count-power bounds ready for the critical-scale bridge.
 Summability of the logarithmic errors remains explicit. -/

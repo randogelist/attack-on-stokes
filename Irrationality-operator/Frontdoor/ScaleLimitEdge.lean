@@ -98,7 +98,7 @@ theorem scale_product_tendsto_of_summable_errors
       (hcount.add hconstant).sub (hweight.const_mul s)
   have h := (Real.continuous_exp.tendsto
     (countLogConstant b s + s * Real.log 2)).comp hlog
-  simpa only [scale_product_eq_exp b hb s hs, Function.comp_apply] using h
+  simpa only [scale_product_eq_exp b hb s hs, Function.comp_def] using h
 
 /-- The limit statement together with its strict positivity. -/
 theorem scale_product_tendsto_positive_of_summable_errors
