@@ -80,7 +80,7 @@ theorem weight_integrable : Integrable weight positiveMeasure := by
   change Integrable
     (fun t : ℝ => t ^ (6 : ℕ) * Real.exp (-(1 * t)) / 720)
     positiveMeasure
-  simpa only [one_mul, mul_comm] using h'.div_const (720 : ℝ)
+  simpa only [one_mul, mul_one, mul_comm] using h'.div_const (720 : ℝ)
 
 theorem moment_integrable (c : ℝ) (hc : 1 ≤ c) :
     Integrable (moment c) positiveMeasure := by
@@ -119,8 +119,9 @@ theorem reciprocal_summable : Summable reciprocal := by
     intro a b hab
     change a + 1 = b + 1 at hab
     omega
-  simpa only [Nat.cast_add, Nat.cast_one, Function.comp_apply] using
-    h.comp_injective (i := fun n : ℕ => n + 1) hinj
+  have hs := h.comp_injective (i := fun n : ℕ => n + 1) hinj
+  change Summable (fun n : ℕ => 1 / ((n + 1 : ℕ) : ℝ) ^ (7 : ℕ)) at hs
+  simpa only [Nat.cast_add, Nat.cast_one] using hs
 
 theorem zeta7_real_tsum : oddZeta 3 = ∑' n : ℕ, reciprocal n := by
   have hC : riemannZeta (7 : ℂ) =
