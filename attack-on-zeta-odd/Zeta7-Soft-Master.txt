@@ -1,0 +1,170 @@
+ATTACK ON ZETA ODD | SOFT A-TIER MASTER
+Date: 2026-12-06
+Scope: actual zeta(7) and the existing Hankel determinant approximants.
+Branch: main; parent MMSM goal unchanged.
+New Lean module: ZetaOddSoftMaster.lean
+Principal endpoints:
+  ZetaOdd.SoftMaster.ZETA7_FACTORIAL_SEPARATION_IFF
+  ZetaOdd.SoftMaster.ZETA7_SOFT_A_TIER_MASTER
+
+Classification: B-Tier mathematical derivation and source-prepared
+conditional formal receiver. No claim that the new module has compiled.
+No unconditional irrationality claim.
+
+1. FIXED DATA AND SHARPEST NEW ROUTE
+
+Retain z=(riemannZeta(7)).re, H_j=sum_(l=1)^j l^(-7),
+D_n(x)=det[x-H_(i+j)]_(0<=i,j<=n),
+r_n=-D_n(0)/D_n'(0), as in ZetaOddConditional.lean.
+The original B-Tier Christoffel calculation gives
+  n^12 (z-r_n) -> 120.
+This determinant limit remains a separate analytical provider in Lean.
+It is not a new unproved irrationality assumption.
+
+Restrict the existing phase alpha_m=floor(sqrt(m))! r_(2^m) to m=k^2:
+  n_k=2^(k*k), A_k=k! r_(n_k)=alpha_(k*k).
+There is no change of approximant, independently chosen residue, or
+prime modulus. The Lean theorem factorialPhase_eq_original supplies
+the exact same-phase readout.
+
+Define the new open certificate
+  FSD7 := for every N there exists k>=N such that
+             for every b in Z,
+             (k+1)|A_k-b| >= 1/4.
+
+This is a purely rational arithmetic predicate. Writing A_k=u_k/v_k
+in lowest terms with v_k>0 and s_k=u_k mod v_k in [0,v_k), it is exactly
+  for every N there exists k>=N with
+       4(k+1) min(s_k,v_k-s_k) >= v_k.
+This last integer-only formula follows by the nearest-integer identity
+dist(A_k,Z)=min(s_k,v_k-s_k)/v_k. It is an on-paper representation of
+FSD7; a separate Lean lemma for the modular remainder formula is not
+claimed in this first master.
+
+2. RATE PROVIDER IMPLIES WEIGHTED PHASE ACCURACY
+
+The determinant limit supplies, for all sufficiently large n,
+  n^12 |z-r_n| <= 121.
+For k>=1, (k+1)! <= (k+1)^(k+1) <= 2^((k+1)^2) <= n_k^4,
+using k+1<=2^(k+1) and (k+1)^2<=4k^2.
+Since n_k>=k, eventually
+  (k+1)|A_k-k! z|
+     = (k+1)! |r_(n_k)-z|
+     <= 121/n_k^8 <= 1/8.
+The new source derives this eventual inequality from DeterminantRate,
+rather than placing rationality-specific phase coherence in a provider.
+
+3. RATIONALITY IMPLIES FAILURE OF FSD7
+
+If z=u/v is rational, then for every k>=v, k! z is an integer.
+For sufficiently large k the weighted approximation in section 2
+therefore gives an integer b=k!z with
+  (k+1)|A_k-b| <= 1/8 < 1/4.
+This contradicts cofinal FSD7. Hence the determinant rate and FSD7
+imply irrationality of the actual zeta value.
+This direction uses no primes, GRH, AHVRPNT, or HVR.
+
+4. CONVERSE: FACTORIAL LOCKING
+
+In fact FSD7 is necessary under the same determinant rate.
+If FSD7 fails, there is N such that for each k>=N an integer b_k
+satisfies
+  (k+1)|A_k-b_k| < 1/4.
+Combining with section 2 and enlarging N gives
+  (k+1)|k!z-b_k| <= 3/8.
+Let e_k=k!z-b_k. Then the integer difference obeys
+  b_(k+1)-(k+1)b_k = (k+1)e_k-e_(k+1).
+Its absolute value is <=3/8+3/[8(k+2)] < 1.
+An integer strictly between -1 and 1 is zero, so
+  b_(k+1)=(k+1)b_k  for every k>=N.
+It follows that b_k/k! = b_N/N! for all k>=N.
+The error bound yields
+  |z-b_N/N!| = |e_k|/k! <= 3/[8(k+1)k!] -> 0.
+Thus z=b_N/N! is rational.
+
+B-Tier equivalence under the determinant rate:
+  Irrational(zetaSeven) <=> CofinalFactorialSeparation.
+This is a new elementary route with one analytical determinant provider
+and an exact arithmetic frontier. It does NOT prove that frontier.
+The equivalence is a reformulation of the open special-value problem,
+not evidence that the irrationality theorem has been established.
+No finite sample of the modular inequality proves cofinality.
+
+5. INTERMEDIATE-DENOMINATOR ADMISSION WITHOUT PRIME SUMS
+
+The previous von Mangoldt route uses X_m=2^(11m) and L_m=log(2X_m).
+If z is rational, h_m=floor(sqrt m)! is eventually divisible by
+its denominator, so alpha_m is at distance
+   delta_m=2^(-12m+o(m))
+from an integer. In particular |delta_m| X_m -> 0.
+
+Suppose for cofinally many m there is a reduced fraction b/d with
+ L_m^10 <= d <= X_m/L_m^10,
+ |alpha_m-b/d| <= 1/d^2.
+Eventually d>=3, and since b/d is reduced with d>1, it is at least
+1/d away from every integer. The triangle inequality gives
+  |alpha_m-b/d| >= 1/d-|delta_m| > 1/(2d)>1/d^2
+for large m. Contradiction. Thus the intermediate-denominator
+certificate directly implies irrationality, without requiring the
+classical Vaughan estimate. The certificate is still open.
+This section is an alternative B-Tier route, not a claim that the
+continued-fraction argument has been Lean-formalized in this module.
+
+6. REUSE OF VON MANGOLDT AND PRIOR RECEIVERS
+
+The master retains actual q_m,a_m,X_m from ZetaOddExceptionalPhase.
+One sufficient cofinal admission is
+  |S_Lambda(X_m,alpha_m)| <= X_m/4,
+  |mu(q_m)/phi(q_m)| <= 1/8,
+on the same cofinal indices.
+The triangle inequality then gives Y_m<=3/8<1/2.
+The new Lean theorem exclusion_of_vonMangoldtSaving derives
+CofinalExceptionalExclusion from this input.
+The previously compiled rationality-coherence receiver supplies
+irrationality under its explicit CoherenceProviders.
+
+The standard Vaughan bound, under a reduced b/d approximant
+with |alpha-b/d|<=d^(-2), is
+  |S_Lambda(X,alpha)| << (X/sqrt(d)+X^(4/5)+sqrt(X*d))log^4(2X).
+In the above denominator window the normalized sum tends to zero
+cofinally. Also d<=q_m: if b/d and a_m/q_m are unequal,
+their difference is >=1/(d q_m); comparison with 1/d^2 gives
+d<=q_m. If equal, reduction gives d=q_m.
+Consequently the principal correction tends to zero too.
+This gives a second sufficient use of the intermediate-denominator
+admission, subject to the classical estimate. No new proof of
+Vaughan's estimate or its formal Lean import is asserted.
+
+7. MASTER ALTERNATIVES AND EXACT STATUS
+
+ClosureRoute is a proposition with the following separate constructors:
+  factorial: DeterminantRate + CofinalFactorialSeparation;
+  vonMangoldt: CoherenceProviders + CofinalVonMangoldtSaving;
+  exceptional: CoherenceProviders + CofinalExceptionalExclusion;
+  grh: CoherenceProviders + GRHSpecializedMeanSquare
+       + CofinalMeanSquareDominance;
+  circle: actual R + CircleProviders R
+       + CofinalSubexponential(mixedCircleEnergy R).
+
+ZETA7_SOFT_A_TIER_MASTER derives Irrational zetaSeven from any one
+inhabited route. The structure does not require the other routes,
+and supplies no inhabitant of a new arithmetic admission.
+The first route is particularly clean: no AHVR, GRH, HVR, GP or
+prime-power asymptotic remains in its explicit assumptions.
+The previous AHVR/AHVRPNT A-Tierable register remains available for
+the arithmetic and spectral routes without reclassifying the
+historical conditional assumptions as unconditional theorems.
+
+Native work evidence retained at the exact historical revisions:
+  Circle receiver: 562aa6cc11256221d4043aa887069b24ef57b9fb,
+  run 47596513561, job 145914696217, worker leaner-e-02, exit 0.
+  https://github.com/randogelist/test/actions/runs/47596513561/job/145914696217
+  Exceptional-phase receiver: 830d2d865205cd38997bdbdcca26a410a06ab346,
+  run 47598885061, job 145922323061, worker leaner-e-02, exit 0.
+  https://github.com/randogelist/test/actions/runs/47598885061/job/145922323061
+
+The new master module is not covered by those previous passes.
+No local Lean/Lake/kernel audit or hashing was performed.
+The explicit new compilation target is +ZetaOddSoftMaster:leanArts.
+Native execution requires the user's exact worker assignment.
+No final certification, database admission or binary publication.
