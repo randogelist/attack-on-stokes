@@ -1,5 +1,43 @@
 # Attack on Primes
 
+## Prime-root theorem and density
+
+For `F(p) = Nat.minFac (2^p - 1)` on odd primes, a root is an odd prime
+with no predecessor under F. The package now includes:
+
+- [PrimeRootDecomposition.lean](PrimeRootDecomposition.lean): every odd
+  prime has a unique root and chain depth; distinct root chains are disjoint
+  and infinite. This module has a matching native worker-11 pass.
+- [PrimeRootInfinitude.lean](PrimeRootInfinitude.lean): the exact predecessor
+  test and an elementary finite-product proof of infinitely many roots.
+- [PrimeRootDensity.lean](PrimeRootDensity.lean): the exact counting
+  partition, a proved Chebyshev denominator bound, and relative density one
+  from an explicitly stated quantitative nonroot counting bound.
+- [PrimeRootSieveReduction.lean](PrimeRootSieveReduction.lean): an
+  unconditional finite reduction of nonroot counting to linear-form prime
+  pairs and small predecessors.
+
+The structural bijection is `PrimeRoot × ℕ ≃ OddPrime`. The density claim
+is `rootCount X / oddPrimeCount X → 1`, with real-valued division. Its Lean
+endpoint currently requires `NonrootSieveCountingBound`; that proposition
+is not supplied as an axiom or a proved fact. The classical uniform sieve
+input still needs a formal proof. None of the new generic results requires
+the fixed-record seed-primality axiom.
+
+[PRIME_ROOT_THEOREM.md](PRIME_ROOT_THEOREM.md) gives the definitions,
+theorem interfaces, proof arguments, primary analytic reference, and precise
+formalization boundary. The combined native target is
+`+PrimeRootWorkCheck:leanArts`.
+
+**Combined native work pass confirmed** at source
+`acd8b72d54c21756f0bad28aff9e46cda2dfb06f`: worker 11 recorded build exit 0
+on 6 December 2026 at 21:01:45 UTC. The infinitude, density, and finite
+reduction modules were actually compiled. All 23 axiom reports contain
+only `propext`, `Classical.choice`, and `Quot.sound`; the density input
+remains an explicit theorem argument. See
+[PRIME_ROOT_NATIVE_RESULT.json](PRIME_ROOT_NATIVE_RESULT.json) for the exact
+request, source, target, job, signatures, and retained earlier attempts.
+
 ## Selected integer and theorem
 
 Define
@@ -81,7 +119,12 @@ Package directory: `attack-on-primes`.
 | Target | Scope |
 | --- | --- |
 | `+PrimeSeedPrimalityWorkCheck:leanArts` | The unconditional prime theorem and its axiom report |
-| `+PrimeSeedWorkCheck:leanArts` | All endpoints and their axiom reports |
+| `+PrimeSeedWorkCheck:leanArts` | Seed-primality and admissibility endpoints and their axiom reports |
+| `+PrimeRootDecompositionWorkCheck:leanArts` | Unique root/depth decomposition and disjoint infinite chains |
+| `+PrimeRootInfinitudeWorkCheck:leanArts` | Exact predecessor test and infinitely many roots |
+| `+PrimeRootDensityWorkCheck:leanArts` | Counting partition, Chebyshev bound, and conditional density endpoints |
+| `+PrimeRootSieveReductionWorkCheck:leanArts` | Unconditional finite reduction to prime pairs |
+| `+PrimeRootWorkCheck:leanArts` | Combined prime-root package and theorem-level axiom reports |
 
 The package pins Lean `leanprover/lean4:v4.33.0` and mathlib
 `db584cd6d46c92f209a44c0f1c829460d327499d`. Its dependency manifest retains the
