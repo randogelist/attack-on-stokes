@@ -21,7 +21,12 @@
     "marker_scope": "SOURCE_BRIDGE_BUILT only, unless stronger matching evidence is separately recorded",
     "edge_loop_completed_before_bridge_construction": true,
     "bridge_loop_completed": true,
-    "edge_loop_policy": "Within each dependency batch, publish/read back and submit all selected edges before constructing any bridge in that batch"
+    "edge_loop_policy": "Within each dependency batch, publish/read back and submit all selected edges before constructing any bridge in that batch",
+    "paired_request_modes": [
+      "Distinct edge targets on E01 and E02",
+      "One identical bridge target on E01 and E02 with distinct immutable request IDs"
+    ],
+    "production_dual_compiler_certification": false
   },
   "edge_source": "01885b3a39c1045c07908e3595d560b7e72ac2e8",
   "edges": [
@@ -159,6 +164,34 @@
       "target": "+Zeta7Spine.PolynomialMomentFunctional:leanArts",
       "worker": "leaner-e-02",
       "scheduler_commit": "cda153af0705bbd39a6c754afdbc6c73fe8aa4af",
+      "state": "SUBMITTED",
+      "execution": "UNKNOWN",
+      "result": "UNKNOWN",
+      "source_readback": "EXACT",
+      "request_readback": "EXACT"
+    },
+    {
+      "id": "zeta7-spine-e11-3bb9990a-w01-r1",
+      "edge": "E11",
+      "module": "CofinalLogMargin",
+      "source": "3bb9990a327dea41e41aeb8d1b65718b4531193c",
+      "target": "+Zeta7Spine.CofinalLogMargin:leanArts",
+      "worker": "leaner-e-01",
+      "scheduler_commit": "9a2cd21fcfdde3230ae01e8f8daba3b767863f31",
+      "state": "SUBMITTED",
+      "execution": "UNKNOWN",
+      "result": "UNKNOWN",
+      "source_readback": "EXACT",
+      "request_readback": "EXACT"
+    },
+    {
+      "id": "zeta7-spine-e12-3bb9990a-w02-r1",
+      "edge": "E12",
+      "module": "RecoveryRateBudget",
+      "source": "3bb9990a327dea41e41aeb8d1b65718b4531193c",
+      "target": "+Zeta7Spine.RecoveryRateBudget:leanArts",
+      "worker": "leaner-e-02",
+      "scheduler_commit": "9a2cd21fcfdde3230ae01e8f8daba3b767863f31",
       "state": "SUBMITTED",
       "execution": "UNKNOWN",
       "result": "UNKNOWN",
@@ -449,6 +482,67 @@
         "source_readback": "EXACT",
         "request_readback": "EXACT"
       }
+    },
+    {
+      "id": "B11",
+      "module": "RecoveryClosureBridge",
+      "prerequisites": [
+        "E11",
+        "E12",
+        "B01",
+        "B06"
+      ],
+      "state": "SOURCE_BUILT_PUBLISHED_EXACT_READBACK",
+      "native_result": "UNKNOWN",
+      "prerequisite_source_commit": "3bb9990a327dea41e41aeb8d1b65718b4531193c",
+      "prerequisite_source_gate": "ALL_ENDPOINTS_EXACT_READBACK_AND_EDGE_PAIR_SUBMITTED_BEFORE_CONSTRUCTION",
+      "source_commit": "cee31586d2ebd0d418ff5ee5d9811bd15d3f482b",
+      "marker": "!=!",
+      "request": {
+        "id": "zeta7-spine-b11-cee31586-w01-r1",
+        "bridge": "B11",
+        "module": "RecoveryClosureBridge",
+        "source": "cee31586d2ebd0d418ff5ee5d9811bd15d3f482b",
+        "target": "+Zeta7Spine.RecoveryClosureBridge:leanArts",
+        "worker": "leaner-e-01",
+        "scheduler_commit": "4d8ac9cebf6b312998c534c25045edf81660306a",
+        "state": "SUBMITTED",
+        "execution": "UNKNOWN",
+        "result": "UNKNOWN",
+        "source_readback": "EXACT",
+        "request_readback": "EXACT"
+      },
+      "dual_requests": [
+        {
+          "id": "zeta7-spine-b11-cee31586-w01-r1",
+          "bridge": "B11",
+          "module": "RecoveryClosureBridge",
+          "source": "cee31586d2ebd0d418ff5ee5d9811bd15d3f482b",
+          "target": "+Zeta7Spine.RecoveryClosureBridge:leanArts",
+          "worker": "leaner-e-01",
+          "scheduler_commit": "4d8ac9cebf6b312998c534c25045edf81660306a",
+          "state": "SUBMITTED",
+          "execution": "UNKNOWN",
+          "result": "UNKNOWN",
+          "source_readback": "EXACT",
+          "request_readback": "EXACT"
+        },
+        {
+          "id": "zeta7-spine-b11-cee31586-w02-r1",
+          "bridge": "B11",
+          "module": "RecoveryClosureBridge",
+          "source": "cee31586d2ebd0d418ff5ee5d9811bd15d3f482b",
+          "target": "+Zeta7Spine.RecoveryClosureBridge:leanArts",
+          "worker": "leaner-e-02",
+          "scheduler_commit": "4d8ac9cebf6b312998c534c25045edf81660306a",
+          "state": "SUBMITTED",
+          "execution": "UNKNOWN",
+          "result": "UNKNOWN",
+          "source_readback": "EXACT",
+          "request_readback": "EXACT"
+        }
+      ],
+      "dual_request_semantics": "One identical source-bound target requested independently on assigned E01 and E02; no execution overlap or production certification inferred"
     }
   ],
   "open_supplies": [
@@ -456,14 +550,20 @@
     "Eventual analytic bound for the normalized moment determinant times the large-prime factor",
     "Actual canonical denominator split into the intended small-prime and large-prime factors",
     "Cofinal exact small-prime square budgets, including growing filter-prime content and the remaining moving prime range",
-    "For the separate fixed-one-pole route: unbounded reduced-endpoint denominator ratio (b+d)/(bc-ad), or another proof of exclusion for every rational candidate"
+    "For the separate fixed-one-pole route: unbounded reduced-endpoint denominator ratio (b+d)/(bc-ad), or another proof of exclusion for every rational candidate",
+    "For B11: actual normalized small-factor readout with multiplier at most 333/400+o(1), upper error o(1), and cofinal defect bound below 25493/59940",
+    "For B11: arbitrary-slack analytic bound at A0=25493/72000; it is not inferred from the old fixed-loss estimate",
+    "For the separate Euler adjacent route: unbounded A0*g1/abs(resultant), equivalently unbounded inverse-Gram growth divided by actual reduced denominator",
+    "For the separate reciprocal-seventh route: cofinal reduced denominator q_n=o(n^12), or residual u_p=o(p^5) along good primes",
+    "Formal adapters for the new common-measure, Christoffel, prime-dilation, and phase-provider paper identities",
+    "Euler witness search must leave the fixed/sublinear-order regime when J grows; no sufficiency at linear order or bounded-J obstruction is established"
   ],
   "evidence": {
     "native_results": "UNKNOWN",
     "final_certification": "NOT_ESTABLISHED",
     "database_admission": "NOT_ESTABLISHED",
     "irrationality_of_zeta7": "NOT_ESTABLISHED",
-    "static_inspection": "FULL_PROOF_BODIES_AND_EXACT_PINNED_APIS_REVIEWED; ALL_20_SOURCE_IMPORTS_MATCH; NO_OMITTED_PROOF_TOKENS",
+    "static_inspection": "FULL_NEW_PROOF_BODIES_AND_EXACT_PINNED_APIS_REVIEWED; ALL_23_SOURCE_IMPORTS_MATCH; NO_OMITTED_PROOF_TOKENS",
     "source_endpoint_existence": "EXACT_PUBLISHED_READBACK",
     "native_runtime_access": "NO_CONNECTED_AUTHENTICATED_ASSISTANT_ENDPOINT",
     "ci_state_reads": 0,
@@ -472,7 +572,37 @@
     "paper_uniqueness": "FIXED_FAMILY_PAPER_THEOREM; NOT_NATIVE_FORMAL_EVIDENCE",
     "paper_one_pole_width": "EXACT_WIDTH_INCREMENT_WITNESS_SEED_AND_RESULTANT_IDENTITIES; NOT_NATIVE_FORMAL_EVIDENCE",
     "one_pole_cofinal_supply": "COFINAL_ENCLOSURE_WIDTHS_ON_PAPER; DENOMINATOR_RATIO_GROWTH_NOT_ESTABLISHED",
-    "single_rational_seed_packets": "PAPER_COROLLARY: LOWER_AND_UPPER_GENERATED_RATIONAL_TARGETS_HAVE_EXACT_ZERO_NUMERATOR_CERTIFICATES; NOT_ALL_RATIONAL_EXCLUSION"
+    "single_rational_seed_packets": "PAPER_COROLLARY: LOWER_AND_UPPER_GENERATED_RATIONAL_TARGETS_HAVE_EXACT_ZERO_NUMERATOR_CERTIFICATES; NOT_ALL_RATIONAL_EXCLUSION",
+    "source_counts": {
+      "edges": 12,
+      "bridges": 11,
+      "modules": 23,
+      "immutable_requests": 24,
+      "same_push_pairs": 12
+    },
+    "new_recovery_closure": "SOURCE_BUILT_EXACT_READBACK_AND_DUAL_SUBMITTED; NATIVE_RESULT_UNKNOWN",
+    "paper_cross_inference": "COMMON_FIXED_GAUSSIAN_LAW; EXACT_HARMONIC_POLE_IDENTITY; EULER_CONTENT_RESULTANT_CHECKER; RECIPROCAL_SEVENTH_ERROR_LIMIT_120_AND_PRIME_DILATION; NOT_NATIVE_FORMAL_EVIDENCE",
+    "reciprocal_seventh_content_supply": "NOT_ESTABLISHED: residual u_p=o(p^5) remains an arithmetic provider",
+    "existing_euler_native_record": {
+      "record_source": "1996e8f8a15a0b1aab31dca3522e6bcfd9547bcf",
+      "path": "attack-on-zeta/calibration/ZETA7_EULER_VARIATIONAL_CONSTRUCTION.json",
+      "executed_source": "e69c4083e092def1318ac7479bf0061af504f8cb",
+      "request_id": "zeta7-ax02-variational-e69c4083-e07-r1",
+      "worker": "leaner-e-07",
+      "target": "+OddZetaConditional.Zeta7EulerVariationalWorkCheck:leanArts",
+      "reported_result": "NATIVE_WORK_PASS",
+      "scope": "READ_ONLY_COMPARISON_OF_PUBLISHED_RECORD; DOES_NOT_PROMOTE_THIS_SPINE_OR_NEW_PAPER_IDENTITIES"
+    },
+    "concurrent_euler_cross_source": {
+      "source": "53199140f5c9db2f8189b155076d120b2cbd58f0",
+      "scope": "PAPER_OBSTRUCTION_FOR_J_TO_INFINITY_AND_m_o_J; EXACT_PRIMITIVE_STATISTIC_MATCH; NO_NEW_NATIVE_PASS",
+      "sublinear_lower_rate": "(4/3)*log(2)",
+      "conditional_ahvr_lower_rate": "7/2-log(2)",
+      "unexcluded": [
+        "bounded J with m tending to infinity",
+        "m comparable to J or larger"
+      ]
+    }
   },
   "submission_pairs": [
     {
@@ -604,9 +734,34 @@
         "zeta7-spine-b09-6094f482-w01-r1",
         "zeta7-spine-b10-6094f482-w02-r1"
       ]
+    },
+    {
+      "pair": 11,
+      "kind": "EDGES",
+      "nodes": [
+        "E11",
+        "E12"
+      ],
+      "scheduler_commit": "9a2cd21fcfdde3230ae01e8f8daba3b767863f31",
+      "requests": [
+        "zeta7-spine-e11-3bb9990a-w01-r1",
+        "zeta7-spine-e12-3bb9990a-w02-r1"
+      ]
+    },
+    {
+      "pair": 12,
+      "kind": "DUAL_BRIDGE",
+      "nodes": [
+        "B11"
+      ],
+      "scheduler_commit": "4d8ac9cebf6b312998c534c25045edf81660306a",
+      "requests": [
+        "zeta7-spine-b11-cee31586-w01-r1",
+        "zeta7-spine-b11-cee31586-w02-r1"
+      ]
     }
   ],
-  "all_modules_source_revision": "6094f482c569d63ac12ada7749e52b235daa2064",
+  "all_modules_source_revision": "cee31586d2ebd0d418ff5ee5d9811bd15d3f482b",
   "static_import_graph": [
     {
       "module": "ActualMomentCertificate",
@@ -628,6 +783,15 @@
     {
       "module": "CanonicalNormalization",
       "local_imports": [],
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
+    },
+    {
+      "module": "CofinalLogMargin",
+      "local_imports": [
+        "FactorBudget"
+      ],
       "omitted_proof_tokens": [],
       "static_match": true,
       "dependencies_exist": true
@@ -748,6 +912,25 @@
       "dependencies_exist": true
     },
     {
+      "module": "RecoveryClosureBridge",
+      "local_imports": [
+        "CofinalLogMargin",
+        "RecoveryRateBudget",
+        "PolynomialBridge",
+        "NormalizedCofinalBridge"
+      ],
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
+    },
+    {
+      "module": "RecoveryRateBudget",
+      "local_imports": [],
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
+    },
+    {
       "module": "SquareBudget",
       "local_imports": [],
       "omitted_proof_tokens": [],
@@ -817,6 +1000,18 @@
         "B10 !=!"
       ],
       "native_results": "UNKNOWN"
+    },
+    {
+      "batch": 5,
+      "scope": "General strict recovery margin; actual canonical zeta-seven closure without the legacy square-budget restriction; cross-inference with Euler-Hankel and reciprocal-seventh families",
+      "edge_source": "3bb9990a327dea41e41aeb8d1b65718b4531193c",
+      "edge_loop_completed": true,
+      "bridge_source": "cee31586d2ebd0d418ff5ee5d9811bd15d3f482b",
+      "bridge_loop_completed": true,
+      "source_markers": [
+        "B11 !=!"
+      ],
+      "native_results": "UNKNOWN"
     }
   ],
   "constructed_supplies": [
@@ -828,7 +1023,10 @@
     "Positive shifted-square integral from positive mass on every positive interval, nonzero polynomial and integrability",
     "Finite rational quadratic value and exact reduced-integer-numerator sign equivalence",
     "Rational-seed exclusion receiver deriving its square identity from monomial realization",
-    "Actual one-pole moment formulas and literal pole-two parameter-one certificate value -5/12, reduced numerator -5"
+    "Actual one-pole moment formulas and literal pole-two parameter-one certificate value -5/12, reduced numerator -5",
+    "Cofinal strict-log-margin edge with arbitrary-slack analytic decay, source prepared and submitted",
+    "Cofinal recovery-rate margin edge with exact threshold 25493/59940, source prepared and submitted",
+    "Actual canonical moment recovery closure constructing the integer polynomial internally, source prepared and dual-submitted; explicit analytic and arithmetic providers retained"
   ],
   "paper_derivations": [
     {
@@ -862,6 +1060,29 @@
       "scope": "Exact one-pole rational enclosure endpoints, widths and improvements; explicit orthogonal-polynomial witnesses; rational probability law; dyadic cofinal width supply; pointwise integer tests and termination boundary; primitive content/resultant arithmetic condition; canonical paired endpoint witness packets from one rational seed",
       "evidence": "PAPER_DERIVATION_AND_INDEPENDENT_REVIEW",
       "formalized": false
+    },
+    {
+      "path": "Zeta7Spine/EULER_BERNOULLI_GAMMA_CONTENT_CROSS.md",
+      "source_revision_binding": "Containing commit of this ledger",
+      "scope": "Fixed Gamma/Gaussian transform; actual Bernoulli and harmonic-pole identities; strict positivity; Euler primitive-content/resultant and inverse-Gram frontier",
+      "evidence": "PAPER_DERIVATION_AND_INDEPENDENT_REVIEW",
+      "formalized": false
+    },
+    {
+      "path": "Zeta7Spine/RECIPROCAL_SEVENTH_CHRISTOFFEL_CROSS.md",
+      "source_revision_binding": "Containing commit of this ledger",
+      "scope": "Exact actual-family Christoffel error, limit 120 at order n^-12, p^7 denominator factor outside 2 and 127, finite rational certificates, conditional PhaseData 3",
+      "evidence": "PAPER_DERIVATION_AND_INDEPENDENT_REVIEW",
+      "formalized": false
+    },
+    {
+      "path": "Zeta7Spine/THREE_MEASURES_AND_WEIGHT_RAISING.md",
+      "source_revision_binding": "Containing commit of this ledger",
+      "scope": "All three exact readouts on one fixed probability law; rational measure tilt; endpoint versus exterior evaluation; explicit higher-odd-zeta weight-raising adapter; exact cross-receiver and primitive-minor/resultant statistic; supported sublinear-degree Euler obstruction and its conditional AHVR strengthening",
+      "evidence": "PAPER_DERIVATION_AND_INDEPENDENT_REVIEW",
+      "formalized": false,
+      "prerequisite_paper_source": "61290e558cd3df4d74e52a5c48e009181530e5ff",
+      "prerequisite_publication_gate": "BOTH_INPUT_NOTES_EXACT_READBACK_BEFORE_SYNTHESIS_PUBLICATION"
     }
   ]
 }

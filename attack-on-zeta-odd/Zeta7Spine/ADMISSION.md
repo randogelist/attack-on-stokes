@@ -4,12 +4,15 @@ Branch: main
 Target: B-Tier
 
 The spine implements dual concurrent intermediate submission: distinct
-modules are paired on workers 01 and 02 in one scheduler push. Within each
+immutable requests are paired on workers 01 and 02 in one scheduler push.
+An edge pair checks separate modules; the newest bridge pair requests the
+same source-bound target on both assigned workers. Within each
 dependency batch, all selected edges are published, read back, and submitted
 before bridge construction begins. Every bridge is constructed only after
 all its prerequisite source endpoints exist at an exact published revision.
-The current record contains ten edges, ten bridges and twenty immutable
-requests across ten same-push pairs. Native execution/results are UNKNOWN.
+The current record contains twelve edges, eleven bridges and twenty-four
+immutable requests across twelve same-push pairs. Its twenty-three modules
+are present in the aggregator. Native execution/results are UNKNOWN.
 
 ## Dependency graph
 
@@ -38,7 +41,8 @@ flowchart TD
 | B03 | ZetaSevenBridge | zeta7_irrational_of_cofinal_square_budgets |
 | B04 | DenominatorBridge | denominator_lower_bound_of_square_budget |
 
-Each edge imports Mathlib only. B01 imports E01/E02; B02 imports E03/E04;
+In this initial four-edge batch, each edge imports Mathlib only.
+B01 imports E01/E02; B02 imports E03/E04;
 B03 and B04 each import B01/B02. Namespaces are `Zeta7Spine.<Module>`.
 
 ## Mathematical interfaces
@@ -435,3 +439,161 @@ is added by this continuation. The existing twenty requests retain their
 original bindings and UNKNOWN execution and result states. No negative
 actual witness packet, final certification, or irrationality conclusion
 is claimed.
+
+
+
+## Cross-inference and the general recovery closure
+
+The new mathematical comparisons are recorded in
+[EULER_BERNOULLI_GAMMA_CONTENT_CROSS.md](EULER_BERNOULLI_GAMMA_CONTENT_CROSS.md),
+[RECIPROCAL_SEVENTH_CHRISTOFFEL_CROSS.md](RECIPROCAL_SEVENTH_CHRISTOFFEL_CROSS.md),
+and [THREE_MEASURES_AND_WEIGHT_RAISING.md](THREE_MEASURES_AND_WEIGHT_RAISING.md).
+They have independent paper reviews. Their analytic and arithmetic adapters
+are not asserted to be compiled Lean declarations.
+
+### Completed source edge loop
+
+The two independent scalar edges were published and read back exactly at
+3bb9990a327dea41e41aeb8d1b65718b4531193c. They were then submitted together
+at scheduler revision 9a2cd21fcfdde3230ae01e8f8daba3b767863f31.
+
+| Node | Source module | Immutable request | Worker |
+|---|---|---|---|
+| E11 | CofinalLogMargin | zeta7-spine-e11-3bb9990a-w01-r1 | leaner-e-01 |
+| E12 | RecoveryRateBudget | zeta7-spine-e12-3bb9990a-w02-r1 | leaner-e-02 |
+
+E11 intersects an arbitrary-slack eventual analytic estimate with a single
+cofinal strict logarithmic denominator margin. E12 turns the actual normalized
+recovery readout and a cofinal defect bound into that strict cost margin.
+The exact constant relation is
+\[
+\frac{333}{400}\frac{25493}{59940}=\frac{25493}{72000}.
+\]
+
+Both submissions are SUBMITTED, with execution UNKNOWN and result UNKNOWN.
+
+### Completed source bridge loop: B11 !=!
+
+Only after both edge source/request readbacks was
+[RecoveryClosureBridge.lean](RecoveryClosureBridge.lean) constructed.
+It was published and read back exactly at
+cee31586d2ebd0d418ff5ee5d9811bd15d3f482b.
+
+Its endpoint is
+\[
+\texttt{zeta7\_irrational\_of\_constructed\_moment\_recovery}.
+\]
+It constructs the canonically cleared integer moment polynomial and concludes
+\[
+\operatorname{Irrational}((\operatorname{riemannZeta}(7:\mathbb C)).\mathrm{re})
+\]
+from its explicit providers. In addition to degree, raw moment positivity,
+and the actual canonical large/small denominator split, these include
+\[
+\log f_k\le-(25493/72000-\varepsilon)k^2
+\]
+eventually for every positive epsilon, where f is the normalized actual
+moment evaluation times the large factor, and
+\[
+\frac{\log L_{\rm small}(k)}{k^2}
+=a_k\log q_k(1-\eta_k)+e_k
+\]
+eventually, with a_k <= 333/400 + epsilon and e_k <= epsilon eventually.
+A single cofinal supply
+\[
+0\le\log q_k(1-\eta_k)\le w<25493/59940
+\]
+then gives the contraction.
+
+The positive-index selection is explicit before multiplying the normalized
+cost by k^2. The bridge uses the general polynomial-contraction receiver,
+without imposing the legacy square budget. The new arbitrary-slack analytic
+estimate is not inferred from the old fixed-loss estimate. Identifying q,
+eta, a and e with the actual retained arithmetic remains a provider obligation.
+
+The same bridge was dual-submitted in scheduler revision
+4d8ac9cebf6b312998c534c25045edf81660306a:
+
+| Request | Worker | Exact target | Evidence |
+|---|---|---|---|
+| zeta7-spine-b11-cee31586-w01-r1 | leaner-e-01 | +Zeta7Spine.RecoveryClosureBridge:leanArts | SUBMITTED; execution/result UNKNOWN |
+| zeta7-spine-b11-cee31586-w02-r1 | leaner-e-02 | +Zeta7Spine.RecoveryClosureBridge:leanArts | SUBMITTED; execution/result UNKNOWN |
+
+Both immutable requests were read back exactly. The marker !=! records
+source construction, publication and readback. It does not record native
+success, simultaneous execution, production dual certification, database
+admission, or an irrationality witness.
+
+### Exact mathematical cross-inferences
+
+All three moment constructions admit exact readouts on the same fixed
+probability law:
+\[
+S=\frac12\sum_{a=1}^{16}G_a^2,\qquad
+\mathbb P(N=n)=\frac6{\pi^2n^2},\qquad S\perp N,\qquad
+T=(S/(2\pi N))^2.
+\]
+The Bernoulli functional is (7/12) E[R(T)]. The Euler and harmonic
+readouts use respectively 1/(S(1+exp(-S))) and 1/(S(1-exp(-S))).
+The common law supplies exact analytic identities and positive Gram forms;
+the finite approximation spaces and rational denominator data stay distinct.
+Multiplication by T raises an Euler readout from weight seven to weight
+nine, with coefficient 17/18. The general weight-raising formula is given
+in the synthesis note, without asserting an arithmetic independence theorem.
+
+For the reciprocal-seventh harmonic determinant's actual rational root r_n,
+the new paper proof gives
+\[
+n^{12}(\zeta(7)-r_n)\longrightarrow120,
+\]
+with explicit strict rational upper and lower bounds. For every odd prime
+p other than 127,
+\[
+\operatorname{den}(r_p)=p^7u_p,\qquad p\nmid u_p.
+\]
+The unresolved sufficient arithmetic target is u_p=o(p^5) along primes
+tending to infinity. The finite rational certificate B*q_n*U_n <= 1 excludes
+all rational denominators at most B; it does not supply certificates for
+unbounded B by itself.
+
+For the distinct Euler route, the adjacent admission is exactly the
+unboundedness of A_0*g_1/abs(Res(P_0,P_1)), or equivalently of inverse-Gram
+growth divided by the actual reduced next-root denominator. This is a
+precise content/resultant target. It is not a content estimate.
+
+The standing principal AHVR estimate supplies the eventual prime intervals
+needed by the PhaseData 3 interface. Together with an exact finite-prefix
+prime provider, the new reciprocal-seventh error bound constructs its phase
+data on paper. CircleRealization, JensenInput and HVRMixedPacket remain
+separate. Near-principal phase rounding is compatible with a hypothetical
+rational target and yields no contradiction alone.
+
+### Evidence retained from the separate Euler route
+
+At inspected project source 1996e8f8a15a0b1aab31dca3522e6bcfd9547bcf,
+the checked-in Euler variational record reports a native work pass at
+executed source e69c4083e092def1318ac7479bf0061af504f8cb, request
+zeta7-ax02-variational-e69c4083-e07-r1, worker leaner-e-07, target
++OddZetaConditional.Zeta7EulerVariationalWorkCheck:leanArts.
+That is evidence for its own actual Euler variational construction and
+ordinary conditional receiver. It does not promote the twenty-four
+Zeta7Spine requests or the new paper adapters.
+
+This batch adds two edges, one bridge and four immutable requests.
+All previous bindings are preserved. No local Lean/Lake/kernel execution,
+runtime polling, explicit hashing, goal change, or provider-pin change
+was performed.
+
+### Concurrent Euler degree obstruction and exact receiver transfer
+
+The separately published paper proofs at
+53199140f5c9db2f8189b155076d120b2cbd58f0 show that along every path
+J tending to infinity with m=o(J), the lower exponential rate of the
+actual adjacent budget q_next*delta is at least (4/3)*log(2)>0.
+These paths cannot supply cofinal adjacent witnesses. A separately supplied
+principal AHVR prime asymptotic strengthens that lower rate to 7/2-log(2).
+Bounded J with growing m, and order comparable to J or larger, remain open.
+The synthesis identifies the primitive-minor statistic exp(G) exactly with
+the resultant statistic A_0*g_1/abs(Res)=1/(q_next*delta), and maps each
+actual adjacent certificate to the degree-one integer polynomial
+q_next*X-p_next. These are paper transfers; no new native result is inferred.
