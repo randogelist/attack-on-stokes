@@ -81,6 +81,7 @@ globs = [
   "Frontdoor.IntegerWitness",
   "Frontdoor.InteriorWeightEdge",
   "Frontdoor.LocalizationEdge",
+  "Frontdoor.NativeArithmetic",
   "Frontdoor.PerfectCardinality",
   "Frontdoor.PrefixEdge",
   "Frontdoor.ProjectAssembly",
@@ -90,5 +91,6 @@ globs = [
   "Frontdoor.RoundingErrorEdge",
   "Frontdoor.ScaleBalanceEdge",
   "Frontdoor.ScaleLimitEdge",
+  "Frontdoor.VariableTailEdge",
   "Frontdoor.WeightAdmissionEdge",
 ]
