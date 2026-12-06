@@ -1,0 +1,30 @@
+{
+  "schema": "native-import-link-v1",
+  "classification": "PREPARED_PENDING_NATIVE_OLEAN_MIRROR",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "langlands-assembly",
+  "umbrella_import": "LanglandsAssembly.NativeImports",
+  "specific_import": "LanglandsAssembly.NativeImports.ExactMaster",
+  "implementation_import": "LanglandsAssembly.PLSIAxiomaticMaster",
+  "parameterized": true,
+  "strict_roots": [
+    "LanglandsAssembly.NativeImports.EXACT_MASTER_FORMAL_PROPERTIES",
+    "LanglandsAssembly.NativeImports.EXACT_MASTER_GLOBAL_CONSERVATION",
+    "LanglandsAssembly.NativeImports.EXACT_MASTER_FINITE_ARITHMETIC_BOUND",
+    "LanglandsAssembly.NativeImports.EXACT_MASTER_AHVRPNT_EXHAUSTION",
+    "LanglandsAssembly.NativeImports.EXACT_MASTER_GLOBAL_LOCAL_CONSERVATION"
+  ],
+  "selected_package_not_reexported": "LanglandsAssembly.SoftATierExactPLSIMasterClosure.exactMasterBridgePackage",
+  "workcheck_target": "+LanglandsAssembly.NativeImports.ExactMasterWorkCheck:leanArts",
+  "mirror_manifest": "endpoints/native-imports/mirrors/exact-master.json",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "project_axioms_permitted": false,
+  "native_result_observed": false,
+  "source_free_mirror_observed": false,
+  "final_certification": false
+}
