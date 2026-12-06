@@ -1,0 +1,55 @@
+{
+  "schema": "zeta-residue-native-work-observations-v1",
+  "classification": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "observations": [
+    {
+      "state": "FINISHED",
+      "classification": "NATIVE_WORK_PASS",
+      "exit_code": 0,
+      "phase": "build",
+      "terminal_utc": "2026-12-06T12:13:58.924316+00:00",
+      "source": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "7d928545d44c181d09f569f687796268c68ff8f4",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta7CarryArithmetic:leanArts",
+        "worker": "leaner-e-07"
+      },
+      "request": {
+        "repository": "randogelist/test",
+        "commit": "7d0027e1d70c42fe470af42b4833672f8ce5b187",
+        "id": "zeta7-carry-arithmetic-7d928545-e07-r1",
+        "path": "requests/zeta7-carry-arithmetic-7d928545-e07-r1.json"
+      },
+      "native_job": {
+        "run": 47647959003,
+        "attempt": 1,
+        "job": 146077233695,
+        "worker": "leaner-e-07",
+        "slot": "07",
+        "runner_name": "Leaner-07",
+        "url": "https://github.com/randogelist/test/actions/runs/47647959003/job/146077233695"
+      },
+      "observed_built_modules": [
+        "OddZetaConditional.Zeta7PrimeCarry",
+        "OddZetaConditional.Zeta7ResidueWitness",
+        "OddZetaConditional.Zeta7CarryWindow",
+        "OddZetaConditional.Zeta7CarryArithmetic"
+      ]
+    }
+  ],
+  "scope": {
+    "cofinal_carry_proved": false,
+    "unconditional_zeta7_irrationality_proved": false,
+    "production_dual_admission": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false
+  },
+  "dual_admission_obstruction": {
+    "contract": "SEPARATE_NOT_CONNECTED",
+    "production_coordinator_connected": false,
+    "admission_enabled": false,
+    "separate_ordinary_workers_instantiate_dual_protocol": false
+  }
+}

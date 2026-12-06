@@ -103,8 +103,28 @@ See [the witness construction and open arithmetic input](calibration/ZETA7_CARRY
 The [AHVRPNT and carry-residue analysis](calibration/ZETA7_AHVRPNT_CARRY_BRIDGE.md)
 proves an exact prime congruence and denominator-growth bounds on paper,
 and identifies a sufficient prime-indexed carry target. Its cofinal
-nonvanishing theorem remains open; these new paper lemmas have not been
-added to the passed Lean target.
+nonvanishing theorem remains open. The congruence and exact window now
+have a native-checked arithmetic target below; the denominator-growth
+analysis remains a paper derivation.
+
+## Exact residues and carry windows
+
+The new `+OddZetaConditional.Zeta7CarryArithmetic:leanArts` target connects
+prime carry congruences, denominator-scaled residue extraction, and the
+exact rational zero-carry window. Its first revision passed on assigned
+`leaner-e-07` at source `7d928545d44c181d09f569f687796268c68ff8f4`.
+[Request-bound native observations](calibration/ZETA7_RESIDUE_NATIVE_WORK_CHECKS.json).
+
+The next extension supplies a strict carry bound, a full all-index residue
+characterization of irrationality, and the direct prime-cut numerator
+congruence. Factorial-binomial evaluation supplies the finite values at
+seven and eleven. These extensions require matching
+native results for their own source revision. Cofinal success remains open.
+See [the exact derivations and prime-subsequence limitation](calibration/ZETA7_RESIDUE_ARITHMETIC.md).
+
+Workers 07 and 08 are assigned for this batch. Their ordinary checks remain
+separate from the production dual-admission protocol, which is not connected
+under the current contract.
 
 ## Original conditional receiver
 
