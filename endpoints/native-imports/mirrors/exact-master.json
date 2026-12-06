@@ -1,0 +1,18 @@
+{
+  "schema": "native-olean-mirror-v1",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.NativeImports.ExactMasterWorkCheck:leanArts",
+  "module": "LanglandsAssembly.NativeImports.ExactMaster",
+  "hide": [
+    "LanglandsAssembly.lean",
+    "LanglandsAssembly"
+  ],
+  "declarations": [
+    "LanglandsAssembly.NativeImports.EXACT_MASTER_FORMAL_PROPERTIES",
+    "LanglandsAssembly.NativeImports.EXACT_MASTER_GLOBAL_CONSERVATION",
+    "LanglandsAssembly.NativeImports.EXACT_MASTER_FINITE_ARITHMETIC_BOUND",
+    "LanglandsAssembly.NativeImports.EXACT_MASTER_AHVRPNT_EXHAUSTION",
+    "LanglandsAssembly.NativeImports.EXACT_MASTER_GLOBAL_LOCAL_CONSERVATION"
+  ],
+  "completion_marker": "EXACT_MASTER_SOURCE_FREE_OLEAN_MIRROR_PASS"
+}
