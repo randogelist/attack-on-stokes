@@ -1,0 +1,425 @@
+{
+  "schema": "zeta3-native-work-evidence-v1",
+  "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "8165544d90638002991e22f137e5bada1bf8d7d9",
+  "request_id": "zeta3-native-arithmetic-20261206-e08-r2",
+  "request_commit": "dcd9eb5eef9970e12a6ec2bc01b6ee24a862cbbd",
+  "request_url": "https://github.com/randogelist/test/blob/dcd9eb5eef9970e12a6ec2bc01b6ee24a862cbbd/requests/zeta3-native-arithmetic-20261206-e08-r2.json",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.NativeArithmeticWorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "runner_name": "Leaner-08",
+  "run_id": 47703997727,
+  "run_attempt": 1,
+  "job_id": 146254276305,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47703997727/job/146254276305",
+  "job_conclusion": "success",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-06T21:29:42.387603+00:00",
+  "modules_recorded_built": [
+    "OddZetaConditional.Zeta3Native.IntegerRodrigues",
+    "OddZetaConditional.Zeta3Native.BeukersSource.LegendrePoly",
+    "OddZetaConditional.Zeta3Native.BeukersSource.Basic",
+    "OddZetaConditional.Zeta3Native.BeukersReplay",
+    "OddZetaConditional.Zeta3Native.NativeReceiver",
+    "OddZetaConditional.Zeta3Native.NativeAHVR",
+    "OddZetaConditional.Zeta3Native.SoftA",
+    "OddZetaConditional.Zeta3Native.SoftAWorkCheck",
+    "OddZetaConditional.Zeta3Native.NativeWorkCheck",
+    "OddZetaConditional.Zeta3Native.HasseWorkCheck",
+    "OddZetaConditional.Zeta3Native.NativeArithmeticWorkCheck"
+  ],
+  "build_jobs_reported": 3201,
+  "printed_axiom_lists": [
+    {
+      "declaration": "Zeta3Native.beukersEndpoints",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.irrational_of_AHVRPNT",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.ZETA3_IRRATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "Zeta3Native.SoftA.AHVRPNT"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.ZETA3_RIEMANN_REALPART",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "Zeta3Native.SoftA.AHVRPNT"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.ZETA3_RIEMANN_NO_RATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "Zeta3Native.SoftA.AHVRPNT"
+      ]
+    },
+    {
+      "declaration": "IrrationalityOperator.Intermediate.E01_integer_form_soundness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.irrational_of_positive_small_integer_forms",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.WeightedKernel.integrable_mul_of_ae_norm_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.exists_norm_bound_on_cube",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.integrable_continuous_mul_bounded_mul_weight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.integrable_continuous_mul_weight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.transferRatio_mem_Icc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.integrable_continuous_transferRatio_pow_mul_weight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Beukers.integrableOn_JJ1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Beukers.integrableOn_JJ2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Beukers.integrableOn_JJ3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.WeightedKernel.integral_pow_mul_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.WeightedKernel.integral_pow_mul_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.integral_weight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.moment_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.BeukersKernel.moment_upper",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.NativeReceiver.irrational_of_cofinal_denominator",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.FiniteArithmetic.log_denominator_eq_psi",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.ExplicitEnvelope.abs_sub_le_of_exp_threshold",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.IntegerRodrigues.map_hasseDeriv_intCast",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.IntegerRodrigues.hasseDeriv_eq_normalized_iterate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.IntegerRodrigues.integerPolynomial_natDegree_le",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.IntegerRodrigues.integerPolynomial_map",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.IntegerRodrigues.realRodrigues_eq_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Beukers.shiftedLegendre_eq_int_poly",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Beukers.linear_int",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.HasseWorkCheck.clearedForm_integer_linear",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Beukers.eq1_integrableOn_aux1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Beukers.eq1_integrableOn_aux2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Beukers.eq3_integrableOn_aux",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Beukers.J_rr_linear",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Beukers.J_rs_linear",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.beukersEndpoints",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "completion_markers_observed": [
+    "ZETA3_SOFT_A_AHVRPNT_ONLY_CHECK_COMPLETE",
+    "ZETA3_PROJECT_INTEGER_FORM_RECEIVER_CHECK_COMPLETE",
+    "ZETA3_NATIVE_WEIGHTED_KERNEL_CHECK_COMPLETE",
+    "ZETA3_NATIVE_TRANSFER_INTEGRABILITY_CHECK_COMPLETE",
+    "ZETA3_NATIVE_RECEIVER_NATIVISATION_CHECK_COMPLETE",
+    "ZETA3_FINITE_ARITHMETIC_EXPLICIT_ENVELOPE_CHECK_COMPLETE",
+    "ZETA3_NATIVE_HASSE_COEFFICIENT_CHECK_COMPLETE",
+    "ZETA3_NATIVE_ARITHMETIC_CUT_CHECK_COMPLETE"
+  ],
+  "native_terminal_event": {
+    "event": "finished",
+    "exit_code": 0,
+    "github_run_attempt": "1",
+    "github_run_id": "47703997727",
+    "package_dir": "attack-on-zeta",
+    "phase": "build",
+    "request_id": "zeta3-native-arithmetic-20261206-e08-r2",
+    "runner_name": "Leaner-08",
+    "slot": "08",
+    "source_commit": "8165544d90638002991e22f137e5bada1bf8d7d9",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+OddZetaConditional.Zeta3Native.NativeArithmeticWorkCheck:leanArts",
+    "utc": "2026-12-06T21:29:42.387603+00:00"
+  },
+  "endpoint_axiom_check_completed": true,
+  "finite_environment_exclusion_gate_completed": true,
+  "hasse_coefficient_gate_completed": true,
+  "transfer_integrability_gate_completed": true,
+  "dependency_cut_gate_completed": true,
+  "dependency_closure_roots_checked": [
+    "Zeta3Native.beukersEndpoints",
+    "Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate"
+  ],
+  "dependency_closure_markers_observed": [
+    "2026-12-06T21:29:42.3400343Z info: OddZetaConditional/Zeta3Native/NativeArithmeticWorkCheck.lean:55:0: ZETA3_NATIVE_ARITHMETIC_DEPENDENCY_CLOSURE_CHECKED Zeta3Native.beukersEndpoints",
+    "2026-12-06T21:29:42.3400896Z info: OddZetaConditional/Zeta3Native/NativeArithmeticWorkCheck.lean:55:0: ZETA3_NATIVE_ARITHMETIC_DEPENDENCY_CLOSURE_CHECKED Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate"
+  ],
+  "forbidden_proof_dependencies_confirmed_absent": [
+    "Zeta3Beukers.shiftedLegendre_eq_sum",
+    "Zeta3Beukers.Finsum_iterate_deriv",
+    "Zeta3Beukers.d_sq'",
+    "Zeta3Beukers.d_cube'",
+    "Zeta3Beukers.d_pow"
+  ],
+  "missing_declarations_rejected": true,
+  "full_import_data_guard_completed": true,
+  "bridge_observed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "additional_project_axioms_in_closed_endpoints": [
+    "Zeta3Native.SoftA.AHVRPNT"
+  ],
+  "result_scope": "Complete Raw-input native route with the integer Hasse coefficient bridge, three fixed-slice continuity replacements, direct finite-LCM clearing, all previous seven analytic replacements, and actual transitive type/value dependency exclusion of five old proof edges. All checked bridge endpoints have only standard axioms; each closed Raw endpoint has exactly its one selected input axiom in addition.",
+  "unconditional_zeta3_endpoint": false,
+  "local_lean_execution": false,
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false
+}

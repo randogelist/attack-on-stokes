@@ -1,69 +1,79 @@
 # Zeta-three irrationality from the historical AHVR raw-estimate interface
 
-Current source: **shared native arithmetic Hasse repair prepared; both complete-route checks pending**.
-Last verified principal raw-estimate source: `4a5f574490b6b152e05d5fe4ef937970b5fd3abd`.
-First verified complete native sharp route: `c5d486b73fce46949df708ea075482508e9b2119`.
+Current verified proof source: **`8165544d90638002991e22f137e5bada1bf8d7d9`**.
+Both complete native routes passed on `leaner-e-08`, with their separate
+one-input soft-A axiom boundaries. Documentation/evidence publication is
+separate from that exact compiled source; no final certification is claimed.
 This is the selected soft A-Tier extension of the native conditional assembly
 that passed worker08 at source `76db21f37cec9d956ef56be8023d1d095a488d85`.
 
 **Historical-input check:** the selector named `SoftA.AHVRPNT` assumes the
 principal conclusion of the historical `rawCharacterEstimate_of_importedFormula`
 component. It is not the historical public sharp-reconstruction theorem's
-type, and r4 does not import or apply that provider with its explicit AHVR
+type, and the current raw route does not apply that provider with its explicit AHVR
 hypothesis. The five underlying arithmetic definitions match the historical
 source. See [the exact provenance record](AHVRPNT_PROVENANCE.md). The pass below
 verifies the raw-estimate consumer; a historical-provider connection is not
 yet attached.
 
-## Current stage: complete sharp pass; native arithmetic cuts prepared
+## Current result: both native routes passed after the arithmetic cuts
 
-The complete sharp route passed at source
-`c5d486b73fce46949df708ea075482508e9b2119`, under Test request commit
-`81ce1a7fddb8c2359569839d8a0da1c01eaa6a64`.
-The [worker08 job](https://github.com/randogelist/test/actions/runs/47702348255/job/146249069525)
-freshly built SharpCofinal, SharpSoftA and both complete check modules, then
-finished with native build exit 0. All five final markers were observed.
-The 32 distinct core bridge declarations printed only the standard three axioms.
-All three closed endpoints printed exactly those plus the existing
-`LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional` axiom.
-The raw-input axiom and incidental GRH core were excluded from the environment.
-The [exact pass record](evidence/zeta3-sharp-full-20261206-e08-r6.json)
-contains all 40 printed axiom lists and the bound native terminal event.
+Both complete targets passed at source
+`8165544d90638002991e22f137e5bada1bf8d7d9`, under Test request commit
+`dcd9eb5eef9970e12a6ec2bc01b6ee24a862cbbd`, run `47703997727`.
 
-The raw route separately passed all seven analytic replacements at source
-`4a5f574490b6b152e05d5fe4ef937970b5fd3abd`; its
-[exact evidence](evidence/zeta3-native-transfer-20261206-e08-r2.json)
-retains the sole raw AHVRPNT input and original exclusion gates.
+| Request | Native job | Terminal result |
+| --- | --- | --- |
+| `zeta3-native-arithmetic-20261206-e08-r2` | [146254276305](https://github.com/randogelist/test/actions/runs/47703997727/job/146254276305) | Build exit 0 at `2026-12-06T21:29:42.387603+00:00`. |
+| `zeta3-sharp-arithmetic-20261206-e08-r2` | [146254276320](https://github.com/randogelist/test/actions/runs/47703997727/job/146254276320) | Build exit 0 at `2026-12-06T21:32:38.892431+00:00`. |
 
-The current source prepares the next shared arithmetic cuts, described in
-[NATIVE_ARITHMETIC.md](NATIVE_ARITHMETIC.md): integer coefficients via the
-actual integer Hasse polynomial, polynomial continuity on each fixed slice,
-and direct finite-LCM divisibility. All original public theorem statements
-are preserved. The new dependency gate follows the actual theorem bodies and
-rejects the old binomial-expansion and denominator-power proof edges.
+The native arithmetic target includes the complete raw route, all earlier
+finite/receiver/kernel gates, the Hasse coefficient gate, and the new
+transitive proof-dependency gate. It recorded fresh builds of the integer
+Rodrigues producer, Legendre polynomial, Basic, receiver and all new check
+modules, then completed all eight markers. Its 40 printed axiom lists contain
+only the standard three for the checked bridge theorems; each closed raw
+endpoint has exactly `Zeta3Native.SoftA.AHVRPNT` in addition.
 
-| Prepared request | Complete target |
+The sharp target freshly rebuilt its cofinal assembly, closed endpoints and
+complete check modules. All five final markers completed. Its 40 printed
+axiom lists contain only the standard three for the core bridges; each closed
+sharp endpoint has exactly the existing
+`LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional` axiom in addition.
+The raw-input axiom and incidental GRH core were excluded from the sharp
+environment. The raw and sharp inputs are separate alternatives, not a
+conjunction required by one endpoint.
+
+Exact records: [native arithmetic pass](evidence/zeta3-native-arithmetic-20261206-e08-r2.json)
+and [sharp arithmetic pass](evidence/zeta3-sharp-arithmetic-20261206-e08-r2.json).
+The first complete sharp pass at source `c5d486b73fce46949df708ea075482508e9b2119`
+and all intervening failures remain immutable history.
+
+### What has been nativized
+
+| Boundary | Verified native construction |
 | --- | --- |
-| `zeta3-native-arithmetic-20261206-e08-r2` | `+OddZetaConditional.Zeta3Native.NativeArithmeticWorkCheck:leanArts` |
-| `zeta3-sharp-arithmetic-20261206-e08-r2` | `+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts` |
+| Sharp AHVRPNT to arithmetic growth | Native duality and completion bounds, literal cosine formula, shrinking-window averaging, finite weighted-prefix contradiction, and cofinal Mangoldt/LCM control. No ordinary PNT endpoint is needed. |
+| Integer discreteness | The actual project `IrrationalityOperator.Intermediate.E01_integer_form_soundness` receiver. |
+| Beukers analytic estimates | Seven weighted-kernel/integrability replacements plus three fixed-slice compact-continuity replacements: ten public proof bodies in total. |
+| Integer polynomial coefficients | The actual integer Hasse derivative, mapped and identified with the original Rodrigues normalization. |
+| Monomial denominator clearing | Direct interval-membership divisibility into the actual finite LCM and its powers. |
 
-The first arithmetic candidate at source
-`c97720ef319ccbe5643e26e4b6066a6d1b235cef` failed both targets at one
-Hasse normalization step: multiplication of functions remained unapplied
-where the polynomial value was expected. The finite-LCM LinearForm replacement
-built successfully in the sharp job. The repair explicitly normalizes the
-applied scalar identity before simplification, without changing any statement.
-Both exact r1 failure records are retained under `evidence/`.
+The worker inspected transitive type/value dependencies of both
+`Zeta3Native.beukersEndpoints` and the explicit native raw receiver. It
+confirmed that neither proof depends on `shiftedLegendre_eq_sum`,
+`Finsum_iterate_deriv`, `d_sq'`, `d_cube'` or `d_pow`. Those old declarations
+remain available for compatibility. Missing declarations and extra axioms
+would have failed the gate.
 
-Both requests are assigned to `leaner-e-08`. These shared source replacements
-remain **prepared pending matching native results**; the earlier raw and sharp
-passes are evidence for their exact source commits.
-The input assumptions remain separate, and no new axiom is introduced.
-The historical AHVR provider premise is not discharged by either soft-A route.
+The current Basic source is 678 lines, compared with 922 before the additional
+transfer and fixed-slice cuts. Public statements are preserved. No new project
+axiom was introduced by these replacements.
 
-[SHARP_NATIVE.md](SHARP_NATIVE.md) records the verified sharp proof spine.
-[NATIVE_NEXT.md](NATIVE_NEXT.md) records the remaining literal analytic
-identities and generic arithmetic contractions available for later work.
+The [sharp proof spine](SHARP_NATIVE.md), [arithmetic cut record](NATIVE_ARITHMETIC.md),
+[remaining native plan](NATIVE_NEXT.md), and [historical provenance boundary](AHVRPNT_PROVENANCE.md)
+describe the result and its remaining obligations. The historical AHVR premise
+and exact historical-provider application are not discharged by these passes.
 
 ## Verified native kernel and raw closure
 

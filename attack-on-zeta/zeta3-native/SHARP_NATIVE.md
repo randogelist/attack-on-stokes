@@ -1,19 +1,26 @@
 # Native sharp-AHVRPNT route to zeta-three irrationality
 
 Branch: `main`. Target: soft A-Tier with standard-axiom bridge proofs.
-First complete native pass: **source `c5d486b73fce46949df708ea075482508e9b2119`**.
-Request `zeta3-sharp-full-20261206-e08-r6`, run `47702348255`, job `146249069525`
-finished with native build exit 0 at `2026-12-06T21:15:36.308856+00:00`.
-All 32 distinct core bridge declarations printed only the standard three axioms;
-all three closed endpoints printed exactly those plus the existing sharp axiom.
-The full route, compact-provider and input-exclusion gates completed.
-[Exact evidence](evidence/zeta3-sharp-full-20261206-e08-r6.json) retains the source,
-request, terminal event and all 40 printed axiom lists.
+Current verified source: **`8165544d90638002991e22f137e5bada1bf8d7d9`**.
+The complete sharp route passed after the Hasse coefficient, fixed-slice and
+finite-LCM replacements. Request `zeta3-sharp-arithmetic-20261206-e08-r2`,
+run `47703997727`, job `146254276320` finished with native build exit 0 at
+`2026-12-06T21:32:38.892431+00:00`. The core bridge declarations printed only
+the standard three axioms; every closed endpoint printed exactly those plus
+the existing sharp input axiom. All five final markers and both input/import
+exclusion gates completed.
+[Exact current evidence](evidence/zeta3-sharp-arithmetic-20261206-e08-r2.json)
+contains the source/request binding, actual builds, terminal event and all
+40 printed axiom lists.
 
-The current shared Hasse/slice/LCM replacements are a subsequent candidate.
-They require their own full sharp result, requested as
-`zeta3-sharp-arithmetic-20261206-e08-r2`. The sharp analytic spine and its input
-boundary are unchanged. See [NATIVE_ARITHMETIC.md](NATIVE_ARITHMETIC.md).
+The separate native arithmetic target passed on the same source, including
+its Hasse and actual proof-dependency cut gates. See
+[NATIVE_ARITHMETIC.md](NATIVE_ARITHMETIC.md).
+The first complete sharp pass at source
+`c5d486b73fce46949df708ea075482508e9b2119` remains in
+[its original evidence record](evidence/zeta3-sharp-full-20261206-e08-r6.json).
+These are native work passes; historical-provider closure and final
+certification remain separate.
 
 ## The input boundary
 
@@ -163,20 +170,18 @@ All checks run only through immutable requests assigned to `leaner-e-08`.
 Prepared code, a native work pass, historical-provider closure and final
 certification are separate evidence states.
 
-## Remaining source work after this route passes
+## Remaining source work
 
-The Beukers polynomial construction, denominator integrality, integral/form
-transfer and base-mass calculation remain explicit retained proofs. The new
-generic weighted-kernel theorem handles higher-moment integrability,
-positivity and decay. Three additional transfer-integrability proof bodies
-now use native bounded multiplication and the same base weight; this further
-cut passed its complete raw native check and is documented in NATIVE_TRANSFER.md. Further native replacements should target those concrete
-retained identities one at a time, keeping exact public statements and the
-same axiom audit. They cannot be removed merely by assuming a prime-statistic
-theorem: they supply the integer linear forms to which arithmetic decay is
-applied.
+The coefficient-integrality bridge now uses the native integer Hasse polynomial,
+and the three fixed-slice integrability proofs use direct polynomial continuity.
+Finite-LCM clearing is direct. Their current native gate confirms that the
+selected Beukers proof no longer uses the old binomial expansion or denominator
+power lemmas. All ten analytic replacements and the shared producer passed
+both complete routes at the current verified source.
 
-Historical AHVR provider attachment is a separate boundary: it must supply
-this exact sharp input, or the already matched raw input, through a real
-import/application with its own matching native result. No historical pass or
-unconditional AHVR closure is inferred from the present conditional chain.
+The retained mathematical work is the finite coefficient contraction, the
+Rodrigues integration-by-parts and Mobius substitution identities, the exact
+double/triple-integral transfer, and the monomial/base-mass evaluation. These
+remain proved theorem bodies. [NATIVE_NEXT.md](NATIVE_NEXT.md) records the
+concrete next replacements. AHVRPNT supplies the arithmetic growth budget;
+it does not itself supply these literal integer-form and integral identities.

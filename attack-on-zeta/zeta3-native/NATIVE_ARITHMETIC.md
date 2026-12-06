@@ -1,9 +1,14 @@
 # Native polynomial, slice-continuity and LCM proof cuts
 
-Status: PREPARED; matching worker08 results required.
-The complete sharp route passed at source
-`c5d486b73fce46949df708ea075482508e9b2119`. These subsequent shared Beukers
-changes require fresh complete raw and sharp checks.
+Status: **both complete routes passed at source
+`8165544d90638002991e22f137e5bada1bf8d7d9`**.
+The native arithmetic job `146254276305` and sharp job `146254276320` in run
+`47703997727` both recorded native build exit 0. Exact records are
+[native](evidence/zeta3-native-arithmetic-20261206-e08-r2.json) and
+[sharp](evidence/zeta3-sharp-arithmetic-20261206-e08-r2.json).
+The first full sharp route had already passed at source
+`c5d486b73fce46949df708ea075482508e9b2119`; the current pair verifies these
+subsequent shared Beukers changes through both complete endpoints.
 
 ## Integer coefficients without the binomial expansion
 
@@ -90,7 +95,7 @@ parts, Mobius substitution, literal double/triple-integral identity, monomial
 integral evaluation and base mass remain theorem bodies. The broader sequence
 of possible replacements is recorded in [NATIVE_NEXT.md](NATIVE_NEXT.md).
 
-Prepared immutable requests: `zeta3-native-arithmetic-20261206-e08-r2` for
+Successful immutable requests: `zeta3-native-arithmetic-20261206-e08-r2` for
 `+OddZetaConditional.Zeta3Native.NativeArithmeticWorkCheck:leanArts`, and
 `zeta3-sharp-arithmetic-20261206-e08-r2` for
 `+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts`.
@@ -104,4 +109,21 @@ The repair binds the actual function equality, changes its applied form to
 `n.factorial • hasseDeriv n p = derivative^[n] p`, and only then simplifies
 scalar multiplication. Public statements and assumptions are unchanged.
 The sharp job also built the changed LinearForm module successfully.
-The r2 requests are pending matching native results.
+The repaired r2 source passed both complete targets. The native job freshly built
+IntegerRodrigues, LegendrePoly, Basic and all three native check modules,
+completed the two dependency-root markers and all eight final native markers,
+and printed standard-only axioms for every new bridge. The sharp job rebuilt
+its complete assembly and confirmed the same sole sharp input axiom.
+
+## Observed proof-dependency cut
+
+The assigned worker completed both actual dependency traversals:
+`Zeta3Native.beukersEndpoints` and
+`Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate`.
+The following five declarations were absent from both transitive type/value
+closures: `Zeta3Beukers.shiftedLegendre_eq_sum`,
+`Zeta3Beukers.Finsum_iterate_deriv`, `Zeta3Beukers.d_sq'`,
+`Zeta3Beukers.d_cube'`, and `Zeta3Beukers.d_pow`.
+The full-import-data guard, missing-declaration rejection and standard-axiom
+checks all completed. This is a checked proof-edge removal; the unused
+compatibility declarations remain in their original modules.

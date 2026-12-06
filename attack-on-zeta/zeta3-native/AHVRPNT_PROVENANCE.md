@@ -10,14 +10,14 @@ Two separate native consumers now have exact assigned-worker passes:
 
 | Consumer | Verified source | Selected input |
 | --- | --- | --- |
-| Raw arithmetic route, including seven native analytic replacements | `4a5f574490b6b152e05d5fe4ef937970b5fd3abd` | Principal `RawCharacterEstimate`, selected by `Zeta3Native.SoftA.AHVRPNT`. |
-| Complete native sharp route | `c5d486b73fce46949df708ea075482508e9b2119` | Actual project `SharpReconstruction (1 : DirichletCharacter ℂ 1)`, selected by the existing `ahvrpntUnconditional` axiom. |
+| Raw arithmetic route, including all ten analytic and the Hasse/LCM cuts | `8165544d90638002991e22f137e5bada1bf8d7d9` | Principal `RawCharacterEstimate`, selected by `Zeta3Native.SoftA.AHVRPNT`. |
+| Complete native sharp route | `8165544d90638002991e22f137e5bada1bf8d7d9` | Actual project `SharpReconstruction (1 : DirichletCharacter ℂ 1)`, selected by the existing `ahvrpntUnconditional` axiom. |
 
 The raw input is a genuine intermediate conclusion in the historical AHVRPNT
 package. The new sharp consumer proves a direct local-L1/cofinal-denominator
 route to irrationality from the native project's actual sharp proposition.
 It does not derive or invoke the ordinary PNT or assume the raw error bound.
-The [complete sharp pass](evidence/zeta3-sharp-full-20261206-e08-r6.json) checks
+The [current complete sharp pass](evidence/zeta3-sharp-arithmetic-20261206-e08-r2.json) checks
 the entire implication with only the standard three axioms and checks each
 closed endpoint with exactly the existing sharp axiom in addition.
 
@@ -26,7 +26,7 @@ premise. The exact cross-package identification/application from the historical
 provider remains separate work. The native axiom's name, including the word
 `Unconditional`, does not establish that historical connection or supply the
 historical `ArithmeticHilbertVectorResolvent` hypothesis.
-Subsequent shared arithmetic replacements have their own results in
+The shared arithmetic replacements also passed at that same source; their results are in
 [NATIVE_ARITHMETIC.md](NATIVE_ARITHMETIC.md).
 
 ## Exact historical source

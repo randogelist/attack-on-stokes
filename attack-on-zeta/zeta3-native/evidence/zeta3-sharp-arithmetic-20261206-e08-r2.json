@@ -1,0 +1,407 @@
+{
+  "schema": "zeta3-native-work-evidence-v1",
+  "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "8165544d90638002991e22f137e5bada1bf8d7d9",
+  "request_id": "zeta3-sharp-arithmetic-20261206-e08-r2",
+  "request_commit": "dcd9eb5eef9970e12a6ec2bc01b6ee24a862cbbd",
+  "request_url": "https://github.com/randogelist/test/blob/dcd9eb5eef9970e12a6ec2bc01b6ee24a862cbbd/requests/zeta3-sharp-arithmetic-20261206-e08-r2.json",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "runner_name": "Leaner-08",
+  "run_id": 47703997727,
+  "run_attempt": 1,
+  "job_id": 146254276320,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47703997727/job/146254276320",
+  "job_conclusion": "success",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-06T21:32:38.892431+00:00",
+  "modules_recorded_built": [
+    "OddZetaConditional.Zeta3Native.SharpCofinal",
+    "OddZetaConditional.Zeta3Native.SharpCofinalWorkCheck",
+    "OddZetaConditional.Zeta3Native.SharpSoftA",
+    "OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck"
+  ],
+  "build_jobs_reported": 8775,
+  "printed_axiom_lists": [
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTSharpCutoff.AHVRPNT_TO_LOCAL_L1_BOUNDEDNESS_NATIVE_DUALITY",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTFixedResponseL1.FIXED_RESPONSE_CONTINUOUS",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTMovingAbelUniformBase.CORRECTION_PAIR_CONTINUOUS_ON",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTMovingAbelUniformBase.COMPLETION_CORRECTION_COMPACT_BOUND",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTMovingAbelUniformBase.MOVING_BASE_RESPONSE_L1_BOUND",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCosine.ofReal_cpow_neg_re",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCosine.principal_twistCoeff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCosine.principal_primeSum_re",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCosine.principal_integral_re_le_weightMass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.MovingWeight.movingExponent_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.MovingWeight.weight_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.MovingWeight.weight_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.MovingWeight.weight_antitone",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.MovingWeight.weight_le_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.MovingWeight.weightMass_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.MovingWeight.rpow_quarter_le_weightMass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.MovingWeight.log_sq_div_thirtytwo_le_rpow_quarter",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.MovingWeight.log_sq_div_thirtytwo_le_movingWeightMass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.MovingWeight.exists_cutoff_gap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpLocalL1.principal_correctedLocalL1Bound_of_sharpReconstruction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.ShrinkingWindow.le_add_div_of_continuousOn_localL1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.ShrinkingWindow.weighted_cosine_sum_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.WeightedPrefix.weighted_sum_lower_of_prefix_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.WeightedPrefix.exists_prefix_lt_of_weighted_upper",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCofinal.psi_nat_eq_sum_Icc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCofinal.principal_correctedReal_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCofinal.weighted_upper_of_correctedLocalL1Bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCofinal.cofinal_psi_lt_of_correctedLocalL1Bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCofinal.cofinal_psi_lt_of_sharpReconstruction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCofinal.cofinal_twentyone_denominator_of_sharpReconstruction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCofinal.irrational_zetaThree_of_sharpReconstruction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCofinal.irrational_riemannZeta_three_re_of_sharpReconstruction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCofinal.cofinal_psi_lt_of_sharpReconstruction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCofinal.cofinal_twentyone_denominator_of_sharpReconstruction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCofinal.irrational_zetaThree_of_sharpReconstruction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpCofinal.irrational_riemannZeta_three_re_of_sharpReconstruction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpSoftA.principal_sharpReconstruction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpSoftA.ZETA3_IRRATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpSoftA.ZETA3_RIEMANN_REALPART",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpSoftA.ZETA3_RIEMANN_NO_RATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional"
+      ]
+    }
+  ],
+  "completion_markers_observed": [
+    "ZETA3_SHARP_COSINE_MOVING_WEIGHT_CHECK_COMPLETE",
+    "ZETA3_SHARP_COFINAL_STANDARD_AXIOMS_CHECK_COMPLETE",
+    "ZETA3_SHARP_COMPACT_PROVIDER_BOUNDARY_CHECK_COMPLETE",
+    "ZETA3_SHARP_SOFT_A_EXISTING_AHVRPNT_ONLY_CHECK_COMPLETE",
+    "ZETA3_SHARP_FULL_ROUTE_CHECK_COMPLETE"
+  ],
+  "native_terminal_event": {
+    "event": "finished",
+    "exit_code": 0,
+    "github_run_attempt": "1",
+    "github_run_id": "47703997727",
+    "package_dir": "attack-on-zeta",
+    "phase": "build",
+    "request_id": "zeta3-sharp-arithmetic-20261206-e08-r2",
+    "runner_name": "Leaner-08",
+    "slot": "08",
+    "source_commit": "8165544d90638002991e22f137e5bada1bf8d7d9",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts",
+    "utc": "2026-12-06T21:32:38.892431+00:00"
+  },
+  "endpoint_axiom_check_completed": true,
+  "parameterized_bridge_axiom_gate_completed": true,
+  "compact_provider_environment_exclusion_gate_completed": true,
+  "raw_soft_a_axiom_excluded_from_environment": true,
+  "incidental_grh_core_excluded_from_environment": true,
+  "parameterized_input": "LanglandsAssembly.AHVRPNTSharpCutoff.SharpReconstruction (1 : DirichletCharacter ℂ 1)",
+  "parameterized_observed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "additional_project_axioms_in_closed_endpoints": [
+    "LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional"
+  ],
+  "ordinary_pnt_derived_or_invoked": false,
+  "raw_character_estimate_used_in_sharp_route": false,
+  "historical_provider_application_attached": false,
+  "historical_AHVR_hypothesis_discharged": false,
+  "result_scope": "Complete native sharp reconstruction to actual zeta3 irrationality after the shared integer-Hasse coefficient, fixed-slice continuity and finite-LCM replacements. All parameterized bridge endpoints retain only standard axioms; each closed endpoint retains exactly the existing standing sharp AHVRPNT axiom in addition.",
+  "unconditional_zeta3_endpoint": false,
+  "local_lean_execution": false,
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false,
+  "shared_arithmetic_producer_checked": true,
+  "matching_raw_arithmetic_request_id": "zeta3-native-arithmetic-20261206-e08-r2",
+  "matching_raw_dependency_cut_gate_completed": true
+}
