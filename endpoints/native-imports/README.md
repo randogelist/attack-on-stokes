@@ -10,6 +10,7 @@ verified caller-level replacements.
 | `external-imports.tsv` | Transitive external import inventory |
 | `mathlib-imports.tsv` | Transitive Mathlib-only inventory |
 | `replacements.tsv` | Reviewed `!=!` caller/import replacements |
+| `zeta3-a-tier.json` | Prepared stable zeta-three native-import aliases and their exact A-Tier audit target |
 
 The former root `MATHLIB_IMPORTS.md` was a dated generated snapshot. It also
 contained paths to deleted E0-E6 and former B-Tier trees, so it is archived at
@@ -25,3 +26,12 @@ source evidence; it does not by itself close an endpoint.
 ## Unified MMSM foundation (prepared source)
 
 See [mmsm-foundation.json](mmsm-foundation.json) for the isolated shared foundation, its closed import graph and prepared producer/receiver targets. This is not a verified `!=!` replacement or native work pass.
+
+## Zeta-three strict import links (prepared source)
+
+The stable import modules are `OddZetaConditional.NativeImports` and
+`OddZetaConditional.NativeImports.Zeta3`. They expose an axiom-clean,
+parameterized zeta-three root while keeping raw and sharp providers explicit.
+See [zeta3-a-tier.json](zeta3-a-tier.json). The alias layer is not a closed
+unconditional theorem until one of its exact provider propositions is supplied
+by a theorem-backed project endpoint.
