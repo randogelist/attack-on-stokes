@@ -1,0 +1,102 @@
+{
+  "schema": "zeta7-euler-residue-seed-paper-certificate-v1",
+  "date": "2026-12-06",
+  "branch": "main",
+  "target_tier": "B-Tier",
+  "classification": "REVIEWABLE_PAPER_CERTIFICATE_USING_PRIOR_NATIVE_DONOR",
+  "quantifier_scope": "ONE_ACTUAL_INDEX; NOT_COFINAL",
+  "seed": {
+    "rational_input": "L_100",
+    "definition": "L_J=(64/63)*sum_{n=0}^{J-1} 2^(-n-1)*sum_{r=0}^{n} (-1)^r*binom(n,r)/(r+1)^7",
+    "near_one_interval": "1 < L_100 < 97/96",
+    "interval_reason": "zeta(7)>129/128; E_100 <= (64/63)*2^(-100) < 1/128; zeta(7)<1+1/128+integral_2^infinity t^(-7)dt=97/96"
+  },
+  "phase": {
+    "k": 10,
+    "x": "10!*L_100",
+    "positive_clearing_v": "63*2^100*(100!)^7",
+    "integer_numerator_A": "64*10!*sum_{n=0}^{99} 2^(99-n)*sum_{r=0}^{n} (-1)^r*binom(n,r)*(100!/(r+1))^7",
+    "identity": "A/v=10!*L_100",
+    "residue_s": "A mod v",
+    "residue_range": "0 <= s < v",
+    "reduction_required": false
+  },
+  "finite_donor": {
+    "rounded_euler_definition": "t_k=floor(k!*L_(k^2)+1/2)",
+    "rounded_euler_eleven": 40250076,
+    "rounded_euler_eleven_mod_eleven": 9,
+    "carry_definition": "c_k=t_(k+1)-(k+1)*t_k",
+    "carry_ten_congruence": "c_10 = 9 (mod 11)",
+    "carry_ten_absolute_lower_bound": 2,
+    "declarations": [
+      "AttackOnZeta.Zeta7CarryArithmetic.roundedEuler_eleven_mod_eleven",
+      "AttackOnZeta.Zeta7CarryArithmetic.eulerCarry_ten_ne_zero"
+    ],
+    "source": "ea4fe039258c43e48b7b57c83ca1645e03571297",
+    "path": "attack-on-zeta/OddZetaConditional/Zeta7CarryArithmetic.lean"
+  },
+  "paper_transport": {
+    "centered_remainder": "r_k=k!*L_(k^2)-t_k; |r_k| <= 1/2",
+    "positive_increment": "h_k=(k+1)!*(L_((k+1)^2)-L_(k^2))",
+    "identity": "c_k=h_k+(k+1)*r_k-r_(k+1)",
+    "increment_bound": "0<h_k<=(64/63)*(k+1)!*2^(-k^2)",
+    "generic_nonzero_carry_bound": "If c_k != 0, W_k=4*(k+1)*dist(k!*L_(k^2),Z) >= 2-4*h_k",
+    "index_ten_bound": "W_10 >= 6-4*h_10 >= 122/21 > 1",
+    "coarse_increment_bound": "For k>=3, h_k<=1/21"
+  },
+  "conclusion": {
+    "exact_integer_test": "44*min(s,v-s)>v",
+    "provided_as": "PAPER_DERIVATION; NO_NEW_NATIVE_SCORE_THEOREM",
+    "residue_score_lower_bound": "44*min(s,v-s)/v >= 122/21 > 1"
+  },
+  "native_donor_evidence": {
+    "inspected_record_source": "53199140f5c9db2f8189b155076d120b2cbd58f0",
+    "record_path": "attack-on-zeta/calibration/ZETA7_RESIDUE_NATIVE_WORK_CHECKS.json",
+    "recorded_success": {
+      "source_commit": "ea4fe039258c43e48b7b57c83ca1645e03571297",
+      "package": "attack-on-zeta",
+      "target": "+OddZetaConditional.Zeta7CarryArithmetic:leanArts",
+      "workers": [
+        "leaner-e-07",
+        "leaner-e-08"
+      ],
+      "both_exact_native_build_exits": 0,
+      "both_workers_built_final_equivalence_and_integration": true,
+      "cofinal_certificate_proved": false,
+      "repository": "randogelist/attack-on-stokes"
+    },
+    "requests": [
+      {
+        "id": "zeta7-residue-full-ea4fe039-e07-r3",
+        "scheduler_commit": "039385b810bbc82bfa087938e128a9439baa7fad",
+        "worker": "leaner-e-07",
+        "source": "ea4fe039258c43e48b7b57c83ca1645e03571297",
+        "target": "+OddZetaConditional.Zeta7CarryArithmetic:leanArts",
+        "state": "FINISHED",
+        "result": "NATIVE_WORK_PASS",
+        "exit_code": 0
+      },
+      {
+        "id": "zeta7-residue-full-ea4fe039-e08-r3",
+        "scheduler_commit": "039385b810bbc82bfa087938e128a9439baa7fad",
+        "worker": "leaner-e-08",
+        "source": "ea4fe039258c43e48b7b57c83ca1645e03571297",
+        "target": "+OddZetaConditional.Zeta7CarryArithmetic:leanArts",
+        "state": "FINISHED",
+        "result": "NATIVE_WORK_PASS",
+        "exit_code": 0
+      }
+    ],
+    "theorem_axiom_audit_recorded": false
+  },
+  "limits": {
+    "new_bridge_lean_verified": false,
+    "cofinal_witness_supply": false,
+    "limsup_unconditional": false,
+    "irrationality_proved": false,
+    "phase_match_required_for_other_sequences": true,
+    "numerical_pilot": false,
+    "adjacent_certificate_supplied_by_this_seed": false
+  },
+  "independent_review": "Paper proof, explicit integer packet, near-one interval, all score constants, native donor scope, and finite/cofinal distinctions reviewed; no substantive defect found"
+}

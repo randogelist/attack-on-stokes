@@ -602,6 +602,25 @@
         "bounded J with m tending to infinity",
         "m comparable to J or larger"
       ]
+    },
+    "actual_finite_residue_seed": {
+      "packet": "Zeta7Spine/RESIDUE_SEED_10_CERTIFICATE.json",
+      "k": 10,
+      "input": "L100",
+      "phase": "10!*L100",
+      "score_lower_bound": "122/21",
+      "new_bridge_evidence": "PAPER_ONLY",
+      "cofinal_supply": false,
+      "adjacent_certificate_supplied": false,
+      "prior_donor_source": "ea4fe039258c43e48b7b57c83ca1645e03571297",
+      "prior_donor_target": "+OddZetaConditional.Zeta7CarryArithmetic:leanArts",
+      "prior_donor_requests": [
+        "zeta7-residue-full-ea4fe039-e07-r3",
+        "zeta7-residue-full-ea4fe039-e08-r3"
+      ],
+      "prior_donor_scheduler": "039385b810bbc82bfa087938e128a9439baa7fad",
+      "prior_donor_recorded_result": "NATIVE_WORK_PASS",
+      "theorem_axiom_audit_recorded": false
     }
   },
   "submission_pairs": [
@@ -1026,7 +1045,8 @@
     "Actual one-pole moment formulas and literal pole-two parameter-one certificate value -5/12, reduced numerator -5",
     "Cofinal strict-log-margin edge with arbitrary-slack analytic decay, source prepared and submitted",
     "Cofinal recovery-rate margin edge with exact threshold 25493/59940, source prepared and submitted",
-    "Actual canonical moment recovery closure constructing the integer polynomial internally, source prepared and dual-submitted; explicit analytic and arithmetic providers retained"
+    "Actual canonical moment recovery closure constructing the integer polynomial internally, source prepared and dual-submitted; explicit analytic and arithmetic providers retained",
+    "Actual finite Euler-phase residue seed at k=10 with score at least 122/21, proved on paper from the exact earlier carry donor; not a cofinal supply"
   ],
   "paper_derivations": [
     {
@@ -1083,6 +1103,13 @@
       "formalized": false,
       "prerequisite_paper_source": "61290e558cd3df4d74e52a5c48e009181530e5ff",
       "prerequisite_publication_gate": "BOTH_INPUT_NOTES_EXACT_READBACK_BEFORE_SYNTHESIS_PUBLICATION"
+    },
+    {
+      "path": "Zeta7Spine/ADJACENT_CERTIFICATE_TO_RESIDUE_LIMSUP.md",
+      "source_revision_binding": "Containing commit of this ledger",
+      "scope": "Actual near-one rational seed L100; exact finite index-ten residue witness with score at least 122/21; same-index nonzero-carry bound; bounded adjacent-certificate transport; conditional cofinal limsup at least two",
+      "evidence": "PAPER_DERIVATION_AND_INDEPENDENT_REVIEW_WITH_PRIOR_NATIVE_CARRY_DONOR",
+      "formalized": false
     }
   ]
 }

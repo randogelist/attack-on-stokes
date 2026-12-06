@@ -597,3 +597,27 @@ The synthesis identifies the primitive-minor statistic exp(G) exactly with
 the resultant statistic A_0*g_1/abs(Res)=1/(q_next*delta), and maps each
 actual adjacent certificate to the degree-one integer polynomial
 q_next*X-p_next. These are paper transfers; no new native result is inferred.
+
+### Actual near-one seed and the residue-limsup interface
+
+[ADJACENT_CERTIFICATE_TO_RESIDUE_LIMSUP.md](ADJACENT_CERTIFICATE_TO_RESIDUE_LIMSUP.md)
+fixes the exact rational phase x_k=k!*L_(k^2). The input L100 satisfies
+1<L100<97/96. The prior carry source at
+ea4fe039258c43e48b7b57c83ca1645e03571297 records `roundedEuler 11 % 11 = 9`,
+so the carry at index 10 has absolute value at least 2. The new paper carry
+identity proves the actual finite score W10 >= 122/21 > 1, hence
+44*min(s10,v10-s10)>v10. The full integer packet appears in
+[RESIDUE_SEED_10_CERTIFICATE.json](RESIDUE_SEED_10_CERTIFICATE.json).
+
+A supplied adjacent certificate at N!, for N>=3, gives a bounded exact
+search for a nonzero carry and a residue witness at that same index.
+Cofinal supplied adjacent certificates imply limsup W_k>=2>1.
+The concrete index-ten seed supplies neither an adjacent certificate
+nor a cofinal sequence. For other rational phases, their identification
+or a proved weighted-distance transfer remains necessary.
+
+The prior carry target has recorded exit-zero work checks on workers 07/08
+at its exact source. The new finite score and limsup transfer are paper
+results with independent review. This addition changes no native request
+count or native result: the current spine still has 24 immutable requests,
+all with execution/results UNKNOWN.
