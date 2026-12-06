@@ -58,7 +58,7 @@ theorem lift_det_mod_ne_zero (d : ℕ) (A : Matrix (Fin 13) (Fin 13) ℤ)
     intro hz
     exact hd ((ZMod.natCast_eq_zero_iff d 13).mp hz)
   rw [lift_det_mod_thirteen d A hA]
-  exact mul_ne_zero (pow_ne_zero 13 hdmod) (by norm_num)
+  exact mul_ne_zero (pow_ne_zero 13 hdmod) (by decide : (11 : ZMod 13) ≠ 0)
 
 theorem lift_det_ne_zero (d : ℕ) (A : Matrix (Fin 13) (Fin 13) ℤ)
     (hd : ¬ 13 ∣ d) (hA : LiftReduction d A) : A.det ≠ 0 := by
