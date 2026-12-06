@@ -1,0 +1,408 @@
+IRRATIONALITY-SNIPA | ZETA(7)
+B-TIER DERIVATION
+Endpoint: ZETA7_COFINAL_SQUARE_BUDGET
+Date: 2026-12-06
+Scope: actual retained zeta(7) determinant; project goal and pin unchanged.
+Evidence: symbolic paper derivation and static source review. The square
+budget remains OPEN. This is not a Lean work pass or irrationality proof.
+
+Parents:
+  AHVRPNT_ZETA7_SPARSE_POLE_DENSE_ENERGY.txt
+  ZETA7_PADIC_HARMONIC_BLOCK_SEPARATION.txt
+  ZETA7_COLLISION_MINORS_AND_ENERGY.txt
+The last parent was inspected at
+bab9a5cd09f051f61a2320f48061e747128b1f1b.
+
+0. NEW RESULTS AND REMAINING CONDITION
+
+Retain beta=3/40, lambda=37/40, the actual positive moment determinant,
+and the exact Gauss denominator exponents c_K(p) from the parents.
+This note proves the sharper analytic upper bound
+
+  U_var <= -40474709263/12441600000 < -13/4.
+
+Together with the parent's mixed-minor upper bound
+
+  limsup K^-2 sum_(p>K/5) c_K(p) log p <=208507/72000,
+
+it leaves the sufficient arithmetic condition
+
+  liminf K^-2 log L_small(K) <25493/72000,
+  L_small(K)=product_(p<=K/5, p prime) p^c_K(p).
+
+In particular, the entirely integer condition
+
+  for every N, there is K>=N with h_K>0 and
+      L_small(K)^2 <= 2^(K^2)                              (OPEN)
+
+is sufficient. The rigorous logarithmic slack is 4837/648000. Along a
+cofinal sequence satisfying the square budget, the actual integer
+polynomials eventually obey
+
+  0<Q_K(zeta7)<=exp(-(4837/1296000) K^2), deg Q_K<=K.
+
+No proof of the cofinal square budget is supplied here. The other new
+result is a higher-power divisibility lemma for the POLYNOMIAL part of
+the actual moment functional. Its extension through the rational poles
+is separated explicitly in Sections 6--7.
+
+1. EXACT ULLMAN COMPARISON
+
+The retained energy is
+
+  U_var = sup_nu [I_square(nu)+int(V(x)-2pi x)dnu]-C_beta,
+  I_square(nu)=int int log|x^2-y^2|dnu(x)dnu(y),
+  V(x)=6 int_0^beta log(x^2+t^2)dt-int_beta^1 log(x^2+t^2)dt,
+  C_beta=6 int_0^beta int_beta^1 log(v^2-u^2)dvdu.
+
+The supremum is over positive measures of mass lambda on [0,infinity)
+with finite first moment. The genuine logarithmic singularity is retained;
+atomic competitors have energy minus infinity and cannot increase the
+supremum.
+
+For a direct equilibrium comparison, let omega_t be the probability
+arcsine law on [-t,t] and put sigma_A=A^-1 int_0^A omega_t dt.
+Its density and absolute mean are
+
+  h_A(x)=arcosh(A/|x|)/(pi A), 0<|x|<A,
+  int |x|d sigma_A=A/pi.
+
+The potential P_A(x)=int log|x-y|d sigma_A(y) satisfies
+
+  P_A(0)=log(A/2)-1,
+  P_A'(x)=pi/(2A)                  for 0<x<A,
+  P_A'(x)=arcsin(A/x)/A            for x>A.
+
+The formulas follow by averaging the elementary arcsine potentials.
+Consequently, for a=pi/A,
+
+  2P_A(x)-a|x|<=2log(A/2)-2,
+
+with equality on the support. Also I_log(sigma_A)=log(A/2)-1/2.
+For a probability competitor sigma, expansion around sigma_A and the
+zero-mass logarithmic-energy inequality I_log(sigma-sigma_A)<=0 give
+
+  sup_sigma [I_log(sigma)-a int|x|d sigma]
+      =log(pi/(2a))-3/2.
+
+This is also the p=1 Ullman equilibrium normalization in the primary
+reference listed below. Finite first moment controls positive logarithmic
+tails, and P_A is bounded below with logarithmic growth. Mutual energy
+with sigma_A is therefore finite. Competitors of energy minus infinity
+are treated separately, avoiding undefined subtraction of infinities.
+
+Reflect nu evenly to rho=(nu+reflection(nu))/2. Then rho has mass lambda,
+I_square(nu)=2I_log(rho), and int x dnu=int|x|d rho. Divide rho by lambda
+and use a=pi/lambda. This proves
+
+  sup_nu [I_square(nu)-2pi int x dnu]
+      =2lambda^2 log(lambda/2)-3lambda^2.                 (1)
+
+2. SHARPER UNIFORM POTENTIAL BOUND
+
+Write b=3/40, a=7b=21/40, and for x>0 put
+
+  D0(x)=7atan(b/x)-atan(1/x),
+  W0(x)=a log(x^2+b^2)-log(x^2+1)+2(1-a).
+
+Direct integration and differentiation give
+
+  V'=2D0, V=W0+xV',
+  D0'=((1-a)x^2+b^2-a)/((x^2+b^2)(x^2+1)),
+  W0'=-2xD0'.
+
+D0 starts positive, decreases to a negative minimum, and then increases
+to zero from below. Thus its unique zero x_* is the unique maximizer of
+V. We bracket it by c=23/50.
+
+Put r=b/c=15/92, so 4/25<r<1/3. Alternating arctangent bounds give
+
+  atan z<=z-(3/10)z^3         for 0<=z<=1/3,
+  atan z<=z-(17/60)z^3        for 0<=z<=1/2.
+
+Hence
+
+  7atan r<105/92-1344/156250,
+  atan c<23/50-(17/60)(9/20)^3<87/200.
+
+The rational lower bound on pi is explicit:
+
+  pi=4(atan(1/2)+atan(1/3))
+    >4(1/2-1/24+1/160-1/896
+          +1/3-1/81+1/1215-1/15309)
+    =7693325/2449440>157/50.
+
+The last difference is 10417/12247200. Since
+atan(1/c)=pi/2-atan c, these estimates give
+
+  D0(c)<105/92-1344/156250+87/200-157/100
+       =-33023/14375000<0.
+
+Thus x_*<c. Since c^2<(a-b^2)/(1-a), W0 increases up to c and
+sup V=W0(x_*)<W0(c).
+
+At this rational c,
+
+  c^2+b^2=8689/40000=(1/4)(1-1311/10000),
+  c^2+1=3029/2500.
+
+Use the elementary bounds
+
+  log2>=842/1215>693/1000,
+  u+u^2/2>=139/1000, u=1311/10000,
+  log(3029/2500)>=1058/5529>19/100,
+  log(1-u)<=-u-u^2/2.
+
+They imply
+
+  W0(c)<=(21/40)(-1386/1000-139/1000)-19/100+19/20
+        =-13/320<-1/25.
+
+Continuity covers x=0. Therefore
+
+  V(x)<-1/25 for every x>=0.                              (2)
+
+3. SHARPER CROSS-NORMALIZATION BOUND
+
+Set g(b)=(1+b)^2log(1+b)-(1-b)^2log(1-b). The exact integral is
+
+  C_beta=3[g(b)-4b^2log(2b)]-18b(1-b).
+
+Let h(b)=(1+b)log(1+b)+(1-b)log(1-b). Since
+h'(b)=log((1+b)/(1-b))>=2b, one has h(b)>=b^2. The identity
+g'(b)=2+2h(b) consequently gives g(b)>=2b+(2/3)b^3.
+
+The finite logarithm expansions give
+
+  log(20/3)=2log2+log(5/3)
+           >=2(842/1215)+49/96=73733/38880.
+
+At b=3/40 this yields
+
+  C_beta>=-9/10+81/800+27/32000+73733/576000
+         =-385861/576000
+         =-67/100+59/576000>=-67/100.                    (3)
+
+4. EXACT NEGATIVE ENERGY CONSTANT AND SQUARE BUDGET
+
+Combining (1)--(3),
+
+  U_var<=2lambda^2 log(lambda/2)-3lambda^2-lambda/25+67/100.
+
+Use
+
+  log(lambda/2)<=-842/1215-3/40-(3/40)^2/2-(3/40)^3/3.
+
+Rational simplification gives
+
+  U_var<=-40474709263/12441600000<-13/4.
+
+The strict gap is 39509263/12441600000. With the parent's exact
+mixed-minor upper budget,
+
+  -13/4+208507/72000=-25493/72000.
+
+The standard finite geometric remainder gives
+
+  log2<=56/81+1/540=1123/1620.
+
+Consequently, if L_small(K)^2<=2^(K^2), then
+
+  K^-2 log L_small(K)<=log2/2<=1123/3240,
+  25493/72000-1123/3240=4837/648000>0.                   (4)
+
+The analytic and macroscopic limsup estimates each hold eventually with
+any prescribed positive error. Take each error at most one quarter of
+the gap in (4). A cofinal supply of square-budget indices therefore gives
+
+  0<Q_K(zeta7)<=exp(-(4837/1296000)K^2), deg Q_K<=K.
+
+For a hypothetical rational zeta7=A/B, B>0, the positive number
+B^(deg Q_K)Q_K(A/B) is an integer. It is also bounded by
+exp(K log B-(4837/1296000)K^2), which tends to zero along the cofinal
+indices. This is impossible.
+
+The exact integer square condition is OPEN. A single favorable K only
+provides finite information; a construction proving arbitrarily large
+such K is the required arithmetic provider.
+
+5. AN ALGEBRAIC VOLKENBORN REPRESENTATION
+
+For p>7 define the Bernoulli functional on Q_p[z] by I_p(z^m)=B_m.
+The actual polynomial moment functional satisfies the exact identity
+
+  mu_poly(P)=I_p((z^7 P(-z^2))^(5))/720.                  (5)
+
+For P=t^e this is precisely
+(-1)^e B_(2e+2)(2e+7)!/[720(2e+2)!], and linearity proves the identity.
+The Bernoulli multiplication identity gives, for every polynomial f,
+
+  I_p(f)=p^-1 sum_(a=0)^(p-1) I_p(f(a+pz)).              (6)
+
+It also follows by comparing coefficients of
+p^-1 sum_a exp(aT) pT/(exp(pT)-1)=T/(exp(T)-1).
+Von Staudt--Clausen gives v_p(B_m)>=-1, so I_p maps a polynomial whose
+coefficients lie in p^r Z_p into p^(r-1) Z_p.
+
+As a first-level consequence,
+
+  p mu_poly(P) mod p
+    =(1/720) sum_(a in F_p) [(z^7P(-z^2))^(5)]_(z=a).
+
+In the Taylor derivation, the n=1 term vanishes modulo p using B_1=-1/2;
+terms n>=2 vanish using the general bound v_p(B_n)>=-1.
+
+Put m=(p-1)/2 and A_p(t)=t^m-(-1)^m. Its roots are the negatives of
+the nonzero squares in F_p. The last functional vanishes on A_p^6 P:
+at a!=0 there is a zero of order at least six, while at a=0 the factor
+z^7 suffices. Thus it factors through F_p[t]/(A_p^6), and its Hankel
+rank is at most 6m=3(p-1). This is a true polynomial-moment content
+statement, not yet a statement about the rational-pole determinant.
+
+6. HIGHER-POWER DIVISIBILITY
+
+For P in Z_p[t] and integers s,n>=0,
+
+  v_p mu_poly(t^s A_p^n P)>=min(n-7,2s).                (7)
+
+Proof: write f(z)=z^7(-z^2)^s A_p(-z^2)^nP(-z^2). Apply (6) to f^(5).
+The chain rule gives
+
+  f^(5)(a+pz)=p^-5 (f(a+pz))^(5)_z.
+
+For a!=0, A_p(-(a+pz)^2) has every coefficient divisible by p. Thus
+f(a+pz) is coefficientwise divisible by p^n. Differentiation preserves
+coefficient integrality. The chain rule, Bernoulli functional, and outer
+distribution factor lose respectively five, one, and one powers of p,
+giving n-7. On the zero disc, f(pz) is coefficientwise divisible by
+p^(7+2s), giving 2s after the same losses. The sum has at least the
+minimum valuation asserted in (7).
+
+For an actual filter prime p|q_K, all a in A_K are divisible by p.
+If d=deg W_K, then W_K(-p^2z^2) is coefficientwise divisible by p^(2d).
+The same argument therefore proves the stronger actual-weight statement
+
+  v_p mu_poly(W_K t^s A_p^n P)>=min(n-7,2d+2s).         (8)
+
+One precise determinant consequence concerns the POLYNOMIAL Hankel matrix
+H_(i,j)=mu_poly(W_K t^(i+j)), 0<=i,j<h. If h>0 and
+
+  2 floor((h-1)/m)-7<=2d,
+
+change to the monic integral basis
+f_i(t)=t^(i mod m) A_p(t)^(floor(i/m)). Its transition matrix has
+determinant one. Formula (8) gives
+
+  v_p H'_(i,j)>=floor(i/m)+floor(j/m)-7,
+  v_p det H>=2 sum_(i=0)^(h-1) floor(i/m)-7h.           (9)
+
+The formula remains valid with infinite valuation if the determinant
+vanishes. It is a finite all-power content estimate. The matrix in (9)
+does not contain the denominator D_K and is not Delta_K(X).
+
+7. THE RATIONAL-POLE STEP IS STILL MISSING
+
+In the pole-adapted Gram matrix, off-diagonal polynomial arguments are
+
+  R_(j,k)=W_K D_K/((t+j^2)(t+k^2)), j!=k.
+
+The disc proof can estimate them directly by counting factors divisible
+by p on each residue disc. If m_C is a nonzero squared-residue class
+size, r_C counts the two removed poles in that class, h_p counts poles
+divisible by p, and r_0 counts the removed zero-class poles, then
+
+  v_p mu_poly(R_(j,k))
+    >=min( min_C(m_C-r_C-7), 2(d+h_p-r_0) ).            (10)
+
+The minimum over C runs over all nonzero squared-residue classes,
+including empty classes. Formula (10) assumes p|q_K and p>7.
+
+The diagonal polynomial argument is different:
+
+  R_(j,j)=[W_K l_j-W_K(-j^2)l_j(-j^2)]/(t+j^2).
+
+For a p-unit pole j, its subtracted constant can destroy the strong
+zero-disc divisibility. The diagonal harmonic term also remains present.
+It is therefore invalid to transfer (8)--(10) to the entire pencil by
+silently replacing R_(j,j) with W_K D_K/(t+j^2)^2.
+
+Likewise, (6) is a polynomial identity. The rational functions in the
+retained determinant have poles at z=+/-j inside Z_p. Applying the same
+distribution formula across these poles without a proved regularization
+and its defect terms is not licensed by the polynomial proof.
+
+The parent's p=13 diagnostic remains consistent with this limitation:
+under its stated size conditions, the actual pairing obeys
+
+  13 mu_X(W_K/(t+j^2))=11 mod13,
+
+while its X coefficient is highly divisible by 13. This prevents a naive
+entrywise-cancellation argument but does not by itself prove a lower or
+upper asymptotic for the full Gauss cost c_K(13).
+
+A mixed-minor, Smith-form, or Schur-complement argument retaining both
+the polynomial content and these rational-pole terms is still required
+to establish the cofinal square budget. Neither (9), a leading-coefficient
+bound, nor prime-counting information alone supplies that argument here.
+
+The companion ZETA7_NONFILTER_COST_AND_POLE_RENORMALIZATION.txt proves a
+further actual-determinant result: the normalized contribution from
+p<=K/[q_K(log K)^2] with p not dividing q_K tends to zero. It also supplies
+the exact affine correction X->p^-7 X+C_p for the full rational-pole
+distribution law. These reduce the remaining arithmetic problem but do
+not establish the cofinal square budget.
+
+8. NATIVE RECEIVER CHECKS AND EVIDENCE BOUNDARY
+
+The complete prepared receiver module was published at
+234d1f2cdf44bafdd33fd1048e50eda5f5a5ac77:
+
+  package: attack-on-zeta-odd
+  module: ZetaSevenPolynomialContraction
+  target: +ZetaSevenPolynomialContraction:leanArts
+
+It proves finite rational denominator floors and a conditional irrationality
+receiver from cofinal positive integer-polynomial values bounded by
+exp(-cK^2). It includes a transparent endpoint for the actual Mathlib
+(riemannZeta (7 : Complex)).re. It constructs no contraction family.
+
+The two immutable requests bind the SAME source, package, and target:
+
+  worker leaner-e-01
+  request zeta7-polynomial-dual-a1-234d1f2c-e01-r1
+  scheduler commit 408b8da0dda8054524bc4161ae3011552b68dbd8
+
+  worker leaner-e-02
+  request zeta7-polynomial-dual-a2-234d1f2c-e02-r1
+  scheduler commit 4fff03ebc55f60599d9735bb54da8dddab582e7a
+
+Both exact request publications were acknowledged and read back. Their
+state at this record is SUBMITTED; execution and results are UNKNOWN.
+No authenticated direct native diagnostic endpoint is connected. No
+CI/GitHub state polling or local Lean/Lake/kernel execution was used.
+
+This paper's analytic and p-adic lemmas are not part of that compiled
+target. A native work pass for the receiver would not certify the paper
+providers, prove the cofinal square budget, or establish irrationality.
+Production dual certification, database admission, and binary publication
+remain separate, unobserved evidence stages.
+
+SOURCES
+
+Exact concurrent determinant/minor/energy parent:
+https://github.com/randogelist/attack-on-stokes/blob/bab9a5cd09f051f61a2320f48061e747128b1f1b/Irrationality-snipa/ZETA7_COLLISION_MINORS_AND_ENERGY.txt
+
+Prepared receiver and pinned source:
+https://github.com/randogelist/attack-on-stokes/blob/234d1f2cdf44bafdd33fd1048e50eda5f5a5ac77/attack-on-zeta-odd/ZetaSevenPolynomialContraction.lean
+
+Ullman equilibrium normalization and logarithmic energy:
+Zakhar Kabluchko, Joscha Prochno, Christoph Thaele,
+Intersection of unit balls in classical matrix ensembles,
+arXiv:1804.03466, Section 2.5 and Lemmas 2.4--2.5.
+https://arxiv.org/pdf/1804.03466
+
+All new calculations in this note were symbolic or manual rational
+derivations, with independent review. The parent's finite profile program
+and recorded exact output were read statically; they were not rerun here.
+No numerical seed pilot, explicit hashing, provider-pin change, or project
+goal change was performed.

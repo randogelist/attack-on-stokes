@@ -1,0 +1,53 @@
+{
+  "schema": "zeta7-native-dual-work-check-publications-v1",
+  "date": "2026-12-06",
+  "classification": "NATIVE_WORK_CHECK_NOT_PRODUCTION_CERTIFICATION",
+  "source": {
+    "repository": "randogelist/attack-on-stokes",
+    "commit": "234d1f2cdf44bafdd33fd1048e50eda5f5a5ac77",
+    "package": "attack-on-zeta-odd",
+    "target": "+ZetaSevenPolynomialContraction:leanArts",
+    "endpoint": "ZetaSevenPolynomialContraction.zeta7_irrational_of_polynomial_contraction",
+    "scope": "Conditional receiver; the cofinal polynomial contraction family is not constructed."
+  },
+  "requests": [
+    {
+      "state": "SUBMITTED",
+      "execution": "UNKNOWN",
+      "result": "UNKNOWN",
+      "id": "zeta7-polynomial-dual-a1-234d1f2c-e01-r1",
+      "worker": "leaner-e-01",
+      "source": "234d1f2cdf44bafdd33fd1048e50eda5f5a5ac77",
+      "target": "+ZetaSevenPolynomialContraction:leanArts",
+      "scheduler_commit": "408b8da0dda8054524bc4161ae3011552b68dbd8",
+      "publication_readback_verified": true
+    },
+    {
+      "state": "SUBMITTED",
+      "execution": "UNKNOWN",
+      "result": "UNKNOWN",
+      "id": "zeta7-polynomial-dual-a2-234d1f2c-e02-r1",
+      "worker": "leaner-e-02",
+      "source": "234d1f2cdf44bafdd33fd1048e50eda5f5a5ac77",
+      "target": "+ZetaSevenPolynomialContraction:leanArts",
+      "scheduler_commit": "4fff03ebc55f60599d9735bb54da8dddab582e7a",
+      "publication_readback_verified": true
+    }
+  ],
+  "observations": {
+    "native_terminal_receipts_available": false,
+    "authenticated_direct_native_reader_connected": false,
+    "ci_github_state_polling": false,
+    "local_lean_lake_kernel_execution": false,
+    "explicit_hashing": false
+  },
+  "mathematical_boundary": {
+    "energy_estimate": "Proved on paper in the square-budget companion.",
+    "nonfilter_small_prime_estimate": "Proved on paper in the nonfilter-cost companion.",
+    "cofinal_square_budget": "OPEN",
+    "irrationality_of_zeta7": "NOT_ESTABLISHED_BY_THIS_BATCH"
+  },
+  "final_certification": "UNOBSERVED",
+  "database_admission": "UNOBSERVED",
+  "theorem_binary_publication": "UNOBSERVED"
+}

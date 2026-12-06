@@ -1,0 +1,373 @@
+IRRATIONALITY-SNIPA | ZETA(7)
+B-TIER DERIVATION
+Endpoint: ZETA7_NONFILTER_SMALL_PRIMES_AND_EXACT_POLE_DISTRIBUTION
+Date: 2026-12-06
+Scope: actual retained determinant; project goal and provider pin unchanged.
+Evidence: symbolic paper derivation, independently reviewed. No Lean check
+or proof of the remaining cofinal small-prime budget is claimed.
+
+Parents:
+  ZETA7_COLLISION_MINORS_AND_ENERGY.txt
+  ZETA7_SQUARE_BUDGET_AND_HIGHER_PADIC_CONTENT.txt
+
+0. RESULTS
+
+For the retained q_K=K^(o(1)), set
+
+  Z_K=K/[q_K (log K)^2].
+
+The exact Gauss denominator exponents satisfy
+
+  sum_(p<=Z_K, p prime, p not dividing q_K) c_K(p)log p
+       <=100 K^2/log K=o(K^2)                            (eventually).
+
+Thus the unresolved normalized small-prime cost is confined to
+
+  p dividing q_K,
+  Z_K<p<=K/5, p not dividing q_K.
+
+The second range has p^2>2K eventually. This is a genuine reduction for
+the actual rational-pole determinant, not only its polynomial moments.
+
+The exact full-functional distribution law is also established below:
+splitting into p residue classes changes the pencil parameter by
+
+  X -> p^(-7) X+C_p, C_p in Z_p.
+
+It does not leave X fixed. Centering at its integral fixed point produces
+Y -> p^(-7)Y and controls its precise effect on Gauss denominators.
+This correction alone is too small to supply a quadratic content saving.
+
+The final integer condition from the energy companion remains OPEN:
+
+  for every N, some K>=N has L_small(K)^2<=2^(K^2).
+
+1. EXACT FINITE BOUND AT EVERY NONFILTER PRIME
+
+Suppress the subscript K. Retain the actual A,J,W,D,Delta and the
+pole-adapted Gram B(X) from the parents. Let
+
+  q=q_K, r=6q, m=|A|, d=rm, h=|J|,
+  l_j=D/(t+j^2),
+  B_(j,k)(X)=mu_X(W l_j l_k/D).
+
+Assume K>=16, m>=1, h<=K, d+h<=2K, p<=K is prime and p does not divide q.
+These size conditions hold eventually for the retained family. Put
+
+  a=floor(log_p(2K)), b=floor(log_p m),
+  L=floor(log_p(2(d+h)+7)),
+  E=max(8L+v_p(720),7floor(log_p K)+v_p(6)).
+
+Then the following explicit upper bound holds:
+
+  c_K(p)<=6h/(p-1)+(4d+4h+12)qa
+            +h[2r(b+1)+(4q+4)a+2+E].                   (1)
+
+In particular,
+
+  c_K(p)log p<=100 Kq log K.                            (2)
+
+The following paragraphs prove (1) without an assumed determinant
+content bound or a prime distribution theorem.
+
+2. CRT COUNTS AND UNIFORM FIXED DIVISORS
+
+Because p is coprime to q, the Chinese remainder theorem gives, for every
+e>=1 and every residue u modulo p^e,
+
+  |#{j in J:j=u mod p^e}-h/p^e|<=2q.                   (3)
+
+Indeed J is the union, inside one integer interval, of the nonunit residue
+classes modulo q. Count each class modulo qp^e; the error is at most one
+per class. Comparing with the same count for h proves (3).
+
+For every x in Z_p, each of the products product_(a=1)^m(a-x/q) and
+product_(a=1)^m(a+x/q) is divisible by m! in Z_p. These are factorial
+multiples of integer-valued binomial polynomials. Since q is a p-unit,
+
+  v_p W(-x^2)>=2r v_p(m!)
+       >=2d/(p-1)-2r(b+1)=:U_W.                         (4)
+
+The last step is Legendre's digit-sum formula.
+
+Remove any set of at most two poles from D. Counting each sign x and -x
+using (3), and summing e=1,...,a, gives the uniform bound
+
+  v_p product_(j remaining)(j^2-x^2)
+      >=2h/(p-1)-(4q+4)a-2=:U_D.                       (5)
+
+Only a lower bound is needed, so higher powers may be discarded.
+The geometric tail omitted from 2h/(p-1) is at most two because
+p^a>2K/p and h<=K. Empty or exact-root values cause no problem; an exact
+zero has infinite valuation.
+
+3. POLYNOMIAL MOMENTS AND THE ACTUAL DIAGONAL
+
+For a polynomial f of degree at most M which takes values in p^u Z_p
+on Z_p, its Mahler expansion in binomial polynomials has coefficients of
+valuation at least u. Differentiation loses at most floor(log_p M)
+powers, using
+
+  (binom(z,n))'=sum_(i=1)^n (-1)^(i-1) binom(z,n-i)/i.
+
+The Bernoulli functional obeys I_p(binom(z,n))=(-1)^n/(n+1), so its
+application loses at most floor(log_p(M+1)) further powers. Combined
+with the exact identity
+
+  mu_poly(P)=I_p((z^7P(-z^2))^(5))/720,
+
+this bounds polynomial moments with six logarithmic losses and v_p(720).
+
+The divided difference also has a uniform integer-valued bound. From
+Vandermonde's binomial identity,
+
+  [binom(x+y,n)-binom(x,n)]/y
+       =sum_(i=1)^n binom(x,n-i)binom(y-1,i-1)/i.
+
+Thus one divided difference loses at most floor(log_p M), uniformly in
+its two Z_p arguments. Applying this bound a second time gives the loss
+of at most twice that number for a second divided difference. Repeated
+arguments are understood by the polynomial extension of the formula.
+
+For off-diagonal entries j!=k, the polynomial argument is
+W D/((t+j^2)(t+k^2)); (4)--(5) supply a fixed divisor of at least U_W+U_D.
+The moment estimate then applies.
+
+For the actual diagonal put N_j=W l_j and f_j(z)=N_j(-z^2). Its
+polynomial part is
+
+  R_(j,j)=[N_j(t)-N_j(-j^2)]/(t+j^2),
+  R_(j,j)(-z^2)=-f_j[z,j,-j].
+
+The identity follows because f_j is even. By (4)--(5), f_j has fixed
+divisor at least U_W+U_D. Its second divided difference and subsequent
+polynomial moment therefore lose at most 8L+v_p(720) powers.
+
+The remaining diagonal pole term is
+
+  N_j(-j^2)[j^6(X-H_j^(7))+1/(2j)-1/6].
+
+The residue N_j(-j^2) has valuation at least U_W+U_D. The bracket is
+coefficientwise of valuation at least
+-7floor(log_p K)-v_p(6). This retains the actual harmonic term and both
+endpoint corrections, including p=2,3,5,7.
+
+It follows that EVERY coefficient of B(X) has valuation at least
+
+  U_W+U_D-E.
+
+Hence
+
+  gamma_p(det B)>=h(U_W+U_D-E).                         (6)
+
+This is the step missing from an argument using only off-diagonal entries.
+
+4. LEADING COEFFICIENT AND THE FINITE COST
+
+The X coefficient of B is diagonal with entries
+
+  d_j=j^6 W(-j^2)l_j(-j^2).
+
+Counting valuations with (3), and using that every nonzero j, j+/-a,
+and j+/-k in these products has absolute value at most 2K, gives
+
+  v_p(lc det B)
+    <=2h(d+h)/(p-1)+6h/(p-1)+(4d+4h+12)qa.             (7)
+
+The monic polynomial det B/lc(det B) is exactly Fmon_K. Subtract (6)
+from (7), then use (4)--(5). The quadratic terms cancel and yield (1).
+
+For completeness, (2) follows by elementary bounds:
+
+  log p/(p-1)<=1,
+  a log p<=log(2K)<=5log K/4,
+  (b+1)log p<=log m+log p<=2log K,
+  L log p<=log(4K+7)<=2log K,
+  v_p(720)log p<=log720<=3log K,
+  E log p<=19log K.
+
+Together with d+h<=2K, h<=K, r=6q, q>=1 and K>=16, these bound the
+right side of (1), multiplied by log p, by less than 70 Kq log K.
+The stated constant 100 leaves harmless slack.
+
+5. ASYMPTOTIC REDUCTION OF THE SMALL-PRIME RANGE
+
+There are at most Z_K primes below Z_K, so (2) directly gives
+
+  sum_(p<=Z_K,p not dividing q_K)c_K(p)log p
+      <=100 Kq_K log K * K/[q_K(log K)^2]
+      =100K^2/log K=o(K^2).                             (8)
+
+No PNT or AHVRPNT is needed. In particular every fixed base prime p<=H=11
+has c_K(p)=o(K^2). The bound is uniform and also removes the growing
+nonfilter range below Z_K.
+
+Since q_K=K^(o(1)), Z_K=K^(1-o(1)) and Z_K^2/(2K) tends to infinity.
+Thus p^2>2K on the remaining nonfilter range Z_K<p<=K/5. This simplifies
+future collision analysis, but the previously proved fixed-window
+mixed-minor profile must not be extrapolated to this moving range without
+a uniform estimate.
+
+6. EXACT FULL-FUNCTIONAL DISTRIBUTION LAW
+
+Fix p>7. On the Tate algebra Q_p<z>, consisting of series sum a_n z^n
+with a_n tending p-adically to zero, define
+
+  I(sum a_nz^n)=sum a_nB_n.
+
+The sum converges since v_p(B_n)>=-1. It is a continuous linear
+functional in the coefficient norm, not a probability measure. The
+polynomial shift and distribution identities extend by continuity.
+
+Adjoin finite linear combinations of f_j(z)=(z+j)^(-6), j in Z. Analytic
+terms and the distinct principal parts are uniquely separated. Define
+
+  I_X(f_j)=6(X-T(j)),
+  T(j)=H_(j-1)^(7) if j>=1,
+  T(0)=0,
+  T(j)=H_(-j)^(7) if j<=-1,
+
+and let I_X=I on the analytic part. In particular I_X(z^-6)=6X is an
+explicit finite-part convention, not an ordinary integral across a pole.
+
+For the retained rational R(t), set S(z)=z^7R(-z^2). Then
+
+  mu_X(R)=I_X(S^(5))/720.                              (9)
+
+For polynomial R this is the Bernoulli identity. For R=1/(t+j^2), use
+
+  z^7/(j^2-z^2)=-z^5-j^2z^3-j^4z
+                  -(j^6/2)[(z-j)^-1+(z+j)^-1].
+
+Five derivatives give -120+60j^6[(z-j)^-6+(z+j)^-6]; applying I_X/720
+recovers exactly j^6(X-H_j^(7))+1/(2j)-1/6.
+
+Under z->a+pz, a singular term is p^-6 f_((a+j)/p) if p divides a+j.
+Otherwise (pz+a+j)^-6 is analytic in the Tate algebra. For a p-unit r put
+
+  V_p(r)=I((pz+r)^-6)
+       =sum_(n>=0) (-1)^n binom(n+5,5) p^n r^(-n-6) B_n,
+  C_p=(6p)^-1 sum_(r=1)^(p-1) V_p(r).
+
+One has V_p(r)=r^-6 mod p; the n=1 term is p-integral with a factor p,
+and terms n>=2 have valuation at least one. Since p>7, p-1 does not
+divide six, so sum_r r^-6=0 mod p. Hence C_p belongs to Z_p.
+
+Define the distribution defect D(j) by
+
+  D(j)=I_X(f_j)-p^-1 sum_(a=0)^(p-1)I_X(f_j(a+pz)).
+
+Shifting j to j+1 telescopes the residue sum to its two endpoints.
+For j!=0 both the analytic and singular shift rules give -6j^-7; for
+j=0 both give zero by the finite-part convention. Thus D(j+1)=D(j).
+At j=0 it is exactly
+
+  D(j)=6[(1-p^-7)X-C_p].
+
+By linearity, for every function f in the stated analytic-plus-principal-
+part space,
+
+  p^-1 sum_(a=0)^(p-1) I_X(f(a+pz))
+       =I_(p^-7 X+C_p)(f).                              (10)
+
+For mu_X(R), the omitted defect would be
+[X]mu_X(R)*[(1-p^-7)X-C_p]. It aligns with the X coefficient of the
+Gram pencil and cannot be dropped.
+
+7. INTEGRAL CENTERING AND ITS LIMITED GAUSS SAVING
+
+The affine map in (10) has fixed point
+
+  theta_p=C_p/(1-p^-7)=p^7 C_p/(p^7-1) in p^7 Z_p.
+
+This is a p-adic coefficient-analysis parameter, not an identification
+with the actual real zeta(7). With Y=X-theta_p, a residue split sends
+Y to p^-7Y. Iterating gives
+
+  p^-m sum_(a=0)^(p^m-1) I_(theta_p+Y)(f(a+p^mz))
+       =I_(theta_p+p^(-7m)Y)(f).
+
+For a monic polynomial F of degree h, the monic distributed polynomial is
+
+  F_m(Y)=p^(7mh) F(theta_p+p^(-7m)Y).
+
+Integral translation preserves Gauss valuation: substitution by theta_p
+and its inverse both have integral binomial matrices. If
+F(theta_p+Y)=sum_i a_iY^i with a_h=1, then
+
+  c_p(F_m)=max_i[-v_p(a_i)-7m(h-i)],
+  0<=c_p(F)-c_p(F_m)<=7mh.                              (11)
+
+At the natural depth m=O(log K), this scalar change saves at most
+O(K log K) for each fixed p. Even summing the weighted bound at depths
+m_p<=floor(log_p(2K)) over the filter primes p<=sqrt(log K) gives only
+O(K(log K)^(3/2))=o(K^2). The affine rescaling by itself cannot supply a
+quadratic filter-prime content saving.
+
+The matrix is a sum of local residue matrices; its determinant does not
+factor into determinants with cutoff K/p. The local integrands also leave
+the original even, single-selector form. A useful recursive determinant
+estimate must control these mixed terms rather than only (11).
+
+For finite precision, the tail of V_p(r) starting at n=M>=2 has valuation
+at least M-1. The corresponding C_p tail has valuation at least M-2.
+Thus C_p and theta_p admit explicit finite-precision evaluation. Such an
+evaluation is not, by itself, a cofinal bound for the determinant content.
+
+8. FOUR FILTER PRIMES FORCE A REAL CONTENT OBLIGATION
+
+Let S={13,17,19,23}; all four divide q_K eventually. Put
+h_p=#{j in J_K:p divides j}. Since every numerator index is divisible
+by p, every selected p-divisible pole gives at least 2d powers in W(-j^2):
+
+  v_p(lc Delta_K)>=2d h_p,
+  h_p/K->lambda/p.
+
+Since d/K->9/20, lambda=37/40, and log p>2,
+
+  liminf K^-2 sum_(p in S)v_p(lc Delta_K)log p
+    >=(333/400)sum_(p in S)log p/p
+    >(333/200)(1/15+1/18+1/20+1/24)
+    =25641/72000.                                     (12)
+
+This exceeds the new ENTIRE small-prime allowance 25493/72000 by
+37/18000. It is a bound for the raw leading coefficient, NOT for c_K(p).
+The exact identity
+
+  c_K(p)=v_p(lc Delta_K)-gamma_p(Delta_K)
+
+shows why genuine content cancellation is required. Along any cofinal
+sequence meeting the integer square budget, (12) and
+log L_small/K^2<=1123/3240 require a positive aggregate content saving
+from these four primes alone, with asymptotic lower bound at least
+
+  25641/72000-1123/3240=6169/648000.
+
+This does not prove that the required cancellation fails. It identifies
+a nonzero quadratic amount which must actually be established. Neither
+the affine change in (11) nor a degree-factorial change to integer-valued
+polynomials in X can automatically provide it; the latter also changes
+the global normalization by at most O(K log K).
+
+9. REMAINING EXACT TARGET AND EVIDENCE
+
+After (8), the retained sufficient target can equivalently be pursued as
+a cofinal bound below 25493/72000 for the normalized sum over
+
+  filter primes p|q_K, and nonfilter primes Z_K<p<=K/5.
+
+The square budget L_small(K)^2<=2^(K^2) is a convenient stronger integer
+certificate. No such cofinal construction is proved by this note.
+
+The new receiver module at source234d1f2cdf44bafdd33fd1048e50eda5f5a5ac77
+was separately submitted to the user-assigned native workers01 and02.
+Both immutable publications were read back; execution/results are UNKNOWN.
+This paper is not in that Lean target. No local Lean/Lake/kernel run,
+numerical pilot, explicit hashing, CI/GitHub state polling, final
+certification, database admission, or theorem-binary publication occurred.
+
+All derivations concern the actual retained moment identities. The newly
+proved nonfilter estimate uses only exact finite arithmetic, CRT counting,
+integer-valued polynomials and Bernoulli identities. It adds no AHVRPNT,
+GRH, probability, or irrationality assumption. The filter-prime content and
+moving-range estimates remain open mathematical providers.
