@@ -184,8 +184,10 @@ theorem factorialLockStep (x : ℝ) (b : ℕ → ℤ) (k : ℕ)
     calc
       _ = 1 * |((k + 1).factorial : ℝ) * x - (b (k + 1) : ℝ)| := by ring
       _ ≤ (((k + 1 : ℕ) : ℝ) + 1) *
-          |((k + 1).factorial : ℝ) * x - (b (k + 1) : ℝ)| :=
-        mul_le_mul_of_nonneg_right (by positivity) (abs_nonneg _)
+          |((k + 1).factorial : ℝ) * x - (b (k + 1) : ℝ)| := by
+        have hnonneg : 0 ≤ ((k + 1 : ℕ) : ℝ) := Nat.cast_nonneg _
+        have hscale : (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 1 := by linarith
+        exact mul_le_mul_of_nonneg_right hscale (abs_nonneg _)
       _ ≤ _ := h₁
   let d : ℤ := b (k + 1) - ((k + 1 : ℕ) : ℤ) * b k
   have hd : (d : ℝ) =
