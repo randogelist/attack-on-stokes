@@ -50,7 +50,8 @@ theorem toyW_natDegree : toyW.natDegree = 78 :=
 
 theorem toyD_natDegree : toyD.natDegree = 13 := by
   change (∏ b : Fin 13, (X + C ((toyPole b : ℤ) ^ 2))).natDegree = 13
-  rw [Polynomial.natDegree_prod_of_monic
+  rw [Polynomial.natDegree_prod_of_monic Finset.univ
+    (fun b : Fin 13 => (X + C ((toyPole b : ℤ) ^ 2) : ℤ[X]))
     (fun b _ => Polynomial.monic_X_add_C ((toyPole b : ℤ) ^ 2))] <;> simp
 
 theorem toyQ_natDegree (n : ℕ) : (toyQ n).natDegree = 65 + n := by
