@@ -1,14 +1,18 @@
 {
-  "schema": "frontdoor-project-input-spine-v2",
+  "schema": "frontdoor-project-input-spine-v3",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "Irrationality-operator",
-  "parent_source_inspected": "86ffad368e3ffca6ed3691da3e60e3766d86eb46",
+  "publication_base_source": "c0beb70f551abd00d9a6cd7191cc05f762f68e02",
   "provider_pin_retained": "286f544daf68c3dbb0aba5f3493f105d92157d78",
   "lean": "leanprover/lean4:v4.33.0",
   "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
-  "endpoint": "NumberTheory.Frontdoor.frontdoor_of_project_inputs",
-  "endpoint_status": "CANDIDATE_CONDITIONAL_ON_TWO_RESEARCH_INPUTS_AND_CONCRETE_SCALE_BALANCE",
+  "endpoint": "NumberTheory.Frontdoor.frontdoor_of_project_axioms",
+  "endpoint_status": "SOURCE_CANDIDATE_RELATIVE_TO_TWO_RESEARCH_AXIOMS",
+  "explicit_endpoint_arguments": [
+    "b : Nat",
+    "hb : 2 <= b"
+  ],
   "research_axioms": [
     {
       "module": "Frontdoor.ProjectInputs",
@@ -19,15 +23,16 @@
       "declaration": "AX_FRONTIER_CRITICAL_MEASURE"
     }
   ],
-  "remaining_explicit_concrete_hypothesis": "forall s : Real, 0 < s -> s < 1 -> General.CriticalBalance (cubicSystem b s) s",
+  "remaining_explicit_concrete_hypotheses": [],
+  "stronger_quantitative_endpoint": "NumberTheory.Frontdoor.concrete_scale_product_limit",
   "source_modules": [
     {
       "module": "Frontdoor",
       "imports": [
-        "Frontdoor.ProjectAssembly",
+        "Frontdoor.ProjectClosure",
+        "Frontdoor.ConcreteScaleLimit",
         "Frontdoor.PrefixEdge"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
       "native_evidence": []
     },
     {
@@ -41,8 +46,15 @@
         "Mathlib.Tactic.Positivity",
         "Lean.Elab.Tactic.Omega"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
-      "native_evidence": []
+      "native_evidence": [
+        {
+          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+          "request": "frontdoor-edge-alphabet-20261206-191547-r2-e09",
+          "run": "47691255964",
+          "job": 146214109845,
+          "exit_code": 0
+        }
+      ]
     },
     {
       "module": "Frontdoor.AnchorBridge",
@@ -51,7 +63,6 @@
         "Intermediate.Bridge10",
         "Mathlib.Topology.Algebra.InfiniteSum.NatInt"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
       "native_evidence": []
     },
     {
@@ -60,7 +71,6 @@
         "Frontdoor.Certificates",
         "Frontdoor.IntegerWitness"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
       "native_evidence": []
     },
     {
@@ -71,7 +81,6 @@
         "Frontdoor.PerfectCardinality",
         "Frontdoor.GeometryContracts"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
       "native_evidence": []
     },
     {
@@ -79,7 +88,14 @@
       "imports": [
         "Frontdoor.Definitions"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.ClippingCriterionEdge",
+      "imports": [
+        "Frontdoor.CubicGrowthEdge",
+        "Frontdoor.AlphabetEdge"
+      ],
       "native_evidence": []
     },
     {
@@ -89,7 +105,25 @@
         "Frontdoor.CubicGrowthEdge",
         "Frontdoor.WeightAdmissionEdge"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.ConcreteScaleBalance",
+      "imports": [
+        "Frontdoor.CubicLogErrorEdge",
+        "Frontdoor.RoundingErrorEdge",
+        "Frontdoor.ScaleBalanceEdge",
+        "Frontdoor.ConcreteSystem"
+      ],
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.ConcreteScaleLimit",
+      "imports": [
+        "Frontdoor.CubicLogErrorEdge",
+        "Frontdoor.RoundingErrorEdge",
+        "Frontdoor.ScaleLimitEdge"
+      ],
       "native_evidence": []
     },
     {
@@ -98,7 +132,17 @@
         "Frontdoor.ProjectInputs",
         "Frontdoor.GeometryContracts"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.CountingEdge",
+      "imports": [
+        "Frontdoor.GeometryContracts",
+        "Frontdoor.CubicGrowthEdge",
+        "Frontdoor.AlphabetEdge",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Topology.Algebra.InfiniteSum.NatInt"
+      ],
       "native_evidence": []
     },
     {
@@ -107,7 +151,24 @@
         "Frontdoor.DenominatorEdge",
         "Lean.Elab.Tactic.Omega"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": [
+        {
+          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+          "request": "frontdoor-edge-growth-20261206-r1-e05",
+          "run": "47691843536",
+          "job": 146215957780,
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "module": "Frontdoor.CubicLogErrorEdge",
+      "imports": [
+        "Frontdoor.CountingEdge",
+        "Frontdoor.GeometricGrowthEdge",
+        "Frontdoor.ClippingCriterionEdge",
+        "Mathlib.Topology.Algebra.InfiniteSum.Ring"
+      ],
       "native_evidence": []
     },
     {
@@ -118,7 +179,6 @@
         "Mathlib.Topology.MetricSpace.Perfect",
         "Mathlib.Analysis.Real.Cardinality"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
       "native_evidence": []
     },
     {
@@ -130,7 +190,6 @@
         "Mathlib.Tactic.Positivity",
         "Mathlib.Tactic.Ring"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
       "native_evidence": []
     },
     {
@@ -140,7 +199,6 @@
         "Frontdoor.DimensionOrder",
         "Mathlib.Data.ENNReal.Real"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
       "native_evidence": []
     },
     {
@@ -149,7 +207,25 @@
         "Mathlib.Data.Real.Basic",
         "Mathlib.Tactic.Linarith"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": [
+        {
+          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+          "request": "frontdoor-edge-order-20261206-r1-e05",
+          "run": "47691843536",
+          "job": 146215957772,
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "module": "Frontdoor.EventualClippingEdge",
+      "imports": [
+        "Frontdoor.ClippingCriterionEdge",
+        "Frontdoor.GeometricGrowthEdge",
+        "Frontdoor.InteriorWeightEdge",
+        "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+        "Mathlib.Tactic.Ring"
+      ],
       "native_evidence": []
     },
     {
@@ -157,7 +233,15 @@
       "imports": [
         "Frontdoor.Definitions"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.GeometricGrowthEdge",
+      "imports": [
+        "Frontdoor.CubicGrowthEdge",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.SpecificLimits.Normed"
+      ],
       "native_evidence": []
     },
     {
@@ -165,8 +249,15 @@
       "imports": [
         "Frontdoor.Definitions"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
-      "native_evidence": []
+      "native_evidence": [
+        {
+          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+          "request": "frontdoor-edge-geometry-20261206-r1-e09",
+          "run": "47691843536",
+          "job": 146215957669,
+          "exit_code": 0
+        }
+      ]
     },
     {
       "module": "Frontdoor.IntegerWitness",
@@ -176,7 +267,23 @@
         "Mathlib.Tactic.Linarith",
         "Mathlib.Tactic.Positivity"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": [
+        {
+          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+          "request": "frontdoor-edge-witness-20261206-r1-e09",
+          "run": "47691843536",
+          "job": 146215957706,
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "module": "Frontdoor.InteriorWeightEdge",
+      "imports": [
+        "Frontdoor.AlphabetEdge",
+        "Frontdoor.DenominatorEdge",
+        "Frontdoor.GeometryContracts"
+      ],
       "native_evidence": []
     },
     {
@@ -185,7 +292,6 @@
         "Frontdoor.DenominatorEdge",
         "Mathlib.Tactic.Linarith"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
       "native_evidence": []
     },
     {
@@ -194,16 +300,30 @@
         "Mathlib.Topology.MetricSpace.Perfect",
         "Mathlib.Analysis.Real.Cardinality"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
-      "native_evidence": []
+      "native_evidence": [
+        {
+          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+          "request": "frontdoor-edge-cardinality-20261206-r1-e09",
+          "run": "47691843536",
+          "job": 146215957678,
+          "exit_code": 0
+        }
+      ]
     },
     {
       "module": "Frontdoor.PrefixEdge",
       "imports": [
         "Frontdoor.DenominatorEdge"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
-      "native_evidence": []
+      "native_evidence": [
+        {
+          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+          "request": "frontdoor-edge-prefix-20261206-191547-r2-e05",
+          "run": "47691255964",
+          "job": 146214109842,
+          "exit_code": 0
+        }
+      ]
     },
     {
       "module": "Frontdoor.ProjectAssembly",
@@ -212,7 +332,14 @@
         "Frontdoor.AnchorBridge",
         "Frontdoor.ResidualBridge"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.ProjectClosure",
+      "imports": [
+        "Frontdoor.ProjectAssembly",
+        "Frontdoor.ConcreteScaleBalance"
+      ],
       "native_evidence": []
     },
     {
@@ -220,8 +347,15 @@
       "imports": [
         "Frontdoor.GeneralSystem"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
-      "native_evidence": []
+      "native_evidence": [
+        {
+          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+          "request": "frontdoor-edge-inputs-20261206-r1-e05",
+          "run": "47691843536",
+          "job": 146215957683,
+          "exit_code": 0
+        }
+      ]
     },
     {
       "module": "Frontdoor.ResidualBridge",
@@ -229,7 +363,35 @@
         "Frontdoor.ConcreteAdmission",
         "Frontdoor.LocalizationEdge"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.RoundingErrorEdge",
+      "imports": [
+        "Frontdoor.CountingEdge",
+        "Frontdoor.InteriorWeightEdge",
+        "Frontdoor.GeometricGrowthEdge",
+        "Frontdoor.ClippingCriterionEdge",
+        "Frontdoor.EventualClippingEdge"
+      ],
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.ScaleBalanceEdge",
+      "imports": [
+        "Frontdoor.GeometryContracts",
+        "Frontdoor.AlphabetEdge",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Ring"
+      ],
+      "native_evidence": []
+    },
+    {
+      "module": "Frontdoor.ScaleLimitEdge",
+      "imports": [
+        "Frontdoor.CountingEdge",
+        "Frontdoor.ScaleBalanceEdge"
+      ],
       "native_evidence": []
     },
     {
@@ -239,41 +401,82 @@
         "Frontdoor.DenominatorEdge",
         "Mathlib.Order.Monotone.Basic"
       ],
-      "state": "PREPARED_STATIC_CANDIDATE",
-      "native_evidence": []
+      "native_evidence": [
+        {
+          "source": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+          "request": "frontdoor-edge-weights-20261206-r1-e09",
+          "run": "47691843536",
+          "job": 146215957732,
+          "exit_code": 0
+        }
+      ]
     }
   ],
   "static_checks": {
     "internal_imports_resolved": true,
     "import_graph_acyclic": true,
-    "theorem_declarations": 77,
-    "new_research_axioms": 2,
+    "theorem_declarations": 144,
+    "research_axiom_declarations": 2,
     "proof_placeholders": 0
   },
-  "first_edge_wave": [
+  "admission_record": "FRONTDOOR_ADMISSION.json",
+  "next_edges": [
     {
-      "id": "frontdoor-edge-prefix-20261206T191547Z-e05",
-      "target": "+Frontdoor.PrefixEdge:leanArts",
+      "id": "frontdoor-edge-location-20261206-r2-e05",
+      "target": "+Frontdoor.LocalizationEdge:leanArts",
       "worker": "leaner-e-05",
-      "publication_status_at_source_preparation": "NOT_YET_ACKNOWLEDGED"
+      "module": "Frontdoor.LocalizationEdge"
     },
     {
-      "id": "frontdoor-edge-alphabet-20261206T191547Z-e09",
-      "target": "+Frontdoor.AlphabetEdge:leanArts",
+      "id": "frontdoor-edge-system-20261206-r1-e09",
+      "target": "+Frontdoor.ConcreteSystem:leanArts",
       "worker": "leaner-e-09",
-      "publication_status_at_source_preparation": "NOT_YET_ACKNOWLEDGED"
+      "module": "Frontdoor.ConcreteSystem"
+    },
+    {
+      "id": "frontdoor-edge-clipcriterion-20261206-r1-e05",
+      "target": "+Frontdoor.ClippingCriterionEdge:leanArts",
+      "worker": "leaner-e-05",
+      "module": "Frontdoor.ClippingCriterionEdge"
+    },
+    {
+      "id": "frontdoor-edge-geometric-20261206-r1-e09",
+      "target": "+Frontdoor.GeometricGrowthEdge:leanArts",
+      "worker": "leaner-e-09",
+      "module": "Frontdoor.GeometricGrowthEdge"
+    },
+    {
+      "id": "frontdoor-edge-counting-20261206-r1-e05",
+      "target": "+Frontdoor.CountingEdge:leanArts",
+      "worker": "leaner-e-05",
+      "module": "Frontdoor.CountingEdge"
+    },
+    {
+      "id": "frontdoor-edge-interiorweights-20261206-r1-e09",
+      "target": "+Frontdoor.InteriorWeightEdge:leanArts",
+      "worker": "leaner-e-09",
+      "module": "Frontdoor.InteriorWeightEdge"
+    },
+    {
+      "id": "frontdoor-edge-scalebalance-20261206-r1-e05",
+      "target": "+Frontdoor.ScaleBalanceEdge:leanArts",
+      "worker": "leaner-e-05",
+      "module": "Frontdoor.ScaleBalanceEdge"
+    },
+    {
+      "id": "frontdoor-edge-certificates-20261206-r1-e09",
+      "target": "+Frontdoor.Certificates:leanArts",
+      "worker": "leaner-e-09",
+      "module": "Frontdoor.Certificates"
     }
   ],
   "admission_rules": {
     "edges_before_bridges": true,
     "matching_dependency_evidence_required": true,
-    "bridge_marker": "!=!",
-    "marker_requires_matching_successful_native_bridge_build": true,
     "no_ci_github_state_polling": true,
     "local_lean_execution": false,
     "local_kernel_audits": false,
     "explicit_hashing": false
   },
-  "evidence_scope": "Prepared source is not a native work pass; a work pass is not final certification, database admission, or binary publication.",
-  "publication_base_source": "851a9a5264005b431043239723190961739663a4"
+  "evidence_scope": "Prepared source is not a native work pass; a work pass is not final certification, database admission, or binary publication."
 }

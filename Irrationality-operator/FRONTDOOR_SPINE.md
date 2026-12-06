@@ -6,22 +6,24 @@ This source batch assembles the fixed FRONTDOOR construction in
 `Irrationality-operator` on `randogelist/attack-on-stokes/main`. Its endpoint is:
 
 ```lean
-theorem NumberTheory.Frontdoor.frontdoor_of_project_inputs
-    (b : ℕ) (hb : 2 ≤ b)
-    (balance : ∀ s : ℝ, 0 < s → s < 1 →
-      NumberTheory.Frontdoor.General.CriticalBalance
-        (NumberTheory.Frontdoor.cubicSystem b s) s) :
+theorem NumberTheory.Frontdoor.frontdoor_of_project_axioms
+    (b : ℕ) (hb : 2 ≤ b) :
     NumberTheory.Frontdoor.Statement b
 ```
 
 The endpoint has a candidate proof body. The concrete admission, endpoints,
 ordinary nesting, common anchor, interval localization, residual adapter,
 topology adapter, and final certificate connections also have candidate
-proof bodies. The explicit remaining concrete analytic hypothesis is the
-interior scale balance. No theorem declaring unconditional FRONTDOOR has
-been inserted.
+proof bodies. The interior scale balance now also has a candidate proof
+from the concrete definitions. No clipping, error-summability, or balance
+hypothesis remains in the displayed endpoint. The two authorized project
+research axioms remain its inputs; no axiom-free FRONTDOOR closure is claimed.
 
-All new modules are source candidates awaiting matching native work checks.
+The first nine target checks have matching successful native build receipts
+at source `5c2d3056052d0d77d7a1bc027e351ad41638d7a1`. The first localization
+check found a real-order API error; its proof has been repaired for a fresh
+request. New analytic modules and the final closure still await their
+matching native checks. `FRONTDOOR_ADMISSION.json` records exact evidence.
 Static review is not compilation evidence. A native work pass, final
 certification, database admission, and binary publication are distinct.
 
@@ -82,7 +84,9 @@ are the paper's `c_(n+1)` and `w_(n+1)`. A prefix at `n` contains exactly
 | `DimensionClosure` | Interior positive finite measure and ordinary inclusion | All dimensions, including both endpoints, and strict nesting |
 | `PerfectCardinality` | Perfectness and the explicit common member | Continuum cardinality |
 | `Assembly` | Arithmetic, topology, and measure certificates | Complete FRONTDOOR proposition |
-| `ProjectAssembly` | Concrete adapters and the two project inputs | The certificates and capstone, with the concrete scale balance retained |
+| `ProjectAssembly` | Concrete adapters and the two project inputs | The original receiving theorem, retaining the scale-balance argument |
+| `ConcreteScaleBalance` | Concrete count and width estimates | The required balance for every admitted base and interior parameter |
+| `ProjectClosure` | The receiving theorem and concrete balance | The full statement with only `b` and `2 ≤ b` explicit, relative to the two research axioms |
 
 The current proof reaches irrationality through the explicit residual and
 the existing integer-form soundness theorem. Its concrete residual is
@@ -91,9 +95,9 @@ the existing integer-form soundness theorem. Its concrete residual is
 0<q_nX-P_n\le\frac{2}{(n+3)^2}.
 \]
 
-## Remaining concrete analytic bridge
+## Concrete analytic proof chain
 
-For every admitted base and interior parameter, prove
+The new source proves, for every admitted base and interior parameter,
 
 \[
 0<c_{b,s}\le N_nD_n^s\le C_{b,s}<\infty
@@ -108,7 +112,7 @@ N_n=\prod_{j<n}\left\lfloor\frac{r_j}{w_j}\right\rfloor,
 \qquad a(s)=\frac{2(1-s)}{1+2s}.
 \]
 
-The intended proof establishes eventual interior unclipping
+The candidate proof establishes eventual interior unclipping
 `w_n = ceil(q_n ^ a(s))`, controls the summable logarithmic rounding errors,
 and obtains
 
@@ -118,23 +122,47 @@ D_n\asymp q_n^{-(1+a(s))},\qquad
 1-\frac{a(s)}2=s(1+a(s)).
 \]
 
-This balance is an explicit hypothesis of the current endpoint. It has not
-been replaced with a third axiom. Once supplied, the prepared spine yields
-all selected FRONTDOOR conclusions, relative to the two authorized inputs.
+The modules supplying those arguments are:
+
+| Module | Result |
+|---|---|
+| `GeometricGrowthEdge` | Every positive inverse denominator power is summable, including any fixed polynomial weight |
+| `ClippingCriterionEdge` | Concrete polynomial and subquadratic real-power bounds force the natural ceiling into the clipped alphabet |
+| `InteriorWeightEdge` | Active-ceiling weight and width comparisons |
+| `EventualClippingEdge` | Both clipping inequalities eventually hold for every interior parameter |
+| `CountingEdge` | Exact finite count identities and the normalized logarithmic count transfer |
+| `CubicLogErrorEdge` | The denominator logarithmic error is bounded by `6/q_n` and is summable |
+| `RoundingErrorEdge` | The ceiling and digit-floor logarithmic errors have summable inverse-power bounds |
+| `ScaleBalanceEdge` | The exponent identity converts the count and width comparisons into critical balance |
+| `ScaleLimitEdge` and `ConcreteScaleLimit` | The actual cylinder quantity converges to an explicit finite positive limit |
+
+The quantitative strengthening is
+
+\[
+N_nD_n^s\longrightarrow
+\exp\bigl(\operatorname{countLogConstant}(b,s)+s\log2\bigr)>0.
+\]
+
+The scale and error proofs invoke neither research axiom. Their native
+verification remains pending. They supply the original scale-balance
+argument without introducing a third research axiom. The assembled full
+FRONTDOOR statement still depends on the two authorized generic inputs.
 
 ## Native admission order
 
-The first independent edge targets are:
+The first independent edge targets have passed actual native compilation:
 
 | Assigned worker | Target |
 |---|---|
 | `leaner-e-05` | `+Frontdoor.PrefixEdge:leanArts` |
 | `leaner-e-09` | `+Frontdoor.AlphabetEdge:leanArts` |
 
-Both requests must bind the same published source commit. The ordinary
-private `randogelist/test` request route supplies the immutable request IDs.
-Publication acknowledgment establishes SUBMITTED only. Queue, execution,
-and result states require their own matching observations.
+Those receipts bind source `5c2d3056052d0d77d7a1bc027e351ad41638d7a1`.
+Seven subsequent edge targets passed at that same source; localization is
+being repaired. The ordinary private `randogelist/test` request route
+supplies immutable request IDs for further checks. Publication acknowledgment
+establishes SUBMITTED only. Queue, execution, and result states require
+their own matching observations.
 
 Remaining edge checks precede dependent bridge checks. A bridge check may
 be submitted only after its dependency evidence is available. The marker

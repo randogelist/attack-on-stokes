@@ -39,6 +39,10 @@ theorem located_of_initial_residual (b : ℕ) (hb : 2 ≤ b) (x : ℝ)
   have hproduct' : (denom b 0 : ℝ) * x <
       (denom b 0 : ℝ) * (1 / (b : ℝ)) := by
     simpa only [div_eq_mul_inv, one_mul] using hproduct
-  exact ⟨hseed.trans hprefix, (mul_lt_mul_left hq).1 hproduct'⟩
+  refine ⟨hseed.trans hprefix, ?_⟩
+  by_contra hnot
+  have hreverse : 1 / (b : ℝ) ≤ x := le_of_not_gt hnot
+  have hscaled := mul_le_mul_of_nonneg_left hreverse hq.le
+  exact (not_lt_of_ge hscaled) hproduct'
 
 end NumberTheory.Frontdoor

@@ -1,0 +1,308 @@
+{
+  "schema": "frontdoor-native-admission-v1",
+  "classification": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "source_repository": "randogelist/attack-on-stokes",
+  "package": "Irrationality-operator",
+  "foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d"
+  },
+  "successful_target_checks": 9,
+  "failed_target_checks": 1,
+  "checks": [
+    {
+      "job_id": 146214109842,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47691255964/job/146214109842",
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47691255964",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "frontdoor-edge-prefix-20261206-191547-r2-e05",
+        "runner_name": "Leaner-05",
+        "slot": "05",
+        "source_commit": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Frontdoor.PrefixEdge:leanArts",
+        "utc": "2026-12-06T19:25:32.795830+00:00"
+      },
+      "actual_build_lines": [
+        "2026-12-06T19:25:29.7109622Z ✔ [2588/2590] Built Frontdoor.Definitions (7.3s)",
+        "2026-12-06T19:25:31.2267313Z ⚠ [2589/2590] Built Frontdoor.DenominatorEdge (1.6s)",
+        "2026-12-06T19:25:32.7382400Z ⚠ [2590/2590] Built Frontdoor.PrefixEdge (1.5s)",
+        "2026-12-06T19:25:32.7543012Z Build completed successfully (2590 jobs)."
+      ]
+    },
+    {
+      "job_id": 146214109845,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47691255964/job/146214109845",
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47691255964",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "frontdoor-edge-alphabet-20261206-191547-r2-e09",
+        "runner_name": "Leaner-09",
+        "slot": "09",
+        "source_commit": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Frontdoor.AlphabetEdge:leanArts",
+        "utc": "2026-12-06T19:25:47.375997+00:00"
+      },
+      "actual_build_lines": [
+        "2026-12-06T19:25:45.2644512Z ✔ [2588/2589] Built Frontdoor.Definitions (7.7s)",
+        "2026-12-06T19:25:47.2893698Z ✔ [2589/2589] Built Frontdoor.AlphabetEdge (2.0s)",
+        "2026-12-06T19:25:47.2894184Z Build completed successfully (2589 jobs)."
+      ]
+    },
+    {
+      "job_id": 146215957669,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47691843536/job/146215957669",
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47691843536",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "frontdoor-edge-geometry-20261206-r1-e09",
+        "runner_name": "Leaner-09",
+        "slot": "09",
+        "source_commit": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Frontdoor.GeometryContracts:leanArts",
+        "utc": "2026-12-06T19:31:22.872826+00:00"
+      },
+      "actual_build_lines": [
+        "2026-12-06T19:31:22.7494462Z ✔ [2589/2589] Built Frontdoor.GeometryContracts (4.9s)",
+        "2026-12-06T19:31:22.7533167Z Build completed successfully (2589 jobs)."
+      ]
+    },
+    {
+      "job_id": 146215957678,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47691843536/job/146215957678",
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47691843536",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "frontdoor-edge-cardinality-20261206-r1-e09",
+        "runner_name": "Leaner-09",
+        "slot": "09",
+        "source_commit": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Frontdoor.PerfectCardinality:leanArts",
+        "utc": "2026-12-06T19:32:07.753743+00:00"
+      },
+      "actual_build_lines": [
+        "2026-12-06T19:32:07.6947376Z ✔ [1730/1730] Built Frontdoor.PerfectCardinality (1.4s)",
+        "2026-12-06T19:32:07.6951706Z Build completed successfully (1730 jobs)."
+      ]
+    },
+    {
+      "job_id": 146215957683,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47691843536/job/146215957683",
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47691843536",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "frontdoor-edge-inputs-20261206-r1-e05",
+        "runner_name": "Leaner-05",
+        "slot": "05",
+        "source_commit": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Frontdoor.ProjectInputs:leanArts",
+        "utc": "2026-12-06T19:33:00.994729+00:00"
+      },
+      "actual_build_lines": [
+        "2026-12-06T19:32:58.8785541Z ✔ [2589/2590] Built Frontdoor.GeneralSystem (2.5s)",
+        "2026-12-06T19:33:00.8944352Z ✔ [2590/2590] Built Frontdoor.ProjectInputs (2.0s)",
+        "2026-12-06T19:33:00.9454966Z Build completed successfully (2590 jobs)."
+      ]
+    },
+    {
+      "job_id": 146215957698,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47691843536/job/146215957698",
+      "receipt": {
+        "event": "finished",
+        "exit_code": 1,
+        "github_run_attempt": "1",
+        "github_run_id": "47691843536",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "frontdoor-edge-location-20261206-r1-e05",
+        "runner_name": "Leaner-05",
+        "slot": "05",
+        "source_commit": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Frontdoor.LocalizationEdge:leanArts",
+        "utc": "2026-12-06T19:31:13.040817+00:00"
+      },
+      "actual_build_lines": []
+    },
+    {
+      "job_id": 146215957706,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47691843536/job/146215957706",
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47691843536",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "frontdoor-edge-witness-20261206-r1-e09",
+        "runner_name": "Leaner-09",
+        "slot": "09",
+        "source_commit": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Frontdoor.IntegerWitness:leanArts",
+        "utc": "2026-12-06T19:33:44.062507+00:00"
+      },
+      "actual_build_lines": [
+        "2026-12-06T19:33:43.9972810Z ✔ [1867/1867] Built Frontdoor.IntegerWitness (1.9s)",
+        "2026-12-06T19:33:44.0022054Z Build completed successfully (1867 jobs)."
+      ]
+    },
+    {
+      "job_id": 146215957732,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47691843536/job/146215957732",
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47691843536",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "frontdoor-edge-weights-20261206-r1-e09",
+        "runner_name": "Leaner-09",
+        "slot": "09",
+        "source_commit": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Frontdoor.WeightAdmissionEdge:leanArts",
+        "utc": "2026-12-06T19:32:58.570209+00:00"
+      },
+      "actual_build_lines": [
+        "2026-12-06T19:32:58.5244857Z ✔ [2591/2591] Built Frontdoor.WeightAdmissionEdge (2.6s)",
+        "2026-12-06T19:32:58.5282773Z Build completed successfully (2591 jobs)."
+      ]
+    },
+    {
+      "job_id": 146215957772,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47691843536/job/146215957772",
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47691843536",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "frontdoor-edge-order-20261206-r1-e05",
+        "runner_name": "Leaner-05",
+        "slot": "05",
+        "source_commit": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Frontdoor.DimensionOrder:leanArts",
+        "utc": "2026-12-06T19:34:36.686039+00:00"
+      },
+      "actual_build_lines": [
+        "2026-12-06T19:34:36.6579359Z ✔ [846/846] Built Frontdoor.DimensionOrder (1.0s)",
+        "2026-12-06T19:34:36.6632407Z Build completed successfully (846 jobs)."
+      ]
+    },
+    {
+      "job_id": 146215957780,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47691843536/job/146215957780",
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47691843536",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "frontdoor-edge-growth-20261206-r1-e05",
+        "runner_name": "Leaner-05",
+        "slot": "05",
+        "source_commit": "5c2d3056052d0d77d7a1bc027e351ad41638d7a1",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Frontdoor.CubicGrowthEdge:leanArts",
+        "utc": "2026-12-06T19:35:14.054712+00:00"
+      },
+      "actual_build_lines": [
+        "2026-12-06T19:35:13.9859685Z ✔ [2590/2590] Built Frontdoor.CubicGrowthEdge (1.7s)",
+        "2026-12-06T19:35:13.9897788Z Build completed successfully (2590 jobs)."
+      ]
+    }
+  ],
+  "localization_repair": {
+    "error": "MulRightStrictMono Real required by unsuitable cancellation lemma",
+    "change": "Use explicit multiplication of the reversed inequality by the positive denominator",
+    "state": "PREPARED_FOR_FRESH_NATIVE_REQUEST"
+  },
+  "planned_next_edges": [
+    {
+      "id": "frontdoor-edge-location-20261206-r2-e05",
+      "target": "+Frontdoor.LocalizationEdge:leanArts",
+      "worker": "leaner-e-05",
+      "module": "Frontdoor.LocalizationEdge"
+    },
+    {
+      "id": "frontdoor-edge-system-20261206-r1-e09",
+      "target": "+Frontdoor.ConcreteSystem:leanArts",
+      "worker": "leaner-e-09",
+      "module": "Frontdoor.ConcreteSystem"
+    },
+    {
+      "id": "frontdoor-edge-clipcriterion-20261206-r1-e05",
+      "target": "+Frontdoor.ClippingCriterionEdge:leanArts",
+      "worker": "leaner-e-05",
+      "module": "Frontdoor.ClippingCriterionEdge"
+    },
+    {
+      "id": "frontdoor-edge-geometric-20261206-r1-e09",
+      "target": "+Frontdoor.GeometricGrowthEdge:leanArts",
+      "worker": "leaner-e-09",
+      "module": "Frontdoor.GeometricGrowthEdge"
+    },
+    {
+      "id": "frontdoor-edge-counting-20261206-r1-e05",
+      "target": "+Frontdoor.CountingEdge:leanArts",
+      "worker": "leaner-e-05",
+      "module": "Frontdoor.CountingEdge"
+    },
+    {
+      "id": "frontdoor-edge-interiorweights-20261206-r1-e09",
+      "target": "+Frontdoor.InteriorWeightEdge:leanArts",
+      "worker": "leaner-e-09",
+      "module": "Frontdoor.InteriorWeightEdge"
+    },
+    {
+      "id": "frontdoor-edge-scalebalance-20261206-r1-e05",
+      "target": "+Frontdoor.ScaleBalanceEdge:leanArts",
+      "worker": "leaner-e-05",
+      "module": "Frontdoor.ScaleBalanceEdge"
+    },
+    {
+      "id": "frontdoor-edge-certificates-20261206-r1-e09",
+      "target": "+Frontdoor.Certificates:leanArts",
+      "worker": "leaner-e-09",
+      "module": "Frontdoor.Certificates"
+    }
+  ],
+  "closure": {
+    "source_endpoint": "NumberTheory.Frontdoor.frontdoor_of_project_axioms",
+    "state": "SOURCE_CANDIDATE_WITH_TWO_RESEARCH_AXIOMS",
+    "extra_concrete_hypotheses": [],
+    "native_full_closure_observed": false,
+    "final_certification": false,
+    "database_admission": false
+  }
+}
