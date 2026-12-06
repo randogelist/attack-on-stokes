@@ -1,5 +1,6 @@
 import LanglandsAssembly.NativeImports.GrandRH
 import LanglandsAssembly.NativeImports.Arithmetic
+import LanglandsAssembly.NativeImports.PLSI
 
 /-!
 # Stable strict native-import surface
