@@ -1,0 +1,25 @@
+import OddZetaConditional.Zeta3ShiftedBetaOptimizerEdge
+
+/-!
+Assigned-worker intermediate work-check for the independent shifted
+beta optimizer edge. No new comparison or actual-root bridge is imported.
+No local Lean or kernel execution was performed.
+-/
+
+#check AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.residue_sum
+#print axioms AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.residue_sum
+
+#check AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.residue_cauchy_sum
+#print axioms AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.residue_cauchy_sum
+
+#check AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.residue_shifted_row
+#print axioms AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.residue_shifted_row
+
+#check AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.coefficientsRat_sum
+#print axioms AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.coefficientsRat_sum
+
+#check AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.coefficientsRat_shifted_row
+#print axioms AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.coefficientsRat_shifted_row
+
+#check AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.shifted_beta_optimizer_exists
+#print axioms AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.shifted_beta_optimizer_exists
