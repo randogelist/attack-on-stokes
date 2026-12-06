@@ -23,3 +23,7 @@ name = "ZetaOddExceptionalPhase"
 # Opt-in master with factorial arithmetic and the prior conditional receivers.
 [[lean_lib]]
 name = "ZetaOddSoftMaster"
+
+# Opt-in finite rational seed certificate (not unconditional irrationality).
+[[lean_lib]]
+name = "ZetaOddSeed101"
