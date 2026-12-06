@@ -1,10 +1,11 @@
-import LanglandsAssembly.ATierableDirichletGRHIdentities
+import LanglandsAssembly.DirichletGRHIdentityCore
 
 /-!
 # Strict parameterized Dirichlet-GRH identity interface
 
-The identity package is an explicit argument.  The selected copied package
-`ATierableDirichletGRHIdentities.identities` is intentionally not re-exported.
+The identity package is an explicit argument.  This module imports the
+axiom-free identity core directly; the selected copied package
+`ATierableDirichletGRHIdentities.identities` is not in its import graph.
 -/
 
 set_option autoImplicit false
