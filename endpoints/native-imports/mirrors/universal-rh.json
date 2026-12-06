@@ -1,0 +1,18 @@
+{
+  "schema": "native-olean-mirror-v1",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.NativeImports.UniversalWorkCheck:leanArts",
+  "module": "LanglandsAssembly.NativeImports.Universal",
+  "hide": [
+    "LanglandsAssembly.lean",
+    "LanglandsAssembly"
+  ],
+  "declarations": [
+    "LanglandsAssembly.NativeImports.UNIVERSAL_GRAND_FORMAL_PROPERTIES",
+    "LanglandsAssembly.NativeImports.DEDEKIND_TO_UNIVERSAL_GRAND_FORMAL_PROPERTIES",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_UNIVERSAL_RH_PLUS",
+    "LanglandsAssembly.NativeImports.DEDEKIND_TO_UNIVERSAL_RH_PLUS",
+    "LanglandsAssembly.NativeImports.DEDEKIND_TO_UNIVERSAL_AND_GRAND_RH_PLUS"
+  ],
+  "completion_marker": "UNIVERSAL_SOURCE_FREE_OLEAN_MIRROR_PASS"
+}
