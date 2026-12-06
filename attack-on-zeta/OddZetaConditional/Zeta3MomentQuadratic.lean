@@ -103,6 +103,7 @@ theorem momentMatrix_mulVec_coefficients (n : ℕ) (X : ℝ) :
 theorem momentMatrix_root_mulVec_coefficients (n : ℕ) :
     (momentMatrix n (root n)) *ᵥ coefficients n = 0 := by
   rw [momentMatrix_mulVec_coefficients]
+  funext i
   simp
 
 theorem energy_coefficients (n : ℕ) (X : ℝ) :
@@ -194,14 +195,17 @@ theorem energy_normalized_completion {n : ℕ} (X : ℝ)
 
 /-- Coefficients of (1-t) times the polynomial with coefficient vector q. -/
 def differenceVec {n : ℕ} (q : Fin n → ℝ) : Fin (n + 1) → ℝ :=
-  Fin.snoc q 0 - Fin.cons 0 q
+  Fin.snoc (α := fun _ : Fin (n + 1) => ℝ) q 0 -
+    Fin.cons (α := fun _ : Fin (n + 1) => ℝ) 0 q
 
 theorem differenceVec_zero (n : ℕ) :
     differenceVec (0 : Fin n → ℝ) = 0 := by
-  have hs : Fin.snoc (0 : Fin n → ℝ) 0 = 0 := by
+  have hs : Fin.snoc (α := fun _ : Fin (n + 1) => ℝ)
+      (0 : Fin n → ℝ) 0 = 0 := by
     funext i
     refine Fin.lastCases ?_ (fun j => ?_) i <;> simp
-  have hc : Fin.cons 0 (0 : Fin n → ℝ) = 0 := by
+  have hc : Fin.cons (α := fun _ : Fin (n + 1) => ℝ)
+      0 (0 : Fin n → ℝ) = 0 := by
     funext i
     refine Fin.cases ?_ (fun j => ?_) i <;> simp
   simp only [differenceVec, hs, hc, sub_self]
@@ -217,10 +221,12 @@ theorem differenceVec_dotProduct {n : ℕ} (q : Fin n → ℝ)
       ∑ i, q i * (v i.castSucc - v i.succ) := by
   unfold differenceVec
   rw [sub_dotProduct]
-  change (∑ i, Fin.snoc q 0 i * v i) -
-    (∑ i, Fin.cons 0 q i * v i) = _
-  rw [Fin.sum_univ_castSucc (fun i => Fin.snoc q 0 i * v i),
-    Fin.sum_univ_succ (fun i => Fin.cons 0 q i * v i)]
+  change (∑ i, Fin.snoc (α := fun _ : Fin (n + 1) => ℝ) q 0 i * v i) -
+    (∑ i, Fin.cons (α := fun _ : Fin (n + 1) => ℝ) 0 q i * v i) = _
+  rw [Fin.sum_univ_castSucc
+      (fun i => Fin.snoc (α := fun _ : Fin (n + 1) => ℝ) q 0 i * v i),
+    Fin.sum_univ_succ
+      (fun i => Fin.cons (α := fun _ : Fin (n + 1) => ℝ) 0 q i * v i)]
   simp only [Fin.snoc_castSucc, Fin.snoc_last, Fin.cons_zero,
     Fin.cons_succ, zero_mul, add_zero, zero_add]
   rw [← Finset.sum_sub_distrib]
@@ -239,26 +245,27 @@ theorem exists_differenceVec_of_sum_eq_zero :
       refine ⟨0, ?_⟩
       rw [differenceVec_zero]
       funext i
-      have hi : i = 0 := Subsingleton.elim _ _
+      have hi : i = 0 := Fin.ext (by omega)
       subst i
       have h0 : w 0 = 0 := by simpa using hw
       exact h0.symm
   | succ n ih =>
       intro w hw
       let t : Fin (n + 1) → ℝ :=
-        Fin.cons (w 0 + w (0 : Fin (n + 1)).succ)
+        Fin.cons (α := fun _ : Fin (n + 1) => ℝ)
+          (w 0 + w (0 : Fin (n + 1)).succ)
           (fun i : Fin n => w i.succ.succ)
       have ht : (∑ i, t i) = 0 := by
         have h := hw
         rw [Fin.sum_univ_succ, Fin.sum_univ_succ] at h
         simpa [t, add_assoc] using h
       obtain ⟨q, hq⟩ := ih t ht
-      refine ⟨Fin.cons (w 0) q, ?_⟩
+      refine ⟨Fin.cons (α := fun _ : Fin (n + 1) => ℝ) (w 0) q, ?_⟩
       funext i
       refine Fin.cases ?_ (fun j => ?_) i
       · simp [differenceVec, ← Fin.cons_snoc_eq_snoc_cons]
       · refine Fin.cases ?_ (fun k => ?_) j
-        · have hq0 : Fin.snoc q 0 0 =
+        · have hq0 : Fin.snoc (α := fun _ : Fin (n + 1) => ℝ) q 0 0 =
               w 0 + w (0 : Fin (n + 1)).succ := by
             simpa [differenceVec, t] using congrFun hq (0 : Fin (n + 1))
           simp only [differenceVec, ← Fin.cons_snoc_eq_snoc_cons,
@@ -271,7 +278,9 @@ theorem exists_differenceVec_of_sum_eq_zero :
 private theorem harmonicReal_succ (s : ℕ) :
     (harmonic 3 (s + 1) : ℝ) =
       (harmonic 3 s : ℝ) + 1 / (((s + 1 : ℕ) : ℝ) ^ 3) := by
-  exact_mod_cast Zeta3ReciprocalCubes.harmonic_succ 3 s
+  have h := congrArg (fun q : ℚ => (q : ℝ))
+    (Zeta3ReciprocalCubes.harmonic_succ 3 s)
+  simpa using h
 
 /-- The exact second difference, with its sign fixed explicitly. -/
 theorem momentMatrix_second_difference (n : ℕ) (X : ℝ) (i j : Fin n) :

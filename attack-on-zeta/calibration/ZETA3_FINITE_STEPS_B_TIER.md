@@ -1,10 +1,13 @@
 # Finite steps toward the independent zeta(3) proof
 
 Status: B-Tier derivations and prepared Lean source. The new finite
-conclusions have no research-provider arguments. The second assigned native
-check built Zeta3CauchyPositivity and failed at two finite root rewrites.
-The corrected integration revision and the two new finite modules below
-await their own matching native result. No claim of zeta(3) irrationality is made.
+conclusions have no research-provider arguments. The third assigned native
+check built the finite roots, affine/slope algebra, annihilator construction,
+and Cauchy comparisons. Integration failed in the finite enclosure, old
+certificate seed, and quadratic module; their corrections await a new result.
+The follow-up [dual admission batch](ZETA3_DUAL_ADMISSION_B_TIER.md) adds
+actual moment-series comparisons and sharper integer admission. No claim
+of zeta(3) irrationality is made.
 
 Base source: attack-on-stokes/main at
 a22150fec46ed6e159bd9478f65bd95fa99dd53b. The package keeps Lean 4.33.0
@@ -279,12 +282,13 @@ one-half C_1 squared entrywise, B=one-half C_1 times C_2 entrywise,
 and one-half C_2 squared entrywise. These finite strict gaps will supply
 strictness after the separate non-strict limiting comparisons.
 
-Both modules are imported by Zeta3FiniteProgress, so the existing assigned
-target checks the entire finite chain. Their proof bodies have independent
-static review but no observed native acceptance. The scalar limiting
-passage and the all-order finite beta optimizer remain to be implemented;
-their exact paper derivation is in
-[the matrix error bridge](ZETA3_MATRIX_ERROR_BRIDGE_B_TIER.md).
+Both modules are imported by Zeta3FiniteProgress. CauchyComparison built in
+the third attempt; MomentQuadratic exposed finite elaboration errors and
+has scoped corrections. Zeta3MomentSeries now prepares the scalar limiting
+passage, and Zeta3AnalyticAdmission transfers finite beta certificates to
+the strict actual error. The all-order beta optimizer remains to be
+implemented. See [the dual admission batch](ZETA3_DUAL_ADMISSION_B_TIER.md)
+and [the matrix error bridge](ZETA3_MATRIX_ERROR_BRIDGE_B_TIER.md).
 
 ## 6. What this removes, and what remains
 
@@ -295,15 +299,18 @@ their exact paper derivation is in
 | Normalized coefficients at every order | Existence, uniqueness, and exact readout as the original root |
 | Exact moment minimum | Prepared finite completion and unique normalized minimum for every real X |
 | Matrix tail comparisons | Prepared positive remainder identities and finite telescoping inequalities |
+| Actual moment series and limiting comparisons | Prepared HasSum, telescoping, and strict beta comparison proofs |
+| Analytic admission | Reduced to finite beta PSD certificates and normalized upper test vectors |
+| Arithmetic admission | Sharp two-branch check and full shifted interval check; the latter uses width O(n^-5) |
 | Analytic enclosure for the order-two seed | Actual positive-series proof, with no enclosure input |
 | First finite factorial exclusion | Extended to 5!, with an explicit cell and every denominator dividing 120 excluded |
 | General n^-4 determinant enclosure | Paper proof exists; its general Lean formalization remains |
 | Cofinal success of actual determinant certificates | Still unproved independently in this route |
 
 Increasing a finite denominator bound does not prove irrationality.
-The next all-order tasks are the scalar limits, the finite beta optimizer,
-and assembly of the general determinant error bound. The independent
-cofinal arithmetic theorem remains necessary after that analytic work.
+The remaining all-order formal task is the finite beta optimizer, which
+feeds the now-prepared enclosure assembly. The independent cofinal
+arithmetic theorem remains necessary after that analytic work.
 
 ## 7. Source and execution scope
 
@@ -333,15 +340,26 @@ where Lean's implicit transparency required Matrix terms. The exact
 source/request/worker binding and partial module result are retained in
 [the second observation](ZETA3_FINITE_NATIVE_R2.json).
 
-The new repair introduces Matrix.of-typed bridges for the concrete Fin 2
+The r3 repair introduced Matrix.of-typed bridges for the concrete Fin 2
 and Fin 3 determinants and keeps matrix constructors typed during the
 downstream row/column algebra. All theorem statements and mathematical
 inputs are preserved. The already-built Cauchy source is unchanged.
 
+The third request, `zeta3-finite-progress-24e78b35-e03-r3`, checked source
+`24e78b35223f73feb2b004615dc0d52d231a3e64`. It built ReciprocalCubes,
+CauchyComparison, AffineDeterminant, DeterminantAlgebra, and
+AnnihilatorExistence, then finished with build exit 1. The errors were in
+FiniteEnclosure, DeterminantCertificate, and MomentQuadratic; see
+[the r3 observation](ZETA3_FINITE_NATIVE_R3.json). Their new repairs use
+explicit function equality and finite families, an explicitly cast harmonic
+identity, parenthesized summation, and finite literal normalization.
+
+The next user-assigned checks use worker 10 for Zeta3AnalyticAdmission,
+which imports the repaired finite-progress integration, and worker 11 for
+the independent arithmetic target Zeta3DualCertificate.
+
 All source bodies retain the existing pinned foundation. Preparation and
 correction used static inspection; no assistant-local Lean/Lake/kernel
-execution or CI polling occurred. Apart from the explicitly observed
-Cauchy-module build, acceptance of the integration and its downstream
-modules remains unobserved. A native work pass would check these finite
-statements; it would not establish the open cofinal arithmetic theorem or
-irrationality.
+execution or CI polling occurred. Overall integration has no observed pass.
+A native work pass would not establish the open cofinal arithmetic theorem
+or irrationality.

@@ -1,15 +1,16 @@
 # Zeta(3): the existing determinant, exact arithmetic, and the remaining proof
 
 Status: **B-Tier mathematical derivation and prepared Lean source. The independent
-irrationality proof is not closed.** The second native check built the
-Cauchy-positivity module but the integration failed at finite root rewrites.
-The next corrected revision and new finite modules await a matching result.
+irrationality proof is not closed.** The third native check built the finite
+roots, affine/slope algebra, annihilator construction, and Cauchy comparisons,
+but failed in three other modules. Their corrections and the new
+[dual admission modules](ZETA3_DUAL_ADMISSION_B_TIER.md) await matching results.
 No certification is claimed. See [the finite-step record](ZETA3_FINITE_STEPS_B_TIER.md).
 
 Follow-up: [the finite-step batch](ZETA3_FINITE_STEPS_B_TIER.md) now
 supplies prepared general affine and positive-slope proof bodies,
 all-order normalized coefficients, an exact unique normalized quadratic
-minimum, finite positive matrix comparisons, and an actual finite zeta enclosure.
+minimum, actual moment-series comparisons, and an actual finite zeta enclosure.
 It removes the analytic premise from the
 order-two seed and extends the finite exclusion to every denominator
 dividing 120. The all-order error formalization and cofinal arithmetic
@@ -132,9 +133,9 @@ use n>=1.
 This argument removes any need to assume the affine identity or its
 nonzero slope at the paper level. The follow-up modules
 Zeta3AffineDeterminant and Zeta3DeterminantAlgebra now contain general
-proof bodies discharging both inputs. Their downstream native acceptance
-remains unobserved after the second check stopped at the finite root
-calculations; the Cauchy-positivity prerequisite itself built successfully.
+proof bodies discharging both inputs. Both modules built in the third
+native attempt, which also built the finite roots and annihilator existence.
+The full integration still failed in three separate modules.
 
 ## 4. Exact integer cofactor construction
 
@@ -537,9 +538,9 @@ There are two distinct remaining obligations:
 
 1. Finish the integral-free matrix route in
    [the error bridge](ZETA3_MATRIX_ERROR_BRIDGE_B_TIER.md) to construct the
-   general DeterminantEnclosure. The exact moment minimum and finite
-   positive comparison identities now have prepared proof bodies. The
-   scalar limits, finite beta optimizer, and final assembly remain.
+   general DeterminantEnclosure. The exact moment minimum, scalar series,
+   strict matrix comparisons, and enclosure transfer now have prepared
+   proof bodies. The all-order finite beta optimizer remains.
 2. Prove cofinal success of the actual determinant remainder inequality.
    This is the unresolved mathematical step in this route, not merely a formalization task.
 
@@ -560,6 +561,10 @@ records the source diagnostics. The second request at
 bee4dc38561ff4740c71eb90ada7a7a277a42360 also finished with build exit 1,
 while building Zeta3CauchyPositivity successfully; see
 [the second bound observation](ZETA3_FINITE_NATIVE_R2.json).
-The corrected integration source needs its own immutable request and
-matching result. Prepared source, a native work pass, final certification,
-and a proof of the open cofinal theorem remain separate.
+The third request at 24e78b35223f73feb2b004615dc0d52d231a3e64 built five
+further modules and still finished with build exit 1; see
+[the third bound observation](ZETA3_FINITE_NATIVE_R3.json).
+The latest corrected integration and dual admission source need their own
+immutable requests and matching results on the newly assigned workers 10
+and 11. Prepared source, a native work pass, final certification, and a
+proof of the open cofinal theorem remain separate.

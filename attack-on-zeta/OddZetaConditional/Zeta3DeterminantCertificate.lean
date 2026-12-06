@@ -123,7 +123,7 @@ def determinantCheck (k n : ℕ) : Bool :=
 /-- The finite seed uses the actual existing determinant at order two. -/
 theorem determinantCheck_three_two : determinantCheck 3 2 = true := by
   simp only [determinantCheck, root, Zeta3ReciprocalCubes.determinantRoot_two]
-  exact rawCheck_six_rootTwo
+  decide
 
 theorem determinantCheck_sound (E : DeterminantEnclosure) (k n : ℕ)
     (hn : 1 ≤ n) (H : determinantCheck k n = true) :

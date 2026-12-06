@@ -45,8 +45,12 @@ def squareDifference (N n : ℕ) : ℝ :=
 theorem reciprocal_summable : Summable reciprocal := by
   have h : Summable (fun n : ℕ => 1 / (n : ℝ) ^ (3 : ℕ)) :=
     Real.summable_one_div_nat_pow.mpr (by decide)
-  have hs := (summable_nat_add_iff 1).2 h
-  simpa only [reciprocal, Nat.cast_add, Nat.cast_one] using hs
+  have he : reciprocal =
+      fun n : ℕ => 1 / (((n + 1 : ℕ) : ℝ) ^ (3 : ℕ)) := by
+    funext n
+    simp only [reciprocal, Nat.cast_add, Nat.cast_one]
+  rw [he]
+  exact (summable_nat_add_iff 1).2 h
 
 /-- The value is Mathlib's actual Riemann zeta function at three. -/
 theorem zeta3_real_tsum : oddZeta 1 = ∑' n : ℕ, reciprocal n := by
@@ -79,7 +83,7 @@ theorem squareDifference_summable (N : ℕ) :
 
 theorem tsum_squareDifference (N : ℕ) :
     (∑' n : ℕ, squareDifference N n) = squareTail N 0 := by
-  change (∑' n : ℕ, squareTail N n - squareTail N (n + 1)) = _
+  change (∑' n : ℕ, (squareTail N n - squareTail N (n + 1))) = _
   rw [Summable.tsum_sub (squareTail_summable N)
     ((summable_nat_add_iff 1).2 (squareTail_summable N))]
   have hsplit := Summable.tsum_eq_zero_add (squareTail_summable N)
@@ -132,7 +136,8 @@ private theorem reciprocal_tail_lower (N n : ℕ) :
   have hx : 0 < ((n + N + 1 : ℕ) : ℝ) := by positivity
   have h := square_difference_le_cube ((n + N + 1 : ℕ) : ℝ) hx
   simpa [reciprocal, squareDifference, squareTail, Nat.cast_add,
-    add_assoc, add_comm, add_left_comm] using h
+    add_assoc, add_comm, add_left_comm,
+    show (1 : ℝ) + 1 = 2 by norm_num] using h
 
 /-- Elementary p-series enclosure, obtained from absolutely convergent
 telescoping sums. The hypothesis only says that the cutoff is positive. -/
