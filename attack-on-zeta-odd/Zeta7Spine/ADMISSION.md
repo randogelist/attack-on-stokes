@@ -8,8 +8,8 @@ modules are paired on workers 01 and 02 in one scheduler push. Within each
 dependency batch, all selected edges are published, read back, and submitted
 before bridge construction begins. Every bridge is constructed only after
 all its prerequisite source endpoints exist at an exact published revision.
-The current record contains eight edges, eight bridges and sixteen immutable
-requests across eight same-push pairs. Native execution/results are UNKNOWN.
+The current record contains ten edges, ten bridges and twenty immutable
+requests across ten same-push pairs. Native execution/results are UNKNOWN.
 
 ## Dependency graph
 
@@ -214,3 +214,104 @@ fixed and supplies no uniform height/content bound for the original growing
 family. Formal positive-integral identification and the actual cofinal
 small-prime budget remain open. No assistant-local execution or CI-state
 polling was performed.
+
+
+## Continuation: exact rational seeds and positive integrals
+
+The fourth dependency batch adds two independent edges and two independent
+bridges. The pole count and the test-polynomial coefficient count are
+independent, so a fixed pole family can be tested at increasing degree.
+
+| Node | Module | Prerequisites | Constructed source endpoint |
+|---|---|---|---|
+| E09 | PositivePolynomialIntegral | Mathlib only | Strict positivity of an integrable nonzero polynomial square, with any natural power of t, from positive mass on every positive interval |
+| E10 | PolynomialMomentFunctional | Mathlib only | Computable finite rational quadratic value, exact reduced numerator sign, and coefficientwise polynomial moment functional |
+| B09 | RationalSeedBridge | E06, E09, E10 | Nonpositive rational numerator excludes its parameter from an explicitly realized positive moment sequence; actual-zeta specialization |
+| B10 | ActualMomentCertificate | E06, E10 | Actual Bernoulli/residue moment certificates, one-pole moment formulas and the literal seed value -5/12 with numerator -5 |
+
+E06/E09/E10 were read back exactly at the published edge source
+107a4fbd0867a72a62bb481c6b4c050330c02960. Both new edge requests were
+published and read back before bridge construction began.
+B09/B10 and the root imports were published and read back at
+6094f482c569d63ac12ada7749e52b235daa2064.
+
+- B09 !=! — SOURCE BUILT, PUBLISHED, EXACT READBACK.
+- B10 !=! — SOURCE BUILT, PUBLISHED, EXACT READBACK.
+
+These markers do not establish native elaboration, final certification,
+database admission, or irrationality.
+
+| Pair | Nodes | Worker 01 request | Worker 02 request | Scheduler publication |
+|---|---|---|---|---|
+| 9 | E09/E10 | zeta7-spine-e09-107a4fbd-w01-r1 | zeta7-spine-e10-107a4fbd-w02-r1 | cda153af0705bbd39a6c754afdbc6c73fe8aa4af |
+| 10 | B09/B10 | zeta7-spine-b09-6094f482-w01-r1 | zeta7-spine-b10-6094f482-w02-r1 | d922bef8391c6e58ff4de8419d858da1c40b104d |
+
+All four immutable request bodies were read back exactly. All twenty spine
+requests now have acknowledged SUBMITTED state and UNKNOWN native
+execution/results. The operational contract records no connected
+authenticated native-result endpoint here; no runtime-state inference is
+made from publication.
+
+### What the source supplies
+
+E09 proves strict positivity without accepting the desired integral
+inequality as a premise. A nonzero real polynomial has only finitely many
+roots; a positive interval beyond them has positive measure, and the
+nonnegative integrand is nonzero there.
+
+E10 constructs the rational quadratic value
+\(\sum_{i,l}c_i c_l m_{i+l+\epsilon}\). Its reduced numerator has exactly
+the sign of this value. This finite core is computable once the finite
+rational moment table is supplied.
+
+B09 derives the square-integral identity and integrability from the
+monomial realization. It then uses E09 and E10 to prove that a nonpositive
+numerator excludes q from the represented real parameter. The actual-zeta
+receiver still has explicit measure, interval-mass, monomial-integrability,
+and monomial-realization premises.
+
+B10 instantiates E10 with the published actual affine moments. Its abstract
+polynomial constructors are noncomputable, while the finite E10 arithmetic
+core remains computable. For W=1, pole j=2, parameter q=1, shift zero and
+constant test polynomial one, the source proves the symbolic value
+-5/12 and reduced numerator -5. This certifies the finite algebra; applying
+B09 to actual zeta still requires the analytic realization.
+
+### New one-pole paper results
+
+[Exact one-pole widths and seeds](ONE_POLE_WIDTH_AND_SEEDS.md) derives rational
+endpoints \(\ell_n<\zeta(7)<u_n\) and their exact width:
+
+\[
+w_n=u_n-\ell_n
+=\frac{D_nE_{n-1}}
+{j^8\mathcal A_{n-1}(j^2)\mathcal B_{n-1}(j^2)}.
+\]
+
+It gives strictly positive rational endpoint increments, explicit ordinary
+and shifted orthogonal-polynomial witnesses, and the probability masses
+\(\pi_n=(w_n-w_{n+1})/w_1\). The inverse-CDF rule
+\(N(u)=\min\{n\ge1:1-w_{n+1}/w_1\ge u\}\) terminates for every rational
+\(0\le u<1\). For seeds \(u_k=1-2^{-k}\), the depths
+\(m_k=N(u_k)+1\) are cofinal and satisfy
+\(w_{m_k}\le2^{-k}7/(12j^8)\).
+
+For a target q=A/B and endpoints a/b,c/d with positive denominators, the
+two exact integer tests are \(Ab-aB\le0\) and \(cB-Ad\le0\).
+Either test selects a stated witness polynomial. The search terminates
+exactly for q unequal to the actual zeta value; universal rational-input
+termination is still unproved.
+
+The reduced endpoints also give the finite denominator certificate
+\(H(bc-ad)<b+d\). Unboundedness of \((b+d)/(bc-ad)\) would establish
+irrationality, but this growth does not follow from shrinking widths.
+The paper identifies the ratio exactly in the primitive contents of the
+two affine determinant polynomials and computes their resultant
+\(j^6D_nE_{n-1}\). The required arithmetic growth remains open.
+
+The four source modules and the paper received independent static or
+mathematical reviews. All twenty local import relationships match the
+recorded source graph, and the textual scan found no omitted-proof tokens.
+These inspections are not native compiler evidence. The paper's cofinal
+enclosure-width supply is not the cofinal arithmetic supply needed by the
+original many-pole irrationality receiver.

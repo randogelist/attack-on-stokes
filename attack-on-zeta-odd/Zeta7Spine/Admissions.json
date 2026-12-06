@@ -136,6 +136,34 @@
       "result": "UNKNOWN",
       "source_readback": "EXACT",
       "request_readback": "EXACT"
+    },
+    {
+      "id": "zeta7-spine-e09-107a4fbd-w01-r1",
+      "edge": "E09",
+      "module": "PositivePolynomialIntegral",
+      "source": "107a4fbd0867a72a62bb481c6b4c050330c02960",
+      "target": "+Zeta7Spine.PositivePolynomialIntegral:leanArts",
+      "worker": "leaner-e-01",
+      "scheduler_commit": "cda153af0705bbd39a6c754afdbc6c73fe8aa4af",
+      "state": "SUBMITTED",
+      "execution": "UNKNOWN",
+      "result": "UNKNOWN",
+      "source_readback": "EXACT",
+      "request_readback": "EXACT"
+    },
+    {
+      "id": "zeta7-spine-e10-107a4fbd-w02-r1",
+      "edge": "E10",
+      "module": "PolynomialMomentFunctional",
+      "source": "107a4fbd0867a72a62bb481c6b4c050330c02960",
+      "target": "+Zeta7Spine.PolynomialMomentFunctional:leanArts",
+      "worker": "leaner-e-02",
+      "scheduler_commit": "cda153af0705bbd39a6c754afdbc6c73fe8aa4af",
+      "state": "SUBMITTED",
+      "execution": "UNKNOWN",
+      "result": "UNKNOWN",
+      "source_readback": "EXACT",
+      "request_readback": "EXACT"
     }
   ],
   "bridges": [
@@ -364,26 +392,86 @@
         "source_readback": "EXACT",
         "request_readback": "EXACT"
       }
+    },
+    {
+      "id": "B09",
+      "module": "RationalSeedBridge",
+      "prerequisites": [
+        "E06",
+        "E09",
+        "E10"
+      ],
+      "state": "SOURCE_BUILT_PUBLISHED_EXACT_READBACK",
+      "native_result": "UNKNOWN",
+      "prerequisite_source_commit": "107a4fbd0867a72a62bb481c6b4c050330c02960",
+      "prerequisite_source_gate": "ALL_ENDPOINTS_EXACT_READBACK_AND_EDGE_PAIR_SUBMITTED_BEFORE_CONSTRUCTION",
+      "source_commit": "6094f482c569d63ac12ada7749e52b235daa2064",
+      "marker": "!=!",
+      "request": {
+        "id": "zeta7-spine-b09-6094f482-w01-r1",
+        "bridge": "B09",
+        "module": "RationalSeedBridge",
+        "source": "6094f482c569d63ac12ada7749e52b235daa2064",
+        "target": "+Zeta7Spine.RationalSeedBridge:leanArts",
+        "worker": "leaner-e-01",
+        "scheduler_commit": "d922bef8391c6e58ff4de8419d858da1c40b104d",
+        "state": "SUBMITTED",
+        "execution": "UNKNOWN",
+        "result": "UNKNOWN",
+        "source_readback": "EXACT",
+        "request_readback": "EXACT"
+      }
+    },
+    {
+      "id": "B10",
+      "module": "ActualMomentCertificate",
+      "prerequisites": [
+        "E06",
+        "E10"
+      ],
+      "state": "SOURCE_BUILT_PUBLISHED_EXACT_READBACK",
+      "native_result": "UNKNOWN",
+      "prerequisite_source_commit": "107a4fbd0867a72a62bb481c6b4c050330c02960",
+      "prerequisite_source_gate": "ALL_ENDPOINTS_EXACT_READBACK_AND_EDGE_PAIR_SUBMITTED_BEFORE_CONSTRUCTION",
+      "source_commit": "6094f482c569d63ac12ada7749e52b235daa2064",
+      "marker": "!=!",
+      "request": {
+        "id": "zeta7-spine-b10-6094f482-w02-r1",
+        "bridge": "B10",
+        "module": "ActualMomentCertificate",
+        "source": "6094f482c569d63ac12ada7749e52b235daa2064",
+        "target": "+Zeta7Spine.ActualMomentCertificate:leanArts",
+        "worker": "leaner-e-02",
+        "scheduler_commit": "d922bef8391c6e58ff4de8419d858da1c40b104d",
+        "state": "SUBMITTED",
+        "execution": "UNKNOWN",
+        "result": "UNKNOWN",
+        "source_readback": "EXACT",
+        "request_readback": "EXACT"
+      }
     }
   ],
   "open_supplies": [
     "Formal identification of the explicit Bernoulli/residue construction with the actual positive integral and its positivity",
     "Eventual analytic bound for the normalized moment determinant times the large-prime factor",
     "Actual canonical denominator split into the intended small-prime and large-prime factors",
-    "Cofinal exact small-prime square budgets, including growing filter-prime content and the remaining moving prime range"
+    "Cofinal exact small-prime square budgets, including growing filter-prime content and the remaining moving prime range",
+    "For the separate fixed-one-pole route: unbounded reduced-endpoint denominator ratio (b+d)/(bc-ad), or another proof of exclusion for every rational candidate"
   ],
   "evidence": {
     "native_results": "UNKNOWN",
     "final_certification": "NOT_ESTABLISHED",
     "database_admission": "NOT_ESTABLISHED",
     "irrationality_of_zeta7": "NOT_ESTABLISHED",
-    "static_inspection": "FULL_PROOF_BODIES_AND_EXACT_PINNED_APIS_REVIEWED; ALL_16_SOURCE_IMPORTS_MATCH; NO_OMITTED_PROOF_TOKENS",
+    "static_inspection": "FULL_PROOF_BODIES_AND_EXACT_PINNED_APIS_REVIEWED; ALL_20_SOURCE_IMPORTS_MATCH; NO_OMITTED_PROOF_TOKENS",
     "source_endpoint_existence": "EXACT_PUBLISHED_READBACK",
     "native_runtime_access": "NO_CONNECTED_AUTHENTICATED_ASSISTANT_ENDPOINT",
     "ci_state_reads": 0,
     "assistant_local_lean_lake_kernel_execution": 0,
     "explicit_hash_operations": 0,
-    "paper_uniqueness": "FIXED_FAMILY_PAPER_THEOREM; NOT_NATIVE_FORMAL_EVIDENCE"
+    "paper_uniqueness": "FIXED_FAMILY_PAPER_THEOREM; NOT_NATIVE_FORMAL_EVIDENCE",
+    "paper_one_pole_width": "EXACT_WIDTH_INCREMENT_WITNESS_SEED_AND_RESULTANT_IDENTITIES; NOT_NATIVE_FORMAL_EVIDENCE",
+    "one_pole_cofinal_supply": "COFINAL_ENCLOSURE_WIDTHS_ON_PAPER; DENOMINATOR_RATIO_GROWTH_NOT_ESTABLISHED"
   },
   "submission_pairs": [
     {
@@ -489,19 +577,59 @@
         "zeta7-spine-b07-1bd44882-w01-r1",
         "zeta7-spine-b08-1bd44882-w02-r1"
       ]
+    },
+    {
+      "pair": 9,
+      "kind": "EDGES",
+      "nodes": [
+        "E09",
+        "E10"
+      ],
+      "scheduler_commit": "cda153af0705bbd39a6c754afdbc6c73fe8aa4af",
+      "requests": [
+        "zeta7-spine-e09-107a4fbd-w01-r1",
+        "zeta7-spine-e10-107a4fbd-w02-r1"
+      ]
+    },
+    {
+      "pair": 10,
+      "kind": "BRIDGES",
+      "nodes": [
+        "B09",
+        "B10"
+      ],
+      "scheduler_commit": "d922bef8391c6e58ff4de8419d858da1c40b104d",
+      "requests": [
+        "zeta7-spine-b09-6094f482-w01-r1",
+        "zeta7-spine-b10-6094f482-w02-r1"
+      ]
     }
   ],
-  "all_modules_source_revision": "1bd448829a56a509fc2af93fe10f773b0be406ee",
+  "all_modules_source_revision": "6094f482c569d63ac12ada7749e52b235daa2064",
   "static_import_graph": [
+    {
+      "module": "ActualMomentCertificate",
+      "local_imports": [
+        "AffineMomentDeterminant",
+        "PolynomialMomentFunctional"
+      ],
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
+    },
     {
       "module": "AffineMomentDeterminant",
       "local_imports": [],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     },
     {
       "module": "CanonicalNormalization",
       "local_imports": [],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     },
     {
       "module": "DenominatorBridge",
@@ -509,17 +637,23 @@
         "PolynomialBridge",
         "SquareBudgetBridge"
       ],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     },
     {
       "module": "FactorBudget",
       "local_imports": [],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     },
     {
       "module": "LagrangeRemainder",
       "local_imports": [],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     },
     {
       "module": "LeadingCoefficientBridge",
@@ -527,7 +661,9 @@
         "AffineMomentDeterminant",
         "WeightedVandermonde"
       ],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     },
     {
       "module": "NormalizedCofinalBridge",
@@ -536,7 +672,9 @@
         "AffineMomentDeterminant",
         "ZetaSevenBridge"
       ],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     },
     {
       "module": "NormalizedFiniteBridge",
@@ -545,7 +683,9 @@
         "AffineMomentDeterminant",
         "DenominatorBridge"
       ],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     },
     {
       "module": "PartialFractionBridge",
@@ -553,7 +693,9 @@
         "AffineMomentDeterminant",
         "LagrangeRemainder"
       ],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     },
     {
       "module": "PolynomialBridge",
@@ -561,22 +703,55 @@
         "PolynomialLattice",
         "QuadraticDecay"
       ],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     },
     {
       "module": "PolynomialLattice",
       "local_imports": [],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
+    },
+    {
+      "module": "PolynomialMomentFunctional",
+      "local_imports": [],
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
+    },
+    {
+      "module": "PositivePolynomialIntegral",
+      "local_imports": [],
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     },
     {
       "module": "QuadraticDecay",
       "local_imports": [],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
+    },
+    {
+      "module": "RationalSeedBridge",
+      "local_imports": [
+        "PositivePolynomialIntegral",
+        "PolynomialMomentFunctional",
+        "AffineMomentDeterminant"
+      ],
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     },
     {
       "module": "SquareBudget",
       "local_imports": [],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     },
     {
       "module": "SquareBudgetBridge",
@@ -584,12 +759,16 @@
         "FactorBudget",
         "SquareBudget"
       ],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     },
     {
       "module": "WeightedVandermonde",
       "local_imports": [],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     },
     {
       "module": "ZetaSevenBridge",
@@ -597,7 +776,9 @@
         "PolynomialBridge",
         "SquareBudgetBridge"
       ],
-      "static_match": true
+      "omitted_proof_tokens": [],
+      "static_match": true,
+      "dependencies_exist": true
     }
   ],
   "prior_requests_preserved": true,
@@ -622,6 +803,19 @@
         "B08 !=!"
       ],
       "native_results": "UNKNOWN"
+    },
+    {
+      "batch": 4,
+      "scope": "Construct strict positive-integral and rational sign edges; connect actual moment certificates to rational-seed exclusion; derive exact one-pole widths, cofinal dyadic seeds and primitive resultant frontier",
+      "edge_source": "107a4fbd0867a72a62bb481c6b4c050330c02960",
+      "edge_loop_completed": true,
+      "bridge_source": "6094f482c569d63ac12ada7749e52b235daa2064",
+      "bridge_loop_completed": true,
+      "source_markers": [
+        "B09 !=!",
+        "B10 !=!"
+      ],
+      "native_results": "UNKNOWN"
     }
   ],
   "constructed_supplies": [
@@ -629,7 +823,11 @@
     "Exact least coefficient-denominator LCM and its integer polynomial",
     "Absolute-leading-coefficient normalization preserving positive evaluations",
     "Exact monic-division/Lagrange partial fractions, including explicit rational pointwise denominator conditions",
-    "Complete signed Vandermonde cancellation, exact degree, and leading magnitude from finite node separation"
+    "Complete signed Vandermonde cancellation, exact degree, and leading magnitude from finite node separation",
+    "Positive shifted-square integral from positive mass on every positive interval, nonzero polynomial and integrability",
+    "Finite rational quadratic value and exact reduced-integer-numerator sign equivalence",
+    "Rational-seed exclusion receiver deriving its square identity from monomial realization",
+    "Actual one-pole moment formulas and literal pole-two parameter-one certificate value -5/12, reduced numerator -5"
   ],
   "paper_derivations": [
     {
@@ -656,6 +854,13 @@
       "source_revision_binding": "Containing commit of this ledger",
       "scope": "Updated finite-algebra source boundary after E07/E08/B07/B08",
       "evidence": "PAPER_DERIVATION_AND_STATIC_SOURCE_REVIEW"
+    },
+    {
+      "path": "Zeta7Spine/ONE_POLE_WIDTH_AND_SEEDS.md",
+      "source_revision_binding": "Containing commit of this ledger",
+      "scope": "Exact one-pole rational enclosure endpoints, widths and improvements; explicit orthogonal-polynomial witnesses; rational probability law; dyadic cofinal width supply; pointwise integer tests and termination boundary; primitive content/resultant arithmetic condition",
+      "evidence": "PAPER_DERIVATION_AND_INDEPENDENT_REVIEW",
+      "formalized": false
     }
   ]
 }
