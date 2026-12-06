@@ -1,0 +1,28 @@
+import OddZetaConditional.Zeta3RefinedEnclosureBridge
+
+/-!
+Assigned-worker intermediate work-check for the refined actual-root
+enclosure bridge. The shifted optimizer and finite comparison edges
+have matching dual native passes. No local execution was performed.
+-/
+
+#check AttackOnZeta.Zeta3RefinedEnclosureBridge.upper_product_bound
+#print axioms AttackOnZeta.Zeta3RefinedEnclosureBridge.upper_product_bound
+
+#check AttackOnZeta.Zeta3RefinedEnclosureBridge.actualMoment_split
+#print axioms AttackOnZeta.Zeta3RefinedEnclosureBridge.actualMoment_split
+
+#check AttackOnZeta.Zeta3RefinedEnclosureBridge.shiftTwo_lt_shiftedBeta
+#print axioms AttackOnZeta.Zeta3RefinedEnclosureBridge.shiftTwo_lt_shiftedBeta
+
+#check AttackOnZeta.Zeta3RefinedEnclosureBridge.shifted_optimizer_energy
+#print axioms AttackOnZeta.Zeta3RefinedEnclosureBridge.shifted_optimizer_energy
+
+#check AttackOnZeta.Zeta3RefinedEnclosureBridge.zeta3_error_bounds
+#print axioms AttackOnZeta.Zeta3RefinedEnclosureBridge.zeta3_error_bounds
+
+#check AttackOnZeta.Zeta3RefinedEnclosureBridge.refined_interval_width
+#print axioms AttackOnZeta.Zeta3RefinedEnclosureBridge.refined_interval_width
+
+#check AttackOnZeta.Zeta3RefinedEnclosureBridge.midpoint_error_bound
+#print axioms AttackOnZeta.Zeta3RefinedEnclosureBridge.midpoint_error_bound

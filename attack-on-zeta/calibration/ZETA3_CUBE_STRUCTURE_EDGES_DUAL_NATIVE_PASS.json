@@ -1,0 +1,490 @@
+{
+  "schema": "zeta3-cube-structure-edges-dual-native-pass-v1",
+  "classification": "DUAL_NATIVE_INTERMEDIATE_EDGE_WORK_PASS",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "46c70e63b5b64216d3df87755665e918dc6c3031",
+  "scheduler_commit": "5938fbde017047cb0ed2fb200c503ccf4f7be402",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3CubeStructureEdgesWorkCheck:leanArts",
+  "run_id": 47664371266,
+  "attempt": 1,
+  "lean": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "observations": [
+    {
+      "slot": "03",
+      "job_id": 146128921655,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47664371266",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-cube-edges-46c70e63-e03-r1",
+        "runner_name": "Leaner-03",
+        "slot": "03",
+        "source_commit": "46c70e63b5b64216d3df87755665e918dc6c3031",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3CubeStructureEdgesWorkCheck:leanArts",
+        "utc": "2026-12-06T15:04:00.653044+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3ReciprocalMomentEdge.moment_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ReciprocalMomentEdge.moment_monomial",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ReciprocalMomentEdge.moment_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ReciprocalMomentEdge.moment_unique",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ReciprocalMomentEdge.moment_X_pow_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ReciprocalMomentEdge.coefficientPolynomial_eval_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ReciprocalMomentEdge.moment_X_pow_mul_coefficientPolynomial",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3EulerOperatorEdge.euler_add",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3EulerOperatorEdge.euler_C_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3EulerOperatorEdge.coeff_euler",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3EulerOperatorEdge.coeff_euler_iterate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3EulerOperatorEdge.euler_iterate_monomial",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3EulerOperatorEdge.euler_monomial",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3EulerOperatorEdge.euler_cube_expansion",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedComparisonEdge.shiftedBetaMatrix_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedComparisonEdge.product_square_gap_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedComparisonEdge.upper_remainder_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedComparisonEdge.upper_remainder_posDef",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedComparisonEdge.finite_upper_comparison",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.residue_sum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.residue_cauchy_sum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.residue_shifted_row",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.coefficientsRat_sum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.coefficientsRat_shifted_row",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.shifted_beta_optimizer_exists",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "⚠ [3249/3257] Built OddZetaConditional.Zeta3EulerOperatorEdge (45s)",
+        "✔ [3250/3257] Built OddZetaConditional.Zeta3ReciprocalMomentEdge (45s)",
+        "⚠ [3251/3257] Built OddZetaConditional.Zeta3ShiftedComparisonEdge (45s)",
+        "⚠ [3252/3257] Built OddZetaConditional.Zeta3ShiftedBetaOptimizerEdge (45s)",
+        "ℹ [3253/3257] Built OddZetaConditional.Zeta3ReciprocalMomentEdgeWorkCheck (18s)",
+        "ℹ [3254/3257] Built OddZetaConditional.Zeta3EulerOperatorEdgeWorkCheck (18s)",
+        "ℹ [3255/3257] Built OddZetaConditional.Zeta3ShiftedComparisonEdgeWorkCheck (18s)",
+        "ℹ [3256/3257] Built OddZetaConditional.Zeta3ShiftedBetaOptimizerEdgeWorkCheck (18s)",
+        "✔ [3257/3257] Built OddZetaConditional.Zeta3CubeStructureEdgesWorkCheck (3.0s)"
+      ]
+    },
+    {
+      "slot": "04",
+      "job_id": 146128921640,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47664371266",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-cube-edges-46c70e63-e04-r1",
+        "runner_name": "Leaner-04",
+        "slot": "04",
+        "source_commit": "46c70e63b5b64216d3df87755665e918dc6c3031",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3CubeStructureEdgesWorkCheck:leanArts",
+        "utc": "2026-12-06T15:04:00.928098+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3ReciprocalMomentEdge.moment_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ReciprocalMomentEdge.moment_monomial",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ReciprocalMomentEdge.moment_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ReciprocalMomentEdge.moment_unique",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ReciprocalMomentEdge.moment_X_pow_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ReciprocalMomentEdge.coefficientPolynomial_eval_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ReciprocalMomentEdge.moment_X_pow_mul_coefficientPolynomial",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.residue_sum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.residue_cauchy_sum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.residue_shifted_row",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.coefficientsRat_sum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.coefficientsRat_shifted_row",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedBetaOptimizerEdge.shifted_beta_optimizer_exists",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3EulerOperatorEdge.euler_add",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3EulerOperatorEdge.euler_C_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3EulerOperatorEdge.coeff_euler",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3EulerOperatorEdge.coeff_euler_iterate",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3EulerOperatorEdge.euler_iterate_monomial",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3EulerOperatorEdge.euler_monomial",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3EulerOperatorEdge.euler_cube_expansion",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedComparisonEdge.shiftedBetaMatrix_apply",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedComparisonEdge.product_square_gap_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedComparisonEdge.upper_remainder_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedComparisonEdge.upper_remainder_posDef",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ShiftedComparisonEdge.finite_upper_comparison",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "⚠ [3249/3257] Built OddZetaConditional.Zeta3EulerOperatorEdge (45s)",
+        "✔ [3250/3257] Built OddZetaConditional.Zeta3ReciprocalMomentEdge (45s)",
+        "⚠ [3251/3257] Built OddZetaConditional.Zeta3ShiftedComparisonEdge (45s)",
+        "⚠ [3252/3257] Built OddZetaConditional.Zeta3ShiftedBetaOptimizerEdge (46s)",
+        "ℹ [3253/3257] Built OddZetaConditional.Zeta3ReciprocalMomentEdgeWorkCheck (18s)",
+        "ℹ [3254/3257] Built OddZetaConditional.Zeta3ShiftedBetaOptimizerEdgeWorkCheck (18s)",
+        "ℹ [3255/3257] Built OddZetaConditional.Zeta3EulerOperatorEdgeWorkCheck (18s)",
+        "ℹ [3256/3257] Built OddZetaConditional.Zeta3ShiftedComparisonEdgeWorkCheck (19s)",
+        "✔ [3257/3257] Built OddZetaConditional.Zeta3CubeStructureEdgesWorkCheck (3.1s)"
+      ]
+    }
+  ],
+  "edges": [
+    "E5 Euler differential operator",
+    "E6 Reciprocal polynomial moment functional",
+    "E7 Explicit shifted beta optimizer",
+    "E8 Finite positive Cauchy-product comparison"
+  ],
+  "bridge_construction_allowed_after_this_evidence": true,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "unconditional_independent_irrationality_closed": false
+}

@@ -1,0 +1,41 @@
+import OddZetaConditional.Zeta3EulerMomentBridge
+
+/-!
+Assigned-worker intermediate work-check for bridge B6, constructed only after
+the Euler and reciprocal-moment prerequisite edges passed on both assigned
+native workers. This target checks finite identities; it is not an arithmetic
+cofinality or irrationality certification target.
+-/
+
+#check AttackOnZeta.Zeta3EulerMomentBridge.moment_euler
+#print axioms AttackOnZeta.Zeta3EulerMomentBridge.moment_euler
+
+#check AttackOnZeta.Zeta3EulerMomentBridge.moment_euler_iterate
+#print axioms AttackOnZeta.Zeta3EulerMomentBridge.moment_euler_iterate
+
+#check AttackOnZeta.Zeta3EulerMomentBridge.moment_euler_iterate_eval_one
+#print axioms AttackOnZeta.Zeta3EulerMomentBridge.moment_euler_iterate_eval_one
+
+#check AttackOnZeta.Zeta3EulerMomentBridge.cubic_resolvent
+#print axioms AttackOnZeta.Zeta3EulerMomentBridge.cubic_resolvent
+
+#check AttackOnZeta.Zeta3EulerMomentBridge.cubic_resolvent_unique
+#print axioms AttackOnZeta.Zeta3EulerMomentBridge.cubic_resolvent_unique
+
+#check AttackOnZeta.Zeta3EulerMomentBridge.moment_cubic_differential
+#print axioms AttackOnZeta.Zeta3EulerMomentBridge.moment_cubic_differential
+
+#check AttackOnZeta.Zeta3EulerMomentBridge.annihilatorPolynomial_eval_one
+#print axioms AttackOnZeta.Zeta3EulerMomentBridge.annihilatorPolynomial_eval_one
+
+#check AttackOnZeta.Zeta3EulerMomentBridge.shifted_annihilator_eval_one
+#print axioms AttackOnZeta.Zeta3EulerMomentBridge.shifted_annihilator_eval_one
+
+#check AttackOnZeta.Zeta3EulerMomentBridge.annihilatorPolynomial_annihilates
+#print axioms AttackOnZeta.Zeta3EulerMomentBridge.annihilatorPolynomial_annihilates
+
+#check AttackOnZeta.Zeta3EulerMomentBridge.annihilator_inhomogeneous
+#print axioms AttackOnZeta.Zeta3EulerMomentBridge.annihilator_inhomogeneous
+
+#check AttackOnZeta.Zeta3EulerMomentBridge.annihilator_differential
+#print axioms AttackOnZeta.Zeta3EulerMomentBridge.annihilator_differential
