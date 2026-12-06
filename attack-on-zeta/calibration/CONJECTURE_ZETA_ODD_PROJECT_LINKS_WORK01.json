@@ -16,9 +16,17 @@
     "request_commit": "e193fc3c5bd3c170b922874145a620630144820d",
     "request_path": "requests/czo-links-w01-5d0c565fac54-r1.json",
     "request_url": "https://github.com/randogelist/test/blob/e193fc3c5bd3c170b922874145a620630144820d/requests/czo-links-w01-5d0c565fac54-r1.json",
-    "immutable_request_readback_verified": true
+    "immutable_request_readback_verified": true,
+    "run_id": 47698263855,
+    "job_id": 146236201712,
+    "run_attempt": 1,
+    "workflow_id": 438261473,
+    "observed_run_status": "in_progress",
+    "observed_job_status": "in_progress",
+    "job_url": "https://github.com/randogelist/test/actions/runs/47698263855/job/146236201712",
+    "request_worker_target_job_name_matches": true
   },
-  "observed_state": "SUBMITTED",
+  "observed_state": "QUEUED",
   "native_state": "UNKNOWN",
   "native_exit_code": null,
   "terminal_native_evidence": null,
@@ -197,6 +205,15 @@
     "submission_is_not_pass": true,
     "native_work_pass_is_not_final_certification": true,
     "conjecture_is_unproved": true,
-    "no_database_admission_or_binary_publication": true
+    "no_database_admission_or_binary_publication": true,
+    "scheduler_activity_is_not_native_pass": true
+  },
+  "scheduler_state_note": "The scheduler acknowledged the exact request/worker/target and reports the job in progress. This is not a request-bound native compiler-process observation.",
+  "one_shot_log_read": {
+    "available": false,
+    "error_code": "NOT_FOUND",
+    "http_status": 404,
+    "meaning": "Native diagnostics are not yet available through this job-log endpoint; no compiler success or failure is inferred.",
+    "repeated": false
   }
 }
