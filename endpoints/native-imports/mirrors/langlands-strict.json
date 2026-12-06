@@ -20,7 +20,12 @@
     "LanglandsAssembly.NativeImports.DEDEKIND_ROUTE_FULL_EQUIVALENCE_CHAIN",
     "LanglandsAssembly.NativeImports.DIRICHLET_GRH_CLOSURE_ATLAS",
     "LanglandsAssembly.NativeImports.RH_IFF_PRIMITIVE_DIRICHLET_GRH",
-    "LanglandsAssembly.NativeImports.GENERALIZED_CAYLEY_LIFT_OF_HVR_PROPAGATION"
+    "LanglandsAssembly.NativeImports.GENERALIZED_CAYLEY_LIFT_OF_HVR_PROPAGATION",
+    "LanglandsAssembly.NativeImports.INVESTIGATION_PACKAGE_FORMAL_PROPERTIES",
+    "LanglandsAssembly.NativeImports.INVESTIGATION_PACKAGE_TO_UNIVERSAL_RH_PLUS",
+    "LanglandsAssembly.NativeImports.EXACT_MASTER_FORMAL_PROPERTIES",
+    "LanglandsAssembly.NativeImports.EXACT_MASTER_FINITE_ARITHMETIC_BOUND",
+    "LanglandsAssembly.NativeImports.EXACT_MASTER_AHVRPNT_EXHAUSTION"
   ],
   "completion_marker": "LANGLANDS_STRICT_SOURCE_FREE_OLEAN_MIRROR_PASS"
 }
