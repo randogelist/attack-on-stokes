@@ -1,4 +1,5 @@
-import LanglandsAssembly.PoissonLelongTopLevel
+import LanglandsAssembly.NativeImports.PLSI
+import LanglandsAssembly.NativeImports.Arithmetic
 import LanglandsAssembly.SoftATierGrandRHArithmeticClosure
 
 set_option autoImplicit false
@@ -12,32 +13,16 @@ open PoissonLelongTopLevel
 open SoftATierGrandRHArithmeticClosure
 
 /-!
-# Soft A-Tier Poisson--Lelong arithmetic closure
+# Legacy selected Poisson--Lelong arithmetic compatibility surface
 
-This module joins three previously separated formal layers:
-
-* the project-selected `GRAND_RH_PLUS` endpoint;
-* global and local Poisson--Lelong spectral conservation;
-* the finite prime--Laguerre arithmetic criterion for the explicit automorphic
-  skeleton.
-
-The selected Poisson--Lelong package contains adapters and a local-zero
-comparison only. It stores no inhabitant of `GRAND_RH_PLUS`, `GRAND_RH`,
-`FiniteArithmeticBound`, `GlobalConservation`, `LocalConservation`, or
-`RAMANUJAN_GL`.
-
-The forward family-to-arithmetic coverage already belongs to
-`SoftATierGrandRHArithmeticClosure.ArithmeticBridgePackage`. A separately
-visible reverse coverage is required only for the optional equivalence
-
-`GlobalConservation <-> FiniteArithmeticBound`.
-
-This is Soft A-Tier formal architecture. It is not an unconditional proof claim.
+The generic Grand-RH/PLSI/Ramanujan and arithmetic implications now live in
+`NativeImports.PLSI` and `NativeImports.Arithmetic`.  This module retains only
+the selected global/local adapter package, the selected arithmetic bridge, the
+optional reverse zero coverage, and the historical theorem names.
 -/
 
-/-- Reverse zero coverage needed to recover a historical family statement from
-an arithmetic `GRAND_RH` statement. This is deliberately separate from the
-existing forward `HistoricalFamilyCoverage`. -/
+/-- Reverse zero coverage needed only for the optional arithmetic-to-family
+direction. -/
 structure ReverseHistoricalFamilyCoverage
     (A : AutomorphicData) (F : LanglandsFamily) where
   encode : F.Datum → A.Datum
@@ -53,11 +38,7 @@ theorem grandRHPlus_of_arithmeticGrandRH
   intro D ρ hρ
   exact h (R.encode D) ρ (R.preserveZero D ρ hρ)
 
-/--
-Selected Poisson--Lelong and local Satake adapters. The place type is part of
-this package so any all-place interpretation remains tied to an explicit
-coverage choice.
--/
+/-- Selected global/local PLSI and Satake adapter package. -/
 structure PLSIArithmeticBridgePackage where
   Place : Type
   satake : Place → SatakeDatum
@@ -69,7 +50,7 @@ structure PLSIArithmeticBridgePackage where
     LocalZeroDomination
       ATierableProjectEndpointAssembly.projectLanglandsFamily satake
 
-/-- Visible potentially A-Tierable PLSI/local bridge package. -/
+/-- Historical selected PLSI/local bridge package. -/
 axiom plsiArithmeticBridgePackage : PLSIArithmeticBridgePackage
 
 /-- Exact selected projections. -/
@@ -89,49 +70,51 @@ abbrev localAdapter : ∀ v : Place, SatakePLSIAdapter (satakeFamily v) :=
 /-- Every selected completed global datum has the PLSI identity. -/
 theorem SOFT_A_TIER_GLOBAL_PLSI_IDENTITIES :
     ∀ D, PoissonLelong.PLSI (globalAdapter.data D) :=
-  GLOBAL_PLSI_IDENTITY globalAdapter
+  NativeImports.GLOBAL_PLSI_IDENTITY_OF_ADAPTER
+    ATierableProjectEndpointAssembly.projectLanglandsFamily
+    globalAdapter
 
 /-- Every selected local Satake datum has the PLSI identity. -/
 theorem SOFT_A_TIER_LOCAL_PLSI_IDENTITIES :
     ∀ v : Place, PoissonLelong.PLSI (localAdapter v).data :=
   fun v => PLSI_LOCAL_SATAKE_IDENTITY (satakeFamily v) (localAdapter v)
 
-/-- The project GrandRH-plus endpoint yields global PLSI conservation. -/
+/-- The selected project Grand-RH-plus endpoint yields global conservation. -/
 theorem SOFT_A_TIER_GLOBAL_SPECTRAL_CONSERVATION :
     GlobalConservation globalAdapter :=
-  (PLSI_SPECTRAL_CONSERVATION_IFF_GRAND_RH
+  NativeImports.GRAND_RH_PLUS_TO_GLOBAL_PLSI_CONSERVATION
     ATierableProjectEndpointAssembly.projectLanglandsFamily
-    globalAdapter).2
-      ATierableProjectEndpointAssembly.A_TIERABLE_PROJECT_GRAND_RH_PLUS
+    globalAdapter
+    ATierableProjectEndpointAssembly.A_TIERABLE_PROJECT_GRAND_RH_PLUS
 
-/-- Local-zero domination converts the project GrandRH-plus endpoint into
-finite-place Ramanujan for every explicitly indexed selected place. -/
+/-- The selected local-zero domination yields finite-place Ramanujan. -/
 theorem SOFT_A_TIER_RAMANUJAN_GL :
     RAMANUJAN_GL satakeFamily :=
-  GRAND_RH_TO_RAMANUJAN_OF_LOCAL_ZERO_DOMINATION
+  NativeImports.GRAND_RH_PLUS_TO_RAMANUJAN
     ATierableProjectEndpointAssembly.projectLanglandsFamily
     satakeFamily
     plsiArithmeticBridgePackage.localZeroDomination
     ATierableProjectEndpointAssembly.A_TIERABLE_PROJECT_GRAND_RH_PLUS
 
-/-- The local PLSI adapters therefore satisfy spectral conservation. -/
+/-- The selected local adapters satisfy spectral conservation. -/
 theorem SOFT_A_TIER_LOCAL_SPECTRAL_CONSERVATION :
     LocalConservation localAdapter :=
-  (PLSI_LOCAL_FAMILY_CONSERVATION_IFF_RAMANUJAN_GL
-    satakeFamily localAdapter).2 SOFT_A_TIER_RAMANUJAN_GL
+  NativeImports.GRAND_RH_PLUS_TO_LOCAL_PLSI_CONSERVATION
+    ATierableProjectEndpointAssembly.projectLanglandsFamily
+    satakeFamily localAdapter
+    plsiArithmeticBridgePackage.localZeroDomination
+    ATierableProjectEndpointAssembly.A_TIERABLE_PROJECT_GRAND_RH_PLUS
 
-/-- Global and local PLSI conservation hold simultaneously for the selected
-project family and selected local place system. -/
+/-- Global and local PLSI conservation hold simultaneously. -/
 theorem SOFT_A_TIER_GLOBAL_LOCAL_PLSI_CONSERVATION :
     GLOBAL_LOCAL_PLSI_CONSERVATION globalAdapter localAdapter :=
-  (GLOBAL_LOCAL_PLSI_CONSERVATION_IFF_GRAND_RH_AND_RAMANUJAN
+  NativeImports.GRAND_RH_PLUS_TO_GLOBAL_LOCAL_PLSI_CONSERVATION
     ATierableProjectEndpointAssembly.projectLanglandsFamily
-    satakeFamily globalAdapter localAdapter).2
-      ⟨ATierableProjectEndpointAssembly.A_TIERABLE_PROJECT_GRAND_RH_PLUS,
-        SOFT_A_TIER_RAMANUJAN_GL⟩
+    satakeFamily globalAdapter localAdapter
+    plsiArithmeticBridgePackage.localZeroDomination
+    ATierableProjectEndpointAssembly.A_TIERABLE_PROJECT_GRAND_RH_PLUS
 
-/-- Generic forward bridge from global PLSI conservation to the finite
-prime--Laguerre arithmetic condition. -/
+/-- Global conservation gives the selected finite arithmetic bound. -/
 theorem GLOBAL_CONSERVATION_TO_FINITE_ARITHMETIC_BOUND
     (h : GlobalConservation globalAdapter) :
     FiniteArithmeticBound arithmeticData := by
@@ -140,46 +123,38 @@ theorem GLOBAL_CONSERVATION_TO_FINITE_ARITHMETIC_BOUND
     (PLSI_SPECTRAL_CONSERVATION_IFF_GRAND_RH
       ATierableProjectEndpointAssembly.projectLanglandsFamily
       globalAdapter).1 h
-  have hArithmetic : GRAND_RH arithmeticData :=
-    grandRH_of_historicalFamily
-      arithmeticData
-      ATierableProjectEndpointAssembly.projectLanglandsFamily
-      arithmeticBridgePackage.historicalCoverage
-      hFamily
-  exact
-    (GRAND_RH_iff_finiteArithmeticBound
-      arithmeticData arithmeticBridgePackage.equivalenceConditions).1
-        hArithmetic
+  exact NativeImports.GRAND_RH_PLUS_TO_FINITE_ARITHMETIC_BOUND
+    ATierableProjectEndpointAssembly.projectLanglandsFamily
+    arithmeticBridgePackage.strict hFamily
 
-/-- Optional reverse arithmetic coverage. It is not needed for the selected
-forward closure or for the selected Ramanujan consequence. -/
+/-- Optional reverse arithmetic coverage. -/
 structure EquivalenceExtension where
   reverseCoverage :
     ReverseHistoricalFamilyCoverage
       arithmeticData ATierableProjectEndpointAssembly.projectLanglandsFamily
 
-/-- Finite arithmetic control recovers global PLSI conservation under the
-explicit reverse coverage. -/
+/-- Finite arithmetic control recovers global conservation under reverse
+coverage. -/
 theorem FINITE_ARITHMETIC_BOUND_TO_GLOBAL_CONSERVATION
     (E : EquivalenceExtension)
     (h : FiniteArithmeticBound arithmeticData) :
     GlobalConservation globalAdapter := by
   have hArithmetic : GRAND_RH arithmeticData :=
-    (GRAND_RH_iff_finiteArithmeticBound
-      arithmeticData arithmeticBridgePackage.equivalenceConditions).2 h
+    (NativeImports.ARITHMETIC_GRAND_RH_IFF_FINITE_BOUND
+      ATierableProjectEndpointAssembly.projectLanglandsFamily
+      arithmeticBridgePackage.strict).2 h
   have hFamily :
       GRAND_RH_PLUS ATierableProjectEndpointAssembly.projectLanglandsFamily :=
     grandRHPlus_of_arithmeticGrandRH
       arithmeticData
       ATierableProjectEndpointAssembly.projectLanglandsFamily
-      E.reverseCoverage
-      hArithmetic
+      E.reverseCoverage hArithmetic
   exact
     (PLSI_SPECTRAL_CONSERVATION_IFF_GRAND_RH
       ATierableProjectEndpointAssembly.projectLanglandsFamily
       globalAdapter).2 hFamily
 
-/-- Exact generic PLSI/arithmetic equivalence under two-sided zero coverage. -/
+/-- Exact selected PLSI/arithmetic equivalence under two-sided zero coverage. -/
 theorem GLOBAL_CONSERVATION_IFF_FINITE_ARITHMETIC_BOUND
     (E : EquivalenceExtension) :
     GlobalConservation globalAdapter ↔
@@ -187,19 +162,16 @@ theorem GLOBAL_CONSERVATION_IFF_FINITE_ARITHMETIC_BOUND
   ⟨GLOBAL_CONSERVATION_TO_FINITE_ARITHMETIC_BOUND,
     FINITE_ARITHMETIC_BOUND_TO_GLOBAL_CONSERVATION E⟩
 
-/-- Visible potentially A-Tierable reverse extension for the selected
-replacement-equivalence atlas. -/
+/-- Historical selected reverse extension. -/
 axiom equivalenceExtension : EquivalenceExtension
 
-/-- Selected PLSI/arithmetic equivalence. Its reverse dependency remains visible
-as `equivalenceExtension`. -/
+/-- Historical selected PLSI/arithmetic equivalence. -/
 theorem SOFT_A_TIER_GLOBAL_CONSERVATION_IFF_FINITE_ARITHMETIC_BOUND :
     GlobalConservation globalAdapter ↔
       FiniteArithmeticBound arithmeticData :=
   GLOBAL_CONSERVATION_IFF_FINITE_ARITHMETIC_BOUND equivalenceExtension
 
-/-- Finite arithmetic control also yields the selected local Ramanujan endpoint
-through the explicit reverse coverage and local-zero domination. -/
+/-- Finite arithmetic control yields the selected local Ramanujan endpoint. -/
 theorem FINITE_ARITHMETIC_BOUND_TO_RAMANUJAN_GL
     (E : EquivalenceExtension)
     (h : FiniteArithmeticBound arithmeticData) :
@@ -211,14 +183,13 @@ theorem FINITE_ARITHMETIC_BOUND_TO_RAMANUJAN_GL
     (PLSI_SPECTRAL_CONSERVATION_IFF_GRAND_RH
       ATierableProjectEndpointAssembly.projectLanglandsFamily
       globalAdapter).1 hGlobal
-  exact
-    GRAND_RH_TO_RAMANUJAN_OF_LOCAL_ZERO_DOMINATION
-      ATierableProjectEndpointAssembly.projectLanglandsFamily
-      satakeFamily
-      plsiArithmeticBridgePackage.localZeroDomination
-      hFamily
+  exact NativeImports.GRAND_RH_PLUS_TO_RAMANUJAN
+    ATierableProjectEndpointAssembly.projectLanglandsFamily
+    satakeFamily
+    plsiArithmeticBridgePackage.localZeroDomination
+    hFamily
 
-/-- Proof-carrying selected PLSI/arithmetic/local consequence bundle. -/
+/-- Proof-carrying selected consequence bundle. -/
 structure FormalProperties where
   projectGrandRHPlus :
     GRAND_RH_PLUS ATierableProjectEndpointAssembly.projectLanglandsFamily
@@ -234,7 +205,7 @@ structure FormalProperties where
   conservationIffFiniteArithmeticBound :
     GlobalConservation globalAdapter ↔ FiniteArithmeticBound arithmeticData
 
-/-- Selected proof-carrying consequence object. -/
+/-- Historical selected proof-carrying consequence object. -/
 def formalProperties : FormalProperties where
   projectGrandRHPlus :=
     ATierableProjectEndpointAssembly.A_TIERABLE_PROJECT_GRAND_RH_PLUS
@@ -249,11 +220,7 @@ def formalProperties : FormalProperties where
   conservationIffFiniteArithmeticBound :=
     SOFT_A_TIER_GLOBAL_CONSERVATION_IFF_FINITE_ARITHMETIC_BOUND
 
-/--
-One proposition-level capstone exposing the global PLSI, finite arithmetic,
-local Ramanujan, and joint conservation nodes. Custom dependencies remain
-visible in the theorem-level audit.
--/
+/-- Historical proposition-level capstone. -/
 theorem SOFT_A_TIER_PLSI_ARITHMETIC_RAMANUJAN_CLOSURE :
     GlobalConservation globalAdapter ∧
     FiniteArithmeticBound arithmeticData ∧
