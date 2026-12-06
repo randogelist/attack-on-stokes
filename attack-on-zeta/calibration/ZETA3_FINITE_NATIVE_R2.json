@@ -1,0 +1,50 @@
+{
+  "schema": "zeta3-native-work-observation-v1",
+  "classification": "NATIVE_WORK_FAILURE_WITH_PARTIAL_MODULE_BUILD_NOT_CERTIFICATION",
+  "request_id": "zeta3-finite-progress-bee4dc38-e03-r2",
+  "scheduler_repository": "randogelist/test",
+  "scheduler_commit": "3d9709c4ae8258e62f964f9284991c19dc1d4196",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "bee4dc38561ff4740c71eb90ada7a7a277a42360",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3FiniteProgress:leanArts",
+  "assigned_worker": "leaner-e-03",
+  "observed_runner": "Leaner-03",
+  "github_run_id": 47646887435,
+  "github_run_attempt": 1,
+  "github_job_id": 146073808345,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47646887435/job/146073808345",
+  "observed_state": "FINISHED",
+  "terminal_phase": "build",
+  "exit_code": 1,
+  "terminal_utc": "2026-12-06T12:02:06.682289+00:00",
+  "evidence_source": "Matching native LEANER_TEST finished record and compiler diagnostics in the completed job log, read once on user continuation.",
+  "built_modules": [
+    {
+      "module": "OddZetaConditional.Zeta3CauchyPositivity",
+      "source_commit": "bee4dc38561ff4740c71eb90ada7a7a277a42360",
+      "log_utc": "2026-12-06T12:02:06.6246271Z",
+      "log_message": "Built OddZetaConditional.Zeta3CauchyPositivity (10s)",
+      "warnings": "Nonfatal tactic-style and unused-tactic linter warnings."
+    }
+  ],
+  "compiler_diagnostics": [
+    {
+      "file": "OddZetaConditional/Zeta3ReciprocalCubes.lean",
+      "line": 153,
+      "column": 8,
+      "message": "Tactic rewrite failed to find Matrix.det; the exposed Fin 2 function was not type-correct as a Matrix under implicit transparency."
+    },
+    {
+      "file": "OddZetaConditional/Zeta3ReciprocalCubes.lean",
+      "line": 161,
+      "column": 8,
+      "message": "Tactic rewrite failed to find Matrix.det; the exposed Fin 3 function was not type-correct as a Matrix under implicit transparency."
+    }
+  ],
+  "prepared_correction": "Introduce Matrix.of-typed finite determinant bridges and preserve Matrix constructors at downstream row/column rewrites. The correction requires its own immutable request and native result.",
+  "remaining_downstream_module_acceptance": "UNOBSERVED",
+  "integration_pass": false,
+  "final_certification": false,
+  "irrationality_proof": false
+}

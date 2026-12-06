@@ -27,7 +27,7 @@ positive definiteness was proved by finite Cauchy algebra. -/
 theorem cubeDifferenceRat_map (n : ℕ) :
     (cubeDifferenceRat n).map (fun q : ℚ => (q : ℝ)) = cubeDifference n := by
   ext i j
-  simp [cubeDifferenceRat, cubeDifference, Matrix.map_apply, Nat.cast_add]
+  simp [cubeDifferenceRat, cubeDifference, Matrix.map_apply, Matrix.of_apply, Nat.cast_add]
 
 theorem cubeDifferenceRat_det_cast (n : ℕ) :
     ((cubeDifferenceRat n).det : ℝ) = (cubeDifference n).det := by

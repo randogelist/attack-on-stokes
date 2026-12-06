@@ -1,10 +1,11 @@
 # Zeta(3): an integral-free matrix bridge to the all-order error bounds
 
-Status: **B-Tier paper derivation, prepared for later formalization.**
-This note adds no Lean theorem, axiom, compilation result, or certification.
-The finite identities and estimates below are proved on paper. Their new
-Lean proof bodies remain to be written and checked. Arithmetic cofinality
-remains open.
+Status: **B-Tier paper derivation with partial Lean implementation.**
+The finite minimum and comparison proof bodies are now prepared and
+statically reviewed; their native acceptance remains unobserved. Scalar
+limits, the beta optimizer, and final assembly remain to be formalized.
+This note claims no new compilation result or certification. Arithmetic
+cofinality remains unproved independently in this route.
 
 The purpose is to connect the already prepared rational annihilator and
 positive-definite Cauchy-matrix algebra to the actual zeta value and the
@@ -508,26 +509,29 @@ It also implies \(n^4(x-r_n)\longrightarrow1\).
 
 ## 7. Exact next formal statements and the remaining boundary
 
-The following are proposed targets, not claims that new Lean
-declarations already exist:
+The current source implements the following finite parts. "Prepared"
+means proof bodies with static review; it does not mean native acceptance.
 
-| Proposed target | Exact content |
-|---|---|
-| Real moment-kernel shift | \(M_n(X)c=(X-r_n)\mathbf1\) for every real \(X\) |
-| Finite energy completion | Formula (2.4), with explicit prefix-sum vector \(q\) |
-| Unique normalized minimum | Formula (2.5), with equality only at \(c\) |
-| Shifted reciprocal-cube series | Formula (3.1), justified by (3.2) |
-| Two positive remainder factorizations | Formulas (4.1)--(4.2) |
-| Strict comparison matrices | \(T^{[0]}\succ B\succ T^{[2]}\) |
-| Finite rational beta optimizer | Formulas (5.4)--(5.6) |
-| Exact comparison minimum | Formula (5.7), hence (5.8) |
-| Actual all-order enclosure | Formula (6.3), then the existing enclosure interface |
+| Target | Exact content | Source status |
+|---|---|---|
+| Real moment-kernel shift | \(M_n(X)c=(X-r_n)\mathbf1\) for every real \(X\) | Prepared: Zeta3MomentQuadratic.momentMatrix_mulVec_coefficients |
+| Finite energy completion | Formula (2.4), with a constructive adjacent-difference representation of the centered vector | Prepared: energy_completion and energy_differenceVec |
+| Unique normalized minimum | Formula (2.5), with equality only at \(c\) | Prepared: energy_normalized_minimum and energy_normalized_eq_iff |
+| Shifted reciprocal-cube series | Formula (3.1), justified by (3.2) | Not yet implemented |
+| Two positive remainder factorizations | Formulas (4.1)--(4.2) and finite telescoping comparisons | Prepared: Zeta3CauchyComparison |
+| Strict comparison matrices | \(T^{[0]}\succ B\succ T^{[2]}\) | Fixed positive gaps prepared; scalar limiting passage remains |
+| Finite rational beta optimizer | Formulas (5.4)--(5.6) | Not yet implemented |
+| Exact comparison minimum | Formula (5.7), hence (5.8) | Not yet implemented |
+| Actual all-order enclosure | Formula (6.3), then the existing enclosure interface | Assembly remains |
 
-The first three targets are finite linear algebra over the real casts
-of already prepared rational objects. The comparison targets require
-only scalar series and limits in addition to the prepared Cauchy/Schur
-positivity. The beta optimizer requires finite polynomial division and
-partial fractions, with all constants and signs fixed above.
+The first three targets use finite linear algebra over real casts of the
+existing rational objects. The remaining comparison work requires scalar
+series and limits; the finite Cauchy/Schur remainders and their telescoping
+sums now have source bodies. The beta optimizer still requires finite
+polynomial division and partial fractions, with all constants and signs
+fixed above. Both new finite modules are included in the assigned
+Zeta3FiniteProgress integration target. See the
+[finite-step record](ZETA3_FINITE_STEPS_B_TIER.md) for native evidence.
 
 Even a completed and natively checked implementation of these targets
 would not prove the independent irrationality conclusion. It would

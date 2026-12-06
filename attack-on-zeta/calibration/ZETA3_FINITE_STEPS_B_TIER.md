@@ -1,9 +1,10 @@
 # Finite steps toward the independent zeta(3) proof
 
 Status: B-Tier derivations and prepared Lean source. The new finite
-conclusions have no research-provider arguments. The first assigned native
-check reached Lean and failed in two source modules; the corrections below
-await a matching successful check. No claim of zeta(3) irrationality is made.
+conclusions have no research-provider arguments. The second assigned native
+check built Zeta3CauchyPositivity and failed at two finite root rewrites.
+The corrected integration revision and the two new finite modules below
+await their own matching native result. No claim of zeta(3) irrationality is made.
 
 Base source: attack-on-stokes/main at
 a22150fec46ed6e159bd9478f65bd95fa99dd53b. The package keeps Lean 4.33.0
@@ -222,30 +223,89 @@ every rational whose denominator divides 120. Since 6 divides 120,
 zeta3_ne_rat_den_le_six excludes all denominators at most six using the
 same certificate; no new approximation or numerical search is involved.
 
-The endpoint ell is a certified correction to the same order-two root.
+The endpoint ell is a correction to the same order-two root, justified
+on paper by the finite rational enclosure.
 It is not a new definition of determinantRoot. In particular, this
 certificate is not a claim that the older coarse determinantCheck 5 2
 passes.
 
-## 5. What this removes, and what remains
+## 5. Complete the finite normalized minimum and matrix comparisons
+
+Zeta3MomentQuadratic.lean casts the canonical rational coefficients c to
+the reals without changing the existing root r_n. For every real X it proves
+
+\[
+M_n(X)c=(X-r_n)\mathbf1,
+\qquad E_X(u)=u^{\mathsf T}M_n(X)u.
+\]
+
+Write alpha=sum(u_i) and w=u-alpha*c. The source proves sum(w_i)=0,
+constructs q with w=Dq, where Dq=snoc(q,0)-cons(0,q), and proves
+
+\[
+E_X(u)=\alpha^2(X-r_n)+E_0(w),\qquad
+E_X(Dq)=q^{\mathsf T}G_nq.
+\]
+
+The positive cube-difference matrix therefore gives the exact normalized
+minimum, including its equality condition:
+
+\[
+\sum_i u_i=1\quad\Longrightarrow\quad
+X-r_n\le E_X(u),
+\qquad E_X(u)=X-r_n\iff u=c.
+\]
+
+These are finite identities for every order, including order zero. The
+actual-zeta specialization is supplied directly as oddZeta 1; it does not
+yet estimate the error.
+
+Zeta3CauchyComparison.lean uses the positive matrices
+C_a(i,j)=1/(i+j+a), a>0, in any finite dimension m. Exact identities express
+the two cube-versus-square remainders as positive Hadamard products.
+Finite telescoping then gives, for every natural N,
+
+\[
+\sum_{r=0}^{N-1}C_{a+r}^{\odot3}
+\succeq \tfrac12(C_a^{\odot2}-C_{a+N}^{\odot2}),
+\]
+\[
+\sum_{r=0}^{N-1}C_{a+r+1}^{\odot3}
+\preceq \tfrac12(C_a^{\odot2}-C_{a+N}^{\odot2}).
+\]
+
+The same module proves the fixed positive-definite gaps between
+one-half C_1 squared entrywise, B=one-half C_1 times C_2 entrywise,
+and one-half C_2 squared entrywise. These finite strict gaps will supply
+strictness after the separate non-strict limiting comparisons.
+
+Both modules are imported by Zeta3FiniteProgress, so the existing assigned
+target checks the entire finite chain. Their proof bodies have independent
+static review but no observed native acceptance. The scalar limiting
+passage and the all-order finite beta optimizer remain to be implemented;
+their exact paper derivation is in
+[the matrix error bridge](ZETA3_MATRIX_ERROR_BRIDGE_B_TIER.md).
+
+## 6. What this removes, and what remains
 
 | Obligation | Result of this batch |
 |---|---|
 | Affine dependence of the actual determinant | General proof body for every weight and order |
 | Nonzero weight-three slope | Positive determinant via finite Cauchy/Schur algebra |
 | Normalized coefficients at every order | Existence, uniqueness, and exact readout as the original root |
+| Exact moment minimum | Prepared finite completion and unique normalized minimum for every real X |
+| Matrix tail comparisons | Prepared positive remainder identities and finite telescoping inequalities |
 | Analytic enclosure for the order-two seed | Actual positive-series proof, with no enclosure input |
 | First finite factorial exclusion | Extended to 5!, with an explicit cell and every denominator dividing 120 excluded |
 | General n^-4 determinant enclosure | Paper proof exists; its general Lean formalization remains |
-| Cofinal success of actual determinant certificates | Still mathematically open |
+| Cofinal success of actual determinant certificates | Still unproved independently in this route |
 
 Increasing a finite denominator bound does not prove irrationality.
-The next all-order task is to connect the now-constructed annihilators
-to the moment minimum and formalize the general determinant error
-bound. The independent cofinal arithmetic theorem remains necessary
-after that analytic work.
+The next all-order tasks are the scalar limits, the finite beta optimizer,
+and assembly of the general determinant error bound. The independent
+cofinal arithmetic theorem remains necessary after that analytic work.
 
-## 6. Source and execution scope
+## 7. Source and execution scope
 
 Candidate integration target:
 
@@ -260,14 +320,28 @@ The first immutable request was
 finished with build exit 1. The matching request, source, worker, phase,
 and terminal record are retained in [the observation](ZETA3_FINITE_NATIVE_R1.json).
 
-The diagnostics identified an escaped outer summation binder in the Cauchy
-completion-of-square proof and unexpanded finite determinants in the two
-root calculations. The revised source parenthesizes the full summand and
-explicitly expands the concrete Fin 2 / Fin 3 determinants before rational
-normalization. It preserves all theorem statements and mathematical inputs.
+The first diagnostics identified an escaped outer summation binder in the
+Cauchy completion-of-square proof and unexpanded finite determinants in the
+two root calculations. Their first repair was checked by the second
+immutable request, `zeta3-finite-progress-bee4dc38-e03-r2`, at source
+`bee4dc38561ff4740c71eb90ada7a7a277a42360`.
+
+That [second native job](https://github.com/randogelist/test/actions/runs/47646887435/job/146073808345)
+built Zeta3CauchyPositivity, with nonfatal linter warnings. It finished with
+build exit 1 because both finite determinant rewrites exposed bare functions
+where Lean's implicit transparency required Matrix terms. The exact
+source/request/worker binding and partial module result are retained in
+[the second observation](ZETA3_FINITE_NATIVE_R2.json).
+
+The new repair introduces Matrix.of-typed bridges for the concrete Fin 2
+and Fin 3 determinants and keeps matrix constructors typed during the
+downstream row/column algebra. All theorem statements and mathematical
+inputs are preserved. The already-built Cauchy source is unchanged.
 
 All source bodies retain the existing pinned foundation. Preparation and
 correction used static inspection; no assistant-local Lean/Lake/kernel
-execution or CI polling occurred. Downstream module acceptance remains
-unobserved. A native work pass would check these finite statements; it would
-not establish the open cofinal arithmetic theorem or irrationality.
+execution or CI polling occurred. Apart from the explicitly observed
+Cauchy-module build, acceptance of the integration and its downstream
+modules remains unobserved. A native work pass would check these finite
+statements; it would not establish the open cofinal arithmetic theorem or
+irrationality.

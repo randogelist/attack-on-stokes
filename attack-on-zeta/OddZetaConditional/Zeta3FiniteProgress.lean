@@ -1,6 +1,8 @@
 import OddZetaConditional.Zeta3AnnihilatorExistence
 import OddZetaConditional.Zeta3FiniteEnclosure
 import OddZetaConditional.Zeta3DeterminantCertificate
+import OddZetaConditional.Zeta3MomentQuadratic
+import OddZetaConditional.Zeta3CauchyComparison
 
 /-!
 # Finite progress toward the independent zeta(3) route
@@ -8,13 +10,16 @@ import OddZetaConditional.Zeta3DeterminantCertificate
 This module closes the analytic premise for the actual order-two seed
 using the ordinary positive p-series, then strengthens that finite
 certificate to factorial five with a refined order-two interval.
+It also integrates the exact normalized quadratic minimum and the finite
+positive matrix comparisons needed for the all-order error argument.
 
 No general DeterminantEnclosure or cofinal arithmetic input is assumed
 in the finite conclusions below. They exclude a finite set of rational
 denominators; no irrationality or cofinality conclusion is asserted.
 
-PREPARED_SOURCE: static source review only. No native elaboration, kernel
-audit, or certification is claimed.
+PREPARED_SOURCE: the current integration revision has only static review.
+The earlier native attempt built Zeta3CauchyPositivity but failed in the
+finite root calculations. No integration pass or certification is claimed.
 -/
 
 set_option autoImplicit false
@@ -47,7 +52,7 @@ theorem orderTwo_factorialThree_not_integer :
     (rawCheck_sound (oddZeta 1) 6 36 4887 4105
       he.1 he.2 rawCheck_six_rootTwo)
 
-/-- A positive, independently certified correction to the same actual
+/-- A positive correction, justified by the finite enclosure, to the same actual
 root. This is an interval endpoint, not a redefinition of determinantRoot. -/
 theorem refinedRootTwo_eq :
     determinantRoot 3 2 + 1 / 101 = (497692 / 414605 : ℚ) := by

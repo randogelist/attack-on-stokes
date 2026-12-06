@@ -1,13 +1,15 @@
 # Zeta(3): the existing determinant, exact arithmetic, and the remaining proof
 
 Status: **B-Tier mathematical derivation and prepared Lean source. The independent
-irrationality proof is not closed.** The first native check failed and its
-source corrections await a matching successful result. No certification is
-claimed. See [the finite-step record](ZETA3_FINITE_STEPS_B_TIER.md).
+irrationality proof is not closed.** The second native check built the
+Cauchy-positivity module but the integration failed at finite root rewrites.
+The next corrected revision and new finite modules await a matching result.
+No certification is claimed. See [the finite-step record](ZETA3_FINITE_STEPS_B_TIER.md).
 
 Follow-up: [the finite-step batch](ZETA3_FINITE_STEPS_B_TIER.md) now
 supplies prepared general affine and positive-slope proof bodies,
-all-order normalized coefficients, and an actual finite zeta enclosure.
+all-order normalized coefficients, an exact unique normalized quadratic
+minimum, finite positive matrix comparisons, and an actual finite zeta enclosure.
 It removes the analytic premise from the
 order-two seed and extends the finite exclusion to every denominator
 dividing 120. The all-order error formalization and cofinal arithmetic
@@ -40,7 +42,7 @@ SoftAxioms, HistoricalNativeAxioms, and the admitted AHVRPNT donor are not
 imports of the new modules. The existing HVR interfaces do not provide a
 bound for this growing family of selected phases merely by being instantiated.
 
-The two added modules are:
+The first two added modules were:
 
 - OddZetaConditional/Zeta3ReciprocalCubes.lean: finite annihilator identities,
   a nonzero kernel vector, determinant vanishing, and the exact first roots.
@@ -131,7 +133,8 @@ This argument removes any need to assume the affine identity or its
 nonzero slope at the paper level. The follow-up modules
 Zeta3AffineDeterminant and Zeta3DeterminantAlgebra now contain general
 proof bodies discharging both inputs. Their downstream native acceptance
-remains unobserved after the first check stopped at two prerequisite modules.
+remains unobserved after the second check stopped at the finite root
+calculations; the Cauchy-positivity prerequisite itself built successfully.
 
 ## 4. Exact integer cofactor construction
 
@@ -527,16 +530,18 @@ The completed work at the paper level is the exact Gram/cofactor identity,
 construction of annihilators at every order, the endpoint error bounds,
 and finite certificate soundness. The prepared Lean modules cover the
 finite annihilator identities, actual first roots, finite arithmetic
-soundness, and the explicitly conditional receiver.
+soundness, the exact normalized moment minimum, finite matrix comparisons,
+and the explicitly conditional receiver.
 
 There are two distinct remaining obligations:
 
-1. Formalize the moment/Jacobi minimum arguments to construct the
-   general DeterminantEnclosure. The affine identity, positive slope,
-   and all-order normalized coefficient construction now have prepared
-   proof bodies.
+1. Finish the integral-free matrix route in
+   [the error bridge](ZETA3_MATRIX_ERROR_BRIDGE_B_TIER.md) to construct the
+   general DeterminantEnclosure. The exact moment minimum and finite
+   positive comparison identities now have prepared proof bodies. The
+   scalar limits, finite beta optimizer, and final assembly remain.
 2. Prove cofinal success of the actual determinant remainder inequality.
-   This is the unresolved mathematical step, not merely a formalization task.
+   This is the unresolved mathematical step in this route, not merely a formalization task.
 
 The immediate research object is the integer pair (U_n,V_n), especially
 the residue (k!U_n) mod V_n and the cofactor sum s_n. The next useful
@@ -550,7 +555,11 @@ Current native integration target, assigned and initially submitted:
     worker: leaner-e-03
 
 The first request at source 6e541a4bc17a84f0a832f1bad51b351f9bffe455
-finished with build exit 1; [the bound observation](ZETA3_FINITE_NATIVE_R1.json)
-records the source diagnostics. Corrected source needs its own immutable
-request and matching result. Prepared source, a native work pass, final
-certification, and a proof of the open cofinal theorem remain separate.
+finished with build exit 1; [its bound observation](ZETA3_FINITE_NATIVE_R1.json)
+records the source diagnostics. The second request at
+bee4dc38561ff4740c71eb90ada7a7a277a42360 also finished with build exit 1,
+while building Zeta3CauchyPositivity successfully; see
+[the second bound observation](ZETA3_FINITE_NATIVE_R2.json).
+The corrected integration source needs its own immutable request and
+matching result. Prepared source, a native work pass, final certification,
+and a proof of the open cofinal theorem remain separate.

@@ -22,20 +22,21 @@ open Zeta3ReciprocalCubes
 Only row zero depends on `X`. -/
 def rowDifferenceMatrix (w n : ℕ) (X : ℚ) :
     Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ :=
-  fun i j => Fin.cases (X - harmonic w j.val)
+  Matrix.of <| fun i j => Fin.cases (X - harmonic w j.val)
     (fun k : Fin n => harmonic w (k.val + j.val) -
       harmonic w (k.val + 1 + j.val)) i
 
 /-- Successive row subtraction preserves the determinant. -/
 theorem momentDet_eq_rowDifference_det (w n : ℕ) (X : ℚ) :
     momentDet w n X = (rowDifferenceMatrix w n X).det := by
-  unfold momentDet
+  change (Matrix.of (fun i j : Fin (n + 1) =>
+    X - harmonic w (i.val + j.val))).det = (rowDifferenceMatrix w n X).det
   refine Matrix.det_eq_of_forall_row_eq_smul_add_pred
     (fun _ : Fin n => (1 : ℚ)) ?_ ?_
   · intro j
-    simp [rowDifferenceMatrix]
+    simp [rowDifferenceMatrix, Matrix.of_apply]
   · intro i j
-    simp only [rowDifferenceMatrix, Fin.cases_succ, Fin.val_succ,
+    simp only [rowDifferenceMatrix, Matrix.of_apply, Fin.cases_succ, Fin.val_succ,
       Fin.val_castSucc, one_mul]
     ring
 
@@ -47,10 +48,10 @@ theorem rowDifferenceMatrix_eq_updateRow (w n : ℕ) (X : ℚ) :
           X • (fun _ : Fin (n + 1) => (1 : ℚ))) := by
   ext i j
   refine Fin.cases ?_ (fun k => ?_) i
-  · simp [rowDifferenceMatrix, Pi.add_apply, Pi.smul_apply,
+  · simp [rowDifferenceMatrix, Matrix.of_apply, Pi.add_apply, Pi.smul_apply,
       smul_eq_mul, sub_eq_add_neg, add_comm]
   · simp only [Matrix.updateRow_ne (Fin.succ_ne_zero k),
-      rowDifferenceMatrix, Fin.cases_succ]
+      rowDifferenceMatrix, Matrix.of_apply, Fin.cases_succ]
 
 /-- The coefficient obtained by replacing row zero with the all-ones row. -/
 def rowDifferenceSlope (w n : ℕ) : ℚ :=
@@ -118,11 +119,11 @@ theorem candidate_eq_determinantRoot {n : ℕ} (c : Fin (n + 1) → ℚ)
 /-- The rational cubic difference matrix obtained after both row and column
 subtraction. Positivity is a separate theorem, not an input to this identity. -/
 def cubeDifferenceRat (n : ℕ) : Matrix (Fin n) (Fin n) ℚ :=
-  fun i j => 1 / (((i.val + j.val + 1 : ℕ) : ℚ) ^ 3) -
+  Matrix.of <| fun i j => 1 / (((i.val + j.val + 1 : ℕ) : ℚ) ^ 3) -
     1 / (((i.val + j.val + 2 : ℕ) : ℚ) ^ 3)
 
 private def cubeSlopeMatrix (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ :=
-  fun i j => Fin.cases (1 : ℚ)
+  Matrix.of <| fun i j => Fin.cases (1 : ℚ)
     (fun k : Fin n => -(1 / (((k.val + j.val + 1 : ℕ) : ℚ) ^ 3))) i
 
 private theorem rowDifferenceSlope_matrix_eq (n : ℕ) :
@@ -130,9 +131,9 @@ private theorem rowDifferenceSlope_matrix_eq (n : ℕ) :
         (fun _ : Fin (n + 1) => (1 : ℚ)) = cubeSlopeMatrix n := by
   ext i j
   refine Fin.cases ?_ (fun k => ?_) i
-  · simp [cubeSlopeMatrix]
+  · simp [cubeSlopeMatrix, Matrix.of_apply]
   · simp only [Matrix.updateRow_ne (Fin.succ_ne_zero k),
-      rowDifferenceMatrix, cubeSlopeMatrix, Fin.cases_succ]
+      rowDifferenceMatrix, cubeSlopeMatrix, Matrix.of_apply, Fin.cases_succ]
     have hindex : k.val + 1 + j.val = k.val + j.val + 1 := by omega
     rw [hindex, Zeta3ReciprocalCubes.harmonic_succ]
     ring
@@ -140,7 +141,7 @@ private theorem rowDifferenceSlope_matrix_eq (n : ℕ) :
 /-- The first row is `(1,0,...,0)` and the lower-right block is the cubic
 difference matrix. The lower-left column is retained explicitly. -/
 private def cubeBorderedMatrix (n : ℕ) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℚ :=
-  fun i j => Fin.cases
+  Matrix.of <| fun i j => Fin.cases
     (Fin.cases (1 : ℚ) (fun _ : Fin n => 0) j)
     (fun k : Fin n => Fin.cases
       (-(1 / (((k.val + 1 : ℕ) : ℚ) ^ 3)))
@@ -152,28 +153,30 @@ private theorem cubeSlopeMatrix_det_eq_bordered (n : ℕ) :
     (fun _ : Fin n => (1 : ℚ)) ?_ ?_
   · intro i
     refine Fin.cases ?_ (fun k => ?_) i <;>
-      simp [cubeSlopeMatrix, cubeBorderedMatrix]
+      simp [cubeSlopeMatrix, cubeBorderedMatrix, Matrix.of_apply]
   · intro i j
     refine Fin.cases ?_ (fun k => ?_) i
-    · simp [cubeSlopeMatrix, cubeBorderedMatrix]
-    · simp only [cubeSlopeMatrix, cubeBorderedMatrix, Fin.cases_succ,
+    · simp [cubeSlopeMatrix, cubeBorderedMatrix, Matrix.of_apply]
+    · simp only [cubeSlopeMatrix, cubeBorderedMatrix, Matrix.of_apply, Fin.cases_succ,
         cubeDifferenceRat, Fin.val_succ, Fin.val_castSucc, one_mul]
       have hindex : k.val + (j.val + 1) + 1 = k.val + j.val + 2 := by omega
       rw [hindex]
       ring
 
 private theorem cubeBorderedMatrix_zero_zero (n : ℕ) :
-    cubeBorderedMatrix n 0 0 = 1 := rfl
+    cubeBorderedMatrix n 0 0 = 1 := by
+  simp only [cubeBorderedMatrix, Matrix.of_apply, Fin.cases_zero]
 
 private theorem cubeBorderedMatrix_zero_succ (n : ℕ) (j : Fin n) :
-    cubeBorderedMatrix n 0 j.succ = 0 := rfl
+    cubeBorderedMatrix n 0 j.succ = 0 := by
+  simp only [cubeBorderedMatrix, Matrix.of_apply, Fin.cases_zero, Fin.cases_succ]
 
 private theorem cubeBorderedMatrix_submatrix (n : ℕ) :
     (cubeBorderedMatrix n).submatrix Fin.succ (0 : Fin (n + 1)).succAbove =
       cubeDifferenceRat n := by
   ext i j
   simp only [Matrix.submatrix_apply, Fin.zero_succAbove,
-    cubeBorderedMatrix, Fin.cases_succ]
+    cubeBorderedMatrix, Matrix.of_apply, Fin.cases_succ]
 
 private theorem cubeBorderedMatrix_det (n : ℕ) :
     (cubeBorderedMatrix n).det = (cubeDifferenceRat n).det := by
