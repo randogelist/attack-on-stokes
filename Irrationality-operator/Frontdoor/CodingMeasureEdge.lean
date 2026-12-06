@@ -161,7 +161,9 @@ theorem codeCylinder_mass (b : ℕ) (hb : 2 ≤ b) (s : ℝ) (n : ℕ)
       (prefixCount b s n : ENNReal)⁻¹ := by
   classical
   rw [codeCylinder_eq_pi, codeLaw,
-    Measure.infinitePi_pi (digitLaw b hb s) (by
+    Measure.infinitePi_pi (digitLaw b hb s)
+      (s := Finset.range n)
+      (t := fun j : ℕ ↦ if hj : j < n then {d ⟨j, hj⟩} else Set.univ) (by
       intro j hj
       rw [dif_pos (Finset.mem_range.mp hj)]
       exact measurableSet_singleton _)]

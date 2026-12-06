@@ -1,71 +1,59 @@
 import Frontdoor.Assembly
-import Frontdoor.AnchorBridge
 import Frontdoor.ResidualBridge
+import Frontdoor.ConcreteAdmission
+import Frontdoor.NativeTopology
+import Frontdoor.NativeHausdorffLower
 
 /-!
-# FRONTDOOR spine with the two authorized project inputs
+# FRONTDOOR assembly from native arithmetic, topology, and measure
 
-The concrete arithmetic and topology certificates are assembled here. The
-remaining parameter-dependent scale balance is an explicit hypothesis, not
-an additional axiom and not a restatement of the final FRONTDOOR conclusion.
+All three concrete certificates now have proof bodies referring to the
+actual construction. The general research inputs remain declared in their
+historical interface module, but no proof below calls either axiom.
 
-The final theorem depends on exactly the two research inputs declared in
-`Frontdoor.ProjectInputs`, in addition to the ordinary foundational axioms.
-Its quantitative balance still needs a proof for the fixed construction.
+Legacy public signatures, including the former balance argument, are
+retained for compatibility. The new primary endpoint frontdoor_native has
+only b and the admission condition 2 <= b as explicit arguments.
 
-Static source candidate; native work checks, final certification, and
-database admission are separate evidence gates.
+This is prepared source. Native edge/bridge gates and the final theorem
+axiom inspection must succeed before a native closure is reported.
 -/
 
 namespace NumberTheory.Frontdoor
 
 theorem arithmeticCertificate_of_project_inputs (b : ℕ) (hb : 2 ≤ b) :
     ArithmeticCertificate b := by
-  refine {
-    alphabet_two := ?_
-    alphabet_mono := ?_
-    alphabet_zero := fun j => alphabet_zero_of_cutoff b j (cubic_cutoff b hb j)
-    alphabet_one := fun j => alphabet_one_of_cutoff b j (cubic_cutoff b hb j)
-    anchor_value := anchor_value b hb
-    localized := localized_of_project_core b hb
-    residual := residual_of_project_core b hb
-  }
-  · intro s hs ht j
-    exact alphabet_two_of_admitted (cubicSystem_admitted b hb s hs ht) j
-  · intro s t hs hst _ j
-    exact alphabet_mono_parameter b s t j hs hst (cubic_cutoff b hb j)
+  exact arithmeticCertificate_of_variable_tail b hb
 
 theorem topologyCertificate_of_project_inputs (b : ℕ) (hb : 2 ≤ b) :
     TopologyCertificate b := by
-  constructor
-  · intro s hs ht
-    have core := General.AX_GENERAL_WITNESSED_FRONTIER_CORE
-      (cubicSystem b s) (cubicSystem_admitted b hb s hs ht)
-    simpa only [cubicSystem_family] using core.compact
-  · intro s hs ht
-    have core := General.AX_GENERAL_WITNESSED_FRONTIER_CORE
-      (cubicSystem b s) (cubicSystem_admitted b hb s hs ht)
-    simpa only [cubicSystem_family] using core.perfect
+  exact topologyCertificate_of_variable_tail b hb
 
+theorem interiorMeasureCertificate_native (b : ℕ) (hb : 2 ≤ b) :
+    InteriorMeasureCertificate b := by
+  constructor
+  intro s hs ht
+  exact native_hausdorffMeasure_critical b hb s hs ht
+
+/-- Compatibility adapter: the former balance premise is no longer needed
+by the proof, because the actual critical measure is proved natively. -/
 theorem interiorMeasureCertificate_of_project_inputs (b : ℕ) (hb : 2 ≤ b)
     (balance : ∀ s : ℝ, 0 < s → s < 1 →
       General.CriticalBalance (cubicSystem b s) s) :
     InteriorMeasureCertificate b := by
-  constructor
-  intro s hs ht
-  have hmeasure := General.AX_FRONTIER_CRITICAL_MEASURE
-    (cubicSystem b s) (cubicSystem_admitted b hb s hs.le ht.le)
-    s hs ht (balance s hs ht)
-  simpa only [cubicSystem_family] using hmeasure
+  exact interiorMeasureCertificate_native b hb
 
-/-- Full FRONTDOOR conclusion, conditional on the concrete scale balance and
-the two declared generic project inputs. No unconditional closure is claimed. -/
+/-- The full fixed FRONTDOOR statement from the actual native certificates. -/
+theorem frontdoor_native (b : ℕ) (hb : 2 ≤ b) : Statement b := by
+  exact frontdoor_of_certificates b
+    (arithmeticCertificate_of_variable_tail b hb)
+    (topologyCertificate_of_variable_tail b hb)
+    (interiorMeasureCertificate_native b hb)
+
+/-- Retained legacy signature, now discharged through the native endpoint. -/
 theorem frontdoor_of_project_inputs (b : ℕ) (hb : 2 ≤ b)
     (balance : ∀ s : ℝ, 0 < s → s < 1 →
       General.CriticalBalance (cubicSystem b s) s) : Statement b := by
-  exact frontdoor_of_certificates b
-    (arithmeticCertificate_of_project_inputs b hb)
-    (topologyCertificate_of_project_inputs b hb)
-    (interiorMeasureCertificate_of_project_inputs b hb balance)
+  exact frontdoor_native b hb
 
 end NumberTheory.Frontdoor
