@@ -1,0 +1,283 @@
+IRRATIONALITY-SNIPA | AHVRPNT-ONLY DIRICHLET GRH BRIDGE
+B-TIER DERIVATION
+Proposed endpoint: AHVRPNT_ONLY_DIRICHLET_GRH_ANCHORED_L1_LIFT
+Parent: AHVRPNT_ZETA7_SPARSE_POLE_DENSE_ENERGY.txt
+Inspected project revision: 5f2f1e9a374fdce60beb5c8979c6d6f14c041aa5
+Branch: main
+Scope: lateral research, no change to PROJECT_GOAL.txt or provider pin.
+Evidence: on-paper derivation of an implication from the standing
+AHVRPNT hypothesis. No new Lean execution, work pass or final certification.
+
+1. EXACT EXISTING FRONTIER
+
+In langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean,
+the literal reconstruction proposition SharpReconstruction chi is convergence
+of primeStatistic against every real continuous compactly supported test,
+to the actual critical-line multiplicity statistic. AHVRPNT_UNCONDITIONAL
+quantifies this over all actual primitive Dirichlet characters.
+ahvrpntUnconditional is an explicitly admitted standing hypothesis, not a
+verified premise-free theorem of the historical AHVRPNT source.
+
+The current source graph contains theorem constructions:
+  AHVRPNT_TO_LOCAL_L1_BOUNDEDNESS_NATIVE_DUALITY
+    (AHVRPNTSharpCutoffDuality.lean)
+  MOVING_ABEL_TARGET_NATIVE
+    (AHVRPNTMovingAbelClosure.lean, also reached via the discrete-readout closure)
+  SUBPOLYNOMIAL_SUM_TO_FIXED_ABSCISSA_CAUCHY_NATIVE
+    (AHVRPNTEventualFixedTailClosure.lean)
+  primitiveCompletionBridge, completion_two_ne_zero
+    (AHVRPNTOnlyCompletionBridgeClosure.lean).
+Their existence in source is not a fresh native compilation result.
+
+The capstone AHVRPNTHarmonicOnlyGRHTarget.lean identifies the remaining
+provider exactly as HarmonicOnlyTarget, an abbreviation for HarmonicLiftTarget.
+Its actual receiving theorem is
+  AHVRPNT_AXIOM_TO_PRIMITIVE_DIRICHLET_GRH_OF_HARMONIC_LIFT.
+HarmonicLiftTarget must take FixedAbscissaCauchy chi to a nonempty
+HolomorphicResponseLimit chi. It requires the actual analytic extension,
+its fixed-abscissa L1 readout, and its Euler identity on Re s>1.
+The proposed proof below supplies all three on paper. In particular
+it does not assume zero-freeness in Re s>1/2 as part of the construction.
+
+2. ACTUAL FINITE RESPONSE AND LITERAL RECONSTRUCTION
+
+Fix a primitive Dirichlet character chi of conductor q>=1.
+For real x>=1 define, extending the exact integer cutoff definition,
+  D_(chi,x)(s)=sum_(n<=x) Lambda(n)chi(n)n^(-s)
+                   -1_(q=1) integral_1^x u^(-s)du.
+The n=1 term is zero. For integer x this is precisely correctedPrimeSum.
+Put
+  C_chi(s)=1_(q=1)/s + (1/2)log(q/pi)
+               +(1/2)digamma((s+parity(chi))/2),
+  F_X(s)=C_chi(s)-D_(chi,X)(s),   X positive integer.
+On the open half-plane U={s:Re(s)>1/2} every F_X is holomorphic:
+the finite Dirichlet sum and finite principal correction are entire,
+and the digamma argument has positive real part. No nonvanishing
+of the completed L-function in U is needed to define F_X.
+
+For N>=2 let a_N=1/sqrt(log N).
+The actual approxResponse is Re F_N(1/2+a_N+it).
+Under SharpReconstruction chi, on each compact interval in t the
+linear functionals obtained by multiplying with a fixed continuous
+compact cutoff (identically one on the interval) are pointwise bounded
+on the Banach space of bounded continuous real functions. Indeed the
+product of the cutoff with each such function is an admissible test.
+Banach-Steinhaus gives a uniform operator-norm bound, and testing with
+continuous regularized sign functions bounds the local L1 norm.
+Thus for every T>0,
+  sup_(N>=2) int_(-T)^T |Re F_N(1/2+a_N+it)|dt < infinity.
+This is the existing native-duality receiving step. Since C_chi is
+bounded on the compact strip of the moving points, we obtain
+  || Re D_(chi,N)(1/2+a_N+i dot) ||_(L1[-T,T]) <= C_(chi,T).
+All constants may depend on the fixed chi and T; no uniformity across
+conductors is claimed in this step.
+
+3. MOVING ABEL AND FIXED-ABSCISSA CONTROL (DIRECT ON-PAPER PROOF)
+
+For clarity the same two earlier Abel estimates have the following
+short continuous-cutoff proof. Define the real boundary sum
+  B(x,t)=Re D_(chi,x)(1/2+it), x>=1.
+For noninteger x, its finite sum is the sum at floor(x), and its
+principal correction changes by at most
+  integral_floor(x)^x u^(-1/2)du <=1.
+Thus ||B(x,.)-B(floor(x),.)||_(L1[-T,T])<=2T.
+
+The signed corrected counting measure in x has atoms
+Lambda(n)chi(n)n^(-1/2-it) and principal continuous part
+-1_(q=1) x^(-1/2-it)dx. Integration by parts with a real exponent b>=0
+gives the exact identity
+  Re D_(chi,X)(1/2+b+it)
+     = X^(-b) B(X,t) + b int_1^X B(u,t)u^(-b-1)du.
+There is no lower endpoint term because the corrected sum at one is zero.
+
+Fix epsilon>0. Put
+  M(N)=max_(1<=m<=N,m integer) m^(-epsilon)||B(m,.)||_1.
+For 1<=u<=N the interpolation bound gives
+  ||B(u,.)||_1 <= (M(N)+2T) u^epsilon.
+Take b=a_N and multiply the identity by N^(a_N-epsilon).
+For large N, a_N<=epsilon/3 and
+  N^(-epsilon)||B(N,.)||_1
+    <= C_(chi,T) N^(a_N-epsilon)
+       + (M(N)+2T) a_N/(epsilon-a_N)
+                          * (1-N^(a_N-epsilon))
+    <= C_(chi,T)+T+M(N)/2.
+Applying this estimate at each integer m<=N, with M(m)<=M(N),
+and retaining the finite initial maximum yields
+  M(N)<=max(M(N0),2(C_(chi,T)+T)).
+Consequently for every epsilon>0,
+  ||B(x,.)||_(L1[-T,T])=O_(chi,T,epsilon)(x^epsilon).
+This is SubpolynomialCancellation, including the integer-to-real
+principal interpolation. The proof uses real parts throughout;
+it never silently assumes control of the imaginary part.
+
+Now take 0<b0<=b<=b1. Subtract the fixed-b Abel identities at
+Y>=X>=2. Use the preceding bound at epsilon=b0/2 to obtain
+  ||Re(D_(chi,Y)-D_(chi,X))(1/2+b+i dot)||_1
+   <= C_(chi,T,b0) (Y^(b0/2-b)+X^(b0/2-b)
+                   +b int_X^Y u^(b0/2-b-1)du)
+   <= C'_(chi,T,b0,b1) X^(-b0/2).
+The last estimate is uniform in b in [b0,b1].
+The completion corrections cancel, so the same estimate holds
+for Re(F_Y-F_X). This is the actual FixedAbscissaCauchy chi input
+of HarmonicLiftTarget. The direct proof also gives a quantitative
+local rate rather than only the Cauchy property.
+
+4. ANCHORED COMPLEX LIFT VIA A DISK FIRST-MOMENT IDENTITY
+
+The new step uses a basic complex-analytic identity rather than
+invoking a harmonic-conjugate existence theorem.
+
+LEMMA ANCHORED_REAL_L1_DERIVATIVE_IDENTITY.
+Let G be holomorphic on a neighborhood of the closed disk
+of center z and radius r>0. Then
+  G'(z)=(4/(pi*r^4)) int_(|w-z|<r)
+                       Re G(w) conj(w-z) dA(w).
+Here dA is planar Lebesgue area.
+Proof: expand G(z+u)=sum_(k>=0) a_k u^k on the disk.
+The series converges uniformly on its closure because the closed
+disk is contained in the holomorphic domain and can be enlarged
+slightly about the same center. Integrate Re G(z+u)=(G+conj G)/2
+against conj(u). Angular orthogonality leaves only
+  (a_1/2) int_(|u|<r) |u|^2 dA(u)=a_1*pi*r^4/4.
+This is the claimed identity. Therefore
+  |G'(z)| <= (4/(pi*r^3)) int_(|w-z|<r)|Re G(w)|dA(w).
+
+LEMMA ANCHORED_REAL_L1_CAUCHY_TO_HOLOMORPHIC_LIMIT.
+On the half-plane U, suppose each F_X is holomorphic,
+their real parts are Cauchy in the uniform vertical-line local L1
+sense of FixedAbscissaCauchy, and F_X(2) is a complex Cauchy sequence.
+Then the complex F_X converge locally uniformly on U to a holomorphic H.
+
+Proof: fix any compact C contained in U. The union of the segments
+from 2 to points of C is compact in U by convexity. Choose a compact
+rectangle
+  R={1/2+b+it: b0<=b<=b1, |t|<=T}
+contained in U whose interior contains those segments. Select r>0
+so that a closed disk of radius r about any point of the segment
+union lies in R. By Fubini, the integral of |Re(F_X-F_Y)| on R
+is at most (b1-b0) times the vertical-line uniform L1 bound,
+and tends to zero as X,Y tend to infinity. Apply the first-moment
+identity to G=F_X-F_Y. Its derivative tends uniformly to zero
+on the segment union. The complex fundamental theorem of calculus
+on a segment yields
+  |F_X(s)-F_Y(s)|
+     <= |F_X(2)-F_Y(2)|
+        + |s-2| sup_segment_union |F_X'-F_Y'|.
+The bound tends uniformly to zero for s in C. Completeness of C and
+the Weierstrass locally uniform limit theorem give the holomorphic H.
+In particular its real part is the genuine fixed-abscissa L1 limit
+uniformly on the compact strips required by FixedAbscissaLimit.
+This construction does not choose an arbitrary imaginary constant.
+
+For our actual F_X, the absolute Euler-product logarithmic-derivative
+series converges for Re s>1. Also the principal correction converges
+to 1/(s-1) there. Hence the complex values F_X(2) are Cauchy.
+More generally, on Re s>1 the limit has the exact Euler normalization
+  H_chi(s)=Xi_chi'(s)/Xi_chi(s),
+where Xi_chi is the literal completion in SharpCutoffClosure.
+For q=1 it is the ordinary entire Riemann xi(s):
+  Xi(s)=(1/2)s(s-1)pi^(-s/2) Gamma(s/2) zeta(s).
+Its logarithmic derivative is
+  1/s+1/(s-1)-(1/2)log pi+(1/2)digamma(s/2)+zeta'/zeta.
+This equals the limit of C_chi-D_(chi,X) exactly, including the
+1/(s-1) term from the finite principal correction.
+For a primitive nonprincipal character the completion is
+q^(s/2) times the Mathlib completed L-function, whose gamma factor
+is Gamma_R(s+parity), Gamma_R(z)=pi^(-z/2)Gamma(z/2).
+Its logarithmic derivative similarly equals the displayed limit.
+The possible constant multiplier from a parity normalization has
+zero logarithmic derivative. Primitive principal means q=1.
+This verifies euler_identity without assuming GRH.
+
+We have thus constructed on paper precisely the data of
+HolomorphicResponseLimit chi from FixedAbscissaCauchy chi.
+This supplies HarmonicLiftTarget, and no new arithmetic axiom is used.
+The remaining native task would be formalizing the disk identity,
+the compact-area estimate and locally uniform convergence, and
+the explicit Euler/gamma differentiation normalization.
+
+5. THE AHVRPNT-ONLY IMPLICATION
+
+The entire completion is not identically zero, since Xi_chi(2)!=0
+by the ordinary Euler product. The analytic identity
+  H_chi(s) Xi_chi(s)=Xi_chi'(s)
+holds on Re s>1 and extends by the identity theorem to U.
+If Xi_chi had a zero of positive order m in U, the left-hand side
+would have order at least m, and the derivative would have order
+exactly m-1. Contradiction. This is the existing receiving
+HARMONIC_EXTENSION_TO_ZERO_EXCLUSION.
+Every primitive Dirichlet L-function strip zero maps to its
+completion zero, and reflection to the inverse primitive character
+maps left-side zeros into right-side zeros. Those exact normalization
+and reflection facts are supplied by primitiveCompletionBridge.
+
+We therefore obtain the on-paper implication
+  AHVRPNT_UNCONDITIONAL ==> PrimitiveDirichletGRH.
+This is conditional on the literal standing AHVRPNT hypothesis;
+it is NOT an unconditional proof of GRH. It is not a claim of
+newly verified Lean closure of HarmonicOnlyTarget. It does not
+assert full Universal RH, GRH for arbitrary automorphic families,
+or irrationality of zeta(7).
+
+6. CONSEQUENCE FOR THE ZETA(7) CHARACTERWISE VALUATION PROJECT
+
+The standard GRH twisted prime estimate, uniform in all Dirichlet
+characters modulo q and x>=2, is
+  theta(x,chi)=sum_(p<=x) chi(p)log p
+             =1_(chi principal) x + O(sqrt(x) log^2(qx)).
+For a classical statement see Montgomery and Vaughan,
+Multiplicative Number Theory I, Theorem 13.7 (in the sharper
+form O(sqrt(x) log x log(qx))). Imprimitive characters are
+handled by their primitive inducers and the primes dividing q.
+Reference:
+https://kokunoyumeto.github.io/open-math-courses-public/courses/NT-DIRL/NT-DIRL-08.html
+(section 6, theorem 6.1).
+This estimate follows from the actual GRH conclusion, not directly
+from interchanging the fixed-test AHVRPNT reconstruction limit
+with a growing family of moduli. It has absolute implied constants
+as in the classical uniform estimate.
+
+For the previously selected q_K=product_(H<ell<=sqrt(log K)) ell,
+fix 0<a<b and a proved nonnegative valuation upper envelope
+  c_K(p)/K <= Phi_K(p/K,p mod q_K)
+for aK<=p<=bK, p not dividing q_K.
+Expand Phi_K(x,u) in all Dirichlet characters modulo q_K, with
+  hatPhi_(chi,K)(x)=phi(q_K)^(-1) sum_(u units) Phi_K(x,u)conj(chi(u)).
+For every character, partial summation using the uniform estimate
+gives the corresponding prime-window integral and a bound by its
+BV norm (including its supremum norm). Therefore
+  (1/K^2)sum_(aK<=p<=bK,p not dividing q_K)c_K(p)log p
+    <= integral_a^b hatPhi_(principal,K)(x)dx
+          +O_(a,b)(C_K log^2(q_K K)/sqrt K),
+  C_K=sum_chi ||hatPhi_(chi,K)||_BV.
+The modulus satisfies q_K=K^(o(1)). Thus, for example, if
+max_u ||Phi_K(.,u)||_BV=K^(o(1)), then C_K<=phi(q_K)K^(o(1))
+and the error tends to zero.
+The on-paper AHVRPNT-only implication proved above removes GRH
+as a separate hypothesis for this application, conditional on
+the standing AHVRPNT reconstruction itself.
+
+IMPORTANT: The extra prime-distribution strength does not prove a
+valuation envelope, reduce forced p-adic divisibility, or eliminate
+the need to treat small/filter primes. The original upper budget
+8889/6400 for p>K/2 in the sparse-pole note remains unchanged.
+A rigorously favorable arithmetic profile and analytical energy
+bound are still required for the zeta(7) negative seed:
+  W_7 = U + A_low + 8889/6400 + 2 epsilon < 0.
+No numerical or asymptotic negative total margin has been supplied
+by this bridge alone.
+
+7. ENDPOINTS / EVIDENCE
+
+Proposed B-Tier endpoints:
+  ANCHORED_REAL_L1_DERIVATIVE_IDENTITY
+  ANCHORED_REAL_L1_CAUCHY_TO_HOLOMORPHIC_LIMIT
+  AHVRPNT_HARMONIC_LIFT_TARGET_ON_PAPER
+  AHVRPNT_ONLY_DIRICHLET_GRH_ANCHORED_L1_LIFT
+  AHVRPNT_CHARACTERWISE_GROWING_MODULUS_VALUATION_WINDOW
+
+The exact proof above is intended for integration with the existing
+AHVRPNTHarmonicOnlyGRHTarget receiver. No source proof body has been
+added to Lean, no compiler or audit has been run, no worker has been
+assigned, and no previous evidence stage or project goal has been
+changed. The AHVRPNT hypothesis remains explicitly identified.
