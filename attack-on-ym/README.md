@@ -163,3 +163,17 @@ spectral comparisons. Global singlet quantization is not interacting
 continuum Yang-Mills. The critical norm is a separate calibrated
 tangent construction; the frozen GGH high-order root is unchanged.
 No new custom axiom or native compilation.
+
+## Physical local-gauge GGH packet receiver (B-Tier)
+
+[GGH_YM_LOCAL_GAUGE_SINGLET_ADMISSION.md](B-Tier/GGH_YM_LOCAL_GAUGE_SINGLET_ADMISSION.md)
+constructs actual local-gauge-invariant SU(2) Wilson-loop trial states
+for finite GGH two-particle packets. Exact Haar covariance and
+conditional vacuum comparison give a nondegenerate isometric
+admission and a positive finite-regulator packet energy floor.
+A two-Hamiltonian-moment sandwich isolates the leakage needed
+to compare physical and auxiliary Ritz Cayley operators.
+The open target is `GGH_YM_PHYSICAL_PACKET_MOMENT_BRIDGE`;
+physical tangent-to-loop selection, uniform energy comparisons
+and continuum witness survival remain unproved. No new axiom
+or native compilation.
