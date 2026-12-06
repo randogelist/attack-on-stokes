@@ -1,0 +1,155 @@
+ATTACK ON ZETA ODD | GRH EXCEPTIONAL PHASE SPECIALIZATION
+Scope: zeta(7) conditional irrationality; parent project goal unchanged.
+Source module: ZetaOddExceptionalPhase.lean
+Endpoint: ZetaOdd.ExceptionalPhase.GRH_AHVRPNT_ZETA7_EXCEPTIONAL_PHASE_EXCLUSION
+Classification: B-Tier mathematical derivation; Soft-A conditional receiving
+source. No unconditional irrationality claim.
+
+1. EXACT DATA
+
+n=2^m, h_m=floor(sqrt(m))!, alpha_m=h_m r_n, X=n^11.
+r_n is the rational determinant root in ZetaOddConditional.lean.
+Write alpha_m=a'_m/q_m in lowest terms, q_m>=1, and let a_m
+be a'_m reduced into [0,q_m). The actual phase is e(a_m k/q_m)
+=e(alpha_m k), with e(t)=exp(2*pi*i*t).
+For q>=1 and 0<=a<q with gcd(a,q)=1, set
+ c_q=mu(q)/phi(q),
+ P_(a,q)(X)=sum_(k<=X) Lambda(k)e(ak/q)-c_q X,
+ Y_(a,q)(X)=|P_(a,q)(X)|/X  (X>=1).
+Define
+ M(q,X)=phi(q)^(-1) sum_(a mod q)^* Y_(a,q)(X)^2,
+ E(q,X)={a mod q, gcd(a,q)=1 : Y_(a,q)(X)>=1/2},
+ density(q,X)=#E(q,X)/phi(q).
+For q=1 the unique residue 0 is included and phi(1)=1.
+
+2. HISTORICAL GROUNDWORK AND EXACT CHARACTER TRANSFER
+
+Reuse the previously gathered A-Tierable-Axioms.txt interfaces:
+ - ArithmeticHilbertVectorResolvent;
+ - AHVRPNT RawCharacterEstimate and fullMellin_eq_correctedResponse;
+ - primitive Dirichlet GRH as a standing hypothesis or consequence
+   of the full AHVR hypothesis under its historical theorem interface.
+The historical AHVRPNT reconstruction theorem is characterwise and
+does not by itself control a growing Gauss direction.
+For this B-Tier specialization use the standard uniform GRH explicit
+formula consequence for all Dirichlet characters modulo q:
+ |psi(X,chi)-1_(chi principal) X| <= C sqrt(X) log^2(2qX).
+The absolute C is independent of q, chi and X>=2. The imprimitive
+case follows from the primitive case by subtracting bad Euler terms.
+
+On the unit group expand e(au/q)=sum_chi g_a(chi) chi(u),
+where g_a(chi)=phi(q)^(-1) sum_u^* e(au/q) conjugate(chi(u)).
+For a unit a, substitution gives g_a(chi)=chi(a)g_1(chi).
+The principal coefficient is c_q and sum_chi |g_1(chi)|^2=1.
+Hence character orthogonality yields
+ (1/phi(q)) sum_a^* |sum_chi g_a(chi)
+       [psi(X,chi)-1_(chi principal)X]|^2
+   = sum_chi |g_1(chi)|^2 |psi(X,chi)-1_(chi principal)X|^2
+   <= C^2 X log^4(2qX).
+The omitted nonunit prime powers have total weight at most
+ omega(q) log X, since each prime dividing q contributes at
+ most log X. In particular this is O(log(2q) log X).
+Using |u+v|^2<=2|u|^2+2|v|^2 gives, for X>=2,
+ M(q,X) << log^4(2qX)/X.
+No determinant-specific cancellation is asserted here.
+
+3. LARGE-MODULUS PARSEVAL AND DETERMINANT HEIGHT
+
+If q>X, the frequencies 1,...,X are distinct modulo q, so
+ (1/q) sum_(0<=a<q) |sum_(k<=X) Lambda(k)e(ak/q)|^2
+   = sum_(k<=X) Lambda(k)^2
+   << X log X,
+using Lambda(k)<=log X and the standard Chebyshev bound.
+Restrict to units, multiply by q/phi(q), and subtract the center:
+ M(q,X) << (q/phi(q)) log X/X + |c_q|^2.
+If p_1<...<p_w are the distinct prime factors of q, then
+ p_i>=i+1, hence q/phi(q)=product p_i/(p_i-1)<=w+1<=1+log_2 q.
+Also phi(q)>=sqrt(q/2), by multiplication of prime-power bounds,
+so |c_q|^2<=2/q. Therefore
+ M(q,X) << (1+log q) log X / X   (q>X>=2).
+
+For the actual determinant let L=lcm(1,...,2n) and G=G_n.
+A=L^7 G and v=L^7 b_n have integer entries. By the adjugate formula
+ r_n=v^T adj(A)v/(L^7 det A).
+G is positive definite with all diagonal entries <=1, so
+ 0<det G<=1 by Hadamard. Thus the reduced denominator of r_n
+ is at most L^(7(n+1)), and log L=O(n) by Chebyshev.
+Multiplication by the integer h_m cannot enlarge the denominator.
+Consequently log q_m=O(n^2).
+
+Split the two regimes:
+ q_m<=X=n^11: M(q_m,X)<<n^(-11)(1+log n)^4;
+ q_m>X: M(q_m,X)<<n^(-9)(1+log n).
+The first bound is also O(n^(-9)(1+log n)).
+Equivalently, for some C>=0, at every m>=0
+ M(q_m,X_m)<=C (m+1)/512^m.
+Finitely many initial indices are absorbed into C.
+This is the explicit GRHSpecializedMeanSquare provider in Lean.
+The formula and Parseval estimates have not themselves been
+formalized in this new module.
+
+4. FINITE EXCEPTIONAL DENSITY
+
+Each exceptional residue contributes at least 1/4 to sum Y^2.
+Therefore #E(q,X)<=4 sum_a^* Y^2 and density(q,X)<=4 M(q,X).
+Combining with Section 3 gives the desired bound
+ density(q_m,X_m) <= C' (m+1)/512^m.
+Lean proves this counting inequality and its specialization,
+not merely assuming the density conclusion.
+
+5. RATIONALITY FORCES PHASE COHERENCE
+
+Assume zeta(7)=A/B. Eventually B divides h_m, so h_m zeta(7)
+is an integer. The determinant asymptotic
+ n^12(zeta(7)-r_n)->120 with positive error and h_m=n^o(1)
+gives a nonzero delta_m=alpha_m-h_m zeta(7) with
+ |delta_m|=n^(-12+o(1)).
+Its reduced denominator is q_m, so q_m>=1/|delta_m|->infinity.
+For k<=X=n^11, |k delta_m|<=n^(-1+o(1))->0 uniformly.
+Thus Re e(alpha_m k)>=3/4 for all k<=X eventually.
+The PNT gives sum_(k<=X) Lambda(k)>=7X/8 eventually.
+Also |c_(q_m)|<=sqrt(2/q_m)->0, hence Re c_(q_m)<=1/8 eventually.
+All prime weights are nonnegative, so eventually
+ Re P_(a_m,q_m)(X)
+ >= (3/4)*(7/8)*X-X/8
+ = (17/32)X > X/2.
+Hence a_m belongs to E(q_m,X_m) eventually.
+The Lean CoherenceProviders retain the elementary reduction/readout,
+PNT mass and two rationality-dependent alignment/centering inputs
+explicitly; Lean derives eventual exceptional membership from them.
+Their analytic proofs remain B-Tier at this stage.
+
+6. EXACT OPEN ADMISSION AND CONDITIONAL ENDPOINT
+
+Minimal exclusion:
+    for every N there exists m>=N with a_m not in E(q_m,X_m).
+This contradicts Section 5 without invoking GRH mean squares.
+
+A sufficient genuinely mean-square-dependent admission:
+    there is K>=0 such that for every N there exists m>=N with
+       Y_(a_m,q_m)(X_m)^2 <= K M(q_m,X_m).
+Call this CofinalMeanSquareDominance. It is an explicit new
+hypothesis about the actual determinant direction, not a result
+of GRH, AHVR or AHVRPNT already recovered.
+Using Section 3, at those indices
+ Y^2 <= K C (m+1)/512^m -> 0 cofinally.
+In particular Y^2<1/4 cofinally, hence the minimal exclusion.
+The capstone thus concludes Irrational ZetaOdd.zetaSeven from
+CoherenceProviders, GRHSpecializedMeanSquare and
+CofinalMeanSquareDominance. All three are explicit binders.
+
+One may allow a growing K_m if K_m(m+1)/512^m -> 0 cofinally,
+but the first receiver uses the simpler fixed K. Exceptional-set
+sparsity alone is NOT a proof of exclusion: a deterministic sequence
+can always choose a rare exceptional residue. The main unresolved
+mathematical step is precisely the determinant-specific admission.
+
+7. FORMAL AND OPERATIONAL BOUNDARY
+
+Existing circle conditional receiver native pass:
+ source 562aa6cc11256221d4043aa887069b24ef57b9fb,
+ run 47596513561, job 145914696217, exit 0.
+The present module is a new target and requires its own work check.
+No new global axioms or sorry terms. No provider pin change.
+No unconditional irrationality, final certification, database
+admission or binary publication is claimed.
