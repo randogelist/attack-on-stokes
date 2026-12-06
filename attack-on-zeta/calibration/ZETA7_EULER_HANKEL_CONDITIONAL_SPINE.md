@@ -1,7 +1,7 @@
 # Euler–Hankel spine towards irrationality of zeta(7)
 
 Date: 6 December 2026  
-Stage: native conditional work pass; four open bridge inputs remain  
+Stage: native conditional work pass; AX01 constructed; three inputs remain on the original route  
 Package: attack-on-zeta  
 Mathematical target: Irrational (AttackOnZeta.oddZeta 3)
 
@@ -30,8 +30,10 @@ research-axiom module.
 The underlying structural theorem and its complete on-paper proof remain
 in [the foundation packet](ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION.md).
 The conditional assembly passed the assigned native E07 work check at source
-c08b6e118703d4e277dc288fb4943522ee69621e. The open bridge proofs remain
-unconstructed.
+c08b6e118703d4e277dc288fb4943522ee69621e. A subsequent native construction
+supplies AX01 at source 65f83f2b6275fc8a0b161105ca616c990ec054b1. The current original-route
+receiver therefore takes D, C and A. See the [identity strengthening packet](ZETA7_EULER_IDENTITY_STRENGTHENING.md)
+for that receiver and the additional two-input adjacent-root route.
 
 ## 2. Concrete shared data
 
@@ -92,19 +94,21 @@ $$
 Both a proposition and a Bool checker are defined. No irrationality predicate
 or unknown real value occurs in this arithmetic test.
 
-## 3. Four open inputs
+## 3. Input contracts and current status
 
 | Input | Exact role | Nature of remaining work |
 | --- | --- | --- |
-| AX01 / M | Actual Euler moment integrals and strictly positive shifted Gram quadratic forms | Formalization of the identified positive integral model |
+| AX01 / M | Actual Euler moment integrals and strictly positive shifted Gram quadratic forms | Constructed and natively checked in Zeta7EulerMomentConstruction |
 | AX02 / D | M implies affine determinant, positive slope, positive root error and attained variational minimum | Finite matrix and minimization bridge |
 | AX03 / C | M implies normalized polynomial trial vectors with \(C_m^2\)-scaled energy at most \(\alpha-L_J\) | Chebyshev polynomial construction and estimate |
 | AX04 / A | For every \(B\ge1\), produce J,m with \(64Bq_{J,m}<N_{J,m}\) | Genuine open arithmetic admission |
 
-There are four explicit assumptions in the capstone. AX01–AX03 have the
-on-paper derivations recorded in the foundation packet. AX04 has not been
-derived and may fail for this particular approximation family even if
-zeta(7) is irrational. It is sufficient, not an asserted equivalence.
+The original capstone retains four explicit input contracts, and its historical
+four-axiom wrapper remains unchanged. AX01 now has a constructed native-checked
+witness; the new original-route receiver supplies it and exposes only D, C and A.
+AX02 and AX03 retain their paper derivations and open formal constructions.
+AX04 has not been derived and may fail for this particular approximation family
+even if zeta(7) is irrational. It is sufficient, not an asserted equivalence.
 
 ### AX01: actual moment model
 
@@ -302,17 +306,21 @@ The [native job](https://github.com/randogelist/test/actions/runs/47667713309/jo
 the exact binding, freshly compiled module names, terminal receipt, and
 three theorem-level dependency reports.
 
-The native pass establishes the conditional composition and its reported
-axiom dependencies. It does not discharge AX01–AX04. Final certification,
-database admission, a published theorem binary, and unconditional
-irrationality of zeta(7) are not established by this work check.
+The initial native pass above established the four-input conditional composition
+and its reported dependencies. The later [identity work check](ZETA7_EULER_IDENTITY_STRENGTHENING.json)
+constructs AX01 and checks the new three-input and adjacent two-input receivers.
+Final certification, database admission, a published theorem binary, and
+unconditional irrationality of zeta(7) are not established by these work checks.
 
-The first bridge to discharge is AX01, reusing the existing exact remainder
-identity and integrability statements. AX02 and AX03 then construct their
-respective finite matrix and polynomial objects. Removing those three inputs
-would leave the arithmetic admission AX04 as the sole research hypothesis.
+The next shared formal bridge is AX02: construct the actual determinant and
+attained variational minimum from the now constructed positive moment model.
+AX03 remains useful for the original Chebyshev route. The adjacent-root route
+uses the support contraction instead and needs no separate AX03. Its arithmetic
+admission is a different sufficient condition, not an asserted consequence of
+the original denominator admission.
 
 The separate existing Euler factorial/carry equivalence remains available
 as another arithmetic route. This packet preserves the selected
 reduced-denominator admission and does not silently replace it with a
-different certificate.
+different certificate. The adjacent-root receiver is documented as an explicit
+additional route in the strengthening packet.

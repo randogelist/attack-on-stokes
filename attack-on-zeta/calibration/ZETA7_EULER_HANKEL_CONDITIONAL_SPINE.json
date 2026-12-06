@@ -4,7 +4,7 @@
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "attack-on-zeta",
-  "status": "NATIVE_CONDITIONAL_WORK_PASS",
+  "status": "NATIVE_CONDITIONAL_WORK_PASS_WITH_CONSTRUCTED_MOMENT_INPUT",
   "actual_target": "Irrational (AttackOnZeta.oddZeta 3)",
   "base_identity": {
     "module": "OddZetaConditional.Zeta7PositiveEuler",
@@ -35,12 +35,15 @@
         "name": "AX01_EULER_POSITIVE_MOMENT_IDENTIFICATION",
         "type": "EulerMomentModel",
         "role": "Actual integral readouts, integrability, and strict Gram positivity",
-        "classification": "OPEN_FORMALIZATION_BRIDGE",
+        "classification": "CONSTRUCTED_FORMALIZATION_BRIDGE",
         "paper_derivation": "ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION.md",
         "declaration": "AttackOnZeta.Zeta7EulerHankel.Research.AX01_EULER_POSITIVE_MOMENT_IDENTIFICATION",
         "native_status": "AXIOM_DECLARATION_COMPILED",
-        "proof_status": "OPEN",
-        "bridge_discharged": false
+        "proof_status": "NATIVE_WORK_PASS",
+        "bridge_discharged": true,
+        "constructed_witness": "AttackOnZeta.Zeta7EulerMomentConstruction.ZETA7_EULER_POSITIVE_MOMENT_IDENTIFICATION",
+        "construction_source_commit": "65f83f2b6275fc8a0b161105ca616c990ec054b1",
+        "historical_wrapper_still_declares_axiom": true
       },
       {
         "id": "AX02",
@@ -100,8 +103,8 @@
     "imported_by_parameterized_core": false,
     "native_status": "NATIVE_WORK_PASS_CONDITIONAL_ON_FOUR_AXIOMS"
   },
-  "open_input_count": 4,
-  "open_formalization_inputs": 3,
+  "open_input_count": 3,
+  "open_formalization_inputs": 2,
   "open_arithmetic_inputs": 1,
   "concrete_data": {
     "euler_lower": "(64/63:Rat) * Zeta7PositiveEuler.positiveEulerPartial J",
@@ -243,5 +246,27 @@
     "main_only_publication": true
   },
   "checked_source_commit": "c08b6e118703d4e277dc288fb4943522ee69621e",
-  "proved_source_compositions_native_status": "NATIVE_WORK_PASS"
+  "proved_source_compositions_native_status": "NATIVE_WORK_PASS",
+  "original_parameterized_input_count": 4,
+  "current_receivers": {
+    "original": {
+      "declaration": "AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_HANKEL_THREE_INPUT_IRRATIONALITY",
+      "open_input_count": 3,
+      "arithmetic_admission": "DenominatorAdmission"
+    },
+    "adjacent": {
+      "declaration": "AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_ADJACENT_CONDITIONAL_IRRATIONALITY",
+      "open_input_count": 2,
+      "arithmetic_admission": "AdjacentAdmission",
+      "chebyshev_bridge_required": false
+    }
+  },
+  "tightening": {
+    "document": "calibration/ZETA7_EULER_IDENTITY_STRENGTHENING.md",
+    "evidence": "calibration/ZETA7_EULER_IDENTITY_STRENGTHENING.json",
+    "source_commit": "65f83f2b6275fc8a0b161105ca616c990ec054b1",
+    "job_url": "https://github.com/randogelist/test/actions/runs/47670075681/job/146146960242",
+    "constructed_input": "AX01",
+    "historical_four_axiom_wrapper_unchanged": true
+  }
 }

@@ -4,7 +4,7 @@
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "attack-on-zeta",
-  "scope": "B_TIER_FOUNDATION_WITH_NATIVE_CONDITIONAL_LEAN_WORK_PASS",
+  "scope": "B_TIER_FOUNDATION_WITH_NATIVE_CONSTRUCTED_MOMENT_AND_CONDITIONAL_RECEIVERS",
   "source_dependencies_inspected_at": "f66a5798fbeae07e548db84a3edd30011e779347",
   "theorem": {
     "name": "ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION",
@@ -32,7 +32,14 @@
     "final_certification": false,
     "lean_signature": "(M : EulerMomentModel) (D : MomentToDeterminantBridge) (C : MomentToChebyshevBridge) : EulerHankelVariational ∧ PositiveApproximation",
     "unconditional_lean_bridge_construction_complete": false,
-    "checked_source_commit": "c08b6e118703d4e277dc288fb4943522ee69621e"
+    "checked_source_commit": "c08b6e118703d4e277dc288fb4943522ee69621e",
+    "constructed_formal_inputs": [
+      "EulerMomentModel"
+    ],
+    "remaining_structural_formal_inputs": [
+      "MomentToDeterminantBridge",
+      "MomentToChebyshevBridge"
+    ]
   },
   "finite_certificate": {
     "name": "ZETA7_EULER_HANKEL_FINITE_DENOMINATOR_EXCLUSION",
@@ -164,9 +171,27 @@
     "register": "calibration/ZETA7_EULER_HANKEL_CONDITIONAL_SPINE.json",
     "parameterized_endpoint": "AttackOnZeta.Zeta7EulerHankel.ZETA7_EULER_HANKEL_CONDITIONAL_IRRATIONALITY",
     "optional_axiomatic_endpoint": "AttackOnZeta.Zeta7EulerHankel.Research.ZETA7_EULER_HANKEL_CONDITIONAL_FORMAL_CLOSURE",
-    "open_input_count": 4,
+    "open_input_count": 3,
     "native_status": "NATIVE_WORK_PASS",
-    "bridge_inputs_discharged": false
+    "bridge_inputs_discharged": false,
+    "current_parameterized_endpoint": "AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_HANKEL_THREE_INPUT_IRRATIONALITY",
+    "additional_adjacent_endpoint": "AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_ADJACENT_CONDITIONAL_IRRATIONALITY",
+    "discharged_inputs": [
+      "AX01"
+    ],
+    "remaining_open_inputs": [
+      "AX02",
+      "AX03",
+      "AX04"
+    ]
   },
-  "native_work_evidence": "calibration/ZETA7_EULER_HANKEL_NATIVE_WORK_PASS.json"
+  "native_work_evidence": "calibration/ZETA7_EULER_HANKEL_NATIVE_WORK_PASS.json",
+  "identity_strengthening": {
+    "document": "calibration/ZETA7_EULER_IDENTITY_STRENGTHENING.md",
+    "evidence": "calibration/ZETA7_EULER_IDENTITY_STRENGTHENING.json",
+    "source_commit": "65f83f2b6275fc8a0b161105ca616c990ec054b1",
+    "native_status": "NATIVE_WORK_PASS",
+    "original_route_open_inputs": 3,
+    "adjacent_route_open_inputs": 2
+  }
 }

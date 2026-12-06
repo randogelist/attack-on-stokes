@@ -1,11 +1,15 @@
 # Tightening the Euler identity around the actual zeta(7) approximants
 
 Date: 6 December 2026  
-Stage: B-Tier derivations; new formal edges are prepared until matching native evidence is recorded  
+Stage: native work pass for the implemented identity edges and conditional receivers; additional paper edges are distinguished below  
 Scope: exact Euler remainder, rational enclosures, moment inequalities, and adjacent-root certificates
 
-The earlier native conditional spine is a separate checked result. Nothing in
-this packet by itself records a native pass for the new constructions.
+The strengthened target passed the assigned native E07 check at source
+65f83f2b6275fc8a0b161105ca616c990ec054b1. The actual moment model is constructed.
+The original route now has three open inputs; the adjacent-root route has two.
+The [native record](ZETA7_EULER_IDENTITY_STRENGTHENING.json) binds the result
+and printed dependencies. Higher-difference and degree-contraction statements
+identified as paper edges below are not promoted into native claims.
 
 ## 1. Fixed data and the exact remainder
 
@@ -264,9 +268,9 @@ B\,\operatorname{den}(\rho_{J+1,m})
 }
 $$
 
-This receiver bypasses the separate Chebyshev input. Once the moment
-construction is formalized, its remaining inputs are the determinant
-bridge and the displayed arithmetic admission.
+This receiver bypasses the separate Chebyshev input. The moment construction
+and receiving implication have passed their native check. Its remaining inputs
+are the determinant bridge and the displayed arithmetic admission.
 
 The arithmetic admission is sufficient only. It has not been derived, is
 not asserted equivalent to irrationality, and could fail for this particular
@@ -338,5 +342,74 @@ construction is just multiplication by one fixed linear polynomial.
 - The sharper same-index Euler envelope improves the older numerical test.
 - The new arithmetic admissions are open; no determinant-denominator
   cancellation or unconditional irrationality is claimed.
-- Matching source, worker, target, terminal result, and printed dependencies
-  are required before any new formal edge is marked native-passed.
+- The matching native work pass and five theorem-level dependency reports
+  are recorded below. This work check is not final certification.
+
+## 10. Formal source map
+
+The formal implementation uses the same fixed Euler sequence and determinant
+roots throughout. Its native target is:
+
+    +OddZetaConditional.Zeta7EulerIdentityWorkCheck:leanArts
+
+| Module | Implemented scope |
+| --- | --- |
+| [Zeta7EulerMomentConstruction.lean](../OddZetaConditional/Zeta7EulerMomentConstruction.lean) | All five fields of the actual EulerMomentModel, including strict Gram positivity |
+| [Zeta7EulerTailBounds.lean](../OddZetaConditional/Zeta7EulerTailBounds.lean) | Positive exact increments, strict remainder positivity, dyadic shift contraction, adaptive rational enclosure |
+| [Zeta7EulerHankelRefinements.lean](../OddZetaConditional/Zeta7EulerHankelRefinements.lean) | Degree-zero recovery, rational remainder profiles, finite-lookahead bounds, exact rational checkers and receiving implications |
+| [Zeta7EulerAdjacent.lean](../OddZetaConditional/Zeta7EulerAdjacent.lean) | Quadratic-form contraction, adjacent-root error certificates, original three-input receiver, alternate two-input receiver |
+| [Zeta7EulerAdjacentAxioms.lean](../OddZetaConditional/Zeta7EulerAdjacentAxioms.lean) | Optional two-axiom wrapper, explicitly conditional |
+| [Zeta7EulerIdentityWorkCheck.lean](../OddZetaConditional/Zeta7EulerIdentityWorkCheck.lean) | Exact signature checks and theorem-level dependency reports |
+
+The formal original-route endpoint is:
+
+    ZETA7_EULER_HANKEL_THREE_INPUT_IRRATIONALITY
+      (D : MomentToDeterminantBridge)
+      (C : MomentToChebyshevBridge)
+      (A : DenominatorAdmission) :
+      Irrational (oddZeta 3)
+
+The alternate endpoint is:
+
+    ZETA7_EULER_ADJACENT_CONDITIONAL_IRRATIONALITY
+      (D : MomentToDeterminantBridge)
+      (A : AdjacentAdmission) :
+      Irrational (oddZeta 3)
+
+Both supply the actual moment model through the constructed theorem
+ZETA7_EULER_POSITIVE_MOMENT_IDENTIFICATION. The optional adjacent wrapper
+declares only AX02_EULER_HANKEL_VARIATIONAL and
+AX04_ADJACENT_ROOT_DENOMINATOR_ADMISSION.
+
+The complete-monotonicity family and degree-9 contraction remain paper
+edges in this packet. The formal tail and adjacent-root upper bounds use
+nonstrict inequalities, which suffice for their strict arithmetic tests.
+
+## 11. Matching native work evidence
+
+| Binding | Observed value |
+| --- | --- |
+| Source commit | 65f83f2b6275fc8a0b161105ca616c990ec054b1 |
+| Request | zeta7-euler-identity-65f83f2b-e07-r3 |
+| Worker | leaner-e-07 / Leaner-07 / slot 07 |
+| Target | +OddZetaConditional.Zeta7EulerIdentityWorkCheck:leanArts |
+| Native result | FINISHED, build phase, exit 0 |
+| Run / attempt / job | 47670075681 / 1 / 146146960242 |
+| Finished UTC | 2026-12-06T15:58:58.956978+00:00 |
+
+The [native job](https://github.com/randogelist/test/actions/runs/47670075681/job/146146960242) and
+[structured evidence](ZETA7_EULER_IDENTITY_STRENGTHENING.json) record the exact
+binding. The model construction and rational-envelope refinement modules
+first compiled during r2; r3 completed the tail, adjacent, wrapper and
+work-check modules with the same unchanged model/refinement source bytes.
+
+The printed dependencies for the constructed moment theorem, constructed
+Euler enclosure, original three-input receiver, and adjacent two-input
+receiver are exactly propext, Classical.choice and Quot.sound. The optional
+adjacent wrapper adds exactly its two named research inputs.
+
+AX01 has therefore been supplied by a native-checked theorem. AX02 remains
+open. AX03 remains open on the original route and is not required by the
+adjacent route. Every cofinal arithmetic admission discussed here remains
+unproved. Unconditional irrationality, final certification, database
+admission and theorem-binary publication are not established.

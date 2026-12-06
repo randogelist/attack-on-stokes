@@ -1,0 +1,395 @@
+{
+  "schema": "zeta-euler-identity-strengthening-v1",
+  "date": "2026-12-06",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "attack-on-zeta",
+  "status": "NATIVE_WORK_PASS",
+  "mathematical_target": "Irrational (AttackOnZeta.oddZeta 3)",
+  "source_commit": "65f83f2b6275fc8a0b161105ca616c990ec054b1",
+  "constructed_model": {
+    "declaration": "AttackOnZeta.Zeta7EulerMomentConstruction.ZETA7_EULER_POSITIVE_MOMENT_IDENTIFICATION",
+    "type": "EulerMomentModel",
+    "proof_fields": 5,
+    "native_status": "NATIVE_WORK_PASS",
+    "research_axioms_declared": 0,
+    "observed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "open_input_removed": "AX01"
+  },
+  "exact_identity_edges": [
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerMomentConstruction.eulerError_moment_readout",
+      "statement": "E_J = integral K(t)*y(t)^J on t>0",
+      "native_status": "NATIVE_WORK_PASS"
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerMomentConstruction.gramEnergy_integral_readout",
+      "statement": "a^T H a = integral K(t)*y(t)^J*(sum a_i*y(t)^i)^2",
+      "native_status": "NATIVE_WORK_PASS"
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerMomentConstruction.gramEnergy_pos",
+      "statement": "Nonzero coefficient vectors have strictly positive actual Gram energy",
+      "native_status": "NATIVE_WORK_PASS"
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerHankel.hankelRoot_zero_degree",
+      "statement": "rho_(J,0) = L_J",
+      "native_status": "NATIVE_WORK_PASS"
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerTailBounds.eulerError_increment_bounds",
+      "statement": "d_J < E_J <= 2*d_J; d_J=L_(J+1)-L_J",
+      "native_status": "NATIVE_WORK_PASS"
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerTailBounds.eulerError_shift_contraction",
+      "statement": "E_(J+h) <= E_J/2^h",
+      "native_status": "NATIVE_WORK_PASS"
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerTailBounds.ZETA7_ADJACENT_EULER_ENCLOSURE",
+      "statement": "L_(J+1) < zeta7 <= 2*L_(J+1)-L_J",
+      "native_status": "NATIVE_WORK_PASS"
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerHankel.lookaheadRemainder_bound",
+      "statement": "E_J <= L_(J+K)-L_J+64/(63*2^(J+K))",
+      "native_status": "NATIVE_WORK_PASS"
+    }
+  ],
+  "conditional_edges": [
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerAdjacent.rootError_half_contraction",
+      "inputs": [
+        "EulerMomentModel",
+        "EulerHankelVariational"
+      ],
+      "statement": "epsilon_(J+1,m) <= epsilon_(J,m)/2",
+      "native_status": "NATIVE_WORK_PASS_WITH_DISPLAYED_INPUTS"
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerAdjacent.ZETA7_ADJACENT_HANKEL_ENCLOSURE",
+      "inputs": [
+        "MomentToDeterminantBridge"
+      ],
+      "statement": "rho_(J+1,m) < zeta7 <= 2*rho_(J+1,m)-rho_(J,m)",
+      "native_status": "NATIVE_WORK_PASS_WITH_DISPLAYED_INPUTS"
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerHankel.rootError_le_rational_envelope",
+      "inputs": [
+        "EulerHankelVariational",
+        "ChebyshevTrialModel",
+        "certified rational remainder profile u"
+      ],
+      "statement": "epsilon_(J,m) <= u_J/C_m^2",
+      "native_status": "NATIVE_WORK_PASS_WITH_DISPLAYED_INPUTS"
+    }
+  ],
+  "receivers": {
+    "original": {
+      "declaration": "AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_HANKEL_THREE_INPUT_IRRATIONALITY",
+      "inputs": [
+        "MomentToDeterminantBridge",
+        "MomentToChebyshevBridge",
+        "DenominatorAdmission"
+      ],
+      "input_count": 3,
+      "arithmetic_admission_changed": false,
+      "native_status": "NATIVE_WORK_PASS_WITH_DISPLAYED_INPUTS"
+    },
+    "increment": {
+      "declaration": "AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_INCREMENT_CONDITIONAL_IRRATIONALITY",
+      "inputs": [
+        "MomentToDeterminantBridge",
+        "MomentToChebyshevBridge",
+        "RationalEnvelopeAdmission incrementRemainder"
+      ],
+      "input_count": 3,
+      "checker": "2*B*den(rho_(J,m))*d_J < C_m^2",
+      "native_status": "NATIVE_WORK_PASS_WITH_DISPLAYED_INPUTS"
+    },
+    "adjacent": {
+      "declaration": "AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_ADJACENT_CONDITIONAL_IRRATIONALITY",
+      "inputs": [
+        "MomentToDeterminantBridge",
+        "AdjacentAdmission"
+      ],
+      "input_count": 2,
+      "chebyshev_bridge_required": false,
+      "checker": "B*den(rho_(J+1,m))*(rho_(J+1,m)-rho_(J,m)) < 1",
+      "sufficient_only": true,
+      "equivalence_to_original_admission_claimed": false,
+      "cofinal_witness_family_supplied": false,
+      "native_status": "NATIVE_WORK_PASS_WITH_DISPLAYED_INPUTS"
+    }
+  },
+  "optional_wrapper": {
+    "declaration": "AttackOnZeta.Zeta7EulerAdjacent.Research.ZETA7_EULER_ADJACENT_CONDITIONAL_FORMAL_CLOSURE",
+    "expected_custom_axioms": [
+      "AttackOnZeta.Zeta7EulerAdjacent.Research.AX02_EULER_HANKEL_VARIATIONAL",
+      "AttackOnZeta.Zeta7EulerAdjacent.Research.AX04_ADJACENT_ROOT_DENOMINATOR_ADMISSION"
+    ]
+  },
+  "paper_only_edges": [
+    "strict complete monotonicity of a_J, E_J and 2^J E_J",
+    "strict upper versions and general h adjacent-root envelopes",
+    "degree contraction epsilon_(J,m+1)<=epsilon_(J,m)/9",
+    "combined shift-degree adjacent envelopes",
+    "a_J->0 comparison factor for increment vs coarse Euler envelope"
+  ],
+  "native_attempts": [
+    {
+      "id": "zeta7-euler-identity-54444a84-e07-r1",
+      "source": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "54444a8464d0e210ca753910e6698f5bc0743d3d",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta7EulerIdentityWorkCheck:leanArts",
+        "worker": "leaner-e-07"
+      },
+      "scheduler_commit": "d8cd863700904289611cb784c85c83eba486a136",
+      "state": "FINISHED",
+      "exit_code": 1,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47669430129/job/146144905670",
+      "terminal_receipt": {
+        "event": "finished",
+        "exit_code": 1,
+        "github_run_attempt": "1",
+        "github_run_id": "47669430129",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta7-euler-identity-54444a84-e07-r1",
+        "runner_name": "Leaner-07",
+        "slot": "07",
+        "source_commit": "54444a8464d0e210ca753910e6698f5bc0743d3d",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta7EulerIdentityWorkCheck:leanArts",
+        "utc": "2026-12-06T15:52:33.113514+00:00"
+      },
+      "diagnostic_summary": [
+        "Missing explicit singleton instance for Fin(0+1)",
+        "Explicit lambda needed in moment integrability",
+        "Explicit scalar subtraction needed before linear arithmetic"
+      ],
+      "disposition": "Corrected in subsequent source"
+    },
+    {
+      "id": "zeta7-euler-identity-6d64d046-e07-r2",
+      "source": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "6d64d046c2881e3288390d1ed5f10f98f1f0d6d9",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta7EulerIdentityWorkCheck:leanArts",
+        "worker": "leaner-e-07"
+      },
+      "scheduler_commit": "9af44e54c819b20f9851ff6fff3c4acbcb3b575c",
+      "state": "FINISHED",
+      "request_readback_exact": true,
+      "exit_code": 1,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47669754703/job/146145931046",
+      "terminal_receipt": {
+        "event": "finished",
+        "exit_code": 1,
+        "github_run_attempt": "1",
+        "github_run_id": "47669754703",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta7-euler-identity-6d64d046-e07-r2",
+        "runner_name": "Leaner-07",
+        "slot": "07",
+        "source_commit": "6d64d046c2881e3288390d1ed5f10f98f1f0d6d9",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta7EulerIdentityWorkCheck:leanArts",
+        "utc": "2026-12-06T15:55:33.437654+00:00"
+      },
+      "successfully_built_modules": [
+        "OddZetaConditional.Zeta7EulerMomentConstruction",
+        "OddZetaConditional.Zeta7EulerHankelRefinements"
+      ],
+      "diagnostic_summary": [
+        "Unqualified harmonic resolved to an imported namesake in the tail module"
+      ],
+      "disposition": "Qualified the exact positive Euler harmonic recurrence"
+    },
+    {
+      "id": "zeta7-euler-identity-65f83f2b-e07-r3",
+      "source": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "65f83f2b6275fc8a0b161105ca616c990ec054b1",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta7EulerIdentityWorkCheck:leanArts",
+        "worker": "leaner-e-07"
+      },
+      "scheduler_commit": "3dc08f71bff6f8e41401e3d706663aeed90e5338",
+      "state": "FINISHED",
+      "request_readback_exact": true,
+      "exit_code": 0,
+      "phase": "build",
+      "job_url": "https://github.com/randogelist/test/actions/runs/47670075681/job/146146960242",
+      "github_run_id": "47670075681",
+      "github_run_attempt": "1",
+      "github_job_id": "146146960242",
+      "terminal_receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47670075681",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta7-euler-identity-65f83f2b-e07-r3",
+        "runner_name": "Leaner-07",
+        "slot": "07",
+        "source_commit": "65f83f2b6275fc8a0b161105ca616c990ec054b1",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta7EulerIdentityWorkCheck:leanArts",
+        "utc": "2026-12-06T15:58:58.956978+00:00"
+      },
+      "result": "NATIVE_WORK_PASS"
+    }
+  ],
+  "evidence": {
+    "native_work_pass": true,
+    "printed_dependencies_observed": true,
+    "unconditional_irrationality": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_theorem_binary": false,
+    "assistant_local_lean_execution": false,
+    "constructed_moment_model_custom_axioms": 0,
+    "constructed_euler_enclosure_custom_axioms": 0,
+    "explicit_argument_receivers_custom_axioms": 0,
+    "optional_adjacent_wrapper_custom_axioms": 2,
+    "checked_source_commit": "65f83f2b6275fc8a0b161105ca616c990ec054b1",
+    "native_job_url": "https://github.com/randogelist/test/actions/runs/47670075681/job/146146960242",
+    "build_log_lines": [
+      "2026-12-06T15:58:52.3425791Z ⚠ [3678/3681] Built OddZetaConditional.Zeta7EulerTailBounds (3.1s)",
+      "2026-12-06T15:58:54.8673443Z ✔ [3679/3681] Built OddZetaConditional.Zeta7EulerAdjacent (2.6s)",
+      "2026-12-06T15:58:56.9839831Z ✔ [3680/3681] Built OddZetaConditional.Zeta7EulerAdjacentAxioms (2.1s)",
+      "2026-12-06T15:58:58.8065648Z ℹ [3681/3681] Built OddZetaConditional.Zeta7EulerIdentityWorkCheck (1.7s)"
+    ],
+    "print_axioms_lines": [
+      "2026-12-06T15:58:58.8530008Z info: OddZetaConditional/Zeta7EulerIdentityWorkCheck.lean:21:0: 'AttackOnZeta.Zeta7EulerMomentConstruction.ZETA7_EULER_POSITIVE_MOMENT_IDENTIFICATION' depends on axioms: [propext,",
+      "2026-12-06T15:58:58.8531299Z  Classical.choice,",
+      "2026-12-06T15:58:58.8532510Z  Quot.sound]",
+      "2026-12-06T15:58:58.8532951Z info: OddZetaConditional/Zeta7EulerIdentityWorkCheck.lean:22:0: 'AttackOnZeta.Zeta7EulerTailBounds.ZETA7_ADJACENT_EULER_ENCLOSURE' depends on axioms: [propext,",
+      "2026-12-06T15:58:58.8533325Z  Classical.choice,",
+      "2026-12-06T15:58:58.8533481Z  Quot.sound]",
+      "2026-12-06T15:58:58.8533843Z info: OddZetaConditional/Zeta7EulerIdentityWorkCheck.lean:23:0: 'AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_HANKEL_THREE_INPUT_IRRATIONALITY' depends on axioms: [propext,",
+      "2026-12-06T15:58:58.8534217Z  Classical.choice,",
+      "2026-12-06T15:58:58.8534360Z  Quot.sound]",
+      "2026-12-06T15:58:58.8534817Z info: OddZetaConditional/Zeta7EulerIdentityWorkCheck.lean:24:0: 'AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_ADJACENT_CONDITIONAL_IRRATIONALITY' depends on axioms: [propext,",
+      "2026-12-06T15:58:58.8535278Z  Classical.choice,",
+      "2026-12-06T15:58:58.8535436Z  Quot.sound]",
+      "2026-12-06T15:58:58.8535823Z info: OddZetaConditional/Zeta7EulerIdentityWorkCheck.lean:25:0: 'AttackOnZeta.Zeta7EulerAdjacent.Research.ZETA7_EULER_ADJACENT_CONDITIONAL_FORMAL_CLOSURE' depends on axioms: [propext,",
+      "2026-12-06T15:58:58.8536233Z  Classical.choice,",
+      "2026-12-06T15:58:58.8536384Z  Quot.sound,",
+      "2026-12-06T15:58:58.8536590Z  AttackOnZeta.Zeta7EulerAdjacent.Research.AX02_EULER_HANKEL_VARIATIONAL,",
+      "2026-12-06T15:58:58.8536902Z  AttackOnZeta.Zeta7EulerAdjacent.Research.AX04_ADJACENT_ROOT_DENOMINATOR_ADMISSION]"
+    ],
+    "evidence_scope": "Assigned native E07 work check and theorem-level printed dependencies. Final certification, database admission and theorem-binary publication are separate."
+  },
+  "proof_packet": "calibration/ZETA7_EULER_IDENTITY_STRENGTHENING.md",
+  "workflow": {
+    "worker_authorization": "User: take any compatible; E07 retained for this continued zeta task.",
+    "provider_observed_revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false,
+    "goal_changed": false
+  },
+  "theorem_dependency_reports": [
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerMomentConstruction.ZETA7_EULER_POSITIVE_MOMENT_IDENTIFICATION",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerTailBounds.ZETA7_ADJACENT_EULER_ENCLOSURE",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_HANKEL_THREE_INPUT_IRRATIONALITY",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_ADJACENT_CONDITIONAL_IRRATIONALITY",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7EulerAdjacent.Research.ZETA7_EULER_ADJACENT_CONDITIONAL_FORMAL_CLOSURE",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "AttackOnZeta.Zeta7EulerAdjacent.Research.AX02_EULER_HANKEL_VARIATIONAL",
+        "AttackOnZeta.Zeta7EulerAdjacent.Research.AX04_ADJACENT_ROOT_DENOMINATOR_ADMISSION"
+      ]
+    }
+  ],
+  "current_frontier": {
+    "original_route_open_inputs": 3,
+    "original_route_inputs": [
+      "MomentToDeterminantBridge",
+      "MomentToChebyshevBridge",
+      "DenominatorAdmission"
+    ],
+    "adjacent_route_open_inputs": 2,
+    "adjacent_route_inputs": [
+      "MomentToDeterminantBridge",
+      "AdjacentAdmission"
+    ],
+    "original_arithmetic_admission_preserved": true,
+    "adjacent_arithmetic_admission_is_alternative": true,
+    "cofinal_arithmetic_admission_proved": false,
+    "historical_four_axiom_wrapper_unchanged": true
+  },
+  "modules": [
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta7EulerAdjacent.lean",
+      "lines": 200
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta7EulerAdjacentAxioms.lean",
+      "lines": 28
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta7EulerHankelRefinements.lean",
+      "lines": 208
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta7EulerIdentityWorkCheck.lean",
+      "lines": 25
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta7EulerMomentConstruction.lean",
+      "lines": 293
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta7EulerTailBounds.lean",
+      "lines": 130
+    }
+  ],
+  "environment": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d"
+  }
+}
