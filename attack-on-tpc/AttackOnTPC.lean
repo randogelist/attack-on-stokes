@@ -257,14 +257,19 @@ private theorem principal_term_real (χ : DirichletCharacter ℂ 1)
   have hmC : (m : ℂ) ≠ 0 := by exact_mod_cast hm
   rw [LSeries.term_of_ne_zero hm, principal_twistCoeff, div_eq_mul_inv,
     ← Complex.cpow_neg, Complex.re_ofReal_mul,
-    Complex.cpow_def_of_ne_zero hmC, ← Complex.natCast_log, Complex.exp_re]
+    Complex.cpow_def_of_ne_zero hmC]
+  have hlog : Complex.log (m : ℂ) = (Real.log (m : ℝ) : ℂ) :=
+    (Complex.natCast_log (n := m)).symm
+  rw [hlog, Complex.exp_re]
   have hre : ((Real.log (m : ℝ) : ℂ) * -responsePoint X t).re =
       Real.log (m : ℝ) * -(1 / 2 + width X) := by
     simp [responsePoint, point, Complex.mul_re]
   have him : ((Real.log (m : ℝ) : ℂ) * -responsePoint X t).im =
       -(t * Real.log (m : ℝ)) := by
     simp [responsePoint, point, Complex.mul_im] <;> ring
-  rw [hre, him, Real.cos_neg] <;> (unfold logWeight; ring)
+  rw [hre, him, Real.cos_neg]
+  unfold logWeight
+  ring
 
 theorem principal_primeSum_real (χ : DirichletCharacter ℂ 1)
     (X : ℕ) (t : ℝ) :
@@ -289,7 +294,8 @@ theorem correction_minus_approx_cosine (χ : DirichletCharacter ℂ 1)
   have hp := principal_primeSum_real χ X t
   unfold correctionResponse approxResponse correctedPrimeSum
   simp only [if_pos rfl, Complex.add_re, Complex.sub_re]
-  linarith only [hp]
+  rw [hp]
+  ring
 
 private theorem correctionResponse_continuous (χ : DirichletCharacter ℂ 1) (X : ℕ) :
     Continuous (correctionResponse χ X) := by
