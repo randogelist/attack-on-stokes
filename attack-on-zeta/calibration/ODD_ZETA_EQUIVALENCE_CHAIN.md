@@ -660,3 +660,23 @@ The productive theorem now has three interchangeable working forms:
 All three express the same conjectural input, with explicit identities
 connecting their finite certificates.
 
+## 12. QQRH attachment
+
+[ODD_ZETA_QQRH_ATTACHMENT.md](ODD_ZETA_QQRH_ATTACHMENT.md) extends this
+chain using the exact arithmetic slope
+\(m_{s,J,n}=\gamma_{s,J,n}^{-1/2}\). Its native cutoff satisfies
+\[
+\operatorname{slopeCutoff}(m_{s,J,n})
+=1-2\sigma_{s,J,n}=2d_{s,J,n}-1.
+\]
+Adjacent admission is exactly cofinality of these slopes. Under admission,
+native QQRH on this arithmetic grid is equivalent to native all-slope
+QQRH. The explicit combined condition is precisely admission together
+with all-slope QQRH; neither condition is removed.
+
+The same attachment constructs a scalar resolvent of the arithmetic
+defect operator. Admission is equivalent to zero being its sharp
+Herglotz-preserving shift boundary. A proposed comparison with actual
+finite Riesz/Bernstein defects identifies the additional arithmetic
+estimate needed for a canonical QQRH-to-admission implication.
+
