@@ -22,4 +22,7 @@ globs = [
   "Intermediate.Edge02",
   "Intermediate.Edge03",
   "Intermediate.Edge04",
+  "Intermediate.LacunaryCore",
+  "Intermediate.Edge05",
+  "Intermediate.Edge06",
 ]
