@@ -1,0 +1,19 @@
+{
+  "schema": "native-olean-mirror-v1",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.NativeImports.PLSIWorkCheck:leanArts",
+  "module": "LanglandsAssembly.NativeImports.PLSI",
+  "hide": [
+    "LanglandsAssembly.lean",
+    "LanglandsAssembly"
+  ],
+  "declarations": [
+    "LanglandsAssembly.NativeImports.GLOBAL_PLSI_IDENTITY_OF_ADAPTER",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_GLOBAL_PLSI_CONSERVATION",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_RAMANUJAN",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_LOCAL_PLSI_CONSERVATION",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_GLOBAL_LOCAL_PLSI_CONSERVATION",
+    "LanglandsAssembly.NativeImports.GLOBAL_LOCAL_PLSI_IFF_GRAND_RH_AND_RAMANUJAN"
+  ],
+  "completion_marker": "PLSI_SOURCE_FREE_OLEAN_MIRROR_PASS"
+}
