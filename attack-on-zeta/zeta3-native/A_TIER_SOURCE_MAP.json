@@ -1,30 +1,49 @@
 {
   "schema": "zeta3-a-tier-native-import-links-v1",
-  "classification": "PREPARED_PENDING_ASSIGNED_WORKER",
+  "classification": "NATIVE_WORK_PASS_PARAMETERIZED_INTERFACE",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "prepared_base_commit": "313aaf20d5712f144d14095ddc64e6411b047db5",
+  "verified_source_commit": "90630248a6cdb1f3a0b066f4e0b3e65bf7472684",
   "package": "attack-on-zeta",
   "target": "+OddZetaConditional.Zeta3Native.ATierWorkCheck:leanArts",
   "worker": "leaner-e-08",
+  "runner_name": "Leaner-08",
   "request_id": "zeta3-atier-native-imports-20261206-e08-r1",
+  "request_commit": "f4b781bc3ea9f28812b11eb42d3a8236ac356b71",
+  "run_id": 47709604601,
+  "job_id": 146272021977,
+  "exit_code": 0,
+  "build_jobs": 8773,
   "strict_root": "NumberTheory.NativeImports.ZETA3",
   "internal_root": "Zeta3Native.ATier.ZETA3_IRRATIONAL",
   "raw_provider": "AttackOnZeta.Zeta3Framework.NativeArithmetic.RawCharacterEstimate (1 : DirichletCharacter ℂ 1)",
   "sharp_provider": "LanglandsAssembly.AHVRPNTSharpCutoff.SharpReconstruction (1 : DirichletCharacter ℂ 1)",
-  "expected_axioms": [
+  "observed_axioms_for_all_checked_roots": [
     "propext",
     "Classical.choice",
     "Quot.sound"
   ],
   "project_axioms_permitted": false,
+  "project_axioms_observed": [],
+  "dependency_closure_checked": true,
+  "completion_markers": [
+    "ZETA3_A_TIER_PROVIDER_INTERFACE_CHECK_COMPLETE",
+    "ZETA3_A_TIER_NATIVE_IMPORT_LINK_CHECK_COMPLETE",
+    "ZETA3_A_TIER_PACKAGE_CHECK_COMPLETE"
+  ],
   "closed_unconditional_endpoint_claimed": false,
+  "historical_provider_premise_discharged": false,
   "local_lean_execution": false,
-  "native_result_observed": false,
+  "native_result_observed": true,
+  "native_work_pass": true,
   "final_certification": false,
+  "database_admission": false,
+  "published_binary": false,
   "stable_import": "OddZetaConditional.NativeImports",
   "stable_specific_import": "OddZetaConditional.NativeImports.Zeta3",
   "stable_interface": "NumberTheory.NativeImports.ZETA3_INTERFACE",
   "stable_spec": "NumberTheory.NativeImports.ZETA3_SPEC",
-  "stable_evidence": "NumberTheory.NativeImports.ZETA3_EVIDENCE"
+  "stable_evidence": "NumberTheory.NativeImports.ZETA3_EVIDENCE",
+  "evidence_file": "attack-on-zeta/zeta3-native/evidence/zeta3-atier-native-imports-20261206-e08-r1.json"
 }
