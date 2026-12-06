@@ -16,6 +16,7 @@ verified caller-level replacements.
 | `plsi-a-tier.json` | Prepared strict parameterized PLSI/Ramanujan consequence interface |
 | `universal-rh-a-tier.json` | Prepared strict parameterized Universal/Grand consequence interface |
 | `dedekind-routes-a-tier.json` | Prepared strict parameterized Dedekind route and certificate interface |
+| `dirichlet-grh-a-tier.json` | Prepared strict parameterized Dirichlet-GRH identity and frontier interface |
 | `mirrors/*.json` | Source-pinned manifests for symlinked source-free `.olean` audits |
 
 The former root `MATHLIB_IMPORTS.md` was a dated generated snapshot. It also
@@ -50,7 +51,7 @@ certification, database admission, and published binary supply remain separate.
 
 ## Langlands strict parameterized import surfaces (prepared)
 
-`LanglandsAssembly.NativeImports` now re-exports five parameterized surfaces:
+`LanglandsAssembly.NativeImports` now re-exports six parameterized surfaces:
 
 - `NativeImports.GrandRH`: structural consequences from an explicit
   `GRAND_RH_PLUS` proof or an explicit Dedekind-transfer package and proof;
@@ -64,8 +65,12 @@ certification, database admission, and published binary supply remain separate.
   Dedekind or Grand-RH proofs;
 - `NativeImports.DedekindRoutes`: the four explicit Dedekind-to-Grand-RH
   forward routes, their proof-carrying certificate, and the optional reverse
-  subfamily equivalence chain. The copied QQRH/Riemann and selected Dirichlet
-  extensions remain outside the strict surface.
+  subfamily equivalence chain. The copied QQRH/Riemann extension remains
+  outside the strict surface;
+- `NativeImports.DirichletGRH`: the closed Dirichlet equivalence atlas and the
+  RH-to-GRH frontier theorems from an explicit identity package and explicit
+  lift or HVR adapters. The selected copied `identities` inhabitant is not
+  re-exported.
 
 The historical `SoftATier...` files remain as provenance and selected-wrapper
 experiments, but their closed axiom-carrying declarations are not re-exported
@@ -77,5 +82,5 @@ axiom audit through the symlinked `.olean` tree.
 A symlinked compiled-library mirror cannot remove an axiom already recorded in
 a theorem.  It only proves that the selected parameterized roots are usable
 without their proof sources and that their compiled dependency closures contain
-no nonstandard axiom.  The five Langlands entries remain prepared until their
+no nonstandard axiom.  The six Langlands entries remain prepared until their
 matching mirror jobs finish successfully.
