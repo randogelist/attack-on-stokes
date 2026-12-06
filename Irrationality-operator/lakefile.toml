@@ -42,4 +42,8 @@ globs = [
   "Intermediate.CubicFamilyCore",
   "Intermediate.Edge11",
   "Intermediate.Edge12",
+  "Intermediate.Bridge10",
+  "Intermediate.Bridge11",
+  "Intermediate.Bridge12",
+  "Intermediate.Bridge13",
 ]
