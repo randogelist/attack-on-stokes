@@ -2,6 +2,18 @@ import OddZetaConditional.Zeta3Native.BeukersSource.Integral
 import OddZetaConditional.Zeta3Native.BeukersSource.Denominator
 import Mathlib.Order.Interval.Finset.SuccPred
 import Mathlib.Data.Nat.SuccPred
+import Lean.Elab.Tactic.NormCast
+import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.Cases
+import Mathlib.Tactic.CongrExclamation
+import Mathlib.Tactic.Ext
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Measurability
+import Mathlib.Tactic.NthRewrite
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SimpRw
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.Use
 
 /-!
 # Retained Beukers linear-form arithmetic

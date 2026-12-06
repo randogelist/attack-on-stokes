@@ -6,14 +6,25 @@ import Mathlib.Analysis.Normed.Field.Instances
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Data.Nat.SuccPred
-import Mathlib.Data.Real.StarOrdered
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.Order.Interval.Finset.SuccPred
-import Mathlib.Topology.Algebra.Module.ModuleTopology
-import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Tactic
+import Aesop
+import Lean.Elab.Tactic.NormCast
+import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Ext
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Measurability
+import Mathlib.Tactic.NthRewrite
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Set
+import Mathlib.Tactic.SimpRw
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.Use
 
 /-!
 # Original Beukers integral evaluation, native namespace port

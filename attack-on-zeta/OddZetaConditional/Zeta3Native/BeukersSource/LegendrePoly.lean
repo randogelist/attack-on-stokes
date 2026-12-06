@@ -1,11 +1,20 @@
-import Mathlib.Algebra.Lie.OfAssociative
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.Polynomial.Eval.SMul
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Algebra.Order.Star.Real
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import Mathlib.Tactic
+import Lean.Elab.Tactic.NormCast
+import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.Cases
+import Mathlib.Tactic.CongrExclamation
+import Mathlib.Tactic.Ext
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NthRewrite
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Set
+import Mathlib.Tactic.SimpRw
+import Mathlib.Tactic.Use
 
 /-
 Native source port of ahhwuhu/zeta_3_irrational at

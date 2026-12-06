@@ -1,13 +1,13 @@
 import OddZetaConditional.Zeta3Native.AHVREnvelope
-import OddZetaConditional.Zeta3Framework.NativeArithmetic
+import OddZetaConditional.Zeta3Native.ArithmeticInput
 
 /-!
 # Literal principal AHVR arithmetic equals Mathlib Chebyshev psi
 
-The source `NativeArithmetic` preserves the finite `psiSum`, `psiError`, and
+The definition-only source `ArithmeticInput` preserves the finite `psiSum`, `psiError`, and
 `RawCharacterEstimate` definitions from AHVRPNT at
 `03d04eadf1a3f54943ee2020a54492f552deaab7`. Its `twistCoeff` is the literal
-character-times-von-Mangoldt definition in the preserved sharp donor.
+character-times-von-Mangoldt definition shared with the preserved sharp donor.
 
 This module proves the finite identifications and a conditional envelope
 adapter. It declares no axiom and does not invoke NativeArithmetic's standing

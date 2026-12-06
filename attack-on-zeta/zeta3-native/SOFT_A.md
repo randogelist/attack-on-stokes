@@ -1,6 +1,8 @@
 # Zeta-three irrationality from the historical AHVR raw-estimate interface
 
-Status: **principal raw-estimate soft A-Tier native work pass at source `9255d9ee1617c63af752e086184b21ecd7d38146`**.
+Current source: **nativisation candidate prepared; new native check pending**.
+Last verified principal raw-estimate soft A-Tier source:
+`9255d9ee1617c63af752e086184b21ecd7d38146`.
 This is the selected soft A-Tier extension of the native conditional assembly
 that passed worker08 at source `76db21f37cec9d956ef56be8023d1d095a488d85`.
 
@@ -12,6 +14,28 @@ hypothesis. The five underlying arithmetic definitions match the historical
 source. See [the exact provenance record](AHVRPNT_PROVENANCE.md). The pass below
 verifies the raw-estimate consumer; a historical-provider connection is not
 yet attached.
+
+## Current nativisation candidate
+
+The selected theorem names and raw-input type are unchanged. The current proof
+body now goes through `NativeAHVR.irrational_of_rawCharacterEstimate` and the
+source-attached `NativeReceiver`, without the old mixed-provider `Spine`.
+The arithmetic definitions are shared through the definition-only
+`ArithmeticInput.lean`; no legacy standing axiom is imported along this path.
+
+The new receiver asks for cubic denominator bounds at cofinal indices and
+permits any nonnegative exponential base below 24. The AHVR adapter provides
+the original base 21, giving the same 7/8 contraction. The retained Beukers
+source has also received focused import reductions and elementary replacements
+of its scalar-series and forward divisibility detours.
+
+See [NATIVISATION.md](NATIVISATION.md) for the exact changed edges and the
+remaining foundations. The next assigned-worker target is
+`+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts`, under request
+`zeta3-nativisation-20261206-e08-r1`. It incorporates the sole-AHVRPNT check
+and a new import-boundary gate. This candidate has no matching compiler result
+yet. All observed axiom lists and passes in the r4 section below refer to the
+recorded r4 source, not to the current changed source.
 
 ## Verified r4 result
 

@@ -1,6 +1,10 @@
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic
+import Lean.Elab.Tactic.NormCast
+import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Integer discreteness receiver for the native zeta-three assembly

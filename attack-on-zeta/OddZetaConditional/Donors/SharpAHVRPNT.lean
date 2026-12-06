@@ -1,4 +1,5 @@
 import OddZetaConditional.Donors.NativeEndpoints
+import OddZetaConditional.Zeta3Native.ArithmeticInput
 
 set_option autoImplicit false
 noncomputable section
@@ -53,9 +54,6 @@ def responsePoint (X : ℕ) (t : ℝ) : ℂ := point (width X) t
 
 def criticalPoint (t : ℝ) : ℂ := ((1 / 2 : ℝ) : ℂ) + (t : ℂ) * Complex.I
 
-def twistCoeff {q : ℕ} (χ : DirichletCharacter ℂ q) (n : ℕ) : ℂ :=
-  χ (n : ZMod q) * (ArithmeticFunction.vonMangoldt n : ℂ)
-
 def primeSum {q : ℕ} (χ : DirichletCharacter ℂ q) (X : ℕ) (s : ℂ) : ℂ :=
   ∑ n ∈ Finset.range (X + 1), LSeries.term (twistCoeff χ) s n
 
@@ -102,3 +100,4 @@ verified type. The original historical theorem has an explicit AHVR premise. -/
 axiom ahvrpntUnconditional : AHVRPNT_UNCONDITIONAL
 
 end LanglandsAssembly.AHVRPNTSharpCutoff
+

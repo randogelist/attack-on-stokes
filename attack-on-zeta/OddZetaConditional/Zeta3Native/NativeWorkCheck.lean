@@ -1,0 +1,59 @@
+import OddZetaConditional.Zeta3Native.SoftAWorkCheck
+
+/-!
+# Assigned-worker check for the nativized receiver and selected import boundary
+
+The imported soft-A gate verifies the sole selected project axiom. This target
+also checks the weaker native denominator interface, the concrete AHVR adapters,
+and the absence of the old mixed-provider and donor declarations from this Lean
+environment. Execution is restricted to the assigned native E: worker.
+-/
+
+#check Zeta3Native.NativeReceiver.CofinalDenominatorBound
+#check Zeta3Native.NativeReceiver.irrational_of_cofinal_denominator
+#check Zeta3Native.NativeReceiver.cofinalDenominatorBound_of_psi_budget
+#check Zeta3Native.NativeAHVR.eventualDenominatorBound_of_rawCharacterEstimate
+#check Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate
+
+example {a : ℝ} (ha0 : 0 ≤ a) (ha24 : a < 24)
+    (hD : ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧
+      (Zeta3Native.denominator n : ℝ) ^ 3 ≤ a ^ n) :
+    Irrational Zeta3Native.zetaThree :=
+  Zeta3Native.NativeReceiver.irrational_of_cofinal_denominator ha0 ha24 hD
+
+example
+    (h : AttackOnZeta.Zeta3Framework.NativeArithmetic.RawCharacterEstimate
+      (1 : DirichletCharacter ℂ 1)) :
+    Zeta3Native.NativeReceiver.CofinalDenominatorBound (21 : ℝ) :=
+  Zeta3Native.NativeAHVR.cofinalTwentyoneDenominatorBound_of_rawCharacterEstimate h
+
+#print axioms Zeta3Native.NativeReceiver.irrational_of_cofinal_denominator
+#print axioms Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate
+
+open Lean
+
+run_cmd Elab.Command.liftCoreM do
+  let standard : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+  let targets : Array Name :=
+    #[``Zeta3Native.NativeReceiver.irrational_of_cofinally_geometric_integer_forms,
+      ``Zeta3Native.NativeReceiver.irrational_of_cofinal_denominator,
+      ``Zeta3Native.NativeReceiver.cofinalDenominatorBound_of_psi_budget,
+      ``Zeta3Native.NativeReceiver.eventualDenominatorBound_of_eventual_psi_budget,
+      ``Zeta3Native.NativeAHVR.eventualDenominatorBound_of_rawCharacterEstimate,
+      ``Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate]
+  for target in targets do
+    let axioms ← collectAxioms target
+    let extra := axioms.filter (fun ax => !(standard.contains ax))
+    unless extra.isEmpty do
+      throwError m!"ZETA3_NATIVE_RECEIVER_UNEXPECTED_AXIOMS {target}: {extra.toList}"
+  let excluded : Array Name :=
+    #[`Zeta3Native.StrongPNTInput,
+      `Zeta3Native.eventually_psi_le_linear_of_literatureHypothesis,
+      `Zeta3Native.ProjectInputs.retainedBeukersSource,
+      `AttackOnZeta.Zeta3Framework.NativeArithmetic.principalRawCharacterEstimate,
+      `LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional]
+  let env ← getEnv
+  for name in excluded do
+    if env.contains name then
+      throwError m!"ZETA3_NATIVE_UNEXPECTED_IMPORTED_DECLARATION {name}"
+  logInfo "ZETA3_NATIVE_RECEIVER_NATIVISATION_CHECK_COMPLETE"

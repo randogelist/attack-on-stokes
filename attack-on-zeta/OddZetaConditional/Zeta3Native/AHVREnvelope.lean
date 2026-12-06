@@ -1,6 +1,8 @@
 import Mathlib.NumberTheory.Chebyshev
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.Tactic
+import Mathlib.Order.Filter.Defs
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Principal AHVR envelope to the native zeta-three denominator interface

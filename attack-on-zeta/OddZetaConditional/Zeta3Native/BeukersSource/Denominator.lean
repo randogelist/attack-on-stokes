@@ -2,7 +2,6 @@ import Mathlib.Algebra.GCDMonoid.Finset
 import Mathlib.Algebra.GCDMonoid.Nat
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Tactic
 
 /-!
 # Finite denominator arithmetic for the retained Beukers proof

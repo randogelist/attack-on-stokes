@@ -1,6 +1,9 @@
-import Mathlib.Analysis.RCLike.Basic
-import Mathlib.Data.Real.StarOrdered
-import Mathlib.Tactic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.Convert
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-
 Native source port of ahhwuhu/zeta_3_irrational at
@@ -13,9 +16,6 @@ Zeta3Beukers; imported-module and renamed-API compatibility edits are
 recorded in the source port. This file adds no mathematical assumptions.
 Prepared by static inspection; remote compiler verification is separate.
 -/
-
-open scoped Nat
-open BigOperators
 
 namespace Zeta3Beukers
 

@@ -2,22 +2,34 @@
 A formal proof of the irrationality of Riemann-Zeta(3).
 Author: Junqi Liu and Jujian Zhang.
 -/
-import Mathlib.Data.Int.Star
-import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.RingTheory.DedekindDomain.Dvr
+import Mathlib.Algebra.Divisibility.Basic
+import Mathlib.Analysis.PSeries
+import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import OddZetaConditional.Zeta3Native.BeukersSource.Bound
 import OddZetaConditional.Zeta3Native.BeukersSource.LegendrePoly
 import OddZetaConditional.Zeta3Native.BeukersSource.LinearForm
-
-import Mathlib.Tactic
+import Lean.Elab.Tactic.NormCast
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Ext
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Measurability
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NthRewrite
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Set
+import Mathlib.Tactic.SimpRw
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.Use
 
 /-!
 # Retained Beukers analytic and integrality proof bodies
 
 Source: `ahhwuhu/zeta_3_irrational` at
 `e8785315a01c8fbcddaa0fc03b3c8b29a61bc1f1`, `Zeta3Irrational/Basic.lean`.
-The original authors' proof bodies through `JJ_upper` are retained.
+The original authors' analytic and integrality arguments through `JJ_upper`
+are retained; power divisibility uses the elementary native lemma, and the two
+scalar series lemmas use Mathlib's native p-series criterion.
 The subsequent prime-counting/PNT and irrationality tail is omitted; the checked
 native psi/LCM spine supplies that part from the selected AHVRPNT input.
 This source port declares no axiom and awaits its assigned-worker check.
@@ -81,7 +93,7 @@ theorem linear_int (n : ℕ) : ∃ a b : ℕ → ℤ,
         simp
     · rw [mul_assoc, mul_assoc]
       apply Dvd.dvd.mul_right
-      simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, IsIntegrallyClosed.pow_dvd_pow_iff]
+      apply pow_dvd_pow_of_dvd
       norm_cast
       apply d_dvd_d_of_le
       simp_all only [zsmul_eq_mul, Finset.mem_range, Finset.le_eq_subset]
@@ -1044,59 +1056,15 @@ theorem JJ_pos (n : ℕ) : 0 < JJ n := by
   · exact integrableOn_JJ' n
 
 lemma Summable_of_zeta_two' : Summable (fun (n : ℕ) ↦ 1 / ((n : ℝ) + 1) ^ 2) := by
-  rw [Summable]
-  use Real.pi ^ 2 / 6
-  obtain h := hasSum_zeta_two
-  let f := fun (n : ℕ) ↦ 1 / (n : ℝ) ^ 2
-  let g := fun (n : ℕ) => n + 1
-  have h1 : Function.Injective g := by
-    intro m n h
-    simp only [g] at h
-    linarith
-  have h2 : ∀ x ∉ Set.range g, f x = 0 := by
-    intro x hx
-    simp only [Set.mem_range, not_exists] at hx
-    suffices x = 0 by simp only [one_div, inv_eq_zero, ne_eq, OfNat.ofNat_ne_zero,
-      not_false_eq_true, pow_eq_zero_iff, Nat.cast_eq_zero, f, this]
-    by_contra! h
-    apply hx (x - 1)
-    simp only [g]
-    omega
-  have h3 : f ∘ g = fun (n : ℕ) ↦ 1 / (n + 1 : ℝ) ^ 2 := by
-    ext x
-    simp [f, g]
-  have := Function.Injective.hasSum_iff (f := f) (g := g) (a := (Real.pi ^ 2 / 6 : ℝ)) h1 h2
-  rw [h3] at this
-  rw [this]
-  simp only [f]
-  exact h
+  simpa only [Nat.cast_add, Nat.cast_one] using
+    (summable_nat_add_iff (f := fun n : ℕ => 1 / (n : ℝ) ^ 2) 1).2
+      (Real.summable_one_div_nat_pow.mpr (by norm_num))
 
 lemma zeta_3_pos : 0 < ∑' (n : ℕ), 1 / ((n : ℝ) + 1) ^ 3 := by
   apply Summable.tsum_pos (ι := ℕ) (g := fun n => 1 / ((n : ℝ) + 1) ^ 3) (i := 1)
-  · apply summable_of_sum_range_le (c := Real.pi ^ 2 / 6)
-    · intro _
-      positivity
-    · intro n
-      suffices ∑ i ∈ Finset.range n, 1 / ((i : ℝ) + 1) ^ 3 ≤ ∑ i ∈ Finset.range n, 1 / ((i : ℝ) + 1) ^ 2 by
-        have : ∑ i ∈ Finset.range n, 1 / ((i : ℝ) + 1) ^ 2 ≤ Real.pi ^ 2 / 6 := by
-          suffices ∑ i ∈ Finset.range n, 1 / ((i : ℝ) + 1) ^ 2 ≤ ∑' n : ℕ , 1 / ((n : ℝ) + 1) ^ 2 by
-            have h : ∑' n : ℕ , 1 / ((n : ℝ) + 1) ^ 2 = (riemannZeta 2).re := by
-              rw [zeta_eq_tsum_one_div_nat_add_one_cpow (by simp)]
-              simp_rw [← Complex.ofReal_natCast]
-              norm_cast
-            rw [h, riemannZeta_two] at this
-            norm_cast at *
-          apply Summable.sum_le_tsum (s := Finset.range n)
-          intro i _
-          positivity
-          exact Summable_of_zeta_two'
-        linarith
-      apply Finset.sum_le_sum
-      intro i _
-      rw [div_le_div_iff₀, one_mul, one_mul]
-      · apply pow_le_pow_right₀ <;> linarith
-      · positivity
-      · positivity
+  · simpa only [Nat.cast_add, Nat.cast_one] using
+      (summable_nat_add_iff (f := fun n : ℕ => 1 / (n : ℝ) ^ 3) 1).2
+        (Real.summable_one_div_nat_pow.mpr (by norm_num))
   · intro m
     simp only [one_div, pow_succ, add_comm, add_left_comm]
     positivity

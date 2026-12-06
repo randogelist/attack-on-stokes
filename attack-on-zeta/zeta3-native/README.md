@@ -1,6 +1,8 @@
 # Native zeta-three assembly
 
-Status: **principal raw-estimate soft A-Tier native work pass at source `9255d9ee1617c63af752e086184b21ecd7d38146`**.
+Current source: **nativisation candidate prepared; new native check pending**.
+Last verified principal raw-estimate soft A-Tier source:
+`9255d9ee1617c63af752e086184b21ecd7d38146`.
 Target: A-Tier, soft, with `SoftA.AHVRPNT` selecting the principal raw estimate.
 Package: `attack-on-zeta`, Lean `4.33.0`, Mathlib
 `db584cd6d46c92f209a44c0f1c829460d327499d`.
@@ -8,7 +10,7 @@ Package: `attack-on-zeta`, Lean `4.33.0`, Mathlib
 Native target:
 
 ```text
-+OddZetaConditional.Zeta3Native.SoftAWorkCheck:leanArts
++OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts
 ```
 
 The assigned worker is `leaner-e-08`. A source publication or a submission
@@ -19,6 +21,31 @@ estimate as a genuine historical AHVRPNT proof component. Its conditional
 provider has an explicit AHVR premise. The current axiom assumes the
 component's conclusion and is not the historical sharp-reconstruction
 capstone's exact statement or a native application of that theorem.
+
+## Current nativisation stage
+
+The [nativisation record](NATIVISATION.md) describes the new selected path.
+`SoftA` now imports `NativeAHVR`, which attaches a cofinal denominator receiver
+to the retained Beukers theorem bodies. Its arithmetic input definitions are
+isolated from the sharp donor and legacy standing axioms. The selected path
+does not import the mixed StrongPNT/AHVR `Spine` or `StrongPNTEnvelope`.
+
+The receiver accepts `d_n^3 <= a^n` at arbitrarily large natural indices for
+any real `0 <= a < 24`. AHVR still supplies the convenient base-21 instance.
+The Beukers source also uses ordinary p-series convergence in place of its
+special-zeta-value detour, and each former full `Mathlib.Tactic` import in the
+selected project modules is replaced by specific tactic imports.
+
+`NativeWorkCheck` includes the existing sole-axiom gate and adds checks of the
+new receiver, AHVR adapters, and absence of the removed project declarations.
+The planned immutable request is `zeta3-nativisation-20261206-e08-r1` on worker08.
+These source changes do not inherit the earlier r4 compiler pass. A matching
+result is required for the new source; the historical evidence below remains
+bound to its original commits.
+
+A separate worker08 request, `zeta3-arithmetic-compat-20261206-e08-r1`, checks
+the two modified legacy compatibility modules alongside the shared definitions.
+Those modules remain outside the selected `NativeWorkCheck` import path.
 
 ## Historical source-cut work record
 

@@ -1,6 +1,4 @@
-import OddZetaConditional.Zeta3Native.BeukersReplay
-import OddZetaConditional.Zeta3Native.Spine
-import OddZetaConditional.Zeta3Native.AHVRLiteralBridge
+import OddZetaConditional.Zeta3Native.NativeAHVR
 
 /-!
 # Soft A-Tier zeta-three irrationality from AHVRPNT alone
@@ -26,8 +24,7 @@ open AttackOnZeta.Zeta3Framework.NativeArithmetic
 theorem irrational_of_AHVRPNT
     (hAHVRPNT : RawCharacterEstimate (1 : DirichletCharacter ℂ 1)) :
     Irrational zetaThree :=
-  irrational_of_beukers_and_principalAHVR beukersEndpoints
-    (principalSquareRootBound_of_rawCharacterEstimate hAHVRPNT)
+  NativeAHVR.irrational_of_rawCharacterEstimate hAHVRPNT
 
 /-- Selected soft A-Tier input: the full principal arithmetic AHVRPNT estimate. -/
 axiom AHVRPNT : RawCharacterEstimate (1 : DirichletCharacter ℂ 1)
