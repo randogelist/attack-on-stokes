@@ -1,6 +1,6 @@
 # Zeta-three irrationality from the historical AHVR raw-estimate interface
 
-Current source: **native weighted-kernel proof and independent sharp-input edges prepared; fresh checks pending**.
+Current source: **complete native sharp route and kernel repairs prepared; fresh checks pending**.
 Last verified principal raw-estimate soft A-Tier source:
 `8323dcc38c842d13876be6f601099d4c5e0164d6`.
 This is the selected soft A-Tier extension of the native conditional assembly
@@ -15,29 +15,42 @@ source. See [the exact provenance record](AHVRPNT_PROVENANCE.md). The pass below
 verifies the raw-estimate consumer; a historical-provider connection is not
 yet attached.
 
-## Current stage: native kernel and sharp-input edges
+## Current stage: complete native sharp route and kernel repair
 
-[NATIVE_KERNEL.md](NATIVE_KERNEL.md) records the current source batch.
-A general weighted-kernel theorem now supplies the retained Beukers family's
-higher-moment integrability, positivity and geometric decay from the actual
-cube kernel and its independently evaluated base mass. Four public Beukers
-statements retain their signatures and use this new proof provider.
+The complete source route is now assembled in [SHARP_NATIVE.md](SHARP_NATIVE.md):
+explicit principal `SharpReconstruction` gives literal corrected local L1 control,
+then shrinking-window cosine estimates and finite weighted-prefix arithmetic
+produce a cofinal bound for the actual `psi`. The native finite denominator
+identity and project E01/Beukers receiver conclude actual zeta-three irrationality.
+No ordinary PNT or raw-character estimate is used in this new implication.
 
-The raw and sharp arithmetic consumers now share one literal twist coefficient
-in the native Langlands package. Both legacy donor entry points forward to
-their original native modules instead of copying declarations. The nine Git
-dependency pins and the selected raw AHVRPNT axiom type are unchanged.
+`SharpSoftA` separately closes the implication with the project's existing
+`LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional` axiom. It introduces
+no axiom. The old raw `SoftA` endpoint remains separate and unchanged. The new
+parameterized chain must pass a standard-axiom-only gate, while each closed
+sharp endpoint must retain exactly the existing sharp axiom in addition.
+Historical AHVR-provider application remains a separate unresolved boundary.
 
-Three independent proof edges are also prepared: the actual corrected-prime-sum
-local-L1 bound from explicit sharp reconstruction, the finite weighted-prefix
-certificate, and shrinking-window averaging/cosine inequalities. Their own
-targets reject extra project axioms. The complete sharp-to-cofinal-to-zeta
-connection is still a separate assembly obligation; see
-[SHARP_COFINAL_PLAN.md](SHARP_COFINAL_PLAN.md).
+The first supporting batch at source `531d913619eef4a8a7abef9071a4a60cfa3d23b1`
+reported actual failures in support-set elaboration, restricted-integrability
+normalization, missing finite-sum imports and an outdated `primitive_inv` call
+in a transitive native provider. Repairs preserve theorem statements. Exact
+records remain under `evidence/`; no failed request is reused or promoted.
+The shared arithmetic coefficient, original sharp closure and native sharp
+cutoff duality modules were recorded as built in that batch.
 
-The planned worker08 requests are the native-kernel and compatibility checks,
-plus separate sharp-L1, weighted-prefix and shrinking-window checks, listed
-with exact target names in NATIVE_KERNEL.md. No pass is claimed for this batch.
+The next immutable worker08 requests are:
+
+| Request | Target |
+| --- | --- |
+| `zeta3-native-kernel-20261206-e08-r2` | `+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts` |
+| `zeta3-native-kernel-compat-20261206-e08-r2` | `+OddZetaConditional.Zeta3Native.ArithmeticCompatibilityWorkCheck:leanArts` |
+| `zeta3-sharp-full-20261206-e08-r1` | `+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts` |
+
+The complete sharp target includes the L1, finite-prefix, window, cofinal and
+closed-input gates. All revised source remains **prepared, with fresh matching
+native results required**. The previously verified raw source remains
+`8323dcc38c842d13876be6f601099d4c5e0164d6`.
 
 ## Verified project receiver
 

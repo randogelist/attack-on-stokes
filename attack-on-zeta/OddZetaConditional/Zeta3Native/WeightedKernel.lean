@@ -69,7 +69,8 @@ theorem integral_pow_mul_pos (n : ℕ)
   have hs : μ (Function.support (fun x => q x ^ n * w x)) = μ Set.univ := by
     apply measure_congr
     exact hp.mono fun x hx => by
-      simp only [Function.mem_support, Set.mem_univ, ne_of_gt hx]
+      change (q x ^ n * w x ≠ 0) = True
+      exact propext ⟨fun _ => trivial, fun _ => ne_of_gt hx⟩
   rw [hs]
   exact hμ
 

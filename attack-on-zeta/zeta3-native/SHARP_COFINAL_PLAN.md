@@ -1,3 +1,7 @@
+> Implementation update: the complete literal source assembly is now prepared in
+> `SharpCofinal.lean`; see [SHARP_NATIVE.md](SHARP_NATIVE.md). The following plan
+> records its derivation. A matching native full-route check is still required.
+
 # Sharp AHVRPNT to cofinal denominator control by a shrinking height window
 
 Date: 2026-12-06. Target: B-Tier mathematical derivation and source integration plan.

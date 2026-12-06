@@ -1,0 +1,141 @@
+{
+  "schema": "zeta3-native-work-evidence-v1",
+  "classification": "NATIVE_WORK_FAILED_CURRENT_REPAIR_UNVERIFIED",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "531d913619eef4a8a7abef9071a4a60cfa3d23b1",
+  "request_id": "zeta3-sharp-l1-20261206-e08-r1",
+  "request_commit": "3d72ff3141b7f796b6e800824cfc96ed7cd462ae",
+  "request_url": "https://github.com/randogelist/test/blob/3d72ff3141b7f796b6e800824cfc96ed7cd462ae/requests/zeta3-sharp-l1-20261206-e08-r1.json",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.SharpLocalL1WorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "runner_name": "Leaner-08",
+  "run_id": 47695416659,
+  "run_attempt": 1,
+  "job_id": 146227209070,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47695416659/job/146227209070",
+  "job_conclusion": "failure",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 1,
+  "finished_at_utc": "2026-12-06T20:14:23.068221+00:00",
+  "modules_recorded_built": [
+    "OddZetaConditional.Donors.NativeEndpoints",
+    "LanglandsAssembly.AHVRPNTOnlyAxiomAssembly",
+    "LanglandsAssembly.AHVRPNTSharpCutoffDuality"
+  ],
+  "printed_axiom_lists": [
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTOnlyGRHCore.AHVRPNT_CHARACTER_TO_RIGHT_ZERO_EXCLUSION",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTOnlyGRHCore.AHVRPNT_AXIOM_TO_RIGHT_ZERO_EXCLUSION",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "ahvrpntUnconditional"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTOnlyGRHCore.RIGHT_ZERO_EXCLUSION_TO_PRIMITIVE_DIRICHLET_GRH",
+      "axioms": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTOnlyGRHCore.AHVRPNT_AXIOM_TO_PRIMITIVE_DIRICHLET_GRH_CORE",
+      "axioms": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound",
+        "ahvrpntUnconditional"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTOnlyAxiomAssembly.AHVRPNT_ONLY_AXIOM",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "ahvrpntUnconditional"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTOnlyAxiomAssembly.AHVRPNT_AXIOM_TO_DIRICHLET_PLSI_OF_ANALYTIC_CLOSURE",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "ahvrpntUnconditional"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTOnlyAxiomAssembly.AHVRPNT_AXIOM_TO_PRIMITIVE_DIRICHLET_GRH_OF_ANALYTIC_CLOSURE",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "ahvrpntUnconditional"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTOnlyAxiomAssembly.assembleTarget",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "ahvrpntUnconditional"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTOnlyAxiomAssembly.analyticClosure_of_targets",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "completion_markers_observed": [],
+  "native_terminal_event": {
+    "event": "finished",
+    "exit_code": 1,
+    "github_run_attempt": "1",
+    "github_run_id": "47695416659",
+    "package_dir": "attack-on-zeta",
+    "phase": "build",
+    "request_id": "zeta3-sharp-l1-20261206-e08-r1",
+    "runner_name": "Leaner-08",
+    "slot": "08",
+    "source_commit": "531d913619eef4a8a7abef9071a4a60cfa3d23b1",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+OddZetaConditional.Zeta3Native.SharpLocalL1WorkCheck:leanArts",
+    "utc": "2026-12-06T20:14:23.068221+00:00"
+  },
+  "diagnostic_excerpt": [
+    "error: LanglandsAssembly/AHVRPNTOnlyGRHCore.lean:101:37: Unknown identifier `primitive_inv`\ninfo: LanglandsAssembly/AHVRPNTOnlyGRHCore.lean:120:0: 'LanglandsAssembly.AHVRPNTOnlyGRHCore.AHVRPNT_CHARACTER_TO_RIGHT_ZERO_EXCLUSION' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: LanglandsAssembly/AHVRPNTOnlyGRHCore.lean:121:0: 'LanglandsAssembly.AHVRPNTOnlyGRHCore.AHVRPNT_AXIOM_TO_RIGHT_ZERO_EXCLUSION' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n ahvrpntUnconditional]\ninfo: LanglandsAssembly/AHVRPNTOnlyGRHCore.lean:122:0: 'LanglandsAssembly.AHVRPNTOnlyGRHCore.RIGHT_ZERO_EXCLUSION_TO_PRIMITIVE_DIRICHLET_GRH' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\ninfo: LanglandsAssembly/AHVRPNTOnlyGRHCore.lean:123:0: 'LanglandsAssembly.AHVRPNTOnlyGRHCore.AHVRPNT_AXIOM_TO_PRIMITIVE_DIRICHLET_GRH_CORE' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound,\n ahvrpntUnconditional]"
+  ],
+  "endpoint_axiom_check_completed": false,
+  "prepared_repair": "Replace the missing primitive_inv call in the transitive native provider by the proved conductor-invariance identity.",
+  "repair_request_id": "zeta3-sharp-full-20261206-e08-r1",
+  "repair_native_result_observed": false,
+  "result_scope": "Exact source, target, request and assigned worker. This complete target failed. Axioms printed for any failed dependency are diagnostics, not a proof pass.",
+  "unconditional_zeta3_endpoint": false,
+  "local_lean_execution": false,
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false
+}

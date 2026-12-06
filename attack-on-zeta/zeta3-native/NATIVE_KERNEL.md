@@ -1,7 +1,7 @@
 # Native weighted-kernel proof and sharp-AHVRPNT bridge edges
 
 Branch: `main`. Target: soft A-Tier, with independent standard-axiom bridge checks.
-Current status: **PREPARED; fresh native results required**.
+Current status: **r1 failures recorded; repairs and full sharp assembly prepared for fresh native checks**.
 Prepared from verified project-receiver source
 `8323dcc38c842d13876be6f601099d4c5e0164d6`.
 
@@ -71,8 +71,10 @@ and the triangle inequality for the actual restricted integrals. The native
 work check rejects any transitive axiom beyond propext, Classical.choice and
 Quot.sound. The standing sharp axiom is not invoked.
 
-This is an independently checked edge. It is not yet a theorem from sharp
-reconstruction to zeta-three irrationality. The current three closed raw-input
+This edge has an independent check target. Its first assigned check reached
+the native duality provider, then failed in an older transitive dependency.
+The full sharp-to-zeta source assembly is now prepared in SHARP_NATIVE.md;
+a matching successful native result is still required. The current three closed raw-input
 endpoints are unchanged. The legacy NativeEndpoints and SharpAHVRPNT donor files now forward to their
 original native project modules. Their former public declarations match those
 providers, so both copied declaration sets are removed. The independent sharp
@@ -96,7 +98,7 @@ averaging inequality A<=W+B/(2*a) on a symmetric window, and the finite cosine
 lower bound with coefficient 1-delta. Both are actual proof bodies with explicit
 integrability/nonnegativity hypotheses. The literal complex-power readout,
 phase/main-term estimates, moving-sigma bounds and final cofinal assembly
-remain to be attached.
+are now attached in the prepared SharpCofinal route, pending native verification.
 
 The remaining analytic connection and exact cutoff choices are recorded in
 [SHARP_COFINAL_PLAN.md](SHARP_COFINAL_PLAN.md). Neither the L1 edge nor the
@@ -119,3 +121,20 @@ actual completion of the corresponding gate are required for each result.
 All compiler execution remains on the assigned E: worker. No local Lean,
 Lake or kernel execution was used. Work passes, final certification and
 historical-provider closure remain distinct.
+
+## 6. First observed failures and next complete check
+
+Source `531d913619eef4a8a7abef9071a4a60cfa3d23b1` was submitted at Test
+`3d72ff3141b7f796b6e800824cfc96ed7cd462ae`, run `47695416659`.
+Observed failures are retained in immutable request-specific evidence records.
+The fixes are an explicit support predicate equality in WeightedKernel,
+explicit IntegrableOn/finite-measure normalization in ShrinkingWindow,
+two specific finite-sum imports in WeightedPrefix, and the current primitive
+inverse-character API in the native GRH-core dependency. Statements remain
+unchanged. No pass is inferred from individual dependency builds.
+
+The next kernel requests use r2 identifiers. The complete sharp route is
+checked by `zeta3-sharp-full-20261206-e08-r1`, whose
+`SharpSoftAWorkCheck` includes all independent producer gates and the complete
+cofinal/irrationality assembly. See SHARP_NATIVE.md for exact interfaces,
+constants, input assumptions and the remaining historical-provider boundary.

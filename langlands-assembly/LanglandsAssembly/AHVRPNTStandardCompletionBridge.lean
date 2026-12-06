@@ -171,7 +171,9 @@ theorem completion_reflected_zero
     rw [entireRiemannXi_one_sub]
     exact hz
   · have hinv : χ⁻¹ ≠ 1 := fun h => h1 (inv_eq_one.mp h)
-    have hInv : (χ⁻¹).IsPrimitive := primitive_inv hχ
+    have hInv : (χ⁻¹).IsPrimitive := by
+      rw [DirichletCharacter.isPrimitive_def, DirichletCharacter.conductor_inv]
+      exact (DirichletCharacter.isPrimitive_def χ).mp hχ
     have hfe :=
       completion_one_sub_nonprincipal
         (χ := χ⁻¹) hInv hinv s

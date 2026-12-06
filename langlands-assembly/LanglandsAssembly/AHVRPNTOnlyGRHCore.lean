@@ -98,7 +98,9 @@ theorem RIGHT_ZERO_EXCLUSION_TO_PRIMITIVE_DIRICHLET_GRH
   have hc := B.zero_readout q χ hχ ρ h0 h1 hz
   rcases lt_trichotomy ρ.re (1 / 2 : ℝ) with hleft | hline | hright
   · have href := B.reflected_zero q χ hχ ρ hc
-    have hInv : (χ⁻¹).IsPrimitive := primitive_inv hχ
+    have hInv : (χ⁻¹).IsPrimitive := by
+      rw [DirichletCharacter.isPrimitive_def, DirichletCharacter.conductor_inv]
+      exact (DirichletCharacter.isPrimitive_def χ).mp hχ
     have hre : (1 / 2 : ℝ) < (1 - ρ).re := by
       simp only [Complex.sub_re, Complex.one_re]
       linarith

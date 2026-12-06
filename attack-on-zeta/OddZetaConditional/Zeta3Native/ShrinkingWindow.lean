@@ -40,7 +40,8 @@ theorem le_add_div_of_localL1
     intro t ht
     exact ⟨(neg_le_neg haone).trans ht.1, ht.2.trans haone⟩
   have habs : IntegrableOn (fun t ↦ |D t|) (Icc (-1 : ℝ) 1) := by
-    simpa only [Real.norm_eq_abs] using hD.norm
+    unfold IntegrableOn
+    simpa only [Real.norm_eq_abs] using hD.integrable.norm
   have habsSmall : IntegrableOn (fun t ↦ |D t|) (Icc (-a) a) :=
     habs.mono_set hsubset
   have hsmall : (∫ t in Icc (-a) a, |D t|) ≤ B := by
@@ -54,7 +55,9 @@ theorem le_add_div_of_localL1
       (A - W) * volume.real (Icc (-a) a) ≤
         ∫ t in Icc (-a) a, |D t| := by
     apply setIntegral_ge_of_const_le_real measurableSet_Icc
-      (by simp only [Real.volume_Icc, ENNReal.ofReal_ne_top])
+      (by
+        rw [Real.volume_Icc]
+        exact ENNReal.ofReal_ne_top)
     · intro t ht
       have h := hpoint t ht
       have habsD := le_abs_self (D t)
