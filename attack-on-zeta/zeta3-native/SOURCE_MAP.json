@@ -1,6 +1,6 @@
 {
   "schema": "zeta3-native-source-cutout-v1",
-  "classification": "PREPARED_SOURCE_NOT_NATIVE_PASS",
+  "classification": "CONDITIONAL_NATIVE_WORK_PASS_AT_PINNED_SOURCE",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "attack-on-zeta",
@@ -62,7 +62,7 @@
   "new_lcm_bound_axiom": false,
   "new_normalization_axiom": false,
   "local_lean_execution": false,
-  "native_result": "UNKNOWN_FOR_REPAIRED_SOURCE",
+  "native_result": "NATIVE_WORK_PASS_AT_76db21f37cec9d956ef56be8023d1d095a488d85",
   "final_certification": false,
   "files": [
     {
@@ -155,9 +155,10 @@
     }
   ],
   "last_observed_request": {
-    "request_id": "zeta3-native-cutouts-20261206-e08-r2",
-    "source_commit": "d876883f344b510d8e5ec44d77bbee0274438ef3",
-    "result": "FINISHED_EXIT_1",
-    "record": "attack-on-zeta/zeta3-native/evidence/zeta3-native-cutouts-20261206-e08-r2.json"
-  }
+    "request_id": "zeta3-native-cutouts-20261206-e08-r3",
+    "source_commit": "76db21f37cec9d956ef56be8023d1d095a488d85",
+    "result": "FINISHED_EXIT_0",
+    "record": "attack-on-zeta/zeta3-native/evidence/zeta3-native-cutouts-20261206-e08-r3.json"
+  },
+  "soft_a_extension": "attack-on-zeta/zeta3-native/SOFT_A_SOURCE_MAP.json"
 }

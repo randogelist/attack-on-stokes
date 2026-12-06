@@ -1,0 +1,127 @@
+# Zeta-three irrationality with AHVRPNT as the sole project axiom
+
+Status: **source assembled; assigned-worker result pending**.
+This is the selected soft A-Tier extension of the native conditional assembly
+that passed worker08 at source `76db21f37cec9d956ef56be8023d1d095a488d85`.
+
+## The selected input
+
+The single new project axiom is precisely:
+
+```lean
+Zeta3Native.SoftA.AHVRPNT :
+  AttackOnZeta.Zeta3Framework.NativeArithmetic.RawCharacterEstimate
+    (1 : DirichletCharacter ℂ 1)
+```
+
+It supplies constants `L,C >= 0` such that, for every real `x > 1`, the
+principal finite prime-power statistic has error at most
+
+\[
+C(L+\log x)^2x^{1/2}.
+\]
+
+The previously checked finite arithmetic identification turns this into the
+same bound on `|Chebyshev.psi x - x|`. This is the full principal arithmetic
+AHVRPNT interface used by this proof. The weaker sharp critical-line counting
+statistic remains a separate statement; no implication from that weaker
+statement to this square-root error bound is asserted.
+
+The axiom contains no Beukers facts, no denominator bound, and no irrationality
+assertion. Those parts are supplied by theorem bodies.
+
+## Endpoints
+
+The parameterized receiver has exactly one mathematical hypothesis:
+
+```lean
+Zeta3Native.SoftA.irrational_of_AHVRPNT
+    (hAHVRPNT :
+      AttackOnZeta.Zeta3Framework.NativeArithmetic.RawCharacterEstimate
+        (1 : DirichletCharacter ℂ 1)) :
+    Irrational Zeta3Native.zetaThree
+```
+
+The closed soft A-Tier declarations select the axiom above:
+
+```lean
+Zeta3Native.SoftA.ZETA3_IRRATIONAL :
+  Irrational Zeta3Native.zetaThree
+
+Zeta3Native.SoftA.ZETA3_RIEMANN_REALPART :
+  Irrational (riemannZeta (3 : ℂ)).re
+
+Zeta3Native.SoftA.ZETA3_RIEMANN_NO_RATIONAL :
+  ¬ ∃ q : ℚ, (q : ℂ) = riemannZeta (3 : ℂ)
+```
+
+## Included proof bodies
+
+The preserved source is `ahhwuhu/zeta_3_irrational` at
+`e8785315a01c8fbcddaa0fc03b3c8b29a61bc1f1`, by Junqi Liu and Jujian Zhang.
+The retained source modules are isolated under namespace `Zeta3Beukers`.
+
+| Module under `Zeta3Native/` | Included work |
+| --- | --- |
+| `BeukersSource/Integral.lean` | Integral evaluations, convergence, measurability, integrability, and real zeta-series identity |
+| `BeukersSource/LegendrePoly.lean` | Rodrigues polynomial, integer coefficients, derivatives, and integration by parts |
+| `BeukersSource/Bound.lean` | The pointwise integral-kernel decay bound |
+| `BeukersSource/Denominator.lean` | Finite LCM divisibility and power identities, with exact identification as `Nat.lcmUpto` |
+| `BeukersSource/LinearForm.lean` | Rational integral coefficients and denominator clearing |
+| `BeukersSource/Basic.lean` | Integer-linear-form theorem, double/triple integral identification, positivity, and upper bound |
+| `BeukersReplay.lean` | Proof of `beukersEndpoints : RetainedBeukersEndpoints` from those actual source theorems |
+
+The original prime-counting/PNT tail is removed from this source replay.
+The checked native arithmetic spine consumes AHVRPNT directly:
+
+\[
+|\psi(x)-x|\le C(L+\log x)^2\sqrt{x}
+\Longrightarrow
+\psi(n)\le \frac{\log21}{3}n\ \text{eventually}
+\Longrightarrow
+d_n^3\le21^n\ \text{eventually}.
+\]
+
+The included Beukers proofs then yield
+
+\[
+0<d_n^3J_n\le 2\zeta(3)(7/8)^n\longrightarrow0,
+\qquad d_n^3J_n\in\mathbb Z\zeta(3)+\mathbb Z.
+\]
+
+The previously checked integer-form receiver proves irrationality from these
+facts. No StrongPNT source axiom is used by this endpoint.
+
+## The native gate
+
+Assigned worker: `leaner-e-08`.
+Package: `attack-on-zeta`.
+Target:
+
+```text
++OddZetaConditional.Zeta3Native.SoftAWorkCheck:leanArts
+```
+
+`SoftAWorkCheck.lean` requires:
+
+1. The source endpoints, reconstructed Beukers package, and parameterized
+   implication have only `propext`, `Classical.choice`, and `Quot.sound`.
+2. Each closed endpoint has no additional project axiom except
+   `Zeta3Native.SoftA.AHVRPNT`.
+3. That selected AHVRPNT axiom actually occurs in each closed endpoint's
+   transitive dependency list.
+
+The old retained-Beukers, StrongPNT, principal-estimate, and sharp-statistic
+axioms are all outside the new endpoint's permitted dependency list.
+An unexpected axiom, including `sorryAx`, fails the target.
+
+Expected completion marker:
+
+```text
+ZETA3_SOFT_A_AHVRPNT_ONLY_CHECK_COMPLETE
+```
+
+Source preparation is not a native pass. A matching worker result is required
+before marking this soft A-Tier assembly as checked; final certification is
+separate. The preserved original Lean4.18 package and the previously checked
+native conditional assembly remain available under their existing paths.

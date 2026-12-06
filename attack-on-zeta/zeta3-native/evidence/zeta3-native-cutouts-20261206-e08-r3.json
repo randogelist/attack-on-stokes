@@ -1,0 +1,35 @@
+{
+  "schema": "zeta3-native-work-pass-v1",
+  "classification": "CONDITIONAL_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "state": "FINISHED",
+  "result": "NATIVE_WORK_PASS",
+  "exit_code": 0,
+  "phase": "build",
+  "request_id": "zeta3-native-cutouts-20261206-e08-r3",
+  "request_commit": "95e971e16784b1cde7f43e40f89bb342d5e1495d",
+  "repository": "randogelist/attack-on-stokes",
+  "commit": "76db21f37cec9d956ef56be8023d1d095a488d85",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.WorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "run_id": 47679399375,
+  "run_attempt": 1,
+  "job_id": 146176750062,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47679399375/job/146176750062",
+  "finished_utc": "2026-12-06T17:31:04.657678+00:00",
+  "completion_marker": "ZETA3_NATIVE_CORE_AND_SOURCE_CUT_CHECK_COMPLETE",
+  "core_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "strongpnt_additional_axioms": [
+    "Zeta3Native.ProjectInputs.retainedBeukersSource",
+    "Zeta3Native.ProjectInputs.strongPNTSource"
+  ],
+  "ahvr_additional_axioms": [
+    "Zeta3Native.ProjectInputs.retainedBeukersSource",
+    "AttackOnZeta.Zeta3Framework.NativeArithmetic.principalRawCharacterEstimate"
+  ],
+  "final_certification": false
+}
