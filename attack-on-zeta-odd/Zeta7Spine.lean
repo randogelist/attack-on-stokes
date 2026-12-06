@@ -14,4 +14,7 @@ import Zeta7Spine.NormalizedCofinalBridge
 import Zeta7Spine.LagrangeRemainder
 import Zeta7Spine.WeightedVandermonde
 
+import Zeta7Spine.PartialFractionBridge
+import Zeta7Spine.LeadingCoefficientBridge
+
 /-! Independent source edges for the zeta-seven intermediate admission spine. -/
