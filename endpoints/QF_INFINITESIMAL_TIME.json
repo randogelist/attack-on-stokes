@@ -1,0 +1,66 @@
+{
+  "schema": "qf-infinitesimal-time-endpoints-v1",
+  "branch": "main",
+  "goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "tier_target": "A-Tier native work checks; analytical closure remains conditional",
+  "package": "B-Tier-Lean-Tree-Mirror",
+  "namespace": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime",
+  "aggregate_module": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime",
+  "core_equivalence": {
+    "declaration": "hasInfinitesimalQFTime_iff_isStrongForPositiveTime",
+    "statement": "HasInfinitesimalQFTime P x iff IsStrongForPositiveTime P x",
+    "provider_inputs": [
+      "QF certificate soundness after its onset",
+      "QF certificate completeness from every positive strong-evolution onset"
+    ]
+  },
+  "registered_endpoints": [
+    "QF_INFINITESIMAL_TIME_T3",
+    "QF_INFINITESIMAL_TIME_R3",
+    "QF_INFINITESIMAL_TIME_TORUS_ANY_DIMENSION",
+    "QF_INFINITESIMAL_TIME_WHOLE_SPACE_ANY_DIMENSION",
+    "QF_INFINITESIMAL_TIME_ALL_DIMENSIONS_BOTH_DOMAINS",
+    "QF_INTERIOR_PREIMAGE_ALL_DIMENSIONS_BOTH_DOMAINS",
+    "QF_ACTION_DOMAIN_ALL_DIMENSIONS_BOTH_DOMAINS"
+  ],
+  "bridge_endpoints": [
+    "actionDomain_eq_infinitesimalQFPreimage",
+    "actionDomain_eq_positiveTimeStrongPreimage",
+    "QUANTUM_EXCLUSION_AT_INFINITESIMAL_TIME",
+    "certificateDomain_eq_infinitesimalQFPreimage",
+    "certificateDomain_eq_positiveTimeStrongPreimage",
+    "full_infinitesimalQFPreimage_iff_prefix_full",
+    "full_positiveTimeStrongPreimage_iff_prefix_full",
+    "full_infinitesimalQFPreimage_of_observations",
+    "full_positiveTimeStrongPreimage_of_observations",
+    "frontier_iff_positiveTimeStrong_full_mass_and_null_gap",
+    "frontier_iff_infinitesimalQF_full_mass_and_null_gap",
+    "BTierLeanTreeMirror.MMSM.MMSM_iff_positiveTimeStrong_full_mass_and_null_gap",
+    "BTierLeanTreeMirror.MMSM.MMSM_iff_infinitesimalQF_full_mass_and_null_gap"
+  ],
+  "modules": [
+    "BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.Core",
+    "BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.T3",
+    "BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.R3",
+    "BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.AllDimensions",
+    "BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.ActionMeasure",
+    "BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.Certificates",
+    "BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.Observations",
+    "BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.MMSM"
+  ],
+  "open_analytical_obligations": [
+    "Native NSE QFTimeProvider in each registered cell",
+    "Exact native finite-horizon action criterion for QFActionBridge",
+    "Prescribed fixed Gaussian law per dimension and domain",
+    "Zero-defect, certificate-exhaustion, or observation-vanishing estimate",
+    "Selected global GGH witness family and null representation gap"
+  ],
+  "evidence": {
+    "source_published_on_main": true,
+    "native_requests_submitted": false,
+    "native_work_passes": [],
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false
+  }
+}
