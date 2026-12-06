@@ -20,7 +20,7 @@ theorem E09_constant_one_growth :
 
 theorem E09_constant_one_cofinal : CofinalSupport (fun _ : ℕ => 1) := by
   intro n
-  exact ⟨n, le_rfl, by decide⟩
+  exact ⟨n, le_rfl, by norm_num⟩
 
 theorem E09_ternary_denominator_pos (j : ℕ) :
     0 < lacunaryB 2 3 1 1 j := by
