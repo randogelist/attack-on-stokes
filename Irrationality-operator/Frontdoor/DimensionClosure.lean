@@ -38,19 +38,19 @@ theorem hausdorffDimension_eq_of_interiorMeasure
       0 ≤ d s ∧ d s ≤ 1 := by
     intro s _ _
     refine ⟨ENNReal.toReal_nonneg, ?_⟩
-    have hdimle : dimH (F s) ≤ (1 : ℝ≥0∞) := by
+    have hdimle : dimH (F s) ≤ (1 : ENNReal) := by
       calc
         dimH (F s) ≤ dimH (Set.univ : Set ℝ) :=
           dimH_mono (Set.subset_univ (F s))
         _ = 1 := Real.dimH_univ
     have hreal := ENNReal.toReal_mono
-      (by simp : (1 : ℝ≥0∞) ≠ ⊤) hdimle
+      (by simp : (1 : ENNReal) ≠ ⊤) hdimle
     simpa only [d, ENNReal.toReal_one] using hreal
   have hdinterior : ∀ s : ℝ, 0 < s → s < 1 → d s = s := by
     intro s hs0 hs1
-    let sNN : ℝ≥0 := ⟨s, hs0.le⟩
+    let sNN : NNReal := ⟨s, hs0.le⟩
     have hm := hmeasure s hs0 hs1
-    have hdim : dimH (F s) = (sNN : ℝ≥0∞) :=
+    have hdim : dimH (F s) = (sNN : ENNReal) :=
       dimH_of_hausdorffMeasure_ne_zero_ne_top
         (d := sNN) (s := F s) hm.1.ne' hm.2.ne
     simpa only [d, ENNReal.coe_toReal] using congrArg ENNReal.toReal hdim
