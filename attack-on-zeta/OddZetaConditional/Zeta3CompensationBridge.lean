@@ -73,8 +73,11 @@ theorem upperCompensated_den_dvd (n : ℕ) (hn : 1 ≤ n) :
   have hInv : (1 / (n : ℚ) ^ 4).den = n ^ 4 := by
     simpa only [Nat.cast_pow, one_div] using
       Rat.inv_natCast_den_of_pos hpow
-  simpa only [upperCompensated, hInv] using
-    Rat.add_den_dvd_lcm (determinantRoot 3 n) (1 / (n : ℚ) ^ 4)
+  change (determinantRoot 3 n + 1 / (n : ℚ) ^ 4).den ∣
+    Nat.lcm (determinantRoot 3 n).den (n ^ 4)
+  have h := Rat.add_den_dvd_lcm (determinantRoot 3 n) (1 / (n : ℚ) ^ 4)
+  rw [hInv] at h
+  exact h
 
 /-- Combined actual-root conclusion joining the admitted analytic edge
 to the existing exact rational-denominator edge. -/

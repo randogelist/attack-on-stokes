@@ -7,7 +7,9 @@ Assigned workers: E3 and E4. Provider observation remains
 The user requested dual concurrent intermediate admission, with a first
 loop over independently existing edges and a second loop over bridges.
 The `!=!` signal is reserved here for a particular bridge after its exact
-target passes on both assigned workers. It is not a final certification
+module and diagnostic target build on both assigned workers. A successful
+module inside a partially failed joint batch is reported with that scope;
+it does not promote the failed joint target. It is not a final certification
 or an assertion of irrationality closure.
 
 ## First loop: independent edges
@@ -86,3 +88,15 @@ research axiom, or `sorry` supplies that obligation here.
 
 Native outputs remain on the authorized E workers. No local Lean, Lake,
 kernel execution, explicit hashing, or CI polling is used.
+
+## First bridge-batch diagnostics
+
+Source `3d06daeeaa17d7762eda4a28de8bf359298521c7`, run
+`47658945055`, attempt 1. Both whole-target exits were 1. B2 and its
+work-check module built on both workers and emitted all five standard
+axiom reports; the scoped `!=!` signal was emitted for B2 alone. B1
+needed an explicit higher-order definitional conversion in its unscaled
+limit transfer. B4 needed an explicit local denominator rewrite. Those
+two final proof steps are repaired for a fresh immutable submission.
+B2 source remains unchanged; B3 remains unconstructed until B1 passes.
+See `ZETA3_ASYMPTOTIC_BRIDGES_NATIVE_R1.json`.

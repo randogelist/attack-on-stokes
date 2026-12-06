@@ -1,0 +1,200 @@
+{
+  "schema": "zeta3-asymptotic-bridge-batch-v1",
+  "classification": "NATIVE_BRIDGE_BATCH_PARTIAL",
+  "source_commit": "3d06daeeaa17d7762eda4a28de8bf359298521c7",
+  "scheduler_commit": "2f0f2274c33013bdb1d203fc70166a2587e86426",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3AsymptoticBridgesWorkCheck:leanArts",
+  "run_id": 47658945055,
+  "attempt": 1,
+  "observations": [
+    {
+      "slot": "03",
+      "job_id": 146111832368,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 1,
+        "github_run_attempt": "1",
+        "github_run_id": "47658945055",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-asym-bridges-3d06daee-e03-r1",
+        "runner_name": "Leaner-03",
+        "slot": "03",
+        "source_commit": "3d06daeeaa17d7762eda4a28de8bf359298521c7",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3AsymptoticBridgesWorkCheck:leanArts",
+        "utc": "2026-12-06T14:10:29.993769+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonBridge.richardson_cast",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonBridge.lowerRichardson_cast",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonBridge.richardson_scaled_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonBridge.lowerRichardson_scaled_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonBridge.lowerRichardson_error_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "2026-12-06T14:10:28.9776785Z ⚠ [3698/3700] Built OddZetaConditional.Zeta3RichardsonBridge (68s)",
+        "2026-12-06T14:10:29.0597453Z ℹ [3699/3700] Built OddZetaConditional.Zeta3RichardsonBridgeWorkCheck (4.4s)"
+      ],
+      "errors": [
+        "2026-12-06T14:10:28.9577118Z error: OddZetaConditional/Zeta3AsymptoticBridge.lean:40:2: Type mismatch: After simplification, term",
+        "2026-12-06T14:10:28.9582710Z   scaledError_tendsto",
+        "2026-12-06T14:10:28.9591134Z  has type",
+        "2026-12-06T14:10:28.9601353Z   @Tendsto ℕ ℝ scaledError atTop (𝓝 1)",
+        "2026-12-06T14:10:28.9610927Z but is expected to have type",
+        "2026-12-06T14:10:28.9620547Z   @Tendsto ℕ ℝ (fun n => ↑n ^ 4 * (oddZeta 1 - ↑(determinantRoot 3 n))) atTop (𝓝 1)",
+        "2026-12-06T14:10:28.9630518Z error: Lean exited with code 1",
+        "2026-12-06T14:10:28.9699364Z ",
+        "2026-12-06T14:10:28.9709621Z error: OddZetaConditional/Zeta3CompensationBridge.lean:76:2: Type mismatch: After simplification, term",
+        "2026-12-06T14:10:28.9714107Z   Rat.add_den_dvd_lcm (determinantRoot 3 n) (1 / ↑n ^ 4)",
+        "2026-12-06T14:10:28.9709621Z error: OddZetaConditional/Zeta3CompensationBridge.lean:76:2: Type mismatch: After simplification, term",
+        "2026-12-06T14:10:28.9714107Z   Rat.add_den_dvd_lcm (determinantRoot 3 n) (1 / ↑n ^ 4)",
+        "2026-12-06T14:10:28.9722395Z  has type",
+        "2026-12-06T14:10:28.9736082Z   (determinantRoot 3 n + 1 / ↑n ^ 4).den ∣ (determinantRoot 3 n).den.lcm (1 / ↑n ^ 4).den",
+        "2026-12-06T14:10:28.9748400Z but is expected to have type",
+        "2026-12-06T14:10:28.9753182Z   (determinantRoot 3 n + 1 / ↑n ^ 4).den ∣ (determinantRoot 3 n).den.lcm (n ^ 4)",
+        "2026-12-06T14:10:28.9765234Z error: Lean exited with code 1",
+        "2026-12-06T14:10:28.9795755Z ",
+        "2026-12-06T14:10:28.9810636Z "
+      ]
+    },
+    {
+      "slot": "04",
+      "job_id": 146111832340,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 1,
+        "github_run_attempt": "1",
+        "github_run_id": "47658945055",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-asym-bridges-3d06daee-e04-r1",
+        "runner_name": "Leaner-04",
+        "slot": "04",
+        "source_commit": "3d06daeeaa17d7762eda4a28de8bf359298521c7",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3AsymptoticBridgesWorkCheck:leanArts",
+        "utc": "2026-12-06T14:10:30.139912+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonBridge.richardson_cast",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonBridge.lowerRichardson_cast",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonBridge.richardson_scaled_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonBridge.lowerRichardson_scaled_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonBridge.lowerRichardson_error_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "2026-12-06T14:10:25.4515404Z ⚠ [3698/3700] Built OddZetaConditional.Zeta3RichardsonBridge (70s)",
+        "2026-12-06T14:10:29.2427034Z ℹ [3699/3700] Built OddZetaConditional.Zeta3RichardsonBridgeWorkCheck (3.7s)"
+      ],
+      "errors": [
+        "2026-12-06T14:10:29.7967784Z error: OddZetaConditional/Zeta3AsymptoticBridge.lean:40:2: Type mismatch: After simplification, term",
+        "2026-12-06T14:10:29.7973647Z   scaledError_tendsto",
+        "2026-12-06T14:10:29.7979312Z  has type",
+        "2026-12-06T14:10:29.7988979Z   @Tendsto ℕ ℝ scaledError atTop (𝓝 1)",
+        "2026-12-06T14:10:29.7994768Z but is expected to have type",
+        "2026-12-06T14:10:29.8019583Z   @Tendsto ℕ ℝ (fun n => ↑n ^ 4 * (oddZeta 1 - ↑(determinantRoot 3 n))) atTop (𝓝 1)",
+        "2026-12-06T14:10:29.8028685Z error: Lean exited with code 1",
+        "2026-12-06T14:10:29.8060768Z ",
+        "2026-12-06T14:10:29.8069438Z error: OddZetaConditional/Zeta3CompensationBridge.lean:76:2: Type mismatch: After simplification, term",
+        "2026-12-06T14:10:29.8076426Z   Rat.add_den_dvd_lcm (determinantRoot 3 n) (1 / ↑n ^ 4)",
+        "2026-12-06T14:10:29.8069438Z error: OddZetaConditional/Zeta3CompensationBridge.lean:76:2: Type mismatch: After simplification, term",
+        "2026-12-06T14:10:29.8076426Z   Rat.add_den_dvd_lcm (determinantRoot 3 n) (1 / ↑n ^ 4)",
+        "2026-12-06T14:10:29.8085747Z  has type",
+        "2026-12-06T14:10:29.8093762Z   (determinantRoot 3 n + 1 / ↑n ^ 4).den ∣ (determinantRoot 3 n).den.lcm (1 / ↑n ^ 4).den",
+        "2026-12-06T14:10:29.8120793Z but is expected to have type",
+        "2026-12-06T14:10:29.8128083Z   (determinantRoot 3 n + 1 / ↑n ^ 4).den ∣ (determinantRoot 3 n).den.lcm (n ^ 4)",
+        "2026-12-06T14:10:29.8130296Z error: Lean exited with code 1",
+        "2026-12-06T14:10:25.4533126Z ",
+        "2026-12-06T14:10:25.4548602Z "
+      ]
+    }
+  ],
+  "bridge_status": {
+    "B1": "FAILED_FINAL_HIGHER_ORDER_DEFINITION_REWRITE",
+    "B2": "BUILT_WITH_ALL_FIVE_AXIOM_REPORTS_ON_BOTH_WORKERS",
+    "B4": "FAILED_FINAL_DENOMINATOR_REWRITE"
+  },
+  "signals": [
+    {
+      "bridge": "B2",
+      "signal": "!=!",
+      "scope": "Exact Richardson bridge and work-check modules built on both workers; whole joint target exited 1 in independent B1/B4 modules."
+    }
+  ],
+  "subsequent_B3_gate_open": false,
+  "final_certification": false,
+  "database_admission": false,
+  "unconditional_irrationality": false
+}

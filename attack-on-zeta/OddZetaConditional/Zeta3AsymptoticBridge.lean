@@ -37,7 +37,8 @@ theorem actual_error_tendsto_zero :
     Tendsto (fun n : ℕ => oddZeta 1 - (determinantRoot 3 n : ℝ))
       atTop (𝓝 0) := by
   apply Zeta3AsymptoticSqueezeEdge.tendsto_zero_of_quartic_scaled_tendsto
-  simpa only [scaledError] using scaledError_tendsto
+  change Tendsto Zeta3ErrorEnvelopeEdge.scaledError atTop (𝓝 (1 : ℝ))
+  exact scaledError_tendsto
 
 /-- The unchanged rational determinant roots converge to the actual
 zeta value after the canonical cast into the real numbers. -/
