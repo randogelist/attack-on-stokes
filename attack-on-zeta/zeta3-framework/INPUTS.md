@@ -18,6 +18,13 @@ The historical donor copy records
 | `hvrBernstein` | `LanglandsAssembly.HVRBernsteinGrowth` | `ATierableAxiomEndpoints.hvrBernsteinEndpoint` | Growth of stored variation/root-scale data; filter-family alignment required |
 | `qqrh` | `LanglandsAssembly.QQRHIdentification` | `ATierableAxiomEndpoints.qqrhEndpoint` | Gives literal Mathlib RH using the supplied equivalence and all-slope field |
 
+The Stage 1 cut also exposes `principalRawEstimate`, supplied by
+`NativeArithmetic.principalRawCharacterEstimate`. It has the exact principal
+raw-estimate arithmetic contract and is the one new authorized edge axiom.
+Its justification is specialization of the historical full-AHVR conditional
+provider under the standing full AHVR input. It is separate from weak sharp
+AHVRPNT. See [NATIVE_WORKFLOW.md](NATIVE_WORKFLOW.md).
+
 The selector also gives `rh_of_qqrh` as an explicit receiving implication
 and `selectedRH` as its specialization to the existing axiom.
 Neither is used as a shortcut to ζ3 irrationality.
@@ -35,27 +42,27 @@ Its exact source signatures are retained in
 sections 2–3, and the historical theorem is pinned to
 [AHVRPrimeTruncatedImport.lean](https://github.com/randogelist/AHVRPNT/blob/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeTruncatedImport.lean).
 
-After importing that exact donor closure into a compatible package, the
-user-authorized axiomatic specialization can use this shape:
+If a later cut needs the full witness itself, retain the exact definitions
+needed to state it and select the authorized input in this shape:
 
 ```lean
 axiom selectedFullAHVR : AHVR.ArithmeticHilbertVectorResolvent
 ```
 
-That declaration is a planned input attachment, not part of the current
-selector. Its use is tracked separately from the adapter proving the LCM
-bound. No LCM bound, nonzero shrinking-form family, or irrationality
-conclusion is introduced as a new axiom.
+That full-witness declaration remains a planned attachment. The first cut
+instead selects the principal raw arithmetic output, so its provider proof
+implementation need not be imported. No LCM bound, nonzero shrinking-form
+family, or irrationality conclusion is introduced as a new axiom.
 
 ## Import choice
 
 Use the copied sharp donor in the parent package, or the full Langlands sharp
 module, but not both: they share namespace and declaration names.
-The current selector chooses the copied donor.
+The current selector chooses the copied donor and the local native arithmetic cut.
 
 Do not import the broad `OddZetaConditional.SoftAxioms` module merely to
 obtain the selected inputs: it includes unrelated research admissions.
-The selector depends only on the two explicit donor modules.
+The selector uses the two explicit donor modules and the registered native arithmetic cut.
 
 ## Source and native status
 

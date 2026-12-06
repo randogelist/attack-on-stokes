@@ -4,6 +4,22 @@ Date: 2026-12-06. Branch: main.
 Scope: preserve the original unconditional theorem, then replace its providers
 in small, independently reviewable steps.
 
+## Selected workflow: two stages
+
+1. **Project nativisation:** identify and cut the original edges; select exact
+   native project endpoints as axiomatic inputs, with their receiving types fixed.
+2. **Bridge reassembly:** derive the arithmetic, normalization and
+   reidentification bridges that connect those inputs to the actual theorem.
+
+The process and edge inventory are fixed in [NATIVE_WORKFLOW.md](NATIVE_WORKFLOW.md).
+The first quantitative native cut is prepared in
+[NativeArithmetic.lean](../OddZetaConditional/Zeta3Framework/NativeArithmetic.lean).
+Its denominator and final arithmetic reassembly are now completely derived
+at B-Tier in
+[DENOMINATOR_REASSEMBLY_B_TIER.md](bridges/DENOMINATOR_REASSEMBLY_B_TIER.md).
+The earlier implementation milestones below are replacement passes within
+this two-stage process.
+
 ## Current concrete state
 
 The original source is published at
@@ -19,9 +35,10 @@ this work batch. The request does not test the new framework selector.
 
 The selector in
 [`OddZetaConditional/Zeta3Framework/Inputs.lean`](../OddZetaConditional/Zeta3Framework/Inputs.lean)
-starts the requested use of the existing project inputs as explicit axiomatic
-providers. It adds no new axiom. The receiving bridges below are planned
-theorems; none is silently admitted by selecting those inputs.
+selects the existing project inputs as explicit axiomatic providers. The first
+native edge cut adds one registered principal raw-estimate axiom, specialized
+from the full AHVR provider under its standing input. The denominator bridges
+are derived at B-Tier and await Lean encoding; they are not admitted as axioms.
 
 ## Invariants
 
@@ -127,15 +144,16 @@ Choose `eta > 0` with `3*(1+eta) < log 21`. Once
 No ordinary PNT theorem or prime-counting asymptotic is needed as an
 intermediate target.
 
-The full AHVR donor is currently text-recorded in the parent axiom register.
-Import its exact source closure into the compatible framework environment
-before declaring/selecting the user-authorized full AHVR axiom. The existing
-abstract `LanglandsAssembly.PrincipalAHVR` is a different type and cannot
+The full AHVR source is recorded in the parent axiom register. Stage 1 now
+extracts its principal raw-estimate output as a native axiomatic edge with
+literal arithmetic definitions; the provider proof closure stays behind the
+interface. The existing abstract `LanglandsAssembly.PrincipalAHVR` is a different type and cannot
 stand in for this literal full-character input.
 
-Required new bridges are the literal principal-character identification,
-the elementary `logLCM = psi` identity, and the final quantitative adapter.
-The historical raw-estimate theorem is not a new unconditional proof claim.
+The literal principal-character identification, elementary `logLCM = psi`
+identity and final quantitative adapter are derived in the new B-Tier bridge
+note. Their Lean implementations remain pending. The historical raw-estimate
+theorem is not a new unconditional proof claim.
 
 ### Provider B: use only literal sharp AHVRPNT
 
@@ -171,19 +189,19 @@ The detailed quantitative and fixed-test derivations are preserved in
 [research/AHVR_ZETA3_MINIMAL_RATIONAL_SPINE_B_TIER.md](research/AHVR_ZETA3_MINIMAL_RATIONAL_SPINE_B_TIER.md),
 section 2. That report also supplies the later rational-function option.
 
-## Stepwise replacement ledger
+## Replacement passes within the two-stage workflow
 
-| Stage | Concrete work | Classical material removed from the alternative | Exit condition |
+| Pass | Concrete work | Classical material removed from the alternative | Exit condition |
 | --- | --- | --- | --- |
-| S0 — original | Preserve source, wrapper, exact lock and target-specific audit; submit worker 08 | None | Matching native result for the immutable baseline request |
-| S1 — PNT interchange | Port the retained receiving core into the framework environment; connect Provider A or B to `CofinalLCMCubeBound21` | `pi_alt`, prime-counting asymptotics, original denominator-growth tail, all-index convergence tail | Native-checked alternative with explicit AHVR input and no use of original irrationality as its proof |
-| S2 — import separation | Put the retained geometry/arithmetic in a parallel namespace and PNT-free import closure | PNT package from alternative imports | One compatible environment, no duplicate global declarations, baseline still unchanged |
-| S3 — rational construction | Use finite Euler/moment identities, rational kernels, partial fractions and telescoping to provide exact integer forms | Legendre/double/triple-integral construction where the new provider is complete | Exact equality with actual Z, clearing, nonzero and decay all connected to the same receiver |
-| S4 — AHVR spectral readout | Identify literal zero measures; extend Poisson calculus to the chosen weighted kernels; prove the affine ζ3 identity | More of the classical analytic construction | Exact weighted spectral-to-arithmetic identity with all normalization constants |
-| S5 — accelerated family | Construct an infinite spectral/rational filter family with an integer clearing factor and sufficiently small nonzero values | Remaining classical smallness provider | A cofinal family satisfying the integer-gap contract |
-| S6 — composition | Specialize explicit receiving theorems to the selected project axiom inputs | Only the components actually replaced above | Native check of the composed alternative and exact axiom dependency record |
+| P0 — original | Preserve source, wrapper, exact lock and target-specific audit; submit worker 08 | None | Matching native result for the immutable baseline request |
+| P1 — PNT interchange | Port the retained receiving core into the framework environment; connect Provider A or B to `CofinalLCMCubeBound21` | `pi_alt`, prime-counting asymptotics, original denominator-growth tail, all-index convergence tail | Native-checked alternative with explicit AHVR input and no use of original irrationality as its proof |
+| P2 — import separation | Put the retained geometry/arithmetic in a parallel namespace and PNT-free import closure | PNT package from alternative imports | One compatible environment, no duplicate global declarations, baseline still unchanged |
+| P3 — rational construction | Use finite Euler/moment identities, rational kernels, partial fractions and telescoping to provide exact integer forms | Legendre/double/triple-integral construction where the new provider is complete | Exact equality with actual Z, clearing, nonzero and decay all connected to the same receiver |
+| P4 — AHVR spectral readout | Identify literal zero measures; extend Poisson calculus to the chosen weighted kernels; prove the affine ζ3 identity | More of the classical analytic construction | Exact weighted spectral-to-arithmetic identity with all normalization constants |
+| P5 — accelerated family | Construct an infinite spectral/rational filter family with an integer clearing factor and sufficiently small nonzero values | Remaining classical smallness provider | A cofinal family satisfying the integer-gap contract |
+| P6 — composition | Specialize explicit receiving theorems to the selected project axiom inputs | Only the components actually replaced above | Native check of the composed alternative and exact axiom dependency record |
 
-S1 and S2 are logically separate milestones: referencing only the pre-PNT
+P1 and P2 are logically separate milestones: referencing only the pre-PNT
 lemmas of `Basic` can avoid PNT in the new proof term while still importing
 PNT into the environment. The clean alternative must address both.
 Do not copy the global declarations from `Basic` and then co-import both
@@ -196,7 +214,7 @@ The selector exposes principal AHVR, abstract principal AHVRPNT, HVR positive
 resolvent, HVR Bernstein growth, QQRH, and literal sharp AHVRPNT. Their exact
 roles and identification obligations are in [INPUTS.md](INPUTS.md).
 
-Existing finite algebra can save work at S3:
+Existing finite algebra can save work at P3:
 `Zeta3EulerMomentBridge` has `moment_euler`,
 `moment_euler_iterate`, `cubic_resolvent`,
 `cubic_resolvent_unique`, and annihilator identities.
@@ -273,14 +291,15 @@ this plan.
    obstruction; preserve the candidate and the request history.
 2. In the 4.33 framework environment, prepare the generic arithmetic receiver
    and the explicit PNT-free Beukers core. Porting is a separate native check.
-3. Materialize the exact full AHVR donor and quantitative denominator adapter
-   for the primary strong route; the literal sharp donor supplies the weaker
-   fixed-test route in parallel.
+3. Use the extracted principal quantitative endpoint as the Stage 1 input;
+   formalize the derived denominator bridge in Stage 2. The literal sharp
+   donor supplies the weaker fixed-test alternative.
 4. Connect an explicitly parameterized AHVR irrationality alternative. Record
    the assumptions in its own audit. Keep the original result available.
-5. Replace the small-form provider incrementally through S3–S5, with exact
+5. Replace the small-form provider incrementally through P3–P5, with exact
    arithmetic and asymptotic gates at each stage.
 
 The completed work of this batch is source preservation, immutable submission,
-input selection, and this staged spine. It is not a claim that the AHVR
-replacement or the spectral acceleration theorem has already been proved.
+input selection, the first native quantitative edge cut, and a complete
+B-Tier denominator reassembly. The Lean bridge and spectral acceleration
+construction remain outstanding.

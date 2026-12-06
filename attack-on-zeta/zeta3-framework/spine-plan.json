@@ -1,5 +1,5 @@
 {
-  "schema": "zeta3-progressive-framework-spine-v1",
+  "schema": "zeta3-progressive-framework-spine-v2",
   "date": "2026-12-06",
   "branch": "main",
   "baseline_source_commit": "3226f2a9e0e91fdad4a62f0b88f0a75675549361",
@@ -11,11 +11,13 @@
   ],
   "selected_input_module": "OddZetaConditional.Zeta3Framework.Inputs",
   "selected_input_state": "PREPARED_SOURCE_EXISTING_PROJECT_AXIOMS",
-  "new_custom_axioms_in_this_batch": [],
+  "new_custom_axioms_in_this_batch": [
+    "AttackOnZeta.Zeta3Framework.NativeArithmetic.principalRawCharacterEstimate"
+  ],
   "full_ahvr_input": {
     "type": "AHVR.ArithmeticHilbertVectorResolvent",
     "user_authorized_role": "A_TIER_AXIOM_INPUT",
-    "materialization": "EXACT_DONOR_IMPORT_PENDING",
+    "materialization": "PRINCIPAL_RAW_OUTPUT_SELECTED_AS_EXPLICIT_NATIVE_EDGE_AXIOM; FULL_WITNESS_ATTACHMENT_OPTIONAL_FOR_LATER_CUTS",
     "source_commit": "03d04eadf1a3f54943ee2020a54492f552deaab7"
   },
   "receiver": {
@@ -23,16 +25,36 @@
     "state": "PLANNED_DECLARATION",
     "contract": "forall N, exists n >= N, (lcm(1,...,n):Real)^3 <= 21^n"
   },
-  "stages": [
+  "no_automatic_implications": [
+    "sharp weak AHVRPNT -> raw character estimate",
+    "abstract PrincipalAHVR -> full ArithmeticHilbertVectorResolvent",
+    "W(1) != 0 -> spectral linear form != 0",
+    "finite rational readout -> irrationality",
+    "native work pass -> final certification"
+  ],
+  "foundation_gate": "Compose all alternative proof modules in one exact compatible Lean/mathlib environment; do not combine 4.18 and 4.33 binaries.",
+  "workflow": {
+    "selected_by_user": "2026-12-06",
+    "stage_1": {
+      "name": "Project nativisation",
+      "action": "Identify original edges; cut provider implementations; select exact native endpoints as axiomatic inputs with derivable bridges."
+    },
+    "stage_2": {
+      "name": "Bridge reassembly",
+      "action": "Derive arithmetic, normalization and reidentification bridges between fixed endpoints; compose the actual theorem."
+    },
+    "rule": "Inventory edges first, then assemble bridges; repeat for each replacement pass."
+  },
+  "replacement_passes": [
     {
-      "id": "S0",
+      "id": "P0",
       "goal": "Preserve and test original unconditional source",
       "state": "SOURCE_PUBLISHED_REQUEST_SUBMITTED_NATIVE_UNKNOWN"
     },
     {
-      "id": "S1",
+      "id": "P1",
       "goal": "Replace PNT tail using exact AHVR arithmetic output or fixed-test sharp AHVRPNT",
-      "state": "PLANNED",
+      "state": "NATIVE_RAW_EDGE_PREPARED_REASSEMBLY_B_TIER_DERIVED_LEAN_PENDING",
       "primary": "full AHVR -> principal RawCharacterEstimate -> logLCM identity -> cofinal21",
       "secondary": "literal sharp AHVRPNT -> fixed quadratic bump -> Abel comparison -> cofinal21",
       "retained": [
@@ -49,42 +71,77 @@
       "gate": "composed native theorem with explicit framework input in one environment"
     },
     {
-      "id": "S2",
+      "id": "P2",
       "goal": "PNT-free alternative import closure and namespace isolation",
       "state": "PLANNED",
       "gate": "no PNT package import; unchanged baseline retained"
     },
     {
-      "id": "S3",
+      "id": "P3",
       "goal": "Replace integral geometry with exact rational/moment arithmetic provider",
       "state": "PLANNED",
       "gate": "actual zeta identification plus integer clearing, nonzero and shrinking bound"
     },
     {
-      "id": "S4",
+      "id": "P4",
       "goal": "Literal AHVR weighted spectral readout",
       "state": "B_TIER_DERIVATION_FORMALIZATION_PENDING",
       "gate": "Poisson identification, weighted convergence, exact affine zeta identity"
     },
     {
-      "id": "S5",
+      "id": "P5",
       "goal": "Accelerating infinite filter family",
       "state": "OPEN_CONSTRUCTION",
       "gate": "same cofinal indices with integer coefficients and nonzero forms tending to zero"
     },
     {
-      "id": "S6",
+      "id": "P6",
       "goal": "Compose selected axiomatic alternative",
       "state": "PLANNED",
       "gate": "matching native work result and exact dependency record"
     }
   ],
-  "no_automatic_implications": [
-    "sharp weak AHVRPNT -> raw character estimate",
-    "abstract PrincipalAHVR -> full ArithmeticHilbertVectorResolvent",
-    "W(1) != 0 -> spectral linear form != 0",
-    "finite rational readout -> irrationality",
-    "native work pass -> final certification"
-  ],
-  "foundation_gate": "Compose all alternative proof modules in one exact compatible Lean/mathlib environment; do not combine 4.18 and 4.33 binaries."
+  "native_edge_cut": {
+    "id": "E01",
+    "module": "OddZetaConditional.Zeta3Framework.NativeArithmetic",
+    "axiom": "AttackOnZeta.Zeta3Framework.NativeArithmetic.principalRawCharacterEstimate",
+    "type": "RawCharacterEstimate (1 : DirichletCharacter Complex 1)",
+    "source_repository": "randogelist/AHVRPNT",
+    "source_commit": "03d04eadf1a3f54943ee2020a54492f552deaab7",
+    "provider": "AHVR.PrimeReconstruction.rawCharacterEstimate_of_importedFormula",
+    "selected_standing_input": "AHVR.ArithmeticHilbertVectorResolvent",
+    "relation_to_provider": "principal specialization under the standing full AHVR input",
+    "status": "PREPARED_SOURCE_AXIOM",
+    "native_result": null,
+    "cutoff": "inclusive Finset.Icc 0 floorNat(t)",
+    "not_inferred_from_weak_sharp_ahvrpnt": true
+  },
+  "bridge_reassembly": {
+    "document": "bridges/DENOMINATOR_REASSEMBLY_B_TIER.md",
+    "status": "COMPLETE_B_TIER_RELATIVE_TO_SELECTED_NATIVE_EDGE_AND_RETAINED_BEUKERS_DATA",
+    "bridges": [
+      {
+        "id": "B01",
+        "statement": "Principal psiError at n equals complex cast of sum_{m<=n} Lambda(m)-n",
+        "status": "B_TIER_DERIVED"
+      },
+      {
+        "id": "B02",
+        "statement": "log lcm(1,...,n) equals sum_{m<=n} Lambda(m)",
+        "status": "B_TIER_DERIVED"
+      },
+      {
+        "id": "B03",
+        "statement": "Principal raw estimate implies eventually d_n^3<21^n and hence cofinal bound",
+        "status": "B_TIER_DERIVED"
+      },
+      {
+        "id": "B04",
+        "statement": "Cofinal denominator budget plus exact positive geometric integer forms implies irrationality",
+        "status": "B_TIER_DERIVED"
+      }
+    ],
+    "lean_bridge_status": "NOT_YET_ENCODED",
+    "native_result": null
+  }
 }
