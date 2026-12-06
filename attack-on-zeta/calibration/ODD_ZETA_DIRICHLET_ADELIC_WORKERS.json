@@ -1,0 +1,69 @@
+{
+  "schema": "odd-zeta-dirichlet-adelic-work-v1",
+  "classification": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "branch": "main",
+  "source_commit": "8d73a9ff6d8aa88931fb2ba65e29f5908eb87330",
+  "package": "attack-on-zeta",
+  "mathematical_target": "ODD_ZETA_DIRICHLET_ADELIC_GRH_PLUS",
+  "chain": [
+    "PoissonLelong.PrimitiveDirichletGRH",
+    "PrimitiveDirichletLaguerreBounds.CharacterwiseFinitePrimeLaguerreBounds",
+    "PrimitiveDirichletAdelicClosure.LaguerreArchimedeanHeightBridge",
+    "PrimitiveDirichletAdelicClosure.FinitePlaceContentSurplus",
+    "CanonicalPrimeContentClosure.UniformGlobalContentSurplus",
+    "AttackOnZeta.CONJECTURE_ZETA_ODD",
+    "forall k >= 1, Irrational (oddZeta k)"
+  ],
+  "open_mathematical_inputs": [
+    "LaguerreArchimedeanHeightBridge",
+    "FinitePlaceContentSurplus"
+  ],
+  "requests": [
+    {
+      "request_id": "czo-dirichlet-laguerre-w02-8d73a9ff6d8a-r1",
+      "worker": "leaner-e-02",
+      "target": "+OddZetaConditional.PrimitiveDirichletLaguerreBoundsWorkCheck:leanArts",
+      "test_request_commit": "97cd72edf8d804c006a1e2c30115b8d6f92cce93",
+      "run_id": 47707276491,
+      "last_observed_scheduler_state": "in_progress",
+      "native_state": "UNKNOWN",
+      "native_exit_code": null
+    },
+    {
+      "request_id": "czo-prime-content-w03-8d73a9ff6d8a-r1",
+      "worker": "leaner-e-03",
+      "target": "+OddZetaConditional.CanonicalPrimeContentClosureWorkCheck:leanArts",
+      "test_request_commit": "887aa542599631161362c8b3084b561cfa241ff4",
+      "run_id": 47707286550,
+      "last_observed_scheduler_state": "in_progress",
+      "native_state": "UNKNOWN",
+      "native_exit_code": null
+    },
+    {
+      "request_id": "czo-dirichlet-adelic-w04-8d73a9ff6d8a-r1",
+      "worker": "leaner-e-04",
+      "target": "+OddZetaConditional.PrimitiveDirichletAdelicClosureWorkCheck:leanArts",
+      "test_request_commit": "cae6d9fdf2b7c49112980163a3355178c3a6b8bd",
+      "run_id": 47707296962,
+      "last_observed_scheduler_state": "in_progress",
+      "native_state": "UNKNOWN",
+      "native_exit_code": null
+    }
+  ],
+  "execution_boundary": {
+    "assistant_local_lean": false,
+    "assistant_local_lake": false,
+    "assistant_local_kernel_audit": false,
+    "explicit_hash_operations": false,
+    "background_polling": false,
+    "local_fallback": false
+  },
+  "evidence_boundary": {
+    "source_published": true,
+    "terminal_native_results_observed": false,
+    "mathematical_open_inputs_proved": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_theorem_binary": false
+  }
+}
