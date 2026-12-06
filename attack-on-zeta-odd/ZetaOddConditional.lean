@@ -138,7 +138,9 @@ theorem cofinalSubexponential_mono {U V : ℕ → ℝ}
   intro ε hε C hC N
   obtain ⟨m, hm, hsmall⟩ := hV ε hε C hC N
   refine ⟨m, hm, lt_of_le_of_lt ?_ hsmall⟩
-  exact mul_le_mul_of_nonneg_left (add_le_add_left (hUV m) 1) hC.le
+  have hadd : 1 + U m ≤ 1 + V m := by
+    linarith [hUV m]
+  exact mul_le_mul_of_nonneg_left hadd hC.le
 
 theorem cofinalSubexponential_sqrt (E : ℕ → ℝ)
     (hnonneg : ∀ m, 0 ≤ E m) (h : CofinalSubexponential E) :
