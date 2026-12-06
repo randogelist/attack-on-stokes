@@ -50,3 +50,35 @@ database admission, or proof of the external analytic provider.
 
 Use the private Test scheduler and native E-backed Leaner workers only.
 Retain existing source, cache, requests and evidence. No assistant-local Lean.
+
+## Additional independent analytic edges (second sweep)
+
+The original E01–E04 module sources are unchanged. The new modules import
+LacunaryCore (which imports Core and defines the concrete envelopes), not
+any admitted or pending edge.
+
+| Edge | Lake target | Endpoint |
+| --- | --- | --- |
+| E05 | +Intermediate.Edge05:leanArts | E05_lacunary_denominator_envelope |
+| E06 | +Intermediate.Edge06:leanArts | E06_lacunary_envelope_product_vanishes |
+
+For b >= 2, d >= 3, c >= 0 and e > 0, the concrete envelopes are
+
+    U_n = (e+c)^n exp(((d^n-1)/(d-1))*log b)
+    V_n = 2 exp(-(3/4)*d^n*log b).
+
+E05 proves the denominator envelope by induction: the geometric budget
+increases by d^n at the successor and each factor e*b^(d^n)+c is bounded
+by (e+c)*b^(d^n).
+E06 proves the eventual small-product condition: the logarithmic margin
+3/4 - 1/(d-1) is at least 1/4; the linear cost n*log(e+c) is o(d^n).
+These two results have no external analytic premise beyond parameter
+inequalities. They remain unverified Lean candidates until matching native
+receipts are obtained.
+
+The planned B04 (E05 + E06) supplies the denominator and small-product
+fields of EnvelopeInputs for the concrete lacunary family. It must not be
+constructed or submitted as a bridge before its two inputs pass.
+Later combining B04 with the summability and actual tail-bound provider
+will replace the corresponding external inputs of the family closure.
+B01, B02 and B03 retain their original admission gates.
