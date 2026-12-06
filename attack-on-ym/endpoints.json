@@ -504,6 +504,97 @@
         "O03"
       ],
       "obligation": "actual matched regulator diagonal with positive event masses, g_h²(r_var+r_Y)/(h² L_N) -> 0 and g_h² r_col/(a_N h³ sqrt(e_N)) -> 0, normalized continuum witness survival"
+    },
+    {
+      "id": "B27a",
+      "name": "YM_LOCAL_MAGNETIC_POTENTIAL_BOUND",
+      "status": "B_TIER_FINITE_REGULATOR_DERIVED",
+      "source": "B-Tier/VACUUM_COLOR_LOCALIZATION.md",
+      "dependencies": [
+        "B13",
+        "local plaquette potential"
+      ]
+    },
+    {
+      "id": "B27",
+      "name": "YM_VACUUM_SINGLE_LINK_LOG_GRADIENT",
+      "status": "B_TIER_FINITE_REGULATOR_DERIVED",
+      "source": "B-Tier/VACUUM_COLOR_LOCALIZATION.md",
+      "dependencies": [
+        "B27a",
+        "compact group heat kernel Gaussian lower and diagonal upper estimates",
+        "Feynman-Kac",
+        "Bochner and maximum principle"
+      ],
+      "formula": "sup |grad_l log Omega_h| <= C_G/min(1,g_h²)"
+    },
+    {
+      "id": "B28",
+      "name": "YM_CONDITIONAL_VACUUM_LOCAL_COMPARISON",
+      "status": "B_TIER_FINITE_REGULATOR_DERIVED",
+      "source": "B-Tier/VACUUM_COLOR_LOCALIZATION.md",
+      "dependencies": [
+        "B27"
+      ]
+    },
+    {
+      "id": "B29",
+      "name": "YM_ABELIAN_HOLONOMY_TUBE_MASS",
+      "status": "B_TIER_FINITE_REGULATOR_DERIVED",
+      "source": "B-Tier/VACUUM_COLOR_LOCALIZATION.md",
+      "dependencies": [
+        "B28",
+        "fundamental loop chord geometry",
+        "SU(2) round S³ Haar measure"
+      ]
+    },
+    {
+      "id": "B30",
+      "name": "YM_THIN_ABELIAN_TUBE_ELECTRIC_BARRIER",
+      "status": "B_TIER_FINITE_REGULATOR_DERIVED_RESTRICTED_TRIAL_CLASS",
+      "source": "B-Tier/VACUUM_COLOR_LOCALIZATION.md",
+      "dependencies": [
+        "B13",
+        "B28",
+        "B29"
+      ],
+      "limitation": "lower bound for tube-supported trial observables, not for the full physical spectral gap"
+    },
+    {
+      "id": "B31",
+      "name": "YM_SOFT_HOLONOMY_TUBE_LOCALIZATION_BARRIER",
+      "status": "B_TIER_FINITE_REGULATOR_DERIVED_RESTRICTED_TRIAL_CLASS",
+      "source": "B-Tier/VACUUM_COLOR_LOCALIZATION.md",
+      "dependencies": [
+        "B30"
+      ],
+      "limitation": "excludes form-energy-small states concentrating in specified thin tubes; not a fixed-time correlation upper bound for arbitrary high-energy-tail states"
+    },
+    {
+      "id": "B32",
+      "name": "YM_COLLECTIVE_GP_STRUCTURE_FACTOR_IDENTITY",
+      "status": "B_TIER_FINITE_REGULATOR_DERIVED",
+      "source": "B-Tier/VACUUM_COLOR_LOCALIZATION.md",
+      "dependencies": [
+        "B13",
+        "translation invariance of unique positive vacuum",
+        "local gauge-invariant form-domain observable"
+      ],
+      "formula": "trial energy = c_h G_hat_h(k)/C_hat_h(k)"
+    },
+    {
+      "id": "O01g",
+      "name": "NSE_YM_COLLECTIVE_GP_SUSCEPTIBILITY_TRANSFER",
+      "status": "OPEN_ALTERNATIVE_PHYSICAL_TRANSFER",
+      "source": "B-Tier/VACUUM_COLOR_LOCALIZATION.md",
+      "dependencies": [
+        "AX01",
+        "B25",
+        "B32",
+        "O02",
+        "O03"
+      ],
+      "obligation": "construct actual identified collective gauge-invariant GP observables with nonzero connected structure factor and c_h G_hat_h(k_h)/C_hat_h(k_h)->0 on continuum-matched regulator and volume diagonal"
     }
   ],
   "skeleton": "B-Tier/NSE_YM_QUANTITATIVE_GAP_COLLAPSE_B_TIER.txt",
@@ -533,6 +624,17 @@
     "nse_input": "AX01",
     "new_custom_axioms": [],
     "scale_policy": "alternative B-Tier scale family; existing canonical Lean endpoint unchanged",
+    "continuum_matching": "OPEN",
+    "native_compilation": "NOT_RUN",
+    "parent_goal_changed": false
+  },
+  "vacuum_color_localization": {
+    "status": "B_TIER_FINITE_REGULATOR_DERIVED_RESTRICTED_TUBE_BARRIER_COLLECTIVE_TRANSFER_OPEN",
+    "source": "B-Tier/VACUUM_COLOR_LOCALIZATION.md",
+    "alternative_open_target": "O01g",
+    "nse_input": "AX01",
+    "scope": "SU(2) finite periodic Kogut-Susskind Hamiltonian; unit round link metric or fixed equivalent convention",
+    "new_custom_axioms": [],
     "continuum_matching": "OPEN",
     "native_compilation": "NOT_RUN",
     "parent_goal_changed": false

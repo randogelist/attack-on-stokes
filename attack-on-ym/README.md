@@ -134,3 +134,16 @@ cutoff power counting. The remaining target is
 estimate with normalized continuum witness survival. The alternative
 scale family is B-Tier only and does not replace the canonical Lean
 scale endpoint. No new custom axiom or compilation.
+
+## Physical vacuum color localization and collective susceptibility (B-Tier)
+
+[VACUUM_COLOR_LOCALIZATION.md](B-Tier/VACUUM_COLOR_LOCALIZATION.md)
+derives a volume-independent single-link log-gradient bound for the
+actual finite-lattice ground state, conditional Abelian holonomy tube
+probabilities and a strict/soft electric localization penalty. Thin
+tube-localized low-energy witnesses are excluded, not all GP witnesses.
+The new alternative open route is
+`NSE_YM_COLLECTIVE_GP_SUSCEPTIBILITY_TRANSFER`: a connected vacuum
+structure factor dominating the local electric response, with
+normalized continuum witness survival. No new research axiom,
+Lean execution or evidence promotion.
