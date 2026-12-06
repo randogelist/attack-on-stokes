@@ -34,3 +34,17 @@ E3 and E4 are published and submitted before B2 is published. Both endpoint file
 ## First completed bridge
 
 B1 has matching fresh native build completions on workers 07 and 08, run [47658673716](https://github.com/randogelist/test/actions/runs/47658673716), attempt 1, at source [87a3d26ce1678309e22c97332645d5f886c55658](https://github.com/randogelist/attack-on-stokes/commit/87a3d26ce1678309e22c97332645d5f886c55658). Both exits are 0. The requested intermediate signal was emitted for B1 only. Its exact scope is the finite normalization bridge, including the explicit residue-model specialization and the stated integral-lift reduction hypothesis.
+
+## Current checkpoint
+
+| Part | Native evidence at its active source |
+| --- | --- |
+| E1 | Matching successful fresh builds on 07 and 08. |
+| E2 | Matching successful fresh builds on 07 and 08. |
+| B1 | Matching successful fresh builds on 07 and 08; intermediate signal emitted. |
+| E3 | Degree-proof corrections published; paired requests submitted; new results unobserved. |
+| E4 | Cast and inverse corrections published; paired requests submitted; new results unobserved. |
+| E5 | Cast and finite-sum corrections published; paired requests submitted; new results unobserved. |
+| B2 | Unchanged bridge resubmitted against corrected E3 and E4; new results unobserved. |
+
+Every observed failure and its source remains in the ledger. Pending or unavailable results are not passes. Production database admission, final certification, and a cofinal ζ(7) argument are not supplied by this checkpoint.
