@@ -46,4 +46,8 @@ globs = [
   "Intermediate.Bridge11",
   "Intermediate.Bridge12",
   "Intermediate.Bridge13",
+  "Intermediate.FrontierPrefix",
+  "Intermediate.FrontierMobius",
+  "Intermediate.FrontierWitness",
+  "Intermediate.FrontierCubicBridge",
 ]
