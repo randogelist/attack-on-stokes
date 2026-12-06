@@ -3,10 +3,12 @@
 ## Scope and status
 
 This package formalizes the least-Mersenne-factor map on odd primes. The
-unique-root theorem has a matching native work pass on assigned E: worker 11.
-The density module carries an explicit quantitative sieve hypothesis; a
-classical paper proof of that input is described below, but that input has
-not yet been proved in this Lean package.
+combined package has a matching native work pass on assigned E: worker 11,
+including the unique-root theorem, infinitely many roots, finite counting
+reduction, and conditional density endpoints. The density module carries
+an explicit quantitative sieve hypothesis; a classical paper proof of
+that input is described below, but that input has not yet been proved in
+this Lean package.
 
 The new generic results do not depend on `RECORD_SEED_IS_PRIME`. Native work
 checks remain distinct from final provider certification, database admission,
@@ -90,19 +92,70 @@ Growth along each individual chain does not assert that F preserves the
 order of different inputs. Also, the decomposition alone does not imply
 that the set of roots is infinite; that has a separate elementary argument.
 
-### Native evidence for the decomposition
+### Infinitely many roots and the predecessor test
 
-- Source: `cc2a5c72c8987073440d846e9aaef3ca81ff71d0`.
-- Target: `+PrimeRootDecompositionWorkCheck:leanArts`.
+`PrimeRootInfinitude.lean` gives the exact test, for an odd prime q and
+m = ord_q(2):
+
+\[
+q\in\mathcal N\quad\Longleftrightarrow\quad
+m\text{ is an odd prime and }F(m)=q.
+\]
+
+The least-factor equality is essential. Prime multiplicative order by
+itself does not make q a selected successor.
+
+The module also proves that every prime q congruent to 3 or 5 modulo 8 is
+a root. If q had an odd-prime predecessor p, then 2 would have odd order p
+modulo q and would therefore be a square modulo q. The supplement to
+quadratic reciprocity rules that out in those two residue classes.
+
+For infinitude, start with any finite set of roots and let P be its product.
+All factors are odd, including the empty-product case P = 1. Thus
+N = 4P−1 is congruent to 3 modulo 8, and its Jacobi symbol (2/N) is −1.
+Some prime divisor q of N has (2/q) = −1. Two is a nonsquare modulo q, so
+q is a root. It cannot be one of the original roots: otherwise q would
+divide both P and 4P−1, hence would divide 1.
+
+The endpoints `primeRoots_infinite` and `exists_primeRoot_gt` express,
+respectively, an infinite root set and the existence of a root beyond every
+natural-number bound. This proof uses neither a sieve estimate nor a
+prime-number theorem.
+
+## Native verification
+
+- Checked source: `acd8b72d54c21756f0bad28aff9e46cda2dfb06f`.
+- Combined target: `+PrimeRootWorkCheck:leanArts`.
 - Worker: `leaner-e-11`, observed runner `Leaner-11`.
-- Request: `prime-root-decomposition-cc2a5c7-e11-20261206205145z`.
-- Native completion: 6 December 2026, 20:53:11 UTC; exit 0, phase `build`.
-- Actual builds: core module 16 seconds; work-check module 1.7 seconds.
-- All eight audited endpoints report only `propext`, `Classical.choice`,
-  and `Quot.sound`; no project axiom and no `sorryAx` appear.
+- Request: `prime-root-combined-acd8b72-e11-20261206205754z`.
+- Native completion: 6 December 2026, 21:01:45 UTC
+  (22:01:45 Europe/Berlin); exit 0, phase `build`.
+- The run actually compiled the infinitude, density, and sieve-reduction
+  modules and all their work checks; the prior decomposition was reused.
+- All 23 reported axiom checks, including the eight aggregate endpoint
+  checks, contain only `propext`, `Classical.choice`, and `Quot.sound`.
+  No project axiom and no `sorryAx` appear.
+- Two non-fatal tactic-style suggestions appeared in the infinitude source.
 
-[Exact native job](https://github.com/randogelist/test/actions/runs/47700254976/job/146242492438)
-and [structured receipt](PRIME_ROOT_DECOMPOSITION_NATIVE_RESULT.json).
+| Component | Native result | Mathematical input still explicit |
+| --- | --- | --- |
+| Unique root and depth, bijection, disjoint infinite chains | Pass | None |
+| Exact predecessor test and infinitely many roots | Pass | None |
+| Finite reduction to prime-pair counts | Pass | Natural cutoff inequality |
+| Counting partition and Chebyshev denominator bound | Pass | None |
+| Density one and quantitative density error | Pass | `NonrootSieveCountingBound` |
+| Proof of `NonrootSieveCountingBound` | Open | Uniform analytic sieve and its estimates |
+
+[Exact combined native job](https://github.com/randogelist/test/actions/runs/47700872259/job/146244457110)
+and [complete structured receipt](PRIME_ROOT_NATIVE_RESULT.json).
+The receipt retains the earlier successful decomposition check and the
+initial density membership-proof failure, which the checked source repairs.
+The [earlier decomposition receipt](PRIME_ROOT_DECOMPOSITION_NATIVE_RESULT.json)
+also remains available separately.
+
+This is native work-check evidence for the exact source and explicit theorem
+signatures. Final provider certification, database admission, and published
+binary delivery remain separate stages.
 
 ## Density: exact statement and formal boundary
 
@@ -239,6 +292,9 @@ proof, its uniform parameter estimates, the reciprocal-totient bound, and
 the asymptotic specialization of the finite reduction. A literature citation
 does not fill that Lean proof obligation. No new axiom has been inserted to
 hide it.
+
+The machine-readable open obligations are recorded in
+[PRIME_ROOT_DENSITY_OBLIGATIONS.json](PRIME_ROOT_DENSITY_OBLIGATIONS.json).
 
 The associated reciprocal-summability claim also follows on paper by partial
 summation from the numerator estimate. It is not asserted as a completed Lean
