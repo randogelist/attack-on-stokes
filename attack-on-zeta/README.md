@@ -1,10 +1,10 @@
 # Attack on Zeta — conditional odd-zeta irrationality
 
-Status: the zeta(7) diagonal equivalence and explicit carry-witness extension
-have matching native work passes. The full carry target passed at source
-`bf3cac4811d409d24602932ced722f83a1ec6bd5`. Cofinal arithmetic success and
-unconditional irrationality remain open; native work evidence is separate
-from final certification.
+Status: the full zeta(7) carry and residue characterization has matching
+native work passes on assigned workers 07 and 08 at source
+`ea4fe039258c43e48b7b57c83ca1645e03571297`. Cofinal arithmetic success and
+unconditional irrationality remain open. Native work checks are separate
+from final certification and production dual admission.
 
 ## Zeta(3) determinant arithmetic
 
@@ -109,22 +109,34 @@ analysis remains a paper derivation.
 
 ## Exact residues and carry windows
 
-The new `+OddZetaConditional.Zeta7CarryArithmetic:leanArts` target connects
-prime carry congruences, denominator-scaled residue extraction, and the
-exact rational zero-carry window. Its first revision passed on assigned
-`leaner-e-07` at source `7d928545d44c181d09f569f687796268c68ff8f4`.
-[Request-bound native observations](calibration/ZETA7_RESIDUE_NATIVE_WORK_CHECKS.json).
+The full `+OddZetaConditional.Zeta7CarryArithmetic:leanArts` target passed
+on both `leaner-e-07` and `leaner-e-08` at source
+`ea4fe039258c43e48b7b57c83ca1645e03571297`. Both workers actually built the final
+carry-equivalence and integration modules, using compatible imports whose
+source and prior build evidence are retained in the
+[request-bound native observations](calibration/ZETA7_RESIDUE_NATIVE_WORK_CHECKS.json).
+[Worker 07 job](https://github.com/randogelist/test/actions/runs/47649570791/job/146082336232)
+· [Worker 08 job](https://github.com/randogelist/test/actions/runs/47649570791/job/146082336238).
 
-The next extension supplies a strict carry bound, a full all-index residue
-characterization of irrationality, and the direct prime-cut numerator
-congruence. Factorial-binomial evaluation supplies the finite values at
-seven and eleven. These extensions require matching
-native results for their own source revision. Cofinal success remains open.
-See [the exact derivations and prime-subsequence limitation](calibration/ZETA7_RESIDUE_ARITHMETIC.md).
+The target proves the exact zero-carry window, the strict bound
+`-(k+1) < carry_k < k+1` for `k >= 2`, and the pointwise equivalence
+between nonzero carry and the next rounded integer modulo `k+1`.
+It exports the full characterization
+`CofinalRoundedResidueCertificate <-> Irrational (oddZeta 3)`.
+The cofinal certificate itself remains unproved.
 
-Workers 07 and 08 are assigned for this batch. Their ordinary checks remain
-separate from the production dual-admission protocol, which is not connected
-under the current contract.
+The direct prime-cut numerator congruence and factorial-binomial evaluator
+are included. Exact finite values `t_7 = 5082` and `t_11 = 40250076`
+give carry zero at six and a nonzero carry at ten, supplying a checker
+witness at ten or eleven without a cofinal hypothesis.
+See [the derivations, theorem map, and arithmetic frontier](calibration/ZETA7_RESIDUE_ARITHMETIC.md).
+The new prime-square diagonal valuation in that note is explicitly a
+paper proof, separate from the compiled endpoints.
+
+The two ordinary native results do not instantiate production dual
+admission: the current contract records that protocol as not connected.
+No final certification, database admission, or theorem-binary publication
+is asserted.
 
 ## Original conditional receiver
 

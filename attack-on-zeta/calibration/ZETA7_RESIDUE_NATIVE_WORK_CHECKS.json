@@ -190,6 +190,98 @@
         "kind": "rational_real_cast_normalization",
         "repair": "Apply the rational-to-real coercion to hsQ with congrArg, then push_cast at that equality; statements unchanged."
       }
+    },
+    {
+      "state": "FINISHED",
+      "classification": "NATIVE_WORK_PASS",
+      "exit_code": 0,
+      "phase": "build",
+      "terminal_utc": "2026-12-06T12:30:54.310641+00:00",
+      "source": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "ea4fe039258c43e48b7b57c83ca1645e03571297",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta7CarryArithmetic:leanArts",
+        "worker": "leaner-e-07"
+      },
+      "request": {
+        "repository": "randogelist/test",
+        "commit": "039385b810bbc82bfa087938e128a9439baa7fad",
+        "id": "zeta7-residue-full-ea4fe039-e07-r3",
+        "path": "requests/zeta7-residue-full-ea4fe039-e07-r3.json"
+      },
+      "native_job": {
+        "run": 47649570791,
+        "attempt": 1,
+        "job": 146082336232,
+        "worker": "leaner-e-07",
+        "slot": "07",
+        "runner_name": "Leaner-07",
+        "url": "https://github.com/randogelist/test/actions/runs/47649570791/job/146082336232"
+      },
+      "observed_built_modules": [
+        "OddZetaConditional.Zeta7CarryEquivalence",
+        "OddZetaConditional.Zeta7CarryArithmetic"
+      ],
+      "compatible_import_evidence": {
+        "same_worker_prior_requests": [
+          "zeta7-residue-full-f623d49d-e07-r1",
+          "zeta7-residue-full-cf63d6aa-e07-r2"
+        ],
+        "modules_built_in_those_requests": [
+          "OddZetaConditional.Zeta7PrimeCut",
+          "OddZetaConditional.Zeta7FastEuler",
+          "OddZetaConditional.Zeta7CarryBounds"
+        ],
+        "source_unchanged_in_passed_revision": true,
+        "accepted_in_passed_import_closure": true
+      }
+    },
+    {
+      "state": "FINISHED",
+      "classification": "NATIVE_WORK_PASS",
+      "exit_code": 0,
+      "phase": "build",
+      "terminal_utc": "2026-12-06T12:30:56.913184+00:00",
+      "source": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "ea4fe039258c43e48b7b57c83ca1645e03571297",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta7CarryArithmetic:leanArts",
+        "worker": "leaner-e-08"
+      },
+      "request": {
+        "repository": "randogelist/test",
+        "commit": "039385b810bbc82bfa087938e128a9439baa7fad",
+        "id": "zeta7-residue-full-ea4fe039-e08-r3",
+        "path": "requests/zeta7-residue-full-ea4fe039-e08-r3.json"
+      },
+      "native_job": {
+        "run": 47649570791,
+        "attempt": 1,
+        "job": 146082336238,
+        "worker": "leaner-e-08",
+        "slot": "08",
+        "runner_name": "Leaner-08",
+        "url": "https://github.com/randogelist/test/actions/runs/47649570791/job/146082336238"
+      },
+      "observed_built_modules": [
+        "OddZetaConditional.Zeta7CarryEquivalence",
+        "OddZetaConditional.Zeta7CarryArithmetic"
+      ],
+      "compatible_import_evidence": {
+        "same_worker_prior_requests": [
+          "zeta7-residue-full-f623d49d-e08-r1",
+          "zeta7-residue-full-cf63d6aa-e08-r2"
+        ],
+        "modules_built_in_those_requests": [
+          "OddZetaConditional.Zeta7PrimeCut",
+          "OddZetaConditional.Zeta7FastEuler",
+          "OddZetaConditional.Zeta7CarryBounds"
+        ],
+        "source_unchanged_in_passed_revision": true,
+        "accepted_in_passed_import_closure": true
+      }
     }
   ],
   "scope": {
@@ -198,12 +290,58 @@
     "production_dual_admission": false,
     "final_certification": false,
     "database_admission": false,
-    "published_binary": false
+    "published_binary": false,
+    "theorem_axiom_audit_recorded": false,
+    "prime_square_valuation_in_lean": false
   },
   "dual_admission_obstruction": {
     "contract": "SEPARATE_NOT_CONNECTED",
     "production_coordinator_connected": false,
     "admission_enabled": false,
     "separate_ordinary_workers_instantiate_dual_protocol": false
-  }
+  },
+  "current_success": {
+    "source_commit": "ea4fe039258c43e48b7b57c83ca1645e03571297",
+    "package": "attack-on-zeta",
+    "target": "+OddZetaConditional.Zeta7CarryArithmetic:leanArts",
+    "workers": [
+      "leaner-e-07",
+      "leaner-e-08"
+    ],
+    "both_exact_native_build_exits": 0,
+    "both_workers_built_final_equivalence_and_integration": true,
+    "cofinal_certificate_proved": false,
+    "repository": "randogelist/attack-on-stokes"
+  },
+  "endpoints": [
+    {
+      "declaration": "AttackOnZeta.Zeta7CarryArithmetic.ZETA7_ROUNDED_RESIDUE_IFF",
+      "statement": "CofinalRoundedResidueCertificate ↔ Irrational (oddZeta 3)",
+      "certificate_inhabitant_supplied": false
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7CarryEquivalence.ZETA7_CARRY_IFF",
+      "statement": "CofinalCarryCertificate ↔ Irrational (oddZeta 3)",
+      "certificate_inhabitant_supplied": false
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7CarryBounds.eulerCarry_bounds",
+      "statement": "2 ≤ k → -((k : ℤ)+1) < eulerCarry k ∧ eulerCarry k < (k : ℤ)+1"
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7PrimeCut.eulerNum_prime_cut_modEq",
+      "statement": "Nat.Prime p → 3 ≤ p → p ≤ J → J < 2*p → eulerNum J ≡ 64*2^(J-p)*(J!/p)^7 [ZMOD p]"
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta7CarryArithmetic.diagonal_witness_up_to_ten",
+      "statement": "N ≤ 10 → ∃ k, max N 2 ≤ k ∧ eulerCheck k (k*k) = true"
+    }
+  ],
+  "finite_certificates": [
+    "roundedEuler 7 = 5082",
+    "roundedEuler 11 = 40250076",
+    "eulerCarry 6 = 0",
+    "eulerCarry 10 ≠ 0",
+    "roundedEuler 11 % 11 = 9"
+  ]
 }

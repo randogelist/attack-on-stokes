@@ -12,6 +12,35 @@ The integration target is
 `+OddZetaConditional.Zeta7CarryArithmetic:leanArts` in `attack-on-zeta`.
 Native observations belong to their exact source and request bindings.
 
+## Native result and theorem map
+
+The complete integration target passed on both assigned workers at source
+`ea4fe039258c43e48b7b57c83ca1645e03571297`, request publication
+`039385b810bbc82bfa087938e128a9439baa7fad`.
+Both native builds recorded exit zero and actually built the final
+`Zeta7CarryEquivalence` and `Zeta7CarryArithmetic` modules.
+
+- [Worker 07, exact native job](https://github.com/randogelist/test/actions/runs/47649570791/job/146082336232)
+- [Worker 08, exact native job](https://github.com/randogelist/test/actions/runs/47649570791/job/146082336238)
+- [Complete request-bound observations, including the two repaired cast diagnostics](ZETA7_RESIDUE_NATIVE_WORK_CHECKS.json)
+
+| Module | Accepted endpoint or content |
+| --- | --- |
+| `Zeta7PrimeCarry` | `predecessor_carry_emod`; conditional prime receiver |
+| `Zeta7ResidueWitness` | `ediv_emod_readout`; exact executable residue check |
+| `Zeta7CarryWindow` | `eulerCarry_eq_zero_iff_window`; exact width and center |
+| `Zeta7CarryBounds` | `eulerCarry_bounds`; strict bounds from the actual enclosure |
+| `Zeta7FastEuler` | Equality with factorial-binomial evaluation; exact values at seven and eleven |
+| `Zeta7PrimeCut` | `eulerNum_prime_cut_modEq`; actual numerator congruence |
+| `Zeta7CarryEquivalence` | `ZETA7_CARRY_IFF`; `ZETA7_WINDOW_ESCAPE_IFF` |
+| `Zeta7CarryArithmetic` | `ZETA7_ROUNDED_RESIDUE_IFF`; `diagonal_witness_up_to_ten` |
+
+The sparse factorial-series counterexample in section 5 and the new
+prime-square valuation in section 8 remain paper proofs. The native
+results establish the listed Lean declarations in their import closure;
+they do not establish an inhabitant of a cofinal certificate or any
+production admission gate.
+
 ## 1. The actual quantities
 
 Write `L_J = A_J / D_J` for the established rational Euler lower endpoint.
