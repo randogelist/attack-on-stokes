@@ -1,0 +1,35 @@
+{
+  "schema": "native-import-link-v1",
+  "classification": "PREPARED_PENDING_NATIVE_OLEAN_MIRROR",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "langlands-assembly",
+  "umbrella_import": "LanglandsAssembly.NativeImports",
+  "specific_import": "LanglandsAssembly.NativeImports.Universal",
+  "implementation_import": "LanglandsAssembly.SoftATierUniversalClosure",
+  "parameterized": true,
+  "strict_roots": [
+    "LanglandsAssembly.NativeImports.UNIVERSAL_GRAND_FORMAL_PROPERTIES",
+    "LanglandsAssembly.NativeImports.DEDEKIND_TO_UNIVERSAL_GRAND_FORMAL_PROPERTIES",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_UNIVERSAL_RH_PLUS",
+    "LanglandsAssembly.NativeImports.DEDEKIND_TO_UNIVERSAL_RH_PLUS",
+    "LanglandsAssembly.NativeImports.DEDEKIND_TO_UNIVERSAL_AND_GRAND_RH_PLUS"
+  ],
+  "soft_wrappers_not_reexported": [
+    "LanglandsAssembly.SoftATierUniversalClosure.selectedFormalProperties",
+    "LanglandsAssembly.SoftATierUniversalClosure.SOFT_A_TIER_UNIVERSAL_RH_PLUS_CLOSURE",
+    "LanglandsAssembly.SoftATierUniversalClosure.SOFT_A_TIER_THREE_NODE_FORWARD_CLOSURE",
+    "LanglandsAssembly.SoftATierUniversalClosure.SOFT_A_TIER_FORMAL_PROPERTY_CLOSURE"
+  ],
+  "workcheck_target": "+LanglandsAssembly.NativeImports.UniversalWorkCheck:leanArts",
+  "mirror_manifest": "endpoints/native-imports/mirrors/universal-rh.json",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "project_axioms_permitted": false,
+  "native_result_observed": false,
+  "source_free_mirror_observed": false,
+  "final_certification": false
+}
