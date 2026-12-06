@@ -11,6 +11,19 @@ equivalence-chain and QQRH notes. The odd-zeta irrationality conclusion
 and the additional QQRH assertions remain separate consequences or inputs.
 No inhabitant of the conjecture is asserted.
 
+The selected main implication is the uniform statement
+\[
+\boxed{
+\texttt{CONJECTURE\_ZETA\_ODD}
+\Longrightarrow
+\forall k\ge1,\ \zeta(2k+1)\notin\mathbb Q.
+}
+\]
+The prepared [uniform structural closure](calibration/CONJECTURE_ZETA_ODD_UNIFORM_CLOSURE.md)
+constructs the analytic providers internally. Its public implication has
+no caller-supplied structural argument. Matching native evidence for this
+stronger signature remains separate from the earlier provider-parameterized pass.
+
 ## 1. Frozen mathematical statement
 
 Let \(\rho_{k,J,n}\in\mathbb Q\) be the canonical rational roots defined
@@ -229,38 +242,39 @@ The following receiver statements are attached to the named anchor:
 | Finite diagonal batch certificates | None |
 | Uniform score saturation | Nonnegative canonical costs |
 | Cofinal arithmetic QQRH slopes at every odd weight | Positive canonical costs |
-| Irrationality of every actual odd zeta value | All-weight positive errors and half-contraction |
+| Irrationality of every actual odd zeta value | No additional caller argument in the prepared uniform closure; actual all-weight structure is constructed internally |
 | Irrationality of actual \(\zeta(7)\) | No additional caller argument; uses the existing seventh-zeta providers through the exact specialization |
 | QQRH on the actual seventh-zeta arithmetic grid iff all-slope QQRH | The named anchor is assumed; sampled QQRH truth remains a separate assertion |
 | Uniform QQRH-certified admission iff the anchor and all-slope QQRH | Positive canonical costs |
 
-The all-weight structural receiver is explicitly
+The selected all-weight public receiver is now
 \[
 \boxed{
 \texttt{CONJECTURE\_ZETA\_ODD}
-\land\text{canonical positive errors and half-contraction}
 \Longrightarrow
 \forall k\ge1,\ \zeta(2k+1)\notin\mathbb Q.
 }
 \]
-The existing on-paper moment argument supplies the uniform mathematical
-structure. Its full all-weight Lean construction remains separate from
-the newly frozen arithmetic statement. In the new source it is exposed
-as ConjectureZetaOdd.StructuralProviders, with two fields:
+The prepared all-weight moment and variational constructions supply
+ConjectureZetaOdd.StructuralProviders internally through
+OddZetaUniformStructuralClosure.canonicalStructuralProviders. The record
+still has the same two fields:
 
 - PositiveErrors for the canonical family at every \(k\ge1\).
 - HalfContraction for that same family at every \(k\ge1\).
 
-Neither field is part of CONJECTURE_ZETA_ODD.
+Neither field is part of CONJECTURE_ZETA_ODD or an additional research
+axiom. The older generic receiver retains its explicit-provider interface;
+the new selected public receiver consumes the constructed canonical record.
 
-The concrete seventh-zeta receiver has the smaller signature
+The concrete seventh-zeta specialization has the signature
 \[
 \boxed{
 \texttt{CONJECTURE\_ZETA\_ODD}
 \Longrightarrow \zeta(7)\notin\mathbb Q,
 }
 \]
-because its existing source providers can already be reused.
+by specializing the same uniform implication at k=3.
 This is a conditional source theorem, not a proof of the conjecture.
 
 ## 6. QQRH and the previously derived scalar are preserved
@@ -321,8 +335,13 @@ Its source layers are:
 4. [ConjectureZetaOddConsequences.lean](OddZetaConditional/ConjectureZetaOddConsequences.lean):
    integer/score/slope equivalences, irrationality receivers, and QQRH extensions.
 
-The next mathematical construction is the all-weight structural provider
-for this fixed family. The genuinely open arithmetic target remains the
+The all-weight structural source layers are
+[OddZetaEulerStructure.lean](OddZetaConditional/OddZetaEulerStructure.lean),
+[OddZetaEulerAnalytic.lean](OddZetaConditional/OddZetaEulerAnalytic.lean),
+[OddZetaEulerMomentConstruction.lean](OddZetaConditional/OddZetaEulerMomentConstruction.lean),
+and [OddZetaUniformStructuralClosure.lean](OddZetaConditional/OddZetaUniformStructuralClosure.lean).
+Their exact native outcome must be read from matching source-bound evidence.
+The open arithmetic target remains the
 cofinal integer check in (CZO), now equivalently the finite tables
 \((Batch_N)\). The QQRH comparison is an additional route and retains its
 own hypotheses.
@@ -367,10 +386,10 @@ AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd :
 ```
 
 The declaration inhabits the frozen proposition without changing its
-definition. Its seventh-zeta irrationality theorem has no caller argument
-because the existing seventh-weight structural providers are reused.
-The all-odd irrationality theorem retains
-`ConjectureZetaOdd.StructuralProviders` as an explicit argument.
+definition. The selected all-odd irrationality theorem now has no
+structural-provider caller argument: the uniform construction supplies it
+internally. The seventh-zeta theorem is a specialization of the same
+uniform implication.
 No additional structural, QQRH, or RH axiom is introduced.
 
 The native work target is

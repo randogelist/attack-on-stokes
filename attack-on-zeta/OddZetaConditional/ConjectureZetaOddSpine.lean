@@ -1,5 +1,6 @@
 import OddZetaConditional.ConjectureZetaOddCertificates
 import OddZetaConditional.ConjectureZetaOddConsequences
+import OddZetaConditional.OddZetaUniformStructuralClosure
 
 /-!
 # One import root for CONJECTURE_ZETA_ODD

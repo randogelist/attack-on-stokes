@@ -8,9 +8,11 @@ of AttackOnZeta.CONJECTURE_ZETA_ODD. The frozen proposition and its canonical
 Euler--Hankel family are unchanged. Importing the ordinary conjecture or
 consequence modules does not import this axiom-input module.
 
-The seventh-zeta endpoint uses the existing concrete structural providers.
-Uniform score, slope, and irrationality endpoints retain StructuralProviders
-as an explicit argument. No structural, QQRH, or RH axiom is introduced.
+The main all-odd irrationality endpoint uses the constructed uniform
+structural providers internally. Its seventh-zeta specialization follows
+from the same uniform implication. No structural, QQRH, or RH axiom is
+introduced. The existing score and slope adapters retain their
+explicit-provider interfaces.
 
 PREPARED_SOURCE: file preparation and static inspection only. The companion
 WorkCheck target is intended for the explicitly assigned remote native worker.
@@ -49,8 +51,8 @@ theorem DIAGONAL_CERTIFICATES : ConjectureZetaOddCertificates.DiagonalCertificat
 
 /-- Actual seventh-zeta irrationality, with the research axiom as its input. -/
 theorem ZETA7_IRRATIONAL : Irrational (oddZeta 3) :=
-  ConjectureZetaOddConsequences.ZETA7_IRRATIONAL_OF_CONJECTURE_ZETA_ODD
-    conjectureZetaOdd
+  CONJECTURE_ZETA_ODD_IMPLIES_ALL_ODD_ZETA_IRRATIONAL
+    conjectureZetaOdd 3 (by omega)
 
 /-- The uniform score conclusion retains the full structural package explicitly. -/
 theorem UNIFORM_SCORE_SATURATION
@@ -70,11 +72,9 @@ theorem UNIFORM_COFINAL_ARITHMETIC_SLOPES
       ConjectureZetaOdd.StructuralProviders.cost_pos hstruct k hk J n)).mp
     conjectureZetaOdd
 
-/-- All-odd irrationality remains a theorem with an explicit analytic provider. -/
-theorem ALL_ODD_ZETA_IRRATIONAL
-    (hstruct : ConjectureZetaOdd.StructuralProviders) :
+/-- The constructed uniform structure leaves only the explicit conjecture axiom. -/
+theorem ALL_ODD_ZETA_IRRATIONAL :
     ∀ k : ℕ, 1 ≤ k → Irrational (oddZeta k) :=
-  ConjectureZetaOddConsequences.ALL_ODD_ZETA_IRRATIONAL_OF_CONJECTURE_ZETA_ODD
-    hstruct conjectureZetaOdd
+  CONJECTURE_ZETA_ODD_IMPLIES_ALL_ODD_ZETA_IRRATIONAL conjectureZetaOdd
 
 end AttackOnZeta.ConjectureZetaOddAxiomInput

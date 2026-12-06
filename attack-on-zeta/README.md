@@ -16,13 +16,16 @@ specialization to the existing zeta(7) roots.
 
 The [single import spine](OddZetaConditional/ConjectureZetaOddSpine.lean)
 collects the canonical definitions, finite certificate checks, and
-conditional irrationality and QQRH receivers. The all-odd irrationality
-receiver retains explicit positive-error and half-contraction providers;
-the zeta(7) receiver uses the existing seventh-weight providers. QQRH
-remains an additional condition in combined conclusions.
+conditional irrationality and QQRH receivers. The prepared
+[uniform structural closure](calibration/CONJECTURE_ZETA_ODD_UNIFORM_CLOSURE.md)
+derives the actual positive-error and half-contraction providers at every
+odd weight. Its public all-odd irrationality implication takes only
+`CONJECTURE_ZETA_ODD`. QQRH remains an additional condition in combined conclusions.
 
-These newly added anchor modules are prepared source with static review.
-No native work pass or final certification is claimed for this addition.
+The earlier axiom-input target passed at source `0e519f1` with an explicit
+structural-provider argument in its all-odd endpoint. The strengthened
+uniform signature and its new analytic construction require their own
+matching native evidence; that earlier pass does not verify the new source.
 
 The separate [axiom-input work target](OddZetaConditional/ConjectureZetaOddAxiomInputWorkCheck.lean)
 uses one explicit assumption of the frozen conjecture. It is assigned to
