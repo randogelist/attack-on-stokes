@@ -32,9 +32,11 @@ at zeta(7) is a separate analytic identity.
 The finite constructors in AffineMomentDeterminant.lean implement exactly
 these rational formulas. They are defined on all inputs; PoleHypotheses
 records positivity and injectivity for the intended rational-function
-interpretation. The current Lean source proves degree, coefficient and
-evaluation identities for the constructed matrix. The partial-fraction
-and Vandermonde arguments below are paper proofs, not native Lean results.
+interpretation. The prepared Lean source proves degree, coefficient and
+evaluation identities for the constructed matrix. Independent edges E07
+and E08 now supply the exact Lagrange and residue-Vandermonde identities;
+bridges B07 and B08 identify them with this construction. These source
+proofs have not been promoted to native work passes or final certification.
 
 ## 2. The finite partial-fraction identity
 
@@ -79,6 +81,15 @@ b_n=\sum_jr_{n,j}j_j^6.
 \]
 
 In particular mu_X(Wt^n/D)=a_n+b_nX.
+
+`LagrangeRemainder.eq_divByMonic_mul_add_sum` proves the generic cleared
+identity from monic division and interpolation. The bridge
+`PartialFractionBridge.cleared_partial_fraction_identity` identifies its
+nodes, node polynomial, cofactor denominators and residues with the
+constructor's exact definitions. Its `partial_fraction_eval` endpoint
+also proves the rational pointwise formula, assuming explicitly that
+every denominator at the evaluation point is nonzero. The bridge does
+not assume a partial-fraction decomposition.
 
 ## 3. The explicit rational determinant
 
@@ -151,9 +162,20 @@ with even r and every a<j_j, all W(-j_j^2) are positive. Therefore
 \]
 
 This is the project's existing leading-magnitude formula with its sign
-and finite hypotheses made explicit. The prepared E06 source exposes
-coefficient h = det B and the consequences of det B nonzero; the explicit
-Vandermonde cancellation still needs its own native formal bridge.
+and finite hypotheses made explicit. The prepared E08 source proves the
+weighted-Hankel factorization and the complete signed cancellation.
+`LeadingCoefficientBridge.slopeMatrix_eq_residueWeightedHankel` connects
+that edge to E06, and `momentDeterminant_leadingCoeff_product` derives the
+actual leading coefficient. The bridge proves slope nonsingularity from
+pole positivity and numerator nonvanishing rather than receiving it as
+an assumption. For the prescribed weight polynomial, finite separation
+of its natural roots and the poles proves the required nonvanishing.
+The source also gives its complete absolute leading-coefficient product,
+with absolute differences, for arbitrary natural multiplicity.
+
+The finite identities include h=0. In that case the determinant and
+empty products are one, and its natural degree is zero. Native execution
+and certification remain separate evidence gates for every module.
 
 ## 5. Canonical coefficient-denominator normalization
 
@@ -235,8 +257,9 @@ identity. Their analytic and cofinal budget hypotheses remain separate.
 
 The finite algebra constructs the rational moment determinant, identifies
 its coefficients, and produces its canonical integer normalization.
-The prepared Lean edges formalize the constructor's finite determinant
-identities and the exact denominator-clearing construction.
+The prepared Lean edges and bridges provide full proof bodies for the
+constructor's finite determinant identities, exact partial fractions,
+Vandermonde leading coefficient, and denominator-clearing construction.
 
 The following do not follow from these algebraic identities alone:
 
@@ -259,5 +282,16 @@ and the concrete arithmetic analysis in
 The degree and coefficient APIs are in pinned
 [Mathlib/LinearAlgebra/Matrix/Polynomial.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/LinearAlgebra/Matrix/Polynomial.lean).
 
+The interpolation and finite-product inputs are in pinned
+[Lagrange.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/LinearAlgebra/Lagrange.lean),
+[Vandermonde.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/LinearAlgebra/Vandermonde.lean),
+and [LocallyFinite.lean](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Algebra/Order/BigOperators/Group/LocallyFinite.lean).
+
+[Signed atomic positivity](SIGNED_ATOMIC_POSITIVITY.md) develops the
+resulting finite Gram-pencil structure and the separate fixed-family
+all-orders positivity theorem on paper. Its analytic conclusions are
+not native Lean results from the finite algebra modules.
+
 All new derivations here are symbolic. No assistant-local Lean, Lake, kernel,
 numerical pilot, explicit hashing, or CI state polling was used.
+

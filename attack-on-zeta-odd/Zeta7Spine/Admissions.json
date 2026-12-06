@@ -108,6 +108,34 @@
       "result": "UNKNOWN",
       "source_readback": "EXACT",
       "request_readback": "EXACT"
+    },
+    {
+      "id": "zeta7-spine-e07-f3324a4b-w01-r1",
+      "edge": "E07",
+      "module": "LagrangeRemainder",
+      "source": "f3324a4b6c5bae73df241a6316e6d0dbeb100f3e",
+      "target": "+Zeta7Spine.LagrangeRemainder:leanArts",
+      "worker": "leaner-e-01",
+      "scheduler_commit": "7988f613b39a85200415128932f2b7b4cb52bf13",
+      "state": "SUBMITTED",
+      "execution": "UNKNOWN",
+      "result": "UNKNOWN",
+      "source_readback": "EXACT",
+      "request_readback": "EXACT"
+    },
+    {
+      "id": "zeta7-spine-e08-f3324a4b-w02-r1",
+      "edge": "E08",
+      "module": "WeightedVandermonde",
+      "source": "f3324a4b6c5bae73df241a6316e6d0dbeb100f3e",
+      "target": "+Zeta7Spine.WeightedVandermonde:leanArts",
+      "worker": "leaner-e-02",
+      "scheduler_commit": "7988f613b39a85200415128932f2b7b4cb52bf13",
+      "state": "SUBMITTED",
+      "execution": "UNKNOWN",
+      "result": "UNKNOWN",
+      "source_readback": "EXACT",
+      "request_readback": "EXACT"
     }
   ],
   "bridges": [
@@ -280,6 +308,62 @@
         "source_readback": "EXACT",
         "request_readback": "EXACT"
       }
+    },
+    {
+      "id": "B07",
+      "module": "PartialFractionBridge",
+      "prerequisites": [
+        "E06",
+        "E07"
+      ],
+      "state": "SOURCE_BUILT_PUBLISHED_EXACT_READBACK",
+      "native_result": "UNKNOWN",
+      "prerequisite_source_commit": "f3324a4b6c5bae73df241a6316e6d0dbeb100f3e",
+      "prerequisite_source_gate": "ALL_ENDPOINTS_EXACT_READBACK_AND_EDGE_PAIR_SUBMITTED_BEFORE_CONSTRUCTION",
+      "source_commit": "1bd448829a56a509fc2af93fe10f773b0be406ee",
+      "marker": "!=!",
+      "request": {
+        "id": "zeta7-spine-b07-1bd44882-w01-r1",
+        "bridge": "B07",
+        "module": "PartialFractionBridge",
+        "source": "1bd448829a56a509fc2af93fe10f773b0be406ee",
+        "target": "+Zeta7Spine.PartialFractionBridge:leanArts",
+        "worker": "leaner-e-01",
+        "scheduler_commit": "20a10ec6256c06773a6822881ef44116b506ec7f",
+        "state": "SUBMITTED",
+        "execution": "UNKNOWN",
+        "result": "UNKNOWN",
+        "source_readback": "EXACT",
+        "request_readback": "EXACT"
+      }
+    },
+    {
+      "id": "B08",
+      "module": "LeadingCoefficientBridge",
+      "prerequisites": [
+        "E06",
+        "E08"
+      ],
+      "state": "SOURCE_BUILT_PUBLISHED_EXACT_READBACK",
+      "native_result": "UNKNOWN",
+      "prerequisite_source_commit": "f3324a4b6c5bae73df241a6316e6d0dbeb100f3e",
+      "prerequisite_source_gate": "ALL_ENDPOINTS_EXACT_READBACK_AND_EDGE_PAIR_SUBMITTED_BEFORE_CONSTRUCTION",
+      "source_commit": "1bd448829a56a509fc2af93fe10f773b0be406ee",
+      "marker": "!=!",
+      "request": {
+        "id": "zeta7-spine-b08-1bd44882-w02-r1",
+        "bridge": "B08",
+        "module": "LeadingCoefficientBridge",
+        "source": "1bd448829a56a509fc2af93fe10f773b0be406ee",
+        "target": "+Zeta7Spine.LeadingCoefficientBridge:leanArts",
+        "worker": "leaner-e-02",
+        "scheduler_commit": "20a10ec6256c06773a6822881ef44116b506ec7f",
+        "state": "SUBMITTED",
+        "execution": "UNKNOWN",
+        "result": "UNKNOWN",
+        "source_readback": "EXACT",
+        "request_readback": "EXACT"
+      }
     }
   ],
   "open_supplies": [
@@ -293,12 +377,13 @@
     "final_certification": "NOT_ESTABLISHED",
     "database_admission": "NOT_ESTABLISHED",
     "irrationality_of_zeta7": "NOT_ESTABLISHED",
-    "static_inspection": "DECLARED_IMPORTS_AND_FULL_PROOF_BODIES_REVIEWED",
+    "static_inspection": "FULL_PROOF_BODIES_AND_EXACT_PINNED_APIS_REVIEWED; ALL_16_SOURCE_IMPORTS_MATCH; NO_OMITTED_PROOF_TOKENS",
     "source_endpoint_existence": "EXACT_PUBLISHED_READBACK",
     "native_runtime_access": "NO_CONNECTED_AUTHENTICATED_ASSISTANT_ENDPOINT",
     "ci_state_reads": 0,
     "assistant_local_lean_lake_kernel_execution": 0,
-    "explicit_hash_operations": 0
+    "explicit_hash_operations": 0,
+    "paper_uniqueness": "FIXED_FAMILY_PAPER_THEOREM; NOT_NATIVE_FORMAL_EVIDENCE"
   },
   "submission_pairs": [
     {
@@ -378,52 +463,44 @@
         "zeta7-spine-b05-85e00d8c-w01-r1",
         "zeta7-spine-b06-85e00d8c-w02-r1"
       ]
+    },
+    {
+      "pair": 7,
+      "kind": "EDGES",
+      "nodes": [
+        "E07",
+        "E08"
+      ],
+      "scheduler_commit": "7988f613b39a85200415128932f2b7b4cb52bf13",
+      "requests": [
+        "zeta7-spine-e07-f3324a4b-w01-r1",
+        "zeta7-spine-e08-f3324a4b-w02-r1"
+      ]
+    },
+    {
+      "pair": 8,
+      "kind": "BRIDGES",
+      "nodes": [
+        "B07",
+        "B08"
+      ],
+      "scheduler_commit": "20a10ec6256c06773a6822881ef44116b506ec7f",
+      "requests": [
+        "zeta7-spine-b07-1bd44882-w01-r1",
+        "zeta7-spine-b08-1bd44882-w02-r1"
+      ]
     }
   ],
-  "all_modules_source_revision": "85e00d8c686a8217d214bf539f8f79eeba077fe1",
+  "all_modules_source_revision": "1bd448829a56a509fc2af93fe10f773b0be406ee",
   "static_import_graph": [
     {
-      "module": "PolynomialLattice",
+      "module": "AffineMomentDeterminant",
       "local_imports": [],
       "static_match": true
     },
     {
-      "module": "QuadraticDecay",
+      "module": "CanonicalNormalization",
       "local_imports": [],
-      "static_match": true
-    },
-    {
-      "module": "FactorBudget",
-      "local_imports": [],
-      "static_match": true
-    },
-    {
-      "module": "SquareBudget",
-      "local_imports": [],
-      "static_match": true
-    },
-    {
-      "module": "PolynomialBridge",
-      "local_imports": [
-        "PolynomialLattice",
-        "QuadraticDecay"
-      ],
-      "static_match": true
-    },
-    {
-      "module": "SquareBudgetBridge",
-      "local_imports": [
-        "FactorBudget",
-        "SquareBudget"
-      ],
-      "static_match": true
-    },
-    {
-      "module": "ZetaSevenBridge",
-      "local_imports": [
-        "PolynomialBridge",
-        "SquareBudgetBridge"
-      ],
       "static_match": true
     },
     {
@@ -435,13 +512,30 @@
       "static_match": true
     },
     {
-      "module": "CanonicalNormalization",
+      "module": "FactorBudget",
       "local_imports": [],
       "static_match": true
     },
     {
-      "module": "AffineMomentDeterminant",
+      "module": "LagrangeRemainder",
       "local_imports": [],
+      "static_match": true
+    },
+    {
+      "module": "LeadingCoefficientBridge",
+      "local_imports": [
+        "AffineMomentDeterminant",
+        "WeightedVandermonde"
+      ],
+      "static_match": true
+    },
+    {
+      "module": "NormalizedCofinalBridge",
+      "local_imports": [
+        "CanonicalNormalization",
+        "AffineMomentDeterminant",
+        "ZetaSevenBridge"
+      ],
       "static_match": true
     },
     {
@@ -454,11 +548,54 @@
       "static_match": true
     },
     {
-      "module": "NormalizedCofinalBridge",
+      "module": "PartialFractionBridge",
       "local_imports": [
-        "CanonicalNormalization",
         "AffineMomentDeterminant",
-        "ZetaSevenBridge"
+        "LagrangeRemainder"
+      ],
+      "static_match": true
+    },
+    {
+      "module": "PolynomialBridge",
+      "local_imports": [
+        "PolynomialLattice",
+        "QuadraticDecay"
+      ],
+      "static_match": true
+    },
+    {
+      "module": "PolynomialLattice",
+      "local_imports": [],
+      "static_match": true
+    },
+    {
+      "module": "QuadraticDecay",
+      "local_imports": [],
+      "static_match": true
+    },
+    {
+      "module": "SquareBudget",
+      "local_imports": [],
+      "static_match": true
+    },
+    {
+      "module": "SquareBudgetBridge",
+      "local_imports": [
+        "FactorBudget",
+        "SquareBudget"
+      ],
+      "static_match": true
+    },
+    {
+      "module": "WeightedVandermonde",
+      "local_imports": [],
+      "static_match": true
+    },
+    {
+      "module": "ZetaSevenBridge",
+      "local_imports": [
+        "PolynomialBridge",
+        "SquareBudgetBridge"
       ],
       "static_match": true
     }
@@ -472,12 +609,27 @@
       "edge_loop_completed": true,
       "bridge_loop_completed": true,
       "bridge_source": "85e00d8c686a8217d214bf539f8f79eeba077fe1"
+    },
+    {
+      "batch": 3,
+      "scope": "Derive exact partial fractions and leading coefficient for the constructed moments; analyze fixed-family signed-atomic positivity and rational witnesses",
+      "edge_source": "f3324a4b6c5bae73df241a6316e6d0dbeb100f3e",
+      "edge_loop_completed": true,
+      "bridge_source": "1bd448829a56a509fc2af93fe10f773b0be406ee",
+      "bridge_loop_completed": true,
+      "source_markers": [
+        "B07 !=!",
+        "B08 !=!"
+      ],
+      "native_results": "UNKNOWN"
     }
   ],
   "constructed_supplies": [
     "Explicit rational affine moment polynomial and its degree/evaluation identities",
     "Exact least coefficient-denominator LCM and its integer polynomial",
-    "Absolute-leading-coefficient normalization preserving positive evaluations"
+    "Absolute-leading-coefficient normalization preserving positive evaluations",
+    "Exact monic-division/Lagrange partial fractions, including explicit rational pointwise denominator conditions",
+    "Complete signed Vandermonde cancellation, exact degree, and leading magnitude from finite node separation"
   ],
   "paper_derivations": [
     {
@@ -491,6 +643,19 @@
       "source_commit": "85e00d8c686a8217d214bf539f8f79eeba077fe1",
       "scope": "Primitive normalization, exact gcd certificate and required growing-prime content-recovery rate",
       "evidence": "PAPER_DERIVATION_AND_INDEPENDENT_REVIEW"
+    },
+    {
+      "path": "Zeta7Spine/SIGNED_ATOMIC_POSITIVITY.md",
+      "source_revision_binding": "Containing commit of this ledger",
+      "scope": "Fixed-family signed atomic and Christoffel identities, real-root geometry, all-orders Stieltjes uniqueness, convergent positivity intervals and finite rational exclusion certificates",
+      "evidence": "PAPER_DERIVATION_AND_INDEPENDENT_REVIEW",
+      "formalized": false
+    },
+    {
+      "path": "Zeta7Spine/MOMENT_POLYNOMIAL_CONSTRUCTION.md",
+      "source_revision_binding": "Containing commit of this ledger",
+      "scope": "Updated finite-algebra source boundary after E07/E08/B07/B08",
+      "evidence": "PAPER_DERIVATION_AND_STATIC_SOURCE_REVIEW"
     }
   ]
 }

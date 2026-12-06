@@ -3,11 +3,13 @@
 Branch: main  
 Target: B-Tier
 
-The initial batch implements dual concurrent intermediate submission: distinct
-modules are paired on workers 01 and 02 in one scheduler push. All four edges
-were published, read back, and submitted before bridge construction began.
-Every bridge was constructed only after its prerequisite source endpoints
-existed at an exact published revision.
+The spine implements dual concurrent intermediate submission: distinct
+modules are paired on workers 01 and 02 in one scheduler push. Within each
+dependency batch, all selected edges are published, read back, and submitted
+before bridge construction begins. Every bridge is constructed only after
+all its prerequisite source endpoints exist at an exact published revision.
+The current record contains eight edges, eight bridges and sixteen immutable
+requests across eight same-push pairs. Native execution/results are UNKNOWN.
 
 ## Dependency graph
 
@@ -146,3 +148,69 @@ All native result states are retained in the ledger without promotion.
 Continuation pair 5 submits E05/E06 together; pair 6 submits B05/B06 together.
 All twelve immutable publications are acknowledged and read back. Native
 execution/results remain UNKNOWN for this recorded batch.
+
+
+## Continuation: derive the finite identities
+
+The third dependency batch publishes and submits the two independent edges
+before constructing either bridge:
+
+| Node | Module | Proved source endpoint |
+|---|---|---|
+| E07 | LagrangeRemainder | Exact monic-division remainder and residue-cofactor identity; explicit node denominator nonzero |
+| E08 | WeightedVandermonde | Weighted-Hankel factorization, exact signed residue cancellation, nonsingularity |
+| B07 | PartialFractionBridge | Actual constructor's cleared and rational pointwise partial fractions |
+| B08 | LeadingCoefficientBridge | Exact signed top coefficient, degree and leading coefficient; separated weight-polynomial magnitude |
+
+```mermaid
+flowchart TD
+  E07["E07 Lagrange remainder"] --> B07["B07 Actual partial fractions"]
+  E06["E06 Actual moment determinant"] --> B07
+  E06 --> B08["B08 Actual leading coefficient"]
+  E08["E08 Weighted Vandermonde"] --> B08
+```
+
+E07/E08 are published at `f3324a4b6c5bae73df241a6316e6d0dbeb100f3e`. E06/E07/E08 were
+read back exactly there, and both edge requests were acknowledged, before
+B07 or B08 was constructed. The bridges are published at `1bd448829a56a509fc2af93fe10f773b0be406ee`.
+Every new source file and request was read back exactly.
+
+- `B07 !=!` — SOURCE BUILT, PUBLISHED, EXACT READBACK.
+- `B08 !=!` — SOURCE BUILT, PUBLISHED, EXACT READBACK.
+
+Pair 7 submits E07/E08 together at scheduler revision
+`7988f613b39a85200415128932f2b7b4cb52bf13`; pair 8 submits B07/B08
+together at `20a10ec6256c06773a6822881ef44116b506ec7f`.
+No queue, running, terminal, native pass, or certification state is inferred.
+
+The partial-fraction bridge does not receive a decomposition as a premise.
+The leading-coefficient bridge does not receive a nonsingular slope matrix
+as a premise: positive distinct poles and numerator nonvanishing prove it.
+For the prescribed weight polynomial, finite separation supplies that
+nonvanishing. All finite algebra includes the zero-dimensional case.
+
+### New paper result and rational seed interface
+
+[Signed atomic positivity](SIGNED_ATOMIC_POSITIVITY.md) proves that, for fixed
+admissible W and D with a nonzero parameter perturbation, joint positivity
+of every ordinary and shifted moment matrix identifies X=zeta(7) uniquely.
+The proof transfers a square-root exponential moment to a hypothetical
+Stieltjes representing measure, then obtains a Fourier/cosh contradiction
+unless X is the actual zeta value. The associated finite positivity intervals
+are nested, become compact, and shrink to that value. Their endpoints have
+algebraic degree at most the fixed number of active poles.
+
+A finite rational exclusion certificate is a nonzero rational polynomial p,
+a rational q and epsilon in {0,1} for which
+`mu_q(W*t^epsilon*p^2/D) <= 0`. The actual positive integral then proves
+q != zeta(7). Every unequal rational q has a strict negative integer-polynomial
+certificate, but this completeness statement does not prove that every
+rational q is unequal. The one-pole symbolic example q=1, W=1, D=t+4, p=1
+has value -5/12. Both constant tests also give an explicit enclosure of
+width 7/(12*j^8).
+
+These are paper derivations. The increasing matrix dimension holds W,D
+fixed and supplies no uniform height/content bound for the original growing
+family. Formal positive-integral identification and the actual cofinal
+small-prime budget remain open. No assistant-local execution or CI-state
+polling was performed.
