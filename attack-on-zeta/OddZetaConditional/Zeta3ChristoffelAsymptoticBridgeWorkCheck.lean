@@ -1,0 +1,16 @@
+import OddZetaConditional.Zeta3ChristoffelAsymptoticBridge
+
+/-!
+Assigned-worker intermediate work-check for the actual Christoffel
+asymptotic bridge. Its finite and asymptotic prerequisites have matching
+dual native work-check passes. No local execution was performed.
+-/
+
+#check AttackOnZeta.Zeta3ChristoffelAsymptoticBridge.actualKernel_eq_inverse_error
+#print axioms AttackOnZeta.Zeta3ChristoffelAsymptoticBridge.actualKernel_eq_inverse_error
+
+#check AttackOnZeta.Zeta3ChristoffelAsymptoticBridge.actualKernel_normalized
+#print axioms AttackOnZeta.Zeta3ChristoffelAsymptoticBridge.actualKernel_normalized
+
+#check AttackOnZeta.Zeta3ChristoffelAsymptoticBridge.actualKernel_normalized_tendsto
+#print axioms AttackOnZeta.Zeta3ChristoffelAsymptoticBridge.actualKernel_normalized_tendsto

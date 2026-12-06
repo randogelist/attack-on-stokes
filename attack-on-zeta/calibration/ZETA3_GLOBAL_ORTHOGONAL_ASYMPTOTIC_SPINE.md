@@ -12,6 +12,15 @@ Those existing sources have native work-check evidence recorded by the
 parent workflow. The new global identifications and asymptotic chain
 below are **paper-derived**, not newly admitted Lean theorems.
 
+Native coverage update: the quantitative normalized-error edge and the
+limit n^4*(zeta(3)-r_n)->1 now have dual native evidence at
+`29a745fa6e566500739f54168bb78cd4c0466b29`; see
+`ZETA3_ASYMPTOTIC_BRIDGES_DUAL_NATIVE_PASS.json`. The finite inverse-matrix
+identity is separately admitted in the edge receipt. The measure-level
+identifications, exterior estimates, determinant scales, and height
+consequences below remain paper-derived unless explicitly listed in
+that native evidence.
+
 One optional endpoint profile is explicitly identified as an application
 of a sourced theorem. No full higher-order expansion, irrationality
 claim, or reduced-denominator theorem is asserted.

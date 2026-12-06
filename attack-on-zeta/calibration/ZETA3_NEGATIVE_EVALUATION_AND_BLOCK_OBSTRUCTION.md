@@ -16,11 +16,11 @@ or cofinal certificate is used.
 
 Artifacts:
 
-- [Exact arithmetic script](zeta3_eta_reflection_probe.py)
-- [Complete exact outputs, orders 1–10](zeta3_eta_reflection_exact_results.jsonl)
+- [Exact arithmetic script](tools/zeta3_eta_reflection_probe.py)
+- [Complete exact outputs, orders 1–10](ZETA3_ETA_REFLECTION_EXACT_RESULTS.jsonl)
 
 The script imports the finite annihilator solve from
-[zeta3_square_energy_probe.py](zeta3_square_energy_probe.py).
+[zeta3_square_energy_probe.py](tools/zeta3_square_energy_probe.py).
 It evaluates no numerical zeta value and invokes no Lean executable.
 
 ## 1. The input polynomial and moment functional

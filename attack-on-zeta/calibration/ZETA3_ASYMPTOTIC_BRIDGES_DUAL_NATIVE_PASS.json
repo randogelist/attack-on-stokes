@@ -1,0 +1,263 @@
+{
+  "schema": "zeta3-asymptotic-bridges-dual-native-pass-v1",
+  "classification": "DUAL_NATIVE_INTERMEDIATE_BRIDGE_WORK_PASS",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "29a745fa6e566500739f54168bb78cd4c0466b29",
+  "scheduler_commit": "e893db22b151fd5c452c7c3a7036566586364943",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3AsymptoticBridgesWorkCheck:leanArts",
+  "run_id": 47659734140,
+  "attempt": 1,
+  "lean": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "prerequisite_edges_source": "eb5d89e1f9e5a1e9c5839eae8377284dda61b26d",
+  "prerequisite_receipt": "ZETA3_ASYMPTOTIC_EDGES_DUAL_NATIVE_PASS.json",
+  "observations": [
+    {
+      "slot": "03",
+      "job_id": 146114345646,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47659734140",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-asym-bridges-29a745fa-e03-r2",
+        "runner_name": "Leaner-03",
+        "slot": "03",
+        "source_commit": "29a745fa6e566500739f54168bb78cd4c0466b29",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3AsymptoticBridgesWorkCheck:leanArts",
+        "utc": "2026-12-06T14:16:51.228155+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3AsymptoticBridge.scaledError_tendsto",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AsymptoticBridge.actual_error_tendsto_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AsymptoticBridge.determinantRoot_tendsto",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Rat.add_den_dvd_lcm",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Rat.inv_natCast_den_of_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3CompensationBridge.upperCompensated_scaled_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3CompensationBridge.upperCompensated_error_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3CompensationBridge.upperCompensated_den_dvd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3CompensationBridge.upperCompensated_spec",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "2026-12-06T14:16:42.9635892Z ✔ [3696/3700] Built OddZetaConditional.Zeta3AsymptoticBridge (29s)",
+        "2026-12-06T14:16:43.2715809Z ⚠ [3697/3700] Built OddZetaConditional.Zeta3CompensationBridge (29s)",
+        "2026-12-06T14:16:48.8336703Z ℹ [3698/3700] Built OddZetaConditional.Zeta3AsymptoticBridgeWorkCheck (5.8s)",
+        "2026-12-06T14:16:48.8674644Z ℹ [3699/3700] Built OddZetaConditional.Zeta3CompensationBridgeWorkCheck (5.5s)",
+        "2026-12-06T14:16:51.1204794Z ✔ [3700/3700] Built OddZetaConditional.Zeta3AsymptoticBridgesWorkCheck (2.2s)"
+      ]
+    },
+    {
+      "slot": "04",
+      "job_id": 146114345666,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47659734140",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-asym-bridges-29a745fa-e04-r2",
+        "runner_name": "Leaner-04",
+        "slot": "04",
+        "source_commit": "29a745fa6e566500739f54168bb78cd4c0466b29",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3AsymptoticBridgesWorkCheck:leanArts",
+        "utc": "2026-12-06T14:16:54.129682+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3AsymptoticBridge.scaledError_tendsto",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AsymptoticBridge.actual_error_tendsto_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AsymptoticBridge.determinantRoot_tendsto",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Rat.add_den_dvd_lcm",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "Rat.inv_natCast_den_of_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3CompensationBridge.upperCompensated_scaled_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3CompensationBridge.upperCompensated_error_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3CompensationBridge.upperCompensated_den_dvd",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3CompensationBridge.upperCompensated_spec",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "2026-12-06T14:16:47.0234083Z ✔ [3696/3700] Built OddZetaConditional.Zeta3AsymptoticBridge (31s)",
+        "2026-12-06T14:16:47.1232407Z ⚠ [3697/3700] Built OddZetaConditional.Zeta3CompensationBridge (31s)",
+        "2026-12-06T14:16:51.8739799Z ℹ [3698/3700] Built OddZetaConditional.Zeta3AsymptoticBridgeWorkCheck (4.8s)",
+        "2026-12-06T14:16:51.9741688Z ℹ [3699/3700] Built OddZetaConditional.Zeta3CompensationBridgeWorkCheck (4.8s)",
+        "2026-12-06T14:16:53.9578960Z ✔ [3700/3700] Built OddZetaConditional.Zeta3AsymptoticBridgesWorkCheck (1.8s)"
+      ]
+    }
+  ],
+  "bridges": {
+    "B1": {
+      "module": "Zeta3AsymptoticBridge",
+      "prerequisites": [
+        "E1",
+        "E2"
+      ],
+      "conclusions": [
+        "scaledError tends to one",
+        "actual error tends to zero",
+        "actual rational roots converge to oddZeta1"
+      ]
+    },
+    "B2": {
+      "module": "Zeta3RichardsonBridge",
+      "prerequisites": [
+        "E1",
+        "E3"
+      ],
+      "source_unchanged_from": "3d06daeeaa17d7762eda4a28de8bf359298521c7",
+      "earlier_build_receipt": "ZETA3_ASYMPTOTIC_BRIDGES_NATIVE_R1.json",
+      "conclusions": [
+        "Strict positive corrected rational approximation error <3/(5 n^5)"
+      ]
+    },
+    "B4": {
+      "module": "Zeta3CompensationBridge",
+      "prerequisites": [
+        "E1",
+        "Rat.add_den_dvd_lcm",
+        "Rat.inv_natCast_den_of_pos"
+      ],
+      "conclusions": [
+        "Strict positive upper compensation error <6/n^5",
+        "reduced denominator divides lcm(root.den,n^4)"
+      ]
+    }
+  },
+  "subsequent_bridge_gate": "B3_AND_B5_MAY_BE_CONSTRUCTED_AFTER_THIS_B1_PASS",
+  "arithmetic_cofinality_proved": false,
+  "unconditional_irrationality_proof": false,
+  "final_certification": false,
+  "database_admission": false,
+  "local_Lean_execution": false,
+  "explicit_hashing": false,
+  "ci_polling": false
+}

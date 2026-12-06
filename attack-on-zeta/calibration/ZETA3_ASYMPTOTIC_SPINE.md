@@ -48,10 +48,11 @@ before construction of any new bridge source.
 
 | Bridge | Required edges | Intended exact output | State |
 |---|---|---|---|
-| B1 | E1 and E2 | n^4(zeta(3)-r_n) -> 1, and r_n -> zeta(3) | Prepared after edge pass; native bridge result pending |
-| B2 | E1 and E3 | A rational corrected Richardson sequence s_n with 0 < zeta(3)-s_n < 3/(5 n^5) for every n>=1 | Prepared after edge pass; native bridge result pending |
-| B3 | E4 and B1 | Actual Christoffel reciprocal divided by n^4 tends to one | Not constructed; waits for the exact B1 bridge pass |
-| B4 | E1 and the existing pinned Mathlib rational-denominator theorems | One-root rational compensation u_n=r_n+1/n^4, strict quintic upper error and denominator dividing lcm(den(r_n),n^4) | Prepared after edge pass; native bridge result pending |
+| B1 | E1 and E2 | n^4(zeta(3)-r_n) -> 1, and r_n -> zeta(3) | Dual native bridge pass at 29a745fa; !=! emitted |
+| B2 | E1 and E3 | A rational corrected Richardson sequence s_n with 0 < zeta(3)-s_n < 3/(5 n^5) for every n>=1 | Dual native bridge pass at 29a745fa; !=! emitted |
+| B3 | E4 and B1 | Actual Christoffel reciprocal divided by n^4 tends to one | Prepared after exact E4 and B1 dual passes; native result pending |
+| B5 | B1 and the existing cofinal doubling map argument | n^4(r_(2n)-r_n) tends to 15/16 | Prepared after exact B1 dual pass; native result pending |
+| B4 | E1 and the existing pinned Mathlib rational-denominator theorems | One-root rational compensation u_n=r_n+1/n^4, strict quintic upper error and denominator dividing lcm(den(r_n),n^4) | Dual native bridge pass at 29a745fa; !=! emitted |
 
 B1, B2, and B4 are included in `Zeta3AsymptoticBridgesWorkCheck`.
 B3 is absent until the exact B1 bridge result passes on both workers.
@@ -100,3 +101,33 @@ limit transfer. B4 needed an explicit local denominator rewrite. Those
 two final proof steps are repaired for a fresh immutable submission.
 B2 source remains unchanged; B3 remains unconstructed until B1 passes.
 See `ZETA3_ASYMPTOTIC_BRIDGES_NATIVE_R1.json`.
+
+## First bridge loop accepted
+
+Source `29a745fa6e566500739f54168bb78cd4c0466b29`, run
+`47659734140`, attempt 1; E3 job `146114345646`, E4 job `146114345666`.
+Both exact whole-target builds finished with exit 0. B1 and B4 were newly
+built; B2 retained its unchanged successful source. New reported axiom
+dependencies are exactly `propext`, `Classical.choice`, and `Quot.sound`.
+The B1 and B4 `!=!` signals were emitted, completing this bridge loop.
+Only then was construction of B3 and B5 started. Exact evidence is in
+`ZETA3_ASYMPTOTIC_BRIDGES_DUAL_NATIVE_PASS.json`.
+
+## Remaining arithmetic edge
+
+`ZETA3_GLOBAL_ARITHMETIC_GAP.md` gives the precise open reduced-gcd and
+shifted-residue alternatives. The generic real asymptotics and both
+Christoffel readouts also occur in a fully specified rational polynomial
+countermodel. That countermodel does not have the reciprocal-cube moments.
+An irrationality bridge still lacks a proved edge using those specific
+moments to control cancellation or residues. No completion signal is
+attached to that missing edge.
+
+## Continuing bridge-loop target
+
+`Zeta3StructuralAsymptoticWorkCheck` includes B3 and B5. B3 proves
+K_n=1/(zeta(3)-r_n), where K_n is the actual all-ones inverse moment
+quadratic form, then K_n/n^4 -> 1. B5 proves the exact all-order block
+identity n^4(r_(2n)-r_n)=scaledError(n)-scaledError(2n)/16, then its
+limit 15/16. Both source files were prepared only after B1 passed.
+Their matching native results are still pending in this source revision.

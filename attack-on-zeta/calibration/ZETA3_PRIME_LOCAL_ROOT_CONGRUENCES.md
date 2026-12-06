@@ -332,7 +332,7 @@ no order-818 determinant computation.
 ## 6. Bounded exact checks
 
 The existing raw archive
-`/workspace/scratch/d6f3eca2befb/zeta3_arithmetic_probe.json`
+`ZETA3_EXACT_ROOTS_THROUGH_80.json`
 was read without modification. All checks used exact integers and
 `fractions.Fraction`; no numerical zeta value was supplied.
 
