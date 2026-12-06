@@ -31,3 +31,11 @@ name = "ZetaOddSeed101"
 # Opt-in exact Farey denominator certificate with explicit analytic bounds.
 [[lean_lib]]
 name = "FareyDenominatorCertificate"
+
+# Opt-in elementary positive-series enclosure for zeta(7).
+[[lean_lib]]
+name = "ZetaSevenSeriesBounds"
+
+# Opt-in actual-zeta finite denominator certificate; no analytic provider input.
+[[lean_lib]]
+name = "ZetaSevenFarey"
