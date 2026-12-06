@@ -1,12 +1,12 @@
-import Mathlib
-set_option autoImplicit false
+import LanglandsAssembly.PoissonLelongCore
 
-namespace PoissonLelong
+/-!
+# Legacy donor path sharing the native project declarations
 
-/-- The literal primitive Dirichlet GRH proposition in the open critical strip. -/
-def PrimitiveDirichletGRH : Prop :=
-  ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),
-    χ.IsPrimitive → ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 →
-      DirichletCharacter.LFunction χ ρ = 0 → ρ.re = (1 : ℝ) / 2
+The literal PoissonLelong.PrimitiveDirichletGRH definition is identical to the native provider. This path supplies no inhabitant of that proposition.
 
-end PoissonLelong
+This forwarding path prevents duplicate global declarations when the odd-zeta
+and Langlands project chains are imported together. It adds no axiom and does
+not change the evidence classification of any existing external endpoint.
+Inspected source: 53305836bc92a68b2f8bb0c1341a8a2545462ce8.
+-/

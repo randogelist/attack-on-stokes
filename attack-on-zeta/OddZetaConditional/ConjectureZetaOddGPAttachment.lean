@@ -41,7 +41,7 @@ theorem gpRayScore_le_optimum (gamma t : ℚ) (hgamma : 0 < gamma) :
 
 theorem gpRayScore_optimum (gamma : ℚ) (hgamma : 0 < gamma) :
     gpRayScore gamma (1 / (1 + gamma)) = 1 / (1 + gamma) := by
-  simpa only [sub_self, zero_pow, mul_zero, add_zero] using
+  simpa only [sub_self, pow_two, mul_zero, add_zero] using
     gpRayScore_completion gamma (1 / (1 + gamma)) hgamma
 
 /-- The exact finite arithmetic certificate is equivalent to a rational

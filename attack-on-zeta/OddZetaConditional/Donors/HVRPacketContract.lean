@@ -1,22 +1,12 @@
-import Mathlib
-set_option autoImplicit false
-noncomputable section
-open scoped BigOperators
+import LanglandsAssembly.GrandRHHVRPacketCellReadout
 
-namespace LanglandsAssembly.GrandRHHVRPacketCellReadout
+/-!
+# Legacy donor path sharing the native project declarations
 
-/-! Exact scalar packet definitions copied from GrandRHHVRPacketCellReadout.lean
-at 2ee776e74c45f7ac65e15591e3def12dedebbdbd. No inhabitant of a mixed-conductor packet is admitted here. -/
+The native provider declares the same HVRPacket, hvrPacketVariation, and HVRPacketSubexponential definitions. No mixed packet, cell identification, or subexponential-growth inhabitant is supplied here.
 
-abbrev HVRPacket := ℕ → ℕ → ℂ
-
-def hvrPacketVariation (F : HVRPacket) (d : ℕ) : ℝ :=
-  ∑ j ∈ Finset.range (d + 1), ‖F d j‖
-
-def HVRPacketSubexponential (F : HVRPacket) : Prop :=
-  ∀ ε : ℝ, 0 < ε →
-    ∃ C : ℝ, 0 < C ∧
-      ∀ d : ℕ,
-        hvrPacketVariation F d ≤ C * Real.exp (ε * (d : ℝ))
-
-end LanglandsAssembly.GrandRHHVRPacketCellReadout
+This forwarding path prevents duplicate global declarations when the odd-zeta
+and Langlands project chains are imported together. It adds no axiom and does
+not change the evidence classification of any existing external endpoint.
+Inspected source: 53305836bc92a68b2f8bb0c1341a8a2545462ce8.
+-/

@@ -1,36 +1,21 @@
-import OddZetaConditional.Donors.NativeEndpoints
+import LanglandsAssembly.ATierableAxiomEndpoints
+
+/-!
+# Legacy odd-zeta registry backed by the native project registry
+
+The selected five aliases and five axiom inhabitants retain their original
+fully qualified names through the native provider. They remain explicitly
+assumed project inputs. This module adds no duplicate declaration or axiom.
+
+The odd-zeta batch below is retained because it is a legacy public definition
+specific to this donor path. It projects the same five native inhabitants.
+Inspected native and legacy source: 53305836bc92a68b2f8bb0c1341a8a2545462ce8.
+-/
 
 set_option autoImplicit false
 noncomputable section
 
-namespace LanglandsAssembly
-namespace ATierableAxiomEndpoints
-
-/-! Exact selected endpoint aliases and axiom declarations copied from
-ATierableAxiomEndpoints.lean at 2ee776e74c45f7ac65e15591e3def12dedebbdbd. Unrelated registry fields omitted.
-SOFTCLOSED_ASSUMED: these remain custom axioms, not certified proof supply. -/
-
-/-- Exact copied endpoint type for the QQRH package. -/
-abbrev QQRHEndpoint := QQRHIdentification
-
-/-- Exact copied endpoint type for HVR Bernstein growth. -/
-abbrev HVRBernsteinEndpoint := HVRBernsteinGrowth
-
-/-- Exact copied endpoint type for the positive HVR resolvent. -/
-abbrev HVRResolventEndpoint := HVRPositiveResolvent
-
-/-- Exact copied endpoint type for the principal AHVR construction. -/
-abbrev PrincipalAHVREndpoint := PrincipalAHVR
-
-/-- Exact copied endpoint type for principal AHVRPNT reconstruction. -/
-abbrev PrincipalAHVRPNTEndpoint := PrincipalAHVRPNT
-
-/-- The five copied project endpoint inhabitants, explicitly marked as axioms. -/
-axiom qqrhEndpoint : QQRHEndpoint
-axiom hvrBernsteinEndpoint : HVRBernsteinEndpoint
-axiom hvrResolventEndpoint : HVRResolventEndpoint
-axiom principalAHVREndpoint : PrincipalAHVREndpoint
-axiom principalAHVRPNTEndpoint : PrincipalAHVRPNTEndpoint
+namespace LanglandsAssembly.ATierableAxiomEndpoints
 
 def oddZetaNativeEndpointBatch : NativeEndpointBatch where
   qqrh := qqrhEndpoint
@@ -39,5 +24,4 @@ def oddZetaNativeEndpointBatch : NativeEndpointBatch where
   principalAHVR := principalAHVREndpoint
   principalAHVRPNT := principalAHVRPNTEndpoint
 
-end ATierableAxiomEndpoints
-end LanglandsAssembly
+end LanglandsAssembly.ATierableAxiomEndpoints

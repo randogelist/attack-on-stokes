@@ -471,6 +471,8 @@ The attachment work target was submitted at source
 `5d0c565fac542b2a8f37fa565189eccae09246c8` to assigned worker 1.
 The [request and evidence record](CONJECTURE_ZETA_ODD_PROJECT_LINKS_WORK01.json)
 binds it to [the native-worker job](https://github.com/randogelist/test/actions/runs/47698263855/job/146236201712).
-The scheduler acknowledged the request and reports the job in progress;
-a matching native terminal result was unavailable at this observation.
-The original uniform pass above is independent of this pending check.
+A later request-bound diagnostic read recovered native build exit 1.
+The direct integer-form and primitive-denominator modules built; the target
+stopped on a scalar simplification and duplicate legacy/native donor declarations.
+The matching record preserves those diagnostics and the prepared repairs.
+The original uniform pass above remains independent of this attachment check.

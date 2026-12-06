@@ -1,45 +1,12 @@
-import Mathlib
-
-set_option autoImplicit false
-noncomputable section
-
-namespace LanglandsAssembly
-namespace ATierCayley
+import LanglandsAssembly.ATierCayley
 
 /-!
-# A-Tier Cayley external theorem layer
+# Legacy donor path sharing the native project declarations
 
-This lightweight adapter records the exact public closure-atlas shape from the
-separately compiled Cayley package.  It exposes equivalences only; it does not
-assert any of the four RH-equivalent Cayley criteria.
+The former donor and the native provider had identical source at the inspected revision. Public predicate names and the existing external Cayley atlas axiom are preserved.
+
+This forwarding path prevents duplicate global declarations when the odd-zeta
+and Langlands project chains are imported together. It adds no axiom and does
+not change the evidence classification of any existing external endpoint.
+Inspected source: 53305836bc92a68b2f8bb0c1341a8a2545462ce8.
 -/
-
-axiom GolPhiCayleyZeroLoss : Prop
-axiom ZetaCayleyZeroLoss : Prop
-axiom GolPhiCayleySaturation : Prop
-axiom GolPhiCayleyUnitEnergyPreservation : Prop
-
-axiom CAYLEY_RH_A_TIER_CLOSURE_ATLAS :
-    (GolPhiCayleyZeroLoss ↔ _root_.RiemannHypothesis) ∧
-    (ZetaCayleyZeroLoss ↔ _root_.RiemannHypothesis) ∧
-    (GolPhiCayleySaturation ↔ _root_.RiemannHypothesis) ∧
-    (GolPhiCayleyUnitEnergyPreservation ↔ _root_.RiemannHypothesis)
-
-theorem golPhiZeroLoss_iff_nativeRH :
-    GolPhiCayleyZeroLoss ↔ _root_.RiemannHypothesis :=
-  CAYLEY_RH_A_TIER_CLOSURE_ATLAS.1
-
-theorem zetaZeroLoss_iff_nativeRH :
-    ZetaCayleyZeroLoss ↔ _root_.RiemannHypothesis :=
-  CAYLEY_RH_A_TIER_CLOSURE_ATLAS.2.1
-
-theorem saturation_iff_nativeRH :
-    GolPhiCayleySaturation ↔ _root_.RiemannHypothesis :=
-  CAYLEY_RH_A_TIER_CLOSURE_ATLAS.2.2.1
-
-theorem unitEnergyPreservation_iff_nativeRH :
-    GolPhiCayleyUnitEnergyPreservation ↔ _root_.RiemannHypothesis :=
-  CAYLEY_RH_A_TIER_CLOSURE_ATLAS.2.2.2
-
-end ATierCayley
-end LanglandsAssembly
