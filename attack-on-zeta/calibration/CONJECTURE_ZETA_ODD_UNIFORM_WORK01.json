@@ -1,0 +1,62 @@
+{
+  "schema": "CONJECTURE_ZETA_ODD_UNIFORM_WORK01_V1",
+  "request_id": "czo-uniform-w01-42a9af5999d3-r1",
+  "request": {
+    "repository": "randogelist/attack-on-stokes",
+    "commit": "42a9af5999d3b5adf003f981a67a9e2f2487303c",
+    "package": "attack-on-zeta",
+    "target": "+OddZetaConditional.ConjectureZetaOddAxiomInputWorkCheck:leanArts",
+    "worker": "leaner-e-01"
+  },
+  "source_url": "https://github.com/randogelist/attack-on-stokes/commit/42a9af5999d3b5adf003f981a67a9e2f2487303c",
+  "scheduler": {
+    "repository": "randogelist/test",
+    "branch": "main",
+    "request_commit": "b9fae04cc83641e314e7837b671cf4012ca6346b",
+    "request_path": "requests/czo-uniform-w01-42a9af5999d3-r1.json",
+    "request_url": "https://github.com/randogelist/test/blob/b9fae04cc83641e314e7837b671cf4012ca6346b/requests/czo-uniform-w01-42a9af5999d3-r1.json",
+    "immutable_publication_acknowledged": true,
+    "exact_request_readback": true,
+    "run_id": null,
+    "job_id": null,
+    "job_url": null
+  },
+  "observed_state": "SUBMITTED",
+  "native_state": "UNKNOWN",
+  "terminal_native_evidence": null,
+  "selected_statement": "AttackOnZeta.CONJECTURE_ZETA_ODD → ∀ k : ℕ, 1 ≤ k → Irrational (AttackOnZeta.oddZeta k)",
+  "selected_declaration": "AttackOnZeta.CONJECTURE_ZETA_ODD_IMPLIES_ALL_ODD_ZETA_IRRATIONAL",
+  "axiom_input_declaration": "AttackOnZeta.ConjectureZetaOddAxiomInput.ALL_ODD_ZETA_IRRATIONAL",
+  "axiom_input_signature": "∀ k : ℕ, 1 ≤ k → Irrational (AttackOnZeta.oddZeta k)",
+  "structural_provider_argument": false,
+  "conjecture_definition_changed": false,
+  "only_research_axiom_in_input_module": "AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd",
+  "work_check_guards": [
+    "Typed example of the conjecture-only all-odd implication",
+    "Typed example of the all-odd axiom-input theorem without StructuralProviders",
+    "#print axioms of canonicalStructuralProviders",
+    "#print axioms of the conjecture-only implication",
+    "#print axioms of the axiom-input endpoints"
+  ],
+  "static_source_checks": {
+    "exact_published_readback": true,
+    "no_sorry_or_admit": true,
+    "new_structural_modules_add_no_axioms": true
+  },
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "execution_constraints": {
+    "assigned_worker": "leaner-e-01",
+    "native_environment": "Leaner WSL2 on E:",
+    "assistant_local_lean_execution": false,
+    "github_hosted_lean_execution": false,
+    "github_state_polling": false
+  },
+  "prior_check": {
+    "request_id": "czo-axiom-w01-0e519f146b2d-r2",
+    "source": "0e519f146b2d7b19325e11dd495450392656bcae",
+    "exit_code": 0,
+    "all_odd_endpoint_required_structural_argument": true,
+    "does_not_verify_current_statement": true
+  },
+  "evidence_boundary": "Prepared and published source with an acknowledged immutable worker-1 request. No terminal native evidence for this source has yet been observed. A native work-check pass is not final certification or an unconditional irrationality proof."
+}
