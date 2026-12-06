@@ -1,6 +1,6 @@
 {
   "schema": "zeta3-soft-a-sole-ahvrpnt-source-v1",
-  "classification": "SOFT_A_NATIVISATION_PREPARED_PENDING_NATIVE_CHECK",
+  "classification": "SOFT_A_FINITE_NATIVE_PREPARED_PENDING_NATIVE_CHECK",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "attack-on-zeta",
@@ -93,32 +93,12 @@
       ]
     },
     {
-      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/AHVREnvelope.lean",
-      "lines": 108,
-      "selected_target_dependency": true,
-      "imports": [
-        "Mathlib.NumberTheory.Chebyshev",
-        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
-        "Mathlib.Order.Filter.Defs",
-        "Mathlib.Tactic.Linarith",
-        "Mathlib.Tactic.Ring"
-      ]
-    },
-    {
-      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/AHVRLiteralBridge.lean",
-      "lines": 80,
-      "selected_target_dependency": true,
-      "imports": [
-        "OddZetaConditional.Zeta3Native.AHVREnvelope",
-        "OddZetaConditional.Zeta3Native.ArithmeticInput"
-      ]
-    },
-    {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/ArithmeticCompatibilityWorkCheck.lean",
-      "lines": 39,
+      "lines": 43,
       "selected_target_dependency": false,
       "imports": [
         "OddZetaConditional.Zeta3Framework.NativeArithmetic",
+        "OddZetaConditional.Zeta3Native.BeukersCompatibility",
         "OddZetaConditional.Zeta3Native.SoftAWorkCheck"
       ]
     },
@@ -135,13 +115,23 @@
       ]
     },
     {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/BeukersCompatibility.lean",
+      "lines": 30,
+      "selected_target_dependency": false,
+      "imports": [
+        "OddZetaConditional.Zeta3Native.BeukersSource.Denominator",
+        "OddZetaConditional.Zeta3Native.FiniteArithmetic",
+        "Mathlib.NumberTheory.Chebyshev"
+      ]
+    },
+    {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/BeukersCutout.lean",
-      "lines": 115,
+      "lines": 112,
       "selected_target_dependency": true,
       "imports": [
+        "OddZetaConditional.Zeta3Native.FiniteDenominator",
         "Mathlib.Algebra.Polynomial.Derivative",
         "Mathlib.MeasureTheory.Integral.Prod",
-        "Mathlib.NumberTheory.Chebyshev",
         "Mathlib.NumberTheory.LSeries.RiemannZeta",
         "Mathlib.Tactic.NormNum",
         "Mathlib.Tactic.Ring"
@@ -149,7 +139,7 @@
     },
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/BeukersReplay.lean",
-      "lines": 54,
+      "lines": 53,
       "selected_target_dependency": true,
       "imports": [
         "OddZetaConditional.Zeta3Native.BeukersCutout",
@@ -197,13 +187,13 @@
     },
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/BeukersSource/Denominator.lean",
-      "lines": 96,
+      "lines": 91,
       "selected_target_dependency": true,
       "imports": [
         "Mathlib.Algebra.GCDMonoid.Finset",
         "Mathlib.Algebra.GCDMonoid.Nat",
         "Mathlib.Data.Nat.Factorization.Basic",
-        "Mathlib.NumberTheory.Chebyshev"
+        "Mathlib.Order.Interval.Finset.Nat"
       ]
     },
     {
@@ -284,6 +274,46 @@
       ]
     },
     {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/ExplicitEnvelope.lean",
+      "lines": 122,
+      "selected_target_dependency": true,
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/FiniteArithmetic.lean",
+      "lines": 152,
+      "selected_target_dependency": true,
+      "imports": [
+        "OddZetaConditional.Zeta3Native.FiniteDenominator",
+        "Lean.Elab.Tactic.Grind",
+        "Mathlib.Algebra.GCDMonoid.FinsetLemmas",
+        "Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite",
+        "Mathlib.Algebra.Order.Floor.Semifield",
+        "Mathlib.Data.Nat.Log",
+        "Mathlib.Data.Nat.Prime.Int",
+        "Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt",
+        "Mathlib.Tactic.Contrapose",
+        "Mathlib.Tactic.Conv",
+        "Mathlib.Tactic.Ext",
+        "Mathlib.Tactic.GRewrite",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/FiniteDenominator.lean",
+      "lines": 21,
+      "selected_target_dependency": true,
+      "imports": [
+        "Mathlib.Algebra.GCDMonoid.Finset",
+        "Mathlib.Order.Interval.Finset.Nat"
+      ]
+    },
+    {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/IntegerForms.lean",
       "lines": 84,
       "selected_target_dependency": true,
@@ -298,38 +328,49 @@
       ]
     },
     {
-      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/LCMArithmetic.lean",
-      "lines": 87,
-      "selected_target_dependency": true,
-      "imports": [
-        "Mathlib.NumberTheory.Chebyshev",
-        "Mathlib.Tactic.NormNum",
-        "Mathlib.Tactic.Ring"
-      ]
-    },
-    {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/NativeAHVR.lean",
       "lines": 63,
       "selected_target_dependency": true,
       "imports": [
         "OddZetaConditional.Zeta3Native.NativeReceiver",
-        "OddZetaConditional.Zeta3Native.AHVRLiteralBridge"
+        "OddZetaConditional.Zeta3Native.NativeLiteralBridge"
+      ]
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/NativeLCMArithmetic.lean",
+      "lines": 53,
+      "selected_target_dependency": true,
+      "imports": [
+        "OddZetaConditional.Zeta3Native.FiniteArithmetic",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/NativeLiteralBridge.lean",
+      "lines": 54,
+      "selected_target_dependency": true,
+      "imports": [
+        "OddZetaConditional.Zeta3Native.ArithmeticInput",
+        "OddZetaConditional.Zeta3Native.FiniteArithmetic",
+        "OddZetaConditional.Zeta3Native.ExplicitEnvelope",
+        "Lean.Elab.Tactic.NormCast"
       ]
     },
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/NativeReceiver.lean",
-      "lines": 176,
+      "lines": 180,
       "selected_target_dependency": true,
       "imports": [
         "OddZetaConditional.Zeta3Native.BeukersReplay",
         "OddZetaConditional.Zeta3Native.IntegerForms",
-        "OddZetaConditional.Zeta3Native.LCMArithmetic",
-        "Mathlib.Analysis.Complex.ExponentialBounds"
+        "OddZetaConditional.Zeta3Native.NativeLCMArithmetic",
+        "Mathlib.Analysis.Complex.Exponential"
       ]
     },
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/NativeWorkCheck.lean",
-      "lines": 59,
+      "lines": 70,
       "selected_target_dependency": true,
       "imports": [
         "OddZetaConditional.Zeta3Native.SoftAWorkCheck"
@@ -362,8 +403,8 @@
     "result": "FINISHED_EXIT_0",
     "record": "attack-on-zeta/zeta3-native/evidence/zeta3-soft-ahvrpnt-20261206-e08-r4.json"
   },
-  "repair_request_id": "zeta3-nativisation-20261206-e08-r1",
-  "repair_scope": "Definition-only arithmetic input; AHVR-only selected import path; cofinal denominator receiver for any nonnegative base below 24; elementary p-series and divisibility replacements; focused direct imports.",
+  "repair_request_id": "zeta3-native-finite-20261206-e08-r1",
+  "repair_scope": "Finite LCM and Mangoldt identity with local filtered primes; explicit cubic exponential envelope; rational exp-one margin; selected proof rewired to native arithmetic; exact object compatibility kept separate.",
   "previous_verified_result": {
     "target": "+OddZetaConditional.Zeta3Native.SoftAWorkCheck:leanArts",
     "native_work_result": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
@@ -387,8 +428,74 @@
       "record": "attack-on-zeta/zeta3-native/evidence/zeta3-soft-ahvrpnt-20261206-e08-r4.json"
     }
   },
-  "nativisation_record": "attack-on-zeta/zeta3-native/NATIVISATION.md",
+  "nativisation_record": "attack-on-zeta/zeta3-native/FINITE_NATIVE.md",
   "current_candidate": {
+    "request_id": "zeta3-native-finite-20261206-e08-r1",
+    "prepared_from_commit": "86ffad368e3ffca6ed3691da3e60e3766d86eb46",
+    "state_at_source_publication": "PREPARED",
+    "worker": "leaner-e-08",
+    "package": "attack-on-zeta",
+    "target": "+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts",
+    "native_result_observed": false,
+    "additional_project_axioms_introduced": false,
+    "finite_arithmetic_identity": "Zeta3Native.FiniteArithmetic.log_denominator_eq_psi",
+    "explicit_envelope": "Zeta3Native.ExplicitEnvelope.abs_sub_le_of_exp_threshold",
+    "new_receiver": "Zeta3Native.NativeReceiver.irrational_of_cofinal_denominator",
+    "new_ahvr_adapter": "Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate",
+    "compatibility_request": {
+      "request_id": "zeta3-native-finite-compat-20261206-e08-r1",
+      "worker": "leaner-e-08",
+      "package": "attack-on-zeta",
+      "target": "+OddZetaConditional.Zeta3Native.ArithmeticCompatibilityWorkCheck:leanArts",
+      "state_at_source_publication": "PREPARED",
+      "native_result_observed": false,
+      "scope": "Literal denominator and psi equality with prior Mathlib objects; legacy shared-definition imports."
+    }
+  },
+  "selected_project_import_closure": [
+    "OddZetaConditional.Zeta3Native.ArithmeticInput",
+    "OddZetaConditional.Zeta3Native.BeukersCutout",
+    "OddZetaConditional.Zeta3Native.BeukersReplay",
+    "OddZetaConditional.Zeta3Native.BeukersSource.Basic",
+    "OddZetaConditional.Zeta3Native.BeukersSource.Bound",
+    "OddZetaConditional.Zeta3Native.BeukersSource.Denominator",
+    "OddZetaConditional.Zeta3Native.BeukersSource.Integral",
+    "OddZetaConditional.Zeta3Native.BeukersSource.LegendrePoly",
+    "OddZetaConditional.Zeta3Native.BeukersSource.LinearForm",
+    "OddZetaConditional.Zeta3Native.ExplicitEnvelope",
+    "OddZetaConditional.Zeta3Native.FiniteArithmetic",
+    "OddZetaConditional.Zeta3Native.FiniteDenominator",
+    "OddZetaConditional.Zeta3Native.IntegerForms",
+    "OddZetaConditional.Zeta3Native.NativeAHVR",
+    "OddZetaConditional.Zeta3Native.NativeLCMArithmetic",
+    "OddZetaConditional.Zeta3Native.NativeLiteralBridge",
+    "OddZetaConditional.Zeta3Native.NativeReceiver",
+    "OddZetaConditional.Zeta3Native.NativeWorkCheck",
+    "OddZetaConditional.Zeta3Native.SoftA",
+    "OddZetaConditional.Zeta3Native.SoftAWorkCheck"
+  ],
+  "direct_tactic_umbrella_imports_in_selected_project_modules": [],
+  "import_inventory_scope": "Static project-source import closure only; Mathlib transitive closure and build performance not measured.",
+  "native_environment_excluded_declarations": [
+    "Zeta3Native.StrongPNTInput",
+    "Zeta3Native.eventually_psi_le_linear_of_literatureHypothesis",
+    "Zeta3Native.ProjectInputs.retainedBeukersSource",
+    "AttackOnZeta.Zeta3Framework.NativeArithmetic.principalRawCharacterEstimate",
+    "LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional",
+    "Nat.lcmUpto",
+    "Nat.primesLE",
+    "Nat.primeCounting",
+    "Chebyshev.psi"
+  ],
+  "static_review": {
+    "raw_arithmetic_definition_bodies_unchanged": 5,
+    "soft_a_module_unchanged_from_previous_nativisation": true,
+    "retained_beukers_signatures_preserved_with_one_moved_compatibility_lemma": true,
+    "historical_evidence_records_unchanged": true,
+    "local_lean_execution": false,
+    "retained_beukers_declaration_signatures_preserved": 114
+  },
+  "previous_nativisation_candidate": {
     "request_id": "zeta3-nativisation-20261206-e08-r1",
     "state_at_source_publication": "PREPARED",
     "worker": "leaner-e-08",
@@ -406,38 +513,21 @@
       "state_at_source_publication": "PREPARED",
       "native_result_observed": false,
       "scope": "Changed legacy imports and shared definition compatibility; independent of selected import-boundary gate."
-    }
+    },
+    "source_commit": "86ffad368e3ffca6ed3691da3e60e3766d86eb46",
+    "request_commit": "ed2ca815a4b7dee09d51653b907a81be0415874d",
+    "scheduler_observation": {
+      "run_id": 47688923010,
+      "status": "queued",
+      "conclusion": null,
+      "native_execution_observed": false,
+      "native_result_observed": false,
+      "scope": "One-shot workflow observation for exact request commit; no native receipt."
+    },
+    "request_publication_acknowledged": true,
+    "observed_submission_state": "SUBMITTED"
   },
-  "selected_project_import_closure": [
-    "OddZetaConditional.Zeta3Native.AHVREnvelope",
-    "OddZetaConditional.Zeta3Native.AHVRLiteralBridge",
-    "OddZetaConditional.Zeta3Native.ArithmeticInput",
-    "OddZetaConditional.Zeta3Native.BeukersCutout",
-    "OddZetaConditional.Zeta3Native.BeukersReplay",
-    "OddZetaConditional.Zeta3Native.BeukersSource.Basic",
-    "OddZetaConditional.Zeta3Native.BeukersSource.Bound",
-    "OddZetaConditional.Zeta3Native.BeukersSource.Denominator",
-    "OddZetaConditional.Zeta3Native.BeukersSource.Integral",
-    "OddZetaConditional.Zeta3Native.BeukersSource.LegendrePoly",
-    "OddZetaConditional.Zeta3Native.BeukersSource.LinearForm",
-    "OddZetaConditional.Zeta3Native.IntegerForms",
-    "OddZetaConditional.Zeta3Native.LCMArithmetic",
-    "OddZetaConditional.Zeta3Native.NativeAHVR",
-    "OddZetaConditional.Zeta3Native.NativeReceiver",
-    "OddZetaConditional.Zeta3Native.NativeWorkCheck",
-    "OddZetaConditional.Zeta3Native.SoftA",
-    "OddZetaConditional.Zeta3Native.SoftAWorkCheck"
-  ],
-  "direct_tactic_umbrella_imports_in_selected_project_modules": [],
-  "import_inventory_scope": "Static project-source import closure only; Mathlib transitive closure and build performance not measured.",
-  "native_environment_excluded_declarations": [
-    "Zeta3Native.StrongPNTInput",
-    "Zeta3Native.eventually_psi_le_linear_of_literatureHypothesis",
-    "Zeta3Native.ProjectInputs.retainedBeukersSource",
-    "AttackOnZeta.Zeta3Framework.NativeArithmetic.principalRawCharacterEstimate",
-    "LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional"
-  ],
-  "static_review": {
+  "previous_static_review": {
     "beukers_declaration_signatures_unchanged": 114,
     "changed_beukers_proof_bodies": [
       "Zeta3Beukers.linear_int",
@@ -447,5 +537,16 @@
     "extracted_definition_bodies_unchanged": 5,
     "historical_evidence_records_unchanged": true,
     "local_lean_execution": false
-  }
+  },
+  "retired_direct_imports_in_selected_project_modules": [
+    "Mathlib.NumberTheory.Chebyshev",
+    "Mathlib.NumberTheory.PrimeCounting",
+    "Mathlib.NumberTheory.Primorial",
+    "Mathlib.NumberTheory.AbelSummation",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.Tactic"
+  ],
+  "explicit_threshold": "Real.exp (max 1 (max L (192 * C / epsilon)))",
+  "numeric_exponential_margin": "Real.exp 1 <= 11 / 4; (11 / 4)^3 = 1331 / 64 < 21"
 }

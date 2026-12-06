@@ -14,6 +14,8 @@ environment. Execution is restricted to the assigned native E: worker.
 #check Zeta3Native.NativeReceiver.cofinalDenominatorBound_of_psi_budget
 #check Zeta3Native.NativeAHVR.eventualDenominatorBound_of_rawCharacterEstimate
 #check Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate
+#check Zeta3Native.FiniteArithmetic.log_denominator_eq_psi
+#check Zeta3Native.ExplicitEnvelope.abs_sub_le_of_exp_threshold
 
 example {a : ℝ} (ha0 : 0 ≤ a) (ha24 : a < 24)
     (hD : ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧
@@ -29,13 +31,17 @@ example
 
 #print axioms Zeta3Native.NativeReceiver.irrational_of_cofinal_denominator
 #print axioms Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate
+#print axioms Zeta3Native.FiniteArithmetic.log_denominator_eq_psi
+#print axioms Zeta3Native.ExplicitEnvelope.abs_sub_le_of_exp_threshold
 
 open Lean
 
 run_cmd Elab.Command.liftCoreM do
   let standard : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let targets : Array Name :=
-    #[``Zeta3Native.NativeReceiver.irrational_of_cofinally_geometric_integer_forms,
+    #[``Zeta3Native.FiniteArithmetic.log_denominator_eq_psi,
+      ``Zeta3Native.ExplicitEnvelope.abs_sub_le_of_exp_threshold,
+      ``Zeta3Native.NativeReceiver.irrational_of_cofinally_geometric_integer_forms,
       ``Zeta3Native.NativeReceiver.irrational_of_cofinal_denominator,
       ``Zeta3Native.NativeReceiver.cofinalDenominatorBound_of_psi_budget,
       ``Zeta3Native.NativeReceiver.eventualDenominatorBound_of_eventual_psi_budget,
@@ -51,9 +57,14 @@ run_cmd Elab.Command.liftCoreM do
       `Zeta3Native.eventually_psi_le_linear_of_literatureHypothesis,
       `Zeta3Native.ProjectInputs.retainedBeukersSource,
       `AttackOnZeta.Zeta3Framework.NativeArithmetic.principalRawCharacterEstimate,
-      `LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional]
+      `LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional,
+      `Nat.lcmUpto,
+      `Nat.primesLE,
+      `Nat.primeCounting,
+      `Chebyshev.psi]
   let env ← getEnv
   for name in excluded do
     if env.contains name then
       throwError m!"ZETA3_NATIVE_UNEXPECTED_IMPORTED_DECLARATION {name}"
   logInfo "ZETA3_NATIVE_RECEIVER_NATIVISATION_CHECK_COMPLETE"
+  logInfo "ZETA3_FINITE_ARITHMETIC_EXPLICIT_ENVELOPE_CHECK_COMPLETE"

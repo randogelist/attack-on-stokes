@@ -1,7 +1,7 @@
 import Mathlib.Algebra.GCDMonoid.Finset
 import Mathlib.Algebra.GCDMonoid.Nat
 import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.NumberTheory.Chebyshev
+import Mathlib.Order.Interval.Finset.Nat
 
 /-!
 # Finite denominator arithmetic for the retained Beukers proof
@@ -85,12 +85,7 @@ theorem d_cube' (n : ℕ) :
     d (Finset.Icc 1 n) ^ 3 = d (Finset.Icc 1 n |>.image (· ^ 3)) :=
   d_cube _
 
-/-- The retained denominator is definitionally Mathlib's native `Nat.lcmUpto`. -/
-theorem denominator_eq_lcmUpto (n : ℕ) :
-    d (Finset.Icc 1 n) = Nat.lcmUpto n := rfl
-
 theorem fin_d_neq_zero (n : ℕ) : d (Finset.Icc 1 n) > 0 := by
-  rw [denominator_eq_lcmUpto]
-  exact Nat.lcmUpto_pos n
+  exact Nat.pos_of_ne_zero (d_ne_zero _ (by simp))
 
 end Zeta3Beukers

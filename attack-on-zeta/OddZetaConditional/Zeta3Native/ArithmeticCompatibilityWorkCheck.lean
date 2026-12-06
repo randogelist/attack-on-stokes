@@ -1,4 +1,5 @@
 import OddZetaConditional.Zeta3Framework.NativeArithmetic
+import OddZetaConditional.Zeta3Native.BeukersCompatibility
 import OddZetaConditional.Zeta3Native.SoftAWorkCheck
 
 /-!
@@ -23,6 +24,9 @@ certification governed separately by the project workflow.
 #check AttackOnZeta.Zeta3Framework.NativeArithmetic.RawCharacterEstimate
 #check LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional
 #check AttackOnZeta.Zeta3Framework.NativeArithmetic.principalRawCharacterEstimate
+#check Zeta3Native.denominator_eq_mathlib
+#check Zeta3Native.FiniteArithmetic.psi_eq_chebyshev
+#check Zeta3Beukers.denominator_eq_lcmUpto
 
 example : AttackOnZeta.Zeta3Framework.NativeArithmetic.RawCharacterEstimate
     (1 : DirichletCharacter ℂ 1) :=

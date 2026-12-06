@@ -7,9 +7,9 @@ Stage 1 native interface: this file defines the actual objects, proves
 the Mathlib zeta identification, and states the retained source endpoints
 as a proposition-valued structure. It declares no global axiom.
 -/
+import OddZetaConditional.Zeta3Native.FiniteDenominator
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.NumberTheory.Chebyshev
 import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -22,9 +22,6 @@ namespace Zeta3Native
 
 /-- The actual real value of zeta at three, with the original index convention. -/
 def zetaThree : ℝ := ∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ 3
-
-/-- The native Mathlib least common multiple of the integers from one to `n`. -/
-def denominator (n : ℕ) : ℕ := Nat.lcmUpto n
 
 /-- The original `d (Finset.Icc 1 n)` denotes this same denominator. -/
 theorem denominator_eq_finset_lcm (n : ℕ) :

@@ -1,6 +1,7 @@
 # Zeta-three irrationality from the historical AHVR raw-estimate interface
 
-Current source: **nativisation candidate prepared; new native check pending**.
+Current source: **native finite arithmetic and explicit-envelope candidate prepared;
+new native check pending**.
 Last verified principal raw-estimate soft A-Tier source:
 `9255d9ee1617c63af752e086184b21ecd7d38146`.
 This is the selected soft A-Tier extension of the native conditional assembly
@@ -29,13 +30,24 @@ the original base 21, giving the same 7/8 contraction. The retained Beukers
 source has also received focused import reductions and elementary replacements
 of its scalar-series and forward divisibility detours.
 
+The next source reduction adds an actual finite proof of the LCM/Mangoldt
+identity in `FiniteArithmetic.lean` and a generic explicit error estimate in
+`ExplicitEnvelope.lean`. The selected path uses the finite LCM and sum directly;
+a separate compatibility module proves that they equal the prior Mathlib
+objects. Its numerical margin uses the rational bound `exp(1) <= 11/4`.
+See [FINITE_NATIVE.md](FINITE_NATIVE.md) for the exact statements and threshold.
+
 See [NATIVISATION.md](NATIVISATION.md) for the exact changed edges and the
 remaining foundations. The next assigned-worker target is
 `+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts`, under request
-`zeta3-nativisation-20261206-e08-r1`. It incorporates the sole-AHVRPNT check
+`zeta3-native-finite-20261206-e08-r1`. It incorporates the sole-AHVRPNT check
 and a new import-boundary gate. This candidate has no matching compiler result
 yet. All observed axiom lists and passes in the r4 section below refer to the
 recorded r4 source, not to the current changed source.
+
+The prior nativisation and arithmetic-compatibility requests remain bound to
+source `86ffad368e3ffca6ed3691da3e60e3766d86eb46`. Their workflow was queued at
+the latest one-shot inspection; no native result was observed for that source.
 
 ## Verified r4 result
 

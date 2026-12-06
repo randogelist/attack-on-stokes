@@ -1,6 +1,7 @@
 # Native zeta-three assembly
 
-Current source: **nativisation candidate prepared; new native check pending**.
+Current source: **native finite arithmetic and explicit-envelope candidate prepared;
+new native check pending**.
 Last verified principal raw-estimate soft A-Tier source:
 `9255d9ee1617c63af752e086184b21ecd7d38146`.
 Target: A-Tier, soft, with `SoftA.AHVRPNT` selecting the principal raw estimate.
@@ -22,7 +23,27 @@ provider has an explicit AHVR premise. The current axiom assumes the
 component's conclusion and is not the historical sharp-reconstruction
 capstone's exact statement or a native application of that theorem.
 
-## Current nativisation stage
+## Current stage: finite arithmetic and an explicit AHVR envelope
+
+The [finite-native record](FINITE_NATIVE.md) describes the next source reduction.
+The selected proof defines the denominator by a finite LCM and its arithmetic
+statistic by the literal finite Mangoldt sum. It includes the finite proof of
+`log denominator = psi`, without importing Mathlib's Chebyshev module into
+the selected project source path.
+
+The AHVR error adapter now uses the cubic Taylor bound for the exponential and
+the explicit sufficient threshold `exp(max 1 (max L (192*C/epsilon)))`.
+The numerical base-21 margin uses `exp(1) <= 11/4`, replacing the decimal
+exponential certificate. The cofinal receiver and the selected raw axiom retain
+their mathematical roles.
+
+The planned requests are `zeta3-native-finite-20261206-e08-r1` for
+`NativeWorkCheck` and `zeta3-native-finite-compat-20261206-e08-r1` for
+`ArithmeticCompatibilityWorkCheck`, both on worker08. The separate compatibility
+target proves equality with the original Mathlib LCM and Chebyshev objects.
+Source preparation is not a native pass.
+
+## Earlier stage: cofinal receiver and isolated raw arithmetic
 
 The [nativisation record](NATIVISATION.md) describes the new selected path.
 `SoftA` now imports `NativeAHVR`, which attaches a cofinal denominator receiver
@@ -38,7 +59,8 @@ selected project modules is replaced by specific tactic imports.
 
 `NativeWorkCheck` includes the existing sole-axiom gate and adds checks of the
 new receiver, AHVR adapters, and absence of the removed project declarations.
-The planned immutable request is `zeta3-nativisation-20261206-e08-r1` on worker08.
+That stage was published at `86ffad368e3ffca6ed3691da3e60e3766d86eb46` and
+submitted as `zeta3-nativisation-20261206-e08-r1` on worker08.
 These source changes do not inherit the earlier r4 compiler pass. A matching
 result is required for the new source; the historical evidence below remains
 bound to its original commits.
@@ -46,6 +68,10 @@ bound to its original commits.
 A separate worker08 request, `zeta3-arithmetic-compat-20261206-e08-r1`, checks
 the two modified legacy compatibility modules alongside the shared definitions.
 Those modules remain outside the selected `NativeWorkCheck` import path.
+Both immutable requests were published at Test commit
+`ed2ca815a4b7dee09d51653b907a81be0415874d`. At the next one-shot observation,
+[workflow 47688923010](https://github.com/randogelist/test/actions/runs/47688923010)
+was scheduler-queued; no matching native compiler result was observed.
 
 ## Historical source-cut work record
 

@@ -1,7 +1,7 @@
 import OddZetaConditional.Zeta3Native.BeukersReplay
 import OddZetaConditional.Zeta3Native.IntegerForms
-import OddZetaConditional.Zeta3Native.LCMArithmetic
-import Mathlib.Analysis.Complex.ExponentialBounds
+import OddZetaConditional.Zeta3Native.NativeLCMArithmetic
+import Mathlib.Analysis.Complex.Exponential
 
 /-!
 # Native zeta-three receiver with cofinal denominator control
@@ -60,7 +60,7 @@ theorem irrational_of_cofinally_geometric_integer_forms
 theorem clearedForm_pos (hB : RetainedBeukersEndpoints) (n : ℕ) :
     0 < clearedForm n := by
   have hd : 0 < (denominator n : ℝ) := by
-    exact_mod_cast (Nat.lcmUpto_pos n)
+    exact_mod_cast (denominator_pos n)
   exact mul_pos (pow_pos hd 3) (hB.positive n)
 
 /-- The witnesses come from the retained integrality proof. -/
@@ -128,34 +128,33 @@ theorem irrational_of_eventual_twentyone_denominator
     (hD : EventualDenominatorBound (21 : ℝ)) : Irrational zetaThree :=
   irrational_of_eventual_denominator (by norm_num) (by norm_num) hD
 
-/-- A cofinal budget for the literal Chebyshev sum transfers through the exact LCM identity. -/
+/-- A cofinal finite prime-power budget transfers through the native LCM identity. -/
 theorem cofinalDenominatorBound_of_psi_budget {a c : ℝ}
     (ha : 0 < a) (hbudget : 3 * c ≤ Real.log a)
     (hpsi : ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧
-      Chebyshev.psi (n : ℝ) ≤ c * (n : ℝ)) :
+      FiniteArithmetic.psi (n : ℝ) ≤ c * (n : ℝ)) :
     CofinalDenominatorBound a := by
   intro N
   obtain ⟨n, hNn, hn⟩ := hpsi N
   refine ⟨n, hNn, ?_⟩
-  simpa only [denominator] using
-    lcmUpto_cube_le_pow_of_psi_budget n ha hbudget hn
+  exact NativeLCMArithmetic.denominator_cube_le_pow_of_psi_budget n ha hbudget hn
 
 /-- Real eventual psi budgets transfer to the parameterized denominator interface. -/
 theorem eventualDenominatorBound_of_eventual_psi_budget {a c : ℝ}
     (ha : 0 < a) (hbudget : 3 * c ≤ Real.log a)
-    (hpsi : ∀ᶠ x : ℝ in atTop, Chebyshev.psi x ≤ c * x) :
+    (hpsi : ∀ᶠ x : ℝ in atTop, FiniteArithmetic.psi x ≤ c * x) :
     EventualDenominatorBound a := by
   have hcast : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop
   have hnat : ∀ᶠ n : ℕ in atTop,
-      Chebyshev.psi (n : ℝ) ≤ c * (n : ℝ) := hcast.eventually hpsi
-  simpa only [EventualDenominatorBound, denominator] using
-    eventually_lcmUpto_cube_le_pow_of_psi_budget ha hbudget hnat
+      FiniteArithmetic.psi (n : ℝ) ≤ c * (n : ℝ) := hcast.eventually hpsi
+  exact NativeLCMArithmetic.eventually_denominator_cube_le_pow_of_psi_budget
+    ha hbudget hnat
 
 /-- The eventual psi provider can feed the weaker cofinal receiver directly. -/
 theorem cofinalDenominatorBound_of_eventual_psi_budget {a c : ℝ}
     (ha : 0 < a) (hbudget : 3 * c ≤ Real.log a)
-    (hpsi : ∀ᶠ x : ℝ in atTop, Chebyshev.psi x ≤ c * x) :
+    (hpsi : ∀ᶠ x : ℝ in atTop, FiniteArithmetic.psi x ≤ c * x) :
     CofinalDenominatorBound a :=
   cofinalDenominatorBound_of_eventual
     (eventualDenominatorBound_of_eventual_psi_budget ha hbudget hpsi)
@@ -163,10 +162,15 @@ theorem cofinalDenominatorBound_of_eventual_psi_budget {a c : ℝ}
 /-- A certified numerical budget for the simple base-21 specialization. -/
 theorem one_lt_log_twentyone_div_three :
     1 < Real.log (21 : ℝ) / 3 := by
+  have he : Real.exp (1 : ℝ) ≤ (11 / 4 : ℝ) := by
+    have h := Real.exp_bound' (x := (1 : ℝ)) (n := 2)
+      (by norm_num) (by norm_num) (by norm_num)
+    norm_num [Finset.sum_range_succ, Nat.factorial] at h
+    exact h
   have hpow : (Real.exp 1) ^ 3 < (21 : ℝ) := by
-    have hstep : (Real.exp 1) ^ 3 < (2.7182818286 : ℝ) ^ 3 :=
-      pow_lt_pow_left₀ Real.exp_one_lt_d9 (by positivity) (by simp)
-    exact hstep.trans (by norm_num)
+    have hstep : (Real.exp 1) ^ 3 ≤ (11 / 4 : ℝ) ^ 3 := by
+      apply pow_le_pow_left₀ (Real.exp_pos 1).le he
+    exact hstep.trans_lt (by norm_num)
   have hexp : Real.exp (3 : ℝ) < (21 : ℝ) := by
     simpa only [Real.exp_one_pow, Nat.cast_ofNat] using hpow
   have hlog : (3 : ℝ) < Real.log (21 : ℝ) :=

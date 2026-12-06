@@ -1,10 +1,10 @@
 import OddZetaConditional.Zeta3Native.NativeReceiver
-import OddZetaConditional.Zeta3Native.AHVRLiteralBridge
+import OddZetaConditional.Zeta3Native.NativeLiteralBridge
 
 /-!
 # AHVR arithmetic provider for the native zeta-three receiver
 
-The literal principal raw estimate supplies a one-sided Chebyshev budget and
+The literal principal raw estimate supplies a one-sided finite-sum budget and
 then the exact denominator interface. The attached receiver needs only cofinal
 good denominator indices. No ordinary prime-counting theorem, StrongPNT adapter,
 sharp donor package, or additional project axiom is imported here.
@@ -25,16 +25,16 @@ namespace Zeta3Native.NativeAHVR
 /-- AHVR supplies every exponential denominator budget with positive logarithmic margin. -/
 theorem eventualDenominatorBound_of_principalAHVR {a : ℝ}
     (ha : 0 < a) (hmargin : 1 < Real.log a / 3)
-    (hAHVR : PrincipalSquareRootBound) :
+    (hAHVR : ExplicitEnvelope.SquareRootErrorBound FiniteArithmetic.psi) :
     NativeReceiver.EventualDenominatorBound a := by
   have hε : 0 < Real.log a / 3 - 1 := by linarith
-  have hlinear := eventually_psi_le_linear_of_principalSquareRootBound
+  have hlinear := ExplicitEnvelope.eventually_le_linear_of_squareRootErrorBound
     hAHVR (Real.log a / 3 - 1) hε
   apply NativeReceiver.eventualDenominatorBound_of_eventual_psi_budget
     (c := Real.log a / 3) ha (by linarith)
   filter_upwards [hlinear] with x hx
   calc
-    Chebyshev.psi x ≤ (1 + (Real.log a / 3 - 1)) * x := hx
+    FiniteArithmetic.psi x ≤ (1 + (Real.log a / 3 - 1)) * x := hx
     _ = (Real.log a / 3) * x := by ring
 
 /-- The literal raw estimate feeds the same denominator budget through a proved identity. -/
@@ -43,7 +43,7 @@ theorem eventualDenominatorBound_of_rawCharacterEstimate {a : ℝ}
     (hRaw : RawCharacterEstimate (1 : DirichletCharacter ℂ 1)) :
     NativeReceiver.EventualDenominatorBound a :=
   eventualDenominatorBound_of_principalAHVR ha hmargin
-    (principalSquareRootBound_of_rawCharacterEstimate hRaw)
+    (squareRootErrorBound_of_rawCharacterEstimate hRaw)
 
 /-- A concrete cofinal base-21 provider, using only the principal arithmetic input. -/
 theorem cofinalTwentyoneDenominatorBound_of_rawCharacterEstimate

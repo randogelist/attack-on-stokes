@@ -16,8 +16,7 @@ noncomputable section
 namespace Zeta3Native
 
 theorem denominator_eq_beukersSource (n : ℕ) :
-    denominator n = Zeta3Beukers.d (Finset.Icc 1 n) :=
-  (Zeta3Beukers.denominator_eq_lcmUpto n).symm
+    denominator n = Zeta3Beukers.d (Finset.Icc 1 n) := rfl
 
 theorem shiftedLegendre_eq_beukersSource (n : ℕ) :
     shiftedLegendre n = Zeta3Beukers.shiftedLegendre n := rfl

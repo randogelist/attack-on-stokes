@@ -1,7 +1,8 @@
-# Zeta-three nativisation: arithmetic boundary and retained analytic kernel
+# First zeta-three nativisation: arithmetic boundary and retained analytic kernel
 
 Branch: `main`. Target: soft A-Tier.
-Current state: **prepared source; assigned native check required**.
+Recorded source: `86ffad368e3ffca6ed3691da3e60e3766d86eb46`.
+Recorded state: **published and submitted; no matching native result observed**.
 Worker: `leaner-e-08`.
 Request identifier: `zeta3-nativisation-20261206-e08-r1`.
 Package: `attack-on-zeta`.
@@ -11,6 +12,14 @@ on worker08, for
 `+OddZetaConditional.Zeta3Native.ArithmeticCompatibilityWorkCheck:leanArts`.
 Toolchain: `leanprover/lean4:v4.33.0`.
 Mathlib: `db584cd6d46c92f209a44c0f1c829460d327499d`.
+
+This document records the first published nativisation stage. The subsequent
+[finite-arithmetic and explicit-envelope stage](FINITE_NATIVE.md) supersedes
+its selected LCM/psi and error-envelope implementation. The earlier requests
+remain immutable at Test commit `ed2ca815a4b7dee09d51653b907a81be0415874d`.
+At the next one-shot inspection, their matching
+[workflow](https://github.com/randogelist/test/actions/runs/47688923010) was
+scheduler-queued; this is not a native execution or result observation.
 
 The last passed soft-A source is
 [`9255d9ee1617c63af752e086184b21ecd7d38146`](https://github.com/randogelist/attack-on-stokes/tree/9255d9ee1617c63af752e086184b21ecd7d38146/attack-on-zeta).
