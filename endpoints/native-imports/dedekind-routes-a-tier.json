@@ -1,0 +1,33 @@
+{
+  "schema": "native-import-link-v1",
+  "classification": "PREPARED_PENDING_NATIVE_OLEAN_MIRROR",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "langlands-assembly",
+  "umbrella_import": "LanglandsAssembly.NativeImports",
+  "specific_import": "LanglandsAssembly.NativeImports.DedekindRoutes",
+  "implementation_import": "LanglandsAssembly.SoftATierGrandRHInvestigation",
+  "parameterized": true,
+  "strict_roots": [
+    "LanglandsAssembly.NativeImports.DEDEKIND_ROUTE_TO_GRAND_RH_PLUS",
+    "LanglandsAssembly.NativeImports.DEDEKIND_ROUTE_CERTIFICATE",
+    "LanglandsAssembly.NativeImports.DEDEKIND_ROUTE_FULL_EQUIVALENCE_CHAIN"
+  ],
+  "soft_extensions_not_reexported": [
+    "LanglandsAssembly.SoftATierGrandRHInvestigation.riemannFormalPropertiesOfConditions",
+    "LanglandsAssembly.SoftATierGrandRHInvestigation.dirichletFormalPropertiesOfNativeRH",
+    "LanglandsAssembly.SoftATierGrandRHInvestigation.extendedInvestigationPropertiesOfConditions"
+  ],
+  "reason_extensions_remain_soft": "The Riemann extension consumes the copied QQRH endpoint axiom; the Dirichlet extension consumes the selected copied identity package.",
+  "workcheck_target": "+LanglandsAssembly.NativeImports.DedekindRoutesWorkCheck:leanArts",
+  "mirror_manifest": "endpoints/native-imports/mirrors/dedekind-routes.json",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "project_axioms_permitted": false,
+  "native_result_observed": false,
+  "source_free_mirror_observed": false,
+  "final_certification": false
+}
