@@ -38,5 +38,12 @@
       ]
     }
   ],
-  "evidence_scope": "Submission receipt only. The target prints theorem types and transitive axiom dependencies on the assigned native worker. No terminal compiler result, final certification, database admission, or unconditional irrationality claim is recorded here."
+  "evidence_scope": "Source and submission readbacks plus one-shot scheduler binding. The assigned worker job reached its native foundation/build step; no terminal native exit or actual printed axiom dependency list has been observed. No native pass, final certification, database admission, or unconditional irrationality claim is recorded.",
+  "scheduler_run_id": 47693572924,
+  "scheduler_job_id": 146221394767,
+  "scheduler_job_url": "https://github.com/randogelist/test/actions/runs/47693572924/job/146221394767",
+  "scheduler_request_validation": "success",
+  "scheduler_job_state": "in_progress",
+  "native_foundation_and_build_step": "in_progress",
+  "observation_mode": "one_shot_request_and_job_lookup_no_polling"
 }
