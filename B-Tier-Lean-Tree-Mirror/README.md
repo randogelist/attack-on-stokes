@@ -1,38 +1,71 @@
-# B-Tier-Lean-Tree-Mirror
+# MMSM and QUANTUM_EXCLUSION
 
-One Lean source file carries the MMSM B-Tier spine:
-
-```text
-selected global model
-  → M4 → M3 → M1/M2 → exact-readout soundness
-  → window provider OR fixed-law action provider
-  → full selected mass
-  → MMSM for all d ≥ 2, both domains, and all ν > 0
-```
+Package version `0.5.0`. Both main anchors are imported by:
 
 ```lean
 import BTierLeanTreeMirror
 ```
 
-Capstone:
+**Status: B-Tier source preparation; not compiled or certified.**
+
+## Module map
+
+| Module | Responsibility |
+|---|---|
+| `MMSM.Common` | Selected trace image, native exact-readout soundness, coverage and frontier. |
+| `MMSM.Window` | Finite native witness sections and compatible global realization. |
+| `MMSM.Action` | Existing fixed-law cutoff route. |
+| `MMSM.Frontier` | Assembly over all dimensions, domains and positive viscosities. |
+| `QUANTUM_EXCLUSION.Core` | Finite-action domain and its exceptional event. |
+| `QUANTUM_EXCLUSION.Measure` | Actual restricted exceptional measure, defect, and zero-defect equivalences. |
+| `QUANTUM_EXCLUSION.Certificates` | Sound complete catalogue interface, prefixes, and ordered mass exhaustion. |
+| `QUANTUM_EXCLUSION.MMSMBridge` | Physical exclusion plus the null selected-representation gap. |
+
+All module names above have prefix `BTierLeanTreeMirror.`. The two aggregate
+modules are `BTierLeanTreeMirror` and
+`BTierLeanTreeMirror.QUANTUM_EXCLUSION`.
+
+## Main source endpoints
 
 ```lean
+BTierLeanTreeMirror.QUANTUM_EXCLUSION.QUANTUM_EXCLUSION
+BTierLeanTreeMirror.QUANTUM_EXCLUSION.CertificateFamily.defect_eq_one_sub_prefix_mass
+BTierLeanTreeMirror.QUANTUM_EXCLUSION.CertificateFamily.zeroDefect_iff_prefix_full
+BTierLeanTreeMirror.MMSM.MMSM_of_quantum_exclusion
+BTierLeanTreeMirror.MMSM.MMSM_iff_quantum_exclusion_and_null_gap
 BTierLeanTreeMirror.MMSM.MMSM_of_routes
 ```
 
-Canonical endpoint register:
+For an action profile `A : Nat → D → ℝ≥0∞`, the regularity domain consists of
+data whose action is finite at every indexed horizon. Index `n` means the
+physical horizon `n + 1`. Its complement is measured by `μ.restrict`, under
+the original fixed probability law. Finite action on every horizon is not a
+uniform bound over all horizons.
 
-- [`endpoints/MMSM_ENDPOINTS.md`](../endpoints/MMSM_ENDPOINTS.md)
-- [`endpoints/MMSM_ENDPOINTS.json`](../endpoints/MMSM_ENDPOINTS.json)
+A sound complete certificate family with measurable regions and decreasing
+horizon events gives the exact mass formula
 
-Each quantified cell supplies a `NativeSpine`, a measurable admitted trace
-image, and a `CoverageRoute`. The window and action constructions are normalized
-to the same proposition: the selected admitted image has mass one under the
-fixed law.
+```text
+μ(regularityDomain A) = inf_n sup_N μ(prefix n N).
+```
 
-Former E0–E6 endpoints and `SM-*` identifiers are compatibility or
-specialization labels. Their current dispositions are recorded in the
-canonical endpoint register; deleted source paths are not live endpoints.
+The new MMSM bridge consumes physical zero defect and the separate null gap
+between ordinary regularity and selected global GGH admission. Neither
+nullity is manufactured by the structural equivalence.
 
-This remains a conditional B-Tier assembly. Native PDE and fixed-law
-probability providers are not discharged or certified here.
+## Contracts and remaining work
+
+- [QUANTUM_EXCLUSION register](../endpoints/QUANTUM_EXCLUSION.md)
+- [MMSM register](../endpoints/MMSM_ENDPOINTS.md)
+- [Mathematical specification and analytical obligations](../docs/QUANTUM_EXCLUSION.md)
+
+The generic measure interface does not itself construct a centered full-support
+Gaussian. Native PDE identification, certificate construction, zero-defect
+estimates, GGH soundness, and the selected-representation gap remain open
+provider obligations. The default target is still `BTierLeanTreeMirror`;
+the pinned toolchain and Mathlib dependency are unchanged.
+
+No local Lean/Lake/kernel run is authorized. A new explicitly assigned native
+E worker must check the exact published source before a work pass is claimed.
+A work pass would remain distinct from final certification and admission.
+

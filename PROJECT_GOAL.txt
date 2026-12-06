@@ -1,6 +1,7 @@
 ATTACK-ON-STOKES | PROJECT GOAL
-Version: 3.0.0-mmsm
+Version: 3.1.0-mmsm-quantum-exclusion
 Goal name: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS
+Main package anchors: MMSM; QUANTUM_EXCLUSION
 Underlying representation spine: GGH_REGULAR_REPRESENTATION
 Branch: main
 Target tier: B-Tier
@@ -58,6 +59,7 @@ missing endpoint and may coexist with MMSM when the exceptional set is null.
     -> M1/M2  representation of the already-regular domain
     -> compatible selected global GGH model
     -> finite-window provider OR fixed-law action provider
+       (QUANTUM_EXCLUSION regularity domain and exceptional-measure interface)
     -> Frontier for one (d, Omega, nu)
     -> all finite d >= 2, both registered domains, all nu > 0.
 
@@ -86,9 +88,26 @@ CoverageRoute may be supplied by:
   ACTION  physical cutoff/action nullity, a fixed-law probability estimate,
           and a null selected-representation gap.
 
+QUANTUM_EXCLUSION is the main physical regularity interface beneath ACTION.
+It defines the domain of finite action on every positive finite horizon,
+the exceptional measure beta = mu restricted to its complement, and
+delta = beta(X). Its named structural theorem characterizes
+
+  beta = 0 iff delta = 0 iff mu(regularityDomain) = 1.
+
+Identifying that domain with native NSE regularity and proving delta = 0
+under the prescribed fixed law remain analytical obligations. A separate null
+gap from physical regularity to the selected GGH trace image is still required.
+Finite certificate exhaustion records the exact order inf_horizon sup_budget;
+it does not establish that the resulting mass is one.
+
 The capstone is the all-cell assembly represented by
 
   BTierLeanTreeMirror.MMSM.MMSM_of_routes.
+
+The new exact connection between the two main anchors is
+
+  BTierLeanTreeMirror.MMSM.MMSM_iff_quantum_exclusion_and_null_gap.
 
 No theorem for one dimension, one domain, or one viscosity closes the universal
 goal.
@@ -101,13 +120,14 @@ The smallest routine project input is:
   PROJECT_GOAL.txt
   B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean
   endpoints/MMSM_ENDPOINTS.json
-  ci/workflow.json
-  lean-toolchain
+  endpoints/QUANTUM_EXCLUSION.json
+  docs/QUANTUM_EXCLUSION.md
 
 Conditional operational inputs are:
 
   AGENTS.md       repository-changing agent work only;
-  CI_WORKFLOW.md  compilation, worker-state, or evidence work only.
+  CI_WORKFLOW.md, ci/workflow.json and toolchain/dependency files:
+                 compilation, worker-state, or evidence work only.
 
 Supporting records are not routine MMSM input:
 
@@ -121,13 +141,15 @@ The precise input classification is recorded in endpoints/ROOT_INPUT.md.
 
 6. OPEN NATIVE OBLIGATIONS
 
-The logical one-file assembly does not manufacture any analytical provider.
+The logical module assembly does not manufacture any analytical provider.
 Every quantified cell still needs:
 
 - the prescribed fixed Gaussian law and measurable event model;
 - the measured-core to native-core interface where the two differ;
 - the exact selected global witness family and native soundness;
 - either a finite-window full-mass argument or a fixed-law action estimate;
+- for the QUANTUM_EXCLUSION route, an exact native action criterion and a
+  null selected-representation gap in addition to physical zero defect;
 - assembly for every finite dimension and both registered domains.
 
 Historical T3, R3, finite-section, action, or transfer results remain scoped to
@@ -136,10 +158,12 @@ the consolidated spine.
 
 7. CHANGE AND EVIDENCE BOUNDARY
 
-This version supersedes Version 2.0.0-reduced by explicit user direction. A
-future project-goal change likewise requires explicit user direction.
+This version adds QUANTUM_EXCLUSION alongside MMSM as a main package anchor
+by explicit user direction. The frozen mathematical MMSM goal is unchanged.
+A future project-goal change requires explicit user direction.
 
 Source movement, structural simplification, workflow synchronization, queue
 state, cache reuse, or compiler exit zero does not promote theorem evidence.
 Prepared B-Tier code is not a verified proof. A native work pass, final
 certification, database admission, and publication remain distinct states.
+

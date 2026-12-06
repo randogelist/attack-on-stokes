@@ -1,0 +1,10 @@
+import BTierLeanTreeMirror.QUANTUM_EXCLUSION.Certificates
+import BTierLeanTreeMirror.QUANTUM_EXCLUSION.MMSMBridge
+
+/-!
+# QUANTUM_EXCLUSION
+
+Finite-horizon regularity, its exceptional measure, countable certificate
+exhaustion, and the explicit connection to MMSM. Analytical providers and
+zero-defect closure remain hypotheses; this aggregate is prepared and uncompiled.
+-/

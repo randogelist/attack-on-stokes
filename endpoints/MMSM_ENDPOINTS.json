@@ -60,6 +60,18 @@
       "status": "provider_open"
     },
     {
+      "id": "MMSM-QE",
+      "title": "QUANTUM_EXCLUSION bridge",
+      "declarations": [
+        "MMSM_of_quantum_exclusion",
+        "MMSM_iff_quantum_exclusion_and_null_gap"
+      ],
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/MMSMBridge.lean",
+      "role": "Identify MMSM with physical zero defect and a null representation gap after native soundness, measurability and physical identification are supplied.",
+      "status": "prepared_uncompiled",
+      "register": "endpoints/QUANTUM_EXCLUSION.json"
+    },
+    {
       "id": "MMSM-F",
       "title": "All-dimensional frontier",
       "declarations": [
@@ -90,16 +102,16 @@
     "E6": "MMSM-X"
   },
   "paper_node_disposition": {
-    "00-03": "merged into MMSM-C and MMSM-N",
-    "04-09": "merged into MMSM-W",
     "10": "optional native provider support",
     "11": "lateral M5/M6 geometry",
-    "12-15": "merged into MMSM-A",
     "16": "merged into MMSM-F",
     "17": "merged into MMSM-X",
     "18": "lateral directed transfer",
     "19": "lateral M7 universal admission",
-    "20": "lateral M8 obstruction witness"
+    "20": "lateral M8 obstruction witness",
+    "00-03": "merged into MMSM-C and MMSM-N",
+    "04-09": "merged into MMSM-W",
+    "12-15": "merged into MMSM-A"
   },
   "specializations": {
     "T3_STRONG_MEASUREMAN": {
@@ -108,7 +120,7 @@
       "canonical_plan": "endpoints/T3_STRONG_MEASUREMAN_PLAN.md",
       "fixed_law_closure": "endpoints/T3_FIXED_LAW_CLOSURE.md",
       "current_open_input": "A fixed-law full-mass provider, historically labelled SM-T08, plus current-source binding of the fixed law, selected model, and NativeSpine.",
-      "historical_checked_components": "Historical source checks do not certify the consolidated one-file spine or a current T3 specialization.",
+      "historical_checked_components": "Historical source checks do not certify the current split-module spine or a current T3 specialization.",
       "zergrush_integration": {
         "former_path": "ZERGRUSH/README.md",
         "disposition": "fully reread, normalized into the canonical T3 plan and specialization register, then retired",
@@ -210,5 +222,17 @@
     "historical_checks": "Retained only at their exact historical source commits; deleted source paths are not current endpoints.",
     "remote_work_pass_requested": false,
     "final_certification": false
+  },
+  "main_anchors": [
+    "MMSM",
+    "QUANTUM_EXCLUSION"
+  ],
+  "quantum_exclusion": {
+    "register": "endpoints/QUANTUM_EXCLUSION.json",
+    "document": "endpoints/QUANTUM_EXCLUSION.md",
+    "specification": "docs/QUANTUM_EXCLUSION.md",
+    "role": "Physical regularity domain and exceptional measure; the exact bridge retains a separate null selected-representation gap.",
+    "analytical_closure": "open"
   }
 }
+

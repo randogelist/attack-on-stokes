@@ -1,0 +1,159 @@
+{
+  "schema": "quantum-exclusion-endpoints-v1",
+  "main_anchors": [
+    "MMSM",
+    "QUANTUM_EXCLUSION"
+  ],
+  "goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "tier": "B-Tier",
+  "branch": "main",
+  "candidate_status": "prepared_uncompiled",
+  "analytical_closure": "open",
+  "package": "B-Tier-Lean-Tree-Mirror",
+  "package_version": "0.5.0",
+  "aggregate": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION.lean",
+  "namespace": "BTierLeanTreeMirror.QUANTUM_EXCLUSION",
+  "specification": "docs/QUANTUM_EXCLUSION.md",
+  "statement": {
+    "data": "Generic measurable data type D; native specializations must supply the registered smooth solenoidal data space.",
+    "action": "A : Nat -> D -> ENNReal; index n denotes physical horizon n + 1.",
+    "regularity_domain": "{a | forall n, A n a != infinity}",
+    "exceptional_measure": "exclusionMeasure mu A = mu.restrict (badSet A)",
+    "defect": "defect mu A = mu (badSet A)",
+    "structural_equivalence": "Under a probability law and measurable finite-action events: exceptional measure = 0 iff defect = 0 iff regularity domain has mass one iff each finite-horizon infinite-action event is null.",
+    "closure_obligation": "Establish ZeroDefect for the prescribed native Gaussian. The structural equivalence does not prove this condition.",
+    "selected_gap": "Physical exclusion yields MMSM only with native soundness, measurable selected admission, action-domain identification, and a null regular-to-selected representation gap.",
+    "law_scope": "In all-cell theorems mu is indexed only by dimension/domain. It is fixed before viscosity, horizon, or budget.",
+    "viscosity_scope": "A null exceptional event for each viscosity separately; no common null event for all real viscosities is asserted."
+  },
+  "modules": [
+    {
+      "id": "QE-D",
+      "module": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.Core",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/Core.lean",
+      "declarations": [
+        "ActionProfile",
+        "finiteRegularity",
+        "regularityDomain",
+        "badSet",
+        "regularityDomain_eq_iInter",
+        "badSet_eq_iUnion",
+        "finiteRegularity_antitone",
+        "regularityDomain_eq_of_criterion",
+        "measurable_regularityDomain",
+        "measurable_badSet"
+      ],
+      "obligation": "Supply the actual finite-horizon action and its exact native NSE regularity criterion."
+    },
+    {
+      "id": "QE-M",
+      "module": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.Measure",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/Measure.lean",
+      "declarations": [
+        "exclusionMeasure",
+        "defect",
+        "ZeroDefect",
+        "exclusionMeasure_apply",
+        "exclusionMeasure_le",
+        "exclusionMeasure_univ",
+        "defect_le_one",
+        "defect_eq_one_sub_mass",
+        "exclusionMeasure_eq_zero_iff",
+        "zeroDefect_iff_full_regularityDomain",
+        "zeroDefect_iff_horizon_null",
+        "QUANTUM_EXCLUSION"
+      ],
+      "obligation": "Construct the fixed native law and prove the zero-defect estimate."
+    },
+    {
+      "id": "QE-C",
+      "module": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.Certificates",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/Certificates.lean",
+      "declarations": [
+        "CertificateFamily",
+        "CertificateFamily.prefix",
+        "CertificateFamily.horizon",
+        "CertificateFamily.domain",
+        "CertificateFamily.SoundComplete",
+        "CertificateFamily.prefix_exhaust",
+        "CertificateFamily.domain_eq_regularityDomain",
+        "CertificateFamily.horizon_antitone_of_action",
+        "CertificateFamily.horizon_mass",
+        "CertificateFamily.domain_mass",
+        "CertificateFamily.regularityDomain_mass",
+        "CertificateFamily.defect_eq_one_sub_prefix_mass",
+        "CertificateFamily.zeroDefect_iff_prefix_full"
+      ],
+      "obligation": "Provide sound complete measurable physical certificates and prove that their finite-prefix masses exhaust one at every horizon."
+    },
+    {
+      "id": "QE-B",
+      "module": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.MMSMBridge",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/MMSMBridge.lean",
+      "declarations": [
+        "coverage_of_quantum_exclusion",
+        "coverage_of_certificate_exhaustion",
+        "frontier_iff_quantum_exclusion_and_null_gap"
+      ],
+      "all_cell_declarations": [
+        "BTierLeanTreeMirror.MMSM.MMSM_of_quantum_exclusion",
+        "BTierLeanTreeMirror.MMSM.MMSM_iff_quantum_exclusion_and_null_gap"
+      ],
+      "obligation": "Supply physical identification, native selected soundness/measurability and the null representation gap for every cell."
+    }
+  ],
+  "source_signatures": [
+    {
+      "declaration": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.QUANTUM_EXCLUSION",
+      "source_type": "(mu : Measure D) [IsProbabilityMeasure mu] (A : ActionProfile D) (hfinite : forall n, MeasurableSet (finiteRegularity A n)) -> ((exclusionMeasure mu A = 0 <-> ZeroDefect mu A) /\\ (ZeroDefect mu A <-> mu (regularityDomain A) = 1) /\\ (ZeroDefect mu A <-> forall n, mu {a | A n a = infinity} = 0))",
+      "signature_status": "human-readable transcription; exact Lean signature is in source; not compiler-exported"
+    },
+    {
+      "declaration": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.CertificateFamily.defect_eq_one_sub_prefix_mass",
+      "source_type": "Under SoundComplete, measurable regions and antitone horizons: defect mu A = 1 - (inf_n sup_N mu (C.prefix n N)).",
+      "signature_status": "statement summary; exact Lean signature is in source; not compiler-exported"
+    },
+    {
+      "declaration": "BTierLeanTreeMirror.MMSM.MMSM_iff_quantum_exclusion_and_null_gap",
+      "source_type": "Under per-cell NativeSpine, measurable selected admission and exact action-domain identification: MMSM D mu M iff ((forall i nu, ZeroDefect (mu i) (A i nu)) and (forall i nu, (mu i) ((M i nu).regular \\ (M i nu).admitted) = 0)).",
+      "signature_status": "statement summary; exact Lean signature is in source; not compiler-exported"
+    }
+  ],
+  "native_obligations": [
+    "Native data spaces, solution class, and prescribed centered full-support Gaussian per dimension/domain.",
+    "Finite-horizon Sobolev/Serrin continuation and identification with the ordinary global regularity domain.",
+    "Measurability of finite-action events, or a measurable sound complete certificate family.",
+    "Fixed-law zero-defect or per-horizon certificate mass exhaustion estimate.",
+    "Selected global GGH witness family, exact readout and NativeSpine soundness.",
+    "Measurability of selected admission and null physical-regularity-to-selected gap.",
+    "Every finite d >= 2, both torus and whole space, every positive viscosity.",
+    "Exact-source native compiler work check, separately from any final certification."
+  ],
+  "paper_only": [
+    "Gaussian finite-observation remainder formula and exact limiting defect functional.",
+    "Native PDE action and domain identification.",
+    "Topological density/comeagreness consequences and optional full-measure Hilbert section.",
+    "Infinite-time action equivalence where an additional tail estimate is justified."
+  ],
+  "nonclaims": [
+    "No zero-defect estimate for NSE is established by the structural equivalence.",
+    "No universal smooth-data regularity or emptiness of the exceptional set.",
+    "No effective enumeration, rate, or computational-unattainability theorem.",
+    "No interchange of horizon and budget/cutoff limits.",
+    "No all-dimensional total-action equivalence, particularly in dimension >= 5.",
+    "No automatic cross-domain or cross-dimension measure transfer."
+  ],
+  "evidence": {
+    "source_preparation": true,
+    "current_source_lean_work_pass": false,
+    "compiler_worker_assigned": false,
+    "compiler_request_submitted": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "provider_pin_changed": false,
+    "toolchain_changed": false,
+    "dependency_pin_changed": false,
+    "historical_receipts": "Apply only to their exact historical source revisions."
+  }
+}

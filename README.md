@@ -1,58 +1,72 @@
-# Attack on Stokes
+# attack-on-stokes
 
-## Reduced project input
+## Main package: MMSM and QUANTUM_EXCLUSION
 
-Routine reparsing now uses this small set:
+**Branch:** `main` · **Tier:** B-Tier · **Source status:** prepared, uncompiled.
 
-1. [`PROJECT_GOAL.txt`](PROJECT_GOAL.txt)
-2. [`B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean`](B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean)
-3. [`endpoints/MMSM_ENDPOINTS.json`](endpoints/MMSM_ENDPOINTS.json)
-4. [`ci/workflow.json`](ci/workflow.json)
-5. [`lean-toolchain`](lean-toolchain)
+The main package anchors are **MMSM** and **QUANTUM_EXCLUSION**. The frozen
+goal remains `MMSM_ALL_DIMENSIONS_BOTH_DOMAINS`: for every finite dimension
+`d ≥ 2`, both `T^d` and `R^d`, and every positive viscosity, prove that the
+selected global GGH trace image is sound and has probability one under the
+prescribed law for that dimension and domain.
 
-Read [`AGENTS.md`](AGENTS.md) when modifying repository source and
-[`CI_WORKFLOW.md`](CI_WORKFLOW.md) only when native execution or evidence is in
-scope.
+| Anchor | What it supplies | Main source endpoint |
+|---|---|---|
+| `QUANTUM_EXCLUSION` | A finite-horizon regularity domain, its exceptional measure, the zero-defect equivalence, and finite-certificate mass exhaustion. | `BTierLeanTreeMirror.QUANTUM_EXCLUSION.QUANTUM_EXCLUSION` |
+| `MMSM` | Sound, measurable selected global admission with full mass in every registered cell. | `BTierLeanTreeMirror.MMSM.MMSM_of_routes` |
+| Their connection | Physical zero defect plus a null selected-representation gap yields MMSM; a sound measurable MMSM frontier implies both nullities. | `BTierLeanTreeMirror.MMSM.MMSM_iff_quantum_exclusion_and_null_gap` |
 
-## MMSM · canonical B-Tier spine
+The law is fixed before viscosity, horizon, or certificate budget varies.
+`QUANTUM_EXCLUSION` characterizes the zero-defect condition; it does not
+supply the missing fixed-Gaussian probability estimate. The PDE criterion,
+native GGH soundness, and representation-gap estimate remain explicit inputs.
 
-For every finite `d >= 2`, both `T^d` and `R^d`, and every `nu > 0`, choose one
-fixed Gaussian law per dimension and domain and prove
+## Read and import
 
-```text
-A_infinity subset Reg_infinity
-mu(A_infinity) = 1
+Start with:
+
+1. [Project goal](PROJECT_GOAL.txt)
+2. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
+3. [Mathematical specification](docs/QUANTUM_EXCLUSION.md)
+4. [QUANTUM_EXCLUSION endpoints](endpoints/QUANTUM_EXCLUSION.md) and [machine register](endpoints/QUANTUM_EXCLUSION.json)
+5. [MMSM endpoints](endpoints/MMSM_ENDPOINTS.md) and [machine register](endpoints/MMSM_ENDPOINTS.json)
+
+The existing package entry point imports both anchors:
+
+```lean
+import BTierLeanTreeMirror
 ```
 
-The live logical assembly is:
+The [aggregate](B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean) connects the
+existing MMSM modules to the new regularity, measure, certificate, and bridge
+modules. [Reduced repository input](endpoints/ROOT_INPUT.md) records the
+routine and conditional reads.
 
-```text
-selected global model
-  -> M4 -> M3 -> M1/M2 -> exact-readout soundness
-  -> finite-window provider OR fixed-law action provider
-  -> full selected mass
-  -> all dimensions, both domains, all positive viscosities
-```
+## What remains open
 
-The canonical source is
-[`B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean`](B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean).
-Every cell still needs native analytic providers; this organization does not
-claim proof or certification.
+Native providers must identify the action domain with ordinary NSE regularity,
+construct the prescribed fixed Gaussian laws, establish zero defect and a null
+selected-representation gap, and supply exact selected-witness soundness for
+every quantified cell. The Gaussian finite-observation route is specified at
+paper level; no numerical probability integrator or effective certificate
+enumerator is implemented here.
 
-## Supporting GGH material
+GGH remains the underlying representation spine:
+[GGH source](Spine/GGH.lean), [GGH endpoint](endpoints/GGH_ENDPOINT.txt).
+Historical and lateral work remains indexed in
+[MAIN_FRONTIER](endpoints/MAIN_FRONTIER.json) and the
+[Strong Measureman register](endpoints/STRONG_MEASUREMAN_THEOREMS.md).
 
-The abstract Candidate One interface now lives at [`Spine/GGH.lean`](Spine/GGH.lean),
-and its frozen endpoint statement at
-[`endpoints/GGH_ENDPOINT.txt`](endpoints/GGH_ENDPOINT.txt). They support the
-macro GGH representation goal without enlarging the routine MMSM input set.
+## Evidence and execution
 
-## Registers
+These files contain B-Tier definitions and proof candidates with explicit
+hypotheses. No current-source Lean work pass, final certification, database
+admission, or compiled theorem binary is claimed. Historical receipts apply
+only to their exact historical sources.
 
-[MMSM endpoints](endpoints/MMSM_ENDPOINTS.md) ·
-[3D specialization](endpoints/STRONG_MEASUREMAN_THEOREMS.md) ·
-[broader frontier](endpoints/MAIN_FRONTIER.json) ·
-[reduced input map](endpoints/ROOT_INPUT.md)
+Compilation requires an explicitly assigned native E-backed WSL Leaner
+worker under [CI_WORKFLOW.md](CI_WORKFLOW.md) and
+[ci/workflow.json](ci/workflow.json). Assistant-local Lean, Lake, kernel audits,
+and hashing are prohibited. No worker was assigned or dispatched for this
+source-development revision.
 
-No assistant-local Lean, Lake, kernel audit, or hashing is authorized. Native
-work requires an explicitly assigned E: worker, and a work pass remains
-separate from final certification and publication.

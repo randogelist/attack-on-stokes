@@ -1,12 +1,14 @@
 {
   "schema": "attack-on-stokes-active-state-v2",
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-06",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "project_goal": {
-    "name": "GGH_REGULAR_REPRESENTATION",
+    "name": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
     "record": "PROJECT_GOAL.txt",
-    "changed_by_this_state_refresh": false
+    "changed_by_this_state_refresh": false,
+    "underlying_representation_spine": "GGH_REGULAR_REPRESENTATION",
+    "record_alignment": "Matches the existing frozen goal in PROJECT_GOAL.txt; this package revision does not change it."
   },
   "active_scope": {
     "name": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
@@ -15,13 +17,27 @@
     "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean",
     "register": "endpoints/MMSM_ENDPOINTS.json",
     "document": "endpoints/MMSM_ENDPOINTS.md",
-    "capstone": "BTierLeanTreeMirror.MMSM.MMSM_of_routes"
+    "capstone": "BTierLeanTreeMirror.MMSM.MMSM_of_routes",
+    "main_anchors": [
+      "MMSM",
+      "QUANTUM_EXCLUSION"
+    ],
+    "quantum_exclusion": {
+      "register": "endpoints/QUANTUM_EXCLUSION.json",
+      "document": "endpoints/QUANTUM_EXCLUSION.md",
+      "specification": "docs/QUANTUM_EXCLUSION.md",
+      "capstone": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.QUANTUM_EXCLUSION",
+      "bridge": "BTierLeanTreeMirror.MMSM.MMSM_iff_quantum_exclusion_and_null_gap",
+      "status": "prepared_uncompiled",
+      "native_zero_defect_closure": "open"
+    }
   },
   "open_providers_per_cell": [
     "native selected model and prescribed fixed probability law",
     "NativeSpine exact-readout soundness",
     "measurability of the admitted trace image",
-    "one full-mass CoverageRoute from windows or fixed-law actions"
+    "one full-mass CoverageRoute from windows or fixed-law actions",
+    "QUANTUM_EXCLUSION: physical action identification, fixed-law zero defect, and the separate null selected-representation gap"
   ],
   "specializations": {
     "T3_STRONG_MEASUREMAN": {
@@ -48,7 +64,12 @@
     "historical_evidence_scope": "exact historical declaration and source commit only",
     "final_certification": false,
     "database_admission": false,
-    "published_binary": false
+    "published_binary": false,
+    "current_quantum_exclusion_source_work_pass": false,
+    "compiler_worker_assigned_for_this_revision": false,
+    "compiler_request_submitted_for_this_revision": false,
+    "provider_pin_changed": false
   },
   "historical_state": "endpoints/STATE_done.json"
 }
+
