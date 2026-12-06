@@ -1,0 +1,16 @@
+import OddZetaConditional.PositiveQuadraticMinimum
+import OddZetaConditional.PositiveRankOneDeterminant
+
+/-! Native receiving target for the two generic edges used by AX02. -/
+
+#check AttackOnZeta.PositiveQuadraticMinimum.inverseMass_pos
+#check AttackOnZeta.PositiveQuadraticMinimum.normalized_minimum_lower
+#check AttackOnZeta.PositiveQuadraticMinimum.normalized_minimum_attained
+#check AttackOnZeta.PositiveRankOneDeterminant.det_add_rankOne
+#check AttackOnZeta.PositiveRankOneDeterminant.det_rankOne_shift
+#check AttackOnZeta.PositiveRankOneDeterminant.rankOne_slope_pos
+
+#print axioms AttackOnZeta.PositiveQuadraticMinimum.normalized_minimum_lower
+#print axioms AttackOnZeta.PositiveQuadraticMinimum.normalized_minimum_attained
+#print axioms AttackOnZeta.PositiveRankOneDeterminant.det_rankOne_shift
+#print axioms AttackOnZeta.PositiveRankOneDeterminant.rankOne_slope_pos
