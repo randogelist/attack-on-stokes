@@ -5,7 +5,7 @@ import OddZetaConditional.CanonicalHeightSandwichClosure
 # Minimal primitive-Dirichlet height frontier
 
 This module isolates the load-bearing chain from literal primitive Dirichlet
-GRH to the canonical odd-zeta height sandwich.  It imports neither the selected
+GRH to the canonical odd-zeta height sandwich. It imports neither the selected
 abstract GRH atlas nor the standing sharp-AHVRPNT axiom.
 -/
 
@@ -14,6 +14,7 @@ noncomputable section
 
 namespace AttackOnZeta.PrimitiveDirichletHeightCore
 
+open LanglandsAssembly
 open PrimitiveDirichletLaguerreBounds
 open CanonicalHeightSandwichClosure
 open UniformAdjacentSaturation
