@@ -1,0 +1,64 @@
+{
+  "schema": "zeta-native-work-observation-v1",
+  "classification": "NATIVE_WORK_PASS",
+  "state": "FINISHED",
+  "exit_code": 0,
+  "phase": "build",
+  "terminal_utc": "2026-12-06T11:37:42.716971+00:00",
+  "source": {
+    "repository": "randogelist/attack-on-stokes",
+    "commit": "bf3cac4811d409d24602932ced722f83a1ec6bd5",
+    "package": "attack-on-zeta",
+    "target": "+OddZetaConditional.Zeta7CarryWitness:leanArts"
+  },
+  "request": {
+    "repository": "randogelist/test",
+    "commit": "598464956dd2d93c58a7399dbfeb2330f3645c1f",
+    "id": "zeta7-carry-witness-bf3cac48-e01-r2",
+    "path": "requests/zeta7-carry-witness-bf3cac48-e01-r2.json"
+  },
+  "native_job": {
+    "run": 47644752759,
+    "attempt": 1,
+    "job": 146067046466,
+    "worker": "leaner-e-01",
+    "slot": "01",
+    "runner_name": "Leaner",
+    "url": "https://github.com/randogelist/test/actions/runs/47644752759/job/146067046466"
+  },
+  "observed_built_modules": [
+    "OddZetaConditional.Zeta7RoundedEuler",
+    "OddZetaConditional.Zeta7CarryWitness"
+  ],
+  "compatible_import_evidence": {
+    "module": "OddZetaConditional.Zeta7PositiveEuler",
+    "built_in_request": "zeta7-carry-witness-802f5ab8-e01-r1",
+    "run": 47644462065,
+    "job": 146066147990,
+    "source_unchanged_in_passed_revision": true,
+    "accepted_in_passed_import_closure": true
+  },
+  "finite_certificates": [
+    "eulerCheck 4 16 = true",
+    "roundedEuler 4 = 24",
+    "roundedEuler 5 = 121",
+    "eulerCarry 4 = 1",
+    "eulerCarry 4 % 2 != 0"
+  ],
+  "conditional_endpoint": {
+    "declaration": "AttackOnZeta.Zeta7CarryWitness.ZETA7_IRRATIONAL_OF_COFINAL_CARRY",
+    "explicit_input": "AttackOnZeta.Zeta7CarryWitness.CofinalCarryCertificate",
+    "conclusion": "Irrational (oddZeta 3)"
+  },
+  "scope": {
+    "local_carry_witness_construction": true,
+    "positive_euler_identity": true,
+    "finite_certificates": true,
+    "cofinal_arithmetic_certificate_proved": false,
+    "unconditional_zeta7_irrationality_proved": false,
+    "theorem_axiom_audit_recorded": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false
+  }
+}

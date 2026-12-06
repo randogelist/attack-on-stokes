@@ -1,10 +1,10 @@
 # Attack on Zeta — conditional odd-zeta irrationality
 
-Status: the zeta(7) diagonal equivalence has a matching native work pass
-at source `b77aa2b2fede16030a0bf6dd42697cd6c8905d67`. The new carry-witness
-and positive-evaluation extension is PREPARED_SOURCE pending its own native
-result. Cofinal arithmetic success and unconditional irrationality remain
-open; native work evidence is separate from final certification.
+Status: the zeta(7) diagonal equivalence and explicit carry-witness extension
+have matching native work passes. The full carry target passed at source
+`bf3cac4811d409d24602932ced722f83a1ec6bd5`. Cofinal arithmetic success and
+unconditional irrationality remain open; native work evidence is separate
+from final certification.
 
 ## Zeta(3) determinant arithmetic
 
@@ -50,15 +50,15 @@ directions using the enclosure. The equivalence does not prove that the
 cofinal arithmetic certificate holds.
 
 The full target `+OddZetaConditional.Zeta7DiagonalEquivalence:leanArts`
-finished on assigned `leaner-e-01` with native build exit 0 at the source
-revision above. Both the enclosure and final equivalence modules were
+finished on assigned `leaner-e-01` with native build exit 0 at source
+`b77aa2b2fede16030a0bf6dd42697cd6c8905d67`. Both the enclosure and final equivalence modules were
 actually built. [Exact native job](https://github.com/randogelist/test/actions/runs/47642107851/job/146058659862)
 and [request-bound observation](calibration/ZETA7_DIAGONAL_NATIVE_WORK_PASS.json).
 See [the exact statement, derivation, and evidence boundary](calibration/ZETA7_DIAGONAL_EULER_EQUIVALENCE.md).
 
 ## Explicit carry witnesses
 
-The new source extension defines the rounded integer
+The carry construction defines the rounded integer
 
 ```text
 t_k = (2*k!*A_(k*k) + D_(k*k)) div (2*D_(k*k))
@@ -76,10 +76,13 @@ explicit, unproved input to the irrationality receiver.
 The extension includes finite certificates for `eulerCheck 4 16 = true`,
 rounded values 24 and 121 at k=4 and k=5, and carry 1 at k=4.
 `Zeta7PositiveEuler.lean` formalizes the positive harmonic recurrence
-and its equality to the existing finite Euler sum. These new declarations
-are prepared for a fresh native work check, not covered by the earlier pass.
+and its equality to the existing finite Euler sum. The full integration
+target passed on `leaner-e-01` at source
+`bf3cac4811d409d24602932ced722f83a1ec6bd5`, with native build exit 0.
+[Exact native job](https://github.com/randogelist/test/actions/runs/47644752759/job/146067046466)
+and [request-bound observation](calibration/ZETA7_CARRY_NATIVE_WORK_PASS.json).
 
-New integration target: `+OddZetaConditional.Zeta7CarryWitness:leanArts`.
+Passed integration target: `+OddZetaConditional.Zeta7CarryWitness:leanArts`.
 See [the witness construction and open arithmetic input](calibration/ZETA7_CARRY_WITNESS.md).
 
 ## Original conditional receiver

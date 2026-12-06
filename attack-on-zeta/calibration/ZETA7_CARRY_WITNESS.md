@@ -1,10 +1,14 @@
 # Zeta(7): explicit carry witnesses
 
-Status: PREPARED_SOURCE. These new modules require their own assigned native
-work check. The earlier diagonal equivalence passed at source
-`b77aa2b2fede16030a0bf6dd42697cd6c8905d67`; its exact native observation is
-[recorded separately](ZETA7_DIAGONAL_NATIVE_WORK_PASS.json). That observation
-does not verify this extension or establish final certification.
+Status: NATIVE_WORK_PASS at source
+`bf3cac4811d409d24602932ced722f83a1ec6bd5`. The full carry target finished
+on assigned `leaner-e-01` with native build exit 0.
+[Exact native job](https://github.com/randogelist/test/actions/runs/47644752759/job/146067046466)
+and [request-bound observation](ZETA7_CARRY_NATIVE_WORK_PASS.json).
+The earlier diagonal equivalence pass remains
+[recorded separately](ZETA7_DIAGONAL_NATIVE_WORK_PASS.json).
+Cofinal nonzero carries remain an explicit unproved input. This work pass
+does not establish unconditional irrationality or final certification.
 
 ## 1. Exact integer construction
 
@@ -55,7 +59,7 @@ certificate; primality is unnecessary for the local soundness result.
 
 ## 3. Exact finite certificates
 
-The prepared source includes ordinary `by decide` proofs for
+The passed source includes ordinary `by decide` proofs for
 
 ```text
 eulerCheck 4 16 = true
@@ -72,7 +76,7 @@ eulerCarry 4 % 2 != 0.
 
 The finite diagonal witness covers N<=4 only. These finite computations do
 not establish arbitrarily large successful indices. Their decision proofs
-are to be checked by the assigned native worker, not locally executed.
+were accepted by the assigned native worker as part of the full target.
 
 ## 4. Positive Euler evaluation
 
@@ -110,7 +114,7 @@ axiom for that identity.
 forall N, exists k >= max(N,2), eulerCarry k != 0.
 ```
 
-The prepared receiving chain is
+The passed receiving chain is
 
 ```text
 CofinalCarryCertificate
@@ -133,6 +137,17 @@ assigned worker: leaner-e-01
 ```
 
 The target imports both the rounded-endpoint proof and the positive Euler
-evaluation module. The exact source commit and immutable request are bound
-at publication. The existing passed sources, pinned foundation, compatible
-native E: caches, project goal and provider pin are preserved.
+evaluation module. Request `zeta7-carry-witness-bf3cac48-e01-r2` at Test
+commit `598464956dd2d93c58a7399dbfeb2330f3645c1f` binds the passed source
+revision above. Native execution finished at 2026-12-06T11:37:42.716971+00:00.
+
+The native log records actual builds of `Zeta7RoundedEuler` (3.9 seconds)
+and `Zeta7CarryWitness` (2.6 seconds), then successful completion of the
+3678-job target closure. `Zeta7PositiveEuler` was built in the earlier r1
+attempt and reused as a compatible import. The r1 failure was a missing
+real-type annotation in the rounded-endpoint proof; r2 contains that repair.
+
+This observation does not supply a theorem-level axiom audit, final
+certification, database admission, or a published binary. The pinned
+foundation, compatible native E: caches, project goal and provider pin are
+unchanged.
