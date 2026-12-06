@@ -132,7 +132,7 @@ theorem roundedEuler_error_lt_of_check_false (k : ℕ) (hk : 2 ≤ k)
       using diagonal_width_add_margin k hk
   have hmargin : 1 / ((k : ℝ) + 2) ≤ (1 / 2 : ℝ) := by
     apply (div_le_iff₀ (by positivity : 0 < (k : ℝ) + 2)).2
-    nlinarith [Nat.cast_nonneg k]
+    nlinarith [show 0 ≤ (k : ℝ) from Nat.cast_nonneg k]
   have hcellFail : ¬ ((b : ℝ) + 1 / B ≤ F * A / D ∧
       F * (A + W) / D ≤ (b : ℝ) + 1 - 1 / B) := by
     intro hcell
