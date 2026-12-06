@@ -1,0 +1,22 @@
+{
+  "binary_package_sha256": "sha256:405411b54e6b5ff64501e38018b2c3ae1160c01d0ac5cfda15e719d9505fd1c0",
+  "binary_readback_verified": true,
+  "classification": "STRICT_A_TIER_CERTIFIED_PENDING_TERMINAL_READBACK",
+  "database_admitted": true,
+  "final_certificate_sha256": "sha256:13b3bcbff48c4e61a9113657663d047bd6375ffd3dbaba79cb0201bec669c01d",
+  "fresh_import_verified": true,
+  "manager_public_key_fingerprint": "SHA256:rl+AviDZJMGwAwGzgzV+bPWAkmbiULAjEfCGPREDSds",
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "publication": {
+    "branch": "main_unconditional",
+    "path": "A_TIER/FRONTDOOR.json",
+    "required_parent": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6"
+  },
+  "publication_flag_sha256": "sha256:3d5a05d81921bc6be5dd277a420b2dcc5f02b355f53d2857190b76cf318d7fda",
+  "registration_id": "sha256:b497913d6c1424c08c8dcd82d1cf8bca3b2c2c5253d85c2f1443bc5efb57be82",
+  "schema": "frontdoor-strict-a-tier-publication-v1",
+  "source_commit": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+  "success_lock_sha256": "sha256:2d8d0fbd75a0042674811a6520de993c080573db73991809bf6d767c3b3c2573",
+  "theorem": "NumberTheory.Frontdoor.frontdoor_native",
+  "theorem_type": "(b : Nat) -> 2 <= b -> NumberTheory.Frontdoor.Statement b"
+}
