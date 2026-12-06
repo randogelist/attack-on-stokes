@@ -108,3 +108,16 @@ The reduced candidate has not been compiled or axiom-audited.
 The new capstone is `AttackOnYM.NSE_YM_COFINAL_GP_GAP_COLLAPSE`.
 The actual YM realization, GP identification and cofinal dynamical
 estimate are still open. No new custom research axiom was introduced.
+
+## Physical ground-state capacity frontier (B-Tier)
+
+[GROUNDSTATE_CAPACITY_TRANSFER.md](B-Tier/GROUNDSTATE_CAPACITY_TRANSFER.md)
+derives the finite-lattice Kogut–Susskind ground-state form identity,
+an optimized one-coordinate shell capacity, joint NSE curvature-energy
+and GP concentration, and the explicit electric-gradient estimate.
+The new open target is `NSE_YM_GROUNDSTATE_CAPACITY_TRANSFER`: a
+vanishing normalized vacuum shell energy on a matched regulator diagonal,
+with fixed-physical-time normalized witness survival.
+The concrete covariant lattice regulator is a candidate, not an
+established continuum curvature identification. No new Lean source,
+axiom, native compilation or evidence promotion is made by this extension.
