@@ -56,8 +56,7 @@ theorem moment_integral (c : ℝ) (hc : 0 < c) :
     norm_num [Nat.factorial]
   have h' : (∫ t, t ^ (6 : ℕ) * Real.exp (-(c * t)) ∂positiveMeasure) =
       (1 / c) ^ (7 : ℕ) * 720 := by
-    simpa only [gammaPower, hG, show (7 : ℝ) = ((7 : ℕ) : ℝ) by norm_num,
-      Real.rpow_natCast] using h
+    simpa only [positiveMeasure, gammaPower, hG, Real.rpow_ofNat] using h
   unfold moment
   rw [integral_div, h', div_pow]
   ring
@@ -77,8 +76,11 @@ theorem weight_integrable : Integrable weight positiveMeasure := by
   have h := Real.GammaIntegral_convergent (s := (7 : ℝ)) (by norm_num)
   have h' : Integrable (fun t : ℝ => Real.exp (-t) * t ^ (6 : ℕ))
       positiveMeasure := by
-    simpa only [gammaPower] using h
-  simpa [weight, moment, mul_comm] using h'.div_const (720 : ℝ)
+    simpa only [IntegrableOn, positiveMeasure, gammaPower] using h
+  change Integrable
+    (fun t : ℝ => t ^ (6 : ℕ) * Real.exp (-(1 * t)) / 720)
+    positiveMeasure
+  simpa only [one_mul, mul_comm] using h'.div_const (720 : ℝ)
 
 theorem moment_integrable (c : ℝ) (hc : 1 ≤ c) :
     Integrable (moment c) positiveMeasure := by
@@ -113,20 +115,25 @@ theorem reciprocal_summable : Summable reciprocal := by
   unfold reciprocal
   have h : Summable (fun n : ℕ => 1 / (n : ℝ) ^ (7 : ℕ)) :=
     Real.summable_one_div_nat_pow.mpr (by decide)
+  have hinj : Function.Injective (fun n : ℕ => n + 1) := by
+    intro a b hab
+    change a + 1 = b + 1 at hab
+    omega
   simpa only [Nat.cast_add, Nat.cast_one, Function.comp_apply] using
-    h.comp_injective (i := fun n : ℕ => n + 1) (by intro a b hab; omega)
+    h.comp_injective (i := fun n : ℕ => n + 1) hinj
 
 theorem zeta7_real_tsum : oddZeta 3 = ∑' n : ℕ, reciprocal n := by
-  have h : riemannZeta (7 : ℂ) =
+  have hC : riemannZeta (7 : ℂ) =
       ∑' n : ℕ, 1 / (n + 1 : ℂ) ^ (7 : ℂ) :=
     zeta_eq_tsum_one_div_nat_add_one_cpow (by norm_num)
-  simp only [show (7 : ℂ) = ((7 : ℕ) : ℂ) by norm_num,
-    Complex.cpow_natCast] at h
+  have h : riemannZeta (7 : ℂ) =
+      ∑' n : ℕ, 1 / (n + 1 : ℂ) ^ (7 : ℕ) := by
+    simpa only [Complex.cpow_ofNat] using hC
   have hc : (∑' n : ℕ, 1 / (n + 1 : ℂ) ^ (7 : ℕ)) =
-      ((∑' n : ℕ, reciprocal n) : ℂ) := by
+      Complex.ofReal (∑' n : ℕ, reciprocal n) := by
     rw [Complex.ofReal_tsum]
-    congr 1
-    funext n
+    apply tsum_congr
+    intro n
     simp [reciprocal]
   have ho : oddZeta 3 = (riemannZeta (7 : ℂ)).re := by
     norm_num [oddZeta]
@@ -184,7 +191,8 @@ private theorem etaTerm_norm_integral_le (n : ℕ) :
           _ = _ := by
             rw [Real.norm_eq_abs, abs_of_nonneg (moment_nonneg _ _),
               Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (by norm_num)
-                (moment_nonneg _ _))])
+                (moment_nonneg _ _))]
+            simp only [Pi.add_apply])
     _ = (65 / 64 : ℝ) * reciprocal n := by
       rw [integral_add hI1 hI2, integral_const_mul,
         moment_integral _ (by positivity), twice_rate_integral]
@@ -236,7 +244,9 @@ private theorem etaTerm_hasSum (t : ℝ) (ht : 0 < t) :
     exact mul_ne_zero hxm hxp
   have hval : moment 1 t / (1 - Real.exp (-(1 * t))) -
       2 * (moment 2 t / (1 - Real.exp (-(2 * t)))) = etaKernel t := by
-    simp only [one_mul, ← decay, hx, hm, ← weight, etaKernel]
+    have hdecay : Real.exp (-t) = decay t := rfl
+    have hweight : moment 1 t = weight t := rfl
+    simp only [one_mul, hdecay, hx, hm, hweight, etaKernel]
     field_simp [hxm, hxp, hxs] <;> ring
   rw [← hval]
   simpa only [etaTerm, one_mul] using h
@@ -406,7 +416,8 @@ theorem partial_error_bounds (J : ℕ) :
 theorem differenceNumerator_readout (J j : ℕ) (hj : j < J) :
     (differenceNumerator J j : ℝ) = (eulerQ J : ℝ) * diff j := by
   unfold differenceNumerator eulerQ diff
-  push_cast
+  simp only [Int.cast_sum, Int.cast_mul, Int.cast_pow, Int.cast_neg,
+    Int.cast_one, Int.cast_natCast, Nat.cast_pow]
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro r hr
@@ -461,6 +472,7 @@ theorem ZETA7_EULER_ENCLOSURE : EulerEnclosure := by
   intro J
   obtain ⟨hL, hU⟩ := partial_error_bounds J
   rw [add_div, eulerLower_readout, eulerWidth_readout]
+  simp only [div_eq_mul_inv] at hL hU ⊢
   constructor <;> linarith only [hL, hU]
 
 /-- The only remaining argument is the actual cofinal arithmetic
