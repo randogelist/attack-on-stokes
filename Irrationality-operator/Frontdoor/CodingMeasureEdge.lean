@@ -141,11 +141,15 @@ private theorem codeCylinder_eq_pi (b : ℕ) (s : ℝ) (n : ℕ)
     (d : PrefixDigits b s n) :
     codeCylinder b s n d =
       Set.pi (Finset.range n)
-        (fun j : ℕ ↦ if hj : j < n then {d ⟨j, hj⟩} else Set.univ) := by
+        (fun j : ℕ ↦ if hj : j < n then
+          ({d ⟨j, hj⟩} : Set (Fin (alphabet b s j)))
+        else (Set.univ : Set (Fin (alphabet b s j)))) := by
   ext u
   change (∀ j : Fin n, u j = d j) ↔
     ∀ j : ℕ, j ∈ Finset.range n →
-      u j ∈ (if hj : j < n then {d ⟨j, hj⟩} else Set.univ)
+      u j ∈ (if hj : j < n then
+        ({d ⟨j, hj⟩} : Set (Fin (alphabet b s j)))
+      else (Set.univ : Set (Fin (alphabet b s j))))
   constructor
   · intro hu j hj
     have hlt : j < n := Finset.mem_range.mp hj
@@ -163,13 +167,17 @@ theorem codeCylinder_mass (b : ℕ) (hb : 2 ≤ b) (s : ℝ) (n : ℕ)
   rw [codeCylinder_eq_pi, codeLaw,
     Measure.infinitePi_pi (digitLaw b hb s)
       (s := Finset.range n)
-      (t := fun j : ℕ ↦ if hj : j < n then {d ⟨j, hj⟩} else Set.univ) (by
+      (t := fun j : ℕ ↦ if hj : j < n then
+        ({d ⟨j, hj⟩} : Set (Fin (alphabet b s j)))
+      else (Set.univ : Set (Fin (alphabet b s j)))) (by
       intro j hj
       rw [dif_pos (Finset.mem_range.mp hj)]
       exact measurableSet_singleton _)]
   calc
     (∏ j ∈ Finset.range n,
-      digitLaw b hb s j (if hj : j < n then {d ⟨j, hj⟩} else Set.univ)) =
+      digitLaw b hb s j (if hj : j < n then
+        ({d ⟨j, hj⟩} : Set (Fin (alphabet b s j)))
+      else (Set.univ : Set (Fin (alphabet b s j))))) =
         ∏ j ∈ Finset.range n, (alphabet b s j : ENNReal)⁻¹ := by
       apply Finset.prod_congr rfl
       intro j hj
