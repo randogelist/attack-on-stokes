@@ -20,6 +20,7 @@ import BTierLeanTreeMirror
 | `QUANTUM_EXCLUSION.Measure` | Actual restricted exceptional measure, defect, and zero-defect equivalences. |
 | `QUANTUM_EXCLUSION.Certificates` | Sound complete catalogue interface, prefixes, and ordered mass exhaustion. |
 | `QUANTUM_EXCLUSION.MMSMBridge` | Physical exclusion plus the null selected-representation gap. |
+| `QUANTUM_EXCLUSION.Observation` | Finite-observation probability majorants and the all-cell MMSM receiver. |
 
 All module names above have prefix `BTierLeanTreeMirror.`. The two aggregate
 modules are `BTierLeanTreeMirror` and
@@ -31,6 +32,8 @@ modules are `BTierLeanTreeMirror` and
 BTierLeanTreeMirror.QUANTUM_EXCLUSION.QUANTUM_EXCLUSION
 BTierLeanTreeMirror.QUANTUM_EXCLUSION.CertificateFamily.defect_eq_one_sub_prefix_mass
 BTierLeanTreeMirror.QUANTUM_EXCLUSION.CertificateFamily.zeroDefect_iff_prefix_full
+BTierLeanTreeMirror.QUANTUM_EXCLUSION.zeroDefect_of_observations
+BTierLeanTreeMirror.MMSM.MMSM_of_observation_bounds
 BTierLeanTreeMirror.MMSM.MMSM_of_quantum_exclusion
 BTierLeanTreeMirror.MMSM.MMSM_iff_quantum_exclusion_and_null_gap
 BTierLeanTreeMirror.MMSM.MMSM_of_routes
@@ -58,6 +61,7 @@ nullity is manufactured by the structural equivalence.
 - [QUANTUM_EXCLUSION register](../endpoints/QUANTUM_EXCLUSION.md)
 - [MMSM register](../endpoints/MMSM_ENDPOINTS.md)
 - [Mathematical specification and analytical obligations](../docs/QUANTUM_EXCLUSION.md)
+- [Finite-observation majorant and open Gaussian providers](../docs/QUANTUM_EXCLUSION_OBSERVATION.md)
 
 The generic measure interface does not itself construct a centered full-support
 Gaussian. Native PDE identification, certificate construction, zero-defect
