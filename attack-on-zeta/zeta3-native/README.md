@@ -1,6 +1,6 @@
 # Native zeta-three assembly
 
-Status: **native conditional assembly passed at the recorded r3 source; sole-AHVRPNT extension repaired after r2 integral normalization errors; fresh check required**.
+Status: **native conditional assembly passed at the recorded r3 source; sole-AHVRPNT extension reached Basic after successful integral and linear-form builds; fresh check required**.
 Target: A-Tier preparation, with explicit Stage 1 source inputs.
 Package: `attack-on-zeta`, Lean `4.33.0`, Mathlib
 `db584cd6d46c92f209a44c0f1c829460d327499d`.
@@ -51,9 +51,9 @@ bodies and constructs `Zeta3Native.beukersEndpoints` as a theorem. Its selected
 closed endpoint is `Zeta3Native.SoftA.ZETA3_IRRATIONAL`, whose only permitted
 project axiom is `Zeta3Native.SoftA.AHVRPNT`. This stronger source assembly has
 its own target `+OddZetaConditional.Zeta3Native.SoftAWorkCheck:leanArts` and
-requires its own matching worker result. The r2 soft-A replay compiled the Legendre source and failed in remaining
-integral normalization steps; its exact receipt and the r3 repair are described
-in [SOFT_A.md](SOFT_A.md). The historical
+requires its own matching worker result. The r3 soft-A replay compiled the integral and linear-form sources and then
+reported six compatibility errors in Basic; its exact receipt and the r4 repair
+are described in [SOFT_A.md](SOFT_A.md). The historical
 source-cut assembly below remains available with its original, explicitly
 broader axiom lists.
 

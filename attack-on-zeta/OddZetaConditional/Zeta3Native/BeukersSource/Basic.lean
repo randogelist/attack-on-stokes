@@ -271,13 +271,13 @@ lemma integrableOn_JJ1 (n : ℕ) : MeasureTheory.Integrable
     · simp only [shiftedLegendre_eq_sum, map_pow, map_neg, map_one, smul_eq_mul]
       apply AEMeasurable.mul
       · simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-        apply Finset.aemeasurable_sum
+        apply Finset.aemeasurable_fun_sum
         intro i _
         apply AEMeasurable.const_mul
         apply AEMeasurable.pow_const
         exact (measurable_fst.comp measurable_snd).aemeasurable
       · simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-        apply Finset.aemeasurable_sum
+        apply Finset.aemeasurable_fun_sum
         intro i _
         apply AEMeasurable.const_mul
         apply AEMeasurable.pow_const
@@ -339,7 +339,7 @@ lemma integrableOn_JJ2 (n : ℕ) : MeasureTheory.Integrable (Function.uncurry fu
       apply AEMeasurable.mul
       · apply AEMeasurable.mul
         · simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-          apply Finset.aemeasurable_sum
+          apply Finset.aemeasurable_fun_sum
           intro i _
           apply AEMeasurable.const_mul
           apply AEMeasurable.pow_const
@@ -444,9 +444,8 @@ lemma integrableOn_JJ2 (n : ℕ) : MeasureTheory.Integrable (Function.uncurry fu
     apply LE.le.trans_lt this
     have h := JENN_eq_triple 0 0
     simp only [pow_zero, mul_one] at h
-    rw [← h, J_ENN_rr, ← ENNReal.ofReal_mul]
-    · simp
-    · positivity
+    rw [← h, J_ENN_rr]
+    exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top
 
 lemma integrableOn_JJ3 (n : ℕ) : MeasureTheory.Integrable
   (Function.uncurry fun z x ↦ eval x.1 (shiftedLegendre n) * (1 - z) ^ n * (1 - x.2) ^ n / (1 - (1 - x.1 * x.2) * z))
@@ -461,7 +460,7 @@ lemma integrableOn_JJ3 (n : ℕ) : MeasureTheory.Integrable
       apply AEMeasurable.mul
       · apply AEMeasurable.mul
         · simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-          apply Finset.aemeasurable_sum
+          apply Finset.aemeasurable_fun_sum
           intro i _
           apply AEMeasurable.const_mul
           apply AEMeasurable.pow_const
@@ -527,9 +526,8 @@ lemma integrableOn_JJ3 (n : ℕ) : MeasureTheory.Integrable
     apply LE.le.trans_lt this
     have h := JENN_eq_triple 0 0
     simp only [pow_zero, mul_one] at h
-    rw [← h, J_ENN_rr, ← ENNReal.ofReal_mul]
-    · simp
-    · positivity
+    rw [← h, J_ENN_rr]
+    exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top
 
 lemma eq1_integrableOn_aux1 (n : ℕ) (z : ℝ) (hz : z ∈ Set.Ioo 0 1) : MeasureTheory.Integrable
     (fun x ↦ eval x.1 (shiftedLegendre n) * eval x.2 (shiftedLegendre n) * (1 / (1 - (1 - x.1 * x.2) * z)))

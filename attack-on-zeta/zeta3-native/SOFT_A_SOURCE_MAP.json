@@ -45,7 +45,7 @@
   "files": [
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/BeukersSource/Basic.lean",
-      "lines": 1161,
+      "lines": 1159,
       "imports": [
         "Mathlib.Data.Int.Star",
         "Mathlib.NumberTheory.LSeries.HurwitzZetaValues",
@@ -146,11 +146,11 @@
     }
   ],
   "last_observed_request": {
-    "request_id": "zeta3-soft-ahvrpnt-20261206-e08-r2",
-    "source_commit": "6b6f75397a9508cf956934a4e4cfa78d4dc37dfd",
+    "request_id": "zeta3-soft-ahvrpnt-20261206-e08-r3",
+    "source_commit": "1212671243230085483ef1df758b6fcef9080ef5",
     "result": "FINISHED_EXIT_1",
-    "record": "attack-on-zeta/zeta3-native/evidence/zeta3-soft-ahvrpnt-20261206-e08-r2.json"
+    "record": "attack-on-zeta/zeta3-native/evidence/zeta3-soft-ahvrpnt-20261206-e08-r3.json"
   },
-  "repair_request_id": "zeta3-soft-ahvrpnt-20261206-e08-r3",
-  "repair_scope": "Explicit beta and natural-successor normalization; original theorem signatures and selected sole axiom preserved."
+  "repair_request_id": "zeta3-soft-ahvrpnt-20261206-e08-r4",
+  "repair_scope": "Function-form finite-sum measurability and explicit ENNReal finite-product bounds in Basic; all theorem signatures and selected sole axiom preserved."
 }

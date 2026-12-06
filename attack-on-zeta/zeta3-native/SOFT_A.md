@@ -1,6 +1,6 @@
 # Zeta-three irrationality with AHVRPNT as the sole project axiom
 
-Status: **r2 built the Legendre source; remaining integral normalization errors are repaired for a fresh worker08 check**.
+Status: **r3 built the integral and linear-form sources; Basic compatibility repair prepared for a fresh worker08 check**.
 This is the selected soft A-Tier extension of the native conditional assembly
 that passed worker08 at source `76db21f37cec9d956ef56be8023d1d095a488d85`.
 
@@ -44,6 +44,23 @@ congruence, and normalizes the generic order successor to natural addition
 before finite-sum rewrites and arithmetic. The same successor normalization is
 applied in the downstream `LinearForm.lean` proof. Statements, inputs, and the
 axiom gate are preserved. The repaired source requires a fresh native result.
+
+### r3 result and r4 repair
+
+Request `zeta3-soft-ahvrpnt-20261206-e08-r3`, bound to source
+`1212671243230085483ef1df758b6fcef9080ef5`, compiled both `Integral.lean`
+and `LinearForm.lean` successfully. The [matching worker08 log](https://github.com/randogelist/test/actions/runs/47684409098/job/146192641488)
+then reached `Basic.lean` and reported six errors: four lambda-form finite-sum
+measurability applications and two unsolved finite-product bounds in `ENNReal`.
+The build finished with exit code 1 before the final endpoint and axiom checks.
+The exact receipt is
+[`evidence/zeta3-soft-ahvrpnt-20261206-e08-r3.json`](evidence/zeta3-soft-ahvrpnt-20261206-e08-r3.json).
+
+The r4 candidate uses the pinned function-form finite-sum measurability rule
+and explicit finiteness of products of `ENNReal.ofReal` values in `Basic.lean`.
+Its theorem statements and selected AHVRPNT contract are preserved. Previously
+compiled source modules and the final adapters are unchanged. This source
+repair requires its own matching native result.
 
 ## The selected input
 

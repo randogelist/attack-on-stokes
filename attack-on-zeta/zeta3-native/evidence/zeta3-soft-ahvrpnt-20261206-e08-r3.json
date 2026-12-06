@@ -1,0 +1,73 @@
+{
+  "schema": "zeta3-native-work-evidence-v1",
+  "classification": "NATIVE_WORK_FAILURE_NOT_CERTIFICATION",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "1212671243230085483ef1df758b6fcef9080ef5",
+  "request_id": "zeta3-soft-ahvrpnt-20261206-e08-r3",
+  "request_commit": "881b43d09b7e7eb2925b8b31a90f8deeb6adf6ab",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.SoftAWorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "runner_name": "Leaner-08",
+  "run_id": 47684409098,
+  "run_attempt": 1,
+  "job_id": 146192641488,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47684409098/job/146192641488",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 1,
+  "finished_at_utc": "2026-12-06T18:20:12.839755+00:00",
+  "modules_recorded_built": [
+    "OddZetaConditional.Zeta3Native.BeukersSource.Integral",
+    "OddZetaConditional.Zeta3Native.BeukersSource.LinearForm"
+  ],
+  "failed_modules": [
+    "OddZetaConditional.Zeta3Native.BeukersSource.Basic"
+  ],
+  "diagnostics": [
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Basic.lean",
+      "line": 274,
+      "column": 8,
+      "message": "Tactic `apply` failed: could not unify the conclusion of `@Finset.aemeasurable_sum`"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Basic.lean",
+      "line": 280,
+      "column": 8,
+      "message": "Tactic `apply` failed: could not unify the conclusion of `@Finset.aemeasurable_sum`"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Basic.lean",
+      "line": 342,
+      "column": 10,
+      "message": "Tactic `apply` failed: could not unify the conclusion of `@Finset.aemeasurable_sum`"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Basic.lean",
+      "line": 448,
+      "column": 4,
+      "message": "unsolved goals"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Basic.lean",
+      "line": 464,
+      "column": 10,
+      "message": "Tactic `apply` failed: could not unify the conclusion of `@Finset.aemeasurable_sum`"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Basic.lean",
+      "line": 531,
+      "column": 4,
+      "message": "unsolved goals"
+    }
+  ],
+  "expected_completion_marker_observed": false,
+  "endpoint_axiom_check_completed": false,
+  "result_scope": "Exact r3 source and target only; the later repair requires its own matching worker result.",
+  "local_lean_execution": false,
+  "final_certification": false
+}
