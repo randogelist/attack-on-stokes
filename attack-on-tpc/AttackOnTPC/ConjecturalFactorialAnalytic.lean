@@ -1,4 +1,5 @@
 import AttackOnTPC.ArithmeticCore
+import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber
 
 set_option autoImplicit false
 noncomputable section
@@ -11,11 +12,12 @@ namespace AttackOnTPC.ConjecturalClosure
 The exact twin-prime factorial series from the TPC status note.
 
 The definitions below select the actual base-two factorial series and its
-ordinary rational truncations.  The two difficult analytical statements are
-kept as fields of `TwinPrimeFactorialAnalyticModel`: strict tail positivity
-detects a later twin, and positivity of every tail is equivalent to the
-Liouville approximation property.  The generic receiving theorems add no TPC
-axiom.
+ordinary rational truncations. Summability is theoremic: the selected terms
+are pointwise dominated by the standard base-two Liouville series. Residual
+positivity is also proved theoremically. The sole remaining analytical
+statement is kept as a field of `TwinPrimeFactorialAnalyticModel`: positivity
+of every tail is equivalent to Mathlib's standard Liouville predicate. The
+generic receiving theorems add no TPC axiom.
 -/
 
 /-- A twin-prime start strictly beyond the threshold. -/
@@ -49,20 +51,93 @@ def twinPrimeFactorialTruncation (N : ℕ) : ℚ :=
 def twinPrimeFactorialTail (N : ℕ) : ℝ :=
   twinPrimeFactorialValue - (twinPrimeFactorialTruncation N : ℝ)
 
-/-- The approximation formulation used for the selected twin-prime constant.
-The positive lower bound excludes eventually exact rational truncations. -/
-def LiouvilleApproximation (x : ℝ) : Prop :=
-  ∀ m : ℕ, 1 ≤ m → ∃ p : ℤ, ∃ q : ℕ,
-    1 < q ∧
-      0 < |x - (p : ℝ) / (q : ℝ)| ∧
-      |x - (p : ℝ) / (q : ℝ)| < 1 / (q : ℝ) ^ m
+theorem twinPrimeFactorialTerm_nonneg (n : ℕ) :
+    0 ≤ twinPrimeFactorialTerm n := by
+  classical
+  unfold twinPrimeFactorialTerm
+  split_ifs
+  · positivity
+  · exact le_rfl
 
-/-- Exact analytical interface for the selected series.  It contains no
-inhabitant of TPC or of the Liouville property. -/
+theorem twinPrimeFactorialTerm_le_liouvilleTerm (n : ℕ) :
+    twinPrimeFactorialTerm n ≤ 1 / (2 : ℝ) ^ n.factorial := by
+  classical
+  unfold twinPrimeFactorialTerm
+  split_ifs
+  · exact le_rfl
+  · positivity
+
+/-- The selected subseries converges without a conjectural input. -/
+theorem TWIN_PRIME_FACTORIAL_TERM_SUMMABLE :
+    Summable twinPrimeFactorialTerm :=
+  (LiouvilleNumber.summable (m := (2 : ℝ)) (by norm_num)).of_nonneg_of_le
+    twinPrimeFactorialTerm_nonneg twinPrimeFactorialTerm_le_liouvilleTerm
+
+/-- The real cast of the rational coefficient is the selected real coefficient. -/
+@[simp] theorem twinPrimeFactorialRatTerm_cast (n : ℕ) :
+    ((twinPrimeFactorialRatTerm n : ℚ) : ℝ) =
+      twinPrimeFactorialTerm n := by
+  classical
+  simp [twinPrimeFactorialRatTerm, twinPrimeFactorialTerm]
+
+@[simp] theorem twinPrimeFactorialTruncation_cast (N : ℕ) :
+    ((twinPrimeFactorialTruncation N : ℚ) : ℝ) =
+      ∑ n ∈ Finset.range (N + 1), twinPrimeFactorialTerm n := by
+  simp [twinPrimeFactorialTruncation]
+
+/-- The residual is exactly the shifted nonnegative subseries. -/
+theorem twinPrimeFactorialTail_eq_tsum_nat_add (N : ℕ) :
+    twinPrimeFactorialTail N =
+      ∑' i : ℕ, twinPrimeFactorialTerm (i + (N + 1)) := by
+  unfold twinPrimeFactorialTail twinPrimeFactorialValue
+  rw [twinPrimeFactorialTruncation_cast]
+  rw [← TWIN_PRIME_FACTORIAL_TERM_SUMMABLE.sum_add_tsum_nat_add (N + 1)]
+  ring
+
+/-- Tail positivity is an exact theoremic finite/infinite junction. -/
+theorem FACTORIAL_TAIL_POSITIVE_IFF_STRICT_TWIN_TAIL (N : ℕ) :
+    0 < twinPrimeFactorialTail N ↔ StrictTwinTail N := by
+  rw [twinPrimeFactorialTail_eq_tsum_nat_add]
+  constructor
+  · intro hpos
+    by_contra htail
+    unfold StrictTwinTail at htail
+    push_neg at htail
+    have hzero :
+        (fun i : ℕ => twinPrimeFactorialTerm (i + (N + 1))) =
+          fun _ => 0 := by
+      funext i
+      have hnot : ¬ TwinAt (i + (N + 1)) :=
+        htail (i + (N + 1)) (by omega)
+      simp [twinPrimeFactorialTerm, hnot]
+    have hsumzero :
+        (∑' i : ℕ, twinPrimeFactorialTerm (i + (N + 1))) = 0 := by
+      rw [hzero]
+      simp
+    rw [hsumzero] at hpos
+    exact (lt_irrefl 0) hpos
+  · rintro ⟨n, hn, ht⟩
+    have hsum :
+        Summable (fun i : ℕ =>
+          twinPrimeFactorialTerm (i + (N + 1))) :=
+      (summable_nat_add_iff (N + 1)).2
+        TWIN_PRIME_FACTORIAL_TERM_SUMMABLE
+    have hindex : n - (N + 1) + (N + 1) = n := by omega
+    apply hsum.tsum_pos
+    · intro i
+      exact twinPrimeFactorialTerm_nonneg _
+    · exact n - (N + 1)
+    · rw [hindex]
+      simp [twinPrimeFactorialTerm, ht]
+
+/-- Use Mathlib's standard Liouville predicate for the selected constant.
+It is the direct input to Mathlib's formal Liouville transcendence theorem. -/
+abbrev LiouvilleApproximation (x : ℝ) : Prop := Liouville x
+
+/-- Exact remaining analytical interface for the selected series. It contains
+no inhabitant of TPC or of the Liouville property. Summability and residual
+positivity are no longer axiom fields. -/
 structure TwinPrimeFactorialAnalyticModel : Prop where
-  summable : Summable twinPrimeFactorialTerm
-  tail_positive_iff :
-    ∀ N : ℕ, 0 < twinPrimeFactorialTail N ↔ StrictTwinTail N
   liouville_iff_tail_positive :
     LiouvilleApproximation twinPrimeFactorialValue ↔
       ∀ N : ℕ, 0 < twinPrimeFactorialTail N
@@ -70,30 +145,28 @@ structure TwinPrimeFactorialAnalyticModel : Prop where
 def FactorialTailPositive : Prop :=
   ∀ N : ℕ, 0 < twinPrimeFactorialTail N
 
-theorem FACTORIAL_RESIDUAL_POSITIVE_IFF_STRICT_TWIN_TAIL
-    (M : TwinPrimeFactorialAnalyticModel) (N : ℕ) :
+theorem FACTORIAL_RESIDUAL_POSITIVE_IFF_STRICT_TWIN_TAIL (N : ℕ) :
     0 < twinPrimeFactorialValue -
         (twinPrimeFactorialTruncation N : ℝ) ↔
       StrictTwinTail N := by
   change 0 < twinPrimeFactorialTail N ↔ StrictTwinTail N
-  exact M.tail_positive_iff N
+  exact FACTORIAL_TAIL_POSITIVE_IFF_STRICT_TWIN_TAIL N
 
-theorem TPC_IFF_FACTORIAL_TAIL_POSITIVE
-    (M : TwinPrimeFactorialAnalyticModel) :
+theorem TPC_IFF_FACTORIAL_TAIL_POSITIVE :
     TwinPrimeConjecture ↔ FactorialTailPositive := by
   rw [TPC_IFF_STRICT_TWIN_TAIL]
   unfold FactorialTailPositive
   constructor
   · intro h N
-    exact (M.tail_positive_iff N).2 (h N)
+    exact (FACTORIAL_TAIL_POSITIVE_IFF_STRICT_TWIN_TAIL N).2 (h N)
   · intro h N
-    exact (M.tail_positive_iff N).1 (h N)
+    exact (FACTORIAL_TAIL_POSITIVE_IFF_STRICT_TWIN_TAIL N).1 (h N)
 
 theorem TPC_IFF_FACTORIAL_MODEL_LIOUVILLE
     (M : TwinPrimeFactorialAnalyticModel) :
     TwinPrimeConjecture ↔
       LiouvilleApproximation twinPrimeFactorialValue :=
-  (TPC_IFF_FACTORIAL_TAIL_POSITIVE M).trans
+  TPC_IFF_FACTORIAL_TAIL_POSITIVE.trans
     M.liouville_iff_tail_positive.symm
 
 theorem FACTORIAL_TAIL_POSITIVE_IFF_LIOUVILLE
@@ -101,5 +174,22 @@ theorem FACTORIAL_TAIL_POSITIVE_IFF_LIOUVILLE
     FactorialTailPositive ↔
       LiouvilleApproximation twinPrimeFactorialValue :=
   M.liouville_iff_tail_positive.symm
+
+theorem TPC_TO_FACTORIAL_IRRATIONAL
+    (M : TwinPrimeFactorialAnalyticModel)
+    (hTPC : TwinPrimeConjecture) :
+    Irrational twinPrimeFactorialValue :=
+  Liouville.irrational ((TPC_IFF_FACTORIAL_MODEL_LIOUVILLE M).mp hTPC)
+
+theorem TPC_TO_FACTORIAL_TRANSCENDENTAL
+    (M : TwinPrimeFactorialAnalyticModel)
+    (hTPC : TwinPrimeConjecture) :
+    Transcendental ℤ twinPrimeFactorialValue :=
+  Liouville.transcendental ((TPC_IFF_FACTORIAL_MODEL_LIOUVILLE M).mp hTPC)
+
+#print axioms TWIN_PRIME_FACTORIAL_TERM_SUMMABLE
+#print axioms FACTORIAL_TAIL_POSITIVE_IFF_STRICT_TWIN_TAIL
+#print axioms TPC_IFF_FACTORIAL_TAIL_POSITIVE
+#print axioms TPC_TO_FACTORIAL_TRANSCENDENTAL
 
 end AttackOnTPC.ConjecturalClosure
