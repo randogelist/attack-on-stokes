@@ -80,7 +80,7 @@ theorem eulerCellCheck_iff (k J : ℕ) (b : ℤ) :
     eulerCellCheck k J b = true ↔ EulerCellConditions k J b := by
   simp [eulerCellCheck]
 
-/-- Concrete arithmetic examples on the actual Euler-series numerators.
+/- Concrete arithmetic examples on the actual Euler-series numerators.
 These are finite examples only, not a proof of cofinal success. -/
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 2000000 in
