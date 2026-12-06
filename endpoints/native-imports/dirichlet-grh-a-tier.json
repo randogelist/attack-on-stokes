@@ -1,0 +1,31 @@
+{
+  "schema": "native-import-link-v1",
+  "classification": "PREPARED_PENDING_NATIVE_OLEAN_MIRROR",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "langlands-assembly",
+  "umbrella_import": "LanglandsAssembly.NativeImports",
+  "specific_import": "LanglandsAssembly.NativeImports.DirichletGRH",
+  "implementation_import": "LanglandsAssembly.ATierableDirichletGRHIdentities",
+  "parameterized": true,
+  "strict_roots": [
+    "LanglandsAssembly.NativeImports.DIRICHLET_GRH_CLOSURE_ATLAS",
+    "LanglandsAssembly.NativeImports.RH_IFF_PRIMITIVE_DIRICHLET_GRH",
+    "LanglandsAssembly.NativeImports.RH_IFF_TEXTBOOK_DIRICHLET_GRH",
+    "LanglandsAssembly.NativeImports.RH_IFF_FINITE_DIRICHLET_FACTORIZATION_GRH",
+    "LanglandsAssembly.NativeImports.GENERALIZED_CAYLEY_LIFT_OF_FOUR_FACTORS",
+    "LanglandsAssembly.NativeImports.GENERALIZED_CAYLEY_LIFT_OF_HVR_PROPAGATION"
+  ],
+  "selected_package_not_reexported": "LanglandsAssembly.ATierableDirichletGRHIdentities.identities",
+  "workcheck_target": "+LanglandsAssembly.NativeImports.DirichletGRHWorkCheck:leanArts",
+  "mirror_manifest": "endpoints/native-imports/mirrors/dirichlet-grh.json",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "project_axioms_permitted": false,
+  "native_result_observed": false,
+  "source_free_mirror_observed": false,
+  "final_certification": false
+}
