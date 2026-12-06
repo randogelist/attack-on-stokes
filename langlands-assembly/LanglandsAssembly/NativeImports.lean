@@ -1,0 +1,9 @@
+import LanglandsAssembly.NativeImports.GrandRH
+
+/-!
+# Stable strict native-import surface
+
+Only parameterized theorem roots whose nonstandard inputs remain explicit are
+re-exported here.  Selected Soft-A wrappers carrying copied project axioms are
+not part of this import surface.
+-/
