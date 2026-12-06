@@ -1,0 +1,325 @@
+{
+  "schema": "zeta7-local-spine-intermediate-admissions-v1",
+  "branch": "main",
+  "target_tier": "B-Tier",
+  "source_package": "attack-on-zeta-odd",
+  "foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d"
+  },
+  "workflow": {
+    "worker_pair": [
+      "leaner-e-01",
+      "leaner-e-02"
+    ],
+    "edge_loop_before_bridge_loop": true,
+    "bridge_source_gate": "Every prerequisite source endpoint published and exact-readback before bridge construction",
+    "native_admission_gate": "Exact request-bound native terminal evidence required; publication and source markers do not pass it",
+    "same_push_distinct_requests": true,
+    "no_ci_state_polling": true,
+    "marker": "!=!",
+    "marker_scope": "SOURCE_BRIDGE_BUILT only, unless stronger matching evidence is separately recorded",
+    "edge_loop_completed_before_bridge_construction": true,
+    "bridge_loop_completed": true
+  },
+  "edge_source": "01885b3a39c1045c07908e3595d560b7e72ac2e8",
+  "edges": [
+    {
+      "id": "zeta7-spine-e01-01885b3a-w01-r1",
+      "edge": "E01",
+      "module": "PolynomialLattice",
+      "source": "01885b3a39c1045c07908e3595d560b7e72ac2e8",
+      "target": "+Zeta7Spine.PolynomialLattice:leanArts",
+      "worker": "leaner-e-01",
+      "scheduler_commit": "41254c5577c4885f31f09313e0ab1c2a77101fba",
+      "state": "SUBMITTED",
+      "execution": "UNKNOWN",
+      "result": "UNKNOWN",
+      "source_readback": "EXACT",
+      "request_readback": "EXACT"
+    },
+    {
+      "id": "zeta7-spine-e02-01885b3a-w02-r1",
+      "edge": "E02",
+      "module": "QuadraticDecay",
+      "source": "01885b3a39c1045c07908e3595d560b7e72ac2e8",
+      "target": "+Zeta7Spine.QuadraticDecay:leanArts",
+      "worker": "leaner-e-02",
+      "scheduler_commit": "41254c5577c4885f31f09313e0ab1c2a77101fba",
+      "state": "SUBMITTED",
+      "execution": "UNKNOWN",
+      "result": "UNKNOWN",
+      "source_readback": "EXACT",
+      "request_readback": "EXACT"
+    },
+    {
+      "id": "zeta7-spine-e03-01885b3a-w01-r1",
+      "edge": "E03",
+      "module": "FactorBudget",
+      "source": "01885b3a39c1045c07908e3595d560b7e72ac2e8",
+      "target": "+Zeta7Spine.FactorBudget:leanArts",
+      "worker": "leaner-e-01",
+      "scheduler_commit": "aa580c3b2371828daff7b5783897f2d40f626c6d",
+      "state": "SUBMITTED",
+      "execution": "UNKNOWN",
+      "result": "UNKNOWN",
+      "source_readback": "EXACT",
+      "request_readback": "EXACT"
+    },
+    {
+      "id": "zeta7-spine-e04-01885b3a-w02-r1",
+      "edge": "E04",
+      "module": "SquareBudget",
+      "source": "01885b3a39c1045c07908e3595d560b7e72ac2e8",
+      "target": "+Zeta7Spine.SquareBudget:leanArts",
+      "worker": "leaner-e-02",
+      "scheduler_commit": "aa580c3b2371828daff7b5783897f2d40f626c6d",
+      "state": "SUBMITTED",
+      "execution": "UNKNOWN",
+      "result": "UNKNOWN",
+      "source_readback": "EXACT",
+      "request_readback": "EXACT"
+    }
+  ],
+  "bridges": [
+    {
+      "id": "B01",
+      "module": "PolynomialBridge",
+      "prerequisites": [
+        "E01",
+        "E02"
+      ],
+      "state": "SOURCE_BUILT_PUBLISHED_EXACT_READBACK",
+      "native_result": "UNKNOWN",
+      "source_commit": "3ffee0fa58226612427881415b6d6bb453e8299b",
+      "prerequisite_source_commit": "01885b3a39c1045c07908e3595d560b7e72ac2e8",
+      "prerequisite_source_gate": "EXACT_READBACK_BEFORE_CONSTRUCTION",
+      "marker": "!=!",
+      "request": {
+        "id": "zeta7-spine-b01-3ffee0fa-w01-r1",
+        "bridge": "B01",
+        "module": "PolynomialBridge",
+        "source": "3ffee0fa58226612427881415b6d6bb453e8299b",
+        "target": "+Zeta7Spine.PolynomialBridge:leanArts",
+        "worker": "leaner-e-01",
+        "scheduler_commit": "345e48d659bf19036bf34ac1ec1bfb0577f30984",
+        "state": "SUBMITTED",
+        "execution": "UNKNOWN",
+        "result": "UNKNOWN",
+        "source_readback": "EXACT",
+        "request_readback": "EXACT"
+      }
+    },
+    {
+      "id": "B02",
+      "module": "SquareBudgetBridge",
+      "prerequisites": [
+        "E03",
+        "E04"
+      ],
+      "state": "SOURCE_BUILT_PUBLISHED_EXACT_READBACK",
+      "native_result": "UNKNOWN",
+      "source_commit": "3ffee0fa58226612427881415b6d6bb453e8299b",
+      "prerequisite_source_commit": "01885b3a39c1045c07908e3595d560b7e72ac2e8",
+      "prerequisite_source_gate": "EXACT_READBACK_BEFORE_CONSTRUCTION",
+      "marker": "!=!",
+      "request": {
+        "id": "zeta7-spine-b02-3ffee0fa-w02-r1",
+        "bridge": "B02",
+        "module": "SquareBudgetBridge",
+        "source": "3ffee0fa58226612427881415b6d6bb453e8299b",
+        "target": "+Zeta7Spine.SquareBudgetBridge:leanArts",
+        "worker": "leaner-e-02",
+        "scheduler_commit": "345e48d659bf19036bf34ac1ec1bfb0577f30984",
+        "state": "SUBMITTED",
+        "execution": "UNKNOWN",
+        "result": "UNKNOWN",
+        "source_readback": "EXACT",
+        "request_readback": "EXACT"
+      }
+    },
+    {
+      "id": "B03",
+      "module": "ZetaSevenBridge",
+      "prerequisites": [
+        "B01",
+        "B02"
+      ],
+      "state": "SOURCE_BUILT_PUBLISHED_EXACT_READBACK",
+      "native_result": "UNKNOWN",
+      "prerequisite_source_commit": "3ffee0fa58226612427881415b6d6bb453e8299b",
+      "prerequisite_source_gate": "B01_AND_B02_EXACT_READBACK_BEFORE_CONSTRUCTION",
+      "source_commit": "a26932ae4d80e477d722d468cb9e272563c7e511",
+      "marker": "!=!",
+      "request": {
+        "id": "zeta7-spine-b03-a26932ae-w01-r1",
+        "bridge": "B03",
+        "module": "ZetaSevenBridge",
+        "source": "a26932ae4d80e477d722d468cb9e272563c7e511",
+        "target": "+Zeta7Spine.ZetaSevenBridge:leanArts",
+        "worker": "leaner-e-01",
+        "scheduler_commit": "cad14ff9dc851c0729ca1c0d9b6e807ed1883104",
+        "state": "SUBMITTED",
+        "execution": "UNKNOWN",
+        "result": "UNKNOWN",
+        "source_readback": "EXACT",
+        "request_readback": "EXACT"
+      }
+    },
+    {
+      "id": "B04",
+      "module": "DenominatorBridge",
+      "prerequisites": [
+        "B01",
+        "B02"
+      ],
+      "state": "SOURCE_BUILT_PUBLISHED_EXACT_READBACK",
+      "native_result": "UNKNOWN",
+      "prerequisite_source_commit": "3ffee0fa58226612427881415b6d6bb453e8299b",
+      "prerequisite_source_gate": "B01_AND_B02_EXACT_READBACK_BEFORE_CONSTRUCTION",
+      "source_commit": "a26932ae4d80e477d722d468cb9e272563c7e511",
+      "marker": "!=!",
+      "request": {
+        "id": "zeta7-spine-b04-a26932ae-w02-r1",
+        "bridge": "B04",
+        "module": "DenominatorBridge",
+        "source": "a26932ae4d80e477d722d468cb9e272563c7e511",
+        "target": "+Zeta7Spine.DenominatorBridge:leanArts",
+        "worker": "leaner-e-02",
+        "scheduler_commit": "cad14ff9dc851c0729ca1c0d9b6e807ed1883104",
+        "state": "SUBMITTED",
+        "execution": "UNKNOWN",
+        "result": "UNKNOWN",
+        "source_readback": "EXACT",
+        "request_readback": "EXACT"
+      }
+    }
+  ],
+  "open_supplies": [
+    "Integer polynomial realization of the actual determinant family at zeta(7)",
+    "Eventual normalized analytic factor bound",
+    "Cofinal exact square budget for the actual integer factor"
+  ],
+  "evidence": {
+    "native_results": "UNKNOWN",
+    "final_certification": "NOT_ESTABLISHED",
+    "database_admission": "NOT_ESTABLISHED",
+    "irrationality_of_zeta7": "NOT_ESTABLISHED",
+    "static_inspection": "DECLARED_IMPORTS_AND_FULL_PROOF_BODIES_REVIEWED",
+    "source_endpoint_existence": "EXACT_PUBLISHED_READBACK",
+    "native_runtime_access": "NO_CONNECTED_AUTHENTICATED_ASSISTANT_ENDPOINT",
+    "ci_state_reads": 0,
+    "assistant_local_lean_lake_kernel_execution": 0,
+    "explicit_hash_operations": 0
+  },
+  "submission_pairs": [
+    {
+      "pair": 1,
+      "kind": "EDGES",
+      "nodes": [
+        "E01",
+        "E02"
+      ],
+      "scheduler_commit": "41254c5577c4885f31f09313e0ab1c2a77101fba",
+      "requests": [
+        "zeta7-spine-e01-01885b3a-w01-r1",
+        "zeta7-spine-e02-01885b3a-w02-r1"
+      ]
+    },
+    {
+      "pair": 2,
+      "kind": "EDGES",
+      "nodes": [
+        "E03",
+        "E04"
+      ],
+      "scheduler_commit": "aa580c3b2371828daff7b5783897f2d40f626c6d",
+      "requests": [
+        "zeta7-spine-e03-01885b3a-w01-r1",
+        "zeta7-spine-e04-01885b3a-w02-r1"
+      ]
+    },
+    {
+      "pair": 3,
+      "kind": "BRIDGES",
+      "nodes": [
+        "B01",
+        "B02"
+      ],
+      "scheduler_commit": "345e48d659bf19036bf34ac1ec1bfb0577f30984",
+      "requests": [
+        "zeta7-spine-b01-3ffee0fa-w01-r1",
+        "zeta7-spine-b02-3ffee0fa-w02-r1"
+      ]
+    },
+    {
+      "pair": 4,
+      "kind": "BRIDGES",
+      "nodes": [
+        "B03",
+        "B04"
+      ],
+      "scheduler_commit": "cad14ff9dc851c0729ca1c0d9b6e807ed1883104",
+      "requests": [
+        "zeta7-spine-b03-a26932ae-w01-r1",
+        "zeta7-spine-b04-a26932ae-w02-r1"
+      ]
+    }
+  ],
+  "all_modules_source_revision": "a26932ae4d80e477d722d468cb9e272563c7e511",
+  "static_import_graph": [
+    {
+      "module": "PolynomialLattice",
+      "local_imports": [],
+      "static_match": true
+    },
+    {
+      "module": "QuadraticDecay",
+      "local_imports": [],
+      "static_match": true
+    },
+    {
+      "module": "FactorBudget",
+      "local_imports": [],
+      "static_match": true
+    },
+    {
+      "module": "SquareBudget",
+      "local_imports": [],
+      "static_match": true
+    },
+    {
+      "module": "PolynomialBridge",
+      "local_imports": [
+        "PolynomialLattice",
+        "QuadraticDecay"
+      ],
+      "static_match": true
+    },
+    {
+      "module": "SquareBudgetBridge",
+      "local_imports": [
+        "FactorBudget",
+        "SquareBudget"
+      ],
+      "static_match": true
+    },
+    {
+      "module": "ZetaSevenBridge",
+      "local_imports": [
+        "PolynomialBridge",
+        "SquareBudgetBridge"
+      ],
+      "static_match": true
+    },
+    {
+      "module": "DenominatorBridge",
+      "local_imports": [
+        "PolynomialBridge",
+        "SquareBudgetBridge"
+      ],
+      "static_match": true
+    }
+  ],
+  "prior_requests_preserved": true
+}

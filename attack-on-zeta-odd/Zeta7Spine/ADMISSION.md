@@ -3,52 +3,98 @@
 Branch: main  
 Target: B-Tier
 
-This directory separates independent theorem edges from their connecting bridges.
-All current Lean files are prepared source; native work evidence is recorded
-separately in immutable request bindings.
+This batch implements dual concurrent intermediate submission: distinct
+modules are paired on workers 01 and 02 in one scheduler push. All four edges
+were published, read back, and submitted before bridge construction began.
+Every bridge was constructed only after its prerequisite source endpoints
+existed at an exact published revision.
 
-## Edge loop
+## Dependency graph
 
-| ID | Module | Public endpoint |
+```mermaid
+flowchart TD
+  E01["E01 Integer lattice"] --> B01["B01 Polynomial contraction"]
+  E02["E02 Quadratic decay"] --> B01
+  E03["E03 Factor bounds"] --> B02["B02 Square budget contraction"]
+  E04["E04 Integer square budget"] --> B02
+  B01 --> B03["B03 Zeta-seven receiver"]
+  B02 --> B03
+  B01 --> B04["B04 Finite denominator bound"]
+  B02 --> B04
+```
+
+## Source endpoints
+
+| Node | Module | Public endpoint |
 |---|---|---|
 | E01 | PolynomialLattice | rational_polynomial_floor; irrational_of_small_polynomials |
 | E02 | QuadraticDecay | pow_mul_exp_neg_sq_lt_one; quadratic_decay_threshold |
 | E03 | FactorBudget | contraction_of_log_bounds |
 | E04 | SquareBudget | log_le_of_square_budget; half_margin_balance; half_margin_pos |
+| B01 | PolynomialBridge | ne_fraction_of_quadratic_decay; irrational_of_cofinal_quadratic_decay |
+| B02 | SquareBudgetBridge | contraction_at_square_budget; cofinal_decay_of_square_budgets |
+| B03 | ZetaSevenBridge | zeta7_irrational_of_cofinal_square_budgets |
+| B04 | DenominatorBridge | denominator_lower_bound_of_square_budget |
 
-Each edge imports Mathlib only. Pairs are E01/E02 and E03/E04, assigned to
-leaner-e-01 and leaner-e-02 respectively. Each pair is to be published in one
-scheduler push using two distinct, immutable module requests.
+Each edge imports Mathlib only. B01 imports E01/E02; B02 imports E03/E04;
+B03 and B04 each import B01/B02. Namespaces are `Zeta7Spine.<Module>`.
 
-## Bridge loop
+## Mathematical interfaces
 
-A bridge source may be constructed only after every listed prerequisite module
-and its exact endpoint have been published and read back. Native acceptance is
-a separate gate: missing or unbound compiler evidence remains UNKNOWN.
+Put
+`A0 = 25493/72000`, `B0 = 1123/3240`, and
+`c0 = 4837/1296000 > 0`. E04 records the exact identity
+`c0 = (A0-c0)-B0`.
 
-| ID | Planned module | Prerequisite endpoints | Purpose |
-|---|---|---|---|
-| B01 | PolynomialBridge | E01 irrational_of_small_polynomials; E02 quadratic_decay_threshold | Cofinal positive polynomial contraction implies irrationality |
-| B02 | SquareBudgetBridge | E03 contraction_of_log_bounds; E04 log_le_of_square_budget and half_margin_balance | Cofinal square budgets and eventual factor bounds imply contraction |
-| B03 | ZetaSevenBridge | B01 irrational_of_cofinal_quadratic_decay; B02 cofinal_decay_of_square_budgets | Specialize the receiver to the actual real part of zeta(7) |
-| B04 | DenominatorBridge | B01 finite polynomial exclusion; B02 contraction_at_square_budget | One finite square budget forces a lower bound on a possible rational denominator |
+For a positive integer L, the exact finite square budget
+`L^2 <= 2^(k^2)` gives `log L <= B0*k^2`.
+Together with `f > 0`, `v = f*L`, and
+`log f <= -(A0-c0)*k^2`, B02 gives
+`0 < v <= exp(-c0*k^2)`.
 
-B01/B02 form the first independent bridge pair; B03/B04 form the second.
-These bridge modules are not present in the initial edge publication.
+E01 supplies the rational lattice floor:
+if `p : Z[X]`, `degree p <= k`, `b > 0`, and `p(a/b) != 0`,
+then `1 <= abs(p(a/b))*b^k`.
+E02 shows that the quadratic exponential bound beats this floor past the
+explicit logarithmic threshold.
 
-The requested marker `!=!` records a constructed bridge only when accompanied
-by its exact evidence label. A source-built marker does not report a native
-PASS, database admission, final certification, or unconditional irrationality.
+B03 combines these facts for Mathlib's actual
+`(riemannZeta (7 : Complex)).re`. The polynomial realization, positivity,
+eventual analytic bound, and cofinal exact square budgets remain explicit
+theorem arguments. The receiver does not construct those inputs.
 
-## Open mathematical input
+B04 is finite: with one qualifying index `k > 0`, an integer polynomial of
+degree at most k, and the factorization and square-budget estimates above,
+any representation `x = a/b` with integer `b > 0` must satisfy
+`exp(c0*k) <= b`. A single certificate therefore excludes a finite
+denominator range. Irrationality uses the cofinal supply in B03.
 
-No edge manufactures the cofinal budget
-`L(k)^2 <= 2^(k^2)` for the actual determinant family. The factor estimates,
-polynomial realization, and cofinal arithmetic supply remain explicit inputs
-to the planned zeta-seven receiver. Finite certificates can still yield
-pointwise denominator exclusions without asserting cofinality.
+## Submission and evidence
 
-Lean is pinned to 4.33.0 and Mathlib to
+[Admissions.json](Admissions.json) records exact source revisions, dependency
+existence gates, immutable request IDs, assigned workers, and same-push pairs.
+The pairs are E01/E02, E03/E04, B01/B02, then B03/B04. Paired publication
+requests parallel native execution; actual worker pickup order and overlap
+are not inferred.
+
+The requested marker `!=!` means **source bridge built and published** in
+this batch. It is always accompanied by its evidence state. Source readback
+establishes endpoint presence in source; it does not establish successful
+elaboration or a compiled declaration.
+
+Native states remain UNKNOWN until exact request-bound observations arrive.
+A submitted request is not a queued/running/finished observation. A native
+work pass, final certification, database admission, and published binary are
+separate evidence gates.
+
+## Remaining supply
+
+The actual determinant-family cofinal square budget remains open. The
+polynomial realization and eventual analytic estimates also require their
+own native formal providers before the actual-zeta receiver can be applied.
+No `axiom`, omitted proof, or assumed irrationality closes these inputs.
+
+Lean remains pinned to 4.33.0 and Mathlib to
 db584cd6d46c92f209a44c0f1c829460d327499d. The existing default package target and
-the project goal are unchanged. No assistant-local Lean/Lake/kernel execution,
-explicit hashing, or CI state polling is part of this source preparation.
+project goal remain unchanged. No assistant-local Lean/Lake/kernel execution,
+explicit hashing, or CI state polling was performed.
