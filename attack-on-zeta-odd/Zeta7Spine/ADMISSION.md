@@ -323,3 +323,47 @@ recorded source graph, and the textual scan found no omitted-proof tokens.
 These inspections are not native compiler evidence. The paper's cofinal
 enclosure-width supply is not the cofinal arithmetic supply needed by the
 original many-pole irrationality receiver.
+
+## AHVRPNT witness specialization: paper continuation
+
+[AHVRPNT_WITNESS_SPECIALIZATION.md](AHVRPNT_WITNESS_SPECIALIZATION.md)
+uses the full literal standing characterwise AHVRPNT hypothesis through
+the existing anchored paper lift to Dirichlet GRH. A uniform character
+estimate and an endpoint bounded-variation argument control the entire
+moving range Z_K<p<=K/5, without a reciprocal lower-endpoint loss.
+Finite-group Parseval bounds the Fourier complexity by the square root
+of the unit-group size times the vector endpoint/variation norm.
+An explicit rational step-profile packet gives an exact rational upper
+mean and a rational upper complexity bound, with pointwise valuation
+domination kept as the required arithmetic certificate.
+
+For proved arithmetic providers on one common cofinal set, the resulting
+rational witness margin is
+
+\[
+\mathcal W(u,v)=\frac{333}{800}u+v-\frac{25493}{72000}.
+\]
+
+Here u bounds loglog(K)*(1-eta_K), and v bounds the principal integral
+of a genuine majorant for the actual denominator valuations c_K(p)/K.
+A strict negative margin would yield the positive integer-polynomial
+contraction needed for irrationality. Neither the necessary filter
+recovery rate nor a sufficiently small principal integral is proved.
+
+The note also derives a new coarse profile in the pole basis. Combining
+its 1/x bound with the earlier uniform nonfilter bound gives a valid
+principal integral (407/160)*log(q_K)+O(1). This improves the previous
+profile of asymptotic size 20*q_K but still fails a fixed witness budget.
+Neither statement is a lower bound for the actual cost.
+
+Separately, the existing denominator-238 Farey interval and the uniform
+AHVR prime-power estimate give rho_X(x)<1/168 uniformly throughout that
+interval under explicit gates on X and the character-estimate constant.
+This applies at actual zeta(7), but does not give cofinal energy vanishing
+or a stronger rational-denominator exclusion.
+
+This continuation is a paper derivation, with independent mathematical
+reviews. It adds no Lean module or native request. The twenty existing
+spine submissions retain their recorded bindings and UNKNOWN execution
+and result states. The full AHVR hypothesis and the unfilled formal
+harmonic-lift provider retain their existing evidence boundaries.
