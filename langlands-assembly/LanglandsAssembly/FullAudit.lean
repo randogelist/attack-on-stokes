@@ -1,0 +1,32 @@
+import LanglandsAssembly.PLSIAxiomaticMaster
+import LanglandsAssembly.GrandRHArithmeticSkeletonAudit
+import LanglandsAssembly.PoissonLelongTopLevel
+import LanglandsAssembly.ATierableAxiomEndpointsAudit
+import LanglandsAssembly.ATierableDirichletGRHAudit
+import LanglandsAssembly.ATierCayleyAudit
+import LanglandsAssembly.ATierHXYAudit
+import LanglandsAssembly.Audit
+import LanglandsAssembly.DedekindGrandRHBridgeAudit
+import LanglandsAssembly.GrandRHEquivalencesAudit
+import LanglandsAssembly.HypothesizedAudit
+import LanglandsAssembly.PotentiallyATierableGrandRHClosureAudit
+import LanglandsAssembly.PotentiallyATierableUniversalClosureAudit
+import LanglandsAssembly.SoftATierClosureContractAudit
+import LanglandsAssembly.SoftATierGrandRHClosureAudit
+import LanglandsAssembly.SoftATierGrandRHInvestigationAudit
+import LanglandsAssembly.SoftATierUniversalClosureAudit
+import LanglandsAssembly.UniversalGrandDedekindAudit
+
+/-!
+# Historical full Langlands audit aggregate
+
+This module preserves the former default aggregate, including selected axiom
+registries and Soft-A investigation audits.  It is retained for provenance,
+regression checks, and explicit full-project audits.
+
+New theorem code and default package builds should import the strict surface:
+
+```lean
+import LanglandsAssembly.NativeImports
+```
+-/
