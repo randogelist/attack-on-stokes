@@ -1,0 +1,42 @@
+{
+  "schema": "conjecture-zeta-odd-axiom-input-native-work-v1",
+  "classification": "AXIOM_DEPENDENT_NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "c0beb70f551abd00d9a6cd7191cc05f762f68e02",
+  "source_branch": "main",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.ConjectureZetaOddAxiomInputWorkCheck:leanArts",
+  "worker": "leaner-e-01",
+  "request_id": "czo-axiom-w01-c0beb70f551a-r1",
+  "scheduler_repository": "randogelist/test",
+  "scheduler_branch": "main",
+  "scheduler_request_commit": "ee97dffed211a0a0459ca15c7d5fee7433250d92",
+  "scheduler_request_path": "requests/czo-axiom-w01-c0beb70f551a-r1.json",
+  "submission_state": "SUBMITTED",
+  "source_readback_exact": true,
+  "request_readback_exact": true,
+  "native_state": "UNKNOWN",
+  "native_exit_code": null,
+  "native_result_observed": false,
+  "lean_toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "research_axiom": "AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd",
+  "research_axiom_type": "AttackOnZeta.CONJECTURE_ZETA_ODD",
+  "endpoints": [
+    {
+      "name": "AttackOnZeta.ConjectureZetaOddAxiomInput.ZETA7_IRRATIONAL",
+      "additional_caller_arguments": []
+    },
+    {
+      "name": "AttackOnZeta.ConjectureZetaOddAxiomInput.DIAGONAL_CERTIFICATES",
+      "additional_caller_arguments": []
+    },
+    {
+      "name": "AttackOnZeta.ConjectureZetaOddAxiomInput.ALL_ODD_ZETA_IRRATIONAL",
+      "additional_caller_arguments": [
+        "AttackOnZeta.ConjectureZetaOdd.StructuralProviders"
+      ]
+    }
+  ],
+  "evidence_scope": "Submission receipt only. The target prints theorem types and transitive axiom dependencies on the assigned native worker. No terminal compiler result, final certification, database admission, or unconditional irrationality claim is recorded here."
+}
