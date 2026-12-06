@@ -1,10 +1,12 @@
 # Zeta(3): exact dual admission and a narrower rational interval
 
-Status: B-Tier derivations and prepared Lean proof bodies. The independent
-irrationality proof remains conditional on arithmetic cofinality. The new
-finite beta construction supplies the analytic admission in prepared source;
-its native acceptance is unobserved. The user assigned native workers leaner-e-10 and leaner-e-11 for
-this batch. Prepared source and successful native work checks are separate.
+Status: B-Tier derivations with a dual native analytic work pass at source
+`546af6e9f3321f79d996a0de4e71e41eded00e26`. Workers 3 and 4 both finished the
+complete integration with build exit 0; see
+[the exact dual receipt](ZETA3_ANALYTIC_DUAL_NATIVE_PASS.json).
+The constructed beta admission and strict enclosure have no research
+input. Independent irrationality still requires arithmetic cofinality.
+This native work pass is separate from final certification.
 
 ## 1. The finite moment minimum has an exact matrix dual
 
@@ -189,7 +191,7 @@ The prepared combined receiver is
 These are AllOrderBetaAdmission and CofinalShiftedCertificate, paired as
 IndependentDualAdmission in the original receiving module. The new
 [recursive optimizer](ZETA3_BETA_OPTIMIZER_B_TIER.md) constructs the first
-proposition in prepared Lean source. Zeta3BetaOptimizer gives rational
+proposition in the source that passed the dual native work check. Zeta3BetaOptimizer gives rational
 normalized vectors at every order; Zeta3BetaMinimum proves their exact
 finite minimum; Zeta3BetaAdmission supplies the two certificates and
 strictDeterminantEnclosure with no analytic hypothesis.
@@ -197,7 +199,7 @@ strictDeterminantEnclosure with no analytic hypothesis.
 The new receiver Zeta3BetaAdmission.ZETA3_IRRATIONAL_OF_COFINAL_SHIFTED_CERTIFICATE
 therefore has only CofinalShiftedCertificate as its explicit research input.
 The cofinal arithmetic admission still needs an independent mathematical
-proof. New source preparation does not establish native acceptance.
+proof. The dual native pass does not supply that mathematical input.
 
 With a supplied enclosure and freely chosen n, cofinal success is equivalent
 to irrationality on paper. In the reverse direction, irrationality makes
@@ -217,7 +219,7 @@ FiniteEnclosure, DeterminantCertificate, and MomentQuadratic. Their scoped
 repairs preserve the theorem statements. See
 [the exact r3 observation](ZETA3_FINITE_NATIVE_R3.json).
 
-This batch has separate user-assigned targets:
+The earlier dual batch had separate user-assigned targets:
 
 | Worker | Target | Scope |
 |---|---|---|
@@ -234,10 +236,15 @@ that the old seed's rational numerator and denominator did not reduce.
 The exact request/run/attempt/worker observations are retained in
 [ZETA3_DUAL_NATIVE_R1.json](ZETA3_DUAL_NATIVE_R1.json).
 
-Scoped source repairs address those diagnostics. The next analytic batch
-adds the finite beta optimizer and its completion; see
-[the recursive construction](ZETA3_BETA_OPTIMIZER_B_TIER.md).
-These new sources have no native acceptance observation yet. Each fresh
-immutable request must bind its exact source and worker; publication alone
-does not establish a queued or running state. A work pass does not prove
-arithmetic cofinality or constitute final certification.
+The first beta batch added the optimizer and its completion, built
+BetaMinimum and RationalInterval, and exposed further scoped elaboration
+errors; see [its exact receipt](ZETA3_BETA_NATIVE_R1.json). After their repair,
+workers 3 and 4 both built the complete Zeta3AnalyticWorkCheck target at
+`546af6e9f3321f79d996a0de4e71e41eded00e26` with exit 0. The final receiving
+theorem still explicitly takes CofinalShiftedCertificate. The exact
+request/run/attempt/worker observations and theorem-dependency diagnostics
+are retained in [the successful dual receipt](ZETA3_ANALYTIC_DUAL_NATIVE_PASS.json).
+See [the closure record](ZETA3_CLOSURE_WORK_B_TIER.md) for the current boundary
+and [the arithmetic investigation](ZETA3_ARITHMETIC_BASELINE_AND_BARRIERS.md)
+for the additional finite results and proved limitations. A work pass does
+not prove arithmetic cofinality or constitute final certification.

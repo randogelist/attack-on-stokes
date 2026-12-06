@@ -1,13 +1,14 @@
 # Zeta(3): an integral-free matrix bridge to the all-order error bounds
 
-Status: **B-Tier paper derivation with prepared Lean implementation.**
+Status: **B-Tier derivation with a dual native analytic work pass.**
 The finite minimum, actual scalar series and limiting comparisons, and
 enclosure transfer have proof bodies. The new recursive finite beta
 optimizer and its integration now supply the all-order enclosure in source.
-Native acceptance is recorded
-module by module; see [the dual admission batch](ZETA3_DUAL_ADMISSION_B_TIER.md).
-This paper note claims no certification. Arithmetic cofinality remains
-unproved independently in this route.
+Workers 3 and 4 both built the complete analytic integration at source
+`546af6e9f3321f79d996a0de4e71e41eded00e26`; see
+[the exact dual receipt](ZETA3_ANALYTIC_DUAL_NATIVE_PASS.json).
+This paper note claims no final certification. Arithmetic cofinality
+remains unproved independently in this route.
 
 The purpose is to connect the already prepared rational annihilator and
 positive-definite Cauchy-matrix algebra to the actual zeta value and the
@@ -509,41 +510,42 @@ Zeta3DeterminantCertificate.DeterminantEnclosure, whose formal
 interface asks only for \(r_n<x\) and the non-strict upper bound.
 It also implies \(n^4(x-r_n)\longrightarrow1\).
 
-## 7. Exact next formal statements and the remaining boundary
+## 7. Formal statements and the remaining boundary
 
-The current source implements the following finite parts. "Prepared"
-means proof bodies with static review; it does not mean native acceptance.
+The current source implements the following parts. The complete integration
+passed on both assigned native workers at `546af6e9`; the table also retains
+the earlier observation for the unchanged CauchyComparison module.
 
 | Target | Exact content | Source status |
 |---|---|---|
-| Real moment-kernel shift | \(M_n(X)c=(X-r_n)\mathbf1\) for every real \(X\) | Module built at d2a3b2d7: Zeta3MomentQuadratic |
-| Finite energy completion | Formula (2.4), with a constructive adjacent-difference representation of the centered vector | Module built at d2a3b2d7: Zeta3MomentQuadratic |
-| Unique normalized minimum | Formula (2.5), with equality only at \(c\) | Module built at d2a3b2d7: Zeta3MomentQuadratic |
-| Shifted reciprocal-cube series | Formula (3.1), justified by finite linearity and entrywise HasSum | Module built at d2a3b2d7: Zeta3MomentSeries |
+| Real moment-kernel shift | \(M_n(X)c=(X-r_n)\mathbf1\) for every real \(X\) | Built on E3/E4 at 546af6e9: Zeta3MomentQuadratic |
+| Finite energy completion | Formula (2.4), with a constructive adjacent-difference representation of the centered vector | Built on E3/E4 at 546af6e9: Zeta3MomentQuadratic |
+| Unique normalized minimum | Formula (2.5), with equality only at \(c\) | Built on E3/E4 at 546af6e9: Zeta3MomentQuadratic |
+| Shifted reciprocal-cube series | Formula (3.1), justified by finite linearity and entrywise HasSum | Built on E3/E4 at 546af6e9: Zeta3MomentSeries |
 | Two positive remainder factorizations | Formulas (4.1)--(4.2) and finite telescoping comparisons | Module built at 24e78b35: Zeta3CauchyComparison |
-| Strict comparison matrices | \(T^{[0]}\succ B\succ T^{[2]}\) | Module built at d2a3b2d7: Zeta3MomentSeries |
-| Finite rational beta optimizer | Equivalent recursive/interpolation construction, with the same exact normalized beta-kernel equation | Prepared: Zeta3BetaOptimizer.beta_optimizer_exists |
-| Exact comparison minimum | Formula (5.7), hence (5.8) | Prepared: Zeta3BetaMinimum |
-| Actual all-order enclosure | Formula (6.3), then the existing enclosure interface | Prepared: Zeta3BetaAdmission.strictDeterminantEnclosure, with no analytic input |
+| Strict comparison matrices | \(T^{[0]}\succ B\succ T^{[2]}\) | Built on E3/E4 at 546af6e9: Zeta3MomentSeries |
+| Finite rational beta optimizer | Equivalent recursive/interpolation construction, with the same exact normalized beta-kernel equation | Built on E3/E4 at 546af6e9: Zeta3BetaOptimizer.beta_optimizer_exists |
+| Exact comparison minimum | Formula (5.7), hence (5.8) | Built on E3/E4 at 546af6e9: Zeta3BetaMinimum |
+| Actual all-order enclosure | Formula (6.3), then the existing enclosure interface | Built on E3/E4 at 546af6e9: Zeta3BetaAdmission.strictDeterminantEnclosure, with no analytic input |
 
 The first three targets use finite linear algebra over real casts of the
 existing rational objects. The comparison work now supplies the scalar
 series and telescoping limits, with strictness from the fixed finite gaps.
 The beta optimizer now has a recursive polynomial construction and finite
 interpolation proof; see [the optimizer record](ZETA3_BETA_OPTIMIZER_B_TIER.md).
-The next assigned analytic target is Zeta3BetaAdmission on worker 10. See the
-[finite-step record](ZETA3_FINITE_STEPS_B_TIER.md) for exact native evidence
-and [the dual admission record](ZETA3_DUAL_ADMISSION_B_TIER.md) for the
-new finite beta interface and sharper arithmetic admission.
+The complete native work target was Zeta3AnalyticWorkCheck on workers 3 and
+4. See [the dual receipt](ZETA3_ANALYTIC_DUAL_NATIVE_PASS.json) for exact
+evidence and [the dual admission record](ZETA3_DUAL_ADMISSION_B_TIER.md)
+for the finite beta interface and sharper arithmetic admission.
 
-The new source removes the analytic enclosure input from its receiving
-theorem. Its native acceptance remains unobserved; a future work pass
-would still not prove the independent irrationality conclusion.
+The source removes the analytic enclosure input from its receiving
+theorem. The observed dual native work pass does not prove the independent
+irrationality conclusion.
 The separate arithmetic proposition
 
 \[
 \forall N\ \exists k\ge N\ \exists n\ge1:
-\operatorname{determinantCheck}(k,n)=\mathrm{true}
+\operatorname{shiftedDeterminantCheck}(k,n)=\mathrm{true}
 \]
 
 would still need an independent proof. Nothing above establishes
@@ -551,3 +553,8 @@ cofinal residue separation, a useful bound on reduced determinant
 denominators, or selected-phase cancellation. Finite denominator
 exclusions and the all-order approximation error must not be promoted
 to that missing arithmetic statement.
+
+Further paper results are recorded in
+[the square-energy refinement](ZETA3_SQUARE_ENERGY_REFINEMENT_NOTE.md)
+and [the arithmetic investigation](ZETA3_ARITHMETIC_BASELINE_AND_BARRIERS.md).
+Their new formulas have not been added as Lean declarations in this pass.

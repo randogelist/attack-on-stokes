@@ -1,16 +1,14 @@
 # Finite steps toward the independent zeta(3) proof
 
-Status: B-Tier derivations and prepared Lean source. The new finite
-conclusions have no research-provider arguments. The third assigned native
-check built the finite roots, affine/slope algebra, annihilator construction,
-and Cauchy comparisons. The following worker-10 check also built the finite
-enclosure, quadratic minimum, dual matrix admission, and actual moment series.
-Both worker-10/11 targets then failed in shared arithmetic elaboration;
-worker 10 also exposed an old certificate-seed normalization. Scoped repairs
-are prepared for those observed errors.
-The follow-up [dual admission batch](ZETA3_DUAL_ADMISSION_B_TIER.md) adds
-actual moment-series comparisons and sharper integer admission. No claim
-of zeta(3) irrationality is made.
+Status: B-Tier derivations with a dual native analytic work pass. Workers 3
+and 4 both built the complete Zeta3AnalyticWorkCheck integration at source
+`546af6e9f3321f79d996a0de4e71e41eded00e26`, including the finite-progress
+module and all-order strict enclosure. See
+[the exact dual receipt](ZETA3_ANALYTIC_DUAL_NATIVE_PASS.json).
+The analytic conclusions have no research-provider arguments. The final
+irrationality receiver still takes CofinalShiftedCertificate, which remains
+unproved independently. No final certification or independent irrationality
+closure is claimed.
 
 Base source: attack-on-stokes/main at
 a22150fec46ed6e159bd9478f65bd95fa99dd53b. The package keeps Lean 4.33.0
@@ -292,7 +290,8 @@ Zeta3MomentSeries supplies the scalar limiting passage, and the prepared
 Zeta3AnalyticAdmission transfers finite beta certificates to
 the strict actual error. The new Zeta3BetaOptimizer and Zeta3BetaMinimum
 construct the all-order beta certificates, and Zeta3BetaAdmission supplies
-the enclosure without an analytic input in prepared source. See
+the enclosure without an analytic input. The complete chain subsequently
+passed on workers 3 and 4 at `546af6e9`. See
 [the recursive optimizer](ZETA3_BETA_OPTIMIZER_B_TIER.md),
 [the dual admission batch](ZETA3_DUAL_ADMISSION_B_TIER.md)
 and [the matrix error bridge](ZETA3_MATRIX_ERROR_BRIDGE_B_TIER.md).
@@ -307,21 +306,23 @@ and [the matrix error bridge](ZETA3_MATRIX_ERROR_BRIDGE_B_TIER.md).
 | Exact moment minimum | Finite completion and unique normalized minimum; module built at d2a3b2d7 |
 | Matrix tail comparisons | Positive remainder identities and finite telescoping; module built at 24e78b35 |
 | Actual moment series and limiting comparisons | HasSum, telescoping, and strict beta comparisons; module built at d2a3b2d7 |
-| Analytic admission | Prepared all-order construction from rational beta optimizers and their exact minima |
+| Analytic admission | All-order construction from rational beta optimizers and their exact minima; built on E3/E4 at 546af6e9 |
 | Arithmetic admission | Sharp two-branch check and full shifted interval check; the latter uses width O(n^-5) |
 | Analytic enclosure for the order-two seed | Actual positive-series proof, with no enclosure input |
 | First finite factorial exclusion | Extended to 5!, with an explicit cell and every denominator dividing 120 excluded |
-| General n^-4 determinant enclosure | Prepared strict all-order proof with no analytic hypothesis in Zeta3BetaAdmission |
+| General n^-4 determinant enclosure | Strict all-order proof with no analytic hypothesis in Zeta3BetaAdmission; built on E3/E4 at 546af6e9 |
 | Cofinal success of actual determinant certificates | Still unproved independently in this route |
 
 Increasing a finite denominator bound does not prove irrationality.
-The all-order optimizer and enclosure assembly now have prepared proof
-bodies awaiting their own native result. The independent cofinal
-arithmetic theorem remains necessary after that analytic work.
+The all-order optimizer and enclosure assembly now have matching dual
+native work results. The independent cofinal arithmetic theorem remains
+necessary. Separate exact Python calculations found shifted witnesses
+through factorial index 10; these are finite evidence, not newly formalized
+Lean certificates. See [the witness data](ZETA3_ARITHMETIC_WITNESSES.json).
 
 ## 7. Source and execution scope
 
-Candidate integration target:
+Initial integration target, retained as historical context:
 
     package: attack-on-zeta
     target: +OddZetaConditional.Zeta3FiniteProgress:leanArts
@@ -370,12 +371,17 @@ reported an unreduced numerator/denominator in the old finite seed.
 See [the exact dual-batch observation](ZETA3_DUAL_NATIVE_R1.json).
 The new repairs replace the unavailable multiplication APIs with explicit
 order arguments and give the seed rational an explicit normalized form.
-The fresh assigned targets are Zeta3BetaAdmission on worker 10, including
-the complete constructed analytic chain, and Zeta3DualCertificate on
-worker 11 for the repaired arithmetic chain.
+The following beta batch at `661db60e` built BetaMinimum and RationalInterval
+but finished with build exit 1 in other modules; see
+[the beta receipt](ZETA3_BETA_NATIVE_R1.json). After the scoped repairs,
+the new user-assigned workers 3 and 4 both finished the full
+Zeta3AnalyticWorkCheck target with exit 0 at
+`546af6e9f3321f79d996a0de4e71e41eded00e26`. The matching request bindings,
+terminal events and theorem-dependency diagnostics are recorded in
+[the successful dual receipt](ZETA3_ANALYTIC_DUAL_NATIVE_PASS.json).
 
 All source bodies retain the existing pinned foundation. Preparation and
 correction used static inspection; no assistant-local Lean/Lake/kernel
-execution or CI polling occurred. Overall integration has no observed pass.
-A native work pass would not establish the open cofinal arithmetic theorem
-or irrationality.
+execution or CI polling occurred. The observed integration pass establishes
+native work acceptance of the analytic chain at its exact revision. It
+does not establish the open cofinal arithmetic theorem or final certification.

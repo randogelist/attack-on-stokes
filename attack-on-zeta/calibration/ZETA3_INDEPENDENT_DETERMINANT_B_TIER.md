@@ -1,26 +1,32 @@
 # Zeta(3): the existing determinant, exact arithmetic, and the remaining proof
 
-Status: **B-Tier mathematical derivation and prepared Lean source. The independent
-irrationality proof is not closed.** The third native check built the finite
-roots, affine/slope algebra, annihilator construction, and Cauchy comparisons.
-The following worker-10 check built the quadratic minimum, finite enclosure,
-dual admission, and actual moment series. Both worker-10/11 targets finished
-with arithmetic elaboration errors, now repaired in prepared source; see
-[the dual admission record](ZETA3_DUAL_ADMISSION_B_TIER.md).
-No certification is claimed. See [the finite-step record](ZETA3_FINITE_STEPS_B_TIER.md).
+Status: **B-Tier derivation with a dual native analytic work pass. The independent
+irrationality proof is not closed.** Workers 3 and 4 both built the complete
+analytic integration at source `546af6e9f3321f79d996a0de4e71e41eded00e26`.
+The strict actual-root enclosure has no research input; the irrationality
+receiver still takes CofinalShiftedCertificate. See
+[the exact dual receipt](ZETA3_ANALYTIC_DUAL_NATIVE_PASS.json) and
+[the closure record](ZETA3_CLOSURE_WORK_B_TIER.md). No final certification
+is claimed.
 
 Follow-up: [the finite-step batch](ZETA3_FINITE_STEPS_B_TIER.md) now
-supplies prepared general affine and positive-slope proof bodies,
+supplies general affine and positive-slope proof bodies,
 all-order normalized coefficients, an exact unique normalized quadratic
 minimum, actual moment-series comparisons, and an actual finite zeta enclosure.
 It removes the analytic premise from the
 order-two seed and extends the finite exclusion to every denominator
 dividing 120. The new [recursive beta optimizer](ZETA3_BETA_OPTIMIZER_B_TIER.md)
-and integration now supply the all-order error bounds in prepared source.
-Native acceptance of that new chain is unobserved, and the independent
-cofinal arithmetic claim remains open.
+and integration now supply the all-order error bounds with matching dual
+native work evidence. The independent cofinal arithmetic claim remains open.
 
-Source inventory: attack-on-stokes/main at
+The subsequent [arithmetic investigation](ZETA3_ARITHMETIC_BASELINE_AND_BARRIERS.md)
+identifies these roots exactly with Ferguson's published Hankel approximants,
+proves that standard LCM-cleared linear forms grow, and isolates the reduced
+arithmetic required by a direct small-form route. Exact Python witnesses
+extend the shifted finite search through factorial index 10; these large
+witnesses have not been added as Lean certificates.
+
+Initial source inventory: attack-on-stokes/main at
 b77aa2b2fede16030a0bf6dd42697cd6c8905d67. The package retains Lean 4.33.0 and
 Mathlib db584cd6d46c92f209a44c0f1c829460d327499d. The broader MMSM goal is
 unchanged. This note develops the literal determinant already in the zeta
@@ -533,20 +539,20 @@ Apéry estimates and Beukers integrals.
 
 The completed work at the paper level is the exact Gram/cofactor identity,
 construction of annihilators at every order, the endpoint error bounds,
-and finite certificate soundness. The prepared Lean modules cover the
+and finite certificate soundness. The Lean modules cover the
 finite annihilator identities, actual first roots, finite arithmetic
 soundness, the exact normalized moment minimum, finite matrix comparisons,
 and the explicitly conditional receiver.
 
-The two remaining kinds of work are:
+The recursive finite beta optimizer, exact comparison minimum, and all-order
+strict enclosure in [the error bridge](ZETA3_MATRIX_ERROR_BRIDGE_B_TIER.md)
+now have matching native work passes on workers 3 and 4 at `546af6e9`.
+They add no research input to the analytic theorem.
 
-1. Obtain matching native results for the new integral-free matrix route
-   in [the error bridge](ZETA3_MATRIX_ERROR_BRIDGE_B_TIER.md). The recursive
-   finite beta optimizer, exact comparison minimum, and all-order strict
-   enclosure now have prepared proof bodies. They add no research input to
-   the analytic theorem; native acceptance of the new source is unobserved.
-2. Prove cofinal success of the actual determinant remainder inequality.
-   This is the unresolved mathematical step in this route, not merely a formalization task.
+The remaining mathematical step is to prove cofinal success of the actual
+shifted determinant remainder inequality. This is an unresolved theorem,
+not merely a formalization task. The current finite witnesses and analytic
+estimates do not supply it.
 
 The immediate research object is the integer pair (U_n,V_n), especially
 the residue (k!U_n) mod V_n and the cofactor sum s_n. The next useful
@@ -572,7 +578,12 @@ At source d2a3b2d70e69746d49352e113633c5dc12ce8b18, worker 10 built
 MomentQuadratic, FiniteEnclosure, DualAdmission, and MomentSeries, while
 both worker-10/11 targets finished with build exit 1. See
 [the dual-batch bound observation](ZETA3_DUAL_NATIVE_R1.json).
-The next assigned targets are the complete constructed Zeta3BetaAdmission
-on worker 10 and the repaired Zeta3DualCertificate on worker 11. Prepared
-source, a native work pass, final certification, and a proof of the open
-cofinal theorem remain separate.
+The first beta batch at `661db60e` built BetaMinimum and RationalInterval
+but finished with build exit 1 elsewhere; see
+[the beta observation](ZETA3_BETA_NATIVE_R1.json). After the remaining scoped
+repairs, both assigned workers 3 and 4 finished Zeta3AnalyticWorkCheck with
+build exit 0 at `546af6e9f3321f79d996a0de4e71e41eded00e26`. Its exact theorem
+types and dependency outputs are retained in
+[the successful dual observation](ZETA3_ANALYTIC_DUAL_NATIVE_PASS.json).
+The native analytic work pass, final certification, and a proof of the
+open cofinal theorem remain separate.

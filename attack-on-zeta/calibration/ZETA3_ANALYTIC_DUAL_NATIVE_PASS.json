@@ -1,0 +1,324 @@
+{
+  "schema": "zeta3-dual-native-work-observation-v1",
+  "classification": "DUAL_NATIVE_ANALYTIC_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "546af6e9f3321f79d996a0de4e71e41eded00e26",
+  "scheduler_repository": "randogelist/test",
+  "scheduler_commit": "9c39df48d5565f4df9e030fdcce2e7d267509c60",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3AnalyticWorkCheck:leanArts",
+  "github_run_id": 47653416540,
+  "github_run_attempt": 1,
+  "lean": "4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "evidence_source": "One-shot inspection of completed exact-source requests and their matching native terminal events, actual builds, theorem types and axiom output.",
+  "observations": [
+    {
+      "assigned_worker": "leaner-e-03",
+      "observed_runner": "Leaner-03",
+      "request_id": "zeta3-analytic-work-546af6e9-e03-r1",
+      "github_job_id": 146094375058,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47653416540/job/146094375058",
+      "observed_state": "FINISHED",
+      "exit_code": 0,
+      "terminal_phase": "build",
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47653416540",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-analytic-work-546af6e9-e03-r1",
+        "runner_name": "Leaner-03",
+        "slot": "03",
+        "source_commit": "546af6e9f3321f79d996a0de4e71e41eded00e26",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3AnalyticWorkCheck:leanArts",
+        "utc": "2026-12-06T13:12:25.694056+00:00"
+      },
+      "built_modules": [
+        {
+          "module": "OddZetaConditional.Zeta3BetaOptimizer",
+          "log_utc": "2026-12-06T13:12:02.9022738Z",
+          "duration_reported": "41s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3DeterminantCertificate",
+          "log_utc": "2026-12-06T13:12:03.7397352Z",
+          "duration_reported": "41s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3MomentQuadratic",
+          "log_utc": "2026-12-06T13:12:03.7649895Z",
+          "duration_reported": "41s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3DualCertificate",
+          "log_utc": "2026-12-06T13:12:03.7717333Z",
+          "duration_reported": "41s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3FiniteEnclosure",
+          "log_utc": "2026-12-06T13:12:10.1143795Z",
+          "duration_reported": "48s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3DualAdmission",
+          "log_utc": "2026-12-06T13:12:10.8582726Z",
+          "duration_reported": "7.9s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3FiniteProgress",
+          "log_utc": "2026-12-06T13:12:16.8071129Z",
+          "duration_reported": "6.6s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3MomentSeries",
+          "log_utc": "2026-12-06T13:12:16.9982309Z",
+          "duration_reported": "6.8s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3AnalyticAdmission",
+          "log_utc": "2026-12-06T13:12:21.3494672Z",
+          "duration_reported": "4.4s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3BetaMinimum",
+          "log_utc": "2026-12-06T13:12:21.4496524Z",
+          "duration_reported": "4.4s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3BetaAdmission",
+          "log_utc": "2026-12-06T13:12:23.3540296Z",
+          "duration_reported": "1.9s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3AnalyticWorkCheck",
+          "log_utc": "2026-12-06T13:12:25.7017287Z",
+          "duration_reported": "2.2s"
+        }
+      ],
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3BetaOptimizer.beta_optimizer_exists",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3BetaMinimum.beta_dual_slack_posSemidef",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3BetaAdmission.allOrderBetaAdmission",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3BetaAdmission.strictDeterminantEnclosure",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3BetaAdmission.ZETA3_IRRATIONAL_OF_COFINAL_SHIFTED_CERTIFICATE",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "target_pass": true,
+      "theorem_diagnostic_log_excerpt": "2026-12-06T13:12:25.7017919Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:15:0: AttackOnZeta.Zeta3BetaOptimizer.beta_optimizer_exists (n : ℕ) :\n2026-12-06T13:12:25.7018425Z   ∃ d,\n2026-12-06T13:12:25.7018729Z     ∑ i, d i = 1 ∧\n2026-12-06T13:12:25.7019127Z       (AttackOnZeta.Zeta3CauchyComparison.betaMatrix (n + 1)).mulVec d = fun x => 1 / ((↑n + 1) ^ 2 * (↑n + 2) ^ 2)\n2026-12-06T13:12:25.7019788Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:16:0: 'AttackOnZeta.Zeta3BetaOptimizer.beta_optimizer_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-06T13:12:25.7020421Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:18:0: AttackOnZeta.Zeta3BetaMinimum.beta_dual_slack_posSemidef (n : ℕ) (L : ℝ) (d : Fin (n + 1) → ℝ) (hd : ∑ i, d i = 1)\n2026-12-06T13:12:25.7021029Z   (hBd : (AttackOnZeta.Zeta3CauchyComparison.betaMatrix (n + 1)).mulVec d = fun x => L) :\n2026-12-06T13:12:25.7022094Z   (AttackOnZeta.Zeta3CauchyComparison.betaMatrix (n + 1) - L • AttackOnZeta.Zeta3DualAdmission.onesMatrix n).PosSemidef\n2026-12-06T13:12:25.7022598Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:19:0: 'AttackOnZeta.Zeta3BetaMinimum.beta_dual_slack_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-06T13:12:25.7023174Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:21:0: AttackOnZeta.Zeta3BetaAdmission.allOrderBetaAdmission : AttackOnZeta.Zeta3AnalyticAdmission.AllOrderBetaAdmission\n2026-12-06T13:12:25.7023734Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:22:0: 'AttackOnZeta.Zeta3BetaAdmission.allOrderBetaAdmission' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-06T13:12:25.7024391Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:24:0: AttackOnZeta.Zeta3BetaAdmission.strictDeterminantEnclosure :\n2026-12-06T13:12:25.7024752Z   AttackOnZeta.Zeta3DualCertificate.StrictDeterminantEnclosure\n2026-12-06T13:12:25.7025166Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:25:0: 'AttackOnZeta.Zeta3BetaAdmission.strictDeterminantEnclosure' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-06T13:12:25.7025684Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:27:0: AttackOnZeta.Zeta3BetaAdmission.ZETA3_IRRATIONAL_OF_COFINAL_SHIFTED_CERTIFICATE\n2026-12-06T13:12:25.7026289Z   (G : AttackOnZeta.Zeta3DualCertificate.CofinalShiftedCertificate) : Irrational (AttackOnZeta.oddZeta 1)\n2026-12-06T13:12:25.7026750Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:28:0: 'AttackOnZeta.Zeta3BetaAdmission.ZETA3_IRRATIONAL_OF_COFINAL_SHIFTED_CERTIFICATE' depends on axioms: [propext,\n2026-12-06T13:12:25.7027734Z  Classical.choice,\n2026-12-06T13:12:25.7028583Z  Quot.sound]"
+    },
+    {
+      "assigned_worker": "leaner-e-04",
+      "observed_runner": "Leaner-04",
+      "request_id": "zeta3-analytic-work-546af6e9-e04-r1",
+      "github_job_id": 146094375059,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47653416540/job/146094375059",
+      "observed_state": "FINISHED",
+      "exit_code": 0,
+      "terminal_phase": "build",
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47653416540",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-analytic-work-546af6e9-e04-r1",
+        "runner_name": "Leaner-04",
+        "slot": "04",
+        "source_commit": "546af6e9f3321f79d996a0de4e71e41eded00e26",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3AnalyticWorkCheck:leanArts",
+        "utc": "2026-12-06T13:12:24.946798+00:00"
+      },
+      "built_modules": [
+        {
+          "module": "OddZetaConditional.Zeta3BetaOptimizer",
+          "log_utc": "2026-12-06T13:12:02.9022208Z",
+          "duration_reported": "41s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3MomentQuadratic",
+          "log_utc": "2026-12-06T13:12:03.0664521Z",
+          "duration_reported": "41s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3DeterminantCertificate",
+          "log_utc": "2026-12-06T13:12:03.0781939Z",
+          "duration_reported": "41s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3DualCertificate",
+          "log_utc": "2026-12-06T13:12:03.2926072Z",
+          "duration_reported": "42s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3FiniteEnclosure",
+          "log_utc": "2026-12-06T13:12:09.0354441Z",
+          "duration_reported": "47s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3DualAdmission",
+          "log_utc": "2026-12-06T13:12:11.3484706Z",
+          "duration_reported": "8.5s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3FiniteProgress",
+          "log_utc": "2026-12-06T13:12:16.3822408Z",
+          "duration_reported": "7.4s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3MomentSeries",
+          "log_utc": "2026-12-06T13:12:16.5811470Z",
+          "duration_reported": "7.6s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3BetaMinimum",
+          "log_utc": "2026-12-06T13:12:20.9222605Z",
+          "duration_reported": "4.4s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3AnalyticAdmission",
+          "log_utc": "2026-12-06T13:12:20.9227056Z",
+          "duration_reported": "4.3s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3BetaAdmission",
+          "log_utc": "2026-12-06T13:12:22.8241956Z",
+          "duration_reported": "1.9s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3AnalyticWorkCheck",
+          "log_utc": "2026-12-06T13:12:24.8367544Z",
+          "duration_reported": "1.9s"
+        }
+      ],
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3BetaOptimizer.beta_optimizer_exists",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3BetaMinimum.beta_dual_slack_posSemidef",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3BetaAdmission.allOrderBetaAdmission",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3BetaAdmission.strictDeterminantEnclosure",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3BetaAdmission.ZETA3_IRRATIONAL_OF_COFINAL_SHIFTED_CERTIFICATE",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "target_pass": true,
+      "theorem_diagnostic_log_excerpt": "2026-12-06T13:12:24.8368524Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:15:0: AttackOnZeta.Zeta3BetaOptimizer.beta_optimizer_exists (n : ℕ) :\n2026-12-06T13:12:24.8381734Z   ∃ d,\n2026-12-06T13:12:24.8422194Z     ∑ i, d i = 1 ∧\n2026-12-06T13:12:24.8461927Z       (AttackOnZeta.Zeta3CauchyComparison.betaMatrix (n + 1)).mulVec d = fun x => 1 / ((↑n + 1) ^ 2 * (↑n + 2) ^ 2)\n2026-12-06T13:12:24.8503057Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:16:0: 'AttackOnZeta.Zeta3BetaOptimizer.beta_optimizer_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-06T13:12:24.8503838Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:18:0: AttackOnZeta.Zeta3BetaMinimum.beta_dual_slack_posSemidef (n : ℕ) (L : ℝ) (d : Fin (n + 1) → ℝ) (hd : ∑ i, d i = 1)\n2026-12-06T13:12:24.8542007Z   (hBd : (AttackOnZeta.Zeta3CauchyComparison.betaMatrix (n + 1)).mulVec d = fun x => L) :\n2026-12-06T13:12:24.8582289Z   (AttackOnZeta.Zeta3CauchyComparison.betaMatrix (n + 1) - L • AttackOnZeta.Zeta3DualAdmission.onesMatrix n).PosSemidef\n2026-12-06T13:12:24.8583281Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:19:0: 'AttackOnZeta.Zeta3BetaMinimum.beta_dual_slack_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-06T13:12:24.8621958Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:21:0: AttackOnZeta.Zeta3BetaAdmission.allOrderBetaAdmission : AttackOnZeta.Zeta3AnalyticAdmission.AllOrderBetaAdmission\n2026-12-06T13:12:24.8652408Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:22:0: 'AttackOnZeta.Zeta3BetaAdmission.allOrderBetaAdmission' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-06T13:12:24.8652947Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:24:0: AttackOnZeta.Zeta3BetaAdmission.strictDeterminantEnclosure :\n2026-12-06T13:12:24.8653310Z   AttackOnZeta.Zeta3DualCertificate.StrictDeterminantEnclosure\n2026-12-06T13:12:24.8653741Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:25:0: 'AttackOnZeta.Zeta3BetaAdmission.strictDeterminantEnclosure' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-06T13:12:24.8654266Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:27:0: AttackOnZeta.Zeta3BetaAdmission.ZETA3_IRRATIONAL_OF_COFINAL_SHIFTED_CERTIFICATE\n2026-12-06T13:12:24.8655041Z   (G : AttackOnZeta.Zeta3DualCertificate.CofinalShiftedCertificate) : Irrational (AttackOnZeta.oddZeta 1)\n2026-12-06T13:12:24.8655506Z info: OddZetaConditional/Zeta3AnalyticWorkCheck.lean:28:0: 'AttackOnZeta.Zeta3BetaAdmission.ZETA3_IRRATIONAL_OF_COFINAL_SHIFTED_CERTIFICATE' depends on axioms: [propext,\n2026-12-06T13:12:24.8655867Z  Classical.choice,\n2026-12-06T13:12:24.8656007Z  Quot.sound]"
+    }
+  ],
+  "theorem_scope": [
+    {
+      "declaration": "AttackOnZeta.Zeta3BetaOptimizer.beta_optimizer_exists",
+      "research_inputs": [],
+      "scope": "Constructed normalized beta optimizer at every finite order."
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta3BetaMinimum.beta_dual_slack_posSemidef",
+      "research_inputs": [],
+      "explicit_finite_inputs": [
+        "n",
+        "L",
+        "d",
+        "sum d = 1",
+        "betaMatrix(n+1) *v d = constant L"
+      ],
+      "scope": "Finite completion interface, instantiated by the constructed optimizer."
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta3BetaAdmission.allOrderBetaAdmission",
+      "research_inputs": [],
+      "scope": "All positive orders, no supplied beta admission."
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta3BetaAdmission.strictDeterminantEnclosure",
+      "research_inputs": [],
+      "scope": "Actual zeta value and actual determinant roots, all positive orders."
+    },
+    {
+      "declaration": "AttackOnZeta.Zeta3BetaAdmission.ZETA3_IRRATIONAL_OF_COFINAL_SHIFTED_CERTIFICATE",
+      "research_inputs": [
+        "AttackOnZeta.Zeta3DualCertificate.CofinalShiftedCertificate"
+      ],
+      "scope": "Conditional receiver; no proof of the cofinal input."
+    }
+  ],
+  "analytic_enclosure_work_pass": true,
+  "arithmetic_cofinality_proved": false,
+  "unconditional_irrationality_proof": false,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "local_compiler_or_kernel_executed": false,
+  "explicit_hashing": false,
+  "ci_polling": false
+}

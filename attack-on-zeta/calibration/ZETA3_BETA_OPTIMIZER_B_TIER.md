@@ -1,8 +1,11 @@
 # Zeta(3): a recursive finite beta optimizer
 
-Status: complete B-Tier finite derivation and prepared Lean proof bodies
-for the all-order beta admission and strict enclosure. This note does not
-claim native acceptance of a new optimizer module or arithmetic cofinality.
+Status: B-Tier finite derivation and dual native analytic work pass.
+Workers 3 and 4 both built the complete integration at source
+`546af6e9f3321f79d996a0de4e71e41eded00e26`, including the all-order beta
+admission and strict enclosure. See
+[the exact dual receipt](ZETA3_ANALYTIC_DUAL_NATIVE_PASS.json).
+Arithmetic cofinality remains unproved; final certification is separate.
 
 The purpose is to construct the finite beta admission in
 [the dual route](ZETA3_DUAL_ADMISSION_B_TIER.md) without a Jacobi library,
@@ -149,7 +152,7 @@ Consequently
 For determinant order n>=1, use this lower certificate in dimension n+1
 and the optimizer of order n-1 in dimension n. The latter has energy
 lambda_{n-1}=1/[n^2(n+1)^2]. These are precisely the two components of
-AllOrderBetaAdmission. The prepared analytic transfer then yields
+AllOrderBetaAdmission. The analytic transfer then yields
 
 \[
 \boxed{
@@ -198,14 +201,17 @@ rational-to-real row casts in BetaOptimizer, two redundant seed tactics,
 and two arithmetic elaboration steps in DualCertificate. See
 [ZETA3_BETA_NATIVE_R1.json](ZETA3_BETA_NATIVE_R1.json).
 
-The user now assigns workers 3 and 4 for a dual submission of the complete
-Zeta3AnalyticWorkCheck target. It imports the repaired analytic integration
-and reports the exact theorem types and axiom dependencies. These native
-work diagnostics are separate from final certification. Fresh immutable
-request bindings are reported with the source publication. No prior module build is promoted
-to acceptance of that new source or to final certification. Independent
-cofinal success of the actual shifted determinant certificates remains a
-separate mathematical obligation.
+The subsequent dual submission used workers 3 and 4 for the complete
+Zeta3AnalyticWorkCheck target at source
+`546af6e9f3321f79d996a0de4e71e41eded00e26`. Both finished with build exit 0
+in run `47653416540`, attempt 1. Its diagnostics report only `propext`,
+`Classical.choice`, and `Quot.sound` for each of the five inspected
+declarations. The receiver's explicit `CofinalShiftedCertificate` argument
+remains present in its type. Exact requests, terminal events, twelve actual
+module builds per worker, and dependency outputs are recorded in
+[ZETA3_ANALYTIC_DUAL_NATIVE_PASS.json](ZETA3_ANALYTIC_DUAL_NATIVE_PASS.json).
+This establishes the analytic native work pass at that exact revision.
+Independent arithmetic cofinality and final certification remain separate.
 
 ## 6. Why the analytic admission alone cannot force cofinality
 
