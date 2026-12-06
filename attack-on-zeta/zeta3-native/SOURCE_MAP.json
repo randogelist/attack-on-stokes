@@ -1,0 +1,157 @@
+{
+  "schema": "zeta3-native-source-cutout-v1",
+  "classification": "PREPARED_SOURCE_NOT_NATIVE_PASS",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.WorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "original_package_preserved": "attack-on-zeta/zeta3-original",
+  "original_source_commit": "3226f2a9e0e91fdad4a62f0b88f0a75675549361",
+  "source_inputs": [
+    {
+      "name": "Zeta3Native.ProjectInputs.retainedBeukersSource",
+      "type": "Zeta3Native.RetainedBeukersEndpoints",
+      "status": "EXPLICIT_LEGACY_SOURCE_CUT_NATIVE_PROOF_REPLAY_PENDING",
+      "source": "ahhwuhu/zeta_3_irrational@e8785315a01c8fbcddaa0fc03b3c8b29a61bc1f1",
+      "endpoints": [
+        "linear_int",
+        "JJ_eq_form",
+        "JJ_pos",
+        "JJ_upper"
+      ]
+    },
+    {
+      "name": "Zeta3Native.ProjectInputs.strongPNTSource",
+      "type": "Zeta3Native.StrongPNTInput",
+      "status": "EXPLICIT_SOURCE_CUT_PROVIDER_ATTACHMENT_PENDING",
+      "source": "AlexKontorovich/PrimeNumberTheoremAnd@3853b4ba456ebf0d441e46c68df49231b5ec0d8a",
+      "historical_port_record": "https://github.com/randogelist/Methlib/blob/7c4da834ee304fc68bd50979e7a980bfc9f25d57/STRONGPNTINTEGRATION/evidence/run-44975991066.json"
+    },
+    {
+      "name": "AttackOnZeta.Zeta3Framework.NativeArithmetic.principalRawCharacterEstimate",
+      "status": "REUSED_STANDING_FULL_AHVR_PROJECT_INPUT",
+      "source": "randogelist/AHVRPNT@03d04eadf1a3f54943ee2020a54492f552deaab7",
+      "not_inferred_from_weak_sharp_ahvrpnt": true
+    }
+  ],
+  "bridges": [
+    "principalSquareRootBound_of_rawCharacterEstimate",
+    "eventually_psi_le_linear_of_principalSquareRootBound",
+    "eventually_psi_le_linear_of_literatureHypothesis",
+    "eventually_lcmUpto_cube_le_twentyone_pow_of_psi_le",
+    "clearedForm_eventually_geometric",
+    "irrational_of_eventually_geometric_integer_forms"
+  ],
+  "core_expected_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "strongpnt_wrapper_additional_axioms": [
+    "Zeta3Native.ProjectInputs.retainedBeukersSource",
+    "Zeta3Native.ProjectInputs.strongPNTSource"
+  ],
+  "ahvr_wrapper_additional_axioms": [
+    "Zeta3Native.ProjectInputs.retainedBeukersSource",
+    "AttackOnZeta.Zeta3Framework.NativeArithmetic.principalRawCharacterEstimate"
+  ],
+  "new_irrationality_axiom": false,
+  "new_lcm_bound_axiom": false,
+  "new_normalization_axiom": false,
+  "local_lean_execution": false,
+  "native_result": "UNKNOWN_NOT_OBSERVED",
+  "final_certification": false,
+  "files": [
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/AHVREnvelope.lean",
+      "lines": 105,
+      "imports": [
+        "Mathlib.NumberTheory.Chebyshev",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+        "Mathlib.Tactic"
+      ]
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/AHVRLiteralBridge.lean",
+      "lines": 81,
+      "imports": [
+        "OddZetaConditional.Zeta3Native.AHVREnvelope",
+        "OddZetaConditional.Zeta3Framework.NativeArithmetic"
+      ]
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/BeukersCutout.lean",
+      "lines": 115,
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Derivative",
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "Mathlib.NumberTheory.Chebyshev",
+        "Mathlib.NumberTheory.LSeries.RiemannZeta",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/IntegerForms.lean",
+      "lines": 80,
+      "imports": [
+        "Mathlib.NumberTheory.Real.Irrational",
+        "Mathlib.Analysis.SpecificLimits.Basic",
+        "Mathlib.Tactic"
+      ]
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/LCMArithmetic.lean",
+      "lines": 87,
+      "imports": [
+        "Mathlib.NumberTheory.Chebyshev",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/ProjectInputs.lean",
+      "lines": 59,
+      "imports": [
+        "OddZetaConditional.Zeta3Native.Spine",
+        "OddZetaConditional.Zeta3Native.AHVRLiteralBridge"
+      ]
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/Spine.lean",
+      "lines": 161,
+      "imports": [
+        "OddZetaConditional.Zeta3Native.BeukersCutout",
+        "OddZetaConditional.Zeta3Native.IntegerForms",
+        "OddZetaConditional.Zeta3Native.LCMArithmetic",
+        "OddZetaConditional.Zeta3Native.StrongPNTEnvelope",
+        "OddZetaConditional.Zeta3Native.AHVREnvelope",
+        "Mathlib.Analysis.Complex.ExponentialBounds"
+      ]
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/StrongPNTEnvelope.lean",
+      "lines": 167,
+      "imports": [
+        "Mathlib.NumberTheory.Chebyshev",
+        "Mathlib.Analysis.Asymptotics.Defs",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/WorkCheck.lean",
+      "lines": 81,
+      "imports": [
+        "OddZetaConditional.Zeta3Native.ProjectInputs",
+        "Lean"
+      ]
+    }
+  ]
+}
