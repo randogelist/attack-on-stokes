@@ -1,0 +1,287 @@
+{
+  "schema": "irrationality-local-spine-v1",
+  "source_branch": "main",
+  "namespace": "IrrationalityOperator.Intermediate",
+  "source": "90544e9d27c95ad6648e8546d6faf2c19d0193e7",
+  "workers": [
+    "leaner-e-05",
+    "leaner-e-09"
+  ],
+  "edges": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08"
+  ],
+  "bridges": {
+    "B01": [
+      "E01",
+      "E02"
+    ],
+    "B02": [
+      "E03",
+      "E04"
+    ],
+    "B04": [
+      "E05",
+      "E06"
+    ],
+    "B05": [
+      "E07",
+      "E08"
+    ],
+    "B03": [
+      "B01",
+      "B02"
+    ],
+    "B06": [
+      "B04",
+      "B05"
+    ],
+    "B07": [
+      "B03",
+      "B06"
+    ]
+  },
+  "edge_before_bridge": true,
+  "build_success_signal": "!=!",
+  "evidence_classification": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "batches": [
+    {
+      "order": 1,
+      "kind": "edges",
+      "nodes": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ],
+      "source": "8bfc7a791a99c667e939b70f792863290e58a044",
+      "workers": [
+        "leaner-e-05"
+      ]
+    },
+    {
+      "order": 2,
+      "kind": "edges",
+      "nodes": [
+        "E05",
+        "E06"
+      ],
+      "source": "03ff2f3c95acddf26c3b82de532bb0666d6575f8",
+      "workers": [
+        "leaner-e-05"
+      ]
+    },
+    {
+      "order": 3,
+      "kind": "edges",
+      "nodes": [
+        "E07",
+        "E08"
+      ],
+      "source": "f653a45b8df30d0ca455cfe008254dec41124063",
+      "workers": [
+        "leaner-e-05",
+        "leaner-e-09"
+      ],
+      "scheduler_commit": "0eb6fee6874c05576677188e4b51c424d4995f75"
+    },
+    {
+      "order": 4,
+      "kind": "bridges",
+      "nodes": [
+        "B01",
+        "B02"
+      ],
+      "source": "3ed0f71e1357fd23d5de4dc510c724c6efe6cf3d",
+      "workers": [
+        "leaner-e-05",
+        "leaner-e-09"
+      ],
+      "scheduler_commit": "f8b4f170da39f658ac988bb021df3765f6439c96"
+    },
+    {
+      "order": 5,
+      "kind": "bridges",
+      "nodes": [
+        "B04",
+        "B05"
+      ],
+      "source": "90544e9d27c95ad6648e8546d6faf2c19d0193e7",
+      "workers": [
+        "leaner-e-05",
+        "leaner-e-09"
+      ],
+      "scheduler_commit": "8c1c16b8886f415be14f7ccaf58e7fdb19049c84"
+    },
+    {
+      "order": 6,
+      "kind": "bridge",
+      "nodes": [
+        "B03"
+      ],
+      "source": "90544e9d27c95ad6648e8546d6faf2c19d0193e7",
+      "workers": [
+        "leaner-e-05"
+      ],
+      "scheduler_commit": "6817d75b8a47906ab4c3b35703d4266be07358c0"
+    },
+    {
+      "order": 7,
+      "kind": "bridge",
+      "nodes": [
+        "B06"
+      ],
+      "source": "90544e9d27c95ad6648e8546d6faf2c19d0193e7",
+      "workers": [
+        "leaner-e-09"
+      ],
+      "scheduler_commit": "9643003bc5c74f264f8481ec1984af85e1a06c61"
+    },
+    {
+      "order": 8,
+      "kind": "bridge",
+      "nodes": [
+        "B07"
+      ],
+      "source": "90544e9d27c95ad6648e8546d6faf2c19d0193e7",
+      "workers": [
+        "leaner-e-05"
+      ],
+      "scheduler_commit": "abd1bdd967c687793bce7b832d042556affdc16e"
+    }
+  ],
+  "native_concurrency": {
+    "request_processing_overlap_E07_E08_seconds": 37.326,
+    "build_phase_overlap_B04_B05_seconds": 18.448,
+    "note": "Processing includes cache preparation. Build phase overlap is not a general throughput benchmark."
+  },
+  "completed_local_spine": true,
+  "nodes": {
+    "E01": {
+      "kind": "edge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Edge01:leanArts",
+      "source_commit": "8bfc7a791a99c667e939b70f792863290e58a044",
+      "request_id": "irrationality-edge-01-8bfc7a79-e05-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47656865228/job/146105258682"
+    },
+    "E02": {
+      "kind": "edge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Edge02:leanArts",
+      "source_commit": "8bfc7a791a99c667e939b70f792863290e58a044",
+      "request_id": "irrationality-edge-02-8bfc7a79-e05-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47656868002/job/146105258374"
+    },
+    "E03": {
+      "kind": "edge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Edge03:leanArts",
+      "source_commit": "8bfc7a791a99c667e939b70f792863290e58a044",
+      "request_id": "irrationality-edge-03-8bfc7a79-e05-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47656871271/job/146105273721"
+    },
+    "E04": {
+      "kind": "edge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Edge04:leanArts",
+      "source_commit": "8bfc7a791a99c667e939b70f792863290e58a044",
+      "request_id": "irrationality-edge-04-8bfc7a79-e05-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47656874420/job/146105280617"
+    },
+    "E05": {
+      "kind": "edge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Edge05:leanArts",
+      "source_commit": "03ff2f3c95acddf26c3b82de532bb0666d6575f8",
+      "request_id": "irrationality-edge-05-03ff2f3c-e05-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47657393020/job/146106924601"
+    },
+    "E06": {
+      "kind": "edge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Edge06:leanArts",
+      "source_commit": "03ff2f3c95acddf26c3b82de532bb0666d6575f8",
+      "request_id": "irrationality-edge-06-03ff2f3c-e05-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47657397591/job/146106938470"
+    },
+    "E07": {
+      "kind": "edge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Edge07:leanArts",
+      "source_commit": "f653a45b8df30d0ca455cfe008254dec41124063",
+      "request_id": "irrationality-edge-07-f653a45b-e05-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47658535729/job/146110561781"
+    },
+    "E08": {
+      "kind": "edge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Edge08:leanArts",
+      "source_commit": "f653a45b8df30d0ca455cfe008254dec41124063",
+      "request_id": "irrationality-edge-08-f653a45b-e09-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47658535729/job/146110561745"
+    },
+    "B01": {
+      "kind": "bridge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Bridge01:leanArts",
+      "source_commit": "3ed0f71e1357fd23d5de4dc510c724c6efe6cf3d",
+      "request_id": "irrationality-bridge-01-3ed0f71e-e05-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47658697636/job/146111075622"
+    },
+    "B02": {
+      "kind": "bridge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Bridge02:leanArts",
+      "source_commit": "3ed0f71e1357fd23d5de4dc510c724c6efe6cf3d",
+      "request_id": "irrationality-bridge-02-3ed0f71e-e09-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47658697636/job/146111075570"
+    },
+    "B03": {
+      "kind": "bridge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Bridge03:leanArts",
+      "source_commit": "90544e9d27c95ad6648e8546d6faf2c19d0193e7",
+      "request_id": "irrationality-bridge-03-90544e9d-e05-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47659335059/job/146113076274"
+    },
+    "B04": {
+      "kind": "bridge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Bridge04:leanArts",
+      "source_commit": "90544e9d27c95ad6648e8546d6faf2c19d0193e7",
+      "request_id": "irrationality-bridge-04-90544e9d-e05-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47658991774/job/146111985550"
+    },
+    "B05": {
+      "kind": "bridge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Bridge05:leanArts",
+      "source_commit": "90544e9d27c95ad6648e8546d6faf2c19d0193e7",
+      "request_id": "irrationality-bridge-05-90544e9d-e09-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47658991774/job/146111985659"
+    },
+    "B06": {
+      "kind": "bridge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Bridge06:leanArts",
+      "source_commit": "90544e9d27c95ad6648e8546d6faf2c19d0193e7",
+      "request_id": "irrationality-bridge-06-90544e9d-e09-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47659415432/job/146113326031"
+    },
+    "B07": {
+      "kind": "bridge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Bridge07:leanArts",
+      "source_commit": "90544e9d27c95ad6648e8546d6faf2c19d0193e7",
+      "request_id": "irrationality-bridge-07-90544e9d-e05-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47659711987/job/146114263576"
+    }
+  }
+}

@@ -1,121 +1,128 @@
 # Dual concurrent intermediate admission
 
-## Scope and workers
+## Local spine and execution rule
 
-Current target: HVR_LACUNARY_FAMILY_IRRATIONALITY in Irrationality-operator.
-Source branch: main. Native work-check route: private randogelist/test/main.
-Workers: leaner-e-05 and leaner-e-09. The user authorized choosing a comparatively
-lightly assigned second worker on 2026-12-06. Recent scheduler request history
-supports 09; this is not a claim of live idleness or measured overlap.
-The overarching MMSM goal and provider pin are unchanged.
+Target: HVR_LACUNARY_FAMILY_IRRATIONALITY, in Irrationality-operator on main.
+The user authorized the second worker to be chosen from comparatively lightly
+assigned workers; leaner-e-09 was selected to join standing worker leaner-e-05.
+Recent request history supported that selection without asserting live idleness.
 
-## Required order
+The work follows two passes. First publish and submit each independent edge.
+Then visit the bridges in dependency order. Before constructing a bridge,
+check that both source modules and endpoint declarations exist. Before starting
+the dependent native work in this completed batch, check the exact successful
+producer results. Each bridge imports its two endpoints directly, so Lake
+also enforces successful imports before the bridge can elaborate.
 
-1. Identify a finite local spine and its exact edge endpoints.
-2. Loop over its edges first. Prepare complete edge sources, publish them,
-   then submit independent edge requests in two-worker batches.
-3. Loop over its bridges next. Before constructing a bridge, verify that both
-   endpoint modules and declarations exist at its bound source revision.
-   Every bridge imports those two modules explicitly.
-4. Start dependent work after successful producers when their receipts are
-   available. Lake also enforces successful imports before bridge elaboration.
-5. Emit !=! only after the exact bridge has a matching successful native
-   work-check, with its explicit hypotheses stated. Then continue the next
-   eligible pair or the next local spine.
+Source existence permits bridge preparation. It is not a native pass.
+The earlier assistant-added ban on even preparing bridge source before separate
+edge receipts was corrected. A bridge receives the signal !=! only after its
+own matching native work-check succeeds, scoped to its explicit hypotheses.
+Continue immediately along the next eligible bridge or lane.
 
-Source existence, request publication, native work pass, final certification,
-database admission and binary publication are distinct. A submitted edge can
-exist as a source candidate before its native result is known. Missing result
-evidence remains UNKNOWN. Source preparation does not establish a proof pass.
-This corrects the earlier assistant-added restriction that prohibited even
-bridge source construction until separate edge receipts had been obtained.
+Independent requests are submitted together when both lanes have ready work;
+a free lane can advance as soon as its dependencies pass. E07/E08 and B01/B02
+were paired submissions on workers 05/09. B04/B05 were also paired; their native
+build phases overlapped by about 18 seconds. This is measured overlap for that
+pair, not a general throughput benchmark. B03 then continued on 05 and B06 on
+09. B07 joins their results.
 
-No polling, automatic retries, assistant-local Lean/Lake/kernel execution,
-explicit hashing, Netcup fallback or GitHub-hosted Lean compilation.
-Read a result once when specifically authorized; keep exact request, worker,
-source, target and native exit/phase binding. Existing requests stay immutable.
+## Status
+
+Completed on 2026-12-06: all eight edges and all seven bridges have matching
+successful native builds. B07 closes the exact lacunary-family statement
+and convergence under the stated parameter/growth hypotheses, without an
+external analytic-provider premise. All seven bridge signals were emitted.
+
+The exact observations are recorded in ADMISSION_EVIDENCE.json. Every claimed
+pass includes the exact request, source commit, worker, module target,
+run/attempt, a Built Intermediate... line, and finished/build with exit code 0.
+The companion ADMISSION_SPINE.json records the dependency graph and submission
+order. A cache probe or overall workflow conclusion alone is not a pass.
 
 ## Edge pass
 
 All edges are independent of other edge modules. Core and LacunaryCore contain
-shared definitions and interfaces only. Declarations use namespace
-IrrationalityOperator.Intermediate.
+shared definitions and interfaces. Namespace: IrrationalityOperator.Intermediate.
 
-| Edge | Lake target | Endpoint | Evidence |
-| --- | --- | --- | --- |
-| E01 | +Intermediate.Edge01:leanArts | E01_integer_form_soundness | Native work pass |
-| E02 | +Intermediate.Edge02:leanArts | E02_scaled_tail_to_integer_forms; E02_exact_prefix_rational; E02_exact_denominator_clearing | Native work pass |
-| E03 | +Intermediate.Edge03:leanArts | E03_cofinal_support_positive_tail; E03_eventually_zero_exact_prefix; E03_not_cofinal_eventually_zero | Native work pass |
-| E04 | +Intermediate.Edge04:leanArts | E04_envelopes_to_tail_admission | Native work pass |
-| E05 | +Intermediate.Edge05:leanArts | E05_lacunary_denominator_envelope | Native work pass |
-| E06 | +Intermediate.Edge06:leanArts | E06_lacunary_envelope_product_vanishes | Native work pass |
-| E07 | +Intermediate.Edge07:leanArts | E07_lacunary_term_envelope; E07_lacunary_summable | Native work pass; worker 05 |
-| E08 | +Intermediate.Edge08:leanArts | E08_lacunary_tail_envelope | Native work pass; worker 09 |
+| Edge | Endpoint role | State |
+| --- | --- | --- |
+| E01 | Integer-form irrationality criterion | Native work pass |
+| E02 | Exact denominator clearing and rational finite prefix | Native work pass |
+| E03 | Actual-series cofinal support and eventually zero support | Native work pass |
+| E04 | Quantitative envelopes imply arbitrarily small scaled tail | Native work pass |
+| E05 | Concrete denominator bound Q_n <= U_n | Native work pass |
+| E06 | Eventual U_n V_n < epsilon | Native work pass |
+| E07 | Growth condition implies term envelope and summability | Native work pass |
+| E08 | Term envelope and summability imply actual tail bound | Native work pass |
 
-Exact native observations for E01-E08 are recorded in ADMISSION_EVIDENCE.json.
-They were inspected once with user authorization on 2026-12-06. All eight logs
-contain a Built Intermediate.EdgeXX line and a matching finished/build
-record with exit_code 0. No result has been inferred merely from Actions'
-overall conclusion or a cache probe.
+Each Lake target is +Intermediate.EdgeXX:leanArts. Exact endpoints and source
+bindings appear in their modules and evidence records.
 
-For b >= 2, d >= 3, c >= 0 and e > 0, define
+For b >= 2, d >= 3, c >= 0 and e > 0,
 
     A_j = e*w_j, B_j = e*b^(d^j)+c,
     U_n = (e+c)^n exp(((d^n-1)/(d-1))*log b),
     V_n = 2 exp(-(3/4)*d^n*log b).
 
-E05 supplies Q_n <= U_n; E06 supplies eventual U_n V_n < epsilon.
-E07 uses log(1+w_j)/d^j -> 0 to provide summability and the eventual term
-majorant exp(-(3/4)*d^j*log b). E08 takes that eventual bound and summability
-as explicit inputs, independently proving the actual tail <= V_n.
-Its geometric ratio is at most 1/b <= 1/2 for every index, so the same cutoff
-works. The E07/E08 endpoints introduce no additional analytic assumption.
+E07 derives the eventual term estimate from log(1+w_j)/d^j -> 0.
+E08's exponential majorant decreases by a factor at most 1/b <= 1/2 at every
+index. Its tail bound therefore uses the same eventual cutoff as E07.
 
 ## Bridge pass
 
-| Bridge | Required existing endpoints | Exact result |
-| --- | --- | --- |
-| B01 | E01 + E02 | Positive denominators and TailAdmission imply irrationality; ExactPrefix implies non-irrationality |
-| B02 | E03 + E04 | Summability, positive denominators and explicit EnvelopeInputs turn cofinal support into TailAdmission; noncofinal support gives ExactPrefix |
-| B03 | B01 + B02 | Under the same explicit analytic inputs, actual-series irrationality iff CofinalSupport |
-| B04 | E05 + E06 | Concrete EnvelopeInputs from the explicit actual-tail estimate |
-| B05 | E07 + E08 | Growth hypothesis supplies actual summability and actual-tail estimate |
-| B06 | B04 + B05 | Complete concrete analytic provider from the parameter and growth hypotheses |
-| B07 | B03 + B06 | Concrete lacunary-family irrationality iff cofinal nonzero multiplicities |
+| Bridge | Two prerequisite modules | Exact result | Native evidence |
+| --- | --- | --- | --- |
+| B01 | E01 + E02 | Positive denominators and TailAdmission imply irrationality; ExactPrefix implies non-irrationality | [Native work pass](https://github.com/randogelist/test/actions/runs/47658697636/job/146111075622) |
+| B02 | E03 + E04 | Summability and explicit envelopes convert support to TailAdmission; noncofinal support gives ExactPrefix | [Native work pass](https://github.com/randogelist/test/actions/runs/47658697636/job/146111075570) |
+| B03 | B01 + B02 | Actual-series irrationality iff CofinalSupport under explicit summability and envelope hypotheses | [Native work pass](https://github.com/randogelist/test/actions/runs/47659335059/job/146113076274) |
+| B04 | E05 + E06 | Concrete EnvelopeInputs with the actual-tail estimate as explicit input | [Native work pass](https://github.com/randogelist/test/actions/runs/47658991774/job/146111985550) |
+| B05 | E07 + E08 | Growth condition supplies summability and the actual-tail estimate | [Native work pass](https://github.com/randogelist/test/actions/runs/47658991774/job/146111985659) |
+| B06 | B04 + B05 | Complete analytic inputs from parameter inequalities and growth | [Native work pass](https://github.com/randogelist/test/actions/runs/47659415432/job/146113326031) |
+| B07 | B03 + B06 | Convergence and exact lacunary-family irrationality iff cofinal nonzero weights | [Native work pass](https://github.com/randogelist/test/actions/runs/47659711987/job/146114263576) |
 
-B01, B02 and B04 have matching successful producer work-checks available.
-Bridge01, Bridge02 and Bridge04 sources are now prepared after checking all
-endpoint modules at source f653a45b8df30d0ca455cfe008254dec41124063.
-The first bridge request pair is B01/B02 on workers 05/09.
-B01 and B02 now have matching successful native work-checks at source
-3ed0f71e1357fd23d5de4dc510c724c6efe6cf3d (run 47658697636).
-Their !=! signals are scoped to the explicit hypotheses listed above.
-B03, B05, B06 and B07 sources are prepared; their checks are still pending.
+Each Lake target is +Intermediate.BridgeXX:leanArts. The edges and bridges
+remain reusable at their explicit hypothesis scopes. B06 supplies the analytic
+premises needed by the abstract B03 equivalence. B07 also proves convergence
+of the original rationally shifted series and the equality with the scaled
+integer-denominator series.
 
-B01/B02/B03 and B04 retain their listed hypotheses. B06/B07 are intended
-to remove the former external analytic-provider premise through proved
-parameter-specific edges. This is not a claim about actual Dirichlet-zero
-spectral values, transcendence, final theorem certification or database supply.
+```mermaid
+flowchart TD
+  E12["E01 + E02"] --> B01["B01: arithmetic"]
+  E34["E03 + E04"] --> B02["B02: support and tails"]
+  E56["E05 + E06"] --> B04["B04: envelope bounds"]
+  E78["E07 + E08"] --> B05["B05: convergence and tail"]
+  B01 --> B03["B03: abstract equivalence"]
+  B02 --> B03
+  B04 --> B06["B06: analytic inputs"]
+  B05 --> B06
+  B03 --> B07["B07: family theorem"]
+  B06 --> B07
+```
 
-## Current edge-pair submission
+## Source and submission binding
 
-Source: f653a45b8df30d0ca455cfe008254dec41124063
-Scheduler publication: 0eb6fee6874c05576677188e4b51c424d4995f75
+E01-E04 source: 8bfc7a791a99c667e939b70f792863290e58a044.
+E05-E06 source: 03ff2f3c95acddf26c3b82de532bb0666d6575f8.
+E07-E08 source: f653a45b8df30d0ca455cfe008254dec41124063.
+B01-B02 source: 3ed0f71e1357fd23d5de4dc510c724c6efe6cf3d.
+Remaining bridge source: 90544e9d27c95ad6648e8546d6faf2c19d0193e7.
+Prerequisite Lean sources are unchanged across these additive revisions.
+All immutable request IDs and scheduler commits are in ADMISSION_EVIDENCE.json.
 
-- E07: irrationality-edge-07-f653a45b-e05-r1; leaner-e-05
-- E08: irrationality-edge-08-f653a45b-e09-r1; leaner-e-09
+Lean: leanprover/lean4:v4.33.0.
+Mathlib: db584cd6d46c92f209a44c0f1c829460d327499d.
+Scheduler: private randogelist/test/main; native E-backed Leaner workers only.
+Existing outputs and compatible caches remain on E:.
 
-State: FINISHED with native exit_code 0 and phase build for both E07 and E08.
-Run 47658535729; exact request-bound observations are in ADMISSION_EVIDENCE.json.
+## Evidence boundary
 
-## First bridge-pair submission and result
+These are native intermediate work checks. Final certification, a separate
+axiom audit, database admission and theorem-binary publication are distinct
+gates. The production dual-compiler coordinator is not connected by these
+requests. No provider pin, overarching MMSM goal or AHVR spectral target changed.
 
-Source: 3ed0f71e1357fd23d5de4dc510c724c6efe6cf3d
-Scheduler publication: f8b4f170da39f658ac988bb021df3765f6439c96
-
-- B01: irrationality-bridge-01-3ed0f71e-e05-r1; leaner-e-05; native work pass
-- B02: irrationality-bridge-02-3ed0f71e-e09-r1; leaner-e-09; native work pass
-
-The next eligible bridge pair is B04/B05, then B03/B06, then B07.
-Both source prerequisites are checked before each construction and all observed
-producer results are successful before these dependent submissions.
+Results were inspected once per request with the user's explicit approval.
+No CI/GitHub polling, automatic resubmission, assistant-local Lean/Lake/kernel
+execution, explicit hashing or fallback host was used.

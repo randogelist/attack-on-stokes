@@ -1,6 +1,9 @@
 # Irrationality-operator
 
-Status: B-Tier research scaffold; no Lean compilation, certification, or database admission.
+Status: supporting research directory. The lacunary-family intermediate spine
+has native Lean work-check evidence; see FAMILY_CERTIFICATE.md and
+ADMISSION_EVIDENCE.json for the exact theorem, hypotheses and current results.
+Final certification and database admission are separate.
 
 This is a supporting research directory. It does not change the frozen
 MMSM project goal in ../PROJECT_GOAL.txt or the native execution contract.
@@ -62,4 +65,7 @@ remaining dyadic tail to the full geometric series with ratio 1/A_N.
 Thus H_p(1) is irrational. This is a constructed operator, not the
 original AHVR zero spectrum.
 
-No existing build configuration or endpoint register is modified.
+The package's independent intermediate targets are registered in lakefile.toml.
+The original conditional FamilyCertificate target remains available; the
+complete family assembly is Intermediate.Bridge07. See INTERMEDIATE_ADMISSION.md
+for edge-first, bridge-second ordering and the workers 05/09 submission record.
