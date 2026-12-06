@@ -93,7 +93,7 @@ theorem entireRiemannXi_two_ne_zero :
       entireRiemannXi 2 = completedRiemannZeta 2 := by
     unfold entireRiemannXi
     rw [completedRiemannZeta_eq]
-    norm_num
+    norm_num <;> ring
   rw [heq]
   exact hCompleted
 
