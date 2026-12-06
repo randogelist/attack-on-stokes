@@ -1,0 +1,363 @@
+{
+  "schema": "zeta3-anchored-arithmetic-edges-dual-native-pass-v1",
+  "classification": "DUAL_NATIVE_INTERMEDIATE_EDGE_WORK_PASS",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "1b2d4892b8adcbb8584821b12b0e814cf3aba819",
+  "scheduler_commit": "e06e0b18ae1daf0ff2ed871bf6746b45d16aa9bd",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3AnchoredArithmeticEdgesWorkCheck:leanArts",
+  "run_id": 47670023928,
+  "attempt": 1,
+  "lean": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "requests": [
+    {
+      "id": "zeta3-anchored-edges-20261206-1557-e03",
+      "body": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "1b2d4892b8adcbb8584821b12b0e814cf3aba819",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta3AnchoredArithmeticEdgesWorkCheck:leanArts",
+        "worker": "leaner-e-03"
+      }
+    },
+    {
+      "id": "zeta3-anchored-edges-20261206-1557-e04",
+      "body": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "1b2d4892b8adcbb8584821b12b0e814cf3aba819",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta3AnchoredArithmeticEdgesWorkCheck:leanArts",
+        "worker": "leaner-e-04"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "slot": "03",
+      "job_id": 146146798285,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47670023928",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-anchored-edges-20261206-1557-e03",
+        "runner_name": "Leaner-03",
+        "slot": "03",
+        "source_commit": "1b2d4892b8adcbb8584821b12b0e814cf3aba819",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3AnchoredArithmeticEdgesWorkCheck:leanArts",
+        "utc": "2026-12-06T15:58:36.982346+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3PrimePoleCancellationEdge.locallyIntegral_add",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3PrimePoleCancellationEdge.locallyIntegral_sub",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3PrimePoleCancellationEdge.locallyIntegral_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_cancel_pole",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_locallyIntegral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_cancel_pole_locallyIntegral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_residual_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_error_contraction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_dyadic_increases",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_one_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_anchor_gap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_two_lt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "⚠ [3698/3702] Built OddZetaConditional.Zeta3PrimePoleCancellationEdge (23s)",
+        "⚠ [3699/3702] Built OddZetaConditional.Zeta3RichardsonContractionEdge (24s)",
+        "ℹ [3700/3702] Built OddZetaConditional.Zeta3PrimePoleCancellationEdgeWorkCheck (4.3s)",
+        "ℹ [3701/3702] Built OddZetaConditional.Zeta3RichardsonContractionEdgeWorkCheck (3.6s)",
+        "✔ [3702/3702] Built OddZetaConditional.Zeta3AnchoredArithmeticEdgesWorkCheck (2.2s)"
+      ],
+      "running": {
+        "compiler_start": 2075475,
+        "event": "running",
+        "github_run_attempt": "1",
+        "github_run_id": "47670023928",
+        "package_dir": "attack-on-zeta",
+        "pgid": 210033,
+        "phase": "build",
+        "pid": 210033,
+        "request_id": "zeta3-anchored-edges-20261206-1557-e03",
+        "runner_name": "Leaner-03",
+        "slot": "03",
+        "source_commit": "1b2d4892b8adcbb8584821b12b0e814cf3aba819",
+        "source_repo": "randogelist/attack-on-stokes",
+        "supervisor_pid": 210032,
+        "target": "+OddZetaConditional.Zeta3AnchoredArithmeticEdgesWorkCheck:leanArts",
+        "utc": "2026-12-06T15:58:04.641892+00:00"
+      }
+    },
+    {
+      "slot": "04",
+      "job_id": 146146798423,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47670023928",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-anchored-edges-20261206-1557-e04",
+        "runner_name": "Leaner-04",
+        "slot": "04",
+        "source_commit": "1b2d4892b8adcbb8584821b12b0e814cf3aba819",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3AnchoredArithmeticEdgesWorkCheck:leanArts",
+        "utc": "2026-12-06T15:58:36.248694+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3PrimePoleCancellationEdge.locallyIntegral_add",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3PrimePoleCancellationEdge.locallyIntegral_sub",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3PrimePoleCancellationEdge.locallyIntegral_mul",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_cancel_pole",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_locallyIntegral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_cancel_pole_locallyIntegral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_residual_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_error_contraction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_dyadic_increases",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_one_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_anchor_gap",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_two_lt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "⚠ [3698/3702] Built OddZetaConditional.Zeta3PrimePoleCancellationEdge (23s)",
+        "⚠ [3699/3702] Built OddZetaConditional.Zeta3RichardsonContractionEdge (24s)",
+        "ℹ [3700/3702] Built OddZetaConditional.Zeta3PrimePoleCancellationEdgeWorkCheck (4.1s)",
+        "ℹ [3701/3702] Built OddZetaConditional.Zeta3RichardsonContractionEdgeWorkCheck (3.7s)",
+        "✔ [3702/3702] Built OddZetaConditional.Zeta3AnchoredArithmeticEdgesWorkCheck (2.2s)"
+      ],
+      "running": {
+        "compiler_start": 2075382,
+        "event": "running",
+        "github_run_attempt": "1",
+        "github_run_id": "47670023928",
+        "package_dir": "attack-on-zeta",
+        "pgid": 209949,
+        "phase": "build",
+        "pid": 209949,
+        "request_id": "zeta3-anchored-edges-20261206-1557-e04",
+        "runner_name": "Leaner-04",
+        "slot": "04",
+        "source_commit": "1b2d4892b8adcbb8584821b12b0e814cf3aba819",
+        "source_repo": "randogelist/attack-on-stokes",
+        "supervisor_pid": 209948,
+        "target": "+OddZetaConditional.Zeta3AnchoredArithmeticEdgesWorkCheck:leanArts",
+        "utc": "2026-12-06T15:58:03.717870+00:00"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E9",
+      "module": "OddZetaConditional.Zeta3PrimePoleCancellationEdge",
+      "output": "Rational local-integrality closure, exact anchored pole cancellation, explicit residual receiver"
+    },
+    {
+      "id": "E10",
+      "module": "OddZetaConditional.Zeta3RichardsonContractionEdge",
+      "output": "Actual dyadic error contraction and exact positive fixed-anchor bounds"
+    }
+  ],
+  "bridge_gate": {
+    "id": "B9",
+    "prerequisites": [
+      "E9",
+      "E10"
+    ],
+    "opened_only_after_both_native_passes": true
+  },
+  "paper_cube_dilation_native": false,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "unconditional_independent_irrationality_closed": false,
+  "concurrent_build_overlap_seconds": 31.607
+}

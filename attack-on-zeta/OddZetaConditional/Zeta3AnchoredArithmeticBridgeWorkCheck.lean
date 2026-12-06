@@ -1,0 +1,38 @@
+import OddZetaConditional.Zeta3AnchoredArithmeticBridge
+
+/-!
+Assigned-worker intermediate work-check for B9, constructed after both
+independent E9/E10 edges passed. Actual analytic and fixed-weight statements
+are unconditional. The final arithmetic transfer retains all local-integrality
+premises, including both actual scaled residuals.
+-/
+
+#check AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_cast
+#print axioms AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_cast
+
+#check AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_one
+#print axioms AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_one
+
+#check AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_identity
+#print axioms AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_identity
+
+#check AttackOnZeta.Zeta3AnchoredArithmeticBridge.richardson_error_lt_anchoredRoot
+#print axioms AttackOnZeta.Zeta3AnchoredArithmeticBridge.richardson_error_lt_anchoredRoot
+
+#check AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_pos
+#print axioms AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_pos
+
+#check AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_lt
+#print axioms AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_lt
+
+#check AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_gt
+#print axioms AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_gt
+
+#check AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_raw
+#print axioms AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_raw
+
+#check AttackOnZeta.Zeta3AnchoredArithmeticBridge.weight_identities
+#print axioms AttackOnZeta.Zeta3AnchoredArithmeticBridge.weight_identities
+
+#check AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_locallyIntegral_of_residuals
+#print axioms AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_locallyIntegral_of_residuals
