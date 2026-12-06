@@ -37,5 +37,18 @@
     "statement_and_hypotheses_unchanged": true,
     "new_axioms_added": false
   },
-  "evidence_scope": "Fresh immutable request after the diagnosed cast repair. Native outcome and actual printed axiom dependencies require matching terminal diagnostics. Submission alone is not a pass."
+  "evidence_scope": "The repaired request was accepted and its assigned worker job reached the native foundation/build step. The diagnostic-log object was unavailable at the subsequent read. No matching terminal native exit or printed axiom dependency list has been observed; this record establishes no native pass or second compiler failure.",
+  "scheduler_run_id": 47694190765,
+  "scheduler_job_id": 146223365713,
+  "scheduler_job_url": "https://github.com/randogelist/test/actions/runs/47694190765/job/146223365713",
+  "scheduler_request_validation": "success",
+  "last_observed_scheduler_job_state": "in_progress",
+  "last_observed_native_foundation_and_build_step": "in_progress",
+  "compiler_log_read": {
+    "result": "UNAVAILABLE",
+    "http_status": 404,
+    "reason": "GitHub job log object was not retrievable (BlobNotFound).",
+    "observed_utc": "2026-12-06T19:56:06Z"
+  },
+  "observation_mode": "One-shot run and job lookup plus one delayed diagnostic-log read; no polling loop."
 }
