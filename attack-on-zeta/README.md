@@ -61,6 +61,34 @@ The [orthogonal-polynomial derivation](calibration/ZETA3_GLOBAL_ORTHOGONAL_ASYMP
 separately records the paper proofs of exterior rates, determinant
 scales, coefficient growth, and unreduced-height obstructions.
 
+## Zeta(7): Euler–Hankel positive approximation
+
+The [statement and complete B-Tier proof](calibration/ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION.md)
+identify the next structural theorem:
+**ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION**.
+
+For every pair of nonnegative integers J and m, the determinant of
+[X - L_(J+i+j)] (indices 0 through m) is affine with strictly positive
+rational slope. Its unique rational root rho_(J,m) satisfies
+
+    0 < zeta(7) - rho_(J,m)
+      <= 64 / (63 * 2^J * T_m(3)^2)
+      <= (256/63) * 2^(-J) * (17+12*sqrt(2))^(-m).
+
+The proof derives the exact positive remainder moment sequence, its
+positive definite Hankel matrices, the constrained quadratic minimum,
+and the identity with the positive resolvent approximants.
+
+A separate finite integer test excludes rational denominators at most B.
+Supplying that test for every B is the explicitly open
+**ZETA7_EULER_HANKEL_DENOMINATOR_ADMISSION**. Its conditional irrationality
+corollary is proved on paper; the arithmetic admission is not established.
+
+The [theorem register and formalization graph](calibration/ZETA7_EULER_HANKEL_THEOREM.json)
+record the exact objects and existing source interfaces. This is a
+statement-first packet: the new Lean endpoint is not yet implemented or
+submitted, and no new native or final certification is claimed.
+
 ## Zeta(7) Euler route
 
 The phase-independent route has the fixed-depth equivalence:

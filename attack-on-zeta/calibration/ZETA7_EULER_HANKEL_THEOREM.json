@@ -1,0 +1,153 @@
+{
+  "schema": "zeta-euler-hankel-theorem-identification-v1",
+  "date": "2026-12-06",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "attack-on-zeta",
+  "scope": "STATEMENT_FIRST_B_TIER_PACKET",
+  "source_dependencies_inspected_at": "f66a5798fbeae07e548db84a3edd30011e779347",
+  "theorem": {
+    "name": "ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION",
+    "intended_lean_declaration": "AttackOnZeta.Zeta7EulerHankel.ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION",
+    "intended_module": "OddZetaConditional.Zeta7EulerHankel",
+    "intended_native_target": "+OddZetaConditional.Zeta7EulerHankel:leanArts",
+    "actual_target": "AttackOnZeta.oddZeta 3",
+    "indices": "J,m in Nat; determinant size m+1; Euler data through J+2m",
+    "rational_input": "L_J = (64/63) * Zeta7PositiveEuler.positiveEulerPartial J",
+    "determinant": "Phi_(J,m)(X) = det [X - L_(J+i+j)]_(0<=i,j<=m)",
+    "slope": "s_(J,m) = Phi_(J,m)(1) - Phi_(J,m)(0)",
+    "root": "rho_(J,m) = -Phi_(J,m)(0) / s_(J,m)",
+    "unconditional_conclusions": [
+      "Phi is affine with rational coefficients and strictly positive slope.",
+      "rho is its unique rational root.",
+      "zeta(7)-rho = 1/(ones^T H^(-1) ones) = min_(deg Q<=m,Q(1)=1) integral y^J Q(y)^2 dnu > 0.",
+      "0 < zeta(7)-rho <= (zeta(7)-L_J)/C_m^2 <= 64/(63*2^J*C_m^2).",
+      "C_m = T_m(3) is a positive integer; C_0=1,C_1=3,C_(m+2)=6*C_(m+1)-C_m.",
+      "zeta(7)-rho <= (256/63)*2^(-J)*(17+12*sqrt(2))^(-m).",
+      "For m>=1, rho_(J,m) = L_J + (64/63)*2^(-J)*b_(J,m)^T*B_(J,m)^(-1)*b_(J,m)."
+    ],
+    "mathematical_status": "B_TIER_PROOF_IN_PACKET",
+    "lean_status": "NOT_IMPLEMENTED",
+    "native_status": "NOT_SUBMITTED",
+    "final_certification": false
+  },
+  "finite_certificate": {
+    "name": "ZETA7_EULER_HANKEL_FINITE_DENOMINATOR_EXCLUSION",
+    "inputs": "B>=1; J,m>=0; q_(J,m) is the positive reduced denominator of rho_(J,m)",
+    "integer_test": "64*B*q_(J,m) < 63*2^J*C_m^2",
+    "conclusion": "No A in Int and b in Nat with 1<=b<=B satisfy oddZeta 3 = A/b.",
+    "mathematical_status": "B_TIER_PROOF_IN_PACKET",
+    "lean_status": "NOT_IMPLEMENTED"
+  },
+  "arithmetic_admission": {
+    "name": "ZETA7_EULER_HANKEL_DENOMINATOR_ADMISSION",
+    "statement": "For every B>=1 there exist J,m>=0 satisfying the finite integer test.",
+    "status": "OPEN",
+    "sufficient_only": true,
+    "equivalence_with_irrationality_claimed": false,
+    "witness_family_supplied": false
+  },
+  "conditional_receiver": {
+    "name": "ZETA7_IRRATIONAL_OF_EULER_HANKEL_DENOMINATOR_ADMISSION",
+    "hypothesis": "ZETA7_EULER_HANKEL_DENOMINATOR_ADMISSION",
+    "conclusion": "Irrational (AttackOnZeta.oddZeta 3)",
+    "mathematical_status": "B_TIER_PROOF_IN_PACKET",
+    "lean_status": "NOT_IMPLEMENTED"
+  },
+  "proof_packet": "calibration/ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION.md",
+  "existing_dependencies": [
+    {
+      "path": "OddZetaConditional/Zeta7EulerEnclosure.lean",
+      "declarations": [
+        "moment_integral",
+        "weight_integral",
+        "etaKernel_integral",
+        "partialKernel_integral",
+        "partialKernel_remainder",
+        "eulerLower_readout"
+      ],
+      "role": "exact target and remainder identities"
+    },
+    {
+      "path": "OddZetaConditional/Zeta7PositiveEuler.lean",
+      "declarations": [
+        "positiveEulerPartial",
+        "positiveEulerLower_readout"
+      ],
+      "role": "exact rational Euler input"
+    },
+    {
+      "path": "OddZetaConditional/Zeta7EulerCertificate.lean",
+      "declarations": [
+        "eulerNum",
+        "eulerDen",
+        "eulerDen_pos"
+      ],
+      "role": "existing rational enclosure encoding"
+    }
+  ],
+  "formalization_graph": [
+    {
+      "id": "E1",
+      "obligation": "Exact positive remainder moment identity",
+      "inputs": [
+        "existing Euler identities"
+      ]
+    },
+    {
+      "id": "E2",
+      "obligation": "Generic rank-one determinant and constrained quadratic minimum",
+      "inputs": []
+    },
+    {
+      "id": "E3",
+      "obligation": "Chebyshev integer recurrence and trial bound",
+      "inputs": []
+    },
+    {
+      "id": "E4",
+      "obligation": "Rational denominator separation",
+      "inputs": []
+    },
+    {
+      "id": "B1",
+      "obligation": "Actual shifted error Hankel positivity",
+      "inputs": [
+        "E1"
+      ]
+    },
+    {
+      "id": "B2",
+      "obligation": "Rational root and positive variational error",
+      "inputs": [
+        "B1",
+        "E2"
+      ]
+    },
+    {
+      "id": "B3",
+      "obligation": "Quantitative main theorem and resolvent identification",
+      "inputs": [
+        "B2",
+        "E3"
+      ]
+    },
+    {
+      "id": "B4",
+      "obligation": "Finite certificate and conditional irrationality",
+      "inputs": [
+        "B3",
+        "E4"
+      ]
+    }
+  ],
+  "workflow": {
+    "provider_observed_revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "adopted_consumer_pin_identified": false,
+    "pin_changed": false,
+    "goal_changed": false,
+    "compiler_worker_assignment": null,
+    "compilation_requested": false,
+    "source_publication_does_not_promote_evidence": true
+  }
+}
