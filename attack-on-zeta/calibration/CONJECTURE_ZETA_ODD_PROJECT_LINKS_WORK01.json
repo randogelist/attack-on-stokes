@@ -1,0 +1,202 @@
+{
+  "schema": "conjecture-zeta-odd-project-links-native-work-v1",
+  "classification": "B_TIER_NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "request_id": "czo-links-w01-5d0c565fac54-r1",
+  "request": {
+    "repository": "randogelist/attack-on-stokes",
+    "commit": "5d0c565fac542b2a8f37fa565189eccae09246c8",
+    "package": "attack-on-zeta",
+    "target": "+OddZetaConditional.ConjectureZetaOddProjectAttachmentsWorkCheck:leanArts",
+    "worker": "leaner-e-01"
+  },
+  "source_url": "https://github.com/randogelist/attack-on-stokes/commit/5d0c565fac542b2a8f37fa565189eccae09246c8",
+  "scheduler": {
+    "repository": "randogelist/test",
+    "branch": "main",
+    "request_commit": "e193fc3c5bd3c170b922874145a620630144820d",
+    "request_path": "requests/czo-links-w01-5d0c565fac54-r1.json",
+    "request_url": "https://github.com/randogelist/test/blob/e193fc3c5bd3c170b922874145a620630144820d/requests/czo-links-w01-5d0c565fac54-r1.json",
+    "immutable_request_readback_verified": true
+  },
+  "observed_state": "SUBMITTED",
+  "native_state": "UNKNOWN",
+  "native_exit_code": null,
+  "terminal_native_evidence": null,
+  "observation_utc": "2026-12-06 20:32:30 UTC",
+  "worker_assignment": {
+    "worker": "leaner-e-01",
+    "slot": "01",
+    "runner_name": "Leaner",
+    "authorized_by": "Existing explicit worker 1 assignment for the conditional odd-zeta theorem and its scoped project attachments."
+  },
+  "target_scope": [
+    "Necessary reduced-denominator nondivisibility for adjacent admission.",
+    "No-external-provider score and arithmetic-slope equivalences.",
+    "Direct canonical small integer forms and Frontdoor quadratic witnesses.",
+    "Uniform factorial separation and actual zeta(7) carry, window, diagonal and supplied-phase residue consequences.",
+    "QQRH certified admission remains the conjunction of the frozen conjecture and all-slope QQRH.",
+    "Exact scalar GP completion and uniform rational GP admission equivalence."
+  ],
+  "source_readback": {
+    "verified": true,
+    "files": [
+      {
+        "path": "attack-on-zeta/OddZetaConditional/UniformAdjacentPrimitiveArithmetic.lean",
+        "sha": "a62c92b4271c8be27cbd88c7c54c743b16ced773"
+      },
+      {
+        "path": "attack-on-zeta/OddZetaConditional/ConjectureZetaOddProjectAttachments.lean",
+        "sha": "2347587ae64af72bb3f078d2dc0159535b694996"
+      },
+      {
+        "path": "attack-on-zeta/OddZetaConditional/ConjectureZetaOddGPAttachment.lean",
+        "sha": "61cedf9edea039f832a378886f717e0fdc9ce91b"
+      },
+      {
+        "path": "attack-on-zeta/OddZetaConditional/ConjectureZetaOddIntegerForms.lean",
+        "sha": "69bad15db477c4fa7d74e7cb14d5cb14b46cb18f"
+      },
+      {
+        "path": "attack-on-zeta/OddZetaConditional/ConjectureZetaOddProjectAttachmentsWorkCheck.lean",
+        "sha": "1877e0139bd6badfb33fec9ba7ec0bcee3205d0c"
+      },
+      {
+        "path": "attack-on-zeta/calibration/CONJECTURE_ZETA_ODD_PROJECT_LINKS.md",
+        "sha": "1edadba38c10977ad7469f8324f009a31ad3219e"
+      },
+      {
+        "path": "attack-on-zeta/calibration/CZO_ARITHMETIC_IDENTIFICATION_RESEARCH.md",
+        "sha": "cda05712f93afe4400c5a6916b64466db8cc262e"
+      },
+      {
+        "path": "attack-on-zeta/calibration/CZO_HILBERT_ENDPOINT_RESEARCH.md",
+        "sha": "18821a0a2fa377b74fe297eaed35bcb5b2efae9f"
+      },
+      {
+        "path": "attack-on-zeta/calibration/CZO_QQRH_ENDPOINT_RESEARCH.md",
+        "sha": "88a2803038b72324df7f02234c0f472db797f8c3"
+      },
+      {
+        "path": "attack-on-zeta/README.md",
+        "sha": "816e7be8725588cfbb3516c041cea233af670067"
+      },
+      {
+        "path": "attack-on-zeta/CONJECTURE_ZETA_ODD.md",
+        "sha": "f2b755662a02e4351c3b3520cf77bd096940e76d"
+      },
+      {
+        "path": "attack-on-zeta/calibration/CONJECTURE_ZETA_ODD_UNIFORM_CLOSURE.md",
+        "sha": "dfe576a0b7ab45b5f331f0ff8a79ddc8f664bf20"
+      },
+      {
+        "path": "attack-on-zeta/calibration/CONJECTURE_ZETA_ODD_UNIFORM_WORK01.json",
+        "sha": "4e231db9a91f8cd93e77357951317b016b04e473"
+      }
+    ]
+  },
+  "static_source_checks": {
+    "no_added_axioms_or_omitted_proofs": true,
+    "no_axiom_input_import": true,
+    "conjecture_definition_unchanged": true,
+    "proof_execution_performed_locally": false,
+    "checks": [
+      {
+        "path": "OddZetaConditional/UniformAdjacentPrimitiveArithmetic.lean",
+        "no_omitted_proofs_or_new_axioms": true,
+        "declarations": 4
+      },
+      {
+        "path": "OddZetaConditional/ConjectureZetaOddProjectAttachments.lean",
+        "no_omitted_proofs_or_new_axioms": true,
+        "declarations": 13
+      },
+      {
+        "path": "OddZetaConditional/ConjectureZetaOddGPAttachment.lean",
+        "no_omitted_proofs_or_new_axioms": true,
+        "declarations": 7
+      },
+      {
+        "path": "OddZetaConditional/ConjectureZetaOddIntegerForms.lean",
+        "no_omitted_proofs_or_new_axioms": true,
+        "declarations": 12
+      },
+      {
+        "path": "OddZetaConditional/ConjectureZetaOddProjectAttachmentsWorkCheck.lean",
+        "no_omitted_proofs_or_new_axioms": true,
+        "declarations": 3
+      },
+      {
+        "path": "calibration/CONJECTURE_ZETA_ODD_PROJECT_LINKS.md",
+        "balanced_display_delimiters": true
+      },
+      {
+        "path": "calibration/CZO_ARITHMETIC_IDENTIFICATION_RESEARCH.md",
+        "balanced_display_delimiters": true
+      },
+      {
+        "path": "calibration/CZO_HILBERT_ENDPOINT_RESEARCH.md",
+        "balanced_display_delimiters": true
+      },
+      {
+        "path": "calibration/CZO_QQRH_ENDPOINT_RESEARCH.md",
+        "balanced_display_delimiters": true
+      },
+      {
+        "path": "README.md",
+        "balanced_display_delimiters": true
+      },
+      {
+        "path": "CONJECTURE_ZETA_ODD.md",
+        "balanced_display_delimiters": true
+      },
+      {
+        "path": "calibration/CONJECTURE_ZETA_ODD_UNIFORM_CLOSURE.md",
+        "balanced_display_delimiters": true
+      },
+      {
+        "path": "calibration/CONJECTURE_ZETA_ODD_UNIFORM_WORK01.json",
+        "valid_json": true
+      }
+    ]
+  },
+  "paper_scope": {
+    "report": "calibration/CONJECTURE_ZETA_ODD_PROJECT_LINKS.md",
+    "unformalized_derivations": [
+      "All-weight primitive Hankel minor identity and gcd growth formulation.",
+      "Full Q-Hilbert instance of the Spine DualGP and spectral packet interfaces.",
+      "Exterior Gauss–Pade/Christoffel identification.",
+      "All-fixed-k>=2 sublinear-degree obstruction."
+    ],
+    "open_bridge": "Finite actual Riesz/Bernstein defect to primitive arithmetic content; no RH-to-CONJECTURE_ZETA_ODD theorem is claimed."
+  },
+  "prior_uniform_pass": {
+    "source_commit": "42a9af5999d3b5adf003f981a67a9e2f2487303c",
+    "record": "calibration/CONJECTURE_ZETA_ODD_UNIFORM_WORK01.json",
+    "request_id": "czo-uniform-w01-42a9af5999d3-r1",
+    "run_id": 47695925083,
+    "job_id": 146228828170,
+    "native_exit_code": 0,
+    "scope": "The conjecture-only uniform implication and the separate axiom-input theorem; this pass does not check the new attachment modules."
+  },
+  "provider_pin": {
+    "repository": "randogelist/workflows-paradise",
+    "observed_revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "adopted_pin_changed": false
+  },
+  "execution_constraints": {
+    "assistant_local_lean": false,
+    "assistant_local_lake": false,
+    "assistant_local_kernel_audit": false,
+    "explicit_hash_operations": false,
+    "ci_github_polling": false,
+    "github_hosted_lean": false,
+    "compiled_outputs_retained_on_e": true
+  },
+  "evidence_boundary": {
+    "new_attachments_verified": false,
+    "submission_is_not_pass": true,
+    "native_work_pass_is_not_final_certification": true,
+    "conjecture_is_unproved": true,
+    "no_database_admission_or_binary_publication": true
+  }
+}
