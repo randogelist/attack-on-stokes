@@ -1,0 +1,21 @@
+import LanglandsAssembly.AHVRPNTHVRDirichletLaguerreBridge
+
+set_option autoImplicit false
+noncomputable section
+
+open LanglandsAssembly
+open LanglandsAssembly.GrandRHArithmeticSkeleton
+open LanglandsAssembly.AHVRPNTHVRDirichletLaguerreBridge
+
+#check DirichletLaguerreSpecialization
+#check dirichletLaguerrePrimeTerm
+#check dirichletLaguerreWindow
+#check primeLaguerreTerm_eq_dirichlet
+#check primeLaguerreWindow_eq_dirichlet
+#check finitePrimeLaguerre_eq_dirichletWindow
+#check hvrPacketCell_eq_dirichletWindow
+
+#print axioms primeLaguerreTerm_eq_dirichlet
+#print axioms primeLaguerreWindow_eq_dirichlet
+#print axioms finitePrimeLaguerre_eq_dirichletWindow
+#print axioms hvrPacketCell_eq_dirichletWindow
