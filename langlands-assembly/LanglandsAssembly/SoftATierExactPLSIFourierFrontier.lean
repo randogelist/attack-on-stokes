@@ -173,8 +173,8 @@ structure CompletedFourierExtension (M : MasterPackage) where
   completedData : CompletedData M.arithmeticData
   exactRight :
     CompletedRightExactness M.arithmeticData completedData
-  universe : CompletedAutomorphicUniverse
-  coverage : ExactCompletedCoverage completedData universe
+  automorphicUniverse : CompletedAutomorphicUniverse
+  coverage : ExactCompletedCoverage completedData automorphicUniverse
 
 /-- Literal completed RH is equivalent to the selected Grand-RH-plus pivot. -/
 theorem completedRH_iff_grandRHPlus
@@ -193,9 +193,9 @@ theorem completedRH_iff_grandRHPlus
 theorem completedRHOn_of_grandRHPlus
     (M : MasterPackage) (C : CompletedFourierExtension M)
     (hGrand : GRAND_RH_PLUS exactLanglandsFamily) :
-    GRAND_RH_COMPLETED_ON C.universe :=
+    GRAND_RH_COMPLETED_ON C.automorphicUniverse :=
   GRAND_RH_COMPLETED_FROM_WEIGHTED_L2
-    M.arithmeticData C.completedData C.universe C.coverage
+    M.arithmeticData C.completedData C.automorphicUniverse C.coverage
     M.arithmeticEquivalence.forward.tail
     M.arithmeticEquivalence.forward.obstruction
     ((coreFourierAtlas M).weightedL2IffGrand.mpr hGrand)
@@ -254,7 +254,7 @@ theorem completedRHOn_of_fourierAnchor
     (E : AutomorphicDensityFourierExchange M.arithmeticData)
     (C : CompletedFourierExtension M)
     (h : FourierAnchor M E) :
-    GRAND_RH_COMPLETED_ON C.universe :=
+    GRAND_RH_COMPLETED_ON C.automorphicUniverse :=
   completedRHOn_of_grandRHPlus M C
     (grandRHPlusOfFourierAnchor M E h)
 
