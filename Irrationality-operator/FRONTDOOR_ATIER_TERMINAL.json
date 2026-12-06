@@ -1,0 +1,62 @@
+{
+  "assignment_sha256": "sha256:17857c3bba1551044681322944ce9fae55926dbbdcd7444293c92db02f4df686",
+  "binary_package_sha256": "sha256:405411b54e6b5ff64501e38018b2c3ae1160c01d0ac5cfda15e719d9505fd1c0",
+  "binary_readback_verified": true,
+  "classification": "A_TIER",
+  "database_admission": {
+    "classification": "A_TIER",
+    "database": "/var/lib/leaner-e-pool/slot-05/.local/share/frontdoor-atier-v1/catalog.sqlite3",
+    "readback_verified": true
+  },
+  "environment_sha256": "sha256:308c7d87eb3bd83582bdce6d055b6ba7808e9620d2095d2b7722c23ad9a747ba",
+  "final_certificate_sha256": "sha256:13b3bcbff48c4e61a9113657663d047bd6375ffd3dbaba79cb0201bec669c01d",
+  "fresh_binary_import": {
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "import_pass": true,
+    "lean_executed": true,
+    "observed_at": "2026-12-06T22:15:45.621137+00:00",
+    "output_tail": [
+      "NumberTheory.Frontdoor.frontdoor_native (b : ℕ) (hb : 2 ≤ b) : NumberTheory.Frontdoor.Statement b",
+      "'NumberTheory.Frontdoor.frontdoor_native' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'NumberTheory.Frontdoor.native_hausdorffMeasure_critical' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "schema": "frontdoor-binary-reuse-v1",
+    "source_visible": false
+  },
+  "manager": {
+    "fingerprint": "SHA256:rl+AviDZJMGwAwGzgzV+bPWAkmbiULAjEfCGPREDSds",
+    "public_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP0fZI+JF/R5QJ/LPzs5ststoc0jaPijOOZFRbbCvqTM frontdoor-atier-manager-v1"
+  },
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "publication": {
+    "branch": "main_unconditional",
+    "commit": "6a0bcf2e89d55c7acd2d55e646d0e1d99eb5806c",
+    "flag_sha256": "sha256:3d5a05d81921bc6be5dd277a420b2dcc5f02b355f53d2857190b76cf318d7fda",
+    "metadata_readback_verified": true,
+    "parent": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+    "path": "A_TIER/FRONTDOOR.json",
+    "repository": "randogelist/attack-on-stokes",
+    "source_readback_verified": true,
+    "tree": "ee888789851513bbc91b339b1900b6acf495c2ce"
+  },
+  "registration_id": "sha256:b497913d6c1424c08c8dcd82d1cf8bca3b2c2c5253d85c2f1443bc5efb57be82",
+  "schema": "frontdoor-a-tier-terminal-receipt-v1",
+  "signature": {
+    "namespace": "frontdoor-atier",
+    "path": "/var/lib/leaner-e-pool/slot-05/.local/share/frontdoor-atier-v1/registrations/b497913d6c1424c08c8dcd82d1cf8bca3b2c2c5253d85c2f1443bc5efb57be82/terminal-receipt.json.sig",
+    "sha256": "sha256:96eaf7e77c3ebdb750b4d865b86bd02e54ce52728bce5297fc4b6a22f3e5e06b",
+    "signature_base64": "LS0tLS1CRUdJTiBTU0ggU0lHTkFUVVJFLS0tLS0KVTFOSVUwbEhBQUFBQVFBQUFETUFBQUFMYzNOb0xXVmtNalUxTVRrQUFBQWcvUjlrajRrWDlIbEFuOHMvT3pteTJ5Mmh6UwpObytLTTQ1a1ZGdHNLK3BNd0FBQUFQWm5KdmJuUmtiMjl5TFdGMGFXVnlBQUFBQUFBQUFBWnphR0UxTVRJQUFBQlRBQUFBCkMzTnphQzFsWkRJMU5URTVBQUFBUU1QNGVYeTVzYnUzK1cySHJwUGdzZS9KanozeXovaWQ5ekk1S25tNjBPLzR5bFMyMnEKTzBSUHBTR3RsUktWL1JINW9zdCt3L2FjVHZVQmkwb3A3UEVncz0KLS0tLS1FTkQgU1NIIFNJR05BVFVSRS0tLS0tCg==",
+    "verified": true
+  },
+  "source_commit": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+  "source_tree_sha256": "sha256:02164b34495de88e0f739e50cfa5ccd8ceb714b80cf6fcb2ae0b1ad7779fe24d",
+  "success_lock_sha256": "sha256:2d8d0fbd75a0042674811a6520de993c080573db73991809bf6d767c3b3c2573",
+  "terminal_at": "2026-12-06T22:15:45.625002+00:00",
+  "terminal_receipt_sha256": "sha256:801fe393f85863b3994674ebf7e694cb7c3ceff728af4b31a2e9f0d76b0577b8",
+  "theorem": "NumberTheory.Frontdoor.frontdoor_native",
+  "theorem_type": "(b : Nat) -> 2 <= b -> NumberTheory.Frontdoor.Statement b"
+}
