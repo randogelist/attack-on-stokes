@@ -1,0 +1,105 @@
+{
+  "schema": "zeta-euler-cross-inference-v1",
+  "date": "2026-12-06",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "status": "B_TIER_PAPER_DERIVATION",
+  "new_lean_source": false,
+  "native_execution_requested": false,
+  "native_prerequisite": {
+    "source_commit": "e69c4083e092def1318ac7479bf0061af504f8cb",
+    "evidence": "calibration/ZETA7_EULER_VARIATIONAL_CONSTRUCTION.json",
+    "scope": "Constructed moment and variational model; structural enclosure; conditional receiver"
+  },
+  "inspected_cross_project_revision": "3226f2a9e0e91fdad4a62f0b88f0a75675549361",
+  "results": [
+    {
+      "name": "ZETA7_EULER_SUBLINEAR_DEGREE_OBSTRUCTION",
+      "statement": "For every J_n→∞ and m_n/J_n→0, liminf log(den(rho_(J_n+1,m_n))*delta_(J_n,m_n))/J_n >= (4/3)*log(2).",
+      "status": "PAPER_PROOF"
+    },
+    {
+      "name": "ZETA7_EULER_LINEAR_DEGREE_ESCAPE",
+      "statement": "There exist eta>0 and J0 such that AdjacentCheck B J m with B>=1 and J>=J0 forces m>eta*J (after decreasing eta if necessary).",
+      "status": "PAPER_PROOF"
+    },
+    {
+      "name": "ZETA7_EULER_CHEBYSHEV_SUBLINEAR_OBSTRUCTION",
+      "statement": "The original 64*B*den(rho_(J,m))<63*2^J*C_m^2 test also eventually fails for J→∞, m=o(J), B>=1.",
+      "status": "PAPER_PROOF"
+    },
+    {
+      "name": "ZETA7_ADJACENT_CHECK_TO_BOUNDED_CARRY_WINDOW",
+      "statement": "An adjacent certificate at B=N!, N>=2, supplies positive rational eta and any K>=N+1 with 4*K!*eta>=3 contains a nonzero carry at some N<=k<K.",
+      "status": "PAPER_PROOF"
+    },
+    {
+      "name": "ZETA7_EULER_PRIMITIVE_ADJACENT_CHECK",
+      "statement": "With reduced consecutive roots p0/q0<p1/q1 and c=p1*q0-p0*q1, AdjacentCheck B J m iff B*c<q0.",
+      "status": "PAPER_PROOF"
+    },
+    {
+      "name": "ZETA7_EULER_POSITIVE_MINOR_GAP",
+      "statement": "delta_(J,m)=D_(J,m+1)*D_(J+1,m)/(K_(J,m)*K_(J+1,m)).",
+      "status": "PAPER_PROOF"
+    },
+    {
+      "name": "ZETA7_EULER_PRIME_VALUATION_GAIN",
+      "statement": "G_(J,m)=sum_p[v_p(g_next)+v_p(V_current)-v_p(U_left)-v_p(U_right)]*log p=-log(q_next*delta); AdjacentAdmission iff G is unbounded above.",
+      "status": "PAPER_PROOF_EQUIVALENCE"
+    },
+    {
+      "name": "ZETA7_EULER_FIXED_DEGREE_SHARP_ERROR",
+      "statement": "For fixed m, epsilon_(J,m)~(64/(63*720))*(m!)^2*2^(-J)*(log J)^6/J^(2*m+1).",
+      "status": "PAPER_PROOF_FIXED_DEGREE_ONLY"
+    }
+  ],
+  "prime_pole_exception": {
+    "integer": "S_m(J)=sum_(k=0)^m 2^k*binom(m,k)*binom(J+m,m-k)",
+    "prime_window": "p>7 and (J+2*m)/2<p<=J",
+    "survival": "p does not divide S_m(J) implies v_p(den(rho_(J,m)))=7",
+    "height_bound": "S_m(J)<=3^m*binom(J+m,m) for J>=m",
+    "exception_means_cancellation_proved": false
+  },
+  "remaining_frontier": {
+    "adjacent_open_input_count": 1,
+    "adjacent_input": "AdjacentAdmission",
+    "original_open_input_count": 2,
+    "original_inputs": [
+      "MomentToChebyshevBridge",
+      "DenominatorAdmission"
+    ],
+    "new_arithmetic_admission_proved": false,
+    "unexcluded_paths": [
+      "bounded J with m tending to infinity",
+      "m comparable to J or larger"
+    ],
+    "sufficiency_of_linear_degree_claimed": false,
+    "ahvrpnt_denominator_bridge_supplied": false
+  },
+  "sanity_checks": {
+    "kind": "exact Python rational arithmetic; not Lean or general proof",
+    "gap_formula_cases": 20,
+    "nonexceptional_prime_valuation_cases": 34,
+    "exceptional_cases_not_asserted": 2
+  },
+  "proof_files": [
+    "calibration/ZETA7_EULER_CROSS_INFERENCE.md",
+    "calibration/ZETA7_EULER_DEGREE_ESCAPE_ARITHMETIC.md",
+    "calibration/ZETA7_EULER_DEGREE_ESCAPE_ANALYSIS.md"
+  ],
+  "evidence_boundary": {
+    "new_native_pass": false,
+    "new_theorem_level_axiom_report": false,
+    "unconditional_irrationality": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_theorem_binary": false,
+    "assistant_local_lean_execution": false
+  },
+  "workflow": {
+    "project_goal_changed": false,
+    "provider_pin_changed": false,
+    "publication_branch": "main"
+  }
+}

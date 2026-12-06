@@ -278,6 +278,38 @@ No cofinal arithmetic witness family has been proved. These native work
 passes are separate from unconditional irrationality, final certification,
 database admission and theorem-binary publication.
 
+## Zeta(7): degree escape and finite carry transport
+
+The [cross-inference packet](calibration/ZETA7_EULER_CROSS_INFERENCE.md)
+adds complete B-Tier paper derivations to the constructed Euler--Hankel
+spine. Its [analytic edge](calibration/ZETA7_EULER_DEGREE_ESCAPE_ANALYSIS.md)
+and [arithmetic edge](calibration/ZETA7_EULER_DEGREE_ESCAPE_ARITHMETIC.md)
+prove that every path J -> infinity, m=o(J) satisfies
+
+    liminf log(den(rho_(J+1,m)) * (rho_(J+1,m)-rho_(J,m)))/J
+      >= (4/3)*log(2) > 0.
+
+Thus all sublinear-degree paths fail the adjacent arithmetic test eventually,
+even for B=1. The original Chebyshev integer test has the same obstruction.
+The proof combines a uniform positive-moment error bound with seventh-order
+prime-pole survival outside the divisors of an explicit Jacobi numerator;
+it uses elementary binomial prime estimates, without PNT or AHVRPNT.
+
+A successful cofinal witness family must have unbounded degree. If its
+Euler cutoff J tends to infinity, its degree must remain at least a positive
+proportion of J. Bounded J with growing degree remains unexcluded.
+No sufficiency of comparable degree is claimed.
+
+The packet also gives exact positive Hankel-minor and primitive-gcd forms
+of the arithmetic test, and a constructive transport: one adjacent
+certificate at budget N! forces a nonzero rounded-Euler carry in an
+explicitly bounded finite window.
+
+These are paper results, recorded in the
+[cross-inference register](calibration/ZETA7_EULER_CROSS_INFERENCE.json).
+The prior native conditional closure and its one remaining AdjacentAdmission
+input are unchanged. No new native pass or arithmetic admission is claimed.
+
 ## Zeta(7) Euler route
 
 The phase-independent route has the fixed-depth equivalence:
