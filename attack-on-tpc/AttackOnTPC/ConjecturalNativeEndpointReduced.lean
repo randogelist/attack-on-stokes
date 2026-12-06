@@ -10,8 +10,9 @@ open scoped Topology
 open LanglandsAssembly
 open LanglandsAssembly.ATierableAxiomEndpoints
 open LanglandsAssembly.ATierableDirichletGRHIdentities
+open LanglandsAssembly.ATierGrandRHStructural
+open LanglandsAssembly.PoissonLelongTopLevel
 open LanglandsAssembly.GrandRHArithmeticSkeleton
-open LanglandsAssembly.GrandRHAxiomTransport
 open LanglandsAssembly.PLSIAxiomatic
 open AttackOnTPC.TraceReceiver
 open AttackOnTPC.ShiftedHausdorff

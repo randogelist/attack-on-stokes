@@ -74,7 +74,7 @@ The three reverse interfaces required to turn the current forward master into a
 full replacement spine.
 -/
 structure ReverseReplacementConditions
-    (M : ExactMasterBridgePackage) : Prop where
+    (M : ExactMasterBridgePackage) where
   dedekindEmbedding :
     DedekindSubfamilyEmbedding dedekindFamily langlandsFamily
   grandEmbedding :
