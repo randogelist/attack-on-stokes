@@ -1,0 +1,181 @@
+{
+  "schema": "zeta3-asymptotic-edge-batch-v1",
+  "classification": "NATIVE_EDGE_BATCH_PARTIAL",
+  "source_commit": "b99a5609705b29ed1a51ceeec735892ad420c31e",
+  "scheduler_commit": "0fa11a2f647ea1f36f4fffb0ae2c8ea19c02c731",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3AsymptoticEdgesWorkCheck:leanArts",
+  "run_id": 47657651071,
+  "attempt": 1,
+  "observations": [
+    {
+      "slot": "03",
+      "job_id": 146107731483,
+      "url": "https://github.com/randogelist/test/actions/runs/47657651071/job/146107731483",
+      "terminal": {
+        "event": "finished",
+        "exit_code": 1,
+        "github_run_attempt": "1",
+        "github_run_id": "47657651071",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-asym-edges-b99a5609-e03-r1",
+        "runner_name": "Leaner-03",
+        "slot": "03",
+        "source_commit": "b99a5609705b29ed1a51ceeec735892ad420c31e",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3AsymptoticEdgesWorkCheck:leanArts",
+        "utc": "2026-12-06T13:56:26.890378+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonEdge.quintic_cancellation_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonEdge.quintic_cancellation_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonEdge.lowerRichardson_error_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ErrorEnvelopeEdge.scaledError_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ErrorEnvelopeEdge.scaledError_deficit_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "errors": [
+        "2026-12-06T13:56:14.2928179Z error: OddZetaConditional/Zeta3AsymptoticSqueezeEdge.lean:47:43: Application type mismatch: The argument",
+        "2026-12-06T13:56:14.2937602Z   n",
+        "2026-12-06T13:56:14.2942276Z has type",
+        "2026-12-06T13:56:14.2950768Z   ℝ",
+        "2026-12-06T13:56:14.2994253Z but is expected to have type",
+        "2026-12-06T13:56:14.3003325Z   ℕ",
+        "2026-12-06T13:56:14.3011995Z in the application",
+        "2026-12-06T13:56:14.3027222Z   e n",
+        "2026-12-06T13:56:14.3088535Z error: OddZetaConditional/Zeta3AsymptoticSqueezeEdge.lean:53:33: Application type mismatch: The argument",
+        "2026-12-06T13:56:14.3101916Z   n",
+        "2026-12-06T13:56:14.3103234Z has type",
+        "2026-12-06T13:56:14.3106404Z   ℝ",
+        "2026-12-06T13:56:14.3110266Z but is expected to have type",
+        "2026-12-06T13:56:14.3112448Z   ℕ",
+        "2026-12-06T13:56:14.3119204Z in the application",
+        "2026-12-06T13:56:14.3121638Z   e n"
+      ]
+    },
+    {
+      "slot": "04",
+      "job_id": 146107731466,
+      "url": "https://github.com/randogelist/test/actions/runs/47657651071/job/146107731466",
+      "terminal": {
+        "event": "finished",
+        "exit_code": 1,
+        "github_run_attempt": "1",
+        "github_run_id": "47657651071",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-asym-edges-b99a5609-e04-r1",
+        "runner_name": "Leaner-04",
+        "slot": "04",
+        "source_commit": "b99a5609705b29ed1a51ceeec735892ad420c31e",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3AsymptoticEdgesWorkCheck:leanArts",
+        "utc": "2026-12-06T13:56:26.078538+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonEdge.quintic_cancellation_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonEdge.quintic_cancellation_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RichardsonEdge.lowerRichardson_error_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ErrorEnvelopeEdge.scaledError_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3ErrorEnvelopeEdge.scaledError_deficit_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "errors": [
+        "2026-12-06T13:56:13.8429673Z error: OddZetaConditional/Zeta3AsymptoticSqueezeEdge.lean:47:43: Application type mismatch: The argument",
+        "2026-12-06T13:56:13.8472764Z   n",
+        "2026-12-06T13:56:13.8477936Z has type",
+        "2026-12-06T13:56:13.8543557Z   ℝ",
+        "2026-12-06T13:56:13.8588175Z but is expected to have type",
+        "2026-12-06T13:56:13.8602568Z   ℕ",
+        "2026-12-06T13:56:13.8603999Z in the application",
+        "2026-12-06T13:56:13.8605438Z   e n",
+        "2026-12-06T13:56:13.8608732Z error: OddZetaConditional/Zeta3AsymptoticSqueezeEdge.lean:53:33: Application type mismatch: The argument",
+        "2026-12-06T13:56:13.8642436Z   n",
+        "2026-12-06T13:56:13.8687459Z has type",
+        "2026-12-06T13:56:13.8692895Z   ℝ",
+        "2026-12-06T13:56:13.8714075Z but is expected to have type",
+        "2026-12-06T13:56:13.8768051Z   ℕ",
+        "2026-12-06T13:56:13.8817848Z in the application",
+        "2026-12-06T13:56:13.8839607Z   e n"
+      ]
+    }
+  ],
+  "edge_status": {
+    "E1": "MODULE_AND_DIAGNOSTICS_BUILT_BOTH_WORKERS",
+    "E2": "FAILED_NAT_BINDER_INFERENCE",
+    "E3": "MODULE_AND_DIAGNOSTICS_BUILT_BOTH_WORKERS"
+  },
+  "bridge_constructed": false,
+  "final_certification": false,
+  "database_admission": false,
+  "unconditional_irrationality": false
+}

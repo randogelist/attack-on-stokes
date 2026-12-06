@@ -44,13 +44,13 @@ theorem tendsto_one_of_deficit (f : ℕ → ℝ)
 /-- A quartic-scaled error with finite limit one has unscaled limit
 zero. The value of the sequence at zero is irrelevant. -/
 theorem tendsto_zero_of_quartic_scaled_tendsto (e : ℕ → ℝ)
-    (h : Tendsto (fun n => (n : ℝ) ^ 4 * e n) atTop (𝓝 1)) :
+    (h : Tendsto (fun n : ℕ => (n : ℝ) ^ 4 * e n) atTop (𝓝 1)) :
     Tendsto e atTop (𝓝 0) := by
   have hinv4 : Tendsto (fun n : ℕ => ((n : ℝ)⁻¹) ^ 4)
       atTop (𝓝 0) := by
     simpa using inverse_nat_tendsto_zero.pow 4
   have hproduct : Tendsto
-      (fun n => ((n : ℝ) ^ 4 * e n) * ((n : ℝ)⁻¹) ^ 4)
+      (fun n : ℕ => ((n : ℝ) ^ 4 * e n) * ((n : ℝ)⁻¹) ^ 4)
       atTop (𝓝 0) := by
     simpa using h.mul hinv4
   apply hproduct.congr'
