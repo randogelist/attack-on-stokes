@@ -102,12 +102,14 @@ theorem reducedHankel_eq_zero_of_antidiagonal_lt {R : Type*} [CommRing R]
   have h0 : i.val + j.val ≠ 0 := by omega
   have h6 : i.val + j.val ≠ 6 := by omega
   have h12 : i.val + j.val ≠ 12 := by omega
-  simp [reducedHankel, reducedMoment, h0, h6, h12]
+  change (reducedMoment (i.val + j.val) : R) = 0
+  simp only [reducedMoment, if_neg h0, if_neg h6, if_neg h12, Int.cast_zero]
 
 theorem reducedHankel_antidiagonal {R : Type*} [CommRing R] (i : Fin 13) :
     reducedHankel R i i.rev = 11 := by
   have hi : i.val + i.rev.val = 12 := Fin.add_rev_cast (n := 12) i
-  norm_num [reducedHankel, reducedMoment, hi]
+  change (reducedMoment (i.val + i.rev.val) : R) = 11
+  rw [hi] <;> norm_num [reducedMoment]
 
 /-- The integer determinant identity also holds after mapping to any
 commutative ring. No enumeration of determinant permutations is used. -/
@@ -120,13 +122,13 @@ theorem reducedHankel_det (R : Type*) [CommRing R] :
 /-- The explicit reduced Hankel determinant is 11 modulo 13. -/
 theorem reducedHankel_det_mod_thirteen :
     (reducedHankel (ZMod 13)).det = 11 := by
-  rw [reducedHankel_det] <;> norm_num
+  rw [reducedHankel_det] <;> decide
 
 /-- The finite residue matrix is nonsingular over the field of thirteen
 elements. This alone makes no assertion about the unreduced moments. -/
 theorem reducedHankel_det_ne_zero :
     (reducedHankel (ZMod 13)).det ≠ 0 := by
-  rw [reducedHankel_det_mod_thirteen] <;> norm_num
+  rw [reducedHankel_det_mod_thirteen] <;> decide
 
 /-- Stable matrix name for subsequent integral-matrix reduction bridges. -/
 abbrev reducedMatrix13 : Matrix (Fin 13) (Fin 13) (ZMod 13) :=
