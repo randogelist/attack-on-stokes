@@ -1,0 +1,137 @@
+{
+  "schema": "zeta3-anchored-arithmetic-intermediate-admission-spine-v1",
+  "branch": "main",
+  "tier": "B-Tier",
+  "date": "2026-12-06",
+  "continuation_of": "ZETA3_CUBE_STRUCTURE_ADMISSION_SPINE.json",
+  "goal": "Independent unconditional irrationality proof for actual zeta(3)",
+  "workers": [
+    "leaner-e-03",
+    "leaner-e-04"
+  ],
+  "workflow_provider_observation": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "mode": "ORDINARY_NATIVE_WORK_CHECK_NOT_PRODUCTION_DUAL_ADMISSION",
+  "order": [
+    "CONSTRUCT_INDEPENDENT_EDGES_E9_E10",
+    "DUAL_EDGE_SUBMISSION",
+    "OBSERVE_BOTH_EDGE_PASSES",
+    "CONSTRUCT_BRIDGE_B9",
+    "DUAL_BRIDGE_SUBMISSION",
+    "OBSERVE_BOTH_BRIDGE_PASSES"
+  ],
+  "edges": [
+    {
+      "id": "E9",
+      "module": "OddZetaConditional.Zeta3PrimePoleCancellationEdge",
+      "output": "Rational local-integrality closure, exact anchored pole cancellation, explicit residual receiver",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "source": "1b2d4892b8adcbb8584821b12b0e814cf3aba819",
+      "receipt": "ZETA3_ANCHORED_ARITHMETIC_EDGES_DUAL_NATIVE_PASS.json"
+    },
+    {
+      "id": "E10",
+      "module": "OddZetaConditional.Zeta3RichardsonContractionEdge",
+      "output": "Actual dyadic error contraction and exact positive fixed-anchor bounds",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "source": "1b2d4892b8adcbb8584821b12b0e814cf3aba819",
+      "receipt": "ZETA3_ANCHORED_ARITHMETIC_EDGES_DUAL_NATIVE_PASS.json"
+    }
+  ],
+  "bridges": [
+    {
+      "id": "B9",
+      "module": "OddZetaConditional.Zeta3AnchoredArithmeticBridge",
+      "prerequisites": [
+        "E9",
+        "E10",
+        "B8"
+      ],
+      "output": "Actual anchored three-order family, strict quintic error bounds, and explicitly conditional local-integrality transfer",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "outputs": [
+        "T1=0 and exact real error identity",
+        "1/(540*n^5)<oddZeta1-T_n<600/n^5, n>=1",
+        "Exact three-order readout and fixed-weight target/quartic/seed identities",
+        "Conditional local-integrality transfer with both actual scaled residuals explicit"
+      ],
+      "source": "f577722ab37e855c7fd120be244b2639c00508a4",
+      "scheduler_commit": "2d8614ef3d8cead39c108bf4d224c7504f558a9c",
+      "requests": [
+        "zeta3-anchored-bridge-20261206-1609-e03",
+        "zeta3-anchored-bridge-20261206-1609-e04"
+      ],
+      "independent_static_review": "CLEAR",
+      "signal": "!=!",
+      "receipt": "ZETA3_ANCHORED_ARITHMETIC_BRIDGE_DUAL_NATIVE_PASS.json",
+      "run_id": 47671186773
+    }
+  ],
+  "paper_results": [
+    {
+      "document": "ZETA3_CUBE_DILATION_ANCHORED_FAMILY.md",
+      "status": "INDEPENDENTLY_REVIEWED_PAPER_PROOF",
+      "results": [
+        "Actual cube coefficient dilation modulo p^3 outside explicit finite exceptions",
+        "Actual readout dilation p^3*r_(m*p)-r_m in p^3*Z_(p)",
+        "Selected-prime integrality of T_p and exact p^3 saving from the joint denominator"
+      ],
+      "actual_dilation_native": false
+    },
+    {
+      "document": "ZETA3_RICHARDSON_DENOMINATOR_OBSTRUCTION.md",
+      "status": "INDEPENDENTLY_REVIEWED_PAPER_PROOF",
+      "results": [
+        "Exact two-input reduced denominator formula",
+        "Unequal odd-prime denominator valuations survive Richardson extrapolation",
+        "Usual unreduced Richardson cleared error exceeds(21/50)*n^4"
+      ]
+    },
+    {
+      "document": "ZETA3_EULER_ARITHMETIC_NORMAL_FORM.md",
+      "status": "INDEPENDENTLY_REVIEWED_PAPER_PROOF",
+      "results": [
+        "Unique Euler normal form and exact tail-sum denominator description",
+        "Minimal universal denominator clearer is lcm(1,...,N)^3",
+        "One-sign universal-clearing lower bound2^d/(2048*d^6)",
+        "Triple-ladder family identified as classical confluent Jacobi-Pineiro; no new irrationality conclusion"
+      ]
+    },
+    {
+      "document": "ZETA3_FIXED_FILTER_DILATION_LIMIT.md",
+      "status": "INDEPENDENTLY_REVIEWED_PAPER_PROOF",
+      "results": [
+        "Exact moving-prime denominator part from each fixed seed",
+        "Only finitely many cancellable cofactor classes for a fixed normalized positive-order filter",
+        "Actual anchored zero-seed classification T_k=0 iff k=1",
+        "For every fixed k>=2, den(T_(k*p)) has p-exponent3 for all but finitely many primes"
+      ],
+      "exceptions_depend_on_fixed_k": true,
+      "uniform_growing_cofactor_claim": false
+    }
+  ],
+  "frontier": {
+    "id": "ANCHORED_REDUCED_DENOMINATOR_SUBQUINTIC_SUBSEQUENCE",
+    "status": "OPEN_NO_PROOF_NO_SIGNAL",
+    "required": "An unbounded subsequence n_j with den(T_(n_j))/n_j^5 ->0",
+    "paper_error_bounds": "1/(540*n^5)<zeta(3)-T_n<600/n^5, n>=1",
+    "prime_integrality_alone_sufficient": false,
+    "original_family_cofinal_certificate": "OPEN",
+    "native_error_bounds": "1/(540*n^5)<oddZeta1-T_n<600/n^5, n>=1"
+  },
+  "tracked_spine_counts": {
+    "edges": 10,
+    "bridges": 9
+  },
+  "independent_unconditional_irrationality_closed": false,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "paper_global_clearing_corollary": {
+    "document": "ZETA3_ANCHORED_ARITHMETIC_SPINE.md",
+    "status": "INDEPENDENTLY_REVIEWED_PAPER_PROOF",
+    "multiplier": "D_n=C*ell_(4n)^3*M_n*M_(2n)*M_(4n), M_j positive integer coefficient clearers; C clears fixed weights",
+    "good_prime_saving": "den(T_p) divides D_p/p^3",
+    "cleared_error_lower_bound": "(D_p/p^3)*(zeta3-T_p)>2^(12*p-3)/(540*p^8), tending to infinity",
+    "scope": "Only this unreduced multiplier; no fully reduced denominator lower bound"
+  }
+}

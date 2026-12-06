@@ -163,7 +163,7 @@ holds even at n=0; the positive-error bounds assume n>=1.
 
 [ZETA3_REFINED_RICHARDSON_DUAL_NATIVE_PASS.json](ZETA3_REFINED_RICHARDSON_DUAL_NATIVE_PASS.json)
 retains the exact requests, prerequisite gate and terminal observations.
-The tracked continuation now has eight named edges and eight named bridges
+At this stage, the tracked continuation has eight named edges and eight named bridges
 across this map and its predecessor. The
 [machine-readable map](ZETA3_CUBE_STRUCTURE_ADMISSION_SPINE.json) preserves
 that dependency order and the still-open original arithmetic frontier.
@@ -211,3 +211,17 @@ these new approximants with the original determinant roots.
 
 No native acceptance, final certification, database admission, or
 theorem-binary publication is claimed for the paired paper derivation.
+
+
+## Anchored arithmetic continuation
+
+The [next spine](ZETA3_ANCHORED_ARITHMETIC_SPINE.md) records independent
+E9/E10 passes followed by B9 construction and dual native passes. The full
+tracked continuation now has ten named edges and nine named bridges.
+B9 gives the actual anchored three-order family with strict two-sided
+quintic bounds and an explicitly conditional local-integrality receiver.
+
+The actual cube-dilation theorem, selected-prime denominator saving,
+fixed-filter limitation, and universal-clearing obstructions retain their
+separate paper status there. The reduced-denominator subsequence and
+independent irrationality conclusion remain open.

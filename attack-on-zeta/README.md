@@ -6,7 +6,7 @@ native work passes on assigned workers 07 and 08 at source
 unconditional irrationality remain open. Native work checks are separate
 from final certification and production dual admission.
 
-## Zeta(3): admitted asymptotic and cube-structure bridges
+## Zeta(3): asymptotic and anchored arithmetic spine
 
 The actual reciprocal-cube determinant route has a constructed all-order
 strict enclosure and a dependency-ordered spine. The original independent
@@ -47,8 +47,8 @@ The exact new graph, prerequisite chronology, native targets, repair
 record and theorem endpoints are recorded in the
 [cube-structure spine](calibration/ZETA3_CUBE_STRUCTURE_SPINE.md) and its
 [admission map](calibration/ZETA3_CUBE_STRUCTURE_ADMISSION_SPINE.json).
-The tracked continuation contains eight named edges and eight named
-bridges across the two maps.
+The tracked continuation contains ten named edges and nine named
+bridges across the three maps, including the anchored continuation below.
 
 | Native scope | Exact checked source | Matching receipt |
 |---|---|---|
@@ -58,6 +58,8 @@ bridges across the two maps.
 | E5--E8 | `46c70e63b5b64216d3df87755665e918dc6c3031` | [Cube-structure edge passes](calibration/ZETA3_CUBE_STRUCTURE_EDGES_DUAL_NATIVE_PASS.json) |
 | B6, B7 | `27cc8a46ca221e8a2264b669e6b19f20bec719fc` | [Cube-structure bridge passes](calibration/ZETA3_CUBE_STRUCTURE_BRIDGES_DUAL_NATIVE_PASS.json) |
 | B8 | `36de54fb83cbbd94f1c92353491af3eccffbdf5a` | [Refined Richardson passes](calibration/ZETA3_REFINED_RICHARDSON_DUAL_NATIVE_PASS.json) |
+| E9, E10 | `1b2d4892b8adcbb8584821b12b0e814cf3aba819` | [Anchored arithmetic edge passes](calibration/ZETA3_ANCHORED_ARITHMETIC_EDGES_DUAL_NATIVE_PASS.json) |
+| B9 | `f577722ab37e855c7fd120be244b2639c00508a4` | [Anchored arithmetic bridge passes](calibration/ZETA3_ANCHORED_ARITHMETIC_BRIDGE_DUAL_NATIVE_PASS.json) |
 
 All reported declarations use only `propext`, `Classical.choice`, and
 `Quot.sound`. B6 was built with eleven reports per worker in the first
@@ -72,6 +74,53 @@ also give, on paper, a next-coefficient band [-6,-4] and exact adjacent
 increment bounds of order n^(-5), with limiting lower/upper constants
 2 and 6. Neither a next coefficient of -5 nor an adjacent-increment
 limit of 4 follows from the enclosure alone.
+
+
+### Anchored arithmetic continuation
+
+The next two independent edges, E9 and E10, were checked before B9 was
+constructed. E9 gives exact rational pole cancellation and local-integrality
+closure; E10 gives actual dyadic Richardson error contraction by 71/100
+and fixed-anchor bounds. With A=R_1, B=R_2 and D=B-A>0, B9 defines
+T_n=(B*R_n-A*R_(2*n))/D and establishes
+
+    1/(540*n^5) < zeta(3)-T_n < 600/n^5, n>=1,
+
+together with T_1=0, the exact raw-order representation at n,2n,4n, and
+its normalization/quartic/zero-seed coefficient identities. Its
+local-integrality receiver explicitly retains both actual scaled-residual
+hypotheses and the three fixed-anchor hypotheses.
+
+The [anchored arithmetic spine](calibration/ZETA3_ANCHORED_ARITHMETIC_SPINE.md)
+and [admission map](calibration/ZETA3_ANCHORED_ARITHMETIC_ADMISSION_SPINE.json)
+record the prerequisite gate, exact native observations and scope.
+The actual matrix-dilation theorem is a separate
+[reviewed paper result](calibration/ZETA3_CUBE_DILATION_ANCHORED_FAMILY.md):
+for fixed m outside explicit finite prime exceptions,
+p_(m*p)(X)=p_m(X^p) modulo p^3 and p^3*r_(m*p)=r_m modulo p^3.
+It proves p does not divide den(T_p), removing the entire selected p^3
+factor from a fixed multiple of lcm(den(r_p),den(r_(2*p)),den(r_(4*p))).
+It does not control the remaining reduced denominator.
+
+The [fixed-filter theorem](calibration/ZETA3_FIXED_FILTER_DILATION_LIMIT.md)
+proves that a fixed normalized finite combination can cancel the moving
+prime pole in only finitely many fixed cofactor classes. For this actual
+anchored family, T_k=0 exactly at k=1; each fixed k>=2 has
+v_p(den(T_(k*p)))=3 for all but finitely many primes. Exceptions depend
+on k, and this cubic lower bound does not exclude subquintic growth.
+
+Two additional paper analyses identify limits of universal clearing:
+the [exact Richardson denominator formula](calibration/ZETA3_RICHARDSON_DENOMINATOR_OBSTRUCTION.md)
+and its divergent unreduced-clearing bound, and the
+[Euler arithmetic normal form](calibration/ZETA3_EULER_ARITHMETIC_NORMAL_FORM.md),
+whose minimal universal clearer is lcm(1,...,N)^3. These are structural
+results, not a proof of the required reduced-height estimate.
+
+For the anchored family, the exact open small-form condition is an
+unbounded subsequence n_j with den(T_(n_j))/n_j^5 tending to zero.
+The two-sided quintic bounds make this equivalent to shrinking its
+denominator-cleared positive error. No such subsequence is established.
+
 
 ### A complete paired alternative on paper
 

@@ -134,5 +134,6 @@
   "tracked_spine_counts": {
     "edges": 8,
     "bridges": 8
-  }
+  },
+  "next_continuation": "ZETA3_ANCHORED_ARITHMETIC_ADMISSION_SPINE.json"
 }

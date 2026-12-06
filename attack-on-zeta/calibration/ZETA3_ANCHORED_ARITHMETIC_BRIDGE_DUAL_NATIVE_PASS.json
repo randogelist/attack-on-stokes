@@ -1,0 +1,326 @@
+{
+  "schema": "zeta3-anchored-arithmetic-bridge-dual-native-pass-v1",
+  "classification": "DUAL_NATIVE_INTERMEDIATE_BRIDGE_WORK_PASS",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "f577722ab37e855c7fd120be244b2639c00508a4",
+  "scheduler_commit": "2d8614ef3d8cead39c108bf4d224c7504f558a9c",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3AnchoredArithmeticBridgeWorkCheck:leanArts",
+  "run_id": 47671186773,
+  "attempt": 1,
+  "lean": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "prerequisites": {
+    "edges": [
+      "E9",
+      "E10"
+    ],
+    "receipt": "ZETA3_ANCHORED_ARITHMETIC_EDGES_DUAL_NATIVE_PASS.json",
+    "edge_source": "1b2d4892b8adcbb8584821b12b0e814cf3aba819",
+    "edge_run_id": 47670023928,
+    "constructed_only_after_both_edge_passes": true,
+    "existing_bridge": "B8",
+    "existing_bridge_receipt": "ZETA3_REFINED_RICHARDSON_DUAL_NATIVE_PASS.json"
+  },
+  "requests": [
+    {
+      "id": "zeta3-anchored-bridge-20261206-1609-e03",
+      "body": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "f577722ab37e855c7fd120be244b2639c00508a4",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta3AnchoredArithmeticBridgeWorkCheck:leanArts",
+        "worker": "leaner-e-03"
+      }
+    },
+    {
+      "id": "zeta3-anchored-bridge-20261206-1609-e04",
+      "body": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "f577722ab37e855c7fd120be244b2639c00508a4",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Zeta3AnchoredArithmeticBridgeWorkCheck:leanArts",
+        "worker": "leaner-e-04"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "slot": "03",
+      "job_id": 146150496586,
+      "running": {
+        "compiler_start": 2143477,
+        "event": "running",
+        "github_run_attempt": "1",
+        "github_run_id": "47671186773",
+        "package_dir": "attack-on-zeta",
+        "pgid": 214642,
+        "phase": "build",
+        "pid": 214642,
+        "request_id": "zeta3-anchored-bridge-20261206-1609-e03",
+        "runner_name": "Leaner-03",
+        "slot": "03",
+        "source_commit": "f577722ab37e855c7fd120be244b2639c00508a4",
+        "source_repo": "randogelist/attack-on-stokes",
+        "supervisor_pid": 214641,
+        "target": "+OddZetaConditional.Zeta3AnchoredArithmeticBridgeWorkCheck:leanArts",
+        "utc": "2026-12-06T16:09:24.603822+00:00"
+      },
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47671186773",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-anchored-bridge-20261206-1609-e03",
+        "runner_name": "Leaner-03",
+        "slot": "03",
+        "source_commit": "f577722ab37e855c7fd120be244b2639c00508a4",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3AnchoredArithmeticBridgeWorkCheck:leanArts",
+        "utc": "2026-12-06T16:09:52.044818+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_cast",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.richardson_error_lt_anchoredRoot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_lt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_gt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_raw",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.weight_identities",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_locallyIntegral_of_residuals",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "⚠ [3700/3701] Built OddZetaConditional.Zeta3AnchoredArithmeticBridge (23s)",
+        "ℹ [3701/3701] Built OddZetaConditional.Zeta3AnchoredArithmeticBridgeWorkCheck (2.3s)"
+      ]
+    },
+    {
+      "slot": "04",
+      "job_id": 146150496553,
+      "running": {
+        "compiler_start": 2143483,
+        "event": "running",
+        "github_run_attempt": "1",
+        "github_run_id": "47671186773",
+        "package_dir": "attack-on-zeta",
+        "pgid": 214669,
+        "phase": "build",
+        "pid": 214669,
+        "request_id": "zeta3-anchored-bridge-20261206-1609-e04",
+        "runner_name": "Leaner-04",
+        "slot": "04",
+        "source_commit": "f577722ab37e855c7fd120be244b2639c00508a4",
+        "source_repo": "randogelist/attack-on-stokes",
+        "supervisor_pid": 214648,
+        "target": "+OddZetaConditional.Zeta3AnchoredArithmeticBridgeWorkCheck:leanArts",
+        "utc": "2026-12-06T16:09:24.660275+00:00"
+      },
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47671186773",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-anchored-bridge-20261206-1609-e04",
+        "runner_name": "Leaner-04",
+        "slot": "04",
+        "source_commit": "f577722ab37e855c7fd120be244b2639c00508a4",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3AnchoredArithmeticBridgeWorkCheck:leanArts",
+        "utc": "2026-12-06T16:09:52.044487+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_cast",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.richardson_error_lt_anchoredRoot",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_pos",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_lt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_gt",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_raw",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.weight_identities",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_locallyIntegral_of_residuals",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "⚠ [3700/3701] Built OddZetaConditional.Zeta3AnchoredArithmeticBridge (23s)",
+        "ℹ [3701/3701] Built OddZetaConditional.Zeta3AnchoredArithmeticBridgeWorkCheck (2.3s)"
+      ]
+    }
+  ],
+  "concurrent_build_overlap_seconds": 27.384,
+  "bridge": {
+    "id": "B9",
+    "module": "OddZetaConditional.Zeta3AnchoredArithmeticBridge",
+    "declarations": [
+      "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_cast",
+      "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_one",
+      "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_identity",
+      "AttackOnZeta.Zeta3AnchoredArithmeticBridge.richardson_error_lt_anchoredRoot",
+      "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_pos",
+      "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_lt",
+      "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_error_gt",
+      "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_raw",
+      "AttackOnZeta.Zeta3AnchoredArithmeticBridge.weight_identities",
+      "AttackOnZeta.Zeta3AnchoredArithmeticBridge.anchoredRoot_locallyIntegral_of_residuals"
+    ],
+    "outputs": [
+      "Actual T_n=(R2*R_n-R1*R_(2*n))/(R2-R1), T1=0",
+      "Exact real error identity and epsilon_n<zeta3-T_n",
+      "1/(540*n^5)<zeta3-T_n<600/n^5, every n>=1",
+      "Exact raw-order representation and normalization/quartic/zero-seed coefficient identities",
+      "Explicitly conditional local-integrality transfer from anchors, inverse gap and both scaled actual residuals"
+    ],
+    "signal": "!=!"
+  },
+  "actual_cube_dilation_native": false,
+  "unconditional_actual_prime_integrality_native": false,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "unconditional_independent_irrationality_closed": false
+}
