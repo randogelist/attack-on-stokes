@@ -39,7 +39,10 @@ theorem radius_pos {n : ℕ} (hn : 2 ≤ n) : 0 < isolationRadius n := by
   have hright := frequency_strict_of_pos
     (show 0 < n by omega) (show n < n + 1 by omega)
   unfold isolationRadius
-  exact div_pos (lt_min (sub_pos.mpr hleft) (sub_pos.mpr hright)) (by norm_num)
+  apply div_pos
+  · simpa only [lt_min_iff] using
+      And.intro (sub_pos.mpr hleft) (sub_pos.mpr hright)
+  · norm_num
 
 theorem radius_gap_bounds (n : ℕ) :
     2 * isolationRadius n ≤ frequency n - frequency (n - 1) ∧
@@ -182,7 +185,7 @@ theorem REAL_TEST_RESOLVENT_BOUND {n : ℕ} (hn : 2 ≤ n) (t : ℝ) :
   change |realTest n t| * (1 + t^2) ≤ c * (1 + (2 / d)^2)
   nlinarith only [h0, h2]
 
-def cutoffTest (M n : ℕ) : TestFunction :=
+def cutoffTest (M n : ℕ) : LanglandsAssembly.TestFunction :=
   ⟨⟨fun t => compactCutoff (M : ℝ) t * realTest n t,
     (compactCutoff (M : ℝ)).continuous.mul (realTest_continuous n)⟩,
     (compactCutoff (M : ℝ)).hasCompactSupport.mul_right⟩
