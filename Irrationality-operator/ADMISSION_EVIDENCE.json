@@ -6,9 +6,9 @@
   "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "completed_local_spine": true,
   "counts": {
-    "edges": 10,
-    "bridges": 9,
-    "native_work_passes": 19,
+    "edges": 12,
+    "bridges": 13,
+    "native_work_passes": 25,
     "open_bridges": 0,
     "failed_attempts": 2
   },
@@ -507,6 +507,150 @@
       ],
       "build_start_utc": "2026-12-06T14:45:00.128107+00:00",
       "evidence_url": "https://github.com/randogelist/test/actions/runs/47662586218/job/146123312634"
+    },
+    {
+      "edge": "E11",
+      "job_id": 146127309490,
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47663843162",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "irrationality-edge-11-c1e729cd-e05-r1",
+        "runner_name": "Leaner-05",
+        "slot": "05",
+        "source_commit": "c1e729cdfe8b92b2da0af4ffdcc2da5fe35f1a73",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Intermediate.Edge11:leanArts",
+        "utc": "2026-12-06T14:57:41.938090+00:00"
+      },
+      "built_lines": [
+        "2026-12-06T14:57:41.8623942Z ✔ [1951/1951] Built Intermediate.Edge11 (2.2s)"
+      ],
+      "build_start_utc": "2026-12-06T14:57:28.994830+00:00",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47663843162/job/146127309490"
+    },
+    {
+      "edge": "E12",
+      "job_id": 146127309502,
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47663843162",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "irrationality-edge-12-c1e729cd-e09-r1",
+        "runner_name": "Leaner-09",
+        "slot": "09",
+        "source_commit": "c1e729cdfe8b92b2da0af4ffdcc2da5fe35f1a73",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Intermediate.Edge12:leanArts",
+        "utc": "2026-12-06T14:57:57.936686+00:00"
+      },
+      "built_lines": [
+        "2026-12-06T14:57:57.7903025Z ⚠ [1951/1951] Built Intermediate.Edge12 (1.9s)"
+      ],
+      "build_start_utc": "2026-12-06T14:57:44.202561+00:00",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47663843162/job/146127309502"
+    },
+    {
+      "bridge": "B10",
+      "job_id": 146128064027,
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47664082604",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "irrationality-bridge-10-cb11e8d8-e05-r1",
+        "runner_name": "Leaner-05",
+        "slot": "05",
+        "source_commit": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Intermediate.Bridge10:leanArts",
+        "utc": "2026-12-06T15:00:12.035155+00:00"
+      },
+      "built_lines": [
+        "2026-12-06T15:00:11.9156653Z ✔ [2091/2091] Built Intermediate.Bridge10 (14s)"
+      ],
+      "build_start_utc": "2026-12-06T14:59:54.594409+00:00",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47664082604/job/146128064027"
+    },
+    {
+      "bridge": "B11",
+      "job_id": 146128893153,
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47664355781",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "irrationality-bridge-11-cb11e8d8-e05-r1",
+        "runner_name": "Leaner-05",
+        "slot": "05",
+        "source_commit": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Intermediate.Bridge11:leanArts",
+        "utc": "2026-12-06T15:02:40.746808+00:00"
+      },
+      "built_lines": [
+        "2026-12-06T15:02:40.6705371Z ⚠ [2093/2093] Built Intermediate.Bridge11 (6.9s)"
+      ],
+      "build_start_utc": "2026-12-06T15:02:32.263542+00:00",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47664355781/job/146128893153"
+    },
+    {
+      "bridge": "B12",
+      "job_id": 146128893187,
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47664355781",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "irrationality-bridge-12-cb11e8d8-e09-r1",
+        "runner_name": "Leaner-09",
+        "slot": "09",
+        "source_commit": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Intermediate.Bridge12:leanArts",
+        "utc": "2026-12-06T15:03:02.708813+00:00"
+      },
+      "built_lines": [
+        "2026-12-06T15:03:02.5954149Z ✔ [2093/2093] Built Intermediate.Bridge12 (13s)"
+      ],
+      "build_start_utc": "2026-12-06T15:02:46.888803+00:00",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47664355781/job/146128893187"
+    },
+    {
+      "bridge": "B13",
+      "job_id": 146129688797,
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47664610390",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "irrationality-bridge-13-cb11e8d8-e05-r1",
+        "runner_name": "Leaner-05",
+        "slot": "05",
+        "source_commit": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Intermediate.Bridge13:leanArts",
+        "utc": "2026-12-06T15:05:05.090755+00:00"
+      },
+      "built_lines": [
+        "2026-12-06T15:05:04.9763051Z ✔ [2096/2096] Built Intermediate.Bridge13 (10s)"
+      ],
+      "build_start_utc": "2026-12-06T15:04:53.324775+00:00",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47664610390/job/146129688797"
     }
   ],
   "submissions": [
@@ -761,6 +905,78 @@
       "state": "FINISHED",
       "exit_code": 0,
       "phase": "build"
+    },
+    {
+      "kind": "edge",
+      "id": "E11",
+      "request_id": "irrationality-edge-11-c1e729cd-e05-r1",
+      "source_commit": "c1e729cdfe8b92b2da0af4ffdcc2da5fe35f1a73",
+      "worker": "leaner-e-05",
+      "target": "+Intermediate.Edge11:leanArts",
+      "scheduler_commit": "e232b25579eedda0df87e06dd0e6cd6d5a779a50",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "phase": "build"
+    },
+    {
+      "kind": "edge",
+      "id": "E12",
+      "request_id": "irrationality-edge-12-c1e729cd-e09-r1",
+      "source_commit": "c1e729cdfe8b92b2da0af4ffdcc2da5fe35f1a73",
+      "worker": "leaner-e-09",
+      "target": "+Intermediate.Edge12:leanArts",
+      "scheduler_commit": "e232b25579eedda0df87e06dd0e6cd6d5a779a50",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "phase": "build"
+    },
+    {
+      "kind": "bridge",
+      "id": "B10",
+      "request_id": "irrationality-bridge-10-cb11e8d8-e05-r1",
+      "source_commit": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+      "worker": "leaner-e-05",
+      "target": "+Intermediate.Bridge10:leanArts",
+      "scheduler_commit": "865b1c5bd69d0e79ffdf9225fd04776d72ddcf67",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "phase": "build"
+    },
+    {
+      "kind": "bridge",
+      "id": "B11",
+      "request_id": "irrationality-bridge-11-cb11e8d8-e05-r1",
+      "source_commit": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+      "worker": "leaner-e-05",
+      "target": "+Intermediate.Bridge11:leanArts",
+      "scheduler_commit": "63aa94ab7427c8429b6de8e5a04afc3e71d4e8c4",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "phase": "build"
+    },
+    {
+      "kind": "bridge",
+      "id": "B12",
+      "request_id": "irrationality-bridge-12-cb11e8d8-e09-r1",
+      "source_commit": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+      "worker": "leaner-e-09",
+      "target": "+Intermediate.Bridge12:leanArts",
+      "scheduler_commit": "63aa94ab7427c8429b6de8e5a04afc3e71d4e8c4",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "phase": "build"
+    },
+    {
+      "kind": "bridge",
+      "id": "B13",
+      "request_id": "irrationality-bridge-13-cb11e8d8-e05-r1",
+      "source_commit": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+      "worker": "leaner-e-05",
+      "target": "+Intermediate.Bridge13:leanArts",
+      "scheduler_commit": "09dc67e6ab6a9a0302ed2beedd779deb8159edca",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "phase": "build"
     }
   ],
   "signals": [
@@ -817,6 +1033,30 @@
       "signal": "!=!",
       "scope": "NATIVE_BRIDGE_WORK_PASS",
       "evidence_url": "https://github.com/randogelist/test/actions/runs/47662586218/job/146123312634"
+    },
+    {
+      "bridge": "B10",
+      "signal": "!=!",
+      "scope": "NATIVE_BRIDGE_WORK_PASS",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47664082604/job/146128064027"
+    },
+    {
+      "bridge": "B11",
+      "signal": "!=!",
+      "scope": "NATIVE_BRIDGE_WORK_PASS",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47664355781/job/146128893153"
+    },
+    {
+      "bridge": "B12",
+      "signal": "!=!",
+      "scope": "NATIVE_BRIDGE_WORK_PASS",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47664355781/job/146128893187"
+    },
+    {
+      "bridge": "B13",
+      "signal": "!=!",
+      "scope": "NATIVE_BRIDGE_WORK_PASS",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47664610390/job/146129688797"
     }
   ],
   "concurrency": {
@@ -838,5 +1078,17 @@
     "definition_module": "Intermediate.ConcreteCore",
     "residual_bound": "0 < q_n * alpha - p_n <= 3 / 4^(3^n)",
     "formal_finite_numeric_certificate": false
+  },
+  "final_witnessed_family_source": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+  "witnessed_family": {
+    "parameter": "b in natural numbers, b >= 2",
+    "value": "alpha_b = sum_{j>=0} 1/(b^(3^j)+1)",
+    "index": "cubicFamilyItem k = alpha_(k+2)",
+    "endpoint": "IrrationalityOperator.Intermediate.B13_infinite_witnessed_irrational_family",
+    "strictly_decreasing": true,
+    "infinite_range": true,
+    "uniform_residual_bound": "0 < q_(b,n)*alpha_b-p_(b,n) <= 3/b^(2*3^n)",
+    "formal_finite_numeric_certificate": false,
+    "formal_asymptotic_limit_endpoint": false
   }
 }

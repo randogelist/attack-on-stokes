@@ -1,8 +1,9 @@
 # Irrationality-operator
 
 Status: supporting research directory. The lacunary-family intermediate spine
-and its concrete cubic specialization have source and native work-check records.
-See FAMILY_CERTIFICATE.md, CONCRETE_WITNESS.md and ADMISSION_EVIDENCE.json for
+and its concrete cubic specializations have source and native work-check records.
+See FAMILY_CERTIFICATE.md, CONCRETE_WITNESS.md, WITNESSED_FAMILY.md and
+ADMISSION_EVIDENCE.json for
 the exact statements and current evidence. Final certification and database
 admission are separate.
 
@@ -47,6 +48,25 @@ This is a conditional criterion, not a proof of irrationality for actual
 Dirichlet-zero spectral resolvents. Denominator admission for those
 independently defined values remains open.
 
+## Infinite witnessed cubic family
+
+For every integer base b >= 2, the value
+
+    alpha_b = sum_(j >= 0) 1/(b^(3^j)+1)
+
+is irrational and has the explicit integer witness
+
+    q_(b,n) = b^(3^n)+1,
+    p_(b,0) = 1,
+    p_(b,n+1) = (b^(2*3^n)-b^(3^n)+1)*p_(b,n)+1,
+    0 < q_(b,n)*alpha_b-p_(b,n) <= 3/b^(2*3^n).
+
+The family strictly decreases with b. Reindexing by b=k+2 therefore gives
+an infinite range of distinct irrational values, each with a quantitative
+witness at every n. Intermediate.Bridge13 assembles the universal family.
+The first indexed member is exactly the earlier concrete constant.
+See [WITNESSED_FAMILY.md](WITNESSED_FAMILY.md) and its numerical certificate.
+
 ## Concrete cubic specialization
 
 The explicit value
@@ -89,5 +109,6 @@ original AHVR zero spectrum.
 The package's independent intermediate targets are registered in lakefile.toml.
 The original conditional FamilyCertificate target remains available; the
 complete family assembly is Intermediate.Bridge07 and its concrete witness
-extension is Intermediate.Bridge09. See INTERMEDIATE_ADMISSION.md
+extension is Intermediate.Bridge09. The infinite witnessed family is
+Intermediate.Bridge13. See INTERMEDIATE_ADMISSION.md
 for edge-first, bridge-second ordering and the workers 05/09 submission record.

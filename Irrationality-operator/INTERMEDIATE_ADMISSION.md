@@ -2,8 +2,8 @@
 
 ## Local spine and execution rule
 
-Local targets: HVR_LACUNARY_FAMILY_IRRATIONALITY and the concrete cubic witness
-specialization, in Irrationality-operator on main.
+Local targets: HVR_LACUNARY_FAMILY_IRRATIONALITY, the concrete cubic witness,
+and the infinite witnessed cubic family, in Irrationality-operator on main.
 The user authorized the second worker to be chosen from comparatively lightly
 assigned workers; leaner-e-09 was selected to join standing worker leaner-e-05.
 Recent request history supported that selection without asserting live idleness.
@@ -30,13 +30,13 @@ pair, not a general throughput benchmark. B03 then continued on 05 and B06 on
 
 ## Status
 
-Completed on 2026-12-06: the expanded local graph has ten edges, nine bridges,
-and zero open bridges, with matching successful native work checks for all
-nineteen nodes. The original eight-edge/seven-bridge family finishes at B07;
-the concrete cubic extension adds E09/E10 and finishes through B08/B09.
-B07 establishes the family theorem and convergence under its explicit hypotheses.
-B08 specializes it to alpha, and B09 supplies the explicit integer witness
-family. All nine bridge signals were emitted.
+Completed on 2026-12-06: the expanded local graph has twelve edges, thirteen
+bridges, and zero open bridges, with matching successful native work checks
+for all twenty-five nodes. The original eight-edge/seven-bridge family
+finishes at B07. The concrete constant adds E09/E10 and B08/B09. The infinite
+witnessed family adds E11/E12 and B10-B13: all bases b >= 2 are covered,
+their values strictly decrease, and every member has explicit integer witnesses.
+All thirteen bridge signals were emitted.
 
 The exact observations are recorded in ADMISSION_EVIDENCE.json. Every claimed
 pass includes the exact request, source commit, worker, module target,
@@ -46,8 +46,8 @@ order. A cache probe or overall workflow conclusion alone is not a pass.
 
 ## Edge pass
 
-All edges are independent of other edge modules. Core, LacunaryCore and
-ConcreteCore contain shared definitions and interfaces. Namespace: IrrationalityOperator.Intermediate.
+All edges are independent of other edge modules. Core, LacunaryCore,
+ConcreteCore and CubicFamilyCore contain shared definitions and interfaces. Namespace: IrrationalityOperator.Intermediate.
 
 | Edge | Endpoint role | State |
 | --- | --- | --- |
@@ -61,6 +61,8 @@ ConcreteCore contain shared definitions and interfaces. Namespace: Irrationality
 | E08 | Term envelope and summability imply actual tail bound | Native work pass |
 | E09 | Constant unit-weight hypotheses for the explicit cubic series | Native work pass |
 | E10 | Nested integer denominators and exact concrete prefix clearing | Native work pass |
+| E11 | Uniform nested denominators and exact prefixes for all bases b >= 2 | Native work pass |
+| E12 | Strict decrease of every cubic summand with the integer base | Native work pass |
 
 Each Lake target is +Intermediate.EdgeXX:leanArts. Exact endpoints and source
 bindings appear in their modules and evidence records.
@@ -88,6 +90,10 @@ index. Its tail bound therefore uses the same eventual cutoff as E07.
 | B07 | B03 + B06 | Convergence and exact lacunary-family irrationality iff cofinal nonzero weights | [Native work pass](https://github.com/randogelist/test/actions/runs/47659711987/job/146114263576) |
 | B08 | E09 + B07 | Convergence and irrationality of the explicit cubic series | [Native work pass](https://github.com/randogelist/test/actions/runs/47662343281/job/146122541982) |
 | B09 | E10 + B08 | Irrational value with explicit integer approximants and positive all-index error bounds | [Native work pass](https://github.com/randogelist/test/actions/runs/47662586218/job/146123312634) |
+| B10 | E09 + B07 | Convergence and irrationality for every integer base b >= 2 | [Native work pass](https://github.com/randogelist/test/actions/runs/47664082604/job/146128064027) |
+| B11 | E11 + B10 | Uniform explicit integer witnesses and all-index tail bounds | [Native work pass](https://github.com/randogelist/test/actions/runs/47664355781/job/146128893153) |
+| B12 | E12 + B10 | Strict decrease, injectivity, and an infinite range of irrational values | [Native work pass](https://github.com/randogelist/test/actions/runs/47664355781/job/146128893187) |
+| B13 | B11 + B12 | Complete infinite family with an integer witness for every member and precision index | [Native work pass](https://github.com/randogelist/test/actions/runs/47664610390/job/146129688797) |
 
 Each Lake target is +Intermediate.BridgeXX:leanArts. The edges and bridges
 remain reusable at their explicit hypothesis scopes. B06 supplies the analytic
@@ -168,6 +174,44 @@ Corrected E09 source: 266ccea12ebe0bd67834c7c34b8bdba690ff2d8c.
 B08/B09 source: be0fc3d4c0a4992284678a83eb93f124cfe74c8f.
 All exact requests, attempts and source bindings are retained in
 ADMISSION_EVIDENCE.json.
+
+
+## Infinite witnessed cubic family
+
+For every natural base b >= 2, let
+
+    alpha_b = sum_(j >= 0) 1/(b^(3^j)+1).
+
+Every member is irrational and has explicit integers p_(b,n), q_(b,n)>0
+with 0 < q_(b,n)*alpha_b-p_(b,n) <= 3/b^(2*3^n) for every n.
+The values strictly decrease with b. The reindexing b=k+2 has an infinite
+range, and its first member is exactly the prior concrete constant.
+[WITNESSED_FAMILY.md](WITNESSED_FAMILY.md) gives the full statement and
+arithmetic certificate.
+
+```mermaid
+flowchart TD
+  E09["E09: unit weights"] --> B10["B10: uniform irrationality"]
+  B07["B07: family theorem"] --> B10
+  E11["E11: integer prefixes"] --> B11["B11: uniform witnesses"]
+  B10 --> B11
+  E12["E12: term comparison"] --> B12["B12: distinct values"]
+  B10 --> B12
+  B11 --> B13["B13: infinite witnessed family"]
+  B12 --> B13
+```
+
+E11/E12 were submitted together on workers 05/09. B10 uses the existing
+E09 and B07 passes. B11/B12 were then submitted together, each after both
+of its prerequisite results were confirmed. B13 joins those two branches.
+The source modules for both inputs existed before each bridge construction.
+
+The extension is complete: all six new modules passed their first native
+submissions, and all four bridge signals were issued after matching successful
+builds. There are zero open bridges in this extension. All four bridge sources
+are pinned at cb11e8d80a5bb54ac7be5700220247a011583c47;
+E11/E12 are pinned at c1e729cdfe8b92b2da0af4ffdcc2da5fe35f1a73.
+The observations and immutable requests are in ADMISSION_EVIDENCE.json.
 
 ## Evidence boundary
 

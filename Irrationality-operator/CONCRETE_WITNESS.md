@@ -1,6 +1,6 @@
 # Concrete cubic lacunary irrational witness
 
-**Native work-check complete.** The two concrete edges E09/E10 and both bridges B08/B09 have matching successful native builds. The expanded local graph has 10 edges, 9 bridges, and 0 open bridges. This document specifies the concrete witness and the Lean endpoints. Exact source/request/result bindings are in [ADMISSION_EVIDENCE.json](ADMISSION_EVIDENCE.json); the numerical certificate is in [CONCRETE_WITNESS_VALUES.json](CONCRETE_WITNESS_VALUES.json).
+**Native work-check complete.** The two concrete edges E09/E10 and both bridges B08/B09 have matching successful native builds. At completion of the single-constant extension, the local graph contained 10 edges and 9 bridges, with 0 open bridges. The subsequent infinite-family extension is recorded in [WITNESSED_FAMILY.md](WITNESSED_FAMILY.md). This document specifies the concrete witness and the Lean endpoints. Exact source/request/result bindings are in [ADMISSION_EVIDENCE.json](ADMISSION_EVIDENCE.json); the numerical certificate is in [CONCRETE_WITNESS_VALUES.json](CONCRETE_WITNESS_VALUES.json).
 
 The source uses Lean 4.33.0 and Mathlib at commit `db584cd6d46c92f209a44c0f1c829460d327499d`. All declarations below belong to `IrrationalityOperator.Intermediate`.
 

@@ -2,7 +2,7 @@
   "schema": "irrationality-local-spine-v1",
   "source_branch": "main",
   "namespace": "IrrationalityOperator.Intermediate",
-  "source": "be0fc3d4c0a4992284678a83eb93f124cfe74c8f",
+  "source": "cb11e8d80a5bb54ac7be5700220247a011583c47",
   "workers": [
     "leaner-e-05",
     "leaner-e-09"
@@ -17,7 +17,9 @@
     "E07",
     "E08",
     "E09",
-    "E10"
+    "E10",
+    "E11",
+    "E12"
   ],
   "bridges": {
     "B01": [
@@ -55,6 +57,22 @@
     "B09": [
       "E10",
       "B08"
+    ],
+    "B10": [
+      "E09",
+      "B07"
+    ],
+    "B11": [
+      "E11",
+      "B10"
+    ],
+    "B12": [
+      "E12",
+      "B10"
+    ],
+    "B13": [
+      "B11",
+      "B12"
     ]
   },
   "edge_before_bridge": true,
@@ -228,6 +246,58 @@
         "leaner-e-09"
       ],
       "scheduler_commit": "fbd0de20b6982b1b7fe7e0bc420069767386228e"
+    },
+    {
+      "order": 14,
+      "kind": "edges",
+      "nodes": [
+        "E11",
+        "E12"
+      ],
+      "source": "c1e729cdfe8b92b2da0af4ffdcc2da5fe35f1a73",
+      "workers": [
+        "leaner-e-05",
+        "leaner-e-09"
+      ],
+      "scheduler_commit": "e232b25579eedda0df87e06dd0e6cd6d5a779a50"
+    },
+    {
+      "order": 15,
+      "kind": "bridge",
+      "nodes": [
+        "B10"
+      ],
+      "source": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+      "workers": [
+        "leaner-e-05"
+      ],
+      "scheduler_commit": "865b1c5bd69d0e79ffdf9225fd04776d72ddcf67"
+    },
+    {
+      "order": 16,
+      "kind": "bridges",
+      "nodes": [
+        "B11",
+        "B12"
+      ],
+      "source": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+      "workers": [
+        "leaner-e-05",
+        "leaner-e-09"
+      ],
+      "scheduler_commit": "63aa94ab7427c8429b6de8e5a04afc3e71d4e8c4"
+    },
+    {
+      "order": 17,
+      "kind": "bridge",
+      "nodes": [
+        "B13"
+      ],
+      "source": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+      "workers": [
+        "leaner-e-05"
+      ],
+      "scheduler_commit": "09dc67e6ab6a9a0302ed2beedd779deb8159edca"
     }
   ],
   "native_concurrency": {
@@ -388,6 +458,54 @@
       "source_commit": "be0fc3d4c0a4992284678a83eb93f124cfe74c8f",
       "request_id": "irrationality-bridge-09-be0fc3d4-e09-r1",
       "evidence_url": "https://github.com/randogelist/test/actions/runs/47662586218/job/146123312634"
+    },
+    "E11": {
+      "kind": "edge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Edge11:leanArts",
+      "source_commit": "c1e729cdfe8b92b2da0af4ffdcc2da5fe35f1a73",
+      "request_id": "irrationality-edge-11-c1e729cd-e05-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47663843162/job/146127309490"
+    },
+    "E12": {
+      "kind": "edge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Edge12:leanArts",
+      "source_commit": "c1e729cdfe8b92b2da0af4ffdcc2da5fe35f1a73",
+      "request_id": "irrationality-edge-12-c1e729cd-e09-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47663843162/job/146127309502"
+    },
+    "B10": {
+      "kind": "bridge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Bridge10:leanArts",
+      "source_commit": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+      "request_id": "irrationality-bridge-10-cb11e8d8-e05-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47664082604/job/146128064027"
+    },
+    "B11": {
+      "kind": "bridge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Bridge11:leanArts",
+      "source_commit": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+      "request_id": "irrationality-bridge-11-cb11e8d8-e05-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47664355781/job/146128893153"
+    },
+    "B12": {
+      "kind": "bridge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Bridge12:leanArts",
+      "source_commit": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+      "request_id": "irrationality-bridge-12-cb11e8d8-e09-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47664355781/job/146128893187"
+    },
+    "B13": {
+      "kind": "bridge",
+      "state": "NATIVE_WORK_PASS",
+      "target": "+Intermediate.Bridge13:leanArts",
+      "source_commit": "cb11e8d80a5bb54ac7be5700220247a011583c47",
+      "request_id": "irrationality-bridge-13-cb11e8d8-e05-r1",
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47664610390/job/146129688797"
     }
   },
   "family_source": "90544e9d27c95ad6648e8546d6faf2c19d0193e7",
@@ -403,11 +521,17 @@
       "new_edges": 2,
       "new_bridges": 2,
       "completed": true
+    },
+    "witnessed_cubic_family": {
+      "endpoint": "B13_infinite_witnessed_irrational_family",
+      "new_edges": 2,
+      "new_bridges": 4,
+      "completed": true
     }
   },
   "counts": {
-    "edges": 10,
-    "bridges": 9,
+    "edges": 12,
+    "bridges": 13,
     "open_bridges": 0
   }
 }
