@@ -128,10 +128,8 @@ theorem determinantCheck_three_two : determinantCheck 3 2 = true := by
     exact Rat.num_div_den q
   have hnum : (4887 / 4105 : ℚ).num = 4887 := by
     rw [hq]
-    rfl
   have hden : (4887 / 4105 : ℚ).den = 4105 := by
     rw [hq]
-    rfl
   have hfactorial : Nat.factorial 3 = 6 := by decide
   have herror : errorDen 2 = 36 := by norm_num [errorDen]
   simpa only [determinantCheck, root, Zeta3ReciprocalCubes.determinantRoot_two,

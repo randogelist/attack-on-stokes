@@ -1,0 +1,133 @@
+{
+  "schema": "zeta3-native-work-batch-observation-v1",
+  "classification": "NATIVE_WORK_FAILURE_WITH_PARTIAL_MODULE_BUILDS_NOT_CERTIFICATION",
+  "scheduler_repository": "randogelist/test",
+  "scheduler_commit": "b8c27f6844ecb10b25b6b563b31e40a777de7043",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "661db60e1637170db9b9af703d0451f5eb1eb8a8",
+  "package": "attack-on-zeta",
+  "github_run_id": 47652048682,
+  "github_run_attempt": 1,
+  "evidence_source": "One-shot inspection of matching native finished events and actual compiler output on user continuation.",
+  "observations": [
+    {
+      "request_id": "zeta3-beta-admission-661db60e-e10-r1",
+      "target": "+OddZetaConditional.Zeta3BetaAdmission:leanArts",
+      "assigned_worker": "leaner-e-10",
+      "observed_runner": "Leaner-10",
+      "github_job_id": 146090145509,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47652048682/job/146090145509",
+      "observed_state": "FINISHED",
+      "terminal": {
+        "event": "finished",
+        "exit_code": 1,
+        "github_run_attempt": "1",
+        "github_run_id": "47652048682",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-beta-admission-661db60e-e10-r1",
+        "runner_name": "Leaner-10",
+        "slot": "10",
+        "source_commit": "661db60e1637170db9b9af703d0451f5eb1eb8a8",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3BetaAdmission:leanArts",
+        "utc": "2026-12-06T12:57:33.854980+00:00"
+      },
+      "built_modules": [
+        {
+          "module": "OddZetaConditional.Zeta3BetaMinimum",
+          "log_utc": "2026-12-06T12:57:29.7124550Z",
+          "duration_reported": "14s"
+        },
+        {
+          "module": "OddZetaConditional.Zeta3RationalInterval",
+          "log_utc": "2026-12-06T12:57:30.6519296Z",
+          "duration_reported": "15s"
+        }
+      ],
+      "target_pass": false
+    },
+    {
+      "request_id": "zeta3-dual-arithmetic-661db60e-e11-r2",
+      "target": "+OddZetaConditional.Zeta3DualCertificate:leanArts",
+      "assigned_worker": "leaner-e-11",
+      "observed_runner": "Leaner-11",
+      "github_job_id": 146090145494,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47652048682/job/146090145494",
+      "observed_state": "FINISHED",
+      "terminal": {
+        "event": "finished",
+        "exit_code": 1,
+        "github_run_attempt": "1",
+        "github_run_id": "47652048682",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-dual-arithmetic-661db60e-e11-r2",
+        "runner_name": "Leaner-11",
+        "slot": "11",
+        "source_commit": "661db60e1637170db9b9af703d0451f5eb1eb8a8",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3DualCertificate:leanArts",
+        "utc": "2026-12-06T12:57:40.419840+00:00"
+      },
+      "built_modules": [
+        {
+          "module": "OddZetaConditional.Zeta3RationalInterval",
+          "log_utc": "2026-12-06T12:57:34.9191520Z",
+          "duration_reported": "8.5s"
+        }
+      ],
+      "target_pass": false
+    }
+  ],
+  "diagnostics": [
+    {
+      "file": "OddZetaConditional/Zeta3BetaOptimizer.lean",
+      "line": 64,
+      "column": 64,
+      "kind": "polynomial_constant_normalization",
+      "message": "Unsolved: 2 = C 2 or X - 1 = 0."
+    },
+    {
+      "file": "OddZetaConditional/Zeta3BetaOptimizer.lean",
+      "line": 102,
+      "column": 9,
+      "kind": "polynomial_constant_normalization",
+      "message": "Base recurrence ring proof retained opaque C 2 and C 3."
+    },
+    {
+      "file": "OddZetaConditional/Zeta3BetaOptimizer.lean",
+      "line": 297,
+      "column": 2,
+      "kind": "rational_real_cast",
+      "message": "exact_mod_cast did not transport the rational beta row to its real cast."
+    },
+    {
+      "file": "OddZetaConditional/Zeta3DeterminantCertificate.lean",
+      "lines": [
+        131,
+        134
+      ],
+      "kind": "redundant_tactic",
+      "message": "The preceding rw already closed the goals; subsequent rfl reported no goals."
+    },
+    {
+      "file": "OddZetaConditional/Zeta3DualCertificate.lean",
+      "line": 182,
+      "column": 4,
+      "kind": "local_definition_cast",
+      "message": "The integer remainder inequality did not unfold the local R and remainder before casting."
+    },
+    {
+      "file": "OddZetaConditional/Zeta3DualCertificate.lean",
+      "line": 260,
+      "column": 38,
+      "kind": "natural_square_inequality",
+      "message": "The automatic arithmetic step did not establish n^2 < (n+2)^2."
+    }
+  ],
+  "failed_cache_probes_are_theorem_failures": false,
+  "final_certification": false,
+  "independent_arithmetic_cofinality_proved": false,
+  "independent_irrationality_proof": false
+}

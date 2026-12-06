@@ -178,6 +178,7 @@ theorem dualCheck_cells (x : ℝ) (F S T : ℕ) (U : ℤ) (V : ℕ)
     Int.ediv_mul_add_emod ((F : ℤ) * U) (V : ℤ)
   have hR0I : 0 ≤ R := Int.emod_nonneg _ hVI.ne'
   have hRltI : R < (V : ℤ) := by
+    dsimp only [R, remainder]
     have h := Int.emod_lt_abs ((F : ℤ) * U) hVI.ne'
     simpa only [abs_of_pos hVI] using h
   have hR0 : 0 ≤ (R : ℝ) := by exact_mod_cast hR0I
@@ -257,7 +258,9 @@ theorem upperDen_pos (n : ℕ) (hn : 1 ≤ n) : 0 < upperDen n := by
   positivity
 
 theorem upperDen_lt_lowerDen (n : ℕ) : upperDen n < lowerDen n := by
-  have hs : n ^ 2 < (n + 2) ^ 2 := by nlinarith
+  have hs : n ^ 2 < (n + 2) ^ 2 := by
+    have hsq : (n + 2) ^ 2 = n ^ 2 + 4 * n + 4 := by ring
+    omega
   have hp : 0 < (n + 1) ^ 2 := by positivity
   have h := mul_lt_mul_of_pos_left hs hp
   simpa only [upperDen, lowerDen, Nat.mul_comm] using h

@@ -190,9 +190,19 @@ worker 10 also reported the old finite certificate seed's normalization.
 The exact observations are retained in
 [ZETA3_DUAL_NATIVE_R1.json](ZETA3_DUAL_NATIVE_R1.json).
 
-The next assigned native targets are Zeta3BetaAdmission on leaner-e-10 and
-the repaired Zeta3DualCertificate on leaner-e-11. Their fresh immutable
-request bindings are reported with the new source publication. No prior module build is promoted
+The first beta batch at source 661db60e1637170db9b9af703d0451f5eb1eb8a8
+built Zeta3BetaMinimum on worker 10 and Zeta3RationalInterval on both
+workers 10 and 11. Both integration targets finished with build exit 1.
+The remaining diagnostics concerned explicit polynomial constants and
+rational-to-real row casts in BetaOptimizer, two redundant seed tactics,
+and two arithmetic elaboration steps in DualCertificate. See
+[ZETA3_BETA_NATIVE_R1.json](ZETA3_BETA_NATIVE_R1.json).
+
+The user now assigns workers 3 and 4 for a dual submission of the complete
+Zeta3AnalyticWorkCheck target. It imports the repaired analytic integration
+and reports the exact theorem types and axiom dependencies. These native
+work diagnostics are separate from final certification. Fresh immutable
+request bindings are reported with the source publication. No prior module build is promoted
 to acceptance of that new source or to final certification. Independent
 cofinal success of the actual shifted determinant certificates remains a
 separate mathematical obligation.

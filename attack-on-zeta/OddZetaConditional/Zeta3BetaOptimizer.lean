@@ -61,8 +61,21 @@ theorem node_injective (n : ℕ) : Function.Injective (node n) := by
 theorem denominator_zero : denominator 0 = X := by
   simp [denominator, Lagrange.nodal, node]
 
+private theorem polynomial_C_two : (C (2 : ℚ) : ℚ[X]) = 2 := by
+  calc
+    (C (2 : ℚ) : ℚ[X]) = C (1 + 1) := by norm_num
+    _ = (1 : ℚ[X]) + 1 := by simp only [map_add, map_one]
+    _ = 2 := by norm_num
+
+private theorem polynomial_C_three : (C (3 : ℚ) : ℚ[X]) = 3 := by
+  calc
+    (C (3 : ℚ) : ℚ[X]) = C ((1 + 1) + 1) := by norm_num
+    _ = ((1 : ℚ[X]) + 1) + 1 := by simp only [map_add, map_one]
+    _ = 3 := by norm_num
+
 theorem numerator_zero : numerator 0 = (X - C 1) * (X - C 2) := by
-  norm_num [numerator, Lagrange.nodal, positiveNode, Fin.prod_univ_succ]
+  norm_num [numerator, Lagrange.nodal, positiveNode, Fin.prod_univ_succ,
+    polynomial_C_two]
 
 theorem denominator_succ (n : ℕ) :
     denominator (n + 1) = (X + C ((n : ℚ) + 1)) * denominator n := by
@@ -101,7 +114,7 @@ theorem numerator_eq_quotient_add_remainder (n : ℕ) :
   induction n with
   | zero =>
       rw [numerator_zero, denominator_zero]
-      norm_num [gamma, remainder] <;> ring
+      norm_num [gamma, remainder, polynomial_C_two, polynomial_C_three] <;> ring
   | succ n ih =>
       rw [numerator_succ, ih, denominator_succ, remainder]
       simp only [gamma, Nat.cast_add, Nat.cast_one, map_add, map_mul, map_pow,
@@ -294,7 +307,9 @@ theorem betaMatrix_mulVec_coefficients (n : ℕ) :
   change (∑ i, (Zeta3CauchyComparison.betaMatrix (n + 1)) j i *
     (coefficientsRat n i : ℝ)) = (levelRat n : ℝ)
   simp only [Zeta3CauchyComparison.betaMatrix_apply]
-  exact_mod_cast coefficientsRat_beta_row n j
+  have h := congrArg (fun q : ℚ => (q : ℝ)) (coefficientsRat_beta_row n j)
+  push_cast at h
+  exact h
 
 /-- At every finite order, a constructed normalized real beta-kernel
 vector has exactly the required reciprocal quartic level. -/
