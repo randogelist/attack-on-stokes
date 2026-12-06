@@ -20,6 +20,8 @@ research axiom already present in a theorem's kernel dependency closure.
 | `SoftATierUniversalClosure` selected Universal/Grand capstones | `LanglandsAssembly.NativeImports.Universal` | Cross-family forward conditions and the Dedekind or Grand-RH proof remain explicit. |
 | `SoftATierGrandRHInvestigation` route closure and certificate | `LanglandsAssembly.NativeImports.DedekindRoutes` | One of four forward routes and the Dedekind-RH proof remain explicit. The copied QQRH/Riemann and selected Dirichlet extensions are excluded. |
 | `ATierableDirichletGRHIdentities` selected copied identity package | `LanglandsAssembly.NativeImports.DirichletGRH` | The complete identity package and any RH-to-GRH lift or HVR adapters remain explicit. The selected `identities` axiom is excluded. |
+| `SoftATierClosureContract` selected investigation package and projections | `LanglandsAssembly.NativeImports.ClosureContract` | The forward-condition package and Dedekind-RH proof remain explicit. |
+| `SoftATierExactPLSIMasterClosure` selected exact master package and capstone | `LanglandsAssembly.NativeImports.ExactMaster` | Cayley identities, Langlands family, HVR, AHVR, AHVRPNT, all global/local adapters, Satake data, arithmetic realization, coverage, analytic equivalence data, and Grand-RH-plus remain explicit. |
 
 The strict umbrella is:
 
@@ -27,7 +29,10 @@ The strict umbrella is:
 import LanglandsAssembly.NativeImports
 ```
 
-It intentionally does not re-export selected closed wrappers.
+The default package aggregate `import LanglandsAssembly` now resolves to the
+same strict surface. Historical selected wrappers are available only through
+explicit imports such as `LanglandsAssembly.LegacySoftATier` or
+`LanglandsAssembly.FullAudit`.
 
 ## Not removable by a symlink
 
@@ -63,12 +68,14 @@ Each manifest under `mirrors/` fixes:
 
 The native worker then:
 
-1. builds the exact target at the pinned source commit;
-2. symlinks `.lake/build/lib/lean` to an isolated mirror path;
-3. removes the original project library path from `LEAN_PATH`;
-4. moves the declared proof-source roots out of the package checkout;
-5. imports the selected module from the symlinked compiled library;
-6. rejects `sorryAx` and every axiom except `propext`, `Classical.choice`, and
+1. validates the selected module's transitive local source-import graph and
+   rejects every module component beginning with `SoftATier`;
+2. builds the exact target at the pinned source commit;
+3. symlinks `.lake/build/lib/lean` to an isolated mirror path;
+4. removes the original project library path from `LEAN_PATH`;
+5. moves the declared proof-source roots out of the package checkout;
+6. imports the selected module from the symlinked compiled library;
+7. rejects `sorryAx` and every axiom except `propext`, `Classical.choice`, and
    `Quot.sound` throughout each declaration's transitive kernel closure.
 
 A successful mirror run establishes a scoped source-free native work pass for
@@ -85,8 +92,10 @@ final certification, database admission, or published binary supply.
 - Universal/Grand interface: source-free mirror submitted.
 - Dedekind route interface: source-free mirror submitted.
 - Dirichlet-GRH identity interface: source-free mirror submitted.
-- Strict Langlands umbrella: source-free mirror submitted at one common source
-  revision over representative roots from every strict surface.
+- Closure-contract interface: source-free mirror submitted.
+- Exact-master interface: source-free mirror prepared for submission.
+- Strict Langlands umbrella: source-free mirror submitted at common source
+  revisions over representative roots from the strict surfaces.
 
 Historical Soft-A source files are retained for provenance and bridge research.
 New callers should prefer the strict imports above whenever their required
