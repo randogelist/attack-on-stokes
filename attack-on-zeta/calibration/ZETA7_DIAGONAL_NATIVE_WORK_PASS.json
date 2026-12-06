@@ -1,0 +1,42 @@
+{
+  "schema": "zeta-native-work-observation-v1",
+  "classification": "NATIVE_WORK_PASS",
+  "state": "FINISHED",
+  "exit_code": 0,
+  "phase": "build",
+  "terminal_utc": "2026-12-06T11:08:28.335275+00:00",
+  "source": {
+    "repository": "randogelist/attack-on-stokes",
+    "commit": "b77aa2b2fede16030a0bf6dd42697cd6c8905d67",
+    "package": "attack-on-zeta",
+    "target": "+OddZetaConditional.Zeta7DiagonalEquivalence:leanArts"
+  },
+  "request": {
+    "repository": "randogelist/test",
+    "commit": "7d49e5b3cefde0e11f17fb00fbb56d23f665c426",
+    "id": "zeta7-diagonal-euler-b77aa2b2-e01-r5",
+    "path": "requests/zeta7-diagonal-euler-b77aa2b2-e01-r5.json"
+  },
+  "native_job": {
+    "run": 47642107851,
+    "attempt": 1,
+    "job": 146058659862,
+    "worker": "leaner-e-01",
+    "slot": "01",
+    "runner_name": "Leaner",
+    "url": "https://github.com/randogelist/test/actions/runs/47642107851/job/146058659862"
+  },
+  "observed_built_modules": [
+    "OddZetaConditional.Zeta7EulerEnclosure",
+    "OddZetaConditional.Zeta7DiagonalEquivalence"
+  ],
+  "scope": {
+    "cofinal_arithmetic_certificate_proved": false,
+    "unconditional_zeta7_irrationality_proved": false,
+    "new_carry_extension_covered": false,
+    "theorem_axiom_audit_recorded": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false
+  }
+}

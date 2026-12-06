@@ -1,7 +1,10 @@
 # Attack on Zeta — conditional odd-zeta irrationality
 
-Status: PREPARED_SOURCE / B-Tier conditional receiver. No native work pass,
-kernel audit, certification, or unconditional irrationality claim.
+Status: the zeta(7) diagonal equivalence has a matching native work pass
+at source `b77aa2b2fede16030a0bf6dd42697cd6c8905d67`. The new carry-witness
+and positive-evaluation extension is PREPARED_SOURCE pending its own native
+result. Cofinal arithmetic success and unconditional irrationality remain
+open; native work evidence is separate from final certification.
 
 ## Zeta(3) determinant arithmetic
 
@@ -31,7 +34,7 @@ work pass or unconditional irrationality claim is made.
 
 ## Zeta(7) Euler route
 
-The phase-independent route now has a prepared fixed-depth equivalence:
+The phase-independent route has the fixed-depth equivalence:
 
 ```text
 CofinalEulerCertificate
@@ -39,18 +42,45 @@ CofinalEulerCertificate
   <-> Irrational (oddZeta 3).
 ```
 
-`OddZetaConditional/Zeta7EulerEnclosure.lean` supplies the candidate classical
+`OddZetaConditional/Zeta7EulerEnclosure.lean` supplies the classical
 enclosure proof. `FactorialSeparation.lean` proves the generic factorial-tail
 criterion. `Zeta7DiagonalEuler.lean` reduces each diagonal check to explicit
 integer residue bounds, and `Zeta7DiagonalEquivalence.lean` assembles both
 directions using the enclosure. The equivalence does not prove that the
 cofinal arithmetic certificate holds.
 
-These modules are prepared source with static review only. The identified
-enclosure syntax, API, and majorant-proof defects have been repaired; no
-native work pass is claimed for this source batch. The full target is
-`+OddZetaConditional.Zeta7DiagonalEquivalence:leanArts`.
+The full target `+OddZetaConditional.Zeta7DiagonalEquivalence:leanArts`
+finished on assigned `leaner-e-01` with native build exit 0 at the source
+revision above. Both the enclosure and final equivalence modules were
+actually built. [Exact native job](https://github.com/randogelist/test/actions/runs/47642107851/job/146058659862)
+and [request-bound observation](calibration/ZETA7_DIAGONAL_NATIVE_WORK_PASS.json).
 See [the exact statement, derivation, and evidence boundary](calibration/ZETA7_DIAGONAL_EULER_EQUIVALENCE.md).
+
+## Explicit carry witnesses
+
+The new source extension defines the rounded integer
+
+```text
+t_k = (2*k!*A_(k*k) + D_(k*k)) div (2*D_(k*k))
+carry_k = t_(k+1) - (k+1)*t_k.
+```
+
+`Zeta7RoundedEuler.lean` proves that a failed diagonal check places the
+actual factorial-scaled zeta value within `1/(k+2)` of this specific
+rounded integer. `Zeta7CarryWitness.lean` uses the factorial recurrence to
+prove that a nonzero carry forces success at k or k+1, and exports an
+executable selector with its correctness theorem. A nonzero modular
+residue is also sufficient. The cofinal carry condition remains an
+explicit, unproved input to the irrationality receiver.
+
+The extension includes finite certificates for `eulerCheck 4 16 = true`,
+rounded values 24 and 121 at k=4 and k=5, and carry 1 at k=4.
+`Zeta7PositiveEuler.lean` formalizes the positive harmonic recurrence
+and its equality to the existing finite Euler sum. These new declarations
+are prepared for a fresh native work check, not covered by the earlier pass.
+
+New integration target: `+OddZetaConditional.Zeta7CarryWitness:leanArts`.
+See [the witness construction and open arithmetic input](calibration/ZETA7_CARRY_WITNESS.md).
 
 ## Original conditional receiver
 
@@ -148,4 +178,3 @@ commit. No local Lean/Lake, CI polling or fallback is authorized.
 A native work pass would check only this conditional source and is not
 unconditional proof, final certification, database admission or binary
 publication.
-
