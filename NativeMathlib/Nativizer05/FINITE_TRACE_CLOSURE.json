@@ -1,0 +1,3175 @@
+{
+  "status": "PREPARED_STATIC_CLOSURE",
+  "root": "BTierLeanTreeMirror.MMSM.FiniteTraceCheck",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "source_revisions": {
+    "project": "ca3ea4cf5928c1905fd3bb8d7b1daea6e4f657f5",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118"
+  },
+  "licenses": {
+    "mathlib": "LICENSE",
+    "aesop": "licenses/aesop.txt",
+    "batteries": "licenses/batteries.txt",
+    "Qq": "licenses/Qq.txt",
+    "importGraph": "licenses/importGraph.txt"
+  },
+  "source_module_counts": {
+    "Qq": 14,
+    "aesop": 125,
+    "batteries": 46,
+    "importGraph": 10,
+    "mathlib": 80,
+    "project": 3
+  },
+  "toolchain_frontier": [
+    "Init",
+    "Init.Core",
+    "Init.Try",
+    "Lean.Attributes",
+    "Lean.Compiler.IR.CompilerM",
+    "Lean.Compiler.NoncomputableAttr",
+    "Lean.CoreM",
+    "Lean.Data.Json.FromToJson.Basic",
+    "Lean.Data.Lsp.Utf16",
+    "Lean.Data.NameMap.Basic",
+    "Lean.Data.Options",
+    "Lean.Data.PersistentHashMap",
+    "Lean.Data.PersistentHashSet",
+    "Lean.DeclarationRange",
+    "Lean.DocString",
+    "Lean.Elab.App",
+    "Lean.Elab.AssertExists",
+    "Lean.Elab.AuxDef",
+    "Lean.Elab.Binders",
+    "Lean.Elab.BuiltinNotation",
+    "Lean.Elab.Command",
+    "Lean.Elab.ConfigEval",
+    "Lean.Elab.DeclModifiers",
+    "Lean.Elab.DeclarationRange",
+    "Lean.Elab.DefView",
+    "Lean.Elab.Do.Legacy",
+    "Lean.Elab.Exception",
+    "Lean.Elab.InfoTree.Main",
+    "Lean.Elab.MacroArgUtil",
+    "Lean.Elab.ParseImportsFast",
+    "Lean.Elab.Syntax",
+    "Lean.Elab.SyntheticMVars",
+    "Lean.Elab.Tactic.Basic",
+    "Lean.Elab.Tactic.Doc",
+    "Lean.Elab.Tactic.ElabTerm",
+    "Lean.Elab.Tactic.Ext",
+    "Lean.Elab.Tactic.RCases",
+    "Lean.Elab.Tactic.Simp",
+    "Lean.Elab.Term",
+    "Lean.Elab.Term.TermElabM",
+    "Lean.Environment",
+    "Lean.Exception",
+    "Lean.Expr",
+    "Lean.ExtraModUses",
+    "Lean.LabelAttribute",
+    "Lean.LibrarySuggestions.Default",
+    "Lean.Linter.Basic",
+    "Lean.Linter.Deprecated",
+    "Lean.Linter.Sets",
+    "Lean.Linter.TacticTypeCheck",
+    "Lean.LocalContext",
+    "Lean.Message",
+    "Lean.Meta.AppBuilder",
+    "Lean.Meta.Basic",
+    "Lean.Meta.Check",
+    "Lean.Meta.CoeAttr",
+    "Lean.Meta.CollectFVars",
+    "Lean.Meta.CollectMVars",
+    "Lean.Meta.DiscrTree",
+    "Lean.Meta.DiscrTree.Main",
+    "Lean.Meta.DiscrTree.Types",
+    "Lean.Meta.DiscrTree.Util",
+    "Lean.Meta.Eqns",
+    "Lean.Meta.Eval",
+    "Lean.Meta.Hint",
+    "Lean.Meta.Instances",
+    "Lean.Meta.Match.MatcherInfo",
+    "Lean.Meta.MatchUtil",
+    "Lean.Meta.ReduceEval",
+    "Lean.Meta.SynthInstance",
+    "Lean.Meta.Tactic.Apply",
+    "Lean.Meta.Tactic.Assert",
+    "Lean.Meta.Tactic.Cases",
+    "Lean.Meta.Tactic.Cleanup",
+    "Lean.Meta.Tactic.Clear",
+    "Lean.Meta.Tactic.Delta",
+    "Lean.Meta.Tactic.Ext",
+    "Lean.Meta.Tactic.Induction",
+    "Lean.Meta.Tactic.Intro",
+    "Lean.Meta.Tactic.Rfl",
+    "Lean.Meta.Tactic.Simp",
+    "Lean.Meta.Tactic.Simp.Attr",
+    "Lean.Meta.Tactic.Simp.Main",
+    "Lean.Meta.Tactic.Simp.SimpAll",
+    "Lean.Meta.Tactic.Simp.SimpTheorems",
+    "Lean.Meta.Tactic.Simp.Simproc",
+    "Lean.Meta.Tactic.Simp.Types",
+    "Lean.Meta.Tactic.Split",
+    "Lean.Meta.Tactic.Symm",
+    "Lean.Meta.Tactic.TryThis",
+    "Lean.Meta.Transform",
+    "Lean.Meta.TryThis",
+    "Lean.Meta.WHNF",
+    "Lean.Parser.Command",
+    "Lean.Parser.Module",
+    "Lean.Parser.Syntax",
+    "Lean.Parser.Tactic.Doc",
+    "Lean.Parser.Term",
+    "Lean.Parser.Term.Basic",
+    "Lean.PrettyPrinter",
+    "Lean.PrettyPrinter.Delaborator",
+    "Lean.PrettyPrinter.Delaborator.Basic",
+    "Lean.PrettyPrinter.Delaborator.Builtins",
+    "Lean.ResolveName",
+    "Lean.Server.CodeActions.Basic",
+    "Lean.Server.CodeActions.Provider",
+    "Lean.Server.InfoUtils",
+    "Lean.Structure",
+    "Lean.Syntax",
+    "Lean.ToExpr",
+    "Lean.Util.CollectAxioms",
+    "Lean.Util.CollectFVars",
+    "Lean.Util.CollectLevelParams",
+    "Lean.Util.FoldConsts",
+    "Lean.Util.ForEachExpr",
+    "Lean.Util.Heartbeats",
+    "Lean.Util.MonadBacktrack",
+    "Lean.Util.Recognizers",
+    "Lean.Widget.UserWidget",
+    "Std.Data.HashMap.Basic",
+    "Std.Data.HashSet.Basic",
+    "Std.Data.Iterators.Combinators.Zip",
+    "Std.Data.Iterators.Producers.Range",
+    "Std.Data.TreeMap.Basic",
+    "Std.Sync.Mutex"
+  ],
+  "modules": {
+    "Aesop.BaseM": {
+      "owner": "aesop",
+      "path": "Aesop/BaseM.lean",
+      "source_blob": "c51dc0619b99ac418bd140f6b51f24b800203322",
+      "imports": [
+        "Init",
+        "Aesop.Stats.Basic",
+        "Aesop.RulePattern.Cache"
+      ]
+    },
+    "Aesop.Builder.Apply": {
+      "owner": "aesop",
+      "path": "Aesop/Builder/Apply.lean",
+      "source_blob": "8170462251e6bb5f50ae3550146dce9143564f5a",
+      "imports": [
+        "Init",
+        "Aesop.Builder.Basic",
+        "Batteries.Lean.Expr"
+      ]
+    },
+    "Aesop.Builder.Basic": {
+      "owner": "aesop",
+      "path": "Aesop/Builder/Basic.lean",
+      "source_blob": "1ed3b9219b0c9c0e407eeea9a52aeb0d1973e687",
+      "imports": [
+        "Init",
+        "Aesop.RuleSet.Member",
+        "Aesop.RuleTac.ElabRuleTerm"
+      ]
+    },
+    "Aesop.Builder.Cases": {
+      "owner": "aesop",
+      "path": "Aesop/Builder/Cases.lean",
+      "source_blob": "2ad7003a5a3abc3599cdb09d86afbc9767120ce3",
+      "imports": [
+        "Init",
+        "Aesop.Builder.Basic",
+        "Aesop.RuleTac.Cases",
+        "Batteries.Lean.Expr"
+      ]
+    },
+    "Aesop.Builder.Constructors": {
+      "owner": "aesop",
+      "path": "Aesop/Builder/Constructors.lean",
+      "source_blob": "e7a525987d99c445c7a521c4e1ee40875161ae10",
+      "imports": [
+        "Init",
+        "Aesop.Builder.Basic"
+      ]
+    },
+    "Aesop.Builder.Default": {
+      "owner": "aesop",
+      "path": "Aesop/Builder/Default.lean",
+      "source_blob": "ecc91aee29bf18241b1c46eadcc1747e365af26f",
+      "imports": [
+        "Init",
+        "Aesop.Builder.Constructors",
+        "Aesop.Builder.NormSimp",
+        "Aesop.Builder.Tactic",
+        "Aesop.Builder.Apply"
+      ]
+    },
+    "Aesop.Builder.Forward": {
+      "owner": "aesop",
+      "path": "Aesop/Builder/Forward.lean",
+      "source_blob": "92e2f68ea6c18c166e7a70a16301c318f43ae942",
+      "imports": [
+        "Init",
+        "Aesop.Builder.Basic"
+      ]
+    },
+    "Aesop.Builder.NormSimp": {
+      "owner": "aesop",
+      "path": "Aesop/Builder/NormSimp.lean",
+      "source_blob": "b04b38e1773eb51b55c53f219ed3fcbaa14d749b",
+      "imports": [
+        "Init",
+        "Aesop.Builder.Basic"
+      ]
+    },
+    "Aesop.Builder.Tactic": {
+      "owner": "aesop",
+      "path": "Aesop/Builder/Tactic.lean",
+      "source_blob": "5641f34fbad15a13795b8aa8b73bb7524e21fd51",
+      "imports": [
+        "Init",
+        "Aesop.Builder.Basic"
+      ]
+    },
+    "Aesop.Builder.Unfold": {
+      "owner": "aesop",
+      "path": "Aesop/Builder/Unfold.lean",
+      "source_blob": "0ef77aba974b189ff47ba9120392546c94e6e11e",
+      "imports": [
+        "Init",
+        "Aesop.Builder.Basic",
+        "Aesop.Util.Unfold"
+      ]
+    },
+    "Aesop.BuiltinRules": {
+      "owner": "aesop",
+      "path": "Aesop/BuiltinRules.lean",
+      "source_blob": "c4dc23ec75528841613f2ecd777a92a6125cf2a4",
+      "imports": [
+        "Init",
+        "Aesop.BuiltinRules.Assumption",
+        "Aesop.BuiltinRules.ApplyHyps",
+        "Aesop.BuiltinRules.DestructProducts",
+        "Aesop.BuiltinRules.Ext",
+        "Aesop.BuiltinRules.Intros",
+        "Aesop.BuiltinRules.Rfl",
+        "Aesop.BuiltinRules.Split",
+        "Aesop.BuiltinRules.Subst"
+      ]
+    },
+    "Aesop.BuiltinRules.ApplyHyps": {
+      "owner": "aesop",
+      "path": "Aesop/BuiltinRules/ApplyHyps.lean",
+      "source_blob": "0033af716b5ec1f6a00d54b54a54b8b2f3511417",
+      "imports": [
+        "Init",
+        "Aesop.Frontend.Attribute"
+      ]
+    },
+    "Aesop.BuiltinRules.Assumption": {
+      "owner": "aesop",
+      "path": "Aesop/BuiltinRules/Assumption.lean",
+      "source_blob": "7bb428a825f00212b1cd256376a61bab5d3ca157",
+      "imports": [
+        "Init",
+        "Aesop.Frontend.Attribute"
+      ]
+    },
+    "Aesop.BuiltinRules.DestructProducts": {
+      "owner": "aesop",
+      "path": "Aesop/BuiltinRules/DestructProducts.lean",
+      "source_blob": "ba01982c1bbe8b0fbf16d9132042eed29c6a4bfb",
+      "imports": [
+        "Init",
+        "Lean.Meta.Tactic.Apply",
+        "Aesop.Frontend.Attribute"
+      ]
+    },
+    "Aesop.BuiltinRules.Ext": {
+      "owner": "aesop",
+      "path": "Aesop/BuiltinRules/Ext.lean",
+      "source_blob": "43e77b768537b89a551fb4baf41710c545528a0e",
+      "imports": [
+        "Init",
+        "Aesop.Frontend.Attribute"
+      ]
+    },
+    "Aesop.BuiltinRules.Intros": {
+      "owner": "aesop",
+      "path": "Aesop/BuiltinRules/Intros.lean",
+      "source_blob": "d800e44a60d98b8db9e754ddef174bb2ceb9431f",
+      "imports": [
+        "Init",
+        "Aesop.Frontend.Attribute"
+      ]
+    },
+    "Aesop.BuiltinRules.Rfl": {
+      "owner": "aesop",
+      "path": "Aesop/BuiltinRules/Rfl.lean",
+      "source_blob": "e6f95243d433f833a48e81014f3d2c4ce8950e58",
+      "imports": [
+        "Init",
+        "Aesop.Frontend.Attribute"
+      ]
+    },
+    "Aesop.BuiltinRules.Split": {
+      "owner": "aesop",
+      "path": "Aesop/BuiltinRules/Split.lean",
+      "source_blob": "8ae1b0e458600310d8ad09b97911633d6c146334",
+      "imports": [
+        "Init",
+        "Aesop.Frontend.Attribute"
+      ]
+    },
+    "Aesop.BuiltinRules.Subst": {
+      "owner": "aesop",
+      "path": "Aesop/BuiltinRules/Subst.lean",
+      "source_blob": "d983aaee0a29d03c0c7c8cc2fab6d9cfe03a3b66",
+      "imports": [
+        "Init",
+        "Aesop.Frontend.Attribute",
+        "Aesop.RuleTac.Forward.Basic"
+      ]
+    },
+    "Aesop.Check": {
+      "owner": "aesop",
+      "path": "Aesop/Check.lean",
+      "source_blob": "ef52471dc7c7a5f3323239f8237df1f65e676e96",
+      "imports": [
+        "Init",
+        "Lean.Data.Options"
+      ]
+    },
+    "Aesop.Constants": {
+      "owner": "aesop",
+      "path": "Aesop/Constants.lean",
+      "source_blob": "e975ca3448fa745bb9e93b75935fc2b5fe86db35",
+      "imports": [
+        "Init",
+        "Aesop.Percent"
+      ]
+    },
+    "Aesop.EMap": {
+      "owner": "aesop",
+      "path": "Aesop/EMap.lean",
+      "source_blob": "b3a875c63ae58a558b9a7d73e2e4ed58aead4beb",
+      "imports": [
+        "Init",
+        "Aesop.Util.Basic"
+      ]
+    },
+    "Aesop.ElabM": {
+      "owner": "aesop",
+      "path": "Aesop/ElabM.lean",
+      "source_blob": "beffa131225b22c9aa46762474c587167f5b8a91",
+      "imports": [
+        "Init",
+        "Lean.Elab.Term.TermElabM"
+      ]
+    },
+    "Aesop.Exception": {
+      "owner": "aesop",
+      "path": "Aesop/Exception.lean",
+      "source_blob": "531a7c13a949e5bc850ae03fb1e24863d1d4ebd7",
+      "imports": [
+        "Init",
+        "Lean.Exception"
+      ]
+    },
+    "Aesop.Forward.LevelIndex": {
+      "owner": "aesop",
+      "path": "Aesop/Forward/LevelIndex.lean",
+      "source_blob": "009633563e9bcc5a5b066de2da926395200ad08a",
+      "imports": [
+        "Init"
+      ]
+    },
+    "Aesop.Forward.Match": {
+      "owner": "aesop",
+      "path": "Aesop/Forward/Match.lean",
+      "source_blob": "9ba97bdde1a24dcfbaea6c0e8fb1895279ff2e15",
+      "imports": [
+        "Init",
+        "Lean.Meta.Tactic.Apply",
+        "Aesop.Forward.Match.Types",
+        "Aesop.Rule",
+        "Aesop.RuleTac.ElabRuleTerm",
+        "Aesop.Script.SpecificTactics",
+        "Aesop.RuleTac.Forward.Basic",
+        "Batteries.Lean.Meta.UnusedNames"
+      ]
+    },
+    "Aesop.Forward.Match.Types": {
+      "owner": "aesop",
+      "path": "Aesop/Forward/Match/Types.lean",
+      "source_blob": "faa6ceb1c7412ae2faf9eb9cb8a1214024c6533e",
+      "imports": [
+        "Init",
+        "Aesop.Rule.Forward"
+      ]
+    },
+    "Aesop.Forward.PremiseIndex": {
+      "owner": "aesop",
+      "path": "Aesop/Forward/PremiseIndex.lean",
+      "source_blob": "787bf068db06ba0244ed4eaaa7df1a7139aa5dd0",
+      "imports": [
+        "Init"
+      ]
+    },
+    "Aesop.Forward.RuleInfo": {
+      "owner": "aesop",
+      "path": "Aesop/Forward/RuleInfo.lean",
+      "source_blob": "ea797bd973bd43707d6984a462ba3f2921a1fc6c",
+      "imports": [
+        "Init",
+        "Aesop.Forward.SlotIndex",
+        "Aesop.RulePattern",
+        "Aesop.Util.UnionFind",
+        "Batteries.Data.Array.Basic"
+      ]
+    },
+    "Aesop.Forward.SlotIndex": {
+      "owner": "aesop",
+      "path": "Aesop/Forward/SlotIndex.lean",
+      "source_blob": "e4c25ca83bd5273738df036871c46fbe4aeb901f",
+      "imports": [
+        "Init"
+      ]
+    },
+    "Aesop.Forward.State": {
+      "owner": "aesop",
+      "path": "Aesop/Forward/State.lean",
+      "source_blob": "e6543c2acdce0ca3e7212000bb808b0ec99cf510",
+      "imports": [
+        "Init",
+        "Aesop.Forward.Match",
+        "Aesop.EMap"
+      ]
+    },
+    "Aesop.Forward.State.ApplyGoalDiff": {
+      "owner": "aesop",
+      "path": "Aesop/Forward/State/ApplyGoalDiff.lean",
+      "source_blob": "22a50c9912fa19537fad2de028d459bae0d760b5",
+      "imports": [
+        "Init",
+        "Aesop.Forward.State",
+        "Aesop.RuleSet"
+      ]
+    },
+    "Aesop.Forward.State.Initial": {
+      "owner": "aesop",
+      "path": "Aesop/Forward/State/Initial.lean",
+      "source_blob": "4708a97a28dcb1dac4fb453da9e176fb5bf2465f",
+      "imports": [
+        "Init",
+        "Aesop.Forward.State",
+        "Aesop.RuleSet"
+      ]
+    },
+    "Aesop.Forward.State.UpdateGoal": {
+      "owner": "aesop",
+      "path": "Aesop/Forward/State/UpdateGoal.lean",
+      "source_blob": "c735277d334b9f9651aa6a62e149511c76fed471",
+      "imports": [
+        "Init",
+        "Aesop.Tree.TreeM",
+        "Aesop.Tree.RunMetaM"
+      ]
+    },
+    "Aesop.Forward.Substitution": {
+      "owner": "aesop",
+      "path": "Aesop/Forward/Substitution.lean",
+      "source_blob": "ae1370977752387921c35589749e50128584c902",
+      "imports": [
+        "Init",
+        "Aesop.Forward.LevelIndex",
+        "Aesop.Forward.PremiseIndex",
+        "Aesop.Util.Basic"
+      ]
+    },
+    "Aesop.Frontend.Attribute": {
+      "owner": "aesop",
+      "path": "Aesop/Frontend/Attribute.lean",
+      "source_blob": "f3ebb61f7b7488d8a47a79c8a821ec9ccff679b1",
+      "imports": [
+        "Init",
+        "Aesop.Frontend.Extension",
+        "Aesop.Frontend.RuleExpr"
+      ]
+    },
+    "Aesop.Frontend.Extension": {
+      "owner": "aesop",
+      "path": "Aesop/Frontend/Extension.lean",
+      "source_blob": "dbd7cf4ff66f0242dfc52263ddb4df1c9f0ba860",
+      "imports": [
+        "Init",
+        "Aesop.Frontend.Extension.Init",
+        "Lean.Meta.Tactic.Simp.Simproc",
+        "Lean.Meta.Tactic.Simp.Attr"
+      ]
+    },
+    "Aesop.Frontend.Extension.Init": {
+      "owner": "aesop",
+      "path": "Aesop/Frontend/Extension/Init.lean",
+      "source_blob": "831d7718add30fd8113836c6545ecbacb00d43c2",
+      "imports": [
+        "Init",
+        "Aesop.RuleSet"
+      ]
+    },
+    "Aesop.Frontend.RuleExpr": {
+      "owner": "aesop",
+      "path": "Aesop/Frontend/RuleExpr.lean",
+      "source_blob": "a6290bad62f11a38a61643f86212ccc1d82da6c2",
+      "imports": [
+        "Init",
+        "Aesop.Builder.Cases",
+        "Aesop.Builder.Default",
+        "Aesop.Builder.Forward",
+        "Aesop.Builder.Unfold",
+        "Aesop.RuleSet.Filter"
+      ]
+    },
+    "Aesop.Frontend.Tactic": {
+      "owner": "aesop",
+      "path": "Aesop/Frontend/Tactic.lean",
+      "source_blob": "ad3a89d217c9a02d71a08f2139c3d72e10b57f6b",
+      "imports": [
+        "Init",
+        "Aesop.Frontend.RuleExpr",
+        "Aesop.RuleSet",
+        "Aesop.Frontend.Extension",
+        "Batteries.Linter.UnreachableTactic",
+        "Lean.Elab.SyntheticMVars",
+        "Lean.Meta.Eval"
+      ]
+    },
+    "Aesop.Index": {
+      "owner": "aesop",
+      "path": "Aesop/Index.lean",
+      "source_blob": "58087062148eeecae6c04a72f0d8a7d7845cdfac",
+      "imports": [
+        "Init",
+        "Aesop.Index.Basic",
+        "Aesop.Index.DiscrTreeConfig",
+        "Aesop.Index.RulePattern",
+        "Aesop.Rule.Basic",
+        "Batteries.Lean.Meta.InstantiateMVars",
+        "Batteries.Lean.Meta.DiscrTree",
+        "Batteries.Lean.PersistentHashSet"
+      ]
+    },
+    "Aesop.Index.Basic": {
+      "owner": "aesop",
+      "path": "Aesop/Index/Basic.lean",
+      "source_blob": "8ba59e4df700ee3b00aaa97c25b2ee4ffc1aaa46",
+      "imports": [
+        "Init",
+        "Aesop.Forward.Substitution"
+      ]
+    },
+    "Aesop.Index.DiscrTreeConfig": {
+      "owner": "aesop",
+      "path": "Aesop/Index/DiscrTreeConfig.lean",
+      "source_blob": "023ea6c85b0abeca44a54dfb74f84e963d41a38e",
+      "imports": [
+        "Init",
+        "Lean.Meta.Basic",
+        "Lean.Meta.DiscrTree.Types",
+        "Lean.Meta.DiscrTree.Main"
+      ]
+    },
+    "Aesop.Index.Forward": {
+      "owner": "aesop",
+      "path": "Aesop/Index/Forward.lean",
+      "source_blob": "b2f1755857cfea314ae10bf064e48a3d348091a1",
+      "imports": [
+        "Init",
+        "Aesop.Forward.Match.Types",
+        "Batteries.Lean.Meta.DiscrTree"
+      ]
+    },
+    "Aesop.Index.RulePattern": {
+      "owner": "aesop",
+      "path": "Aesop/Index/RulePattern.lean",
+      "source_blob": "25b4b3c857a607af65f3a40e8a8d336e323e8e79",
+      "imports": [
+        "Init",
+        "Aesop.Util.OrderedHashSet",
+        "Batteries.Lean.Meta.DiscrTree",
+        "Aesop.RulePattern"
+      ]
+    },
+    "Aesop.Main": {
+      "owner": "aesop",
+      "path": "Aesop/Main.lean",
+      "source_blob": "4d16cd2c12cf893e3668370916c4286478dcc9df",
+      "imports": [
+        "Init",
+        "Aesop.Search.Main",
+        "Aesop.Frontend.Tactic",
+        "Aesop.Stats.Extension",
+        "Aesop.Stats.File"
+      ]
+    },
+    "Aesop.Nanos": {
+      "owner": "aesop",
+      "path": "Aesop/Nanos.lean",
+      "source_blob": "0c6d177859a891e710de5de3cfdf5ee35e62993d",
+      "imports": [
+        "Init",
+        "Lean.Data.Json.FromToJson.Basic"
+      ]
+    },
+    "Aesop.Options.Internal": {
+      "owner": "aesop",
+      "path": "Aesop/Options/Internal.lean",
+      "source_blob": "078d4e457a810e668ff2ff1fe49f8b857e7389d8",
+      "imports": [
+        "Init",
+        "Aesop.Check",
+        "Aesop.Options.Public"
+      ]
+    },
+    "Aesop.Options.Public": {
+      "owner": "aesop",
+      "path": "Aesop/Options/Public.lean",
+      "source_blob": "3a6e863584622257af5f7fd006ee39385b30054e",
+      "imports": [
+        "Init",
+        "Lean.Data.Options"
+      ]
+    },
+    "Aesop.Percent": {
+      "owner": "aesop",
+      "path": "Aesop/Percent.lean",
+      "source_blob": "c754c51daf778b9b38c8e9e11a40c9889829cf1a",
+      "imports": [
+        "Init"
+      ]
+    },
+    "Aesop.Rule": {
+      "owner": "aesop",
+      "path": "Aesop/Rule.lean",
+      "source_blob": "b41511a29d4a17948b88653bc39c9e66a5711edc",
+      "imports": [
+        "Init",
+        "Aesop.Rule.Basic"
+      ]
+    },
+    "Aesop.Rule.Basic": {
+      "owner": "aesop",
+      "path": "Aesop/Rule/Basic.lean",
+      "source_blob": "35e5596cbc8bd4a386d338cc0e56076aa97797ed",
+      "imports": [
+        "Init",
+        "Aesop.RuleTac.Descr"
+      ]
+    },
+    "Aesop.Rule.Forward": {
+      "owner": "aesop",
+      "path": "Aesop/Rule/Forward.lean",
+      "source_blob": "82b0abdee825a7a55a76f352e8c2e4fe4bbe9a51",
+      "imports": [
+        "Init",
+        "Aesop.Forward.RuleInfo",
+        "Aesop.Percent",
+        "Aesop.RuleTac.RuleTerm"
+      ]
+    },
+    "Aesop.Rule.Name": {
+      "owner": "aesop",
+      "path": "Aesop/Rule/Name.lean",
+      "source_blob": "4f7ac5342ea7d3a0e9392f1277fb2d3e9af85fff",
+      "imports": [
+        "Init",
+        "Lean.Meta.Basic"
+      ]
+    },
+    "Aesop.RulePattern": {
+      "owner": "aesop",
+      "path": "Aesop/RulePattern.lean",
+      "source_blob": "165715740abab801011d5387629299eed80c996c",
+      "imports": [
+        "Init",
+        "Aesop.BaseM"
+      ]
+    },
+    "Aesop.RulePattern.Cache": {
+      "owner": "aesop",
+      "path": "Aesop/RulePattern/Cache.lean",
+      "source_blob": "c7e360f0793e44a617097224d18e2b247267ed3c",
+      "imports": [
+        "Init",
+        "Aesop.Forward.Substitution",
+        "Aesop.Rule.Name"
+      ]
+    },
+    "Aesop.RuleSet": {
+      "owner": "aesop",
+      "path": "Aesop/RuleSet.lean",
+      "source_blob": "1069d357ec7c206dbbad9cc19842067e269ea8dc",
+      "imports": [
+        "Init",
+        "Aesop.Index",
+        "Aesop.Index.Forward",
+        "Aesop.RuleSet.Filter",
+        "Aesop.RuleSet.Member",
+        "Aesop.Tree.Data.ForwardRuleMatches",
+        "Batteries.Lean.PersistentHashMap",
+        "Batteries.Lean.PersistentHashSet",
+        "Lean.Meta.Tactic.Simp.Types",
+        "Lean.Meta.Tactic.Simp.Attr"
+      ]
+    },
+    "Aesop.RuleSet.Filter": {
+      "owner": "aesop",
+      "path": "Aesop/RuleSet/Filter.lean",
+      "source_blob": "67ceed38d704f0b638cbd52cc4ef293df5379b85",
+      "imports": [
+        "Init",
+        "Aesop.RuleSet.Name",
+        "Aesop.Rule.Name"
+      ]
+    },
+    "Aesop.RuleSet.Member": {
+      "owner": "aesop",
+      "path": "Aesop/RuleSet/Member.lean",
+      "source_blob": "a393bbad02c8ed3ec65af8bce8749fa219c8aa2f",
+      "imports": [
+        "Init",
+        "Aesop.Rule"
+      ]
+    },
+    "Aesop.RuleSet.Name": {
+      "owner": "aesop",
+      "path": "Aesop/RuleSet/Name.lean",
+      "source_blob": "28d9397a49f73e5d2c49861d8dae6e50056e9293",
+      "imports": [
+        "Init"
+      ]
+    },
+    "Aesop.RuleTac": {
+      "owner": "aesop",
+      "path": "Aesop/RuleTac.lean",
+      "source_blob": "eed2f0282f37dcfe674d20b5354957c07e2fe36c",
+      "imports": [
+        "Init",
+        "Aesop.RuleTac.Apply",
+        "Aesop.RuleTac.Basic",
+        "Aesop.RuleTac.Cases",
+        "Aesop.RuleTac.Forward",
+        "Aesop.RuleTac.Preprocess",
+        "Aesop.RuleTac.Tactic",
+        "Aesop.RuleTac.Descr"
+      ]
+    },
+    "Aesop.RuleTac.Apply": {
+      "owner": "aesop",
+      "path": "Aesop/RuleTac/Apply.lean",
+      "source_blob": "ec5ebb20cb26fd692ef98c82e2d63025ab126aab",
+      "imports": [
+        "Init",
+        "Aesop.RuleTac.Basic",
+        "Aesop.RuleTac.RuleTerm",
+        "Aesop.RuleTac.ElabRuleTerm",
+        "Aesop.Script.SpecificTactics"
+      ]
+    },
+    "Aesop.RuleTac.Basic": {
+      "owner": "aesop",
+      "path": "Aesop/RuleTac/Basic.lean",
+      "source_blob": "e2602a02380e2ce7b8264c5890867fa981306b4f",
+      "imports": [
+        "Init",
+        "Aesop.Index.Basic",
+        "Aesop.Percent",
+        "Aesop.RuleTac.GoalDiff",
+        "Aesop.Script.Step",
+        "Aesop.Options.Internal"
+      ]
+    },
+    "Aesop.RuleTac.Cases": {
+      "owner": "aesop",
+      "path": "Aesop/RuleTac/Cases.lean",
+      "source_blob": "00abc7def7fd3b9692dbbf24ee25e740fea7e1bb",
+      "imports": [
+        "Init",
+        "Aesop.RuleTac.Basic",
+        "Aesop.Script.SpecificTactics"
+      ]
+    },
+    "Aesop.RuleTac.Descr": {
+      "owner": "aesop",
+      "path": "Aesop/RuleTac/Descr.lean",
+      "source_blob": "2b1b5b28b9593c91034bba000a653ff58f0562c3",
+      "imports": [
+        "Init",
+        "Aesop.RuleTac.Basic",
+        "Aesop.Forward.Match.Types",
+        "Aesop.Script.CtorNames"
+      ]
+    },
+    "Aesop.RuleTac.ElabRuleTerm": {
+      "owner": "aesop",
+      "path": "Aesop/RuleTac/ElabRuleTerm.lean",
+      "source_blob": "9b47d33df34b4a4f8b20c0567255383497b617dc",
+      "imports": [
+        "Init",
+        "Lean.Elab.Tactic.Basic",
+        "Lean.Meta.Tactic.Simp.Simproc",
+        "Aesop.ElabM",
+        "Lean.Elab.Tactic.Simp"
+      ]
+    },
+    "Aesop.RuleTac.Forward": {
+      "owner": "aesop",
+      "path": "Aesop/RuleTac/Forward.lean",
+      "source_blob": "6cd46daa1295aaeb2786c763dba00c8144d4124c",
+      "imports": [
+        "Init",
+        "Aesop.Forward.Match",
+        "Aesop.RuleTac.Forward.Basic",
+        "Batteries.Lean.Meta.UnusedNames",
+        "Lean.Meta.CollectFVars",
+        "Lean.Meta.Tactic.Apply"
+      ]
+    },
+    "Aesop.RuleTac.Forward.Basic": {
+      "owner": "aesop",
+      "path": "Aesop/RuleTac/Forward/Basic.lean",
+      "source_blob": "4832aae21ace5846e12ae1b6f480398acba27d37",
+      "imports": [
+        "Init",
+        "Aesop.Util.Basic",
+        "Lean.Meta.Tactic.Clear"
+      ]
+    },
+    "Aesop.RuleTac.GoalDiff": {
+      "owner": "aesop",
+      "path": "Aesop/RuleTac/GoalDiff.lean",
+      "source_blob": "1ed842f5d83057307e768a18d50c0e232954423e",
+      "imports": [
+        "Init",
+        "Aesop.BaseM"
+      ]
+    },
+    "Aesop.RuleTac.Preprocess": {
+      "owner": "aesop",
+      "path": "Aesop/RuleTac/Preprocess.lean",
+      "source_blob": "3bddc9d2a91d88d6250af189e318b3cc7bd27d0e",
+      "imports": [
+        "Init",
+        "Aesop.RuleTac.Basic",
+        "Aesop.Script.SpecificTactics"
+      ]
+    },
+    "Aesop.RuleTac.RuleTerm": {
+      "owner": "aesop",
+      "path": "Aesop/RuleTac/RuleTerm.lean",
+      "source_blob": "4147de809107b52e50c870c08c5f0a40203b1795",
+      "imports": [
+        "Init",
+        "Aesop.Rule.Name"
+      ]
+    },
+    "Aesop.RuleTac.Tactic": {
+      "owner": "aesop",
+      "path": "Aesop/RuleTac/Tactic.lean",
+      "source_blob": "ca27a58658edca8199bb332c61321ddb0c523b4a",
+      "imports": [
+        "Init",
+        "Aesop.RuleTac.Basic"
+      ]
+    },
+    "Aesop.Script.Check": {
+      "owner": "aesop",
+      "path": "Aesop/Script/Check.lean",
+      "source_blob": "2d38906461def3ef093e037739a357b182ce3471",
+      "imports": [
+        "Init",
+        "Aesop.Script.UScript",
+        "Aesop.Check"
+      ]
+    },
+    "Aesop.Script.CtorNames": {
+      "owner": "aesop",
+      "path": "Aesop/Script/CtorNames.lean",
+      "source_blob": "2e2826dc66b49a5fb0d9c9e010980476f0aa5f4b",
+      "imports": [
+        "Init",
+        "Lean.Meta.Tactic.Induction",
+        "Aesop.Util.Basic"
+      ]
+    },
+    "Aesop.Script.GoalWithMVars": {
+      "owner": "aesop",
+      "path": "Aesop/Script/GoalWithMVars.lean",
+      "source_blob": "0d8864e8680eede0ddf75f70d0d8124fa80a0bcb",
+      "imports": [
+        "Init",
+        "Lean.Meta.Basic",
+        "Lean.Meta.CollectMVars"
+      ]
+    },
+    "Aesop.Script.Main": {
+      "owner": "aesop",
+      "path": "Aesop/Script/Main.lean",
+      "source_blob": "7acc42fce91456fbbe7e510ef3e148ff5673b356",
+      "imports": [
+        "Init",
+        "Aesop.Script.Check",
+        "Aesop.Stats.Basic",
+        "Aesop.Options.Internal",
+        "Batteries.Lean.Meta.SavedState",
+        "Aesop.Script.OptimizeSyntax",
+        "Aesop.Script.StructureDynamic",
+        "Aesop.Script.StructureStatic"
+      ]
+    },
+    "Aesop.Script.OptimizeSyntax": {
+      "owner": "aesop",
+      "path": "Aesop/Script/OptimizeSyntax.lean",
+      "source_blob": "7a15f4267c0a2279608b2328e1b3d50f054d3477",
+      "imports": [
+        "Init",
+        "Std.Data.HashSet.Basic",
+        "Lean.Parser.Term.Basic"
+      ]
+    },
+    "Aesop.Script.SScript": {
+      "owner": "aesop",
+      "path": "Aesop/Script/SScript.lean",
+      "source_blob": "2b0aa0fcddb90fdedf3f65edbd14360833e8d3df",
+      "imports": [
+        "Init",
+        "Aesop.Script.Step",
+        "Batteries.Tactic.PermuteGoals"
+      ]
+    },
+    "Aesop.Script.ScriptM": {
+      "owner": "aesop",
+      "path": "Aesop/Script/ScriptM.lean",
+      "source_blob": "7ff2db2ff8d78c4caf7b59ef381883dcd1017ec5",
+      "imports": [
+        "Init",
+        "Aesop.BaseM",
+        "Aesop.Script.Step"
+      ]
+    },
+    "Aesop.Script.SpecificTactics": {
+      "owner": "aesop",
+      "path": "Aesop/Script/SpecificTactics.lean",
+      "source_blob": "0ca53b0f315c2a00b100c90a0cac0c7a65d935d3",
+      "imports": [
+        "Init",
+        "Lean.Meta.Tactic.Cases",
+        "Lean.Meta.Tactic.Simp.Types",
+        "Aesop.Util.Tactic.Ext",
+        "Aesop.Script.CtorNames",
+        "Aesop.Script.ScriptM",
+        "Batteries.Lean.Meta.Inaccessible",
+        "Aesop.Util.Tactic",
+        "Aesop.Util.Tactic.Unfold",
+        "Aesop.Util.Unfold",
+        "Batteries.Lean.Meta.Basic",
+        "Lean.Elab.Tactic.RCases",
+        "Lean.Elab.Tactic.Simp",
+        "Lean.Meta.Tactic.Split"
+      ]
+    },
+    "Aesop.Script.Step": {
+      "owner": "aesop",
+      "path": "Aesop/Script/Step.lean",
+      "source_blob": "a7beeaa1f48481ceecca6dc24c72a29344d5c283",
+      "imports": [
+        "Init",
+        "Aesop.Script.Tactic",
+        "Aesop.Script.TacticState",
+        "Aesop.Tracing",
+        "Batteries.Tactic.PermuteGoals",
+        "Batteries.Lean.Meta.SavedState",
+        "Aesop.Script.Util",
+        "Aesop.Util.EqualUpToIds"
+      ]
+    },
+    "Aesop.Script.StructureDynamic": {
+      "owner": "aesop",
+      "path": "Aesop/Script/StructureDynamic.lean",
+      "source_blob": "f0d4ea825513d3f682b93cfde3f341a1b902944d",
+      "imports": [
+        "Init",
+        "Aesop.Script.UScript",
+        "Aesop.Script.SScript",
+        "Batteries.Lean.Meta.SavedState",
+        "Aesop.Script.UScriptToSScript",
+        "Aesop.Script.Util"
+      ]
+    },
+    "Aesop.Script.StructureStatic": {
+      "owner": "aesop",
+      "path": "Aesop/Script/StructureStatic.lean",
+      "source_blob": "d2b6d71db8e110ac52a56d969eb6fedf7801563a",
+      "imports": [
+        "Init",
+        "Aesop.Script.SScript",
+        "Aesop.Script.UScript",
+        "Aesop.Script.UScriptToSScript",
+        "Aesop.Script.Util"
+      ]
+    },
+    "Aesop.Script.Tactic": {
+      "owner": "aesop",
+      "path": "Aesop/Script/Tactic.lean",
+      "source_blob": "067cf4207b01700b28ced9a6ed21969368db6b6c",
+      "imports": [
+        "Init",
+        "Lean.Meta.Basic"
+      ]
+    },
+    "Aesop.Script.TacticState": {
+      "owner": "aesop",
+      "path": "Aesop/Script/TacticState.lean",
+      "source_blob": "e74e54a3f1c2c3dfdadfcb6549f1845a82cb8f86",
+      "imports": [
+        "Init",
+        "Batteries.Lean.Meta.Basic",
+        "Aesop.Script.GoalWithMVars",
+        "Lean.Meta.CollectMVars"
+      ]
+    },
+    "Aesop.Script.UScript": {
+      "owner": "aesop",
+      "path": "Aesop/Script/UScript.lean",
+      "source_blob": "91e720bbe8c687349d937ba0fdf7866ae9cfb215",
+      "imports": [
+        "Init",
+        "Aesop.Script.Step",
+        "Batteries.Lean.Meta.SavedState"
+      ]
+    },
+    "Aesop.Script.UScriptToSScript": {
+      "owner": "aesop",
+      "path": "Aesop/Script/UScriptToSScript.lean",
+      "source_blob": "b8667586b2d67194d4a75e124f6ac9c53e24cc8e",
+      "imports": [
+        "Init",
+        "Aesop.Script.UScript",
+        "Aesop.Script.SScript"
+      ]
+    },
+    "Aesop.Script.Util": {
+      "owner": "aesop",
+      "path": "Aesop/Script/Util.lean",
+      "source_blob": "e49b14ed877a9ec6bd919ba5d80aad28db5fb02c",
+      "imports": [
+        "Init",
+        "Aesop.Util.Basic",
+        "Batteries.Lean.Meta.SavedState",
+        "Aesop.Util.EqualUpToIds"
+      ]
+    },
+    "Aesop.Search.ExpandSafePrefix": {
+      "owner": "aesop",
+      "path": "Aesop/Search/ExpandSafePrefix.lean",
+      "source_blob": "c216af2a9807331606d0306ae6f9868abb6b41d3",
+      "imports": [
+        "Init",
+        "Aesop.Search.Expansion",
+        "Aesop.Exception"
+      ]
+    },
+    "Aesop.Search.Expansion": {
+      "owner": "aesop",
+      "path": "Aesop/Search/Expansion.lean",
+      "source_blob": "5a1b369f88854e94992493beda067e09f4dd347f",
+      "imports": [
+        "Init",
+        "Aesop.Search.Expansion.Norm",
+        "Aesop.Tree.AddRapp",
+        "Aesop.Forward.State.UpdateGoal",
+        "Aesop.RuleTac",
+        "Aesop.Search.RuleSelection",
+        "Batteries.Data.Array.Basic",
+        "Aesop.Search.Expansion.Basic"
+      ]
+    },
+    "Aesop.Search.Expansion.Basic": {
+      "owner": "aesop",
+      "path": "Aesop/Search/Expansion/Basic.lean",
+      "source_blob": "801e86f222ef44f4c339de0f1df8b3ef1f446289",
+      "imports": [
+        "Init",
+        "Aesop.RuleTac.Basic"
+      ]
+    },
+    "Aesop.Search.Expansion.Norm": {
+      "owner": "aesop",
+      "path": "Aesop/Search/Expansion/Norm.lean",
+      "source_blob": "49aafd0e2479937b27e3e66b03fb9833b4548d53",
+      "imports": [
+        "Init",
+        "Aesop.Search.SearchM",
+        "Aesop.Tree.RunMetaM",
+        "Aesop.Tree.State",
+        "Batteries.Lean.HashSet",
+        "Batteries.Lean.Meta.SavedState",
+        "Aesop.Forward.State.ApplyGoalDiff",
+        "Aesop.RuleTac",
+        "Aesop.Search.Expansion.Basic",
+        "Aesop.Search.Expansion.Simp",
+        "Aesop.Search.RuleSelection"
+      ]
+    },
+    "Aesop.Search.Expansion.Simp": {
+      "owner": "aesop",
+      "path": "Aesop/Search/Expansion/Simp.lean",
+      "source_blob": "01f651481da4e545b1e6cb9e3a715167a64f4aca",
+      "imports": [
+        "Init",
+        "Lean.Meta.Tactic.Simp.SimpAll"
+      ]
+    },
+    "Aesop.Search.Main": {
+      "owner": "aesop",
+      "path": "Aesop/Search/Main.lean",
+      "source_blob": "98f97661eca9705b3ffa06ae5ecee54aac129a1e",
+      "imports": [
+        "Init",
+        "Aesop.Script.Main",
+        "Aesop.Search.ExpandSafePrefix",
+        "Aesop.Tree.Check",
+        "Aesop.Tree.ExtractProof",
+        "Aesop.Tree.ExtractScript",
+        "Aesop.Tree.Tracing",
+        "Aesop.Frontend.Extension",
+        "Aesop.Search.Queue",
+        "Aesop.Tree.Free",
+        "Aesop.Tree.Stats"
+      ]
+    },
+    "Aesop.Search.Queue": {
+      "owner": "aesop",
+      "path": "Aesop/Search/Queue.lean",
+      "source_blob": "1974df702149819737f2ac7efe1165a69196708b",
+      "imports": [
+        "Init",
+        "Aesop.Search.Queue.Class",
+        "Batteries.Data.BinomialHeap.Basic"
+      ]
+    },
+    "Aesop.Search.Queue.Class": {
+      "owner": "aesop",
+      "path": "Aesop/Search/Queue/Class.lean",
+      "source_blob": "745c193bee1718612eafa9f8d1da1c07f8c03088",
+      "imports": [
+        "Init",
+        "Aesop.Tree.Data"
+      ]
+    },
+    "Aesop.Search.RuleSelection": {
+      "owner": "aesop",
+      "path": "Aesop/Search/RuleSelection.lean",
+      "source_blob": "464b09e8fb89f01fbb621fdf4b6c5bfc53b88fa8",
+      "imports": [
+        "Init",
+        "Aesop.Tree.RunMetaM",
+        "Aesop.Search.SearchM"
+      ]
+    },
+    "Aesop.Search.SearchM": {
+      "owner": "aesop",
+      "path": "Aesop/Search/SearchM.lean",
+      "source_blob": "a5555665c6d787cb409286e3d9cae7036b2d11e0",
+      "imports": [
+        "Init",
+        "Aesop.Search.Queue.Class",
+        "Aesop.Tree.TreeM"
+      ]
+    },
+    "Aesop.Stats.Basic": {
+      "owner": "aesop",
+      "path": "Aesop/Stats/Basic.lean",
+      "source_blob": "a4726c2743c670ea82f79e2ac179959c5f0f6319",
+      "imports": [
+        "Init",
+        "Aesop.Rule.Name",
+        "Aesop.Tracing",
+        "Aesop.Options.Public"
+      ]
+    },
+    "Aesop.Stats.Extension": {
+      "owner": "aesop",
+      "path": "Aesop/Stats/Extension.lean",
+      "source_blob": "21a2ebccb8f12458dd0a21e87304f4c7a0884c6d",
+      "imports": [
+        "Init",
+        "Aesop.Stats.Basic"
+      ]
+    },
+    "Aesop.Stats.File": {
+      "owner": "aesop",
+      "path": "Aesop/Stats/File.lean",
+      "source_blob": "3862e96dcd36c8214be3661ab35ddac566ded5ae",
+      "imports": [
+        "Init",
+        "Aesop.Stats.Basic"
+      ]
+    },
+    "Aesop.Tracing": {
+      "owner": "aesop",
+      "path": "Aesop/Tracing.lean",
+      "source_blob": "fc99c5062d0fb59f482f1b02bb61ad86125afa65",
+      "imports": [
+        "Init",
+        "Aesop.Util.Basic"
+      ]
+    },
+    "Aesop.Tree.AddRapp": {
+      "owner": "aesop",
+      "path": "Aesop/Tree/AddRapp.lean",
+      "source_blob": "2bea35a00c6cc5cf5c53fb8d30481983ff17c58f",
+      "imports": [
+        "Init",
+        "Aesop.Tree.TreeM",
+        "Batteries.Lean.Meta.SavedState",
+        "Aesop.Forward.State.ApplyGoalDiff",
+        "Aesop.Tree.Traversal",
+        "Aesop.Util.UnionFind"
+      ]
+    },
+    "Aesop.Tree.Check": {
+      "owner": "aesop",
+      "path": "Aesop/Tree/Check.lean",
+      "source_blob": "3469c7a1357d471e36988d02f8f2f3e0aa4aace1",
+      "imports": [
+        "Init",
+        "Aesop.Tree.TreeM",
+        "Batteries.Lean.HashSet",
+        "Batteries.Lean.Meta.SavedState",
+        "Aesop.Tree.RunMetaM",
+        "Aesop.Tree.State",
+        "Batteries.Data.Array.Basic"
+      ]
+    },
+    "Aesop.Tree.Data": {
+      "owner": "aesop",
+      "path": "Aesop/Tree/Data.lean",
+      "source_blob": "8e78d79b0fa151d50da5b7a4a85e68d27fe0552c",
+      "imports": [
+        "Init",
+        "Aesop.Tree.Data.ForwardRuleMatches",
+        "Aesop.Tree.UnsafeQueue",
+        "Aesop.Forward.State",
+        "Aesop.Constants",
+        "Batteries.Data.Array.Basic"
+      ]
+    },
+    "Aesop.Tree.Data.ForwardRuleMatches": {
+      "owner": "aesop",
+      "path": "Aesop/Tree/Data/ForwardRuleMatches.lean",
+      "source_blob": "b916c7c0e7b39c495fcb301e472d49d81602d3c6",
+      "imports": [
+        "Init",
+        "Aesop.Rule",
+        "Aesop.Forward.Match"
+      ]
+    },
+    "Aesop.Tree.ExtractProof": {
+      "owner": "aesop",
+      "path": "Aesop/Tree/ExtractProof.lean",
+      "source_blob": "2327f7ed7eb22bef6281bf04a12cf70537f879cb",
+      "imports": [
+        "Init",
+        "Aesop.Tree.TreeM",
+        "Batteries.Lean.Meta.SavedState"
+      ]
+    },
+    "Aesop.Tree.ExtractScript": {
+      "owner": "aesop",
+      "path": "Aesop/Tree/ExtractScript.lean",
+      "source_blob": "ee50c4f9ba602636cc4801c8dc0fa3c7221c6d65",
+      "imports": [
+        "Init",
+        "Aesop.Script.UScript",
+        "Aesop.Tree.TreeM"
+      ]
+    },
+    "Aesop.Tree.Free": {
+      "owner": "aesop",
+      "path": "Aesop/Tree/Free.lean",
+      "source_blob": "1b964cc89d9f39427e15ac9783f15393b23366b3",
+      "imports": [
+        "Init",
+        "Aesop.Tree.TreeM"
+      ]
+    },
+    "Aesop.Tree.RunMetaM": {
+      "owner": "aesop",
+      "path": "Aesop/Tree/RunMetaM.lean",
+      "source_blob": "c494227accb206aa104b99d5196cb2ce9fbd58e4",
+      "imports": [
+        "Init",
+        "Aesop.Tree.Data"
+      ]
+    },
+    "Aesop.Tree.State": {
+      "owner": "aesop",
+      "path": "Aesop/Tree/State.lean",
+      "source_blob": "9c4474064bd00dd3fb4edc45a05d96faa73d4436",
+      "imports": [
+        "Init",
+        "Aesop.Tree.Traversal"
+      ]
+    },
+    "Aesop.Tree.Stats": {
+      "owner": "aesop",
+      "path": "Aesop/Tree/Stats.lean",
+      "source_blob": "7c9de11356e12eb71e97321a929b50c7cccf0234",
+      "imports": [
+        "Init",
+        "Aesop.Tree.TreeM",
+        "Aesop.Tree.Traversal"
+      ]
+    },
+    "Aesop.Tree.Tracing": {
+      "owner": "aesop",
+      "path": "Aesop/Tree/Tracing.lean",
+      "source_blob": "1a3b9b6343b37cf2748c8ddcd3ba4466297f5cdb",
+      "imports": [
+        "Init",
+        "Aesop.Tree.RunMetaM",
+        "Batteries.Lean.Meta.SavedState",
+        "Batteries.Data.Array.Basic"
+      ]
+    },
+    "Aesop.Tree.Traversal": {
+      "owner": "aesop",
+      "path": "Aesop/Tree/Traversal.lean",
+      "source_blob": "b2bc855ed76b5e7b9a202064afc9dfc6f29027e0",
+      "imports": [
+        "Init",
+        "Aesop.Tree.Data"
+      ]
+    },
+    "Aesop.Tree.TreeM": {
+      "owner": "aesop",
+      "path": "Aesop/Tree/TreeM.lean",
+      "source_blob": "a94daa40a7c77d7d766c813e83d4805fe2914c59",
+      "imports": [
+        "Init",
+        "Aesop.RuleSet",
+        "Aesop.Tree.Data",
+        "Aesop.Forward.State.Initial"
+      ]
+    },
+    "Aesop.Tree.UnsafeQueue": {
+      "owner": "aesop",
+      "path": "Aesop/Tree/UnsafeQueue.lean",
+      "source_blob": "7adb18d260593b4bd8ef758d94c9ea9505f50359",
+      "imports": [
+        "Init",
+        "Aesop.Rule",
+        "Aesop.Constants"
+      ]
+    },
+    "Aesop.Util.Basic": {
+      "owner": "aesop",
+      "path": "Aesop/Util/Basic.lean",
+      "source_blob": "2961f0f7d4afe1abc44d8424e3e0e63f79c9ae42",
+      "imports": [
+        "Init",
+        "Aesop.Nanos",
+        "Aesop.Util.UnorderedArraySet",
+        "Lean.Meta.DiscrTree.Util",
+        "Lean.Meta.Tactic.Simp.SimpTheorems",
+        "Lean.Util.ForEachExpr",
+        "Lean.Elab.Tactic.Basic",
+        "Aesop.Index.DiscrTreeConfig",
+        "Lean.Meta.Tactic.TryThis"
+      ]
+    },
+    "Aesop.Util.EqualUpToIds": {
+      "owner": "aesop",
+      "path": "Aesop/Util/EqualUpToIds.lean",
+      "source_blob": "0a2c96db4a17e1ae56ef52af2e8f1d51cb8ab9ec",
+      "imports": [
+        "Init",
+        "Batteries.Lean.Meta.Basic"
+      ]
+    },
+    "Aesop.Util.OrderedHashSet": {
+      "owner": "aesop",
+      "path": "Aesop/Util/OrderedHashSet.lean",
+      "source_blob": "c587ab3e68df526131b8d0c6475b932574bd380a",
+      "imports": [
+        "Init",
+        "Std.Data.HashSet.Basic"
+      ]
+    },
+    "Aesop.Util.Tactic": {
+      "owner": "aesop",
+      "path": "Aesop/Util/Tactic.lean",
+      "source_blob": "754da6eb051d77181d4368f9875eafe68380b7d6",
+      "imports": [
+        "Init",
+        "Lean.Meta.Basic",
+        "Lean.Meta.Tactic.Assert"
+      ]
+    },
+    "Aesop.Util.Tactic.Ext": {
+      "owner": "aesop",
+      "path": "Aesop/Util/Tactic/Ext.lean",
+      "source_blob": "facededd652a5779d910e7289d966cbedabb9587",
+      "imports": [
+        "Init",
+        "Aesop.Tracing",
+        "Lean.Elab.Tactic.Ext",
+        "Lean.Meta.Tactic.Intro"
+      ]
+    },
+    "Aesop.Util.Tactic.Unfold": {
+      "owner": "aesop",
+      "path": "Aesop/Util/Tactic/Unfold.lean",
+      "source_blob": "bfe38178a1c4dc97ffa82590b42a86dfdda07e9e",
+      "imports": [
+        "Init",
+        "Aesop.Util.Unfold",
+        "Lean.Elab.Tactic.Basic",
+        "Lean.Message"
+      ]
+    },
+    "Aesop.Util.Unfold": {
+      "owner": "aesop",
+      "path": "Aesop/Util/Unfold.lean",
+      "source_blob": "ec17eac003e0e6beceda2b6fc015df3e496c060c",
+      "imports": [
+        "Init",
+        "Lean.Meta.Tactic.Simp.Main",
+        "Lean.Meta.Tactic.Delta",
+        "Lean.Meta.WHNF"
+      ]
+    },
+    "Aesop.Util.UnionFind": {
+      "owner": "aesop",
+      "path": "Aesop/Util/UnionFind.lean",
+      "source_blob": "e520aa72abf79c2d8195434ace3f954efbed044e",
+      "imports": [
+        "Init",
+        "Std.Data.HashMap.Basic"
+      ]
+    },
+    "Aesop.Util.UnorderedArraySet": {
+      "owner": "aesop",
+      "path": "Aesop/Util/UnorderedArraySet.lean",
+      "source_blob": "cec237d5150929cf4196deed4bfddf5d62c20111",
+      "imports": [
+        "Init",
+        "Batteries.Data.Array.Merge",
+        "Lean.Message"
+      ]
+    },
+    "BTierLeanTreeMirror.MMSM.FiniteTrace": {
+      "owner": "project",
+      "path": "BTierLeanTreeMirror/MMSM/FiniteTrace.lean",
+      "source_blob": "4228601fd2cc49ccfe2d31456cc1f571ee346be9",
+      "imports": [
+        "Init",
+        "Mathlib.Order.SetNotation",
+        "BTierLeanTreeMirror.NativeImports.Nativizer05.IndexedSetCore"
+      ]
+    },
+    "BTierLeanTreeMirror.MMSM.FiniteTraceCheck": {
+      "owner": "project",
+      "path": "BTierLeanTreeMirror/MMSM/FiniteTraceCheck.lean",
+      "source_blob": "8fba359b6eee933eec98ef511b9eba9b86bffcc5",
+      "imports": [
+        "Init",
+        "BTierLeanTreeMirror.MMSM.FiniteTrace"
+      ]
+    },
+    "BTierLeanTreeMirror.NativeImports.Nativizer05.IndexedSetCore": {
+      "owner": "project",
+      "path": "BTierLeanTreeMirror/NativeImports/Nativizer05/IndexedSetCore.lean",
+      "source_blob": "294b44eabcfe9c979b87d4ea44d5395ec27c2d3e",
+      "imports": [
+        "Init"
+      ]
+    },
+    "Batteries.Classes.Order": {
+      "owner": "batteries",
+      "path": "Batteries/Classes/Order.lean",
+      "source_blob": "94909593ac9dff85757ed39b9457da31b8420f3d",
+      "imports": [
+        "Init",
+        "Batteries.Tactic.Basic",
+        "Batteries.Tactic.SeqFocus"
+      ]
+    },
+    "Batteries.CodeAction.Deprecated": {
+      "owner": "batteries",
+      "path": "Batteries/CodeAction/Deprecated.lean",
+      "source_blob": "1cb2ba4a49dd27890007a520eb2437b75bbbb2de",
+      "imports": [
+        "Init",
+        "Lean.Server.CodeActions.Provider"
+      ]
+    },
+    "Batteries.Control.ForInStep.Basic": {
+      "owner": "batteries",
+      "path": "Batteries/Control/ForInStep/Basic.lean",
+      "source_blob": "777dc5a8a6d9e6d01f432b33d1a4116e257e9a6a",
+      "imports": [
+        "Init"
+      ]
+    },
+    "Batteries.Data.Array.Basic": {
+      "owner": "batteries",
+      "path": "Batteries/Data/Array/Basic.lean",
+      "source_blob": "553e88f7fa823f626accbc9e21111c6feb9d8de7",
+      "imports": [
+        "Init",
+        "Batteries.Tactic.Alias",
+        "Batteries.Data.UInt"
+      ]
+    },
+    "Batteries.Data.Array.Merge": {
+      "owner": "batteries",
+      "path": "Batteries/Data/Array/Merge.lean",
+      "source_blob": "50f4e5057262f09ba18aabcde85a7aed34ce0a29",
+      "imports": [
+        "Init"
+      ]
+    },
+    "Batteries.Data.BinomialHeap.Basic": {
+      "owner": "batteries",
+      "path": "Batteries/Data/BinomialHeap/Basic.lean",
+      "source_blob": "7f910aafeff88f8de2c5228bdfea9253c4e06ef7",
+      "imports": [
+        "Init",
+        "Batteries.Classes.Order",
+        "Batteries.Control.ForInStep.Basic"
+      ]
+    },
+    "Batteries.Data.UInt": {
+      "owner": "batteries",
+      "path": "Batteries/Data/UInt.lean",
+      "source_blob": "ffa763371cf47ad2e155ec6712d6020f202b3eb1",
+      "imports": [
+        "Init",
+        "Batteries.Classes.Order"
+      ]
+    },
+    "Batteries.Lean.AttributeExtra": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/AttributeExtra.lean",
+      "source_blob": "82ccf07197a24292a0e79532b935834afef38b7d",
+      "imports": [
+        "Init",
+        "Batteries.Lean.TagAttribute",
+        "Std.Data.HashMap.Basic"
+      ]
+    },
+    "Batteries.Lean.Expr": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/Expr.lean",
+      "source_blob": "554be997081805e4428e1598711e62c0894c75a9",
+      "imports": [
+        "Init",
+        "Lean.Elab.Term",
+        "Lean.Elab.Binders"
+      ]
+    },
+    "Batteries.Lean.HashSet": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/HashSet.lean",
+      "source_blob": "0aaff7244b764c270357c4b2b549f15e0424082f",
+      "imports": [
+        "Init",
+        "Std.Data.HashSet.Basic"
+      ]
+    },
+    "Batteries.Lean.Meta.Basic": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/Meta/Basic.lean",
+      "source_blob": "a242928968c88303295a7974cd080eca723a6b0e",
+      "imports": [
+        "Init",
+        "Lean.Meta.Tactic.Intro",
+        "Lean.Meta.SynthInstance"
+      ]
+    },
+    "Batteries.Lean.Meta.DiscrTree": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/Meta/DiscrTree.lean",
+      "source_blob": "fc6465844b4fe7bb466b0ac6fbebb5c7805e1722",
+      "imports": [
+        "Init",
+        "Lean.Meta.DiscrTree",
+        "Batteries.Data.Array.Merge",
+        "Batteries.Lean.Meta.Expr",
+        "Batteries.Lean.PersistentHashMap"
+      ]
+    },
+    "Batteries.Lean.Meta.Expr": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/Meta/Expr.lean",
+      "source_blob": "a8957f625279c1fa8cacde569c44a1ef00ab17f8",
+      "imports": [
+        "Init",
+        "Lean.Expr"
+      ]
+    },
+    "Batteries.Lean.Meta.Inaccessible": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/Meta/Inaccessible.lean",
+      "source_blob": "cc85e96682ad58a4501d766c943a9d07b743e280",
+      "imports": [
+        "Init",
+        "Lean.Meta.Basic"
+      ]
+    },
+    "Batteries.Lean.Meta.InstantiateMVars": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/Meta/InstantiateMVars.lean",
+      "source_blob": "4cb98b1b98a892b1731cb4cbd2b925ae86aee5c0",
+      "imports": [
+        "Init",
+        "Batteries.Lean.Meta.Basic"
+      ]
+    },
+    "Batteries.Lean.Meta.SavedState": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/Meta/SavedState.lean",
+      "source_blob": "14be5ff1fe5a469092b22baeed276896825ca71a",
+      "imports": [
+        "Init",
+        "Batteries.Lean.Meta.Basic",
+        "Batteries.Lean.MonadBacktrack"
+      ]
+    },
+    "Batteries.Lean.Meta.UnusedNames": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/Meta/UnusedNames.lean",
+      "source_blob": "b63ba356a8dc90149bd6e2b7d0b82da255b208ff",
+      "imports": [
+        "Init",
+        "Lean.LocalContext"
+      ]
+    },
+    "Batteries.Lean.MonadBacktrack": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/MonadBacktrack.lean",
+      "source_blob": "7f45ee21e4b05ba7d649ff0757a2b532c543dd1b",
+      "imports": [
+        "Init",
+        "Lean.Util.MonadBacktrack"
+      ]
+    },
+    "Batteries.Lean.NameMapAttribute": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/NameMapAttribute.lean",
+      "source_blob": "9e2f0b0646dae9f68a7447621c0bb7e679391146",
+      "imports": [
+        "Init",
+        "Lean.Attributes"
+      ]
+    },
+    "Batteries.Lean.PersistentHashMap": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/PersistentHashMap.lean",
+      "source_blob": "17f8a0c9793b2a7be9a80a32dfbc10c447414d30",
+      "imports": [
+        "Init",
+        "Lean.Data.PersistentHashMap"
+      ]
+    },
+    "Batteries.Lean.PersistentHashSet": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/PersistentHashSet.lean",
+      "source_blob": "8418833d2928c407163581929b161fba2178b3e2",
+      "imports": [
+        "Init",
+        "Lean.Data.PersistentHashSet"
+      ]
+    },
+    "Batteries.Lean.Position": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/Position.lean",
+      "source_blob": "1d19c58b841a8b5ee9399a99a7dc7195c93bbe6f",
+      "imports": [
+        "Init",
+        "Lean.Syntax",
+        "Lean.Data.Lsp.Utf16"
+      ]
+    },
+    "Batteries.Lean.Syntax": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/Syntax.lean",
+      "source_blob": "c77d2ac4c05f3f67210ac886dcde61933411eabd",
+      "imports": [
+        "Init",
+        "Lean.Syntax"
+      ]
+    },
+    "Batteries.Lean.TagAttribute": {
+      "owner": "batteries",
+      "path": "Batteries/Lean/TagAttribute.lean",
+      "source_blob": "8d0c828535b0640d92a926c8588c06b4e632e984",
+      "imports": [
+        "Init",
+        "Lean.Attributes"
+      ]
+    },
+    "Batteries.Linter": {
+      "owner": "batteries",
+      "path": "Batteries/Linter.lean",
+      "source_blob": "243cd9742b4c185aba65730c4c14e07fd9978616",
+      "imports": [
+        "Init",
+        "Batteries.Linter.UnreachableTactic",
+        "Batteries.Linter.UnnecessarySeqFocus"
+      ]
+    },
+    "Batteries.Linter.UnnecessarySeqFocus": {
+      "owner": "batteries",
+      "path": "Batteries/Linter/UnnecessarySeqFocus.lean",
+      "source_blob": "f5ae8175c395067f3c1e0a9a96bf3e9240342ce6",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Batteries.Lean.AttributeExtra",
+        "Lean.Linter.Basic"
+      ]
+    },
+    "Batteries.Linter.UnreachableTactic": {
+      "owner": "batteries",
+      "path": "Batteries/Linter/UnreachableTactic.lean",
+      "source_blob": "7291f0186b27f604b3cd1f9d009721b558a9d33c",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Lean.Parser.Syntax",
+        "Init.Try",
+        "Batteries.Tactic.Unreachable",
+        "Lean.Linter.Basic"
+      ]
+    },
+    "Batteries.Logic": {
+      "owner": "batteries",
+      "path": "Batteries/Logic.lean",
+      "source_blob": "9b19aa8cc98740132dd729351050a08bb386474e",
+      "imports": [
+        "Init",
+        "Batteries.Tactic.Alias"
+      ]
+    },
+    "Batteries.Tactic.Alias": {
+      "owner": "batteries",
+      "path": "Batteries/Tactic/Alias.lean",
+      "source_blob": "2ef7bd902bc7035ae4805293ea5485c7aa581ebb",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Lean.Elab.DeclarationRange",
+        "Lean.Compiler.NoncomputableAttr",
+        "Lean.DocString",
+        "Batteries.CodeAction.Deprecated"
+      ]
+    },
+    "Batteries.Tactic.Basic": {
+      "owner": "batteries",
+      "path": "Batteries/Tactic/Basic.lean",
+      "source_blob": "5d528ae1f7c488e4fc1ebc0e37576b8153e453cd",
+      "imports": [
+        "Init",
+        "Lean.Elab.Tactic.ElabTerm",
+        "Batteries.Linter",
+        "Batteries.Tactic.Init",
+        "Batteries.Tactic.SeqFocus",
+        "Batteries.Util.ProofWanted"
+      ]
+    },
+    "Batteries.Tactic.HelpCmd": {
+      "owner": "batteries",
+      "path": "Batteries/Tactic/HelpCmd.lean",
+      "source_blob": "f66040841d732c79c5d325c3581e892d8cc2b90b",
+      "imports": [
+        "Init",
+        "Lean.Elab.Syntax",
+        "Lean.DocString",
+        "Batteries.Util.LibraryNote"
+      ]
+    },
+    "Batteries.Tactic.Init": {
+      "owner": "batteries",
+      "path": "Batteries/Tactic/Init.lean",
+      "source_blob": "c031edbd105d24472d65c3d038e5da9b6ddab76b",
+      "imports": [
+        "Init",
+        "Lean.Elab.Tactic.ElabTerm",
+        "Lean.Meta.MatchUtil"
+      ]
+    },
+    "Batteries.Tactic.Lint": {
+      "owner": "batteries",
+      "path": "Batteries/Tactic/Lint.lean",
+      "source_blob": "5046ce36195a5b2b6f5fc4a9b3a8aba48fb50b03",
+      "imports": [
+        "Init",
+        "Batteries.Tactic.Lint.Basic",
+        "Batteries.Tactic.Lint.Misc",
+        "Batteries.Tactic.Lint.Simp",
+        "Batteries.Tactic.Lint.TypeClass",
+        "Batteries.Tactic.Lint.Frontend"
+      ]
+    },
+    "Batteries.Tactic.Lint.Basic": {
+      "owner": "batteries",
+      "path": "Batteries/Tactic/Lint/Basic.lean",
+      "source_blob": "069be7a2dce4348709fe774fd078d9c3c5c4e506",
+      "imports": [
+        "Init",
+        "Lean.Structure",
+        "Lean.Elab.InfoTree.Main",
+        "Lean.Elab.Exception",
+        "Lean.ExtraModUses"
+      ]
+    },
+    "Batteries.Tactic.Lint.Frontend": {
+      "owner": "batteries",
+      "path": "Batteries/Tactic/Lint/Frontend.lean",
+      "source_blob": "c22cdb258576b0217a819ba616a6587b1487e025",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Batteries.Tactic.Lint.Basic"
+      ]
+    },
+    "Batteries.Tactic.Lint.Misc": {
+      "owner": "batteries",
+      "path": "Batteries/Tactic/Lint/Misc.lean",
+      "source_blob": "240605315812c204b41e2f22b2718769634065dc",
+      "imports": [
+        "Init",
+        "Lean.Util.CollectFVars",
+        "Lean.Util.CollectLevelParams",
+        "Lean.Util.ForEachExpr",
+        "Lean.Meta.Check",
+        "Lean.Meta.Instances",
+        "Lean.Util.Recognizers",
+        "Lean.Linter.Deprecated",
+        "Lean.DocString",
+        "Batteries.Tactic.Lint.Basic"
+      ]
+    },
+    "Batteries.Tactic.Lint.Simp": {
+      "owner": "batteries",
+      "path": "Batteries/Tactic/Lint/Simp.lean",
+      "source_blob": "e09c4bdf3e81a14f1d05ebb37a524bbb80368faf",
+      "imports": [
+        "Init",
+        "Lean.Meta.Tactic.Simp.Main",
+        "Batteries.Tactic.Lint.Basic",
+        "Batteries.Tactic.OpenPrivate",
+        "Batteries.Util.LibraryNote",
+        "Lean.Meta.Tactic.Simp.SimpTheorems"
+      ]
+    },
+    "Batteries.Tactic.Lint.TypeClass": {
+      "owner": "batteries",
+      "path": "Batteries/Tactic/Lint/TypeClass.lean",
+      "source_blob": "d25079f99f97a85a654d3a3e2a8eef49375d6263",
+      "imports": [
+        "Init",
+        "Lean.Meta.Instances",
+        "Batteries.Tactic.Lint.Basic"
+      ]
+    },
+    "Batteries.Tactic.OpenPrivate": {
+      "owner": "batteries",
+      "path": "Batteries/Tactic/OpenPrivate.lean",
+      "source_blob": "cae8e3d2256195c7441271608174bcb5b76d3c41",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Lean.Util.FoldConsts",
+        "Lean.Parser.Module"
+      ]
+    },
+    "Batteries.Tactic.PermuteGoals": {
+      "owner": "batteries",
+      "path": "Batteries/Tactic/PermuteGoals.lean",
+      "source_blob": "c54d27c922d4d88113ebfcb64d4e0fa5478422bc",
+      "imports": [
+        "Init",
+        "Lean.Elab.Tactic.Basic"
+      ]
+    },
+    "Batteries.Tactic.SeqFocus": {
+      "owner": "batteries",
+      "path": "Batteries/Tactic/SeqFocus.lean",
+      "source_blob": "a425a8ad7cb9a8280c0e797090b2a7b347dd8bee",
+      "imports": [
+        "Init",
+        "Lean.Elab.Tactic.Basic"
+      ]
+    },
+    "Batteries.Tactic.Trans": {
+      "owner": "batteries",
+      "path": "Batteries/Tactic/Trans.lean",
+      "source_blob": "75f240f944578d080716a693836952e48e30696d",
+      "imports": [
+        "Init",
+        "Lean.Elab.Tactic.ElabTerm"
+      ]
+    },
+    "Batteries.Tactic.Unreachable": {
+      "owner": "batteries",
+      "path": "Batteries/Tactic/Unreachable.lean",
+      "source_blob": "5105055c128d10c70158f925df1d4c2376d333dd",
+      "imports": [
+        "Init",
+        "Lean.Elab.Tactic.Basic"
+      ]
+    },
+    "Batteries.Util.ExtendedBinder": {
+      "owner": "batteries",
+      "path": "Batteries/Util/ExtendedBinder.lean",
+      "source_blob": "f918c9effb4b1677272f545e0515ae9301354444",
+      "imports": [
+        "Init"
+      ]
+    },
+    "Batteries.Util.LibraryNote": {
+      "owner": "batteries",
+      "path": "Batteries/Util/LibraryNote.lean",
+      "source_blob": "4539971956d58b5a9e4785dd7c3cc364d9ae6875",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command"
+      ]
+    },
+    "Batteries.Util.ProofWanted": {
+      "owner": "batteries",
+      "path": "Batteries/Util/ProofWanted.lean",
+      "source_blob": "0fd54ae27efd64bd5098aa0c44a09505bf051150",
+      "imports": [
+        "Init",
+        "Batteries.Tactic.Lint.Misc",
+        "Lean.Elab.Command",
+        "Lean.Elab.Term",
+        "Lean.Meta.Tactic.TryThis",
+        "Batteries.Lean.Syntax"
+      ]
+    },
+    "ImportGraph.Graph.TransitiveClosure": {
+      "owner": "importGraph",
+      "path": "ImportGraph/Graph/TransitiveClosure.lean",
+      "source_blob": "d2dac54f2eb12588e0da77d9aff9deb8508538a3",
+      "imports": [
+        "Init",
+        "Lean.Data.NameMap.Basic"
+      ]
+    },
+    "ImportGraph.Imports.ImportGraph": {
+      "owner": "importGraph",
+      "path": "ImportGraph/Imports/ImportGraph.lean",
+      "source_blob": "39b05d69ba7494c240cd75b0ea5aeeda258e60ac",
+      "imports": [
+        "Init",
+        "Lean.Environment",
+        "Lean.Data.NameMap.Basic"
+      ]
+    },
+    "ImportGraph.Imports.Redundant": {
+      "owner": "importGraph",
+      "path": "ImportGraph/Imports/Redundant.lean",
+      "source_blob": "7faa004720b314fce1c4130eac4e0e9509039f66",
+      "imports": [
+        "Init",
+        "Lean.Environment",
+        "Lean.Data.NameMap.Basic",
+        "Lean.CoreM",
+        "ImportGraph.Imports.ImportGraph"
+      ]
+    },
+    "ImportGraph.Imports.RequiredModules": {
+      "owner": "importGraph",
+      "path": "ImportGraph/Imports/RequiredModules.lean",
+      "source_blob": "7eaa8035d1d1ea4f116ec634224aacf7f1625602",
+      "imports": [
+        "Init",
+        "Lean.CoreM",
+        "Lean.Data.NameMap.Basic",
+        "Lean.Environment",
+        "ImportGraph.Lean.Environment"
+      ]
+    },
+    "ImportGraph.Lean.Environment": {
+      "owner": "importGraph",
+      "path": "ImportGraph/Lean/Environment.lean",
+      "source_blob": "9ca5123fc456102d02055dbd23f58dbbda69c8c2",
+      "imports": [
+        "Init",
+        "Lean.Environment"
+      ]
+    },
+    "ImportGraph.Tools": {
+      "owner": "importGraph",
+      "path": "ImportGraph/Tools.lean",
+      "source_blob": "35c7f7a6b1e017a76d2303747114695f7932d976",
+      "imports": [
+        "Init",
+        "ImportGraph.Tools.FindHome",
+        "ImportGraph.Tools.ImportDiff",
+        "ImportGraph.Tools.MinImports",
+        "ImportGraph.Tools.RedundantImports"
+      ]
+    },
+    "ImportGraph.Tools.FindHome": {
+      "owner": "importGraph",
+      "path": "ImportGraph/Tools/FindHome.lean",
+      "source_blob": "9b0b04f532b898d0f1758e7e62b7a35d294b2177",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Lean.Widget.UserWidget",
+        "ImportGraph.Imports.RequiredModules",
+        "ImportGraph.Imports.ImportGraph",
+        "ImportGraph.Graph.TransitiveClosure"
+      ]
+    },
+    "ImportGraph.Tools.ImportDiff": {
+      "owner": "importGraph",
+      "path": "ImportGraph/Tools/ImportDiff.lean",
+      "source_blob": "c4756efc414fa6c226b85c870f85a27dc409129e",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Lean.Widget.UserWidget",
+        "ImportGraph.Imports.ImportGraph"
+      ]
+    },
+    "ImportGraph.Tools.MinImports": {
+      "owner": "importGraph",
+      "path": "ImportGraph/Tools/MinImports.lean",
+      "source_blob": "70b220bb8b15f6d089cd74e9a220aab0cbe9b988",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Lean.Widget.UserWidget",
+        "ImportGraph.Imports.RequiredModules",
+        "ImportGraph.Imports.Redundant"
+      ]
+    },
+    "ImportGraph.Tools.RedundantImports": {
+      "owner": "importGraph",
+      "path": "ImportGraph/Tools/RedundantImports.lean",
+      "source_blob": "8902ef928dba2c6277507ccff849edac2123cce0",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Lean.Widget.UserWidget",
+        "ImportGraph.Imports.Redundant"
+      ]
+    },
+    "Mathlib.Data.SProd": {
+      "owner": "mathlib",
+      "path": "Mathlib/Data/SProd.lean",
+      "source_blob": "e69e918107300b51bba4e373c0b2b42e403ff19f",
+      "imports": [
+        "Init",
+        "Mathlib.Tactic.FBinop"
+      ]
+    },
+    "Mathlib.Data.Set.CoeSort": {
+      "owner": "mathlib",
+      "path": "Mathlib/Data/Set/CoeSort.lean",
+      "source_blob": "63cb1599c16d2b83491af12463401ac21a3eb49d",
+      "imports": [
+        "Init",
+        "Mathlib.Data.Set.Defs"
+      ]
+    },
+    "Mathlib.Data.Set.Defs": {
+      "owner": "mathlib",
+      "path": "Mathlib/Data/Set/Defs.lean",
+      "source_blob": "6aa0379aaef8ce78670359dc886ec3a76c6b2400",
+      "imports": [
+        "Init",
+        "Batteries.Tactic.Alias",
+        "Batteries.Util.ExtendedBinder",
+        "Mathlib.Tactic.SetNotationForOrder",
+        "Mathlib.Tactic.ToDual"
+      ]
+    },
+    "Mathlib.Data.Set.Operations": {
+      "owner": "mathlib",
+      "path": "Mathlib/Data/Set/Operations.lean",
+      "source_blob": "61b806b37f6981c31218e23322f948a506595581",
+      "imports": [
+        "Init",
+        "Mathlib.Data.Set.CoeSort",
+        "Mathlib.Data.SProd",
+        "Mathlib.Data.Subtype",
+        "Mathlib.Order.Notation",
+        "Mathlib.Tactic.CrossRefAttribute",
+        "Mathlib.Tactic.Push.Attr",
+        "Mathlib.Tactic.Attr.Register",
+        "Aesop.BuiltinRules",
+        "Aesop.Frontend.Tactic",
+        "Aesop.Main"
+      ]
+    },
+    "Mathlib.Data.String.Defs": {
+      "owner": "mathlib",
+      "path": "Mathlib/Data/String/Defs.lean",
+      "source_blob": "62312b529a0fe33c5d7dd7f1a3c6a8512531f35d",
+      "imports": [
+        "Init",
+        "Mathlib.Init"
+      ]
+    },
+    "Mathlib.Data.Subtype": {
+      "owner": "mathlib",
+      "path": "Mathlib/Data/Subtype.lean",
+      "source_blob": "abce50412ff81611b012543dd09c11ba1309232c",
+      "imports": [
+        "Init",
+        "Mathlib.Logic.Function.Basic",
+        "Mathlib.Tactic.AdaptationNote",
+        "Mathlib.Tactic.Simps.Basic"
+      ]
+    },
+    "Mathlib.Init": {
+      "owner": "mathlib",
+      "path": "Mathlib/Init.lean",
+      "source_blob": "f80c0643d8d9d6441f28d1c1f0a81860a9faac8b",
+      "imports": [
+        "Init",
+        "Lean.Linter.Sets",
+        "Lean.LibrarySuggestions.Default",
+        "Mathlib.Lean.Linter",
+        "Mathlib.Tactic.AdaptationNote",
+        "Mathlib.Tactic.Lemma",
+        "Mathlib.Tactic.Linter.AuxLemma",
+        "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter",
+        "Mathlib.Tactic.Linter.DirectoryDependency",
+        "Mathlib.Tactic.Linter.DocPrime",
+        "Mathlib.Tactic.Linter.DocString",
+        "Mathlib.Tactic.Linter.EmptyLine",
+        "Mathlib.Tactic.Linter.GlobalAttributeIn",
+        "Mathlib.Tactic.Linter.HashCommandLinter",
+        "Mathlib.Tactic.Linter.HaveILetI",
+        "Mathlib.Tactic.Linter.Header",
+        "Mathlib.Tactic.Linter.FlexibleLinter",
+        "Mathlib.Tactic.Linter.Multigoal",
+        "Mathlib.Tactic.Linter.OldObtain",
+        "Mathlib.Tactic.Linter.OverlappingInstances",
+        "Mathlib.Tactic.Linter.PrivateModule",
+        "Mathlib.Tactic.Linter.TacticDocumentation",
+        "Mathlib.Tactic.Linter.UnusedTacticExtension",
+        "Mathlib.Tactic.Linter.UnusedTactic",
+        "Mathlib.Tactic.Linter.UnusedInstancesInType",
+        "Mathlib.Tactic.Linter.Style",
+        "Mathlib.Tactic.Linter.Whitespace",
+        "Mathlib.Tactic.TacticAnalysis.Declarations",
+        "Mathlib.Tactic.TypeStar",
+        "Batteries.Tactic.HelpCmd",
+        "Batteries.Util.ProofWanted",
+        "ImportGraph.Tools",
+        "Mathlib.Tactic.Linter.Lint",
+        "Mathlib.Tactic.MinImports",
+        "Mathlib.Util.CodeActions"
+      ]
+    },
+    "Mathlib.Lean.ContextInfo": {
+      "owner": "mathlib",
+      "path": "Mathlib/Lean/ContextInfo.lean",
+      "source_blob": "417a65ba56dfdaf1173a259378823644e37dede1",
+      "imports": [
+        "Init",
+        "Mathlib.Lean.Elab.Tactic.Meta",
+        "Mathlib.Tactic.Linter.Header"
+      ]
+    },
+    "Mathlib.Lean.Elab.InfoTree": {
+      "owner": "mathlib",
+      "path": "Mathlib/Lean/Elab/InfoTree.lean",
+      "source_blob": "cca33050a3b0e24bdf9d38db681e754bac560240",
+      "imports": [
+        "Init",
+        "Mathlib.Lean.Environment",
+        "Lean.Server.InfoUtils",
+        "Lean.Meta.TryThis",
+        "Batteries.Tactic.Lint.Misc",
+        "Mathlib.Tactic.Linter.Header",
+        "Batteries.Tactic.Lint.Basic",
+        "Lean.Elab.Term.TermElabM"
+      ]
+    },
+    "Mathlib.Lean.Elab.Tactic.Meta": {
+      "owner": "mathlib",
+      "path": "Mathlib/Lean/Elab/Tactic/Meta.lean",
+      "source_blob": "40e28036c7412cecb3913c75f83e9ca2974d9e80",
+      "imports": [
+        "Init",
+        "Lean.Elab.SyntheticMVars",
+        "Mathlib.Tactic.Linter.Header"
+      ]
+    },
+    "Mathlib.Lean.Elab.Term": {
+      "owner": "mathlib",
+      "path": "Mathlib/Lean/Elab/Term.lean",
+      "source_blob": "e76ba684dc817b653119f1234260df29381d9ed1",
+      "imports": [
+        "Init",
+        "Mathlib.Init",
+        "Lean.Elab.Term"
+      ]
+    },
+    "Mathlib.Lean.Environment": {
+      "owner": "mathlib",
+      "path": "Mathlib/Lean/Environment.lean",
+      "source_blob": "5afff12cfbe4587b64e3f91c1d89f4708fdb41d3",
+      "imports": [
+        "Init",
+        "Lean.Environment",
+        "Mathlib.Tactic.Linter.Header"
+      ]
+    },
+    "Mathlib.Lean.Expr.Basic": {
+      "owner": "mathlib",
+      "path": "Mathlib/Lean/Expr/Basic.lean",
+      "source_blob": "0be1b3683d9f16207a4e96dc8bdc61b880424144",
+      "imports": [
+        "Init",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Meta.AppBuilder",
+        "Lean.Meta.Match.MatcherInfo",
+        "Lean.Meta.Transform",
+        "Lean.Structure"
+      ]
+    },
+    "Mathlib.Lean.Linter": {
+      "owner": "mathlib",
+      "path": "Mathlib/Lean/Linter.lean",
+      "source_blob": "639695de86e7880b53915d652a23b2f804977e6e",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Lean.Linter.Basic",
+        "Mathlib.Tactic.Linter.Header"
+      ]
+    },
+    "Mathlib.Lean.Meta.Simp": {
+      "owner": "mathlib",
+      "path": "Mathlib/Lean/Meta/Simp.lean",
+      "source_blob": "211b162736fc901f7a0bc4d33617948c70c8d942",
+      "imports": [
+        "Init",
+        "Mathlib.Init",
+        "Lean.Elab.Tactic.Simp",
+        "Lean.Meta.DiscrTree"
+      ]
+    },
+    "Mathlib.Lean.PrettyPrinter.Delaborator": {
+      "owner": "mathlib",
+      "path": "Mathlib/Lean/PrettyPrinter/Delaborator.lean",
+      "source_blob": "dc24edb67b1598fc67f4dd415f19f210e7fa3927",
+      "imports": [
+        "Init",
+        "Mathlib.Init",
+        "Lean.PrettyPrinter.Delaborator.Basic"
+      ]
+    },
+    "Mathlib.Logic.Basic": {
+      "owner": "mathlib",
+      "path": "Mathlib/Logic/Basic.lean",
+      "source_blob": "25b21d2024a9ec3f396e80fc9642b4ad53563558",
+      "imports": [
+        "Init",
+        "Mathlib.Lean.Meta.Simp",
+        "Batteries.Logic",
+        "Batteries.Util.LibraryNote",
+        "Mathlib.Tactic.Attr.Register"
+      ]
+    },
+    "Mathlib.Logic.ExistsUnique": {
+      "owner": "mathlib",
+      "path": "Mathlib/Logic/ExistsUnique.lean",
+      "source_blob": "38390ccddabb67867daf1e607b9c7bc473757d81",
+      "imports": [
+        "Init",
+        "Mathlib.Init"
+      ]
+    },
+    "Mathlib.Logic.Function.Basic": {
+      "owner": "mathlib",
+      "path": "Mathlib/Logic/Function/Basic.lean",
+      "source_blob": "55aa858a0fb15eabfbe4df19f7808cc0a39374c3",
+      "imports": [
+        "Init",
+        "Mathlib.Data.Set.Defs",
+        "Mathlib.Logic.Basic",
+        "Mathlib.Logic.Function.Defs",
+        "Mathlib.Logic.ExistsUnique",
+        "Mathlib.Logic.Nonempty",
+        "Mathlib.Logic.Nontrivial.Defs",
+        "Batteries.Tactic.Init",
+        "Mathlib.Order.Defs.Unbundled",
+        "Mathlib.Tactic.Attr.Register"
+      ]
+    },
+    "Mathlib.Logic.Function.Defs": {
+      "owner": "mathlib",
+      "path": "Mathlib/Logic/Function/Defs.lean",
+      "source_blob": "4d7d04b3821653931fd3e74b9aeb14d857fdb839",
+      "imports": [
+        "Init",
+        "Mathlib.Init",
+        "Mathlib.Tactic.Attr.Register"
+      ]
+    },
+    "Mathlib.Logic.Nonempty": {
+      "owner": "mathlib",
+      "path": "Mathlib/Logic/Nonempty.lean",
+      "source_blob": "84389a535001b9182a8281be6e57b0b247ca8e40",
+      "imports": [
+        "Init",
+        "Mathlib.Init"
+      ]
+    },
+    "Mathlib.Logic.Nontrivial.Defs": {
+      "owner": "mathlib",
+      "path": "Mathlib/Logic/Nontrivial/Defs.lean",
+      "source_blob": "a5ff722873525576189c55422990145d0f816c07",
+      "imports": [
+        "Init",
+        "Mathlib.Tactic.Push.Attr"
+      ]
+    },
+    "Mathlib.Order.Defs.Unbundled": {
+      "owner": "mathlib",
+      "path": "Mathlib/Order/Defs/Unbundled.lean",
+      "source_blob": "6515efb649d119dcb51b040a95fabd8ff87e9020",
+      "imports": [
+        "Init",
+        "Mathlib.Data.Set.Defs",
+        "Batteries.Tactic.Alias",
+        "Mathlib.Tactic.ExtendDoc",
+        "Mathlib.Tactic.ToDual"
+      ]
+    },
+    "Mathlib.Order.Notation": {
+      "owner": "mathlib",
+      "path": "Mathlib/Order/Notation.lean",
+      "source_blob": "f63f62501b3d163345af8737bc2e316a12337ce0",
+      "imports": [
+        "Init",
+        "Qq",
+        "Mathlib.Lean.PrettyPrinter.Delaborator",
+        "Mathlib.Tactic.Simps.NotationClass",
+        "Mathlib.Tactic.ToDual",
+        "Lean.PrettyPrinter.Delaborator.Builtins"
+      ]
+    },
+    "Mathlib.Order.SetNotation": {
+      "owner": "mathlib",
+      "path": "Mathlib/Order/SetNotation.lean",
+      "source_blob": "7704edbb335989410bd491805f6bbad58a10a1a4",
+      "imports": [
+        "Init",
+        "Mathlib.Data.Set.Operations",
+        "Mathlib.Util.Notation3"
+      ]
+    },
+    "Mathlib.Tactic.AdaptationNote": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/AdaptationNote.lean",
+      "source_blob": "dc0631f07d66e741a1237a445c425c45f731ff2f",
+      "imports": [
+        "Init",
+        "Lean.Meta.Tactic.TryThis",
+        "Mathlib.Tactic.Linter.Header"
+      ]
+    },
+    "Mathlib.Tactic.Attr.Register": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Attr/Register.lean",
+      "source_blob": "398d3ac0d58735663789a338f83042db4567db22",
+      "imports": [
+        "Init",
+        "Mathlib.Init",
+        "Lean.LabelAttribute",
+        "Lean.Meta.Tactic.Simp"
+      ]
+    },
+    "Mathlib.Tactic.CrossRefAttribute": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/CrossRefAttribute.lean",
+      "source_blob": "699b1acad9a119ad6e11905a1336ebe2f4ad5c9a",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Mathlib.Init"
+      ]
+    },
+    "Mathlib.Tactic.DeclarationNames": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/DeclarationNames.lean",
+      "source_blob": "fa574b2d2735122c10a98bfa9de31242a604b89e",
+      "imports": [
+        "Init",
+        "Lean.DeclarationRange",
+        "Lean.ResolveName",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Message"
+      ]
+    },
+    "Mathlib.Tactic.Eqns": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Eqns.lean",
+      "source_blob": "c3818eeba945b4a39093984b386309a4109886ae",
+      "imports": [
+        "Init",
+        "Mathlib.Init",
+        "Lean.Meta.Eqns",
+        "Batteries.Lean.NameMapAttribute",
+        "Lean.Elab.Exception",
+        "Lean.Elab.InfoTree.Main"
+      ]
+    },
+    "Mathlib.Tactic.ExtendDoc": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/ExtendDoc.lean",
+      "source_blob": "fe914e16c5021f15a325f2da2e9101a97c1c6641",
+      "imports": [
+        "Init",
+        "Mathlib.Init",
+        "Lean.DocString"
+      ]
+    },
+    "Mathlib.Tactic.ExtractGoal": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/ExtractGoal.lean",
+      "source_blob": "61ef9126fd0c7b8d66dbb24748cab44c96510c68",
+      "imports": [
+        "Init",
+        "Lean.Elab.Term",
+        "Lean.Elab.Tactic.ElabTerm",
+        "Lean.Meta.Tactic.Cleanup",
+        "Lean.PrettyPrinter",
+        "Batteries.Lean.Meta.Inaccessible",
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.MinImports"
+      ]
+    },
+    "Mathlib.Tactic.FBinop": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/FBinop.lean",
+      "source_blob": "efec4aa82ef5694b8ba63ba29f41995a952e98e2",
+      "imports": [
+        "Init",
+        "Lean.Elab.App",
+        "Lean.Elab.BuiltinNotation",
+        "Mathlib.Tactic.ToExpr"
+      ]
+    },
+    "Mathlib.Tactic.Lemma": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Lemma.lean",
+      "source_blob": "d4c77282396fb15feed3b102641a304616825c11",
+      "imports": [
+        "Init",
+        "Mathlib.Tactic.Linter.Header"
+      ]
+    },
+    "Mathlib.Tactic.Linter.AuxLemma": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/AuxLemma.lean",
+      "source_blob": "964759aa94aae7f2de2a3218b2c226de6e5baa41",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header"
+      ]
+    },
+    "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/DeprecatedSyntaxLinter.lean",
+      "source_blob": "aad82013bae39a6b4a1e544c9fe88241c90e31ac",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ]
+    },
+    "Mathlib.Tactic.Linter.DirectoryDependency": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/DirectoryDependency.lean",
+      "source_blob": "9e9bd3ca160442a854269f59ec6cfcbfcf876abe",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Lean.Elab.ParseImportsFast",
+        "Lean.Linter.Basic",
+        "Lean.Elab.AssertExists",
+        "Lean.Message"
+      ]
+    },
+    "Mathlib.Tactic.Linter.DocPrime": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/DocPrime.lean",
+      "source_blob": "0e1368dca7c9c6750830efd9c625a2a9bb51eca4",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ]
+    },
+    "Mathlib.Tactic.Linter.DocString": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/DocString.lean",
+      "source_blob": "2fcbff3dfc4ddb6ba27ea6ad587ade407e180089",
+      "imports": [
+        "Init",
+        "Mathlib.Tactic.Linter.Header",
+        "Std.Data.Iterators.Combinators.Zip",
+        "Lean.Parser.Command",
+        "Std.Data.Iterators.Producers.Range"
+      ]
+    },
+    "Mathlib.Tactic.Linter.EmptyLine": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/EmptyLine.lean",
+      "source_blob": "2a927a380c2a544e841ac9c0c642f59ed5092744",
+      "imports": [
+        "Init",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ]
+    },
+    "Mathlib.Tactic.Linter.FlexibleLinter": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/FlexibleLinter.lean",
+      "source_blob": "87635d731ab53287f1b689fb80d2881c2c82adbd",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Lean.Elab.Tactic.Simp",
+        "Lean.Meta.Tactic.TryThis",
+        "Lean.Server.InfoUtils",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Term"
+      ]
+    },
+    "Mathlib.Tactic.Linter.GlobalAttributeIn": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/GlobalAttributeIn.lean",
+      "source_blob": "8faef6df8cc745a077fc3d2cc6ac6f176bb12585",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Message"
+      ]
+    },
+    "Mathlib.Tactic.Linter.HashCommandLinter": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/HashCommandLinter.lean",
+      "source_blob": "fab26473aa53a63f743b149699f558af44b85c34",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command"
+      ]
+    },
+    "Mathlib.Tactic.Linter.HaveILetI": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/HaveILetI.lean",
+      "source_blob": "91f579fa41c4fecff29a11da83cd7c1d9138e1e6",
+      "imports": [
+        "Init",
+        "Lean.Meta.Hint",
+        "Mathlib.Tactic.Linter.Header"
+      ]
+    },
+    "Mathlib.Tactic.Linter.Header": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/Header.lean",
+      "source_blob": "cf0a040112910e344c19487d5c229f7ada9b7952",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Lean.Elab.ParseImportsFast",
+        "Std.Sync.Mutex",
+        "Lean.Parser.Module",
+        "Mathlib.Tactic.Linter.DirectoryDependency"
+      ]
+    },
+    "Mathlib.Tactic.Linter.Lint": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/Lint.lean",
+      "source_blob": "b46f67dd8ccc4a36e77f0426966cdbd2ac155f0b",
+      "imports": [
+        "Init",
+        "Batteries.Tactic.Lint",
+        "Lean.Linter.Deprecated",
+        "Mathlib.Tactic.DeclarationNames"
+      ]
+    },
+    "Mathlib.Tactic.Linter.Multigoal": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/Multigoal.lean",
+      "source_blob": "48f8bf73adc9ff0d87e12db3d8eb87562a9e7bab",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Term"
+      ]
+    },
+    "Mathlib.Tactic.Linter.OldObtain": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/OldObtain.lean",
+      "source_blob": "f70f2da1a9fedaf36a70efb561305b343cd14be9",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Message"
+      ]
+    },
+    "Mathlib.Tactic.Linter.OverlappingInstances": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/OverlappingInstances.lean",
+      "source_blob": "4bfd16a8ee01df50bfb716eb02162bcc13587726",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Mathlib.Lean.ContextInfo",
+        "Batteries.Lean.Position",
+        "Mathlib.Tactic.Linter.UnusedInstancesInType"
+      ]
+    },
+    "Mathlib.Tactic.Linter.PrivateModule": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/PrivateModule.lean",
+      "source_blob": "bf5a2aa6a32502618fcafc66ea7472ba82a4d725",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Lean.Environment",
+        "Mathlib.Tactic.Linter.Header"
+      ]
+    },
+    "Mathlib.Tactic.Linter.Style": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/Style.lean",
+      "source_blob": "fdf363f002d7df0e713a886af5d75fb99c278a64",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Lean.Server.InfoUtils",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Parser.Command",
+        "Mathlib.Tactic.DeclarationNames",
+        "Batteries.Tactic.Lint.Basic"
+      ]
+    },
+    "Mathlib.Tactic.Linter.TacticDocumentation": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/TacticDocumentation.lean",
+      "source_blob": "bd0874afb9d4806bc91940e534088136297f254e",
+      "imports": [
+        "Init",
+        "Lean.Elab.Tactic.Doc",
+        "Lean.Parser.Tactic.Doc",
+        "Mathlib.Tactic.Linter.Header",
+        "Batteries.Tactic.Lint.Basic"
+      ]
+    },
+    "Mathlib.Tactic.Linter.UnusedInstancesInType": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/UnusedInstancesInType.lean",
+      "source_blob": "4a6ec648aff16806dff16b2f355a9c18be06a417",
+      "imports": [
+        "Init",
+        "Mathlib.Lean.Expr.Basic",
+        "Mathlib.Lean.Environment",
+        "Mathlib.Lean.Elab.InfoTree",
+        "Lean.Linter.Basic",
+        "Mathlib.Tactic.Linter.Header",
+        "Batteries.Tactic.Lint.Basic",
+        "Batteries.Tactic.Lint.Misc"
+      ]
+    },
+    "Mathlib.Tactic.Linter.UnusedTactic": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/UnusedTactic.lean",
+      "source_blob": "b2a8fad95429b89650c4567fd5868a41830efbab",
+      "imports": [
+        "Init",
+        "Lean.Server.InfoUtils",
+        "Mathlib.Tactic.Linter.Header",
+        "Batteries.Tactic.Unreachable",
+        "Lean.Parser.Syntax",
+        "Mathlib.Tactic.Linter.UnusedTacticExtension"
+      ]
+    },
+    "Mathlib.Tactic.Linter.UnusedTacticExtension": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/UnusedTacticExtension.lean",
+      "source_blob": "364c00bbb849aabf99e6b1bc304d4d125bbf1426",
+      "imports": [
+        "Init",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Exception"
+      ]
+    },
+    "Mathlib.Tactic.Linter.Whitespace": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Linter/Whitespace.lean",
+      "source_blob": "0ba87d4e2b148f3877d077f5ad739058f698f1ec",
+      "imports": [
+        "Init",
+        "Mathlib.Tactic.Linter.Header"
+      ]
+    },
+    "Mathlib.Tactic.MinImports": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/MinImports.lean",
+      "source_blob": "96d4e88a0a62a2afceae3a4aaa2d95bb6a95144a",
+      "imports": [
+        "Init",
+        "Lean.Elab.DefView",
+        "Lean.Util.CollectAxioms",
+        "ImportGraph.Imports.Redundant",
+        "ImportGraph.Imports.RequiredModules",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Elab.DeclModifiers"
+      ]
+    },
+    "Mathlib.Tactic.Push.Attr": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Push/Attr.lean",
+      "source_blob": "76a433900c3cf4360611babde1dd3c5332fde3b8",
+      "imports": [
+        "Init",
+        "Mathlib.Init",
+        "Lean.Meta.Tactic.Simp"
+      ]
+    },
+    "Mathlib.Tactic.ScopedNS": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/ScopedNS.lean",
+      "source_blob": "3131962483678e9d95c1751ab1f38a4240162e65",
+      "imports": [
+        "Init",
+        "Mathlib.Util.WithWeakNamespace"
+      ]
+    },
+    "Mathlib.Tactic.SetNotationForOrder": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/SetNotationForOrder.lean",
+      "source_blob": "48c149854bc08b69990e9c953bf414cc1a31e397",
+      "imports": [
+        "Init",
+        "Batteries.Lean.NameMapAttribute",
+        "Lean.Elab.App",
+        "Mathlib.Lean.PrettyPrinter.Delaborator",
+        "Mathlib.Tactic.Translate.GuessName",
+        "Mathlib.Util.AddRelatedDecl"
+      ]
+    },
+    "Mathlib.Tactic.Simps.Basic": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Simps/Basic.lean",
+      "source_blob": "88d658e5cd308417ff55b9b8eecb131c83972c2e",
+      "imports": [
+        "Init",
+        "Lean.Elab.Tactic.Simp",
+        "Lean.Elab.App",
+        "Lean.Elab.ConfigEval",
+        "Mathlib.Lean.Expr.Basic",
+        "Mathlib.Util.AddRelatedDecl",
+        "Mathlib.Tactic.Simps.NotationClass",
+        "Mathlib.Tactic.Translate.Attributes"
+      ]
+    },
+    "Mathlib.Tactic.Simps.NotationClass": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Simps/NotationClass.lean",
+      "source_blob": "a9141a5f50f1272082d9f961783dc3ca01c69533",
+      "imports": [
+        "Init",
+        "Mathlib.Init",
+        "Lean.Elab.Exception",
+        "Batteries.Lean.NameMapAttribute"
+      ]
+    },
+    "Mathlib.Tactic.TacticAnalysis": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/TacticAnalysis.lean",
+      "source_blob": "500c78dc92e34d6b1abe62c938a21737ee959047",
+      "imports": [
+        "Init",
+        "Lean.Util.Heartbeats",
+        "Lean.Server.InfoUtils",
+        "Mathlib.Lean.Elab.Tactic.Meta",
+        "Lean.Compiler.IR.CompilerM",
+        "Lean.Elab.Command",
+        "Mathlib.Lean.ContextInfo"
+      ]
+    },
+    "Mathlib.Tactic.TacticAnalysis.Declarations": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/TacticAnalysis/Declarations.lean",
+      "source_blob": "16e41e534055f6522c9d94fcb822c05d7ecf12b5",
+      "imports": [
+        "Init",
+        "Mathlib.Tactic.TacticAnalysis",
+        "Lean.Elab.Command",
+        "Mathlib.Lean.Elab.InfoTree",
+        "Lean.Meta.Tactic.TryThis",
+        "Mathlib.Tactic.ExtractGoal",
+        "Mathlib.Util.ParseCommand"
+      ]
+    },
+    "Mathlib.Tactic.ToDual": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/ToDual.lean",
+      "source_blob": "f4c84763a825d9d3569842373a6a42edd8ffa94a",
+      "imports": [
+        "Init",
+        "Init.Core",
+        "Mathlib.Tactic.Translate.ToDual"
+      ]
+    },
+    "Mathlib.Tactic.ToExpr": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/ToExpr.lean",
+      "source_blob": "2f2b6a339bcb45e9c1af94b4d5ff58a98bc674e3",
+      "imports": [
+        "Init",
+        "Mathlib.Init"
+      ]
+    },
+    "Mathlib.Tactic.Translate.Attributes": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Translate/Attributes.lean",
+      "source_blob": "292fc8123b28974943900f39b3ba086fcedc6f44",
+      "imports": [
+        "Init",
+        "Mathlib.Init"
+      ]
+    },
+    "Mathlib.Tactic.Translate.Core": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Translate/Core.lean",
+      "source_blob": "aedaa43e71627b0bd26bc08bbe09668ce9dd7531",
+      "imports": [
+        "Init",
+        "Lean.Compiler.NoncomputableAttr",
+        "Lean.Elab.App",
+        "Lean.Meta.Tactic.Ext",
+        "Lean.Meta.Tactic.Rfl",
+        "Lean.Meta.Tactic.Symm",
+        "Lean.Meta.CoeAttr",
+        "Mathlib.Lean.Meta.Simp",
+        "Batteries.Lean.NameMapAttribute",
+        "Batteries.Tactic.Alias",
+        "Batteries.Tactic.Trans",
+        "Mathlib.Tactic.Eqns",
+        "Mathlib.Tactic.Translate.Attributes",
+        "Mathlib.Tactic.Translate.GuessName",
+        "Mathlib.Tactic.Translate.Reorder",
+        "Mathlib.Tactic.Translate.UnfoldBoundary"
+      ]
+    },
+    "Mathlib.Tactic.Translate.GuessName": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Translate/GuessName.lean",
+      "source_blob": "5f466e2572a47d0aad36d629d40d6f2dc819d369",
+      "imports": [
+        "Init",
+        "Std.Data.TreeMap.Basic",
+        "Mathlib.Data.String.Defs",
+        "Mathlib.Init"
+      ]
+    },
+    "Mathlib.Tactic.Translate.Reorder": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Translate/Reorder.lean",
+      "source_blob": "185afe8d94720a2f21e2e0847be0ad2aa9b09475",
+      "imports": [
+        "Init",
+        "Mathlib.Init"
+      ]
+    },
+    "Mathlib.Tactic.Translate.TagUnfoldBoundary": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Translate/TagUnfoldBoundary.lean",
+      "source_blob": "17ce76d5153440f58e9f87ddbc8d95bfe39ffcae",
+      "imports": [
+        "Init",
+        "Mathlib.Tactic.Translate.Core"
+      ]
+    },
+    "Mathlib.Tactic.Translate.ToDual": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Translate/ToDual.lean",
+      "source_blob": "39f34ddc4893c3a3f8cd93fbcfa1839eb7eba7c3",
+      "imports": [
+        "Init",
+        "Mathlib.Tactic.Translate.TagUnfoldBoundary"
+      ]
+    },
+    "Mathlib.Tactic.Translate.UnfoldBoundary": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/Translate/UnfoldBoundary.lean",
+      "source_blob": "8060ca80a7d736f20b65e6c736a3a7f74e567b2a",
+      "imports": [
+        "Init",
+        "Lean.Meta.Tactic.Delta",
+        "Mathlib.Init",
+        "Lean.Meta.Tactic.Simp"
+      ]
+    },
+    "Mathlib.Tactic.TypeStar": {
+      "owner": "mathlib",
+      "path": "Mathlib/Tactic/TypeStar.lean",
+      "source_blob": "9ad0340489994df097c9e41a6636511233b7becf",
+      "imports": [
+        "Init",
+        "Mathlib.Tactic.Linter.Header"
+      ]
+    },
+    "Mathlib.Util.AddRelatedDecl": {
+      "owner": "mathlib",
+      "path": "Mathlib/Util/AddRelatedDecl.lean",
+      "source_blob": "0f07b618931dfce1468b894748f43dbb126cea9e",
+      "imports": [
+        "Init",
+        "Mathlib.Init",
+        "Lean.Elab.DeclarationRange",
+        "Lean.Linter.TacticTypeCheck"
+      ]
+    },
+    "Mathlib.Util.CodeActions": {
+      "owner": "mathlib",
+      "path": "Mathlib/Util/CodeActions.lean",
+      "source_blob": "5ce386109c0a07f63878b673fa71fe900d27bebb",
+      "imports": [
+        "Init",
+        "Mathlib.Util.CodeActions.BinderPlicity"
+      ]
+    },
+    "Mathlib.Util.CodeActions.BinderPlicity": {
+      "owner": "mathlib",
+      "path": "Mathlib/Util/CodeActions/BinderPlicity.lean",
+      "source_blob": "1a7883d36f89192af6d4d5081d9c3e9a8c1e4479",
+      "imports": [
+        "Init",
+        "Mathlib.Tactic.Linter.Header",
+        "Lean.Server.CodeActions.Basic"
+      ]
+    },
+    "Mathlib.Util.Notation3": {
+      "owner": "mathlib",
+      "path": "Mathlib/Util/Notation3.lean",
+      "source_blob": "4f967ae8a7477ad78bdd20d928d7af3f6219184b",
+      "imports": [
+        "Init",
+        "Lean.Elab.MacroArgUtil",
+        "Lean.PrettyPrinter.Delaborator",
+        "Mathlib.Lean.PrettyPrinter.Delaborator",
+        "Batteries.Lean.Syntax",
+        "Lean.PrettyPrinter.Delaborator.Builtins",
+        "Batteries.Linter.UnreachableTactic",
+        "Batteries.Util.ExtendedBinder",
+        "Lean.Elab.AuxDef",
+        "Mathlib.Lean.Elab.Term",
+        "Mathlib.Tactic.ScopedNS"
+      ]
+    },
+    "Mathlib.Util.ParseCommand": {
+      "owner": "mathlib",
+      "path": "Mathlib/Util/ParseCommand.lean",
+      "source_blob": "3feb0438ac9028c3c5cc04237782db63e93e373b",
+      "imports": [
+        "Init",
+        "Lean.Elab.Command",
+        "Mathlib.Tactic.Linter.Header"
+      ]
+    },
+    "Mathlib.Util.WithWeakNamespace": {
+      "owner": "mathlib",
+      "path": "Mathlib/Util/WithWeakNamespace.lean",
+      "source_blob": "e00c00ef521060f8d8780983000cd1c50fd933f9",
+      "imports": [
+        "Init",
+        "Mathlib.Init"
+      ]
+    },
+    "Qq": {
+      "owner": "Qq",
+      "path": "Qq.lean",
+      "source_blob": "e76fee57ba9b2bfb14ba2709cd788aec8a5e2dfd",
+      "imports": [
+        "Init",
+        "Qq.Macro",
+        "Qq.Delab",
+        "Qq.MetaM",
+        "Qq.Simp",
+        "Qq.Match",
+        "Qq.AssertInstancesCommute",
+        "Qq.Commands"
+      ]
+    },
+    "Qq.AssertInstancesCommute": {
+      "owner": "Qq",
+      "path": "Qq/AssertInstancesCommute.lean",
+      "source_blob": "25212d19c86424a4670f66ba9e8e4926bbf1a3f8",
+      "imports": [
+        "Init",
+        "Qq.MetaM"
+      ]
+    },
+    "Qq.Commands": {
+      "owner": "Qq",
+      "path": "Qq/Commands.lean",
+      "source_blob": "893b511bb02ba627311047e9fda778725598009c",
+      "imports": [
+        "Init",
+        "Qq.Macro",
+        "Lean.Meta.Eval"
+      ]
+    },
+    "Qq.Delab": {
+      "owner": "Qq",
+      "path": "Qq/Delab.lean",
+      "source_blob": "8f9c24b2c95aa76691ce27d57bc5cf49881a7251",
+      "imports": [
+        "Init",
+        "Qq.Macro",
+        "Qq.Typ"
+      ]
+    },
+    "Qq.ForLean.Do": {
+      "owner": "Qq",
+      "path": "Qq/ForLean/Do.lean",
+      "source_blob": "40503606a22b64e26f116203ea44199db6119028",
+      "imports": [
+        "Init",
+        "Lean.Elab.Do.Legacy"
+      ]
+    },
+    "Qq.ForLean.ReduceEval": {
+      "owner": "Qq",
+      "path": "Qq/ForLean/ReduceEval.lean",
+      "source_blob": "8e7d846413d4d42b6d66e239fdf3d32315a6a31b",
+      "imports": [
+        "Init",
+        "Lean.Meta.ReduceEval"
+      ]
+    },
+    "Qq.ForLean.ToExpr": {
+      "owner": "Qq",
+      "path": "Qq/ForLean/ToExpr.lean",
+      "source_blob": "6396d46178cc9ac32cbd7e8e50470968aa40fd91",
+      "imports": [
+        "Init",
+        "Lean.ToExpr"
+      ]
+    },
+    "Qq.Macro": {
+      "owner": "Qq",
+      "path": "Qq/Macro.lean",
+      "source_blob": "80dd26726f6355f44af9535c64e12a255ff5f39e",
+      "imports": [
+        "Init",
+        "Qq.ForLean.ReduceEval",
+        "Qq.ForLean.ToExpr",
+        "Qq.Typ",
+        "Lean.Meta.CollectFVars",
+        "Lean.Elab.SyntheticMVars"
+      ]
+    },
+    "Qq.Match": {
+      "owner": "Qq",
+      "path": "Qq/Match.lean",
+      "source_blob": "5282c3d9163e2bea7f38434eb7519de759ac252d",
+      "imports": [
+        "Init",
+        "Qq.ForLean.Do",
+        "Qq.SortLocalDecls",
+        "Qq.MatchImpl"
+      ]
+    },
+    "Qq.MatchImpl": {
+      "owner": "Qq",
+      "path": "Qq/MatchImpl.lean",
+      "source_blob": "98a9e9a19a9524cfaa8133728e0f37ab0d83052d",
+      "imports": [
+        "Init",
+        "Qq.MetaM"
+      ]
+    },
+    "Qq.MetaM": {
+      "owner": "Qq",
+      "path": "Qq/MetaM.lean",
+      "source_blob": "4ddee37c642fe505c18ce7f18904b7ad7b07bf4f",
+      "imports": [
+        "Init",
+        "Qq.Delab",
+        "Lean.Meta.SynthInstance",
+        "Lean.Elab.Term.TermElabM"
+      ]
+    },
+    "Qq.Simp": {
+      "owner": "Qq",
+      "path": "Qq/Simp.lean",
+      "source_blob": "5600aa303a683d4a0d3204f7db629abc28dda878",
+      "imports": [
+        "Init",
+        "Qq.MetaM",
+        "Lean.Meta.Tactic.Simp.Types"
+      ]
+    },
+    "Qq.SortLocalDecls": {
+      "owner": "Qq",
+      "path": "Qq/SortLocalDecls.lean",
+      "source_blob": "d719b4c8cdafa77f9a6981d0c0246b792dc119c9",
+      "imports": [
+        "Init",
+        "Lean.Meta.Basic"
+      ]
+    },
+    "Qq.Typ": {
+      "owner": "Qq",
+      "path": "Qq/Typ.lean",
+      "source_blob": "bddb912947dd12ea055b9f71a336219cbe992d31",
+      "imports": [
+        "Init",
+        "Lean.Meta.Check"
+      ]
+    }
+  }
+}
