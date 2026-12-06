@@ -1,11 +1,13 @@
-import LanglandsAssembly.SoftATierGrandRHClosure
+import LanglandsAssembly.GrandRHEquivalences
+import LanglandsAssembly.PotentiallyATierableGrandRHClosure
 
 /-!
 # Strict parameterized Grand-RH consequence interface
 
-This module replaces selected Soft-A wrappers with theorem roots whose
-nonstandard inputs are explicit arguments.  It deliberately exports no
-selected endpoint inhabitant and no copied project axiom.
+This module reconstructs the structural consequence record directly from the
+lower generic equivalence and Dedekind-transfer theorems.  It imports no
+`SoftATier...` implementation module, exports no selected endpoint inhabitant,
+and keeps every nonstandard mathematical input explicit.
 -/
 
 set_option autoImplicit false
@@ -16,18 +18,34 @@ namespace LanglandsAssembly.NativeImports
 open ATierGrandRHStructural
 open PotentiallyATierableGrandRHClosure
 
-/-- The consequence record exported by the existing formal construction. -/
-abbrev GrandRHFormalProperties
-    (A : IdentityPackage) (F : LanglandsFamily) :=
-  SoftATierGrandRHClosure.FormalProperties A F
+/-- The family-level formal properties exported once Grand-RH-plus is supplied. -/
+structure GrandRHFormalProperties
+    (A : IdentityPackage) (F : LanglandsFamily) where
+  grandRHPlus : GRAND_RH_PLUS F
+  allSlopeQQRH : FamilyAllSlopeQQRH F
+  cofinalSlopeQQRH : FamilyCofinalSlopeQQRH F
+  cayleyZeroLoss : FamilyCayleyZeroLoss A F
+  cayleySaturation : FamilyCayleySaturation A F
+  cayleyUnitEnergyPreservation :
+    FamilyCayleyUnitEnergyPreservation A F
 
 /-- Grand-RH-plus supplies every registered structural family consequence.
 The Grand-RH proof remains an explicit argument. -/
 theorem GRAND_RH_FORMAL_PROPERTIES
     (A : IdentityPackage) {F : LanglandsFamily}
     (hGrand : GRAND_RH_PLUS F) :
-    GrandRHFormalProperties A F :=
-  SoftATierGrandRHClosure.formalPropertiesOfGrandRHPlus A hGrand
+    GrandRHFormalProperties A F where
+  grandRHPlus := hGrand
+  allSlopeQQRH :=
+    (GRAND_RH_PLUS_iff_familyAllSlopeQQRH A F).mp hGrand
+  cofinalSlopeQQRH :=
+    (GRAND_RH_PLUS_iff_familyCofinalSlopeQQRH A F).mp hGrand
+  cayleyZeroLoss :=
+    (GRAND_RH_PLUS_iff_familyCayleyZeroLoss A F).mp hGrand
+  cayleySaturation :=
+    (GRAND_RH_PLUS_iff_familyCayleySaturation A F).mp hGrand
+  cayleyUnitEnergyPreservation :=
+    (GRAND_RH_PLUS_iff_familyCayleyUnitEnergyPreservation A F).mp hGrand
 
 /-- An explicit positive Dedekind-transfer package and an explicit Dedekind-RH
 proof supply the same consequence record. -/
@@ -36,7 +54,8 @@ theorem DEDEKIND_TO_GRAND_RH_FORMAL_PROPERTIES
     (C : ConditionalClosureConditions A)
     (hDedekind : DEDEKIND_RH C.dedekindFamily) :
     GrandRHFormalProperties A C.langlandsFamily :=
-  SoftATierGrandRHClosure.formalPropertiesOfConditions C hDedekind
+  GRAND_RH_FORMAL_PROPERTIES A
+    (DEDEKIND_RH_TO_GRAND_RH_PLUS_OF_CONDITIONS C hDedekind)
 
 /-- Strict conditional Grand-RH root.  No selected Dedekind inhabitant is
 hidden in the declaration. -/
