@@ -4,7 +4,7 @@
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "attack-on-zeta",
-  "scope": "STATEMENT_FIRST_B_TIER_PACKET",
+  "scope": "B_TIER_FOUNDATION_WITH_PREPARED_CONDITIONAL_LEAN_SPINE",
   "source_dependencies_inspected_at": "f66a5798fbeae07e548db84a3edd30011e779347",
   "theorem": {
     "name": "ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION",
@@ -27,9 +27,11 @@
       "For m>=1, rho_(J,m) = L_J + (64/63)*2^(-J)*b_(J,m)^T*B_(J,m)^(-1)*b_(J,m)."
     ],
     "mathematical_status": "B_TIER_PROOF_IN_PACKET",
-    "lean_status": "NOT_IMPLEMENTED",
+    "lean_status": "PREPARED_CONDITIONAL_SOURCE",
     "native_status": "NOT_SUBMITTED",
-    "final_certification": false
+    "final_certification": false,
+    "lean_signature": "(M : EulerMomentModel) (D : MomentToDeterminantBridge) (C : MomentToChebyshevBridge) : EulerHankelVariational ∧ PositiveApproximation",
+    "unconditional_lean_bridge_construction_complete": false
   },
   "finite_certificate": {
     "name": "ZETA7_EULER_HANKEL_FINITE_DENOMINATOR_EXCLUSION",
@@ -37,7 +39,7 @@
     "integer_test": "64*B*q_(J,m) < 63*2^J*C_m^2",
     "conclusion": "No A in Int and b in Nat with 1<=b<=B satisfy oddZeta 3 = A/b.",
     "mathematical_status": "B_TIER_PROOF_IN_PACKET",
-    "lean_status": "NOT_IMPLEMENTED"
+    "lean_status": "PREPARED_SOURCE"
   },
   "arithmetic_admission": {
     "name": "ZETA7_EULER_HANKEL_DENOMINATOR_ADMISSION",
@@ -52,7 +54,8 @@
     "hypothesis": "ZETA7_EULER_HANKEL_DENOMINATOR_ADMISSION",
     "conclusion": "Irrational (AttackOnZeta.oddZeta 3)",
     "mathematical_status": "B_TIER_PROOF_IN_PACKET",
-    "lean_status": "NOT_IMPLEMENTED"
+    "lean_status": "PREPARED_SOURCE",
+    "additional_formal_input": "PositiveApproximation; constructed conditionally from M, D, C"
   },
   "proof_packet": "calibration/ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION.md",
   "existing_dependencies": [
@@ -149,5 +152,12 @@
     "compiler_worker_assignment": null,
     "compilation_requested": false,
     "source_publication_does_not_promote_evidence": true
+  },
+  "conditional_spine": {
+    "document": "calibration/ZETA7_EULER_HANKEL_CONDITIONAL_SPINE.md",
+    "register": "calibration/ZETA7_EULER_HANKEL_CONDITIONAL_SPINE.json",
+    "parameterized_endpoint": "AttackOnZeta.Zeta7EulerHankel.ZETA7_EULER_HANKEL_CONDITIONAL_IRRATIONALITY",
+    "optional_axiomatic_endpoint": "AttackOnZeta.Zeta7EulerHankel.Research.ZETA7_EULER_HANKEL_CONDITIONAL_FORMAL_CLOSURE",
+    "open_input_count": 4
   }
 }

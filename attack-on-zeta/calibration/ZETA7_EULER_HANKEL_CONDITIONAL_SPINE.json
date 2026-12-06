@@ -1,0 +1,145 @@
+{
+  "schema": "zeta-euler-hankel-conditional-spine-v1",
+  "date": "2026-12-06",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "attack-on-zeta",
+  "status": "PREPARED_SOURCE_NOT_NATIVE_VERIFIED",
+  "actual_target": "Irrational (AttackOnZeta.oddZeta 3)",
+  "base_identity": {
+    "module": "OddZetaConditional.Zeta7PositiveEuler",
+    "declaration": "AttackOnZeta.Zeta7PositiveEuler.zeta7_positiveEuler_bounds",
+    "exact_remainder_donor": "AttackOnZeta.Zeta7EulerEnclosure.partialKernel_remainder",
+    "source_inspected_at": "f09c15f8139c532c4a75105d4d491901565efe5d",
+    "current_dependency_text_unchanged": true
+  },
+  "parameterized_endpoint": {
+    "declaration": "AttackOnZeta.Zeta7EulerHankel.ZETA7_EULER_HANKEL_CONDITIONAL_IRRATIONALITY",
+    "type": "(M : EulerMomentModel) (D : MomentToDeterminantBridge) (C : MomentToChebyshevBridge) (A : DenominatorAdmission) : Irrational (oddZeta 3)",
+    "global_research_axioms_declared": 0,
+    "proof_body_present": true
+  },
+  "optional_axiomatic_endpoint": {
+    "declaration": "AttackOnZeta.Zeta7EulerHankel.Research.ZETA7_EULER_HANKEL_CONDITIONAL_FORMAL_CLOSURE",
+    "type": "Irrational (oddZeta 3)",
+    "classification": "CONDITIONAL_ON_FOUR_NAMED_RESEARCH_AXIOMS",
+    "inputs": [
+      {
+        "id": "AX01",
+        "name": "AX01_EULER_POSITIVE_MOMENT_IDENTIFICATION",
+        "type": "EulerMomentModel",
+        "role": "Actual integral readouts, integrability, and strict Gram positivity",
+        "classification": "OPEN_FORMALIZATION_BRIDGE",
+        "paper_derivation": "ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION.md",
+        "declaration": "AttackOnZeta.Zeta7EulerHankel.Research.AX01_EULER_POSITIVE_MOMENT_IDENTIFICATION",
+        "native_status": "NOT_SUBMITTED"
+      },
+      {
+        "id": "AX02",
+        "name": "AX02_POSITIVE_MOMENTS_TO_HANKEL_VARIATIONAL",
+        "type": "MomentToDeterminantBridge",
+        "role": "EulerMomentModel -> EulerHankelVariational for the actual pencil and root",
+        "classification": "OPEN_FORMALIZATION_BRIDGE",
+        "depends_on": [
+          "AX01"
+        ],
+        "declaration": "AttackOnZeta.Zeta7EulerHankel.Research.AX02_POSITIVE_MOMENTS_TO_HANKEL_VARIATIONAL",
+        "native_status": "NOT_SUBMITTED"
+      },
+      {
+        "id": "AX03",
+        "name": "AX03_EULER_CHEBYSHEV_TRIAL",
+        "type": "MomentToChebyshevBridge",
+        "role": "EulerMomentModel -> ChebyshevTrialModel for the actual Gram form",
+        "classification": "OPEN_FORMALIZATION_BRIDGE",
+        "depends_on": [
+          "AX01"
+        ],
+        "declaration": "AttackOnZeta.Zeta7EulerHankel.Research.AX03_EULER_CHEBYSHEV_TRIAL",
+        "native_status": "NOT_SUBMITTED"
+      },
+      {
+        "id": "AX04",
+        "name": "AX04_EULER_HANKEL_DENOMINATOR_ADMISSION",
+        "type": "DenominatorAdmission",
+        "role": "For every B>=1, actual roots provide 64*B*root.den < 63*2^J*C_m^2",
+        "classification": "OPEN_ARITHMETIC_ADMISSION",
+        "sufficient_only": true,
+        "equivalence_claimed": false,
+        "declaration": "AttackOnZeta.Zeta7EulerHankel.Research.AX04_EULER_HANKEL_DENOMINATOR_ADMISSION",
+        "native_status": "NOT_SUBMITTED"
+      }
+    ],
+    "expected_custom_axiom_count": 4,
+    "actual_native_axiom_report": null,
+    "imported_by_parameterized_core": false
+  },
+  "open_input_count": 4,
+  "open_formalization_inputs": 3,
+  "open_arithmetic_inputs": 1,
+  "concrete_data": {
+    "euler_lower": "(64/63:Rat) * Zeta7PositiveEuler.positiveEulerPartial J",
+    "pencil": "det [X-L_(J+i+j)] over Fin(m+1)",
+    "root": "-pencilDet J m 0 / (pencilDet J m 1 - pencilDet J m 0)",
+    "chebyshev_pair": "(1,0); (a,b) -> (3*a+4*b,2*a+3*b)",
+    "integer_budget": "63*2^J*(pellPair m).1^2",
+    "checker": "64*B*(hankelRoot J m).den < integerBudget J m"
+  },
+  "proved_source_compositions": [
+    "positive integer error after clearing two reduced rational denominators",
+    "rational exclusion from positive error and denominator budget",
+    "integer/real envelope budget equivalence",
+    "positive Chebyshev integer recurrence",
+    "existing Euler enclosure -> scaled Euler error bound",
+    "actual affine pencil with positive slope -> selected rational root equation",
+    "determinant minimum + Chebyshev trial + existing Euler enclosure -> positive approximation bound",
+    "positive approximation + one integer check -> finite denominator exclusion",
+    "positive approximation + all denominator budgets -> Irrational oddZeta3",
+    "composition of AX01-AX04 -> conditional irrationality"
+  ],
+  "modules": [
+    {
+      "path": "OddZetaConditional/PositiveRationalApproximation.lean",
+      "role": "generic receiving edge",
+      "research_axioms_declared": 0
+    },
+    {
+      "path": "OddZetaConditional/Zeta7EulerHankel.lean",
+      "role": "concrete data, bridge contracts, conditional proof bodies",
+      "research_axioms_declared": 0
+    },
+    {
+      "path": "OddZetaConditional/Zeta7EulerHankelAxioms.lean",
+      "role": "optional explicit four-axiom wrapper",
+      "research_axioms_declared": 4
+    },
+    {
+      "path": "OddZetaConditional/Zeta7EulerHankelWorkCheck.lean",
+      "role": "prepared signatures and dependency-report target"
+    }
+  ],
+  "native_work": {
+    "worker": null,
+    "state": "NOT_SUBMITTED",
+    "requests": [],
+    "generic_edge_target": "+OddZetaConditional.PositiveRationalApproximation:leanArts",
+    "parameterized_target": "+OddZetaConditional.Zeta7EulerHankel:leanArts",
+    "full_target": "+OddZetaConditional.Zeta7EulerHankelWorkCheck:leanArts",
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d"
+  },
+  "evidence": {
+    "static_review": true,
+    "lean_executed": false,
+    "native_work_pass": false,
+    "axiom_audit_observed": false,
+    "final_certification": false,
+    "unconditional_irrationality": false
+  },
+  "workflow": {
+    "provider_observed_revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "adopted_pin_changed": false,
+    "goal_changed": false,
+    "main_only_publication": true
+  }
+}

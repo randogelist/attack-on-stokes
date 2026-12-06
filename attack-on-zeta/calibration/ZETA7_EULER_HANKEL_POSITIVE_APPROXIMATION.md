@@ -7,27 +7,27 @@ Actual target: AttackOnZeta.oddZeta 3 = Re(riemannZeta 7)
 
 This packet identifies the theorem to formalize first. Its foundational conclusion is an unconditional positive rational approximation theorem for the actual zeta value. The separate irrationality corollary has an explicit, presently open arithmetic input.
 
-The intended future Lean endpoint is:
+The prepared conditional Lean endpoint is:
 
     AttackOnZeta.Zeta7EulerHankel.ZETA7_EULER_HANKEL_POSITIVE_APPROXIMATION
 
-That declaration is a formalization target, not an existing Lean theorem. This packet adds mathematical specification, proof, and a dependency map. It records no new native build, theorem audit, or final certification.
+The declaration is now prepared in Lean with explicit moment, determinant, and Chebyshev bridge arguments. Those bridge implementations remain open; the unconditional mathematical statement and its proof are given here. The [conditional spine](ZETA7_EULER_HANKEL_CONDITIONAL_SPINE.md) records the source, exact hypotheses, and separate arithmetic admission. No new native build, theorem audit, or final certification is recorded.
 
 ## 1. Exact objects and quantifiers
 
 Let
 
-$
+$$
 \alpha=\zeta(7)=\operatorname{Re}\zeta(7),\qquad \kappa=\frac{64}{63},
-$
+$$
 
 and retain the existing Euler rational numbers, including $L_0=0$:
 
-$
+$$
 L_J=\kappa\sum_{j=0}^{J-1}2^{-(j+1)}
        \sum_{r=0}^{j}(-1)^r\binom jr(r+1)^{-7}
        \quad(J\in\mathbb N).
-$
+$$
 
 In the current package this is precisely
 $(64/63)\,\mathrm{positiveEulerPartial}(J)\in\mathbb Q$.
@@ -36,18 +36,18 @@ eulerNum(J)/eulerDen(J). No new approximation sequence is substituted for the Eu
 
 For every $J,m\in\mathbb N$, with matrix indices $0\le i,j\le m$, define
 
-$
+$$
 \Phi_{J,m}(X)=\det[X-L_{J+i+j}]\in\mathbb Q[X],
-$
-$
+$$
+$$
 s_{J,m}=\Phi_{J,m}(1)-\Phi_{J,m}(0).
-$
+$$
 
 Once the strict positivity of $s_{J,m}$ is proved, define the rational root
 
-$
+$$
 \rho_{J,m}=-\frac{\Phi_{J,m}(0)}{s_{J,m}}.
-$
+$$
 
 Thus the rational construction uses only the finite Euler data through index
 $J+2m$. It does not evaluate $\alpha$ to define the root.
@@ -55,9 +55,9 @@ $J+2m$. It does not evaluate $\alpha$ to define the root.
 Let $C_m=T_m(3)$, where $T_m$ is the Chebyshev polynomial of the first kind.
 These are positive integers determined by
 
-$
+$$
 C_0=1,\quad C_1=3,\quad C_{m+2}=6C_{m+1}-C_m.
-$
+$$
 
 Finally set $R=17+12\sqrt2=(3+2\sqrt2)^2$.
 
@@ -91,39 +91,39 @@ It requires no irrationality, cofinality, denominator-growth, AHVRPNT, or RH pre
 
 Define
 
-$
+$$
 d\mu(x)=\frac{(-\log x)^6}{720}\,dx,\qquad 0<x<1,
-$
+$$
 
 and let $\nu$ be the pushforward of $\kappa(1+x)^{-1}d\mu(x)$ under
 $y=(1-x)/2$. Put
 
-$
+$$
 E_J=\alpha-L_J,\qquad H_{J,m}=[E_{J+i+j}]_{0\le i,j\le m},
 \qquad {\bf1}=(1,\ldots,1)^T.
-$
+$$
 
 Then
 
-$
+$$
 \boxed{
 \alpha-\rho_{J,m}
 =\frac{1}{{\bf1}^T H_{J,m}^{-1}{\bf1}}
 =\min_{\substack{Q\in\mathbb R[Y]\\\deg Q\le m,\ Q(1)=1}}
  \int_{(0,1/2)}y^J Q(y)^2\,d\nu(y)>0.
 }
-$
+$$
 
 Equivalently,
 
-$
+$$
 \boxed{
 \alpha-\rho_{J,m}
 =\kappa2^{-J}
  \min_{\substack{P\in\mathbb R[X]\\\deg P\le m,\ P(-1)=1}}
  \int_0^1\frac{(1-x)^J P(x)^2}{1+x}\,d\mu(x).
 }
-$
+$$
 
 ## 3. Complete on-paper proof
 
@@ -131,21 +131,21 @@ $
 
 Substitution $u=-\log x$ gives, for every $r\in\mathbb N$,
 
-$
+$$
 \int_0^1x^r\,d\mu(x)
 =\frac1{720}\int_0^\infty u^6e^{-(r+1)u}\,du
 =\frac1{(r+1)^7}.
-$
+$$
 
 In particular $\mu$ is a positive probability measure with density positive
 throughout $(0,1)$. Expanding the alternating series, or using the standard
 eta integral, gives
 
-$
+$$
 \int_0^1\frac{d\mu(x)}{1+x}
 =\sum_{n\ge1}\frac{(-1)^{n-1}}{n^7}
 =\frac{63}{64}\zeta(7).
-$
+$$
 
 The interchange is justified by
 $\sum_{r\ge0}\int x^r\,d\mu=\zeta(7)<\infty$.
@@ -155,26 +155,26 @@ Therefore the resolvent value is exactly $\alpha$.
 
 The finite binomial theorem gives
 
-$
+$$
 \sum_{r=0}^{j}(-1)^r\binom jr(r+1)^{-7}
 =\int_0^1(1-x)^j\,d\mu(x).
-$
+$$
 
 The finite geometric sum consequently yields
 
-$
+$$
 L_J
 =\kappa\int_0^1
  \frac{1-((1-x)/2)^J}{1+x}\,d\mu(x).
-$
+$$
 
 Subtracting from the actual-target identity proves
 
-$
+$$
 E_J
 =\kappa\int_0^1\frac{((1-x)/2)^J}{1+x}\,d\mu(x)
 =\int_{(0,1/2)} y^J\,d\nu(y)>0.
-$
+$$
 
 Moreover $E_J\le\kappa2^{-J}$. This recovers the existing enclosure while
 also supplying strict nonvanishing and the exact moment representation.
@@ -185,9 +185,9 @@ For any nonzero vector $a=(a_0,\ldots,a_m)$, its polynomial
 $Q(y)=\sum_{i=0}^m a_i y^i$ is nonzero. Since the measure has positive density
 throughout the interval and a nonzero polynomial has finitely many roots,
 
-$
+$$
 a^T H_{J,m}a=\int y^J Q(y)^2\,d\nu(y)>0.
-$
+$$
 
 Thus $H_{J,m}$ is positive definite, invertible, and has positive determinant.
 Also ${\bf1}^T H_{J,m}^{-1}{\bf1}>0$.
@@ -196,28 +196,28 @@ Also ${\bf1}^T H_{J,m}^{-1}{\bf1}>0$.
 
 Over the reals the determinant matrix is
 
-$
+$$
 [X-L_{J+i+j}]
 =H_{J,m}+(X-\alpha){\bf1}{\bf1}^T.
-$
+$$
 
 The rank-one determinant formula gives
 
-$
+$$
 \Phi_{J,m}(X)
 =\det H_{J,m}
  \left(1+(X-\alpha){\bf1}^T H_{J,m}^{-1}{\bf1}\right).
-$
+$$
 
 Hence its slope is strictly positive and the determinant is affine.
 Because the original determinant has rational coefficients, its slope and
 constant term are rational. Its unique root is exactly the rational formula
 in Section 1. Solving this affine equation proves
 
-$
+$$
 \alpha-\rho_{J,m}
 =\frac1{{\bf1}^T H_{J,m}^{-1}{\bf1}}>0.
-$
+$$
 
 Rationality of the root does not depend on knowing $\alpha$.
 
@@ -227,9 +227,9 @@ The constraint $Q(1)=1$ on a coefficient vector $a$ is
 ${\bf1}^Ta=1$. The minimum of $a^THa$ subject to this constraint, for a
 positive definite $H$, is attained at
 
-$
+$$
 a_*=\frac{H^{-1}{\bf1}}{{\bf1}^TH^{-1}{\bf1}}
-$
+$$
 
 and equals $1/({\bf1}^TH^{-1}{\bf1})$. One may verify the minimum by writing
 $a=a_*+v$, where ${\bf1}^Tv=0$; the cross term vanishes and $v^THv\ge0$.
@@ -242,23 +242,23 @@ transforms $Q(1)=1$ to $P(-1)=1$ and gives the second exact formula.
 
 Use the admissible trial polynomial
 
-$
+$$
 Q(y)=\frac{T_m(4y-1)}{T_m(3)}.
-$
+$$
 
 It equals $1$ at $y=1$, and $|T_m(4y-1)|\le1$ for $0\le y\le1/2$.
 The variational identity therefore gives
 
-$
+$$
 0<\alpha-\rho_{J,m}\le\frac{E_J}{C_m^2}.
-$
+$$
 
 The Chebyshev recurrence establishes integrality of $C_m$. The closed form
 
-$
+$$
 C_m=
 \frac{(3+2\sqrt2)^m+(3-2\sqrt2)^m}{2}>0
-$
+$$
 
 implies $C_m^{-2}\le4R^{-m}$. Combining this with
 $E_J\le64/(63\,2^J)$ proves every displayed bound in the theorem.
@@ -268,49 +268,49 @@ All arguments include $m=0$.
 
 For $J,n\in\mathbb N$, define the rational weighted moments
 
-$
+$$
 M_{J,n}
 =\int_0^1x^n(1-x)^J\,d\mu(x)
 =\sum_{h=0}^{J}(-1)^h\binom Jh(n+h+1)^{-7}.
-$
+$$
 
 For $m\ge1$, use indices $0\le i,j<m$ and define
 
-$
+$$
 (b_{J,m})_i=M_{J,i},\qquad
 (B_{J,m})_{ij}=M_{J,i+j}+M_{J,i+j+1}.
-$
+$$
 
 This $B_{J,m}$ is the positive definite Gram matrix for
 $(1+x)(1-x)^Jd\mu(x)$. Write every degree-at-most-$m$ polynomial
 with $P(-1)=1$ uniquely as
 
-$
+$$
 P(x)=1-(1+x)S(x),\qquad \deg S<m.
-$
+$$
 
 If $c$ is the coefficient vector of $S$, the minimized integral is
 
-$
+$$
 \int\frac{(1-x)^J}{1+x}\,d\mu-2b_{J,m}^Tc+c^TB_{J,m}c.
-$
+$$
 
 Completing the square gives its minimizer $c=B_{J,m}^{-1}b_{J,m}$. Since
 the first term, multiplied by $\kappa2^{-J}$, is $E_J$, we obtain
 
-$
+$$
 \boxed{
 \rho_{J,m}
 =L_J+\kappa2^{-J}b_{J,m}^TB_{J,m}^{-1}b_{J,m}.
 }
-$
+$$
 
 For $J=0$ this is exactly the positive resolvent/Galerkin generator
 
-$
+$$
 \rho_{0,m}=\kappa b_m^TB_m^{-1}b_m,\qquad
 (B_m)_{ij}=(i+j+1)^{-7}+(i+j+2)^{-7}.
-$
+$$
 
 The Euler determinant and resolvent descriptions therefore define the same
 rational numbers. The weights and index ranges in this identification are
@@ -320,27 +320,27 @@ part of the theorem.
 
 The Euler values are
 
-$
+$$
 L_0=0,\qquad L_1=32/63,\qquad L_2=383/504.
-$
+$$
 
 Consequently,
 
-$
+$$
 \Phi_{0,1}(X)
 =\det\begin{pmatrix}
 X&X-32/63\\
 X-32/63&X-383/504
 \end{pmatrix}
 =\frac{43}{168}X-\frac{1024}{3969}.
-$
+$$
 
 Thus
 
-$
+$$
 \rho_{0,1}=\frac{8192}{8127},\qquad
 8127\,\zeta(7)-8192>0.
-$
+$$
 
 This is an exact finite illustration of the general nonvanishing statement.
 It does not supply the cofinal arithmetic condition below.
@@ -349,19 +349,19 @@ It does not supply the cofinal arithmetic condition below.
 
 Write each root in lowest terms:
 
-$
+$$
 \rho_{J,m}=\frac{p_{J,m}}{q_{J,m}},\qquad
 p_{J,m}\in\mathbb Z,\quad q_{J,m}\in\mathbb N_{>0}.
-$
+$$
 
 For an integer $B\ge1$, define the entirely finite integer test
 
-$
+$$
 \boxed{
 \mathrm{HankelCheck}(B,J,m):
 \quad 64Bq_{J,m}<63\,2^J C_m^2.
 }
-$
+$$
 
 **Finite denominator-exclusion theorem.** If this test holds, then
 $\zeta(7)$ has no rational representation $A/b$ with
@@ -369,18 +369,18 @@ $A\in\mathbb Z$ and $1\le b\le B$.
 
 Proof: under such a representation, strict positivity of the error gives
 
-$
+$$
 q_{J,m}(\alpha-\rho_{J,m})
 =\frac{Aq_{J,m}-bp_{J,m}}{b}
 \ge\frac1b\ge\frac1B.
-$
+$$
 
 The main theorem and the strict test instead give
 
-$
+$$
 q_{J,m}(\alpha-\rho_{J,m})
 \le\frac{64q_{J,m}}{63\,2^J C_m^2}<\frac1B,
-$
+$$
 
 a contradiction.
 
@@ -388,23 +388,23 @@ Define the open arithmetic admission:
 
 **ZETA7_EULER_HANKEL_DENOMINATOR_ADMISSION**
 
-$
+$$
 \boxed{
 \forall B\in\mathbb N,\ B\ge1,\quad
 \exists J,m\in\mathbb N:\ \mathrm{HankelCheck}(B,J,m).
 }
-$
+$$
 
 The separate conditional receiver is:
 
 **ZETA7_IRRATIONAL_OF_EULER_HANKEL_DENOMINATOR_ADMISSION**
 
-$
+$$
 \boxed{
 \mathrm{ZETA7\_EULER\_HANKEL\_DENOMINATOR\_ADMISSION}
 \Longrightarrow \zeta(7)\notin\mathbb Q.
 }
-$
+$$
 
 For a hypothetical rational value with denominator $b$, instantiate the
 admission at $B=b$ and apply finite exclusion. This completes the proof of
@@ -417,9 +417,9 @@ argument.
 
 A related sufficient asymptotic condition on the $J=0$ family is
 
-$
+$$
 \liminf_{m\to\infty}q_{0,m}R^{-m}=0.
-$
+$$
 
 The weaker exact-error condition
 $\liminf_m q_{0,m}(\alpha-\rho_{0,m})=0$ also suffices by the same integer
@@ -441,16 +441,16 @@ evidence that the new theorem has already been compiled.
 
 The formal proof can retain the existing $t>0$ representation
 
-$
+$$
 w(t)=t^6e^{-t}/720,\qquad y(t)=(1-e^{-t})/2
-$
+$$
 
 instead of introducing a measure pushforward. The exact error is then
 
-$
+$$
 E_J=\kappa\int_0^\infty
 \frac{w(t)}{1+e^{-t}}\,y(t)^J\,dt.
-$
+$$
 
 This uses the public remainder identity directly. The enclosure inequality
 alone does not supply the moment representation.
@@ -468,8 +468,9 @@ Proposed preparation graph:
 | B3 | Main positive approximation theorem and resolvent identification | B2 + E3 |
 | B4 | Finite HankelCheck soundness and conditional irrationality receiver | B3 + E4 |
 
-Each mathematical argument is given in this packet. Their Lean implementations
-and native checks are future work. The currently private
+Each mathematical argument is given in this packet. A conditional Lean assembly
+with explicit open bridge inputs is now prepared. Constructing those bridge
+proofs and obtaining matching native checks remain future work. The currently private
 etaKernel_integrable helper must be exposed deliberately or rederived from
 public integrability bounds; it must not be referenced by an unavailable
 private name.
@@ -484,7 +485,8 @@ receipts do not identify or verify this new Euler family.
 - Mathematical stage: unconditional B-Tier proof of the structural theorem;
   B-Tier proof of the conditional arithmetic receiver.
 - Open research input: actual witnesses for the quantified denominator admission.
-- New Lean declaration: not implemented by this statement-first packet.
+- New Lean declaration: prepared conditional source with explicit bridge inputs;
+  not yet native-checked.
 - New compilation, audit, or final certification: none claimed.
 - Broader repository project goal: unchanged.
 - Workflow provenance: the recorded provider observed revision

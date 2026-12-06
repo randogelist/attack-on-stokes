@@ -130,9 +130,27 @@ Supplying that test for every B is the explicitly open
 corollary is proved on paper; the arithmetic admission is not established.
 
 The [theorem register and formalization graph](calibration/ZETA7_EULER_HANKEL_THEOREM.json)
-record the exact objects and existing source interfaces. This is a
-statement-first packet: the new Lean endpoint is not yet implemented or
-submitted, and no new native or final certification is claimed.
+record the exact objects and existing source interfaces.
+
+The [conditional Lean spine](calibration/ZETA7_EULER_HANKEL_CONDITIONAL_SPINE.md)
+now has prepared source for the generic rational-separation receiver, the
+actual Euler–Hankel data, the positive-error bound, finite checker soundness,
+and the conditional irrationality composition. Its four explicit inputs are
+the actual positive moment model, the determinant/variational bridge, the
+Chebyshev trial bridge, and the cofinal reduced-denominator admission.
+
+The core
+[Zeta7EulerHankel.lean](OddZetaConditional/Zeta7EulerHankel.lean)
+takes these as ordinary arguments. The separate
+[Zeta7EulerHankelAxioms.lean](OddZetaConditional/Zeta7EulerHankelAxioms.lean)
+declares four named research axioms and exports the optional conditional
+closure. AX01–AX03 are open formalization bridges with paper derivations;
+AX04 is the unproved arithmetic claim.
+
+The full prepared target is
++OddZetaConditional.Zeta7EulerHankelWorkCheck:leanArts.
+No native request or successful elaboration is recorded yet. A theorem using
+the four research axioms remains conditional on them.
 
 ## Zeta(7) Euler route
 
