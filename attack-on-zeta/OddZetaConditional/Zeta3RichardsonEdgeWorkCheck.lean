@@ -1,0 +1,10 @@
+import OddZetaConditional.Zeta3RichardsonEdge
+
+#check AttackOnZeta.Zeta3RichardsonEdge.quintic_cancellation_identity
+#print axioms AttackOnZeta.Zeta3RichardsonEdge.quintic_cancellation_identity
+
+#check AttackOnZeta.Zeta3RichardsonEdge.quintic_cancellation_bounds
+#print axioms AttackOnZeta.Zeta3RichardsonEdge.quintic_cancellation_bounds
+
+#check AttackOnZeta.Zeta3RichardsonEdge.lowerRichardson_error_bounds
+#print axioms AttackOnZeta.Zeta3RichardsonEdge.lowerRichardson_error_bounds

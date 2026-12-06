@@ -1,9 +1,11 @@
 # Zeta(3): explicit coefficient certificates for actual roots
 
-Status: B-Tier finite construction; new Lean proof bodies prepared for
-the user-assigned native workers 3 and 4. The earlier analytic integration
-passed at `546af6e9f3321f79d996a0de4e71e41eded00e26`. Its receipt does not
-establish acceptance of these new files. Arithmetic cofinality remains open.
+Status: B-Tier finite construction; both assigned native workers 3 and 4
+passed this target at `5f34ca3d318059788530b8c19e20443bf3393076`.
+Run `47656584333`, attempt 1; E3 job `146104391358`, E4 job `146104391348`.
+The matching receipt is `ZETA3_ORDER_FIVE_DUAL_NATIVE_PASS.json`.
+All five reported declarations depend only on `propext`, `Classical.choice`,
+and `Quot.sound`. Arithmetic cofinality remains open.
 
 ## Reusable certificate
 
@@ -70,6 +72,6 @@ root certificate, order-five identity, actual shifted check, explicit
 bodies; no native_decide, research axiom, or known irrationality result
 is used. No local Lean/Lake/kernel process is run.
 
-Matching native results will be recorded separately. A native work pass
+Matching native results are recorded in the accompanying receipt. A native work pass
 does not establish the open CofinalShiftedCertificate, final certification,
 database admission, or a published binary.

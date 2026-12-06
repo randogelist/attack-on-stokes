@@ -1,0 +1,195 @@
+{
+  "schema": "zeta3-finite-dual-native-work-v1",
+  "classification": "DUAL_NATIVE_FINITE_ARITHMETIC_WORK_PASS_NOT_IRRATIONALITY",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "5f34ca3d318059788530b8c19e20443bf3393076",
+  "scheduler_commit": "a44bfbb4ca3683ba38e1551a4f71bcf26f7817d2",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3OrderFiveWorkCheck:leanArts",
+  "github_run_id": 47656584333,
+  "github_run_attempt": 1,
+  "lean": "4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "observations": [
+    {
+      "assigned_worker": "leaner-e-03",
+      "request_id": "zeta3-order-five-5f34ca3d-e03-r1",
+      "github_job_id": 146104391358,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47656584333/job/146104391358",
+      "observed_state": "FINISHED",
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47656584333",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-order-five-5f34ca3d-e03-r1",
+        "runner_name": "Leaner-03",
+        "slot": "03",
+        "source_commit": "5f34ca3d318059788530b8c19e20443bf3393076",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3OrderFiveWorkCheck:leanArts",
+        "utc": "2026-12-06T13:44:20.522862+00:00"
+      },
+      "built_modules": [
+        {
+          "log_utc": "2026-12-06T13:44:14.5588766Z",
+          "module": "OddZetaConditional.Zeta3ExplicitRootCertificate",
+          "duration_reported": "21s"
+        },
+        {
+          "log_utc": "2026-12-06T13:44:18.2862790Z",
+          "module": "OddZetaConditional.Zeta3OrderFiveCertificate",
+          "duration_reported": "3.7s"
+        },
+        {
+          "log_utc": "2026-12-06T13:44:20.3996767Z",
+          "module": "OddZetaConditional.Zeta3OrderFiveWorkCheck",
+          "duration_reported": "2.1s"
+        }
+      ],
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3ExplicitRootCertificate.determinantRoot_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3OrderFiveCertificate.determinantRoot_five",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3OrderFiveCertificate.shiftedDeterminantCheck_six_five",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3OrderFiveCertificate.zeta3_720_cell",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3OrderFiveCertificate.ZETA3_FINITE_DIVISOR_720_EXCLUSION",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "theorem_diagnostic_log_excerpt": "2026-12-06T13:44:20.4067104Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:9:0: AttackOnZeta.Zeta3ExplicitRootCertificate.determinantRoot_eq {n : ℕ} {p : Fin (n + 1) → ℤ} {S : ℤ} {r : ℚ}\n2026-12-06T13:44:20.4154621Z   (h : AttackOnZeta.Zeta3ExplicitRootCertificate.IntegerRootCertificate p S r) : AttackOnZeta.determinantRoot 3 n = r\n2026-12-06T13:44:20.4623610Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:10:0: 'AttackOnZeta.Zeta3ExplicitRootCertificate.determinantRoot_eq' depends on axioms: [propext,\n2026-12-06T13:44:20.4624102Z  Classical.choice,\n2026-12-06T13:44:20.4624460Z  Quot.sound]\n2026-12-06T13:44:20.4624827Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:12:0: AttackOnZeta.Zeta3OrderFiveCertificate.determinantRoot_five :\n2026-12-06T13:44:20.4625168Z   AttackOnZeta.determinantRoot 3 5 =\n2026-12-06T13:44:20.4630758Z     ↑AttackOnZeta.Zeta3OrderFiveCertificate.numeratorFive / ↑AttackOnZeta.Zeta3OrderFiveCertificate.denominatorFive\n2026-12-06T13:44:20.4631558Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:13:0: 'AttackOnZeta.Zeta3OrderFiveCertificate.determinantRoot_five' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-06T13:44:20.4632555Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:15:0: AttackOnZeta.Zeta3OrderFiveCertificate.shiftedDeterminantCheck_six_five :\n2026-12-06T13:44:20.4632973Z   AttackOnZeta.Zeta3DualCertificate.shiftedDeterminantCheck 6 5 = true\n2026-12-06T13:44:20.4633432Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:16:0: 'AttackOnZeta.Zeta3OrderFiveCertificate.shiftedDeterminantCheck_six_five' depends on axioms: [propext,\n2026-12-06T13:44:20.4633825Z  Classical.choice,\n2026-12-06T13:44:20.4633989Z  Quot.sound]\n2026-12-06T13:44:20.4634269Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:18:0: AttackOnZeta.Zeta3OrderFiveCertificate.zeta3_720_cell :\n2026-12-06T13:44:20.4634858Z   865 < 720 * AttackOnZeta.oddZeta 1 ∧ 720 * AttackOnZeta.oddZeta 1 < 866\n2026-12-06T13:44:20.4635507Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:19:0: 'AttackOnZeta.Zeta3OrderFiveCertificate.zeta3_720_cell' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-06T13:44:20.4636176Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:21:0: AttackOnZeta.Zeta3OrderFiveCertificate.ZETA3_FINITE_DIVISOR_720_EXCLUSION (q : ℚ) (hq : q.den ∣ 720) :\n2026-12-06T13:44:20.4636602Z   AttackOnZeta.oddZeta 1 ≠ ↑q\n2026-12-06T13:44:20.4636975Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:22:0: 'AttackOnZeta.Zeta3OrderFiveCertificate.ZETA3_FINITE_DIVISOR_720_EXCLUSION' depends on axioms: [propext,\n2026-12-06T13:44:20.4637355Z  Classical.choice,\n2026-12-06T13:44:20.4637531Z  Quot.sound]"
+    },
+    {
+      "assigned_worker": "leaner-e-04",
+      "request_id": "zeta3-order-five-5f34ca3d-e04-r1",
+      "github_job_id": 146104391348,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47656584333/job/146104391348",
+      "observed_state": "FINISHED",
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47656584333",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-order-five-5f34ca3d-e04-r1",
+        "runner_name": "Leaner-04",
+        "slot": "04",
+        "source_commit": "5f34ca3d318059788530b8c19e20443bf3393076",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3OrderFiveWorkCheck:leanArts",
+        "utc": "2026-12-06T13:44:20.645824+00:00"
+      },
+      "built_modules": [
+        {
+          "log_utc": "2026-12-06T13:44:14.5507513Z",
+          "module": "OddZetaConditional.Zeta3ExplicitRootCertificate",
+          "duration_reported": "22s"
+        },
+        {
+          "log_utc": "2026-12-06T13:44:18.2206189Z",
+          "module": "OddZetaConditional.Zeta3OrderFiveCertificate",
+          "duration_reported": "3.7s"
+        },
+        {
+          "log_utc": "2026-12-06T13:44:20.4548488Z",
+          "module": "OddZetaConditional.Zeta3OrderFiveWorkCheck",
+          "duration_reported": "2.1s"
+        }
+      ],
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3ExplicitRootCertificate.determinantRoot_eq",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3OrderFiveCertificate.determinantRoot_five",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3OrderFiveCertificate.shiftedDeterminantCheck_six_five",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3OrderFiveCertificate.zeta3_720_cell",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3OrderFiveCertificate.ZETA3_FINITE_DIVISOR_720_EXCLUSION",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "theorem_diagnostic_log_excerpt": "2026-12-06T13:44:20.4576858Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:9:0: AttackOnZeta.Zeta3ExplicitRootCertificate.determinantRoot_eq {n : ℕ} {p : Fin (n + 1) → ℤ} {S : ℤ} {r : ℚ}\n2026-12-06T13:44:20.4626793Z   (h : AttackOnZeta.Zeta3ExplicitRootCertificate.IntegerRootCertificate p S r) : AttackOnZeta.determinantRoot 3 n = r\n2026-12-06T13:44:20.4666898Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:10:0: 'AttackOnZeta.Zeta3ExplicitRootCertificate.determinantRoot_eq' depends on axioms: [propext,\n2026-12-06T13:44:20.5124112Z  Classical.choice,\n2026-12-06T13:44:20.5145237Z  Quot.sound]\n2026-12-06T13:44:20.5147295Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:12:0: AttackOnZeta.Zeta3OrderFiveCertificate.determinantRoot_five :\n2026-12-06T13:44:20.5148292Z   AttackOnZeta.determinantRoot 3 5 =\n2026-12-06T13:44:20.5187077Z     ↑AttackOnZeta.Zeta3OrderFiveCertificate.numeratorFive / ↑AttackOnZeta.Zeta3OrderFiveCertificate.denominatorFive\n2026-12-06T13:44:20.5226439Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:13:0: 'AttackOnZeta.Zeta3OrderFiveCertificate.determinantRoot_five' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-06T13:44:20.5262355Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:15:0: AttackOnZeta.Zeta3OrderFiveCertificate.shiftedDeterminantCheck_six_five :\n2026-12-06T13:44:20.5262819Z   AttackOnZeta.Zeta3DualCertificate.shiftedDeterminantCheck 6 5 = true\n2026-12-06T13:44:20.5263273Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:16:0: 'AttackOnZeta.Zeta3OrderFiveCertificate.shiftedDeterminantCheck_six_five' depends on axioms: [propext,\n2026-12-06T13:44:20.5263679Z  Classical.choice,\n2026-12-06T13:44:20.5263839Z  Quot.sound]\n2026-12-06T13:44:20.5264125Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:18:0: AttackOnZeta.Zeta3OrderFiveCertificate.zeta3_720_cell :\n2026-12-06T13:44:20.5264676Z   865 < 720 * AttackOnZeta.oddZeta 1 ∧ 720 * AttackOnZeta.oddZeta 1 < 866\n2026-12-06T13:44:20.5265698Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:19:0: 'AttackOnZeta.Zeta3OrderFiveCertificate.zeta3_720_cell' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-06T13:44:20.5266507Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:21:0: AttackOnZeta.Zeta3OrderFiveCertificate.ZETA3_FINITE_DIVISOR_720_EXCLUSION (q : ℚ) (hq : q.den ∣ 720) :\n2026-12-06T13:44:20.5266936Z   AttackOnZeta.oddZeta 1 ≠ ↑q\n2026-12-06T13:44:20.5267325Z info: OddZetaConditional/Zeta3OrderFiveWorkCheck.lean:22:0: 'AttackOnZeta.Zeta3OrderFiveCertificate.ZETA3_FINITE_DIVISOR_720_EXCLUSION' depends on axioms: [propext,\n2026-12-06T13:44:20.5267711Z  Classical.choice,\n2026-12-06T13:44:20.5267874Z  Quot.sound]"
+    }
+  ],
+  "conclusions": [
+    "Reusable finite integer annihilator certificate identifies the actual determinant root",
+    "Actual order-five root",
+    "shiftedDeterminantCheck 6 5 = true",
+    "865 < 720 * oddZeta 1 < 866",
+    "Every rational denominator dividing720 is excluded"
+  ],
+  "research_inputs": [],
+  "arithmetic_cofinality_proved": false,
+  "unconditional_irrationality_proof": false,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "local_Lean_execution": false,
+  "explicit_hashing": false,
+  "ci_polling": false
+}
