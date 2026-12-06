@@ -1,0 +1,19 @@
+{
+  "schema": "native-olean-mirror-v1",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.NativeImports.DirichletGRHWorkCheck:leanArts",
+  "module": "LanglandsAssembly.NativeImports.DirichletGRH",
+  "hide": [
+    "LanglandsAssembly.lean",
+    "LanglandsAssembly"
+  ],
+  "declarations": [
+    "LanglandsAssembly.NativeImports.DIRICHLET_GRH_CLOSURE_ATLAS",
+    "LanglandsAssembly.NativeImports.RH_IFF_PRIMITIVE_DIRICHLET_GRH",
+    "LanglandsAssembly.NativeImports.RH_IFF_TEXTBOOK_DIRICHLET_GRH",
+    "LanglandsAssembly.NativeImports.RH_IFF_FINITE_DIRICHLET_FACTORIZATION_GRH",
+    "LanglandsAssembly.NativeImports.GENERALIZED_CAYLEY_LIFT_OF_FOUR_FACTORS",
+    "LanglandsAssembly.NativeImports.GENERALIZED_CAYLEY_LIFT_OF_HVR_PROPAGATION"
+  ],
+  "completion_marker": "DIRICHLET_GRH_SOURCE_FREE_OLEAN_MIRROR_PASS"
+}
