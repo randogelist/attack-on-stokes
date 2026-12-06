@@ -1,11 +1,12 @@
 # Native sharp-AHVRPNT route to zeta-three irrationality
 
 Branch: `main`. Target: soft A-Tier with standard-axiom bridge proofs.
-Current status: **r4 built the compact correction provider, then failed on
-one local-L1 triangle-inequality identifier; r5 repair prepared**.
-The exact r4 result is retained in
-[evidence/zeta3-sharp-full-20261206-e08-r4.json](evidence/zeta3-sharp-full-20261206-e08-r4.json).
-The r5 source replaces `abs_add` with the pinned theorem `abs_add_le`.
+Current status: **r5 passed the local-L1 component gate, then failed at one
+literal principal-character identity simplification; r6 repair prepared**.
+The exact r5 result is retained in
+[evidence/zeta3-sharp-full-20261206-e08-r5.json](evidence/zeta3-sharp-full-20261206-e08-r5.json).
+All three local-L1 bridge theorems printed only the standard three axioms.
+The r6 source finishes the residual `if True` branch with the normal simplifier.
 The raw route independently passed all seven analytic replacements at source
 `4a5f574490b6b152e05d5fe4ef937970b5fd3abd` and remains unchanged.
 

@@ -51,8 +51,8 @@ theorem principal_correctedReal_eq (X : ℕ) (t : ℝ) :
         (⟨movingExponent X, t⟩ : ℂ)).re -
       (∫ u in (1 : ℝ)..(X : ℝ),
         (u : ℂ) ^ (-(⟨movingExponent X, t⟩ : ℂ))).re := by
-  simp only [correctedReal, correctedPrimeSum, responsePoint, point,
-    movingExponent, if_pos rfl, Complex.sub_re]
+  simp [correctedReal, correctedPrimeSum, responsePoint, point,
+    movingExponent, Complex.sub_re]
 
 private theorem principal_correctedReal_continuous (X : ℕ) (hX : 2 ≤ X) :
     Continuous (correctedReal (1 : DirichletCharacter ℂ 1) X) := by

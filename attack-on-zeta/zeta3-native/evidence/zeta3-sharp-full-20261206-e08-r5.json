@@ -1,0 +1,87 @@
+{
+  "schema": "zeta3-native-work-evidence-v1",
+  "classification": "NATIVE_WORK_FAILED_CURRENT_REPAIR_UNVERIFIED",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "4b24045092aa89c3bd86d7f696695a0dd09dd63b",
+  "request_id": "zeta3-sharp-full-20261206-e08-r5",
+  "request_commit": "a07a988c2f5faba066cbff83e7fae3ec86e34cc8",
+  "request_url": "https://github.com/randogelist/test/blob/a07a988c2f5faba066cbff83e7fae3ec86e34cc8/requests/zeta3-sharp-full-20261206-e08-r5.json",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "runner_name": "Leaner-08",
+  "run_id": 47701668655,
+  "run_attempt": 1,
+  "job_id": 146246936114,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47701668655/job/146246936114",
+  "job_conclusion": "failure",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 1,
+  "finished_at_utc": "2026-12-06T21:09:24.492319+00:00",
+  "modules_recorded_built": [
+    "OddZetaConditional.Zeta3Native.SharpLocalL1",
+    "OddZetaConditional.Zeta3Native.SharpLocalL1WorkCheck"
+  ],
+  "printed_axiom_lists": [
+    {
+      "declaration": "Zeta3Native.SharpLocalL1.correctedReal_eq_base_sub_response",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpLocalL1.correctedLocalL1Bound_of_sharpReconstruction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SharpLocalL1.principal_correctedLocalL1Bound_of_sharpReconstruction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "completion_markers_observed": [
+    "info: OddZetaConditional/Zeta3Native/SharpLocalL1WorkCheck.lean:22:0: ZETA3_SHARP_CORRECTED_L1_BRIDGE_CHECK_COMPLETE"
+  ],
+  "native_terminal_event": {
+    "event": "finished",
+    "exit_code": 1,
+    "github_run_attempt": "1",
+    "github_run_id": "47701668655",
+    "package_dir": "attack-on-zeta",
+    "phase": "build",
+    "request_id": "zeta3-sharp-full-20261206-e08-r5",
+    "runner_name": "Leaner-08",
+    "slot": "08",
+    "source_commit": "4b24045092aa89c3bd86d7f696695a0dd09dd63b",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts",
+    "utc": "2026-12-06T21:09:24.492319+00:00"
+  },
+  "diagnostic_excerpt": [
+    "error: OddZetaConditional/Zeta3Native/SharpCofinal.lean:53:56: unsolved goals\nX : ℕ\nt : ℝ\n⊢ (primeSum 1 X { re := 1 / 2 + width X, im := t }).re -\n      (if True then ∫ (u : ℝ) in 1..↑X, ↑u ^ (-{ re := 1 / 2 + width X, im := t }) else 0).re =\n    (primeSum 1 X { re := 1 / 2 + width X, im := t }).re -\n      (∫ (u : ℝ) in 1..↑X, ↑u ^ (-{ re := 1 / 2 + width X, im := t })).re\nwarning: OddZetaConditional/Zeta3Native/SharpCofinal.lean:55:20: This simp argument is unused:\n  if_pos rfl\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [correctedReal, correctedPrimeSum, responsePoint, point, movingExponent, Complex.sub_re]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: OddZetaConditional/Zeta3Native/SharpCofinal.lean:138:41: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nwarning: OddZetaConditional/Zeta3Native/SharpCofinal.lean:138:41: Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: OddZetaConditional/Zeta3Native/SharpCofinal.lean:168:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`"
+  ],
+  "endpoint_axiom_check_completed": false,
+  "prepared_repair": "Use the normal simplifier to finish the literal principal-character correction identity, including its residual if True branch; preserve all statements and assumptions.",
+  "repair_request_id": "zeta3-sharp-full-20261206-e08-r6",
+  "repair_native_result_observed": false,
+  "result_scope": "The actual local-L1 producer and its three standard-axiom checks completed. The complete sharp route failed only at the residual if True simplification in its literal principal-character identity; no full-route or closed-endpoint pass follows.",
+  "unconditional_zeta3_endpoint": false,
+  "local_lean_execution": false,
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false,
+  "local_l1_component_axiom_gate_completed": true
+}
