@@ -1,0 +1,18 @@
+{
+  "schema": "native-olean-mirror-v1",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.ATierWorkCheck:leanArts",
+  "module": "OddZetaConditional.NativeImports.Zeta3",
+  "hide": [
+    "OddZetaConditional.lean",
+    "OddZetaConditional"
+  ],
+  "declarations": [
+    "NumberTheory.NativeImports.ZETA3_FROM_RAW",
+    "NumberTheory.NativeImports.ZETA3_FROM_SHARP",
+    "NumberTheory.NativeImports.ZETA3",
+    "NumberTheory.NativeImports.ZETA3_RIEMANN_REALPART",
+    "NumberTheory.NativeImports.ZETA3_RIEMANN_NO_RATIONAL"
+  ],
+  "completion_marker": "ZETA3_SOURCE_FREE_OLEAN_MIRROR_PASS"
+}
