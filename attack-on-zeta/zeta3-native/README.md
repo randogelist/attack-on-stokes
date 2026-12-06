@@ -1,20 +1,20 @@
 # Native zeta-three assembly
 
-Status: **native conditional assembly passed at the recorded r3 source; sole-AHVRPNT extension reached Basic after successful integral and linear-form builds; fresh check required**.
-Target: A-Tier preparation, with explicit Stage 1 source inputs.
+Status: **sole-AHVRPNT soft A-Tier native work pass at source `9255d9ee1617c63af752e086184b21ecd7d38146`**.
+Target: A-Tier, soft, with AHVRPNT as the sole project axiom.
 Package: `attack-on-zeta`, Lean `4.33.0`, Mathlib
 `db584cd6d46c92f209a44c0f1c829460d327499d`.
 
 Native target:
 
 ```text
-+OddZetaConditional.Zeta3Native.WorkCheck:leanArts
++OddZetaConditional.Zeta3Native.SoftAWorkCheck:leanArts
 ```
 
 The assigned worker is `leaner-e-08`. A source publication or a submission
 does not establish queue state, a compiler pass, or final certification.
 
-## Native work record
+## Historical source-cut work record
 
 Request `zeta3-native-cutouts-20261206-e08-r1` compiled source
 `66669e703b683bfebab41124bcb7e2404033c9e9` on `leaner-e-08` and finished
@@ -46,16 +46,23 @@ exact endpoint checks and the declared axiom allowlists. Its successful native
 job is [here](https://github.com/randogelist/test/actions/runs/47679399375/job/146176750062),
 with the immutable receipt under `evidence/`.
 
-The new [sole-AHVRPNT assembly](SOFT_A.md) attaches the retained Beukers proof
+The [sole-AHVRPNT assembly](SOFT_A.md) attaches the retained Beukers proof
 bodies and constructs `Zeta3Native.beukersEndpoints` as a theorem. Its selected
-closed endpoint is `Zeta3Native.SoftA.ZETA3_IRRATIONAL`, whose only permitted
-project axiom is `Zeta3Native.SoftA.AHVRPNT`. This stronger source assembly has
-its own target `+OddZetaConditional.Zeta3Native.SoftAWorkCheck:leanArts` and
-requires its own matching worker result. The r3 soft-A replay compiled the integral and linear-form sources and then
-reported six compatibility errors in Basic; its exact receipt and the r4 repair
-are described in [SOFT_A.md](SOFT_A.md). The historical
-source-cut assembly below remains available with its original, explicitly
-broader axiom lists.
+closed endpoint is `Zeta3Native.SoftA.ZETA3_IRRATIONAL`, whose only additional
+project axiom is `Zeta3Native.SoftA.AHVRPNT`. Request
+`zeta3-soft-ahvrpnt-20261206-e08-r4` passed its complete
+`+OddZetaConditional.Zeta3Native.SoftAWorkCheck:leanArts` target at source
+`9255d9ee1617c63af752e086184b21ecd7d38146`.
+The [matching worker08 job](https://github.com/randogelist/test/actions/runs/47685018810/job/146194551039)
+finished with build exit code 0 and completed the final endpoint and axiom
+checks. The reconstructed Beukers theorem and parameterized implication use
+only the three standard axioms; each closed endpoint additionally uses exactly
+the selected AHVRPNT axiom. The exact receipt is
+[`evidence/zeta3-soft-ahvrpnt-20261206-e08-r4.json`](evidence/zeta3-soft-ahvrpnt-20261206-e08-r4.json).
+
+The historical source-cut assembly below remains available with its original,
+explicitly broader axiom lists and its separate
+`+OddZetaConditional.Zeta3Native.WorkCheck:leanArts` target.
 
 ## The assembled theorem
 
@@ -75,15 +82,19 @@ from the retained Beukers endpoints and either of two arithmetic inputs:
 The original Lean4.18 theorem and its complete preserved source package remain
 at `../zeta3-original/`. That package does not import this native assembly.
 
-## Stage 1: the source endpoints are explicit
+## Historical Stage 1: the source endpoints are explicit
+
+This table describes the earlier `ProjectInputs` wrappers. The selected
+`SoftA` endpoint instead supplies the Beukers theorem bodies and uses the
+single explicit `SoftA.AHVRPNT` axiom, as verified above.
 
 | Source input | Exact role | Current native status |
 | --- | --- | --- |
-| `ProjectInputs.retainedBeukersSource` | Original integral identity, integer coefficients, strict positivity, and upper bound | Explicit retained-source axiom; replay of the original analytic/integrality proofs is not yet attached |
+| `ProjectInputs.retainedBeukersSource` | Original integral identity, integer coefficients, strict positivity, and upper bound | Historical retained-source axiom; the selected `SoftA` assembly replaces it with the proved `beukersEndpoints` |
 | `ProjectInputs.strongPNTSource` | `psi(x)-x = O(x exp(-c sqrt(log x)))` for some positive c | Exact theorem-statement cut from the historically ported donor; provider proof is not imported in this stage |
 | `Zeta3Framework.NativeArithmetic.principalRawCharacterEstimate` | Full-AHVR principal arithmetic output | Existing authorized project input, reused without another normalization axiom |
 
-Only the first two are new global axiom declarations in this assembly.
+Only the first two are new global axiom declarations in that earlier assembly.
 The AHVR closure does **not** use `strongPNTSource` or the weak sharp
 critical-line reconstruction axiom. Full AHVR and that weaker sharp statement
 remain distinct inputs.
@@ -105,8 +116,10 @@ the base-21 denominator estimate, or the final geometric contraction.
 | `ProjectInputs.lean` | The explicit source-axiom instances and optional closed wrappers |
 | `WorkCheck.lean` | Exact-type examples and separate transitive axiom allowlists for the core and the two wrappers |
 
-The proofs are source candidates until the exact assigned-worker target passes.
-No closure sign is associated with this source preparation.
+These native bridges passed the earlier source-cut target at its recorded r3
+source. The attached Beukers proof bodies and sole-AHVRPNT endpoint passed the
+selected soft A-Tier target at its own recorded r4 source. Each result retains
+its exact source and request binding.
 
 ## The arithmetic splice
 
@@ -215,12 +228,14 @@ preflight with missing `/opt/lean/toolchains/lean-4.18.0-linux/bin/lake`.
 Its proof compilation never started. This new assembly uses the existing
 Lean4.33 foundation and has a fresh request binding.
 
-## Current next gate
+## Evidence boundary
 
-The selected `SoftAWorkCheck` target checks the attached Beukers proof bodies
-and requires AHVRPNT to be the sole project axiom in the final endpoints.
-This new source replay must obtain its own native result; the r3 pass verifies
-the earlier conditional assembly and does not cover the new source files.
+The selected `SoftAWorkCheck` target passed on worker08 at source
+`9255d9ee1617c63af752e086184b21ecd7d38146`. Its gate checks the attached
+Beukers proof bodies and requires AHVRPNT to be the sole project axiom in all
+three final endpoints. This is a soft A-Tier native work pass; final
+certification, database admission, and binary publication are separate.
+Updating these records does not establish a compiler result for a later commit.
 
 The StrongPNT provider attachment remains an alternative route. It is not
 required by the selected soft A-Tier AHVRPNT endpoint. A later fully

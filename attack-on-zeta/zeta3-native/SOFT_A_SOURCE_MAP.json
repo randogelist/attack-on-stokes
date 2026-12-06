@@ -1,6 +1,6 @@
 {
   "schema": "zeta3-soft-a-sole-ahvrpnt-source-v1",
-  "classification": "REPAIRED_SOURCE_NOT_NATIVE_PASS",
+  "classification": "SOFT_A_NATIVE_WORK_PASS_AT_PINNED_SOURCE",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "package": "attack-on-zeta",
@@ -39,7 +39,18 @@
   "upstream_beukers_source": "ahhwuhu/zeta_3_irrational@e8785315a01c8fbcddaa0fc03b3c8b29a61bc1f1",
   "upstream_license": "Apache-2.0",
   "source_tail_removed": "Prime-counting/PNT and old irrationality tail after JJ_upper",
-  "native_work_result": "CURRENT_REPAIR_NOT_OBSERVED",
+  "native_work_result": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "compiled_source_commit": "9255d9ee1617c63af752e086184b21ecd7d38146",
+  "endpoint_axiom_check_completed": true,
+  "source_core_observed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "closed_endpoints_observed_additional_axioms": [
+    "Zeta3Native.SoftA.AHVRPNT"
+  ],
+  "unconditional_zeta3_endpoint": false,
   "local_lean_execution": false,
   "final_certification": false,
   "files": [
@@ -146,10 +157,13 @@
     }
   ],
   "last_observed_request": {
-    "request_id": "zeta3-soft-ahvrpnt-20261206-e08-r3",
-    "source_commit": "1212671243230085483ef1df758b6fcef9080ef5",
-    "result": "FINISHED_EXIT_1",
-    "record": "attack-on-zeta/zeta3-native/evidence/zeta3-soft-ahvrpnt-20261206-e08-r3.json"
+    "request_id": "zeta3-soft-ahvrpnt-20261206-e08-r4",
+    "source_commit": "9255d9ee1617c63af752e086184b21ecd7d38146",
+    "request_commit": "37a8ac0135e1505ffcfcb51b75f6fab0f0c3574e",
+    "run_id": 47685018810,
+    "job_id": 146194551039,
+    "result": "FINISHED_EXIT_0",
+    "record": "attack-on-zeta/zeta3-native/evidence/zeta3-soft-ahvrpnt-20261206-e08-r4.json"
   },
   "repair_request_id": "zeta3-soft-ahvrpnt-20261206-e08-r4",
   "repair_scope": "Function-form finite-sum measurability and explicit ENNReal finite-product bounds in Basic; all theorem signatures and selected sole axiom preserved."

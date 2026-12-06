@@ -1,0 +1,128 @@
+{
+  "schema": "zeta3-native-work-evidence-v1",
+  "classification": "SOFT_A_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "9255d9ee1617c63af752e086184b21ecd7d38146",
+  "request_id": "zeta3-soft-ahvrpnt-20261206-e08-r4",
+  "request_commit": "37a8ac0135e1505ffcfcb51b75f6fab0f0c3574e",
+  "request_url": "https://github.com/randogelist/test/blob/37a8ac0135e1505ffcfcb51b75f6fab0f0c3574e/requests/zeta3-soft-ahvrpnt-20261206-e08-r4.json",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.SoftAWorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "runner_name": "Leaner-08",
+  "run_id": 47685018810,
+  "run_attempt": 1,
+  "job_id": 146194551039,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47685018810/job/146194551039",
+  "job_conclusion": "success",
+  "job_binding_provenance": "The exact request-named worker08 job was selected from run 47685018810; its logs were retrieved by job ID 146194551039. The native terminal event independently confirms request, source, target, worker, run, and attempt.",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-06T18:26:08.398338+00:00",
+  "modules_recorded_built": [
+    "OddZetaConditional.Zeta3Native.BeukersSource.Basic",
+    "OddZetaConditional.Zeta3Native.BeukersReplay",
+    "OddZetaConditional.Zeta3Native.SoftA",
+    "OddZetaConditional.Zeta3Native.SoftAWorkCheck"
+  ],
+  "build_jobs_reported": 8724,
+  "printed_axiom_lists": [
+    {
+      "declaration": "Zeta3Native.beukersEndpoints",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.irrational_of_AHVRPNT",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.ZETA3_IRRATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "Zeta3Native.SoftA.AHVRPNT"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.ZETA3_RIEMANN_REALPART",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "Zeta3Native.SoftA.AHVRPNT"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.ZETA3_RIEMANN_NO_RATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "Zeta3Native.SoftA.AHVRPNT"
+      ]
+    }
+  ],
+  "source_endpoints_checked_by_gate": [
+    "Zeta3Beukers.linear_int",
+    "Zeta3Beukers.JJ_eq_form",
+    "Zeta3Beukers.JJ_pos",
+    "Zeta3Beukers.JJ_upper",
+    "Zeta3Native.beukersEndpoints",
+    "Zeta3Native.SoftA.irrational_of_AHVRPNT"
+  ],
+  "source_core_allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "closed_endpoints_checked_by_gate": [
+    "Zeta3Native.SoftA.ZETA3_IRRATIONAL",
+    "Zeta3Native.SoftA.ZETA3_RIEMANN_REALPART",
+    "Zeta3Native.SoftA.ZETA3_RIEMANN_NO_RATIONAL"
+  ],
+  "sole_additional_project_axiom": "Zeta3Native.SoftA.AHVRPNT",
+  "selected_axiom_required_and_observed": true,
+  "expected_completion_marker": "ZETA3_SOFT_A_AHVRPNT_ONLY_CHECK_COMPLETE",
+  "expected_completion_marker_observed": true,
+  "endpoint_axiom_check_completed": true,
+  "sorryAx_in_endpoint_dependencies": false,
+  "retainedBeukersSource_in_endpoint_dependencies": false,
+  "strongPNTSource_in_endpoint_dependencies": false,
+  "legacy_principal_estimate_in_endpoint_dependencies": false,
+  "sharp_zero_statistic_in_endpoint_dependencies": false,
+  "native_terminal_event": {
+    "event": "finished",
+    "exit_code": 0,
+    "github_run_attempt": "1",
+    "github_run_id": "47685018810",
+    "package_dir": "attack-on-zeta",
+    "phase": "build",
+    "request_id": "zeta3-soft-ahvrpnt-20261206-e08-r4",
+    "runner_name": "Leaner-08",
+    "slot": "08",
+    "source_commit": "9255d9ee1617c63af752e086184b21ecd7d38146",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+OddZetaConditional.Zeta3Native.SoftAWorkCheck:leanArts",
+    "utc": "2026-12-06T18:26:08.398338+00:00"
+  },
+  "result_scope": "Exact r4 source, package, target, and worker only. Complete implication from the full principal-character AHVRPNT estimate to actual zeta(3) irrationality; closed endpoints retain that sole project axiom. Documentation publication does not recompile a later commit.",
+  "unconditional_zeta3_endpoint": false,
+  "local_lean_execution": false,
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false
+}
+

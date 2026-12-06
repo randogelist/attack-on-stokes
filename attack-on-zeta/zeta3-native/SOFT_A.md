@@ -1,8 +1,40 @@
 # Zeta-three irrationality with AHVRPNT as the sole project axiom
 
-Status: **r3 built the integral and linear-form sources; Basic compatibility repair prepared for a fresh worker08 check**.
+Status: **sole-AHVRPNT soft A-Tier native work pass at source `9255d9ee1617c63af752e086184b21ecd7d38146`**.
 This is the selected soft A-Tier extension of the native conditional assembly
 that passed worker08 at source `76db21f37cec9d956ef56be8023d1d095a488d85`.
+
+## Verified r4 result
+
+Request `zeta3-soft-ahvrpnt-20261206-e08-r4` passed the complete
+`+OddZetaConditional.Zeta3Native.SoftAWorkCheck:leanArts` target on
+`leaner-e-08`, at source `9255d9ee1617c63af752e086184b21ecd7d38146`.
+The [matching native job](https://github.com/randogelist/test/actions/runs/47685018810/job/146194551039)
+records a terminal build exit code of 0 at `2026-12-06T18:26:08.398338+00:00`.
+The immutable request was published at Test commit
+`37a8ac0135e1505ffcfcb51b75f6fab0f0c3574e`.
+The complete result binding and observed axiom lists are retained in
+[`evidence/zeta3-soft-ahvrpnt-20261206-e08-r4.json`](evidence/zeta3-soft-ahvrpnt-20261206-e08-r4.json).
+
+The repaired `Basic.lean`, `BeukersReplay.lean`, `SoftA.lean`, and
+`SoftAWorkCheck.lean` all built successfully. The worker printed:
+
+| Declaration | Observed transitive axioms |
+| --- | --- |
+| `Zeta3Native.beukersEndpoints` | `propext`, `Classical.choice`, `Quot.sound` |
+| `Zeta3Native.SoftA.irrational_of_AHVRPNT` | `propext`, `Classical.choice`, `Quot.sound` |
+| Each of the three closed soft A-Tier endpoints below | Those three standard axioms plus exactly `Zeta3Native.SoftA.AHVRPNT` |
+
+The target also checked all four retained Beukers endpoints, required the
+selected AHVRPNT axiom in each closed endpoint, and completed the axiom gate.
+No retained-Beukers, StrongPNT, old principal-estimate, sharp-statistic, or
+`sorryAx` dependency is present in those closed endpoints.
+
+This verifies the complete implication from the selected AHVRPNT estimate to
+irrationality of the actual zeta value. The closed endpoints retain that one
+project axiom. The result is a native work pass; final certification, database
+admission, and binary publication remain separate evidence stages. The pass is
+bound to the compiled source above, not to the later documentation commit.
 
 ## Native work record and compatibility repair
 
@@ -59,8 +91,8 @@ The exact receipt is
 The r4 candidate uses the pinned function-form finite-sum measurability rule
 and explicit finiteness of products of `ENNReal.ofReal` values in `Basic.lean`.
 Its theorem statements and selected AHVRPNT contract are preserved. Previously
-compiled source modules and the final adapters are unchanged. This source
-repair requires its own matching native result.
+compiled source modules and the final adapters are unchanged. The matching r4
+result above verifies this repair and the complete soft A-Tier target.
 
 ## The selected input
 
@@ -173,13 +205,13 @@ The old retained-Beukers, StrongPNT, principal-estimate, and sharp-statistic
 axioms are all outside the new endpoint's permitted dependency list.
 An unexpected axiom, including `sorryAx`, fails the target.
 
-Expected completion marker:
+Observed completion marker:
 
 ```text
 ZETA3_SOFT_A_AHVRPNT_ONLY_CHECK_COMPLETE
 ```
 
-Source preparation is not a native pass. A matching worker result is required
-before marking this soft A-Tier assembly as checked; final certification is
-separate. The preserved original Lean4.18 package and the previously checked
-native conditional assembly remain available under their existing paths.
+The r4 native work result establishes this gate at the exact recorded source.
+Final certification remains separate. The preserved original Lean4.18 package
+and the previously checked native conditional assembly remain available under
+their existing paths.
