@@ -25,3 +25,9 @@ name = "PrimeRootDecomposition"
 
 [[lean_lib]]
 name = "PrimeRootDecompositionWorkCheck"
+
+[[lean_lib]]
+name = "PrimeRootDensity"
+
+[[lean_lib]]
+name = "PrimeRootDensityWorkCheck"
