@@ -57,6 +57,7 @@ globs = [
 name = "Frontdoor"
 roots = ["Frontdoor"]
 globs = [
+  "Frontdoor",
   "Frontdoor.AlphabetEdge",
   "Frontdoor.AnchorBridge",
   "Frontdoor.ArithmeticClosure",
