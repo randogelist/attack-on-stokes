@@ -1,0 +1,29 @@
+import OddZetaConditional.Zeta3PrimePoleCancellationEdge
+
+/-!
+Assigned-worker intermediate work-check for the independent rational
+local-integrality and anchored pole-cancellation edge. No actual cube
+dilation or actual anchored-family bridge is imported.
+No local Lean or kernel execution was performed.
+-/
+
+#check AttackOnZeta.Zeta3PrimePoleCancellationEdge.locallyIntegral_add
+#print axioms AttackOnZeta.Zeta3PrimePoleCancellationEdge.locallyIntegral_add
+
+#check AttackOnZeta.Zeta3PrimePoleCancellationEdge.locallyIntegral_sub
+#print axioms AttackOnZeta.Zeta3PrimePoleCancellationEdge.locallyIntegral_sub
+
+#check AttackOnZeta.Zeta3PrimePoleCancellationEdge.locallyIntegral_mul
+#print axioms AttackOnZeta.Zeta3PrimePoleCancellationEdge.locallyIntegral_mul
+
+#check AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_cancel_pole
+#print axioms AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_cancel_pole
+
+#check AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_locallyIntegral
+#print axioms AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_locallyIntegral
+
+#check AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_cancel_pole_locallyIntegral
+#print axioms AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_cancel_pole_locallyIntegral
+
+#check AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_residual_identity
+#print axioms AttackOnZeta.Zeta3PrimePoleCancellationEdge.anchored_residual_identity

@@ -1,0 +1,25 @@
+import OddZetaConditional.Zeta3RichardsonContractionEdge
+
+/-!
+Assigned-worker intermediate work-check for edge E10: actual Richardson
+contraction and fixed anchor bounds. No anchored-family bridge or actual
+cube-dilation formalization is imported or constructed by this target.
+-/
+
+#check AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_error_contraction
+#print axioms AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_error_contraction
+
+#check AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_dyadic_increases
+#print axioms AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_dyadic_increases
+
+#check AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_one
+#print axioms AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_one
+
+#check AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_one_pos
+#print axioms AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_one_pos
+
+#check AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_anchor_gap
+#print axioms AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_anchor_gap
+
+#check AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_two_lt
+#print axioms AttackOnZeta.Zeta3RichardsonContractionEdge.richardson_two_lt
