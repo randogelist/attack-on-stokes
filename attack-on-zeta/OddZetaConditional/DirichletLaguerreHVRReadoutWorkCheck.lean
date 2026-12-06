@@ -1,0 +1,11 @@
+import LanglandsAssembly.AHVRPNTHVRDirichletLaguerreBridge
+
+set_option autoImplicit false
+noncomputable section
+
+open LanglandsAssembly
+open LanglandsAssembly.GrandRHArithmeticSkeleton
+open LanglandsAssembly.AHVRPNTHVRDirichletLaguerreBridge
+
+#check hvrPacketCell_eq_dirichletWindow
+#print axioms hvrPacketCell_eq_dirichletWindow
