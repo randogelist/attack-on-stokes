@@ -1,0 +1,121 @@
+ZETA(7) | POINTWISE RATIONAL SEED 101/100
+Date: 2026-12-06
+Scope: finite rational-denominator exclusion, actual determinant carry, and
+two-prime AHVRPNT negativity. Not an irrationality theorem.
+Module: ZetaOddSeed101.lean. Prepared source only.
+
+1. RIGOROUS EULER-ETA ENCLOSURE (B-TIER ANALYTICAL PROVIDER)
+
+Let w(t)=(-log t)^6/720 on 0<t<1.
+The elementary Gamma integral gives
+  int_0^1 t^i w(t) dt = 1/(i+1)^7.
+The alternating eta series at 7 equals int_0^1 w(t)/(1+t) dt.
+Multiplication by 64/63 gives z=zeta(7).
+For M>=1 define the exact rational Euler transform
+  T_M=(64/63) sum_{j=0}^{M-1} 2^(-j-1)
+                       sum_{i=0}^j (-1)^i choose(j,i)/(i+1)^7.
+The inner sum equals int_0^1 (1-t)^j w(t) dt.
+The finite geometric series and its positive remainder give
+  T_M <= z <= T_M+(64/63)2^(-M).
+Indeed the remainder integral is
+  (64/63) int_0^1 w(t)/(1+t) ((1-t)/2)^M dt
+and int w=1. These identities use no RH, GRH, AHVRPNT or assumption
+of irrationality.
+
+2. FINITE INTEGER CHECKER
+
+Fix M=620 and B=10^200. Let
+  C_i=choose(M,i), H_i=sum_{j=i+1}^M choose(M,j).
+The finite binomial identity
+  sum_{j=i}^{M-1} 2^(M-j-1) choose(j,i) = H_i
+follows by counting binary words of length M whose (i+1)th one is at
+position j+1. Therefore
+  T_M = (64/(63*2^M)) sum_{i=0}^{M-1} (-1)^i H_i/(i+1)^7.
+The integer recurrence begins with C_0=1,H_0=2^M-1 and accumulator 0.
+At each index i add (-1)^i H_i floor(B/(i+1)^7) to the accumulator,
+then update C_{i+1}=C_i(M-i)/(i+1), H_{i+1}=H_i-C_{i+1}.
+The binomial division is exact. This computes S in etaAccumulator.
+Since H_i<=2^M and the fixed-point rounding error of each reciprocal
+is less than 1/B, the rational midpoint Q=64 S/(63*2^M*B) satisfies
+  |T_M-Q| <= (64/63) M/B.
+Thus with E=(64/63) M/B,
+  Q-E <= z <= Q+E+(64/63)2^(-M).
+This last actual-zeta enclosure is precisely EtaReadout.
+The finite numeric checker is separate from the analytical provider.
+The module checks the integer accumulator and its rational comparisons
+using ordinary decide, not native_decide.
+
+3. VERIFIED PAPER/INTEGER COMPUTATION
+
+Two independent exact integer calculations were performed:
+(a) common denominator lcm(1,...,620)^7 and finite differences of
+    reciprocal seventh powers;
+(b) fixed-point binomial-tail recurrence above.
+They give the same enclosing decimal interval
+  L/10^180 <= z <= (L+1)/10^180,
+where L is the following integer:
+1008349277381922826839797549849796759599863560565238706417283136571601478317355735346096968913851323968961453651491074887286777419840335440315798301033984562121069463585243906583353
+Let c99,c100 be the exact integers defined in the Lean module.
+The arithmetic comparisons give
+  c99-89839/10^6 <= 99! z <= c99-89838/10^6,
+  c100+16184/10^6 <= 100! z <= c100+16185/10^6.
+The exact integer relation is c100-100*c99=-9.
+
+4. TRANSFER TO ACTUAL DETERMINANTS
+
+From the earlier Christoffel minimization representation, use the test
+polynomial t^n. This gives
+  0 <= z-r_n <= int_0^1 t^(2n) w(t)/(1-t) dt
+              = sum_{j>=2n+1} j^(-7)
+              <= 1/[6*(2n)^6].
+In particular |z-r_n|<=1/n for n>=1. The weaker inequality is the
+DeterminantTail provider in Lean.
+For k=99,100 we have k!<=10^158 and 2^(k*k)>=10^170;
+hence |A_k-k!z|<=10^(-12), certainly <=10^(-8).
+The Lean module derives the latter inequality, so
+  c99-.0899 <= A_99 <= c99-.0898,
+  c100+.0161 <= A_100 <= c100+.0162.
+Both chosen integers are the unique nearest integers to the respective
+determinant phases. The carry is exactly -9, nonzero.
+
+5. AHVRPNT TWO-PRIME WITNESS
+
+For real s,x put
+  D(s,x)=log(2)/2^(s+2)*(1-cos(4*pi*x))
+        +log(3)/3^(s+2)*(1-cos(6*pi*x)),
+  C(s)=2*pi^2*(log(2)/2^s+log(3)/3^s)>0.
+If |x-b|<=1/6 for an integer b, then for p=2,3 we have
+  |sin(pi*p*(x-b))|>=2*p*|x-b|,
+using sin(t)>=2t/pi on [0,pi/2].
+Consequently D(s,x)/C(s)>=4/pi^2*|x-b|^2
+                         >=(1/4)*|x-b|^2, since pi<4.
+This elementary inequality is the explicit TwoPrimeLocalLower provider.
+At seed s=101/100, (s-1)^(-2)=10000, so the exact witness is
+  W=9/16-10000 D(s,A_99)/C(s).
+The rational interval in Section 4 yields
+  W<=9/16-2500*(898/10000)^2=-19.5976<-19.
+The Lean receiver uses this deliberately weaker rational upper bound,
+not the unformalized numerical cosine evaluation.
+
+6. SOUNDNESS AND LIMITATION
+
+The endpoint ZETA7_SEED101_EXCLUDES_FACTORIAL_DENOMINATORS proves
+  EtaReadout -> forall r:Q, denominator(r) divides 99! -> z != r.
+If r.den divides 99!, then 99!*r is an integer; it cannot belong to
+the strictly interior interval between c99-1 and c99.
+The separate theorem excludes every denominator <=99.
+No determinant or prime-sum provider is required for these two
+bounded-denominator results.
+
+The carry and two-prime negativity endpoints use the explicit additional
+providers above. The finite computation cannot prove that zeta(7) is
+irrational: it rules out only a finite denominator class, not arbitrary
+rational denominators. A rational number whose denominator does not
+divide 99! can display the same finite phase observations. Cofinal
+nonzero carries (or a new denominator-independent soundness theorem)
+remain necessary for the existing route to unrestricted irrationality.
+
+Status: B-Tier analytical derivation, exact integer arithmetic checked
+outside Lean, Lean source prepared but not compiled. EtaReadout,
+DeterminantTail and TwoPrimeLocalLower have not been formally discharged.
+No new axiom, sorry, proof audit, native execution or final certification.
