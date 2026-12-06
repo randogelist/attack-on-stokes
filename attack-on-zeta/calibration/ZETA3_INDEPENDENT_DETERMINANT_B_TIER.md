@@ -2,9 +2,11 @@
 
 Status: **B-Tier mathematical derivation and prepared Lean source. The independent
 irrationality proof is not closed.** The third native check built the finite
-roots, affine/slope algebra, annihilator construction, and Cauchy comparisons,
-but failed in three other modules. Their corrections and the new
-[dual admission modules](ZETA3_DUAL_ADMISSION_B_TIER.md) await matching results.
+roots, affine/slope algebra, annihilator construction, and Cauchy comparisons.
+The following worker-10 check built the quadratic minimum, finite enclosure,
+dual admission, and actual moment series. Both worker-10/11 targets finished
+with arithmetic elaboration errors, now repaired in prepared source; see
+[the dual admission record](ZETA3_DUAL_ADMISSION_B_TIER.md).
 No certification is claimed. See [the finite-step record](ZETA3_FINITE_STEPS_B_TIER.md).
 
 Follow-up: [the finite-step batch](ZETA3_FINITE_STEPS_B_TIER.md) now
@@ -13,8 +15,10 @@ all-order normalized coefficients, an exact unique normalized quadratic
 minimum, actual moment-series comparisons, and an actual finite zeta enclosure.
 It removes the analytic premise from the
 order-two seed and extends the finite exclusion to every denominator
-dividing 120. The all-order error formalization and cofinal arithmetic
-claim remain open.
+dividing 120. The new [recursive beta optimizer](ZETA3_BETA_OPTIMIZER_B_TIER.md)
+and integration now supply the all-order error bounds in prepared source.
+Native acceptance of that new chain is unobserved, and the independent
+cofinal arithmetic claim remains open.
 
 Source inventory: attack-on-stokes/main at
 b77aa2b2fede16030a0bf6dd42697cd6c8905d67. The package retains Lean 4.33.0 and
@@ -534,13 +538,13 @@ finite annihilator identities, actual first roots, finite arithmetic
 soundness, the exact normalized moment minimum, finite matrix comparisons,
 and the explicitly conditional receiver.
 
-There are two distinct remaining obligations:
+The two remaining kinds of work are:
 
-1. Finish the integral-free matrix route in
-   [the error bridge](ZETA3_MATRIX_ERROR_BRIDGE_B_TIER.md) to construct the
-   general DeterminantEnclosure. The exact moment minimum, scalar series,
-   strict matrix comparisons, and enclosure transfer now have prepared
-   proof bodies. The all-order finite beta optimizer remains.
+1. Obtain matching native results for the new integral-free matrix route
+   in [the error bridge](ZETA3_MATRIX_ERROR_BRIDGE_B_TIER.md). The recursive
+   finite beta optimizer, exact comparison minimum, and all-order strict
+   enclosure now have prepared proof bodies. They add no research input to
+   the analytic theorem; native acceptance of the new source is unobserved.
 2. Prove cofinal success of the actual determinant remainder inequality.
    This is the unresolved mathematical step in this route, not merely a formalization task.
 
@@ -549,7 +553,7 @@ the residue (k!U_n) mod V_n and the cofactor sum s_n. The next useful
 result would be an arithmetic recurrence, congruence, or lower bound that
 forces those actual residues outside the narrow band cofinally.
 
-Current native integration target, assigned and initially submitted:
+Initial native integration target, retained as historical evidence:
 
     package: attack-on-zeta
     target: +OddZetaConditional.Zeta3FiniteProgress:leanArts
@@ -564,7 +568,11 @@ while building Zeta3CauchyPositivity successfully; see
 The third request at 24e78b35223f73feb2b004615dc0d52d231a3e64 built five
 further modules and still finished with build exit 1; see
 [the third bound observation](ZETA3_FINITE_NATIVE_R3.json).
-The latest corrected integration and dual admission source need their own
-immutable requests and matching results on the newly assigned workers 10
-and 11. Prepared source, a native work pass, final certification, and a
-proof of the open cofinal theorem remain separate.
+At source d2a3b2d70e69746d49352e113633c5dc12ce8b18, worker 10 built
+MomentQuadratic, FiniteEnclosure, DualAdmission, and MomentSeries, while
+both worker-10/11 targets finished with build exit 1. See
+[the dual-batch bound observation](ZETA3_DUAL_NATIVE_R1.json).
+The next assigned targets are the complete constructed Zeta3BetaAdmission
+on worker 10 and the repaired Zeta3DualCertificate on worker 11. Prepared
+source, a native work pass, final certification, and a proof of the open
+cofinal theorem remain separate.

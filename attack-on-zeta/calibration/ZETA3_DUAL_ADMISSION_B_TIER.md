@@ -1,8 +1,9 @@
 # Zeta(3): exact dual admission and a narrower rational interval
 
 Status: B-Tier derivations and prepared Lean proof bodies. The independent
-irrationality proof remains conditional on the two explicit admissions in
-Section 5. The user assigned native workers leaner-e-10 and leaner-e-11 for
+irrationality proof remains conditional on arithmetic cofinality. The new
+finite beta construction supplies the analytic admission in prepared source;
+its native acceptance is unobserved. The user assigned native workers leaner-e-10 and leaner-e-11 for
 this batch. Prepared source and successful native work checks are separate.
 
 ## 1. The finite moment minimum has an exact matrix dual
@@ -171,7 +172,7 @@ determinantRoot. It does not assert an exact asymptotic constant for the
 remaining shifted error. Source: Zeta3RationalInterval and the shifted
 actual-root facade in Zeta3DualCertificate.
 
-## 5. The two remaining admissions
+## 5. Constructing the analytic admission; remaining arithmetic input
 
 The prepared combined receiver is
 
@@ -186,10 +187,17 @@ The prepared combined receiver is
 \]
 
 These are AllOrderBetaAdmission and CofinalShiftedCertificate, paired as
-IndependentDualAdmission. They are propositions and theorem arguments,
-not declared axioms. The finite beta optimizer has an explicit paper
-construction, but its all-order Lean implementation remains. The cofinal
-arithmetic admission still needs an independent mathematical proof.
+IndependentDualAdmission in the original receiving module. The new
+[recursive optimizer](ZETA3_BETA_OPTIMIZER_B_TIER.md) constructs the first
+proposition in prepared Lean source. Zeta3BetaOptimizer gives rational
+normalized vectors at every order; Zeta3BetaMinimum proves their exact
+finite minimum; Zeta3BetaAdmission supplies the two certificates and
+strictDeterminantEnclosure with no analytic hypothesis.
+
+The new receiver Zeta3BetaAdmission.ZETA3_IRRATIONAL_OF_COFINAL_SHIFTED_CERTIFICATE
+therefore has only CofinalShiftedCertificate as its explicit research input.
+The cofinal arithmetic admission still needs an independent mathematical
+proof. New source preparation does not establish native acceptance.
 
 With a supplied enclosure and freely chosen n, cofinal success is equivalent
 to irrationality on paper. In the reverse direction, irrationality makes
@@ -216,9 +224,20 @@ This batch has separate user-assigned targets:
 | leaner-e-10 | +OddZetaConditional.Zeta3AnalyticAdmission:leanArts | Actual series and matrix duality, finite beta transfer, combined conditional receiver, and repaired finite-progress integration |
 | leaner-e-11 | +OddZetaConditional.Zeta3DualCertificate:leanArts | Sharp two-branch and full shifted integer admission, exact failure band, actual-root/cofinal receivers |
 
-Both use package attack-on-zeta with its unchanged Lean 4.33.0 and pinned
-Mathlib db584cd6d46c92f209a44c0f1c829460d327499d. The source has independent
-static reviews. Native acceptance of the new modules is unobserved in this
-record. Each fresh immutable request must bind its exact source and worker;
-publication alone does not establish a queued or running state. A work pass
-does not prove either remaining admission or constitute final certification.
+Both used package attack-on-zeta with its unchanged Lean 4.33.0 and pinned
+Mathlib db584cd6d46c92f209a44c0f1c829460d327499d. At source
+d2a3b2d70e69746d49352e113633c5dc12ce8b18, worker 10 built
+MomentQuadratic, FiniteEnclosure, DualAdmission, and MomentSeries. Both
+targets finished with build exit 1: the shared RationalInterval module
+used two unavailable multiplication interfaces; worker 10 also reported
+that the old seed's rational numerator and denominator did not reduce.
+The exact request/run/attempt/worker observations are retained in
+[ZETA3_DUAL_NATIVE_R1.json](ZETA3_DUAL_NATIVE_R1.json).
+
+Scoped source repairs address those diagnostics. The next analytic batch
+adds the finite beta optimizer and its completion; see
+[the recursive construction](ZETA3_BETA_OPTIMIZER_B_TIER.md).
+These new sources have no native acceptance observation yet. Each fresh
+immutable request must bind its exact source and worker; publication alone
+does not establish a queued or running state. A work pass does not prove
+arithmetic cofinality or constitute final certification.

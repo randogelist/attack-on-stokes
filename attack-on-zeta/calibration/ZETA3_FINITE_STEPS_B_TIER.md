@@ -3,8 +3,11 @@
 Status: B-Tier derivations and prepared Lean source. The new finite
 conclusions have no research-provider arguments. The third assigned native
 check built the finite roots, affine/slope algebra, annihilator construction,
-and Cauchy comparisons. Integration failed in the finite enclosure, old
-certificate seed, and quadratic module; their corrections await a new result.
+and Cauchy comparisons. The following worker-10 check also built the finite
+enclosure, quadratic minimum, dual matrix admission, and actual moment series.
+Both worker-10/11 targets then failed in shared arithmetic elaboration;
+worker 10 also exposed an old certificate-seed normalization. Scoped repairs
+are prepared for those observed errors.
 The follow-up [dual admission batch](ZETA3_DUAL_ADMISSION_B_TIER.md) adds
 actual moment-series comparisons and sharper integer admission. No claim
 of zeta(3) irrationality is made.
@@ -283,11 +286,15 @@ and one-half C_2 squared entrywise. These finite strict gaps will supply
 strictness after the separate non-strict limiting comparisons.
 
 Both modules are imported by Zeta3FiniteProgress. CauchyComparison built in
-the third attempt; MomentQuadratic exposed finite elaboration errors and
-has scoped corrections. Zeta3MomentSeries now prepares the scalar limiting
-passage, and Zeta3AnalyticAdmission transfers finite beta certificates to
-the strict actual error. The all-order beta optimizer remains to be
-implemented. See [the dual admission batch](ZETA3_DUAL_ADMISSION_B_TIER.md)
+the third attempt; MomentQuadratic and MomentSeries built in the following
+worker-10 attempt at source d2a3b2d70e69746d49352e113633c5dc12ce8b18.
+Zeta3MomentSeries supplies the scalar limiting passage, and the prepared
+Zeta3AnalyticAdmission transfers finite beta certificates to
+the strict actual error. The new Zeta3BetaOptimizer and Zeta3BetaMinimum
+construct the all-order beta certificates, and Zeta3BetaAdmission supplies
+the enclosure without an analytic input in prepared source. See
+[the recursive optimizer](ZETA3_BETA_OPTIMIZER_B_TIER.md),
+[the dual admission batch](ZETA3_DUAL_ADMISSION_B_TIER.md)
 and [the matrix error bridge](ZETA3_MATRIX_ERROR_BRIDGE_B_TIER.md).
 
 ## 6. What this removes, and what remains
@@ -297,19 +304,19 @@ and [the matrix error bridge](ZETA3_MATRIX_ERROR_BRIDGE_B_TIER.md).
 | Affine dependence of the actual determinant | General proof body for every weight and order |
 | Nonzero weight-three slope | Positive determinant via finite Cauchy/Schur algebra |
 | Normalized coefficients at every order | Existence, uniqueness, and exact readout as the original root |
-| Exact moment minimum | Prepared finite completion and unique normalized minimum for every real X |
-| Matrix tail comparisons | Prepared positive remainder identities and finite telescoping inequalities |
-| Actual moment series and limiting comparisons | Prepared HasSum, telescoping, and strict beta comparison proofs |
-| Analytic admission | Reduced to finite beta PSD certificates and normalized upper test vectors |
+| Exact moment minimum | Finite completion and unique normalized minimum; module built at d2a3b2d7 |
+| Matrix tail comparisons | Positive remainder identities and finite telescoping; module built at 24e78b35 |
+| Actual moment series and limiting comparisons | HasSum, telescoping, and strict beta comparisons; module built at d2a3b2d7 |
+| Analytic admission | Prepared all-order construction from rational beta optimizers and their exact minima |
 | Arithmetic admission | Sharp two-branch check and full shifted interval check; the latter uses width O(n^-5) |
 | Analytic enclosure for the order-two seed | Actual positive-series proof, with no enclosure input |
 | First finite factorial exclusion | Extended to 5!, with an explicit cell and every denominator dividing 120 excluded |
-| General n^-4 determinant enclosure | Paper proof exists; its general Lean formalization remains |
+| General n^-4 determinant enclosure | Prepared strict all-order proof with no analytic hypothesis in Zeta3BetaAdmission |
 | Cofinal success of actual determinant certificates | Still unproved independently in this route |
 
 Increasing a finite denominator bound does not prove irrationality.
-The remaining all-order formal task is the finite beta optimizer, which
-feeds the now-prepared enclosure assembly. The independent cofinal
+The all-order optimizer and enclosure assembly now have prepared proof
+bodies awaiting their own native result. The independent cofinal
 arithmetic theorem remains necessary after that analytic work.
 
 ## 7. Source and execution scope
@@ -354,9 +361,18 @@ FiniteEnclosure, DeterminantCertificate, and MomentQuadratic; see
 explicit function equality and finite families, an explicitly cast harmonic
 identity, parenthesized summation, and finite literal normalization.
 
-The next user-assigned checks use worker 10 for Zeta3AnalyticAdmission,
-which imports the repaired finite-progress integration, and worker 11 for
-the independent arithmetic target Zeta3DualCertificate.
+The following user-assigned checks used worker 10 for Zeta3AnalyticAdmission
+and worker 11 for Zeta3DualCertificate, both at source
+d2a3b2d70e69746d49352e113633c5dc12ce8b18. Worker 10 built
+MomentQuadratic, FiniteEnclosure, DualAdmission, and MomentSeries. Both
+targets finished with build exit 1 in RationalInterval; worker 10 also
+reported an unreduced numerator/denominator in the old finite seed.
+See [the exact dual-batch observation](ZETA3_DUAL_NATIVE_R1.json).
+The new repairs replace the unavailable multiplication APIs with explicit
+order arguments and give the seed rational an explicit normalized form.
+The fresh assigned targets are Zeta3BetaAdmission on worker 10, including
+the complete constructed analytic chain, and Zeta3DualCertificate on
+worker 11 for the repaired arithmetic chain.
 
 All source bodies retain the existing pinned foundation. Preparation and
 correction used static inspection; no assistant-local Lean/Lake/kernel

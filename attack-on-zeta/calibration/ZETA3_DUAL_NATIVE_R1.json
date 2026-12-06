@@ -1,0 +1,59 @@
+{
+  "schema": "zeta3-native-work-batch-observation-v1",
+  "classification": "NATIVE_WORK_FAILURE_WITH_PARTIAL_MODULE_BUILDS_NOT_CERTIFICATION",
+  "scheduler_repository": "randogelist/test",
+  "scheduler_commit": "5b35783aeb56cbe5b5d54bf7cd53e2954a8111bc",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "d2a3b2d70e69746d49352e113633c5dc12ce8b18",
+  "package": "attack-on-zeta",
+  "github_run_id": 47650533033,
+  "github_run_attempt": 1,
+  "evidence_source": "Matching request-bound native LEANER_TEST finished events and compiler logs, inspected once on user continuation.",
+  "observations": [
+    {
+      "request_id": "zeta3-dual-analytic-d2a3b2d7-e10-r1",
+      "target": "+OddZetaConditional.Zeta3AnalyticAdmission:leanArts",
+      "assigned_worker": "leaner-e-10",
+      "observed_runner": "Leaner-10",
+      "github_job_id": 146085360294,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47650533033/job/146085360294",
+      "observed_state": "FINISHED",
+      "terminal_phase": "build",
+      "exit_code": 1,
+      "terminal_utc": "2026-12-06T12:41:20.179718+00:00",
+      "built_modules": [
+        {"module": "OddZetaConditional.Zeta3MomentQuadratic", "log_utc": "2026-12-06T12:41:08.4400600Z", "duration_reported": "26s"},
+        {"module": "OddZetaConditional.Zeta3FiniteEnclosure", "log_utc": "2026-12-06T12:41:16.8239770Z", "duration_reported": "34s"},
+        {"module": "OddZetaConditional.Zeta3DualAdmission", "log_utc": "2026-12-06T12:41:17.1145719Z", "duration_reported": "8.6s"},
+        {"module": "OddZetaConditional.Zeta3MomentSeries", "log_utc": "2026-12-06T12:41:20.0389045Z", "duration_reported": "3.3s"}
+      ],
+      "additional_diagnostics": [
+        {"file": "OddZetaConditional/Zeta3DeterminantCertificate.lean", "line": 126, "column": 2, "message": "decide did not reduce the rawCheck expression with the rational literal's unreduced numerator and denominator."}
+      ],
+      "target_pass": false
+    },
+    {
+      "request_id": "zeta3-dual-arithmetic-d2a3b2d7-e11-r1",
+      "target": "+OddZetaConditional.Zeta3DualCertificate:leanArts",
+      "assigned_worker": "leaner-e-11",
+      "observed_runner": "Leaner-11",
+      "github_job_id": 146085360379,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47650533033/job/146085360379",
+      "observed_state": "FINISHED",
+      "terminal_phase": "build",
+      "exit_code": 1,
+      "terminal_utc": "2026-12-06T12:41:15.793278+00:00",
+      "built_new_target_modules": [],
+      "target_pass": false
+    }
+  ],
+  "shared_diagnostics": [
+    {"file": "OddZetaConditional/Zeta3RationalInterval.lean", "line": 134, "columns": [27, 32], "message": "mul_le_mul_left resolved to an inequality-producing function, not the intended cancellation iff; applying hSI and projecting mp failed."},
+    {"file": "OddZetaConditional/Zeta3RationalInterval.lean", "line": 157, "column": 24, "message": "Unknown constant Nat.mul_pos_iff.mp."},
+    {"file": "OddZetaConditional/Zeta3RationalInterval.lean", "line": 160, "column": 24, "message": "Unknown constant Nat.mul_pos_iff.mp."}
+  ],
+  "new_beta_optimizer_native_acceptance": "UNOBSERVED",
+  "overall_integration_pass": false,
+  "final_certification": false,
+  "independent_irrationality_proof": false
+}

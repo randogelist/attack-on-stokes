@@ -131,7 +131,9 @@ theorem shiftedCheck_iff (F S T : ℕ) (U : ℤ) (V : ℕ)
       (F : ℤ) * ((S - T : ℕ) : ℤ) * ((V * S : ℕ) : ℤ) ≤
         ((S * T : ℕ) : ℤ) * ((V * S : ℕ) : ℤ) at h
     rw [heL, heR] at h
-    exact (mul_le_mul_left hSI).mp h
+    by_contra hnot
+    have hstrict := mul_lt_mul_of_pos_left (lt_of_not_ge hnot) hSI
+    exact (not_lt_of_ge h) hstrict
   · intro h
     refine ⟨hF, Nat.sub_pos_of_lt hTS, Nat.mul_pos hS hT,
       Nat.mul_pos hV hS, ?_⟩
@@ -154,10 +156,16 @@ theorem shiftedCheck_sound (x : ℝ) (F S T : ℕ) (U : ℤ) (V : ℕ)
     have hp : 0 < S := by omega
     exact_mod_cast hp
   have hT : 0 < (T : ℝ) := by
-    have hp : 0 < T := (Nat.mul_pos_iff.mp hST).2
+    have hp : 0 < T := by
+      by_contra hn
+      have hz : T = 0 := by omega
+      simp [hz] at hST
     exact_mod_cast hp
   have hV : 0 < (V : ℝ) := by
-    have hp : 0 < V := (Nat.mul_pos_iff.mp hVS).1
+    have hp : 0 < V := by
+      by_contra hn
+      have hz : V = 0 := by omega
+      simp [hz] at hVS
     exact_mod_cast hp
   have hbase : ((U * (S : ℤ) + (V : ℤ) : ℤ) : ℝ) / ((V * S : ℕ) : ℝ) =
       (U : ℝ) / (V : ℝ) + 1 / (S : ℝ) := by

@@ -1,9 +1,10 @@
 # Zeta(3): an integral-free matrix bridge to the all-order error bounds
 
-Status: **B-Tier paper derivation with partial Lean implementation.**
+Status: **B-Tier paper derivation with prepared Lean implementation.**
 The finite minimum, actual scalar series and limiting comparisons, and
-enclosure transfer now have prepared proof bodies. The all-order finite
-beta optimizer remains to be formalized. Native acceptance is recorded
+enclosure transfer have proof bodies. The new recursive finite beta
+optimizer and its integration now supply the all-order enclosure in source.
+Native acceptance is recorded
 module by module; see [the dual admission batch](ZETA3_DUAL_ADMISSION_B_TIER.md).
 This paper note claims no certification. Arithmetic cofinality remains
 unproved independently in this route.
@@ -515,29 +516,29 @@ means proof bodies with static review; it does not mean native acceptance.
 
 | Target | Exact content | Source status |
 |---|---|---|
-| Real moment-kernel shift | \(M_n(X)c=(X-r_n)\mathbf1\) for every real \(X\) | Prepared: Zeta3MomentQuadratic.momentMatrix_mulVec_coefficients |
-| Finite energy completion | Formula (2.4), with a constructive adjacent-difference representation of the centered vector | Prepared: energy_completion and energy_differenceVec |
-| Unique normalized minimum | Formula (2.5), with equality only at \(c\) | Prepared: energy_normalized_minimum and energy_normalized_eq_iff |
-| Shifted reciprocal-cube series | Formula (3.1), justified by finite linearity and entrywise HasSum | Prepared: Zeta3MomentSeries |
-| Two positive remainder factorizations | Formulas (4.1)--(4.2) and finite telescoping comparisons | Prepared: Zeta3CauchyComparison |
-| Strict comparison matrices | \(T^{[0]}\succ B\succ T^{[2]}\) | Prepared: actualMoment_sub_beta_posDef and beta_sub_shiftTwo_posDef |
-| Finite rational beta optimizer | Formulas (5.4)--(5.6) | Not yet implemented |
-| Exact comparison minimum | Formula (5.7), hence (5.8) | Not yet implemented |
-| Actual all-order enclosure | Formula (6.3), then the existing enclosure interface | Prepared transfer from AllOrderBetaAdmission; beta certificate construction remains |
+| Real moment-kernel shift | \(M_n(X)c=(X-r_n)\mathbf1\) for every real \(X\) | Module built at d2a3b2d7: Zeta3MomentQuadratic |
+| Finite energy completion | Formula (2.4), with a constructive adjacent-difference representation of the centered vector | Module built at d2a3b2d7: Zeta3MomentQuadratic |
+| Unique normalized minimum | Formula (2.5), with equality only at \(c\) | Module built at d2a3b2d7: Zeta3MomentQuadratic |
+| Shifted reciprocal-cube series | Formula (3.1), justified by finite linearity and entrywise HasSum | Module built at d2a3b2d7: Zeta3MomentSeries |
+| Two positive remainder factorizations | Formulas (4.1)--(4.2) and finite telescoping comparisons | Module built at 24e78b35: Zeta3CauchyComparison |
+| Strict comparison matrices | \(T^{[0]}\succ B\succ T^{[2]}\) | Module built at d2a3b2d7: Zeta3MomentSeries |
+| Finite rational beta optimizer | Equivalent recursive/interpolation construction, with the same exact normalized beta-kernel equation | Prepared: Zeta3BetaOptimizer.beta_optimizer_exists |
+| Exact comparison minimum | Formula (5.7), hence (5.8) | Prepared: Zeta3BetaMinimum |
+| Actual all-order enclosure | Formula (6.3), then the existing enclosure interface | Prepared: Zeta3BetaAdmission.strictDeterminantEnclosure, with no analytic input |
 
 The first three targets use finite linear algebra over real casts of the
 existing rational objects. The comparison work now supplies the scalar
 series and telescoping limits, with strictness from the fixed finite gaps.
-The beta optimizer still requires finite polynomial division and partial
-fractions, with all constants and signs fixed above. The next assigned
-analytic target is Zeta3AnalyticAdmission on worker 10. See the
+The beta optimizer now has a recursive polynomial construction and finite
+interpolation proof; see [the optimizer record](ZETA3_BETA_OPTIMIZER_B_TIER.md).
+The next assigned analytic target is Zeta3BetaAdmission on worker 10. See the
 [finite-step record](ZETA3_FINITE_STEPS_B_TIER.md) for exact native evidence
 and [the dual admission record](ZETA3_DUAL_ADMISSION_B_TIER.md) for the
 new finite beta interface and sharper arithmetic admission.
 
-Even a completed and natively checked implementation of these targets
-would not prove the independent irrationality conclusion. It would
-remove the analytic enclosure input from the receiving theorem.
+The new source removes the analytic enclosure input from its receiving
+theorem. Its native acceptance remains unobserved; a future work pass
+would still not prove the independent irrationality conclusion.
 The separate arithmetic proposition
 
 \[

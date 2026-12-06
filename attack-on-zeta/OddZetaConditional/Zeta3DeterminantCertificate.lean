@@ -122,8 +122,20 @@ def determinantCheck (k n : ℕ) : Bool :=
 
 /-- The finite seed uses the actual existing determinant at order two. -/
 theorem determinantCheck_three_two : determinantCheck 3 2 = true := by
-  simp only [determinantCheck, root, Zeta3ReciprocalCubes.determinantRoot_two]
-  decide
+  let q : ℚ := ⟨4887, 4105, by decide, by decide⟩
+  have hq : (4887 / 4105 : ℚ) = q := by
+    change (q.num : ℚ) / (q.den : ℚ) = q
+    exact Rat.num_div_den q
+  have hnum : (4887 / 4105 : ℚ).num = 4887 := by
+    rw [hq]
+    rfl
+  have hden : (4887 / 4105 : ℚ).den = 4105 := by
+    rw [hq]
+    rfl
+  have hfactorial : Nat.factorial 3 = 6 := by decide
+  have herror : errorDen 2 = 36 := by norm_num [errorDen]
+  simpa only [determinantCheck, root, Zeta3ReciprocalCubes.determinantRoot_two,
+    hnum, hden, hfactorial, herror] using rawCheck_six_rootTwo
 
 theorem determinantCheck_sound (E : DeterminantEnclosure) (k n : ℕ)
     (hn : 1 ≤ n) (H : determinantCheck k n = true) :
