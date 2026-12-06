@@ -1,15 +1,16 @@
 import Frontdoor.Definitions
 
 /-!
-# Explicit open certificates for FRONTDOOR
+# Explicit certificate interfaces for FRONTDOOR
 
-These are propositions to be constructed, not axioms or certified results.
+These are propositions packaging proof inputs, not axioms.
 The arithmetic certificate is stated for the actual fixed series and prefixes.
 The final assembly derives irrationality, nesting, endpoint identifications,
 the common member, continuum cardinality, and all dimensions from these inputs.
 
-The substantive remaining work is to construct all three certificates for
-every natural base `b` with `2 ≤ b`. Static candidate, not compiled.
+The native arithmetic, topology, and critical-measure modules contain concrete
+certificate constructions for every natural base `b` with `2 ≤ b`.
+Native work-check status is recorded separately in `FRONTDOOR_ADMISSION.json`.
 -/
 
 namespace NumberTheory.Frontdoor
@@ -32,7 +33,7 @@ structure ArithmeticCertificate (b : ℕ) : Prop where
         2 / ((n : ℝ) + 3)^2
 
 /-- Produced by continuous compact coding and the late-digit perturbation
-argument. The infinite-product construction itself is still to be supplied. -/
+argument in `NativeTopology`. -/
 structure TopologyCertificate (b : ℕ) : Prop where
   compact : ∀ s : ℝ, 0 ≤ s → s ≤ 1 → IsCompact (H b s)
   perfect : ∀ s : ℝ, 0 ≤ s → s ≤ 1 → Perfect (H b s)

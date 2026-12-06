@@ -6,10 +6,11 @@ import Mathlib.Analysis.Real.Cardinality
 /-!
 # FRONTDOOR: fixed definitions and public target
 
-Static candidate for Lean 4.33.0 with Mathlib
+Fixed construction for Lean 4.33.0 with Mathlib
 `db584cd6d46c92f209a44c0f1c829460d327499d`.
-This file has not been compiled. It introduces definitions and a proposition;
-it does not assert that `Statement b` has been proved.
+This module introduces the definitions and public proposition. The concrete
+proof assembly is supplied in `ProjectAssembly`; native work-check status
+is recorded separately in `FRONTDOOR_ADMISSION.json`.
 
 The paper's variable digit c_(j+1) is `c j` here. Its denominator is
 `denom b (j+1)`, and its weight uses `denom b j` and `(j+3)^2`.

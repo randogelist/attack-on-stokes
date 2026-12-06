@@ -4,9 +4,10 @@ import Frontdoor.IntegerWitness
 /-!
 # Elementary assembly from the FRONTDOOR arithmetic certificate
 
-The certificate's seven fields remain open. The proof bodies here show that
-the integer residual and explicit alphabet facts imply the required outputs.
-Static candidate only; no native compilation has been performed.
+The certificate's seven fields package the arithmetic inputs. The proof bodies
+here show that the integer residual and explicit alphabet facts imply the
+required outputs. Native work-check status is recorded separately in
+`FRONTDOOR_ADMISSION.json`.
 -/
 
 namespace NumberTheory.Frontdoor

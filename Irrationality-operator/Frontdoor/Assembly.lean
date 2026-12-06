@@ -6,10 +6,10 @@ import Frontdoor.GeometryContracts
 /-!
 # Conditional FRONTDOOR assembly
 
-This proves only the implication from three explicit open certificates.
-No instance of those certificates is supplied here. In particular this file
-does not declare the intended unconditional `frontdoor` endpoint.
-Static source candidate; all new proof bodies await native verification.
+This module proves the implication from three explicit certificates to the
+full public statement. Concrete certificate constructions and the native
+endpoint are supplied in `ProjectAssembly`. Native work-check status is
+recorded separately in `FRONTDOOR_ADMISSION.json`.
 -/
 
 namespace NumberTheory.Frontdoor
@@ -22,8 +22,9 @@ theorem interiorMeasureCertificate_of_geometry
   intro s hs ht
   exact bridge b hb s hs ht (geometry s hs ht)
 
-/-- Explicitly conditional assembly. The input certificates must be proved
-for the fixed definitions before the unconditional theorem can be declared. -/
+/-- Conditional assembly for the fixed definitions. Concrete certificate
+producers are supplied by the native arithmetic, topology, and
+critical-measure modules. -/
 theorem frontdoor_of_certificates (b : ℕ)
     (arithmetic : ArithmeticCertificate b)
     (topology : TopologyCertificate b)
