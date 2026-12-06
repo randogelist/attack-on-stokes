@@ -1,0 +1,16 @@
+{
+  "schema": "native-olean-mirror-v1",
+  "package": "langlands-assembly",
+  "target": "+LanglandsAssembly.NativeImports.DedekindRoutesWorkCheck:leanArts",
+  "module": "LanglandsAssembly.NativeImports.DedekindRoutes",
+  "hide": [
+    "LanglandsAssembly.lean",
+    "LanglandsAssembly"
+  ],
+  "declarations": [
+    "LanglandsAssembly.NativeImports.DEDEKIND_ROUTE_TO_GRAND_RH_PLUS",
+    "LanglandsAssembly.NativeImports.DEDEKIND_ROUTE_CERTIFICATE",
+    "LanglandsAssembly.NativeImports.DEDEKIND_ROUTE_FULL_EQUIVALENCE_CHAIN"
+  ],
+  "completion_marker": "DEDEKIND_ROUTE_SOURCE_FREE_OLEAN_MIRROR_PASS"
+}
