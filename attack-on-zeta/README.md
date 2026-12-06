@@ -16,22 +16,33 @@ specialization to the existing zeta(7) roots.
 
 The [single import spine](OddZetaConditional/ConjectureZetaOddSpine.lean)
 collects the canonical definitions, finite certificate checks, and
-conditional irrationality and QQRH receivers. The prepared
+conditional irrationality and QQRH receivers. The
 [uniform structural closure](calibration/CONJECTURE_ZETA_ODD_UNIFORM_CLOSURE.md)
 derives the actual positive-error and half-contraction providers at every
 odd weight. Its public all-odd irrationality implication takes only
 `CONJECTURE_ZETA_ODD`. QQRH remains an additional condition in combined conclusions.
 
-The earlier axiom-input target passed at source `0e519f1` with an explicit
-structural-provider argument in its all-odd endpoint. The strengthened
-uniform signature and its new analytic construction require their own
-matching native evidence; that earlier pass does not verify the new source.
+The conjecture-only uniform implication and the axiom-input theorem passed
+on assigned native worker 1 at source `42a9af5999d3b5adf003f981a67a9e2f2487303c`.
+The printed structural and implication dependencies are the three standard
+logical axioms; the closed theorem additionally uses only `conjectureZetaOdd`.
+See the [matching record](calibration/CONJECTURE_ZETA_ODD_UNIFORM_WORK01.json)
+and [native job](https://github.com/randogelist/test/actions/runs/47695925083/job/146228828170).
+The earlier `0e519f1` pass retained a structural-provider argument and has
+its own historical record.
 
 The separate [axiom-input work target](OddZetaConditional/ConjectureZetaOddAxiomInputWorkCheck.lean)
-uses one explicit assumption of the frozen conjecture. It is assigned to
-native worker `leaner-e-01`; submission and matching native diagnostics
-determine its execution status. The base import spine remains axiom-free
+uses one explicit assumption of the frozen conjecture. Its matching native
+work pass does not prove that conjecture. The base import spine remains axiom-free
 with respect to this newly introduced conjecture input.
+
+The [project endpoint map](calibration/CONJECTURE_ZETA_ODD_PROJECT_LINKS.md)
+identifies the same conjecture as primitive Hankel-content escape and
+exact GP score saturation. New prepared adapters connect the actual roots
+to integer forms, Frontdoor quadratic witnesses, factorial separation,
+and the seventh-zeta carry, window, and residue endpoints. The map also
+records the QQRH conjunction and the open finite Riesz-to-content bridge;
+no RH-to-conjecture implication is asserted.
 
 ## Zeta(3): asymptotic and anchored arithmetic spine
 

@@ -1,0 +1,52 @@
+import OddZetaConditional.ConjectureZetaOddProjectAttachments
+import OddZetaConditional.ConjectureZetaOddGPAttachment
+import OddZetaConditional.ConjectureZetaOddIntegerForms
+
+/-!
+Prepared native check for the project attachments. This file must only be
+executed on an explicitly assigned native E worker. No axiom-input module
+is imported; every research assertion remains an explicit theorem argument.
+-/
+
+set_option autoImplicit false
+
+open AttackOnZeta
+open AttackOnZeta.ConjectureZetaOddProjectAttachments
+
+example : CONJECTURE_ZETA_ODD →
+    ∀ k : ℕ, 1 ≤ k → FactorialSeparation.CofinalFactorialSeparation (oddZeta k) :=
+  CONJECTURE_ZETA_ODD_IMPLIES_UNIFORM_FACTORIAL_SEPARATION
+
+example : CONJECTURE_ZETA_ODD → Zeta7CarryWitness.CofinalCarryCertificate :=
+  CONJECTURE_ZETA_ODD_IMPLIES_ZETA7_CARRY
+
+#check CONJECTURE_ZETA_ODD_IFF_ADMISSIBLE_NONNESTED_PAIRS
+#check ALL_ODD_ZETA_IRRATIONAL_IFF_UNIFORM_FACTORIAL_SEPARATION
+#check CONJECTURE_ZETA_ODD_IMPLIES_ZETA7_WINDOW_ESCAPE
+#check CONJECTURE_ZETA_ODD_IMPLIES_ZETA7_DIAGONAL_CERTIFICATE
+#check CONJECTURE_ZETA_ODD_IMPLIES_ZETA7_RESIDUE_CERTIFICATE
+#check CONJECTURE_ZETA_ODD_IMPLIES_ZETA7_SQUARE_RESIDUE_CERTIFICATE
+#check UNIFORM_QQRH_CERTIFIED_ADMISSION_IFF_CONJECTURE_AND_ALL_SLOPE_QQRH
+
+#print axioms AttackOnZeta.UniformAdjacentPrimitiveArithmetic.adjacentCheck_forces_denominator_not_dvd
+#print axioms CONJECTURE_ZETA_ODD_IFF_ADMISSIBLE_NONNESTED_PAIRS
+#print axioms CONJECTURE_ZETA_ODD_IFF_UNIFORM_SCORE_SATURATION
+#print axioms CONJECTURE_ZETA_ODD_IFF_UNIFORM_COFINAL_ARITHMETIC_SLOPES
+#print axioms CONJECTURE_ZETA_ODD_IMPLIES_UNIFORM_FACTORIAL_SEPARATION
+#print axioms CONJECTURE_ZETA_ODD_IMPLIES_ZETA7_CARRY
+#print axioms CONJECTURE_ZETA_ODD_IMPLIES_ZETA7_DIAGONAL_CERTIFICATE
+#print axioms CONJECTURE_ZETA_ODD_IMPLIES_ZETA7_SQUARE_RESIDUE_CERTIFICATE
+#print axioms UNIFORM_QQRH_CERTIFIED_ADMISSION_IFF_CONJECTURE_AND_ALL_SLOPE_QQRH
+
+#check AttackOnZeta.ConjectureZetaOddGPAttachment.CONJECTURE_ZETA_ODD_IFF_UNIFORM_CANONICAL_GP_ADMISSION
+#print axioms AttackOnZeta.ConjectureZetaOddGPAttachment.gpRayScore_completion
+#print axioms AttackOnZeta.ConjectureZetaOddGPAttachment.CONJECTURE_ZETA_ODD_IFF_UNIFORM_CANONICAL_GP_ADMISSION
+
+example : CONJECTURE_ZETA_ODD →
+    ∀ k : ℕ, 1 ≤ k → NumberTheory.Frontdoor.QuadraticWitness (oddZeta k) :=
+  AttackOnZeta.ConjectureZetaOddIntegerForms.QUADRATIC_WITNESS_OF_CONJECTURE_ZETA_ODD
+
+#check AttackOnZeta.ConjectureZetaOddIntegerForms.CANONICAL_QUADRATIC_RESIDUALS_OF_CONJECTURE_ZETA_ODD
+#print axioms AttackOnZeta.ConjectureZetaOddIntegerForms.SMALL_INTEGER_FORMS_OF_CONJECTURE_ZETA_ODD
+#print axioms AttackOnZeta.ConjectureZetaOddIntegerForms.QUADRATIC_WITNESS_OF_CONJECTURE_ZETA_ODD
+#print axioms AttackOnZeta.ConjectureZetaOddIntegerForms.ALL_ODD_ZETA_IRRATIONAL_VIA_FRONTDOOR

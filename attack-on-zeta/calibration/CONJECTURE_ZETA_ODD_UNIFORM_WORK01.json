@@ -21,12 +21,27 @@
     "job_id": 146228828170,
     "job_url": "https://github.com/randogelist/test/actions/runs/47695925083/job/146228828170",
     "job_name": "czo-uniform-w01-42a9af5999d3-r1 · leaner-e-01 · +OddZetaConditional.ConjectureZetaOddAxiomInputWorkCheck:leanArts",
-    "observed_job_state": "queued",
-    "request_validation": "success"
+    "observed_job_state": "completed",
+    "request_validation": "success",
+    "previous_observed_job_state": "queued"
   },
-  "observed_state": "QUEUED",
-  "native_state": "UNKNOWN",
-  "terminal_native_evidence": null,
+  "observed_state": "FINISHED",
+  "native_state": "FINISHED",
+  "terminal_native_evidence": {
+    "event": "finished",
+    "exit_code": 0,
+    "github_run_attempt": "1",
+    "github_run_id": "47695925083",
+    "package_dir": "attack-on-zeta",
+    "phase": "build",
+    "request_id": "czo-uniform-w01-42a9af5999d3-r1",
+    "runner_name": "Leaner",
+    "slot": "01",
+    "source_commit": "42a9af5999d3b5adf003f981a67a9e2f2487303c",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+OddZetaConditional.ConjectureZetaOddAxiomInputWorkCheck:leanArts",
+    "utc": "2026-12-06T20:16:44.150606+00:00"
+  },
   "selected_statement": "AttackOnZeta.CONJECTURE_ZETA_ODD → ∀ k : ℕ, 1 ≤ k → Irrational (AttackOnZeta.oddZeta k)",
   "selected_declaration": "AttackOnZeta.CONJECTURE_ZETA_ODD_IMPLIES_ALL_ODD_ZETA_IRRATIONAL",
   "axiom_input_declaration": "AttackOnZeta.ConjectureZetaOddAxiomInput.ALL_ODD_ZETA_IRRATIONAL",
@@ -61,5 +76,102 @@
     "all_odd_endpoint_required_structural_argument": true,
     "does_not_verify_current_statement": true
   },
-  "evidence_boundary": "The immutable request and scheduler job are bound to this exact source, worker, package, and target. The last scheduler observation is queued. Native execution and terminal diagnostics have not been observed. The earlier provider-argument pass does not verify this conjecture-only uniform source. No polling, assistant-local Lean execution, final certification, or unconditional irrationality claim."
+  "evidence_boundary": "Matching worker-1 native work pass at this exact source and target. Typed examples enforce the conjecture-only all-odd implication and the axiom-input theorem without a structural-provider argument. Printed structural and implication dependencies are standard logical axioms only; the closed endpoint additionally depends on the one explicit conjecture axiom. This is not a proof of the conjecture, final certification, database admission, or a published binary. Later project attachments require their own native evidence.",
+  "native_exit_code": 0,
+  "actual_target_build": true,
+  "uniform_conjecture_only_target_verified": true,
+  "axiom_readouts": [
+    {
+      "declaration": "AttackOnZeta.OddZetaUniformStructuralClosure.canonicalStructuralProviders",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.CONJECTURE_ZETA_ODD_IMPLIES_ALL_ODD_ZETA_IRRATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.ConjectureZetaOddAxiomInput.UNIFORM_ADJACENT_ADMISSION",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.ConjectureZetaOddAxiomInput.UNIFORM_CROSS_ADMISSION",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.ConjectureZetaOddAxiomInput.DIAGONAL_CERTIFICATES",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.ConjectureZetaOddAxiomInput.ZETA7_IRRATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.ConjectureZetaOddAxiomInput.UNIFORM_SCORE_SATURATION",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.ConjectureZetaOddAxiomInput.UNIFORM_COFINAL_ARITHMETIC_SLOPES",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd"
+      ]
+    },
+    {
+      "declaration": "AttackOnZeta.ConjectureZetaOddAxiomInput.ALL_ODD_ZETA_IRRATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd"
+      ]
+    }
+  ],
+  "structural_and_implication_research_axioms": [],
+  "closed_all_odd_research_axioms": [
+    "AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd"
+  ]
 }

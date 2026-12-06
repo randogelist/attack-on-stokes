@@ -19,10 +19,14 @@ The selected main implication is the uniform statement
 \forall k\ge1,\ \zeta(2k+1)\notin\mathbb Q.
 }
 \]
-The prepared [uniform structural closure](calibration/CONJECTURE_ZETA_ODD_UNIFORM_CLOSURE.md)
+The [uniform structural closure](calibration/CONJECTURE_ZETA_ODD_UNIFORM_CLOSURE.md)
 constructs the analytic providers internally. Its public implication has
-no caller-supplied structural argument. Matching native evidence for this
-stronger signature remains separate from the earlier provider-parameterized pass.
+no caller-supplied structural argument and has a matching worker-1 native
+work pass at source `42a9af5999d3b5adf003f981a67a9e2f2487303c`:
+[exact record](calibration/CONJECTURE_ZETA_ODD_UNIFORM_WORK01.json).
+The [project endpoint map](calibration/CONJECTURE_ZETA_ODD_PROJECT_LINKS.md)
+adds primitive-content, GP, integer-form, and cofinal-certificate
+identifications while preserving this conjecture's definition.
 
 ## 1. Frozen mathematical statement
 
@@ -242,7 +246,7 @@ The following receiver statements are attached to the named anchor:
 | Finite diagonal batch certificates | None |
 | Uniform score saturation | Nonnegative canonical costs |
 | Cofinal arithmetic QQRH slopes at every odd weight | Positive canonical costs |
-| Irrationality of every actual odd zeta value | No additional caller argument in the prepared uniform closure; actual all-weight structure is constructed internally |
+| Irrationality of every actual odd zeta value | No additional caller argument in the uniform closure; actual all-weight structure is constructed internally |
 | Irrationality of actual \(\zeta(7)\) | No additional caller argument; uses the existing seventh-zeta providers through the exact specialization |
 | QQRH on the actual seventh-zeta arithmetic grid iff all-slope QQRH | The named anchor is assumed; sampled QQRH truth remains a separate assertion |
 | Uniform QQRH-certified admission iff the anchor and all-slope QQRH | Positive canonical costs |
@@ -255,7 +259,7 @@ The selected all-weight public receiver is now
 \forall k\ge1,\ \zeta(2k+1)\notin\mathbb Q.
 }
 \]
-The prepared all-weight moment and variational constructions supply
+The all-weight moment and variational constructions supply
 ConjectureZetaOdd.StructuralProviders internally through
 OddZetaUniformStructuralClosure.canonicalStructuralProviders. The record
 still has the same two fields:
@@ -340,7 +344,9 @@ The all-weight structural source layers are
 [OddZetaEulerAnalytic.lean](OddZetaConditional/OddZetaEulerAnalytic.lean),
 [OddZetaEulerMomentConstruction.lean](OddZetaConditional/OddZetaEulerMomentConstruction.lean),
 and [OddZetaUniformStructuralClosure.lean](OddZetaConditional/OddZetaUniformStructuralClosure.lean).
-Their exact native outcome must be read from matching source-bound evidence.
+Their matching native work pass is recorded at source
+`42a9af5999d3b5adf003f981a67a9e2f2487303c` in the
+[worker-1 evidence](calibration/CONJECTURE_ZETA_ODD_UNIFORM_WORK01.json).
 The open arithmetic target remains the
 cofinal integer check in (CZO), now equivalently the finite tables
 \((Batch_N)\). The QQRH comparison is an additional route and retains its
@@ -355,9 +361,9 @@ result is claimed here.
 
 ## 8. Evidence and stable meaning
 
-The base anchor, certificate, and consequence modules contain proof bodies
-or transparent definitions. Their preparation and static review do not
-establish a native work pass or final certification. The separate opt-in
+The base anchor, certificate, consequence, and uniform structural modules
+have matching native work evidence at the exact source recorded above.
+That work pass is separate from final certification. The separate opt-in
 axiom-input module described below deliberately assumes the conjecture;
 the base import spine does not import that module.
 
@@ -373,6 +379,7 @@ Related derivations:
 - [Exact equivalence chain](calibration/ODD_ZETA_EQUIVALENCE_CHAIN.md)
 - [QQRH attachment](calibration/ODD_ZETA_QQRH_ATTACHMENT.md)
 - [Spectral comparison and single scalar closure](calibration/ODD_ZETA_QQRH_SPECTRAL_COMPARISON.md)
+- [Arithmetic identification and project endpoints](calibration/CONJECTURE_ZETA_ODD_PROJECT_LINKS.md)
 
 ## 9. Explicit conjecture input for native work
 
@@ -397,8 +404,9 @@ The native work target is
 in package `attack-on-zeta`, assigned by the user to `leaner-e-01`.
 Its source contains `#check` and `#print axioms` commands for the relevant
 endpoints. Those commands are to run only on the assigned native worker.
-The actual printed dependencies and terminal result must be read from
-matching request-bound diagnostics before claiming a native pass.
+The matching diagnostics record exit 0. The structural provider and public
+implication use only `propext`, `Classical.choice`, and `Quot.sound`.
+The closed all-odd theorem additionally uses exactly `conjectureZetaOdd`.
 
 Assuming the conjecture for this work check is not a proof of the
 conjecture. Any native pass remains scoped to the axiom-dependent

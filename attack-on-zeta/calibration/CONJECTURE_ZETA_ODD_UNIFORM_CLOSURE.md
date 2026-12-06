@@ -200,11 +200,13 @@ Two typed examples in the target require exactly the conjecture-only
 implication and the closed all-odd signature under the axiom input.
 An accidental extra structural argument therefore fails the target.
 
-The target also prints axioms for the constructed structural record,
-the public implication, and the axiom-input endpoints. The expected
-research dependency of the closed all-odd endpoint is only the existing
-conjecture axiom; the structural construction and implication should have
-no research-axiom dependency.
+The target prints axioms for the constructed structural record,
+the public implication, and the axiom-input endpoints. At source
+`42a9af5999d3b5adf003f981a67a9e2f2487303c`, the assigned worker recorded
+native build exit 0. The structural construction and implication printed
+only `propext`, `Classical.choice`, and `Quot.sound`. The closed all-odd
+endpoint additionally printed only the existing `conjectureZetaOdd` axiom.
+Both typed examples passed with no structural-provider caller argument.
 
 The earlier retry at source 0e519f146b2d7b19325e11dd495450392656bcae passed
 with exit 0 and matching printed axiom dependencies. Its all-odd theorem
@@ -212,6 +214,10 @@ still had a StructuralProviders argument. That scoped pass is preserved in
 [the earlier record](CONJECTURE_ZETA_ODD_AXIOM_INPUT_WORK01_R2.json); it does
 not verify these new uniform proof bodies.
 
-The new uniform source is prepared and statically reviewed. A native work
-pass, final certification, and a proof of the conjecture are distinct
-claims. No unconditional irrationality claim is made here.
+The exact result is preserved in
+[CONJECTURE_ZETA_ODD_UNIFORM_WORK01.json](CONJECTURE_ZETA_ODD_UNIFORM_WORK01.json)
+and the [native job](https://github.com/randogelist/test/actions/runs/47695925083/job/146228828170).
+A native work pass, final certification, and a proof of the conjecture
+remain distinct claims. The later
+[project attachments](CONJECTURE_ZETA_ODD_PROJECT_LINKS.md) require their
+own native evidence. No unconditional irrationality claim is made here.
