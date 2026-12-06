@@ -3,6 +3,7 @@ import LanglandsAssembly.NativeImports.Arithmetic
 import LanglandsAssembly.NativeImports.PLSI
 import LanglandsAssembly.NativeImports.Universal
 import LanglandsAssembly.NativeImports.DedekindRoutes
+import LanglandsAssembly.NativeImports.DirichletGRH
 
 /-!
 # Stable strict native-import surface
