@@ -6,5 +6,7 @@ import Zeta7Spine.PolynomialBridge
 import Zeta7Spine.SquareBudgetBridge
 import Zeta7Spine.ZetaSevenBridge
 import Zeta7Spine.DenominatorBridge
+import Zeta7Spine.CanonicalNormalization
+import Zeta7Spine.AffineMomentDeterminant
 
 /-! Independent source edges for the zeta-seven intermediate admission spine. -/
