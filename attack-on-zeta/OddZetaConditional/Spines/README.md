@@ -22,4 +22,15 @@ The source targets use Lean 4.33.0 and Mathlib `db584cd6d46c92f209a44c0f1c829460
 
 ## Continuing the moment identification
 
-The next independent edges address the actual monic quotient modulo 169, scaled Bernoulli moment residues from von Staudt–Clausen, and the pole derivative/residue valuations. Their connection must wait until the required endpoint sources exist. The remaining passage to a cofinal family is a distinct mathematical obligation.
+| Part | Source module | Mathematical endpoint |
+| --- | --- | --- |
+| E3 | `Zeta7ToyPolynomialQuotient` | The actual monic quotient is X^(65+n) plus 169 times an integer polynomial. |
+| E4 | `Zeta7ToyBernoulliResidue` | Von Staudt–Clausen gives all-degree scaled integrality and the 25 actual monomial residues. |
+| E5 | `Zeta7ToyPoleValuation` | Exact derivative-product valuation 24/25 and actual harmonic/pole bounds; constant residue is zero or has valuation at least 123. |
+| B2 | `Zeta7ToyPolynomialMomentBridge` | The actual quotient's polynomial-part moment has the required scaled Hankel residue. Source preparation/review is separate from native admission. |
+
+E3 and E4 are published and submitted before B2 is published. Both endpoint files must be read back in B2's source revision before its own requests. The subsequent connection of the pole terms and the common integral matrix lift is open. The passage from this fixed finite example to a cofinal family is a distinct mathematical obligation.
+
+## First completed bridge
+
+B1 has matching fresh native build completions on workers 07 and 08, run [47658673716](https://github.com/randogelist/test/actions/runs/47658673716), attempt 1, at source [87a3d26ce1678309e22c97332645d5f886c55658](https://github.com/randogelist/attack-on-stokes/commit/87a3d26ce1678309e22c97332645d5f886c55658). Both exits are 0. The requested intermediate signal was emitted for B1 only. Its exact scope is the finite normalization bridge, including the explicit residue-model specialization and the stated integral-lift reduction hypothesis.

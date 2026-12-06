@@ -88,7 +88,49 @@
           "exact_text": true
         }
       ],
-      "native_status": "CORRECTED_SOURCE_SUBMITTED_BOTH_WORKERS"
+      "native_status": "DUAL_NATIVE_WORK_PASS"
+    },
+    {
+      "id": "E3",
+      "kind": "edge",
+      "module": "OddZetaConditional.Spines.Zeta7ToyPolynomialQuotient",
+      "endpoint": "AttackOnZeta.Zeta7ToyPolynomialQuotient.toyQ_eq_monomial_add169",
+      "statement": "The actual monic quotient equals X^(65+n)+169*S for an integer polynomial S, for every natural n.",
+      "source": {
+        "source": "aff12c018da4a6d0f7284e485ef73a868a4b9632",
+        "path": "attack-on-zeta/OddZetaConditional/Spines/Zeta7ToyPolynomialQuotient.lean",
+        "blob_sha": "bf6514629d9668bc977f6b8ea0111e59289d40d4",
+        "exact_text": true
+      },
+      "native_status": "SUBMITTED_BOTH_WORKERS"
+    },
+    {
+      "id": "E4",
+      "kind": "edge",
+      "module": "OddZetaConditional.Spines.Zeta7ToyBernoulliResidue",
+      "endpoint": "AttackOnZeta.Zeta7ToyBernoulliResidue.scaled_monomialMoment_residue",
+      "statement": "The actual scaled Bernoulli monomial moments at degrees65..89 have the explicit Hankel residues; all-degree scaled integrality is also proved.",
+      "source": {
+        "source": "0d4854c0220209a25c8ec0349f8fda6d7eb0fe48",
+        "path": "attack-on-zeta/OddZetaConditional/Spines/Zeta7ToyBernoulliResidue.lean",
+        "blob_sha": "63fe755b8c590104188afa9a09ed1efb6d0ffec8",
+        "exact_text": true
+      },
+      "native_status": "SUBMITTED_BOTH_WORKERS"
+    },
+    {
+      "id": "E5",
+      "kind": "edge",
+      "module": "OddZetaConditional.Spines.Zeta7ToyPoleValuation",
+      "endpoint": "AttackOnZeta.Zeta7ToyPoleValuation.toyResidueConstant_zero_or_valuation_ge",
+      "statement": "The actual derivative product has valuation24/25; residue constants vanish or have valuation at least123, and linear coefficients have valuation at least137.",
+      "source": {
+        "source": "8365679c265a896423021a26da49f2bf60a7d127",
+        "path": "attack-on-zeta/OddZetaConditional/Spines/Zeta7ToyPoleValuation.lean",
+        "blob_sha": "81f4887ac39387a8df6cad9e36183a6302cd8424",
+        "exact_text": true
+      },
+      "native_status": "SUBMITTED_BOTH_WORKERS"
     }
   ],
   "order": {
@@ -307,7 +349,13 @@
       "submission": {
         "state": "SUBMITTED",
         "scheduler_commit": "0244f7d65a087526750ee41c4e8d9cd23e6d6d5c",
-        "observation": "UNKNOWN",
+        "observation": {
+          "state": "FINISHED",
+          "exit_code": 0,
+          "run_id": "47658673716",
+          "attempt": "1",
+          "job_id": 146110991855
+        },
         "exact_readback": true
       }
     },
@@ -325,6 +373,120 @@
       "submission": {
         "state": "SUBMITTED",
         "scheduler_commit": "0244f7d65a087526750ee41c4e8d9cd23e6d6d5c",
+        "observation": {
+          "state": "FINISHED",
+          "exit_code": 0,
+          "run_id": "47658673716",
+          "attempt": "1",
+          "job_id": 146110991776
+        },
+        "exact_readback": true
+      }
+    },
+    {
+      "edge": "E3",
+      "id": "zeta7-p13-e3-quotient-20261206-1407-w07",
+      "path": "requests/zeta7-p13-e3-quotient-20261206-1407-w07.json",
+      "payload": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "aff12c018da4a6d0f7284e485ef73a868a4b9632",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Spines.Zeta7ToyPolynomialQuotient:leanArts",
+        "worker": "leaner-e-07"
+      },
+      "submission": {
+        "state": "SUBMITTED",
+        "scheduler_commit": "ea648186db47d985238df5324c8cd2396ae9238b",
+        "observation": "UNKNOWN",
+        "exact_readback": true
+      }
+    },
+    {
+      "edge": "E3",
+      "id": "zeta7-p13-e3-quotient-20261206-1407-w08",
+      "path": "requests/zeta7-p13-e3-quotient-20261206-1407-w08.json",
+      "payload": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "aff12c018da4a6d0f7284e485ef73a868a4b9632",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Spines.Zeta7ToyPolynomialQuotient:leanArts",
+        "worker": "leaner-e-08"
+      },
+      "submission": {
+        "state": "SUBMITTED",
+        "scheduler_commit": "ea648186db47d985238df5324c8cd2396ae9238b",
+        "observation": "UNKNOWN",
+        "exact_readback": true
+      }
+    },
+    {
+      "edge": "E4",
+      "id": "zeta7-p13-e4-bernoulli-20261206-1409-w07",
+      "path": "requests/zeta7-p13-e4-bernoulli-20261206-1409-w07.json",
+      "payload": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "0d4854c0220209a25c8ec0349f8fda6d7eb0fe48",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Spines.Zeta7ToyBernoulliResidue:leanArts",
+        "worker": "leaner-e-07"
+      },
+      "submission": {
+        "state": "SUBMITTED",
+        "scheduler_commit": "04e1ab659e871c266e43bbbd67654fa622522e2a",
+        "observation": "UNKNOWN",
+        "exact_readback": true
+      }
+    },
+    {
+      "edge": "E4",
+      "id": "zeta7-p13-e4-bernoulli-20261206-1409-w08",
+      "path": "requests/zeta7-p13-e4-bernoulli-20261206-1409-w08.json",
+      "payload": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "0d4854c0220209a25c8ec0349f8fda6d7eb0fe48",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Spines.Zeta7ToyBernoulliResidue:leanArts",
+        "worker": "leaner-e-08"
+      },
+      "submission": {
+        "state": "SUBMITTED",
+        "scheduler_commit": "04e1ab659e871c266e43bbbd67654fa622522e2a",
+        "observation": "UNKNOWN",
+        "exact_readback": true
+      }
+    },
+    {
+      "edge": "E5",
+      "id": "zeta7-p13-e5-poles-20261206-1414-w07",
+      "path": "requests/zeta7-p13-e5-poles-20261206-1414-w07.json",
+      "payload": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "8365679c265a896423021a26da49f2bf60a7d127",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Spines.Zeta7ToyPoleValuation:leanArts",
+        "worker": "leaner-e-07"
+      },
+      "submission": {
+        "state": "SUBMITTED",
+        "scheduler_commit": "80a85ed2dd9945f4193f25459be312fba63ec688",
+        "observation": "UNKNOWN",
+        "exact_readback": true
+      }
+    },
+    {
+      "edge": "E5",
+      "id": "zeta7-p13-e5-poles-20261206-1414-w08",
+      "path": "requests/zeta7-p13-e5-poles-20261206-1414-w08.json",
+      "payload": {
+        "repository": "randogelist/attack-on-stokes",
+        "commit": "8365679c265a896423021a26da49f2bf60a7d127",
+        "package": "attack-on-zeta",
+        "target": "+OddZetaConditional.Spines.Zeta7ToyPoleValuation:leanArts",
+        "worker": "leaner-e-08"
+      },
+      "submission": {
+        "state": "SUBMITTED",
+        "scheduler_commit": "80a85ed2dd9945f4193f25459be312fba63ec688",
         "observation": "UNKNOWN",
         "exact_readback": true
       }
@@ -537,15 +699,56 @@
         "matching_publication": true,
         "target_successfully_built": true,
         "diagnostics": []
+      },
+      {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47658673716",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta7-p13-b1-normalization-fix1-20261206-1404-w08",
+        "runner_name": "Leaner-08",
+        "slot": "08",
+        "source_commit": "87a3d26ce1678309e22c97332645d5f886c55658",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Spines.Zeta7ThirteenNormalizationBridge:leanArts",
+        "utc": "2026-12-06T14:10:28.199237+00:00",
+        "job_id": 146110991776,
+        "matching_publication": true,
+        "target_successfully_built": true,
+        "diagnostics": []
+      },
+      {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47658673716",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta7-p13-b1-normalization-fix1-20261206-1404-w07",
+        "runner_name": "Leaner-07",
+        "slot": "07",
+        "source_commit": "87a3d26ce1678309e22c97332645d5f886c55658",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Spines.Zeta7ThirteenNormalizationBridge:leanArts",
+        "utc": "2026-12-06T14:10:29.736969+00:00",
+        "job_id": 146110991855,
+        "matching_publication": true,
+        "target_successfully_built": true,
+        "diagnostics": []
       }
     ],
     "native_work_pass": {
       "E1": true,
       "E2": true,
-      "B1": null
+      "B1": true,
+      "E3": null,
+      "E4": null,
+      "E5": null
     },
-    "intermediate_admission": "E1_AND_E2_DUAL_NATIVE_WORK_PASS; BRIDGE_MATCHING_RESULTS_PENDING",
-    "bridge_success_signal_emitted": false,
+    "intermediate_admission": "B1_DUAL_NATIVE_WORK_PASS_WITH_E1_AND_E2_ENDPOINTS",
+    "bridge_success_signal_emitted": true,
     "cofinality_proved": false,
     "unconditional_zeta7_irrationality_proved": false,
     "final_certification": false,
@@ -554,27 +757,45 @@
     "ci_state_polling": false,
     "local_lean_lake_kernel_execution": false,
     "explicit_hashing": false,
-    "observation_policy": "One request-bound run/job discovery and one log read per request; no repeated state polling.",
+    "observation_policy": "Request-bound run/job discovery and terminal-log retrieval only; no repeated CI/GitHub state polling. One failed B1 terminal-log download was retried after further source work.",
     "edge_native_status": {
       "E1": "DUAL_NATIVE_WORK_PASS_AT_2b050b79ea1b0260c2a1ec10884df53693d31bf5",
       "E2": "DUAL_NATIVE_WORK_PASS_AT_3f136d2fbdd4bc869b421c4401ceeb092e5625ac"
+    },
+    "bridge_signal_scope": "B1 finite normalization bridge only; concrete reduced model plus the stated integral-lift reduction hypothesis.",
+    "log_retrieval_retry": {
+      "bridge": "B1",
+      "job_ids": [
+        146110991776,
+        146110991855
+      ],
+      "initial_error": "Archived log blob not yet available",
+      "initial_read_utc": "2026-12-06T14:08:47Z",
+      "successful_read_utc": "2026-12-06T14:13:03Z",
+      "state_polling": false
     }
   },
   "next_edges": [
     {
-      "id": "E3",
-      "status": "PREPARING",
-      "scope": "Actual monic quotient of (t+169)^78 t^n by the thirteen-node divisor reduces to t^(65+n) modulo169."
+      "id": "B2",
+      "kind": "bridge",
+      "depends_on": [
+        "E3",
+        "E4"
+      ],
+      "status": "PREPARED_UNDER_STATIC_REVIEW",
+      "scope": "Actual polynomial-part quotient moments have the required scaled Hankel residues."
     },
     {
-      "id": "E4",
-      "status": "PREPARING",
-      "scope": "Actual Bernoulli monomial moment residues from von Staudt-Clausen."
-    },
-    {
-      "id": "E5",
-      "status": "PREPARING",
-      "scope": "Actual node derivative-product and pole valuation bounds."
+      "id": "B3",
+      "kind": "bridge",
+      "depends_on": [
+        "B2",
+        "E5",
+        "B1"
+      ],
+      "status": "NOT_CONSTRUCTED",
+      "scope": "Transport actual pole contributions and construct a common integral matrix lift. Full polynomial content needs coefficientwise integrality; cofinality remains separate."
     }
   ]
 }
