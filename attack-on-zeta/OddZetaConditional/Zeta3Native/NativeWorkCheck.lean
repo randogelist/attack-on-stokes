@@ -4,11 +4,14 @@ import OddZetaConditional.Zeta3Native.SoftAWorkCheck
 # Assigned-worker check for the nativized receiver and selected import boundary
 
 The imported soft-A gate verifies the sole selected project axiom. This target
-also checks the weaker native denominator interface, the concrete AHVR adapters,
-and the absence of the old mixed-provider and donor declarations from this Lean
-environment. Execution is restricted to the assigned native E: worker.
+also checks the project integer-form receiver, the weaker native denominator
+interface, the concrete AHVR adapters, and the absence of the old mixed-provider
+and donor declarations from this Lean environment. Execution is restricted to
+the assigned native E: worker.
 -/
 
+#check IrrationalityOperator.Intermediate.E01_integer_form_soundness
+#check Zeta3Native.irrational_of_positive_small_integer_forms
 #check Zeta3Native.NativeReceiver.CofinalDenominatorBound
 #check Zeta3Native.NativeReceiver.irrational_of_cofinal_denominator
 #check Zeta3Native.NativeReceiver.cofinalDenominatorBound_of_psi_budget
@@ -29,6 +32,8 @@ example
     Zeta3Native.NativeReceiver.CofinalDenominatorBound (21 : ℝ) :=
   Zeta3Native.NativeAHVR.cofinalTwentyoneDenominatorBound_of_rawCharacterEstimate h
 
+#print axioms IrrationalityOperator.Intermediate.E01_integer_form_soundness
+#print axioms Zeta3Native.irrational_of_positive_small_integer_forms
 #print axioms Zeta3Native.NativeReceiver.irrational_of_cofinal_denominator
 #print axioms Zeta3Native.NativeAHVR.irrational_of_rawCharacterEstimate
 #print axioms Zeta3Native.FiniteArithmetic.log_denominator_eq_psi
@@ -39,7 +44,9 @@ open Lean
 run_cmd Elab.Command.liftCoreM do
   let standard : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let targets : Array Name :=
-    #[``Zeta3Native.FiniteArithmetic.log_denominator_eq_psi,
+    #[``IrrationalityOperator.Intermediate.E01_integer_form_soundness,
+      ``Zeta3Native.irrational_of_positive_small_integer_forms,
+      ``Zeta3Native.FiniteArithmetic.log_denominator_eq_psi,
       ``Zeta3Native.ExplicitEnvelope.abs_sub_le_of_exp_threshold,
       ``Zeta3Native.NativeReceiver.irrational_of_cofinally_geometric_integer_forms,
       ``Zeta3Native.NativeReceiver.irrational_of_cofinal_denominator,
@@ -66,5 +73,6 @@ run_cmd Elab.Command.liftCoreM do
   for name in excluded do
     if env.contains name then
       throwError m!"ZETA3_NATIVE_UNEXPECTED_IMPORTED_DECLARATION {name}"
+  logInfo "ZETA3_PROJECT_INTEGER_FORM_RECEIVER_CHECK_COMPLETE"
   logInfo "ZETA3_NATIVE_RECEIVER_NATIVISATION_CHECK_COMPLETE"
   logInfo "ZETA3_FINITE_ARITHMETIC_EXPLICIT_ENVELOPE_CHECK_COMPLETE"

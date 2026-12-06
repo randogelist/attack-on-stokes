@@ -1,0 +1,109 @@
+{
+  "schema": "zeta3-native-work-evidence-v1",
+  "classification": "SOFT_A_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "a04b6f559381c01a39841190a220f21ed0e850f5",
+  "request_id": "zeta3-native-finite-compat-20261206-e08-r2",
+  "request_commit": "47ab7e9af8bcb3f54b036232a15ff1d4b52dbb36",
+  "request_url": "https://github.com/randogelist/test/blob/47ab7e9af8bcb3f54b036232a15ff1d4b52dbb36/requests/zeta3-native-finite-compat-20261206-e08-r2.json",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.ArithmeticCompatibilityWorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "runner_name": "Leaner-08",
+  "run_id": 47692482095,
+  "run_attempt": 1,
+  "job_id": 146217935456,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47692482095/job/146217935456",
+  "job_conclusion": "success",
+  "job_binding_provenance": "Exact request-named worker08 job and matching native terminal event bind source, target, worker, run, and attempt.",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-06T19:38:33.011538+00:00",
+  "modules_recorded_built": [
+    "OddZetaConditional.Zeta3Native.ExplicitEnvelope",
+    "OddZetaConditional.Zeta3Native.NativeLiteralBridge",
+    "OddZetaConditional.Zeta3Native.NativeAHVR",
+    "OddZetaConditional.Zeta3Native.SoftA",
+    "OddZetaConditional.Zeta3Native.SoftAWorkCheck",
+    "OddZetaConditional.Zeta3Native.ArithmeticCompatibilityWorkCheck"
+  ],
+  "build_jobs_reported": 8729,
+  "printed_axiom_lists": [
+    {
+      "declaration": "Zeta3Native.beukersEndpoints",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.irrational_of_AHVRPNT",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.ZETA3_IRRATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "Zeta3Native.SoftA.AHVRPNT"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.ZETA3_RIEMANN_REALPART",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "Zeta3Native.SoftA.AHVRPNT"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.SoftA.ZETA3_RIEMANN_NO_RATIONAL",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "Zeta3Native.SoftA.AHVRPNT"
+      ]
+    }
+  ],
+  "completion_markers_observed": [
+    "ZETA3_SOFT_A_AHVRPNT_ONLY_CHECK_COMPLETE",
+    "ZETA3_ARITHMETIC_COMPATIBILITY_CHECK_COMPLETE"
+  ],
+  "native_terminal_event": {
+    "event": "finished",
+    "exit_code": 0,
+    "github_run_attempt": "1",
+    "github_run_id": "47692482095",
+    "package_dir": "attack-on-zeta",
+    "phase": "build",
+    "request_id": "zeta3-native-finite-compat-20261206-e08-r2",
+    "runner_name": "Leaner-08",
+    "slot": "08",
+    "source_commit": "a04b6f559381c01a39841190a220f21ed0e850f5",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+OddZetaConditional.Zeta3Native.ArithmeticCompatibilityWorkCheck:leanArts",
+    "utc": "2026-12-06T19:38:33.011538+00:00"
+  },
+  "endpoint_axiom_check_completed": true,
+  "selected_environment_exclusion_gate_completed": false,
+  "sole_additional_project_axiom": "Zeta3Native.SoftA.AHVRPNT",
+  "companion_result_record": "zeta3-native-finite-20261206-e08-r2.json",
+  "result_scope": "Exact finite-native r2 source, package, target, and worker. Actual build completed. The selected closed endpoints retain the AHVRPNT raw-estimate axiom; historical provider application is not attached.",
+  "unconditional_zeta3_endpoint": false,
+  "local_lean_execution": false,
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false
+}

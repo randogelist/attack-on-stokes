@@ -2,11 +2,12 @@
 
 **Branch:** main  
 **Date:** 6 December 2026  
-**Status:** PREPARED PLAN / not Lean-verified  
+**Status:** implemented as a prepared source candidate; native verification pending  
 **Batch:** a separate replacement after the current ExplicitEnvelope repair
 
-This document schedules a future source change. It does not change any Lean
-declaration, package dependency, selected axiom, or verification result.
+This is the retained implementation plan. The concrete receiver adapter and
+package wiring are now prepared; see [PROJECT_RECEIVER.md](PROJECT_RECEIVER.md).
+The plan itself is not compiler evidence, and no new result is inferred here.
 
 ## 1. Complete proof boundary to replace
 

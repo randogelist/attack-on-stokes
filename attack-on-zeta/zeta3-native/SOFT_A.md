@@ -1,8 +1,8 @@
 # Zeta-three irrationality from the historical AHVR raw-estimate interface
 
-Current source: **finite-native r2 application repair prepared; new native check pending**.
+Current source: **project integer-form receiver prepared; combined native check pending**.
 Last verified principal raw-estimate soft A-Tier source:
-`86ffad368e3ffca6ed3691da3e60e3766d86eb46`.
+`a04b6f559381c01a39841190a220f21ed0e850f5`.
 This is the selected soft A-Tier extension of the native conditional assembly
 that passed worker08 at source `76db21f37cec9d956ef56be8023d1d095a488d85`.
 
@@ -17,41 +17,43 @@ yet attached.
 
 ## Current nativisation candidate
 
-The selected theorem names and raw-input type are unchanged. The current proof
-body now goes through `NativeAHVR.irrational_of_rawCharacterEstimate` and the
-source-attached `NativeReceiver`, without the old mixed-provider `Spine`.
-The arithmetic definitions are shared through the definition-only
-`ArithmeticInput.lean`; no legacy standing axiom is imported along this path.
+The next source change attaches the existing project theorem
+`IrrationalityOperator.Intermediate.E01_integer_form_soundness` to the final
+integer-form receiver, through the exact coefficient substitution `p=-B`,
+`q=A`. Its public statement, the AHVR raw-input type, and the three closed
+actual-zeta statements are unchanged. No new project axiom is introduced.
+The sibling-package wiring and check obligations are documented in
+[PROJECT_RECEIVER.md](PROJECT_RECEIVER.md).
 
-The new receiver asks for cubic denominator bounds at cofinal indices and
-permits any nonnegative exponential base below 24. The AHVR adapter provides
-the original base 21, giving the same 7/8 contraction. The retained Beukers
-source has also received focused import reductions and elementary replacements
-of its scalar-series and forward divisibility detours.
+Planned worker08 requests are `zeta3-project-receiver-20261206-e08-r1` and
+`zeta3-project-receiver-compat-20261206-e08-r1`. This combined import and
+adapter still require their matching native checks.
 
-The next source reduction adds an actual finite proof of the LCM/Mangoldt
-identity in `FiniteArithmetic.lean` and a generic explicit error estimate in
-`ExplicitEnvelope.lean`. The selected path uses the finite LCM and sum directly;
-a separate compatibility module proves that they equal the prior Mathlib
-objects. Its numerical margin uses the rational bound `exp(1) <= 11/4`.
-See [FINITE_NATIVE.md](FINITE_NATIVE.md) for the exact statements and threshold.
+## Verified finite-native result
 
-See [NATIVISATION.md](NATIVISATION.md) for the exact changed edges and the
-remaining foundations. The next assigned-worker target is
-`+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts`, under request
-`zeta3-native-finite-20261206-e08-r2`, with a separate
-`zeta3-native-finite-compat-20261206-e08-r2` compatibility request. It incorporates
-the sole-AHVRPNT check and a new import-boundary gate.
+The finite-native repair passed both complete targets at source
+`a04b6f559381c01a39841190a220f21ed0e850f5`, under Test request commit
+`47ab7e9af8bcb3f54b036232a15ff1d4b52dbb36`.
+The [native job](https://github.com/randogelist/test/actions/runs/47692482095/job/146217935529)
+finished with build exit 0 at `2026-12-06T19:40:31.066293+00:00` and completed
+the finite-arithmetic/explicit-envelope and receiver markers.
+The [compatibility job](https://github.com/randogelist/test/actions/runs/47692482095/job/146217935456)
+finished with build exit 0 at `2026-12-06T19:38:33.011538+00:00` and completed
+the sole-AHVRPNT and compatibility markers.
 
-The r1 finite-native source `f601635fdc871a8daa4be7c17443d34f41e8debe`
-failed both complete targets at one application in `ExplicitEnvelope.lean`.
-Its finite arithmetic, denominator bridge, Beukers replay, receiver, and literal
-compatibility modules built successfully, but its final endpoint audit was not
-reached. The r2 source repair adds the explicit argument
-`(x := Real.log x / 2)` to `Real.pow_div_factorial_le_exp`. A matching native
-result is still required for this repair. The exact failures are preserved in
-[native r1 evidence](evidence/zeta3-native-finite-20261206-e08-r1.json) and
-[compatibility r1 evidence](evidence/zeta3-native-finite-compat-20261206-e08-r1.json).
+The finite arithmetic identity, explicit cutoff theorem, cofinal receiver,
+and raw-estimate adapter printed only `propext`, `Classical.choice`, and
+`Quot.sound`. The Beukers endpoint package and parameterized irrationality
+implication also printed only those standard axioms. Each of the three
+closed endpoints printed those three plus exactly `Zeta3Native.SoftA.AHVRPNT`.
+This is the latest verified soft-A source. Exact evidence is retained in
+[native r2](evidence/zeta3-native-finite-20261206-e08-r2.json) and
+[compatibility r2](evidence/zeta3-native-finite-compat-20261206-e08-r2.json).
+
+The complete finite-source proof now avoids the selected Chebyshev and
+prime-counting declarations and uses its actual finite LCM/Mangoldt identity.
+The historical AHVR provider remains unattached, and these passes do not
+extend to the subsequent project-receiver source change.
 
 ## Verified first nativisation result
 
@@ -68,7 +70,7 @@ and [compatibility evidence](evidence/zeta3-arithmetic-compat-20261206-e08-r1.js
 The cofinal receiver, raw-estimate adapter, `beukersEndpoints`, and parameterized
 `SoftA.irrational_of_AHVRPNT` printed only `propext`, `Classical.choice`, and
 `Quot.sound`. Each of the three closed endpoints printed those three axioms
-plus exactly `Zeta3Native.SoftA.AHVRPNT`. This is the latest verified soft A-Tier
+plus exactly `Zeta3Native.SoftA.AHVRPNT`. This is the verified first-stage soft A-Tier
 source. It does not attach the historical AHVR provider or discharge the
 selected project axiom, and its pass does not transfer to later source changes.
 
@@ -226,7 +228,8 @@ The retained source modules are isolated under namespace `Zeta3Beukers`.
 | `BeukersSource/Integral.lean` | Integral evaluations, convergence, measurability, integrability, and real zeta-series identity |
 | `BeukersSource/LegendrePoly.lean` | Rodrigues polynomial, integer coefficients, derivatives, and integration by parts |
 | `BeukersSource/Bound.lean` | The pointwise integral-kernel decay bound |
-| `BeukersSource/Denominator.lean` | Finite LCM divisibility and power identities, with exact identification as `Nat.lcmUpto` |
+| `BeukersSource/Denominator.lean` | Finite LCM divisibility and power identities |
+| `BeukersCompatibility.lean` (separate check) | Exact identification with the original `Nat.lcmUpto` and Chebyshev objects |
 | `BeukersSource/LinearForm.lean` | Rational integral coefficients and denominator clearing |
 | `BeukersSource/Basic.lean` | Integer-linear-form theorem, double/triple integral identification, positivity, and upper bound |
 | `BeukersReplay.lean` | Proof of `beukersEndpoints : RetainedBeukersEndpoints` from those actual source theorems |

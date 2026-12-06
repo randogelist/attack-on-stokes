@@ -1,3 +1,4 @@
+import Intermediate.Edge01
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Analysis.SpecificLimits.Basic
 import Lean.Elab.Tactic.NormCast
@@ -9,10 +10,16 @@ import Mathlib.Tactic.Ring
 /-!
 # Integer discreteness receiver for the native zeta-three assembly
 
-Adapted from the saved Lean 4.33 `Zeta3Anchor/ArithmeticCriterion.lean`.
-Only the elementary irrationality receiver is retained. The final theorem
-accepts an eventual geometric bound, so no finite prefix needs repair.
-This module has no project axioms or zeta-specific analytic assumptions.
+The sequence interface is adapted from the saved Lean 4.33
+`Zeta3Anchor/ArithmeticCriterion.lean`. Integer discreteness is supplied by
+`IrrationalityOperator.Intermediate.E01_integer_form_soundness`, whose source
+is retained in `Irrationality-operator/Intermediate/Edge01.lean` at
+`6c7874a63b82270440443526f668a5d8ae8522a7`.
+
+The coefficient adapter sends `A * x + B` to `q * x - p` with `p = -B` and
+`q = A`. The final theorem accepts an eventual geometric bound, so no finite
+prefix needs repair. This module has no project axioms or zeta-specific
+analytic assumptions.
 -/
 
 set_option autoImplicit false
@@ -29,36 +36,13 @@ theorem irrational_of_positive_small_integer_forms
       L n = (A : ℝ) * x + (B : ℝ))
     (hsmall : ∀ ε : ℝ, 0 < ε → ∃ n : ℕ, L n < ε) :
     Irrational x := by
-  intro hx
-  obtain ⟨q, hq⟩ := hx
-  have hd : 0 < q.den := Nat.pos_of_ne_zero (Rat.den_nz q)
-  have hdreal : 0 < (q.den : ℝ) := by exact_mod_cast hd
-  obtain ⟨n, hn⟩ := hsmall (1 / (q.den : ℝ)) (by positivity)
+  apply IrrationalityOperator.Intermediate.E01_integer_form_soundness x
+  intro ε hε
+  obtain ⟨n, hn⟩ := hsmall ε hε
   obtain ⟨A, B, hAB⟩ := hinteger n
-  let m : ℤ := A * q.num + B * (q.den : ℤ)
-  have hmul : (q.den : ℝ) * (q : ℝ) = (q.num : ℝ) := by
-    exact_mod_cast (Rat.den_mul_eq_num q)
-  have hm : (q.den : ℝ) * L n = (m : ℝ) := by
-    rw [hAB, ← hq]
-    dsimp [m]
-    push_cast
-    calc
-      (q.den : ℝ) * ((A : ℝ) * (q : ℝ) + (B : ℝ)) =
-          (A : ℝ) * ((q.den : ℝ) * (q : ℝ)) +
-            (B : ℝ) * (q.den : ℝ) := by ring
-      _ = (A : ℝ) * (q.num : ℝ) + (B : ℝ) * (q.den : ℝ) := by rw [hmul]
-  have hm0 : (0 : ℝ) < (m : ℝ) := by
-    rw [← hm]
-    exact mul_pos hdreal (hpositive n)
-  have hm1 : (m : ℝ) < 1 := by
-    rw [← hm]
-    calc
-      (q.den : ℝ) * L n < (q.den : ℝ) * (1 / (q.den : ℝ)) :=
-        mul_lt_mul_of_pos_left hn hdreal
-      _ = 1 := by field_simp [ne_of_gt hdreal]
-  have hmpos : (0 : ℤ) < m := by exact_mod_cast hm0
-  have hmlt : m < (1 : ℤ) := by exact_mod_cast hm1
-  omega
+  refine ⟨-B, A, ?_⟩
+  simpa only [Int.cast_neg, sub_neg_eq_add, ← hAB] using
+    And.intro (hpositive n) hn
 
 /-- An eventual geometric estimate is enough; finitely many early indices
 do not enter the irrationality contradiction. -/

@@ -22,9 +22,9 @@ The matching
 initially observed as scheduler-queued. Subsequent inspected native results
 record both requests as FINISHED with exit code zero; their exact bindings,
 markers and axiom observations are recorded in section 6 below. The first-stage
-source is now the latest complete native work pass recorded here. The later
-finite stage has a separate failed build and a prepared repair; these passes
-do not transfer to that changed source.
+source remains an exact historical native work pass. The later finite stage
+has its own failed r1 and successful r2 evidence in [FINITE_NATIVE.md](FINITE_NATIVE.md);
+these first-stage passes are not relabeled to cover that changed source.
 
 The preceding passed soft-A source is
 [`9255d9ee1617c63af752e086184b21ecd7d38146`](https://github.com/randogelist/attack-on-stokes/tree/9255d9ee1617c63af752e086184b21ecd7d38146/attack-on-zeta).

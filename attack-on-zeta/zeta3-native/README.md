@@ -1,8 +1,8 @@
 # Native zeta-three assembly
 
-Current source: **finite-native r2 application repair prepared; new native check pending**.
+Current source: **project integer-form receiver prepared; combined native check pending**.
 Last verified principal raw-estimate soft A-Tier source:
-`86ffad368e3ffca6ed3691da3e60e3766d86eb46`.
+`a04b6f559381c01a39841190a220f21ed0e850f5`.
 Target: A-Tier, soft, with `SoftA.AHVRPNT` selecting the principal raw estimate.
 Package: `attack-on-zeta`, Lean `4.33.0`, Mathlib
 `db584cd6d46c92f209a44c0f1c829460d327499d`.
@@ -22,36 +22,45 @@ provider has an explicit AHVR premise. The current axiom assumes the
 component's conclusion and is not the historical sharp-reconstruction
 capstone's exact statement or a native application of that theorem.
 
-## Current stage: finite arithmetic and an explicit AHVR envelope
+## Current stage: project integer-form soundness
 
-The [finite-native record](FINITE_NATIVE.md) describes the next source reduction.
+The [project-receiver record](PROJECT_RECEIVER.md) describes the next source
+replacement. `IntegerForms.lean` now imports the existing
+`IrrationalityOperator.Intermediate.E01_integer_form_soundness` theorem from
+the sibling project package. Its coefficient adapter sends `A*x+B` to `q*x-p`
+with `p=-B`, `q=A`. The public receiver statement and all downstream mathematical
+inputs are unchanged. The package configuration and manifest add one local path
+dependency while preserving all nine pinned Git dependencies.
+
+The planned worker08 requests are `zeta3-project-receiver-20261206-e08-r1`
+and `zeta3-project-receiver-compat-20261206-e08-r1`. The new native gate checks
+E01 and the attached receiver with only the three standard axioms, alongside
+all existing finite, AHVR, and actual-zeta gates. The combined package has not
+yet received a matching native result.
+
+## Verified stage: finite arithmetic and an explicit AHVR envelope
+
+Both finite-r2 targets passed at source
+`a04b6f559381c01a39841190a220f21ed0e850f5`, under Test request commit
+`47ab7e9af8bcb3f54b036232a15ff1d4b52dbb36`.
+The [native job](https://github.com/randogelist/test/actions/runs/47692482095/job/146217935529)
+and [compatibility job](https://github.com/randogelist/test/actions/runs/47692482095/job/146217935456)
+record actual builds, terminal exit 0, and their completion markers.
+
 The selected proof defines the denominator by a finite LCM and its arithmetic
-statistic by the literal finite Mangoldt sum. It includes the finite proof of
-`log denominator = psi`, without importing Mathlib's Chebyshev module into
-the selected project source path.
+statistic by the literal Mangoldt sum. Its finite `log denominator = psi`
+identity and explicit cubic-Taylor AHVR envelope passed the standard-axiom
+gate. The sufficient cutoff is `exp(max 1 (max L (192*C/epsilon)))`.
+The base-21 margin uses `exp(1) <= 11/4`. The native gate also confirmed the
+absence of the excluded prime-counting, Chebyshev, and legacy-provider
+declarations from the selected environment.
 
-The AHVR error adapter now uses the cubic Taylor bound for the exponential and
-the explicit sufficient threshold `exp(max 1 (max L (192*C/epsilon)))`.
-The numerical base-21 margin uses `exp(1) <= 11/4`, replacing the decimal
-exponential certificate. The cofinal receiver and the selected raw axiom retain
-their mathematical roles.
-
-The first finite-native revision, source
-`f601635fdc871a8daa4be7c17443d34f41e8debe`, finished with exit 1 in both
-[the native job](https://github.com/randogelist/test/actions/runs/47691132055/job/146213683959)
-and [the compatibility job](https://github.com/randogelist/test/actions/runs/47691132055/job/146213683969).
-The finite arithmetic identity, denominator bridge, Beukers replay, receiver,
-and literal-object compatibility modules compiled. Both complete targets stopped
-at the same application in `ExplicitEnvelope.lean`: the exponential lemma takes
-an explicit real argument before the nonnegativity proof. The r2 repair supplies
-`(x := Real.log x / 2)` there; no other Lean source changes in this repair batch.
-The full finite-native target and its endpoint audit have not yet passed.
-
-The planned repair requests are `zeta3-native-finite-20261206-e08-r2` for
-`NativeWorkCheck` and `zeta3-native-finite-compat-20261206-e08-r2` for
-`ArithmeticCompatibilityWorkCheck`, both on worker08. The separate compatibility
-target proves equality with the original Mathlib LCM and Chebyshev objects.
-Source preparation is not a native pass.
+The compatibility job completed the sole-AHVRPNT audit: each closed endpoint
+retained exactly `Zeta3Native.SoftA.AHVRPNT` in addition to the three standard
+axioms. The finite-r1 error and one-line r2 repair are retained as history in
+[FINITE_NATIVE.md](FINITE_NATIVE.md). Exact successful bindings are in
+[native r2 evidence](evidence/zeta3-native-finite-20261206-e08-r2.json) and
+[compatibility r2 evidence](evidence/zeta3-native-finite-compat-20261206-e08-r2.json).
 
 ## Earlier stage: cofinal receiver and isolated raw arithmetic
 
@@ -94,9 +103,10 @@ finite-native revision or its repair.
 
 [NEXT_NATIVE_RECEIVER.md](NEXT_NATIVE_RECEIVER.md) specifies the next separate
 replacement: adapt the existing integer-form witnesses to the project's proved
-`IrrationalityOperator.Intermediate.E01_integer_form_soundness`. This is a
-prepared plan; its cross-package import and witness adapter are not yet checked
-in the zeta package.
+`IrrationalityOperator.Intermediate.E01_integer_form_soundness`. The
+adapter and package wiring are now prepared as described in
+[PROJECT_RECEIVER.md](PROJECT_RECEIVER.md); a matching combined worker check
+is still required.
 
 ## Historical source-cut work record
 
