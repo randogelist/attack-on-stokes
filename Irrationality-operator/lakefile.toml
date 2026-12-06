@@ -11,3 +11,15 @@ rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
 
 [[lean_lib]]
 name = "FamilyCertificate"
+
+# Independently submitted intermediate edges. The existing default is unchanged.
+[[lean_lib]]
+name = "Intermediate"
+roots = []
+globs = [
+  "Intermediate.Core",
+  "Intermediate.Edge01",
+  "Intermediate.Edge02",
+  "Intermediate.Edge03",
+  "Intermediate.Edge04",
+]
