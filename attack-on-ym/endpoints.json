@@ -66,6 +66,23 @@
       ],
       "new_custom_axioms": [],
       "additional_native_library": "AttackOnYMCofinalNSE"
+    },
+    "frontier": {
+      "source": "AttackOnYM/GPFrontier.lean",
+      "scales": "AttackOnYM/CanonicalGPScales.lean",
+      "capstone": "AttackOnYM.NSE_YM_COFINAL_GP_GAP_COLLAPSE",
+      "status": "PREPARED_NOT_COMPILED",
+      "remaining": [
+        "physical YMMarkovInterface",
+        "actual continuum GP observable identification",
+        "CofinalGPJointDefect"
+      ],
+      "new_custom_axioms": [],
+      "changes": [
+        "canonical scales derived in source",
+        "no separate eventual event half-mass admission",
+        "cofinal rather than whole-tail persistence"
+      ]
     }
   },
   "endpoints": [
@@ -257,6 +274,42 @@
       "limitations": [
         "actual physical admission and persistence remain open"
       ]
+    },
+    {
+      "id": "B11",
+      "name": "NSE_GP_CANONICAL_SCALES",
+      "status": "PROOF_SOURCE_PREPARED_NOT_COMPILED",
+      "source": "AttackOnYM/CanonicalGPScales.lean",
+      "dependencies": [
+        "B01"
+      ]
+    },
+    {
+      "id": "B12",
+      "name": "NSE_YM_COFINAL_GP_GAP_COLLAPSE",
+      "status": "PREPARED_NOT_COMPILED",
+      "source": "AttackOnYM/GPFrontier.lean",
+      "dependencies": [
+        "AX01",
+        "AX02",
+        "AX03 actual physical identification",
+        "B01",
+        "B11",
+        "O01b"
+      ]
+    },
+    {
+      "id": "O01b",
+      "name": "NSE_YM_COFINAL_GP_JOINT_DEFECT",
+      "status": "OPEN_WEAKER_SUFFICIENT_ROUTE",
+      "declaration": "AttackOnYM.CofinalGPJointDefect",
+      "source": "AttackOnYM/GPFrontier.lean"
+    },
+    {
+      "id": "O01c",
+      "name": "NSE_YM_CLIPPED_INCREMENT_TRANSFER",
+      "status": "OPEN_ALTERNATIVE_ROUTE",
+      "source": "B-Tier/CANONICAL_GP_FRONTIER.md"
     }
   ],
   "skeleton": "B-Tier/NSE_YM_QUANTITATIVE_GAP_COLLAPSE_B_TIER.txt",

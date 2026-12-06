@@ -92,3 +92,19 @@ No file in the parent research spine imports the new axiom by this setup.
 The original capstone at 8446ba6 passed the
 [native work check](https://github.com/randogelist/test/actions/runs/47583610105/job/145873518292).
 The reduced candidate has not been compiled or axiom-audited.
+
+## Canonical GP frontier (prepared, not compiled)
+
+- [CanonicalGPScales.lean](AttackOnYM/CanonicalGPScales.lean): derive positive
+  initial energy and choose both scale sequences directly from the native
+  Fourierman action; no scale-selection provider.
+- [GPFrontier.lean](AttackOnYM/GPFrontier.lean): cofinal normalized joint
+  deficit receiving theorem, without eventual event-mass or quadratic
+  persistence assumptions.
+- [CANONICAL_GP_FRONTIER.md](B-Tier/CANONICAL_GP_FRONTIER.md): exact
+  clipped-increment ratio, classical-GP refresh countermodel, compactness
+  obstruction and physical transfer target.
+
+The new capstone is `AttackOnYM.NSE_YM_COFINAL_GP_GAP_COLLAPSE`.
+The actual YM realization, GP identification and cofinal dynamical
+estimate are still open. No new custom research axiom was introduced.
