@@ -1,0 +1,75 @@
+{
+  "schema": "frontdoor-a-tier-certification-candidate-v1",
+  "classification": "STRICT_A_TIER_CANDIDATE_PENDING_PROVIDER_RUNTIME",
+  "repository": "randogelist/attack-on-stokes",
+  "working_branch": "main",
+  "frozen_source_commit": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+  "provider": {
+    "repository": "randogelist/workflows-paradise",
+    "pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "version": "3.0.0",
+    "runtime_status": "PENDING_WSL_IMPLEMENTATION",
+    "admission_enabled": false,
+    "actual_registered_workers": null
+  },
+  "target": {
+    "construction": "ROOT",
+    "tier": "STRICT",
+    "declaration": "NumberTheory.Frontdoor.frontdoor_native",
+    "type": "(b : Nat) -> 2 <= b -> NumberTheory.Frontdoor.Statement b",
+    "package": "Irrationality-operator",
+    "workcheck_target": "+Frontdoor.WorkCheck:leanArts",
+    "external_obligations": [],
+    "research_axiom_dependencies": [],
+    "sorryAx_dependency": false
+  },
+  "foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d"
+  },
+  "compiler_checks": {
+    "compiler_1": {
+      "worker": "leaner-e-05",
+      "request": "frontdoor-workcheck-20261206-r1-e05",
+      "run": 47700591045,
+      "job": 146243562511,
+      "result": "PASS",
+      "exit_code": 0,
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    "compiler_2": {
+      "worker": "leaner-e-09",
+      "request": "frontdoor-dual-certification-workcheck-20261206-r1-e09",
+      "test_commit": "4f1dbb58c1fa23e7c5961e1d119736b5730febba",
+      "run": 47704874514,
+      "result": "QUEUED",
+      "exit_code": null
+    }
+  },
+  "strict_publication_plan": {
+    "destination_branch": "main_unconditional",
+    "create_only_after_final_certification": true,
+    "preserve_working_branch": true,
+    "created": false
+  },
+  "remaining_gates": [
+    "authenticated trusted-coordinator assignment",
+    "registered exclusive E-backed WSL Leaner lease",
+    "matching terminal compiler_2 PASS",
+    "atomic success_lock for the same registered attempt and source",
+    "verified native E final certificate",
+    "intact native E binary package",
+    "database admission",
+    "native E binary readback",
+    "authorized strict source and metadata publication readbacks",
+    "signed terminal receipt"
+  ],
+  "blocking_obstruction": {
+    "kind": "PROVIDER_RUNTIME_UNIMPLEMENTED",
+    "detail": "The pinned provider records the production coordinator as unimplemented, deployment unverified, admission disabled, and registered workers absent. The available unified CI route produces native work-pass evidence only and cannot legally manufacture success_lock, final certification, database admission, or signed terminal publication.",
+    "local_fallback": false,
+    "github_ci_promotion": false
+  },
+  "hashing_performed_for_this_candidate": false,
+  "final_a_tier": false
+}
