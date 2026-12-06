@@ -1,0 +1,348 @@
+IRRATIONALITY-SNIPA | ZETA(7)
+B-TIER DERIVATION
+Endpoint: ZETA7_PADIC_HARMONIC_BLOCK_SEPARATION
+Parents:
+  AHVRPNT_ZETA7_SPARSE_POLE_DENSE_ENERGY.txt
+  AHVRPNT_ONLY_DIRICHLET_GRH_ANALYTIC_LIFT.txt
+Inspected project revision: 7bb7e279c5e707d0442f4db61fd0f3e53b77ca0c
+Branch: main
+Scope: lateral research, no change to PROJECT_GOAL.txt or provider pin.
+Evidence: on-paper derivation plus exact rational arithmetic of a
+piecewise-linear envelope; no Lean compilation or final certification.
+
+1. RETAINED GENERATOR AND THE ACTUAL MONIC PENCIL
+
+Retain the actual zeta(7) moment functional from the parent note:
+  mu_X(t^e)=(-1)^e B_(2e+2) (2e+7)!/[720(2e+2)!],
+  mu_X(1/(t+j^2))=j^6(X-H_j^(7))+1/(2j)-1/6,
+  mu_zeta7(R)=int_0^infty R(y^2)w7(y)dy.
+H_j^(7)=sum_(v=1)^j v^(-7). The moment normalization and positivity
+are unchanged. We use these earlier on-paper identities, not a new
+native proof of them.
+
+Retain beta=3/40 and the sparse selector, but specialize its freely
+chosen lower filter threshold to a fixed H>10, e.g. H=11:
+  q_K=product_(H<ell<=floor(sqrt(log K)), ell prime) ell,
+  A_K={a:1<=a<=beta K, q_K divides a},
+  J_K={j:beta K<j<=K, gcd(j,q_K)>1},
+  r_K=6q_K,
+  W_K(t)=D_(A_K)(t)^r_K, d=deg W_K,
+  D(t)=D_(J_K)(t), h=|J_K|.
+For all sufficiently large K, h>0, d+h-1<=11K/8, and
+  h/K -> 1-beta, d/K -> 6beta.
+The number of omitted indices from the full interval (beta K,K]
+is o(K). This follows by the same reciprocal-prime and residue-class
+count as in the parent note.
+
+The rational polynomial determinant is
+  Delta_K(X)=det_[0<=i,j<h] mu_X(W_K(t)t^(i+j)/D(t)).
+It has degree h and Delta_K(zeta7)>0 by Gram positivity and the
+nonzero leading Vandermonde factor. Its monic normalization is
+  Fmon_K=Delta_K/lc(Delta_K).
+The positive-at-zeta7 normalization of the parent note is
+F_K=Delta_K/|lc(Delta_K)|=+/- Fmon_K.
+Their Gauss valuations are identical. With gamma_p the minimum
+coefficient valuation, set
+  c_K(p)=-gamma_p(Fmon_K)>=0,
+  L_K=product_p p^c_K(p), Q_K=L_K F_K in Z[X].
+No different arithmetic normalization is silently substituted.
+
+Use the pole-adapted polynomial basis
+  l_j(t)=D(t)/(t+j^2), j in J_K.
+Let B_(j,k)=mu_X(W_K l_j l_k / D).
+Its X coefficient is diagonal with entries
+  d_j=j^6 W_K(-j^2)l_j(-j^2).
+All d_j are nonzero. Normalize rows by d_j to form
+  M_K(X)=diag(1/d_j) B(X)=XI-diag(H_j^(7))+E_K.
+Indeed, for j!=k put
+  R_(j,k)(t)=W_K(t) D(t)/[(t+j^2)(t+k^2)] in Z[t].
+For j=k put
+  r_j=W_K(-j^2)l_j(-j^2),
+  R_(j,j)(t)=[W_K(t)l_j(t)-r_j]/(t+j^2) in Z[t].
+All degrees are <=d+h-2. Then
+  M_(j,k)=mu_poly(R_(j,k))/d_j
+          +1_(j=k)[X-H_j^(7)+1/(2j^7)-1/(6j^6)].
+Here mu_poly is the rational polynomial moment part only.
+The change of basis and row normalization give
+  det M_K=Fmon_K
+exactly, as both sides are the same determinant up to a constant
+and monic. This separates harmonic denominators from the polynomial
+moment and node-collision terms.
+
+2. UNIFORM VALUATION ENVELOPE ON MACROSCOPIC PRIME WINDOWS
+
+Fix a rational delta>2/H. Consider delta K<p<=K, p prime,
+and let K be sufficiently large depending on delta and H.
+In particular p>7 and p^2>2K.
+The parent sparse-selector proof gives
+  p does not divide j or W_K(-j^2) for every j in J_K.
+Every nonzero difference j^2-k^2 has valuation 0 or 1, since
+j,k are p-units, p^2>2K, and p cannot divide both j-k and j+k.
+Thus
+  k_j(p)=#{k in J_K:k!=j, k congruent to j or -j mod p},
+  v_p(d_j)=k_j(p).
+
+Von Staudt--Clausen implies v_p(B_(2e+2))>=-1, and its
+negative valuation can occur only if p-1 divides 2e+2.
+For p>7 the remaining factorial quotient of the moment formula
+is p-integral. In fact if 2(d+h-1)<6(p-1), every relevant
+polynomial moment is p-integral: writing m=2e+2=k(p-1)
+gives 1<=k<=5, and (m+1)...(m+5) contains m+k=kp,
+which cancels the Bernoulli denominator.
+
+Use e_p=0 when 2(d+h-1)<6(p-1), and e_p=1 otherwise.
+This gives a rigorous p-integral map
+  p^(e_p) mu_poly : Z_p[t]_(degree<=d+h-2) -> Z_p.
+For a fixed conservative envelope it is also safe to use e_p=0
+only for p>11K/24+1 and e_p=1 otherwise.
+
+The diagonal harmonic contribution is p-integral for j<p.
+For j>p, since p^2>K, its valuation is at least -7,
+regardless of possible extra cancellation in its harmonic numerator.
+The equality j=p is impossible. Define row costs
+  b_j(p)=max(k_j(p)+e_p, 7*1_(j>p)).
+The polynomial matrix
+  Mtilde_K,p=diag(p^b_j) M_K
+is coefficientwise p-integral, and
+  gamma_p(det Mtilde_K,p)=sum_j b_j(p)-c_K(p).
+The Gauss-valuation ring on Q_p(X) is a discrete valuation ring
+with residue field F_p(X). Reduction modulo p and elementary
+row elimination over that valuation ring imply
+  gamma_p(det Mtilde_K,p)>=h-rank_(F_p(X))(Mtilde_K,p mod p).
+Equivalently, writing r_K(p) for this rank,
+  c_K(p)<=sum_j b_j(p)-(h-r_K(p)).                       (1)
+This is a finite modular rank test for a genuine saving relative
+to the row-denominator budget. It is not a claim about a
+floating-point Gram matrix or about the raw leading coefficient.
+
+3. A GUARANTEED RANK SAVING FOR LOW REFLECTED POLE PAIRS
+
+Let R_K(p) count unordered pairs {j,j'} within J_K with
+j<p, j'<p and j+j'=p. These pairs are disjoint because p is odd.
+For each such pair k_j=k_j'>=1 and b_j=k_j+e_p=b_j'.
+
+We claim the corresponding two rows of Mtilde_K,p are
+proportional over F_p(X), with a nonzero constant proportionality.
+For a low row j its reduction is
+  (p^k_j/d_j) * reduction of p^e_p B_(j,k),
+where the first factor is a p-unit. Since j,j' share the same
+squared residue mod p, l_j and l_j' are congruent mod p.
+For every column k outside {j,j'}, the integer polynomial
+arguments R_(j,k) and R_(j',k) agree modulo p by monic
+division by the same reduced linear factors.
+For columns j and j', the same statement holds because
+r_j and r_j' are divisible by p; the diagonal polynomial
+quotients reduce to W_K D/(t+j^2)^2, well defined as a
+polynomial over F_p because the node occurs at least twice.
+The diagonal residue terms vanish modulo p: their coefficient
+r_j is p-divisible and their pole moments are p-integral
+for j<p. The bounded-degree map p^e_p mu_poly is p-integral,
+so it preserves the needed congruences. This proves the claim
+even in columns belonging to high poles. Each pair supplies
+an independent linear relation on two rows. Therefore
+  h-r_K(p)>=R_K(p),
+  c_K(p)<=sum_j b_j(p)-R_K(p).                           (2)
+In particular this is a guaranteed p-content saving in the
+row-scaled determinant, not a presumed cancellation of every
+large factor in lc Delta_K.
+
+Since J_K omits only o(K) indices from (beta K,K], uniformly
+for delta K<p<=K we have
+  R_K(p)>=K*(p/K-2beta)_+/2-o(K).
+Each missing index destroys at most one pair at that prime.
+
+4. HARMONIC COST IS FORCED FOR K/3<p<=K
+
+For p>K/3, a nonzero residue class of j up to sign has at most
+six representatives in [1,K]. Thus k_j<=5 and k_j+e_p<=6.
+Also
+  p^7 H_j^(7) = H_floor(j/p)^(7) mod p.
+For j<p this is zero. For p<j<=K, floor(j/p) is 1 or 2,
+and H_1^(7)=1, H_2^(7)=129/128 are p-units for all sufficiently
+large p. The polynomial part E_K has coefficient valuations
+at least -6 in this band, including its endpoint corrections.
+
+Set t_K(p)=#{j in J_K:j>p}. The polynomial in Y
+  det[p^7 M_K(Y/p^7)]
+reduces modulo p to
+  Y^(h-t_K(p)) product_(j in J_K,j>p)(Y-H_floor(j/p)^(7)).
+Its coefficient of Y^(h-t_K(p)) is a p-unit. By comparison
+of coefficients with p^(7h) Fmon_K(Y/p^7), the coefficient
+of X^(h-t_K(p)) in Fmon_K has valuation exactly -7 t_K(p).
+It follows that
+  c_K(p)>=7 t_K(p)  (K/3<p<=K).                         (3)
+
+The harmonic cost cannot be canceled by the modular rank
+savings in (1). In this band the preceding estimates give
+  7 t_K(p)<=c_K(p)
+    <=7 t_K(p)+sum_(j<p)(k_j+e_p)-R_K(p).
+Since t_K(p)=K-p-o(K) uniformly, PNT yields
+  liminf_K K^-2 sum_(K/3<p<=K)c_K(p)log p >= 14/9.
+The lower bound restricted to K/3<p<=K/2 is 49/72.
+These are unconditional arithmetic lower bounds on the retained
+generator. Neither a finer PNT nor the AHVRPNT-to-GRH bridge
+can remove these forced valuation units. They do not prove
+that the total contraction margin is positive.
+
+5. EXPLICIT FINITE MACROSCOPIC COST PROFILE
+
+For a fixed delta>2/H, define for delta<x<=1 and beta<u<=1
+  k(x,u)=# {r in Z\{0}: beta<u+r x<=1}
+         +#{r in Z: beta<r x-u<=1}.
+The two lists count all possible colliders in the full interval.
+When evaluated on actual integers j/K,p/K, p-unit status rules
+out a self-collision from the second list and double counting
+between the lists. For an upper bound it is harmless to count
+all colliders even if the corresponding pole was omitted.
+Let
+  e(x)=1_(x<=11/24),
+  Phi_beta(x)=int_beta^1 max(k(x,u)+e(x),7*1_(u>x))du
+                      -(x-2beta)_+/2.
+Use the conservative e_p rule above. The only possible mismatch
+with e(x) has p in an interval of bounded length around 11K/24;
+its total contribution divided by K^2 tends to zero.
+For fixed delta, the integer counts in u are constant between
+O_delta(1) linear breakpoints, so their sums differ from the
+scaled integral by O_delta(1). The missing-pole pair error is
+o(K) uniformly. Equation (2) therefore gives
+  c_K(p)/K <= Phi_beta(p/K)+o(1)
+on the band, apart from the harmless threshold interval.
+
+The profile is piecewise linear with rational breakpoints.
+By PNT (already sufficient for this fixed envelope),
+  limsup_K K^-2 sum_(delta K<p<=K)c_K(p)log p
+    <= integral_delta^1 Phi_beta(x)dx.                  (4)
+For p>K use the parent's actual integrality proof, so that
+c_K(p)=0 in that range eventually.
+
+Exact rational values for beta=3/40:
+  Band                 Upper integral
+  [1/2,1]              7929/6400
+  [1/3,1/2]            51857/57600
+  [1/4,1/3]            143369/268800
+  [1/5,1/4]            109981/288000
+
+Cumulative budgets:
+  [1/3,1]              61609/28800
+  [1/4,1]              2155159/806400
+  [1/5,1]              12315529/4032000
+                       = 3.054446676587301587...
+For the first band the previous 8889/6400 upper bound is improved
+by the exact reflected-pair integral 3/20. The other bands use
+the same rank saving and the Bernoulli moment threshold.
+H>10 was chosen to justify the last band. For any fixed integer
+m>=2 one may choose H>2m and integrate down to 1/m by the same
+finite algorithm. This does not control p=o(K) uniformly in m.
+
+For reproducibility, the following exact-arithmetic Python
+calculation evaluates (4). It computes planar cell areas,
+not determinants or zeta values. All inequalities entering
+the count have boundaries among the indicated affine lines.
+
+from fractions import Fraction as F
+from itertools import combinations
+
+beta = F(3,40)
+def cost_integral(a,b):
+    M = int(2/a)+2
+    lines = {(0,beta),(0,F(1)),(1,F(0))}
+    for r in range(-M,M+1):
+        if r:
+            lines.add((-r,beta))
+            lines.add((-r,F(1)))
+        lines.add((r,-beta))
+        lines.add((r,F(-1)))
+    cuts = {a,b}
+    for t in (F(11,24),2*beta):
+        if a<t<b:
+            cuts.add(t)
+    for l,m in combinations(lines,2):
+        if l[0]!=m[0]:
+            x = (m[1]-l[1])/(l[0]-m[0])
+            if a<x<b:
+                cuts.add(x)
+    xs = sorted(cuts)
+    ans = F(0)
+    def ev(l,x):
+        return l[0]*x+l[1]
+    for x0,x1 in zip(xs,xs[1:]):
+        x = (x0+x1)/2
+        e = int(x<F(11,24))
+        ordered = sorted(lines,key=lambda l:ev(l,x))
+        for l,m in zip(ordered,ordered[1:]):
+            u = (ev(l,x)+ev(m,x))/2
+            if not beta<u<1:
+                continue
+            k = sum(beta<u+r*x<1 for r in range(-M,M+1) if r)
+            k += sum(beta<r*x-u<1 for r in range(-M,M+1))
+            weight = max(k+e,7*int(u>x))
+            area = (x1-x0)*((ev(m,x0)-ev(l,x0))
+                          +(ev(m,x1)-ev(l,x1)))/2
+            ans += weight*area
+        ans -= (x1-x0)*max(F(0),x-2*beta)/2
+    return ans
+
+The lines partition the rectangle [a,b] x [beta,1] into
+cells on which the integrand of the double integral is constant.
+Their intersections are all included as cuts; a strip between
+adjacent lines has exactly the trapezoidal area used above.
+The final subtracted function is affine on each interval after
+including its breakpoint. Thus this algorithm performs exact
+integration of the defined envelope. It was executed with
+Python Fraction arithmetic; all displayed rational totals
+were obtained exactly. No Lean execution was used.
+
+6. THE GENUINE CHARACTERWISE AHVRPNT SAVING TARGET
+
+Define the additional modular rank saving by
+  S_K(p)=h-r_K(p)-R_K(p)>=0.
+Equation (1) now implies the upper envelope with an actual
+subtracted term S_K(p), rather than a guessed character benefit:
+  c_K(p)/K <= Phi_beta(p/K)-S_K(p)/K+o(1).
+The following is a sufficient additional arithmetic provider:
+on a fixed macroscopic window [a,b] inside [1/5,1], prove a
+nonnegative lower envelope rho_K(x,v) for this extra rank loss,
+  S_K(p)/K >= rho_K(p/K,p mod q_K).
+Use the exact finite Fourier expansion over the units mod q_K,
+and assume
+  sum_chi ||hat rho_(chi,K)||_BV log^2(q_K K)=o(sqrt K).
+By the prior on-paper implication from the standing AHVRPNT
+hypothesis to Dirichlet GRH, the uniform twisted prime estimate
+then gives
+  K^-2 sum_(aK<p<=bK) S_K(p)log p
+    >= int_a^b hat rho_(principal,K)(x)dx-o(1).
+All p in these macroscopic windows are coprime to q_K eventually.
+The trivial profile rho=0 is always available, but no nonzero
+favorable profile has been proved in this note. A nontrivial
+profile would need genuine additional modular row dependence
+(or a stronger Smith/Gauss valuation argument), not only the
+distribution of primes. This is the precise arithmetic use
+of the characterwise AHVRPNT bridge.
+
+7. UPDATED NEGATIVE-SEED FRONTIER
+
+Let A_small=limsup_K K^-2 sum_(p<=K/5)c_K(p)log p.
+This still includes the entire growing filter prime product
+and all of its prime powers. Define R as a certified lower
+bound on the liminf of the additional rank saving summed
+against log p/K^2 in the macroscopic bands.
+Then the new sufficient rational witness is
+  W_7=U+A_small_upper+12315529/4032000-R+2epsilon<0,
+where U is a certified rational upper energy bound for the
+actual normalized generator of the parent note.
+If such a witness is proved, positive integer polynomial
+evaluations of degree O(K) contract like exp(-c K^2);
+the arbitrary hypothetical rational denominator is eliminated
+by the standard polynomial irrationality receiver.
+
+The choice H=11 and the new cutoff K/5 are design choices,
+not user-directed changes of the project goal. The bound
+3.054446... is a macroscopic upper budget, not an actual
+normalization asymptotic or a proof of a negative margin.
+The small-prime estimate, any favorable extra-rank profile
+and a certified energy bound remain open. The baseline new
+rank and band bounds require only PNT and the earlier moment
+realization; AHVRPNT is a standing hypothesis for the optional
+growing-character saving route, not a proved unconditional
+input. No Lean work pass, axiom admission, kernel audit, final
+certification or proof of irrationality of zeta(7) is claimed.
