@@ -1,5 +1,11 @@
 # Odd-zeta attachments to the existing theorem set
 
+Further development: [the exact equivalence chain](ODD_ZETA_EQUIVALENCE_CHAIN.md)
+constructs a rational positive definite Gram matrix with minimum equal to the
+adjacent gap. It identifies the same arithmetic admission with integer
+cross-numerator decay, exact GGH packet-score saturation, a spectral edge in
+every odd-index sector, and one monotone rational exhaustion sequence.
+
 ## Scope and evidence
 
 This note records mathematical adapters and the declarations they can consume.

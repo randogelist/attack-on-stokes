@@ -1,4 +1,4 @@
-import OddZetaConditional.UniformAdjacentAdmission
+import OddZetaConditional.UniformAdjacentSaturation
 import OddZetaConditional.Zeta7EulerStructuralClosure
 
 /-!
@@ -85,5 +85,41 @@ theorem ZETA7_IRRATIONAL_OF_PREVIOUS_GRAM_ADMISSION
     (h : PreviousGramAdmission) : Irrational (oddZeta 3) :=
   ZETA7_IRRATIONAL_OF_ADJACENT_ADMISSION
     (ZETA7_ADJACENT_ADMISSION_IFF_PREVIOUS_GRAM_ADMISSION.mpr h)
+
+/-- The actual adjacent admission is exactly the integer cross-numerator
+condition for successive reduced Euler--Hankel roots. -/
+theorem ZETA7_ADJACENT_ADMISSION_IFF_CROSS_ADMISSION :
+    Zeta7EulerAdjacent.AdjacentAdmission ↔
+      UniformAdjacentSaturation.CrossAdmission hankelRoot :=
+  adjacentAdmission_iff_generic.trans
+    (UniformAdjacentSaturation.ADJACENT_ADMISSION_IFF_CROSS_ADMISSION hankelRoot)
+
+/-- Scalar-score saturation for the same actual rational family. This
+declaration does not assert an additional matrix realization of the score. -/
+theorem ZETA7_ADJACENT_ADMISSION_IFF_SCORE_SATURATION :
+    Zeta7EulerAdjacent.AdjacentAdmission ↔
+      UniformAdjacentSaturation.ScoreSaturation hankelRoot :=
+  adjacentAdmission_iff_generic.trans
+    (UniformAdjacentSaturation.ADJACENT_ADMISSION_IFF_SCORE_SATURATION
+      hankelRoot (fun J m =>
+        (UniformAdjacentSaturation.cost_pos (oddZeta 3) hankelRoot
+          ZETA7_POSITIVE_ERRORS ZETA7_HALF_CONTRACTION J m).le))
+
+theorem ZETA7_PREVIOUS_GRAM_ADMISSION_IFF_SCORE_SATURATION :
+    PreviousGramAdmission ↔ UniformAdjacentSaturation.ScoreSaturation hankelRoot :=
+  ZETA7_ADJACENT_ADMISSION_IFF_PREVIOUS_GRAM_ADMISSION.symm.trans
+    ZETA7_ADJACENT_ADMISSION_IFF_SCORE_SATURATION
+
+theorem ZETA7_IRRATIONAL_OF_SCORE_SATURATION
+    (h : UniformAdjacentSaturation.ScoreSaturation hankelRoot) :
+    Irrational (oddZeta 3) :=
+  ZETA7_IRRATIONAL_OF_ADJACENT_ADMISSION
+    (ZETA7_ADJACENT_ADMISSION_IFF_SCORE_SATURATION.mpr h)
+
+theorem ZETA7_IRRATIONAL_OF_CROSS_ADMISSION
+    (h : UniformAdjacentSaturation.CrossAdmission hankelRoot) :
+    Irrational (oddZeta 3) :=
+  ZETA7_IRRATIONAL_OF_ADJACENT_ADMISSION
+    (ZETA7_ADJACENT_ADMISSION_IFF_CROSS_ADMISSION.mpr h)
 
 end AttackOnZeta.Zeta7UniformGramAttachment
