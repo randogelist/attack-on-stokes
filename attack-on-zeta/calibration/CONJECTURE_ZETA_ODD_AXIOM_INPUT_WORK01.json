@@ -15,9 +15,9 @@
   "submission_state": "SUBMITTED",
   "source_readback_exact": true,
   "request_readback_exact": true,
-  "native_state": "UNKNOWN",
-  "native_exit_code": null,
-  "native_result_observed": false,
+  "native_state": "FINISHED",
+  "native_exit_code": 1,
+  "native_result_observed": true,
   "lean_toolchain": "leanprover/lean4:v4.33.0",
   "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
   "research_axiom": "AttackOnZeta.ConjectureZetaOddAxiomInput.conjectureZetaOdd",
@@ -38,12 +38,68 @@
       ]
     }
   ],
-  "evidence_scope": "Source and submission readbacks plus one-shot scheduler binding. The assigned worker job reached its native foundation/build step; no terminal native exit or actual printed axiom dependency list has been observed. No native pass, final certification, database admission, or unconditional irrationality claim is recorded.",
+  "evidence_scope": "Matching worker-01 terminal event records build exit 1. Seven listed modules built before the rational-to-real cast error in UniformAdjacentQQRHObstruction. The final axiom-input target and its printed axiom dependency lists were not reached. This is a failed native work check, not a pass or final certification.",
   "scheduler_run_id": 47693572924,
   "scheduler_job_id": 146221394767,
   "scheduler_job_url": "https://github.com/randogelist/test/actions/runs/47693572924/job/146221394767",
   "scheduler_request_validation": "success",
-  "scheduler_job_state": "in_progress",
-  "native_foundation_and_build_step": "in_progress",
-  "observation_mode": "one_shot_request_and_job_lookup_no_polling"
+  "scheduler_job_state": "completed",
+  "native_foundation_and_build_step": "failure",
+  "observation_mode": "one_shot_request_and_job_lookup_no_polling",
+  "native_phase": "build",
+  "scheduler_job_conclusion": "failure",
+  "terminal_native_event": {
+    "event": "finished",
+    "exit_code": 1,
+    "github_run_attempt": "1",
+    "github_run_id": "47693572924",
+    "package_dir": "attack-on-zeta",
+    "phase": "build",
+    "request_id": "czo-axiom-w01-c0beb70f551a-r1",
+    "runner_name": "Leaner",
+    "slot": "01",
+    "source_commit": "c0beb70f551abd00d9a6cd7191cc05f762f68e02",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+OddZetaConditional.ConjectureZetaOddAxiomInputWorkCheck:leanArts",
+    "utc": "2026-12-06T19:49:57.581058+00:00"
+  },
+  "axiom_dependency_output_observed": false,
+  "final_workcheck_target_built": false,
+  "compiler_error": {
+    "file": "OddZetaConditional/UniformAdjacentQQRHObstruction.lean",
+    "line": 286,
+    "column": 4,
+    "message": "mod_cast has type arithmeticDefect r J n < 1 / ↑(B + 1), but is expected to have type ↑(arithmeticDefect r J n) < 1 / ↑(B + 1).",
+    "scope": "Rational-to-real transport of the reciprocal budget inequality; no theorem statement change required."
+  },
+  "modules_built_in_this_attempt": [
+    {
+      "log_line": "2026-12-06T19:49:12.2879396Z ✔ [8721/8733] Built OddZetaConditional.OddZetaEulerHankel (28s)",
+      "module": "OddZetaConditional.OddZetaEulerHankel"
+    },
+    {
+      "log_line": "2026-12-06T19:49:12.2905110Z ✔ [8722/8733] Built OddZetaConditional.UniformAdjacentAdmission (28s)",
+      "module": "OddZetaConditional.UniformAdjacentAdmission"
+    },
+    {
+      "log_line": "2026-12-06T19:49:16.1105391Z ✔ [8723/8733] Built OddZetaConditional.UniformAdjacentSaturation (3.8s)",
+      "module": "OddZetaConditional.UniformAdjacentSaturation"
+    },
+    {
+      "log_line": "2026-12-06T19:49:25.8560773Z ✔ [8724/8733] Built OddZetaConditional.Zeta7UniformGramAttachment (9.7s)",
+      "module": "OddZetaConditional.Zeta7UniformGramAttachment"
+    },
+    {
+      "log_line": "2026-12-06T19:49:25.9579563Z ✔ [8725/8733] Built OddZetaConditional.ConjectureZetaOdd (9.8s)",
+      "module": "OddZetaConditional.ConjectureZetaOdd"
+    },
+    {
+      "log_line": "2026-12-06T19:49:31.1118762Z ✔ [8726/8733] Built OddZetaConditional.ConjectureZetaOddCertificates (4.2s)",
+      "module": "OddZetaConditional.ConjectureZetaOddCertificates"
+    },
+    {
+      "log_line": "2026-12-06T19:49:52.2618293Z ⚠ [8727/8733] Built OddZetaConditional.UniformAdjacentQQRHAttachment (36s)",
+      "module": "OddZetaConditional.UniformAdjacentQQRHAttachment"
+    }
+  ]
 }

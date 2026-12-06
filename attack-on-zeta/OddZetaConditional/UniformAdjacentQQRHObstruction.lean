@@ -3,7 +3,9 @@ import OddZetaConditional.UniformAdjacentQQRHAttachment
 /-!
 # Exact zero-angular obstruction to arithmetic-slope QQRH
 
-PREPARED_SOURCE: static inspection only; this module has not been executed.
+PREPARED_SOURCE: the initial source was prepared by static inspection.
+Matching native work-check outcomes are recorded separately for their exact
+source snapshots.
 Import interfaces were read at attack-on-stokes commit
 851a9a5264005b431043239723190961739663a4.
 
@@ -283,7 +285,10 @@ theorem zeroAngularDefect_lt_budget_of_joint_certificate
     r J n hcost).mp hq rho hlo hhi hz
   have hsmallQ := (adjacentCheck_iff_arithmeticDefect_lt r B J n hcost).mp hc
   have hsmallR : (arithmeticDefect r J n : ℝ) < 1 / ((B : ℝ) + 1) := by
-    exact_mod_cast hsmallQ
+    have hcast : (arithmeticDefect r J n : ℝ) <
+        ((1 / ((B : ℚ) + 1) : ℚ) : ℝ) :=
+      Rat.cast_lt.mpr hsmallQ
+    simpa only [Rat.cast_div, Rat.cast_one, Rat.cast_add, Rat.cast_natCast] using hcast
   exact hd.trans_lt hsmallR
 
 end AttackOnZeta.UniformAdjacentQQRHObstruction
