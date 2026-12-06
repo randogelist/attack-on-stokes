@@ -1,0 +1,29 @@
+import PrimeRootDecompositionWorkCheck
+import PrimeRootInfinitudeWorkCheck
+import PrimeRootDensityWorkCheck
+import PrimeRootSieveReductionWorkCheck
+
+/-!
+Combined native work check. The density endpoints retain their explicit
+`NonrootSieveCountingBound` argument. No unconditional density result is
+claimed by this target. All new generic endpoints should be independent
+of the imported fixed-record seed axiom.
+-/
+
+#check PrimeSeedAdmissibility.fromRootDepth_bijective
+#check PrimeSeedAdmissibility.primeRootEquiv
+#check PrimeSeedAdmissibility.primeRoots_infinite
+#check PrimeSeedAdmissibility.exists_primeRoot_gt
+#check PrimeSeedAdmissibility.isPrimeNonroot_iff_order
+#check PrimeSeedAdmissibility.nonrootCount_le_small_predecessors_add_primePairs
+#check PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ONE_OF_SIEVE_BOUND
+#check PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ERROR_OF_SIEVE_BOUND
+
+#print axioms PrimeSeedAdmissibility.fromRootDepth_bijective
+#print axioms PrimeSeedAdmissibility.primeRoots_infinite
+#print axioms PrimeSeedAdmissibility.exists_primeRoot_gt
+#print axioms PrimeSeedAdmissibility.isPrimeNonroot_iff_order
+#print axioms PrimeSeedAdmissibility.nonrootCount_le_small_predecessors_add_primePairs
+#print axioms PrimeSeedAdmissibility.eventually_oddPrimeCount_lower
+#print axioms PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ONE_OF_SIEVE_BOUND
+#print axioms PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ERROR_OF_SIEVE_BOUND

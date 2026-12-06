@@ -1,0 +1,11 @@
+import PrimeRootSieveReduction
+
+/-! Native check of the unconditional finite reduction to prime pairs. -/
+
+#check PrimeSeedAdmissibility.primeStep_eq_two_mul_add_one
+#check PrimeSeedAdmissibility.primeNonrootsUpTo_subset_sieve_cover
+#check PrimeSeedAdmissibility.nonrootCount_le_small_predecessors_add_primePairs
+
+#print axioms PrimeSeedAdmissibility.primeStep_eq_two_mul_add_one
+#print axioms PrimeSeedAdmissibility.primeNonrootsUpTo_subset_sieve_cover
+#print axioms PrimeSeedAdmissibility.nonrootCount_le_small_predecessors_add_primePairs

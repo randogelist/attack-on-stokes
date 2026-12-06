@@ -1,0 +1,24 @@
+import PrimeRootInfinitude
+
+/-!
+Native work-check source for the elementary prime-root infinitude theorem.
+These commands have not been executed in the assistant workspace.
+-/
+
+#check PrimeSeedAdmissibility.isPrimeNonroot_iff_order
+#check PrimeSeedAdmissibility.isPrimeRoot_iff_order
+#check PrimeSeedAdmissibility.prime_factor_two_isSquare
+#check PrimeSeedAdmissibility.isPrimeRoot_of_two_nonsquare
+#check PrimeSeedAdmissibility.isPrimeRoot_of_mod_eight
+#check PrimeSeedAdmissibility.exists_primeRoot_not_mem
+#check PrimeSeedAdmissibility.primeRoots_infinite
+#check PrimeSeedAdmissibility.exists_primeRoot_gt
+
+#print axioms PrimeSeedAdmissibility.isPrimeNonroot_iff_order
+#print axioms PrimeSeedAdmissibility.isPrimeRoot_iff_order
+#print axioms PrimeSeedAdmissibility.prime_factor_two_isSquare
+#print axioms PrimeSeedAdmissibility.isPrimeRoot_of_two_nonsquare
+#print axioms PrimeSeedAdmissibility.isPrimeRoot_of_mod_eight
+#print axioms PrimeSeedAdmissibility.exists_primeRoot_not_mem
+#print axioms PrimeSeedAdmissibility.primeRoots_infinite
+#print axioms PrimeSeedAdmissibility.exists_primeRoot_gt

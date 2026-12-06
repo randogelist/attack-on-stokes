@@ -51,8 +51,7 @@ noncomputable def nonrootCount (X : ℕ) : ℕ := (primeNonrootsUpTo X).card
 
 theorem mem_oddPrimesUpTo {q X : ℕ} :
     q ∈ oddPrimesUpTo X ↔ q ≤ X ∧ Nat.Prime q ∧ 3 ≤ q := by
-  simp only [oddPrimesUpTo, Finset.mem_filter, Finset.mem_range]
-  omega
+  simp only [oddPrimesUpTo, Finset.mem_filter, Finset.mem_range, Nat.lt_succ_iff]
 
 theorem mem_primeRootsUpTo {q X : ℕ} :
     q ∈ primeRootsUpTo X ↔ q ≤ X ∧ IsPrimeRoot q := by
@@ -197,7 +196,6 @@ private theorem ratio_bound_of_counting_estimates
   have hscaled := mul_le_mul_of_nonneg_left hlower hscale
   have heq : ((C / c) * (E / L)) * (c * x / L) = C * x * E / L ^ 2 := by
     field_simp [ne_of_gt hc, ne_of_gt hL]
-    <;> ring
   rw [heq] at hscaled
   exact (div_le_iff₀ ha).mpr (hupper.trans hscaled)
 

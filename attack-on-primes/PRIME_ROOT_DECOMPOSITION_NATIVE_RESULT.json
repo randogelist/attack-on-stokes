@@ -1,0 +1,57 @@
+{
+  "schema": "prime-root-native-work-check-v1",
+  "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "branch": "main",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "request": {
+    "id": "prime-root-decomposition-cc2a5c7-e11-20261206205145z",
+    "path": "requests/prime-root-decomposition-cc2a5c7-e11-20261206205145z.json",
+    "body": {
+      "repository": "randogelist/attack-on-stokes",
+      "commit": "cc2a5c72c8987073440d846e9aaef3ca81ff71d0",
+      "package": "attack-on-primes",
+      "target": "+PrimeRootDecompositionWorkCheck:leanArts",
+      "worker": "leaner-e-11"
+    }
+  },
+  "request_publication_commit": "76dc9712f8c3d57c49f66dbdfdf8bdfc1198f34b",
+  "result": {
+    "event": "finished",
+    "exit_code": 0,
+    "github_run_attempt": "1",
+    "github_run_id": "47700254976",
+    "package_dir": "attack-on-primes",
+    "phase": "build",
+    "request_id": "prime-root-decomposition-cc2a5c7-e11-20261206205145z",
+    "runner_name": "Leaner-11",
+    "slot": "11",
+    "source_commit": "cc2a5c72c8987073440d846e9aaef3ca81ff71d0",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+PrimeRootDecompositionWorkCheck:leanArts",
+    "utc": "2026-12-06T20:53:11.915975+00:00"
+  },
+  "job_id": 146242492438,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47700254976/job/146242492438",
+  "actual_builds": [
+    "✔ [2846/2847] Built PrimeRootDecomposition (16s)",
+    "ℹ [2847/2847] Built PrimeRootDecompositionWorkCheck (1.7s)"
+  ],
+  "axiom_reports": [
+    "info: PrimeRootDecompositionWorkCheck.lean:22:0: 'PrimeSeedAdmissibility.primeStep_injective_on_primes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PrimeRootDecompositionWorkCheck.lean:23:0: 'PrimeSeedAdmissibility.exists_prime_root_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PrimeRootDecompositionWorkCheck.lean:24:0: 'PrimeSeedAdmissibility.prime_root_unique_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PrimeRootDecompositionWorkCheck.lean:25:0: 'PrimeSeedAdmissibility.fromRootDepth_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PrimeRootDecompositionWorkCheck.lean:26:0: 'PrimeSeedAdmissibility.primeRootEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PrimeRootDecompositionWorkCheck.lean:27:0: 'PrimeSeedAdmissibility.primeRootChain_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PrimeRootDecompositionWorkCheck.lean:28:0: 'PrimeSeedAdmissibility.primeRootChains_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "info: PrimeRootDecompositionWorkCheck.lean:29:0: 'PrimeSeedAdmissibility.three_isPrimeRoot' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "no_project_axioms": true,
+  "no_sorryAx": true,
+  "assistant_local_lean_executed": false,
+  "provider_pin_changed": false,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false
+}

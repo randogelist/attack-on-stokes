@@ -31,3 +31,18 @@ name = "PrimeRootDensity"
 
 [[lean_lib]]
 name = "PrimeRootDensityWorkCheck"
+
+[[lean_lib]]
+name = "PrimeRootInfinitude"
+
+[[lean_lib]]
+name = "PrimeRootInfinitudeWorkCheck"
+
+[[lean_lib]]
+name = "PrimeRootSieveReduction"
+
+[[lean_lib]]
+name = "PrimeRootSieveReductionWorkCheck"
+
+[[lean_lib]]
+name = "PrimeRootWorkCheck"
