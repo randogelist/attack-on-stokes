@@ -132,6 +132,11 @@ project's cross-character and family-transfer frontiers. S1 packages concrete
 analysis; S2 binds an external identity node to a literal normalized statement.
 No independent proof of these new inhabitants is asserted.
 
+The thirteen-edge master chain uses C0, C1, and D1--D3. H1 adds the
+independent historical-HVR route, while S1--S2 add the sharp-AHVRPNT route.
+Thus the eight-axiom file is an extensible assembly, rather than a claim
+that every theorem needs every new input.
+
 The pointwise C0 statement is
 
 ```lean
@@ -333,11 +338,51 @@ positive. The companion note records a more flexible OPEN comparison with
 vanishing slack.
 
 Actual GGH/Spine normal mass still requires calibration to its real residual,
-operator, and spectral packet data. MMSM further concerns one fixed Gaussian
-law and selected trace coverage. A measure-one assertion does not select a
-prescribed zeta-encoded trace automatically. A full two-sided MMSM attachment
-therefore remains a separate transport/coverage conjecture, not a consequence
-of this rational packet model.
+operator, and spectral packet data. A measure-one assertion does not select a
+prescribed zeta-encoded trace automatically.
+
+### A further explicit closure to the actual MMSM interface
+
+The continuation now supplies a standalone conditional candidate using
+the actual `BTierLeanTreeMirror.MMSM` definitions:
+
+\[
+G\underset{C0}{\iff}C
+\iff\text{canonical GP admission}
+\underset{F,R}{\iff}\text{all finite-section coverage}
+\underset{\text{native inputs}}{\iff}\mathrm{MMSM}(D,\mu,M).
+\]
+
+Here finite-section coverage means, for every dimension/domain cell i,
+positive viscosity nu, and horizon m,
+
+\[
+\sup_N\mu_i\bigl(\mathrm{finiteTraces}(W_{i,\nu},c_{i,\nu},m,N)\bigr)=1.
+\]
+
+The two named OPEN inputs are
+`CanonicalGPToFiniteWindowMass` and `FiniteWindowMassToCanonicalGP`.
+The first turns a sufficiently strong finite GP certificate into an
+actual section of mass above any prescribed r < 1, within a supplied
+native budget cap. The second extracts a finite canonical GP certificate
+of bounded shift/degree from a selected native mass test. These are
+numeric finite-output laws, not an assumed equivalence of unnamed goals.
+They permit finite section mass equal to one.
+
+The exact native hypotheses are preserved: a probability law for each
+case, native soundness for every cell, measurable admitted and finite
+trace sets, and exact trace-image realization. The underlying MMSM
+interface accepts general supplied laws and models. The intended fixed
+Gaussian law and physical native models must still be instantiated; the
+candidate constructs neither. Its conclusion is full selected mass,
+not pointwise regularity for every prescribed datum.
+
+The [MMSM bridge note](calibration/CZO_MMSM_FINITE_SECTION_CLOSURE.md)
+gives the complete quantifiers and
+[standalone candidate](calibration/candidates/ConjecturalMMSMFiniteSectionClosure.lean).
+This adds no declared axiom to the eight-axiom assembly. It is outside
+the current native target and requires an explicit combined package
+dependency before elaboration. The current worker result cannot verify it.
 
 ## 8. Source map and evidence
 
@@ -367,7 +412,21 @@ and the forwarded endpoint modules, then exposed an inherited native HVR
 packet module error. This conjectural-chain batch includes its narrowly scoped repair.
 All these records remain tied to their own requests and source revisions.
 
-The new chain is prepared conjectural source until a matching native result
-is observed. A native work pass would verify the stated conditional
-composition and its axiom dependencies; it would not prove the conjectures,
-provide final certification, admit a database theorem, or publish a binary.
+The new fourteen-node chain was published at
+[e782e93e96a4adb645305daa7ab7ab00315ba472](https://github.com/randogelist/attack-on-stokes/commit/e782e93e96a4adb645305daa7ab7ab00315ba472).
+All fifteen files were read back exactly after publication.
+
+The immutable worker-1 request is
+`czo-chain-w01-e782e93e96a4-r1`, targeting
+`+OddZetaConditional.ConjecturalClosureWorkCheck:leanArts`.
+Its exact [native job](https://github.com/randogelist/test/actions/runs/47700504059/job/146243281891)
+was observed queued after successful request validation. A single bound
+log read returned no compiler log. Native execution and the compiler
+result therefore remain unobserved. No background polling was performed.
+The request, source, worker, target, and state are retained in
+[CONJECTURIZED_CLOSURE_WORK01.json](calibration/CONJECTURIZED_CLOSURE_WORK01.json).
+
+The new chain remains native-unverified conjectural source. A matching
+native work pass would verify the stated conditional composition and
+its axiom dependencies; it would not prove the conjectures, provide final
+certification, admit a database theorem, or publish a binary.

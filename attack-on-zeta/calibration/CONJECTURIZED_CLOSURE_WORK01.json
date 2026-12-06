@@ -1,0 +1,85 @@
+{
+  "schema": "conjecturized-odd-zeta-closure-work-v1",
+  "classification": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "request_id": "czo-chain-w01-e782e93e96a4-r1",
+  "request": {
+    "repository": "randogelist/attack-on-stokes",
+    "commit": "e782e93e96a4adb645305daa7ab7ab00315ba472",
+    "package": "attack-on-zeta",
+    "target": "+OddZetaConditional.ConjecturalClosureWorkCheck:leanArts",
+    "worker": "leaner-e-01"
+  },
+  "source_url": "https://github.com/randogelist/attack-on-stokes/commit/e782e93e96a4adb645305daa7ab7ab00315ba472",
+  "scheduler": {
+    "repository": "randogelist/test",
+    "request_commit": "b477d198bf0f32bf50e4d2815b966a459dd9cf01",
+    "request_path": "requests/czo-chain-w01-e782e93e96a4-r1.json",
+    "run_id": 47700504059,
+    "run_attempt": 1,
+    "run_url": "https://github.com/randogelist/test/actions/runs/47700504059",
+    "immutable_request_readback_verified": true,
+    "job_id": 146243281891,
+    "job_url": "https://github.com/randogelist/test/actions/runs/47700504059/job/146243281891",
+    "job_name": "czo-chain-w01-e782e93e96a4-r1 · leaner-e-01 · +OddZetaConditional.ConjecturalClosureWorkCheck:leanArts",
+    "observed_job_state": "queued",
+    "request_validation": "success"
+  },
+  "observed_state": "QUEUED",
+  "native_state": "UNKNOWN",
+  "native_exit_code": null,
+  "source": {
+    "exact_published_readback": true,
+    "conditional_chain_nodes": 14,
+    "conditional_chain_edges": 13,
+    "new_axiom_count": 8,
+    "new_axioms": [
+      "canonicalCompleteness",
+      "qqrhPrimitiveContent",
+      "nativeHVRTransfer",
+      "generalizedCayleyLift",
+      "dirichletDedekindBridge",
+      "dedekindSubfamilyEmbedding",
+      "sharpAnalyticClosure",
+      "sharpPrimitiveIdentification"
+    ],
+    "actual_goal": "∀ k : ℕ, 1 ≤ k → Irrational (AttackOnZeta.oddZeta k)",
+    "no_direct_conjecture_axiom_import": true,
+    "three_actual_goal_type_guards": true
+  },
+  "previous_native_checks": {
+    "original_uniform_conjecture_only": {
+      "request_id": "czo-uniform-w01-42a9af5999d3-r1",
+      "source_commit": "42a9af5999d3b5adf003f981a67a9e2f2487303c",
+      "native_exit_code": 0
+    },
+    "attachment_repair": {
+      "request_id": "czo-links-w01-e9589cb24809-r2",
+      "source_commit": "e9589cb24809632301b2ca0ce0a4a32f2a111519",
+      "native_exit_code": 1,
+      "record": "CONJECTURE_ZETA_ODD_PROJECT_LINKS_REPAIR_WORK01.json"
+    }
+  },
+  "evidence_boundary": {
+    "new_chain_native_verified": false,
+    "mathematical_conjectures_proved": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false
+  },
+  "execution": {
+    "assigned_worker": "leaner-e-01",
+    "assistant_local_lean": false,
+    "assistant_local_lake": false,
+    "assistant_local_kernel_audit": false,
+    "explicit_hash_operations": false,
+    "background_ci_polling": false
+  },
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "diagnostic_observation": {
+    "kind": "single_request_bound_log_read",
+    "available": false,
+    "reason": "Compiler log not available while the exact native job was queued",
+    "error_code": "NOT_FOUND"
+  }
+}
+
