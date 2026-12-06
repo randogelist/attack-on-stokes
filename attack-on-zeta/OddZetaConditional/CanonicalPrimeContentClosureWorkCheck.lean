@@ -1,0 +1,20 @@
+import OddZetaConditional.CanonicalPrimeContentClosure
+
+/-! Native work-check surface for the exact finite-place closure. -/
+
+set_option autoImplicit false
+noncomputable section
+
+namespace AttackOnZeta.CanonicalPrimeContentClosureWorkCheck
+
+open CanonicalPrimeContentClosure
+
+example :
+    CONJECTURE_ZETA_ODD ↔ UniformGlobalContentSurplus :=
+  CONJECTURE_ZETA_ODD_IFF_UNIFORM_GLOBAL_CONTENT_SURPLUS
+
+#print axioms AttackOnZeta.CanonicalPrimeContentClosure.crossCheck_iff_globalContentCheck
+#print axioms AttackOnZeta.CanonicalPrimeContentClosure.globalContentCheck_of_height_and_primePowerFactor
+#print axioms AttackOnZeta.CanonicalPrimeContentClosure.CONJECTURE_ZETA_ODD_IFF_UNIFORM_GLOBAL_CONTENT_SURPLUS
+
+end AttackOnZeta.CanonicalPrimeContentClosureWorkCheck
