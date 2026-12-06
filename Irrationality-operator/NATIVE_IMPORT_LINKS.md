@@ -1,7 +1,18 @@
 # Native import links
 
-The package now uses **Lean-level import facades** as the portable equivalent
-of symbolic links.
+**Status: the FRONTDOOR import facade and its alias work check passed on the assigned native E worker.**
+
+Compiled source: `9a66f9383cb12db92f6c075d1616b0a45ef00941`.
+
+- [Facade build](https://github.com/randogelist/test/actions/runs/47703448041/job/146252544319): `+NativeImports.Frontdoor:leanArts`, exit 0.
+- [Alias and axiom work check](https://github.com/randogelist/test/actions/runs/47703649152/job/146253168953): `+NativeImports.WorkCheck:leanArts`, exit 0.
+
+Both stable theorem aliases have exactly the transitive axiom profile
+`[propext, Classical.choice, Quot.sound]`. This is native work-check evidence,
+not provider final certification or database admission.
+
+The package uses **Lean-level import facades** as the portable equivalent of
+symbolic links.
 
 Real filesystem symlinks are deliberately avoided: Git/Windows checkout
 behavior can vary, and linking a theorem-bearing `.lean` file under another
@@ -50,3 +61,6 @@ Future project endpoints should receive one facade module
 `NativeImports/<Endpoint>.lean`, then be added to `NativeImports.lean`. This
 keeps downstream imports stable even when an endpoint's internal edge/bridge
 layout changes.
+
+Exact request, worker, source, and axiom evidence is recorded in
+[`NATIVE_IMPORT_LINKS.json`](NATIVE_IMPORT_LINKS.json).

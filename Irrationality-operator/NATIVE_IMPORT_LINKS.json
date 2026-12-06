@@ -1,0 +1,61 @@
+{
+  "schema": "native-import-links-v1",
+  "classification": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "Irrationality-operator",
+  "source_commit": "9a66f9383cb12db92f6c075d1616b0a45ef00941",
+  "foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d"
+  },
+  "provider_pin_retained": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "facade": {
+    "module": "NativeImports.Frontdoor",
+    "target": "+NativeImports.Frontdoor:leanArts",
+    "request": "native-imports-frontdoor-20261206-r2-e05",
+    "test_commit": "8d4fbb5a2de41f588ca716c74dc0c01b1c5f7ab5",
+    "run": 47703448041,
+    "job": 146252544319,
+    "worker": "leaner-e-05",
+    "exit_code": 0
+  },
+  "workcheck": {
+    "module": "NativeImports.WorkCheck",
+    "target": "+NativeImports.WorkCheck:leanArts",
+    "request": "native-imports-workcheck-20261206-r1-e05",
+    "test_commit": "3231c6b2a575358254eff746aca0fbc0d6915147",
+    "run": 47703649152,
+    "job": 146253168953,
+    "worker": "leaner-e-05",
+    "exit_code": 0,
+    "endpoints": [
+      {
+        "name": "NumberTheory.NativeImports.FRONTDOOR",
+        "delegates_to": "NumberTheory.Frontdoor.frontdoor_native",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      },
+      {
+        "name": "NumberTheory.NativeImports.FRONTDOOR_CRITICAL_MEASURE",
+        "delegates_to": "NumberTheory.Frontdoor.native_hausdorffMeasure_critical",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    ]
+  },
+  "failed_attempts_retained": [
+    {
+      "request": "native-imports-frontdoor-20261206-r1-e05",
+      "run": 47703154290,
+      "job": 146251630812,
+      "source_commit": "a9695aa6d8e2efcc55f0b939c7a58ca752f86e70",
+      "exit_code": 1,
+      "diagnostic": "FrontdoorAnchor required a noncomputable section",
+      "resolved_by_source": "9a66f9383cb12db92f6c075d1616b0a45ef00941"
+    }
+  ],
+  "filesystem_symlinks_used": false,
+  "assistant_local_lean_execution": false,
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false
+}
