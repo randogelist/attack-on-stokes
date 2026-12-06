@@ -680,3 +680,11 @@ Herglotz-preserving shift boundary. A proposed comparison with actual
 finite Riesz/Bernstein defects identifies the additional arithmetic
 estimate needed for a canonical QQRH-to-admission implication.
 
+The further
+[exact spectral comparison](ODD_ZETA_QQRH_SPECTRAL_COMPARISON.md)
+identifies sampled native QQRH with the inequality \(b_\Lambda\le a_s\)
+between the canonical zero-angular defect and the arithmetic spectral
+gap. Its finite Riesz mixture and the present \(D_N=1-A_N\) combine into
+one nonnegative finite scalar sequence whose convergence to zero is
+equivalent to uniform admission together with all-slope QQRH.
+

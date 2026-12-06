@@ -537,9 +537,11 @@ certificate with \(J+n=O_s(B)\), by making \(a_s(N)<1/(B+1)\).
 This is a testable quantitative strengthening of admission, and its
 specific rate has not been justified by the present identities. Replacing
 the tolerance by the donor's exponential error would be stronger again,
-requiring certificates at depth \(O_s(\log B)\); no such efficiency is
-claimed. Finite computation could falsify specified constants and onset
-parameters, but cannot establish an all-depth bound.
+requiring certificates at depth \(O_s(\log(B+1))\); no such efficiency is
+claimed. Certified evaluation of the actual finite analytic donor data
+could falsify specified constants and onset parameters, but cannot
+establish an all-depth bound. The arithmetic minimum is rational; the
+finite Riesz/Bernstein cells need not be rational.
 
 ## 9. Native source boundaries and precise next target
 
@@ -550,8 +552,9 @@ and
 The latter's family equivalences retain their explicit identity-package
 input. The selected registry in
 [ATierableAxiomEndpoints.lean](../../langlands-assembly/LanglandsAssembly/ATierableAxiomEndpoints.lean)
-contains `axiom qqrhEndpoint : QQRHIdentification`, and that structure
-already includes all-slope QQRH as a field. It cannot supply an independent
+contains `axiom qqrhEndpoint : QQRHEndpoint`, with
+`abbrev QQRHEndpoint := QQRHIdentification`. That structure already
+includes all-slope QQRH as a field. It cannot supply an independent
 proof of the missing arithmetic comparison. The new files import the
 donor definitions and invoke no such endpoint inhabitant.
 
@@ -589,3 +592,23 @@ The finite-data comparison `Bridge_+` is a concrete next research target
 for connecting the conclusions of these two chains. Its denominator
 content must be proved; positivity or similarity of formulas alone does
 not supply it.
+
+## 10. Exact spectral comparison and one finite scalar extension
+
+[ODD_ZETA_QQRH_SPECTRAL_COMPARISON.md](ODD_ZETA_QQRH_SPECTRAL_COMPARISON.md)
+strengthens this attachment before assuming admission. With
+\(b_\Lambda\) the largest normalized horizontal defect of an actual zero,
+\[
+\forall\beta\ \mathrm{QQRH}_\Lambda(m_\beta)
+\iff b_\Lambda\le a_s.
+\]
+The same condition is an integer quadratic-cone inequality, positivity
+of a matrix built from the existing rational Gram form, positivity of a
+comparison operator, and a relative Herglotz condition.
+
+The extension also proves that one finite weighted mixture of actual
+Riesz coefficients recovers the growth rate of the largest sampled
+wedge. Combining that mixture with the all-odd rational sequence gives
+a single finite scalar limit equivalent to uniform admission together
+with all-slope QQRH. It retains both inputs and establishes neither
+vanishing assertion.
