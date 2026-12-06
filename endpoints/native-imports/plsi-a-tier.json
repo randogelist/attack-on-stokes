@@ -1,0 +1,36 @@
+{
+  "schema": "native-import-link-v1",
+  "classification": "PREPARED_PENDING_NATIVE_OLEAN_MIRROR",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "langlands-assembly",
+  "umbrella_import": "LanglandsAssembly.NativeImports",
+  "specific_import": "LanglandsAssembly.NativeImports.PLSI",
+  "implementation_import": "LanglandsAssembly.PoissonLelongTopLevel",
+  "parameterized": true,
+  "strict_roots": [
+    "LanglandsAssembly.NativeImports.GLOBAL_PLSI_IDENTITY_OF_ADAPTER",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_GLOBAL_PLSI_CONSERVATION",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_RAMANUJAN",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_LOCAL_PLSI_CONSERVATION",
+    "LanglandsAssembly.NativeImports.GRAND_RH_PLUS_TO_GLOBAL_LOCAL_PLSI_CONSERVATION",
+    "LanglandsAssembly.NativeImports.GLOBAL_LOCAL_PLSI_IFF_GRAND_RH_AND_RAMANUJAN"
+  ],
+  "soft_wrappers_not_reexported": [
+    "LanglandsAssembly.SoftATierPoissonLelongArithmeticClosure.plsiArithmeticBridgePackage",
+    "LanglandsAssembly.SoftATierPoissonLelongArithmeticClosure.equivalenceExtension",
+    "LanglandsAssembly.SoftATierPoissonLelongArithmeticClosure.SOFT_A_TIER_GLOBAL_SPECTRAL_CONSERVATION",
+    "LanglandsAssembly.SoftATierPoissonLelongArithmeticClosure.SOFT_A_TIER_PLSI_ARITHMETIC_RAMANUJAN_CLOSURE"
+  ],
+  "workcheck_target": "+LanglandsAssembly.NativeImports.PLSIWorkCheck:leanArts",
+  "mirror_manifest": "endpoints/native-imports/mirrors/plsi.json",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "project_axioms_permitted": false,
+  "native_result_observed": false,
+  "source_free_mirror_observed": false,
+  "final_certification": false
+}
