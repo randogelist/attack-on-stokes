@@ -1,0 +1,41 @@
+{
+  "schema": "zeta3-original-source-record-v1",
+  "created_date": "2026-12-06",
+  "upstream": {
+    "repository": "ahhwuhu/zeta_3_irrational",
+    "commit": "e8785315a01c8fbcddaa0fc03b3c8b29a61bc1f1",
+    "files": [
+      "Zeta3Irrational.lean",
+      "Zeta3Irrational/Basic.lean",
+      "Zeta3Irrational/Bound.lean",
+      "Zeta3Irrational/Equality.lean",
+      "Zeta3Irrational/Integral.lean",
+      "Zeta3Irrational/LegendrePoly.lean",
+      "Zeta3Irrational/LinearForm.lean",
+      "Zeta3Irrational/d.lean"
+    ]
+  },
+  "wrapper": {
+    "archive": "ZETA3_ELEMENTARY_ANCHOR_SERIES_v0_7_1_FIX1.zip",
+    "files": [
+      "Zeta3Anchor/Elementary.lean",
+      "Zeta3Anchor/RiemannBridge.lean",
+      "Zeta3Anchor/Certified.lean"
+    ]
+  },
+  "packaging_only_changes": [
+    "Exact direct dependency input revisions",
+    "Removed documentation and declaration-report-only dependencies",
+    "Added wrapper and work-check libraries",
+    "Added named endpoint aliases and target-specific native axiom check"
+  ],
+  "source_inspection": "STATIC_ONLY",
+  "native_result": "NOT_OBSERVED",
+  "final_certification": "NOT_ESTABLISHED",
+  "assigned_worker": "leaner-e-08",
+  "target": "+Zeta3Original.WorkCheck:leanArts",
+  "provider_observed_commit": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "provider_pin_adoption": "NONE",
+  "workflow": "randogelist/test/CI_WORKFLOW.md",
+  "scheduler_observed_commit": "69a945c93d65e9cfc3c1b7804d21b14b3867e5af"
+}
