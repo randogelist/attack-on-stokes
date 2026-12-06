@@ -1,0 +1,108 @@
+# Attack on Primes
+
+## Selected integer and theorem
+
+Define
+
+\[
+P=2^{136279841}-1,\qquad
+Q=\operatorname{minFac}(2^P-1).
+\]
+
+The primary endpoint is
+
+```lean
+PrimeSeedAdmissibility.RECORD_SUCCESSOR_PRIME :
+  Nat.Prime PrimeSeedAdmissibility.recordSuccessor
+```
+
+The source in [PrimeSeedPrimality.lean](PrimeSeedPrimality.lean) proves this
+without a seed-primality premise or any custom axiom. Its argument is short:
+the fixed seed exceeds one, so `mersenne recordSeed` exceeds one, and
+`Nat.minFac_prime` supplies the primality of its least factor. The integer
+remains symbolic throughout.
+
+## Source status
+
+Prepared and statically reviewed; native compilation and the theorem-level
+axiom report are pending. No worker is assigned to this target, and no work
+request has been submitted. No native work pass, final certification,
+database admission, or numerical prime record is claimed.
+
+The source contains no admitted proofs. The unconditional module declares
+no custom axiom. Standard logical dependencies of imported mathlib theorems
+must be distinguished from task-specific arithmetic assumptions; the native
+work-check modules request the actual theorem-level dependency reports.
+
+## Stronger result from the prime-seed input
+
+[PrimeSeedAdmissibility.lean](PrimeSeedAdmissibility.lean) imports the
+unconditional module and develops, for every prime `p >= 3`, the properties
+of `q = Nat.minFac (2^p - 1)`:
+
+\[
+\operatorname{Prime}(q),\qquad
+q\mid 2^p-1,\qquad
+\operatorname{ord}_q(2)=p,\qquad
+2p\mid q-1,\qquad
+2p+1\le q\le 2^p-1.
+\]
+
+Its fixed-seed section uses exactly one task-specific axiom:
+
+```lean
+axiom RECORD_SEED_IS_PRIME : Nat.Prime recordSeed
+```
+
+That axiom is used for the stronger order, progression and growth results.
+It is not needed by `RECORD_SUCCESSOR_PRIME`. The fixed-seed endpoints are:
+
+| Declaration | Result | Task-specific input |
+| --- | --- | --- |
+| `RECORD_SUCCESSOR_PRIME` | `Nat.Prime Q` | None |
+| `record_seed_admissible_of_prime` | All six admissibility properties | Explicit proof argument `Nat.Prime P` |
+| `RECORD_SEEDED_ADMISSIBLE_PRIME` | All six admissibility properties | `RECORD_SEED_IS_PRIME` |
+| `RECORD_SEEDED_LARGER_PRIME` | `Nat.Prime Q` and `P < Q` | `RECORD_SEED_IS_PRIME` |
+| `RECORD_SEEDED_PRIME_CHAIN n` | Prime iterates with an exponential growth bound | `RECORD_SEED_IS_PRIME` |
+
+The module also proves a criterion for a supplied divisor: if `p` is prime,
+`p >= 3`, `1 < d < (2*p+1)^2`, and `d` divides `2^p-1`, then `d` is prime and
+admissible. Those size and divisibility proofs remain explicit arguments;
+the theorem does not supply or assert the existence of such a small divisor.
+
+## Native work targets
+
+Package directory: `attack-on-primes`.
+
+| Target | Scope |
+| --- | --- |
+| `+PrimeSeedPrimalityWorkCheck:leanArts` | The unconditional prime theorem and its axiom report |
+| `+PrimeSeedWorkCheck:leanArts` | All endpoints and their axiom reports |
+
+The package pins Lean `leanprover/lean4:v4.33.0` and mathlib
+`db584cd6d46c92f209a44c0f1c829460d327499d`. Its dependency manifest retains the
+exact dependency revisions from `PriorityBase/CanonicalIdentities` and
+changes only the package name. Compatible installed imports can be reused by
+the native worker according to the existing CI workflow.
+
+Submission requires the user's explicit E: WSL-Leaner worker assignment.
+The immutable request must bind the published source commit, package,
+module target and worker through [CI_WORKFLOW.md](../CI_WORKFLOW.md).
+The commands in the work-check modules have not been run locally.
+
+A successful native work check and its matching diagnostics remain distinct
+from final certification, database admission and binary publication.
+
+## Mathematical scope
+
+This is a theorem about an exactly defined integer. It does not evaluate
+`Q`, provide its decimal expansion, or prove that the entire `2^P-1` is prime.
+The larger-prime conclusion uses the seed-primality input; the primality of
+the selected factor itself does not.
+
+The relevant pinned mathlib APIs are
+[`Nat.minFac_prime`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Data/Nat/Prime/Defs.lean),
+[`one_lt_mersenne` and `mersenne_le_mersenne`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/NumberTheory/LucasLehmer.lean),
+[`orderOf_eq_prime`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/GroupTheory/OrderOfElement.lean)
+and
+[`ZMod.orderOf_dvd_card_sub_one`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/FieldTheory/Finite/Basic.lean).
