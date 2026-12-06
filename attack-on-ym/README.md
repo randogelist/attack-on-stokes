@@ -177,3 +177,18 @@ The open target is `GGH_YM_PHYSICAL_PACKET_MOMENT_BRIDGE`;
 physical tangent-to-loop selection, uniform energy comparisons
 and continuum witness survival remain unproved. No new axiom
 or native compilation.
+
+## Polynomial GGH packet coercivity and coherent fourth moment (B-Tier)
+
+[GGH_YM_POLYNOMIAL_PACKET_COERCIVITY.md](B-Tier/GGH_YM_POLYNOMIAL_PACKET_COERCIVITY.md)
+uses single-link vacuum log-Lipschitz control and finite-degree SU(2)
+quadratic jets to replace exponential packet covariance and energy
+estimates by polynomial bounds. Under a conditional logarithmic
+weak-coupling scaling, fixed-dimensional bare packets have diverging
+physical form energy; this restricts the previous first-moment route
+rather than the full physical spectral gap. The coherent rank-one
+packet energy is bounded in terms of a connected fourth-to-second
+vacuum moment and Wilson-loop dressing overlap. The new open target is
+`GGH_YM_COHERENT_QUARTIC_SUSCEPTIBILITY_TRANSFER`, with actual physical
+selection and normalized continuum matching. No new custom axiom or
+native compilation.
