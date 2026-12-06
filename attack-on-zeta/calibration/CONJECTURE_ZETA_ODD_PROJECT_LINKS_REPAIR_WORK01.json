@@ -1,0 +1,87 @@
+{
+  "schema": "conjecture-zeta-odd-attachment-repair-work-v1",
+  "classification": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "request_id": "czo-links-w01-e9589cb24809-r2",
+  "request": {
+    "repository": "randogelist/attack-on-stokes",
+    "commit": "e9589cb24809632301b2ca0ce0a4a32f2a111519",
+    "package": "attack-on-zeta",
+    "target": "+OddZetaConditional.ConjectureZetaOddProjectAttachmentsWorkCheck:leanArts",
+    "worker": "leaner-e-01"
+  },
+  "scheduler": {
+    "repository": "randogelist/test",
+    "request_commit": "2bfc73b5df3ddaa22aea7e83d574bf188b6aee6c",
+    "run_id": 47699135700,
+    "job_id": 146238957460,
+    "run_attempt": 1,
+    "job_url": "https://github.com/randogelist/test/actions/runs/47699135700/job/146238957460",
+    "immutable_request_readback_verified": true
+  },
+  "observed_state": "FINISHED",
+  "native_state": "FINISHED",
+  "native_exit_code": 1,
+  "terminal_native_evidence": {
+    "event": "finished",
+    "exit_code": 1,
+    "github_run_attempt": "1",
+    "github_run_id": "47699135700",
+    "package_dir": "attack-on-zeta",
+    "phase": "build",
+    "request_id": "czo-links-w01-e9589cb24809-r2",
+    "runner_name": "Leaner",
+    "slot": "01",
+    "source_commit": "e9589cb24809632301b2ca0ce0a4a32f2a111519",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+OddZetaConditional.ConjectureZetaOddProjectAttachmentsWorkCheck:leanArts",
+    "utc": "2026-12-06T20:45:54.850994+00:00"
+  },
+  "actual_built_modules": [
+    "OddZetaConditional.ConjectureZetaOddGPAttachment",
+    "OddZetaConditional.Donors.HistoricalNativeAxioms",
+    "OddZetaConditional.Donors.PrimitiveGRH",
+    "OddZetaConditional.Donors.ATierableDirichletGRHIdentities",
+    "OddZetaConditional.Donors.ATierHXY",
+    "OddZetaConditional.Donors.ATierCayley"
+  ],
+  "failure_module": "LanglandsAssembly.GrandRHHVRPacketCellReadout",
+  "diagnostics": [
+    {
+      "line": 83,
+      "error": "Unknown constant Real.exp_natCast_mul"
+    },
+    {
+      "line": 105,
+      "error": "CompletedData, CompletedAutomorphicUniverse, ExactCompletedCoverage, and GRAND_RH_COMPLETED_ON not in the opened namespace"
+    }
+  ],
+  "prepared_followup": {
+    "changes": [
+      "Replace unavailable exponential power lemma by induction using exp_add and exp_log.",
+      "Open GrandRHAxiomTransport as in the actual imported receiver."
+    ],
+    "public_statement_changes": false,
+    "next_target": "+OddZetaConditional.ConjecturalClosureWorkCheck:leanArts"
+  },
+  "previous_attempt": {
+    "request_id": "czo-links-w01-5d0c565fac54-r1",
+    "source_commit": "5d0c565fac542b2a8f37fa565189eccae09246c8",
+    "exit_code": 1,
+    "record": "CONJECTURE_ZETA_ODD_PROJECT_LINKS_WORK01.json"
+  },
+  "evidence_boundary": {
+    "full_attachment_target_passed": false,
+    "new_conjectural_chain_checked": false,
+    "original_uniform_pass_unchanged": true,
+    "final_certification": false
+  },
+  "execution": {
+    "assigned_worker": "leaner-e-01",
+    "assistant_local_lean": false,
+    "assistant_local_lake": false,
+    "assistant_local_kernel_audit": false,
+    "explicit_hash_operations": false,
+    "ci_github_polling": false,
+    "diagnostic_observation": "One request-bound terminal log read; no polling loop."
+  }
+}

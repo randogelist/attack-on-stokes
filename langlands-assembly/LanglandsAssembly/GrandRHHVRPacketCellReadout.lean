@@ -10,6 +10,7 @@ namespace GrandRHHVRPacketCellReadout
 
 open GrandRHArithmeticSkeleton
 open GrandRHNativeCircle
+open GrandRHAxiomTransport
 open GrandRHPrimeTail
 open GrandRHWeightedL2PrimeMomentReceiving
 
@@ -80,7 +81,11 @@ theorem subexponential_of_HVRPacketCellReadout
   intro k
   have hexp :
       Real.exp (Real.log b * (k : ℝ)) = b ^ k := by
-    rw [mul_comm, Real.exp_natCast_mul, Real.exp_log hb0]
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [Nat.cast_succ, mul_add, mul_one, Real.exp_add, ih,
+        Real.exp_log hb0, pow_succ]
   calc
     ‖finitePrimeLaguerre A D k‖ ≤
         hvrPacketVariation (L.packet D) k :=
@@ -117,3 +122,4 @@ theorem GRAND_RH_COMPLETED_FROM_HVR_PACKET_CELL_READOUT
 
 end GrandRHHVRPacketCellReadout
 end LanglandsAssembly
+

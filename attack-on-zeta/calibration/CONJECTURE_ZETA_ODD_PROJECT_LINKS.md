@@ -476,3 +476,14 @@ The direct integer-form and primitive-denominator modules built; the target
 stopped on a scalar simplification and duplicate legacy/native donor declarations.
 The matching record preserves those diagnostics and the prepared repairs.
 The original uniform pass above remains independent of this attachment check.
+
+The subsequent repair at `e9589cb24809632301b2ca0ce0a4a32f2a111519`
+compiled the scalar GP module and the forwarded endpoint modules, then
+stopped at inherited API/namespace errors in the native HVR packet module.
+The [repair record](CONJECTURE_ZETA_ODD_PROJECT_LINKS_REPAIR_WORK01.json)
+preserves its exact binding and diagnostics.
+
+The [conjecturized closure chain](../CONJECTURIZED_CLOSURE_CHAIN.md)
+adds explicitly named reverse and cross-project assumptions. Its
+goal-to-QQRH/PLSI equivalences are conditional on those assumptions and
+the selected existing project axiom packages.

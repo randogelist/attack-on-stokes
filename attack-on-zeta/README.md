@@ -41,8 +41,28 @@ identifies the same conjecture as primitive Hankel-content escape and
 exact GP score saturation. New prepared adapters connect the actual roots
 to integer forms, Frontdoor quadratic witnesses, factorial separation,
 and the seventh-zeta carry, window, and residue endpoints. The map also
-records the QQRH conjunction and the open finite Riesz-to-content bridge;
-no RH-to-conjecture implication is asserted.
+records the QQRH conjunction and the open finite Riesz-to-content bridge.
+
+## Conjecturized closure chain
+
+The [conjecturized closure map](CONJECTURIZED_CLOSURE_CHAIN.md) now puts the
+actual all-odd goal at the start of successive equivalences: factorial
+separation, canonical admission, GP/spectral saturation, QQRH, native RH,
+the selected Dirichlet/Dedekind chain, GrandRHPlus, PLSI, AHVRPNT exhaustion,
+and the finite prime-Laguerre bound. Existing HXY, Cayley, HVR, L2/Hardy/Gram,
+and local Satake packages supply additional branches.
+
+The generic modules retain every new bridge as an explicit argument.
+The opt-in [admitted assembly](OddZetaConditional/ConjecturalClosureAdmitted.lean)
+declares eight named research assumptions and reuses the actual project
+axiom objects. Its three all-odd closures use QQRH, historical scalar HVR,
+or sharp AHVRPNT. No final odd-zeta goal or direct CZO inhabitant is declared
+as an axiom in this new assembly. These are conjectural closures, not proofs
+of the new bridge assumptions.
+
+The new [native target](OddZetaConditional/ConjecturalClosureWorkCheck.lean)
+checks the actual goal types and prints their distinct axiom dependencies.
+Its evidence remains separate from the earlier uniform pass above.
 
 ## Zeta(3): asymptotic and anchored arithmetic spine
 

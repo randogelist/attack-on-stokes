@@ -380,6 +380,7 @@ Related derivations:
 - [QQRH attachment](calibration/ODD_ZETA_QQRH_ATTACHMENT.md)
 - [Spectral comparison and single scalar closure](calibration/ODD_ZETA_QQRH_SPECTRAL_COMPARISON.md)
 - [Arithmetic identification and project endpoints](calibration/CONJECTURE_ZETA_ODD_PROJECT_LINKS.md)
+- [Conjecturized goal-to-project closure chain](CONJECTURIZED_CLOSURE_CHAIN.md)
 
 ## 9. Explicit conjecture input for native work
 
