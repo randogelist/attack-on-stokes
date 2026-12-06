@@ -23,4 +23,7 @@ import Zeta7Spine.PolynomialMomentFunctional
 import Zeta7Spine.RationalSeedBridge
 import Zeta7Spine.ActualMomentCertificate
 
+import Zeta7Spine.CofinalLogMargin
+import Zeta7Spine.RecoveryRateBudget
+
 /-! Independent source edges for the zeta-seven intermediate admission spine. -/
