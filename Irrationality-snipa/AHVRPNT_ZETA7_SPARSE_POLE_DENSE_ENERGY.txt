@@ -1,0 +1,333 @@
+IRRATIONALITY-SNIPA | ZETA(7)
+B-TIER DERIVATION
+Endpoint: AHVRPNT_ZETA7_SPARSE_POLE_DENSE_ENERGY
+Research frontier: rational negative normalization/energy margin.
+Base source inspected: 16c9bb317fb34e3e77b0e08899f53ac9e0361c65
+Scope: lateral research, no change to PROJECT_GOAL.txt or workflow pin.
+Evidence: on-paper derivation; no Lean compilation or final certification.
+
+1. ACTUAL MOMENT FUNCTIONAL AND NORMALIZATION
+
+Let xi=zeta(7). Retain the positive Hermite weight
+  g(y)=1/(exp(2*pi*y)-1),
+  w7(y)=y^7 g^(6)(y)/360, y>0.
+The actual arithmetic moment functional, extended by polynomial division
+and simple partial fractions, has the identities
+  mu_X(t^e)=(-1)^e B_(2e+2) (2e+7)!/[720(2e+2)!],
+  mu_X(1/(t+j^2))=j^6(X-H_j^(7))+1/(2j)-1/6,
+  mu_xi(R)=integral_0^infty R(y^2)w7(y)dy.
+Here H_j^(7)=sum_(v=1)^j v^(-7). These retain the earlier on-paper
+moment realization; the polynomial identity follows from the gamma
+integral and Euler's even zeta formula. The simple-pole identity is
+Hermite's Hurwitz-zeta formula after six integrations by parts.
+The normalization is important: use precisely this weight and these
+moments. All rational expressions below are for that actual xi.
+
+For disjoint finite positive integer sets A,J, max A<min J, set
+  D_A(t)=product_(a in A)(t+a^2), D_J similarly,
+  W(t)=D_A(t)^r, h=|J|, d=r|A|,
+  G(X)_(i,j)=mu_X(W(t)t^(i+j)/D_J(t)), 0<=i,j<h,
+  Delta(X)=det G(X).
+At xi this is the Gram matrix of 1,t,...,t^(h-1) with strictly
+positive density W(y^2)w7(y)/D_J(y^2), so Delta(xi)>0.
+The coefficient of X in G is a Vandermonde factorization with
+weights j^6 W(-j^2)/D_J'(-j^2), j in J. It follows that
+  deg Delta=h,
+  |lc Delta|=product_(j in J) j^6 *
+             product_(a in A,j in J) (j^2-a^2)^r.
+All terms are nonzero. Put F=Delta/|lc Delta|; its leading
+coefficient is +/-1. Define gamma_p of a nonzero rational
+polynomial as the minimum valuation of its nonzero coefficients.
+Then the exact primitive-normalization cost is
+  c_K(p)=-gamma_p(F)=v_p(lc Delta)-gamma_p(Delta)>=0,
+  L_K=product_p p^c_K(p),
+  Q_K=L_K F in Z[X].
+L_K is the least positive integer clearing the rational coefficients
+of F. This Q_K is primitive since lc F=+/-1 and L_K is minimal.
+No bound on gamma_p(Delta) is implicit in a bound on lc Delta.
+
+2. SPARSE NUMERATOR / DENSE POLE SELECTOR
+
+Fix H>=7 and beta=3/40. For K tending to infinity through integers:
+  Y_K=floor(sqrt(log K)),
+  q_K=product_(ell prime,H<ell<=Y_K) ell,
+  A_K={a:1<=a<=beta K, a=0 mod q_K},
+  J_K={j:beta K<j<=K, gcd(j,q_K)>1},
+  r_K=6 q_K.
+We consider all sufficiently large K so that h_K=|J_K|>0.
+The finite prime product q_K=K^(o(1)), since
+log q_K<=Y_K log Y_K=o(log K).
+By Euler's divergence of the reciprocal prime sum,
+phi(q_K)/q_K->0. Counting residue classes in the intervals gives
+  d_K/K = r_K |A_K|/K -> 6 beta,
+  h_K/K -> lambda=1-beta.
+For example |A_K|=floor(beta K/q_K), and the number of excluded j
+is at most K phi(q_K)/q_K+O(q_K)=o(K).
+Thus d_K+h_K <= (11/8)K+O(1) and the polynomial degrees are O(K).
+This multiplicity compensation prevents the asymptotic density
+loss of simply restricting both sets to even indices.
+
+For any j in J_K choose a prime ell|gcd(j,q_K), ell>H.
+For every a in A_K this ell divides both a-j and a+j.
+For p>2K/H, p is different from all filter primes for large K.
+If p divided j, a-j, or a+j, then the nonzero integer in question
+would have absolute value at least p*ell>2K. This is impossible.
+Hence
+  v_p(lc Delta_K)=0 for p>2K/H.
+This controls the leading coefficient, not the content of a rational
+polynomial. Moment denominators at these primes still require control.
+
+Variant: replace A_K by the single class a=1 mod q_K, and require
+each of gcd(j,q_K), gcd(j-1,q_K), gcd(j+1,q_K) to exceed one
+in the definition of J_K. A union bound shows the pole density
+still tends to lambda, and the same leading-coefficient exclusion
+holds. This variant distributes the numerator residues differently
+at the filter primes. No comparative small-prime valuation
+advantage is asserted.
+
+3. ANALYTICAL CONTINUUM TERMS ARE RETAINED
+
+Define
+  V_K(y)=(r_K/K)sum_(a in A_K) log(y^2+(a/K)^2)
+              -(1/K)sum_(j in J_K) log(y^2+(j/K)^2),
+  V(y)=6 int_0^beta log(y^2+t^2)dt
+            -int_beta^1 log(y^2+t^2)dt.
+Then
+  sup_(y>=0) |V_K(y)-V(y)|/[1+log(1+y^2)] -> 0.
+To prove this, subtract log(1+y^2) from each logarithm. The
+resulting f_y(t) is increasing in t, lies between 2log t and 0
+for 0<t<=1, uniformly in y, and is bounded on [beta,1].
+The weighted sparse-grid Riemann sum has mesh q_K/K->0.
+Truncation near t=0 using the integrable logarithm bound and
+monotone Riemann sums gives uniform convergence for the numerator.
+The missing pole fraction is o(1), so the pole sum converges
+uniformly as well. The coefficient of log(1+y^2) converges by
+the degree-density calculation above.
+
+The cross normalization obeys
+  (r_K/K^2)sum_(a in A_K,j in J_K)
+                 log((j/K)^2-(a/K)^2)
+    -> C_beta=6 int_0^beta int_beta^1 log(v^2-u^2)dv du.
+For a detailed singularity check, v^2-u^2 >= beta(v-beta)
+for u<=beta<v. Because beta=3/40, j/K-beta>=1/(40K).
+For each a the j-grid sum of the negative logarithmic bound
+over beta<j/K<=beta+delta, divided by K, is
+O(delta(1+|log delta|)+log K/K), uniformly in a.
+Multiplying by r_K|A_K|/K=O(1) gives a uniformly negligible
+boundary contribution as delta decreases to zero. Away from this
+boundary the integrand is continuous, and the weighted empirical
+measures of A_K,J_K converge to their interval densities.
+Also sum_(j in J_K) log(j/K)=O(K).
+
+For completeness, the resulting energy upper envelope can be
+specified without assuming an exact asymptotic determinant formula.
+The positive Vandermonde integral and the substitution y_i=K x_i
+give exactly
+ F_K(xi)=K^(-7h)/(h! product_j(j/K)^6
+                     product_(a,j)[(j/K)^2-(a/K)^2]^r)
+    * integral_(0,infty)^h
+        product_(i<j)|x_i^2-x_j^2|^2
+        product_i exp(K V_K(x_i)) w7(K x_i) d x_i.
+The power K^(-7h) follows by subtracting the leading-coefficient
+power K^(2dh+6h) from the determinant power K^(2dh-h).
+The weight satisfies w7(z)<=C(1+z)^7 exp(-2*pi*z) for z>=0:
+it is bounded at zero from its exponential series, and that
+series gives the bound at infinity.
+
+Let
+ U_var(beta)=sup_(nu>=0, mass nu=lambda)
+       [ int int log|x^2-y^2| dnu(x)dnu(y)
+         +int (V(x)-2*pi*x)dnu(x)] - C_beta,
+with the supremum taken over positive measures on [0,infty)
+with finite first moment; energy -infty is allowed.
+This finite upper envelope satisfies
+  limsup_K K^(-2) log F_K(xi) <= U_var(beta).
+Proof sketch with details of the limiting upper bound:
+use the empirical measure K^(-1)sum_i delta_(x_i), of mass h/K.
+Replace the pair logarithm by its maximum with -M, adding only
+M h/K^2 for the removed diagonal in the scaled exponent.
+Extract exp(-sum_i x_i) from the integrand; its integral is one.
+The extra x_i/K term and the weight factor bounded by
+C(1+x_i)^7 after K^-7 scaling are lower-order one-body terms.
+The uniform potential estimate above controls the other errors
+by o(1)*(1+log(1+x_i^2)).
+The truncated energy is bounded above by a constant minus a
+positive multiple of the first moment, uniformly in large K:
+use log|x^2-y^2|<=log(1+x^2)+log(1+y^2) and the linear
+confining term -2*pi*x. Near-maximizing measures are therefore
+tight with bounded first moments. Pass to a weak subsequential
+limit of mass lambda. The positive logarithmic tails are
+uniformly negligible by the first moment bound, and the
+negative linear term is upper semicontinuous in this limit.
+The fixed-M continuous truncated kernel thus yields its
+limiting energy upper bound. Let M increase to infinity, again
+using tightness of near-maximizers and the bound for every
+fixed truncation; the decreasing truncated energies converge
+to the true logarithmic energy. The prefactor contributes
+-C_beta, since log(h!)=O(K log K) and the other prefactors
+are lower order. This proves the asserted limsup inequality.
+The same U_var applies to the dense construction at beta and
+multiplicity six. This does NOT establish that an earlier
+numerical energy constant is a rigorous upper bound, or that
+the two actual limiting determinants coincide.
+
+4. ACTUAL ARITHMETIC COST FOR p>K IS ZERO
+
+For p>K and p>7 all pole values are p-integral. In polynomial
+moments put m=2e+2. The rational factor multiplying B_m is
+(+/-)(m+1)...(m+5)/720. The von Staudt--Clausen theorem says
+v_p(B_m)>=-1, and a negative valuation can occur only when
+p-1 divides m. In all polynomial divisions used in G, the
+polynomial degree is <=d+h-2. Thus m<=2(d+h-1)<= (11/4)K+O(1).
+For p>K, if m=k(p-1), then 1<=k<=5 for all large K; one of
+the five displayed factors equals k*p. This cancels the
+possible Bernoulli denominator.
+
+The only pole-node collisions modulo p are j+l=p with j!=l.
+Each class contains at most two nodes, with a single power of p
+in their difference of squares. The reflection identity
+  H_(p-j)^(7)=H_(j-1)^(7) mod p
+follows by pairing the terms of H_(p-1)^(7) and reversing
+the last j-1 terms (all denominators are p-units).
+Consequently
+  mu_X(1/(t+j^2)) = mu_X(1/(t+(p-j)^2)) mod p.
+Indeed j^6 H_j^(7) differs from j^6 H_(j-1)^(7) by 1/j,
+which combines with the endpoint 1/(2j) correction.
+The residues of a colliding pair in a monic partial-fraction
+division have opposite p-leading terms; the numerator and all
+other denominator factors coincide modulo p. Multiplying them
+by the congruent pole moments cancels the apparent 1/p.
+All G entries are therefore p-integral, as is Delta.
+The leading coefficient is a p-unit by Section 2.
+Hence c_K(p)=0 for every p>K, for all sufficiently large K.
+
+5. POLE-ADAPTED GRAM BASIS FOR K/2<p<=K
+
+For each j in J set
+  l_j(t)=D_J(t)/(t+j^2),
+  B_(j,l)(X)=mu_X(W l_j l_l / D_J).
+The l_j form a rational polynomial basis (evaluate at -i^2).
+For j!=l the argument of mu is an integer polynomial of
+degree <=d+h-2. For j=l it is W l_j/(t+j^2).
+The latter splits into an integer polynomial of degree at most
+d+h-2 plus the residue W(-j^2)l_j(-j^2)/(t+j^2).
+Therefore the X-coefficient of B is diagonal with entries
+  d_j=j^6 W(-j^2)l_j(-j^2).
+Divide row j of B by d_j and call the resulting pencil M.
+Its X-coefficient is the identity, and
+  det M = Delta/lc Delta = +/- F.
+In particular its Gauss valuations equal those of F. The basis
+change introduces no hidden arithmetic factor into this identity.
+
+Take p in (K/2,K], for sufficiently large K. All the polynomial
+moments in this pencil before row division are p-integral:
+the same Bernoulli argument of Section 4 works because
+m/(p-1)<6 eventually. The factors j^6 W(-j^2) are p-units
+by the leading-coefficient exclusion. Put
+  k_j(p)=#{l in J, l!=j, l=+j or -j mod p}.
+As p>K/2, p^2>2K and j is a p-unit, each difference of
+squares has valuation at most one; v_p(d_j)=k_j(p)<=3.
+Thus the polynomial pieces of row j after division have
+valuations at least -k_j(p).
+The diagonal pole term after division is
+  X-H_j^(7)+1/(2j^7)-1/(6j^6).
+The denominators of H_j contribute at most p^7 when j>p,
+and none when j<p; equality j=p cannot occur since j is a
+p-unit. The Gauss valuation of each entry of row j is at
+least -max(k_j(p),7*1_(j>p)).
+Expanding the determinant, the Gauss valuation triangle
+inequality gives the exact safe upper profile
+  c_K(p) <= 7 #{j in J:j>p}+sum_(j in J:j<p) k_j(p).
+This avoids estimates of the large-prime divisors of dense
+Gram inverses. It is an upper bound, not a rank-equality claim.
+
+Write x=p/K. Bound J by the full integer interval (beta K,K].
+The first term is at most 7K(1-x)+O(1).
+For j<p the possible colliders are j+p, p-j, and 2p-j.
+Their counts, respectively, are bounded by K times
+  (1-x-beta)_+,
+  x-2beta,
+  min(x-beta,1-x),
+up to O(1). Here x>=1/2>2beta. Therefore
+  c_K(p)/K <= Psi_beta(x)+O(1/K),
+  Psi_beta(x)=7(1-x)+(1-x-beta)_++(x-2beta)
+                                  +min(x-beta,1-x).
+This is a fixed piecewise-linear bounded profile. PNT yields
+  limsup_K K^(-2)sum_(p>K/2)c_K(p)log p
+    <= integral_(1/2)^1 Psi_beta(x)dx
+    =3/2-3beta/2+beta^2/4
+    =8889/6400 =1.38890625.
+The p>K terms are exactly zero, by Section 4.
+The estimate is unconditional on the retained moment realization.
+It may not be sharp and does not imply the small-prime costs
+vanish or that the total margin is negative.
+
+6. WHERE CHARACTERWISE AHVRPNT CAN ENTER
+
+The new modulus q_K=K^(o(1)) permits genuine growing residue
+selectors without losing pole density. For a proved residual
+profile on a fixed scaled prime window [a,b] with 0<a<b,
+  c_K(p)/K <= Phi_K(p/K,p mod q_K)  (p not dividing q_K),
+write its Fourier expansion over the finite group of units:
+  Phi_K(x,u)=sum_(chi mod q_K) hatPhi_(chi,K)(x) chi(u).
+The exact arithmetic bound separates into characterwise prime
+windows. Under actual primitive Dirichlet GRH (or a proved
+uniform prime-window provider of the same strength), ordinary
+twisted prime estimates and partial summation give
+ K^-1 sum_(p in [aK,bK],p not dividing q_K)
+       Phi_K(p/K,p mod q_K) log p
+ = int_a^b hatPhi_(principal,K)(x) dx
+   +O(C_K log^2(q_K K)/sqrt K),
+where C_K=sum_chi ||hatPhi_(chi,K)||_BV (including sup norm).
+For imprimitive characters reduce to their primitive
+inducers, correcting the primes dividing q_K. If the classwise
+BV norms are K^(o(1)), the Fourier triangle inequality gives
+C_K<=phi(q_K)K^(o(1))=K^(o(1)), so this error is o(1).
+This converts a genuinely growing residue-class valuation
+profile into its principal-character cost.
+
+The actual registered AHVRPNT_UNCONDITIONAL is the standing
+user hypothesis of fixed compact-test critical-line
+reconstruction for each primitive Dirichlet character
+(AHVRPNTSharpCutoffClosure.lean, lines 97--108 at the
+inspected source revision). It is not by itself a uniform
+growing-modulus GRH prime-window estimate. The same source
+has an AHVRPNT_SHARP_CUTOFF_TO_GRH theorem with additional
+CharacterSharpCutoffProviders. Those providers, or a
+separate uniform arithmetic estimate, are needed for the
+displayed growing-modulus error. The unconditional selector,
+moment, energy-envelope and high-prime bounds above do not
+depend on that bridge.
+
+7. REMAINING NEGATIVE-WITNESS OBLIGATION
+
+Define the actual low-band cost
+  A_low=limsup_K K^(-2) sum_(p<=K/2)c_K(p)log p.
+The cost includes primes dividing the growing q_K, all
+prime powers in valuations, and p=o(K) contributions.
+The new rational upper-band budget gives
+ limsup_K K^(-2) log Q_K(xi)
+     <= U_var(beta)+A_low+8889/6400.
+Thus a finite certificate giving rational U>=U_var(beta),
+A>=A_low and positive rational epsilon, with
+  W=U+A+8889/6400+2 epsilon<0
+would give eventual Q_K(xi)<=exp(-delta K^2) for some delta>0.
+The integer polynomials have degree h_K=O(K) and positive
+values at xi. Hypothetical xi=a/b would force
+b^(h_K) Q_K(xi) in Z_{>0}, a contradiction.
+This is the selected denominator-independent negative-seed
+receiver applied to the new generator.
+
+Both the low-band valuation bound and a numerical certified
+upper energy bound for this generator are OPEN. In particular
+the leading-coefficient sieve can concentrate factors at small
+filter primes. For ell|q_K, a and those j divisible by ell have
+a^2-j^2 divisible by ell^2, so raw leading-coefficient valuations
+can be large. They may or may not be absorbed by content.
+One must establish genuine Gauss-content cancellation rather
+than infer a decrease in total normalization from moving these
+factors. No proved negative seed follows from this note.
+
+Evidence boundary: structural B-Tier progress only. No Lean
+execution, kernel audit, new research axiom, or unconditional
+irrationality proof. Existing project goal and pin unchanged.
