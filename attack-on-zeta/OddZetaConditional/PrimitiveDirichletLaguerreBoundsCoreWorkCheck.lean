@@ -5,6 +5,7 @@ noncomputable section
 
 namespace AttackOnZeta.PrimitiveDirichletLaguerreBoundsCoreWorkCheck
 
+open LanglandsAssembly
 open PrimitiveDirichletLaguerreBounds
 
 example (M : Model) :
