@@ -53,7 +53,10 @@ theorem hausdorffDimension_eq_of_interiorMeasure
     have hdim : dimH (F s) = (sNN : ENNReal) :=
       dimH_of_hausdorffMeasure_ne_zero_ne_top
         (d := sNN) (s := F s) hm.1.ne' hm.2.ne
-    simpa only [d, sNN, ENNReal.coe_toReal] using congrArg ENNReal.toReal hdim
+    calc
+      d s = (sNN : ENNReal).toReal := congrArg ENNReal.toReal hdim
+      _ = (sNN : ℝ) := ENNReal.coe_toReal sNN
+      _ = s := rfl
   have hdall := dimension_eq_of_interior d hdmono hdbound hdinterior
   intro s hs0 hs1
   have hreal : (dimH (F s)).toReal = s := hdall s hs0 hs1

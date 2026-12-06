@@ -63,6 +63,7 @@ globs = [
   "Frontdoor.Assembly",
   "Frontdoor.Certificates",
   "Frontdoor.ClippingCriterionEdge",
+  "Frontdoor.CodingMeasureEdge",
   "Frontdoor.ConcreteAdmission",
   "Frontdoor.ConcreteScaleBalance",
   "Frontdoor.ConcreteScaleLimit",

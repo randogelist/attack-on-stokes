@@ -78,7 +78,8 @@ theorem localized_of_variable_tail
     value b c ∈ Set.Ioo (1 / ((b : ℝ) + 1)) (1 / (b : ℝ)) := by
   have hzero := residual_of_variable_tail b hb s hs ht c hc 0
   norm_num [prefixNum] at hzero
-  exact located_of_initial_residual b hb (value b c) hzero
+  apply located_of_initial_residual b hb (value b c)
+  constructor <;> linarith [hzero.1, hzero.2]
 
 theorem quadraticWitness_of_variable_tail
     (b : ℕ) (hb : 2 ≤ b) (s : ℝ) (hs : 0 ≤ s) (ht : s ≤ 1)
