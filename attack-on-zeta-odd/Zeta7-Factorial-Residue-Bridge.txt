@@ -1,0 +1,201 @@
+ZETA-SEVEN: POSITIVE-SERIES FACTORIAL RESIDUE BRIDGE
+Date: 2026-12-06
+Status: B-Tier on-paper proof, prepared during the worker-07/08 admissions.
+No new Lean theorem for this bridge, numerical experiment, or irrationality
+proof is asserted. The construction below specifies a NEW positive-series
+phase sequence. It is not an unproved identification with the project's
+earlier determinant phase sequence.
+
+1. A COMPLETELY SPECIFIED RATIONAL PHASE
+
+Let x=zeta(7) and, for k>=1, set
+  N_k=k!,
+  alpha_k=k! * S_(N_k),
+  S_N=sum_(n=1)^N 1/n^7.
+Every alpha_k is an exactly specified positive rational number. Write
+  alpha_k=u_k/v_k, v_k>0,
+and let s_k=u_k mod v_k, with 0<=s_k<v_k. Reduction is optional for the
+distance formula below. Define
+  d(t)=dist(t,Z),
+  W_k=4*(k+1)*min(s_k,v_k-s_k)/v_k
+     =4*(k+1)*d(alpha_k).
+
+This gives a concrete sequence for the originally selected threshold-one
+limsup shape, controlled by the rational cutoff seed 1+1/k!. The sums still
+grow factorially; effective finite definition is not a practical runtime
+claim.
+
+2. THE ANALYTIC ACCURACY IS SUPPLIED UNCONDITIONALLY
+
+The general positive-series enclosure supplies
+  0<=x-S_N<=1/[N*(N+1)^5]<=N^(-6).
+At N_k=k!, the factorial factor cancels the leading tail denominator.
+Since k!>=k for k>=1,
+
+  (k+1)*|alpha_k-k!*x|
+    <=(k+1)/(k!+1)^5
+    <=1/(k+1)^4 <=1/16.                           (2.1)
+
+The right side tends to zero. This argument uses the actual positive series;
+no determinant-rate, AHVR, GRH, or irrationality hypothesis is involved.
+
+The distance to the integer lattice is 1-Lipschitz. Therefore
+  |(k+1)*d(alpha_k)-(k+1)*d(k!*x)|
+    <=1/(k+1)^4.                                  (2.2)
+The two nonnegative sequences have the same extended-real limit superior.
+
+The earlier square-grid choice N_k=2^(k*k) is also valid and gives the
+stronger error bound 2^(-4*k*k), but it requires much larger finite sums.
+The factorial cutoff is sufficient for every conclusion in this note.
+
+3. A GENERAL FACTORIAL INTEGER-LOCKING LEMMA
+
+For every real x,
+
+  x rational -> (k+1)*d(k!*x)=0 eventually;
+  x irrational -> limsup_(k->infinity) (k+1)*d(k!*x)>=1.  (3.1)
+
+All limit superiors in this note are taken in [0,+infinity], so unbounded
+sequences create no ambiguity about a real-valued limsup convention.
+
+For the rational direction, write x=a/b with b>0. For k>=b, b divides k!,
+so k!*x is an integer.
+
+For the other direction, suppose the limit superior is below 1. Choose a
+constant c strictly between that limit superior and 1. Since the sequence
+is nonnegative, c can be chosen with 0<c<1. For all sufficiently large k,
+choose a nearest integer b_k and write
+  epsilon_k=k!*x-b_k,
+  (k+1)*|epsilon_k|<=c.
+The integer carry is
+  b_(k+1)-(k+1)*b_k=(k+1)*epsilon_k-epsilon_(k+1).
+Hence its absolute value is at most
+  c+c/(k+2),
+which is strictly below 1 for every sufficiently large k. The integer carry
+must then vanish. Thus
+  b_(k+1)=(k+1)*b_k
+eventually, and b_k/k! is eventually one fixed rational r.
+But
+  |x-r|=|epsilon_k|/k!<=c/[(k+1)*k!]
+tends to zero. Therefore x=r is rational. This proves the contrapositive
+of the irrational direction in (3.1).
+
+The lemma establishes a gap: there is no irrational x with factorial
+weighted-distance limit superior strictly below 1. It does not say that
+the limit superior exists as an ordinary limit, or that it is finite.
+
+4. THE SELECTED LIMSUP SHAPE, NOW WITH AN EXPLICIT PHASE
+
+Applying (2.2) and (3.1) to the positive-series phase yields
+
+  x rational -> W_k tends to 0;
+  x irrational -> limsup W_k>=4.                  (4.1)
+
+In particular,
+
+  zeta(7) irrational
+  iff limsup_(k->infinity)
+       4*(k+1)*min(s_k,v_k-s_k)/v_k > 1,          (4.2)
+
+for the explicitly defined alpha_k above. Indeed any fixed threshold c
+with 0<c<4 gives the same equivalence after replacing 1 in (4.2) by c.
+
+This closes the analytic approximation step for this phase sequence. The
+remaining arithmetic task is to PROVE the strict limsup inequality for its
+actual residues. Definition, integrality, and the approximation estimate
+alone do not supply that inequality.
+
+One finite k with W_k>1 is not an irrationality witness. Its exact finite
+soundness is given in the next section. Unrestricted irrationality requires
+the infinite/cofinal condition, or an additional theorem that turns finite
+data into that condition.
+
+5. THE FINITE INTEGER CERTIFICATE AND ITS SAMPLING SCOPE
+
+If x is rational with reduced denominator dividing k!, then k!*x is an
+integer. Equations (2.1)-(2.2) imply
+  W_k<=4/(k+1)^4<=1/4.
+Thus the exact integer test
+
+  v_k < 4*(k+1)*min(s_k,v_k-s_k)                  (5.1)
+
+excludes EVERY rational denominator dividing k!, in particular every
+positive denominator at most k. A rational denominator not dividing k!
+can still produce a passing finite observation.
+
+Cofinally many passing indices in (5.1) imply irrationality. Conversely,
+the limit-superior bound >=4 supplies cofinally many passes if x is
+irrational. This gives another exact cofinal arithmetic criterion.
+
+A formulation suited to a future Lean receiver is
+  for every K in N there exists k>=max(1,K) such that (5.1) holds.
+It avoids extended-limsup API side conditions. A direct proof of the converse
+uses integer carries: if the condition fails, eventually W_k<=1, hence
+  (k+1)*dist(k!*x,Z)<=1/4+1/16=5/16.
+The associated carry has absolute value at most
+  5/16+5/[16*(k+2)]<=5/12<1 for k>=1,
+so it vanishes throughout the tail and forces a rational limit.
+
+This argument supplies no density-one or positive-density conclusion for
+the factorial-residue passes. Cofinality alone does not justify such a
+probability statement. The eventual-tail success result
+for the separate Farey generator at each FIXED B must not be transferred
+to the varying-bound test (5.1).
+
+A fixed probability law assigning positive mass to every index gives
+positive probability to each nonempty cofinal passing tail, and repeated
+independent draws can discover each fixed finite exclusion almost surely
+under the explicit cofinal-success hypothesis. A law supported on an
+arbitrary unbounded subset can miss the passing indices.
+
+6. TWO EXACT POINTWISE INSTANCES
+
+For every N>=5, the existing interval and nesting give
+  121/120<S_N<120/119.
+At k=4 the factorial cutoff is N_4=24 and the control seed is 25/24.
+Multiplying the interval by 4!=24 gives
+  24+1/5<alpha_4<24+24/119<24+1/2.
+The nearest integer is 24, and therefore
+
+  W_4=20*(alpha_4-24)>4.                         (6.1)
+
+This is a concrete pointwise passing certificate for the residue test,
+derived from the finite enclosure rather than a large evaluated rational
+sum. Equivalently the readout 1-W_4 is strictly less than -3, with the finite
+soundness scope described in Section 5. It is not a single-seed proof of
+unrestricted irrationality.
+
+At k=5 the cutoff is N_5=120 and the control seed is 121/120. The same
+interval multiplied by 5!=120 gives
+  121<alpha_5<121+1/119<121+1/2.
+Consequently
+  W_5=24*(alpha_5-121)<24/119<1.                  (6.2)
+The next index therefore fails this test even though the previous one
+passes. Factorial-residue success is not monotone. These two examples do
+not determine any asymptotic density of passing indices.
+
+7. RELATION TO THE CURRENT FAREY CERTIFICATE BATCH
+
+The current native target already supplies the general positive-series
+enclosure, finite rational certificates, and an explicit cofinal receiver.
+Its source is
+  c9be20673d13da182ab092495912d6fbaa2371e3,
+  attack-on-zeta-odd/ZetaSevenCertificates.lean.
+The present argument reuses the same analytic estimate at the sparse
+cutoffs N_k. It gives a second, one-dimensional arithmetic formulation of
+the unbounded obligation, in the user's original residue/limsup shape.
+
+It does not discharge CofinalCertificates or UnboundedGeneratedBounds, and
+does not identify the new phase with an earlier determinant approximant.
+The latter sequence needs its own proved approximation/identification
+bridge before the conclusion may be transferred to it.
+
+No execution, compiler pass, final certification, database admission or
+publication of a binary follows from this paper derivation.
+
+SOURCE CONNECTIONS
+
+https://github.com/randogelist/attack-on-stokes/blob/c9be20673d13da182ab092495912d6fbaa2371e3/attack-on-zeta-odd/ZetaSevenTailEnclosure.lean
+https://github.com/randogelist/attack-on-stokes/blob/c9be20673d13da182ab092495912d6fbaa2371e3/attack-on-zeta-odd/ZetaSevenCertificates.lean
+The integer-locking and residue deductions above are proved explicitly in
+this note; they are not claims of a completed Lean formalization.

@@ -1,0 +1,322 @@
+ZETA-SEVEN GENERATOR: COMPLETENESS, EXACT REMAINDERS, AND SEED LAWS
+Date: 2026-12-06
+Classification: B-Tier on-paper derivation for the existing generator.
+Lean implementation analyzed: source c9be20673d13da182ab092495912d6fbaa2371e3,
+attack-on-zeta-odd/ZetaSevenCertificates.lean and ZetaSevenTailEnclosure.lean.
+The new completeness, probability and remainder results below are not yet
+exported Lean theorems. No numerical evaluation or irrationality closure is
+claimed. The native admissions at the end concern the existing source only.
+
+1. EXACT SETUP
+
+Let x=zeta(7),
+  L_N=S_N=sum_(n=1)^N n^(-7),
+  E_N=1/[N*(N+1)^5], U_N=S_N+E_N, I_N=[L_N,U_N].
+The positive-series argument supplies x in I_N for every N>=1.
+
+The canonical seed is s_N=1+1/N. The source generator parses this rational,
+starts with parents 1/1 and 2/1, and uses fuel F_N=N+256. Its refinement
+compares the mediant m=(a+c)/(b+d) against the CLOSED interval I_N:
+  m<L_N: replace the left parent by m;
+  U_N<m: replace the right parent by m;
+  otherwise stop.
+After exhaustion or stop, it independently checks the row and its proposed
+bound b+d-1. Let G_N denote the bound returned for a canonical cutoff N>=2.
+Output existence for these cutoffs is proved on paper below.
+
+2. NESTED ENCLOSURES
+
+L_(N+1)=L_N+1/(N+1)^7>L_N.
+For N>=1,
+  E_(N+1)<1/(N+1)^6,
+  E_N-1/(N+1)^7-1/(N+1)^6=1/[N*(N+1)^7]>0.
+Therefore
+  U_N-U_(N+1)>1/[N*(N+1)^7]>0.
+Hence I_(N+1) is contained in I_N, and E_N<=N^(-6) tends to zero.
+
+For N>=2,
+  1<S_2=129/128<=L_N<=U_N<=U_1=33/32<2.
+The initial parents thus strictly contain the whole enclosure.
+
+3. TOTALITY ON THE CANONICAL FAMILY AND SEARCH INVARIANTS
+
+The invariant is
+  b,d>0, b*c-a*d=1, a/b<L_N<=U_N<c/d.
+Each permitted update preserves it. For example, replacing a,b by a+c,b+d
+leaves the determinant (b+d)c-(a+c)d=bc-ad=1, and the branch condition
+provides its new strict lower bound. The other branch is symmetric.
+
+Consequently every returned row is valid for G=b+d-1. The integer-to-natural
+conversion in the code makes no change, because b+d>=2. The exact parser
+also recovers N: the reciprocal of s_N-1=1/N is the positive integer N,
+whose canonical rational numerator is N, and the round-trip test holds.
+
+Thus generate(s_N) returns a valid output for EVERY N>=2. At N=1, the left
+parent remains 1=S_1 and the strict lower test fails. This special failure
+does not affect the later results. Unsupported seed inputs can also fail.
+
+This totality result is about the mathematical semantics of the prepared
+code. It is not a recorded execution or a newly compiled theorem.
+
+4. THE SHARP EFFECT OF FINITE FUEL
+
+Let q_N be the least reduced positive denominator of a rational in I_N.
+It exists, since L_N is rational. At a row with denominator sum Q=b+d,
+the integer Farey identity forces Q<=q_N.
+
+If the search stops before exhaustion, its mediant belongs to I_N. That
+mediant is reduced: a common divisor of a+c and b+d divides
+  b(a+c)-a(b+d)=bc-ad=1.
+Its denominator is Q, so in the stopping case Q=q_N and G=q_N-1.
+
+Every update increases Q by b or d, hence by at least 1. Initially Q=2.
+After F updates, Q>=F+2 and G>=F+1. These two alternatives give the exact
+general estimate
+  min(q_N-1,F+1) <= G <= q_N-1.
+For the implemented budget:
+
+  min(q_N-1,N+257) <= G_N <= q_N-1.                 (4.1)
+
+In particular F>=q_N-2 guarantees the exact optimum G=q_N-1. For a requested
+bound B, F>=B-1 suffices whenever I_N contains no rational of denominator
+at most B. The search budget adds no independent asymptotic obstruction.
+
+5. FINITE SEPARATION AND RECOVERING AN EXISTING CERTIFICATE
+
+For B>=1 define
+  delta_B(x)=min_(1<=q<=B) dist(q*x,Z)/q.
+This is a finite minimum over denominators. It is positive exactly when
+x is not a rational of positive denominator at most B.
+
+If E_N<delta_B(x), the enclosure cannot contain such a rational: every
+y in I_N satisfies |x-y|<=E_N. Together with (4.1),
+
+  N>=2, N+257>=B, N*(N+1)^5*delta_B(x)>1
+  imply G_N>=B.                                    (5.1)
+
+A valid finite row at cutoff M supplies a rational margin
+  eta=min(L_M-a/b, c/d-U_M)>0.
+Every rational of denominator at most B lies outside (a/b,c/d), so
+delta_B(x)>=eta. This provides a computable sufficient cutoff using (5.1).
+
+For THIS nested family there is a stronger recovery statement. If a valid
+bound-B row is already known at cutoff M, then I_N is contained in I_M for
+every N>=M. Hence q_N>B for N>=M without estimating a distance again. Thus
+
+  Valid(B,C at cutoff M), N>=max(2,M), N+257>=B
+  imply generate(s_N) returns a bound at least B.    (5.2)
+
+One finite certificate therefore certifies an infinite tail of successful
+seeds at the SAME finite bound. It does not create unbounded bounds.
+
+6. MONOTONICITY AND THE EXACT RATIONAL ALTERNATIVE
+
+Nestedness makes the search at N+1 follow the search path at N until the
+earlier search stopped or exhausted its fuel. Every earlier strict choice
+remains a strict choice for the smaller interval. The new budget is larger,
+so the new search can only continue that path. Denominator sums increase
+along it. Therefore G_(N+1)>=G_N for N>=2.
+
+For every fixed B, the following statements are equivalent:
+  (i) x has no positive rational denominator at most B;
+  (ii) delta_B(x)>0;
+  (iii) G_N>=B for all sufficiently large N;
+  (iv) G_N>=B for at least one N>=2.
+The finite distance and growing fuel prove (i)->(iii); certificate soundness
+proves (iv)->(i). The other implications are immediate.
+
+Consequently
+  G_N tends to infinity iff x is irrational.
+If x=p/q is reduced, soundness gives G_N<=q-1 for every N. Applying the
+finite completeness result at B=q-1 gives equality for all sufficiently
+large N:
+  G_N=q-1 eventually.
+For the actual x in (1,2), its hypothetical reduced denominator q is at
+least 2, so the endpoint B=q-1 is positive.
+
+The generator's unboundedness condition is therefore equivalent, on paper,
+to the irrationality question. Completeness removes a possible algorithmic
+gap but does not establish the unboundedness itself. Finite observed
+stability does not establish eventual stability.
+
+7. CONCRETE CANONICAL SEEDS: AN EXACT THRESHOLD AT N=5
+
+The existing five-term inequalities give
+  121/120<L_5<=U_5<120/119,
+with 120*120-121*119=1 and denominator sum 239.
+Thus q_5>=239, and nestedness gives q_N>=239 for N>=5. Equation (4.1), or
+the recovery statement (5.2), yields
+
+  N>=5 implies generate(1+1/N) returns a bound >=238. (7.1)
+
+This includes the seed 101/100, without evaluating that seed's output.
+Its exact returned bound may be larger; no value is asserted here.
+
+There is a direct search-path proof as well: for N>=5 the search makes 118
+right updates through mediants 3/2,4/3,...,120/119, followed by one left
+update at 121/120. After 119 updates the denominator sum is 239. Subsequent
+updates increase it. The implemented fuel is more than sufficient.
+
+The cutoff threshold is exact for reaching 238. We have
+  S_4=1+129/16384+1/2187<121/120,
+since the comparison reduces to 245760<113*2187=247131. Also
+  U_4=S_4+1/12500>S_4+1/78125=S_5>121/120.
+Therefore 121/120 lies in I_4 and in every earlier I_N by nestedness. At
+those cutoffs any accepted bound is at most 119. At N=1 no output is
+accepted. Consequently, for canonical positive cutoffs,
+
+  returned bound >=238 iff N>=5.                   (7.2)
+
+These are exact on-paper arithmetic and search proofs, not a local numerical
+pilot or a native execution report.
+
+8. AN ENTIRELY INTEGER REMAINDER TEST
+
+Write S_N=A_N/D_N with integers A_N and D_N>0; reduction is unnecessary.
+For instance one may use
+  D_N=(N!)^7,
+  A_N=sum_(n=1)^N (N!/n)^7,
+where each quotient N!/n is an integer. Let
+  T_N=N*(N+1)^5,
+  r_(N,q)=(-q*A_N) mod D_N, 0<=r_(N,q)<D_N.
+
+Exact ceiling arithmetic gives
+  ceil(q*S_N)-q*S_N=r_(N,q)/D_N.
+The closed interval I_N contains no denominator-q rational exactly when
+  floor(q*U_N)<ceil(q*S_N),
+equivalently q*U_N<ceil(q*S_N). Substituting U_N=S_N+1/T_N gives
+
+  I_N has no rational of denominator <=B
+  iff for every 1<=q<=B, T_N*r_(N,q)>q*D_N.         (8.1)
+
+The strict inequality is essential. Zero remainder places a rational at the
+lower endpoint; equality in (8.1) places it at the upper endpoint. Both must
+fail the closed-interval exclusion test.
+
+Define the finite rational readout
+  R_(N,q)=T_N*r_(N,q)/(q*D_N).
+Then the full finite test is min_(1<=q<=B) R_(N,q)>1. If this succeeds and
+N>=2, N+257>=B, the existing generator must return a bound at least B.
+Conversely, an output bound at least B forces the same finite test because
+its valid Farey interval contains I_N. Hence, under those cutoff and fuel
+conditions, G_N>=B is EQUIVALENT to all the integer tests in (8.1).
+
+For each fixed q there is an exact asymptotic dichotomy:
+  q*x not in Z -> R_(N,q) tends to infinity;
+  q*x in Z     -> R_(N,q)<=1 for all N and tends to 1/6.
+
+For the noninteger case, S_N increases to x, so its complementary fractional
+part tends to ceil(q*x)-q*x>0, while T_N tends to infinity. For the integer
+case, ceil(q*S_N)<=q*x and the analytic enclosure bounds the readout by 1.
+Eventually ceil(q*S_N)=q*x, so R_(N,q)=T_N*(x-S_N). The elementary integral
+tail comparison
+  1/[6*(N+1)^6] <= x-S_N <= 1/[6*N^6]
+then squeezes this product to 1/6.
+
+A unified eventual identity displays the arithmetic contribution:
+  R_(N,q)=[ceil(q*x)-q*x]*T_N/q + T_N*(x-S_N).
+The second term tends to 1/6. The first is zero at an exact rational
+resonance and diverges otherwise. A zero remainder at a finite cutoff is
+only a failed interval test; it does not establish a resonance of x.
+
+Thus a precise arithmetic target is
+  x irrational iff for every q>=1 there exists N with R_(N,q)>1.
+Once the denominator-q exclusion succeeds, it persists at later N because
+the enclosures are nested; the ratio need not itself be monotone. Finitely
+many q-witnesses can therefore be combined at their maximum cutoff. This
+recovers cofinal finite certificates, subject to adequate fuel.
+
+No one finite cutoff can pass (8.1) for every q: the rational S_N itself
+belongs to I_N. The quantified arithmetic success remains unproved for all
+denominators of the actual zeta value.
+
+9. EXACT SAMPLING LAWS AND THE FIXED-MEASURE LIMIT
+
+Uniform cutoff N in {1,...,M}, mapped to seed 1+1/N, gives
+  P(returned bound>=238)=(M-4)_+/M,
+by (7.2). A block wholly in N>=5 has probability one for this fixed bound.
+The fixed full-support geometric law P(N=n)=2^(-n), n>=1, gives exactly
+  P(returned bound>=238)=1/16.
+Independent draws with replacement find such a finite certificate within
+k trials with probability 1-(15/16)^k. These are mathematical probabilities,
+not estimated pilot frequencies.
+
+This fixed law can be obtained from the originally requested uniform seed:
+for U uniform on (0,1], select the unique N with
+  2^(-N)<U<=2^(1-N),
+and then pass the rational control seed 1+1/N to the generator. Assign any
+finite cutoff at U=0. The bin length is 2^(-N), so this is precisely the
+geometric cutoff law. For the known bound 238, its successful region is
+0<U<=1/16, up to the chosen null endpoint convention.
+
+A standardized nondegenerate Gaussian coordinate G can supply the same
+uniform input by U=Phi(G), where Phi is its continuous standard normal CDF:
+P(Phi(G)<=u)=u. This is a measurable sampler interface from a fixed Gaussian
+law. It uses no regularity or full-measure closure theorem from physical
+MMSM, and supplies only the stated finite denominator certificate.
+
+More generally let mu be ANY fixed probability law on positive cutoffs,
+and E_B the event that the generator returns an output of bound at least B.
+Every output bound is finite. Thus E_B decreases to the empty event as B
+tends to infinity, and continuity from above gives
+  mu(E_B)->0,
+even under the irrationality hypothesis. A uniform positive success lower
+bound across all B is impossible for this fixed-law finite-output interface.
+
+If mu has positive mass at every cutoff, then
+  x irrational iff mu(E_B)>0 for every finite B.
+In the rational case x=p/q reduced, mu(E_B)=0 for B>=q and is positive for
+B<q. This uses full support and eventual finite completeness; a finite
+sampling support cannot detect unbounded certificate bounds.
+
+For the moving uniform law on {M,...,2M}, write p_(M,B)=P(E_B). For fixed B,
+its limit is 1 if x has no denominator <=B, and 0 otherwise. Therefore
+  lim_(B->infinity) lim_(M->infinity) p_(M,B)
+    = indicator(x is irrational),
+whereas
+  lim_(M->infinity) lim_(B->infinity) p_(M,B)=0.
+The second equality holds because every fixed finite cutoff window has a
+finite largest output bound. Exchanging these limits would lose the exact
+arithmetic obligation.
+
+This is a measure statement about the cutoff sampler, not an identification
+with the physical MMSM Gaussian law. Probability aids discovery; every
+accepted finite certificate has deterministic soundness.
+
+10. TWO NATIVE WORK ADMISSIONS AND EVIDENCE BOUNDARY
+
+The user explicitly permitted workers 7 and 8 and requested an intervening
+reasoning pass instead of CI polling. Admission 1 was published to worker
+07. A fresh static review found no source change to make, so admission 2
+uses the same immutable source and target on worker 08.
+
+Shared source: c9be20673d13da182ab092495912d6fbaa2371e3
+Package: attack-on-zeta-odd
+Target: +ZetaSevenCertificates:leanArts
+
+Admission 1:
+  worker leaner-e-07
+  request zeta7-dual-a1-c9be2067-e07-r1
+  scheduler publication 9a31b81cc73bcb8f99c6ea755ac2cea54bbefcfc
+
+Admission 2:
+  worker leaner-e-08
+  request zeta7-dual-a2-c9be2067-e08-r1
+  scheduler publication 99e579afa0b25f6033456f74defd6c76eceb607a
+
+Both immutable requests were read back exactly. Their observed state in this
+record is SUBMITTED; execution and results have not been observed. The pair
+is two native work checks, not the provider's disconnected production
+dual-compiler registration/success-lock protocol. No final certification,
+database admission or binary publication is asserted.
+
+The intervening work produced Sections 2-9 rather than a status-poll loop.
+No CI-state reads, assistant-local Lean/Lake/kernel execution, numerical seed
+pilot, explicit hashing, new provider pin, or service modification occurred.
+
+SOURCE REFERENCES
+
+https://github.com/randogelist/attack-on-stokes/blob/c9be20673d13da182ab092495912d6fbaa2371e3/attack-on-zeta-odd/ZetaSevenCertificates.lean
+https://github.com/randogelist/attack-on-stokes/blob/c9be20673d13da182ab092495912d6fbaa2371e3/attack-on-zeta-odd/ZetaSevenTailEnclosure.lean
+https://github.com/randogelist/test/blob/9a31b81cc73bcb8f99c6ea755ac2cea54bbefcfc/requests/zeta7-dual-a1-c9be2067-e07-r1.json
+https://github.com/randogelist/test/blob/99e579afa0b25f6033456f74defd6c76eceb607a/requests/zeta7-dual-a2-c9be2067-e08-r1.json
