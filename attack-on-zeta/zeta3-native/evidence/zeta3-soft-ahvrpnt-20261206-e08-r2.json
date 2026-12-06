@@ -1,0 +1,114 @@
+{
+  "schema": "zeta3-native-work-evidence-v1",
+  "classification": "NATIVE_WORK_FAILURE_NOT_CERTIFICATION",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "6b6f75397a9508cf956934a4e4cfa78d4dc37dfd",
+  "request_id": "zeta3-soft-ahvrpnt-20261206-e08-r2",
+  "request_commit": "ae4cf99f44270c13956b12a6fddf25fc8bdece35",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.SoftAWorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "runner_name": "Leaner-08",
+  "run_id": 47683764930,
+  "run_attempt": 1,
+  "job_id": 146190628391,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47683764930/job/146190628391",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 1,
+  "finished_at_utc": "2026-12-06T18:14:11.839460+00:00",
+  "modules_recorded_built": [
+    "OddZetaConditional.Zeta3Native.BeukersSource.LegendrePoly"
+  ],
+  "failed_modules": [
+    "OddZetaConditional.Zeta3Native.BeukersSource.Integral"
+  ],
+  "diagnostics": [
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 495,
+      "column": 8,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 568,
+      "column": 10,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 592,
+      "column": 12,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 655,
+      "column": 12,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 742,
+      "column": 44,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 827,
+      "column": 40,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 927,
+      "column": 18,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 1120,
+      "column": 12,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 1124,
+      "column": 12,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 1128,
+      "column": 6,
+      "message": "linarith failed to find a contradiction"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 1138,
+      "column": 12,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 1142,
+      "column": 12,
+      "message": "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    },
+    {
+      "path": "OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
+      "line": 1146,
+      "column": 6,
+      "message": "linarith failed to find a contradiction"
+    }
+  ],
+  "expected_completion_marker_observed": false,
+  "endpoint_axiom_check_completed": false,
+  "result_scope": "Exact r2 source and target only; the later repair requires its own matching worker result.",
+  "local_lean_execution": false,
+  "final_certification": false
+}

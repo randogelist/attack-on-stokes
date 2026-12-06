@@ -79,11 +79,12 @@
     },
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/BeukersSource/Integral.lean",
-      "lines": 1148,
+      "lines": 1161,
       "imports": [
         "Mathlib.Analysis.Normed.Field.Instances",
         "Mathlib.Analysis.PSeries",
         "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Data.Nat.SuccPred",
         "Mathlib.Data.Real.StarOrdered",
         "Mathlib.MeasureTheory.Function.AEEqOfIntegral",
         "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
@@ -110,11 +111,12 @@
     },
     {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/BeukersSource/LinearForm.lean",
-      "lines": 197,
+      "lines": 199,
       "imports": [
         "OddZetaConditional.Zeta3Native.BeukersSource.Integral",
         "OddZetaConditional.Zeta3Native.BeukersSource.Denominator",
-        "Mathlib.Order.Interval.Finset.SuccPred"
+        "Mathlib.Order.Interval.Finset.SuccPred",
+        "Mathlib.Data.Nat.SuccPred"
       ]
     },
     {
@@ -144,11 +146,11 @@
     }
   ],
   "last_observed_request": {
-    "request_id": "zeta3-soft-ahvrpnt-20261206-e08-r1",
-    "source_commit": "5b66e4542e9c6ff1ad0c04978f87272c9640ccec",
+    "request_id": "zeta3-soft-ahvrpnt-20261206-e08-r2",
+    "source_commit": "6b6f75397a9508cf956934a4e4cfa78d4dc37dfd",
     "result": "FINISHED_EXIT_1",
-    "record": "attack-on-zeta/zeta3-native/evidence/zeta3-soft-ahvrpnt-20261206-e08-r1.json"
+    "record": "attack-on-zeta/zeta3-native/evidence/zeta3-soft-ahvrpnt-20261206-e08-r2.json"
   },
-  "repair_request_id": "zeta3-soft-ahvrpnt-20261206-e08-r2",
-  "repair_scope": "Pinned Mathlib compatibility; original theorem signatures and selected sole axiom preserved."
+  "repair_request_id": "zeta3-soft-ahvrpnt-20261206-e08-r3",
+  "repair_scope": "Explicit beta and natural-successor normalization; original theorem signatures and selected sole axiom preserved."
 }

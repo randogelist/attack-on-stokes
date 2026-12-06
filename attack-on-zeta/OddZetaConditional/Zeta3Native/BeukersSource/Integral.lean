@@ -5,6 +5,7 @@ Author: Junqi Liu and Jujian Zhang.
 import Mathlib.Analysis.Normed.Field.Instances
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Data.Nat.SuccPred
 import Mathlib.Data.Real.StarOrdered
 import Mathlib.MeasureTheory.Function.AEEqOfIntegral
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
@@ -492,6 +493,7 @@ lemma JENN_eq_triple (r s : ℕ) : J_ENN r s =
       ENNReal.ofReal (- (x.1 * x.2).log / (1 - x.1 * x.2) * x.1 ^ r * x.2 ^ s) := by
     apply MeasureTheory.setLIntegral_congr_fun (by measurability)
     intro x hx
+    dsimp only
     rw [JENN_eq_triple_aux _ hx]
 
 lemma AEMeasurable_aux' : AEMeasurable
@@ -565,6 +567,7 @@ lemma aux_lintegral3 (k r s : ℕ) : ∫⁻ (x : ℝ) in Set.Ioo 0 1,
     rw [← MeasureTheory.lintegral_mul_const]
     · apply MeasureTheory.setLIntegral_congr_fun (by measurability)
       rintro y ⟨hy1, hy2⟩
+      dsimp only
       rw [← ENNReal.ofReal_mul]
       · field_simp
       simp only [neg_mul, Left.nonneg_neg_iff]
@@ -589,6 +592,7 @@ lemma aux_lintegral4 (k r s : ℕ) : ∫⁻ (x : ℝ) in Set.Ioo 0 1,
       rw [← MeasureTheory.lintegral_mul_const]
       · apply MeasureTheory.setLIntegral_congr_fun (by measurability)
         rintro y ⟨hy1, hy2⟩
+        dsimp only
         rw [← ENNReal.ofReal_mul]
         · field_simp
         positivity
@@ -609,12 +613,14 @@ lemma J_ENN_rs_eq_tsum_aux_intergal (r s k : ℕ):
       ENNReal.ofReal (- x.log * x ^ (k + r) / (k + s + 1) + x ^ (k + r) / (k + s + 1) ^ 2) := by
       apply MeasureTheory.setLIntegral_congr_fun (by measurability)
       intro x hx
+      dsimp only
       simp only [neg_mul]
       have h2 : ∫⁻ (y : ℝ) in Set.Ioo 0 1, ENNReal.ofReal (-((x * y).log * x ^ (k + r) * y ^ (k + s)))
         = ∫⁻ (y : ℝ) in Set.Ioo 0 1, ENNReal.ofReal (-(x.log * x ^ (k + r) * y ^ (k + s))) +
         ENNReal.ofReal (-(y.log * x ^ (k + r) * y ^ (k + s))) := by
         apply MeasureTheory.setLIntegral_congr_fun (by measurability)
         intro y hy
+        dsimp only
         simp only [← neg_mul]
         simp only [Set.mem_Ioo] at hx hy
         rw [Real.log_mul (by linarith) (by linarith), neg_add, add_mul, add_mul,
@@ -652,6 +658,7 @@ lemma J_ENN_rs_eq_tsum_aux_intergal (r s k : ℕ):
         ENNReal.ofReal (-x.log * x ^ (k + r) / (k + s + 1)) + ENNReal.ofReal (x ^ (k + r) / (k + s + 1) ^ 2) := by
         apply MeasureTheory.setLIntegral_congr_fun (by measurability)
         rintro x ⟨hx1, hx2⟩
+        dsimp only
         rw [ENNReal.ofReal_add]
         · apply div_nonneg _ (by positivity)
           apply mul_nonneg _ (by apply pow_nonneg (by linarith))
@@ -739,7 +746,7 @@ lemma J_ENN_rr (r : ℕ) : J_ENN r r = ENNReal.ofReal
       congr 1
       · norm_cast
       · congr 1
-        rw [← Finset.Ico_succ_right_eq_Icc, Nat.succ_eq_add_one]
+        rw [← Finset.Ico_succ_right_eq_Icc, Order.succ_eq_add_one]
         have h1 := Finset.sum_Ico_eq_sum_range (m := 1) (n := r + 1) (f := fun k => 1 / (k : ℝ) ^ 3)
         simp only [add_tsub_cancel_right, Nat.cast_add, Nat.cast_one] at h1
         simp only [h1, add_comm]
@@ -824,7 +831,7 @@ theorem J_rr (r : ℕ) :
   rw [J, MeasureTheory.integral_eq_lintegral_of_nonneg_ae, h, ENNReal.toReal_ofReal_eq_iff]
   · apply sub_nonneg.mpr
     refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
-    rw [← Finset.Ico_succ_right_eq_Icc, Nat.succ_eq_add_one]
+    rw [← Finset.Ico_succ_right_eq_Icc, Order.succ_eq_add_one]
     nth_rw 1 [← zero_add (a := 1)]
     rw [← Finset.sum_Ico_add' (c := 1)]
     norm_cast
@@ -923,8 +930,10 @@ lemma J_ENN_rs (r s : ℕ) (h : r > s) :
             · congr 1
               · simp only [← Nat.cast_add, add_comm]
                 rw [← Finset.sum_Ico_eq_sum_range (n := r) (m := s)
-                  (f := fun k => 1 / (r - s) * (1 / ((k : ℝ) + 1) ^ 2)), ← Finset.Ico_succ_succ_eq_Ioc,
-                  Nat.succ_eq_add_one, ← Finset.sum_Ico_add' (c := 1) (b := r) (a := s)]
+                  (f := fun k => 1 / (r - s) * (1 / ((k : ℝ) + 1) ^ 2)),
+                  ← Finset.Ico_succ_succ_eq_Ioc]
+                simp only [Order.succ_eq_add_one]
+                rw [← Finset.sum_Ico_add' (c := 1) (b := r) (a := s)]
                 norm_cast
               · congr
                 ext n
@@ -1115,16 +1124,18 @@ theorem J_rs {r s : ℕ} (h : r ≠ s) : J r s =
     (∑ m ∈ Icc 1 r, 1 / (m : ℝ) ^ 2 - ∑ m ∈ Icc 1 s, 1 / (m : ℝ) ^ 2) / (r - s) := by
   by_cases h1 : r > s
   · simp only [J_rs' r s h1, sub_div, sum_div]
-    rw [← Finset.Ico_succ_succ_eq_Ioc, Finset.sum_Ico_eq_sub]
+    rw [← Finset.Ico_succ_succ_eq_Ioc]
+    simp only [Order.succ_eq_add_one]
+    rw [Finset.sum_Ico_eq_sub]
     · congr 1
       · rw [← Finset.sum_range_add_sum_Ico (n := r + 1) (m := 1) _ (by omega)]
         simp only [range_one, one_div, sum_singleton, CharP.cast_eq_zero, ne_eq,
           OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, inv_zero, zero_div, zero_add]
-        rw [Finset.Ico_succ_right_eq_Icc]
+        rw [← Order.succ_eq_add_one r, Finset.Ico_succ_right_eq_Icc]
       · rw [← Finset.sum_range_add_sum_Ico (n := s + 1) (m := 1) _ (by omega)]
         simp only [range_one, one_div, sum_singleton, CharP.cast_eq_zero, ne_eq,
           OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, inv_zero, zero_div, zero_add]
-        rw [Finset.Ico_succ_right_eq_Icc]
+        rw [← Order.succ_eq_add_one s, Finset.Ico_succ_right_eq_Icc]
     · linarith
   · simp only [gt_iff_lt, not_lt] at h1
     have h2 : s > r := by
@@ -1133,16 +1144,18 @@ theorem J_rs {r s : ℕ} (h : r ≠ s) : J r s =
     nth_rw 2 [← neg_div_neg_eq]
     simp only [neg_sub]
     congr 1
-    rw [← Finset.Ico_succ_succ_eq_Ioc, Finset.sum_Ico_eq_sub]
+    rw [← Finset.Ico_succ_succ_eq_Ioc]
+    simp only [Order.succ_eq_add_one]
+    rw [Finset.sum_Ico_eq_sub]
     · congr 1
       · rw [← Finset.sum_range_add_sum_Ico (n := s + 1) (m := 1) _ (by omega)]
         simp only [range_one, one_div, sum_singleton, CharP.cast_eq_zero, ne_eq,
           OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, inv_zero, zero_div, zero_add]
-        rw [Finset.Ico_succ_right_eq_Icc]
+        rw [← Order.succ_eq_add_one s, Finset.Ico_succ_right_eq_Icc]
       · rw [← Finset.sum_range_add_sum_Ico (n := r + 1) (m := 1) _ (by omega)]
         simp only [range_one, one_div, sum_singleton, CharP.cast_eq_zero, ne_eq,
           OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, inv_zero, zero_div, zero_add]
-        rw [Finset.Ico_succ_right_eq_Icc]
+        rw [← Order.succ_eq_add_one r, Finset.Ico_succ_right_eq_Icc]
     · linarith
 
 end Zeta3Beukers

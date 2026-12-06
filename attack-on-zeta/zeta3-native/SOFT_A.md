@@ -1,6 +1,6 @@
 # Zeta-three irrationality with AHVRPNT as the sole project axiom
 
-Status: **r1 native build failed; compatibility repair prepared for a fresh worker08 check**.
+Status: **r2 built the Legendre source; remaining integral normalization errors are repaired for a fresh worker08 check**.
 This is the selected soft A-Tier extension of the native conditional assembly
 that passed worker08 at source `76db21f37cec9d956ef56be8023d1d095a488d85`.
 
@@ -26,8 +26,24 @@ theorem signatures and the sole-AHVRPNT contract:
 | `Basic.lean` | The same nested-coordinate and function-form derivative corrections in downstream source not reached by r1 |
 
 `BeukersReplay.lean`, `SoftA.lean`, `SoftAWorkCheck.lean`, and the previously
-passed native arithmetic modules are unchanged. Static source repair is not a
-Lean pass; the fresh immutable r2 request must produce its own matching result.
+passed native arithmetic modules are unchanged. The r2 result is recorded below.
+Each later repair requires its own matching native result.
+
+### r2 result and r3 repair
+
+Request `zeta3-soft-ahvrpnt-20261206-e08-r2`, bound to source
+`6b6f75397a9508cf956934a4e4cfa78d4dc37dfd`, compiled the repaired
+`LegendrePoly.lean` successfully. The [matching worker08 log](https://github.com/randogelist/test/actions/runs/47683764930/job/146190628391)
+then reported only `Integral.lean` as failed and finished with exit code 1.
+The final endpoint and axiom checks were still not reached successfully.
+The exact receipt is
+[`evidence/zeta3-soft-ahvrpnt-20261206-e08-r2.json`](evidence/zeta3-soft-ahvrpnt-20261206-e08-r2.json).
+
+The r3 repair explicitly reduces function applications after pointwise integral
+congruence, and normalizes the generic order successor to natural addition
+before finite-sum rewrites and arithmetic. The same successor normalization is
+applied in the downstream `LinearForm.lean` proof. Statements, inputs, and the
+axiom gate are preserved. The repaired source requires a fresh native result.
 
 ## The selected input
 
