@@ -1,0 +1,124 @@
+import Zeta3Anchor.RiemannBridge
+import Mathlib
+
+/-!
+The exact irrationality ENDPOINT is available from Mathlib without PNT.
+Its hypothesis is the existence of positive, arbitrarily small INTEGER
+linear forms.  Beukers' integrals are intended to supply these hypotheses;
+they are not invented or admitted in this module.
+-/
+
+namespace Zeta3Anchor
+
+/-- A positive sequence cannot become arbitrarily small if an integer multiple
+is a positive integer at every index. -/
+theorem NO_POSITIVE_SMALL_INTEGER_MULTIPLES
+    (L : ℕ → ℝ) (d : ℕ) (hd : 0 < d)
+    (hpositive : ∀ n, 0 < L n)
+    (hsmall : ∀ ε : ℝ, 0 < ε → ∃ n, L n < ε)
+    (hinteger : ∀ n, ∃ m : ℤ, (d : ℝ) * L n = (m : ℝ)) : False := by
+  have hdreal : 0 < (d : ℝ) := by exact_mod_cast hd
+  obtain ⟨n, hn⟩ := hsmall (1 / (d : ℝ)) (by positivity)
+  obtain ⟨m, hm⟩ := hinteger n
+  have hm0 : (0 : ℝ) < (m : ℝ) := by
+    rw [← hm]
+    exact mul_pos hdreal (hpositive n)
+  have hm1 : (m : ℝ) < 1 := by
+    rw [← hm]
+    calc
+      (d : ℝ) * L n < (d : ℝ) * (1 / (d : ℝ)) :=
+        mul_lt_mul_of_pos_left hn hdreal
+      _ = 1 := by field_simp [ne_of_gt hdreal]
+  have hmpos : (0 : ℤ) < m := by exact_mod_cast hm0
+  have hmlt : m < (1 : ℤ) := by exact_mod_cast hm1
+  omega
+
+/-- Genuine proved irrationality criterion with integer linear forms. -/
+theorem IRRATIONAL_OF_INTEGER_LINEAR_FORMS
+    (x : ℝ) (A B : ℕ → ℤ)
+    (hpositive : ∀ n, 0 < (A n : ℝ) * x + (B n : ℝ))
+    (hsmall : ∀ ε : ℝ, 0 < ε →
+      ∃ n, (A n : ℝ) * x + (B n : ℝ) < ε) : Irrational x := by
+  intro hx
+  obtain ⟨q, hq⟩ := hx
+  have hd : 0 < q.den := Nat.pos_of_ne_zero (Rat.den_nz q)
+  let L : ℕ → ℝ := fun n => (A n : ℝ) * x + (B n : ℝ)
+  apply NO_POSITIVE_SMALL_INTEGER_MULTIPLES L q.den hd
+    (by simpa only [L] using hpositive)
+    (by simpa only [L] using hsmall)
+  intro n
+  refine ⟨A n * q.num + B n * (q.den : ℤ), ?_⟩
+  have hmul : (q.den : ℝ) * (q : ℝ) = (q.num : ℝ) := by
+    exact_mod_cast (Rat.den_mul_eq_num q)
+  change (q.den : ℝ) * ((A n : ℝ) * x + (B n : ℝ)) =
+    ((A n * q.num + B n * (q.den : ℤ) : ℤ) : ℝ)
+  rw [← hq]
+  calc
+    (q.den : ℝ) * ((A n : ℝ) * (q : ℝ) + (B n : ℝ)) =
+        (A n : ℝ) * ((q.den : ℝ) * (q : ℝ)) +
+          (B n : ℝ) * (q.den : ℝ) := by ring
+    _ = ((A n * q.num + B n * (q.den : ℤ) : ℤ) : ℝ) := by
+      rw [hmul]
+      push_cast
+      ring
+
+/-- If positive integer linear forms decay geometrically, then the limit is
+irrational.  This is a fully proved general theorem, independent of PNT. -/
+theorem IRRATIONAL_OF_GEOMETRIC_INTEGER_FORMS
+    (x : ℝ) (A B : ℕ → ℤ) (C q : ℝ)
+    (hq0 : 0 ≤ q) (hq1 : q < 1)
+    (hpositive : ∀ n, 0 < (A n : ℝ) * x + (B n : ℝ))
+    (hupper : ∀ n, (A n : ℝ) * x + (B n : ℝ) ≤ C * q ^ n) :
+    Irrational x := by
+  apply IRRATIONAL_OF_INTEGER_LINEAR_FORMS x A B hpositive
+  intro ε hε
+  have hlim : Filter.Tendsto (fun n : ℕ => C * q ^ n)
+      Filter.atTop (nhds (0 : ℝ)) := by
+    simpa using
+      ((tendsto_const_nhds (x := C)).mul
+        (tendsto_pow_atTop_nhds_zero_of_lt_one hq0 hq1))
+  have heventually : ∀ᶠ n : ℕ in Filter.atTop, C * q ^ n < ε :=
+    hlim.eventually (Iio_mem_nhds hε)
+  obtain ⟨n, hn⟩ := heventually.exists
+  exact ⟨n, lt_of_le_of_lt (hupper n) hn⟩
+
+/-- Specialized dyadic decay certificate.  Construction remains outstanding. -/
+structure BeukersDyadicWitness (x : ℝ) where
+  A : ℕ → ℤ
+  B : ℕ → ℤ
+  C : ℝ
+  positive : ∀ n, 0 < (A n : ℝ) * x + (B n : ℝ)
+  bounded : ∀ n, (A n : ℝ) * x + (B n : ℝ) ≤ C * (243 / 256 : ℝ) ^ n
+
+/-- The exact rational factor gives an unconditional implication from a
+Beukers dyadic witness to irrationality. -/
+theorem BeukersDyadicWitness.irrational {x : ℝ}
+    (W : BeukersDyadicWitness x) : Irrational x := by
+  exact IRRATIONAL_OF_GEOMETRIC_INTEGER_FORMS x W.A W.B W.C (243 / 256 : ℝ)
+    (by norm_num) (by norm_num) W.positive W.bounded
+
+/-- The one remaining project-specific proof input is EXPLICIT, not axiomatized. -/
+theorem ZETA3_IRRATIONAL_OF_DYADIC_WITNESS
+    (W : BeukersDyadicWitness zetaThree) : Irrational zetaThree :=
+  W.irrational
+
+/-- Explicit proof certificate; construction of this object from the actual
+Beukers integral is the exact remaining analytic/arithmetic work. -/
+structure BeukersArithmeticWitness (x : ℝ) where
+  A : ℕ → ℤ
+  B : ℕ → ℤ
+  positive : ∀ n, 0 < (A n : ℝ) * x + (B n : ℝ)
+  arbitrarilySmall : ∀ ε : ℝ, 0 < ε →
+    ∃ n, (A n : ℝ) * x + (B n : ℝ) < ε
+
+/-- A complete, unconditional implication, NOT an existence claim. -/
+theorem BeukersArithmeticWitness.irrational {x : ℝ}
+    (W : BeukersArithmeticWitness x) : Irrational x :=
+  IRRATIONAL_OF_INTEGER_LINEAR_FORMS x W.A W.B W.positive W.arbitrarilySmall
+
+/-- Project-specific endpoint, conditional ONLY on the explicit witness. -/
+theorem ZETA3_IRRATIONAL_OF_BEUKERS_WITNESS
+    (W : BeukersArithmeticWitness zetaThree) : Irrational zetaThree :=
+  W.irrational
+
+end Zeta3Anchor

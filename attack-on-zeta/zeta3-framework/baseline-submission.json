@@ -1,0 +1,21 @@
+{
+  "schema": "zeta3-baseline-native-submission-v1",
+  "request_id": "zeta3-original-20261206-e08-r1",
+  "request_path": "requests/zeta3-original-20261206-e08-r1.json",
+  "request_publication_commit": "8597d649ca5aa59a088bf9637be9faf0b62ceaf4",
+  "repository": "randogelist/attack-on-stokes",
+  "commit": "3226f2a9e0e91fdad4a62f0b88f0a75675549361",
+  "package": "attack-on-zeta/zeta3-original",
+  "target": "+Zeta3Original.WorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "publication_state": "SUBMITTED",
+  "native_state": "UNKNOWN_NO_OBSERVATION",
+  "native_exit_code": null,
+  "final_certification": "NOT_ESTABLISHED_BY_THIS_SUBMISSION",
+  "baseline_toolchain": "leanprover/lean4:v4.18.0",
+  "baseline_mathlib": "aa936c36e8484abd300577139faf8e945850831a",
+  "framework_toolchain": "leanprover/lean4:v4.33.0",
+  "framework_mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "framework_selector_native_request": null,
+  "note": "Immutable original-source work check only. No polling, local Lean/Lake/kernel execution, or inferred acceptance."
+}

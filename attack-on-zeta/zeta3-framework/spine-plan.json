@@ -1,0 +1,90 @@
+{
+  "schema": "zeta3-progressive-framework-spine-v1",
+  "date": "2026-12-06",
+  "branch": "main",
+  "baseline_source_commit": "3226f2a9e0e91fdad4a62f0b88f0a75675549361",
+  "baseline_package": "attack-on-zeta/zeta3-original",
+  "baseline_preserved_endpoints": [
+    "zeta_3_irratoinal",
+    "Zeta3Anchor.ZETA3_IRRATIONAL",
+    "Zeta3Original.ORIGINAL_ZETA3_IRRATIONAL"
+  ],
+  "selected_input_module": "OddZetaConditional.Zeta3Framework.Inputs",
+  "selected_input_state": "PREPARED_SOURCE_EXISTING_PROJECT_AXIOMS",
+  "new_custom_axioms_in_this_batch": [],
+  "full_ahvr_input": {
+    "type": "AHVR.ArithmeticHilbertVectorResolvent",
+    "user_authorized_role": "A_TIER_AXIOM_INPUT",
+    "materialization": "EXACT_DONOR_IMPORT_PENDING",
+    "source_commit": "03d04eadf1a3f54943ee2020a54492f552deaab7"
+  },
+  "receiver": {
+    "name": "CofinalLCMCubeBound21",
+    "state": "PLANNED_DECLARATION",
+    "contract": "forall N, exists n >= N, (lcm(1,...,n):Real)^3 <= 21^n"
+  },
+  "stages": [
+    {
+      "id": "S0",
+      "goal": "Preserve and test original unconditional source",
+      "state": "SOURCE_PUBLISHED_REQUEST_SUBMITTED_NATIVE_UNKNOWN"
+    },
+    {
+      "id": "S1",
+      "goal": "Replace PNT tail using exact AHVR arithmetic output or fixed-test sharp AHVRPNT",
+      "state": "PLANNED",
+      "primary": "full AHVR -> principal RawCharacterEstimate -> logLCM identity -> cofinal21",
+      "secondary": "literal sharp AHVRPNT -> fixed quadratic bump -> Abel comparison -> cofinal21",
+      "retained": [
+        "linear_int",
+        "fin_d_neq_zero",
+        "JJ_pos",
+        "JJ_upper"
+      ],
+      "removed": [
+        "pi_alt argument",
+        "eventuallyN_of_le proof",
+        "fun1_tendsto_zero requirement"
+      ],
+      "gate": "composed native theorem with explicit framework input in one environment"
+    },
+    {
+      "id": "S2",
+      "goal": "PNT-free alternative import closure and namespace isolation",
+      "state": "PLANNED",
+      "gate": "no PNT package import; unchanged baseline retained"
+    },
+    {
+      "id": "S3",
+      "goal": "Replace integral geometry with exact rational/moment arithmetic provider",
+      "state": "PLANNED",
+      "gate": "actual zeta identification plus integer clearing, nonzero and shrinking bound"
+    },
+    {
+      "id": "S4",
+      "goal": "Literal AHVR weighted spectral readout",
+      "state": "B_TIER_DERIVATION_FORMALIZATION_PENDING",
+      "gate": "Poisson identification, weighted convergence, exact affine zeta identity"
+    },
+    {
+      "id": "S5",
+      "goal": "Accelerating infinite filter family",
+      "state": "OPEN_CONSTRUCTION",
+      "gate": "same cofinal indices with integer coefficients and nonzero forms tending to zero"
+    },
+    {
+      "id": "S6",
+      "goal": "Compose selected axiomatic alternative",
+      "state": "PLANNED",
+      "gate": "matching native work result and exact dependency record"
+    }
+  ],
+  "no_automatic_implications": [
+    "sharp weak AHVRPNT -> raw character estimate",
+    "abstract PrincipalAHVR -> full ArithmeticHilbertVectorResolvent",
+    "W(1) != 0 -> spectral linear form != 0",
+    "finite rational readout -> irrationality",
+    "native work pass -> final certification"
+  ],
+  "foundation_gate": "Compose all alternative proof modules in one exact compatible Lean/mathlib environment; do not combine 4.18 and 4.33 binaries."
+}
