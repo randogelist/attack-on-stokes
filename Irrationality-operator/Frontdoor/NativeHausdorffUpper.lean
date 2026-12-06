@@ -60,7 +60,7 @@ theorem prefixInterval_sum_ediam_rpow
   classical
   calc
     (∑ d : PrefixDigits b s n, Metric.ediam (prefixInterval b s n d) ^ s) =
-        (prefixCount b s n : ℝ≥0∞) * ENNReal.ofReal (coverWidth b s n) ^ s := by
+        (prefixCount b s n : ENNReal) * ENNReal.ofReal (coverWidth b s n) ^ s := by
       simp only [prefixInterval_ediam, Finset.sum_const, Finset.card_univ,
         nsmul_eq_mul, prefixDigits_card]
     _ = ENNReal.ofReal ((prefixCount b s n : ℝ) * coverWidth b s n ^ s) := by
@@ -74,7 +74,7 @@ theorem native_hausdorffMeasure_upper
       ENNReal.ofReal (Real.exp (countLogConstant b s + s * Real.log 2)) := by
   classical
   have hr : Tendsto (fun n : ℕ ↦ ENNReal.ofReal (coverWidth b s n))
-      atTop (nhds (0 : ℝ≥0∞)) := by
+      atTop (nhds (0 : ENNReal)) := by
     simpa only [ENNReal.ofReal_zero] using
       ENNReal.tendsto_ofReal (coverWidth_tendsto_zero b hb s)
   have hupper := MeasureTheory.Measure.hausdorffMeasure_le_liminf_sum
