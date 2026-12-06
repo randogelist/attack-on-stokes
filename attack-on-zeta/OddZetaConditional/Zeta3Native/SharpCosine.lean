@@ -93,7 +93,8 @@ theorem principal_integral_re_le_weightMass (X : ℕ) (hX : 1 ≤ X)
         Complex.norm_cpow_eq_rpow_re_of_pos hu0 (-(⟨σ, t⟩ : ℂ))
     _ ≤ ∑ n ∈ Finset.Ico 1 X, weight σ n := by
       simpa only [Nat.cast_one, weight] using
-        (AntitoneOn.integral_le_sum_Ico (f := fun u : ℝ => u ^ (-σ)) hX hanti)
+        (AntitoneOn.integral_le_sum_Ico (f := fun u : ℝ => u ^ (-σ)) hX
+          (by simpa only [Nat.cast_one] using hanti))
     _ ≤ weightMass σ X := by
       unfold weightMass
       apply Finset.sum_le_sum_of_subset_of_nonneg

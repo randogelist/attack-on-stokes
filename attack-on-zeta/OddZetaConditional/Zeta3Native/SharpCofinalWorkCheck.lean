@@ -12,6 +12,11 @@ Run only on the assigned native E: worker. This is a work check; final
 certification remains a separate project-workflow step.
 -/
 
+#check LanglandsAssembly.AHVRPNTSharpCutoff.AHVRPNT_TO_LOCAL_L1_BOUNDEDNESS_NATIVE_DUALITY
+#check LanglandsAssembly.AHVRPNTFixedResponseL1.FIXED_RESPONSE_CONTINUOUS
+#check LanglandsAssembly.AHVRPNTMovingAbelUniformBase.CORRECTION_PAIR_CONTINUOUS_ON
+#check LanglandsAssembly.AHVRPNTMovingAbelUniformBase.COMPLETION_CORRECTION_COMPACT_BOUND
+#check LanglandsAssembly.AHVRPNTMovingAbelUniformBase.MOVING_BASE_RESPONSE_L1_BOUND
 #check Zeta3Native.SharpCosine.ofReal_cpow_neg_re
 #check Zeta3Native.SharpCosine.principal_twistCoeff
 #check Zeta3Native.SharpCosine.principal_primeSum_re
@@ -65,6 +70,11 @@ example
     Irrational (riemannZeta (3 : ℂ)).re :=
   Zeta3Native.SharpCofinal.irrational_riemannZeta_three_re_of_sharpReconstruction hSharp
 
+#print axioms LanglandsAssembly.AHVRPNTSharpCutoff.AHVRPNT_TO_LOCAL_L1_BOUNDEDNESS_NATIVE_DUALITY
+#print axioms LanglandsAssembly.AHVRPNTFixedResponseL1.FIXED_RESPONSE_CONTINUOUS
+#print axioms LanglandsAssembly.AHVRPNTMovingAbelUniformBase.CORRECTION_PAIR_CONTINUOUS_ON
+#print axioms LanglandsAssembly.AHVRPNTMovingAbelUniformBase.COMPLETION_CORRECTION_COMPACT_BOUND
+#print axioms LanglandsAssembly.AHVRPNTMovingAbelUniformBase.MOVING_BASE_RESPONSE_L1_BOUND
 #print axioms Zeta3Native.SharpCosine.ofReal_cpow_neg_re
 #print axioms Zeta3Native.SharpCosine.principal_twistCoeff
 #print axioms Zeta3Native.SharpCosine.principal_primeSum_re
@@ -98,7 +108,12 @@ open Lean
 run_cmd Elab.Command.liftCoreM do
   let standard : List Name := [``propext, ``Classical.choice, ``Quot.sound]
   let targets : Array Name :=
-    #[``Zeta3Native.SharpCosine.ofReal_cpow_neg_re,
+    #[``LanglandsAssembly.AHVRPNTSharpCutoff.AHVRPNT_TO_LOCAL_L1_BOUNDEDNESS_NATIVE_DUALITY,
+      ``LanglandsAssembly.AHVRPNTFixedResponseL1.FIXED_RESPONSE_CONTINUOUS,
+      ``LanglandsAssembly.AHVRPNTMovingAbelUniformBase.CORRECTION_PAIR_CONTINUOUS_ON,
+      ``LanglandsAssembly.AHVRPNTMovingAbelUniformBase.COMPLETION_CORRECTION_COMPACT_BOUND,
+      ``LanglandsAssembly.AHVRPNTMovingAbelUniformBase.MOVING_BASE_RESPONSE_L1_BOUND,
+      ``Zeta3Native.SharpCosine.ofReal_cpow_neg_re,
       ``Zeta3Native.SharpCosine.principal_twistCoeff,
       ``Zeta3Native.SharpCosine.principal_primeSum_re,
       ``Zeta3Native.SharpCosine.principal_integral_re_le_weightMass,

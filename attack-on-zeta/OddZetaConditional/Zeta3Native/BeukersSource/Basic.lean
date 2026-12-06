@@ -5,6 +5,7 @@ Author: Junqi Liu and Jujian Zhang.
 import Mathlib.Algebra.Divisibility.Basic
 import Mathlib.Analysis.PSeries
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+import Mathlib.Topology.Algebra.Polynomial
 import OddZetaConditional.Zeta3Native.BeukersSource.Bound
 import OddZetaConditional.Zeta3Native.BeukersKernel
 import OddZetaConditional.Zeta3Native.BeukersSource.LegendrePoly
@@ -171,273 +172,50 @@ lemma Measurable_one_div_aux :
 lemma integrableOn_JJ1 (n : ℕ) : MeasureTheory.Integrable
   (Function.uncurry fun z x ↦ eval x.1 (shiftedLegendre n) * eval x.2 (shiftedLegendre n) * (1 / (1 - (1 - x.1 * x.2) * z)))
   ((MeasureTheory.volume.restrict (Set.Ioo 0 1)).prod (MeasureTheory.volume.restrict (Set.Ioo 0 1 ×ˢ Set.Ioo 0 1))) := by
-  rw [MeasureTheory.Measure.prod_restrict, ← MeasureTheory.Measure.volume_eq_prod, MeasureTheory.Integrable]
-  constructor
-  · apply AEMeasurable.aestronglyMeasurable
-    rw [← aemeasurable_indicator_iff (by measurability)]
-    apply AEMeasurable.indicator _ (by measurability)
-    simp_rw [mul_one_div]
-    apply AEMeasurable.div
-    · simp only [shiftedLegendre_eq_sum, map_pow, map_neg, map_one, smul_eq_mul]
-      apply AEMeasurable.mul
-      · simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-        apply Finset.aemeasurable_fun_sum
-        intro i _
-        apply AEMeasurable.const_mul
-        apply AEMeasurable.pow_const
-        exact (measurable_fst.comp measurable_snd).aemeasurable
-      · simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-        apply Finset.aemeasurable_fun_sum
-        intro i _
-        apply AEMeasurable.const_mul
-        apply AEMeasurable.pow_const
-        exact (measurable_snd.comp measurable_snd).aemeasurable
-    · apply AEMeasurable.const_sub
-      apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
-      apply AEMeasurable.const_sub
-      apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
-      exact ((measurable_fst.comp measurable_snd).aemeasurable)
-  · rw [MeasureTheory.hasFiniteIntegral_iff_norm]
-    set k := _
-    set C := ∑ x_1 ∈ Finset.range (n + 1), (n.choose x_1 : ℝ) * ((n + x_1).choose n)
-    change k < ⊤
-    have : k ≤ ENNReal.ofReal (C ^ 2) * ∫⁻ (x : ℝ × ℝ × ℝ) in Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1,
-      ENNReal.ofReal (1 / (1 - (1 - x.2.1 * x.2.2) * x.1)) := by
-      simp only [k]
-      rw [← MeasureTheory.lintegral_const_mul _ Measurable_one_div_aux]
-      rw [← MeasureTheory.lintegral_indicator (by measurability),
-        ← MeasureTheory.lintegral_indicator (by measurability)]
-      apply MeasureTheory.lintegral_mono
-      intro x
-      rw [Set.indicator_apply, Set.indicator_apply]
-      by_cases hx : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1
-      · simp only [hx, ↓reduceIte, Real.norm_eq_abs]
-        simp only [Set.mem_prod, Set.mem_Ioo] at hx
-        rw [← ENNReal.ofReal_mul]
-        · rw [ENNReal.ofReal_le_ofReal_iff]
-          · rw [Function.uncurry_apply_pair, mul_one_div, mul_one_div, abs_div, div_le_div_iff₀]
-            · apply mul_le_mul _ _ (by linarith [pos_aux x hx]) (by positivity)
-              · rw [abs_mul, pow_two]
-                apply mul_le_mul _ _ (by positivity) (by positivity)
-                · apply shiftedLegendre_bound _ _ hx.2.1
-                · apply shiftedLegendre_bound _ _ hx.2.2
-              · exact le_abs_self (1 - (1 - x.2.1 * x.2.2) * x.1)
-            · simp only [abs_pos]; linarith [pos_aux x hx]
-            · exact pos_aux x hx
-          · rw [mul_one_div]
-            apply div_nonneg (by positivity)
-            linarith [pos_aux x hx]
-        · positivity
-      · simp [hx]
-    apply LE.le.trans_lt this
-    have h := JENN_eq_triple 0 0
-    simp only [pow_zero, mul_one] at h
-    rw [← h, J_ENN_rr, ← ENNReal.ofReal_mul]
-    · simp
-    · positivity
+  rw [MeasureTheory.Measure.prod_restrict, ← MeasureTheory.Measure.volume_eq_prod]
+  change MeasureTheory.Integrable
+    (fun x : ℝ × ℝ × ℝ =>
+      eval x.2.1 (shiftedLegendre n) * eval x.2.2 (shiftedLegendre n) *
+        Zeta3Native.BeukersKernel.weight x)
+    Zeta3Native.BeukersKernel.cubeMeasure
+  apply Zeta3Native.BeukersKernel.integrable_continuous_mul_weight
+  exact ((shiftedLegendre n).continuous.comp (continuous_fst.comp continuous_snd)).mul
+    ((shiftedLegendre n).continuous.comp (continuous_snd.comp continuous_snd))
 
 lemma integrableOn_JJ2 (n : ℕ) : MeasureTheory.Integrable (Function.uncurry fun z x ↦
   eval x.1 (shiftedLegendre n) * (x.1 * x.2 * z) ^ n * (1 - x.2) ^ n / (1 - (1 - x.1 * x.2) * z) ^ (n + 1))
   ((MeasureTheory.volume.restrict (Set.Ioo 0 1)).prod (MeasureTheory.volume.restrict (Set.Ioo 0 1 ×ˢ Set.Ioo 0 1))) := by
-  rw [MeasureTheory.Measure.prod_restrict, ← MeasureTheory.Measure.volume_eq_prod, MeasureTheory.Integrable]
-  constructor
-  · apply AEMeasurable.aestronglyMeasurable
-    rw [← aemeasurable_indicator_iff (by measurability)]
-    apply AEMeasurable.indicator _ (by measurability)
-    apply AEMeasurable.div
-    · simp only [shiftedLegendre_eq_sum, map_pow, map_neg, map_one, smul_eq_mul]
-      apply AEMeasurable.mul
-      · apply AEMeasurable.mul
-        · simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-          apply Finset.aemeasurable_fun_sum
-          intro i _
-          apply AEMeasurable.const_mul
-          apply AEMeasurable.pow_const
-          exact (measurable_fst.comp measurable_snd).aemeasurable
-        · apply AEMeasurable.pow_const
-          apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
-          apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
-          exact (measurable_fst.comp measurable_snd).aemeasurable
-      · apply AEMeasurable.pow_const
-        apply AEMeasurable.const_sub
-        exact (measurable_snd.comp measurable_snd).aemeasurable
-    · apply AEMeasurable.pow_const
-      apply AEMeasurable.const_sub
-      apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
-      apply AEMeasurable.const_sub
-      apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
-      exact (measurable_fst.comp measurable_snd).aemeasurable
-  · rw [MeasureTheory.hasFiniteIntegral_iff_norm]
-    set k := _
-    set C := ∑ x_1 ∈ Finset.range (n + 1), (n.choose x_1 : ℝ) * ((n + x_1).choose n)
-    change k < ⊤
-    have : k ≤ ENNReal.ofReal (|C|) * ∫⁻ (x : ℝ × ℝ × ℝ) in Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1,
-      ENNReal.ofReal (1 / (1 - (1 - x.2.1 * x.2.2) * x.1)) := by
-      simp only [k]
-      rw [← MeasureTheory.lintegral_const_mul _ Measurable_one_div_aux]
-      rw [← MeasureTheory.lintegral_indicator (by measurability),
-        ← MeasureTheory.lintegral_indicator (by measurability)]
-      apply MeasureTheory.lintegral_mono
-      intro x
-      rw [Set.indicator_apply, Set.indicator_apply]
-      by_cases hx : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1
-      · simp only [hx, ↓reduceIte, Real.norm_eq_abs]
-        simp only [Set.mem_prod, Set.mem_Ioo] at hx
-        rw [← ENNReal.ofReal_mul]
-        · rw [ENNReal.ofReal_le_ofReal_iff]
-          · rw [Function.uncurry_apply_pair, pow_add, ← div_div, abs_div,mul_one_div, div_le_div_iff₀]
-            · apply mul_le_mul _ _ (by linarith [pos_aux x hx]) (by positivity)
-              · rw [← mul_div, mul_assoc, abs_mul, ← mul_one (a := |C|)]
-                apply mul_le_mul _ _ (by positivity) (by positivity)
-                · suffices |C| = C by
-                    rw [this]
-                    apply shiftedLegendre_bound _ _ hx.2.1
-                  rw [abs_eq_self]
-                  positivity
-                · rcases x with ⟨x, ⟨y, z⟩⟩
-                  simp only at hx ⊢
-                  rcases hx with ⟨⟨hx0, hx1⟩, ⟨hy0, _⟩, ⟨hz0, hz1⟩⟩
-                  rw [← div_pow, ← mul_pow, abs_pow]
-                  suffices ineq1 : |y * z * x * ((1 - z) / (1 - (1 - y * z) * x))| ≤ 1 from
-                    pow_le_one₀ (abs_nonneg _) ineq1
-                  rw [show (1 - (1 - y * z) * x) = 1 - x + y * z * x by ring]
-                  by_cases ineq : 1 - x + y * z * x = 0
-                  · rw [ineq]
-                    simp only [div_zero, mul_zero, abs_zero, zero_le_one]
-                  · rw [
-                    show y * z * x * ((1 - z) / (1 - x + y * z * x)) = (1-z)/((1-x)/(y*z*x) + 1) by
-                      rw [mul_div, div_eq_div_iff]
-                      · rw [mul_comm _ (1 - z), mul_assoc _ (y * z * x), mul_add, mul_div_cancel₀]
-                        · ring
-                        · apply mul_ne_zero
-                          · apply mul_ne_zero
-                            · linarith
-                            · linarith
-                          · linarith
-                      · exact ineq
-                      · rw [div_add_one]
-                        intro r
-                        rw [_root_.div_eq_zero_iff] at r
-                        · refine ineq <| r.resolve_right ?_
-                          apply mul_ne_zero
-                          · apply mul_ne_zero <;> linarith
-                          · linarith
-                        · apply mul_ne_zero
-                          · apply mul_ne_zero <;> linarith
-                          · linarith, abs_div]
-                    trans |1 - z|
-                    · apply div_le_self (abs_nonneg _)
-                      rw [abs_of_nonneg, le_add_iff_nonneg_left]
-                      · apply div_nonneg
-                        · linarith
-                        · apply mul_nonneg
-                          · apply mul_nonneg <;> linarith
-                          · linarith
-                      · apply add_nonneg
-                        · apply div_nonneg
-                          · linarith
-                          · apply mul_nonneg
-                            · apply mul_nonneg <;> linarith
-                            · linarith
-                        · linarith
-                    rw [abs_le]
-                    exact ⟨by linarith, by linarith⟩
-              · simp only [pow_one]
-                exact le_abs_self (1 - (1 - x.2.1 * x.2.2) * x.1)
-            · simp only [abs_pos]; linarith [pos_aux x hx]
-            · exact pos_aux x hx
-          · rw [mul_one_div]
-            apply div_nonneg (by positivity)
-            linarith [pos_aux x hx]
-        · positivity
-      · simp [hx]
-    apply LE.le.trans_lt this
-    have h := JENN_eq_triple 0 0
-    simp only [pow_zero, mul_one] at h
-    rw [← h, J_ENN_rr]
-    exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top
+  rw [MeasureTheory.Measure.prod_restrict, ← MeasureTheory.Measure.volume_eq_prod]
+  change MeasureTheory.Integrable
+    (fun x : ℝ × ℝ × ℝ =>
+      eval x.2.1 (shiftedLegendre n) * (x.2.1 * x.2.2 * x.1) ^ n *
+        (1 - x.2.2) ^ n / Zeta3Native.BeukersKernel.denominator x ^ (n + 1))
+    Zeta3Native.BeukersKernel.cubeMeasure
+  have h := Zeta3Native.BeukersKernel.integrable_continuous_transferRatio_pow_mul_weight
+    (fun x : ℝ × ℝ × ℝ => eval x.2.1 (shiftedLegendre n))
+    ((shiftedLegendre n).continuous.comp (continuous_fst.comp continuous_snd)) n
+  apply h.congr
+  exact Zeta3Native.BeukersKernel.ae_mem_cube.mono fun x hx => by
+    dsimp only [Zeta3Native.BeukersKernel.transferRatio, Zeta3Native.BeukersKernel.weight]
+    rw [div_pow, mul_pow, pow_succ]
+    field_simp [ne_of_gt (Zeta3Native.BeukersKernel.denominator_pos hx)] <;> ring
 
 lemma integrableOn_JJ3 (n : ℕ) : MeasureTheory.Integrable
   (Function.uncurry fun z x ↦ eval x.1 (shiftedLegendre n) * (1 - z) ^ n * (1 - x.2) ^ n / (1 - (1 - x.1 * x.2) * z))
   ((MeasureTheory.volume.restrict (Set.Ioo 0 1)).prod (MeasureTheory.volume.restrict (Set.Ioo 0 1 ×ˢ Set.Ioo 0 1))) := by
-  rw [MeasureTheory.Measure.prod_restrict, ← MeasureTheory.Measure.volume_eq_prod, MeasureTheory.Integrable]
-  constructor
-  · apply AEMeasurable.aestronglyMeasurable
-    rw [← aemeasurable_indicator_iff (by measurability)]
-    apply AEMeasurable.indicator _ (by measurability)
-    apply AEMeasurable.div
-    · simp only [shiftedLegendre_eq_sum, map_pow, map_neg, map_one, smul_eq_mul]
-      apply AEMeasurable.mul
-      · apply AEMeasurable.mul
-        · simp only [eval_finset_sum, eval_mul, eval_pow, eval_neg, eval_one, eval_natCast, eval_X]
-          apply Finset.aemeasurable_fun_sum
-          intro i _
-          apply AEMeasurable.const_mul
-          apply AEMeasurable.pow_const
-          exact (measurable_fst.comp measurable_snd).aemeasurable
-        · apply AEMeasurable.pow_const
-          apply AEMeasurable.const_sub
-          apply AEMeasurable.fst (f := id) aemeasurable_id
-      · apply AEMeasurable.pow_const
-        apply AEMeasurable.const_sub
-        exact (measurable_snd.comp measurable_snd).aemeasurable
-    · apply AEMeasurable.const_sub
-      apply AEMeasurable.mul _ (AEMeasurable.fst (f := id) aemeasurable_id)
-      apply AEMeasurable.const_sub
-      apply AEMeasurable.mul _ ((measurable_snd.comp measurable_snd).aemeasurable)
-      exact (measurable_fst.comp measurable_snd).aemeasurable
-  · rw [MeasureTheory.hasFiniteIntegral_iff_norm]
-    set k := _
-    set C := ∑ x_1 ∈ Finset.range (n + 1), (n.choose x_1 : ℝ) * ((n + x_1).choose n)
-    change k < ⊤
-    have : k ≤ ENNReal.ofReal (|C|) * ∫⁻ (x : ℝ × ℝ × ℝ) in Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1,
-      ENNReal.ofReal (1 / (1 - (1 - x.2.1 * x.2.2) * x.1)) := by
-      simp only [k]
-      rw [← MeasureTheory.lintegral_const_mul _ Measurable_one_div_aux]
-      rw [← MeasureTheory.lintegral_indicator (by measurability),
-        ← MeasureTheory.lintegral_indicator (by measurability)]
-      apply MeasureTheory.lintegral_mono
-      intro x
-      rw [Set.indicator_apply, Set.indicator_apply]
-      by_cases hx : x ∈ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1 ×ˢ Set.Ioo 0 1
-      · simp only [hx, ↓reduceIte, Real.norm_eq_abs]
-        simp only [Set.mem_prod, Set.mem_Ioo] at hx
-        rw [← ENNReal.ofReal_mul]
-        · rw [ENNReal.ofReal_le_ofReal_iff]
-          · rw [Function.uncurry_apply_pair, mul_one_div, abs_div, div_le_div_iff₀]
-            · apply mul_le_mul _ _ (by linarith [pos_aux x hx]) (by positivity)
-              · rw [abs_mul, ← mul_one (a := |C|)]
-                apply mul_le_mul _ _ (by positivity) (by positivity)
-                · rw [abs_mul, ← mul_one (a := |C|)]
-                  apply mul_le_mul _ _ (by positivity) (by positivity)
-                  · suffices |C| = C by
-                      rw [this]
-                      apply shiftedLegendre_bound _ _ hx.2.1
-                    rw [abs_eq_self]
-                    positivity
-                  · simp only [abs_pow]
-                    apply pow_le_one₀
-                    · simp only [abs_nonneg]
-                    · rw [abs_eq_self.2 (by linarith)]
-                      linarith
-                · simp only [abs_pow]
-                  apply pow_le_one₀
-                  · simp only [abs_nonneg]
-                  · rw [abs_eq_self.2 (by linarith)]
-                    linarith
-              · exact le_abs_self (1 - (1 - x.2.1 * x.2.2) * x.1)
-            · simp only [abs_pos]; linarith [pos_aux x hx]
-            · exact pos_aux x hx
-          · rw [mul_one_div]
-            apply div_nonneg (by positivity)
-            linarith [pos_aux x hx]
-        · positivity
-      · simp [hx]
-    apply LE.le.trans_lt this
-    have h := JENN_eq_triple 0 0
-    simp only [pow_zero, mul_one] at h
-    rw [← h, J_ENN_rr]
-    exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top ENNReal.ofReal_lt_top
+  rw [MeasureTheory.Measure.prod_restrict, ← MeasureTheory.Measure.volume_eq_prod]
+  change MeasureTheory.Integrable
+    (fun x : ℝ × ℝ × ℝ =>
+      eval x.2.1 (shiftedLegendre n) * (1 - x.1) ^ n * (1 - x.2.2) ^ n /
+        Zeta3Native.BeukersKernel.denominator x)
+    Zeta3Native.BeukersKernel.cubeMeasure
+  have h := Zeta3Native.BeukersKernel.integrable_continuous_mul_weight
+    (fun x : ℝ × ℝ × ℝ =>
+      eval x.2.1 (shiftedLegendre n) * (1 - x.1) ^ n * (1 - x.2.2) ^ n)
+    ((((shiftedLegendre n).continuous.comp (continuous_fst.comp continuous_snd)).mul
+      ((continuous_const.sub continuous_fst).pow n)).mul
+      ((continuous_const.sub (continuous_snd.comp continuous_snd)).pow n))
+  simpa only [Zeta3Native.BeukersKernel.weight, mul_one_div] using h
 
 lemma eq1_integrableOn_aux1 (n : ℕ) (z : ℝ) (hz : z ∈ Set.Ioo 0 1) : MeasureTheory.Integrable
     (fun x ↦ eval x.1 (shiftedLegendre n) * eval x.2 (shiftedLegendre n) * (1 / (1 - (1 - x.1 * x.2) * z)))

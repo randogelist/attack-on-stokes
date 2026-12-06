@@ -1,7 +1,8 @@
 # Native weighted-kernel proof and sharp-AHVRPNT bridge edges
 
 Branch: `main`. Target: soft A-Tier, with independent standard-axiom bridge checks.
-Current status: **r1 failures recorded; repairs and full sharp assembly prepared for fresh native checks**.
+Kernel r2 status: **native and compatibility work checks passed at source246;
+subsequent transfer-integrability changes require their own fresh result**.
 Prepared from verified project-receiver source
 `8323dcc38c842d13876be6f601099d4c5e0164d6`.
 
@@ -138,3 +139,13 @@ checked by `zeta3-sharp-full-20261206-e08-r1`, whose
 `SharpSoftAWorkCheck` includes all independent producer gates and the complete
 cofinal/irrationality assembly. See SHARP_NATIVE.md for exact interfaces,
 constants, input assumptions and the remaining historical-provider boundary.
+
+## 7. Kernel r2 native result
+
+Both kernel-r2 requests at source `246379355f0059a0a0eb70da4a0f34bb32faec7c`
+finished with build exit 0 in run `47696950955`, jobs `146232066285` and
+`146232066337`. The native gate printed the standard-only kernel and source
+axioms and the exact selected raw soft-A axiom in the closed endpoints.
+The following NATIVE_TRANSFER.md cut changes three more integrability bodies
+and requires fresh verification. The separate full sharp r1 target failed;
+its own record prevents conflating these successful raw checks with sharp closure.

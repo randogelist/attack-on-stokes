@@ -1,7 +1,9 @@
 # Native sharp-AHVRPNT route to zeta-three irrationality
 
 Branch: `main`. Target: soft A-Tier with standard-axiom bridge proofs.
-Status at preparation: **complete source assembly; assigned-worker verification pending**.
+Current status: **full r1 failed; compact-provider and cosine repairs prepared for r2**.
+The finite-prefix/window component gates completed inside r1; its full endpoint
+did not pass. See evidence/zeta3-sharp-full-20261206-e08-r1.json.
 
 ## The input boundary
 
@@ -53,7 +55,11 @@ one nonnegative `B` with
 \int_{-1}^{1}|D_X(t)|\,dt\le B\qquad(X\ge2).
 \]
 
-`SharpLocalL1` proves this composition and the exact response identity.
+`SharpLocalL1` proves this composition and the exact response identity. The
+completion bounds now live in `LanglandsAssembly.AHVRPNTCompactCorrection`
+under their unchanged original global names. Its fixed-response dependency
+imports the literal sharp source directly; the unrelated moving-Abel/GRH
+provider chain is excluded by a native environment gate.
 
 ### 2. Read the actual prime sum on a shrinking window
 
@@ -152,7 +158,9 @@ certification are separate evidence states.
 The Beukers polynomial construction, denominator integrality, integral/form
 transfer and base-mass calculation remain explicit retained proofs. The new
 generic weighted-kernel theorem handles higher-moment integrability,
-positivity and decay. Further native replacements should target those concrete
+positivity and decay. Three additional transfer-integrability proof bodies
+now use native bounded multiplication and the same base weight; this further
+cut is documented in NATIVE_TRANSFER.md and is pending its own native check. Further native replacements should target those concrete
 retained identities one at a time, keeping exact public statements and the
 same axiom audit. They cannot be removed merely by assuming a prime-statistic
 theorem: they supply the integer linear forms to which arithmetic decay is

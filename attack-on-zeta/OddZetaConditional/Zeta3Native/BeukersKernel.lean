@@ -1,6 +1,7 @@
 import OddZetaConditional.Zeta3Native.WeightedKernel
 import OddZetaConditional.Zeta3Native.BeukersSource.Integral
 import OddZetaConditional.Zeta3Native.BeukersSource.Bound
+import Mathlib.Topology.Order.Compact
 
 /-!
 # Literal Beukers kernel as a native weighted moment
@@ -111,6 +112,79 @@ lemma integrable_weight : Integrable weight cubeMeasure := by
     (hasFiniteIntegral_iff_ofReal weight_nonneg_ae).2 ?_⟩
   rw [lintegral_weight]
   exact ENNReal.ofReal_lt_top
+
+/-- Continuity on the closed cube bounds a multiplier on the open cube. -/
+lemma exists_norm_bound_on_cube (f : ℝ × ℝ × ℝ → ℝ) (hf : Continuous f) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ cube, ‖f x‖ ≤ C := by
+  let K : Set (ℝ × ℝ × ℝ) :=
+    Set.Icc 0 1 ×ˢ Set.Icc 0 1 ×ˢ Set.Icc 0 1
+  have hK : IsCompact K :=
+    isCompact_Icc.prod (isCompact_Icc.prod isCompact_Icc)
+  obtain ⟨C, hC⟩ := bddAbove_def.mp (hK.bddAbove_image hf.norm.continuousOn)
+  refine ⟨max C 0, le_max_right _ _, ?_⟩
+  intro x hx
+  have hxK : x ∈ K :=
+    ⟨⟨hx.1.1.le, hx.1.2.le⟩, ⟨hx.2.1.1.le, hx.2.1.2.le⟩,
+      hx.2.2.1.le, hx.2.2.2.le⟩
+  exact (hC _ ⟨x, hxK, rfl⟩).trans (le_max_left _ _)
+
+/-- A continuous multiplier and a measurable factor bounded by one need only the base mass. -/
+theorem integrable_continuous_mul_bounded_mul_weight
+    (f g : ℝ × ℝ × ℝ → ℝ) (hf : Continuous f) (hg : Measurable g)
+    (hg1 : ∀ x ∈ cube, ‖g x‖ ≤ 1) :
+    Integrable (fun x => f x * g x * weight x) cubeMeasure := by
+  obtain ⟨C, _, hC⟩ := exists_norm_bound_on_cube f hf
+  apply WeightedKernel.integrable_mul_of_ae_norm_le (C := C)
+    (hf.measurable.mul hg).aemeasurable integrable_weight
+  exact ae_mem_cube.mono fun x hx => by
+    calc
+      ‖f x * g x‖ = ‖f x‖ * ‖g x‖ := norm_mul _ _
+      _ ≤ ‖f x‖ * 1 := mul_le_mul_of_nonneg_left (hg1 x hx) (norm_nonneg _)
+      _ = ‖f x‖ := mul_one _
+      _ ≤ C := hC x hx
+
+theorem integrable_continuous_mul_weight
+    (f : ℝ × ℝ × ℝ → ℝ) (hf : Continuous f) :
+    Integrable (fun x => f x * weight x) cubeMeasure := by
+  simpa only [mul_one] using
+    integrable_continuous_mul_bounded_mul_weight f (fun _ => 1) hf
+      measurable_const (fun _ _ => by simp)
+
+/-- The auxiliary ratio occurring between the two integration-by-parts steps. -/
+def transferRatio (x : ℝ × ℝ × ℝ) : ℝ :=
+  x.2.1 * x.2.2 * x.1 * (1 - x.2.2) / denominator x
+
+lemma measurable_transferRatio : Measurable transferRatio := by
+  unfold transferRatio denominator
+  measurability
+
+lemma transferRatio_mem_Icc {x : ℝ × ℝ × ℝ} (hx : x ∈ cube) :
+    transferRatio x ∈ Set.Icc (0 : ℝ) 1 := by
+  have hd := denominator_pos hx
+  have hp : 0 ≤ x.2.1 * x.2.2 * x.1 :=
+    mul_nonneg (mul_nonneg hx.2.1.1.le hx.2.2.1.le) hx.1.1.le
+  unfold transferRatio
+  constructor
+  · exact div_nonneg (mul_nonneg hp (sub_nonneg.mpr hx.2.2.2.le)) hd.le
+  · apply (div_le_iff₀ hd).2
+    rw [one_mul]
+    calc
+      x.2.1 * x.2.2 * x.1 * (1 - x.2.2) ≤ x.2.1 * x.2.2 * x.1 * 1 :=
+        mul_le_mul_of_nonneg_left (by linarith [hx.2.2.1]) hp
+      _ = x.2.1 * x.2.2 * x.1 := mul_one _
+      _ ≤ denominator x := by
+        unfold denominator
+        nlinarith [hx.1.2]
+
+theorem integrable_continuous_transferRatio_pow_mul_weight
+    (f : ℝ × ℝ × ℝ → ℝ) (hf : Continuous f) (n : ℕ) :
+    Integrable (fun x => f x * transferRatio x ^ n * weight x) cubeMeasure := by
+  apply integrable_continuous_mul_bounded_mul_weight f (fun x => transferRatio x ^ n) hf
+    (measurable_transferRatio.pow_const n)
+  intro x hx
+  obtain ⟨h0, h1⟩ := transferRatio_mem_Icc hx
+  rw [Real.norm_eq_abs, abs_of_nonneg (pow_nonneg h0 n)]
+  exact pow_le_one₀ h0 h1
 
 lemma integral_weight :
     (∫ x, weight x ∂cubeMeasure) = 2 * ∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ 3 := by

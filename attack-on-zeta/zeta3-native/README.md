@@ -1,8 +1,8 @@
 # Native zeta-three assembly
 
-Current source: **complete native sharp route and kernel repairs prepared; fresh checks pending**.
+Current source: **native transfer-integrability and compact sharp-provider revision prepared; fresh checks pending**.
 Last verified principal raw-estimate soft A-Tier source:
-`8323dcc38c842d13876be6f601099d4c5e0164d6`.
+`246379355f0059a0a0eb70da4a0f34bb32faec7c`.
 Target: A-Tier, soft, with `SoftA.AHVRPNT` selecting the principal raw estimate.
 Package: `attack-on-zeta`, Lean `4.33.0`, Mathlib
 `db584cd6d46c92f209a44c0f1c829460d327499d`.
@@ -22,42 +22,61 @@ provider has an explicit AHVR premise. The current axiom assumes the
 component's conclusion and is not the historical sharp-reconstruction
 capstone's exact statement or a native application of that theorem.
 
-## Current stage: complete native sharp route and kernel repair
+## Current stage: native transfer integrability and compact sharp provider
 
-The complete source route is now assembled in [SHARP_NATIVE.md](SHARP_NATIVE.md):
-explicit principal `SharpReconstruction` gives literal corrected local L1 control,
-then shrinking-window cosine estimates and finite weighted-prefix arithmetic
-produce a cofinal bound for the actual `psi`. The native finite denominator
-identity and project E01/Beukers receiver conclude actual zeta-three irrationality.
-No ordinary PNT or raw-character estimate is used in this new implication.
+[NATIVE_TRANSFER.md](NATIVE_TRANSFER.md) records three additional replacements:
+`integrableOn_JJ1`, `integrableOn_JJ2` and `integrableOn_JJ3` now use one native
+bounded-multiplier theorem and the already established cube weight. Their
+statements are unchanged. The retained Basic module shrinks from 922 to 700
+lines; 85 helper lines replace repeated coefficient/measurability and base-mass
+arguments. The exact base integral remains proved once in BeukersKernel.
 
-`SharpSoftA` separately closes the implication with the project's existing
-`LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional` axiom. It introduces
-no axiom. The old raw `SoftA` endpoint remains separate and unchanged. The new
-parameterized chain must pass a standard-axiom-only gate, while each closed
-sharp endpoint must retain exactly the existing sharp axiom in addition.
-Historical AHVR-provider application remains a separate unresolved boundary.
+The full sharp r1 request at source `246379355f0059a0a0eb70da4a0f34bb32faec7c`
+failed at a cast-normalization step in SharpCosine and an incidental older
+GRH-provider proof. Its finite-prefix and shrinking-window gates completed,
+and MovingWeight built. These component results do not establish the full
+irrationality endpoint. The exact failure record is
+[evidence/zeta3-sharp-full-20261206-e08-r1.json](evidence/zeta3-sharp-full-20261206-e08-r1.json).
 
-The first supporting batch at source `531d913619eef4a8a7abef9071a4a60cfa3d23b1`
-reported actual failures in support-set elaboration, restricted-integrability
-normalization, missing finite-sum imports and an outdated `primitive_inv` call
-in a transitive native provider. Repairs preserve theorem statements. Exact
-records remain under `evidence/`; no failed request is reused or promoted.
-The shared arithmetic coefficient, original sharp closure and native sharp
-cutoff duality modules were recorded as built in that batch.
+The cast mismatch is repaired. The existing compact correction declarations
+now live in `LanglandsAssembly.AHVRPNTCompactCorrection`, under their original
+global names. Direct text comparisons preserve their proof regions apart from
+confirmed pinned-API repairs. FixedResponseL1 imports its actual inputs directly;
+the old MovingAbelUniformBase entry point remains a wrapper for the broader
+principal-error theorem. The sharp consumer's gate rejects the removed
+incidental GRH-core declaration. SharpCutoffClosure's own native project
+imports remain intact.
 
 The next immutable worker08 requests are:
 
 | Request | Target |
 | --- | --- |
-| `zeta3-native-kernel-20261206-e08-r2` | `+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts` |
-| `zeta3-native-kernel-compat-20261206-e08-r2` | `+OddZetaConditional.Zeta3Native.ArithmeticCompatibilityWorkCheck:leanArts` |
-| `zeta3-sharp-full-20261206-e08-r1` | `+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts` |
+| `zeta3-native-transfer-20261206-e08-r1` | `+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts` |
+| `zeta3-sharp-full-20261206-e08-r2` | `+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts` |
 
-The complete sharp target includes the L1, finite-prefix, window, cofinal and
-closed-input gates. All revised source remains **prepared, with fresh matching
-native results required**. The previously verified raw source remains
-`8323dcc38c842d13876be6f601099d4c5e0164d6`.
+Both revised routes remain **prepared pending matching native results**.
+The exact sharp hypothesis, complete mathematical spine and separate
+historical-provider boundary are documented in [SHARP_NATIVE.md](SHARP_NATIVE.md).
+No new project axiom is introduced.
+
+## Verified native kernel and raw closure
+
+Both kernel-r2 targets passed at source
+`246379355f0059a0a0eb70da4a0f34bb32faec7c`, under Test request commit
+`8c3c707e581fc3229e854de61f786ac26aec3325`.
+The [native job](https://github.com/randogelist/test/actions/runs/47696950955/job/146232066285)
+recorded fresh builds of WeightedKernel, BeukersKernel, the four initial Basic
+proof replacements, the receiver and the full raw soft-A gate, with build exit 0.
+All five completion markers were present. The kernel endpoints printed only
+the standard three axioms, and the closed raw endpoints printed exactly those
+plus `Zeta3Native.SoftA.AHVRPNT`. The original exclusions passed as well.
+The [compatibility job](https://github.com/randogelist/test/actions/runs/47696950955/job/146232066337)
+also built its actual check module and completed with exit 0. Its source-matching
+axiom lists are in the native job; it printed only its compatibility marker.
+
+These passes verify the first four kernel replacements and the shared native
+arithmetic/donor import wiring. They do not verify the subsequent three
+transfer-integrability replacements or the complete sharp route.
 
 ## Verified project receiver
 

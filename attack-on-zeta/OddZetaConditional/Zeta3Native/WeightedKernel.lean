@@ -22,6 +22,17 @@ namespace Zeta3Native.WeightedKernel
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
   {q w : α → ℝ} {ρ : ℝ}
 
+/-- A measurable bounded multiplier preserves integrability of an arbitrary weight. -/
+theorem integrable_mul_of_ae_norm_le {f : α → ℝ} {C : ℝ}
+    (hfm : AEMeasurable f μ) (hwi : Integrable w μ)
+    (hbound : ∀ᵐ x ∂μ, ‖f x‖ ≤ C) :
+    Integrable (fun x => f x * w x) μ := by
+  apply (hwi.norm.const_mul C).mono'
+    (hfm.mul hwi.aemeasurable).aestronglyMeasurable
+  exact hbound.mono fun x hx => by
+    rw [norm_mul]
+    exact mul_le_mul_of_nonneg_right hx (norm_nonneg _)
+
 theorem pow_mul_nonneg_ae (n : ℕ)
     (hq : ∀ᵐ x ∂μ, 0 ≤ q x) (hw : ∀ᵐ x ∂μ, 0 ≤ w x) :
     ∀ᵐ x ∂μ, 0 ≤ q x ^ n * w x :=

@@ -1,4 +1,5 @@
-import LanglandsAssembly.AHVRPNTFixedTailBoundaryL1
+import LanglandsAssembly.AHVRPNTSharpCutoffClosure
+import Mathlib.MeasureTheory.Function.L1Space.AEEqFun
 
 set_option autoImplicit false
 noncomputable section
@@ -48,7 +49,7 @@ private theorem finitePrimeSum_fixed_continuous
     have hn' : (n : ℂ) ≠ 0 := by exact_mod_cast h
     letI : NeZero (n : ℂ) := ⟨hn'⟩
     exact continuous_const.div₀
-      ((Complex.continuous_const_cpow (n : ℂ)).comp
+      ((continuous_const_cpow (n : ℂ)).comp
         (fixedPoint_continuous b))
       (fun t => Complex.cpow_ne_zero_iff.mpr (.inl hn'))
 
@@ -84,7 +85,7 @@ private theorem principalFixedCorrection_continuous
     letI : NeZero (u : ℂ) :=
       ⟨Complex.ofReal_ne_zero.mpr hu0.ne'⟩
     exact
-      (Complex.continuous_const_cpow (u : ℂ)).comp
+      (continuous_const_cpow (u : ℂ)).comp
         (fixedPoint_continuous b).neg
 
 private theorem correctedPrimeSum_fixed_continuous

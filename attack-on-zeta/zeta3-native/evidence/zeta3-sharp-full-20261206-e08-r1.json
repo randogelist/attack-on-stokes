@@ -1,0 +1,214 @@
+{
+  "schema": "zeta3-native-work-evidence-v1",
+  "classification": "NATIVE_WORK_FAILED_CURRENT_REPAIR_UNVERIFIED",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "246379355f0059a0a0eb70da4a0f34bb32faec7c",
+  "request_id": "zeta3-sharp-full-20261206-e08-r1",
+  "request_commit": "8c3c707e581fc3229e854de61f786ac26aec3325",
+  "request_url": "https://github.com/randogelist/test/blob/8c3c707e581fc3229e854de61f786ac26aec3325/requests/zeta3-sharp-full-20261206-e08-r1.json",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts",
+  "worker": "leaner-e-08",
+  "runner_name": "Leaner-08",
+  "run_id": 47696950955,
+  "run_attempt": 1,
+  "job_id": 146232066335,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47696950955/job/146232066335",
+  "job_conclusion": "failure",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 1,
+  "finished_at_utc": "2026-12-06T20:29:51.972091+00:00",
+  "modules_recorded_built": [
+    "OddZetaConditional.Zeta3Native.WeightedPrefix",
+    "OddZetaConditional.Zeta3Native.ShrinkingWindow",
+    "OddZetaConditional.Zeta3Native.WeightedPrefixWorkCheck",
+    "OddZetaConditional.Zeta3Native.ShrinkingWindowWorkCheck",
+    "OddZetaConditional.Zeta3Native.SharpWeights",
+    "LanglandsAssembly.AHVRPNTOnlyGRHCore",
+    "OddZetaConditional.Zeta3Native.MovingWeight"
+  ],
+  "printed_axiom_lists": [
+    {
+      "declaration": "Zeta3Native.WeightedPrefix.weighted_sum_lower_of_prefix_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.WeightedPrefix.exists_prefix_lt_of_weighted_upper",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.ShrinkingWindow.le_add_div_of_localL1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "Zeta3Native.ShrinkingWindow.weighted_cosine_sum_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTOnlyGRHCore.AHVRPNT_CHARACTER_TO_RIGHT_ZERO_EXCLUSION",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTOnlyGRHCore.AHVRPNT_AXIOM_TO_RIGHT_ZERO_EXCLUSION",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "ahvrpntUnconditional"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTOnlyGRHCore.RIGHT_ZERO_EXCLUSION_TO_PRIMITIVE_DIRICHLET_GRH",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTOnlyGRHCore.AHVRPNT_AXIOM_TO_PRIMITIVE_DIRICHLET_GRH_CORE",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+        "ahvrpntUnconditional"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTStandardCompletionBridge.entireRiemannXi_eq_zero_of_riemannZeta_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTStandardCompletionBridge.entireRiemannXi_one_sub",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTStandardCompletionBridge.entireRiemannXi_two_ne_zero",
+      "axioms": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTStandardCompletionBridge.completion_one_sub_nonprincipal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTStandardCompletionBridge.completion_eq_zero_of_LFunction_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTStandardCompletionBridge.completion_reflected_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTStandardCompletionBridge.completion_two_ne_zero",
+      "axioms": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTStandardCompletionBridge.standardPrimitiveCompletionBridge",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "LanglandsAssembly.AHVRPNTStandardCompletionBridge.standardAnchor",
+      "axioms": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "completion_markers_observed": [
+    "ZETA3_WEIGHTED_PREFIX_CERTIFICATE_CHECK_COMPLETE",
+    "ZETA3_SHRINKING_WINDOW_CHECK_COMPLETE"
+  ],
+  "native_terminal_event": {
+    "event": "finished",
+    "exit_code": 1,
+    "github_run_attempt": "1",
+    "github_run_id": "47696950955",
+    "package_dir": "attack-on-zeta",
+    "phase": "build",
+    "request_id": "zeta3-sharp-full-20261206-e08-r1",
+    "runner_name": "Leaner-08",
+    "slot": "08",
+    "source_commit": "246379355f0059a0a0eb70da4a0f34bb32faec7c",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts",
+    "utc": "2026-12-06T20:29:51.972091+00:00"
+  },
+  "diagnostic_excerpt": [
+    "error: OddZetaConditional/Zeta3Native/SharpCosine.lean:96:72: Application type mismatch: The argument\n  hanti\nhas type\n  AntitoneOn (fun u => u ^ (-σ)) (Icc 1 ↑X)\nbut is expected to have type\n  AntitoneOn (fun u => u ^ (-σ)) (Icc ↑1 ↑X)\nin the application\n  AntitoneOn.integral_le_sum_Ico hX hanti",
+    "error: LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean:93:52: unsolved goals\nhzeta : riemannZeta 2 ≠ 0\nhCompleted : completedRiemannZeta 2 ≠ 0\n⊢ completedRiemannZeta₀ 2 + 1 / 2 = completedRiemannZeta₀ 2 - 1 / 2 + 1\nwarning: LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean:113:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean:142:27: This simp argument is unused:\n  if_pos rfl\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [completion]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean:170:36: This simp argument is unused:\n  if_pos rfl\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [inv_one, completion] at hz ⊢\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean:203:0: Definition `standardPrimitiveCompletionBridge` is a proposition; use `theorem` instead of `def`\n\nNote: This linter can be disabled with `set_option linter.defProp false`\ninfo: LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean:220:0: 'LanglandsAssembly.AHVRPNTStandardCompletionBridge.entireRiemannXi_eq_zero_of_riemannZeta_eq_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean:221:0: 'LanglandsAssembly.AHVRPNTStandardCompletionBridge.entireRiemannXi_one_sub' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean:222:0: 'LanglandsAssembly.AHVRPNTStandardCompletionBridge.entireRiemannXi_two_ne_zero' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\ninfo: LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean:223:0: 'LanglandsAssembly.AHVRPNTStandardCompletionBridge.completion_one_sub_nonprincipal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean:224:0: 'LanglandsAssembly.AHVRPNTStandardCompletionBridge.completion_eq_zero_of_LFunction_eq_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean:225:0: 'LanglandsAssembly.AHVRPNTStandardCompletionBridge.completion_reflected_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean:226:0: 'LanglandsAssembly.AHVRPNTStandardCompletionBridge.completion_two_ne_zero' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\ninfo: LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean:227:0: 'LanglandsAssembly.AHVRPNTStandardCompletionBridge.standardPrimitiveCompletionBridge' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean:228:0: 'LanglandsAssembly.AHVRPNTStandardCompletionBridge.standardAnchor' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]"
+  ],
+  "endpoint_axiom_check_completed": false,
+  "completed_component_gates": [
+    "WeightedPrefixWorkCheck",
+    "ShrinkingWindowWorkCheck"
+  ],
+  "prepared_repair": "Normalize the natural-cast lower endpoint in SharpCosine's antitone proof argument. Extract the existing compact correction declarations without changing their proofs, bypassing the incidental failing GRH-provider chain. Apply confirmed pinned-API compatibility fixes in the compact/fixed-response providers.",
+  "repair_request_id": "zeta3-sharp-full-20261206-e08-r2",
+  "repair_native_result_observed": false,
+  "result_scope": "The complete sharp endpoint did not pass. Finite-prefix/window gates completed inside this failed request; MovingWeight built but its downstream full-route audit did not execute.",
+  "unconditional_zeta3_endpoint": false,
+  "local_lean_execution": false,
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false
+}

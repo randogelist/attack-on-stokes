@@ -1,5 +1,5 @@
 import LanglandsAssembly.AHVRPNTSharpCutoffDuality
-import LanglandsAssembly.AHVRPNTMovingAbelUniformBase
+import LanglandsAssembly.AHVRPNTCompactCorrection
 
 /-!
 # Literal corrected-prime-sum L1 control from sharp AHVRPNT

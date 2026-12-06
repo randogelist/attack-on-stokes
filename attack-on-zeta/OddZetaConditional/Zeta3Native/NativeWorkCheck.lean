@@ -12,6 +12,15 @@ the assigned native E: worker.
 
 #check IrrationalityOperator.Intermediate.E01_integer_form_soundness
 #check Zeta3Native.irrational_of_positive_small_integer_forms
+#check Zeta3Native.WeightedKernel.integrable_mul_of_ae_norm_le
+#check Zeta3Native.BeukersKernel.exists_norm_bound_on_cube
+#check Zeta3Native.BeukersKernel.integrable_continuous_mul_bounded_mul_weight
+#check Zeta3Native.BeukersKernel.integrable_continuous_mul_weight
+#check Zeta3Native.BeukersKernel.transferRatio_mem_Icc
+#check Zeta3Native.BeukersKernel.integrable_continuous_transferRatio_pow_mul_weight
+#check Zeta3Beukers.integrableOn_JJ1
+#check Zeta3Beukers.integrableOn_JJ2
+#check Zeta3Beukers.integrableOn_JJ3
 #check Zeta3Native.WeightedKernel.integrable_pow_mul
 #check Zeta3Native.WeightedKernel.integral_pow_mul_le
 #check Zeta3Native.WeightedKernel.integral_pow_mul_pos
@@ -41,6 +50,15 @@ example
 
 #print axioms IrrationalityOperator.Intermediate.E01_integer_form_soundness
 #print axioms Zeta3Native.irrational_of_positive_small_integer_forms
+#print axioms Zeta3Native.WeightedKernel.integrable_mul_of_ae_norm_le
+#print axioms Zeta3Native.BeukersKernel.exists_norm_bound_on_cube
+#print axioms Zeta3Native.BeukersKernel.integrable_continuous_mul_bounded_mul_weight
+#print axioms Zeta3Native.BeukersKernel.integrable_continuous_mul_weight
+#print axioms Zeta3Native.BeukersKernel.transferRatio_mem_Icc
+#print axioms Zeta3Native.BeukersKernel.integrable_continuous_transferRatio_pow_mul_weight
+#print axioms Zeta3Beukers.integrableOn_JJ1
+#print axioms Zeta3Beukers.integrableOn_JJ2
+#print axioms Zeta3Beukers.integrableOn_JJ3
 #print axioms Zeta3Native.WeightedKernel.integral_pow_mul_le
 #print axioms Zeta3Native.WeightedKernel.integral_pow_mul_pos
 #print axioms Zeta3Native.BeukersKernel.integral_weight
@@ -58,6 +76,15 @@ run_cmd Elab.Command.liftCoreM do
   let targets : Array Name :=
     #[``IrrationalityOperator.Intermediate.E01_integer_form_soundness,
       ``Zeta3Native.irrational_of_positive_small_integer_forms,
+      ``Zeta3Native.WeightedKernel.integrable_mul_of_ae_norm_le,
+      ``Zeta3Native.BeukersKernel.exists_norm_bound_on_cube,
+      ``Zeta3Native.BeukersKernel.integrable_continuous_mul_bounded_mul_weight,
+      ``Zeta3Native.BeukersKernel.integrable_continuous_mul_weight,
+      ``Zeta3Native.BeukersKernel.transferRatio_mem_Icc,
+      ``Zeta3Native.BeukersKernel.integrable_continuous_transferRatio_pow_mul_weight,
+      ``Zeta3Beukers.integrableOn_JJ1,
+      ``Zeta3Beukers.integrableOn_JJ2,
+      ``Zeta3Beukers.integrableOn_JJ3,
       ``Zeta3Native.WeightedKernel.integrable_pow_mul,
       ``Zeta3Native.WeightedKernel.integral_pow_mul_le,
       ``Zeta3Native.WeightedKernel.integral_pow_mul_pos,
@@ -95,5 +122,6 @@ run_cmd Elab.Command.liftCoreM do
       throwError m!"ZETA3_NATIVE_UNEXPECTED_IMPORTED_DECLARATION {name}"
   logInfo "ZETA3_PROJECT_INTEGER_FORM_RECEIVER_CHECK_COMPLETE"
   logInfo "ZETA3_NATIVE_WEIGHTED_KERNEL_CHECK_COMPLETE"
+  logInfo "ZETA3_NATIVE_TRANSFER_INTEGRABILITY_CHECK_COMPLETE"
   logInfo "ZETA3_NATIVE_RECEIVER_NATIVISATION_CHECK_COMPLETE"
   logInfo "ZETA3_FINITE_ARITHMETIC_EXPLICIT_ENVELOPE_CHECK_COMPLETE"
