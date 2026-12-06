@@ -27,3 +27,7 @@ name = "ZetaOddSoftMaster"
 # Opt-in finite rational seed certificate (not unconditional irrationality).
 [[lean_lib]]
 name = "ZetaOddSeed101"
+
+# Opt-in exact Farey denominator certificate with explicit analytic bounds.
+[[lean_lib]]
+name = "FareyDenominatorCertificate"
