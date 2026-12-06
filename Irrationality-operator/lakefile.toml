@@ -30,4 +30,8 @@ globs = [
   "Intermediate.Bridge01",
   "Intermediate.Bridge02",
   "Intermediate.Bridge04",
+  "Intermediate.Bridge03",
+  "Intermediate.Bridge05",
+  "Intermediate.Bridge06",
+  "Intermediate.Bridge07",
 ]

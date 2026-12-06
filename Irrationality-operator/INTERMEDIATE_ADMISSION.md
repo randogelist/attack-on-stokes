@@ -49,11 +49,11 @@ IrrationalityOperator.Intermediate.
 | E04 | +Intermediate.Edge04:leanArts | E04_envelopes_to_tail_admission | Native work pass |
 | E05 | +Intermediate.Edge05:leanArts | E05_lacunary_denominator_envelope | Native work pass |
 | E06 | +Intermediate.Edge06:leanArts | E06_lacunary_envelope_product_vanishes | Native work pass |
-| E07 | +Intermediate.Edge07:leanArts | E07_lacunary_term_envelope; E07_lacunary_summable | SUBMITTED; worker 05 |
-| E08 | +Intermediate.Edge08:leanArts | E08_lacunary_tail_envelope | SUBMITTED; worker 09 |
+| E07 | +Intermediate.Edge07:leanArts | E07_lacunary_term_envelope; E07_lacunary_summable | Native work pass; worker 05 |
+| E08 | +Intermediate.Edge08:leanArts | E08_lacunary_tail_envelope | Native work pass; worker 09 |
 
-Exact native observations for E01-E06 are recorded in ADMISSION_EVIDENCE.json.
-They were inspected once with user authorization on 2026-12-06. All six logs
+Exact native observations for E01-E08 are recorded in ADMISSION_EVIDENCE.json.
+They were inspected once with user authorization on 2026-12-06. All eight logs
 contain a Built Intermediate.EdgeXX line and a matching finished/build
 record with exit_code 0. No result has been inferred merely from Actions'
 overall conclusion or a cache probe.
@@ -69,7 +69,7 @@ E07 uses log(1+w_j)/d^j -> 0 to provide summability and the eventual term
 majorant exp(-(3/4)*d^j*log b). E08 takes that eventual bound and summability
 as explicit inputs, independently proving the actual tail <= V_n.
 Its geometric ratio is at most 1/b <= 1/2 for every index, so the same cutoff
-works. The E07/E08 candidates introduce no additional analytic assumption.
+works. The E07/E08 endpoints introduce no additional analytic assumption.
 
 ## Bridge pass
 
@@ -87,7 +87,10 @@ B01, B02 and B04 have matching successful producer work-checks available.
 Bridge01, Bridge02 and Bridge04 sources are now prepared after checking all
 endpoint modules at source f653a45b8df30d0ca455cfe008254dec41124063.
 The first bridge request pair is B01/B02 on workers 05/09.
-No bridge result or !=! signal is claimed by this document.
+B01 and B02 now have matching successful native work-checks at source
+3ed0f71e1357fd23d5de4dc510c724c6efe6cf3d (run 47658697636).
+Their !=! signals are scoped to the explicit hypotheses listed above.
+B03, B05, B06 and B07 sources are prepared; their checks are still pending.
 
 B01/B02/B03 and B04 retain their listed hypotheses. B06/B07 are intended
 to remove the former external analytic-provider premise through proved
@@ -102,4 +105,17 @@ Scheduler publication: 0eb6fee6874c05576677188e4b51c424d4995f75
 - E07: irrationality-edge-07-f653a45b-e05-r1; leaner-e-05
 - E08: irrationality-edge-08-f653a45b-e09-r1; leaner-e-09
 
-State: SUBMITTED. Matching native results have not yet been read for this pair.
+State: FINISHED with native exit_code 0 and phase build for both E07 and E08.
+Run 47658535729; exact request-bound observations are in ADMISSION_EVIDENCE.json.
+
+## First bridge-pair submission and result
+
+Source: 3ed0f71e1357fd23d5de4dc510c724c6efe6cf3d
+Scheduler publication: f8b4f170da39f658ac988bb021df3765f6439c96
+
+- B01: irrationality-bridge-01-3ed0f71e-e05-r1; leaner-e-05; native work pass
+- B02: irrationality-bridge-02-3ed0f71e-e09-r1; leaner-e-09; native work pass
+
+The next eligible bridge pair is B04/B05, then B03/B06, then B07.
+Both source prerequisites are checked before each construction and all observed
+producer results are successful before these dependent submissions.
