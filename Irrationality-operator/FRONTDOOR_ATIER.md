@@ -1,8 +1,8 @@
-# FRONTDOOR strict A-Tier promotion
+# FRONTDOOR — strict A-Tier
 
-## Frozen theorem
+## Certified theorem
 
-The strict certification candidate is the already native-checked root
+FRONTDOOR has completed the strict A-Tier transaction for the frozen root
 
 ```lean
 theorem NumberTheory.Frontdoor.frontdoor_native
@@ -12,91 +12,129 @@ theorem NumberTheory.Frontdoor.frontdoor_native
 at source commit `0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6`, package
 `Irrationality-operator`, target `+Frontdoor.WorkCheck:leanArts`, Lean
 `v4.33.0`, and Mathlib `db584cd6d46c92f209a44c0f1c829460d327499d`.
-The theorem-level axiom inspection reports only `propext`,
-`Classical.choice`, and `Quot.sound`.
+The theorem-level audit reports only `propext`, `Classical.choice`, and
+`Quot.sound`; neither historical FRONTDOOR research axiom nor `sorryAx`
+appears.
 
-## Two exact native work checks
+## Registered strict transaction
 
-The same frozen source, package, and work-check target passed on two assigned
-native workers:
-
-- `leaner-e-05`: request `frontdoor-workcheck-20261206-r1-e05`, run
-  `47700591045`, job `146243562511`;
-- `leaner-e-09`: request
-  `frontdoor-dual-certification-workcheck-20261206-r1-e09`, run
-  `47704874514`, job `146257064498`, exit code 0.
-
-The second observation was a compatible native cache restoration. It is an
-exact matching work pass, but it is not represented as a second compiler pass
-inside a registered production-certification transaction.
-
-## Native compiled-library mirror
-
-The cached theorem can be supplied without migrating its proof sources.
-A dedicated native validation restored the frozen endpoint closure and then:
-
-1. created a symbolic link to the compiled `.lake/build/lib/lean` directory;
-2. removed the original project library path from `LEAN_PATH`;
-3. moved `Frontdoor.lean`, the complete `Frontdoor/` directory, and the
-   complete `Intermediate/` directory out of the source package;
-4. compiled an independent consumer containing only `import Frontdoor`,
-   theorem checks, and axiom inspections.
-
-This passed on `leaner-e-05` in run `47707435272`, job `146265160994`, with
-terminal marker
+The immutable strict request
+`frontdoor-strict-atier-20261206-r2-e05` was registered on the persistent
+native Debian WSL2 worker `leaner-e-05`. Its registration identity is
 
 ```text
-FRONTDOOR_NATIVE_OLEAN_MIRROR_PASS
+sha256:b497913d6c1424c08c8dcd82d1cf8bca3b2c2c5253d85c2f1443bc5efb57be82
 ```
 
-Both imported endpoints retained exactly
+The manager used the trusted Ed25519 identity with fingerprint
+
+```text
+SHA256:rl+AviDZJMGwAwGzgzV+bPWAkmbiULAjEfCGPREDSds
+```
+
+and bound the exact source tree, environment, assignment, lease, epoch,
+target, theorem and publication plan.
+
+Run `47708572553` completed the registered production stages:
+
+- registration job `146268709801`;
+- compiler 1 job `146268826364`;
+- compiler 2 job `146269133343`;
+- success-lock, packaging, readback and database-admission job `146269295152`.
+
+Both compiler checks re-elaborated `Frontdoor/WorkCheck.lean` under the same
+registration binding. Their native output inventories agreed.
+
+## Success lock, package and catalog
+
+The atomic success lock is
+
+```text
+sha256:2d8d0fbd75a0042674811a6520de993c080573db73991809bf6d767c3b3c2573
+```
+
+The signed final certificate is
+
+```text
+sha256:13b3bcbff48c4e61a9113657663d047bd6375ffd3dbaba79cb0201bec669c01d
+```
+
+The deterministic native binary package is 10,086,400 bytes with identity
+
+```text
+sha256:405411b54e6b5ff64501e38018b2c3ae1160c01d0ac5cfda15e719d9505fd1c0
+```
+
+It was admitted to the persistent native E catalog, read back byte-for-byte,
+and imported in a fresh consumer with the proof sources absent. The fresh
+consumer again resolved the theorem and printed exactly
 
 ```text
 [propext, Classical.choice, Quot.sound]
 ```
 
-with neither historical FRONTDOOR research axiom nor `sorryAx`. This validates
-the intended native supply mechanism: a read-only compiled-library mirror can
-attach the checked theorem as an opaque Lean constant while leaving its large
-transitive proof-source tree behind.
+The catalog readback marked the package eligible for strict supply only after
+the terminal publication transaction completed.
 
-The mirror imports theorems, not new axioms. Lean continues to preserve and
-report the imported theorem's transitive axiom dependencies from the `.olean`
-metadata.
+## Strict publication
 
-## Why this is not yet a full A-Tier receipt
+The preserved working branch is `main`. The strict publication branch is
+`main_unconditional`.
 
-The pinned provider is
-`randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78`.
-Its current state records the production coordinator as pending WSL
-implementation, deployment as unverified, admission as disabled, and actual
-registered workers as absent. Its workflow contract still requires:
+Its sole certification commit is
 
-1. an authenticated immutable assignment and registered exclusive E-backed
-   worker lease;
-2. compiler passes bound to the same current registered attempt, source,
-   environment, epoch, lease and library lock;
-3. an atomic success lock and durable packaging transaction;
-4. an independently verified native E final certificate;
-5. intact binary packaging and database admission;
-6. native binary readback;
-7. separately authorized strict source and metadata publication readbacks;
-8. a signed terminal receipt.
+```text
+6a0bcf2e89d55c7acd2d55e646d0e1d99eb5806c
+```
 
-The source-free mirror closes the dependency-attachment and transitive-source
-migration concern. It does not manufacture the missing trusted coordinator,
-success lock, theorem catalog, signing identity, or terminal receipt.
+with required parent
 
-## Strict publication plan
+```text
+0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6
+```
 
-The intended destination is `main_unconditional`, created only after final
-certification and database admission, with the working branch preserved. It
-has not been created. This file is preparation metadata and does not reserve
-or authorize that branch.
+and tree
 
-## Current state
+```text
+ee888789851513bbc91b339b1900b6acf495c2ce
+```
 
-`FRONTDOOR_ATIER_CANDIDATE.json` is the machine-readable fail-closed record.
-FRONTDOOR is a strict, native, axiom-clean candidate with a validated
-source-free `.olean` supply path. Full A-Tier remains blocked only by the
-undeployed pinned production certification and admission runtime.
+The only added path is [`A_TIER/FRONTDOOR.json`](../A_TIER/FRONTDOOR.json) on
+`main_unconditional`. Its flag identity is
+
+```text
+sha256:3d5a05d81921bc6be5dd277a420b2dcc5f02b355f53d2857190b76cf318d7fda
+```
+
+Run `47708938710`, job `146269890489`, independently checked the branch parent,
+tree, changed path, metadata, native database object and packaged binary. It
+then performed another source-hidden binary import.
+
+## Signed terminal receipt
+
+The terminal receipt is classified `A_TIER` and has identity
+
+```text
+sha256:801fe393f85863b3994674ebf7e694cb7c3ceff728af4b31a2e9f0d76b0577b8
+```
+
+Its verified SSH-signature object has identity
+
+```text
+sha256:96eaf7e77c3ebdb750b4d865b86bd02e54ce52728bce5297fc4b6a22f3e5e06b
+```
+
+The complete receipt, including the public key, signature bytes, package,
+certificate, success-lock, registration and publication bindings, is recorded
+in [`FRONTDOOR_ATIER_TERMINAL.json`](FRONTDOOR_ATIER_TERMINAL.json).
+
+## Status
+
+```text
+FRONTDOOR: A_TIER
+remaining gates: none
+external mathematical obligations: none
+research axiom dependencies: none
+sorryAx dependency: none
+strict package eligible for supply: yes
+```
