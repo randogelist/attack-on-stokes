@@ -1,0 +1,25 @@
+import OddZetaConditional.Zeta7EulerAdjacentAxioms
+
+/-!
+# Exact work-check target for the strengthened Euler identity edges
+
+This target checks the constructed moment model, sharper tail enclosure,
+original-route three-input receiver, and adjacent-root two-input receiver.
+The printed dependencies identify the optional wrapper's assumptions.
+-/
+
+#check AttackOnZeta.Zeta7EulerMomentConstruction.ZETA7_EULER_POSITIVE_MOMENT_IDENTIFICATION
+#check AttackOnZeta.Zeta7EulerTailBounds.ZETA7_ADJACENT_EULER_ENCLOSURE
+#check AttackOnZeta.Zeta7EulerHankel.hankelRoot_zero_degree
+#check AttackOnZeta.Zeta7EulerHankel.lookaheadRemainder_bound
+#check AttackOnZeta.Zeta7EulerAdjacent.ZETA7_ADJACENT_HANKEL_ENCLOSURE
+#check AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_HANKEL_THREE_INPUT_IRRATIONALITY
+#check AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_INCREMENT_CONDITIONAL_IRRATIONALITY
+#check AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_ADJACENT_CONDITIONAL_IRRATIONALITY
+#check AttackOnZeta.Zeta7EulerAdjacent.Research.ZETA7_EULER_ADJACENT_CONDITIONAL_FORMAL_CLOSURE
+
+#print axioms AttackOnZeta.Zeta7EulerMomentConstruction.ZETA7_EULER_POSITIVE_MOMENT_IDENTIFICATION
+#print axioms AttackOnZeta.Zeta7EulerTailBounds.ZETA7_ADJACENT_EULER_ENCLOSURE
+#print axioms AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_HANKEL_THREE_INPUT_IRRATIONALITY
+#print axioms AttackOnZeta.Zeta7EulerAdjacent.ZETA7_EULER_ADJACENT_CONDITIONAL_IRRATIONALITY
+#print axioms AttackOnZeta.Zeta7EulerAdjacent.Research.ZETA7_EULER_ADJACENT_CONDITIONAL_FORMAL_CLOSURE
