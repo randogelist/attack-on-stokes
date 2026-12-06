@@ -37,7 +37,7 @@ It connects the actual registered QQRH, HXY, PLSI, arithmetic-resolvent, Cayley,
 HVR transport, inverse-energy, Hardy, Gram, Jensen, and finite-arithmetic
 endpoints on their exact selected objects.
 
-The four new modules introduce no new research axiom. Existing anchor
+The four project-attachment modules introduce no new research axiom. Existing anchor
 summability and window-matching admissions supply the earlier reconstruction
 interface; existing shifted-pair admissions supply terminal witnesses.
 The joint certificate is equivalent to TPC together with the selected
@@ -45,10 +45,51 @@ family's GrandRH, and becomes TPC-equivalent under that registered project
 endpoint. The stronger signed-arc route retains actual Dirichlet GRH as an
 explicit input.
 
-Current native work target:
+Project-axiom native work target:
 `+AttackOnTPC.ConjecturalClosureProjectAxioms:leanArts`, on `leaner-e-12`.
 The target contains dependency-report commands and imports the extension
 modules directly. Source is prepared; native verification is pending.
+
+## Concrete Fourier projections and rational certificates
+
+[PROJECTION_AND_FINITE_CERTIFICATE_CHAIN.md](PROJECTION_AND_FINITE_CERTIFICATE_CHAIN.md)
+continues the same chain through literal finite Fourier projections in the
+positive-cosine weighted complex L2 space. The full signed complementary
+integral remains in the projected lower value. A cutoff-N signal is captured
+exactly by every mode budget k >= N; in particular, P(N,N) equals the exact
+weighted twin correlation.
+
+TPC ↔ weighted tail exhaustion ↔ cofinal projected excess
+↔ existence of a prefix-relative error-capture schedule
+↔ the registered master-joint certificate.
+
+The parallel finite branch identifies positive rational moment certificates
+with an actual twin start in a fixed window (R,N]. Cofinal such certificates
+are TPC-equivalent and agree exactly with the existing Weil finite margins
+under the registered readout reconstruction.
+
+- [ConjecturalProjectionCore.lean](AttackOnTPC/ConjecturalProjectionCore.lean)
+  supplies lower-projection, finite-capture, and schedule receivers.
+- [ConjecturalHilbertProjection.lean](AttackOnTPC/ConjecturalHilbertProjection.lean)
+  constructs the native Hilbert projections and finite exact capture.
+- [ConjecturalFiniteWitness.lean](AttackOnTPC/ConjecturalFiniteWitness.lean)
+  supplies the fixed-window equivalence and exact rational checker.
+- [ConjecturalProjectionProject.lean](AttackOnTPC/ConjecturalProjectionProject.lean)
+  attaches the existing Weil and master-family endpoints.
+- [ConjecturalProjectionAdmitted.lean](AttackOnTPC/ConjecturalProjectionAdmitted.lean)
+  assembles the registered network and its dependency-report commands.
+
+The final wrapper introduces one explicit classical L2 realization admission:
+Fourier-mode membership, the finite-polynomial norm identity, and the circle
+partition identity. Its type contains no twin-prime growth statement. The
+terminal witness still uses the existing cofinal shifted-Weil-margin
+admission. The equivalence receivers and the asserted growth witness are
+separate declarations.
+
+Current native work target:
+`+AttackOnTPC.ConjecturalProjectionAdmitted:leanArts`, on `leaner-e-12`.
+All new proof bodies are prepared source; native verification is pending.
+The root import remains unchanged to preserve the acyclic import graph.
 
 ## Conditional receiving endpoint
 

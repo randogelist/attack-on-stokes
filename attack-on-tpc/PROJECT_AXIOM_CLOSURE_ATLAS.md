@@ -266,7 +266,7 @@ object-matching construction.
 
 ## 8. Native work target and replacement order
 
-The new target is:
+The project-axiom target is:
 
     +AttackOnTPC.ConjecturalClosureProjectAxioms:leanArts
 
@@ -288,3 +288,17 @@ No new module is imported into AttackOnTPC.lean: QuarterFrontier already
 imports that root, so the explicit work target preserves the acyclic graph.
 Native compilation, a work pass, final certification, and discharge of the
 inherited conjectures remain distinct evidence stages.
+
+## 9. Continued chain: concrete projections and finite certificates
+
+[PROJECTION_AND_FINITE_CERTIFICATE_CHAIN.md](PROJECTION_AND_FINITE_CERTIFICATE_CHAIN.md)
+adds literal positive-cosine weighted L2 projections, exact capture at every
+budget k >= N, prefix-relative capture schedules, and rational finite-window
+moment certificates. The projection closure connects to this atlas through
+the existing actual Weil margin and the exact master's joint certificate.
+
+The extended receiver is
+`+AttackOnTPC.ConjecturalProjectionAdmitted:leanArts`. Its one new admission
+is classical Fourier L2 realization, with no arithmetic-growth field. Its
+terminal witness consumes the existing shifted-margin admission. The
+fixed-window and rational-certificate source adds no research axiom.
