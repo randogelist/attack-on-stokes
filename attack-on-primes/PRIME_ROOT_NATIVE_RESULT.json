@@ -1,0 +1,466 @@
+{
+  "schema": "prime-root-package-native-work-v1",
+  "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "scope": "structural prime-root theorem, elementary infinitude, finite sieve reduction, and density conditional on a named counting bound",
+  "current_request": {
+    "id": "prime-root-combined-acd8b72-e11-20261206205754z",
+    "path": "requests/prime-root-combined-acd8b72-e11-20261206205754z.json",
+    "body": {
+      "repository": "randogelist/attack-on-stokes",
+      "commit": "acd8b72d54c21756f0bad28aff9e46cda2dfb06f",
+      "package": "attack-on-primes",
+      "target": "+PrimeRootWorkCheck:leanArts",
+      "worker": "leaner-e-11"
+    }
+  },
+  "request_publication_commit": "8b8589857d2c9aacb79fe5f717cb271d03b4c5c1",
+  "assigned_worker": "leaner-e-11",
+  "observed_runner": "Leaner-11",
+  "run_id": 47700872259,
+  "run_attempt": 1,
+  "job_id": 146244457110,
+  "job_url": "https://github.com/randogelist/test/actions/runs/47700872259/job/146244457110",
+  "terminal_native_result": {
+    "event": "finished",
+    "exit_code": 0,
+    "github_run_attempt": "1",
+    "github_run_id": "47700872259",
+    "package_dir": "attack-on-primes",
+    "phase": "build",
+    "request_id": "prime-root-combined-acd8b72-e11-20261206205754z",
+    "runner_name": "Leaner-11",
+    "slot": "11",
+    "source_commit": "acd8b72d54c21756f0bad28aff9e46cda2dfb06f",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+PrimeRootWorkCheck:leanArts",
+    "utc": "2026-12-06T21:01:45.566648+00:00"
+  },
+  "latest_log_retrieval": {
+    "available": true,
+    "recovered_after_one_BlobNotFound_error": true
+  },
+  "prior_results": {
+    "decomposition": {
+      "schema": "prime-root-native-work-check-v1",
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+      "branch": "main",
+      "toolchain": "leanprover/lean4:v4.33.0",
+      "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "request": {
+        "id": "prime-root-decomposition-cc2a5c7-e11-20261206205145z",
+        "path": "requests/prime-root-decomposition-cc2a5c7-e11-20261206205145z.json",
+        "body": {
+          "repository": "randogelist/attack-on-stokes",
+          "commit": "cc2a5c72c8987073440d846e9aaef3ca81ff71d0",
+          "package": "attack-on-primes",
+          "target": "+PrimeRootDecompositionWorkCheck:leanArts",
+          "worker": "leaner-e-11"
+        }
+      },
+      "request_publication_commit": "76dc9712f8c3d57c49f66dbdfdf8bdfc1198f34b",
+      "result": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47700254976",
+        "package_dir": "attack-on-primes",
+        "phase": "build",
+        "request_id": "prime-root-decomposition-cc2a5c7-e11-20261206205145z",
+        "runner_name": "Leaner-11",
+        "slot": "11",
+        "source_commit": "cc2a5c72c8987073440d846e9aaef3ca81ff71d0",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+PrimeRootDecompositionWorkCheck:leanArts",
+        "utc": "2026-12-06T20:53:11.915975+00:00"
+      },
+      "job_id": 146242492438,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47700254976/job/146242492438",
+      "actual_builds": [
+        "✔ [2846/2847] Built PrimeRootDecomposition (16s)",
+        "ℹ [2847/2847] Built PrimeRootDecompositionWorkCheck (1.7s)"
+      ],
+      "axiom_reports": [
+        "info: PrimeRootDecompositionWorkCheck.lean:22:0: 'PrimeSeedAdmissibility.primeStep_injective_on_primes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: PrimeRootDecompositionWorkCheck.lean:23:0: 'PrimeSeedAdmissibility.exists_prime_root_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: PrimeRootDecompositionWorkCheck.lean:24:0: 'PrimeSeedAdmissibility.prime_root_unique_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: PrimeRootDecompositionWorkCheck.lean:25:0: 'PrimeSeedAdmissibility.fromRootDepth_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: PrimeRootDecompositionWorkCheck.lean:26:0: 'PrimeSeedAdmissibility.primeRootEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: PrimeRootDecompositionWorkCheck.lean:27:0: 'PrimeSeedAdmissibility.primeRootChain_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: PrimeRootDecompositionWorkCheck.lean:28:0: 'PrimeSeedAdmissibility.primeRootChains_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "info: PrimeRootDecompositionWorkCheck.lean:29:0: 'PrimeSeedAdmissibility.three_isPrimeRoot' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "no_project_axioms": true,
+      "no_sorryAx": true,
+      "assistant_local_lean_executed": false,
+      "provider_pin_changed": false,
+      "final_certification": false,
+      "database_admission": false,
+      "binary_publication": false
+    },
+    "initial_density": {
+      "request": {
+        "id": "prime-root-density-a3a3ac2-e11-20261206205448z",
+        "path": "requests/prime-root-density-a3a3ac2-e11-20261206205448z.json",
+        "body": {
+          "repository": "randogelist/attack-on-stokes",
+          "commit": "a3a3ac2b8f56186ad45e4f9b270b884a5c4b2fc5",
+          "package": "attack-on-primes",
+          "target": "+PrimeRootDensityWorkCheck:leanArts",
+          "worker": "leaner-e-11"
+        }
+      },
+      "request_publication_commit": "040cd8419e64ef304141f98ff5898a218b6a27a8",
+      "result": {
+        "event": "finished",
+        "exit_code": 1,
+        "github_run_attempt": "1",
+        "github_run_id": "47700563735",
+        "package_dir": "attack-on-primes",
+        "phase": "build",
+        "request_id": "prime-root-density-a3a3ac2-e11-20261206205448z",
+        "runner_name": "Leaner-11",
+        "slot": "11",
+        "source_commit": "a3a3ac2b8f56186ad45e4f9b270b884a5c4b2fc5",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+PrimeRootDensityWorkCheck:leanArts",
+        "utc": "2026-12-06T20:56:24.664579+00:00"
+      },
+      "job_id": 146243463147,
+      "job_url": "https://github.com/randogelist/test/actions/runs/47700563735/job/146243463147",
+      "errors": [
+        "PrimeRootDensity.lean:55:2: omega could not prove the finite-set membership equivalence."
+      ],
+      "repair": "Replaced arithmetic tactic with exact simplification using Nat.lt_succ_iff; removed unreachable ring tactic."
+    }
+  },
+  "theorem_scope": {
+    "decomposition": "NATIVE_PASS_UNCONDITIONAL",
+    "infinitely_many_roots": "NATIVE_PASS_UNCONDITIONAL",
+    "exact_predecessor_criterion": "NATIVE_PASS_UNCONDITIONAL",
+    "finite_sieve_reduction": "NATIVE_PASS_UNCONDITIONAL",
+    "chebyshev_denominator_bound": "NATIVE_PASS_UNCONDITIONAL",
+    "conditional_density": "NATIVE_PASS_WITH_EXPLICIT_NonrootSieveCountingBound_ARGUMENT",
+    "unconditional_density": "OPEN_FORMAL_SIEVE_OBLIGATION"
+  },
+  "assistant_local_lean_executed": false,
+  "new_project_axioms_declared": false,
+  "provider_pin_changed": false,
+  "macro_goal_changed": false,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "actual_builds": [
+    "⚠ [3271/3277] Built PrimeRootInfinitude (83s)",
+    "✔ [3272/3277] Built PrimeRootDensity (83s)",
+    "ℹ [3273/3277] Built PrimeRootInfinitudeWorkCheck (32s)",
+    "ℹ [3274/3277] Built PrimeRootDensityWorkCheck (32s)",
+    "✔ [3275/3277] Built PrimeRootSieveReduction (33s)",
+    "ℹ [3276/3277] Built PrimeRootSieveReductionWorkCheck (10s)",
+    "ℹ [3277/3277] Built PrimeRootWorkCheck (8.5s)"
+  ],
+  "aggregate_axiom_reports": [
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.fromRootDepth_bijective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.primeRoots_infinite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.exists_primeRoot_gt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.isPrimeNonroot_iff_order",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.nonrootCount_le_small_predecessors_add_primePairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.eventually_oddPrimeCount_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ONE_OF_SIEVE_BOUND",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ERROR_OF_SIEVE_BOUND",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "all_prime_root_axiom_reports": [
+    {
+      "module": "PrimeRootInfinitudeWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.isPrimeNonroot_iff_order",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootInfinitudeWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.isPrimeRoot_iff_order",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootInfinitudeWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.prime_factor_two_isSquare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootInfinitudeWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.isPrimeRoot_of_two_nonsquare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootInfinitudeWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.isPrimeRoot_of_mod_eight",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootInfinitudeWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.exists_primeRoot_not_mem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootInfinitudeWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.primeRoots_infinite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootInfinitudeWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.exists_primeRoot_gt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootDensityWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.rootCount_add_nonrootCount",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootDensityWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.eventually_oddPrimeCount_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootDensityWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ONE_OF_SIEVE_BOUND",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootDensityWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ERROR_OF_SIEVE_BOUND",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootSieveReductionWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.primeStep_eq_two_mul_add_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootSieveReductionWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.primeNonrootsUpTo_subset_sieve_cover",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootSieveReductionWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.nonrootCount_le_small_predecessors_add_primePairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.fromRootDepth_bijective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.primeRoots_infinite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.exists_primeRoot_gt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.isPrimeNonroot_iff_order",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.nonrootCount_le_small_predecessors_add_primePairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.eventually_oddPrimeCount_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ONE_OF_SIEVE_BOUND",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "PrimeRootWorkCheck.lean",
+      "declaration": "PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ERROR_OF_SIEVE_BOUND",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "aggregate_endpoint_signatures": [
+    "info: PrimeRootWorkCheck.lean:13:0: PrimeSeedAdmissibility.fromRootDepth_bijective : Function.Bijective PrimeSeedAdmissibility.fromRootDepth",
+    "info: PrimeRootWorkCheck.lean:14:0: PrimeSeedAdmissibility.primeRootEquiv : PrimeSeedAdmissibility.PrimeRoot × ℕ ≃ PrimeSeedAdmissibility.OddPrime",
+    "info: PrimeRootWorkCheck.lean:15:0: PrimeSeedAdmissibility.primeRoots_infinite : {q | PrimeSeedAdmissibility.IsPrimeRoot q}.Infinite",
+    "info: PrimeRootWorkCheck.lean:16:0: PrimeSeedAdmissibility.exists_primeRoot_gt (B : ℕ) : ∃ q, B < q ∧ PrimeSeedAdmissibility.IsPrimeRoot q",
+    "info: PrimeRootWorkCheck.lean:17:0: PrimeSeedAdmissibility.isPrimeNonroot_iff_order {q : ℕ} (hq : Nat.Prime q) (hq_three : 3 ≤ q) :\n  PrimeSeedAdmissibility.IsPrimeNonroot q ↔\n    Nat.Prime (orderOf 2) ∧ 3 ≤ orderOf 2 ∧ PrimeSeedAdmissibility.primeStep (orderOf 2) = q",
+    "info: PrimeRootWorkCheck.lean:18:0: PrimeSeedAdmissibility.nonrootCount_le_small_predecessors_add_primePairs (X Y K : ℕ)\n  (hcut : X ≤ 2 * (Y + 1) * (K + 1)) :\n  PrimeSeedAdmissibility.nonrootCount X ≤\n    PrimeSeedAdmissibility.oddPrimeCount Y + ∑ k ∈ Finset.range (K + 1), PrimeSeedAdmissibility.primePairCount X k",
+    "info: PrimeRootWorkCheck.lean:19:0: PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ONE_OF_SIEVE_BOUND\n  (hbound : PrimeSeedAdmissibility.NonrootSieveCountingBound) :\n  Filter.Tendsto (fun X => ↑(PrimeSeedAdmissibility.rootCount X) / ↑(PrimeSeedAdmissibility.oddPrimeCount X))\n    Filter.atTop (nhds 1)",
+    "info: PrimeRootWorkCheck.lean:20:0: PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ERROR_OF_SIEVE_BOUND\n  (hbound : PrimeSeedAdmissibility.NonrootSieveCountingBound) :\n  ∃ D,\n    0 < D ∧\n      ∀ᶠ (X : ℕ) in Filter.atTop,\n        0 ≤ 1 - ↑(PrimeSeedAdmissibility.rootCount X) / ↑(PrimeSeedAdmissibility.oddPrimeCount X) ∧\n          1 - ↑(PrimeSeedAdmissibility.rootCount X) / ↑(PrimeSeedAdmissibility.oddPrimeCount X) ≤\n            D * (Real.log (Real.log ↑X) / Real.log ↑X)"
+  ],
+  "no_sorryAx": true,
+  "no_record_seed_axiom_dependency": true,
+  "warnings": [
+    "warning: PrimeRootInfinitude.lean:89:2: Try this: ",
+    "warning: PrimeRootInfinitude.lean:101:4: try 'simp' instead of 'simpa'"
+  ],
+  "pinned_foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "package_manifest": "attack-on-primes/lake-manifest.json",
+    "compatible_compiled_imports_retained_on": "E:"
+  }
+}
