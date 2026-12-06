@@ -34,9 +34,9 @@ theorem hasseDeriv_eq_normalized_iterate (n : ℕ) (p : ℝ[X]) :
   have hn : (n.factorial : ℝ) ≠ 0 := by
     simpa only [ne_eq, Nat.cast_eq_zero] using Nat.factorial_ne_zero n
   have hder : derivative^[n] p = C (n.factorial : ℝ) * hasseDeriv n p := by
-    symm
-    simpa only [LinearMap.smul_apply, nsmul_eq_mul, C_eq_natCast] using
-      congrFun (factorial_smul_hasseDeriv (R := ℝ) (k := n)) p
+    have h := congrFun (factorial_smul_hasseDeriv (R := ℝ) (k := n)) p
+    change n.factorial • hasseDeriv n p = derivative^[n] p at h
+    simpa only [nsmul_eq_mul, C_eq_natCast] using h.symm
   symm
   rw [hder, ← mul_assoc, ← C_mul, inv_mul_cancel₀ hn, C_1, one_mul]
 

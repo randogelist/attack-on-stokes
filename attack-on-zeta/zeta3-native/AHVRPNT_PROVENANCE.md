@@ -1,19 +1,33 @@
 # Historical AHVRPNT input: exact provenance and remaining connection
 
-Date: 2026-12-06. Scope: source and historical-record inspection; no new Lean
-execution or certification.
+Date: 2026-12-06. Historical source identity is based on source and recovered
+record inspection. Separate native consumer work results are cited below;
+no historical-provider certification or premise discharge is inferred.
 
-## Finding
+## Current finding
 
-The r4 zeta-three proof assumes the **principal raw arithmetic estimate**.
-That estimate is a genuine intermediate conclusion in the historical AHVRPNT
-package. It is not the historical public sharp-reconstruction theorem's type.
-The current selector named `Zeta3Native.SoftA.AHVRPNT` is a new axiom of the
-raw-estimate conclusion; it does not apply the historical conditional provider.
+Two separate native consumers now have exact assigned-worker passes:
 
-The r4 native work pass remains valid for exactly that selected assumption.
-It does not establish a native connection from the historical AHVRPNT capstone
-or discharge the historical provider's AHVR hypothesis.
+| Consumer | Verified source | Selected input |
+| --- | --- | --- |
+| Raw arithmetic route, including seven native analytic replacements | `4a5f574490b6b152e05d5fe4ef937970b5fd3abd` | Principal `RawCharacterEstimate`, selected by `Zeta3Native.SoftA.AHVRPNT`. |
+| Complete native sharp route | `c5d486b73fce46949df708ea075482508e9b2119` | Actual project `SharpReconstruction (1 : DirichletCharacter ℂ 1)`, selected by the existing `ahvrpntUnconditional` axiom. |
+
+The raw input is a genuine intermediate conclusion in the historical AHVRPNT
+package. The new sharp consumer proves a direct local-L1/cofinal-denominator
+route to irrationality from the native project's actual sharp proposition.
+It does not derive or invoke the ordinary PNT or assume the raw error bound.
+The [complete sharp pass](evidence/zeta3-sharp-full-20261206-e08-r6.json) checks
+the entire implication with only the standard three axioms and checks each
+closed endpoint with exactly the existing sharp axiom in addition.
+
+Neither consumer imports and applies the historical capstone with its AHVR
+premise. The exact cross-package identification/application from the historical
+provider remains separate work. The native axiom's name, including the word
+`Unconditional`, does not establish that historical connection or supply the
+historical `ArithmeticHilbertVectorResolvent` hypothesis.
+Subsequent shared arithmetic replacements have their own results in
+[NATIVE_ARITHMETIC.md](NATIVE_ARITHMETIC.md).
 
 ## Exact historical source
 
@@ -54,9 +68,9 @@ bound from AHVR, then applies the truncated explicit formula. The original
 capstone calls this theorem with the same `hAHVR`, character, and primitivity
 proof. Thus the raw estimate is part of the historical proof itself.
 
-## What matches in the zeta-three consumer
+## What matches in the raw zeta-three consumer
 
-The current declaration is:
+The raw selector declaration is:
 
 ```lean
 axiom Zeta3Native.SoftA.AHVRPNT :
@@ -64,19 +78,20 @@ axiom Zeta3Native.SoftA.AHVRPNT :
     (1 : DirichletCharacter ℂ 1)
 ```
 
-Static comparison of the historical definitions and the compiled consumer
-source confirms the following matches. The only text normalizations were
+Static comparison of the historical definitions and the original compiled raw
+consumer source confirmed the following matches. The same definition bodies
+are now owned by the native modules shown below. The only text normalizations were
 whitespace, opened `Ioi` versus `Set.Ioi`, and the namespace qualification of
-the copied `twistCoeff`. This is source inspection, not a separately compiled
+`twistCoeff`. This is source inspection, not a separately compiled
 cross-package identity theorem.
 
 | Definition | Historical source | Consumer source | Result |
 | --- | --- | --- | --- |
-| `twistCoeff` | `AHVRPrimeArithmetic.lean` | `Donors/SharpAHVRPNT.lean` | Same character-times-von-Mangoldt definition |
-| `principalIndicator` | `AHVRPrimeMellin.lean` | `Zeta3Framework/NativeArithmetic.lean` | Same conductor-one pole indicator |
-| `psiSum` | `AHVRPrimeMellin.lean` | `Zeta3Framework/NativeArithmetic.lean` | Same finite sum over `Icc 0 floor(t)` |
-| `psiError` | `AHVRPrimeMellin.lean` | `Zeta3Framework/NativeArithmetic.lean` | Same centered arithmetic sum |
-| `RawCharacterEstimate` | `AHVRPrimeBoundary.lean` | `Zeta3Framework/NativeArithmetic.lean` | Same constants, quantifiers, log square, and square-root exponent |
+| `twistCoeff` | `AHVRPrimeArithmetic.lean` | `LanglandsAssembly/AHVRArithmeticInput.lean` | Same character-times-von-Mangoldt definition |
+| `principalIndicator` | `AHVRPrimeMellin.lean` | `Zeta3Native/ArithmeticInput.lean` | Same conductor-one pole indicator |
+| `psiSum` | `AHVRPrimeMellin.lean` | `Zeta3Native/ArithmeticInput.lean` | Same finite sum over `Icc 0 floor(t)` |
+| `psiError` | `AHVRPrimeMellin.lean` | `Zeta3Native/ArithmeticInput.lean` | Same centered arithmetic sum |
+| `RawCharacterEstimate` | `AHVRPrimeBoundary.lean` | `Zeta3Native/ArithmeticInput.lean` | Same constants, quantifiers, log square, and square-root exponent |
 
 The selected assumption therefore has the historical component's precise
 principal-character conclusion:
@@ -87,7 +102,7 @@ principal-character conclusion:
 \]
 
 Its **proposition is matched to a historical intermediate conclusion**.
-Its **provider proof is not imported or applied** in the r4 assembly.
+Its **provider proof is not imported or applied** in the raw consumer assembly.
 The axiom name alone cannot establish that connection.
 
 ## Historical pass evidence recovered
@@ -121,50 +136,63 @@ AHVR hypothesis; an implication's successful audit does not supply its premise.
 
 ## Correct logical statements
 
-Let `H` denote the historical `ArithmeticHilbertVectorResolvent`, `R₁` the
-principal raw estimate, and `S` the historical sharp-reconstruction conclusion.
-The inspected historical source supplies
+Let H denote the historical `ArithmeticHilbertVectorResolvent`, R_hist its
+principal raw estimate and S_hist its sharp-reconstruction conclusion. The
+inspected historical source supplies
 
 \[
-H\Longrightarrow R_1,
-\qquad H\Longrightarrow S.
+H\Longrightarrow R_{\mathrm{hist}},\qquad
+H\Longrightarrow S_{\mathrm{hist}}.
 \]
 
-The r4 zeta-three work pass establishes
+Let R_native and S_native denote the actual propositions consumed by the two
+native routes. Their verified implications are
 
 \[
-R_1\Longrightarrow\operatorname{Irrational}(\zeta(3)),
+R_{\mathrm{native}}\Longrightarrow\operatorname{Irrational}(\zeta(3)),
 \]
 
-and closes its selected wrapper by assuming `R₁` as an axiom. It has not
-implemented a provider application composing `H → R₁` with that receiver.
-It also has not implemented `S → R₁` or a different native `S →` denominator
-bridge. No implication from sharp reconstruction alone to the square-root
-raw estimate is claimed.
-
-## Exact reconnection work
-
-For the historical **full AHVR provider**, import or replay its actual
-`H → R₁` theorem and preserve `H` as an explicit input until its own provider
-is supplied. Replacing that input by an axiom should use the exact historical
-AHVR proposition, with its own stated scope and evidence.
-
-For the historical **sharp-reconstruction conclusion**, use the fixed-test
-cofinal-denominator route already developed in the B-Tier notes. The needed
-bridge is only
+and
 
 \[
-S\Longrightarrow
-\forall N\;\exists n\ge N:\quad
-\psi(n)\le\frac{\log21}{3}n.
+S_{\mathrm{native}}\Longrightarrow
+\bigl(\forall c>1\;\forall N\;\exists n\ge N:\ \psi(n)<cn\bigr)
+\Longrightarrow\operatorname{Irrational}(\zeta(3)).
 \]
 
-Then the existing pointwise LCM identity and bound, the checked Beukers
-theorems, and a cofinal integer-form receiver suffice. Source inspection at
+The raw definitions were matched by source inspection as described above.
+A compiled cross-package input identification and provider application are
+not established merely by that comparison. In particular, this record does
+not silently identify S_hist and S_native across their namespaces and package
+foundations. The new complete sharp pass is evidence for the displayed native
+input and its actual prime statistic.
+
+Each closed wrapper selects its own one input axiom. The two wrappers do not
+assume the conjunction of the raw and sharp inputs. No implication from sharp
+reconstruction to the square-root raw estimate is claimed or needed.
+
+## Remaining historical reconnection work
+
+1. Import or replay the actual historical provider at
+   `03d04eadf1a3f54943ee2020a54492f552deaab7`, retaining its explicit AHVR premise.
+2. Prove the literal identification of the chosen historical conclusion with
+   the selected native input, including its finite prime statistic, moving
+   point, principal correction, test space and zero statistic where relevant.
+3. Apply that identified provider to the already checked native irrationality
+   implication, then run the exact composed theorem and its axiom audit on the
+   assigned native worker.
+4. Recover the historical receipt bytes and source binding before upgrading the
+   historical pass report to independently matched evidence. Supply the AHVR
+   premise before describing the resulting irrationality endpoint as
+   unconditional.
+
+The earlier inspection at
 `attack-on-stokes@6c7874a63b82270440443526f668a5d8ae8522a7` found no completed
-Lean implementation of this sharp-to-cofinal arithmetic bridge. The local
-quadratic-test derivation is B-Tier work, not a native pass.
+native sharp-to-cofinal bridge. That consumer gap was subsequently closed at
+source `c5d486b73fce46949df708ea075482508e9b2119`, with its exact r6 evidence.
+The remaining work above concerns historical provider identity and application,
+not the now-proved native sharp-to-denominator implication.
 
-Neither route may be recorded as completed merely by renaming the current
-raw-estimate axiom. The immutable r4 evidence remains scoped to its exact
-raw-estimate assumption and source commit.
+The original raw soft-A r4 evidence remains scoped to its exact raw assumption.
+The new sharp evidence remains scoped to the existing native sharp assumption.
+Neither is promoted to an unconditional historical AHVR proof.

@@ -90,7 +90,18 @@ parts, Mobius substitution, literal double/triple-integral identity, monomial
 integral evaluation and base mass remain theorem bodies. The broader sequence
 of possible replacements is recorded in [NATIVE_NEXT.md](NATIVE_NEXT.md).
 
-Prepared immutable requests: `zeta3-native-arithmetic-20261206-e08-r1` for
+Prepared immutable requests: `zeta3-native-arithmetic-20261206-e08-r2` for
 `+OddZetaConditional.Zeta3Native.NativeArithmeticWorkCheck:leanArts`, and
-`zeta3-sharp-arithmetic-20261206-e08-r1` for
+`zeta3-sharp-arithmetic-20261206-e08-r2` for
 `+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts`.
+
+## First observed attempt and normalization repair
+
+Both r1 requests at source `c97720ef319ccbe5643e26e4b6066a6d1b235cef`
+finished with build exit 1. The single shared error was a function-level
+factorial product left unapplied in `hasseDeriv_eq_normalized_iterate`.
+The repair binds the actual function equality, changes its applied form to
+`n.factorial • hasseDeriv n p = derivative^[n] p`, and only then simplifies
+scalar multiplication. Public statements and assumptions are unchanged.
+The sharp job also built the changed LinearForm module successfully.
+The r2 requests are pending matching native results.

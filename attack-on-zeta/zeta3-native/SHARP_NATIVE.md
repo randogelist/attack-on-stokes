@@ -12,7 +12,7 @@ request, terminal event and all 40 printed axiom lists.
 
 The current shared Hasse/slice/LCM replacements are a subsequent candidate.
 They require their own full sharp result, requested as
-`zeta3-sharp-arithmetic-20261206-e08-r1`. The sharp analytic spine and its input
+`zeta3-sharp-arithmetic-20261206-e08-r2`. The sharp analytic spine and its input
 boundary are unchanged. See [NATIVE_ARITHMETIC.md](NATIVE_ARITHMETIC.md).
 
 ## The input boundary

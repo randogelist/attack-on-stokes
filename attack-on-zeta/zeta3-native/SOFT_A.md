@@ -1,6 +1,6 @@
 # Zeta-three irrationality from the historical AHVR raw-estimate interface
 
-Current source: **shared native arithmetic cuts prepared; both complete-route checks pending**.
+Current source: **shared native arithmetic Hasse repair prepared; both complete-route checks pending**.
 Last verified principal raw-estimate source: `4a5f574490b6b152e05d5fe4ef937970b5fd3abd`.
 First verified complete native sharp route: `c5d486b73fce46949df708ea075482508e9b2119`.
 This is the selected soft A-Tier extension of the native conditional assembly
@@ -44,8 +44,16 @@ rejects the old binomial-expansion and denominator-power proof edges.
 
 | Prepared request | Complete target |
 | --- | --- |
-| `zeta3-native-arithmetic-20261206-e08-r1` | `+OddZetaConditional.Zeta3Native.NativeArithmeticWorkCheck:leanArts` |
-| `zeta3-sharp-arithmetic-20261206-e08-r1` | `+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts` |
+| `zeta3-native-arithmetic-20261206-e08-r2` | `+OddZetaConditional.Zeta3Native.NativeArithmeticWorkCheck:leanArts` |
+| `zeta3-sharp-arithmetic-20261206-e08-r2` | `+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts` |
+
+The first arithmetic candidate at source
+`c97720ef319ccbe5643e26e4b6066a6d1b235cef` failed both targets at one
+Hasse normalization step: multiplication of functions remained unapplied
+where the polynomial value was expected. The finite-LCM LinearForm replacement
+built successfully in the sharp job. The repair explicitly normalizes the
+applied scalar identity before simplification, without changing any statement.
+Both exact r1 failure records are retained under `evidence/`.
 
 Both requests are assigned to `leaner-e-08`. These shared source replacements
 remain **prepared pending matching native results**; the earlier raw and sharp
