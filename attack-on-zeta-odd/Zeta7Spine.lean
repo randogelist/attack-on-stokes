@@ -11,4 +11,7 @@ import Zeta7Spine.AffineMomentDeterminant
 import Zeta7Spine.NormalizedFiniteBridge
 import Zeta7Spine.NormalizedCofinalBridge
 
+import Zeta7Spine.LagrangeRemainder
+import Zeta7Spine.WeightedVandermonde
+
 /-! Independent source edges for the zeta-seven intermediate admission spine. -/
