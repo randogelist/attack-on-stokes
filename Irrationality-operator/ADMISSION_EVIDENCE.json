@@ -1,0 +1,147 @@
+{
+  "schema": "irrationality-native-work-evidence-v1",
+  "classification": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "provider_observed_revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "lean": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "observations": [
+    {
+      "edge": "E01",
+      "job_id": 146105258682,
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47656865228",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "irrationality-edge-01-8bfc7a79-e05-r1",
+        "runner_name": "Leaner-05",
+        "slot": "05",
+        "source_commit": "8bfc7a791a99c667e939b70f792863290e58a044",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Intermediate.Edge01:leanArts",
+        "utc": "2026-12-06T13:48:47.525725+00:00"
+      },
+      "built_lines": [
+        "⚠ [1866/1866] Built Intermediate.Edge01 (6.0s)"
+      ],
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47656865228/job/146105258682"
+    },
+    {
+      "edge": "E02",
+      "job_id": 146105258374,
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47656868002",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "irrationality-edge-02-8bfc7a79-e05-r1",
+        "runner_name": "Leaner-05",
+        "slot": "05",
+        "source_commit": "8bfc7a791a99c667e939b70f792863290e58a044",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Intermediate.Edge02:leanArts",
+        "utc": "2026-12-06T13:47:02.399713+00:00"
+      },
+      "built_lines": [
+        "⚠ [1864/1864] Built Intermediate.Edge02 (6.1s)"
+      ],
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47656868002/job/146105258374"
+    },
+    {
+      "edge": "E03",
+      "job_id": 146105273721,
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47656871271",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "irrationality-edge-03-8bfc7a79-e05-r1",
+        "runner_name": "Leaner-05",
+        "slot": "05",
+        "source_commit": "8bfc7a791a99c667e939b70f792863290e58a044",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Intermediate.Edge03:leanArts",
+        "utc": "2026-12-06T13:50:33.418406+00:00"
+      },
+      "built_lines": [
+        "✔ [1521/1521] Built Intermediate.Edge03 (3.7s)"
+      ],
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47656871271/job/146105273721"
+    },
+    {
+      "edge": "E04",
+      "job_id": 146105280617,
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47656874420",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "irrationality-edge-04-8bfc7a79-e05-r1",
+        "runner_name": "Leaner-05",
+        "slot": "05",
+        "source_commit": "8bfc7a791a99c667e939b70f792863290e58a044",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Intermediate.Edge04:leanArts",
+        "utc": "2026-12-06T13:52:11.509884+00:00"
+      },
+      "built_lines": [
+        "✔ [1521/1521] Built Intermediate.Edge04 (1.0s)"
+      ],
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47656874420/job/146105280617"
+    },
+    {
+      "edge": "E05",
+      "job_id": 146106924601,
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47657393020",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "irrationality-edge-05-03ff2f3c-e05-r1",
+        "runner_name": "Leaner-05",
+        "slot": "05",
+        "source_commit": "03ff2f3c95acddf26c3b82de532bb0666d6575f8",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Intermediate.Edge05:leanArts",
+        "utc": "2026-12-06T13:52:49.957878+00:00"
+      },
+      "built_lines": [
+        "⚠ [1950/1950] Built Intermediate.Edge05 (2.2s)"
+      ],
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47657393020/job/146106924601"
+    },
+    {
+      "edge": "E06",
+      "job_id": 146106938470,
+      "receipt": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47657397591",
+        "package_dir": "Irrationality-operator",
+        "phase": "build",
+        "request_id": "irrationality-edge-06-03ff2f3c-e05-r1",
+        "runner_name": "Leaner-05",
+        "slot": "05",
+        "source_commit": "03ff2f3c95acddf26c3b82de532bb0666d6575f8",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+Intermediate.Edge06:leanArts",
+        "utc": "2026-12-06T13:53:30.605525+00:00"
+      },
+      "built_lines": [
+        "⚠ [1950/1950] Built Intermediate.Edge06 (3.9s)"
+      ],
+      "evidence_url": "https://github.com/randogelist/test/actions/runs/47657397591/job/146106938470"
+    }
+  ]
+}
