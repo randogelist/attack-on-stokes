@@ -17,11 +17,14 @@
     "request_url": "https://github.com/randogelist/test/blob/b9fae04cc83641e314e7837b671cf4012ca6346b/requests/czo-uniform-w01-42a9af5999d3-r1.json",
     "immutable_publication_acknowledged": true,
     "exact_request_readback": true,
-    "run_id": null,
-    "job_id": null,
-    "job_url": null
+    "run_id": 47695925083,
+    "job_id": 146228828170,
+    "job_url": "https://github.com/randogelist/test/actions/runs/47695925083/job/146228828170",
+    "job_name": "czo-uniform-w01-42a9af5999d3-r1 · leaner-e-01 · +OddZetaConditional.ConjectureZetaOddAxiomInputWorkCheck:leanArts",
+    "observed_job_state": "queued",
+    "request_validation": "success"
   },
-  "observed_state": "SUBMITTED",
+  "observed_state": "QUEUED",
   "native_state": "UNKNOWN",
   "terminal_native_evidence": null,
   "selected_statement": "AttackOnZeta.CONJECTURE_ZETA_ODD → ∀ k : ℕ, 1 ≤ k → Irrational (AttackOnZeta.oddZeta k)",
@@ -58,5 +61,5 @@
     "all_odd_endpoint_required_structural_argument": true,
     "does_not_verify_current_statement": true
   },
-  "evidence_boundary": "Prepared and published source with an acknowledged immutable worker-1 request. No terminal native evidence for this source has yet been observed. A native work-check pass is not final certification or an unconditional irrationality proof."
+  "evidence_boundary": "The immutable request and scheduler job are bound to this exact source, worker, package, and target. The last scheduler observation is queued. Native execution and terminal diagnostics have not been observed. The earlier provider-argument pass does not verify this conjecture-only uniform source. No polling, assistant-local Lean execution, final certification, or unconditional irrationality claim."
 }
