@@ -1,0 +1,406 @@
+IRRATIONALITY-SNIPA | ZETA(7)
+B-TIER DERIVATION
+Endpoint: ZETA7_COFINAL_SMALL_PRIME_BUDGET
+Date: 2026-12-06
+Inspected source: d2a3b2d70e69746d49352e113633c5dc12ce8b18
+Parents:
+  AHVRPNT_ZETA7_SPARSE_POLE_DENSE_ENERGY.txt
+  ZETA7_PADIC_HARMONIC_BLOCK_SEPARATION.txt
+Scope: actual zeta(7) determinant; project goal and provider pin unchanged.
+Evidence: on-paper derivation plus exact rational arithmetic, not a Lean work
+pass, final certification, database admission, or irrationality proof.
+
+0. RESULT AND EXACT REMAINING CONDITION
+
+Retain the actual sparse-pole determinant and its normalization from the
+parent notes. The new results are
+
+  U_var(3/40) <= -40067246863/12441600000 < -161/50,
+
+  limsup_K K^-2 sum_(p>K/5) c_K(p) log p <= 208507/72000.
+
+Here c_K(p) is the EXACT denominator exponent of the monic normalized
+determinant, not a bound for its raw leading coefficient. Define the finite
+integer
+
+  L_small(K) = product_(p<=K/5, p prime) p^c_K(p).
+
+An independently sufficient remaining arithmetic condition is
+
+  liminf_(K->infinity) log L_small(K)/K^2 < 23333/72000.       (OPEN)
+
+A stronger, entirely integer version is
+
+  forall N, exists K>=N: h_K>0 and
+      L_small(K)^15 <= 2^(7 K^2).                           (OPEN)
+
+Either condition implies irrationality of the actual zeta(7), using the
+retained moment identity and determinant energy envelope proved on paper in
+the parent notes. Neither small-prime condition is proved here. The finite
+construction of L_small(K) does not establish that it meets this budget at
+arbitrarily large indices.
+
+1. RETAINED ACTUAL OBJECTS
+
+Put xi=zeta(7), beta=3/40, lambda=37/40, and H=11. For large integer K,
+
+  q_K=product_(H<ell<=floor(sqrt(log K)), ell prime) ell,
+  A_K={a:1<=a<=beta K, q_K divides a},
+  J_K={j:beta K<j<=K, gcd(j,q_K)>1},
+  r_K=6q_K, W(t)=product_(a in A_K)(t+a^2)^r_K,
+  d=deg W, h=|J_K|, D(t)=product_(j in J_K)(t+j^2).
+
+The parent establishes d/K->6beta, h/K->lambda, and d+h-1<=11K/8
+eventually. The actual rational moment functional is
+
+  mu_X(t^e)=(-1)^e B_(2e+2) (2e+7)!/[720(2e+2)!],
+  mu_X(1/(t+j^2))=j^6(X-H_j^(7))+1/(2j)-1/6,
+  H_j^(7)=sum_(v=1)^j v^-7.
+
+At xi its positive integral realization is
+
+  mu_xi(R)=integral_0^infty R(y^2) w7(y)dy,
+  w7(y)=y^7 g^(6)(y)/360, g(y)=1/(exp(2*pi*y)-1).
+
+Define the h by h matrix and polynomial
+
+  G(X)_(i,l)=mu_X(W(t)t^(i+l)/D(t)), 0<=i,l<h,
+  Delta_K(X)=det G(X), Fmon_K=Delta_K/lc(Delta_K),
+  F_K=Delta_K/|lc(Delta_K)|.
+
+For all sufficiently large K, Delta_K(xi)>0, deg Delta_K=h, and
+
+  |lc Delta_K|=product_j j^6 product_(a,j)(j^2-a^2)^r_K.
+
+For a nonzero rational polynomial let gamma_p be the minimum coefficient
+p-valuation, and set
+
+  c_K(p)=-gamma_p(Fmon_K)>=0,
+  L_K=product_p p^c_K(p), Q_K=L_K F_K in Z[X].
+
+Then Q_K(xi)>0 and deg Q_K=h=O(K). Fmon_K and F_K differ only by a sign.
+
+2. NEW MIXED-MINOR VALUATION LEMMA
+
+Fix a macroscopic prime p with K/5<p<=K, and take K sufficiently large.
+The retained sparse selector implies p does not divide j or W(-j^2)
+for every j in J_K. Also p>7 and p^2>2K.
+
+Let z_j=-j^2, V_(i,j)=z_j^i. Monic polynomial division gives exactly
+
+  G(X)=P+V diag(a_j(X)) V^T,
+  P_(i,l)=mu_poly(quo(W(t)t^(i+l),D(t))),
+  a_j(X)=W(z_j)/D'(z_j) * [j^6(X-H_j^(7))+1/(2j)-1/6].
+
+Every polynomial quotient has degree at most d+h-2. The parent Bernoulli
+moment estimate gives coefficient valuations of P at least -e_p, where
+
+  e_p=0 if p>11K/24+1, and e_p=1 otherwise.
+
+Partition the poles into classes C under j congruent to +/-l modulo p.
+For each class write m_C=|C| and t_C=#{j in C:j>p}. The p-unit condition
+and p^2>2K imply
+
+  v_p(D'(z_j))=m_C-1 for j in C,
+  gamma_p(a_j)>=-(m_C-1)-7*1_(j>p).
+
+The second bound uses p^2>K, so H_j^(7) has valuation at least -7 for
+j>p and is integral for j<p. Endpoint corrections are p-integral.
+
+Expand det(P+V diag(a_j) V^T) by selecting a subset S of pole terms.
+If s=|S|, its coefficient is a signed sum of products
+
+  det(P_(I^c,J^c)) det(V_(I,S)) det(V_(J,S)), |I|=|J|=s.
+
+Each generalized Vandermonde minor is divisible OVER Z by
+product_(j<l in S)(z_l-z_j). Indeed it is an alternating polynomial in
+the selected nodes, and division by the Vandermonde has integer
+coefficients. The two minors together therefore have valuation at least
+
+  sum_C s_C(s_C-1), where s_C=|S intersection C|.
+
+The complementary P minor costs at most e_p(h-s). Consequently every
+such term has valuation at least
+
+  -e_p(h-s)-sum_C[s_C(m_C-1)+7 min(s_C,t_C)]
+                +sum_C s_C(s_C-1).
+
+The leading coefficient of Delta_K is a p-unit. Minimizing this lower
+bound, independently in each class, proves
+
+  c_K(p) <= sum_C C_e(m_C,t_C),                            (1)
+
+  C_e(m,t)=e m+max_(0<=s<=m)[s(m-e-s)+7 min(s,t)]
+          =max_(0<=s<=m)[(e+s)(m-s)+7 min(s,t)].
+
+This is a determinant-content bound using all mixed minors. It is not
+an assertion that the full polynomial has the valuation of its leading
+coefficient, and does not assume equality in the bound.
+
+Monotonicity: adding a low or high node keeps every previous s feasible
+and increases its objective by at least e+s>=0. Increasing e also
+increases each objective by (m-s) times the increase in e. Thus replacing
+J_K by all p-units in the integer interval (beta K,K] gives a valid
+upper bound. The zero residue class is excluded throughout this
+enlargement; no sparse-omission error is needed for the comparison.
+
+3. EXACT PRIME-BAND PROFILE
+
+Put x=p/K and parameterize nonzero squared residue classes by
+0<y<x/2. Their full-interval nodes are
+
+  u=y+r x or u=-y+r x, r in Z, beta<u<=1.
+
+Let m(x,y) count these nodes and t(x,y) count those with u>x. Set
+
+  e(x)=1_(x<=11/24),
+  Psi(x)=integral_0^(x/2) C_e(x)(m(x,y),t(x,y))dy.
+
+For x in [1/5,1], finitely many affine boundaries determine these counts.
+Riemann sums over integer residue representatives give, uniformly in
+this fixed interval,
+
+  c_K(p)/K <= Psi(p/K)+O(1/K),
+
+apart from the bounded-width prime interval at 11K/24, whose total
+contribution divided by K^2 tends to zero. The p=2 and zero-residue
+exceptions do not occur in the macroscopic setting. Ordinary PNT then
+gives the following exact integrated upper bounds:
+
+  Prime band         Previous pair bound       New minor bound
+  [K/2,K]            7929/6400                 22453/19200
+  [K/3,K/2]          51857/57600               16859/19200
+  [K/4,K/3]          143369/268800             59707/115200
+  [K/5,K/4]          109981/288000             21129/64000
+  TOTAL              12315529/4032000          208507/72000
+
+The exact improvement is 639137/4032000. The independent whole-class
+rank argument gives the intermediate total 1734187/576000.
+
+For p>K the parent's integrality proof gives c_K(p)=0 eventually.
+Therefore
+
+  limsup_K K^-2 sum_(p>K/5)c_K(p)log p <=208507/72000.      (2)
+
+The accompanying zeta7_collision_profile.py integrates the finite
+piecewise-constant class costs by exact rational trapezoid areas. It
+also reproduces every old band total and checks the rational constants
+below. This arithmetic check does not itself prove (1), the moment
+identities, PNT, or the remaining small-prime condition.
+
+4. EXACT ANALYTIC ENERGY COMPARISON
+
+The parent's energy envelope uses positive measures nu on [0,infinity)
+of mass lambda, with finite first moment, and is
+
+  U_var(beta)=sup_nu [I_square(nu)+integral(V(x)-2*pi*x)dnu]-C_beta,
+  I_square(nu)=integral integral log|x^2-y^2|dnu(x)dnu(y),
+  V(x)=6 integral_0^beta log(x^2+t^2)dt
+             -integral_beta^1 log(x^2+t^2)dt,
+  C_beta=6 integral_0^beta integral_beta^1 log(v^2-u^2)dvdu.
+
+It establishes limsup K^-2 log F_K(xi)<=U_var(beta). Energies equal
+to minus infinity are permitted in this variational definition.
+
+Reflect nu evenly to rho=(nu+reflection(nu))/2 on the real line. Then
+rho has mass lambda, integral |x|drho=integral x dnu, and
+
+  I_square(nu)=2 I_log(rho).
+
+For a probability measure sigma with finite first moment, the p=1
+Ullman equilibrium identity is
+
+  sup_sigma [I_log(sigma)-a integral|x|dsigma]
+       =log(pi/(2a))-3/2.
+
+For reference its maximizing density is
+  h_A(x)=arcosh(A/|x|)/(pi A), |x|<A, A=pi/a.
+It has absolute mean A/pi and logarithmic energy log(A/2)-1/2.
+The variational upper bound, not only the energy of a trial measure,
+is used here. It follows from the equilibrium theorem in the source
+listed below. With sigma=rho/lambda and a=pi/lambda this gives
+
+  sup_nu [I_square(nu)-2*pi integral x dnu]
+       =2lambda^2 log(lambda/2)-3lambda^2.                 (3)
+
+5. RATIONAL BOUNDS FOR THE REMAINING POTENTIAL TERMS
+
+We prove V(x)<-1/100 for all x>=0. Set b=3/40, a=7b=21/40,
+
+  D0(x)=7 atan(b/x)-atan(1/x),
+  W0(x)=a log(x^2+b^2)-log(x^2+1)+2(1-a).
+
+For x>0, direct integration gives V'=2D0 and V=W0+xV'. Also
+
+  D0'(x)=[(1-a)x^2+b^2-a]/[(x^2+b^2)(x^2+1)].
+
+D0 decreases until sqrt((a-b^2)/(1-a)), then increases to zero from
+below; D0(0+)=3pi. It thus has a unique zero x_*, the unique maximum
+of V. Let c=12/25. Since atan z<=z and, for 0<=z<=1,
+atan z<=z-z^3/3+z^5/5, and pi>31/10,
+
+  D0(c)<35/32+12/25-(12/25)^3/3+(12/25)^5/5-31/20
+        =-12528001/1562500000<0.
+
+One elementary proof of the pi bound is
+pi=4(atan(1/2)+atan(1/3))>4(11/24+26/81)=505/162>31/10.
+Hence x_*<c. The exact inequality c^2<(a-b^2)/(1-a) and W0'=-2xD0'
+show that W0 is increasing up to c. Thus
+
+  sup V=W0(x_*)<W0(c).
+
+Using c^2+b^2=9441/40000, c^2+1=769/625, log2>=56/81,
+log(1-u)<=-u, and log z>=2(z-1)/(z+1) for z>=1, we obtain
+
+  W0(c)<= (21/40)(-112/81-559/10000)-144/697+19/20
+        =-89376241/7527600000<-1/100.                    (4)
+
+The bound on log2 follows by integrating 1+t^2<=1/(1-t^2)
+from 0 to 1/3. Continuity covers x=0.
+
+For C_beta, let F(t)=t^2 log(t)/2-3t^2/4, with F(0)=0. Then
+
+  C_beta=6[F(1+b)-F(1-b)-F(2b)]
+        =3[g(b)-4b^2 log(2b)]-18b(1-b),
+  g(b)=(1+b)^2log(1+b)-(1-b)^2log(1-b).
+
+Convexity of u log u gives g'(b)>=2 and g(b)>=2b. Also
+log(20/3)=2log2+log(5/3)>=4/3+1/2=11/6. Therefore
+
+  C_beta>=6b+22b^2-18b(1-b)=-27/40.                     (5)
+
+Combining (3)--(5),
+
+  U_var<=2lambda^2 log(lambda/2)-3lambda^2-lambda/100+27/40.
+
+For a wholly rational certificate, use the three-term inequalities
+
+  log2>=2(1/3+1/81+1/1215)=842/1215,
+  log(1-s)<=-s-s^2/2-s^3/3, s=3/40.
+
+With log(lambda/2)=-log2+log(1-s), exact rational arithmetic gives
+
+  U_var<=-40067246863/12441600000<-161/50.                 (6)
+
+The strict gap in the last comparison is 5294863/12441600000.
+
+6. COFINAL SMALL-PRIME RECEIVER
+
+Write B_K=log L_small(K)/K^2. From (2), (6), and Q_K=L_K F_K,
+
+  limsup of the analytic plus large-prime contribution
+       <=-161/50+208507/72000=-23333/72000.
+
+If liminf B_K<23333/72000, choose a fixed positive margin between
+these numbers. At arbitrarily large K the small-prime bound holds
+with this margin, while the other two upper estimates hold eventually.
+It follows that, along an unbounded sequence,
+
+  0<Q_K(xi)<=exp(-eta K^2)
+
+for some eta>0. If xi=A/B were rational, then
+
+  B^h Q_K(A/B) in Z_(>0),
+
+but its logarithm is at most h log B-eta K^2, which tends to minus
+infinity since h=O(K). This is impossible.
+
+The liminf condition is sufficient: the small-prime estimate is not
+required at every large K. Nor is a limit for B_K assumed.
+
+For the integer version, L_small(K)^15<=2^(7K^2) gives
+B_K<=(7/15)log2. The geometric-series remainder gives
+
+  log2<=56/81+1/540=1123/1620,
+  23333/72000-(7/15)(1123/1620)=1111/1944000>0.
+
+Thus a cofinal supply of those exact integer inequalities is sufficient.
+This is a specific arithmetic target, not a proved supply of witnesses.
+
+7. A CONCRETE FILTER-PRIME CONTENT OBSTRUCTION
+
+The remaining small-prime estimate cannot be inferred merely from the
+large factors in the leading coefficient. There is an exact diagnostic
+at the first filter prime, p=13. Suppose 13 divides q_K, A_K is nonempty,
+and 2d>=7 floor(log_13 K). Every a in A_K is divisible by 13.
+
+For j in J_K divisible by 13, put l_j=D/(t+j^2). The Gram pairing
+of 1 and l_j equals mu_X(W/(t+j^2)). Monic division gives
+
+  W/(t+j^2)=Q_j(t)+W(-j^2)/(t+j^2),
+  Q_j(t)=t^(d-1)+13^2 S_j(t), S_j in Z[t].
+
+Every polynomial moment has 13-valuation at least -1. Further, d=6q_K|A_K|
+is even and divisible by 13, while 12 divides 2d. Von Staudt--Clausen
+therefore gives 13 B_(2d)=-1 mod13. In the moment of t^(d-1), the
+remaining factor (2d+1)...(2d+5)/720 is 1/6 mod13. Including the sign,
+
+  13 mu_poly(t^(d-1))=1/6=11 mod13.
+
+The 13^2 S_j term contributes zero after multiplying by 13. Also
+v_13(W(-j^2))>=2d, so the pole remainder is coefficientwise integral
+under the displayed size condition; its X coefficient has valuation
+at least 2d+6. Consequently, as an identity of polynomials modulo13,
+
+  13 mu_X(W/(t+j^2)) = 11 mod13.                         (7)
+
+In particular this actual Gram pairing has constant coefficient of
+valuation exactly -1, even though its X coefficient has large positive
+valuation. Automatic entrywise cancellation of the filter-prime cost
+is therefore unavailable.
+
+There is a complementary exact description of the leading matrix. For
+any field and monic D of degree h, the pairing
+
+  B_1(f,g)=coeff_(t^(h-1))(fg mod D), deg f,deg g<h,
+
+is perfect. This follows from its anti-triangular monomial matrix with
+ones on the anti-diagonal. The X-coefficient of the original Gram is
+the pairing B_1(f,(-t^3W)g), by the Lagrange coefficient identity.
+At a filter prime p, W=t^d modp; if h_p=#{j in J_K:p divides j},
+the nullity of this leading matrix is therefore exactly
+
+  deg gcd(t^(d+3), D modp)=min(d+3,h_p).                  (8)
+
+For fixed p and sufficiently large K in this construction, it equals h_p.
+Equations (7) and (8) identify a genuine p-adic singular block with a
+nonvanishing polynomial-moment coupling. They do not determine the
+minimum valuation of all determinant coefficients. A Schur-complement,
+Smith-form, or equivalent Gauss-content analysis of that block remains
+necessary to turn this local information into a bound for c_K(p).
+No lower or upper asymptotic for the actual c_K(13) is asserted here.
+
+8. EVIDENCE AND SCOPE
+
+The mixed-minor lemma and the energy comparison are new paper derivations.
+The profile integration and rational comparisons were evaluated exactly
+with Python Fraction arithmetic and independently checked algebraically.
+No Lean, Lake, kernel audit, explicit hashing, CI status observation,
+worker submission, or production admission is part of this batch.
+
+The remaining small-prime condition includes primes dividing q_K and all
+prime-power contributions to c_K(p). Moving factors of the leading
+coefficient into these primes does not prove that condition. Neither a
+finite favorable value nor the present asymptotic upper bounds proves it.
+The construction and the retained parent identities concern the actual
+zeta(7); no standalone irrational generator is substituted for that value.
+
+The present improvements use the retained exact moment arithmetic, ordinary
+PNT, and logarithmic-potential theory. They require no new AHVRPNT, GRH,
+HVR, or irrationality hypothesis. The final closure remains conditional on
+the explicitly displayed small-prime statement.
+
+SOURCES
+
+Parent construction and energy envelope:
+https://github.com/randogelist/attack-on-stokes/blob/d2a3b2d70e69746d49352e113633c5dc12ce8b18/Irrationality-snipa/AHVRPNT_ZETA7_SPARSE_POLE_DENSE_ENERGY.txt
+
+Parent arithmetic and exact normalization:
+https://github.com/randogelist/attack-on-stokes/blob/d2a3b2d70e69746d49352e113633c5dc12ce8b18/Irrationality-snipa/ZETA7_PADIC_HARMONIC_BLOCK_SEPARATION.txt
+
+Ullman equilibrium, normalization, and logarithmic energy:
+Zakhar Kabluchko, Joscha Prochno, Christoph Thaele,
+Intersection of unit balls in classical matrix ensembles,
+arXiv:1804.03466, Section 2.5 and Lemmas 2.4--2.5.
+https://arxiv.org/abs/1804.03466
+https://arxiv.org/pdf/1804.03466
