@@ -34,4 +34,7 @@ globs = [
   "Intermediate.Bridge05",
   "Intermediate.Bridge06",
   "Intermediate.Bridge07",
+  "Intermediate.ConcreteCore",
+  "Intermediate.Edge09",
+  "Intermediate.Edge10",
 ]
