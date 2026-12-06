@@ -1,0 +1,16 @@
+import OddZetaConditional.CanonicalHeightSandwichClosure
+
+set_option autoImplicit false
+
+open AttackOnZeta
+open AttackOnZeta.CanonicalHeightSandwichClosure
+
+#check HeightSandwichCheck
+#check UniformHeightSandwich
+#check crossCheck_iff_heightSandwichCheck
+#check CONJECTURE_ZETA_ODD_IFF_UNIFORM_HEIGHT_SANDWICH
+#check ALL_ODD_ZETA_IRRATIONAL_OF_UNIFORM_HEIGHT_SANDWICH
+
+#print axioms crossCheck_iff_heightSandwichCheck
+#print axioms CONJECTURE_ZETA_ODD_IFF_UNIFORM_HEIGHT_SANDWICH
+#print axioms ALL_ODD_ZETA_IRRATIONAL_OF_UNIFORM_HEIGHT_SANDWICH
