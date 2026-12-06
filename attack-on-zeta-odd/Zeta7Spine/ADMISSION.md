@@ -367,3 +367,71 @@ reviews. It adds no Lean module or native request. The twenty existing
 spine submissions retain their recorded bindings and UNKNOWN execution
 and result states. The full AHVR hypothesis and the unfilled formal
 harmonic-lift provider retain their existing evidence boundaries.
+
+## Arithmetic and spectral content development: paper continuation
+
+The first two arithmetic source notes were published together at
+a560431ebb126f793d98d97e42904cbf6ea8274b and read back exactly before
+the connecting content-frontier note was published. The Bernoulli-jet
+note and the moving note's normalization-sign clarification were then
+published and read back exactly at
+d3131d379be7db444c989df611cfc4b701810b81.
+
+[FILTER_CONTENT_UNIT_SQUARE.md](FILTER_CONTENT_UNIT_SQUARE.md) proves a
+full-functional filter-prime content saving, including the actual harmonic
+poles:
+\[
+\liminf_K\frac{\Gamma_K^{\rm filter}}{K^2}
+\ge \frac{1369}{800}\sum_{p>11}\frac{\log p}{(p-1)^2}>0.
+\]
+It also proves that the certified score of the stated pointwise
+fixed-divisor/monic-basis method is only O(K^2). This method ceiling is not
+an upper bound on the actual determinant content.
+
+[MOVING_PRIME_LOCAL_BASIS_AND_CONTENT.md](MOVING_PRIME_LOCAL_BASIS_AND_CONTENT.md)
+uses the actual affine distribution law and harmonic local pole values to
+cancel the leading collision contribution. The resulting valid hybrid
+profile has integral (333/400+o(1))*log(q_K)+O(1), improving the previous
+407/160 coefficient while retaining a growing upper bound. An exact
+selector count and the standing full-AHVRPNT principal-character consequence
+give the actual raw moving cost
+\[
+R_K^{\rm mov}=(333/400+o(1))K^2\log q_K.
+\]
+The additive expansion also recovers the same C_beta normalization
+constant as the real energy.
+
+[BERNOULLI_JET_RANK_AND_LOEWNER.md](BERNOULLI_JET_RANK_AND_LOEWNER.md)
+derives the exact reduced Cauchy series of the actual Bernoulli moments,
+\[
+\sum_{n\ge0}\overline{p\mu_{\rm poly}(t^n)}Z^{-n-1}
+=-\frac1{6A_p(Z)^6},
+\qquad A_p(Z)=Z^{(p-1)/2}-(-1)^{(p-1)/2}.
+\]
+It constructs an integral-plus-p^{-1}-rank factorization of the polynomial
+quotient block from the reduced denominator of W/(D A_p^6), and gives its
+valid actual mixed-minor consequence with the harmonic diagonal retained.
+This block factorization is not by itself a factorization of the normalized
+spectral matrix.
+
+[PADIC_SPECTRAL_CONTENT_FRONTIER.md](PADIC_SPECTRAL_CONTENT_FRONTIER.md)
+identifies the exact denominator cost with the negative p-adic valuation
+mass of the actual characteristic roots and proves a finite matrix-factor
+certificate. It combines the published arithmetic inputs into the strict
+sufficient frontier
+\[
+\liminf_K\log q_K(1-\eta_K^{\rm rem})<25493/59940.
+\]
+Here eta is the ratio of actual determinant content to actual raw leading
+cost over the remaining filter and moving primes. It is not a probability.
+The displayed strict inequality remains unproved. The full additive raw
+expansion also cancels the real normalization constant C_beta to o(1),
+giving an equivalent signed content formulation without adding a recovery
+estimate.
+
+These are paper derivations with independent mathematical reviews and
+exact source readbacks. No new Lean module or immutable native request
+is added by this continuation. The existing twenty requests retain their
+original bindings and UNKNOWN execution and result states. No negative
+actual witness packet, final certification, or irrationality conclusion
+is claimed.
