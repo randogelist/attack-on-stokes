@@ -100,6 +100,12 @@ and [request-bound observation](calibration/ZETA7_CARRY_NATIVE_WORK_PASS.json).
 Passed integration target: `+OddZetaConditional.Zeta7CarryWitness:leanArts`.
 See [the witness construction and open arithmetic input](calibration/ZETA7_CARRY_WITNESS.md).
 
+The [AHVRPNT and carry-residue analysis](calibration/ZETA7_AHVRPNT_CARRY_BRIDGE.md)
+proves an exact prime congruence and denominator-growth bounds on paper,
+and identifies a sufficient prime-indexed carry target. Its cofinal
+nonvanishing theorem remains open; these new paper lemmas have not been
+added to the passed Lean target.
+
 ## Original conditional receiver
 
 This independent source package does not change the root MMSM project goal.
