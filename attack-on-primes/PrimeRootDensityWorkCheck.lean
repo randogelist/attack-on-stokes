@@ -1,0 +1,19 @@
+import PrimeRootDensity
+
+/-!
+Native work-check target for the exact root/nonroot counting partition,
+the unconditional Chebyshev denominator bound, and the density theorem
+with its still-explicit analytic counting hypothesis.
+-/
+
+#check PrimeSeedAdmissibility.mem_primeNonrootsUpTo
+#check PrimeSeedAdmissibility.rootCount_add_nonrootCount
+#check PrimeSeedAdmissibility.eventually_oddPrimeCount_lower
+#check PrimeSeedAdmissibility.tendsto_loglog_div_log_nat
+#check PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ONE_OF_SIEVE_BOUND
+#check PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ERROR_OF_SIEVE_BOUND
+
+#print axioms PrimeSeedAdmissibility.rootCount_add_nonrootCount
+#print axioms PrimeSeedAdmissibility.eventually_oddPrimeCount_lower
+#print axioms PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ONE_OF_SIEVE_BOUND
+#print axioms PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ERROR_OF_SIEVE_BOUND
