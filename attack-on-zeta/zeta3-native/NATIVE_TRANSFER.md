@@ -70,3 +70,14 @@ The completion marker for this additional cut is
 The same changed Beukers source also feeds the separate sharp-route target.
 No new axiom, placeholder, local Lean execution or final certification is
 part of this source preparation.
+
+## First observed attempt and prepared repair
+
+Request `zeta3-native-transfer-20261206-e08-r1` at source
+`53305836bc92a68b2f8bb0c1341a8a2545462ce8` finished with build exit 1.
+The sole native-target error was the difference between the Pi application
+`(f * w) x` and the explicit pointwise product expected by `norm_mul`.
+The r2 candidate makes that expression explicit before rewriting. Its theorem
+statement and domination argument are unchanged. The additional normalization
+adds one line to the helper count reported at initial preparation.
+The exact failed request remains in its immutable evidence record.

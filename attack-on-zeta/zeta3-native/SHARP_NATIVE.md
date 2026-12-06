@@ -1,9 +1,12 @@
 # Native sharp-AHVRPNT route to zeta-three irrationality
 
 Branch: `main`. Target: soft A-Tier with standard-axiom bridge proofs.
-Current status: **full r1 failed; compact-provider and cosine repairs prepared for r2**.
+Current status: **full r2 failed; fixed-response repairs prepared for r3**.
 The finite-prefix/window component gates completed inside r1; its full endpoint
-did not pass. See evidence/zeta3-sharp-full-20261206-e08-r1.json.
+did not pass. The r2 request subsequently built SharpCosine and exposed the
+fixed-response provider repairs; see the r1 and r2 evidence records. The
+current r3 candidate preserves every provider statement and adds the explicit
+function/AE normalization required by those diagnostics.
 
 ## The input boundary
 

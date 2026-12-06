@@ -30,6 +30,7 @@ theorem integrable_mul_of_ae_norm_le {f : α → ℝ} {C : ℝ}
   apply (hwi.norm.const_mul C).mono'
     (hfm.mul hwi.aemeasurable).aestronglyMeasurable
   exact hbound.mono fun x hx => by
+    change ‖f x * w x‖ ≤ C * ‖w x‖
     rw [norm_mul]
     exact mul_le_mul_of_nonneg_right hx (norm_nonneg _)
 

@@ -113,7 +113,8 @@ private theorem digamma_continuousAt_of_re_pos
           deriv Complex.Gamma w / Complex.Gamma w) z :=
     ha.deriv.continuousAt.div ha.continuousAt
       (Complex.Gamma_ne_zero_of_re_pos hz)
-  simpa only [Complex.digamma_def, logDeriv_apply] using hc
+  change ContinuousAt (fun w : ℂ => deriv Complex.Gamma w / Complex.Gamma w) z
+  exact hc
 
 def correctionPair {q : ℕ}
     (χ : DirichletCharacter ℂ q)
@@ -132,8 +133,14 @@ theorem CORRECTION_PAIR_CONTINUOUS_ON
   have hpoint :
       ContinuousAt
         (fun z : ℝ × ℝ => point z.1 z.2) p := by
-    unfold point
-    fun_prop
+    have he : (fun z : ℝ × ℝ => point z.1 z.2) = fun z : ℝ × ℝ =>
+        (((1 / 2 : ℝ) + z.1 : ℝ) : ℂ) + (z.2 : ℂ) * Complex.I := by
+      funext z
+      apply Complex.ext <;> simp [point, Complex.mul_re, Complex.mul_im]
+    rw [he]
+    exact
+      ((Complex.continuous_ofReal.comp (continuous_const.add continuous_fst)).add
+        ((Complex.continuous_ofReal.comp continuous_snd).mul continuous_const)).continuousAt
   have hspos :
       0 < (point p.1 p.2).re := by
     simp [point]
@@ -164,7 +171,10 @@ theorem CORRECTION_PAIR_CONTINUOUS_ON
         (fun z : ℝ × ℝ =>
           Complex.digamma
             ((point z.1 z.2 + parity) / 2)) p :=
-    (digamma_continuousAt_of_re_pos _ hargpos).comp (x := p) harg
+    ContinuousAt.comp'
+      (f := fun z : ℝ × ℝ => (point z.1 z.2 + parity) / 2)
+      (g := Complex.digamma) (x := p)
+      (digamma_continuousAt_of_re_pos _ hargpos) harg
   unfold correctionPair completionCorrection
   dsimp only
   by_cases hq : q = 1

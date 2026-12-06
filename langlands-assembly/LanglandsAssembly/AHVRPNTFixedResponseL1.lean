@@ -26,8 +26,12 @@ This is finite-cutoff analytic bookkeeping only.
 
 theorem fixedPoint_continuous (b : ℝ) :
     Continuous (fun t : ℝ => point b t) := by
-  unfold point
-  fun_prop
+  have he : (fun t : ℝ => point b t) = fun t : ℝ =>
+      (((1 / 2 : ℝ) + b : ℝ) : ℂ) + (t : ℂ) * Complex.I := by
+    funext t
+    apply Complex.ext <;> simp [point, Complex.mul_re, Complex.mul_im]
+  rw [he]
+  exact continuous_const.add (Complex.continuous_ofReal.mul continuous_const)
 
 theorem fixedPoint_re_pos (b t : ℝ) (hb : 0 < b) :
     0 < (point b t).re := by
@@ -126,7 +130,8 @@ private theorem digamma_continuousAt_of_re_pos
           deriv Complex.Gamma w / Complex.Gamma w) z :=
     ha.deriv.continuousAt.div ha.continuousAt
       (Complex.Gamma_ne_zero_of_re_pos hz)
-  simpa only [Complex.digamma_def, logDeriv_apply] using hc
+  change ContinuousAt (fun w : ℂ => deriv Complex.Gamma w / Complex.Gamma w) z
+  exact hc
 
 private theorem completionCorrection_fixed_continuous
     {q : ℕ} (χ : DirichletCharacter ℂ q)
@@ -153,9 +158,10 @@ private theorem completionCorrection_fixed_continuous
         Complex.div_ofReal_re, Complex.add_re]
       have hs := fixedPoint_re_pos b t hb
       positivity
-    exact
-      (digamma_continuousAt_of_re_pos _ hpos).comp
-        ha.continuousAt
+    exact ContinuousAt.comp'
+      (f := fun u : ℝ => (point b u + parity) / 2)
+      (g := Complex.digamma) (x := t)
+      (digamma_continuousAt_of_re_pos _ hpos) ha.continuousAt
   have hi :
       Continuous (fun t => (point b t)⁻¹) :=
     (fixedPoint_continuous b).inv₀ (fun t h => by
@@ -189,8 +195,7 @@ def fixedResponseIntegrable
     (T b : ℝ) (hb : 0 < b) (n : ℕ) :
     Integrable (fixedResponse χ (n + 1) b)
       (volume.restrict (Icc (-T) T)) :=
-  (FIXED_RESPONSE_CONTINUOUS χ (n + 1) (by omega) b hb).
-    continuousOn.integrableOn_Icc
+  ((FIXED_RESPONSE_CONTINUOUS χ (n + 1) (by omega) b hb).continuousOn.integrableOn_Icc).integrable
 
 /-- Successor-indexed compact-height L1 fixed response. -/
 def fixedResponseL1
@@ -213,28 +218,15 @@ theorem norm_fixedResponseL1_sub
             fixedResponse χ (m + 1) b t) T := by
   unfold fixedResponseL1 localL1
   rw [L1.norm_eq_integral_norm]
-  calc
-    (∫ t,
-        ‖(fixedResponseIntegrable χ T b hb n).toL1
-              (fixedResponse χ (n + 1) b) t -
-          (fixedResponseIntegrable χ T b hb m).toL1
-              (fixedResponse χ (m + 1) b) t‖
-        ∂volume.restrict (Icc (-T) T))
-        =
-      ∫ t,
-        ‖fixedResponse χ (n + 1) b t -
-          fixedResponse χ (m + 1) b t‖
-        ∂volume.restrict (Icc (-T) T) := by
-          apply integral_congr_ae
-          filter_upwards
-            [(fixedResponseIntegrable χ T b hb n).coeFn_toL1,
-             (fixedResponseIntegrable χ T b hb m).coeFn_toL1]
-            with t hn hm
-          rw [hn, hm]
-    _ = ∫ t in Icc (-T) T,
-        |fixedResponse χ (n + 1) b t -
-          fixedResponse χ (m + 1) b t| := by
-          simp only [Real.norm_eq_abs]
+  apply integral_congr_ae
+  filter_upwards
+    [Lp.coeFn_sub
+      ((fixedResponseIntegrable χ T b hb n).toL1 (fixedResponse χ (n + 1) b))
+      ((fixedResponseIntegrable χ T b hb m).toL1 (fixedResponse χ (m + 1) b)),
+     (fixedResponseIntegrable χ T b hb n).coeFn_toL1,
+     (fixedResponseIntegrable χ T b hb m).coeFn_toL1]
+    with t hsub hn hm
+  simp only [hsub, Pi.sub_apply, hn, hm, Real.norm_eq_abs]
 
 end AHVRPNTFixedResponseL1
 end LanglandsAssembly

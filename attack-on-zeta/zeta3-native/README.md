@@ -1,6 +1,6 @@
 # Native zeta-three assembly
 
-Current source: **native transfer-integrability and compact sharp-provider revision prepared; fresh checks pending**.
+Current source: **native transfer and fixed-response repairs prepared; fresh checks pending**.
 Last verified principal raw-estimate soft A-Tier source:
 `246379355f0059a0a0eb70da4a0f34bb32faec7c`.
 Target: A-Tier, soft, with `SoftA.AHVRPNT` selecting the principal raw estimate.
@@ -22,7 +22,7 @@ provider has an explicit AHVR premise. The current axiom assumes the
 component's conclusion and is not the historical sharp-reconstruction
 capstone's exact statement or a native application of that theorem.
 
-## Current stage: native transfer integrability and compact sharp provider
+## Current stage: native transfer and fixed-response repairs
 
 [NATIVE_TRANSFER.md](NATIVE_TRANSFER.md) records three additional replacements:
 `integrableOn_JJ1`, `integrableOn_JJ2` and `integrableOn_JJ3` now use one native
@@ -47,12 +47,26 @@ principal-error theorem. The sharp consumer's gate rejects the removed
 incidental GRH-core declaration. SharpCutoffClosure's own native project
 imports remain intact.
 
+The source533 native-transfer r1 and sharp-full r2 requests both failed on
+pointwise multiplication normalization in the new generic multiplier proof.
+The sharp request also reached the isolated FixedResponseL1 provider and
+reported five concrete continuity/function/AE-representative errors. The
+SharpCosine module built successfully. Exact records are retained in
+`evidence/zeta3-native-transfer-20261206-e08-r1.json` and
+`evidence/zeta3-sharp-full-20261206-e08-r2.json`.
+
+The next source makes Pi multiplication explicit, uses literal complex
+continuity/function identities and explicit composition parameters, and
+supplies the actual AE identity for subtraction of L1 representatives.
+All 11 fixed-response and 13 compact-provider public signatures are preserved.
+No new proof boundary or axiom is added in this repair batch.
+
 The next immutable worker08 requests are:
 
 | Request | Target |
 | --- | --- |
-| `zeta3-native-transfer-20261206-e08-r1` | `+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts` |
-| `zeta3-sharp-full-20261206-e08-r2` | `+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts` |
+| `zeta3-native-transfer-20261206-e08-r2` | `+OddZetaConditional.Zeta3Native.NativeWorkCheck:leanArts` |
+| `zeta3-sharp-full-20261206-e08-r3` | `+OddZetaConditional.Zeta3Native.SharpSoftAWorkCheck:leanArts` |
 
 Both revised routes remain **prepared pending matching native results**.
 The exact sharp hypothesis, complete mathematical spine and separate
