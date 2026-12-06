@@ -1,6 +1,6 @@
 {
-  "schema": "frontdoor-a-tier-certification-candidate-v1",
-  "classification": "STRICT_A_TIER_CANDIDATE_PENDING_PROVIDER_RUNTIME",
+  "schema": "frontdoor-a-tier-certification-candidate-v2",
+  "classification": "STRICT_A_TIER_CANDIDATE_NATIVE_MIRROR_READY_PENDING_PROVIDER_RUNTIME",
   "repository": "randogelist/attack-on-stokes",
   "working_branch": "main",
   "frozen_source_commit": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
@@ -42,9 +42,36 @@
       "request": "frontdoor-dual-certification-workcheck-20261206-r1-e09",
       "test_commit": "4f1dbb58c1fa23e7c5961e1d119736b5730febba",
       "run": 47704874514,
-      "result": "QUEUED",
-      "exit_code": null
+      "job": 146257064498,
+      "result": "PASS",
+      "exit_code": 0,
+      "terminal_phase": "restored"
     }
+  },
+  "native_mirror_import": {
+    "result": "PASS",
+    "worker": "leaner-e-05",
+    "request": "frontdoor-native-mirror-20261206-r1-e05",
+    "test_commit": "92620b99a989309c7dc98dd39d97e0f3c57dc934",
+    "run": 47707435272,
+    "job": 146265160994,
+    "source_commit": "0ccf9f5b1a18d5a4b221d79dff5b31f9f96490e6",
+    "compiled_library_symlinked": true,
+    "original_project_library_removed_from_lean_path": true,
+    "proof_sources_hidden": ["Frontdoor.lean", "Frontdoor/", "Intermediate/"],
+    "consumer_module": "MirrorConsumer",
+    "endpoints": [
+      {
+        "name": "NumberTheory.Frontdoor.frontdoor_native",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      },
+      {
+        "name": "NumberTheory.Frontdoor.native_hausdorffMeasure_critical",
+        "axioms": ["propext", "Classical.choice", "Quot.sound"]
+      }
+    ],
+    "research_axioms_absent": true,
+    "sorryAx_absent": true
   },
   "strict_publication_plan": {
     "destination_branch": "main_unconditional",
@@ -55,7 +82,6 @@
   "remaining_gates": [
     "authenticated trusted-coordinator assignment",
     "registered exclusive E-backed WSL Leaner lease",
-    "matching terminal compiler_2 PASS",
     "atomic success_lock for the same registered attempt and source",
     "verified native E final certificate",
     "intact native E binary package",
@@ -66,7 +92,7 @@
   ],
   "blocking_obstruction": {
     "kind": "PROVIDER_RUNTIME_UNIMPLEMENTED",
-    "detail": "The pinned provider records the production coordinator as unimplemented, deployment unverified, admission disabled, and registered workers absent. The available unified CI route produces native work-pass evidence only and cannot legally manufacture success_lock, final certification, database admission, or signed terminal publication.",
+    "detail": "Native dependency attachment through a source-free compiled-library mirror is now demonstrated. The remaining obstruction is the pinned provider's absent production coordinator and admission runtime: deployment is unverified, admission is disabled, and registered workers are absent. The available unified CI route cannot create success_lock, final certification, database admission, or a signed terminal publication receipt.",
     "local_fallback": false,
     "github_ci_promotion": false
   },
