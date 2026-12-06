@@ -111,7 +111,9 @@ theorem momentIntegrand_pos (J : ℕ) (t : ℝ) (ht : 0 < t) :
 
 theorem momentIntegrand_integrable (J : ℕ) :
     Integrable (momentIntegrand J) positiveMeasure := by
-  simpa only [momentIntegrand, mul_assoc] using
+  change Integrable (fun t => (64 / 63 : ℝ) * etaKernel t * attenuation t ^ J)
+    positiveMeasure
+  simpa only [mul_assoc] using
     (bareMoment_integrable J).const_mul (64 / 63 : ℝ)
 
 /-- Recover the finite partial kernel without using its private proof. -/
@@ -122,6 +124,7 @@ theorem partialKernel_integrable (J : ℕ) :
   have h := partialKernel_remainder J t ht
   change etaKernel t - partialKernel J t =
     etaKernel t * attenuation t ^ J at h
+  change etaKernel t - etaKernel t * attenuation t ^ J = partialKernel J t
   linarith only [h]
 
 theorem bareMoment_integral (J : ℕ) :

@@ -22,6 +22,12 @@ namespace AttackOnZeta.Zeta7EulerHankel
 /-- At degree zero the determinant pencil is the Euler scalar itself. -/
 @[simp] theorem pencilDet_zero_degree (J : ℕ) (X : ℚ) :
     pencilDet J 0 X = X - eulerLower J := by
+  letI : Subsingleton (Fin (0 + 1)) := ⟨by
+    intro a b
+    apply Fin.ext
+    have ha := a.isLt
+    have hb := b.isLt
+    omega⟩
   unfold pencilDet
   rw [Matrix.det_eq_elem_of_subsingleton (pencil J 0 X) 0]
   simp [pencil]
