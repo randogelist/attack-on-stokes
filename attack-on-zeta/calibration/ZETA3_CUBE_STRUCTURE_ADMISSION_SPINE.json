@@ -1,0 +1,125 @@
+{
+  "schema": "zeta3-cube-structure-intermediate-admission-spine-v1",
+  "branch": "main",
+  "tier": "B-Tier",
+  "date": "2026-12-06",
+  "continuation_of": "ZETA3_ASYMPTOTIC_ADMISSION_SPINE.json",
+  "goal": "Independent unconditional irrationality proof for actual zeta(3)",
+  "workers": [
+    "leaner-e-03",
+    "leaner-e-04"
+  ],
+  "workflow_provider_observation": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "mode": "ORDINARY_NATIVE_WORK_CHECK_NOT_PRODUCTION_DUAL_ADMISSION",
+  "order": [
+    "EDGES_E5_E6_E7_E8",
+    "OBSERVE_BOTH_EDGE_PASSES",
+    "CONSTRUCT_BRIDGES_B6_B7",
+    "DUAL_BRIDGE_SUBMISSION",
+    "OBSERVE_BOTH_BRIDGE_PASSES",
+    "CONSTRUCT_BRIDGE_B8"
+  ],
+  "edges": [
+    {
+      "id": "E5",
+      "module": "OddZetaConditional.Zeta3EulerOperatorEdge",
+      "output": "Polynomial Euler operator, monomial action and cubic differential expansion",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "source": "46c70e63b5b64216d3df87755665e918dc6c3031",
+      "receipt": "ZETA3_CUBE_STRUCTURE_EDGES_DUAL_NATIVE_PASS.json"
+    },
+    {
+      "id": "E6",
+      "module": "OddZetaConditional.Zeta3ReciprocalMomentEdge",
+      "output": "Rational reciprocal moments, linearity, shifts and monomial uniqueness",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "source": "46c70e63b5b64216d3df87755665e918dc6c3031",
+      "receipt": "ZETA3_CUBE_STRUCTURE_EDGES_DUAL_NATIVE_PASS.json"
+    },
+    {
+      "id": "E7",
+      "module": "OddZetaConditional.Zeta3ShiftedBetaOptimizerEdge",
+      "output": "Explicit normalized shifted beta optimizer with exact row equations",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "source": "46c70e63b5b64216d3df87755665e918dc6c3031",
+      "receipt": "ZETA3_CUBE_STRUCTURE_EDGES_DUAL_NATIVE_PASS.json"
+    },
+    {
+      "id": "E8",
+      "module": "OddZetaConditional.Zeta3ShiftedComparisonEdge",
+      "output": "Positive comparison remainder and finite telescoping upper bound",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "source": "46c70e63b5b64216d3df87755665e918dc6c3031",
+      "receipt": "ZETA3_CUBE_STRUCTURE_EDGES_DUAL_NATIVE_PASS.json"
+    }
+  ],
+  "bridges": [
+    {
+      "id": "B6",
+      "module": "OddZetaConditional.Zeta3EulerMomentBridge",
+      "prerequisites": [
+        "E5",
+        "E6",
+        "Existing Zeta3AnnihilatorExistence"
+      ],
+      "output": "Full moment ladder, cubic resolvent characterization and actual annihilator inhomogeneous equation",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "source": "27cc8a46ca221e8a2264b669e6b19f20bec719fc",
+      "scheduler_commit": "02e991aeb4e1c93ab3ed252ff7a2fb6422bb790d",
+      "requests": [
+        "zeta3-cube-bridges-27cc8a46-e03-r2",
+        "zeta3-cube-bridges-27cc8a46-e04-r2"
+      ],
+      "signal": "!=!",
+      "receipt": "ZETA3_CUBE_STRUCTURE_BRIDGES_DUAL_NATIVE_PASS.json"
+    },
+    {
+      "id": "B7",
+      "module": "OddZetaConditional.Zeta3RefinedEnclosureBridge",
+      "prerequisites": [
+        "E7",
+        "E8",
+        "Existing moment series, actual quadratic minimum and lower enclosure"
+      ],
+      "output": "Strict refined original-family interval, exact width and midpoint error bound",
+      "status": "DUAL_NATIVE_WORK_PASS",
+      "source": "27cc8a46ca221e8a2264b669e6b19f20bec719fc",
+      "scheduler_commit": "02e991aeb4e1c93ab3ed252ff7a2fb6422bb790d",
+      "requests": [
+        "zeta3-cube-bridges-27cc8a46-e03-r2",
+        "zeta3-cube-bridges-27cc8a46-e04-r2"
+      ],
+      "signal": "!=!",
+      "receipt": "ZETA3_CUBE_STRUCTURE_BRIDGES_DUAL_NATIVE_PASS.json"
+    },
+    {
+      "id": "B8",
+      "module": "OddZetaConditional.Zeta3RefinedRichardsonBridge",
+      "prerequisites": [
+        "B7",
+        "Existing Zeta3RichardsonBridge.richardson"
+      ],
+      "output": "Positive uncorrected Richardson error below4/(15*n^5) and denominator divisibility",
+      "status": "PREPARED_SOURCE_NATIVE_RESULT_UNOBSERVED",
+      "signal": null
+    }
+  ],
+  "paper_alternative": {
+    "document": "ZETA3_PAIRED_MOMENT_ARITHMETIC_ROUTE.md",
+    "status": "COMPLETE_PAPER_ARGUMENT_WITH_STANDARD_ANALYTIC_AND_PNT_INPUTS",
+    "family": "Q_(r,3r), degree 4r, paired polynomial readout",
+    "structural_classification": "Exact specialization of classical Beukers/Rhin-Viola integral family",
+    "native_acceptance": false,
+    "original_determinant_family_identification": false
+  },
+  "frontier": {
+    "id": "ORIGINAL_FAMILY_COFINAL_ARITHMETIC",
+    "status": "OPEN_NO_PROOF_NO_SIGNAL",
+    "assessment": "ZETA3_GLOBAL_ARITHMETIC_GAP.md"
+  },
+  "independent_unconditional_irrationality_closed": false,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "paper_consequences": "ZETA3_REFINED_ASYMPTOTIC_CONSEQUENCES.md"
+}

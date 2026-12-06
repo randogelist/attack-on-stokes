@@ -42,12 +42,30 @@ were observed. B6 and B7 are constructed after that gate.
 
 | Bridge | Previously existing prerequisites | Intended conclusion | Current evidence |
 |---|---|---|---|
-| B6 | E5 + E6 + existing canonical annihilator | Euler moment ladder, cubic endpoint identity, uniqueness, and an inhomogeneous equation for the actual annihilator | PREPARED and independently reviewed; native result pending |
-| B7 | E7 + E8 + existing moment-series/minimum/lower bound | Strict refined actual-root enclosure, exact interval width, and midpoint error bound | PREPARED and independently reviewed; native result pending |
+| B6 | E5 + E6 + existing canonical annihilator | Euler moment ladder, cubic endpoint identity, uniqueness, and an inhomogeneous equation for the actual annihilator | DUAL_NATIVE_WORK_PASS; `!=!` |
+| B7 | E7 + E8 + existing moment-series/minimum/lower bound | Strict refined actual-root enclosure, exact interval width, and midpoint error bound | DUAL_NATIVE_WORK_PASS; `!=!` |
 
 Joint bridge target: `+OddZetaConditional.Zeta3CubeStructureBridgesWorkCheck:leanArts`.
 The two WorkChecks request eighteen exact theorem signatures and axiom reports.
-No new built-bridge signal has been emitted at this source-preparation stage.
+Both bridges have matching work passes at source
+`27cc8a46ca221e8a2264b669e6b19f20bec719fc`, run `47665871748`, attempt 1.
+
+| Worker | Job | Terminal native result |
+|---|---|---|
+| E3 | [146133646974](https://github.com/randogelist/test/actions/runs/47665871748/job/146133646974) | build exit 0 |
+| E4 | [146133646901](https://github.com/randogelist/test/actions/runs/47665871748/job/146133646901) | build exit 0 |
+
+B6 and its WorkCheck were newly built in the first round, producing eleven
+standard-axiom reports on each worker. The joint first round failed only at
+B7's final midpoint normalization. After the exact algebraic repair, the
+second round newly built B7 and its WorkCheck, produced seven standard-axiom
+reports on each worker, and passed the joint target while reusing unchanged
+B6. No joint pass was claimed for the failed round. The complete bindings,
+repair, and inherited module evidence are retained in
+[ZETA3_CUBE_STRUCTURE_BRIDGES_DUAL_NATIVE_PASS.json](ZETA3_CUBE_STRUCTURE_BRIDGES_DUAL_NATIVE_PASS.json).
+
+These are intermediate native work passes. The markers belong to these
+named bridges and do not close the independent irrationality target.
 
 ```mermaid
 flowchart TD
@@ -59,7 +77,7 @@ flowchart TD
 
 ### The cube-specific identity
 
-The connection to be checked is
+The checked connection is
 
 \[
 L_{s+1}(\mathcal E p)=L_s(p),\qquad
@@ -72,7 +90,7 @@ interface for the full cube-moment sequence; it is not itself a new
 denominator theorem.
 
 For the canonical annihilator p_n and j<n, the existing equations give
-p_n(1)=1 and L_3(X^j*p_n)=0. The proposed bridge therefore yields
+p_n(1)=1 and L_3(X^j*p_n)=0. The accepted bridge therefore yields
 
 \[
 L_3\bigl(\mathcal E^3(X^jp_n)-X^jp_n\bigr)=1.
@@ -103,8 +121,31 @@ The elementary midpoint consequence is
 \]
 
 The midpoint error need not be nonzero. An error bound alone is not an
-irrationality witness. Native coverage is determined by the eventual
-bridge receipt, not by the equations in this explanatory note.
+irrationality witness. The strict enclosure, exact width, and midpoint estimate are all covered
+by the exact B7 receipt above.
+
+## Continuing after the bridge gate
+
+B8 was prepared only after both B7 work passes. It joins the
+accepted refined enclosure to the already existing Richardson readout
+
+\[
+R_n=\frac{16r_{2n}-r_n}{15}.
+\]
+
+The independently reviewed paper derivation proves
+
+\[
+0<\zeta(3)-R_n<\frac4{15n^5},\qquad
+\operatorname{den}(R_n)\mid15\operatorname{lcm}
+ (\operatorname{den}(r_n),\operatorname{den}(r_{2n})).
+\]
+
+B8 has no native acceptance or built marker yet. The
+[refined asymptotic consequences](ZETA3_REFINED_ASYMPTOTIC_CONSEQUENCES.md)
+also give the next-coefficient band [-6,-4], exact positive adjacent-gap
+bounds of order n^(-5), and a counterexample to inferring a single next
+coefficient or adjacent-gap constant from this enclosure alone.
 
 ## A complete alternative on paper
 

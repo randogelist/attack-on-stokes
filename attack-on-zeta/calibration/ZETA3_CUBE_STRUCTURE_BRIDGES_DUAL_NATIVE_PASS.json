@@ -1,0 +1,474 @@
+{
+  "schema": "zeta3-cube-structure-bridges-dual-native-pass-v1",
+  "classification": "DUAL_NATIVE_INTERMEDIATE_BRIDGE_WORK_PASS",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_commit": "27cc8a46ca221e8a2264b669e6b19f20bec719fc",
+  "scheduler_commit": "02e991aeb4e1c93ab3ed252ff7a2fb6422bb790d",
+  "package": "attack-on-zeta",
+  "target": "+OddZetaConditional.Zeta3CubeStructureBridgesWorkCheck:leanArts",
+  "run_id": 47665871748,
+  "attempt": 1,
+  "lean": "leanprover/lean4:v4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "prerequisite_edges": {
+    "receipt": "ZETA3_CUBE_STRUCTURE_EDGES_DUAL_NATIVE_PASS.json",
+    "source": "46c70e63b5b64216d3df87755665e918dc6c3031",
+    "constructed_only_after_both_edge_passes": true
+  },
+  "observations": [
+    {
+      "slot": "03",
+      "job_id": 146133646974,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47665871748",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-cube-bridges-27cc8a46-e03-r2",
+        "runner_name": "Leaner-03",
+        "slot": "03",
+        "source_commit": "27cc8a46ca221e8a2264b669e6b19f20bec719fc",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3CubeStructureBridgesWorkCheck:leanArts",
+        "utc": "2026-12-06T15:17:27.567055+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedEnclosureBridge.upper_product_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedEnclosureBridge.actualMoment_split",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedEnclosureBridge.shiftTwo_lt_shiftedBeta",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedEnclosureBridge.shifted_optimizer_energy",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedEnclosureBridge.zeta3_error_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedEnclosureBridge.refined_interval_width",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedEnclosureBridge.midpoint_error_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "\u26a0 [3697/3699] Built OddZetaConditional.Zeta3RefinedEnclosureBridge (10s)",
+        "\u2139 [3698/3699] Built OddZetaConditional.Zeta3RefinedEnclosureBridgeWorkCheck (2.3s)",
+        "\u2714 [3699/3699] Built OddZetaConditional.Zeta3CubeStructureBridgesWorkCheck (1.9s)"
+      ],
+      "unchanged_euler_module_evidence": {
+        "source_commit": "2e9bb5baf4a7b4026da76c8748201d9e34e42a66",
+        "run_id": 47665520493,
+        "job_id": 146132523932,
+        "built": [
+          "\u26a0 [3697/3699] Built OddZetaConditional.Zeta3EulerMomentBridge (39s)",
+          "\u2139 [3698/3699] Built OddZetaConditional.Zeta3EulerMomentBridgeWorkCheck (3.6s)"
+        ],
+        "axiom_diagnostics": [
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.moment_euler",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.moment_euler_iterate",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.moment_euler_iterate_eval_one",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.cubic_resolvent",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.cubic_resolvent_unique",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.moment_cubic_differential",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.annihilatorPolynomial_eval_one",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.shifted_annihilator_eval_one",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.annihilatorPolynomial_annihilates",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.annihilator_inhomogeneous",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.annihilator_differential",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "source_content_unchanged_in_successful_source": true,
+        "native_reuse_in_successful_joint_target": true
+      }
+    },
+    {
+      "slot": "04",
+      "job_id": 146133646901,
+      "terminal": {
+        "event": "finished",
+        "exit_code": 0,
+        "github_run_attempt": "1",
+        "github_run_id": "47665871748",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-cube-bridges-27cc8a46-e04-r2",
+        "runner_name": "Leaner-04",
+        "slot": "04",
+        "source_commit": "27cc8a46ca221e8a2264b669e6b19f20bec719fc",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3CubeStructureBridgesWorkCheck:leanArts",
+        "utc": "2026-12-06T15:17:28.040985+00:00"
+      },
+      "axiom_diagnostics": [
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedEnclosureBridge.upper_product_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedEnclosureBridge.actualMoment_split",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedEnclosureBridge.shiftTwo_lt_shiftedBeta",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedEnclosureBridge.shifted_optimizer_energy",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedEnclosureBridge.zeta3_error_bounds",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedEnclosureBridge.refined_interval_width",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "AttackOnZeta.Zeta3RefinedEnclosureBridge.midpoint_error_bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "built": [
+        "\u26a0 [3697/3699] Built OddZetaConditional.Zeta3RefinedEnclosureBridge (10s)",
+        "\u2139 [3698/3699] Built OddZetaConditional.Zeta3RefinedEnclosureBridgeWorkCheck (2.4s)",
+        "\u2714 [3699/3699] Built OddZetaConditional.Zeta3CubeStructureBridgesWorkCheck (2.1s)"
+      ],
+      "unchanged_euler_module_evidence": {
+        "source_commit": "2e9bb5baf4a7b4026da76c8748201d9e34e42a66",
+        "run_id": 47665520493,
+        "job_id": 146132523926,
+        "built": [
+          "\u26a0 [3697/3699] Built OddZetaConditional.Zeta3EulerMomentBridge (40s)",
+          "\u2139 [3698/3699] Built OddZetaConditional.Zeta3EulerMomentBridgeWorkCheck (3.8s)"
+        ],
+        "axiom_diagnostics": [
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.moment_euler",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.moment_euler_iterate",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.moment_euler_iterate_eval_one",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.cubic_resolvent",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.cubic_resolvent_unique",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.moment_cubic_differential",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.annihilatorPolynomial_eval_one",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.shifted_annihilator_eval_one",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.annihilatorPolynomial_annihilates",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.annihilator_inhomogeneous",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "AttackOnZeta.Zeta3EulerMomentBridge.annihilator_differential",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "source_content_unchanged_in_successful_source": true,
+        "native_reuse_in_successful_joint_target": true
+      }
+    }
+  ],
+  "bridges": [
+    {
+      "id": "B6",
+      "module": "OddZetaConditional.Zeta3EulerMomentBridge",
+      "prerequisites": [
+        "E5",
+        "E6",
+        "Existing canonical annihilator"
+      ],
+      "declarations": [
+        "AttackOnZeta.Zeta3EulerMomentBridge.moment_euler",
+        "AttackOnZeta.Zeta3EulerMomentBridge.moment_euler_iterate",
+        "AttackOnZeta.Zeta3EulerMomentBridge.moment_euler_iterate_eval_one",
+        "AttackOnZeta.Zeta3EulerMomentBridge.cubic_resolvent",
+        "AttackOnZeta.Zeta3EulerMomentBridge.cubic_resolvent_unique",
+        "AttackOnZeta.Zeta3EulerMomentBridge.moment_cubic_differential",
+        "AttackOnZeta.Zeta3EulerMomentBridge.annihilatorPolynomial_eval_one",
+        "AttackOnZeta.Zeta3EulerMomentBridge.shifted_annihilator_eval_one",
+        "AttackOnZeta.Zeta3EulerMomentBridge.annihilatorPolynomial_annihilates",
+        "AttackOnZeta.Zeta3EulerMomentBridge.annihilator_inhomogeneous",
+        "AttackOnZeta.Zeta3EulerMomentBridge.annihilator_differential"
+      ],
+      "signal": "!=!"
+    },
+    {
+      "id": "B7",
+      "module": "OddZetaConditional.Zeta3RefinedEnclosureBridge",
+      "prerequisites": [
+        "E7",
+        "E8",
+        "Existing actual moment series and minimum"
+      ],
+      "declarations": [
+        "AttackOnZeta.Zeta3RefinedEnclosureBridge.upper_product_bound",
+        "AttackOnZeta.Zeta3RefinedEnclosureBridge.actualMoment_split",
+        "AttackOnZeta.Zeta3RefinedEnclosureBridge.shiftTwo_lt_shiftedBeta",
+        "AttackOnZeta.Zeta3RefinedEnclosureBridge.shifted_optimizer_energy",
+        "AttackOnZeta.Zeta3RefinedEnclosureBridge.zeta3_error_bounds",
+        "AttackOnZeta.Zeta3RefinedEnclosureBridge.refined_interval_width",
+        "AttackOnZeta.Zeta3RefinedEnclosureBridge.midpoint_error_bound"
+      ],
+      "signal": "!=!"
+    }
+  ],
+  "round_one": {
+    "source": "2e9bb5baf4a7b4026da76c8748201d9e34e42a66",
+    "scheduler": "78ef1a5851bab9747be8093f8ea823ce43b8bcb5",
+    "run_id": 47665520493,
+    "terminals": [
+      {
+        "event": "finished",
+        "exit_code": 1,
+        "github_run_attempt": "1",
+        "github_run_id": "47665520493",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-cube-bridges-2e9bb5ba-e03-r1",
+        "runner_name": "Leaner-03",
+        "slot": "03",
+        "source_commit": "2e9bb5baf4a7b4026da76c8748201d9e34e42a66",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3CubeStructureBridgesWorkCheck:leanArts",
+        "utc": "2026-12-06T15:14:33.716879+00:00"
+      },
+      {
+        "event": "finished",
+        "exit_code": 1,
+        "github_run_attempt": "1",
+        "github_run_id": "47665520493",
+        "package_dir": "attack-on-zeta",
+        "phase": "build",
+        "request_id": "zeta3-cube-bridges-2e9bb5ba-e04-r1",
+        "runner_name": "Leaner-04",
+        "slot": "04",
+        "source_commit": "2e9bb5baf4a7b4026da76c8748201d9e34e42a66",
+        "source_repo": "randogelist/attack-on-stokes",
+        "target": "+OddZetaConditional.Zeta3CubeStructureBridgesWorkCheck:leanArts",
+        "utc": "2026-12-06T15:14:33.973784+00:00"
+      }
+    ],
+    "diagnostic": "Both workers built B6 and its WorkCheck; B7 midpoint linarith needed 2/D=2*(1/D) normalized. No joint pass was claimed for round one.",
+    "repair": "Explicit htwo identity, followed by rw [htwo] at hw; no theorem statement or prerequisite changed."
+  },
+  "axiom_report_scope": "Seven B7 reports per worker in the successful round, plus eleven B6 reports per worker from the unchanged module built in the first round and reused in the successful exact target.",
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "unconditional_independent_irrationality_closed": false
+}
