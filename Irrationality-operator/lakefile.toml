@@ -106,3 +106,13 @@ globs = [
   "Frontdoor.WeightAdmissionEdge",
   "Frontdoor.WorkCheck",
 ]
+
+# Stable Lean-level links to native project endpoints.
+[[lean_lib]]
+name = "NativeImports"
+roots = ["NativeImports"]
+globs = [
+  "NativeImports",
+  "NativeImports.Frontdoor",
+  "NativeImports.WorkCheck",
+]
