@@ -595,6 +595,121 @@
         "O03"
       ],
       "obligation": "construct actual identified collective gauge-invariant GP observables with nonzero connected structure factor and c_h G_hat_h(k_h)/C_hat_h(k_h)->0 on continuum-matched regulator and volume diagonal"
+    },
+    {
+      "id": "B33",
+      "name": "GGH_CRITICAL_HEAT_GRAPH_ISOMETRY",
+      "status": "B_TIER_DERIVED",
+      "source": "B-Tier/GGH_FOURIERMAN_UNIFORM_SPECTRAL_GAP.md",
+      "dependencies": [
+        "mean-zero Stokes Hilbert scale",
+        "Hilbert-scale trace identity",
+        "Fourier heat inverse"
+      ]
+    },
+    {
+      "id": "B34",
+      "name": "GGH_FOURIERMAN_TANGENT_PERTURBATION_BOUND",
+      "status": "B_TIER_DERIVED",
+      "source": "B-Tier/GGH_FOURIERMAN_UNIFORM_SPECTRAL_GAP.md",
+      "dependencies": [
+        "B33",
+        "periodic Sobolev embeddings and interpolation"
+      ]
+    },
+    {
+      "id": "B35",
+      "name": "GGH_FOURIERMAN_UNIFORM_SPECTRAL_GAP",
+      "status": "B_TIER_DERIVED_ON_ACTION_SECTIONS",
+      "source": "B-Tier/GGH_FOURIERMAN_UNIFORM_SPECTRAL_GAP.md",
+      "dependencies": [
+        "B33",
+        "B34",
+        "linear energy and Neumann slab assembly"
+      ],
+      "formula": "L_u*L_u >= (1+C1 M^(1/4) exp(C2 M))^(-2) I"
+    },
+    {
+      "id": "B36",
+      "name": "GGH_CRITICAL_FINITE_GRAM_ACTION_FLOOR",
+      "status": "B_TIER_DERIVED_ON_ACTION_SECTIONS",
+      "source": "B-Tier/GGH_FOURIERMAN_UNIFORM_SPECTRAL_GAP.md",
+      "dependencies": [
+        "B35",
+        "dense finite-dimensional tangent library"
+      ]
+    },
+    {
+      "id": "B37",
+      "name": "GGH_REGULAR_TOTAL_FOURIERMAN_ACTION_EXHAUSTION",
+      "status": "B_TIER_DERIVED_FOR_ALREADY_REGULAR_NSE",
+      "source": "B-Tier/GGH_FOURIERMAN_UNIFORM_SPECTRAL_GAP.md",
+      "dependencies": [
+        "ordinary periodic energy inequality",
+        "enstrophy continuation",
+        "B33"
+      ]
+    },
+    {
+      "id": "B38",
+      "name": "GGH_ACTION_SECTION_RESIDUAL_EXCLUSION",
+      "status": "B_TIER_DERIVED",
+      "source": "B-Tier/GGH_FOURIERMAN_UNIFORM_SPECTRAL_GAP.md",
+      "dependencies": [
+        "B34",
+        "B35",
+        "Banach contraction"
+      ]
+    },
+    {
+      "id": "B39",
+      "name": "NSE_GGH_AUXILIARY_GRAM_GAP_COLLAPSE",
+      "status": "B_TIER_CONDITIONAL_ON_AX01",
+      "source": "B-Tier/GGH_FOURIERMAN_UNIFORM_SPECTRAL_GAP.md",
+      "dependencies": [
+        "AX01",
+        "B35",
+        "B38",
+        "classical local theory and continuation"
+      ],
+      "formula": "liminf_sigma inf spectrum(L_U*L_U)=0; F(U(sigma))->infinity"
+    },
+    {
+      "id": "B40",
+      "name": "GGH_ADJOINT_SINGLET_AUXILIARY_MASS_GAP",
+      "status": "B_TIER_AUXILIARY_MODEL_DERIVED",
+      "source": "B-Tier/GGH_FOURIERMAN_UNIFORM_SPECTRAL_GAP.md",
+      "dependencies": [
+        "B35",
+        "bosonic second quantization",
+        "compact simple adjoint representation"
+      ],
+      "formula": "Delta_aux,sing(u)=2 m_ref sqrt(inf spectrum(L_u*L_u))"
+    },
+    {
+      "id": "B41",
+      "name": "GGH_YM_BOUNDED_GRAM_RECEIVER",
+      "status": "B_TIER_CONDITIONAL_PHYSICAL_RECEIVER",
+      "source": "B-Tier/GGH_FOURIERMAN_UNIFORM_SPECTRAL_GAP.md",
+      "dependencies": [
+        "B39",
+        "B40",
+        "actual physical Hamiltonian",
+        "O01h"
+      ]
+    },
+    {
+      "id": "O01h",
+      "name": "GGH_YM_BIDIRECTIONAL_PHYSICAL_GRAM_BRIDGE",
+      "status": "OPEN_PHYSICAL_TRANSFER",
+      "source": "B-Tier/GGH_FOURIERMAN_UNIFORM_SPECTRAL_GAP.md",
+      "dependencies": [
+        "B40",
+        "B41",
+        "O02",
+        "O03"
+      ],
+      "obligation": "construct actual physical isometric admission and appropriate uniform lower comparison for positive sector gap or upper comparison for obstruction transfer; dense coverage needed for full positive gap"
     }
   ],
   "skeleton": "B-Tier/NSE_YM_QUANTITATIVE_GAP_COLLAPSE_B_TIER.txt",
@@ -638,5 +753,16 @@
     "continuum_matching": "OPEN",
     "native_compilation": "NOT_RUN",
     "parent_goal_changed": false
+  },
+  "ggh_positive_sector": {
+    "status": "B_TIER_CRITICAL_GRAPH_AND_AUXILIARY_SINGLET_DERIVED_PHYSICAL_BRIDGE_OPEN",
+    "source": "B-Tier/GGH_FOURIERMAN_UNIFORM_SPECTRAL_GAP.md",
+    "primary_open_target": "O01h",
+    "scope": "mean-zero unforced T3 critical calibrated GGH graph; compact connected simple global adjoint-singlet Fock model",
+    "new_custom_axioms": [],
+    "parent_goal_changed": false,
+    "native_compilation": "NOT_RUN",
+    "frozen_GGH_root_changed": false,
+    "physical_YM_identification": "OPEN"
   }
 }

@@ -147,3 +147,19 @@ The new alternative open route is
 structure factor dominating the local electric response, with
 normalized continuum witness survival. No new research axiom,
 Lean execution or evidence promotion.
+
+## Positive GGH sections and the auxiliary singlet gap (B-Tier)
+
+[GGH_FOURIERMAN_UNIFORM_SPECTRAL_GAP.md](B-Tier/GGH_FOURIERMAN_UNIFORM_SPECTRAL_GAP.md)
+derives an exact critical heat graph, uniform tangent and finite-Gram
+coercivity on bounded Fourierman-action sections, a section residual
+exclusion estimate, and actual auxiliary Gram-gap liminf collapse
+under the selected NSE obstruction. It constructs a quadratic
+globally adjoint-singlet Fock quantization with exact positive gap
+on each regular section. The remaining physical target is
+`GGH_YM_BIDIRECTIONAL_PHYSICAL_GRAM_BRIDGE`: an actual local-gauge
+physical realization and the appropriate lower/upper bounded
+spectral comparisons. Global singlet quantization is not interacting
+continuum Yang-Mills. The critical norm is a separate calibrated
+tangent construction; the frozen GGH high-order root is unchanged.
+No new custom axiom or native compilation.
