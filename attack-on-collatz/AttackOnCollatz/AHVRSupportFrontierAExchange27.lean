@@ -178,7 +178,8 @@ theorem wellFounded_defectLexOrder27
   have hlex : WellFounded
       (Prod.Lex (fun a b : ℕ => a < b) (fun a b : ℕ => a < b)) :=
     wellFounded_lt.prod_lex wellFounded_lt
-  exact WellFounded.onFun hlex (defectLexMeasure27 C)
+  unfold DefectLexOrder27
+  exact WellFounded.onFun hlex
 
 /-- A locally checked compatible edge strictly lowers the concrete measure. -/
 theorem defectLexMeasure27_lt_of_checkedEdge
@@ -192,6 +193,7 @@ theorem defectLexMeasure27_lt_of_checkedEdge
     defectLexCheckEdges_sound C C.edges hcheck edge hedge
   unfold DefectLexReturnCertificate27.EdgeCompatible at hcompatible
   rcases hcompatible with ⟨hm, hn, hdynamic⟩
+  unfold DefectLexReturnCertificate27.checkEdge at hedgeCheck
   unfold DefectLexOrder27 defectLexMeasure27
   cases hkind : edge.kind with
   | phase =>
