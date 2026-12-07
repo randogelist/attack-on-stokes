@@ -1,0 +1,8 @@
+import MasterPackage.PublicFrontdoorV9
+
+set_option autoImplicit false
+
+#check MasterPackage.PublicFrontdoorV9.MinimalPublicClosureResultV9
+#check MasterPackage.PublicFrontdoorV9.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V9
+
+#print axioms MasterPackage.PublicFrontdoorV9.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V9

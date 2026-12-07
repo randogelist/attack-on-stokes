@@ -1,0 +1,10 @@
+import MasterPackage.AXOnePointLinkV2
+
+set_option autoImplicit false
+
+#check MasterPackage.AXOnePointLinkV2.RegisteredPrincipalAHVRPNTCharacterwiseLift
+#check MasterPackage.AXOnePointLinkV2.RegisteredOnePointLift
+#check MasterPackage.AXOnePointLinkV2.REGISTERED_ONE_POINT_OF_CHARACTERWISE_LIFT
+#check MasterPackage.AXOnePointLinkV2.REGISTERED_ONE_POINT_PRINCIPAL_ANCHOR
+
+#print axioms MasterPackage.AXOnePointLinkV2.REGISTERED_ONE_POINT_OF_CHARACTERWISE_LIFT

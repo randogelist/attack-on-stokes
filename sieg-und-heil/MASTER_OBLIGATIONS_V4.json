@@ -1,0 +1,19 @@
+{
+  "schema": "sieg-und-heil-master-obligations-v4",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "one_point": "RegisteredOnePointLift: character-wise family anchored at q=1 principal AX endpoint",
+  "twin": [
+    "RegisteredTwinBernsteinIdentification",
+    "REGISTERED_HVR_BERNSTEIN_EDGE"
+  ],
+  "direct": [
+    "ZERO_LINE",
+    "AFFINE_CORRELATION",
+    "AFFINE_TAIL",
+    "GOLDBACH_REFLECTION"
+  ],
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}

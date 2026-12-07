@@ -1,0 +1,12 @@
+{
+  "schema": "sieg-und-heil-ax-one-point-link-v2",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "supersedes": "MasterPackage.AXOnePointLink",
+  "registered_anchor": "AX_PRINCIPAL_AHVRPNT at modulus one principal character only",
+  "family_obligation": "AHVRPNTATierToSharp.CharacterwiseSharpAHVRPNTEndpoint",
+  "theorem": "MasterPackage.AXOnePointLinkV2.REGISTERED_ONE_POINT_OF_CHARACTERWISE_LIFT",
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}

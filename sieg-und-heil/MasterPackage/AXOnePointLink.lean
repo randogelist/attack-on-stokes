@@ -1,3 +1,16 @@
+/-!
+# DEPRECATED MODEL
+
+This historical module over-identifies the single registered principal
+AHVRPNT object with every primitive-character endpoint.
+
+Do not use it as the canonical AX-to-one-point bridge.
+
+Use MasterPackage.AXOnePointLinkV2, which requires a genuine character-wise
+family and anchors only its modulus-one principal member to the registered AX
+object.
+-/
+
 import MasterPackage.SectorIdentity
 import LanglandsAssembly.AHVRPNTATierToSharp
 

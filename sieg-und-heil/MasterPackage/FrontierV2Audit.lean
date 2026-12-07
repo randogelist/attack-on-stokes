@@ -1,0 +1,12 @@
+import MasterPackage.FrontierV2
+
+set_option autoImplicit false
+
+#check MasterPackage.FrontierV2.MASTER_FRONTIER_V2
+#check MasterPackage.FrontierV2.DirectSectorObligationsV2
+#check MasterPackage.FrontierV2.RegisteredAXLinkObligationsV2
+#check MasterPackage.FrontierV2.CoordinateIdentificationObligationV2
+#check MasterPackage.FrontierV2.LogicalRepresentationObligationsV2
+#check MasterPackage.FrontierV2.MASTER_FRONTIER_V2_CLOSES_V9
+
+#print axioms MasterPackage.FrontierV2.MASTER_FRONTIER_V2_CLOSES_V9

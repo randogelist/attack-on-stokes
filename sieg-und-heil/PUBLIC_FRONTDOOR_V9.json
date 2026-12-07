@@ -1,0 +1,15 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v9",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "theorem": "MasterPackage.PublicFrontdoorV9.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V9",
+  "corrected_one_point_boundary": true,
+  "proposition_level_representation_ribs": [
+    "AHVR<->GP",
+    "BKQR<->HERGLOTZ"
+  ],
+  "exact_challenger_specializations": 6,
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}
