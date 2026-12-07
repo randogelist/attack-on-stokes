@@ -15,26 +15,12 @@ current revision by matching request-bound diagnostics.
 - `AttackOnCollatz/AHVRSupportPairEquivalence.lean`
 - `AttackOnCollatz/AHVRSupportPairDefect.lean`
 - `AttackOnCollatz/AHVRSupportMazur.lean`
+- `AttackOnCollatz/AHVRSupportMazurPublished.lean`
 
-## Concrete statistics
+## Scalar support closure
 
-The core uses the package's actual infinite `orbitMinimum` and defines:
-
-- `OrbitMinimumCollatz`;
-- `badMinimumIndicator`;
-- `integerBadMass` and `primeBadMass`;
-- `PrimeBadSupportCofinalZero`;
-- `MazurBadDensityGap`;
-- `CollatzRateAbsorption`;
-- `primeMinimumPurityAt` and `PrimeMinimumPurity`.
-
-The theorem
-
-```text
-orbitMinimumCollatz_of_prime_bad_support
-```
-
-proves the exact scalar closure
+The core specializes the existing `TotalVariationBound` to the bounded
+indicator of a non-one orbit minimum. It proves
 
 ```text
 MazurBadDensityGap
@@ -44,47 +30,60 @@ MazurBadDensityGap
 -> OrbitMinimumCollatz.
 ```
 
-It specializes the existing total-variation theorem to the bounded indicator
-of a non-one orbit minimum and contradicts Mazur's eventual positive
-bad-integer density gap at a cofinal cutoff where bad-prime mass is small.
-
-## Native scalar and dynamical reductions
-
-`AHVRSupportRate.lean` proves
-
-```text
-collatzRate_tendsto_zero
-native_collatzRateAbsorption
-```
-
-so the explicit rate
+`AHVRSupportRate.lean` proves the decay of
 
 ```text
 sqrt (log (log X) / log X)
 ```
 
-no longer remains an external provider.
+and discharges `CollatzRateAbsorption` internally.
 
-`AHVRSupportDynamics.lean` proves positivity of every shortcut iterate from a
-positive start and the exact equivalence
-
-```text
-orbitMinimum n = 1 <-> exists t, iterate t n = 1.
-```
-
-It consequently identifies `OrbitMinimumCollatz` with literal finite shortcut
-reachability and proves, from `MazurBadDensityGap` and `TotalVariationBound`,
+`AHVRSupportDynamics.lean` proves, for positive starts,
 
 ```text
-OrbitMinimumCollatz <-> PrimeBadSupportCofinalZero.
+orbitMinimum n = 1 <-> exists t, iterate t n = 1
 ```
 
-The AHVRPNT-facing version obtains total variation from the existing
-`FixedWindowVarianceRate` receiver.
+and therefore identifies the orbit-minimum formulation with literal shortcut
+reachability.
+
+## Prime-pair purity and defect
+
+The ordered-prime-pair purity is
+
+```text
+primeMinimumPairPurityAt X
+```
+
+and the literal mismatch probability is
+
+```text
+primeMinimumPairDefectAt X.
+```
+
+The finite identity
+
+```text
+primeMinimumPairPurityAt X + primeMinimumPairDefectAt X = 1
+```
+
+is proved for every `X >= 2`. Hence
+
+```text
+PrimeMinimumPairPurity <-> PrimeMinimumPairDefectZero
+```
+
+and the purity-majorant and literal pair-defect-majorant forms of the moving
+masked `H²` input are equivalent without loss.
+
+Under positive density of both the good basin and the hypothetical bad basin,
+total variation transfers both masses to prime starts. Their coexistence gives
+a fixed pair-purity deficit, so prime-pair mismatch tending to zero forces
+Collatz.
 
 ## Literal AHVR predicates
 
-`AHVRSupportAnalytic.lean` instantiates the abstract support bundle with:
+The analytic receiving modules define explicit finite objects:
 
 ```text
 badVonMangoldtWeight
@@ -98,184 +97,83 @@ poleBadMangoldtMass
 badPoleSupportShare
 AHVRBadPoleShareZero
 CollatzMaskedMovingToeplitzH2
-```
-
-The masked-H2 predicate supplies an eventually dominating defect majorant that
-tends to zero. The module proves natively that this contract yields
-`PrimeMinimumPurity`.
-
-## Direct prime-pair purity route
-
-`AHVRSupportPairPurity.lean` defines the actual good and bad prime masses and
-the ordered-prime-pair mean. It proves:
-
-```text
-primeGoodMass + primeBadMass = 1
-primeMinimumPairPurityAt <= primeGoodMass^2 + primeBadMass^2
-```
-
-It introduces the explicit positive good-basin input
-
-```text
-MazurGoodDensityGap
-```
-
-and derives
-
-```text
-MazurGoodDensityGap
-+ MazurBadDensityGap
-+ TotalVariationBound
-+ PrimeMinimumPairPurity
--> OrbitMinimumCollatz.
-```
-
-`AHVRSupportPairEquivalence.lean` proves the converse and packages
-
-```text
-OrbitMinimumCollatz <-> PrimeMinimumPairPurity
-```
-
-under the two Mazur density gaps and total variation.
-
-## Exact pair-defect route
-
-`AHVRSupportPairDefect.lean` defines
-
-```text
-differentMinimumIndicator
-primeMinimumPairDefectAt
-PrimeMinimumPairDefectZero
 CollatzMaskedMovingPairDefectH2
 ```
 
-and proves at every cutoff `X >= 2` the exact finite identity
+No hard analytic predicate is inhabited globally.
+
+## Published Mazur interface
+
+`AHVRSupportMazurPublished.lean` is the primary literature-aligned interface.
+It defines the ordinary, unaccelerated map and proves the elementary ordinary/
+shortcut equivalence for reachability of one:
 
 ```text
-primeMinimumPairPurityAt X + primeMinimumPairDefectAt X = 1.
+PublishedOrdinaryReachesOne n
+  <-> exists t, iterate t n = 1
+  <-> orbitMinimum n = 1              (for n > 0).
 ```
 
-Consequently
+It also proves that the published strict count-below normalization transfers
+to the package's inclusive uniform integer means.
+
+The exact provider is
 
 ```text
-PrimeMinimumPairPurity <-> PrimeMinimumPairDefectZero
-CollatzMaskedMovingPairH2 <-> CollatzMaskedMovingPairDefectH2
+MazurPublishedOrdinaryDensity
 ```
 
-with no loss in the majorant. The direct endpoint
+with two fields only:
+
+1. positive lower density of ordinary starts reaching target `1`;
+2. positive lower density of ordinary nonconvergent starts if a counterexample
+   exists.
+
+These are the two published conclusions actually needed by the pair-defect
+closure. They yield `MazurGoodDensityGap` and `MazurBadDensityGap` without
+assuming positive density for every possible orbit-minimum target.
+
+The literature-aligned capstones are
 
 ```text
-AHVRPNT_MAZUR_COLLATZ_PAIR_DEFECT_H2_CLOSURE
+AHVRPNT_MAZUR_PUBLISHED_COLLATZ_PAIR_DEFECT_H2_CLOSURE
+
+AHVRPNT_MAZUR_PUBLISHED_COLLATZ_IFF_PAIR_DEFECT_ZERO
 ```
 
-therefore consumes a majorant of the literal probability that two prime starts
-have different orbit minima, rather than an abstract `1 - purity` expression.
+with conclusion stated for the ordinary Collatz map.
 
-## Single Mazur minimum-basin provider
+## Optional stronger minimum-basin route
 
-`AHVRSupportMazur.lean` introduces the one adapted arithmetic interface
+`AHVRSupportMazur.lean` retains
 
 ```text
 MazurMinimumBasinDensity
 ```
 
-which assigns positive lower integer density to every positive value fixed by
-`orbitMinimum`. The module proves the idempotence identity
+as an optional stronger provider assigning positive density to every positive
+fixed point of `orbitMinimum`. It is **not** identified with the published
+fixed-target theorem, because that theorem assumes the target is not divisible
+by three. The published nonconvergence theorem avoids this target restriction
+and is used by the primary interface above.
+
+## Main conditional closure
+
+The shortest literature-aligned chain is
 
 ```text
-orbitMinimum (orbitMinimum n) = orbitMinimum n
-```
-
-and derives both previously separate inputs:
-
-```text
-MazurMinimumBasinDensity -> MazurGoodDensityGap
-MazurMinimumBasinDensity -> MazurBadDensityGap.
-```
-
-Thus the main pair-defect closure now has the single-Mazur form
-
-```text
-MazurMinimumBasinDensity
+MazurPublishedOrdinaryDensity
 + FixedWindowVarianceRate
 + CollatzMaskedMovingPairDefectH2
--> OrbitMinimumCollatz.
+-> PublishedOrdinaryCollatz.
 ```
 
-This provider is the precise place where the ordinary-map version of Mazur's
-predecessor theorem must be adapted to the package's shortcut map and actual
-orbit-minimum basins.
+The remaining substantive inputs are therefore:
 
-## AHVR receiving contracts
+- the exact imported/ported Mazur published density roots;
+- the fixed-window variance premise, or its established AHVRPNT provider;
+- the moving, dyadically masked two-point prime-pair defect `H²` estimate.
 
-`AHVRSupportStatements` names the three outstanding analytic formulations:
-
-1. moving bad-support zero;
-2. bad pole-share zero;
-3. masked moving Toeplitz `H²`.
-
-`AHVRSupportBridge` requires explicit implications
-
-```text
-moving support -> cofinal bad-prime support zero
-pole share -> moving support
-masked moving H² -> prime-minimum purity
-prime-minimum purity -> cofinal bad-prime support zero.
-```
-
-The literal H2-to-purity implication and the separate direct pair-purity and
-pair-defect routes are now proved inside the spine. No hard analytic support
-theorem is declared globally.
-
-## Public conditional endpoints
-
-```text
-MAZUR_COLLATZ_SUPPORT_CLOSURE
-AHVRPNT_MAZUR_COLLATZ_SUPPORT_CLOSURE
-AHVRPNT_MAZUR_COLLATZ_POLE_CLOSURE
-AHVRPNT_MAZUR_COLLATZ_H2_CLOSURE
-AHVRPNT_COLLATZ_MASKED_H2_EQUIVALENCE
-AHVRPNT_COLLATZ_BAD_POLE_SHARE_EQUIVALENCE
-
-MAZUR_COLLATZ_SUPPORT_CLOSURE_NATIVE_RATE
-AHVRPNT_MAZUR_COLLATZ_SUPPORT_CLOSURE_NATIVE_RATE
-AHVRPNT_MAZUR_COLLATZ_POLE_CLOSURE_NATIVE_RATE
-AHVRPNT_MAZUR_COLLATZ_H2_CLOSURE_NATIVE_RATE
-
-orbitMinimumCollatz_iff_shortcutReachability
-orbitMinimumCollatz_iff_primeBadSupportCofinalZero
-AHVRPNT_ORBIT_MINIMUM_COLLATZ_IFF_PRIME_BAD_SUPPORT
-AHVRPNT_SHORTCUT_REACHABILITY_IFF_PRIME_BAD_SUPPORT
-
-AHVRPNT_MAZUR_COLLATZ_LITERAL_SUPPORT_CLOSURE
-AHVRPNT_MAZUR_COLLATZ_LITERAL_POLE_CLOSURE
-AHVRPNT_MAZUR_COLLATZ_LITERAL_H2_CLOSURE
-AHVRPNT_MAZUR_COLLATZ_DIRECT_PAIR_H2_CLOSURE
-AHVRPNT_ORBIT_MINIMUM_COLLATZ_IFF_PAIR_PURITY
-AHVRPNT_ORBIT_MINIMUM_COLLATZ_IFF_PAIR_DEFECT_ZERO
-AHVRPNT_MAZUR_COLLATZ_PAIR_DEFECT_H2_CLOSURE
-
-AHVRPNT_MAZUR_MINIMUM_BASIN_COLLATZ_PAIR_DEFECT_H2_CLOSURE
-AHVRPNT_MAZUR_MINIMUM_BASIN_COLLATZ_IFF_PAIR_DEFECT_ZERO
-AHVRPNT_MAZUR_MINIMUM_BASIN_COLLATZ_IFF_PAIR_PURITY
-```
-
-The AHVRPNT-facing closures consume the existing
-`FixedWindowVarianceRate` premise and invoke
-`AHVRPNT_COLLATZ_TOTAL_VARIATION_one_input`. Thus the previously assembled
-fixed-window/total-variation branch is reused rather than duplicated.
-
-## Remaining mathematical obligations
-
-The spine does not prove:
-
-- `MazurMinimumBasinDensity`, including its ordinary-to-shortcut adaptation;
-- the moving AHVR bad-support theorem;
-- the normalized bad pole-share theorem;
-- the moving, dyadically masked two-point Toeplitz `H²` estimate;
-- moving-support deweighting to the bad-prime support condition;
-- the fixed-window variance premise itself.
-
-These are deliberately visible provider boundaries. A work-pass compilation
-would verify only the conditional Lean composition at its exact source commit;
-it would not establish Collatz or any provider above.
+A native work pass would verify only the conditional Lean composition at its
+exact source revision. It would not prove any of these providers or establish
+an unconditional Collatz theorem.
