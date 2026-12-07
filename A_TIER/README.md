@@ -18,10 +18,11 @@ This directory separates five different objects that must not be conflated:
 |---|---|---|
 | [`../A-TIERABLE-AXIOMS.md`](../A-TIERABLE-AXIOMS.md) | Central human-readable register for the canonical AX batch, major equivalence atlases, MASTER_PACKAGE, MMSM, QUANTUM_EXCLUSION, and GGH. | Static source register only. |
 | [`UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md`](UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md) | Addendum for noncentral target-backed and design-stage axioms, including the selected Universal–Grand–Dedekind six-node chain. | Static dependency register only. |
+| [`GRAND_RH_PLSI_IDENTITIES.md`](GRAND_RH_PLSI_IDENTITIES.md) | Strong Poisson–Lelong, PLSI, prime-Laguerre, Fourier, circle-moment, AAUR, Taylor, and completed Grand-RH identities, including the raw normalized-HVR obstruction. | Conditional identity catalogue; no actual all-automorphic provider is supplied. |
 | [`AXIOM_ELIMINATION_ROADMAP.md`](AXIOM_ELIMINATION_ROADMAP.md) | Proof-recovery order from finite identities and source reconnection through object identification, cross-family bridges, MASTER_PACKAGE work inputs, MMSM providers, and native GGH. | Planning document; no theorem or worker evidence. |
 | [`DEPENDENCY_GRAPH.md`](DEPENDENCY_GRAPH.md) | Mermaid and text graphs for the canonical AX layer, MasterPackage, Universal–Grand–Dedekind, TPC, Goldbach, MMSM/QE, GGH, and evidence stages. | Visualization only; dashed/open/AX edges remain premises. |
 | [`A_TIERABLE_AXIOM_IDENTITY_ATLAS.json`](A_TIERABLE_AXIOM_IDENTITY_ATLAS.json) | Machine-readable inventory of 27 central and extended visible axioms, 15 identity atlases, local axiom groups, open providers, and anti-circularity rules. | Metadata only; not a kernel audit. |
-| [`GLOBAL_AUDIT_TARGETS.json`](GLOBAL_AUDIT_TARGETS.json) | Machine-readable registration of the two prepared focused dependency-audit modules and their future immutable submission requirements. | No worker assigned and no compile request created. |
+| [`GLOBAL_AUDIT_TARGETS.json`](GLOBAL_AUDIT_TARGETS.json) | Machine-readable registration of four prepared focused dependency-audit targets and their future immutable submission requirements. | No current worker assignment and no compile request created. |
 | [`FRONTDOOR.json`](FRONTDOOR.json) | Existing source-bound FRONTDOOR certification/publication record. | Applies only to its exact theorem, source commit, package, certificate, database admission, and publication binding. It does not certify the registers or any unrelated theorem. |
 
 ## Prepared audit surfaces
@@ -51,8 +52,33 @@ This source prints dependencies for zero-defect equivalences, ordered
 certificate exhaustion, finite-observation receivers, the exact physical-to-
 selected bridge, and all-cell MMSM assembly.
 
-Neither target has an assigned worker or immutable compiler request. Publishing
-the modules is source preparation only.
+### Grand-RH native analytic audit
+
+```text
+package: langlands-assembly
+target: +LanglandsAssembly.GrandRHArithmeticSkeletonAudit:leanArts
+source: ../langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeletonAudit.lean
+```
+
+This existing audit surface covers prime-Laguerre arithmetic closure, weighted
+L1/L2 and Toeplitz identities, circle density, AAUR, Taylor/continuation,
+completed equivalences, and the normalization obstruction. Historical work
+passes apply only to their exact older source revisions.
+
+### PLSI master target
+
+```text
+package: langlands-assembly
+target: +LanglandsAssembly.PLSIAxiomaticMaster:leanArts
+source: ../langlands-assembly/LanglandsAssembly/PLSIAxiomaticMaster.lean
+```
+
+This target exposes global and local PLSI conservation, Cayley/QQRH, HVR-Satake,
+AHVRPNT exhaustion, finite prime-Laguerre, and selected
+Dedekind–Universal–Grand–PLSI interfaces.
+
+No current worker or immutable compiler request is assigned to these four
+current-main targets. Publishing or indexing them is source preparation only.
 
 ## Logical layers
 
