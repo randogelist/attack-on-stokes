@@ -1,7 +1,8 @@
 import AttackOnHardyLittlewood.Endpoint
 import AttackOnHardyLittlewood.PairEndpoint
+import AttackOnHardyLittlewood.PairPrebuild
 
-/-! Compile-time axiom inspection for the public endpoints. -/
+/-! Compile-time axiom inspection for the public endpoints and closed prebuild. -/
 
 #print axioms AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_AFFINE
 #print axioms AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_TWO_FAMILY
@@ -12,3 +13,6 @@ import AttackOnHardyLittlewood.PairEndpoint
 #print axioms AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_IFF_RENORMALIZED_RAMANUJAN_GRAM
 #print axioms AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_EQUIVALENCE_ATLAS
 #print axioms AttackOnHardyLittlewood.AHVRPNT_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
+#print axioms AttackOnHardyLittlewood.PAIR_PREBUILD_DIRECT_RECEIVER
+#print axioms AttackOnHardyLittlewood.PAIR_PREBUILD_EQUIVALENCE_ATLAS
+#print axioms AttackOnHardyLittlewood.PAIR_PREBUILD_AHVR_RECEIVER
