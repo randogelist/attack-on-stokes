@@ -40,6 +40,9 @@ the pinned sources and widget files read during compilation.
 
 The `+BTierLeanTreeMirror.LocalImportsCheck:leanArts` worker target imports the
 public aggregate and the individually addressable modules outside that aggregate.
+It compares the direct imports recorded in the loaded `.olean` files with the
+source inventory and checks that every resolved `.olean` is in the package
+build directory or the pinned Lean installation.
 
 ## Main source endpoints
 
