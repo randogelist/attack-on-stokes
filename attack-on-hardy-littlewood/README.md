@@ -1,34 +1,11 @@
 # attack-on-hardy-littlewood
 
 B-Tier/A-Tierable attack on Hardy–Littlewood prime-pair asymptotics.
-This package has two separate tracks: the fixed-difference Conjecture B spine
-and the earlier affine-form companion scaffold.
+The package now contains three explicitly separated tracks:
 
-## Primary fixed-gap target
-
-For every fixed positive even integer `h`,
-
-```text
-sum_{n <= X-h} Lambda(n) Lambda(n+h)
-  = singularSeries(h) * X + o(X).
-```
-
-The prime-only consequence is
-
-```text
-#{p <= X : p+h is prime}
-  ~ singularSeries(h) * X / log(X)^2.
-```
-
-The selected B-Tier dependency and admission map is recorded in:
-
-- [`HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.md`](HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.md)
-- [`HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.json`](HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.json)
-- [`HARDY_LITTLEWOOD_PAIR_PREBUILD_SUBMISSION.json`](HARDY_LITTLEWOOD_PAIR_PREBUILD_SUBMISSION.json)
-
-Its distinguished research frontier is the moving two-point
-logarithmic-derivative Gram package. Fixed-test or one-point AHVRPNT
-reconstruction is explicitly not treated as sufficient for that estimate.
+1. the original affine-form composition scaffold;
+2. the fixed-even-gap pair-Gram spine;
+3. the strengthened primitive-affine-pair spine.
 
 ## Lean package
 
@@ -36,9 +13,95 @@ reconstruction is explicitly not treated as sufficient for that estimate.
 package: attack-on-hardy-littlewood
 default target: AttackOnHardyLittlewood
 entry point: AttackOnHardyLittlewood.lean
+toolchain: leanprover/lean4:v4.33.0
 ```
 
-The exact proposition-level native work-check target is
+The package is core-only and has no external Lake dependency.
+
+## Strengthened primitive-affine-pair spine
+
+`PrimitiveAffinePair` records two positive-slope separated affine forms.
+Primitivity and admissibility remain explicit propositions in the receiving
+contract rather than being inferred from coefficient data.
+
+The strengthened implication chain is:
+
+```text
+primitive + admissible
+-> local factors
+-> singular-series identification
+-> finite local model
+-> centered decomposition
+-> rational-character bridge
+-> fixed-denominator AHVR control
+
+AHVRPNT + pair-specific two-point input
+-> affine graph-tensor realization
+-> summable Schatten decay
+-> dyadic decay
+-> high-denominator tail
+
+finite local model + bounded-denominator control + denominator tail
+-> residual mixing
+-> smooth Hardy-Littlewood
+-> sharp weighted Hardy-Littlewood
+-> proper-prime-power removal
+-> prime-pair Hardy-Littlewood
+-> finite-family closure / two-family density ratio.
+```
+
+The two genuinely new second-order obligations remain separate:
+
+```text
+AttackOnHardyLittlewood.StrengthenedStatements.graphTensorRealization
+AttackOnHardyLittlewood.StrengthenedStatements.summableSchattenDecay
+```
+
+They are supplied through `StrengthenedAHVRInterface`; the source does not
+assert that one-point AHVRPNT alone proves them.
+
+Public strengthened endpoints:
+
+```text
+AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR
+AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_ALL_REGISTERED_PAIRS
+AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_FINITE_FAMILY
+AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_TWO_FAMILY_RATIO
+```
+
+Exact native work-check target:
+
+```text
++AttackOnHardyLittlewood.StrengthenedWorkCheck:leanArts
+```
+
+Capstone:
+
+```text
+AttackOnHardyLittlewood.HARDY_LITTLEWOOD_STRENGTHENED_B_TIER_SPINE_READY
+```
+
+`StrengthenedPrebuild.lean` instantiates every abstract proposition by `True`.
+It is a closed elaboration harness only. A successful build establishes that
+the one-pair, recursive finite-family, and two-family proof paths elaborate; it
+does not establish any prime-correlation or AHVR theorem.
+
+## Fixed-gap track
+
+For every fixed positive even integer `h`, the selected target is
+
+```text
+sum_{n <= X-h} Lambda(n) Lambda(n+h)
+  = singularSeries(h) * X + o(X).
+```
+
+The fixed-gap dependency and admission map is recorded in:
+
+- [`HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.md`](HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.md)
+- [`HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.json`](HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.json)
+- [`HARDY_LITTLEWOOD_PAIR_PREBUILD_SUBMISSION.json`](HARDY_LITTLEWOOD_PAIR_PREBUILD_SUBMISSION.json)
+
+Its exact proposition-level work-check target is
 
 ```text
 +AttackOnHardyLittlewood.PairWorkCheck:leanArts
@@ -50,97 +113,30 @@ with capstone
 AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_B_TIER_PREBUILD_READY
 ```
 
-Fixed-gap public endpoints:
+The fixed-gap frontier remains the moving two-point logarithmic-derivative
+Gram package, decomposed into shift-box uniformity, diagonal identification,
+singular-series identification, moving Mellin control, and subcritical error.
 
-```text
-AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_ALL_FIXED_FROM_LOGDERIV
-AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_ALL_FIXED_FROM_COMPONENTS
-AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_IFF_FINITE_TOEPLITZ_GRAM
-AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_IFF_BANDLIMITED_GRAM
-AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_IFF_CHEBYSHEV_CURVATURE
-AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_IFF_RENORMALIZED_RAMANUJAN_GRAM
-AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_EQUIVALENCE_ATLAS
-AttackOnHardyLittlewood.AHVRPNT_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
-AttackOnHardyLittlewood.AHVRPNT_HARDY_LITTLEWOOD_PAIR_FROM_COMPONENTS
-```
+## Earlier affine scaffold
 
-The proposition-level source separates:
-
-```text
-RH
-+ PAIR_LOGDERIV_GRAM_PACKAGE
--> weighted Hardy-Littlewood for all fixed even gaps
-<-> prime-pair Hardy-Littlewood for all fixed even gaps
-<-> finite Toeplitz Gram
-<-> band-limited Gram
-<-> Chebyshev-energy curvature
-<-> renormalized Ramanujan Gram.
-```
-
-The Gram package is decomposed into five independently visible obligations:
-
-```text
-shiftBoxUniformity
-diagonalIdentification
-singularSeriesIdentification
-movingMellinControl
-subcriticalError
-```
-
-Zero control remains separate: the receiver consumes RH, or a future explicit
-crossed-zero substitute, in addition to the five-component package.
-
-`AHVRPairInterface` requires a named `twoPointInput`; it does not assert that
-AHVRPNT alone supplies the quadratic Gram law. `AHVRPairComponentInterface`
-refines that boundary by returning the five components separately.
-
-## Closed prebuild model
-
-`PairPrebuild.lean` instantiates every abstract proposition by `True` and every
-bridge by a proof of the resulting tautology. This synthetic model is only a
-compiler harness. It forces elaboration through the direct receiver, the
-five-component receiver, all four equivalence ribs, and both AHVRPNT-facing
-routes. It contains no claim about primes, zeta, RH, or the open Gram estimate.
-
-`PairWorkCheck.lean` combines those paths into the single capstone above and
-runs the package axiom reports through its import of `Audit.lean`.
-
-## Affine companion track
-
-For each fixed integer `k >= 1`, the earlier scaffold considers
-
-```text
-C_k(X) = sum_{n <= X} Lambda(n) Lambda(2*k*n + 1)
-```
-
-and the target `C_k(X) = S_k * X + o(X)` for the two affine forms `n` and
-`2*k*n+1`.
-
-Its public endpoints remain:
+The earlier endpoints remain available:
 
 ```text
 AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_AFFINE
 AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_TWO_FAMILY
 ```
 
-They compose local-factor, Mellin, Tauberian, prime-power-removal, and affine
-`H^2` provider interfaces. The unresolved affine tensor estimate remains
-separate from the fixed-gap pair-Gram frontier.
+They are retained as a minimal compatibility shell. The strengthened spine is
+the preferred B-Tier frontdoor because it exposes every intermediate layer.
 
-## Status
+## Evidence boundary
 
-The proposition-level B-Tier prebuild is ready for an exact native work-check
-submission after the user assigns one `leaner-e` worker. The immutable request
-must bind the then-current exact `main` commit to package
-`attack-on-hardy-littlewood` and target
-`+AttackOnHardyLittlewood.PairWorkCheck:leanArts`.
+All prebuilds are synthetic proposition-level models. Literal definitions of
+`Lambda`, zeta functions, singular-series Euler products, Mellin selectors,
+Schatten operators, and the required analytic estimates remain future source
+providers.
 
-Literal definitions of `Lambda`, `zeta`, singular-series matrices, Chebyshev
-energy, Mellin selectors, and the analytic estimates have not yet been added to
-this standalone package. They are outside the scope of this proposition-level
-prebuild check.
-
-No local Lean, Lake, or kernel execution was used. No native WSL-Leaner request
-has been submitted because no exact worker was assigned. There is no native
-work pass, final certification, database admission, unconditional
-Hardy–Littlewood proof, or published binary evidence.
+A native worker exit zero for a named work-check is only a scoped Lean work
+pass for its exact source commit, package, target, request, and worker. It is not
+final certification, database admission, binary publication, or an
+unconditional Hardy–Littlewood proof.
