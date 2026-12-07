@@ -74,6 +74,27 @@ Checked raw generator structures lift streams of untrusted finite data into
 the proof-carrying generators, and the raw root theorem consumes those lifted
 streams. The checker layer does not prove that a finite global stream exists.
 
+## Integrated first-return alternative
+
+A second finite-object route is now integrated at
+`AttackOnCollatz.Constructive27` and documented in `CONSTRUCTIVE_27.md`.
+Its root is
+
+```text
+AttackOnCollatz.MONKS_AND_FINITE_RETURN_CERTIFICATE_27_IMPLIES_COLLATZ
+```
+
+This route replaces the two prime generators above by:
+
+1. the two explicit `20 mod 27` capture inputs for unbounded and bad periodic
+   orbits; and
+2. one finite residue-state graph that covers every first return to
+   `20 mod 27` and carries a strictly decreasing natural rank.
+
+The first-return route and the basin-prime route are independent receiving
+interfaces. Neither route is claimed to construct the unresolved global input
+of the other.
+
 ## Remaining mathematical obligations
 
 The soundness theorem is unconditional as a theorem schema, but existence of
@@ -89,12 +110,18 @@ its global input is not established.
 - Any Mersenne-root localization must be connected to an actual Collatz
   coalescence or descent certificate. Root density alone does not satisfy the
   second input.
+- `FIRST_RETURN_27_COVERAGE_CERTIFICATE`: construct one finite modulus, rank
+  table, and edge table covering every actual first return to `20 mod 27`.
+- Formalize or supply the two explicit `20 mod 27` capture inputs used by the
+  first-return endpoint.
 
 ## Evidence boundary
 
-The files are source preparation only. No assistant-local Lean or Lake
-execution, kernel audit, hashing, cache mutation, provider-pin change, final
+The files are source preparation unless an exact module/source pair is listed
+with separate native evidence. No assistant-local Lean or Lake execution,
+kernel audit, hashing, cache mutation, provider-pin change, final
 certification, database admission, or binary publication is authorized by this
 record. Native execution requires a fresh immutable request bound to the exact
 published source commit, package, target, and an explicitly assigned
-`leaner-e` worker.
+`leaner-e` worker. Component work-pass evidence for the first-return route is
+recorded separately in `constructive-27.json` and is not final certification.
