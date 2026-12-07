@@ -7,7 +7,7 @@ The nonterminal residue automaton contains a twelve-state recurrent component
 
     {1,2,4,7,8,11,14,17,19,22,23,25}.
 
-Every directed cycle in this component has shortcut multiplier below one.  The
+Every directed cycle in this component has shortcut multiplier below one. The
 integer weights below give a local certificate: whenever one shortcut step
 stays inside the component, the weighted value strictly decreases, except for
 the terminal value `1` itself.
@@ -70,8 +70,8 @@ theorem largeCoreWeight27_step_lt {n : ℕ}
   have h54 : n % 54 < 54 := Nat.mod_lt n (by norm_num)
   interval_cases hres : n % 54 <;>
     norm_num [LargeCoreResidue27, largeCoreWeight27,
-      residueStep27, step] at hsource htarget ⊢ <;>
-    omega
+      residueStep27, step] at hsource htarget ⊢
+  all_goals omega
 
 /-- No positive nonterminal orbit can remain forever in the large recurrent
 component while avoiding the value `1`: its weighted natural potential would
