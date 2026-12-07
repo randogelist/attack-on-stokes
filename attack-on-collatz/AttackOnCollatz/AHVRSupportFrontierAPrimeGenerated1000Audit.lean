@@ -4,3 +4,5 @@ set_option autoImplicit false
 
 #print axioms AttackOnCollatz.frontierAGeneratedPrimeCoalescenceBatch1000_check
 #print axioms AttackOnCollatz.frontierAGeneratedPrimeCoalescenceBatch1000_valid
+#print axioms AttackOnCollatz.frontierAPrime_le_1000_reaches_two
+#print axioms AttackOnCollatz.frontierAPrime_le_1000_reaches_one
