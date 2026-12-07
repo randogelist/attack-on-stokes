@@ -1,7 +1,6 @@
 import AttackOnCollatz.AHVRSupportAnalyticCertificateBridge
 
 set_option autoImplicit false
-noncomputable section
 
 namespace AttackOnCollatz
 
@@ -60,7 +59,7 @@ end RawPrimeCoalescenceBatch
 
 /-- Forget proofs from a checked cutoff table and retain only its raw finite
 batch. -/
-noncomputable def rawPrimeCoalescenceBatchOfCheckedTable
+def rawPrimeCoalescenceBatchOfCheckedTable
     {X : ℕ} (table : CheckedRawPrimeCoalescenceTable X) :
     RawPrimeCoalescenceBatch X where
   certificate := fun i =>
@@ -98,7 +97,7 @@ structure CheckedRawPrimeCoalescenceBatchFamily where
   checked : ∀ X : ℕ, (batch X).check = true
 
 /-- Restrict a global checked stream to executable finite batches. -/
-noncomputable def checkedBatchFamilyOfGenerator
+def checkedBatchFamilyOfGenerator
     (raw : CheckedRawPrimeCoalescenceGenerator) :
     CheckedRawPrimeCoalescenceBatchFamily where
   batch := fun X =>
