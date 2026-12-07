@@ -1,0 +1,29 @@
+{
+  "schema": "sieg-und-heil-finite-profile-closure-v1",
+  "classification": "B_TIER_FINITE_PROFILE_SUBMITTED_UNVERIFIED",
+  "generic_theorem": "MasterPackage.FiniteProfileClosure.MASTER_PACKAGE_FINITE_PROFILE_PUBLIC_CONDITIONAL_CLOSURE",
+  "native_cayley_theorem": "MasterPackage.FiniteProfileClosure.NATIVE_CAYLEY_MASTER_PACKAGE_FINITE_PROFILE_PUBLIC_CONDITIONAL_CLOSURE",
+  "scope": "profiles represented pointwise by finite linear combinations of BKQR plus and minus moment coordinates",
+  "full_infinite_herglotz_claimed": false,
+  "theoremic_reconstruction": "MasterPackage.FiniteBKQRHerglotzRib.BKQR_AT_TO_HERGLOTZ_AT_OF_FINITE_REPRESENTATION",
+  "remaining_frontiers_in_this_scope": [
+    "six concrete sector obligations",
+    "AHVR<->canonical GP pointwise rib",
+    "exact BKQR/Herglotz sampling",
+    "finite profile coordinate representation"
+  ],
+  "evidence": {
+    "native_work_check": {
+      "state": "SUBMITTED",
+      "source_commit": "ca8b0d041c1f1ae2bdbdc1cdc1c54938e566db87",
+      "scheduler_commit": "6b528788c7b929858ff5a65153a40846f92209d6",
+      "request_id": "master-finite-profile-ca8b0d04-e02-r1",
+      "worker": "leaner-e-02",
+      "target": "+MasterPackage.FiniteProfileClosureAudit:leanArts",
+      "terminal_result": "UNKNOWN"
+    },
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
