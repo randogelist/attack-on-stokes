@@ -27,9 +27,11 @@ theorem frontierAPrimeCoalescenceDescent27_of_checkedBatchFamily
     · apply Finset.mem_filter.mpr
       exact ⟨Finset.mem_Icc.mpr ⟨Nat.zero_le p, le_rfl⟩, hp⟩
     · exact hpgt
+  have hBatchValid : batch.Valid :=
+    (FrontierARawPrimeCoalescenceBatch27.check_eq_true_iff batch).1 hChecked
   have hValid :
       FrontierAValidPrimeCoalescenceCert27 p (batch.certificate i) :=
-    (FrontierARawPrimeCoalescenceBatch27.check_eq_true_iff.mp hChecked) i
+    hBatchValid i
   exact ⟨(batch.certificate i).q, hValid.1, hValid.2.1,
     (batch.certificate i).leftSteps,
     (batch.certificate i).rightSteps, hValid.2.2⟩
