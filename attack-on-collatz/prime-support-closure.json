@@ -1,0 +1,56 @@
+{
+  "schema": "collatz-prime-support-closure-v1",
+  "package": "attack-on-collatz",
+  "native_target": "+AttackOnCollatz.PrimeSupportClosure:leanArts",
+  "root": "AttackOnCollatz.COLLATZ_A_TIER_PRIME_SUPPORT_CLOSURE",
+  "classification": "SOURCE_CANDIDATE_TWO_PRIME_SUPPORT_CLOSURE_NATIVE_UNVERIFIED",
+  "source_module": "AttackOnCollatz.PrimeSupportClosure",
+  "inputs": {
+    "basin_support": "AttackOnCollatz.Certificate.BasinPrimeSupport",
+    "unsupported_prime_support": "AttackOnCollatz.Certificate.DescendingUnsupportedPrimeSupport"
+  },
+  "equivalences": [
+    {
+      "statement": "AttackOnCollatz.Certificate.basinPrimeSupport_iff_effectiveAHVRPNTBasinPrime",
+      "meaning": "pointwise basin-prime support iff nonempty finite-window generator"
+    },
+    {
+      "statement": "AttackOnCollatz.Certificate.descendingUnsupportedPrimeSupport_iff_primeDescentGenerator",
+      "meaning": "descending unsupported-prime support iff nonempty strict prime-descent generator"
+    }
+  ],
+  "open_obligations": [
+    {
+      "id": "PS1",
+      "name": "BASIN_PRIME_SUPPORT",
+      "status": "OPEN",
+      "description": "Every positive target outside zero modulo three is hit by the forward orbit of a prime."
+    },
+    {
+      "id": "PS2",
+      "name": "DESCENDING_UNSUPPORTED_PRIME_SUPPORT",
+      "status": "OPEN",
+      "description": "Every unsupported prime forces a strictly smaller unsupported prime."
+    }
+  ],
+  "scope": "auxiliary conditional Collatz closure; distribution frontier and root MMSM goal unchanged",
+  "foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "workflow_provider_observed": "randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false
+  },
+  "evidence": {
+    "source_commit": "df2533d17313246172a3265c5d3bca077299480b",
+    "request": "collatz-prime-support-closure-df2533d-e08-r1-20261207",
+    "worker": "leaner-e-08",
+    "submission": "ACKNOWLEDGED",
+    "scheduler_observation": "UNKNOWN_NO_RUN_RECORD_AT_ONE_SHOT_READ",
+    "native_work": "UNKNOWN",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "binary_publication": "NONE"
+  },
+  "aggregate_root_imported": false,
+  "root_goal_changed": false
+}
