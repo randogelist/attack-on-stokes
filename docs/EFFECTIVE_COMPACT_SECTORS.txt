@@ -1,0 +1,634 @@
+ATTACK-ON-STOKES | B-TIER DERIVATION
+NSE_EFFECTIVE_COMPACT_SECTORS (C03)
+Version: 1.0-paper
+Date: 2026-12-07
+Source base: 11c7cda5459d280908e4fd3a54944e14bd56efc8
+Parent: ../B-Tier.txt, sections 6.3--6.6.
+Companion: EFFECTIVE_HORIZON_SURVIVAL.txt (C02, C04, C05).
+Classification: paper derivation of explicit effective compact sectors,
+with FRONTDOOR coding, computable spectral minimum and fixed-oracle
+selection corollaries. No Lean compilation or global NSE closure.
+
+0. EXACT THEOREM AND SCOPE
+
+Let d>=2 be an integer and s=floor(d/2)+2. Use the complete
+ambient H=H^s_sigma on R^d or H^s_{sigma,0} on the unit torus.
+Take the effective Fourier representation of the companion C02.
+For positive integer m define
+
+ K_T(m)={a in H: ||a||_{H^(s+1)}<=m};
+ K_R(m)={a in H: ||a||_{H^(s+1)}<=m, || |x|a ||_2<=m}.
+
+An extended norm is allowed to be infinity for ambient H data.
+The exact mathematical C03 theorem is that K_T(m), K_R(m) are
+nonempty compact subsets of H, uniformly effectively closed and
+effectively totally bounded, AND have uniformly computable dense
+sequences consisting of members of the sector. The proof below
+constructs external finite nets and internal dense sequences
+separately. No computation of an exact nearest point is needed.
+
+The smooth testing classes are X_T=C-infinity_{sigma,0} and
+X_loc={a in intersection_r H^r_sigma: || |x|a ||_2<infinity}.
+The sectors cover these classes in their ambient Sobolev realization,
+but also contain nonsmooth elements. In R^d the localization is
+essential to the finite-cover construction. No sigma-compact
+exhaustion of arbitrary smooth Sobolev data or compactness in the
+full smooth topology is claimed.
+
+The construction uses no NSE regularity assumption. Its downstream
+NSE corollaries use the exact finite-horizon survival and positive-time
+smoothing/moment-persistence derivations in C02. Ordinary classical
+lifespan identification and native QUANTUM_EXCLUSION action and GGH
+representation adapters remain separate interfaces.
+
+1. FIXED NORMS AND EFFECTIVE CLOSEDNESS
+
+Use Fourier phase exp(2*pi*i*x dot xi), zeta=2*pi*xi, and
+w_r=(1+|zeta|^2)^(r/2). The vector norms are the sum of component
+squares in the weighted Fourier L^2 space. Let P_N be projection
+to |xi|_infinity<=N (integer lattice frequencies on the torus).
+Let P be the orthogonal solenoidal projection. It commutes with
+P_N and is a contraction in every H^r norm. On the torus also
+remove the zero mode. These maps preserve the required real symmetry.
+
+For a in either sector,
+
+ ||(I-P_N)a||_{H^s}<=m/(1+N^2)^(1/2), N>=1.
+
+The factor 2*pi could improve this bound. For later rational estimates
+fix the integer
+
+ B_N=(1+49*d*N^2)^s.
+
+Then ||P_N P f||_{H^s}<=B_N ||f||_2, since 2*pi<7.
+
+The Sobolev constraint is effectively closed in H^s: its extended
+norm is the supremum of the computable quantities
+
+ Q_N(a)=||P_N a||_{H^(s+1)}.
+
+Each Q_N is continuous with a known effective H^s Lipschitz bound,
+for example L_N=1+49*d*N^2. The strict violation Q_N(a)>m can be
+semidecided by rational norm intervals. Dovetail over N.
+
+On R^d the first-moment constraint is effectively closed because
+
+ || |x|a ||_2 = sup_(R>=1) || |x|1_[-R,R]^d a ||_2.
+
+Write J_R for the bounded multiplier in the last expression.
+It maps H^s to L^2 with norm at most sqrt(d)*R<=d*R.
+Its norm on computable Sobolev names is computable: approximate
+by bounded Fourier step descriptions, invert these descriptions
+on the bounded spatial cube (products of explicitly computable
+sinc/exponential integrals), and use the multiplier bound and
+the input L^2 approximation error. A continuous bounded-frequency
+approximation to the Fourier description also suffices. The
+boundary of the cube causes no problem in L^2; no derivative of
+the spatial indicator is taken. Dovetail strict violations >m.
+
+Both extended norms are increasing suprema of bounded tests.
+Thus the constraints define closed, co-c.e. subsets of the complete
+ambient solenoidal H. Each contains zero. If the ambient space
+does not already impose solenoidality and real symmetry, impose
+these using the computable orthogonal projections.
+
+2. PERIODIC EXTERNAL FINITE NETS
+
+Input: positive rational epsilon, d,s,m. Take
+
+ N=ceil(4*m/epsilon)+1;
+ D=2*d*(2*N+1)^d;
+ q=epsilon/(4*B_N*D).
+
+D is an upper bound on the number of real and imaginary coordinates
+of all vector Fourier coefficients in the frequency cube.
+Every such coordinate for a in K_T(m) has magnitude <=m.
+Use the finite rational grid of multiples of q in
+[-q*ceil(m/q), q*ceil(m/q)] for every coordinate.
+
+For any a in the sector there is a rounded finite vector of
+coefficients differing from P_N a in unweighted L^2 norm by
+at most sqrt(D)*q<=epsilon/(4 B_N). The projection to the real,
+mean-zero, solenoidal Fourier subspace is an orthogonal contraction
+and fixes P_N a. It has computable rational coefficients on each
+nonzero integer frequency. The error in H^s after projection
+is at most epsilon/4. The Fourier tail is <epsilon/4.
+
+Enumerate all finite grid vectors, then project. This yields
+a finite external epsilon/2-net (with strict error <epsilon/2
+if rounding is chosen with a strict margin). The centers have
+computable H^s names uniformly. Their number is bounded by
+
+ (2*ceil(m/q)+1)^D.
+
+This is a finite constructive covering bound, not an efficient
+complexity estimate. The centers need not satisfy the higher
+Sobolev bound m. That constraint is handled by section 1.
+
+3. EUCLIDEAN EXTERNAL FINITE NETS WITHOUT HERMITE SPECTRA
+
+The moment controls escape in physical space. For a in K_R(m),
+
+ ||a||_{L^2(R^d\[-R,R]^d)}<=m/R.
+
+Partition [-R,R]^d into J^d cubes of side eta=2R/J. Let
+A_R,J be the orthogonal L^2 projection to cell averages,
+extended by zero outside the cube.
+
+The one-dimensional estimate on an interval I of length eta is
+
+ integral_I |f-f_I|^2
+ <= (1/eta) integral_I integral_I |f(x)-f(y)|^2 dx dy
+ <= eta^2 integral_I |f'|^2.
+
+The first inequality follows from Jensen (and also the exact
+variance identity with a factor 1/2); the second follows from
+Cauchy--Schwarz along the interval. Use coordinate averaging
+projections on each cube. They are commuting contractions, so
+telescoping and Cauchy--Schwarz give
+
+ ||a-A_R,J a||_2 <= m/R+sqrt(d)*eta*||grad a||_2
+                 <= m/R+d*m*eta.
+
+Apply this componentwise and sum over cubes. The derivative
+bound comes from ||a||_{H^(s+1)}<=m, not a higher norm assumption.
+
+Use the same N and B_N as section 2, and set
+
+ theta=epsilon/(4*B_N);
+ R=ceil(4*m/theta)+1;
+ J=ceil(8*R*d*m/theta)+1;
+ D=d*J^d;
+ q=theta/(4*D).
+
+Then m/R<theta/4 and d*m*(2R/J)<theta/4.
+
+Use the real orthonormal basis e_{C,i}=|C|^(-1/2)1_C e_i
+of the cell-average subspace, where C ranges over the cubes
+and e_i over vector coordinate directions. Since A_R,J is
+a contraction, each coefficient of A_R,J a has magnitude
+<=m. Round all D coefficients to the grid used in section 2
+with this new q. There exists a grid vector w with
+
+ ||w-A_R,J a||_2<=sqrt(D)*q<=theta/4;
+ ||a-w||_2<3 theta/4.
+
+For every grid vector define the center b=P_N P w.
+Then, since a=P a,
+
+ ||a-b||_{H^s}
+ <=||(I-P_N)a||_{H^s}+||P_N P(a-w)||_{H^s}
+ < epsilon/4+B_N*(3 theta/4)
+ < epsilon/2.
+
+All parameters are computed by rational arithmetic and finite
+enumeration. The number of grid vectors is at most
+(2*ceil(m/q)+1)^D. This gives an explicit external finite cover
+of K_R(m) with computable center names.
+
+The center b is computable in H^s, even though w is piecewise
+constant: the Fourier transform of each normalized cell indicator
+is a product of elementary interval integrals. On the bounded
+frequency cube these are uniformly computable continuous functions
+with explicit moduli. For the Leray symbol remove a small cube
+at zero, using a computable bound on the Fourier sup norm times
+the weighted volume; on the remainder the symbol is smooth
+with effective derivative bounds. Approximate with rational
+Fourier boxes to any weighted L^2 error. Sharp cutoff boundaries
+are exact rectangular supports and have measure zero.
+
+If the fixed C02 dense sequence (q_j) is required instead of
+the constructed centers, replace each center b by a q_j at
+strict H^s distance <epsilon/4. Search the dense list by
+dovetailing strict distance tests; density guarantees termination.
+This is a deterministic finite procedure. The resulting list
+covers K_R(m) with error <epsilon. The same replacement applies
+on the torus. No oracle is needed.
+
+4. COMPACTNESS AND EFFECTIVE UPPER COMPACTNESS
+
+Sections 1--3 give closedness in a complete metric space and
+effective total boundedness. The sectors are therefore compact.
+They also have an effective finite-cover test, proved via the
+binary coding in section 6. This is sometimes called upper
+computable compactness: coverage by a c.e. open set is a
+semidecidable condition, not a decision procedure.
+
+A general co-c.e. compact set need not have computable points.
+The next section is an additional theorem for THESE particular
+Sobolev sectors. It must not be inferred merely from compactness.
+
+5. INNER DENSITY: A SOLENOIDAL WEIGHTED-FOURIER IDENTITY
+
+On the torus, finite rational solenoidal Fourier polynomials
+are dense in H^(s+1)_{sigma,0}. For a in K_T(m), first scale by
+a rational factor 0<lambda<1 near one, then approximate in
+H^(s+1), leaving strict margin in the bound. Enumerate all such
+polynomials whose H^(s+1) norm is certified strictly less than m.
+Include zero. This supplies a uniformly computable dense sequence
+INSIDE K_T(m).
+
+For the Euclidean sector we need density in the stronger joint norm
+
+ ||a||_* = ||a||_{H^(s+1)} + || |x|a ||_2.
+
+It is not enough simply to apply the Leray projection to arbitrary
+weighted approximants: its derivative is singular at xi=0.
+Use the solenoidal constraint to remove this issue.
+
+Write v=hat a. Finite moment implies v in H^1(R^d) in the frequency
+variable and
+
+ ||grad_xi v||_2=2*pi*|| |x|a ||_2.
+
+The weak equation xi dot v=0 holds almost everywhere. Differentiate
+locally in the frequency variable. For each j, almost everywhere,
+
+ v_j=-xi dot partial_(xi_j) v.
+
+Here weak multiplication by xi is legitimate on every bounded
+frequency set. Summing the complex Cauchy--Schwarz inequalities
+over j gives the exact pointwise bound, away from xi=0,
+
+ |v(xi)|^2/|xi|^2 <= |grad_xi v(xi)|^2.
+
+Therefore
+
+ integral |v(xi)|^2/|xi|^2 dxi <=4*pi^2 || |x|a ||_2^2.
+
+This uses divergence freedom and the first moment, and is valid
+in dimension two as well as higher dimensions. It is not the
+unrestricted scalar Hardy inequality, which would fail at d=2.
+
+Choose smooth even radial cutoffs chi_(r,R) vanishing near zero
+and outside a large ball, equal to one on an expanding annulus,
+with derivative bounded by C/|xi| on the transition regions.
+The weighted L^2 norm with weight w_(s+1) of
+(1-chi_(r,R))v tends to zero as r decreases to zero and R grows.
+For the H^1 Fourier norm, the two derivative error terms are
+(1-chi)grad v and v grad chi. The first tends to zero by
+dominated convergence; the second is bounded by the vanishing
+tails of |v|^2/|xi|^2. Thus
+
+ chi_(r,R) v -> v in weighted L^2_(s+1) and H^1_xi.
+
+The cutoffs preserve xi dot v=0 and real symmetry. On a fixed
+compact annulus, approximate the cutoff by smooth compactly
+supported functions in H^1_xi, also controlling weighted L^2
+because the weight is bounded there. Mollification with small
+support stays away from zero. The smooth approximations need
+not initially be solenoidal. Apply P(xi), whose first derivatives
+are bounded on the annulus. Multiplication by this matrix is
+bounded in H^1 there, is contractive in the weighted L^2 norm,
+and fixes the target cutoff. Symmetrize by
+v(xi)->(v(xi)+conj(v(-xi)))/2. This is contractive in both norms
+and preserves solenoidality.
+
+An effective countable approximant family can be made from finite
+rational complex linear combinations of continuous piecewise
+multilinear tent functions on rational rectangular meshes, with
+compact supports separated from zero. Such functions are dense
+in H^1 among smooth compactly supported functions on the annulus:
+interpolate a smooth function on a sufficiently fine mesh, then
+round the finitely many coefficients finely enough to control
+both function and weak derivative. Use the corresponding
+computable solenoidal projection and real symmetrization.
+Mesh supports can be enumerated with a rational positive
+distance from the origin. The projected functions and their
+first weak derivatives are computable piecewise on their bounded
+supports, with effective moduli on each mesh piece. Consequently
+their weighted H^(s+1) norms and moment norms are computable
+by finite quadrature and Plancherel. The inverse Fourier
+functions belong to H^r for every r by bounded frequency support
+and have finite first moment. No assertion that tents give
+Schwartz functions is needed.
+
+This family is dense in the joint norm ||.||_* in the
+solenoidal weighted space. Density is a mathematical existence
+statement and does not presume a computable name for an
+arbitrary sector datum or its moment.
+
+Now take any a in K_R(m). Scale by 0<lambda<1 rational to
+leave strict margins in both norms, and approximate lambda a
+in ||.||_* using the family above. This yields members of
+K_R(m) arbitrarily close to a in H^s. Enumerate the approximants
+for which both strict inequalities
+
+ ||b||_{H^(s+1)}<m,  || |x|b ||_2<m
+
+are certified. Include zero; serialize the successful outputs
+with zero as a fallback at stages producing none. The resulting
+sequence is uniformly computable in H^s and dense INSIDE K_R(m).
+This also proves that the internal sequence can consist of
+localized smooth data, although it need not contain an actual
+singularity-producing datum.
+
+In particular, density of computable regular data alone
+still does not imply global regularity; an exceptional closed
+subset may miss all points of this particular dense sequence.
+
+6. EXACT FRONTDOOR CODING AND FINITE-COVER SEMIDECISION
+
+Fix the deterministic net construction above with radii
+epsilon_j=2^(-j-3), j>=0, producing nonempty lists F_m,j.
+Each list is indexed from zero; choose block length
+max(1,ceil(log_2 |F_m,j|)). A binary sequence encodes one
+center p_j per block. Reject invalid indices and any pair
+with strict violation of
+
+ ||p_j-p_(j+1)||_H<=2^(-j-1).
+
+All comparisons are semidecisions on computable center norms.
+Every infinite code avoiding these rejections has a limit a
+in H, with ||p_j-a||_H<=2^(-j). Each point of K_m has a code:
+choose centers within epsilon_j; the consecutive error is
+at most epsilon_j+epsilon_(j+1)<2^(-j-1).
+
+Reject codes whose limit violates the sector constraints, using
+finite prefix tests rather than running a solver on invalid names.
+In addition to the invalid-index and Cauchy rejections, enumerate
+a rejected cylinder whenever one of the following STRICT tests
+is certified at a completed block j:
+
+ Q_N(p_j)>m+L_N*2^(-j)              (some N>=1),
+ ||J_R p_j||_2>m+d*R*2^(-j)        (some R>=1, R^d only).
+
+Here Q_N,L_N,J_R are section 1's bounded tests. They are
+Lipschitz with the stated constants. A valid code of a sector
+point can never be rejected by them. Conversely, if a valid
+code converges to a point outside the sector, one fixed
+truncated norm exceeds m by a positive margin; for sufficiently
+large j the corresponding strict test is detected.
+
+For any uniformly c.e. open set U in H, given by a catalogue
+of balls B(q,r), add the strict rejection
+
+ r-||p_j-q||_H > 2^(-j)
+
+for every enumerated ball and completed block. A valid limit
+inside U has some ball with positive margin, hence this
+test eventually rejects it. A code of a point in K_m\U
+cannot be rejected.
+
+Enumerate all such rejected finite prefixes by deterministic
+dovetailing over indices, tests and precision requests. Each
+successful comparison reads finitely many completed blocks.
+Let S_l be the finite set of rejected prefixes emitted
+during the first l machine steps. Define
+
+ sigma in T_(m,U) iff no tau in S_|sigma| is a prefix of sigma.
+
+This is a recursive prefix-closed binary tree: if a node fails
+the prefix test, every extension fails it at the later stage,
+since S_l is increasing. Its infinite paths decode exactly
+K_m\U. This avoids a computable surjection onto an arbitrary
+co-c.e. compact set. Partial invalid codes never create extra
+infinite paths. We require no decision of equality between
+two computable reals.
+
+By Konig's lemma the following are equivalent:
+
+ K_m subset U;
+ [T_(m,U)]=empty;
+ exists l: T_(m,U) intersect {0,1}^l=empty.
+
+Enumerating finite levels and testing their finitely many
+nodes semidecides this condition. The empty level is a finite
+certificate of covering K_m by U. This completes the upper
+effective compactness claim in section 4.
+
+7. COMPUTABLE SECTOR SPECTRAL MINIMUM (NEW COROLLARY)
+
+Let nu>0 be computable and h a positive integer. Use the
+fixed uniformly computable 1-Lipschitz margin g_h:H->[0,1]
+constructed in EFFECTIVE_HORIZON_SURVIVAL.txt, section 7.
+Its zero set is exactly E_h={tau_H<=h}, under EHS.
+Define the ordinary real number
+
+ lambda_(nu,h,m)=min_(a in K_m) g_h(a).
+
+The minimum exists by compactness, since K_m is nonempty.
+It is uniformly COMPUTABLE, not just lower semicomputable.
+
+Lower approximation: for rational q, semidecide lambda>q
+using section 6 for the c.e. open set U={a:g_h(a)>q}.
+One may implement its rejection directly by
+g_h(p_j)>q+2^(-j). This is sound and complete for a valid
+code, by the Lipschitz bound.
+
+Upper approximation: for rational q, semidecide lambda<q
+by enumerating the internal dense points from section 5 and
+searching for g_h(b)<q. Continuity and density guarantee
+termination if the strict inequality holds. In particular
+this argument does NOT require the minimizer itself to be
+computable.
+
+For precision 2^(-n), dovetail rational brackets l<u of
+length <=2^(-n) until both lambda>l and lambda<u are certified.
+Such brackets always exist (allow l<0 and u>1). Output any
+rational in the certified bracket, e.g. its midpoint.
+This computes lambda uniformly in d,Omega,h,m and a computable
+positive viscosity name. For an ordinary recursive array fix
+unit viscosity, or fix an actual recursive viscosity name.
+
+For any full-support Borel probability measure on K_m,
+multiplication by g_h on L^2(K_m,mu_m) has spectral infimum
+lambda_(nu,h,m). A minimum zero is equivalent to nonempty
+E_h intersect K_m, even if the exceptional measure vanishes.
+
+Thus
+
+ lambda_(nu,h,m)>0 iff E_h intersect K_m=empty
+                  iff 0 not in spectrum(M_(h,m)).
+
+This is a computable sectorwise spectral lower edge of the
+QUANTUM_EXCLUSION measuring operator. It need not give
+a computable positive global lower bound, and zero equality
+of a computable real is not in general decidable.
+
+8. FRONTKNOB EXACT TREE AND POSITIVITY CERTIFICATES
+
+Fix the C02 ball catalogue U_h={tau_H>h}. Apply section 6
+to U_h. Equivalently, reject a completed block if
+g_h(p_j)>2^(-j), instead of the survival-ball test. Select one
+specific rejection rule and deterministic schedule and keep
+it fixed. Then
+
+ [T_(nu,h,m)] names exactly E_h intersect K_m.
+
+Let W_(nu,h,m)(l) count nodes at length l. Membership in
+T is decidable by bounded simulation of the rejected-prefix
+enumeration; W is a total recursive natural-number function.
+After the actual machine encoding is frozen, bounded universal
+simulation and a bounded sum over the 2^l strings give a
+primitive recursive width predicate. Do not equate this paper
+specification with an implemented machine.
+
+A second possible fixed certificate uses the spectral minimum.
+Let L(h,m,n) be the rational approximant to lambda with
+error <=2^(-n) computed by section 7. Then
+
+ lambda>0 iff exists n: L(h,m,n)>2^(-n).
+
+The strict comparison in the final test is between rationals.
+One direction uses the certified error bound; the other
+chooses n large enough that 2*2^(-n)<lambda. This is a
+recursive predicate with a semidecision for positive lambda.
+For theory-relative work retain the exact chosen program;
+its runtime or proof-theoretic growth cannot be identified
+with that of a different verifier merely because the zero
+sets agree.
+
+With the C02 smoothing and moment-persistence bridge,
+a Sobolev failure in K_m produces a smooth failure in X_T
+or X_loc, whereas every smooth datum in these classes lies
+in some sector. Hence the proposed compact-route closure is
+
+ R_nu(X) iff forall h,m lambda_(nu,h,m)>0
+         iff forall h,m exists l W_(nu,h,m)(l)=0
+         iff the least-empty-level search is total.
+
+This is the FRONTKNOB_BINARY_EXTINCTION and FK-TOT interface.
+The universal positivity statement is at most Pi^0_2.
+No positivity proof, termination proof, completeness result
+or logical independence conclusion is supplied.
+
+9. UNIFORM FIXED SUPERLOW MINIMIZER TEST SEQUENCE
+
+A new strengthening is possible because lambda is computable
+and its minimizer class is always nonempty. Define
+
+ M_(h,m)={a in K_m:g_h(a)=lambda_(nu,h,m)}.
+
+This is compact and effectively closed. Its binary coding
+uses section 6's sector tests and the additional rejection
+
+ |g_h(p_j)-lambda_(nu,h,m)|>2^(-j).
+
+All strict comparisons are semidecidable on the computable
+real values. The minimizer tree has an infinite path for
+EVERY h,m, regardless of the truth of NSE regularity. Unlike
+the exceptional tree, it is not necessary to decide whether
+the tree is empty before requesting a path.
+
+Choose once a binary diagonally noncomputable function P
+of superlow degree, using Superlow Basis on the nonempty
+effectively closed DNC_2 class. Then
+
+ P' equivalent_tt 0',  0 <_T P <_T 0'.
+
+Such a P is not computable by the diagonal property; it is
+below 0' by superlowness and strictly below it because its
+jump would otherwise be 0''. A binary DNC function computes
+a path uniformly from an index for an infinite recursive
+binary tree: at a node with infinitely many extensions,
+effectively form a partial program which outputs i if the
+i-th child subtree is found finite by searching its levels.
+At most one child can be finite. By the s-m-n construction,
+query P on an index for this program and choose the indicated
+bit, which differs from any child certified finite. The new
+node again has infinitely many extensions. Repetition gives
+a path under the promise of nonemptiness.
+
+Since every minimizer tree satisfies that promise, the same
+fixed P uniformly selects minimizers a_(nu,h,m) for all
+compact cells. No emptiness oracle or 0' case distinction
+is required. For each computable nu the construction may
+use its effective name, and for uniformity of the full
+array one can fix unit viscosity. All selected Sobolev
+names have degree <=_T P.
+
+If lambda=0 the selected minimizer is an actual finite-horizon
+failure; if lambda>0 it survives beyond h. For each chosen
+minimizer compute a rational local time 0<t_(h,m)<h,
+inside the certified Picard interval (shrink for weighted
+moment persistence on R^d), using C02 and the name of the
+minimizer. Set
+
+ w_(nu,h,m)=u_(a_(nu,h,m))(t_(h,m)).
+
+The effective half-derivative gain iteration gives a smooth
+name computable from P; weighted mild iteration preserves
+the first spatial moment on the Euclidean short interval.
+Restart and uniqueness give the exact shifted-horizon identity
+
+ lambda_(nu,h,m)=0 iff
+        tau(w_(nu,h,m)) <= h-t_(h,m).
+
+Keep the shift in this finite-horizon statement. A point
+regular past h might still fail after h, so no equivalence
+with failure by the UNSHIFTED h is asserted for the smoothed
+datum. The global testing equivalence is
+
+ R_nu(X) iff forall h,m: tau(w_(nu,h,m))=infinity.
+
+Forward follows because each smoothed datum belongs to X.
+Reverse follows from coverage of every smooth failure by
+some sector and the zero-minimum property and smoothing.
+This is the candidate
+NSE_UNIFORM_SUPERLOW_MINIMIZER_TEST_SEQUENCE.
+
+The same P can be fixed independently of d, domain,
+horizon and sector before these quantifiers. The result
+uses classical effective compact minimization and PA
+path selection; it does not compute P without an oracle.
+It is stronger than the previous 0'-computable sequence
+obtained by testing emptiness of exceptional trees. It
+does not establish that the sequence is ordinarily computable,
+nor that arbitrary finite-horizon failure trees can be
+decided using P.
+
+10. PACKAGE ASSEMBLY, SCOPE, AND EVIDENCE
+
+The central C03 compact-sector theorem is derived above
+using Fourier truncation, cell averages, rational grids,
+the solenoidal weighted Fourier identity, and elementary
+effective coding. The same ingredients give effective
+upper compactness and inner density, needed for the new
+computable spectral minimum. These are mathematical paper
+derivations, not compiled theorems.
+
+C02 supplies the actual survival margin and the finite
+horizon effective openness. C04/C05 supply effective smoothing
+and localization after a Sobolev witness. Section 6 constructs
+the C06 tree given these inputs. The superlow PA ingredient
+in section 9 is classical computability theory (C07).
+The C08 and C09 consequences are receiving implications
+of the assembled paper derivations. The exact native NSE
+lifespan, QE-PDE and GGH adapters, complete effective
+algorithms and source-level formalizations remain to be
+supplied. C10 universal positivity/totality is OPEN.
+
+Registered Euclidean Schwartz initial data are contained in
+X_loc. Regularity of X_loc follows from its compact testing
+sequence and implies Schwartz regularity. Neither the
+equivalence for the INTERNAL Schwartz superlow core nor
+the unrestricted H-infinity Euclidean superlow equivalence
+is proved here. The general Kleene-O route remains separate.
+The frozen MMSM goal and its fixed-law null-gap obligation
+are unchanged.
+
+Reference for the classical oracle ingredient:
+D. Diamondstone, D. Dzhafarov, R. Soare, Pi^0_1 Classes,
+Peano Arithmetic, Randomness, Computable Domination,
+Notre Dame J. Formal Logic 51 (2010), 127--159,
+Theorem 3.11 and PA-degree characterization in section 6.
+https://doi.org/10.1215/00294527-2010-009
+The compactification and minimizer deductions above are
+present derivations; no novelty claim is made.
+
+Next B-Tier target: freeze the exact C06 recursive machine
+and its input/output encodings, review the entire C01--C09
+assembly with exact native solution classes, and prepare
+separate receiving theorems. The three closure conjectures
+remain open. A specific formal theory must be locked before
+an NSE-specific independence argument.
+
+Workflow: provider observation
+randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78,
+NOTE-0051, unchanged. No project-goal change, new branch,
+provider pin adoption, explicit hashing, local Lean/Lake/kernel
+run, new compiler request, CI polling or evidence promotion.
+The old worker-07 request is not read, retried or extended.
+
+END EFFECTIVE COMPACT SECTORS PAPER DERIVATION

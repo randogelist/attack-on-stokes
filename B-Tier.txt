@@ -452,6 +452,16 @@ A Turing degree bounds information, not runtime.
 
 6.3 Compact sectors: extract first, smooth afterwards.
 
+Detailed C03 paper derivation:
+  docs/EFFECTIVE_COMPACT_SECTORS.txt
+Explicit finite nets use Fourier truncation on the torus and
+spatial cell averages plus bounded frequency projection on R^d.
+The solenoidal weighted-Fourier derivative identity additionally
+supplies an effective dense sequence INSIDE each sector. Hence
+the C02 spectral margin has a computable sector minimum, and
+nonempty minimizer trees admit a uniform fixed-superlow selector.
+These are paper-level results, not compiled native evidence.
+
 Use H^s ambient metric and the closed compact sectors
 
     K_T(m)={a in H^{s+1}_{sigma,0}: ||a||_{H^{s+1}}<=m};
@@ -535,6 +545,17 @@ digit structure. It is not an import of the historical
 Hausdorff-dimension theorem into NSE.
 
 6.5 Low and fixed superlow PA oracle.
+
+Strengthening (EFFECTIVE_COMPACT_SECTORS.txt, sections 7--9):
+the minimum lambda_(nu,h,m)=min_K g_h is uniformly computable.
+Its minimizer class is effectively closed and always nonempty.
+One fixed superlow PA oracle can therefore uniformly select
+minimizers, without deciding exceptional-tree emptiness; after
+effective positive-time smoothing they give a smooth testing
+sequence in the periodic/localized Euclidean classes. Retain the
+shifted horizon h-t0 for the exact finite-horizon equivalence.
+The global statement is unchanged; neither positivity nor
+global regularity is proved by this selection.
 
 Classical Low Basis: every nonempty effectively closed subset
 of Cantor space has a low path. Consequently, with the
@@ -851,7 +872,7 @@ Q04       EHRENFEST_OBSTRUCTION -> not NSE_B (conditional)      HISTORICAL_ROOT
 Q05       Dimensional cutoff-action escape adapter               OPEN_NATIVE
 C01       Effective Sobolev and smooth oracle names             SPECIFIED
 C02       EFF-SURVIVE effective local continuation              PAPER_ROUTE
-C03       Effective compact Sobolev sectors                     PAPER_ROUTE
+C03       Effective compact Sobolev sectors                     PAPER_DERIVATION
 C04       Effective positive-time smoothing                      PAPER_ROUTE
 C05       Euclidean moment persistence                          PAPER_ROUTE
 C06       FRONTDOOR recursive binary failure tree               PAPER_CONSTRUCTION
