@@ -30,16 +30,35 @@ Start with:
 3. [A-Tier navigation and evidence boundaries](A_TIER/README.md)
 4. [Machine-readable axiom and identity atlas](A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json)
 5. [Universal–Grand–Dedekind axiom addendum](A_TIER/UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md)
-6. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
-7. [Mathematical specification](docs/QUANTUM_EXCLUSION.md)
-8. [QUANTUM_EXCLUSION endpoints](endpoints/QUANTUM_EXCLUSION.md) and [machine register](endpoints/QUANTUM_EXCLUSION.json)
-9. [MMSM endpoints](endpoints/MMSM_ENDPOINTS.md) and [machine register](endpoints/MMSM_ENDPOINTS.json)
+6. [Axiom-elimination roadmap](A_TIER/AXIOM_ELIMINATION_ROADMAP.md)
+7. [Dependency graphs](A_TIER/DEPENDENCY_GRAPH.md)
+8. [Prepared audit-target manifest](A_TIER/GLOBAL_AUDIT_TARGETS.json)
+9. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
+10. [Mathematical specification](docs/QUANTUM_EXCLUSION.md)
+11. [QUANTUM_EXCLUSION endpoints](endpoints/QUANTUM_EXCLUSION.md) and [machine register](endpoints/QUANTUM_EXCLUSION.json)
+12. [MMSM endpoints](endpoints/MMSM_ENDPOINTS.md) and [machine register](endpoints/MMSM_ENDPOINTS.json)
 
 The A-Tierable registers separate the canonical ten-field AX batch from
 noncentral target-backed and design-stage bridge axioms. In particular, they
 record the exact selected Universal–Grand–Dedekind six-node chain and prevent
 its strong axiom-dependent consequences from being mistaken for unconditional
 proofs.
+
+The elimination roadmap orders finite proof recovery, frozen-source
+reconnection, object identification, cross-family Cayley bridges, the two
+MASTER_PACKAGE work inputs, MMSM native providers, and native GGH graph
+inversion. The dependency graphs show which arrows are theoremic and which
+remain AX, WX, or native-provider inputs.
+
+Two focused dependency-audit modules are prepared but uncompiled:
+
+```text
++MasterPackage.ATierableGlobalAudit:leanArts
++BTierLeanTreeMirror.ATierableGlobalAudit:leanArts
+```
+
+No worker is assigned and no immutable compiler request has been created for
+either target.
 
 The existing package entry point imports both anchors:
 
