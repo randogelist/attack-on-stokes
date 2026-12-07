@@ -1,6 +1,6 @@
 {
-  "schema": "sieg-und-heil-semantic-cycle-v2",
-  "prepared_from": "ca76451776f236d5810e6df223d24f73a2892d6f",
+  "schema": "sieg-und-heil-semantic-cycle-v3",
+  "prepared_from": "d15956365b9422dea9a79f1a6c297f36dada1763",
   "package": "sieg-und-heil",
   "source_status": "PREPARED_NOT_SUBMITTED",
   "rationale": "next cycle reintroduces literal master semantics after standalone closure admission",
@@ -22,8 +22,8 @@
     },
     {
       "slot": "D",
-      "target": "+MasterPackage:leanArts",
-      "purpose": "actual five-formulation two-WX master capstone"
+      "target": "+MasterPackage.SemanticCore:leanArts",
+      "purpose": "clean actual-semantic two-WX capstone"
     }
   ],
   "declared_dependencies": [
@@ -37,5 +37,7 @@
   "static_hardening": [
     "explicit right-associated And constructors in MASTER_PACKAGE_OF_AHVR",
     "explicit right-associated Challenger bundle constructors in capstones"
-  ]
+  ],
+  "clean_semantic_core": "MasterPackage/SemanticCore.lean",
+  "legacy_master_root_preserved": true
 }
