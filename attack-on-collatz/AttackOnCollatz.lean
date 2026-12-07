@@ -24,3 +24,4 @@ import AttackOnCollatz.AHVRSupportPrimeDefectMajorant
 import AttackOnCollatz.AHVRSupportNestedExecutableCertificates
 import AttackOnCollatz.AHVRSupportCheckedPrimeDefectMajorant
 import AttackOnCollatz.AHVRSupportTwentySevenBridge
+import AttackOnCollatz.AHVRSupportFirstReturnBatches27
