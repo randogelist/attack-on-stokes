@@ -97,7 +97,7 @@ def pairPrebuildComponents :
     trivial
 
 /-- Closed all-component input bundle for the strongest conditional front door. -/
-theorem pairPrebuildFullyDecomposedClosureInputs :
+def pairPrebuildFullyDecomposedClosureInputs :
     PairFullyDecomposedClosureInputs pairPrebuildStatements where
   AX_RH := True.intro
   WX_PAIR_LOGDERIV_COMPONENTS := pairPrebuildComponents
