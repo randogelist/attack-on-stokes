@@ -2,8 +2,9 @@ import AttackOnHardyLittlewood.Endpoint
 import AttackOnHardyLittlewood.PairEndpoint
 import AttackOnHardyLittlewood.PairFrontier
 import AttackOnHardyLittlewood.PairPrebuild
+import AttackOnHardyLittlewood.StrengthenedPrebuild
 
-/-! Compile-time axiom inspection for the public endpoints and closed prebuild. -/
+/-! Compile-time axiom inspection for the public endpoints and closed prebuilds. -/
 
 #print axioms AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_AFFINE
 #print axioms AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_TWO_FAMILY
@@ -22,3 +23,10 @@ import AttackOnHardyLittlewood.PairPrebuild
 #print axioms AttackOnHardyLittlewood.PAIR_PREBUILD_EQUIVALENCE_ATLAS
 #print axioms AttackOnHardyLittlewood.PAIR_PREBUILD_AHVR_RECEIVER
 #print axioms AttackOnHardyLittlewood.PAIR_PREBUILD_AHVR_COMPONENT_RECEIVER
+#print axioms AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR
+#print axioms AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_ALL_REGISTERED_PAIRS
+#print axioms AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_FINITE_FAMILY
+#print axioms AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_TWO_FAMILY_RATIO
+#print axioms AttackOnHardyLittlewood.STRENGTHENED_PREBUILD_ONE_PAIR
+#print axioms AttackOnHardyLittlewood.STRENGTHENED_PREBUILD_FINITE_FAMILY
+#print axioms AttackOnHardyLittlewood.STRENGTHENED_PREBUILD_TWO_FAMILY
