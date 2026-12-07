@@ -3,10 +3,11 @@ import AttackOnHardyLittlewood.Audit
 /-!
 # Fixed-gap Hardy--Littlewood AX/WX prebuild work check
 
-This target combines the fully named conditional formal closure, the direct
-`AX_RH`/`WX_PAIR_LOGDERIV_GRAM` receiver, decomposed WX component receiver,
-equivalence atlas, and both `AX_AHVRPNT`/`WX_TWO_POINT_INPUT` routes. Success
-checks only proposition-level wiring.
+This target combines the fully named conditional formal closure, the eleven-
+component closure, the direct `AX_RH`/`WX_PAIR_LOGDERIV_GRAM` receiver, the
+five-component Gram receiver, the equivalence atlas, and both
+`AX_AHVRPNT`/`WX_TWO_POINT_INPUT` routes. Success checks only proposition-level
+wiring.
 -/
 
 namespace AttackOnHardyLittlewood
@@ -16,12 +17,15 @@ theorem HARDY_LITTLEWOOD_PAIR_B_TIER_PREBUILD_READY :
     PairStatements.AllPrimePairs pairPrebuildStatements ∧
     PairStatements.AllPrimePairs pairPrebuildStatements ∧
     PairStatements.AllPrimePairs pairPrebuildStatements ∧
+    PairStatements.AllPrimePairs pairPrebuildStatements ∧
     (PairStatements.AllPrimePairs pairPrebuildStatements ↔
       pairPrebuildStatements.finiteToeplitzGram) ∧
     PairStatements.AllPrimePairs pairPrebuildStatements ∧
     PairStatements.AllPrimePairs pairPrebuildStatements := by
   constructor
   · exact PAIR_PREBUILD_CONDITIONAL_FORMAL_CLOSURE
+  constructor
+  · exact PAIR_PREBUILD_FULLY_DECOMPOSED_CONDITIONAL_FORMAL_CLOSURE
   constructor
   · exact PAIR_PREBUILD_AX_WX_DIRECT_RECEIVER
   constructor
