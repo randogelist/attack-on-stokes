@@ -29,21 +29,28 @@ Start with:
 2. [A-Tierable axiom and strong-identity register](A-TIERABLE-AXIOMS.md)
 3. [A-Tier navigation and evidence boundaries](A_TIER/README.md)
 4. [Machine-readable axiom and identity atlas](A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json)
-5. [Universal–Grand–Dedekind axiom addendum](A_TIER/UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md)
-6. [Grand-RH and PLSI analytic identity atlas](A_TIER/GRAND_RH_PLSI_IDENTITIES.md)
-7. [Axiom-elimination roadmap](A_TIER/AXIOM_ELIMINATION_ROADMAP.md)
-8. [Dependency graphs](A_TIER/DEPENDENCY_GRAPH.md)
-9. [Prepared audit-target manifest](A_TIER/GLOBAL_AUDIT_TARGETS.json)
-10. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
-11. [Mathematical specification](docs/QUANTUM_EXCLUSION.md)
-12. [QUANTUM_EXCLUSION endpoints](endpoints/QUANTUM_EXCLUSION.md) and [machine register](endpoints/QUANTUM_EXCLUSION.json)
-13. [MMSM endpoints](endpoints/MMSM_ENDPOINTS.md) and [machine register](endpoints/MMSM_ENDPOINTS.json)
+5. [Machine-readable strong theorem-root index](A_TIER/STRONG_IDENTITY_ROOTS.json)
+6. [Universal–Grand–Dedekind axiom addendum](A_TIER/UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md)
+7. [Grand-RH and PLSI analytic identity atlas](A_TIER/GRAND_RH_PLSI_IDENTITIES.md)
+8. [Axiom-elimination roadmap](A_TIER/AXIOM_ELIMINATION_ROADMAP.md)
+9. [Dependency graphs](A_TIER/DEPENDENCY_GRAPH.md)
+10. [Prepared audit-target manifest](A_TIER/GLOBAL_AUDIT_TARGETS.json)
+11. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
+12. [Mathematical specification](docs/QUANTUM_EXCLUSION.md)
+13. [QUANTUM_EXCLUSION endpoints](endpoints/QUANTUM_EXCLUSION.md) and [machine register](endpoints/QUANTUM_EXCLUSION.json)
+14. [MMSM endpoints](endpoints/MMSM_ENDPOINTS.md) and [machine register](endpoints/MMSM_ENDPOINTS.json)
 
 The A-Tierable registers separate the canonical ten-field AX batch from
 noncentral target-backed and design-stage bridge axioms. In particular, they
 record the exact selected Universal–Grand–Dedekind six-node chain and prevent
 its strong axiom-dependent consequences from being mistaken for unconditional
 proofs.
+
+The strong-root index names exact declarations and records whether each entry is
+an axiom atlas, a theoremic conditional identity, an axiom-backed consequence,
+an open-work receiver, a negative obstruction, or a named research boundary.
+It also records the source path, load-bearing inputs, and the limitation that
+must survive downstream reuse.
 
 The Grand-RH/PLSI addendum expands the Poisson–Lelong, PLSI, prime-Laguerre,
 weighted Fourier, circle-moment, AAUR, Taylor, and completed-zero equivalence
