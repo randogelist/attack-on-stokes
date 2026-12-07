@@ -1,0 +1,8 @@
+import ZeroDensityClosure
+
+#check CollatzActualProfile.ActualFrontier
+#check CollatzHardFrontier.ActualLayerMajorant
+#check CollatzHardFrontier.CofinalDyadicMajorant
+#check CollatzHardFrontier.SOUND_MAJORANT_DISCHARGES_FRONTIER
+#check CollatzZeroDensityATier.FrontierMajorantCertificate
+#check CollatzZeroDensityATier.MAZUR_FRONTIER_MAJORANT_ZERO_DENSITY_IMPLIES_COLLATZ
