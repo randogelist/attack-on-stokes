@@ -18,8 +18,9 @@ def frontierAGeneratedPrimeCoalescenceBatch100 :
     FrontierARawPrimeCoalescenceBatch27 100 :=
   frontierAGeneratedPrimeCoalescenceBatch27 100 500
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
 theorem frontierAGeneratedPrimeCoalescenceBatch100_check :
     frontierAGeneratedPrimeCoalescenceBatch100.check = true := by
   decide
