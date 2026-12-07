@@ -1,0 +1,66 @@
+{
+  "schema": "collatz-a-tier-certificate-closure-v1",
+  "package": "attack-on-collatz",
+  "native_target": "+AttackOnCollatz.CertificateClosure:leanArts",
+  "roots": {
+    "closure": "AttackOnCollatz.COLLATZ_A_TIER_CONSTRUCTIVE_CERTIFICATE_CLOSURE",
+    "expanded": "AttackOnCollatz.COLLATZ_FROM_EFFECTIVE_AHVRPNT_AND_PRIME_DEFECT_MAJORANT",
+    "ahvr_to_descent": "AttackOnCollatz.COLLATZ_FROM_EFFECTIVE_AHVR_BASIN_AND_STRICT_PRIME_DESCENT",
+    "defect_to_descent": "AttackOnCollatz.COLLATZ_FROM_BASIN_PRIMES_AND_PRIME_DEFECT_MAJORANT"
+  },
+  "classification": "SOURCE_CANDIDATE_CONSTRUCTIVE_CLOSURE_NATIVE_UNVERIFIED",
+  "scope": "auxiliary universal Collatz certificate receiver; existing distribution frontier, first-return package, and root MMSM goal unchanged",
+  "foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "workflow_provider_observed": "randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false
+  },
+  "source_modules": [
+    "AttackOnCollatz.CertificateCore",
+    "AttackOnCollatz.CertificateCheckers",
+    "AttackOnCollatz.CertificateSpine",
+    "AttackOnCollatz.AHVRBasinPrime",
+    "AttackOnCollatz.PrimeDefectMajorant",
+    "AttackOnCollatz.CertificateClosure"
+  ],
+  "finite_interfaces": {
+    "basin": "AttackOnCollatz.Certificate.BasinPrimeWindowCert",
+    "basin_generator": "AttackOnCollatz.Certificate.EffectiveAHVRPNTBasinPrime",
+    "defect": "AttackOnCollatz.Certificate.PrimeDefectMajorant"
+  },
+  "internal_closures": [
+    "finite prime extraction from positive filtered cardinality",
+    "natural-ranked elimination of all finite defect states",
+    "conversion of defect elimination to strict prime descent",
+    "strong induction closing every prime orbit",
+    "modulo-three escape",
+    "basin-prime transfer",
+    "universal positive Collatz closure"
+  ],
+  "open_obligations": [
+    {
+      "id": "C1",
+      "name": "EFFECTIVE_AHVRPNT_BASIN_PRIME",
+      "status": "OPEN",
+      "description": "For every positive target not divisible by three, construct a finite selector window with positive checked prime count and exact orbit paths into the target."
+    },
+    {
+      "id": "C2",
+      "name": "PRIME_DEFECT_MAJORANT_CERTIFICATE",
+      "status": "OPEN",
+      "description": "Construct a finite ranked state system capturing every unsupported prime and propagating each defect to a strictly lower-ranked defect state."
+    }
+  ],
+  "evidence": {
+    "source": "PREPARED",
+    "native_work": "NOT_SUBMITTED_NO_EXPLICIT_WORKER_ASSIGNMENT",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "binary_publication": "NONE"
+  },
+  "aggregate_frontdoor_imported": false,
+  "root_goal_changed": false,
+  "ci_request_created": false,
+  "source_commit": null
+}
