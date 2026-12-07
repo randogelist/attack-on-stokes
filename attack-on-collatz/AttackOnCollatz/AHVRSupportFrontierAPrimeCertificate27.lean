@@ -1,3 +1,4 @@
+import Mathlib.Data.Nat.Prime.Defs
 import AttackOnCollatz.AHVRSupportFrontierAPrimeCore27
 
 set_option autoImplicit false
