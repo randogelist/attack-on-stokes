@@ -2,7 +2,11 @@
 import Spine.Bridges.StokesBand
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Tactic
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 namespace AttackOnStokes.Bridges.TimePartition
 

@@ -1,6 +1,12 @@
 import Spine.Bridges.StokesPulse
 import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Tactic
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 namespace AttackOnStokes.Bridges.StokesSharp
 open MeasureTheory Set Filter
 open scoped ENNReal Interval Topology InnerProductSpace

@@ -4,7 +4,11 @@ import Mathlib.Analysis.Fourier.FourierTransformDeriv
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import Spine.Bridges.FourierScale
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Tactic
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 /-! The all-order Bessel scale on Euclidean space, with cycle frequencies and the
 physical factor 4π². The projective topology uses actual L² Bessel potentials.
 Distributional divergence and Fourier inversion are tested against Schwartz functions. -/

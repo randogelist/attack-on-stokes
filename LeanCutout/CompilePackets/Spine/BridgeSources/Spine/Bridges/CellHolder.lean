@@ -1,7 +1,8 @@
 
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Positivity
 import Mathlib.MeasureTheory.Integral.MeanInequalities
 
 namespace AttackOnStokes.Bridges.CellHolder

@@ -1,7 +1,8 @@
 import Spine.Bridges.ClockCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 import Spine.Bridges.M10_1
 
 /-! # M10.3 · FORCED_UNIT_COMPENSATION_IDENTITY

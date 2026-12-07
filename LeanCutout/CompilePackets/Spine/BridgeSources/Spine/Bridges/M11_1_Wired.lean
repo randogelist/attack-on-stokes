@@ -1,7 +1,12 @@
 import Spine.Bridges.M11_1
 import IsingCriticality.FinitePartition
 import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.SplitIfs
 
 namespace AttackOnStokes.Bridges.M11_1
 

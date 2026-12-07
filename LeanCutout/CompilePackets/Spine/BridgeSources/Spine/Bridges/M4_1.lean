@@ -3,7 +3,9 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 import Spine.Bridges.M4_1T
 import Spine.Bridges.M4_1R
 

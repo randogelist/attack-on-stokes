@@ -1,9 +1,9 @@
 # Direct conditional spine — source candidate
 
 The [local Spine checks](../LeanCutout/CompilePackets/Spine/Local/README.md)
-use the repository-owned Lean sources for the default endpoint selection and
-the periodic Stokes cutoff. The local target is prepared for a native worker
-build.
+use repository-owned Lean sources for the default endpoint selection, the
+periodic Stokes cutoff, and the additional registered modules. The builds are
+prepared for native worker checks.
 
 This batch implements proof bodies for the variational packet, normal equation,
 scalar decay, finite-length convergence and the exact existing conditional

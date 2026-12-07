@@ -1,6 +1,6 @@
 import Spine.Bridges.PhysicalGraph
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Tactic
+import Mathlib.Tactic.FunProp
 
 namespace AttackOnStokes.Bridges.SobolevChart
 

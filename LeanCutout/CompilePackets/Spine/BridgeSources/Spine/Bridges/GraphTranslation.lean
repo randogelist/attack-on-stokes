@@ -1,7 +1,7 @@
 import Spine.Bridges.M4_2
 import Spine.Bridges.GraphFourierOrbits
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Tactic
+import Mathlib.Tactic.FunProp
 
 namespace AttackOnStokes.Bridges.GraphTranslation
 

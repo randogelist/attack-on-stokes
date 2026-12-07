@@ -1,7 +1,12 @@
 import Spine.Bridges.FourierShell
 import Mathlib.MeasureTheory.Group.IntegralConvolution
 import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SimpRw
 
 namespace AttackOnStokes.Bridges.FourierProduct
 

@@ -1,7 +1,10 @@
 import ModifiedNSE.WindowComparison
 import ModifiedNSE.Physical
 import Mathlib.Analysis.Fourier.LpSpace
-import Mathlib
+import Mathlib.Analysis.Calculus.ContDiff.Defs
+import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 /-! Physical Euclidean NSE and the continuous-frequency Fourier criterion.
 The angular variable is ξ. Mathlib's L² Fourier transform takes cycles per

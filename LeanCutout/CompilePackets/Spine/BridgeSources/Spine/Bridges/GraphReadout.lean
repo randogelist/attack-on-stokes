@@ -3,7 +3,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Tactic
+import Mathlib.Tactic.FunProp
 
 namespace AttackOnStokes.Bridges.GraphReadout
 

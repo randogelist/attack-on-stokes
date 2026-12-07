@@ -2,7 +2,7 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Tactic
+import Mathlib.Tactic.FunProp
 namespace AttackOnStokes.Bridges.FrechetTower
 
 open Filter Set

@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
 import Spine.Bridges.M4_2T
 import Spine.Bridges.M4_2R
 

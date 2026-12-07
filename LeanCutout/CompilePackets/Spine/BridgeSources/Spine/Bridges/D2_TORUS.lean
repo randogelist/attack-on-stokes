@@ -1,7 +1,15 @@
 import ModifiedNSE.PhysicalFourierDerivatives
 import Mathlib.Analysis.Fourier.AddCircleMulti
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.SimpRw
 import Spine.Bridges.Prelude
 
 /-! # D2-TORUS · ARITHMETICAL_CINF_SIGMA_DIMENSIONAL_PERIODIC

@@ -2,7 +2,9 @@ import Spine.Bridges.D2_TORUS
 import ModifiedNSE.Euclidean
 import Mathlib.Data.Nat.Prime.Nth
 import Mathlib.Data.Nat.PrimeFin
-import Mathlib
+import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
+import Mathlib.Analysis.Normed.Lp.lpSpace
+import Mathlib.Tactic.Positivity
 
 /-! Conditional cross-domain Fréchet representation of the exact native
 smooth solenoidal data spaces, in each finite dimension d >= 2.
