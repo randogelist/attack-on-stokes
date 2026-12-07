@@ -1,0 +1,36 @@
+import MasterPackage.PublicFrontdoorV10
+
+set_option autoImplicit false
+
+/-!
+# Current minimal-AX MASTER_PACKAGE top-down audit V10
+
+This audit follows the new reduced carrier from endpoint-parametric links to the
+minimal public closure.  It is separate from the already-passed V9 audit so the
+dependency contraction is visible rather than hidden by the historical batch.
+-/
+
+#check MasterPackage.MinimalEndpointLinks.ONE_POINT_OF_CHARACTERWISE_LIFT_TO
+#check MasterPackage.MinimalEndpointLinks.TWIN_IFF_HVR_BERNSTEIN_TO
+#check MasterPackage.MinimalEndpointLinks.MINIMAL_REGISTERED_LINK_PACKET_CLOSES
+
+#check MasterPackage.SectorIdentityMinimal.MASTER_FORMULATION_AHVR_MINIMAL_DEFEATS_CHALLENGERS
+#check MasterPackage.SectorIdentityMinimal.REGISTERED_MINIMAL_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
+
+#check MasterPackage.MinimalEndpointLinksV2.MINIMAL_REGISTERED_LINK_PACKET_CLOSES_MINIMAL
+#check MasterPackage.MasterObligationsV5.MASTER_AHVR_OF_MINIMAL_AX_LINKED_SECTORS_V5
+#check MasterPackage.FiveFormulationsV4.REGISTERED_MINIMAL_AX_REDUCED_FIVE_FORMULATION_CLOSURE_V4
+#check MasterPackage.PublicFrontdoorV10.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V10
+
+#print axioms MasterPackage.MinimalEndpointLinks.ONE_POINT_OF_CHARACTERWISE_LIFT_TO
+#print axioms MasterPackage.MinimalEndpointLinks.TWIN_IFF_HVR_BERNSTEIN_TO
+#print axioms MasterPackage.MinimalEndpointLinks.REGISTERED_ONE_POINT_DIRECT
+#print axioms MasterPackage.MinimalEndpointLinks.REGISTERED_TWIN_DIRECT
+#print axioms MasterPackage.MinimalEndpointLinks.MINIMAL_REGISTERED_LINK_PACKET_CLOSES
+
+#print axioms MasterPackage.SectorIdentityMinimal.MASTER_FORMULATION_AHVR_MINIMAL_DEFEATS_CHALLENGERS
+#print axioms MasterPackage.SectorIdentityMinimal.REGISTERED_MINIMAL_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
+
+#print axioms MasterPackage.MasterObligationsV5.MASTER_AHVR_OF_MINIMAL_AX_LINKED_SECTORS_V5
+#print axioms MasterPackage.FiveFormulationsV4.REGISTERED_MINIMAL_AX_REDUCED_FIVE_FORMULATION_CLOSURE_V4
+#print axioms MasterPackage.PublicFrontdoorV10.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V10
