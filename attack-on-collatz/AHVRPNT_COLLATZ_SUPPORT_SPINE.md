@@ -16,6 +16,7 @@ current revision by matching request-bound diagnostics.
 - `AttackOnCollatz/AHVRSupportPairDefect.lean`
 - `AttackOnCollatz/AHVRSupportMazur.lean`
 - `AttackOnCollatz/AHVRSupportMazurPublished.lean`
+- `AttackOnCollatz/AHVRSupportPairCover.lean`
 
 ## Scalar support closure
 
@@ -81,6 +82,47 @@ total variation transfers both masses to prime starts. Their coexistence gives
 a fixed pair-purity deficit, so prime-pair mismatch tending to zero forces
 Collatz.
 
+## Finite exceptional-mass reduction
+
+`AHVRSupportPairCover.lean` lifts the existing finite theorem
+`disagreement_indicator_le` from one shifted pair to the full ordered-prime-pair
+law.
+
+For a pair `p,q`, the smaller start and positive gap are used. The explicit
+cover consists of:
+
+```text
+p <= B
+or a heavy residue modulo 2^(10*j)
+or a bad balanced-coalescence residue modulo 2^t.
+```
+
+The module defines
+
+```text
+pairRowCoverIndicator
+pairExceptionalIndicator
+pairExceptionalMass
+PairCoverScale
+PairCoverSchedule
+CollatzMovingPairExceptionalMassZero
+```
+
+and proves the finite bound
+
+```text
+primeMinimumPairDefectAt X
+  <= pairExceptionalMass X B t j
+```
+
+whenever `PairCoverScale X B t j` holds.
+
+Thus the hard two-point input is reduced to one concrete proposition:
+there exists a moving integer schedule for which the finite scale inequality
+holds eventually and the corresponding prime-pair exceptional mass tends to
+zero. This provider yields `CollatzMaskedMovingPairDefectH2` using the already
+constructed native balanced-coalescence estimate.
+
 ## Literal AHVR predicates
 
 The analytic receiving modules define explicit finite objects:
@@ -133,16 +175,6 @@ These are the two published conclusions actually needed by the pair-defect
 closure. They yield `MazurGoodDensityGap` and `MazurBadDensityGap` without
 assuming positive density for every possible orbit-minimum target.
 
-The literature-aligned capstones are
-
-```text
-AHVRPNT_MAZUR_PUBLISHED_COLLATZ_PAIR_DEFECT_H2_CLOSURE
-
-AHVRPNT_MAZUR_PUBLISHED_COLLATZ_IFF_PAIR_DEFECT_ZERO
-```
-
-with conclusion stated for the ordinary Collatz map.
-
 ## Optional stronger minimum-basin route
 
 `AHVRSupportMazur.lean` retains
@@ -159,20 +191,26 @@ and is used by the primary interface above.
 
 ## Main conditional closure
 
-The shortest literature-aligned chain is
+The most concrete literature-aligned chain is
 
 ```text
 MazurPublishedOrdinaryDensity
 + FixedWindowVarianceRate
-+ CollatzMaskedMovingPairDefectH2
++ CollatzMovingPairExceptionalMassZero
 -> PublishedOrdinaryCollatz.
+```
+
+The capstone is
+
+```text
+AHVRPNT_MAZUR_PUBLISHED_COLLATZ_EXCEPTIONAL_MASS_CLOSURE.
 ```
 
 The remaining substantive inputs are therefore:
 
 - the exact imported/ported Mazur published density roots;
 - the fixed-window variance premise, or its established AHVRPNT provider;
-- the moving, dyadically masked two-point prime-pair defect `H²` estimate.
+- vanishing of the explicit moving prime-pair exceptional mass.
 
 A native work pass would verify only the conditional Lean composition at its
 exact source revision. It would not prove any of these providers or establish
