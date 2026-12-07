@@ -130,9 +130,9 @@ theorem primeSupportCollatz_iff_checkpointDescent :
 
 /-- The two constructive descent formulations are equivalent. -/
 theorem primeMinimumDescent_iff_checkpointDescent :
-    PrimeMinimumDescent ↔ PrimeCheckpointDescent := by
-  rw [← primeSupportCollatz_iff_minimumDescent,
-    primeSupportCollatz_iff_checkpointDescent]
+    PrimeMinimumDescent ↔ PrimeCheckpointDescent :=
+  primeSupportCollatz_iff_minimumDescent.symm.trans
+    primeSupportCollatz_iff_checkpointDescent
 
 /-- Prime support makes the bad-prime mass identically zero at every cutoff. -/
 theorem primeBadSupportCofinalZero_of_primeSupportCollatz
