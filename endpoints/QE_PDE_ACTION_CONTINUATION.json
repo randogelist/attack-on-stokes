@@ -1,0 +1,57 @@
+{
+  "schema": "qe-pde-action-continuation-v1",
+  "target": "QE_PDE_ACTION_CONTINUATION",
+  "branch": "main",
+  "tier": "B-Tier",
+  "status": "paper_derivation_and_uncompiled_generic_receiver",
+  "frozen_project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "specification": "docs/QE_PDE_ACTION_CONTINUATION.txt",
+  "module": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.ActionContinuation",
+  "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/ActionContinuation.lean",
+  "scope": {
+    "analytic": "all finite d >= 2, flat torus mean-zero and R^d, H^s mild data",
+    "compact_testing": "periodic and localized Euclidean; Schwartz sufficient implication",
+    "computable_viscosity": "required for margin algorithms, not the energy estimate"
+  },
+  "identities": [
+    "Y' + nu Z <= C nu^(-3) ||u||_(dot H^alpha)^4 Y",
+    "A_h finite iff tau>h iff M_h finite",
+    "M<=m exp(C U/2); U<=nu^(-3) h M^4",
+    "ACTION_MARGIN_V1: min_K (1+A_h)^(-1)=(1+U)^(-1)",
+    "finite b_act: 2^b_act<=1+U<(32/3)2^b_act"
+  ],
+  "receivers": [
+    "QE_PDE_ACTION_CONTINUATION",
+    "sector_finite_iff_extinction",
+    "full_iff_sector_finite",
+    "NSE_FRONTKNOB_PHYSICAL_EXTINCTION"
+  ],
+  "providers": [
+    "native Sobolev and fractional product estimates",
+    "actual high-order energy identity and Gronwall",
+    "maximal strong solution continuation and class identification",
+    "smooth recovery including Euclidean first moment",
+    "compact sector calibration",
+    "dyadic transfer width and threshold instantiation",
+    "effective implementation and proof-theoretic encoding"
+  ],
+  "nonclaims": [
+    "no unconditional NSE regularity or singularity",
+    "no independence",
+    "no full native PDE proof in Lean",
+    "no executed certificate machine",
+    "no unrestricted Euclidean compact exhaustion",
+    "no MMSM closure or evidence promotion"
+  ],
+  "evidence": {
+    "source_preparation": true,
+    "native_work_pass": false,
+    "compiler_worker_assigned": false,
+    "compiler_request_submitted": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "provider_pin_changed": false,
+    "goal_changed": false
+  }
+}

@@ -147,6 +147,14 @@ the physical reciprocal-enstrophy clock in section 5.
 
 3. QUANTUM_EXCLUSION (SHARED PHYSICAL JUNCTION)
 
+Detailed F03 paper derivation and generic conditional receiver:
+  docs/QE_PDE_ACTION_CONTINUATION.txt
+The H^s energy estimate with alpha=(d-1)/2 gives
+  Y' + nu Z <= C nu^(-3)||u||_(dot H^alpha)^4 Y.
+Gronwall and the existing H^s restart criterion prove finite-horizon
+action iff survival on paper, without a separate L^(2d) restart
+theorem. The actual native analytical ingredients remain providers.
+
 For h>0 and s_c=(d-1)/2, use the actual nonnegative action
 
     A_i,h(a) = nu^(-3) integral_[0,min(h,tau_i(a)))
@@ -596,6 +604,17 @@ is still a separate frontier.
 
 6.6 FRONTKNOB binary extinction and the constructive conjecture.
 
+Action-based refinement (QE_PDE_ACTION_CONTINUATION.txt, sections 4--6):
+  U(h,m)=sup_K A_h(a);
+  M<=m exp(C U/2), U<=nu^(-3) h M^4.
+Thus physical amplification and QE action are finite together.
+ACTION_MARGIN_V1 computes (1+A_h)^(-1) by parallel survival and
+large-action searches. Its minimum is (1+U)^(-1), and the finite
+transfer depth b_act obeys 2^b_act<=1+U<(32/3)2^b_act. It is a
+new paper variant, not an already locked machine. The exact
+conditional receiver separates smooth recovery from Sobolev
+sector coverage and receives the numerical transfer calibration.
+
 Detailed quantitative B-Tier derivation:
   docs/FRONTKNOB_RECURSIVE_EXTINCTION.txt
 NET_TRANSFER_V1 uses internal compact-sector nets and rational
@@ -761,6 +780,12 @@ extended theory.
 
 7.2 Proposed true-but-unprovable route (main conjectural input).
 
+Direct action refinement: at the fixed reference cell, under totality,
+absence of a T-provably total majorant of U is equivalent to absence
+of such a majorant of b_phys or b_act, by the quantitative comparisons
+in QE_PDE_ACTION_CONTINUATION.txt. This gives another sufficient
+physical independence conjecture, not a proved growth lower bound.
+
 Intrinsic refinement: FRONTKNOB_RECURSIVE_EXTINCTION.txt proves
 on paper the quantitative PHYSICAL_MARGIN_V1 connection between
 b_phys and A=1+M. Under totality, the external statement that b_phys
@@ -891,7 +916,7 @@ trichotomy of physical states.
 ID        Endpoint / provider                                  State
 F01       GGH native finite-horizon soundness/completeness       OPEN_NATIVE
 F02       GGH compatible global exact representation           OPEN_NATIVE
-F03       QE-PDE finite-horizon action iff survival             PAPER_ROUTE
+F03       QE-PDE finite-horizon action iff survival             PAPER_DERIVATION
 F04       QE full vs nonempty physical exception               CONDITIONAL_LOGIC
 F05       QE spectrum / measure / pointed quotient             PAPER_DERIVED
 Q01       Actual canonical enstrophy and reciprocal identity    HISTORICAL_SOURCE

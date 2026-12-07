@@ -1,0 +1,581 @@
+ATTACK-ON-STOKES | B-TIER DERIVATION
+QE_PDE_ACTION_CONTINUATION (F03)
+Version: 1.0-paper + conditional receiving module
+Date: 2026-12-07
+Source base: d21f0329d0baa190d3d686a88c9b2b59196f32c8
+Parent specification: ../B-Tier.txt, sections 3, 6.6 and 7.
+Dependencies: EFFECTIVE_HORIZON_SURVIVAL.txt,
+EFFECTIVE_COMPACT_SECTORS.txt, FRONTKNOB_RECURSIVE_EXTINCTION.txt.
+Classification: classical continuation derivation and uncompiled
+generic Lean receiver. No native NSE work pass, actual singularity,
+global regularity, independence or MMSM closure is asserted.
+
+0. EXACT THEOREM AND SCOPE
+
+Fix finite integer d>=2, the unit flat torus T^d or R^d,
+and real viscosity nu>0. Choose s=floor(d/2)+2 and alpha=(d-1)/2.
+Use the Fourier convention exp(2*pi*i*x dot xi), the inhomogeneous
+Sobolev H^s norm, the homogeneous dot H^alpha norm, and the same
+orthogonal Leray projection P as C02. Real solenoidal data are
+mean-zero on the torus. All statements concern the actual unforced
+incompressible mild/strong trajectory with initial datum a in H^s,
+not an arbitrary Galerkin solution or an abstract graph path.
+
+Let tau(a)>0 be the maximal H^s mild lifespan from the local
+continuation theory. On its regular interval set
+
+ A(a,t)=nu^(-3) integral_0^t ||u_a(r)||_(dot H^alpha)^4 dr,
+ t<tau(a).
+
+For positive finite h define A_h(a) as the nonnegative improper
+integral over [0,min(h,tau(a))) (the value at the end of a regular
+slab is immaterial). Define M_h(a) as the extended supremum of
+||u_a(t)||_(H^s) over 0<=t<=h, t<tau(a).
+
+The theorem derived below is
+
+ A_h(a)<infinity iff tau(a)>h iff M_h(a)<infinity.    (QE-PDE)
+
+It follows from a high-order energy estimate, Gronwall's inequality
+and the SAME H^s local continuation theory used by the effective
+survival clock. It does not need a separate L^(2d) solution-class
+restart theorem. In particular, infinity at a finite terminal time
+is a consequence of the improper integral, not a convention.
+
+The theorem applies to each flat domain and each finite d separately.
+The analytical statement does not need computable viscosity.
+Computational corollaries use a computable positive viscosity name,
+or unit viscosity for the universal regularity problem. Ordinary
+classical persistence and equivalence to the native solution
+class (including pressure and trace conventions) must be matched.
+For smooth data this is the usual classical strong solution.
+A Euclidean Schwartz initial condition does not impose Schwartz
+tails on its entire evolution.
+
+1. PRODUCT ESTIMATE AT THE SERRIN SCALE
+
+Let J^s=(1-Delta)^(s/2) and put
+
+ Y(t)=||J^s u(t)||_2^2;
+ Z(t)=||grad J^s u(t)||_2^2.
+
+The fractional Leibniz (Kato--Ponce) inequality in the specific
+non-endpoint range needed here states
+
+ ||J^s(fg)||_2
+ <= C (||f||_p ||J^s g||_q + ||g||_p ||J^s f||_q),
+
+where
+
+ p=2d, q=2d/(d-1), 1/p+1/q=1/2.
+
+Both p and q lie strictly between 1 and infinity in every finite
+d>=2. Use the inhomogeneous Bessel-potential version, on R^d and
+the torus respectively. The standard Euclidean result is given by
+Grafakos--Oh (2014), and the corresponding torus result by
+Benyi--Oh--Zhao (2025). Apply componentwise to u tensor u and
+absorb dimension-dependent constants in the tensor norm.
+
+For w=J^s u, homogeneous Sobolev embedding of order 1/2
+and Fourier interpolation give
+
+ ||w||_(L^q) <= C ||w||_(dot H^(1/2))
+             <= C ||w||_2^(1/2) ||grad w||_2^(1/2).
+
+The homogeneous embedding is valid on R^d because 0<1/2<d/2.
+On the torus w has zero mean, so the homogeneous embedding
+also holds with the fixed periodic constant. The interpolation
+follows directly by Cauchy--Schwarz on the Fourier integral/sum.
+Consequently
+
+ ||u tensor u||_(H^s)
+ <= C ||u||_(L^(2d)) Y^(1/4) Z^(1/4).                (PRODUCT)
+
+No endpoint L^infinity Leibniz estimate is needed. The key
+exponent is 1/2 derivative for w, independently of d.
+
+2. NATIVE HIGH-ORDER ENERGY ESTIMATE
+
+At any positive regular time the mild solution is smooth in
+all Sobolev orders by the C02 smoothing argument. Pair the
+projected equation with J^(2s)u:
+
+ (1/2)Y' + nu Z
+   = <J^s(u tensor u), grad J^s u>.
+
+The equality uses commutation of J^s with P, div and Delta,
+self-adjointness of P, P u=u, and integration by parts.
+The tensor contraction is the actual NSE convection, not an
+unsigned surrogate. The sign of this pairing is not assumed.
+It can be bounded above using its absolute value:
+
+ (1/2)Y' + nu Z
+   <= C ||u||_(L^(2d)) Y^(1/4) Z^(3/4).
+
+Young's inequality with conjugate exponents 4/3 and 4, absorbing
+nu Z/2 into the left-hand side, gives
+
+ Y' + nu Z <= C_1 nu^(-3) ||u||_(L^(2d))^4 Y.
+
+For alpha=(d-1)/2, the homogeneous Sobolev embedding
+
+ ||u||_(L^(2d)) <= C_2 ||u||_(dot H^alpha)
+
+holds because 0<alpha<d/2 and
+1/(2d)=1/2-alpha/d. Again mean zero is essential for the
+homogeneous torus estimate; there is no low-frequency
+subtraction of the actual Euclidean datum. Combine the two:
+
+ Y' + nu Z <= C_* nu^(-3) ||u||_(dot H^alpha)^4 Y.     (ENERGY)
+
+Here C_*>0 depends on d,s and the fixed domain, but not on
+a,t,h or nu. No explicit numerical Sobolev constant is needed
+for the on-paper finiteness equivalence. Effective numerical
+bounds for the constants would be a further formal obligation
+if a numerical estimate uses them. In particular the norm
+bound has the scale nu^(-3), not a different time-action power.
+
+Justification for a general initial a in H^s:
+apply the identity on compact intervals strictly inside
+(0,tau), where positive-time smoothing supplies all derivatives.
+On R^d integration by parts can be justified by the L^2
+Fourier pairing and Sobolev approximation, avoiding boundary
+flux assumptions at infinity. Integrate first from t0>0
+and then send t0 down to zero, using H^s continuity at zero
+and nonnegative action integrals. These are standard analytical
+lemmas to realize in the native library; they do not assume
+existence beyond the regular interval.
+
+3. GRONWALL, LOCAL RESTART AND TERMINAL ACTION
+
+Drop the nonnegative term nu Z in (ENERGY) and use Gronwall.
+For every t<tau,
+
+ Y(t) <= Y(0) exp(C_* A(a,t)),
+
+or equivalently
+
+ ||u_a(t)||_(H^s)
+    <= ||a||_(H^s) exp((C_*/2) A(a,t)).              (AMP-A)
+
+This includes a=0, for which uniqueness gives the zero
+solution. No division by the initial norm is required.
+
+If A_h(a) is finite, then all the H^s norms up to the
+smaller of h and tau have a common finite bound from AMP-A.
+If tau<=h were finite, the C02 local contraction theory
+would give a positive existence length independent of the
+starting time for data with that norm bound. Restart at
+t sufficiently close to tau. Uniqueness identifies the
+overlap with the original solution; the resulting extension
+contradicts maximality. Thus A_h finite implies survival
+strictly beyond h, including the case tau=h.
+
+Conversely, if tau>h, the H^s path is continuous on the
+compact slab [0,h], so its H^s norm is bounded, and s>alpha
+gives finite action. A bounded M_h also implies A_h finite by
+the same estimate on the regular part of the slab. Therefore
+the three properties in QE-PDE are equivalent. If tau<=h,
+the integral really diverges at its finite endpoint.
+
+The proof can alternatively be expressed as a logarithmic
+necessary action cost for a hypothetical singularity.
+For a nonzero datum with finite maximal lifespan, C02's
+uniform local restart time implies, for times sufficiently
+near tau,
+
+ 1+||u_a(t)||_(H^s) >= c (tau-t)^(-1/2)
+
+with c>0 depending on the local constants and nu. The restart
+time inequality gives this directly (use a norm enclosure
+with uniformly bounded excess). Combining with AMP-A gives
+a logarithmically divergent lower bound for A(a,t) as
+t approaches tau. This is a necessary cost of breakdown,
+not a proof that a breakdown occurs.
+
+In source terms the finite-horizon action profile A n a
+uses h=n+1. The QE regularityDomain is the all-horizon
+finite-action set, whose equality to the ordinary
+global-regularity domain follows from QE-PDE and the
+cofinality of the integer horizons. No finite infinite-time
+action requirement is inserted. In all dimensions the
+global failure set is a countable union of closed finite-
+horizon failure sets, not necessarily closed itself.
+
+4. QUANTITATIVE COMPACT-SECTOR ACTION/AMPLIFICATION JUNCTION
+
+Use the nonempty compact K_m of C03, in the same H^s
+metric, with ||a||_(H^(s+1))<=m (and on R^d moment<=m).
+Define extended suprema
+
+ U(h,m)=sup_(a in K_m) A_h(a);
+ M(h,m)=sup {||u_a(t)||_(H^s):
+              a in K_m, 0<=t<=h, t<tau(a)}.
+
+For finite U, AMP-A and ||a||_(H^s)<=m give
+
+ M(h,m)<=m exp((C_*/2) U(h,m)).                      (SECTOR-A)
+
+Conversely, for finite M the action of every datum is at
+most nu^(-3) h M(h,m)^4, since dot H^alpha is dominated
+by H^s. Thus
+
+ U(h,m)<=nu^(-3) h M(h,m)^4.                         (SECTOR-M)
+
+Both bounds are also true in the extended-real sense for
+infinite right-hand sides. In particular
+
+ U(h,m)<infinity iff M(h,m)<infinity.
+
+By the physical margin and compactness proof in
+FRONTKNOB_RECURSIVE_EXTINCTION.txt (section 6), the latter
+is equivalent to every member of K_m surviving beyond h.
+The finite-action condition at every datum is enough on
+this compact sector; a uniform bound cannot be inferred
+from pointwise finite action on an arbitrary noncompact set.
+
+Let b_phys(h,m) be the completed-block extinction depth
+of the paper PHYSICAL_MARGIN_V1 variant. The prior theorem
+gives, when b_phys is finite,
+
+ 2^b_phys <= 1+M < (32/3)2^b_phys.
+
+Combining the comparisons gives
+
+ b_phys <= log_2(1+m)+(C_*/(2 ln 2)) U;
+ U < nu^(-3) h (32/3)^4 2^(4 b_phys).                (ACTION-DEPTH)
+
+The first inequality uses 1+m exp(c U)<=(1+m)exp(c U).
+The second uses M<1+M and h,nu>0. These are physical
+quantitative bounds, not statements about elapsed
+verification runtime or practical simulation resources.
+
+For each h,m we now have the complete paper-level junction
+
+ U finite iff M finite iff all sector data survive h
+          iff min_K gamma_h>0 iff b_phys finite.
+
+This gives both directions, including at a hypothetical
+singular datum. A large but finite U or M does not prove
+a singularity.
+
+5. ACTION_MARGIN_V1: A DIRECT QUANTUM_EXCLUSION ZERO FUNCTION
+
+There is a second intrinsic computable margin, simpler to
+interpret on the original QUANTUM_EXCLUSION scale:
+
+  gA_h(a)=1/(1+A_h(a)), with reciprocal of infinity = 0.
+
+The function is defined by the actual improper action; its
+zero set equals E_h by QE-PDE. It is not the earlier
+enumeration-dependent Lipschitz certificate margin g_h.
+
+5.1 Computability on arbitrary valid H^s names.
+
+Assume nu is given by a computable positive real name.
+For requested rational error eps>0 run two searches:
+
+ (S) Run the effective local continuation clock until a
+     completed time exceeds h. The finitely many computed
+     continuous H^s paths give the actual path on [0,h].
+     The map H^s -> dot H^alpha norm is computable by
+     Fourier truncation and the bounded weight ratio
+     |2*pi*xi|^alpha/(1+|2*pi*xi|^2)^(s/2)<=1.
+     Compute the action by effective integration of the
+     continuous fourth power on the compact time interval,
+     then compute its reciprocal to error eps.
+
+ (L) Dovetail rational regular times t<h contained in the
+     computed local segments. Compute the partial action
+     A(a,t) by the same integration procedure. Search for
+     a strict certified lower bound A(a,t)>L, with integer
+     L large enough that 1/(1+L)<=eps. Return zero when found.
+
+Both outputs are correct: (L) is correct even on a surviving
+trajectory because the total action is at least the detected
+partial action. If tau>h, (S) halts; if tau<=h, (L) halts
+because the improper action diverges, proved in section 3.
+Continuity on preterminal times and density of rational times
+justify the strict test. This is one uniform Type-2 algorithm.
+It does not first decide whether the datum blows up.
+
+This computability theorem uses only the effective path
+construction and the exact divergence implication, not an
+effective numerical estimate for C_*.
+
+5.2 Effective compact modulus, without numerical Sobolev
+constants in the transfer computation.
+
+On each K_m, total Type-2 computability of gA_h yields
+effective continuity. The C03 upper compactness and dense
+presentation yield a computable uniform modulus. An explicit
+finite-cover method is as follows.
+
+For target output tolerance e>0 enumerate rational ambient
+balls B(q,2r) on which the image of gA_h lies in some rational
+open interval of length <e. Such a sound covering catalogue
+can be obtained from finite name observations of the total
+real approximation algorithm. Equivalently first enumerate
+basic balls of the effectively open preimages of rational
+intervals of length <e, then enumerate rational balls whose
+doubled balls are certified inside one such basic ball.
+Every point is in a smaller ball B(q,r) of that catalogue
+because the preimages are open and cover H. Use C03's
+finite-cover semidecision to find finitely many of the smaller
+balls covering K_m. Take a positive rational eta strictly
+smaller than the least r among these balls. If a,b in K_m
+and ||a-b||<=eta, choose a smaller covering ball containing a;
+b lies in its doubled ball. Their outputs differ by <e.
+
+The effective openness of the preimages is with respect to
+the C02 admissible metric representation. The standard
+conversion from a finite fast-Cauchy name prefix to certified
+open balls can use strict error margins and dovetailing;
+equivalently regard this conversion as an explicit effective
+representation lemma to implement. No claim of an implemented
+modulus routine is made here.
+
+Using this modulus and the internal sector nets, define the
+same rational transfer recurrence as NET_TRANSFER_V1 with
+g=gA_h. Choose decreasing dyadic spatial radii r_j satisfying
+the modulus at e_j=2^(-j-3) and r_(j+1)<=r_j/2. All the
+hypotheses of the paper NT-GAP theorem hold. Call the resulting
+variant ACTION_MARGIN_V1 and its depth b_act(h,m).
+
+Define
+
+ LambdaA(h,m)=min_(a in K_m) gA_h(a).
+
+Since K_m is nonempty compact, the minimum exists and
+is uniformly computable from internal finite nets and the
+modulus. Its value satisfies the exact reciprocal identity
+
+ LambdaA(h,m)=1/(1+U(h,m)).                          (ACTION-GAP)
+
+For finite U use monotonicity and continuity of the reciprocal
+under the supremum. If U=infinity, values approach zero (or
+already equal zero), so the minimum is zero. This also follows
+from the compact survival equivalence in section 4.
+
+With the transfer theorem, when b_act is finite,
+
+ 2^b_act <= 1+U < (32/3)2^b_act;
+
+ b_act <= log_2(1+U) < b_act+log_2(32/3).
+
+Furthermore b_act=infinity iff U=infinity. This is the
+direct action-based alternative to the physical-norm depth.
+Neither variant replaces an already locked program without
+explicit review. The previous prefix tree and physical
+margin variant remain retained.
+
+6. THE THREE GGH CLOSURE PATHS ON ONE ACTION SCALE
+
+For the reference periodic cell, write R for universal
+smooth regularity. For the compact localized Euclidean
+extension use the corresponding smooth localized class.
+Sector coverage and positive-time recovery imply
+
+ R iff forall h,m U(h,m)<infinity
+   iff forall h,m M(h,m)<infinity
+   iff forall h,m b_act(h,m) finite
+   iff forall h,m b_phys(h,m) finite.
+
+For the forward implication, any failure in a Sobolev
+sector yields a smooth failure with shifted lifespan <=h.
+On R^d the finite first moment persists on the small
+restart interval. For the reverse implication, each smooth
+datum is in some sector. The Schwartz core is included in
+the localized class; no exact Schwartz-core compact
+equivalence or unrestricted R^d compact exhaustion is
+claimed.
+
+The GGH link additionally needs actual graph readout,
+soundness and completeness on the regularity domain,
+with compatible global witnesses. Missing GGH admission
+alone is not a physical singularity.
+
+QUANTUM_OBSTRUCTION (Q):
+An actual native stopped-clock witness, by the historical
+conditional Ehrenfest root and the exact solution calibration,
+gives a finite-lifespan datum a. It lies in some K_m and
+fails by some integer h. Thus
+
+ U(h,m)=M(h,m)=infinity;
+ LambdaA(h,m)=Lambda(h,m)=0;
+ b_act(h,m)=b_phys(h,m)=infinity.
+
+No such stopped witness is proved here.
+
+COMPUTATIONAL_CONSTRUCTION (C):
+Seek a total recursive majorant F(h,m) of U(h,m) on every
+compact sector. This is equivalent to totality of b_act:
+a total b_act gives 1+U<11*2^b_act, while any finite
+majorant forces every depth finite. The same holds for
+M and b_phys. Thus the original QE action, physical high
+Sobolev norm, and the two totality problems yield equivalent
+constructive closure targets under the exact bridges.
+Existence of such a majorant remains the central open
+conjecture. Do not equate finite simulations with proof
+of its universal existence.
+
+MATHEMATICAL_UNDECIDABILITY (I):
+Fix the unit-viscosity T^3 target and a sound effectively
+axiomatized theory T strong enough to formalize the
+specified arithmetic equivalence and elementary estimates.
+Write PT(T) for natural-valued functions whose computable
+totality is provable in T. Pair h,m using one fixed
+recursive pairing (e.g. the earlier Cantor pairing);
+fix actual program indices before a formal claim.
+
+Assuming R is true, hence both depths are total, the
+following EXTERNAL conditions are equivalent:
+
+ (I-A) no f in PT(T) majorizes U on all paired inputs;
+ (I-B) no f in PT(T) majorizes b_phys on all inputs;
+ (I-C) no f in PT(T) majorizes b_act on all inputs.
+
+For I-A <-> I-B use ACTION-DEPTH, fixed positive nu
+and a fixed integer exceeding C_*/(2 ln 2). The bound
+log_2(1+m)<=m for integer m>=1, exponential functions
+of natural-valued bounds, multiplication by the horizon
+and integer rounding preserve T-provable totality in the
+specified sufficiently strong theory. If U has a PT(T)
+majorant, these operations give one for b_phys; conversely
+a PT(T) majorant for b_phys gives one for U.
+The corresponding reciprocal depth comparison proves
+I-A <-> I-C.
+
+Consequently an intrinsic action-based sufficient
+independence conjecture is
+
+ forall h,m U(h,m)<infinity,
+ and forall f in PT(T) exists h,m U(h,m)>f(pair(h,m)).
+
+If T proves R iff totality of the chosen actual depth
+program, then a proof of R puts that program's function
+in PT(T), contradicting the growth condition above.
+Soundness rules out a T-proof of not R under the true
+regularity assumption. This would establish both
+nonprovability directions. No necessary characterization
+of unprovability is asserted. No lower bound of this
+type has been established. A concrete machine and its
+in-theory equivalence are still needed.
+
+7. CONDITIONAL LEAN RECEIVER -- EXACT INTERFACES
+
+New source:
+ B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/
+   QUANTUM_EXCLUSION/ActionContinuation.lean
+
+Namespace:
+ BTierLeanTreeMirror.QUANTUM_EXCLUSION.ActionContinuation
+
+The generic module imports the existing Core and uses the
+same ActionProfile D = Nat -> D -> ENNReal. It does not
+introduce a native PDE axiom. The receiving contracts are
+ordinary explicit theorem parameters:
+
+ ContinuationInputs:
+   survival implies finite actual action;
+   finite actual action implies finite actual amplification;
+   finite amplification implies survival.
+
+ SectorInputs:
+   smooth test class covered by the ambient compact sectors;
+   a sector action failure yields a smooth action failure
+   at the same horizon (positive-time recovery);
+   finite sector amplification iff every member of the sector
+   has finite individual amplification.
+
+ TransferCalibration:
+   cofinal lower thresholds;
+   finite upper thresholds;
+   nonzero width gives a lower bound for the sector quantity;
+   zero width gives an upper bound for the sector quantity.
+
+The last contract is a generic ordered receiver for the
+NT-SANDWICH inequalities. For PHYSICAL_MARGIN_V1 use
+the sector quantity 1+M, lower threshold (32/9)*2^j,
+upper threshold (32/3)*2^j, allowing a non-strict upper
+bound at an empty level. Actual numerical instantiation and
+the real transfer recurrence remain provider obligations.
+The generic theorem does not prove the dyadic constants
+or compute the tree.
+
+The separate native bridge is
+ (forall n, survives n a) iff physical global regularity
+of a in the stated class.
+
+Prepared declarations:
+ QE_PDE_ACTION_CONTINUATION
+ sector_finite_iff_extinction
+ full_iff_sector_finite
+ NSE_FRONTKNOB_PHYSICAL_EXTINCTION
+
+The last receives the calibrated actual profiles, sectors,
+widths and physical global criterion. It derives the
+conditional equivalence of pointwise regularity and
+all-sector finite extinction; it does not take this
+universal equivalence itself as a premise. It keeps ambient
+Sobolev sectors separate from the smooth testing class,
+and does not require the Low Basis Theorem to establish
+the all-sector totality equivalence. The oracle-core
+reduction uses its own earlier providers.
+
+The module is a B-Tier prepared source candidate, not an
+exported compiled signature. Source inspection only.
+No new axiom, sorry, proof bypass or compiler execution.
+
+8. REFERENCES AND DEPENDENCY REVIEW
+
+Classical inequalities used in sections 1--3:
+
+- L. Grafakos and S. Oh, The Kato-Ponce Inequality,
+  Communications in Partial Differential Equations 39 (2014),
+  1128--1157, doi:10.1080/03605302.2013.822885.
+  https://arxiv.org/abs/1303.5144
+  Non-endpoint Bessel-potential product estimate on R^d.
+
+- A. Benyi, T. Oh, T. Zhao, Fractional Leibniz Rule on the
+  Torus, Proceedings of the AMS 153 (2025), 207--221,
+  doi:10.1090/proc/17007.
+  https://arxiv.org/abs/2311.07998
+  Periodic version of the product estimate.
+
+- Classical homogeneous fractional Sobolev embeddings
+  and Fourier interpolation, with zero mean on T^d.
+  For the periodic embedding see A. Benyi and T. Oh,
+  The Sobolev inequality on the torus revisited.
+
+The paper derivation combines these standard ingredients
+with the project's fixed finite-horizon action and C02
+local solution construction. It is not a novelty claim
+about the Serrin continuation criterion. Native realization
+of the fractional product estimate, Sobolev embeddings,
+energy pairing, Gronwall, continuation and exact physical
+readout remains open in the receiving module. The effective
+path/integration and net algorithms and formal proof-theory
+encoding remain to be implemented.
+
+Next B-Tier step: isolate the precise reference-cell
+computable transfer predicate and the mathematical inputs
+for a true totality or growth-bound attack. The GGH graph
+and fixed Gaussian MMSM obligations remain separate.
+
+9. WORKFLOW AND EVIDENCE
+
+The frozen MMSM_ALL_DIMENSIONS_BOTH_DOMAINS goal, main
+branch, provider observation, toolchain and dependency pins,
+historical source identities and evidence are unchanged.
+Provider observation:
+randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78,
+NOTE-0051. No adopted pin change. This revision adds a
+paper derivation and a generic receiver to the existing
+QUANTUM_EXCLUSION aggregate. No local Lean/Lake/kernel
+run, explicit hashing, new compiler assignment/request,
+CI polling, native work pass, final certification,
+database admission or binary publication. Earlier worker-07
+request is not read, retried or extended.
+
+END QE-PDE ACTION CONTINUATION PAPER DERIVATION
