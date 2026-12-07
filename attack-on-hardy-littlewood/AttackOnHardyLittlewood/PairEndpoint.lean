@@ -4,8 +4,8 @@ import AttackOnHardyLittlewood.PairCore
 # Fixed-gap Hardy--Littlewood B endpoints
 
 These declarations assemble the proposition-level spine without introducing
-axioms.  Every research assumption remains an explicit argument or a field of
-the supplied bridge structures.
+axioms. Accepted A-Tier inputs use the `AX_*` prefix and unresolved work inputs
+use the `WX_*` prefix.
 -/
 
 namespace AttackOnHardyLittlewood
@@ -23,17 +23,26 @@ theorem ALL_WEIGHTED_IFF_ALL_PRIME_PAIRS
     exact (spine.weightedPrimePair gap).mpr (h gap)
 
 /--
-All fixed positive even-gap Hardy--Littlewood asymptotics from RH and the
-uniform logarithmic-derivative Gram package.
+All fixed positive even-gap Hardy--Littlewood asymptotics from the accepted
+A-Tier RH input and the unresolved logarithmic-derivative Gram work input.
 -/
 theorem HARDY_LITTLEWOOD_PAIR_ALL_FIXED_FROM_LOGDERIV
     (statements : PairStatements)
     (spine : PairBridgeSpine statements)
-    (hRH : statements.riemannHypothesis)
-    (hGram : statements.uniformLogDerivativeGram) :
+    (hAX_RH : statements.riemannHypothesis)
+    (hWX_PAIR_LOGDERIV_GRAM : statements.uniformLogDerivativeGram) :
     PairStatements.AllPrimePairs statements := by
   exact (ALL_WEIGHTED_IFF_ALL_PRIME_PAIRS statements spine).mp
-    (spine.logDerivativeReceiver hRH hGram)
+    (spine.logDerivativeReceiver hAX_RH hWX_PAIR_LOGDERIV_GRAM)
+
+/-- Canonical AX/WX-named direct conditional closure. -/
+theorem AX_RH_WX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
+    (statements : PairStatements)
+    (spine : PairBridgeSpine statements)
+    (inputs : PairAxiomInputs statements) :
+    PairStatements.AllPrimePairs statements :=
+  HARDY_LITTLEWOOD_PAIR_ALL_FIXED_FROM_LOGDERIV statements spine
+    inputs.AX_RH inputs.WX_PAIR_LOGDERIV_GRAM
 
 /-- Every-fixed-gap Hardy--Littlewood is equivalent to finite Toeplitz Gram convergence. -/
 theorem HARDY_LITTLEWOOD_PAIR_IFF_FINITE_TOEPLITZ_GRAM
@@ -92,19 +101,29 @@ theorem HARDY_LITTLEWOOD_PAIR_EQUIVALENCE_ATLAS
   · exact HARDY_LITTLEWOOD_PAIR_IFF_RENORMALIZED_RAMANUJAN_GRAM statements spine
 
 /--
-AHVRPNT-facing closure.  The theorem requires a separate two-point input; it
-does not promote fixed-test AHVRPNT reconstruction into a quadratic correlation
-estimate.
+AHVRPNT-facing closure. `AX_AHVRPNT` is accepted at A-Tier;
+`WX_TWO_POINT_INPUT` remains a work axiom and is not inferred from AHVRPNT.
 -/
 theorem AHVRPNT_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
     (statements : PairStatements)
     (spine : PairBridgeSpine statements)
     (interface : AHVRPairInterface statements)
-    (hAHVRPNT : interface.ahvrpnt)
-    (hTwoPoint : interface.twoPointInput) :
+    (hAX_AHVRPNT : interface.AX_AHVRPNT)
+    (hWX_TWO_POINT_INPUT : interface.WX_TWO_POINT_INPUT) :
     PairStatements.AllPrimePairs statements :=
   HARDY_LITTLEWOOD_PAIR_ALL_FIXED_FROM_LOGDERIV statements spine
-    (interface.rhClosure hAHVRPNT)
-    (interface.gramClosure hAHVRPNT hTwoPoint)
+    (interface.rhClosure hAX_AHVRPNT)
+    (interface.gramClosure hAX_AHVRPNT hWX_TWO_POINT_INPUT)
+
+/-- Canonical AX/WX-named AHVRPNT conditional closure. -/
+theorem AX_AHVRPNT_WX_TWO_POINT_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
+    (statements : PairStatements)
+    (spine : PairBridgeSpine statements)
+    (interface : AHVRPairInterface statements)
+    (hAX_AHVRPNT : interface.AX_AHVRPNT)
+    (hWX_TWO_POINT_INPUT : interface.WX_TWO_POINT_INPUT) :
+    PairStatements.AllPrimePairs statements :=
+  AHVRPNT_HARDY_LITTLEWOOD_PAIR_ALL_FIXED statements spine interface
+    hAX_AHVRPNT hWX_TWO_POINT_INPUT
 
 end AttackOnHardyLittlewood
