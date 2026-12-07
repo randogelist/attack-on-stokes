@@ -23,16 +23,18 @@ This directory separates five different objects that must not be conflated:
 | [`UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md`](UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md) | Noncentral target-backed and design-stage axioms, including the selected Universal–Grand–Dedekind six-node chain. | Static dependency register only. |
 | [`GRAND_RH_PLSI_IDENTITIES.md`](GRAND_RH_PLSI_IDENTITIES.md) | Poisson–Lelong, PLSI, prime-Laguerre, Fourier, circle-moment, AAUR, Taylor, and completed Grand-RH identities. | Conditional identity catalogue; no actual all-automorphic provider is supplied. |
 | [`NSE_QFB_COMPUTABILITY_IDENTITIES.md`](NSE_QFB_COMPUTABILITY_IDENTITIES.md) | Periodic action/lifetime, X=REGULAR, QFB, QFA, infinitesimal-QF, bounded Turing core, FRONTKNOB, and finite-depth extinction. | Conditional PDE/computability atlas; no universal regularity or recursive native implementation is supplied. |
+| [`GGH_DENSITY_EHRENFEST_IDENTITIES.md`](GGH_DENSITY_EHRENFEST_IDENTITIES.md) | Admitted-domain quotient/readout isomorphism, M4/M5 graph and Lie structures, M6 density/null-frontier identities, quantitative action gauge, DU duality, and Ehrenfest/Osgood obstruction laws. | Mixed theorem architecture and B-Tier A-Tierable candidates; terminal GGH_C/GGH_O remain open. |
 | [`ARITHMETIC_COMPUTATIONAL_IDENTITIES.md`](ARITHMETIC_COMPUTATIONAL_IDENTITIES.md) | Exact minFac GP first-hit encoding, prime-root decomposition/density, Collatz first-return certificates, and odd-zeta integer/Gram/GGH score equivalences. | Mixed exact, historical-work-pass, conditional, and B-Tier boundaries are itemized per section. |
 | [`YANG_MILLS_TRANSFER_IDENTITIES.md`](YANG_MILLS_TRANSFER_IDENTITIES.md) | NSE obstruction to GP/Markov conductance and Yang–Mills gap-obstruction receivers, plus physical GGH packet-transfer frontiers. | Conditional physics catalogue; no continuum-theory identification or Millennium conclusion is claimed. |
 | [`STRONG_IDENTITY_ROOTS.json`](STRONG_IDENTITY_ROOTS.json) | Initial machine theorem-root index for RH/Grand/PLSI/MMSM/GGH. | Static source index; not a kernel audit. |
 | [`EXTENDED_IDENTITY_ROOTS_V2.json`](EXTENDED_IDENTITY_ROOTS_V2.json) | NSE/QFB/computability, prime roots, Collatz, odd zeta, Yang–Mills, and historical V10 roots. | Static source index; later MasterPackage deltas supersede its current-frontier entries. |
 | [`EXTENDED_IDENTITY_ROOTS_V3.json`](EXTENDED_IDENTITY_ROOTS_V3.json) | V12 six-sector MasterPackage delta. | Superseded for the final representation rib by V4; V12 sector/AX reduction remains valid. |
 | [`EXTENDED_IDENTITY_ROOTS_V4.json`](EXTENDED_IDENTITY_ROOTS_V4.json) | Current V13 sampled-Herglotz theorem-root delta. | Static source index; no native work pass is inferred. |
+| [`EXTENDED_IDENTITY_ROOTS_V5.json`](EXTENDED_IDENTITY_ROOTS_V5.json) | GGH represented-domain, density, null-frontier, quantitative action, DU, Ehrenfest, and terminal-branch roots. | Static source index; proposed B-Tier endpoints remain unverified where indicated. |
 | [`A_TIERABLE_AXIOM_IDENTITY_ATLAS.json`](A_TIERABLE_AXIOM_IDENTITY_ATLAS.json) | Visible AX declarations, identity packages, local admissions, open providers, and anti-circularity rules. | Metadata only; not a kernel audit. |
 | [`AXIOM_ELIMINATION_ROADMAP.md`](AXIOM_ELIMINATION_ROADMAP.md) | Proof-recovery order from finite identities through object identification, bridges, MasterPackage, MMSM, and native GGH. | Planning document; no theorem or worker evidence. |
 | [`DEPENDENCY_GRAPH.md`](DEPENDENCY_GRAPH.md) | Mermaid and text graphs for the current MasterPackage, RH/Grand, PLSI, PDE, arithmetic, computation, Yang–Mills, GGH, and evidence stages. | Visualization only; dashed/open/AX edges remain premises. |
-| [`GLOBAL_AUDIT_TARGETS.json`](GLOBAL_AUDIT_TARGETS.json) | Prepared focused dependency-audit targets and immutable submission requirements. | A manifest creates no worker assignment or compile request. |
+| [`GLOBAL_AUDIT_TARGETS.json`](GLOBAL_AUDIT_TARGETS.json) | Prepared focused dependency-audit targets and immutable submission requirements, including V13. | A manifest creates no worker assignment or compile request. |
 | [`FRONTDOOR.json`](FRONTDOOR.json) | Existing source-bound FRONTDOOR certification/publication record. | Applies only to its exact theorem, source commit, package, certificate, admission, and publication binding. |
 
 ## Current MasterPackage frontier V13
@@ -54,19 +56,13 @@ representation/coordinate inputs:
   one-way BKQR -> Herglotz analytic reconstruction.
 ```
 
-V13 proves the reverse direction
+V13 proves `Herglotz -> BKQR` from sampling by evaluating the profile at
+nonnegative and negative integer coordinates and applying continuity of the
+real-part map. Hence:
 
 ```text
-Herglotz -> BKQR
-```
-
-from sampling by evaluating the profile at nonnegative and negative integer
-coordinates and applying continuity of the real-part map.
-
-Thus the full BKQR/Herglotz equivalence is reconstructed from:
-
-```text
-exact sampling + one-way BKQR -> Herglotz.
+exact sampling + one-way BKQR -> Herglotz
+  -> full BKQR ↔ Herglotz.
 ```
 
 Current roots:
@@ -87,6 +83,37 @@ MasterPackage.BKQRHerglotzSamplingRib
 Principal AHVRPNT and HVR Bernstein remain optional discharge routes for the
 one-point and twin sectors, not dependencies of the V13 core theorem.
 
+## GGH structural and terminal layers
+
+The GGH register distinguishes:
+
+```text
+Qrep_T ≃ D_T
+  exact representation of the already admitted domain;
+
+GGH_C : D_T = S
+  universal exact admission, open;
+
+GGH_O : accessible radial frontier is nonempty
+  actual obstruction branch, open.
+```
+
+M6 proves or targets density relations inside the ambient graph and admitted
+manifold, together with finite-dimensional nullity of the accessible radial
+frontier. Null frontier does not imply empty frontier or null nonadmitted
+remainder.
+
+Under small-data admission and openness:
+
+```text
+GGH_C ↔ not GGH_O.
+```
+
+The EH package gives exact datum-parameter commutator identities and proves that
+an actual finite accessible endpoint necessarily has graph-norm escape,
+degeneration of the selected Fourier observable, and divergent oriented
+Osgood-renormalized flux. It does not construct an endpoint.
+
 ## Machine-readable split
 
 ```text
@@ -103,7 +130,10 @@ EXTENDED_IDENTITY_ROOTS_V3.json
   = V12 six-sector dependency delta;
 
 EXTENDED_IDENTITY_ROOTS_V4.json
-  = V13 sampled-Herglotz dependency delta.
+  = V13 sampled-Herglotz dependency delta;
+
+EXTENDED_IDENTITY_ROOTS_V5.json
+  = GGH density/action/DU/Ehrenfest dependency delta.
 ```
 
 A theorem root may be valid conditionally while the selected inhabitant remains
@@ -125,12 +155,12 @@ readout rather than the current minimal capstone.
 
 ```text
 package: sieg-und-heil
-target family: CurrentTopDownAuditV13
+target: +MasterPackage.CurrentTopDownAuditV13:leanArts
+source: ../sieg-und-heil/MasterPackage/CurrentTopDownAuditV13.lean
 ```
 
-The branch contains a sampled-Herglotz top-down audit source. Source inclusion
-and `#print axioms` commands are not a native work pass. No request-bound
-finished result is claimed by this register.
+The branch contains the audit source. The manifest records `NOT_SUBMITTED`.
+Source inclusion and `#print axioms` commands are not a native work pass.
 
 ### MMSM and QUANTUM_EXCLUSION audit
 
@@ -168,6 +198,12 @@ Challengers.
 The V13 generic capstone receives one explicit structural identity carrier,
 six sector propositions, exact coordinate/sampling structures, and two logical
 or analytic representation ribs. It is not parametrized by the full AX batch.
+
+### GGH common and terminal layers
+
+M1–M6 form the common representation/graph/Lie/density architecture. DU and EH
+are shared theorem support. M7 constructive coverage and M8 actual obstruction
+are complementary terminal research branches, not sequential premises.
 
 ### Extended bridge layer
 
