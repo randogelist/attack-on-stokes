@@ -1,11 +1,13 @@
 {
-  "schema": "collatz-constructive-first-return-v2",
+  "schema": "collatz-constructive-first-return-v3",
   "package": "attack-on-collatz",
   "track": "AUXILIARY_CONSTRUCTIVE_CLOSURE",
   "primary_folder_target_changed": false,
   "stable_root_module": "AttackOnCollatz.Constructive27",
+  "scoped_root_module": "AttackOnCollatzConstructive",
   "stable_root_theorem": "AttackOnCollatz.MONKS_AND_WELLFOUNDED_FIRST_RETURN_27_IMPLIES_COLLATZ",
   "root_target": "+AttackOnCollatz.Constructive27:leanArts",
+  "scoped_target": "+AttackOnCollatzConstructive:leanArts",
   "aggregate_target": "+AttackOnCollatz:leanArts",
   "dependency": {
     "name": "CollatzFrontierSuperCandidate",
@@ -23,9 +25,10 @@
   "termination_providers": {
     "generic_measure": "FrontierSuper.ReturnMeasure27",
     "lexicographic_measure": "FrontierSuper.NatLexReturnMeasure27",
+    "finite_lex_certificate": "FrontierSuper.FiniteLexReturnCertificate27",
     "residue_rank_baseline": "FrontierSuper.FiniteReturnCertificate27",
     "affine_potential": "FrontierSuper.AffineReturnCertificate27",
-    "finite_lex_source": "FrontierSuper.FiniteLexReturnCertificate27"
+    "defect_lex_certificate": "AttackOnCollatz.DefectLexReturnCertificate27"
   },
   "arithmetic_generators": {
     "dyadic_affine": {
@@ -41,12 +44,26 @@
         "AttackOnCollatz.allOddPrefix_length_le_padicValNat"
       ],
       "meaning": "an all-odd prefix of length k consumes at least k units of the two-adic budget of n+1"
+    },
+    "affine_defect_valuation": {
+      "module": "AttackOnCollatz.AffineDefectValuation",
+      "endpoints": [
+        "AttackOnCollatz.expansionDefect_transport",
+        "AttackOnCollatz.expansionDefect_padicValNat_two_decreases",
+        "AttackOnCollatz.prefixExpansionDefect_padicValNat_two_decreases"
+      ],
+      "meaning": "expanding dyadic affine rules strictly lower the two-adic valuation of their fixed-point defect"
+    },
+    "rule_dichotomy": {
+      "module": "AttackOnCollatz.ReturnRuleDichotomy27",
+      "endpoint": "AttackOnCollatz.prefixRule_numeric_or_defect_descent",
+      "meaning": "each canonical rule is contracting above a finite threshold or expanding with defect-valuation descent"
     }
   },
   "active_certificate_target": {
-    "form": "finite phase plus well-founded depth",
-    "intended_depth": "fun n => padicValNat 2 (n + 1)",
-    "coverage_obligation": "every first return lowers the finite phase or, at equal phase, lowers the depth",
+    "form": "finite phase plus state-dependent two-adic defect depth",
+    "receiver": "AttackOnCollatz.DefectLexReturnCertificate27",
+    "coverage_obligation": "every first return matches a listed phase-drop edge or an equal-phase dyadic defect-transport edge",
     "status": "OPEN"
   },
   "native_work_evidence": [
@@ -107,6 +124,14 @@
       "result": "SUCCESS"
     },
     {
+      "module": "FrontierSuper.LexReturnCertificate27",
+      "source": "656b72742d055330d1e66c008d089e59a99dbe8f",
+      "worker": "leaner-e-02",
+      "run": 47881195550,
+      "job": 146846206976,
+      "result": "SUCCESS"
+    },
+    {
       "module": "AttackOnCollatz.DyadicAffine27",
       "source": "32b812c58a953c676cb36493b084755624990183",
       "worker": "leaner-e-02",
@@ -123,29 +148,110 @@
       "result": "SUCCESS"
     },
     {
-      "module": "AttackOnCollatz.Constructive27_AffineRoot",
-      "source": "cab9d904e95987e49cee9fcbe030d4cebe92210e",
+      "module": "AttackOnCollatz.TwoAdicReturn27",
+      "source": "137c0fe4e7a2e4d58430fd5dca8dd66830fc84b8",
       "worker": "leaner-e-02",
-      "run": 47877260066,
-      "job": 146832315654,
-      "result": "FINISHED_EXIT_0"
+      "run": 47881842007,
+      "job": 146848044698,
+      "result": "SUCCESS"
+    },
+    {
+      "module": "AttackOnCollatz.AffineDefectValuation",
+      "source": "3c3eb2a27562d1b5263e36f1b0be9c2e3eb3f641",
+      "worker": "leaner-e-02",
+      "run": 47882283325,
+      "job": 146849073897,
+      "result": "SUCCESS"
+    },
+    {
+      "module": "AttackOnCollatz.DefectLexCertificate27",
+      "source": "c60fdfb9124523d560d00928e58ebf74f5d5a295",
+      "worker": "leaner-e-02",
+      "run": 47883015541,
+      "job": 146851214388,
+      "result": "SUCCESS"
+    },
+    {
+      "module": "AttackOnCollatz.ReturnRuleDichotomy27",
+      "source": "1c3394f53db1e93c72aa6a89b4f672c6efef6a70",
+      "worker": "leaner-e-02",
+      "run": 47883486022,
+      "job": 146853710779,
+      "result": "SUCCESS"
+    },
+    {
+      "module": "AttackOnCollatz.Constructive27_GenericMeasureRoot",
+      "source": "b2278494ec7c68b597e60d484a1e17a15dc2715d",
+      "worker": "leaner-e-02",
+      "run": 47880431044,
+      "job": 146843553017,
+      "result": "SUCCESS"
+    },
+    {
+      "module": "AttackOnCollatz.Constructive27_LexRoot",
+      "source": "1a6b04e45ca54e8297199f16001f60b84f10fc02",
+      "worker": "leaner-e-02",
+      "run": 47880844880,
+      "job": 146844937495,
+      "result": "SUCCESS"
+    },
+    {
+      "module": "AttackOnCollatz.Constructive27_FiniteLexRoot",
+      "source": "1b5a15142dcb1c5f4acbab5b697b9621d0926b74",
+      "worker": "leaner-e-02",
+      "run": 47882638475,
+      "job": 146849920289,
+      "result": "SUCCESS"
     }
   ],
+  "aggregate_obstruction": {
+    "request": "collatz-aggregate-constructive27-3dba3bd2-e02-r1-20261207",
+    "source": "3dba3bd2092667b578cd434a8d5a3d96a63daf5a",
+    "run": 47881389358,
+    "job": 146846875876,
+    "result": "FINISHED_EXIT_1",
+    "scope": "UNRELATED_PREEXISTING_TOTAL_VARIATION_MODULES",
+    "failed_modules": [
+      "AttackOnCollatz.MinimumCoupling",
+      "AttackOnCollatz.ArithmeticWindow",
+      "AttackOnCollatz.FiniteSquareSieve"
+    ],
+    "constructive_leaf_failure": false
+  },
   "pending_work_checks": [
     {
-      "request": "collatz-finite-lex-return-27-656b7274-e02-r1-20261207",
-      "source": "656b72742d055330d1e66c008d089e59a99dbe8f",
-      "target": "+FrontierSuper.LexReturnCertificate27:leanArts"
+      "request": "collatz-residue-automaton27-0b9ddfad-e02-r2-20261207",
+      "source": "0b9ddfad642b6847db28f856c28bdb787b071473",
+      "target": "+AttackOnCollatz.ResidueAutomaton27:leanArts"
     },
     {
-      "request": "collatz-root-lex-constructive27-1a6b04e4-e02-r1-20261207",
-      "source": "1a6b04e45ca54e8297199f16001f60b84f10fc02",
-      "target": "+AttackOnCollatz.Constructive27:leanArts"
+      "request": "collatz-constructive-root-12e4d94f-e02-r1-20261207",
+      "source": "12e4d94f43f7010066c438e47e33aea08009bd87",
+      "target": "+AttackOnCollatzConstructive:leanArts"
     },
     {
-      "request": "collatz-aggregate-constructive27-3dba3bd2-e02-r1-20261207",
-      "source": "3dba3bd2092667b578cd434a8d5a3d96a63daf5a",
-      "target": "+AttackOnCollatz:leanArts"
+      "request": "collatz-residue-potential27-ed0124de-e02-r1-20261207",
+      "source": "ed0124de12f011dd1d66935addb005c885a1a63e",
+      "target": "+AttackOnCollatz.ResiduePotential27:leanArts",
+      "note": "old request depends on the superseded automaton source"
+    },
+    {
+      "request": "collatz-residue-phase27-137f1105-e02-r1-20261207",
+      "source": "137f1105787340da472872e8c33ef08a752fddff",
+      "target": "+AttackOnCollatz.ResiduePhase27:leanArts",
+      "note": "old request depends on the superseded automaton source"
+    },
+    {
+      "request": "collatz-section-excursion27-ec016d90-e02-r1-20261207",
+      "source": "ec016d90ddbcebb5da0c8a20abf6c3f8299cc4ae",
+      "target": "+AttackOnCollatz.SectionExcursion27:leanArts",
+      "note": "old request depends on the superseded automaton source"
+    },
+    {
+      "request": "collatz-local-first-return27-5dbcff29-e02-r1-20261207",
+      "source": "5dbcff29dedc420d35c61645823ed5341a7473ea",
+      "target": "+AttackOnCollatz.LocalFirstReturn27:leanArts",
+      "note": "old request depends on the superseded automaton source"
     }
   ],
   "evidence_boundary": {
