@@ -1,4 +1,5 @@
 import FrontierSuper.Capture27
+import FrontierSuper.ReturnMeasure27
 import FrontierSuper.ReturnCertificate27
 import FrontierSuper.AffineReturnCertificate27
 
@@ -6,9 +7,10 @@ import FrontierSuper.AffineReturnCertificate27
 # Constructive `20 mod 27` Collatz front door
 
 The published strongly-sufficient input is separated into divergent-orbit and
-nontrivial-cycle clauses. Three termination interfaces are retained:
+nontrivial-cycle clauses. Four termination interfaces are retained:
 
 * abstract well-foundedness of the first-return relation;
+* an arbitrary measure into any well-founded target relation;
 * a residue-only rank table, useful as a bounded-return baseline;
 * a state-dependent affine potential.
 
@@ -38,6 +40,29 @@ theorem MONKS_AND_WELLFOUNDED_FIRST_RETURN_27_IMPLIES_COLLATZ
   BAD_CAPTURE_AND_WELLFOUNDED_FIRST_RETURN_27_IMPLIES_COLLATZ
     (badOrbitHitsTwentyModTwentySeven_of_divergent_and_cycle hdiv hcycle)
     hWF
+
+/-- The two capture inputs plus a measure into an arbitrary well-founded
+relation imply shortcut Collatz. -/
+theorem MONKS_AND_RETURN_MEASURE_27_IMPLIES_SHORTCUT_COLLATZ
+    {α : Type*} {r : α → α → Prop}
+    (hdiv : DivergentOrbitHitsTwentyModTwentySeven)
+    (hcycle : NontrivialCycleHitsTwentyModTwentySeven)
+    (hWF : WellFounded r) (measure : ℕ → α)
+    (hMeasure : ReturnMeasure27 r measure) : ShortcutCollatz :=
+  BAD_CAPTURE_AND_RETURN_MEASURE_27_IMPLIES_SHORTCUT_COLLATZ
+    (badOrbitHitsTwentyModTwentySeven_of_divergent_and_cycle hdiv hcycle)
+    hWF measure hMeasure
+
+/-- The generic well-founded measure front door to ordinary Collatz. -/
+theorem MONKS_AND_RETURN_MEASURE_27_IMPLIES_COLLATZ
+    {α : Type*} {r : α → α → Prop}
+    (hdiv : DivergentOrbitHitsTwentyModTwentySeven)
+    (hcycle : NontrivialCycleHitsTwentyModTwentySeven)
+    (hWF : WellFounded r) (measure : ℕ → α)
+    (hMeasure : ReturnMeasure27 r measure) : Collatz :=
+  BAD_CAPTURE_AND_RETURN_MEASURE_27_IMPLIES_COLLATZ
+    (badOrbitHitsTwentyModTwentySeven_of_divergent_and_cycle hdiv hcycle)
+    hWF measure hMeasure
 
 /-- The two Monks-style capture inputs plus one valid finite residue-rank
 certificate imply shortcut Collatz. -/
