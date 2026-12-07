@@ -9,7 +9,7 @@ namespace AttackOnCollatz
 # Checked prime batches and prime-start Collatz
 
 The all-cutoff Boolean batch family is exactly the assertion that every prime
-start reaches one.  The reverse implication uses the fixed smaller prime `2`;
+start reaches one. The reverse implication uses the fixed smaller prime `2`;
 the forward implication closes by strong induction on the certified smaller
 prime.
 -/
@@ -102,14 +102,14 @@ every cutoff. -/
 theorem FRONTIER_A_PRIME_SUPPORT_IFF_CHECKED_BATCH_FAMILY :
     FrontierAPrimeSupportCollatz27 ↔
       FrontierACheckedPrimeCoalescenceBatchFamily27 :=
-  FRONTIER_A_PRIME_SUPPORT_IFF_COALESCENCE_DESCENT.trans
+  Iff.trans FRONTIER_A_PRIME_SUPPORT_IFF_COALESCENCE_DESCENT
     FRONTIER_A_PRIME_COALESCENCE_DESCENT_IFF_CHECKED_BATCH_FAMILY
 
 /-- Full shortcut Collatz implies the checked all-cutoff prime family. -/
 theorem checkedFrontierAPrimeBatchFamily27_of_collatzConjecture
     (hCollatz : CollatzConjecture) :
     FrontierACheckedPrimeCoalescenceBatchFamily27 := by
-  apply FRONTIER_A_PRIME_SUPPORT_IFF_CHECKED_BATCH_FAMILY.mp
+  apply Iff.mp FRONTIER_A_PRIME_SUPPORT_IFF_CHECKED_BATCH_FAMILY
   intro p hp
   exact hCollatz p hp.pos
 
