@@ -60,34 +60,64 @@ the fixed seed exceeds one, so `mersenne recordSeed` exceeds one, and
 `Nat.minFac_prime` supplies the primality of its least factor. The integer
 remains symbolic throughout.
 
-## Exact GP first-hit encoding
+## Analytical GP encoding of `minFac`
 
-[MinFacGP.lean](MinFacGP.lean) defines the real divisor diagonal
-
-\[
-D_N(q)=\mathbf 1_{\{2\le q,\ q\mid N\}}
-\]
-
-and proves the exact reversible identity
+[MinFacGP.lean](MinFacGP.lean) is universal in `N`; it contains no chosen
+Mersenne number or record-prime specialization. For `N > 1`, define
 
 \[
-q=\operatorname{minFac}(N)
-\iff
-D_N(q)=1\ \wedge\ \forall m<q,\ D_N(m)=0
-\qquad (N\ne1).
+\Sigma_N=\{q:2\le q\le N,\ q\mid N\}.
 \]
 
-The generic Mersenne specialization identifies `primeStep p` with this first
-GP hit, and the fixed endpoint
-`RECORD_SUCCESSOR_EQ_IFF_GP_FIRST_HIT` recovers the exact symbolic `Q`.
-Neither fixed GP theorem uses `RECORD_SEED_IS_PRIME`. The source does not yet
-claim dyadic compression, a killed shift, nilpotency, a resolvent identity, or
-reduced divisibility cost. See [MINFAC_GP_ENCODING.md](MINFAC_GP_ENCODING.md)
-for the theorem map and staged extension boundary.
+The module proves that `Nat.minFac N` is exactly the ground state of this
+finite spectrum. It then defines the exponential feature map and Gram kernel
+
+\[
+\phi_s(q)=e^{-sq},
+\qquad
+K_N(s,t)=\sum_{q\in\Sigma_N}\phi_s(q)\phi_t(q)
+         =\sum_{q\in\Sigma_N}e^{-(s+t)q}.
+\]
+
+The diagonal
+
+\[
+V_N(s)=K_N(s,s)=\sum_{q\in\Sigma_N}e^{-2sq}
+\]
+
+is the divisor partition function. The analytical recovery identity is
+
+\[
+\boxed{
+\operatorname{minFac}(N)
+=-\lim_{s\to\infty}\frac{1}{2s}\log K_N(s,s).}
+\]
+
+Factoring out the ground-state term gives the quantitative estimate
+
+\[
+\operatorname{minFac}(N)-\frac{\log|\Sigma_N|}{2s}
+\le
+-\frac{\log K_N(s,s)}{2s}
+\le
+\operatorname{minFac}(N).
+\]
+
+In particular, for `s > log N`, the ceiling of the middle expression is
+exactly `Nat.minFac N`. See
+[MINFAC_GP_ENCODING.md](MINFAC_GP_ENCODING.md) for the positive-kernel proof,
+normalized-variance limit, free-energy identity, log-slope identity and exact
+finite-parameter rounding formula.
+
+The Lean source currently proves the generic spectrum/ground-state theorem,
+the finite feature-factorization, symmetry, nonnegativity and Laplace forms.
+The normalized-variance and free-energy limits are named proposition
+interfaces with their complete B-Tier squeeze proof recorded in the document.
+No claim of reduced divisor-evaluation cost is made.
 
 `MinFacGP.lean` and `MinFacGPWorkCheck.lean` are prepared source only. No native
 worker has been assigned to this target, so no compilation or theorem-level
-axiom readout is claimed for the GP module yet.
+axiom readout is claimed for the analytical GP module yet.
 
 ## Source status
 
@@ -154,7 +184,7 @@ Package directory: `attack-on-primes`.
 | `+PrimeRootDensityWorkCheck:leanArts` | Counting partition, Chebyshev bound, and conditional density endpoints |
 | `+PrimeRootSieveReductionWorkCheck:leanArts` | Unconditional finite reduction to prime pairs |
 | `+PrimeRootWorkCheck:leanArts` | Combined prime-root package and theorem-level axiom reports |
-| `+MinFacGPWorkCheck:leanArts` | Exact `minFac` first-hit encoding and theorem-level axiom reports; not yet run |
+| `+MinFacGPWorkCheck:leanArts` | Generic divisor spectrum, Gram/Laplace identities and analytical target interfaces; not yet run |
 
 The package pins Lean `leanprover/lean4:v4.33.0` and mathlib
 `db584cd6d46c92f209a44c0f1c829460d327499d`. Its dependency manifest retains the
