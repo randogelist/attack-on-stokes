@@ -9,7 +9,7 @@ namespace AttackOnCollatz
 # Exact checked-batch characterization of prime coalescence
 
 An accepted batch at every finite cutoff contains, at cutoff `p`, an accepted
-certificate for the prime input `p`.  Therefore no restriction-compatibility
+certificate for the prime input `p`. Therefore no restriction-compatibility
 assumption is needed to recover the proposition-level prime descent statement.
 -/
 
@@ -30,7 +30,7 @@ theorem frontierAPrimeCoalescenceDescent27_of_checkedBatchFamily
   have hValid :
       FrontierAValidPrimeCoalescenceCert27 p (batch.certificate i) :=
     (FrontierARawPrimeCoalescenceBatch27.check_eq_true_iff.mp hChecked) i
-  exact ⟨(batch.certificate i).q, hValid.1.nat_prime, hValid.2.1,
+  exact ⟨(batch.certificate i).q, hValid.1, hValid.2.1,
     (batch.certificate i).leftSteps,
     (batch.certificate i).rightSteps, hValid.2.2⟩
 
