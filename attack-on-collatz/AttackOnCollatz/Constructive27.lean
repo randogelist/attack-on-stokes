@@ -9,8 +9,8 @@ spine with the root `AttackOnCollatz.step` and `AttackOnCollatz.iterate`
 definitions. The primary total-variation target remains unchanged.
 
 The stable endpoint accepts abstract well-foundedness of the first-return
-relation. Residue-only and affine certificate interfaces remain concrete
-sufficient providers.
+relation. A generic measure into any well-founded target relation, residue-only
+certificates, and affine certificates remain explicit sufficient providers.
 
 All theorem families remain conditional on the explicit `20 mod 27` capture
 inputs and on their stated termination input.
@@ -83,6 +83,10 @@ abbrev FirstReturn27 (m n : ℕ) : Prop :=
 abbrev FirstReturnWellFounded27 : Prop :=
   FrontierSuper.FirstReturnWellFounded27
 
+abbrev ReturnMeasure27 {α : Type*} (r : α → α → Prop)
+    (measure : ℕ → α) : Prop :=
+  FrontierSuper.ReturnMeasure27 r measure
+
 abbrev FiniteReturnCertificate27 :=
   FrontierSuper.FiniteReturnCertificate27
 
@@ -107,6 +111,28 @@ theorem MONKS_AND_WELLFOUNDED_FIRST_RETURN_27_IMPLIES_COLLATZ
   collatzConjecture_of_frontierShortcutCollatz
     (FrontierSuper.MONKS_AND_WELLFOUNDED_FIRST_RETURN_27_IMPLIES_SHORTCUT_COLLATZ
       hdiv hcycle hWF)
+
+/-- Direct root-package endpoint from bad-orbit capture and a measure into an
+arbitrary well-founded relation. -/
+theorem RETURN_MEASURE_27_IMPLIES_COLLATZ
+    {α : Type*} {r : α → α → Prop}
+    (hCapture : BadOrbitHitsTwentyModTwentySeven)
+    (hWF : WellFounded r) (measure : ℕ → α)
+    (hMeasure : ReturnMeasure27 r measure) : CollatzConjecture :=
+  collatzConjecture_of_frontierShortcutCollatz
+    (FrontierSuper.BAD_CAPTURE_AND_RETURN_MEASURE_27_IMPLIES_SHORTCUT_COLLATZ
+      hCapture hWF measure hMeasure)
+
+/-- Integrated generic-measure front door. -/
+theorem MONKS_AND_RETURN_MEASURE_27_IMPLIES_COLLATZ
+    {α : Type*} {r : α → α → Prop}
+    (hdiv : DivergentOrbitHitsTwentyModTwentySeven)
+    (hcycle : NontrivialCycleHitsTwentyModTwentySeven)
+    (hWF : WellFounded r) (measure : ℕ → α)
+    (hMeasure : ReturnMeasure27 r measure) : CollatzConjecture :=
+  collatzConjecture_of_frontierShortcutCollatz
+    (FrontierSuper.MONKS_AND_RETURN_MEASURE_27_IMPLIES_SHORTCUT_COLLATZ
+      hdiv hcycle hWF measure hMeasure)
 
 /-- Direct root-package endpoint from bad-orbit capture and a finite residue
 certificate. -/
