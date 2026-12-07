@@ -1,0 +1,61 @@
+{
+  "schema": "collatz-a-tier-certificate-spine-v1",
+  "package": "attack-on-collatz",
+  "native_target": "+AttackOnCollatz.CertificateSpine:leanArts",
+  "roots": {
+    "proof_carrying": "AttackOnCollatz.COLLATZ_A_TIER_CERTIFICATE_SOUNDNESS",
+    "raw_checked": "AttackOnCollatz.COLLATZ_A_TIER_RAW_CERTIFICATE_SOUNDNESS",
+    "expanded": "AttackOnCollatz.COLLATZ_FROM_BASIN_PRIMES_AND_STRICT_PRIME_DESCENT"
+  },
+  "classification": "SOURCE_CANDIDATE_SOUNDNESS_SPINE_NATIVE_UNVERIFIED",
+  "scope": "auxiliary universal-closure certificate soundness; existing distribution frontier and root MMSM goal unchanged",
+  "foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "workflow_provider_observed": "randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false
+  },
+  "source_modules": [
+    "AttackOnCollatz.CertificateCore",
+    "AttackOnCollatz.CertificateCheckers",
+    "AttackOnCollatz.CertificateSpine"
+  ],
+  "internal_closures": [
+    "finite reachability composition",
+    "forward-tail convergence",
+    "coalescence transfer",
+    "escape from zero modulo three",
+    "strong induction over strict smaller-prime descent",
+    "basin-target transfer",
+    "Boolean raw-certificate lifting",
+    "certificate-system soundness"
+  ],
+  "global_inputs": [
+    "AttackOnCollatz.Certificate.BasinPrimeGenerator",
+    "AttackOnCollatz.Certificate.PrimeDescentGenerator"
+  ],
+  "open_obligations": [
+    {
+      "id": "C1",
+      "name": "EFFECTIVE_AHVRPNT_BASIN_PRIME",
+      "status": "OPEN",
+      "description": "Construct a checked basin-prime certificate for every positive target not divisible by three."
+    },
+    {
+      "id": "C2",
+      "name": "PRIME_DEFECT_MAJORANT_CERTIFICATE",
+      "status": "OPEN",
+      "description": "Construct strict smaller-prime coalescence globally, directly or through a finite checked majorant."
+    }
+  ],
+  "evidence": {
+    "source": "PREPARED",
+    "native_work": "NOT_SUBMITTED_NO_EXPLICIT_WORKER_ASSIGNMENT",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "binary_publication": "NONE"
+  },
+  "root_goal_changed": false,
+  "ci_request_created": false,
+  "source_commit": null
+}
