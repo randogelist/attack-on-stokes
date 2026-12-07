@@ -1,0 +1,32 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v8",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "theorem": "MasterPackage.PublicFrontdoorV8.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V8",
+  "core_master_inputs": {
+    "direct_sectors": [
+      "ZERO_LINE",
+      "AFFINE_CORRELATION",
+      "AFFINE_TAIL",
+      "GOLDBACH_REFLECTION"
+    ],
+    "one_point": "RegisteredOnePointIdentification",
+    "twin": [
+      "RegisteredTwinBernsteinIdentification",
+      "REGISTERED_HVR_BERNSTEIN_EDGE"
+    ]
+  },
+  "representation_inputs": {
+    "logical_ribs": [
+      "AHVR<->GP",
+      "BKQR<->HERGLOTZ"
+    ],
+    "coordinate_identification": "GPTraceHausdorffIdentification",
+    "theoremic_rib": "HVR<->BKQR"
+  },
+  "enriched_twin_coordinates_required": false,
+  "exact_challenger_specializations": 6,
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}
