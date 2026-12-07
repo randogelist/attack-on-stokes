@@ -26,10 +26,20 @@ native GGH soundness, and representation-gap estimate remain explicit inputs.
 Start with:
 
 1. [Project goal](PROJECT_GOAL.txt)
-2. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
-3. [Mathematical specification](docs/QUANTUM_EXCLUSION.md)
-4. [QUANTUM_EXCLUSION endpoints](endpoints/QUANTUM_EXCLUSION.md) and [machine register](endpoints/QUANTUM_EXCLUSION.json)
-5. [MMSM endpoints](endpoints/MMSM_ENDPOINTS.md) and [machine register](endpoints/MMSM_ENDPOINTS.json)
+2. [A-Tierable axiom and strong-identity register](A-TIERABLE-AXIOMS.md)
+3. [A-Tier navigation and evidence boundaries](A_TIER/README.md)
+4. [Machine-readable axiom and identity atlas](A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json)
+5. [Universal–Grand–Dedekind axiom addendum](A_TIER/UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md)
+6. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
+7. [Mathematical specification](docs/QUANTUM_EXCLUSION.md)
+8. [QUANTUM_EXCLUSION endpoints](endpoints/QUANTUM_EXCLUSION.md) and [machine register](endpoints/QUANTUM_EXCLUSION.json)
+9. [MMSM endpoints](endpoints/MMSM_ENDPOINTS.md) and [machine register](endpoints/MMSM_ENDPOINTS.json)
+
+The A-Tierable registers separate the canonical ten-field AX batch from
+noncentral target-backed and design-stage bridge axioms. In particular, they
+record the exact selected Universal–Grand–Dedekind six-node chain and prevent
+its strong axiom-dependent consequences from being mistaken for unconditional
+proofs.
 
 The existing package entry point imports both anchors:
 
@@ -78,4 +88,3 @@ worker under [CI_WORKFLOW.md](CI_WORKFLOW.md) and
 [ci/workflow.json](ci/workflow.json). Assistant-local Lean, Lake, kernel audits,
 and hashing are prohibited. No worker was assigned or dispatched for this
 source-development revision.
-
