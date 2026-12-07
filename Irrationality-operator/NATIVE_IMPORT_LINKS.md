@@ -55,6 +55,13 @@ The facade delegates to `NumberTheory.Frontdoor.frontdoor_native` and
 `NumberTheory.Frontdoor.native_hausdorffMeasure_critical`. It adds no
 mathematical premise and does not copy either proof.
 
+## Repository-source build
+
+The [local FRONTDOOR package](Local/README.md) uses the same theorem and
+facade sources with the shared repository foundation and a Lake manifest
+without external dependencies. Its source inventory is prepared for the
+assigned native E worker check.
+
 ## Extension rule
 
 Future project endpoints should receive one facade module

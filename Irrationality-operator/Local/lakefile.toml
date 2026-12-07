@@ -1,0 +1,127 @@
+name = "FrontdoorLocal"
+fixedToolchain = true
+defaultTargets = ["FrontdoorLocalCheck"]
+
+[[lean_lib]]
+name = "FrontdoorLocalCheck"
+
+[[lean_lib]]
+name = "FrontdoorSources"
+srcDir = ".."
+roots = []
+globs = [
+  "Frontdoor",
+  "Frontdoor.AlphabetEdge",
+  "Frontdoor.AnchorBridge",
+  "Frontdoor.ArithmeticClosure",
+  "Frontdoor.Assembly",
+  "Frontdoor.Certificates",
+  "Frontdoor.ClippingCriterionEdge",
+  "Frontdoor.CodingMeasureEdge",
+  "Frontdoor.ConcreteAdmission",
+  "Frontdoor.ConcreteScaleBalance",
+  "Frontdoor.ConcreteScaleLimit",
+  "Frontdoor.ConcreteSystem",
+  "Frontdoor.CountingEdge",
+  "Frontdoor.CubicGrowthEdge",
+  "Frontdoor.CubicLogErrorEdge",
+  "Frontdoor.Definitions",
+  "Frontdoor.DenominatorEdge",
+  "Frontdoor.DimensionClosure",
+  "Frontdoor.DimensionOrder",
+  "Frontdoor.EventualClippingEdge",
+  "Frontdoor.FiniteCoverEdge",
+  "Frontdoor.FrostmanMeasureEdge",
+  "Frontdoor.FrostmanScaleEdge",
+  "Frontdoor.GeneralSystem",
+  "Frontdoor.GeometricGrowthEdge",
+  "Frontdoor.GeometryContracts",
+  "Frontdoor.IntegerWitness",
+  "Frontdoor.InteriorWeightEdge",
+  "Frontdoor.LocalizationEdge",
+  "Frontdoor.NativeArithmetic",
+  "Frontdoor.NativeCodingMeasure",
+  "Frontdoor.NativeHausdorffLower",
+  "Frontdoor.NativeHausdorffUpper",
+  "Frontdoor.NativeTopology",
+  "Frontdoor.PerfectCardinality",
+  "Frontdoor.PrefixEdge",
+  "Frontdoor.PrefixGridEdge",
+  "Frontdoor.PrefixSeparationEdge",
+  "Frontdoor.ProjectAssembly",
+  "Frontdoor.ProjectClosure",
+  "Frontdoor.ProjectInputs",
+  "Frontdoor.ResidualBridge",
+  "Frontdoor.RoundingErrorEdge",
+  "Frontdoor.ScaleBalanceEdge",
+  "Frontdoor.ScaleLimitEdge",
+  "Frontdoor.VariableTailEdge",
+  "Frontdoor.WeightAdmissionEdge",
+  "Frontdoor.WorkCheck",
+  "Intermediate.Bridge01",
+  "Intermediate.Bridge02",
+  "Intermediate.Bridge03",
+  "Intermediate.Bridge04",
+  "Intermediate.Bridge05",
+  "Intermediate.Bridge06",
+  "Intermediate.Bridge07",
+  "Intermediate.Bridge10",
+  "Intermediate.ConcreteCore",
+  "Intermediate.Core",
+  "Intermediate.CubicFamilyCore",
+  "Intermediate.Edge01",
+  "Intermediate.Edge02",
+  "Intermediate.Edge03",
+  "Intermediate.Edge04",
+  "Intermediate.Edge05",
+  "Intermediate.Edge06",
+  "Intermediate.Edge07",
+  "Intermediate.Edge08",
+  "Intermediate.Edge09",
+  "Intermediate.LacunaryCore",
+  "NativeImports",
+  "NativeImports.Frontdoor",
+  "NativeImports.WorkCheck",
+]
+
+[[lean_lib]]
+name = "Mathlib"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["Mathlib.+"]
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "Aesop"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "Batteries"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["Batteries.+"]
+leanOptions = { linter.missingDocs = true }
+
+[[lean_lib]]
+name = "ImportGraph"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["ImportGraph.+"]
+
+[[lean_lib]]
+name = "LeanSearchClient"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "Plausible"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "ProofWidgets"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["ProofWidgets.+"]
+
+[[lean_lib]]
+name = "Qq"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
