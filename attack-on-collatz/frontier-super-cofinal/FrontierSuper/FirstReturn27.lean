@@ -111,12 +111,16 @@ theorem section_reachesOne_of_wellFoundedFirstReturn27
     (hWF : WellFounded FirstReturn27) :
     ∀ n : ℕ, TwentyModTwentySeven n → ReachesOne n := by
   intro n
+  let P : ℕ → Prop := fun x => TwentyModTwentySeven x → ReachesOne x
+  change P n
   refine WellFounded.induction hWF n ?_
-  intro n ih hsec
+  intro n ih
+  change TwentyModTwentySeven n → ReachesOne n
+  intro hsec
   by_contra hbad
   obtain ⟨m, hret⟩ := firstReturn27_of_bad hCapture
     (twentyModTwentySeven_pos hsec) hsec hbad
-  have hmReach : ReachesOne m := ih m hret hret.2.1
+  have hmReach : ReachesOne m := (ih m hret) hret.2.1
   exact (bad_of_firstReturn27 hbad hret) hmReach
 
 /-- Bad-orbit capture plus abstract first-return termination implies shortcut
