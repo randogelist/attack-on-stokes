@@ -1,0 +1,15 @@
+{
+  "schema": "sieg-und-heil-specialisation-atlas-v1",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "chain": [
+    "MASTER_AFFINE_CORRELATION",
+    "SPECIALISATION_FIXED_SHIFT",
+    "SPECIALISATION_PRIME_PAIRS",
+    "SPECIALISATION_TWIN_WEIGHTED"
+  ],
+  "exact_challenger_specialization": "SPECIALISATION_FIXED_SHIFT <-> CHALLENGER_HARDY_LITTLEWOOD",
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}

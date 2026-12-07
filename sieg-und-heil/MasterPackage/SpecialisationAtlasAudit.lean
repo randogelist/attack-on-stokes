@@ -1,0 +1,12 @@
+import MasterPackage.SpecialisationAtlas
+
+set_option autoImplicit false
+
+#check MasterPackage.SpecialisationAtlas.SPECIALISATION_FIXED_SHIFT
+#check MasterPackage.SpecialisationAtlas.SPECIALISATION_PRIME_PAIRS
+#check MasterPackage.SpecialisationAtlas.SPECIALISATION_TWIN_WEIGHTED
+#check MasterPackage.SpecialisationAtlas.MASTER_AFFINE_TO_SPECIALISATION_FIXED_SHIFT
+#check MasterPackage.SpecialisationAtlas.SPECIALISATION_FIXED_SHIFT_IFF_CHALLENGER_HARDY_LITTLEWOOD
+#check MasterPackage.SpecialisationAtlas.MASTER_AFFINE_TO_FIXED_SHIFT_CHALLENGER
+
+#print axioms MasterPackage.SpecialisationAtlas.MASTER_AFFINE_TO_FIXED_SHIFT_CHALLENGER
