@@ -1,0 +1,64 @@
+{
+  "schema": "hardy-littlewood-pair-prebuild-submission-v1",
+  "classification": "B_TIER_PROPOSITION_LEVEL_NATIVE_WORK_CHECK",
+  "status": "READY_PENDING_EXPLICIT_WORKER_ASSIGNMENT",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_binding": "Bind the immutable request to the exact main commit observed immediately before submission.",
+  "package": "attack-on-hardy-littlewood",
+  "target": "+AttackOnHardyLittlewood.PairWorkCheck:leanArts",
+  "root_module": "AttackOnHardyLittlewood.PairWorkCheck",
+  "capstone": "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_B_TIER_PREBUILD_READY",
+  "worker": null,
+  "worker_requirement": "An exact leaner-e slot must be assigned explicitly by the user before submission.",
+  "foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib_required": false,
+    "local_lean_execution": false,
+    "native_host": "Leaner Debian WSL2 on E:"
+  },
+  "modules": [
+    "AttackOnHardyLittlewood.Core",
+    "AttackOnHardyLittlewood.Endpoint",
+    "AttackOnHardyLittlewood.PairCore",
+    "AttackOnHardyLittlewood.PairEndpoint",
+    "AttackOnHardyLittlewood.PairFrontier",
+    "AttackOnHardyLittlewood.PairPrebuild",
+    "AttackOnHardyLittlewood.Audit",
+    "AttackOnHardyLittlewood.PairWorkCheck"
+  ],
+  "expected_checks": [
+    "All listed modules elaborate under Lean 4.33.0.",
+    "The direct fixed-gap receiver elaborates.",
+    "The five-component Gram frontier assembles.",
+    "The four-rib equivalence atlas elaborates.",
+    "Both AHVRPNT-facing receivers elaborate with an explicit two-point input.",
+    "The closed synthetic capstone elaborates.",
+    "Axiom reports contain no project research axiom or sorryAx introduced by this package."
+  ],
+  "forbidden_promotions": [
+    "A native exit-zero is not a proof of Hardy-Littlewood.",
+    "The synthetic model is not a prime-correlation model.",
+    "The work check is not final certification.",
+    "The work check is not database admission.",
+    "The work check is not published binary evidence."
+  ],
+  "open_mathematical_frontier": {
+    "name": "PAIR_LOGDERIV_GRAM_PACKAGE",
+    "components": [
+      "shiftBoxUniformity",
+      "diagonalIdentification",
+      "singularSeriesIdentification",
+      "movingMellinControl",
+      "subcriticalError"
+    ],
+    "separate_zero_control": "Riemann hypothesis or a matching crossed-zero residue estimate",
+    "state": "OPEN"
+  },
+  "provider_observation": {
+    "repository": "randogelist/workflows-paradise",
+    "revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "pin_adopted": false,
+    "patch_note": "NOTE-0051"
+  }
+}
