@@ -1,5 +1,10 @@
 # Unified MMSM Mathlib foundation
 
+The live B-Tier package uses this directory as its source provider. Its
+[import inventory](../../../B-Tier-Lean-Tree-Mirror/LOCAL_IMPORT_CLOSURE.json)
+records the additional modules and widget inputs. The build scopes below
+describe the separate foundation package and its historical receiver targets.
+
 **Frontier capstone receiver: static recorded Mathlib import closure complete; native compilation not run. Capped extension: partial, uncompiled.** One canonical `Mathlib.*` source namespace with no external Mathlib package requirement. There are 2,030 staged Mathlib modules; the enabled Lake globs select exactly 1,433 modules (4,405 internal Mathlib edges, zero unresolved recorded imports). The other 597 sources are staged but excluded from the build. The prior 1,431-module Common/Window/Action closure, source graph and compiler scopes remain scoped to those original targets. The two additional prefix modules are Measure.Real and Typeclasses.SFinite. New sources match pinned upstream Git blob identifiers; see `PREFIX_SOURCE_CLOSURE.json`, `provenance/PREFIX_GRAPH.json` and `FRONTIER_STAGE.json`. The source header graph is not native elaboration, declaration closure, or theorem evidence. Eight pinned non-Mathlib dependencies remain external.
 
 ## Native producer and receiver targets

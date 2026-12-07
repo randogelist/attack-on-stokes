@@ -1,6 +1,7 @@
 import BTierLeanTreeMirror.MMSM.PrefixTightness
 import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 /-!
 # MMSM capped-burst tightness bridge

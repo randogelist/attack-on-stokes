@@ -2,11 +2,47 @@ name = "BTierLeanTreeMirror"
 version = "0.5.0"
 defaultTargets = ["BTierLeanTreeMirror"]
 
-[[require]]
-name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
-
 [[lean_lib]]
 name = "BTierLeanTreeMirror"
 
+[[lean_lib]]
+name = "Mathlib"
+srcDir = "../LeanCutout/NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["Mathlib.+"]
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "Aesop"
+srcDir = "../LeanCutout/NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "Batteries"
+srcDir = "../LeanCutout/NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["Batteries.+"]
+leanOptions = { linter.missingDocs = true }
+
+[[lean_lib]]
+name = "ImportGraph"
+srcDir = "../LeanCutout/NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["ImportGraph.+"]
+
+[[lean_lib]]
+name = "LeanSearchClient"
+srcDir = "../LeanCutout/NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "Plausible"
+srcDir = "../LeanCutout/NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "ProofWidgets"
+srcDir = "../LeanCutout/NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["ProofWidgets.+"]
+
+[[lean_lib]]
+name = "Qq"
+srcDir = "../LeanCutout/NativeMathlib/MMSMFoundation"

@@ -31,6 +31,16 @@ The `+BTierLeanTreeMirror.MMSM.FiniteTraceCheck:leanArts` worker target checks
 the public set interface using the finite-trace module alone. That module uses
 Mathlib's set notation and the native proof in `Nativizer05.IndexedSetCore`.
 
+## Local Lean imports
+
+This package resolves its Mathlib and upstream library modules from the shared
+`LeanCutout/NativeMathlib/MMSMFoundation` source tree. Its Lake manifest has no
+external packages. [LOCAL_IMPORT_CLOSURE.json](LOCAL_IMPORT_CLOSURE.json) records
+the pinned sources and widget files read during compilation.
+
+The `+BTierLeanTreeMirror.LocalImportsCheck:leanArts` worker target imports the
+public aggregate and the individually addressable modules outside that aggregate.
+
 ## Main source endpoints
 
 ```lean
@@ -71,8 +81,8 @@ nullity is manufactured by the structural equivalence.
 The generic measure interface does not itself construct a centered full-support
 Gaussian. Native PDE identification, certificate construction, zero-defect
 estimates, GGH soundness, and the selected-representation gap remain open
-provider obligations. The default target is still `BTierLeanTreeMirror`;
-the pinned toolchain and Mathlib dependency are unchanged.
+provider obligations. The default target is still `BTierLeanTreeMirror` and the
+pinned toolchain remains Lean 4.33.0.
 
 No local Lean/Lake/kernel run is authorized. A new explicitly assigned native
 E worker must check the exact published source before a work pass is claimed.

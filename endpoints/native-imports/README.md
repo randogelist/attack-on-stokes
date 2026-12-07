@@ -36,6 +36,10 @@ source evidence; it does not by itself close an endpoint.
 
 See [mmsm-foundation.json](mmsm-foundation.json) for the isolated shared foundation, its closed import graph and prepared producer/receiver targets. This is not a verified `!=!` replacement or native work pass.
 
+The [live B-Tier import closure](../../B-Tier-Lean-Tree-Mirror/LOCAL_IMPORT_CLOSURE.json)
+records the local source provider, compile-time assets, and the worker target
+that checks the public aggregate and the remaining project modules.
+
 ## Zeta-three strict import links (verified native work pass)
 
 The stable import modules are `OddZetaConditional.NativeImports` and
