@@ -1,0 +1,33 @@
+{
+  "schema": "sieg-und-heil-frontier-v9",
+  "classification": "B_TIER_SCALAR_TAIL_SUBMITTED_UNVERIFIED",
+  "capstone": "MasterPackage.FrontierV9.NATIVE_CAYLEY_MASTER_FRONTIER_V9_CLOSES_V17",
+  "public_frontdoor": "MasterPackage.PublicFrontdoorV17.NATIVE_CAYLEY_MASTER_PACKAGE_TAIL_MAJORANT_PUBLIC_CONDITIONAL_CLOSURE_V17",
+  "obligation_groups": [
+    "six concrete AHVR sector obligations",
+    "AHVR iff canonical GP sectorwise",
+    "exact BKQR Herglotz marked-coordinate sampling",
+    "finite coordinate truncations",
+    "one scalar tail majorant controlling profile and target errors"
+  ],
+  "removed_obligation_groups": [
+    "external GP HVR identification",
+    "opaque Herglotz to BKQR implication",
+    "opaque BKQR to Herglotz reconstruction provider",
+    "separate uniform profile and target convergence premises"
+  ],
+  "evidence": {
+    "native_work_check": {
+      "state": "SUBMITTED",
+      "source_commit": "27959a9e1ad50f98d8b1034ad76a66fccd953c25",
+      "scheduler_commit": "f57da1d051970b5b908c68a7b2e6330920cf71f4",
+      "request_id": "master-current-v17-27959a9e-e01-r1",
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV17:leanArts",
+      "terminal_result": "UNKNOWN"
+    },
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
