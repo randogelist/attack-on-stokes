@@ -1,0 +1,34 @@
+import MasterPackage.FrontierV5
+
+set_option autoImplicit false
+
+/-!
+# Current sampled-Herglotz MASTER_PACKAGE audit V13
+
+This audit checks the exact reduction of the former BKQR/Herglotz `iff` input.
+The generic sampling direction must depend only on standard Lean axioms.  The
+remaining analytic frontier is the one-way reconstruction structure.
+-/
+
+#check MasterPackage.BKQRHerglotzSamplingRib.plusSample
+#check MasterPackage.BKQRHerglotzSamplingRib.minusSample
+#check MasterPackage.BKQRHerglotzSamplingRib.HERGLOTZ_AT_TO_BKQR_AT_OF_SAMPLING
+#check MasterPackage.BKQRHerglotzSamplingRib.HERGLOTZ_FORMULATION_TO_BKQR_FORMULATION_OF_SAMPLING
+#check MasterPackage.BKQRHerglotzSamplingRib.BKQR_AT_IFF_HERGLOTZ_AT_OF_SAMPLING_AND_RECONSTRUCTION
+
+#check MasterPackage.FiveFormulationsV5.REDUCED_FIVE_FORMULATION_CLOSURE_V5
+#check MasterPackage.FiveFormulationsV5.REGISTERED_MINIMAL_AX_REDUCED_FIVE_FORMULATION_CLOSURE_V5
+
+#check MasterPackage.PublicFrontdoorV13.MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V13
+#check MasterPackage.PublicFrontdoorV13.REGISTERED_MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V13
+
+#check MasterPackage.FrontierV5.MASTER_FRONTIER_V5_CLOSES_V13
+#check MasterPackage.FrontierV5.REGISTERED_MASTER_FRONTIER_V5_CLOSES_V13
+
+#print axioms MasterPackage.BKQRHerglotzSamplingRib.HERGLOTZ_AT_TO_BKQR_AT_OF_SAMPLING
+#print axioms MasterPackage.BKQRHerglotzSamplingRib.BKQR_AT_IFF_HERGLOTZ_AT_OF_SAMPLING_AND_RECONSTRUCTION
+#print axioms MasterPackage.FiveFormulationsV5.REDUCED_FIVE_FORMULATION_CLOSURE_V5
+#print axioms MasterPackage.PublicFrontdoorV13.MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V13
+#print axioms MasterPackage.PublicFrontdoorV13.REGISTERED_MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V13
+#print axioms MasterPackage.FrontierV5.MASTER_FRONTIER_V5_CLOSES_V13
+#print axioms MasterPackage.FrontierV5.REGISTERED_MASTER_FRONTIER_V5_CLOSES_V13
