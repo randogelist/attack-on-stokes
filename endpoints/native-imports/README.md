@@ -5,9 +5,10 @@ verified caller-level replacements.
 
 **Current scoped refresh:** [current Mathlib import register](CURRENT_MATHLIB_IMPORTS.md)
 with [47 direct names and exact caller paths](current-mathlib-direct.tsv).
-N01 through N06 remove eighteen direct caller/import sites and add eleven
-explicit sites (including one relocated import). N06 isolates three native
-roots and exposes the canonical measure carrier. All removed sites await native verification; see
+N01 through N07 remove eighteen direct caller/import sites and add eleven
+explicit sites (including one relocated import). N07 isolates native null
+logic, the actual outer-measure null ideal, and AE congruence without changing
+the direct Mathlib import list. All removed sites await native verification; see
 [pending-nativization.tsv](pending-nativization.tsv). Remaining
 repository-wide coverage is explicitly open; the legacy tables below are
 not current global counts.
