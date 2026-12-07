@@ -1,0 +1,7 @@
+import MasterPackage.PublicFrontdoorV6
+
+set_option autoImplicit false
+
+#check MasterPackage.PublicFrontdoorV6.MASTER_PACKAGE_PUBLIC_CONDITIONAL_CLOSURE_V6
+
+#print axioms MasterPackage.PublicFrontdoorV6.MASTER_PACKAGE_PUBLIC_CONDITIONAL_CLOSURE_V6
