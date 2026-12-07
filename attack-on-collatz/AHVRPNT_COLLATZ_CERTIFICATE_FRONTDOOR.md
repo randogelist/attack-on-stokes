@@ -78,11 +78,11 @@ PrimeCoalescenceDescent
   <-> forall X, Nonempty (CheckedRawPrimeCoalescenceTable X).
 ```
 
-The reverse map takes the table at cutoff `p` to certify the prime input `p`. This is the cutoff-by-cutoff computational front door: each finite table is independently checkable, while the universal family remains the global mathematical obligation.
+The reverse map takes the table at cutoff `p` to certify the prime input `p`.
 
 ## Executable finite batch checker
 
-`AHVRSupportExecutableCertificates.lean` replaces the proof-carrying cutoff table by finite raw data indexed exactly by the finite set
+`AHVRSupportExecutableCertificates.lean` replaces the proof-carrying cutoff table by finite raw data indexed exactly by
 
 ```text
 {p : Nat | p is prime, 2 < p, p <= X}.
@@ -95,13 +95,13 @@ RawPrimeCoalescenceBatch X
 RawPrimeCoalescenceBatch.check
 ```
 
-and the checker satisfies the exact soundness/completeness theorem
+and the checker satisfies
 
 ```text
 batch.check = true <-> batch.Valid.
 ```
 
-At each cutoff the branch proves
+At each cutoff:
 
 ```text
 Nonempty (CheckedRawPrimeCoalescenceTable X)
@@ -109,20 +109,55 @@ Nonempty (CheckedRawPrimeCoalescenceTable X)
        batch.check = true.
 ```
 
-It also packages accepted batches across all cutoffs as
+Accepted batches across all cutoffs are packaged as
 
 ```text
-CheckedRawPrimeCoalescenceBatchFamily
+CheckedRawPrimeCoalescenceBatchFamily.
 ```
 
-and proves existence-equivalence with both the AHVR and canonical checked raw global streams. Thus, under the Mazur/AHVR premises,
+Under the Mazur/AHVR premises:
 
 ```text
 PublishedOrdinaryCollatz
   <-> Nonempty CheckedRawPrimeCoalescenceBatchFamily.
 ```
 
-Only the finite checker is computational. Reconstructing an infinite global stream from independently existing batches uses classical choice and is marked noncomputable.
+## Cofinal executable batches
+
+`AHVRSupportCofinalExecutableCertificates.lean` proves that accepted batches are monotone under restriction: a checked batch at cutoff `Y` restricts to a checked batch at every `X <= Y`.
+
+Therefore batches are not required at every cutoff. It is sufficient to have accepted batches at arbitrarily large cutoffs:
+
+```text
+CofinalCheckedPrimeCoalescenceBatches
+```
+
+meaning that for every threshold `X0` there exists some `Y >= X0` and a raw batch at `Y` whose Boolean checker returns `true`.
+
+The module proves
+
+```text
+Nonempty CheckedRawPrimeCoalescenceBatchFamily
+  <-> CofinalCheckedPrimeCoalescenceBatches.
+```
+
+It also packages the same condition as an actual sequence:
+
+```text
+CheckedRawPrimeCoalescenceCofinalSequence
+```
+
+whose `n`th accepted batch has cutoff at least `n`. No monotonicity between consecutive sequence entries is needed. The exact endpoint is
+
+```text
+PublishedOrdinaryCollatz
+  <-> CofinalCheckedPrimeCoalescenceBatches
+  <-> Nonempty CheckedRawPrimeCoalescenceCofinalSequence
+```
+
+under `MazurPublishedOrdinaryDensity` and `FixedWindowVarianceRate`.
+
+This is the most economical finite certification front door currently in the branch: an unbounded sequence of independently accepted finite batches suffices.
 
 ## Endpoint equivalence
 
@@ -134,7 +169,7 @@ Certificate.PositiveCollatz
   <-> PublishedOrdinaryCollatz.
 ```
 
-Under the published Mazur density interface and the AHVRPNT fixed-window variance input, the exact front doors are:
+Under the published Mazur density interface and AHVRPNT fixed-window variance input, the front doors include:
 
 ```text
 PublishedOrdinaryCollatz
@@ -147,16 +182,13 @@ PublishedOrdinaryCollatz
   <-> forall X, Nonempty (CheckedRawPrimeCoalescenceTable X)
 
 PublishedOrdinaryCollatz
-  <-> Nonempty CheckedRawPrimeCoalescenceBatchFamily.
-```
+  <-> Nonempty CheckedRawPrimeCoalescenceBatchFamily
 
-The corresponding Lean endpoints are:
+PublishedOrdinaryCollatz
+  <-> CofinalCheckedPrimeCoalescenceBatches
 
-```text
-AHVRPNT_MAZUR_PUBLISHED_COLLATZ_IFF_NONEMPTY_CERTIFICATE_DESCENT
-AHVRPNT_MAZUR_PUBLISHED_COLLATZ_IFF_NONEMPTY_CHECKED_RAW_DESCENT
-AHVRPNT_MAZUR_PUBLISHED_COLLATZ_IFF_ALL_FINITE_PRIME_TABLES
-AHVRPNT_MAZUR_PUBLISHED_COLLATZ_IFF_CHECKED_BATCH_FAMILY
+PublishedOrdinaryCollatz
+  <-> Nonempty CheckedRawPrimeCoalescenceCofinalSequence.
 ```
 
 Principal-sharp variants replace `FixedWindowVarianceRate` by
@@ -168,7 +200,7 @@ SharpPrincipal.PrincipalSharp
 
 ## Analytic extraction of certificate existence
 
-`AHVRSupportAnalyticCertificateBridge.lean` composes the canonical moving pair-coalescence mass route with the exact certificate front door. It proves that
+`AHVRSupportAnalyticCertificateBridge.lean` and the cofinal executable layer compose the canonical moving pair-coalescence mass route with the certificate front door. The premises
 
 ```text
 MazurPublishedOrdinaryDensity
@@ -176,17 +208,19 @@ MazurPublishedOrdinaryDensity
 + CollatzNativePairCoalescenceMassZero
 ```
 
-implies each of
+imply:
 
 ```text
 PrimeCoalescenceDescent
 Nonempty Certificate.PrimeDescentGenerator
 Nonempty Certificate.CheckedRawPrimeDescentGenerator
 forall X, Nonempty (CheckedRawPrimeCoalescenceTable X)
-Nonempty CheckedRawPrimeCoalescenceBatchFamily.
+Nonempty CheckedRawPrimeCoalescenceBatchFamily
+CofinalCheckedPrimeCoalescenceBatches
+Nonempty CheckedRawPrimeCoalescenceCofinalSequence.
 ```
 
-The principal-sharp versions consume `PrincipalSharp` and `RHToContinuousDyadicVariance` in place of the fixed-window premise. This bridge is logical and classical: it proves existence of checked certificates from the analytic closure, but does not extract a practical search algorithm or a numerical complexity bound.
+The extraction is logical and classical. It proves existence but does not provide a practical search algorithm or a numerical complexity bound.
 
 ## Two closure modes
 
@@ -208,12 +242,8 @@ MazurPublishedOrdinaryDensity
 -> PublishedOrdinaryCollatz.
 ```
 
-On the second route, the basin generator is replaced by Mazur's density amplification and the prime/integer total-variation bridge. Therefore the descent component of an A-tier certificate system is sufficient:
-
-```text
-AHVRPNT_MAZUR_PUBLISHED_COLLATZ_OF_A_TIER_DESCENT_COMPONENT
-```
+On the second route, the basin generator is replaced by Mazur's density amplification and the prime/integer total-variation bridge.
 
 ## Evidence boundary
 
-A compile pass for this package would verify only the conditional Lean composition at its exact source revision. It would not construct a global prime-descent stream, prove the Mazur provider, prove the variance provider, or establish unconditional Collatz. The finite-table and finite-batch equivalences are logical certification interfaces, not claims that the infinitely many tables or batches have been generated.
+A compile pass for this package would verify only the conditional Lean composition at its exact source revision. It would not construct a global prime-descent stream, prove the Mazur provider, prove the variance provider, or establish unconditional Collatz. The finite-table, finite-batch, and cofinal-sequence equivalences are logical certification interfaces, not claims that the required infinite family has been generated.
