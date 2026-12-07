@@ -14,3 +14,4 @@ import AttackOnHardyLittlewood.StrengthenedSpine
 import AttackOnHardyLittlewood.StrengthenedEndpoint
 import AttackOnHardyLittlewood.StrengthenedPrebuild
 import AttackOnHardyLittlewood.StrengthenedWorkCheck
+import AttackOnHardyLittlewood.StrengthenedGramMatrixWorkCheck
