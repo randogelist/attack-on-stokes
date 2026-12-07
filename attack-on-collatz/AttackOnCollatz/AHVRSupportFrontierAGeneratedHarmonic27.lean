@@ -10,10 +10,10 @@ namespace AttackOnCollatz
 /-!
 # Harmonic density of generated-check failures
 
-A failure at cutoff `X₀` persists at every larger cutoff.  Its cutoff support
+A failure at cutoff `X₀` persists at every larger cutoff. Its cutoff support
 therefore contains the full tail `[X₀, ∞)`, has positive lower natural density,
 and by the existing Dagger/Mazur transfer theorem has eventual positive
-normalized harmonic mass.  Cofinal harmonic smallness consequently forces no
+normalized harmonic mass. Cofinal harmonic smallness consequently forces no
 failure at any cutoff.
 -/
 
@@ -121,15 +121,13 @@ theorem FRONTIER_A_PRIME_SUPPORT_IFF_GENERATED_FAILURE_HARMONIC_SMALL_27 :
   FRONTIER_A_PRIME_SUPPORT_IFF_COFINAL_ZERO_GENERATED_DEFECT_27.trans
     GENERATED_PRIME_FAILURE_HARMONIC_SMALL_IFF_COFINAL_ZERO_DEFECT_27.symm
 
-/-- Under the explicit AHVRPNT/Mazur inputs, full published Collatz is exactly
-zero lower normalized harmonic density of generated-check failures. -/
-theorem AHVRPNT_MAZUR_PUBLISHED_COLLATZ_IFF_GENERATED_FAILURE_HARMONIC_SMALL_27
-    (hMazur : MazurPublishedOrdinaryDensity)
-    (hVariance : FixedWindowVarianceRate) :
-    PublishedOrdinaryCollatz ↔
-      CofinalGeneratedPrimeFailureHarmonicSmall27 :=
-  (AHVRPNT_MAZUR_PUBLISHED_COLLATZ_IFF_COFINAL_ZERO_GENERATED_DEFECT_27
-    hMazur hVariance).trans
+/-- The explicit AHVRPNT/Mazur receiver identifies full Collatz with zero lower
+normalized harmonic density of generated-check failures. -/
+theorem AHVRPNT_MAZUR_RECEIVER_COLLATZ_IFF_GENERATED_FAILURE_HARMONIC_SMALL_27
+    (hReceiver : AHVRPNTMazurPrimeSupportReceiver27) :
+    CollatzConjecture ↔ CofinalGeneratedPrimeFailureHarmonicSmall27 :=
+  (AHVRPNT_MAZUR_RECEIVER_COLLATZ_IFF_COFINAL_ZERO_GENERATED_DEFECT_27
+    hReceiver).trans
       GENERATED_PRIME_FAILURE_HARMONIC_SMALL_IFF_COFINAL_ZERO_DEFECT_27.symm
 
 end AttackOnCollatz
