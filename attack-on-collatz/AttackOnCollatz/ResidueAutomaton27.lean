@@ -10,7 +10,7 @@ residue transition:
 * odd branch: `r ↦ 14 (3r+1) mod 27`.
 
 The theorem below proves that the finite automaton exactly reproduces the
-modulo-27 residue of every finite shortcut iterate.  This is the finite-state
+modulo-27 residue of every finite shortcut iterate. This is the finite-state
 basis for proving first-return coverage.
 -/
 
@@ -23,16 +23,35 @@ namespace AttackOnCollatz
 def residueStep27 (r parity : ℕ) : ℕ :=
   if parity = 0 then (14 * r) % 27 else (14 * (3 * r + 1)) % 27
 
+/-- Division by two modulo `27`, expressed through the inverse `14`. -/
+theorem half_mod_twentySeven_of_two_mul_eq {q x : ℕ}
+    (h : 2 * q = x) :
+    q % 27 = (14 * (x % 27)) % 27 := by
+  calc
+    q % 27 = (28 * q) % 27 := by
+      rw [show 28 * q = 27 * q + q by ring]
+      simp
+    _ = (14 * x) % 27 := by
+      rw [← h]
+      ring
+    _ = (14 * (x % 27)) % 27 := by
+      simp [Nat.mul_mod]
+
 /-- Exact one-step residue transition. -/
 theorem step_mod_twentySeven (n : ℕ) :
     step n % 27 = residueStep27 (n % 27) (n % 2) := by
   unfold step residueStep27
   by_cases he : n % 2 = 0
   · simp only [he, if_pos]
-    omega
+    exact half_mod_twentySeven_of_two_mul_eq (by omega)
   · have ho : n % 2 = 1 := by omega
-    simp only [he, ho, if_false]
-    omega
+    simp only [he, if_false]
+    have hhalf := half_mod_twentySeven_of_two_mul_eq
+      (q := (3 * n + 1) / 2) (x := 3 * n + 1) (by omega)
+    calc
+      (3 * n + 1) / 2 % 27 = (14 * ((3 * n + 1) % 27)) % 27 := hhalf
+      _ = (14 * (3 * (n % 27) + 1)) % 27 := by
+        simp [Nat.mul_mod, Nat.add_mod]
 
 /-- Right-recursive form of the package iterator. -/
 theorem iterate_succ_right (k n : ℕ) :
@@ -40,8 +59,8 @@ theorem iterate_succ_right (k n : ℕ) :
   induction k generalizing n with
   | zero => simp [iterate]
   | succ k ih =>
-      change iterate (k + 1) (step n) = step (iterate (k + 1) n)
-      rw [ih (step n), ih n]
+      change iterate (k + 1) (step n) = step (iterate k (step n))
+      exact ih (step n)
 
 /-- Residue trace driven by the actual parity trace of the input. -/
 def residueTrace27 : ℕ → ℕ → ℕ
@@ -72,13 +91,15 @@ theorem firstReturn27_residueTrace {m n : ℕ}
       (∀ j : ℕ, 0 < j → j < k → residueTrace27 j n ≠ 20) ∧
       iterate k n = m := by
   obtain ⟨_hn, hm, k, hk, hhit, hfirst⟩ := hret
-  refine ⟨k, hk, ?_, ?_, hhit⟩
-  · rw [residueTrace27_eq_iterate_mod, hhit]
+  refine ⟨k, hk, ?_, ?_, ?_⟩
+  · rw [residueTrace27_eq_iterate_mod, iterate_eq_frontier, hhit]
     exact hm
   · intro j hj hjk htrace
     apply hfirst j hj hjk
-    unfold TwentyModTwentySeven
+    unfold FrontierSuper.TwentyModTwentySeven
+    rw [← iterate_eq_frontier]
     rwa [← residueTrace27_eq_iterate_mod]
+  · exact (iterate_eq_frontier k n).trans hhit
 
 /-- Explicit section exits. -/
 theorem residueStep27_twenty_even : residueStep27 20 0 = 10 := by
