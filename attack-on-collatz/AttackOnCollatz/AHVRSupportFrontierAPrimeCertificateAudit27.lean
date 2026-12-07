@@ -1,0 +1,5 @@
+import AttackOnCollatz.AHVRSupportFrontierAPrimeCertificate27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.FRONTIER_A_UNCOVERED_RETURN_EXCHANGE_27_IMPLIES_CHECKED_PRIME_BATCH_FAMILY
