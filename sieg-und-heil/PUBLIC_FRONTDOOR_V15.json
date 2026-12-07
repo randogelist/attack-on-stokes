@@ -1,0 +1,33 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v15",
+  "classification": "B_TIER_CANONICAL_MOMENT_SUBMITTED_UNVERIFIED",
+  "generic_theorem": "MasterPackage.PublicFrontdoorV15.MASTER_PACKAGE_CANONICAL_MOMENT_PUBLIC_CONDITIONAL_CLOSURE_V15",
+  "native_cayley_theorem": "MasterPackage.PublicFrontdoorV15.NATIVE_CAYLEY_MASTER_PACKAGE_CANONICAL_MOMENT_PUBLIC_CONDITIONAL_CLOSURE_V15",
+  "carrier_reduction": {
+    "common_coordinate_object": "MasterPackage.MomentBKQRRib.HausdorffMomentData",
+    "gp_object": "MasterPackage.CanonicalGPHVRRib.gpTraceDataOfHausdorff",
+    "external_gp_hvr_identification_required": false,
+    "gp_hvr_status": "definitional theorem"
+  },
+  "native_structural_input": "LanglandsAssembly.NativeTRCMForwardClosure.nativeCayleyIdentityPackage",
+  "remaining_explicit_frontiers": [
+    "six concrete sector obligations",
+    "AHVR<->canonical GP pointwise rib",
+    "BKQR/Herglotz exact marked-coordinate sampling",
+    "BKQR->Herglotz analytic reconstruction"
+  ],
+  "evidence": {
+    "native_work_check": {
+      "state": "SUBMITTED",
+      "source_commit": "ccef8b005a959ef99e65cdd49cd69138494cf6df",
+      "scheduler_commit": "c8dd184e8bd7d1a40560c8a716b2354643170353",
+      "request_id": "master-current-v15-ccef8b00-e02-r1",
+      "worker": "leaner-e-02",
+      "target": "+MasterPackage.CurrentTopDownAuditV15:leanArts",
+      "terminal_result": "UNKNOWN"
+    },
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
