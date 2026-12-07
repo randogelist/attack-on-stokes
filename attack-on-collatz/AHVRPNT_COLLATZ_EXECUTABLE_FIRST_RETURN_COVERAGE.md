@@ -67,7 +67,7 @@ Both directions are internal:
 * the finite edge-list scan is sound and complete;
 * the source and time loops are finite `List.all` checks.
 
-## Global and cofinal equivalences
+## Global and rectangular cofinal equivalences
 
 The original global coverage proposition is identified exactly with all finite
 checks:
@@ -85,7 +85,7 @@ C.CoversFirstReturns
   <-> CofinalBoundedFirstReturnCoverageChecks27 C.
 ```
 
-The cofinal condition means:
+The rectangular cofinal condition means:
 
 ```text
 forall X0 H0,
@@ -96,20 +96,56 @@ forall X0 H0,
 Any fixed first return has finite source and time coordinates, so one larger
 checked rectangle certifies it.
 
+## Single diagonal scale
+
+`AHVRSupportDiagonalFirstReturnCoverage27.lean` removes one more parameter.
+Define
+
+```text
+CofinalDiagonalFirstReturnCoverageChecks27 C
+```
+
+by
+
+```text
+forall N0,
+  exists N >= N0,
+    boundedFirstReturnCoverageCheck27 C N N = true.
+```
+
+The source proves
+
+```text
+C.CoversFirstReturns
+  <-> forall N,
+       boundedFirstReturnCoverageCheck27 C N N = true
+
+C.CoversFirstReturns
+  <-> CofinalDiagonalFirstReturnCoverageChecks27 C
+
+CofinalDiagonalFirstReturnCoverageChecks27 C
+  <-> CofinalBoundedFirstReturnCoverageChecks27 C.
+```
+
+For an actual first return with source `n` and time `t`, any successful diagonal
+square with `N >= max n t` contains the corresponding finite cell. The remaining
+verification program may therefore be organized as a single increasing
+sequence of square checks.
+
 ## Closure chain
 
-For a finite defect certificate `C`, the new front door is
+For a finite defect certificate `C`, either cofinal interface yields
 
 ```text
 C.check = true
-+ CofinalBoundedFirstReturnCoverageChecks27 C
++ CofinalDiagonalFirstReturnCoverageChecks27 C
 -> CollatzConjecture
 -> PublishedOrdinaryCollatz
 -> PrimeCoalescenceDescent
 -> Nonempty NestedCheckedRawPrimeCoalescenceBatches.
 ```
 
-Public endpoints:
+Public rectangular endpoints:
 
 ```text
 COFINAL_EXECUTABLE_FIRST_RETURN_COVERAGE_27_IMPLIES_COLLATZ
@@ -121,15 +157,27 @@ AHVRPNT_PRIME_SUPPORT_OF_COFINAL_EXECUTABLE_COVERAGE_27
 nonempty_nestedPrimeBatches_of_cofinalExecutableCoverage27
 ```
 
+Public diagonal endpoints:
+
+```text
+COFINAL_DIAGONAL_FIRST_RETURN_COVERAGE_27_IMPLIES_COLLATZ
+
+COFINAL_DIAGONAL_FIRST_RETURN_COVERAGE_27_IMPLIES_PUBLISHED_COLLATZ
+
+AHVRPNT_PRIME_SUPPORT_OF_COFINAL_DIAGONAL_COVERAGE_27
+
+nonempty_nestedPrimeBatches_of_cofinalDiagonalCoverage27
+```
+
 ## Mathematical frontier
 
-The remaining non-tautological obligation is now a concrete finite-verification
-program:
+The remaining non-tautological obligation is now a concrete one-parameter
+finite-verification program:
 
 1. construct one finite `DefectLexReturnCertificate27` whose edge checker
    returns `true`;
-2. establish successful bounded first-return coverage checks on a cofinal
-   family of source/time rectangles.
+2. establish successful square first-return coverage checks on an unbounded
+   sequence of scales `N`.
 
 Unlike the earlier deterministic search that also allowed direct paths to `1`,
 cofinal success of these coverage checks is not definitionally or immediately
