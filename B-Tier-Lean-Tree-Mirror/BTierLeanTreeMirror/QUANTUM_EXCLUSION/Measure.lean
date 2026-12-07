@@ -1,5 +1,5 @@
 import BTierLeanTreeMirror.QUANTUM_EXCLUSION.Core
-import BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow
+import BTierLeanTreeMirror.NativeImports.Nativizer02.OuterNullCore
 import Mathlib.MeasureTheory.Measure.Restrict
 
 /-!
@@ -96,7 +96,7 @@ theorem zeroDefect_iff_horizon_null {D : Type u} [MeasurableSpace D]
   · intro h
     change μ (badSet A) = 0
     rw [badSet_eq_iUnion]
-    exact NativeImports.Nativizer05.MeasureWindow.measure_iUnion_null_nat h
+    exact (NativeImports.Nativizer02.OuterNullCore.outerMeasure_iUnion_null_iff μ.toOuterMeasure).2 h
 
 /-- Named B-Tier equivalence endpoint. It characterizes the missing closure;
 it supplies no zero-defect estimate and no selected GGH representation. -/
