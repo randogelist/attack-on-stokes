@@ -1,0 +1,129 @@
+{
+  "schema": "attack-on-stokes-extended-identity-roots-v4",
+  "version": "4.0.0",
+  "branch": "main",
+  "classification": "STATIC_SOURCE_INDEX_DELTA",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "inherits": [
+    "A_TIER/STRONG_IDENTITY_ROOTS.json",
+    "A_TIER/EXTENDED_IDENTITY_ROOTS_V2.json",
+    "A_TIER/EXTENDED_IDENTITY_ROOTS_V3.json"
+  ],
+  "supersedes_for_current_masterpackage": [
+    "ID-MASTER-V12-GENERIC",
+    "ID-MASTER-V12-REGISTERED",
+    "V12 opaque BKQR iff Herglotz frontier"
+  ],
+  "evidence": {
+    "current_v13_native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "theorem_binary_publication": false,
+    "historical_v10_v3_states": "SUBMITTED / UNKNOWN",
+    "source_publication_is_not_work_pass": true
+  },
+  "current_masterpackage_roots": [
+    {
+      "id": "ID-MASTER-BKQR-HERGLOTZ-SAMPLING",
+      "declaration": "MasterPackage.BKQRHerglotzSamplingRib.HERGLOTZ_AT_TO_BKQR_AT_OF_SAMPLING",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "sieg-und-heil/MasterPackage/BKQRHerglotzSamplingRib.lean",
+      "statement": "Exact marked-coordinate sampling of the plus and minus BKQR towers makes pointwise Herglotz convergence imply pointwise BKQR convergence.",
+      "inputs": [
+        "BKQRHerglotzSamplingIdentification"
+      ],
+      "limitation": "Sampling equalities do not reconstruct the full Herglotz profile from moment convergence."
+    },
+    {
+      "id": "ID-MASTER-BKQR-HERGLOTZ-IFF",
+      "declaration": "MasterPackage.BKQRHerglotzSamplingRib.BKQR_AT_IFF_HERGLOTZ_AT_OF_SAMPLING_AND_RECONSTRUCTION",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "sieg-und-heil/MasterPackage/BKQRHerglotzSamplingRib.lean",
+      "statement": "Exact marked-coordinate sampling plus one-way BKQR-to-Herglotz reconstruction yields the full pointwise BKQR/Herglotz equivalence.",
+      "inputs": [
+        "BKQRHerglotzSamplingIdentification",
+        "BKQRToHerglotzReconstruction"
+      ],
+      "limitation": "The BKQR-to-Herglotz analytic reconstruction remains a genuine provider."
+    },
+    {
+      "id": "ID-MASTER-FIVE-FORMULATIONS-V5",
+      "declaration": "MasterPackage.FiveFormulationsV5.REDUCED_FIVE_FORMULATION_CLOSURE_V5",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "sieg-und-heil/MasterPackage/FiveFormulationsV5.lean",
+      "statement": "The minimal five-formulation package and all Challengers follow from the AHVR master completion, AHVR/GP equivalence, exact GP/HVR coordinates, exact BKQR/Herglotz sampling, and one-way BKQR-to-Herglotz reconstruction.",
+      "inputs": [
+        "MasterCorrelationWorkInputMinimal",
+        "AHVR iff GP in every sector",
+        "GPTraceHausdorffIdentification",
+        "BKQRHerglotzSamplingIdentification",
+        "BKQRToHerglotzReconstruction"
+      ],
+      "limitation": "The theorem does not construct the sector identity, coordinate identifications, or analytic reconstruction."
+    },
+    {
+      "id": "ID-MASTER-PUBLIC-V13-GENERIC",
+      "declaration": "MasterPackage.PublicFrontdoorV13.MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V13",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "sieg-und-heil/MasterPackage/PublicFrontdoorV13.lean",
+      "statement": "An arbitrary structural-Cayley carrier, six sector obligations, AHVR/GP, exact GP/HVR coordinates, exact BKQR/Herglotz sampling, and one-way BKQR-to-Herglotz reconstruction imply the minimal MasterPackage and all six Challengers.",
+      "inputs": [
+        "MinimalAXInputs",
+        "SixSectorObligationsMinimal",
+        "AHVR iff GP in every sector",
+        "GPTraceHausdorffIdentification",
+        "BKQRHerglotzSamplingIdentification",
+        "BKQRToHerglotzReconstruction"
+      ],
+      "not_inputs": [
+        "PrincipalAHVRPNTEndpoint",
+        "HVRBernsteinEndpoint",
+        "opaque Herglotz-to-BKQR work field",
+        "any Challenger inhabitant"
+      ],
+      "limitation": "The two genuinely logical/analytic ribs remaining are AHVR iff GP and BKQR to Herglotz."
+    },
+    {
+      "id": "ID-MASTER-PUBLIC-V13-REGISTERED",
+      "declaration": "MasterPackage.PublicFrontdoorV13.REGISTERED_MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V13",
+      "kind": "theorem",
+      "class": "AXIOM_BACKED_CONDITIONAL_CLOSURE",
+      "source": "sieg-und-heil/MasterPackage/PublicFrontdoorV13.lean",
+      "statement": "The registered V13 specialization fixes only the structural Cayley endpoint; every sector, coordinate, sampling, and reconstruction obligation remains explicit.",
+      "visible_registered_input": "ATierableAxiomEndpoints.cayleyStructuralEndpoint",
+      "limitation": "Structural Cayley geometry does not inhabit the zero-line sector."
+    },
+    {
+      "id": "ID-MASTER-FRONTIER-V5",
+      "declaration": "MasterPackage.FrontierV5.MASTER_FRONTIER_V5_CLOSES_V13",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "sieg-und-heil/MasterPackage/FrontierV5.lean",
+      "statement": "The V5 normal form—six sectors, AHVR/GP, GP/HVR coordinates, BKQR/Herglotz sampling, and BKQR-to-Herglotz reconstruction—closes the V13 public result.",
+      "inputs": [
+        "MASTER_FRONTIER_V5"
+      ],
+      "limitation": "The frontier object is not constructed by the capstone."
+    }
+  ],
+  "current_frontier_summary": {
+    "fixed_registered_object": "structural Cayley identity package only",
+    "sector_frontier": "six concrete sector propositions",
+    "representation_frontiers": [
+      "AHVR iff GP, sector by sector",
+      "GP/HVR exact coordinate identification",
+      "BKQR/Herglotz exact marked-coordinate sampling",
+      "BKQR to Herglotz analytic reconstruction"
+    ],
+    "theoremic_ribs": [
+      "GP iff HVR after coordinate identification",
+      "HVR iff derived BKQR",
+      "Herglotz to BKQR after sampling",
+      "BKQR iff Herglotz after sampling and one-way reconstruction"
+    ]
+  }
+}
