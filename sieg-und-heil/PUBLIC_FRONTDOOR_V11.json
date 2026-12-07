@@ -1,0 +1,28 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v11",
+  "classification": "B_TIER_ENDPOINT_PARAMETRIC_CANDIDATE_SUBMITTED_UNVERIFIED",
+  "generic_theorem": "MasterPackage.PublicFrontdoorV11.MASTER_PACKAGE_ENDPOINT_PARAMETRIC_PUBLIC_CONDITIONAL_CLOSURE_V11",
+  "registered_theorem": "MasterPackage.PublicFrontdoorV11.REGISTERED_MASTER_PACKAGE_ENDPOINT_PARAMETRIC_PUBLIC_CONDITIONAL_CLOSURE_V11",
+  "dependency_split": {
+    "generic": "arbitrary explicit MinimalAXInputs, principal AHVRPNT endpoint, and HVR Bernstein endpoint",
+    "registered": [
+      "ATierGrandRHStructural.cayleyAxiomEndpointPackage",
+      "ATierableAxiomEndpoints.principalAHVRPNTEndpoint",
+      "ATierableAxiomEndpoints.hvrBernsteinEndpoint"
+    ]
+  },
+  "evidence": {
+    "native_work_check": {
+      "state": "SUBMITTED",
+      "source_commit": "ea793ebda388e3c6f38de31238fe0e3bec6b57ad",
+      "scheduler_commit": "9c1566885c51d44e8dfecdfe5872202b91ad62ec",
+      "request_id": "master-current-v11-ea793ebd-e01-r1",
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV11:leanArts",
+      "terminal_result": "UNKNOWN"
+    },
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
