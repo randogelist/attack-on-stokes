@@ -25,13 +25,15 @@ noncomputable section
 namespace AttackOnCollatz
 
 /-- Fine measure inside a fixed modulo-27 phase. -/
-def excursionDepth27 (n : ℕ) : ℕ :=
-  if LargeCoreResidue27 (n % 27) then
-    largeCoreWeight27 (n % 27) * n
-  else if n % 27 = 26 then
-    padicValNat 2 (n + 1)
-  else
-    0
+def excursionDepth27 (n : ℕ) : ℕ := by
+  classical
+  exact
+    if LargeCoreResidue27 (n % 27) then
+      largeCoreWeight27 (n % 27) * n
+    else if n % 27 = 26 then
+      padicValNat 2 (n + 1)
+    else
+      0
 
 /-- Phase/depth measure for nonterminal section excursions. -/
 def excursionMeasure27 (n : ℕ) : ℕ × ℕ :=
@@ -165,8 +167,8 @@ theorem interior_reachesOne_or_returnsTwentyModTwentySeven :
       simpa [iterate] using hk
   · right
     refine ⟨1, by omega, ?_⟩
-    unfold TwentyModTwentySeven
-    simpa [iterate] using hreturn
+    change step n % 27 = 20
+    exact hreturn
 
 /-- Every point of `20 mod 27` either reaches `1` or makes a finite positive
 return to `20 mod 27`. -/
