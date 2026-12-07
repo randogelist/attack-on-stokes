@@ -74,22 +74,22 @@ def AHVRBadPoleShareZero : Prop :=
 /-- Concrete receiving contract for the moving, dyadically masked two-point
 AHVR estimate.  The analytic construction supplies a nonnegative majorant
 which tends to zero and dominates the prime-minimum purity defect eventually. -/
-structure CollatzMaskedMovingToeplitzH2 : Prop where
-  defectMajorant : ℕ → ℝ
-  majorant_nonneg : ∀ X : ℕ, 0 ≤ defectMajorant X
-  majorant_tendsto_zero : Tendsto defectMajorant atTop (𝓝 0)
-  purity_defect_le :
-    ∀ᶠ X : ℕ in atTop,
-      1 - primeMinimumPurityAt X ≤ defectMajorant X
+def CollatzMaskedMovingToeplitzH2 : Prop :=
+  ∃ defectMajorant : ℕ → ℝ,
+    (∀ X : ℕ, 0 ≤ defectMajorant X) ∧
+    Tendsto defectMajorant atTop (𝓝 0) ∧
+    (∀ᶠ X : ℕ in atTop,
+      1 - primeMinimumPurityAt X ≤ defectMajorant X)
 
 /-- The concrete moving-H2 contract natively yields prime-minimum purity. -/
 theorem primeMinimumPurity_of_maskedMovingToeplitzH2
     (hH2 : CollatzMaskedMovingToeplitzH2) :
     PrimeMinimumPurity := by
+  obtain ⟨defectMajorant, _, hTendsto, hDefect⟩ := hH2
   intro ε hε
-  have hsmall : ∀ᶠ X : ℕ in atTop, hH2.defectMajorant X < ε :=
-    hH2.majorant_tendsto_zero.eventually (Iio_mem_nhds hε)
-  obtain ⟨X₀, hX₀⟩ := eventually_atTop.1 (hH2.purity_defect_le.and hsmall)
+  have hsmall : ∀ᶠ X : ℕ in atTop, defectMajorant X < ε :=
+    hTendsto.eventually (Iio_mem_nhds hε)
+  obtain ⟨X₀, hX₀⟩ := eventually_atTop.1 (hDefect.and hsmall)
   refine ⟨X₀, ?_⟩
   intro X hX
   have hdefect := (hX₀ X hX).1
