@@ -1,0 +1,37 @@
+{
+  "schema": "sieg-und-heil-semantic-cycle-v1",
+  "prepared_from": "f8c669cb2f5f54b811b18a9a1df6b2eccbb0226a",
+  "package": "sieg-und-heil",
+  "source_status": "PREPARED_NOT_SUBMITTED",
+  "rationale": "next cycle reintroduces literal master semantics after standalone closure admission",
+  "targets": [
+    {
+      "slot": "A",
+      "target": "+MasterPackage.Challengers:leanArts",
+      "purpose": "literal Dickson and Hardy-Littlewood definitions"
+    },
+    {
+      "slot": "B",
+      "target": "+MasterPackage.SpectralSpecialisations:leanArts",
+      "purpose": "Universal RH and sharp AHVRPNT theoremic exits"
+    },
+    {
+      "slot": "C",
+      "target": "+MasterPackage.ArithmeticSpecialisations:leanArts",
+      "purpose": "Dickson/HL/TPC/Goldbach arithmetic exits"
+    },
+    {
+      "slot": "D",
+      "target": "+MasterPackage:leanArts",
+      "purpose": "actual five-formulation two-WX master capstone"
+    }
+  ],
+  "declared_dependencies": [
+    "NativeMathlib433",
+    "LanglandsAssembly",
+    "AttackOnTPC",
+    "GoldbachConjecture"
+  ],
+  "submit_after": "current four-slot standalone cycle reaches terminal states",
+  "max_concurrent_workers": 4
+}
