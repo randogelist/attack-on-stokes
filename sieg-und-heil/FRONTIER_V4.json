@@ -1,0 +1,25 @@
+{
+  "schema": "sieg-und-heil-frontier-v4",
+  "classification": "B_TIER_ENDPOINT_PARAMETRIC_CANDIDATE_PREPARED_UNVERIFIED",
+  "generic_capstone": "MasterPackage.FrontierV4.MASTER_FRONTIER_V4_CLOSES_V11",
+  "registered_capstone": "MasterPackage.FrontierV4.REGISTERED_MASTER_FRONTIER_V4_CLOSES_V11",
+  "generic_endpoint_parameters": [
+    "MinimalAXInputs",
+    "PrincipalAHVRPNTEndpoint",
+    "HVRBernsteinEndpoint"
+  ],
+  "obligation_groups": [
+    "six concrete sectors",
+    "AHVR<->GP pointwise rib",
+    "GP/HVR exact coordinate identification",
+    "BKQR<->Herglotz pointwise rib"
+  ],
+  "evidence": {
+    "native_work_check": "NOT_SUBMITTED",
+    "source_commit": "fd0b48076ea0ceb634e5e962958e3f00b915e56d",
+    "target": "+MasterPackage.FrontierV4Audit:leanArts",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
