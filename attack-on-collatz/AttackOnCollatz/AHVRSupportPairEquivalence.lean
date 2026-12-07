@@ -47,7 +47,7 @@ theorem primeMinimumPairPurityAt_eq_one_of_collatz
         primeMean X (fun _ => (1 : ℝ)) := by
       simpa using
         (primePairMean_product X (fun _ => (1 : ℝ)) (fun _ => (1 : ℝ)))
-    _ = 1 := by rw [primeMean_one hX]; norm_num
+    _ = 1 := by simp only [primeMean_one hX, one_mul]
 
 /-- Collatz implies asymptotic prime-pair purity without any analytic input. -/
 theorem primeMinimumPairPurity_of_collatz
