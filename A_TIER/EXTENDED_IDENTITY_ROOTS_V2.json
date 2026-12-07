@@ -1,0 +1,325 @@
+{
+  "schema": "attack-on-stokes-extended-identity-roots-v2",
+  "version": "2.0.0",
+  "branch": "main",
+  "classification": "STATIC_SOURCE_INDEX",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "evidence": {
+    "current_documentation_native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "theorem_binary_publication": false,
+    "historical_receipts_are_source_bound": true,
+    "unknown_native_states_are_not_passes": true
+  },
+  "status_classes": {
+    "CONDITIONAL_IDENTITY": "Theorem proved from explicit arguments or provider structures.",
+    "OPEN_WORK_CLOSURE": "Theoremic receiver with explicit unresolved sector, analytic, computational, or physical inputs.",
+    "AXIOM_BACKED_CONSEQUENCE": "Selected theorem whose current proof projects from visible research axioms.",
+    "VERIFIED_HISTORICAL_ROOT": "Declaration with a recorded native work pass at an exact historical source revision.",
+    "RESEARCH_BOUNDARY": "Named mathematical equivalence or target not represented as a current certified Lean theorem root.",
+    "NEGATIVE_OBSTRUCTION": "Theorem or derivation ruling out a proposed identification or shortcut."
+  },
+  "roots": [
+    {
+      "id": "ID-MASTER-MINIMAL-CARRIER",
+      "declaration": "MasterPackage.SectorIdentityMinimal.MinimalAXInputs",
+      "kind": "structure",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "sieg-und-heil/MasterPackage/SectorIdentityMinimal.lean",
+      "statement": "The six-sector AHVR master law reads only the structural Cayley identity package from its fixed AX carrier.",
+      "inputs": ["ATierGrandRHStructural.IdentityPackage"],
+      "limitation": "Principal AHVRPNT and HVR Bernstein enter later through explicit one-point and twin sector links, not through this carrier."
+    },
+    {
+      "id": "ID-MASTER-SIX-SECTOR-NORMAL-FORM",
+      "declaration": "MasterPackage.MasterObligationsV5.MASTER_FORMULATION_AHVR_MINIMAL_IFF_SIX_SECTORS",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "sieg-und-heil/MasterPackage/MasterObligationsV5.lean",
+      "statement": "The minimal sector-indexed AHVR formulation is equivalent to the nonempty packet of its six named sector obligations.",
+      "inputs": ["six sector propositions"],
+      "limitation": "The equivalence does not inhabit any sector."
+    },
+    {
+      "id": "ID-MASTER-ENDPOINT-PARAMETRIC-V6",
+      "declaration": "MasterPackage.EndpointParametricObligationsV6.MASTER_AHVR_OF_ENDPOINT_PARAMETRIC_SECTORS_V6",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "sieg-und-heil/MasterPackage/EndpointParametricObligationsV6.lean",
+      "statement": "Arbitrary explicit structural-Cayley, principal-AHVRPNT, and HVR-Bernstein objects close the minimal AHVR formulation once their exact six sector obligations are supplied.",
+      "inputs": ["MinimalAXInputs", "PrincipalAHVRPNTEndpoint", "HVRBernsteinEndpoint", "EndpointParametricSectorObligationsV6"],
+      "limitation": "The registered specialization remains axiom-backed through the three selected endpoint inhabitants."
+    },
+    {
+      "id": "ID-MASTER-PUBLIC-V10",
+      "declaration": "MasterPackage.PublicFrontdoorV10.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V10",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "sieg-und-heil/MasterPackage/PublicFrontdoorV10.lean",
+      "statement": "Three exact registered endpoint objects, six sector obligations, AHVR/GP, GP/HVR, and BKQR/Herglotz bridges imply the minimal five-formulation package and all six Challengers.",
+      "inputs": ["MinimalAXLinkedSectorObligationsV5", "AHVR iff GP", "GPTraceHausdorffIdentification", "BKQR iff Herglotz"],
+      "limitation": "Current registered native request is submitted with terminal result UNKNOWN."
+    },
+    {
+      "id": "ID-MASTER-FRONTIER-V3",
+      "declaration": "MasterPackage.FrontierV3.MASTER_FRONTIER_V3_CLOSES_V10",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "sieg-und-heil/MasterPackage/FrontierV3.lean",
+      "statement": "The four direct sectors, two registered endpoint links, GP/HVR coordinate identification, and two logical representation ribs close PublicFrontdoorV10.",
+      "inputs": ["MASTER_FRONTIER_V3"],
+      "limitation": "The frontier object is not constructed by the capstone."
+    },
+    {
+      "id": "ID-T3-ACTION-LIFETIME",
+      "declaration": "AttackOnStokes.XRegular.T3_ACTION_FINITE_IFF_BEFORE",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/XRegular.lean",
+      "statement": "The periodic projected action at horizon T is finite exactly when T is strictly before the maximal classical lifetime.",
+      "inputs": ["native periodic action comparison"],
+      "limitation": "Scoped to the exact registered Galerkin family and trajectory class."
+    },
+    {
+      "id": "ID-T3-ACTION-TOP",
+      "declaration": "AttackOnStokes.XRegular.T3_ACTION_TOP_IFF_AT_OR_AFTER",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/XRegular.lean",
+      "statement": "The periodic projected action equals infinity exactly at or after the maximal lifetime.",
+      "inputs": ["native periodic action comparison"],
+      "limitation": "Does not prove that the maximal lifetime is finite or infinite for arbitrary data."
+    },
+    {
+      "id": "ID-T3-X-REGULAR",
+      "declaration": "AttackOnStokes.XRegular.T3_X_EQ_REGULAR",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/XRegular.lean",
+      "statement": "The cofinal-horizon periodic action domain equals the ordinary global regularity domain.",
+      "inputs": ["native maximal solution and action comparison providers"],
+      "limitation": "Equality of domains does not prove that the domain contains every smooth datum."
+    },
+    {
+      "id": "ID-T3-QFB-SINGLE-WINDOW",
+      "declaration": "AttackOnStokes.XRegular.T3_QFB_ACTION_IFF_REGULAR",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/XRegular.lean",
+      "statement": "Finiteness of the single calibrated QFB-window action is equivalent to global periodic regularity.",
+      "inputs": ["strict native QFB restart"],
+      "limitation": "The theorem does not prove the action finite for every datum."
+    },
+    {
+      "id": "ID-QFA-SUBCRITICAL-QUALITATIVE",
+      "declaration": "AttackOnStokes.QFAEquivalence3.Qualitative.QFA3_QUALITATIVE_FROM_SUBCRITICAL",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAQualitativeRestart.lean",
+      "statement": "Weak existence plus smooth, energy-equality, and unique-future tails on the calibrated subcritical H1 class imply the physical QFA3 root.",
+      "inputs": ["NonzeroWeakExistence", "three SubcriticalClause providers"],
+      "limitation": "No tail provider is manufactured."
+    },
+    {
+      "id": "ID-QFA-BOTTOM-UP-NATIVE",
+      "declaration": "AttackOnStokes.QFAEquivalence3.BottomUp.conditional_QFA3_native",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAClosureEdges.lean",
+      "statement": "Calibrated test density, comparison, continuation, smooth gluing, local smoothness, and weak existence imply QFA3.",
+      "inputs": ["C01", "comparison edges", "continuation edges", "SmoothGluing3", "LocalSmoothWindow3", "WeakExistence3"],
+      "limitation": "The analytical comparison and gluing inputs remain open."
+    },
+    {
+      "id": "ID-QFA-DOMAIN-EQUIVALENCE",
+      "declaration": "AttackOnStokes.QFAEquivalence3.BottomUp.edge_domains",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAClosureEdges.lean",
+      "statement": "The two directed obstruction transfers imply periodic/whole-space NSE regularity equivalence at each positive viscosity.",
+      "inputs": ["PeriodicToWhole3", "WholeToPeriodic3"],
+      "limitation": "Neither obstruction transfer is constructed by the theorem."
+    },
+    {
+      "id": "ID-QF-INFINITESIMAL-STRONG",
+      "declaration": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.InfinitesimalTime.hasInfinitesimalQFTime_iff_isStrongForPositiveTime",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/InfinitesimalTime/Core.lean",
+      "statement": "Certification from every positive onset is equivalent to strong evolution at every positive time.",
+      "inputs": ["QFTimeProvider soundness and completeness"],
+      "limitation": "No native NSE QF-time provider is constructed."
+    },
+    {
+      "id": "ID-QF-MMSM-BRIDGE",
+      "declaration": "BTierLeanTreeMirror.MMSM.MMSM_iff_infinitesimalQF_full_mass_and_null_gap",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/InfinitesimalTime/MMSM.lean",
+      "statement": "All-cell MMSM is equivalent to full mass of the infinitesimal-QF set and a null selected-representation gap under exact native identifications.",
+      "inputs": ["native QF/action bridge", "fixed laws", "native soundness", "measurability"],
+      "limitation": "The recorded twelve-worker batch has no request-bound terminal result; status remains UNKNOWN."
+    },
+    {
+      "id": "ID-BOUNDED-TURING-CORE",
+      "declaration": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.BoundedTuringComplexity.full_iff_core",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/BoundedTuringComplexity.lean",
+      "statement": "Pointwise finite action on all data is equivalent to pointwise finite action on the prescribed bounded low-name core.",
+      "inputs": ["Coding", "HorizonProviders"],
+      "limitation": "The abstract low predicate is not proved to realize classical low computability."
+    },
+    {
+      "id": "ID-FRONTKNOB-TOTALITY",
+      "declaration": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.BoundedTuringComplexity.full_iff_frontknob_total",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/BoundedTuringComplexity.lean",
+      "statement": "Universal pointwise finite action is equivalent to total success of a finite-budget certificate search on every horizon and sector.",
+      "inputs": ["Coding", "HorizonProviders", "CertificateContract"],
+      "limitation": "A Bool-valued Lean function is not thereby proved recursive or physically executable."
+    },
+    {
+      "id": "ID-QE-PDE-CONTINUATION",
+      "declaration": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.ActionContinuation.QE_PDE_ACTION_CONTINUATION",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/ActionContinuation.lean",
+      "statement": "Finite physical action, finite amplification, and finite-horizon survival are equivalent under the three continuation directions.",
+      "inputs": ["ContinuationInputs"],
+      "limitation": "Native PDE estimates and amplification calibration are external."
+    },
+    {
+      "id": "ID-FRONTKNOB-EXTINCTION",
+      "declaration": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.ActionContinuation.NSE_FRONTKNOB_PHYSICAL_EXTINCTION",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/ActionContinuation.lean",
+      "statement": "Universal physical regularity on the selected smooth class is equivalent to finite-depth extinction of the transfer system for every horizon and sector.",
+      "inputs": ["ContinuationInputs", "SectorInputs", "TransferCalibration", "exact PDE readout"],
+      "limitation": "No recursive transfer machine or extinction proof is supplied."
+    },
+    {
+      "id": "ID-MINFAC-GP-FIRST-HIT",
+      "declaration": "PrimeSeedAdmissibility.MinFacGP.MINFAC_EQ_IFF_GP_FIRST_HIT",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "attack-on-primes/MinFacGP.lean",
+      "statement": "For N not equal to one, q equals Nat.minFac N exactly when q is the first nonzero coordinate of the nontrivial-divisor GP diagonal.",
+      "inputs": ["N != 1"],
+      "limitation": "Exact encoding does not reduce the computational cost of finding the first hit."
+    },
+    {
+      "id": "ID-PRIME-ROOT-BIJECTION",
+      "declaration": "PrimeSeedAdmissibility.fromRootDepth_bijective",
+      "kind": "theorem",
+      "class": "VERIFIED_HISTORICAL_ROOT",
+      "source": "attack-on-primes/PrimeRootDecomposition.lean",
+      "statement": "PrimeRoot times Nat is bijective with the odd primes under iterated least-Mersenne-factor succession.",
+      "inputs": [],
+      "limitation": "Historical native pass is source-bound and does not imply root density one."
+    },
+    {
+      "id": "ID-PRIME-ROOT-INFINITE",
+      "declaration": "PrimeSeedAdmissibility.primeRoots_infinite",
+      "kind": "theorem",
+      "class": "VERIFIED_HISTORICAL_ROOT",
+      "source": "attack-on-primes/PrimeRootInfinitude.lean",
+      "statement": "There are infinitely many roots of the selected least-Mersenne-factor prime map.",
+      "inputs": [],
+      "limitation": "Infinitude alone gives no positive relative density."
+    },
+    {
+      "id": "ID-PRIME-ROOT-DENSITY",
+      "declaration": "PrimeSeedAdmissibility.PRIME_ROOT_DENSITY_ONE_OF_SIEVE_BOUND",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "attack-on-primes/PrimeRootDensity.lean",
+      "statement": "The roots have relative density one among odd primes if the explicit nonroot sieve counting bound holds.",
+      "inputs": ["NonrootSieveCountingBound"],
+      "limitation": "The uniform sieve bound is described on paper but is not proved in the Lean package."
+    },
+    {
+      "id": "ID-COLLATZ-WELLFOUNDED-27",
+      "declaration": "AttackOnCollatz.MONKS_AND_WELLFOUNDED_FIRST_RETURN_27_IMPLIES_COLLATZ",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "attack-on-collatz/AttackOnCollatz/Constructive27.lean",
+      "statement": "Unbounded-orbit capture, nontrivial-cycle capture, and well-founded first returns to 20 mod 27 imply the shortcut Collatz conjecture.",
+      "inputs": ["two capture clauses", "WellFounded FirstReturn27"],
+      "limitation": "The theorem does not prove either capture clause or well-foundedness."
+    },
+    {
+      "id": "ID-COLLATZ-FINITE-CERTIFICATE-27",
+      "declaration": "AttackOnCollatz.MONKS_AND_FINITE_RETURN_CERTIFICATE_27_IMPLIES_COLLATZ",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "attack-on-collatz/AttackOnCollatz/Constructive27.lean",
+      "statement": "The two capture clauses plus a valid finite residue-state first-return ranking certificate imply Collatz.",
+      "inputs": ["two capture clauses", "FiniteReturnCertificate27.Valid"],
+      "limitation": "Actual first-return edge coverage must be proved; a checked finite table alone is insufficient."
+    },
+    {
+      "id": "ID-ODD-ZETA-INTEGER-CERTIFICATE",
+      "declaration": "Uniform odd-zeta admission integer certificate",
+      "kind": "B-Tier equivalence",
+      "class": "RESEARCH_BOUNDARY",
+      "source": "attack-on-zeta/calibration/ODD_ZETA_EQUIVALENCE_CHAIN.md",
+      "statement": "For adjacent reduced determinant roots, B q1 delta < 1 is exactly B Delta < q0.",
+      "inputs": ["positive Hankel-tail structural identities"],
+      "limitation": "The all-budget admission hypothesis remains unproved."
+    },
+    {
+      "id": "ID-ODD-ZETA-GGH-SCORE",
+      "declaration": "Uniform odd-zeta GGH packet-score equivalence",
+      "kind": "B-Tier equivalence",
+      "class": "RESEARCH_BOUNDARY",
+      "source": "attack-on-zeta/calibration/ODD_ZETA_EQUIVALENCE_CHAIN.md",
+      "statement": "B q1 delta < 1 iff the rational GGH packet score exceeds B/(B+1), and uniform admission iff the score supremum is one.",
+      "inputs": ["rational Gram construction"],
+      "limitation": "Arithmetic packet score is not a native NSE graph identification."
+    },
+    {
+      "id": "ID-YM-QUANTITATIVE-GAP",
+      "declaration": "AttackOnYM.NSE_YM_QUANTITATIVE_GAP_COLLAPSE_of_obstruction",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "attack-on-ym/AttackOnYM.lean",
+      "statement": "A literal periodic NSE obstruction plus Fourierman, physical Markov, GP admission, escape, and persistence providers imply a mass-gap obstruction for the supplied realization.",
+      "inputs": ["not NSE_B_T3", "Fourierman divergence", "YMMarkovInterface", "GPEventAdmission", "EscapeReadout", "QuadraticPersistence"],
+      "limitation": "Does not establish the supplied realization as continuum Yang-Mills or rule out all gapped theories."
+    },
+    {
+      "id": "ID-YM-AXIOM-BACKED-GAP",
+      "declaration": "AttackOnYM.NSE_YM_QUANTITATIVE_GAP_COLLAPSE",
+      "kind": "theorem",
+      "class": "AXIOM_BACKED_CONSEQUENCE",
+      "source": "attack-on-ym/AttackOnYM.lean",
+      "statement": "The package-local NSE obstruction axiom feeds the quantitative gap-collapse receiver while all physical providers remain explicit.",
+      "inputs": ["AX_NSE_B_T3_OBSTRUCTION", "all physical providers"],
+      "limitation": "The NSE obstruction is a declared research axiom, not a verified counterexample."
+    },
+    {
+      "id": "ID-YM-COFINAL-GP",
+      "declaration": "AttackOnYM.NSE_YM_COFINAL_GP_GAP_COLLAPSE",
+      "kind": "theorem",
+      "class": "AXIOM_BACKED_CONSEQUENCE",
+      "source": "attack-on-ym/AttackOnYM/GPFrontier.lean",
+      "statement": "A cofinal sequence of normalized GP joint defects forces arbitrarily small conductance and a mass-gap obstruction for the supplied physical realization.",
+      "inputs": ["selected NSE obstruction witness", "YMMarkovInterface", "GPObservableFamily", "CofinalGPJointDefect"],
+      "limitation": "Actual curvature-observable identification and the cofinal dynamical estimate remain open."
+    },
+    {
+      "id": "ID-YM-GGH-PHYSICAL-BRIDGE",
+      "declaration": "GGH_YM_BIDIRECTIONAL_PHYSICAL_GRAM_BRIDGE",
+      "kind": "research target",
+      "class": "RESEARCH_BOUNDARY",
+      "source": "attack-on-ym/B-Tier/GGH_FOURIERMAN_UNIFORM_SPECTRAL_GAP.md",
+      "statement": "Compare the auxiliary GGH finite-Gram operator with an actual local-gauge physical Yang-Mills Hamiltonian in both directions.",
+      "inputs": ["physical realization", "uniform spectral comparison", "continuum survival"],
+      "limitation": "Auxiliary singlet Fock quantization is not interacting continuum Yang-Mills."
+    }
+  ]
+}
