@@ -1,5 +1,10 @@
 # Direct conditional spine — source candidate
 
+The [local Spine checks](../LeanCutout/CompilePackets/Spine/Local/README.md)
+use the repository-owned Lean sources for the default endpoint selection and
+the periodic Stokes cutoff. The local target is prepared for a native worker
+build.
+
 This batch implements proof bodies for the variational packet, normal equation,
 scalar decay, finite-length convergence and the exact existing conditional
 proposition in GGH.lean. It does not redefine the permanent root or invent an

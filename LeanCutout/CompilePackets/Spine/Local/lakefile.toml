@@ -1,0 +1,124 @@
+name = "SpineSelectionLocal"
+fixedToolchain = true
+defaultTargets = ["SpineLocalImportsCheck"]
+
+[[lean_lib]]
+name = "SpineLocalImportsCheck"
+
+[[lean_lib]]
+name = "SpineM01"
+srcDir = ".."
+roots = []
+globs = ["SpineChecks.SP01.Check", "SpineChecks.SP02.Check", "SpineChecks.SP03.Check", "SpineChecks.SP04.Check", "SpineChecks.SP05.Check"]
+
+[[lean_lib]]
+name = "SpineM02"
+srcDir = ".."
+roots = []
+globs = ["SpineChecks.SP06.Check", "SpineChecks.SP07.Check", "SpineChecks.SP08.Check", "SpineChecks.SP09.Check", "SpineChecks.SP10.Check", "SpineChecks.SP11.Check", "SpineChecks.SP12.Check", "SpineChecks.SP13.Check", "SpineChecks.SP14.Check", "SpineChecks.SP15.Check"]
+
+[[lean_lib]]
+name = "SpineM03"
+srcDir = ".."
+roots = []
+globs = ["SpineChecks.SP16.Check"]
+
+[[lean_lib]]
+name = "SpineM04"
+srcDir = ".."
+roots = []
+globs = ["SpineChecks.SP17.Check", "SpineChecks.SP18.Check", "SpineChecks.SP19.Check", "SpineChecks.SP20.Check", "SpineChecks.SP21.Check"]
+
+[[lean_lib]]
+name = "SpineM05"
+srcDir = ".."
+roots = []
+globs = ["SpineChecks.SP22.Check", "SpineChecks.SP23.Check"]
+
+[[lean_lib]]
+name = "SpineM06"
+srcDir = ".."
+roots = []
+globs = ["SpineChecks.SP24.Check", "SpineChecks.SP25.Check", "SpineChecks.SP26.Check", "SpineChecks.SP27.Check", "SpineChecks.SP28.Check", "SpineChecks.SP29.Check", "SpineChecks.SP30.Check", "SpineChecks.SP31.Check", "SpineChecks.SP32.Check", "SpineChecks.SP33.Check"]
+
+[[lean_lib]]
+name = "SpineM07"
+srcDir = ".."
+roots = []
+globs = ["SpineChecks.SP34.Check", "SpineChecks.SP35.Check", "SpineChecks.SP36.Check", "SpineChecks.SP37.Check", "SpineChecks.SP38.Check", "SpineChecks.SP39.Check", "SpineChecks.SP40.Check", "SpineChecks.SP41.Check", "SpineChecks.SP42.Check", "SpineChecks.SP43.Check", "SpineChecks.SP44.Check", "SpineChecks.SP45.Check", "SpineChecks.SP46.Check", "SpineChecks.SP47.Check", "SpineChecks.SP48.Check", "SpineChecks.SP49.Check", "SpineChecks.SP50.Check", "SpineChecks.SP51.Check", "SpineChecks.SP52.Check", "SpineChecks.SP53.Check", "SpineChecks.SP54.Check", "SpineChecks.SP55.Check", "SpineChecks.SP56.Check", "SpineChecks.SP57.Check", "SpineChecks.SP58.Check", "SpineChecks.SP59.Check", "SpineChecks.SP60.Check", "SpineChecks.SP61.Check", "SpineChecks.SP62.Check", "SpineChecks.SP63.Check", "SpineChecks.SP64.Check", "SpineChecks.SP65.Check", "SpineChecks.SP66.Check", "SpineChecks.SP67.Check", "SpineChecks.SP68.Check"]
+
+[[lean_lib]]
+name = "SpineM09"
+srcDir = ".."
+roots = []
+globs = ["SpineChecks.SP69.Check", "SpineChecks.SP70.Check", "SpineChecks.SP71.Check", "SpineChecks.SP72.Check", "SpineChecks.SP73.Check", "SpineChecks.SP74.Check", "SpineChecks.SP75.Check", "SpineChecks.SP76.Check", "SpineChecks.SP77.Check", "SpineChecks.SP78.Check", "SpineChecks.SP79.Check"]
+
+[[lean_lib]]
+name = "SpineMain"
+srcDir = "../../../.."
+roots = []
+globs = ["Spine.Main"]
+
+[[lean_lib]]
+name = "PeriodicStokesCutoff"
+srcDir = "../../../.."
+roots = []
+globs = ["Spine.M04.PeriodicStokesCutoff"]
+
+[[lean_lib]]
+name = "GGH"
+srcDir = "../../../../Spine"
+
+[[lean_lib]]
+name = "SpineInputs"
+srcDir = "../../../.."
+roots = []
+globs = ["Spine.M01.AddSub", "Spine.M01.CriticalStokes", "Spine.M02.CriticalAdmission", "Spine.M02.CriticalFixedPoint", "Spine.M02.HeatBudgetAdmission", "Spine.M02.Picard", "Spine.M03.FinitePacket", "Spine.M04.DualGP", "Spine.M05.SpectralProvider", "Spine.M06.NormalFlow", "Spine.M06.ScalarDecay", "Spine.M07.Closure", "Spine.M07.ConditionalPackage", "Spine.M07.Readout", "Spine.M07.RegularRepresentation", "Spine.M09.RegularRetraction"]
+
+[[lean_lib]]
+name = "SpineFourierLattice"
+srcDir = "../../../Library/Modified-NSE-4330-v2.25/src"
+roots = []
+globs = ["ModifiedNSE.FourierLattice"]
+
+[[lean_lib]]
+name = "Mathlib"
+srcDir = "../../../NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["Mathlib.+"]
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "Aesop"
+srcDir = "../../../NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "Batteries"
+srcDir = "../../../NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["Batteries.+"]
+leanOptions = { linter.missingDocs = true }
+
+[[lean_lib]]
+name = "Qq"
+srcDir = "../../../NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "ImportGraph"
+srcDir = "../../../NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["ImportGraph.+"]
+
+[[lean_lib]]
+name = "Plausible"
+srcDir = "../../../NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "LeanSearchClient"
+srcDir = "../../../NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "ProofWidgets"
+srcDir = "../../../NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["ProofWidgets.+"]

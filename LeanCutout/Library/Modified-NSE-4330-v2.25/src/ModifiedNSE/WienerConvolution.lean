@@ -14,8 +14,6 @@ variable {d : ℕ}
 
 def mass (v : Coeff d) (k : Mode d) : ℝ := ∑ i : Fin d, ‖v k i‖
 
-def eigenvalue (k : Mode d) : ℝ := (2 * Real.pi) ^ 2 * (latticeSq k : ℝ)
-
 def X (N : ℕ) (w : Mode d → ℝ) (v : Coeff d) : ℝ :=
   ∑ k ∈ unitModes d N, w k * mass v k
 

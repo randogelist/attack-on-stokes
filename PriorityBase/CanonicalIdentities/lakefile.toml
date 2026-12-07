@@ -612,6 +612,7 @@ globs = [
   "ModifiedNSE.EnergyCancellation",
   "ModifiedNSE.Euclidean",
   "ModifiedNSE.Fourier",
+  "ModifiedNSE.FourierLattice",
   "ModifiedNSE.InitialEnergy",
   "ModifiedNSE.Kinetic",
   "ModifiedNSE.KineticDerivative",

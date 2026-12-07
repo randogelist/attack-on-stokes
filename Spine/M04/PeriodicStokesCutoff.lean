@@ -1,6 +1,7 @@
 import Spine.M06.ScalarDecay
-import ModifiedNSE.WienerConvolution
+import ModifiedNSE.FourierLattice
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Tactic.Ring
 
 /-! Forced Stokes coefficients on a finite periodic cutoff. -/
 

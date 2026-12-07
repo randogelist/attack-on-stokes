@@ -1,3 +1,4 @@
+import ModifiedNSE.FourierLattice
 import SingularClosure.GalerkinAlgebra
 
 /-!
@@ -18,20 +19,8 @@ open Filter
 
 namespace ModifiedNSE
 
-abbrev Mode (d : ℕ) := Fin d → ℤ
 abbrev Coeff (d : ℕ) := Mode d → Fin d → ℂ
 abbrev Family (d : ℕ) := ℕ → ℝ → Coeff d
-
-def latticeSq {d : ℕ} (k : Mode d) : ℤ :=
-  ∑ i : Fin d, (k i) ^ 2
-
-/-- Nonzero lattice modes in the Euclidean ball of radius N. -/
-def unitModes (d N : ℕ) : Finset (Mode d) := by
-  classical
-  let indices : Finset (Fin d → Fin (2 * N + 1)) := Finset.univ
-  let cube : Finset (Mode d) :=
-    indices.image (fun q i => ((q i).val : ℤ) - (N : ℤ))
-  exact cube.filter (fun k => k ≠ 0 ∧ latticeSq k ≤ (N : ℤ) ^ 2)
 
 /-- Squared homogeneous Sobolev weight of order (d-1)/2. -/
 def frequencyWeight {d : ℕ} (k : Mode d) : ℝ :=

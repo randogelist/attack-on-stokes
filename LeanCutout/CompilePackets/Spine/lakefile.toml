@@ -16,7 +16,7 @@ globs = ["GGH", "Spine.M01.AddSub", "Spine.M01.CriticalStokes", "Spine.M02.Criti
 [[lean_lib]]
 name = "CutoffInputs"
 roots = []
-globs = ["ModifiedNSE.WienerConvolution", "ModifiedNSE.Dynamics", "ModifiedNSE.Fourier", "SingularClosure.GalerkinAlgebra", "SingularClosure.Galerkin", "SingularClosure.Contracts", "SingularClosure.SixChannels"]
+globs = ["ModifiedNSE.WienerConvolution", "ModifiedNSE.Dynamics", "ModifiedNSE.Fourier", "ModifiedNSE.FourierLattice", "SingularClosure.GalerkinAlgebra", "SingularClosure.Galerkin", "SingularClosure.Contracts", "SingularClosure.SixChannels"]
 
 [[lean_lib]]
 name = "SpineM01"

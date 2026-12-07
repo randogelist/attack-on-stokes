@@ -408,6 +408,7 @@ globs = [
   "ModifiedNSE.FourierEvolutionLimit",
   "ModifiedNSE.FourierJetEvolution",
   "ModifiedNSE.FourierJetMultipliers",
+  "ModifiedNSE.FourierLattice",
   "ModifiedNSE.FourierRapid",
   "ModifiedNSE.FourierTimeJets",
   "ModifiedNSE.FourierTimeLimit",
