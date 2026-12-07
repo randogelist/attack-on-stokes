@@ -1,0 +1,55 @@
+{
+  "schema": "hardy-littlewood-chebyshev-curvature-native-pass-v1",
+  "classification": "SCOPED_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "request": {
+    "id": "hardy-littlewood-chebyshev-curvature-20261207-e02-40f33d79-01",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "40f33d791e82aa61155d67e19403b884afe8cde3",
+    "package": "attack-on-hardy-littlewood",
+    "target": "+AttackOnHardyLittlewood.ChebyshevCurvature:leanArts",
+    "worker": "leaner-e-02"
+  },
+  "scheduler": {
+    "repository": "randogelist/test",
+    "request_commit": "acadd6dc764b328eda9b67bc3523893a50ef6299",
+    "workflow_run": 47880225241,
+    "job": 146842765953,
+    "attempt": 1,
+    "runner_name": "Leaner-02"
+  },
+  "native_result": {
+    "state": "FINISHED",
+    "phase": "build",
+    "exit_code": 0,
+    "jobs_built": 2,
+    "completed_utc": "2026-12-07T17:37:53.667134+00:00",
+    "build_completed_successfully": true
+  },
+  "theorems": [
+    "AttackOnHardyLittlewood.triangularKernel_curvature",
+    "AttackOnHardyLittlewood.triangularKernel_curvature_weighted",
+    "AttackOnHardyLittlewood.finiteChebyshevEnergyTerm_curvature",
+    "AttackOnHardyLittlewood.finiteChebyshevEnergy_curvature"
+  ],
+  "nonfatal_linter_warnings": [
+    "triangularKernel_curvature had a proof parameter not explicitly referenced",
+    "finiteNatSum_map_add listed an unused simp argument Nat.add_comm"
+  ],
+  "warning_repair": {
+    "source_commit": "fadffe38efbe7611daca59e2434855de658ad898",
+    "state": "PUBLISHED_PENDING_FRESH_NATIVE_CHECK"
+  },
+  "mathematical_scope": {
+    "proved_in_source": "finite natural-valued triangular-kernel curvature identity",
+    "continuous_energy_representation": false,
+    "von_mangoldt_instantiation": false,
+    "asymptotic_transfer": false,
+    "hardy_littlewood_proved": false
+  },
+  "evidence_boundary": {
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "local_lean_execution_used": false
+  }
+}
