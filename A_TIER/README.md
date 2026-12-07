@@ -17,6 +17,7 @@ This directory separates five different objects that must not be conflated:
 | File | Role | Evidence boundary |
 |---|---|---|
 | [`../A-TIERABLE-AXIOMS.md`](../A-TIERABLE-AXIOMS.md) | Central register for the canonical AX batch, major equivalence atlases, the original MasterPackage architecture, MMSM, QUANTUM_EXCLUSION, and GGH. | Static source register only; later minimal-frontier refinements are recorded below. |
+| [`CURRENT_IDENTITY_INDEX.json`](CURRENT_IDENTITY_INDEX.json) | Compact current-state precedence index across MasterPackage V13, GGH, MMSM/QE, PDE/computability, Grand-RH/PLSI, arithmetic, and Yang–Mills. | Static current-state metadata; no theorem or evidence promotion. |
 | [`MASTERPACKAGE_CURRENT_FRONTIER_V13.md`](MASTERPACKAGE_CURRENT_FRONTIER_V13.md) | Current sharp MasterPackage frontier: six sectors, AHVR/GP, GP/HVR coordinates, BKQR/Herglotz sampling, and one-way BKQR-to-Herglotz reconstruction. | Current static dependency register. No V13 native pass is claimed. |
 | [`MASTERPACKAGE_MINIMAL_AX_FRONTIER_V12.md`](MASTERPACKAGE_MINIMAL_AX_FRONTIER_V12.md) | V12 six-sector reduction fixing only the structural Cayley endpoint in the registered wrapper. | Superseded only in its opaque BKQR/Herglotz edge by V13; retained for provenance. |
 | [`MASTERPACKAGE_MINIMAL_AX_FRONTIER.md`](MASTERPACKAGE_MINIMAL_AX_FRONTIER.md) | Historical V10/V11 three-endpoint discharge route. | Superseded as the core dependency statement; retained for provenance. |
@@ -33,7 +34,8 @@ This directory separates five different objects that must not be conflated:
 | [`EXTENDED_IDENTITY_ROOTS_V5.json`](EXTENDED_IDENTITY_ROOTS_V5.json) | GGH represented-domain, density, null-frontier, quantitative action, DU, Ehrenfest, and terminal-branch roots. | Static source index; proposed B-Tier endpoints remain unverified where indicated. |
 | [`A_TIERABLE_AXIOM_IDENTITY_ATLAS.json`](A_TIERABLE_AXIOM_IDENTITY_ATLAS.json) | Visible AX declarations, identity packages, local admissions, open providers, and anti-circularity rules. | Metadata only; not a kernel audit. |
 | [`AXIOM_ELIMINATION_ROADMAP.md`](AXIOM_ELIMINATION_ROADMAP.md) | Proof-recovery order from finite identities through object identification, bridges, MasterPackage, MMSM, and native GGH. | Planning document; no theorem or worker evidence. |
-| [`DEPENDENCY_GRAPH.md`](DEPENDENCY_GRAPH.md) | Mermaid and text graphs for the current MasterPackage, RH/Grand, PLSI, PDE, arithmetic, computation, Yang–Mills, GGH, and evidence stages. | Visualization only; dashed/open/AX edges remain premises. |
+| [`CURRENT_DEPENDENCY_GRAPH_V13.md`](CURRENT_DEPENDENCY_GRAPH_V13.md) | Current MasterPackage V13 and GGH represented-domain/density/action/duality/Ehrenfest diagrams. | Current visualization only; open and AX nodes remain premises. |
+| [`DEPENDENCY_GRAPH.md`](DEPENDENCY_GRAPH.md) | Broader historical graphs for RH/Grand, PLSI, TPC, Goldbach, PDE, computation, Yang–Mills, MMSM, GGH, and evidence stages. | Its MasterPackage section predates V13; use the current graph above for the active frontier. |
 | [`GLOBAL_AUDIT_TARGETS.json`](GLOBAL_AUDIT_TARGETS.json) | Prepared focused dependency-audit targets and immutable submission requirements, including V13. | A manifest creates no worker assignment or compile request. |
 | [`FRONTDOOR.json`](FRONTDOOR.json) | Existing source-bound FRONTDOOR certification/publication record. | Applies only to its exact theorem, source commit, package, certificate, admission, and publication binding. |
 
@@ -117,6 +119,9 @@ Osgood-renormalized flux. It does not construct an endpoint.
 ## Machine-readable split
 
 ```text
+CURRENT_IDENTITY_INDEX.json
+  = compact current-state precedence and frontier summary;
+
 A_TIERABLE_AXIOM_IDENTITY_ATLAS.json
   = visible AX declarations, packages, local admissions, and open providers;
 
