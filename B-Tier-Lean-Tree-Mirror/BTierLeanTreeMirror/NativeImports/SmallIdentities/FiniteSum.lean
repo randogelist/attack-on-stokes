@@ -40,7 +40,7 @@ theorem sum_eq_native (f : Fin n → M) :
     (∑ i, f i) = FiniteFoldCore.foldFin (0 : M) (fun x y => x + y) n f :=
   (sum_ofFn f).symm.trans (foldFin_eq_ofFn n f).symm
 
-theorem sum_univ_zero (f : Fin 0 → M) : (∑ i, f i) = 0 := by
+theorem sum_univ_zero (f : Fin 0 → M) : (∑ i, f i) = 0 :=
   (sum_eq_native f).trans (FiniteFoldCore.foldFin_zero _ _ f)
 
 theorem sum_univ_succ (f : Fin (n + 1) → M) :
