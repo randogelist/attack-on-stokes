@@ -1,0 +1,12 @@
+import MasterPackage.SemanticCore
+
+set_option autoImplicit false
+
+#check MasterPackage.SemanticCore.REGISTERED_AX_INPUTS
+#check MasterPackage.SemanticCore.AHVRMasterFormulation
+#check MasterPackage.SemanticCore.MasterEquivalenceAtlas
+#check MasterPackage.SemanticCore.AHVR_MASTER_FORMULATION_DEFEATS_CHALLENGERS
+#check MasterPackage.SemanticCore.REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
+
+#print axioms MasterPackage.SemanticCore.AHVR_MASTER_FORMULATION_DEFEATS_CHALLENGERS
+#print axioms MasterPackage.SemanticCore.REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS

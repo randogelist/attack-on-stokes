@@ -1,0 +1,11 @@
+import MasterPackage.SpectralSpecialisations
+
+set_option autoImplicit false
+
+#check MasterPackage.SpectralSpecialisations.ZeroLineSector
+#check MasterPackage.SpectralSpecialisations.OnePointSector
+#check MasterPackage.SpectralSpecialisations.ZERO_LINE_TO_UNIVERSAL_RH
+#check MasterPackage.SpectralSpecialisations.ONE_POINT_TO_SHARP_AHVRPNT
+
+#print axioms MasterPackage.SpectralSpecialisations.ZERO_LINE_TO_UNIVERSAL_RH
+#print axioms MasterPackage.SpectralSpecialisations.ONE_POINT_TO_SHARP_AHVRPNT

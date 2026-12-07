@@ -1,0 +1,7 @@
+import MasterPackage.Challengers
+
+set_option autoImplicit false
+
+#check MasterPackage.ChallengerDefinitions.FiniteAffineSystem.DicksonConjecture
+#check MasterPackage.ChallengerDefinitions.ShiftPattern.HardyLittlewoodFixedShiftConjecture
+#check MasterPackage.ChallengerDefinitions.FiniteAffineSystem.AffineHardyLittlewoodConjecture
