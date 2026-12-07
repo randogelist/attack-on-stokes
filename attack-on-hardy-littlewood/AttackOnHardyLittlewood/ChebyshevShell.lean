@@ -6,8 +6,8 @@ import AttackOnHardyLittlewood.ChebyshevCurvature
 For a positive gap, the symmetric distance shell is the disjoint union of the
 forward relation `j = i + h` and the backward relation `i = j + h`. This file
 proves the pointwise and finite-double-sum decomposition, finite Fubini
-transposition, and the collapse to twice the forward shell for symmetric
-weights. Only the final one-dimensional range reindexing remains.
+transposition, the collapse to twice the forward shell for symmetric weights,
+and the exact one-dimensional shifted-correlation reindexing.
 -/
 
 namespace AttackOnHardyLittlewood
@@ -172,6 +172,83 @@ theorem finiteDistanceShell_product_eq_two_forward
   finiteDistanceShell_eq_two_forward_of_symmetric
     N h (fun i j => a i * a j) hh (fun i j => Nat.mul_comm _ _)
 
+/-- Finite summation is additive across list concatenation. -/
+theorem finiteNatSum_append (xs ys : List Nat) :
+    finiteNatSum (xs ++ ys) = finiteNatSum xs + finiteNatSum ys := by
+  induction xs with
+  | nil => simp [finiteNatSum]
+  | cons x xs ih =>
+      simp [finiteNatSum, ih, Nat.add_assoc]
+
+/-- A one-point selector over `List.range N` evaluates at its selected index. -/
+theorem finiteNatSum_range_singleton
+    (N k : Nat) (f : Nat → Nat) :
+    finiteNatSum
+        ((List.range N).map (fun j => if j = k then f j else 0)) =
+      if k < N then f k else 0 := by
+  induction N with
+  | zero => simp [finiteNatSum]
+  | succ N ih =>
+      rw [List.range_succ, List.map_append, finiteNatSum_append]
+      simp only [List.map_cons, List.map_nil, finiteNatSum, Nat.add_zero]
+      rw [ih]
+      by_cases hlt : k < N
+      · have hlt' : k < Nat.succ N := by omega
+        have hne : ¬ N = k := by omega
+        simp [hlt, hlt', hne]
+      · by_cases heq : k = N
+        · subst k
+          simp
+        · have hnlt : ¬ k < Nat.succ N := by omega
+          have hne : ¬ N = k := by omega
+          simp [hlt, heq, hne, hnlt]
+
+/-- The inner forward selector sum is one cutoff-guarded value. -/
+theorem finiteForwardGapInner_eq_cutoff
+    (N h i : Nat) (weight : Nat → Nat → Nat) :
+    finiteNatSum
+        ((List.range N).map (fun j =>
+          forwardGapSelector h i j * weight i j)) =
+      if i + h < N then weight i (i + h) else 0 := by
+  simpa [forwardGapSelector] using
+    finiteNatSum_range_singleton
+      N (i + h) (fun j => weight i j)
+
+/-- One-sided shifted correlation with the cutoff condition inside the sum. -/
+def finiteShiftedCorrelation
+    (N h : Nat) (weight : Nat → Nat → Nat) : Nat :=
+  finiteNatSum
+    ((List.range N).map (fun i =>
+      if i + h < N then weight i (i + h) else 0))
+
+/-- The forward double-shell is exactly the one-dimensional shifted sum. -/
+theorem finiteForwardGapShell_eq_shiftedCorrelation
+    (N h : Nat) (weight : Nat → Nat → Nat) :
+    finiteForwardGapShell N h weight =
+      finiteShiftedCorrelation N h weight := by
+  unfold finiteForwardGapShell finiteDoubleSum finiteShiftedCorrelation
+  apply finiteNatSum_map_congr
+  intro i
+  exact finiteForwardGapInner_eq_cutoff N h i weight
+
+/-- Symmetric distance shell equals twice the one-sided shifted correlation. -/
+theorem finiteDistanceShell_eq_two_shiftedCorrelation_of_symmetric
+    (N h : Nat) (weight : Nat → Nat → Nat) (hh : 0 < h)
+    (hSymmetric : ∀ i j, weight i j = weight j i) :
+    finiteDistanceShell N h weight =
+      2 * finiteShiftedCorrelation N h weight := by
+  rw [finiteDistanceShell_eq_two_forward_of_symmetric
+    N h weight hh hSymmetric]
+  rw [finiteForwardGapShell_eq_shiftedCorrelation]
+
+/-- Product-weight specialization of the shifted-correlation shell identity. -/
+theorem finiteDistanceShell_product_eq_two_shiftedCorrelation
+    (N h : Nat) (a : Nat → Nat) (hh : 0 < h) :
+    finiteDistanceShell N h (fun i j => a i * a j) =
+      2 * finiteShiftedCorrelation N h (fun i j => a i * a j) :=
+  finiteDistanceShell_eq_two_shiftedCorrelation_of_symmetric
+    N h (fun i j => a i * a j) hh (fun i j => Nat.mul_comm _ _)
+
 /--
 For product weights, finite Chebyshev curvature is twice the forward gap shell.
 -/
@@ -192,5 +269,27 @@ theorem finiteChebyshevEnergy_product_curvature
         2 * finiteChebyshevEnergy N h (fun i j => a i * a j) +
           2 * finiteForwardGapShell N h (fun i j => a i * a j) := by
       rw [finiteDistanceShell_product_eq_two_forward N h a hh]
+
+/--
+Final finite identity: Chebyshev curvature is twice the cutoff shifted
+correlation for product weights.
+-/
+theorem finiteChebyshevEnergy_product_curvature_shiftedCorrelation
+    (N h : Nat) (a : Nat → Nat) (hh : 0 < h) :
+    finiteChebyshevEnergy N (h + 1) (fun i j => a i * a j) +
+        finiteChebyshevEnergy N (h - 1) (fun i j => a i * a j) =
+      2 * finiteChebyshevEnergy N h (fun i j => a i * a j) +
+        2 * finiteShiftedCorrelation N h (fun i j => a i * a j) := by
+  calc
+    finiteChebyshevEnergy N (h + 1) (fun i j => a i * a j) +
+          finiteChebyshevEnergy N (h - 1) (fun i j => a i * a j) =
+        2 * finiteChebyshevEnergy N h (fun i j => a i * a j) +
+          finiteDistanceShell N h (fun i j => a i * a j) :=
+      finiteChebyshevEnergy_curvature
+        N h (fun i j => a i * a j) hh
+    _ =
+        2 * finiteChebyshevEnergy N h (fun i j => a i * a j) +
+          2 * finiteShiftedCorrelation N h (fun i j => a i * a j) := by
+      rw [finiteDistanceShell_product_eq_two_shiftedCorrelation N h a hh]
 
 end AttackOnHardyLittlewood
