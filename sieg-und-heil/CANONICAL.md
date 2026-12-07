@@ -36,38 +36,38 @@ publication.
 ### Current source frontier
 
 ```lean
-MasterPackage.PublicFrontdoorV16.
-  NATIVE_CAYLEY_MASTER_PACKAGE_TRUNCATION_PUBLIC_CONDITIONAL_CLOSURE_V16
+MasterPackage.PublicFrontdoorV17.
+  NATIVE_CAYLEY_MASTER_PACKAGE_TAIL_MAJORANT_PUBLIC_CONDITIONAL_CLOSURE_V17
 
-MasterPackage.FrontierV8.
-  NATIVE_CAYLEY_MASTER_FRONTIER_V8_CLOSES_V16
+MasterPackage.FrontierV9.
+  NATIVE_CAYLEY_MASTER_FRONTIER_V9_CLOSES_V17
 ```
 
 Exact submitted audit binding:
 
 ```text
-source:    c163131ef1cb6621578e6b57dc4d9b33192631c7
-request:   master-current-v16-c163131e-e02-r1
-scheduler: 8c4560babab8742fde257698ceafb1857ab605cb
-worker:    leaner-e-02
-target:    +MasterPackage.CurrentTopDownAuditV16:leanArts
+source:    27959a9e1ad50f98d8b1034ad76a66fccd953c25
+request:   master-current-v17-27959a9e-e01-r1
+scheduler: f57da1d051970b5b908c68a7b2e6330920cf71f4
+worker:    leaner-e-01
+target:    +MasterPackage.CurrentTopDownAuditV17:leanArts
 terminal:  UNKNOWN
 ```
 
 Classification:
 
 ```text
-B_TIER_UNIFORM_TRUNCATION_SUBMITTED_UNVERIFIED
+B_TIER_SCALAR_TAIL_SUBMITTED_UNVERIFIED
 ```
 
-No V16 native pass is claimed until an exact request-bound terminal receipt is
+No V17 native pass is claimed until an exact request-bound terminal receipt is
 observed.
 
 ---
 
 ## One master identity
 
-The carrier retains the same six internal sectors:
+The carrier retains the six sectors:
 
 ```text
 zeroLine
@@ -78,7 +78,7 @@ twinPair
 goldbachReflection
 ```
 
-The exact normal form is:
+with exact normal form:
 
 ```lean
 MASTER_FORMULATION_AHVR_MINIMAL U AX
@@ -103,11 +103,9 @@ through:
 MasterPackage.NativeCayleyMinimalAX.NATIVE_CAYLEY_MINIMAL_AX_INPUTS
 ```
 
-This replaces the registered structural Cayley axiom endpoint in the current
-front door. The geometric package constructs and proves the defect,
-contraction, energy-saturation, and positive wedge-slope identities directly.
-The literature-conditional TR/CM theorem in the same upstream module is not
-used to construct this carrier.
+The geometric defect, contraction, energy-saturation, and wedge-capture fields
+are constructed directly. The literature-conditional TR/CM theorem in the same
+upstream module is not used to construct this carrier.
 
 ---
 
@@ -119,21 +117,8 @@ The current front door derives GP from the Hausdorff moment tower:
 GP := MasterPackage.CanonicalGPHVRRib.gpTraceDataOfHausdorff M
 ```
 
-Hence:
-
-```lean
-GPTraceMomentFormulation GP <-> HVRMomentFormulation M
-```
-
-is definitional, and:
-
-```lean
-HVRMomentFormulation M
-  <-> BKQRFormulation (derivedBKQRData M)
-```
-
-remains theoremic. No external GP/HVR coordinate-identification field occurs
-in the current frontier.
+so GP/HVR is definitional, while HVR/derived-BKQR remains theoremic. No external
+GP/HVR coordinate-identification field occurs in the current frontier.
 
 ---
 
@@ -145,46 +130,53 @@ Exact marked-coordinate sampling proves:
 HerglotzAt -> BKQRAt
 ```
 
-The former opaque reverse implication is now factored through finite
-truncations.
+The reverse direction is reconstructed from finite coordinate truncations.
+V16 made the required uniform profile tails and target-truncation convergence
+explicit. V17 now derives both from one scalar majorant:
 
 ```lean
-BKQRHerglotzTruncationRepresentation
+HerglotzTailMajorantData
 ```
 
-contains:
+which contains:
 
 ```text
-one finite-coordinate BKQR representation for every truncation
-uniform approximation of the full profile in the cutoff variable
-convergence of the finite target profiles to the full target
+finite profile and target truncations
+one scalar tailBound(N)
+tailBound(N) -> 0 in epsilon form
+profile truncation error <= tailBound(N), uniformly in cutoff
+target truncation error <= tailBound(N)
 ```
 
 The theorem:
 
 ```lean
-BKQR_AT_TO_HERGLOTZ_AT_OF_TRUNCATION_REPRESENTATION
+HerglotzTailMajorantData.toTruncationData
 ```
 
-uses a three-term metric estimate to pass from fixed finite-coordinate
-convergence to the full profile. Thus the active analytic frontier is no longer
-an unnamed logical implication; it is explicit uniform tail control.
+generates the complete V16 uniform-truncation object. Consequently:
+
+```lean
+BKQR_AT_TO_HERGLOTZ_AT_OF_TAIL_MAJORANT
+```
+
+is theoremic once every truncation has a finite BKQR coordinate
+representation.
 
 ---
 
-## Current V8 frontier
+## Current V9 frontier
 
 ```text
 1. Six concrete AHVR sector obligations
 2. AHVR <-> canonical GP, sector by sector
 3. Exact BKQR/Herglotz marked-coordinate sampling
-4. Finite truncation representations with uniform profile tails
-   and convergent target truncations
+4. Finite coordinate truncations and one vanishing scalar tail majorant
 ```
 
-The GP/HVR identification obligation, the reverse Herglotz-to-BKQR logical
-field, and the opaque BKQR-to-Herglotz reconstruction field have all been
-removed from the current source frontier.
+The external GP/HVR identification, reverse Herglotz-to-BKQR implication,
+opaque BKQR-to-Herglotz provider, and separate profile/target tail convergence
+fields have been removed from the current source frontier.
 
 ---
 
@@ -208,7 +200,7 @@ affineCorrelation -> fixedShift
 onePoint           -> sharpAHVRPNT
 ```
 
-These equivalences and implications do not inhabit any open Challenger.
+These equivalences and implications do not inhabit an open Challenger.
 
 ---
 
@@ -216,9 +208,9 @@ These equivalences and implications do not inhabit any open Challenger.
 
 ```text
 V9 native work pass:        ESTABLISHED
-V16 source:                 PUBLISHED
-V16 immutable request:      SUBMITTED
-V16 terminal result:        UNKNOWN
+V17 source:                 PUBLISHED
+V17 immutable request:      SUBMITTED
+V17 terminal result:        UNKNOWN
 final certification:        NONE
 database admission:         NONE
 theorem-binary publication: NONE
