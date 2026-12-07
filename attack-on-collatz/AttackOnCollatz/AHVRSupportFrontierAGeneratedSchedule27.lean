@@ -1,4 +1,4 @@
-import AttackOnCollatz.AHVRSupportFrontierAGeneratedAHVR27
+import AttackOnCollatz.AHVRSupportFrontierAGeneratedFamily27
 
 set_option autoImplicit false
 noncomputable section
@@ -9,9 +9,9 @@ namespace AttackOnCollatz
 # Cofinal schedule of generated finite prime checks
 
 A successful generated batch at a larger cutoff restricts to every smaller
-cutoff without changing its fuel.  Therefore one cofinal sequence of successful
-finite checks supplies the all-cutoff generated family and, through the
-AHVRPNT/Mazur receiver, the published Collatz conclusion.
+cutoff without changing its fuel. Therefore one cofinal sequence of successful
+finite checks supplies the all-cutoff generated family and prime-start Collatz.
+No legacy AHVR/Langlands aggregate module occurs in this import tree.
 -/
 
 /-- The generated checker is downward closed in its prime cutoff. -/
@@ -68,24 +68,6 @@ theorem primeSupport (S : FrontierAGeneratedPrimeBatchSchedule27) :
     FrontierAPrimeSupportCollatz27 :=
   Iff.mpr FRONTIER_A_PRIME_SUPPORT_IFF_GENERATED_BATCH_FAMILY S.batchFamily
 
-/-- With the explicit AHVRPNT/Mazur inputs, a cofinal schedule proves the
-published ordinary Collatz statement. -/
-theorem publishedCollatz
-    (S : FrontierAGeneratedPrimeBatchSchedule27)
-    (hMazur : MazurPublishedOrdinaryDensity)
-    (hVariance : FixedWindowVarianceRate) :
-    PublishedOrdinaryCollatz :=
-  (AHVRPNT_MAZUR_PUBLISHED_COLLATZ_IFF_GENERATED_FRONTIER_A_BATCH_FAMILY
-    hMazur hVariance).2 S.batchFamily
-
 end FrontierAGeneratedPrimeBatchSchedule27
-
-/-- Public cofinal-schedule AHVRPNT/Mazur closure. -/
-theorem AHVRPNT_MAZUR_PUBLISHED_COLLATZ_OF_COFINAL_GENERATED_PRIME_SCHEDULE
-    (S : FrontierAGeneratedPrimeBatchSchedule27)
-    (hMazur : MazurPublishedOrdinaryDensity)
-    (hVariance : FixedWindowVarianceRate) :
-    PublishedOrdinaryCollatz :=
-  S.publishedCollatz hMazur hVariance
 
 end AttackOnCollatz
