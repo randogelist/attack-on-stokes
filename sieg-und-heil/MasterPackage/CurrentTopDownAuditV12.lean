@@ -1,0 +1,30 @@
+import MasterPackage.PublicFrontdoorV12
+import MasterPackage.FrontierV4
+
+set_option autoImplicit false
+
+/-!
+# Six-sector MASTER_PACKAGE audit V12
+
+The audit distinguishes three dependency layers:
+
+1. the six-sector core theorem;
+2. endpoint-parametric discharge through V11;
+3. registered specialization fixing only the structural zero-line input.
+-/
+
+#check MasterPackage.MasterObligationsV5.MASTER_FORMULATION_AHVR_MINIMAL_IFF_SIX_SECTORS
+#check MasterPackage.PublicFrontdoorV12.MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12
+#check MasterPackage.PublicFrontdoorV12.ENDPOINT_PARAMETRIC_CLOSURE_FACTORS_THROUGH_V12
+#check MasterPackage.PublicFrontdoorV12.REGISTERED_MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12
+
+#check MasterPackage.FrontierV4.MASTER_FRONTIER_V4_CLOSES_V11
+#check MasterPackage.FrontierV4.REGISTERED_MASTER_FRONTIER_V4_CLOSES_V11
+
+#print axioms MasterPackage.MasterObligationsV5.MASTER_FORMULATION_AHVR_MINIMAL_IFF_SIX_SECTORS
+#print axioms MasterPackage.PublicFrontdoorV12.MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12
+#print axioms MasterPackage.PublicFrontdoorV12.ENDPOINT_PARAMETRIC_CLOSURE_FACTORS_THROUGH_V12
+#print axioms MasterPackage.PublicFrontdoorV12.REGISTERED_MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12
+
+#print axioms MasterPackage.FrontierV4.MASTER_FRONTIER_V4_CLOSES_V11
+#print axioms MasterPackage.FrontierV4.REGISTERED_MASTER_FRONTIER_V4_CLOSES_V11
