@@ -91,9 +91,6 @@ outer-measure subadditivity proof. -/
 theorem measure_iUnion_null_nat {s : Nat → Set α}
     (h : ∀ i, μ (s i) = 0) :
     μ (⋃ i, s i) = 0 := by
-  have hle : μ (⋃ i, s i) ≤ 0 := by
-    simpa only [h, tsum_zero] using
-      (Nativizer02.MeasureFoundation.measure_iUnion_le (μ := μ) s)
-  exact le_antisymm hle bot_le
+  exact (Nativizer02.OuterNullCore.outerMeasure_iUnion_null_iff μ.toOuterMeasure).2 h
 
 end BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow

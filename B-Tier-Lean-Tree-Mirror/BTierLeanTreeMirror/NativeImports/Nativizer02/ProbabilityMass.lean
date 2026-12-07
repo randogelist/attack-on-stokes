@@ -47,7 +47,7 @@ theorem measure_iUnion₀ [Countable ι] {f : ι → Set α} (hd : Pairwise (AED
     (h : ∀ i, NullMeasurableSet (f i) μ) : μ (⋃ i, f i) = ∑' i, μ (f i) := by
   rcases ProbabilityMass.exists_subordinate_pairwise_disjoint h hd with ⟨t, _ht_sub, ht_eq, htm, htd⟩
   calc
-    μ (⋃ i, f i) = μ (⋃ i, t i) := MeasureFoundation.measure_congr (.countable_iUnion ht_eq)
+    μ (⋃ i, f i) = μ (⋃ i, t i) := MeasureFoundation.measure_congr (MeasureFoundation.ae_eq_iUnion_countable ht_eq)
     _ = ∑' i, μ (t i) := MeasureFoundation.measure_iUnion htd htm
     _ = ∑' i, μ (f i) := tsum_congr fun i => MeasureFoundation.measure_congr (ht_eq _).symm
 

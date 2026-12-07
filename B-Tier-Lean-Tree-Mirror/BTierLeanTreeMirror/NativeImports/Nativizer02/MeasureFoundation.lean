@@ -20,8 +20,8 @@ choice; its actual hull is now project-owned, not the canonical Mathlib
 choice function. Public MMSM caller statements are unchanged.
 PREPARED_UNCOMPILED.
 -/
-/- N06: null-measurable and almost-everywhere facade; ordinary mass and generic extension are imported. Prepared source; no native receipt. -/
-import BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureMassCore
+/- N07: null-measurable hull facade; ordinary mass and AE congruence are imported. Prepared source; no native receipt. -/
+import BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureAECore
 import BTierLeanTreeMirror.NativeImports.Nativizer02.HullCore
 import Mathlib.MeasureTheory.Measure.NullMeasurable
 
@@ -36,31 +36,6 @@ namespace BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation
 section Outer
 
 variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α} {s t : Set α}
-
-theorem ae_eq_empty : s =ᵐ[μ] (∅ : Set α) ↔ μ s = 0 :=
-  eventuallyEq_empty.trans <| by simp only [ae_iff, Classical.not_not, ofPred_mem_eq]
-
-theorem ae_le_set : s ≤ᵐ[μ] t ↔ μ (s \ t) = 0 :=
-  calc
-    s ≤ᵐ[μ] t ↔ ∀ᵐ x ∂μ, x ∈ s → x ∈ t := Iff.rfl
-    _ ↔ μ (s \ t) = 0 := by simp [ae_iff]; rfl
-
-set_option backward.isDefEq.respectTransparency false in
-theorem sdiff_ae_eq_self : (s \ t : Set α) =ᵐ[μ] s ↔ μ (s ∩ t) = 0 := by
-  simp [eventuallyLE_antisymm_iff, ae_le_set]
-
-theorem sdiff_null_ae_eq_self (ht : μ t = 0) : (s \ t : Set α) =ᵐ[μ] s :=
-  sdiff_ae_eq_self.mpr (measure_mono_null inter_subset_right ht)
-
-theorem measure_mono_ae (H : s ≤ᵐ[μ] t) : μ s ≤ μ t :=
-  calc
-    μ s ≤ μ (s ∪ t) := measure_mono subset_union_left
-    _ = μ (t ∪ s \ t) := by rw [union_sdiff_self, Set.union_comm]
-    _ ≤ μ t + μ (s \ t) := measure_union_le _ _
-    _ = μ t := by rw [ae_le_set.1 H, add_zero]
-
-theorem measure_congr (H : s =ᵐ[μ] t) : μ s = μ t :=
-  le_antisymm (measure_mono_ae H.le) (measure_mono_ae H.symm.le)
 
 open scoped Classical in
 irreducible_def toMeasurable (μ : Measure α) (s : Set α) : Set α :=
@@ -99,7 +74,7 @@ theorem toMeasurable_ae_eq (h : NullMeasurableSet s μ) : toMeasurable μ s =ᵐ
   exact (exists_measurable_superset_ae_eq h).choose_spec.2.2
 
 theorem compl_toMeasurable_compl_ae_eq (h : NullMeasurableSet s μ) : (toMeasurable μ sᶜ)ᶜ =ᵐ[μ] s :=
-  Iff.mpr ae_eq_set_compl <| toMeasurable_ae_eq h.compl
+  by simpa only [compl_compl] using ae_eq_compl (toMeasurable_ae_eq h.compl)
 
 theorem exists_measurable_subset_ae_eq (h : NullMeasurableSet s μ) :
     ∃ t ⊆ s, MeasurableSet t ∧ t =ᵐ[μ] s :=
