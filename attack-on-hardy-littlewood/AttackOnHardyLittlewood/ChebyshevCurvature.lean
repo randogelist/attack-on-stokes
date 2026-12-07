@@ -28,7 +28,7 @@ def distanceShellSelector (h d : Nat) : Nat :=
 
 /-- The triangular kernel has a point-mass second difference at distance `h`. -/
 theorem triangularKernel_curvature
-    (h d : Nat) (hh : 0 < h) :
+    (h d : Nat) (_hh : 0 < h) :
     triangularKernel (h + 1) d + triangularKernel (h - 1) d =
       2 * triangularKernel h d + distanceShellSelector h d := by
   unfold triangularKernel distanceShellSelector
@@ -81,7 +81,7 @@ theorem finiteNatSum_map_add
   induction xs with
   | nil => rfl
   | cons x xs ih =>
-      simp [finiteNatSum, ih, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
+      simp [finiteNatSum, ih, Nat.add_assoc, Nat.add_left_comm]
 
 /-- A constant natural factor may be pulled through a finite sum. -/
 theorem finiteNatSum_map_mul_left
