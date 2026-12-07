@@ -1,0 +1,37 @@
+import MasterPackage.FrontierV7
+
+set_option autoImplicit false
+
+/-!
+# Current canonical-moment MASTER_PACKAGE audit V15
+
+The audit verifies the two latest dependency contractions:
+
+* native Cayley structural identities replace the registered structural axiom;
+* GP is definitionally derived from the common Hausdorff moment tower.
+
+The remaining analytic representation provider is one-way BKQR -> Herglotz.
+-/
+
+#check LanglandsAssembly.NativeTRCMForwardClosure.nativeCayleyIdentityPackage
+#check MasterPackage.NativeCayleyMinimalAX.NATIVE_CAYLEY_MINIMAL_AX_INPUTS
+
+#check MasterPackage.CanonicalGPHVRRib.gpTraceDataOfHausdorff
+#check MasterPackage.CanonicalGPHVRRib.CANONICAL_GP_TRACE_MOMENT_AT_IFF_HVR_MOMENT_AT
+#check MasterPackage.CanonicalGPHVRRib.CANONICAL_GP_TRACE_MOMENT_IFF_HVR_MOMENT
+
+#check MasterPackage.BKQRHerglotzSamplingRib.HERGLOTZ_AT_TO_BKQR_AT_OF_SAMPLING
+#check MasterPackage.FiveFormulationsV6.CANONICAL_MOMENT_FIVE_FORMULATION_CLOSURE_V6
+
+#check MasterPackage.PublicFrontdoorV15.MASTER_PACKAGE_CANONICAL_MOMENT_PUBLIC_CONDITIONAL_CLOSURE_V15
+#check MasterPackage.PublicFrontdoorV15.NATIVE_CAYLEY_MASTER_PACKAGE_CANONICAL_MOMENT_PUBLIC_CONDITIONAL_CLOSURE_V15
+
+#check MasterPackage.FrontierV7.MASTER_FRONTIER_V7_CLOSES_V15
+#check MasterPackage.FrontierV7.NATIVE_CAYLEY_MASTER_FRONTIER_V7_CLOSES_V15
+
+#print axioms LanglandsAssembly.NativeTRCMForwardClosure.nativeCayleyIdentityPackage
+#print axioms MasterPackage.CanonicalGPHVRRib.CANONICAL_GP_TRACE_MOMENT_IFF_HVR_MOMENT
+#print axioms MasterPackage.BKQRHerglotzSamplingRib.HERGLOTZ_AT_TO_BKQR_AT_OF_SAMPLING
+#print axioms MasterPackage.PublicFrontdoorV15.MASTER_PACKAGE_CANONICAL_MOMENT_PUBLIC_CONDITIONAL_CLOSURE_V15
+#print axioms MasterPackage.PublicFrontdoorV15.NATIVE_CAYLEY_MASTER_PACKAGE_CANONICAL_MOMENT_PUBLIC_CONDITIONAL_CLOSURE_V15
+#print axioms MasterPackage.FrontierV7.NATIVE_CAYLEY_MASTER_FRONTIER_V7_CLOSES_V15
