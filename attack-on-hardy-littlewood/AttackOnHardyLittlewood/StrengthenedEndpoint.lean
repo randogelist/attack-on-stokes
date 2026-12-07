@@ -9,25 +9,21 @@ import AttackOnHardyLittlewood.StrengthenedSpine
 /-!
 # Strengthened affine Hardy--Littlewood endpoints
 
-These declarations compose the full B-Tier ladder.  The only nonroutine inputs
-are exposed by `StrengthenedAHVRInterface`: one-point AHVRPNT, a pair-specific
-two-point input, graph transport, and summable Schatten decay.
+The accepted one-point input is `AX_AHVRPNT`; the pair-specific unresolved
+second-order input is `WX_TWO_POINT_INPUT`.
 -/
 
 namespace AttackOnHardyLittlewood
 
-/--
-One primitive admissible affine pair from AHVRPNT and the explicit two-point
-provider.  Every intermediate stage is named in the proof term.
--/
+/-- One primitive admissible affine pair from AX_AHVRPNT and the explicit WX input. -/
 theorem AHVR_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR
     (statements : StrengthenedStatements)
     (spine : StrengthenedBridgeSpine statements)
     (interface : StrengthenedAHVRInterface statements)
     (pair : PrimitiveAffinePair)
     (admission : PairAdmission statements pair)
-    (hAHVRPNT : interface.ahvrpnt)
-    (hTwoPoint : interface.twoPointInput pair) :
+    (hAX_AHVRPNT : interface.AX_AHVRPNT)
+    (hWX_TWO_POINT_INPUT : interface.WX_TWO_POINT_INPUT pair) :
     statements.primePairHardyLittlewood pair := by
   have hEligible : StrengthenedStatements.Eligible statements pair :=
     ⟨admission.primitive, admission.admissible⟩
@@ -37,11 +33,11 @@ theorem AHVR_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR
   have hCentered := spine.centeredDecompositionOfFiniteModel pair hFinite
   have hCharacters := spine.rationalCharacterBridgeOfCentered pair hCentered
   have hFixed :=
-    interface.fixedDenominatorClosure pair hAHVRPNT hCharacters
+    interface.fixedDenominatorClosure pair hAX_AHVRPNT hCharacters
   have hGraph :=
-    interface.graphTensorClosure pair hAHVRPNT hTwoPoint
+    interface.graphTensorClosure pair hAX_AHVRPNT hWX_TWO_POINT_INPUT
   have hSchatten :=
-    interface.schattenClosure pair hAHVRPNT hTwoPoint hGraph
+    interface.schattenClosure pair hAX_AHVRPNT hWX_TWO_POINT_INPUT hGraph
   have hDyadic := spine.dyadicDecayOfSchatten pair hGraph hSchatten
   have hTail := spine.denominatorTailOfDyadic pair hDyadic
   have hResidual :=
@@ -53,15 +49,28 @@ theorem AHVR_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR
     spine.primePowersNegligibleOfEligible pair hEligible
   exact spine.primePairOfWeighted pair hPrimePowers hSharp
 
+/-- Canonical AX/WX name for the one-pair conditional closure. -/
+theorem AX_AHVRPNT_WX_TWO_POINT_TO_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR
+    (statements : StrengthenedStatements)
+    (spine : StrengthenedBridgeSpine statements)
+    (interface : StrengthenedAHVRInterface statements)
+    (pair : PrimitiveAffinePair)
+    (admission : PairAdmission statements pair)
+    (hAX_AHVRPNT : interface.AX_AHVRPNT)
+    (hWX_TWO_POINT_INPUT : interface.WX_TWO_POINT_INPUT pair) :
+    statements.primePairHardyLittlewood pair :=
+  AHVR_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR statements spine interface pair
+    admission hAX_AHVRPNT hWX_TWO_POINT_INPUT
+
 /-- Pointwise affine Hardy--Littlewood for every member of a finite registry. -/
 theorem AHVR_HARDY_LITTLEWOOD_ALL_REGISTERED_PAIRS
     (statements : StrengthenedStatements)
     (spine : StrengthenedBridgeSpine statements)
     (interface : StrengthenedAHVRInterface statements)
-    (hAHVRPNT : interface.ahvrpnt) :
+    (hAX_AHVRPNT : interface.AX_AHVRPNT) :
     ∀ registry,
       AllPairAdmissions statements registry →
-      StrengthenedAHVRInterface.AllTwoPointInputs interface registry →
+      StrengthenedAHVRInterface.AllWXTwoPointInputs interface registry →
       StrengthenedStatements.AllPrimePairs statements registry := by
   intro registry
   induction registry with
@@ -69,21 +78,21 @@ theorem AHVR_HARDY_LITTLEWOOD_ALL_REGISTERED_PAIRS
       intro _ _
       trivial
   | cons pair rest ih =>
-      intro hAdmissions hTwoPoint
+      intro hAdmissions hWXInputs
       change
         PairAdmission statements pair ∧
           AllPairAdmissions statements rest at hAdmissions
       change
-        interface.twoPointInput pair ∧
-          StrengthenedAHVRInterface.AllTwoPointInputs interface rest at hTwoPoint
+        interface.WX_TWO_POINT_INPUT pair ∧
+          StrengthenedAHVRInterface.AllWXTwoPointInputs interface rest at hWXInputs
       change
         statements.primePairHardyLittlewood pair ∧
           StrengthenedStatements.AllPrimePairs statements rest
       constructor
       · exact
           AHVR_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR
-            statements spine interface pair hAdmissions.1 hAHVRPNT hTwoPoint.1
-      · exact ih hAdmissions.2 hTwoPoint.2
+            statements spine interface pair hAdmissions.1 hAX_AHVRPNT hWXInputs.1
+      · exact ih hAdmissions.2 hWXInputs.2
 
 /-- Finite-family Hardy--Littlewood from the pointwise registered closures. -/
 theorem AHVR_HARDY_LITTLEWOOD_FINITE_FAMILY
@@ -92,13 +101,13 @@ theorem AHVR_HARDY_LITTLEWOOD_FINITE_FAMILY
     (interface : StrengthenedAHVRInterface statements)
     (registry : List PrimitiveAffinePair)
     (hAdmissions : AllPairAdmissions statements registry)
-    (hAHVRPNT : interface.ahvrpnt)
-    (hTwoPoint :
-      StrengthenedAHVRInterface.AllTwoPointInputs interface registry) :
+    (hAX_AHVRPNT : interface.AX_AHVRPNT)
+    (hWXInputs :
+      StrengthenedAHVRInterface.AllWXTwoPointInputs interface registry) :
     statements.finiteFamilyHardyLittlewood registry :=
   spine.finiteFamilyOfPointwise registry
     (AHVR_HARDY_LITTLEWOOD_ALL_REGISTERED_PAIRS
-      statements spine interface hAHVRPNT registry hAdmissions hTwoPoint)
+      statements spine interface hAX_AHVRPNT registry hAdmissions hWXInputs)
 
 /-- Direct density comparison for two admitted affine progression families. -/
 theorem AHVR_HARDY_LITTLEWOOD_TWO_FAMILY_RATIO
@@ -108,14 +117,14 @@ theorem AHVR_HARDY_LITTLEWOOD_TWO_FAMILY_RATIO
     (first second : PrimitiveAffinePair)
     (firstAdmission : PairAdmission statements first)
     (secondAdmission : PairAdmission statements second)
-    (hAHVRPNT : interface.ahvrpnt)
-    (hFirst : interface.twoPointInput first)
-    (hSecond : interface.twoPointInput second) :
+    (hAX_AHVRPNT : interface.AX_AHVRPNT)
+    (hWX_FIRST : interface.WX_TWO_POINT_INPUT first)
+    (hWX_SECOND : interface.WX_TWO_POINT_INPUT second) :
     statements.twoFamilyDensityRatio first second :=
   spine.twoFamilyRatioOfPointwise first second
     (AHVR_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR
-      statements spine interface first firstAdmission hAHVRPNT hFirst)
+      statements spine interface first firstAdmission hAX_AHVRPNT hWX_FIRST)
     (AHVR_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR
-      statements spine interface second secondAdmission hAHVRPNT hSecond)
+      statements spine interface second secondAdmission hAX_AHVRPNT hWX_SECOND)
 
 end AttackOnHardyLittlewood
