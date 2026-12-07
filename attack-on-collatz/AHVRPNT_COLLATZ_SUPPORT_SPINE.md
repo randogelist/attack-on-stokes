@@ -10,6 +10,8 @@ current revision by matching request-bound diagnostics.
 - `AttackOnCollatz/AHVRSupportEndpoint.lean`
 - `AttackOnCollatz/AHVRSupportRate.lean`
 - `AttackOnCollatz/AHVRSupportDynamics.lean`
+- `AttackOnCollatz/AHVRSupportAnalytic.lean`
+- `AttackOnCollatz/AHVRSupportPairPurity.lean`
 
 ## Concrete statistics
 
@@ -77,6 +79,62 @@ OrbitMinimumCollatz <-> PrimeBadSupportCofinalZero.
 The AHVRPNT-facing version obtains total variation from the existing
 `FixedWindowVarianceRate` receiver.
 
+## Literal AHVR predicates
+
+`AHVRSupportAnalytic.lean` instantiates the abstract support bundle with:
+
+```text
+badVonMangoldtWeight
+ahvrSupportAbscissa
+movingAllMangoldtMass
+movingBadMangoldtMass
+movingBadSupportShare
+AHVRMovingBadSupportZero
+poleAllMangoldtMass
+poleBadMangoldtMass
+badPoleSupportShare
+AHVRBadPoleShareZero
+CollatzMaskedMovingToeplitzH2
+```
+
+The masked-H2 predicate supplies an eventually dominating defect majorant that
+tends to zero. The module proves natively that this contract yields
+`PrimeMinimumPurity`.
+
+## Direct prime-pair purity route
+
+`AHVRSupportPairPurity.lean` defines the actual good and bad prime masses and
+the ordered-prime-pair mean. It proves:
+
+```text
+primeGoodMass + primeBadMass = 1
+primeMinimumPairPurityAt <= primeGoodMass^2 + primeBadMass^2
+```
+
+It introduces the explicit positive good-basin input
+
+```text
+MazurGoodDensityGap
+```
+
+and derives
+
+```text
+MazurGoodDensityGap
++ MazurBadDensityGap
++ TotalVariationBound
++ PrimeMinimumPairPurity
+-> OrbitMinimumCollatz.
+```
+
+Consequently the direct endpoint
+
+```text
+AHVRPNT_MAZUR_COLLATZ_DIRECT_PAIR_H2_CLOSURE
+```
+
+uses a moving pair-H2 majorant without any separate purity-to-support bridge.
+
 ## AHVR receiving contracts
 
 `AHVRSupportStatements` names the three outstanding analytic formulations:
@@ -94,7 +152,9 @@ masked moving H² -> prime-minimum purity
 prime-minimum purity -> cofinal bad-prime support zero.
 ```
 
-No inhabitant is declared globally.
+The literal H2-to-purity implication and the separate direct pair-purity route
+are now proved inside the spine. No hard analytic support theorem is declared
+globally.
 
 ## Public conditional endpoints
 
@@ -115,6 +175,11 @@ orbitMinimumCollatz_iff_shortcutReachability
 orbitMinimumCollatz_iff_primeBadSupportCofinalZero
 AHVRPNT_ORBIT_MINIMUM_COLLATZ_IFF_PRIME_BAD_SUPPORT
 AHVRPNT_SHORTCUT_REACHABILITY_IFF_PRIME_BAD_SUPPORT
+
+AHVRPNT_MAZUR_COLLATZ_LITERAL_SUPPORT_CLOSURE
+AHVRPNT_MAZUR_COLLATZ_LITERAL_POLE_CLOSURE
+AHVRPNT_MAZUR_COLLATZ_LITERAL_H2_CLOSURE
+AHVRPNT_MAZUR_COLLATZ_DIRECT_PAIR_H2_CLOSURE
 ```
 
 The AHVRPNT-facing closures consume the existing
@@ -127,11 +192,11 @@ fixed-window/total-variation branch is reused rather than duplicated.
 The spine does not prove:
 
 - the ordinary-map to shortcut-map adaptation of Mazur's theorem;
-- `MazurBadDensityGap` itself;
+- `MazurBadDensityGap` or `MazurGoodDensityGap` themselves;
 - the moving AHVR bad-support theorem;
 - the normalized bad pole-share theorem;
 - the moving, dyadically masked two-point Toeplitz `H²` estimate;
-- purity-to-support conversion;
+- moving-support deweighting to the bad-prime support condition;
 - the fixed-window variance premise itself.
 
 These are deliberately visible provider boundaries. A work-pass compilation
