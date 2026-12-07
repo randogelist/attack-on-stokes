@@ -286,3 +286,32 @@ front door is a specialization of that generic theorem.
 
 Evidence remains source-only until an explicitly assigned native E-worker
 checks the exact module.
+
+
+## Conditional formal closure V2
+
+The first closure candidate was reported as failing, but no compiler diagnostic
+lines were available in the chat. It is preserved unchanged.
+
+V2 is deliberately isolated from the experimental arithmetic source tree:
+
+```lean
+SiegUndHeilConditional.REGISTERED_AX_MASTER_PACKAGE_CONDITIONAL_FORMAL_CLOSURE_V2
+```
+
+It imports only `LanglandsAssembly.ATierableAxiomEndpoints`.
+
+Logical form:
+
+```text
+REGISTERED_AX_INPUTS
++ WXMasterCompletion
++ WXMasterAtlas
+--------------------
+MASTER_PACKAGE
++ CHALLENGERS
+```
+
+No Challenger inhabitant is an input. `WXMasterAtlas` contains equivalence and
+specialization arrows only. This candidate is prepared but has not been
+compiled.

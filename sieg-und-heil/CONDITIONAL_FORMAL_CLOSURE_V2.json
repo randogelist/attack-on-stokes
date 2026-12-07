@@ -1,0 +1,27 @@
+{
+  "schema": "master-package-conditional-formal-closure-v2",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "folder": "sieg-und-heil",
+  "classification": "SOFT_CONDITIONAL_CLOSURE_V2_PREPARED_UNVERIFIED",
+  "preserves_failed_candidate": "MasterPackage/ConditionalFormalClosure.lean",
+  "target_module": "MasterPackage.ConditionalFormalClosureV2",
+  "generic_capstone": "SiegUndHeilConditional.MASTER_PACKAGE_CONDITIONAL_FORMAL_CLOSURE_V2",
+  "registered_capstone": "SiegUndHeilConditional.REGISTERED_AX_MASTER_PACKAGE_CONDITIONAL_FORMAL_CLOSURE_V2",
+  "ax_background": "SiegUndHeilConditional.REGISTERED_AX_INPUTS",
+  "wx_packets": [
+    "WXMasterCompletion",
+    "WXMasterAtlas"
+  ],
+  "conclusion": "MASTER_PACKAGE S ∧ CHALLENGERS S",
+  "challenger_inhabitant_as_input": false,
+  "dependency_reduction": "imports only LanglandsAssembly.ATierableAxiomEndpoints",
+  "failure_diagnostics_for_v1": "NOT_AVAILABLE_IN_CHAT",
+  "evidence": {
+    "assistant_local_lean": false,
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
