@@ -17,7 +17,7 @@ A direct calculation gives
     D * Δ(m) = A * Δ(n).
 
 When `D = 2^k`, `k > 0`, and `A` is odd, the two-adic valuation of `Δ`
-strictly decreases from `n` to `m`.  This is the arithmetic kernel needed to
+strictly decreases from `n` to `m`. This is the arithmetic kernel needed to
 turn expanding same-phase affine rules into depth edges of a lexicographic
 first-return certificate.
 -/
@@ -116,7 +116,10 @@ theorem prefixExpansionDefect_padicValNat_two_decreases
     (A := prefixNumerator k r) (C := prefixShift k r)
     hk
   · unfold prefixNumerator
-    exact pow_not_dvd_of_not_dvd (by norm_num : ¬ 2 ∣ 3)
+    intro hdiv
+    have h23 : 2 ∣ 3 :=
+      (show Nat.Prime 2 by norm_num).dvd_of_dvd_pow hdiv
+    norm_num at h23
   · exact hExpand
   · exact haffine
   · exact htarget
