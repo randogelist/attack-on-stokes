@@ -49,8 +49,9 @@ theorem orbitMinimum_eq_one_iff_reaches_one {n : ℕ} (hn : 0 < n) :
     exact ⟨t, ht.trans hmin⟩
   · rintro ⟨t, ht⟩
     have hle : orbitMinimum n ≤ 1 := by
-      rw [← ht]
-      exact orbitMinimum_le_iterate t n
+      calc
+        orbitMinimum n ≤ iterate t n := orbitMinimum_le_iterate t n
+        _ = 1 := ht
     have hpos : 0 < orbitMinimum n := orbitMinimum_pos_of_pos hn
     omega
 
