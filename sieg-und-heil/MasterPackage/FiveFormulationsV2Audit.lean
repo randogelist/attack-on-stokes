@@ -1,0 +1,11 @@
+import MasterPackage.FiveFormulationsV2
+
+set_option autoImplicit false
+
+#check MasterPackage.FiveFormulationsV2.reducedRepresentationFamilies
+#check MasterPackage.FiveFormulationsV2.HVR_MOMENT_AT_IFF_DERIVED_BKQR_AT
+#check MasterPackage.FiveFormulationsV2.ReducedFiveFormulationEquivalenceInput
+#check MasterPackage.FiveFormulationsV2.REGISTERED_AX_REDUCED_FIVE_FORMULATION_CLOSURE
+
+#print axioms MasterPackage.FiveFormulationsV2.HVR_MOMENT_AT_IFF_DERIVED_BKQR_AT
+#print axioms MasterPackage.FiveFormulationsV2.REGISTERED_AX_REDUCED_FIVE_FORMULATION_CLOSURE
