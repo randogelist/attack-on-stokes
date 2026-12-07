@@ -16,9 +16,11 @@ The original finite cancellation proof and subtraction lemmas are specialized
 to ENNReal, given local names and wired to the local indexed order core.
 The bounded branch of ENNReal.sub_iSup is specialized to Nat and a = 1.
 Canonical ENNReal, WithTop operations and elementary ordered-subtraction
-laws are retained. Prepared source only, not a compiler receipt.
+laws are retained. N03 imports ENNReal.Basic rather than Operations:
+the WithTop cancellation and ordered-subtraction proofs use lower-level
+lemmas. Prepared source only, not a compiler receipt.
 -/
-import Mathlib.Data.ENNReal.Operations
+import Mathlib.Data.ENNReal.Basic
 import BTierLeanTreeMirror.NativeImports.Nativizer04.CompleteLatticeCore
 
 open ENNReal

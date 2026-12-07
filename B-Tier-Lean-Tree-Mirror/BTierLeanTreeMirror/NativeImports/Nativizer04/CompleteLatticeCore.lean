@@ -10,9 +10,10 @@ Copy the indexed supremum proofs and their order-dual counterparts into
 a project namespace. Expand the set-bound lemmas directly to the shared
 complete-semilattice fields; do not invoke the original indexed theorems.
 Canonical order classes and indexed sup/inf definitions remain shared.
+N03 needs only CompleteLattice.Defs, not the higher-level Basic module.
 This is source preparation, not a native compiler receipt.
 -/
-import Mathlib.Order.CompleteLattice.Basic
+import Mathlib.Order.CompleteLattice.Defs
 
 set_option autoImplicit false
 

@@ -12,12 +12,15 @@ Sources: Analysis/SpecificLimits/Basic.lean,
 Topology/Order/MonotoneConvergence.lean, Algebra/Ring/GeomSum.lean,
 Algebra/Field/GeomSum.lean.
 Copied proof bodies with isolated names and local geometric proof edges.
-Canonical topology, convergence classes, ordered algebra and finite sums
-remain the shared foundation. PREPARED_UNCOMPILED.
+N03 derives the one-variable finite geometric identity by induction and
+imports only the ordered field, finite-sum, Archimedean and monotone-limit
+foundations. Canonical topology, convergence classes, ordered algebra and
+finite sums remain shared. PREPARED_UNCOMPILED.
 -/
-import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Order.Filter.AtTopBot.Archimedean
+import Mathlib.Topology.Algebra.Order.Field
 import Mathlib.Topology.Order.MonotoneConvergence
-import Mathlib.Algebra.Field.GeomSum
 
 open Filter Set Function Finset Topology
 open scoped Topology BigOperators
@@ -138,9 +141,14 @@ lemma geom_sum₂_mul (h : Commute x y) (n : ℕ) :
   rw [← this, add_sub_cancel_right]
 
 lemma geom_sum_mul (x : R) (n : ℕ) : (∑ i ∈ range n, x ^ i) * (x - 1) = x ^ n - 1 := by
-  have := LimitCore.geom_sum₂_mul (Commute.one_right x) n
-  rw [one_pow, LimitCore.geom_sum₂_with_one] at this
-  exact this
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, add_mul, ih, mul_sub, mul_one, pow_succ]
+    simp only [sub_eq_add_neg]
+    calc
+      _ = (x ^ n * x + -(1 : R)) + (x ^ n + -(x ^ n)) := by ac_rfl
+      _ = _ := by rw [add_neg_cancel, add_zero]
 
 end GeometricRing
 

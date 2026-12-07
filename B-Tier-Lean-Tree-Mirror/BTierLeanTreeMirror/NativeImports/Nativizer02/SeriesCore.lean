@@ -13,10 +13,11 @@ Copied ENNReal summability and coercion proofs, the geometric-series
 construction and the two positive-error-budget layers; elementary sum
 comparison is expressed via the local finite-supremum formula.
 Canonical ENNReal, HasSum, Summable, topology and finite sums remain.
+N03 receives the geometric and power-limit proofs from the narrower
+LimitCore; SpecificLimits.Basic is no longer directly imported.
 PREPARED_UNCOMPILED.
 -/
 import BTierLeanTreeMirror.NativeImports.Nativizer02.LimitCore
-import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 
 open Set Function Filter Finset Metric Topology Nat NNReal ENNReal
