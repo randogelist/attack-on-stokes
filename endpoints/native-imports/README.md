@@ -3,12 +3,19 @@
 This directory is the canonical home of generated import inventories and
 verified caller-level replacements.
 
+**Current scoped refresh:** [current Mathlib import register](CURRENT_MATHLIB_IMPORTS.md)
+with [50 direct names and exact caller paths](current-mathlib-direct.tsv).
+The 21 omitted names have been restored to the scoped inventory. Remaining
+repository-wide coverage is explicitly open; the legacy tables below are
+not current global counts.
+
 | File | Meaning |
 | --- | --- |
-| `direct-external.tsv` | Current direct external imports and callers |
-| `project-imports.tsv` | Current project importer/import pairs |
-| `external-imports.tsv` | Transitive external import inventory |
-| `mathlib-imports.tsv` | Transitive Mathlib-only inventory |
+| `current-mathlib-direct.tsv` | Refreshed direct Mathlib names and callers for B-Tier and Spine only |
+| `direct-external.tsv` | Legacy CanonicalIdentities-scope direct external imports and callers |
+| `project-imports.tsv` | Legacy project importer/import pairs |
+| `external-imports.tsv` | Legacy transitive external import inventory |
+| `mathlib-imports.tsv` | Legacy transitive Mathlib-only inventory |
 | `replacements.tsv` | Reviewed `!=!` caller/import replacements |
 | `zeta3-a-tier.json` | Verified stable zeta-three native-import aliases and their exact parameterized A-Tier work-pass binding |
 | `grand-rh-a-tier.json` | Prepared strict parameterized Grand-RH consequence interface |
