@@ -1,0 +1,12 @@
+import MasterPackage.RegisteredTwinRibs
+
+set_option autoImplicit false
+
+#check MasterPackage.RegisteredTwinRibs.TwinRegisteredEndpointIdentifications
+#check MasterPackage.RegisteredTwinRibs.MASTER_TWIN_IFF_REGISTERED_HVR_BERNSTEIN
+#check MasterPackage.RegisteredTwinRibs.MASTER_TWIN_IFF_REGISTERED_HVR_RESOLVENT
+#check MasterPackage.RegisteredTwinRibs.MASTER_TWIN_IFF_REGISTERED_PRINCIPAL_AHVR
+#check MasterPackage.RegisteredTwinRibs.MASTER_TWIN_IFF_REGISTERED_PRINCIPAL_AHVRPNT
+#check MasterPackage.RegisteredTwinRibs.REGISTERED_TWIN_REPRESENTATION_ATLAS
+
+#print axioms MasterPackage.RegisteredTwinRibs.REGISTERED_TWIN_REPRESENTATION_ATLAS

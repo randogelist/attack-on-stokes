@@ -1,0 +1,19 @@
+{
+  "schema": "sieg-und-heil-registered-twin-ribs-v1",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "source_base": "d21f0329d0baa190d3d686a88c9b2b59196f32c8",
+  "sector": "twinPair",
+  "existing_receivers": [
+    "AttackOnTPC.TPC_IFF_GP_TAIL_FLOOR",
+    "AttackOnTPC.ConjecturalClosure.TPC_IFF_BERNSTEIN_RADIUS_ONE",
+    "AttackOnTPC.ConjecturalClosure.TPC_IFF_POSITIVE_HVR_MOMENT_EDGE",
+    "AttackOnTPC.ConjecturalClosure.TPC_IFF_PRINCIPAL_AHVR_TRACE_EDGE",
+    "AttackOnTPC.ConjecturalClosure.TPC_IFF_PRINCIPAL_AHVRPNT_ZERO_EDGE"
+  ],
+  "new_input": "TwinRegisteredEndpointIdentifications",
+  "capstone": "MasterPackage.RegisteredTwinRibs.REGISTERED_TWIN_REPRESENTATION_ATLAS",
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}
