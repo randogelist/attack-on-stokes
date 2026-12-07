@@ -66,4 +66,15 @@ theorem frontierAPrime_le_1000_reaches_one
   rw [iterate_add_constructive27, ht]
   norm_num [iterate, step]
 
+/-- Every prime at most 1000, including the base prime `2`, reaches `1`. -/
+theorem frontierA_all_primes_le_1000_reach_one
+    {p : ℕ} (hp : Nat.Prime p) (hpLe : p ≤ 1000) : ReachesOne p := by
+  by_cases hp2 : p = 2
+  · subst p
+    exact ⟨1, by norm_num [iterate, step]⟩
+  · have hpgt : 2 < p := by
+      have hpge : 2 ≤ p := hp.two_le
+      omega
+    exact frontierAPrime_le_1000_reaches_one hp hpgt hpLe
+
 end AttackOnCollatz
