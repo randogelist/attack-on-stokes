@@ -27,15 +27,20 @@ def FrontierAValidPrimeCoalescenceCert27
   Nat.Prime cert.q ∧ cert.q < p ∧
     iterate cert.leftSteps p = iterate cert.rightSteps cert.q
 
+/-- Componentwise executable checker.  Keeping the three decisions explicit
+avoids asking typeclass synthesis to unfold the named validity predicate. -/
 def FrontierACheckPrimeCoalescenceCert27
     (p : ℕ) (cert : FrontierARawPrimeCoalescenceCert27) : Bool :=
-  decide (FrontierAValidPrimeCoalescenceCert27 p cert)
+  decide (Nat.Prime cert.q) &&
+    (decide (cert.q < p) &&
+      decide (iterate cert.leftSteps p = iterate cert.rightSteps cert.q))
 
 theorem frontierACheckPrimeCoalescenceCert27_eq_true_iff
     (p : ℕ) (cert : FrontierARawPrimeCoalescenceCert27) :
     FrontierACheckPrimeCoalescenceCert27 p cert = true ↔
       FrontierAValidPrimeCoalescenceCert27 p cert := by
-  simp [FrontierACheckPrimeCoalescenceCert27]
+  simp [FrontierACheckPrimeCoalescenceCert27,
+    FrontierAValidPrimeCoalescenceCert27, Bool.and_eq_true]
 
 /-- Prime inputs requiring certificates at the finite cutoff `X`. -/
 def frontierAPrimeCoalescenceInputs27 (X : ℕ) : Finset ℕ :=
