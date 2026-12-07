@@ -1,0 +1,75 @@
+{
+  "schema": "hardy-littlewood-ax-wx-native-work-v1",
+  "classification": "SCOPED_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "source_commit": "f518171df87e318cea59a35dece06ad189d80d31",
+  "package": "attack-on-hardy-littlewood",
+  "worker": "leaner-e-02",
+  "pair_target": {
+    "request_id": "hardy-littlewood-axwx-pair-20261207-e02-f518171d-01",
+    "target": "+AttackOnHardyLittlewood.PairWorkCheck:leanArts",
+    "scheduler_commit": "e092b557a12de44b29703f75e1670803012ac288",
+    "workflow_run": 47874398951,
+    "job": 146822287545,
+    "attempt": 1,
+    "state": "FINISHED",
+    "exit_code": 0,
+    "jobs_built": 13,
+    "capstone": "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_B_TIER_PREBUILD_READY",
+    "capstone_axioms": "none"
+  },
+  "folder_target": {
+    "request_id": "hardy-littlewood-axwx-folder-20261207-e02-f518171d-01",
+    "target": "+AttackOnHardyLittlewood:leanArts",
+    "scheduler_commit": "2b9f73bdad44fe0992fb9d35a9d80d7b2f7a0623",
+    "workflow_run": 47874425095,
+    "job": 146822330000,
+    "attempt": 1,
+    "state": "FINISHED",
+    "exit_code": 0,
+    "jobs_built": 15,
+    "strengthened_capstone": "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_STRENGTHENED_B_TIER_SPINE_READY",
+    "strengthened_capstone_axioms": "none"
+  },
+  "audited_canonical_endpoints": [
+    "AttackOnHardyLittlewood.AX_RH_WX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED",
+    "AttackOnHardyLittlewood.AX_AHVRPNT_WX_TWO_POINT_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED",
+    "AttackOnHardyLittlewood.WX_PAIR_LOGDERIV_GRAM_OF_COMPONENTS",
+    "AttackOnHardyLittlewood.AX_AHVRPNT_WX_COMPONENTS_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED",
+    "AttackOnHardyLittlewood.AX_AHVRPNT_WX_TWO_POINT_TO_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR"
+  ],
+  "axiom_audit": {
+    "all_reported_declarations_axiom_free": true,
+    "sorryAx_observed": false,
+    "project_research_axiom_observed": false
+  },
+  "nonfatal_linter_warnings": [
+    "pairPrebuildAXWXInputs was declared with def although its type is a proposition",
+    "strengthenedPrebuildSpine was declared with def although its type is a proposition",
+    "strengthenedPrebuildAdmission was declared with def although its type is a proposition"
+  ],
+  "warning_repairs": {
+    "pair_prebuild_commit": "983ba4958d3cd7e6c21ea20524eb387bf689a98f",
+    "strengthened_prebuild_commit": "00d932e55562244b2ac1a5d1c54887a36eb2c9fe"
+  },
+  "clean_rebuild": {
+    "request_id": "hardy-littlewood-axwx-clean-folder-20261207-e02-00d932e5-01",
+    "source_commit": "00d932e55562244b2ac1a5d1c54887a36eb2c9fe",
+    "target": "+AttackOnHardyLittlewood:leanArts",
+    "worker": "leaner-e-02",
+    "scheduler_commit": "79e9b16b08b562281a24b78dfc9957c53d427fbd",
+    "state": "SUBMITTED_TERMINAL_RESULT_NOT_YET_RECORDED"
+  },
+  "naming_convention": {
+    "AX": "accepted A-Tier axiom input",
+    "WX": "work-required unresolved axiom or provider",
+    "promotion_rule": "WX may become AX only by explicit user acceptance"
+  },
+  "evidence_boundary": {
+    "proves_hardy_littlewood": false,
+    "proves_pair_logderiv_gram_package": false,
+    "proves_riemann_hypothesis": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false
+  }
+}
