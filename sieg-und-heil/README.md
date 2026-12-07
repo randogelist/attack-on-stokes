@@ -315,3 +315,31 @@ MASTER_PACKAGE
 No Challenger inhabitant is an input. `WXMasterAtlas` contains equivalence and
 specialization arrows only. This candidate is prepared but has not been
 compiled.
+
+
+## Standalone closure repair
+
+The default Lake target has been changed from the experimental
+`MasterPackage` library to the isolated:
+
+```text
+SiegUndHeilConditional
+```
+
+Root module:
+
+```text
+SiegUndHeilConditional.lean
+```
+
+It imports only `LanglandsAssembly.ATierableAxiomEndpoints`. The two failed
+closure candidates remain preserved under `MasterPackage/` but are not part
+of the default target dependency graph.
+
+Canonical endpoint:
+
+```lean
+SiegUndHeilConditional.REGISTERED_AX_MASTER_PACKAGE_CONDITIONAL_FORMAL_CLOSURE
+```
+
+This repair is source-only until an assigned native E-worker checks it.

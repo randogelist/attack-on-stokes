@@ -1,0 +1,9 @@
+import SiegUndHeilConditional
+
+set_option autoImplicit false
+
+#check SiegUndHeilConditional.MASTER_PACKAGE_CONDITIONAL_FORMAL_CLOSURE
+#check SiegUndHeilConditional.REGISTERED_AX_MASTER_PACKAGE_CONDITIONAL_FORMAL_CLOSURE
+
+#print axioms SiegUndHeilConditional.MASTER_PACKAGE_CONDITIONAL_FORMAL_CLOSURE
+#print axioms SiegUndHeilConditional.REGISTERED_AX_MASTER_PACKAGE_CONDITIONAL_FORMAL_CLOSURE
