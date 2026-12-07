@@ -12,22 +12,33 @@ def BasinPrimeSupport : Prop :=
   ∀ a : ℕ, 0 < a → a % 3 ≠ 0 →
     ∃ p : ℕ, Nat.Prime p ∧ ∃ steps : ℕ, iterate steps p = a
 
-/-- A single prime witness is already a finite selector window: use the
-singleton containing that prime and let Lean recheck primality and the path. -/
+/-- A single prime witness yields a nonempty finite selector-window type: use
+the singleton containing that prime and let Lean recheck primality and the
+exact path. The conclusion is kept in `Prop` so existential elimination is
+constructively valid. -/
+theorem BasinPrimeSupport.windowNonempty
+    (support : BasinPrimeSupport) (a : ℕ)
+    (ha : 0 < a) (hthree : a % 3 ≠ 0) :
+    Nonempty (BasinPrimeWindowCert a) := by
+  obtain ⟨p, hp, steps, hhit⟩ := support a ha hthree
+  refine ⟨{
+    candidates := {p}
+    steps := fun _ => steps
+    supported := ?_
+    positivePrimeCount := ?_
+  }⟩
+  · intro n hn
+    have hnp : n = p := by simpa using hn
+    subst n
+    exact hhit
+  · simp [hp]
+
+/-- Choose the singleton finite window only after its existence has been proved
+inside `Prop`. -/
 noncomputable def BasinPrimeSupport.toWindowGenerator
     (support : BasinPrimeSupport) : BasinPrimeWindowGenerator :=
-  fun a ha hthree => by
-    obtain ⟨p, hp, steps, hhit⟩ := support a ha hthree
-    refine
-      { candidates := {p}
-        steps := fun _ => steps
-        supported := ?_
-        positivePrimeCount := ?_ }
-    · intro n hn
-      have hnp : n = p := by simpa using hn
-      subst n
-      exact hhit
-    · simp [hp]
+  fun a ha hthree =>
+    Classical.choice (support.windowNonempty a ha hthree)
 
 /-- Forget the finite window and retain only the prime-support proposition. -/
 def BasinPrimeWindowGenerator.toSupport
