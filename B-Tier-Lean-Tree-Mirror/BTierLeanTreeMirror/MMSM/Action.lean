@@ -1,5 +1,5 @@
 import BTierLeanTreeMirror.MMSM.Common
-import BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow
+import BTierLeanTreeMirror.NativeImports.Nativizer02.OuterNullCore
 
 /-!
 # MMSM fixed-law action endpoint
@@ -26,7 +26,7 @@ theorem coverage_of_cutoffs {D : Type u} [MeasurableSpace D]
     CoverageRoute μ M := by
   have hfailure : μ M.regularᶜ = 0 :=
     NativeImports.Nativizer02.MeasureFoundation.measure_mono_null hbreak
-      (NativeImports.Nativizer05.MeasureWindow.measure_iUnion_null_nat hnull)
+      ((NativeImports.Nativizer02.OuterNullCore.outerMeasure_iUnion_null_iff μ.toOuterMeasure).2 hnull)
   have hgap : μ (Set.univ \ M.regular) = 0 := by
     have hset : Set.univ \ M.regular = M.regularᶜ :=
       NativeImports.Nativizer05.IndexedSetCore.univ_diff_eq_compl M.regular
