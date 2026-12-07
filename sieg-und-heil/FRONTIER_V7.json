@@ -1,0 +1,28 @@
+{
+  "schema": "sieg-und-heil-frontier-v7",
+  "classification": "B_TIER_CANONICAL_MOMENT_FRONTIER_SUBMITTED_UNVERIFIED",
+  "generic_capstone": "MasterPackage.FrontierV7.MASTER_FRONTIER_V7_CLOSES_V15",
+  "native_cayley_capstone": "MasterPackage.FrontierV7.NATIVE_CAYLEY_MASTER_FRONTIER_V7_CLOSES_V15",
+  "removed_frontier_group": "GP/HVR exact coordinate identification",
+  "removed_group_status": "definitionally discharged by gpTraceDataOfHausdorff",
+  "frontier_groups": [
+    "six concrete AHVR sector obligations",
+    "AHVR<->canonical GP pointwise rib",
+    "BKQR/Herglotz exact marked-coordinate sampling",
+    "BKQR->Herglotz analytic reconstruction"
+  ],
+  "evidence": {
+    "native_work_check": {
+      "state": "SUBMITTED",
+      "source_commit": "ccef8b005a959ef99e65cdd49cd69138494cf6df",
+      "scheduler_commit": "c8dd184e8bd7d1a40560c8a716b2354643170353",
+      "request_id": "master-current-v15-ccef8b00-e02-r1",
+      "worker": "leaner-e-02",
+      "target": "+MasterPackage.CurrentTopDownAuditV15:leanArts",
+      "terminal_result": "UNKNOWN"
+    },
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
