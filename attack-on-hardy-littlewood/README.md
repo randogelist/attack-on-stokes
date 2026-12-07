@@ -91,6 +91,27 @@ with the component-level closure:
 AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FROM_WX_COMPONENTS
 ```
 
+The bridge work package is separately decomposed into:
+
+```text
+WX_LOGDERIV_TO_WEIGHTED
+WX_WEIGHTED_PRIME_PAIR
+WX_TOEPLITZ_EQUIVALENCE
+WX_BANDLIMITED_EQUIVALENCE
+WX_CHEBYSHEV_CURVATURE_EQUIVALENCE
+WX_RAMANUJAN_GRAM_EQUIVALENCE
+```
+
+The strongest proposition-level front door therefore exposes one accepted
+input and eleven work inputs:
+
+```text
+AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FULLY_DECOMPOSED
+```
+
+`WX_PAIR_BRIDGE_SPINE_OF_COMPONENTS` assembles the six bridge obligations into
+the compatibility bridge structure. It proves no bridge mathematics itself.
+
 The AHVR-facing route is
 
 ```text
@@ -106,6 +127,7 @@ Other canonical Lean endpoints:
 AttackOnHardyLittlewood.AX_RH_WX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
 AttackOnHardyLittlewood.AX_AHVRPNT_WX_TWO_POINT_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
 AttackOnHardyLittlewood.WX_PAIR_LOGDERIV_GRAM_OF_COMPONENTS
+AttackOnHardyLittlewood.WX_PAIR_BRIDGE_SPINE_OF_COMPONENTS
 AttackOnHardyLittlewood.AX_AHVRPNT_WX_COMPONENTS_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
 ```
 
@@ -138,6 +160,7 @@ is recorded in:
 - [`HARDY_LITTLEWOOD_PAIR_PREBUILD_SUBMISSION.json`](HARDY_LITTLEWOOD_PAIR_PREBUILD_SUBMISSION.json)
 - [`HARDY_LITTLEWOOD_AX_WX_NATIVE_WORK.json`](HARDY_LITTLEWOOD_AX_WX_NATIVE_WORK.json)
 - [`HARDY_LITTLEWOOD_CONDITIONAL_FORMAL_CLOSURE_NATIVE_PASS.json`](HARDY_LITTLEWOOD_CONDITIONAL_FORMAL_CLOSURE_NATIVE_PASS.json)
+- [`HARDY_LITTLEWOOD_FULLY_DECOMPOSED_SUBMISSION.json`](HARDY_LITTLEWOOD_FULLY_DECOMPOSED_SUBMISSION.json)
 
 Exact work-check target:
 
@@ -209,6 +232,12 @@ WX_PAIR_LOGDERIV_GRAM: OPEN
 WX_PAIR_BRIDGE_SPINE: OPEN
 unconditional Hardy-Littlewood theorem: NOT CLAIMED
 ```
+
+The eleven-component source is published at
+`f0702aedec436d54575531c8ba93b0db2e7f621e` and submitted to Leaner-02 as
+`hardy-littlewood-bridge-components-20261207-e02-f0702aed-01`. No request-bound
+scheduler observation was available in the first read, so its operational
+state is `UNKNOWN`, not inferred as queued or running.
 
 The AX/WX pair target, the earlier complete-folder target, and the warning-free
 complete-folder target also retain scoped native work passes at their exact
