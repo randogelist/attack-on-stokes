@@ -1,0 +1,39 @@
+import MasterPackage.FrontierV2
+
+set_option autoImplicit false
+
+/-!
+# Current MASTER_PACKAGE top-down audit
+
+This is the canonical audit surface for the corrected V9 chain.  It follows
+only the current route and deliberately excludes the superseded V8 one-point
+model and the parallel SemanticCoreV2 prototype.
+-/
+
+#check MasterPackage.ArithmeticSpecialisations.AFFINE_HARDY_LITTLEWOOD_TO_FIXED_SHIFT
+#check MasterPackage.ArithmeticSpecialisations.AFFINE_TAIL_PRIME_COUNT_POSITIVE_TO_DICKSON
+#check MasterPackage.DicksonExact.DICKSON_IFF_AFFINE_TAIL_PRIME_COUNT_POSITIVE
+#check MasterPackage.GoldbachExact.STRONG_GOLDBACH_IFF_ALL_RANGE_WEIGHTED_POSITIVE
+
+#check MasterPackage.GPTraceMomentRib.GP_TRACE_MOMENT_IFF_HVR_MOMENT
+#check MasterPackage.MomentBKQRRib.HVR_MOMENT_IFF_DERIVED_BKQR
+
+#check MasterPackage.AXOnePointLinkV2.REGISTERED_ONE_POINT_OF_CHARACTERWISE_LIFT
+#check MasterPackage.AXTwinLink.MASTER_TWIN_OF_REGISTERED_HVR_BERNSTEIN
+#check MasterPackage.MasterObligationsV4.MASTER_AHVR_OF_MINIMAL_AX_LINKED_SECTORS_V4
+
+#check MasterPackage.FiveFormulationsV3.REGISTERED_AX_REDUCED_FIVE_FORMULATION_CLOSURE_V3
+#check MasterPackage.PublicFrontdoorV9.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V9
+#check MasterPackage.FrontierV2.MASTER_FRONTIER_V2_CLOSES_V9
+
+#print axioms MasterPackage.ArithmeticSpecialisations.AFFINE_HARDY_LITTLEWOOD_TO_FIXED_SHIFT
+#print axioms MasterPackage.DicksonExact.DICKSON_IFF_AFFINE_TAIL_PRIME_COUNT_POSITIVE
+#print axioms MasterPackage.GoldbachExact.STRONG_GOLDBACH_IFF_ALL_RANGE_WEIGHTED_POSITIVE
+#print axioms MasterPackage.GPTraceMomentRib.GP_TRACE_MOMENT_IFF_HVR_MOMENT
+#print axioms MasterPackage.MomentBKQRRib.HVR_MOMENT_IFF_DERIVED_BKQR
+#print axioms MasterPackage.AXOnePointLinkV2.REGISTERED_ONE_POINT_OF_CHARACTERWISE_LIFT
+#print axioms MasterPackage.AXTwinLink.MASTER_TWIN_OF_REGISTERED_HVR_BERNSTEIN
+#print axioms MasterPackage.MasterObligationsV4.MASTER_AHVR_OF_MINIMAL_AX_LINKED_SECTORS_V4
+#print axioms MasterPackage.FiveFormulationsV3.REGISTERED_AX_REDUCED_FIVE_FORMULATION_CLOSURE_V3
+#print axioms MasterPackage.PublicFrontdoorV9.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V9
+#print axioms MasterPackage.FrontierV2.MASTER_FRONTIER_V2_CLOSES_V9
