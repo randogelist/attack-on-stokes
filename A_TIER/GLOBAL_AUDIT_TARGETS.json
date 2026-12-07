@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-a-tierable-global-audit-targets-v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "branch": "main",
   "classification": "PREPARED_SOURCE_ONLY",
   "project_goal_changed": false,
@@ -51,6 +51,59 @@
         "Gaussian zero-defect estimate",
         "selected-representation null gap",
         "MMSM closure",
+        "final certification",
+        "database admission",
+        "theorem-binary publication"
+      ]
+    },
+    {
+      "id": "AT-AUDIT-GRAND-RH-ANALYTIC",
+      "package": "langlands-assembly",
+      "target": "+LanglandsAssembly.GrandRHArithmeticSkeletonAudit:leanArts",
+      "source": "langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeletonAudit.lean",
+      "scope": [
+        "finite prime-Laguerre arithmetic closure",
+        "weighted L1 and weighted L2 equivalences",
+        "positive Toeplitz and circle-moment equivalences",
+        "native circle density exchange",
+        "AAUR unitary-orbit and resolvent identities",
+        "Taylor obstruction and continuation equivalences",
+        "completed Grand RH equivalences",
+        "Laguerre envelope and Euler-Taylor exchange",
+        "raw normalized HVR moment obstruction"
+      ],
+      "historical_receipts": "Historical work-checks exist only for exact earlier source revisions; they do not verify current main.",
+      "expected_terminal_state": "FINISHED native work check only",
+      "not_claimed": [
+        "universal automorphic weighted L2 estimate",
+        "all-automorphic exact coverage",
+        "unconditional Grand RH",
+        "final certification",
+        "database admission",
+        "theorem-binary publication"
+      ]
+    },
+    {
+      "id": "AT-AUDIT-PLSI-MASTER",
+      "package": "langlands-assembly",
+      "target": "+LanglandsAssembly.PLSIAxiomaticMaster:leanArts",
+      "source": "langlands-assembly/LanglandsAssembly/PLSIAxiomaticMaster.lean",
+      "scope": [
+        "global PLSI conservation iff Grand RH-plus",
+        "local PLSI conservation iff unramified Ramanujan",
+        "global-local PLSI joint equivalence",
+        "PLSI Cayley and QQRH atlas",
+        "AHVRPNT resolvent exhaustion iff global PLSI",
+        "HVR-Satake cofinal transport receiver",
+        "finite prime-Laguerre bound iff PLSI",
+        "selected Dedekind-Universal-Grand-PLSI master closure"
+      ],
+      "expected_terminal_state": "FINISHED native work check only",
+      "not_claimed": [
+        "LocalZeroDomination",
+        "actual all-automorphic Satake coverage",
+        "AHVRPNT family-uniform exhaustion provider",
+        "unconditional Grand RH or Ramanujan",
         "final certification",
         "database admission",
         "theorem-binary publication"
