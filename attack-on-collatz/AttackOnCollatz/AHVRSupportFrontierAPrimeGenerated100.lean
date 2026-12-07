@@ -54,4 +54,10 @@ theorem frontierA_all_primes_le_100_reach_one
     · simp [frontierAGeneratedPrimeCoalescenceBatch100,
         frontierAGeneratedPrimeCoalescenceBatch27]
 
+/-- Public finite certification endpoint through prime cutoff 100. -/
+theorem FRONTIER_A_PRIME_CUTOFF_100_CERTIFIED :
+    ∀ p : ℕ, Nat.Prime p → p ≤ 100 → ReachesOne p := by
+  intro p hp hpLe
+  exact frontierA_all_primes_le_100_reach_one hp hpLe
+
 end AttackOnCollatz
