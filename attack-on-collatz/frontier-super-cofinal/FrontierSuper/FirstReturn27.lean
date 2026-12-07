@@ -3,16 +3,12 @@ import FrontierSuper.Arithmetic
 /-!
 # First-return reduction on the section `20 mod 27`
 
-This module isolates a constructive Collatz front door.  The two external
-mathematical inputs remain explicit:
+This module isolates a constructive Collatz front door. The external capture
+input remains explicit. Termination may be supplied either directly as
+well-foundedness of the first-return relation or through a concrete
+natural-valued ranking.
 
-* every hypothetical bad positive orbit reaches `20 mod 27`;
-* an explicit natural-valued ranking decreases at every first return to that
-  section.
-
-The module proves that these two inputs imply shortcut Collatz and hence the
-ordinary positive-integer Collatz statement.  No literature theorem or ranking
-certificate is asserted by definition.
+No literature theorem or ranking certificate is asserted by definition.
 -/
 
 set_option autoImplicit false
@@ -30,15 +26,18 @@ def BadOrbitHitsTwentyModTwentySeven : Prop :=
     ∃ k : ℕ, TwentyModTwentySeven (iter shortcut k n)
 
 /-- `m` is the first positive return of `n` to `20 mod 27`. -/
-structure FirstReturn27 (m n : ℕ) : Prop where
-  source_mem : TwentyModTwentySeven n
-  target_mem : TwentyModTwentySeven m
-  steps : ℕ
-  steps_pos : 0 < steps
-  hits : iter shortcut steps n = m
-  no_earlier :
+def FirstReturn27 (m n : ℕ) : Prop :=
+  TwentyModTwentySeven n ∧
+  TwentyModTwentySeven m ∧
+  ∃ steps : ℕ,
+    0 < steps ∧
+    iter shortcut steps n = m ∧
     ∀ j : ℕ, 0 < j → j < steps →
       ¬ TwentyModTwentySeven (iter shortcut j n)
+
+/-- The abstract termination target for the section return system. -/
+def FirstReturnWellFounded27 : Prop :=
+  WellFounded FirstReturn27
 
 /-- A natural-valued termination certificate for the first-return relation. -/
 def ReturnRanking27 (rank : ℕ → ℕ) : Prop :=
@@ -74,12 +73,13 @@ theorem bad_iter {n : ℕ} (h : Bad n) (k : ℕ) :
 /-- A first return of a bad source is bad. -/
 theorem bad_of_firstReturn27 {m n : ℕ}
     (hbad : Bad n) (hret : FirstReturn27 m n) : Bad m := by
-  have h := bad_iter hbad hret.steps
-  rw [hret.hits] at h
+  obtain ⟨_hn, _hm, steps, _hsteps, hhit, _hfirst⟩ := hret
+  have h := bad_iter hbad steps
+  rw [hhit] at h
   exact h
 
 /-- Bad-orbit capture produces an actual first return from every bad section
-point.  The first return is selected by the well-ordering of `ℕ`. -/
+point. The first return is selected by the well-ordering of `ℕ`. -/
 theorem firstReturn27_of_bad
     (hCapture : BadOrbitHitsTwentyModTwentySeven)
     {n : ℕ} (hn : 0 < n) (hsec : TwentyModTwentySeven n)
@@ -97,22 +97,54 @@ theorem firstReturn27_of_bad
   have ht :
       0 < t ∧ TwentyModTwentySeven (iter shortcut t n) := by
     simpa [t] using Nat.find_spec hhit
-  refine ⟨iter shortcut t n, ?_⟩
-  refine
-    { source_mem := hsec
-      target_mem := ht.2
-      steps := t
-      steps_pos := ht.1
-      hits := rfl
-      no_earlier := ?_ }
+  refine ⟨iter shortcut t n, hsec, ht.2, t, ht.1, rfl, ?_⟩
   intro j hj hlt hjsec
   have hmin :
       ¬ (0 < j ∧ TwentyModTwentySeven (iter shortcut j n)) :=
     Nat.find_min hhit (by simpa [t] using hlt)
   exact hmin ⟨hj, hjsec⟩
 
-/-- A decreasing first-return ranking proves convergence for every point of the
-selected section. -/
+/-- Abstract well-foundedness of the first-return relation proves convergence
+for every point of the selected section. -/
+theorem section_reachesOne_of_wellFoundedFirstReturn27
+    (hCapture : BadOrbitHitsTwentyModTwentySeven)
+    (hWF : WellFounded FirstReturn27) :
+    ∀ n : ℕ, TwentyModTwentySeven n → ReachesOne n := by
+  intro n
+  let P : ℕ → Prop := fun x => TwentyModTwentySeven x → ReachesOne x
+  change P n
+  refine WellFounded.induction hWF n ?_
+  intro n ih
+  change TwentyModTwentySeven n → ReachesOne n
+  intro hsec
+  by_contra hbad
+  obtain ⟨m, hret⟩ := firstReturn27_of_bad hCapture
+    (twentyModTwentySeven_pos hsec) hsec hbad
+  have hmReach : ReachesOne m := (ih m hret) hret.2.1
+  exact (bad_of_firstReturn27 hbad hret) hmReach
+
+/-- Bad-orbit capture plus abstract first-return termination implies shortcut
+Collatz. -/
+theorem BAD_CAPTURE_AND_WELLFOUNDED_FIRST_RETURN_27_IMPLIES_SHORTCUT_COLLATZ
+    (hCapture : BadOrbitHitsTwentyModTwentySeven)
+    (hWF : WellFounded FirstReturn27) : ShortcutCollatz := by
+  intro n hn
+  by_contra hbad
+  obtain ⟨k, hsec⟩ := hCapture n hn hbad
+  have htargetBad : Bad (iter shortcut k n) := bad_iter hbad k
+  exact htargetBad
+    (section_reachesOne_of_wellFoundedFirstReturn27 hCapture hWF _ hsec)
+
+/-- Ordinary Collatz follows from the abstract first-return termination target. -/
+theorem BAD_CAPTURE_AND_WELLFOUNDED_FIRST_RETURN_27_IMPLIES_COLLATZ
+    (hCapture : BadOrbitHitsTwentyModTwentySeven)
+    (hWF : WellFounded FirstReturn27) : Collatz :=
+  shortcut_implies_collatz
+    (BAD_CAPTURE_AND_WELLFOUNDED_FIRST_RETURN_27_IMPLIES_SHORTCUT_COLLATZ
+      hCapture hWF)
+
+/-- A decreasing natural-valued first-return ranking proves convergence for
+every point of the selected section. -/
 theorem section_reachesOne_of_returnRanking27
     (hCapture : BadOrbitHitsTwentyModTwentySeven)
     (rank : ℕ → ℕ) (hRank : ReturnRanking27 rank) :
@@ -131,12 +163,12 @@ theorem section_reachesOne_of_returnRanking27
         rank m < rank n := hRank hret
         _ = r := hr
     have hmReach : ReachesOne m :=
-      ih (rank m) hmRank m rfl hret.target_mem
+      ih (rank m) hmRank m rfl hret.2.1
     exact (bad_of_firstReturn27 hbad hret) hmReach
   intro n hsec
   exact aux (rank n) n rfl hsec
 
-/-- The two reduced inputs imply the shortcut Collatz conjecture. -/
+/-- The natural-valued ranking specialization implies shortcut Collatz. -/
 theorem BAD_CAPTURE_AND_RETURN_RANKING_27_IMPLIES_SHORTCUT_COLLATZ
     (hCapture : BadOrbitHitsTwentyModTwentySeven)
     (rank : ℕ → ℕ) (hRank : ReturnRanking27 rank) : ShortcutCollatz := by
