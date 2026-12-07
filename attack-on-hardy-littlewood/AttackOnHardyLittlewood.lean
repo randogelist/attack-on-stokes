@@ -5,3 +5,8 @@ import AttackOnHardyLittlewood.PairEndpoint
 import AttackOnHardyLittlewood.PairFrontier
 import AttackOnHardyLittlewood.PairPrebuild
 import AttackOnHardyLittlewood.PairWorkCheck
+import AttackOnHardyLittlewood.AffinePair
+import AttackOnHardyLittlewood.StrengthenedSpine
+import AttackOnHardyLittlewood.StrengthenedEndpoint
+import AttackOnHardyLittlewood.StrengthenedPrebuild
+import AttackOnHardyLittlewood.StrengthenedWorkCheck
