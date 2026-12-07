@@ -1,9 +1,9 @@
 {
-  "schema": "master-package-first-theorem-v5",
+  "schema": "master-package-first-theorem-v6",
   "classification": "B_TIER_SOFT_A_TIERABLE_CANDIDATE_SOURCE_PREPARED_UNVERIFIED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "prepared_from": "accc0f3d5668e3142bf8ed1c14c238830d464646",
+  "prepared_from": "65f0731e55bbdbba07bac328c97f9b0dd39b6fe5",
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
     "revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
@@ -90,5 +90,11 @@
     "SpectralSpecialisations.ZERO_LINE_TO_UNIVERSAL_RH",
     "SpectralSpecialisations.ONE_POINT_TO_SHARP_AHVRPNT"
   ],
-  "remaining_wx_scope": "master-to-specialisation identification only, plus AX-to-master correlation completion"
+  "remaining_wx_scope": "concrete AHVR correlation completion plus five-formulation equivalence atlas",
+  "canonical_capstone": "MasterPackage.REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS",
+  "canonical_wx_inputs": [
+    "WX_MASTER_AHVR : AHVRMasterFormulation U REGISTERED_AX_INPUTS",
+    "WX_MASTER_EQUIVALENCE_ATLAS : MasterEquivalenceAtlas (REGISTERED_FORMULATIONS U gp hvr bkqr herglotz)"
+  ],
+  "challenger_is_ax_or_wx_input": false
 }

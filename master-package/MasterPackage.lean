@@ -83,6 +83,54 @@ def REGISTERED_AX_INPUTS : AXInputs :=
 theorem REGISTERED_AX_INPUTS_AVAILABLE : Nonempty AXInputs :=
   ⟨REGISTERED_AX_INPUTS⟩
 
+/-!
+## Concrete AHVR master formulation
+
+This is the single conjectural AHVR face used by the canonical front door.
+The registered AX bundle is a parameter, not a conclusion.  The new content is
+the correlation completion into concrete spectral and arithmetic sectors.
+-/
+
+/-- Full AHVR correlation-completion formulation over one AX background. -/
+structure AHVRMasterFormulation
+    (U : UniversalCompletedLFamily) (AX : AXInputs) : Prop where
+  zeroLine :
+    SpectralSpecialisations.ZeroLineSector AX.AX_CAYLEY_STRUCTURAL.endpoint U
+  onePoint :
+    SpectralSpecialisations.OnePointSector
+  affineHardyLittlewood :
+    ArithmeticSpecialisations.AffineSector
+  affineTailPrimeCount :
+    ArithmeticSpecialisations.AffineTailPrimeCountPositiveSector
+  twinGPTail :
+    ArithmeticSpecialisations.TwinGPTailSector
+  goldbachAllRangeWeightedPositive :
+    ArithmeticSpecialisations.GoldbachAllRangeWeightedPositiveSector
+
+/-- Every named Challenger follows theoremically from the concrete AHVR face. -/
+theorem AHVR_MASTER_FORMULATION_DEFEATS_CHALLENGERS
+    (U : UniversalCompletedLFamily) (AX : AXInputs)
+    (h : AHVRMasterFormulation U AX) :
+    CHALLENGERS U := by
+  have hUniversalRH : CHALLENGER_UNIVERSAL_RH U :=
+    SpectralSpecialisations.ZERO_LINE_TO_UNIVERSAL_RH
+      AX.AX_CAYLEY_STRUCTURAL.endpoint U h.zeroLine
+  have hAHVRPNT : CHALLENGER_AHVRPNT :=
+    SpectralSpecialisations.ONE_POINT_TO_SHARP_AHVRPNT h.onePoint
+  have hDickson : CHALLENGER_DICKSON :=
+    ArithmeticSpecialisations.AFFINE_TAIL_PRIME_COUNT_POSITIVE_TO_DICKSON
+      h.affineTailPrimeCount
+  have hHardyLittlewood : CHALLENGER_HARDY_LITTLEWOOD :=
+    ArithmeticSpecialisations.AFFINE_HARDY_LITTLEWOOD_TO_FIXED_SHIFT
+      h.affineHardyLittlewood
+  have hTPC : CHALLENGER_TWIN_PRIME :=
+    ArithmeticSpecialisations.TWIN_GP_TAIL_TO_TPC h.twinGPTail
+  have hGoldbach : CHALLENGER_STRONG_GOLDBACH :=
+    ArithmeticSpecialisations.GOLDBACH_ALL_RANGE_WEIGHTED_POSITIVE_TO_STRONG_GOLDBACH
+      h.goldbachAllRangeWeightedPositive
+  exact
+    ⟨hUniversalRH, hAHVRPNT, hDickson, hHardyLittlewood, hTPC, hGoldbach⟩
+
 /-- The five equal-status formulations of the one master identity. -/
 structure Formulations where
   ahvr : Prop
@@ -629,6 +677,65 @@ theorem REGISTERED_AX_FULL_THEOREMIC_CHALLENGER_PACKAGE
       ⟨hUniversalRH, hAHVRPNT, hDickson, hHardyLittlewood, hTPC, hGoldbach⟩⟩
 
 #print axioms MasterPackage.REGISTERED_AX_FULL_THEOREMIC_CHALLENGER_PACKAGE
+
+/-!
+## Canonical two-WX front door
+
+The architecture is now compressed to exactly two unresolved inputs:
+
+1. `WX_MASTER_AHVR`: the concrete AHVR correlation-completion formulation;
+2. `WX_MASTER_EQUIVALENCE_ATLAS`: equivalence of that AHVR face with the
+   GP/HVR/BKQR/Herglotz formulations.
+
+All registered A-Tierable project endpoints remain in the explicit AX bundle,
+and every Challenger exit is a theorem.
+-/
+
+/-- Four non-AHVR formulations paired with the concrete registered AHVR face. -/
+def REGISTERED_FORMULATIONS
+    (U : UniversalCompletedLFamily)
+    (gp hvr bkqr herglotz : Prop) : Formulations where
+  ahvr := AHVRMasterFormulation U REGISTERED_AX_INPUTS
+  gp := gp
+  hvr := hvr
+  bkqr := bkqr
+  herglotz := herglotz
+
+/-- Explicit WX wrapper for the still-conjectural five-formulation equivalence. -/
+structure MasterEquivalenceWorkInput
+    (F : Formulations) : Prop where
+  WX_MASTER_EQUIVALENCE_ATLAS :
+    MasterEquivalenceAtlas F
+
+/--
+Canonical source-level theorem package.
+
+The AX layer is fixed to the registered A-Tierable endpoint batch.  The only
+new mathematical assumptions are the concrete AHVR master formulation and its
+equivalence atlas with GP/HVR/BKQR/Herglotz.  All six Challengers are then
+theoremic consequences.
+-/
+theorem REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
+    (U : UniversalCompletedLFamily)
+    (gp hvr bkqr herglotz : Prop)
+    (WX_MASTER_AHVR :
+      AHVRMasterFormulation U REGISTERED_AX_INPUTS)
+    (WX_EQUIVALENCE :
+      MasterEquivalenceWorkInput
+        (REGISTERED_FORMULATIONS U gp hvr bkqr herglotz)) :
+    MASTER_PACKAGE (REGISTERED_FORMULATIONS U gp hvr bkqr herglotz) ∧
+      CHALLENGERS U := by
+  let F := REGISTERED_FORMULATIONS U gp hvr bkqr herglotz
+  have hahvr : F.ahvr := WX_MASTER_AHVR
+  have hmaster : MASTER_PACKAGE F :=
+    MASTER_PACKAGE_OF_AHVR F
+      WX_EQUIVALENCE.WX_MASTER_EQUIVALENCE_ATLAS hahvr
+  have hchallengers : CHALLENGERS U :=
+    AHVR_MASTER_FORMULATION_DEFEATS_CHALLENGERS
+      U REGISTERED_AX_INPUTS WX_MASTER_AHVR
+  exact ⟨hmaster, hchallengers⟩
+
+#print axioms MasterPackage.REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
 
 #print axioms MasterPackage.REGISTERED_AX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
 

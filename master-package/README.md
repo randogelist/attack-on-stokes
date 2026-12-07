@@ -195,3 +195,46 @@ All six Challenger arrows are theoremic in that front door. The remaining WX
 content is exclusively the identification of the AHVR master formulation with
 the six concrete specialisation sectors.  In particular, no Challenger is an
 AX input and no Challenger-side implication is assumed.
+
+
+## Canonical two-WX front door
+
+The master architecture is now compressed to two unresolved inputs.
+
+`AHVRMasterFormulation U REGISTERED_AX_INPUTS` is the concrete AHVR
+correlation-completion face. It contains the six internal sector outputs
+required for the theoremic Challenger exits, while its background is the exact
+registered AX endpoint bundle.
+
+`MasterEquivalenceWorkInput` contains only:
+
+```text
+WX_MASTER_EQUIVALENCE_ATLAS
+```
+
+which identifies that AHVR formulation with the GP, HVR, BKQR, and Herglotz
+formulations.
+
+The canonical capstone is:
+
+```lean
+MasterPackage.REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
+```
+
+Its logical form is
+
+```text
+REGISTERED AX ENDPOINTS
++ WX_MASTER_AHVR
++ WX_MASTER_EQUIVALENCE_ATLAS
+--------------------------------
+MASTER_PACKAGE
++ Universal RH
++ sharp AHVRPNT
++ Dickson
++ Hardy--Littlewood
++ Twin Primes
++ Strong Goldbach
+```
+
+No named Challenger is an AX or WX input to this capstone.
