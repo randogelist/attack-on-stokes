@@ -1,0 +1,20 @@
+{
+  "schema": "sieg-und-heil-master-obligations-v3",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "direct_sector_obligations": [
+    "ZERO_LINE",
+    "AFFINE_CORRELATION",
+    "AFFINE_TAIL",
+    "GOLDBACH_REFLECTION"
+  ],
+  "ax_linked_one_point": "RegisteredOnePointIdentification",
+  "ax_linked_twin": [
+    "RegisteredTwinBernsteinIdentification",
+    "REGISTERED_HVR_BERNSTEIN_EDGE"
+  ],
+  "theorem": "MasterPackage.MasterObligationsV3.MASTER_AHVR_OF_MINIMAL_AX_LINKED_SECTORS",
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}

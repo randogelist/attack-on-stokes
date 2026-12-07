@@ -1,0 +1,9 @@
+import MasterPackage.MasterObligationsV3
+
+set_option autoImplicit false
+
+#check MasterPackage.MasterObligationsV3.MinimalAXLinkedSectorObligations
+#check MasterPackage.MasterObligationsV3.MASTER_AHVR_OF_MINIMAL_AX_LINKED_SECTORS
+#check MasterPackage.MasterObligationsV3.masterCorrelationWorkInputOfMinimalAXLinkedSectors
+
+#print axioms MasterPackage.MasterObligationsV3.MASTER_AHVR_OF_MINIMAL_AX_LINKED_SECTORS
