@@ -75,6 +75,8 @@ theorem MONKS_ONCE_AND_WELLFOUNDED_FIRST_RETURN_27_IMPLIES_COLLATZ
     (hcycle : NontrivialCycleHitsTwentyModTwentySeven)
     (hWF : WellFounded FrontierSuper.FirstReturn27) : CollatzConjecture :=
   BAD_CAPTURE_ONCE_AND_WELLFOUNDED_FIRST_RETURN_27_IMPLIES_COLLATZ
-    (FrontierSuper.badOrbitCapture_of_divergent_and_cycle hdiv hcycle) hWF
+    (FrontierSuper.badOrbitHitsTwentyModTwentySeven_of_divergent_and_cycle
+      hdiv hcycle)
+    hWF
 
 end AttackOnCollatz
