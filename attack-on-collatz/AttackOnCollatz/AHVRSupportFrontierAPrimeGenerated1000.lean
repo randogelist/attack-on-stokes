@@ -70,4 +70,10 @@ theorem frontierA_all_primes_le_1000_reach_one
       omega
     exact frontierAPrime_le_1000_reaches_one hp hpgt hpLe
 
+/-- Public finite certification endpoint through prime cutoff 1000. -/
+theorem FRONTIER_A_PRIME_CUTOFF_1000_CERTIFIED :
+    ∀ p : ℕ, Nat.Prime p → p ≤ 1000 → ReachesOne p := by
+  intro p hp hpLe
+  exact frontierA_all_primes_le_1000_reach_one hp hpLe
+
 end AttackOnCollatz
