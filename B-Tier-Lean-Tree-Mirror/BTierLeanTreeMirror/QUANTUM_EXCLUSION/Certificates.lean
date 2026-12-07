@@ -1,5 +1,6 @@
 import BTierLeanTreeMirror.QUANTUM_EXCLUSION.Measure
 import BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow
+import BTierLeanTreeMirror.NativeImports.Nativizer04.WindowContinuity
 
 /-!
 # QUANTUM_EXCLUSION finite certificate exhaustion
@@ -115,17 +116,18 @@ theorem measurable_prefix
     ext a
     simp only [prefix, Set.mem_setOf_eq, Set.mem_iUnion, exists_prop]
   rw [hset]
-  exact MeasurableSet.iUnion fun j => MeasurableSet.iUnion fun _ => hregion n j
+  exact NativeImports.Nativizer04.MeasurableSetCore.iUnion_nat fun j =>
+    NativeImports.Nativizer04.MeasurableSetCore.iUnion_countable fun _ => hregion n j
 
 theorem measurable_horizon
     (hregion : ∀ n j, MeasurableSet (C.region n j)) (n : Nat) :
     MeasurableSet (C.horizon n) :=
-  MeasurableSet.iUnion (hregion n)
+  NativeImports.Nativizer04.MeasurableSetCore.iUnion_nat (hregion n)
 
 theorem measurable_domain
     (hregion : ∀ n j, MeasurableSet (C.region n j)) :
     MeasurableSet C.domain :=
-  MeasurableSet.iInter (C.measurable_horizon hregion)
+  NativeImports.Nativizer04.MeasurableSetCore.iInter_nat (C.measurable_horizon hregion)
 
 theorem measurable_finiteRegularity (A : ActionProfile D)
     (hcomplete : C.SoundComplete A)
@@ -141,6 +143,15 @@ theorem horizon_mass (μ : Measure D) (n : Nat) :
   exact NativeImports.Nativizer05.MeasureWindow.measure_iUnion_monotone_nat
     (C.prefix_monotone n)
 
+/-- Measurable-prefix variant: use only the specialized continuity proof.
+The original unrestricted horizon_mass remains available. -/
+theorem horizon_mass_measurable (μ : Measure D)
+    (hregion : ∀ n j, MeasurableSet (C.region n j)) (n : Nat) :
+    μ (C.horizon n) = ⨆ N, μ (C.prefix n N) := by
+  rw [← C.prefix_exhaust n]
+  exact NativeImports.Nativizer04.WindowContinuity.measure_iUnion_nat
+    (C.prefix_monotone n) (C.measurable_prefix hregion n)
+
 /-- Exact ordered exhaustion identity. The outer infimum runs over increasing
 time horizons; the inner supremum runs over increasing catalogue budgets. -/
 theorem domain_mass (μ : Measure D) [IsProbabilityMeasure μ]
@@ -148,11 +159,9 @@ theorem domain_mass (μ : Measure D) [IsProbabilityMeasure μ]
     (hshorten : Antitone C.horizon) :
     μ C.domain = ⨅ n, ⨆ N, μ (C.prefix n N) := by
   change μ (⋂ n, C.horizon n) = ⨅ n, ⨆ N, μ (C.prefix n N)
-  rw [NativeImports.Nativizer05.MeasureWindow.measure_iInter_antitone_nat
-    (μ := μ) hshorten
-    (fun n => (C.measurable_horizon hregion n).nullMeasurableSet)
-    ⟨0, NativeImports.Nativizer02.ProbabilityMass.measure_ne_top μ _⟩]
-  simp_rw [C.horizon_mass μ]
+  rw [NativeImports.Nativizer04.WindowContinuity.measure_iInter_nat
+    (μ := μ) hshorten (C.measurable_horizon hregion)]
+  simp_rw [C.horizon_mass_measurable μ hregion]
 
 /-- Full mass is exactly prefix mass exhaustion at every finite horizon. -/
 theorem full_mass_iff_prefix_full (μ : Measure D) [IsProbabilityMeasure μ]
