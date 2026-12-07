@@ -6,15 +6,18 @@ noncomputable section
 namespace AttackOnCollatz
 
 /-!
-# Single Mazur minimum-basin provider
+# Optional strong minimum-basin provider
 
 The direct pair-purity closure was initially stated with separate positive-density
-inputs for the good basin and a hypothetical bad basin.  This module factors
-both through one adapted predecessor theorem: every positive fixed point of the
-`orbitMinimum` projection has an eventually positive integer-start mass.
+inputs for the good basin and a hypothetical bad basin. This module records a
+stronger optional route that supplies both from positive density of every fixed
+point of the `orbitMinimum` projection.
 
-This is the exact shortcut/orbit-minimum interface required from Mazur's
-ordinary-map predecessor-density theorem.  No inhabitant is declared here.
+This all-minimum-basin statement is deliberately not identified with Mazur's
+published fixed-target theorem: the published theorem assumes that the target
+is not divisible by three, while an arbitrary orbit minimum need not satisfy
+that restriction. The literature-aligned interface is provided separately by
+`AHVRSupportMazurPublished.lean`. No inhabitant is declared here.
 -/
 
 /-- The orbit minimum is idempotent: taking the minimum again changes nothing. -/
@@ -34,7 +37,7 @@ theorem integerMean_mono (X : ℕ) (f g : ℕ → ℝ)
   unfold integerMean
   exact mul_le_mul_of_nonneg_left (Finset.sum_le_sum h) (by positivity)
 
-/-- One Mazur-adapted density statement for every positive orbit-minimum basin.
+/-- Strong density statement for every positive orbit-minimum basin.
 The target `a` is required to be fixed by `orbitMinimum`, so the mass below is
 the actual basin of one orbit-minimum component. -/
 def MazurMinimumBasinDensity : Prop :=
@@ -42,7 +45,7 @@ def MazurMinimumBasinDensity : Prop :=
     ∃ δ : ℝ, 0 < δ ∧ ∃ X₀ : ℕ,
       ∀ X : ℕ, X₀ ≤ X → δ ≤ integerMinimumMass X a
 
-/-- The single minimum-basin theorem supplies positive density of the good
+/-- The strong minimum-basin theorem supplies positive density of the good
 basin `orbitMinimum = 1`. -/
 theorem mazurGoodDensityGap_of_minimumBasin
     (hMazur : MazurMinimumBasinDensity) :
@@ -58,8 +61,8 @@ theorem mazurGoodDensityGap_of_minimumBasin
   simpa [integerGoodMass, integerMinimumMass,
     goodMinimumIndicator] using hmass
 
-/-- The same minimum-basin theorem supplies the eventual bad-density gap from
-any hypothetical counterexample. -/
+/-- The same strong minimum-basin theorem supplies the eventual bad-density gap
+from any hypothetical counterexample. -/
 theorem mazurBadDensityGap_of_minimumBasin
     (hMazur : MazurMinimumBasinDensity) :
     MazurBadDensityGap := by
@@ -97,7 +100,7 @@ theorem mazurBadDensityGap_of_minimumBasin
         · simp [hma, badMinimumIndicator, hmOne]
         · simp [hma, badMinimumIndicator, hmOne]
 
-/-- Single-provider direct pair-defect H2 closure. -/
+/-- Strong-provider direct pair-defect H2 closure. -/
 theorem AHVRPNT_MAZUR_MINIMUM_BASIN_COLLATZ_PAIR_DEFECT_H2_CLOSURE
     (hMazur : MazurMinimumBasinDensity)
     (hVariance : FixedWindowVarianceRate)
@@ -108,7 +111,7 @@ theorem AHVRPNT_MAZUR_MINIMUM_BASIN_COLLATZ_PAIR_DEFECT_H2_CLOSURE
     (mazurBadDensityGap_of_minimumBasin hMazur)
     hVariance hH2
 
-/-- Single-provider exact equivalence between Collatz and vanishing prime-pair
+/-- Strong-provider exact equivalence between Collatz and vanishing prime-pair
 mismatch. -/
 theorem AHVRPNT_MAZUR_MINIMUM_BASIN_COLLATZ_IFF_PAIR_DEFECT_ZERO
     (hMazur : MazurMinimumBasinDensity)
@@ -119,7 +122,7 @@ theorem AHVRPNT_MAZUR_MINIMUM_BASIN_COLLATZ_IFF_PAIR_DEFECT_ZERO
     (mazurBadDensityGap_of_minimumBasin hMazur)
     hVariance
 
-/-- Single-provider exact equivalence between Collatz and prime-pair purity. -/
+/-- Strong-provider exact equivalence between Collatz and prime-pair purity. -/
 theorem AHVRPNT_MAZUR_MINIMUM_BASIN_COLLATZ_IFF_PAIR_PURITY
     (hMazur : MazurMinimumBasinDensity)
     (hVariance : FixedWindowVarianceRate) :
