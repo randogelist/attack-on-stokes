@@ -1,0 +1,9 @@
+import MasterPackage.SpecialisationAtlasV2
+
+set_option autoImplicit false
+
+#check MasterPackage.SpecialisationAtlasV2.SPECIALISATION_SHARP_AHVRPNT
+#check MasterPackage.SpecialisationAtlasV2.MASTER_ONE_POINT_TO_SPECIALISATION_SHARP_AHVRPNT
+#check MasterPackage.SpecialisationAtlasV2.SPECIALISATION_SHARP_AHVRPNT_IFF_CHALLENGER_AHVRPNT
+
+#print axioms MasterPackage.SpecialisationAtlasV2.MASTER_ONE_POINT_TO_SPECIALISATION_SHARP_AHVRPNT

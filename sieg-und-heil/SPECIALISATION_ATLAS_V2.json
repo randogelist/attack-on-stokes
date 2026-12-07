@@ -1,0 +1,10 @@
+{
+  "schema": "sieg-und-heil-specialisation-atlas-v2",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "new_specialization": "SPECIALISATION_SHARP_AHVRPNT",
+  "chain": "MASTER_ONE_POINT -> SPECIALISATION_SHARP_AHVRPNT <-> CHALLENGER_AHVRPNT",
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}
