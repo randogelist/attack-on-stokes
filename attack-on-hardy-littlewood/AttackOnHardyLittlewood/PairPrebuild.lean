@@ -24,7 +24,7 @@ def pairPrebuildStatements : PairStatements where
   renormalizedRamanujanGram := True
 
 /-- Every bridge in the abstract pair spine, instantiated by tautologies. -/
-def pairPrebuildSpine : PairBridgeSpine pairPrebuildStatements where
+theorem pairPrebuildSpine : PairBridgeSpine pairPrebuildStatements where
   logDerivativeReceiver := by
     intro _ _
     intro _
