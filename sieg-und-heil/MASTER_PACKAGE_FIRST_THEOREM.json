@@ -1,0 +1,108 @@
+{
+  "schema": "master-package-published-mirror-v1",
+  "classification": "B_TIER_SOFT_A_TIERABLE_CANDIDATE_SOURCE_PREPARED_UNVERIFIED",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "prepared_from": "4553f4bc29448c0145c8aa386b64e6c193eda52e",
+  "provider_observation": {
+    "repository": "randogelist/workflows-paradise",
+    "revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "patch_note": "NOTE-0051",
+    "pin_adopted": false
+  },
+  "package": "master-package",
+  "lake_target": "MasterPackage",
+  "capstone": "MasterPackage.REGISTERED_AX_MASTER_PACKAGE_DEFEATS_CHALLENGERS",
+  "master_formulations": [
+    "MASTER_FORMULATION_AHVR",
+    "MASTER_FORMULATION_GP",
+    "MASTER_FORMULATION_HVR",
+    "MASTER_FORMULATION_BKQR",
+    "MASTER_FORMULATION_HERGLOTZ"
+  ],
+  "ax_inputs": [
+    "AX_QQRH",
+    "AX_HVR_BERNSTEIN",
+    "AX_HVR_RESOLVENT",
+    "AX_PRINCIPAL_AHVR",
+    "AX_PRINCIPAL_AHVRPNT",
+    "AX_HXY",
+    "AX_CAYLEY_CLOSURE",
+    "AX_CAYLEY_STRUCTURAL",
+    "AX_DIRICHLET_GRH_IDENTITIES",
+    "AX_DEDEKIND_RH"
+  ],
+  "wx_layers": [
+    "WX_AX_TO_MASTER_AHVR",
+    "SpecialisationWorkInputs.WX_*",
+    "ChallengerWorkInputs.WX_*"
+  ],
+  "challengers": [
+    "CHALLENGER_UNIVERSAL_RH",
+    "CHALLENGER_AHVRPNT",
+    "CHALLENGER_DICKSON",
+    "CHALLENGER_HARDY_LITTLEWOOD",
+    "CHALLENGER_TWIN_PRIME",
+    "CHALLENGER_STRONG_GOLDBACH"
+  ],
+  "literal_existing_challenger_predicates": [
+    "LanglandsAssembly.UNIVERSAL_RH_PLUS",
+    "LanglandsAssembly.AHVRPNTSharpCutoff.AHVRPNT_UNCONDITIONAL",
+    "MasterPackage.ChallengerDefinitions.FiniteAffineSystem.DicksonConjecture",
+    "MasterPackage.ChallengerDefinitions.ShiftPattern.HardyLittlewoodFixedShiftConjecture",
+    "AttackOnTPC.TwinPrimeConjecture",
+    "GoldbachConjecture.FiniteCore.StrongGoldbach"
+  ],
+  "pending_literalization": [],
+  "evidence_boundary": {
+    "assistant_local_lean_used": false,
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "published_binary": "NONE",
+    "challenger_proved_unconditionally": false,
+    "mirror_publication": "SOURCE_ONLY"
+  },
+  "internal_quantitative_affine_sector": "MasterPackage.ChallengerDefinitions.FiniteAffineSystem.AffineHardyLittlewoodConjecture",
+  "reduced_capstone": "MasterPackage.REGISTERED_AX_REDUCED_MASTER_PACKAGE_DEFEATS_CHALLENGERS",
+  "proved_specialisation_reductions": [
+    "AFFINE_HARDY_LITTLEWOOD_TO_FIXED_SHIFT",
+    "FIXED_SHIFT_TO_PRIME_PAIR_SECTOR",
+    "PRIME_PAIR_SECTOR_TO_TWIN_PAIR",
+    "GOLDBACH_REFLECTION_TO_EVENTUAL_STRONG_GOLDBACH"
+  ],
+  "reduced_wx_challenger_bridges": [
+    "WX_ZERO_LINE_TO_UNIVERSAL_RH",
+    "WX_ONE_POINT_TO_AHVRPNT",
+    "WX_AFFINE_HARDY_LITTLEWOOD_TO_DICKSON",
+    "WX_TWIN_WEIGHTED_TO_TPC",
+    "WX_EVENTUAL_TO_STRONG_GOLDBACH"
+  ],
+  "challenger_theorem_capstone": "MasterPackage.REGISTERED_AX_CHALLENGER_THEOREM_PACKAGE",
+  "theoremic_challenger_exits": [
+    "AFFINE_TAIL_PRIME_COUNT_POSITIVE_TO_DICKSON",
+    "AFFINE_HARDY_LITTLEWOOD_TO_FIXED_SHIFT",
+    "TWIN_GP_TAIL_TO_TPC",
+    "GOLDBACH_ALL_RANGE_WEIGHTED_POSITIVE_TO_STRONG_GOLDBACH"
+  ],
+  "remaining_challenger_side_wx": [],
+  "full_theoremic_challenger_capstone": "MasterPackage.REGISTERED_AX_FULL_THEOREMIC_CHALLENGER_PACKAGE",
+  "spectral_theoremic_exits": [
+    "SpectralSpecialisations.ZERO_LINE_TO_UNIVERSAL_RH",
+    "SpectralSpecialisations.ONE_POINT_TO_SHARP_AHVRPNT"
+  ],
+  "remaining_wx_scope": "concrete AHVR correlation completion plus five-formulation equivalence atlas",
+  "canonical_capstone": "MasterPackage.REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS",
+  "canonical_wx_inputs": [
+    "WX_MASTER_AHVR : AHVRMasterFormulation U REGISTERED_AX_INPUTS",
+    "WX_MASTER_EQUIVALENCE_ATLAS : MasterEquivalenceAtlas (REGISTERED_FORMULATIONS U gp hvr bkqr herglotz)"
+  ],
+  "challenger_is_ax_or_wx_input": false,
+  "static_repairs": [
+    "moved AHVR_MASTER_FORMULATION_DEFEATS_CHALLENGERS after CHALLENGERS declaration",
+    "normalized affineTailPrimePatternCount helper name"
+  ],
+  "publication_folder": "sieg-und-heil",
+  "mirrors_package": "master-package",
+  "mirror_source_commit": "a6a68fbd2f57aafc42383a1cc455036f4e923fd4"
+}

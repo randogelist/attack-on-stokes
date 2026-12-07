@@ -1,0 +1,19 @@
+name = "MasterPackage"
+version = "0.1.0"
+defaultTargets = ["MasterPackage"]
+fixedToolchain = true
+
+[[require]]
+name = "LanglandsAssembly"
+path = "../langlands-assembly"
+
+[[require]]
+name = "AttackOnTPC"
+path = "../attack-on-tpc"
+
+[[require]]
+name = "GoldbachConjecture"
+path = "../Goldbach_conjecture"
+
+[[lean_lib]]
+name = "MasterPackage"
