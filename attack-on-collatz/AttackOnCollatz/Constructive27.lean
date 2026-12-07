@@ -6,10 +6,16 @@ import FrontierSuper.Constructive27
 
 This module integrates the separately checked `FrontierSuper` first-return
 spine with the root `AttackOnCollatz.step` and `AttackOnCollatz.iterate`
-definitions.  The primary total-variation target remains unchanged.
+definitions. The primary total-variation target remains unchanged.
 
-The theorem remains conditional on the two published `20 mod 27` capture
-clauses and on one valid finite first-return residue certificate.
+Two certificate interfaces are exposed:
+
+* the original residue-only rank table;
+* a stronger state-dependent affine potential, which permits unboundedly many
+  section returns provided the natural-valued potential decreases.
+
+Both theorem families remain conditional on the explicit `20 mod 27` capture
+inputs and on a valid certificate.
 -/
 
 set_option autoImplicit false
@@ -79,6 +85,9 @@ abbrev FirstReturn27 (m n : ℕ) : Prop :=
 abbrev FiniteReturnCertificate27 :=
   FrontierSuper.FiniteReturnCertificate27
 
+abbrev AffineReturnCertificate27 :=
+  FrontierSuper.AffineReturnCertificate27
+
 /-- Direct root-package endpoint from bad-orbit capture and a finite residue
 certificate. -/
 theorem FINITE_RETURN_CERTIFICATE_27_IMPLIES_COLLATZ
@@ -90,9 +99,7 @@ theorem FINITE_RETURN_CERTIFICATE_27_IMPLIES_COLLATZ
     (FrontierSuper.FINITE_RETURN_CERTIFICATE_27_IMPLIES_SHORTCUT_COLLATZ
       hCapture C hvalid)
 
-/-- Integrated constructive front door: the two Monks-style capture clauses
-plus one valid finite first-return certificate imply the root Collatz
-conjecture. -/
+/-- Integrated residue-only front door. -/
 theorem MONKS_AND_FINITE_RETURN_CERTIFICATE_27_IMPLIES_COLLATZ
     (hdiv : DivergentOrbitHitsTwentyModTwentySeven)
     (hcycle : NontrivialCycleHitsTwentyModTwentySeven)
@@ -101,6 +108,30 @@ theorem MONKS_AND_FINITE_RETURN_CERTIFICATE_27_IMPLIES_COLLATZ
     CollatzConjecture :=
   collatzConjecture_of_frontierShortcutCollatz
     (FrontierSuper.MONKS_AND_FINITE_RETURN_CERTIFICATE_27_IMPLIES_SHORTCUT_COLLATZ
+      hdiv hcycle C hvalid)
+
+/-- Direct root-package endpoint from bad-orbit capture and a finite affine
+return certificate. -/
+theorem AFFINE_RETURN_CERTIFICATE_27_IMPLIES_COLLATZ
+    (hCapture : BadOrbitHitsTwentyModTwentySeven)
+    (C : AffineReturnCertificate27)
+    (hvalid : FrontierSuper.AffineReturnCertificate27.Valid C) :
+    CollatzConjecture :=
+  collatzConjecture_of_frontierShortcutCollatz
+    (FrontierSuper.AFFINE_RETURN_CERTIFICATE_27_IMPLIES_SHORTCUT_COLLATZ
+      hCapture C hvalid)
+
+/-- Stronger integrated constructive front door: the two Monks-style capture
+clauses plus one valid state-dependent affine first-return certificate imply
+the root Collatz conjecture. -/
+theorem MONKS_AND_AFFINE_RETURN_CERTIFICATE_27_IMPLIES_COLLATZ
+    (hdiv : DivergentOrbitHitsTwentyModTwentySeven)
+    (hcycle : NontrivialCycleHitsTwentyModTwentySeven)
+    (C : AffineReturnCertificate27)
+    (hvalid : FrontierSuper.AffineReturnCertificate27.Valid C) :
+    CollatzConjecture :=
+  collatzConjecture_of_frontierShortcutCollatz
+    (FrontierSuper.MONKS_AND_AFFINE_RETURN_CERTIFICATE_27_IMPLIES_SHORTCUT_COLLATZ
       hdiv hcycle C hvalid)
 
 end AttackOnCollatz
