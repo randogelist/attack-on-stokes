@@ -28,65 +28,81 @@ Start with:
 1. [Project goal](PROJECT_GOAL.txt)
 2. [A-Tierable axiom and strong-identity register](A-TIERABLE-AXIOMS.md)
 3. [A-Tier navigation and evidence boundaries](A_TIER/README.md)
-4. [Current minimal MasterPackage frontier V12](A_TIER/MASTERPACKAGE_MINIMAL_AX_FRONTIER_V12.md)
-5. [Machine-readable axiom and identity atlas](A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json)
-6. [Initial strong theorem-root index](A_TIER/STRONG_IDENTITY_ROOTS.json)
-7. [Extended theorem-root index V2](A_TIER/EXTENDED_IDENTITY_ROOTS_V2.json)
-8. [Universal–Grand–Dedekind axiom addendum](A_TIER/UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md)
-9. [Grand-RH and PLSI analytic identity atlas](A_TIER/GRAND_RH_PLSI_IDENTITIES.md)
-10. [NSE, QFB, and computability identity atlas](A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md)
-11. [Arithmetic and certificate identity atlas](A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md)
-12. [Yang–Mills transfer identity atlas](A_TIER/YANG_MILLS_TRANSFER_IDENTITIES.md)
-13. [Axiom-elimination roadmap](A_TIER/AXIOM_ELIMINATION_ROADMAP.md)
-14. [Dependency graphs](A_TIER/DEPENDENCY_GRAPH.md)
-15. [Prepared audit-target manifest](A_TIER/GLOBAL_AUDIT_TARGETS.json)
-16. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
-17. [Mathematical specification](docs/QUANTUM_EXCLUSION.md)
-18. [QUANTUM_EXCLUSION endpoints](endpoints/QUANTUM_EXCLUSION.md) and [machine register](endpoints/QUANTUM_EXCLUSION.json)
-19. [MMSM endpoints](endpoints/MMSM_ENDPOINTS.md) and [machine register](endpoints/MMSM_ENDPOINTS.json)
+4. [Current sampled-Herglotz MasterPackage frontier V13](A_TIER/MASTERPACKAGE_CURRENT_FRONTIER_V13.md)
+5. [V12 six-sector predecessor](A_TIER/MASTERPACKAGE_MINIMAL_AX_FRONTIER_V12.md)
+6. [Machine-readable axiom and identity atlas](A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json)
+7. [Initial strong theorem-root index](A_TIER/STRONG_IDENTITY_ROOTS.json)
+8. [Extended theorem roots V2](A_TIER/EXTENDED_IDENTITY_ROOTS_V2.json)
+9. [V12 MasterPackage delta](A_TIER/EXTENDED_IDENTITY_ROOTS_V3.json)
+10. [Current V13 MasterPackage delta](A_TIER/EXTENDED_IDENTITY_ROOTS_V4.json)
+11. [Universal–Grand–Dedekind axiom addendum](A_TIER/UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md)
+12. [Grand-RH and PLSI analytic identity atlas](A_TIER/GRAND_RH_PLSI_IDENTITIES.md)
+13. [NSE, QFB, and computability identity atlas](A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md)
+14. [Arithmetic and certificate identity atlas](A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md)
+15. [Yang–Mills transfer identity atlas](A_TIER/YANG_MILLS_TRANSFER_IDENTITIES.md)
+16. [Axiom-elimination roadmap](A_TIER/AXIOM_ELIMINATION_ROADMAP.md)
+17. [Dependency graphs](A_TIER/DEPENDENCY_GRAPH.md)
+18. [Prepared audit-target manifest](A_TIER/GLOBAL_AUDIT_TARGETS.json)
+19. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
+20. [Mathematical specification](docs/QUANTUM_EXCLUSION.md)
+21. [QUANTUM_EXCLUSION endpoints](endpoints/QUANTUM_EXCLUSION.md) and [machine register](endpoints/QUANTUM_EXCLUSION.json)
+22. [MMSM endpoints](endpoints/MMSM_ENDPOINTS.md) and [machine register](endpoints/MMSM_ENDPOINTS.json)
 
 ## Current MasterPackage dependency surface
 
 The canonical ten-field AX batch remains a project-wide registry. It is not the
 minimal carrier of the current MasterPackage capstone.
 
-The sharp V12 core is:
+The sharp V13 core is:
 
 ```text
 arbitrary structural-Cayley carrier
 + six concrete sector obligations
 + AHVR/GP pointwise equivalence
 + GP/HVR exact coordinate identification
-+ BKQR/Herglotz pointwise equivalence
-------------------------------------------------
++ BKQR/Herglotz exact marked-coordinate sampling
++ one-way BKQR -> Herglotz analytic reconstruction
+--------------------------------------------------
 minimal five-formulation MASTER_PACKAGE
 + all six Challengers.
 ```
 
-The registered V12 wrapper fixes only the structural Cayley endpoint. Principal
+The registered V13 wrapper fixes only the structural Cayley endpoint. Principal
 AHVRPNT and HVR Bernstein are optional routes for constructing the one-point
 and twin sector fields; they are not capstone dependencies.
+
+The final representation rib is no longer one opaque `iff` input. Exact
+sampling identifies the two BKQR towers with real parts of the Herglotz profile
+at disjoint integer coordinates. Herglotz-to-BKQR then follows theoremically by
+evaluation and continuity of real parts. Only the reverse analytic direction
+
+```text
+BKQR -> Herglotz
+```
+
+remains a global reconstruction provider.
 
 Named roots:
 
 ```lean
-MasterPackage.PublicFrontdoorV12
-  .MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12
+MasterPackage.PublicFrontdoorV13
+  .MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V13
 
-MasterPackage.PublicFrontdoorV12
-  .ENDPOINT_PARAMETRIC_CLOSURE_FACTORS_THROUGH_V12
+MasterPackage.PublicFrontdoorV13
+  .REGISTERED_MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V13
 
-MasterPackage.PublicFrontdoorV12
-  .REGISTERED_MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12.
+MasterPackage.BKQRHerglotzSamplingRib
+  .HERGLOTZ_AT_TO_BKQR_AT_OF_SAMPLING
+
+MasterPackage.FrontierV5.MASTER_FRONTIER_V5_CLOSES_V13.
 ```
 
-The V12 register records `native_work_check = NOT_SUBMITTED` for the current
-source target. Earlier V10 and Frontier V3 requests remain source-bound and
-terminally `UNKNOWN`.
+V12 remains the valid six-sector and AX-carrier reduction beneath V13. V13
+refines only the final BKQR/Herglotz representation edge.
 
 ## Identity-register architecture
 
-The registers now separate:
+The registers separate:
 
 ```text
 visible project axioms and external theorem stubs;
@@ -133,19 +149,21 @@ Yang–Mills construction or settle the mass-gap problem.
 
 ## Evidence and audit targets
 
-Prepared or existing focused dependency targets include:
+Prepared or existing dependency surfaces include:
 
 ```text
-+MasterPackage.CurrentTopDownAuditV12:leanArts
+MasterPackage sampled-Herglotz top-down audit V13
 +MasterPackage.ATierableGlobalAudit:leanArts
 +BTierLeanTreeMirror.ATierableGlobalAudit:leanArts
 +LanglandsAssembly.GrandRHArithmeticSkeletonAudit:leanArts
 +LanglandsAssembly.PLSIAxiomaticMaster:leanArts
 ```
 
-No current worker result is claimed for V12 or the new documentation batch.
-Historical receipts for Grand-RH, PLSI, prime-root, Collatz submodules, and
-other packages remain attached only to their exact source commits and targets.
+Source inclusion and `#print axioms` commands are not native evidence. No
+request-bound finished V13 result is claimed. Historical V10 and Frontier V3
+requests remain `SUBMITTED / UNKNOWN`; historical Grand-RH, PLSI, prime-root,
+and Collatz receipts remain attached only to their exact source commits and
+targets.
 
 The existing package entry point imports both root anchors:
 
