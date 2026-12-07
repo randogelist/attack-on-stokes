@@ -9,7 +9,7 @@ This module separates the remaining constructive work into two parts:
 2. an explicit coverage theorem saying that every genuine first return induces
    one of the listed state edges.
 
-The Boolean edge checker is fully discharged here.  The coverage theorem and
+The Boolean edge checker is fully discharged here. The coverage theorem and
 the published bad-orbit capture theorem remain visible inputs.
 -/
 
@@ -17,7 +17,7 @@ set_option autoImplicit false
 
 namespace FrontierSuper
 
-/-- Check every directed edge against a natural-valued state rank.  An edge
+/-- Check every directed edge against a natural-valued state rank. An edge
 `(target, source)` is accepted exactly when the target rank is smaller. -/
 def checkRankEdges {k : ℕ} (rank : Fin k → ℕ) :
     List (Fin k × Fin k) → Bool
@@ -26,17 +26,18 @@ def checkRankEdges {k : ℕ} (rank : Fin k → ℕ) :
       decide (rank edge.1 < rank edge.2) && checkRankEdges rank edges
 
 /-- Soundness of the finite Boolean edge check. -/
-theorem checkRankEdges_sound {k : ℕ} (rank : Fin k → ℕ)
-    (edges : List (Fin k × Fin k))
-    (hcheck : checkRankEdges rank edges = true) :
-    ∀ edge ∈ edges, rank edge.1 < rank edge.2 := by
+theorem checkRankEdges_sound {k : ℕ} (rank : Fin k → ℕ) :
+    ∀ edges : List (Fin k × Fin k),
+      checkRankEdges rank edges = true →
+      ∀ edge ∈ edges, rank edge.1 < rank edge.2 := by
+  intro edges
   induction edges with
   | nil =>
-      intro edge hedge
+      intro _ edge hedge
       simp at hedge
   | cons head tail ih =>
+      intro hcheck edge hedge
       simp only [checkRankEdges, Bool.and_eq_true] at hcheck
-      intro edge hedge
       simp only [List.mem_cons] at hedge
       rcases hedge with rfl | hedge
       · exact of_decide_eq_true hcheck.1
