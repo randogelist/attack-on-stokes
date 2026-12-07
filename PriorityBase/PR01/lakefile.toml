@@ -4,23 +4,17 @@ fixedToolchain = true
 builtinLint = false
 weakLeanArgs = ["-Dlinter.all=false", "-Dlinter.extra=false"]
 
-[[require]]
-name = "mathlib"
-scope = "leanprover-community"
-git = "https://github.com/leanprover-community/mathlib4"
-rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
-
 [[lean_lib]]
 name = "NativeEmperor"
 srcDir = "../../LeanCutout/Library/Modified-NSE-4330-v2/file_000000005dd881f4a0f1e42ed9fb77e0-v1/src"
 roots = []
-globs = ["AnalyticalEmporerIdentity","Emperor.Classification","Emperor.Completeness","Emperor.EuclideanMoments","Emperor.Forward","Emperor.FourierEquiv","Emperor.Frechet","Emperor.Homeo","Emperor.Index","Emperor.Inverse","Emperor.JetEquiv","Emperor.Linear","Emperor.LocallyConvex","Emperor.MomentTopology","Emperor.Series","Emperor.Topology","Emperor.Weight"]
+globs = ["AnalyticalEmporerIdentity","Emperor.Classification","Emperor.Completeness","Emperor.EuclideanMoments","Emperor.Forward","Emperor.FourierEquiv","Emperor.Frechet","Emperor.Homeo","Emperor.Inverse","Emperor.JetEquiv","Emperor.Linear","Emperor.LocallyConvex","Emperor.MomentTopology","Emperor.Series","Emperor.Topology","Emperor.Weight"]
 
 [[lean_lib]]
 name = "NativeMaterial"
 srcDir = "../../LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor"
 roots = []
-globs = ["SingularClosure.Admission","SingularClosure.Contracts","SingularClosure.CoordinateAverage","SingularClosure.CoordinateAverageCalculus","SingularClosure.CoordinateAverageOrthogonal","SingularClosure.EnstrophyAbsorption","SingularClosure.EnstrophyInequality","SingularClosure.FiniteHessian","SingularClosure.FiniteParseval","SingularClosure.FourierDecay","SingularClosure.FourierIntegral","SingularClosure.FourierPressure","SingularClosure.FourierSeriesCalculus","SingularClosure.Galerkin","SingularClosure.GalerkinAlgebra","SingularClosure.GalerkinEnergy","SingularClosure.GalerkinEnergyIntegral","SingularClosure.GalerkinExistence","SingularClosure.GalerkinReality","SingularClosure.GalerkinTimeDerivative","SingularClosure.HilbertChannels","SingularClosure.InitialCutoffBounds","SingularClosure.InitialFourier","SingularClosure.LatticeSobolevSummability","SingularClosure.LerayL2Contraction","SingularClosure.LerayPressure","SingularClosure.PeriodicCover","SingularClosure.PeriodicFourierInjective","SingularClosure.PeriodicFourierRealization","SingularClosure.PeriodicNonlinear","SingularClosure.PeriodicSobolev","SingularClosure.PhysicalBilinear","SingularClosure.PhysicalChannels","SingularClosure.PhysicalEnergy","SingularClosure.PhysicalEnstrophy","SingularClosure.PhysicalParseval","SingularClosure.PhysicalProjection","SingularClosure.SixChannels","SingularClosure.SmoothDatumSobolev","SingularClosure.SmoothEvaluation","SingularClosure.SmoothFourierLaplacian","SingularClosure.SmoothSixChannels","SingularClosure.SmoothSixEnstrophy","SingularClosure.SmoothSixOrthogonal","SingularClosure.SmoothSixProjectionAlgebra","SingularClosure.SobolevLimitBounds","SingularClosure.SobolevSmoothRealization","SingularClosure.SobolevTrajectoryCalculus","SingularClosure.TorusGalerkinSobolev","SingularClosure.TorusSobolev"]
+globs = ["SingularClosure.Admission","SingularClosure.CoordinateAverage","SingularClosure.CoordinateAverageCalculus","SingularClosure.CoordinateAverageOrthogonal","SingularClosure.EnstrophyAbsorption","SingularClosure.EnstrophyInequality","SingularClosure.FiniteHessian","SingularClosure.FiniteParseval","SingularClosure.FourierDecay","SingularClosure.FourierIntegral","SingularClosure.FourierPressure","SingularClosure.FourierSeriesCalculus","SingularClosure.Galerkin","SingularClosure.GalerkinAlgebra","SingularClosure.GalerkinEnergy","SingularClosure.GalerkinEnergyIntegral","SingularClosure.GalerkinExistence","SingularClosure.GalerkinReality","SingularClosure.GalerkinTimeDerivative","SingularClosure.HilbertChannels","SingularClosure.InitialCutoffBounds","SingularClosure.InitialFourier","SingularClosure.LatticeSobolevSummability","SingularClosure.LerayL2Contraction","SingularClosure.LerayPressure","SingularClosure.PeriodicCover","SingularClosure.PeriodicFourierInjective","SingularClosure.PeriodicFourierRealization","SingularClosure.PeriodicNonlinear","SingularClosure.PeriodicSobolev","SingularClosure.PhysicalBilinear","SingularClosure.PhysicalChannels","SingularClosure.PhysicalEnergy","SingularClosure.PhysicalEnstrophy","SingularClosure.PhysicalParseval","SingularClosure.PhysicalProjection","SingularClosure.SmoothDatumSobolev","SingularClosure.SmoothEvaluation","SingularClosure.SmoothFourierLaplacian","SingularClosure.SmoothSixChannels","SingularClosure.SmoothSixEnstrophy","SingularClosure.SmoothSixOrthogonal","SingularClosure.SmoothSixProjectionAlgebra","SingularClosure.SobolevLimitBounds","SingularClosure.SobolevSmoothRealization","SingularClosure.SobolevTrajectoryCalculus","SingularClosure.TorusGalerkinSobolev","SingularClosure.TorusSobolev"]
 
 [[lean_lib]]
 name = "NativePoincare"
@@ -32,3 +26,57 @@ globs = ["SingularClosure.PeriodicPoincare"]
 name = "PriorityBase"
 roots = []
 globs = ["PriorityBase.PR01"]
+
+[[lean_lib]]
+name = "NativeEmperorIndex"
+srcDir = "NativeImports"
+roots = []
+globs = ["Emperor.Index"]
+
+[[lean_lib]]
+name = "NativeMaterialImports"
+srcDir = "../../LeanCutout/CompilePackets/Spine/Local/NativeImports"
+roots = []
+globs = ["SingularClosure.Contracts", "SingularClosure.SixChannels"]
+
+[[lean_lib]]
+name = "Mathlib"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["Mathlib.+"]
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "Aesop"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "Batteries"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["Batteries.+"]
+leanOptions = { linter.missingDocs = true }
+
+[[lean_lib]]
+name = "ImportGraph"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["ImportGraph.+"]
+
+[[lean_lib]]
+name = "LeanSearchClient"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "Plausible"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "ProofWidgets"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["ProofWidgets.+"]
+
+[[lean_lib]]
+name = "Qq"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"

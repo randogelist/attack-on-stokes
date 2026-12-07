@@ -55,10 +55,8 @@ PLSI alone is compatible with off-critical zeros.
     toolchain: leanprover/lean4:v4.33.0
     mathlib: db584cd6d46c92f209a44c0f1c829460d327499d
 
-The foundation is copied from the Langlands assembly (its exact dependency
-lock is retained, changing only the package name). No remote topic branch
-or existing package is modified. No local Lean, Lake, kernel audit or
-explicit hashing is performed. A native work check requires a fresh
-immutable request in private randogelist/test/main with an explicitly
-assigned native E worker. Publication of source alone is not submission,
-a work pass, final certification, database admission or binary publication.
+The build uses the repository-owned source provider at
+`LeanCutout/NativeMathlib/MMSMFoundation`. The
+[static import closure](LOCAL_IMPORT_CLOSURE.json) records the source revisions
+and compile-time assets. The exact native worker build and cache receipt are
+pending.
