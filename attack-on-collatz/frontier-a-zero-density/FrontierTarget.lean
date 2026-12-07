@@ -127,12 +127,12 @@ theorem ALTERNATING_MAX_ONE (N : ℕ) :
 
 /-- Separate favorable cutoffs for separate coordinates are insufficient.
 This is an abstract two-coordinate example, not an arithmetic Collatz model. -/
-theorem SEPARATE_COFINAL_ZERO_DOES_NOT_GIVE_COMMON_SMALLNESS :
+theorem SEPARATE_COFINALLY_ZERO_DOES_NOT_GIVE_COMMON_SMALLNESS :
     ¬ (∀ ε : ℝ, 0 < ε → ∀ N₀ : ℕ,
       ∃ N : ℕ, N₀ ≤ N ∧ max (leftSpike N) (rightSpike N) < ε) := by
   intro h
   rcases h (1 / 2) (by norm_num) 0 with ⟨N, _hN, hSmall⟩
-  rw [ALTENATED_MAX_ONE] at hSmall
+  rw [ALTERNATING_MAX_ONE] at hSmall
   norm_num at hSmall
 
 end CollatzHardFrontier
