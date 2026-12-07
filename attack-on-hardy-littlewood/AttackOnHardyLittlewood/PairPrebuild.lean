@@ -1,4 +1,4 @@
-import AttackOnHardyLittlewood.PairFrontier
+import AttackOnHardyLittlewood.ConditionalClosure
 
 /-!
 # Closed prebuild model for the fixed-gap Hardy--Littlewood spine
@@ -61,6 +61,13 @@ theorem pairPrebuildSpine : PairBridgeSpine pairPrebuildStatements where
     · intro _ _
       trivial
 
+/-- Closed named inputs, including `WX_PAIR_BRIDGE_SPINE`. -/
+theorem pairPrebuildConditionalClosureInputs :
+    PairConditionalClosureInputs pairPrebuildStatements where
+  AX_RH := True.intro
+  WX_PAIR_LOGDERIV_GRAM := True.intro
+  WX_PAIR_BRIDGE_SPINE := pairPrebuildSpine
+
 /-- Closed five-component realization of the WX logarithmic-derivative frontier. -/
 def pairPrebuildComponents :
     PairLogDerivativeComponents pairPrebuildStatements where
@@ -101,11 +108,16 @@ def pairPrebuildAHVRComponentInterface :
     intro _ _
     exact pairPrebuildComponents
 
+/-- The fully named conditional formal closure is instantiated. -/
+theorem PAIR_PREBUILD_CONDITIONAL_FORMAL_CLOSURE :
+    PairStatements.AllPrimePairs pairPrebuildStatements :=
+  HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE
+    pairPrebuildStatements pairPrebuildConditionalClosureInputs
+
 /-- Canonical AX/WX direct receiver is fully instantiated. -/
 theorem PAIR_PREBUILD_AX_WX_DIRECT_RECEIVER :
     PairStatements.AllPrimePairs pairPrebuildStatements :=
-  AX_RH_WX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
-    pairPrebuildStatements pairPrebuildSpine pairPrebuildAXWXInputs
+  PAIR_PREBUILD_CONDITIONAL_FORMAL_CLOSURE
 
 /-- Backward-compatible direct receiver name. -/
 theorem PAIR_PREBUILD_DIRECT_RECEIVER :
