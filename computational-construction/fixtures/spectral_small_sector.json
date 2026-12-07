@@ -1,0 +1,34 @@
+{
+  "variant": "SPECTRAL_SOLENOIDAL_V1",
+  "N": 0,
+  "R": 1,
+  "nodes": [
+    {
+      "kind": "tube",
+      "radius": "1/140",
+      "blocks": [
+        {
+          "V": 0,
+          "E": "1/120",
+          "r": 0,
+          "knots": [
+            [
+              0,
+              []
+            ],
+            [
+              8,
+              []
+            ]
+          ],
+          "spectral": {
+            "method": "schur",
+            "theta": "1/2",
+            "lambda": "-1/2",
+            "cutoff": 1
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "frontknob-linearized-spectral-stability-v1",
+  "target": "FRONTKNOB_LINEARIZED_SPECTRAL_STABILITY",
+  "variant": "SPECTRAL_SOLENOIDAL_V1",
+  "branch": "main",
+  "tier": "B-Tier",
+  "status": "paper_derivation_and_unexecuted_source",
+  "frozen_project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "scope": "angular T^3, viscosity 1, H^3 energy metric, H^4 compact sectors; finite rational reference, 0<theta<1",
+  "source": "computational-construction/frontknob_spectral_t3.py",
+  "specification": "docs/FRONTKNOB_LINEARIZED_SPECTRAL_STABILITY.txt",
+  "tests": "computational-construction/test_frontknob_spectral_t3.py",
+  "fixture": "computational-construction/fixtures/spectral_small_sector.json",
+  "contracts": {
+    "commutator": "B is rational l1 upper enclosure of sum |ell|(1+|ell|)^2(4+|ell|)|v_hat(ell)|; symmetric convection norm <= B",
+    "tail": "t_N=B-(1-theta)(N+1)^2",
+    "uniform": "lambda>t_N and (lambda-B^2/(lambda-t_N))G_L-S_LL PSD",
+    "schur": "lambda>t_N and lambda G_L-S_LL-S_LH G_H^-1 S_HL/(lambda-t_N) PSD; finite exact boundary shell N<|k|_infty<=N+M",
+    "enclosure": "alpha_N<=s<=alpha_N+B^2/(alpha_N-t_N); when D_N=(1-theta)((N+1)^2-1)-2B>0 error<=B^2/D_N",
+    "nonlinear": "verified c_spec=lambda+theta*c(104E/theta); min with old baseline; strict scalar barrier and full residual",
+    "completeness": "inherited from dissipative variant via optional spectral fields and new tag; exact native analytical providers remain open"
+  },
+  "controls": {
+    "count": 6,
+    "executed": false,
+    "rate_example": "v=(0,cos(x1)/100,0), theta=1/2,E=1/1000, c_spec=-87/125; baseline positive; rate-only",
+    "fixture": "m=1/100, zero reference, spectral Schur lambda=-1/2, theta=1/2, N=1, outgoing=3/868"
+  },
+  "nonclaims": [
+    "no executed tests or checker receipts",
+    "no runtime or measured speedup",
+    "no optimized eigenvalue solver or spectral generator integration",
+    "no universal termination, singularity or independence theorem",
+    "no native Lean proof",
+    "old variants unchanged"
+  ],
+  "evidence": {
+    "source_preparation": true,
+    "reference_executed": false,
+    "formal_checker_verified": false,
+    "native_work_pass": false,
+    "compiler_worker_assigned": false,
+    "compiler_request_submitted": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "provider_pin_changed": false,
+    "goal_changed": false
+  }
+}

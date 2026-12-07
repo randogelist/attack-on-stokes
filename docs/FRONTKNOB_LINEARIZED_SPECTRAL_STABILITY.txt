@@ -1,0 +1,439 @@
+ATTACK-ON-STOKES | B-TIER DERIVATION
+FRONTKNOB_LINEARIZED_SPECTRAL_STABILITY
+Variant: SPECTRAL_SOLENOIDAL_V1
+Date: 2026-12-07
+Source base: cd6bc345bca388791d48f6bcc10da28f43723ad4
+Parent: ../B-Tier.txt section 6.6.
+Source: computational-construction/frontknob_spectral_t3.py
+Dependencies: RATIONAL_PATH_V1, DISSIPATIVE_SOLENOIDAL_V1, C02/F03.
+Classification: full-space numerical-range enclosure, signed-error
+certificate variant, and prepared rational reference implementation.
+No execution, Lean proof, global NSE closure or measured speedup.
+
+0. EXACT OBJECT
+
+Work in the angular T^3, unit viscosity, normalized Haar measure and
+real H=H^3_{sigma,0}. The form domain for the linear energy calculation
+is H^4_{sigma,0}; start with finite Fourier polynomials and extend the
+forms by the estimates below. Write J=(I-Delta)^(1/2), and
+W(k)=(1+|k|^2)^(3/2). The reference v is a finite rational Fourier
+polynomial, real, divergence-free and mean-zero. On a time segment
+it is affine in the Fourier coefficients.
+
+For fixed rational 0<theta<1 reserve theta of the unit dissipation
+to bound the quadratic error term. Put eta=1-theta and define
+
+ L_v^eta w = eta Delta w
+             - P[(v dot grad)w+(w dot grad)v].
+ q_v^eta(w)=<L_v^eta w,w>_H
+            (understood as the energy form on H^4).
+
+The real numerical-range supremum is
+
+ s_v^eta = sup {q_v^eta(w): w in H^4_{sigma,0}, ||w||_H=1}.
+
+This is the upper energy growth rate in the specified norm, not
+the spectral abscissa of a non-self-adjoint evolution operator.
+Do not use the eigenvalues of a truncated non-self-adjoint matrix
+as an upper bound on this full-space object.
+
+The main theorem is that s_v^eta admits uniform computable rational
+enclosures for every finite rational reference, with a quantitative
+Fourier-tail error and an optional sharper exact Schur-complement test.
+The resulting certificate can improve reference-dependent relative
+energy control; neither its existence nor its computability proves
+global NSE regularity.
+
+1. COMMUTATOR CANCELLATION AND BOUNDED SYMMETRIC CONVECTION
+
+For smooth real solenoidal v,w the Leray projection can be removed
+inside the energy pairing because it is orthogonal and commutes
+with J. In the transport term insert
+
+ J^3[(v dot grad)w] = (v dot grad)J^3 w + [J^3,v dot grad]w.
+
+The energy pairing with the first term vanishes by periodic
+integration by parts and divergence freedom of v:
+
+ <(v dot grad)J^3 w,J^3 w>_2=0.
+
+For input frequency j and reference frequency ell the commutator
+coefficient is proportional to
+
+ i (v_hat(ell) dot j) [W(j+ell)-W(j)] w_hat(j).
+
+Since grad W(x)=3 x sqrt(1+|x|^2),
+
+ |grad W(x)|<=3(1+|x|^2).
+ <j+t ell><=<j>+|ell|<=(1+|ell|)<j>,
+
+where <x>=sqrt(1+|x|^2) and 0<=t<=1. The mean-value bound gives
+
+ |j| |W(j+ell)-W(j)|/W(j)
+       <=3 |ell| (1+|ell|)^2.
+
+For stretching, the Fourier coefficient of (w dot grad)v contains
+i (w_hat(j) dot ell) v_hat(ell). The corresponding weight ratio
+satisfies
+
+ W(j+ell)/W(j)<=(1+|ell|)^3.
+
+For a fixed ell, translation of the weighted input sequence
+W(j)w_hat(j) is an l^2 isometry. Triangle inequality over the
+finite reference support and Cauchy--Schwarz give
+
+ ||[J^3,v dot grad]w||_2
+    <= sum_ell 3 |ell|(1+|ell|)^2 |v_hat(ell)| ||w||_H;
+ ||J^3[(w dot grad)v]||_2
+    <= sum_ell |ell|(1+|ell|)^3 |v_hat(ell)| ||w||_H.
+
+Consequently, put
+
+ B_euc(v)=sum_ell |ell|(1+|ell|)^2(4+|ell|) |v_hat(ell)|.
+
+Then the absolute value of the full symmetric convection form
+on w is bounded by B_euc(v)||w||_H^2. The checker uses the rational
+upper enclosure B(v) obtained by replacing |ell| by sum_i |ell_i|,
+and |v_hat(ell)| by the sum of absolute real and imaginary
+components. All signs of the actual finite matrix entries are
+retained; B is only a global bound for the unknown tail.
+
+By polarization, the symmetric real convection bilinear form
+extends to a bounded symmetric form on H, with operator norm<=B.
+For completeness, if |b(w,w)|<=B||w||^2, apply the polarization
+identity to unit vectors f,g:
+ |b(f,g)|<=B(||f+g||^2+||f-g||^2)/4=B.
+Scale by the two norms, using zero separately. This proves
+|b(f,g)|<=B||f||||g||. No boundedness of the nonsymmetric
+transport operator on H is asserted.
+
+Together with Poincare, the cheap full-space rate is
+
+ s_v^eta <= B(v)-eta.                               (COMM)
+
+The commutator is load-bearing: a crude derivative bound for
+transport would not give this bounded symmetric form.
+
+2. LOW MATRIX AND OMITTED FOURIER TAIL
+
+Let P_N retain all nonzero modes in the cube |k|_infty<=N, N>=1.
+Let Q_N=1-P_N and write w=l+h. These projections are orthogonal
+in every Fourier Sobolev metric. On the high subspace
+
+ q_v^eta(h) <= [B(v)-eta (N+1)^2] ||h||_H^2.
+
+Define t_N=B-eta(N+1)^2. This bound includes every omitted frequency.
+It uses the actual Laplacian dissipation, not a guessed tail
+eigenvalue.
+
+Use the real orthogonal integer solenoidal basis of
+DISSIPATIVE_SOLENOIDAL_V1: for each half-frequency k choose
+p=k cross e_i and q=k cross p with e_i the axis of smallest
+absolute k_i. Real and imaginary coefficients in p and q give
+four orthogonal real basis elements with negative modes supplied
+by conjugation. For a basis vector f in direction b=p or q,
+
+ G_ff=||f||_H^2=2|b|^2(1+|k|^2)^3.
+
+Thus the Gram metric is diagonal, positive and rational; it is
+NOT replaced by an ordinary Euclidean coefficient metric.
+
+For low basis elements f_i,f_j, compute
+
+ S_ij=(<f_i,L_v^eta f_j>_H+<f_j,L_v^eta f_i>_H)/2.
+
+The full linearized image is calculated exactly by polarization
+of the existing actual projected Fourier quadratic map N(w):
+
+ L_v^eta f=eta Delta f-[N(v+f)-N(v)-N(f)].
+
+Since N is quadratic, this is its exact derivative, not a
+finite-difference approximation. Every generated frequency enters
+the image before the relevant energy pairing. The symmetric matrix
+and its metric are finite rational arrays. Let alpha_N be the top
+generalized eigenvalue of (S_LL,G_L), equivalently the maximum of
+the low-mode Rayleigh quotient.
+
+3. TWO RATIONAL SCHUR CERTIFICATES
+
+If lambda>t_N, a sufficient uniform-cross certificate is
+
+ [lambda-B^2/(lambda-t_N)] G_L - S_LL >= 0
+ in the positive-semidefinite matrix order.             (UNIFORM)
+
+Indeed q(l+h)<=q(l)+2B||l||||h||+t_N||h||^2, and
+2B||l||||h|| <= (B^2/(lambda-t_N))||l||^2+
+                         (lambda-t_N)||h||^2.
+Hence the quadratic form is bounded by lambda||w||^2.
+
+A sharper certificate uses the exact coupling. Write
+M=max{|k|_infty: v_hat(k)!=0}, with M=0 for zero reference.
+The linearized convection is convolution with the finite
+reference support; diffusion is diagonal. Therefore the
+symmetric low-to-high coupling is zero outside the finite
+boundary band N<|k|_infty<=N+M. This holds in both directions
+of the symmetric pairing: a high input cannot contribute to
+a low output unless its difference from that output belongs
+to the reference support.
+
+Let G_H be the diagonal H^3 Gram matrix on that boundary band,
+and S_LH the exact symmetric coupling matrix (same pairing as
+above). For lambda>t_N the sufficient test is
+
+ lambda G_L-S_LL
+       - S_LH G_H^(-1) S_HL/(lambda-t_N) >=0.            (SCHUR)
+
+To see this, write the boundary component as coefficient y and
+the low part as x. Completing the square for
+2 x^T S_LH y-(lambda-t_N)y^T G_H y gives the correction
+x^T S_LH G_H^(-1) S_HL x/(lambda-t_N).
+The more distant high modes have zero cross term and are
+already covered by t_N<=lambda. Thus (SCHUR) proves the
+full-space rate, not just the compression. An empty boundary
+band has zero correction.
+
+Every entry in (UNIFORM) or (SCHUR) is rational. Test PSD by
+symmetric elimination: a negative pivot rejects; a zero pivot
+requires a zero remaining row/column (otherwise a two-coordinate
+quadratic form is negative somewhere); a positive pivot permits
+its exact Schur complement. This is an exact decision for a
+rational symmetric matrix, including singular matrices.
+No floating eigenvalue or roundoff tolerance is used.
+
+SCHUR's correction is no larger than the uniform correction in
+quadratic form order, because the exact cross block is a restriction
+of a symmetric operator with norm<=B. The checker allows the
+cheap COMM method, UNIFORM or SCHUR as separate proof formats.
+
+4. EFFECTIVE CONVERGENCE TO THE FULL NUMERICAL RANGE
+
+The actual full supremum satisfies alpha_N<=s_v^eta. For
+alpha_N>t_N, complete the two-variable quadratic form or apply
+the uniform-cross argument at
+
+ lambda=alpha_N+B^2/(alpha_N-t_N).
+
+This choice satisfies lambda>=alpha_N, lambda>t_N and
+(lambda-alpha_N)(lambda-t_N)>=B^2. Consequently
+
+ alpha_N <= s_v^eta
+          <= alpha_N+B^2/(alpha_N-t_N).               (ENC)
+
+Using any H-unit vector supported on a lowest nonzero mode
+gives alpha_N>=-eta-B, and the global bound gives
+alpha_N<=B-eta. Therefore
+
+ alpha_N-t_N >= eta[(N+1)^2-1]-2B = D_N.
+
+For N with D_N>0,
+
+ 0<=s_v^eta-alpha_N<=B^2/D_N.                         (TAIL-RATE)
+
+For each fixed finite v and fixed eta>0 this tends to zero
+at order N^(-2), with explicit constants. There is no uniform
+cutoff bound as eta tends to zero or v varies unboundedly.
+
+This supplies a total effective enclosure procedure:
+ (i) choose N with D_N>0 and B^2/D_N below half the requested
+     rational error;
+ (ii) approximate alpha_N by bisection in [-eta-B,B-eta],
+      using exact PSD of lambda G_L-S_LL at each rational
+      midpoint; if B=0 the endpoints coincide;
+ (iii) add B^2/D_N to the resulting upper endpoint.
+Every computation is finite in the ideal arithmetic model,
+so the full numerical-range supremum is a computable real for
+the finite rational reference and rational eta. This procedure
+is a paper theorem; the prepared checker implements the
+certificate tests, not a separate optimized eigenvalue solver.
+
+For completeness of the spectral enclosure, every rational
+lambda>s_v^eta eventually passes the UNIFORM test: choose N
+so B^2/(lambda-t_N)<lambda-s_v^eta, which is possible because
+t_N tends to minus infinity. Then the low form is bounded by
+s_v^eta and the shifted PSD matrix is positive. SCHUR also
+passes when UNIFORM does. This proves the sharp enclosure limit
+without a priori assuming uniform NSE stability.
+
+For two finite references, the difference of the linearized
+energy forms has absolute norm<=B(v1-v2). Hence
+
+ |s_v1^eta-s_v2^eta|<=B(v1-v2).
+
+Also s_v^eta is convex in v because it is a supremum of affine
+functions of v. On a piecewise affine rational path the worst
+rate over a closed validation block is EXACTLY the maximum
+of the rates at its knots: every intermediate rate is bounded
+by the larger endpoint rate, and the knots themselves belong
+to the block. The checker therefore requires the same rational
+lambda, eta and cutoff (if any) to pass at every knot. No
+unverified time-sampling approximation of the spectrum is used.
+
+5. NONLINEAR ERROR RESERVE AND STRICT TUBE BARRIER
+
+For an actual solution u and continuous piecewise-affine reference
+v, put w=u-v, e=||w||_H, z=||grad w||_H. With
+r_v=v_t-Delta v+P div(v tensor v), the difference energy identity
+and the already calibrated algebra constant A=104 give, whenever
+the full-space rate lambda is verified,
+
+ (1/2)(e^2)'<=lambda e^2-theta z^2+A e^2 z+r e,
+
+where r bounds the FULL H^3 residual and z>=e by Poincare.
+On e<=E, for e>0 optimize over z/e>=1 exactly as in the
+DISSIPATIVE_SOLENOIDAL_V1 derivation. With
+
+ c(x)=x-1 if x<=2; x^2/4 otherwise (x>=0),
+
+we obtain
+
+ e'<=c_spec e+r;
+ c_spec=lambda+theta c(A E/theta).                   (SPEC-RATE)
+
+On the zero set of e use the same local absolute-continuity
+argument as the preceding dissipative proof. The quadratic
+error term is not included in the linearized finite matrix.
+Its full-space bound is paid for by the reserved theta
+dissipation; viscosity is neither omitted nor counted twice.
+
+The old scalar bound
+
+ c_base=c(A(2V+E))
+
+is independently valid whenever ||v||_H<=V. The checker uses
+min(c_base,c_spec) if the optional spectral proof is supplied
+and verified; otherwise c_base alone. An incorrect spectral
+certificate rejects the block, rather than silently trusting
+its claimed rate. The spectral optional fields are a separate
+new schema and do not change the prior checker variants.
+
+Use the previous exact rational scalar comparison function
+O=scalar_upper(e0,r,c,Delta), including its signed decay
+branches. Require max(e0,O)<E and V+E<=R. By first exit
+and local restart, the actual solution survives the whole
+block and has error<=O at the endpoint. All the previous
+full residual, box cover, and small terminal ball requirements
+remain intact. In particular, proving the linearized form
+bound without validating r_v does not certify an NSE trajectory.
+
+6. AN ANALYTICAL REFERENCE-DEPENDENT RATE CONTROL
+
+For the fixed spatial shear v=(0,cos(x_1)/100,0), the full
+Fourier support is k=+/- (1,0,0), with nonzero real coefficient
+1/200 at each mode. In the H^3 metric:
+
+ ||v||_H=1/50;
+ B(v)=1/5.
+
+Take theta=1/2, E=1/1000. COMM gives lambda=-3/10, while
+the nonlinear reserve rate is theta c(A E/theta)=-99/250.
+Thus c_spec=-87/125<0. The baseline uses x=104(2/50+1/1000)
+=533/125>2 and hence has positive rate. This demonstrates
+a rigorous improvement of the rate bound for that reference
+and radius; it is NOT a certificate that the fixed-in-time
+shear is a solution or that its residual is negligible.
+No timing or empirical performance claim is made.
+
+A second analytic control uses v=0, theta=1/2, N=1.
+Both matrix methods certify lambda=-1/2 exactly, since the
+low diagonal diffusion has maximum -1/2, the tail bound
+is -2 and the cross term vanishes. A smaller rate -51/100
+cannot pass. For E=1/120, residual zero and incoming error
+1/140, the spectral nonlinear reserve gives total rate
+-2/15 (the same as the prior scalar control). The rational
+outgoing bound over length 8 is 3/868<1/256.
+The new variant fixture therefore has a direct analytical
+small-sector acceptance argument for m=1/100. This is not
+integer-sector or large-data evidence.
+
+7. SECTOR CHECKER AND COMPLETENESS
+
+Reuse the exact four-coordinate solenoidal box geometry
+and covering proof of DISSIPATIVE_SOLENOIDAL_V1.
+The new certificate tag is SPECTRAL_SOLENOIDAL_V1 and its
+tube blocks have fields V,E,r,knots, optionally spectral.
+For method=commutator the spectral fields are
+method,theta,lambda. For method=uniform or schur add
+integer cutoff>=1. Every number controlling a rate is
+exact rational. The checker validates all knots, full
+Bernstein residuals, finite-cover completeness, strict
+error barriers and terminal tests. It computes the
+same maximum-of-leaf action upper bound and global
+H^3 radius as the preceding dissipative checker.
+
+Under the earlier analytical inputs, finite-horizon
+acceptance is sound, and global acceptance certifies
+all-sector continuation through SMALL. Completeness
+is inherited without a spectral estimate: take the
+old complete dissipative certificate and replace only
+its top-level variant tag, omitting all optional spectral
+fields. Its geometry, residual checks and scalar barrier
+are unchanged. Thus, for the new C_spec(h,m,B),
+
+ h>=1: exists B C_spec(h,m,B) iff every a in K_m survives h;
+ h=0: exists B C_spec(0,m,B) iff every a in K_m is global.
+
+Strict survival means tau(a)>h. The angular reference
+cell has the same universal smooth regularity statement
+as the original unit torus by the previously derived exact
+rescaling. Smooth recovery of sector counterexamples is
+unchanged. Consequently the same conditional one-input
+FRONTKNOB totality formulation holds. There is no claim
+that spectral blocks are necessary, or that all accepted
+blocks improve over the old rate.
+
+8. SOURCE AND REMAINING OBLIGATIONS
+
+New independent checker:
+ computational-construction/frontknob_spectral_t3.py
+Prepared controls:
+ computational-construction/test_frontknob_spectral_t3.py
+ computational-construction/fixtures/spectral_small_sector.json
+
+The implementation uses only exact rational arithmetic,
+finite full Fourier convolution, finite orthogonal basis
+construction and rational PSD elimination. UNIFORM and
+SCHUR can be extremely expensive at large cutoffs; the
+exact boundary method is a reference implementation, not
+an optimized sparse solver. The source and its six controls
+have not been executed. No automatic choice of reserve,
+cutoff or rate has been integrated into the prior generator.
+Host failures, resource limits or unsuccessful proposals
+are UNKNOWN. No actual machine index is formalized.
+
+Native obligations: exact physical H^3 energy pairing,
+commutator and multiplier estimates, finite/full Fourier
+identification, rational Gram and PSD calibration, strong
+continuation, box coverage and terminal invariant ball.
+The quantitative enclosure proof is on paper. GGH
+representation and fixed-law MMSM closure remain separate.
+The three conjectural outcomes remain open.
+
+Next B-Tier target: implement a sparse/adaptive signed
+spectral proposal generator, and seek an intrinsic bound
+on the integrated positive numerical range along actual
+certified trajectories. A uniform computable bound on
+such an integral requires additional native estimates;
+it does not follow from the computability of each rate.
+Retain the full tail and residual conditions.
+
+Classical background:
+ C. Morosi and L. Pizzocchero, On approximate solutions
+ of the incompressible Euler and Navier-Stokes equations,
+ Nonlinear Analysis 75 (2012), 2209--2235.
+ https://arxiv.org/abs/1104.3832
+ DOI 10.1016/j.na.2011.10.020.
+ Standard Sobolev a posteriori control, not a citation
+ for the specific new rational Schur construction.
+The commutator envelope and tail enclosure above are
+explicit present derivations, with no novelty assertion.
+
+Workflow: frozen MMSM_ALL_DIMENSIONS_BOTH_DOMAINS goal
+unchanged. Provider observation
+randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78,
+NOTE-0051, unchanged. No provider-pin adoption, local Lean/Lake/kernel
+run, explicit hashing, Python/test execution, new worker assignment
+or request, CI polling, native work pass, final certification,
+database admission or binary publication. Earlier worker-07 assignment
+not inspected, retried or extended. Previous source variants unchanged.
+
+END SPECTRAL SOLENOIDAL V1 B-TIER DERIVATION

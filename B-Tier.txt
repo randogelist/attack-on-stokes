@@ -604,6 +604,23 @@ is still a separate frontier.
 
 6.6 FRONTKNOB binary extinction and the constructive conjecture.
 
+Full-space numerical-range checker SPECTRAL_SOLENOIDAL_V1:
+  docs/FRONTKNOB_LINEARIZED_SPECTRAL_STABILITY.txt
+  computational-construction/frontknob_spectral_t3.py
+For eta=1-theta, the symmetric linearized convection form is
+bounded by the explicit Fourier commutator sum B(v); the full
+high-mode rate is t_N=B-eta(N+1)^2. Rational low-mode Gram/energy
+matrices with a uniform cross bound or the exact finite boundary
+Schur complement certify a full-space rate lambda. The enclosure
+alpha_N<=s<=alpha_N+B^2/(alpha_N-t_N) has explicit O(N^-2) tail
+error for fixed v and eta>0, so s is computable. Rates at all
+affine knots control each whole segment by convexity. Reserve
+theta viscosity for the nonlinear error: e'<= [lambda+theta
+c(104E/theta)] e+r. The checker retains the previous scalar
+fallback and full residuals; completeness is inherited. Source
+and six controls are unexecuted. No practical speedup, generator
+integration, new regularity result or independence claim.
+
 Dissipative signed-energy checker DISSIPATIVE_SOLENOIDAL_V1:
   docs/FRONTKNOB_DISSIPATIVE_ERROR_TUBE.txt
   computational-construction/frontknob_dissipative_t3.py
@@ -1002,6 +1019,7 @@ C09b      FRONTKNOB rational T3 finite certificate machine      PREPARED_UNEXECU
 C09c      FRONTKNOB adaptive T3/global certificate machine      PREPARED_UNEXECUTED
 C09d      FRONTKNOB adaptive rational certificate generator    PREPARED_UNEXECUTED
 C09e      FRONTKNOB signed dissipative solenoidal checker       PREPARED_UNEXECUTED
+C09f      FRONTKNOB full-space numerical-range checker          PREPARED_UNEXECUTED
 C10       Constructive totality/extinction bound               OPEN_CONJECTURE
 C11       General Baire tree, Kleene O, ordinal route            PAPER_CONSTRUCTION
 I01       Lock formal theory and exact arithmetic encoding       OPEN_FORMALIZATION
