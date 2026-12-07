@@ -1,0 +1,19 @@
+{
+  "schema": "sieg-und-heil-master-obligations-v1",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "master_identity": "MASTER_FORMULATION_AHVR",
+  "exact_normal_form": [
+    "ZERO_LINE",
+    "ONE_POINT",
+    "AFFINE_CORRELATION",
+    "AFFINE_TAIL",
+    "TWIN_PAIR",
+    "GOLDBACH_REFLECTION"
+  ],
+  "theorem": "MasterPackage.MasterObligations.REGISTERED_MASTER_IFF_SIX_SECTOR_OBLIGATIONS",
+  "purpose": "independently targetable cyclic closure obligations without changing the one-master-identity architecture",
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}

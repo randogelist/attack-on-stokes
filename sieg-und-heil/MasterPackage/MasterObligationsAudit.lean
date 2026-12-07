@@ -1,0 +1,10 @@
+import MasterPackage.MasterObligations
+
+set_option autoImplicit false
+
+#check MasterPackage.MasterObligations.SixSectorObligations
+#check MasterPackage.MasterObligations.MASTER_FORMULATION_AHVR_IFF_SIX_SECTOR_OBLIGATIONS
+#check MasterPackage.MasterObligations.REGISTERED_MASTER_IFF_SIX_SECTOR_OBLIGATIONS
+#check MasterPackage.MasterObligations.masterCorrelationWorkInputOfSixSectors
+
+#print axioms MasterPackage.MasterObligations.REGISTERED_MASTER_IFF_SIX_SECTOR_OBLIGATIONS
