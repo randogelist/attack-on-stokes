@@ -34,8 +34,9 @@ theorem frontierAPrimeCoalescenceBatch5_check :
 /-- Logical validity extracted from the successful executable check. -/
 theorem frontierAPrimeCoalescenceBatch5_valid :
     frontierAPrimeCoalescenceBatch5.Valid :=
-  FrontierARawPrimeCoalescenceBatch27.check_eq_true_iff.mp
-    frontierAPrimeCoalescenceBatch5_check
+  (FrontierARawPrimeCoalescenceBatch27.check_eq_true_iff
+    frontierAPrimeCoalescenceBatch5).1
+      frontierAPrimeCoalescenceBatch5_check
 
 /-- Every prime at most five reaches one; for primes above two this is extracted
 from the accepted concrete batch rather than reproved by separate trajectories. -/
