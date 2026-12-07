@@ -1,10 +1,10 @@
 {
-  "schema": "collatz-constructive-first-return-v1",
+  "schema": "collatz-constructive-first-return-v2",
   "package": "attack-on-collatz",
   "track": "AUXILIARY_CONSTRUCTIVE_CLOSURE",
   "primary_folder_target_changed": false,
-  "root_module": "AttackOnCollatz.Constructive27",
-  "root_theorem": "AttackOnCollatz.MONKS_AND_FINITE_RETURN_CERTIFICATE_27_IMPLIES_COLLATZ",
+  "stable_root_module": "AttackOnCollatz.Constructive27",
+  "stable_root_theorem": "AttackOnCollatz.MONKS_AND_WELLFOUNDED_FIRST_RETURN_27_IMPLIES_COLLATZ",
   "root_target": "+AttackOnCollatz.Constructive27:leanArts",
   "aggregate_target": "+AttackOnCollatz:leanArts",
   "dependency": {
@@ -12,19 +12,42 @@
     "path": "frontier-super-cofinal",
     "module": "FrontierSuper.Constructive27"
   },
-  "statement": {
+  "stable_statement": {
     "conclusion": "AttackOnCollatz.CollatzConjecture",
     "inputs": [
       "FrontierSuper.DivergentOrbitHitsTwentyModTwentySeven",
       "FrontierSuper.NontrivialCycleHitsTwentyModTwentySeven",
-      "C : FrontierSuper.FiniteReturnCertificate27",
-      "FrontierSuper.FiniteReturnCertificate27.Valid C"
+      "WellFounded FrontierSuper.FirstReturn27"
     ]
   },
-  "finite_certificate": {
-    "state_classifier": "n mod stateCount",
-    "decidable_part": "all listed target states have smaller natural rank than their source states",
-    "coverage_obligation": "every actual first return to 20 mod 27 induces a listed residue edge"
+  "termination_providers": {
+    "generic_measure": "FrontierSuper.ReturnMeasure27",
+    "lexicographic_measure": "FrontierSuper.NatLexReturnMeasure27",
+    "residue_rank_baseline": "FrontierSuper.FiniteReturnCertificate27",
+    "affine_potential": "FrontierSuper.AffineReturnCertificate27",
+    "finite_lex_source": "FrontierSuper.FiniteLexReturnCertificate27"
+  },
+  "arithmetic_generators": {
+    "dyadic_affine": {
+      "module": "AttackOnCollatz.DyadicAffine27",
+      "endpoint": "AttackOnCollatz.firstReturn27_has_dyadic_affine_rule",
+      "meaning": "every first return has a canonical scaled affine rule computed from its dyadic prefix"
+    },
+    "odd_run_valuation": {
+      "module": "AttackOnCollatz.OddRunValuation",
+      "endpoints": [
+        "AttackOnCollatz.oddRun_scaled",
+        "AttackOnCollatz.pow_two_dvd_add_one_of_allOddPrefix",
+        "AttackOnCollatz.allOddPrefix_length_le_padicValNat"
+      ],
+      "meaning": "an all-odd prefix of length k consumes at least k units of the two-adic budget of n+1"
+    }
+  },
+  "active_certificate_target": {
+    "form": "finite phase plus well-founded depth",
+    "intended_depth": "fun n => padicValNat 2 (n + 1)",
+    "coverage_obligation": "every first return lowers the finite phase or, at equal phase, lowers the depth",
+    "status": "OPEN"
   },
   "native_work_evidence": [
     {
@@ -50,12 +73,85 @@
       "run": 47872291320,
       "job": 146814842136,
       "result": "SUCCESS"
+    },
+    {
+      "module": "FrontierSuper.AffineReturnCertificate27",
+      "source": "cab9d904e95987e49cee9fcbe030d4cebe92210e",
+      "worker": "leaner-e-02",
+      "run": 47876962171,
+      "job": 146830561495,
+      "result": "SUCCESS"
+    },
+    {
+      "module": "FrontierSuper.FirstReturn27_WellFounded",
+      "source": "86a775f9436d448bcc75a113c548ecbd56fc2a0f",
+      "worker": "leaner-e-02",
+      "run": 47878536013,
+      "job": 146836801475,
+      "result": "SUCCESS"
+    },
+    {
+      "module": "FrontierSuper.ReturnMeasure27",
+      "source": "541cfd00750497ac27842935e6eebff3ea986818",
+      "worker": "leaner-e-02",
+      "run": 47879122154,
+      "job": 146838901673,
+      "result": "SUCCESS"
+    },
+    {
+      "module": "FrontierSuper.LexReturnMeasure27",
+      "source": "313888d4353faac6232d1fbfe397ed5ad2a0ca6a",
+      "worker": "leaner-e-02",
+      "run": 47879257118,
+      "job": 146839371437,
+      "result": "SUCCESS"
+    },
+    {
+      "module": "AttackOnCollatz.DyadicAffine27",
+      "source": "32b812c58a953c676cb36493b084755624990183",
+      "worker": "leaner-e-02",
+      "run": 47879471378,
+      "job": 146840191953,
+      "result": "SUCCESS"
+    },
+    {
+      "module": "AttackOnCollatz.OddRunValuation",
+      "source": "7808971ad04e640ad0ccdc74e893c8a2c9925888",
+      "worker": "leaner-e-02",
+      "run": 47879856425,
+      "job": 146841481017,
+      "result": "SUCCESS"
+    },
+    {
+      "module": "AttackOnCollatz.Constructive27_AffineRoot",
+      "source": "cab9d904e95987e49cee9fcbe030d4cebe92210e",
+      "worker": "leaner-e-02",
+      "run": 47877260066,
+      "job": 146832315654,
+      "result": "FINISHED_EXIT_0"
     }
   ],
-  "integration_evidence": {
-    "root_wrapper": "SOURCE_INTEGRATED_NATIVE_UNVERIFIED",
-    "aggregate_package": "NATIVE_UNVERIFIED_AFTER_INTEGRATION",
+  "pending_work_checks": [
+    {
+      "request": "collatz-finite-lex-return-27-656b7274-e02-r1-20261207",
+      "source": "656b72742d055330d1e66c008d089e59a99dbe8f",
+      "target": "+FrontierSuper.LexReturnCertificate27:leanArts"
+    },
+    {
+      "request": "collatz-root-lex-constructive27-1a6b04e4-e02-r1-20261207",
+      "source": "1a6b04e45ca54e8297199f16001f60b84f10fc02",
+      "target": "+AttackOnCollatz.Constructive27:leanArts"
+    },
+    {
+      "request": "collatz-aggregate-constructive27-3dba3bd2-e02-r1-20261207",
+      "source": "3dba3bd2092667b578cd434a8d5a3d96a63daf5a",
+      "target": "+AttackOnCollatz:leanArts"
+    }
+  ],
+  "evidence_boundary": {
+    "unconditional_collatz": false,
     "final_certification": "NONE",
-    "database_admission": "NONE"
+    "database_admission": "NONE",
+    "binary_publication": "NONE"
   }
 }
