@@ -1,0 +1,8 @@
+import MasterPackage.DicksonExact
+
+set_option autoImplicit false
+
+#check MasterPackage.DicksonExact.AFFINE_TAIL_PRIME_COUNT_POSITIVE_OF_DICKSON
+#check MasterPackage.DicksonExact.DICKSON_IFF_AFFINE_TAIL_PRIME_COUNT_POSITIVE
+
+#print axioms MasterPackage.DicksonExact.DICKSON_IFF_AFFINE_TAIL_PRIME_COUNT_POSITIVE

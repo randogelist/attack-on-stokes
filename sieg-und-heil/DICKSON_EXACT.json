@@ -1,0 +1,10 @@
+{
+  "schema": "sieg-und-heil-dickson-exact-v1",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "theorem": "MasterPackage.DicksonExact.DICKSON_IFF_AFFINE_TAIL_PRIME_COUNT_POSITIVE",
+  "consequence": "affineTail sector becomes exact challenger equivalence after native work pass",
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}
