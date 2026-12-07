@@ -1,0 +1,102 @@
+# MASTER_PACKAGE — first theorem package
+
+Branch: `main`  
+Classification: **B-Tier soft / A-Tierable candidate source**  
+Evidence: **prepared source only; not compiled in this submission**
+
+This package implements the first formal dependency layer for the master
+identity discussed across the AHVRPNT, GP/HVR/BKQR/Herglotz, Hardy--Littlewood,
+TPC, and Goldbach programs.
+
+## Master layer
+
+`MasterPackage.Formulations` contains five equal-status propositions:
+
+- `MASTER_FORMULATION_AHVR`
+- `MASTER_FORMULATION_GP`
+- `MASTER_FORMULATION_HVR`
+- `MASTER_FORMULATION_BKQR`
+- `MASTER_FORMULATION_HERGLOTZ`
+
+`MasterEquivalenceAtlas` carries four adjacent equivalence ribs.  From any AHVR
+realization the theorem `MASTER_PACKAGE_OF_AHVR` assembles all five, and the
+package exposes `MASTER_PACKAGE_IFF_*` for each formulation.
+
+## AX layer
+
+`AXInputs` is copied from the existing
+`LanglandsAssembly.ATierableAxiomEndpoints.AxiomEndpointBatch`.  Its fields are:
+
+- `AX_QQRH`
+- `AX_HVR_BERNSTEIN`
+- `AX_HVR_RESOLVENT`
+- `AX_PRINCIPAL_AHVR`
+- `AX_PRINCIPAL_AHVRPNT`
+- `AX_HXY`
+- `AX_CAYLEY_CLOSURE`
+- `AX_CAYLEY_STRUCTURAL`
+- `AX_DIRICHLET_GRH_IDENTITIES`
+- `AX_DEDEKIND_RH`
+
+`REGISTERED_AX_INPUTS` is built from the existing registry.  No new axiom is
+declared by this package.
+
+Importantly, **Universal RH, sharp AHVRPNT, TPC, and Strong Goldbach are not AX
+inputs**.
+
+## WX layer
+
+The first theorem deliberately keeps all new mathematical content visible:
+
+1. `MasterCorrelationWorkInput.WX_AX_TO_MASTER_AHVR`
+2. the `WX_*` sector maps in `SpecialisationWorkInputs`
+3. the `WX_*` challenge bridges in `ChallengerWorkInputs`
+
+A source or compiler pass cannot promote any of these to `AX_*`.
+
+## Specialisations
+
+The internal sector layer contains:
+
+`ZERO_LINE`, `ONE_POINT`, `AFFINE_DIHEDRAL`, `AFFINE`,
+`FIXED_SHIFT`, `PRIME_PAIRS`, `TWIN_PAIR`, `REFLECTION`, and
+`GOLDBACH_REFLECTION`.
+
+The intended arithmetic tree is
+
+```text
+MASTER_PACKAGE
+  -> AFFINE_DIHEDRAL
+       -> AFFINE -> FIXED_SHIFT -> PRIME_PAIRS -> TWIN_PAIR
+       -> REFLECTION -> GOLDBACH_REFLECTION
+  -> ZERO_LINE
+  -> ONE_POINT
+```
+
+## Challengers
+
+Four challengers reuse literal existing project predicates:
+
+- Universal RH: `LanglandsAssembly.UNIVERSAL_RH_PLUS U`
+- sharp AHVRPNT: `LanglandsAssembly.AHVRPNTSharpCutoff.AHVRPNT_UNCONDITIONAL`
+- Twin Prime Conjecture: `AttackOnTPC.TwinPrimeConjecture`
+- Strong Goldbach: `GoldbachConjecture.FiniteCore.StrongGoldbach`
+
+Dickson and full Hardy--Littlewood are proposition slots in this first package.
+Their literal all-affine/all-finite-shift arithmetic definitions should be the
+next refinement; they are not silently identified with the existing pair-only
+scaffolds.
+
+## Capstone
+
+```lean
+MasterPackage.REGISTERED_AX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
+```
+
+states that the registered A-Tierable AX inputs, together with the explicit WX
+correlation completion, sector maps, and challenger bridges, imply both the
+five-formulation `MASTER_PACKAGE` and the six-challenger bundle.
+
+This is a soft conditional theorem architecture. It does **not** assert any of
+the WX providers, any challenger, final certification, database admission, or
+published theorem binary.

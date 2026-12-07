@@ -1,0 +1,66 @@
+{
+  "schema": "master-package-first-theorem-v1",
+  "classification": "B_TIER_SOFT_A_TIERABLE_CANDIDATE_SOURCE_PREPARED_UNVERIFIED",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "prepared_from": "84410c00d4c3cb1d025536d55f45c8b4af646e1b",
+  "provider_observation": {
+    "repository": "randogelist/workflows-paradise",
+    "revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "patch_note": "NOTE-0051",
+    "pin_adopted": false
+  },
+  "package": "master-package",
+  "lake_target": "MasterPackage",
+  "capstone": "MasterPackage.REGISTERED_AX_MASTER_PACKAGE_DEFEATS_CHALLENGERS",
+  "master_formulations": [
+    "MASTER_FORMULATION_AHVR",
+    "MASTER_FORMULATION_GP",
+    "MASTER_FORMULATION_HVR",
+    "MASTER_FORMULATION_BKQR",
+    "MASTER_FORMULATION_HERGLOTZ"
+  ],
+  "ax_inputs": [
+    "AX_QQRH",
+    "AX_HVR_BERNSTEIN",
+    "AX_HVR_RESOLVENT",
+    "AX_PRINCIPAL_AHVR",
+    "AX_PRINCIPAL_AHVRPNT",
+    "AX_HXY",
+    "AX_CAYLEY_CLOSURE",
+    "AX_CAYLEY_STRUCTURAL",
+    "AX_DIRICHLET_GRH_IDENTITIES",
+    "AX_DEDEKIND_RH"
+  ],
+  "wx_layers": [
+    "WX_AX_TO_MASTER_AHVR",
+    "SpecialisationWorkInputs.WX_*",
+    "ChallengerWorkInputs.WX_*"
+  ],
+  "challengers": [
+    "CHALLENGER_UNIVERSAL_RH",
+    "CHALLENGER_AHVRPNT",
+    "CHALLENGER_DICKSON",
+    "CHALLENGER_HARDY_LITTLEWOOD",
+    "CHALLENGER_TWIN_PRIME",
+    "CHALLENGER_STRONG_GOLDBACH"
+  ],
+  "literal_existing_challenger_predicates": [
+    "LanglandsAssembly.UNIVERSAL_RH_PLUS",
+    "LanglandsAssembly.AHVRPNTSharpCutoff.AHVRPNT_UNCONDITIONAL",
+    "AttackOnTPC.TwinPrimeConjecture",
+    "GoldbachConjecture.FiniteCore.StrongGoldbach"
+  ],
+  "pending_literalization": [
+    "full Dickson challenger",
+    "full finite-shift Hardy-Littlewood challenger"
+  ],
+  "evidence_boundary": {
+    "assistant_local_lean_used": false,
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "published_binary": "NONE",
+    "challenger_proved_unconditionally": false
+  }
+}
