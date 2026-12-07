@@ -18,3 +18,7 @@ lean_lib «Zeta3Anchor»
 
 @[default_target]
 lean_lib «Zeta3Original»
+
+lean_lib Zeta3MathlibCompatibility where
+  roots := #[]
+  globs := #[.one `Mathlib.NumberTheory.Real.Irrational]

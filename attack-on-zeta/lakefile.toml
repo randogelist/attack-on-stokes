@@ -19,3 +19,53 @@ path = "../langlands-assembly"
 
 [[lean_lib]]
 name = "OddZetaConditional"
+
+[[lean_lib]]
+name = "PrimeNumberTheoremAnd"
+srcDir = "NativeImports/StrongPNT"
+roots = []
+globs = [
+  "PrimeNumberTheoremAnd.Auxiliary",
+  "PrimeNumberTheoremAnd.EulerMaclaurin",
+  "PrimeNumberTheoremAnd.Fourier",
+  "PrimeNumberTheoremAnd.Mathlib.Algebra.Notation.Support",
+  "PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Basic",
+  "PrimeNumberTheoremAnd.MediumPNT",
+  "PrimeNumberTheoremAnd.MellinCalculus",
+  "PrimeNumberTheoremAnd.Rectangle",
+  "PrimeNumberTheoremAnd.ResidueCalcOnRectangles",
+  "PrimeNumberTheoremAnd.SmoothExistence",
+  "PrimeNumberTheoremAnd.Sobolev",
+  "PrimeNumberTheoremAnd.StrongPNT",
+  "PrimeNumberTheoremAnd.Tactic.AdditiveCombination",
+  "PrimeNumberTheoremAnd.ZetaBounds",
+  "PrimeNumberTheoremAnd.ZetaConj",
+]
+
+[lean_lib.leanOptions]
+pp.unicode.fun = true
+pp.proofs.withType = false
+autoImplicit = false
+relaxedAutoImplicit = false
+linter.mathlibStandardSet = true
+linter.style.header = false
+linter.style.openClassical = false
+linter.style.longLine = false
+linter.style.emptyLine = false
+linter.flexible = true
+
+[[lean_lib]]
+name = "Architect"
+srcDir = "NativeImports/StrongPNT"
+roots = []
+globs = [
+  "Architect",
+  "Architect.Attribute",
+  "Architect.Basic",
+  "Architect.CollectUsed",
+  "Architect.Command",
+  "Architect.Content",
+  "Architect.Load",
+  "Architect.Output",
+  "Architect.Tactic",
+]

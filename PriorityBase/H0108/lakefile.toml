@@ -15,7 +15,7 @@ globs = ["PriorityBase.H0108", "PriorityBase.DimensionalH0108", "PriorityBase.So
 
 [[lean_lib]]
 name = "H0108FiniteFront"
-srcDir = "../../parallel-bridge-workflow/stage_1/D1-TRANSFER"
+srcDir = "../../Spine/lateral/D1-TRANSFER"
 roots = []
 globs = ["FiniteFrontTransfer"]
 
@@ -565,7 +565,7 @@ globs = [
 
 [[lean_lib]]
 name = "Measureman"
-srcDir = "../../B-Tier-Mejor"
+srcDir = "../Compatibility/DeterministicSupply"
 roots = []
 globs = [
   "MeasuremanAnalyticEvents",
