@@ -9,10 +9,10 @@ import AttackOnHardyLittlewood.AffinePair
 /-!
 # Strengthened affine Hardy--Littlewood spine
 
-The contract separates the finite arithmetic trunk, the one-point character
-bridge, the affine graph-tensor realization, the summable Schatten decay
-frontier, and the downstream Hardy--Littlewood closures.  No research premise
-is asserted by defining these structures.
+The contract separates finite arithmetic, one-point character reconstruction,
+affine graph-tensor realization, summable Schatten decay, and downstream
+Hardy--Littlewood closures. Accepted inputs are named `AX_*`; unresolved
+work-required inputs are named `WX_*`.
 -/
 
 namespace AttackOnHardyLittlewood
@@ -74,12 +74,7 @@ def AllPairAdmissions
       PairAdmission statements pair ∧
         AllPairAdmissions statements rest
 
-/--
-Exact implication spine from finite arithmetic to prime-pair asymptotics.
-
-The graph-tensor realization and summable Schatten decay are not supplied by
-this structure.  They enter through `StrengthenedAHVRInterface` below.
--/
+/-- Exact implication spine from finite arithmetic to prime-pair asymptotics. -/
 structure StrengthenedBridgeSpine (statements : StrengthenedStatements) where
   localFactorsOfEligible :
     ∀ pair,
@@ -147,45 +142,51 @@ structure StrengthenedBridgeSpine (statements : StrengthenedStatements) where
       statements.twoFamilyDensityRatio first second
 
 /--
-AHVR-facing providers for the one-point and genuinely two-point parts.
+AHVR-facing providers under the AX/WX convention.
 
-The fixed-denominator closure is allowed to use the rational-character bridge.
-The graph realization and Schatten decay remain separate so that successful
-formalization of the transport theorem cannot be confused with the analytic
-mixing estimate.
+`AX_AHVRPNT` is accepted at A-Tier. `WX_TWO_POINT_INPUT pair` remains an
+unresolved pair-specific work axiom. Graph transport and Schatten decay are
+separate theoremic outputs of those inputs.
 -/
 structure StrengthenedAHVRInterface
     (statements : StrengthenedStatements) where
-  ahvrpnt : Prop
-  twoPointInput : PrimitiveAffinePair → Prop
+  AX_AHVRPNT : Prop
+  WX_TWO_POINT_INPUT : PrimitiveAffinePair → Prop
   fixedDenominatorClosure :
     ∀ pair,
-      ahvrpnt →
+      AX_AHVRPNT →
       statements.rationalCharacterBridge pair →
       statements.fixedDenominatorControl pair
   graphTensorClosure :
     ∀ pair,
-      ahvrpnt →
-      twoPointInput pair →
+      AX_AHVRPNT →
+      WX_TWO_POINT_INPUT pair →
       statements.graphTensorRealization pair
   schattenClosure :
     ∀ pair,
-      ahvrpnt →
-      twoPointInput pair →
+      AX_AHVRPNT →
+      WX_TWO_POINT_INPUT pair →
       statements.graphTensorRealization pair →
       statements.summableSchattenDecay pair
 
 namespace StrengthenedAHVRInterface
 
-/-- Two-point input for every member of an ordered finite registry. -/
-def AllTwoPointInputs
+/-- WX two-point input for every member of an ordered finite registry. -/
+def AllWXTwoPointInputs
     {statements : StrengthenedStatements}
     (interface : StrengthenedAHVRInterface statements) :
     List PrimitiveAffinePair → Prop
   | [] => True
   | pair :: rest =>
-      interface.twoPointInput pair ∧
-        AllTwoPointInputs interface rest
+      interface.WX_TWO_POINT_INPUT pair ∧
+        AllWXTwoPointInputs interface rest
+
+/-- Compatibility alias for the pre-convention registry name. -/
+abbrev AllTwoPointInputs
+    {statements : StrengthenedStatements}
+    (interface : StrengthenedAHVRInterface statements) :
+    List PrimitiveAffinePair → Prop :=
+  AllWXTwoPointInputs interface
 
 end StrengthenedAHVRInterface
 
