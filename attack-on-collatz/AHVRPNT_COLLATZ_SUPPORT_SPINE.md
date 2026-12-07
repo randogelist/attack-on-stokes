@@ -17,6 +17,7 @@ current revision by matching request-bound diagnostics.
 - `AttackOnCollatz/AHVRSupportMazur.lean`
 - `AttackOnCollatz/AHVRSupportMazurPublished.lean`
 - `AttackOnCollatz/AHVRSupportPairCover.lean`
+- `AttackOnCollatz/AHVRSupportPairDecomposition.lean`
 
 ## Scalar support closure
 
@@ -123,6 +124,61 @@ holds eventually and the corresponding prime-pair exceptional mass tends to
 zero. This provider yields `CollatzMaskedMovingPairDefectH2` using the already
 constructed native balanced-coalescence estimate.
 
+## One-point/two-point split
+
+`AHVRSupportPairDecomposition.lean` proves the exact finite identity
+
+```text
+pairExceptionalMass X B t j
+  = pairSmallMass X B
+  + pairHeavyMass X j
+  + pairCoalescenceMass X t.
+```
+
+The first two terms are reduced to existing one-prime estimates:
+
+```text
+pairSmallMass X B
+  <= 2 * B / #(primes <= X)
+
+pairHeavyMass X j
+  <= 2 * (C * heavyFractionBound j + 1 / #(primes <= X))
+```
+
+for the native dyadic-residue constant `C` and the required modulus range.
+The residual term
+
+```text
+pairCoalescenceMass X t
+```
+
+is the only component depending jointly on the prime pair through its gap and
+a bad coalescence residue class.
+
+The reduced provider
+
+```text
+CollatzMovingPairCoalescenceMassZero
+```
+
+contains the elementary moving one-point decay conditions, the finite scale
+condition, and convergence of this residual coalescence mass. The module proves
+
+```text
+CollatzMovingPairCoalescenceMassZero
+  -> CollatzMovingPairExceptionalMassZero.
+```
+
+The corresponding literature-aligned and principal-sharp capstones are
+
+```text
+AHVRPNT_MAZUR_PUBLISHED_COLLATZ_COALESCENCE_MASS_CLOSURE
+AHVRPNT_SHARP_MAZUR_PUBLISHED_COLLATZ_COALESCENCE_MASS_CLOSURE.
+```
+
+This identifies the genuine two-prime frontier independently of the small-start
+and heavy-row errors.
+
 ## Literal AHVR predicates
 
 The analytic receiving modules define explicit finite objects:
@@ -191,26 +247,28 @@ and is used by the primary interface above.
 
 ## Main conditional closure
 
-The most concrete literature-aligned chain is
+The most reduced literature-aligned chain is
 
 ```text
 MazurPublishedOrdinaryDensity
 + FixedWindowVarianceRate
-+ CollatzMovingPairExceptionalMassZero
++ CollatzMovingPairCoalescenceMassZero
 -> PublishedOrdinaryCollatz.
 ```
 
-The capstone is
+The principal-sharp form replaces `FixedWindowVarianceRate` by
 
 ```text
-AHVRPNT_MAZUR_PUBLISHED_COLLATZ_EXCEPTIONAL_MASS_CLOSURE.
+SharpPrincipal.PrincipalSharp
++ RHToContinuousDyadicVariance.
 ```
 
 The remaining substantive inputs are therefore:
 
 - the exact imported/ported Mazur published density roots;
 - the fixed-window variance premise, or its established AHVRPNT provider;
-- vanishing of the explicit moving prime-pair exceptional mass.
+- elementary moving schedule decay for the one-prime cover terms;
+- vanishing of the explicit gap-dependent prime-pair coalescence mass.
 
 A native work pass would verify only the conditional Lean composition at its
 exact source revision. It would not prove any of these providers or establish
