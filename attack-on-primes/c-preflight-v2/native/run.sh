@@ -5,10 +5,11 @@ src="$(cd -- "$(dirname -- "$0")" && pwd)"
 work="$(mktemp -d "$PWD/.c-preflight-e01.XXXXXXXX")"
 trap 'rm -rf -- "$work"' EXIT
 cd -- "$work"
-printf 'C_PREFLIGHT_ONLY request=%s worker=%s\n' "${REQUEST_ID:-unbound}" "${RUNNER_NAME:-unbound}"
-if [[ "${SLOT:-}" != 01 || "${RUNNER_NAME:-}" != Leaner ]]; then
-  echo 'ERROR wrong worker binding'; exit 3
-fi
+python3 -I -B -c 'import json,os,sys
+lease=json.loads(os.environ["LEANER_NATIVE_LEASE"])
+if lease.get("slot")!="01" or not lease.get("request","").startswith("prime-c-preflight-v2-e01-"):
+    sys.exit("ERROR wrong native lease binding")
+print("C_PREFLIGHT_ONLY request="+lease["request"]+" worker=leaner-e-01 source="+lease["source"],flush=True)'
 for f in sieve.c prime_test.c; do
   [[ -s "$src/$f" ]] || { echo "ERROR missing $f"; exit 3; }
 done
