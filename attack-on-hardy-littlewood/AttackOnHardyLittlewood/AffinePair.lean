@@ -38,11 +38,11 @@ def rightForm (pair : PrimitiveAffinePair) (n : Nat) : Nat :=
 
 @[simp] theorem leftForm_zero (pair : PrimitiveAffinePair) :
     pair.leftForm 0 = pair.leftIntercept := by
-  rfl
+  simp [leftForm]
 
 @[simp] theorem rightForm_zero (pair : PrimitiveAffinePair) :
     pair.rightForm 0 = pair.rightIntercept := by
-  rfl
+  simp [rightForm]
 
 end PrimitiveAffinePair
 
