@@ -1,0 +1,77 @@
+{
+  "schema": "attack-on-stokes-a-tierable-global-audit-targets-v1",
+  "version": "1.0.0",
+  "branch": "main",
+  "classification": "PREPARED_SOURCE_ONLY",
+  "project_goal_changed": false,
+  "worker_assigned": false,
+  "compile_request_created": false,
+  "local_lean_run": false,
+  "kernel_audit_run": false,
+  "evidence_promotion": false,
+  "targets": [
+    {
+      "id": "AT-AUDIT-MASTER",
+      "package": "sieg-und-heil",
+      "target": "+MasterPackage.ATierableGlobalAudit:leanArts",
+      "source": "sieg-und-heil/MasterPackage/ATierableGlobalAudit.lean",
+      "scope": [
+        "canonical Langlands AxiomEndpointBatch",
+        "actual-character sharp AHVRPNT input",
+        "selected Universal-Grand-Dedekind six-node chain",
+        "forward-only and full-equivalence design-stage closures",
+        "MASTER_PACKAGE two-WX capstones",
+        "fixed-anchor TPC admissions",
+        "Weil shifted-margin TPC admissions",
+        "Goldbach parity-energy identity and receivers"
+      ],
+      "expected_terminal_state": "FINISHED native work check only",
+      "not_claimed": [
+        "unconditional Challenger proof",
+        "final certification",
+        "database admission",
+        "theorem-binary publication"
+      ]
+    },
+    {
+      "id": "AT-AUDIT-MMSM-QE",
+      "package": "B-Tier-Lean-Tree-Mirror",
+      "target": "+BTierLeanTreeMirror.ATierableGlobalAudit:leanArts",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/ATierableGlobalAudit.lean",
+      "scope": [
+        "QUANTUM_EXCLUSION zero-defect equivalences",
+        "ordered finite-certificate mass identities",
+        "finite-observation receivers",
+        "physical exclusion to selected-GGH bridge",
+        "MMSM per-cell and all-cell assembly"
+      ],
+      "expected_terminal_state": "FINISHED native work check only",
+      "not_claimed": [
+        "native action-domain identification",
+        "Gaussian zero-defect estimate",
+        "selected-representation null gap",
+        "MMSM closure",
+        "final certification",
+        "database admission",
+        "theorem-binary publication"
+      ]
+    }
+  ],
+  "future_submission_contract": {
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "immutable_request_required": true,
+    "required_fields": [
+      "repository",
+      "commit",
+      "package",
+      "target",
+      "worker"
+    ],
+    "explicit_worker_assignment_required": true,
+    "github_hosted_lean_forbidden": true,
+    "assistant_local_lean_forbidden": true,
+    "polling": false,
+    "status_read_starts_build": false
+  }
+}
