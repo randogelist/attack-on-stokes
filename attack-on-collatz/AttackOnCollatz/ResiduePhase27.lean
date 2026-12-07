@@ -46,25 +46,35 @@ def residuePhase27 (r : ℕ) : ℕ :=
 
 /-- The nonterminal residue set is closed until a return to the section. -/
 theorem residueStep27_interior_or_return
-    (r parity : ℕ) (hr : r < 27) (hp : parity < 2)
+    (r parity : ℕ) (_hr : r < 27) (_hp : parity < 2)
     (hsrc : InteriorResidue27 r) :
     InteriorResidue27 (residueStep27 r parity) ∨
       residueStep27 r parity = 20 := by
-  interval_cases r <;> interval_cases parity <;>
-    norm_num [InteriorResidue27, residueStep27] at hsrc ⊢
+  interval_cases r <;> interval_cases parity
+  all_goals
+    try norm_num [InteriorResidue27, residueStep27] at hsrc
+  all_goals
+    norm_num [InteriorResidue27, residueStep27]
 
 /-- Complete finite phase classification of every nonreturn transition. -/
 theorem residueStep27_phase_classification
-    (r parity : ℕ) (hr : r < 27) (hp : parity < 2)
+    (r parity : ℕ) (_hr : r < 27) (_hp : parity < 2)
     (hsrc : InteriorResidue27 r)
     (hnotReturn : residueStep27 r parity ≠ 20) :
     residuePhase27 (residueStep27 r parity) < residuePhase27 r ∨
       (LargeCoreResidue27 r ∧
         LargeCoreResidue27 (residueStep27 r parity)) ∨
       (r = 26 ∧ parity = 1 ∧ residueStep27 r parity = 26) := by
-  interval_cases r <;> interval_cases parity <;>
+  interval_cases r <;> interval_cases parity
+  all_goals
+    try norm_num [InteriorResidue27, LargeCoreResidue27,
+      residuePhase27, residueStep27] at hsrc
+  all_goals
+    try norm_num [InteriorResidue27, LargeCoreResidue27,
+      residuePhase27, residueStep27] at hnotReturn
+  all_goals
     norm_num [InteriorResidue27, LargeCoreResidue27,
-      residuePhase27, residueStep27] at hsrc hnotReturn ⊢
+      residuePhase27, residueStep27]
 
 /-- Actual shortcut transitions inherit the finite phase classification. -/
 theorem step_phase_classification {n : ℕ}
