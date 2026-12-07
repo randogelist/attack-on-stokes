@@ -1,5 +1,5 @@
 import FrontierSuper.PrimeSpectrum
-import FrontierSuper.ReturnCertificate27
+import FrontierSuper.Constructive27
 
 /-! Endpoint selection module. The printed theorem signatures expose all
 conditional inputs. This is not a recorded audit; an authorized E: worker
@@ -13,3 +13,5 @@ must elaborate the module and produce matching evidence. -/
 #check FrontierSuper.BAD_CAPTURE_AND_RETURN_RANKING_27_IMPLIES_COLLATZ
 #check FrontierSuper.FINITE_RETURN_CERTIFICATE_27_IMPLIES_SHORTCUT_COLLATZ
 #check FrontierSuper.FINITE_RETURN_CERTIFICATE_27_IMPLIES_COLLATZ
+#check FrontierSuper.MONKS_AND_FINITE_RETURN_CERTIFICATE_27_IMPLIES_SHORTCUT_COLLATZ
+#check FrontierSuper.MONKS_AND_FINITE_RETURN_CERTIFICATE_27_IMPLIES_COLLATZ
