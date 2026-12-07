@@ -1,13 +1,13 @@
-import AttackOnHardyLittlewood.PairEndpoint
+import AttackOnHardyLittlewood.PairFrontier
 
 /-!
 # Closed prebuild model for the fixed-gap Hardy--Littlewood spine
 
-This module gives a completely inhabited synthetic model of every proposition
-and every bridge in the B-Tier pair spine.  It is not a mathematical model of
-prime correlations.  Its role is to force the native work check through all
-public receiver and equivalence paths without introducing an axiom, `sorry`, or
-an asserted research conclusion.
+This module gives a completely inhabited synthetic model of every proposition,
+analytic component, and bridge in the B-Tier pair spine.  It is not a
+mathematical model of prime correlations.  Its role is to force the native work
+check through all public receiver and equivalence paths without introducing an
+axiom, `sorry`, or an asserted research conclusion.
 -/
 
 namespace AttackOnHardyLittlewood
@@ -57,7 +57,24 @@ def pairPrebuildSpine : PairBridgeSpine pairPrebuildStatements where
     · intro _ _
       trivial
 
-/-- Closed AHVRPNT-facing interface for exercising the final receiver. -/
+/-- Closed five-component realization of the logarithmic-derivative frontier. -/
+def pairPrebuildComponents :
+    PairLogDerivativeComponents pairPrebuildStatements where
+  shiftBoxUniformity := True
+  diagonalIdentification := True
+  singularSeriesIdentification := True
+  movingMellinControl := True
+  subcriticalError := True
+  shiftBoxUniformityClosed := True.intro
+  diagonalIdentificationClosed := True.intro
+  singularSeriesIdentificationClosed := True.intro
+  movingMellinControlClosed := True.intro
+  subcriticalErrorClosed := True.intro
+  assemble := by
+    intro _ _ _ _ _
+    trivial
+
+/-- Closed AHVRPNT-facing interface for exercising the original receiver. -/
 def pairPrebuildAHVRInterface : AHVRPairInterface pairPrebuildStatements where
   ahvrpnt := True
   twoPointInput := True
@@ -68,11 +85,29 @@ def pairPrebuildAHVRInterface : AHVRPairInterface pairPrebuildStatements where
     intro _ _
     trivial
 
+/-- Closed AHVRPNT interface exposing the five components separately. -/
+def pairPrebuildAHVRComponentInterface :
+    AHVRPairComponentInterface pairPrebuildStatements where
+  ahvrpnt := True
+  twoPointInput := True
+  rhClosure := by
+    intro _
+    trivial
+  componentsClosure := by
+    intro _ _
+    exact pairPrebuildComponents
+
 /-- The direct RH plus pair-Gram receiver is fully instantiated. -/
 theorem PAIR_PREBUILD_DIRECT_RECEIVER :
     PairStatements.AllPrimePairs pairPrebuildStatements :=
   HARDY_LITTLEWOOD_PAIR_ALL_FIXED_FROM_LOGDERIV
     pairPrebuildStatements pairPrebuildSpine True.intro True.intro
+
+/-- The decomposed five-component receiver is fully instantiated. -/
+theorem PAIR_PREBUILD_COMPONENT_RECEIVER :
+    PairStatements.AllPrimePairs pairPrebuildStatements :=
+  HARDY_LITTLEWOOD_PAIR_ALL_FIXED_FROM_COMPONENTS
+    pairPrebuildStatements pairPrebuildSpine pairPrebuildComponents True.intro
 
 /-- The four equivalence ribs are fully instantiated together. -/
 theorem PAIR_PREBUILD_EQUIVALENCE_ATLAS :
@@ -93,5 +128,12 @@ theorem PAIR_PREBUILD_AHVR_RECEIVER :
   AHVRPNT_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
     pairPrebuildStatements pairPrebuildSpine pairPrebuildAHVRInterface
     True.intro True.intro
+
+/-- The AHVRPNT component-facing receiver is fully instantiated. -/
+theorem PAIR_PREBUILD_AHVR_COMPONENT_RECEIVER :
+    PairStatements.AllPrimePairs pairPrebuildStatements :=
+  AHVRPNT_HARDY_LITTLEWOOD_PAIR_FROM_COMPONENTS
+    pairPrebuildStatements pairPrebuildSpine
+    pairPrebuildAHVRComponentInterface True.intro True.intro
 
 end AttackOnHardyLittlewood
