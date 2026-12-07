@@ -20,6 +20,7 @@ conversely, a Dickson witness n beyond R makes the finite window [R,n] nonempty.
 theorem AFFINE_TAIL_PRIME_COUNT_POSITIVE_OF_DICKSON
     (h : FiniteAffineSystem.DicksonConjecture) :
     AffineTailPrimeCountPositiveSector := by
+  classical
   intro S hEligible R
   obtain ⟨n, hRn, hPattern⟩ := h S hEligible R
   refine ⟨n, hRn, ?_⟩
