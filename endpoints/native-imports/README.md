@@ -32,6 +32,69 @@ archive, and do not run Lean, Lake, kernel audits, or hashing in the assistant
 workspace. A verified replacement remains scoped to its exact caller and
 source evidence; it does not by itself close an endpoint.
 
+## Copy the source closure of a module
+
+Run the cutout tool from a Git checkout with Python 3.11 or later.
+
+```sh
+python ci/copy_lean_closure.py --package B-Tier-Lean-Tree-Mirror --out ../finite-trace-cutout BTierLeanTreeMirror.MMSM.FiniteTraceCheck
+```
+
+Pass more module names to include multiple endpoints in the same cutout. The
+tool walks the imports serially, copies each reachable Lean file byte for byte,
+and keeps its Lean module path. It also copies literal file inclusions such as
+ProofWidgets JavaScript. `import-closure.json` records the direct imports,
+dependency order, source revisions, and imports supplied by the Lean toolchain.
+
+The project defaults to `HEAD`. For a package with dependencies, make its
+manifest's Git revisions available under `.lake/packages` or pass a different
+directory with `--packages`. The tool reads the pinned Git objects and resolves
+repository symlinks, so sparse checkouts work. It reads Lake TOML registrations
+and supports the default source layout for Lean-configured packages. The cutout
+is a source snapshot. Run build and cache checks through the native workflow.
+
+## Queue the current packages
+
+```sh
+python ci/queue_lean_cutouts.py --workers 12 --packages /path/to/packages --out ../endpoint-cutouts
+```
+
+The queue groups registered modules by package so common imports are copied once
+per package. `queue.json` indexes the bundles, complete roots, and blocked
+import chains. Repeat `--exclude-package` with repository-relative package
+paths to leave them out of a new queue. Use `--resume` with the same output
+directory to recover its package selection and retry packages with missing
+inputs. Repeat `--packages` to search additional local repositories for pinned
+revisions. The `--workers` setting controls source preparation.
+
+Both commands accept an optional `--c-scanner` library. Build it on Linux with
+`cc -O3 -fPIC -shared ci/lean_import_header.c -o ../lean_import_header.so`, or
+from an MSVC developer prompt with
+`cl /O2 /std:c17 /LD ci\lean_import_header.c /Fe..\lean_import_header.dll`.
+The C scanner handles ordinary import headers and delegates other syntax to
+the Python scanner.
+
+## Stage the original Lake layout
+
+```sh
+python ci/stage_lean_workspace.py --queue ../endpoint-cutouts/queue.json --packages /path/to/packages --workers 12 --out ../lean-build-workspace
+```
+
+The staged `project` checkout uses the queue's source revision. Its package
+directories, Lake configuration files, library targets, and caller imports
+match the original checkout. Each Git dependency is staged at the revision and
+location selected by the Lake lock, with its configured Git origin. Original
+local dependencies retain their relative paths. Windows checkouts can use
+directory junctions for the Spine source links.
+
+`workspace.json` records the Lake paths and source byte checks for each ready
+closure. For an original package without a lock, the staging tool uses its
+exact TOML pins and the dependencies' committed locks. Point `--asset-inputs`
+at a catalog of generated inputs when a pinned release supplies them outside
+Git. The original targets are ready for the usual native work-check workflow
+once its worker prerequisites are available. Pass `--verify-existing` with the
+same queue and output directory to recheck a staged workspace.
+
 ## Unified MMSM foundation (prepared source)
 
 See [mmsm-foundation.json](mmsm-foundation.json) for the isolated shared foundation, its closed import graph and prepared producer/receiver targets. This is not a verified `!=!` replacement or native work pass.
