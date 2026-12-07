@@ -1,0 +1,27 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v12",
+  "classification": "B_TIER_SIX_SECTOR_CORE_PREPARED_UNVERIFIED",
+  "generic_theorem": "MasterPackage.PublicFrontdoorV12.MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12",
+  "endpoint_factorization": "MasterPackage.PublicFrontdoorV12.ENDPOINT_PARAMETRIC_CLOSURE_FACTORS_THROUGH_V12",
+  "registered_theorem": "MasterPackage.PublicFrontdoorV12.REGISTERED_MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12",
+  "core_dependency_statement": {
+    "principal_ahvrpnt_endpoint_required_by_capstone": false,
+    "hvr_bernstein_endpoint_required_by_capstone": false,
+    "endpoint_links_role": "optional discharge route for one-point and twin sector obligations",
+    "registered_input_fixed_by_registered_wrapper": "ATierGrandRHStructural.cayleyAxiomEndpointPackage"
+  },
+  "remaining_explicit_frontiers": [
+    "six concrete sector obligations",
+    "AHVR<->GP pointwise rib",
+    "GP/HVR exact coordinate identification",
+    "BKQR<->Herglotz pointwise rib"
+  ],
+  "evidence": {
+    "native_work_check": "NOT_SUBMITTED",
+    "source_commit": "8be339eab5ab219c1bb9be78f5833cb5e7db9a08",
+    "target": "+MasterPackage.CurrentTopDownAuditV12:leanArts",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
