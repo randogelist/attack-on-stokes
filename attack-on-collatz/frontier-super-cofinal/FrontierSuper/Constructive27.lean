@@ -1,5 +1,6 @@
 import FrontierSuper.Capture27
 import FrontierSuper.ReturnMeasure27
+import FrontierSuper.LexReturnMeasure27
 import FrontierSuper.ReturnCertificate27
 import FrontierSuper.AffineReturnCertificate27
 
@@ -7,10 +8,11 @@ import FrontierSuper.AffineReturnCertificate27
 # Constructive `20 mod 27` Collatz front door
 
 The published strongly-sufficient input is separated into divergent-orbit and
-nontrivial-cycle clauses. Four termination interfaces are retained:
+nontrivial-cycle clauses. Five termination interfaces are retained:
 
 * abstract well-foundedness of the first-return relation;
 * an arbitrary measure into any well-founded target relation;
+* a lexicographic pair of natural measures;
 * a residue-only rank table, useful as a bounded-return baseline;
 * a state-dependent affine potential.
 
@@ -63,6 +65,27 @@ theorem MONKS_AND_RETURN_MEASURE_27_IMPLIES_COLLATZ
   BAD_CAPTURE_AND_RETURN_MEASURE_27_IMPLIES_COLLATZ
     (badOrbitHitsTwentyModTwentySeven_of_divergent_and_cycle hdiv hcycle)
     hWF measure hMeasure
+
+/-- The two capture inputs plus a lexicographic pair of natural measures imply
+shortcut Collatz. -/
+theorem MONKS_AND_NAT_LEX_MEASURE_27_IMPLIES_SHORTCUT_COLLATZ
+    (hdiv : DivergentOrbitHitsTwentyModTwentySeven)
+    (hcycle : NontrivialCycleHitsTwentyModTwentySeven)
+    (phase depth : ℕ → ℕ)
+    (hMeasure : NatLexReturnMeasure27 phase depth) : ShortcutCollatz :=
+  BAD_CAPTURE_AND_NAT_LEX_MEASURE_27_IMPLIES_SHORTCUT_COLLATZ
+    (badOrbitHitsTwentyModTwentySeven_of_divergent_and_cycle hdiv hcycle)
+    phase depth hMeasure
+
+/-- The phase-then-depth lexicographic front door to ordinary Collatz. -/
+theorem MONKS_AND_NAT_LEX_MEASURE_27_IMPLIES_COLLATZ
+    (hdiv : DivergentOrbitHitsTwentyModTwentySeven)
+    (hcycle : NontrivialCycleHitsTwentyModTwentySeven)
+    (phase depth : ℕ → ℕ)
+    (hMeasure : NatLexReturnMeasure27 phase depth) : Collatz :=
+  BAD_CAPTURE_AND_NAT_LEX_MEASURE_27_IMPLIES_COLLATZ
+    (badOrbitHitsTwentyModTwentySeven_of_divergent_and_cycle hdiv hcycle)
+    phase depth hMeasure
 
 /-- The two Monks-style capture inputs plus one valid finite residue-rank
 certificate imply shortcut Collatz. -/
