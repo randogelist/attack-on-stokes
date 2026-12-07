@@ -17,3 +17,4 @@ import AttackOnCollatz.AHVRSupportPrimeDescent
 import AttackOnCollatz.AHVRSupportPrimeCertificate
 import AttackOnCollatz.AHVRSupportCertificateBridge
 import AttackOnCollatz.AHVRSupportCertificateExistence
+import AttackOnCollatz.AHVRSupportAnalyticCertificateBridge
