@@ -9,9 +9,9 @@ import AttackOnHardyLittlewood.StrengthenedEndpoint
 /-!
 # Closed prebuild model for the strengthened spine
 
-The model below inhabits every proposition by `True`.  It validates the Lean
-wiring only; it is not evidence for any arithmetic, AHVR, Schatten, or
-Hardy--Littlewood theorem.
+The model inhabits every proposition, AX input, and WX input by `True`. It
+validates Lean wiring only; it is not evidence for arithmetic, AHVR, Schatten,
+or Hardy--Littlewood mathematics.
 -/
 
 namespace AttackOnHardyLittlewood
@@ -94,11 +94,11 @@ def strengthenedPrebuildSpine :
     intro _ _ _ _
     trivial
 
-/-- Closed AHVR-facing interface used only by the prebuild. -/
+/-- Closed `AX_AHVRPNT`/`WX_TWO_POINT_INPUT` interface. -/
 def strengthenedPrebuildInterface :
     StrengthenedAHVRInterface strengthenedPrebuildStatements where
-  ahvrpnt := True
-  twoPointInput := fun _ => True
+  AX_AHVRPNT := True
+  WX_TWO_POINT_INPUT := fun _ => True
   fixedDenominatorClosure := by
     intro _ _ _
     trivial
@@ -131,18 +131,24 @@ theorem STRENGTHENED_PREBUILD_ALL_ADMISSIONS :
     ⟨strengthenedPrebuildAdmission,
       ⟨strengthenedPrebuildAdmission, True.intro⟩⟩
 
-/-- Closed two-point inputs for the two-entry registry. -/
-theorem STRENGTHENED_PREBUILD_ALL_TWO_POINT_INPUTS :
-    StrengthenedAHVRInterface.AllTwoPointInputs
+/-- Closed WX inputs for the two-entry registry. -/
+theorem STRENGTHENED_PREBUILD_ALL_WX_TWO_POINT_INPUTS :
+    StrengthenedAHVRInterface.AllWXTwoPointInputs
       strengthenedPrebuildInterface strengthenedPrebuildRegistry := by
   change True ∧ True ∧ True
   exact ⟨True.intro, ⟨True.intro, True.intro⟩⟩
 
-/-- The complete one-pair strengthened receiver is inhabited. -/
+/-- Compatibility name for the pre-convention work-input theorem. -/
+theorem STRENGTHENED_PREBUILD_ALL_TWO_POINT_INPUTS :
+    StrengthenedAHVRInterface.AllTwoPointInputs
+      strengthenedPrebuildInterface strengthenedPrebuildRegistry :=
+  STRENGTHENED_PREBUILD_ALL_WX_TWO_POINT_INPUTS
+
+/-- The complete one-pair strengthened AX/WX receiver is inhabited. -/
 theorem STRENGTHENED_PREBUILD_ONE_PAIR :
     strengthenedPrebuildStatements.primePairHardyLittlewood
       strengthenedPrebuildPair :=
-  AHVR_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR
+  AX_AHVRPNT_WX_TWO_POINT_TO_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR
     strengthenedPrebuildStatements strengthenedPrebuildSpine
     strengthenedPrebuildInterface strengthenedPrebuildPair
     strengthenedPrebuildAdmission True.intro True.intro
@@ -165,6 +171,6 @@ theorem STRENGTHENED_PREBUILD_FINITE_FAMILY :
     strengthenedPrebuildStatements strengthenedPrebuildSpine
     strengthenedPrebuildInterface strengthenedPrebuildRegistry
     STRENGTHENED_PREBUILD_ALL_ADMISSIONS True.intro
-    STRENGTHENED_PREBUILD_ALL_TWO_POINT_INPUTS
+    STRENGTHENED_PREBUILD_ALL_WX_TWO_POINT_INPUTS
 
 end AttackOnHardyLittlewood
