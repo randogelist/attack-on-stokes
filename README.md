@@ -28,65 +28,136 @@ Start with:
 1. [Project goal](PROJECT_GOAL.txt)
 2. [A-Tierable axiom and strong-identity register](A-TIERABLE-AXIOMS.md)
 3. [A-Tier navigation and evidence boundaries](A_TIER/README.md)
-4. [Machine-readable axiom and identity atlas](A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json)
-5. [Machine-readable strong theorem-root index](A_TIER/STRONG_IDENTITY_ROOTS.json)
-6. [Universal–Grand–Dedekind axiom addendum](A_TIER/UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md)
-7. [Grand-RH and PLSI analytic identity atlas](A_TIER/GRAND_RH_PLSI_IDENTITIES.md)
-8. [Axiom-elimination roadmap](A_TIER/AXIOM_ELIMINATION_ROADMAP.md)
-9. [Dependency graphs](A_TIER/DEPENDENCY_GRAPH.md)
-10. [Prepared audit-target manifest](A_TIER/GLOBAL_AUDIT_TARGETS.json)
-11. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
-12. [Mathematical specification](docs/QUANTUM_EXCLUSION.md)
-13. [QUANTUM_EXCLUSION endpoints](endpoints/QUANTUM_EXCLUSION.md) and [machine register](endpoints/QUANTUM_EXCLUSION.json)
-14. [MMSM endpoints](endpoints/MMSM_ENDPOINTS.md) and [machine register](endpoints/MMSM_ENDPOINTS.json)
+4. [Current minimal MasterPackage frontier V12](A_TIER/MASTERPACKAGE_MINIMAL_AX_FRONTIER_V12.md)
+5. [Machine-readable axiom and identity atlas](A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json)
+6. [Initial strong theorem-root index](A_TIER/STRONG_IDENTITY_ROOTS.json)
+7. [Extended theorem-root index V2](A_TIER/EXTENDED_IDENTITY_ROOTS_V2.json)
+8. [Universal–Grand–Dedekind axiom addendum](A_TIER/UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md)
+9. [Grand-RH and PLSI analytic identity atlas](A_TIER/GRAND_RH_PLSI_IDENTITIES.md)
+10. [NSE, QFB, and computability identity atlas](A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md)
+11. [Arithmetic and certificate identity atlas](A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md)
+12. [Yang–Mills transfer identity atlas](A_TIER/YANG_MILLS_TRANSFER_IDENTITIES.md)
+13. [Axiom-elimination roadmap](A_TIER/AXIOM_ELIMINATION_ROADMAP.md)
+14. [Dependency graphs](A_TIER/DEPENDENCY_GRAPH.md)
+15. [Prepared audit-target manifest](A_TIER/GLOBAL_AUDIT_TARGETS.json)
+16. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
+17. [Mathematical specification](docs/QUANTUM_EXCLUSION.md)
+18. [QUANTUM_EXCLUSION endpoints](endpoints/QUANTUM_EXCLUSION.md) and [machine register](endpoints/QUANTUM_EXCLUSION.json)
+19. [MMSM endpoints](endpoints/MMSM_ENDPOINTS.md) and [machine register](endpoints/MMSM_ENDPOINTS.json)
 
-The A-Tierable registers separate the canonical ten-field AX batch from
-noncentral target-backed and design-stage bridge axioms. In particular, they
-record the exact selected Universal–Grand–Dedekind six-node chain and prevent
-its strong axiom-dependent consequences from being mistaken for unconditional
-proofs.
+## Current MasterPackage dependency surface
 
-The strong-root index names exact declarations and records whether each entry is
-an axiom atlas, a theoremic conditional identity, an axiom-backed consequence,
-an open-work receiver, a negative obstruction, or a named research boundary.
-It also records the source path, load-bearing inputs, and the limitation that
-must survive downstream reuse.
+The canonical ten-field AX batch remains a project-wide registry. It is not the
+minimal carrier of the current MasterPackage capstone.
 
-The Grand-RH/PLSI addendum expands the Poisson–Lelong, PLSI, prime-Laguerre,
-weighted Fourier, circle-moment, AAUR, Taylor, and completed-zero equivalence
-layers. It also records the normalization obstruction preventing a raw universal
-identification of the prime-Laguerre coefficients with probability-normalized
-HVR moments.
-
-The elimination roadmap orders finite proof recovery, frozen-source
-reconnection, object identification, cross-family Cayley bridges, the two
-MASTER_PACKAGE work inputs, MMSM native providers, and native GGH graph
-inversion. The dependency graphs show which arrows are theoremic and which
-remain AX, WX, or native-provider inputs.
-
-Four focused dependency targets are registered as prepared current-main source:
+The sharp V12 core is:
 
 ```text
+arbitrary structural-Cayley carrier
++ six concrete sector obligations
++ AHVR/GP pointwise equivalence
++ GP/HVR exact coordinate identification
++ BKQR/Herglotz pointwise equivalence
+------------------------------------------------
+minimal five-formulation MASTER_PACKAGE
++ all six Challengers.
+```
+
+The registered V12 wrapper fixes only the structural Cayley endpoint. Principal
+AHVRPNT and HVR Bernstein are optional routes for constructing the one-point
+and twin sector fields; they are not capstone dependencies.
+
+Named roots:
+
+```lean
+MasterPackage.PublicFrontdoorV12
+  .MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12
+
+MasterPackage.PublicFrontdoorV12
+  .ENDPOINT_PARAMETRIC_CLOSURE_FACTORS_THROUGH_V12
+
+MasterPackage.PublicFrontdoorV12
+  .REGISTERED_MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12.
+```
+
+The V12 register records `native_work_check = NOT_SUBMITTED` for the current
+source target. Earlier V10 and Frontier V3 requests remain source-bound and
+terminally `UNKNOWN`.
+
+## Identity-register architecture
+
+The registers now separate:
+
+```text
+visible project axioms and external theorem stubs;
+conditional equivalence theorems;
+axiom-backed selected consequences;
+open WX/native/provider closures;
+negative obstructions to proposed shortcuts;
+historical source-bound work passes;
+named B-Tier research boundaries.
+```
+
+The theorem-root indexes record exact declarations, source paths, load-bearing
+inputs, and limitations. A theorem can be correct as a conditional identity
+while its currently selected inhabitant remains axiom-backed.
+
+The number-theory and spectral registers cover:
+
+```text
+RH/QQRH/H_XY/Cayley;
+Dirichlet-GRH and Dedekind/Grand/Universal chains;
+Poisson–Lelong and global/local PLSI;
+prime-Laguerre, weighted L1/L2, Toeplitz, circle moments, and AAUR;
+Twin-prime, Hardy–Littlewood, Goldbach, prime-root, Collatz, and odd-zeta lanes.
+```
+
+The PDE/computability register covers:
+
+```text
+periodic action ↔ maximal lifetime;
+XRegular = ordinary regularity;
+QFB single-window action ↔ regularity;
+Weak Fourierman same-trajectory continuation;
+QFA bottom-up closures and domain transfers;
+infinitesimal-QF ↔ positive-time strong evolution;
+bounded Turing core and FRONTKNOB totality;
+finite-depth transfer extinction;
+connections to QUANTUM_EXCLUSION and MMSM.
+```
+
+The Yang–Mills register isolates the sole package-local NSE-obstruction axiom,
+the abstract GP/Markov conductance implications, and the still-open physical
+continuum and GGH packet-transfer obligations. It does not claim a continuum
+Yang–Mills construction or settle the mass-gap problem.
+
+## Evidence and audit targets
+
+Prepared or existing focused dependency targets include:
+
+```text
++MasterPackage.CurrentTopDownAuditV12:leanArts
 +MasterPackage.ATierableGlobalAudit:leanArts
 +BTierLeanTreeMirror.ATierableGlobalAudit:leanArts
 +LanglandsAssembly.GrandRHArithmeticSkeletonAudit:leanArts
 +LanglandsAssembly.PLSIAxiomaticMaster:leanArts
 ```
 
-No current worker is assigned and no immutable compiler request has been
-created for these targets. Historical receipts for older Grand-RH/PLSI sources
-remain bound to their exact revisions.
+No current worker result is claimed for V12 or the new documentation batch.
+Historical receipts for Grand-RH, PLSI, prime-root, Collatz submodules, and
+other packages remain attached only to their exact source commits and targets.
 
-The existing package entry point imports both anchors:
+The existing package entry point imports both root anchors:
 
 ```lean
 import BTierLeanTreeMirror
 ```
 
 The [aggregate](B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean) connects the
-existing MMSM modules to the new regularity, measure, certificate, and bridge
-modules. [Reduced repository input](endpoints/ROOT_INPUT.md) records the
-routine and conditional reads.
+MMSM modules to regularity, exceptional measure, finite certificates,
+observations, infinitesimal-time, computability, continuation, and bridge
+modules. [Reduced repository input](endpoints/ROOT_INPUT.md) records the routine
+and conditional reads.
 
 ## Pointwise B-Tier research architecture
 
@@ -99,12 +170,12 @@ conditional receiving theorems from actual closure evidence.
 
 ## What remains open
 
-Native providers must identify the action domain with ordinary NSE regularity,
-construct the prescribed fixed Gaussian laws, establish zero defect and a null
-selected-representation gap, and supply exact selected-witness soundness for
-every quantified cell. The Gaussian finite-observation route is specified at
-paper level; no numerical probability integrator or effective certificate
-enumerator is implemented here.
+Native providers must identify the action domain with ordinary NSE regularity
+where not already supplied, construct the prescribed fixed Gaussian laws,
+establish zero defect and a null selected-representation gap, and supply exact
+selected-witness soundness for every quantified cell. The finite-observation,
+finite-certificate, bounded-core, and transfer-extinction routes are logical
+receivers until their native estimates and effective constructions are built.
 
 GGH remains the underlying representation spine:
 [GGH source](Spine/GGH.lean), [GGH endpoint](endpoints/GGH_ENDPOINT.txt).
@@ -114,13 +185,12 @@ Historical and lateral work remains indexed in
 
 ## Evidence and execution
 
-These files contain B-Tier definitions and proof candidates with explicit
-hypotheses. No current-source Lean work pass, final certification, database
-admission, or compiled theorem binary is claimed. Historical receipts apply
-only to their exact historical sources.
+These files contain B-Tier definitions, conditional theorems, proof candidates,
+and explicit research hypotheses. No source publication or static register
+promotes a theorem to a native pass, final certification, database admission,
+or compiled theorem binary.
 
-Compilation requires an explicitly assigned native E-backed WSL Leaner
-worker under [CI_WORKFLOW.md](CI_WORKFLOW.md) and
-[ci/workflow.json](ci/workflow.json). Assistant-local Lean, Lake, kernel audits,
-and hashing are prohibited. No worker was assigned or dispatched for this
-source-development revision.
+Compilation requires an explicitly assigned native E-backed WSL Leaner worker
+under [CI_WORKFLOW.md](CI_WORKFLOW.md) and [ci/workflow.json](ci/workflow.json).
+Assistant-local Lean, Lake, kernel audits, and hashing are prohibited. No worker
+was assigned or dispatched for this documentation revision.
