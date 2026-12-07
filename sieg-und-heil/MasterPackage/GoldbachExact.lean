@@ -27,6 +27,7 @@ theorem weightedCount_pos_of_hasPrimePair
     0 < FiniteCore.weightedCount N := by
   classical
   rcases h with ⟨p, q, hp, hq, hpq⟩
+  have hqpos : 0 < q := hq.pos
   have hpN : p < N := by
     omega
   have hsub : N - p = q := by
