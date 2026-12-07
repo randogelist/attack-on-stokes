@@ -1,7 +1,7 @@
 imported_module	direct_sites	legacy_register_status	current_source_status	caller_paths
 Mathlib.Algebra.BigOperators.Fin	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/SmallIdentities/LeafCompatibility.lean
 Mathlib.Algebra.BigOperators.Group.Finset.Defs	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/SmallIdentities/FiniteSum.lean
-Mathlib.Algebra.Field.GeomSum	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/LimitCore.lean
+Mathlib.Algebra.BigOperators.Intervals	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/LimitCore.lean
 Mathlib.Algebra.Module.ZLattice.Basic	1	MISSING_IN_LEGACY	DIRECT_PRESENT	Spine/lateral/D1-TRANSFER/FiniteFrontTransfer.lean
 Mathlib.Algebra.Order.BigOperators.Group.Finset	1	MISSING_IN_LEGACY	DIRECT_PRESENT	Spine/M05/SpectralProvider.lean
 Mathlib.Analysis.Calculus.ContDiff.Convolution	1	MISSING_IN_LEGACY	DIRECT_PRESENT	Spine/lateral/D1-TRANSFER/PlanarTestSeparation.lean
@@ -16,8 +16,8 @@ Mathlib.Analysis.InnerProductSpace.Adjoint	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	Sp
 Mathlib.Analysis.InnerProductSpace.Calculus	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	Spine/M06/NormalFlow.lean
 Mathlib.Analysis.SpecialFunctions.ExpDeriv	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	Spine/M06/ScalarDecay.lean
 Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc	1	MISSING_IN_LEGACY	DIRECT_PRESENT	Spine/lateral/D1-TRANSFER/PlanarExpandingSquares.lean
-Mathlib.Analysis.SpecificLimits.Basic	3	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/LimitCore.lean; B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/SeriesCore.lean; Spine/M02/Picard.lean
-Mathlib.Data.ENNReal.Operations	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/ENNRealCore.lean
+Mathlib.Analysis.SpecificLimits.Basic	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	Spine/M02/Picard.lean
+Mathlib.Data.ENNReal.Basic	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/ENNRealCore.lean
 Mathlib.Data.Fintype.Basic	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/SmallIdentities/FiniteSum.lean
 Mathlib.Data.Real.Basic	4	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean; B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/SmallIdentities/ScalarOrder.lean; B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/InfinitesimalTime/Core.lean; Spine/M02/CriticalAdmission.lean
 Mathlib.MeasureTheory.Integral.Bochner.Set	2	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/CappedTightness.lean; B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/SmallIdentities/CappedTightness.lean
@@ -31,9 +31,11 @@ Mathlib.MeasureTheory.Measure.NullMeasurable	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	
 Mathlib.MeasureTheory.Measure.Real	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/PrefixTightness.lean
 Mathlib.MeasureTheory.Measure.Restrict	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/Measure.lean
 Mathlib.MeasureTheory.Measure.Typeclasses.Probability	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/ProbabilityMass.lean
-Mathlib.Order.CompleteLattice.Basic	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/CompleteLatticeCore.lean
+Mathlib.Order.CompleteLattice.Defs	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/CompleteLatticeCore.lean
+Mathlib.Order.Filter.AtTopBot.Archimedean	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/LimitCore.lean
 Mathlib.Order.SetNotation	3	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/FiniteTrace.lean; B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/SetCompatibility.lean; B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/SmallIdentities/LeafCompatibility.lean
 Mathlib.Topology.Algebra.InfiniteSum.ENNReal	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/SeriesCore.lean
+Mathlib.Topology.Algebra.Order.Field	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/LimitCore.lean
 Mathlib.Topology.Basic	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/InfinitesimalTime/Core.lean
 Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	Spine/lateral/D1-TRANSFER/PlanarWeakLimit.lean
 Mathlib.Topology.MetricSpace.Cauchy	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	Spine/M06/ScalarDecay.lean

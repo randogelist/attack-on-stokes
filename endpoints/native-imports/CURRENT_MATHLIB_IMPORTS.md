@@ -1,6 +1,6 @@
-# Current Mathlib direct-import register — N02
+# Current Mathlib direct-import register — N03
 
-Source revision: `b0f39d117864be52385cbd30246c9c5b7e0f9798` (main).
+Source revision: `0058e8526b6c34ff294dc6407d8428d0dd858b01` (main).
 Observed provider: `286f544daf68c3dbb0aba5f3493f105d92157d78` (unchanged).
 Status: **STATIC_SOURCE_INVENTORY; PARTIAL_REPOSITORY_COVERAGE**.
 
@@ -11,20 +11,23 @@ compiler result, an axiom audit, or a proof of independence from Mathlib.
 
 ## Current source state
 
-| Measure | Baseline | N01 source | N02 source |
-| --- | ---: | ---: | ---: |
-| Lean files in scoped directories | 89 | 90 | 90 |
-| Distinct direct Mathlib names | 50 | 47 | 43 |
-| Direct caller/import pairs | 63 | 57 | 52 |
-| Names absent from the legacy direct register | 21 | 20 | 20 |
-| Sites using names omitted by the legacy register | 22 | 21 | 21 |
+| Measure | Baseline | N01 source | N02 source | N03 source |
+| --- | ---: | ---: | ---: | ---: |
+| Lean files in scoped directories | 89 | 90 | 90 | 90 |
+| Distinct direct Mathlib names | 50 | 47 | 43 | 45 |
+| Direct caller/import pairs | 63 | 57 | 52 | 52 |
+| Names absent from the legacy direct register | 21 | 20 | 20 | 22 |
+| Sites using names omitted by the legacy register | 22 | 21 | 21 | 23 |
 
 The original scan is preserved at source revision
 `2a6047e3ffe73936b763239b28dd243a1b407741`.
 N01 changes four existing caller files and adds the Init-only FiniteTraceCore.
-N02 changes three existing Spine files only. The current register has
-20 names / 27 sites under B-Tier, 25 names / 25 sites under Spine, and two
-common names. GGH is counted physically once under Spine.
+N02 changes three existing Spine files only. N03 narrows four B-Tier
+foundation modules. The current register has 21 names / 27 sites under B-Tier,
+25 names / 25 sites under Spine, and 1 common names. GGH is counted
+physically once under Spine. N03 adds narrower explicit dependencies while
+removing broad ones; the number of direct names is not a monotone measure
+of dependency size.
 
 ## N01 removals (source only)
 
@@ -81,6 +84,49 @@ also retain tactic calls. These must be addressed before cutting their
 inherited tactic dependencies. N02 does not change the MMSM aggregate's
 recorded Mathlib closure (2,245) or the extended closure (2,336).
 
+## N03 foundation reductions (source only)
+
+| Caller | Retired direct import |
+| --- | --- |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/LimitCore.lean` | `Mathlib.Analysis.SpecificLimits.Basic` |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/LimitCore.lean` | `Mathlib.Algebra.Field.GeomSum` |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/SeriesCore.lean` | `Mathlib.Analysis.SpecificLimits.Basic` |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/CompleteLatticeCore.lean` | `Mathlib.Order.CompleteLattice.Basic` |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/ENNRealCore.lean` | `Mathlib.Data.ENNReal.Operations` |
+
+| Caller | New lower-level direct import |
+| --- | --- |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/LimitCore.lean` | `Mathlib.Algebra.BigOperators.Intervals` |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/LimitCore.lean` | `Mathlib.Order.Filter.AtTopBot.Archimedean` |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/LimitCore.lean` | `Mathlib.Topology.Algebra.Order.Field` |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/CompleteLatticeCore.lean` | `Mathlib.Order.CompleteLattice.Defs` |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/ENNRealCore.lean` | `Mathlib.Data.ENNReal.Basic` |
+
+The exact finite geometric identity in LimitCore is derived by induction.
+The four isolated modules now have the following source import closures,
+computed from the pinned manifest with the changed source headers:
+
+| Module | Previous Mathlib modules | N03 Mathlib modules | Reduction |
+| --- | ---: | ---: | ---: |
+| LimitCore | 1,392 | 1,055 | 337 |
+| SeriesCore | 1,392 | 1,244 | 148 |
+| CompleteLatticeCore | 208 | 197 | 11 |
+| ENNRealCore | 657 | 654 | 3 |
+| Public aggregate | 2,245 | 2,245 | 0 |
+| LocalImportsCheck | 2,336 | 2,336 | 0 |
+
+Counts of isolated closures overlap and cannot be summed as a global
+reduction. SpecificLimits.Basic remains a direct dependency of Spine
+Picard and is also loaded by other transitive routes. Canonical field,
+order, topology, ENNReal and finite-set definitions remain Mathlib-based.
+Comparison-only FiniteSum/LeafCompatibility and SetCompatibility retain
+their upstream interfaces. None of the 16 cumulative source removals
+is verified by a native compiler; the five narrower imports are not
+evidence of Mathlib independence.
+
+The refreshed manifest retains all 2,643 module entries and uses the
+exact N03 source blob identities. These results are static only.
+
 ## Remaining inventory coverage
 
 The old direct-external.tsv and transitive tables were generated by the
@@ -112,5 +158,5 @@ python3 -B ci/list_mathlib_imports_static.py
 
 The generated source census is not a Lake reachability/minimal-import
 analysis. Only exact caller replacements with separately scoped evidence
-may be marked closed. N01 and N02 update proof-source implementations only. No project goal, provider pin,
+may be marked closed. N01 through N03 update proof-source implementations only. No project goal, provider pin,
 existing cache, worker assignment, or certified evidence status has changed.
