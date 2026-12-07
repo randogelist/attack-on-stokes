@@ -1,112 +1,206 @@
 # MASTER_PACKAGE — canonical current B-Tier index
 
-## Supersession notice
+## Evidence-separated status
 
-The previous V8 canonical index is superseded.
+Two source generations must be kept distinct.
 
-V8 used one registered principal AHVRPNT object as if it could serve as the
-endpoint for every primitive Dirichlet character. The upstream
-`AHVRPNTATierToSharp` adapter explicitly does not make that identification.
-
-V9 corrects the boundary: a genuine character-wise AHVRPNT family remains an
-explicit lift obligation, and only its modulus-one principal member is anchored
-to the registered principal AX object.
-
-## Canonical public front door
+### Last native work-passed generation
 
 ```lean
 MasterPackage.PublicFrontdoorV9.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V9
-```
-
-Canonical frontier:
-
-```lean
-MasterPackage.FrontierV2.MASTER_FRONTIER_V2
-```
-
-Closure theorem:
-
-```lean
 MasterPackage.FrontierV2.MASTER_FRONTIER_V2_CLOSES_V9
 ```
 
-Current classification:
+Exact work evidence:
 
 ```text
-B-Tier / A-Tierable candidate source
-native work check: NOT ESTABLISHED
-final certification: NONE
-database admission: NONE
-published theorem binary: NONE
+source:    f3b34346e296d0f7d49d26156defa68cd659364a
+request:   master-current-topdown-f3b34346-e01-r2
+run:       47944326405
+job:       147065804544
+worker:    leaner-e-01
+target:    +MasterPackage.CurrentTopDownAudit:leanArts
+phase:     build
+exit:      0
+jobs:      8762
+sorryAx:   not observed
 ```
+
+Classification:
+
+```text
+B_TIER_CONDITIONAL_NATIVE_WORK_PASS_NOT_FINAL_CERTIFIED
+```
+
+This is not final certification, database admission, or theorem-binary
+publication.
+
+### Current source frontier
+
+```lean
+MasterPackage.PublicFrontdoorV15.
+  NATIVE_CAYLEY_MASTER_PACKAGE_CANONICAL_MOMENT_PUBLIC_CONDITIONAL_CLOSURE_V15
+
+MasterPackage.FrontierV7.
+  NATIVE_CAYLEY_MASTER_FRONTIER_V7_CLOSES_V15
+```
+
+Exact submitted audit binding:
+
+```text
+source:    ccef8b005a959ef99e65cdd49cd69138494cf6df
+request:   master-current-v15-ccef8b00-e02-r1
+scheduler: c8dd184e8bd7d1a40560c8a716b2354643170353
+worker:    leaner-e-02
+target:    +MasterPackage.CurrentTopDownAuditV15:leanArts
+terminal:  UNKNOWN
+```
+
+Classification:
+
+```text
+B_TIER_CANONICAL_MOMENT_SUBMITTED_UNVERIFIED
+```
+
+No V15 native pass is claimed until an exact request-bound terminal receipt is
+observed.
+
+---
 
 ## One master identity
 
+The current carrier retains the same six internal sectors:
+
+```text
+zeroLine
+onePoint
+affineCorrelation
+affineTail
+twinPair
+goldbachReflection
+```
+
+The exact normal form is:
+
 ```lean
-MASTER_FORMULATION_AHVR U AX :=
-  ∀ sector : MasterSector, AHVRSectorStatement U AX sector
+MASTER_FORMULATION_AHVR_MINIMAL U AX
+  <-> Nonempty (SixSectorObligationsMinimal U AX)
 ```
 
-## Honest registered AX linkage
+No Challenger inhabitant is an AX input.
 
-Direct sector obligations:
+---
+
+## Native structural Cayley input
+
+The current project-specific carrier uses:
+
+```lean
+LanglandsAssembly.NativeTRCMForwardClosure.nativeCayleyIdentityPackage
+```
+
+through:
+
+```lean
+MasterPackage.NativeCayleyMinimalAX.NATIVE_CAYLEY_MINIMAL_AX_INPUTS
+```
+
+This replaces the visible registered endpoint
+`ATierGrandRHStructural.cayleyAxiomEndpointPackage` in the current front door.
+The native package explicitly constructs and proves:
 
 ```text
-ZERO_LINE
-AFFINE_CORRELATION
-AFFINE_TAIL
-GOLDBACH_REFLECTION
+Cayley defect zero iff center
+Cayley contraction one iff center
+unit-step energy saturation iff center
+off-line capture by a positive wedge slope
 ```
 
-One-point:
+The literature-conditional TR/CM theorem in the same upstream module is not
+used to construct this geometric identity package.
+
+---
+
+## Canonical moment carrier
+
+`GPTraceMomentData` and `HausdorffMomentData` have the same coordinate shape.
+The current front door therefore sets:
+
+```lean
+GP := MasterPackage.CanonicalGPHVRRib.gpTraceDataOfHausdorff M
+```
+
+and proves definitionally:
+
+```lean
+GPTraceMomentFormulation GP <-> HVRMomentFormulation M
+```
+
+There is no external `GPTraceHausdorffIdentification` field in the current
+frontier.
+
+The next middle rib remains theoremic:
+
+```lean
+HVRMomentFormulation M
+  <-> BKQRFormulation (derivedBKQRData M)
+```
+
+---
+
+## Sampled BKQR/Herglotz rib
+
+The former opaque input
 
 ```text
-CharacterwiseSharpAHVRPNTEndpoint family
-+ modulus-one principal anchor
-    family.endpoint(1, principal) = AX_PRINCIPAL_AHVRPNT
+BKQRAt <-> HerglotzAt
 ```
 
-The character-wise family is an explicit obligation. The single registered
-principal object is not replicated across characters.
-
-Twin:
+is split into:
 
 ```text
-AX_HVR_BERNSTEIN
-+ ExactRatioReadout
-+ BernsteinMomentIdentification
-+ registered Bernstein radius-one edge
+BKQRHerglotzSamplingIdentification
+  exact plus/minus profile-coordinate equations
+
+BKQRToHerglotzReconstruction
+  the one remaining analytic direction
 ```
 
-## Five formulations
+From exact sampling alone, the source proves:
+
+```lean
+HerglotzAt -> BKQRAt
+```
+
+by evaluation at the marked coordinates and continuity of `Complex.re`.
+Therefore only:
 
 ```text
-AHVR
-  <-> GP trace moments
-  <-> HVR Hausdorff moments
-  <-> BKQR two-moment tower
-  <-> Herglotz profile
+BKQRAt -> HerglotzAt
 ```
 
-Current reduction status:
+remains an analytic reconstruction frontier.
+
+---
+
+## Current V7 frontier
 
 ```text
-AHVR <-> GP
-  proposition-level frontier
-
-GP <-> HVR
-  theoremic after GPTraceHausdorffIdentification
-
-HVR <-> BKQR
-  theoremic from one Hausdorff moment tower
-
-BKQR <-> Herglotz
-  proposition-level analytic frontier
+1. Six concrete AHVR sector obligations
+2. AHVR <-> canonical GP, sector by sector
+3. Exact BKQR/Herglotz marked-coordinate sampling
+4. BKQR -> Herglotz analytic reconstruction
 ```
+
+The previously listed GP/HVR coordinate-identification group and the reverse
+Herglotz-to-BKQR logical field have both been removed from the current source
+frontier.
+
+---
 
 ## Challenger layer
 
-Six exact propositions exist at their appropriate specialization faces:
+The exact specialization faces remain:
 
 ```text
 zeroLine           <-> Universal RH
@@ -117,38 +211,30 @@ goldbachReflection <-> Strong Goldbach
 sharpAHVRPNT       <-> AHVRPNT
 ```
 
-The restricted faces remain explicit:
+The stronger-to-restricted maps remain explicit:
 
 ```text
-affineCorrelation -> fixedShift <-> Hardy–Littlewood
-onePoint          -> sharpAHVRPNT <-> AHVRPNT
+affineCorrelation -> fixedShift
+onePoint           -> sharpAHVRPNT
 ```
 
-## Current corrected frontier
+These equivalences and implications do not inhabit any open Challenger.
+
+---
+
+## Promotion boundary
+
+A source theorem, exact identity, successful native work check, and final
+certification are different evidence stages.
+
+Current state:
 
 ```text
-Direct sectors:
-  ZERO_LINE
-  AFFINE_CORRELATION
-  AFFINE_TAIL
-  GOLDBACH_REFLECTION
-
-Registered AX links:
-  CHARACTERWISE_AHVRPNT_LIFT anchored at principal modulus one
-  TWIN_BERNSTEIN_IDENTIFICATION
-  TWIN_HVR_BERNSTEIN_EDGE
-
-Coordinate identification:
-  GPTraceHausdorffIdentification
-
-Remaining proposition-level representation ribs:
-  AHVR <-> GP
-  BKQR <-> Herglotz
+V9 native work pass:        ESTABLISHED
+V15 source:                 PUBLISHED
+V15 immutable request:      SUBMITTED
+V15 terminal result:        UNKNOWN
+final certification:        NONE
+database admission:         NONE
+theorem-binary publication: NONE
 ```
-
-## Evidence boundary
-
-All of this remains source-level conditional architecture until the exact
-module/source/worker bindings receive matching native evidence. A native exit
-zero is a scoped work pass only; it is not final certification, database
-admission, or theorem publication.
