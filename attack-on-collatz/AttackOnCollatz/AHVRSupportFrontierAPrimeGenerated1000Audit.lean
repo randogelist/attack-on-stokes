@@ -7,3 +7,4 @@ set_option autoImplicit false
 #print axioms AttackOnCollatz.frontierAPrime_le_1000_reaches_two
 #print axioms AttackOnCollatz.frontierAPrime_le_1000_reaches_one
 #print axioms AttackOnCollatz.frontierA_all_primes_le_1000_reach_one
+#print axioms AttackOnCollatz.FRONTIER_A_PRIME_CUTOFF_1000_CERTIFIED
