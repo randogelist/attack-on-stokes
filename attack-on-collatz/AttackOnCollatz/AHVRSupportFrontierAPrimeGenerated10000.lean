@@ -19,8 +19,9 @@ def frontierAGeneratedPrimeCoalescenceBatch10000 :
   frontierAGeneratedPrimeCoalescenceBatch27 10000 10000
 
 /-- All primes `2 < p ≤ 10000` pass the exact finite coalescence checker. -/
-set_option maxRecDepth 1000000 in
-set_option maxHeartbeats 0 in
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+
 theorem frontierAGeneratedPrimeCoalescenceBatch10000_check :
     frontierAGeneratedPrimeCoalescenceBatch10000.check = true := by
   decide
