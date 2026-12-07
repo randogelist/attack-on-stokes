@@ -31,9 +31,8 @@ theorem window_mass_native04 [MeasurableSpace D]
   have hmass (m : Nat) : μ (W.admitted m) = ⨆ k, μ (finiteTraces W c m k) := by
     rw [← finiteTraces_exhaust W c m]
     apply NativeImports.Nativizer04.WindowContinuity.measure_iUnion_nat
-    · intro i j hij a
-      rintro ⟨x, hx, hk⟩
-      exact ⟨x, hx, hk.trans hij⟩
+    · intro i j hij
+      exact finiteTracePred_monotone W c m hij
     · exact hS m
   change μ (⋂ m, W.admitted m) = ⨅ m, ⨆ k, μ (finiteTraces W c m k)
   rw [NativeImports.Nativizer04.WindowContinuity.measure_iInter_nat (μ := μ) W.admitted_antitone hm]

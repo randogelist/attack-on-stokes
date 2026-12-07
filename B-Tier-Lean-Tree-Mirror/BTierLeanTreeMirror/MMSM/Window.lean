@@ -22,8 +22,7 @@ namespace Windows
 variable {D : Type u} (W : Windows.{u,v} D)
 
 theorem admitted_antitone : Antitone W.admitted :=
-  fun m n hmn =>
-    NativeImports.Nativizer05.IndexedSetCore.range_subset_of_lift (W.trace n) (W.trace m) (W.shorten hmn)
+  fun _ _ hmn => W.admittedPred_antitone hmn
 
 /-- Exact selected realization at the trace-image boundary. -/
 abbrev Realizes (M : Model.{u,w} D) : Prop :=
@@ -44,9 +43,8 @@ theorem window_mass [MeasurableSpace D]
   have hmass (m : Nat) : μ (W.admitted m) = ⨆ k, μ (finiteTraces W c m k) := by
     rw [← finiteTraces_exhaust W c m]
     apply NativeImports.Nativizer05.MeasureWindow.measure_iUnion_monotone_nat
-    intro i j hij a
-    rintro ⟨x, hx, hk⟩
-    exact ⟨x, hx, hk.trans hij⟩
+    intro i j hij
+    exact finiteTracePred_monotone W c m hij
   change μ (⋂ m, W.admitted m) = ⨅ m, ⨆ k, μ (finiteTraces W c m k)
   rw [NativeImports.Nativizer05.MeasureWindow.measure_iInter_antitone_nat (μ := μ) W.admitted_antitone
     (fun m => (hm m).nullMeasurableSet) ⟨0, NativeImports.Nativizer02.ProbabilityMass.measure_ne_top μ _⟩]

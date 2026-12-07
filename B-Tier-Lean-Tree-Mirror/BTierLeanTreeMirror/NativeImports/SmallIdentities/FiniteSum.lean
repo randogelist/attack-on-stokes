@@ -6,6 +6,7 @@ Only the additive endpoints needed by Stokes callers and their local support.
 -/
 import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Data.Fintype.Basic
+import BTierLeanTreeMirror.NativeImports.SmallIdentities.FiniteFoldCore
 
 set_option autoImplicit false
 open scoped BigOperators
@@ -25,17 +26,32 @@ theorem sum_ofFn (f : Fin n → M) :
     (List.ofFn f).sum = ∑ i, f i := by
   rw [List.ofFn_eq_map, sum_univ_def]
 
+/-- Compare the native recursion with the canonical ordered list sum. -/
+private theorem foldFin_eq_ofFn (n : Nat) (f : Fin n → M) :
+    FiniteFoldCore.foldFin (0 : M) (fun x y => x + y) n f = (List.ofFn f).sum := by
+  induction n with
+  | zero => rw [FiniteFoldCore.foldFin_zero, List.ofFn_zero, List.sum_nil]
+  | succ n ih =>
+    rw [FiniteFoldCore.foldFin_succ, List.ofFn_succ, List.sum_cons]
+    exact congrArg (fun x : M => f 0 + x) (ih (fun i => f i.succ))
+
+/-- Exact compatibility with the native Fin recursion. -/
+theorem sum_eq_native (f : Fin n → M) :
+    (∑ i, f i) = FiniteFoldCore.foldFin (0 : M) (fun x y => x + y) n f :=
+  (sum_ofFn f).symm.trans (foldFin_eq_ofFn n f).symm
+
 theorem sum_univ_zero (f : Fin 0 → M) : (∑ i, f i) = 0 := by
-  simp only [sum_univ_def, List.finRange_zero, List.map_nil, List.sum_nil]
+  (sum_eq_native f).trans (FiniteFoldCore.foldFin_zero _ _ f)
 
 theorem sum_univ_succ (f : Fin (n + 1) → M) :
     (∑ i, f i) = f 0 + ∑ i : Fin n, f i.succ := by
   calc
-    (∑ i, f i) = (List.ofFn f).sum := (sum_ofFn f).symm
-    _ = f 0 + (List.ofFn (fun i : Fin n => f i.succ)).sum := by
-      simp only [List.ofFn_succ, List.sum_cons]
+    (∑ i, f i) = FiniteFoldCore.foldFin (0 : M) (fun x y => x + y) (n + 1) f :=
+      sum_eq_native f
+    _ = f 0 + FiniteFoldCore.foldFin (0 : M) (fun x y => x + y) n (fun i => f i.succ) :=
+      FiniteFoldCore.foldFin_succ _ _ _ _
     _ = f 0 + ∑ i : Fin n, f i.succ :=
-      congrArg (fun x => f 0 + x) (sum_ofFn (fun i : Fin n => f i.succ))
+      congrArg (fun x => f 0 + x) (sum_eq_native (fun i : Fin n => f i.succ)).symm
 
 theorem sum_univ_one (f : Fin 1 → M) : (∑ i, f i) = f 0 := by
   calc
