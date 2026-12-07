@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-a-tierable-global-audit-targets-v1",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "branch": "main",
   "classification": "PREPARED_SOURCE_ONLY",
   "project_goal_changed": false,
@@ -11,22 +11,55 @@
   "evidence_promotion": false,
   "targets": [
     {
-      "id": "AT-AUDIT-MASTER",
+      "id": "AT-AUDIT-MASTER-V13",
+      "package": "sieg-und-heil",
+      "target": "+MasterPackage.CurrentTopDownAuditV13:leanArts",
+      "source": "sieg-und-heil/MasterPackage/CurrentTopDownAuditV13.lean",
+      "classification": "CURRENT_MASTERPACKAGE_DEPENDENCY_AUDIT",
+      "scope": [
+        "six-sector minimal AX normal form",
+        "AHVR to GP pointwise equivalence boundary",
+        "exact GP trace to HVR Hausdorff coordinate identification",
+        "theoremic HVR to derived BKQR rib",
+        "exact BKQR to Herglotz marked-coordinate sampling",
+        "theoremic Herglotz to BKQR direction",
+        "one-way BKQR to Herglotz analytic reconstruction frontier",
+        "generic and registered PublicFrontdoorV13 capstones",
+        "FrontierV5 obligation normal form"
+      ],
+      "source_status": "prepared",
+      "submission_status": "NOT_SUBMITTED",
+      "expected_terminal_state": "FINISHED native work check only",
+      "not_claimed": [
+        "existence of the six sector packet",
+        "AHVR to GP proof",
+        "GP to HVR native object identification",
+        "BKQR to Herglotz analytic reconstruction",
+        "unconditional Challenger proof",
+        "final certification",
+        "database admission",
+        "theorem-binary publication"
+      ]
+    },
+    {
+      "id": "AT-AUDIT-MASTER-HISTORICAL-BROAD",
       "package": "sieg-und-heil",
       "target": "+MasterPackage.ATierableGlobalAudit:leanArts",
       "source": "sieg-und-heil/MasterPackage/ATierableGlobalAudit.lean",
+      "classification": "HISTORICAL_BROAD_AUDIT_SURFACE",
       "scope": [
         "canonical Langlands AxiomEndpointBatch",
         "actual-character sharp AHVRPNT input",
         "selected Universal-Grand-Dedekind six-node chain",
         "forward-only and full-equivalence design-stage closures",
-        "MASTER_PACKAGE two-WX capstones",
+        "historical MASTER_PACKAGE two-WX capstones",
         "fixed-anchor TPC admissions",
         "Weil shifted-margin TPC admissions",
         "Goldbach parity-energy identity and receivers"
       ],
       "expected_terminal_state": "FINISHED native work check only",
       "not_claimed": [
+        "current minimal V13 dependency surface",
         "unconditional Challenger proof",
         "final certification",
         "database admission",
@@ -110,6 +143,12 @@
       ]
     }
   ],
+  "historical_request_state": {
+    "MasterPackage V10": "SUBMITTED / UNKNOWN",
+    "MasterPackage Frontier V3": "SUBMITTED / UNKNOWN",
+    "MasterPackage V12": "NOT_SUBMITTED according to its source register",
+    "MasterPackage V13": "NOT_SUBMITTED in this manifest"
+  },
   "future_submission_contract": {
     "scheduler_repository": "randogelist/test",
     "scheduler_branch": "main",
