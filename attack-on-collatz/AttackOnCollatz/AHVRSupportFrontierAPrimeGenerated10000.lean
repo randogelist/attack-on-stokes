@@ -8,7 +8,7 @@ namespace AttackOnCollatz
 /-!
 # Generated executable prime-coalescence batch through 10000
 
-The fixed-`2` generator is run with a uniform fuel of 10000.  The theorem below
+The fixed-`2` generator is run with a uniform fuel of 10000. The theorem below
 is accepted only if the independent Boolean checker kernel-reduces every prime
 certificate at this cutoff.
 -/
@@ -18,10 +18,10 @@ def frontierAGeneratedPrimeCoalescenceBatch10000 :
     FrontierARawPrimeCoalescenceBatch27 10000 :=
   frontierAGeneratedPrimeCoalescenceBatch27 10000 10000
 
-/-- All primes `2 < p ≤ 10000` pass the exact finite coalescence checker. -/
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 
+/-- All primes `2 < p ≤ 10000` pass the exact finite coalescence checker. -/
 theorem frontierAGeneratedPrimeCoalescenceBatch10000_check :
     frontierAGeneratedPrimeCoalescenceBatch10000.check = true := by
   decide
