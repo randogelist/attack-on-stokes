@@ -1,0 +1,56 @@
+{
+  "schema": "collatz-local-first-return-frontdoor-v1",
+  "package": "attack-on-collatz",
+  "base_main": "d57f962a28099e41bd408d3f3e1bf7029dda7526",
+  "scoped_root": "AttackOnCollatzConstructive",
+  "scoped_target": "+AttackOnCollatzConstructive:leanArts",
+  "frontdoor_source": "0e9c92463b429b12800ecfde0a5e809854a44dc5",
+  "import_added": "AttackOnCollatz.LocalFirstReturn27",
+  "transitive_modules": [
+    "AttackOnCollatz.ResidueAutomaton27",
+    "AttackOnCollatz.ResiduePotential27",
+    "AttackOnCollatz.ResiduePhase27",
+    "AttackOnCollatz.SectionExcursion27",
+    "AttackOnCollatz.LocalFirstReturn27"
+  ],
+  "exposed_endpoints": [
+    "AttackOnCollatz.twentyModTwentySeven_reachesOne_or_returns",
+    "AttackOnCollatz.firstReturn27_of_bad_section",
+    "AttackOnCollatz.section_reachesOne_of_local_wellFoundedFirstReturn27",
+    "AttackOnCollatz.BAD_CAPTURE_AND_LOCAL_WELLFOUNDED_RETURN_27_IMPLIES_COLLATZ",
+    "AttackOnCollatz.MONKS_AND_LOCAL_WELLFOUNDED_RETURN_27_IMPLIES_COLLATZ"
+  ],
+  "mathematical_effect": {
+    "closed": [
+      "every section excursion reaches one or returns in finite positive time",
+      "every bad section point has a first return without a second use of global capture",
+      "well-founded first returns close all section points without capture inside the induction"
+    ],
+    "open": [
+      "DivergentOrbitHitsTwentyModTwentySeven",
+      "NontrivialCycleHitsTwentyModTwentySeven",
+      "WellFounded FrontierSuper.FirstReturn27"
+    ],
+    "unconditional_collatz": false
+  },
+  "native_request": {
+    "repository": "randogelist/test",
+    "request": "collatz-local-return-frontdoor-0e9c924-e08-r1-20261207",
+    "scheduler_commit": "3a9aef73892a4dd594b11b1a1c4df33d10c1ba57",
+    "worker": "leaner-e-08",
+    "run": 47885809218,
+    "routing": "PASSED",
+    "worker_preflight": "PASSED",
+    "compiler_state": "UNKNOWN_AT_SINGLE_OBSERVATION",
+    "result": "UNKNOWN"
+  },
+  "evidence_boundary": {
+    "native_work_pass": "NOT_ESTABLISHED",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "binary_publication": "NONE"
+  },
+  "aggregate_root_changed": false,
+  "primary_folder_target_changed": false,
+  "provider_pin_changed": false
+}
