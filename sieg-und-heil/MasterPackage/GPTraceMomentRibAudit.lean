@@ -1,0 +1,10 @@
+import MasterPackage.GPTraceMomentRib
+
+set_option autoImplicit false
+
+#check MasterPackage.GPTraceMomentRib.GPTraceMomentData
+#check MasterPackage.GPTraceMomentRib.GPTraceHausdorffIdentification
+#check MasterPackage.GPTraceMomentRib.GP_TRACE_MOMENT_AT_IFF_HVR_MOMENT_AT
+#check MasterPackage.GPTraceMomentRib.GP_TRACE_MOMENT_IFF_HVR_MOMENT
+
+#print axioms MasterPackage.GPTraceMomentRib.GP_TRACE_MOMENT_IFF_HVR_MOMENT

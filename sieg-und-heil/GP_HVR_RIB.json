@@ -1,0 +1,11 @@
+{
+  "schema": "sieg-und-heil-gp-hvr-rib-v1",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "theorem": "MasterPackage.GPTraceMomentRib.GP_TRACE_MOMENT_IFF_HVR_MOMENT",
+  "bridge_input": "GPTraceHausdorffIdentification (coordinate equalities only)",
+  "effect": "GP<->HVR becomes theoremic after object identification",
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}
