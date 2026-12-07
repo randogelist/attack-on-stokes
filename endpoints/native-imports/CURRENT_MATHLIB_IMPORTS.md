@@ -1,6 +1,6 @@
-# Current Mathlib direct-import register — N04
+# Current Mathlib direct-import register — N05
 
-Source revision: `cd6bc345bca388791d48f6bcc10da28f43723ad4` (main).
+Source revision: `6a3d06338da68492959f3295a22da10198323a70` (main).
 Observed provider: `286f544daf68c3dbb0aba5f3493f105d92157d78` (unchanged).
 Status: **STATIC_SOURCE_INVENTORY; PARTIAL_REPOSITORY_COVERAGE**.
 
@@ -11,13 +11,13 @@ compiler result, an axiom audit, or a proof of independence from Mathlib.
 
 ## Current source state
 
-| Measure | Baseline | N01 source | N02 source | N03 source | N04 source |
+| Measure | Baseline | N01 source | N02 source | N03 source | N04 source | N05 source |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lean files in scoped directories | 89 | 90 | 90 | 90 | 91 |
-| Distinct direct Mathlib names | 50 | 47 | 43 | 45 | 44 |
-| Direct caller/import pairs | 63 | 57 | 52 | 52 | 52 |
-| Names absent from the legacy direct register | 21 | 20 | 20 | 22 | 22 |
-| Sites using names omitted by the legacy register | 22 | 21 | 21 | 23 | 24 |
+| Lean files in scoped directories | 89 | 90 | 90 | 90 | 91 | 94 |
+| Distinct direct Mathlib names | 50 | 47 | 43 | 45 | 44 | 47 |
+| Direct caller/import pairs | 63 | 57 | 52 | 52 | 52 | 55 |
+| Names absent from the legacy direct register | 21 | 20 | 20 | 22 | 22 | 25 |
+| Sites using names omitted by the legacy register | 22 | 21 | 21 | 23 | 24 | 27 |
 
 The original scan is preserved at source revision
 `2a6047e3ffe73936b763239b28dd243a1b407741`.
@@ -25,11 +25,17 @@ N01 changes four existing caller files and adds the Init-only FiniteTraceCore.
 N02 changes three existing Spine files only. N03 narrows four B-Tier
 foundation modules. N04 introduces an Init-only finite fold core, routes
 finite-sum and finite-trace clients through native proofs, and replaces
-Picard's specific-limits import by ordered-field topology. The current
-register has 21 names / 27 sites under B-Tier,
+Picard's specific-limits import by ordered-field topology. N05 separates
+the countable-cover logic and actual outer-measure constructor from the
+canonical measure compatibility facade. The current register has
+24 names / 30 sites under B-Tier,
 25 names / 25 sites under Spine, and 2 common names.
 GGH is counted physically once under Spine. Direct import-name counts
 are not a monotone measure of transitive dependency size.
+The scoped file count includes the concurrently added standalone
+ATierableGlobalAudit module, whose header imports only the public aggregate.
+It is not reachable from LocalImportsCheck and is not included in that
+target's closure manifest. The audit was not executed.
 
 ## N01 removals (source only)
 
@@ -180,6 +186,66 @@ cd6bc345 to correct the zero-fold bridge's term syntax before this
 inventory refresh. There has been no compiler execution or evidence
 promotion.
 
+## N05 countable-cover and outer-measure construction (source only)
+
+The new `Nativizer02.CoverLogicCore` uses only IndexedSetCore and Init.
+It proves weakening and flattening of covers, existence of a first Nat
+witness by finite-bound induction, and equality of the first-occurrence
+union with the original union. CountableCore uses the native first-piece
+definition and union theorem. OuterConstructorCore uses the native
+flattening proof, specialized to Nat.pairEquiv.symm.
+
+The canonical numeric construction (countable-cover infimum, normalization,
+monotonicity and subadditivity) now lives in OuterConstructorCore.
+The historical qualified declarations stay in the ConstructorCore namespace.
+ConstructorCore itself is a compatibility facade for canonical extend,
+OuterMeasure.ofFunction, inducedOuterMeasure and trim equalities.
+InducedCore imports the isolated actual constructor and the lower-level
+OuterMeasure.Operations, while HullCore imports the compatibility facade
+where the measure/trim semantics are needed.
+
+| Caller | Retired direct import |
+| --- | --- |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/CountableCore.lean` | `Mathlib.MeasureTheory.Measure.NullMeasurable` |
+
+| Caller | Explicit direct import added |
+| --- | --- |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/CountableCore.lean` | `Mathlib.MeasureTheory.OuterMeasure.Defs` |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/ConstructorCore.lean` | `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/InducedCore.lean` | `Mathlib.MeasureTheory.OuterMeasure.Operations` |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/MeasureFoundation.lean` | `Mathlib.MeasureTheory.Measure.NullMeasurable` |
+
+NullMeasurable is relocated from CountableCore to MeasureFoundation;
+it has not disappeared globally. The other three explicit imports
+expose the narrower structure, order, and canonical compatibility layers.
+
+| Isolated root | Previous Mathlib modules | N05 Mathlib modules |
+| --- | ---: | ---: |
+| CoverLogicCore | New | 0 |
+| CountableCore | 1,416 | 1,245 |
+| OuterConstructorCore (former combined constructor) | 1,416 | 1,245 |
+| ConstructorCore (compatibility facade) | 1,416 | 1,413 |
+| InducedCore | 1,416 | 1,249 |
+| HullCore | 1,416 | 1,413 |
+| MeasureFoundation | 1,416 | 1,416 |
+| Public aggregate | 2,245 | 2,245 |
+| LocalImportsCheck | 2,336 | 2,336 |
+
+The static graph for CountableCore, OuterConstructorCore and InducedCore
+no longer reaches OuterMeasure.OfFunction, SpecificLimits.Basic or
+NullMeasurable. The full public aggregate still needs these modules
+through the canonical MeasureSpaceDef and other paths. Canonical
+OuterMeasure, ENNReal, finite sums and infinite sums remain shared;
+this is not full mathematical independence from Mathlib.
+
+All 18 cumulative removed caller/import sites remain
+REMOVED_SOURCE_UNVERIFIED, including the N05 relocation. No native
+verification, kernel audit, evidence promotion or global closure decrease
+is claimed. The refreshed static closure has 2,646 entries and all
+tracked B-Tier Lean source identities reconcile with this source revision
+except the standalone ATierableGlobalAudit, deliberately outside the
+LocalImportsCheck closure.
+
 ## Remaining inventory coverage
 
 The old direct-external.tsv and transitive tables were generated by the
@@ -211,5 +277,5 @@ python3 -B ci/list_mathlib_imports_static.py
 
 The generated source census is not a Lake reachability/minimal-import
 analysis. Only exact caller replacements with separately scoped evidence
-may be marked closed. N01 through N04 update proof-source implementations only. No project goal, provider pin,
+may be marked closed. N01 through N05 update proof-source implementations only. No project goal, provider pin,
 existing cache, worker assignment, or certified evidence status has changed.
