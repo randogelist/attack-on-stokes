@@ -6,6 +6,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Filter
+open scoped Topology
 
 namespace MasterPackage.ArithmeticSpecialisations
 
@@ -27,7 +28,7 @@ def ShiftPatternLaw (H : ShiftPattern) : Prop :=
       Tendsto
         (fun X : ℕ => H.weightedCorrelation X / (X : ℝ))
         atTop
-        (Filter.nhds H.singularSeries)
+        (𝓝 H.singularSeries)
 
 /-- Two-point fixed-shift pattern of gap d. -/
 def pairPattern (d : ℕ) : ShiftPattern where
