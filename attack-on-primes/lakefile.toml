@@ -62,3 +62,9 @@ name = "MinFacGPGibbs"
 
 [[lean_lib]]
 name = "MinFacGPGibbsWorkCheck"
+
+[[lean_lib]]
+name = "MinFacGPKernel"
+
+[[lean_lib]]
+name = "MinFacGPKernelWorkCheck"
