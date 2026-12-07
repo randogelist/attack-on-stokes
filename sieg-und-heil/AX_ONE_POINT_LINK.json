@@ -1,0 +1,12 @@
+{
+  "schema": "sieg-und-heil-ax-one-point-link-v1",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "ax_input": "AX_PRINCIPAL_AHVRPNT",
+  "missing_link": "literal character-wise primeStatistic/zeroStatistic identification",
+  "theorem": "MasterPackage.AXOnePointLink.REGISTERED_ONE_POINT_OF_IDENTIFICATION",
+  "closes_sector": "ONE_POINT",
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}

@@ -1,0 +1,9 @@
+import MasterPackage.AXOnePointLink
+
+set_option autoImplicit false
+
+#check MasterPackage.AXOnePointLink.RegisteredPrincipalAHVRPNTSharpIdentification
+#check MasterPackage.AXOnePointLink.MASTER_ONE_POINT_OF_REGISTERED_AX_IDENTIFICATION
+#check MasterPackage.AXOnePointLink.REGISTERED_ONE_POINT_OF_IDENTIFICATION
+
+#print axioms MasterPackage.AXOnePointLink.REGISTERED_ONE_POINT_OF_IDENTIFICATION
