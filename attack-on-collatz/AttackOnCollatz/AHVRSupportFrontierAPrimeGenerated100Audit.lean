@@ -1,0 +1,6 @@
+import AttackOnCollatz.AHVRSupportFrontierAPrimeGenerated100
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.frontierAGeneratedPrimeCoalescenceBatch100_check
+#print axioms AttackOnCollatz.frontierAGeneratedPrimeCoalescenceBatch100_valid
