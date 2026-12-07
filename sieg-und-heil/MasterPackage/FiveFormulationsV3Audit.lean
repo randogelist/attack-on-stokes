@@ -1,0 +1,9 @@
+import MasterPackage.FiveFormulationsV3
+
+set_option autoImplicit false
+
+#check MasterPackage.FiveFormulationsV3.reducedRepresentationFamiliesV3
+#check MasterPackage.FiveFormulationsV3.ReducedFiveFormulationEquivalenceInputV3
+#check MasterPackage.FiveFormulationsV3.REGISTERED_AX_REDUCED_FIVE_FORMULATION_CLOSURE_V3
+
+#print axioms MasterPackage.FiveFormulationsV3.REGISTERED_AX_REDUCED_FIVE_FORMULATION_CLOSURE_V3

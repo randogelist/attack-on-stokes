@@ -1,0 +1,17 @@
+{
+  "schema": "sieg-und-heil-five-formulations-v3",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "theoremic_or_identified_ribs": [
+    "GP<->HVR via GPTraceHausdorffIdentification",
+    "HVR<->BKQR theoremic"
+  ],
+  "remaining_proposition_level_ribs": [
+    "AHVR<->GP",
+    "BKQR<->HERGLOTZ"
+  ],
+  "capstone": "MasterPackage.FiveFormulationsV3.REGISTERED_AX_REDUCED_FIVE_FORMULATION_CLOSURE_V3",
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}
