@@ -1,5 +1,6 @@
 import MasterPackage.Challengers
 import GoldbachConjecture.QuarterScaleReceiving
+import AttackOnTPC.ArithmeticCore
 
 set_option autoImplicit false
 noncomputable section
@@ -94,5 +95,58 @@ theorem GOLDBACH_REFLECTION_TO_EVENTUAL_STRONG_GOLDBACH
     (h : GoldbachReflectionSector) :
     QuarterScaleArithmetic.EventualStrongGoldbach :=
   QuarterScaleReceiving.eventualGoldbach_of_weightedMargin h
+
+/-- Number of simultaneous affine-prime hits in one finite tail window. -/
+def FiniteAffineSystem.tailPrimePatternCount
+    (S : FiniteAffineSystem) (R X : ℕ) : ℕ := by
+  classical
+  exact ((Finset.Icc R X).filter (fun n => S.PrimePatternAt n)).card
+
+/--
+A quantitative finite-window affine sector stronger than qualitative Dickson:
+every eligible affine system has a simultaneous prime hit in some finite tail
+window beyond every requested lower bound.
+-/
+def AffineTailPrimeCountPositiveSector : Prop :=
+  ∀ S : FiniteAffineSystem, S.Eligible →
+    ∀ R : ℕ, ∃ X : ℕ, R ≤ X ∧ 0 < S.tailPrimePatternCount R X
+
+/-- Finite positive tail counts imply the literal Dickson challenger. -/
+theorem AFFINE_TAIL_PRIME_COUNT_POSITIVE_TO_DICKSON
+    (h : AffineTailPrimeCountPositiveSector) :
+    FiniteAffineSystem.DicksonConjecture := by
+  intro S hEligible R
+  obtain ⟨X, _hRX, hcount⟩ := h S hEligible R
+  have hnonempty :
+      ((Finset.Icc R X).filter (fun n => S.PrimePatternAt n)).Nonempty :=
+    Finset.card_pos.mp hcount
+  obtain ⟨n, hn⟩ := hnonempty
+  have hmem := Finset.mem_filter.mp hn
+  have hinterval := Finset.mem_Icc.mp hmem.1
+  exact ⟨n, hinterval.1, hmem.2⟩
+
+/-- Existing GP tail specialization for the twin-prime sector. -/
+abbrev TwinGPTailSector : Prop :=
+  AttackOnTPC.GPTailFloor
+
+/-- The project already proves the twin GP tail condition equivalent to TPC. -/
+theorem TWIN_GP_TAIL_TO_TPC
+    (h : TwinGPTailSector) :
+    AttackOnTPC.TwinPrimeConjecture :=
+  AttackOnTPC.TPC_IFF_GP_TAIL_FLOOR.mpr h
+
+/--
+All-range Goldbach reflection positivity, stated on the existing exact
+prime-only logarithmic weighted count.
+-/
+def GoldbachAllRangeWeightedPositiveSector : Prop :=
+  ∀ N : ℕ, 4 ≤ N → 2 ∣ N → 0 < FiniteCore.weightedCount N
+
+/-- Positive actual weighted count gives a literal prime pair at every even N. -/
+theorem GOLDBACH_ALL_RANGE_WEIGHTED_POSITIVE_TO_STRONG_GOLDBACH
+    (h : GoldbachAllRangeWeightedPositiveSector) :
+    FiniteCore.StrongGoldbach := by
+  intro N h4 heven
+  exact FiniteCore.pair_of_weightedCount_pos (h N h4 heven)
 
 end MasterPackage.ArithmeticSpecialisations

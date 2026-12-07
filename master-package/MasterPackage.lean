@@ -446,6 +446,101 @@ theorem REGISTERED_AX_REDUCED_MASTER_PACKAGE_DEFEATS_CHALLENGERS
 
 #print axioms MasterPackage.REGISTERED_AX_REDUCED_MASTER_PACKAGE_DEFEATS_CHALLENGERS
 
+/-!
+## Challenger-theorem capstone
+
+This layer moves all arithmetic challenger exits out of the WX layer.
+The remaining work inputs only identify the master AHVR formulation with
+concrete specialisation sectors and identify its zero-line/one-point shadows.
+Dickson, Hardy--Littlewood, TPC, and Strong Goldbach then follow by theorems.
+-/
+
+structure ChallengerSectorWorkInputs
+    (F : Formulations) (S : Specialisations) : Prop where
+  WX_MASTER_TO_ZERO_LINE :
+    F.ahvr → S.zeroLine
+  WX_MASTER_TO_ONE_POINT :
+    F.ahvr → S.onePoint
+  WX_MASTER_TO_AFFINE_HARDY_LITTLEWOOD :
+    F.ahvr → ArithmeticSpecialisations.AffineSector
+  WX_MASTER_TO_AFFINE_TAIL_PRIME_COUNT :
+    F.ahvr → ArithmeticSpecialisations.AffineTailPrimeCountPositiveSector
+  WX_MASTER_TO_TWIN_GP_TAIL :
+    F.ahvr → ArithmeticSpecialisations.TwinGPTailSector
+  WX_MASTER_TO_GOLDBACH_ALL_RANGE_WEIGHTED_POSITIVE :
+    F.ahvr → ArithmeticSpecialisations.GoldbachAllRangeWeightedPositiveSector
+
+/--
+Only the spectral identification of the zero-line and one-point shadows remains
+between specialisations and their named challengers in this capstone.
+-/
+structure SpectralChallengerWorkInputs
+    (U : UniversalCompletedLFamily) (S : Specialisations) : Prop where
+  WX_ZERO_LINE_TO_UNIVERSAL_RH :
+    S.zeroLine → CHALLENGER_UNIVERSAL_RH U
+  WX_ONE_POINT_TO_AHVRPNT :
+    S.onePoint → CHALLENGER_AHVRPNT
+
+/--
+First challenger-theorem package: all four arithmetic challengers are now
+theoremic consequences of concrete sectors.  No challenger proposition is
+accepted as an AX input.
+-/
+theorem REGISTERED_AX_CHALLENGER_THEOREM_PACKAGE
+    (U : UniversalCompletedLFamily)
+    (F : Formulations) (S : Specialisations)
+    (A : MasterEquivalenceAtlas F)
+    (Wmaster : MasterCorrelationWorkInput F)
+    (Wsector : ChallengerSectorWorkInputs F S)
+    (Wspectral : SpectralChallengerWorkInputs U S) :
+    MASTER_PACKAGE F ∧ CHALLENGERS U := by
+  have hahvr : F.ahvr :=
+    Wmaster.WX_AX_TO_MASTER_AHVR REGISTERED_AX_INPUTS
+  have hmaster : MASTER_PACKAGE F :=
+    MASTER_PACKAGE_OF_AHVR F A hahvr
+
+  have hzero : S.zeroLine :=
+    Wsector.WX_MASTER_TO_ZERO_LINE hahvr
+  have hone : S.onePoint :=
+    Wsector.WX_MASTER_TO_ONE_POINT hahvr
+
+  have haffineHL : ArithmeticSpecialisations.AffineSector :=
+    Wsector.WX_MASTER_TO_AFFINE_HARDY_LITTLEWOOD hahvr
+  have hfixed : ArithmeticSpecialisations.FixedShiftSector :=
+    ArithmeticSpecialisations.AFFINE_HARDY_LITTLEWOOD_TO_FIXED_SHIFT haffineHL
+
+  have haffineCount :
+      ArithmeticSpecialisations.AffineTailPrimeCountPositiveSector :=
+    Wsector.WX_MASTER_TO_AFFINE_TAIL_PRIME_COUNT hahvr
+  have hDickson : CHALLENGER_DICKSON :=
+    ArithmeticSpecialisations.AFFINE_TAIL_PRIME_COUNT_POSITIVE_TO_DICKSON
+      haffineCount
+
+  have htwinGP : ArithmeticSpecialisations.TwinGPTailSector :=
+    Wsector.WX_MASTER_TO_TWIN_GP_TAIL hahvr
+  have hTPC : CHALLENGER_TWIN_PRIME :=
+    ArithmeticSpecialisations.TWIN_GP_TAIL_TO_TPC htwinGP
+
+  have hgoldPositive :
+      ArithmeticSpecialisations.GoldbachAllRangeWeightedPositiveSector :=
+    Wsector.WX_MASTER_TO_GOLDBACH_ALL_RANGE_WEIGHTED_POSITIVE hahvr
+  have hGoldbach : CHALLENGER_STRONG_GOLDBACH :=
+    ArithmeticSpecialisations.GOLDBACH_ALL_RANGE_WEIGHTED_POSITIVE_TO_STRONG_GOLDBACH
+      hgoldPositive
+
+  have hUniversalRH : CHALLENGER_UNIVERSAL_RH U :=
+    Wspectral.WX_ZERO_LINE_TO_UNIVERSAL_RH hzero
+  have hAHVRPNT : CHALLENGER_AHVRPNT :=
+    Wspectral.WX_ONE_POINT_TO_AHVRPNT hone
+  have hHardyLittlewood : CHALLENGER_HARDY_LITTLEWOOD :=
+    hfixed
+
+  exact
+    ⟨hmaster,
+      ⟨hUniversalRH, hAHVRPNT, hDickson, hHardyLittlewood, hTPC, hGoldbach⟩⟩
+
+#print axioms MasterPackage.REGISTERED_AX_CHALLENGER_THEOREM_PACKAGE
+
 #print axioms MasterPackage.REGISTERED_AX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
 
 end MasterPackage

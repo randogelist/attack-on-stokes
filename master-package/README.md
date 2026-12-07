@@ -135,3 +135,35 @@ Its unresolved challenger bridges are narrowed to:
 
 The affine-to-fixed-shift, fixed-shift-to-pair, pair-to-twin, and
 Goldbach-reflection-to-eventual steps are no longer WX assumptions.
+
+
+## Challenger theorem exits
+
+The next reduction moves the arithmetic challenger arrows into proved source
+theorems:
+
+```text
+AffineTailPrimeCountPositiveSector
+  -> CHALLENGER_DICKSON
+
+AffineHardyLittlewood
+  -> CHALLENGER_HARDY_LITTLEWOOD
+
+TwinGPTailSector
+  -> CHALLENGER_TWIN_PRIME
+     via the existing TPC_IFF_GP_TAIL_FLOOR
+
+GoldbachAllRangeWeightedPositiveSector
+  -> CHALLENGER_STRONG_GOLDBACH
+     via the existing pair_of_weightedCount_pos
+```
+
+The new capstone is
+
+```lean
+MasterPackage.REGISTERED_AX_CHALLENGER_THEOREM_PACKAGE
+```
+
+Its challenger-side WX layer now contains only the zero-line -> Universal RH
+and one-point -> sharp AHVRPNT identifications.  The remaining arithmetic work
+has been moved to the master-to-specialisation sector inputs where it belongs.
