@@ -4,10 +4,9 @@ import AttackOnHardyLittlewood.PairFrontier
 # Closed prebuild model for the fixed-gap Hardy--Littlewood spine
 
 This module gives a completely inhabited synthetic model of every proposition,
-analytic component, and bridge in the B-Tier pair spine.  It is not a
-mathematical model of prime correlations.  Its role is to force the native work
-check through all public receiver and equivalence paths without introducing a
-new logical postulate, placeholder proof, or asserted research conclusion.
+AX input, WX input, analytic component, and bridge in the B-Tier pair spine. It
+is not a mathematical model of prime correlations. Its role is to force native
+elaboration through all receiver paths without asserting a research result.
 -/
 
 namespace AttackOnHardyLittlewood
@@ -22,6 +21,11 @@ def pairPrebuildStatements : PairStatements where
   chebyshevCurvature := fun _ => True
   finiteToeplitzGram := True
   renormalizedRamanujanGram := True
+
+/-- Synthetic witnesses for `AX_RH` and `WX_PAIR_LOGDERIV_GRAM`. -/
+def pairPrebuildAXWXInputs : PairAxiomInputs pairPrebuildStatements where
+  AX_RH := True.intro
+  WX_PAIR_LOGDERIV_GRAM := True.intro
 
 /-- Every bridge in the abstract pair spine, instantiated by tautologies. -/
 theorem pairPrebuildSpine : PairBridgeSpine pairPrebuildStatements where
@@ -57,27 +61,27 @@ theorem pairPrebuildSpine : PairBridgeSpine pairPrebuildStatements where
     · intro _ _
       trivial
 
-/-- Closed five-component realization of the logarithmic-derivative frontier. -/
+/-- Closed five-component realization of the WX logarithmic-derivative frontier. -/
 def pairPrebuildComponents :
     PairLogDerivativeComponents pairPrebuildStatements where
-  shiftBoxUniformity := True
-  diagonalIdentification := True
-  singularSeriesIdentification := True
-  movingMellinControl := True
-  subcriticalError := True
-  shiftBoxUniformityClosed := True.intro
-  diagonalIdentificationClosed := True.intro
-  singularSeriesIdentificationClosed := True.intro
-  movingMellinControlClosed := True.intro
-  subcriticalErrorClosed := True.intro
+  WX_SHIFT_BOX_UNIFORMITY := True
+  WX_DIAGONAL_IDENTIFICATION := True
+  WX_SINGULAR_SERIES_IDENTIFICATION := True
+  WX_MOVING_MELLIN_CONTROL := True
+  WX_SUBCRITICAL_ERROR := True
+  hWX_SHIFT_BOX_UNIFORMITY := True.intro
+  hWX_DIAGONAL_IDENTIFICATION := True.intro
+  hWX_SINGULAR_SERIES_IDENTIFICATION := True.intro
+  hWX_MOVING_MELLIN_CONTROL := True.intro
+  hWX_SUBCRITICAL_ERROR := True.intro
   assemble := by
     intro _ _ _ _ _
     trivial
 
-/-- Closed AHVRPNT-facing interface for exercising the original receiver. -/
+/-- Closed `AX_AHVRPNT`/`WX_TWO_POINT_INPUT` interface. -/
 def pairPrebuildAHVRInterface : AHVRPairInterface pairPrebuildStatements where
-  ahvrpnt := True
-  twoPointInput := True
+  AX_AHVRPNT := True
+  WX_TWO_POINT_INPUT := True
   rhClosure := by
     intro _
     trivial
@@ -85,11 +89,11 @@ def pairPrebuildAHVRInterface : AHVRPairInterface pairPrebuildStatements where
     intro _ _
     trivial
 
-/-- Closed AHVRPNT interface exposing the five components separately. -/
+/-- Closed component interface exposing the five WX inputs separately. -/
 def pairPrebuildAHVRComponentInterface :
     AHVRPairComponentInterface pairPrebuildStatements where
-  ahvrpnt := True
-  twoPointInput := True
+  AX_AHVRPNT := True
+  WX_TWO_POINT_INPUT := True
   rhClosure := by
     intro _
     trivial
@@ -97,17 +101,23 @@ def pairPrebuildAHVRComponentInterface :
     intro _ _
     exact pairPrebuildComponents
 
-/-- The direct RH plus pair-Gram receiver is fully instantiated. -/
+/-- Canonical AX/WX direct receiver is fully instantiated. -/
+theorem PAIR_PREBUILD_AX_WX_DIRECT_RECEIVER :
+    PairStatements.AllPrimePairs pairPrebuildStatements :=
+  AX_RH_WX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
+    pairPrebuildStatements pairPrebuildSpine pairPrebuildAXWXInputs
+
+/-- Backward-compatible direct receiver name. -/
 theorem PAIR_PREBUILD_DIRECT_RECEIVER :
     PairStatements.AllPrimePairs pairPrebuildStatements :=
-  HARDY_LITTLEWOOD_PAIR_ALL_FIXED_FROM_LOGDERIV
-    pairPrebuildStatements pairPrebuildSpine True.intro True.intro
+  PAIR_PREBUILD_AX_WX_DIRECT_RECEIVER
 
 /-- The decomposed five-component receiver is fully instantiated. -/
 theorem PAIR_PREBUILD_COMPONENT_RECEIVER :
     PairStatements.AllPrimePairs pairPrebuildStatements :=
   HARDY_LITTLEWOOD_PAIR_ALL_FIXED_FROM_COMPONENTS
-    pairPrebuildStatements pairPrebuildSpine pairPrebuildComponents True.intro
+    pairPrebuildStatements pairPrebuildSpine pairPrebuildComponents
+    pairPrebuildAXWXInputs.AX_RH
 
 /-- The four equivalence ribs are fully instantiated together. -/
 theorem PAIR_PREBUILD_EQUIVALENCE_ATLAS :
@@ -122,17 +132,17 @@ theorem PAIR_PREBUILD_EQUIVALENCE_ATLAS :
   HARDY_LITTLEWOOD_PAIR_EQUIVALENCE_ATLAS
     pairPrebuildStatements pairPrebuildSpine
 
-/-- The AHVRPNT plus explicit two-point-input receiver is fully instantiated. -/
+/-- The `AX_AHVRPNT` plus `WX_TWO_POINT_INPUT` receiver is instantiated. -/
 theorem PAIR_PREBUILD_AHVR_RECEIVER :
     PairStatements.AllPrimePairs pairPrebuildStatements :=
-  AHVRPNT_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
+  AX_AHVRPNT_WX_TWO_POINT_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
     pairPrebuildStatements pairPrebuildSpine pairPrebuildAHVRInterface
     True.intro True.intro
 
-/-- The AHVRPNT component-facing receiver is fully instantiated. -/
+/-- The component-facing AX/WX receiver is instantiated. -/
 theorem PAIR_PREBUILD_AHVR_COMPONENT_RECEIVER :
     PairStatements.AllPrimePairs pairPrebuildStatements :=
-  AHVRPNT_HARDY_LITTLEWOOD_PAIR_FROM_COMPONENTS
+  AX_AHVRPNT_WX_COMPONENTS_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
     pairPrebuildStatements pairPrebuildSpine
     pairPrebuildAHVRComponentInterface True.intro True.intro
 
