@@ -1,4 +1,4 @@
-import AttackOnHardyLittlewood.PairFrontier
+import AttackOnHardyLittlewood.PairBridgeFrontier
 
 /-!
 # Fixed-gap Hardy--Littlewood conditional formal closure
@@ -47,8 +47,8 @@ theorem HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_OF_SPINE
     statements spine inputs
 
 /--
-Conditional formal closure with the work package exposed as five named
-`WX_*` components. The bridge realization remains an explicit work input.
+Conditional formal closure with the pair-Gram work package exposed as five
+named `WX_*` components. The bridge realization remains an explicit work input.
 -/
 theorem HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FROM_WX_COMPONENTS
     (statements : PairStatements)
@@ -58,6 +58,30 @@ theorem HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FROM_WX_COMPONENTS
     PairStatements.AllPrimePairs statements :=
   HARDY_LITTLEWOOD_PAIR_ALL_FIXED_FROM_COMPONENTS
     statements hWX_PAIR_BRIDGE_SPINE components hAX_RH
+
+/--
+Every current work package, decomposed into individually named components.
+
+The pair-Gram frontier contributes five `WX_*` components and the receiver
+frontier contributes six `WX_*` bridge components.
+-/
+structure PairFullyDecomposedClosureInputs (statements : PairStatements) where
+  AX_RH : statements.riemannHypothesis
+  WX_PAIR_LOGDERIV_COMPONENTS : PairLogDerivativeComponents statements
+  WX_PAIR_BRIDGE_COMPONENTS : PairBridgeWorkInputs statements
+
+/--
+Conditional formal closure with no opaque work bundle. All eleven unresolved
+components are visible through `PairFullyDecomposedClosureInputs`.
+-/
+theorem HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FULLY_DECOMPOSED
+    (statements : PairStatements)
+    (inputs : PairFullyDecomposedClosureInputs statements) :
+    PairStatements.AllPrimePairs statements :=
+  HARDY_LITTLEWOOD_PAIR_ALL_FIXED_FROM_COMPONENTS statements
+    (WX_PAIR_BRIDGE_SPINE_OF_COMPONENTS statements
+      inputs.WX_PAIR_BRIDGE_COMPONENTS)
+    inputs.WX_PAIR_LOGDERIV_COMPONENTS inputs.AX_RH
 
 /--
 Inputs after explicit user-authorized promotion of every current work package.
