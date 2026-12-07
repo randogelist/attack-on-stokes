@@ -62,15 +62,8 @@ abbrev CoverageRoute {D : Type u} [MeasurableSpace D]
 theorem full_of_null_gap {D : Type u} [MeasurableSpace D]
     (μ : Measure D) [IsProbabilityMeasure μ] {W A : Set D}
     (hW : μ W = 1) (hgap : μ (W \ A) = 0) : μ A = 1 := by
-  classical
-  have hsub : W ⊆ A ∪ (W \ A) :=
-    NativeImports.Nativizer05.IndexedSetCore.subset_union_diff W A
-  apply le_antisymm NativeImports.Nativizer02.ProbabilityMass.prob_le_one
-  calc
-    1 = μ W := hW.symm
-    _ ≤ μ (A ∪ (W \ A)) := measure_mono hsub
-    _ ≤ μ A + μ (W \ A) := by apply measure_union_le
-    _ = μ A := by rw [hgap, add_zero]
+  exact NativeImports.Nativizer02.NormalizedMassCore.full_of_null_gap
+    μ.toOuterMeasure IsProbabilityMeasure.measure_univ hW hgap
 
 /-- A proved frontier separates the physical and representation exceptions. -/
 theorem frontier_null_exceptions {D : Type u} [MeasurableSpace D]
