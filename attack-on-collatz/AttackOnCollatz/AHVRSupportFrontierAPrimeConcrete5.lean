@@ -1,4 +1,4 @@
-import AttackOnCollatz.AHVRSupportFrontierAPrimeCertificate27
+import AttackOnCollatz.AHVRSupportFrontierAPrimeCertificateTransfer27
 
 set_option autoImplicit false
 
@@ -36,5 +36,27 @@ theorem frontierAPrimeCoalescenceBatch5_valid :
     frontierAPrimeCoalescenceBatch5.Valid :=
   FrontierARawPrimeCoalescenceBatch27.check_eq_true_iff.mp
     frontierAPrimeCoalescenceBatch5_check
+
+/-- Every prime at most five reaches one; for primes above two this is extracted
+from the accepted concrete batch rather than reproved by separate trajectories. -/
+theorem frontierA_all_primes_le_5_reach_one
+    {p : ℕ} (hp : Nat.Prime p) (hpLe : p ≤ 5) : ReachesOne p := by
+  by_cases hp2 : p = 2
+  · subst p
+    exact ⟨1, by norm_num [iterate, step]⟩
+  · have hpgt : 2 < p := by
+      have hpge : 2 ≤ p := hp.two_le
+      omega
+    have hmem : p ∈ frontierAPrimeCoalescenceInputs27 5 := by
+      apply Finset.mem_filter.mpr
+      constructor
+      · apply Finset.mem_filter.mpr
+        exact ⟨Finset.mem_Icc.mpr ⟨Nat.zero_le p, hpLe⟩, hp⟩
+      · exact hpgt
+    let i : ↥(frontierAPrimeCoalescenceInputs27 5) := ⟨p, hmem⟩
+    have hValid := frontierAPrimeCoalescenceBatch5_valid i
+    apply reachesOne_of_validPrimeCoalescenceCert27_to_two hValid
+    · simp [frontierAPrimeCoalescenceBatch5]
+    · simp [frontierAPrimeCoalescenceBatch5]
 
 end AttackOnCollatz
