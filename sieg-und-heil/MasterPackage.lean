@@ -141,7 +141,7 @@ theorem MASTER_PACKAGE_OF_AHVR
   have hhvr : F.hvr := A.gp_iff_hvr.mp hgp
   have hbkqr : F.bkqr := A.hvr_iff_bkqr.mp hhvr
   have hherglotz : F.herglotz := A.bkqr_iff_herglotz.mp hbkqr
-  exact ⟨h, hgp, hhvr, hbkqr, hherglotz⟩
+  exact ⟨h, ⟨hgp, ⟨hhvr, ⟨hbkqr, hherglotz⟩⟩⟩⟩
 
 theorem MASTER_PACKAGE_IFF_AHVR
     (F : Formulations) (A : MasterEquivalenceAtlas F) :
@@ -381,7 +381,11 @@ theorem MASTER_PACKAGE_DEFEATS_CHALLENGERS
 
   exact
     ⟨hmaster,
-      ⟨hUniversalRH, hAHVRPNT, hDickson, hHardyLittlewood, hTPC, hGoldbach⟩⟩
+      ⟨hUniversalRH,
+        ⟨hAHVRPNT,
+          ⟨hDickson,
+            ⟨hHardyLittlewood,
+              ⟨hTPC, hGoldbach⟩⟩⟩⟩⟩⟩
 
 /--
 Canonical front door using the project's registered A-Tierable AX endpoints.
@@ -492,7 +496,11 @@ theorem REGISTERED_AX_REDUCED_MASTER_PACKAGE_DEFEATS_CHALLENGERS
 
   exact
     ⟨hmaster,
-      ⟨hUniversalRH, hAHVRPNT, hDickson, hHardyLittlewood, hTPC, hGoldbach⟩⟩
+      ⟨hUniversalRH,
+        ⟨hAHVRPNT,
+          ⟨hDickson,
+            ⟨hHardyLittlewood,
+              ⟨hTPC, hGoldbach⟩⟩⟩⟩⟩⟩
 
 #print axioms MasterPackage.REGISTERED_AX_REDUCED_MASTER_PACKAGE_DEFEATS_CHALLENGERS
 
@@ -587,7 +595,11 @@ theorem REGISTERED_AX_CHALLENGER_THEOREM_PACKAGE
 
   exact
     ⟨hmaster,
-      ⟨hUniversalRH, hAHVRPNT, hDickson, hHardyLittlewood, hTPC, hGoldbach⟩⟩
+      ⟨hUniversalRH,
+        ⟨hAHVRPNT,
+          ⟨hDickson,
+            ⟨hHardyLittlewood,
+              ⟨hTPC, hGoldbach⟩⟩⟩⟩⟩⟩
 
 #print axioms MasterPackage.REGISTERED_AX_CHALLENGER_THEOREM_PACKAGE
 
@@ -675,7 +687,11 @@ theorem REGISTERED_AX_FULL_THEOREMIC_CHALLENGER_PACKAGE
 
   exact
     ⟨hmaster,
-      ⟨hUniversalRH, hAHVRPNT, hDickson, hHardyLittlewood, hTPC, hGoldbach⟩⟩
+      ⟨hUniversalRH,
+        ⟨hAHVRPNT,
+          ⟨hDickson,
+            ⟨hHardyLittlewood,
+              ⟨hTPC, hGoldbach⟩⟩⟩⟩⟩⟩
 
 #print axioms MasterPackage.REGISTERED_AX_FULL_THEOREMIC_CHALLENGER_PACKAGE
 
