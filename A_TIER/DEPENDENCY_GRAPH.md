@@ -298,7 +298,94 @@ universal pointwise GGH admission.
 
 ---
 
-## 7. Evidence graph
+## 7. PLSI, Grand RH, Fourier moments, and AAUR
+
+```mermaid
+flowchart TD
+  PAD{{Poisson-Lelong analytic providers}}
+  GAD{{exact global family adapter}}
+  LAD{{exact local Satake adapter}}
+  HST{{HVR-Satake cofinal transport}}
+  ARE{{AHVRPNT family resolvent exhaustion}}
+  ALIGN{{arithmetic/PLSI alignment}}
+  COV{{exact and exhaustive automorphic coverage}}
+  CONT{{continuation and zero-correspondence exactness}}
+  ARITH{{universal prime-Laguerre arithmetic estimate}}
+
+  PLSI[global PLSI conservation]
+  GRAND[GRAND_RH_PLUS]
+  LOCAL[local PLSI conservation]
+  RAM[unramified Ramanujan]
+  FIN[finite prime-Laguerre bound]
+  WL1[WeightedL1]
+  WL2[WeightedL2]
+  TOE[Positive Toeplitz]
+  CIRCLE[positive circle moments]
+  AAUR[arithmetic unitary resolvent]
+  COMPLETED[completed Grand RH on covered universe]
+  RAWX[raw normalized HVR moment lift]
+  OBSTRUCT[normalization obstruction]
+
+  PAD --> PLSI
+  GAD --> PLSI
+  PLSI <--> GRAND
+  LAD --> LOCAL
+  LOCAL <--> RAM
+  HST --> RAM
+  ARE <--> PLSI
+  ALIGN --> FIN
+  FIN <--> PLSI
+  ARITH --> FIN
+
+  FIN <--> WL1
+  WL1 <--> WL2
+  WL2 <--> TOE
+  WL2 <--> CIRCLE
+  WL2 <--> AAUR
+
+  COV --> COMPLETED
+  CONT --> COMPLETED
+  WL2 <--> COMPLETED
+  AAUR <--> COMPLETED
+
+  RAWX --> OBSTRUCT
+
+  classDef open fill:#fff3e0,stroke:#ef6c00,stroke-dasharray: 5 5;
+  classDef theorem fill:#e8f5e9,stroke:#2e7d32;
+  classDef target fill:#ffebee,stroke:#c62828;
+  classDef obstruction fill:#eceff1,stroke:#37474f;
+  class PAD,GAD,LAD,HST,ARE,ALIGN,COV,CONT,ARITH open;
+  class PLSI,LOCAL,FIN,WL1,WL2,TOE,CIRCLE,AAUR theorem;
+  class GRAND,RAM,COMPLETED target;
+  class RAWX,OBSTRUCT obstruction;
+```
+
+The green equivalence nodes are theoremic only relative to the displayed
+provider interfaces. The central open arithmetic frontier can be presented as
+any of the equivalent fixed-sequence conditions
+
+```text
+finite prime-Laguerre subexponential bound
+WeightedL1
+WeightedL2
+PositiveToeplitz
+positive circle moments
+AAUR.
+```
+
+For actual all-automorphic Grand RH, the universal estimate, exact data
+coverage, continuation, and zero-correspondence packages remain additional
+inputs.
+
+The normalization-obstruction branch records that raw equality between the
+prime-Laguerre sequence and the historical probability-normalized HVR moments
+cannot be universal under the registered zeroth-moment normalization. This
+rules out that shortcut but not renormalized HVR domination, circle moments, or
+AAUR.
+
+---
+
+## 8. Evidence graph
 
 ```mermaid
 flowchart LR
