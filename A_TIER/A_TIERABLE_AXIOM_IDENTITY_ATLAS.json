@@ -1,0 +1,496 @@
+{
+  "schema": "attack-on-stokes-a-tierable-axiom-identity-atlas-v1",
+  "version": "1.0.0",
+  "branch": "main",
+  "source_baseline": "660aa38a35d1ebf355c6f0644bb1d8823c756c4c",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "classification": "STATIC_SOURCE_REGISTER",
+  "evidence": {
+    "lean_run": false,
+    "lake_run": false,
+    "kernel_audit": false,
+    "native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "theorem_binary_publication": false,
+    "provider_observation": "randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false
+  },
+  "status_classes": {
+    "AX_LIVE": "Visible Lean axiom or external theorem stub in the current source tree.",
+    "AX_PACKAGE": "Structure inhabited by a visible axiom.",
+    "ID_CLOSED": "Identity or implication proved from its stated inputs.",
+    "ID_ADAPTER": "Projection or re-expression of an external identity package.",
+    "WX_OPEN": "Explicit unresolved work input with no supplied inhabitant.",
+    "NATIVE_OPEN": "Analytical, PDE, probability, spectral, arithmetic, or object-identification provider still required.",
+    "TARGET": "Terminal conjecture or project goal that must not be inserted into its own AX basis.",
+    "TARGET_BACKED_AX": "Visible axiom directly inhabiting a terminal target for a historical or isolated receiver.",
+    "DESIGN_STAGE_AX": "Visible bridge or condition-package axiom intended to be replaced by a construction.",
+    "HISTORICAL": "Evidence or declarations bound to another exact source revision.",
+    "CERTIFIED": "Reserved for matching final certification, database admission, and authorized publication. Unused by this atlas."
+  },
+  "canonical_batch": {
+    "source": "langlands-assembly/LanglandsAssembly/ATierableAxiomEndpoints.lean",
+    "type": "LanglandsAssembly.ATierableAxiomEndpoints.AxiomEndpointBatch",
+    "witness": "LanglandsAssembly.ATierableAxiomEndpoints.A_TIERABLE_AXIOM_ENDPOINT_BATCH",
+    "field_count": 10,
+    "fields": [
+      "QQRHEndpoint",
+      "HVRBernsteinEndpoint",
+      "HVRResolventEndpoint",
+      "PrincipalAHVREndpoint",
+      "PrincipalAHVRPNTEndpoint",
+      "HXYEndpointPackage",
+      "CayleyClosureEndpointPackage",
+      "CayleyStructuralEndpointPackage",
+      "DirichletGRHIdentityEndpoint",
+      "DedekindRHAxiomEndpointPackage"
+    ],
+    "excluded_targets": [
+      "GRAND_RH_PLUS",
+      "UNIVERSAL_RH_PLUS",
+      "AHVRPNT_UNCONDITIONAL",
+      "DicksonConjecture",
+      "HardyLittlewoodFixedShiftConjecture",
+      "TwinPrimeConjecture",
+      "StrongGoldbach",
+      "native GGH",
+      "MMSM",
+      "QUANTUM_EXCLUSION ZeroDefect"
+    ]
+  },
+  "visible_axioms": [
+    {
+      "id": "AX01",
+      "declaration": "LanglandsAssembly.ATierableAxiomEndpoints.qqrhEndpoint",
+      "type": "LanglandsAssembly.QQRHIdentification",
+      "class": "AX_PACKAGE",
+      "layer": "canonical_batch",
+      "strength": "Inhabits all-slope QQRH, cofinal-slope QQRH, angular positivity, and their equivalences with literal RH.",
+      "limitation": "Registered Riemann-zeta object only; no automatic Dirichlet, Dedekind, automorphic, or PDE identification."
+    },
+    {
+      "id": "AX02",
+      "declaration": "LanglandsAssembly.ATierableAxiomEndpoints.hvrBernsteinEndpoint",
+      "type": "LanglandsAssembly.HVRBernsteinGrowth",
+      "class": "AX_PACKAGE",
+      "layer": "canonical_batch",
+      "strength": "Convergent root scale, spectral radius, and exact unit variation.",
+      "limitation": "Abstract until exact arithmetic or PDE object identification is supplied."
+    },
+    {
+      "id": "AX03",
+      "declaration": "LanglandsAssembly.ATierableAxiomEndpoints.hvrResolventEndpoint",
+      "type": "LanglandsAssembly.HVRPositiveResolvent",
+      "class": "AX_PACKAGE",
+      "layer": "canonical_batch",
+      "strength": "Probability measure on the unit interval, Hausdorff moments, positive scale, and resolvent/log-derivative identity.",
+      "limitation": "No automatic identification with completed-L, pair-correlation, or NSE resolvents."
+    },
+    {
+      "id": "AX04",
+      "declaration": "LanglandsAssembly.ATierableAxiomEndpoints.principalAHVREndpoint",
+      "type": "LanglandsAssembly.PrincipalAHVR",
+      "class": "AX_PACKAGE",
+      "layer": "canonical_batch",
+      "strength": "Abstract self-adjoint realization, exact spectral measure, determinant identity, summable reference trace, and scalar ODE.",
+      "limitation": "Principal abstract object, not full all-character ArithmeticHilbertVectorResolvent."
+    },
+    {
+      "id": "AX05",
+      "declaration": "LanglandsAssembly.ATierableAxiomEndpoints.principalAHVRPNTEndpoint",
+      "type": "LanglandsAssembly.PrincipalAHVRPNT",
+      "class": "AX_PACKAGE",
+      "layer": "canonical_batch",
+      "strength": "Premise-free convergence of an abstract principal prime statistic to an abstract zero statistic.",
+      "limitation": "Does not definitionally identify the statistics with all actual von-Mangoldt or mixed additive statistics."
+    },
+    {
+      "id": "AX06",
+      "declaration": "LanglandsAssembly.ATierableAxiomEndpoints.dedekindRHEndpointPackage",
+      "type": "LanglandsAssembly.ATierableAxiomEndpoints.DedekindRHAxiomEndpointPackage",
+      "class": "AX_PACKAGE",
+      "layer": "canonical_batch",
+      "strength": "Selects one Dedekind family and supplies DEDEKIND_RH for it.",
+      "limitation": "Selected-family only; not automatically all fields or Grand RH-plus."
+    },
+    {
+      "id": "AX07",
+      "declaration": "LanglandsAssembly.ATierableDirichletGRHIdentities.identities",
+      "type": "LanglandsAssembly.ATierableDirichletGRHIdentities.IdentityPackage",
+      "class": "AX_PACKAGE",
+      "layer": "canonical_batch",
+      "strength": "Dirichlet-GRH, zero-line, factorization, generalized Cayley, completed-pair, and frontier equivalence atlas.",
+      "limitation": "Identity package only; no inhabitant of RH, GRH, or the RH-to-GRH frontier."
+    },
+    {
+      "id": "AX08",
+      "declaration": "LanglandsAssembly.ATierGrandRHStructural.cayleyAxiomEndpointPackage",
+      "type": "LanglandsAssembly.ATierGrandRHStructural.CayleyAxiomEndpointPackage",
+      "class": "AX_PACKAGE",
+      "layer": "canonical_batch",
+      "strength": "Pointwise Cayley geometry: off-line slope capture and exact zero-loss, contraction, and energy-center identities.",
+      "limitation": "Supplies geometry, not zero defect for any family."
+    },
+    {
+      "id": "AX09",
+      "declaration": "LanglandsAssembly.ATierHXY.HXY",
+      "type": "Nat -> Nat -> Prop",
+      "class": "AX_LIVE",
+      "layer": "canonical_adapter",
+      "strength": "External H_XY proposition symbol.",
+      "limitation": "No HXY inhabitant supplied."
+    },
+    {
+      "id": "AX10",
+      "declaration": "LanglandsAssembly.ATierHXY.BanachExt",
+      "type": "Prop",
+      "class": "AX_LIVE",
+      "layer": "canonical_adapter",
+      "strength": "External Banach-extension criterion symbol.",
+      "limitation": "No inhabitant supplied."
+    },
+    {
+      "id": "AX11",
+      "declaration": "LanglandsAssembly.ATierHXY.HilbertRep",
+      "type": "Prop",
+      "class": "AX_LIVE",
+      "layer": "canonical_adapter",
+      "strength": "External Hilbert-representation criterion symbol.",
+      "limitation": "No inhabitant supplied."
+    },
+    {
+      "id": "AX12",
+      "declaration": "LanglandsAssembly.ATierHXY.HolExt",
+      "type": "Prop",
+      "class": "AX_LIVE",
+      "layer": "canonical_adapter",
+      "strength": "External holomorphic-extension criterion symbol.",
+      "limitation": "No inhabitant supplied."
+    },
+    {
+      "id": "AX13",
+      "declaration": "LanglandsAssembly.ATierHXY.HXY_THREE_FUNCTION_SPACE_EQUIVALENCES",
+      "type": "HXY/RH/BanachExt/HilbertRep/HolExt equivalence package",
+      "class": "AX_LIVE",
+      "layer": "canonical_adapter",
+      "strength": "For every X,Y, HXY X Y iff RH, and RH iff each of the three function-space criteria.",
+      "limitation": "Equivalence atlas only; it inhabits none of its proposition nodes."
+    },
+    {
+      "id": "AX14",
+      "declaration": "LanglandsAssembly.ATierCayley.GolPhiCayleyZeroLoss",
+      "type": "Prop",
+      "class": "AX_LIVE",
+      "layer": "canonical_adapter",
+      "strength": "Riemann-side GolPhi zero-loss criterion symbol.",
+      "limitation": "No inhabitant supplied."
+    },
+    {
+      "id": "AX15",
+      "declaration": "LanglandsAssembly.ATierCayley.ZetaCayleyZeroLoss",
+      "type": "Prop",
+      "class": "AX_LIVE",
+      "layer": "canonical_adapter",
+      "strength": "Riemann-zeta Cayley zero-loss criterion symbol.",
+      "limitation": "No inhabitant supplied."
+    },
+    {
+      "id": "AX16",
+      "declaration": "LanglandsAssembly.ATierCayley.GolPhiCayleySaturation",
+      "type": "Prop",
+      "class": "AX_LIVE",
+      "layer": "canonical_adapter",
+      "strength": "Riemann-side Cayley saturation criterion symbol.",
+      "limitation": "No inhabitant supplied."
+    },
+    {
+      "id": "AX17",
+      "declaration": "LanglandsAssembly.ATierCayley.GolPhiCayleyUnitEnergyPreservation",
+      "type": "Prop",
+      "class": "AX_LIVE",
+      "layer": "canonical_adapter",
+      "strength": "Riemann-side unit-energy preservation criterion symbol.",
+      "limitation": "No inhabitant supplied."
+    },
+    {
+      "id": "AX18",
+      "declaration": "LanglandsAssembly.ATierCayley.CAYLEY_RH_A_TIER_CLOSURE_ATLAS",
+      "type": "Four Cayley criteria each equivalent to literal RH",
+      "class": "AX_LIVE",
+      "layer": "canonical_adapter",
+      "strength": "Collapses four Riemann-side Cayley criteria to one RH node.",
+      "limitation": "Equivalence atlas only; no criterion or RH inhabitant supplied."
+    },
+    {
+      "id": "AX19",
+      "declaration": "LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional",
+      "type": "LanglandsAssembly.AHVRPNTSharpCutoff.AHVRPNT_UNCONDITIONAL",
+      "class": "AX_LIVE",
+      "layer": "extended_noncentral",
+      "strength": "Premise-free sharp reconstruction for every primitive Dirichlet character and compactly supported test.",
+      "limitation": "Historical source theorem had a full AHVR premise; fixed-test convergence is not moving-test or mixed-phase uniformity."
+    },
+    {
+      "id": "AX20",
+      "declaration": "LanglandsAssembly.Hypothesized.grandRHPlusPackage",
+      "type": "LanglandsAssembly.Hypothesized.GrandRHPlusPackage",
+      "class": "TARGET_BACKED_AX",
+      "layer": "historical_top_down",
+      "strength": "Selects one Langlands family and directly supplies GRAND_RH_PLUS.",
+      "limitation": "Circular as an input to a proof whose target is Grand RH-plus; excluded from the canonical batch."
+    },
+    {
+      "id": "AX21",
+      "declaration": "LanglandsAssembly.Hypothesized.grandRHPlusRiemannSpecialization",
+      "type": "LanglandsAssembly.GrandRHPlusRiemannSpecialization",
+      "class": "AX_LIVE",
+      "layer": "historical_top_down",
+      "strength": "Projects selected-family Grand RH-plus to literal RH.",
+      "limitation": "One-way; no RH-to-Grand-RH lift."
+    },
+    {
+      "id": "AX22",
+      "declaration": "LanglandsAssembly.Hypothesized.principalEndpointCompatibility",
+      "type": "LanglandsAssembly.PrincipalEndpointCompatibility",
+      "class": "AX_LIVE",
+      "layer": "historical_top_down",
+      "strength": "Identifies the selected principal family datum with the AHVR/AHVRPNT endpoint batch.",
+      "limitation": "Object-identification axiom; all normalizations must be preserved in a replacement."
+    },
+    {
+      "id": "AX23",
+      "declaration": "LanglandsAssembly.Hypothesized.dedekindGrandRHBridgePackage",
+      "type": "LanglandsAssembly.Hypothesized.DedekindGrandRHBridgePackage",
+      "class": "AX_PACKAGE",
+      "layer": "extended_noncentral",
+      "strength": "Positive Dedekind-Cayley reduction plus exact Dedekind subfamily embedding.",
+      "limitation": "Entire selected Dedekind/Grand cross-family transport remains axiomatic."
+    },
+    {
+      "id": "AX24",
+      "declaration": "LanglandsAssembly.Hypothesized.aTierableUniversalGrandEndpointPackage",
+      "type": "LanglandsAssembly.Hypothesized.ATierableUniversalGrandEndpointPackage",
+      "class": "AX_PACKAGE",
+      "layer": "extended_noncentral",
+      "strength": "Selects a universal family and supplies its Cayley-zero-loss equivalence with the selected Grand family.",
+      "limitation": "Bridge package only; still sufficient, with other axioms, to derive selected Universal RH-plus."
+    },
+    {
+      "id": "AX25",
+      "declaration": "LanglandsAssembly.PotentiallyATierableGrandRHClosure.potentiallyATierableConditions",
+      "type": "LanglandsAssembly.PotentiallyATierableGrandRHClosure.PotentiallyATierableConditions",
+      "class": "DESIGN_STAGE_AX",
+      "layer": "potentially_a_tierable",
+      "strength": "Selects Dedekind and Langlands families and supplies positive Dedekind-Cayley reduction.",
+      "limitation": "Must be replaced by a concrete construction before promotion."
+    },
+    {
+      "id": "AX26",
+      "declaration": "LanglandsAssembly.PotentiallyATierableUniversalClosure.potentiallyATierableUniversalForwardExtension",
+      "type": "LanglandsAssembly.PotentiallyATierableUniversalClosure.PotentiallyATierableUniversalForwardExtension",
+      "class": "DESIGN_STAGE_AX",
+      "layer": "potentially_a_tierable",
+      "strength": "Selects a universal family and supplies Grand-to-Universal Cayley transport.",
+      "limitation": "Forward implication only; no reverse embedding."
+    },
+    {
+      "id": "AX27",
+      "declaration": "LanglandsAssembly.PotentiallyATierableUniversalClosure.potentiallyATierableReverseEquivalenceExtension",
+      "type": "LanglandsAssembly.PotentiallyATierableUniversalClosure.PotentiallyATierableReverseEquivalenceExtension",
+      "class": "DESIGN_STAGE_AX",
+      "layer": "potentially_a_tierable",
+      "strength": "Supplies Dedekind and Grand subfamily embeddings needed for reverse directions.",
+      "limitation": "Optional for forward closure but required for the full six-node equivalence."
+    }
+  ],
+  "identity_atlases": [
+    {
+      "id": "ID01",
+      "name": "RH_QQRH_ANGULAR",
+      "class": "ID_ADAPTER",
+      "nodes": ["RiemannHypothesis", "AllSlopeQQRH", "CofinalSlopeQQRH", "AllSlopePositivity"],
+      "roots": ["QQRHIdentification.rh_iff_allSlope", "QQRHIdentification.rh_iff_cofinalSlope", "QQRHIdentification.rh_iff_allSlopePositivity"],
+      "open_input": "Exact identification when transported beyond the registered Riemann-zeta object."
+    },
+    {
+      "id": "ID02",
+      "name": "HXY_FUNCTION_SPACES",
+      "class": "ID_ADAPTER",
+      "nodes": ["HXY X Y", "RiemannHypothesis", "BanachExt", "HilbertRep", "HolExt"],
+      "roots": ["ATierHXY.HXY_THREE_FUNCTION_SPACE_EQUIVALENCES"],
+      "open_input": "An inhabitant of one node."
+    },
+    {
+      "id": "ID03",
+      "name": "RIEMANN_CAYLEY_ATLAS",
+      "class": "ID_ADAPTER",
+      "nodes": ["GolPhiCayleyZeroLoss", "ZetaCayleyZeroLoss", "GolPhiCayleySaturation", "GolPhiCayleyUnitEnergyPreservation", "RiemannHypothesis"],
+      "roots": ["ATierCayley.CAYLEY_RH_A_TIER_CLOSURE_ATLAS"],
+      "open_input": "An inhabitant of one criterion or RH."
+    },
+    {
+      "id": "ID04",
+      "name": "DIRICHLET_GRH_CLOSED_LAYER",
+      "class": "ID_ADAPTER",
+      "nodes": ["primitive Dirichlet GRH", "textbook all-character Dirichlet GRH", "DirichletLZerosOnLine", "FiniteDirichletFactorizationGRH", "generalized Cayley zero loss", "generalized Cayley saturation", "generalized unit-energy preservation", "completed-pair slit-theta zero-freeness", "completed-pair logarithmic-derivative totality", "completed-pair actual-Cayley totality"],
+      "roots": ["ATierableDirichletGRHIdentities.A_TIERABLE_DIRICHLET_GRH_IDENTITIES"],
+      "open_input": "The package contains equivalences but no GRH inhabitant."
+    },
+    {
+      "id": "ID05",
+      "name": "RH_TO_DIRICHLET_GRH_FRONTIER",
+      "class": "WX_OPEN",
+      "nodes": ["RH implies primitive Dirichlet GRH", "generalized Cayley lift", "GolPhi cross-Cayley transfer", "zeta cross-Cayley transfer", "first completed-L-factor nonvanishing", "four completed-L-factor nonvanishing", "synchronized HVR propagation"],
+      "roots": ["DirichletGRHIdentityCore frontier equivalences"],
+      "open_input": "Any one exact frontier inhabitant."
+    },
+    {
+      "id": "ID06",
+      "name": "DEDEKIND_GRAND_FOUR_NODE",
+      "class": "ID_CLOSED",
+      "nodes": ["DEDEKIND_RH", "DedekindCayleyZeroLoss", "FamilyCayleyZeroLoss", "GRAND_RH_PLUS"],
+      "roots": ["FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN_OF_CAYLEY_BRIDGE", "Hypothesized.HYPOTHESIZED_FULL_DEDEKIND_GRAND_RH_EQUIVALENCE_CHAIN"],
+      "open_input": "Exact Dedekind/Grand Cayley bridge; selected package currently supplies it axiomatically."
+    },
+    {
+      "id": "ID07",
+      "name": "UNIVERSAL_GRAND_DEDEKIND_SIX_NODE",
+      "class": "ID_CLOSED",
+      "nodes": ["UNIVERSAL_RH_PLUS", "UniversalCayleyZeroLoss", "FamilyCayleyZeroLoss", "GRAND_RH_PLUS", "DedekindCayleyZeroLoss", "DEDEKIND_RH"],
+      "roots": ["FULL_UNIVERSAL_GRAND_DEDEKIND_EQUIVALENCE_CHAIN_OF_CAYLEY_BRIDGES", "Hypothesized.B_TIER_FULL_UNIVERSAL_GRAND_DEDEKIND_EQUIVALENCE_CHAIN", "Hypothesized.B_TIER_UNIVERSAL_RH_PLUS_IFF_DEDEKIND_RH"],
+      "open_input": "Universal/Grand and Dedekind/Grand bridge constructions; selected packages currently supply them axiomatically."
+    },
+    {
+      "id": "ID08",
+      "name": "MASTER_FIVE_FORMULATIONS",
+      "class": "ID_CLOSED",
+      "nodes": ["MASTER_FORMULATION_AHVR", "MASTER_FORMULATION_GP", "MASTER_FORMULATION_HVR", "MASTER_FORMULATION_BKQR", "MASTER_FORMULATION_HERGLOTZ"],
+      "roots": ["MasterPackage.SectorIdentity.MASTER_PACKAGE_OF_AHVR", "MasterPackage.FiveFormulations.REGISTERED_AX_CONCRETE_FIVE_FORMULATION_CLOSURE"],
+      "open_input": "One AHVR master-sector identity and one pointwise five-formulation equivalence atlas."
+    },
+    {
+      "id": "ID09",
+      "name": "MASTER_CHALLENGER_EXITS",
+      "class": "ID_CLOSED",
+      "nodes": ["Universal RH", "sharp AHVRPNT", "Dickson", "Hardy-Littlewood", "Twin Prime Conjecture", "Strong Goldbach"],
+      "roots": ["MasterPackage.SectorIdentity.MASTER_FORMULATION_AHVR_DEFEATS_CHALLENGERS", "MasterPackage.SectorIdentity.REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS"],
+      "open_input": "The sector-indexed AHVR master identity."
+    },
+    {
+      "id": "ID10",
+      "name": "TPC_PROJECT_CHAIN",
+      "class": "ID_CLOSED",
+      "nodes": ["TPC", "trace growth", "unified certificate", "Gram certificate", "TPC HXY closure", "moment-edge saturation", "finite Weil margin", "actual Weil-readout margin", "ordered AHVRPNT Weil margin", "weighted tail exhaustion"],
+      "roots": ["attack-on-tpc/PROJECT_AXIOM_CLOSURE_ATLAS.md"],
+      "open_input": "Inherited anchor, Weil, shifted-pair, and exact-master providers."
+    },
+    {
+      "id": "ID11",
+      "name": "QUANTUM_EXCLUSION_ZERO_DEFECT",
+      "class": "ID_CLOSED",
+      "nodes": ["exclusionMeasure equals zero", "ZeroDefect", "regularityDomain has mass one", "all finite-horizon infinite-action events are null"],
+      "roots": ["BTierLeanTreeMirror.QUANTUM_EXCLUSION.QUANTUM_EXCLUSION"],
+      "open_input": "Native NSE action-domain identification and zero-defect estimate under the prescribed fixed Gaussian."
+    },
+    {
+      "id": "ID12",
+      "name": "CERTIFICATE_MASS_EXHAUSTION",
+      "class": "ID_CLOSED",
+      "nodes": ["mu(regularityDomain A) = inf_n sup_N mu(prefix n N)", "defect = 1 - inf_n sup_N prefix mass", "ZeroDefect iff prefix full mass"],
+      "roots": ["CertificateFamily.defect_eq_one_sub_prefix_mass", "CertificateFamily.zeroDefect_iff_prefix_full"],
+      "open_input": "Sound complete measurable certificate catalogue and an actual mass-one estimate."
+    },
+    {
+      "id": "ID13",
+      "name": "MMSM_QUANTUM_EXCLUSION_BRIDGE",
+      "class": "ID_CLOSED",
+      "nodes": ["sound measurable MMSM frontier", "physical zero defect", "null ordinary-regular-to-selected-GGH gap"],
+      "roots": ["BTierLeanTreeMirror.MMSM.MMSM_iff_quantum_exclusion_and_null_gap", "BTierLeanTreeMirror.MMSM.MMSM_of_quantum_exclusion"],
+      "open_input": "Native soundness, exact action-domain identification, physical zero defect, and selected-representation null gap."
+    },
+    {
+      "id": "ID14",
+      "name": "GGH_FINITE_GRAM_CLOSURE",
+      "class": "NATIVE_OPEN",
+      "nodes": ["finite-packet coercivity", "exponential residual decay", "finite certificate-flow length", "exact graph zero"],
+      "roots": ["GGH_CANDIDATE_1_FINITE_GRAM_COERCIVITY_CLOSURE"],
+      "open_input": "Uniform finite-packet coercivity along the actual heat-seed flow, global C2 flow, and native uniqueness."
+    },
+    {
+      "id": "ID15",
+      "name": "GGH_CONSTRUCTIVE_OBSTRUCTION_DUALITY",
+      "class": "NATIVE_OPEN",
+      "nodes": ["GGH_C universal exact admission", "GGH_O accessible endpoint obstruction"],
+      "roots": ["endpoints/MAIN_FRONTIER.json"],
+      "open_input": "Registered native calibration and either universal coverage or an obstruction witness."
+    }
+  ],
+  "master_package": {
+    "source_root": "sieg-und-heil/MasterPackage/SectorIdentity.lean",
+    "sectors": ["zeroLine", "onePoint", "affineCorrelation", "affineTail", "twinPair", "goldbachReflection"],
+    "formulations": ["AHVR", "GP", "HVR", "BKQR", "Herglotz"],
+    "work_inputs": ["MasterCorrelationWorkInput.WX_AX_TO_MASTER_AHVR", "MasterEquivalenceWorkInput.WX_MASTER_EQUIVALENCE_ATLAS"],
+    "capstones": ["MasterPackage.SectorIdentity.REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS", "MasterPackage.FiveFormulations.REGISTERED_AX_CONCRETE_FIVE_FORMULATION_CLOSURE"],
+    "challengers": ["UNIVERSAL_RH_PLUS", "AHVRPNT_UNCONDITIONAL", "DicksonConjecture", "HardyLittlewoodFixedShiftConjecture", "TwinPrimeConjecture", "StrongGoldbach"]
+  },
+  "mmsm_quantum_exclusion": {
+    "project_capstone": "BTierLeanTreeMirror.MMSM.MMSM_of_routes",
+    "bridge": "BTierLeanTreeMirror.MMSM.MMSM_iff_quantum_exclusion_and_null_gap",
+    "per_cell_basis": ["fixed law and measurable selected event", "NativeSpine exact-readout soundness", "CoverageRoute of full mass"],
+    "coverage_routes": ["finite-window sections/global realization", "fixed-law action/zero-defect route"],
+    "global_scope": "every finite d >= 2, both T^d and R^d, every nu > 0"
+  },
+  "federated_local_axioms": [
+    {
+      "group": "TPC_FIXED_ANCHOR",
+      "source": "attack-on-tpc/AttackOnTPC/AxiomaticFixedAnchor.lean",
+      "declarations": ["AttackOnTPC.AxiomaticFixedAnchor.AX01_CRITICAL_ANCHOR_SUMMABILITY", "AttackOnTPC.AxiomaticFixedAnchor.AX02_FIXED_ANCHOR_WINDOW_MATCH", "AttackOnTPC.AxiomaticFixedAnchor.AX03_COFINAL_SHIFTED_SPECTRAL_PAIRS"],
+      "warning": "The third provider is TPC-equivalent under the anchor match; AXIOMATIC_TPC is conditional only."
+    },
+    {
+      "group": "TPC_WEIL_SHIFTED",
+      "source": "attack-on-tpc/AttackOnTPC/WeilShiftedAdmitted.lean",
+      "declarations": ["AttackOnTPC.WeilShifted.Admitted.AX_WEIL_ZERO_KERNEL_SUMMABILITY", "AttackOnTPC.WeilShifted.Admitted.AX_WEIL_BAND_EXPLICIT_FORMULA", "AttackOnTPC.WeilShifted.Admitted.AX_WEIL_COFINAL_SHIFTED_MARGIN"],
+      "warning": "The cofinal shifted margin is the TPC-strength frontier and is not supplied by Universal RH alone."
+    },
+    {
+      "group": "GOLDBACH_FINITE_IDENTITY",
+      "source": "Goldbach_conjecture/GoldbachConjecture/Investigation.lean",
+      "declarations": ["GoldbachConjecture.Investigation.parityEnergyIdentity"],
+      "warning": "Finite identity only; no positivity or Strong Goldbach inhabitant."
+    },
+    {
+      "group": "YANG_MILLS_LATERAL_OBSTRUCTION",
+      "source": "attack-on-ym/AttackOnYM/Axioms.lean",
+      "declarations": ["AttackOnYM.AX_NSE_B_T3_OBSTRUCTION"],
+      "warning": "Package-local research axiom; not a proved NSE counterexample or Yang-Mills theorem."
+    }
+  ],
+  "anti_circularity_rules": [
+    "Do not admit a terminal target to prove that target.",
+    "An equivalence does not inhabit either side.",
+    "An abstract endpoint is not an object identification.",
+    "A selected-family result is not universal.",
+    "Fixed-test convergence is not moving-test or family-uniform convergence.",
+    "Finite certificate enumeration is not a mass-one estimate.",
+    "A null selected gap is distinct from physical regularity.",
+    "Prepared source and native work pass are distinct from final certification, database admission, and publication.",
+    "Historical receipts remain bound to exact source revisions.",
+    "No assistant-local Lean, Lake, or kernel fallback is permitted."
+  ],
+  "register_files": [
+    "A-TIERABLE-AXIOMS.md",
+    "A_TIER/UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md",
+    "A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json",
+    "langlands-assembly/README.md",
+    "sieg-und-heil/README.md",
+    "endpoints/MMSM_ENDPOINTS.md",
+    "endpoints/QUANTUM_EXCLUSION.md",
+    "endpoints/GGH_ENDPOINT.txt",
+    "attack-on-tpc/PROJECT_AXIOM_CLOSURE_ATLAS.md",
+    "Goldbach_conjecture/A_TIER_AXIOMS.md",
+    "attack-on-collatz/A_TIER_AXIOMS.md",
+    "attack-on-zeta-odd/A-Tierable-Axioms.txt"
+  ]
+}
