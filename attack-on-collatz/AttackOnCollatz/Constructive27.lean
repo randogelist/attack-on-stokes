@@ -9,8 +9,9 @@ spine with the root `AttackOnCollatz.step` and `AttackOnCollatz.iterate`
 definitions. The primary total-variation target remains unchanged.
 
 The stable endpoint accepts abstract well-foundedness of the first-return
-relation. A generic measure into any well-founded target relation, residue-only
-certificates, and affine certificates remain explicit sufficient providers.
+relation. Generic well-founded measures, lexicographic phase/depth measures,
+residue-only certificates, and affine certificates remain explicit sufficient
+providers.
 
 All theorem families remain conditional on the explicit `20 mod 27` capture
 inputs and on their stated termination input.
@@ -87,6 +88,9 @@ abbrev ReturnMeasure27 {α : Type*} (r : α → α → Prop)
     (measure : ℕ → α) : Prop :=
   FrontierSuper.ReturnMeasure27 r measure
 
+abbrev NatLexReturnMeasure27 (phase depth : ℕ → ℕ) : Prop :=
+  FrontierSuper.NatLexReturnMeasure27 phase depth
+
 abbrev FiniteReturnCertificate27 :=
   FrontierSuper.FiniteReturnCertificate27
 
@@ -133,6 +137,26 @@ theorem MONKS_AND_RETURN_MEASURE_27_IMPLIES_COLLATZ
   collatzConjecture_of_frontierShortcutCollatz
     (FrontierSuper.MONKS_AND_RETURN_MEASURE_27_IMPLIES_SHORTCUT_COLLATZ
       hdiv hcycle hWF measure hMeasure)
+
+/-- Direct root-package endpoint from bad-orbit capture and a lexicographic
+phase/depth measure. -/
+theorem NAT_LEX_MEASURE_27_IMPLIES_COLLATZ
+    (hCapture : BadOrbitHitsTwentyModTwentySeven)
+    (phase depth : ℕ → ℕ)
+    (hMeasure : NatLexReturnMeasure27 phase depth) : CollatzConjecture :=
+  collatzConjecture_of_frontierShortcutCollatz
+    (FrontierSuper.BAD_CAPTURE_AND_NAT_LEX_MEASURE_27_IMPLIES_SHORTCUT_COLLATZ
+      hCapture phase depth hMeasure)
+
+/-- Integrated phase-then-depth lexicographic front door. -/
+theorem MONKS_AND_NAT_LEX_MEASURE_27_IMPLIES_COLLATZ
+    (hdiv : DivergentOrbitHitsTwentyModTwentySeven)
+    (hcycle : NontrivialCycleHitsTwentyModTwentySeven)
+    (phase depth : ℕ → ℕ)
+    (hMeasure : NatLexReturnMeasure27 phase depth) : CollatzConjecture :=
+  collatzConjecture_of_frontierShortcutCollatz
+    (FrontierSuper.MONKS_AND_NAT_LEX_MEASURE_27_IMPLIES_SHORTCUT_COLLATZ
+      hdiv hcycle phase depth hMeasure)
 
 /-- Direct root-package endpoint from bad-orbit capture and a finite residue
 certificate. -/
