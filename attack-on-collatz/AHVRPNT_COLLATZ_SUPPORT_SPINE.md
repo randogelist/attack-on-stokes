@@ -12,6 +12,8 @@ current revision by matching request-bound diagnostics.
 - `AttackOnCollatz/AHVRSupportDynamics.lean`
 - `AttackOnCollatz/AHVRSupportAnalytic.lean`
 - `AttackOnCollatz/AHVRSupportPairPurity.lean`
+- `AttackOnCollatz/AHVRSupportPairEquivalence.lean`
+- `AttackOnCollatz/AHVRSupportPairDefect.lean`
 
 ## Concrete statistics
 
@@ -127,13 +129,46 @@ MazurGoodDensityGap
 -> OrbitMinimumCollatz.
 ```
 
-Consequently the direct endpoint
+`AHVRSupportPairEquivalence.lean` proves the converse and packages
 
 ```text
-AHVRPNT_MAZUR_COLLATZ_DIRECT_PAIR_H2_CLOSURE
+OrbitMinimumCollatz <-> PrimeMinimumPairPurity
 ```
 
-uses a moving pair-H2 majorant without any separate purity-to-support bridge.
+under the two Mazur density gaps and total variation.
+
+## Exact pair-defect route
+
+`AHVRSupportPairDefect.lean` defines
+
+```text
+differentMinimumIndicator
+primeMinimumPairDefectAt
+PrimeMinimumPairDefectZero
+CollatzMaskedMovingPairDefectH2
+```
+
+and proves at every cutoff `X >= 2` the exact finite identity
+
+```text
+primeMinimumPairPurityAt X + primeMinimumPairDefectAt X = 1.
+```
+
+Consequently
+
+```text
+PrimeMinimumPairPurity <-> PrimeMinimumPairDefectZero
+CollatzMaskedMovingPairH2 <-> CollatzMaskedMovingPairDefectH2
+```
+
+with no loss in the majorant. The direct endpoint
+
+```text
+AHVRPNT_MAZUR_COLLATZ_PAIR_DEFECT_H2_CLOSURE
+```
+
+therefore consumes a majorant of the literal probability that two prime starts
+have different orbit minima, rather than an abstract `1 - purity` expression.
 
 ## AHVR receiving contracts
 
@@ -152,9 +187,9 @@ masked moving H² -> prime-minimum purity
 prime-minimum purity -> cofinal bad-prime support zero.
 ```
 
-The literal H2-to-purity implication and the separate direct pair-purity route
-are now proved inside the spine. No hard analytic support theorem is declared
-globally.
+The literal H2-to-purity implication and the separate direct pair-purity and
+pair-defect routes are now proved inside the spine. No hard analytic support
+theorem is declared globally.
 
 ## Public conditional endpoints
 
@@ -180,6 +215,9 @@ AHVRPNT_MAZUR_COLLATZ_LITERAL_SUPPORT_CLOSURE
 AHVRPNT_MAZUR_COLLATZ_LITERAL_POLE_CLOSURE
 AHVRPNT_MAZUR_COLLATZ_LITERAL_H2_CLOSURE
 AHVRPNT_MAZUR_COLLATZ_DIRECT_PAIR_H2_CLOSURE
+AHVRPNT_ORBIT_MINIMUM_COLLATZ_IFF_PAIR_PURITY
+AHVRPNT_ORBIT_MINIMUM_COLLATZ_IFF_PAIR_DEFECT_ZERO
+AHVRPNT_MAZUR_COLLATZ_PAIR_DEFECT_H2_CLOSURE
 ```
 
 The AHVRPNT-facing closures consume the existing
