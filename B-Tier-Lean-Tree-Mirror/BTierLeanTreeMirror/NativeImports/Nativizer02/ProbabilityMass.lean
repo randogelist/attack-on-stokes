@@ -16,6 +16,7 @@ compatibility; the selected proof chain is reproduced below. This is a source
 candidate, not a native compiler receipt or a Mathlib-free library.
 -/
 import BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation
+import BTierLeanTreeMirror.NativeImports.Nativizer02.NormalizedMassCore
 import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
 open Filter Set Function MeasureTheory Measure ENNReal
@@ -66,35 +67,34 @@ theorem measure_add_measure_compl₀ (hs : NullMeasurableSet s μ) :
 /-- Pinned MeasureSpace.measure_compl₀, using local complement additivity. -/
 theorem measure_compl₀ (h : NullMeasurableSet s μ) (hs : μ s ≠ ∞) :
     μ sᶜ = μ Set.univ - μ s := by
-  rw [← ProbabilityMass.measure_add_measure_compl₀ h, ENNReal.add_sub_cancel_left hs]
+  exact (Nativizer04.ENNRealCore.cancel_of_ne hs).eq_tsub_of_add_eq
+    (by rw [add_comm]; exact ProbabilityMass.measure_add_measure_compl₀ h)
 
 /-- Probability.prob_le_one specialized to the caller's probability typeclass.
 The normalization field replaces the upstream zero-or-probability case split. -/
-theorem prob_le_one [IsProbabilityMeasure μ] : μ s ≤ 1 := by
-  calc
-    μ s ≤ μ univ := MeasureFoundation.measure_mono (subset_univ s)
-    _ = 1 := IsProbabilityMeasure.measure_univ
+theorem prob_le_one [IsProbabilityMeasure μ] : μ s ≤ 1 :=
+  NormalizedMassCore.mass_le_one μ.toOuterMeasure IsProbabilityMeasure.measure_univ s
 
 /-- Pinned Probability.one_le_prob_iff, specialized to probability measures. -/
 theorem one_le_prob_iff [IsProbabilityMeasure μ] : 1 ≤ μ s ↔ μ s = 1 :=
-  ⟨fun h => le_antisymm ProbabilityMass.prob_le_one h, fun h => h ▸ le_refl _⟩
+  NormalizedMassCore.one_le_mass_iff μ.toOuterMeasure IsProbabilityMeasure.measure_univ s
 
 /-- Finite.measure_ne_top adapted to use the local probability bound. -/
 theorem measure_ne_top (μ : Measure α) [IsProbabilityMeasure μ] (s : Set α) :
     μ s ≠ ∞ :=
-  ne_of_lt ((ProbabilityMass.prob_le_one (μ := μ) (s := s)).trans_lt one_lt_top)
+  NormalizedMassCore.mass_ne_top μ.toOuterMeasure IsProbabilityMeasure.measure_univ s
 
 /-- Pinned Probability.prob_compl_eq_one_sub₀, using local finite/complement lemmas. -/
 theorem prob_compl_eq_one_sub₀ [IsProbabilityMeasure μ] (h : NullMeasurableSet s μ) :
     μ sᶜ = 1 - μ s := by
-  rw [ProbabilityMass.measure_compl₀ h (ProbabilityMass.measure_ne_top μ s),
-    IsProbabilityMeasure.measure_univ]
+  exact NormalizedMassCore.complement_eq μ.toOuterMeasure IsProbabilityMeasure.measure_univ s
+    (ProbabilityMass.measure_add_measure_compl₀ h)
 
 /-- Pinned Probability.prob_compl_eq_zero_iff₀, with its local helper chain. -/
 theorem prob_compl_eq_zero_iff₀ [IsProbabilityMeasure μ] (hs : NullMeasurableSet s μ) :
     μ sᶜ = 0 ↔ μ s = 1 := by
-  rw [ProbabilityMass.prob_compl_eq_one_sub₀ hs, tsub_eq_zero_iff_le,
-    ProbabilityMass.one_le_prob_iff]
+  exact NormalizedMassCore.complement_null_iff μ.toOuterMeasure IsProbabilityMeasure.measure_univ s
+    (ProbabilityMass.measure_add_measure_compl₀ hs)
 
 /-- Measurable-set endpoint. Use the local null-measurable version explicitly
 instead of relying on the upstream simp lemma. -/
