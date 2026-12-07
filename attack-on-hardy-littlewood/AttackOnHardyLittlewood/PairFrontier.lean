@@ -71,24 +71,47 @@ theorem HARDY_LITTLEWOOD_PAIR_ALL_FIXED_FROM_COMPONENTS
     (PAIR_LOGDERIV_GRAM_PACKAGE_OF_COMPONENTS statements components)
 
 /--
-AHVRPNT-facing component assembly.  The AHVRPNT interface still receives a
-separate two-point input; the component package only makes the internal Gram
-obligations auditable.
+AHVRPNT-facing interface whose two-point closure returns the decomposed
+component package rather than a preassembled opaque proposition.
+-/
+structure AHVRPairComponentInterface (statements : PairStatements) where
+  ahvrpnt : Prop
+  twoPointInput : Prop
+  rhClosure : ahvrpnt → statements.riemannHypothesis
+  componentsClosure :
+    ahvrpnt →
+    twoPointInput →
+    PairLogDerivativeComponents statements
+
+namespace AHVRPairComponentInterface
+
+/-- Forget the internal decomposition and recover the original AHVR interface. -/
+def toPairInterface
+    {statements : PairStatements}
+    (interface : AHVRPairComponentInterface statements) :
+    AHVRPairInterface statements where
+  ahvrpnt := interface.ahvrpnt
+  twoPointInput := interface.twoPointInput
+  rhClosure := interface.rhClosure
+  gramClosure := by
+    intro hAHVRPNT hTwoPoint
+    exact PAIR_LOGDERIV_GRAM_PACKAGE_OF_COMPONENTS statements
+      (interface.componentsClosure hAHVRPNT hTwoPoint)
+
+end AHVRPairComponentInterface
+
+/--
+AHVRPNT plus an explicit two-point input closes the fixed-gap spine through the
+five-component frontier.  No component is inferred from AHVRPNT alone.
 -/
 theorem AHVRPNT_HARDY_LITTLEWOOD_PAIR_FROM_COMPONENTS
     (statements : PairStatements)
     (spine : PairBridgeSpine statements)
-    (interface : AHVRPairInterface statements)
-    (components : PairLogDerivativeComponents statements)
+    (interface : AHVRPairComponentInterface statements)
     (hAHVRPNT : interface.ahvrpnt)
-    (hTwoPoint : interface.twoPointInput)
-    (hCompatibility :
-      interface.gramClosure hAHVRPNT hTwoPoint =
-        PAIR_LOGDERIV_GRAM_PACKAGE_OF_COMPONENTS statements components) :
-    PairStatements.AllPrimePairs statements := by
-  have hGram : statements.uniformLogDerivativeGram :=
-    PAIR_LOGDERIV_GRAM_PACKAGE_OF_COMPONENTS statements components
-  exact HARDY_LITTLEWOOD_PAIR_ALL_FIXED_FROM_LOGDERIV statements spine
-    (interface.rhClosure hAHVRPNT) hGram
+    (hTwoPoint : interface.twoPointInput) :
+    PairStatements.AllPrimePairs statements :=
+  AHVRPNT_HARDY_LITTLEWOOD_PAIR_ALL_FIXED statements spine
+    interface.toPairInterface hAHVRPNT hTwoPoint
 
 end AttackOnHardyLittlewood
