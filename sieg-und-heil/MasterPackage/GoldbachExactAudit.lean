@@ -1,0 +1,9 @@
+import MasterPackage.GoldbachExact
+
+set_option autoImplicit false
+
+#check MasterPackage.GoldbachExact.weightedCount_pos_of_hasPrimePair
+#check MasterPackage.GoldbachExact.HAS_PRIME_PAIR_IFF_WEIGHTED_COUNT_POS
+#check MasterPackage.GoldbachExact.STRONG_GOLDBACH_IFF_ALL_RANGE_WEIGHTED_POSITIVE
+
+#print axioms MasterPackage.GoldbachExact.STRONG_GOLDBACH_IFF_ALL_RANGE_WEIGHTED_POSITIVE
