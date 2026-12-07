@@ -79,7 +79,8 @@ theorem toBatch_check
   rcases Finset.mem_filter.mp i.2 with ⟨hpMem, hpgt⟩
   have hpPrime : Nat.Prime i.1 := (Finset.mem_filter.mp hpMem).2
   have hChecked := uniform.checked i.1 hpPrime hpgt
-  exact (checkPrimeCoalescenceCert_eq_true_iff i.1 _).mp hChecked
+  simpa [toBatch] using
+    (checkPrimeCoalescenceCert_eq_true_iff i.1 _).mp hChecked
 
 /-- Uniform finite restrictions agree definitionally under cutoff restriction. -/
 theorem toBatch_restrict
@@ -152,28 +153,6 @@ theorem nonempty_checkedRaw_iff_nestedBatches :
 batch towers. -/
 theorem nonempty_certificateCheckedRaw_iff_nestedBatches :
     Nonempty Certificate.CheckedRawPrimeDescentGenerator ↔
-      Nonempty NestedCheckedRawPrimeCoalescenceBatches :=
-  nonempty_certificateCheckedRaw_iff_checkedBatchFamily.trans
-    (nonempty_checkedBatchFamily_iff_cofinalCheckedBatches.trans
-      (cofinalCheckedBatches_iff_nonempty_sequence.trans
-        (by
-          constructor
-          · rintro ⟨sequence⟩
-            let raw : CheckedRawPrimeCoalescenceGenerator :=
-              checkedRawPrimeCoalescenceGeneratorOfBatchFamily
-                (checkedBatchFamilyOfCofinal
-                  (cofinalCheckedBatches_of_sequence sequence))
-            exact ⟨(uniformCheckedRawOfCheckedRaw raw).toNestedBatches⟩
-          · rintro ⟨tower⟩
-            let raw : CheckedRawPrimeCoalescenceGenerator :=
-              tower.toUniform.toCheckedRaw
-            exact ⟨checkedCofinalSequenceOfCofinal
-              (cofinalCheckedBatches_of_batchFamily
-                (checkedBatchFamilyOfGenerator raw))⟩)))
-
-/-- Direct simpler equivalence through the AHVR checked-stream bridge. -/
-theorem nonempty_certificateCheckedRaw_iff_nestedBatches_direct :
-    Nonempty Certificate.CheckedRawPrimeDescentGenerator ↔
       Nonempty NestedCheckedRawPrimeCoalescenceBatches := by
   constructor
   · rintro ⟨raw⟩
@@ -194,14 +173,14 @@ theorem AHVRPNT_MAZUR_PUBLISHED_COLLATZ_IFF_NESTED_CHECKED_BATCHES
       Nonempty NestedCheckedRawPrimeCoalescenceBatches :=
   (AHVRPNT_MAZUR_PUBLISHED_COLLATZ_IFF_NONEMPTY_CHECKED_RAW_DESCENT
     hMazur hVariance).trans
-      nonempty_certificateCheckedRaw_iff_nestedBatches_direct
+      nonempty_certificateCheckedRaw_iff_nestedBatches
 
 /-- Any finite-state prime-defect majorant yields a compatible executable
 batch tower. -/
 theorem nonempty_nestedBatches_of_primeDefectMajorant
     {k : ℕ} (majorant : Certificate.PrimeDefectMajorant k) :
     Nonempty NestedCheckedRawPrimeCoalescenceBatches :=
-  nonempty_certificateCheckedRaw_iff_nestedBatches_direct.mp
+  nonempty_certificateCheckedRaw_iff_nestedBatches.mp
     (nonempty_certificateCheckedRaw_of_primeDefectMajorant majorant)
 
 /-- The canonical residual two-prime estimate yields a compatible executable
