@@ -28,3 +28,23 @@ globs = [
   "Framework.RankToCollatz",
   "Framework.JointDynamics"
 ]
+
+[[lean_lib]]
+name = "FrontierADirectBasin"
+roots = ["DirectBasinClosure"]
+globs = ["DirectBasinClosure"]
+
+[[lean_lib]]
+name = "FrontierAHardTarget"
+roots = ["FrontierTarget"]
+globs = ["FrontierTarget"]
+
+[[lean_lib]]
+name = "FrontierAMazurAnchor"
+roots = ["MazurLiteratureAnchor"]
+globs = ["MazurLiteratureAnchor"]
+
+[[lean_lib]]
+name = "FrontierAZeroDensityClosure"
+roots = ["ZeroDensityClosure"]
+globs = ["ZeroDensityClosure"]
