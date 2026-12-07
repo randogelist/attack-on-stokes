@@ -1,0 +1,143 @@
+{
+  "schema": "attack-on-stokes-current-identity-index-v1",
+  "version": "1.0.0",
+  "branch": "main",
+  "classification": "STATIC_CURRENT_STATE_INDEX",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "evidence": {
+    "source_index_only": true,
+    "assistant_local_lean_run": false,
+    "kernel_audit_run": false,
+    "worker_assigned_by_this_index": false,
+    "compile_request_created_by_this_index": false,
+    "final_certification": false,
+    "database_admission": false,
+    "theorem_binary_publication": false,
+    "unknown_terminal_observation_is_pass": false
+  },
+  "precedence": {
+    "masterpackage_current": "A_TIER/MASTERPACKAGE_CURRENT_FRONTIER_V13.md",
+    "masterpackage_predecessor": "A_TIER/MASTERPACKAGE_MINIMAL_AX_FRONTIER_V12.md",
+    "masterpackage_historical_three_endpoint_route": "A_TIER/MASTERPACKAGE_MINIMAL_AX_FRONTIER.md",
+    "machine_masterpackage_current": "A_TIER/EXTENDED_IDENTITY_ROOTS_V4.json",
+    "machine_ggh_current": "A_TIER/EXTENDED_IDENTITY_ROOTS_V5.json",
+    "general_human_index": "A_TIER/README.md",
+    "general_axiom_inventory": "A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json",
+    "general_root_base": "A_TIER/STRONG_IDENTITY_ROOTS.json",
+    "current_dependency_graph": "A_TIER/CURRENT_DEPENDENCY_GRAPH_V13.md",
+    "historical_broad_dependency_graph": "A_TIER/DEPENDENCY_GRAPH.md"
+  },
+  "current_frontiers": {
+    "MasterPackage": {
+      "version": "V13",
+      "generic_capstone": "MasterPackage.PublicFrontdoorV13.MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V13",
+      "registered_capstone": "MasterPackage.PublicFrontdoorV13.REGISTERED_MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V13",
+      "normal_form": "MasterPackage.FrontierV5.MASTER_FRONTIER_V5_CLOSES_V13",
+      "fixed_registered_object": "structural Cayley identity package only",
+      "sector_inputs": [
+        "zero-line",
+        "one-point",
+        "affine-correlation",
+        "affine-tail",
+        "twin-pair",
+        "Goldbach-reflection"
+      ],
+      "coordinate_inputs": [
+        "GPTraceHausdorffIdentification",
+        "BKQRHerglotzSamplingIdentification"
+      ],
+      "logical_or_analytic_inputs": [
+        "AHVR iff GP in every sector",
+        "BKQRToHerglotzReconstruction"
+      ],
+      "theoremic_ribs": [
+        "GP iff HVR after coordinate identification",
+        "HVR iff derived BKQR",
+        "Herglotz to BKQR after sampling",
+        "BKQR iff Herglotz after sampling and one-way reconstruction"
+      ],
+      "optional_endpoint_discharge_routes": [
+        "principal AHVRPNT for one-point",
+        "HVR Bernstein for twin-pair"
+      ],
+      "native_evidence": "No request-bound finished V13 result recorded by the A_TIER manifest"
+    },
+    "MMSM_QUANTUM_EXCLUSION": {
+      "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+      "physical_identity": "exclusion measure zero iff ZeroDefect iff full regularity-domain mass iff horizonwise null infinite action",
+      "certificate_identity": "regularity-domain mass = inf_horizon sup_budget prefix mass",
+      "selected_bridge": "MMSM iff physical ZeroDefect and null ordinary-regular-to-selected-GGH gap, under native soundness, measurability, and exact action-domain identification",
+      "open_native_inputs": [
+        "fixed Gaussian law on every native cell",
+        "native action-domain identification",
+        "ZeroDefect or equivalent full-mass estimate",
+        "selected-representation null gap",
+        "NativeSpine soundness"
+      ]
+    },
+    "GGH": {
+      "common_tree": "M1-M6",
+      "represented_domain_identity": "Qrep_T is bijective with D_T",
+      "fallback_identity": "pi_bar o Gamma_T = P_T; exact readout iff datum belongs to D_T",
+      "density_layers": [
+        "smooth reference paths dense in ambient graph space",
+        "smooth tangent directions dense in the closed Hilbert tangent fibre",
+        "smooth admitted data relatively dense in the admitted critical manifold"
+      ],
+      "null_frontier": "accessible radial frontier is null in every positive-dimensional finite-dimensional section",
+      "terminal_duality": "GGH_C iff not GGH_O under openness and small-data admission",
+      "Ehrenfest": "actual accessible endpoint implies graph escape, q_W degeneration, and divergent oriented Osgood-renormalized flux",
+      "terminal_branches": {
+        "GGH_C": "universal exact admission, open",
+        "GGH_O": "existence of an actual accessible obstruction, open"
+      }
+    },
+    "NSE_QFB_COMPUTABILITY": {
+      "periodic_action": "action finite at T iff T is before maximal lifetime; action infinite iff at or after lifetime",
+      "regularity": "cofinal periodic action domain equals ordinary periodic global regularity",
+      "QFB": "single calibrated QFB-window action finite iff ordinary periodic global regularity",
+      "QFA": "subcritical and bottom-up conditional closures retain explicit comparison, restart, smoothing, uniqueness, and existence inputs",
+      "infinitesimal_QF": "certification from every positive onset iff strong evolution at every positive time",
+      "bounded_core": "universal finite action iff finite action on the coded low-name core",
+      "FRONTKNOB": "universal finite action iff total finite-budget certificate search",
+      "extinction": "universal physical regularity iff finite-depth transfer extinction under continuation, sector, calibration, and PDE-readout inputs"
+    },
+    "GrandRH_PLSI": {
+      "global": "global PLSI conservation iff Grand-RH-plus for the same family",
+      "local": "local PLSI conservation iff unramified finite-place Ramanujan",
+      "joint": "global plus local conservation iff Grand-RH-plus and Ramanujan",
+      "arithmetic_frontier": "finite prime-Laguerre bound iff WeightedL1 iff WeightedL2 iff PositiveToeplitz iff circle moments iff AAUR, under registered analytic interfaces",
+      "completed": "completed Grand RH iff automorphic WeightedL2 iff automorphic AAUR under exact continuation and exhaustive coverage",
+      "negative_obstruction": "raw universal identification with probability-normalized HVR moments fails at the zeroth moment under current normalization"
+    },
+    "Arithmetic_Computation": {
+      "minFac": "q = Nat.minFac N iff q is the first nonzero coordinate of the divisor-hit GP diagonal",
+      "prime_roots": "PrimeRoot x Nat is bijective with odd primes; roots are infinite; density one is conditional on the explicit nonroot sieve count",
+      "Collatz": "capture plus well-founded or finite-certified first returns to 20 mod 27 imply the shortcut Collatz conjecture",
+      "odd_zeta": "B q1 delta < 1 iff B Delta < q0 iff rational GGH packet score exceeds B/(B+1); uniform all-budget admission remains open"
+    },
+    "YangMills": {
+      "local_axiom": "AttackOnYM.AX_NSE_B_T3_OBSTRUCTION",
+      "conditional_consequence": "NSE obstruction plus Fourierman and correctly identified physical GP/Markov providers imply a mass-gap obstruction for the supplied realization",
+      "cofinal_frontier": "cofinal normalized GP joint-defect estimates imply arbitrarily small conductance",
+      "open_identifications": [
+        "continuum Yang-Mills Markov realization",
+        "actual curvature observable",
+        "vacuum persistence",
+        "GGH auxiliary to physical Hamiltonian comparison",
+        "continuum packet survival"
+      ],
+      "limitation": "No conclusion about every admissible continuum Yang-Mills theory"
+    }
+  },
+  "evidence_boundaries": {
+    "MasterPackage_V10": "SUBMITTED / UNKNOWN",
+    "MasterPackage_Frontier_V3": "SUBMITTED / UNKNOWN",
+    "MasterPackage_V12": "NOT_SUBMITTED in its register",
+    "MasterPackage_V13": "NOT_SUBMITTED in A_TIER/GLOBAL_AUDIT_TARGETS.json",
+    "QF_infinitesimal_batch": "twelve exact requests, terminal diagnostics unavailable, therefore UNKNOWN",
+    "prime_root": "historical native work pass at exact source; density theorem retains explicit sieve premise",
+    "GrandRH": "historical native work passes cover exact older revisions only",
+    "GGH_common_tree": "historical support does not certify current M6 action, DU, EH, or terminal branches"
+  }
+}
