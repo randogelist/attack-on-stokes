@@ -1,0 +1,18 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v2",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "theorem": "MasterPackage.PublicFrontdoorV2.MASTER_PACKAGE_PUBLIC_CONDITIONAL_CLOSURE_V2",
+  "exact_challenger_specializations": 5,
+  "one_way_challenger_specializations": [
+    "ONE_POINT -> AHVRPNT"
+  ],
+  "inputs": [
+    "MasterCorrelationWorkInput",
+    "FiveFormulationEquivalenceInput",
+    "TwinRegisteredEndpointIdentifications"
+  ],
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}
