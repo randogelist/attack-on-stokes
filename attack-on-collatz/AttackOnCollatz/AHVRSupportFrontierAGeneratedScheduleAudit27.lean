@@ -1,0 +1,9 @@
+import AttackOnCollatz.AHVRSupportFrontierAGeneratedSchedule27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.frontierAGeneratedPrimeCoalescenceBatch27_check_mono
+#print axioms AttackOnCollatz.FrontierAGeneratedPrimeBatchSchedule27.batchFamily
+#print axioms AttackOnCollatz.FrontierAGeneratedPrimeBatchSchedule27.primeSupport
+#print axioms AttackOnCollatz.FrontierAGeneratedPrimeBatchSchedule27.publishedCollatz
+#print axioms AttackOnCollatz.AHVRPNT_MAZUR_PUBLISHED_COLLATZ_OF_COFINAL_GENERATED_PRIME_SCHEDULE
