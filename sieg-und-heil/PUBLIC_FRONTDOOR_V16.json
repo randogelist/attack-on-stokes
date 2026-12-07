@@ -1,0 +1,31 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v16",
+  "classification": "B_TIER_UNIFORM_TRUNCATION_SUBMITTED_UNVERIFIED",
+  "generic_theorem": "MasterPackage.PublicFrontdoorV16.MASTER_PACKAGE_TRUNCATION_PUBLIC_CONDITIONAL_CLOSURE_V16",
+  "native_cayley_theorem": "MasterPackage.PublicFrontdoorV16.NATIVE_CAYLEY_MASTER_PACKAGE_TRUNCATION_PUBLIC_CONDITIONAL_CLOSURE_V16",
+  "removed_opaque_input": "BKQRToHerglotzReconstruction",
+  "replacement": {
+    "sampling": "MasterPackage.BKQRHerglotzSamplingRib.BKQRHerglotzSamplingIdentification",
+    "truncation": "MasterPackage.TruncatedBKQRHerglotzRib.BKQRHerglotzTruncationRepresentation",
+    "theoremic_passage": "MasterPackage.TruncatedBKQRHerglotzRib.BKQR_AT_TO_HERGLOTZ_AT_OF_TRUNCATION_REPRESENTATION"
+  },
+  "truncation_obligations": [
+    "finite BKQR coordinate representation for every truncation",
+    "uniform approximation of the full profile in the cutoff variable",
+    "target truncations converge to the full target"
+  ],
+  "evidence": {
+    "native_work_check": {
+      "state": "SUBMITTED",
+      "source_commit": "c163131ef1cb6621578e6b57dc4d9b33192631c7",
+      "scheduler_commit": "8c4560babab8742fde257698ceafb1857ab605cb",
+      "request_id": "master-current-v16-c163131e-e02-r1",
+      "worker": "leaner-e-02",
+      "target": "+MasterPackage.CurrentTopDownAuditV16:leanArts",
+      "terminal_result": "UNKNOWN"
+    },
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
