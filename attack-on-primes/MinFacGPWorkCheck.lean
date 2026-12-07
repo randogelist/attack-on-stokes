@@ -1,0 +1,15 @@
+import MinFacGP
+
+/-! Static audit surface for the exact `Nat.minFac` GP encoding. -/
+
+#check PrimeSeedAdmissibility.MinFacGP.MINFAC_EQ_IFF_GP_FIRST_HIT
+#check PrimeSeedAdmissibility.MinFacGP.PRIME_STEP_EQ_IFF_GP_FIRST_HIT
+#check PrimeSeedAdmissibility.MinFacGP.RECORD_SUCCESSOR_EQ_IFF_GP_FIRST_HIT
+#check PrimeSeedAdmissibility.MinFacGP.RECORD_SUCCESSOR_GP_FIRST_HIT
+#check PrimeSeedAdmissibility.MinFacGP.RECORD_SUCCESSOR_GP_READOUT
+
+#print axioms PrimeSeedAdmissibility.MinFacGP.MINFAC_EQ_IFF_GP_FIRST_HIT
+#print axioms PrimeSeedAdmissibility.MinFacGP.PRIME_STEP_EQ_IFF_GP_FIRST_HIT
+#print axioms PrimeSeedAdmissibility.MinFacGP.RECORD_SUCCESSOR_EQ_IFF_GP_FIRST_HIT
+#print axioms PrimeSeedAdmissibility.MinFacGP.RECORD_SUCCESSOR_GP_FIRST_HIT
+#print axioms PrimeSeedAdmissibility.MinFacGP.RECORD_SUCCESSOR_GP_READOUT
