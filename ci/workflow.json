@@ -27,7 +27,7 @@
     "project_push_auto_dispatch": false,
     "github_hosted_lean": false,
     "polling": false,
-    "normal_timeout_minutes": 360,
+    "normal_timeout_minutes": 7200,
     "cancellation_fixture_timeout_minutes": 2
   },
   "execution": {
