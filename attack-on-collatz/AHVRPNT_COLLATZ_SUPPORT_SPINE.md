@@ -14,6 +14,7 @@ current revision by matching request-bound diagnostics.
 - `AttackOnCollatz/AHVRSupportPairPurity.lean`
 - `AttackOnCollatz/AHVRSupportPairEquivalence.lean`
 - `AttackOnCollatz/AHVRSupportPairDefect.lean`
+- `AttackOnCollatz/AHVRSupportMazur.lean`
 
 ## Concrete statistics
 
@@ -170,6 +171,41 @@ AHVRPNT_MAZUR_COLLATZ_PAIR_DEFECT_H2_CLOSURE
 therefore consumes a majorant of the literal probability that two prime starts
 have different orbit minima, rather than an abstract `1 - purity` expression.
 
+## Single Mazur minimum-basin provider
+
+`AHVRSupportMazur.lean` introduces the one adapted arithmetic interface
+
+```text
+MazurMinimumBasinDensity
+```
+
+which assigns positive lower integer density to every positive value fixed by
+`orbitMinimum`. The module proves the idempotence identity
+
+```text
+orbitMinimum (orbitMinimum n) = orbitMinimum n
+```
+
+and derives both previously separate inputs:
+
+```text
+MazurMinimumBasinDensity -> MazurGoodDensityGap
+MazurMinimumBasinDensity -> MazurBadDensityGap.
+```
+
+Thus the main pair-defect closure now has the single-Mazur form
+
+```text
+MazurMinimumBasinDensity
++ FixedWindowVarianceRate
++ CollatzMaskedMovingPairDefectH2
+-> OrbitMinimumCollatz.
+```
+
+This provider is the precise place where the ordinary-map version of Mazur's
+predecessor theorem must be adapted to the package's shortcut map and actual
+orbit-minimum basins.
+
 ## AHVR receiving contracts
 
 `AHVRSupportStatements` names the three outstanding analytic formulations:
@@ -218,6 +254,10 @@ AHVRPNT_MAZUR_COLLATZ_DIRECT_PAIR_H2_CLOSURE
 AHVRPNT_ORBIT_MINIMUM_COLLATZ_IFF_PAIR_PURITY
 AHVRPNT_ORBIT_MINIMUM_COLLATZ_IFF_PAIR_DEFECT_ZERO
 AHVRPNT_MAZUR_COLLATZ_PAIR_DEFECT_H2_CLOSURE
+
+AHVRPNT_MAZUR_MINIMUM_BASIN_COLLATZ_PAIR_DEFECT_H2_CLOSURE
+AHVRPNT_MAZUR_MINIMUM_BASIN_COLLATZ_IFF_PAIR_DEFECT_ZERO
+AHVRPNT_MAZUR_MINIMUM_BASIN_COLLATZ_IFF_PAIR_PURITY
 ```
 
 The AHVRPNT-facing closures consume the existing
@@ -229,8 +269,7 @@ fixed-window/total-variation branch is reused rather than duplicated.
 
 The spine does not prove:
 
-- the ordinary-map to shortcut-map adaptation of Mazur's theorem;
-- `MazurBadDensityGap` or `MazurGoodDensityGap` themselves;
+- `MazurMinimumBasinDensity`, including its ordinary-to-shortcut adaptation;
 - the moving AHVR bad-support theorem;
 - the normalized bad pole-share theorem;
 - the moving, dyadically masked two-point Toeplitz `H²` estimate;
