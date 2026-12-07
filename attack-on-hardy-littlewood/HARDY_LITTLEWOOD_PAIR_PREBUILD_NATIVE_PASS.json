@@ -1,0 +1,63 @@
+{
+  "schema": "hardy-littlewood-pair-prebuild-native-pass-v1",
+  "classification": "SCOPED_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "request": {
+    "id": "hardy-littlewood-pair-prebuild-20261207-e02-1f0a94e7-01",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "1f0a94e7e0baea1dc47bf65c9b898fe4ee50d7d9",
+    "package": "attack-on-hardy-littlewood",
+    "target": "+AttackOnHardyLittlewood.PairWorkCheck:leanArts",
+    "worker": "leaner-e-02"
+  },
+  "scheduler": {
+    "repository": "randogelist/test",
+    "request_commit": "1cd59ca8e48b82d825a44a36ce504cf99749fabf",
+    "workflow_run": 47870585488,
+    "run_attempt": 1,
+    "job": 146808795794,
+    "runner_name": "Leaner-02"
+  },
+  "native_result": {
+    "state": "FINISHED",
+    "phase": "build",
+    "exit_code": 0,
+    "completed_utc": "2026-12-07T16:48:21.187106+00:00",
+    "lean": "4.33.0",
+    "threads": 16,
+    "jobs_built": 9,
+    "cache_probe_exit_3_interpretation": "expected stale or missing target before native rebuild",
+    "build_completed_successfully": true
+  },
+  "built_modules": [
+    "AttackOnHardyLittlewood.PairCore",
+    "AttackOnHardyLittlewood.PairEndpoint",
+    "AttackOnHardyLittlewood.PairFrontier",
+    "AttackOnHardyLittlewood.PairPrebuild",
+    "AttackOnHardyLittlewood.Audit",
+    "AttackOnHardyLittlewood.PairWorkCheck"
+  ],
+  "capstone": {
+    "declaration": "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_B_TIER_PREBUILD_READY",
+    "axiom_report": "does not depend on any axioms"
+  },
+  "public_axiom_audit": {
+    "result": "All reported public pair, component, synthetic prebuild, and capstone declarations do not depend on any axioms.",
+    "sorryAx_observed": false,
+    "project_research_axiom_observed": false
+  },
+  "warning": {
+    "source": "AttackOnHardyLittlewood/PairPrebuild.lean",
+    "message": "Definition pairPrebuildSpine is a proposition; use theorem instead of def.",
+    "fatal": false,
+    "repair_commit": "526b2391d3bed60acaba672057fa466f54679891",
+    "repair_state": "PUBLISHED_PENDING_FRESH_NATIVE_CHECK"
+  },
+  "evidence_boundary": {
+    "proves_hardy_littlewood": false,
+    "proves_pair_logderiv_gram_package": false,
+    "proves_riemann_hypothesis": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false
+  }
+}
