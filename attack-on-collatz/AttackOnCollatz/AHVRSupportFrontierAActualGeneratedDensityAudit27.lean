@@ -1,0 +1,8 @@
+import AttackOnCollatz.AHVRSupportFrontierAActualGeneratedDensity27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.ACTUAL_FRONTIER_IFF_PUBLISHED_ORDINARY_COLLATZ_27
+#print axioms AttackOnCollatz.FRONTIER_A_IFF_COFINAL_GENERATED_PRIME_CHECKS_27
+#print axioms AttackOnCollatz.FRONTIER_A_IFF_COFINAL_ZERO_GENERATED_PRIME_DEFECT_27
+#print axioms AttackOnCollatz.FRONTIER_A_IFF_GENERATED_PRIME_FAILURE_HARMONIC_SMALL_27
