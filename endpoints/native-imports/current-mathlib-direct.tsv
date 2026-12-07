@@ -26,7 +26,7 @@ Mathlib.MeasureTheory.MeasurableSpace.Defs	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-
 Mathlib.MeasureTheory.Measure.Haar.Unique	1	MISSING_IN_LEGACY	DIRECT_PRESENT	Spine/lateral/D1-TRANSFER/PlanarExpandingSquares.lean
 Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar	1	MISSING_IN_LEGACY	DIRECT_PRESENT	Spine/lateral/D1-TRANSFER/LowDimTransfer.lean
 Mathlib.MeasureTheory.Measure.MeasureSpace	2	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/PrefixTightness.lean; B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer05/MeasureWindow.lean
-Mathlib.MeasureTheory.Measure.MeasureSpaceDef	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/ConstructorCore.lean
+Mathlib.MeasureTheory.Measure.MeasureSpaceDef	2	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/ConstructorCore.lean; B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/MeasureMassCore.lean
 Mathlib.MeasureTheory.Measure.NullMeasurable	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/MeasureFoundation.lean
 Mathlib.MeasureTheory.Measure.Real	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/PrefixTightness.lean
 Mathlib.MeasureTheory.Measure.Restrict	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/Measure.lean

@@ -1,6 +1,6 @@
-# Current Mathlib direct-import register — N05
+# Current Mathlib direct-import register — N06
 
-Source revision: `6a3d06338da68492959f3295a22da10198323a70` (main).
+Source revision: `2602927261dbb04bcd220fa428d6d19d1e14fa66` (main).
 Observed provider: `286f544daf68c3dbb0aba5f3493f105d92157d78` (unchanged).
 Status: **STATIC_SOURCE_INVENTORY; PARTIAL_REPOSITORY_COVERAGE**.
 
@@ -11,13 +11,13 @@ compiler result, an axiom audit, or a proof of independence from Mathlib.
 
 ## Current source state
 
-| Measure | Baseline | N01 source | N02 source | N03 source | N04 source | N05 source |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lean files in scoped directories | 89 | 90 | 90 | 90 | 91 | 94 |
-| Distinct direct Mathlib names | 50 | 47 | 43 | 45 | 44 | 47 |
-| Direct caller/import pairs | 63 | 57 | 52 | 52 | 52 | 55 |
-| Names absent from the legacy direct register | 21 | 20 | 20 | 22 | 22 | 25 |
-| Sites using names omitted by the legacy register | 22 | 21 | 21 | 23 | 24 | 27 |
+| Measure | Baseline | N01 source | N02 source | N03 source | N04 source | N05 source | N06 source |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lean files in scoped directories | 89 | 90 | 90 | 90 | 91 | 94 | 97 |
+| Distinct direct Mathlib names | 50 | 47 | 43 | 45 | 44 | 47 | 47 |
+| Direct caller/import pairs | 63 | 57 | 52 | 52 | 52 | 55 | 56 |
+| Names absent from the legacy direct register | 21 | 20 | 20 | 22 | 22 | 25 | 25 |
+| Sites using names omitted by the legacy register | 22 | 21 | 21 | 23 | 24 | 27 | 28 |
 
 The original scan is preserved at source revision
 `2a6047e3ffe73936b763239b28dd243a1b407741`.
@@ -27,8 +27,10 @@ foundation modules. N04 introduces an Init-only finite fold core, routes
 finite-sum and finite-trace clients through native proofs, and replaces
 Picard's specific-limits import by ordered-field topology. N05 separates
 the countable-cover logic and actual outer-measure constructor from the
-canonical measure compatibility facade. The current register has
-24 names / 30 sites under B-Tier,
+canonical measure compatibility facade. N06 extracts predicate sigma-algebra
+logic and separates generic mass extension and ordinary measure mass from
+null-measurable hulls. The current register has
+24 names / 31 sites under B-Tier,
 25 names / 25 sites under Spine, and 2 common names.
 GGH is counted physically once under Spine. Direct import-name counts
 are not a monotone measure of transitive dependency size.
@@ -246,6 +248,53 @@ tracked B-Tier Lean source identities reconcile with this source revision
 except the standalone ATierableGlobalAudit, deliberately outside the
 LocalImportsCheck closure.
 
+## N06 sigma-algebra and measure mass isolation (source only)
+
+SigmaPredicateCore is an Init-only predicate sigma-algebra receiver,
+depending on IndexedSetCore. Its structure has the ordinary empty-set,
+complement, and Nat-indexed union laws as fields. Six derived closure
+theorems establish complement reversal, full-set measurability,
+surjective enumeration union, countable intersection, binary union,
+binary intersection and set difference (seven declarations total;
+six additional laws besides the full-set result). MeasurableSetCore
+supplies those fields from the actual canonical MeasurableSpace and
+uses the native proofs. The live MMSM.Window and ordinary countable
+additivity now call this receiver. This is not a new project axiom.
+
+MassExtensionCore extracts generic mass extension and countable union
+logic, using the existing local outer constructor. MeasureMassCore
+contains ordinary measure mass bounds and countable additivity, using
+the sigma-algebra receiver and the canonical MeasureSpaceDef.
+MeasureFoundation retains almost-everywhere and null-measurable hull
+logic and imports the extracted roots. All 30 pre-existing declaration
+names are present exactly once in the split, in their original namespace.
+No theorem type equivalence or compiler acceptance has been established
+by the source-name comparison alone.
+
+| Isolated root | Mathlib modules in former combined layer | N06 Mathlib modules |
+| --- | ---: | ---: |
+| SigmaPredicateCore | 419 (canonical adapter) | 0 |
+| MeasurableSetCore | 419 | 419 |
+| MassExtensionCore | 1,416 | 1,245 |
+| MeasureMassCore | 1,416 | 1,413 |
+| MeasureFoundation | 1,416 | 1,416 |
+| Public aggregate | 2,245 | 2,245 |
+| LocalImportsCheck | 2,336 | 2,336 |
+
+The new mass-extension root reaches neither MeasureSpaceDef nor
+OuterMeasure.OfFunction, SpecificLimits.Basic or NullMeasurable.
+MeasureMassCore retains the canonical Measure carrier but avoids
+NullMeasurable. These are isolated source-graph improvements, not
+net aggregate reductions.
+
+N06 removes no additional direct Mathlib caller edge. It adds one
+explicit MeasureSpaceDef site at MeasureMassCore to expose the actual
+carrier requirement. There remain 18 cumulative removed sites pending
+verification; all existing entries in the replacement ledger are unchanged.
+The static manifest contains 2,649 entries, all reachable from
+LocalImportsCheck, with no new unresolved import frontier. The standalone
+ATierableGlobalAudit remains outside that closure and was not executed.
+
 ## Remaining inventory coverage
 
 The old direct-external.tsv and transitive tables were generated by the
@@ -277,5 +326,5 @@ python3 -B ci/list_mathlib_imports_static.py
 
 The generated source census is not a Lake reachability/minimal-import
 analysis. Only exact caller replacements with separately scoped evidence
-may be marked closed. N01 through N05 update proof-source implementations only. No project goal, provider pin,
+may be marked closed. N01 through N06 update proof-source implementations only. No project goal, provider pin,
 existing cache, worker assignment, or certified evidence status has changed.
