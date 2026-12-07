@@ -596,6 +596,24 @@ is still a separate frontier.
 
 6.6 FRONTKNOB binary extinction and the constructive conjecture.
 
+Detailed quantitative B-Tier derivation:
+  docs/FRONTKNOB_RECURSIVE_EXTINCTION.txt
+NET_TRANSFER_V1 uses internal compact-sector nets and rational
+adjacency/admission tests to calculate completed-block widths by
+finite integer transfer. With e_j=2^(-j-3), the first empty
+block b satisfies (3/32)*2^(-b)<lambda<=2^(-b) when finite.
+PHYSICAL_MARGIN_V1 replaces the enumeration-dependent margin by
+gamma_h(a)=(1+max_{t<=h}||u_a(t)||_{H^s})^(-1) on survival,
+zero on failure. It is computable via certified survival and
+large-norm searches, with an explicit effective modulus.
+For the physical transfer variant the exact sector junction is
+  min_K gamma_h = 1/(1+M(h,m));
+  2^b_phys <= 1+M(h,m) < (32/3)*2^b_phys  (finite depth),
+where M is the actual maximal H^s amplification on the sector
+up to h and before maximal lifespan. Infinite depth is equivalent
+to infinite M. This preferred paper variant does not replace
+an already locked machine or constitute an implemented verifier.
+
 Freeze one deterministic recursive construction of the
 exceptional tree family, including the coding, finite net
 procedure, rejected-prefix enumeration and natural-number
@@ -743,6 +761,17 @@ extended theory.
 
 7.2 Proposed true-but-unprovable route (main conjectural input).
 
+Intrinsic refinement: FRONTKNOB_RECURSIVE_EXTINCTION.txt proves
+on paper the quantitative PHYSICAL_MARGIN_V1 connection between
+b_phys and A=1+M. Under totality, the external statement that b_phys
+exceeds every T-provably total majorant is equivalent to
+  forall f in PT(T), exists x: A(x)>2^(f(x)).
+Equivalently, 0<min_K gamma_h<2^(-f(x)) at such an input.
+This gives a physical growth target rather than an arbitrary
+verifier delay. The actual program and its formal equivalence to
+the fixed NSE statement must first be implemented and locked in T.
+No required growth lower bound has been proved.
+
 Let PT(T) consist of total recursive functions whose
 program totality is provable in T. The proposed sufficient
 statement is
@@ -879,6 +908,7 @@ C06       FRONTDOOR recursive binary failure tree               PAPER_CONSTRUCTI
 C07       Low/Superlow Basis and PA path selection              CLASSICAL_INPUT
 C08       Fixed superlow oracle dimensional reduction           CONDITIONAL_ASSEMBLY
 C09       FRONTKNOB_BINARY_EXTINCTION and FK-TOT                CONDITIONAL_ASSEMBLY
+C09a      FRONTKNOB physical amplification/extinction depth     PAPER_DERIVATION
 C10       Constructive totality/extinction bound               OPEN_CONJECTURE
 C11       General Baire tree, Kleene O, ordinal route            PAPER_CONSTRUCTION
 I01       Lock formal theory and exact arithmetic encoding       OPEN_FORMALIZATION

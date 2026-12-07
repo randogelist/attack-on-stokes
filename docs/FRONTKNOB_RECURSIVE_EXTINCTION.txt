@@ -1,0 +1,605 @@
+ATTACK-ON-STOKES | B-TIER DERIVATION
+FRONTKNOB_RECURSIVE_EXTINCTION (C06/C09)
+Version: 1.0-paper, NET_TRANSFER_V1 and PHYSICAL_MARGIN_V1
+Date: 2026-12-07
+Source base: 1a8c071e08c63f96b140747eeecca80ed11533bb
+Parent: ../B-Tier.txt, sections 6.4--6.6 and 7.
+Dependencies: EFFECTIVE_HORIZON_SURVIVAL.txt (C02/C04/C05),
+EFFECTIVE_COMPACT_SECTORS.txt (C03/C06/C08).
+Classification: paper derivation of a quantitative transfer-tree
+extinction theorem, with an intrinsic physical amplification
+corollary and a conditional proof-theoretic barrier.
+No implemented full NSE solver, native compilation, work pass,
+unconditional regularity, singularity or independence claim.
+
+0. EXACT THEOREM AND SCOPE
+
+Fix finite d>=2, the unit flat torus or Euclidean space, and
+computable positive viscosity nu. Fix integer s=floor(d/2)+2.
+Use the H=H^s solenoidal metric and the compact sectors K_m of
+C03 (mean zero on the torus, finite first L^2 moment on R^d).
+
+For each positive integer horizon h, let tau(a) denote the
+unique maximal H^s mild lifespan. The C02 construction gives
+the computable 1-Lipschitz survival margin g_h:H->[0,1] with
+
+    g_h(a)=0 iff tau(a)<=h.
+
+Let
+
+    lambda(h,m)=min_{a in K_m} g_h(a).
+
+The minimum is uniformly computable by C03, using effective
+upper compactness and the internal computable dense sequence.
+The main new theorem constructs a recursive finite transfer
+tree, with completed-block width W_j(h,m), such that
+
+    E_h intersect K_m=empty
+      iff exists j W_j(h,m)=0.
+
+For b(h,m)=min{j: W_j(h,m)=0}, with infinity for no such j,
+we obtain the quantitative estimate when b is finite
+
+    (3/32)*2^(-b) < lambda(h,m) <= 2^(-b).        (NT-GAP)
+
+A second, preferred physical margin has an exact reciprocal
+relation to the actual maximal Sobolev amplification. The same
+transfer theorem applies with a different spatial precision
+schedule. Its extinction depth is within a universal additive
+constant of log_2(1+maximal Sobolev amplification). This avoids
+identifying the enumeration speed of certificates with physical
+growth.
+
+The compact sectors cover the periodic smooth and localized
+Euclidean smooth data spaces, and contain additional Sobolev
+data. Transfer to smooth data uses C02 effective smoothing and,
+in R^d, local first-moment persistence. This construction does
+not supply an exact compact exhaustion of unrestricted R^d
+H-infinity data or of the Schwartz topology. The localized
+Euclidean result implies regularity of Schwartz initial data
+when the localized result is proved. The general Kleene-O
+route remains separate. Unit viscosity suffices for universal
+regularity by rescaling. No unrelativized assertion is made for
+a fixed noncomputable viscosity.
+
+1. INTERNAL FINITE NETS (C03 COROLLARY)
+
+Let K be one of the compact sectors K_m. C03 supplies an
+effective enumeration (p_i) of points in K dense in K, and
+a uniform semidecision of K subset U for c.e. open U in H.
+In particular, no overtness of an arbitrary co-c.e. compact set
+is being assumed. The C03 proof constructs the internal sequence
+for these particular sectors using strict norm constraints and,
+in R^d, the solenoidal weighted-Fourier derivative identity.
+
+For any positive rational r, compute a finite ordered list
+F(K,r) entirely inside K, with
+
+    forall a in K exists p in F(K,r): ||a-p||_H<r.
+
+Algorithm: dovetail over n>=1 the finite-cover semidecisions
+for U_n=union_{i<n} B_H(p_i,r), using C03 section 6's independent
+external-net coding. At the first successful certificate return
+the initial list p_0,...,p_(n-1). For tie breaking, use increasing
+n within a round. Run the first k processes for k steps at
+round k, starting each new process at its initial state; an
+equivalent specified bounded-simulation implementation may
+reuse their states. Compactness and density give a finite
+subcover, so some process terminates. This algorithm is
+unconditionally total relative to the C03 representations;
+it is not a search for global NSE regularity. Duplicated points
+are harmless: keep their distinct list indices. No nearest-point
+operator and no decision of equality between real numbers
+are required.
+
+For a fixed h,m, use the precision scale
+
+    e_j=2^(-j-3), j=0,1,2,...
+
+and spatial radii r_j=e_j for the C02 margin g_h. The more
+general transfer theorem below only requires r_j>0,
+r_(j+1)<=r_j/2 and
+
+    ||a-b||_H<=r_j ==> |g(a)-g(b)|<=e_j.          (MOD)
+
+Here g:K->[0,1] is a specified computable continuous function
+with the displayed effective modulus. Define F_j=F(K,r_j).
+All F_j are finite nonempty ordered lists of computable points
+of K, and their sizes and individual point names are effective.
+For each fixed cell every algorithm is ordinary recursive
+when the viscosity has a specified recursive name.
+
+2. RECURSIVE FINITE TRANSFER SYSTEM
+
+For each j and each index k in F_j, write a_(j,k) for its point.
+Compute rational approximants G_j(k) with
+
+    |G_j(k)-g(a_(j,k))|<=e_j/4.
+
+For each i in F_j and k in F_(j+1), compute rational approximants
+D_j(i,k) with
+
+    |D_j(i,k)-||a_(j,i)-a_(j+1,k)||_H|<=r_j/4.
+
+Use certified rational intervals to the indicated accuracy
+and take their rational midpoints, or any fixed effective
+rounding rule attaining the error bound. Select the approximation
+procedure before a proof-theoretic program lock. These operations
+terminate independently of whether g vanishes.
+
+Define the zero-one admissibility vector and transition array
+
+    A_j(k) = 1 iff G_j(k)<=2 e_j, else 0;
+    B_j(i,k) = 1 iff D_j(i,k)<=2 r_j, else 0.
+
+The comparisons in these two definitions are exact rational
+comparisons, not tests of equality or order of arbitrary reals.
+The constants include slack for the finite net and approximation
+errors.
+
+An admissible sequence (k_0,...,k_j) has A_r(k_r)=1 for r<=j
+and B_r(k_r,k_(r+1))=1 for r<j. Count these sequences by
+the finite transfer recurrence
+
+    c_0(k)=A_0(k);
+    c_(j+1)(k)=A_(j+1)(k) * sum_i B_j(i,k)*c_j(i);
+    W_j=sum_k c_j(k).
+
+The integer c_j(k) counts admissible sequences ending at k;
+this follows by induction on j. W_j counts all admissible
+sequences through block j. In particular W_j=0 implies
+W_(j+1)=0. No monotonicity of the positive widths themselves
+is claimed; branching can increase them. If only extinction
+is required, replace nonnegative counts by Boolean reachability
+using OR for summation and AND for multiplication.
+
+This is an explicit recursive predicate at paper level.
+Unlike bounded simulation of the earlier rejected-cylinder
+enumeration, its resolution index j measures precision and
+not elapsed enumeration steps. Matrix transfer avoids enumerating
+every full binary word, though the individual nets may be
+extremely large. No practical runtime or complexity bound is
+asserted.
+
+Pseudocode for one completed-block width:
+    F = INNER_NET(m, r(0))
+    c = [ADMIT(g, a, e(0)) for a in F]
+    for j in range(0, target_block):
+        G = INNER_NET(m, r(j+1))
+        next_c = []
+        for b in G:
+            v = sum(c[i] for i in indices(F)
+                    if DIST_APPROX(F[i], b, r(j)/4)<=2*r(j))
+            next_c.append(ADMIT(g, b, e(j+1))*v)
+        F, c = G, next_c
+    return sum(c)
+
+Here ADMIT computes a rational approximation with error <=e/4
+and compares to 2e. All calls to the effective real subroutines
+are required to return certified enclosures, not floating-point
+estimates. INNER_NET is the preceding cover algorithm.
+
+3. EXACT RECURSIVE TREE AND ZERO-SET CORRESPONDENCE
+
+Use a binary block of length max(1,ceil(log_2 |F_j|)) for the
+index k_j. A finite binary string is admitted if each of its
+completed blocks is a valid index and all completed-block and
+adjacent completed-block constraints hold. Leave an incomplete
+final block untested until completed. The empty string is admitted.
+This defines a recursive prefix-closed binary tree. Every input
+string contains finitely many completed blocks; their lengths and
+tests are computable. At the length through block j its tree width
+is exactly W_j, since indices use a fixed binary encoding. The
+recurrence in section 2 computes this width without traversing
+all bit prefixes. Invalid indices and padded bit values are
+never admitted at a completed block.
+
+Soundness of an infinite path: every path center is in K and
+
+    g(a_(j,k_j))<=9 e_j/4;
+    ||a_(j,k_j)-a_(j+1,k_(j+1))||<=9 r_j/4.
+
+The distance series from j is bounded by (9/2)r_j, so the
+centers converge with an effective Cauchy modulus to a in K.
+Continuity implies g(a)=0. A name of the limit is computable
+from the path and the uniformly effective center names.
+
+Completeness: for any a in K with g(a)=0, choose for each j
+a center p_j at distance <r_j. By MOD, g(p_j)<=e_j, so
+G_j<=5e_j/4<2e_j. The consecutive center distance is bounded
+by r_j+r_(j+1)<=3r_j/2, and D_j<=7r_j/4<2r_j. All choices
+therefore form an admitted infinite path. The path need not be
+computable without an oracle.
+
+Thus infinite paths decode exactly g^(-1)(0) intersect K
+(in general with multiple paths naming one point). By Konig's
+lemma the zero set is empty iff a finite tree level is empty,
+equivalently iff some completed-block width is zero.
+
+This is a new transfer-tree variant of FRONTDOOR coding; it
+does not overwrite the earlier external-net prefix-rejection
+tree or its evidence. Both constructions have the same decoded
+zero set but their least extinction indices and runtimes need
+not coincide.
+
+4. QUANTITATIVE GAP THEOREM
+
+Put lambda=min_K g, which is attained since K is nonempty
+compact. For every j, the following implications hold:
+
+    lambda<=3e_j/4  ==> W_j>0
+                     ==> lambda<=9e_j/4.        (NT-SANDWICH)
+
+First implication: take a minimizer a. For each k<=j choose a
+net center p_k with ||a-p_k||<r_k. Since e_k>=e_j, MOD gives
+
+    G_k <= lambda+e_k+e_k/4 <=2e_k.
+
+The consecutive distance comparisons hold as in section 3.
+Hence the finite sequence contributes at least one path to W_j.
+
+Second implication: an admitted sequence ending at block j
+has its final center in K, with g(center)<=2e_j+e_j/4.
+Since lambda is the minimum over K, this bounds lambda.
+
+In particular, if W_j=0 then lambda>3e_j/4. If lambda>9e_j/4
+then W_j=0. Let b be the least j>=0 with W_j=0, or infinity.
+If b is finite then
+
+    lambda>3e_b/4 = (3/32)*2^(-b).
+
+If b>0, W_(b-1)>0 gives lambda<=9e_(b-1)/4
+= (9/16)*2^(-b) <=2^(-b). If b=0, use lambda<=1.
+This proves (NT-GAP) in section 0, including the boundary
+case b=0. For finite b,
+
+    b <= log_2(1/lambda) < b+log_2(32/3).
+
+If b=infinity then lambda=0, and conversely. The finite net
+and approximation algorithms are essential to this quantitative
+bound; an arbitrarily delayed rejected-prefix enumeration need
+not satisfy it. There is no claim of efficient computation
+of b, or a bound on the actual runtime needed to compute W_j.
+
+5. PHYSICAL_MARGIN_V1: AN ENUMERATION-INDEPENDENT ZERO FUNCTION
+
+The C02 g_h depends on the ball-catalogue order. Its zero set
+is invariant, but a small positive g_h can reflect a late
+certificate rather than a large physical Sobolev norm. For
+the independence branch construct instead the intrinsic margin
+
+    gamma_h(a)=1/(1+max_{0<=t<=h} ||u_a(t)||_H), if tau(a)>h;
+              =0, if tau(a)<=h.                         (PM)
+
+This definition uses the actual mild solution and its maximal
+lifespan. The H norm is fixed before the theorem. No oracle
+decision of the two cases is needed to evaluate gamma_h.
+
+5.1 Uniform Type-2 computability.
+
+For an arbitrary valid Sobolev name of a, and requested error
+epsilon>0 rational, run two effective procedures in parallel.
+
+    (S) Run the C02 certified restart clock until its time
+        exceeds h. The finitely many computed continuous H
+        solution paths give a computable path on [0,h].
+        Compute the maximum H norm using the path sup-norm
+        representation (polygonal approximants and their
+        certified errors); return the reciprocal to error
+        <=epsilon.
+
+    (L) Search for an actual regular rational time t<h at
+        which ||u_a(t)||_H > L, where integer L is chosen so
+        1/(1+L)<=epsilon. Dovetail rational times with the
+        computed certified path segments and strict norm
+        enclosures. If such a time is found, return zero.
+
+The first procedure is sound by the exact lifespan clock.
+The second is sound in either case of (PM): if the solution
+survives h, the maximum is at least the detected norm; if it
+does not, gamma_h=0 already.
+
+If tau(a)>h, (S) terminates. If tau(a)<=h, the H^s norm is
+unbounded before tau(a). Indeed a bounded sequence of norm
+values approaching a finite maximal endpoint would, by the
+C02 uniform-in-norm local contraction time, permit a restart
+beyond that endpoint. A time with norm>L can be chosen rational
+by continuity and lies before h. Thus (L) terminates.
+Select the first successful output according to a fixed
+dovetail rule; both outputs meet the requested error.
+
+Consequently gamma_h is uniformly computable as a function
+on H, also at all hypothetical finite-lifespan data. In
+particular, computability of gamma_h does not resolve its
+zero test or the global regularity problem.
+
+5.2 Explicit global continuity modulus.
+
+Let C>=1 be the fixed rational C02 bilinear constant and
+0<e<=1 a rational target error. Set R=ceil(1/e)+2 and let
+delta be the largest dyadic number <=1/(64 C^2 R^2).
+Let L=ceil(h/delta) (h>0), and set
+
+    eta(h,e)= e * 2^(-L-1).
+
+For ||a-b||_H<=eta(h,e), if both margins are <e, their
+difference is <e. Otherwise choose a datum with gamma_h>=e,
+say a. Then tau(a)>h and its maximum H norm is <=1/e-1.
+On each of at most L successive subintervals of length <=delta,
+the fixed-radius local solver and C02's local stability
+factor 2 can be used to compare b to the actual solution a.
+The starting norms stay below R, since the total accumulated
+difference is bounded by 2^L eta<=e/2 and a has the margin in R.
+The induction proves existence of b through h and local
+restart at h, so tau(b)>h, and
+
+    sup_{0<=t<=h} ||u_a(t)-u_b(t)||_H<=e/2.
+
+Shorten the last subinterval to end exactly at h; all
+contraction estimates remain valid for a shorter interval.
+The absolute difference of the two maximum norms is <=e/2,
+and x->1/(1+x) is 1-Lipschitz on the nonnegative axis.
+Hence
+
+    ||a-b||_H<=eta(h,e) ==> |gamma_h(a)-gamma_h(b)|<=e.
+
+This provides a computable modulus on all H, not merely on K.
+The bound may be extremely small, but is independent of
+global NSE regularity and of the unknown maximal norm on K.
+
+5.3 Transfer-tree realization.
+
+For g=gamma_h in sections 1--4, retain e_j=2^(-j-3).
+Set r_0=min(e_0,eta(h,e_0)) and recursively
+
+    r_(j+1)=min(e_(j+1),eta(h,e_(j+1)),r_j/2).
+
+These are positive dyadic rationals and satisfy MOD and the
+summable radius requirement. Use INNER_NET(K_m,r_j) and the
+same rational transfer constraints with spatial distances
+at scale r_j and margin values at scale e_j.
+
+Denote the resulting width and extinction index by W^phys_j
+and b_phys(h,m). The proof of NT-GAP applies unchanged to
+
+    Lambda(h,m)=min_{a in K_m} gamma_h(a).
+
+Lambda is a uniformly computable real: one may use C03's
+lower/upper semidecision of a compact minimum, or compute
+the minimum of approximate values on the internal r_j-net.
+Indeed if q_j=min_k G_j(k), then
+Lambda-e_j/4<=q_j<=Lambda+5e_j/4. The two sides follow,
+respectively, from inner membership and approximation of
+a minimizer using MOD.
+
+For a full-support probability measure on K_m, the
+multiplication operator M_gamma has spectral infimum Lambda.
+Its kernel detects the measure of the zero set; its gap
+detects whether the zero set is empty. This is a mathematical
+measuring operator, not a Hamiltonian of a physical quantum
+field or a Yang--Mills mass-gap theorem.
+
+6. EXACT MAXIMAL AMPLIFICATION JUNCTION
+
+Define the extended physical supremum
+
+    M(h,m)=sup {||u_a(t)||_H:
+                a in K_m, 0<=t<=h, t<tau(a)}.
+
+If some datum in K_m has tau<=h, the continuation criterion
+makes M=infinity. If all data survive h, gamma_h>0 on K_m.
+The continuity modulus and compactness give Lambda>0. In
+this case taking the supremum of the maximum norms in (PM)
+gives the exact equality below, and M is finite. Thus in both
+cases, with the extended reciprocal convention,
+
+    Lambda(h,m)=1/(1+M(h,m)).                   (AMP-GAP)
+
+No global bound was assumed to obtain the function or the
+identity. A finite but very large M may give a very small
+positive Lambda. The regularity question concerns all sectors.
+
+Combine AMP-GAP with NT-GAP for b_phys. For finite b_phys,
+
+    2^b_phys <= 1+M(h,m) < (32/3)*2^b_phys;
+
+    b_phys <= log_2(1+M(h,m))
+           < b_phys+log_2(32/3).                (AMP-DEPTH)
+
+Also b_phys=infinity iff M=infinity. This is an intrinsic
+physical interpretation of the precision-depth certificate
+budget (for the chosen H^s norm, horizon and sector). It is
+not an interpretation of raw running time. Enumeration order
+can affect the particular net and the exact integer depth
+by the allowed constant-scale tolerance, but cannot create
+an arbitrary extra depth relative to the physical amplification.
+
+Using effective survival, smooth restart and compact coverage,
+the compact-route junction becomes
+
+    R_nu(X)
+      iff forall h,m M(h,m)<infinity
+      iff forall h,m Lambda(h,m)>0
+      iff forall h,m exists j: W^phys_j(h,m)=0
+      iff b_phys is total.                       (FK-PHYS)
+
+Here X is the periodic or localized Euclidean smooth class.
+For the reference T^3 cell take nu=1. The positive-time
+smoothing bridge is necessary in the direction from smooth
+global regularity to the Sobolev-sector statement: a
+Sobolev failure would yield a smooth failure, with finite
+moment retained in the localized case. The other direction
+uses the fact that every smooth datum belongs to some K_m.
+The exact physical solution class, native QE-PDE and GGH
+representation adapters must still be matched.
+
+Under these adapters, a true quantum obstruction witness
+(see B-Tier.txt section 5) supplies a smooth datum with a
+finite lifespan. Choose an integer horizon h at or beyond
+that lifespan and m large enough to contain the datum.
+Then M(h,m)=infinity, Lambda(h,m)=0 and b_phys(h,m)=infinity.
+This connects the obstruction branch to the same transfer
+system, without assuming that failure to find a certificate
+proves an actual singularity.
+
+7. COMPUTATIONAL_CONSTRUCTION: QUANTITATIVE EQUIVALENCE
+
+The recursive extinction condition is equivalent to the
+existence of a total recursive bound on the actual physical
+amplification, in the compact-route setting with the above
+bridges:
+
+    R_nu(X)
+       iff exists total recursive F:N^2->N
+                     forall h,m 1+M(h,m)<=F(h,m).
+
+If b_phys is total, the recursive function F=11*2^b_phys
+is a valid bound by AMP-DEPTH. Conversely any such F makes
+M finite in every sector, so the least empty-level search
+halts. A computable explicit extinction-level bound can
+also be obtained from F by finding j with 2^j>F; the
+NT-SANDWICH then forces W^phys_j=0.
+
+The inequality provides a precise constructive statement
+for PATH II. The existence of F is not proved here and is
+equivalent to regularity given the native bridges.
+It remains an open closure conjecture.
+
+8. MATHEMATICAL_UNDECIDABILITY: SPECTRAL BARRIER
+
+Fix the exact reference statement R=unit-viscosity T^3 smooth
+global regularity and a sound effectively axiomatized theory T
+containing sufficient arithmetic. Pair (h,m) with h,m>=1 by a
+fixed recursive bijection, for example Cantor pairing of
+(h-1,m-1). Use x for the paired input. Before any claim about
+T, implement and lock the actual recursive margin, net,
+approximation and transfer procedures. The current text fixes
+the paper variant PHYSICAL_MARGIN_V1; it is not an implemented
+Turing-machine index or a formal ZFC arithmetization.
+
+Write PT(T) for natural-valued total recursive functions with
+a program whose totality is provable in T. Assume the formal
+theory proves the exact equivalence R iff Tot(b_phys) for the
+chosen program (including native/effective bridges). Write
+b=b_phys, Lambda=Lambda(x) and A=1+M(x).
+
+Under the assumption that b is total, AMP-DEPTH implies
+the following two equivalent EXTERNAL growth statements:
+
+    (B) forall f in PT(T) exists x: b(x)>f(x);
+
+    (P) forall f in PT(T) exists x: A(x)>2^(f(x)).
+
+Proof: (B) yields A>=2^b>2^f at the same x.
+For (P)->(B), apply (P) to f+4, which is in PT(T) for a
+sufficient arithmetic theory. If b<=f at the resulting x,
+then A<(32/3)2^b<= (32/3)2^f <2^(f+4), contradiction.
+
+Equivalently (P) can be written as
+
+    forall f in PT(T) exists x:
+                       0<Lambda(x)<2^(-f(x)),
+
+because A is finite and positive under totality and
+Lambda=1/A. It is also equivalent to the absence of a
+PT(T) natural-valued majorant of A when PT(T) is closed
+under the elementary operations used in AMP-DEPTH.
+
+Therefore a sufficient, physically formulated true-but-
+unprovable regularity conjecture is
+
+    forall h,m: M(h,m)<infinity,
+    and forall f in PT(T) exists h,m:
+                    1+M(h,m)>2^(f(pair(h,m))).
+
+Call this candidate FRONTKNOB_PHYSICAL_PROOF_THEORETIC_BARRIER.
+If proved and the exact equivalence is formalizable in T,
+then a proof of R in T would prove totality of b; taking
+f=b contradicts (B). Truth of R and soundness rule out a
+T-proof of not R. Both nonprovability directions would
+then follow. No such physical growth lower bound has
+been established for NSE.
+
+This is sufficient, not necessary, for true-but-unprovable R.
+Do not infer that every unprovable true totality must escape
+all externally valid T-provably total majorants. The intrinsic
+margin avoids artificial delays in the C02 certificate enumeration
+but still depends on the specified H^s norm and compact sectors.
+No new independence theorem follows from the construction alone.
+
+The ordinary arithmetic normal form is forall x exists t
+H_b(x,t), where H_b is bounded machine simulation. It is
+Pi^0_2 after the implementation and proof of equivalence.
+The width procedure uses unbounded searches for effective
+finite inner covers and computations of real values. Its
+total recursiveness follows from the proved representation
+interfaces; primitive recursiveness of W^phys itself is not
+asserted. Bounded simulation of the actual recursive program
+can be made primitive recursive. General undecidability of
+program totality does not settle the truth or independence
+of this particular sentence.
+
+9. A SINGLE B-TIER TARGET AND DEPENDENCY STATUS
+
+Endpoint: FRONTKNOB_RECURSIVE_EXTINCTION.
+Exact primary theorem: NT-GAP and its zero-set equivalence
+for a specified effective internal-net presentation and
+computable margin with MOD.
+
+Physical specialization: FRONTKNOB_PHYSICAL_AMPLIFICATION_DEPTH
+(AMP-GAP, AMP-DEPTH, FK-PHYS). This is the preferred future
+certificate variant for a physical growth argument; the
+historical prefix-tree and g_h certificate variants are
+retained. Do not silently substitute one machine for
+another in an already locked independence statement.
+
+Remaining native obligations:
+- actual representation and uniform internal-net algorithms;
+- exact C02 effective mild solver, local norm continuity,
+  lifespan/classical identification and smoothing;
+- Euclidean weighted moment interface;
+- exact QE-PDE and GGH readout adapters;
+- full effective real and recursive-machine implementation;
+- subsequent precise formal-theory lock and in-theory
+  arithmetization for the independence route.
+
+The mathematical finite transfer recurrence and quantitative
+bound are derived on paper. This is suitable for a later
+generic conditional receiving theorem with the explicit
+net/modulus/approximation contracts, but no new Lean declaration
+or compiler result is supplied now.
+
+The three principal closure inputs remain OPEN:
+  QUANTUM_OBSTRUCTION: an actual stopped physical witness;
+  COMPUTATIONAL_CONSTRUCTION: universal totality/physical bounds;
+  MATHEMATICAL_UNDECIDABILITY: a genuine theory-relative
+    obstruction satisfying the formalization and truth conditions.
+
+Reference background:
+- "Computably compact metric spaces", Bulletin of Symbolic Logic,
+  effective closedness, computable dense sequences and compact
+  presentations, in particular Lemma 3.27.
+  https://www.cambridge.org/core/journals/bulletin-of-symbolic-logic/article/computably-compact-metric-spaces/7CBF8F73F29599F80A0C7A677729B2E0
+- H. B. Enderton, Computability Theory, discussion of provably
+  total programs and diagonalization. Classical background only.
+- S. N. Artemov and L. D. Beklemishev, Provability Logic,
+  discussion of provably total functions and reflection principles.
+- C02/C03 project derivations contain the explicit analytical
+  input and the internal computable dense sequence construction.
+
+Next B-Tier work: review the native QE-PDE action continuation
+bridge (F03), and design one exact conditional receiver for the
+quantitative transfer theorem before any new worker assignment.
+Implement and lock an actual recursive program before treating
+a proof-theoretic growth condition as a specific arithmetic
+target. The frozen MMSM project goal is unchanged.
+
+Workflow provider observation:
+randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78,
+NOTE-0051. No provider-pin adoption, project-goal change,
+toolchain/dependency change, new branch, local Lean/Lake/kernel
+run, explicit hashing, new compiler request, CI polling or
+evidence promotion. Earlier worker-07 assignment is neither
+read nor extended in this derivation.
+
+END FRONTKNOB RECURSIVE EXTINCTION PAPER DERIVATION

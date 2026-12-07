@@ -1,0 +1,71 @@
+{
+  "schema": "frontknob-recursive-extinction-v1",
+  "target": "FRONTKNOB_RECURSIVE_EXTINCTION",
+  "branch": "main",
+  "tier": "B-Tier",
+  "status": "paper_derivation_not_implemented_or_compiled",
+  "frozen_project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "specification": "docs/FRONTKNOB_RECURSIVE_EXTINCTION.txt",
+  "dependency_specs": [
+    "docs/EFFECTIVE_HORIZON_SURVIVAL.txt",
+    "docs/EFFECTIVE_COMPACT_SECTORS.txt"
+  ],
+  "scope": {
+    "dimensions": "finite d >= 2",
+    "domains": [
+      "periodic smooth",
+      "localized Euclidean smooth; Schwartz implication only"
+    ],
+    "viscosity": "computable positive; unit reference viscosity"
+  },
+  "variants": {
+    "NET_TRANSFER_V1": {
+      "margin": "C02 g_h",
+      "scale": "e_j=2^(-j-3), r_j=e_j"
+    },
+    "PHYSICAL_MARGIN_V1": {
+      "margin": "gamma_h = reciprocal of one plus maximal H^s norm on survival, zero otherwise",
+      "scale": "e_j=2^(-j-3); r_j from explicit modulus and r_(j+1)<=r_j/2",
+      "preferred_for_proof_theory": true
+    }
+  },
+  "width": {
+    "admission": "rational margin approximation <= 2e_j, error <= e_j/4",
+    "transition": "rational adjacent distance approximation <= 2r_j, error <= r_j/4",
+    "recurrence": "c_0=A_0; c_(j+1)(k)=A_(j+1)(k)*sum_i B_j(i,k)*c_j(i); W_j=sum c_j",
+    "budget": "least completed-block j with W_j=0; not elapsed runtime"
+  },
+  "identities": [
+    "lambda <= 3e_j/4 implies W_j>0 implies lambda<=9e_j/4",
+    "finite b: (3/32)*2^(-b)<lambda<=2^(-b)",
+    "Lambda=min_K gamma_h=1/(1+M)",
+    "finite b_phys: 2^b_phys <= 1+M < (32/3)*2^b_phys",
+    "compact-route regularity iff forall h,m b_phys(h,m) finite, conditional on native/effective providers"
+  ],
+  "proof_theory": {
+    "condition": "total b_phys and forall f in PT(T) exists x: 1+M(x)>2^f(x)",
+    "scope": "sufficient for independence given sound theory and in-theory exact equivalence",
+    "machine_index_locked": false,
+    "growth_bound_proved": false
+  },
+  "nonclaims": [
+    "no complete implemented NSE verifier",
+    "no native QE/GGH bridge closure",
+    "no actual singularity or global regularity",
+    "no independence theorem",
+    "no primitive-recursive width claim",
+    "no unrestricted Euclidean compact exhaustion",
+    "no evidence promotion"
+  ],
+  "evidence": {
+    "source_preparation": true,
+    "native_work_pass": false,
+    "compiler_worker_assigned": false,
+    "compiler_request_submitted": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "provider_pin_changed": false,
+    "goal_changed": false
+  }
+}
