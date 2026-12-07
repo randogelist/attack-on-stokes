@@ -1,6 +1,6 @@
 import BTierLeanTreeMirror.MMSM.Common
 import BTierLeanTreeMirror.MMSM.FiniteTrace
-import BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow
+import BTierLeanTreeMirror.NativeImports.Nativizer04.WindowContinuity
 
 /-!
 # MMSM finite-window endpoint
@@ -42,12 +42,12 @@ theorem window_mass [MeasurableSpace D]
     exact NativeImports.Nativizer04.MeasurableSetCore.iUnion_nat (hS m)
   have hmass (m : Nat) : μ (W.admitted m) = ⨆ k, μ (finiteTraces W c m k) := by
     rw [← finiteTraces_exhaust W c m]
-    apply NativeImports.Nativizer05.MeasureWindow.measure_iUnion_monotone_nat
-    intro i j hij
-    exact finiteTracePred_monotone W c m hij
+    apply NativeImports.Nativizer04.WindowContinuity.measure_iUnion_nat
+    · intro i j hij
+      exact finiteTracePred_monotone W c m hij
+    · exact hS m
   change μ (⋂ m, W.admitted m) = ⨅ m, ⨆ k, μ (finiteTraces W c m k)
-  rw [NativeImports.Nativizer05.MeasureWindow.measure_iInter_antitone_nat (μ := μ) W.admitted_antitone
-    (fun m => (hm m).nullMeasurableSet) ⟨0, NativeImports.Nativizer02.ProbabilityMass.measure_ne_top μ _⟩]
+  rw [NativeImports.Nativizer04.WindowContinuity.measure_iInter_nat (μ := μ) W.admitted_antitone hm]
   simp_rw [hmass]
 
 /-- Build coverage from finite sections and a null realization gap. -/
