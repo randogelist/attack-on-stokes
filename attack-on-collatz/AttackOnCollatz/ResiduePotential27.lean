@@ -70,8 +70,7 @@ theorem largeCoreWeight27_step_lt {n : ℕ}
   have h54 : n % 54 < 54 := Nat.mod_lt n (by norm_num)
   interval_cases hres : n % 54 <;>
     norm_num [LargeCoreResidue27, largeCoreWeight27,
-      residueStep27, step] at hsource htarget ⊢ <;>
-    omega
+      residueStep27, step] at hsource htarget ⊢
 
 /-- No positive nonterminal orbit can remain forever in the large recurrent
 component while avoiding the value `1`: its weighted natural potential would

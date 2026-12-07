@@ -1,328 +1,208 @@
-import AttackOnCollatz.AHVRSupportDiagonalFirstReturnCoverage27
+import AttackOnCollatz.LocalFirstReturn27
+import AttackOnCollatz.DefectLexCertificate27
+import AttackOnCollatz.TwoModNineCapture
+import ZeroDensityClosure
+
+/-!
+# Minimal compatibility surface for the FRONTIER_A structural leaf
+
+The historical module at this path pulled the full AHVR analytic chain.  The
+FRONTIER_A structural leaf needs only ordinary/shortcut reachability, local
+first-return recurrence, unconditional modulo-27 capture, and the checked
+phase/depth order.  Keeping those declarations here prevents unrelated
+analytic and Langlands modules from entering the leaf target's import cone.
+-/
 
 set_option autoImplicit false
 noncomputable section
 
 namespace AttackOnCollatz
 
-/-!
-# Monotone scalar defect for executable first-return coverage
+/-- Ordinary Collatz step used by the frozen FRONTIER_A package. -/
+abbrev publishedOrdinaryStep (n : ℕ) : ℕ :=
+  CollatzBrutalChain.C n
 
-The bounded first-return checker is downward closed in both cutoffs.  Hence a
-failure at one diagonal scale persists at every larger scale.  This module
-packages that obstruction as a monotone `0/1` defect and records an explicit
-finite failure witness.
+/-- Ordinary Collatz iteration used by the frozen FRONTIER_A package. -/
+abbrev publishedOrdinaryIter (k n : ℕ) : ℕ :=
+  CollatzBrutalChain.iterate CollatzBrutalChain.C k n
 
-This is a non-tautological certificate interface: the checker contains only
-first-return recognition and finite edge compatibility.  It does not accept a
-direct path to `1` as a substitute for missing edge coverage.
--/
+/-- Ordinary reachability of one. -/
+def PublishedOrdinaryReachesOne (n : ℕ) : Prop :=
+  ∃ k : ℕ, publishedOrdinaryIter k n = 1
 
-/-- The finite section-input sets are monotone in their cutoff. -/
-theorem sectionInputs27_mono {X Y : ℕ} (hXY : X ≤ Y) :
-    sectionInputs27 X ⊆ sectionInputs27 Y := by
-  intro n hn
-  unfold sectionInputs27 at hn ⊢
-  rcases Finset.mem_filter.mp hn with ⟨hnIcc, hsection⟩
-  rcases Finset.mem_Icc.mp hnIcc with ⟨hnOne, hnX⟩
-  exact Finset.mem_filter.mpr
-    ⟨Finset.mem_Icc.mpr ⟨hnOne, hnX.trans hXY⟩, hsection⟩
+/-- Ordinary Collatz in the convention of the frozen FRONTIER_A package. -/
+def PublishedOrdinaryCollatz : Prop :=
+  ∀ n : ℕ, 0 < n → PublishedOrdinaryReachesOne n
 
-/-- Semantic bounded coverage is downward closed in both source and time
-cutoffs. -/
-theorem boundedFirstReturnCoverage27_mono
-    (C : DefectLexReturnCertificate27)
-    {X Y H K : ℕ} (hXY : X ≤ Y) (hHK : H ≤ K)
-    (hcoverage : BoundedFirstReturnCoverage27 C Y K) :
-    BoundedFirstReturnCoverage27 C X H := by
-  intro n hn steps hsteps hfirst
-  exact hcoverage n (sectionInputs27_mono hXY hn) steps
-    (hsteps.trans hHK) hfirst
+private theorem minimalOrdinaryIter_add (a b n : ℕ) :
+    publishedOrdinaryIter (a + b) n =
+      publishedOrdinaryIter b (publishedOrdinaryIter a n) := by
+  induction a generalizing n with
+  | zero => rfl
+  | succ a ih =>
+      rw [Nat.succ_add]
+      change publishedOrdinaryIter (a + b) (publishedOrdinaryStep n) =
+        publishedOrdinaryIter b
+          (publishedOrdinaryIter a (publishedOrdinaryStep n))
+      exact ih (publishedOrdinaryStep n)
 
-/-- The executable finite checker inherits the same downward monotonicity. -/
-theorem boundedFirstReturnCoverageCheck27_mono
-    (C : DefectLexReturnCertificate27)
-    {X Y H K : ℕ} (hXY : X ≤ Y) (hHK : H ≤ K)
-    (hcheck : boundedFirstReturnCoverageCheck27 C Y K = true) :
-    boundedFirstReturnCoverageCheck27 C X H = true := by
-  apply boundedFirstReturnCoverageCheck27_complete
-  exact boundedFirstReturnCoverage27_mono C hXY hHK
-    (boundedFirstReturnCoverageCheck27_sound hcheck)
+private theorem minimalOrdinary_step_simulates_shortcut (n : ℕ) :
+    ∃ t : ℕ, publishedOrdinaryIter t n = step n := by
+  by_cases h : n % 2 = 0
+  · exact ⟨1, by
+      simp [publishedOrdinaryIter, publishedOrdinaryStep,
+        CollatzBrutalChain.iterate, CollatzBrutalChain.C, step, h]⟩
+  · have heven : (3 * n + 1) % 2 = 0 := by omega
+    exact ⟨2, by
+      simp [publishedOrdinaryIter, publishedOrdinaryStep,
+        CollatzBrutalChain.iterate, CollatzBrutalChain.C, step, h, heven]⟩
 
-/-- The diagonal checker used by the one-parameter coverage program. -/
-def diagonalFirstReturnCoverageCheck27
-    (C : DefectLexReturnCertificate27) (N : ℕ) : Bool :=
-  boundedFirstReturnCoverageCheck27 C N N
+private theorem minimalOrdinaryIter_simulates_shortcutIter (k n : ℕ) :
+    ∃ t : ℕ, publishedOrdinaryIter t n = iterate k n := by
+  induction k generalizing n with
+  | zero => exact ⟨0, rfl⟩
+  | succ k ih =>
+      obtain ⟨a, ha⟩ := minimalOrdinary_step_simulates_shortcut n
+      obtain ⟨b, hb⟩ := ih (step n)
+      refine ⟨a + b, ?_⟩
+      rw [minimalOrdinaryIter_add, ha]
+      simpa [iterate] using hb
 
-/-- A successful larger diagonal square certifies every smaller square. -/
-theorem diagonalFirstReturnCoverageCheck27_mono
-    (C : DefectLexReturnCertificate27)
-    {N M : ℕ} (hNM : N ≤ M)
-    (hcheck : diagonalFirstReturnCoverageCheck27 C M = true) :
-    diagonalFirstReturnCoverageCheck27 C N = true := by
-  exact boundedFirstReturnCoverageCheck27_mono C hNM hNM hcheck
+private theorem shortcutIter_reaches_odd_of_minimalOrdinaryIter
+    {n a k : ℕ} (haodd : a % 2 = 1)
+    (h : publishedOrdinaryIter k n = a) :
+    ∃ j : ℕ, iterate j n = a := by
+  induction k generalizing n with
+  | zero =>
+      exact ⟨0, by simpa [publishedOrdinaryIter, iterate] using h⟩
+  | succ k ih =>
+      change publishedOrdinaryIter k (publishedOrdinaryStep n) = a at h
+      obtain ⟨j, hj⟩ := ih h
+      by_cases hn : n % 2 = 0
+      · refine ⟨j + 1, ?_⟩
+        change iterate j (step n) = a
+        have hs : step n = publishedOrdinaryStep n := by
+          simp [step, publishedOrdinaryStep, CollatzBrutalChain.C, hn]
+        rw [hs]
+        exact hj
+      · have heven : (3 * n + 1) % 2 = 0 := by omega
+        have hstepOrd : step (publishedOrdinaryStep n) = step n := by
+          simp [publishedOrdinaryStep, CollatzBrutalChain.C, step, hn, heven]
+        cases j with
+        | zero =>
+            have heq : publishedOrdinaryStep n = a := by
+              simpa [iterate] using hj
+            have hOrdEven : publishedOrdinaryStep n % 2 = 0 := by
+              simp [publishedOrdinaryStep, CollatzBrutalChain.C, hn, heven]
+            rw [heq] at hOrdEven
+            omega
+        | succ j =>
+            refine ⟨j + 1, ?_⟩
+            change iterate j (step n) = a
+            have hj' : iterate j (step (publishedOrdinaryStep n)) = a := by
+              simpa [iterate] using hj
+            rw [hstepOrd] at hj'
+            exact hj'
 
-/-- Once a diagonal coverage failure appears, it persists at every larger
-scale. -/
-theorem diagonalFirstReturnCoverageCheck27_false_mono
-    (C : DefectLexReturnCertificate27)
-    {N M : ℕ} (hNM : N ≤ M)
-    (hfail : diagonalFirstReturnCoverageCheck27 C N = false) :
-    diagonalFirstReturnCoverageCheck27 C M = false := by
-  cases hM : diagonalFirstReturnCoverageCheck27 C M with
-  | false => exact hM
-  | true =>
-      have hNtrue : diagonalFirstReturnCoverageCheck27 C N = true :=
-        diagonalFirstReturnCoverageCheck27_mono C hNM hM
-      have hFalse : False := by
-        simpa [hfail] using hNtrue
-      exact hFalse.elim
-
-/-- Finite data witnessing one uncovered first return inside a bounded
-source/time rectangle. -/
-structure FirstReturnCoverageFailureWitness27
-    (C : DefectLexReturnCertificate27) (X H : ℕ) where
-  source : ℕ
-  source_mem : source ∈ sectionInputs27 X
-  steps : ℕ
-  steps_le : steps ≤ H
-  firstReturn : FirstReturnAtTime27 steps source
-  uncovered :
-    ∀ edge : DefectLexReturnEdge27 C.stateCount,
-      edge ∈ C.edges →
-        ¬ C.EdgeCompatible edge
-          (FrontierSuper.iter FrontierSuper.shortcut steps source) source
-
-/-- Failure of bounded semantic coverage is exactly the existence of one finite
-uncovered-return witness. -/
-theorem not_boundedFirstReturnCoverage27_iff_failureWitness
-    (C : DefectLexReturnCertificate27) (X H : ℕ) :
-    (¬ BoundedFirstReturnCoverage27 C X H) ↔
-      Nonempty (FirstReturnCoverageFailureWitness27 C X H) := by
-  classical
+/-- Ordinary and shortcut reachability of one are equivalent. -/
+theorem publishedOrdinaryReachesOne_iff_shortcutReachability (n : ℕ) :
+    PublishedOrdinaryReachesOne n ↔ ∃ t : ℕ, iterate t n = 1 := by
   constructor
-  · intro hnot
-    unfold BoundedFirstReturnCoverage27 at hnot
-    push_neg at hnot
-    rcases hnot with
-      ⟨n, hn, steps, hsteps, hfirst, huncovered⟩
-    exact ⟨{
-      source := n
-      source_mem := hn
-      steps := steps
-      steps_le := hsteps
-      firstReturn := hfirst
-      uncovered := huncovered
-    }⟩
-  · rintro ⟨w⟩ hcoverage
-    obtain ⟨edge, hedge, hcompatible⟩ :=
-      hcoverage w.source w.source_mem w.steps w.steps_le w.firstReturn
-    exact w.uncovered edge hedge hcompatible
+  · rintro ⟨k, hk⟩
+    exact shortcutIter_reaches_odd_of_minimalOrdinaryIter
+      (by norm_num : (1 : ℕ) % 2 = 1) hk
+  · rintro ⟨k, hk⟩
+    obtain ⟨t, ht⟩ := minimalOrdinaryIter_simulates_shortcutIter k n
+    exact ⟨t, ht.trans hk⟩
 
-/-- The scalar diagonal obstruction: zero means that the finite square passes;
-one means that it fails. -/
-def diagonalFirstReturnCoverageDefect27
-    (C : DefectLexReturnCertificate27) (N : ℕ) : ℕ :=
-  if diagonalFirstReturnCoverageCheck27 C N = true then 0 else 1
-
-/-- Zero scalar defect is exactly successful finite diagonal coverage. -/
-theorem diagonalFirstReturnCoverageDefect27_eq_zero_iff
-    (C : DefectLexReturnCertificate27) (N : ℕ) :
-    diagonalFirstReturnCoverageDefect27 C N = 0 ↔
-      diagonalFirstReturnCoverageCheck27 C N = true := by
-  unfold diagonalFirstReturnCoverageDefect27
-  by_cases h : diagonalFirstReturnCoverageCheck27 C N = true <;>
-    simp [h]
-
-/-- Unit scalar defect is exactly finite diagonal failure. -/
-theorem diagonalFirstReturnCoverageDefect27_eq_one_iff
-    (C : DefectLexReturnCertificate27) (N : ℕ) :
-    diagonalFirstReturnCoverageDefect27 C N = 1 ↔
-      diagonalFirstReturnCoverageCheck27 C N = false := by
-  unfold diagonalFirstReturnCoverageDefect27
-  cases h : diagonalFirstReturnCoverageCheck27 C N <;> simp [h]
-
-/-- Unit scalar defect is equivalently the existence of an explicit finite
-uncovered first return. -/
-theorem diagonalFirstReturnCoverageDefect27_eq_one_iff_failureWitness
-    (C : DefectLexReturnCertificate27) (N : ℕ) :
-    diagonalFirstReturnCoverageDefect27 C N = 1 ↔
-      Nonempty (FirstReturnCoverageFailureWitness27 C N N) := by
+/-- Ordinary and shortcut Collatz statements coincide. -/
+theorem collatzConjecture_iff_publishedOrdinaryCollatz :
+    CollatzConjecture ↔ PublishedOrdinaryCollatz := by
   constructor
-  · intro hdefect
-    have hfail : diagonalFirstReturnCoverageCheck27 C N = false :=
-      (diagonalFirstReturnCoverageDefect27_eq_one_iff C N).mp hdefect
-    apply (not_boundedFirstReturnCoverage27_iff_failureWitness C N N).mp
-    intro hcoverage
-    have htrue : diagonalFirstReturnCoverageCheck27 C N = true := by
-      change boundedFirstReturnCoverageCheck27 C N N = true
-      exact boundedFirstReturnCoverageCheck27_complete hcoverage
-    have hFalse : False := by
-      simpa [hfail] using htrue
-    exact hFalse.elim
-  · intro hwitness
-    apply (diagonalFirstReturnCoverageDefect27_eq_one_iff C N).mpr
-    cases hcheck : diagonalFirstReturnCoverageCheck27 C N with
-    | false => exact hcheck
-    | true =>
-        have hcoverage : BoundedFirstReturnCoverage27 C N N := by
-          apply boundedFirstReturnCoverageCheck27_sound
-          change boundedFirstReturnCoverageCheck27 C N N = true at hcheck
-          exact hcheck
-        have hnotCoverage : ¬ BoundedFirstReturnCoverage27 C N N :=
-          (not_boundedFirstReturnCoverage27_iff_failureWitness C N N).mpr
-            hwitness
-        exact False.elim (hnotCoverage hcoverage)
+  · intro h n hn
+    exact (publishedOrdinaryReachesOne_iff_shortcutReachability n).2 (h n hn)
+  · intro h n hn
+    exact (publishedOrdinaryReachesOne_iff_shortcutReachability n).1 (h n hn)
 
-/-- The scalar defect is monotone nondecreasing with the diagonal scale. -/
-theorem diagonalFirstReturnCoverageDefect27_mono
-    (C : DefectLexReturnCertificate27)
-    {N M : ℕ} (hNM : N ≤ M) :
-    diagonalFirstReturnCoverageDefect27 C N ≤
-      diagonalFirstReturnCoverageDefect27 C M := by
-  cases hN : diagonalFirstReturnCoverageCheck27 C N with
-  | false =>
-      have hM : diagonalFirstReturnCoverageCheck27 C M = false :=
-        diagonalFirstReturnCoverageCheck27_false_mono C hNM hN
-      simp [diagonalFirstReturnCoverageDefect27, hN, hM]
-  | true =>
-      simp [diagonalFirstReturnCoverageDefect27, hN]
+private theorem reachesOne_iterate_iff_compat (k n : ℕ) :
+    ReachesOne (iterate k n) ↔ ReachesOne n := by
+  induction k generalizing n with
+  | zero => rfl
+  | succ k ih =>
+      change ReachesOne (iterate k (step n)) ↔ ReachesOne n
+      rw [ih]
+      constructor
+      · rintro ⟨j, hj⟩
+        exact ⟨j + 1, hj⟩
+      · rintro ⟨j, hj⟩
+        cases j with
+        | zero =>
+            have hn : n = 1 := by simpa [iterate] using hj
+            subst n
+            refine ⟨1, ?_⟩
+            norm_num [iterate, step]
+        | succ j =>
+            exact ⟨j, hj⟩
 
-/-- Every diagonal scalar defect vanishes. -/
-def AllDiagonalFirstReturnCoverageDefectsZero27
-    (C : DefectLexReturnCertificate27) : Prop :=
-  ∀ N : ℕ, diagonalFirstReturnCoverageDefect27 C N = 0
+/-- Deleting a finite orbit prefix preserves reachability of one. -/
+theorem iterate_tail_reaches_one {n : ℕ}
+    (h : ReachesOne n) (j : ℕ) :
+    ∃ k : ℕ, iterate k (iterate j n) = 1 :=
+  (reachesOne_iterate_iff_compat j n).2 h
 
-/-- Zero scalar defects occur at arbitrarily large diagonal scales. -/
-def CofinalZeroDiagonalFirstReturnCoverageDefects27
-    (C : DefectLexReturnCertificate27) : Prop :=
-  ∀ N₀ : ℕ,
-    ∃ N : ℕ, N₀ ≤ N ∧
-      diagonalFirstReturnCoverageDefect27 C N = 0
+/-- Concrete phase/depth pair attached to an integer. -/
+def defectLexMeasure27
+    (C : DefectLexReturnCertificate27) (n : ℕ) : ℕ × ℕ :=
+  (C.phaseRank (C.stateOf n), C.depth n)
 
-/-- A persistent finite obstruction from some scale onward. -/
-def PersistentDiagonalFirstReturnCoverageDefect27
-    (C : DefectLexReturnCertificate27) : Prop :=
-  ∃ N₀ : ℕ,
-    ∀ N : ℕ, N₀ ≤ N →
-      diagonalFirstReturnCoverageDefect27 C N = 1
+/-- Pullback of lexicographic natural descent. -/
+def DefectLexOrder27
+    (C : DefectLexReturnCertificate27) : ℕ → ℕ → Prop :=
+  InvImage
+    (Prod.Lex (fun a b : ℕ => a < b) (fun a b : ℕ => a < b))
+    (defectLexMeasure27 C)
 
-/-- All-zero scalar defects are exactly successful checks on every diagonal
-square. -/
-theorem allDiagonalFirstReturnCoverageDefectsZero27_iff_checks
+/-- The concrete certificate order is well-founded. -/
+theorem wellFounded_defectLexOrder27
     (C : DefectLexReturnCertificate27) :
-    AllDiagonalFirstReturnCoverageDefectsZero27 C ↔
-      AllDiagonalFirstReturnCoverageChecks27 C := by
-  constructor
-  · intro hzero N
-    exact (diagonalFirstReturnCoverageDefect27_eq_zero_iff C N).mp
-      (hzero N)
-  · intro hchecks N
-    exact (diagonalFirstReturnCoverageDefect27_eq_zero_iff C N).mpr
-      (hchecks N)
+    WellFounded (DefectLexOrder27 C) := by
+  unfold DefectLexOrder27
+  exact WellFounded.onFun
+    (wellFounded_lt.prod_lex wellFounded_lt)
 
-/-- Cofinal zero scalar defects are exactly the earlier cofinal diagonal-check
-condition. -/
-theorem cofinalZeroDiagonalFirstReturnCoverageDefects27_iff_checks
-    (C : DefectLexReturnCertificate27) :
-    CofinalZeroDiagonalFirstReturnCoverageDefects27 C ↔
-      CofinalDiagonalFirstReturnCoverageChecks27 C := by
-  constructor
-  · intro hzero N₀
-    obtain ⟨N, hN, hdefect⟩ := hzero N₀
-    exact ⟨N, hN,
-      (diagonalFirstReturnCoverageDefect27_eq_zero_iff C N).mp hdefect⟩
-  · intro hchecks N₀
-    obtain ⟨N, hN, hcheck⟩ := hchecks N₀
-    exact ⟨N, hN,
-      (diagonalFirstReturnCoverageDefect27_eq_zero_iff C N).mpr hcheck⟩
-
-/-- Because the scalar defect is monotone, cofinally many zeros force every
-scale to have zero defect. -/
-theorem allDiagonalFirstReturnCoverageDefectsZero27_iff_cofinalZero
-    (C : DefectLexReturnCertificate27) :
-    AllDiagonalFirstReturnCoverageDefectsZero27 C ↔
-      CofinalZeroDiagonalFirstReturnCoverageDefects27 C := by
-  constructor
-  · intro hall N₀
-    exact ⟨N₀, le_rfl, hall N₀⟩
-  · intro hcofinal N
-    obtain ⟨M, hNM, hMzero⟩ := hcofinal N
-    have hle :
-        diagonalFirstReturnCoverageDefect27 C N ≤
-          diagonalFirstReturnCoverageDefect27 C M :=
-      diagonalFirstReturnCoverageDefect27_mono C hNM
-    rw [hMzero] at hle
-    omega
-
-/-- The diagonal program has a sharp finite dichotomy: either every scale
-passes, or one failure occurs and persists forever. -/
-theorem diagonalFirstReturnCoverageDefect27_dichotomy
-    (C : DefectLexReturnCertificate27) :
-    AllDiagonalFirstReturnCoverageDefectsZero27 C ∨
-      PersistentDiagonalFirstReturnCoverageDefect27 C := by
-  classical
-  by_cases hfailure :
-      ∃ N : ℕ, diagonalFirstReturnCoverageCheck27 C N = false
-  · right
-    obtain ⟨N₀, hN₀⟩ := hfailure
-    refine ⟨N₀, ?_⟩
-    intro N hN
-    exact (diagonalFirstReturnCoverageDefect27_eq_one_iff C N).mpr
-      (diagonalFirstReturnCoverageCheck27_false_mono C hN hN₀)
-  · left
-    intro N
-    apply (diagonalFirstReturnCoverageDefect27_eq_zero_iff C N).mpr
-    cases hN : diagonalFirstReturnCoverageCheck27 C N with
-    | false => exact False.elim (hfailure ⟨N, hN⟩)
-    | true => exact hN
-
-/-- Cofinal zero scalar defect plus one checked finite edge table closes the
-root shortcut Collatz statement. -/
-theorem COFINAL_ZERO_DIAGONAL_FIRST_RETURN_DEFECT_27_IMPLIES_COLLATZ
-    (C : DefectLexReturnCertificate27)
-    (hedges : C.check = true)
-    (hzero : CofinalZeroDiagonalFirstReturnCoverageDefects27 C) :
-    CollatzConjecture :=
-  COFINAL_DIAGONAL_FIRST_RETURN_COVERAGE_27_IMPLIES_COLLATZ
-    C hedges
-      ((cofinalZeroDiagonalFirstReturnCoverageDefects27_iff_checks C).mp
-        hzero)
-
-/-- Ordinary-map form of the scalar defect closure. -/
-theorem COFINAL_ZERO_DIAGONAL_FIRST_RETURN_DEFECT_27_IMPLIES_PUBLISHED_COLLATZ
-    (C : DefectLexReturnCertificate27)
-    (hedges : C.check = true)
-    (hzero : CofinalZeroDiagonalFirstReturnCoverageDefects27 C) :
-    PublishedOrdinaryCollatz :=
-  collatzConjecture_iff_publishedOrdinaryCollatz.mp
-    (COFINAL_ZERO_DIAGONAL_FIRST_RETURN_DEFECT_27_IMPLIES_COLLATZ
-      C hedges hzero)
-
-/-- AHVR-facing prime-support consequence of the scalar finite-return defect. -/
-theorem AHVRPNT_PRIME_SUPPORT_OF_COFINAL_ZERO_DIAGONAL_RETURN_DEFECT_27
-    (C : DefectLexReturnCertificate27)
-    (hedges : C.check = true)
-    (hzero : CofinalZeroDiagonalFirstReturnCoverageDefects27 C) :
-    PrimeCoalescenceDescent :=
-  primeCoalescenceDescent_of_collatzConjecture
-    (COFINAL_ZERO_DIAGONAL_FIRST_RETURN_DEFECT_27_IMPLIES_COLLATZ
-      C hedges hzero)
-
-/-- Failure of Collatz forces a concrete finite uncovered-return obstruction
-which persists at every larger diagonal scale. -/
-theorem persistentDiagonalFirstReturnCoverageDefect27_of_not_collatz
-    (C : DefectLexReturnCertificate27)
-    (hedges : C.check = true)
-    (hnot : ¬ CollatzConjecture) :
-    PersistentDiagonalFirstReturnCoverageDefect27 C := by
-  rcases diagonalFirstReturnCoverageDefect27_dichotomy C with hall | hpersist
-  · have hCollatz : CollatzConjecture :=
-      COFINAL_ZERO_DIAGONAL_FIRST_RETURN_DEFECT_27_IMPLIES_COLLATZ
-        C hedges
-          ((allDiagonalFirstReturnCoverageDefectsZero27_iff_cofinalZero C).mp
-            hall)
-    exact False.elim (hnot hCollatz)
-  · exact hpersist
+/-- Every checked compatible edge strictly lowers the concrete measure. -/
+theorem defectLexMeasure27_lt_of_checkedEdge
+    {C : DefectLexReturnCertificate27}
+    (hcheck : C.check = true)
+    {edge : DefectLexReturnEdge27 C.stateCount}
+    (hedge : edge ∈ C.edges)
+    {m n : ℕ}
+    (hcompatible : C.EdgeCompatible edge m n) :
+    DefectLexOrder27 C m n := by
+  unfold DefectLexOrder27 defectLexMeasure27
+  unfold DefectLexReturnCertificate27.EdgeCompatible at hcompatible
+  rcases hcompatible with ⟨hm, hn, hdynamic⟩
+  have hedgeCheck : C.checkEdge edge = true :=
+    defectLexCheckEdges_sound C C.edges hcheck edge hedge
+  unfold DefectLexReturnCertificate27.checkEdge at hedgeCheck
+  cases hkind : edge.kind with
+  | phase =>
+      simp only [hkind] at hedgeCheck hdynamic
+      apply Prod.lex_def.mpr
+      left
+      have hphase := of_decide_eq_true hedgeCheck
+      simpa [hm, hn] using hphase
+  | depth =>
+      simp only [hkind, Bool.and_eq_true] at hedgeCheck hdynamic
+      apply Prod.lex_def.mpr
+      right
+      constructor
+      · have hphase := of_decide_eq_true hedgeCheck.1
+        simpa [hm, hn] using hphase
+      · unfold DefectLexReturnCertificate27.depth
+        exact padicValNat_two_lt_of_dyadic_transport
+          (of_decide_eq_true hedgeCheck.2.1)
+          (of_decide_eq_true hedgeCheck.2.2)
+          hdynamic.1 hdynamic.2.1 hdynamic.2.2
 
 end AttackOnCollatz
