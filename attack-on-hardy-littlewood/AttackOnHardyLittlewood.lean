@@ -1,3 +1,5 @@
 import AttackOnHardyLittlewood.Core
 import AttackOnHardyLittlewood.Endpoint
+import AttackOnHardyLittlewood.PairCore
+import AttackOnHardyLittlewood.PairEndpoint
 import AttackOnHardyLittlewood.Audit
