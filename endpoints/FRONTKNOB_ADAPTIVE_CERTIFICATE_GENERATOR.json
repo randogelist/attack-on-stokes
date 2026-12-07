@@ -1,0 +1,41 @@
+{
+  "schema": "frontknob-adaptive-certificate-generator-v1",
+  "target": "FRONTKNOB_ADAPTIVE_CERTIFICATE_GENERATOR",
+  "variant": "ADAPTIVE_GENERATOR_V1",
+  "branch": "main",
+  "tier": "B-Tier",
+  "status": "paper_derivation_and_unexecuted_source",
+  "frozen_project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "scope": "angular T^3, viscosity 1, compact H^4 sectors in H^3; h=0 global",
+  "source": "computational-construction/frontknob_generator_t3.py",
+  "specification": "docs/FRONTKNOB_ADAPTIVE_CERTIFICATE_GENERATOR.txt",
+  "tests": "computational-construction/test_frontknob_generator_t3.py",
+  "checker": "computational-construction/frontknob_adaptive_t3.py",
+  "contracts": {
+    "soundness": "every result accepted by unchanged checker; persisted payload readback required by CLI",
+    "completeness": "fair structured attempts plus exhaustive natural-code fallback, conditional on inherited checker equivalence",
+    "structured": "conditional regular-slab Galerkin and IMEX consistency argument, no runtime bound",
+    "failure": "bounded attempts, budget exhaustion and host failure give UNKNOWN"
+  },
+  "nonclaims": [
+    "no executed tests or checker receipts",
+    "no practical complexity or measured speedup",
+    "no universal termination proof",
+    "no singularity, independence or global regularity result",
+    "no native Lean proof",
+    "no changes to previous checker or machine target"
+  ],
+  "evidence": {
+    "source_preparation": true,
+    "reference_executed": false,
+    "formal_checker_verified": false,
+    "native_work_pass": false,
+    "compiler_worker_assigned": false,
+    "compiler_request_submitted": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "provider_pin_changed": false,
+    "goal_changed": false
+  }
+}

@@ -604,6 +604,19 @@ is still a separate frontier.
 
 6.6 FRONTKNOB binary extinction and the constructive conjecture.
 
+Candidate generator ADAPTIVE_GENERATOR_V1:
+  docs/FRONTKNOB_ADAPTIVE_CERTIFICATE_GENERATOR.txt
+  computational-construction/frontknob_generator_t3.py
+The unchanged ADAPTIVE_TUBE_V1 checker is the acceptance authority.
+Rational IMEX Fourier proposals, upward residual bounds, local mesh
+refinement and adaptive box splits construct finite candidates. A fair
+structured plan enumeration interleaved with the old exhaustive code
+search is complete under the existing checker equivalence. Bounded
+attempts, work exhaustion or host failures are UNKNOWN. The additional
+structured completeness route uses regular-slab Galerkin stability
+and fixed-band time discretization/rounding convergence; native proof
+and operational feasibility remain open. No execution is asserted.
+
 Adaptive reference-cell certificate variant ADAPTIVE_TUBE_V1:
   docs/FRONTKNOB_ADAPTIVE_CERTIFICATE_MACHINE.txt
   computational-construction/frontknob_adaptive_t3.py
@@ -971,6 +984,7 @@ C09       FRONTKNOB_BINARY_EXTINCTION and FK-TOT                CONDITIONAL_ASSE
 C09a      FRONTKNOB physical amplification/extinction depth     PAPER_DERIVATION
 C09b      FRONTKNOB rational T3 finite certificate machine      PREPARED_UNEXECUTED
 C09c      FRONTKNOB adaptive T3/global certificate machine      PREPARED_UNEXECUTED
+C09d      FRONTKNOB adaptive rational certificate generator    PREPARED_UNEXECUTED
 C10       Constructive totality/extinction bound               OPEN_CONJECTURE
 C11       General Baire tree, Kleene O, ordinal route            PAPER_CONSTRUCTION
 I01       Lock formal theory and exact arithmetic encoding       OPEN_FORMALIZATION

@@ -1,0 +1,345 @@
+ATTACK-ON-STOKES | B-TIER DERIVATION
+FRONTKNOB_ADAPTIVE_CERTIFICATE_GENERATOR
+Variant: ADAPTIVE_GENERATOR_V1
+Date: 2026-12-07
+Source base: c9f8377eef2d4ba48e27789271a0006bab6b28c2
+Parent: ../B-Tier.txt section 6.6.
+Consumer checker: computational-construction/frontknob_adaptive_t3.py
+Reference: computational-construction/frontknob_generator_t3.py
+Classification: prepared unexecuted candidate generator and conditional
+termination equivalence. No measured feasibility, regularity proof,
+native compilation, or final theorem certification.
+
+1. EXACT TARGET AND ACCEPTANCE AUTHORITY
+
+Keep the angular T^3, viscosity 1, normalized Haar measure and
+K_m={a in H^3_(sigma,0): ||a||_(H^4)<=m}, m integer >=1.
+For h>=1 the target is every sector datum surviving strictly past h.
+For h=0 the target is global survival of every sector datum.
+The finite certificate syntax and acceptance predicate C_ad are
+exactly those of ADAPTIVE_TUBE_V1. They are NOT modified by this
+generator. RATIONAL_PATH_V1 also remains unchanged.
+
+For each (h,m) define G(h,m) by fair structured attempts interleaved
+with the old exhaustive code checker. An accepted candidate must pass
+the independent check_sector function, including full residual tests,
+all covering leaves and the actual terminal criterion. The proposed
+exact contract, in the ideal finite-computation model, is
+
+ G(h,m) halts iff exists B C_ad(h,m,B).
+ For h=0: iff every a in K_m has infinite lifespan.
+ For h>=1: iff every a in K_m has lifespan >h.
+
+The second equivalence in each case uses the prior checker paper
+soundness/completeness and native PDE/solution-class providers.
+The generator's soundness never depends on numerical convergence.
+
+2. CANDIDATE EVOLUTION -- RATIONAL IMEX
+
+On a fixed band |k|_infinity<=N and time step dt, compute
+
+ v_new(k)=(v(k)-dt*N(v)(k))/(1+dt*|k|^2),
+
+where N(v)=P div(v tensor v) is the existing exact convolution.
+Restrict the proposal to the chosen band. On the half-lattice round
+each real and imaginary component to the nearest multiple of 2^-p
+(ties upward in the raw scalar rounding), apply the rational Leray
+projection, and reconstruct conjugate modes. The result is a
+rational solenoidal mean-zero real state. Do not round the initial
+center or change it at a validation block boundary.
+
+The diffusion term is implicit and diagonal; the convection is
+explicit. This is a proposal scheme, not a validated solution by
+itself. Piecewise affine interpolation is checked using the FULL
+residual, including all generated frequencies outside the proposal
+band. The Bernstein coefficients are computed from both endpoints
+and the midpoint of each segment exactly as in RATIONAL_PATH_V1.
+The generator obtains a rational upper bound on the residual norm
+by rounding the square root of the maximum squared Bernstein norm
+upward. There is no trusted floating-point tolerance.
+
+For a nonnegative rational x=n/d and p>=1, the upward square-root
+routine takes j=isqrt(floor(2^(2p)*n/d)), then increments j if
+j^2*d<2^(2p)*n. Return j/2^p. All arithmetic is exact.
+
+3. ERROR TUBES AND REFINE POLICY
+
+A plan fixes a dyadic block q=2^-k, delta=q^2, a microstep exponent
+j, a rounding exponent p, an upper norm R, cover cutoff N_cover,
+extra evolution modes, subdivision depth D, terminal integer time
+T in global mode, and a finite refinement limit. The actual
+evolution cutoff N=N_cover+extra_modes.
+
+At a block starting at time t with reference a and incoming upper
+error e, try 2^j equally spaced IMEX steps, then 2^(j+1), etc., up
+to the configured refinement limit. Compute V and r by upward
+dyadic rounding of the exact knot norms and full residual bounds.
+Choose
+
+ E=2*(e+delta*r+2^-p).
+
+Use the inherited exact tests
+
+ V+E<=R;
+ C*q*(2V+2E)<=1/2;
+ e+delta*r+C*q*(2VE+E^2)<=E.
+
+The first successful trial supplies the block. The outgoing error
+estimate is rounded upward to a multiple of 2^-p for the next
+proposal. The independent checker propagates its own exact error,
+which is no larger than the proposal's rounded upper estimate:
+this follows inductively because the expression is increasing in
+the incoming error and all other block inputs are unchanged.
+
+If a block cannot be validated within its finite refinement list,
+reject the proposal for that box (not the sector). A new spatial
+subdivision, larger mode band, smaller block, finer mesh or more
+precision can be attempted. If a valid small-data tail is reached,
+stop immediately, including at the initial center with zero blocks.
+For finite horizon end at h+delta unless the small tail is certified
+earlier. For global mode try the plan's integer terminal time T;
+the proposal must meet the existing small-H^3 terminal test.
+Both chosen end times are integer multiples of delta.
+
+The generator uses variable residual tolerances and can refine the
+path mesh within a block. Its present block length is fixed within
+one plan; alternative block lengths are obtained by changing plans.
+No efficient adaptive block-selection theorem is asserted.
+
+4. SPATIAL GENERATION
+
+Reconstruct the checker root box using N_cover. At each pending
+box compute its lower H^4 energy, projected rational center, and
+certified radius squared from the existing geometry function.
+If the energy is greater than m^2 emit an excluded leaf.
+Otherwise round the radius upward using the exact square-root rule
+and try the tube generator.
+
+If the tube succeeds, emit the leaf. If it fails, split the
+coordinate having the greatest value of
+
+ 2*(1+|k|^2)^3*(upper-lower)^2
+
+with ties broken by the least coordinate index. Use the same
+midpoint and left-first preorder as the checker. If no coordinate
+is available or the depth budget is exhausted, the attempt fails.
+The global work counter also causes an UNKNOWN/failed attempt.
+Never emit a partial tree as a sector certificate.
+
+A finite plan's generated complete tree is checked independently
+before it is returned. The CLI writes only such a checked object
+to a new destination, without overwriting an existing file.
+It re-reads the written rational JSON and independently checks
+it again before reporting ACCEPTED_CERTIFICATE. If persistence
+or readback fails, status remains UNKNOWN; an incomplete output
+may require removal by the operator.
+
+5. FAIR SEARCH AND COMPLETENESS SAFEGUARD
+
+The plan enumeration uses all ten-tuples of nonnegative integers,
+ordered by increasing sum and then lexicographically within a
+finite shell. The coordinates map to the positive or nonnegative
+plan parameters by simple increments; the work allowance is 2^w.
+Every finite valid combination with a power-of-two allowance is
+eventually tried. The generator attempts are bounded by depth,
+finite time, finite refinement lists and a logical work counter.
+The counter charges selected combinatorial operations including
+mode counts, convolution pair counts, mesh counts and tree visits.
+It does NOT bound big-integer bit complexity, memory or wall time.
+
+At round B>=1, try one such plan and then, if it did not produce
+a checked certificate, evaluate the unchanged C_ad(h,m,B) on
+the natural byte code B. If accepted, decode and independently
+check it and return it. In the ideal arithmetic model each
+individual round terminates (the inherited checker is a finite
+predicate). Therefore every possible finite certificate code is
+eventually encountered unless an earlier accepted result stops
+the search. No convergence assumption for the numerical proposal
+scheme is needed for this proof.
+
+Soundness follows from the actual checker and its paper theorem.
+Completeness of the hybrid search follows from the exact code
+enumeration and checker completeness. Hence G halts exactly
+on the admitted sectors, subject to those previously stated
+analytical obligations.
+
+A finite attempts option, resource exhaustion, malformed input or
+interruption gives UNKNOWN. The optional structured-only mode
+drops the exhaustive safeguard. The following convergence argument
+provides a separate on-paper route to its completeness; the hybrid
+proof does not depend on it. The code is not an implemented
+formal Turing-machine index. Real host errors may stop it.
+
+6. STRUCTURED COMPLETENESS ROUTE (SEPARATE ANALYTICAL INPUT)
+
+Assume every member of K_m survives past the requested finite
+horizon. By compactness and local stability the physical H^3
+norm is uniformly bounded on that slab. Choose R large enough
+to leave strict margin in the local reference norm. Choose a
+fixed dyadic q sufficiently small relative to R; all sector
+solutions survive h+delta and have a uniform H^3 bound
+strictly below R-1 there. In global mode, assume sector global
+regularity and use ADAPTIVE_TUBE_V1 section 4 to select an
+integer terminal time T at which every member has H^3 norm
+strictly below SMALL/4; choose R for the preceding whole slab.
+There are finitely many fixed validation blocks L in either case.
+
+Choose a target epsilon>0 for all initial radii, all Bernstein
+residual norms, and rounding pads. With fixed L, the recurrence
+from section 3 satisfies, on accepted blocks,
+
+ e_next <= 2e+2 delta*r+3*2^-p.
+
+Thus for sufficiently small epsilon and sufficiently large p
+the whole accumulated error remains inside an arbitrarily small
+fixed tube. The T1 contraction inequality has strict margin
+when q is chosen sufficiently small and the reference norm
+is bounded. T2 follows from E=2(e+delta*r+2^-p) and T1,
+since Cq(2V+E)<=1/2. If the true reference trajectories have
+a strict norm and terminal margin, sufficiently accurate
+proposals therefore pass.
+
+Choose N_cover so the tail term in the BOX radius formula is
+below epsilon^2/4. The maximum-width-contribution split makes
+every retained coordinate width small after finitely many splits
+on every branch, uniformly in the branch. Indeed, while the
+maximum contribution exceeds a fixed positive threshold, each
+split divides a contribution above that threshold by four;
+the total number of halvings of the finitely many initial
+contributions above the threshold is finite. Thus some finite
+D ensures D3<epsilon^2/4 on every surviving depth-D box.
+All possible projected centers of boxes up to that finite
+depth form a finite family in K_m. Use common parameters
+for this family; earlier successfully validated leaves may
+terminate before depth D.
+
+For every center, its actual regular path is smooth at zero
+and across the finite slab (the datum is a rational Fourier
+polynomial). The required higher-order persistence and
+local mild estimates follow from the previous paper
+derivations; exact native realization remains open.
+
+First take the Galerkin cutoff sufficiently large, keeping it
+fixed across the whole slab. On an already existing smooth
+reference path, spectral projections approximate that path
+uniformly in H^5 (or higher) and approximate its time
+derivative in H^3, by compactness of the path ranges.
+The finite projected mild equation has the same local
+bilinear bound uniformly in the cutoff. Compare it to the
+projection of the reference path; the difference of the
+quadratic terms tends uniformly to zero in the required
+Sobolev norm, and finitely many short-interval stability
+restarts give convergence in C H^5. The projected equation
+then gives uniform convergence of the time derivatives
+in H^3. This argument uses a reference ONLY on its regular
+slab, not beyond any maximal time.
+
+For a fixed finite cutoff, the linearly implicit step is a
+consistent finite-dimensional ODE integrator on bounded
+coefficient sets. In exact arithmetic its one-step map is
+Lipschitz with factor 1+O(dt) on bounded sets: the diagonal
+diffusion resolvent is contractive, and the truncated
+quadratic term is locally Lipschitz. Comparing with the
+smooth projected ODE gives local truncation error O(dt^2).
+Discrete Gronwall with a standard bounded-neighborhood
+bootstrap yields uniform nodal convergence as dt->0.
+Affine interpolation gives uniform convergence of the
+piecewise derivatives by the ODE update and continuity.
+Projection after dyadic rounding adds O_N(2^-p) per step;
+choose 2^-p/dt->0 to control the accumulated nodal and
+piecewise derivative error. In each fixed finite-dimensional
+band all the finite Sobolev norms are equivalent.
+
+Taking the cutoff first, then the microstep mesh, then
+the rounding precision therefore makes the full H^3 residual
+of the proposal uniformly as small as required on its open
+segments and one-sided endpoint derivatives. The Bernstein
+middle coefficient is bounded by three times the sampled
+residual bound, so the exact upper residual test is met.
+Take common cutoff/mesh/precision choices for the FINITE
+family of centers, then a sufficiently large work allowance.
+For this existence argument choose the zero-refinement
+plan; adaptive refinements are not needed to guarantee that
+some plan exists. A sufficiently fine plan validates all
+surviving depth-D boxes and any earlier center tried with a
+sufficiently small radius. All failed earlier proposals
+can be subdivided to depth D. The generator terminates on
+this plan in the ideal model. Uniform strict tube and
+terminal margins ensure the independent checker accepts it.
+
+This is a conditional paper convergence/completeness route
+for the structured schedule, not an observed numerical
+convergence result or a complexity bound. The complete proof
+must formalize high-order regular path approximation,
+Galerkin stability and finite-dimensional consistency.
+The fallback theorem in section 5 is deliberately independent
+of these additional generator convergence lemmas.
+
+7. THREE-BRANCH INTEGRATION
+
+The one-input FRONTKNOB question becomes
+
+ R_NSE iff forall m>=1 G(0,m) halts
+
+under the exact reference-cell rescaling, checker and
+classical-solution identifications already stated.
+The quantum stopped-clock witness, if constructed, supplies
+a sector for which no accepted global certificate exists.
+The constructive branch seeks totality or an independently
+proved uniform physical majorant. The mathematical
+undecidability branch requires the precise theory-relative
+arithmetization and a genuine proof-theoretic obstruction.
+The generator schedule and its work counter do not establish
+such an obstruction. The global checker continues to return
+a genuine H^3 majorant R and total-action bound; proposal
+runtime is not equal to physical amplification.
+
+A useful new separation:
+ - proof of checker soundness;
+ - proof of checker completeness;
+ - proof of efficient proposal generation (open);
+ - proof of universal generator totality (NSE closure, open);
+ - proof of independence from a fixed formal theory (open).
+
+Do not identify these gates. A finite failed proposal or
+an exhausted work budget is never negative NSE evidence.
+
+8. SOURCE AND PREPARED CONTROLS
+
+Source: computational-construction/frontknob_generator_t3.py.
+Tests: computational-construction/test_frontknob_generator_t3.py.
+Four prepared unit controls check exact dyadic rounding,
+a diffusion-only shear update with nonzero affine residual,
+the known small rational sector, and work exhaustion.
+No code, test, or certificate has been executed.
+The small rational sector does not establish regularity
+of any integer sector. The actual broad sector cover,
+explicit tube sizes and convergence costs may still be
+astronomical. No measured speedup or feasible all-sector
+algorithm is asserted.
+
+The existing code has two separate completeness contracts:
+ADAPTIVE_TUBE_V1 is a finite CHECKER, while the generator
+can construct candidates and optionally use its existing
+exhaustive search as a logically complete fallback. The
+new generator does not alter the previous machine variant
+or its proof-theoretic target.
+
+Next mathematical target: replace the crude mild error
+amplification by a sharper signed dissipative relative
+energy inequality, and derive independently verifiable
+energy-tube updates and a compressed spatial covering.
+That is an additional checker variant, not a silent
+weakening of the old checker. Preserve full residuals.
+
+Workflow and evidence: frozen MMSM_ALL_DIMENSIONS_BOTH_DOMAINS
+goal unchanged; provider observation
+randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+NOTE-0051 unchanged. Source preparation and static review only.
+No local Lean/Lake/kernel run, explicit hashing, Python/test
+execution, new worker assignment/request, CI polling,
+native work pass, final certification, database admission
+or theorem-binary publication. The historical worker-07
+request has not been inspected or extended.
+
+END ADAPTIVE GENERATOR V1 B-TIER DERIVATION
