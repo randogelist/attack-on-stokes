@@ -82,10 +82,12 @@ Four challengers reuse literal existing project predicates:
 - Twin Prime Conjecture: `AttackOnTPC.TwinPrimeConjecture`
 - Strong Goldbach: `GoldbachConjecture.FiniteCore.StrongGoldbach`
 
-Dickson and full Hardy--Littlewood are proposition slots in this first package.
-Their literal all-affine/all-finite-shift arithmetic definitions should be the
-next refinement; they are not silently identified with the existing pair-only
-scaffolds.
+Dickson and full fixed-shift Hardy--Littlewood are now literal arithmetic
+predicates in `MasterPackage.ChallengerDefinitions`. Dickson quantifies over
+finite admissible positive-slope affine systems; Hardy--Littlewood is the
+normalized von-Mangoldt correlation limit with the explicit Euler-product
+singular series. The stronger quantitative all-affine correlation law is also
+recorded as `AffineHardyLittlewoodConjecture` for use as an internal sector.
 
 ## Capstone
 

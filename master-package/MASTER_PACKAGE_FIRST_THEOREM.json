@@ -1,9 +1,9 @@
 {
-  "schema": "master-package-first-theorem-v1",
+  "schema": "master-package-first-theorem-v2",
   "classification": "B_TIER_SOFT_A_TIERABLE_CANDIDATE_SOURCE_PREPARED_UNVERIFIED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "prepared_from": "84410c00d4c3cb1d025536d55f45c8b4af646e1b",
+  "prepared_from": "9ba8ef776cd7bc0ebea5fb763252032b0741cc10",
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
     "revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
@@ -48,13 +48,12 @@
   "literal_existing_challenger_predicates": [
     "LanglandsAssembly.UNIVERSAL_RH_PLUS",
     "LanglandsAssembly.AHVRPNTSharpCutoff.AHVRPNT_UNCONDITIONAL",
+    "MasterPackage.ChallengerDefinitions.FiniteAffineSystem.DicksonConjecture",
+    "MasterPackage.ChallengerDefinitions.ShiftPattern.HardyLittlewoodFixedShiftConjecture",
     "AttackOnTPC.TwinPrimeConjecture",
     "GoldbachConjecture.FiniteCore.StrongGoldbach"
   ],
-  "pending_literalization": [
-    "full Dickson challenger",
-    "full finite-shift Hardy-Littlewood challenger"
-  ],
+  "pending_literalization": [],
   "evidence_boundary": {
     "assistant_local_lean_used": false,
     "native_work_check": "NOT_RUN",
@@ -62,5 +61,6 @@
     "database_admission": "NONE",
     "published_binary": "NONE",
     "challenger_proved_unconditionally": false
-  }
+  },
+  "internal_quantitative_affine_sector": "MasterPackage.ChallengerDefinitions.FiniteAffineSystem.AffineHardyLittlewoodConjecture"
 }

@@ -3,6 +3,7 @@ import LanglandsAssembly.AHVRPNTSharpCutoffClosure
 import LanglandsAssembly.UniversalGrandRHBridge
 import AttackOnTPC.ArithmeticCore
 import GoldbachConjecture.FiniteCore
+import MasterPackage.Challengers
 
 set_option autoImplicit false
 noncomputable section
@@ -214,14 +215,11 @@ structure SpecialisationWorkInputs
   WX_REFLECTION_TO_GOLDBACH_REFLECTION :
     S.reflection → S.goldbachReflection
 
-/--
-The two challenger slots not yet literalized by an existing project predicate.
-TPC, Strong Goldbach, Universal RH, and sharp AHVRPNT below reuse existing
-project declarations exactly.
+/-!
+The challenger layer reuses literal project predicates for Universal RH,
+sharp AHVRPNT, TPC, and Strong Goldbach, and literal arithmetic definitions
+from `MasterPackage.ChallengerDefinitions` for Dickson and Hardy--Littlewood.
 -/
-structure ChallengerStatements where
-  dickson : Prop
-  hardyLittlewood : Prop
 
 abbrev CHALLENGER_UNIVERSAL_RH
     (U : UniversalCompletedLFamily) : Prop :=
@@ -230,11 +228,11 @@ abbrev CHALLENGER_UNIVERSAL_RH
 abbrev CHALLENGER_AHVRPNT : Prop :=
   AHVRPNTSharpCutoff.AHVRPNT_UNCONDITIONAL
 
-abbrev CHALLENGER_DICKSON (C : ChallengerStatements) : Prop :=
-  C.dickson
+abbrev CHALLENGER_DICKSON : Prop :=
+  ChallengerDefinitions.FiniteAffineSystem.DicksonConjecture
 
-abbrev CHALLENGER_HARDY_LITTLEWOOD (C : ChallengerStatements) : Prop :=
-  C.hardyLittlewood
+abbrev CHALLENGER_HARDY_LITTLEWOOD : Prop :=
+  ChallengerDefinitions.ShiftPattern.HardyLittlewoodFixedShiftConjecture
 
 abbrev CHALLENGER_TWIN_PRIME : Prop :=
   AttackOnTPC.TwinPrimeConjecture
@@ -244,26 +242,26 @@ abbrev CHALLENGER_STRONG_GOLDBACH : Prop :=
 
 /-- The externally named challenge bundle. -/
 def CHALLENGERS
-    (U : UniversalCompletedLFamily) (C : ChallengerStatements) : Prop :=
+    (U : UniversalCompletedLFamily) : Prop :=
   CHALLENGER_UNIVERSAL_RH U ∧
   CHALLENGER_AHVRPNT ∧
-  CHALLENGER_DICKSON C ∧
-  CHALLENGER_HARDY_LITTLEWOOD C ∧
+  CHALLENGER_DICKSON ∧
+  CHALLENGER_HARDY_LITTLEWOOD ∧
   CHALLENGER_TWIN_PRIME ∧
   CHALLENGER_STRONG_GOLDBACH
 
 /-- Explicit unresolved bridges from internal sectors to named challengers. -/
 structure ChallengerWorkInputs
     (U : UniversalCompletedLFamily)
-    (S : Specialisations) (C : ChallengerStatements) : Prop where
+    (S : Specialisations) : Prop where
   WX_ZERO_LINE_TO_UNIVERSAL_RH :
     S.zeroLine → CHALLENGER_UNIVERSAL_RH U
   WX_ONE_POINT_TO_AHVRPNT :
     S.onePoint → CHALLENGER_AHVRPNT
   WX_AFFINE_TO_DICKSON :
-    S.affine → CHALLENGER_DICKSON C
+    S.affine → CHALLENGER_DICKSON
   WX_FIXED_SHIFT_TO_HARDY_LITTLEWOOD :
-    S.fixedShift → CHALLENGER_HARDY_LITTLEWOOD C
+    S.fixedShift → CHALLENGER_HARDY_LITTLEWOOD
   WX_TWIN_PAIR_TO_TPC :
     S.twinPair → CHALLENGER_TWIN_PRIME
   WX_GOLDBACH_REFLECTION_TO_STRONG_GOLDBACH :
@@ -287,13 +285,13 @@ master identity holds and all six challengers follow.
 -/
 theorem MASTER_PACKAGE_DEFEATS_CHALLENGERS
     (U : UniversalCompletedLFamily)
-    (F : Formulations) (S : Specialisations) (C : ChallengerStatements)
+    (F : Formulations) (S : Specialisations)
     (A : MasterEquivalenceAtlas F)
     (Wmaster : MasterCorrelationWorkInput F)
     (Wspec : SpecialisationWorkInputs F S)
-    (Wchallenger : ChallengerWorkInputs U S C)
+    (Wchallenger : ChallengerWorkInputs U S)
     (AX : AXInputs) :
-    MASTER_PACKAGE F ∧ CHALLENGERS U C := by
+    MASTER_PACKAGE F ∧ CHALLENGERS U := by
   have hahvr : F.ahvr := Wmaster.WX_AX_TO_MASTER_AHVR AX
   have hmaster : MASTER_PACKAGE F :=
     MASTER_PACKAGE_OF_AHVR F A hahvr
@@ -321,9 +319,9 @@ theorem MASTER_PACKAGE_DEFEATS_CHALLENGERS
     Wchallenger.WX_ZERO_LINE_TO_UNIVERSAL_RH hzero
   have hAHVRPNT : CHALLENGER_AHVRPNT :=
     Wchallenger.WX_ONE_POINT_TO_AHVRPNT hone
-  have hDickson : CHALLENGER_DICKSON C :=
+  have hDickson : CHALLENGER_DICKSON :=
     Wchallenger.WX_AFFINE_TO_DICKSON haffine
-  have hHardyLittlewood : CHALLENGER_HARDY_LITTLEWOOD C :=
+  have hHardyLittlewood : CHALLENGER_HARDY_LITTLEWOOD :=
     Wchallenger.WX_FIXED_SHIFT_TO_HARDY_LITTLEWOOD hfixed
   have hTPC : CHALLENGER_TWIN_PRIME :=
     Wchallenger.WX_TWIN_PAIR_TO_TPC htwin
@@ -340,14 +338,14 @@ No target challenger is inserted into the AX bundle.
 -/
 theorem REGISTERED_AX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
     (U : UniversalCompletedLFamily)
-    (F : Formulations) (S : Specialisations) (C : ChallengerStatements)
+    (F : Formulations) (S : Specialisations)
     (A : MasterEquivalenceAtlas F)
     (Wmaster : MasterCorrelationWorkInput F)
     (Wspec : SpecialisationWorkInputs F S)
-    (Wchallenger : ChallengerWorkInputs U S C) :
-    MASTER_PACKAGE F ∧ CHALLENGERS U C :=
+    (Wchallenger : ChallengerWorkInputs U S) :
+    MASTER_PACKAGE F ∧ CHALLENGERS U :=
   MASTER_PACKAGE_DEFEATS_CHALLENGERS
-    U F S C A Wmaster Wspec Wchallenger REGISTERED_AX_INPUTS
+    U F S A Wmaster Wspec Wchallenger REGISTERED_AX_INPUTS
 
 #print axioms MasterPackage.REGISTERED_AX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
 
