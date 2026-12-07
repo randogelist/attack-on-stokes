@@ -57,7 +57,9 @@
     "target": "+AttackOnHardyLittlewood:leanArts",
     "worker": "leaner-e-02",
     "scheduler_commit": "79e9b16b08b562281a24b78dfc9957c53d427fbd",
-    "state": "SUBMITTED_TERMINAL_RESULT_NOT_YET_RECORDED"
+    "workflow_run": 47875886915,
+    "state": "QUEUED",
+    "terminal_result_recorded": false
   },
   "naming_convention": {
     "AX": "accepted A-Tier axiom input",
