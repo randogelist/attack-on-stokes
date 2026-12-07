@@ -1,4 +1,4 @@
-import AttackOnHardyLittlewood.ConditionalClosure
+import AttackOnHardyLittlewood.ChebyshevReducedClosure
 
 /-!
 # Closed prebuild model for the fixed-gap Hardy--Littlewood spine
@@ -72,6 +72,31 @@ theorem pairPrebuildBridgeWorkInputs :
     pairPrebuildSpine.curvatureEquivalence
   WX_RAMANUJAN_GRAM_EQUIVALENCE := pairPrebuildSpine.ramanujanEquivalence
 
+/-- Closed four-component remainder after the finite Chebyshev theorems. -/
+def pairPrebuildChebyshevRemainingWork :
+    ChebyshevCurvatureRemainingWork pairPrebuildStatements where
+  WX_CHEBYSHEV_COEFFICIENT_DOMAIN_LIFT := True
+  WX_CONTINUOUS_CHEBYSHEV_ENERGY_REPRESENTATION := True
+  WX_CHEBYSHEV_CUTOFF_ALIGNMENT := True
+  WX_CHEBYSHEV_ASYMPTOTIC_TRANSFER := True
+  hWX_CHEBYSHEV_COEFFICIENT_DOMAIN_LIFT := True.intro
+  hWX_CONTINUOUS_CHEBYSHEV_ENERGY_REPRESENTATION := True.intro
+  hWX_CHEBYSHEV_CUTOFF_ALIGNMENT := True.intro
+  hWX_CHEBYSHEV_ASYMPTOTIC_TRANSFER := True.intro
+  assemble := by
+    intro _ _ _ _
+    constructor <;> intro _ <;> trivial
+
+/-- Closed bridge inputs using only the remaining Chebyshev work package. -/
+def pairPrebuildReducedBridgeWorkInputs :
+    PairBridgeReducedWorkInputs pairPrebuildStatements where
+  WX_LOGDERIV_TO_WEIGHTED := pairPrebuildSpine.logDerivativeReceiver
+  WX_WEIGHTED_PRIME_PAIR := pairPrebuildSpine.weightedPrimePair
+  WX_TOEPLITZ_EQUIVALENCE := pairPrebuildSpine.toeplitzEquivalence
+  WX_BANDLIMITED_EQUIVALENCE := pairPrebuildSpine.bandLimitedEquivalence
+  WX_CHEBYSHEV_REMAINING := pairPrebuildChebyshevRemainingWork
+  WX_RAMANUJAN_GRAM_EQUIVALENCE := pairPrebuildSpine.ramanujanEquivalence
+
 /-- Closed named inputs, including `WX_PAIR_BRIDGE_SPINE`. -/
 theorem pairPrebuildConditionalClosureInputs :
     PairConditionalClosureInputs pairPrebuildStatements where
@@ -102,6 +127,13 @@ def pairPrebuildFullyDecomposedClosureInputs :
   AX_RH := True.intro
   WX_PAIR_LOGDERIV_COMPONENTS := pairPrebuildComponents
   WX_PAIR_BRIDGE_COMPONENTS := pairPrebuildBridgeWorkInputs
+
+/-- Closed inputs for the Chebyshev-reduced conditional front door. -/
+def pairPrebuildChebyshevReducedClosureInputs :
+    PairChebyshevReducedClosureInputs pairPrebuildStatements where
+  AX_RH := True.intro
+  WX_PAIR_LOGDERIV_COMPONENTS := pairPrebuildComponents
+  WX_PAIR_BRIDGE_REDUCED_COMPONENTS := pairPrebuildReducedBridgeWorkInputs
 
 /-- Closed `AX_AHVRPNT`/`WX_TWO_POINT_INPUT` interface. -/
 def pairPrebuildAHVRInterface : AHVRPairInterface pairPrebuildStatements where
@@ -137,6 +169,12 @@ theorem PAIR_PREBUILD_FULLY_DECOMPOSED_CONDITIONAL_FORMAL_CLOSURE :
     PairStatements.AllPrimePairs pairPrebuildStatements :=
   HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FULLY_DECOMPOSED
     pairPrebuildStatements pairPrebuildFullyDecomposedClosureInputs
+
+/-- The closure with finite Chebyshev algebra removed from WX is instantiated. -/
+theorem PAIR_PREBUILD_CHEBYSHEV_REDUCED_CONDITIONAL_FORMAL_CLOSURE :
+    PairStatements.AllPrimePairs pairPrebuildStatements :=
+  HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_CHEBYSHEV_REDUCED
+    pairPrebuildStatements pairPrebuildChebyshevReducedClosureInputs
 
 /-- Canonical AX/WX direct receiver is fully instantiated. -/
 theorem PAIR_PREBUILD_AX_WX_DIRECT_RECEIVER :
