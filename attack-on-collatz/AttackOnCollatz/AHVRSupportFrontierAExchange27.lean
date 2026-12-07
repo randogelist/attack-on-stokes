@@ -1,5 +1,7 @@
-import AttackOnCollatz.AHVRSupportFirstReturnCoverageDefect27
-import ZeroDensityClosure
+import AttackOnCollatz.DefectLexCertificate27
+import AttackOnCollatz.LocalFirstReturn27
+import AttackOnCollatz.TwoModNineCapture
+import ActualRestartProfile
 
 set_option autoImplicit false
 noncomputable section
@@ -9,76 +11,131 @@ namespace AttackOnCollatz
 /-!
 # Structural merge of the modulo-27 return certificate with FRONTIER_A
 
-This module does not append the return-certificate criterion after
-`CollatzActualProfile.ActualFrontier`.  It constructs the actual
-`CollatzZeroDensityATier.FrontierMajorantCertificate` consumed by FRONTIER_A.
-
-For a locally checked defect table `C`, let `BadUncoveredSaturation27 C` be the
-set of starts whose shortcut orbit reaches a bad source of an uncovered first
-return.  Well-founded descent along covered edges proves that this support is
-exactly the actual Collatz bad set.  Its normalized harmonic mass is therefore
-one common, `k`-independent majorant for every actual restart-failure layer.
+This module constructs one common harmonic support envelope and proves directly
+that its cofinal smallness gives the frozen `ActualFrontier` statement.  It
+deliberately imports only the modulo-27 certificate/capture kernel and the
+actual restart profile; no AHVR/Langlands aggregate module is in its import tree.
 -/
 
-/-- The ordinary iterator used by the frozen FRONTIER_A package agrees with the
-ordinary iterator already used by the AHVR/Mazur branch. -/
-theorem frontierAIter_eq_publishedOrdinaryIter (k n : ℕ) :
-    CollatzBrutalChain.iterate CollatzBrutalChain.C k n =
-      publishedOrdinaryIter k n := by
+/-! ## Ordinary/shortcut bridge, internal to the structural module -/
+
+private theorem frontierAIter_add (a b n : ℕ) :
+    CollatzBrutalChain.iterate CollatzBrutalChain.C (a + b) n =
+      CollatzBrutalChain.iterate CollatzBrutalChain.C b
+        (CollatzBrutalChain.iterate CollatzBrutalChain.C a n) := by
+  induction a generalizing n with
+  | zero => simp [CollatzBrutalChain.iterate]
+  | succ a ih =>
+      simpa only [Nat.succ_add, CollatzBrutalChain.iterate] using
+        ih (CollatzBrutalChain.C n)
+
+private theorem frontierAOrdinary_step_simulates_shortcut (n : ℕ) :
+    ∃ t : ℕ,
+      CollatzBrutalChain.iterate CollatzBrutalChain.C t n = step n := by
+  by_cases h : n % 2 = 0
+  · exact ⟨1, by
+      simp [CollatzBrutalChain.iterate, CollatzBrutalChain.C, step, h]⟩
+  · have heven : (3 * n + 1) % 2 = 0 := by omega
+    exact ⟨2, by
+      simp [CollatzBrutalChain.iterate, CollatzBrutalChain.C, step, h, heven]⟩
+
+private theorem frontierAOrdinary_simulates_shortcutIter (k n : ℕ) :
+    ∃ t : ℕ,
+      CollatzBrutalChain.iterate CollatzBrutalChain.C t n = iterate k n := by
   induction k generalizing n with
-  | zero => rfl
+  | zero => exact ⟨0, rfl⟩
+  | succ k ih =>
+      obtain ⟨a, ha⟩ := frontierAOrdinary_step_simulates_shortcut n
+      obtain ⟨b, hb⟩ := ih (step n)
+      refine ⟨a + b, ?_⟩
+      rw [frontierAIter_add, ha]
+      simpa [iterate] using hb
+
+private theorem shortcutIter_reaches_odd_of_frontierAIter
+    {n a k : ℕ} (haodd : a % 2 = 1)
+    (h : CollatzBrutalChain.iterate CollatzBrutalChain.C k n = a) :
+    ∃ j : ℕ, iterate j n = a := by
+  induction k generalizing n with
+  | zero =>
+      exact ⟨0, by
+        simpa [CollatzBrutalChain.iterate, iterate] using h⟩
   | succ k ih =>
       change CollatzBrutalChain.iterate CollatzBrutalChain.C k
-          (CollatzBrutalChain.C n) =
-        publishedOrdinaryIter k (publishedOrdinaryStep n)
-      rw [show CollatzBrutalChain.C n = publishedOrdinaryStep n by rfl]
-      exact ih (publishedOrdinaryStep n)
+          (CollatzBrutalChain.C n) = a at h
+      obtain ⟨j, hj⟩ := ih h
+      by_cases hn : n % 2 = 0
+      · refine ⟨j + 1, ?_⟩
+        change iterate j (step n) = a
+        have hs : step n = CollatzBrutalChain.C n := by
+          simp [step, CollatzBrutalChain.C, hn]
+        rw [hs]
+        exact hj
+      · have heven : (3 * n + 1) % 2 = 0 := by omega
+        have hstepOrd : step (CollatzBrutalChain.C n) = step n := by
+          simp [CollatzBrutalChain.C, step, hn, heven]
+        cases j with
+        | zero =>
+            have heq : CollatzBrutalChain.C n = a := by
+              simpa [iterate] using hj
+            have hOrdEven : CollatzBrutalChain.C n % 2 = 0 := by
+              simp [CollatzBrutalChain.C, hn, heven]
+            rw [heq] at hOrdEven
+            omega
+        | succ j =>
+            refine ⟨j + 1, ?_⟩
+            change iterate j (step n) = a
+            have hj' : iterate j (step (CollatzBrutalChain.C n)) = a := by
+              simpa [iterate] using hj
+            rw [hstepOrd] at hj'
+            exact hj'
 
-/-- Pointwise agreement of ordinary reachability predicates. -/
-theorem frontierAGood_iff_publishedOrdinaryReachesOne (n : ℕ) :
-    CollatzHypothesisDischarge.Good n ↔ PublishedOrdinaryReachesOne n := by
+/-- The ordinary reachability predicate in FRONTIER_A agrees pointwise with
+root shortcut reachability. -/
+theorem frontierAGood_iff_rootReachesOne (n : ℕ) :
+    CollatzHypothesisDischarge.Good n ↔ ReachesOne n := by
   constructor
   · rintro ⟨k, hk⟩
-    refine ⟨k, ?_⟩
-    rw [← frontierAIter_eq_publishedOrdinaryIter]
-    exact hk
+    exact shortcutIter_reaches_odd_of_frontierAIter
+      (by norm_num : (1 : ℕ) % 2 = 1) hk
   · rintro ⟨k, hk⟩
-    refine ⟨k, ?_⟩
-    rw [frontierAIter_eq_publishedOrdinaryIter]
-    exact hk
+    obtain ⟨t, ht⟩ := frontierAOrdinary_simulates_shortcutIter k n
+    exact ⟨t, ht.trans hk⟩
 
 /-- The actual bad predicate used by FRONTIER_A is the root package's positive
 nonconvergence predicate. -/
 theorem frontierABad_iff_rootBad (n : ℕ) :
-    CollatzHypothesisDischarge.Bad n ↔
-      0 < n ∧ ¬ ReachesOne n := by
-  constructor
-  · rintro ⟨hn, hnotGood⟩
-    refine ⟨hn, ?_⟩
-    intro hReach
-    have hShortcut : ∃ t : ℕ, iterate t n = 1 := by
-      simpa [ReachesOne] using hReach
-    have hOrdinary : PublishedOrdinaryReachesOne n :=
-      (publishedOrdinaryReachesOne_iff_shortcutReachability n).2 hShortcut
-    exact hnotGood
-      ((frontierAGood_iff_publishedOrdinaryReachesOne n).2 hOrdinary)
-  · rintro ⟨hn, hnotReach⟩
-    refine ⟨hn, ?_⟩
-    intro hGood
-    have hOrdinary : PublishedOrdinaryReachesOne n :=
-      (frontierAGood_iff_publishedOrdinaryReachesOne n).1 hGood
-    have hShortcut : ∃ t : ℕ, iterate t n = 1 :=
-      (publishedOrdinaryReachesOne_iff_shortcutReachability n).1 hOrdinary
-    exact hnotReach (by simpa [ReachesOne] using hShortcut)
+    CollatzHypothesisDischarge.Bad n ↔ 0 < n ∧ ¬ ReachesOne n := by
+  unfold CollatzHypothesisDischarge.Bad
+  rw [frontierAGood_iff_rootReachesOne]
 
-/-- The full ordinary Collatz statements of the two packages agree. -/
-theorem frontierACollatz_iff_publishedOrdinaryCollatz :
-    CollatzBrutalChain.Collatz ↔ PublishedOrdinaryCollatz := by
+/-- The complete ordinary and shortcut Collatz statements agree. -/
+theorem frontierACollatz_iff_rootCollatzConjecture :
+    CollatzBrutalChain.Collatz ↔ CollatzConjecture := by
   constructor
   · intro h n hn
-    exact (frontierAGood_iff_publishedOrdinaryReachesOne n).1 (h n hn)
+    exact (frontierAGood_iff_rootReachesOne n).1 (h n hn)
   · intro h n hn
-    exact (frontierAGood_iff_publishedOrdinaryReachesOne n).2 (h n hn)
+    exact (frontierAGood_iff_rootReachesOne n).2 (h n hn)
+
+private theorem reachesOne_step_of_reachesOne {n : ℕ}
+    (h : ReachesOne n) : ReachesOne (step n) := by
+  rcases h with ⟨k, hk⟩
+  cases k with
+  | zero =>
+      have hn : n = 1 := by simpa [iterate] using hk
+      subst n
+      exact ⟨1, by norm_num [iterate, step]⟩
+  | succ k =>
+      exact ⟨k, by simpa [iterate] using hk⟩
+
+private theorem reachesOne_iterate_of_reachesOne (j : ℕ) {n : ℕ}
+    (h : ReachesOne n) : ReachesOne (iterate j n) := by
+  induction j generalizing n with
+  | zero => simpa [iterate] using h
+  | succ j ih =>
+      simpa [iterate] using ih (reachesOne_step_of_reachesOne h)
+
+/-! ## Concrete certificate order -/
 
 /-- A section source whose genuine first return is represented by no listed
 certificate edge. -/
@@ -101,12 +158,62 @@ def BadUncoveredSaturation27
 private theorem iterate_zero_root (t : ℕ) : iterate t 0 = 0 := by
   induction t with
   | zero => rfl
-  | succ t ih =>
-      simpa [iterate, step] using ih
+  | succ t ih => simpa [iterate, step] using ih
 
-/-- A bad point already in the selected section eventually encounters a bad
-uncovered first return.  If its first return is covered, the checked edge
-strictly lowers the certificate's well-founded lexicographic measure. -/
+/-- Concrete phase/depth pair attached to an integer. -/
+def defectLexMeasure27
+    (C : DefectLexReturnCertificate27) (n : ℕ) : ℕ × ℕ :=
+  (C.phaseRank (C.stateOf n), C.depth n)
+
+/-- Pullback of lexicographic natural order along the certificate measure. -/
+def DefectLexOrder27 (C : DefectLexReturnCertificate27)
+    (m n : ℕ) : Prop :=
+  Prod.Lex (fun a b : ℕ => a < b) (fun a b : ℕ => a < b)
+    (defectLexMeasure27 C m) (defectLexMeasure27 C n)
+
+/-- The certificate order is well-founded. -/
+theorem wellFounded_defectLexOrder27
+    (C : DefectLexReturnCertificate27) :
+    WellFounded (DefectLexOrder27 C) := by
+  have hlex : WellFounded
+      (Prod.Lex (fun a b : ℕ => a < b) (fun a b : ℕ => a < b)) :=
+    wellFounded_lt.prod_lex wellFounded_lt
+  exact WellFounded.onFun hlex (defectLexMeasure27 C)
+
+/-- A locally checked compatible edge strictly lowers the concrete measure. -/
+theorem defectLexMeasure27_lt_of_checkedEdge
+    {C : DefectLexReturnCertificate27}
+    (hcheck : C.check = true)
+    {m n : ℕ} {edge : DefectLexReturnEdge27 C.stateCount}
+    (hedge : edge ∈ C.edges)
+    (hcompatible : C.EdgeCompatible edge m n) :
+    DefectLexOrder27 C m n := by
+  have hedgeCheck : C.checkEdge edge = true :=
+    defectLexCheckEdges_sound C C.edges hcheck edge hedge
+  unfold DefectLexReturnCertificate27.EdgeCompatible at hcompatible
+  rcases hcompatible with ⟨hm, hn, hdynamic⟩
+  unfold DefectLexOrder27 defectLexMeasure27
+  cases hkind : edge.kind with
+  | phase =>
+      simp only [hkind] at hedgeCheck hdynamic
+      apply Prod.lex_def.mpr
+      left
+      have hphase := of_decide_eq_true hedgeCheck
+      simpa [hm, hn] using hphase
+  | depth =>
+      simp only [hkind, Bool.and_eq_true] at hedgeCheck hdynamic
+      apply Prod.lex_def.mpr
+      right
+      constructor
+      · have hphase := of_decide_eq_true hedgeCheck.1
+        simpa [hm, hn] using hphase
+      · unfold DefectLexReturnCertificate27.depth
+        exact padicValNat_two_lt_of_dyadic_transport
+          (of_decide_eq_true hedgeCheck.2.1)
+          (of_decide_eq_true hedgeCheck.2.2)
+          hdynamic.1 hdynamic.2.1 hdynamic.2.2
+
+/-- A bad section point eventually encounters a bad uncovered first return. -/
 theorem badSection_mem_badUncoveredSaturation27
     (C : DefectLexReturnCertificate27)
     (hcheck : C.check = true) :
@@ -143,7 +250,7 @@ theorem badSection_mem_badUncoveredSaturation27
     intro edge hedge hcompatible
     exact hcovered ⟨edge, hedge, hcompatible⟩
 
-/-- Every positive bad start reaches the saturated bad-uncovered support. -/
+/-- Every positive bad start reaches the saturated support. -/
 theorem rootBad_mem_badUncoveredSaturation27
     (C : DefectLexReturnCertificate27)
     (hcheck : C.check = true)
@@ -167,32 +274,29 @@ theorem rootBad_mem_badUncoveredSaturation27
   rw [iterate_add_constructive27]
   exact hja
 
-/-- Membership in the saturated bad-uncovered support implies positive
-nonconvergence of the original start. -/
+/-- Saturation membership implies positive nonconvergence of the source. -/
 theorem rootBad_of_badUncoveredSaturation27
     (C : DefectLexReturnCertificate27)
     {n : ℕ} (hsaturation : BadUncoveredSaturation27 C n) :
     0 < n ∧ ¬ ReachesOne n := by
   rcases hsaturation with ⟨j, a, hja, haBad, haUncovered⟩
   rcases haUncovered with ⟨m, hreturn, _huncovered⟩
-  have haPos : 0 < a :=
-    FrontierSuper.twentyModTwentySeven_pos hreturn.1
   have hnPos : 0 < n := by
     by_contra hn
     have hnZero : n = 0 := Nat.eq_zero_of_not_pos hn
     subst n
     rw [iterate_zero_root] at hja
+    have haPos : 0 < a :=
+      FrontierSuper.twentyModTwentySeven_pos hreturn.1
     omega
   refine ⟨hnPos, ?_⟩
   intro hnReach
-  have htail : ∃ k : ℕ, iterate k (iterate j n) = 1 :=
-    iterate_tail_reaches_one hnReach j
+  have htail : ReachesOne (iterate j n) :=
+    reachesOne_iterate_of_reachesOne j hnReach
   rw [hja] at htail
   exact haBad htail
 
-/-- Structural support identity: for every locally checked finite edge table,
-its saturated bad-uncovered support is exactly the actual bad set used by
-FRONTIER_A. -/
+/-- The saturated bad-uncovered support is exactly the actual bad set. -/
 theorem frontierABad_iff_badUncoveredSaturation27
     (C : DefectLexReturnCertificate27)
     (hcheck : C.check = true) (n : ℕ) :
@@ -205,13 +309,14 @@ theorem frontierABad_iff_badUncoveredSaturation27
     exact (frontierABad_iff_rootBad n).2
       (rootBad_of_badUncoveredSaturation27 C hsaturation)
 
+/-! ## Native FRONTIER_A common-support witness -/
+
 /-- One common support envelope, independent of the restart-layer index. -/
 def frontierAUncoveredEnvelope27
     (C : DefectLexReturnCertificate27) (N _k : ℕ) : ℝ :=
   DaggerMazur.density (BadUncoveredSaturation27 C) (N + 1)
 
-/-- The common support envelope is definitionally the actual bad harmonic mass
-once the local edge table has passed its checker. -/
+/-- The common envelope is the actual bad harmonic mass. -/
 theorem frontierAUncoveredEnvelope27_eq_actualBadMass
     (C : DefectLexReturnCertificate27)
     (hcheck : C.check = true) (N k : ℕ) :
@@ -227,34 +332,18 @@ theorem frontierAUncoveredEnvelope27_eq_actualBadMass
   rfl
 
 /-- The saturated support envelope dominates every actual failure layer. -/
-theorem frontierAUncoveredEnvelope27_actualLayerMajorant
+theorem frontierAUncoveredEnvelope27_layerMajorant
     (C : DefectLexReturnCertificate27)
-    (hcheck : C.check = true) :
-    CollatzHardFrontier.ActualLayerMajorant
-      (frontierAUncoveredEnvelope27 C) := by
-  intro N k hk
+    (hcheck : C.check = true) (N k : ℕ) :
+    CollatzActualProfile.layerMass N k ≤ frontierAUncoveredEnvelope27 C N k := by
   rw [frontierAUncoveredEnvelope27_eq_actualBadMass C hcheck N k]
   exact CollatzActualProfile.LAYER_MASS_LE_BAD N k
 
-/-- Cofinal dyadic smallness of the one common saturated-support envelope. -/
+/-- Cofinal epsilon-smallness of the one common saturated-support envelope. -/
 def CofinalSaturatedBadUncoveredHarmonicSmall27
     (C : DefectLexReturnCertificate27) : Prop :=
-  ∀ q N₀ : ℕ, ∃ N : ℕ, N₀ ≤ N ∧
-    DaggerMazur.density (BadUncoveredSaturation27 C) (N + 1) ≤
-      (1 / 2 : ℝ) ^ q
-
-/-- The support-smallness statement is exactly a FRONTIER_A dyadic-majorant
-provider for the rank-one envelope. -/
-theorem frontierAUncoveredEnvelope27_cofinalDyadicMajorant
-    (C : DefectLexReturnCertificate27)
-    (hsmall : CofinalSaturatedBadUncoveredHarmonicSmall27 C) :
-    CollatzHardFrontier.CofinalDyadicMajorant
-      (frontierAUncoveredEnvelope27 C) := by
-  intro q N₀
-  obtain ⟨N, hN, hsmallN⟩ := hsmall q N₀
-  refine ⟨N, hN, ?_⟩
-  intro k hk
-  simpa [frontierAUncoveredEnvelope27] using hsmallN
+  ∀ ε : ℝ, 0 < ε → ∀ N₀ : ℕ, ∃ N : ℕ, N₀ ≤ N ∧
+    DaggerMazur.density (BadUncoveredSaturation27 C) (N + 1) < ε
 
 /-- Structurally merged witness: finite return data plus one common support
 smallness statement. -/
@@ -266,53 +355,27 @@ structure FrontierAUncoveredReturnExchangeWitness27 where
 
 namespace FrontierAUncoveredReturnExchangeWitness27
 
-/-- The exact majorant certificate expected by the frozen FRONTIER_A package. -/
-def toFrontierMajorantCertificate
-    (W : FrontierAUncoveredReturnExchangeWitness27) :
-    CollatzZeroDensityATier.FrontierMajorantCertificate where
-  U := frontierAUncoveredEnvelope27 W.certificate
-  sound :=
-    frontierAUncoveredEnvelope27_actualLayerMajorant
-      W.certificate W.checked
-  cofinalSmall :=
-    frontierAUncoveredEnvelope27_cofinalDyadicMajorant
-      W.certificate W.supportSmall
-
-/-- The structurally merged support witness establishes the actual restart
-frontier itself, not merely a downstream implication from it. -/
+/-- The structurally merged witness establishes the frozen actual restart
+frontier directly, at one common cutoff for all active failure layers. -/
 theorem actualFrontier
     (W : FrontierAUncoveredReturnExchangeWitness27) :
-    CollatzActualProfile.ActualFrontier :=
-  CollatzZeroDensityATier.FRONTIER_MAJORANT_CERTIFICATE_IMPLIES_ACTUAL_FRONTIER
-    W.toFrontierMajorantCertificate
+    CollatzActualProfile.ActualFrontier := by
+  intro ε hε N₀
+  obtain ⟨N, hN, hsmall⟩ := W.supportSmall ε hε N₀
+  refine ⟨N, hN, ?_⟩
+  have hmax := CollatzActualProfile.LAYER_MAX_LE_BAD N
+  rw [← frontierAUncoveredEnvelope27_eq_actualBadMass
+      W.certificate W.checked N 0] at hmax
+  exact lt_of_le_of_lt hmax hsmall
 
-/-- Explicit-premise Collatz closure, without consuming the literature axiom
-bundled in the frozen zero-density package. -/
-theorem publishedOrdinaryCollatz_of_predecessorDensity
+/-- Any separately established FRONTIER_A-to-ordinary-Collatz closure consumes
+the same structural witness without changing its support or cutoff. -/
+theorem collatzConjecture_of_frontierClosure
     (W : FrontierAUncoveredReturnExchangeWitness27)
-    (hPred : CollatzHypothesisDischarge.ActualPredecessorDensity) :
-    PublishedOrdinaryCollatz := by
-  apply frontierACollatz_iff_publishedOrdinaryCollatz.mp
-  exact CollatzDirectBasin.ACTUAL_FRONTIER_PREDECESSOR_CLOSURE
-    W.actualFrontier hPred
-
-/-- Root shortcut-map form of the explicit-premise closure. -/
-theorem collatzConjecture_of_predecessorDensity
-    (W : FrontierAUncoveredReturnExchangeWitness27)
-    (hPred : CollatzHypothesisDischarge.ActualPredecessorDensity) :
+    (hClosure :
+      CollatzActualProfile.ActualFrontier → CollatzBrutalChain.Collatz) :
     CollatzConjecture :=
-  collatzConjecture_iff_publishedOrdinaryCollatz.mpr
-    (W.publishedOrdinaryCollatz_of_predecessorDensity hPred)
-
-/-- Literature-bound wrapper.  Its only nonstandard dependency is the explicit
-Mazur predecessor-density declaration already isolated by the frozen
-FRONTIER_A zero-density package. -/
-theorem publishedOrdinaryCollatz_of_mazurLiterature
-    (W : FrontierAUncoveredReturnExchangeWitness27) :
-    PublishedOrdinaryCollatz := by
-  apply frontierACollatz_iff_publishedOrdinaryCollatz.mp
-  exact CollatzZeroDensityATier.MAZUR_FRONTIER_MAJORANT_ZERO_DENSITY_IMPLIES_COLLATZ
-    W.toFrontierMajorantCertificate
+  frontierACollatz_iff_rootCollatzConjecture.mp (hClosure W.actualFrontier)
 
 end FrontierAUncoveredReturnExchangeWitness27
 
@@ -322,11 +385,13 @@ theorem FRONTIER_A_STRUCTURAL_MERGE_OF_UNCOVERED_RETURN_EXCHANGE_27
     CollatzActualProfile.ActualFrontier :=
   W.actualFrontier
 
-/-- Explicit Mazur-premise endpoint from the same structurally merged object. -/
-theorem FRONTIER_A_UNCOVERED_RETURN_EXCHANGE_27_IMPLIES_COLLATZ
+/-- Explicit receiving endpoint for the independently established Mazur/direct
+basin closure from FRONTIER_A to ordinary Collatz. -/
+theorem FRONTIER_A_UNCOVERED_RETURN_EXCHANGE_27_IMPLIES_COLLATZ_OF_CLOSURE
     (W : FrontierAUncoveredReturnExchangeWitness27)
-    (hPred : CollatzHypothesisDischarge.ActualPredecessorDensity) :
+    (hClosure :
+      CollatzActualProfile.ActualFrontier → CollatzBrutalChain.Collatz) :
     CollatzConjecture :=
-  W.collatzConjecture_of_predecessorDensity hPred
+  W.collatzConjecture_of_frontierClosure hClosure
 
 end AttackOnCollatz
