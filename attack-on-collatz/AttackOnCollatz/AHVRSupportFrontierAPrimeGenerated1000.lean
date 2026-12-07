@@ -29,8 +29,9 @@ theorem frontierAGeneratedPrimeCoalescenceBatch1000_check :
 /-- Logical validity extracted from the evaluated cutoff-1000 checker. -/
 theorem frontierAGeneratedPrimeCoalescenceBatch1000_valid :
     frontierAGeneratedPrimeCoalescenceBatch1000.Valid :=
-  FrontierARawPrimeCoalescenceBatch27.check_eq_true_iff.mp
-    frontierAGeneratedPrimeCoalescenceBatch1000_check
+  (FrontierARawPrimeCoalescenceBatch27.check_eq_true_iff
+    frontierAGeneratedPrimeCoalescenceBatch1000).1
+      frontierAGeneratedPrimeCoalescenceBatch1000_check
 
 /-- Every prime strictly above two and at most 1000 reaches `2` at the
 checker-supplied bounded-search time. -/
