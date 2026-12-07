@@ -1,0 +1,152 @@
+{
+  "schema": "hardy-littlewood-pair-b-tier-spine-v1",
+  "branch": "main",
+  "target_tier": "B-Tier",
+  "date": "2026-12-07",
+  "root_project_goal_changed": false,
+  "provider_observation": {
+    "repository": "randogelist/workflows-paradise",
+    "revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "pin_adopted": false,
+    "patch_note": "NOTE-0051"
+  },
+  "package": {
+    "directory": "attack-on-hardy-littlewood",
+    "lake_target": "+AttackOnHardyLittlewood:leanArts",
+    "native_status": "PREPARED_NOT_SUBMITTED",
+    "assigned_worker": null
+  },
+  "frozen_subtarget": {
+    "name": "HARDY_LITTLEWOOD_PAIR_ALL_FIXED_EVEN",
+    "weighted": "For every fixed positive even h, sum_{n<=x-h} Lambda(n)Lambda(n+h) = singularSeries(h)*x + o(x)",
+    "prime_only": "For every fixed positive even h, #{p<=x : p+h prime} ~ singularSeries(h)*x/(log x)^2",
+    "uniform_growing_gap_claimed": false,
+    "higher_tuple_claimed": false
+  },
+  "nodes": [
+    {
+      "id": "A0",
+      "name": "FixedEvenGapAndSingularSeries",
+      "classification": "routine_definition",
+      "status": "PAPER_DEFINED"
+    },
+    {
+      "id": "A1",
+      "name": "EulerAndRamanujanLocalFactors",
+      "classification": "classical",
+      "status": "NOT_NATIVE_HERE"
+    },
+    {
+      "id": "A2",
+      "name": "PositiveBandSelectors",
+      "classification": "classical_analytic",
+      "status": "NOT_NATIVE_HERE"
+    },
+    {
+      "id": "A3",
+      "name": "MellinAndContourBridge",
+      "classification": "classical_analytic",
+      "status": "NOT_NATIVE_HERE"
+    },
+    {
+      "id": "F1",
+      "name": "PAIR_LOGDERIV_GRAM_PACKAGE",
+      "classification": "research_frontier",
+      "status": "OPEN",
+      "contains": [
+        "RH_OR_CROSSED_ZERO_CONTROL",
+        "UNIFORM_DIFFERENTIATED_LOGDERIV_PAIR_MEAN",
+        "EXACT_DIAGONAL_AND_SINGULAR_SERIES_MAIN_TERMS",
+        "MOVING_TEST_UNIFORMITY",
+        "SUFFICIENT_MELLIN_ERROR_DECAY"
+      ]
+    },
+    {
+      "id": "B1",
+      "name": "WeightedFixedGapReceiver",
+      "classification": "conditional_bridge",
+      "status": "ABSTRACT_LEAN_RECEIVER_PREPARED"
+    },
+    {
+      "id": "B2",
+      "name": "UnsmoothingAndPrimePowerRemoval",
+      "classification": "classical_bridge",
+      "status": "ABSTRACT_LEAN_RECEIVER_PREPARED"
+    },
+    {
+      "id": "R0",
+      "name": "HardyLittlewoodWeightedAllFixedEven",
+      "classification": "root_statement",
+      "status": "CONDITIONAL_ONLY"
+    },
+    {
+      "id": "R1",
+      "name": "HardyLittlewoodPrimePairAllFixedEven",
+      "classification": "root_statement",
+      "status": "CONDITIONAL_ONLY"
+    },
+    {
+      "id": "E1",
+      "name": "FiniteToeplitzGramEquivalence",
+      "classification": "finite_exact_rib",
+      "status": "ABSTRACT_LEAN_RECEIVER_PREPARED"
+    },
+    {
+      "id": "E2",
+      "name": "BandLimitedGramEquivalence",
+      "classification": "selector_rib",
+      "status": "ABSTRACT_LEAN_RECEIVER_PREPARED"
+    },
+    {
+      "id": "E3",
+      "name": "ChebyshevCurvatureEquivalence",
+      "classification": "finite_exact_rib",
+      "status": "ABSTRACT_LEAN_RECEIVER_PREPARED"
+    },
+    {
+      "id": "E4",
+      "name": "RenormalizedRamanujanGramEquivalence",
+      "classification": "classical_finite_section_rib",
+      "status": "ABSTRACT_LEAN_RECEIVER_PREPARED"
+    }
+  ],
+  "edges": [
+    ["A0", "A1"],
+    ["A1", "A2"],
+    ["A2", "A3"],
+    ["A3", "F1"],
+    ["F1", "B1"],
+    ["B1", "B2"],
+    ["B2", "R0"],
+    ["R0", "R1"],
+    ["R0", "E1"],
+    ["R0", "E2"],
+    ["R0", "E3"],
+    ["R0", "E4"]
+  ],
+  "ahvrpnt_interface": {
+    "ahvrpnt_is_not_two_point_input": true,
+    "requires": [
+      "AHVRPNT_TO_RH_CLOSURE",
+      "SEPARATE_TWO_POINT_INPUT",
+      "AHVRPNT_PLUS_TWO_POINT_TO_PAIR_LOGDERIV_GRAM"
+    ],
+    "public_endpoint": "AttackOnHardyLittlewood.AHVRPNT_HARDY_LITTLEWOOD_PAIR_ALL_FIXED"
+  },
+  "lean_sources": [
+    "AttackOnHardyLittlewood/PairCore.lean",
+    "AttackOnHardyLittlewood/PairEndpoint.lean"
+  ],
+  "stronger_unadmitted_targets": [
+    "UNIFORM_GROWING_GAP_WINDOW",
+    "GENERAL_PRIME_K_TUPLE_TENSOR_HIERARCHY"
+  ],
+  "evidence": {
+    "prepared_source_is_verified_proof": false,
+    "native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "local_lean_execution_used": false
+  }
+}
