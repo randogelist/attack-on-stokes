@@ -94,8 +94,16 @@ theorem AHVRPNT_SHORTCUT_REACHABILITY_IFF_PRIME_BAD_SUPPORT
     (hMazur : MazurBadDensityGap)
     (hVariance : FixedWindowVarianceRate) :
     ShortcutCollatzReachability ↔ PrimeBadSupportCofinalZero := by
-  rw [← orbitMinimumCollatz_iff_shortcutReachability]
-  exact AHVRPNT_ORBIT_MINIMUM_COLLATZ_IFF_PRIME_BAD_SUPPORT
-    hMazur hVariance
+  constructor
+  · intro hReach
+    have hMinimum : OrbitMinimumCollatz :=
+      orbitMinimumCollatz_iff_shortcutReachability.mpr hReach
+    exact (AHVRPNT_ORBIT_MINIMUM_COLLATZ_IFF_PRIME_BAD_SUPPORT
+      hMazur hVariance).mp hMinimum
+  · intro hPrime
+    have hMinimum : OrbitMinimumCollatz :=
+      (AHVRPNT_ORBIT_MINIMUM_COLLATZ_IFF_PRIME_BAD_SUPPORT
+        hMazur hVariance).mpr hPrime
+    exact orbitMinimumCollatz_iff_shortcutReachability.mp hMinimum
 
 end AttackOnCollatz
