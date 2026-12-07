@@ -16,112 +16,128 @@ This directory separates five different objects that must not be conflated:
 
 | File | Role | Evidence boundary |
 |---|---|---|
-| [`../A-TIERABLE-AXIOMS.md`](../A-TIERABLE-AXIOMS.md) | Central human-readable register for the canonical AX batch, major equivalence atlases, the original MasterPackage architecture, MMSM, QUANTUM_EXCLUSION, and GGH. | Static source register only; later minimal-carrier refinements are recorded below. |
-| [`MASTERPACKAGE_MINIMAL_AX_FRONTIER_V12.md`](MASTERPACKAGE_MINIMAL_AX_FRONTIER_V12.md) | Current sharp MasterPackage dependency surface: one structural-Cayley carrier, six sector obligations, and three representation/coordinate bridges. | Current static dependency register. V12 native work check is not submitted. |
-| [`MASTERPACKAGE_MINIMAL_AX_FRONTIER.md`](MASTERPACKAGE_MINIMAL_AX_FRONTIER.md) | Historical V10/V11 refinement showing the three-endpoint discharge route. | Superseded as the core dependency statement by V12; retained for provenance. |
+| [`../A-TIERABLE-AXIOMS.md`](../A-TIERABLE-AXIOMS.md) | Central register for the canonical AX batch, major equivalence atlases, the original MasterPackage architecture, MMSM, QUANTUM_EXCLUSION, and GGH. | Static source register only; later minimal-frontier refinements are recorded below. |
+| [`MASTERPACKAGE_CURRENT_FRONTIER_V13.md`](MASTERPACKAGE_CURRENT_FRONTIER_V13.md) | Current sharp MasterPackage frontier: six sectors, AHVR/GP, GP/HVR coordinates, BKQR/Herglotz sampling, and one-way BKQR-to-Herglotz reconstruction. | Current static dependency register. No V13 native pass is claimed. |
+| [`MASTERPACKAGE_MINIMAL_AX_FRONTIER_V12.md`](MASTERPACKAGE_MINIMAL_AX_FRONTIER_V12.md) | V12 six-sector reduction fixing only the structural Cayley endpoint in the registered wrapper. | Superseded only in its opaque BKQR/Herglotz edge by V13; retained for provenance. |
+| [`MASTERPACKAGE_MINIMAL_AX_FRONTIER.md`](MASTERPACKAGE_MINIMAL_AX_FRONTIER.md) | Historical V10/V11 three-endpoint discharge route. | Superseded as the core dependency statement; retained for provenance. |
 | [`UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md`](UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md) | Noncentral target-backed and design-stage axioms, including the selected Universal–Grand–Dedekind six-node chain. | Static dependency register only. |
-| [`GRAND_RH_PLSI_IDENTITIES.md`](GRAND_RH_PLSI_IDENTITIES.md) | Poisson–Lelong, PLSI, prime-Laguerre, Fourier, circle-moment, AAUR, Taylor, and completed Grand-RH identities, including the raw normalized-HVR obstruction. | Conditional identity catalogue; no actual all-automorphic provider is supplied. |
-| [`NSE_QFB_COMPUTABILITY_IDENTITIES.md`](NSE_QFB_COMPUTABILITY_IDENTITIES.md) | Native periodic action/lifetime identities, X=REGULAR, QFB single-window reduction, QFA closures, infinitesimal-QF, bounded Turing core, FRONTKNOB totality, and finite-depth extinction. | Conditional PDE/computability atlas; no universal regularity or recursive native implementation is supplied. |
-| [`ARITHMETIC_COMPUTATIONAL_IDENTITIES.md`](ARITHMETIC_COMPUTATIONAL_IDENTITIES.md) | Exact minFac GP first-hit encoding, prime-root decomposition/density boundary, Collatz first-return certificates, and odd-zeta integer/Gram/GGH score equivalences. | Mixed exact, historical-work-pass, conditional, and B-Tier boundaries are itemized per section. |
-| [`YANG_MILLS_TRANSFER_IDENTITIES.md`](YANG_MILLS_TRANSFER_IDENTITIES.md) | NSE obstruction to GP/Markov conductance and Yang–Mills mass-gap-obstruction receivers, plus physical GGH packet-transfer frontiers. | Conditional physics catalogue. It does not identify an actual continuum theory or settle the mass-gap problem. |
-| [`STRONG_IDENTITY_ROOTS.json`](STRONG_IDENTITY_ROOTS.json) | Machine-readable theorem-root index for the initial RH/Grand/PLSI/MMSM/GGH set. | Static source index; not a kernel audit. |
-| [`EXTENDED_IDENTITY_ROOTS_V2.json`](EXTENDED_IDENTITY_ROOTS_V2.json) | Machine-readable V2 roots for the minimal MasterPackage carrier, NSE/QFB/computability, prime roots, Collatz, odd zeta, and Yang–Mills transfers. | Static source index; status and limitations must be read with each entry. |
-| [`A_TIERABLE_AXIOM_IDENTITY_ATLAS.json`](A_TIERABLE_AXIOM_IDENTITY_ATLAS.json) | Inventory of visible AX declarations, identity packages, local admissions, open providers, and anti-circularity rules. | Metadata only; not a kernel audit. |
-| [`AXIOM_ELIMINATION_ROADMAP.md`](AXIOM_ELIMINATION_ROADMAP.md) | Proof-recovery order from finite identities and source reconnection through object identification, cross-family bridges, MasterPackage work inputs, MMSM providers, and native GGH. | Planning document; no theorem or worker evidence. |
-| [`DEPENDENCY_GRAPH.md`](DEPENDENCY_GRAPH.md) | Mermaid and text graphs for the canonical AX layer, MasterPackage, Universal–Grand–Dedekind, TPC, Goldbach, PLSI/Grand RH, MMSM/QE, GGH, and evidence stages. | Visualization only; dashed/open/AX edges remain premises. |
-| [`GLOBAL_AUDIT_TARGETS.json`](GLOBAL_AUDIT_TARGETS.json) | Prepared focused dependency-audit targets and their future immutable submission requirements. | No current worker assignment or compile request is created by the manifest. |
+| [`GRAND_RH_PLSI_IDENTITIES.md`](GRAND_RH_PLSI_IDENTITIES.md) | Poisson–Lelong, PLSI, prime-Laguerre, Fourier, circle-moment, AAUR, Taylor, and completed Grand-RH identities. | Conditional identity catalogue; no actual all-automorphic provider is supplied. |
+| [`NSE_QFB_COMPUTABILITY_IDENTITIES.md`](NSE_QFB_COMPUTABILITY_IDENTITIES.md) | Periodic action/lifetime, X=REGULAR, QFB, QFA, infinitesimal-QF, bounded Turing core, FRONTKNOB, and finite-depth extinction. | Conditional PDE/computability atlas; no universal regularity or recursive native implementation is supplied. |
+| [`ARITHMETIC_COMPUTATIONAL_IDENTITIES.md`](ARITHMETIC_COMPUTATIONAL_IDENTITIES.md) | Exact minFac GP first-hit encoding, prime-root decomposition/density, Collatz first-return certificates, and odd-zeta integer/Gram/GGH score equivalences. | Mixed exact, historical-work-pass, conditional, and B-Tier boundaries are itemized per section. |
+| [`YANG_MILLS_TRANSFER_IDENTITIES.md`](YANG_MILLS_TRANSFER_IDENTITIES.md) | NSE obstruction to GP/Markov conductance and Yang–Mills gap-obstruction receivers, plus physical GGH packet-transfer frontiers. | Conditional physics catalogue; no continuum-theory identification or Millennium conclusion is claimed. |
+| [`STRONG_IDENTITY_ROOTS.json`](STRONG_IDENTITY_ROOTS.json) | Initial machine theorem-root index for RH/Grand/PLSI/MMSM/GGH. | Static source index; not a kernel audit. |
+| [`EXTENDED_IDENTITY_ROOTS_V2.json`](EXTENDED_IDENTITY_ROOTS_V2.json) | NSE/QFB/computability, prime roots, Collatz, odd zeta, Yang–Mills, and historical V10 roots. | Static source index; later MasterPackage deltas supersede its current-frontier entries. |
+| [`EXTENDED_IDENTITY_ROOTS_V3.json`](EXTENDED_IDENTITY_ROOTS_V3.json) | V12 six-sector MasterPackage delta. | Superseded for the final representation rib by V4; V12 sector/AX reduction remains valid. |
+| [`EXTENDED_IDENTITY_ROOTS_V4.json`](EXTENDED_IDENTITY_ROOTS_V4.json) | Current V13 sampled-Herglotz theorem-root delta. | Static source index; no native work pass is inferred. |
+| [`A_TIERABLE_AXIOM_IDENTITY_ATLAS.json`](A_TIERABLE_AXIOM_IDENTITY_ATLAS.json) | Visible AX declarations, identity packages, local admissions, open providers, and anti-circularity rules. | Metadata only; not a kernel audit. |
+| [`AXIOM_ELIMINATION_ROADMAP.md`](AXIOM_ELIMINATION_ROADMAP.md) | Proof-recovery order from finite identities through object identification, bridges, MasterPackage, MMSM, and native GGH. | Planning document; no theorem or worker evidence. |
+| [`DEPENDENCY_GRAPH.md`](DEPENDENCY_GRAPH.md) | Mermaid and text graphs for the current MasterPackage, RH/Grand, PLSI, PDE, arithmetic, computation, Yang–Mills, GGH, and evidence stages. | Visualization only; dashed/open/AX edges remain premises. |
+| [`GLOBAL_AUDIT_TARGETS.json`](GLOBAL_AUDIT_TARGETS.json) | Prepared focused dependency-audit targets and immutable submission requirements. | A manifest creates no worker assignment or compile request. |
 | [`FRONTDOOR.json`](FRONTDOOR.json) | Existing source-bound FRONTDOOR certification/publication record. | Applies only to its exact theorem, source commit, package, certificate, admission, and publication binding. |
 
-## Current MasterPackage dependency correction
+## Current MasterPackage frontier V13
 
-The historical ten-field AX batch remains a useful project registry, but the
-current V12 master capstone is narrower.
+The historical ten-field AX batch remains a project registry. The current
+MasterPackage capstone is much narrower.
 
 ```text
-Generic V12 core:
-  arbitrary MinimalAXInputs
-  + six concrete sector obligations
-  + AHVR/GP pointwise equivalence
-  + GP/HVR exact coordinate identification
-  + BKQR/Herglotz pointwise equivalence.
+registered fixed object:
+  structural Cayley identity package only;
 
-Registered V12 wrapper:
-  fixes only the structural Cayley endpoint.
+sector input:
+  six concrete sector obligations;
+
+representation/coordinate inputs:
+  AHVR ↔ GP in every sector;
+  exact GP/HVR coordinate identification;
+  exact BKQR/Herglotz marked-coordinate sampling;
+  one-way BKQR -> Herglotz analytic reconstruction.
 ```
 
-Principal AHVRPNT and HVR Bernstein are optional routes for constructing the
-one-point and twin sector propositions. They do not appear in the generic V12
-capstone type.
+V13 proves the reverse direction
+
+```text
+Herglotz -> BKQR
+```
+
+from sampling by evaluating the profile at nonnegative and negative integer
+coordinates and applying continuity of the real-part map.
+
+Thus the full BKQR/Herglotz equivalence is reconstructed from:
+
+```text
+exact sampling + one-way BKQR -> Herglotz.
+```
 
 Current roots:
 
 ```lean
-MasterPackage.PublicFrontdoorV12
-  .MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12
+MasterPackage.PublicFrontdoorV13
+  .MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V13
 
-MasterPackage.PublicFrontdoorV12
-  .ENDPOINT_PARAMETRIC_CLOSURE_FACTORS_THROUGH_V12
+MasterPackage.PublicFrontdoorV13
+  .REGISTERED_MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V13
 
-MasterPackage.PublicFrontdoorV12
-  .REGISTERED_MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12.
+MasterPackage.FrontierV5.MASTER_FRONTIER_V5_CLOSES_V13
+
+MasterPackage.BKQRHerglotzSamplingRib
+  .HERGLOTZ_AT_TO_BKQR_AT_OF_SAMPLING.
 ```
 
-The V12 register records `native_work_check = NOT_SUBMITTED` for
-`+MasterPackage.CurrentTopDownAuditV12:leanArts`.
+Principal AHVRPNT and HVR Bernstein remain optional discharge routes for the
+one-point and twin sectors, not dependencies of the V13 core theorem.
 
 ## Machine-readable split
-
-The JSON files have distinct functions:
 
 ```text
 A_TIERABLE_AXIOM_IDENTITY_ATLAS.json
   = visible AX declarations, packages, local admissions, and open providers;
 
 STRONG_IDENTITY_ROOTS.json
-  = initial theorem-root index for RH/Grand/PLSI/MMSM/GGH;
+  = initial RH/Grand/PLSI/MMSM/GGH roots;
 
 EXTENDED_IDENTITY_ROOTS_V2.json
-  = later theorem-root index for minimal MasterPackage, NSE/QFB/computability,
-    prime roots, Collatz, odd zeta, and Yang–Mills transfers.
+  = PDE/computability/arithmetic/physics extension;
+
+EXTENDED_IDENTITY_ROOTS_V3.json
+  = V12 six-sector dependency delta;
+
+EXTENDED_IDENTITY_ROOTS_V4.json
+  = V13 sampled-Herglotz dependency delta.
 ```
 
 A theorem root may be valid conditionally while the selected inhabitant remains
-axiom-backed. The status field and dependency list must be read with the theorem
-name.
+axiom-backed. Read the status, inputs, and limitation with every declaration.
 
 ## Prepared audit surfaces
 
-### Cross-number-theory and historical MasterPackage audit
+### Broad cross-package audit
 
 ```text
 package: sieg-und-heil
 target: +MasterPackage.ATierableGlobalAudit:leanArts
-source: ../sieg-und-heil/MasterPackage/ATierableGlobalAudit.lean
 ```
 
-This source predates the sharp V12 dependency reduction. It remains a useful
-broad audit surface but is not the current minimal capstone.
+This predates the sharp V12/V13 reductions and remains a broad dependency
+readout rather than the current minimal capstone.
 
-### Current V12 MasterPackage target
+### Current V13 MasterPackage audit source
 
 ```text
 package: sieg-und-heil
-target: +MasterPackage.CurrentTopDownAuditV12:leanArts
+target family: CurrentTopDownAuditV13
 ```
 
-The package register states `NOT_SUBMITTED`. No worker result is claimed.
+The branch contains a sampled-Herglotz top-down audit source. Source inclusion
+and `#print axioms` commands are not a native work pass. No request-bound
+finished result is claimed by this register.
 
 ### MMSM and QUANTUM_EXCLUSION audit
 
 ```text
 package: B-Tier-Lean-Tree-Mirror
 target: +BTierLeanTreeMirror.ATierableGlobalAudit:leanArts
-source: ../B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/ATierableGlobalAudit.lean
 ```
-
-This prints dependencies for zero-defect equivalences, ordered certificate
-exhaustion, observation receivers, the physical-to-selected bridge, and all-cell
-MMSM assembly.
 
 ### Grand-RH native analytic audit
 
@@ -130,9 +146,7 @@ package: langlands-assembly
 target: +LanglandsAssembly.GrandRHArithmeticSkeletonAudit:leanArts
 ```
 
-Historical successful work checks apply only to their exact older source
-revisions. Later circle-density, AAUR, and continuation additions require their
-own matching evidence.
+Historical successful work checks apply only to exact older source revisions.
 
 ### PLSI master target
 
@@ -141,50 +155,45 @@ package: langlands-assembly
 target: +LanglandsAssembly.PLSIAxiomaticMaster:leanArts
 ```
 
-This target exposes global/local PLSI, Cayley/QQRH, HVR-Satake, AHVRPNT
-exhaustion, finite prime-Laguerre, and selected Dedekind–Universal–Grand–PLSI
-interfaces.
-
 ## Logical layers
 
 ### Canonical AX layer
 
-`LanglandsAssembly.ATierableAxiomEndpoints.AxiomEndpointBatch` contains ten
-fields. It intentionally excludes Grand RH-plus, Universal RH, sharp AHVRPNT,
-and the named arithmetic Challengers.
+`AxiomEndpointBatch` contains ten project-wide endpoint fields. It intentionally
+excludes Grand RH-plus, Universal RH, sharp AHVRPNT, and the named arithmetic
+Challengers.
 
 ### Minimal MasterPackage layer
 
-The V12 capstone is not parametrized by the full batch. It receives one
-structural identity carrier and direct sector/representation obligations.
+The V13 generic capstone receives one explicit structural identity carrier,
+six sector propositions, exact coordinate/sampling structures, and two logical
+or analytic representation ribs. It is not parametrized by the full AX batch.
 
 ### Extended bridge layer
 
-The repository separately contains target-backed and design-stage axioms for
-selected Grand RH-plus, Dedekind/Grand transport, Universal/Grand transport,
-principal object compatibility, and optional reverse embeddings. These are not
-silently promoted into the canonical batch or the V12 master carrier.
+Selected Grand-RH, Dedekind/Grand, Universal/Grand, and principal compatibility
+packages remain separate target-backed or design-stage dependencies. They are
+not silently promoted into the canonical batch or the V13 carrier.
 
 ### Federated local layers
 
-TPC fixed-anchor and Weil-shifted axioms, Goldbach's finite parity-energy
-identity, the Yang–Mills NSE obstruction, prime-root analytical sieve input,
-Collatz capture/certificate inputs, and odd-zeta uniform admission remain local
-to their packages or research lanes.
+TPC fixed-anchor and Weil-shifted axioms, Goldbach parity energy, the Yang–Mills
+NSE obstruction, the prime-root sieve input, Collatz capture/certificate inputs,
+and odd-zeta uniform admission remain package-local.
 
 ## Evidence stages
 
 ```text
 source declaration or register
-  -> assigned native work pass
+  -> immutable submitted request
+  -> request-bound native work pass
   -> final certification
   -> database admission
   -> authorized publication.
 ```
 
-The stages are noninterchangeable. An equivalence theorem, source commit,
-compiler exit zero, `Nonempty` wrapper, audit module, or machine-readable
-register does not inhabit an open mathematical node or promote evidence.
+A missing or stale terminal observation is `UNKNOWN`. Source publication,
+`Nonempty`, an equivalence theorem, or `#print axioms` does not promote evidence.
 
 No assistant-local Lean, Lake, kernel audit, hashing, or worker submission was
-performed for the register files in this documentation batch.
+performed for this documentation batch.
