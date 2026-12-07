@@ -1,0 +1,52 @@
+{
+  "schema": "hardy-littlewood-fully-decomposed-submission-v1",
+  "classification": "B_TIER_PROPOSITION_LEVEL_NATIVE_WORK_CHECK",
+  "request": {
+    "id": "hardy-littlewood-bridge-components-20261207-e02-f0702aed-01",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "f0702aedec436d54575531c8ba93b0db2e7f621e",
+    "package": "attack-on-hardy-littlewood",
+    "target": "+AttackOnHardyLittlewood:leanArts",
+    "worker": "leaner-e-02"
+  },
+  "scheduler": {
+    "repository": "randogelist/test",
+    "request_commit": "0cd3764b772690c0590ed905688d88fee89ce43a",
+    "workflow_run": null,
+    "state": "UNKNOWN",
+    "reason": "No request-bound scheduler observation was available in the one-shot read after publication."
+  },
+  "closure": {
+    "frontdoor": "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FULLY_DECOMPOSED",
+    "synthetic_check": "AttackOnHardyLittlewood.PAIR_PREBUILD_FULLY_DECOMPOSED_CONDITIONAL_FORMAL_CLOSURE",
+    "capstone": "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_B_TIER_PREBUILD_READY"
+  },
+  "accepted_inputs": [
+    "AX_RH"
+  ],
+  "pair_gram_work_inputs": [
+    "WX_SHIFT_BOX_UNIFORMITY",
+    "WX_DIAGONAL_IDENTIFICATION",
+    "WX_SINGULAR_SERIES_IDENTIFICATION",
+    "WX_MOVING_MELLIN_CONTROL",
+    "WX_SUBCRITICAL_ERROR"
+  ],
+  "bridge_work_inputs": [
+    "WX_LOGDERIV_TO_WEIGHTED",
+    "WX_WEIGHTED_PRIME_PAIR",
+    "WX_TOEPLITZ_EQUIVALENCE",
+    "WX_BANDLIMITED_EQUIVALENCE",
+    "WX_CHEBYSHEV_CURVATURE_EQUIVALENCE",
+    "WX_RAMANUJAN_GRAM_EQUIVALENCE"
+  ],
+  "component_count": 11,
+  "evidence_boundary": {
+    "submitted": true,
+    "queued": false,
+    "running": false,
+    "finished": false,
+    "native_exit_code": null,
+    "conditional_formal_closure_pass": false,
+    "unconditional_hardy_littlewood": false
+  }
+}
