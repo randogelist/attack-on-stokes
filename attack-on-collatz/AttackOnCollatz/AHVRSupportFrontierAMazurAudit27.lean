@@ -1,0 +1,5 @@
+import AttackOnCollatz.AHVRSupportFrontierAMazur27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.MAZUR_FRONTIER_A_UNCOVERED_RETURN_EXCHANGE_27_IMPLIES_COLLATZ
