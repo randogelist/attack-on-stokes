@@ -4,7 +4,7 @@ import FrontierSuper.FirstReturn27
 # Affine finite-state certificates for first returns to `20 mod 27`
 
 A residue-only state rank forces a uniform bound on the number of section
-returns.  This module adds a more expressive finite-state potential
+returns. This module adds a more expressive finite-state potential
 
     slope[state(n)] * n + offset[state(n)].
 
@@ -12,7 +12,7 @@ Each finite rule records an affine identity
 
     denominator * target = numerator * source + shift
 
-and a lower bound for the source.  The Boolean rule checker verifies a
+and a lower bound for the source. The Boolean rule checker verifies a
 coefficient condition and the potential inequality at that lower bound;
 monotonicity then proves descent for every source covered by the rule.
 The remaining coverage theorem is explicit: every genuine first return must
@@ -24,7 +24,7 @@ noncomputable section
 
 namespace FrontierSuper
 
-/-- One finite affine rule.  `target` and `source` are residue states. -/
+/-- One finite affine rule. `target` and `source` are residue states. -/
 structure AffineReturnRule27 (stateCount : ℕ) where
   target : Fin stateCount
   source : Fin stateCount
@@ -107,12 +107,14 @@ theorem affinePotential_lt_of_rule
     (haffine : denominator * target = numerator * source + shift) :
     targetSlope * target + targetOffset <
       sourceSlope * source + sourceOffset := by
-  have hsource : lower + (source - lower) = source :=
-    Nat.add_sub_of_le hlower
+  let gap := source - lower
+  have hsource : source = lower + gap := by
+    dsimp [gap]
+    exact (Nat.add_sub_of_le hlower).symm
   have hmono :
-      targetSlope * numerator * (source - lower) ≤
-        denominator * sourceSlope * (source - lower) := by
-    exact Nat.mul_le_mul_right (source - lower) hcoeff
+      targetSlope * numerator * gap ≤
+        denominator * sourceSlope * gap := by
+    exact Nat.mul_le_mul_right gap hcoeff
   have hscaled :
       denominator * (targetSlope * target + targetOffset) <
         denominator * (sourceSlope * source + sourceOffset) := by
@@ -125,15 +127,15 @@ theorem affinePotential_lt_of_rule
       _ =
           (targetSlope * (numerator * lower + shift) +
             denominator * targetOffset) +
-          targetSlope * numerator * (source - lower) := by
-            rw [← hsource]
+          targetSlope * numerator * gap := by
+            rw [hsource]
             ring
       _ <
           denominator * (sourceSlope * lower + sourceOffset) +
-            denominator * sourceSlope * (source - lower) :=
+            denominator * sourceSlope * gap :=
         add_lt_add_of_lt_of_le hbase hmono
       _ = denominator * (sourceSlope * source + sourceOffset) := by
-        rw [← hsource]
+        rw [hsource]
         ring
   exact (Nat.mul_lt_mul_left hden).mp hscaled
 
