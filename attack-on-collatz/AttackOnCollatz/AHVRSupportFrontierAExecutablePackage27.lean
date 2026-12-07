@@ -1,5 +1,4 @@
 import AttackOnCollatz.AHVRSupportFrontierAPrimeSupportEquivalence27
-import AttackOnCollatz.AHVRSupportFrontierAPrimeGenerated1000
 
 set_option autoImplicit false
 noncomputable section
@@ -7,13 +6,14 @@ noncomputable section
 namespace AttackOnCollatz
 
 /-!
-# Minimal executable FRONTIER_A package
+# Minimal executable FRONTIER_A formal-closure package
 
 This entrypoint keeps the structurally merged modulo-27 witness, the explicit
 predecessor-density premise, the clean Collatz receiver, the minimal prime
 coalescence interface, the exact prime-support characterization, and the finite
-Boolean checker layer in one import tree. It does not import the legacy
-analytic AHVR capstone modules.
+Boolean checker family in one import tree.  Concrete cutoff computations are
+kept in separate modules so they cannot be confused with the conditional
+global closure.
 -/
 
 structure FrontierAExecutableClosurePackage27 where
@@ -55,12 +55,5 @@ theorem collatz_and_checkedPrimeBatchFamily
   ⟨P.collatzConjecture, P.checkedPrimeBatchFamily⟩
 
 end FrontierAExecutableClosurePackage27
-
-/-- Independent concrete checker evidence through cutoff 1000. -/
-theorem NONEMPTY_CHECKED_FRONTIER_A_PRIME_BATCH_1000 :
-    ∃ batch : FrontierARawPrimeCoalescenceBatch27 1000,
-      batch.check = true :=
-  ⟨frontierAGeneratedPrimeCoalescenceBatch1000,
-    frontierAGeneratedPrimeCoalescenceBatch1000_check⟩
 
 end AttackOnCollatz
