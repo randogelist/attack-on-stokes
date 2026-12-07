@@ -1,0 +1,35 @@
+{
+  "schema": "sieg-und-heil-frontier-v2",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "capstone": "MasterPackage.Frontier.MASTER_FRONTIER_CLOSES_V8",
+  "unresolved": {
+    "direct_sector_obligations": [
+      "ZERO_LINE",
+      "AFFINE_CORRELATION",
+      "AFFINE_TAIL",
+      "GOLDBACH_REFLECTION"
+    ],
+    "registered_ax_links": [
+      "ONE_POINT_AX_IDENTIFICATION",
+      "TWIN_BERNSTEIN_IDENTIFICATION",
+      "TWIN_HVR_BERNSTEIN_EDGE"
+    ],
+    "coordinate_identification": [
+      "GPTraceHausdorffIdentification"
+    ],
+    "proposition_level_representation_ribs": [
+      "AHVR<->GP",
+      "BKQR<->HERGLOTZ"
+    ]
+  },
+  "already_reduced": [
+    "GP<->HVR theoremic after coordinate identification",
+    "HVR<->BKQR theoremic",
+    "all six Challengers exact at appropriate specialization faces"
+  ],
+  "challenger_inhabitant_as_input": false,
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}

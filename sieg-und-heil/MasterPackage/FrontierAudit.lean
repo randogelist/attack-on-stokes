@@ -1,0 +1,16 @@
+import MasterPackage.Frontier
+
+set_option autoImplicit false
+
+#check MasterPackage.Frontier.MASTER_FRONTIER
+#check MasterPackage.Frontier.DirectSectorObligations
+#check MasterPackage.Frontier.RegisteredAXLinkObligations
+#check MasterPackage.Frontier.CoordinateIdentificationObligation
+#check MasterPackage.Frontier.LogicalRepresentationObligations
+#check MasterPackage.Frontier.MASTER_FRONTIER.directSectors
+#check MasterPackage.Frontier.MASTER_FRONTIER.registeredAXLinks
+#check MasterPackage.Frontier.MASTER_FRONTIER.coordinateIdentification
+#check MasterPackage.Frontier.MASTER_FRONTIER.logicalRepresentationRibs
+#check MasterPackage.Frontier.MASTER_FRONTIER_CLOSES_V8
+
+#print axioms MasterPackage.Frontier.MASTER_FRONTIER_CLOSES_V8
