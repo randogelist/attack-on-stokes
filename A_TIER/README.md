@@ -19,11 +19,30 @@ This directory separates five different objects that must not be conflated:
 | [`../A-TIERABLE-AXIOMS.md`](../A-TIERABLE-AXIOMS.md) | Central human-readable register for the canonical AX batch, major equivalence atlases, MASTER_PACKAGE, MMSM, QUANTUM_EXCLUSION, and GGH. | Static source register only. |
 | [`UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md`](UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md) | Addendum for noncentral target-backed and design-stage axioms, including the selected Universal–Grand–Dedekind six-node chain. | Static dependency register only. |
 | [`GRAND_RH_PLSI_IDENTITIES.md`](GRAND_RH_PLSI_IDENTITIES.md) | Strong Poisson–Lelong, PLSI, prime-Laguerre, Fourier, circle-moment, AAUR, Taylor, and completed Grand-RH identities, including the raw normalized-HVR obstruction. | Conditional identity catalogue; no actual all-automorphic provider is supplied. |
+| [`STRONG_IDENTITY_ROOTS.json`](STRONG_IDENTITY_ROOTS.json) | Machine-readable theorem-root index. Each entry records the exact declaration, source, status class, statement, load-bearing inputs, and limitation. | Static source index; it does not replace a kernel audit or prove provider inhabitation. |
 | [`AXIOM_ELIMINATION_ROADMAP.md`](AXIOM_ELIMINATION_ROADMAP.md) | Proof-recovery order from finite identities and source reconnection through object identification, cross-family bridges, MASTER_PACKAGE work inputs, MMSM providers, and native GGH. | Planning document; no theorem or worker evidence. |
-| [`DEPENDENCY_GRAPH.md`](DEPENDENCY_GRAPH.md) | Mermaid and text graphs for the canonical AX layer, MasterPackage, Universal–Grand–Dedekind, TPC, Goldbach, MMSM/QE, GGH, and evidence stages. | Visualization only; dashed/open/AX edges remain premises. |
+| [`DEPENDENCY_GRAPH.md`](DEPENDENCY_GRAPH.md) | Mermaid and text graphs for the canonical AX layer, MasterPackage, Universal–Grand–Dedekind, TPC, Goldbach, PLSI/Grand RH, MMSM/QE, GGH, and evidence stages. | Visualization only; dashed/open/AX edges remain premises. |
 | [`A_TIERABLE_AXIOM_IDENTITY_ATLAS.json`](A_TIERABLE_AXIOM_IDENTITY_ATLAS.json) | Machine-readable inventory of 27 central and extended visible axioms, 15 identity atlases, local axiom groups, open providers, and anti-circularity rules. | Metadata only; not a kernel audit. |
 | [`GLOBAL_AUDIT_TARGETS.json`](GLOBAL_AUDIT_TARGETS.json) | Machine-readable registration of four prepared focused dependency-audit targets and their future immutable submission requirements. | No current worker assignment and no compile request created. |
 | [`FRONTDOOR.json`](FRONTDOOR.json) | Existing source-bound FRONTDOOR certification/publication record. | Applies only to its exact theorem, source commit, package, certificate, database admission, and publication binding. It does not certify the registers or any unrelated theorem. |
+
+## Machine-readable split
+
+The two JSON registers serve different purposes:
+
+```text
+A_TIERABLE_AXIOM_IDENTITY_ATLAS.json
+  = inventory of visible AX declarations, identity packages, local admissions,
+    open providers, and anti-circularity rules.
+
+STRONG_IDENTITY_ROOTS.json
+  = exact theorem-root index for the strongest equivalences, closures,
+    obstructions, and named research boundaries.
+```
+
+A theorem root may be theoremically valid while its selected inhabitant remains
+axiom-backed. The status field and dependency list must therefore be read
+alongside the declaration name.
 
 ## Prepared audit surfaces
 
