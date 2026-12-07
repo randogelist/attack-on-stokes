@@ -1,0 +1,37 @@
+{
+  "schema": "sieg-und-heil-canonical-v1",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "canonical_frontdoor": "MasterPackage.PublicFrontdoorV8.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V8",
+  "canonical_frontier": "MasterPackage.Frontier.MASTER_FRONTIER",
+  "frontier_capstone": "MasterPackage.Frontier.MASTER_FRONTIER_CLOSES_V8",
+  "master_formulations": [
+    "AHVR",
+    "GP",
+    "HVR",
+    "BKQR",
+    "HERGLOTZ"
+  ],
+  "master_sectors": [
+    "zeroLine",
+    "onePoint",
+    "affineCorrelation",
+    "affineTail",
+    "twinPair",
+    "goldbachReflection"
+  ],
+  "exact_challenger_specializations": 6,
+  "remaining_proposition_level_representation_ribs": [
+    "AHVR<->GP",
+    "BKQR<->HERGLOTZ"
+  ],
+  "theoremic_or_identified_ribs": [
+    "GP<->HVR via coordinate identification",
+    "HVR<->BKQR theoremic"
+  ],
+  "evidence": {
+    "native_work_check": "NOT_ESTABLISHED_FOR_CANONICAL_FRONTDOOR",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "published_binary": "NONE"
+  }
+}
