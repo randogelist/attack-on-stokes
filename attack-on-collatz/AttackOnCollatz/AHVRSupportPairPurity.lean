@@ -51,7 +51,8 @@ theorem two_mem_primesUpTo {X : ℕ} (hX : 2 ≤ X) :
     2 ∈ primesUpTo X := by
   apply Finset.mem_filter.mpr
   constructor
-  · exact Finset.mem_Icc.mpr ⟨by omega, hX⟩
+  · change 2 ∈ Finset.Icc 1 X
+    exact Finset.mem_Icc.mpr ⟨by omega, hX⟩
   · exact Nat.prime_two
 
 /-- Uniform prime averaging preserves the constant one once the prime set is
@@ -188,7 +189,7 @@ theorem primeMinimumPairPurity_le_good_sq_add_bad_sq (X : ℕ) :
       primePairMean_add X _ _
     _ = _ := by
       rw [primePairMean_product, primePairMean_product]
-      rfl
+      simp only [primeGoodMass, primeBadMass, pow_two]
 
 /-- A moving-H2 majorant for the direct prime-pair purity defect. -/
 def CollatzMaskedMovingPairH2 : Prop :=
