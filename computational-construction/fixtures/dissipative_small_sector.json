@@ -1,0 +1,28 @@
+{
+  "variant": "DISSIPATIVE_SOLENOIDAL_V1",
+  "N": 0,
+  "R": 1,
+  "nodes": [
+    {
+      "kind": "tube",
+      "radius": "1/140",
+      "blocks": [
+        {
+          "V": 0,
+          "E": "1/120",
+          "r": 0,
+          "knots": [
+            [
+              0,
+              []
+            ],
+            [
+              8,
+              []
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+ATTACK-ON-STOKES | B-TIER DERIVATION
+FRONTKNOB_DISSIPATIVE_ERROR_TUBE
+Variant: DISSIPATIVE_SOLENOIDAL_V1
+Date: 2026-12-07
+Source base: 25d7344e346a83c3f3186aeb7f558593f47def79
+Parent: ../B-Tier.txt section 6.6.
+Source: computational-construction/frontknob_dissipative_t3.py
+Dependencies: RATIONAL_PATH_V1; ADAPTIVE_TUBE_V1; C02/C03/F03.
+Classification: signed relative-energy paper derivation, exact rational
+checker source and prepared analytical controls. Unexecuted and not
+formally verified. No NSE closure or measured speedup.
+
+0. EXACT TARGET
+
+Use the angular T^3, normalized Haar measure, viscosity one, and
+H=H^3_{sigma,0}. Let K_m={a in H: ||a||_{H^4}<=m}, m integer>=1.
+As before h>=1 requests strict finite-horizon survival and h=0
+requests global regularity via a verified small-H^3 tail.
+
+Retain the actual rational Fourier states and FULL Bernstein residual
+checks of RATIONAL_PATH_V1. Introduce a separate variant using a signed
+energy barrier rather than a local mild contraction inclusion test, and
+four real coordinates per half-mode instead of six projected coordinates.
+The new format has an explicit variant tag. It is not accepted as the
+old ADAPTIVE_TUBE_V1 format and the old machines are unchanged.
+
+Let C_diss(h,m,B) be acceptance of a finite natural byte code in the
+new format. The paper target, using the existing local strong theory,
+smooth persistence, compactification, and global eventual-smallness
+ingredients in their stated scopes, is
+
+ h>=1: exists B C_diss(h,m,B) iff forall a in K_m tau(a)>h;
+ h=0:  exists B C_diss(0,m,B) iff forall a in K_m tau(a)=infinity.
+
+The finite verifier and exhaustive code enumeration provide an exact
+new recursive specification in the ideal finite-computation model.
+The theoretical equivalence does not prove that every sector is regular.
+
+1. SIGNED HIGH-ORDER ERROR ENERGY
+
+Let v be a continuous piecewise-affine rational Fourier reference,
+and let r_v = v_t-Delta v+P div(v tensor v) be its FULL residual.
+On a block of length Delta>0 suppose
+
+ ||v||_{C H}<=V,   ess sup ||r_v||_H<=r.
+
+Let u be the actual mild solution from a datum in the initial error
+ball, and w=u-v. On the regular part of the block define
+
+ e(t)=||w(t)||_H,  z(t)=||grad w(t)||_H.
+
+The equation is
+ w_t-Delta w+P div(v tensor w+w tensor v+w tensor w)=-r_v.
+
+Pair with w in the H^3 norm. As in the previous proofs, the multipliers
+commute, the solenoidal projection is self-adjoint, and the derivative
+is moved to w by Fourier integration by parts. The algebra bound from
+RATIONAL_PATH_V1 in the angular normalization is A=104. It is valid
+componentwise for the tensor norm, with no truncation of the residual.
+Hence
+
+ (1/2)(e^2)' + z^2 <= A(2V e+e^2) z + r e.        (RE)
+
+Both trajectories are mean-zero. The angular Poincare inequality is
+z>=e because every nonzero integer frequency has |k|>=1.
+
+Within a proposed tube e<=E, for e>0 divide RE by e, and put
+x=A(2V+E), zeta=z/e>=1. Then
+
+ e' <= e[-zeta^2+x*zeta]+r <= c(x)e+r,
+
+where completing the square and checking the endpoint zeta=1 gives
+
+ c(x)=sup_{zeta>=1}(-zeta^2+x*zeta)
+     = x-1,   0<=x<=2;
+       x^2/4, x>=2.                              (SIGNED)
+
+This is the best upper coefficient obtained by optimizing this particular
+algebra/Poincare inequality over z/e. It is not asserted optimal for
+the full NSE linearized operator. In particular c is negative when
+104(2V+E)<1. The sign is retained by the certificate.
+
+For arbitrary H^3 initial data, justify the differentiation first on
+compact positive-time regular intervals, using positive-time higher
+Sobolev smoothing of u and the finite piecewise-affine path v. The
+norm e is locally absolutely continuous there, with derivative zero
+almost everywhere on its zero set; thus the scalar differential
+inequality also holds almost everywhere where e=0. The finitely many
+reference knots do not affect the integral inequality. Integrate first
+away from the starting time and use H^3 continuity to take its limit.
+No differentiation of a non-smooth initial norm is required.
+
+2. EXACT RATIONAL SCALAR COMPARISON
+
+For an incoming upper error e0>=0, the scalar comparison solution is
+
+ y(t)=exp(c t)e0+r(exp(c t)-1)/c, c != 0;
+ y(t)=e0+r t, c=0.
+
+For constant real c and nonnegative r this solution is monotone (its
+derivative has the sign of c*e0+r). It is nonnegative. It is therefore
+enough to bound y(Delta) and e0 to control the entire block.
+
+The checker computes a rational upper bound O for y(Delta):
+
+Case c=0:
+ O=e0+Delta*r.
+
+Case c>0: x0=c*Delta, n=max(1,ceil(2*x0)).
+Then 0<=x0/n<=1/2 and
+
+ exp(x0) <= U=(1-x0/n)^(-n).
+
+This follows from -log(1-t)>=t. Set
+
+ O=U*e0+(U-1)*r/c.                               (UP)
+
+No exponential evaluation or real equality decision is used.
+
+Case c<0: a=-c>0, equilibrium q=r/a. The scalar endpoint is
+q+(e0-q)exp(-a Delta). Use the elementary inequalities
+
+ max(0,1-a Delta)<=exp(-a Delta)<=1/(1+a Delta).
+
+If e0>=q, set O=q+(e0-q)/(1+a Delta).
+If e0<q, set O=q-(q-e0)*max(0,1-a Delta).
+Both comparisons have the correct sign even below equilibrium.
+
+The strict tube acceptance condition is
+
+ max(e0,O)<E,   V+E<=R.                            (BARRIER)
+
+Under BARRIER the actual solution starts strictly inside the tube.
+If a first exit occurred at a regular time, scalar comparison up to
+that time would bound its error by max(e0,O)<E, a contradiction.
+If the maximal lifespan ended on or before the block endpoint
+without an exit, its H^3 norm would be bounded by V+E<=R, and the
+same local restart theory as C02 would contradict maximality.
+Thus the solution exists through the block and locally beyond its
+endpoint, stays inside the error tube, and has outgoing error<=O.
+At the next block use O as the incoming rational bound.
+
+The old fixed contraction bound C*sqrt(Delta)*(2V+2E)<=1/2 is NOT
+required in this new checker. It is replaced by the signed energy
+inequality and strict barrier, not silently discarded without proof.
+The new checker does not require the numerical generator's step
+partition to agree with the validation block partition. Each block
+may contain arbitrarily many affine knots.
+
+3. ERROR PROPAGATION INTRINSIC TO THE REFERENCE
+
+For c>0 the chosen rational U also satisfies U<=exp(2*c*Delta)
+because -log(1-t)<=2t on [0,1/2]. Bernoulli's inequality yields
+1-1/U<=c*Delta, so (U-1)/c<=U*Delta. Thus UP satisfies
+
+ O<=exp(2*c*Delta)*(e0+Delta*r).
+
+For c<=0 the rational bound satisfies O<=e0+Delta*r. In the negative
+case with zero residual it improves to O=e0/(1+|c| Delta).
+
+For an accepted sequence of blocks with rates c_j, lengths Delta_j
+and residual bounds r_j, repeated propagation therefore gives
+
+ e_final <= exp(2 sum_j max(c_j,0) Delta_j)
+                  * (e_initial+sum_j Delta_j*r_j).     (PROP)
+
+In the residual-free dissipative regime the actual rational propagation
+retains a product of contraction factors. PROP is a deliberately
+coarser summary; use the signed update to check the actual blocks.
+This removes the automatic factor 2 per validation block. It does NOT
+give a uniform bound on the integral of the positive rates, prove a
+smaller worst-case complexity, or imply NSE. On large reference norms
+the upper coefficient can still be very large.
+
+4. COMPRESSED EXACT SOLENOIDAL BOX GEOMETRY
+
+For each retained nonzero half-lattice integer frequency k, choose
+the coordinate index i for which |k_i| is smallest (ties by index).
+Let
+
+ p=k cross e_i;   q=k cross p.
+
+Since k is nonzero and e_i is not parallel to k, p and q are nonzero.
+They are mutually orthogonal integer vectors, both perpendicular to k.
+They span the real plane k^perp. Every complex solenoidal coefficient
+at k is uniquely
+
+ v_k = (x_0+i x_1)*p+(x_2+i x_3)*q.
+
+The negative frequency is its conjugate. There are exactly four real
+coordinates per half-mode, instead of six raw coordinates followed by
+Leray projection. No irrational orthonormal basis or square roots of
+coordinates are needed. Let b_i be p,p,q,q respectively, and write
+w_k=1+|k|^2. The exact H^r squared norm contributed by each coordinate
+is 2 |b_i|^2 w_k^r x_i^2.
+
+For cutoff cube [-N,N]^3, N>=0, use the rational root coordinate cap
+
+ cap_i=m/[w_k^2*floor(sqrt(2|b_i|^2))].
+
+The denominator is positive and the cap is at least the true
+coordinate bound implied by H^4 energy<=m^2. Thus the root box
+contains the retained coordinates of every sector datum.
+
+For any rational subbox B=product [l_i,u_i], choose each c_i closest
+to zero. In the new coordinates the finite vector reconstructed from
+these c_i is already exactly real and solenoidal, without any further
+projection, and belongs to the box itself. Define
+
+ L4(B)=sum_i 2|b_i|^2 w_i^4 c_i^2;
+ D3(B)=sum_i 2|b_i|^2 w_i^3 max((l_i-c_i)^2,(u_i-c_i)^2).
+
+The finite center has exact H^4 squared norm L4. If L4>m^2,
+the box is disjoint from the sector. Conversely if L4<=m^2,
+the center itself, with zero omitted modes, lies in the sector.
+Thus for this coordinate box fiber L4<=m^2 is an EXACT feasibility
+criterion (not merely a sufficient condition for possible intersection).
+
+For S=m^2-L4>=0 the old two radius bounds remain valid:
+
+ ||a-center||_{H^3}^2
+       <= min(S/2, D3+S/[1+(N+1)^2])              (BOX-SOL)
+
+for every sector point with retained coordinates in B. Indeed the
+retained and omitted bands are orthogonal; the omitted H^4 energy
+is at most S. The nonzero omitted frequencies have |k|>=N+1.
+For the other bound, c_i(x_i-c_i)>=0 implies
+(x_i-c_i)^2<=x_i^2-c_i^2. Summing in H^4 gives error squared<=S,
+then use the mean-zero H^4->H^3 ratio squared<=1/2.
+
+Bisection of a rational coordinate gives two closed child boxes covering
+the parent. The flat preorder tree format is the same idea as the
+adaptive verifier, with the NEW four-coordinate interpretation and
+explicit variant tag. Every split must have both children; every excluded
+leaf must have L4>m^2; every accepted leaf must have a certified incoming
+radius at least the square root in BOX-SOL. The code uses squared rational
+comparisons. It rejects missing and excess nodes.
+
+For arbitrary positive rho choose N with m^2/[1+(N+1)^2]<rho^2/4
+and bisect each of the finitely many coordinates sufficiently many times
+to ensure D3<rho^2/4 on every box. Then every feasible box has radius
+<rho. This gives arbitrary-resolution finite covers. It removes one
+third of the raw real coordinates per half-mode; it is not an asymptotic
+claim that the covering dimension of the full Sobolev sector is finite,
+or a claim of a measured one-third runtime reduction.
+
+5. ACTION CERTIFICATION AND GLOBAL TAIL
+
+A validated block has ||u(t)||_H<=V_j+E_j, so its physical QE action
+at unit viscosity is at most Delta_j*(V_j+E_j)^4.
+Use the unchanged SMALL terminal criterion:
+ ||v(T)||_H+e_out<=1/256.
+It certifies global continuation, exponential decay, and a remaining
+dot H^1 fourth-power action at most (1/256)^4/2.
+
+Thus for a complete global cover, a sharper verified action bound is
+
+ U_infty(m) <= max over accepted leaves [
+                  sum_j Delta_j*(V_j+E_j)^4 + (1/256)^4/2 ].
+
+The finite-horizon checker sums over the whole finite prefix and adds
+the tail bound if a tail is certified, even if some of that interval
+lies after the requested horizon. This is a safe upper bound. The
+global norm bound R is verified at the initial ball and every block;
+R>=1 also dominates the small terminal tail. No claim is made that
+a failed search or a large finite bound detects a physical singularity.
+
+6. SOUNDNESS AND COMPLETENESS
+
+Soundness combines exact box coverage, the actual full residual
+calibration, the strict energy barrier and SMALL. The proof uses
+no global existence hypothesis.
+
+For finite-horizon completeness suppose all K_m data survive past h.
+The previous compact-sector stability theorem supplies finite
+M=sup_{a in K_m,t<=h} ||u_a(t)||_H. A common short continuation at h
+gives a rational time T>h such that all trajectories on [0,T] have
+norm bounded by 2 max(1,M). For the global case assume all K_m data
+are global, and use ADAPTIVE_TUBE_V1 section 4 to obtain a finite
+uniform global M and a common integer T with actual terminal norm
+<SMALL/4. This uses the periodic T^3 eventual-smallness result, not an
+extension to all dimensions or Euclidean domains.
+
+Choose integer R=ceil(2 max(1,M))+3, V=R-2, and E=SMALL/4.
+In either case there is strict room in the reference norm bound and
+V+E<R. On the whole slab take ONE validation block per leaf. Its c
+is fixed by V,E, and Delta=T. The rational upper comparison in section
+2 tends to zero as e0,r tend to zero; for c<0 use O<=e0+T*r.
+Choose positive rational rho small enough that incoming radius<=rho
+and residual bound<=rho imply max(e0,O)<E. The choice is existential,
+does not require a global norm algorithm, and is finite because c,T
+are finite.
+
+Construct the box cover at precision rho. Its feasible centers are
+finite rational Fourier polynomials in K_m. Their exact trajectories
+on [0,T] are smooth including the initial time by the previous local
+persistence and continuation arguments. The rational path approximation
+theorem of RATIONAL_PATH_V1 (uniform H^5 paths, piecewise derivative
+approximation in H^3, exact starting state) supplies for each center a
+continuous piecewise-affine rational Fourier reference with V bound
+and full residual as small as desired. Choose the sampled residual
+norm <rho/4 so that all three Bernstein coefficients have norm<rho.
+In the global case also require terminal reference approximation error
+<SMALL/4. The verified outgoing error is <E=SMALL/4, and the actual
+terminal reference norm is <SMALL/2, so the SMALL test succeeds.
+Finite-horizon leaves simply end at T>h.
+
+These choices give a finite accepted certificate under the stated
+survival hypothesis. As before the physical bound is within
+R<=2 max(1,M)+4 in the appropriate sector definition of M. A single
+validation block is enough in the existence argument; its required
+precision can still be prohibitively small. No feasible runtime
+estimate is claimed.
+
+7. SOURCE CONTRACT AND ANALYTICAL CONTROLS
+
+The new checker:
+ computational-construction/frontknob_dissipative_t3.py
+
+The schema includes the exact tag:
+ {"variant":"DISSIPATIVE_SOLENOIDAL_V1","N":N,"R":R,"nodes":[...]}
+
+Node kinds are split, exclude, and tube as before, but split indices
+refer to the four-coordinate root. Each tube block has
+ {"V":V,"E":E,"r":r,"knots":[[time,state],...]}.
+The state format uses the existing full rational Fourier coefficient
+description (not the compressed box coordinates); this distinction
+keeps the physical residual calibration unchanged. Consecutive block
+boundaries must agree exactly. Time, squared norms, residuals, rates,
+and comparison enclosures use exact Fraction arithmetic.
+
+The code's predicate uses the old natural byte encoding with the new
+variant tag. Exhaustive code search supplies the reference
+semidecision in the ideal unbounded finite resource model.
+Unexpected host/resource failures, interruption, or malformed
+unsupported host operations are not NSE counterexamples. The source
+is not an executed or formally verified machine-index arithmetization.
+
+Prepared analytical positive control:
+ computational-construction/fixtures/dissipative_small_sector.json.
+Take rational m=1/100, N=0, center v=0, incoming e0=1/140,
+tube E=1/120, residual r=0, and a single block of length 8.
+The root squared radius is m^2/2=1/20000 < e0^2=1/19600.
+Here x=104/120=13/15 and c=-2/15. The exact rational update is
+
+ O=(1/140)/(1+16/15)=3/868<1/256.
+
+Also e0<E and O<E. Thus the zero reference is a valid dissipative
+tube and the entire small rational sector enters SMALL by time 8.
+This particular block with these bounds cannot satisfy the old
+mild-contraction test: its q must satisfy q^2>=8 and then
+256*q*(2E)>1/2. This is an analytical comparison of acceptance
+conditions, not a measured runtime result or a new large-data theorem.
+The same control must reject the integer sector m=1.
+
+Prepared tests:
+ computational-construction/test_frontknob_dissipative_t3.py.
+The six controls cover the signed rate, rational comparison branches,
+orthogonal basis/box geometry, the damping fixture, strict barrier
+rejection, and incomplete or wrong-variant cover rejection.
+NONE has been executed.
+
+8. THE THREE GGH PATHS AND NEXT WORK
+
+By the soundness/completeness contract and smooth recovery,
+
+ NSE_reference iff forall m>=1 exists B C_diss(0,m,B).
+
+The same verified R and action bounds can feed the earlier
+FRONTKNOB_PHYSICAL_AMPLIFICATION_DEPTH and proof-theoretic
+majorant interfaces, but the new certificate code search is
+not the old precision depth or program. Do not silently substitute
+it in an already locked independence statement.
+
+QUANTUM_OBSTRUCTION still requires a genuine physical stopped
+witness. COMPUTATIONAL_CONSTRUCTION still requires independent
+universal totality or physical bounds. MATHEMATICAL_UNDECIDABILITY
+still requires an exact formal theory and arithmetization and a
+genuine proof-theoretic growth or consistency obstruction.
+None follows from a new checker format. GGH representation and
+fixed-law MMSM obligations remain as registered.
+
+Next target: construct a dissipative proposal generator reusing
+the existing IMEX/rounding/residual primitives, and investigate
+reference-dependent signed linearized Fourier operator estimates
+that are sharper than the algebra coefficient A(2V+E).
+Such an operator estimate must bound the full infinite-dimensional
+tail, not merely a truncated matrix eigenvalue. The present
+generator remains bound to ADAPTIVE_TUBE_V1 and has not been
+silently modified. No performance claim is made.
+
+Classical background, not a novelty claim:
+ C. Morosi and L. Pizzocchero, On approximate solutions of the
+ incompressible Euler and Navier-Stokes equations, Nonlinear Analysis
+ 75 (2012), 2209--2235, doi:10.1016/j.na.2011.10.020.
+ https://arxiv.org/abs/1104.3832
+ S. Chernyshenko, P. Constantin, J. Robinson, E. Titi, A posteriori
+ regularity of the three-dimensional Navier-Stokes equations from
+ numerical computations, J. Math. Phys. 48 (2007), 065204,
+ doi:10.1063/1.2372512.
+ The specific elementary signed algebra envelope, rational comparison
+ and compressed orthogonal coordinates are derived above.
+
+Workflow: frozen MMSM_ALL_DIMENSIONS_BOTH_DOMAINS goal, prior
+source variants and provider/toolchain/dependency pins unchanged.
+Provider observation randogelist/workflows-paradise@
+286f544daf68c3dbb0aba5f3493f105d92157d78, NOTE-0051.
+Source preparation and static inspection only. No local Lean,
+Lake, kernel audit, hashing, Python/test execution, new worker
+assignment/request, CI polling, native work pass, final certification,
+database admission or binary publication. Earlier worker-07 assignment
+not inspected, retried or extended.
+
+END DISSIPATIVE SOLENOIDAL V1 B-TIER DERIVATION

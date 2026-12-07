@@ -1,0 +1,48 @@
+{
+  "schema": "frontknob-dissipative-error-tube-v1",
+  "target": "FRONTKNOB_DISSIPATIVE_ERROR_TUBE",
+  "variant": "DISSIPATIVE_SOLENOIDAL_V1",
+  "branch": "main",
+  "tier": "B-Tier",
+  "status": "paper_derivation_and_unexecuted_source",
+  "frozen_project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "scope": "angular T^3, viscosity 1, compact H^4 sectors in H^3; h=0 global",
+  "source": "computational-construction/frontknob_dissipative_t3.py",
+  "specification": "docs/FRONTKNOB_DISSIPATIVE_ERROR_TUBE.txt",
+  "tests": "computational-construction/test_frontknob_dissipative_t3.py",
+  "fixture": "computational-construction/fixtures/dissipative_small_sector.json",
+  "contracts": {
+    "signed_rate": "x=104(2V+E); c=x-1 if x<=2 else x^2/4",
+    "barrier": "rational comparison endpoint O; max(e0,O)<E and V+E<=R",
+    "cover": "four real coefficients per half-mode in integer orthogonal solenoidal basis; exact feasible iff L4<=m^2",
+    "action": "max leaf [sum Delta_j(V_j+E_j)^4 + certified small-tail bound]",
+    "completeness": "conditional on prior local strong theory, smooth persistence, compact sector stability and periodic eventual smallness for global mode; one validation block suffices in existence proof",
+    "totality": "reference smooth NSE iff forall integer m exists B C_diss(0,m,B)"
+  },
+  "controls": {
+    "count": 6,
+    "executed": false,
+    "analytical_positive": "m=1/100, zero reference, e0=1/140, E=1/120, Delta=8, c=-2/15, O=3/868<1/256"
+  },
+  "nonclaims": [
+    "no executed tests or checker receipts",
+    "no measured speedup or practical complexity",
+    "no new generator implementation",
+    "no universal termination, singularity or independence theorem",
+    "no formal Lean proof",
+    "old variants unchanged"
+  ],
+  "evidence": {
+    "source_preparation": true,
+    "reference_executed": false,
+    "formal_checker_verified": false,
+    "native_work_pass": false,
+    "compiler_worker_assigned": false,
+    "compiler_request_submitted": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "provider_pin_changed": false,
+    "goal_changed": false
+  }
+}

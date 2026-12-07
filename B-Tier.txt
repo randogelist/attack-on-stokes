@@ -604,6 +604,22 @@ is still a separate frontier.
 
 6.6 FRONTKNOB binary extinction and the constructive conjecture.
 
+Dissipative signed-energy checker DISSIPATIVE_SOLENOIDAL_V1:
+  docs/FRONTKNOB_DISSIPATIVE_ERROR_TUBE.txt
+  computational-construction/frontknob_dissipative_t3.py
+For an error tube e<=E and reference bounds V,r, the actual H^3
+relative energy gives e'<=c e+r with x=104(2V+E), c=x-1 for x<=2
+and c=x^2/4 otherwise. Exact rational upper/lower exponential
+enclosures and a strict scalar barrier replace the old mild block
+contraction test; negative rates retain dissipative error decay.
+Four real coordinates per half-mode in an integer orthogonal
+solenoidal basis give exact box feasibility and certified radii.
+The global action bound sums Delta_j(V_j+E_j)^4 on each leaf
+and adds the existing small-data tail. Checker soundness and
+conditional completeness are derived; the variant-tagged source
+and six controls are prepared and unexecuted. Earlier checkers
+and generator are unchanged; no measured speedup or totality claim.
+
 Candidate generator ADAPTIVE_GENERATOR_V1:
   docs/FRONTKNOB_ADAPTIVE_CERTIFICATE_GENERATOR.txt
   computational-construction/frontknob_generator_t3.py
@@ -985,6 +1001,7 @@ C09a      FRONTKNOB physical amplification/extinction depth     PAPER_DERIVATION
 C09b      FRONTKNOB rational T3 finite certificate machine      PREPARED_UNEXECUTED
 C09c      FRONTKNOB adaptive T3/global certificate machine      PREPARED_UNEXECUTED
 C09d      FRONTKNOB adaptive rational certificate generator    PREPARED_UNEXECUTED
+C09e      FRONTKNOB signed dissipative solenoidal checker       PREPARED_UNEXECUTED
 C10       Constructive totality/extinction bound               OPEN_CONJECTURE
 C11       General Baire tree, Kleene O, ordinal route            PAPER_CONSTRUCTION
 I01       Lock formal theory and exact arithmetic encoding       OPEN_FORMALIZATION
