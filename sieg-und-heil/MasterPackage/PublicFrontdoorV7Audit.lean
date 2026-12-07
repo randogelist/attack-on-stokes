@@ -1,0 +1,8 @@
+import MasterPackage.PublicFrontdoorV7
+
+set_option autoImplicit false
+
+#check MasterPackage.PublicFrontdoorV7.PublicClosureResultV7
+#check MasterPackage.PublicFrontdoorV7.MASTER_PACKAGE_PUBLIC_CONDITIONAL_CLOSURE_V7
+
+#print axioms MasterPackage.PublicFrontdoorV7.MASTER_PACKAGE_PUBLIC_CONDITIONAL_CLOSURE_V7
