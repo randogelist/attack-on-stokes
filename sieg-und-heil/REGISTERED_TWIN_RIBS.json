@@ -1,7 +1,7 @@
 {
-  "schema": "sieg-und-heil-registered-twin-ribs-v1",
+  "schema": "sieg-und-heil-registered-twin-ribs-v1-static-fix1",
   "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
-  "source_base": "d21f0329d0baa190d3d686a88c9b2b59196f32c8",
+  "source_base": "4a70b2902ec6455de3fa033fab1bcee3a7578b13",
   "sector": "twinPair",
   "existing_receivers": [
     "AttackOnTPC.TPC_IFF_GP_TAIL_FLOOR",
@@ -15,5 +15,8 @@
   "evidence": {
     "native_work_check": "NOT_RUN",
     "final_certification": "NONE"
-  }
+  },
+  "static_repairs": [
+    "removed unnecessary fabricated UniversalCompletedLFamily witness theorem"
+  ]
 }

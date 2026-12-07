@@ -62,15 +62,6 @@ def REGISTERED_PRINCIPAL_AHVRPNT_EDGE
     REGISTERED_AX_INPUTS.AX_PRINCIPAL_AHVRPNT
     I.principalAHVRPNT.tests
 
-/-- The MASTER_PACKAGE twin-sector proposition is the existing GP tail floor. -/
-theorem master_twin_sector_eq_gp_tail :
-    AHVRSectorStatement
-      (Classical.choice (show Nonempty UniversalCompletedLFamily from inferInstance))
-      REGISTERED_AX_INPUTS
-      .twinPair =
-      ArithmeticSpecialisations.TwinGPTailSector := by
-  rfl
-
 /--
 The master twin sector is equivalent to the registered HVR Bernstein edge.
 The universal-family parameter is irrelevant in this sector.
