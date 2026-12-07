@@ -1,5 +1,5 @@
 {
-  "schema": "hardy-littlewood-ax-wx-native-work-v3",
+  "schema": "hardy-littlewood-ax-wx-native-work-v4",
   "classification": "SCOPED_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
   "package": "attack-on-hardy-littlewood",
   "worker": "leaner-e-02",
@@ -55,17 +55,29 @@
       }
     ]
   },
-  "named_conditional_closure_target": {
+  "superseded_named_closure_request": {
     "request_id": "hardy-littlewood-conditional-closure-20261207-e02-f4241b96-01",
     "source_commit": "f4241b961b751d1ac57a70844ea84036718d5a78",
+    "scheduler_commit": "96cef1e1a2847b8eda9b3832882ac1962a6d5793",
+    "reason": "The later source exposes the bridge realization as WX_PAIR_BRIDGE_SPINE.",
+    "evidence_promotion": false
+  },
+  "fully_named_conditional_closure_target": {
+    "request_id": "hardy-littlewood-conditional-closure-v2-20261207-e02-8ca5ee6e-01",
+    "source_commit": "8ca5ee6ed47e63e41e91527114dbde2e4861996e",
     "target": "+AttackOnHardyLittlewood:leanArts",
     "worker": "leaner-e-02",
-    "scheduler_commit": "96cef1e1a2847b8eda9b3832882ac1962a6d5793",
+    "scheduler_commit": "cb736628ec33e717af24285dbce237ac9dc6e21a",
     "state": "SUBMITTED_TERMINAL_RESULT_NOT_YET_RECORDED",
+    "named_inputs": [
+      "AX_RH",
+      "WX_PAIR_LOGDERIV_GRAM",
+      "WX_PAIR_BRIDGE_SPINE"
+    ],
     "frontdoors": [
       "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE",
       "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FROM_WX_COMPONENTS",
-      "AttackOnHardyLittlewood.AX_RH_AX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED"
+      "AttackOnHardyLittlewood.AX_RH_AX_PAIR_LOGDERIV_GRAM_AX_PAIR_BRIDGE_SPINE_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED"
     ]
   },
   "audited_canonical_endpoints": [
@@ -89,11 +101,13 @@
     "AX": "accepted A-Tier axiom input",
     "WX": "work-required unresolved axiom or provider",
     "promotion_rule": "WX may become AX only by explicit user acceptance",
+    "conditional_bundle": "PairConditionalClosureInputs",
     "promotion_bundle": "PairPromotedAxiomInputs"
   },
   "evidence_boundary": {
     "proves_hardy_littlewood": false,
     "proves_pair_logderiv_gram_package": false,
+    "proves_pair_bridge_spine": false,
     "proves_riemann_hypothesis": false,
     "final_certification": false,
     "database_admission": false,
