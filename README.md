@@ -35,18 +35,20 @@ Start with:
 8. [Extended theorem roots V2](A_TIER/EXTENDED_IDENTITY_ROOTS_V2.json)
 9. [V12 MasterPackage delta](A_TIER/EXTENDED_IDENTITY_ROOTS_V3.json)
 10. [Current V13 MasterPackage delta](A_TIER/EXTENDED_IDENTITY_ROOTS_V4.json)
-11. [Universal–Grand–Dedekind axiom addendum](A_TIER/UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md)
-12. [Grand-RH and PLSI analytic identity atlas](A_TIER/GRAND_RH_PLSI_IDENTITIES.md)
-13. [NSE, QFB, and computability identity atlas](A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md)
-14. [Arithmetic and certificate identity atlas](A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md)
-15. [Yang–Mills transfer identity atlas](A_TIER/YANG_MILLS_TRANSFER_IDENTITIES.md)
-16. [Axiom-elimination roadmap](A_TIER/AXIOM_ELIMINATION_ROADMAP.md)
-17. [Dependency graphs](A_TIER/DEPENDENCY_GRAPH.md)
-18. [Prepared audit-target manifest](A_TIER/GLOBAL_AUDIT_TARGETS.json)
-19. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
-20. [Mathematical specification](docs/QUANTUM_EXCLUSION.md)
-21. [QUANTUM_EXCLUSION endpoints](endpoints/QUANTUM_EXCLUSION.md) and [machine register](endpoints/QUANTUM_EXCLUSION.json)
-22. [MMSM endpoints](endpoints/MMSM_ENDPOINTS.md) and [machine register](endpoints/MMSM_ENDPOINTS.json)
+11. [GGH density/action/Ehrenfest delta](A_TIER/EXTENDED_IDENTITY_ROOTS_V5.json)
+12. [Universal–Grand–Dedekind axiom addendum](A_TIER/UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md)
+13. [Grand-RH and PLSI analytic identity atlas](A_TIER/GRAND_RH_PLSI_IDENTITIES.md)
+14. [NSE, QFB, and computability identity atlas](A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md)
+15. [GGH density, null-frontier, and Ehrenfest identity atlas](A_TIER/GGH_DENSITY_EHRENFEST_IDENTITIES.md)
+16. [Arithmetic and certificate identity atlas](A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md)
+17. [Yang–Mills transfer identity atlas](A_TIER/YANG_MILLS_TRANSFER_IDENTITIES.md)
+18. [Axiom-elimination roadmap](A_TIER/AXIOM_ELIMINATION_ROADMAP.md)
+19. [Dependency graphs](A_TIER/DEPENDENCY_GRAPH.md)
+20. [Prepared audit-target manifest](A_TIER/GLOBAL_AUDIT_TARGETS.json)
+21. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
+22. [Mathematical specification](docs/QUANTUM_EXCLUSION.md)
+23. [QUANTUM_EXCLUSION endpoints](endpoints/QUANTUM_EXCLUSION.md) and [machine register](endpoints/QUANTUM_EXCLUSION.json)
+24. [MMSM endpoints](endpoints/MMSM_ENDPOINTS.md) and [machine register](endpoints/MMSM_ENDPOINTS.json)
 
 ## Current MasterPackage dependency surface
 
@@ -71,10 +73,9 @@ The registered V13 wrapper fixes only the structural Cayley endpoint. Principal
 AHVRPNT and HVR Bernstein are optional routes for constructing the one-point
 and twin sector fields; they are not capstone dependencies.
 
-The final representation rib is no longer one opaque `iff` input. Exact
-sampling identifies the two BKQR towers with real parts of the Herglotz profile
-at disjoint integer coordinates. Herglotz-to-BKQR then follows theoremically by
-evaluation and continuity of real parts. Only the reverse analytic direction
+Exact sampling identifies the two BKQR towers with real parts of the Herglotz
+profile at disjoint integer coordinates. Herglotz-to-BKQR follows theoremically
+by evaluation and continuity of real parts. Only the reverse analytic direction
 
 ```text
 BKQR -> Herglotz
@@ -99,6 +100,60 @@ MasterPackage.FrontierV5.MASTER_FRONTIER_V5_CLOSES_V13.
 
 V12 remains the valid six-sector and AX-carrier reduction beneath V13. V13
 refines only the final BKQR/Herglotz representation edge.
+
+## GGH structural and terminal identities
+
+The GGH architecture distinguishes:
+
+```text
+Qrep_T ≃ D_T
+  exact representation of the already admitted smooth domain;
+
+GGH_C : D_T = S
+  universal exact admission, open;
+
+GGH_O : F_acc is nonempty
+  actual accessible obstruction, open.
+```
+
+The total fallback map `S -> Qrep_T` is surjective but has exact readout only on
+`D_T`; it is not universal regularity.
+
+M6 separates:
+
+```text
+smooth ambient reference-path density;
+smooth tangent density in the closed Hilbert tangent fibre;
+relative smooth density inside the admitted critical manifold;
+finite-dimensional nullity of the accessible radial frontier.
+```
+
+The null-frontier theorem does not show the frontier empty and does not show the
+entire nonadmitted remainder null.
+
+Under small-data admission and openness:
+
+```text
+GGH_C ↔ not GGH_O.
+```
+
+The Ehrenfest support package gives an exact datum-parameter commutator identity.
+At an actual finite accessible endpoint, graph norm escapes, the selected
+positive Fourier observable degenerates, and the oriented Osgood-renormalized
+flux diverges. These are necessary signatures of an obstruction; they do not
+construct one.
+
+The M6 action extension also records candidate identities for:
+
+```text
+an exponential response bound;
+a logarithmic action lower bound near missing data;
+a compactified action whose finite locus is exactly admission;
+a globally smooth flat admission gauge.
+```
+
+These candidates do not prove universal coverage or provide an algorithm for
+deciding regularity.
 
 ## Identity-register architecture
 
@@ -128,7 +183,7 @@ prime-Laguerre, weighted L1/L2, Toeplitz, circle moments, and AAUR;
 Twin-prime, Hardy–Littlewood, Goldbach, prime-root, Collatz, and odd-zeta lanes.
 ```
 
-The PDE/computability register covers:
+The PDE/computability registers cover:
 
 ```text
 periodic action ↔ maximal lifetime;
@@ -139,6 +194,7 @@ QFA bottom-up closures and domain transfers;
 infinitesimal-QF ↔ positive-time strong evolution;
 bounded Turing core and FRONTKNOB totality;
 finite-depth transfer extinction;
+GGH representation, density, null-frontier, action, and Ehrenfest identities;
 connections to QUANTUM_EXCLUSION and MMSM.
 ```
 
@@ -152,18 +208,18 @@ Yang–Mills construction or settle the mass-gap problem.
 Prepared or existing dependency surfaces include:
 
 ```text
-MasterPackage sampled-Herglotz top-down audit V13
++MasterPackage.CurrentTopDownAuditV13:leanArts
 +MasterPackage.ATierableGlobalAudit:leanArts
 +BTierLeanTreeMirror.ATierableGlobalAudit:leanArts
 +LanglandsAssembly.GrandRHArithmeticSkeletonAudit:leanArts
 +LanglandsAssembly.PLSIAxiomaticMaster:leanArts
 ```
 
-Source inclusion and `#print axioms` commands are not native evidence. No
-request-bound finished V13 result is claimed. Historical V10 and Frontier V3
-requests remain `SUBMITTED / UNKNOWN`; historical Grand-RH, PLSI, prime-root,
-and Collatz receipts remain attached only to their exact source commits and
-targets.
+The manifest records the V13 target as `NOT_SUBMITTED`. Source inclusion and
+`#print axioms` commands are not native evidence. Historical V10 and Frontier
+V3 requests remain `SUBMITTED / UNKNOWN`; historical Grand-RH, PLSI,
+prime-root, Collatz, and GGH common-tree receipts remain attached only to their
+exact source commits and targets.
 
 The existing package entry point imports both root anchors:
 
@@ -192,8 +248,9 @@ Native providers must identify the action domain with ordinary NSE regularity
 where not already supplied, construct the prescribed fixed Gaussian laws,
 establish zero defect and a null selected-representation gap, and supply exact
 selected-witness soundness for every quantified cell. The finite-observation,
-finite-certificate, bounded-core, and transfer-extinction routes are logical
-receivers until their native estimates and effective constructions are built.
+finite-certificate, bounded-core, transfer-extinction, GGH action, and
+Ehrenfest routes are logical or B-Tier receivers until their native estimates
+and exact constructions are built.
 
 GGH remains the underlying representation spine:
 [GGH source](Spine/GGH.lean), [GGH endpoint](endpoints/GGH_ENDPOINT.txt).
