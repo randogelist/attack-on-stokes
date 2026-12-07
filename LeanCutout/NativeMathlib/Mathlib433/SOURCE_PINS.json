@@ -1,0 +1,36 @@
+{
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "sources": "../MMSMFoundation",
+  "revisions": {
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+  },
+  "roots": [
+    "Mathlib"
+  ],
+  "lean_modules": 8690,
+  "compile_time_inputs": [
+    "widget/js/RefreshComponent.js",
+    "widget/js/exprPresentation.js",
+    "widget/js/filterDetails.js",
+    "widget/js/htmlDisplay.js",
+    "widget/js/htmlDisplayPanel.js",
+    "widget/js/interactiveExpr.js",
+    "widget/js/makeEditLink.js",
+    "widget/js/ofRpcMethod.js",
+    "widget/js/penroseDisplay.js",
+    "widget/src/penrose/commutative.dsl",
+    "widget/src/penrose/commutative.sty",
+    "widget/src/penrose/monoidal.dsl",
+    "widget/src/penrose/monoidal.sty",
+    "widget/src/penrose/square.sub",
+    "widget/src/penrose/triangle.sub"
+  ],
+  "licenses": "../MMSMFoundation/licenses"
+}

@@ -1,0 +1,54 @@
+name = "NativeMathlib433"
+version = "4.33.0"
+defaultTargets = ["Mathlib"]
+fixedToolchain = true
+platformIndependent = true
+restoreAllArtifacts = true
+
+[[lean_lib]]
+name = "Mathlib"
+srcDir = "../MMSMFoundation"
+
+[lean_lib.leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = true
+weak.linter.checkInitImports = true
+weak.linter.allScriptsDocumented = true
+weak.linter.pythonStyle = true
+weak.linter.style.longFile = 1500
+
+[[lean_lib]]
+name = "Aesop"
+srcDir = "../MMSMFoundation"
+
+[[lean_lib]]
+name = "Batteries"
+srcDir = "../MMSMFoundation"
+leanOptions = { linter.missingDocs = true }
+
+[[lean_lib]]
+name = "ImportGraph"
+srcDir = "../MMSMFoundation"
+roots = []
+globs = ["ImportGraph.+"]
+
+[[lean_lib]]
+name = "LeanSearchClient"
+srcDir = "../MMSMFoundation"
+
+[[lean_lib]]
+name = "Plausible"
+srcDir = "../MMSMFoundation"
+
+[[lean_lib]]
+name = "ProofWidgets"
+srcDir = "../MMSMFoundation"
+roots = []
+globs = ["ProofWidgets.+"]
+
+[[lean_lib]]
+name = "Qq"
+srcDir = "../MMSMFoundation"
