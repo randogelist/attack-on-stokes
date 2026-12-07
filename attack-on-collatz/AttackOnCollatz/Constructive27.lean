@@ -10,8 +10,8 @@ definitions. The primary total-variation target remains unchanged.
 
 The stable endpoint accepts abstract well-foundedness of the first-return
 relation. Generic well-founded measures, lexicographic phase/depth measures,
-residue-only certificates, and affine certificates remain explicit sufficient
-providers.
+finite lexicographic certificates, residue-only certificates, and affine
+certificates remain explicit sufficient providers.
 
 All theorem families remain conditional on the explicit `20 mod 27` capture
 inputs and on their stated termination input.
@@ -91,6 +91,9 @@ abbrev ReturnMeasure27 {α : Type*} (r : α → α → Prop)
 abbrev NatLexReturnMeasure27 (phase depth : ℕ → ℕ) : Prop :=
   FrontierSuper.NatLexReturnMeasure27 phase depth
 
+abbrev FiniteLexReturnCertificate27 :=
+  FrontierSuper.FiniteLexReturnCertificate27
+
 abbrev FiniteReturnCertificate27 :=
   FrontierSuper.FiniteReturnCertificate27
 
@@ -157,6 +160,28 @@ theorem MONKS_AND_NAT_LEX_MEASURE_27_IMPLIES_COLLATZ
   collatzConjecture_of_frontierShortcutCollatz
     (FrontierSuper.MONKS_AND_NAT_LEX_MEASURE_27_IMPLIES_SHORTCUT_COLLATZ
       hdiv hcycle phase depth hMeasure)
+
+/-- Direct root-package endpoint from bad-orbit capture and a finite
+phase/depth certificate. -/
+theorem FINITE_LEX_RETURN_CERTIFICATE_27_IMPLIES_COLLATZ
+    (hCapture : BadOrbitHitsTwentyModTwentySeven)
+    (C : FiniteLexReturnCertificate27) (depth : ℕ → ℕ)
+    (hvalid : FrontierSuper.FiniteLexReturnCertificate27.Valid C depth) :
+    CollatzConjecture :=
+  collatzConjecture_of_frontierShortcutCollatz
+    (FrontierSuper.FINITE_LEX_RETURN_CERTIFICATE_27_IMPLIES_SHORTCUT_COLLATZ
+      hCapture C depth hvalid)
+
+/-- Integrated finite phase/depth certificate front door. -/
+theorem MONKS_AND_FINITE_LEX_RETURN_CERTIFICATE_27_IMPLIES_COLLATZ
+    (hdiv : DivergentOrbitHitsTwentyModTwentySeven)
+    (hcycle : NontrivialCycleHitsTwentyModTwentySeven)
+    (C : FiniteLexReturnCertificate27) (depth : ℕ → ℕ)
+    (hvalid : FrontierSuper.FiniteLexReturnCertificate27.Valid C depth) :
+    CollatzConjecture :=
+  collatzConjecture_of_frontierShortcutCollatz
+    (FrontierSuper.MONKS_AND_FINITE_LEX_RETURN_CERTIFICATE_27_IMPLIES_SHORTCUT_COLLATZ
+      hdiv hcycle C depth hvalid)
 
 /-- Direct root-package endpoint from bad-orbit capture and a finite residue
 certificate. -/
