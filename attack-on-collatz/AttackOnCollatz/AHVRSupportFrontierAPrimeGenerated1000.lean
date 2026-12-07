@@ -9,9 +9,9 @@ namespace AttackOnCollatz
 
 The bounded recursive search returns the first shortcut-iteration count at
 which the current value is `2`, provided that this happens within the supplied
-fuel.  Failure to hit `2` does not receive a special success value: the final
+fuel. Failure to hit `2` does not receive a special success value: the final
 Boolean batch checker still verifies the exact iterate equation for every prime
-input.  Thus an insufficient fuel bound makes the theorem fail rather than
+input. Thus an insufficient fuel bound makes the theorem fail rather than
 silently admitting a certificate.
 -/
 
@@ -29,10 +29,13 @@ def frontierAGeneratedPrimeCoalescenceBatch1000 :
       leftSteps := frontierAStepsToTwoFuel27 1000 i.1
       rightSteps := 0 }
 
-/-- All primes `2 < p ≤ 1000` pass the exact finite coalescence checker. -/
+/-- All primes `2 < p ≤ 1000` pass the exact finite coalescence checker.
+The decision proof is reduced by the kernel; no native evaluator is trusted. -/
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 theorem frontierAGeneratedPrimeCoalescenceBatch1000_check :
     frontierAGeneratedPrimeCoalescenceBatch1000.check = true := by
-  native_decide
+  decide
 
 /-- Logical validity extracted from the evaluated cutoff-1000 checker. -/
 theorem frontierAGeneratedPrimeCoalescenceBatch1000_valid :
