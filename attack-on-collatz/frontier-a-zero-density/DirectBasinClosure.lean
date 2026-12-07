@@ -335,20 +335,21 @@ theorem BAD_BASIN_FORCES_LAYER_FLOOR {c : ℕ} (hc : Bad c)
     (hDensity : DaggerMazur.PosLowerDensity (Predecessor c)) :
     ∃ δ : ℝ, 0 < δ ∧ ∃ N₀ : ℕ,
       ∀ N : ℕ, N₀ ≤ N → δ < layerMax N := by
-  rcases BAD_BASIN_FORCES_HEAVY_WINDOW hc hDensity with ⟨η, hη, M, hM, N₀, _hN₀, hHeavy⟩
+  rcases BAD_BASIN_FORCES_HEAVY_WINDOW hc hDensity with
+    ⟨η, hη, M, hM, N₀, _hN₀, hHeavy⟩
   have hMR : 0 < (M : ℝ) := by exact_mod_cast (show 0 < M by omega)
   refine ⟨η / (2 * (M : ℝ)), by positivity, N₀, ?_⟩
   intro N hN
-  apply (div_lt_ifn₀ (by positivity : 0 < 2 * (M : ℝ))).2
+  apply (div_lt_iff₀ (by positivity : 0 < 2 * (M : ℝ))).2
   have hh := hHeavy N hN
   nlinarith
 
 theorem BAD_BASIN_CONTRADICTS_FRONTIER {c : ℕ} (hc : Bad c)
     (hDensity : DaggerMazur.PosLowerDensity (Predecessor c))
     (hFrontier : ActualFrontier) : False := by
-  rcases BAD_BASIN_FORCES_LAYER_FLOOR hc hDensity with ⟨δ, hη, N₀, hFloor⟩
-  rcases hFrontier δ hδ N₀ with ⟨N, ho, hSmall⟩
-  exact (not_lt_of_ge (le_of_lt (hFloor N hn))) hSmall
+  rcases BAD_BASIN_FORCES_LAYER_FLOOR hc hDensity with ⟨δ, hδ, N₀, hFloor⟩
+  rcases hFrontier δ hδ N₀ with ⟨N, hN, hSmall⟩
+  exact (not_lt_of_ge (le_of_lt (hFloor N hN))) hSmall
 
 /-- Main reorganized closure: no tail, no profile, and no numerical parameter. -/
 theorem ACTUAL_FRONTIER_PREDECESSOR_CLOSURE
@@ -369,7 +370,7 @@ theorem ACTUAL_FRONTIER_IFF_COLLATZ_NO_TAO
 /-- Failure with predecessor density gives a uniform-in-N positive layer floor. -/
 theorem COUNTEREXAMPLE_FORCES_EVENTUAL_LAYER_FLOOR
     (hPred : ActualPredecessorDensity) (hNot : ¬ Collatz) :
-    ∁ δ : ℝ, 0 < δ ∥ ∃ N₀ : ℕ,
+    ∃ δ : ℝ, 0 < δ ∧ ∃ N₀ : ℕ,
       ∀ N : ℕ, N₀ ≤ N → δ < layerMax N := by
   rcases NOT_COLLATZ_HAS_BAD hNot with ⟨n, hn⟩
   rcases BAD_HAS_ELIGIBLE_TARGET n hn with ⟨c, hc, hc3⟩
