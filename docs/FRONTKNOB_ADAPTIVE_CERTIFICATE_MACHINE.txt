@@ -1,0 +1,511 @@
+ATTACK-ON-STOKES | B-TIER DERIVATION
+FRONTKNOB_ADAPTIVE_CERTIFICATE_MACHINE
+Variant: ADAPTIVE_TUBE_V1
+Date: 2026-12-07
+Source base: 33cebc3b32046ce61770f04fb493c27447a26018
+Parent: ../B-Tier.txt, section 6.6.
+Reference: computational-construction/frontknob_adaptive_t3.py.
+Dependencies: RATIONAL_PATH_V1, C02, C03, F03.
+Classification: explicit adaptive rational checker and on-paper
+soundness/completeness. Prepared source and analytic controls;
+NOT executed, Lean-proved, or operationally benchmarked.
+
+0. EXACT TARGET
+
+Retain the angular three-torus, normalized Haar measure, unit
+viscosity, real mean-zero solenoidal H=H^3 data and
+
+ K_m={a in H: ||a||_(H^4)<=m}, m integer >=1.
+
+The reference RATIONAL_PATH_V1 is unchanged. This new variant
+uses independently chosen spatial subdivisions and local validation
+blocks, with a small-data terminal test. For a finite certificate
+B define C_ad(h,m,B), h integer >=0, by the checker below.
+
+ h>=1: exists B C_ad(h,m,B) iff every a in K_m has tau(a)>h.
+ h=0:  exists B C_ad(0,m,B) iff every a in K_m has tau(a)=infinity.
+
+The sentinel h=0 denotes GLOBAL certification, not survival
+at time zero. Rational positive m is also accepted by the
+checker for small-data controls, but the arithmetic theorem
+uses integer m. All PDE readouts refer to the angular reference
+cell. Universal regularity transfers to the original unit torus
+by the exact rescaling already stated in RATIONAL_PATH_V1.
+
+The theorem receives the local mild solution, uniqueness,
+classical persistence and continuation inputs of C02/F03,
+and the rational-path approximation argument of the preceding
+reference machine. It does not establish those interfaces
+in Lean, and no global regularity assumption is used in
+soundness. Completeness is conditional on the corresponding
+actual sector survival or global regularity.
+
+1. ADAPTIVE ERROR-TUBE LEMMA
+
+Keep the exact rational Fourier states, full nonlinear residual,
+Bernstein coefficient tests and C=256 from RATIONAL_PATH_V1.
+On a block I=[t0,t1], of length Delta>0, the continuous
+piecewise affine reference v satisfies
+
+ ||v||_(C(I,H))<=V;
+ ess sup_(I) ||r_v||_H<=r;
+ r_v=v_t-Delta_x v+P div(v tensor v).
+
+The block may contain arbitrarily many affine time segments.
+The residual checks include ALL generated Fourier modes.
+Suppose the incoming actual datum u(t0) satisfies
+||u(t0)-v(t0)||_H<=e. Let E>0 and q>0 be rational numbers
+with q^2>=Delta. Require
+
+ C q (2V+2E)<=1/2;                                 (T1)
+ e+Delta r+C q (2VE+E^2)<=E.                        (T2)
+
+Proof: let w=u-v. Write the perturbation mild map with
+initial w0 and source -r_v. Its nonlinear terms are
+B(v,w)+B(w,v)+B(w,w), with sign minus in the map.
+The semigroup contraction and the heat--Leray bound from
+C02 give, on the radius-E ball of C(I,H),
+
+ ||Phi(w)||<=e+Delta r+C sqrt(Delta)(2VE+E^2);
+ ||Phi(w)-Phi(z)||<=C sqrt(Delta)(2V+2E)||w-z||.
+
+Use (T1),(T2). The map preserves the ball and is a strict
+contraction. Its unique fixed point yields an actual mild
+solution u=v+w on the closed block, and local uniqueness
+identifies it with the original solution on the overlap.
+The endpoint permits a new local restart. Moreover
+
+ sup_I ||u-v||_H<=E;
+ ||u(t1)-v(t1)||_H<=e_out,
+ e_out=e+Delta r+C q(2VE+E^2)<=E.                   (T3)
+
+Use e_out, not automatically 2e, as the next error budget.
+For the bound R of an entire certificate, require V+E<=R.
+The initial norm is also checked with the incoming error.
+The interval lengths, residual tolerances and tube radii
+are allowed to vary independently between blocks.
+
+The B-Tier proof establishes why the contraction count
+need not grow with the number of affine interpolation knots.
+At each block boundary the state and time must match
+exactly. The checker uses only the exact rational
+endpoint norms and Bernstein residual tests at each segment,
+and (T1),(T2) at the block level. No unvalidated time
+sampling, float error estimate, or continuation of a
+projected nonlinear equation is used.
+
+2. SPATIAL COVER BY ADAPTIVE FOURIER BOXES
+
+Fix an integer cutoff N>=0 and list the nonzero half-lattice
+modes in [-N,N]^3, ordered lexicographically as in
+RATIONAL_PATH_V1. Each k has six real coordinates x_(k,j)
+(real and imaginary parts of the three vector components).
+The actual full Fourier coefficients at -k are conjugates.
+Write w_k=1+|k|^2. The H^r squared norm of the retained
+vector is sum_(k,j) 2 w_k^r x_(k,j)^2.
+
+Start with the root box
+
+  -m/w_k^2 <= x_(k,j) <= m/w_k^2.
+
+Every member of K_m has its retained coefficients in this
+box, because each nonnegative term of its H^4 norm is
+bounded by m^2. A split bisects one rational coordinate
+interval into two closed child intervals. The children
+cover the parent, including the shared boundary.
+
+For a box B=product [l_i,u_i], let c_i be the closest point
+of that interval to zero:
+
+ c_i=max(l_i,min(0,u_i));
+ L4(B)=sum_i 2 w_i^4 c_i^2.
+
+Here i indexes six real coordinates per half-mode. If
+L4(B)>m^2, no datum in K_m can have its retained vector
+in B; that leaf can be excluded. No exclusion at equality.
+Solenoidality is not needed for this lower energy bound.
+
+If L4<=m^2, reconstruct the raw real Fourier vector c
+and project each nonzero coefficient by the exact rational
+orthogonal Leray matrix. Let q_B be the resulting vector.
+Projection is contractive in H^4, so q_B belongs to K_m
+and is a smooth rational Fourier polynomial. It need not
+belong to B after projection. This is intentional.
+
+Define
+
+ D3(B)=sum_i 2 w_i^3 max((l_i-c_i)^2,(u_i-c_i)^2);
+ S=m^2-L4(B)>=0.
+
+For any a in K_m whose retained vector x belongs to B,
+orthogonal projection fixes P_N a, and the H^3 squared
+distance to q_B is bounded by the squared distance to
+c in the retained band plus the exact tail norm squared.
+The latter is at most S/(1+(N+1)^2), because the retained
+H^4 energy is at least L4, and omitted frequencies have
+|k|>=N+1. Thus
+
+ ||a-q_B||_H^2<=D3(B)+S/(1+(N+1)^2).
+
+There is another bound, especially useful near the
+H^4 energy boundary. For each coordinate, c_i(x_i-c_i)>=0,
+so (x_i-c_i)^2<=x_i^2-c_i^2. Hence
+
+ ||a-q_B||_(H^4)^2
+ <=||P_N a-c||_(H^4)^2+||a-P_N a||_(H^4)^2
+ <=m^2-L4(B)=S.
+
+All data and centers are mean-zero, so
+||a-q_B||_(H^3)^2<=||a-q_B||_(H^4)^2/2<=S/2.
+
+Combining gives the rational upper bound
+
+ r_B^2=min(S/2,D3(B)+S/(1+(N+1)^2)).                (BOX)
+
+This quantity is the actual certified upper bound; it
+need not be the exact radius of the box's data fiber.
+N=0 is allowed: the root has no retained coordinates,
+center zero and r_B^2=m^2/2. The checker never assumes
+an ambient H^4 ball is compact in H^4.
+
+Every leaf of a finite full binary subdivision is either
+excluded by L4>m^2 or supplied an error tube starting at
+q_B with incoming e>=0 and e^2>=r_B^2. The checker
+verifies the entire tree, not an arbitrary list of
+successful leaves. The flat preorder encoding preserves
+both children of every split. A missing child, extra
+node or false exclusion is rejected.
+
+For arbitrary positive rho, choose N so
+m^2/(1+(N+1)^2)<rho^2/4. Then finitely many uniform
+bisections of all coordinates make D3<rho^2/4 throughout
+the surviving boxes. By BOX every such box has r_B<rho.
+This proves existence of finite covers with arbitrarily
+small verified radii. The actual certificate may prune
+or stop earlier in any branch. No brute-force enumeration
+of a complete rational coefficient grid is required.
+
+3. SMALL-DATA TERMINAL CERTIFICATE
+
+The angular torus has Poincare constant one in the
+squared Fourier norms, since every nonzero mode has
+|k|^2>=1. Let
+
+ Y=||u||_(H^3)^2; Z=||grad u||_(H^3)^2>=Y.
+
+The algebra bound A=104 from RATIONAL_PATH_V1 and the
+actual H^3 energy identity give
+
+ (1/2)Y'+Z<=104 Y sqrt(Z)<=104 sqrt(Y) Z.
+
+Choose the rational radius epsilon_*=1/256. On
+||u||_(H^3)<=epsilon_* the nonlinear coefficient is
+at most 104/256<1/2, so Y'+Z<=0 and Y'<=-Y.
+By continuity and the strict margin in that coefficient,
+the closed ball is forward invariant. More explicitly
+use a slightly larger small radius below 1/208 in the
+bootstrap; the differential inequality prevents the
+norm crossing epsilon_* from below. For H^3 initial
+data use positive-time smoothing, the identity on
+positive regular times and continuity at the initial
+time. The H^3 restart criterion rules out a finite
+terminal lifespan inside the invariant ball.
+
+Thus for an actual datum b of H^3 norm <=epsilon_*,
+
+ tau(b)=infinity;
+ ||u_b(t)||_(H^3)^2<=||b||_(H^3)^2 exp(-t);
+ integral_0^infty ||u_b(t)||_(dot H^1)^4 dt
+ <=epsilon_*^4/2.                                 (SMALL)
+
+This is the classical small-data argument in the
+specified angular unit-viscosity norm, not a claim
+of arbitrary-data regularity. At a certified tube
+endpoint v(T), with error e_out, SMALL is accessible
+by the rational tests
+
+ 0<=e_out<=epsilon_*;
+ ||v(T)||_(H^3)^2 <= (epsilon_*-e_out)^2.
+
+The actual endpoint then belongs to the invariant ball,
+and the entire remaining evolution is certified. Zero
+blocks are permitted if the initial box already has
+this property. For finite-horizon mode h>=1, a tube
+leaf must either end at T>h or satisfy SMALL. In global
+mode h=0, EVERY nonexcluded leaf must satisfy SMALL.
+A claimed finite-horizon bound R must include all
+validated blocks and the initial data. In global mode
+R>=1 also dominates the small tail radius.
+
+If T_max is the largest terminal time across the finite
+leaves of a global certificate, all its initial data
+have the uniform action bound
+
+ integral_0^infty ||u_a(t)||_(dot H^1)^4 dt
+ <= T_max R^4 + epsilon_*^4/2.                     (GA)
+
+The action on the finite prefix is bounded by the
+certified physical norm, and SMALL supplies the tail.
+This is a numerical upper bound of a validated certificate,
+not an unconditional estimate for every m.
+
+4. EVENTUAL SMALLNESS AND ONE-HORIZON REDUCTION (T^3 ONLY)
+
+For the reference cell the F03 product/energy calculation
+also applies with H^1 in place of H^3. Set
+Y1=||u||_(H^1)^2 and Z1=||grad u||_(H^1)^2>=Y1.
+It gives, with a fixed C1>0,
+
+ Y1'+Z1<=C1 ||u||_(dot H^1)^4 Y1<=C1 Y1^3.
+
+Choose a fixed positive rational eta with C1 eta^2<1/2.
+This is possible by the finite classical Sobolev constants;
+an explicit numerical enclosure for C1 is a separate
+native quantitative obligation. The checker in section 3
+does NOT rely on knowing this constant. On Y1<=eta,
+Y1'<=-Y1/2. The strict choice of eta and continuity
+give persistence and decay throughout the remaining
+regular interval. The fourth-power action from that
+time onward is bounded by eta^2. If the lifespan were
+finite, F03's improper-action continuation criterion
+would give a contradiction. Thus entry to Y1<=eta
+implies global survival in the H^3 solution class.
+
+On the mean-zero angular torus, the actual L^2 energy
+identity implies, on every shorter regular interval,
+
+ integral_0^T Y1(t)dt<=2 integral_0^T ||grad u||_2^2 dt
+                    <=||a||_2^2<=m^2.
+
+Define the fixed-sector horizon H_m=1+ceil(m^2/eta).
+If tau(a)>H_m, the integral bound forces at least one
+regular t0<=H_m with Y1(t0)<eta. It follows that
+
+ forall a in K_m: tau(a)>H_m iff tau(a)=infinity.    (ONE-H)
+
+The displayed equivalence is pointwise for a in K_m;
+equivalently all-sector survival beyond this one horizon
+is equivalent to all-sector global regularity. The
+choice of eta is fixed before m. This is a classical
+energy/restart mechanism, not a universal bound on the
+lifespan or a proof that every a reaches H_m. Its
+uniform numerical realization needs an explicit C1
+bound. No extension of ONE-H to arbitrary dimensions,
+noncompact domains, or forced NSE is asserted.
+
+If every a in K_m is globally regular, compactness
+and finite-horizon stability give a finite M1=
+sup_(a in K_m,t<=H_m)||u_a(t)||_(H^3). For each such
+a choose t0 as above. Integrate F03's H^3 inequality,
+now keeping Z3>=Y3, to obtain for t>=H_m
+
+ Y3(t)<=M1^2 exp(-(t-H_m)+C3 eta^2).
+
+Thus the H^3 norm tends uniformly to zero over the
+sector. It also has a finite uniform global bound,
+M_infty<=M1 exp(C3 eta^2/2). The action tail after
+H_m is at most eta^2. In particular one can choose an
+integer T>=1 at which ALL members of K_m have
+H^3 norm <epsilon_*/4. This conclusion is derived
+from all-sector global regularity, not assumed in
+the proof of global certificate soundness.
+
+5. SOUNDNESS AND COMPLETENESS OF THE ADAPTIVE PREDICATE
+
+Soundness: the tree covers every datum in K_m. A valid
+excluded leaf contains no such datum. For a datum in
+a tube leaf, BOX bounds its initial error. Each block
+has the actual error estimate T1--T3. The final leaf
+test either certifies survival beyond the required
+horizon or the invariant small-data ball. This proves
+both finite and global acceptance implications, with
+the common physical bound R on the appropriate slab.
+In global mode GA is an additional computable bound.
+
+Finite-horizon completeness: suppose all sector data
+survive past h. Put M=sup_(a in K_m,t<=h)||u_a(t)||_H,
+which is finite by compactness and local stability.
+Choose integer R=ceil(2 max(1,M))+3, and V=R-2.
+Choose dyadic q=2^(-k) small enough that
+q<=1/(8 C R); let delta=q^2, L=h/delta+1 and T=L delta.
+The reference local theory gives every sector path
+through h+delta with norm <=2 max(1,M)<V. Set
+rho=2^(-L-4). Use section 2 to construct a finite
+subdivision whose surviving leaves have verified
+initial radius <=rho. Each center is a rational
+Fourier polynomial in K_m, so its regular solution
+is smooth on [0,T], including time zero.
+
+For every center use the preceding RATIONAL_PATH_V1
+approximation proof to produce continuous rational
+piecewise-affine Fourier approximations of its actual
+solution, exactly starting at the center, with all
+block boundaries as knots, norm <=V, and Bernstein
+residual bounds <=rho. This is possible by approximation
+in C H^5 and derivative in L^infinity H^3 on the
+regular slab; choose residual norm <rho/4 before
+the three Bernstein coefficient bounds. The finite
+validation block partition is fixed BEFORE refining
+the affine path mesh, avoiding a circular precision
+requirement.
+
+On block j take incoming error e_j (initially rho),
+r=rho and E_j=2(e_j+delta rho). By induction
+e_j<=(3*2^j-2)rho and E_j<=3*2^L rho=3/16. Then
+Cq(2V+2E_j)<=1/2 and T2 holds, since
+e_j+delta rho=E_j/2 and Cq(2V+E_j)<=1/2.
+T3 provides the next incoming error, no larger than E_j.
+Also V+E_j<R. All checks pass. This proves existence
+of an adaptive certificate with
+
+ M<=R<=2 max(1,M)+4.
+
+Global completeness: suppose all sector data are global.
+By section 4, choose integer T>=1 with uniform terminal
+norm <epsilon_*/4 and finite M_infty. Take
+R=ceil(2 max(1,M_infty))+3, V=R-2. Use the same
+delta=q^2 and L=T/delta (no +1 required), and set
+rho=2^(-L-4)*(epsilon_*/4).
+The same finite cover and approximation argument works,
+with E_j<=3*2^L rho<epsilon_*/4. Additionally choose
+the rational endpoint approximation to have H^3 error
+<epsilon_*/4. The final approximate state norm is
+<epsilon_*/2; the certified error is <epsilon_*/4.
+The SMALL test passes on every leaf. Consequently a
+global certificate exists, with R bounded above by
+2 max(1,M_infty)+4. No generator is required for
+this existence proof. No practical size or runtime
+bound follows from the construction.
+
+6. EXACT FINITE ENCODING AND CHECKER
+
+Source: computational-construction/frontknob_adaptive_t3.py.
+Imports the full Fourier residual and rational parsing
+primitives of the unchanged frontknob_rational_t3.py.
+Certificate schema:
+
+ {"N": N, "R": R, "nodes": [node,...]}
+
+N is a nonnegative integer; R is a positive integer.
+Nodes form a flat preorder list:
+ {"kind":"split","coord":j}
+ {"kind":"exclude"}
+ {"kind":"tube","radius":e,"blocks":[block,...]}
+
+Coordinates j use the fixed order of the half-lattice
+and the six real coefficients. Split the exact rational
+interval at its midpoint, left child first.
+Each block has fields:
+ {"V":V,"E":E,"r":r,"q":q,"knots":[[time,state],...]}
+
+Time is global rational time starting at zero; all
+block boundaries match the preceding endpoint exactly.
+Rational values are integers or rational strings, not
+floating values. The inherited Fourier state format
+imposes actual divergence freedom, reality and zero
+mean. All residual and squared norm comparisons are
+exact Fraction arithmetic. The first state of a tube
+must equal the deterministic projected box center.
+
+The finite verifier walks the entire cover using an
+explicit stack. It rejects missing and excess nodes.
+For valid codes all loops are finite in the ideal
+unbounded resource model. It uses the same natural
+byte code as RATIONAL_PATH_V1 and can exhaustively
+enumerate codes. The two variants' code sizes, runtimes
+and minimum accepted codes are not identified. The
+reference Python source is not a formal machine-index
+arithmetization. Fixed hardware/host limitations,
+interruptions and implementation errors are UNKNOWN;
+failed searches are not singularity evidence.
+
+Prepared positive control:
+ fixtures/adaptive_small_sector.json
+for the rational radius m=1/256, N=0, R=1, one
+zero-block tube of incoming radius 1/256. The root
+radius squared is m^2/2 and the initial center is zero,
+so SMALL supplies a global certificate. The exact same
+file must reject for integer m=1. This is an analytical
+control, not an executed acceptance receipt.
+
+Prepared unit controls test the empty root exclusion,
+incomplete tree, exact root geometry, zero reference
+block with a nonzero error, rejection of an undersized
+tube, a nonzero small terminal Fourier state and
+nonlinear frequencies outside the input support.
+File: computational-construction/test_frontknob_adaptive_t3.py.
+These tests have NOT been run. No numerical experiment
+or benchmark is claimed.
+
+7. IMPLICATION FOR FRONTKNOB AND THE THREE BRANCHES
+
+For the angular reference smooth periodic problem R_NSE,
+the compact sectors cover smooth data. Every sector
+failure in H^4 can be shifted at a small positive time
+to a smooth failure by C02 smoothing. Hence
+
+ R_NSE iff forall m>=1 exists B C_ad(0,m,B)
+       iff global-sector certificate search is total.
+
+This is a one-input version of the earlier two-input
+arithmetic problem, of the same Pi^0_2 upper form.
+ONE-H supplies a second route to removing the horizon
+parameter: choose the energy-dependent finite horizon
+H_m and use the exact finite-horizon predicate. A
+uniform explicit rational eta requires the native C1
+estimate. No logical completeness or independence
+of the specific arithmetic sentence is established.
+
+The global predicate returns a genuine physical
+majorant R(m) and the uniform total-action bound GA.
+If a sufficiently strong sound theory T proves the
+exact arithmetic equivalence and proves R_NSE, the
+program returning a checked radius and terminal time
+has provably total computation in T. This makes the
+absence of any T-provably total physical majorant
+of the (finite, if regularity holds) sector maximum
+M_infty(m) a sufficient true-but-unprovable route.
+A comparable action-majorant condition uses GA.
+These are conditional proof-theoretic criteria, not
+known growth lower bounds, and do not claim necessity.
+
+A genuine QUANTUM_OBSTRUCTION witness makes global
+acceptance impossible for one integer sector. The
+COMPUTATIONAL_CONSTRUCTION branch seeks universal
+termination. MATHEMATICAL_UNDECIDABILITY seeks a
+genuine theory-relative obstruction to proving
+that termination. GGH native representation
+soundness/completeness and the fixed-law MMSM
+coverage gap remain independent providers.
+
+8. STATUS AND NEXT WORK
+
+This checker improves covering and local error
+propagation flexibility; it is not shown efficient.
+High-frequency cutoff sizes and tube growth can
+still make certificates enormous. The exhaustive
+search exists only to specify the recursive predicate.
+A separate adaptive GENERATOR with certified
+fallback and error control, better local stability
+bounds, and realistic complexity tests are future
+work. The positive analytic controls are prepared
+but unexecuted. Formalize the rational checker,
+Sobolev local estimates, full residual computation,
+box coverage, small-ball invariance and native
+classical solution readout before a formal pass.
+The one-horizon reduction remains a periodic
+three-dimensional result with the stated constants.
+
+Preserve RATIONAL_PATH_V1 and the earlier physical
+and action margin depth variants. The frozen
+MMSM_ALL_DIMENSIONS_BOTH_DOMAINS goal and the
+provider/toolchain/dependency pins remain unchanged.
+Provider observation:
+randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+NOTE-0051. No local Lean/Lake/kernel execution,
+explicit hashing, checker/test execution, new worker
+assignment, CI polling, certification, evidence promotion
+or binary publication. Earlier worker-07 assignment is
+not inspected, retried or extended.
+
+END ADAPTIVE TUBE V1 B-TIER DERIVATION

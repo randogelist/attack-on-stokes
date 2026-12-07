@@ -604,6 +604,25 @@ is still a separate frontier.
 
 6.6 FRONTKNOB binary extinction and the constructive conjecture.
 
+Adaptive reference-cell certificate variant ADAPTIVE_TUBE_V1:
+  docs/FRONTKNOB_ADAPTIVE_CERTIFICATE_MACHINE.txt
+  computational-construction/frontknob_adaptive_t3.py
+Use a verified rational Fourier box tree, pruning by the H^4
+energy budget and certifying each remaining box with one local
+mild error tube. The incoming/outgoing radii use exact rational
+contraction inequalities, with multiple affine knots per block.
+On the angular T^3, a verified terminal H^3 radius <=1/256 gives
+a global exponentially decaying tail. The new sentinel h=0
+requires that tail for every leaf, giving a one-input global
+sector certificate predicate. Classical energy/restart also gives
+tau(a)>H_m iff tau(a)=infinity on K_m, for H_m=1+ceil(m^2/eta)
+with fixed sufficiently small rational eta for the H^1 estimate.
+An explicit C1 bound is a native obligation; the actual small
+H^3 checker does not require it. Global acceptance provides R and
+the total-action bound T_max R^4+(1/256)^4/2. This source and its
+analytic controls are unexecuted and not a proved efficient solver.
+No high-dimensional or unrestricted Euclidean tail extrapolation.
+
 Concrete reference-cell certificate variant RATIONAL_PATH_V1:
   docs/FRONTKNOB_RATIONAL_CERTIFICATE_MACHINE.txt
   computational-construction/frontknob_rational_t3.py
@@ -951,6 +970,7 @@ C08       Fixed superlow oracle dimensional reduction           CONDITIONAL_ASSE
 C09       FRONTKNOB_BINARY_EXTINCTION and FK-TOT                CONDITIONAL_ASSEMBLY
 C09a      FRONTKNOB physical amplification/extinction depth     PAPER_DERIVATION
 C09b      FRONTKNOB rational T3 finite certificate machine      PREPARED_UNEXECUTED
+C09c      FRONTKNOB adaptive T3/global certificate machine      PREPARED_UNEXECUTED
 C10       Constructive totality/extinction bound               OPEN_CONJECTURE
 C11       General Baire tree, Kleene O, ordinal route            PAPER_CONSTRUCTION
 I01       Lock formal theory and exact arithmetic encoding       OPEN_FORMALIZATION

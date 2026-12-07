@@ -1,0 +1,52 @@
+{
+  "schema": "frontknob-adaptive-certificate-machine-v1",
+  "target": "FRONTKNOB_ADAPTIVE_CERTIFICATE_MACHINE",
+  "variant": "ADAPTIVE_TUBE_V1",
+  "branch": "main",
+  "tier": "B-Tier",
+  "status": "paper_derivation_and_unexecuted_reference_source",
+  "frozen_project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "scope": "angular T^3, viscosity 1, H^4 sector in H^3; global tail reference cell only",
+  "specification": "docs/FRONTKNOB_ADAPTIVE_CERTIFICATE_MACHINE.txt",
+  "source": "computational-construction/frontknob_adaptive_t3.py",
+  "dependencies": [
+    "computational-construction/frontknob_rational_t3.py",
+    "docs/FRONTKNOB_RATIONAL_CERTIFICATE_MACHINE.txt",
+    "docs/QE_PDE_ACTION_CONTINUATION.txt"
+  ],
+  "contracts": {
+    "finite": "h>=1: exists B C_ad(h,m,B) iff every member of K_m survives past h",
+    "global": "h=0: exists B C_ad(0,m,B) iff every member of K_m is globally regular",
+    "tube": "C q (2V+2E)<=1/2; e+Delta r+C q(2VE+E^2)<=E",
+    "box": "exclude iff L4>m^2 is a permitted sufficient exclusion; squared radius min((m^2-L4)/2,D3+(m^2-L4)/(1+(N+1)^2))",
+    "tail": "certified endpoint H^3 norm <=1/256 implies global decay; action tail <=(1/256)^4/2",
+    "one_horizon": "H_m=1+ceil(m^2/eta), fixed rational eta satisfying C1 eta^2<1/2; explicit C1 enclosure remains native quantitative obligation"
+  },
+  "controls": {
+    "fixture": "computational-construction/fixtures/adaptive_small_sector.json",
+    "tests": "computational-construction/test_frontknob_adaptive_t3.py",
+    "executed": false,
+    "description": "known small rational sector and negative/unit controls, not integer-sector evidence"
+  },
+  "nonclaims": [
+    "no complete generator or measured speedup",
+    "no executed certificate acceptance",
+    "no proof of all-sector totality",
+    "no independence or singularity result",
+    "no native proof in Lean",
+    "no arbitrary-dimensional small-data tail extension"
+  ],
+  "evidence": {
+    "source_preparation": true,
+    "reference_executed": false,
+    "formal_checker_verified": false,
+    "native_work_pass": false,
+    "compiler_worker_assigned": false,
+    "compiler_request_submitted": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "provider_pin_changed": false,
+    "goal_changed": false
+  }
+}
