@@ -1,5 +1,5 @@
 {
-  "schema": "hardy-littlewood-ax-wx-native-work-v2",
+  "schema": "hardy-littlewood-ax-wx-native-work-v3",
   "classification": "SCOPED_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
   "package": "attack-on-hardy-littlewood",
   "worker": "leaner-e-02",
@@ -55,6 +55,19 @@
       }
     ]
   },
+  "named_conditional_closure_target": {
+    "request_id": "hardy-littlewood-conditional-closure-20261207-e02-f4241b96-01",
+    "source_commit": "f4241b961b751d1ac57a70844ea84036718d5a78",
+    "target": "+AttackOnHardyLittlewood:leanArts",
+    "worker": "leaner-e-02",
+    "scheduler_commit": "96cef1e1a2847b8eda9b3832882ac1962a6d5793",
+    "state": "SUBMITTED_TERMINAL_RESULT_NOT_YET_RECORDED",
+    "frontdoors": [
+      "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE",
+      "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FROM_WX_COMPONENTS",
+      "AttackOnHardyLittlewood.AX_RH_AX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED"
+    ]
+  },
   "audited_canonical_endpoints": [
     "AttackOnHardyLittlewood.AX_RH_WX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED",
     "AttackOnHardyLittlewood.AX_AHVRPNT_WX_TWO_POINT_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED",
@@ -75,7 +88,8 @@
   "naming_convention": {
     "AX": "accepted A-Tier axiom input",
     "WX": "work-required unresolved axiom or provider",
-    "promotion_rule": "WX may become AX only by explicit user acceptance"
+    "promotion_rule": "WX may become AX only by explicit user acceptance",
+    "promotion_bundle": "PairPromotedAxiomInputs"
   },
   "evidence_boundary": {
     "proves_hardy_littlewood": false,
