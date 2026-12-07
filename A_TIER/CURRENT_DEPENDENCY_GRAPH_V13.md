@@ -243,29 +243,35 @@ flowchart LR
   FIRST[first accessible radial endpoint]
   C[GGH_C: universal exact coverage]
   O[GGH_O: actual accessible obstruction]
+  NOTO[not GGH_O]
+  NOTC[not GGH_C]
 
   SMALL --> FIRST
   OPEN --> FIRST
   MISS --> FIRST
   FIRST --> O
-  C <--> O
+
+  C --> NOTO
+  NOTO --> C
+  O --> NOTC
+  NOTC --> O
 
   classDef open fill:#fff3e0,stroke:#ef6c00,stroke-dasharray: 5 5;
   classDef target fill:#ffebee,stroke:#c62828;
+  classDef theorem fill:#e8f5e9,stroke:#2e7d32;
   class SMALL,OPEN,MISS open;
-  class FIRST target;
-  class C,O target;
+  class FIRST,C,O target;
+  class NOTO,NOTC theorem;
 ```
 
 The logical identity is:
 
 ```text
-GGH_C iff not GGH_O.
+GGH_C iff not GGH_O,
 ```
 
-The bidirectional arrow in the diagram denotes complementarity, not equivalence
-of truth values without the displayed openness and small-data hypotheses. The
-identity chooses no branch.
+and equivalently `GGH_O iff not GGH_C`, under the displayed openness and
+small-data hypotheses. The identity chooses no branch.
 
 ---
 
