@@ -1,0 +1,30 @@
+{
+  "schema": "sieg-und-heil-frontier-v3",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_SUBMITTED_UNVERIFIED",
+  "capstone": "MasterPackage.FrontierV3.MASTER_FRONTIER_V3_CLOSES_V10",
+  "public_frontdoor": "MasterPackage.PublicFrontdoorV10.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V10",
+  "registered_endpoint_count": 3,
+  "challenger_inhabitant_as_input": false,
+  "obligation_groups": [
+    "four direct sectors",
+    "one-point character-wise lift with q=1 anchor",
+    "twin exact-ratio and Bernstein coordinate link",
+    "GP/HVR exact coordinate identification",
+    "AHVR<->GP logical rib",
+    "BKQR<->Herglotz logical rib"
+  ],
+  "evidence": {
+    "native_work_check": {
+      "state": "SUBMITTED",
+      "source_commit": "cd321bc8b4bc85d458aebce35262a24c33a2a00a",
+      "scheduler_commit": "82b7b1fd306bc78bf1a4bf1dc60ce360704ab52d",
+      "request_id": "master-frontier-v3-cd321bc8-e01-r1",
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.FrontierV3:leanArts",
+      "terminal_result": "UNKNOWN"
+    },
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
