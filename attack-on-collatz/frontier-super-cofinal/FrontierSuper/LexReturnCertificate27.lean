@@ -9,9 +9,9 @@ A finite edge is tagged as either:
 * `depth`: the coarse phase is unchanged and a supplied depth measure
   decreases.
 
-The Boolean checker verifies all finite-state phase conditions.  The coverage
+The Boolean checker verifies all finite-state phase conditions. The coverage
 obligation identifies every actual first return with a listed edge and proves
-the depth decrease only for depth-tagged edges.  This interface is intended for
+the depth decrease only for depth-tagged edges. This interface is intended for
 phase plus valuation certificates.
 -/
 
@@ -60,7 +60,7 @@ def checkEdges (C : FiniteLexReturnCertificate27) :
 def check (C : FiniteLexReturnCertificate27) : Bool :=
   C.checkEdges C.edges
 
-/-- Dynamic obligation associated to a listed edge.  Phase edges require no
+/-- Dynamic obligation associated to a listed edge. Phase edges require no
 additional numeric inequality; depth edges require strict depth decrease. -/
 def EdgeCompatible (C : FiniteLexReturnCertificate27)
     (depth : ℕ → ℕ) (e : LexReturnEdge27 C.stateCount)
@@ -112,11 +112,12 @@ theorem natLexReturnMeasure27_of_finiteCertificate
     NatLexReturnMeasure27
       (fun n => C.phaseRank (C.stateOf n)) depth := by
   intro m n hret
-  obtain ⟨e, he, hm, hn, hdynamic⟩ := hvalid.2 hret
+  obtain ⟨e, he, hcomp⟩ := hvalid.2 hret
+  unfold FiniteLexReturnCertificate27.EdgeCompatible at hcomp
+  rcases hcomp with ⟨hm, hn, hdynamic⟩
   have hedge : C.checkEdge e = true :=
     lexCheckEdges_sound C C.edges hvalid.1 e he
   unfold FiniteLexReturnCertificate27.checkEdge at hedge
-  unfold FiniteLexReturnCertificate27.EdgeCompatible at hdynamic
   cases hkind : e.kind with
   | phase =>
       simp only [hkind] at hedge hdynamic
@@ -131,7 +132,7 @@ theorem natLexReturnMeasure27_of_finiteCertificate
       constructor
       · have hphase := of_decide_eq_true hedge
         simpa [hm, hn] using hphase
-      · exact hdynamic.2.2
+      · exact hdynamic
 
 /-- Finite lexicographic certificate plus bad-orbit capture implies shortcut
 Collatz. -/
