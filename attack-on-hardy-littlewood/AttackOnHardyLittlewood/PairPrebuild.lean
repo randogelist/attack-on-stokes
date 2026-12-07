@@ -61,6 +61,17 @@ theorem pairPrebuildSpine : PairBridgeSpine pairPrebuildStatements where
     · intro _ _
       trivial
 
+/-- The same synthetic bridge exposed as six separately named WX inputs. -/
+theorem pairPrebuildBridgeWorkInputs :
+    PairBridgeWorkInputs pairPrebuildStatements where
+  WX_LOGDERIV_TO_WEIGHTED := pairPrebuildSpine.logDerivativeReceiver
+  WX_WEIGHTED_PRIME_PAIR := pairPrebuildSpine.weightedPrimePair
+  WX_TOEPLITZ_EQUIVALENCE := pairPrebuildSpine.toeplitzEquivalence
+  WX_BANDLIMITED_EQUIVALENCE := pairPrebuildSpine.bandLimitedEquivalence
+  WX_CHEBYSHEV_CURVATURE_EQUIVALENCE :=
+    pairPrebuildSpine.curvatureEquivalence
+  WX_RAMANUJAN_GRAM_EQUIVALENCE := pairPrebuildSpine.ramanujanEquivalence
+
 /-- Closed named inputs, including `WX_PAIR_BRIDGE_SPINE`. -/
 theorem pairPrebuildConditionalClosureInputs :
     PairConditionalClosureInputs pairPrebuildStatements where
@@ -84,6 +95,13 @@ def pairPrebuildComponents :
   assemble := by
     intro _ _ _ _ _
     trivial
+
+/-- Closed all-component input bundle for the strongest conditional front door. -/
+theorem pairPrebuildFullyDecomposedClosureInputs :
+    PairFullyDecomposedClosureInputs pairPrebuildStatements where
+  AX_RH := True.intro
+  WX_PAIR_LOGDERIV_COMPONENTS := pairPrebuildComponents
+  WX_PAIR_BRIDGE_COMPONENTS := pairPrebuildBridgeWorkInputs
 
 /-- Closed `AX_AHVRPNT`/`WX_TWO_POINT_INPUT` interface. -/
 def pairPrebuildAHVRInterface : AHVRPairInterface pairPrebuildStatements where
@@ -113,6 +131,12 @@ theorem PAIR_PREBUILD_CONDITIONAL_FORMAL_CLOSURE :
     PairStatements.AllPrimePairs pairPrebuildStatements :=
   HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE
     pairPrebuildStatements pairPrebuildConditionalClosureInputs
+
+/-- The eleven-component conditional closure is instantiated. -/
+theorem PAIR_PREBUILD_FULLY_DECOMPOSED_CONDITIONAL_FORMAL_CLOSURE :
+    PairStatements.AllPrimePairs pairPrebuildStatements :=
+  HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FULLY_DECOMPOSED
+    pairPrebuildStatements pairPrebuildFullyDecomposedClosureInputs
 
 /-- Canonical AX/WX direct receiver is fully instantiated. -/
 theorem PAIR_PREBUILD_AX_WX_DIRECT_RECEIVER :
