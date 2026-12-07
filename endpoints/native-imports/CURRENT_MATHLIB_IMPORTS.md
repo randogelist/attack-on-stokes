@@ -1,6 +1,6 @@
-# Current Mathlib direct-import register — scoped refresh
+# Current Mathlib direct-import register — N01
 
-Source revision: `2a6047e3ffe73936b763239b28dd243a1b407741` (main).
+Source revision: `cc57a7e01ab9c860c4ab22b4160d4a552c73c5fa` (main).
 Observed provider: `286f544daf68c3dbb0aba5f3493f105d92157d78` (unchanged).
 Status: **STATIC_SOURCE_INVENTORY; PARTIAL_REPOSITORY_COVERAGE**.
 
@@ -9,58 +9,51 @@ Status: **STATIC_SOURCE_INVENTORY; PARTIAL_REPOSITORY_COVERAGE**.
 It supersedes the older register for this scope only. It is not a native
 compiler result, an axiom audit, or a proof of independence from Mathlib.
 
-| Measure | Count |
-| --- | ---: |
-| Lean source files in inspected B-Tier package and Spine | 89 |
-| Distinct direct Mathlib names | 50 |
-| Direct caller/import pairs | 63 |
-| Distinct names absent from the legacy direct register | 21 |
-| Caller/import pairs using those omitted names | 22 |
-| Other names present in the legacy register | 29 |
+## Current source state
 
-The B-Tier package contributes 22 names / 29 sites; Spine contributes
-32 names / 34 sites; their name overlap is four. GGH is counted physically
-once under Spine. Comparison-only targets are included and must not be
-mistaken for production roots.
+| Measure | Baseline | N01 source |
+| --- | ---: | ---: |
+| Lean files in scoped directories | 89 | 90 |
+| Distinct direct Mathlib names | 50 | 47 |
+| Direct caller/import pairs | 63 | 57 |
+| Names absent from the legacy direct register | 21 | 20 |
+| Sites using names omitted by the legacy register | 22 | 21 |
 
-Method: use the existing B-Tier source-closure manifest for matching project
-blob identities; read the changed/new LeafCompatibility, QUANTUM_EXCLUSION,
-BoundedTuringComplexity and ActionContinuation headers; inspect all 41 Spine
-headers. The two new QUANTUM_EXCLUSION modules import Core only, so they add
-no direct Mathlib names. Existing Git object identities are read, not
-recomputed. The inspected B-Tier, Spine and provider directory identities
-were rechecked against the publication base.
+The original scan is preserved at source revision
+`2a6047e3ffe73936b763239b28dd243a1b407741`.
+N01 changes only the four existing caller files and adds the Init-only
+FiniteTraceCore. All other scoped Lean source identities match the baseline.
+The new register has 20 names / 27 sites under B-Tier (GGH counted under
+Spine), 29 names / 30 sites under Spine, and two common names.
 
-## Missing entries now registered
+## N01 removals (source only)
 
-| Module | Current direct sites |
-| --- | ---: |
-| `Mathlib.Algebra.BigOperators.Group.Finset.Defs` | 1 |
-| `Mathlib.Algebra.Field.GeomSum` | 1 |
-| `Mathlib.Algebra.Module.ZLattice.Basic` | 1 |
-| `Mathlib.Algebra.Order.BigOperators.Group.Finset` | 1 |
-| `Mathlib.Analysis.Calculus.ContDiff.Convolution` | 1 |
-| `Mathlib.Analysis.Complex.Conformal` | 1 |
-| `Mathlib.Analysis.Complex.Liouville` | 1 |
-| `Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc` | 1 |
-| `Mathlib.Data.ENNReal.Operations` | 1 |
-| `Mathlib.Data.Fintype.Basic` | 1 |
-| `Mathlib.MeasureTheory.MeasurableSpace.Defs` | 1 |
-| `Mathlib.MeasureTheory.Measure.Haar.Unique` | 1 |
-| `Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar` | 1 |
-| `Mathlib.MeasureTheory.Measure.MeasureSpace` | 2 |
-| `Mathlib.Order.CompleteLattice.Basic` | 1 |
-| `Mathlib.Tactic.ByContra` | 1 |
-| `Mathlib.Topology.Basic` | 1 |
-| `Mathlib.Topology.MetricSpace.Pseudo.Basic` | 1 |
-| `Mathlib.Topology.Order.LiminfLimsup` | 1 |
-| `Mathlib.Topology.Order.MonotoneConvergence` | 1 |
-| `Mathlib.Topology.UniformSpace.LocallyUniformConvergence` | 1 |
+| Caller | Retired direct import |
+| --- | --- |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/CappedTightness.lean` | `Mathlib.Tactic.Linarith` |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/CappedTightness.lean` | `Mathlib.Tactic.Positivity` |
+| `Spine/M02/HeatBudgetAdmission.lean` | `Mathlib.Tactic.Linarith` |
+| `Spine/M04/DualGP.lean` | `Mathlib.Tactic.ByContra` |
+| `Spine/M04/DualGP.lean` | `Mathlib.Tactic.Positivity` |
+| `Spine/M04/DualGP.lean` | `Mathlib.Tactic.Abel` |
 
-These are omitted direct-import *names*, not absent source modules. Do not
-add 21 to a stale total and present the result as today's count.
-Historical replacement marks remain caller-specific and unchanged;
-in particular ByContra and Pseudo.Basic still have current callers.
+[Pending replacement ledger](pending-nativization.tsv). All six sites are
+REMOVED_SOURCE_UNVERIFIED. Do not mark `!=!` until a matching native work
+check and caller-level replacement review. Three names disappear from
+this scoped direct list: ByContra, Positivity and Abel. Linarith remains
+directly imported by DualGP. They may remain transitively loaded.
+
+FiniteTraceCore depends only on IndexedSetCore and Lean Init. The original
+FiniteTrace Set-facing signatures remain in the compatibility wrapper.
+No native compilation or final certification has been performed.
+
+The revised [static closure](../../B-Tier-Lean-Tree-Mirror/LOCAL_IMPORT_CLOSURE.json)
+also incorporates the previously omitted ActionContinuation and
+BoundedTuringComplexity modules. The public aggregate's recorded Mathlib
+closure falls from 2,247 to 2,245 modules; Linarith remains transitive,
+Positivity no longer appears in this aggregate's recorded graph.
+The extended LocalImportsCheck closure still contains 2,336 Mathlib modules.
+These are static graph results, not compiled-environment observations.
 
 ## Remaining inventory coverage
 
@@ -93,5 +86,5 @@ python3 -B ci/list_mathlib_imports_static.py
 
 The generated source census is not a Lake reachability/minimal-import
 analysis. Only exact caller replacements with separately scoped evidence
-may be marked closed. No proof file, project goal, provider pin, existing
-cache, worker assignment, or evidence status has changed.
+may be marked closed. N01 updates proof-source implementations only. No project goal, provider pin,
+existing cache, worker assignment, or certified evidence status has changed.
