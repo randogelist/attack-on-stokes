@@ -6,8 +6,8 @@ import AttackOnHardyLittlewood.PairFrontier
 This module gives a completely inhabited synthetic model of every proposition,
 analytic component, and bridge in the B-Tier pair spine.  It is not a
 mathematical model of prime correlations.  Its role is to force the native work
-check through all public receiver and equivalence paths without introducing an
-axiom, `sorry`, or an asserted research conclusion.
+check through all public receiver and equivalence paths without introducing a
+new logical postulate, placeholder proof, or asserted research conclusion.
 -/
 
 namespace AttackOnHardyLittlewood
