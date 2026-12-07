@@ -1,0 +1,9 @@
+import MasterPackage.ChallengerAtlasV4
+
+set_option autoImplicit false
+
+#check MasterPackage.ChallengerAtlasV4.MASTER_CHALLENGER_ATLAS_V4
+#check MasterPackage.ChallengerAtlasV4.MASTER_AHVR_TO_ALL_SIX_EXACT_SPECIALISATIONS
+
+#print axioms MasterPackage.ChallengerAtlasV4.MASTER_CHALLENGER_ATLAS_V4
+#print axioms MasterPackage.ChallengerAtlasV4.MASTER_AHVR_TO_ALL_SIX_EXACT_SPECIALISATIONS

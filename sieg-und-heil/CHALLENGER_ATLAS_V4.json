@@ -1,0 +1,19 @@
+{
+  "schema": "sieg-und-heil-challenger-atlas-v4",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "exact_specializations": 6,
+  "direct_master_sector_equivalences": [
+    "ZERO_LINE <-> UNIVERSAL_RH",
+    "AFFINE_TAIL <-> DICKSON",
+    "TWIN_PAIR <-> TPC",
+    "GOLDBACH_REFLECTION <-> STRONG_GOLDBACH"
+  ],
+  "restricted_specialization_equivalences": [
+    "FIXED_SHIFT <-> HARDY_LITTLEWOOD",
+    "SHARP_AHVRPNT <-> AHVRPNT"
+  ],
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}
