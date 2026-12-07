@@ -253,3 +253,36 @@ MASTER_PACKAGE
 ```
 
 No named Challenger is an AX or WX input to this capstone.
+
+
+## Conditional formal closure
+
+The first dedicated conditional closure is now:
+
+```lean
+MasterPackage.REGISTERED_AX_CONDITIONAL_FORMAL_CLOSURE_FULLY_DECOMPOSED
+```
+
+Its signature has exactly two unresolved work inputs:
+
+```text
+WX_MASTER_AHVR
+WX_MASTER_EQUIVALENCE_ATLAS
+```
+
+and concludes:
+
+```text
+MASTER_PACKAGE ∧ CHALLENGERS
+```
+
+The AX side is fixed to `REGISTERED_AX_INPUTS`, which is copied from the
+existing A-Tierable endpoint registry. No Challenger is an AX or WX premise.
+
+The generic theorem
+`MASTER_PACKAGE_CONDITIONAL_FORMAL_CLOSURE_FULLY_DECOMPOSED`
+keeps the AX bundle explicit as an ordinary theorem argument. The registered
+front door is a specialization of that generic theorem.
+
+Evidence remains source-only until an explicitly assigned native E-worker
+checks the exact module.
