@@ -1,6 +1,6 @@
 {
   "schema": "sieg-und-heil-public-frontdoor-v12",
-  "classification": "B_TIER_SIX_SECTOR_CORE_PREPARED_UNVERIFIED",
+  "classification": "B_TIER_SIX_SECTOR_CORE_SUBMITTED_UNVERIFIED",
   "generic_theorem": "MasterPackage.PublicFrontdoorV12.MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12",
   "endpoint_factorization": "MasterPackage.PublicFrontdoorV12.ENDPOINT_PARAMETRIC_CLOSURE_FACTORS_THROUGH_V12",
   "registered_theorem": "MasterPackage.PublicFrontdoorV12.REGISTERED_MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12",
@@ -17,9 +17,15 @@
     "BKQR<->Herglotz pointwise rib"
   ],
   "evidence": {
-    "native_work_check": "NOT_SUBMITTED",
-    "source_commit": "8be339eab5ab219c1bb9be78f5833cb5e7db9a08",
-    "target": "+MasterPackage.CurrentTopDownAuditV12:leanArts",
+    "native_work_check": {
+      "state": "SUBMITTED",
+      "source_commit": "8836f1fd2ba317379265a58f468e6466c35f4afa",
+      "scheduler_commit": "3020c02ada503777fa16563162318ea1df8e9213",
+      "request_id": "master-current-v12-8836f1fd-e01-r1",
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV12:leanArts",
+      "terminal_result": "UNKNOWN"
+    },
     "final_certification": "NONE",
     "database_admission": "NONE",
     "theorem_binary_publication": "NONE"
