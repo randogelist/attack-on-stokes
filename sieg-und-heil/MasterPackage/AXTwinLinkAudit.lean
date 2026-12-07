@@ -1,0 +1,9 @@
+import MasterPackage.AXTwinLink
+
+set_option autoImplicit false
+
+#check MasterPackage.AXTwinLink.RegisteredTwinBernsteinIdentification
+#check MasterPackage.AXTwinLink.MASTER_TWIN_IFF_REGISTERED_HVR_BERNSTEIN_MINIMAL
+#check MasterPackage.AXTwinLink.MASTER_TWIN_OF_REGISTERED_HVR_BERNSTEIN
+
+#print axioms MasterPackage.AXTwinLink.MASTER_TWIN_OF_REGISTERED_HVR_BERNSTEIN

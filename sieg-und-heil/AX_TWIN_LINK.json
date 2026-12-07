@@ -1,0 +1,19 @@
+{
+  "schema": "sieg-und-heil-ax-twin-link-v1",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "ax_input": "AX_HVR_BERNSTEIN",
+  "minimal_coordinate_input": [
+    "ExactRatioReadout",
+    "BernsteinMomentIdentification"
+  ],
+  "theorem": "MasterPackage.AXTwinLink.MASTER_TWIN_OF_REGISTERED_HVR_BERNSTEIN",
+  "removed_from_core_requirement": [
+    "PositiveHVRMomentIdentification",
+    "PrincipalAHVRTraceIdentification",
+    "PrincipalAHVRPNTZeroIdentification"
+  ],
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}
