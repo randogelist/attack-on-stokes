@@ -104,7 +104,7 @@ theorem measure_iUnion_nat {s : ℕ → Set α}
     μ (⋃ n, s n) = μ (⋃ n, Sd n) := by
       rw [show (⋃ n, Sd n) = ⋃ n, s n from Nativizer02.CountableCore.iUnion_disjointedNat s]
     _ = ∑' n, μ (Sd n) := Nativizer02.MeasureFoundation.measure_iUnion hdis hSd
-    _ = ⨆ I : Finset ℕ, ∑ n ∈ I, μ (Sd n) := ENNReal.tsum_eq_iSup_sum
+    _ = ⨆ I : Finset ℕ, ∑ n ∈ I, μ (Sd n) := Nativizer02.SeriesCore.tsum_eq_iSup_sum
     _ ≤ ⨆ n, μ (s n) := CompleteLatticeCore.iSup_le fun I => by
       let N : ℕ := I.sup id
       have hN (n : ℕ) (hn : n ∈ I) : n ≤ N := Finset.le_sup (f := id) hn
