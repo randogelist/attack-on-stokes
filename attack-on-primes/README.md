@@ -60,64 +60,77 @@ the fixed seed exceeds one, so `mersenne recordSeed` exceeds one, and
 `Nat.minFac_prime` supplies the primality of its least factor. The integer
 remains symbolic throughout.
 
-## Analytical GP encoding of `minFac`
+## Universal analytical GP encoding of `minFac`
 
-[MinFacGP.lean](MinFacGP.lean) is universal in `N`; it contains no chosen
-Mersenne number or record-prime specialization. For `N > 1`, define
+The analytical package is universal in `N`; it contains no chosen Mersenne
+number, record-prime specialization, progression scan, or sequential factor
+search. For `N > 1`, define
 
 \[
 \Sigma_N=\{q:2\le q\le N,\ q\mid N\}.
 \]
 
-The module proves that `Nat.minFac N` is exactly the ground state of this
-finite spectrum. It then defines the exponential feature map and Gram kernel
+The ground state of this finite spectrum is exactly `Nat.minFac N`. The
+exponential feature map and kernel are
 
 \[
 \phi_s(q)=e^{-sq},
 \qquad
-K_N(s,t)=\sum_{q\in\Sigma_N}\phi_s(q)\phi_t(q)
-         =\sum_{q\in\Sigma_N}e^{-(s+t)q}.
+K_N(s,t)=\sum_{q\in\Sigma_N}\phi_s(q)\phi_t(q).
 \]
 
-The diagonal
+The package prepares four mutually consistent analytical coordinates:
 
-\[
-V_N(s)=K_N(s,s)=\sum_{q\in\Sigma_N}e^{-2sq}
-\]
+1. `K_N` is a symmetric positive-semidefinite covariance kernel because its
+   finite evaluation matrices are Gram matrices.
+2. The normalized variance satisfies
+   \[
+   e^{2s\operatorname{minFac}(N)}K_N(s,s)\longrightarrow1.
+   \]
+3. The zero-temperature free energy recovers the least factor:
+   \[
+   \operatorname{minFac}(N)
+   =-\lim_{s\to\infty}\frac{1}{2s}\log K_N(s,s).
+   \]
+4. The Gibbs mean and logarithmic slope recover the same ground state:
+   \[
+   \frac{\sum_{q\in\Sigma_N}q e^{-2sq}}
+        {\sum_{q\in\Sigma_N}e^{-2sq}}
+   =-\frac12\frac{d}{ds}\log K_N(s,s)
+   \longrightarrow\operatorname{minFac}(N).
+   \]
 
-is the divisor partition function. The analytical recovery identity is
+The prepared source is split by analytical responsibility:
 
-\[
-\boxed{
-\operatorname{minFac}(N)
-=-\lim_{s\to\infty}\frac{1}{2s}\log K_N(s,s).}
-\]
+- [MinFacGP.lean](MinFacGP.lean): spectrum, partition function, normalized
+  variance and free-energy limit;
+- [MinFacGPGibbs.lean](MinFacGPGibbs.lean): first spectral moment, Gibbs
+  concentration, variance derivative and logarithmic slope;
+- [MinFacGPKernel.lean](MinFacGPKernel.lean): Euclidean feature realization,
+  Gram matrices and positive semidefiniteness;
+- [MinFacGPAnalytic.lean](MinFacGPAnalytic.lean): consolidated universal
+  capstone.
 
-Factoring out the ground-state term gives the quantitative estimate
+The capstone is
 
-\[
-\operatorname{minFac}(N)-\frac{\log|\Sigma_N|}{2s}
-\le
--\frac{\log K_N(s,s)}{2s}
-\le
-\operatorname{minFac}(N).
-\]
+```lean
+MinFacGP.Analytic.FULL_ANALYTIC_MINFAC_ENCODING
+    {N : ℕ} (hN : 1 < N) :
+    MinFacGP.Analytic.FullAnalyticMinFacEncoding N
+```
 
-In particular, for `s > log N`, the ceiling of the middle expression is
-exactly `Nat.minFac N`. See
-[MINFAC_GP_ENCODING.md](MINFAC_GP_ENCODING.md) for the positive-kernel proof,
-normalized-variance limit, free-energy identity, log-slope identity and exact
-finite-parameter rounding formula.
+Its expanded form supplies covariance-kernel validity, free-energy recovery,
+normalized-variance recovery, Gibbs-mean recovery and logarithmic-slope
+recovery simultaneously. See
+[MINFAC_GP_ENCODING.md](MINFAC_GP_ENCODING.md) for the complete theorem map,
+proof architecture, quantitative remainder estimate and finite-parameter
+rounding target.
 
-The Lean source currently proves the generic spectrum/ground-state theorem,
-the finite feature-factorization, symmetry, nonnegativity and Laplace forms.
-The normalized-variance and free-energy limits are named proposition
-interfaces with their complete B-Tier squeeze proof recorded in the document.
-No claim of reduced divisor-evaluation cost is made.
-
-`MinFacGP.lean` and `MinFacGPWorkCheck.lean` are prepared source only. No native
-worker has been assigned to this target, so no compilation or theorem-level
-axiom readout is claimed for the analytical GP module yet.
+The source makes no claim that evaluating the divisor partition function is
+computationally cheaper than determining the original divisor spectrum.
+All analytical files and work-checks are prepared source only. No native
+worker has been assigned to them, so compilation and theorem-level axiom
+readout remain unobserved.
 
 ## Source status
 
@@ -184,33 +197,33 @@ Package directory: `attack-on-primes`.
 | `+PrimeRootDensityWorkCheck:leanArts` | Counting partition, Chebyshev bound, and conditional density endpoints |
 | `+PrimeRootSieveReductionWorkCheck:leanArts` | Unconditional finite reduction to prime pairs |
 | `+PrimeRootWorkCheck:leanArts` | Combined prime-root package and theorem-level axiom reports |
-| `+MinFacGPWorkCheck:leanArts` | Generic divisor spectrum, Gram/Laplace identities and analytical target interfaces; not yet run |
+| `+MinFacGPWorkCheck:leanArts` | Ground-state, normalized-variance and free-energy layer; not yet run |
+| `+MinFacGPGibbsWorkCheck:leanArts` | Gibbs mean, derivatives and logarithmic slope; not yet run |
+| `+MinFacGPKernelWorkCheck:leanArts` | Gram representation and covariance-kernel validity; not yet run |
+| `+MinFacGPAnalyticWorkCheck:leanArts` | Consolidated universal analytical capstone; not yet run |
 
 The package pins Lean `leanprover/lean4:v4.33.0` and mathlib
-`db584cd6d46c92f209a44c0f1c829460d327499d`. Its dependency manifest retains the
-exact dependency revisions from `PriorityBase/CanonicalIdentities` and
-changes only the package name. Compatible installed imports can be reused by
-the native worker according to the existing CI workflow.
+`db584cd6d46c92f209a44c0f1c829460d327499d`. Compatible installed imports can
+be reused by an explicitly assigned native worker according to the existing
+CI workflow.
 
-The user assigned `leaner-e-11`. Both immutable requests bind source
-commit `6060a31b60d4bceaf8d4f8cbfa4425a604606b72`, package and target through
-[CI_WORKFLOW.md](../CI_WORKFLOW.md). The full work target has a matching
-successful native result; the separate minimal request's terminal result
-has not been observed. No Lean, Lake or kernel commands were run in the assistant workspace.
+The earlier user assignment to `leaner-e-11` applied to the fixed prime-seed
+work requests bound to source commit
+`6060a31b60d4bceaf8d4f8cbfa4425a604606b72`. It does not authorize compilation
+of the later analytical GP targets. No Lean, Lake or kernel command was run in
+the assistant workspace.
 
 A successful native work check and its matching diagnostics remain distinct
 from final certification, database admission and binary publication.
 
 ## Mathematical scope
 
-This is a theorem about an exactly defined integer. It does not evaluate
-`Q`, provide its decimal expansion, or prove that the entire `2^P-1` is prime.
-The larger-prime conclusion uses the seed-primality input; the primality of
-the selected factor itself does not.
+The fixed-seed theorem is about an exactly defined integer. It does not
+evaluate `Q`, provide its decimal expansion, or prove that the entire
+`2^P-1` is prime. The analytical GP package is a separate universal
+representation theorem; it does not evaluate any selected least factor or
+claim a computational speedup.
 
-The relevant pinned mathlib APIs are
-[`Nat.minFac_prime`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Data/Nat/Prime/Defs.lean),
-[`one_lt_mersenne` and `mersenne_le_mersenne`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/NumberTheory/LucasLehmer.lean),
-[`orderOf_eq_prime`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/GroupTheory/OrderOfElement.lean)
-and
-[`ZMod.orderOf_dvd_card_sub_one`](https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/FieldTheory/Finite/Basic.lean).
+The relevant pinned mathlib APIs include `Nat.minFac_prime`,
+`Nat.minFac_le_of_dvd`, finite-sum limit lemmas, real exponential and logarithm
+derivatives, and `Matrix.posSemidef_gram`.
