@@ -20,7 +20,7 @@ theorem primeMinimumPairPurityAt_eq_one_of_collatz
     primeMinimumPairPurityAt X = 1 := by
   have hPairMean :
       primePairMean X sameMinimumIndicator =
-        primePairMean X (fun _ _ => (1 : ℝ)) := by
+        primePairMean X (fun _ _ => (1 : ℝ) * 1) := by
     unfold primePairMean
     apply congrArg (fun y : ℝ =>
       (((primesUpTo X).card : ℝ)⁻¹) ^ 2 * y)
@@ -39,9 +39,15 @@ theorem primeMinimumPairPurityAt_eq_one_of_collatz
       have hqOne := (Finset.mem_Icc.mp hqStart).1
       omega
     simp [sameMinimumIndicator, hCollatz p hpPos, hCollatz q hqPos]
-  unfold primeMinimumPairPurityAt
-  rw [hPairMean, primePairMean_product, primeMean_one hX]
-  norm_num
+  calc
+    primeMinimumPairPurityAt X =
+        primePairMean X sameMinimumIndicator := rfl
+    _ = primePairMean X (fun _ _ => (1 : ℝ) * 1) := hPairMean
+    _ = primeMean X (fun _ => (1 : ℝ)) *
+        primeMean X (fun _ => (1 : ℝ)) := by
+      simpa using
+        (primePairMean_product X (fun _ => (1 : ℝ)) (fun _ => (1 : ℝ)))
+    _ = 1 := by rw [primeMean_one hX]; norm_num
 
 /-- Collatz implies asymptotic prime-pair purity without any analytic input. -/
 theorem primeMinimumPairPurity_of_collatz
