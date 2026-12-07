@@ -25,6 +25,7 @@ Current principal names are:
 AX_RH
 AX_AHVRPNT
 WX_PAIR_LOGDERIV_GRAM
+WX_PAIR_BRIDGE_SPINE
 WX_TWO_POINT_INPUT
 WX_AFFINE_TENSOR_H2
 ```
@@ -49,13 +50,18 @@ sum_{n <= X-h} Lambda(n) Lambda(n+h)
   = singularSeries(h) * X + o(X).
 ```
 
-The canonical conditional closure is
+The fully named proposition-level conditional closure is
 
 ```text
 AX_RH
 + WX_PAIR_LOGDERIV_GRAM
++ WX_PAIR_BRIDGE_SPINE
 -> HARDY_LITTLEWOOD_PAIR_ALL_FIXED_EVEN.
 ```
+
+`WX_PAIR_BRIDGE_SPINE` records that the literal analytic and finite receiving
+bridges are still abstract providers. They are no longer hidden as an unnamed
+parameter of the canonical front door.
 
 The stable public front door is:
 
@@ -63,13 +69,13 @@ The stable public front door is:
 AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE
 ```
 
-Its AX/WX-explicit receiver is:
+Its lower-level compatibility receiver is:
 
 ```text
-AttackOnHardyLittlewood.AX_RH_WX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
+AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_OF_SPINE
 ```
 
-The work package is decomposed into:
+The pair-Gram work package is decomposed into:
 
 ```text
 WX_SHIFT_BOX_UNIFORMITY
@@ -97,6 +103,7 @@ AX_AHVRPNT
 Other canonical Lean endpoints:
 
 ```text
+AttackOnHardyLittlewood.AX_RH_WX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
 AttackOnHardyLittlewood.AX_AHVRPNT_WX_TWO_POINT_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
 AttackOnHardyLittlewood.WX_PAIR_LOGDERIV_GRAM_OF_COMPONENTS
 AttackOnHardyLittlewood.AX_AHVRPNT_WX_COMPONENTS_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
@@ -104,23 +111,24 @@ AttackOnHardyLittlewood.AX_AHVRPNT_WX_COMPONENTS_TO_HARDY_LITTLEWOOD_PAIR_ALL_FI
 
 ### Explicit promotion boundary
 
-`ConditionalClosure.lean` also defines a separate promoted bundle:
+`ConditionalClosure.lean` defines a separate promoted bundle:
 
 ```text
 PairPromotedAxiomInputs
   AX_RH
   AX_PAIR_LOGDERIV_GRAM
+  AX_PAIR_BRIDGE_SPINE
 ```
 
 and the theorem:
 
 ```text
-AX_RH_AX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
+AX_RH_AX_PAIR_LOGDERIV_GRAM_AX_PAIR_BRIDGE_SPINE_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
 ```
 
 Constructing that promoted bundle is an explicit acceptance event. There is no
-automatic conversion from `PairAxiomInputs`, so compilation cannot promote
-`WX_PAIR_LOGDERIV_GRAM` to `AX_PAIR_LOGDERIV_GRAM`.
+automatic conversion from `PairConditionalClosureInputs`, so compilation cannot
+promote either WX package to AX status.
 
 Compatibility endpoint names remain available. The dependency and admission map
 is recorded in:
@@ -191,9 +199,8 @@ recorded source commits. The warning-free pass built 15 jobs with exit code 0,
 and both B-Tier capstones reported no axioms. See
 [`HARDY_LITTLEWOOD_AX_WX_NATIVE_WORK.json`](HARDY_LITTLEWOOD_AX_WX_NATIVE_WORK.json).
 
-The subsequently added named conditional-closure front door requires its own
-fresh request-bound native work check before it receives a scoped work-pass
-status.
+The fully named conditional-closure snapshot requires its own fresh
+request-bound native work check before it receives a scoped work-pass status.
 
 All prebuilds are synthetic proposition-level models. Literal definitions of
 `Lambda`, zeta functions, singular-series Euler products, Mellin selectors,
