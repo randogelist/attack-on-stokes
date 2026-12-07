@@ -1,0 +1,15 @@
+import MasterPackage.FiveFormulations
+
+set_option autoImplicit false
+
+#check MasterPackage.FiveFormulations.GPData
+#check MasterPackage.FiveFormulations.HVRData
+#check MasterPackage.FiveFormulations.BKQRData
+#check MasterPackage.FiveFormulations.HerglotzData
+#check MasterPackage.FiveFormulations.GPFormulation
+#check MasterPackage.FiveFormulations.HVRFormulation
+#check MasterPackage.FiveFormulations.BKQRFormulation
+#check MasterPackage.FiveFormulations.HerglotzFormulation
+#check MasterPackage.FiveFormulations.REGISTERED_AX_CONCRETE_FIVE_FORMULATION_CLOSURE
+
+#print axioms MasterPackage.FiveFormulations.REGISTERED_AX_CONCRETE_FIVE_FORMULATION_CLOSURE

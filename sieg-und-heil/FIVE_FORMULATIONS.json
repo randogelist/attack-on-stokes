@@ -1,0 +1,20 @@
+{
+  "schema": "sieg-und-heil-five-formulation-interfaces-v1",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "formulations": {
+    "AHVR": "sector-indexed master proposition",
+    "GP": "trace-density convergence",
+    "HVR": "resolvent residue convergence",
+    "BKQR": "two moment-tower convergence",
+    "HERGLOTZ": "analytic profile convergence"
+  },
+  "capstone": "MasterPackage.FiveFormulations.REGISTERED_AX_CONCRETE_FIVE_FORMULATION_CLOSURE",
+  "wx_inputs": [
+    "MasterCorrelationWorkInput.WX_AX_TO_MASTER_AHVR",
+    "FiveFormulationEquivalenceInput"
+  ],
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}
