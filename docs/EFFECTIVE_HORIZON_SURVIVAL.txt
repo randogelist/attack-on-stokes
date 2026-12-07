@@ -1,0 +1,542 @@
+ATTACK-ON-STOKES | B-TIER DERIVATION
+NSE_EFFECTIVE_HORIZON_SURVIVAL (C02)
+Version: 1.0-paper
+Date: 2026-12-07
+Source base: 50aa1f53ca4ba44bdd50e80c741e9011ef07dba0
+Parent specification: ../B-Tier.txt, sections 6.1 and 6.3--6.6.
+Classification: explicit on-paper effective local-continuation proof.
+No solver implementation, Lean elaboration, native work pass, or
+unconditional global-regularity claim.
+
+0. EXACT THEOREM
+
+For every finite integer d>=2, let Omega be the unit flat torus T^d
+or R^d, fix computable viscosity nu>0, and let s be an integer
+strictly greater than d/2+1 (use floor(d/2)+2).
+Use H=H^s_sigma(Omega), imposing mean zero on the torus. Equip H
+with the standard effective Fourier/Sobolev Cauchy representation.
+For any valid name p of an arbitrary a in H and rational h>0,
+there is a uniform oracle procedure V(d,Omega,s,nu,p,h) such that
+
+    V(p,h) halts iff tau_H(a)>h.                         (EHS)
+
+Here tau_H is the maximal lifespan of the unique H-valued mild
+solution. The procedure is computable relative to the input name
+and viscosity name, not merely on computable initial data.
+Ordinary computability for a fixed nu requires its computable name.
+The stronger uniformity across dimensions is obtained by fixing
+unit viscosity. For smooth data, identify tau_H with the maximal
+ordinary classical lifespan using local uniqueness, positive-time
+smoothing and classical persistence at t=0. The exact native GGH
+and physical QE-PDE identifications remain separate interfaces.
+
+We derive: (i) a computable sequence of increasing certified times
+with supremum tau_H; (ii) an explicit c.e. ball catalogue of {tau_H>h};
+(iii) a uniformly computable Lipschitz scalar with zero set
+{tau_H<=h}. The last object replaces a potentially noncomputable
+distance-to-failure function in the compact-sector spectral test.
+
+1. EFFECTIVE SOBOLEV REPRESENTATION
+
+Use Fourier phase exp(2*pi*i*x dot xi), with counting measure in
+the torus frequency variable and Lebesgue measure on R^d.
+Write zeta=2*pi*xi and w_r=(1+|zeta|^2)^(r/2).
+The vector and tensor H^r norms use the Euclidean/Frobenius
+component norm followed by the weighted L^2 Fourier norm.
+
+Torus dense family: finite Fourier support with rational complex
+coefficients, real symmetry, k dot a_hat(k)=0 and zero mode zero.
+Euclidean ambient dense family: finite rational complex step
+functions on rational bounded boxes in Fourier space, with real
+symmetry. Apply the bounded orthogonal Leray projection P(xi)
+to obtain a dense solenoidal family. Each projected step function
+has a computable H^r name, uniformly in its finite description:
+remove a sufficiently small cube at zero (its weighted L^2 loss
+is explicitly bounded using the sup norm of the step function),
+and approximate the continuous matrix symbol on the remaining
+bounded boxes. The projection is a contraction. This does not
+assume continuity of P at zero, nor require a Schwartz-preserving
+projection. The value at zero is irrelevant in the Euclidean L^2
+representation. On the torus use the exact mean-zero projection.
+
+Norms and distances of finite ambient descriptions are computable
+by bounded-box quadrature with computable weights; the projected
+descriptions can be approximated with explicit L^2 error. Extend
+by the fast Cauchy representation. Fix a single effective dense
+sequence (q_j) of solenoidal centers. Names can be chosen with
+||a-q_(p(n))||_H<=2^(-n); any equivalent standard fast representation
+is acceptable if the translations are computable.
+
+Use C([0,delta],H) with its sup norm for rational delta>0. Its
+effective dense family consists of polygonal curves with rational
+breakpoints and values from the effective dense family, permitting
+finite rational linear combinations. This representation contains
+a uniform modulus of approximation, not only pointwise values.
+
+2. EXPLICIT SOBOLEV ALGEBRA BOUND
+
+For r>d/2 and r>=1, let L_r bound ||w_r^(-1)||_2 on the frequency
+space. One common bound for both domains is
+
+    L_r^2 <= 2^d + 5^d/(1-2^(d-2r)).
+
+Proof: on |xi|_infty<1 the contribution is at most 2^d.
+On 2^j<=|xi|_infty<2^(j+1), j>=0, the measure or lattice count
+is at most 5^d*2^(dj), and w_r^(-2)<=2^(-2rj).
+Sum the geometric series. The 2*pi factors can only improve
+this bound. The square root has effective rational upper bounds.
+
+Since <zeta+eta><=<zeta>+<eta>, where <zeta>=(1+|zeta|^2)^(1/2),
+
+    w_r(xi+eta)<=2^(r-1)(w_r(xi)+w_r(eta)).
+
+By Fourier convolution, Young's inequality and Cauchy--Schwarz,
+
+    ||fg||_H^r <= 2^r L_r ||f||_H^r ||g||_H^r.
+
+The same constant bounds u tensor v in the tensor norm:
+square the component estimates and sum over both indices.
+Denote by A_r a computable rational upper bound for 2^r L_r.
+In particular r=s, or r=s+j/2 during smoothing, is rational
+and the construction is effective uniformly in d,r.
+
+Computability of multiplication is not inferred just from the
+norm bound. For ambient finite torus descriptions the convolution
+is finite. For finite rational boxes in the Euclidean Fourier
+representation the convolution is a finite sum of products of
+one-dimensional overlap lengths, piecewise polynomial on a bounded
+frequency box; approximate it with rigorous weighted L^2 error.
+Approximate projected inputs by ambient descriptions first.
+The algebra bound then extends the computation to arbitrary names,
+using norm enclosures of the inputs to control the bilinear error.
+The same reasoning applies to continuous-time paths in the sup norm.
+
+3. EFFECTIVE HEAT AND HEAT--LERAY CONVOLUTION
+
+Set S(t)=exp(nu t Delta), M_t=S(t) P div. At t>0,
+
+    ||S(t)||_(H^r->H^r)<=1,
+    ||M_t||_(H^r tensors->H^r vectors)
+          <=sup_zeta |zeta| exp(-nu t |zeta|^2)
+          <=(nu t)^(-1/2).
+
+The contraction holds also at t=0 for S. The tensor contraction
+with zeta has Frobenius-to-vector norm at most |zeta|, and P
+has norm at most one. These bounds are valid for real vector fields.
+
+For rational delta<=1, the curve t->S(t)a is uniformly computable
+on [0,delta]. First use bounded-frequency descriptions, for which
+the multipliers and their time moduli are computable, then use
+the uniform contraction and a finite polygonal approximation.
+No uniform operator-norm continuity of the semigroup at zero is
+assumed for general a.
+
+For a continuous H^r tensor path F, set
+
+    K(F)(t)=integral_0^t M_(t-v) F(v) dv.
+
+Take a computable rational M>=sup_v ||F(v)|| and positive rational
+nu_-<=nu (found from the viscosity name).
+Omit the last eta units of integration time, taking the integral
+to be zero for t<eta. The omitted part has sup-norm error
+
+    <=2 M sqrt(eta/nu_-).
+
+On lags theta>=eta the multipliers are computable and uniformly
+bounded. Their operator time derivative is bounded by
+
+    sup_zeta nu |zeta|^3 exp(-nu theta |zeta|^2)
+       <=2 nu_-^(-1/2) eta^(-3/2).
+
+This follows by maximizing x^3 exp(-x^2), bounded by 2.
+Consequently the truncated integral can be computed uniformly
+in t: use the polygonal approximation to F, approximate the
+multipliers on bounded Fourier descriptions, and integrate on
+the compact region of lags >=eta using the resulting effective
+moduli. For t<eta the truncated integral is zero; it is continuous
+at t=eta because the integration length tends to zero and the
+truncated integrand is bounded. An effective time mesh plus
+polygonal interpolation gives a sup-norm C([0,delta],H^r) name.
+Choose eta by the desired precision and use the explicit tail
+estimate to compute the full integral. This is effective Bochner
+integration with a controlled integrable singularity, not an
+unverified numerical quadrature assertion.
+
+Combining with the product estimate gives
+
+    B(u,v)=K(u tensor v),
+    ||B(u,v)||_(C H^r)
+       <=2 A_r/sqrt(nu_-) *sqrt(delta)
+                           ||u||_(C H^r)||v||_(C H^r).
+
+Choose C>=max(1,2 A_s/sqrt(nu_-)) rational and computable.
+The mild map Phi_a(u)=S(.)a-B(u,u) is a computable operator
+on the represented path space.
+
+4. CERTIFIED PICARD STEP
+
+Given a name of a, compute rational R with
+
+    max(1,||a||_H)<=R<=max(1,||a||_H)+1.
+
+For example, enclose the norm within a rational interval of
+width <=1/2 and take the maximum of 1 and the upper endpoint.
+Choose the largest dyadic delta=2^(-k), k>=0, satisfying
+
+    delta<=1/(64 C^2 R^2).
+
+All comparisons in this step are rational. On the closed
+radius-2R ball of C([0,delta],H),
+
+    ||Phi_a(u)||<=R+4 C sqrt(delta) R^2<=3R/2<=2R;
+    ||Phi_a(u)-Phi_a(v)||
+       <=4 C sqrt(delta) R ||u-v||<=||u-v||/2.
+
+Start u^(0)=0. The first difference has norm at most R.
+The Picard remainder satisfies
+
+    ||u-u^(n)||<=2 R*2^(-n).
+
+Since each iterate is computable by sections 2--3, the solution
+curve is computable from the given input name, uniformly in all
+rational bounds and precision. Endpoint evaluation is computable.
+No halting problem or noncomputable choice occurs in this step.
+
+Local uniqueness among arbitrary continuous H-valued mild paths
+follows by the same difference estimate on sufficiently short
+subintervals, using finite bounds of both paths on the interval,
+then continuation. Thus concatenated steps are parts of the
+unique actual maximal mild solution. The closed-interval solution
+can be restarted at its terminal datum; each completed time lies
+strictly before the maximal lifespan.
+
+The same step can use any prescribed R>=1 and any dyadic delta
+satisfying the bound, provided the initial norm is <=R. For two
+data a,b in that ball, the contraction estimate gives the exact
+local stability bound
+
+    ||u_a-u_b||_(C([0,delta],H))<=2||a-b||_H.          (LIP)
+
+No derivative of the NSE solution with respect to the datum is
+needed for this bound.
+
+5. THE EXACT COMPUTABLE LIFESPAN CLOCK
+
+Define a single restart process on valid names:
+
+    t_0=0; a_0=a;
+    R_j=the rational enclosure chosen by section 4;
+    delta_j=largest admissible dyadic step for R_j;
+    a_(j+1)=the computed local endpoint at delta_j;
+    t_(j+1)=t_j+delta_j.
+
+Every finite stage is a total Type-2 operation, even when the
+maximal lifespan is finite. The times are exact rationals computed
+from finitely many requested input-name approximations. For a fixed
+name the algorithm is deterministic. A different valid name may
+change intermediate enclosures and steps, but not the supremum.
+
+By soundness and restart t_j<tau_H(a). Let t_* = sup_j t_j.
+If t_*<tau_H(a), the actual solution norm is bounded on [0,t_*].
+The enclosures R_j are then uniformly bounded because their
+excess is at most one. The largest admissible dyadic step is
+greater than half of 1/(64 C^2 R_j^2), and hence is bounded away
+from zero. This contradicts convergence to finite t_*.
+Therefore in the extended nonnegative reals,
+
+    tau_H(a)=sup_j t_j=sum_j delta_j.
+
+In particular tau_H is lower semicomputable relative to the data
+name and viscosity name. To test survival past rational h, repeat
+the clock until t_j>h. The preceding equality proves EHS exactly:
+
+    V(p,h) halts iff tau_H(a)>h.
+
+If tau_H(a)=h, no completed time can cross h. Nontermination
+is not itself a finite negative certificate. All finite prefixes
+of the restart process exist, regardless of the global outcome.
+
+For an individual a:
+
+    tau_H(a)=infinity iff forall integer h>=1 exists j, t_j>h.
+
+This is a numerical time-divergence condition, not a proof of
+global regularity or a uniformly bounded iteration count.
+
+6. AN EXPLICIT C.E. SURVIVAL BALL CATALOGUE
+
+Although EHS implies effective openness in the usual admissible
+metric representation, construct the balls directly to eliminate
+any hidden representation-conversion obligation.
+
+Enumerate tuples (q_j,R,k,L), where q_j is an effective dense
+solenoidal center, R is an integer >=2, delta=2^(-k),
+L>=1 is an integer, L*delta>h and
+delta<=1/(64 C^2 R^2).
+
+Run the fixed-delta local solver for the center for L steps.
+Before every step j'=0,...,L-1, certify the STRICT guard
+
+    ||q_center(j')||_H < R-1.
+
+Compute norm enclosures until this strict inequality is certified.
+If a guard is not certified, that tuple may never finish.
+Dovetail all tuple computations. Whenever a tuple finishes, output
+
+    B_H(q_j, 2^(-L-1)).                              (BALL)
+
+Soundness: for a datum b in this ball, after j' steps the
+center-to-b error is at most 2^j' ||b-q_j||_H<1/2 for j'<=L,
+by (LIP) and induction. Both starting norms stay below R
+at all steps because the center guard leaves margin 1.
+Thus b survives through L*delta>h. Each output ball is contained
+in the true survival set.
+
+Completeness: suppose tau_H(a)>h. Choose a compact longer slab
+[0,h+epsilon] inside the lifespan and an integer R greater than
+the maximum H norm there plus 2. Choose dyadic delta satisfying
+the contraction bound and delta<epsilon, and
+L=floor(h/delta)+1. Thus h<L*delta<=h+epsilon.
+Pick a dense center with ||q_j-a||_H<2^(-L-1).
+Inducting with (LIP), now comparing its fixed-step solution with
+the actual reference a, all center guards are strict and the
+tuple finishes. Its output ball contains a.
+
+Therefore, uniformly in the parameters and rational h,
+
+    U_h={a:tau_H(a)>h}
+       = union over all successfully enumerated balls (BALL);
+    E_h=H\U_h is effectively closed.
+
+All balls come from finite computations with certified strict
+norm inequalities, not heuristic estimates or inspection of
+a finite-dimensional simulation. The catalogue itself is not
+a global regularity theorem.
+
+7. COMPUTABLE QUANTUM_EXCLUSION MARGIN
+
+Fix the deterministic dovetail order. Serialize successful
+ball outputs so each finite machine stage n>=1 has either
+one ball B(q_n,r_n) or no output. Indices q_n,r_n in this
+section describe the output at stage n, not the original
+dense enumeration index. If there is no output, put b_n(a)=0;
+otherwise put
+
+    b_n(a)=min(1,max(0,r_n-||a-q_n||_H)).
+
+Each bump is computable, nonnegative, bounded by one and
+1-Lipschitz. Define
+
+    g_h(a)=sum_(n>=1) 2^(-n) b_n(a).                   (MARGIN)
+
+The tail after n=N is at most 2^(-N), so g_h is uniformly
+computable as a real-valued map on represented H, not merely
+lower semicomputable. It is also bounded by one and 1-Lipschitz.
+The exact ball exhaustion proves
+
+    g_h(a)>0 iff tau_H(a)>h;
+    g_h(a)=0 iff a in E_h.
+
+No computation of the true distance to E_h is required. The
+value of g_h depends on the frozen enumeration; the zero set
+does not. This makes g_h a constructive replacement for the
+distance-to-failure operator at a fixed horizon.
+
+For any nonempty compact K in H and full-support Borel
+probability law mu_K on K, let M_h,K multiply by g_h on
+L^2(K,mu_K). Continuity, compactness and full support yield
+
+    E_h intersect K=empty
+      iff min_K g_h>0
+      iff 0 not in spectrum(M_h,K).
+
+Indeed the essential infimum equals the minimum: every
+neighborhood of a minimizer has positive mu_K measure.
+The kernel is L^2(E_h intersect K,mu_K), which may be zero
+even when the gap vanishes. The resolvent family
+epsilon(M_h,K+epsilon I)^(-1) has strong limit the exceptional
+projection, and has norm tending to zero exactly when the gap
+is positive; otherwise its norm is one.
+
+Caution: on noncompact H, g_h>0 everywhere need not imply
+a positive global infimum. The gap equivalence for this
+particular computable margin is sectorwise, not an automatic
+global spectral gap. No estimate that all sectors have a gap
+has been supplied.
+
+If K is effectively compact in the upper (finite-cover)
+sense, positivity of min_K g_h is semidecidable by searching
+over rational q>0 for a finite open cover by {g_h>q}. The
+minimum need not be a computable real without an effective
+overt presentation. Do not equate c.e. compactness with a
+computable dense list of points in K.
+
+8. SMOOTHNESS AND LOCALIZED EUCLIDEAN RESTART
+
+On a positive-time interval use the heat multiplier estimates
+
+    ||S(t)||_(H^r->H^(r+1/2))<=C_r,nu t^(-1/4),
+    ||M_t||_(H^r->H^(r+1/2))<=C_r,nu t^(-3/4)
+    for 0<t<=1.
+
+The constants can be computed from the elementary suprema
+of (1+|zeta|^2)^(1/4) times the heat symbol; the powers
+are harmless at low frequency when t<=1. Apply the same
+integration argument as section 3, with tail now bounded
+by 4 C_r,nu M eta^(1/4). Given a computed H^r solution path
+on [b,t0], this computes its H^(r+1/2) path on
+[b+epsilon,t0] for rational epsilon>0. The homogeneous heat
+term starts at b and is evaluated only at positive lag.
+Iterate with b_j=t0(1-2^(-j)) for each required finite Sobolev
+order to obtain a smooth name at t0. The mild solution is
+spatially smooth for positive time; its equation supplies
+time regularity and the pressure reconstruction uses the
+bounded double-Riesz multiplier with the chosen gauge.
+For smooth data the standard local strong/classical
+persistence and uniqueness identify the maximal lifespans.
+This is the classical solution-class interface to be matched
+in the native GGH and QE-PDE theorem, not an infinite-time claim.
+
+For Euclidean data with finite || |x|a ||_2, retain the first
+moment over a sufficiently short interval. The matrix tensor
+symbol P(xi)i zeta is homogeneous of degree one, smooth away
+from zero and Lipschitz across zero. Its first weak derivatives
+are bounded. Differentiating the heat factor contributes
+O(nu t |zeta|^2 exp(-nu t |zeta|^2)), uniformly bounded.
+The Fourier derivative rule therefore gives
+
+    ||x M_t F||_2 <= C t^(-1/2)||xF||_2+C'||F||_2;
+    ||x S(t)a||_2 <= ||x a||_2+C'' sqrt(t)||a||_2.
+
+Here x multiplies every component and constants absorb
+the Fourier normalization. Approximate weighted functions
+to justify the weak derivative product rule. For Picard
+iterates with H^s norm <=2R, the weighted product estimate
+||x(u tensor u)||_2<=||u||_infinity ||xu||_2 gives
+
+    sup ||x u^(j+1)||_2
+       <=M_0 + C_R sqrt(delta) sup ||x u^(j)||_2,
+
+with M_0 finite including the unweighted convolution term.
+Shrink delta computably using R,d,nu so the coefficient <=1/2.
+Uniform boundedness of the weighted iterates and convergence
+in unweighted L^2 then imply the limit has finite moment
+(e.g. via bounded spatial multipliers and monotone convergence).
+No computable name of the moment norm is necessary. A rational
+positive time inside the short interval gives a smooth
+localized datum, computable from the original Sobolev name.
+This does not assert persistence of Schwartz tails.
+
+Thus a Sobolev failure with tau_H<=h gives a smooth failure
+at time t0>0 with lifespan tau_H-t0<=h, with the same oracle
+upper bound on its name. For a localized datum use the
+weighted interval above. This is the smoothing interface
+needed by the compact-sector reduction, not a proof of
+regularity. Exact internal Schwartz-core testing uses the
+separate Baire-space route in the master specification.
+
+9. EXACT FRONTDOOR TREE RECEIVER (NEXT C06 EDGE)
+
+Given an effectively closed, effectively totally bounded
+nonempty sector K in H and finite nets F_j of radius
+2^(-j-3), encode one center p_j per level by binary blocks of
+computable lengths max(1,ceil(log_2 |F_j|)).
+The centers need not lie inside K. Reject invalid indices
+and strict violations of
+
+    ||p_j-p_(j+1)||_H<=2^(-j-1).
+
+Every remaining valid infinite code converges with tail
+<=2^(-j) and every K point has such a code (successive net
+errors sum to less than the consecutive-distance bound).
+Decode into H effectively on the valid-code domain.
+Reject valid codes whose limits are outside K or in the
+c.e. open U_h from section 6. These rejection procedures
+depend on finite code observations. One may run them on
+partial code oracles and enumerate the finite cylinders on
+which rejection has been observed; invalid codes are rejected
+separately. No valid code of a point in K intersect E_h is
+rejected.
+
+Fix deterministic dovetail enumeration of all rejected
+cylinders and let S_l be the finite set of prefixes output
+by step l. Define the recursive binary tree
+
+    sigma in T_h,K iff no tau in S_|sigma| satisfies tau prefix sigma.
+
+It is prefix closed: the rejection enumeration is increasing
+and a rejected prefix of a shorter node is a rejected prefix
+of every extension at a later stage. Its infinite paths
+are exactly the valid codes of K intersect E_h. This construction
+does not require a total computable surjection from Cantor
+space onto an arbitrary co-c.e. closed compact set.
+
+Write W_h,K(l)=#(T_h,K intersect {0,1}^l).
+For the compact route, by Konig's lemma and section 7,
+
+    exists l W_h,K(l)=0
+      iff E_h intersect K=empty
+      iff min_K g_h>0
+      iff 0 not in spectrum(M_h,K).
+
+This is the first explicit proposed connection between
+FRONTKNOB finite-level extinction and a computable physical
+regularity margin. All quantities refer to the SAME actual
+finite-horizon survival predicate.
+
+For K_T(m) or K_R(m) in B-Tier.txt section 6.3, the effective
+closedness and finite-net proofs are the C03 obligations.
+Once those are instantiated, the finite binary tree gives
+the Low/Superlow Basis extraction and the fixed PA oracle
+reduction. Positive-time smoothing in section 8 bridges the
+Sobolev sector and the intended smooth data class. No
+unrestricted R^d compact exhaustion is claimed. No oracle
+path extraction proves that the failure tree is empty.
+
+10. REVIEW, DEPENDENCIES AND NEXT STEP
+
+The paper derivation of EHS uses the Fourier definition of
+Sobolev spaces, bounded multipliers, Young/Cauchy--Schwarz,
+effective geometric Picard contraction, ordinary mild
+uniqueness and restart. The effective operations and rational
+constants have been specified explicitly. The source-level
+native proof of these operators, positive-time smoothing,
+exact classical lifespan identification and proof of
+representation equivalence must still be developed in Lean.
+No machine-readable implementation of the catalogue or
+recursive tree exists in this revision.
+
+The shared PDE action criterion QE-PDE identifies E_h with
+the finite-horizon infinite-action set. Its precise native
+proof is independent of the effective algorithm; do not
+assume a Bool-valued certificate receiver already constructs
+V, g_h, or the tree.
+
+Next B-Tier target: C03 EFFECTIVE_COMPACT_SECTORS.
+Prove uniform computable finite nets and co-c.e. closedness
+in the H^s metric for periodic H^(s+1) balls and Euclidean
+H^(s+1) balls with first L^2 moment. Then freeze the complete
+net and prefix enumeration to obtain the exact C06 recursive
+predicate, followed by C07 fixed-superlow path extraction
+and C09 FRONTKNOB totality. Constructive totality, the actual
+quantum stopped witness, and theory-relative independence
+remain the three OPEN conjectural closure inputs.
+
+Reference for the narrower classical computability precedent:
+S. M. Sun, N. Zhong, M. Ziegler, Computability of the Solutions
+to Navier-Stokes Equations via Recursive Approximation,
+arXiv:1908.01226; published as Computability of the Solutions
+to Navier-Stokes Equations via Effective Approximation (2020),
+doi:10.1007/978-3-030-41672-0_7.
+https://arxiv.org/abs/1908.01226
+This is a two-dimensional Dirichlet square result, not a citation
+for the whole present flat-domain dimensional theorem.
+
+Workflow: provider observation 286f544daf68c3dbb0aba5f3493f105d92157d78,
+NOTE-0051, unchanged. Source development only. No local Lean,
+Lake, kernel audit, hashing, additional worker request, polling
+or certification. No change to PROJECT_GOAL.txt, existing
+theorem declarations, provider pins, toolchains or evidence.
+The earlier worker-07 request is not read or extended here.
+
+END EHS PAPER DERIVATION

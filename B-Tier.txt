@@ -382,6 +382,13 @@ Direction: CC_i ==> QE_FULL(i) ==> R_i(X).
 
 6.1 Effective horizon survival.
 
+Detailed B-Tier derivation and the explicit effective ball catalogue:
+  docs/EFFECTIVE_HORIZON_SURVIVAL.txt
+It supplies the increasing local restart clock sup_j t_j=tau_H,
+a computable Lipschitz survival margin g_h, and the proposed exact
+compact-sector spectral-gap / binary-tree extinction connection.
+These are paper-level constructions, not compiled or native evidence.
+
 Choose integer s=floor(d/2)+2, so s>d/2+1. In H^s_sigma,
 the mild convolution satisfies for T<=1
 
