@@ -1,20 +1,16 @@
 import AttackOnHardyLittlewood.Audit
 
 /-!
-# Fixed-gap Hardy--Littlewood B-Tier prebuild work check
+# Fixed-gap Hardy--Littlewood AX/WX prebuild work check
 
-This module is the exact native work-check target for the proposition-level
-prebuild.  It combines the direct receiver, decomposed analytic receiver,
-equivalence atlas, and both AHVRPNT-facing receivers in one declaration.
-
-A successful build checks only the logical assembly and its synthetic closed
-model.  It does not inhabit any prime-correlation, RH, zeta-ratios, or
-logarithmic-derivative research proposition.
+This target combines the `AX_RH`/`WX_PAIR_LOGDERIV_GRAM` receiver, decomposed
+WX component receiver, equivalence atlas, and both `AX_AHVRPNT`/
+`WX_TWO_POINT_INPUT` routes. Success checks only proposition-level wiring.
 -/
 
 namespace AttackOnHardyLittlewood
 
-/-- Single capstone for the B-Tier proposition-level native work check. -/
+/-- Single capstone for the AX/WX-named B-Tier native work check. -/
 theorem HARDY_LITTLEWOOD_PAIR_B_TIER_PREBUILD_READY :
     PairStatements.AllPrimePairs pairPrebuildStatements ∧
     PairStatements.AllPrimePairs pairPrebuildStatements ∧
@@ -23,7 +19,7 @@ theorem HARDY_LITTLEWOOD_PAIR_B_TIER_PREBUILD_READY :
     PairStatements.AllPrimePairs pairPrebuildStatements ∧
     PairStatements.AllPrimePairs pairPrebuildStatements := by
   constructor
-  · exact PAIR_PREBUILD_DIRECT_RECEIVER
+  · exact PAIR_PREBUILD_AX_WX_DIRECT_RECEIVER
   constructor
   · exact PAIR_PREBUILD_COMPONENT_RECEIVER
   constructor
