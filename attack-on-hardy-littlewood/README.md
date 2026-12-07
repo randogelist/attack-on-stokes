@@ -57,6 +57,18 @@ AX_RH
 -> HARDY_LITTLEWOOD_PAIR_ALL_FIXED_EVEN.
 ```
 
+The stable public front door is:
+
+```text
+AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE
+```
+
+Its AX/WX-explicit receiver is:
+
+```text
+AttackOnHardyLittlewood.AX_RH_WX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
+```
+
 The work package is decomposed into:
 
 ```text
@@ -65,6 +77,12 @@ WX_DIAGONAL_IDENTIFICATION
 WX_SINGULAR_SERIES_IDENTIFICATION
 WX_MOVING_MELLIN_CONTROL
 WX_SUBCRITICAL_ERROR
+```
+
+with the component-level closure:
+
+```text
+AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FROM_WX_COMPONENTS
 ```
 
 The AHVR-facing route is
@@ -76,14 +94,33 @@ AX_AHVRPNT
 -> HARDY_LITTLEWOOD_PAIR_ALL_FIXED_EVEN.
 ```
 
-Canonical Lean endpoints:
+Other canonical Lean endpoints:
 
 ```text
-AttackOnHardyLittlewood.AX_RH_WX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
 AttackOnHardyLittlewood.AX_AHVRPNT_WX_TWO_POINT_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
 AttackOnHardyLittlewood.WX_PAIR_LOGDERIV_GRAM_OF_COMPONENTS
 AttackOnHardyLittlewood.AX_AHVRPNT_WX_COMPONENTS_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
 ```
+
+### Explicit promotion boundary
+
+`ConditionalClosure.lean` also defines a separate promoted bundle:
+
+```text
+PairPromotedAxiomInputs
+  AX_RH
+  AX_PAIR_LOGDERIV_GRAM
+```
+
+and the theorem:
+
+```text
+AX_RH_AX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
+```
+
+Constructing that promoted bundle is an explicit acceptance event. There is no
+automatic conversion from `PairAxiomInputs`, so compilation cannot promote
+`WX_PAIR_LOGDERIV_GRAM` to `AX_PAIR_LOGDERIV_GRAM`.
 
 Compatibility endpoint names remain available. The dependency and admission map
 is recorded in:
@@ -91,6 +128,7 @@ is recorded in:
 - [`HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.md`](HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.md)
 - [`HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.json`](HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.json)
 - [`HARDY_LITTLEWOOD_PAIR_PREBUILD_SUBMISSION.json`](HARDY_LITTLEWOOD_PAIR_PREBUILD_SUBMISSION.json)
+- [`HARDY_LITTLEWOOD_AX_WX_NATIVE_WORK.json`](HARDY_LITTLEWOOD_AX_WX_NATIVE_WORK.json)
 
 Exact work-check target:
 
@@ -132,7 +170,7 @@ Exact work-check target:
 
 ## Earlier affine scaffold
 
-The unresolved tensor input is now named:
+The unresolved tensor input is named:
 
 ```text
 WX_AFFINE_TENSOR_H2
@@ -147,9 +185,15 @@ AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_TWO_FAMILY
 
 ## Evidence boundary
 
-The earlier fixed-gap prebuild passed natively at its exact recorded source
-commit. That receipt remains historical and is not rewritten by this naming
-refactor. The refactored source requires its own fresh request-bound work check.
+The AX/WX pair target, the complete folder target, and the warning-free complete
+folder target all have scoped native work passes on Leaner-02 at their exact
+recorded source commits. The warning-free pass built 15 jobs with exit code 0,
+and both B-Tier capstones reported no axioms. See
+[`HARDY_LITTLEWOOD_AX_WX_NATIVE_WORK.json`](HARDY_LITTLEWOOD_AX_WX_NATIVE_WORK.json).
+
+The subsequently added named conditional-closure front door requires its own
+fresh request-bound native work check before it receives a scoped work-pass
+status.
 
 All prebuilds are synthetic proposition-level models. Literal definitions of
 `Lambda`, zeta functions, singular-series Euler products, Mellin selectors,
