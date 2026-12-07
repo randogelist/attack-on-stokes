@@ -1,11 +1,33 @@
 # attack-on-hardy-littlewood
 
-B-Tier/A-Tierable attack on Hardy–Littlewood prime-pair asymptotics.
-The package now contains three explicitly separated tracks:
+B-Tier/A-Tierable attack on Hardy–Littlewood prime-pair asymptotics. The
+package contains three separated tracks:
 
 1. the original affine-form composition scaffold;
 2. the fixed-even-gap pair-Gram spine;
 3. the strengthened primitive-affine-pair spine.
+
+## AX/WX convention
+
+See [`AX_WX_NAMING.md`](AX_WX_NAMING.md).
+
+```text
+AX_<NAME>  accepted A-Tier axiom input
+WX_<NAME>  unresolved work-required axiom or provider
+```
+
+A native pass, B-Tier receiver, or synthetic prebuild never promotes `WX_*` to
+`AX_*`. Promotion requires explicit user acceptance.
+
+Current principal names are:
+
+```text
+AX_RH
+AX_AHVRPNT
+WX_PAIR_LOGDERIV_GRAM
+WX_TWO_POINT_INPUT
+WX_AFFINE_TENSOR_H2
+```
 
 ## Lean package
 
@@ -18,74 +40,6 @@ toolchain: leanprover/lean4:v4.33.0
 
 The package is core-only and has no external Lake dependency.
 
-## Strengthened primitive-affine-pair spine
-
-`PrimitiveAffinePair` records two positive-slope separated affine forms.
-Primitivity and admissibility remain explicit propositions in the receiving
-contract rather than being inferred from coefficient data.
-
-The strengthened implication chain is:
-
-```text
-primitive + admissible
--> local factors
--> singular-series identification
--> finite local model
--> centered decomposition
--> rational-character bridge
--> fixed-denominator AHVR control
-
-AHVRPNT + pair-specific two-point input
--> affine graph-tensor realization
--> summable Schatten decay
--> dyadic decay
--> high-denominator tail
-
-finite local model + bounded-denominator control + denominator tail
--> residual mixing
--> smooth Hardy-Littlewood
--> sharp weighted Hardy-Littlewood
--> proper-prime-power removal
--> prime-pair Hardy-Littlewood
--> finite-family closure / two-family density ratio.
-```
-
-The two genuinely new second-order obligations remain separate:
-
-```text
-AttackOnHardyLittlewood.StrengthenedStatements.graphTensorRealization
-AttackOnHardyLittlewood.StrengthenedStatements.summableSchattenDecay
-```
-
-They are supplied through `StrengthenedAHVRInterface`; the source does not
-assert that one-point AHVRPNT alone proves them.
-
-Public strengthened endpoints:
-
-```text
-AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR
-AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_ALL_REGISTERED_PAIRS
-AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_FINITE_FAMILY
-AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_TWO_FAMILY_RATIO
-```
-
-Exact native work-check target:
-
-```text
-+AttackOnHardyLittlewood.StrengthenedWorkCheck:leanArts
-```
-
-Capstone:
-
-```text
-AttackOnHardyLittlewood.HARDY_LITTLEWOOD_STRENGTHENED_B_TIER_SPINE_READY
-```
-
-`StrengthenedPrebuild.lean` instantiates every abstract proposition by `True`.
-It is a closed elaboration harness only. A successful build establishes that
-the one-pair, recursive finite-family, and two-family proof paths elaborate; it
-does not establish any prime-correlation or AHVR theorem.
-
 ## Fixed-gap track
 
 For every fixed positive even integer `h`, the selected target is
@@ -95,48 +49,113 @@ sum_{n <= X-h} Lambda(n) Lambda(n+h)
   = singularSeries(h) * X + o(X).
 ```
 
-The fixed-gap dependency and admission map is recorded in:
+The canonical conditional closure is
+
+```text
+AX_RH
++ WX_PAIR_LOGDERIV_GRAM
+-> HARDY_LITTLEWOOD_PAIR_ALL_FIXED_EVEN.
+```
+
+The work package is decomposed into:
+
+```text
+WX_SHIFT_BOX_UNIFORMITY
+WX_DIAGONAL_IDENTIFICATION
+WX_SINGULAR_SERIES_IDENTIFICATION
+WX_MOVING_MELLIN_CONTROL
+WX_SUBCRITICAL_ERROR
+```
+
+The AHVR-facing route is
+
+```text
+AX_AHVRPNT
++ WX_TWO_POINT_INPUT
+-> WX_PAIR_LOGDERIV_GRAM
+-> HARDY_LITTLEWOOD_PAIR_ALL_FIXED_EVEN.
+```
+
+Canonical Lean endpoints:
+
+```text
+AttackOnHardyLittlewood.AX_RH_WX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
+AttackOnHardyLittlewood.AX_AHVRPNT_WX_TWO_POINT_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
+AttackOnHardyLittlewood.WX_PAIR_LOGDERIV_GRAM_OF_COMPONENTS
+AttackOnHardyLittlewood.AX_AHVRPNT_WX_COMPONENTS_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
+```
+
+Compatibility endpoint names remain available. The dependency and admission map
+is recorded in:
 
 - [`HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.md`](HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.md)
 - [`HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.json`](HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.json)
 - [`HARDY_LITTLEWOOD_PAIR_PREBUILD_SUBMISSION.json`](HARDY_LITTLEWOOD_PAIR_PREBUILD_SUBMISSION.json)
 
-Its exact proposition-level work-check target is
+Exact work-check target:
 
 ```text
 +AttackOnHardyLittlewood.PairWorkCheck:leanArts
 ```
 
-with capstone
+## Strengthened primitive-affine-pair track
+
+`PrimitiveAffinePair` records two positive-slope separated affine forms.
+Primitivity and admissibility remain explicit propositions in the receiving
+contract rather than being inferred from coefficient data.
+
+Its accepted and unresolved inputs are:
 
 ```text
-AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_B_TIER_PREBUILD_READY
+AX_AHVRPNT
+WX_TWO_POINT_INPUT(pair)
 ```
 
-The fixed-gap frontier remains the moving two-point logarithmic-derivative
-Gram package, decomposed into shift-box uniformity, diagonal identification,
-singular-series identification, moving Mellin control, and subcritical error.
+The two genuinely second-order outputs remain graph-tensor realization and
+summable Schatten decay. The source does not infer either from one-point
+AHVRPNT alone.
+
+Public strengthened endpoints:
+
+```text
+AttackOnHardyLittlewood.AX_AHVRPNT_WX_TWO_POINT_TO_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR
+AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_ALL_REGISTERED_PAIRS
+AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_FINITE_FAMILY
+AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_TWO_FAMILY_RATIO
+```
+
+Exact work-check target:
+
+```text
++AttackOnHardyLittlewood.StrengthenedWorkCheck:leanArts
+```
 
 ## Earlier affine scaffold
 
-The earlier endpoints remain available:
+The unresolved tensor input is now named:
+
+```text
+WX_AFFINE_TENSOR_H2
+```
+
+Compatibility endpoints remain:
 
 ```text
 AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_AFFINE
 AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_TWO_FAMILY
 ```
 
-They are retained as a minimal compatibility shell. The strengthened spine is
-the preferred B-Tier frontdoor because it exposes every intermediate layer.
-
 ## Evidence boundary
+
+The earlier fixed-gap prebuild passed natively at its exact recorded source
+commit. That receipt remains historical and is not rewritten by this naming
+refactor. The refactored source requires its own fresh request-bound work check.
 
 All prebuilds are synthetic proposition-level models. Literal definitions of
 `Lambda`, zeta functions, singular-series Euler products, Mellin selectors,
 Schatten operators, and the required analytic estimates remain future source
 providers.
 
-A native worker exit zero for a named work-check is only a scoped Lean work
-pass for its exact source commit, package, target, request, and worker. It is not
-final certification, database admission, binary publication, or an
-unconditional Hardy–Littlewood proof.
+A native exit zero is only a scoped Lean work pass for its exact source commit,
+package, target, request, and worker. It is not final certification, database
+admission, binary publication, or an unconditional Hardy–Littlewood proof.
