@@ -1,6 +1,6 @@
 {
-  "schema": "attack-on-stokes-current-identity-index-v1",
-  "version": "1.0.0",
+  "schema": "attack-on-stokes-current-identity-index-v2",
+  "version": "2.0.0",
   "branch": "main",
   "classification": "STATIC_CURRENT_STATE_INDEX",
   "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
@@ -16,24 +16,31 @@
     "unknown_terminal_observation_is_pass": false
   },
   "precedence": {
-    "masterpackage_current": "A_TIER/MASTERPACKAGE_CURRENT_FRONTIER_V13.md",
-    "masterpackage_predecessor": "A_TIER/MASTERPACKAGE_MINIMAL_AX_FRONTIER_V12.md",
+    "masterpackage_current": "A_TIER/MASTERPACKAGE_CURRENT_FRONTIER_V16.md",
+    "masterpackage_sampling_predecessor": "A_TIER/MASTERPACKAGE_CURRENT_FRONTIER_V13.md",
+    "masterpackage_six_sector_predecessor": "A_TIER/MASTERPACKAGE_MINIMAL_AX_FRONTIER_V12.md",
     "masterpackage_historical_three_endpoint_route": "A_TIER/MASTERPACKAGE_MINIMAL_AX_FRONTIER.md",
-    "machine_masterpackage_current": "A_TIER/EXTENDED_IDENTITY_ROOTS_V4.json",
+    "machine_masterpackage_current": "A_TIER/EXTENDED_IDENTITY_ROOTS_V6.json",
+    "machine_masterpackage_sampling_predecessor": "A_TIER/EXTENDED_IDENTITY_ROOTS_V4.json",
     "machine_ggh_current": "A_TIER/EXTENDED_IDENTITY_ROOTS_V5.json",
     "general_human_index": "A_TIER/README.md",
     "general_axiom_inventory": "A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json",
     "general_root_base": "A_TIER/STRONG_IDENTITY_ROOTS.json",
-    "current_dependency_graph": "A_TIER/CURRENT_DEPENDENCY_GRAPH_V13.md",
+    "strength_matrix": "A_TIER/AXIOM_IDENTITY_STRENGTH_MATRIX.md",
+    "analytic_minfac_atlas": "A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md",
+    "current_dependency_graph": "A_TIER/CURRENT_DEPENDENCY_GRAPH_V16.md",
+    "sampling_stage_dependency_graph": "A_TIER/CURRENT_DEPENDENCY_GRAPH_V13.md",
     "historical_broad_dependency_graph": "A_TIER/DEPENDENCY_GRAPH.md"
   },
   "current_frontiers": {
     "MasterPackage": {
-      "version": "V13",
-      "generic_capstone": "MasterPackage.PublicFrontdoorV13.MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V13",
-      "registered_capstone": "MasterPackage.PublicFrontdoorV13.REGISTERED_MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V13",
-      "normal_form": "MasterPackage.FrontierV5.MASTER_FRONTIER_V5_CLOSES_V13",
-      "fixed_registered_object": "structural Cayley identity package only",
+      "version": "V16",
+      "frontier_version": "V8",
+      "generic_capstone": "MasterPackage.PublicFrontdoorV16.MASTER_PACKAGE_TRUNCATION_PUBLIC_CONDITIONAL_CLOSURE_V16",
+      "native_cayley_capstone": "MasterPackage.PublicFrontdoorV16.NATIVE_CAYLEY_MASTER_PACKAGE_TRUNCATION_PUBLIC_CONDITIONAL_CLOSURE_V16",
+      "normal_form": "MasterPackage.FrontierV8.NATIVE_CAYLEY_MASTER_FRONTIER_V8_CLOSES_V16",
+      "fixed_native_object": "LanglandsAssembly.NativeTRCMForwardClosure.nativeCayleyIdentityPackage",
+      "fixed_native_object_class": "source-constructed geometric identity package, not the selected structural-Cayley research endpoint",
       "sector_inputs": [
         "zero-line",
         "one-point",
@@ -42,25 +49,44 @@
         "twin-pair",
         "Goldbach-reflection"
       ],
-      "coordinate_inputs": [
-        "GPTraceHausdorffIdentification",
-        "BKQRHerglotzSamplingIdentification"
+      "canonical_coordinate_carrier": "one HausdorffMomentData object definitionally supplies canonical GP trace moments, HVR moments, and derived BKQR towers",
+      "remaining_coordinate_inputs": [
+        "BKQRHerglotzSamplingIdentification",
+        "BKQRHerglotzTruncationRepresentation"
       ],
-      "logical_or_analytic_inputs": [
-        "AHVR iff GP in every sector",
-        "BKQRToHerglotzReconstruction"
+      "remaining_logical_or_analytic_inputs": [
+        "AHVR iff canonical GP in every sector",
+        "finite BKQR coordinate representation for every truncation",
+        "uniform approximation of the full Herglotz profile in the cutoff variable",
+        "convergence of target truncations to the full target"
       ],
       "theoremic_ribs": [
-        "GP iff HVR after coordinate identification",
+        "canonical GP iff HVR from the same Hausdorff tower",
         "HVR iff derived BKQR",
-        "Herglotz to BKQR after sampling",
-        "BKQR iff Herglotz after sampling and one-way reconstruction"
+        "Herglotz to BKQR after exact marked-coordinate sampling",
+        "fixed finite BKQR truncation to finite Herglotz profile",
+        "uniform finite truncations to full Herglotz profile",
+        "BKQR iff Herglotz after sampling and controlled truncations"
+      ],
+      "removed_from_current_frontier": [
+        "historical ten-field AxiomEndpointBatch",
+        "selected structural-Cayley research endpoint in the native wrapper",
+        "external GPTraceHausdorffIdentification",
+        "opaque Herglotz-to-BKQR implication",
+        "opaque BKQRToHerglotzReconstruction provider"
       ],
       "optional_endpoint_discharge_routes": [
-        "principal AHVRPNT for one-point",
-        "HVR Bernstein for twin-pair"
+        "principal AHVRPNT for the one-point sector",
+        "HVR Bernstein for the twin-pair sector"
       ],
-      "native_evidence": "No request-bound finished V13 result recorded by the A_TIER manifest"
+      "native_evidence": {
+        "request_id": "master-current-v16-c163131e-e02-r1",
+        "worker": "leaner-e-02",
+        "target": "+MasterPackage.CurrentTopDownAuditV16:leanArts",
+        "source_commit": "c163131ef1cb6621578e6b57dc4d9b33192631c7",
+        "state": "SUBMITTED",
+        "terminal_result": "UNKNOWN"
+      }
     },
     "MMSM_QUANTUM_EXCLUSION": {
       "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
@@ -111,7 +137,11 @@
       "negative_obstruction": "raw universal identification with probability-normalized HVR moments fails at the zeroth moment under current normalization"
     },
     "Arithmetic_Computation": {
-      "minFac": "q = Nat.minFac N iff q is the first nonzero coordinate of the divisor-hit GP diagonal",
+      "minFac_discrete": "q = Nat.minFac N iff q is the first nonzero divisor-hit coordinate",
+      "minFac_spectral": "q = Nat.minFac N iff q is the ground state of the finite nontrivial-divisor spectrum",
+      "minFac_covariance": "the exponential divisor kernel is a finite-rank covariance kernel because every evaluation matrix is a Gram matrix",
+      "minFac_thermodynamic": "free energy, Gibbs mean, and minus one half logarithmic slope converge to Nat.minFac N; Gibbs mean equals logarithmic slope at every finite parameter",
+      "minFac_limitations": "the exact and asymptotic encodings make no computational-compression, selected-value, or record-prime claim",
       "prime_roots": "PrimeRoot x Nat is bijective with odd primes; roots are infinite; density one is conditional on the explicit nonroot sieve count",
       "Collatz": "capture plus well-founded or finite-certified first returns to 20 mod 27 imply the shortcut Collatz conjecture",
       "odd_zeta": "B q1 delta < 1 iff B Delta < q0 iff rational GGH packet score exceeds B/(B+1); uniform all-budget admission remains open"
@@ -133,8 +163,10 @@
   "evidence_boundaries": {
     "MasterPackage_V10": "SUBMITTED / UNKNOWN",
     "MasterPackage_Frontier_V3": "SUBMITTED / UNKNOWN",
-    "MasterPackage_V12": "NOT_SUBMITTED in its register",
-    "MasterPackage_V13": "NOT_SUBMITTED in A_TIER/GLOBAL_AUDIT_TARGETS.json",
+    "MasterPackage_V12": "NOT_SUBMITTED in its historical register",
+    "MasterPackage_V13": "sampling-stage predecessor; no current request-bound finished result recorded by A_TIER",
+    "MasterPackage_V16": "SUBMITTED / UNKNOWN on leaner-e-02",
+    "analytic_minFac": "prepared source and static audit modules; no assigned native work check",
     "QF_infinitesimal_batch": "twelve exact requests, terminal diagnostics unavailable, therefore UNKNOWN",
     "prime_root": "historical native work pass at exact source; density theorem retains explicit sieve premise",
     "GrandRH": "historical native work passes cover exact older revisions only",
