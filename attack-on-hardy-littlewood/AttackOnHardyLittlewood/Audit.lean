@@ -1,6 +1,7 @@
 import AttackOnHardyLittlewood.Endpoint
 import AttackOnHardyLittlewood.PairEndpoint
 import AttackOnHardyLittlewood.PairFrontier
+import AttackOnHardyLittlewood.ChebyshevCurvature
 import AttackOnHardyLittlewood.PairBridgeFrontier
 import AttackOnHardyLittlewood.ConditionalClosure
 import AttackOnHardyLittlewood.PairPrebuild
@@ -10,6 +11,8 @@ import AttackOnHardyLittlewood.StrengthenedPrebuild
 
 #print axioms AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_AFFINE
 #print axioms AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_TWO_FAMILY
+#print axioms AttackOnHardyLittlewood.triangularKernel_curvature
+#print axioms AttackOnHardyLittlewood.finiteChebyshevEnergy_curvature
 #print axioms AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_ALL_FIXED_FROM_LOGDERIV
 #print axioms AttackOnHardyLittlewood.AX_RH_WX_PAIR_LOGDERIV_GRAM_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
 #print axioms AttackOnHardyLittlewood.WX_PAIR_BRIDGE_SPINE_OF_COMPONENTS
