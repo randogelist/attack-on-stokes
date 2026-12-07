@@ -12,3 +12,4 @@ import AttackOnCollatz.SieveEnergy
 import AttackOnCollatz.SieveCRT
 import AttackOnCollatz.SieveHarmonic
 import AttackOnCollatz.TwoInputFrontier
+import AttackOnCollatz.Constructive27
