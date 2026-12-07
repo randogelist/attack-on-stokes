@@ -1,0 +1,33 @@
+import MasterPackage.PublicFrontdoorV11
+
+set_option autoImplicit false
+
+/-!
+# Endpoint-parametric MASTER_PACKAGE audit V11
+
+This audit compares the generic theorem layer with its exact registered
+specialization.  The intended dependency split is:
+
+* generic V11: standard Lean axioms only;
+* registered V11: the three selected endpoint inputs only.
+-/
+
+#check MasterPackage.EndpointParametricObligationsV6.EndpointParametricSectorObligationsV6
+#check MasterPackage.EndpointParametricObligationsV6.MASTER_AHVR_OF_ENDPOINT_PARAMETRIC_SECTORS_V6
+#check MasterPackage.EndpointParametricObligationsV6.REGISTERED_MASTER_AHVR_OF_ENDPOINT_PARAMETRIC_SECTORS_V6
+
+#check MasterPackage.FiveFormulationsV4.REDUCED_FIVE_FORMULATION_CLOSURE_V4
+#check MasterPackage.FiveFormulationsV4.REGISTERED_MINIMAL_AX_REDUCED_FIVE_FORMULATION_CLOSURE_V4
+
+#check MasterPackage.PublicFrontdoorV11.EndpointParametricPublicClosureResultV11
+#check MasterPackage.PublicFrontdoorV11.MASTER_PACKAGE_ENDPOINT_PARAMETRIC_PUBLIC_CONDITIONAL_CLOSURE_V11
+#check MasterPackage.PublicFrontdoorV11.REGISTERED_MASTER_PACKAGE_ENDPOINT_PARAMETRIC_PUBLIC_CONDITIONAL_CLOSURE_V11
+
+#print axioms MasterPackage.EndpointParametricObligationsV6.MASTER_AHVR_OF_ENDPOINT_PARAMETRIC_SECTORS_V6
+#print axioms MasterPackage.EndpointParametricObligationsV6.REGISTERED_MASTER_AHVR_OF_ENDPOINT_PARAMETRIC_SECTORS_V6
+
+#print axioms MasterPackage.FiveFormulationsV4.REDUCED_FIVE_FORMULATION_CLOSURE_V4
+#print axioms MasterPackage.FiveFormulationsV4.REGISTERED_MINIMAL_AX_REDUCED_FIVE_FORMULATION_CLOSURE_V4
+
+#print axioms MasterPackage.PublicFrontdoorV11.MASTER_PACKAGE_ENDPOINT_PARAMETRIC_PUBLIC_CONDITIONAL_CLOSURE_V11
+#print axioms MasterPackage.PublicFrontdoorV11.REGISTERED_MASTER_PACKAGE_ENDPOINT_PARAMETRIC_PUBLIC_CONDITIONAL_CLOSURE_V11
