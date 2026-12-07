@@ -4,14 +4,16 @@ This directory is the canonical home of generated import inventories and
 verified caller-level replacements.
 
 **Current scoped refresh:** [current Mathlib import register](CURRENT_MATHLIB_IMPORTS.md)
-with [50 direct names and exact caller paths](current-mathlib-direct.tsv).
-The 21 omitted names have been restored to the scoped inventory. Remaining
+with [47 direct names and exact caller paths](current-mathlib-direct.tsv).
+N01 removes six direct sites from source, pending native verification; see
+[pending-nativization.tsv](pending-nativization.tsv). Remaining
 repository-wide coverage is explicitly open; the legacy tables below are
 not current global counts.
 
 | File | Meaning |
 | --- | --- |
 | `current-mathlib-direct.tsv` | Refreshed direct Mathlib names and callers for B-Tier and Spine only |
+| `pending-nativization.tsv` | Source-removed import sites awaiting native verification |
 | `direct-external.tsv` | Legacy CanonicalIdentities-scope direct external imports and callers |
 | `project-imports.tsv` | Legacy project importer/import pairs |
 | `external-imports.tsv` | Legacy transitive external import inventory |
