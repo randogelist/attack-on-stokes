@@ -34,11 +34,11 @@ theorem half_mod_nine_of_two_mul_eq {q x : ℕ}
     q % 9 = (5 * (x % 9)) % 9 := by
   calc
     q % 9 = (10 * q) % 9 := by
-      rw [show 10 * q = 9 * q + q by ring]
+      rw [show 10 * q = 9 * q + q by omega]
       simp
     _ = (5 * x) % 9 := by
-      rw [← h]
-      ring
+      congr 1
+      omega
     _ = (5 * (x % 9)) % 9 := by
       simp [Nat.mul_mod]
 
@@ -73,10 +73,12 @@ def residuePhase9 (r : ℕ) : ℕ :=
   | _ => 0
 
 /-- Fine measure inside equal-phase modulo-9 transitions. -/
-def residueDepth9 (n : ℕ) : ℕ :=
-  if HighResidue9 (n % 9) then n
-  else if n % 9 = 8 then padicValNat 2 (n + 1)
-  else 0
+def residueDepth9 (n : ℕ) : ℕ := by
+  classical
+  exact
+    if HighResidue9 (n % 9) then n
+    else if n % 9 = 8 then padicValNat 2 (n + 1)
+    else 0
 
 /-- Complete finite classification of every transition avoiding state `2`. -/
 theorem residueStep9_phase_classification
