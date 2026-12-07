@@ -10,5 +10,9 @@ path = "../LeanCutout/NativeMathlib/Mathlib433"
 name = "LanglandsAssembly"
 path = "../langlands-assembly"
 
+[[require]]
+name = "CollatzFrontierSuperCandidate"
+path = "frontier-super-cofinal"
+
 [[lean_lib]]
 name = "AttackOnCollatz"
