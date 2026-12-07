@@ -93,3 +93,14 @@ No local Lean/Lake/kernel run is authorized. A new explicitly assigned native
 E worker must check the exact published source before a work pass is claimed.
 A work pass would remain distinct from final certification and admission.
 
+
+## Bounded Turing complexity (pointwise lateral receiver)
+
+[BOUNDED_TURING_COMPLEXITY](../docs/BOUNDED_TURING_COMPLEXITY.md) and its
+[endpoint register](../endpoints/BOUNDED_TURING_COMPLEXITY.json) specify an
+all-dimensional finite-horizon reduction to low/0'-computable names, with
+spatial localization on R^d. The imported generic module
+`BTierLeanTreeMirror.QUANTUM_EXCLUSION.BoundedTuringComplexity` receives the
+explicit reach, low-basis, native QE-PDE and FRONTKNOB certificate hypotheses.
+This uncompiled receiver does not establish native providers, pointwise
+regularity, totality, or the fixed-law MMSM closure.

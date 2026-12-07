@@ -1,0 +1,57 @@
+{
+  "schema": "bounded-turing-complexity-endpoints-v1",
+  "target": "NSE_BOUNDED_TURING_COMPLEXITY_DIMENSIONAL",
+  "branch": "main",
+  "tier": "B-Tier",
+  "status": "prepared_uncompiled_generic_receiver",
+  "frozen_project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "package": "B-Tier-Lean-Tree-Mirror",
+  "module": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.BoundedTuringComplexity",
+  "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/BoundedTuringComplexity.lean",
+  "specification": "docs/BOUNDED_TURING_COMPLEXITY.md",
+  "domain_scope": {
+    "dimensions": "all finite integers d >= 2",
+    "torus": "C-infinity solenoidal mean-zero",
+    "euclidean": "H-infinity solenoidal with finite first L2 spatial moment",
+    "schwartz": "sufficient implication from localized core, not Schwartz-core equivalence",
+    "viscosity": "computable positive; universal viscosity conclusion by unit rescaling"
+  },
+  "name_definition": "exists a fast smooth Sobolev name computable in the halting oracle 0'; low-name variant",
+  "declarations": [
+    "horizon_failure_iff_core",
+    "full_iff_core",
+    "full_iff_frontknob_total",
+    "NSE_BOUNDED_TURING_COMPLEXITY_DIMENSIONAL"
+  ],
+  "theorem_types": "Source declarations; not compiler-exported signatures.",
+  "providers": [
+    "native QE-PDE finite-horizon action identification",
+    "effective H^s local mild continuation",
+    "positive-time analytic smoothing",
+    "Euclidean first spatial moment persistence",
+    "effective finite nets and partial closed binary coding",
+    "Turing-degree and Low Basis instantiation",
+    "recursive finite-cover certificate soundness and completeness",
+    "per-cell native instantiation"
+  ],
+  "nonclaims": [
+    "no unconditional NSE regularity",
+    "no totality proof",
+    "no logical independence",
+    "no unrestricted Euclidean or exact Schwartz-core equivalence",
+    "no probability-one or selected GGH gap proof",
+    "no global regularity openness in arbitrary dimension",
+    "no computed certificate predicate from a merely Bool-valued function"
+  ],
+  "evidence": {
+    "source_preparation": true,
+    "native_work_pass": false,
+    "compiler_worker_assigned": false,
+    "compiler_request_submitted": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "provider_pin_changed": false,
+    "goal_changed": false
+  }
+}
