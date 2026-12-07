@@ -1,0 +1,29 @@
+{
+  "schema": "sieg-und-heil-frontier-v5",
+  "classification": "B_TIER_SAMPLED_HERGLOTZ_FRONTIER_SUBMITTED_UNVERIFIED",
+  "capstone": "MasterPackage.FrontierV5.MASTER_FRONTIER_V5_CLOSES_V13",
+  "registered_capstone": "MasterPackage.FrontierV5.REGISTERED_MASTER_FRONTIER_V5_CLOSES_V13",
+  "frontier_groups": [
+    "six concrete AHVR sector obligations",
+    "AHVR<->GP pointwise rib",
+    "GP/HVR exact coordinate identification",
+    "BKQR/Herglotz exact marked-coordinate sampling",
+    "BKQR->Herglotz analytic reconstruction"
+  ],
+  "removed_frontier_field": "HerglotzAt -> BKQRAt",
+  "removed_field_status": "proved theoremically from exact sampling and continuity of Complex.re",
+  "evidence": {
+    "native_work_check": {
+      "state": "SUBMITTED",
+      "source_commit": "5d5606fa00be5c604e013d4abd6ee89a4cb2500f",
+      "scheduler_commit": "0d4313a2e992dccfe78f2115491b954e0b84840d",
+      "request_id": "master-current-v13-5d5606fa-e02-r1",
+      "worker": "leaner-e-02",
+      "target": "+MasterPackage.CurrentTopDownAuditV13:leanArts",
+      "terminal_result": "UNKNOWN"
+    },
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
