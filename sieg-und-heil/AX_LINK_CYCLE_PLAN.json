@@ -1,0 +1,31 @@
+{
+  "schema": "sieg-und-heil-ax-link-cycle-v1",
+  "prepared_from": "74f0b375cf6b7673fdc8869b2b96892d055b58f6",
+  "status": "PREPARED",
+  "package": "sieg-und-heil",
+  "exact_ax_link": "MasterCorrelationWorkInput.WX_AX_TO_MASTER_AHVR",
+  "capstone": "MasterPackage.SemanticCoreV2.REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS",
+  "tests": [
+    {
+      "slot": "A",
+      "target": "+MasterPackage.SemanticCoreV2:leanArts",
+      "worker": "leaner-e-01"
+    },
+    {
+      "slot": "B",
+      "target": "+MasterPackage.SemanticCoreV2Audit:leanArts",
+      "worker": "leaner-e-02"
+    }
+  ],
+  "remaining_slots": [
+    {
+      "slot": "C",
+      "reserved_for": "first fix if V2 compile fails"
+    },
+    {
+      "slot": "D",
+      "reserved_for": "second fix or capstone recheck"
+    }
+  ],
+  "max_active_workers": 4
+}

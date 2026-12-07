@@ -1,0 +1,10 @@
+import MasterPackage.SemanticCoreV2
+
+set_option autoImplicit false
+
+#check MasterPackage.SemanticCoreV2.REGISTERED_AX_INPUTS
+#check MasterPackage.SemanticCoreV2.MasterCorrelationWorkInput
+#check MasterPackage.SemanticCoreV2.MasterEquivalenceWorkInput
+#check MasterPackage.SemanticCoreV2.REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
+
+#print axioms MasterPackage.SemanticCoreV2.REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
