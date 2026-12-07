@@ -1,0 +1,9 @@
+import MasterPackage.MasterObligationsV2
+
+set_option autoImplicit false
+
+#check MasterPackage.MasterObligationsV2.AXLinkedSectorObligations
+#check MasterPackage.MasterObligationsV2.MASTER_AHVR_OF_AX_LINKED_SECTOR_OBLIGATIONS
+#check MasterPackage.MasterObligationsV2.masterCorrelationWorkInputOfAXLinkedSectors
+
+#print axioms MasterPackage.MasterObligationsV2.MASTER_AHVR_OF_AX_LINKED_SECTOR_OBLIGATIONS
