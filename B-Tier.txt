@@ -604,6 +604,22 @@ is still a separate frontier.
 
 6.6 FRONTKNOB binary extinction and the constructive conjecture.
 
+Concrete reference-cell certificate variant RATIONAL_PATH_V1:
+  docs/FRONTKNOB_RATIONAL_CERTIFICATE_MACHINE.txt
+  computational-construction/frontknob_rational_t3.py
+On the angular T^3 at viscosity one, the integer-frequency
+checker validates a finite internal H^4-sector net, rational
+Fourier paths with full NSE residuals, and a common physical
+radius R. Bernstein residual tests and the local mild contraction
+give sound survival and M(h,m)<=R. On survival, a certificate
+exists with R<=2 max(1,M)+4. Thus the exhaustive finite-code
+search is total iff reference-cell global smooth regularity.
+The Python source is prepared, not executed, not a formalized
+Turing-machine index, and intentionally impractical. The code
+budget is NOT the earlier physical/action precision depth.
+This is a T^3-only implementation; the exact spatial/time/velocity
+rescaling preserves universal regularity on the original torus.
+
 Action-based refinement (QE_PDE_ACTION_CONTINUATION.txt, sections 4--6):
   U(h,m)=sup_K A_h(a);
   M<=m exp(C U/2), U<=nu^(-3) h M^4.
@@ -934,6 +950,7 @@ C07       Low/Superlow Basis and PA path selection              CLASSICAL_INPUT
 C08       Fixed superlow oracle dimensional reduction           CONDITIONAL_ASSEMBLY
 C09       FRONTKNOB_BINARY_EXTINCTION and FK-TOT                CONDITIONAL_ASSEMBLY
 C09a      FRONTKNOB physical amplification/extinction depth     PAPER_DERIVATION
+C09b      FRONTKNOB rational T3 finite certificate machine      PREPARED_UNEXECUTED
 C10       Constructive totality/extinction bound               OPEN_CONJECTURE
 C11       General Baire tree, Kleene O, ordinal route            PAPER_CONSTRUCTION
 I01       Lock formal theory and exact arithmetic encoding       OPEN_FORMALIZATION

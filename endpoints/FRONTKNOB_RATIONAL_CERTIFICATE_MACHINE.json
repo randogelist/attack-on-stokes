@@ -1,0 +1,36 @@
+{
+  "schema": "frontknob-rational-certificate-machine-v1",
+  "target": "FRONTKNOB_RATIONAL_CERTIFICATE_MACHINE",
+  "variant": "RATIONAL_PATH_V1",
+  "branch": "main",
+  "tier": "B-Tier",
+  "status": "paper_derivation_and_unexecuted_reference_source",
+  "frozen_project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "scope": "angular T^3, viscosity 1, H^4 integer sectors in H^3; universal regularity equivalent to original unit torus via exact rescaling",
+  "specification": "docs/FRONTKNOB_RATIONAL_CERTIFICATE_MACHINE.txt",
+  "source": "computational-construction/frontknob_rational_t3.py",
+  "contract": "exists B C(h,m,B) iff every a in K_m survives beyond h (subject to exact analytical implementation proof)",
+  "physical_bound": "accepted radius R implies M(h,m)<=R; finite M implies existence of certificate with R<=2 max(1,M)+4",
+  "machine": "exact rational finite certificate validation and exhaustive natural-code search; ideal unbounded finite resource model",
+  "nonclaims": [
+    "no executed checker acceptance or numerical verification",
+    "no practical complexity or full solver",
+    "no existing machine-index arithmetization",
+    "no dimensional/Euclidean implementation",
+    "no global regularity, singularity or independence theorem",
+    "no new Lean work pass or certification"
+  ],
+  "evidence": {
+    "source_preparation": true,
+    "reference_executed": false,
+    "formal_checker_verified": false,
+    "native_work_pass": false,
+    "compiler_worker_assigned": false,
+    "compiler_request_submitted": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "provider_pin_changed": false,
+    "goal_changed": false
+  }
+}

@@ -1,0 +1,513 @@
+ATTACK-ON-STOKES | B-TIER DERIVATION
+FRONTKNOB_RATIONAL_CERTIFICATE_MACHINE
+Variant: RATIONAL_PATH_V1
+Date: 2026-12-07
+Source base: 09cbf85c2dd17d5ee95a9fa3439c5487cf3cc40d
+Parent: ../B-Tier.txt, sections 6.6 and 7.
+Reference source: ../computational-construction/frontknob_rational_t3.py
+Classification: explicit recursive certificate specification and
+prepared exact-rational Python reference source; NOT executed,
+formally verified, or computationally practical.
+
+0. EXACT OBJECT AND REFERENCE CELL
+
+This is a new certificate variant for the periodic three-dimensional
+unit-viscosity problem. Preserve PHYSICAL_MARGIN_V1, ACTION_MARGIN_V1
+and NET_TRANSFER_V1 with their respective earlier precision depths.
+The new code-search budget is NOT one of those depths.
+
+Use the angular torus (R/2pi Z)^3, with normalized Haar measure
+and Fourier basis exp(i k dot x), k in Z^3. The homogeneous
+derivative has integer Fourier multiplier ik, and viscosity is 1.
+The original unit-torus, viscosity-one problem is equivalent at
+the level of universal global smooth regularity: for a trajectory
+v on the angular torus, set
+
+ u(t,x)=2*pi*v((2*pi)^2*t,2*pi*x).
+
+The time derivative, Laplacian and convection scale by the same
+factor (2*pi)^3. Smoothness, divergence, mean-zero, uniqueness and
+the finite/global lifespan dichotomy are preserved under the
+inverse rescaling. Individual Sobolev sectors and integer horizons
+are NOT silently identified between these conventions.
+
+Write H=H^3_{sigma,0}, and use
+
+ K_m={a in H: ||a||_{H^4}<=m}, h,m positive integers.
+
+Let tau(a) denote the actual maximal H^3 mild lifespan.
+The intended exact theorem is
+
+ (exists B in N: C(h,m,B)) iff (forall a in K_m: tau(a)>h).
+                                                        (RC)
+Here C is the explicit finite rational certificate acceptance
+predicate specified below, with the prepared Python implementation.
+This is a mathematical claim about ideal finite computations,
+subject to the local-solution and smoothness lemmas described
+below. No executed acceptance receipt is supplied.
+
+Define
+
+ M(h,m)=sup {||u_a(t)||_H: a in K_m, 0<=t<=h, t<tau(a)}.
+
+As in C02/C03/F03, finite M iff all sector data survive h.
+The checker additionally receives and verifies an integer physical
+bound R: acceptance implies M(h,m)<=R. Conversely, if M is
+finite, a certificate exists with R<=2 max(1,M)+4.
+This does not make the least feasible R a recursive function
+by itself. It gives an intrinsic bound independent of certificate
+enumeration delays.
+
+1. FIXED LOCAL SOLUTION CONSTANT
+
+For the angular Fourier convention the shell estimate in C02
+still gives, with d=s=3,
+
+ L_3^2 <= 8+125/(1-2^(-3)) < 13^2;
+ ||fg||_H <= 8*13 ||f||_H ||g||_H.
+
+For the tensor product use the componentwise estimate and the
+Frobenius sum of squares. The same constant 104 suffices.
+The heat--Leray divergence multiplier has norm <=t^(-1/2),
+so the mild bilinear convolution over a time interval of length
+delta has norm bound
+
+ ||B(u,v)||_(C H) <= 208 sqrt(delta) ||u||_(C H)||v||_(C H).
+
+Fix rational integer C=256, a conservative upper bound.
+The proof of C02 now uses no numerical value of pi.
+For any R>=1 and
+
+ delta<=1/(64 C^2 R^2),
+
+the mild map on the radius-2R ball preserves it and is a
+contraction with factor <=1/2 for initial norm <=R.
+The proof is the one in EFFECTIVE_HORIZON_SURVIVAL.txt
+section 4. Local uniqueness, restriction and restart identify
+the resulting path with the actual maximal H solution.
+Endpoint local extension is available for any finite H datum.
+
+2. CERTIFIED RATIONAL FOURIER PATH
+
+A state is a finitely supported array v_k in Q(i)^3,
+satisfying v_0=0, k dot v_k=0, v_(-k)=conj(v_k).
+Use the norm
+
+ ||v||_(H^r)^2=sum_k (1+|k|^2)^r sum_i |v_(k,i)|^2.
+
+For integer r all operations are rational. Each state is a
+smooth real solenoidal mean-zero vector field. A rational path
+v consists of finitely many strictly increasing rational time
+knots and a state at each knot, with affine interpolation.
+It is continuous and piecewise differentiable, and its time
+derivative exists almost everywhere. Each segment has finite
+Fourier support given by the union of its two endpoint supports.
+
+Its actual, FULL projected NSE residual is
+
+ r_v=v_t-Delta v+P div(v tensor v).
+
+In Fourier variables,
+
+ (r_v)_k=(v_t)_k+|k|^2 v_k
+             + i P_k sum_(p+q=k) v_p (k dot v_q),
+
+where P_k=I-kk^T/|k|^2 for k nonzero, and the zero-mode
+nonlinear term vanishes. The convolution includes all generated
+frequencies, INCLUDING those outside the path support. Truncating
+this residual to the retained Galerkin band would invalidate the
+certificate. Every coefficient is an exact rational complex number
+at rational times on a segment.
+
+The H^3 norm of v is convex along each affine segment, so endpoint
+norm bounds suffice. On one segment, normalized local coordinate
+theta in [0,1] makes the residual a degree <=2 polynomial in theta.
+Let r0=r(0), rm=r(1/2), r2=r(1), with the derivative taken from
+that segment. Define the Bernstein middle coefficient
+
+ r1=2 rm-(r0+r2)/2.
+
+Then
+
+ r(theta)=(1-theta)^2 r0+2 theta(1-theta)r1+theta^2 r2.
+
+This identity follows by matching the three values of a quadratic
+polynomial. The nonnegative coefficients sum to one. Hence
+
+ sup_theta ||r(theta)||_H <= max_i ||r_i||_H.
+
+Checking ||r_i||_H^2<=rho^2 for i=0,1,2 is an exact finite
+rational operation. The residual may jump at time knots, but
+v is continuous and piecewise affine, hence absolutely continuous.
+The mild residual identity across knots follows by summing
+the integrated identities on its segments. No pointwise
+derivative at knots is needed.
+
+This is why the implementation uses Bernstein control instead
+of a nonrigorous time-sampling estimate.
+
+3. ONE PATH CERTIFIES AN ENTIRE BALL WITH A PHYSICAL BOUND
+
+Choose an integer R>=2. Fix
+
+ k=least nonnegative integer with 2^k>=64 C^2 R^2;
+ delta=2^(-k);
+ L=h*2^k+1;
+ T=L delta=h+delta;
+ rho=2^(-L-4).
+
+These are deterministic exact rational choices. The radius is
+conservative and extremely small; no practical complexity claim.
+
+Require a rational path v on [0,T], satisfying
+
+ v(0)=q;
+ sup_[0,T] ||v||_H <= R-1;
+ ess sup_[0,T] ||r_v||_H <= rho.                     (PATH)
+
+For any actual initial datum a with ||a-q||_H<=rho, start
+the C02 local mild solver. Induct over the L subintervals
+of length delta. At the start of interval j suppose the true
+solution exists to that time and the starting error e_j satisfies
+||u-v||<=e_j. Initially e_0<=rho.
+
+If e_j<=3/16, the starting norm is <=R-1+3/16<R.
+Local existence on the interval gives true norm <=2R.
+The path v has norm <=R-1 and satisfies the actual inhomogeneous
+mild identity with source r_v. Subtract the two mild equations.
+The heat semigroup is contractive in H. The nonlinear difference
+bound and the residual integral give
+
+ sup_interval ||u-v||_H
+ <= e_j + C sqrt(delta)(2R+R-1) sup_interval ||u-v||_H
+              + delta rho.
+
+The coefficient on the right is <=3/8<1/2. Since delta<=1,
+
+ sup_interval ||u-v||_H <= 2 e_j+2 rho.
+
+In particular, choose e_(j+1)=2 e_j+2rho. The explicit estimate
+
+ e_j <= (3*2^j-2)rho <=3*2^L rho=3/16
+
+holds through j=L, and the same bound applies at interior times
+in each step. This validates the induction and also shows that
+||u||_H<=R-1+3/16<R on the full slab. Restart at T gives tau(a)>T>h.
+Thus every admissible datum in the entire closed H-ball around q
+of radius rho survives beyond h and has actual norm bound R.
+
+This conclusion is independent of whether the approximate path
+is a numerical approximation produced by a particular solver.
+It requires the full residual certificate. Rejection of a
+particular path says nothing about the actual trajectory.
+
+4. EXPLICIT FINITE INTERNAL SECTOR NET
+
+For positive rational eps<=1 define
+
+ N=ceil(8m/eps)+1;
+ D=6 times the number of nonzero half-lattice modes in [-N,N]^3;
+ B=(1+3 N^2)^2;
+ q_step=eps/(64 B D);
+ J=ceil(m/q_step).
+
+The half-lattice contains exactly the k whose first nonzero
+coordinate is positive, in lexicographic order. All raw complex
+vector coordinates (six real coordinates per mode) range over
+q_step*{-J,...,J}, in a fixed lexicographic Cartesian grid.
+For each raw vector project its coefficient at nonzero k using
+the rational matrix P_k, and add conjugates at -k. Drop zero
+coefficients. Retain the resulting array exactly when its
+rational H^4 squared norm is <=m^2. Keep duplicates as distinct
+list indices. The zero state is retained.
+
+This enumeration is a finite list F_m,eps of points INSIDE K_m.
+The key is the inward scaling before rounding in the covering
+proof; the checker does not need to compute that scaling for
+each unknown target datum.
+
+Given a in K_m, its Fourier truncation outside the cube has
+H^3 norm <=m/sqrt(1+N^2)<eps/8. Put
+p=(1-eps/(8m))*P_N a. This has H^4 norm <=m-eps/8 and
+H^3 distance to P_N a <=eps/8. Its independent real/imaginary
+coordinates have magnitude <=m. Round to the finite grid,
+with each coordinate error <=q_step, project and restore real
+symmetry. The full-lattice L^2 coefficient error is at most
+sqrt(2D)*q_step<=2D*q_step. Leray projection is contractive
+and fixes p. Since the retained modes have |k|^2<=3N^2,
+
+ ||rounded-p||_(H^4)<=B*2D*q_step=eps/32.
+
+The rounded vector has H^4 norm strictly below m, so it
+survives the filter. Its H^3 distance to a is bounded by
+
+ eps/8+eps/8+eps/32=9eps/32<eps.
+
+Thus F_m,eps is an internal eps-net with strict covering
+margin. This proof uses neither a solver nor an oracle, nor
+a semidecision of compact-set membership at a real equality.
+Every filter inequality is between rational numbers.
+
+In the actual checker eps=rho. This net is astronomically
+large even for very small input parameters; the reference
+machine is for exact recursive specification, not feasible
+sector verification at present. The finite net proof is
+independent of these resource limits.
+
+5. THE FINITE CERTIFICATE AND ITS ARITHMETIC CHECKER
+
+A certificate for h,m consists of one integer R>=2 and one
+rational Fourier path per retained net entry of F_m,rho,
+in the exact order of section 4. Each path begins at its
+corresponding center q, ends at T=h+delta, and satisfies
+(PATH) by sections 2--3. Different paths may use different
+rational partitions and different finite Fourier supports.
+
+The prepared checker uses this JSON encoding:
+
+ {"R": R, "paths": [path_0, path_1, ...]}
+
+Each path is an ordered list of knots [time, state], with
+time an integer or rational string and state a list of rows
+[kx,ky,kz,re0,im0,re1,im1,re2,im2] for the fixed half-lattice.
+Only rational strings or integers are accepted for coefficients.
+The checker imposes exact divergence freedom, no duplicate
+half-modes, no zero frequency, real symmetry by reconstruction,
+strictly increasing times, correct initial and final values,
+all knot norm tests and all Bernstein residual tests.
+It rejects missing or extra paths.
+
+The implementation uses only standard-library arbitrary
+precision integers and Fraction arithmetic for the mathematical
+checks. There is no floating-point estimate, external numerical
+solver, library of unknown regularity certificates, or oracle.
+Malformed encodings are rejected. A resource limit, host error,
+interruption or unexpected implementation failure is UNKNOWN,
+not a mathematical rejection or a singularity witness.
+
+Use the natural code
+
+ B = 2^(8*n) + unsigned_big_endian_integer(payload),
+
+where payload is a finite byte string of length n (including
+leading zero bytes). The leading one bit determines n exactly.
+All valid finite JSON certificates have such codes. Let
+C(h,m,B) be the predicate defined by decoding the code, parsing
+the prescribed finite schema and checking the certificate.
+
+In the ideal unbounded finite computation model, each check
+terminates: all loops in the mathematical predicate are finite
+grid, mode, segment or bit loops, with rational arithmetic and
+finite parsing. This is a decidable arithmetic predicate.
+The prepared Python source is a reference implementation,
+not a proved exact Turing-machine translation or an executed
+test receipt. Fixed machine resources can block its evaluation.
+The code search
+
+ V_R(h,m) = search B=1,2,3,... until C(h,m,B),
+
+returns B and its certified radius R when it terminates. The
+encoding includes all candidate certificates, so no search
+heuristic or unproved approximation algorithm is required.
+A binary or list arithmetization of the finite checker, or
+bounded simulation of V_R, is still needed for a named formal
+theory. Do not identify a Python listing with a formally
+verified arithmetic theorem.
+
+6. SOUNDNESS AND QUANTITATIVE COMPLETENESS
+
+Soundness of RC: an accepted certificate supplies a valid
+(PATH) for each element of the internal rho-net. Every a in
+K_m lies within rho of one of these centers by section 4.
+Section 3 proves tau(a)>h and norm <=R on [0,h]. Therefore
+
+ C(h,m,B) ==> M(h,m)<=R<infinity.
+
+Completeness: suppose every a in K_m survives beyond h.
+By compactness and the continuous local solution map, or the
+PHYSICAL_MARGIN_V1 compact minimum theorem, M=M(h,m)<infinity.
+This does not assume global regularity; it uses only the
+hypothesis about the given finite sector and horizon.
+
+Choose R=ceil(2 max(1,M))+3, so R<=2 max(1,M)+4.
+At time h all sector solutions have norm <=M. Apply the
+uniform-in-norm local contraction for duration delta defined
+by this R. It gives a path through T=h+delta of norm
+<=2 max(1,M)<R-1 on the final interval and the same bound
+on [0,h]. The local solution at h restarts strictly beyond T
+at its finite endpoint. Thus every one of the finitely many
+internal net centers q has a strong solution on the whole
+closed slab, with a strict common norm margin.
+
+Every center q is a finite Fourier polynomial, so its
+trajectory is smooth at zero and throughout [0,T]. To make
+the needed approximation theorem precise, persistence in
+higher Sobolev orders on a finite strong slab follows from
+the F03 high-order energy estimate for r>=3 and bounded
+H^3 action, together with the local higher-order existence
+and uniqueness theory. In particular the path is C([0,T],H^5)
+and C^1([0,T],H^3); the equation supplies the latter using
+the former. These are native analytical lemmas to be formalized.
+
+For each such path choose a sufficiently large Fourier
+projection containing its initial support. Since the
+ranges of u and u_t on [0,T] are compact in H^5 and H^3
+respectively, Fourier projections approximate both uniformly
+in those norms. Approximate the finite projected coefficient
+curves by piecewise-affine curves on a rational time mesh.
+Continuous differentiability gives uniform derivative
+approximation on each open segment by secants. Round the
+values at the finitely many knots to rational coefficients
+with precision small relative to the minimum mesh size so
+that the additional derivative error is arbitrarily small.
+Impose real symmetry and the rational solenoidal projection.
+At time zero use q exactly, which belongs to the selected
+support. This gives a continuous rational path v with
+
+ ||v-u||_(C H^5) and ess sup ||v_t-u_t||_(H^3)
+
+arbitrarily small. The full residual tends uniformly
+to zero in H^3 (outside the finite knots): the Laplacian
+is bounded H^5->H^3 and the nonlinear derivative is
+continuous from H^4 x H^4 to H^3 by the Sobolev algebra
+estimate. No assumed convergence of Galerkin simulations
+beyond a regular slab is involved.
+
+Choose these errors small enough that the knot norm bound
+R-1 holds and the actual residual norm on each segment,
+including its one-sided endpoint values, is <rho/4.
+Then the Bernstein coefficients in section 2 have norms
+<rho: the middle coefficient has norm at most three times
+the largest sampled residual norm. Every rational squared
+norm test passes. Since the net is finite, choose a path
+for each entry and combine them into one finite certificate.
+
+This proves completeness of RC with the stated radius bound.
+The argument establishes existence of a rational certificate
+without using a particular solver to produce it. Exhaustive
+finite-code search will eventually encounter it in the ideal
+model, conditional on survival. It is not expected to be
+practically accessible in its present form.
+
+If R_*(h,m) denotes the least accepted certificate radius
+as an extended integer, with infinity if none exists, then
+
+ M(h,m)<=R_*(h,m)<=2 max(1,M(h,m))+4       (when finite).
+
+The least radius need not be computable merely because
+acceptance of individual certificates is decidable. The
+search V_R returns the radius of its first accepted code,
+not necessarily R_*. No optimality claim is made.
+
+7. NSE TOTALITY AND THE THREE GGH BRANCHES
+
+The compact H^4 sectors cover all smooth periodic data.
+Conversely, a hypothetical H^4 failure can be shifted
+to a positive regular time, giving a smooth failure by
+C02 smoothing and uniqueness. Thus, for the angular
+reference cell, and hence by the exact rescaling for
+universal smooth unit-torus regularity R_NSE,
+
+ R_NSE
+  iff forall h,m exists B C(h,m,B)
+  iff V_R is total.
+
+This is a concrete alternative arithmetic certificate
+normal form for the reference cell. It is not a new
+unconditional proof of R_NSE. It is related to the
+classical a posteriori verification and compact-cover
+method of Chernyshenko--Constantin--Robinson--Titi (2007)
+and Robinson--Sadowski (2008).
+
+QUANTUM_OBSTRUCTION: an actual stopped-clock witness
+for the original calibrated periodic NSE gives a finite
+lifespan counterexample. Transfer by the exact coordinate
+rescaling, choose an integer h and H^4 sector m covering
+the resulting smooth datum. By soundness no certificate
+exists for that sector. This is a conditional implication,
+not a proof of the stopped premise.
+
+COMPUTATIONAL_CONSTRUCTION: seek totality of V_R or an
+independent uniform physical bound, with the exact native
+bridges. The code merely supplies a machine whose totality
+is the question; it does not prove its termination on all
+inputs. The physical-action criterion QE-PDE in F03
+connects sector survival to finite QUANTUM_EXCLUSION action.
+GGH still requires native soundness and complete exact
+readout on the regularity domain.
+
+MATHEMATICAL_UNDECIDABILITY: fix a sound sufficiently strong
+effectively axiomatized theory T and the exact periodic
+sentence R_NSE. Require T to prove the exact equivalence
+above using a formal arithmetization of the actual checker.
+If T proves R_NSE it proves totality of the corresponding
+search, hence of the computable function extracting its
+accepted radius. The checked soundness gives an actual
+majorant of M. Consequently the following external condition
+is sufficient for true-but-unprovable R_NSE:
+
+ forall h,m M(h,m)<infinity,
+ and forall f in PT(T) exists h,m M(h,m)>f(pair(h,m)).
+
+Here PT(T) consists of functions with provably total
+programs in T. The pairing and program interpretation
+must be fixed, and the majorant implication formalizable
+in T. By soundness non-refutability follows from truth.
+This sufficient criterion is not necessary and no such
+growth lower bound has been proved. Raw certificate-code
+magnitude and elapsed runtime are NOT claimed comparable
+to physical amplification. The radius-output argument
+avoids any reliance on arbitrary enumeration delays.
+
+The relation to existing action/physical-margin depth
+variants is through the physical sector quantity M (and
+F03's action comparisons in matched conventions), not
+identity of their distinct code or depth functions.
+
+8. SOURCE CONTRACT AND NEXT STEP
+
+Prepared source only:
+ computational-construction/frontknob_rational_t3.py
+ Python standard-library exact Fraction arithmetic, no
+ numerical or external solver dependency. Source review
+ only; not executed in this revision. A real implementation
+ can hit fixed integer/container/memory limits. No operational
+ claim of totality on all encoded values under fixed hardware.
+
+No new Lean module is introduced. Existing conditional
+ActionContinuation.lean remains unchanged. The native
+proofs of local solution theory, high-order persistence,
+approximation, Fourier residual calibration, finite-cover
+verification and formal recursive-machine semantics must
+be linked before a certified theorem is claimed.
+
+The next development should replace brute-force enumeration
+with a compact, adaptive verified covering and path
+certificate representation, while preserving this reference
+machine as the exact initial arithmetic variant. A more
+efficient candidate needs its own correctness proof; no
+numerical evidence or independence claim transfers merely
+by changing the machine. Separate dimensional and Euclidean
+implementations remain open; the present code is T^3 only.
+
+References (classical precedent, not a novelty assertion):
+ S. I. Chernyshenko, P. Constantin, J. C. Robinson, E. S. Titi,
+ A posteriori regularity of the three-dimensional Navier-Stokes
+ equations from numerical computations, J. Math. Phys. 48 (2007)
+ 065204, https://doi.org/10.1063/1.2372512.
+ J. C. Robinson and W. Sadowski, Numerical verification of
+ regularity in the three-dimensional Navier-Stokes equations
+ for bounded sets of initial data, Asymptotic Analysis 59 (2008)
+ 39--50, https://doi.org/10.3233/ASY-2008-0899.
+
+Workflow: provider observation
+randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78,
+NOTE-0051. Frozen MMSM_ALL_DIMENSIONS_BOTH_DOMAINS goal, existing
+theorem declarations, provider/toolchain/dependency pins and
+historical evidence unchanged. No local Lean/Lake/kernel run,
+explicit hashing, code execution, worker assignment/request,
+CI polling, native work pass, final certification, database
+admission or binary publication. Earlier worker-07 assignment
+is not inspected or extended.
+
+END RATIONAL PATH V1 B-TIER DERIVATION
