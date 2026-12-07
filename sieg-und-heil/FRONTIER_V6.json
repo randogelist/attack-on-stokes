@@ -1,0 +1,28 @@
+{
+  "schema": "sieg-und-heil-frontier-v6",
+  "classification": "B_TIER_NATIVE_CAYLEY_FRONTIER_SUBMITTED_UNVERIFIED",
+  "capstone": "MasterPackage.FrontierV6.NATIVE_CAYLEY_MASTER_FRONTIER_V6_CLOSES_V14",
+  "native_structural_input": "LanglandsAssembly.NativeTRCMForwardClosure.nativeCayleyIdentityPackage",
+  "visible_structural_axiom_endpoint_used": false,
+  "frontier_groups": [
+    "six concrete AHVR sector obligations",
+    "AHVR<->GP pointwise rib",
+    "GP/HVR exact coordinate identification",
+    "BKQR/Herglotz exact marked-coordinate sampling",
+    "BKQR->Herglotz analytic reconstruction"
+  ],
+  "evidence": {
+    "native_work_check": {
+      "state": "SUBMITTED",
+      "source_commit": "8a711a29f488887a797943146f1f8167ff3cb958",
+      "scheduler_commit": "1fe60734a8528da540a20f0df6ae18f8112074ad",
+      "request_id": "master-current-v14-8a711a29-e01-r1",
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV14:leanArts",
+      "terminal_result": "UNKNOWN"
+    },
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
