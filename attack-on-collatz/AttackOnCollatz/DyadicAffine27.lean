@@ -5,10 +5,10 @@ import AttackOnCollatz.Constructive27
 # Dyadic affine generators for the `20 mod 27` return system
 
 The existing prefix theorem says that a depth-`k` dyadic cylinder is affine in
-its quotient variable.  This module packages that statement in the scaled form
+its quotient variable. This module packages that statement in the scaled form
 used by `AffineReturnCertificate27`.
 
-No finite coverage theorem is asserted here.  The result removes the affine
+No finite coverage theorem is asserted here. The result removes the affine
 identity from the list of future proof obligations: once a first-return depth
 and dyadic residue are selected, the numerator, denominator and shift are
 computed canonically.
@@ -40,22 +40,29 @@ theorem weighted_iterate_lower (k n : ℕ) :
   | succ k ih =>
       by_cases he : n % 2 = 0
       · have hn : ¬ n % 2 = 1 := by omega
-        have hrec := ih (step n)
-        have hdouble : n = 2 * step n :=
-          (two_mul_step_even n he).symm
+        have hrec :
+            3 ^ oddCount k (step n) * step n ≤
+              2 ^ k * iterate k (step n) := by
+          simpa [prefixNumerator, prefixDenominator] using ih (step n)
+        have htwostep : 2 * step n = n := two_mul_step_even n he
         simp only [prefixNumerator, prefixDenominator, oddCount, if_neg hn,
           Nat.zero_add, iterate, pow_succ]
         calc
           3 ^ oddCount k (step n) * n =
-              2 * (3 ^ oddCount k (step n) * step n) := by
-            rw [hdouble]
-            ring
+              3 ^ oddCount k (step n) * (2 * step n) := by
+            rw [htwostep]
+          _ = 2 * (3 ^ oddCount k (step n) * step n) := by ring
           _ ≤ 2 * (2 ^ k * iterate k (step n)) :=
             Nat.mul_le_mul_left 2 hrec
           _ = 2 ^ k * 2 * iterate k (step n) := by ring
       · have ho : n % 2 = 1 := by omega
-        have hrec := ih (step n)
-        have hdouble := two_mul_step_odd n ho
+        have hrec :
+            3 ^ oddCount k (step n) * step n ≤
+              2 ^ k * iterate k (step n) := by
+          simpa [prefixNumerator, prefixDenominator] using ih (step n)
+        have htwostep : 2 * step n = 3 * n + 1 :=
+          two_mul_step_odd n ho
+        have hstep : 3 * n ≤ 2 * step n := by omega
         simp only [prefixNumerator, prefixDenominator, oddCount, if_pos ho,
           iterate]
         rw [show 1 + oddCount k (step n) = oddCount k (step n) + 1 by omega]
@@ -63,9 +70,8 @@ theorem weighted_iterate_lower (k n : ℕ) :
         calc
           (3 ^ oddCount k (step n) * 3) * n =
               3 ^ oddCount k (step n) * (3 * n) := by ring
-          _ ≤ 3 ^ oddCount k (step n) * (2 * step n) := by
-            apply Nat.mul_le_mul_left
-            omega
+          _ ≤ 3 ^ oddCount k (step n) * (2 * step n) :=
+            Nat.mul_le_mul_left _ hstep
           _ = 2 * (3 ^ oddCount k (step n) * step n) := by ring
           _ ≤ 2 * (2 ^ k * iterate k (step n)) :=
             Nat.mul_le_mul_left 2 hrec
@@ -84,11 +90,12 @@ theorem shortcut_affine_prefix_scaled (k u r : ℕ) :
     prefixDenominator k * iterate k (prefixDenominator k * u + r) =
       prefixNumerator k r * (prefixDenominator k * u + r) +
         prefixShift k r := by
-  rw [show prefixDenominator k = 2 ^ k by rfl]
+  change 2 ^ k * iterate k (2 ^ k * u + r) =
+    3 ^ oddCount k r * (2 ^ k * u + r) + prefixShift k r
   rw [shortcut_affine_prefix]
   have hshift := prefixShift_spec k r
-  unfold prefixDenominator at hshift ⊢
-  unfold prefixNumerator at hshift ⊢
+  change 3 ^ oddCount k r * r + prefixShift k r =
+    2 ^ k * iterate k r at hshift
   calc
     2 ^ k * (3 ^ oddCount k r * u + iterate k r) =
         3 ^ oddCount k r * (2 ^ k * u) +
