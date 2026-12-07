@@ -14,3 +14,4 @@ import AttackOnCollatz.SieveHarmonic
 import AttackOnCollatz.TwoInputFrontier
 import AttackOnCollatz.AHVRSupportPairNativeSchedule
 import AttackOnCollatz.AHVRSupportPrimeDescent
+import AttackOnCollatz.AHVRSupportPrimeCertificate
