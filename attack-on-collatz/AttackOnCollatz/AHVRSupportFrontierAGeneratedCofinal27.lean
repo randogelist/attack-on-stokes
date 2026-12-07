@@ -1,4 +1,5 @@
 import AttackOnCollatz.AHVRSupportFrontierAGeneratedSchedule27
+import AttackOnCollatz.AHVRSupportFrontierAGeneratedAHVR27
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +10,7 @@ namespace AttackOnCollatz
 # Cofinal generated finite checks
 
 Because the generated checker is downward closed in the prime cutoff, it is
-not necessary to assume a successful batch separately at every cutoff.  It is
+not necessary to assume a successful batch separately at every cutoff. It is
 exactly enough that successful generated batches occur at arbitrarily large
 cutoffs, with fuel allowed to depend on the selected cutoff.
 -/
@@ -61,14 +62,13 @@ theorem cofinalGeneratedPrimeBatchChecks27_of_collatzConjecture
   cofinalGeneratedPrimeBatchChecks27_of_batchFamily
     (generatedPrimeBatchFamily27_of_collatzConjecture hCollatz)
 
-/-- Under the explicit AHVRPNT/Mazur inputs, published ordinary Collatz is
-exactly cofinal success of the generated finite checker. -/
-theorem AHVRPNT_MAZUR_PUBLISHED_COLLATZ_IFF_COFINAL_GENERATED_BATCH_CHECKS_27
-    (hMazur : MazurPublishedOrdinaryDensity)
-    (hVariance : FixedWindowVarianceRate) :
-    PublishedOrdinaryCollatz ↔ CofinalGeneratedPrimeBatchChecks27 :=
-  (AHVRPNT_MAZUR_PUBLISHED_COLLATZ_IFF_GENERATED_FRONTIER_A_BATCH_FAMILY
-    hMazur hVariance).trans
+/-- The explicit AHVRPNT/Mazur receiver identifies full Collatz with cofinal
+success of the generated finite checker. -/
+theorem AHVRPNT_MAZUR_RECEIVER_COLLATZ_IFF_COFINAL_GENERATED_CHECKS_27
+    (hReceiver : AHVRPNTMazurPrimeSupportReceiver27) :
+    CollatzConjecture ↔ CofinalGeneratedPrimeBatchChecks27 :=
+  (AHVRPNT_MAZUR_RECEIVER_COLLATZ_IFF_GENERATED_BATCH_FAMILY_27
+    hReceiver).trans
       COFINAL_GENERATED_PRIME_BATCH_CHECKS_IFF_BATCH_FAMILY_27.symm
 
 end AttackOnCollatz
