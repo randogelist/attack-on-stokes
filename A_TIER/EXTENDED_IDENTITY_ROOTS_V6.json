@@ -1,0 +1,183 @@
+{
+  "schema": "attack-on-stokes-extended-identity-roots-v6",
+  "version": "6.0.0",
+  "branch": "main",
+  "classification": "STATIC_SOURCE_INDEX_DELTA",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "supersedes_for_current_masterpackage": "A_TIER/EXTENDED_IDENTITY_ROOTS_V4.json",
+  "preserves": [
+    "V12 six-sector normal form",
+    "V13 marked-coordinate sampling direction",
+    "V15 canonical moment carrier"
+  ],
+  "evidence": {
+    "source_index_only": true,
+    "assistant_local_lean_run": false,
+    "kernel_audit_run": false,
+    "worker_assigned_by_this_index": false,
+    "compile_request_created_by_this_index": false,
+    "V16_request_state": "SUBMITTED",
+    "V16_terminal_result": "UNKNOWN",
+    "analytic_minfac_native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "theorem_binary_publication": false
+  },
+  "status_classes": {
+    "SOURCE_CONSTRUCTED_IDENTITY": "The source constructs the object or implication rather than projecting it from the named project research axiom.",
+    "CONDITIONAL_IDENTITY": "The theorem is proved from explicit arguments or provider structures.",
+    "OPEN_WORK_CLOSURE": "The capstone is theoremic but its concrete sector or analytic provider structures are not constructed by the theorem.",
+    "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY": "Universal theorem over finite arithmetic data, with no selected arithmetic example or project research axiom.",
+    "PREPARED_UNVERIFIED": "Prepared source without a request-bound native work pass at the indexed source."
+  },
+  "roots": [
+    {
+      "id": "ID-MASTER-NATIVE-CAYLEY-CARRIER",
+      "declaration": "MasterPackage.NativeCayleyMinimalAX.NATIVE_CAYLEY_MINIMAL_AX_INPUTS",
+      "kind": "definition",
+      "class": "SOURCE_CONSTRUCTED_IDENTITY",
+      "source": "sieg-und-heil/MasterPackage/NativeCayleyMinimalAX.lean",
+      "statement": "The minimal MasterPackage structural carrier is populated by NativeTRCMForwardClosure.nativeCayleyIdentityPackage rather than the selected structural-Cayley research axiom endpoint.",
+      "inputs": [
+        "LanglandsAssembly.NativeTRCMForwardClosure.nativeCayleyIdentityPackage"
+      ],
+      "limitation": "The current V16 native dependency audit is submitted but terminally UNKNOWN; source construction is not final certification."
+    },
+    {
+      "id": "ID-MASTER-CANONICAL-GP-HVR",
+      "declaration": "MasterPackage.CanonicalGPHVRRib.CANONICAL_GP_TRACE_MOMENT_IFF_HVR_MOMENT",
+      "kind": "theorem",
+      "class": "SOURCE_CONSTRUCTED_IDENTITY",
+      "source": "sieg-und-heil/MasterPackage/CanonicalGPHVRRib.lean",
+      "statement": "The GP trace-moment and HVR moment formulations are exactly equivalent when both are derived from the same Hausdorff moment tower.",
+      "inputs": [
+        "HausdorffMomentData"
+      ],
+      "limitation": "This removes an external coordinate-identification argument; it does not supply the AHVR-to-GP sector equivalence."
+    },
+    {
+      "id": "ID-MASTER-HERGLOTZ-TRUNCATION-LIMIT",
+      "declaration": "MasterPackage.TruncatedBKQRHerglotzRib.HerglotzTruncationData.tendsto_profile_of_truncations",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "sieg-und-heil/MasterPackage/TruncatedBKQRHerglotzRib.lean",
+      "statement": "Uniform approximation of the full profile in the cutoff variable, convergence of each fixed truncation, and convergence of the target truncations imply convergence of the full Herglotz profile.",
+      "inputs": [
+        "profile_uniform",
+        "target_tendsto",
+        "fixed-truncation convergence"
+      ],
+      "limitation": "The theorem does not construct the truncation data for the intended arithmetic profile."
+    },
+    {
+      "id": "ID-MASTER-BKQR-TO-HERGLOTZ-TRUNCATION",
+      "declaration": "MasterPackage.TruncatedBKQRHerglotzRib.BKQR_AT_TO_HERGLOTZ_AT_OF_TRUNCATION_REPRESENTATION",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "sieg-und-heil/MasterPackage/TruncatedBKQRHerglotzRib.lean",
+      "statement": "BKQR convergence implies full Herglotz-profile convergence through finite-coordinate representations and uniform truncation passage.",
+      "inputs": [
+        "BKQRHerglotzTruncationRepresentation"
+      ],
+      "limitation": "The representation structure contains the substantive uniform-tail and target-convergence provider."
+    },
+    {
+      "id": "ID-MASTER-BKQR-HERGLOTZ-IFF-V16",
+      "declaration": "MasterPackage.TruncatedBKQRHerglotzRib.BKQR_AT_IFF_HERGLOTZ_AT_OF_SAMPLING_AND_TRUNCATION_REPRESENTATION",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "sieg-und-heil/MasterPackage/TruncatedBKQRHerglotzRib.lean",
+      "statement": "BKQR and Herglotz convergence are equivalent after exact marked-coordinate sampling and controlled finite-truncation reconstruction.",
+      "inputs": [
+        "BKQRHerglotzSamplingIdentification",
+        "BKQRHerglotzTruncationRepresentation"
+      ],
+      "limitation": "Sampling and truncation structures remain concrete construction obligations."
+    },
+    {
+      "id": "ID-MASTER-V16-CAPSTONE",
+      "declaration": "MasterPackage.PublicFrontdoorV16.NATIVE_CAYLEY_MASTER_PACKAGE_TRUNCATION_PUBLIC_CONDITIONAL_CLOSURE_V16",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "sieg-und-heil/MasterPackage/PublicFrontdoorV16.lean",
+      "statement": "Native Cayley identities, six AHVR sectors, AHVR/canonical-GP equivalence, exact BKQR/Herglotz sampling, and controlled finite truncations imply the five-formulation MasterPackage and all six Challengers.",
+      "inputs": [
+        "SixSectorObligationsMinimal",
+        "sectorwise AHVR iff canonical GP",
+        "BKQRHerglotzSamplingIdentification",
+        "BKQRHerglotzTruncationRepresentation"
+      ],
+      "limitation": "The exact native request master-current-v16-c163131e-e02-r1 is SUBMITTED with terminal result UNKNOWN."
+    },
+    {
+      "id": "ID-MASTER-FRONTIER-V8",
+      "declaration": "MasterPackage.FrontierV8.NATIVE_CAYLEY_MASTER_FRONTIER_V8_CLOSES_V16",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "sieg-und-heil/MasterPackage/FrontierV8.lean",
+      "statement": "The four-group uniform-truncation frontier closes the current native-Cayley V16 public result.",
+      "inputs": [
+        "NATIVE_CAYLEY_MASTER_FRONTIER_V8"
+      ],
+      "limitation": "The frontier object is not constructed by the closing theorem."
+    },
+    {
+      "id": "ID-MINFAC-DIVISOR-GROUND-STATE",
+      "declaration": "MinFacGP.MINFAC_EQ_IFF_DIVISOR_GP_GROUND_STATE",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/MinFacGP.lean",
+      "statement": "For every N greater than one, q equals Nat.minFac N exactly when q is the ground state of the finite nontrivial-divisor spectrum.",
+      "inputs": [
+        "1 < N"
+      ],
+      "limitation": "The spectral characterization does not evaluate the least factor at reduced computational cost."
+    },
+    {
+      "id": "ID-MINFAC-COVARIANCE-KERNEL",
+      "declaration": "MinFacGP.Analytic.DIVISOR_GP_COVARIANCE_KERNEL",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/MinFacGPKernel.lean",
+      "statement": "For every integer N, the exponential divisor kernel is symmetric and every finite evaluation matrix is positive semidefinite because it is a Gram matrix.",
+      "inputs": [],
+      "limitation": "Kernel positivity does not supply a faster numerical sampler or factorization algorithm."
+    },
+    {
+      "id": "ID-MINFAC-FREE-ENERGY",
+      "declaration": "MinFacGP.Analytic.freeEnergy_tendsto_minFac",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/MinFacGP.lean",
+      "statement": "The zero-temperature free energy of the divisor partition function converges to Nat.minFac N for every N greater than one.",
+      "inputs": [
+        "1 < N"
+      ],
+      "limitation": "The theorem is asymptotic and does not by itself give a finite-parameter exact evaluator."
+    },
+    {
+      "id": "ID-MINFAC-GIBBS-SLOPE",
+      "declaration": "MinFacGP.Analytic.logarithmicSlope_eq_gibbsMean",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/MinFacGPGibbs.lean",
+      "statement": "At every finite parameter, minus one half of the logarithmic derivative of the divisor variance equals the divisor Gibbs mean; both converge to Nat.minFac N.",
+      "inputs": [
+        "1 < N"
+      ],
+      "limitation": "Exact analytical equality does not imply computational compression."
+    },
+    {
+      "id": "ID-MINFAC-FULL-ANALYTIC",
+      "declaration": "MinFacGP.Analytic.FULL_ANALYTIC_MINFAC_ENCODING_EXPANDED",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/MinFacGPAnalytic.lean",
+      "statement": "Every integer N greater than one simultaneously has a covariance kernel, free-energy recovery, normalized-variance recovery, Gibbs-mean recovery, and logarithmic-slope recovery of Nat.minFac N.",
+      "inputs": [
+        "1 < N"
+      ],
+      "limitation": "Prepared source has no assigned native work check and makes no record-prime or complexity claim."
+    }
+  ]
+}
