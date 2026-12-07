@@ -1,0 +1,120 @@
+{
+  "schema": "attack-on-stokes-extended-identity-roots-v3",
+  "version": "3.0.0",
+  "branch": "main",
+  "classification": "STATIC_SOURCE_INDEX_DELTA",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "inherits": [
+    "A_TIER/STRONG_IDENTITY_ROOTS.json",
+    "A_TIER/EXTENDED_IDENTITY_ROOTS_V2.json"
+  ],
+  "supersedes_for_masterpackage": [
+    "ID-MASTER-PUBLIC-V10",
+    "ID-MASTER-FRONTIER-V3 as current capstone description"
+  ],
+  "evidence": {
+    "current_v12_native_work_check": "NOT_SUBMITTED",
+    "current_v12_target": "+MasterPackage.CurrentTopDownAuditV12:leanArts",
+    "source_register_commit": "8be339eab5ab219c1bb9be78f5833cb5e7db9a08",
+    "final_certification": false,
+    "database_admission": false,
+    "theorem_binary_publication": false
+  },
+  "current_masterpackage_roots": [
+    {
+      "id": "ID-MASTER-V12-GENERIC",
+      "declaration": "MasterPackage.PublicFrontdoorV12.MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "sieg-und-heil/MasterPackage/PublicFrontdoorV12.lean",
+      "statement": "An arbitrary structural-Cayley carrier, six concrete sector obligations, AHVR/GP pointwise equivalence, exact GP/HVR coordinate identification, and BKQR/Herglotz pointwise equivalence imply the minimal five-formulation MasterPackage and all six Challengers.",
+      "fixed_research_axiom_in_generic_type": false,
+      "inputs": [
+        "MinimalAXInputs",
+        "SixSectorObligationsMinimal",
+        "AHVR iff GP in every sector",
+        "GPTraceHausdorffIdentification",
+        "BKQR iff Herglotz in every sector"
+      ],
+      "not_inputs": [
+        "PrincipalAHVRPNTEndpoint",
+        "HVRBernsteinEndpoint",
+        "QQRHEndpoint",
+        "HVRResolventEndpoint",
+        "PrincipalAHVREndpoint",
+        "HXYEndpointPackage",
+        "CayleyClosureEndpointPackage",
+        "DirichletGRHIdentityEndpoint",
+        "DedekindRHAxiomEndpointPackage",
+        "any Challenger inhabitant"
+      ],
+      "limitation": "The six sector propositions and three representation/coordinate bridges remain explicit unresolved inputs."
+    },
+    {
+      "id": "ID-MASTER-V12-REGISTERED",
+      "declaration": "MasterPackage.PublicFrontdoorV12.REGISTERED_MASTER_PACKAGE_SIX_SECTOR_PUBLIC_CONDITIONAL_CLOSURE_V12",
+      "kind": "theorem",
+      "class": "AXIOM_BACKED_CONDITIONAL_CLOSURE",
+      "source": "sieg-und-heil/MasterPackage/PublicFrontdoorV12.lean",
+      "statement": "The registered specialization fixes only the structural Cayley endpoint and retains the six sector and representation obligations as explicit premises.",
+      "visible_registered_input": "ATierableAxiomEndpoints.cayleyStructuralEndpoint",
+      "optional_endpoint_routes": [
+        "principal AHVRPNT for one-point sector",
+        "HVR Bernstein for twin sector"
+      ],
+      "limitation": "Structural Cayley geometry does not itself inhabit the zero-line sector."
+    },
+    {
+      "id": "ID-MASTER-V12-ENDPOINT-FACTORIZATION",
+      "declaration": "MasterPackage.PublicFrontdoorV12.ENDPOINT_PARAMETRIC_CLOSURE_FACTORS_THROUGH_V12",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "sieg-und-heil/MasterPackage/PublicFrontdoorV12.lean",
+      "statement": "Any endpoint-parametric one-point and twin discharge packet factors through the six-sector V12 core theorem.",
+      "inputs": [
+        "EndpointParametricSectorObligationsV6",
+        "V12 representation/coordinate bridges"
+      ],
+      "limitation": "The endpoint packet is a sufficient route, not a logical dependency of the core capstone."
+    },
+    {
+      "id": "ID-MASTER-V6-ENDPOINT-PARAMETRIC",
+      "declaration": "MasterPackage.EndpointParametricObligationsV6.MASTER_AHVR_OF_ENDPOINT_PARAMETRIC_SECTORS_V6",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "sieg-und-heil/MasterPackage/EndpointParametricObligationsV6.lean",
+      "statement": "Arbitrary explicit principal-AHVRPNT and HVR-Bernstein objects may be used to construct the one-point and twin sectors, while the other four sectors remain direct propositions.",
+      "inputs": [
+        "OnePointLiftTo P",
+        "TwinBernsteinIdentificationTo A B",
+        "BernsteinRadiusOne B",
+        "four direct sectors"
+      ],
+      "limitation": "No registered endpoint inhabitant is required by the generic theorem; the registered specialization remains axiom-backed."
+    },
+    {
+      "id": "ID-MASTER-SIX-SECTOR-NORMAL-FORM-V12",
+      "declaration": "MasterPackage.MasterObligationsV5.MASTER_FORMULATION_AHVR_MINIMAL_IFF_SIX_SECTORS",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "sieg-und-heil/MasterPackage/MasterObligationsV5.lean",
+      "statement": "The sector-indexed minimal AHVR identity is exactly the nonempty six-sector obligation packet.",
+      "inputs": ["six sector propositions"],
+      "limitation": "The normal form is not an existence proof for the sector packet."
+    }
+  ],
+  "historical_masterpackage_evidence": [
+    {
+      "frontdoor": "V10",
+      "state": "SUBMITTED",
+      "terminal_result": "UNKNOWN",
+      "scope": "three-endpoint linked-sector route at an earlier exact source"
+    },
+    {
+      "frontier": "V3",
+      "state": "SUBMITTED",
+      "terminal_result": "UNKNOWN",
+      "scope": "V10 obligation normal form at an earlier exact source"
+    }
+  ]
+}
