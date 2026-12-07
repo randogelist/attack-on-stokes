@@ -1,13 +1,14 @@
 import FrontierSuper.FirstReturn27
 
 /-!
-# Finite ranking certificates for first returns to `20 mod 27`
+# Finite residue ranking certificates for first returns to `20 mod 27`
 
 This module separates the remaining constructive work into two parts:
 
-1. a finite edge list whose rank inequalities are checked by reduction;
+1. a finite residue-state graph whose rank inequalities are checked by
+   reduction;
 2. an explicit coverage theorem saying that every genuine first return induces
-   one of the listed state edges.
+   one of the listed residue edges.
 
 The Boolean edge checker is fully discharged here. The coverage theorem and
 the published bad-orbit capture theorem remain visible inputs.
@@ -43,34 +44,38 @@ theorem checkRankEdges_sound {k : ℕ} (rank : Fin k → ℕ) :
       · exact of_decide_eq_true hcheck.1
       · exact ih hcheck.2 edge hedge
 
-/-- Finite-state data used to rank the actual first-return system. -/
+/-- Entirely finite data: one positive modulus, one rank table on its residue
+states, and one finite list of allowed `(target, source)` edges. -/
 structure FiniteReturnCertificate27 where
   stateCount : ℕ
   stateCount_pos : 0 < stateCount
-  stateOf : ℕ → Fin stateCount
   stateRank : Fin stateCount → ℕ
   edges : List (Fin stateCount × Fin stateCount)
 
 namespace FiniteReturnCertificate27
 
+/-- The state of an integer is its residue modulo the certificate modulus. -/
+def stateOf (C : FiniteReturnCertificate27) (n : ℕ) : Fin C.stateCount :=
+  ⟨n % C.stateCount, Nat.mod_lt n C.stateCount_pos⟩
+
 /-- Executable part of the certificate. -/
 def check (C : FiniteReturnCertificate27) : Bool :=
   checkRankEdges C.stateRank C.edges
 
-/-- Every genuine first return must be represented by a listed state edge. -/
+/-- Every genuine first return must be represented by a listed residue edge. -/
 def CoversFirstReturns (C : FiniteReturnCertificate27) : Prop :=
   ∀ ⦃m n : ℕ⦄, FirstReturn27 m n →
     (C.stateOf m, C.stateOf n) ∈ C.edges
 
 /-- A valid finite certificate combines the decidable edge-rank check with the
-mathematical transition-coverage obligation. -/
+mathematical residue-transition coverage obligation. -/
 def Valid (C : FiniteReturnCertificate27) : Prop :=
   C.check = true ∧ C.CoversFirstReturns
 
 end FiniteReturnCertificate27
 
-/-- A valid finite certificate induces the required ranking of all natural
-inputs through their finite states. -/
+/-- A valid finite residue certificate induces the required ranking of all
+natural inputs through their residue states. -/
 theorem returnRanking27_of_finiteCertificate
     (C : FiniteReturnCertificate27) (hvalid : C.Valid) :
     ReturnRanking27 (fun n => C.stateRank (C.stateOf n)) := by
