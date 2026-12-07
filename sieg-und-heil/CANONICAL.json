@@ -1,23 +1,18 @@
 {
-  "schema": "sieg-und-heil-canonical-v1",
+  "schema": "sieg-und-heil-canonical-v2",
+  "supersedes": "sieg-und-heil-canonical-v1 / PublicFrontdoorV8 / Frontier",
+  "correction": "principal AHVRPNT object is only the modulus-one anchor of an explicit character-wise lift; it is not reused for all primitive characters",
   "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
-  "canonical_frontdoor": "MasterPackage.PublicFrontdoorV8.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V8",
-  "canonical_frontier": "MasterPackage.Frontier.MASTER_FRONTIER",
-  "frontier_capstone": "MasterPackage.Frontier.MASTER_FRONTIER_CLOSES_V8",
+  "canonical_frontdoor": "MasterPackage.PublicFrontdoorV9.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V9",
+  "canonical_frontier": "MasterPackage.FrontierV2.MASTER_FRONTIER_V2",
+  "frontier_capstone": "MasterPackage.FrontierV2.MASTER_FRONTIER_V2_CLOSES_V9",
+  "one_point_link": "Nonempty RegisteredPrincipalAHVRPNTCharacterwiseLift anchored at q=1 principal endpoint",
   "master_formulations": [
     "AHVR",
     "GP",
     "HVR",
     "BKQR",
     "HERGLOTZ"
-  ],
-  "master_sectors": [
-    "zeroLine",
-    "onePoint",
-    "affineCorrelation",
-    "affineTail",
-    "twinPair",
-    "goldbachReflection"
   ],
   "exact_challenger_specializations": 6,
   "remaining_proposition_level_representation_ribs": [

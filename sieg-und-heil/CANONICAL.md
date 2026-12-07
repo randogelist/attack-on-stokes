@@ -1,19 +1,33 @@
 # MASTER_PACKAGE — canonical current B-Tier index
 
-This file identifies the current source architecture inside `sieg-und-heil`.
-Older V1–V7 modules are retained as development history and are not the
-canonical front door.
+## Supersession notice
+
+The previous V8 canonical index is superseded.
+
+V8 used one registered principal AHVRPNT object as if it could serve as the
+endpoint for every primitive Dirichlet character. The upstream
+`AHVRPNTATierToSharp` adapter explicitly does not make that identification.
+
+V9 corrects the boundary: a genuine character-wise AHVRPNT family remains an
+explicit lift obligation, and only its modulus-one principal member is anchored
+to the registered principal AX object.
 
 ## Canonical public front door
 
 ```lean
-MasterPackage.PublicFrontdoorV8.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V8
+MasterPackage.PublicFrontdoorV9.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V9
 ```
 
-Source module:
+Canonical frontier:
 
-```text
-MasterPackage/PublicFrontdoorV8.lean
+```lean
+MasterPackage.FrontierV2.MASTER_FRONTIER_V2
+```
+
+Closure theorem:
+
+```lean
+MasterPackage.FrontierV2.MASTER_FRONTIER_V2_CLOSES_V9
 ```
 
 Current classification:
@@ -28,34 +42,12 @@ published theorem binary: NONE
 
 ## One master identity
 
-The AHVR formulation is one sector-indexed proposition:
-
 ```lean
 MASTER_FORMULATION_AHVR U AX :=
   ∀ sector : MasterSector, AHVRSectorStatement U AX sector
 ```
 
-with sectors:
-
-```text
-zeroLine
-onePoint
-affineCorrelation
-affineTail
-twinPair
-goldbachReflection
-```
-
-The exact six-sector normal form is in
-`MasterPackage/MasterObligations.lean`.
-
-## Registered AX linkage
-
-The minimal AX-linked master packet is:
-
-```lean
-MasterPackage.MasterObligationsV3.MinimalAXLinkedSectorObligations
-```
+## Honest registered AX linkage
 
 Direct sector obligations:
 
@@ -66,26 +58,27 @@ AFFINE_TAIL
 GOLDBACH_REFLECTION
 ```
 
-Registered-object links:
+One-point:
 
 ```text
-ONE_POINT:
-  AX_PRINCIPAL_AHVRPNT
-  + literal character-wise statistic identification
-
-TWIN_PAIR:
-  AX_HVR_BERNSTEIN
-  + ExactRatioReadout
-  + BernsteinMomentIdentification
-  + registered Bernstein radius-one edge
+CharacterwiseSharpAHVRPNTEndpoint family
++ modulus-one principal anchor
+    family.endpoint(1, principal) = AX_PRINCIPAL_AHVRPNT
 ```
 
-The enriched HVR-resolvent/principal-AHVR/principal-AHVRPNT twin coordinate
-atlas is optional and lives in `RegisteredTwinRibs.lean`.
+The character-wise family is an explicit obligation. The single registered
+principal object is not replicated across characters.
+
+Twin:
+
+```text
+AX_HVR_BERNSTEIN
++ ExactRatioReadout
++ BernsteinMomentIdentification
++ registered Bernstein radius-one edge
+```
 
 ## Five formulations
-
-The current common representation spine is `FiveFormulationsV3.lean`.
 
 ```text
 AHVR
@@ -113,43 +106,25 @@ BKQR <-> Herglotz
 
 ## Challenger layer
 
-`ChallengerAtlasV4.lean` records six exact Challenger propositions at their
-appropriate specialization faces:
+Six exact propositions exist at their appropriate specialization faces:
 
 ```text
-zeroLine          <-> Universal RH
-affineTail        <-> Dickson
-fixedShift        <-> Hardy–Littlewood
-twinPair          <-> Twin Prime
-goldbachReflection<-> Strong Goldbach
-sharpAHVRPNT      <-> AHVRPNT
+zeroLine           <-> Universal RH
+affineTail         <-> Dickson
+fixedShift         <-> Hardy–Littlewood
+twinPair           <-> Twin Prime
+goldbachReflection <-> Strong Goldbach
+sharpAHVRPNT       <-> AHVRPNT
 ```
 
-The two restricted faces are important:
+The restricted faces remain explicit:
 
 ```text
 affineCorrelation -> fixedShift <-> Hardy–Littlewood
 onePoint          -> sharpAHVRPNT <-> AHVRPNT
 ```
 
-No claim is made that the stronger left-hand sectors are equivalent to the
-weaker restricted Challengers.
-
-## Current frontier
-
-The canonical unresolved frontier is:
-
-```lean
-MasterPackage.Frontier.MASTER_FRONTIER
-```
-
-and closes the package through:
-
-```lean
-MasterPackage.Frontier.MASTER_FRONTIER_CLOSES_V8
-```
-
-Frontier categories:
+## Current corrected frontier
 
 ```text
 Direct sectors:
@@ -159,7 +134,7 @@ Direct sectors:
   GOLDBACH_REFLECTION
 
 Registered AX links:
-  ONE_POINT_AX_IDENTIFICATION
+  CHARACTERWISE_AHVRPNT_LIFT anchored at principal modulus one
   TWIN_BERNSTEIN_IDENTIFICATION
   TWIN_HVR_BERNSTEIN_EDGE
 
@@ -173,7 +148,7 @@ Remaining proposition-level representation ribs:
 
 ## Evidence boundary
 
-Every item above is a source-level conditional architecture until its exact
-module/source/worker request receives matching native evidence. A native exit
-zero is a scoped work pass only. It is not final certification, database
+All of this remains source-level conditional architecture until the exact
+module/source/worker bindings receive matching native evidence. A native exit
+zero is a scoped work pass only; it is not final certification, database
 admission, or theorem publication.
