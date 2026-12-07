@@ -1,6 +1,6 @@
-# Current Mathlib direct-import register — N03
+# Current Mathlib direct-import register — N04
 
-Source revision: `0058e8526b6c34ff294dc6407d8428d0dd858b01` (main).
+Source revision: `cd6bc345bca388791d48f6bcc10da28f43723ad4` (main).
 Observed provider: `286f544daf68c3dbb0aba5f3493f105d92157d78` (unchanged).
 Status: **STATIC_SOURCE_INVENTORY; PARTIAL_REPOSITORY_COVERAGE**.
 
@@ -11,23 +11,25 @@ compiler result, an axiom audit, or a proof of independence from Mathlib.
 
 ## Current source state
 
-| Measure | Baseline | N01 source | N02 source | N03 source |
-| --- | ---: | ---: | ---: | ---: |
-| Lean files in scoped directories | 89 | 90 | 90 | 90 |
-| Distinct direct Mathlib names | 50 | 47 | 43 | 45 |
-| Direct caller/import pairs | 63 | 57 | 52 | 52 |
-| Names absent from the legacy direct register | 21 | 20 | 20 | 22 |
-| Sites using names omitted by the legacy register | 22 | 21 | 21 | 23 |
+| Measure | Baseline | N01 source | N02 source | N03 source | N04 source |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lean files in scoped directories | 89 | 90 | 90 | 90 | 91 |
+| Distinct direct Mathlib names | 50 | 47 | 43 | 45 | 44 |
+| Direct caller/import pairs | 63 | 57 | 52 | 52 | 52 |
+| Names absent from the legacy direct register | 21 | 20 | 20 | 22 | 22 |
+| Sites using names omitted by the legacy register | 22 | 21 | 21 | 23 | 24 |
 
 The original scan is preserved at source revision
 `2a6047e3ffe73936b763239b28dd243a1b407741`.
 N01 changes four existing caller files and adds the Init-only FiniteTraceCore.
 N02 changes three existing Spine files only. N03 narrows four B-Tier
-foundation modules. The current register has 21 names / 27 sites under B-Tier,
-25 names / 25 sites under Spine, and 1 common names. GGH is counted
-physically once under Spine. N03 adds narrower explicit dependencies while
-removing broad ones; the number of direct names is not a monotone measure
-of dependency size.
+foundation modules. N04 introduces an Init-only finite fold core, routes
+finite-sum and finite-trace clients through native proofs, and replaces
+Picard's specific-limits import by ordered-field topology. The current
+register has 21 names / 27 sites under B-Tier,
+25 names / 25 sites under Spine, and 2 common names.
+GGH is counted physically once under Spine. Direct import-name counts
+are not a monotone measure of transitive dependency size.
 
 ## N01 removals (source only)
 
@@ -127,6 +129,57 @@ evidence of Mathlib independence.
 The refreshed manifest retains all 2,643 module entries and uses the
 exact N03 source blob identities. These results are static only.
 
+## N04 native finite folds, trace monotonicity and Picard tail (source only)
+
+The new `NativeImports.SmallIdentities.FiniteFoldCore` imports only Init.
+It implements an ordered fold over Fin n using explicit operation and
+identity parameters. Six theorems establish zero/successor recursion,
+congruence, preservation by maps, a pointwise zip law and constant-zero
+folds. The existing `FiniteSum` module supplies canonical compatibility
+via List.ofFn and routes its zero/successor sum proofs through this core.
+The Finset/Fintype-facing compatibility layer still imports Mathlib.
+
+`FiniteTraceCore` now supplies admission antitonicity, finite-budget
+monotonicity and containment directly in the Init-only predicate core.
+Both MMSM.Window and WindowContinuityReceiver reuse these proofs, with
+their original public measure and trace statements unchanged.
+
+`Spine.M02.Picard` replaces
+`Mathlib.Analysis.SpecificLimits.Basic` with
+`Mathlib.Topology.Algebra.Order.Field`. The proof derives the uniform
+orbit bound B = dist(start, f start)/(1-k), applies the contraction n
+times, and uses the resulting tail k^n B. The subunit power limit is
+derived from unbounded inverse powers and the ordered-field limit theorem.
+
+| Isolated root | Previous Mathlib modules | N04 Mathlib modules | Reduction |
+| --- | ---: | ---: | ---: |
+| Picard (union of its two Mathlib import closures) | 1,395 | 1,104 | 291 |
+| FiniteFoldCore | New | 0 | New Init-only root |
+| Public aggregate | 2,245 | 2,245 | 0 |
+| LocalImportsCheck | 2,336 | 2,336 | 0 |
+
+The isolated Picard closure no longer contains either SpecificLimits.Basic
+or Algebra.Field.GeomSum in the recorded source graph. The public aggregate
+still reaches them. The immediate incoming edges in that aggregate are:
+
+| Module | Remaining immediate parents |
+| --- | --- |
+| Analysis.SpecificLimits.Basic | Analysis.SpecificLimits.Normed; MeasureTheory.OuterMeasure.OfFunction; Topology.MetricSpace.HausdorffDistance |
+| Algebra.Field.GeomSum | Algebra.Order.CauSeq.BigOperators; Analysis.SpecificLimits.Basic |
+| Algebra.Ring.GeomSum | Algebra.Field.GeomSum; Algebra.Order.Ring.GeomSum; RingTheory.IntegralDomain; RingTheory.Polynomial.Basic; Topology.Algebra.InfiniteSum.Ring |
+
+These are canonical library dependency edges, not yet proved removable.
+In particular, measure construction cannot be treated as a proved native
+replacement simply because an auxiliary local proof is available.
+
+N04 has one additional retired direct site and one lower-level site added.
+All 17 cumulative removals remain REMOVED_SOURCE_UNVERIFIED.
+The refreshed static manifest has 2,644 module entries, including the
+new native fold root. The first source commit fe1f692 was followed by
+cd6bc345 to correct the zero-fold bridge's term syntax before this
+inventory refresh. There has been no compiler execution or evidence
+promotion.
+
 ## Remaining inventory coverage
 
 The old direct-external.tsv and transitive tables were generated by the
@@ -158,5 +211,5 @@ python3 -B ci/list_mathlib_imports_static.py
 
 The generated source census is not a Lake reachability/minimal-import
 analysis. Only exact caller replacements with separately scoped evidence
-may be marked closed. N01 through N03 update proof-source implementations only. No project goal, provider pin,
+may be marked closed. N01 through N04 update proof-source implementations only. No project goal, provider pin,
 existing cache, worker assignment, or certified evidence status has changed.
