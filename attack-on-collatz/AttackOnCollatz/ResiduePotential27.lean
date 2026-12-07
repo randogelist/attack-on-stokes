@@ -70,14 +70,11 @@ theorem largeCoreWeight27_step_lt {n : ℕ}
   have h54 : n % 54 < 54 := Nat.mod_lt n (by norm_num)
   interval_cases hres : n % 54
   all_goals
-    norm_num [LargeCoreResidue27, largeCoreWeight27,
-      residueStep27, step] at hsource
+    try norm_num [LargeCoreResidue27, hres] at hsource
   all_goals
-    norm_num [LargeCoreResidue27, largeCoreWeight27,
-      residueStep27, step] at htarget
+    try norm_num [LargeCoreResidue27, residueStep27, hres] at htarget
   all_goals
-    norm_num [LargeCoreResidue27, largeCoreWeight27,
-      residueStep27, step] at ⊢
+    simp [largeCoreWeight27, residueStep27, step, h2, hres]
   all_goals omega
 
 /-- No positive nonterminal orbit can remain forever in the large recurrent
