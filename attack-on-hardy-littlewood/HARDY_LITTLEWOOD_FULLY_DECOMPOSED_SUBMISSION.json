@@ -1,6 +1,6 @@
 {
-  "schema": "hardy-littlewood-fully-decomposed-submission-v1",
-  "classification": "B_TIER_PROPOSITION_LEVEL_NATIVE_WORK_CHECK",
+  "schema": "hardy-littlewood-fully-decomposed-native-pass-v2",
+  "classification": "SCOPED_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
   "request": {
     "id": "hardy-littlewood-bridge-components-20261207-e02-f0702aed-01",
     "repository": "randogelist/attack-on-stokes",
@@ -12,14 +12,37 @@
   "scheduler": {
     "repository": "randogelist/test",
     "request_commit": "0cd3764b772690c0590ed905688d88fee89ce43a",
-    "workflow_run": null,
-    "state": "UNKNOWN",
-    "reason": "No request-bound scheduler observation was available in the one-shot read after publication."
+    "workflow_run": 47879194234,
+    "job": 146839152773,
+    "attempt": 1,
+    "runner_name": "Leaner-02"
+  },
+  "native_result": {
+    "state": "FINISHED",
+    "phase": "build",
+    "exit_code": 0,
+    "jobs_built": 17,
+    "completed_utc": "2026-12-07T17:32:15.831529+00:00",
+    "package_linter_warnings": [],
+    "build_completed_successfully": true
   },
   "closure": {
-    "frontdoor": "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FULLY_DECOMPOSED",
-    "synthetic_check": "AttackOnHardyLittlewood.PAIR_PREBUILD_FULLY_DECOMPOSED_CONDITIONAL_FORMAL_CLOSURE",
-    "capstone": "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_B_TIER_PREBUILD_READY"
+    "frontdoor": {
+      "declaration": "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FULLY_DECOMPOSED",
+      "axioms": "none"
+    },
+    "synthetic_check": {
+      "declaration": "AttackOnHardyLittlewood.PAIR_PREBUILD_FULLY_DECOMPOSED_CONDITIONAL_FORMAL_CLOSURE",
+      "axioms": "none"
+    },
+    "capstone": {
+      "declaration": "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_B_TIER_PREBUILD_READY",
+      "axioms": "none"
+    },
+    "assembler": {
+      "declaration": "AttackOnHardyLittlewood.WX_PAIR_BRIDGE_SPINE_OF_COMPONENTS",
+      "axioms": "none"
+    }
   },
   "accepted_inputs": [
     "AX_RH"
@@ -40,13 +63,28 @@
     "WX_RAMANUJAN_GRAM_EQUIVALENCE"
   ],
   "component_count": 11,
+  "axiom_audit": {
+    "all_reported_declarations_axiom_free": true,
+    "sorryAx_observed": false,
+    "project_research_axiom_observed": false
+  },
+  "closure_status": {
+    "conditional_formal_closure": "PASSED",
+    "literal_arithmetic_instantiation": "OPEN",
+    "unconditional_hardy_littlewood": "NOT_CLAIMED"
+  },
   "evidence_boundary": {
     "submitted": true,
-    "queued": false,
-    "running": false,
-    "finished": false,
-    "native_exit_code": null,
-    "conditional_formal_closure_pass": false,
-    "unconditional_hardy_littlewood": false
+    "queued": true,
+    "running": true,
+    "finished": true,
+    "native_exit_code": 0,
+    "conditional_formal_closure_pass": true,
+    "proves_any_WX_input": false,
+    "unconditional_hardy_littlewood": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "local_lean_execution_used": false
   }
 }
