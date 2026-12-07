@@ -1,0 +1,7 @@
+batch	source_commit	caller_path	retired_direct_import	status
+N01	cc57a7e01ab9c860c4ab22b4160d4a552c73c5fa	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/CappedTightness.lean	Mathlib.Tactic.Linarith	REMOVED_SOURCE_UNVERIFIED
+N01	cc57a7e01ab9c860c4ab22b4160d4a552c73c5fa	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/CappedTightness.lean	Mathlib.Tactic.Positivity	REMOVED_SOURCE_UNVERIFIED
+N01	cc57a7e01ab9c860c4ab22b4160d4a552c73c5fa	Spine/M02/HeatBudgetAdmission.lean	Mathlib.Tactic.Linarith	REMOVED_SOURCE_UNVERIFIED
+N01	cc57a7e01ab9c860c4ab22b4160d4a552c73c5fa	Spine/M04/DualGP.lean	Mathlib.Tactic.ByContra	REMOVED_SOURCE_UNVERIFIED
+N01	cc57a7e01ab9c860c4ab22b4160d4a552c73c5fa	Spine/M04/DualGP.lean	Mathlib.Tactic.Positivity	REMOVED_SOURCE_UNVERIFIED
+N01	cc57a7e01ab9c860c4ab22b4160d4a552c73c5fa	Spine/M04/DualGP.lean	Mathlib.Tactic.Abel	REMOVED_SOURCE_UNVERIFIED
