@@ -27,7 +27,7 @@ def FrontierAValidPrimeCoalescenceCert27
   Nat.Prime cert.q ∧ cert.q < p ∧
     iterate cert.leftSteps p = iterate cert.rightSteps cert.q
 
-/-- Componentwise executable checker.  Keeping the three decisions explicit
+/-- Componentwise executable checker. Keeping the three decisions explicit
 avoids asking typeclass synthesis to unfold the named validity predicate. -/
 def FrontierACheckPrimeCoalescenceCert27
     (p : ℕ) (cert : FrontierARawPrimeCoalescenceCert27) : Bool :=
@@ -106,7 +106,7 @@ theorem exists_checkedFrontierARawPrimeCoalescenceBatch27
   let batch : FrontierARawPrimeCoalescenceBatch27 X :=
     { certificate := certFn }
   refine ⟨batch, ?_⟩
-  apply FrontierARawPrimeCoalescenceBatch27.check_eq_true_iff.mpr
+  apply (FrontierARawPrimeCoalescenceBatch27.check_eq_true_iff batch).2
   intro i
   have hChecked := Classical.choose_spec (hex i)
   have hValid :=
