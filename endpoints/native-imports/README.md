@@ -4,8 +4,8 @@ This directory is the canonical home of generated import inventories and
 verified caller-level replacements.
 
 **Current scoped refresh:** [current Mathlib import register](CURRENT_MATHLIB_IMPORTS.md)
-with [47 direct names and exact caller paths](current-mathlib-direct.tsv).
-N01 removes six direct sites from source, pending native verification; see
+with [43 direct names and exact caller paths](current-mathlib-direct.tsv).
+N01 and N02 remove eleven direct sites from source, pending native verification; see
 [pending-nativization.tsv](pending-nativization.tsv). Remaining
 repository-wide coverage is explicitly open; the legacy tables below are
 not current global counts.

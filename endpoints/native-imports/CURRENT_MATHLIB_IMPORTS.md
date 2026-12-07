@@ -1,6 +1,6 @@
-# Current Mathlib direct-import register — N01
+# Current Mathlib direct-import register — N02
 
-Source revision: `cc57a7e01ab9c860c4ab22b4160d4a552c73c5fa` (main).
+Source revision: `b0f39d117864be52385cbd30246c9c5b7e0f9798` (main).
 Observed provider: `286f544daf68c3dbb0aba5f3493f105d92157d78` (unchanged).
 Status: **STATIC_SOURCE_INVENTORY; PARTIAL_REPOSITORY_COVERAGE**.
 
@@ -11,20 +11,20 @@ compiler result, an axiom audit, or a proof of independence from Mathlib.
 
 ## Current source state
 
-| Measure | Baseline | N01 source |
-| --- | ---: | ---: |
-| Lean files in scoped directories | 89 | 90 |
-| Distinct direct Mathlib names | 50 | 47 |
-| Direct caller/import pairs | 63 | 57 |
-| Names absent from the legacy direct register | 21 | 20 |
-| Sites using names omitted by the legacy register | 22 | 21 |
+| Measure | Baseline | N01 source | N02 source |
+| --- | ---: | ---: | ---: |
+| Lean files in scoped directories | 89 | 90 | 90 |
+| Distinct direct Mathlib names | 50 | 47 | 43 |
+| Direct caller/import pairs | 63 | 57 | 52 |
+| Names absent from the legacy direct register | 21 | 20 | 20 |
+| Sites using names omitted by the legacy register | 22 | 21 | 21 |
 
 The original scan is preserved at source revision
 `2a6047e3ffe73936b763239b28dd243a1b407741`.
-N01 changes only the four existing caller files and adds the Init-only
-FiniteTraceCore. All other scoped Lean source identities match the baseline.
-The new register has 20 names / 27 sites under B-Tier (GGH counted under
-Spine), 29 names / 30 sites under Spine, and two common names.
+N01 changes four existing caller files and adds the Init-only FiniteTraceCore.
+N02 changes three existing Spine files only. The current register has
+20 names / 27 sites under B-Tier, 25 names / 25 sites under Spine, and two
+common names. GGH is counted physically once under Spine.
 
 ## N01 removals (source only)
 
@@ -37,11 +37,11 @@ Spine), 29 names / 30 sites under Spine, and two common names.
 | `Spine/M04/DualGP.lean` | `Mathlib.Tactic.Positivity` |
 | `Spine/M04/DualGP.lean` | `Mathlib.Tactic.Abel` |
 
-[Pending replacement ledger](pending-nativization.tsv). All six sites are
+[Pending replacement ledger](pending-nativization.tsv). All six N01 sites are
 REMOVED_SOURCE_UNVERIFIED. Do not mark `!=!` until a matching native work
 check and caller-level replacement review. Three names disappear from
 this scoped direct list: ByContra, Positivity and Abel. Linarith remains
-directly imported by DualGP. They may remain transitively loaded.
+directly imported by DualGP at N01; N02 removes that last explicit import. These modules may remain transitively loaded.
 
 FiniteTraceCore depends only on IndexedSetCore and Lean Init. The original
 FiniteTrace Set-facing signatures remain in the compatibility wrapper.
@@ -54,6 +54,32 @@ closure falls from 2,247 to 2,245 modules; Linarith remains transitive,
 Positivity no longer appears in this aggregate's recorded graph.
 The extended LocalImportsCheck closure still contains 2,336 Mathlib modules.
 These are static graph results, not compiled-environment observations.
+
+## N02 removals (source only)
+
+| Caller | Retired direct import |
+| --- | --- |
+| `Spine/M06/ScalarDecay.lean` | `Mathlib.Tactic.FieldSimp` |
+| `Spine/M04/DualGP.lean` | `Mathlib.Tactic.Linarith` |
+| `Spine/M06/ScalarDecay.lean` | `Mathlib.Tactic.NormNum` |
+| `Spine/M04/DualGP.lean` | `Mathlib.Tactic.Ring` |
+| `Spine/M04/PeriodicStokesCutoff.lean` | `Mathlib.Tactic.Ring` |
+
+DualGP replaces its arithmetic automation by multiplication monotonicity,
+explicit normal-mass bounds and additive cancellation. PeriodicStokesCutoff
+uses a square-expansion identity for the forced-mode cross term. ScalarDecay
+replaces field_simp in its integrating-factor derivative coefficient; the
+NormNum import was redundant at this caller. Eleven sites in total are
+REMOVED_SOURCE_UNVERIFIED in the pending ledger.
+
+There are no remaining direct Mathlib.Tactic imports in the inventoried
+scope. This is not a Mathlib-free or tactic-free dependency closure:
+GGH still reaches Linarith, Ring, FieldSimp and NormNum transitively in the
+recorded pinned source graph. ScalarDecay retains arithmetic automation;
+other consumers, including NormalFlow, FinitePacket and SpectralProvider,
+also retain tactic calls. These must be addressed before cutting their
+inherited tactic dependencies. N02 does not change the MMSM aggregate's
+recorded Mathlib closure (2,245) or the extended closure (2,336).
 
 ## Remaining inventory coverage
 
@@ -86,5 +112,5 @@ python3 -B ci/list_mathlib_imports_static.py
 
 The generated source census is not a Lake reachability/minimal-import
 analysis. Only exact caller replacements with separately scoped evidence
-may be marked closed. N01 updates proof-source implementations only. No project goal, provider pin,
+may be marked closed. N01 and N02 update proof-source implementations only. No project goal, provider pin,
 existing cache, worker assignment, or certified evidence status has changed.
