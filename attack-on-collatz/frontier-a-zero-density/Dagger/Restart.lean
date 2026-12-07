@@ -86,9 +86,7 @@ theorem successful_restart {n : ℕ} (hn : 1 < n) (hj : J n ≠ 0) :
   have heven : JointCollatz.iter k n % 2 = 0 := by
     by_contra ho
     have hh : J n = 3 * JointCollatz.iter k n + 1 := by
-      simpa [JointCollatz.step, PoincareSecond.ordinaryCollatz,
-          PoincareSecond.iterateMap]
-      simpas ing hstep
+      simpa [JointCollatz.step, PoincareSecond.ordinaryCollatz, ho] using hstep
     rw [hh] at hsq
     nlinarith
   have hdouble : JointCollatz.iter k n = 2 * J n := by
@@ -102,7 +100,7 @@ theorem successful_restart {n : ℕ} (hn : 1 < n) (hj : J n ≠ 0) :
     by_contra h
     have hle : n ≤ J n := by omega
     nlinarith
-  exact ⟨nprop,_hsq, hupper, hlt⟩
+  exact ⟨hpos, hsq, hupper, hlt⟩
 
 theorem bad_gt_one {n : ℕ} (hn : Bad n) : 1 < n := by
   rcases hn with ⟨hpos, hbad⟩
