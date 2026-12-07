@@ -1,6 +1,5 @@
-import AttackOnCollatz.AHVRSupportFrontierAClosure27
+import AttackOnCollatz.AHVRSupportFrontierAExchange27
 
 set_option autoImplicit false
 
 #print axioms AttackOnCollatz.FRONTIER_A_STRUCTURAL_MERGE_OF_UNCOVERED_RETURN_EXCHANGE_27
-#print axioms AttackOnCollatz.FRONTIER_A_UNCOVERED_RETURN_EXCHANGE_27_IMPLIES_COLLATZ
