@@ -1,8 +1,8 @@
 # Attack on Collatz — Frontier 2026
 
-**Target:** `AHVRPNT_COLLATZ_TOTAL_VARIATION`, weaker than universal Collatz
-closure and aimed at quantitative prime–integer distribution information.
-This auxiliary folder does not change the root MMSM project goal.
+**Primary target:** `AHVRPNT_COLLATZ_TOTAL_VARIATION`, weaker than universal
+Collatz closure and aimed at quantitative prime–integer distribution
+information. This auxiliary folder does not change the root MMSM project goal.
 
 Let T(n) = n/2 for even n, (3n+1)/2 for odd n, and mu(n) be the actual
 minimum of the infinite forward orbit. For X >= 2, let P_X and Q_X be the
@@ -20,14 +20,50 @@ version first; the finite-support duality is a separate elementary lemma.
 This is the L1 distance (twice conventional total variation). It does not
 assert natural-density almost-boundedness or convergence to one.
 
+## Constructive first-return subtrack
+
+A separate constructive closure track is now integrated into the root package
+without replacing the primary total-variation target.
+
+The root entrypoint imports `AttackOnCollatz.Constructive27`, which exposes
+
+    AttackOnCollatz.MONKS_AND_FINITE_RETURN_CERTIFICATE_27_IMPLIES_COLLATZ
+
+The theorem states that the following three inputs imply universal convergence
+for the root package's shortcut map:
+
+1. every unbounded positive orbit hits `20 mod 27`;
+2. every bad positive periodic orbit hits `20 mod 27`;
+3. one finite residue-state certificate ranks every first return to
+   `20 mod 27` strictly downward.
+
+The finite certificate contains a positive modulus, a finite natural rank
+table, and a finite edge list. Its Boolean checker verifies all listed rank
+inequalities. The substantive remaining obligation is to prove that every
+actual first return induces one of the listed residue edges.
+
+See:
+
+    CONSTRUCTIVE_27.md
+    constructive-27.json
+    AttackOnCollatz/Constructive27.lean
+    frontier-super-cofinal/FrontierSuper/Constructive27.lean
+
+The root wrapper identifies `AttackOnCollatz.step` and
+`AttackOnCollatz.iterate` with the separately developed first-return dynamics;
+it does not introduce a second Collatz map or hide any capture/certificate
+premise.
+
 ## Source and input architecture
 
     AttackOnCollatz/Definitions.lean     actual minima and exact finite laws
     AttackOnCollatz/Inputs.lean          explicit literature and arithmetic inputs
     AttackOnCollatz/ExistingEndpoints.lean  typed project-axiom aliases
     AttackOnCollatz/Transfer.lean        finite comparison and conditional capstone
+    AttackOnCollatz/Constructive27.lean  integrated first-return closure wrapper
     A_TIER_AXIOMS.md                     source provenance and open obligations
-    frontier.json                        endpoint register
+    frontier.json                        primary distribution endpoint register
+    constructive-27.json                 auxiliary constructive endpoint register
 
 The root theorem `AttackOnCollatz.AHVRPNT_COLLATZ_TOTAL_VARIATION_of_rh_inputs`
 takes actual RH and all outstanding adapters explicitly. The existing
@@ -70,8 +106,8 @@ sharp-AHVRPNT axiom is not used as a substitute for RH. See the input register.
    proof candidates and a conditional assembly of both controls. No
    dynamical conclusion is admitted as a global axiom.
 
-In particular, this is not a new proof of Tao's theorem or of Collatz.
-The distribution-comparison statement is conditional and its novelty
+In particular, the primary track is not a new proof of Tao's theorem or of
+Collatz. The distribution-comparison statement is conditional and its novelty
 relative to the full 2026 preprint is not established.
 
 ## Foundation / evidence
@@ -79,7 +115,12 @@ relative to the full 2026 preprint is not established.
 Lean 4.33.0, mathlib db584cd6d46c92f209a44c0f1c829460d327499d; the lockfile
 uses the existing Stokes/Goldbach Langlands dependency layout. The initial
 Mathlib import is intentionally broad for the source skeleton and should
-be narrowed during native work. No Lean execution, kernel audit, hashing,
-CI request, cache mutation or provider-pin change has been performed.
-This is prepared B-Tier source only, not a soft-A work pass or final proof.
-Compilation requires an explicitly assigned native E: Leaner worker.
+be narrowed during native work.
+
+The nested constructive modules `FirstReturn27`, `Capture27`, and the current
+finite-residue `ReturnCertificate27` have exact native E-worker work passes,
+recorded in `constructive-27.json`. Those passes remain work-check evidence,
+not final certification. The new root `AttackOnCollatz.Constructive27` wrapper
+and aggregate root target are source-integrated but have not been assigned a
+native work check. No unconditional Collatz proof, final certification,
+database admission, provider-pin change, or evidence promotion is claimed.
