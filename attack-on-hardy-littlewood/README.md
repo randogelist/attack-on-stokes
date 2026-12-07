@@ -137,6 +137,7 @@ is recorded in:
 - [`HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.json`](HARDY_LITTLEWOOD_PAIR_B_TIER_SPINE.json)
 - [`HARDY_LITTLEWOOD_PAIR_PREBUILD_SUBMISSION.json`](HARDY_LITTLEWOOD_PAIR_PREBUILD_SUBMISSION.json)
 - [`HARDY_LITTLEWOOD_AX_WX_NATIVE_WORK.json`](HARDY_LITTLEWOOD_AX_WX_NATIVE_WORK.json)
+- [`HARDY_LITTLEWOOD_CONDITIONAL_FORMAL_CLOSURE_NATIVE_PASS.json`](HARDY_LITTLEWOOD_CONDITIONAL_FORMAL_CLOSURE_NATIVE_PASS.json)
 
 Exact work-check target:
 
@@ -193,14 +194,26 @@ AttackOnHardyLittlewood.AHVR_HARDY_LITTLEWOOD_TWO_FAMILY
 
 ## Evidence boundary
 
-The AX/WX pair target, the complete folder target, and the warning-free complete
-folder target all have scoped native work passes on Leaner-02 at their exact
-recorded source commits. The warning-free pass built 15 jobs with exit code 0,
-and both B-Tier capstones reported no axioms. See
-[`HARDY_LITTLEWOOD_AX_WX_NATIVE_WORK.json`](HARDY_LITTLEWOOD_AX_WX_NATIVE_WORK.json).
+The fully named conditional-closure snapshot passed on Leaner-02 at source
+commit `8ca5ee6ed47e63e41e91527114dbde2e4861996e`. The complete folder target
+built 16 jobs with exit code 0. The stable closure front door, its component
+variant, the explicit promoted-input receiver, and the pair capstone all
+reported no Lean axioms.
 
-The fully named conditional-closure snapshot requires its own fresh
-request-bound native work check before it receives a scoped work-pass status.
+Accordingly:
+
+```text
+conditional proposition-level formal closure: PASSED
+literal Lambda/zeta/singular-series instantiation: OPEN
+WX_PAIR_LOGDERIV_GRAM: OPEN
+WX_PAIR_BRIDGE_SPINE: OPEN
+unconditional Hardy-Littlewood theorem: NOT CLAIMED
+```
+
+The AX/WX pair target, the earlier complete-folder target, and the warning-free
+complete-folder target also retain scoped native work passes at their exact
+recorded source commits. See
+[`HARDY_LITTLEWOOD_AX_WX_NATIVE_WORK.json`](HARDY_LITTLEWOOD_AX_WX_NATIVE_WORK.json).
 
 All prebuilds are synthetic proposition-level models. Literal definitions of
 `Lambda`, zeta functions, singular-series Euler products, Mellin selectors,
