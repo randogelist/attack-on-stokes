@@ -112,6 +112,7 @@ theorem AHVRPNT_HARDY_LITTLEWOOD_PAIR_FROM_COMPONENTS
     (hTwoPoint : interface.twoPointInput) :
     PairStatements.AllPrimePairs statements :=
   AHVRPNT_HARDY_LITTLEWOOD_PAIR_ALL_FIXED statements spine
-    interface.toPairInterface hAHVRPNT hTwoPoint
+    (AHVRPairComponentInterface.toPairInterface interface)
+    hAHVRPNT hTwoPoint
 
 end AttackOnHardyLittlewood
