@@ -118,6 +118,27 @@ SharpPrincipal.PrincipalSharp
 + RHToContinuousDyadicVariance.
 ```
 
+## Analytic extraction of certificate existence
+
+`AHVRSupportAnalyticCertificateBridge.lean` composes the canonical moving pair-coalescence mass route with the exact certificate front door. It proves that
+
+```text
+MazurPublishedOrdinaryDensity
++ FixedWindowVarianceRate
++ CollatzNativePairCoalescenceMassZero
+```
+
+implies each of
+
+```text
+PrimeCoalescenceDescent
+Nonempty Certificate.PrimeDescentGenerator
+Nonempty Certificate.CheckedRawPrimeDescentGenerator
+forall X, Nonempty (CheckedRawPrimeCoalescenceTable X).
+```
+
+The principal-sharp versions consume `PrincipalSharp` and `RHToContinuousDyadicVariance` in place of the fixed-window premise. This bridge is logical and classical: it proves existence of checked certificates from the analytic closure, but does not extract a practical search algorithm or a numerical complexity bound.
+
 ## Two closure modes
 
 ### Constructive A-tier kernel
