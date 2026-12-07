@@ -1,5 +1,5 @@
 {
-  "schema": "sieg-und-heil-cyclic-admission-v1",
+  "schema": "sieg-und-heil-cyclic-admission-v2",
   "source_commit_parent": "3d0cf6e3e48b4bb293c69ef3b552343bd84adc8b",
   "package": "sieg-und-heil",
   "max_active_tests": 4,
@@ -32,5 +32,12 @@
   ],
   "scheduler": "randogelist/test/main requests/<unique-id>.json",
   "execution_blocker": "Each request requires an explicitly user-assigned leaner-e-01..12 worker.",
-  "no_local_fallback": true
+  "no_local_fallback": true,
+  "prepared_candidate_from": "b479f3a4939d00b2c2fe917a8e743985207a2929",
+  "next_candidate_changes": [
+    "add direct NativeMathlib433 dependency",
+    "add explicit lake-manifest.json for offline path dependency resolution"
+  ],
+  "active_requests_bound_to_source_commit": "1f95cb82ea0f2d381038d8c1148de064faa3ac4a",
+  "candidate_not_submitted_while_four_slots_active": true
 }
