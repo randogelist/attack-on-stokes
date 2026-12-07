@@ -18,6 +18,7 @@ current revision by matching request-bound diagnostics.
 - `AttackOnCollatz/AHVRSupportMazurPublished.lean`
 - `AttackOnCollatz/AHVRSupportPairCover.lean`
 - `AttackOnCollatz/AHVRSupportPairDecomposition.lean`
+- `AttackOnCollatz/AHVRSupportPairNativeSchedule.lean`
 
 ## Scalar support closure
 
@@ -161,23 +162,69 @@ The reduced provider
 CollatzMovingPairCoalescenceMassZero
 ```
 
-contains the elementary moving one-point decay conditions, the finite scale
-condition, and convergence of this residual coalescence mass. The module proves
+contains the moving one-point decay conditions, the finite scale condition,
+and convergence of this residual coalescence mass. The module proves
 
 ```text
 CollatzMovingPairCoalescenceMassZero
   -> CollatzMovingPairExceptionalMassZero.
 ```
 
-The corresponding literature-aligned and principal-sharp capstones are
+## Canonical native schedule
+
+`AHVRSupportPairNativeSchedule.lean` applies the already proved
+`native_dynamicsScaleAbsorption` with constants `C=K=1`. At every sufficiently
+large cutoff it chooses a depth `u(X)` satisfying
 
 ```text
-AHVRPNT_MAZUR_PUBLISHED_COLLATZ_COALESCENCE_MASS_CLOSURE
-AHVRPNT_SHARP_MAZUR_PUBLISHED_COLLATZ_COALESCENCE_MASS_CLOSURE.
+2^(100*u(X)) <= X
 ```
 
-This identifies the genuine two-prime frontier independently of the small-start
-and heavy-row errors.
+and whose complete finite dynamics budget is bounded by a constant times
+`rate X`.
+
+The canonical schedule is
+
+```text
+barrier X          = scaleBarrier X (u X)
+coalescenceDepth X = u X
+heavyDepth X       = 5 * u X.
+```
+
+The finite scale condition follows from `scale_condition`. The small-start
+ratio, heavy fraction, and inverse prime count are nonnegative summands of the
+same dynamics budget, so their convergence to zero follows from
+`collatzRate_tendsto_zero`. Therefore the entire one-prime schedule package is
+constructed natively rather than assumed.
+
+The sole residual two-prime proposition is
+
+```text
+CollatzNativePairCoalescenceMassZero
+```
+
+which asserts
+
+```text
+pairCoalescenceMass X (nativePairCoverSchedule.coalescenceDepth X) -> 0.
+```
+
+It yields both
+
+```text
+CollatzMovingPairCoalescenceMassZero
+CollatzMovingPairExceptionalMassZero.
+```
+
+The principal capstones are
+
+```text
+AHVRPNT_MAZUR_PUBLISHED_COLLATZ_NATIVE_COALESCENCE_CLOSURE
+AHVRPNT_SHARP_MAZUR_PUBLISHED_COLLATZ_NATIVE_COALESCENCE_CLOSURE.
+```
+
+Thus no small-start, heavy-row, prime-count, or moving schedule limit remains as
+an independent hypothesis.
 
 ## Literal AHVR predicates
 
@@ -252,7 +299,7 @@ The most reduced literature-aligned chain is
 ```text
 MazurPublishedOrdinaryDensity
 + FixedWindowVarianceRate
-+ CollatzMovingPairCoalescenceMassZero
++ CollatzNativePairCoalescenceMassZero
 -> PublishedOrdinaryCollatz.
 ```
 
@@ -267,8 +314,7 @@ The remaining substantive inputs are therefore:
 
 - the exact imported/ported Mazur published density roots;
 - the fixed-window variance premise, or its established AHVRPNT provider;
-- elementary moving schedule decay for the one-prime cover terms;
-- vanishing of the explicit gap-dependent prime-pair coalescence mass.
+- vanishing of the canonical gap-dependent prime-pair coalescence mass.
 
 A native work pass would verify only the conditional Lean composition at its
 exact source revision. It would not prove any of these providers or establish
