@@ -1,5 +1,5 @@
 import BTierLeanTreeMirror.MMSM.Action
-import Mathlib.MeasureTheory.Measure.MeasureSpace
+import BTierLeanTreeMirror.NativeImports.Nativizer05.MeasureWindow
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Topology.Order.LiminfLimsup
 
@@ -64,7 +64,7 @@ theorem cutoffTailMass_bounds {D : Type u} [MeasurableSpace D]
       Tendsto (fun N => μ.real (A N)) atTop
         (𝓝 (μ.real (⋃ N, A N))) :=
     (ENNReal.tendsto_toReal (measure_ne_top μ _)).comp
-      (tendsto_measure_iUnion_atTop hA)
+      (NativeImports.Nativizer05.MeasureWindow.tendsto_measure_iUnion_nat hA)
   apply (measureReal_mono hsub).trans
   apply le_of_tendsto hlim
   apply Eventually.of_forall
