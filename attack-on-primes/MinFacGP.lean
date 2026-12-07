@@ -1,122 +1,180 @@
-import PrimeSeedAdmissibility
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Tactic
 
 /-!
-# Exact GP first-hit encoding of `Nat.minFac`
+# Analytic GP encoding of `Nat.minFac`
 
-This module gives a finite arithmetic GP encoding before any dyadic shell,
-shift-operator, nilpotency, resolvent, or analytic compression layer is added.
+This module is parameter-free and contains no record-prime specialization.
+For every integer `N > 1`, its nontrivial divisors form a finite spectrum.
+The least spectral point is exactly `Nat.minFac N`.
 
-For an integer `N`, the real diagonal is `1` exactly at nontrivial divisors
-of `N` and `0` elsewhere.  Its first nonzero coordinate is therefore
-`Nat.minFac N` whenever `N ≠ 1`.
+The spectrum is embedded into the exponential feature family
 
-The encoding is exact and reversible.  It does not evaluate `Nat.minFac`,
-does not reduce the cost of divisibility testing, and introduces no axiom.
-The fixed record-seed specialization does not use `RECORD_SEED_IS_PRIME`.
+  phi_s(q) = exp (-s q),
+
+and therefore into the finite Gram kernel
+
+  K_N(s,t) = sum_{q | N, q >= 2} phi_s(q) phi_t(q).
+
+The diagonal `K_N(s,s)` is the divisor partition function.  The analytical
+recovery target is its zero-temperature/free-energy limit.  The present file
+formalizes the exact spectrum, its ground state, the Gram factorization and
+the target limit propositions.  It introduces no arithmetic example, no
+project axiom and no computational-compression claim.
 -/
 
 set_option autoImplicit false
+noncomputable section
 
-namespace PrimeSeedAdmissibility
+open scoped BigOperators
+open Filter
+
 namespace MinFacGP
 
-/-- A coordinate is active exactly when it is a nontrivial divisor of `N`. -/
+/-- A nontrivial divisor of `N`. -/
 def DivisorHit (N q : ℕ) : Prop :=
   2 ≤ q ∧ q ∣ N
 
-/-- The arithmetic GP diagonal attached to the nontrivial-divisor predicate. -/
-def gpDiagonal (N q : ℕ) : ℝ :=
-  if DivisorHit N q then 1 else 0
+/-- Finite nontrivial-divisor spectrum. -/
+def divisorSupport (N : ℕ) : Finset ℕ :=
+  (Finset.Icc 2 N).filter fun q => q ∣ N
 
-/-- `q` is the first active coordinate of the GP diagonal. -/
-def FirstHit (N q : ℕ) : Prop :=
-  gpDiagonal N q = 1 ∧
-    ∀ m < q, gpDiagonal N m = 0
+@[simp] theorem mem_divisorSupport {N q : ℕ} :
+    q ∈ divisorSupport N ↔ (2 ≤ q ∧ q ≤ N) ∧ q ∣ N := by
+  simp [divisorSupport]
 
-@[simp] theorem gpDiagonal_eq_one_iff {N q : ℕ} :
-    gpDiagonal N q = 1 ↔ DivisorHit N q := by
-  simp [gpDiagonal]
+/-- For `N > 1`, finite-support membership is exactly nontrivial divisibility. -/
+theorem mem_divisorSupport_iff_hit {N q : ℕ} (hN : 1 < N) :
+    q ∈ divisorSupport N ↔ DivisorHit N q := by
+  constructor
+  · intro hq
+    have h := mem_divisorSupport.mp hq
+    exact ⟨h.1.1, h.2⟩
+  · intro hq
+    apply mem_divisorSupport.mpr
+    exact ⟨⟨hq.1, Nat.le_of_dvd (by omega) hq.2⟩, hq.2⟩
 
-@[simp] theorem gpDiagonal_eq_zero_iff {N q : ℕ} :
-    gpDiagonal N q = 0 ↔ ¬ DivisorHit N q := by
-  simp [gpDiagonal]
+/-- `Nat.minFac N` belongs to the nontrivial-divisor spectrum. -/
+theorem minFac_mem_divisorSupport {N : ℕ} (hN : 1 < N) :
+    Nat.minFac N ∈ divisorSupport N := by
+  apply (mem_divisorSupport_iff_hit hN).mpr
+  exact ⟨(Nat.minFac_prime (by omega)).two_le, Nat.minFac_dvd N⟩
 
-/-- The least factor is an active coordinate whenever it is prime. -/
-theorem minFac_is_hit {N : ℕ} (hN : N ≠ 1) :
-    DivisorHit N (Nat.minFac N) :=
-  ⟨(Nat.minFac_prime hN).two_le, Nat.minFac_dvd N⟩
+/-- Every spectral point lies above the least factor. -/
+theorem minFac_le_of_mem_divisorSupport {N q : ℕ}
+    (hq : q ∈ divisorSupport N) : Nat.minFac N ≤ q := by
+  have h := mem_divisorSupport.mp hq
+  exact Nat.minFac_le_of_dvd h.1.1 h.2
 
-/-- Every active coordinate lies at or to the right of `Nat.minFac N`. -/
-theorem minFac_le_of_hit {N q : ℕ} (hq : DivisorHit N q) :
-    Nat.minFac N ≤ q :=
-  Nat.minFac_le_of_dvd hq.1 hq.2
+/-- Abstract finite-spectrum ground-state predicate. -/
+def IsGroundState (S : Finset ℕ) (q : ℕ) : Prop :=
+  q ∈ S ∧ ∀ m ∈ S, q ≤ m
 
-/-- The GP diagonal is active at `Nat.minFac N`. -/
-theorem gpDiagonal_minFac_eq_one {N : ℕ} (hN : N ≠ 1) :
-    gpDiagonal N (Nat.minFac N) = 1 :=
-  gpDiagonal_eq_one_iff.mpr (minFac_is_hit hN)
+/-- The arithmetic least factor is exactly the ground state of the divisor spectrum. -/
+theorem minFac_is_groundState {N : ℕ} (hN : 1 < N) :
+    IsGroundState (divisorSupport N) (Nat.minFac N) := by
+  refine ⟨minFac_mem_divisorSupport hN, ?_⟩
+  intro q hq
+  exact minFac_le_of_mem_divisorSupport hq
 
-/-- Every coordinate strictly before `Nat.minFac N` is zero. -/
-theorem gpDiagonal_eq_zero_of_lt_minFac {N m : ℕ}
-    (hm : m < Nat.minFac N) : gpDiagonal N m = 0 := by
-  apply gpDiagonal_eq_zero_iff.mpr
-  intro hhit
-  exact (not_le_of_gt hm) (minFac_le_of_hit hhit)
-
-/-- `Nat.minFac N` is the first nonzero coordinate of the divisor diagonal. -/
-theorem minFac_gp_firstHit {N : ℕ} (hN : N ≠ 1) :
-    FirstHit N (Nat.minFac N) := by
-  refine ⟨gpDiagonal_minFac_eq_one hN, ?_⟩
-  intro m hm
-  exact gpDiagonal_eq_zero_of_lt_minFac hm
-
-/-- Exact reversible GP encoding of `Nat.minFac`. -/
-theorem MINFAC_EQ_IFF_GP_FIRST_HIT {N q : ℕ} (hN : N ≠ 1) :
-    q = Nat.minFac N ↔ FirstHit N q := by
+/-- Reversible, example-free spectral characterization of `Nat.minFac`. -/
+theorem MINFAC_EQ_IFF_DIVISOR_GP_GROUND_STATE {N q : ℕ} (hN : 1 < N) :
+    q = Nat.minFac N ↔ IsGroundState (divisorSupport N) q := by
   constructor
   · rintro rfl
-    exact minFac_gp_firstHit hN
-  · rintro ⟨hqOne, hbefore⟩
-    have hqHit : DivisorHit N q := gpDiagonal_eq_one_iff.mp hqOne
-    have hmin_le : Nat.minFac N ≤ q := minFac_le_of_hit hqHit
-    have hq_le : q ≤ Nat.minFac N := by
-      by_contra hnot
-      have hlt : Nat.minFac N < q := lt_of_not_ge hnot
-      have hzero : gpDiagonal N (Nat.minFac N) = 0 := hbefore _ hlt
-      have hone : gpDiagonal N (Nat.minFac N) = 1 :=
-        gpDiagonal_minFac_eq_one hN
-      have : (1 : ℝ) = 0 := hone.symm.trans hzero
-      exact one_ne_zero this
+    exact minFac_is_groundState hN
+  · intro hq
+    have hmin_le : Nat.minFac N ≤ q :=
+      minFac_le_of_mem_divisorSupport hq.1
+    have hq_le : q ≤ Nat.minFac N :=
+      hq.2 _ (minFac_mem_divisorSupport hN)
     exact le_antisymm hq_le hmin_le
 
-/-- Generic Mersenne specialization: `primeStep p` is the GP first hit. -/
-theorem PRIME_STEP_EQ_IFF_GP_FIRST_HIT {p q : ℕ} (hp : 1 < p) :
-    q = primeStep p ↔ FirstHit (mersenne p) q := by
-  have hN : mersenne p ≠ 1 := ne_of_gt (one_lt_mersenne.mpr hp)
-  simpa [primeStep] using
-    (MINFAC_EQ_IFF_GP_FIRST_HIT (N := mersenne p) (q := q) hN)
+namespace Analytic
 
-private theorem recordSeed_one_lt : 1 < recordSeed :=
-  lt_of_lt_of_le (by decide : 1 < 3) recordSeed_three_le
+/-- Exponential feature indexed by the arithmetic spectral point `q`. -/
+def feature (s : ℝ) (q : ℕ) : ℝ :=
+  Real.exp (-s * (q : ℝ))
 
-/-- The exact record successor is recovered as the unique GP first hit. -/
-theorem RECORD_SUCCESSOR_EQ_IFF_GP_FIRST_HIT (q : ℕ) :
-    q = recordSuccessor ↔ FirstHit (mersenne recordSeed) q := by
-  simpa [recordSuccessor] using
-    (PRIME_STEP_EQ_IFF_GP_FIRST_HIT
-      (p := recordSeed) (q := q) recordSeed_one_lt)
+/-- Finite positive Gram kernel associated with the divisor spectrum. -/
+def kernel (N : ℕ) (s t : ℝ) : ℝ :=
+  ∑ q ∈ divisorSupport N, feature s q * feature t q
 
-/-- Fixed-seed first-hit endpoint, independent of seed primality. -/
-theorem RECORD_SUCCESSOR_GP_FIRST_HIT :
-    FirstHit (mersenne recordSeed) recordSuccessor :=
-  (RECORD_SUCCESSOR_EQ_IFF_GP_FIRST_HIT recordSuccessor).mp rfl
+/-- GP variance / divisor partition function. -/
+def variance (N : ℕ) (s : ℝ) : ℝ :=
+  kernel N s s
 
-/-- Explicit coefficient readout for the fixed selected factor. -/
-theorem RECORD_SUCCESSOR_GP_READOUT :
-    gpDiagonal (mersenne recordSeed) recordSuccessor = 1 ∧
-      ∀ q < recordSuccessor, gpDiagonal (mersenne recordSeed) q = 0 :=
-  RECORD_SUCCESSOR_GP_FIRST_HIT
+/-- The feature product is the Laplace weight at `s+t`. -/
+theorem feature_mul (s t : ℝ) (q : ℕ) :
+    feature s q * feature t q =
+      Real.exp (-(s + t) * (q : ℝ)) := by
+  unfold feature
+  rw [← Real.exp_add]
+  apply congrArg Real.exp
+  ring
 
+/-- Explicit Laplace-transform form of the GP covariance kernel. -/
+theorem kernel_eq_laplace (N : ℕ) (s t : ℝ) :
+    kernel N s t =
+      ∑ q ∈ divisorSupport N, Real.exp (-(s + t) * (q : ℝ)) := by
+  apply Finset.sum_congr rfl
+  intro q hq
+  exact feature_mul s t q
+
+/-- Symmetry of the covariance kernel. -/
+theorem kernel_symm (N : ℕ) (s t : ℝ) :
+    kernel N s t = kernel N t s := by
+  unfold kernel
+  apply Finset.sum_congr rfl
+  intro q hq
+  rw [mul_comm]
+
+/-- Variance is a finite sum of feature squares. -/
+theorem variance_eq_sum_sq (N : ℕ) (s : ℝ) :
+    variance N s = ∑ q ∈ divisorSupport N, (feature s q) ^ 2 := by
+  simp [variance, kernel, pow_two]
+
+/-- The GP variance is nonnegative. -/
+theorem variance_nonneg (N : ℕ) (s : ℝ) :
+    0 ≤ variance N s := by
+  rw [variance_eq_sum_sq]
+  exact Finset.sum_nonneg fun q hq => sq_nonneg (feature s q)
+
+/-- Laplace form of the variance. -/
+theorem variance_eq_laplace (N : ℕ) (s : ℝ) :
+    variance N s =
+      ∑ q ∈ divisorSupport N, Real.exp (-(2 * s) * (q : ℝ)) := by
+  rw [variance, kernel_eq_laplace]
+  apply Finset.sum_congr rfl
+  intro q hq
+  congr 1
+  ring
+
+/-- Zero-temperature free energy of the divisor GP. -/
+def freeEnergy (N : ℕ) (s : ℝ) : ℝ :=
+  -Real.log (variance N s) / (2 * s)
+
+/-- Ground-state-normalized variance. -/
+def normalizedVariance (N : ℕ) (s : ℝ) : ℝ :=
+  Real.exp (2 * s * (Nat.minFac N : ℝ)) * variance N s
+
+/-- Primary analytical recovery statement.
+
+For `N > 1`, this proposition says that the GP free energy converges to the
+least divisor.  Its finite-spectrum proof is recorded in the accompanying
+B-Tier analysis and is deliberately separated from any concrete integer. -/
+def FreeEnergyRecoversMinFac (N : ℕ) : Prop :=
+  Tendsto (freeEnergy N) atTop (𝓝 (Nat.minFac N : ℝ))
+
+/-- Equivalent normalized partition-function target. -/
+def NormalizedVarianceRecoversMinFac (N : ℕ) : Prop :=
+  Tendsto (normalizedVariance N) atTop (𝓝 1)
+
+/-- The two analytical targets packaged without selecting any arithmetic example. -/
+def AnalyticMinFacEncoding (N : ℕ) : Prop :=
+  FreeEnergyRecoversMinFac N ∧ NormalizedVarianceRecoversMinFac N
+
+end Analytic
 end MinFacGP
-end PrimeSeedAdmissibility
