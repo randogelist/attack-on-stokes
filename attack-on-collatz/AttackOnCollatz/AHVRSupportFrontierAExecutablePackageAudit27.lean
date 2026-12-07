@@ -1,0 +1,8 @@
+import AttackOnCollatz.AHVRSupportFrontierAExecutablePackage27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.FrontierAExecutableClosurePackage27.collatzConjecture
+#print axioms AttackOnCollatz.FrontierAExecutableClosurePackage27.primeCoalescenceDescent
+#print axioms AttackOnCollatz.FrontierAExecutableClosurePackage27.checkedPrimeBatchFamily
+#print axioms AttackOnCollatz.NONEMPTY_CHECKED_FRONTIER_A_PRIME_BATCH_1000
