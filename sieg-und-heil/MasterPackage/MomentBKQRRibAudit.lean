@@ -1,0 +1,10 @@
+import MasterPackage.MomentBKQRRib
+
+set_option autoImplicit false
+
+#check MasterPackage.MomentBKQRRib.HausdorffMomentData
+#check MasterPackage.MomentBKQRRib.HVRMomentFormulation
+#check MasterPackage.MomentBKQRRib.derivedBKQRData
+#check MasterPackage.MomentBKQRRib.HVR_MOMENT_IFF_DERIVED_BKQR
+
+#print axioms MasterPackage.MomentBKQRRib.HVR_MOMENT_IFF_DERIVED_BKQR

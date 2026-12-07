@@ -1,0 +1,15 @@
+{
+  "schema": "sieg-und-heil-hvr-bkqr-rib-v1",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "theorem": "MasterPackage.MomentBKQRRib.HVR_MOMENT_IFF_DERIVED_BKQR",
+  "effect": "HVR<->BKQR becomes theoremic when both are derived from one Hausdorff moment tower",
+  "remaining_external_ribs": [
+    "AHVR<->GP",
+    "GP<->HVR-moment",
+    "BKQR<->Herglotz"
+  ],
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}
