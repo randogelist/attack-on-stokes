@@ -18,7 +18,8 @@ theorem COLLATZ_FROM_EFFECTIVE_AHVRPNT_AND_PRIME_DEFECT_MAJORANT
     (majorant : Certificate.PrimeDefectMajorant k) :
     Certificate.PositiveCollatz :=
   COLLATZ_FROM_BASIN_PRIMES_AND_PRIME_DEFECT_MAJORANT
-    ahvr.toBasinPrimeGenerator majorant
+    (Certificate.BasinPrimeWindowGenerator.toBasinPrimeGenerator ahvr)
+    majorant
 
 /-- Frozen A-Tier front door for the constructive certificate program. This is
 a sound receiving theorem; it does not manufacture either global certificate. -/

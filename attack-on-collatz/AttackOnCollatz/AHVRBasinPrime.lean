@@ -55,6 +55,7 @@ theorem COLLATZ_FROM_EFFECTIVE_AHVR_BASIN_AND_STRICT_PRIME_DESCENT
     (descent : Certificate.PrimeDescentGenerator) :
     Certificate.PositiveCollatz :=
   COLLATZ_FROM_BASIN_PRIMES_AND_STRICT_PRIME_DESCENT
-    ahvr.toBasinPrimeGenerator descent
+    (Certificate.BasinPrimeWindowGenerator.toBasinPrimeGenerator ahvr)
+    descent
 
 end AttackOnCollatz
