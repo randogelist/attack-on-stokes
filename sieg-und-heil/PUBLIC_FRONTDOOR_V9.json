@@ -1,6 +1,6 @@
 {
   "schema": "sieg-und-heil-public-frontdoor-v9",
-  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "classification": "B_TIER_CONDITIONAL_NATIVE_WORK_PASS_NOT_FINAL_CERTIFIED",
   "theorem": "MasterPackage.PublicFrontdoorV9.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V9",
   "corrected_one_point_boundary": true,
   "proposition_level_representation_ribs": [
@@ -9,7 +9,50 @@
   ],
   "exact_challenger_specializations": 6,
   "evidence": {
-    "native_work_check": "NOT_RUN",
-    "final_certification": "NONE"
+    "native_work_check": {
+      "state": "FINISHED",
+      "exit_code": 0,
+      "phase": "build",
+      "actual_build": true,
+      "source_commit": "f3b34346e296d0f7d49d26156defa68cd659364a",
+      "scheduler_commit": "e45d75a948ed770ec0a159eab35852988e9582a5",
+      "request_id": "master-current-topdown-f3b34346-e01-r2",
+      "run_id": 47944326405,
+      "job_id": 147065804544,
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAudit:leanArts",
+      "jobs_built": 8762
+    },
+    "dependency_readout": {
+      "sorryAx_observed": false,
+      "elementary_identity_layer": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "registered_research_inputs": [
+        "ATierCayley.CAYLEY_RH_A_TIER_CLOSURE_ATLAS",
+        "ATierCayley.GolPhiCayleySaturation",
+        "ATierCayley.GolPhiCayleyUnitEnergyPreservation",
+        "ATierCayley.GolPhiCayleyZeroLoss",
+        "ATierCayley.ZetaCayleyZeroLoss",
+        "ATierGrandRHStructural.cayleyAxiomEndpointPackage",
+        "ATierHXY.BanachExt",
+        "ATierHXY.HXY",
+        "ATierHXY.HXY_THREE_FUNCTION_SPACE_EQUIVALENCES",
+        "ATierHXY.HilbertRep",
+        "ATierHXY.HolExt",
+        "ATierableAxiomEndpoints.dedekindRHEndpointPackage",
+        "ATierableAxiomEndpoints.hvrBernsteinEndpoint",
+        "ATierableAxiomEndpoints.hvrResolventEndpoint",
+        "ATierableAxiomEndpoints.principalAHVREndpoint",
+        "ATierableAxiomEndpoints.principalAHVRPNTEndpoint",
+        "ATierableAxiomEndpoints.qqrhEndpoint",
+        "ATierableDirichletGRHIdentities.identities"
+      ]
+    },
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
   }
 }
