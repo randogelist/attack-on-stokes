@@ -1,0 +1,36 @@
+{
+  "schema": "sieg-und-heil-cyclic-admission-v1",
+  "source_commit_parent": "3d0cf6e3e48b4bb293c69ef3b552343bd84adc8b",
+  "package": "sieg-und-heil",
+  "max_active_tests": 4,
+  "mode": "CYCLIC_REPAIR",
+  "tests": [
+    {
+      "slot": "A",
+      "target": "+SiegUndHeilConditional.AXRegistry:leanArts",
+      "purpose": "registered A-Tierable import and AX bundle",
+      "worker": "UNASSIGNED_USER_REQUIRED"
+    },
+    {
+      "slot": "B",
+      "target": "+SiegUndHeilConditional.Core:leanArts",
+      "purpose": "conditional closure theorem logic",
+      "worker": "UNASSIGNED_USER_REQUIRED"
+    },
+    {
+      "slot": "C",
+      "target": "+SiegUndHeilConditional:leanArts",
+      "purpose": "package root/re-export",
+      "worker": "UNASSIGNED_USER_REQUIRED"
+    },
+    {
+      "slot": "D",
+      "target": "+SiegUndHeilConditionalAudit:leanArts",
+      "purpose": "axiom audit endpoint",
+      "worker": "UNASSIGNED_USER_REQUIRED"
+    }
+  ],
+  "scheduler": "randogelist/test/main requests/<unique-id>.json",
+  "execution_blocker": "Each request requires an explicitly user-assigned leaner-e-01..12 worker.",
+  "no_local_fallback": true
+}
