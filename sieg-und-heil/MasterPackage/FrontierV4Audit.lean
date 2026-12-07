@@ -1,0 +1,14 @@
+import MasterPackage.FrontierV4
+
+set_option autoImplicit false
+
+#check MasterPackage.FrontierV4.MASTER_FRONTIER_V4
+#check MasterPackage.FrontierV4.DirectSectorObligationsV4
+#check MasterPackage.FrontierV4.EndpointLinkObligationsV4
+#check MasterPackage.FrontierV4.CoordinateIdentificationObligationV4
+#check MasterPackage.FrontierV4.LogicalRepresentationObligationsV4
+#check MasterPackage.FrontierV4.MASTER_FRONTIER_V4_CLOSES_V11
+#check MasterPackage.FrontierV4.REGISTERED_MASTER_FRONTIER_V4_CLOSES_V11
+
+#print axioms MasterPackage.FrontierV4.MASTER_FRONTIER_V4_CLOSES_V11
+#print axioms MasterPackage.FrontierV4.REGISTERED_MASTER_FRONTIER_V4_CLOSES_V11
