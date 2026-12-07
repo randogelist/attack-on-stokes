@@ -1,11 +1,31 @@
 {
   "schema": "sieg-und-heil-frontier-v2",
-  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "classification": "B_TIER_CONDITIONAL_NATIVE_WORK_PASS_NOT_FINAL_CERTIFIED",
   "capstone": "MasterPackage.FrontierV2.MASTER_FRONTIER_V2_CLOSES_V9",
   "one_point": "honest character-wise lift + q=1 principal anchor",
   "challenger_inhabitant_as_input": false,
   "evidence": {
-    "native_work_check": "NOT_RUN",
-    "final_certification": "NONE"
+    "native_work_check": {
+      "state": "FINISHED",
+      "exit_code": 0,
+      "phase": "build",
+      "actual_build": true,
+      "source_commit": "f3b34346e296d0f7d49d26156defa68cd659364a",
+      "scheduler_commit": "e45d75a948ed770ec0a159eab35852988e9582a5",
+      "request_id": "master-current-topdown-f3b34346-e01-r2",
+      "run_id": 47944326405,
+      "job_id": 147065804544,
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAudit:leanArts",
+      "jobs_built": 8762
+    },
+    "dependency_readout": {
+      "sorryAx_observed": false,
+      "conditional_registered_inputs_remain": true,
+      "elementary_identity_layer_research_axiom_free": true
+    },
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
   }
 }
