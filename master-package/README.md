@@ -167,3 +167,31 @@ MasterPackage.REGISTERED_AX_CHALLENGER_THEOREM_PACKAGE
 Its challenger-side WX layer now contains only the zero-line -> Universal RH
 and one-point -> sharp AHVRPNT identifications.  The remaining arithmetic work
 has been moved to the master-to-specialisation sector inputs where it belongs.
+
+
+## Fully theoremic Challenger exits
+
+`MasterPackage.SpectralSpecialisations` uses existing project theorems to
+remove the final Challenger-side work assumptions:
+
+```text
+UniversalCayleyZeroLoss
+  -> UNIVERSAL_RH_PLUS
+     via UNIVERSAL_RH_PLUS_iff_universalCayleyZeroLoss
+
+AHVRPNTATierToSharp.SharpLiftConditions
+  -> AHVRPNT_UNCONDITIONAL
+     via AHVRPNT_SHARP_OF_A_TIER_LIFT_CONDITIONS
+```
+
+Together with the arithmetic exits, the sharpest current source-level front
+door is
+
+```lean
+MasterPackage.REGISTERED_AX_FULL_THEOREMIC_CHALLENGER_PACKAGE
+```
+
+All six Challenger arrows are theoremic in that front door. The remaining WX
+content is exclusively the identification of the AHVR master formulation with
+the six concrete specialisation sectors.  In particular, no Challenger is an
+AX input and no Challenger-side implication is assumed.

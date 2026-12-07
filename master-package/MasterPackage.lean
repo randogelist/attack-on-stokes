@@ -5,6 +5,7 @@ import AttackOnTPC.ArithmeticCore
 import GoldbachConjecture.FiniteCore
 import MasterPackage.Challengers
 import MasterPackage.ArithmeticSpecialisations
+import MasterPackage.SpectralSpecialisations
 
 set_option autoImplicit false
 noncomputable section
@@ -540,6 +541,94 @@ theorem REGISTERED_AX_CHALLENGER_THEOREM_PACKAGE
       ⟨hUniversalRH, hAHVRPNT, hDickson, hHardyLittlewood, hTPC, hGoldbach⟩⟩
 
 #print axioms MasterPackage.REGISTERED_AX_CHALLENGER_THEOREM_PACKAGE
+
+/-!
+## Fully theoremic Challenger exit
+
+All six named Challenger exits are now theoremic.  The only remaining WX layer
+is the master-to-specialisation identification itself.
+-/
+
+abbrev REGISTERED_MASTER_IDENTITY :
+    LanglandsAssembly.ATierGrandRHStructural.IdentityPackage :=
+  REGISTERED_AX_INPUTS.AX_CAYLEY_STRUCTURAL.endpoint
+
+structure FullSectorWorkInputs
+    (U : UniversalCompletedLFamily) (F : Formulations) : Prop where
+  WX_MASTER_TO_ZERO_LINE :
+    F.ahvr →
+      SpectralSpecialisations.ZeroLineSector REGISTERED_MASTER_IDENTITY U
+  WX_MASTER_TO_ONE_POINT :
+    F.ahvr → SpectralSpecialisations.OnePointSector
+  WX_MASTER_TO_AFFINE_HARDY_LITTLEWOOD :
+    F.ahvr → ArithmeticSpecialisations.AffineSector
+  WX_MASTER_TO_AFFINE_TAIL_PRIME_COUNT :
+    F.ahvr → ArithmeticSpecialisations.AffineTailPrimeCountPositiveSector
+  WX_MASTER_TO_TWIN_GP_TAIL :
+    F.ahvr → ArithmeticSpecialisations.TwinGPTailSector
+  WX_MASTER_TO_GOLDBACH_ALL_RANGE_WEIGHTED_POSITIVE :
+    F.ahvr → ArithmeticSpecialisations.GoldbachAllRangeWeightedPositiveSector
+
+/--
+Current sharpest source-level capstone.  AX inputs are exactly the registered
+A-Tierable project endpoints.  Every Challenger follows by a proved
+specialisation exit; no Challenger-side WX argument remains.
+-/
+theorem REGISTERED_AX_FULL_THEOREMIC_CHALLENGER_PACKAGE
+    (U : UniversalCompletedLFamily)
+    (F : Formulations)
+    (A : MasterEquivalenceAtlas F)
+    (Wmaster : MasterCorrelationWorkInput F)
+    (Wsector : FullSectorWorkInputs U F) :
+    MASTER_PACKAGE F ∧ CHALLENGERS U := by
+  have hahvr : F.ahvr :=
+    Wmaster.WX_AX_TO_MASTER_AHVR REGISTERED_AX_INPUTS
+  have hmaster : MASTER_PACKAGE F :=
+    MASTER_PACKAGE_OF_AHVR F A hahvr
+
+  have hzero :
+      SpectralSpecialisations.ZeroLineSector REGISTERED_MASTER_IDENTITY U :=
+    Wsector.WX_MASTER_TO_ZERO_LINE hahvr
+  have hone : SpectralSpecialisations.OnePointSector :=
+    Wsector.WX_MASTER_TO_ONE_POINT hahvr
+
+  have haffineHL : ArithmeticSpecialisations.AffineSector :=
+    Wsector.WX_MASTER_TO_AFFINE_HARDY_LITTLEWOOD hahvr
+  have hfixed : ArithmeticSpecialisations.FixedShiftSector :=
+    ArithmeticSpecialisations.AFFINE_HARDY_LITTLEWOOD_TO_FIXED_SHIFT haffineHL
+
+  have haffineCount :
+      ArithmeticSpecialisations.AffineTailPrimeCountPositiveSector :=
+    Wsector.WX_MASTER_TO_AFFINE_TAIL_PRIME_COUNT hahvr
+  have hDickson : CHALLENGER_DICKSON :=
+    ArithmeticSpecialisations.AFFINE_TAIL_PRIME_COUNT_POSITIVE_TO_DICKSON
+      haffineCount
+
+  have htwinGP : ArithmeticSpecialisations.TwinGPTailSector :=
+    Wsector.WX_MASTER_TO_TWIN_GP_TAIL hahvr
+  have hTPC : CHALLENGER_TWIN_PRIME :=
+    ArithmeticSpecialisations.TWIN_GP_TAIL_TO_TPC htwinGP
+
+  have hgoldPositive :
+      ArithmeticSpecialisations.GoldbachAllRangeWeightedPositiveSector :=
+    Wsector.WX_MASTER_TO_GOLDBACH_ALL_RANGE_WEIGHTED_POSITIVE hahvr
+  have hGoldbach : CHALLENGER_STRONG_GOLDBACH :=
+    ArithmeticSpecialisations.GOLDBACH_ALL_RANGE_WEIGHTED_POSITIVE_TO_STRONG_GOLDBACH
+      hgoldPositive
+
+  have hUniversalRH : CHALLENGER_UNIVERSAL_RH U :=
+    SpectralSpecialisations.ZERO_LINE_TO_UNIVERSAL_RH
+      REGISTERED_MASTER_IDENTITY U hzero
+  have hAHVRPNT : CHALLENGER_AHVRPNT :=
+    SpectralSpecialisations.ONE_POINT_TO_SHARP_AHVRPNT hone
+  have hHardyLittlewood : CHALLENGER_HARDY_LITTLEWOOD :=
+    hfixed
+
+  exact
+    ⟨hmaster,
+      ⟨hUniversalRH, hAHVRPNT, hDickson, hHardyLittlewood, hTPC, hGoldbach⟩⟩
+
+#print axioms MasterPackage.REGISTERED_AX_FULL_THEOREMIC_CHALLENGER_PACKAGE
 
 #print axioms MasterPackage.REGISTERED_AX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
 

@@ -1,9 +1,9 @@
 {
-  "schema": "master-package-first-theorem-v4",
+  "schema": "master-package-first-theorem-v5",
   "classification": "B_TIER_SOFT_A_TIERABLE_CANDIDATE_SOURCE_PREPARED_UNVERIFIED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "prepared_from": "e15352604b0fd57ac179eff5a9bb1113f459a5bf",
+  "prepared_from": "accc0f3d5668e3142bf8ed1c14c238830d464646",
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
     "revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
@@ -84,8 +84,11 @@
     "TWIN_GP_TAIL_TO_TPC",
     "GOLDBACH_ALL_RANGE_WEIGHTED_POSITIVE_TO_STRONG_GOLDBACH"
   ],
-  "remaining_challenger_side_wx": [
-    "WX_ZERO_LINE_TO_UNIVERSAL_RH",
-    "WX_ONE_POINT_TO_AHVRPNT"
-  ]
+  "remaining_challenger_side_wx": [],
+  "full_theoremic_challenger_capstone": "MasterPackage.REGISTERED_AX_FULL_THEOREMIC_CHALLENGER_PACKAGE",
+  "spectral_theoremic_exits": [
+    "SpectralSpecialisations.ZERO_LINE_TO_UNIVERSAL_RH",
+    "SpectralSpecialisations.ONE_POINT_TO_SHARP_AHVRPNT"
+  ],
+  "remaining_wx_scope": "master-to-specialisation identification only, plus AX-to-master correlation completion"
 }
