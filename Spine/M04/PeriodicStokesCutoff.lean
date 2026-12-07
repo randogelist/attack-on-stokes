@@ -1,7 +1,6 @@
 import Spine.M06.ScalarDecay
 import ModifiedNSE.FourierLattice
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Tactic.Ring
 
 /-! Forced Stokes coefficients on a finite periodic cutoff. -/
 
@@ -33,6 +32,24 @@ theorem gghStokesMode_of_continuous (ν l a : ℝ) (f : ℝ → ℝ)
   · intro t
     exact (hg.integral_hasStrictDerivAt 0 t).hasDerivAt
 
+/-- Cross term in the forced-mode energy identity, by square expansion and cancellation. -/
+private theorem stokes_cross_sq (a b : ℝ) :
+    a ^ 2 - (a - b) ^ 2 - b ^ 2 = (a - b) * b + b * (a - b) := by
+  have ha : a = (a - b) + b := (sub_add_cancel a b).symm
+  have hsq : a ^ 2 = (a - b) ^ 2 + ((a - b) * b + b * (a - b)) + b ^ 2 := by
+    calc
+      a ^ 2 = ((a - b) + b) ^ 2 := congrArg (fun x : ℝ => x ^ 2) ha
+      _ = (a - b) ^ 2 + 2 * (a - b) * b + b ^ 2 := add_sq _ _
+      _ = _ := by rw [two_mul, add_mul, mul_comm b (a - b)]
+  rw [hsq]
+  simp only [sub_eq_add_neg]
+  calc
+    _ = ((a - b) * b + b * (a - b)) +
+        ((a - b) ^ 2 + -((a - b) ^ 2) + (b ^ 2 + -(b ^ 2))) := by
+      simp only [sub_eq_add_neg]
+      ac_rfl
+    _ = _ := by simp
+
 /-- The finite homogeneous energy balance at any terminal time. For a positive
 eigenvalue l, choosing w = l^(s-1) gives the order-s energy, and no constant
 depends on the number of terms in I. -/
@@ -57,7 +74,9 @@ theorem gghFiniteStokes_homogeneous_balance {ι : Type*}
         (ν * w i * l i) *
             ((f i t - ν * l i * y i t) * y i t + y i t * (f i t - ν * l i * y i t)) =
           w i * ((f i t)^2 - (f i t - ν * l i * y i t)^2 - (ν * l i * y i t)^2) := by
-      ring
+      rw [stokes_cross_sq]
+      simp only [mul_add]
+      ac_rfl
     rw [hcross] at h
     simpa only [Pi.mul_apply, pow_two] using h
   have hcont : Continuous (fun t => ∑ i ∈ I, w i *

@@ -3,8 +3,6 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Topology.MetricSpace.Cauchy
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
 
 /-! Scalar comparison and finite-length completion. These are abstract
 Hilbert/metric tools; they do not assert native NSE a priori bounds. -/
@@ -66,9 +64,22 @@ theorem exponentialSpeed_tail (U : ℝ → X) (K α : ℝ)
     have he : HasDerivAt (fun q : ℝ => Real.exp (-α * q))
         (Real.exp (-α * t) * (-α)) t := by
       simpa using ((hasDerivAt_id t).const_mul (-α)).exp
-    convert (he.const_sub (Real.exp (-α * a))).const_mul (K / (2 * α))
-      using 1 <;> try rfl
-    field_simp [ne_of_gt hα]
+    have hcoef : K / (2 * α) * α = K / 2 := by
+      simp only [div_eq_mul_inv, mul_inv_rev]
+      calc
+        K * (α⁻¹ * (2 : ℝ)⁻¹) * α =
+            (K * (2 : ℝ)⁻¹) * (α⁻¹ * α) := by ac_rfl
+        _ = K * (2 : ℝ)⁻¹ := by rw [inv_mul_cancel₀ (ne_of_gt hα), mul_one]
+    have hderiv : K / (2 * α) * (-(Real.exp (-α * t) * (-α))) =
+        K / 2 * Real.exp (-α * t) := by
+      rw [mul_neg, neg_neg]
+      calc
+        K / (2 * α) * (Real.exp (-α * t) * α) =
+            (K / (2 * α) * α) * Real.exp (-α * t) := by ac_rfl
+        _ = K / 2 * Real.exp (-α * t) := by rw [hcoef]
+    have hraw := (he.const_sub (Real.exp (-α * a))).const_mul (K / (2 * α))
+    rw [hderiv] at hraw
+    exact hraw
   have hdiff : ∀ t ∈ Icc a b,
       ContinuousWithinAt (fun q => U q - U a) (Icc a b) t := by
     intro t ht

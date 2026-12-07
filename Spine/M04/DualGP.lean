@@ -1,6 +1,4 @@
 import GGH
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 /-! E04.07 / B05. Direct variational route; no inverse or spectral API assumed.
 B-Tier proof source. Native E-backed work check pending. -/
@@ -17,8 +15,11 @@ theorem nonneg_le_of_sq_le_real {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (h : a ^ 2 ≤ b ^ 2) : a ≤ b := by
   apply le_of_not_gt
   intro hlt
-  have hp := mul_pos (sub_pos.mpr hlt) (show 0 < a + b by linarith)
-  nlinarith only [h, hp]
+  have hap : 0 < a := lt_of_le_of_lt hb hlt
+  have hs : b * b < a * a :=
+    (mul_le_mul_of_nonneg_left hlt.le hb).trans_lt
+      (mul_lt_mul_of_pos_right hlt hap)
+  exact (not_lt_of_ge h) (by simpa only [pow_two] using hs)
 
 /-- The residual coercive mass for the exact resolvent equation. -/
 theorem normalEquation_mass (L : X →L[ℝ] Y) (r z : Y)
@@ -38,11 +39,39 @@ theorem normalEquation_halfBound (L : X →L[ℝ] Y) (r z : Y)
   rw [hz, hc] at ha
   have hs := norm_sub_sq_real (L (L.adjoint z)) z
   rw [hc] at hs
+  have hsum : 2 * ‖L.adjoint z‖ ^ 2 ≤ ‖L (L.adjoint z)‖ ^ 2 + ‖z‖ ^ 2 := by
+    have hn := sq_nonneg ‖L (L.adjoint z) - z‖
+    rw [hs] at hn
+    apply sub_nonneg.mp
+    calc
+      0 ≤ ‖L (L.adjoint z)‖ ^ 2 - 2 * ‖L.adjoint z‖ ^ 2 + ‖z‖ ^ 2 := hn
+      _ = (‖L (L.adjoint z)‖ ^ 2 + ‖z‖ ^ 2) - 2 * ‖L.adjoint z‖ ^ 2 := by
+        simp only [sub_eq_add_neg]
+        ac_rfl
   have hsq : (2 * ‖L.adjoint z‖) ^ 2 ≤ ‖r‖ ^ 2 := by
-    nlinarith only [ha, hs, sq_nonneg ‖L (L.adjoint z) - z‖]
+    calc
+      (2 * ‖L.adjoint z‖) ^ 2 = (2 : ℝ) ^ 2 * ‖L.adjoint z‖ ^ 2 := mul_pow _ _ _
+      _ = (2 + 2) * ‖L.adjoint z‖ ^ 2 := by rw [pow_two (2 : ℝ), two_mul (2 : ℝ)]
+      _ = 2 * ‖L.adjoint z‖ ^ 2 + 2 * ‖L.adjoint z‖ ^ 2 := add_mul _ _ _
+      _ ≤ (‖L (L.adjoint z)‖ ^ 2 + ‖z‖ ^ 2) + 2 * ‖L.adjoint z‖ ^ 2 :=
+        add_le_add_right hsum _
+      _ = ‖r‖ ^ 2 := by rw [ha]; ac_rfl
   have h := nonneg_le_of_sq_le_real
     (mul_nonneg (Nat.cast_nonneg 2) (norm_nonneg (L.adjoint z))) (norm_nonneg _) hsq
-  linarith
+  have htwo : (0 : ℝ) < 2 := Nat.cast_pos.mpr (by decide : 0 < (2 : Nat))
+  apply (le_div_iff₀ htwo).2
+  calc
+    ‖L.adjoint z‖ * 2 = 2 * ‖L.adjoint z‖ := mul_comm _ _
+    _ ≤ ‖r‖ := h
+
+/-- The additive cancellation used in the normal-equation square completion. -/
+private theorem completion_scalar (a p z e f c : ℝ) :
+    a + 2 * p + z - (z - 2 * c + f) - (p + 2 * c + e) + e + f = a + p := by
+  simp only [sub_eq_add_neg, neg_add_rev, neg_neg, two_mul]
+  calc
+    _ = (a + p) + ((p + -p) + (z + -z) + (c + -c) + (c + -c) +
+        (e + -e) + (f + -f)) := by ac_rfl
+    _ = a + p := by simp
 
 /-- Exact completion of the regularized square, without a closed-range assumption.
     In particular every actual finite correction is a lower certificate for
@@ -78,14 +107,19 @@ theorem packetScore_completion (L : X →L[ℝ] Y) (r z : Y) (h : X)
     normalEquation_mass L r z hz
   unfold packetScore
   rw [hr, norm_sub_sq_real, hh, norm_add_sq_real, hc, hrr, hmass]
-  ring
+  exact completion_scalar _ _ _ _ _ _
 
 theorem packetScore_le_normalMass (L : X →L[ℝ] Y) (r z : Y) (h : X)
     (hz : L (L.adjoint z) + z = r) :
     packetScore L r h ≤ ⟪r, L (L.adjoint z)⟫_ℝ := by
   have he := packetScore_completion L r z h hz
-  linarith only [he, sq_nonneg ‖h - L.adjoint z‖,
-    sq_nonneg ‖L (h - L.adjoint z)‖]
+  calc
+    packetScore L r h = packetScore L r h + 0 := (add_zero _).symm
+    _ ≤ packetScore L r h + (‖h - L.adjoint z‖ ^ 2 + ‖L (h - L.adjoint z)‖ ^ 2) :=
+      add_le_add_left (add_nonneg (sq_nonneg _) (sq_nonneg _)) _
+    _ = packetScore L r h + ‖h - L.adjoint z‖ ^ 2 + ‖L (h - L.adjoint z)‖ ^ 2 :=
+      (add_assoc _ _ _).symm
+    _ = ⟪r, L (L.adjoint z)⟫_ℝ := he
 
 theorem packetScore_optimum (L : X →L[ℝ] Y) (r z : Y)
     (hz : L (L.adjoint z) + z = r) :
