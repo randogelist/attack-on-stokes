@@ -11,6 +11,8 @@ namespace AttackOnCollatz
 The definitions here are independent of the legacy AHVR aggregate modules.  A
 raw certificate contains only a smaller-prime candidate and two shortcut
 iterate counts.  Its Boolean checker verifies the exact coalescence statement.
+The internal checker uses the executable root `Prime` predicate; public descent
+statements retain `Nat.Prime` and cross the standard equivalence explicitly.
 -/
 
 structure FrontierARawPrimeCoalescenceCert27 where
@@ -21,7 +23,7 @@ structure FrontierARawPrimeCoalescenceCert27 where
 
 def FrontierAValidPrimeCoalescenceCert27
     (p : ℕ) (cert : FrontierARawPrimeCoalescenceCert27) : Prop :=
-  Nat.Prime cert.q ∧ cert.q < p ∧
+  _root_.Prime cert.q ∧ cert.q < p ∧
     iterate cert.leftSteps p = iterate cert.rightSteps cert.q
 
 def FrontierACheckPrimeCoalescenceCert27
@@ -71,7 +73,7 @@ theorem exists_checkedFrontierARawPrimeCoalescenceCert27
   obtain ⟨q, hqPrime, hqLt, r, s, hMeet⟩ := hDescent p hp hpgt
   refine ⟨{ q := q, leftSteps := r, rightSteps := s }, ?_⟩
   apply (frontierACheckPrimeCoalescenceCert27_eq_true_iff p _).2
-  exact ⟨hqPrime, hqLt, hMeet⟩
+  exact ⟨hqPrime.prime, hqLt, hMeet⟩
 
 /-- Every finite prime cutoff admits one Boolean-accepted raw batch.  This is a
 formal closure theorem; it does not provide a separately evaluated concrete
