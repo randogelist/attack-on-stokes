@@ -1,0 +1,7 @@
+name = "AttackOnHardyLittlewood"
+version = "0.1.0"
+defaultTargets = ["AttackOnHardyLittlewood"]
+fixedToolchain = true
+
+[[lean_lib]]
+name = "AttackOnHardyLittlewood"
