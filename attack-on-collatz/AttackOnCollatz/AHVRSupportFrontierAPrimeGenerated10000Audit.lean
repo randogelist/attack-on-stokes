@@ -1,0 +1,8 @@
+import AttackOnCollatz.AHVRSupportFrontierAPrimeGenerated10000
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.frontierAGeneratedPrimeCoalescenceBatch10000_check
+#print axioms AttackOnCollatz.frontierAGeneratedPrimeCoalescenceBatch10000_valid
+#print axioms AttackOnCollatz.frontierA_all_primes_le_10000_reach_one
+#print axioms AttackOnCollatz.FRONTIER_A_PRIME_CUTOFF_10000_CERTIFIED
