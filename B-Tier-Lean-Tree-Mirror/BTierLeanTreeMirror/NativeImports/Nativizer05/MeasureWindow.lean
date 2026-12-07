@@ -18,7 +18,7 @@ import Mathlib.MeasureTheory.Measure.MeasureSpace
 import BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation
 
 open Set Filter Function MeasureTheory Measure ENNReal
-open scoped ENNReal BigOperators
+open scoped ENNReal BigOperators Topology
 
 set_option autoImplicit false
 
@@ -57,6 +57,15 @@ theorem measure_iUnion_monotone_nat {s : Nat → Set α}
     μ (⋃ n, s n) = ⨆ n, μ (s n) :=
   measure_iUnion_directed_nat
     (fun i j => ⟨max i j, hs (le_max_left i j), hs (le_max_right i j)⟩)
+
+/-- Convergence of monotone Nat-indexed masses using the local union
+identity and local monotone-supremum convergence. No measurable-set
+hypothesis is added. -/
+theorem tendsto_measure_iUnion_nat {s : Nat → Set α} (hs : Monotone s) :
+    Tendsto (fun n => μ (s n)) atTop (𝓝 (μ (⋃ n, s n))) := by
+  rw [measure_iUnion_monotone_nat hs]
+  exact Nativizer02.LimitCore.tendsto_atTop_iSup
+    (fun _ _ h => Nativizer02.MeasureFoundation.measure_mono (hs h))
 
 /-- Nat specialization of the pinned Directed.measure_iInter proof,
 using the local union proof. -/
