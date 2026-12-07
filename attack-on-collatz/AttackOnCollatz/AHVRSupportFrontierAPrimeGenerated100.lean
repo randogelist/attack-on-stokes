@@ -26,8 +26,9 @@ theorem frontierAGeneratedPrimeCoalescenceBatch100_check :
 
 theorem frontierAGeneratedPrimeCoalescenceBatch100_valid :
     frontierAGeneratedPrimeCoalescenceBatch100.Valid :=
-  FrontierARawPrimeCoalescenceBatch27.check_eq_true_iff.mp
-    frontierAGeneratedPrimeCoalescenceBatch100_check
+  (FrontierARawPrimeCoalescenceBatch27.check_eq_true_iff
+    frontierAGeneratedPrimeCoalescenceBatch100).1
+      frontierAGeneratedPrimeCoalescenceBatch100_check
 
 /-- Every prime at most 100 reaches one, with all non-base cases extracted from
 the accepted generated batch. -/
