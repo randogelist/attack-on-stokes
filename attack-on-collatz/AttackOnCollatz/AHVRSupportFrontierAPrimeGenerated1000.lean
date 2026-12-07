@@ -40,4 +40,30 @@ theorem frontierAGeneratedPrimeCoalescenceBatch1000_valid :
   FrontierARawPrimeCoalescenceBatch27.check_eq_true_iff.mp
     frontierAGeneratedPrimeCoalescenceBatch1000_check
 
+/-- Every prime strictly above two and at most 1000 reaches `2` at the
+checker-supplied bounded-search time. -/
+theorem frontierAPrime_le_1000_reaches_two
+    {p : ℕ} (hp : Nat.Prime p) (hpgt : 2 < p) (hpLe : p ≤ 1000) :
+    ∃ t : ℕ, iterate t p = 2 := by
+  have hmem : p ∈ frontierAPrimeCoalescenceInputs27 1000 := by
+    apply Finset.mem_filter.mpr
+    constructor
+    · apply Finset.mem_filter.mpr
+      exact ⟨Finset.mem_Icc.mpr ⟨Nat.zero_le p, hpLe⟩, hp⟩
+    · exact hpgt
+  let i : ↥(frontierAPrimeCoalescenceInputs27 1000) := ⟨p, hmem⟩
+  have hValid := frontierAGeneratedPrimeCoalescenceBatch1000_valid i
+  refine ⟨frontierAStepsToTwoFuel27 1000 p, ?_⟩
+  simpa [frontierAGeneratedPrimeCoalescenceBatch1000, i, iterate] using
+    hValid.2.2
+
+/-- Every prime strictly above two and at most 1000 reaches `1`. -/
+theorem frontierAPrime_le_1000_reaches_one
+    {p : ℕ} (hp : Nat.Prime p) (hpgt : 2 < p) (hpLe : p ≤ 1000) :
+    ReachesOne p := by
+  obtain ⟨t, ht⟩ := frontierAPrime_le_1000_reaches_two hp hpgt hpLe
+  refine ⟨t + 1, ?_⟩
+  rw [iterate_add_constructive27, ht]
+  norm_num [iterate, step]
+
 end AttackOnCollatz
