@@ -11,7 +11,7 @@ namespace AttackOnCollatz
 This entrypoint keeps the structurally merged modulo-27 witness, the explicit
 predecessor-density premise, the clean Collatz receiver, the minimal prime
 coalescence interface, the exact prime-support characterization, and the finite
-Boolean checker family in one import tree.  Concrete cutoff computations are
+Boolean checker family in one import tree. Concrete cutoff computations are
 kept in separate modules so they cannot be confused with the conditional
 global closure.
 -/
@@ -39,13 +39,13 @@ theorem primeSupport
 theorem primeCoalescenceDescent
     (P : FrontierAExecutableClosurePackage27) :
     FrontierAPrimeCoalescenceDescent27 :=
-  FRONTIER_A_PRIME_SUPPORT_IFF_COALESCENCE_DESCENT.mp P.primeSupport
+  Iff.mp FRONTIER_A_PRIME_SUPPORT_IFF_COALESCENCE_DESCENT P.primeSupport
 
 /-- Formal all-cutoff finite-witness closure carried by the package. -/
 theorem checkedPrimeBatchFamily
     (P : FrontierAExecutableClosurePackage27) :
     FrontierACheckedPrimeCoalescenceBatchFamily27 :=
-  FRONTIER_A_PRIME_SUPPORT_IFF_CHECKED_BATCH_FAMILY.mp P.primeSupport
+  Iff.mp FRONTIER_A_PRIME_SUPPORT_IFF_CHECKED_BATCH_FAMILY P.primeSupport
 
 /-- The package simultaneously carries the global conclusion and the exact
 all-cutoff finite prime certificate family. -/
