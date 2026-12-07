@@ -4,6 +4,7 @@ import LanglandsAssembly.UniversalGrandRHBridge
 import AttackOnTPC.ArithmeticCore
 import GoldbachConjecture.FiniteCore
 import MasterPackage.Challengers
+import MasterPackage.ArithmeticSpecialisations
 
 set_option autoImplicit false
 noncomputable section
@@ -346,6 +347,104 @@ theorem REGISTERED_AX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
     MASTER_PACKAGE F ∧ CHALLENGERS U :=
   MASTER_PACKAGE_DEFEATS_CHALLENGERS
     U F S A Wmaster Wspec Wchallenger REGISTERED_AX_INPUTS
+
+/-!
+## Reduced literal-arithmetic capstone
+
+The generic first theorem above intentionally permits arbitrary specialisation
+slots.  The reduced capstone below uses the literal arithmetic sectors from
+`MasterPackage.ArithmeticSpecialisations`.  Three former sector bridges are
+now theorems:
+
+* affine Hardy--Littlewood -> fixed-shift Hardy--Littlewood;
+* fixed shifts -> all fixed even prime-pair laws -> twin-pair law;
+* Goldbach reflection margin -> eventual Strong Goldbach.
+
+Only the remaining genuinely open bridges stay `WX_*`.
+-/
+
+structure ReducedSpecialisationWorkInputs
+    (F : Formulations) (S : Specialisations) : Prop where
+  WX_MASTER_TO_ZERO_LINE :
+    F.ahvr → S.zeroLine
+  WX_MASTER_TO_ONE_POINT :
+    F.ahvr → S.onePoint
+  WX_MASTER_TO_AFFINE_HARDY_LITTLEWOOD :
+    F.ahvr → ArithmeticSpecialisations.AffineSector
+  WX_MASTER_TO_GOLDBACH_REFLECTION :
+    F.ahvr → ArithmeticSpecialisations.GoldbachReflectionSector
+
+structure ReducedChallengerWorkInputs
+    (U : UniversalCompletedLFamily) (S : Specialisations) : Prop where
+  WX_ZERO_LINE_TO_UNIVERSAL_RH :
+    S.zeroLine → CHALLENGER_UNIVERSAL_RH U
+  WX_ONE_POINT_TO_AHVRPNT :
+    S.onePoint → CHALLENGER_AHVRPNT
+  WX_AFFINE_HARDY_LITTLEWOOD_TO_DICKSON :
+    ArithmeticSpecialisations.AffineSector → CHALLENGER_DICKSON
+  WX_TWIN_WEIGHTED_TO_TPC :
+    ArithmeticSpecialisations.TwinPairSector → CHALLENGER_TWIN_PRIME
+  WX_EVENTUAL_TO_STRONG_GOLDBACH :
+    GoldbachConjecture.QuarterScaleArithmetic.EventualStrongGoldbach →
+      CHALLENGER_STRONG_GOLDBACH
+
+/--
+Reduced front door using the registered AX layer and literal arithmetic
+specialisations.  Hardy--Littlewood and the intermediate pair/reflection
+reductions no longer occur as work axioms.
+-/
+theorem REGISTERED_AX_REDUCED_MASTER_PACKAGE_DEFEATS_CHALLENGERS
+    (U : UniversalCompletedLFamily)
+    (F : Formulations) (S : Specialisations)
+    (A : MasterEquivalenceAtlas F)
+    (Wmaster : MasterCorrelationWorkInput F)
+    (Wspec : ReducedSpecialisationWorkInputs F S)
+    (Wchallenger : ReducedChallengerWorkInputs U S) :
+    MASTER_PACKAGE F ∧ CHALLENGERS U := by
+  have hahvr : F.ahvr :=
+    Wmaster.WX_AX_TO_MASTER_AHVR REGISTERED_AX_INPUTS
+  have hmaster : MASTER_PACKAGE F :=
+    MASTER_PACKAGE_OF_AHVR F A hahvr
+
+  have hzero : S.zeroLine :=
+    Wspec.WX_MASTER_TO_ZERO_LINE hahvr
+  have hone : S.onePoint :=
+    Wspec.WX_MASTER_TO_ONE_POINT hahvr
+
+  have haffine : ArithmeticSpecialisations.AffineSector :=
+    Wspec.WX_MASTER_TO_AFFINE_HARDY_LITTLEWOOD hahvr
+  have hfixed : ArithmeticSpecialisations.FixedShiftSector :=
+    ArithmeticSpecialisations.AFFINE_HARDY_LITTLEWOOD_TO_FIXED_SHIFT haffine
+  have hpairs : ArithmeticSpecialisations.PrimePairSector :=
+    ArithmeticSpecialisations.FIXED_SHIFT_TO_PRIME_PAIR_SECTOR hfixed
+  have htwin : ArithmeticSpecialisations.TwinPairSector :=
+    ArithmeticSpecialisations.PRIME_PAIR_SECTOR_TO_TWIN_PAIR hpairs
+
+  have hreflection : ArithmeticSpecialisations.GoldbachReflectionSector :=
+    Wspec.WX_MASTER_TO_GOLDBACH_REFLECTION hahvr
+  have heventual :
+      GoldbachConjecture.QuarterScaleArithmetic.EventualStrongGoldbach :=
+    ArithmeticSpecialisations.GOLDBACH_REFLECTION_TO_EVENTUAL_STRONG_GOLDBACH
+      hreflection
+
+  have hUniversalRH : CHALLENGER_UNIVERSAL_RH U :=
+    Wchallenger.WX_ZERO_LINE_TO_UNIVERSAL_RH hzero
+  have hAHVRPNT : CHALLENGER_AHVRPNT :=
+    Wchallenger.WX_ONE_POINT_TO_AHVRPNT hone
+  have hDickson : CHALLENGER_DICKSON :=
+    Wchallenger.WX_AFFINE_HARDY_LITTLEWOOD_TO_DICKSON haffine
+  have hHardyLittlewood : CHALLENGER_HARDY_LITTLEWOOD :=
+    hfixed
+  have hTPC : CHALLENGER_TWIN_PRIME :=
+    Wchallenger.WX_TWIN_WEIGHTED_TO_TPC htwin
+  have hGoldbach : CHALLENGER_STRONG_GOLDBACH :=
+    Wchallenger.WX_EVENTUAL_TO_STRONG_GOLDBACH heventual
+
+  exact
+    ⟨hmaster,
+      ⟨hUniversalRH, hAHVRPNT, hDickson, hHardyLittlewood, hTPC, hGoldbach⟩⟩
+
+#print axioms MasterPackage.REGISTERED_AX_REDUCED_MASTER_PACKAGE_DEFEATS_CHALLENGERS
 
 #print axioms MasterPackage.REGISTERED_AX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
 

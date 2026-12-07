@@ -102,3 +102,36 @@ five-formulation `MASTER_PACKAGE` and the six-challenger bundle.
 This is a soft conditional theorem architecture. It does **not** assert any of
 the WX providers, any challenger, final certification, database admission, or
 published theorem binary.
+
+
+## Reduced literal-arithmetic capstone
+
+`MasterPackage.ArithmeticSpecialisations` now proves three internal reductions
+rather than leaving them in the WX layer:
+
+```text
+AffineHardyLittlewood
+  -> FixedShiftHardyLittlewood
+  -> all fixed even pair laws
+  -> twin-pair weighted law
+
+GoldbachReflectionSector
+  -> EventualStrongGoldbach
+```
+
+The second front door is
+
+```lean
+MasterPackage.REGISTERED_AX_REDUCED_MASTER_PACKAGE_DEFEATS_CHALLENGERS
+```
+
+Its unresolved challenger bridges are narrowed to:
+
+- zero-line sector -> Universal RH;
+- one-point sector -> sharp AHVRPNT;
+- quantitative affine Hardy--Littlewood -> qualitative Dickson;
+- weighted twin-pair law -> literal TPC;
+- eventual Strong Goldbach -> all-range Strong Goldbach.
+
+The affine-to-fixed-shift, fixed-shift-to-pair, pair-to-twin, and
+Goldbach-reflection-to-eventual steps are no longer WX assumptions.

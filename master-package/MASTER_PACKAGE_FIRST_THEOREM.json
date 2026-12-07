@@ -1,9 +1,9 @@
 {
-  "schema": "master-package-first-theorem-v2",
+  "schema": "master-package-first-theorem-v3",
   "classification": "B_TIER_SOFT_A_TIERABLE_CANDIDATE_SOURCE_PREPARED_UNVERIFIED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "prepared_from": "9ba8ef776cd7bc0ebea5fb763252032b0741cc10",
+  "prepared_from": "b8ee62878e89bd3741088c110b9ce7926cbc0b98",
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
     "revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
@@ -62,5 +62,19 @@
     "published_binary": "NONE",
     "challenger_proved_unconditionally": false
   },
-  "internal_quantitative_affine_sector": "MasterPackage.ChallengerDefinitions.FiniteAffineSystem.AffineHardyLittlewoodConjecture"
+  "internal_quantitative_affine_sector": "MasterPackage.ChallengerDefinitions.FiniteAffineSystem.AffineHardyLittlewoodConjecture",
+  "reduced_capstone": "MasterPackage.REGISTERED_AX_REDUCED_MASTER_PACKAGE_DEFEATS_CHALLENGERS",
+  "proved_specialisation_reductions": [
+    "AFFINE_HARDY_LITTLEWOOD_TO_FIXED_SHIFT",
+    "FIXED_SHIFT_TO_PRIME_PAIR_SECTOR",
+    "PRIME_PAIR_SECTOR_TO_TWIN_PAIR",
+    "GOLDBACH_REFLECTION_TO_EVENTUAL_STRONG_GOLDBACH"
+  ],
+  "reduced_wx_challenger_bridges": [
+    "WX_ZERO_LINE_TO_UNIVERSAL_RH",
+    "WX_ONE_POINT_TO_AHVRPNT",
+    "WX_AFFINE_HARDY_LITTLEWOOD_TO_DICKSON",
+    "WX_TWIN_WEIGHTED_TO_TPC",
+    "WX_EVENTUAL_TO_STRONG_GOLDBACH"
+  ]
 }
