@@ -9,7 +9,7 @@ namespace AttackOnCollatz
 # Monotone generated prime-check defect
 
 At cutoff `X` the defect is zero exactly when some finite fuel makes the fixed-2
-generated batch pass.  Downward closure of successful batches makes this defect
+generated batch pass. Downward closure of successful batches makes this defect
 monotone nondecreasing: once a cutoff fails, every larger cutoff fails.
 -/
 
@@ -149,15 +149,13 @@ theorem FRONTIER_A_PRIME_SUPPORT_IFF_COFINAL_ZERO_GENERATED_DEFECT_27 :
   FRONTIER_A_PRIME_SUPPORT_IFF_COFINAL_GENERATED_BATCH_CHECKS_27.trans
     COFINAL_ZERO_GENERATED_PRIME_BATCH_DEFECT_IFF_CHECKS_27.symm
 
-/-- Under the explicit AHVRPNT/Mazur inputs, full published Collatz is exactly
-cofinal zero generated-check defect. -/
-theorem AHVRPNT_MAZUR_PUBLISHED_COLLATZ_IFF_COFINAL_ZERO_GENERATED_DEFECT_27
-    (hMazur : MazurPublishedOrdinaryDensity)
-    (hVariance : FixedWindowVarianceRate) :
-    PublishedOrdinaryCollatz ↔
-      CofinalZeroGeneratedPrimeBatchDefect27 :=
-  (AHVRPNT_MAZUR_PUBLISHED_COLLATZ_IFF_COFINAL_GENERATED_BATCH_CHECKS_27
-    hMazur hVariance).trans
+/-- The explicit AHVRPNT/Mazur receiver identifies full Collatz with cofinal
+zero generated-check defect. -/
+theorem AHVRPNT_MAZUR_RECEIVER_COLLATZ_IFF_COFINAL_ZERO_GENERATED_DEFECT_27
+    (hReceiver : AHVRPNTMazurPrimeSupportReceiver27) :
+    CollatzConjecture ↔ CofinalZeroGeneratedPrimeBatchDefect27 :=
+  (AHVRPNT_MAZUR_RECEIVER_COLLATZ_IFF_COFINAL_GENERATED_CHECKS_27
+    hReceiver).trans
       COFINAL_ZERO_GENERATED_PRIME_BATCH_DEFECT_IFF_CHECKS_27.symm
 
 end AttackOnCollatz
