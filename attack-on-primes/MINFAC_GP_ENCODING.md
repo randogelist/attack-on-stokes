@@ -1,7 +1,7 @@
 # ANALYTIC MINFAC GP ENCODING
 
 Branch: `main`  
-Target: B-Tier analytical identity  
+Target: B-Tier analytical identity with prepared Lean closure  
 Package: `attack-on-primes`  
 Provider observation: `randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78`
 
@@ -137,7 +137,14 @@ e^{2s\operatorname{minFac}(N)}V_N(s)=1.
 }
 \]
 
-This is the normalized-variance form of the analytical encoding.
+The Lean source proves this by writing the normalized variance as the finite
+sum
+
+\[
+\sum_{q\in\Sigma_N}e^{-2s(q-m)}
+\]
+
+and proving termwise convergence to the indicator of the unique ground state.
 
 ## 4. Free-energy recovery of `minFac`
 
@@ -149,38 +156,40 @@ F_N(s)
 \qquad s>0.
 \]
 
-Using the ground-state factorization,
+Using the normalized variance
+
+\[
+\widetilde V_N(s)=e^{2sm}V_N(s),
+\]
+
+one has the exact identity
 
 \[
 F_N(s)
 =
 m-
-\frac{1}{2s}\log\bigl(1+R_N(s)\bigr).
+\frac{\log \widetilde V_N(s)}{2s},
+\qquad s\ne0.
 \]
 
-Since `0\le R_N(s)\le D_N-1`,
+The source proves
 
 \[
-0\le \log(1+R_N(s))\le\log D_N.
+\widetilde V_N(s)\longrightarrow1,
+\qquad
+\log\widetilde V_N(s)\longrightarrow0,
+\qquad
+\frac{\log\widetilde V_N(s)}{2s}\longrightarrow0.
 \]
 
-Hence the explicit two-sided estimate
-
-\[
-\boxed{
-m-rac{\log D_N}{2s}
-\le F_N(s)\le m.}
-\]
-
-Letting `s\to\infty` yields the primary identity
+Consequently,
 
 \[
 \boxed{
 \operatorname{minFac}(N)
 =
 -\lim_{s\to\infty}
-\frac{1}{2s}
-\log K_N(s,s).
+\frac{1}{2s}\log K_N(s,s).
 }
 \]
 
@@ -202,29 +211,36 @@ e^{-2sq}
 This is a finite-spectrum Laplace principle: `minFac` is the ground-state
 energy selected by the low-temperature limit.
 
-## 5. Exact finite-parameter rounding
+## 5. Quantitative B-Tier estimate and finite-parameter rounding
 
-The limit can be strengthened to an exact rounded identity. Since
-`D_N\le N`,
+The sharper B-Tier factorization gives
 
 \[
-m-\frac{\log N}{2s}
+0\le R_N(s)\le(D_N-1)e^{-2s}
+\]
+
+and hence
+
+\[
+\boxed{
+m-rac{\log D_N}{2s}
+\le F_N(s)\le m.}
+\]
+
+Since `D_N\le N`,
+
+\[
+m-rac{\log N}{2s}
 \le F_N(s)\le m.
 \]
 
-For every
+For every `s>\log N`, this implies
 
 \[
-s>\log N,
+m-\frac12<F_N(s)\le m,
 \]
 
-we have
-
-\[
-m-\frac12<F_N(s)\le m.
-\]
-
-Because `m` is an integer,
+so the integer is exactly recovered by rounding:
 
 \[
 \boxed{
@@ -236,9 +252,8 @@ Because `m` is an integer,
 \qquad s>\log N.}
 \]
 
-This is an exact analytical representation at finite `s`, not merely an
-asymptotic slogan. It does not by itself make evaluation efficient: the
-partition function still contains the arithmetic divisor spectrum.
+The limit closure is represented in Lean source. The explicit cardinality
+bound and ceiling identity remain separate quantitative strengthening targets.
 
 ## 6. Logarithmic-slope form
 
@@ -277,6 +292,9 @@ Thus the same integer is recovered in three analytical coordinates:
 \text{logarithmic-slope limit}.}
 \]
 
+The logarithmic-slope identity is the next independent formal layer; it is not
+silently folded into the free-energy theorem.
+
 ## 7. Lean source map
 
 Source: [`MinFacGP.lean`](MinFacGP.lean)
@@ -288,7 +306,7 @@ Generic arithmetic layer:
 - `MinFacGP.IsGroundState`
 - `MinFacGP.MINFAC_EQ_IFF_DIVISOR_GP_GROUND_STATE`
 
-Analytical layer:
+Gram and partition-function layer:
 
 - `MinFacGP.Analytic.feature`
 - `MinFacGP.Analytic.kernel`
@@ -298,20 +316,37 @@ Analytical layer:
 - `MinFacGP.Analytic.variance_eq_sum_sq`
 - `MinFacGP.Analytic.variance_nonneg`
 - `MinFacGP.Analytic.variance_eq_laplace`
-- `MinFacGP.Analytic.freeEnergy`
-- `MinFacGP.Analytic.normalizedVariance`
+- `MinFacGP.Analytic.variance_pos`
+
+Normalized spectral layer:
+
+- `MinFacGP.Analytic.normalizedTerm`
+- `MinFacGP.Analytic.normalizedVariance_eq_sum`
+- `MinFacGP.Analytic.normalizedVariance_pos`
+- `MinFacGP.Analytic.tendsto_normalizedTerm`
+- `MinFacGP.Analytic.normalizedVariance_tendsto_one`
+
+Free-energy layer:
+
+- `MinFacGP.Analytic.log_normalizedVariance_div_tendsto_zero`
+- `MinFacGP.Analytic.freeEnergy_eq_groundState_sub_log_normalized`
+- `MinFacGP.Analytic.freeEnergy_tendsto_minFac`
 - `MinFacGP.Analytic.FreeEnergyRecoversMinFac`
 - `MinFacGP.Analytic.NormalizedVarianceRecoversMinFac`
 - `MinFacGP.Analytic.AnalyticMinFacEncoding`
+- `MinFacGP.Analytic.ANALYTIC_MINFAC_ENCODING`
+
+The capstone has the universal interface
+
+```lean
+MinFacGP.Analytic.ANALYTIC_MINFAC_ENCODING
+    {N : ℕ} (hN : 1 < N) :
+    MinFacGP.Analytic.AnalyticMinFacEncoding N
+```
 
 Static audit surface: [`MinFacGPWorkCheck.lean`](MinFacGPWorkCheck.lean)
 
-The finite-support ground-state theorem and the Gram/Laplace identities are
-Lean proof candidates. The two limit declarations are currently proposition
-interfaces; the complete finite-spectrum squeeze proof is the B-Tier argument
-above and has not yet been claimed as a native-compiled Lean theorem.
-
-## 8. Scope and next obligation
+## 8. Scope and next obligations
 
 This analytical layer intentionally excludes:
 
@@ -322,22 +357,18 @@ This analytical layer intentionally excludes:
 - a killed shift or nilpotency machine;
 - a claim of reduced computational complexity.
 
-The next formal obligation is universal:
+The next universal analytical obligations are:
 
-\[
-\boxed{
-\forall N>1,\quad
-\texttt{AnalyticMinFacEncoding}(N).
-}
-\]
-
-A clean proof should first establish the normalized-variance estimate with its
-explicit exponential remainder, then derive the free-energy and logarithmic-
-slope forms as corollaries.
+1. formalize positive semidefiniteness of `K_N` for arbitrary finite test
+   families;
+2. formalize the logarithmic derivative and Gibbs-mean identity;
+3. prove the Gibbs mean converges to `Nat.minFac N`;
+4. formalize the explicit remainder and exact finite-parameter rounding bound.
 
 ## 9. Evidence boundary
 
-The files are prepared source on `main`. No local Lean, Lake, or kernel command
-was run. No native worker was assigned to this target. Compilation,
-theorem-level axiom output, and a native work pass therefore remain unobserved.
-Prepared source is not final certification or database admission.
+The universal closure is prepared Lean source on `main`. No local Lean, Lake,
+or kernel command was run. No native worker was assigned to this target.
+Compilation, theorem-level axiom output, and a native work pass therefore
+remain unobserved. Prepared code is not a verified proof, final certification,
+or database admission.
