@@ -60,4 +60,11 @@ theorem frontierA_all_primes_le_5_reach_one
     · simp [frontierAPrimeCoalescenceBatch5]
     · simp [frontierAPrimeCoalescenceBatch5]
 
+/-- Public finite certification endpoint.  Its scope is exactly the prime
+inputs `p ≤ 5`; it is not the global Collatz statement. -/
+theorem FRONTIER_A_PRIME_CUTOFF_5_CERTIFIED :
+    ∀ p : ℕ, Nat.Prime p → p ≤ 5 → ReachesOne p := by
+  intro p hp hpLe
+  exact frontierA_all_primes_le_5_reach_one hp hpLe
+
 end AttackOnCollatz
