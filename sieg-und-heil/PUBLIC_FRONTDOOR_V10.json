@@ -1,0 +1,44 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v10",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_SUBMITTED_UNVERIFIED",
+  "theorem": "MasterPackage.PublicFrontdoorV10.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V10",
+  "carrier": "MasterPackage.SectorIdentityMinimal.MinimalAXInputs",
+  "registered_endpoint_inputs": [
+    "ATierGrandRHStructural.cayleyAxiomEndpointPackage",
+    "ATierableAxiomEndpoints.principalAHVRPNTEndpoint",
+    "ATierableAxiomEndpoints.hvrBernsteinEndpoint"
+  ],
+  "historical_batch_fields_removed_from_carrier": [
+    "AX_QQRH",
+    "AX_HVR_RESOLVENT",
+    "AX_PRINCIPAL_AHVR",
+    "AX_HXY",
+    "AX_CAYLEY_CLOSURE",
+    "AX_DIRICHLET_GRH_IDENTITIES",
+    "AX_DEDEKIND_RH"
+  ],
+  "remaining_explicit_frontiers": [
+    "six concrete sector obligations",
+    "AHVR<->GP pointwise rib",
+    "GP/HVR exact coordinate identification",
+    "BKQR<->Herglotz pointwise rib"
+  ],
+  "theoremic_ribs": [
+    "GP<->HVR after exact coordinate identification",
+    "HVR<->derived BKQR"
+  ],
+  "evidence": {
+    "native_work_check": {
+      "state": "SUBMITTED",
+      "source_commit": "02b256fdb5bbde352adc6956d0d435495d58b8be",
+      "scheduler_commit": "9b55f1211535d71469cc4d96e507f4e5d215b76d",
+      "request_id": "master-current-v10-02b256fd-e02-r1",
+      "worker": "leaner-e-02",
+      "target": "+MasterPackage.CurrentTopDownAuditV10:leanArts",
+      "terminal_result": "UNKNOWN"
+    },
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
