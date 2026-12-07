@@ -1,0 +1,42 @@
+{
+  "schema": "collatz-a-tier-checked-raw-closure-v1",
+  "package": "attack-on-collatz",
+  "native_target": "+AttackOnCollatz.CertificateClosureCheckers:leanArts",
+  "root": "AttackOnCollatz.COLLATZ_A_TIER_CHECKED_RAW_CONSTRUCTIVE_CLOSURE",
+  "classification": "SOURCE_CANDIDATE_CHECKED_RAW_CLOSURE_NATIVE_UNVERIFIED",
+  "source_module": "AttackOnCollatz.CertificateClosureCheckers",
+  "raw_inputs": {
+    "basin_prime": {
+      "type": "AttackOnCollatz.Certificate.RawBasinPrimeCert",
+      "fields": ["p", "steps"],
+      "checked_conditions": ["Nat.Prime p", "iterate steps p = target"]
+    },
+    "prime_defect_graph": {
+      "type": "AttackOnCollatz.Certificate.RawPrimeDefectGraph",
+      "fields": ["rank", "predecessors"],
+      "checked_condition": "forall i j, j in predecessors i -> rank j < rank i"
+    }
+  },
+  "proof_carrying_bridge": {
+    "type": "AttackOnCollatz.Certificate.PrimeDefectCoverage",
+    "fields": ["state", "defect", "propagates", "captures"],
+    "executable": false,
+    "reason": "connects finite graph states to the universal unsupported-prime proposition"
+  },
+  "sound_lifts": [
+    "AttackOnCollatz.Certificate.RawPrimeDefectGraph.check_sound",
+    "AttackOnCollatz.Certificate.CheckedRawPrimeDefectMajorant.toMajorant",
+    "AttackOnCollatz.Certificate.CheckedRawBasinPrimeGenerator.toGenerator"
+  ],
+  "evidence": {
+    "source": "PREPARED",
+    "native_work": "NOT_SUBMITTED_NO_EXPLICIT_WORKER_ASSIGNMENT",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "binary_publication": "NONE"
+  },
+  "aggregate_frontdoor_imported": false,
+  "root_goal_changed": false,
+  "ci_request_created": false,
+  "source_commit": null
+}
