@@ -34,13 +34,20 @@ theorem weightedCount_pos_of_hasPrimePair
   unfold FiniteCore.weightedCount
   apply Finset.sum_pos'
   · intro r hr
-    rcases Finset.mem_filter.mp hr with ⟨_hrange, hrp, hrq⟩
+    rcases Finset.mem_filter.mp hr with ⟨_hrange, hprimes⟩
+    rcases hprimes with ⟨hrp, hrq⟩
+    have hr1 : (1 : ℝ) ≤ (r : ℝ) := by
+      exact_mod_cast hrp.one_le
+    have hrq1 : (1 : ℝ) ≤ ((N - r : ℕ) : ℝ) := by
+      exact_mod_cast hrq.one_le
     exact mul_nonneg
-      (Real.log_nonneg (by exact_mod_cast hrp.one_le))
-      (Real.log_nonneg (by exact_mod_cast hrq.one_le))
+      (Real.log_nonneg hr1)
+      (Real.log_nonneg hrq1)
   · refine ⟨p, ?_, ?_⟩
-    · exact Finset.mem_filter.mpr
-        ⟨Finset.mem_range.mpr hpN, hp, by simpa [hsub] using hq⟩
+    · have hq' : Nat.Prime (N - p) := by
+        simpa [hsub] using hq
+      exact Finset.mem_filter.mpr
+        ⟨Finset.mem_range.mpr hpN, ⟨hp, hq'⟩⟩
     · have hlogp : 0 < Real.log (p : ℝ) :=
         Real.log_pos (by exact_mod_cast hp.one_lt)
       have hlogq : 0 < Real.log ((N - p : ℕ) : ℝ) := by
