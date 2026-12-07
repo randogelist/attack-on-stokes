@@ -8,8 +8,9 @@ Authors: attack-on-stokes contributors
 # Fixed-gap Hardy--Littlewood B contract
 
 This module records a proposition-level B-Tier spine for every fixed positive
-even gap.  It deliberately separates the unresolved two-point analytic input
-from the exact receiving and equivalence bridges.
+even gap. It deliberately separates accepted A-Tier axiom inputs, named
+`AX_*`, from unresolved work axioms, named `WX_*`, and from the exact receiving
+and equivalence bridges.
 
 No declaration in this file asserts the Riemann hypothesis, a zeta-ratios
 formula, a logarithmic-derivative Gram estimate, or a prime-pair asymptotic.
@@ -33,19 +34,8 @@ end FixedEvenGap
 /--
 The named mathematical statements in the fixed-gap Hardy--Littlewood spine.
 
-The intended meanings are:
-
-* `weightedHardyLittlewood gap`: the von Mangoldt correlation has main term
-  `S(h) * x` for `h = gap.value`;
-* `primePairHardyLittlewood gap`: the corresponding prime-pair counting
-  asymptotic;
-* `bandLimitedGram gap`: the two positive Fourier selectors isolate gap `h`;
-* `chebyshevCurvature gap`: the second finite difference of the truncated
-  Chebyshev increment energy has the Hardy--Littlewood main term;
-* `finiteToeplitzGram`: every fixed finite prime-correlation Gram section
-  converges after diagonal renormalization;
-* `renormalizedRamanujanGram`: those finite sections equal the renormalized
-  Ramanujan pure-point Gram model.
+These are propositions, not inhabitants. Accepted or work-required inhabitants
+are named separately by `PairAxiomInputs` and the AHVR interfaces below.
 -/
 structure PairStatements where
   riemannHypothesis : Prop
@@ -78,12 +68,22 @@ def AllCurvature (statements : PairStatements) : Prop :=
 end PairStatements
 
 /--
+Explicit conditional inputs for the direct fixed-gap receiver.
+
+`AX_RH` is an accepted A-Tier axiom input. `WX_PAIR_LOGDERIV_GRAM` is an
+unresolved work axiom. A compiler pass cannot promote the latter to `AX_*`.
+-/
+structure PairAxiomInputs (statements : PairStatements) where
+  AX_RH : statements.riemannHypothesis
+  WX_PAIR_LOGDERIV_GRAM : statements.uniformLogDerivativeGram
+
+/--
 The exact bridge package surrounding the one unresolved analytic input.
 
-An inhabitant must supply the classical receiving argument from RH plus the
+An inhabitant supplies the classical receiving argument from RH plus the
 uniform logarithmic-derivative Gram package, the removal of prime powers and
-weights, and the four proposition-level equivalence ribs.  The structure does
-not supply proofs of either analytical premise.
+weights, and the four proposition-level equivalence ribs. The structure does
+not supply either axiom input.
 -/
 structure PairBridgeSpine (statements : PairStatements) where
   logDerivativeReceiver :
@@ -108,20 +108,19 @@ structure PairBridgeSpine (statements : PairStatements) where
     statements.renormalizedRamanujanGram
 
 /--
-The AHVRPNT-facing interface.
+The AHVRPNT-facing interface under the AX/WX naming convention.
 
-`twoPointInput` is intentionally separate from `ahvrpnt`: fixed-test or
-one-point reconstruction does not by itself provide the moving quadratic Gram
-estimate.  An inhabitant must expose both the AHVRPNT-to-RH closure and the
-additional two-point bridge.
+`AX_AHVRPNT` is the accepted A-Tier axiom. `WX_TWO_POINT_INPUT` is the
+unresolved second-order input. Fixed-test or one-point reconstruction does not
+supply that work axiom automatically.
 -/
 structure AHVRPairInterface (statements : PairStatements) where
-  ahvrpnt : Prop
-  twoPointInput : Prop
-  rhClosure : ahvrpnt → statements.riemannHypothesis
+  AX_AHVRPNT : Prop
+  WX_TWO_POINT_INPUT : Prop
+  rhClosure : AX_AHVRPNT → statements.riemannHypothesis
   gramClosure :
-    ahvrpnt →
-    twoPointInput →
+    AX_AHVRPNT →
+    WX_TWO_POINT_INPUT →
     statements.uniformLogDerivativeGram
 
 end AttackOnHardyLittlewood
