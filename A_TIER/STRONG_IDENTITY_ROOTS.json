@@ -1,0 +1,374 @@
+{
+  "schema": "attack-on-stokes-strong-identity-roots-v1",
+  "version": "1.0.0",
+  "branch": "main",
+  "classification": "STATIC_SOURCE_INDEX",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "evidence": {
+    "current_main_native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "theorem_binary_publication": false,
+    "historical_receipts_are_source_bound": true
+  },
+  "classes": {
+    "AXIOM_ATLAS": "Identity or package whose current selected inhabitant is a visible research axiom or external theorem stub.",
+    "CONDITIONAL_IDENTITY": "Theorem proved from explicit ordinary arguments or provider structures.",
+    "AXIOM_BACKED_CONSEQUENCE": "Theorem whose current selected proof projects from visible research axioms.",
+    "OPEN_WORK_CLOSURE": "Theoremic receiver with explicit unresolved WX or native provider inputs.",
+    "NEGATIVE_OBSTRUCTION": "Theorem ruling out an apparently natural identification or shortcut.",
+    "RESEARCH_BOUNDARY": "Named mathematical boundary not represented here as a currently verified Lean theorem root."
+  },
+  "roots": [
+    {
+      "id": "ID-RH-QQRH",
+      "declaration": "LanglandsAssembly.QQRHIdentification",
+      "kind": "structure",
+      "class": "AXIOM_ATLAS",
+      "source": "langlands-assembly/LanglandsAssembly/NativeEndpoints.lean",
+      "statement": "RH iff all-slope QQRH iff cofinal-slope QQRH iff all-slope angular positivity, with positive fields inhabited by the registered endpoint.",
+      "open_or_visible_inputs": ["ATierableAxiomEndpoints.qqrhEndpoint"],
+      "limitation": "Registered Riemann-zeta object only; no automatic Dirichlet, automorphic, Dedekind, or PDE transport."
+    },
+    {
+      "id": "ID-RH-HXY",
+      "declaration": "LanglandsAssembly.ATierHXY.HXY_THREE_FUNCTION_SPACE_EQUIVALENCES",
+      "kind": "external theorem stub",
+      "class": "AXIOM_ATLAS",
+      "source": "langlands-assembly/LanglandsAssembly/ATierHXY.lean",
+      "statement": "For every X,Y, HXY X Y iff RH, and RH iff BanachExt iff HilbertRep iff HolExt.",
+      "open_or_visible_inputs": ["HXY", "BanachExt", "HilbertRep", "HolExt", "HXY_THREE_FUNCTION_SPACE_EQUIVALENCES"],
+      "limitation": "Equivalence atlas does not inhabit any node."
+    },
+    {
+      "id": "ID-RH-CAYLEY",
+      "declaration": "LanglandsAssembly.ATierCayley.CAYLEY_RH_A_TIER_CLOSURE_ATLAS",
+      "kind": "external theorem stub",
+      "class": "AXIOM_ATLAS",
+      "source": "langlands-assembly/LanglandsAssembly/ATierCayley.lean",
+      "statement": "GolPhi zero loss, zeta zero loss, GolPhi saturation, and unit-energy preservation are each equivalent to RH.",
+      "open_or_visible_inputs": ["four Cayley proposition symbols", "closure atlas stub"],
+      "limitation": "No Cayley criterion or RH inhabitant is supplied by the equivalence alone."
+    },
+    {
+      "id": "ID-DIRICHLET-GRH",
+      "declaration": "LanglandsAssembly.ATierableDirichletGRHIdentities.A_TIERABLE_DIRICHLET_GRH_IDENTITIES",
+      "kind": "identity package",
+      "class": "AXIOM_ATLAS",
+      "source": "langlands-assembly/LanglandsAssembly/ATierableDirichletGRHIdentities.lean",
+      "statement": "Primitive GRH, textbook all-character GRH, zero-line, finite factorization, generalized Cayley, and completed-pair formulations are equivalent; several RH-to-GRH bridge forms present the same open frontier.",
+      "open_or_visible_inputs": ["ATierableDirichletGRHIdentities.identities"],
+      "limitation": "No RH, GRH, or RH-to-GRH frontier inhabitant."
+    },
+    {
+      "id": "ID-RH-DIRICHLET-DEDEKIND-GRAND",
+      "declaration": "LanglandsAssembly.FULL_RH_DIRICHLET_DEDEKIND_GRAND_EQUIVALENCE_CHAIN",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/DirichletDedekindGrandRHChain.lean",
+      "statement": "RH, primitive Dirichlet GRH, textbook GRH, finite factorization GRH, cyclotomic Dedekind RH, abelian Dedekind RH, selected all-field Dedekind RH, and Grand-RH-plus form one chain.",
+      "open_or_visible_inputs": ["RH-to-GRH frontier", "DirichletDedekindBridgePackage", "Dedekind/Grand equivalence chain"],
+      "limitation": "Constructor is theoremic; required bridge objects are not manufactured."
+    },
+    {
+      "id": "ID-UNIVERSAL-GRAND-DEDEKIND",
+      "declaration": "LanglandsAssembly.Hypothesized.B_TIER_FULL_UNIVERSAL_GRAND_DEDEKIND_EQUIVALENCE_CHAIN",
+      "kind": "theorem",
+      "class": "AXIOM_BACKED_CONSEQUENCE",
+      "source": "langlands-assembly/LanglandsAssembly/UniversalGrandDedekindAxioms.lean",
+      "statement": "Universal-RH-plus, universal Cayley zero loss, family Cayley zero loss, Grand-RH-plus, Dedekind Cayley zero loss, and selected Dedekind RH form a six-node equivalence chain.",
+      "open_or_visible_inputs": ["structural Cayley axiom", "Universal-Grand bridge axiom", "Dedekind-Grand bridge axiom"],
+      "limitation": "Selected-family axiom-backed chain, not unconditional Universal or Grand RH."
+    },
+    {
+      "id": "ID-UNIVERSAL-FROM-DEDEKIND",
+      "declaration": "LanglandsAssembly.Hypothesized.HYPOTHESIZED_UNIVERSAL_RH_PLUS_FROM_DEDEKIND_ENDPOINT",
+      "kind": "theorem inhabitant",
+      "class": "AXIOM_BACKED_CONSEQUENCE",
+      "source": "langlands-assembly/LanglandsAssembly/UniversalGrandDedekindAxioms.lean",
+      "statement": "The selected Dedekind-RH endpoint propagates through the two registered Cayley bridges to Universal-RH-plus for the selected universal family.",
+      "open_or_visible_inputs": ["selected Dedekind-RH axiom", "structural Cayley axiom", "Universal-Grand bridge axiom", "Dedekind-Grand bridge axiom"],
+      "limitation": "Strong direct inhabitant with an explicit research-axiom dependency chain."
+    },
+    {
+      "id": "ID-MASTER-AHVR-CHALLENGERS",
+      "declaration": "MasterPackage.SectorIdentity.MASTER_FORMULATION_AHVR_DEFEATS_CHALLENGERS",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "sieg-und-heil/MasterPackage/SectorIdentity.lean",
+      "statement": "One AHVR identity over six sectors implies Universal RH, sharp AHVRPNT, Dickson, Hardy-Littlewood, Twin Primes, and Strong Goldbach.",
+      "open_or_visible_inputs": ["MASTER_FORMULATION_AHVR"],
+      "limitation": "The common AHVR sector identity is the load-bearing unresolved input."
+    },
+    {
+      "id": "ID-MASTER-TWO-WX",
+      "declaration": "MasterPackage.SectorIdentity.REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "sieg-und-heil/MasterPackage/SectorIdentity.lean",
+      "statement": "Registered AX endpoints plus one AHVR master identity and one pointwise five-formulation atlas imply MASTER_PACKAGE and all six Challengers.",
+      "open_or_visible_inputs": ["WX_MASTER_AHVR", "WX_MASTER_EQUIVALENCE_ATLAS"],
+      "limitation": "Neither WX package is inhabited by the theorem."
+    },
+    {
+      "id": "ID-MASTER-CONCRETE-FIVE",
+      "declaration": "MasterPackage.FiveFormulations.REGISTERED_AX_CONCRETE_FIVE_FORMULATION_CLOSURE",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "sieg-und-heil/MasterPackage/FiveFormulations.lean",
+      "statement": "Concrete GP trace-density, HVR resolvent, BKQR moment-tower, and Herglotz profile formulations close with the AHVR face and Challengers under pointwise equivalence inputs.",
+      "open_or_visible_inputs": ["MasterCorrelationWorkInput", "FiveFormulationEquivalenceInput"],
+      "limitation": "Concrete interfaces do not provide their own convergence or equivalence proofs."
+    },
+    {
+      "id": "ID-PLSI-CRITICAL-LINE",
+      "declaration": "PoissonLelong.PLSI_SPECTRAL_CONSERVATION_IFF_CRITICAL_LINE",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/PoissonLelongCore.lean",
+      "statement": "PLSI spectral conservation is equivalent to the critical-line condition for one datum under exact analytic providers.",
+      "open_or_visible_inputs": ["Poisson-Lelong analytic providers"],
+      "limitation": "The formal PLSI differential identity alone does not supply source separation or conservation."
+    },
+    {
+      "id": "ID-PLSI-GRAND",
+      "declaration": "LanglandsAssembly.PoissonLelongTopLevel.PLSI_SPECTRAL_CONSERVATION_IFF_GRAND_RH",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/PoissonLelongTopLevel.lean",
+      "statement": "Global PLSI conservation is equivalent to Grand-RH-plus for the same selected Langlands family.",
+      "open_or_visible_inputs": ["GlobalPLSIAdapter"],
+      "limitation": "Abstract family coverage must match the intended automorphic universe."
+    },
+    {
+      "id": "ID-PLSI-RAMANUJAN",
+      "declaration": "LanglandsAssembly.PoissonLelongTopLevel.PLSI_LOCAL_FAMILY_CONSERVATION_IFF_RAMANUJAN_GL",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/PoissonLelongTopLevel.lean",
+      "statement": "Local finite-place PLSI conservation is equivalent to unit-modulus Satake parameters and the registered unramified Ramanujan statement.",
+      "open_or_visible_inputs": ["local Satake family", "local analytic adapter"],
+      "limitation": "Does not include ramified or archimedean temperedness."
+    },
+    {
+      "id": "ID-PLSI-GLOBAL-LOCAL",
+      "declaration": "LanglandsAssembly.PoissonLelongTopLevel.GLOBAL_LOCAL_PLSI_CONSERVATION_IFF_GRAND_RH_AND_RAMANUJAN",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/PoissonLelongTopLevel.lean",
+      "statement": "Global and local PLSI conservation together are equivalent to Grand-RH-plus and Ramanujan together.",
+      "open_or_visible_inputs": ["global adapter", "local adapter"],
+      "limitation": "Conjunction theorem does not construct either conservation law."
+    },
+    {
+      "id": "ID-PLSI-CAYLEY-QQRH",
+      "declaration": "LanglandsAssembly.PLSIAxiomatic.PLSI_GLOBAL_CAYLEY_QQRH_EQUIVALENCE_ATLAS",
+      "kind": "theorem atlas",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/PLSIAxiomaticMaster.lean",
+      "statement": "Global PLSI, family Cayley zero loss/saturation/unit energy, all-slope/cofinal QQRH, and Grand-RH-plus are equivalent for one selected family.",
+      "open_or_visible_inputs": ["structural identities", "GlobalPLSIAdapter"],
+      "limitation": "Exact family and normalization alignment required."
+    },
+    {
+      "id": "ID-AHVRPNT-PLSI",
+      "declaration": "LanglandsAssembly.PLSIAxiomatic.AHVRPNT_EXHAUSTION_IFF_GLOBAL_PLSI",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/PLSIAxiomaticMaster.lean",
+      "statement": "Full AHVRPNT arithmetic resolvent exhaustion is equivalent to global PLSI conservation.",
+      "open_or_visible_inputs": ["ResolventDecomposition", "AHVRPNTFamilyExtension", "WeightedArithmeticReadout", "universal exhaustion"],
+      "limitation": "Fixed compact-test reconstruction is insufficient."
+    },
+    {
+      "id": "ID-PLSI-PRIME-LAGUERRE",
+      "declaration": "LanglandsAssembly.PLSIAxiomatic.PLSI_IFF_FINITE_PRIME_LAGUERRE_BOUND",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/PLSIAxiomaticMaster.lean",
+      "statement": "Global PLSI conservation is equivalent to the finite prime-Laguerre arithmetic bound under the arithmetic alignment and analytic equivalence conditions.",
+      "open_or_visible_inputs": ["ArithmeticPLSIAlignment", "GrandRHArithmeticSkeleton.EquivalenceConditions"],
+      "limitation": "The universal arithmetic estimate remains open."
+    },
+    {
+      "id": "ID-PLSI-HVR-MASTER",
+      "declaration": "LanglandsAssembly.PLSIAxiomatic.PLSI_HVR_LANGLANDS_RAMANUJAN_MASTER_EQUIVALENCE",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/PLSIAxiomaticMaster.lean",
+      "statement": "The selected HVR, PLSI, Langlands, and local Satake packages assemble the Grand-RH/Ramanujan master equivalence.",
+      "open_or_visible_inputs": ["HVR-Satake cofinal transport", "central-character unitarity", "actual data coverage"],
+      "limitation": "HVR endpoint alone does not imply the cofinal transport."
+    },
+    {
+      "id": "ID-GRAND-ARITHMETIC",
+      "declaration": "LanglandsAssembly.GrandRHArithmeticSkeleton.GRAND_RH_iff_finiteArithmeticBound",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean",
+      "statement": "Grand RH for the arithmetic model is equivalent to the finite prime-Laguerre subexponential bound under exact analytic equivalence conditions.",
+      "open_or_visible_inputs": ["EquivalenceConditions"],
+      "limitation": "The finite arithmetic bound is not proved for actual all-automorphic data."
+    },
+    {
+      "id": "ID-GRAND-ALL-AUTOMORPHIC",
+      "declaration": "LanglandsAssembly.GrandRHArithmeticSkeleton.GRAND_RH_ALL_AUTOMORPHIC_CONDITIONAL",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "langlands-assembly/LanglandsAssembly/GrandRHArithmeticSkeleton.lean",
+      "statement": "Finite arithmetic bounds imply Grand RH on an automorphic universe under exact coverage and forward analytic conditions.",
+      "open_or_visible_inputs": ["ExactAutomorphicCoverage", "ForwardConditions", "FiniteArithmeticBound"],
+      "limitation": "A smaller or empty abstract universe is not the literal all-automorphic target."
+    },
+    {
+      "id": "ID-FOURIER-L2-L1",
+      "declaration": "LanglandsAssembly.GrandRHNativeCircle.weightedL2_iff_weightedL1",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/GrandRHNativeCircle.lean",
+      "statement": "For the fixed weighted coefficient sequence, universal weighted L2 is equivalent to universal weighted L1.",
+      "open_or_visible_inputs": [],
+      "limitation": "Does not prove that the actual automorphic sequence satisfies either condition."
+    },
+    {
+      "id": "ID-FOURIER-TOEPLITZ",
+      "declaration": "LanglandsAssembly.GrandRHNativeCircle.positiveToeplitz_iff_weightedL2",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/GrandRHNativeCircle.lean",
+      "statement": "Positive Toeplitz moment data is equivalent to weighted L2 for the fixed sequence.",
+      "open_or_visible_inputs": [],
+      "limitation": "Actual automorphic positivity remains a separate arithmetic statement."
+    },
+    {
+      "id": "ID-CIRCLE-L2",
+      "declaration": "LanglandsAssembly.GrandRHNativeDensity.circleMoments_iff_weightedL2_native",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/GrandRHNativeDensity.lean",
+      "statement": "Native positive circle moments are equivalent to weighted L2, with the density Fourier exchange constructed from Haar analysis.",
+      "open_or_visible_inputs": [],
+      "limitation": "Universal AutomorphicCircleMoments is not supplied."
+    },
+    {
+      "id": "ID-AAUR-L2",
+      "declaration": "LanglandsAssembly.GrandRHNativeAAUR.aaur_iff_weightedL2",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/GrandRHNativeAAUR.lean",
+      "statement": "Arithmetic unitary-orbit resolvent realization is equivalent to weighted L2 for the fixed sequence.",
+      "open_or_visible_inputs": [],
+      "limitation": "Universal AutomorphicAAUR is not supplied."
+    },
+    {
+      "id": "ID-COMPLETED-L2",
+      "declaration": "LanglandsAssembly.GrandRHCompletedEquivalence.GRAND_RH_COMPLETED_ON_IFF_WEIGHTED_L2",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/GrandRHCompletedEquivalence.lean",
+      "statement": "Completed Grand RH on the covered universe is equivalent to automorphic weighted L2 under continuation, zero-correspondence, and exhaustive coverage conditions.",
+      "open_or_visible_inputs": ["PrimeCayleyContinuationInputs", "ContinuationDiskExactness", "CompletedRightExactness", "ExactCompletedCoverage", "ExhaustiveCompletedCoverage"],
+      "limitation": "Reverse exactness and exhaustive coverage are substantive."
+    },
+    {
+      "id": "ID-COMPLETED-AAUR",
+      "declaration": "LanglandsAssembly.GrandRHCompletedEquivalence.GRAND_RH_COMPLETED_ON_IFF_AAUR",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "langlands-assembly/LanglandsAssembly/GrandRHCompletedEquivalence.lean",
+      "statement": "Completed Grand RH on the covered universe is equivalent to automorphic AAUR under the same exact continuation and coverage package.",
+      "open_or_visible_inputs": ["PrimeCayleyContinuationInputs", "ContinuationDiskExactness", "CompletedRightExactness", "ExactCompletedCoverage", "ExhaustiveCompletedCoverage"],
+      "limitation": "No universal automorphic AAUR realization is provided."
+    },
+    {
+      "id": "ID-HVR-NORMALIZATION-OBSTRUCTION",
+      "declaration": "LanglandsAssembly.GrandRHCayleyGeometry.no_raw_normalized_moment_lift_at_constantPoleFactor",
+      "kind": "theorem",
+      "class": "NEGATIVE_OBSTRUCTION",
+      "source": "langlands-assembly/LanglandsAssembly/GrandRHCayleyGeometry.lean",
+      "statement": "The raw prime-Laguerre zeroth coefficient cannot universally equal a probability-normalized HVR zeroth moment under the registered constant-pole-factor normalization.",
+      "open_or_visible_inputs": [],
+      "limitation": "Rules out the naive raw HVR moment lift; does not rule out renormalized domination, circle moments, or AAUR."
+    },
+    {
+      "id": "ID-TPC-WEIL-MARGIN",
+      "declaration": "AttackOnTPC.WeilShifted.TPC_IFF_COFINAL_FINITE_MARGIN",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "attack-on-tpc/AttackOnTPC/WeilShiftedCore.lean",
+      "statement": "Twin Primes is equivalent to the cofinal finite ordered Weil margin under the exact shifted readout.",
+      "open_or_visible_inputs": ["exact shifted readout"],
+      "limitation": "The admitted cofinal margin is already TPC-strength."
+    },
+    {
+      "id": "ID-GOLDBACH-PARITY",
+      "declaration": "GoldbachConjecture.FiniteCore.ParityEnergyIdentity",
+      "kind": "proposition",
+      "class": "RESEARCH_BOUNDARY",
+      "source": "Goldbach_conjecture/GoldbachConjecture/FiniteCore.lean",
+      "statement": "Even-minus-odd character energy equals phi(N) times the weighted Goldbach count minus its diagonal correction.",
+      "open_or_visible_inputs": ["Investigation.parityEnergyIdentity is currently a temporary axiom inhabitant"],
+      "limitation": "Finite equality does not imply a positive parity gap."
+    },
+    {
+      "id": "ID-GOLDBACH-FINITE-TAIL",
+      "declaration": "GoldbachConjecture.Investigation.strongGoldbach_of_finiteBase_and_tail",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "Goldbach_conjecture/GoldbachConjecture/Investigation.lean",
+      "statement": "An overlapping finite base and positive tail parity gap imply Strong Goldbach.",
+      "open_or_visible_inputs": ["BaseBelow", "TailParityGap", "temporary parity identity axiom through pair_of_parityGap"],
+      "limitation": "Neither finite certificate import nor tail positivity is supplied."
+    },
+    {
+      "id": "ID-QE-ZERO-DEFECT",
+      "declaration": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.QUANTUM_EXCLUSION",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/Measure.lean",
+      "statement": "Zero exceptional measure, ZeroDefect, full regularity-domain mass, and null infinite-action events at every finite horizon are equivalent.",
+      "open_or_visible_inputs": ["probability law", "measurable finite-action events"],
+      "limitation": "No native NSE zero-defect estimate or action identification."
+    },
+    {
+      "id": "ID-QE-CERTIFICATES",
+      "declaration": "BTierLeanTreeMirror.QUANTUM_EXCLUSION.CertificateFamily.zeroDefect_iff_prefix_full",
+      "kind": "theorem",
+      "class": "CONDITIONAL_IDENTITY",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/Certificates.lean",
+      "statement": "ZeroDefect is equivalent to full finite-certificate prefix mass at every horizon, with outer horizon infimum and inner budget supremum.",
+      "open_or_visible_inputs": ["sound complete catalogue", "measurable regions", "antitone horizons"],
+      "limitation": "Catalogue enumeration does not prove mass one or an effective rate."
+    },
+    {
+      "id": "ID-MMSM-QE",
+      "declaration": "BTierLeanTreeMirror.MMSM.MMSM_iff_quantum_exclusion_and_null_gap",
+      "kind": "theorem",
+      "class": "OPEN_WORK_CLOSURE",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/MMSMBridge.lean",
+      "statement": "All-cell MMSM is equivalent to physical zero defect in every cell plus a null ordinary-regular-to-selected-GGH gap.",
+      "open_or_visible_inputs": ["NativeSpine", "measurable admitted event", "exact action-domain identification"],
+      "limitation": "Neither nullity is manufactured by the equivalence."
+    },
+    {
+      "id": "ID-GGH-FINITE-GRAM",
+      "declaration": "GGH_CANDIDATE_1_FINITE_GRAM_COERCIVITY_CLOSURE",
+      "kind": "named research boundary",
+      "class": "RESEARCH_BOUNDARY",
+      "source": "endpoints/GGH_ENDPOINT.txt",
+      "statement": "Global C2 certificate flow plus uniform finite-packet coercivity and native uniqueness imply exact inversion of the native NSE graph for the datum.",
+      "open_or_visible_inputs": ["global certificate flow", "finite-packet spectral mass floor", "native uniqueness"],
+      "limitation": "B-Tier derivation boundary; not a current verified Lean theorem root."
+    },
+    {
+      "id": "ID-GGH-DUALITY",
+      "declaration": "GGH_O iff not GGH_C",
+      "kind": "named research boundary",
+      "class": "RESEARCH_BOUNDARY",
+      "source": "endpoints/MAIN_FRONTIER.json",
+      "statement": "Under registered native calibration and duality, accessible Ehrenfest obstruction is equivalent to failure of universal exact constructive GGH admission.",
+      "open_or_visible_inputs": ["native calibration", "registered duality", "one obstruction witness or universal admission provider"],
+      "limitation": "Architecture relation does not supply either side."
+    }
+  ]
+}
