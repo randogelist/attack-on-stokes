@@ -8,3 +8,20 @@ path = "../../LeanCutout/NativeMathlib/Mathlib433"
 
 [[lean_lib]]
 name = "FrontierAZeroDensity"
+roots = ["ActualRestartProfile"]
+globs = [
+  "ActualRestartProfile",
+  "ActualRestartProfileCore",
+  "ActualRestartProfileMass",
+  "ActualRestartProfileMax",
+  "BoundaryAndBlocks",
+  "BrutalChain",
+  "FocusedImports",
+  "HypothesisDischarge",
+  "Dagger.Harmonic",
+  "Dagger.DensityTransfer",
+  "Dagger.Restart",
+  "Dagger.Partition",
+  "Framework.RankToCollatz",
+  "Framework.JointDynamics"
+]
