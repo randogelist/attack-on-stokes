@@ -1,6 +1,6 @@
-# Current Mathlib direct-import register — N06
+# Current Mathlib direct-import register — N07
 
-Source revision: `2602927261dbb04bcd220fa428d6d19d1e14fa66` (main).
+Source revision: `22555cd5f735e7512aa069d4f1be4b7d98d3c815` (main).
 Observed provider: `286f544daf68c3dbb0aba5f3493f105d92157d78` (unchanged).
 Status: **STATIC_SOURCE_INVENTORY; PARTIAL_REPOSITORY_COVERAGE**.
 
@@ -11,13 +11,13 @@ compiler result, an axiom audit, or a proof of independence from Mathlib.
 
 ## Current source state
 
-| Measure | Baseline | N01 source | N02 source | N03 source | N04 source | N05 source | N06 source |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lean files in scoped directories | 89 | 90 | 90 | 90 | 91 | 94 | 97 |
-| Distinct direct Mathlib names | 50 | 47 | 43 | 45 | 44 | 47 | 47 |
-| Direct caller/import pairs | 63 | 57 | 52 | 52 | 52 | 55 | 56 |
-| Names absent from the legacy direct register | 21 | 20 | 20 | 22 | 22 | 25 | 25 |
-| Sites using names omitted by the legacy register | 22 | 21 | 21 | 23 | 24 | 27 | 28 |
+| Measure | Baseline | N01 source | N02 source | N03 source | N04 source | N05 source | N06 source | N07 source |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lean files in scoped directories | 89 | 90 | 90 | 90 | 91 | 94 | 97 | 100 |
+| Distinct direct Mathlib names | 50 | 47 | 43 | 45 | 44 | 47 | 47 | 47 |
+| Direct caller/import pairs | 63 | 57 | 52 | 52 | 52 | 55 | 56 | 56 |
+| Names absent from the legacy direct register | 21 | 20 | 20 | 22 | 22 | 25 | 25 | 25 |
+| Sites using names omitted by the legacy register | 22 | 21 | 21 | 23 | 24 | 27 | 28 | 28 |
 
 The original scan is preserved at source revision
 `2a6047e3ffe73936b763239b28dd243a1b407741`.
@@ -29,7 +29,8 @@ Picard's specific-limits import by ordered-field topology. N05 separates
 the countable-cover logic and actual outer-measure constructor from the
 canonical measure compatibility facade. N06 extracts predicate sigma-algebra
 logic and separates generic mass extension and ordinary measure mass from
-null-measurable hulls. The current register has
+null-measurable hulls. N07 isolates the null ideal and ordinary AE congruence.
+The current register has
 24 names / 31 sites under B-Tier,
 25 names / 25 sites under Spine, and 2 common names.
 GGH is counted physically once under Spine. Direct import-name counts
@@ -295,6 +296,57 @@ The static manifest contains 2,649 entries, all reachable from
 LocalImportsCheck, with no new unresolved import frontier. The standalone
 ATierableGlobalAudit remains outside that closure and was not executed.
 
+## N07 native null ideal and almost-everywhere congruence (source only)
+
+NullPredicateCore imports IndexedSetCore only, with an Init-only
+transitive source closure. Its NullIdeal interface receives the empty,
+hereditary and Nat-indexed union laws, and derives twelve theorems:
+binary null union, inclusion modulo nullity (reflexivity, transitivity
+and ordinary inclusion), equivalence (reflexivity, symmetry and
+transitivity), symmetric-difference characterization, complement
+congruence, removal iff null intersection, indexed union-error containment,
+and Nat-indexed union congruence.
+
+OuterNullCore realizes the exact interface using actual OuterMeasure
+normalization, monotonicity and the existing CountableCore subadditivity
+proof. It also derives null-union equivalence and AE congruence for arbitrary
+countable index types. It does not import the canonical Measure,
+MeasurableSpace, NullMeasurableSet or AE filter layer.
+
+MeasureAECore preserves the existing ordinary AE and mass congruence
+declarations in their original MeasureFoundation namespace. The native
+null-ideal receiver relates canonical AE equality to the two directed
+null differences. The removal identity and complement congruence use
+the native proof. MeasureFoundation retains the measurable hull choices.
+ProbabilityMass.measure_iUnion₀ uses the new countable AE congruence
+receiver, and MeasureWindow.measure_iUnion_null_nat uses the actual
+outer-null-ideal adapter. No new project axiom was introduced.
+
+| Isolated root | Mathlib modules in former combined layer | N07 Mathlib modules |
+| --- | ---: | ---: |
+| NullPredicateCore | New | 0 |
+| OuterNullCore | 1,416 (former MeasureFoundation) | 1,245 |
+| MeasureAECore | 1,416 | 1,413 |
+| MeasureFoundation | 1,416 | 1,416 |
+| ProbabilityMass | 1,431 | 1,431 |
+| MeasureWindow | 1,420 | 1,420 |
+| Public aggregate | 2,245 | 2,245 |
+| LocalImportsCheck | 2,336 | 2,336 |
+
+OuterNullCore reaches neither MeasureSpaceDef nor OuterMeasure.OfFunction,
+SpecificLimits.Basic or NullMeasurable. MeasureAECore retains the canonical
+Measure carrier but avoids NullMeasurable. No direct Mathlib caller edge
+was added or removed in N07; the existing 18 pending removals are unchanged.
+The aggregate and extended Mathlib closures remain unchanged. The new
+static manifest has 2,652 entries, all reachable from LocalImportsCheck
+with no new unresolved import frontier.
+
+These are isolated source-graph improvements, not compiler observations.
+The original source publication attempt conflicted with concurrent main
+updates; the exact candidate blobs were republished on the updated main
+without a force push. The standalone ATierableGlobalAudit remains outside
+this target closure and was not executed.
+
 ## Remaining inventory coverage
 
 The old direct-external.tsv and transitive tables were generated by the
@@ -326,5 +378,5 @@ python3 -B ci/list_mathlib_imports_static.py
 
 The generated source census is not a Lake reachability/minimal-import
 analysis. Only exact caller replacements with separately scoped evidence
-may be marked closed. N01 through N06 update proof-source implementations only. No project goal, provider pin,
+may be marked closed. N01 through N07 update proof-source implementations only. No project goal, provider pin,
 existing cache, worker assignment, or certified evidence status has changed.
