@@ -11,7 +11,8 @@ The copied comparison, extension and infimum proofs below now use the
 project-owned constructors from batch N02.5. The canonical carrier remains.
 PREPARED_UNCOMPILED.
 -/
-import BTierLeanTreeMirror.NativeImports.Nativizer02.ConstructorCore
+import BTierLeanTreeMirror.NativeImports.Nativizer02.OuterConstructorCore
+import Mathlib.MeasureTheory.OuterMeasure.Operations
 
 open Set Function Filter MeasureTheory OuterMeasure ENNReal
 open scoped ENNReal Function BigOperators Topology

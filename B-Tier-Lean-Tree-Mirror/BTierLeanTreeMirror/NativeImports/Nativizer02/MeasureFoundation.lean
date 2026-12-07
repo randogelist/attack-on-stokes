@@ -21,6 +21,7 @@ choice function. Public MMSM caller statements are unchanged.
 PREPARED_UNCOMPILED.
 -/
 import BTierLeanTreeMirror.NativeImports.Nativizer02.HullCore
+import Mathlib.MeasureTheory.Measure.NullMeasurable
 
 open Set Filter Function MeasureTheory Measure ENNReal Encodable
 open scoped ENNReal Function BigOperators

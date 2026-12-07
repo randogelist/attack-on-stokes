@@ -1,5 +1,6 @@
 import BTierLeanTreeMirror.NativeImports.Nativizer02.SeriesCore
-import Mathlib.MeasureTheory.Measure.NullMeasurable
+import BTierLeanTreeMirror.NativeImports.Nativizer02.CoverLogicCore
+import Mathlib.MeasureTheory.OuterMeasure.Defs
 
 open Set Function Filter Encodable MeasureTheory ENNReal
 open scoped ENNReal Function BigOperators
@@ -106,10 +107,10 @@ section NaturalDisjointification
 variable {α : Type*}
 
 def disjointedNat (f : ℕ → Set α) (n : ℕ) : Set α :=
-  {x | x ∈ f n ∧ ∀ j < n, x ∉ f j}
+  CoverLogicCore.firstPiece f n
 
 theorem disjointedNat_subset (f : ℕ → Set α) (n : ℕ) :
-    disjointedNat f n ⊆ f n := fun _ h => h.1
+    disjointedNat f n ⊆ f n := CoverLogicCore.firstPiece_subset f n
 
 theorem disjoint_disjointedNat (f : ℕ → Set α) :
     Pairwise (Disjoint on disjointedNat f) := by
@@ -121,18 +122,8 @@ theorem disjoint_disjointedNat (f : ℕ → Set α) :
   · exact hi.2 j h hj.1
 
 theorem iUnion_disjointedNat (f : ℕ → Set α) :
-    (⋃ n, disjointedNat f n) = ⋃ n, f n := by
-  classical
-  ext x
-  constructor
-  · intro hx
-    rcases Set.mem_iUnion.mp hx with ⟨n, hn⟩
-    exact Set.mem_iUnion.mpr ⟨n, hn.1⟩
-  · intro hx
-    have hex : ∃ n : ℕ, x ∈ f n := Set.mem_iUnion.mp hx
-    refine Set.mem_iUnion.mpr ⟨Nat.find hex, Nat.find_spec hex, ?_⟩
-    intro j hj hjmem
-    exact (not_le_of_gt hj) (Nat.find_min' hex hjmem)
+    (⋃ n, disjointedNat f n) = ⋃ n, f n :=
+  CoverLogicCore.iUnion_firstPiece f
 
 theorem outerMeasure_iUnion_le {ι : Type*} [Countable ι]
     (m : OuterMeasure α) (s : ι → Set α) :

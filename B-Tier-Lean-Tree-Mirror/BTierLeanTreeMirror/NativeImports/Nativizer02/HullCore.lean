@@ -15,6 +15,7 @@ compatibility at the canonical measure interface.
 PREPARED_UNCOMPILED.
 -/
 import BTierLeanTreeMirror.NativeImports.Nativizer02.InducedCore
+import BTierLeanTreeMirror.NativeImports.Nativizer02.ConstructorCore
 
 open Set Filter Function MeasureTheory Measure ENNReal
 open scoped ENNReal Topology Function BigOperators
