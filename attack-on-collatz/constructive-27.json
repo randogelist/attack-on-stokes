@@ -1,0 +1,61 @@
+{
+  "schema": "collatz-constructive-first-return-v1",
+  "package": "attack-on-collatz",
+  "track": "AUXILIARY_CONSTRUCTIVE_CLOSURE",
+  "primary_folder_target_changed": false,
+  "root_module": "AttackOnCollatz.Constructive27",
+  "root_theorem": "AttackOnCollatz.MONKS_AND_FINITE_RETURN_CERTIFICATE_27_IMPLIES_COLLATZ",
+  "root_target": "+AttackOnCollatz.Constructive27:leanArts",
+  "aggregate_target": "+AttackOnCollatz:leanArts",
+  "dependency": {
+    "name": "CollatzFrontierSuperCandidate",
+    "path": "frontier-super-cofinal",
+    "module": "FrontierSuper.Constructive27"
+  },
+  "statement": {
+    "conclusion": "AttackOnCollatz.CollatzConjecture",
+    "inputs": [
+      "FrontierSuper.DivergentOrbitHitsTwentyModTwentySeven",
+      "FrontierSuper.NontrivialCycleHitsTwentyModTwentySeven",
+      "C : FrontierSuper.FiniteReturnCertificate27",
+      "FrontierSuper.FiniteReturnCertificate27.Valid C"
+    ]
+  },
+  "finite_certificate": {
+    "state_classifier": "n mod stateCount",
+    "decidable_part": "all listed target states have smaller natural rank than their source states",
+    "coverage_obligation": "every actual first return to 20 mod 27 induces a listed residue edge"
+  },
+  "native_work_evidence": [
+    {
+      "module": "FrontierSuper.FirstReturn27",
+      "source": "6281da7dd746230dae857df8ab4d471a402dad9e",
+      "worker": "leaner-e-02",
+      "run": 47870409827,
+      "job": 146808238756,
+      "result": "FINISHED_EXIT_0"
+    },
+    {
+      "module": "FrontierSuper.Capture27",
+      "source": "57eb96e260cc8cae841f770ffea6c9173757df86",
+      "worker": "leaner-e-02",
+      "run": 47872021105,
+      "job": 146813879873,
+      "result": "SUCCESS"
+    },
+    {
+      "module": "FrontierSuper.ReturnCertificate27",
+      "source": "959044406e606047d2056074c55e717342fb9780",
+      "worker": "leaner-e-02",
+      "run": 47872291320,
+      "job": 146814842136,
+      "result": "SUCCESS"
+    }
+  ],
+  "integration_evidence": {
+    "root_wrapper": "SOURCE_INTEGRATED_NATIVE_UNVERIFIED",
+    "aggregate_package": "NATIVE_UNVERIFIED_AFTER_INTEGRATION",
+    "final_certification": "NONE",
+    "database_admission": "NONE"
+  }
+}
