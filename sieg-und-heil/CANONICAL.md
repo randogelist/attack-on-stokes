@@ -2,8 +2,6 @@
 
 ## Evidence-separated status
 
-Two source generations must be kept distinct.
-
 ### Last native work-passed generation
 
 ```lean
@@ -38,38 +36,38 @@ publication.
 ### Current source frontier
 
 ```lean
-MasterPackage.PublicFrontdoorV15.
-  NATIVE_CAYLEY_MASTER_PACKAGE_CANONICAL_MOMENT_PUBLIC_CONDITIONAL_CLOSURE_V15
+MasterPackage.PublicFrontdoorV16.
+  NATIVE_CAYLEY_MASTER_PACKAGE_TRUNCATION_PUBLIC_CONDITIONAL_CLOSURE_V16
 
-MasterPackage.FrontierV7.
-  NATIVE_CAYLEY_MASTER_FRONTIER_V7_CLOSES_V15
+MasterPackage.FrontierV8.
+  NATIVE_CAYLEY_MASTER_FRONTIER_V8_CLOSES_V16
 ```
 
 Exact submitted audit binding:
 
 ```text
-source:    ccef8b005a959ef99e65cdd49cd69138494cf6df
-request:   master-current-v15-ccef8b00-e02-r1
-scheduler: c8dd184e8bd7d1a40560c8a716b2354643170353
+source:    c163131ef1cb6621578e6b57dc4d9b33192631c7
+request:   master-current-v16-c163131e-e02-r1
+scheduler: 8c4560babab8742fde257698ceafb1857ab605cb
 worker:    leaner-e-02
-target:    +MasterPackage.CurrentTopDownAuditV15:leanArts
+target:    +MasterPackage.CurrentTopDownAuditV16:leanArts
 terminal:  UNKNOWN
 ```
 
 Classification:
 
 ```text
-B_TIER_CANONICAL_MOMENT_SUBMITTED_UNVERIFIED
+B_TIER_UNIFORM_TRUNCATION_SUBMITTED_UNVERIFIED
 ```
 
-No V15 native pass is claimed until an exact request-bound terminal receipt is
+No V16 native pass is claimed until an exact request-bound terminal receipt is
 observed.
 
 ---
 
 ## One master identity
 
-The current carrier retains the same six internal sectors:
+The carrier retains the same six internal sectors:
 
 ```text
 zeroLine
@@ -105,96 +103,88 @@ through:
 MasterPackage.NativeCayleyMinimalAX.NATIVE_CAYLEY_MINIMAL_AX_INPUTS
 ```
 
-This replaces the visible registered endpoint
-`ATierGrandRHStructural.cayleyAxiomEndpointPackage` in the current front door.
-The native package explicitly constructs and proves:
-
-```text
-Cayley defect zero iff center
-Cayley contraction one iff center
-unit-step energy saturation iff center
-off-line capture by a positive wedge slope
-```
-
+This replaces the registered structural Cayley axiom endpoint in the current
+front door. The geometric package constructs and proves the defect,
+contraction, energy-saturation, and positive wedge-slope identities directly.
 The literature-conditional TR/CM theorem in the same upstream module is not
-used to construct this geometric identity package.
+used to construct this carrier.
 
 ---
 
 ## Canonical moment carrier
 
-`GPTraceMomentData` and `HausdorffMomentData` have the same coordinate shape.
-The current front door therefore sets:
+The current front door derives GP from the Hausdorff moment tower:
 
 ```lean
 GP := MasterPackage.CanonicalGPHVRRib.gpTraceDataOfHausdorff M
 ```
 
-and proves definitionally:
+Hence:
 
 ```lean
 GPTraceMomentFormulation GP <-> HVRMomentFormulation M
 ```
 
-There is no external `GPTraceHausdorffIdentification` field in the current
-frontier.
-
-The next middle rib remains theoremic:
+is definitional, and:
 
 ```lean
 HVRMomentFormulation M
   <-> BKQRFormulation (derivedBKQRData M)
 ```
 
+remains theoremic. No external GP/HVR coordinate-identification field occurs
+in the current frontier.
+
 ---
 
-## Sampled BKQR/Herglotz rib
+## BKQR/Herglotz reduction
 
-The former opaque input
-
-```text
-BKQRAt <-> HerglotzAt
-```
-
-is split into:
-
-```text
-BKQRHerglotzSamplingIdentification
-  exact plus/minus profile-coordinate equations
-
-BKQRToHerglotzReconstruction
-  the one remaining analytic direction
-```
-
-From exact sampling alone, the source proves:
+Exact marked-coordinate sampling proves:
 
 ```lean
 HerglotzAt -> BKQRAt
 ```
 
-by evaluation at the marked coordinates and continuity of `Complex.re`.
-Therefore only:
+The former opaque reverse implication is now factored through finite
+truncations.
 
-```text
-BKQRAt -> HerglotzAt
+```lean
+BKQRHerglotzTruncationRepresentation
 ```
 
-remains an analytic reconstruction frontier.
+contains:
+
+```text
+one finite-coordinate BKQR representation for every truncation
+uniform approximation of the full profile in the cutoff variable
+convergence of the finite target profiles to the full target
+```
+
+The theorem:
+
+```lean
+BKQR_AT_TO_HERGLOTZ_AT_OF_TRUNCATION_REPRESENTATION
+```
+
+uses a three-term metric estimate to pass from fixed finite-coordinate
+convergence to the full profile. Thus the active analytic frontier is no longer
+an unnamed logical implication; it is explicit uniform tail control.
 
 ---
 
-## Current V7 frontier
+## Current V8 frontier
 
 ```text
 1. Six concrete AHVR sector obligations
 2. AHVR <-> canonical GP, sector by sector
 3. Exact BKQR/Herglotz marked-coordinate sampling
-4. BKQR -> Herglotz analytic reconstruction
+4. Finite truncation representations with uniform profile tails
+   and convergent target truncations
 ```
 
-The previously listed GP/HVR coordinate-identification group and the reverse
-Herglotz-to-BKQR logical field have both been removed from the current source
-frontier.
+The GP/HVR identification obligation, the reverse Herglotz-to-BKQR logical
+field, and the opaque BKQR-to-Herglotz reconstruction field have all been
+removed from the current source frontier.
 
 ---
 
@@ -224,16 +214,11 @@ These equivalences and implications do not inhabit any open Challenger.
 
 ## Promotion boundary
 
-A source theorem, exact identity, successful native work check, and final
-certification are different evidence stages.
-
-Current state:
-
 ```text
 V9 native work pass:        ESTABLISHED
-V15 source:                 PUBLISHED
-V15 immutable request:      SUBMITTED
-V15 terminal result:        UNKNOWN
+V16 source:                 PUBLISHED
+V16 immutable request:      SUBMITTED
+V16 terminal result:        UNKNOWN
 final certification:        NONE
 database admission:         NONE
 theorem-binary publication: NONE
