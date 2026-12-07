@@ -1,0 +1,18 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v4",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "theorem": "MasterPackage.PublicFrontdoorV4.MASTER_PACKAGE_PUBLIC_CONDITIONAL_CLOSURE_V4",
+  "theoremic_representation_ribs": [
+    "HVR_MOMENT<->BKQR"
+  ],
+  "remaining_external_representation_ribs": [
+    "AHVR<->GP",
+    "GP<->HVR_MOMENT",
+    "BKQR<->HERGLOTZ"
+  ],
+  "exact_challenger_specializations": 6,
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}
