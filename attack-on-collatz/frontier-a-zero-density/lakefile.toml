@@ -8,6 +8,9 @@ path = "../../LeanCutout/NativeMathlib/Mathlib433"
 
 [[lean_lib]]
 name = "FrontierAZeroDensity"
+
+[[lean_lib]]
+name = "FrontierAActualProfile"
 roots = ["ActualRestartProfile"]
 globs = [
   "ActualRestartProfile",
