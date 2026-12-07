@@ -104,6 +104,65 @@ private theorem iterate_zero_root (t : ℕ) : iterate t 0 = 0 := by
   | succ t ih =>
       simpa [iterate, step] using ih
 
+/-- The concrete phase/depth pair attached to one integer by a finite defect
+certificate. -/
+def defectLexMeasure27
+    (C : DefectLexReturnCertificate27) (n : ℕ) : ℕ × ℕ :=
+  (C.phaseRank (C.stateOf n), C.depth n)
+
+/-- Pull back lexicographic natural-number descent along the concrete
+certificate measure. -/
+def DefectLexOrder27
+    (C : DefectLexReturnCertificate27) : ℕ → ℕ → Prop :=
+  InvImage
+    (Prod.Lex (fun a b : ℕ => a < b) (fun a b : ℕ => a < b))
+    (defectLexMeasure27 C)
+
+/-- The concrete certificate order is well-founded independently of whether
+all first returns are covered. -/
+theorem wellFounded_defectLexOrder27
+    (C : DefectLexReturnCertificate27) :
+    WellFounded (DefectLexOrder27 C) := by
+  unfold DefectLexOrder27
+  exact InvImage.wf (defectLexMeasure27 C)
+    (wellFounded_lt.prod_lex wellFounded_lt)
+
+/-- Every locally checked compatible edge strictly lowers the concrete
+lexicographic phase/two-adic-depth measure. -/
+theorem defectLexMeasure27_lt_of_checkedEdge
+    (C : DefectLexReturnCertificate27)
+    (hcheck : C.check = true)
+    {edge : DefectLexReturnEdge27 C.stateCount}
+    (hedge : edge ∈ C.edges)
+    {m n : ℕ}
+    (hcompatible : C.EdgeCompatible edge m n) :
+    DefectLexOrder27 C m n := by
+  unfold DefectLexOrder27 defectLexMeasure27
+  unfold DefectLexReturnCertificate27.EdgeCompatible at hcompatible
+  rcases hcompatible with ⟨hm, hn, hdynamic⟩
+  have hedgeCheck : C.checkEdge edge = true :=
+    defectLexCheckEdges_sound C C.edges hcheck edge hedge
+  unfold DefectLexReturnCertificate27.checkEdge at hedgeCheck
+  cases hkind : edge.kind with
+  | phase =>
+      simp only [hkind] at hedgeCheck hdynamic
+      apply Prod.lex_def.mpr
+      left
+      have hphase := of_decide_eq_true hedgeCheck
+      simpa [hm, hn] using hphase
+  | depth =>
+      simp only [hkind, Bool.and_eq_true] at hedgeCheck hdynamic
+      apply Prod.lex_def.mpr
+      right
+      constructor
+      · have hphase := of_decide_eq_true hedgeCheck.1
+        simpa [hm, hn] using hphase
+      · unfold DefectLexReturnCertificate27.depth
+        exact padicValNat_two_lt_of_dyadic_transport
+          (of_decide_eq_true hedgeCheck.2.1)
+          (of_decide_eq_true hedgeCheck.2.2)
+          hdynamic.1 hdynamic.2.1 hdynamic.2.2
+
 /-- A bad point already in the selected section eventually encounters a bad
 uncovered first return.  If its first return is covered, the checked edge
 strictly lowers the certificate's well-founded lexicographic measure. -/
@@ -124,209 +183,4 @@ theorem badSection_mem_badUncoveredSaturation27
       ∃ edge : DefectLexReturnEdge27 C.stateCount,
         edge ∈ C.edges ∧ C.EdgeCompatible edge m n
   · obtain ⟨edge, hedge, hcompatible⟩ := hcovered
-    have hlt : DefectLexOrder27 C m n :=
-      defectLexMeasure27_lt_of_checkedEdge hcheck hedge hcompatible
-    have hmBad : ¬ ReachesOne m := by
-      intro hmReach
-      exact hbad (reachesOne_of_firstReturn27 hreturn hmReach)
-    obtain ⟨j, a, hja, ha⟩ := ih m hlt hreturn.2.1 hmBad
-    rcases hreturn with
-      ⟨_hsource, _htarget, steps, _hsteps, hhit, _hfirst⟩
-    refine ⟨steps + j, a, ?_, ha⟩
-    rw [iterate_add_constructive27]
-    have hrootHit : iterate steps n = m :=
-      (iterate_eq_frontier steps n).trans hhit
-    rw [hrootHit]
-    exact hja
-  · refine ⟨0, n, rfl, hbad, ?_⟩
-    refine ⟨m, hreturn, ?_⟩
-    intro edge hedge hcompatible
-    exact hcovered ⟨edge, hedge, hcompatible⟩
-
-/-- Every positive bad start reaches the saturated bad-uncovered support. -/
-theorem rootBad_mem_badUncoveredSaturation27
-    (C : DefectLexReturnCertificate27)
-    (hcheck : C.check = true)
-    {n : ℕ} (hn : 0 < n) (hbad : ¬ ReachesOne n) :
-    BadUncoveredSaturation27 C n := by
-  have hbadFrontier : FrontierSuper.Bad n := by
-    intro hreach
-    exact hbad ((reachesOne_iff_frontier n).2 hreach)
-  obtain ⟨k, hsectionFrontier⟩ :=
-    badOrbitHitsTwentyModTwentySeven_unconditional n hn hbadFrontier
-  have hsection : TwentyModTwentySeven (iterate k n) := by
-    rw [iterate_eq_frontier]
-    exact hsectionFrontier
-  have htargetBad : ¬ ReachesOne (iterate k n) := by
-    intro htargetReach
-    exact hbad (reachesOne_of_iterate_reachesOne n k htargetReach)
-  obtain ⟨j, a, hja, ha⟩ :=
-    badSection_mem_badUncoveredSaturation27 C hcheck
-      (iterate k n) hsection htargetBad
-  refine ⟨k + j, a, ?_, ha⟩
-  rw [iterate_add_constructive27]
-  exact hja
-
-/-- Membership in the saturated bad-uncovered support implies positive
-nonconvergence of the original start. -/
-theorem rootBad_of_badUncoveredSaturation27
-    (C : DefectLexReturnCertificate27)
-    {n : ℕ} (hsaturation : BadUncoveredSaturation27 C n) :
-    0 < n ∧ ¬ ReachesOne n := by
-  rcases hsaturation with ⟨j, a, hja, haBad, haUncovered⟩
-  rcases haUncovered with ⟨m, hreturn, _huncovered⟩
-  have haPos : 0 < a :=
-    FrontierSuper.twentyModTwentySeven_pos hreturn.1
-  have hnPos : 0 < n := by
-    by_contra hn
-    have hnZero : n = 0 := Nat.eq_zero_of_not_pos hn
-    subst n
-    rw [iterate_zero_root] at hja
-    omega
-  refine ⟨hnPos, ?_⟩
-  intro hnReach
-  have htail : ∃ k : ℕ, iterate k (iterate j n) = 1 :=
-    iterate_tail_reaches_one hnReach j
-  rw [hja] at htail
-  exact haBad htail
-
-/-- Structural support identity: for every locally checked finite edge table,
-its saturated bad-uncovered support is exactly the actual bad set used by
-FRONTIER_A. -/
-theorem frontierABad_iff_badUncoveredSaturation27
-    (C : DefectLexReturnCertificate27)
-    (hcheck : C.check = true) (n : ℕ) :
-    CollatzHypothesisDischarge.Bad n ↔ BadUncoveredSaturation27 C n := by
-  constructor
-  · intro hbad
-    have hroot := (frontierABad_iff_rootBad n).1 hbad
-    exact rootBad_mem_badUncoveredSaturation27 C hcheck hroot.1 hroot.2
-  · intro hsaturation
-    exact (frontierABad_iff_rootBad n).2
-      (rootBad_of_badUncoveredSaturation27 C hsaturation)
-
-/-- One common support envelope, independent of the restart-layer index. -/
-def frontierAUncoveredEnvelope27
-    (C : DefectLexReturnCertificate27) (N _k : ℕ) : ℝ :=
-  DaggerMazur.density (BadUncoveredSaturation27 C) (N + 1)
-
-/-- The common support envelope is definitionally the actual bad harmonic mass
-once the local edge table has passed its checker. -/
-theorem frontierAUncoveredEnvelope27_eq_actualBadMass
-    (C : DefectLexReturnCertificate27)
-    (hcheck : C.check = true) (N k : ℕ) :
-    frontierAUncoveredEnvelope27 C N k =
-      CollatzHypothesisDischarge.actualBadMass N := by
-  have hpred :
-      BadUncoveredSaturation27 C = CollatzHypothesisDischarge.Bad := by
-    funext n
-    exact propext
-      (frontierABad_iff_badUncoveredSaturation27 C hcheck n).symm
-  unfold frontierAUncoveredEnvelope27
-  rw [hpred]
-  rfl
-
-/-- The saturated support envelope dominates every actual failure layer. -/
-theorem frontierAUncoveredEnvelope27_actualLayerMajorant
-    (C : DefectLexReturnCertificate27)
-    (hcheck : C.check = true) :
-    CollatzHardFrontier.ActualLayerMajorant
-      (frontierAUncoveredEnvelope27 C) := by
-  intro N k hk
-  rw [frontierAUncoveredEnvelope27_eq_actualBadMass C hcheck N k]
-  exact CollatzActualProfile.LAYER_MASS_LE_BAD N k
-
-/-- Cofinal dyadic smallness of the one common saturated-support envelope. -/
-def CofinalSaturatedBadUncoveredHarmonicSmall27
-    (C : DefectLexReturnCertificate27) : Prop :=
-  ∀ q N₀ : ℕ, ∃ N : ℕ, N₀ ≤ N ∧
-    DaggerMazur.density (BadUncoveredSaturation27 C) (N + 1) ≤
-      (1 / 2 : ℝ) ^ q
-
-/-- The support-smallness statement is exactly a FRONTIER_A dyadic-majorant
-provider for the rank-one envelope. -/
-theorem frontierAUncoveredEnvelope27_cofinalDyadicMajorant
-    (C : DefectLexReturnCertificate27)
-    (hsmall : CofinalSaturatedBadUncoveredHarmonicSmall27 C) :
-    CollatzHardFrontier.CofinalDyadicMajorant
-      (frontierAUncoveredEnvelope27 C) := by
-  intro q N₀
-  obtain ⟨N, hN, hsmallN⟩ := hsmall q N₀
-  refine ⟨N, hN, ?_⟩
-  intro k hk
-  simpa [frontierAUncoveredEnvelope27] using hsmallN
-
-/-- Structurally merged witness: finite return data plus one common support
-smallness statement. -/
-structure FrontierAUncoveredReturnExchangeWitness27 where
-  certificate : DefectLexReturnCertificate27
-  checked : certificate.check = true
-  supportSmall :
-    CofinalSaturatedBadUncoveredHarmonicSmall27 certificate
-
-namespace FrontierAUncoveredReturnExchangeWitness27
-
-/-- The exact majorant certificate expected by the frozen FRONTIER_A package. -/
-def toFrontierMajorantCertificate
-    (W : FrontierAUncoveredReturnExchangeWitness27) :
-    CollatzZeroDensityATier.FrontierMajorantCertificate where
-  U := frontierAUncoveredEnvelope27 W.certificate
-  sound :=
-    frontierAUncoveredEnvelope27_actualLayerMajorant
-      W.certificate W.checked
-  cofinalSmall :=
-    frontierAUncoveredEnvelope27_cofinalDyadicMajorant
-      W.certificate W.supportSmall
-
-/-- The structurally merged support witness establishes the actual restart
-frontier itself, not merely a downstream implication from it. -/
-theorem actualFrontier
-    (W : FrontierAUncoveredReturnExchangeWitness27) :
-    CollatzActualProfile.ActualFrontier :=
-  CollatzZeroDensityATier.FRONTIER_MAJORANT_CERTIFICATE_IMPLIES_ACTUAL_FRONTIER
-    W.toFrontierMajorantCertificate
-
-/-- Explicit-premise Collatz closure, without consuming the literature axiom
-bundled in the frozen zero-density package. -/
-theorem publishedOrdinaryCollatz_of_predecessorDensity
-    (W : FrontierAUncoveredReturnExchangeWitness27)
-    (hPred : CollatzHypothesisDischarge.ActualPredecessorDensity) :
-    PublishedOrdinaryCollatz := by
-  apply frontierACollatz_iff_publishedOrdinaryCollatz.mp
-  exact CollatzDirectBasin.ACTUAL_FRONTIER_PREDECESSOR_CLOSURE
-    W.actualFrontier hPred
-
-/-- Root shortcut-map form of the explicit-premise closure. -/
-theorem collatzConjecture_of_predecessorDensity
-    (W : FrontierAUncoveredReturnExchangeWitness27)
-    (hPred : CollatzHypothesisDischarge.ActualPredecessorDensity) :
-    CollatzConjecture :=
-  collatzConjecture_iff_publishedOrdinaryCollatz.mpr
-    (W.publishedOrdinaryCollatz_of_predecessorDensity hPred)
-
-/-- Literature-bound wrapper.  Its only nonstandard dependency is the explicit
-Mazur predecessor-density declaration already isolated by the frozen
-FRONTIER_A zero-density package. -/
-theorem publishedOrdinaryCollatz_of_mazurLiterature
-    (W : FrontierAUncoveredReturnExchangeWitness27) :
-    PublishedOrdinaryCollatz := by
-  apply frontierACollatz_iff_publishedOrdinaryCollatz.mp
-  exact CollatzZeroDensityATier.MAZUR_FRONTIER_MAJORANT_ZERO_DENSITY_IMPLIES_COLLATZ
-    W.toFrontierMajorantCertificate
-
-end FrontierAUncoveredReturnExchangeWitness27
-
-/-- Public structural-merge endpoint. -/
-theorem FRONTIER_A_STRUCTURAL_MERGE_OF_UNCOVERED_RETURN_EXCHANGE_27
-    (W : FrontierAUncoveredReturnExchangeWitness27) :
-    CollatzActualProfile.ActualFrontier :=
-  W.actualFrontier
-
-/-- Explicit Mazur-premise endpoint from the same structurally merged object. -/
-theorem FRONTIER_A_UNCOVERED_RETURN_EXCHANGE_27_IMPLIES_COLLATZ
-    (W : FrontierAUncoveredReturnExchangeWitness27)
-    (hPred : CollatzHypothesisDischarge.ActualPredecessorDensity) :
-    CollatzConjecture :=
-  W.collatzConjecture_of_predecessorDensity hPred
-
-end AttackOnCollatz
+    h
