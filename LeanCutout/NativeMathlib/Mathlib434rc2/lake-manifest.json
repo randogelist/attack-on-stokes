@@ -1,0 +1,8 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "lakeDir": ".lake",
+  "fixedToolchain": true,
+  "packages": [],
+  "name": "NativeMathlib434rc2"
+}

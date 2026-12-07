@@ -1,0 +1,39 @@
+name = "NativeMathlib433Support"
+version = "4.33.0"
+defaultTargets = ["Aesop", "Batteries", "ImportGraph", "LeanSearchClient", "Plausible", "ProofWidgets", "Qq"]
+fixedToolchain = true
+platformIndependent = true
+restoreAllArtifacts = true
+
+[[lean_lib]]
+name = "Aesop"
+srcDir = "../MMSMFoundation"
+
+[[lean_lib]]
+name = "Batteries"
+srcDir = "../MMSMFoundation"
+leanOptions = { linter.missingDocs = true }
+
+[[lean_lib]]
+name = "ImportGraph"
+srcDir = "../MMSMFoundation"
+roots = []
+globs = ["ImportGraph.+"]
+
+[[lean_lib]]
+name = "LeanSearchClient"
+srcDir = "../MMSMFoundation"
+
+[[lean_lib]]
+name = "Plausible"
+srcDir = "../MMSMFoundation"
+
+[[lean_lib]]
+name = "ProofWidgets"
+srcDir = "../MMSMFoundation"
+roots = []
+globs = ["ProofWidgets.+"]
+
+[[lean_lib]]
+name = "Qq"
+srcDir = "../MMSMFoundation"

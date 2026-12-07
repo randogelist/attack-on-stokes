@@ -1,0 +1,49 @@
+name = "NativeMathlib434rc2"
+version = "4.34.0-rc2"
+srcDir = "Sources"
+defaultTargets = ["Mathlib"]
+fixedToolchain = true
+platformIndependent = true
+restoreAllArtifacts = true
+
+[[lean_lib]]
+name = "Mathlib"
+
+[lean_lib.leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = true
+weak.linter.checkInitImports = true
+weak.linter.allScriptsDocumented = true
+weak.linter.pythonStyle = true
+weak.linter.style.longFile = 1500
+
+[[lean_lib]]
+name = "Aesop"
+
+[[lean_lib]]
+name = "Batteries"
+
+[lean_lib.leanOptions]
+linter.missingDocs = true
+
+[[lean_lib]]
+name = "ImportGraph"
+roots = []
+globs = ["ImportGraph.+"]
+
+[[lean_lib]]
+name = "LeanSearchClient"
+
+[[lean_lib]]
+name = "Plausible"
+
+[[lean_lib]]
+name = "ProofWidgets"
+roots = []
+globs = ["ProofWidgets.+"]
+
+[[lean_lib]]
+name = "Qq"
