@@ -27,7 +27,7 @@ def ShiftPatternLaw (H : ShiftPattern) : Prop :=
       Tendsto
         (fun X : ℕ => H.weightedCorrelation X / (X : ℝ))
         atTop
-        (𝓝 H.singularSeries)
+        (Filter.nhds H.singularSeries)
 
 /-- Two-point fixed-shift pattern of gap d. -/
 def pairPattern (d : ℕ) : ShiftPattern where
@@ -115,6 +115,7 @@ def AffineTailPrimeCountPositiveSector : Prop :=
 theorem AFFINE_TAIL_PRIME_COUNT_POSITIVE_TO_DICKSON
     (h : AffineTailPrimeCountPositiveSector) :
     FiniteAffineSystem.DicksonConjecture := by
+  classical
   intro S hEligible R
   obtain ⟨X, _hRX, hcount⟩ := h S hEligible R
   have hnonempty :
