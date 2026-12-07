@@ -4,6 +4,7 @@ import AttackOnHardyLittlewood.PairCore
 import AttackOnHardyLittlewood.PairEndpoint
 import AttackOnHardyLittlewood.PairFrontier
 import AttackOnHardyLittlewood.ChebyshevCurvature
+import AttackOnHardyLittlewood.ChebyshevShell
 import AttackOnHardyLittlewood.PairBridgeFrontier
 import AttackOnHardyLittlewood.ConditionalClosure
 import AttackOnHardyLittlewood.PairPrebuild
