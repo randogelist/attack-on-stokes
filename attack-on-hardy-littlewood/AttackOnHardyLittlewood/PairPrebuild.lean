@@ -23,7 +23,7 @@ def pairPrebuildStatements : PairStatements where
   renormalizedRamanujanGram := True
 
 /-- Synthetic witnesses for `AX_RH` and `WX_PAIR_LOGDERIV_GRAM`. -/
-def pairPrebuildAXWXInputs : PairAxiomInputs pairPrebuildStatements where
+theorem pairPrebuildAXWXInputs : PairAxiomInputs pairPrebuildStatements where
   AX_RH := True.intro
   WX_PAIR_LOGDERIV_GRAM := True.intro
 
