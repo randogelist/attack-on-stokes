@@ -1,0 +1,39 @@
+{
+  "schema": "sieg-und-heil-sector-identity-v1",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "architecture": {
+    "master_identity": "forall MasterSector, AHVRSectorStatement U AX sector",
+    "master_formulations": [
+      "AHVR",
+      "GP",
+      "HVR",
+      "BKQR",
+      "HERGLOTZ"
+    ],
+    "specialisations": [
+      "ZERO_LINE",
+      "ONE_POINT",
+      "AFFINE",
+      "AFFINE_TAIL",
+      "TWIN_GP",
+      "GOLDBACH_REFLECTION"
+    ],
+    "challengers": [
+      "UNIVERSAL_RH",
+      "AHVRPNT",
+      "DICKSON",
+      "HARDY_LITTLEWOOD",
+      "TWIN_PRIME",
+      "STRONG_GOLDBACH"
+    ],
+    "wx_inputs": [
+      "WX_AX_TO_MASTER_AHVR",
+      "WX_MASTER_EQUIVALENCE_ATLAS"
+    ]
+  },
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE",
+    "database_admission": "NONE"
+  }
+}

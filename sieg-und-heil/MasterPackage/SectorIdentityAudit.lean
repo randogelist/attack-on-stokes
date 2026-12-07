@@ -1,0 +1,18 @@
+import MasterPackage.SectorIdentity
+
+set_option autoImplicit false
+
+#check MasterPackage.SectorIdentity.MasterSector
+#check MasterPackage.SectorIdentity.MASTER_FORMULATION_AHVR
+#check MasterPackage.SectorIdentity.MASTER_FORMULATION_GP
+#check MasterPackage.SectorIdentity.MASTER_FORMULATION_HVR
+#check MasterPackage.SectorIdentity.MASTER_FORMULATION_BKQR
+#check MasterPackage.SectorIdentity.MASTER_FORMULATION_HERGLOTZ
+#check MasterPackage.SectorIdentity.SPECIALISATION_ZERO_LINE
+#check MasterPackage.SectorIdentity.SPECIALISATION_AFFINE
+#check MasterPackage.SectorIdentity.SPECIALISATION_TWIN_GP
+#check MasterPackage.SectorIdentity.SPECIALISATION_GOLDBACH_REFLECTION
+#check MasterPackage.SectorIdentity.REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
+
+#print axioms MasterPackage.SectorIdentity.MASTER_FORMULATION_AHVR_DEFEATS_CHALLENGERS
+#print axioms MasterPackage.SectorIdentity.REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS
