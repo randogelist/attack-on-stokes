@@ -1,0 +1,6 @@
+import AttackOnCollatz.AHVRSupportFrontierAExecutableConcrete1000
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.NONEMPTY_CHECKED_FRONTIER_A_PRIME_BATCH_1000
+#print axioms AttackOnCollatz.FRONTIER_A_ALL_PRIMES_LE_1000_REACH_ONE
