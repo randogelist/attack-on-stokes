@@ -1,0 +1,34 @@
+import MasterPackage.FrontierV6
+
+set_option autoImplicit false
+
+/-!
+# Current native-Cayley MASTER_PACKAGE audit V14
+
+The audit separates three facts:
+
+1. the Cayley structural interface is inhabited by the native geometric
+   construction;
+2. Herglotz -> BKQR is theoremic from exact marked-coordinate sampling;
+3. the current conditional capstone uses only explicit frontier arguments.
+-/
+
+#check LanglandsAssembly.NativeTRCMForwardClosure.nativeCayleyIdentityPackage
+#check MasterPackage.NativeCayleyMinimalAX.NATIVE_CAYLEY_MINIMAL_AX_INPUTS
+
+#check MasterPackage.BKQRHerglotzSamplingRib.HERGLOTZ_AT_TO_BKQR_AT_OF_SAMPLING
+#check MasterPackage.FiveFormulationsV5.REDUCED_FIVE_FORMULATION_CLOSURE_V5
+
+#check MasterPackage.PublicFrontdoorV14.NATIVE_CAYLEY_MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V14
+#check MasterPackage.FrontierV6.NATIVE_CAYLEY_MASTER_FRONTIER_V6_CLOSES_V14
+
+#print axioms LanglandsAssembly.NativeTRCMForwardClosure.NativeCayley.dyadicScale_eq_one_iff
+#print axioms LanglandsAssembly.NativeTRCMForwardClosure.NativeCayley.cayleyDefect_eq_zero_iff
+#print axioms LanglandsAssembly.NativeTRCMForwardClosure.NativeCayley.cayleyContraction_eq_one_iff
+#print axioms LanglandsAssembly.NativeTRCMForwardClosure.NativeCayley.cayleyStep_unit_saturates_iff_center
+#print axioms LanglandsAssembly.NativeTRCMForwardClosure.NativeCayley.offLineCapturedBySlope
+#print axioms LanglandsAssembly.NativeTRCMForwardClosure.nativeCayleyIdentityPackage
+
+#print axioms MasterPackage.BKQRHerglotzSamplingRib.HERGLOTZ_AT_TO_BKQR_AT_OF_SAMPLING
+#print axioms MasterPackage.PublicFrontdoorV14.NATIVE_CAYLEY_MASTER_PACKAGE_SAMPLED_HERGLOTZ_PUBLIC_CONDITIONAL_CLOSURE_V14
+#print axioms MasterPackage.FrontierV6.NATIVE_CAYLEY_MASTER_FRONTIER_V6_CLOSES_V14
