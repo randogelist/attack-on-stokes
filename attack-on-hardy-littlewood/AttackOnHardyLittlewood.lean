@@ -3,6 +3,7 @@ import AttackOnHardyLittlewood.Endpoint
 import AttackOnHardyLittlewood.PairCore
 import AttackOnHardyLittlewood.PairEndpoint
 import AttackOnHardyLittlewood.PairFrontier
+import AttackOnHardyLittlewood.PairBridgeFrontier
 import AttackOnHardyLittlewood.ConditionalClosure
 import AttackOnHardyLittlewood.PairPrebuild
 import AttackOnHardyLittlewood.PairWorkCheck
