@@ -49,7 +49,7 @@ def strengthenedPrebuildStatements : StrengthenedStatements where
   twoFamilyDensityRatio := fun _ _ => True
 
 /-- Every implication in the strengthened bridge, instantiated by tautologies. -/
-def strengthenedPrebuildSpine :
+theorem strengthenedPrebuildSpine :
     StrengthenedBridgeSpine strengthenedPrebuildStatements where
   localFactorsOfEligible := by
     intro _ _
@@ -110,7 +110,7 @@ def strengthenedPrebuildInterface :
     trivial
 
 /-- Closed arithmetic admission for the prebuild pair. -/
-def strengthenedPrebuildAdmission :
+theorem strengthenedPrebuildAdmission :
     PairAdmission strengthenedPrebuildStatements strengthenedPrebuildPair where
   primitive := True.intro
   admissible := True.intro
