@@ -1,0 +1,20 @@
+{
+  "schema": "sieg-und-heil-ax-link-cycle-v2",
+  "prepared_from": "11c7cda5459d280908e4fd3a54944e14bd56efc8",
+  "status": "PREPARED",
+  "package": "sieg-und-heil",
+  "correction": "WX_AX_TO_MASTER_AHVR is now parameterized by the exact AX bundle rather than all hypothetical AX bundles",
+  "capstone": "MasterPackage.SemanticCoreV3.REGISTERED_AX_TWO_WX_MASTER_PACKAGE_DEFEATS_CHALLENGERS",
+  "tests": [
+    {
+      "slot": "C",
+      "target": "+MasterPackage.SemanticCoreV3:leanArts",
+      "worker": "leaner-e-03"
+    },
+    {
+      "slot": "D",
+      "target": "+MasterPackage.SemanticCoreV3Audit:leanArts",
+      "worker": "leaner-e-04"
+    }
+  ]
+}
