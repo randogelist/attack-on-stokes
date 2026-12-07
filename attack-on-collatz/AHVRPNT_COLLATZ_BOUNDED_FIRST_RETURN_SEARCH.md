@@ -51,7 +51,7 @@ record into one accepted finite raw batch.
 
 ## Cofinal search provider
 
-The new residual provider is
+The residual provider is
 
 ```text
 CofinalSuccessfulBoundedSectionOutcomeSearch27 C
@@ -78,25 +78,73 @@ AHVRPNT_PRIME_SUPPORT_OF_COFINAL_BOUNDED_FIRST_RETURN_SEARCH_27
 nonempty_nestedPrimeBatches_of_cofinal_boundedFirstReturnSearch27
 ```
 
-## Improvement over arbitrary batches
+## Exact converse
 
-The earlier interface required existence of some accepted finite batch. The new
-interface fixes the candidate enumeration and search order. An external program
-no longer chooses an arbitrary proof format; it only evaluates a deterministic
-finite search and records its returned outcomes.
-
-## Remaining obligation
-
-The current module proves the forward closure
+`AHVRSupportBoundedFirstReturnSearchEquivalence27.lean` proves the converse.
+Assume `CollatzConjecture`. For a finite cutoff `X`, choose one finite
+reach-to-one time for every section input below `X` and define
 
 ```text
-cofinal deterministic search success -> Collatz.
+collatzSectionSearchBudget27 hCollatz X
 ```
 
-A converse can be added by extracting, from Collatz on each finite cutoff, one
-uniform budget dominating all chosen reach-to-one times. That converse is a
-finite-max construction and is not required for soundness of the search front
-door.
+as the sum of those finitely many times. Every individual time is bounded by
+that sum. The corresponding direct `reachesOne` candidate therefore occurs in
+the fixed deterministic candidate list. Since it passes the Boolean checker,
+the first-success search returns an accepted result.
 
-No theorem here proves that the search succeeds cofinally, constructs the
-finite defect certificate, or establishes unconditional Collatz.
+Thus Collatz produces a successful deterministic search at every cutoff, and
+hence cofinally.
+
+For any fixed finite defect certificate `C` satisfying
+
+```text
+C.check = true
+```
+
+the branch proves the exact equivalences
+
+```text
+CollatzConjecture
+  <-> CofinalSuccessfulBoundedSectionOutcomeSearch27 C
+
+PublishedOrdinaryCollatz
+  <-> CofinalSuccessfulBoundedSectionOutcomeSearch27 C
+
+CofinalSuccessfulBoundedSectionOutcomeSearch27 C
+  <-> CofinalCheckedSectionOutcomeBatches27 C.
+```
+
+The AHVR-facing endpoint is
+
+```text
+AHVRPNT_COLLATZ_IFF_COFINAL_BOUNDED_FIRST_RETURN_SEARCH_27
+```
+
+## Interpretation
+
+The fixed deterministic search is not merely a sufficient certification
+procedure. Relative to one checked finite edge table, its cofinal success is an
+exact reformulation of Collatz.
+
+The finite edge table does not need to classify every successful input by a
+first-return edge: a direct finite path to `1` is accepted first. The search
+front door is therefore weaker than a global `CoversFirstReturns` premise while
+remaining completely finite at every cutoff.
+
+## Remaining mathematical obligation
+
+The formal reduction does not prove that there exists a useful finite
+`DefectLexReturnCertificate27` whose checker succeeds and whose deterministic
+search succeeds cofinally. That existence statement is now the isolated
+constructive target:
+
+```text
+exists C : DefectLexReturnCertificate27,
+  C.check = true and
+  CofinalSuccessfulBoundedSectionOutcomeSearch27 C.
+```
+
+By the exact equivalence, proving this target proves Collatz; conversely,
+Collatz supplies cofinal search success for every already checked finite edge
+table. No unconditional Collatz claim follows from the interface alone.
