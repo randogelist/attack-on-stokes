@@ -25,6 +25,6 @@ import Zeta7Spine.ActualMomentCertificate
 
 import Zeta7Spine.CofinalLogMargin
 import Zeta7Spine.RecoveryRateBudget
+import Zeta7Spine.RecoveryClosureBridge
 
 /-! Independent source edges for the zeta-seven intermediate admission spine. -/
-import Zeta7Spine.RecoveryClosureBridge
