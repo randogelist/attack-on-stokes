@@ -3,7 +3,7 @@ import FrontierSuper.Arithmetic
 /-!
 # First-return reduction on the section `20 mod 27`
 
-This module isolates a constructive Collatz front door.  The two external
+This module isolates a constructive Collatz front door. The two external
 mathematical inputs remain explicit:
 
 * every hypothetical bad positive orbit reaches `20 mod 27`;
@@ -11,7 +11,7 @@ mathematical inputs remain explicit:
   section.
 
 The module proves that these two inputs imply shortcut Collatz and hence the
-ordinary positive-integer Collatz statement.  No literature theorem or ranking
+ordinary positive-integer Collatz statement. No literature theorem or ranking
 certificate is asserted by definition.
 -/
 
@@ -29,16 +29,13 @@ def BadOrbitHitsTwentyModTwentySeven : Prop :=
   ∀ n : ℕ, 0 < n → Bad n →
     ∃ k : ℕ, TwentyModTwentySeven (iter shortcut k n)
 
-/-- Data witnessing that `m` is the first positive return of `n` to
-`20 mod 27`.  This lives in `Type` because its step count is used by the
-subsequent arithmetic proof. -/
-structure FirstReturn27 (m n : ℕ) where
-  source_mem : TwentyModTwentySeven n
-  target_mem : TwentyModTwentySeven m
-  steps : ℕ
-  steps_pos : 0 < steps
-  hits : iter shortcut steps n = m
-  no_earlier :
+/-- `m` is the first positive return of `n` to `20 mod 27`. -/
+def FirstReturn27 (m n : ℕ) : Prop :=
+  TwentyModTwentySeven n ∧
+  TwentyModTwentySeven m ∧
+  ∃ steps : ℕ,
+    0 < steps ∧
+    iter shortcut steps n = m ∧
     ∀ j : ℕ, 0 < j → j < steps →
       ¬ TwentyModTwentySeven (iter shortcut j n)
 
@@ -76,12 +73,13 @@ theorem bad_iter {n : ℕ} (h : Bad n) (k : ℕ) :
 /-- A first return of a bad source is bad. -/
 theorem bad_of_firstReturn27 {m n : ℕ}
     (hbad : Bad n) (hret : FirstReturn27 m n) : Bad m := by
-  have h := bad_iter hbad hret.steps
-  rw [hret.hits] at h
+  obtain ⟨_hn, _hm, steps, _hsteps, hhit, _hfirst⟩ := hret
+  have h := bad_iter hbad steps
+  rw [hhit] at h
   exact h
 
 /-- Bad-orbit capture produces an actual first return from every bad section
-point.  The first return is selected by the well-ordering of `ℕ`. -/
+point. The first return is selected by the well-ordering of `ℕ`. -/
 theorem firstReturn27_of_bad
     (hCapture : BadOrbitHitsTwentyModTwentySeven)
     {n : ℕ} (hn : 0 < n) (hsec : TwentyModTwentySeven n)
@@ -99,14 +97,7 @@ theorem firstReturn27_of_bad
   have ht :
       0 < t ∧ TwentyModTwentySeven (iter shortcut t n) := by
     simpa [t] using Nat.find_spec hhit
-  refine ⟨iter shortcut t n, ?_⟩
-  refine
-    { source_mem := hsec
-      target_mem := ht.2
-      steps := t
-      steps_pos := ht.1
-      hits := rfl
-      no_earlier := ?_ }
+  refine ⟨iter shortcut t n, hsec, ht.2, t, ht.1, rfl, ?_⟩
   intro j hj hlt hjsec
   have hmin :
       ¬ (0 < j ∧ TwentyModTwentySeven (iter shortcut j n)) :=
@@ -133,7 +124,7 @@ theorem section_reachesOne_of_returnRanking27
         rank m < rank n := hRank hret
         _ = r := hr
     have hmReach : ReachesOne m :=
-      ih (rank m) hmRank m rfl hret.target_mem
+      ih (rank m) hmRank m rfl hret.2.1
     exact (bad_of_firstReturn27 hbad hret) hmReach
   intro n hsec
   exact aux (rank n) n rfl hsec
