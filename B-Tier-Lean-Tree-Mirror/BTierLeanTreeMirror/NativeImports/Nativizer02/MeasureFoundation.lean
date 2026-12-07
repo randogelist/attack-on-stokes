@@ -20,6 +20,8 @@ choice; its actual hull is now project-owned, not the canonical Mathlib
 choice function. Public MMSM caller statements are unchanged.
 PREPARED_UNCOMPILED.
 -/
+/- N06: null-measurable and almost-everywhere facade; ordinary mass and generic extension are imported. Prepared source; no native receipt. -/
+import BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureMassCore
 import BTierLeanTreeMirror.NativeImports.Nativizer02.HullCore
 import Mathlib.MeasureTheory.Measure.NullMeasurable
 
@@ -34,40 +36,6 @@ namespace BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation
 section Outer
 
 variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α} {s t : Set α}
-
-theorem measure_empty : μ ∅ = 0 := μ.toOuterMeasure.empty
-
-theorem measure_mono (h : s ⊆ t) : μ s ≤ μ t :=
-  μ.toOuterMeasure.mono h
-
-theorem measure_mono_null (h : s ⊆ t) (ht : μ t = 0) : μ s = 0 :=
-  eq_bot_mono (measure_mono h) ht
-
-theorem measure_iUnion_le [Countable ι] (s : ι → Set α) : μ (⋃ i, s i) ≤ ∑' i, μ (s i) :=
-  CountableCore.outerMeasure_iUnion_le μ.toOuterMeasure s
-
-theorem measure_biUnion_le {I : Set ι} (μ : Measure α) (hI : I.Countable) (s : ι → Set α) :
-    μ (⋃ i ∈ I, s i) ≤ ∑' i : I, μ (s i) := by
-  have := hI.to_subtype
-  rw [biUnion_eq_iUnion]
-  apply measure_iUnion_le
-
-theorem measure_biUnion_finset_le (I : Finset ι) (s : ι → Set α) :
-    μ (⋃ i ∈ I, s i) ≤ ∑ i ∈ I, μ (s i) :=
-  (measure_biUnion_le μ I.countable_toSet s).trans_eq <| I.tsum_subtype (μ <| s ·)
-
-theorem measure_iUnion_fintype_le [Fintype ι] (μ : Measure α) (s : ι → Set α) :
-    μ (⋃ i, s i) ≤ ∑ i, μ (s i) := by
-  simpa using measure_biUnion_finset_le Finset.univ s
-
-theorem measure_union_le (s t : Set α) : μ (s ∪ t) ≤ μ s + μ t := by
-  simpa [union_eq_iUnion] using measure_iUnion_fintype_le μ (cond · s t)
-
-theorem measure_biUnion_null_iff {I : Set ι} (hI : I.Countable) {s : ι → Set α} :
-    μ (⋃ i ∈ I, s i) = 0 ↔ ∀ i ∈ I, μ (s i) = 0 := by
-  refine ⟨fun h i hi ↦ measure_mono_null (subset_biUnion_of_mem hi) h, fun h ↦ ?_⟩
-  have _ := hI.to_subtype
-  simpa [h] using measure_iUnion_le (μ := μ) fun x : I ↦ s x
 
 theorem ae_eq_empty : s =ᵐ[μ] (∅ : Set α) ↔ μ s = 0 :=
   eventuallyEq_empty.trans <| by simp only [ae_iff, Classical.not_not, ofPred_mem_eq]
@@ -153,70 +121,5 @@ theorem exists_null_pairwise_disjoint_sdiff [Countable ι] {s : ι → Set α}
     exact (hU hi j hne.symm hj).elim
 
 end Outer
-
-section Extend
-
-variable {α : Type*} {P : α → Prop}
-variable (m : ∀ s : α, P s → ℝ≥0∞)
-
-theorem extend_eq {s : α} (h : P s) : ConstructorCore.massExtend m s = m s h :=
-  InducedCore.extend_eq m h
-
-end Extend
-
-section ExtendSet
-
-variable {α : Type*} {P : Set α → Prop}
-variable {m : ∀ s : Set α, P s → ℝ≥0∞}
-variable (P0 : P ∅) (m0 : m ∅ P0 = 0)
-variable (PU : ∀ ⦃f : ℕ → Set α⦄ (_hm : ∀ i, P (f i)), P (⋃ i, f i))
-variable
-  (mU :
-    ∀ ⦃f : ℕ → Set α⦄ (hm : ∀ i, P (f i)),
-      Pairwise (Disjoint on f) → m (⋃ i, f i) (PU hm) = ∑' i, m (f i) (hm i))
-
-theorem extend_iUnion_nat {f : ℕ → Set α} (hm : ∀ i, P (f i))
-    (mU : m (⋃ i, f i) (PU hm) = ∑' i, m (f i) (hm i)) :
-    ConstructorCore.massExtend m (⋃ i, f i) = ∑' i, ConstructorCore.massExtend m (f i) :=
-  (extend_eq _ _).trans <|
-    mU.trans <| by
-      congr with i
-      rw [extend_eq]
-
-include P0 m0 in
-theorem extend_empty : ConstructorCore.massExtend m ∅ = 0 :=
-  (extend_eq _ P0).trans m0
-
-include P0 m0 PU mU in
-theorem extend_iUnion {β} [Countable β] {f : β → Set α} (hd : Pairwise (Disjoint on f))
-    (hm : ∀ i, P (f i)) : ConstructorCore.massExtend m (⋃ i, f i) = ∑' i, ConstructorCore.massExtend m (f i) := by
-  cases nonempty_encodable β
-  rw [← CountableCore.iUnion_decode₂, ← CountableCore.tsum_iUnion_decode₂]
-  · exact
-      extend_iUnion_nat PU (fun n => CountableCore.iUnion_decode₂_cases P0 hm)
-        (mU _ (CountableCore.iUnion_decode₂_disjoint_on hd))
-  · exact extend_empty P0 m0
-
-end ExtendSet
-
-section CountableAdditivity
-
-variable {α ι : Type*} [MeasurableSpace α] {μ : Measure α} {s : Set α}
-
-theorem measure_eq_extend (hs : MeasurableSet s) :
-    μ s = ConstructorCore.massExtend (fun t (_ht : MeasurableSet t) => μ t) s := by
-  rw [extend_eq]
-  exact hs
-
-theorem measure_iUnion {m0 : MeasurableSpace α} {μ : Measure α} [Countable ι] {f : ι → Set α}
-    (hn : Pairwise (Disjoint on f)) (h : ∀ i, MeasurableSet (f i)) :
-    μ (⋃ i, f i) = ∑' i, μ (f i) := by
-  rw [measure_eq_extend (MeasurableSet.iUnion h),
-    extend_iUnion MeasurableSet.empty _ MeasurableSet.iUnion _ hn h]
-  · simp [measure_eq_extend, h]
-  · exact μ.empty
-  · exact μ.m_iUnion
-
-end CountableAdditivity
 
 end BTierLeanTreeMirror.NativeImports.Nativizer02.MeasureFoundation
