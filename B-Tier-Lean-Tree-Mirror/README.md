@@ -39,7 +39,9 @@ external packages. [LOCAL_IMPORT_CLOSURE.json](LOCAL_IMPORT_CLOSURE.json) record
 the pinned sources and widget files read during compilation.
 
 The `+BTierLeanTreeMirror.LocalImportsCheck:leanArts` worker target imports the
-public aggregate and the individually addressable modules outside that aggregate.
+public aggregate, the individually addressable modules outside that aggregate,
+and the GGH root from `Spine/GGH.lean`. The separate `+GGH:leanArts` target builds
+that exact root with the same local foundation.
 It compares the direct imports recorded in the loaded `.olean` files with the
 source inventory and checks that every resolved `.olean` is in the package
 build directory or the pinned Lean installation.

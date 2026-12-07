@@ -1,6 +1,7 @@
 import Lean.Data.Json
 import Lean.Elab.BuiltinEvalCommand
 import Lean.Util.Path
+import GGH
 import BTierLeanTreeMirror
 import BTierLeanTreeMirror.MMSM.FiniteTraceCheck
 import BTierLeanTreeMirror.NativeImports.Nativizer04.CompleteLatticeCore

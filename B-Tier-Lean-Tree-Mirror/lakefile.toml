@@ -6,6 +6,10 @@ defaultTargets = ["BTierLeanTreeMirror"]
 name = "BTierLeanTreeMirror"
 
 [[lean_lib]]
+name = "GGH"
+srcDir = "../Spine"
+
+[[lean_lib]]
 name = "Mathlib"
 srcDir = "../LeanCutout/NativeMathlib/MMSMFoundation"
 roots = []
