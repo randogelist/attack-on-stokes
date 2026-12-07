@@ -7,11 +7,11 @@ Authors: attack-on-stokes contributors
 import AttackOnHardyLittlewood.StrengthenedPrebuild
 
 /-!
-# Strengthened Hardy--Littlewood B-Tier work check
+# Strengthened Hardy--Littlewood AX/WX work check
 
 This target forces Lean through the one-pair, finite-family, and two-family
-receivers.  Success verifies only the proposition-level assembly and its
-closed synthetic model.
+receivers with synthetic `AX_AHVRPNT` and `WX_TWO_POINT_INPUT` witnesses.
+Success verifies only proposition-level assembly and does not promote WX inputs.
 -/
 
 namespace AttackOnHardyLittlewood
