@@ -1,0 +1,1001 @@
+ATTACK-ON-STOKES | B-TIER
+GGH_TRIPLE_CLOSURE_ARCHITECTURE
+Version: 1.0-design
+Date: 2026-12-07
+Branch: main
+Classification: B-Tier research architecture and conditional derivations.
+Source base: bce29888209088ea8aa776d4c60a897db98bcd1c
+Frozen project goal: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS (unchanged).
+Pointwise research program: GGH_REGULAR_REPRESENTATION and its closure
+junction; no new unconditional closure, proof evidence or goal change.
+
+0. PURPOSE AND EXACT TARGETS
+
+Retain GGH as the native Hilbert-space representation foundation. Place
+QUANTUM_EXCLUSION above it as the physical finite-horizon measuring
+interface. Add FRONTDOOR coding, BOUNDED_TURING_COMPLEXITY and FRONTKNOB
+as a computational and proof-theoretic interface. Investigate three
+distinct routes, each with a separate, explicit conjectural input.
+
+  I.   QUANTUM_OBSTRUCTION
+       CONJECTURE_QUANTUM_OBSTRUCTION
+       suitable quantum base identity ==> not NSE.
+
+  II.  COMPUTATIONAL_CONSTRUCTION
+       CONJECTURE_COMPUTATIONAL_CONSTRUCTION
+       suitable constructive statement ==> NSE.
+
+  III. MATHEMATICAL_UNDECIDABILITY
+       CONJECTURE_MATHEMATICAL_UNDECIDABILITY(T)
+       suitable proof-theoretic statement ==> independence from T.
+
+The principal reference cell for the three competing outcomes is the
+unforced, incompressible, mean-zero, smooth periodic three-dimensional
+problem at unit viscosity. Preserve the per-cell parameterization in
+dimension, domain and viscosity; all-dimensional and Euclidean
+extensions are separate providers. A counterexample in dimension d>3
+does not by itself disprove the three-dimensional statement. The
+two-dimensional problem is a known regular control case, not an open
+three-way Millennium problem.
+
+The third route is a metamathematical result relative to a named formal
+theory. It is not a third truth value and does not entail physical
+singularity. The truth of constructive totality may coexist with
+independence. Provability, refutability and independence relative to
+the SAME consistent theory and SAME exact proposition are disjoint.
+
+The document is a research specification, not an A-Tier assignment.
+Individual formalization runs must select one exact root or receiving
+implication, with its precise interfaces and external obligations.
+
+1. DOMAIN, DYNAMICS AND QUANTIFIERS
+
+A cell i=(d,Omega,nu) has finite integer d>=2, Omega=T^d or R^d,
+and viscosity nu>0. Use the actual equation
+
+    partial_t u + P div(u tensor u) = nu Delta u,
+    div u = 0, u(0)=a.
+
+P is the native solenoidal Leray projection. The pressure reconstruction
+and gauge must agree with the registered native solution class. The
+data are real and finite energy. Define
+
+    X_T(d)   = C^infinity_{sigma,0}(T^d);
+    X_S(d)   = Schwartz_sigma(R^d);
+    X_H(d)   = intersection_{r>=0} H^r_sigma(R^d);
+    X_loc(d) = {a in X_H(d): || |x| a ||_2 < infinity}.
+
+X_T and X_S are the currently registered MMSM initial-data spaces.
+X_S is a subset of X_loc, which is a subset of X_H. The Euclidean
+trajectory class permits the spatial tails produced by NSE; it is
+not required to remain Schwartz. The moment condition on X_loc is
+a membership condition, not an extra computability requirement in
+its smooth Sobolev name.
+
+For the specified classical/strong solution class, use local existence,
+uniqueness, restart, and a maximal lifespan tau_i(a)>0. Define
+
+    R_i(X)       := forall a in X, tau_i(a)=infinity;
+    Reg_i(X)     := {a in X: tau_i(a)=infinity};
+    E_i,h(X)     := {a in X: tau_i(a)<=h};
+    E_i(X)       := union_{h=1,2,...} E_i,h(X);
+    R_all        := forall registered cells i, R_i(X_i).
+
+Integer horizons are cofinal. A finite maximal time equal to h counts
+as failure at h. No blow-up conclusion follows from failure of an
+approximation, loss of a chosen representation, or a numerical cutoff.
+
+For the universal unforced statement it suffices to study unit viscosity:
+if u_1 is a unit-viscosity trajectory at a, then
+u_nu(t,x)=nu u_1(nu t,x) has datum nu a and viscosity nu. All listed
+initial-data classes are invariant under nonzero scalar multiplication.
+For an individual noncomputable viscosity the effective local theorem
+must be relativized or replaced by an exact unit-viscosity statement;
+do not silently assert a uniform unrelativized oracle bound.
+
+2. GGH FOUNDATION (NATIVE REPRESENTATION, NOT UNIVERSAL ADMISSION)
+
+For each finite slab [0,h], use the actual Stokes path Hilbert graph
+with physical residual F_h and initial trace, and the unforced target
+y_a. Preserve the native M4 -> M3 -> M1/M2 order:
+
+    M4: critical Stokes graph and calibrated product/trace estimates;
+    M3: exact native NSE readout and uniqueness in the stated class;
+    M1/M2: representation of already-regular trajectories.
+
+Write G_h for the trace image of the finite-slab graph witnesses.
+Write G_infty for the trace image of compatible global GGH witnesses.
+Write A_infty for the selected global trace event used by MMSM.
+
+Native soundness gives
+
+    G_h subset {a: tau_i(a)>h},
+    A_infty subset G_infty subset Reg_i(X).
+
+The finite-slab display uses witnesses through h admitting local
+continuation at the terminal trace; if a different graph convention
+is used, prove the exact endpoint calibration before using this display.
+Completeness on already-regular trajectories and compatibility of
+global realizations are separate obligations:
+
+    G_h = {a: tau_i(a)>h};                       (GGH-H)
+    G_infty = Reg_i(X).                         (GGH-R)
+
+The actual source root AttackOnStokes.GGHAt(graph,target) means
+forall a exists unique x, graph x=target a. It is the universal graph
+hit proposition, not the trace image itself. The symbols G_h and
+G_infty above deliberately distinguish a set of admitted traces from
+the source proposition GGHAt.
+
+Under exact representation and globalization:
+
+    R_i(X) iff G_infty=X;
+    not R_i(X) iff X\G_infty is nonempty.
+
+Without completeness, missing GGH admission may be a representation
+gap even for a regular datum. Without soundness, admission is not a
+regularity certificate. No branch may use a global GGH representative
+of a hypothetical singular datum to prove that datum singular.
+
+The normal-flow candidate in Spine/GGH.lean uses actual tangent
+libraries and finite Gram-packet coercivity. A uniform positive
+coercivity floor on the actual certificate-time flow can be a
+constructive provider after its native proof. Gram positivity by
+itself does not prove that floor. Certificate time is not physical
+NSE time. Retain the GGH graph/Ehrenfest observables separately from
+the physical reciprocal-enstrophy clock in section 5.
+
+3. QUANTUM_EXCLUSION (SHARED PHYSICAL JUNCTION)
+
+For h>0 and s_c=(d-1)/2, use the actual nonnegative action
+
+    A_i,h(a) = nu^(-3) integral_[0,min(h,tau_i(a)))
+                              ||u_a(t)||_{dot H^{s_c}}^4 dt.
+
+Endpoint omission is immaterial for a finite regular integrand.
+At a finite breakdown time the integral is improper; do not assign
+infinity merely by convention.
+
+The exact native continuation target is
+
+    A_i,h(a)<infinity iff tau_i(a)>h.           (QE-PDE)
+
+Paper derivation: the finite-energy strong local theory in L^{2d}
+has a mild convection estimate with heat/Leray kernel
+C(d,Omega)(nu t)^(-3/4) from L^d to L^{2d}. Integration gives a
+contraction interval of length at least
+min(h0,c nu^3 ||u(t)||_{2d}^(-4)), with harmless local constants.
+The L^{2d} restart and classical solution must coincide. If tau<infty,
+the lower bound on restart life implies, sufficiently near tau,
+
+    ||u(t)||_{2d}^4 >= c nu^3/(tau-t).
+
+Thus the L^4_t L^{2d}_x action diverges logarithmically. The Sobolev
+embedding dot H^{(d-1)/2} -> L^{2d}, using finite energy for any needed
+low-frequency term, transfers the divergence to A_i,h. Before tau,
+the smooth finite-energy trajectory has finite action on each compact
+time interval. The constants, local solution identification and
+periodic/Euclidean native adapters remain to be formalized.
+
+Define
+
+    Q_i = {a in X: forall integer h>=1, A_i,h(a)<infinity};
+    B_i = X\Q_i.
+
+With QE-PDE, Q_i=Reg_i(X), B_i=E_i(X). The two pointwise targets are
+
+    QE_FULL(i)        := Q_i=X;
+    QE_OBSTRUCTION(i) := B_i is nonempty.
+
+Under the bridge they are exact complements. They are NOT the
+measure-one QUANTUM_EXCLUSION theorem in the current Lean package.
+
+For a prescribed fixed probability law mu_i0 (indexed by d,Omega,
+not by nu,h or budget), retain the existing definitions
+
+    beta_i(S)=mu_i0(S intersect B_i);
+    delta_i=beta_i(X).
+
+The established structural receiving interface is
+
+    beta_i=0 iff delta_i=0 iff mu_i0(Q_i)=1.
+
+A null exceptional set can be nonempty. Neither density of Q_i nor
+Gaussian almost-sure regularity implies QE_FULL. The existing MMSM
+goal additionally requires the measurable selected trace event,
+soundness and mu_i0(Q_i\A_infty)=0. It is not replaced by this plan.
+
+For complete horizon certificates U_h,j with
+union_j U_h,j={A_i,h<infinity}, the correct measure exhaustion is
+
+    mu_i0(Q_i)=inf_h sup_N mu_i0(union_{j<=N} U_h,j).
+
+No reversal of limits and no automatic effective rate. The
+fixed-law zero-defect and selected representation-gap obligations
+remain open independently of the three pointwise research branches.
+
+4. AUXILIARY SPECTRAL AND CARDINAL JUNCTIONS
+
+These are diagnostics, not extra closure hypotheses. For each fixed
+h, E_i,h is closed once local strong survival is open in the chosen
+data topology. The global failure union need not be closed in
+arbitrary dimension. Do not assume eventual smallness or openness of
+global regularity in every dimension.
+
+On a metric data space with full-support probability mu, define
+
+    r_h(a)=min(1,dist(a,E_i,h)), dist(a,empty)=infinity;
+    R_h=M_{r_h} on L^2(mu);
+    Z_h(epsilon)=epsilon(R_h+epsilon I)^(-1).
+
+R_h is a positive bounded multiplication operator. Strong convergence
+Z_h(epsilon)->M_{1_E_i,h} detects the exceptional measure. Full support
+and continuity of r_h give
+
+    E_i,h=empty iff 0 not in spectrum(R_h)
+                 iff lim_{epsilon->0} ||Z_h(epsilon)||_op=0.
+
+For a nonempty E_i,h the last limit is 1, even if mu(E_i,h)=0.
+This is a pointwise diagnostic, not an independent lower bound on r_h
+or a physical Yang--Mills mass-gap claim.
+
+For the registered periodic and Euclidean smooth data spaces, nonempty
+E_i has continuum cardinality c=2^aleph_0: translate one fixed nonzero
+exceptional datum. In the torus the mean-zero nonconstant datum has
+a proper closed stabilizer, and in R^d a nonzero L^2 datum cannot be
+periodic in a nonzero translation direction. The translation orbit
+has size c. The same applies to a nonempty fixed-horizon failure set.
+
+Collapse Reg_i(X), which contains zero, to a distinguished point in
+the pointed quotient Z_i. Then
+
+    |Z_i|=1 if R_i(X), and |Z_i|=c otherwise;
+    |Z_i|<=aleph_1 iff R_i(X) or CH.
+
+Conditional on not R_i(X), CH iff |Z_i|=aleph_1. This is a set-theoretic
+classification, not a CH proof of either NSE outcome. Once an exact
+arithmetic equivalence is proved in ZFC, its truth is invariant under
+forcing and neither CH nor not CH supplies a new arithmetic consequence.
+The separate real-code absoluteness route requires an exact formal
+coding of the physical solution class.
+
+5. PATH I -- QUANTUM_OBSTRUCTION
+
+Conjecture label: CONJECTURE_QUANTUM_OBSTRUCTION.
+Reference witness: one fixed a in X_T(3), one nu>0, one finite h.
+Direction: QBI_i ==> QE_OBSTRUCTION(i) ==> not R_i(X).
+
+5.1 Preferred quantum base identity: historical native stopped clock.
+
+Reuse the exact historical StoppedCommutatorBound(nu), not a newly
+postulated arbitrary two-level quantum realization. With the actual
+canonical Galerkin family u_n at physical cutoff N=n+1, fixed datum
+a and fixed nu, set
+
+    D_n(t)=||grad u_n(t)||_2^2;
+    e_n(t)=D_n(t)/2;
+    Z_n(t)=||Delta u_n(t)||_2^2;
+    q_n(t)=(1+e_n(t)/e_*)^(-1), e_*>0.
+
+Use P_n^nl for the signed nonlinear enstrophy power in the source
+convention (not the Fourier projection). The physical identities are
+
+    D_n'=-2 nu Z_n-2 P_n^nl;
+    q_n'=(nu Z_n+P_n^nl)/(e_* (1+e_n/e_*)^2).
+
+QBI_T3 is the following EXISTENTIAL native premise:
+
+    exists a,e_*>0,gamma>0,(R_n),n0,
+    R_n>0, R_n -> infinity,
+    forall n>=n0, forall 0<=t<1/gamma:
+      (forall 0<=r<=t, e_n(r)<R_n)
+          ==> q_n'(t)<=-gamma.
+
+Here "exists a,e_*>0" means a is an actual admissible datum and e_*>0;
+a is not a positive scalar. All cutoffs originate from that one datum,
+and e_*, gamma and the deadline are independent of n.
+
+The exact recovered source is
+MethbokeAddon.EhrenfestObstruction.StoppedCommutatorBound.
+It has no singularity conclusion built into its definition.
+
+5.2 Conditional derivation.
+
+Every finite Galerkin solution is global. While the guard holds, the
+positive reciprocal satisfies q_n(t)<=q_n(0)-gamma*t. If the threshold
+were never reached before h=1/gamma, continuity at h would give
+q_n(h)<=0, a contradiction. Thus for every sufficiently large n,
+
+    max_{0<=t<=h} e_n(t)>=R_n -> infinity.
+
+The actual smooth-reference stability theorem EP04 implies a uniform
+eventual bound on those same slab suprema if the ordinary solution
+survives strictly beyond h. Hence the stopped witness forces tau(a)<=h,
+so A_i,h(a)=infinity by QE-PDE. This proves not R_i(X).
+
+The historical root EHRENFEST_OBSTRUCTION has this exact conditional
+direction for NSE_B(nu). Its original source b730e52ca1e4a661a83a09110378db542455097b
+and recorded historical audit are indexed in EHRENFEST_T3_PHYSICAL_INDEX.
+The stopped existential and full Hilbert operator realization were not
+proved by the historical audit. Historical evidence is not a new
+current-source pass or a witness.
+
+5.3 Exact common cutoff junction and record charge.
+
+For the same actual canonical family put
+M_n(h)=max_{0<=t<=h} e_n(t), and
+
+    J_n(h)=integral_0^h 1_{e_n(t)=M_n(t)}
+                              [-q_n'(t)]_+/q_n(t) dt.
+
+The running maximum is absolutely continuous, with derivative
+1_{e_n=M_n}[e_n']_+ almost everywhere. The chain rule yields
+
+    J_n(h)=log((e_*+M_n(h))/(e_*+e_n(0))).
+
+This is the record-only physical charge, not the unrestricted positive
+part of reciprocal flux. The original stopped condition supplies
+J_n(h)->infinity. Reuse CJ01/CJ02 on T^3, and CJ03 for the dimensional
+action adapter, only under their exact native hypotheses. In particular
+the compatible action junction is
+
+    tau_i(a)>h iff liminf_n A^cut_i,h,n(a)<infinity;
+    tau_i(a)<=h iff A^cut_i,h,n(a)->infinity,
+
+where A^cut is the actual projected action, nu^(-3) times the integral
+of the squared Sobolev-norm-square. No monotonicity in n is required.
+An unbounded subsequence alone is not the eventual escape assertion.
+
+5.4 Alternative direct continuum clock (sufficient, not necessary).
+
+For a fixed nonzero datum on T^3 let Q(t)=||grad u(t)||_2^2.
+If a native proof supplies Q>0 and Q'>=kappa Q^3 (kappa>0) on
+the regular lifespan up to deadline 1/(2 kappa Q(0)^2), then
+
+    (Q^(-2))'<=-2 kappa;
+    tau(a)<=1/(2 kappa Q(0)^2).
+
+An exact identity (Q^(-2))'=-2 kappa+R(t) with R<=0 is sufficient.
+It is an optional QBI provider, not an established NSE estimate.
+The usual upper enstrophy inequality Q'<=C Q^3 has the wrong direction.
+An abstract commutator identity, Gram positivity, an arbitrary 2x2
+Hamiltonian or a scalar clock defined using the unknown lifespan
+cannot supply the required native signed production.
+
+5.5 Dimensional generalization and acceptance.
+
+For a different d,Omega, supply an actual positive clock or action
+escape with exact same-datum calibration and regular-side uniform
+stability. A Euclidean bounded-frequency band is not a finite-rank
+periodic Fourier system. In d>3 do not reuse H^1 as a sufficient
+critical regularity observable without a new proof.
+
+Quantum acceptance requires an actual witness of the stopped premise
+or another native sufficient obstruction, the precise physical
+readout, and transfer through QE-PDE. A conditional theorem
+QBI_i -> not R_i(X) is a valid receiving endpoint, NOT disproof of NSE.
+
+6. PATH II -- COMPUTATIONAL_CONSTRUCTION
+
+Conjecture label: CONJECTURE_COMPUTATIONAL_CONSTRUCTION.
+Direction: CC_i ==> QE_FULL(i) ==> R_i(X).
+
+6.1 Effective horizon survival.
+
+Choose integer s=floor(d/2)+2, so s>d/2+1. In H^s_sigma,
+the mild convolution satisfies for T<=1
+
+    ||B(u,v)||_{C_TH^s}
+        <= C(d,s,nu) sqrt(T) ||u||_{C_TH^s} ||v||_{C_TH^s}.
+
+The Fourier heat/Leray derivative multiplier is bounded by
+C_nu t^(-1/2). A computable rational C can be obtained from the
+heat multiplier and Sobolev algebra constants, using explicit
+Fourier integral/sum estimates. Prove effective computation of
+the product and semigroup on an effective dense family, then
+extend by these bounds. On R^d handle the Leray symbol at xi=0
+by an L^2 approximation with the bounded multiplier; do not
+assume continuity at xi=0.
+
+For an H^s-name of a and rational R>=max(1,||a||_{H^s}), with
+an upper enclosure excess bounded by one, choose the largest
+dyadic delta<=min(1,1/(64 C^2 R^2)). On the radius-2R ball
+the mild Picard map preserves the ball and has contraction
+factor at most 1/2. Its iterates are effective: truncate the
+time convolution near its integrable singularity, approximate
+the remaining compact time interval, and use the explicit
+geometric Picard remainder.
+
+Repeat certified steps with rational norm enclosures. If the
+actual solution survives past h, its H^s norms remain bounded
+on a slightly longer compact slab, and the chosen time steps
+have a positive lower bound until crossing h. Conversely
+a successful crossing is an actual strong front. The intended
+Type-2 semidecision theorem is
+
+    V_survive(name(a),h) halts iff tau_i(a)>h.   (EFF-SURVIVE)
+
+Prove the computation on every valid name, not merely on one
+computable datum. Survival is effectively open and E_i,h is
+effectively closed. No uniform global solution bound has been
+assumed. This analytical algorithm remains a native provider
+until implemented and verified.
+
+6.2 BOUNDED_TURING_COMPLEXITY.
+
+Fix an effective smooth name: approximants p_j satisfy
+||a-p_j||_{H^j}<=2^(-j). In the torus use rational solenoidal
+mean-zero Fourier polynomials. On R^d use an effective dense
+Sobolev family, for example computable Schwartz approximants
+followed by the bounded solenoidal projection. For exact
+Schwartz names instead use a computable ambient Schwartz
+presentation (e.g. rational Hermite expansions and the
+Schwartz seminorms), imposing divergence-free as an effectively
+closed constraint. Do not assume compact-frequency functions
+vanishing near zero are dense in every Schwartz seminorm.
+
+    X_alpha={a in X: exists a name of a computable in alpha}.
+
+The basic bound is alpha=0' (the halting problem), and X_low
+uses a name p with p' equivalent_T 0'. These classes are
+countable; the effective dense data family gives density in
+the relevant smooth topology when the name space is realized.
+Density alone does NOT detect arbitrary closed failure sets.
+A Turing degree bounds information, not runtime.
+
+6.3 Compact sectors: extract first, smooth afterwards.
+
+Use H^s ambient metric and the closed compact sectors
+
+    K_T(m)={a in H^{s+1}_{sigma,0}: ||a||_{H^{s+1}}<=m};
+    K_R(m)={a in H^{s+1}_sigma:
+              ||a||_{H^{s+1}}<=m, || |x|a ||_2<=m}.
+
+They cover all periodic smooth or localized smooth initial
+data, though the sectors also contain nonsmooth elements.
+Do not claim they cover unrestricted X_H or form compact
+sets in the full smooth topology.
+
+Torus: projection outside frequency N has H^s error
+<=m/(1+N^2)^(1/2) in angular frequency convention. Quantizing
+the finite modes gives effective H^s nets.
+
+Whole space: the oscillator -Delta+|x|^2 form controls the
+L^2 tail in the Hermite basis by the inverse eigenvalue bound.
+Quantize a sufficiently large finite Hermite projection.
+Upgrade from L^2 to H^s by applying a bounded frequency
+cutoff to centers and data; the data high-frequency H^s
+error is bounded by the H^{s+1} constraint. A bounded
+solenoidal projection preserves the effective error bound.
+The centers need not lie inside the sector.
+
+Both sector constraints are effectively closed: recover the
+norms by increasing bounded frequency/spatial truncations.
+This supplies co-c.e. closedness and effective total
+boundedness in a complete ambient Sobolev space. No claim
+of a computable surjection onto an arbitrary co-c.e. compact
+set is needed.
+
+After extracting a Sobolev failure witness a_* with a low
+name, choose a rational 0<t0<tau(a_*) using the certified
+local interval (and t0<h). Recover smooth data b=u_a*(t0).
+The heat estimate with gain 1/2 derivative has time kernel
+t^(-3/4), which is integrable. Iterating over finitely many
+positive-time subintervals for each target Sobolev order
+computes a smooth name from the original name. Autonomy and
+uniqueness give tau(b)=tau(a_*)-t0<=h.
+
+For X_loc the first spatial moment persists on a short
+local interval: the derivative of the heat/Leray divergence
+multiplier M_t(xi) is bounded uniformly for 0<t<=1
+(up to fixed nu,d constants). Hence
+
+    ||x M_t(D)F||_2 <= C t^(-1/2)||xF||_2+C||F||_2.
+
+Together with the heat moment estimate and the H^s algebra/
+L^infinity embedding, a weighted mild contraction gives a
+finite first moment for b. An effective name of the moment
+itself is not needed. This is not Schwartz-tail persistence.
+The smoothing and moment estimates remain native obligations.
+
+6.4 FRONTDOOR effective closed coding.
+
+Choose finite effective nets F_m,j of K_m with H^s errors
+<=2^(-j-3). A binary sequence encodes one center per level
+using finite blocks of computably specified lengths. Reject
+invalid indices and violations of
+
+    distance(p_j,p_(j+1))<=2^(-j-1).
+
+The valid codes determine fast Cauchy limits; each K_m member
+has at least one such code. Reject names whose limit is
+outside K_m or which pass EFF-SURVIVE at h. Rejection is
+semidecidable on valid codes; invalid codes are separately
+rejected. Enumerate the resulting forbidden finite cylinders.
+
+Let S_l be the finite set of forbidden prefixes enumerated
+by step l. Define the recursive prefix-closed tree
+
+    sigma in T_h,m iff no tau in S_|sigma| is a prefix of sigma.
+
+Its infinite paths encode exactly the compact-sector failures.
+Every path gives a computable-in-that-path Sobolev name, and
+every failure in K_m has a path. Empty branches may persist at
+finite stages; they are not actual initial data.
+
+This binary coding is inspired by the project FRONTDOOR
+digit structure. It is not an import of the historical
+Hausdorff-dimension theorem into NSE.
+
+6.5 Low and fixed superlow PA oracle.
+
+Classical Low Basis: every nonempty effectively closed subset
+of Cantor space has a low path. Consequently, with the
+effective native providers and smoothing,
+
+    E_i,h(X) nonempty iff E_i,h(X) intersect X_low nonempty
+                      iff E_i,h(X) intersect X_0' nonempty.
+
+A stronger fixed-oracle statement uses binary DNC functions
+
+    DNC_2={P in 2^N: phi_e(e) defined implies P(e)!=phi_e(e)}.
+
+This is a nonempty Pi^0_1 class. Superlow Basis supplies a
+P with P' truth-table equivalent to 0'. Such P has PA degree,
+so 0 <_T P <_T 0', and P computes a path through every
+nonempty recursive binary tree. The uniform promised-path
+algorithm chooses the opposite child whenever a partial
+program detects that one child subtree is finite, using
+the DNC property. The same fixed P works for all compact
+cells before choosing d,nu,h,m.
+
+Thus the strengthened target is
+
+    exists fixed superlow PA oracle P,
+    forall d>=2, computable nu>0, Omega in {T^d, localized R^d}:
+       R_i(X) iff R_i(X_P).
+
+The oracle is not ordinarily computable. P is a path selector
+on the nonempty-tree promise; it is not asserted to decide
+emptiness. The halting oracle 0' CAN decide binary-tree
+emptiness and compute a path if nonempty, uniformly in a
+recursive tree index. A total 0'-computable testing sequence
+can therefore choose a smoothed failure witness when present
+and zero otherwise. Do not claim that P itself can implement
+this case distinction. Neither oracle bound is proved optimal.
+Exact regularity on ordinary computable initial data alone
+is still a separate frontier.
+
+6.6 FRONTKNOB binary extinction and the constructive conjecture.
+
+Freeze one deterministic recursive construction of the
+exceptional tree family, including the coding, finite net
+procedure, rejected-prefix enumeration and natural-number
+pairing. Do not pad the verifier or change the representation
+after selecting a proof-theoretic target.
+
+For the compact route define
+
+    W_i(h,m,l)=# {sigma in {0,1}^l : sigma in T_i,h,m};
+    C_i(h,m,l) := [W_i(h,m,l)=0];
+    b_i(h,m) = min{l : C_i(h,m,l)}.
+
+The width and Boolean test are computable; the minimum is
+a partial recursive search. The tree is finitely branching.
+By Konig's lemma, no infinite path iff some level is empty.
+With the preceding native providers,
+
+    R_i(X) iff forall h,m exists l C_i(h,m,l)
+           iff b_i is total
+           iff exists total recursive f
+                   forall h,m C_i(h,m,f(h,m)).   (FK-TOT)
+
+The last assertion is CONJECTURE_COMPUTATIONAL_CONSTRUCTION
+for the compact route. It may be attacked via a terminating
+ranking function, explicit bound or structural proof of
+tree extinction. Assuming totality is an equivalent
+reformulation of regularity, not an unconditional proof.
+The conjecture must be established independently.
+
+Because the sectors include Sobolev data, the forward
+direction uses smoothing: any Sobolev failure would yield
+a smooth failure in the specified class. The reverse
+direction uses sector coverage and soundness. A tree with
+an infinite path never has an empty level, even though its
+finite levels all have finite width.
+
+The arithmetic statement is at most Pi^0_2 (a bounded
+machine-execution predicate can be primitive recursive).
+There is no claim of Pi^0_2-completeness or algorithmic
+undecidability for the particular NSE sentence.
+
+The earlier certificate receiver remains a compatible
+alternative: use a recursive C_i(h,m,B) satisfying
+(exists B C_i) iff all sector data survive past h. Do not
+infer a recursive predicate from an arbitrary Lean Bool
+function, and do not assume a proposed one-cutoff numerical
+error bound is proved. The binary-tree route replaces that
+particular numerical cutoff in the essential proof.
+
+6.7 Exact Schwartz and unrestricted Euclidean route.
+
+The compact route proves an implication to X_S regularity
+from X_loc regularity; it does not prove equivalence of
+regularity on the internal Schwartz 0' core. Schwartz
+initial-data names require control of all weighted seminorms,
+and NSE need not preserve them. General X_H lacks a
+countable compact Sobolev exhaustion of this type.
+
+Use an effective complete separable ambient data
+presentation and fast Cauchy names on Baire space N^N.
+The closed validity constraints and EFF-SURVIVE give a
+recursive, possibly infinitely branching tree U_i,h whose
+infinite paths name exactly failures in the desired class.
+This construction must be realized for the exact X_S or X_H
+representation. Work in a complete ambient space and impose
+solenoidality effectively, instead of assuming an arbitrary
+subspace has an effective dense sequence.
+
+Kleene's O can decide well-foundedness of recursive
+Baire-space trees. On an ill-founded tree choose successively
+a child with an ill-founded subtree. This gives a path
+computable in O and hence a name for a failure in the SAME
+data class, with no positive-time Schwartz assumption.
+
+    R_i(X_S) iff R_i((X_S)_O);
+    R_i(X_H) iff R_i((X_H)_O).
+
+These are general-route candidates, not current Lean exports.
+The countable O-core is an upper information bound, not a
+computable initial-data list. A general recursive Baire tree
+can lack hyperarithmetical paths.
+
+A constructive sufficient statement for the exact general
+route is a decreasing rank into a specified independently
+proved well-order, valid for every parent-child edge of
+each U_i,h. Alternatively, prove the compact localized
+totality theorem as a sufficient route to Schwartz
+regularity. Do not identify the two routes without an
+additional domain/class equivalence.
+
+6.8 Unified ordinal formulation.
+
+Combine the horizon/sector trees by a new root, one
+natural-number-labelled child for each component. For a
+well-founded tree let
+rho(sigma)=sup_child (rho(child)+1), sup(empty)=0.
+Use a separate symbol infinity for ill-founded trees.
+
+In the compact route, each well-founded binary component
+has finite height. The combined tree has root rank <=omega
+iff every component is well-founded. In the general route,
+a well-founded recursive tree has rank <omega_1^CK. Thus
+
+    R_i(X_compact_route) iff rho(T_combined)<=omega;
+    R_i(X_general_route) iff rho(U_combined)<omega_1^CK.
+
+These are structural formulations under the coding bridge.
+A rank bound is not a finite recursive certificate in the
+infinitely branching case. The general well-foundedness
+form is at most Pi^1_1, not a lower bound excluding an
+arithmetic reformulation.
+
+7. PATH III -- MATHEMATICAL_UNDECIDABILITY
+
+Conjecture label: CONJECTURE_MATHEMATICAL_UNDECIDABILITY(T).
+Direction: U_T ==> Ind_T(R_i(X)).
+
+Fix one exact target R, initially the unit-viscosity T^3
+smooth mean-zero statement, and a consistent effectively
+axiomatized classical theory T that can express the exact
+native and arithmetic formulations. ZFC is a possible
+reference theory; choosing it as the actual formal target
+requires an explicit theory and coding lock. Assume
+soundness when deriving non-refutability from external truth.
+
+Define, externally,
+
+    Ind_T(R):=(T does not prove R) and (T does not prove not R).
+
+7.1 Formal arithmetic bridge.
+
+After freezing the actual computable tree family and pairing
+the inputs (h,m) into x, let b(x) be the least empty level.
+Let V_b be the actual search program, and H_b(x,n) its
+decidable bounded-halting predicate. Require
+
+    T proves [R iff forall x exists n H_b(x,n)].
+
+This is a new formalization obligation. A Lean theorem under
+external abstract providers is not a ZFC theorem of that
+equivalence unless those providers are proved or precisely
+included in the specified theory. If T is extended by
+providers, independence must be restated relative to the
+extended theory.
+
+7.2 Proposed true-but-unprovable route (main conjectural input).
+
+Let PT(T) consist of total recursive functions whose
+program totality is provable in T. The proposed sufficient
+statement is
+
+    U_T:
+      (a) b is total in the standard natural numbers;
+      (b) forall f in PT(T), exists x with b(x)>f(x).
+
+Assuming arithmetic soundness and the formal bridge, if
+T proved R, it would prove totality of b; then b itself
+would be in PT(T), contradicting (b). By (a) and the bridge,
+R is true; soundness of T rules out a proof of not R.
+Therefore U_T implies Ind_T(R), and in fact true-but-
+unprovable R. Neither (a) nor (b) has been proved for NSE.
+
+This domination test is SUFFICIENT, not necessary, for
+unprovability. A true but unprovable total function could
+have an externally valid T-provably total majorant whose
+majorization is not provable in T. Do not identify
+mathematical unprovability with fast runtime or with
+the absence of a particular upper estimate.
+
+An intrinsic optional route uses actual maximum action or
+enstrophy amplification on compact initial-data sectors.
+If a formal NSE proof would produce a T-provably total
+upper bound F(x), then show every such F is exceeded by an
+actual smooth physical evolution on the same sector.
+This requires a native uniform-bound extraction theorem
+and a genuine amplification construction, not a delayed
+certificate program. No such lower bound is established.
+
+7.3 Alternative Goedel consistency bridge.
+
+For an effectively axiomatized theory satisfying the
+hypotheses of the second incompleteness theorem, seek
+
+    T proves [R -> Con(T)].
+
+If T is consistent, a proof of R would prove Con(T), which
+the second incompleteness theorem excludes. To establish
+full independence rather than unprovability alone, also
+prove R true in a sound ambient interpretation, or prove
+consistency of T+R. The fully symmetric external test is
+
+    Con(T+R) and Con(T+not R) iff Ind_T(R)
+
+for the usual classical proof calculus. No consistency
+bridge from NSE has been constructed. A generic program
+totality or well-foundedness completeness theorem does not
+imply the independence of this specific fixed program.
+
+7.4 Standard finite sectors and nonstandard models.
+
+If R is true and the fixed recursive certificate predicate
+is represented faithfully, every standard successful
+certificate can be checked in sufficient arithmetic. The
+universal totality sentence might still be unprovable.
+Then a nonstandard model of T+not R can have a failed
+sector with nonstandard index while all standard instances
+have verified finite witnesses. This is a logical scenario,
+not a real finite-time physical counterexample.
+
+7.5 Independence acceptance.
+
+State the exact T, R, proof coding, required soundness or
+consistency assumptions, and the native arithmetic bridge.
+Establish BOTH nonprovability directions. Neither the
+uncountability of data, the existence of an oracle, a
+Gaussian null exception, nor the impossibility of deciding
+arbitrary program termination establishes Ind_T(R).
+No claim is made that physical reality is noncomputable.
+
+8. MASTER JUNCTION AND THE THREE OUTCOMES
+
+Under the matching native and effective providers, in the
+compact route,
+
+    R_i(X)
+      iff QE_FULL(i)
+      iff E_i(X)=empty
+      iff E_i(X) intersect X_P=empty
+      iff E_i(X) intersect X_0'=empty
+      iff FRONTKNOB_TOTALITY(i)
+      iff every exceptional binary tree is finite.
+
+Under GGH-R also iff G_infty=X. For the exact general
+route replace the oracle and tree condition by O and
+well-foundedness, respectively.
+
+The three conditional targets are
+
+    QBI_i -> not R_i(X);                       [Q]
+    CC_i  -> R_i(X);                           [C]
+    U_T   -> Ind_T(R) (and R for the
+                         true-but-unprovable route). [I]
+
+QBI_i and CC_i are incompatible when they concern the same
+cell and the respective bridges hold. Their specific
+sufficient premises need not be exhaustive or logical
+negations. If CC_i is actual totality, U_T may imply it;
+there is no contradiction between their truth. Only
+T-provability of CC_i plus the formal bridge would
+contradict Ind_T(R).
+
+The mutually exclusive and exhaustive metamathematical
+classification for a consistent classical T is:
+
+    T proves not R; OR T proves R; OR Ind_T(R).
+
+A proof in a stronger ambient theory of independence from
+T does not itself decide whether R is true. Do not
+classify the three research conjectures as a proved
+trichotomy of physical states.
+
+9. THEOREM PACKAGE / DEPENDENCY REGISTER (DESIGN)
+
+ID        Endpoint / provider                                  State
+F01       GGH native finite-horizon soundness/completeness       OPEN_NATIVE
+F02       GGH compatible global exact representation           OPEN_NATIVE
+F03       QE-PDE finite-horizon action iff survival             PAPER_ROUTE
+F04       QE full vs nonempty physical exception               CONDITIONAL_LOGIC
+F05       QE spectrum / measure / pointed quotient             PAPER_DERIVED
+Q01       Actual canonical enstrophy and reciprocal identity    HISTORICAL_SOURCE
+Q02       StoppedCommutatorBound existence                      OPEN_CONJECTURE
+Q03       Stopped premise -> canonical slab escape              HISTORICAL_CONDITIONAL
+Q04       EHRENFEST_OBSTRUCTION -> not NSE_B (conditional)      HISTORICAL_ROOT
+Q05       Dimensional cutoff-action escape adapter               OPEN_NATIVE
+C01       Effective Sobolev and smooth oracle names             SPECIFIED
+C02       EFF-SURVIVE effective local continuation              PAPER_ROUTE
+C03       Effective compact Sobolev sectors                     PAPER_ROUTE
+C04       Effective positive-time smoothing                      PAPER_ROUTE
+C05       Euclidean moment persistence                          PAPER_ROUTE
+C06       FRONTDOOR recursive binary failure tree               PAPER_CONSTRUCTION
+C07       Low/Superlow Basis and PA path selection              CLASSICAL_INPUT
+C08       Fixed superlow oracle dimensional reduction           CONDITIONAL_ASSEMBLY
+C09       FRONTKNOB_BINARY_EXTINCTION and FK-TOT                CONDITIONAL_ASSEMBLY
+C10       Constructive totality/extinction bound               OPEN_CONJECTURE
+C11       General Baire tree, Kleene O, ordinal route            PAPER_CONSTRUCTION
+I01       Lock formal theory and exact arithmetic encoding       OPEN_FORMALIZATION
+I02       Provably total function barrier (sufficient)           PAPER_LOGIC
+I03       NSE-specific unprovable-totality or consistency input  OPEN_CONJECTURE
+I04       Independence theorem relative to locked T              CONDITIONAL_ASSEMBLY
+M01       Fixed law, physical zero defect, selected null gap    EXISTING_OPEN_MMSM
+
+The historical reference for Q04 is the exact theorem
+EHRENFEST_OBSTRUCTION with hypothesis StoppedCommutatorBound,
+not a theorem proving that hypothesis. Q04 does not consume
+Q03 as a new independent unproved axiom if the exact historical
+root is reused with all types and dependencies preserved.
+
+Dependency order:
+
+    F01,F02,F03 -> common GGH/QE junction (F04)
+       Q01,Q02,Q03,Q04,(Q05 if generalized) -> Q
+       C01,C02,C03,C04,C05,C06,C07 -> C08,C09 -> C10 -> C
+       C01,C02,C11 -> exact general Euclidean alternative
+       C09,I01,I02,I03 -> I04 -> I
+    F05 is optional diagnostic.
+    M01 is a separate measure-one route through the common junction.
+
+Priority:
+  First, freeze F03 and C01-C06 with exact native data interfaces.
+  Second, connect C07-C09 and validate the low-oracle theorem
+  as a countable-core reduction, not a regularity proof.
+  In parallel on paper, recover Q01-Q04 and seek an actual Q02
+  witness without re-proving the existing conditional scalar clock.
+  Third, lock I01 after the actual recursive predicate exists,
+  then investigate I03. Do not manufacture independence by
+  substituting an arbitrary verifier.
+  Extend the dimensional and exact Euclidean scopes after their
+  per-cell bridges are explicit. Maintain the existing MMSM goal.
+
+10. EXISTING SOURCE RECEIVERS AND READ ORDER
+
+Read at the exact source revision of the selected target:
+  PROJECT_GOAL.txt
+  Spine/GGH.lean
+  endpoints/GGH_ENDPOINT.txt
+  endpoints/CONJECTURAL_CLOSURE_JUNCTION.md
+  endpoints/EHRENFEST_T3_PHYSICAL_INDEX.md
+  PriorityBase/CanonicalIdentities/XRegular/B-Tier.txt
+  docs/QUANTUM_EXCLUSION.md
+  docs/BOUNDED_TURING_COMPLEXITY.md
+  endpoints/BOUNDED_TURING_COMPLEXITY.json
+
+Existing package: B-Tier-Lean-Tree-Mirror.
+Existing module:
+  BTierLeanTreeMirror.QUANTUM_EXCLUSION.BoundedTuringComplexity
+Existing generic declarations:
+  horizon_failure_iff_core
+  full_iff_core
+  full_iff_frontknob_total
+  NSE_BOUNDED_TURING_COMPLEXITY_DIMENSIONAL
+
+The source module receives a Coding structure, HorizonProviders
+(reach and lowBasis), CertificateContract and native PDE criterion.
+It does not define actual Turing reducibility, a native low-basis
+proof, a superlow PA degree, a computable exceptional tree or a
+complete NSE verifier. The superlow, binary-extinction, Kleene-O
+and ordinal refinements in this text are planned new providers/
+endpoints, not existing compiled Lean declarations.
+
+The exact historical Q root is retained in
+  LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/
+    Material/MethbokeAddon/EhrenfestObstruction/Root.lean
+and the native physical index above. Do not substitute a
+synthetic observable for the source physical enstrophy.
+
+A next conditional source module should expose three receiving
+implications, separately named and with explicit hypotheses;
+none should assume its conclusion directly. Each selected
+A-Tier/soft-A target needs one exact theorem, reviewed
+derivation, dependency plan and matching native evidence.
+No new global axiom, sorry, skipped kernel check, or theorem
+evidence promotion is authorized by this specification.
+
+11. EXTERNAL MATHEMATICAL REFERENCES
+
+These support particular classical ingredients, not the whole
+new architecture or a novelty claim.
+
+- Terence Tao, A quantitative formulation of the global
+  regularity problem for the periodic Navier--Stokes equation
+  (2007), arXiv:0710.1604.
+  https://arxiv.org/abs/0710.1604
+  Qualitative/quantitative periodic regularity precedents.
+
+- Terence Tao, Localisation and compactness properties of the
+  Navier--Stokes global regularity problem, arXiv:1108.1165.
+  https://arxiv.org/abs/1108.1165
+  Scope-sensitive periodic/Euclidean localization and
+  regularity formulations; not an unrestricted domain transfer.
+
+- Shu-Ming Sun, Ning Zhong, Martin Ziegler, Computability of
+  the Solutions to Navier-Stokes Equations via Recursive
+  Approximation, arXiv:1908.01226; published version 2020.
+  https://arxiv.org/abs/1908.01226
+  Effective local strong evolution in a two-dimensional
+  Dirichlet square setting. The present flat-domain and
+  all-dimensional effective proofs must be supplied separately.
+
+- C. G. Jockusch Jr. and R. I. Soare, Pi^0_1 classes and degrees
+  of theories, Trans. Amer. Math. Soc. 173 (1972), 33--56.
+  Low Basis and degree theory background.
+
+- D. Diamondstone, D. Dzhafarov, R. Soare, Pi^0_1 Classes,
+  Peano Arithmetic, Randomness, Computable Domination,
+  Notre Dame J. Formal Logic 51 (2010), 127--159.
+  https://doi.org/10.1215/00294527-2010-009
+  Theorem 3.11: Superlow Basis; PA degrees and path selection.
+
+- Standard recursive tree well-foundedness and Kleene's O;
+  Goedel's second incompleteness theorem. Formalized versions
+  and exact theory-strength dependencies remain to be selected.
+
+12. EVIDENCE AND WORKFLOW BOUNDARY
+
+This revision is a design document. It preserves PROJECT_GOAL.txt,
+the provider observation, toolchain/dependency pins, prior sources
+and all earlier evidence classifications. A future mathematical
+project-goal change requires explicit Change authorization.
+No new remote topic branch is created.
+
+The workflow authority was observed at
+randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78,
+NOTE-0051. This is not pin adoption or production runtime
+registration. The native work-check route remains the
+private randogelist/test scheduler and explicitly assigned
+E-backed WSL Leaner workers, using compatible persistent
+toolchain and dependency caches. No local Lean/Lake/kernel
+run, explicit hashing, CI polling or fallback is authorized.
+
+The earlier immutable request bounded-turing-complexity-84410c00-e07-r1
+concerns source 84410c00d4c3cb1d025536d55f45c8b4af646e1b and its
+exact module on worker 07. Its publication was acknowledged;
+this design supplies no matched terminal diagnostic and
+does not infer a pass, rerun it or extend that assignment.
+
+Do not infer a native work pass, final certification,
+database admission, theorem-binary publication, A-Tier
+closure, universal NSE regularity, singularity, independence
+or MMSM probability-one result from this file.
+
+END B-TIER DESIGN

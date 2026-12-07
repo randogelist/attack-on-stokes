@@ -42,6 +42,15 @@ existing MMSM modules to the new regularity, measure, certificate, and bridge
 modules. [Reduced repository input](endpoints/ROOT_INPUT.md) records the
 routine and conditional reads.
 
+## Pointwise B-Tier research architecture
+
+[GGH_TRIPLE_CLOSURE_ARCHITECTURE (B-Tier.txt)](B-Tier.txt) specifies three
+separate conjectural routes above the common GGH and QUANTUM_EXCLUSION
+foundation: QUANTUM_OBSTRUCTION (disproof), COMPUTATIONAL_CONSTRUCTION
+(proof), and theory-relative MATHEMATICAL_UNDECIDABILITY (independence).
+It preserves the registered measure-one MMSM goal and distinguishes
+conditional receiving theorems from actual closure evidence.
+
 ## What remains open
 
 Native providers must identify the action domain with ordinary NSE regularity,
