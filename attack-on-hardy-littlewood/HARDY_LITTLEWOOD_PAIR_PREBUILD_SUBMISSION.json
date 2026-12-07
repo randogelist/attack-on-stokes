@@ -1,21 +1,28 @@
 {
-  "schema": "hardy-littlewood-pair-prebuild-submission-v1",
-  "classification": "B_TIER_PROPOSITION_LEVEL_NATIVE_WORK_CHECK",
-  "status": "READY_PENDING_EXPLICIT_WORKER_ASSIGNMENT",
+  "schema": "hardy-littlewood-pair-prebuild-submission-v2-ax-wx",
+  "classification": "B_TIER_AX_WX_PROPOSITION_LEVEL_NATIVE_WORK_CHECK",
+  "status": "READY_FOR_FRESH_SUBMISSION",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "source_binding": "Bind the immutable request to the exact main commit observed immediately before submission.",
+  "source_binding": "Bind each immutable request to the exact refactor commit.",
   "package": "attack-on-hardy-littlewood",
-  "target": "+AttackOnHardyLittlewood.PairWorkCheck:leanArts",
+  "pair_target": "+AttackOnHardyLittlewood.PairWorkCheck:leanArts",
+  "folder_target": "+AttackOnHardyLittlewood:leanArts",
   "root_module": "AttackOnHardyLittlewood.PairWorkCheck",
   "capstone": "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_B_TIER_PREBUILD_READY",
-  "worker": null,
-  "worker_requirement": "An exact leaner-e slot must be assigned explicitly by the user before submission.",
+  "worker": "leaner-e-02",
   "foundation": {
     "lean": "leanprover/lean4:v4.33.0",
     "mathlib_required": false,
     "local_lean_execution": false,
     "native_host": "Leaner Debian WSL2 on E:"
+  },
+  "axiom_naming": {
+    "AX_RH": "accepted A-Tier axiom input",
+    "AX_AHVRPNT": "accepted A-Tier axiom input",
+    "WX_PAIR_LOGDERIV_GRAM": "open work axiom",
+    "WX_TWO_POINT_INPUT": "open work axiom",
+    "compile_promotes_wx": false
   },
   "modules": [
     "AttackOnHardyLittlewood.Core",
@@ -25,35 +32,33 @@
     "AttackOnHardyLittlewood.PairFrontier",
     "AttackOnHardyLittlewood.PairPrebuild",
     "AttackOnHardyLittlewood.Audit",
-    "AttackOnHardyLittlewood.PairWorkCheck"
+    "AttackOnHardyLittlewood.PairWorkCheck",
+    "AttackOnHardyLittlewood.StrengthenedSpine",
+    "AttackOnHardyLittlewood.StrengthenedEndpoint",
+    "AttackOnHardyLittlewood.StrengthenedPrebuild",
+    "AttackOnHardyLittlewood.StrengthenedWorkCheck"
   ],
   "expected_checks": [
-    "All listed modules elaborate under Lean 4.33.0.",
-    "The direct fixed-gap receiver elaborates.",
-    "The five-component Gram frontier assembles.",
-    "The four-rib equivalence atlas elaborates.",
-    "Both AHVRPNT-facing receivers elaborate with an explicit two-point input.",
-    "The closed synthetic capstone elaborates.",
-    "Axiom reports contain no project research axiom or sorryAx introduced by this package."
+    "AX_RH plus WX_PAIR_LOGDERIV_GRAM receiver elaborates.",
+    "The five WX Gram components assemble.",
+    "AX_AHVRPNT plus WX_TWO_POINT_INPUT receivers elaborate.",
+    "The four-rib fixed-gap equivalence atlas elaborates.",
+    "The strengthened affine AX/WX routes elaborate.",
+    "Axiom reports introduce no hidden project axiom or sorryAx."
   ],
   "forbidden_promotions": [
-    "A native exit-zero is not a proof of Hardy-Littlewood.",
+    "A native exit-zero does not prove AX_RH.",
+    "A native exit-zero does not discharge or promote any WX_* input.",
     "The synthetic model is not a prime-correlation model.",
-    "The work check is not final certification.",
-    "The work check is not database admission.",
-    "The work check is not published binary evidence."
+    "The work check is not final certification, database admission, or binary publication."
   ],
-  "open_mathematical_frontier": {
-    "name": "PAIR_LOGDERIV_GRAM_PACKAGE",
-    "components": [
-      "shiftBoxUniformity",
-      "diagonalIdentification",
-      "singularSeriesIdentification",
-      "movingMellinControl",
-      "subcriticalError"
-    ],
-    "separate_zero_control": "Riemann hypothesis or a matching crossed-zero residue estimate",
-    "state": "OPEN"
+  "prior_pass": {
+    "commit": "1f0a94e7e0baea1dc47bf65c9b898fe4ee50d7d9",
+    "request": "hardy-littlewood-pair-prebuild-20261207-e02-1f0a94e7-01",
+    "run": 47870585488,
+    "job": 146808795794,
+    "exit_code": 0,
+    "scope": "pre-AX/WX-naming source only"
   },
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
