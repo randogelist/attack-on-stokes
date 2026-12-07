@@ -19,11 +19,11 @@ def frontierAGeneratedPrimeCoalescenceBatch1000 :
     FrontierARawPrimeCoalescenceBatch27 1000 :=
   frontierAGeneratedPrimeCoalescenceBatch27 1000 1000
 
-/-- All primes `2 < p ≤ 1000` pass the exact finite coalescence checker.
-The decision proof is reduced by the kernel; no native evaluator is trusted. -/
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
+/-- All primes `2 < p ≤ 1000` pass the exact finite coalescence checker.
+The decision proof is reduced by the kernel; no native evaluator is trusted. -/
 theorem frontierAGeneratedPrimeCoalescenceBatch1000_check :
     frontierAGeneratedPrimeCoalescenceBatch1000.check = true := by
   decide
