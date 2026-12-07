@@ -1,0 +1,19 @@
+{
+  "schema": "sieg-und-heil-challenger-atlas-v2",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "exact_equivalences": [
+    "ZERO_LINE <-> UNIVERSAL_RH",
+    "AFFINE_TAIL <-> DICKSON",
+    "TWIN_PAIR <-> TPC",
+    "GOLDBACH_REFLECTION <-> STRONG_GOLDBACH"
+  ],
+  "receiving_implications": [
+    "ONE_POINT -> AHVRPNT",
+    "AFFINE_CORRELATION -> HARDY_LITTLEWOOD"
+  ],
+  "capstone": "MasterPackage.ChallengerAtlasV2.MASTER_CHALLENGER_ATLAS_V2",
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}

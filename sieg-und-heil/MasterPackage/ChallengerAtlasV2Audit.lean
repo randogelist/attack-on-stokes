@@ -1,0 +1,9 @@
+import MasterPackage.ChallengerAtlasV2
+
+set_option autoImplicit false
+
+#check MasterPackage.ChallengerAtlasV2.MASTER_AFFINE_TAIL_IFF_CHALLENGER_DICKSON
+#check MasterPackage.ChallengerAtlasV2.MASTER_GOLDBACH_IFF_CHALLENGER_STRONG_GOLDBACH
+#check MasterPackage.ChallengerAtlasV2.MASTER_CHALLENGER_ATLAS_V2
+
+#print axioms MasterPackage.ChallengerAtlasV2.MASTER_CHALLENGER_ATLAS_V2
