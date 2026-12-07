@@ -26,10 +26,13 @@ Mathlib.MeasureTheory.MeasurableSpace.Defs	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-
 Mathlib.MeasureTheory.Measure.Haar.Unique	1	MISSING_IN_LEGACY	DIRECT_PRESENT	Spine/lateral/D1-TRANSFER/PlanarExpandingSquares.lean
 Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar	1	MISSING_IN_LEGACY	DIRECT_PRESENT	Spine/lateral/D1-TRANSFER/LowDimTransfer.lean
 Mathlib.MeasureTheory.Measure.MeasureSpace	2	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/PrefixTightness.lean; B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer05/MeasureWindow.lean
-Mathlib.MeasureTheory.Measure.NullMeasurable	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/CountableCore.lean
+Mathlib.MeasureTheory.Measure.MeasureSpaceDef	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/ConstructorCore.lean
+Mathlib.MeasureTheory.Measure.NullMeasurable	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/MeasureFoundation.lean
 Mathlib.MeasureTheory.Measure.Real	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/PrefixTightness.lean
 Mathlib.MeasureTheory.Measure.Restrict	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/QUANTUM_EXCLUSION/Measure.lean
 Mathlib.MeasureTheory.Measure.Typeclasses.Probability	1	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/ProbabilityMass.lean
+Mathlib.MeasureTheory.OuterMeasure.Defs	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/CountableCore.lean
+Mathlib.MeasureTheory.OuterMeasure.Operations	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/InducedCore.lean
 Mathlib.Order.CompleteLattice.Defs	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/CompleteLatticeCore.lean
 Mathlib.Order.Filter.AtTopBot.Archimedean	1	MISSING_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer02/LimitCore.lean
 Mathlib.Order.SetNotation	3	PRESENT_IN_LEGACY	DIRECT_PRESENT	B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/FiniteTrace.lean; B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/Nativizer04/SetCompatibility.lean; B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/NativeImports/SmallIdentities/LeafCompatibility.lean
