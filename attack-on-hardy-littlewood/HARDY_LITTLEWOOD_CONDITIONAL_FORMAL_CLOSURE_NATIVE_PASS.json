@@ -1,0 +1,89 @@
+{
+  "schema": "hardy-littlewood-conditional-formal-closure-native-pass-v1",
+  "classification": "SCOPED_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "statement": "AX_RH + WX_PAIR_LOGDERIV_GRAM + WX_PAIR_BRIDGE_SPINE implies HARDY_LITTLEWOOD_PAIR_ALL_FIXED_EVEN",
+  "request": {
+    "id": "hardy-littlewood-conditional-closure-v2-20261207-e02-8ca5ee6e-01",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "8ca5ee6ed47e63e41e91527114dbde2e4861996e",
+    "package": "attack-on-hardy-littlewood",
+    "target": "+AttackOnHardyLittlewood:leanArts",
+    "worker": "leaner-e-02"
+  },
+  "scheduler": {
+    "repository": "randogelist/test",
+    "request_commit": "cb736628ec33e717af24285dbce237ac9dc6e21a",
+    "workflow_run": 47878184553,
+    "run_attempt": 1,
+    "job": 146835662705,
+    "runner_name": "Leaner-02"
+  },
+  "native_result": {
+    "state": "FINISHED",
+    "phase": "build",
+    "exit_code": 0,
+    "completed_utc": "2026-12-07T17:24:12.983244+00:00",
+    "lean": "4.33.0",
+    "threads": 16,
+    "jobs_built": 16,
+    "package_linter_warnings": [],
+    "build_completed_successfully": true
+  },
+  "named_inputs": [
+    {
+      "name": "AX_RH",
+      "classification": "accepted_A_Tier_axiom_input"
+    },
+    {
+      "name": "WX_PAIR_LOGDERIV_GRAM",
+      "classification": "unresolved_work_axiom"
+    },
+    {
+      "name": "WX_PAIR_BRIDGE_SPINE",
+      "classification": "unresolved_literal_bridge_formalization"
+    }
+  ],
+  "frontdoors": [
+    {
+      "declaration": "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE",
+      "axiom_report": "does not depend on any axioms"
+    },
+    {
+      "declaration": "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_OF_SPINE",
+      "axiom_report": "does not depend on any axioms"
+    },
+    {
+      "declaration": "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FROM_WX_COMPONENTS",
+      "axiom_report": "does not depend on any axioms"
+    },
+    {
+      "declaration": "AttackOnHardyLittlewood.AX_RH_AX_PAIR_LOGDERIV_GRAM_AX_PAIR_BRIDGE_SPINE_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED",
+      "axiom_report": "does not depend on any axioms"
+    }
+  ],
+  "capstone": {
+    "declaration": "AttackOnHardyLittlewood.HARDY_LITTLEWOOD_PAIR_B_TIER_PREBUILD_READY",
+    "axiom_report": "does not depend on any axioms"
+  },
+  "closure_status": {
+    "conditional_proposition_level_formal_closure": "PASSED",
+    "literal_arithmetic_instantiation": "OPEN",
+    "WX_PAIR_LOGDERIV_GRAM": "OPEN",
+    "WX_PAIR_BRIDGE_SPINE": "OPEN",
+    "unconditional_hardy_littlewood": "NOT_CLAIMED"
+  },
+  "promotion_boundary": {
+    "automatic_WX_to_AX_conversion": false,
+    "explicit_promotion_bundle": "AttackOnHardyLittlewood.PairPromotedAxiomInputs",
+    "promotion_requires_explicit_user_acceptance": true
+  },
+  "evidence_boundary": {
+    "proves_riemann_hypothesis": false,
+    "proves_pair_logderiv_gram_package": false,
+    "proves_pair_bridge_spine": false,
+    "proves_hardy_littlewood_unconditionally": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false
+  }
+}
