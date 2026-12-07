@@ -1,0 +1,17 @@
+{
+  "schema": "sieg-und-heil-challenger-atlas-v3",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "exact_specializations": [
+    "ZERO_LINE <-> UNIVERSAL_RH",
+    "AFFINE_TAIL <-> DICKSON",
+    "FIXED_SHIFT <-> HARDY_LITTLEWOOD",
+    "TWIN_PAIR <-> TPC",
+    "GOLDBACH_REFLECTION <-> STRONG_GOLDBACH"
+  ],
+  "remaining_one_way": "ONE_POINT -> AHVRPNT",
+  "capstone": "MasterPackage.ChallengerAtlasV3.MASTER_AHVR_DEFEATS_ALL_SIX_V3",
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}

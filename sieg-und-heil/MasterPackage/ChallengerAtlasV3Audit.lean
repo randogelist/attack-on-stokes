@@ -1,0 +1,9 @@
+import MasterPackage.ChallengerAtlasV3
+
+set_option autoImplicit false
+
+#check MasterPackage.ChallengerAtlasV3.MASTER_CHALLENGER_ATLAS_V3
+#check MasterPackage.ChallengerAtlasV3.MASTER_AHVR_DEFEATS_ALL_SIX_V3
+
+#print axioms MasterPackage.ChallengerAtlasV3.MASTER_CHALLENGER_ATLAS_V3
+#print axioms MasterPackage.ChallengerAtlasV3.MASTER_AHVR_DEFEATS_ALL_SIX_V3
