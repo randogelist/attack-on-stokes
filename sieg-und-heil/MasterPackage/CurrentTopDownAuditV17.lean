@@ -1,0 +1,26 @@
+import MasterPackage.FrontierV9
+
+set_option autoImplicit false
+
+/-!
+# Current scalar-tail MASTER_PACKAGE audit V17
+
+The audit checks the theoremic derivation of uniform truncation data from a
+single scalar majorant, then follows the V17/V9 capstone.
+-/
+
+#check MasterPackage.TailMajorantBKQRHerglotzRib.HerglotzTailMajorantData.toTruncationData
+#check MasterPackage.TailMajorantBKQRHerglotzRib.BKQRHerglotzTailMajorantRepresentation.toTruncationRepresentation
+#check MasterPackage.TailMajorantBKQRHerglotzRib.BKQR_AT_TO_HERGLOTZ_AT_OF_TAIL_MAJORANT
+#check MasterPackage.TailMajorantBKQRHerglotzRib.tailMajorantReconstruction
+
+#check MasterPackage.PublicFrontdoorV17.MASTER_PACKAGE_TAIL_MAJORANT_PUBLIC_CONDITIONAL_CLOSURE_V17
+#check MasterPackage.PublicFrontdoorV17.NATIVE_CAYLEY_MASTER_PACKAGE_TAIL_MAJORANT_PUBLIC_CONDITIONAL_CLOSURE_V17
+#check MasterPackage.FrontierV9.MASTER_FRONTIER_V9_CLOSES_V17
+#check MasterPackage.FrontierV9.NATIVE_CAYLEY_MASTER_FRONTIER_V9_CLOSES_V17
+
+#print axioms MasterPackage.TailMajorantBKQRHerglotzRib.HerglotzTailMajorantData.toTruncationData
+#print axioms MasterPackage.TailMajorantBKQRHerglotzRib.BKQR_AT_TO_HERGLOTZ_AT_OF_TAIL_MAJORANT
+#print axioms MasterPackage.PublicFrontdoorV17.MASTER_PACKAGE_TAIL_MAJORANT_PUBLIC_CONDITIONAL_CLOSURE_V17
+#print axioms MasterPackage.PublicFrontdoorV17.NATIVE_CAYLEY_MASTER_PACKAGE_TAIL_MAJORANT_PUBLIC_CONDITIONAL_CLOSURE_V17
+#print axioms MasterPackage.FrontierV9.NATIVE_CAYLEY_MASTER_FRONTIER_V9_CLOSES_V17
