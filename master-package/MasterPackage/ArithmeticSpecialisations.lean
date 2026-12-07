@@ -97,7 +97,7 @@ theorem GOLDBACH_REFLECTION_TO_EVENTUAL_STRONG_GOLDBACH
   QuarterScaleReceiving.eventualGoldbach_of_weightedMargin h
 
 /-- Number of simultaneous affine-prime hits in one finite tail window. -/
-def FiniteAffineSystem.tailPrimePatternCount
+def affineTailPrimePatternCount
     (S : FiniteAffineSystem) (R X : ℕ) : ℕ := by
   classical
   exact ((Finset.Icc R X).filter (fun n => S.PrimePatternAt n)).card
@@ -109,7 +109,7 @@ window beyond every requested lower bound.
 -/
 def AffineTailPrimeCountPositiveSector : Prop :=
   ∀ S : FiniteAffineSystem, S.Eligible →
-    ∀ R : ℕ, ∃ X : ℕ, R ≤ X ∧ 0 < S.tailPrimePatternCount R X
+    ∀ R : ℕ, ∃ X : ℕ, R ≤ X ∧ 0 < affineTailPrimePatternCount S R X
 
 /-- Finite positive tail counts imply the literal Dickson challenger. -/
 theorem AFFINE_TAIL_PRIME_COUNT_POSITIVE_TO_DICKSON

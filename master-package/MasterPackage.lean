@@ -107,30 +107,6 @@ structure AHVRMasterFormulation
   goldbachAllRangeWeightedPositive :
     ArithmeticSpecialisations.GoldbachAllRangeWeightedPositiveSector
 
-/-- Every named Challenger follows theoremically from the concrete AHVR face. -/
-theorem AHVR_MASTER_FORMULATION_DEFEATS_CHALLENGERS
-    (U : UniversalCompletedLFamily) (AX : AXInputs)
-    (h : AHVRMasterFormulation U AX) :
-    CHALLENGERS U := by
-  have hUniversalRH : CHALLENGER_UNIVERSAL_RH U :=
-    SpectralSpecialisations.ZERO_LINE_TO_UNIVERSAL_RH
-      AX.AX_CAYLEY_STRUCTURAL.endpoint U h.zeroLine
-  have hAHVRPNT : CHALLENGER_AHVRPNT :=
-    SpectralSpecialisations.ONE_POINT_TO_SHARP_AHVRPNT h.onePoint
-  have hDickson : CHALLENGER_DICKSON :=
-    ArithmeticSpecialisations.AFFINE_TAIL_PRIME_COUNT_POSITIVE_TO_DICKSON
-      h.affineTailPrimeCount
-  have hHardyLittlewood : CHALLENGER_HARDY_LITTLEWOOD :=
-    ArithmeticSpecialisations.AFFINE_HARDY_LITTLEWOOD_TO_FIXED_SHIFT
-      h.affineHardyLittlewood
-  have hTPC : CHALLENGER_TWIN_PRIME :=
-    ArithmeticSpecialisations.TWIN_GP_TAIL_TO_TPC h.twinGPTail
-  have hGoldbach : CHALLENGER_STRONG_GOLDBACH :=
-    ArithmeticSpecialisations.GOLDBACH_ALL_RANGE_WEIGHTED_POSITIVE_TO_STRONG_GOLDBACH
-      h.goldbachAllRangeWeightedPositive
-  exact
-    ⟨hUniversalRH, hAHVRPNT, hDickson, hHardyLittlewood, hTPC, hGoldbach⟩
-
 /-- The five equal-status formulations of the one master identity. -/
 structure Formulations where
   ahvr : Prop
@@ -299,6 +275,31 @@ def CHALLENGERS
   CHALLENGER_HARDY_LITTLEWOOD ∧
   CHALLENGER_TWIN_PRIME ∧
   CHALLENGER_STRONG_GOLDBACH
+
+/-- Every named Challenger follows theoremically from the concrete AHVR face. -/
+theorem AHVR_MASTER_FORMULATION_DEFEATS_CHALLENGERS
+    (U : UniversalCompletedLFamily) (AX : AXInputs)
+    (h : AHVRMasterFormulation U AX) :
+    CHALLENGERS U := by
+  have hUniversalRH : CHALLENGER_UNIVERSAL_RH U :=
+    SpectralSpecialisations.ZERO_LINE_TO_UNIVERSAL_RH
+      AX.AX_CAYLEY_STRUCTURAL.endpoint U h.zeroLine
+  have hAHVRPNT : CHALLENGER_AHVRPNT :=
+    SpectralSpecialisations.ONE_POINT_TO_SHARP_AHVRPNT h.onePoint
+  have hDickson : CHALLENGER_DICKSON :=
+    ArithmeticSpecialisations.AFFINE_TAIL_PRIME_COUNT_POSITIVE_TO_DICKSON
+      h.affineTailPrimeCount
+  have hHardyLittlewood : CHALLENGER_HARDY_LITTLEWOOD :=
+    ArithmeticSpecialisations.AFFINE_HARDY_LITTLEWOOD_TO_FIXED_SHIFT
+      h.affineHardyLittlewood
+  have hTPC : CHALLENGER_TWIN_PRIME :=
+    ArithmeticSpecialisations.TWIN_GP_TAIL_TO_TPC h.twinGPTail
+  have hGoldbach : CHALLENGER_STRONG_GOLDBACH :=
+    ArithmeticSpecialisations.GOLDBACH_ALL_RANGE_WEIGHTED_POSITIVE_TO_STRONG_GOLDBACH
+      h.goldbachAllRangeWeightedPositive
+  exact
+    ⟨hUniversalRH, hAHVRPNT, hDickson, hHardyLittlewood, hTPC, hGoldbach⟩
+
 
 /-- Explicit unresolved bridges from internal sectors to named challengers. -/
 structure ChallengerWorkInputs

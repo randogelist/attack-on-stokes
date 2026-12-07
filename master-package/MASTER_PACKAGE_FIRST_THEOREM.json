@@ -1,9 +1,9 @@
 {
-  "schema": "master-package-first-theorem-v6",
+  "schema": "master-package-first-theorem-v6-static-fix1",
   "classification": "B_TIER_SOFT_A_TIERABLE_CANDIDATE_SOURCE_PREPARED_UNVERIFIED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "prepared_from": "65f0731e55bbdbba07bac328c97f9b0dd39b6fe5",
+  "prepared_from": "4553f4bc29448c0145c8aa386b64e6c193eda52e",
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
     "revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
@@ -96,5 +96,9 @@
     "WX_MASTER_AHVR : AHVRMasterFormulation U REGISTERED_AX_INPUTS",
     "WX_MASTER_EQUIVALENCE_ATLAS : MasterEquivalenceAtlas (REGISTERED_FORMULATIONS U gp hvr bkqr herglotz)"
   ],
-  "challenger_is_ax_or_wx_input": false
+  "challenger_is_ax_or_wx_input": false,
+  "static_repairs": [
+    "moved AHVR_MASTER_FORMULATION_DEFEATS_CHALLENGERS after CHALLENGERS declaration",
+    "normalized affineTailPrimePatternCount helper name"
+  ]
 }
