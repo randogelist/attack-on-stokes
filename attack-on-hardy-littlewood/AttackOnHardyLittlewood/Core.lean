@@ -7,10 +7,9 @@ Authors: attack-on-stokes contributors
 /-!
 # Affine Hardy--Littlewood closure contract
 
-This module records the exact logical boundary of the current attack.  Routine
-arithmetic, Mellin, Tauberian, and prime-power-removal steps are represented as
-named providers.  The affine tensor `H^2` estimate remains the distinguished
-analytic input.
+Routine arithmetic, Mellin, Tauberian, and prime-power-removal steps are named
+providers. The unresolved affine tensor `H^2` estimate is explicitly named
+`WX_AFFINE_TENSOR_H2` under the AX/WX convention.
 -/
 
 namespace AttackOnHardyLittlewood
@@ -34,17 +33,15 @@ end AffineFamily
 /--
 The formal provider interface for the affine Hardy--Littlewood attack.
 
-The five `...Closed` predicates separate the paper-level obligations.  The
-field `weightedClosure` assembles the singular-series, Mellin, Tauberian, and
-affine tensor inputs into the weighted von Mangoldt asymptotic.  The field
-`primePairClosure` removes proper prime powers and logarithmic weights.
+`WX_AFFINE_TENSOR_H2` is an unresolved work axiom. The other fields encode
+routine or downstream propositions and theoremic bridges.
 -/
 structure AnalyticSpine where
   localFactorClosed : AffineFamily → Prop
   mellinBridgeClosed : AffineFamily → Prop
   tauberianClosureClosed : AffineFamily → Prop
   primePowerRemovalClosed : AffineFamily → Prop
-  affineTensorH2 : AffineFamily → Prop
+  WX_AFFINE_TENSOR_H2 : AffineFamily → Prop
   weightedHardyLittlewood : AffineFamily → Prop
   primePairHardyLittlewood : AffineFamily → Prop
   localFactor : ∀ family, localFactorClosed family
@@ -56,13 +53,21 @@ structure AnalyticSpine where
       localFactorClosed family →
       mellinBridgeClosed family →
       tauberianClosureClosed family →
-      affineTensorH2 family →
+      WX_AFFINE_TENSOR_H2 family →
       weightedHardyLittlewood family
   primePairClosure :
     ∀ family,
       primePowerRemovalClosed family →
       weightedHardyLittlewood family →
       primePairHardyLittlewood family
+
+namespace AnalyticSpine
+
+/-- Compatibility alias for the pre-convention field name. -/
+abbrev affineTensorH2 (spine : AnalyticSpine) : AffineFamily → Prop :=
+  spine.WX_AFFINE_TENSOR_H2
+
+end AnalyticSpine
 
 /-- The final comparison provider for two affine progression families. -/
 structure TwoFamilyComparison (spine : AnalyticSpine) where
