@@ -19,6 +19,15 @@
       "manifestFile": "lake-manifest.json",
       "inherited": false,
       "dir": "../langlands-assembly"
+    },
+    {
+      "type": "path",
+      "name": "CollatzFrontierSuperCandidate",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "frontier-super-cofinal"
     }
   ],
   "name": "AttackOnCollatz",
