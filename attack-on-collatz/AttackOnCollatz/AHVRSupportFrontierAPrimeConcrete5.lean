@@ -9,9 +9,8 @@ namespace AttackOnCollatz
 
 The only prime inputs strictly above two at cutoff five are `3` and `5`.
 Their shortcut trajectories meet the prime `2` after four and three steps,
-respectively.  Unlike the conditional all-cutoff family, this batch is explicit
-finite data and its Boolean checker is evaluated by the kernel-facing native
-decision procedure.
+respectively. Unlike the conditional all-cutoff family, this batch is explicit
+finite data and its Boolean checker is reduced by the Lean kernel.
 -/
 
 /-- Explicit raw certificates for every prime `2 < p ≤ 5`. -/
@@ -30,7 +29,7 @@ def frontierAPrimeCoalescenceBatch5 :
 /-- The concrete cutoff-five batch passes the executable Boolean checker. -/
 theorem frontierAPrimeCoalescenceBatch5_check :
     frontierAPrimeCoalescenceBatch5.check = true := by
-  native_decide
+  decide
 
 /-- Logical validity extracted from the successful executable check. -/
 theorem frontierAPrimeCoalescenceBatch5_valid :
