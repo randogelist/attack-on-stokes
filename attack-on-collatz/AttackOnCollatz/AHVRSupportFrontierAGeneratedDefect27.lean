@@ -14,8 +14,9 @@ monotone nondecreasing: once a cutoff fails, every larger cutoff fails.
 -/
 
 /-- Scalar obstruction attached to one finite prime cutoff. -/
-def generatedPrimeBatchDefect27 (X : ℕ) : ℕ :=
-  if ∃ fuel : ℕ,
+noncomputable def generatedPrimeBatchDefect27 (X : ℕ) : ℕ := by
+  classical
+  exact if ∃ fuel : ℕ,
       (frontierAGeneratedPrimeCoalescenceBatch27 X fuel).check = true
     then 0 else 1
 
@@ -108,7 +109,6 @@ theorem all_zero_generatedPrimeBatchDefect27_of_cofinalZero
   intro X
   obtain ⟨Y, hXY, hY⟩ := hZero X
   have hle := generatedPrimeBatchDefect27_mono hXY
-  have hnonneg : 0 ≤ generatedPrimeBatchDefect27 X := Nat.zero_le _
   rw [hY] at hle
   omega
 
