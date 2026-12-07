@@ -67,7 +67,6 @@ theorem generatedPrimeBatchFailure27_posLowerDensity_of_failure
   have hNReal : 2 * (X₀ : ℝ) ≤ (N : ℝ) := by
     exact_mod_cast hN
   rw [hCastSub] at hcardR
-  norm_num at hcardR ⊢
   linarith
 
 /-- If every cutoff succeeds, the failure harmonic mass vanishes identically. -/
