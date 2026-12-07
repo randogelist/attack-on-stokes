@@ -1,0 +1,31 @@
+{
+  "schema": "sieg-und-heil-frontier-v8",
+  "classification": "B_TIER_UNIFORM_TRUNCATION_SUBMITTED_UNVERIFIED",
+  "capstone": "MasterPackage.FrontierV8.NATIVE_CAYLEY_MASTER_FRONTIER_V8_CLOSES_V16",
+  "public_frontdoor": "MasterPackage.PublicFrontdoorV16.NATIVE_CAYLEY_MASTER_PACKAGE_TRUNCATION_PUBLIC_CONDITIONAL_CLOSURE_V16",
+  "obligation_groups": [
+    "six concrete AHVR sector obligations",
+    "AHVR iff canonical GP sectorwise",
+    "exact BKQR Herglotz marked-coordinate sampling",
+    "finite truncation representations with uniform profile tails and convergent target truncations"
+  ],
+  "removed_obligation_groups": [
+    "external GP HVR coordinate identification",
+    "opaque Herglotz to BKQR logical implication",
+    "opaque BKQR to Herglotz reconstruction provider"
+  ],
+  "evidence": {
+    "native_work_check": {
+      "state": "SUBMITTED",
+      "source_commit": "c163131ef1cb6621578e6b57dc4d9b33192631c7",
+      "scheduler_commit": "8c4560babab8742fde257698ceafb1857ab605cb",
+      "request_id": "master-current-v16-c163131e-e02-r1",
+      "worker": "leaner-e-02",
+      "target": "+MasterPackage.CurrentTopDownAuditV16:leanArts",
+      "terminal_result": "UNKNOWN"
+    },
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
