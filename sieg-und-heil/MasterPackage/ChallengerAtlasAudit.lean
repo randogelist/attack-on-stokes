@@ -1,0 +1,13 @@
+import MasterPackage.ChallengerAtlas
+
+set_option autoImplicit false
+
+#check MasterPackage.ChallengerAtlas.MASTER_ZERO_LINE_IFF_CHALLENGER_UNIVERSAL_RH
+#check MasterPackage.ChallengerAtlas.MASTER_TWIN_IFF_CHALLENGER_TPC
+#check MasterPackage.ChallengerAtlas.MASTER_ONE_POINT_TO_CHALLENGER_AHVRPNT
+#check MasterPackage.ChallengerAtlas.MASTER_AFFINE_TAIL_TO_CHALLENGER_DICKSON
+#check MasterPackage.ChallengerAtlas.MASTER_AFFINE_TO_CHALLENGER_HARDY_LITTLEWOOD
+#check MasterPackage.ChallengerAtlas.MASTER_GOLDBACH_TO_CHALLENGER_STRONG_GOLDBACH
+#check MasterPackage.ChallengerAtlas.MASTER_CHALLENGER_ATLAS
+
+#print axioms MasterPackage.ChallengerAtlas.MASTER_CHALLENGER_ATLAS

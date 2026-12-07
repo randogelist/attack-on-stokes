@@ -1,0 +1,19 @@
+{
+  "schema": "sieg-und-heil-challenger-atlas-v1",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "exact_equivalences": [
+    "MASTER_ZERO_LINE_IFF_CHALLENGER_UNIVERSAL_RH",
+    "MASTER_TWIN_IFF_CHALLENGER_TPC"
+  ],
+  "receiving_implications": [
+    "MASTER_ONE_POINT_TO_CHALLENGER_AHVRPNT",
+    "MASTER_AFFINE_TAIL_TO_CHALLENGER_DICKSON",
+    "MASTER_AFFINE_TO_CHALLENGER_HARDY_LITTLEWOOD",
+    "MASTER_GOLDBACH_TO_CHALLENGER_STRONG_GOLDBACH"
+  ],
+  "capstone": "MasterPackage.ChallengerAtlas.MASTER_CHALLENGER_ATLAS",
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}
