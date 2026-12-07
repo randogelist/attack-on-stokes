@@ -1,12 +1,9 @@
 import GGH
-import Mathlib.Tactic.ByContra
 import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
 
 /-! E04.07 / B05. Direct variational route; no inverse or spectral API assumed.
-B-Tier proof source. Netcup elaboration and endpoint audit pending. -/
+B-Tier proof source. Native E-backed work check pending. -/
 
 namespace AttackOnStokes
 open scoped InnerProductSpace
@@ -18,7 +15,8 @@ variable [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [CompleteSpace Y]
 
 theorem nonneg_le_of_sq_le_real {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (h : a ^ 2 ≤ b ^ 2) : a ≤ b := by
-  by_contra! hlt
+  apply le_of_not_gt
+  intro hlt
   have hp := mul_pos (sub_pos.mpr hlt) (show 0 < a + b by linarith)
   nlinarith only [h, hp]
 
@@ -43,7 +41,7 @@ theorem normalEquation_halfBound (L : X →L[ℝ] Y) (r z : Y)
   have hsq : (2 * ‖L.adjoint z‖) ^ 2 ≤ ‖r‖ ^ 2 := by
     nlinarith only [ha, hs, sq_nonneg ‖L (L.adjoint z) - z‖]
   have h := nonneg_le_of_sq_le_real
-    (show 0 ≤ 2 * ‖L.adjoint z‖ by positivity) (norm_nonneg _) hsq
+    (mul_nonneg (Nat.cast_nonneg 2) (norm_nonneg (L.adjoint z))) (norm_nonneg _) hsq
   linarith
 
 /-- Exact completion of the regularized square, without a closed-range assumption.
@@ -58,11 +56,17 @@ theorem packetScore_completion (L : X →L[ℝ] Y) (r z : Y) (h : X)
   change L p + z = r at hz
   change packetScore L r h + ‖e‖ ^ 2 + ‖L e‖ ^ 2 = ⟪r, L p⟫_ℝ
   have hh : h = p + e := by
-    dsimp [e]
-    abel
+    change h = p + (h - p)
+    calc
+      h = (h - p) + p := (sub_add_cancel h p).symm
+      _ = p + (h - p) := add_comm _ _
   have hr : r - L h = z - L e := by
     rw [hh, map_add, ← hz]
-    abel
+    apply sub_eq_iff_eq_add.mpr
+    calc
+      L p + z = L p + ((z - L e) + L e) :=
+        congrArg (fun t : Y => L p + t) (sub_add_cancel z (L e)).symm
+      _ = (z - L e) + (L p + L e) := by ac_rfl
   have hc : ⟪z, L e⟫_ℝ = ⟪p, e⟫_ℝ := by
     exact (L.adjoint_inner_left e z).symm
   have hcp : ⟪L p, z⟫_ℝ = ‖p‖ ^ 2 := by

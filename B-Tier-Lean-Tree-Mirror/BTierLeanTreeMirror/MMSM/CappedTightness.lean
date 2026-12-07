@@ -1,7 +1,6 @@
 import BTierLeanTreeMirror.MMSM.PrefixTightness
 import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+import BTierLeanTreeMirror.NativeImports.SmallIdentities.ScalarOrder
 
 /-!
 # MMSM capped-burst tightness bridge
@@ -67,7 +66,7 @@ theorem prefixTightness_of_cappedBurst
     PrefixTightness μ C := by
   intro ε hε
   obtain ⟨band, W, x, M, hx, hband, hW, hn, hdom, hfreq⟩ :=
-    hburst (ε / 3) (by positivity)
+    hburst (ε / 3) (NativeImports.SmallIdentities.ScalarOrder.third_pos hε)
   refine ⟨M, hfreq.mono ?_⟩
   intro n hnth
   change μ.real {a | (M : ℝ≥0∞) < C n a} < ε
@@ -87,7 +86,7 @@ theorem prefixTightness_of_cappedBurst
         μ.real (bandᶜ ∪ {a | x ≤ W n a}) := measureReal_mono hsub
     _ ≤ μ.real bandᶜ + μ.real {a | x ≤ W n a} :=
       measureReal_union_le _ _
-    _ < ε := by linarith
+    _ < ε := NativeImports.SmallIdentities.ScalarOrder.two_thirds_lt hε hband hmass
 
 /-- Feed one capped-burst provider per outer cutoff into the current action
 coverage route.  Domination, escape, and the null trace gap stay explicit. -/

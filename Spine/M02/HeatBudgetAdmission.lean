@@ -1,5 +1,4 @@
 import GGH
-import Mathlib.Tactic.Linarith
 
 /-!
 P03.2C — the CLOSED heat-reference admission budget.
@@ -33,7 +32,11 @@ theorem heatBudget_forwardInvariant (radiusSq : ℝ) (budget paid : ℝ → ℝ)
   intro t ht
   apply (heatBudget_unit_iff radiusSq (budget t) hr).2
   have h0 := (heatBudget_unit_iff radiusSq (budget 0) hr).1 hinit
-  linarith only [h0, hpaid t ht, hlaw t ht]
+  calc
+    budget t = budget t + 0 := (add_zero _).symm
+    _ ≤ budget t + paid t := add_le_add_left (hpaid t ht) _
+    _ ≤ budget 0 := hlaw t ht
+    _ ≤ radiusSq := h0
 
 /-- Positive paid dissipation moves a closed-unit datum strictly inside.
     Positivity must come from the physical dissipative trajectory. -/
@@ -46,7 +49,11 @@ theorem heatBudget_frontier_enters_strict (radiusSq : ℝ)
   intro t ht
   apply (heatBudget_strict_iff radiusSq (budget t) hr).2
   have h0 := (heatBudget_unit_iff radiusSq (budget 0) hr).1 hinit.le
-  linarith only [h0, hpaid t ht, hlaw t ht.le]
+  calc
+    budget t = budget t + 0 := (add_zero _).symm
+    _ < budget t + paid t := add_lt_add_left (hpaid t ht) _
+    _ ≤ budget 0 := hlaw t ht.le
+    _ ≤ radiusSq := h0
 
 /-- The actual weighted error is below the cutoff radius if the
 budget is admitted. No zero-residual solution is assumed. -/
