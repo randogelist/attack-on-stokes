@@ -80,14 +80,19 @@ def residueDepth9 (n : ℕ) : ℕ :=
 
 /-- Complete finite classification of every transition avoiding state `2`. -/
 theorem residueStep9_phase_classification
-    (r parity : ℕ) (hr : r < 9) (hp : parity < 2)
+    (r parity : ℕ) (_hr : r < 9) (_hp : parity < 2)
     (hsource : r ≠ 2)
     (hnotTarget : residueStep9 r parity ≠ 2) :
     residuePhase9 (residueStep9 r parity) < residuePhase9 r ∨
       (HighResidue9 r ∧ HighResidue9 (residueStep9 r parity) ∧ parity = 0) ∨
       (r = 8 ∧ parity = 1 ∧ residueStep9 r parity = 8) := by
-  interval_cases r <;> interval_cases parity <;>
-    norm_num [HighResidue9, residuePhase9, residueStep9] at hsource hnotTarget ⊢
+  interval_cases r <;> interval_cases parity
+  all_goals
+    try norm_num [HighResidue9, residuePhase9, residueStep9] at hsource
+  all_goals
+    try norm_num [HighResidue9, residuePhase9, residueStep9] at hnotTarget
+  all_goals
+    norm_num [HighResidue9, residuePhase9, residueStep9]
 
 /-- One odd shortcut self-loop at residue `8 mod 9` consumes one unit of the
 `v₂(n+1)` budget. -/
@@ -204,7 +209,11 @@ theorem twoModNine_mod_twentySeven_cases {n : ℕ}
   unfold TwoModNine at h
   rw [mod_nine_eq_mod_twentySeven_mod] at h
   have h27 : n % 27 < 27 := Nat.mod_lt n (by norm_num)
-  interval_cases hres : n % 27 <;> norm_num [hres] at h ⊢
+  interval_cases hres : n % 27
+  all_goals
+    try norm_num [hres] at h
+  all_goals
+    norm_num [hres]
 
 /-- Additive composition law for the root iterator. -/
 theorem iterate_add_twoModNineCapture (a b n : ℕ) :
