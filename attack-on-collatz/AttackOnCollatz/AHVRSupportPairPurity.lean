@@ -69,6 +69,7 @@ theorem primeMean_one {X : ℕ} (hX : 2 ≤ X) :
 /-- Good and bad prime masses form an exact partition. -/
 theorem primeGoodMass_add_primeBadMass {X : ℕ} (hX : 2 ≤ X) :
     primeGoodMass X + primeBadMass X = 1 := by
+  unfold primeGoodMass primeBadMass
   rw [← primeMean_add]
   have hfun :
       (fun p : ℕ =>
@@ -260,8 +261,12 @@ theorem orbitMinimumCollatz_of_prime_pair_purity
   have hPrimeGoodNonneg : 0 ≤ primeGoodMass X := by linarith
   have hPrimeBadNonneg : 0 ≤ primeBadMass X := by linarith
   have hProduct :
-      (γ / 2) * (δ / 2) ≤ primeGoodMass X * primeBadMass X :=
-    mul_le_mul hPrimeGood hPrimeBad (by positivity) hPrimeGoodNonneg
+      (γ / 2) * (δ / 2) ≤ primeGoodMass X * primeBadMass X := by
+    calc
+      (γ / 2) * (δ / 2) ≤ primeGoodMass X * (δ / 2) :=
+        mul_le_mul_of_nonneg_right hPrimeGood (by positivity)
+      _ ≤ primeGoodMass X * primeBadMass X :=
+        mul_le_mul_of_nonneg_left hPrimeBad hPrimeGoodNonneg
   have hPartition := primeGoodMass_add_primeBadMass hX2
   have hSplit := primeMinimumPairPurity_le_good_sq_add_bad_sq X
   have hUpper :
