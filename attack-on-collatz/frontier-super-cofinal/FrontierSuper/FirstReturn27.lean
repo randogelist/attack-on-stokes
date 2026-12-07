@@ -29,8 +29,10 @@ def BadOrbitHitsTwentyModTwentySeven : Prop :=
   ∀ n : ℕ, 0 < n → Bad n →
     ∃ k : ℕ, TwentyModTwentySeven (iter shortcut k n)
 
-/-- `m` is the first positive return of `n` to `20 mod 27`. -/
-structure FirstReturn27 (m n : ℕ) : Prop where
+/-- Data witnessing that `m` is the first positive return of `n` to
+`20 mod 27`.  This lives in `Type` because its step count is used by the
+subsequent arithmetic proof. -/
+structure FirstReturn27 (m n : ℕ) where
   source_mem : TwentyModTwentySeven n
   target_mem : TwentyModTwentySeven m
   steps : ℕ
