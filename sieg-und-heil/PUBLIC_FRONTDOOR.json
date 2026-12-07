@@ -1,0 +1,21 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v1",
+  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
+  "theorem": "MasterPackage.PublicFrontdoor.MASTER_PACKAGE_FIRST_PUBLIC_CONDITIONAL_CLOSURE",
+  "inputs": [
+    "MasterCorrelationWorkInput",
+    "FiveFormulationEquivalenceInput",
+    "TwinRegisteredEndpointIdentifications"
+  ],
+  "outputs": [
+    "five-formulation MASTER_PACKAGE",
+    "CHALLENGERS",
+    "MASTER_CHALLENGER_ATLAS",
+    "REGISTERED_TWIN_REPRESENTATION_ATLAS"
+  ],
+  "challenger_inhabitant_as_input": false,
+  "evidence": {
+    "native_work_check": "NOT_RUN",
+    "final_certification": "NONE"
+  }
+}
