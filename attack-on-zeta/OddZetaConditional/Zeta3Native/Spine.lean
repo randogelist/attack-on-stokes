@@ -61,7 +61,7 @@ theorem denominatorBound_of_eventual_psi_budget
       Chebyshev.psi (n : ℝ) ≤
         (Real.log (21 : ℝ) / 3) * (n : ℝ) :=
     hcast.eventually hpsi
-  simpa only [EventualDenominatorBound, denominator] using
+  simpa only [EventualDenominatorBound, denominator, Nat.lcmUpto] using
     eventually_lcmUpto_cube_le_twentyone_pow_of_psi_le hnat
 
 /-- StrongPNT is spent directly on the denominator edge, with no pi(x) detour. -/

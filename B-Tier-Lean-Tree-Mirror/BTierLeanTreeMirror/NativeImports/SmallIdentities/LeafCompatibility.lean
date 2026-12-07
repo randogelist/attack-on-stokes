@@ -1,13 +1,14 @@
+import BTierLeanTreeMirror.NativeImports.SmallIdentities.FiniteSum
+import BTierLeanTreeMirror.NativeImports.SmallIdentities.PredicateLeaf
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Order.SetNotation
+
 /-!
 Comparison-only target. Broad upstream imports are permitted here only.
 Never import this module from the production declaration slices.
 Each proof equality checks that the original and candidate prove the same
 proposition (proof irrelevance); it is not a new mathematical assumption.
 -/
-import BTierLeanTreeMirror.NativeImports.SmallIdentities.FiniteSum
-import BTierLeanTreeMirror.NativeImports.SmallIdentities.PredicateLeaf
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Order.SetNotation
 
 set_option autoImplicit false
 open scoped BigOperators
