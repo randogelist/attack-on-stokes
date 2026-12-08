@@ -1,5 +1,6 @@
 import Zeta7Spine.NativeFamilyClosure_uncompiled
 import Zeta7Spine.NativeNormalizationCompatibility_uncompiled
+import Zeta7Spine.NativePrimeCostCompatibility_uncompiled
 import Zeta7Spine.SeriesIsolation.Identification_uncompiled
 import SelfContainedZeta7.StrongConditionalClosure
 
@@ -25,6 +26,7 @@ open Zeta7Native
 open Zeta7Spine.NativeMomentCompatibility
 open Zeta7Spine.NativePoleMomentCompatibility
 open Zeta7Spine.NativeNormalizationCompatibility
+open Zeta7Spine.NativePrimeCostCompatibility
 
 namespace Original
 export SelfContainedZeta7
@@ -77,8 +79,9 @@ theorem denominator_eq (F : Original.Zeta7MomentFamily) (k : Nat) :
 
 theorem cost_eq (F : Original.Zeta7MomentFamily) (k p : Nat) :
     Native.fullPencilCost (toNativeFamily F) k p = Original.actualFullPencilCost F k p := by
-  unfold Zeta7Spine.NativeFamilyClosure.fullPencilCost SelfContainedZeta7.actualFullPencilCost
-  rw [denominator_eq]
+  unfold Zeta7Spine.NativeFamilyClosure.fullPencilCost MomentFamilyCore.primeCost
+    SelfContainedZeta7.actualFullPencilCost
+  rw [primeCostCore_eq_factorization, denominator_eq]
 
 theorem cleared_eq (F : Original.Zeta7MomentFamily) (k : Nat) :
     toIntegerPolynomial ((toNativeFamily F).cleared k) =
@@ -108,10 +111,12 @@ theorem RE01_equivalent :
   constructor
   · intro H
     constructor
-    simpa only [weightedMomentFiniteDifferenceCore_eq] using H.finite_difference_divisibility
+    simpa only [weightedMomentFiniteDifferenceCore_eq, isPrimeCore_iff_prime,
+      Nat.coprime_iff_gcd_eq_one] using H.finite_difference_divisibility
   · intro H
     constructor
-    simpa only [weightedMomentFiniteDifferenceCore_eq] using H.finite_difference_divisibility
+    simpa only [weightedMomentFiniteDifferenceCore_eq, isPrimeCore_iff_prime,
+      Nat.coprime_iff_gcd_eq_one] using H.finite_difference_divisibility
 
 def transportRE01 (K : Original.RE01_WeightedKummerSmith) :
     Native.RE01_WeightedKummerSmith := RE01_equivalent.mpr K

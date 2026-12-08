@@ -3,8 +3,6 @@ import Zeta7Spine.CofinalLogMargin
 import Zeta7Spine.RecoveryRateBudget
 import Zeta7Spine.QuadraticDecay
 import Zeta7Spine.SeriesIsolation.Value_uncompiled
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic.Ring
@@ -12,8 +10,9 @@ import Mathlib.Tactic.Ring
 /-!
 Parallel native-arithmetic ZETA7 conditional receiver. The finite family
 and rational contradiction are core list arithmetic, not Mathlib polynomial
-or matrix objects. Real arithmetic, prime factorization and zeta series
-convergence remain on the existing Mathlib analytic boundary.
+or matrix objects. Prime tests and valuation costs now use the core
+kernel. Real arithmetic and zeta series convergence remain on the
+existing Mathlib analytic boundary.
 
 The four research inputs retain the original quantifiers and constants.
 RE-02/03 carry the exact normalized coefficient LCM, not a surrogate.
@@ -119,7 +118,7 @@ theorem irrational_of_native_family_decay (F : MomentFamilyCore) (x c : ℝ)
     exact hqsmall
 
 def fullPencilCost (F : MomentFamilyCore) (k p : Nat) : Nat :=
-  (F.denominator k).factorization p
+  F.primeCost k p
 
 /-- RE-01: weighted Kummer-Hankel finite-difference divisibility for
 the actual degree-six-weighted Bernoulli moments on ordinary Kummer classes.
@@ -128,11 +127,11 @@ for in the aggregate recovery input. -/
 structure RE01_WeightedKummerSmith : Prop where
   finite_difference_divisibility :
     ∀ (p e r n : ℕ),
-      Nat.Prime p → 7 < p → 1 ≤ e → 6 ≤ r →
+      isPrimeCore p = true → 7 < p → 1 ≤ e → 6 ≤ r →
       ¬ ((p - 1) ∣ (2 * n + 2)) →
-      Nat.Coprime p
+      Nat.gcd p
         (weightedMomentFiniteDifferenceCore
-          r ((p - 1) * p ^ (e - 1)) n).den →
+          r ((p - 1) * p ^ (e - 1)) n).den = 1 →
       p ^ (e * (r - 6)) ∣
         (weightedMomentFiniteDifferenceCore
           r ((p - 1) * p ^ (e - 1)) n).num.natAbs

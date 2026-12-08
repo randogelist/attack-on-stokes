@@ -1,4 +1,5 @@
 import Zeta7Native.CanonicalNormalization_uncompiled
+import Zeta7Native.PrimeCost_uncompiled
 
 /-!
 Native finite arithmetic for the entire ZETA7 family. No real numbers,
@@ -33,11 +34,20 @@ def normalized (F : MomentFamilyCore) (k : Nat) : RatPolynomial :=
 def denominator (F : MomentFamilyCore) (k : Nat) : Nat :=
   commonDenominator (F.normalized k)
 
+/-- Canonical valuation cost at every natural base, with zero at nonprimes. -/
+def primeCost (F : MomentFamilyCore) (k p : Nat) : Nat :=
+  primeCostCore (F.denominator k) p
+
 def cleared (F : MomentFamilyCore) (k : Nat) : IntPolynomial :=
   clearCoefficients (F.normalized k)
 
 theorem denominator_pos (F : MomentFamilyCore) (k : Nat) :
     0 < F.denominator k := commonDenominator_pos _
+
+theorem le_primeCost_iff (F : MomentFamilyCore) (k p e : Nat)
+    (hp : isPrimeCore p = true) :
+    e ≤ F.primeCost k p ↔ p ^ e ∣ F.denominator k :=
+  le_primeCostCore_iff _ _ _ (F.denominator_pos k) hp
 
 theorem raw_length_le (F : MomentFamilyCore) (k : Nat) :
     (F.raw k).length ≤ k + 1 :=
