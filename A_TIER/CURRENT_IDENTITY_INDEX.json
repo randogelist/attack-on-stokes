@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-current-identity-index-v2",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "branch": "main",
   "classification": "STATIC_CURRENT_STATE_INDEX",
   "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
@@ -31,6 +31,7 @@
     "machine_factor_extrema": "A_TIER/EXTENDED_IDENTITY_ROOTS_V10.json",
     "machine_priority_fourier": "A_TIER/EXTENDED_IDENTITY_ROOTS_V11.json",
     "machine_qnsed_qfa": "A_TIER/EXTENDED_IDENTITY_ROOTS_V12.json",
+    "machine_fourierman_primitives": "A_TIER/EXTENDED_IDENTITY_ROOTS_V13.json",
     "analytic_minfac_atlas": "A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md",
     "factor_extrema_atlas": "A_TIER/FACTOR_EXTREMA_DUALITY_IDENTITIES.md",
     "nse_smallness_decomposition_atlas": "A_TIER/NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md",
@@ -38,6 +39,7 @@
     "dimension_domain_assembly_atlas": "A_TIER/DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md",
     "priority_fourier_atlas": "A_TIER/PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md",
     "qnsed_qfa_atlas": "A_TIER/QNSED_QFA_CLOSURE_IDENTITIES.md",
+    "fourierman_primitives_atlas": "A_TIER/FOURIERMAN_ANALYTIC_PRIMITIVES_IDENTITIES.md",
     "current_dependency_graph": "A_TIER/CURRENT_DEPENDENCY_GRAPH_V16.md",
     "historical_broad_dependency_graph": "A_TIER/DEPENDENCY_GRAPH.md"
   },
@@ -168,6 +170,23 @@
       "pointwise_capstone": "finite weighted budget plus the displayed physical-front and resolvent interfaces gives same-velocity pointwise NSE continuation past the cap",
       "limitation": "no indexed theorem proves finite Fourierman budget for every possible front"
     },
+    "FouriermanAnalyticPrimitives": {
+      "axis_order": "finite-axis sorted enumeration and rank are mutually inverse; ordered bijective enumerations are unique",
+      "sector_partition": "coordinate-order sectors are measurable, even under frequency negation, and partition integrals and L2 norms exactly",
+      "periodic_h1": "even Fourier masks preserve periodic reality, derivative symbols, transversality, and exact H1 Pythagoras",
+      "relative_phase": "two phases modify measured cross spectrum by conj(a)b; a common unit phase preserves it",
+      "time_kernel": "the inverse-square-root bilinear time kernel has exact mass pi on every positive interval",
+      "projected_heat": "heat compensates one derivative and the actual projected convolution has the explicit b^(-1/2) L1 bound",
+      "duhamel": "quarter-power input bounds yield the explicit pi/sqrt(nu) Duhamel estimate",
+      "whole_space_normalization": "physical H1 enstrophy and its squared time budget have exact weighted Fourier normalization in dimension three",
+      "lattice_heat": "explicit shell cardinality and Gaussian mass bounds yield periodic heat Fourier-L1 control in every finite dimension",
+      "operator_kernel": "the projected heat convolution is a continuous bilinear operator on actual L1 classes and depends continuously on positive heat lag",
+      "local_restart": "the contraction theorem gives a unique mild path and exact restart time nu^3/(128*pi^3*C^2*Q^2)",
+      "dyadic_lower_bound": "if all late restarts remain short, each terminal dyadic window consumes the explicit positive log(2) budget",
+      "pressure": "pressure has L1 and weighted bounds, exact conservative splitting, and normalized Euclidean and periodic physical readouts",
+      "reality": "Hermitian data remain Hermitian through the nonlinear restart and give real velocity and pressure in both domains",
+      "limitation": "the primitive package does not prove universal temporal-budget finiteness or physical-front matching"
+    },
     "QNSED_QFA": {
       "target": "MethbokeAddon.QuasiFeffermanA.PhysicalRoot.QuasiFeffermanA",
       "normal_form": "all-data QFA iff nonzero-data weak existence plus smooth tail, original-gradient energy equality, and exact-trace future uniqueness after every strict cutoff start",
@@ -234,6 +253,7 @@
     "analytic_minFac": "prepared source, no assigned native work check",
     "factor_extrema": "prepared universal source and registered libraries, no request-bound native work pass",
     "priority_fourier_geometry": "current composite Fourierman endpoint sources are present and registered; no request-bound current composite native work pass was located by this static audit",
+    "fourierman_analytic_primitives": "current primitive source files are present; no request-bound native work pass for the combined V13 package is asserted",
     "QNSED_unconditional_anchors": "historical WSL Leaner receipt at source revision 37fdf3fe60a8f55f75f226c61307581a4bdb5058 covers seven exact declarations only",
     "QFA_full_target": "open; historical anchor receipt does not certify the comparison, recovery, or full all-data conclusion",
     "critical_small_root": "zero datum exact; full nonzero Lean root conditional on AnalyticEndpoints",
