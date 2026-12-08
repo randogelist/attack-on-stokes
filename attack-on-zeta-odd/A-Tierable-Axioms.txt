@@ -395,3 +395,51 @@ That pass covers the existing conditional receiver only. The new copied
 registry and arithmetic adapter are prepared source, not native-verified.
 No new execution, audit, hashing, provider pin change, or goal change.
 No final certification or unconditional irrationality claim.
+
+
+9. ODD-ZETA SOLOBOLO / PEARSON CONDITIONAL IRRATIONALITY
+
+Status: B-Tier conditional-on-research; source prepared and uncompiled.
+Single named geometric AX input:
+  AX_SOLOBOLO_ODD_ZETA_EQUIVALENCE
+
+RE research interfaces:
+  RE_PEARSON_PARAMETER_FAMILY
+  RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE
+  RE_PEARSON_NONVANISHING
+  RE_PEARSON_ARITHMETIC_INTEGRALITY
+  RE_PEARSON_ANALYTIC_SMALLNESS
+  RE_PEARSON_CARDINALITY_ASYMPTOTIC
+  RE_PEARSON_2_78_ASYMPTOTIC_CARDINALITY
+
+Source modules:
+  OddZetaSOLOBOLOAX_uncompiled.lean
+  PearsonWindowArithmetic_uncompiled.lean
+  OddZetaIrrationalitySpine_uncompiled.lean
+  PearsonPublishedFunctional_uncompiled.lean
+  OddZetaResearchInputs_uncompiled.lean
+  ODD_ZETA_RE_RESEARCH_REGISTER_uncompiled.md
+
+The AX supplies the canonical shifted-Hurwitz positive Gram model.
+The published Pearson module separately defines the weighted Pochhammer
+progression functional and signed-measure Hankel determinant. No equality
+between these two matrices is assumed.
+
+The RE closure uses:
+  - a source parameter family and lower bound for |Psi_B|;
+  - absolute convergence of the progression series;
+  - one nonzero admissible Pearson determinant;
+  - integer normalization for all admissible determinants under the
+    rationality/elimination hypothesis;
+  - analytic absolute value below one for all admissible normalized
+    determinants;
+  - a quantitative cardinality estimate for |Psi_B|.
+
+Finite integer-kernel elimination and common denominators for finitely many
+rational values are elementary bridges, not RE axioms. The lower bound for
+a nonzero integer is derived in Lean from integrality and nonvanishing.
+
+The conditional conclusion is a lower bound for the number of irrational
+odd-zeta values, not irrationality of every individual odd zeta value.
+All source modules are opt-in and marked _uncompiled. No default target,
+toolchain pin, dependency pin, project goal, or evidence status is changed.
