@@ -141,8 +141,9 @@ globs = [
   "FRONTDOOR_SPECIALISATION_1.Core_uncompiled",
   "FRONTDOOR_SPECIALISATION_1.WX_PADIC_RESIDUE_MAP.Input_uncompiled",
   "FRONTDOOR_SPECIALISATION_1.WX_KREIN_PADIC_INTERSECTION.Input_uncompiled",
-  "FRONTDOOR_SPECIALISATION_1.WX_FIXED_PRIME_SCALING.Input_uncompiled",
-  "FRONTDOOR_SPECIALISATION_1.WX_FIXED_PRIME_SCALING.Derived_uncompiled",
+  # WX03: recursive local glob discovers the hyphenated main-endpoints directory
+  # and numbered supplications without parsing an escaped name in TOML.
+  "FRONTDOOR_SPECIALISATION_1.WX_FIXED_PRIME_SCALING.+",
   "FRONTDOOR_SPECIALISATION_1.WX_PRIME_LOCAL_SPECTRAL_LIMIT.Input_uncompiled",
   "FRONTDOOR_SPECIALISATION_1.WX_PRIME_LOCAL_SPECTRAL_LIMIT.Normalization_uncompiled",
   "FRONTDOOR_SPECIALISATION_1.WX_PRIME_COVARIANCE_MOMENT_RANK.Input_uncompiled",

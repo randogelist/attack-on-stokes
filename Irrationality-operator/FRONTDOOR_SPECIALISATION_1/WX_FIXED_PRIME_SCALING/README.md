@@ -39,7 +39,25 @@ Thus WX03 follows from the quantitative rank estimate already required by WX02. 
 
 ## Prepared bridge
 
-[Derived_uncompiled.lean](Derived_uncompiled.lean) constructs the WX03 record from WX02 using the explicit truncation above. It introduces no research axiom and is not compiled or native-verified.
+The canonical entrypoint is [main-endpoints/Endpoint_uncompiled.lean](main-endpoints/Endpoint_uncompiled.lean). It imports the numbered supporting modules and constructs the existing WX03 record from WX02. No new research axiom or change to the statement is introduced.
+
+| Layer | Source | Exact outputs |
+|---|---|---|
+| Contract | [Input_uncompiled.lean](Input_uncompiled.lean) | WX_FIXED_PRIME_SCALING (type only; kept narrow for conditional receivers) |
+| supplication_01 | [Truncation_uncompiled.lean](supplication_01/Truncation_uncompiled.lean) | fixedPrimeTruncation, fixedPrimeTruncation_pos, fixedPrimeTruncation_tendsto |
+| supplication_02 | [RankLower_uncompiled.lean](supplication_02/RankLower_uncompiled.lean) | fixedPrimeRankLower, fixedPrimeDimension_pos |
+| supplication_03 | [DimensionLimit_uncompiled.lean](supplication_03/DimensionLimit_uncompiled.lean) | fixedPrimeDimension_tendsto |
+| main-endpoints | [Endpoint_uncompiled.lean](main-endpoints/Endpoint_uncompiled.lean) | wxFixedPrimeScaling_of_kreinRank |
+
+The main chain imports:
+
+~~~lean
+import FRONTDOOR_SPECIALISATION_1.WX_FIXED_PRIME_SCALING.«main-endpoints».Endpoint_uncompiled
+~~~
+
+The older [Derived_uncompiled.lean](Derived_uncompiled.lean) is retained solely as a compatibility import, not a second proof implementation. The direct conditional receiver continues to import the narrow WX03 contract without requiring these proof modules. All modules remain explicitly uncompiled.
+
+The parent Lake library registers only the WX03 subtree via its recursive glob; Lean uses a quoted identifier for the literal hyphenated directory.
 
 [B_TIER_NATIVE_INDEX.md](B_TIER_NATIVE_INDEX.md) records the indexed package reuse plan and the exact native dependency roles.
 

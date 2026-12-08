@@ -41,6 +41,10 @@ Thus the four WX03 fields follow from the WX02 lower-rank field and elementary o
 
 **Important interface check:** the current WX02 Lean interface states the lower bound for every sufficiently large \(h\). If the source construction only provides a cofinal *admissible* subsequence, the WX02 interface must encode that admissibility and a cofinal selector explicitly. Do not silently strengthen a sparse source result to all \(h\).
 
+## WX03 local proof subspine
+
+The canonical public assembly is [main-endpoints/Endpoint_uncompiled.lean](main-endpoints/Endpoint_uncompiled.lean). Its three supporting proof files are [supplication_01/Truncation_uncompiled.lean](supplication_01/Truncation_uncompiled.lean), [supplication_02/RankLower_uncompiled.lean](supplication_02/RankLower_uncompiled.lean), and [supplication_03/DimensionLimit_uncompiled.lean](supplication_03/DimensionLimit_uncompiled.lean). The original Derived_uncompiled.lean is a compatibility import only. The existing declaration names, record type, proof bodies and upstream WX02 assumptions are preserved.
+
 ## 1. Direct package index
 
 | ID | Native/project package | Reusable declarations or content | WX03 role | Evidence / limitation |

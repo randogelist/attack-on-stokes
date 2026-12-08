@@ -1,5 +1,5 @@
 import FRONTDOOR_SPECIALISATION_1.WX_FRONTDOOR_HAUSDORFF_TRANSFER.Input_uncompiled
-import FRONTDOOR_SPECIALISATION_1.WX_FIXED_PRIME_SCALING.Derived_uncompiled
+import FRONTDOOR_SPECIALISATION_1.WX_FIXED_PRIME_SCALING.«main-endpoints».Endpoint_uncompiled
 import Frontdoor.ProjectAssembly
 
 /-!
