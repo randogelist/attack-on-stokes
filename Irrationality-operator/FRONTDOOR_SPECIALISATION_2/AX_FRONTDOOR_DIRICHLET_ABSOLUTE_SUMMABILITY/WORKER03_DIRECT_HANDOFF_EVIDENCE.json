@@ -1,0 +1,32 @@
+{
+  "scope": "AX04 direct exact endpoint, worker 03",
+  "classification": "native unconditional theorem work pass",
+  "source_commit": "cc4a6059a8ee4075e375ac00e0696645bc24b0f9",
+  "scheduler_commit": "4aa4fe3709664754f6cee415ca44bebe2c9d72c6",
+  "request_id": "fdsp2-ax04-direct-cc4a6059-e03",
+  "worker": "leaner-e-03",
+  "package": "Irrationality-operator",
+  "target": "+FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY.Worker03DirectHandoff_uncompiled:leanArts",
+  "run_id": 48158180508,
+  "job_id": 147803372652,
+  "attempt": 1,
+  "phase": "build",
+  "exit_code": 0,
+  "build_jobs": 3501,
+  "finished_utc": "2026-12-08T20:50:58.032369+00:00",
+  "theorem": "NumberTheory.FrontdoorSpecialisation2.ax04_worker03_native",
+  "type": "AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY",
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unresolved_research_premises": [],
+  "verified_import": "FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY.Worker03DirectHandoff_uncompiled",
+  "log_url": "https://github.com/randogelist/test/actions/runs/48158180508/job/147803372652",
+  "owner_public_facade_changed": false,
+  "global_fdsp2_assembly_changed": false,
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false
+}
