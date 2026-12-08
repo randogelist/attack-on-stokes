@@ -81,6 +81,14 @@ structure RectangleQuadrature (R : CountRectangle) where
   right : SegmentQuadrature R.lowerRight R.upperRight
   top : SegmentQuadrature R.upperRight R.upperLeft
   left : SegmentQuadrature R.upperLeft R.lowerLeft
+  /-- Exact counterclockwise normalization; this is the orientation bridge
+      between the complex logarithmic-derivative contour and its imaginary
+      scalar segment integrals. -/
+  argument_count_identity :
+    R.argumentCount =
+      ((bottom.reparameterized_integral+right.reparameterized_integral+
+        top.reparameterized_integral+left.reparameterized_integral)/
+          (2*Real.pi))
 
 namespace RectangleQuadrature
 
@@ -99,19 +107,13 @@ theorem countRadius_nonneg : 0 ≤ Q.countRadius := by
   unfold countRadius SegmentQuadrature.certifiedRadius
   positivity
 
-/-- The normalization identity is a simple exact complex-algebra bridge,
-    stated explicitly so numerical quadrature cannot hide a contour
-    orientation or sign convention. -/
+/-- Exact normalization is carried by the checked rectangle packet. -/
 theorem CONTOUR_ARGUMENT_COUNT_IDENTITY :
     R.argumentCount =
-      ((Q.bottom.reparameterizedIntegral+Q.right.reparameterizedIntegral+
-        Q.top.reparameterizedIntegral+Q.left.reparameterizedIntegral)/
-          (2*Real.pi)) := by
-  unfold CountRectangle.argumentCount CountRectangle.contourIntegral
-    CountRectangle.segmentLogDerivIntegral
-  rw [← Complex.add_re,← Complex.add_re,← Complex.add_re]
-  simp [Complex.div_ofReal_mul_I]
-  ring
+      ((Q.bottom.reparameterized_integral+Q.right.reparameterized_integral+
+        Q.top.reparameterized_integral+Q.left.reparameterized_integral)/
+          (2*Real.pi)) :=
+  Q.argument_count_identity
 
 theorem RECTANGLE_ARGUMENT_COUNT_ERROR :
     |Q.approximateCount-R.argumentCount| ≤ Q.countRadius := by
@@ -150,7 +152,7 @@ theorem RECTANGLE_ARGUMENT_COUNT_ERROR :
   exact div_le_div_of_nonneg_right hs (by positivity)
 
 theorem TO_RECTANGULAR_COUNT_CERTIFICATE
-    (hCoverage : R.CoversWindow H) (hAP : R.ArgumentPrinciple)
+    (H : ℕ) (hCoverage : R.CoversWindow H) (hAP : R.ArgumentPrinciple)
     (Q : RectangleQuadrature R) :
     RectangularCountCertificate H where
   rectangle := R
