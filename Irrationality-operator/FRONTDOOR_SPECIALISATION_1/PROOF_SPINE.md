@@ -246,7 +246,7 @@ d\sigma_{p_i,c,z_0}(t)=
 \frac{1}{C_{p_i,c}}
 \left(g_{z_0}(t)-\mathscr R_{p_i,c}(z_0)\right)d\nu_{p_i}(t)
 \]
-are linearly independent and have no atom at zero. Their moment vectors then span \(\mathbb R^d\) arbitrarily far out: otherwise a nonzero linear combination would have all sufficiently high moments zero, so multiplication by a power of \(t\) would give the zero measure by Hausdorff moment determinacy, forcing the combination to be supported at \(\{0\}\), a contradiction.
+are linearly independent and have no atom at zero. For a fixed complement, this implies that the moment vectors span \(\mathbb R^d\) in every tail: otherwise a nonzero linear combination would have all sufficiently high moments zero, so multiplication by a power of \(t\) would give the zero measure by Hausdorff moment determinacy, forcing the combination to be supported at \(\{0\}\), a contradiction. This gives a late block for each complement. Uniformizing that choice to one predetermined block \(J_n\) which works for almost every complement is an additional part of WX05; it is not automatic from pointwise linear independence.
 
 ## 5. Finite-block algebraic dominance
 
