@@ -4,6 +4,7 @@ import FactorExtremaCoatomLaws
 import FactorExtremaGibbs
 import FactorExtremaMellin
 import FactorExtremaPrimeSupport
+import FactorExtremaRank
 
 /-!
 # Structural factor-extrema capstone
@@ -15,11 +16,12 @@ specialization:
 2. least and greatest prime atoms;
 3. their complementary least and greatest prime coatoms;
 4. greatest-proper-divisor characterization;
-5. exact divisor Mellin reflection and kernel gauge;
-6. measure-level Gibbs reflection under complementation;
-7. tropical min/max laws on prime support;
-8. scaled tropical max/min laws on prime coatoms;
-9. prime-power collapse of the two prime endpoints.
+5. rank reversal and palindromy of divisor slices;
+6. exact divisor Mellin reflection and kernel gauge;
+7. measure-level Gibbs reflection under complementation;
+8. tropical min/max laws on prime support;
+9. scaled tropical max/min laws on prime coatoms;
+10. prime-power collapse of the two prime endpoints.
 
 No computational-compression or selected-number claim is introduced.
 -/
@@ -38,6 +40,7 @@ def StructuralFactorPackage (n : ℕ) : Prop :=
     ∀ d ∈ n.properDivisors, d ≤ maxProperFactor n) ∧
   IsPrimeCoatom n (leastPrimeCoatom n) ∧
   IsPrimeCoatom n (maxProperFactor n) ∧
+  Rank.RankPalindromic n ∧
   Mellin.MellinExtremaDuality n ∧
   Mellin.GibbsComplementDuality n ∧
   (n.minFac = maxPrimeFactor n ↔ IsPrimePow n)
@@ -53,6 +56,7 @@ theorem STRUCTURAL_FACTOR_EXTREMA {n : ℕ} (hn : 1 < n) :
     hproper,
     hcoatoms.1,
     hcoatoms.2,
+    Rank.DIVISOR_RANK_PALINDROMY (by omega),
     Mellin.MELLIN_EXTREMA_DUALITY (by omega),
     Mellin.GIBBS_COMPLEMENT_DUALITY (by omega),
     PrimeSupport.MINFAC_EQ_MAX_PRIME_FACTOR_IFF_PRIME_POWER hn⟩
