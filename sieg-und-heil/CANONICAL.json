@@ -55,25 +55,34 @@
       "scope": "V9 conditional native work check"
     },
     "latest_finished_diagnostic": {
-      "generation": "master-v22-r4",
-      "source_commit": "b00383a5594453ce44034e18cf023a5e24e94547",
-      "request_id": "sieg-master-v22-b00383a5-e01-r4",
-      "run_id": 47957366084,
-      "job_id": 147110724151,
-      "target": "+MasterPackage.CurrentTopDownAuditV22:leanArts",
-      "exit_code": 1,
-      "first_failure": "ScaledReciprocalTailBKQRHerglotzRib absolute-value normalization"
-    },
-    "active_submission": {
       "generation": "master-v22-r5",
       "source_commit": "1020670e7787decbe37d3736e9fb234e07a4cf49",
       "request_id": "sieg-master-v22-1020670e-e01-r5",
+      "run_id": 47958227870,
+      "job_id": 147113637543,
+      "target": "+MasterPackage.CurrentTopDownAuditV22:leanArts",
+      "exit_code": 1,
+      "passed_layer": "ScaledReciprocalTailBKQRHerglotzRib",
+      "first_failure": "CoefficientExpansionBKQRHerglotzRib finite-sum parser syntax"
+    },
+    "pre_dispatch_abort": {
+      "generation": "master-v22-r6",
+      "request_id": "sieg-master-v22-70fe072b-e01-r6",
+      "scheduler_commit": "d28c8d5b9e99810b075e9ead7de5e5fedbc9db8f",
+      "run_id": 47959669011,
+      "job_id": 147118468816,
+      "reason": "invalid previous release evidence literal; no native request selected"
+    },
+    "active_submission": {
+      "generation": "master-v22-r7",
+      "source_commit": "70fe072b2e88bfa0f52f5e0563e94c01eaa47657",
+      "request_id": "sieg-master-v22-70fe072b-e01-r7",
       "target": "+MasterPackage.CurrentTopDownAuditV22:leanArts",
       "worker": "leaner-e-01",
-      "state": "SUBMITTED"
+      "state": "IN_PROGRESS_AT_SINGLE_OBSERVATION"
     },
     "current_source_frontier": {
-      "source_commit": "3ab68350664d47818972fcb303c635ea12211fb2",
+      "source_commit": "70fe072b2e88bfa0f52f5e0563e94c01eaa47657",
       "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
       "native_work_check": "NOT_SUBMITTED"
     },
