@@ -65,10 +65,14 @@ def HerglotzTailMajorantData.toTruncationData
       (T.target_dist_le n sector z)
       (hN n hn)
 
-/-- Finite BKQR coordinates together with one scalar tail majorant. -/
+/--
+Finite BKQR coordinates together with one scalar tail majorant.
+
+This carrier lives in `Type` because it contains actual approximation data.
+-/
 structure BKQRHerglotzTailMajorantRepresentation
     (B : BKQRData)
-    (H : HerglotzData) : Prop where
+    (H : HerglotzData) where
   tailData : HerglotzTailMajorantData H
   finiteRepresentation :
     ∀ N,
