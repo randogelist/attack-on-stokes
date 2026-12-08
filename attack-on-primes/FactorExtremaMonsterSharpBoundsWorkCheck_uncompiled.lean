@@ -26,33 +26,34 @@ example {α : Type*} [DecidableEq α] (l : List α) :
   toFinset_card_eq_length_iff_nodup l
 
 example {α : Type*} [DecidableEq α] (l : List α) :
-    distinctPermutationCount l = l.length! ↔ l.Nodup :=
+    distinctPermutationCount l = Nat.factorial (l.length) ↔ l.Nodup :=
   distinctPermutationCount_eq_factorial_iff_nodup l
 
 example (n : ℕ) :
     1 ≤ primeFactorPermutationCount n ∧
-      primeFactorPermutationCount n ≤ (Ω n)! :=
+      primeFactorPermutationCount n ≤ Nat.factorial (Ω n) :=
   primeFactorPermutationCount_bounds n
 
 example {n : ℕ} (hn : n ≠ 0) :
-    primeFactorPermutationCount n = (Ω n)! ↔ Squarefree n :=
+    primeFactorPermutationCount n = Nat.factorial (Ω n) ↔
+      Squarefree n :=
   primeFactorPermutationCount_eq_factorial_iff_squarefree hn
 
 example {n : ℕ} (hn : n ≠ 0) (hnot : ¬Squarefree n) :
-    primeFactorPermutationCount n < (Ω n)! :=
+    primeFactorPermutationCount n < Nat.factorial (Ω n) :=
   primeFactorPermutationCount_lt_factorial_of_not_squarefree hn hnot
 
 example (n : ℕ) [NeZero n] :
-    Fintype.card (OrderedPrimeFactorization n) = (Ω n)! ↔
+    Fintype.card (OrderedPrimeFactorization n) = Nat.factorial (Ω n) ↔
       Squarefree n :=
   orderedPrimeFactorization_card_eq_factorial_iff_squarefree n
 
 example (n : ℕ) [NeZero n] :
-    Fintype.card (PeelPath n) = (Ω n)! ↔ Squarefree n :=
+    Fintype.card (PeelPath n) = Nat.factorial (Ω n) ↔ Squarefree n :=
   peelPath_card_eq_factorial_iff_squarefree n
 
 example (n : ℕ) [NeZero n] :
-    Fintype.card (WellFoundedPeelPath n) = (Ω n)! ↔
+    Fintype.card (WellFoundedPeelPath n) = Nat.factorial (Ω n) ↔
       Squarefree n :=
   wellFoundedPeelPath_card_eq_factorial_iff_squarefree n
 
