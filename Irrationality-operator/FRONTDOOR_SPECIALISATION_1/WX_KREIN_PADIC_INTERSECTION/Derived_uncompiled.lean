@@ -1,4 +1,5 @@
 import FRONTDOOR_SPECIALISATION_1.WX_KREIN_PADIC_INTERSECTION.Input_uncompiled
+import FRONTDOOR_SPECIALISATION_1.WX_PADIC_RESIDUE_MAP.Kernel_uncompiled
 import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
@@ -153,6 +154,87 @@ theorem WX_KREIN_PADIC_INTERSECTION.rank_lower
           simp [WX_KREIN_PADIC_INTERSECTION.kappa]
           ring
     _ ≤ ((h - W1.rowCount p h : ℕ) : ℝ) := hdelta
+    _ ≤ (W2.dimension p h : ℝ) := hdimReal
+
+/-- The selected WX01 construction has exactly 2 p^2 padded rows. -/
+def WX_KREIN_PADIC_INTERSECTION.constructedRowDensity
+    (P : PrimeFamily) : PrimeIndex P → ℝ :=
+  fun _ => (1 / 2 : ℝ)
+
+theorem WX_KREIN_PADIC_INTERSECTION.constructedRowDensity_pos
+    (P : PrimeFamily) (p : PrimeIndex P) :
+    0 < WX_KREIN_PADIC_INTERSECTION.constructedRowDensity P p := by
+  norm_num [WX_KREIN_PADIC_INTERSECTION.constructedRowDensity]
+
+theorem WX_KREIN_PADIC_INTERSECTION.constructedRowDensity_le_one
+    (P : PrimeFamily) (p : PrimeIndex P) :
+    WX_KREIN_PADIC_INTERSECTION.constructedRowDensity P p ≤ 1 := by
+  norm_num [WX_KREIN_PADIC_INTERSECTION.constructedRowDensity]
+
+/-- The exact constant row count from WX01 gives a half-density margin
+once h is at least 4 p^2. This supplies the generic row-count field for the
+constructed WX01 matrix without an extra arithmetic hypothesis. -/
+theorem WX_KREIN_PADIC_INTERSECTION.constructed_rowCount_bound
+    (P : PrimeFamily) (p : PrimeIndex P) :
+    ∃ h0 : ℕ, ∀ h, h0 ≤ h →
+      ((WX01.constructed P).rowCount p h : ℝ) ≤
+        (1 - WX_KREIN_PADIC_INTERSECTION.constructedRowDensity P p) * (h : ℝ) := by
+  refine ⟨4 * p.val * p.val, ?_⟩
+  intro h hh
+  rw [WX01.constructed_rowCount]
+  have hhR : 4 * (p.val : ℝ) ^ 2 ≤ (h : ℝ) := by
+    exact_mod_cast hh
+  norm_num [WX_KREIN_PADIC_INTERSECTION.constructedRowDensity]
+  nlinarith
+
+/-- WX01's source-derived matrix rank is at most p, not merely its padded
+row count 2p^2. Intersecting the source Krein-constraint subspace with this
+constructed kernel therefore costs at most p dimensions. -/
+theorem WX_KREIN_PADIC_INTERSECTION.constructed_intersection_lower_bound
+    (P : PrimeFamily) (p : PrimeIndex P) (h : ℕ)
+    (hPositive : h ≤ Module.finrank ℚ (kreinConstraintSubspace h)) :
+    h - p.val ≤
+      kreinResidueDimension P (WX01.constructed P) p h := by
+  have hWX01 :=
+    WX01.intersection_dim_of_positive_dimension P p h
+      (kreinConstraintSubspace h) hPositive
+  simpa [kreinResidueDimension, kreinResidueIntersection,
+    residueKernelSubspace, residueLinearMap,
+    WX01.residueSubspace, WX01.residueLinearMap] using hWX01
+
+/-- For the actual WX01 residue construction, the rank-based codimension
+bound improves the generic row-count threshold: h >= 2p already gives
+half the source dimension in the intersection. -/
+theorem WX_KREIN_PADIC_INTERSECTION.rank_lower_of_constructed
+    {P : PrimeFamily}
+    (W2 : WX_KREIN_PADIC_INTERSECTION P (WX01.constructed P))
+    (p : PrimeIndex P)
+    (hDensity : W2.rowDensity p = (1 / 2 : ℝ)) :
+    ∃ h0 : ℕ, ∀ h, h0 ≤ h →
+      W2.kappa p * ((7*h : ℕ) : ℝ) ≤
+        (W2.dimension p h : ℝ) := by
+  refine ⟨2 * p.val, ?_⟩
+  intro h hh
+  have hdimNat :=
+    WX_KREIN_PADIC_INTERSECTION.constructed_intersection_lower_bound
+      P p h (W2.positive_dimension h)
+  have hp_le : p.val ≤ h := by omega
+  have hhalf :
+      (h : ℝ) / 2 ≤ ((h - p.val : ℕ) : ℝ) := by
+    rw [Nat.cast_sub hp_le]
+    have hhR : 2 * (p.val : ℝ) ≤ (h : ℝ) := by exact_mod_cast hh
+    push_cast
+    linarith
+  have hdimReal :
+      ((h - p.val : ℕ) : ℝ) ≤ (W2.dimension p h : ℝ) := by
+    exact_mod_cast hdimNat
+  have hscale :
+      W2.kappa p * ((7*h : ℕ) : ℝ) = (h : ℝ) / 2 := by
+    simp [WX_KREIN_PADIC_INTERSECTION.kappa, hDensity]
+    ring
+  calc
+    W2.kappa p * ((7*h : ℕ) : ℝ) = (h : ℝ) / 2 := hscale
+    _ ≤ ((h - p.val : ℕ) : ℝ) := hhalf
     _ ≤ (W2.dimension p h : ℝ) := hdimReal
 
 /-- The selected basis vectors inherit the source Beukers positivity because
