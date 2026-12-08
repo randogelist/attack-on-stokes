@@ -21,11 +21,14 @@ structure WX_KREIN_PADIC_INTERSECTION (P : PrimeFamily)
   kappa : PrimeIndex P → ℝ
   kappa_pos : ∀ p, 0 < kappa p
   rank_lower : ∀ p, ∃ h0 : ℕ, ∀ h, h0 ≤ h →
-    kappa p * (7*h : ℕ) ≤ (dimension p h : ℝ)
-  heightExponent : PrimeIndex P → ℕ
-  integral_rows : ∀ p h i j, ∃ a : ℤ, basisRow p h i j = (a : ℚ)
+    kappa p * ((7*h : ℕ) : ℝ) ≤ (dimension p h : ℝ)
+  /- Record actual rational coefficient heights. A polynomial bound on an
+  integer basis is not justified by the source's positive-space theorem.
+  Any stronger growth bound needed by a later estimate must be proved. -/
+  heightBudget : PrimeIndex P → ℕ → ℕ
   height_bound : ∀ p h i j,
-    |basisRow p h i j| ≤ ((7*h+1 : ℕ) : ℚ)^(heightExponent p)
+    (basisRow p h i j).num.natAbs ≤ heightBudget p h ∧
+    (basisRow p h i j).den ≤ heightBudget p h
 
 def coefficientMatrix (P : PrimeFamily) (W1 : WX_PADIC_RESIDUE_MAP P)
     (W2 : WX_KREIN_PADIC_INTERSECTION P W1) (p : PrimeIndex P) (h : ℕ) :
