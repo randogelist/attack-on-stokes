@@ -132,14 +132,10 @@ def RE_PEARSON_CARDINALITY_ASYMPTOTIC
           (((F.parameters s hs ho).PsiB.card : ℕ) : ℝ)
 
 /--
-The finite integer-kernel step is not a research axiom. This is the theorem
-interface that should be proved by rank-nullity for the finite power matrix
-whose entries are b^(2*k+3), with rows indexed by irrational odd weights and
-columns indexed by b in Psi_B.
+The finite integer-kernel step is discharged internally by
+`finiteKernelEliminationWeightProvider` in the Pearson source module.
+It is ordinary finite-dimensional linear algebra, not an RE input.
 -/
-def PEARSON_FINITE_KERNEL_BRIDGE
-    (D : PublishedPearsonParameters) : Prop :=
-  Nonempty (EliminationWeightProvider D)
 
 /--
 All research-dependent inputs for one selected Pearson parameter instance.
@@ -148,7 +144,6 @@ linear algebra, not an analytic or arithmetic research conjecture.
 -/
 structure PearsonResearchInstance
     (D : PublishedPearsonParameters) where
-  elimination : PEARSON_FINITE_KERNEL_BRIDGE D
   series_convergence :
     ∀ W : EliminatingWeights D,
       RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE D W
@@ -185,7 +180,7 @@ theorem conditional_count_at_parameter
     (D : PublishedPearsonParameters) (R : PearsonResearchInstance D) :
     D.PsiB.card ≤ D.irrationalIndices.card := by
   exact D.irrational_count_lower_bound
-    (Classical.choice R.elimination)
+    (finiteKernelEliminationWeightProvider D)
     (fun W => R.gates W)
 
 /-- Transfer the research lower bound for |Psi_B| to the irrationality count. -/
