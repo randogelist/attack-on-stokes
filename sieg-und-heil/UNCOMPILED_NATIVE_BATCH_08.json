@@ -1,0 +1,96 @@
+{
+  "schema": "sieg-uncompiled-native-batch-v8",
+  "branch": "main",
+  "frozen_source_commit": "cff1586adcab94811624acb289ee88b7c3a90db6",
+  "scope": "sieg-und-heil/MasterPackage/*_uncompiled.lean",
+  "exact_frozen_count": 266,
+  "count_note": "No in-scope file was added or removed after the exact 266-file afb801ab snapshot; three exponential-gap files were modified before cff1586a.",
+  "authorized_workers": [
+    "leaner-e-01",
+    "leaner-e-02"
+  ],
+  "submitted": [
+    {
+      "file": "MasterPackage/IndependentRetainedDamping_uncompiled.lean",
+      "target": "+MasterPackage.IndependentRetainedDamping_uncompiled:leanArts",
+      "worker": "leaner-e-01",
+      "request": "uncompiled-independent-retained-damping-cff1586a-e01-r1-20261208",
+      "scheduler_commit": "453583a95391a1d4c7ef450fe0ac59557fa22e6a",
+      "state": "SUBMITTED"
+    },
+    {
+      "file": "MasterPackage/IndependentExponentialGapScalars_uncompiled.lean",
+      "target": "+MasterPackage.IndependentExponentialGapScalars_uncompiled:leanArts",
+      "worker": "leaner-e-02",
+      "request": "uncompiled-independent-exponential-gap-scalars-cff1586a-e02-r1-20261208",
+      "scheduler_commit": "290d242184046c7b59d32770b16cab08e25558a2",
+      "state": "SUBMITTED"
+    },
+    {
+      "file": "MasterPackage/CurrentTopDownAuditV34Stage1G_uncompiled.lean",
+      "target": "+MasterPackage.CurrentTopDownAuditV34Stage1G_uncompiled:leanArts",
+      "worker": "leaner-e-01",
+      "request": "uncompiled-v34-stage1g-audit-cff1586a-e01-r1-20261208",
+      "scheduler_commit": "7c7d272dd1560feaa0fc628dcf95142879f5f9c7",
+      "state": "SUBMITTED"
+    },
+    {
+      "file": "MasterPackage/CurrentTopDownAuditV34FiniteFactor_uncompiled.lean",
+      "target": "+MasterPackage.CurrentTopDownAuditV34FiniteFactor_uncompiled:leanArts",
+      "worker": "leaner-e-02",
+      "request": "uncompiled-v34-finite-factor-audit-cff1586a-e02-r1-20261208",
+      "scheduler_commit": "d190f7455c64fe6ec91c543351d0f77da90310d9",
+      "state": "SUBMITTED"
+    }
+  ],
+  "dependency_chains": {
+    "exponential_gap": [
+      "MasterPackage/IndependentMovingWidthArithmetic_uncompiled.lean",
+      "MasterPackage/IndependentRetainedDamping_uncompiled.lean",
+      "MasterPackage/IndependentExponentialGapScalars_uncompiled.lean",
+      "MasterPackage/IndependentExponentialGapWindows_uncompiled.lean",
+      "MasterPackage/IndependentExponentialGapSharp_uncompiled.lean",
+      "MasterPackage/IndependentExponentialGapMaster_uncompiled.lean"
+    ],
+    "finite_factor": [
+      "MasterPackage/FiniteLocalFactorCertificateV34_uncompiled.lean",
+      "MasterPackage/GlobalLocalFactorCertificateV34_uncompiled.lean",
+      "MasterPackage/AffineFiniteFactorNormalFormV34_uncompiled.lean",
+      "MasterPackage/CurrentTopDownAuditV34FiniteFactor_uncompiled.lean"
+    ]
+  },
+  "held": [
+    {
+      "file": "MasterPackage/IndependentExponentialGapWindows_uncompiled.lean",
+      "guard": "Wait for an exact terminal result for IndependentExponentialGapScalars."
+    },
+    {
+      "file": "MasterPackage/IndependentExponentialGapSharp_uncompiled.lean",
+      "guard": "Wait for the exponential-window target to reach and pass its own module."
+    },
+    {
+      "file": "MasterPackage/IndependentExponentialGapMaster_uncompiled.lean",
+      "guard": "Wait for the exponential-sharp target to reach and pass its own module."
+    }
+  ],
+  "static_inspection": {
+    "retained_damping_import": "MasterPackage.IndependentMovingWidthArithmetic_uncompiled",
+    "exponential_scalars_imports": [
+      "MasterPackage.IndependentRetainedDamping_uncompiled",
+      "MasterPackage.IndependentLogGapMaster_uncompiled"
+    ],
+    "exponential_windows_import": "MasterPackage.IndependentExponentialGapScalars_uncompiled",
+    "exponential_sharp_import": "MasterPackage.IndependentExponentialGapWindows_uncompiled",
+    "exponential_master_import": "MasterPackage.IndependentExponentialGapSharp_uncompiled",
+    "stage1g_audit_import": "MasterPackage.GlobalLocalFactorCertificateV34_uncompiled",
+    "finite_factor_audit_import": "MasterPackage.AffineFiniteFactorNormalFormV34_uncompiled",
+    "deterministic_target_local_patch_found": false
+  },
+  "evidence_boundary": {
+    "submitted_is_queued_or_running": false,
+    "missing_observation": "UNKNOWN",
+    "prepared_code_is_verified": false,
+    "dependency_module_build_is_target_pass": false,
+    "native_exit_zero_is_final_certification": false
+  }
+}
