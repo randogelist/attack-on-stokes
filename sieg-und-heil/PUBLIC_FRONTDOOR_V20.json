@@ -1,0 +1,30 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v20",
+  "classification": "B_TIER_GENUINE_HERGLOTZ_EXACT_SERIES_PREPARED_UNVERIFIED",
+  "generic_theorem": "MasterPackage.PublicFrontdoorV20.MASTER_PACKAGE_GENUINE_HERGLOTZ_SERIES_EXPANSION_PUBLIC_CONDITIONAL_CLOSURE_V20",
+  "native_cayley_theorem": "MasterPackage.PublicFrontdoorV20.NATIVE_CAYLEY_MASTER_PACKAGE_GENUINE_HERGLOTZ_SERIES_EXPANSION_PUBLIC_CONDITIONAL_CLOSURE_V20",
+  "series_semantics": {
+    "plus_series_summable": true,
+    "minus_series_summable": true,
+    "profile_equals_two_series": true,
+    "target_equals_two_series": true,
+    "tail_rate": "C / (N + 1)",
+    "finite_truncations_definitionally_generated": true,
+    "genuine_herglotz_semantics": true
+  },
+  "remaining_explicit_frontiers": [
+    "six concrete AHVR sector obligations",
+    "AHVR<->canonical GP pointwise rib",
+    "exact BKQR/Herglotz marked-coordinate sampling",
+    "summability and scaled reciprocal remainder estimates for the literal two-series expansion"
+  ],
+  "evidence": {
+    "source_commit": "9030d7eb3f6e65924c1f6c349baec44184265969",
+    "target": "+MasterPackage.CurrentTopDownAuditV20:leanArts",
+    "native_work_check": "NOT_SUBMITTED",
+    "submission_obstruction": "bounded sieg cyclic generation axlink-r5 remains ACTIVE and no exact ordinary-worker assignment was supplied",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
