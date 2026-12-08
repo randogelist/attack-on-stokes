@@ -2,76 +2,7 @@
 
 ## Evidence-separated status
 
-### Latest established native work pass: V30
-
-```lean
-MasterPackage.PublicFrontdoorV30.
-  NATIVE_CAYLEY_MASTER_PACKAGE_FOUR_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V30
-
-MasterPackage.FrontierV22.
-  NATIVE_CAYLEY_MASTER_FRONTIER_V22_CLOSES_V30
-```
-
-Exact scoped work evidence:
-
-```text
-generation: master-v30-r2
-source:     ab6eaa8d54bdfaec37c26c463ba0532134a3b1ff
-request:    sieg-master-v30-ab6eaa8d-e01-r2
-scheduler:  8b8573b6165a2341c31dd41379e8611fe3c6f078
-run:        47967636097
-job:        147145421071
-worker:     leaner-e-01
-target:     +MasterPackage.CurrentTopDownAuditV30:leanArts
-phase:      build
-exit:       0
-jobs:       8797
-```
-
-The audited declarations reported only:
-
-```text
-propext
-Classical.choice
-Quot.sound
-```
-
-No `sorryAx` was reported in the exact V30 audit. This is a scoped native work
-pass, not final certification, database admission, or theorem-binary
-publication.
-
-The passed V30 path establishes:
-
-```text
-the system n, n + 2 is eligible
-affineTail implies Twin Prime
-affineTail GP reconstructs the twin GP coordinate
-five-coordinate reduced GP <-> four-coordinate GP
-AHVR master <-> four-coordinate GP
-V30 public closure and FrontierV22
-```
-
----
-
-## Active V31 native audit
-
-```text
-generation: master-v31-r1
-previous:   master-v30-r2
-source:     dfbd739d967324f26ce5826d1016c2eb07ed77f7
-request:    sieg-master-v31-dfbd739d-e01-r1
-scheduler:  a91c20598b67e5f0b2648f580fc94c751fde33b4
-worker:     leaner-e-01
-target:     +MasterPackage.CurrentTopDownAuditV31:leanArts
-```
-
-At the immediate request-bound read, no workflow run was yet visible. Therefore
-publication is acknowledged, while queue, compiler, and terminal state remain
-unknown.
-
----
-
-## V31 three-coordinate frontier
+### Latest established native work pass: V31
 
 ```lean
 MasterPackage.PublicFrontdoorV31.
@@ -81,16 +12,45 @@ MasterPackage.FrontierV23.
   NATIVE_CAYLEY_MASTER_FRONTIER_V23_CLOSES_V31
 ```
 
-V31 exposes four obligation groups:
+Exact scoped work evidence:
 
 ```text
-1. explicit AHVR/GP provider packet
-2. explicit affine prime-power stripping provider
-3. three canonical GP sector limits
-4. one genuine interpolating BKQR/Herglotz series
+generation: master-v31-r4
+source:     3fdf587ee8a65f3ad62f6efc7f2237964d1616f8
+request:    sieg-master-v31-3fdf587e-e01-r4
+scheduler:  e071640a4551bf4e272206182bfb9a030757aa03
+run:        47970844122
+job:        147156334696
+worker:     leaner-e-01
+target:     +MasterPackage.CurrentTopDownAuditV31:leanArts
+phase:      build
+exit:       0
+jobs:       8800
 ```
 
-The retained GP coordinates are:
+The audited V31 declarations reported only:
+
+```text
+propext
+Classical.choice
+Quot.sound
+```
+
+No `sorryAx` was reported. This is a scoped native work pass, not final
+certification, database admission, or theorem-binary publication.
+
+The passed V31 path establishes:
+
+```text
+finite Mangoldt-mass decomposition
+strict contamination domination -> literal affine prime hit
+affine correlation + explicit stripping -> affine tail
+affine tail -> twin coordinate
+AHVR master <-> three-coordinate GP root under stripping
+V31 public closure and FrontierV23
+```
+
+The three retained passed-path coordinates are:
 
 ```text
 zeroLine
@@ -98,95 +58,115 @@ affineCorrelation
 goldbachReflection
 ```
 
-The others are reconstructed by:
+---
+
+## Active submitted audit: V33 r2
 
 ```text
-onePoint   <- explicit character-wise endpoint realization
-affineTail <- affineCorrelation + prime-power stripping
-twinPair   <- affineTail through n, n + 2
+generation: master-v33-r2
+source:     d23050902eac16fc09c0c347e69556afbf166010
+request:    sieg-master-v33-d2305090-e01-r2
+scheduler:  c625c2ad7e23417ab6cc4e4c9171c6ff13187c90
+run:        47972723405
+job:        147162617179
+worker:     leaner-e-01
+target:     +MasterPackage.CurrentTopDownAuditV33:leanArts
 ```
 
-The V31 finite identity is:
+At the single request-bound observation in the current development turn:
 
 ```text
-full affine von-Mangoldt mass
-  = actual simultaneous-prime mass
-  + non-prime prime-power contamination.
+preflight:          SUCCESS
+native execution:   IN PROGRESS
+terminal result:    UNKNOWN
+native work pass:   NOT ESTABLISHED
 ```
 
-Its explicit analytic premise is:
+No later state is inferred.
 
-```lean
-MasterPackage.AffinePrimePowerStrippingV31.
-  AffinePrimePowerStrippingProvider
+V33 r2 tests the proposed unconditional arithmetic construction of the V31
+stripping provider from:
+
+```text
+higher-prime-power Mangoldt mass = psi - theta
+psi - theta = O(sqrt X)
+affine contamination / X -> 0
+eligible singular-factor positivity
+twin singular-product convergence and positivity
 ```
 
-No unconditional inhabitant of this provider is asserted by V31.
+The preceding V33 r1 request ended with build exit `1`; its three diagnosed
+source defects were repaired in the r2 source.
 
 ---
 
-## Prepared V32 native contamination bound
+## Prepared V34: staged affine arithmetic
 
-The shared source branch also contains:
+V34 is deliberately split into three `_uncompiled` diagnostic stages.
 
-```lean
-MasterPackage.AffinePrimePowerNativeBoundV32
-```
-
-V32 attempts to discharge the analytic size part of the stripping provider by
-proving, for each fixed positive-slope affine system, a bound of the form
-
-```text
-contamination(X)
-  <= card(S) * log(Y)^(card(S)-1) * C * sqrt(Y),
-```
-
-with a linear envelope `Y = A * (X + 1)`. It uses the literal higher-prime-power
-Mangoldt mass
-
-```text
-psi(Y) - theta(Y)
-```
-
-and the available square-root Chebyshev bound to target
-
-```text
-contamination(X) / X -> 0.
-```
-
-The prepared source also connects affine-correlation GP directly to literal
-Twin Prime under positivity of the twin singular series, and constructs the V31
-stripping provider from positivity of all eligible singular series.
-
-Key prepared declarations include:
+### Stage 1 — finite local arithmetic
 
 ```lean
-higherPowerMass_eq_chebyshev
-higherPowerMass_sqrt_bound
-NATIVE_AFFINE_CONTAMINATION_FINITE_BOUND
-NATIVE_AFFINE_CONTAMINATION_VANISHES
-NATIVE_STRIPPING_OF_POSITIVE_SINGULAR_SERIES
-CANONICAL_AFFINE_CORRELATION_GP_TO_TPC_OF_POSITIVE_TWIN_SERIES
-CANONICAL_AFFINE_CORRELATION_GP_TO_TWIN_GP_OF_POSITIVE_TWIN_SERIES
-MASTER_AHVR_IFF_THREE_SECTOR_GP_OF_POSITIVE_SINGULAR_SERIES
+MasterPackage.AffineSingularSeriesLocalArithmeticV34_uncompiled
+MasterPackage.CurrentTopDownAuditV34Stage1_uncompiled
 ```
 
-V32 is source-prepared only. It has no matching native work pass in this index.
-The remaining arithmetic premise after the contamination estimate is positivity
-of the relevant literal singular series; `Multipliable` alone does not provide
-that positivity.
+Source boundaries:
 
----
+```text
+module: af35d5abe16d10af6da64690b6f342ddb157e9a7
+audit:  17cb338a90de4b912d0ef7f8c453d0b7640db677
+```
 
-## Provider and formulation boundary
+It isolates:
 
-The explicit provider packet remains:
+```text
+admissibility -> primitive coefficient pairs
+large-prime affine-root existence
+large-prime root collision -> equal forms
+eventual localRootCount = number of forms
+```
+
+### Stage 2 — genuine Euler-product convergence
 
 ```lean
-MasterPackage.AHVRCanonicalGPBridgeV26.ExplicitAHVRGPProviders
+MasterPackage.AffineSingularSeriesConvergenceStage2V34_uncompiled
+MasterPackage.CurrentTopDownAuditV34Stage2_uncompiled
 ```
 
-with:
+Source boundaries:
+
+```text
+module: 9dea7f9f33c9a955a4a6a51fa56fb5b079bbdf85
+audit:  aaa579210b9555309e189bb24e6dde9703ffb68a
+```
+
+The proposed chain is:
+
+```text
+localRootCount = card outside a finite head
+  -> |singularFactor(p) - 1| <= C_S / p^2
+  -> absolute summability
+  -> genuine Multipliable singular series
+  -> positive singular series
+  -> theoremic affine-series and stripping providers
+```
+
+### Stage 3 — reduced provider front door
+
+```lean
+MasterPackage.AffineNativeProviderStage3V34_uncompiled
+MasterPackage.CurrentTopDownAuditV34Stage3_uncompiled
+```
+
+Source boundaries:
+
+```text
+module: 832653628df1ba88742934dd5ecfe7f6d7bce83b
+audit:  4759207c57de786586ba9d8c93a8ae118a6ee866
+```
+
+If the staged arithmetic passes, the provider packet contracts from:
 
 ```text
 ZERO_LINE_PRESENTATION
@@ -194,8 +174,206 @@ ONE_POINT_REALIZATION
 AFFINE_SINGULAR_SERIES
 ```
 
-The genuine Herglotz carrier and interpolating BKQR series remain unchanged.
-No open Challenger is inserted as an AX input.
+to:
+
+```text
+ZERO_LINE_PRESENTATION
+ONE_POINT_REALIZATION
+```
+
+V34 also has a prepared finite-local normal form replacing all-prime
+admissibility by primitive coefficients and checks at primes no larger than the
+number of forms.
+
+All V34 declarations remain source-only.
+
+---
+
+## Prepared V35: remove the interpolation-series field
+
+```lean
+MasterPackage.SeriesFreeAtomicMasterV35_uncompiled
+MasterPackage.CurrentTopDownAuditV35_uncompiled
+```
+
+Source boundaries:
+
+```text
+module: 654f828b1b5ab5c1cac9665bf0f200ea7a83a82b
+audit:  d22464981c795d670de6e3974ab6da2d9ffa21ff
+```
+
+The normalized atomic Herglotz construction:
+
+```text
+arbitrary real coordinate tower
+  -> bounded positive dyadic masses
+  -> analytic upper-half-plane Cauchy transform
+  -> nonnegative imaginary part
+  -> interior convergence iff coordinatewise convergence
+```
+
+provides a canonical Herglotz representation. The prepared V35 frontier no
+longer contains:
+
+```lean
+BKQRHerglotzInterpolatingSeriesExpansion
+```
+
+Its only input groups are the explicit AHVR/GP provider packet and the retained
+three-coordinate GP law.
+
+---
+
+## Prepared V36: reduced providers plus atomic Herglotz
+
+```lean
+MasterPackage.NativeAtomicReducedProviderV36_uncompiled
+MasterPackage.CurrentTopDownAuditV36_uncompiled
+```
+
+Source boundaries:
+
+```text
+module: adc30a70bad19d93e9a4b2de081f436117d02601
+audit:  a6f8392698babd368aea06dbd2e7c3af64eeb7d8
+```
+
+The prepared V36 frontier contains:
+
+```text
+complete zero-line presentation
+explicit one-point realization
+three GP limits: zeroLine, affineCorrelation, goldbachReflection
+```
+
+It contains neither an affine-series provider nor a Herglotz interpolation
+object.
+
+---
+
+## Prepared V37–V38: enumeration-free zero line
+
+V37 replaces the exact zero presentation by the bounded scalar
+
+```lean
+globalZeroDefect = sup min(1, |Cayley defect of a nontrivial zero|).
+```
+
+Its vanishing is exactly universal Cayley zero loss. The one-point endpoint is
+replaced by an `ApproximateSharpPresentation`, so one-point convergence becomes
+an explicit fourth GP coordinate.
+
+```lean
+MasterPackage.GlobalDefectAtomicMasterV37_uncompiled
+MasterPackage.CurrentTopDownAuditV37_uncompiled
+```
+
+```text
+module: f20afc1195297cd9454475d17c16eea64d6c8eab
+audit:  8a57071f0074918a3225fd846f22bf8f89dc9e6e
+```
+
+V38 packs those four coordinates into one countable sequence and then one
+interior atomic Herglotz convergence law:
+
+```lean
+MasterPackage.GlobalSingleHerglotzRootV38_uncompiled
+```
+
+```text
+source: f19b44fcd90c5dc8f60c52411afb25c4c8bbcb69
+```
+
+The prepared V38 frontier is:
+
+```text
+one ApproximateSharpPresentation
+one genuine interior Herglotz convergence proposition
+```
+
+---
+
+## Prepared V39: provider-free spectral coordinates
+
+```lean
+MasterPackage.GlobalOnePointDefectV39_uncompiled
+MasterPackage.ProviderFreeAtomicMasterV39_uncompiled
+```
+
+Source boundaries:
+
+```text
+global sharp defect: ce2aa8a8c3483a1fe9b432c897eaed770b4142dc
+atomic master:       d3bfd9a510b31fb9de77dd30454611e8d0efea5f
+```
+
+The intrinsic sharp scalar is the supremum of all clipped positive errors that
+recur beyond every cutoff for a literal primitive sharp task. Its proposed
+normal form is:
+
+```text
+globalSharpDefect = 0
+  <-> every primitive sharp task converges
+  <-> literal sharp AHVRPNT
+  <-> the one-point AHVR sector.
+```
+
+Together with the global zero defect, this gives a provider-free canonical
+tower. The V39 frontier has no data fields and one four-coordinate GP
+proposition:
+
+```text
+zeroLine
+onePoint
+affineCorrelation
+goldbachReflection
+```
+
+---
+
+## Current prepared source frontier: V40
+
+```lean
+MasterPackage.ProviderFreeSingleHerglotzV40.
+  MASTER_AHVR_IFF_PROVIDER_FREE_SINGLE_HERGLOTZ
+
+MasterPackage.ProviderFreeSingleHerglotzV40.
+  NATIVE_CAYLEY_PROVIDER_FREE_SINGLE_HERGLOTZ_CLOSURE_V40
+
+MasterPackage.ProviderFreeSingleHerglotzV40.
+  NATIVE_PROVIDER_FREE_SINGLE_FRONTIER_V40_CLOSES
+```
+
+Source and audit boundaries:
+
+```text
+module: d56f633fa4e7892a8cac7549efb69caac5832349
+audit:  7ef4a069b3f6f4e6568961927f2f1ec5a2b6a338
+```
+
+The V40 source proposes the exact top-down identity:
+
+```text
+six-sector AHVR master
+  <-> provider-free four-coordinate GP root
+  <-> one packed real convergence tower
+  <-> one genuine interior Herglotz convergence law.
+```
+
+Its frontier has:
+
+```text
+zero data fields
+one proposition:
+  PROVIDER_FREE_SINGLE_HERGLOTZ_ROOT
+```
+
+This proposition still contains all unresolved mathematical content. V40 does
+not prove Universal RH, sharp AHVRPNT, affine Hardy--Littlewood, or Goldbach; it
+re-encodes them in one intrinsic analytic identity.
+
+V40 is deliberately `_uncompiled` and has no native request.
 
 ---
 
@@ -207,20 +385,19 @@ Observed provider revision:
 randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
 ```
 
-No provider pin was changed. Lean, Lake, and kernel audits remain forbidden in
-the assistant workspace, GitHub-hosted runners, Netcup, and Docker.
+No provider pin was changed. No Lean, Lake, or kernel execution was performed
+in the assistant workspace.
 
 ```text
-V30 native work pass:        ESTABLISHED
-V30 final certification:     NONE
+V31 native work pass:        ESTABLISHED
+V31 final certification:     NONE
 
-V31 request publication:     ACKNOWLEDGED
-V31 terminal result:         UNKNOWN
-V31 native work pass:        NOT ESTABLISHED
+V33 r2 execution:            IN PROGRESS AT SINGLE OBSERVATION
+V33 r2 terminal result:      UNKNOWN
+V33 r2 native work pass:     NOT ESTABLISHED
 
-V32 source:                  PREPARED
-V32 native request:          NOT SUBMITTED
-V32 native work pass:        NOT ESTABLISHED
+V34 through V40:             SOURCE PREPARED / UNCOMPILED
+V34 through V40 requests:    NOT SUBMITTED
 
 final certification:         NONE
 database admission:          NONE
