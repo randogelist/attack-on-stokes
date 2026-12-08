@@ -475,9 +475,9 @@ is no longer an RE input.
 Normalization note: the current formal weights are rational-valued on the
 finite subtype Psi_B. Multiplication by the product of their finitely many
 denominators recovers the integer weights in the published presentation.
-The determinant normalization must absorb the resulting common scalar.
-This is finite arithmetic; the exact denominator transport remains a small
-technical bridge, not an analytic research assumption.
+The determinant normalization is transported exactly by the D(v)^m
+homogeneity theorem recorded in item 16 below. The scaling identity is an
+internal finite-algebra theorem, not an analytic research assumption.
 
 All affected files remain _uncompiled. No compile result or evidence
 promotion is claimed.
@@ -500,9 +500,10 @@ The source prepares exact lemmas establishing:
 
 The Pearson progression functional, Hankel matrix, and determinant consume
 the integerized integer-valued weight map. This replaces the earlier
-rational-weight functional description. The exact relationship between
-this common scalar and the published arithmetic determinant normalization
-must be included when instantiating RE_PEARSON_ARITHMETIC_INTEGRALITY.
+rational-weight functional description. The exact relationship between this common scalar and the published
+arithmetic determinant normalization is proved by the transport theorem
+recorded in item 16 below; the RE inputs are stated on the rational-weight
+determinant before transport.
 
 All source remains _uncompiled. No compile pass or evidence promotion claimed.
 
