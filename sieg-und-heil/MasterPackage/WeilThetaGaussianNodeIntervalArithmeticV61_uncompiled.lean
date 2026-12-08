@@ -11,6 +11,7 @@ open MasterPackage.WeilThetaGaussianRationalExpV58
 open MasterPackage.WeilThetaGaussianPiRationalV59
 open MasterPackage.WeilThetaGaussianLogRationalV60
 open MasterPackage.WeilXiGaussianMomentsV51
+open MasterPackage.WeilContourMeshV48
 
 /-!
 SOURCE ONLY — UNCOMPILED.
@@ -126,18 +127,20 @@ end RationalNonnegativeInterval
 /-- Sum a finite family of rational intervals. -/
 def finiteSumInterval
     {ι : Type*} (s : Finset ι) (f : ι→ℝ)
-    (P : ∀ i, i∈s → RationalNonnegativeInterval (f i)) :
+    (P : ∀ i, RationalNonnegativeInterval (f i)) :
     RationalNonnegativeInterval (∑ i∈s, f i) where
-  lower := ∑ i∈s, (P i (by assumption)).lower
-  upper := ∑ i∈s, (P i (by assumption)).upper
-  lower_nonneg := Finset.sum_nonneg fun i hi => (P i hi).lower_nonneg
-  value_nonneg := Finset.sum_nonneg fun i hi => (P i hi).value_nonneg
+  lower := ∑ i∈s, (P i).lower
+  upper := ∑ i∈s, (P i).upper
+  lower_nonneg := Finset.sum_nonneg fun i hi => (P i).lower_nonneg
+  value_nonneg := Finset.sum_nonneg fun i hi => (P i).value_nonneg
   lower_le := by
-    simp only [Rat.cast_sum]
-    exact Finset.sum_le_sum fun i hi => (P i hi).lower_le
+    change ((∑ i∈s, (P i).lower:ℚ):ℝ)≤∑ i∈s, f i
+    norm_cast
+    exact Finset.sum_le_sum fun i hi => (P i).lower_le
   le_upper := by
-    simp only [Rat.cast_sum]
-    exact Finset.sum_le_sum fun i hi => (P i hi).le_upper
+    change ∑ i∈s, f i≤((∑ i∈s, (P i).upper:ℚ):ℝ)
+    norm_cast
+    exact Finset.sum_le_sum fun i hi => (P i).le_upper
 
 /-- A V58 certificate converted to the interval algebra. -/
 def expNegInterval {x : ℝ} (P : RationalExpNegCertificate x) :
@@ -191,16 +194,14 @@ def gaussianTermInterval
 def finiteGaussianInterval
     (t : ℚ) (N p : ℕ)
     (sLower sUpper : ℕ→ℕ)
-    (hLowerScale : ∀ n, n<N,
+    (hLowerScale : ∀ n,
       leibnizPiLower p*((n+1:ℚ)^2)*t≤(2:ℚ)^(sLower n))
-    (hUpperScale : ∀ n, n<N,
+    (hUpperScale : ∀ n,
       leibnizPiUpper p*((n+1:ℚ)^2)*t≤(2:ℚ)^(sUpper n)) :
     RationalNonnegativeInterval (finiteGaussian N (t:ℝ)) := by
-  let P : ∀ n, n∈Finset.range N →
-      RationalNonnegativeInterval (gaussianTerm (t:ℝ) n) :=
-    fun n hn => gaussianTermInterval t n p (sLower n) (sUpper n)
-      (hLowerScale n (Finset.mem_range.mp hn))
-      (hUpperScale n (Finset.mem_range.mp hn))
+  let P : ∀ n, RationalNonnegativeInterval (gaussianTerm (t:ℝ) n) :=
+    fun n => gaussianTermInterval t n p (sLower n) (sUpper n)
+      (hLowerScale n) (hUpperScale n)
   simpa [finiteGaussian] using
     finiteSumInterval (Finset.range N) (fun n => gaussianTerm (t:ℝ) n) P
 
@@ -209,9 +210,9 @@ def finiteGaussianInterval
 def finitePrefactorInterval
     (t : ℚ) (N p : ℕ) (ht : 0<t)
     (sLower sUpper : ℕ→ℕ)
-    (hLowerScale : ∀ n, n<N,
+    (hLowerScale : ∀ n,
       leibnizPiLower p*((n+1:ℚ)^2)*t≤(2:ℚ)^(sLower n))
-    (hUpperScale : ∀ n, n<N,
+    (hUpperScale : ∀ n,
       leibnizPiUpper p*((n+1:ℚ)^2)*t≤(2:ℚ)^(sUpper n)) :
     RationalNonnegativeInterval (finitePrefactor N (t:ℝ)) := by
   have h := (finiteGaussianInterval t N p sLower sUpper
@@ -255,8 +256,8 @@ def rationalUnitTime (T : ℚ) (J j : ℕ) : ℚ :=
 /-- The rational time casts to V48's real unit-mesh time. -/
 theorem rationalUnitTime_cast
     (T : ℚ) (J j : ℕ) :
-    (rationalUnitTime T J j:ℚ) =
-      (1:ℝ)+(T:ℝ-1)*unitNode J j := by
+    ((rationalUnitTime T J j:ℚ):ℝ) =
+      (1:ℝ)+((T:ℝ)-1)*unitNode J j := by
   simp [rationalUnitTime,unitNode]
   push_cast
   ring
