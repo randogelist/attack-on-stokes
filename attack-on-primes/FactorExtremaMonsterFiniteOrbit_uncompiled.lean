@@ -81,9 +81,9 @@ def primeFactorPermutationCount (n : ℕ) : ℕ :=
 theorem finitePermutationOrbit_card_eq_count (n : ℕ) :
     Fintype.card (PrimeFactorPermutationFiniteOrbit n) =
       primeFactorPermutationCount n := by
-  simpa [PrimeFactorPermutationFiniteOrbit,
-    primeFactorPermutationCount] using
-    (Fintype.card_coe (primeFactorPermutationFinset n))
+  change Fintype.card ↥(primeFactorPermutationFinset n) =
+    (primeFactorPermutationFinset n).card
+  exact Fintype.card_coe (primeFactorPermutationFinset n)
 
 /-- Transport the finite enumeration to the abstract permutation orbit. -/
 noncomputable instance primeFactorPermutationOrbitFintype (n : ℕ) :
