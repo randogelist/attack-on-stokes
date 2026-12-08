@@ -481,3 +481,27 @@ technical bridge, not an analytic research assumption.
 
 All affected files remain _uncompiled. No compile result or evidence
 promotion is claimed.
+
+
+15. PEARSON INTEGER-WEIGHT NORMALIZATION — INTERNAL FINITE ARITHMETIC
+
+The rank-nullity kernel vector is rational-valued on the finite subtype Psi_B.
+The Pearson source module now defines:
+  kernelWeightDenominator(v) = product_{b in Psi_B} denominator(v_b),
+  integerizedKernelWeight(v,b)
+    = numerator(v_b) * (kernelWeightDenominator(v)/denominator(v_b)).
+
+The source prepares exact lemmas establishing:
+  - positivity of the common denominator;
+  - each integer coordinate is the same common positive scalar times v_b;
+  - at least one integerized coordinate is nonzero;
+  - all irrational-index power-sum annihilation identities survive
+    denominator clearing, over both Q and Z.
+
+The Pearson progression functional, Hankel matrix, and determinant consume
+the integerized integer-valued weight map. This replaces the earlier
+rational-weight functional description. The exact relationship between
+this common scalar and the published arithmetic determinant normalization
+must be included when instantiating RE_PEARSON_ARITHMETIC_INTEGRALITY.
+
+All source remains _uncompiled. No compile pass or evidence promotion claimed.
