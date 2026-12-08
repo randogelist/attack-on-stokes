@@ -31,7 +31,8 @@ logically equivalent for every nontrivial integer. -/
 theorem EXACT_CANONICAL_MONSTER_NORMAL_FORM_IFF_CERTIFICATE {n : ℕ}
     (hn : 1 < n) :
     ExactCanonicalMonsterNormalForm n ↔ ConcreteMonsterCertificate n :=
-  (EXACT_CANONICAL_MONSTER_NORMAL_FORM_IFF_CANONICAL (n := n)).trans
+  Iff.trans
+    (EXACT_CANONICAL_MONSTER_NORMAL_FORM_IFF_CANONICAL (n := n))
     (CANONICAL_MONSTER_NORMAL_FORM_IFF_CERTIFICATE hn)
 
 /-- The two zero-input universal formulations are equivalent without any
@@ -39,7 +40,7 @@ additional assumption. -/
 theorem UNIVERSAL_EXACT_CANONICAL_MONSTER_IFF_CERTIFICATE :
     UniversalExactCanonicalMonsterTheory ↔
       UniversalConcreteMonsterCertificateTheory :=
-  UNIVERSAL_EXACT_CANONICAL_MONSTER_IFF_CANONICAL.trans
+  Iff.trans UNIVERSAL_EXACT_CANONICAL_MONSTER_IFF_CANONICAL
     UNIVERSAL_CANONICAL_MONSTER_IFF_CERTIFICATE
 
 /-- Final receiver-free theorem package.  Every field is an unconditional
@@ -75,9 +76,10 @@ theorem MONSTER_THEOREM_TERMINAL_POINTWISE {n : ℕ} (hn : 1 < n) :
     ConcreteMonsterPackage n ∧
       ConcreteMonsterCertificate n ∧
       ExactCanonicalMonsterNormalForm n := by
-  refine ⟨MONSTER_THEOREM_TERMINAL_ROOT.universalPackage n hn,
-    MONSTER_THEOREM_TERMINAL_ROOT.universalCertificate n hn,
-    MONSTER_THEOREM_TERMINAL_ROOT.universalExactCanonical n hn⟩
+  have h := MONSTER_THEOREM_TERMINAL_ROOT
+  exact ⟨h.universalPackage n hn,
+    h.universalCertificate n hn,
+    h.universalExactCanonical n hn⟩
 
 end Monster
 end FactorExtrema
