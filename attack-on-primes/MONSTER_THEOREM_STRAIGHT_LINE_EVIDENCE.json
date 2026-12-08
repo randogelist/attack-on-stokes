@@ -1,0 +1,138 @@
+{
+  "schema": "monster-theorem-straight-line-evidence-v1",
+  "classification": "SHARED_GATE_COUNT_SUBMITTED_UNVERIFIED",
+  "target": {
+    "declaration": "MonsterTheorem.StraightLine.MONSTER_THEOREM_STRAIGHT_LINE_OPTIMALITY",
+    "base_declaration": "MonsterTheorem.MONSTER_THEOREM",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "f135fc5982ce464f653c951a9f7c7e89bca70bce",
+    "source_file": "attack-on-primes/MonsterTheoremStraightLine.lean",
+    "work_check_file": "attack-on-primes/MonsterTheoremStraightLineWorkCheck.lean",
+    "package": "attack-on-primes",
+    "lake_target": "+MonsterTheoremStraightLineWorkCheck:leanArts"
+  },
+  "model": {
+    "kind": "register-based arithmetic straight-line program",
+    "register_reuse": true,
+    "newest_register_index": 0,
+    "free_operations": [
+      "constant",
+      "addition",
+      "subtraction"
+    ],
+    "counted_operations": [
+      "multiplication",
+      "squareSubTwo as one multiplication plus free affine post-processing"
+    ],
+    "branching": false,
+    "division": false,
+    "selected_seed_only": false
+  },
+  "mathematical_content": {
+    "program_type": "MonsterTheorem.StraightLine.Program",
+    "register_degree_invariant": "MonsterTheorem.StraightLine.Program.polynomial_degree_le",
+    "output_degree_invariant": "MonsterTheorem.StraightLine.Program.output_degree_le",
+    "canonical_program": "MonsterTheorem.StraightLine.traceProgram",
+    "canonical_output": "MonsterTheorem.StraightLine.traceProgram_output",
+    "canonical_count": "MonsterTheorem.StraightLine.traceProgram_mulCount",
+    "converter": "MonsterTheorem.StraightLine.Converter",
+    "lower_bound": "MonsterTheorem.StraightLine.converter_mulCount_lower",
+    "canonical_converter": "MonsterTheorem.StraightLine.canonicalConverter",
+    "optimality": "MonsterTheorem.StraightLine.MONSTER_THEOREM_STRAIGHT_LINE_OPTIMALITY"
+  },
+  "exact_result": {
+    "universal_lower_bound": "p-r <= multiplication instruction count",
+    "canonical_witness": "the reused-register trace program",
+    "canonical_witness_count": "p-r",
+    "optimal_count": "p-r"
+  },
+  "assumption_boundary": {
+    "prime_mersenne_modulus": "ordinary explicit theorem hypothesis",
+    "depth_lower_bound": "3 <= p",
+    "target_depth_lower_bound": "2 <= r",
+    "target_depth_upper_bound": "r <= p",
+    "positive_output_degree": true,
+    "correct_on_complete_source_fibre": true,
+    "project_research_gate_consumed": false,
+    "generic_factor_extrema_receiver_consumed": false,
+    "free_assembly_map_consumed": false,
+    "target_equivalent_premise_consumed": false
+  },
+  "static_source_audit": {
+    "prepared_source_readback": true,
+    "work_check_readback": true,
+    "lake_target_registered": true,
+    "sorry_token_found": false,
+    "admit_token_found": false,
+    "unsafe_token_found": false,
+    "explicit_axiom_declaration_found": false,
+    "assistant_local_lean_executed": false,
+    "github_hosted_lean_executed": false,
+    "static_inspection_is_native_verification": false,
+    "limitations": "Static text inspection cannot establish elaboration, transitive axiom freedom, absence of sorryAx, or native success."
+  },
+  "work_check": {
+    "requested_declarations": [
+      "MonsterTheorem.StraightLine.Program.polynomial_degree_le",
+      "MonsterTheorem.StraightLine.Program.output_degree_le",
+      "MonsterTheorem.StraightLine.traceProgram_output",
+      "MonsterTheorem.StraightLine.traceProgram_mulCount",
+      "MonsterTheorem.StraightLine.converter_mulCount_lower",
+      "MonsterTheorem.StraightLine.canonicalConverter_mulCount",
+      "MonsterTheorem.StraightLine.MONSTER_THEOREM_STRAIGHT_LINE_OPTIMALITY"
+    ],
+    "requested_axiom_readouts": [
+      "MonsterTheorem.StraightLine.Program.polynomial_degree_le",
+      "MonsterTheorem.StraightLine.Program.output_degree_le",
+      "MonsterTheorem.StraightLine.traceProgram_output",
+      "MonsterTheorem.StraightLine.traceProgram_mulCount",
+      "MonsterTheorem.StraightLine.converter_mulCount_lower",
+      "MonsterTheorem.StraightLine.canonicalConverter_mulCount",
+      "MonsterTheorem.StraightLine.MONSTER_THEOREM_STRAIGHT_LINE_OPTIMALITY"
+    ]
+  },
+  "submission": {
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "request_id": "monster-straight-line-f135fc59-e01-r1",
+    "request_path": "requests/monster-straight-line-f135fc59-e01-r1.json",
+    "request_publication_commit": "4c5c263d288493da043b59395c4d1082398e2965",
+    "assigned_worker": "leaner-e-01",
+    "published_binding_readback": true,
+    "state": "SUBMITTED"
+  },
+  "native_evidence": {
+    "queued": "UNKNOWN",
+    "running": "UNKNOWN",
+    "finished": "UNKNOWN",
+    "exit_code": null,
+    "run_id": null,
+    "run_attempt": null,
+    "job_id": null,
+    "observed_runner": null,
+    "diagnostics_receipt": null,
+    "axiom_readout": null,
+    "matching_exact_binding_observed": false
+  },
+  "promotion_gates": {
+    "native_finished_exit_zero": false,
+    "expected_declaration_readout": false,
+    "expected_axiom_readout": false,
+    "no_sorryAx": false,
+    "no_project_research_axiom": false,
+    "import_dependency_audit_accepted": false,
+    "exact_passing_revision_frozen": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promoted": false
+  },
+  "evidence_boundary": {
+    "prepared_code_is_verified_proof": false,
+    "native_exit_zero_is_final_certification": false,
+    "work_pass_is_database_admission": false,
+    "work_pass_is_binary_publication": false,
+    "unknown_evidence_is_pass": false,
+    "provider_pin_changed": false
+  }
+}
