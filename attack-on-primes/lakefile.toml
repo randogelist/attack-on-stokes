@@ -152,3 +152,6 @@ name = "FactorExtremaStructural"
 
 [[lean_lib]]
 name = "FactorExtremaStructuralWorkCheck"
+
+[[lean_lib]]
+name = "MersenneShortenedHarness"
