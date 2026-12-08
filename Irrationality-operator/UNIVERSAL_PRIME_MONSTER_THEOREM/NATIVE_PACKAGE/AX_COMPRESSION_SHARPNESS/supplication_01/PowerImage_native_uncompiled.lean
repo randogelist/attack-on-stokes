@@ -59,7 +59,8 @@ theorem powerImageWitness_native_candidate
     simp [Q, hyPow]
   have hcardle : (A.erase 0).card ≤ m := by
     simpa only [hQdeg] using Polynomial.card_le_degree_of_subset_roots hsubset
-  have hcard : imageCard q P = A.card := by rfl
+  have hcard : imageCard q P = A.card := by
+    simp only [imageCard, A]
   have hs : 2 ≤ imageCard q P := by rw [hcard]; exact hA
   have hdeg : P.natDegree = d := by simp [P]
   have hbound := hpoly P hs

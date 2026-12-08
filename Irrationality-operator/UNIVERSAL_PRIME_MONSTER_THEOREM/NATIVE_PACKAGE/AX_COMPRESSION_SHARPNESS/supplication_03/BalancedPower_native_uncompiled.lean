@@ -61,6 +61,6 @@ theorem balancedPowerWitness_native_candidate
   refine ⟨c, hc, hdle, ?_⟩
   intro u hu
   have hut : u < Nat.find hex := hu.trans_le hct
-  exact Nat.lt_of_not_ge (Nat.find_min hex hut)
+  exact lt_of_not_ge (Nat.find_min hex hut)
 
 end UniversalPrimeMonsterTheorem

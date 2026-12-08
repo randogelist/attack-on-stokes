@@ -88,8 +88,7 @@ theorem fibreIndicatorWitness_native_candidate
       _ = (A.erase a).card * F.natDegree := by
         simp [Polynomial.natDegree_sub_C]
       _ = (imageCard q F - 1) * F.natDegree := by
-        rw [Finset.card_erase_of_mem ha]
-        rfl
+        simp only [Finset.card_erase_of_mem ha, A, imageCard]
   have hsum : evalSum q G = (B.card : ZMod q) * c := by
     calc
       evalSum q G = ∑ z ∈ B, G.eval z := by

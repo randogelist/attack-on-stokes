@@ -125,3 +125,19 @@ C06: AX06 straight-line count
 C07: AX07 divisor and binary sharpness
 
 Mersenne-specific public roots, torus theorem and FactorExtrema excluded as premises. No exhaustive project-wide search claimed.
+
+ADDITIONAL PINNED SOURCE OBSERVATIONS — STATIC CONTINUATION
+E23 — FiniteField.sum_pow_lt_card_sub_one
+  PINNED_FOUNDATION_SOURCE_OBSERVED; exact direct AX01 discharge.
+  https://github.com/randogelist/attack-on-stokes/blob/d2aaf4fb33877eb01c8bf0883599c537ca07066e/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/FieldTheory/Finite/Basic.lean#L311
+E24 — Finset.prod_eq_zero / Finset.prod_ne_zero_iff
+  PINNED_FOUNDATION_SOURCE_OBSERVED; unnormalized indicator, AX03.
+  https://github.com/randogelist/attack-on-stokes/blob/d2aaf4fb33877eb01c8bf0883599c537ca07066e/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/BigOperators/GroupWithZero/Finset.lean#L28
+E25 — Polynomial.natDegree_X_pow_sub_C
+  PINNED_FOUNDATION_SOURCE_OBSERVED; upper image count, AX07.
+  https://github.com/randogelist/attack-on-stokes/blob/d2aaf4fb33877eb01c8bf0883599c537ca07066e/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/Polynomial/Degree/Operations.lean#L781
+E26 — Nat.find_spec / Nat.find_min
+  PINNED_FOUNDATION_SOURCE_OBSERVED; least depth budget, AX07.
+  https://github.com/randogelist/attack-on-stokes/blob/d2aaf4fb33877eb01c8bf0883599c537ca07066e/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Nat/Find.lean#L72
+Total indexed source groups: 26. Planned construction/interface groups: 7.
+All discharges and exact import compatibility remain unverified.

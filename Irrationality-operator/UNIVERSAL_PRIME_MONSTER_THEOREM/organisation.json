@@ -336,10 +336,10 @@
     "folder": "endpoints",
     "index": "B-Tier.txt",
     "role": "project_theorem_reference_register",
-    "existing_references": 22,
+    "existing_references": 26,
     "planned_entries": 7,
-    "total_entries": 29,
-    "latest_collection_source": "ca7b112eddde373a6a7d330acb0c2b506ceec41c",
+    "total_entries": 33,
+    "latest_collection_source": "d2aaf4fb33877eb01c8bf0883599c537ca07066e",
     "lean_import": false
   },
   "planning": {
@@ -373,6 +373,20 @@
       ],
       "module": "UNIVERSAL_PRIME_MONSTER_THEOREM.ConditionalWorkCheck",
       "classification": "CONDITIONAL_NOT_UNCONDITIONAL"
+    },
+    "native_candidate": {
+      "root": "UniversalPrimeMonsterTheorem.UNIVERSAL_PRIME_MONSTER_THEOREM_native_candidate",
+      "hypotheses": [
+        "Fact q.Prime"
+      ],
+      "module": "UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.NativeCandidateWorkCheck_uncompiled",
+      "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.NativeCandidateWorkCheck_uncompiled:leanArts",
+      "classification": "PREPARED_UNCOMPILED",
+      "submitted": false,
+      "work_pass": false,
+      "conditional_request": "universal-prime-monster-conditional-b6ca0bb5-e01-r1",
+      "conditional_source": "b6ca0bb57673700a91ad31010bd0844becbf8f6d",
+      "separate_import_closure": true
     }
   }
 }
