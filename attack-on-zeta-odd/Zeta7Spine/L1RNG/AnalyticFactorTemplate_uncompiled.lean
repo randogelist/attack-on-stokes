@@ -17,7 +17,7 @@ open Polynomial
 namespace Zeta7Spine.L1RNG.AnalyticFactorTemplate
 
 def rawValue (F : MomentFamily) (k : ℕ) : ℝ :=
-  (F.raw k).eval₂ (Rat.castHom ℝ) zetaValue
+  (F.raw k).eval₂ (Rat.castHom ℝ) MomentFamily.zetaValue
 
 def leadingMagnitude (F : MomentFamily) (k : ℕ) : ℝ :=
   |((F.raw k).leadingCoeff : ℝ)|
@@ -56,7 +56,7 @@ theorem log_factor_eq (F : MomentFamily) (k : ℕ)
   have hfactor : F.analyticFactor k =
       (rawValue F k / leadingMagnitude F k) * (F.largeDenominator k : ℝ) := by
     change (CanonicalNormalization.positiveNormalize (F.raw k)).eval₂
-      (Rat.castHom ℝ) zetaValue * (F.largeDenominator k : ℝ) = _
+      (Rat.castHom ℝ) MomentFamily.zetaValue * (F.largeDenominator k : ℝ) = _
     rw [CanonicalNormalization.eval₂_positiveNormalize]
     rfl
   rw [hfactor, Real.log_mul (div_pos hr hl).ne' hD.ne',

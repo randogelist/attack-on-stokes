@@ -18,7 +18,7 @@ namespace Zeta7Spine.L1RNG
 
 theorem irrational_of_verified_score {R : Registry} {s : Seed}
     (v : VerifiedSeed R s) (hscore : s.score < energyThreshold) :
-    Irrational zetaValue := by
+    Irrational MomentFamily.zetaValue := by
   let d := v.decoded
   have hc : Certificate d := v.certificate
   have hscoreR : (s.score : ℝ) < (energyThreshold : ℝ) := by
@@ -29,7 +29,7 @@ theorem irrational_of_verified_score {R : Registry} {s : Seed}
     linarith
   obtain ⟨Na, hNa⟩ := hc.analytic_bound δ hδ
   obtain ⟨Nb, hNb⟩ := hc.arithmetic.asymptotic_cost_bound δ hδ
-  apply PolynomialBridge.irrational_of_cofinal_quadratic_decay zetaValue δ hδ
+  apply PolynomialBridge.irrational_of_cofinal_quadratic_decay MomentFamily.zetaValue δ hδ
   intro N
   obtain ⟨k, hk, hscale⟩ := hc.arithmetic.cofinal (max N (max Na Nb))
   have hkN : N ≤ k := (le_max_left N (max Na Nb)).trans hk
@@ -46,7 +46,7 @@ theorem irrational_of_verified_score {R : Registry} {s : Seed}
   have hcontract := FactorBudget.contraction_of_log_bounds
     (k := k) (f := d.family.analyticFactor k)
     (L := (d.family.smallDenominator k : ℝ))
-    (v := PolynomialLattice.realEval (d.family.cleared k) zetaValue)
+    (v := PolynomialLattice.realEval (d.family.cleared k) MomentFamily.zetaValue)
     (A := (energyThreshold : ℝ) - δ) (B := (s.score : ℝ) + δ) (c := δ)
     hf hL (d.family.cleared_eval k)
     (by simpa only [neg_mul] using hNa k hkA hscale)

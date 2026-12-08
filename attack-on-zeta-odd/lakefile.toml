@@ -91,3 +91,7 @@ name = "Zeta7L1RNGTemplates_uncompiled"
 # Opt-in bordered rank and analytic factor certificate implication.
 [[lean_lib]]
 name = "Zeta7L1RNGBordered_uncompiled"
+
+# Opt-in symbolic characteristic pencil and column-depth generator.
+[[lean_lib]]
+name = "Zeta7L1RNGSymbolic_uncompiled"
