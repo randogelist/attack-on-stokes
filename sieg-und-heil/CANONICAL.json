@@ -71,7 +71,17 @@
     "source_commit": "91f306169045bd6773a7412b09717dfe21b85b21",
     "module": "MasterPackage.PublicFrontdoorV27",
     "change": "open PublicFrontdoorV21 so GenuineInterpolatingSeriesPublicClosureResultV21 resolves in the V27 capstone",
-    "status": "R5_IN_PROGRESS_AT_SINGLE_OBSERVATION"
+    "status": "R5_MODULE_BUILT_WITHOUT_SORRYAX"
+  },
+  "minimal_carrier_scope_repair": {
+    "source_commit": "c08040d00d1f8758ba5533ab624823d90c259a20",
+    "modules": [
+      "MasterPackage.PublicFrontdoorV28",
+      "MasterPackage.PublicFrontdoorV29",
+      "MasterPackage.FrontierV21"
+    ],
+    "change": "open SectorIdentityMinimal so MinimalAXInputs resolves throughout the remaining V29 path",
+    "status": "SUBMITTED_FOR_NATIVE_WORK_CHECK"
   },
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
@@ -106,34 +116,34 @@
       "scope": "V9 conditional native work check"
     },
     "latest_finished_diagnostic": {
-      "generation": "master-v29-r4",
-      "source_commit": "6b15a8c4da1673060de65cf4f8667ce5d9728c07",
-      "request_id": "sieg-master-v29-6b15a8c4-e01-r4",
-      "scheduler_commit": "09a86868a9b90c60dc141dec2c4130e3bde8b3a9",
-      "run_id": 47964564462,
-      "job_id": 147135205180,
-      "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
-      "phase": "build",
-      "exit_code": 1,
-      "progress": "GPMasterInputV27, CanonicalAllSectorGPMasterV28 and ReducedCanonicalGPMasterV29 built with only propext, Classical.choice and Quot.sound",
-      "first_failure": "PublicFrontdoorV27 referenced GenuineInterpolatingSeriesPublicClosureResultV21 without opening PublicFrontdoorV21",
-      "effect": "the generic V27 capstone was unavailable and the native wrapper retained sorryAx"
-    },
-    "active_submission": {
       "generation": "master-v29-r5",
       "source_commit": "91f306169045bd6773a7412b09717dfe21b85b21",
       "request_id": "sieg-master-v29-91f30616-e01-r5",
       "scheduler_commit": "6f01f291575ac6c609f2032c270dbbef3aee7525",
-      "workflow_run_id": 47965158226,
+      "run_id": 47965158226,
+      "job_id": 147137190892,
+      "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
+      "phase": "build",
+      "exit_code": 1,
+      "progress": "PublicFrontdoorV27 built with only propext, Classical.choice and Quot.sound",
+      "first_failure": "PublicFrontdoorV28 did not open SectorIdentityMinimal, so MinimalAXInputs was out of scope",
+      "effect": "the V28 generic capstone retained an elaboration hole and downstream V29 modules were not completed"
+    },
+    "active_submission": {
+      "generation": "master-v29-r6",
+      "source_commit": "c08040d00d1f8758ba5533ab624823d90c259a20",
+      "request_id": "sieg-master-v29-c08040d0-e01-r6",
+      "scheduler_commit": "743340902240d82b78c9f1a4ad0db62b9cd724c2",
       "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
       "worker": "leaner-e-01",
-      "state": "IN_PROGRESS_AT_SINGLE_OBSERVATION"
+      "state": "SUBMITTED",
+      "immediate_observation": "NO_WORKFLOW_RUN_VISIBLE"
     },
     "current_source_frontier": {
-      "source_commit": "91f306169045bd6773a7412b09717dfe21b85b21",
+      "source_commit": "c08040d00d1f8758ba5533ab624823d90c259a20",
       "target": "+MasterPackage.CurrentTopDownAuditV30:leanArts",
       "native_work_check": "NOT_SUBMITTED",
-      "note": "V30 affine-tail absorption retained; V29 V21-result namespace retry takes priority"
+      "note": "V30 affine-tail absorption retained; V29 minimal-carrier scope retry takes priority"
     },
     "final_certification": "NONE",
     "database_admission": "NONE",
