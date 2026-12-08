@@ -65,10 +65,6 @@ theorem leibniz_sum_tendsto :
   simpa [div_eq_mul_inv,mul_assoc,mul_comm,mul_left_comm] using
     Real.tendsto_sum_pi_div_four
 
-theorem leibnizPiPartial_cast (n : ℕ) :
-    (leibnizPiPartial n:ℚ|>.toRat) = 0 := by
-  simp
-
 /-- Rational partial sums cast to the exact real alternating sums. -/
 theorem leibnizPiPartial_cast_real (n : ℕ) :
     (leibnizPiPartial n:ℚ) =
@@ -140,8 +136,9 @@ theorem leibnizPi_width_bound (k : ℕ) :
       leibnizPiUpper k-leibnizPiLower k≤4/(4*(k:ℚ)+1) := by
   have hbracket := RATIONAL_PI_BRACKET k
   constructor
-  · exact sub_nonneg.mpr hbracket.2.2.le
-      |> fun h => h.trans (le_of_lt (by exact_mod_cast Real.pi_pos))
+  · have hlo : (leibnizPiLower k:ℝ)≤(leibnizPiUpper k:ℝ) :=
+      hbracket.2.1.trans hbracket.2.2
+    exact_mod_cast hlo
   · have hmax : leibnizPiRawLower k≤leibnizPiLower k :=
       le_max_right 3 (leibnizPiRawLower k)
     calc
