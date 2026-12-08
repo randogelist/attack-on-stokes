@@ -238,9 +238,9 @@ def momentWeightInterval
 def finiteMomentDensityInterval
     (t : ℚ) (N k p Nlog : ℕ) (ht : 1≤t)
     (sLower sUpper : ℕ→ℕ)
-    (hLowerScale : ∀ n, n<N,
+    (hLowerScale : ∀ n,
       leibnizPiLower p*((n+1:ℚ)^2)*t≤(2:ℚ)^(sLower n))
-    (hUpperScale : ∀ n, n<N,
+    (hUpperScale : ∀ n,
       leibnizPiUpper p*((n+1:ℚ)^2)*t≤(2:ℚ)^(sUpper n)) :
     RationalNonnegativeInterval (finiteMomentDensity N k (t:ℝ)) := by
   have hT : 0<t := lt_of_lt_of_le (by norm_num) ht
