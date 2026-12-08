@@ -68,10 +68,13 @@ def HerglotzReciprocalTailData.toTailMajorantData
   profile_dist_le := T.profile_dist_le
   target_dist_le := T.target_dist_le
 
-/-- Finite BKQR coordinates together with reciprocal profile and target tails. -/
+/--
+Finite BKQR coordinates together with reciprocal profile and target tails.
+This carrier lives in `Type` because it contains actual approximation data.
+-/
 structure BKQRHerglotzReciprocalTailRepresentation
     (B : BKQRData)
-    (H : HerglotzData) : Prop where
+    (H : HerglotzData) where
   tailData : HerglotzReciprocalTailData H
   finiteRepresentation :
     ∀ N,
