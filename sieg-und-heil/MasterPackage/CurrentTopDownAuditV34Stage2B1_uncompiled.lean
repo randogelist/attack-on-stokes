@@ -1,0 +1,19 @@
+import MasterPackage.AffineSingularSeriesProductV34_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# V34 stage-2B1 audit — UNCOMPILED
+
+This audit isolates the logarithmic construction of a genuine positive affine
+singular-series product.  It carries no native work-pass, certification,
+database-admission, or binary-publication claim.
+-/
+
+#check MasterPackage.AffineSingularSeriesConvergenceStage2BV34.ELIGIBLE_SINGULAR_SERIES_CONVERGES_AND_POSITIVE
+#check MasterPackage.AffineSingularSeriesConvergenceStage2BV34.ELIGIBLE_SINGULAR_SERIES_CONVERGES
+#check MasterPackage.AffineSingularSeriesConvergenceStage2BV34.ELIGIBLE_SINGULAR_SERIES_POSITIVE
+
+#print axioms MasterPackage.AffineSingularSeriesConvergenceStage2BV34.ELIGIBLE_SINGULAR_SERIES_CONVERGES_AND_POSITIVE
+#print axioms MasterPackage.AffineSingularSeriesConvergenceStage2BV34.ELIGIBLE_SINGULAR_SERIES_CONVERGES
+#print axioms MasterPackage.AffineSingularSeriesConvergenceStage2BV34.ELIGIBLE_SINGULAR_SERIES_POSITIVE
