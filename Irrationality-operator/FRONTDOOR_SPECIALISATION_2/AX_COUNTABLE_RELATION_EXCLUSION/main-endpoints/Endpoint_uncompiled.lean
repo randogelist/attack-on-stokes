@@ -1,32 +1,26 @@
+import FRONTDOOR_SPECIALISATION_2.AX_COUNTABLE_RELATION_EXCLUSION.subspine.ConditionalEndpoint_uncompiled
 import FRONTDOOR_SPECIALISATION_2.AX_COUNTABLE_RELATION_EXCLUSION.supplication_03.GoodSetIndependence_uncompiled
 
-/-! AX07 public endpoint, assembled from the three local supplications.
-The original proposition and theorem name are retained exactly.
-All new Lean source is uncompiled. -/
+/-! Public AX07 endpoint. First isolate the conditional assembly, then
+supply its three local sub-axioms from the proof-bearing supplications.
+The original endpoint name and type are unchanged. -/
 
 noncomputable section
 
-open scoped BigOperators
-
 namespace NumberTheory.FrontdoorSpecialisation2
 
-/-- Abstract countable exclusion using the exact Option-index fiber type. -/
-def AX_COUNTABLE_RELATION_EXCLUSION
-    (K : Type*) [Field K] [Algebra K ℂ] [Countable K] : Prop :=
-  ∀ b σ, DirichletFiniteRelationFibers b σ K →
-    ∃ G : Set (FrontdoorCode b σ),
-      Set.Countable Gᶜ ∧
-      ∀ c ∈ G, LinearIndependent K (dirichletLWithOne b σ c)
+/-- Discharge the third local sub-axiom with the existing equivalence. -/
+theorem ax07_subax_03_native
+    (K : Type*) [Field K] [Algebra K ℂ] : AX07_SUBAX_03 K := by
+  intro b σ c
+  exact ax07_mem_goodSet_iff b σ K c
 
-/-- Construct the canonical co-countable good set from the actual AX06 output.
-This is the local modular assembly of the existing shared proof. -/
+/-- Recover the original public AX07 endpoint from its local providers. -/
 theorem AX_COUNTABLE_RELATION_EXCLUSION_of_endpoint
     (K : Type*) [Field K] [Algebra K ℂ] [Countable K] :
-    AX_COUNTABLE_RELATION_EXCLUSION K := by
-  intro b σ h
-  refine ⟨(ax07BadSet b σ K)ᶜ, ?_, ?_⟩
-  · simpa using ax07_badSet_countable b σ K h
-  · intro c hc
-    exact (ax07_mem_goodSet_iff b σ K c).mp hc
+    AX_COUNTABLE_RELATION_EXCLUSION K :=
+  AX_COUNTABLE_RELATION_EXCLUSION_of_subaxioms K
+    (ax07_subax_01_native K) (ax07_subax_02_native K)
+    (ax07_subax_03_native K)
 
 end NumberTheory.FrontdoorSpecialisation2
