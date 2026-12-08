@@ -1,6 +1,6 @@
-# Current Mathlib direct-import register — N07
+# Current Mathlib direct-import register — N08
 
-Source revision: `22555cd5f735e7512aa069d4f1be4b7d98d3c815` (main).
+Source revision: `3e9d7fbcdef5ade899282951884ff416e8c594af` (main).
 Observed provider: `286f544daf68c3dbb0aba5f3493f105d92157d78` (unchanged).
 Status: **STATIC_SOURCE_INVENTORY; PARTIAL_REPOSITORY_COVERAGE**.
 
@@ -11,13 +11,13 @@ compiler result, an axiom audit, or a proof of independence from Mathlib.
 
 ## Current source state
 
-| Measure | Baseline | N01 source | N02 source | N03 source | N04 source | N05 source | N06 source | N07 source |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lean files in scoped directories | 89 | 90 | 90 | 90 | 91 | 94 | 97 | 100 |
-| Distinct direct Mathlib names | 50 | 47 | 43 | 45 | 44 | 47 | 47 | 47 |
-| Direct caller/import pairs | 63 | 57 | 52 | 52 | 52 | 55 | 56 | 56 |
-| Names absent from the legacy direct register | 21 | 20 | 20 | 22 | 22 | 25 | 25 | 25 |
-| Sites using names omitted by the legacy register | 22 | 21 | 21 | 23 | 24 | 27 | 28 | 28 |
+| Measure | Baseline | N01 source | N02 source | N03 source | N04 source | N05 source | N06 source | N07 source | N08 source |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lean files in scoped directories | 89 | 90 | 90 | 90 | 91 | 94 | 97 | 100 | 101 |
+| Distinct direct Mathlib names | 50 | 47 | 43 | 45 | 44 | 47 | 47 | 47 | 47 |
+| Direct caller/import pairs | 63 | 57 | 52 | 52 | 52 | 55 | 56 | 56 | 55 |
+| Names absent from the legacy direct register | 21 | 20 | 20 | 22 | 22 | 25 | 25 | 25 | 25 |
+| Sites using names omitted by the legacy register | 22 | 21 | 21 | 23 | 24 | 27 | 28 | 28 | 27 |
 
 The original scan is preserved at source revision
 `2a6047e3ffe73936b763239b28dd243a1b407741`.
@@ -29,9 +29,11 @@ Picard's specific-limits import by ordered-field topology. N05 separates
 the countable-cover logic and actual outer-measure constructor from the
 canonical measure compatibility facade. N06 extracts predicate sigma-algebra
 logic and separates generic mass extension and ordinary measure mass from
-null-measurable hulls. N07 isolates the null ideal and ordinary AE congruence.
+null-measurable hulls. N07 isolates the null ideal and ordinary AE congruence. N08 routes live
+measurable windows and certificate exhaustion through the specialized
+continuity proof and isolates normalized outer-measure arithmetic.
 The current register has
-24 names / 31 sites under B-Tier,
+24 names / 30 sites under B-Tier,
 25 names / 25 sites under Spine, and 2 common names.
 GGH is counted physically once under Spine. Direct import-name counts
 are not a monotone measure of transitive dependency size.
@@ -347,6 +349,51 @@ updates; the exact candidate blobs were republished on the updated main
 without a force push. The standalone ATierableGlobalAudit remains outside
 this target closure and was not executed.
 
+## N08 normalized mass and live continuity (source only)
+
+NormalizedMassCore proves seven outer-measure mass identities from the
+actual outer-measure fields and a normalization equation m(univ)=1.
+Complement subtraction consumes complement additivity separately; it
+does not follow from normalization alone. Full mass transfers across
+a null directed gap without a measurability premise. ProbabilityMass
+and MMSM.Common now use these native receivers, including finite
+cancellation through ENNRealCore. The original probability class
+continues to supply normalization.
+
+MMSM.Window now uses Nativizer04.WindowContinuity for the live measurable
+windows. QUANTUM_EXCLUSION.Certificates adds horizon_mass_measurable and
+uses it with the specialized decreasing-window identity; unrestricted
+horizon_mass is preserved. MMSM.Action and QUANTUM_EXCLUSION.Measure use
+OuterNullCore directly for null unions. PrefixTightness now uses a local
+monotone-mass convergence proof (MeasureWindow.tendsto_measure_iUnion_nat)
+without adding measurability to its original hypotheses.
+WindowContinuity also receives the local finite-subset sum supremum
+identity instead of the upstream ENNReal.tsum_eq_iSup_sum declaration.
+
+| Caller | Retired direct import |
+| --- | --- |
+| `B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/PrefixTightness.lean` | `Mathlib.MeasureTheory.Measure.MeasureSpace` |
+
+There is one additional removed direct site and no new direct Mathlib
+site. MeasureSpace remains present at MeasureWindow and is also loaded
+transitively by the canonical probability/real measure library.
+The new NormalizedMassCore has 1,245 Mathlib modules in its isolated
+source closure (compared with 1,431 for ProbabilityMass). It reaches
+neither MeasureSpaceDef nor MeasureSpace nor the probability typeclass.
+The full ProbabilityMass and measurable-window closures remain 1,431;
+the aggregate and extended target remain 2,245 and 2,336 respectively.
+The removed import edge is not a reduction of the full loaded graph.
+
+The original candidate had a normalization term syntax issue and a
+binary-sum proof that was tightened during static review. Two atomic
+publication attempts conflicted with concurrent main updates, so the
+ten exact source files were published in dependency order with guarded
+non-force file updates. All nineteen cumulative removed sites remain
+REMOVED_SOURCE_UNVERIFIED. The revised LocalImportsCheck manifest has
+2,653 entries, all reachable with the same external frontier. No
+compiler acceptance, kernel audit, evidence promotion or aggregate
+closure reduction is asserted.
+
 ## Remaining inventory coverage
 
 The old direct-external.tsv and transitive tables were generated by the
@@ -378,5 +425,5 @@ python3 -B ci/list_mathlib_imports_static.py
 
 The generated source census is not a Lake reachability/minimal-import
 analysis. Only exact caller replacements with separately scoped evidence
-may be marked closed. N01 through N07 update proof-source implementations only. No project goal, provider pin,
+may be marked closed. N01 through N08 update proof-source implementations only. No project goal, provider pin,
 existing cache, worker assignment, or certified evidence status has changed.
