@@ -1,5 +1,5 @@
 {
-  "schema": "factor-extrema-monster-minimal-certification-packet-v1",
+  "schema": "factor-extrema-monster-minimal-certification-packet-v2",
   "classification": "FAIL_CLOSED_PUBLIC_ROOT_CERTIFICATION_PACKET",
   "branch": "main",
   "target": "A-Tier",
@@ -56,9 +56,19 @@
     "scheduler_dotted_module_syntax_accepted": true,
     "static_audit_is_native_execution": false
   },
+  "log_sufficiency": {
+    "audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_MINIMAL_LOG_AUDIT.md",
+    "native_diagnostics_tail_bytes": 65536,
+    "required_declaration_lines": 1,
+    "required_axiom_lines": 1,
+    "target_module_is_final_requested_module": true,
+    "missing_line_fails_closed": true,
+    "static_audit_is_native_observation": false
+  },
   "supporting_evidence": {
     "minimal_submission": "attack-on-primes/FACTOR_EXTREMA_MONSTER_MINIMAL_PUBLIC_ROOT_EVIDENCE.json",
     "target_admissibility_audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_MINIMAL_TARGET_ADMISSIBILITY_AUDIT.md",
+    "minimal_log_audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_MINIMAL_LOG_AUDIT.md",
     "direct_source_invariance_audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_DIRECT_SOURCE_INVARIANCE_AUDIT.md",
     "direct_elaboration_risk_audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_DIRECT_ELABORATION_AUDIT.md",
     "structural_base_native_result": "attack-on-primes/FACTOR_EXTREMA_NATIVE_RESULT.json",
