@@ -1214,4 +1214,367 @@ theorem odd_pole_tsum {n : ℕ}
 
 end PoleArithmetic
 
+
+/-! ## TRANS_65 — exact Hurwitz dilation and rational arithmetic receiver
+
+The positive-integer reindexing is proved at finite cutoffs, then passed
+to the limit. No analytic continuation or divergent-series splitting is
+needed. The source coefficient array and its bounds remain explicit inputs.
+-/
+
+namespace DilationArithmetic
+
+open PoleArithmetic Filter Topology
+
+/-- Partition the first b*N natural numbers into N consecutive blocks. -/
+theorem sum_range_blocks (f : ℕ → ℝ) (b N : ℕ) :
+    (∑ ν ∈ Finset.range N, ∑ j ∈ Finset.range b, f (b * ν + j)) =
+      ∑ k ∈ Finset.range (b * N), f k := by
+  induction N with
+  | zero => simp
+  | succ N ih =>
+    rw [Finset.sum_range_succ, ih, Nat.mul_succ, Finset.sum_range_add]
+
+theorem sum_Icc_one_eq_range_succ (b : ℕ) (f : ℕ → ℝ) :
+    (∑ j ∈ Finset.Icc 1 b, f j) =
+      ∑ j ∈ Finset.range b, f (j + 1) := by
+  symm
+  refine Finset.sum_bij (fun j _ => j + 1) ?_ ?_ ?_ ?_
+  · intro j hj
+    simp only [Finset.mem_range] at hj
+    simp only [Finset.mem_Icc]
+    omega
+  · intro i hi j hj hij
+    omega
+  · intro j hj
+    simp only [Finset.mem_Icc] at hj
+    refine ⟨j - 1, ?_, ?_⟩
+    · simp only [Finset.mem_range]
+      omega
+    · omega
+  · intro j hj
+    rfl
+
+def positiveZetaSeries (r : ℕ) : ℝ :=
+  ∑' k : ℕ, 1 / ((k : ℝ) + 1)^r
+
+def positiveZetaCutoff (r N : ℕ) : ℝ :=
+  ∑ k ∈ Finset.range N, 1 / ((k : ℝ) + 1)^r
+
+theorem positiveZetaSeries_eq_riemannZeta (r : ℕ) (hr : 1 < r) :
+    positiveZetaSeries r = (riemannZeta (r : ℂ)).re := by
+  have hre : 1 < (r : ℂ).re := by
+    simp only [Complex.natCast_re]
+    exact_mod_cast hr
+  have hC : riemannZeta (r : ℂ) =
+      ∑' k : ℕ, 1 / ((k : ℂ) + 1)^r := by
+    simpa only [Complex.cpow_natCast] using
+      zeta_eq_tsum_one_div_nat_add_one_cpow hre
+  have hcast : (∑' k : ℕ, 1 / ((k : ℂ) + 1)^r) =
+      Complex.ofReal (positiveZetaSeries r) := by
+    unfold positiveZetaSeries
+    rw [Complex.ofReal_tsum]
+    apply tsum_congr
+    intro k
+    simp
+  rw [hC, hcast, Complex.ofReal_re]
+
+theorem positiveZetaSeries_eq_oddZeta (k : ℕ) :
+    positiveZetaSeries (2 * k + 3) = oddZetaValue k := by
+  unfold oddZetaValue oddWeight
+  exact positiveZetaSeries_eq_riemannZeta _ (by omega)
+
+private theorem dilation_term (b : ℕ) (hb : 0 < b)
+    (r ν j : ℕ) :
+    1 / ((ν : ℝ) + ((j + 1 : ℕ) : ℝ) / (b : ℝ))^r =
+      (b : ℝ)^r * (1 / (((b * ν + j : ℕ) : ℝ) + 1)^r) := by
+  have hbR : (b : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hb)
+  have heq : (ν : ℝ) + ((j + 1 : ℕ) : ℝ) / (b : ℝ) =
+      (((b * ν + j : ℕ) : ℝ) + 1) / (b : ℝ) := by
+    push_cast
+    field_simp [hbR] <;> ring
+  rw [heq, div_pow]
+  simp only [one_div, inv_div, div_eq_mul_inv]
+
+/-- Finite dilation identity with exactly b*N positive integers. -/
+theorem hurwitz_dilation_cutoff (b : ℕ) (hb : 0 < b) (r N : ℕ) :
+    (∑ j ∈ Finset.Icc 1 b, baseCutoff r N ((j : ℝ) / (b : ℝ))) =
+      (b : ℝ)^r * positiveZetaCutoff r (b * N) := by
+  unfold baseCutoff positiveZetaCutoff
+  calc
+    _ = ∑ ν ∈ Finset.range N, ∑ j ∈ Finset.range b,
+        1 / ((ν : ℝ) + ((j + 1 : ℕ) : ℝ) / (b : ℝ))^r := by
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro ν hν
+      exact sum_Icc_one_eq_range_succ b
+        (fun j => 1 / ((ν : ℝ) + (j : ℝ) / (b : ℝ))^r)
+    _ = (b : ℝ)^r * (∑ ν ∈ Finset.range N, ∑ j ∈ Finset.range b,
+        1 / (((b * ν + j : ℕ) : ℝ) + 1)^r) := by
+      simp only [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro ν hν
+      apply Finset.sum_congr rfl
+      intro j hj
+      exact dilation_term b hb r ν j
+    _ = _ := by
+      rw [sum_range_blocks (fun k : ℕ => 1 / ((k : ℝ) + 1)^r) b N]
+
+/-- TRANS_65: actual positive-order Hurwitz power-series multiplication. -/
+theorem hurwitz_dilation (b : ℕ) (hb : 0 < b) (r : ℕ) (hr : 1 < r) :
+    (∑ j ∈ Finset.Icc 1 b, ∑' ν : ℕ,
+      1 / ((ν : ℝ) + (j : ℝ) / (b : ℝ))^r) =
+      (b : ℝ)^r * positiveZetaSeries r := by
+  have hbR : (0 : ℝ) < (b : ℝ) := by exact_mod_cast hb
+  have hleft : Tendsto (fun N : ℕ => ∑ j ∈ Finset.Icc 1 b,
+        baseCutoff r N ((j : ℝ) / (b : ℝ))) atTop
+      (𝓝 (∑ j ∈ Finset.Icc 1 b, ∑' ν : ℕ,
+        1 / ((ν : ℝ) + (j : ℝ) / (b : ℝ))^r)) := by
+    apply tendsto_finsetSum
+    intro j hj
+    have hjp : 0 < j := (Finset.mem_Icc.mp hj).1
+    have hx : 0 < (j : ℝ) / (b : ℝ) :=
+      div_pos (by exact_mod_cast hjp) hbR
+    exact (shifted_power_summable r hr _ hx).hasSum.tendsto_sum_nat
+  have hcofinal : Tendsto (fun N : ℕ => b * N) atTop atTop := by
+    apply tendsto_atTop_atTop.mpr
+    intro N
+    refine ⟨N, ?_⟩
+    intro M hM
+    exact le_trans hM (by
+      simpa only [one_mul] using
+        Nat.mul_le_mul_right M (show 1 ≤ b by omega))
+  have hz : Tendsto (positiveZetaCutoff r) atTop (𝓝 (positiveZetaSeries r)) :=
+    (shifted_power_summable r hr 1 zero_lt_one).hasSum.tendsto_sum_nat
+  have hright : Tendsto (fun N : ℕ => (b : ℝ)^r *
+      positiveZetaCutoff r (b * N)) atTop (𝓝 ((b : ℝ)^r * positiveZetaSeries r)) :=
+    (tendsto_const_nhds :
+      Tendsto (fun _ : ℕ => (b : ℝ)^r) atTop (𝓝 ((b : ℝ)^r))).mul
+      (hz.comp hcofinal)
+  have hfun : (fun N : ℕ => ∑ j ∈ Finset.Icc 1 b,
+      baseCutoff r N ((j : ℝ) / (b : ℝ))) =
+      fun N => (b : ℝ)^r * positiveZetaCutoff r (b * N) :=
+    funext (fun N => hurwitz_dilation_cutoff b hb r N)
+  rw [hfun] at hleft
+  exact tendsto_nhds_unique hleft hright
+
+theorem hurwitz_dilation_actual_riemannZeta
+    (b : ℕ) (hb : 0 < b) (r : ℕ) (hr : 1 < r) :
+    (∑ j ∈ Finset.Icc 1 b, ∑' ν : ℕ,
+      1 / ((ν : ℝ) + (j : ℝ) / (b : ℝ))^r) =
+      (b : ℝ)^r * (riemannZeta (r : ℂ)).re := by
+  rw [hurwitz_dilation b hb r hr, positiveZetaSeries_eq_riemannZeta r hr]
+
+/-- The order indexing agrees exactly with the existing odd-zeta index set. -/
+theorem odd_orders_reindex (s : ℕ) (f : ℕ → ℝ) :
+    (∑ r ∈ (Finset.Icc 1 s).filter (fun r => 3 ≤ r ∧ r % 2 = 1), f r) =
+      ∑ k ∈ oddIndicesThrough s, f (2 * k + 3) := by
+  classical
+  symm
+  refine Finset.sum_bij (fun k _ => 2 * k + 3) ?_ ?_ ?_ ?_
+  · intro k hk
+    simp only [oddIndicesThrough, Finset.mem_filter, Finset.mem_range] at hk
+    simp only [Finset.mem_filter, Finset.mem_Icc]
+    omega
+  · intro i hi j hj hij
+    omega
+  · intro r hr
+    simp only [Finset.mem_filter, Finset.mem_Icc] at hr
+    refine ⟨(r - 3) / 2, ?_, ?_⟩
+    · simp only [oddIndicesThrough, Finset.mem_filter, Finset.mem_range]
+      omega
+    · omega
+  · intro k hk
+    rfl
+
+/-- Combine the progression readout with exact dilation, keeping every
+finite head correction. -/
+theorem dilated_odd_pole_readout {n : ℕ} (s : ℕ) (a : PoleArray n)
+    (b : ℕ) (hb : 0 < b)
+    (hOne : poleTotal (antisymmetrizedCoefficients a) 1 = 0)
+    (hSum : ∀ j ∈ Finset.Icc 1 b, Summable (fun ν : ℕ =>
+      poleExpansion s (antisymmetrizedCoefficients a)
+        ((ν : ℝ) + (j : ℝ) / (b : ℝ)))) :
+    (∑ j ∈ Finset.Icc 1 b, ∑' ν : ℕ,
+      poleExpansion s (antisymmetrizedCoefficients a)
+        ((ν : ℝ) + (j : ℝ) / (b : ℝ))) =
+      (∑ k ∈ oddIndicesThrough s,
+        poleTotal (antisymmetrizedCoefficients a) (2 * k + 3) *
+          (b : ℝ)^(2 * k + 3) * oddZetaValue k) +
+      ∑ j ∈ Finset.Icc 1 b,
+        headCorrection s (antisymmetrizedCoefficients a) ((j : ℝ) / (b : ℝ)) := by
+  classical
+  let A := antisymmetrizedCoefficients a
+  let S := (Finset.Icc 1 s).filter (fun r => 3 ≤ r ∧ r % 2 = 1)
+  have hbR : (0 : ℝ) < (b : ℝ) := by exact_mod_cast hb
+  calc
+    _ = ∑ j ∈ Finset.Icc 1 b,
+        ((∑ r ∈ S, poleTotal A r * (∑' ν : ℕ,
+          1 / ((ν : ℝ) + (j : ℝ) / (b : ℝ))^r)) +
+          headCorrection s A ((j : ℝ) / (b : ℝ))) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      have hjp : 0 < j := (Finset.mem_Icc.mp hj).1
+      have hx : 0 < (j : ℝ) / (b : ℝ) :=
+        div_pos (by exact_mod_cast hjp) hbR
+      exact odd_pole_tsum s a _ hx hOne (hSum j hj)
+    _ = (∑ r ∈ S, poleTotal A r *
+        (∑ j ∈ Finset.Icc 1 b, ∑' ν : ℕ,
+          1 / ((ν : ℝ) + (j : ℝ) / (b : ℝ))^r)) +
+        ∑ j ∈ Finset.Icc 1 b, headCorrection s A ((j : ℝ) / (b : ℝ)) := by
+      rw [Finset.sum_add_distrib, Finset.sum_comm]
+      simp only [Finset.mul_sum]
+    _ = (∑ r ∈ S, poleTotal A r * ((b : ℝ)^r * positiveZetaSeries r)) +
+        ∑ j ∈ Finset.Icc 1 b, headCorrection s A ((j : ℝ) / (b : ℝ)) := by
+      apply congrArg (· + (∑ j ∈ Finset.Icc 1 b,
+        headCorrection s A ((j : ℝ) / (b : ℝ))))
+      apply Finset.sum_congr rfl
+      intro r hr
+      have hr' : 1 < r := by
+        have h := (Finset.mem_filter.mp hr).2.1
+        omega
+      rw [hurwitz_dilation b hb r hr']
+    _ = _ := by
+      dsimp only [S]
+      rw [odd_orders_reindex]
+      apply congrArg (· + (∑ j ∈ Finset.Icc 1 b,
+        headCorrection s A ((j : ℝ) / (b : ℝ))))
+      apply Finset.sum_congr rfl
+      intro k hk
+      rw [positiveZetaSeries_eq_oddZeta]
+      ring
+
+/-- The actual rational coefficient array, not arbitrary real moments. -/
+abbrev RationalPoleArray (n : ℕ) := ℕ → Fin (n + 1) → ℚ
+
+def realPoleArray {n : ℕ} (a : RationalPoleArray n) : PoleArray n :=
+  fun r h => (a r h : ℝ)
+
+def rationalAntisymmetrized {n : ℕ} (a : RationalPoleArray n)
+    (r : ℕ) (h : Fin (n + 1)) : ℚ :=
+  (a r h - (-1 : ℚ)^r * a r h.rev) / 2
+
+def rationalPoleTotal {n : ℕ} (a : RationalPoleArray n) (r : ℕ) : ℚ :=
+  ∑ h : Fin (n + 1), rationalAntisymmetrized a r h
+
+def rationalHead {n : ℕ} (s : ℕ) (a : RationalPoleArray n) (x : ℚ) : ℚ :=
+  -∑ r ∈ Finset.Icc 1 s, ∑ h : Fin (n + 1),
+    rationalAntisymmetrized a r h *
+      (∑ l ∈ Finset.range h.val, 1 / ((l : ℚ) + x)^r)
+
+def rationalBlockCorrection {n : ℕ} (s : ℕ)
+    (a : RationalPoleArray n) (b : ℕ) : ℚ :=
+  ∑ j ∈ Finset.Icc 1 b, rationalHead s a ((j : ℚ) / (b : ℚ))
+
+theorem rationalAntisymmetrized_cast {n : ℕ} (a : RationalPoleArray n)
+    (r : ℕ) (h : Fin (n + 1)) :
+    (rationalAntisymmetrized a r h : ℝ) =
+      antisymmetrizedCoefficients (realPoleArray a) r h := by
+  simp [rationalAntisymmetrized, antisymmetrizedCoefficients, realPoleArray]
+
+theorem rationalPoleTotal_cast {n : ℕ} (a : RationalPoleArray n) (r : ℕ) :
+    (rationalPoleTotal a r : ℝ) =
+      poleTotal (antisymmetrizedCoefficients (realPoleArray a)) r := by
+  simp only [rationalPoleTotal, poleTotal, Rat.cast_sum, rationalAntisymmetrized_cast]
+
+theorem rationalHead_cast {n : ℕ} (s : ℕ) (a : RationalPoleArray n) (x : ℚ) :
+    (rationalHead s a x : ℝ) =
+      headCorrection s (antisymmetrizedCoefficients (realPoleArray a)) (x : ℝ) := by
+  simp only [rationalHead, headCorrection, finiteHead, Rat.cast_neg,
+    Rat.cast_sum, Rat.cast_mul, rationalAntisymmetrized_cast, Rat.cast_div,
+    Rat.cast_one, Rat.cast_pow, Rat.cast_add, Rat.cast_natCast]
+
+theorem rationalBlockCorrection_cast {n : ℕ} (s : ℕ)
+    (a : RationalPoleArray n) (b : ℕ) :
+    (rationalBlockCorrection s a b : ℝ) =
+      ∑ j ∈ Finset.Icc 1 b,
+        headCorrection s (antisymmetrizedCoefficients (realPoleArray a))
+          ((j : ℝ) / (b : ℝ)) := by
+  simp only [rationalBlockCorrection, Rat.cast_sum, rationalHead_cast,
+    Rat.cast_div, Rat.cast_natCast]
+
+/-- Exact source expansion and first-order decay are still obligations.
+The nonpole condition explicitly excludes t=-h, 0<=h<=n. -/
+structure PearsonRationalPoleCertificate
+    (D : PublishedPearsonParameters) (P : Polynomial ℝ) where
+  coefficients : RationalPoleArray D.n
+  expansion : ∀ t : ℝ, (∀ h : Fin (D.n + 1), t + (h.val : ℝ) ≠ 0) →
+    poleExpansion D.s (realPoleArray coefficients) t = sourceQ D P t
+  decay : Tendsto (fun N : ℕ => ((N : ℝ) + 1) *
+      sourceQ D P ((N : ℝ) + 1)) atTop (𝓝 0)
+
+/-- Symmetrization preserves the actual expansion at positive arguments,
+using the source's odd reflection identity. -/
+theorem PearsonRationalPoleCertificate.positive_readout
+    {D : PublishedPearsonParameters} {P : Polynomial ℝ}
+    (A : PearsonRationalPoleCertificate D P) (t : ℝ) (ht : 0 < t) :
+    poleExpansion D.s
+        (antisymmetrizedCoefficients (realPoleArray A.coefficients)) t =
+      sourceQ D P t := by
+  apply sourceQ_of_antisymmetrized_expansion
+  · apply A.expansion
+    intro h
+    exact ne_of_gt (add_pos_of_pos_of_nonneg ht (Nat.cast_nonneg h.val))
+  · apply A.expansion
+    intro h
+    have hnat : h.val ≤ D.n := by omega
+    have hreal : (h.val : ℝ) ≤ (D.n : ℝ) := by exact_mod_cast hnat
+    exact ne_of_lt (by linarith)
+
+theorem PearsonRationalPoleCertificate.simplePoleZero
+    {D : PublishedPearsonParameters} {P : Polynomial ℝ}
+    (A : PearsonRationalPoleCertificate D P) :
+    poleTotal (antisymmetrizedCoefficients (realPoleArray A.coefficients)) 1 = 0 :=
+  source_simple_poleTotal_zero_of_decay D P _
+    (fun N => A.positive_readout _ (by positivity)) A.decay
+
+/-- The actual source progression block now has the ordinary odd-zeta
+readout with explicitly defined rational coefficients and corrections. -/
+theorem source_progression_dilation_readout
+    (D : PublishedPearsonParameters) (W : EliminatingWeights D)
+    (P : Polynomial ℝ) (hP : NAdmissible D P)
+    (hConv : RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE D W)
+    (A : PearsonRationalPoleCertificate D P)
+    (b : ℕ) (hb : b ∈ D.PsiB) :
+    (∑ j ∈ Finset.Icc 1 b, ∑' ν : ℕ,
+      sourceQ D P ((ν : ℝ) + (j : ℝ) / (b : ℝ))) =
+      (∑ k ∈ oddIndicesThrough D.s,
+        (rationalPoleTotal A.coefficients (2 * k + 3) : ℝ) *
+          (b : ℝ)^(2 * k + 3) * oddZetaValue k) +
+        (rationalBlockCorrection D.s A.coefficients b : ℝ) := by
+  obtain ⟨C⟩ := hConv
+  have hbpos := D.PsiB_pos b hb
+  have hbR : (0 : ℝ) < (b : ℝ) := by exact_mod_cast hbpos
+  have heq (j : ℕ) (hj : j ∈ Finset.Icc 1 b) (ν : ℕ) :
+      poleExpansion D.s
+        (antisymmetrizedCoefficients (realPoleArray A.coefficients))
+        ((ν : ℝ) + (j : ℝ) / (b : ℝ)) =
+      sourceQ D P ((ν : ℝ) + (j : ℝ) / (b : ℝ)) := by
+    have hjp : 0 < j := (Finset.mem_Icc.mp hj).1
+    apply A.positive_readout
+    exact add_pos_of_nonneg_of_pos (Nat.cast_nonneg ν)
+      (div_pos (by exact_mod_cast hjp) hbR)
+  have hSum (j : ℕ) (hj : j ∈ Finset.Icc 1 b) :
+      Summable (fun ν : ℕ => poleExpansion D.s
+        (antisymmetrizedCoefficients (realPoleArray A.coefficients))
+        ((ν : ℝ) + (j : ℝ) / (b : ℝ))) := by
+    apply Summable.of_norm
+    simp_rw [Real.norm_eq_abs, heq j hj, sourceQ]
+    exact C.summable P hP b hb j hj
+  calc
+    _ = ∑ j ∈ Finset.Icc 1 b, ∑' ν : ℕ, poleExpansion D.s
+          (antisymmetrizedCoefficients (realPoleArray A.coefficients))
+          ((ν : ℝ) + (j : ℝ) / (b : ℝ)) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      apply tsum_congr
+      intro ν
+      exact (heq j hj ν).symm
+    _ = _ := by
+      simpa only [rationalPoleTotal_cast, rationalBlockCorrection_cast] using
+        dilated_odd_pole_readout D.s (realPoleArray A.coefficients)
+          b hbpos A.simplePoleZero hSum
+
+end DilationArithmetic
+
 end ZetaOdd.PearsonPochhammer
