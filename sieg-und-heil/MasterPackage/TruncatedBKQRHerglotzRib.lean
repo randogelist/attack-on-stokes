@@ -108,30 +108,53 @@ theorem HerglotzTruncationData.tendsto_profile_of_truncations
       dist (T.targetApprox N sector z)
         (H.targetProfile sector z) < ε / 3 :=
     hNt N hNtN
+  have hFirstTriangle :
+      dist (H.profile sector r z) (H.targetProfile sector z) ≤
+        dist (H.profile sector r z)
+            (T.profileApprox N sector r z) +
+          dist (T.profileApprox N sector r z)
+            (H.targetProfile sector z) :=
+    dist_triangle
+      (H.profile sector r z)
+      (T.profileApprox N sector r z)
+      (H.targetProfile sector z)
+  have hSecondTriangle :
+      dist (T.profileApprox N sector r z)
+          (H.targetProfile sector z) ≤
+        dist (T.profileApprox N sector r z)
+            (T.targetApprox N sector z) +
+          dist (T.targetApprox N sector z)
+            (H.targetProfile sector z) :=
+    dist_triangle
+      (T.profileApprox N sector r z)
+      (T.targetApprox N sector z)
+      (H.targetProfile sector z)
   calc
     dist (H.profile sector r z) (H.targetProfile sector z)
         ≤ dist (H.profile sector r z)
             (T.profileApprox N sector r z) +
           dist (T.profileApprox N sector r z)
             (H.targetProfile sector z) :=
-      dist_triangle _ _ _
+      hFirstTriangle
     _ ≤ dist (H.profile sector r z)
             (T.profileApprox N sector r z) +
           (dist (T.profileApprox N sector r z)
               (T.targetApprox N sector z) +
             dist (T.targetApprox N sector z)
-              (H.targetProfile sector z)) := by
-      exact add_le_add_left (dist_triangle _ _ _) _
+              (H.targetProfile sector z)) :=
+      add_le_add_left hSecondTriangle _
     _ < ε := by
       linarith
 
 /--
 A full BKQR/Herglotz reconstruction certificate by finite coordinate
 truncations and uniform tail control.
+
+This carrier lives in `Type` because it contains actual truncation data.
 -/
 structure BKQRHerglotzTruncationRepresentation
     (B : BKQRData)
-    (H : HerglotzData) : Prop where
+    (H : HerglotzData) where
   truncation : HerglotzTruncationData H
   finiteRepresentation :
     ∀ N,
