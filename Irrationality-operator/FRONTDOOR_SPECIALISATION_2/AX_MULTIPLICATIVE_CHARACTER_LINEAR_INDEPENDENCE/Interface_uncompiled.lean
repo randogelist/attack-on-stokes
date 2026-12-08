@@ -5,7 +5,7 @@ import Mathlib.LinearAlgebra.LinearIndependent.Basic
 # AX01: Dedekind linear independence of multiplicative characters
 
 This reusable input is discharged by Mathlib's
-`LinearIndependent.linearIndependent_monoidHom`. It is not a research
+`linearIndependent_monoidHom`. It is not a research
 hypothesis in the top-level specialization theorem.
 -/
 
@@ -30,7 +30,7 @@ theorem dirichletCoefficientHom_injective
   intro i j hij
   apply h.injective
   funext n
-  exact congrFun hij n
+  exact congrArg (fun f : ℕ →* ℂ => f n) hij
 
 /-- Distinct unital multiplicative functions into a field are linearly
 independent. This is the existing Dedekind theorem from Mathlib. -/
@@ -38,6 +38,6 @@ theorem AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE
     (M I F : Type*) [MulOneClass M] [CommRing F] [IsDomain F]
     (f : I → M →* F) (hf : Function.Injective f) :
     LinearIndependent F (fun i => (f i : M → F)) := by
-  exact (linearIndependent_monoidHom M F).comp f hf
+  exact (_root_.linearIndependent_monoidHom M F).comp f hf
 
 end NumberTheory.FrontdoorSpecialisation2
