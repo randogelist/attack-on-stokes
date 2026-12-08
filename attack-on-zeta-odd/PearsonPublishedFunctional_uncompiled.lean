@@ -127,7 +127,7 @@ noncomputable def pearsonHankel
 
 /-- The actual determinant Delta_{n,m}=det(L_n(t^(i+j))). -/
 noncomputable def pearsonDeterminant
-    (D : PublishedPearsonParameters) (w : D.PsiB → ℚ) (m : ℕ) : ℝ :=
+    (D : PublishedPearsonParameters) (w : D.PsiB → ℤ) (m : ℕ) : ℝ :=
   (D.pearsonHankel w m).det
 
 /-- Admissible Hankel sizes from 2m <= (n+1)s - n|Z_B|. -/
