@@ -18,3 +18,15 @@ Endpoint: main-endpoints/Endpoint_uncompiled.lean
 Declaration: kx07_of_nodes
 Residual inputs: FRONTDOOR Statement provider
 See ../CONDITIONAL_SPINE.md. No closure signal or verification implied.
+
+KX07 LOCAL PROVIDER WORK
+Logical assignment: KX07; native work evidence remains request-bound.
+Local public obligation: KX07Parent (full FRONTDOOR Statement).
+Candidate: kx07_parent_native : KX07Parent
+Donor: NumberTheory.Frontdoor.frontdoor_native
+Receiver: kx07_native_of_upstream K h01 h05 h06 : KINGS_THEOREM_TARGET K
+No residual local mathematical input; KX01, KX05, KX06 stay upstream.
+Optional SurvivorGeometry is not part of the frozen main target.
+Native facade: NATIVE_SUB_PACKAGE_MAIN.lean
+Exact module work target: +FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_FULL_FRONTDOOR_TRANSFER.NATIVE_SUB_PACKAGE_MAIN:leanArts
+Source prepared; native pass pending. No unconditional KINGS theorem or final certification claimed.
