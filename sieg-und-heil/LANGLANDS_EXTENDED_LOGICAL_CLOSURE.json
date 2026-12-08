@@ -1,0 +1,14 @@
+{
+  "classification": "B_TIER_EXTENDED_LOGICAL_CLOSURE_UNCOMPILED",
+  "source_base": "8d36c16acd12cf3cb71a2a4042c74aaa9bbef4c8",
+  "root": "MasterPackage.LanglandsUnified.UnifiedRoot",
+  "capstone": "MasterPackage.LanglandsCompleteReceipt.COMPLETE_LOGICAL_CLOSURE",
+  "roundtrip": "MasterPackage.LanglandsCompleteReceipt.UNIFIED_ROOT_IFF_COMPLETE_LOGICAL_CONSEQUENCES",
+  "dirichlet": "literal primitive family; native bounded Cayley defect supremum; reverse approximate domination explicit",
+  "principal_atlas": "HXY for all X,Y; Banach, Hilbert, holomorphic, GolPhi and zeta Cayley, saturation, unit-energy; exact equivalences parameterized",
+  "legacy_adapter": "MasterPackage.LanglandsHistoricalRHAdapters_uncompiled (opt-in)",
+  "completion": "existing AHVRPNT family reconstruction and principal operator reused; remaining nonprincipal AHVR operator supply, literal statistic alignment, abstract spectral exactness",
+  "native_target": "+MasterPackage.LanglandsUnifiedSurface_uncompiled:leanArts",
+  "native_work_pass": false,
+  "final_certification": false
+}
