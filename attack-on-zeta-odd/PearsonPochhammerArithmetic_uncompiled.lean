@@ -671,4 +671,348 @@ theorem ODD_ZETA_POCHHAMMER_RE_CONDITIONAL_CLOSURE
         M ≤ (R.family.parameters s hs ho).irrationalIndices.card :=
   ODD_ZETA_PEARSON_RE_IRRATIONALITY_CLOSURE R.toResearchProgram
 
+
+/-! ## TRANS_64 — reflection and finite pole-order cancellation
+
+These are exact algebraic identities for the actual Pearson summand and
+finite partial fractions. Existence of the source partial-fraction
+coefficients and their denominator estimates are not assumed as proved.
+The finite-cutoff formula deliberately handles order one before any
+infinite sums are taken.
+-/
+
+namespace PoleArithmetic
+
+/-- Reflection of a rising factorial, including the empty product. -/
+theorem rising_reflection (x : ℝ) (m : ℕ) :
+    rising (-x - (m : ℝ) + 1) m = (-1 : ℝ) ^ m * rising x m := by
+  cases m with
+  | zero => simp [rising]
+  | succ m =>
+    unfold rising
+    simp only [← Fin.prod_univ_eq_prod_range]
+    calc
+      _ = ∏ j : Fin (m + 1), (-1 : ℝ) * (x + (j.rev.val : ℝ)) := by
+        apply Finset.prod_congr rfl
+        intro j hj
+        have hrev : (j.val : ℝ) + (j.rev.val : ℝ) = (m : ℝ) := by
+          exact_mod_cast Fin.add_rev_cast j
+        push_cast
+        linarith
+      _ = (-1 : ℝ) ^ (m + 1) *
+          (∏ j : Fin (m + 1), (x + (j.val : ℝ))) := by
+        rw [Finset.prod_mul_distrib]
+        simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+        congr 1
+        exact Equiv.prod_comp (Fin.revPerm : Equiv.Perm (Fin (m + 1)))
+          (fun j : Fin (m + 1) => x + (j.val : ℝ))
+
+private theorem even_n (D : PublishedPearsonParameters) : Even D.n :=
+  Nat.even_iff.mpr D.n_even
+
+private theorem odd_s (D : PublishedPearsonParameters) : Odd D.s :=
+  Nat.odd_iff.mpr D.s_odd
+
+private theorem odd_n_succ (D : PublishedPearsonParameters) : Odd (D.n + 1) := by
+  apply Nat.odd_iff.mpr
+  have hn := D.n_even
+  omega
+
+/-- The parameter set of numerator shifts is invariant under theta ↦ 1-theta. -/
+private theorem numerator_product_reflection
+    (D : PublishedPearsonParameters) (t : ℝ) :
+    (∏ θ ∈ D.ZB, rising ((-t - (D.n : ℝ)) + (θ : ℝ)) D.n) =
+      ∏ θ ∈ D.ZB, rising (t + (θ : ℝ)) D.n := by
+  classical
+  calc
+    _ = ∏ θ ∈ D.ZB, rising (t + ((1 - θ : ℚ) : ℝ)) D.n := by
+      apply Finset.prod_congr rfl
+      intro θ hθ
+      calc
+        _ = rising (-(t + ((1 - θ : ℚ) : ℝ)) - (D.n : ℝ) + 1) D.n := by
+          apply congrArg (fun x : ℝ => rising x D.n)
+          push_cast
+          ring
+        _ = _ := by
+          rw [rising_reflection, (even_n D).neg_one_pow, one_mul]
+    _ = _ := by
+      refine Finset.prod_bij (fun θ _ => 1 - θ) ?_ ?_ ?_ ?_
+      · intro θ hθ
+        exact D.ZB_reflection θ hθ
+      · intro a ha b hb hab
+        linarith
+      · intro θ hθ
+        refine ⟨1 - θ, D.ZB_reflection θ hθ, ?_⟩
+        ring
+      · intro θ hθ
+        rfl
+
+/-- The denominator has odd reflection sign since n is even. -/
+private theorem denominator_rising_reflection
+    (D : PublishedPearsonParameters) (t : ℝ) :
+    rising (-t - (D.n : ℝ)) (D.n + 1) =
+      -rising t (D.n + 1) := by
+  calc
+    _ = rising (-t - ((D.n + 1 : ℕ) : ℝ) + 1) (D.n + 1) := by
+      apply congrArg (fun x : ℝ => rising x (D.n + 1))
+      push_cast
+      ring
+    _ = _ := by
+      rw [rising_reflection, (odd_n_succ D).neg_one_pow, neg_one_mul]
+
+/-- Reflection for the actual rational function R_n. This identity is
+also valid at poles in Lean's totalized division convention. -/
+theorem Rn_reflection (D : PublishedPearsonParameters) (t : ℝ) :
+    Rn D (-t - (D.n : ℝ)) = -Rn D t := by
+  unfold Rn
+  rw [numerator_product_reflection, denominator_rising_reflection,
+    (odd_s D).neg_pow, div_neg]
+
+/-- The symmetrized polynomial factor is invariant under reflection. -/
+theorem symmetrizedPolynomialValue_reflection
+    (D : PublishedPearsonParameters) (P : Polynomial ℝ) (t : ℝ) :
+    symmetrizedPolynomialValue D P (-t - (D.n : ℝ)) =
+      symmetrizedPolynomialValue D P t := by
+  unfold symmetrizedPolynomialValue
+  have h₁ : -t - (D.n : ℝ) + (D.n : ℝ) / 2 =
+      -t - (D.n : ℝ) / 2 := by ring
+  have h₂ : -(-t - (D.n : ℝ)) - (D.n : ℝ) / 2 =
+      t + (D.n : ℝ) / 2 := by ring
+  rw [h₁, h₂, add_comm]
+
+/-- The actual summand Q_{n,P}, not an abstract moment sequence. -/
+def sourceQ (D : PublishedPearsonParameters) (P : Polynomial ℝ) (t : ℝ) : ℝ :=
+  Rn D t * symmetrizedPolynomialValue D P t
+
+theorem sourceQ_reflection (D : PublishedPearsonParameters)
+    (P : Polynomial ℝ) (t : ℝ) :
+    sourceQ D P (-t - (D.n : ℝ)) = -sourceQ D P t := by
+  unfold sourceQ
+  rw [Rn_reflection, symmetrizedPolynomialValue_reflection, neg_mul]
+
+/-- A finite partial-fraction array. Order r is indexed by a natural
+number and the sum uses exactly 1 ≤ r ≤ s. -/
+abbrev PoleArray (n : ℕ) := ℕ → Fin (n + 1) → ℝ
+
+def poleTotal {n : ℕ} (a : PoleArray n) (r : ℕ) : ℝ :=
+  ∑ h : Fin (n + 1), a r h
+
+def poleExpansion {n : ℕ} (s : ℕ) (a : PoleArray n) (t : ℝ) : ℝ :=
+  ∑ r ∈ Finset.Icc 1 s, ∑ h : Fin (n + 1), a r h / (t + (h.val : ℝ)) ^ r
+
+/-- Reflecting the partial fractions reindexes h and contributes (-1)^r. -/
+theorem poleExpansion_reflection {n : ℕ} (s : ℕ) (a : PoleArray n) (t : ℝ) :
+    poleExpansion s a (-t - (n : ℝ)) =
+      poleExpansion s (fun r h => (-1 : ℝ) ^ r * a r h.rev) t := by
+  unfold poleExpansion
+  apply Finset.sum_congr rfl
+  intro r hr
+  calc
+    _ = ∑ h : Fin (n + 1),
+          a r h.rev / (-t - (n : ℝ) + (h.rev.val : ℝ)) ^ r := by
+      exact (Equiv.sum_comp (Fin.revPerm : Equiv.Perm (Fin (n + 1)))
+        (fun h : Fin (n + 1) => a r h / (-t - (n : ℝ) + (h.val : ℝ)) ^ r)).symm
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro h hh
+      have hrev : (h.val : ℝ) + (h.rev.val : ℝ) = (n : ℝ) := by
+        exact_mod_cast Fin.add_rev_cast h
+      have harg : -t - (n : ℝ) + (h.rev.val : ℝ) =
+          -(t + (h.val : ℝ)) := by linarith
+      rw [harg]
+      rcases Nat.even_or_odd r with he | ho
+      · rw [he.neg_pow, he.neg_one_pow, one_mul]
+      · rw [ho.neg_pow, ho.neg_one_pow, div_neg, neg_one_mul, neg_div]
+
+/-- Reflection-compatible coefficients can be selected without a separate
+uniqueness theorem for partial fractions. The rational version is the
+same formula over Q. -/
+def antisymmetrizedCoefficients {n : ℕ} (a : PoleArray n) : PoleArray n :=
+  fun r h => (a r h - (-1 : ℝ) ^ r * a r h.rev) / 2
+
+theorem antisymmetrizedCoefficients_reflection {n : ℕ}
+    (a : PoleArray n) (r : ℕ) (h : Fin (n + 1)) :
+    antisymmetrizedCoefficients a r h.rev =
+      -((-1 : ℝ) ^ r) * antisymmetrizedCoefficients a r h := by
+  unfold antisymmetrizedCoefficients
+  rw [Fin.rev_rev]
+  rcases Nat.even_or_odd r with he | ho
+  · rw [he.neg_one_pow]
+    ring
+  · rw [ho.neg_one_pow]
+    ring
+
+/-- The total coefficient at every even pole order is zero. -/
+theorem even_poleTotal_zero {n : ℕ} (a : PoleArray n)
+    (r : ℕ) (he : Even r)
+    (hRef : ∀ h : Fin (n + 1), a r h.rev = -a r h) :
+    poleTotal a r = 0 := by
+  unfold poleTotal
+  have hsum : (∑ h : Fin (n + 1), a r h.rev) =
+      ∑ h : Fin (n + 1), a r h :=
+    Equiv.sum_comp (Fin.revPerm : Equiv.Perm (Fin (n + 1))) (a r)
+  have hneg : (∑ h : Fin (n + 1), a r h.rev) =
+      -(∑ h : Fin (n + 1), a r h) := by
+    simp_rw [hRef]
+    rw [Finset.sum_neg_distrib]
+  linarith
+
+theorem antisymmetrized_even_poleTotal_zero {n : ℕ}
+    (a : PoleArray n) (r : ℕ) (he : Even r) :
+    poleTotal (antisymmetrizedCoefficients a) r = 0 := by
+  apply even_poleTotal_zero _ r he
+  intro h
+  rw [antisymmetrizedCoefficients_reflection, he.neg_one_pow, neg_one_mul]
+
+/-- Each antisymmetrized array represents half the difference of the
+original and reflected rational expansions. -/
+theorem poleExpansion_antisymmetrized {n : ℕ}
+    (s : ℕ) (a : PoleArray n) (t : ℝ) :
+    poleExpansion s (antisymmetrizedCoefficients a) t =
+      (poleExpansion s a t - poleExpansion s a (-t - (n : ℝ))) / 2 := by
+  rw [poleExpansion_reflection]
+  unfold poleExpansion antisymmetrizedCoefficients
+  rw [← Finset.sum_sub_distrib, Finset.sum_div]
+  apply Finset.sum_congr rfl
+  intro r hr
+  rw [← Finset.sum_sub_distrib, Finset.sum_div]
+  apply Finset.sum_congr rfl
+  intro h hh
+  ring
+
+/-- Reflection-compatible partial fractions of Q on any reflection-stable
+nonpole domain where an original partial fraction identity is available. -/
+theorem sourceQ_of_antisymmetrized_expansion
+    (D : PublishedPearsonParameters) (P : Polynomial ℝ)
+    (a : PoleArray D.n) (t : ℝ)
+    (h₁ : poleExpansion D.s a t = sourceQ D P t)
+    (h₂ : poleExpansion D.s a (-t - (D.n : ℝ)) =
+      sourceQ D P (-t - (D.n : ℝ))) :
+    poleExpansion D.s (antisymmetrizedCoefficients a) t = sourceQ D P t := by
+  rw [poleExpansion_antisymmetrized, h₁, h₂, sourceQ_reflection]
+  ring
+
+/-- Exact finite shift identity. In particular it applies at order one,
+where the two separate infinite harmonic sums would not exist. -/
+theorem finite_shift_sum (f : ℕ → ℝ) (N h : ℕ) :
+    (∑ ν ∈ Finset.range N, f (ν + h)) =
+      (∑ ν ∈ Finset.range N, f ν) -
+        (∑ ℓ ∈ Finset.range h, f ℓ) +
+        (∑ ℓ ∈ Finset.range h, f (N + ℓ)) := by
+  have h₁ := Finset.sum_range_add f N h
+  have h₂ := Finset.sum_range_add f h N
+  rw [Nat.add_comm h N] at h₂
+  have hshift : (∑ ν ∈ Finset.range N, f (h + ν)) =
+      ∑ ν ∈ Finset.range N, f (ν + h) := by
+    apply Finset.sum_congr rfl
+    intro ν hν
+    rw [Nat.add_comm h ν]
+  rw [hshift] at h₂
+  linarith only [h₁, h₂]
+
+def baseCutoff (r N : ℕ) (x : ℝ) : ℝ :=
+  ∑ ν ∈ Finset.range N, 1 / ((ν : ℝ) + x) ^ r
+
+def finiteHead (r h : ℕ) (x : ℝ) : ℝ :=
+  ∑ ℓ ∈ Finset.range h, 1 / ((ℓ : ℝ) + x) ^ r
+
+def finiteEnd (r N h : ℕ) (x : ℝ) : ℝ :=
+  ∑ ℓ ∈ Finset.range h, 1 / ((N : ℝ) + (ℓ : ℝ) + x) ^ r
+
+/-- Pole shifts contribute a finite head correction and a moving endpoint. -/
+theorem pole_shift_cutoff (r N h : ℕ) (x : ℝ) :
+    (∑ ν ∈ Finset.range N, 1 / ((ν : ℝ) + x + (h : ℝ)) ^ r) =
+      baseCutoff r N x - finiteHead r h x + finiteEnd r N h x := by
+  have hs := finite_shift_sum (fun ν : ℕ => 1 / ((ν : ℝ) + x) ^ r) N h
+  simpa only [baseCutoff, finiteHead, finiteEnd, Nat.cast_add,
+    add_right_comm] using hs
+
+def headCorrection {n : ℕ} (s : ℕ) (a : PoleArray n) (x : ℝ) : ℝ :=
+  -∑ r ∈ Finset.Icc 1 s, ∑ h : Fin (n + 1),
+    a r h * finiteHead r h.val x
+
+def endCorrection {n : ℕ} (s : ℕ) (a : PoleArray n) (N : ℕ) (x : ℝ) : ℝ :=
+  ∑ r ∈ Finset.Icc 1 s, ∑ h : Fin (n + 1),
+    a r h * finiteEnd r N h.val x
+
+/-- Sum each pole order at a fixed cutoff, before any use of convergence. -/
+theorem single_order_cutoff {n : ℕ} (a : PoleArray n) (r N : ℕ) (x : ℝ) :
+    (∑ ν ∈ Finset.range N, ∑ h : Fin (n + 1),
+      a r h / ((ν : ℝ) + x + (h.val : ℝ)) ^ r) =
+      poleTotal a r * baseCutoff r N x -
+        (∑ h : Fin (n + 1), a r h * finiteHead r h.val x) +
+        (∑ h : Fin (n + 1), a r h * finiteEnd r N h.val x) := by
+  rw [Finset.sum_comm]
+  calc
+    _ = ∑ h : Fin (n + 1), a r h *
+        (∑ ν ∈ Finset.range N, 1 / ((ν : ℝ) + x + (h.val : ℝ)) ^ r) := by
+      apply Finset.sum_congr rfl
+      intro h hh
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro ν hν
+      rw [div_eq_mul_inv, one_div]
+    _ = _ := by
+      simp_rw [pole_shift_cutoff, mul_add, mul_sub]
+      rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+      unfold poleTotal
+      rw [Finset.sum_mul]
+
+/-- Exact finite progression formula for the complete partial fractions.
+It includes r=1 without ever assigning a value to the harmonic series. -/
+theorem complete_pole_cutoff {n : ℕ}
+    (s : ℕ) (a : PoleArray n) (N : ℕ) (x : ℝ) :
+    (∑ ν ∈ Finset.range N, poleExpansion s a ((ν : ℝ) + x)) =
+      (∑ r ∈ Finset.Icc 1 s, poleTotal a r * baseCutoff r N x) +
+        headCorrection s a x + endCorrection s a N x := by
+  unfold poleExpansion
+  rw [Finset.sum_comm]
+  simp_rw [single_order_cutoff]
+  rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  unfold headCorrection endCorrection
+  ring
+
+/-- Only odd orders >= 3 survive in the main term if the simple-pole
+total vanishes and reflection gives the even-order cancellations. -/
+theorem main_orders_filter {n : ℕ}
+    (s : ℕ) (a : PoleArray n) (N : ℕ) (x : ℝ)
+    (hOne : poleTotal a 1 = 0)
+    (hEven : ∀ r : ℕ, Even r → poleTotal a r = 0) :
+    (∑ r ∈ Finset.Icc 1 s, poleTotal a r * baseCutoff r N x) =
+      ∑ r ∈ (Finset.Icc 1 s).filter (fun r => 3 ≤ r ∧ r % 2 = 1),
+        poleTotal a r * baseCutoff r N x := by
+  classical
+  rw [Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro r hr
+  by_cases hgood : 3 ≤ r ∧ r % 2 = 1
+  · rw [if_pos hgood]
+  · rw [if_neg hgood]
+    have hpos := (Finset.mem_Icc.mp hr).1
+    have hbad : r = 1 ∨ Even r := by
+      by_cases he : r % 2 = 0
+      · exact Or.inr (Nat.even_iff.mpr he)
+      · left
+        omega
+    rcases hbad with rfl | he
+    · rw [hOne, zero_mul]
+    · rw [hEven r he, zero_mul]
+
+/-- The finite odd-pole cutoff, ready for the convergent Hurwitz readout.
+The actual simple-pole total must still be shown zero from the source
+decay at infinity; it is not inferred from reflection. -/
+theorem odd_pole_cutoff {n : ℕ}
+    (s : ℕ) (a : PoleArray n) (N : ℕ) (x : ℝ)
+    (hOne : poleTotal (antisymmetrizedCoefficients a) 1 = 0) :
+    (∑ ν ∈ Finset.range N,
+      poleExpansion s (antisymmetrizedCoefficients a) ((ν : ℝ) + x)) =
+      (∑ r ∈ (Finset.Icc 1 s).filter (fun r => 3 ≤ r ∧ r % 2 = 1),
+        poleTotal (antisymmetrizedCoefficients a) r * baseCutoff r N x) +
+      headCorrection s (antisymmetrizedCoefficients a) x +
+      endCorrection s (antisymmetrizedCoefficients a) N x := by
+  rw [complete_pole_cutoff, main_orders_filter s _ N x hOne
+    (fun r he => antisymmetrized_even_poleTotal_zero a r he)]
+
+end PoleArithmetic
+
 end ZetaOdd.PearsonPochhammer
