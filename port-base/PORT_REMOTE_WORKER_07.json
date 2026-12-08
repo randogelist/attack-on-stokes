@@ -1,0 +1,64 @@
+{
+  "schema": "port-base-remote-integration-v1",
+  "branch": "main",
+  "task": "!PORT!",
+  "authorized_worker": "leaner-e-07",
+  "source_scope": "port-base/",
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "source_commit": "9b095acf6989aa4257d89ccff94119558492c581",
+  "source_scope_readback": true,
+  "contraction": {
+    "entry": "Solution6r",
+    "before": 88,
+    "after": 83,
+    "removed": 6,
+    "added": 1,
+    "moved_proof_text_preserved": true,
+    "classification": "STATIC_GRAPH_ESTIMATE_NOT_NATIVE_VERIFIED"
+  },
+  "scheduler_repository": "randogelist/test",
+  "scheduler_commit": "2d451eddd1ce997ebf663098ffe8ad8cc5822942",
+  "controller": "ci/port_scope.py",
+  "static_tests": "ci/test_port_scope.py",
+  "static_test_count": 6,
+  "static_test_results": "UNKNOWN",
+  "runtime_modes": {
+    "portmig-static-": "static tests and dependency inventory; no Lean",
+    "portmig-build-": "same static preflight; receipt revalidation; existing offline native compiler controller"
+  },
+  "readback": {
+    "planner_guard": true,
+    "runtime_receipt_guard": true,
+    "static_only_compiler_excluded": true,
+    "zeta7_and_sieg_routes_preserved": true,
+    "existing_worker07_source_key_mapping_preserved": true,
+    "source_credentials_verified_at_runtime": false
+  },
+  "request": {
+    "request_id": "portmig-build-zeta-readout-9b095acf-e07-r1",
+    "repository": "randogelist/attack-on-stokes",
+    "commit": "9b095acf6989aa4257d89ccff94119558492c581",
+    "package": "port-base",
+    "target": "+OddZeta.Final.ZetaReadout:leanArts",
+    "worker": "leaner-e-07",
+    "publication_readback": true,
+    "state": "SUBMITTED",
+    "compiler_result": "UNKNOWN"
+  },
+  "direct_authenticated_remote_endpoint": "NOT_CONNECTED",
+  "native_runtime_state": "NOT_VERIFIED",
+  "no_service_installation": true,
+  "no_existing_requests_modified": true,
+  "no_new_research_inputs": true,
+  "completion": {
+    "signal": "!PORTED!",
+    "required_target": "+PortBaseProjectAdapter_uncompiled:leanArts",
+    "required_declaration": "ZetaOdd.Irrationality.ODD_ZETA_COFINAL_IRRATIONALITY_PORT",
+    "required_native_exit": 0,
+    "axiom_readout": "ordinary foundational axioms only",
+    "signal_emitted": false,
+    "final_certification": false
+  },
+  "no_polling": true,
+  "no_local_lean": true
+}
