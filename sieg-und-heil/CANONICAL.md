@@ -2,7 +2,7 @@
 
 ## Evidence boundary
 
-### Latest established native work pass: V33
+### Latest complete public-frontier work pass: V33
 
 ```text
 generation: master-v33-r3
@@ -16,18 +16,9 @@ target:     +MasterPackage.CurrentTopDownAuditV33:leanArts
 phase:      build
 exit:       0
 jobs:       8803
+axioms:     propext, Classical.choice, Quot.sound
+sorryAx:    not observed
 ```
-
-The audited V33 declarations reported only:
-
-```text
-propext
-Classical.choice
-Quot.sound
-```
-
-No `sorryAx` was observed. This is a scoped native work pass, not final
-certification, database admission, or theorem-binary publication.
 
 The passed public boundary is:
 
@@ -39,35 +30,7 @@ MasterPackage.NativeStrippingFrontdoorV33.
   NATIVE_CAYLEY_MASTER_FRONTIER_NATIVE_STRIPPING_V33_CLOSES
 ```
 
-The previous package-wide pass was V31 r4.
-
----
-
-## What V33 now establishes
-
-The native audit covers the full prime-power-stripping route:
-
-```text
-higher-prime-power Mangoldt mass = psi - theta
-unconditional square-root higher-prime-power bound
-affine prime-power contamination = o(X)
-positive normalized affine correlation -> cofinal actual prime patterns
-positive singular series -> V31 stripping provider
-```
-
-It also covers the singular-series and Challenger bridges:
-
-```text
-eligible singular-series positivity, conditional on genuine Multipliable
-actual convergence and positivity of the twin singular series
-fixed-shift Hardy--Littlewood -> Twin Prime
-prime-pair Hardy--Littlewood -> Twin Prime
-affine Hardy--Littlewood -> Dickson
-canonical affine-correlation GP -> Twin Prime
-canonical affine-correlation GP -> canonical twin GP coordinate
-```
-
-The remaining master GP root is still:
+The remaining master GP root is:
 
 ```text
 zeroLine
@@ -75,16 +38,12 @@ affineCorrelation
 goldbachReflection
 ```
 
-but the independent prime-power-stripping field has left the current passed
-frontier. The affine-correlation coordinate now theoremically absorbs affine
-tail and Twin Prime through the V33 arithmetic package.
+V33 theoremically absorbs prime-power stripping, affine tail, Dickson, Twin
+Prime, and the canonical twin GP coordinate into affine correlation.
 
 ---
 
-## Active V34 Stage 1A audit
-
-The V33 generation has an exact terminal release marker with native exit `0`.
-The bounded cyclic lane has advanced to:
+## Latest isolated arithmetic work pass: V34 Stage 1A
 
 ```text
 generation: master-v34-stage1a-r1
@@ -93,12 +52,73 @@ source:     a8f8325a31a192e257f2ae18d56940750bfa543c
 request:    sieg-v34-stage1a-a8f8325a-e01-r1
 scheduler:  38ff68c022599290941c7f7089fd8283e69ca1a6
 run:        47979855568
+job:        147186322020
 worker:     leaner-e-01
 target:     +MasterPackage.CurrentTopDownAuditV34Stage1A_uncompiled:leanArts
+phase:      build
+exit:       0
+jobs:       8695
+axioms:     propext, Classical.choice, Quot.sound
+sorryAx:    not observed
 ```
 
-At the single request-bound observation, the scheduler job was queued.
-Compiler and terminal state remain unknown; no V34 work pass is inferred.
+The matching terminal release is:
+
+```text
+randogelist/test/sieg-cycle/releases/master-v34-stage1a-r1.json
+```
+
+The passed identities are:
+
+```lean
+affineEnvelopeCoefficientV34_pos
+affine_coefficients_coprime
+affine_eq_of_cross_products
+affine_coefficients_le_envelope
+slope_lt_of_large_prime
+cross_product_lt_of_large_prime
+```
+
+Thus the first finite arithmetic layer is now work-checked:
+
+```text
+admissibility -> primitive coefficient pairs
+positive primitive affine forms are rigid under cross-product equality
+all coefficients and cross products obey one finite-system envelope
+```
+
+This isolated pass does not by itself certify the complete V34 frontier.
+
+---
+
+## Active V34 Stage 1B audit
+
+```text
+generation: master-v34-stage1b-r1
+previous:   master-v34-stage1a-r1
+source:     c59017809240ad5213c967a84160744e56495860
+request:    sieg-v34-stage1b-c5901780-e01-r1
+scheduler:  dff16ab7cdf0febfa6b515752a37044a9bad31aa
+run:        47982183069
+worker:     leaner-e-01
+target:     +MasterPackage.CurrentTopDownAuditV34Stage1B_uncompiled:leanArts
+```
+
+At the single request-bound observation, the scheduler workflow was in
+progress. Compiler and terminal result remain unknown; no Stage 1B pass is
+inferred.
+
+The target isolates:
+
+```lean
+affine_root_exists
+affine_root_unique
+affine_eq_of_common_large_prime_root
+```
+
+The current default-branch source already explicitly unfolds `AffineForm.eval`
+before modular cancellation in `affine_root_unique`; the immutable r1 request
+uses the earlier audit commit shown above.
 
 ---
 
@@ -107,216 +127,95 @@ Compiler and terminal state remain unknown; no V34 work pass is inferred.
 The intended native order is:
 
 ```text
-Stage 1A
--> Stage 1B
--> Stage 1C
--> Stage 1D finite-local obstruction
--> Stage 2A
--> Stage 2B
--> Stage 2C
--> Stage 3 provider/front-door audit
--> finite-local affine normal-form audit
+Stage 1A  primitive coefficients and coefficient envelopes       PASSED
+Stage 1B  large-prime root existence, uniqueness and rigidity    ACTIVE
+Stage 1C  eventual exact local-root count                         PREPARED
+Stage 1D  finite avoiding-residue admissibility                   PREPARED
+Stage 1E  finite root-count admissibility                         PREPARED
+Stage 1F  finite positive-local-factor admissibility              PREPARED
+Stage 2A  inverse-square local-factor defects                     PREPARED
+Stage 2B  genuine positive Euler-product convergence              PREPARED
+Stage 2C  theoremic singular-series and stripping providers       PREPARED
+Stage 3   reduced-provider public front door                      PREPARED
+Final     finite-local and finite-root-count normal forms          PREPARED
 ```
 
-### Stage 1A — primitive coefficients and local envelope
-
-```lean
-MasterPackage.AffinePrimitiveLocalArithmeticV34_uncompiled
-MasterPackage.CurrentTopDownAuditV34Stage1A_uncompiled
-```
-
-```text
-module: 927f17333a55a4190bca1792bb4bce62795aeeed
-audit:  a8f8325a31a192e257f2ae18d56940750bfa543c
-state:  ACTIVE / UNVERIFIED
-```
-
-It contains:
-
-```text
-positive finite-system envelope
-admissibility -> coprime coefficients
-cross-product equality -> equality of positive primitive forms
-coefficient envelope bounds
-large-prime slope and cross-product bounds
-```
-
-### Stage 1B — large-prime affine roots
-
-```lean
-MasterPackage.AffineLargePrimeRootArithmeticV34_uncompiled
-MasterPackage.CurrentTopDownAuditV34Stage1B_uncompiled
-```
-
-```text
-module: a5b955a56a94e86eb66a62ef1c7376674fc8fada
-audit:  c59017809240ad5213c967a84160744e56495860
-state:  NOT SUBMITTED
-```
-
-It isolates:
-
-```text
-nonzero affine slope -> one root in ZMod p
-one positive slope has at most one standard residue root
-common root at a sufficiently large prime -> equal forms
-```
-
-### Stage 1C — eventual local root count
+### Stage 1C
 
 ```lean
 MasterPackage.AffineRootCountLocalArithmeticV34_uncompiled
 MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled
 ```
 
-```text
-module: df772d7be06198fc0c6d8e660ad444543a959960
-audit:  feaf08fd785eee5d784b748b6281d0cfdfc6fc27
-state:  NOT SUBMITTED
-```
-
-It proves directly:
+Prepared identity:
 
 ```text
-localRootCount(p) = number of forms
+for p above the squared coefficient envelope,
+localRootCount(p) = number of affine forms
 ```
 
-for sufficiently large primes, with both cardinal inequalities internal.
+The proof constructs direct injections in both directions.
 
-### Stage 1D — exact finite local admissibility
+### Stages 1D–1F
 
-```lean
-MasterPackage.FiniteLocalObstruction_uncompiled
-MasterPackage.CurrentTopDownAuditV34Stage1D_uncompiled
-```
-
-```text
-source: SOURCE PREPARED / UNCOMPILED
-audit:  SOURCE PREPARED / UNCOMPILED
-state:  NOT SUBMITTED
-```
-
-It isolates the exact finite criterion:
+The exact finite admissibility certificates are prepared as:
 
 ```text
 Admissible(S)
-  <-> every coefficient pair is primitive
-      and every prime p <= number of forms passes the local test
+  <-> primitive coefficient pairs
+      + avoiding-residue checks for primes p <= |S|
+
+  <-> primitive coefficient pairs
+      + localRootCount(p) < p for primes p <= |S|
+
+  <-> primitive coefficient pairs
+      + singularFactor(p) > 0 for primes p <= |S|
 ```
 
-and therefore:
+Files and audits:
 
 ```text
-Eligible(S) <-> FiniteEligibleCheck(S).
+FiniteLocalObstruction_uncompiled
+CurrentTopDownAuditV34Stage1D_uncompiled
+
+FiniteRootCountCertificateV34_uncompiled
+CurrentTopDownAuditV34Stage1E_uncompiled
+
+FiniteLocalFactorCertificateV34_uncompiled
+CurrentTopDownAuditV34Stage1F_uncompiled
 ```
 
-The source explicitly unfolds affine evaluation before modular cancellation and
-avoids brittle `push_neg` normalization in the avoiding-residue construction.
-It imports neither V32 nor V33.
+### Stages 2A–2C
 
-### Stage 2A — local singular-factor estimates
-
-```lean
-MasterPackage.AffineSingularSeriesLocalFactorStage2AV34_uncompiled
-MasterPackage.CurrentTopDownAuditV34Stage2A_uncompiled
-```
+The prepared analytic chain is:
 
 ```text
-module: baca95114b77aa189bba7a55d8de1caac1daa7c5
-audit:  21788e00cb5405080d5fbeb18f7f16d15b0bf82c
+eventual exact local-root count
+  -> |singularFactor(p) - 1| <= C_S / p^2
+  -> Summable |singularFactor - 1|
+  -> explicit positive HasProd witness
+  -> genuine Multipliable and positive singular series
+  -> theoremic affine singular-series provider
+  -> theoremic prime-power-stripping provider
 ```
 
-This stage prepares:
+The first five finite/local stages import neither V32 nor V33. V32 first
+re-enters at Stage 2C, where the already passed contamination estimate is
+required.
 
-```text
-localRootCount(p) < p for admissible systems
-strict positivity of every local singular factor
-Bernoulli lower and quadratic upper denominator bounds
-large-prime singularFactor(p) <= 1
-inverse-square absolute factor defect
-```
+### Finite numerical normal forms
 
-### Stage 2B — genuine Euler-product convergence
-
-```lean
-MasterPackage.AffineSingularSeriesConvergenceStage2BV34_uncompiled
-MasterPackage.CurrentTopDownAuditV34Stage2B_uncompiled
-```
-
-```text
-module: fd32ca94b531e2e733e6b346ef270ff44722425c
-audit:  65caa11f6de316e120e22ff3b1f32394bf640b6f
-```
-
-Its source chain is:
-
-```text
-Summable |singularFactor - 1|
--> Summable log singularFactor
--> explicit positive HasProd witness
--> genuine Multipliable singular series
--> strictly positive singular series
-```
-
-### Stage 2C — theoremic affine providers
-
-```lean
-MasterPackage.AffineNativeStrippingStage2CV34_uncompiled
-MasterPackage.CurrentTopDownAuditV34Stage2C_uncompiled
-```
-
-```text
-module: 6a615920af20eb42cac5a86db7d257afc86afae6
-audit:  67860ecdbeb8392f2869fb5fb8957a2cb6a6c5e9
-```
-
-This is the first V34 micro-stage that intentionally imports V32. It prepares:
-
-```text
-theoremic affine singular-series provider
-theoremic prime-power-stripping provider
-normalized affine correlation -> affine tail
-Affine Hardy--Littlewood <-> normalized correlation
-normalized correlation -> Dickson
-normalized correlation -> Twin Prime
-```
-
-### Stage 3 — reduced provider front door
-
-```lean
-MasterPackage.AffineNativeProviderStage3V34_uncompiled
-MasterPackage.CurrentTopDownAuditV34Stage3_uncompiled
-```
-
-It contracts the provider data to:
-
-```text
-complete zero-line presentation
-explicit one-point realization
-```
-
-The affine singular-series and stripping inputs are reconstructed theoremically
-from the staged arithmetic.
-
-### Finite-local affine normal form
-
-```lean
-MasterPackage.AffineFiniteLocalNormalFormV34_uncompiled
-MasterPackage.CurrentTopDownAuditV34FiniteLocal_uncompiled
-```
-
-This layer is routed through the staged Stage-2 facade and records:
+The prepared affine sector has two equivalent finite indexings:
 
 ```text
 Affine Hardy--Littlewood
-  <-> finite-local normalized affine correlation
-
-finite-local normalized correlation -> affine tail
-finite-local normalized correlation -> Dickson
-finite-local normalized correlation -> Twin Prime
+  <-> finite-local normalized correlation
+  <-> finite-root-count normalized correlation
 ```
 
-No V34 declaration is promoted beyond the active Stage 1A request.
+Both imply affine tail, Dickson, and Twin Prime once the staged arithmetic is
+available. These are reformulations, not proofs of the normalized correlation
+law.
 
 ---
 
@@ -329,20 +228,20 @@ MasterPackage.ProviderFreeSingleHerglotzV40.
   MASTER_AHVR_IFF_PROVIDER_FREE_SINGLE_HERGLOTZ
 ```
 
-The prepared route proposes:
+The route proposes:
 
 ```text
 V35  construct a canonical normalized atomic Herglotz carrier
-V36  remove the affine-series and interpolation providers
+V36  remove affine-series and interpolation providers
 V37  replace exact zero enumeration by one global Cayley-defect scalar
-V38  pack the retained coordinates into one interior Herglotz law
+V38  pack retained coordinates into one interior Herglotz law
 V39  replace one-point provider data by one persistent-error scalar
 V40  retain one provider-free genuine interior Herglotz proposition
 ```
 
-These are re-encoding and provider-reduction candidates. They do not prove the
-contained Universal-RH, sharp-AHVRPNT, affine-correlation, or Goldbach content.
-Every V35–V40 file remains deliberately `_uncompiled`.
+Every V35–V40 file remains `_uncompiled`. These are exact re-encoding and
+provider-reduction candidates; they do not prove the contained Universal RH,
+sharp AHVRPNT, affine-correlation, or Goldbach assertions.
 
 ---
 
@@ -358,15 +257,14 @@ No provider pin was changed. No Lean, Lake, or kernel execution was performed
 in the assistant workspace.
 
 ```text
-V33 native work pass:        ESTABLISHED
-V34 Stage 1A:                QUEUED AT SINGLE OBSERVATION
-V34 Stage 1A terminal result: UNKNOWN
-V34 Stage 1A native pass:    NOT ESTABLISHED
+V33 complete public-frontier pass: ESTABLISHED
+V34 Stage 1A isolated pass:        ESTABLISHED
+V34 Stage 1B:                      IN PROGRESS AT ONE OBSERVATION
+V34 Stage 1B terminal result:      UNKNOWN
+V34 later stages:                  PREPARED / _uncompiled
+V35–V40:                           PREPARED / _uncompiled
 
-V34 remaining stages:        PREPARED / _uncompiled
-V35–V40:                     PREPARED / _uncompiled
-
-final certification:         NONE
-database admission:          NONE
-theorem-binary publication:  NONE
+final certification:               NONE
+database admission:                NONE
+theorem-binary publication:        NONE
 ```
