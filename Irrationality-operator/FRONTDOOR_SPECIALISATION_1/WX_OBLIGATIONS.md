@@ -28,7 +28,7 @@ The paper's local blocks are inputs for this derivation, not a definition of the
 
 ## WX02 — WX_KREIN_PADIC_INTERSECTION
 
-[Endpoint folder](WX_KREIN_PADIC_INTERSECTION/README.md). [B-Tier native-package index](WX_KREIN_PADIC_INTERSECTION/NATIVE_PACKAGE_INDEX.md). [Prepared Lean input](WX_KREIN_PADIC_INTERSECTION/Input_uncompiled.lean).
+[Endpoint folder](WX_KREIN_PADIC_INTERSECTION/README.md). [B-Tier native-package index](WX_KREIN_PADIC_INTERSECTION/NATIVE_PACKAGE_INDEX.md). [Prepared Lean input](WX_KREIN_PADIC_INTERSECTION/Input_uncompiled.lean). [Derived rank-nullity edge](WX_KREIN_PADIC_INTERSECTION/Derived_uncompiled.lean).
 
 Define
 
