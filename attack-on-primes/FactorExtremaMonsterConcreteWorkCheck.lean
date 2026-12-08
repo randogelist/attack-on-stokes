@@ -61,6 +61,7 @@ end FactorExtrema
 #check @FactorExtrema.Monster.concreteSpecification
 #check @FactorExtrema.Monster.ConcreteMonsterPackage
 #check @FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE_RECEIVER
+#check @FactorExtrema.Monster.MONSTER_THEOREM
 #check @FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE
 
 #print axioms FactorExtrema.Monster.LEAST_PRIME_PEEL_GATE_PROOF
@@ -69,4 +70,5 @@ end FactorExtrema
 #print axioms FactorExtrema.Monster.ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF
 #print axioms FactorExtrema.Monster.EXPLICIT_COLLAPSE_GATE_PROOF
 #print axioms FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE_RECEIVER
+#print axioms FactorExtrema.Monster.MONSTER_THEOREM
 #print axioms FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE
