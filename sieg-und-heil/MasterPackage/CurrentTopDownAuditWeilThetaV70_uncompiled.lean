@@ -1,0 +1,31 @@
+import MasterPackage.WeilThetaRationalContourEdgeMarginsV70_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# Weil theta V70 isolated audit — UNCOMPILED
+
+This audit forces the rational polynomial coordinates on a transported contour
+region, the finite squared-modulus margin certificate, conversion to V67 sample
+certificates, the exact V66 node packet, and the final V51 edge packet.
+
+It is an isolated diagnostic entrypoint. No native work-pass, final
+certification, database admission, binary publication, or A-Tier promotion is
+claimed.
+-/
+
+#check MasterPackage.WeilThetaRationalContourEdgeMarginsV70.generatedEdgePolynomialCoordinates
+#check MasterPackage.WeilThetaRationalContourEdgeMarginsV70.AutoGaussianEdgeSampleMargins
+#check MasterPackage.WeilThetaRationalContourEdgeMarginsV70.AutoGaussianEdgeSampleMargins.sampleCertificate
+#check MasterPackage.WeilThetaRationalContourEdgeMarginsV70.AutoGaussianEdgeSampleMargins.toRationalPolynomialSampleTable
+#check MasterPackage.WeilThetaRationalContourEdgeMarginsV70.AutoGaussianEdgeSampleMargins.sample_budget
+#check MasterPackage.WeilThetaRationalContourEdgeMarginsV70.AutoGaussianEdgeSampleMargins.toExactPolynomialNodePacket
+#check MasterPackage.WeilThetaRationalContourEdgeMarginsV70.AutoGaussianEdgeSampleMargins.toThetaMomentEdgePacket
+#check MasterPackage.WeilThetaRationalContourEdgeMarginsV70.AutoGaussianEdgeSampleMargins.node_errors_zero
+
+#print axioms MasterPackage.WeilThetaRationalContourEdgeMarginsV70.generatedEdgePolynomialCoordinates
+#print axioms MasterPackage.WeilThetaRationalContourEdgeMarginsV70.AutoGaussianEdgeSampleMargins.sampleCertificate
+#print axioms MasterPackage.WeilThetaRationalContourEdgeMarginsV70.AutoGaussianEdgeSampleMargins.sample_budget
+#print axioms MasterPackage.WeilThetaRationalContourEdgeMarginsV70.AutoGaussianEdgeSampleMargins.toExactPolynomialNodePacket
+#print axioms MasterPackage.WeilThetaRationalContourEdgeMarginsV70.AutoGaussianEdgeSampleMargins.toThetaMomentEdgePacket
+#print axioms MasterPackage.WeilThetaRationalContourEdgeMarginsV70.AutoGaussianEdgeSampleMargins.node_errors_zero
