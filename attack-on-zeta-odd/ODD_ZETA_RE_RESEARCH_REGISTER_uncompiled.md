@@ -277,3 +277,41 @@ the paper. This module does not claim that Lemma 3.1 or Proposition 3.2
 has been reconstructed without these remaining inputs.
 
 Status: source prepared; uncompiled. No new global Lean axiom declaration.
+
+
+## TRANS_63 — finite-basis linearity and fixed normalization
+
+In PearsonPochhammerArithmetic_uncompiled.lean, the finite linearity theorem
+pearsonFunctional_finset_combination derives the exact sum identity for the
+actual progression functional from PearsonSeriesConvergence. The proof
+moves finite combinations through the absolutely convergent inner series
+and then through both outer finite sums.
+
+For all admissible m, every monomial X^(a+b), a,b in Fin m, is admissible
+because a+b+2 <= 2m. Expanding each sourceBasis polynomial and multiplying
+the coefficient rows gives
+
+  C_m H_m C_m^T = [L_n(U_i U_j)]_(i,j<m).
+
+The declaration pearsonPochhammerBasisReadout_of_convergence derives the
+previously separate basis-readout proposition from the existing convergence
+RE. source_normalized_moment_det_identity supplies the corresponding actual
+moment determinant equality.
+
+The new PearsonSourceSizeSelection retains only admissible sizes and their
+range proofs. sourceAlignedDeterminantScale fixes the rational normalizer
+definitionally to D(v)^m times the integer-weight source normalizer.
+source_aligned_arithmetic_integrality derives the determinant-integrality
+gate from the localized partial-fraction arithmetic RE and existing
+convergence. No separate readout or normalization-equality input is needed.
+
+PearsonPochhammerResearchInstance.toResearchInstance constructs the older
+research receiver. ODD_ZETA_POCHHAMMER_RE_CONDITIONAL_CLOSURE is the cofinal
+count receiver using the localized RE.
+
+This supersedes the earlier open basis-readout obligation at the source
+level. All new/modified Lean sources remain _uncompiled. Actual coefficient
+and tail bounds, exact partial-fraction/progression identification, analytic
+nonvanishing and decay, and the sufficiently-large-n parameter selection
+remain uninstantiated. No formal native pass or mathematical promotion is
+claimed.
