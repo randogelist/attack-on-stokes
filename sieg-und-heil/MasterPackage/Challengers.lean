@@ -25,7 +25,7 @@ sector statement.  No inhabitant of any conjecture is declared here.
 structure AffineForm where
   slope : ℕ
   intercept : ℕ
-deriving DecidableEq
+deriving DecidableEq, Encodable
 
 namespace AffineForm
 
@@ -37,6 +37,7 @@ end AffineForm
 /-- A finite system of distinct affine forms. -/
 structure FiniteAffineSystem where
   forms : Finset AffineForm
+deriving Encodable
 
 namespace FiniteAffineSystem
 
