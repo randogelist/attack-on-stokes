@@ -37,16 +37,17 @@ structure PearsonDeterminantScale
   normalizationRat : ℕ → ℚ
   normalizationRat_pos : ∀ m, 0 < normalizationRat m
 
-/-- RE-01: at least one admissible Pearson Hankel determinant is nonzero. -/
+/-- RE-01: at least one admissible rational-weight Pearson determinant is nonzero. -/
 def RE_PEARSON_NONVANISHING
     (D : PublishedPearsonParameters) (W : EliminatingWeights D)
     (S : PearsonDeterminantScale D W) : Prop :=
   ∃ m, S.admissible m ∧
-    pearsonDeterminant D (fun b => integerizedKernelWeight W.weight b) m ≠ 0
+    pearsonDeterminantRat D W.weight m ≠ 0
 
 /--
-RE-02: rational normalization clears every admissible Pearson determinant
-to an integer, once the elimination-weight hypothesis has been imposed.
+RE-02: the source rational normalization clears the rational-weight Pearson
+determinant to an integer. The integer-weight normalization is derived
+internally by dividing by the common denominator to the m-th power.
 -/
 def RE_PEARSON_ARITHMETIC_INTEGRALITY
     (D : PublishedPearsonParameters) (W : EliminatingWeights D)
@@ -54,17 +55,15 @@ def RE_PEARSON_ARITHMETIC_INTEGRALITY
   ∀ m, S.admissible m →
     ∃ z : ℤ,
       (S.normalizationRat m : ℝ) *
-        pearsonDeterminant D
-          (fun b => integerizedKernelWeight W.weight b) m = (z : ℝ)
+        pearsonDeterminantRat D W.weight m = (z : ℝ)
 
-/-- RE-03: the same normalized determinants are analytically smaller than one. -/
+/-- RE-03: the rationally normalized Pearson determinants are smaller than one. -/
 def RE_PEARSON_ANALYTIC_SMALLNESS
     (D : PublishedPearsonParameters) (W : EliminatingWeights D)
     (S : PearsonDeterminantScale D W) : Prop :=
   ∀ m, S.admissible m →
     |(S.normalizationRat m : ℝ) *
-      pearsonDeterminant D
-        (fun b => integerizedKernelWeight W.weight b) m| < 1
+      pearsonDeterminantRat D W.weight m| < 1
 
 /--
 Transport the rational-weight Pearson research gates to the integer-weight
