@@ -49,6 +49,12 @@
     "gp_theorem": "MasterPackage.AffineTailTwinReductionV30.CANONICAL_AFFINE_TAIL_GP_TO_TWIN_GP",
     "status": "SOURCE_PREPARED_UNVERIFIED"
   },
+  "one_point_modulus_repair": {
+    "source_commit": "711ed24f665c40a329ef08790bb125ff7f11dbca",
+    "module": "MasterPackage.OnePointSectorGPRib",
+    "change": "carry q != 0 through explicit sharp prime and zero statistic wrappers",
+    "status": "SUBMITTED_FOR_NATIVE_WORK_CHECK"
+  },
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
     "revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
@@ -81,21 +87,33 @@
       "exit_code": 0,
       "scope": "V9 conditional native work check"
     },
-    "active_submission": {
+    "latest_finished_diagnostic": {
       "generation": "master-v29-r1",
       "source_commit": "75a203231d04c0243db816a0c4e6652af1ab4377",
       "request_id": "sieg-master-v29-75a20323-e01-r1",
-      "scheduler_commit": "509de18bd7f1145a2b8ae5e80663a7d734b8caf5",
-      "workflow_run_id": 47961257494,
+      "run_id": 47961257494,
+      "job_id": 147124040032,
+      "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
+      "phase": "build",
+      "exit_code": 1,
+      "first_failure": "OnePointSectorGPRib missing NeZero instances for task and presentation moduli",
+      "effect": "two elaboration holes propagated sorryAx into downstream one-point declarations"
+    },
+    "active_submission": {
+      "generation": "master-v29-r2",
+      "source_commit": "711ed24f665c40a329ef08790bb125ff7f11dbca",
+      "request_id": "sieg-master-v29-711ed24f-e01-r2",
+      "scheduler_commit": "f55ea2c96ddc3cbde7fc3c418719df6c0b6901d1",
       "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
       "worker": "leaner-e-01",
-      "state": "IN_PROGRESS_AT_SINGLE_OBSERVATION"
+      "state": "SUBMITTED",
+      "immediate_observation": "NO_WORKFLOW_RUN_VISIBLE"
     },
     "current_source_frontier": {
-      "source_commit": "39f067dc285ed349e37d5cd0dfe048cfd30b1aff",
+      "source_commit": "711ed24f665c40a329ef08790bb125ff7f11dbca",
       "target": "+MasterPackage.CurrentTopDownAuditV30:leanArts",
       "native_work_check": "NOT_SUBMITTED",
-      "note": "affine-tail absorbs the twin GP coordinate; eligibility proof uses explicit linear bounds; source only"
+      "note": "V30 affine-tail absorption retained; one-point statistic wrappers repaired; V29 retry takes priority"
     },
     "final_certification": "NONE",
     "database_admission": "NONE",
