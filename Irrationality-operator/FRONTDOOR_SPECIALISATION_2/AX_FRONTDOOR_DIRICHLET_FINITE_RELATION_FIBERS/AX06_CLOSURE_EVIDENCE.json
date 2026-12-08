@@ -1,0 +1,95 @@
+{
+  "schema": "fdsp2-ax06-local-closure-v1",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "classification": "LOCAL_BRIDGE_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "conditional_signal": "AX06_CONDITIONAL_FORMAL_SUBCLOSURE",
+  "local_bridge_status": "ZERO_LOCAL_SUBAXIOMS_NATIVE_WORK_PASS",
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "lean": "4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "verified_receiver": {
+    "source_commit": "42413919c5e8b4e9c0cd1836b7b74b93792ac507",
+    "scheduler_commit": "ac618a357ffdcd25e9ef194fb3e9e87b725c5a8d",
+    "request_id": "fdsp2-ax06-receiver-42413919-e02-r2",
+    "worker": "leaner-e-02",
+    "package": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.Worker02Receiver_uncompiled:leanArts",
+    "run_id": 48153683214,
+    "job_id": 147787343682,
+    "attempt": 1,
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T20:26:50.019097+00:00",
+    "build_jobs": 3515,
+    "theorem": "NumberTheory.FrontdoorSpecialisation2.ax06_worker02_receiver",
+    "theorem_type": "AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS K",
+    "reported_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "nonblocking_warnings": 3,
+    "scope": "Exact AX06 bridge; original upstream mathematical arguments are retained inside the frozen proposition. Does not close AX03-AX05 or the full FDSP2 theorem.",
+    "log_url": "https://github.com/randogelist/test/actions/runs/48153683214/job/147787343682",
+    "receipt": "WORKER02_SUPPORT_EVIDENCE.json",
+    "conditional_adapter": "NumberTheory.FrontdoorSpecialisation2.ax06_of_subaxioms",
+    "adapter_evidence": "Imported and applied by the successful receiver, not an independent direct-target receipt."
+  },
+  "local_subaxioms": [
+    {
+      "name": "AX06_SA01_SIGNED_EXPANSION",
+      "provider": "ax06_worker02_sa01_of_summable",
+      "input": "AX04.summable",
+      "status": "DISCHARGED_IN_VERIFIED_RECEIVER"
+    },
+    {
+      "name": "AX06_SA02_LATE_DOMINANCE",
+      "provider": "ax06_worker02_sa02_provider",
+      "input": "AX03 output, AX04.uniform_bound, AX05 domination, maximalSummable and tail",
+      "status": "DISCHARGED_IN_VERIFIED_RECEIVER"
+    },
+    {
+      "name": "AX06_SA03_OPTION_SCALAR_IDENTITY",
+      "provider": "ax06_worker02_sa03_native",
+      "input": "K, Field K, Algebra K ℂ",
+      "status": "DISCHARGED_IN_VERIFIED_RECEIVER"
+    }
+  ],
+  "unresolved_local_research_premises": [],
+  "original_receiver_antecedents": [
+    "DirichletShiftLeadingCoefficient",
+    "AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY",
+    "AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE",
+    "2 ≤ b",
+    "0 < σ",
+    "σ < 1"
+  ],
+  "public_facade": {
+    "module": "FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.SUB_PACKAGE_MAIN",
+    "theorem": "NumberTheory.FrontdoorSpecialisation2.ax06_native",
+    "signature": "(K : Type*) [Field K] [Algebra K ℂ] : AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS K",
+    "integration_commit": "78fe23d32e04a311fffae7b1559cf3ba6f237191",
+    "status": "PREPARED_SOURCE_EXACT_NATIVE_PASS_NOT_YET_OBSERVED",
+    "request_id": "fdsp2-ax06-public-78fe23d3-e06-r1",
+    "scheduler_commit": "362d872270b9bfa2b5acb9c7c66f6a66d51021b1",
+    "worker": "leaner-e-06",
+    "package": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.SUB_PACKAGE_MAIN:leanArts",
+    "run_id": 48154984276,
+    "job_id": 147791954192,
+    "last_observed_state": "QUEUED",
+    "terminal_result": "UNKNOWN",
+    "source_log_url": "https://github.com/randogelist/test/actions/runs/48154984276/job/147791954192"
+  },
+  "consumer_handoff": {
+    "module": "FRONTDOOR_SPECIALISATION_2.AX_COUNTABLE_RELATION_EXCLUSION.NativeFDSP2Assembly_uncompiled",
+    "theorem": "NumberTheory.FrontdoorSpecialisation2.FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE_native_via_AX07",
+    "provider_call": "ax06_native_from_isolated_providers K hLeading ax04_native ax05_native",
+    "source_inspection_commit": "49a8bf76b97cca0cddc9d3af782d460ad94a3bf8",
+    "status": "SOURCE_CONNECTION_CONFIRMED",
+    "note": "The original AX06 bridge is proved at the exact receiver revision. This register does not assert a work pass of the new public facade or full FDSP2 assembly."
+  },
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false
+}
