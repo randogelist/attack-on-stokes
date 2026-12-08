@@ -274,6 +274,12 @@ name = "FactorExtremaMonsterMultinomial_uncompiled"
 name = "FactorExtremaMonsterMultinomialWorkCheck_uncompiled"
 
 [[lean_lib]]
+name = "FactorExtremaMonsterDistinctPermutationRecurrence_uncompiled"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterDistinctPermutationRecurrenceWorkCheck_uncompiled"
+
+[[lean_lib]]
 name = "MersenneShortenedHarness"
 
 [[lean_lib]]
