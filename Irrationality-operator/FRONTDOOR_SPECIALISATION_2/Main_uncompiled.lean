@@ -45,4 +45,18 @@ theorem FRONTDOOR_SPECIALISATION_2_MAIN
       AX_COUNTABLE_RELATION_EXCLUSION_of_endpoint K b σ
         (hFibers b σ hb hs ht)⟩
 
+
+/-- Named soft conditional closure of the specialization spine. The AX
+propositions are explicit theorem inputs, not global Lean axioms. This
+closes only the declared Dirichlet-series independence target. -/
+theorem FRONTDOOR_SPECIALISATION_2_CONDITIONAL_CLOSURE
+    (K : Type*) [Field K] [Algebra K ℂ] [Countable K]
+    (AX02 : AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION)
+    (AX03 : AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT)
+    (AX04 : AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY)
+    (AX05 : AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE)
+    (AX06 : AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS K) :
+    FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE_TARGET K :=
+  FRONTDOOR_SPECIALISATION_2_MAIN K AX02 AX03 AX04 AX05 AX06
+
 end NumberTheory.FrontdoorSpecialisation2
