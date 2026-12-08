@@ -180,6 +180,89 @@ structure EliminatingWeights (D : PublishedPearsonParameters) where
       ∑ b : D.PsiB,
         weight b * (b.1 : ℚ) ^ (2 * k.1 + 3) = 0
 
+/-- Common positive denominator of a finite rational elimination vector. -/
+def kernelWeightDenominator {D : PublishedPearsonParameters}
+    (v : D.PsiB → ℚ) : ℕ :=
+  ∏ b : D.PsiB, (v b).den
+
+/-- Positivity of the common denominator. -/
+theorem kernelWeightDenominator_pos
+    {D : PublishedPearsonParameters} (v : D.PsiB → ℚ) :
+    0 < kernelWeightDenominator v := by
+  unfold kernelWeightDenominator
+  exact Finset.prod_pos fun b hb => Rat.den_pos (v b)
+
+/-- Integer weight obtained by clearing every rational coordinate denominator. -/
+def integerizedKernelWeight {D : PublishedPearsonParameters}
+    (v : D.PsiB → ℚ) (b : D.PsiB) : ℤ :=
+  (v b).num * (kernelWeightDenominator v / (v b).den : ℕ)
+
+/-- Each integerized coordinate is the same common scalar times its rational coordinate. -/
+theorem integerizedKernelWeight_cast
+    {D : PublishedPearsonParameters} (v : D.PsiB → ℚ) (b : D.PsiB) :
+    (integerizedKernelWeight v b : ℚ) =
+      (kernelWeightDenominator v : ℚ) * v b := by
+  have hdiv : (v b).den ∣ kernelWeightDenominator v :=
+    Finset.dvd_prod_of_mem _ (Finset.mem_univ b)
+  have hmulNat :
+      (v b).den * (kernelWeightDenominator v / (v b).den) =
+        kernelWeightDenominator v :=
+    Nat.mul_div_cancel' hdiv
+  have hmulRat :
+      (v b).den * ((kernelWeightDenominator v / (v b).den : ℕ) : ℚ) =
+        (kernelWeightDenominator v : ℚ) := by
+    exact_mod_cast hmulNat
+  dsimp [integerizedKernelWeight]
+  push_cast
+  rw [← Rat.num_div_den (v b), ← hmulRat]
+  field_simp [Rat.den_nz]
+  ring
+
+/-- A nonzero rational kernel vector integerizes to a nonzero integer vector. -/
+theorem exists_nonzero_integerized_kernel_coordinate
+    {D : PublishedPearsonParameters} (W : EliminatingWeights D) :
+    ∃ b, integerizedKernelWeight W.weight b ≠ 0 := by
+  obtain ⟨b, hb⟩ := W.nonzero
+  have hden : (kernelWeightDenominator W.weight : ℚ) ≠ 0 := by
+    exact_mod_cast (ne_of_gt (kernelWeightDenominator_pos W.weight))
+  have hcast :
+      (integerizedKernelWeight W.weight b : ℚ) ≠ 0 := by
+    rw [integerizedKernelWeight_cast]
+    exact mul_ne_zero hden hb
+  exact ⟨b, by exact_mod_cast hcast⟩
+
+/-- Clearing denominators preserves every irrational-row annihilation identity over ℚ. -/
+theorem integerizedKernelWeight_annihilates_rat
+    {D : PublishedPearsonParameters} (W : EliminatingWeights D)
+    (k : D.irrationalIndices) :
+    ∑ b : D.PsiB,
+      (integerizedKernelWeight W.weight b : ℚ) *
+        (b.1 : ℚ) ^ (2 * k.1 + 3) = 0 := by
+  calc
+    ∑ b : D.PsiB,
+        (integerizedKernelWeight W.weight b : ℚ) *
+          (b.1 : ℚ) ^ (2 * k.1 + 3)
+      = ∑ b : D.PsiB,
+          (kernelWeightDenominator W.weight : ℚ) *
+            (W.weight b * (b.1 : ℚ) ^ (2 * k.1 + 3)) := by
+              apply Finset.sum_congr rfl
+              intro b hb
+              rw [integerizedKernelWeight_cast]
+              ring
+    _ = (kernelWeightDenominator W.weight : ℚ) *
+          ∑ b : D.PsiB, W.weight b * (b.1 : ℚ) ^ (2 * k.1 + 3) := by
+            rw [Finset.mul_sum]
+    _ = 0 := by rw [W.annihilates_irrational_indices k]; simp
+
+/-- The integerized weights also annihilate each irrational row over ℤ. -/
+theorem integerizedKernelWeight_annihilates_int
+    {D : PublishedPearsonParameters} (W : EliminatingWeights D)
+    (k : D.irrationalIndices) :
+    ∑ b : D.PsiB,
+      integerizedKernelWeight W.weight b * (b.1 : ℤ) ^ (2 * k.1 + 3) = 0 := by
+  have hrat := integerizedKernelWeight_annihilates_rat W k
+  exact_mod_cast hrat
+
 /-- The finite-kernel bridge, now constructed internally by rank-nullity. -/
 structure EliminationWeightProvider (D : PublishedPearsonParameters) where
   weights_of_few_irrationals :
