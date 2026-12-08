@@ -152,7 +152,7 @@ def AdmissibleHankelSize
     (D : PublishedPearsonParameters) (m : ℕ) : Prop :=
   0 < m ∧ 2 * m ≤ (D.n + 1) * D.s - D.n * D.ZB.card
 
-/--
+/-
 The elimination vector is obtained from the finite rational power matrix.
 The source presents integer weights; multiplying the rational kernel vector
 by the product of its finitely many denominators gives those integer weights.
@@ -248,7 +248,9 @@ theorem integerizedKernelWeight_cast
           (((v b).num : ℚ) / ((v b).den : ℚ)) := by
       ring
     _ = (kernelWeightDenominator v : ℚ) * v b := by
-      rw [Rat.num_div_den]
+      exact congrArg
+        (fun q : ℚ => (kernelWeightDenominator v : ℚ) * q)
+        (Rat.num_div_den (v b))
 
 /-- The integerized functional is the rational-weight functional scaled by D(v). -/
 theorem pearsonFunctional_integerized_eq_commonDenominator
@@ -338,7 +340,8 @@ theorem pearson_normalizedDeterminant_integerization_invariant
   have hden : ((kernelWeightDenominator v : ℚ) : ℝ) ≠ 0 := by
     exact_mod_cast (ne_of_gt (kernelWeightDenominator_pos v))
   push_cast
-  field_simp [hden] <;> ring
+  rw [inv_pow]
+  field_simp [pow_ne_zero m hden] <;> ring
 
 /-- A rational integrality certificate transfers unchanged to integerized weights. -/
 theorem integerizedPearson_integrality_of_rat
