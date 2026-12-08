@@ -30,7 +30,7 @@ enclosures consumed by the V50 entire-polynomial Xi approximant.
 
 /-- The scaled unit-interval integrand after t=1+(T-1)u. -/
 def unitMomentIntegrand (T : ℝ) (k : ℕ) (u : ℝ) : ℂ :=
-  ((T-1 : ℝ) : ℂ) • momentDensity k (1+(T-1)*u)
+  (T-1 : ℝ) • momentDensity k (1+(T-1)*u)
 
 theorem THETA_MOMENT_UNIT_REPARAMETERIZATION
     (T : ℝ) (hT : 1≤T) (k : ℕ) :
@@ -58,7 +58,7 @@ theorem THETA_MOMENT_UNIT_REPARAMETERIZATION
     rw [intervalIntegral.integral_comp_add_right (f := momentDensity k) 1]
     simp [he]
   change (∫ u in (0 : ℝ)..1,
-      ((T-1 : ℝ):ℂ) • momentDensity k (1+(T-1)*u)) =
+      (T-1 : ℝ) • momentDensity k (1+(T-1)*u)) =
       (∫ t in (1 : ℝ)..T, momentDensity k t)
   simpa [c] using hscale.trans (hchange.trans hshift)
 
@@ -218,12 +218,11 @@ theorem THETA_MOMENT_CONTOUR_AND_HARDY_SIGNS_GIVE_COMPLETE_WINDOW
 end ThetaRectangleMomentPacket
 
 /-!
-The final rectangle-level assembly deliberately remains a simple
-conversion from the four independently checked edge packets. The
-geometric equalities in ThetaRectangleMomentPacket are source-level
-index coherence conditions; if a Lean elaboration rejects them because
-of proof irrelevance or dependent structure projections, retain the
-four edge-specific MomentPacket arguments instead of coercing unsafely.
+The rectangle assembly keeps each oriented side's analytic geometry,
+finite moment table, and node evaluations together. Each side may use
+its own truncation order, mesh size, moment error radii and disk radius;
+the four resulting contour errors are combined by the V48 rectangle
+sample receiver.
 -/
 
 end MasterPackage.WeilThetaMomentQuadratureV52
