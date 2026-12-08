@@ -1,0 +1,42 @@
+{
+  "classification": "STATIC_HEADER_GRAPH_UNCOMPILED",
+  "baseline_commit": "827dfc073c84ea9047cb899404cf7d2ecd328045",
+  "baseline_contracted_modules": 3221,
+  "series_root": "Zeta7Spine.SeriesIsolation.Closure_uncompiled",
+  "standard_root": "Zeta7Spine.SeriesIsolation.StandardAdapter_uncompiled",
+  "new_modules": {
+    "Zeta7Spine.SeriesIsolation.Value_uncompiled": [
+      "Mathlib.Analysis.PSeries",
+      "Mathlib.Tactic.NormNum"
+    ],
+    "Zeta7Spine.SeriesIsolation.Moment_uncompiled": [
+      "Zeta7Spine.CanonicalNormalization",
+      "Zeta7Spine.AffineMomentDeterminant"
+    ],
+    "Zeta7Spine.SeriesIsolation.Recovery_uncompiled": [
+      "Zeta7Spine.CofinalLogMargin",
+      "Zeta7Spine.RecoveryRateBudget",
+      "Zeta7Spine.PolynomialBridge",
+      "Zeta7Spine.SeriesIsolation.Moment_uncompiled",
+      "Zeta7Spine.SeriesIsolation.Value_uncompiled",
+      "Mathlib.Tactic.Ring"
+    ],
+    "Zeta7Spine.SeriesIsolation.Closure_uncompiled": [
+      "Zeta7Spine.SeriesIsolation.Recovery_uncompiled",
+      "Mathlib.Data.Nat.Factorization.Basic",
+      "Mathlib.Data.Nat.Choose.Basic",
+      "Mathlib.Data.Nat.Prime.Basic"
+    ],
+    "Zeta7Spine.SeriesIsolation.Identification_uncompiled": [
+      "Zeta7Spine.SeriesIsolation.Value_uncompiled",
+      "Mathlib.NumberTheory.LSeries.RiemannZeta",
+      "Lean.Elab.Tactic.NormCast",
+      "Mathlib.Tactic.NormNum"
+    ],
+    "Zeta7Spine.SeriesIsolation.StandardAdapter_uncompiled": [
+      "SelfContainedZeta7.StrongConditionalClosure",
+      "Zeta7Spine.SeriesIsolation.Closure_uncompiled",
+      "Zeta7Spine.SeriesIsolation.Identification_uncompiled"
+    ]
+  }
+}
