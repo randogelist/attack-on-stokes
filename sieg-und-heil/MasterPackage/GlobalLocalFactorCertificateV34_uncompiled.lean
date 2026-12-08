@@ -14,12 +14,12 @@ open FiniteLocalFactorCertificateV34
 # V34 global local-factor admissibility normal form — UNCOMPILED
 
 At each prime, strict positivity of the affine singular factor is exactly the
-existence of an avoiding residue.  Consequently global admissibility is
+existence of an avoiding residue. Consequently global admissibility is
 identical to prime-by-prime positivity of the literal Euler factors.
 
 Primitivity then reduces this infinite positivity condition to the finite set
-of primes at most the number of forms.  No infinite-product convergence is used
-in this file.  It imports neither V32 nor V33 and remains source-only pending an
+of primes at most the number of forms. No infinite-product convergence is used
+in this file. It imports neither V32 nor V33 and remains source-only pending an
 exact native audit.
 -/
 
@@ -90,8 +90,18 @@ theorem ELIGIBLE_IFF_ALL_LOCAL_FACTOR_POSITIVITY
     (S : FiniteAffineSystem) :
     S.Eligible ↔
       S.Nonempty ∧ S.PositiveSlopes ∧ AllLocalFactorPositivity S := by
-  rw [← ALL_PRIME_FACTOR_POSITIVITY_IFF_ALL_LOCAL_FACTOR_POSITIVITY]
-  exact ELIGIBLE_IFF_ALL_PRIME_FACTOR_POSITIVITY S
+  constructor
+  · intro hEligible
+    obtain ⟨hNonempty, hSlopes, hPrime⟩ :=
+      (ELIGIBLE_IFF_ALL_PRIME_FACTOR_POSITIVITY S).1 hEligible
+    exact ⟨hNonempty, hSlopes,
+      (ALL_PRIME_FACTOR_POSITIVITY_IFF_ALL_LOCAL_FACTOR_POSITIVITY S).1
+        hPrime⟩
+  · rintro ⟨hNonempty, hSlopes, hLocal⟩
+    apply (ELIGIBLE_IFF_ALL_PRIME_FACTOR_POSITIVITY S).2
+    exact ⟨hNonempty, hSlopes,
+      (ALL_PRIME_FACTOR_POSITIVITY_IFF_ALL_LOCAL_FACTOR_POSITIVITY S).2
+        hLocal⟩
 
 #print axioms MasterPackage.GlobalLocalFactorCertificateV34.ADMISSIBLE_IFF_ALL_PRIME_FACTOR_POSITIVITY
 #print axioms MasterPackage.GlobalLocalFactorCertificateV34.ALL_PRIME_FACTOR_POSITIVITY_IFF_ALL_LOCAL_FACTOR_POSITIVITY
