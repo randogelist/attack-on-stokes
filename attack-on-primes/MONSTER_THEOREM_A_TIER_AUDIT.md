@@ -78,10 +78,10 @@ Mathlib.Tactic
 
 No project research-provider module is imported into the concrete root.
 
-Static inspection of the concrete source found no `sorry`, `admit`, or
-`unsafe` declaration. The word `axiom` appears only in explanatory prose
-stating that the seed-cardinality theorem does not assume a root-count axiom.
-Static inspection is not a declaration-level axiom readout.
+Static inspection of the exact source found no `sorry`, `admit`, or `unsafe`
+declaration. The word `axiom` appears only in explanatory prose stating that
+the seed-cardinality theorem does not assume a root-count axiom. Static
+inspection is not a declaration-level axiom readout.
 
 ## 5. Direct work check
 
@@ -162,3 +162,25 @@ The theorem covers universal positive-degree polynomial conversion and the
 corresponding division-free single-input arithmetic-circuit model. It does not
 claim a lower bound for arbitrary integer algorithms, rational circuits,
 branching algorithms, a single selected seed, or modulus-specific search.
+
+## 9. Machine-readable evidence ledger
+
+The fail-closed record is:
+
+```text
+attack-on-primes/MONSTER_THEOREM_A_TIER_EVIDENCE.json
+```
+
+It freezes:
+
+- the concrete theorem identity and exact source revision;
+- the direct import and dependency spine;
+- Lean `4.33.0` and the local `NativeMathlib433` foundation;
+- the exact worker-1 request binding;
+- the distinction from the generic conditional receiver;
+- all native, axiom, certification, admission, and publication gates.
+
+Until matching native evidence is inserted, `FINISHED`, exit code, diagnostics,
+axiom readout, final certification, database admission, binary publication,
+and A-Tier promotion remain false or `UNKNOWN`. Missing or stale observation
+cannot be interpreted as a pass.
