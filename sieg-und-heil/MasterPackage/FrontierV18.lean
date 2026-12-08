@@ -20,14 +20,16 @@ open NativeCayleyMinimalAX
 # Explicit-provider MASTER_PACKAGE frontier V18
 
 No sectorwise AHVR/canonical-GP equivalence remains as an assumption.  The
-frontier now exposes the concrete providers themselves.
+frontier now exposes the concrete providers themselves.  Since those providers
+contain actual task and endpoint data, this frontier is a `Type`-valued
+structure rather than a proof-only proposition.
 -/
 
 structure MASTER_FRONTIER_V18
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
     (D : GenuineHerglotzData)
-    (AX : MinimalAXInputs) : Prop where
+    (AX : MinimalAXInputs) where
   SECTORS :
     SixSectorObligationsMinimal U AX
   AHVR_GP_PROVIDERS :
@@ -69,7 +71,7 @@ theorem MASTER_FRONTIER_V18_CLOSES_V26
 abbrev NATIVE_CAYLEY_MASTER_FRONTIER_V18
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
-    (D : GenuineHerglotzData) : Prop :=
+    (D : GenuineHerglotzData) :=
   MASTER_FRONTIER_V18 U M D NATIVE_CAYLEY_MINIMAL_AX_INPUTS
 
 /-- Native-Cayley V18 frontier closes the current V26 capstone. -/
