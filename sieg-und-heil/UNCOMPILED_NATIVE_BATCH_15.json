@@ -1,0 +1,81 @@
+{
+  "schema": "sieg-uncompiled-native-batch-v15",
+  "branch": "main",
+  "frozen_source_commit": "068a5e17122f620623bcb7c0f87ed48eddee73a0",
+  "scope": "sieg-und-heil/MasterPackage/*_uncompiled.lean",
+  "exact_frozen_count": 342,
+  "count_derivation": {
+    "base_commit": "a4c6d90c4d00a3d1cf6e0ea765ca932306e9d71e",
+    "base_count": 340,
+    "added_in_scope": [
+      "MasterPackage/WeilThetaRationalPolynomialSampleGapV67_uncompiled.lean",
+      "MasterPackage/CurrentTopDownAuditWeilThetaV67_uncompiled.lean"
+    ],
+    "removed_in_scope": [],
+    "formula": "340 + 2 = 342"
+  },
+  "workflow_contract": {
+    "provider_repository": "randogelist/workflows-paradise",
+    "provider_commit": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false,
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "assistant_local_lean_lake_kernel": false,
+    "github_hosted_lean": false,
+    "netcup_lean": false,
+    "fallback": null,
+    "polling": false
+  },
+  "v67": {
+    "source": "MasterPackage/WeilThetaRationalPolynomialSampleGapV67_uncompiled.lean",
+    "source_blob": "c161bdc8ce0e412b5937e7e97992908bf3f9e801",
+    "audit": "MasterPackage/CurrentTopDownAuditWeilThetaV67_uncompiled.lean",
+    "audit_commit": "068a5e17122f620623bcb7c0f87ed48eddee73a0",
+    "classification": "PREPARED_UNCOMPILED",
+    "submission": "HELD_BEHIND_V61_TO_V66_DIAGNOSTIC_LADDER",
+    "concurrent_source_correction": {
+      "resolved": "The invalid rational coordinate cast was corrected to (j : ℚ) / (J : ℚ), and the generated exact edge-packet constructor was added.",
+      "verification": "STATIC_READ_ONLY_NOT_NATIVE_PASS"
+    },
+    "static_diagnostic_candidates": [
+      {
+        "candidate": "The imaginary-coordinate simplifier lists Complex.mul_re rather than Complex.mul_im.",
+        "status": "STATIC_CANDIDATE_NOT_COMPILER_DIAGNOSTIC",
+        "source_modified": false
+      }
+    ]
+  },
+  "affine_correlation_nonvanishing_request": {
+    "request_id": "uncompiled-affine-correlation-nonvanishing-874af8df-e02-r1-20261208",
+    "source_commit": "874af8df43918436b8654989f7cc81057b277bda",
+    "worker": "leaner-e-02",
+    "target": "+MasterPackage.CurrentTopDownAuditAffineCorrelationNonvanishing_uncompiled:leanArts",
+    "scheduler_commit": "c3081e3aec63663173315ad490de72e9a4a4a1cb",
+    "workflow_run": 47990693660,
+    "last_one_shot_observation": {
+      "workflow_state": "IN_PROGRESS",
+      "planner_validation_job": 147221969411,
+      "planner_validation_state": "IN_PROGRESS",
+      "compiler_job_observed": false,
+      "compiler_state": "UNKNOWN"
+    },
+    "result": "UNKNOWN"
+  },
+  "v34_stage1c": {
+    "upper": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+    "lower": "ACTIVE_GENERATION_TERMINAL_RESULT_UNKNOWN",
+    "aggregate": "HELD_UNTIL_LOWER_RELEASE_AND_FRESH_SOURCE_BINDING"
+  },
+  "evidence_boundary": {
+    "frozen_count_is_moving_branch_count": false,
+    "filename_presence_is_compilation_evidence": false,
+    "prepared_audit_is_native_work_pass": false,
+    "planner_validation_is_compiler_running": false,
+    "static_candidate_is_compiler_diagnostic": false,
+    "native_exit_zero_is_final_certification": false,
+    "native_work_pass_is_database_admission": false,
+    "native_work_pass_is_published_binary": false,
+    "a_tier_promotion": false,
+    "missing_or_stale_observation": "UNKNOWN"
+  }
+}
