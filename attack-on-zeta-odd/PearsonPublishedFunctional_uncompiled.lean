@@ -259,52 +259,25 @@ theorem pearsonFunctional_integerized_eq_commonDenominator
   have hweight (b : D.PsiB) :
       (integerizedKernelWeight v b : ℝ) =
         (kernelWeightDenominator v : ℝ) * (v b : ℝ) := by
-    exact_mod_cast integerizedKernelWeight_cast v b
-  unfold pearsonFunctional pearsonFunctionalRat
+    exact_mod_cast (integerizedKernelWeight_cast v b)
+  let F : D.PsiB → ℝ := fun b =>
+    ∑ j ∈ Finset.Icc 1 b.val, ∑' ν : ℕ,
+      Rn D ((ν : ℝ) + (j : ℝ) / (b.val : ℝ)) *
+        symmetrizedPolynomialValue D P ((ν : ℝ) + (j : ℝ) / (b.val : ℝ))
+  change (D.A0 : ℝ) * (∑ b : D.PsiB,
+      (integerizedKernelWeight v b : ℝ) * F b) =
+    (kernelWeightDenominator v : ℝ) *
+      ((D.A0 : ℝ) * (∑ b : D.PsiB, (v b : ℝ) * F b))
   calc
-    (D.A0 : ℝ) *
-        ∑ b : D.PsiB,
-          (integerizedKernelWeight v b : ℝ) *
-            ∑ j ∈ Finset.Icc 1 b.1,
-              ∑' ν : ℕ,
-                Rn D ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ)) *
-                  symmetrizedPolynomialValue D P
-                    ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ))
-      =
-      (D.A0 : ℝ) *
-        ∑ b : D.PsiB,
-          ((kernelWeightDenominator v : ℝ) * (v b : ℝ)) *
-            ∑ j ∈ Finset.Icc 1 b.1,
-              ∑' ν : ℕ,
-                Rn D ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ)) *
-                  symmetrizedPolynomialValue D P
-                    ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ)) := by
-        congr 2
-        apply Finset.sum_congr rfl
-        intro b hb
-        rw [hweight b]
-    _ =
-      (D.A0 : ℝ) *
-        ((kernelWeightDenominator v : ℝ) *
-          ∑ b : D.PsiB,
-            (v b : ℝ) *
-              ∑ j ∈ Finset.Icc 1 b.1,
-                ∑' ν : ℕ,
-                  Rn D ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ)) *
-                    symmetrizedPolynomialValue D P
-                      ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ))) := by
-        congr 2
-        rw [Finset.mul_sum]
-    _ = (kernelWeightDenominator v : ℝ) *
-          ((D.A0 : ℝ) *
-            ∑ b : D.PsiB,
-              (v b : ℝ) *
-                ∑ j ∈ Finset.Icc 1 b.1,
-                  ∑' ν : ℕ,
-                    Rn D ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ)) *
-                      symmetrizedPolynomialValue D P
-                        ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ))) := by
-          ring
+    _ = (D.A0 : ℝ) * (∑ b : D.PsiB,
+          (kernelWeightDenominator v : ℝ) * ((v b : ℝ) * F b)) := by
+      apply congrArg ((D.A0 : ℝ) * ·)
+      apply Finset.sum_congr rfl
+      intro b hb
+      rw [hweight b, mul_assoc]
+    _ = _ := by
+      rw [← Finset.mul_sum]
+      ring
 
 /-- Hankel matrix associated with rational elimination weights. -/
 noncomputable def pearsonHankelRat
@@ -365,8 +338,7 @@ theorem pearson_normalizedDeterminant_integerization_invariant
   have hden : ((kernelWeightDenominator v : ℚ) : ℝ) ≠ 0 := by
     exact_mod_cast (ne_of_gt (kernelWeightDenominator_pos v))
   push_cast
-  field_simp [hden]
-  ring
+  field_simp [hden] <;> ring
 
 /-- A rational integrality certificate transfers unchanged to integerized weights. -/
 theorem integerizedPearson_integrality_of_rat
