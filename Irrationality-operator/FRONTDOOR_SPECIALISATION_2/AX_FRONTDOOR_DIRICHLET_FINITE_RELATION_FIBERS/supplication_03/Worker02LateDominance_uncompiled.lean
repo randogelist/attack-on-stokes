@@ -83,7 +83,7 @@ theorem ax06_worker02_differenceTerm_norm {b : ℕ} {σ : ℝ}
     ‖ax06SubspineTerm g c d n‖ =
       |ax06SignedDigit c d n| / (NumberTheory.Frontdoor.denom b (n + 1) : ℝ) *
         ‖relationShift g (n + 1)‖ := by
-  simp only [ax06SubspineTerm, norm_mul, norm_div, Complex.norm_real,
+  simp only [ax06SubspineTerm, relationShift, norm_mul, norm_div, Complex.norm_real,
     Complex.norm_natCast, Real.norm_eq_abs]
 
 theorem ax06_worker02_differenceTerm_majorant {b : ℕ} {σ : ℝ}

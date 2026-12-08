@@ -1,0 +1,42 @@
+{
+  "schema": "fdsp2-ax06-worker02-support-v1",
+  "classification": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "verified_donors": {
+    "source_commit": "1db2bc377aaa26866c09f973a707c2662834ef35",
+    "scheduler_commit": "2f6d07e351bfd06aaa2bd84a43c673a3b865aec6",
+    "request_id": "fdsp2-ax06-support-1db2bc37-e02-r1",
+    "worker": "leaner-e-02",
+    "package": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.Worker02SupportWorkCheck_uncompiled:leanArts",
+    "run_id": 48152588223,
+    "job_id": 147784037416,
+    "attempt": 1,
+    "exit_code": 0,
+    "theorems": [
+      "ax06_worker02_sa01_workcheck",
+      "ax06_worker02_sa03_workcheck"
+    ],
+    "reported_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log_url": "https://github.com/randogelist/test/actions/runs/48152588223/job/147784037416"
+  },
+  "receiver_first_attempt": {
+    "source_commit": "6336a5f71d5c1b1ad7166f591e94b4afc724adc9",
+    "request_id": "fdsp2-ax06-receiver-6336a5f7-e02-r1",
+    "worker": "leaner-e-02",
+    "run_id": 48153321248,
+    "job_id": 147786056558,
+    "attempt": 1,
+    "exit_code": 1,
+    "diagnostic": "Worker02LateDominance_uncompiled.lean:85:37: unsolved definitional equality between explicit finite sum and relationShift",
+    "log_url": "https://github.com/randogelist/test/actions/runs/48153321248/job/147786056558"
+  },
+  "repair": "Add relationShift to simp-only unfold list in ax06_worker02_differenceTerm_norm. No theorem signature or bound changed.",
+  "repair_native_result": "UNKNOWN",
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false
+}
