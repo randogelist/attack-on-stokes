@@ -119,7 +119,8 @@ theorem maxProperFactor_eq_one_iff_prime {n : ℕ} (hn : 1 < n) :
     have hp : n.minFac.Prime := Nat.minFac_prime (by omega)
     simpa [hprod] using hp
   · intro hp
-    simp [maxProperFactor, hp.minFac_eq, hp.ne_zero]
+    rw [maxProperFactor, hp.minFac_eq]
+    exact Nat.div_self hp.pos
 
 /-- The greatest prime divisor is a member of the prime support. -/
 theorem maxPrimeFactor_mem {n : ℕ} (hn : 1 < n) :
@@ -202,10 +203,10 @@ theorem extremal_prime_coatoms {n : ℕ} (hn : 1 < n) :
 /-- For a prime, both prime-support endpoints coincide with the integer. -/
 theorem maxPrimeFactor_eq_self_of_prime {p : ℕ} (hp : p.Prime) :
     maxPrimeFactor p = p := by
-  classical
-  have hne : p.primeFactors.Nonempty := Nat.nonempty_primeFactors.mpr hp.one_lt
-  rw [maxPrimeFactor, dif_pos hne, hp.primeFactors]
-  simp
+  apply le_antisymm
+  · exact Nat.le_of_dvd hp.pos (maxPrimeFactor_dvd hp.one_lt)
+  · apply primeFactor_le_maxPrimeFactor hp.one_lt
+    exact hp.mem_primeFactors (dvd_refl p) hp.ne_one
 
 /-- The four-corner structural package. -/
 structure FactorCorners (n : ℕ) where
