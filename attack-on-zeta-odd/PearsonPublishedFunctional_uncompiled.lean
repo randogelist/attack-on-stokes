@@ -135,6 +135,13 @@ noncomputable def pearsonFunctional
               symmetrizedPolynomialValue D P
                 ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ))
 
+/-- The Hankel matrix associated with the actual Pearson functional. -/
+noncomputable def pearsonHankel
+    (D : PublishedPearsonParameters) (w : D.PsiB → ℤ) (m : ℕ) :
+    Matrix (Fin m) (Fin m) ℝ :=
+  fun i j =>
+    pearsonFunctional D w (Polynomial.X ^ (i.val + j.val))
+
 /-- The actual determinant Delta_{n,m}=det(L_n(t^(i+j))). -/
 noncomputable def pearsonDeterminant
     (D : PublishedPearsonParameters) (w : D.PsiB → ℤ) (m : ℕ) : ℝ :=
