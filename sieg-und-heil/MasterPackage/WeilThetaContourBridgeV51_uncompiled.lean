@@ -255,7 +255,7 @@ theorem THETA_POLYNOMIAL_CONTOUR_AND_HARDY_SIGNS_GIVE_COMPLETE_WINDOW
   let C := P.toRectangularCountCertificate (M+1) hCover hh hv hCount v η hRound
   have hUpper : C.upper < (S.count : ℝ)+1 := by
     dsimp [C,RectangularCountCertificate.upper]
-    exact hGap
+    linarith
   have hU := C.BOUNDED_ZERO_COUNT_UPPER hS
   have hsumlower :
       (S.count : ℝ) ≤
