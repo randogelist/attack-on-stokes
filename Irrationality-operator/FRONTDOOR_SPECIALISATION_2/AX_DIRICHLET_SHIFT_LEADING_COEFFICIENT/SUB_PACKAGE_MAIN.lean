@@ -1,4 +1,5 @@
 import FRONTDOOR_SPECIALISATION_2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT.«main-endpoints».Endpoint_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT.«main-endpoints».Construction_uncompiled
 
-/-! Public subpackage entry point. The local main endpoint retains its exact
-statement and proof/input status. Prepared source; native verification pending. -/
+/-! AX03 public subpackage entry point. The original endpoint and its initial
+proof candidate are both exposed. Source preparation only; no native pass. -/
