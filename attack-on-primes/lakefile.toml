@@ -118,6 +118,12 @@ name = "FactorExtremaRank"
 name = "FactorExtremaRankWorkCheck"
 
 [[lean_lib]]
+name = "FactorExtremaRankTwo"
+
+[[lean_lib]]
+name = "FactorExtremaRankTwoWorkCheck"
+
+[[lean_lib]]
 name = "FactorExtremaStripping"
 
 [[lean_lib]]
