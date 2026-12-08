@@ -616,3 +616,29 @@ number-theoretic conjecture.
 
 Status: source prepared; uncompiled. No new global Lean axiom declaration,
 no unconditional irrationality claim or evidence promotion.
+
+
+20. PEARSON HURWITZ DILATION — TRANS_65
+
+Module: PearsonPochhammerArithmetic_uncompiled.lean
+Namespace: ZetaOdd.PearsonPochhammer.DilationArithmetic
+
+Source-prepared endpoints:
+  hurwitz_dilation_cutoff
+  hurwitz_dilation_actual_riemannZeta
+  dilated_odd_pole_readout
+  source_progression_dilation_readout
+  source_scaled_dilation_readout
+  partial_fraction_arithmetic_of_rational_poles
+  ODD_ZETA_DILATION_RE_CONDITIONAL_CLOSURE
+
+The dilation formula and weighted readout are derived using finite
+reindexing, convergence, and the existing actual-zeta identification.
+The remaining local RE_PEARSON_RATIONAL_POLE_DATA requires exact rational
+pole arrays, source decay and scaled denominator bounds. No separate
+weighted readout assumption is needed. The source coefficient estimates,
+partial-fraction construction, sufficiently-large-n parameter selection,
+convergence and analytic determinant gates remain uninstantiated.
+
+Status: source prepared, uncompiled. No new global axiom declaration,
+native work pass or evidence promotion.
