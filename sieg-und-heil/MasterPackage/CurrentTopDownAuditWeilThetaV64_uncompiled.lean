@@ -1,0 +1,32 @@
+import MasterPackage.WeilThetaGaussianMajorantV64_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# Weil theta V64 isolated audit — UNCOMPILED
+
+This audit forces the positive-mode exponential estimate, the even integer-mode
+summation, the rational upper bound for the theta derivative majorant, and the
+resulting prefactor derivative constant.
+
+It is a diagnostic target only.  No theorem source is repaired here, and no
+native work-pass, final certification, database admission, binary publication,
+or A-Tier promotion is claimed.
+-/
+
+#check MasterPackage.WeilThetaGaussianMajorantV64.thetaPositiveDerivativeTerm_le
+#check MasterPackage.WeilThetaGaussianMajorantV64.thetaDerivativeIntegerTerm_even
+#check MasterPackage.WeilThetaGaussianMajorantV64.thetaDerivativeIntegerTerm_summable
+#check MasterPackage.WeilThetaGaussianMajorantV64.thetaDerivativeIntegerTsum_le_four
+#check MasterPackage.WeilThetaGaussianMajorantV64.thetaDerivativeMajorant_le_48
+#check MasterPackage.WeilThetaGaussianMajorantV64.thetaPrefactorDerivativeBound_le_26
+#check MasterPackage.WeilThetaGaussianMajorantV64.thetaPrefactorDerivativeRationalBound
+#check MasterPackage.WeilThetaGaussianMajorantV64.thetaPrefactorDerivative_le_rational
+
+#print axioms MasterPackage.WeilThetaGaussianMajorantV64.thetaPositiveDerivativeTerm_le
+#print axioms MasterPackage.WeilThetaGaussianMajorantV64.thetaDerivativeIntegerTerm_even
+#print axioms MasterPackage.WeilThetaGaussianMajorantV64.thetaDerivativeIntegerTerm_summable
+#print axioms MasterPackage.WeilThetaGaussianMajorantV64.thetaDerivativeIntegerTsum_le_four
+#print axioms MasterPackage.WeilThetaGaussianMajorantV64.thetaDerivativeMajorant_le_48
+#print axioms MasterPackage.WeilThetaGaussianMajorantV64.thetaPrefactorDerivativeBound_le_26
+#print axioms MasterPackage.WeilThetaGaussianMajorantV64.thetaPrefactorDerivative_le_rational
