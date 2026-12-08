@@ -1,4 +1,4 @@
-import MasterPackage.FiniteLocalFactorCertificateV34_uncompiled
+import MasterPackage.GlobalLocalFactorPositivityEquivalenceV34_uncompiled
 
 set_option autoImplicit false
 noncomputable section
@@ -13,56 +13,15 @@ open FiniteLocalFactorCertificateV34
 /-!
 # V34 global local-factor admissibility normal form — UNCOMPILED
 
-At each prime, strict positivity of the affine singular factor is exactly the
-existence of an avoiding residue. Consequently global admissibility is
-identical to prime-by-prime positivity of the literal Euler factors.
+The exact admissibility/global-factor equivalence now lives in the separate
+`GlobalLocalFactorPositivityEquivalenceV34_uncompiled` micro-rib.  This
+historical module retains only the finite primitive/small-factor reduction and
+the two eligibility assemblies, preserving the public namespace consumed by
+the Boolean readout and finite-correlation layers.
 
-Primitivity then reduces this infinite positivity condition to the finite set
-of primes at most the number of forms. No infinite-product convergence is used
-in this file. It imports neither V32 nor V33 and remains source-only pending an
-exact native audit.
+No infinite-product convergence is used here.  The module imports neither V32
+nor V33 and remains source-only pending an exact native audit.
 -/
-
-/-- Strict positivity at every prime Euler factor. -/
-def AllPrimeFactorPositivity (S : FiniteAffineSystem) : Prop :=
-  ∀ p : ℕ, p.Prime → 0 < S.singularFactor p
-
-/-- Strict positivity at every index; nonprime factors are definitionally one. -/
-def AllLocalFactorPositivity (S : FiniteAffineSystem) : Prop :=
-  ∀ p : ℕ, 0 < S.singularFactor p
-
-/-- Global admissibility is exactly prime-by-prime local-factor positivity. -/
-theorem ADMISSIBLE_IFF_ALL_PRIME_FACTOR_POSITIVITY
-    (S : FiniteAffineSystem) :
-    S.Admissible ↔ AllPrimeFactorPositivity S := by
-  constructor
-  · intro hAdm p hp
-    apply (singularFactor_pos_iff_localRootCount_lt S p hp).2
-    exact (localRootCount_lt_iff_exists_avoiding_residue S p).2
-      (hAdm p hp)
-  · intro hPos p hp
-    apply (localRootCount_lt_iff_exists_avoiding_residue S p).1
-    exact (singularFactor_pos_iff_localRootCount_lt S p hp).1
-      (hPos p hp)
-
-/-- Prime-only positivity and positivity of the full totalized factor sequence coincide. -/
-theorem ALL_PRIME_FACTOR_POSITIVITY_IFF_ALL_LOCAL_FACTOR_POSITIVITY
-    (S : FiniteAffineSystem) :
-    AllPrimeFactorPositivity S ↔ AllLocalFactorPositivity S := by
-  constructor
-  · intro h p
-    by_cases hp : p.Prime
-    · exact h p hp
-    · simp [FiniteAffineSystem.singularFactor, hp]
-  · intro h p _hp
-    exact h p
-
-/-- Global admissibility is also positivity of every literal local factor. -/
-theorem ADMISSIBLE_IFF_ALL_LOCAL_FACTOR_POSITIVITY
-    (S : FiniteAffineSystem) :
-    S.Admissible ↔ AllLocalFactorPositivity S :=
-  (ADMISSIBLE_IFF_ALL_PRIME_FACTOR_POSITIVITY S).trans
-    (ALL_PRIME_FACTOR_POSITIVITY_IFF_ALL_LOCAL_FACTOR_POSITIVITY S)
 
 /-- Primitivity reduces global factor positivity to finitely many prime checks. -/
 theorem ALL_PRIME_FACTOR_POSITIVITY_IFF_PRIMITIVE_AND_SMALL_FACTORS
@@ -103,9 +62,6 @@ theorem ELIGIBLE_IFF_ALL_LOCAL_FACTOR_POSITIVITY
       (ALL_PRIME_FACTOR_POSITIVITY_IFF_ALL_LOCAL_FACTOR_POSITIVITY S).2
         hLocal⟩
 
-#print axioms MasterPackage.GlobalLocalFactorCertificateV34.ADMISSIBLE_IFF_ALL_PRIME_FACTOR_POSITIVITY
-#print axioms MasterPackage.GlobalLocalFactorCertificateV34.ALL_PRIME_FACTOR_POSITIVITY_IFF_ALL_LOCAL_FACTOR_POSITIVITY
-#print axioms MasterPackage.GlobalLocalFactorCertificateV34.ADMISSIBLE_IFF_ALL_LOCAL_FACTOR_POSITIVITY
 #print axioms MasterPackage.GlobalLocalFactorCertificateV34.ALL_PRIME_FACTOR_POSITIVITY_IFF_PRIMITIVE_AND_SMALL_FACTORS
 #print axioms MasterPackage.GlobalLocalFactorCertificateV34.ELIGIBLE_IFF_ALL_PRIME_FACTOR_POSITIVITY
 #print axioms MasterPackage.GlobalLocalFactorCertificateV34.ELIGIBLE_IFF_ALL_LOCAL_FACTOR_POSITIVITY
