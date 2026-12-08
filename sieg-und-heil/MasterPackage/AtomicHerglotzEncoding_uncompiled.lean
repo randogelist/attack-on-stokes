@@ -118,8 +118,11 @@ theorem ENCODED_MASS_CONVERGENCE_IFF
     have hcancel (x : ℝ) :
         massWeight m * logistic x / massWeight m = logistic x := by
       field_simp [(massWeight_pos m).ne']
-    apply (LOGISTIC_CONVERGENCE_IFF (fun r => a r m) (b m)).mp
-    simpa only [encodedMass, hcancel] using hdiv
+    have hlog : Tendsto (fun r => logistic (a r m)) atTop
+        (𝓝 (logistic (b m))) := by
+      exact hdiv.congr' (Eventually.of_forall (fun r => by
+        simpa [encodedMass] using hcancel (a r m)))
+    exact (LOGISTIC_CONVERGENCE_IFF (fun r => a r m) (b m)).mp hlog
   · intro h
     have h' := (LOGISTIC_CONVERGENCE_IFF (fun r => a r m) (b m)).mpr h
     exact tendsto_const_nhds.mul h'
