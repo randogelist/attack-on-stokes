@@ -53,3 +53,21 @@ name = "ZetaSevenPolynomialContraction"
 # Opt-in independent edges and dependency-ordered zeta-seven bridges.
 [[lean_lib]]
 name = "Zeta7Spine"
+
+
+# Opt-in odd-zeta conditional SOLOBOLO/Pearson research spine.
+# All of these sources are explicitly marked _uncompiled and excluded from defaultTargets.
+[[lean_lib]]
+name = "OddZetaSOLOBOLOAX_uncompiled"
+
+[[lean_lib]]
+name = "PearsonWindowArithmetic_uncompiled"
+
+[[lean_lib]]
+name = "OddZetaIrrationalitySpine_uncompiled"
+
+[[lean_lib]]
+name = "PearsonPublishedFunctional_uncompiled"
+
+[[lean_lib]]
+name = "OddZetaResearchInputs_uncompiled"
