@@ -10,6 +10,7 @@ open SectorIdentity
 open SectorIdentityMinimal
 open GPTraceMomentRib
 open MomentBKQRRib
+open CanonicalGPHVRRib
 open AffineCorrelationSectorGPRib
 open ZeroLineSectorGPRib
 open OnePointSectorGPRib
@@ -45,8 +46,8 @@ theorem ExplicitAHVRGPProviders.toPointwise
     ∀ sector : MasterSector,
       AHVRSectorStatementMinimal U AX sector ↔
         GPTraceMomentAt
-          (GPTraceMomentRib.gpTraceDataOfHausdorff
-            (OnePointSectorGPRib.hausdorffWithAllSectorTraces
+          (gpTraceDataOfHausdorff
+            (hausdorffWithAllSectorTraces
               AX.AX_CAYLEY_STRUCTURAL U
               P.ZERO_LINE_PRESENTATION
               P.ONE_POINT_REALIZATION.presentation
