@@ -1,4 +1,4 @@
-import FactorExtremaMonsterSemantics
+import FactorExtremaMonsterWellFounded
 
 /-!
 # Direct concrete factor-extrema Monster theorem
@@ -13,10 +13,10 @@ The concrete contract is:
    residual-divisor path;
 2. greatest-prime peeling removes `maxPrimeFactor n` with the dual identities
    and complete greatest-prime-first path;
-3. multiplicative bounded variation means the two explicit ordered peeling
-   paths, every residual dividing `n`, exactly `Ω n` multiplicative steps, an
-   exact equation at every step, and terminal residual `1`, together with the
-   tropical atom/coatom product laws;
+3. multiplicative bounded variation means two explicit ordered peeling paths,
+   every residual dividing `n`, exactly `Ω n` multiplicative steps, terminal
+   residual `1`, strict decrease and exact `Ω` decrease at every transition,
+   together with the tropical atom/coatom product laws;
 4. the arithmetic-geometric spectral gate is the concrete Mellin/Gibbs/
    moment-entropy bridge;
 5. explicit collapse is read from the coordinate map
@@ -67,12 +67,14 @@ def GreatestPrimePeelStatement (n : ℕ) : Prop :=
 /-- Concrete discrete multiplicative bounded-variation contract.
 
 The witness carries both complete residual-divisor paths, their order, their
-common prime-factor multiset, exact transition equations, terminal residuals,
-and the exact variation identity `variation = Ω n`. -/
+common prime-factor multiset, exact transition equations, positivity, strict
+descent, exact rank descent, terminal residuals, and the exact variation
+identity `variation = Ω n`. -/
 def MultiplicativeBVDescentStatement (n : ℕ) : Prop :=
   PrimeSupport.TropicalPrimeSupportLaws ∧
   CoatomLaws.TropicalCoatomLaws ∧
-  (∀ hn : 1 < n, Nonempty (MultiplicativeBVDescentWitness n))
+  (∀ hn : 1 < n,
+    Nonempty (WellFoundedMultiplicativeBVDescentWitness n))
 
 /-- Concrete arithmetic-geometric spectral contract. -/
 def ArithmeticGeometrySpectralStatement (n : ℕ) : Prop :=
@@ -114,14 +116,14 @@ theorem GREATEST_PRIME_PEEL_GATE_PROOF (n : ℕ) :
     Rank.omega_leastPrimeCoatom hn, ?_⟩
   exact ⟨greatestPeelPath hn, rfl⟩
 
-/-- Tropical multiplication laws plus the two exact finite-variation peeling
+/-- Tropical multiplication laws plus the two strict finite-variation peeling
 paths close the concrete multiplicative bounded-descent gate. -/
 theorem MULTIPLICATIVE_BV_DESCENT_GATE_PROOF (n : ℕ) :
     MultiplicativeBVDescentStatement n := by
   refine ⟨PrimeSupport.TROPICAL_PRIME_SUPPORT_LAWS,
     CoatomLaws.TROPICAL_COATOM_LAWS, ?_⟩
   intro hn
-  exact ⟨multiplicativeBVDescentWitness hn⟩
+  exact ⟨wellFoundedMultiplicativeBVDescentWitness hn⟩
 
 /-- Mellin, Gibbs, centered-moment, variance, and entropy reflection close the
 concrete arithmetic-geometric spectral gate. -/
