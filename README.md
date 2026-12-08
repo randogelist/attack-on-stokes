@@ -38,20 +38,24 @@ Start with:
 10. [Strong Measureman fixed-law roots](A_TIER/EXTENDED_IDENTITY_ROOTS_V8.json)
 11. [Dimension/domain all-cell assembly roots](A_TIER/EXTENDED_IDENTITY_ROOTS_V9.json)
 12. [Universal factor-extrema roots](A_TIER/EXTENDED_IDENTITY_ROOTS_V10.json)
-13. [Grand-RH and PLSI atlas](A_TIER/GRAND_RH_PLSI_IDENTITIES.md)
-14. [NSE, QFB, and computability atlas](A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md)
-15. [NSE smallness and decomposition atlas](A_TIER/NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md)
-16. [Strong Measureman fixed-law atlas](A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md)
-17. [Dimension/domain assembly atlas](A_TIER/DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md)
-18. [GGH density and Ehrenfest atlas](A_TIER/GGH_DENSITY_EHRENFEST_IDENTITIES.md)
-19. [Arithmetic and certificate atlas](A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md)
-20. [Analytic minFac GP atlas](A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md)
-21. [Factor-extrema and divisor-duality atlas](A_TIER/FACTOR_EXTREMA_DUALITY_IDENTITIES.md)
-22. [Yang–Mills transfer atlas](A_TIER/YANG_MILLS_TRANSFER_IDENTITIES.md)
-23. [Audit-target manifest](A_TIER/GLOBAL_AUDIT_TARGETS.json)
-24. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
-25. [QUANTUM_EXCLUSION specification](docs/QUANTUM_EXCLUSION.md)
-26. [MMSM endpoint register](endpoints/MMSM_ENDPOINTS.md)
+13. [Priority Fourier geometry and finite-budget roots](A_TIER/EXTENDED_IDENTITY_ROOTS_V11.json)
+14. [QNSED and whole-space QFA closure roots](A_TIER/EXTENDED_IDENTITY_ROOTS_V12.json)
+15. [Grand-RH and PLSI atlas](A_TIER/GRAND_RH_PLSI_IDENTITIES.md)
+16. [NSE, QFB, and computability atlas](A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md)
+17. [NSE smallness and decomposition atlas](A_TIER/NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md)
+18. [Priority Fourier geometry atlas](A_TIER/PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md)
+19. [QNSED and physical QFA closure atlas](A_TIER/QNSED_QFA_CLOSURE_IDENTITIES.md)
+20. [Strong Measureman fixed-law atlas](A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md)
+21. [Dimension/domain assembly atlas](A_TIER/DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md)
+22. [GGH density and Ehrenfest atlas](A_TIER/GGH_DENSITY_EHRENFEST_IDENTITIES.md)
+23. [Arithmetic and certificate atlas](A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md)
+24. [Analytic minFac GP atlas](A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md)
+25. [Factor-extrema and divisor-duality atlas](A_TIER/FACTOR_EXTREMA_DUALITY_IDENTITIES.md)
+26. [Yang–Mills transfer atlas](A_TIER/YANG_MILLS_TRANSFER_IDENTITIES.md)
+27. [Audit-target manifest](A_TIER/GLOBAL_AUDIT_TARGETS.json)
+28. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
+29. [QUANTUM_EXCLUSION specification](docs/QUANTUM_EXCLUSION.md)
+30. [MMSM endpoint register](endpoints/MMSM_ENDPOINTS.md)
 
 ## Current MasterPackage dependency surface
 
@@ -182,6 +186,85 @@ control projected-horizon action in probability at arbitrarily late cutoffs.
 Consequently T³ Strong Measureman, R³ Strong Measureman, and their fixed-law
 cross-domain equivalence remain open.
 
+## Priority Fourier geometry and finite-budget continuation
+
+The priority layer now records exact all-dimensional Fourier-sector and phase
+identities together with the strongest current finite-budget continuation
+front.
+
+```text
+H1 coordinate-order sectors partition the squared H1 norm on R^d and T^d;
+unit Fourier phases preserve every complex-linear polarization power;
+odd phases preserve the real periodic subspace;
+3D helical powers and mixed helical cross spectra are phase-invariant;
+canonical Galerkin enstrophy is eventually bounded on every strictly
+preterminal compact interval;
+periodic action is finite exactly before, and infinite exactly at or after,
+the native maximal lifetime;
+finite squared Fourierman time budget supplies a late restart crossing the cap;
+matched subwindows consolidate into one same-velocity restart;
+uniform endpoint trace, physical time derivative, smooth pressure,
+and pointwise NSE hold across the former cap.
+```
+
+The Euclidean and periodic pointwise capstones continue the **same supplied
+physical velocity** past the cap. Their finite weighted time budget, front,
+resolvent, solenoidal, and matching interfaces remain explicit inputs. They do
+not prove finite budget for every possible front.
+
+## QNSED and physical QFA
+
+The whole-space physical QFA target has the exact nonzero-data normal form:
+
+```text
+all-data QFA
+↔ for every nonzero datum:
+   at least one Leray-Hopf path
+   + a smooth tail after every strict cutoff start
+   + energy equality for the original weak gradient
+   + unique future from the exact restart trace.
+```
+
+Current unconditional anchors include:
+
+```text
+a calibrated H1 restart before the physical cutoff on every supplied
+nonzero-data weak path;
+exact local H1 mild evolution from every H1 datum;
+for every finite horizon H, one positive H1 ball whose paths extend more
+than H past their own cutoffs;
+nonzero finite-horizon examples;
+strong L2 heat-trace approximation of every energy datum;
+nonlinear mild approximations on positive intervals;
+datum-only QFB localization around every later periodic slice and ball;
+boxwise QFB witnesses with exact parabolic scaling and probe identities;
+one common weakly convergent subsequence at all prescribed countable times.
+```
+
+The full target is reduced to two explicit analytical routes.
+
+```text
+native route:
+  nonzero-data weak existence
+  + all-positive-time tails for calibrated subcritical H1 restarts;
+
+periodic route:
+  box witnesses
+  + identification of weak limits with the prescribed original path
+  + nonlinear differential-term recovery
+  + exact original-gradient energy/dissipation recovery
+  + paired-future probe recovery.
+```
+
+A mixed pathwise receiver permits either route separately for each original path
+and strict tail start. Finite H1-window weak–strong comparison is the sharp
+native uniqueness frontier.
+
+The historical WSL receipt at exact source revision
+`37fdf3fe60a8f55f75f226c61307581a4bdb5058` covers only seven named local or
+finite-horizon declarations. It does not certify current main, the recovery and
+comparison structures, or the full physical QFA target.
+
 ## NSE smallness and 2D3C mechanisms
 
 The PDE register distinguishes:
@@ -231,8 +314,9 @@ The divisor Mellin polynomial satisfies
 D_n(-s) = exp(s log n) D_n(s),
 ```
 
-and the min-factor and max-proper kernels differ only by a separable positive
-gauge. Prime-support endpoints satisfy the tropical laws
+and its normalized Gibbs law is transported exactly from parameter `s` to
+`-s` by complementation. The min-factor and max-proper kernels differ only by a
+separable positive gauge. Prime-support endpoints satisfy the tropical laws
 
 ```text
 minFac(ab)=min(minFac a,minFac b);
@@ -299,9 +383,10 @@ EVIDENCE  operational source, work, certification, and publication state.
 ```
 
 An `iff` theorem does not prove either side. Replacing an opaque implication by
-finite truncations is a real dependency refinement, but truncation uniformity
-remains substantive analytical work. Historical or package-local AX inputs
-remain AX-backed after export.
+finite truncations or an explicit recovery structure is a real dependency
+refinement, but the uniformity, comparison, or recovery hypotheses remain
+substantive analytical work. Historical or package-local AX inputs remain
+AX-backed after export.
 
 ## Evidence and execution
 
