@@ -1,4 +1,4 @@
-import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.SUB_PACKAGE_MAIN
+import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.«main-endpoints».Endpoint_uncompiled
 
 /-! Prepared AX interface; all research inputs are explicit propositions.
 Native elaboration and proof verification have not been performed. -/
