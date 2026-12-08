@@ -236,9 +236,12 @@ audit:
   MasterPackage.CurrentTopDownAuditV34Stage2C2_uncompiled
 
 source commits:
-  module: c77f464f8fd395b148cfc9528d414ec66b9ffa89
+  module: b39b7129d95e55bb46433729c52169481c61483b
   audit:  ddf62888d1aacec8fa8861fa021ea9e85ba80fce
 ```
+
+The corrected module explicitly opens the affine-correlation and arithmetic-
+specialisation namespaces used by the original monolithic proof.
 
 Declarations:
 
@@ -247,10 +250,16 @@ NORMALIZED_AFFINE_CORRELATION_TO_DICKSON
 NORMALIZED_AFFINE_CORRELATION_TO_TPC
 ```
 
-Historical Stage 2C facade commit:
+The historical Stage 2C facade was introduced at:
 
 ```text
 e761cdfd1e6c842897c912994d801f04ce242b66
+```
+
+The corrected complete Stage 2 source boundary is:
+
+```text
+b39b7129d95e55bb46433729c52169481c61483b
 ```
 
 ## Intended native order
