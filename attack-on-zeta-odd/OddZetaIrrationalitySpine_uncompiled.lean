@@ -39,7 +39,7 @@ theorem finite_window_conditional_closure
       0 ≤ ∑ i : Fin n, ∑ j : Fin n,
         c i * c j * oddZetaMoment k (i.val + j.val)) := by
   constructor
-  · exact P.exists_irrational_coordinate
+  · exact exists_irrational_coordinate P
   · intro k n c
     exact pearson_gram_quadratic_nonnegative (Classical.choice (AX k)) n c
 
@@ -57,7 +57,7 @@ theorem cofinal_odd_zeta_irrationality
     ∀ N : ℕ, ∃ k : ℕ, N ≤ k ∧
       ∀ q : ℚ, oddZetaSequence k ≠ (q : ℝ) := by
   intro N
-  obtain ⟨i, hi⟩ := (P.at_start N).exists_irrational_coordinate
+  obtain ⟨i, hi⟩ := exists_irrational_coordinate (P.at_start N)
   refine ⟨N + i.val, Nat.le_add_right N i.val, ?_⟩
   simpa [oddZetaWindow, oddZetaSequence] using hi
 
