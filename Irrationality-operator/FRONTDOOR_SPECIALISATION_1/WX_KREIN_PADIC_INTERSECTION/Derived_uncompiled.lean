@@ -221,6 +221,17 @@ theorem WX_KREIN_PADIC_INTERSECTION.rank_lower_of_constructed
     _ ≤ ((h - p.val : ℕ) : ℝ) := hhalf
     _ ≤ (W2.dimension p h : ℝ) := hdimReal
 
+/-- Uniform version of the constructed-WX01 specialization. -/
+theorem WX_KREIN_PADIC_INTERSECTION.rank_lower_of_constructed_all
+    {P : PrimeFamily}
+    (W2 : WX_KREIN_PADIC_INTERSECTION P (WX01.constructed P))
+    (hDensity : ∀ p, W2.rowDensity p = (1 / 2 : ℝ))
+    (p : PrimeIndex P) :
+    ∃ h0 : ℕ, ∀ h, h0 ≤ h →
+      W2.kappa p * ((7*h : ℕ) : ℝ) ≤
+        (W2.dimension p h : ℝ) :=
+  WX_KREIN_PADIC_INTERSECTION.rank_lower_of_constructed W2 p (hDensity p)
+
 /-- The selected basis vectors inherit the source Beukers positivity because
 the residue intersection is a subspace of the source Krein-constraint space. -/
 theorem WX_KREIN_PADIC_INTERSECTION.basisRow_positive
