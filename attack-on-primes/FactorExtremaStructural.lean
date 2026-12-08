@@ -6,6 +6,7 @@ import FactorExtremaExponentBox
 import FactorExtremaGibbs
 import FactorExtremaLattice
 import FactorExtremaMellin
+import FactorExtremaMoments
 import FactorExtremaOrbit
 import FactorExtremaPrimeSupport
 import FactorExtremaRank
@@ -29,9 +30,10 @@ specialization:
 10. canonical ascending and descending prime stripping;
 11. exact divisor Mellin reflection and kernel gauge;
 12. measure-level Gibbs reflection under complementation;
-13. tropical min/max laws on prime support;
-14. scaled tropical max/min laws on prime coatoms;
-15. prime-power collapse of the two prime endpoints.
+13. centered-moment, variance, and entropy reflection;
+14. tropical min/max laws on prime support;
+15. scaled tropical max/min laws on prime coatoms;
+16. prime-power collapse of the two prime endpoints.
 
 No computational-compression or selected-number claim is introduced.
 -/
@@ -58,6 +60,7 @@ def StructuralFactorPackage (n : ℕ) : Prop :=
   Stripping.CanonicalStrippingPackage n ∧
   Mellin.MellinExtremaDuality n ∧
   Mellin.GibbsComplementDuality n ∧
+  Mellin.MomentEntropyDuality n ∧
   (n.minFac = maxPrimeFactor n ↔ IsPrimePow n)
 
 /-- Universal pointwise structural closure. -/
@@ -79,6 +82,7 @@ theorem STRUCTURAL_FACTOR_EXTREMA {n : ℕ} (hn : 1 < n) :
     Stripping.CANONICAL_STRIPPING_PACKAGE hn,
     Mellin.MELLIN_EXTREMA_DUALITY (by omega),
     Mellin.GIBBS_COMPLEMENT_DUALITY (by omega),
+    Mellin.MOMENT_ENTROPY_DUALITY (by omega),
     PrimeSupport.MINFAC_EQ_MAX_PRIME_FACTOR_IFF_PRIME_POWER hn⟩
 
 /-- Expanded four-corner arithmetic identities. -/
