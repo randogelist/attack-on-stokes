@@ -4,13 +4,16 @@
 # COPY<TAB>source-path-relative-to-repository<TAB>bundle-destination
 # EDIT<TAB>exact-module-or-*<TAB>find-text<TAB>replace-text
 #
+# ROOT paths point above the namespace directory; the resolver appends the
+# namespace path while translating dotted Lean module names to .lean paths.
 # EDIT directives are intentionally absent initially. Add only reviewed,
 # narrowly scoped replacements. Changes apply to copies, never repository originals.
 
 ENTRY	SelfContainedZeta7
+ENTRY	Zeta7Spine
 
 ROOT	SelfContainedZeta7	selfcontained zeta 7
-ROOT	Zeta7Spine	selfcontained zeta 7/Zeta7Spine
+ROOT	Zeta7Spine	selfcontained zeta 7
 ROOT	Mathlib	LeanCutout/NativeMathlib/MMSMFoundation
 ROOT	Aesop	LeanCutout/NativeMathlib/MMSMFoundation
 ROOT	Batteries	LeanCutout/NativeMathlib/MMSMFoundation
@@ -31,3 +34,8 @@ COPY	LeanCutout/NativeMathlib/Mathlib433/SOURCE_PINS.json	metadata/MATHLIB_SOURC
 COPY	selfcontained zeta 7/native-foundation/lean-toolchain	metadata/native-foundation-lean-toolchain
 COPY	selfcontained zeta 7/NATIVE_MIGRATION_AUDIT_uncompiled.md	metadata/NATIVE_MIGRATION_AUDIT_uncompiled.md
 COPY	selfcontained zeta 7/NATIVE_IMPORT_REGISTER_uncompiled.json	metadata/NATIVE_IMPORT_REGISTER_uncompiled.json
+COPY	native-kernel/zeta7-source-editor.tsv	metadata/zeta7-source-editor.tsv
+COPY	native-kernel/tools/zeta7_source_editor.c	metadata/zeta7_source_editor.c
+COPY	native-kernel/tools/run_zeta7_source_editor.ps1	metadata/run_zeta7_source_editor.ps1
+COPY	native-kernel/SOURCE_EDITOR_README.md	metadata/SOURCE_EDITOR_README.md
+COPY	native-kernel/C_LOCAL_BUILD.md	metadata/C_LOCAL_BUILD.md
