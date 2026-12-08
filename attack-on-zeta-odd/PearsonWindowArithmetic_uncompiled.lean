@@ -51,17 +51,17 @@ def evalMatrix {K : ℕ} (S : PearsonMatrixSequence K)
 def selectedSubmatrix {K : ℕ} (S : PearsonMatrixSequence K)
     (n : ℕ) (z : Fin K → ℝ) :
     Matrix (Fin (S.minorDim n)) (Fin (S.minorDim n)) ℝ :=
-  fun i j => S.evalMatrix n z (S.rows n i) (S.cols n j)
+  fun i j => evalMatrix S n z (S.rows n i) (S.cols n j)
 
 /-- The selected Pearson minor is its actual matrix determinant. -/
 def selectedMinor {K : ℕ} (S : PearsonMatrixSequence K)
     (n : ℕ) (z : Fin K → ℝ) : ℝ :=
-  (S.selectedSubmatrix n z).det
+  (selectedSubmatrix S n z).det
 
 /-- Positive rational normalization factor applied to the selected minor. -/
 def clearedMinorValue {K : ℕ} (S : PearsonMatrixSequence K)
     (D : ℕ → ℚ) (n : ℕ) (z : Fin K → ℝ) : ℝ :=
-  (D n : ℝ) * S.selectedMinor n z
+  (D n : ℝ) * selectedMinor S n z
 
 /--
 Finite-window Pearson provider.
@@ -106,7 +106,7 @@ theorem nonzero_admissible_minor_is_nonzero_integer
     {K : ℕ} {z : Fin K → ℝ}
     (P : PearsonWindowProvider K z)
     (hRat : AllRational z) :
-    ∃ n m, P.admissible n ∧
+    ∃ (n : ℕ) (m : ℤ), P.admissible n ∧
       clearedMinorValue P.pencil P.clearingFactor n z = (m : ℝ) ∧ m ≠ 0 := by
   obtain ⟨n, hn, hminor⟩ := P.nonzero_admissible_exists
   obtain ⟨m, hm⟩ := P.integer_normalization hRat n hn
@@ -153,11 +153,14 @@ theorem exists_irrational_coordinate
     (P : PearsonWindowProvider K z) :
     ∃ i, ∀ q : ℚ, z i ≠ (q : ℝ) := by
   classical
-  by_contra h
-  push_neg at h
-  apply P.joint_rationality_excluded
+  by_contra hExists
+  apply joint_rationality_excluded P
   intro i
-  obtain ⟨q, hq⟩ := h i
-  exact ⟨q, hq⟩
+  by_contra hRat
+  apply hExists
+  refine ⟨i, ?_⟩
+  intro q hEq
+  apply hRat
+  exact ⟨q, hEq⟩
 
 end ZetaOdd.Pearson
