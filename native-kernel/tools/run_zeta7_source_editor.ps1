@@ -17,7 +17,7 @@ if ([IO.Path]::IsPathRooted($OutputDirectory) -or
     throw 'OutputDirectory must be a safe repository-relative path.'
 }
 
-$source = Join-Path $repoRoot 'native-kernel/tools/zeta7_source_editor_uncompiled.c'
+$source = Join-Path $repoRoot 'native-kernel/tools/zeta7_source_editor.c'
 $map = Join-Path $repoRoot 'native-kernel/zeta7-source-editor.tsv'
 if (!(Test-Path -LiteralPath $source -PathType Leaf)) { throw "C source missing: $source" }
 if (!(Test-Path -LiteralPath $map -PathType Leaf)) { throw "Source map missing: $map" }
@@ -36,12 +36,10 @@ if (!$compiler) {
     throw 'No installed C11 compiler found. Open a configured Visual Studio Developer PowerShell, or add clang/gcc to PATH. No compiler will be installed automatically.'
 }
 
-$tempRoot = [IO.Path]::GetTempPath()
-$tempDir = Join-Path $tempRoot ("zeta7-source-editor-" + $PID)
+$tempDir = Join-Path ([IO.Path]::GetTempPath()) ("zeta7-source-editor-" + $PID)
 if (Test-Path -LiteralPath $tempDir) { throw "Temporary build directory already exists: $tempDir" }
 New-Item -ItemType Directory -Path $tempDir | Out-Null
 $exe = Join-Path $tempDir 'zeta7-source-editor.exe'
-$compileExit = 1
 
 try {
     if ($compiler.Name -like 'cl*') {
@@ -49,23 +47,22 @@ try {
         Push-Location $tempDir
         try {
             & $compiler.Source /nologo /std:c11 /O2 /W4 /D_CRT_SECURE_NO_WARNINGS "/Fo:$obj" "/Fe:$exe" $source
-            $compileExit = $LASTEXITCODE
+            if ($LASTEXITCODE -ne 0) { throw "MSVC compilation failed: $LASTEXITCODE" }
         }
         finally { Pop-Location }
     }
     else {
-        & $compiler.Source -std=c11 -O2 -Wall -Wextra -D_CRT_SECURE_NO_WARNINGS $source -o $exe
-        $compileExit = $LASTEXITCODE
+        & $compiler.Source -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -D_CRT_SECURE_NO_WARNINGS $source -o $exe
+        if ($LASTEXITCODE -ne 0) { throw "C11 compilation failed: $LASTEXITCODE" }
     }
 
-    if ($compileExit -ne 0 -or !(Test-Path -LiteralPath $exe -PathType Leaf)) {
-        throw "C source-editor build failed (exit $compileExit). The source remains marked _uncompiled."
+    if (!(Test-Path -LiteralPath $exe -PathType Leaf)) {
+        throw 'Compiler reported success but executable is missing.'
     }
 
     & $exe --repo $repoRoot --map 'native-kernel/zeta7-source-editor.tsv' --out $OutputDirectory
-    $runExit = $LASTEXITCODE
-    if ($runExit -ne 0) {
-        throw "Source closure harvesting failed (exit $runExit). Inspect unresolved-imports.tsv in the new output directory."
+    if ($LASTEXITCODE -ne 0) {
+        throw "Source closure harvesting failed (exit $LASTEXITCODE). Inspect unresolved-imports.tsv in the new output directory."
     }
 
     Write-Output 'ZETA7_SOURCE_CLOSURE_HARVEST_COMPLETE'
