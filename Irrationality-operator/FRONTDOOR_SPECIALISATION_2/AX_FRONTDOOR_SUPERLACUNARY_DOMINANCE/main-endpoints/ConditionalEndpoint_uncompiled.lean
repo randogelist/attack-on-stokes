@@ -23,8 +23,12 @@ theorem ax05_of_subaxioms
   · intro b σ hb hs ht N hN
     exact ax05_domination_of_subaxioms hWeight hDenom b σ hb hs ht N hN
   · intro b σ hb _hs _ht
-    simpa only [maximalDigitTerm, NumberTheory.Frontdoor.variableTerm] using
-      ax05_maximal_series_summable b hb σ
+    have hterm : maximalDigitTerm b σ =
+        NumberTheory.Frontdoor.variableTerm b (NumberTheory.Frontdoor.alphabet b σ) := by
+      funext n
+      rfl
+    rw [hterm]
+    exact ax05_maximal_series_summable b hb σ
   · intro b σ hb hs ht j
     simpa only [maximalDigitTerm, NumberTheory.Frontdoor.variableTail,
       NumberTheory.Frontdoor.variableTerm] using
