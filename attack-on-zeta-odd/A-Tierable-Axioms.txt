@@ -505,3 +505,29 @@ this common scalar and the published arithmetic determinant normalization
 must be included when instantiating RE_PEARSON_ARITHMETIC_INTEGRALITY.
 
 All source remains _uncompiled. No compile pass or evidence promotion claimed.
+
+
+16. PEARSON DETERMINANT NORMALIZATION TRANSPORT — INTERNAL THEOREM
+
+The RE-01/02/03 gates now use the rational-weight Pearson determinant
+Delta_rat(v,m) and the original source normalization N_rat(m).
+The common denominator D(v) of the finite rational kernel vector gives
+integer weights w_b = D(v)*v_b. Linearity scales each Hankel entry by D(v),
+so determinant homogeneity gives
+  Delta_int(w,m) = D(v)^m * Delta_rat(v,m).
+The exact transported normalization is
+  N_int(v,m) = N_rat(m) / D(v)^m,
+with
+  N_int(v,m)*Delta_int(w,m) = N_rat(m)*Delta_rat(v,m).
+
+Lean source theorems:
+  pearsonFunctional_integerized_eq_commonDenominator
+  pearsonHankel_integerized_eq_commonDenominator
+  pearsonDeterminant_integerized_eq_commonDenominator_pow
+  pearson_normalizedDeterminant_integerization_invariant
+  integerizedPearson_integrality_of_rat
+
+The RE gate assembler determinantGatesOfRE transports rational nonvanishing,
+integrality and analytic-smallness inputs to the integer-weight determinant
+used by the contradiction. The normalization transport itself is not a
+research axiom. Source remains _uncompiled; no execution or evidence promotion.
