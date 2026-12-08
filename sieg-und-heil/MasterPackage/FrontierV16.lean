@@ -22,14 +22,15 @@ open NativeCayleyMinimalAX
 
 Every arithmetic cutoff/correlation law is represented by an explicit GP trace.
 The active representation frontier now consists of zero-line, one-point, and
-the Euler-product multiplicability of eligible affine singular series.
+the Euler-product multiplicability of eligible affine singular series.  Its
+interpolating-series field is actual data, so the carrier lives in `Type`.
 -/
 
 structure MASTER_FRONTIER_V16
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
     (D : GenuineHerglotzData)
-    (AX : MinimalAXInputs) : Prop where
+    (AX : MinimalAXInputs) where
   SECTORS :
     SixSectorObligationsMinimal U AX
   AHVR_GP_TWO_SECTOR_AND_SINGULAR_SERIES :
@@ -62,7 +63,7 @@ theorem MASTER_FRONTIER_V16_CLOSES_V24
 abbrev NATIVE_CAYLEY_MASTER_FRONTIER_V16
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
-    (D : GenuineHerglotzData) : Prop :=
+    (D : GenuineHerglotzData) :=
   MASTER_FRONTIER_V16 U M D NATIVE_CAYLEY_MINIMAL_AX_INPUTS
 
 /-- Native-Cayley V16 frontier closes the current V24 capstone. -/
