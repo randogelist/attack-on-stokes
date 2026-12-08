@@ -96,7 +96,7 @@ series. The source proves this for every n-admissible polynomial because
 the symmetrized rational summand is O(t^(-2)).
 -/
 structure PearsonSeriesConvergence
-    (D : PublishedPearsonParameters) (w : ℕ → ℤ) where
+    (D : PublishedPearsonParameters) (w : D.PsiB → ℚ) where
   summable :
     ∀ P : Polynomial ℝ, D.NAdmissible P →
       ∀ b ∈ D.PsiB, ∀ j ∈ Finset.Icc 1 b,
@@ -107,20 +107,20 @@ structure PearsonSeriesConvergence
 
 /-- The weighted arithmetic-progression Pearson functional L_n(P). -/
 noncomputable def pearsonFunctional
-    (D : PublishedPearsonParameters) (w : ℕ → ℤ)
+    (D : PublishedPearsonParameters) (w : D.PsiB → ℚ)
     (P : Polynomial ℝ) : ℝ :=
   (D.A0 : ℝ) *
-    ∑ b in D.PsiB,
+    ∑ b : D.PsiB,
       (w b : ℝ) *
-        ∑ j in Finset.Icc 1 b,
+        ∑ j in Finset.Icc 1 b.1,
           ∑' ν : ℕ,
-            D.Rn ((ν : ℝ) + (j : ℝ) / (b : ℝ)) *
+            D.Rn ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ)) *
               D.symmetrizedPolynomialValue P
-                ((ν : ℝ) + (j : ℝ) / (b : ℝ))
+                ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ))
 
 /-- The Hankel matrix associated with the actual Pearson functional. -/
 noncomputable def pearsonHankel
-    (D : PublishedPearsonParameters) (w : ℕ → ℤ) (m : ℕ) :
+    (D : PublishedPearsonParameters) (w : D.PsiB → ℚ) (m : ℕ) :
     Matrix (Fin m) (Fin m) ℝ :=
   fun i j =>
     D.pearsonFunctional w (Polynomial.X ^ (i.val + j.val))
@@ -136,23 +136,71 @@ def AdmissibleHankelSize
   0 < m ∧ 2 * m ≤ (D.n + 1) * D.s - D.n * D.ZB.card
 
 /--
-The elimination weights annihilate all actually irrational odd-zeta indices
-up to s. Their existence under a cardinality inequality is the finite
-integer-kernel step of the published elimination argument.
+The elimination vector is obtained from the finite rational power matrix.
+The source presents integer weights; multiplying the rational kernel vector
+by the product of its finitely many denominators gives those integer weights.
+The Pearson arithmetic normalization absorbs this common scalar. The current
+functional uses the rational vector directly, with that scalar included in
+the later rational determinant normalization.
 -/
-structure EliminatingWeights (D : PublishedPearsonParameters) where
-  weight : ℕ → ℤ
-  nonzero : ∃ b ∈ D.PsiB, weight b ≠ 0
-  annihilates_irrational_indices :
-    ∀ k ∈ D.irrationalIndices,
-      ∑ b in D.PsiB,
-        (weight b : ℝ) * (b : ℝ) ^ (2 * k + 3) = 0
 
-/-- The source's linear-algebra elimination step, exposed as a construction obligation. -/
+/-- The finite rational power matrix: irrational indices by dilation indices. -/
+def pearsonPowerMatrix (D : PublishedPearsonParameters) :
+    Matrix D.irrationalIndices D.PsiB ℚ :=
+  fun k b => (b.1 : ℚ) ^ (2 * k.1 + 3)
+
+/-- Rank-nullity gives a nonzero rational vector annihilating every irrational row. -/
+theorem exists_nonzero_rational_power_kernel
+    (D : PublishedPearsonParameters)
+    (hcard : D.irrationalIndices.card < D.PsiB.card) :
+    ∃ v : D.PsiB → ℚ, v ≠ 0 ∧
+      ∀ k : D.irrationalIndices,
+        ∑ b : D.PsiB,
+          v b * (b.1 : ℚ) ^ (2 * k.1 + 3) = 0 := by
+  let A := pearsonPowerMatrix D
+  have hdim :
+      Module.finrank ℚ (D.irrationalIndices → ℚ) <
+        Module.finrank ℚ (D.PsiB → ℚ) := by
+    rw [Module.finrank_pi, Module.finrank_pi]
+    simpa using hcard
+  have hker : LinearMap.ker A.mulVecLin ≠ ⊥ :=
+    LinearMap.ker_ne_bot_of_finrank_lt hdim
+  obtain ⟨v, hv, hvne⟩ := (LinearMap.ker A.mulVecLin).ne_bot_iff.mp hker
+  refine ⟨v, hvne, ?_⟩
+  intro k
+  have hzero : A.mulVecLin v = 0 := LinearMap.mem_ker.mp hv
+  have hk := congrFun hzero k
+  simpa [A, pearsonPowerMatrix, Matrix.mulVec, dotProduct] using hk
+
+/-- Rational elimination weights on the finite dilation set. -/
+structure EliminatingWeights (D : PublishedPearsonParameters) where
+  weight : D.PsiB → ℚ
+  nonzero : ∃ b, weight b ≠ 0
+  annihilates_irrational_indices :
+    ∀ k : D.irrationalIndices,
+      ∑ b : D.PsiB,
+        weight b * (b.1 : ℚ) ^ (2 * k.1 + 3) = 0
+
+/-- The finite-kernel bridge, now constructed internally by rank-nullity. -/
 structure EliminationWeightProvider (D : PublishedPearsonParameters) where
   weights_of_few_irrationals :
     D.irrationalIndices.card < D.PsiB.card →
       Nonempty (EliminatingWeights D)
+
+/-- No research axiom is needed for the finite power-matrix kernel. -/
+def finiteKernelEliminationWeightProvider
+    (D : PublishedPearsonParameters) : EliminationWeightProvider D where
+  weights_of_few_irrationals := by
+    intro hcard
+    obtain ⟨v, hvne, hvan⟩ :=
+      exists_nonzero_rational_power_kernel D hcard
+    refine ⟨⟨v, ?_, hvan⟩⟩
+    by_contra h
+    have hzero : ∀ b, v b = 0 := by
+      intro b
+      by_contra hb
+      exact h ⟨b, hb⟩
+    exact hvne (funext hzero)
 
 /--
 Arithmetic and analytic determinant gates for the same published Pearson
