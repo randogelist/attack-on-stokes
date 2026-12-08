@@ -64,19 +64,16 @@ theorem raw_eq (F : Original.Zeta7MomentFamily) (k : Nat) :
     toPolynomial ((toNativeFamily F).raw k) =
       AffineMomentDeterminant.momentDeterminant (F.numerator k) (F.poles k) := by
   unfold MomentFamilyCore.raw
-  rw [native_pole_moment_determinant_eq, numerator_eq]
-  rfl
+  rw [native_pole_moment_determinant_eq, numerator_eq] <;> rfl
 
 theorem normalized_eq (F : Original.Zeta7MomentFamily) (k : Nat) :
     toPolynomial ((toNativeFamily F).normalized k) =
       Original.actualNormalizedMoment F k := by
-  rw [MomentFamilyCore.normalized, positiveNormalizeCore_eq, raw_eq]
-  rfl
+  rw [MomentFamilyCore.normalized, positiveNormalizeCore_eq, raw_eq] <;> rfl
 
 theorem denominator_eq (F : Original.Zeta7MomentFamily) (k : Nat) :
     (toNativeFamily F).denominator k = Original.actualFullPencilDenominator F k := by
-  rw [MomentFamilyCore.denominator, commonDenominator_eq, normalized_eq]
-  rfl
+  rw [MomentFamilyCore.denominator, commonDenominator_eq, normalized_eq] <;> rfl
 
 theorem cost_eq (F : Original.Zeta7MomentFamily) (k p : Nat) :
     Native.fullPencilCost (toNativeFamily F) k p = Original.actualFullPencilCost F k p := by
