@@ -1,0 +1,39 @@
+AX06 — INITIAL UNCOMPILED CONSTRUCTION
+Scope: FRONTDOOR_SPECIALISATION_2 / AX06 only.
+Provider pin retained: 286f544daf68c3dbb0aba5f3493f105d92157d78.
+Foundation: Lean 4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d.
+Status: proof-bearing source candidate, not natively elaborated.
+
+Public endpoint:
+  NumberTheory.FrontdoorSpecialisation2.ax06_native
+  (K : Type*) [Field K] [Algebra K ℂ] :
+    AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS K
+
+Existing AX03 output, AX04, AX05 are the only mathematical inputs.
+Countability enters only in AX07. The public AX06 proposition and
+previously exposed affine definitions retain their types.
+The two affine definitions move into supplication_01 to avoid a cycle.
+SUB_PACKAGE_MAIN and Interface compatibility remain unchanged.
+
+Five actual local proof modules follow the B-Tier index:
+  01 AffineDifference — finite-sum bound, signed term, actual tsum identity
+  02 FirstDigitTail — least differing digit, shifted tail and bound
+  03 LateDigitSeparation — cutoff and quantitative norm inequality
+  04 FinitePrefixFibers — parent PrefixDigits and prefixDigits_card
+  05 OptionScalarTransfer — constant coordinate, coefficient injection
+
+Direct project reuse:
+  AX03 / DirichletShiftLeadingCoefficient, relationShift, relationBound
+  AX04 / uniform_bound, summable
+  AX05 / domination, maximalSummable, tail
+  Frontdoor.DenominatorEdge / denom_cast_positive
+  Frontdoor.AlphabetEdge / weight_pos_of_cutoff
+  Frontdoor.CubicGrowthEdge / cubic_cutoff
+  Frontdoor.FiniteCoverEdge / PrefixDigits, prefixDigits_card, prefixCount
+
+Native elaboration is pending: tactics, exact generated Mathlib APIs,
+dependent finite-prefix coercions and filter arithmetic remain to check.
+No worker assigned. No local Lean/Lake/kernel execution, scheduler request,
+new global research axioms, placeholder proofs, evidence promotion or goal
+change. The central FDSP2 capstone has not been edited; other AX owners
+can consume ax06_native once their theorem providers are supplied.
