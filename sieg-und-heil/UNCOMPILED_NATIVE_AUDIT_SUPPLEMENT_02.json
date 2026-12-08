@@ -1,0 +1,29 @@
+{
+  "schema": "sieg-uncompiled-native-audit-supplement-v1",
+  "branch": "main",
+  "supersedes": {
+    "file": "sieg-und-heil/UNCOMPILED_NATIVE_AUDIT_SUPPLEMENT_01.json",
+    "field": "filename_census.status",
+    "old_value": "EXACT_CURRENT_COUNT_NOT_ESTABLISHED"
+  },
+  "filename_census": {
+    "status": "EXACT_FROZEN_COMMIT_COUNT_ESTABLISHED",
+    "scope": "sieg-und-heil/MasterPackage/*_uncompiled.lean",
+    "commit": "7eb5d6560cf4e74f95e93c65324c03904b6fb510",
+    "count": 232,
+    "inventory_file": "sieg-und-heil/UNCOMPILED_FILENAME_INVENTORY.json",
+    "inventory_base_commit": "7d5e587f59a12962dd829d9f2f68a393fa83c43e",
+    "inventory_base_count": 231,
+    "delta_file": "sieg-und-heil/UNCOMPILED_FILENAME_INVENTORY_SUPPLEMENT_01.json",
+    "delta_added": [
+      "MasterPackage/IndependentMovingWidthArithmetic_uncompiled.lean"
+    ],
+    "delta_removed": [],
+    "derivation": "143 baseline + 85 additions + 3 additions + 1 addition = 232"
+  },
+  "boundary": {
+    "frozen_commit_count_is_live_moving_branch_count": false,
+    "filename_presence_is_compilation_evidence": false,
+    "native_work_pass_is_final_certification": false
+  }
+}
