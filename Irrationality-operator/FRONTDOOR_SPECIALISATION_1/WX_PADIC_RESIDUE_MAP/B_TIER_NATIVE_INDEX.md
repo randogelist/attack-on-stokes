@@ -177,6 +177,7 @@ After the shared Core is separated from its umbrella import, the minimal direct 
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.Dimension.RankNullity
 ~~~
 
