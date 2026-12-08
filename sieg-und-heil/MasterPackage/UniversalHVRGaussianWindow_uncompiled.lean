@@ -19,8 +19,8 @@ open MasterPackage.UniversalHVRRealBoundaryLift
 This module constructs the previous GaussianWindowCertificate using
 the Gaussian integral and Fourier transform, finite-band Fubini, and
 two exponent-splitting tail estimates. All constants are chosen before
-the arithmetic cutoff. No arithmetic cancellation, RH, or project
-axiom is an input to the window construction.
+the arithmetic cutoff. The window construction does not consume any
+arithmetic cancellation, RH premise, or historical project axiom.
 
 Source-only candidate; native verification is outstanding.
 -/
@@ -87,17 +87,12 @@ theorem density_integrable (V v : ℝ) (hV : 0 < V) :
 theorem density_integral_one (V v : ℝ) (hV : 0 < V) :
     (∫ u : ℝ, density V v u) = 1 := by
   have hp := Real.pi_pos
-  have hden : 2 * V ≠ 0 := by positivity
+  have hden : 2 * V ≠ 0 := mul_ne_zero (by norm_num) hV.ne'
   have hsq : 0 < 2 * Real.pi * V := by positivity
-  unfold density
-  simp_rw [div_eq_mul_inv]
-  rw [integral_mul_const, bell_integral]
   have he : Real.pi / (1 / (2 * V)) = 2 * Real.pi * V := by
     field_simp [hden] <;> ring
-  -- Restore the division in the Gaussian integral argument.
-  change Real.sqrt (Real.pi / (1 / (2 * V))) *
-    (Real.sqrt (2 * Real.pi * V))⁻¹ = 1
-  rw [he, mul_inv_cancel₀ (Real.sqrt_pos.2 hsq).ne']
+  unfold density
+  rw [integral_div, bell_integral, he, div_self (Real.sqrt_pos.2 hsq).ne']
 
 theorem density_set_range (V v : ℝ) (hV : 0 < V) (S : Set ℝ) :
     0 ≤ (∫ u in S, density V v u) ∧ (∫ u in S, density V v u) ≤ 1 := by
@@ -131,10 +126,7 @@ theorem density_tail (V v d : ℝ) (hV : 0 < V) (hd : 0 ≤ d)
         nlinarith only [mul_nonneg hp.le hV.le]
       _ = _ := by rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)]; norm_num
   unfold density
-  simp_rw [div_eq_mul_inv]
-  rw [integral_mul_const]
-  change (∫ u in S, bell (1 / (2 * V)) v u) *
-    (Real.sqrt (2 * Real.pi * V))⁻¹ ≤ _
+  rw [integral_div, div_eq_mul_inv]
   calc
     _ ≤ Real.exp (-(d ^ 2 / (4 * V))) * Real.sqrt (4 * Real.pi * V) *
           (Real.sqrt (2 * Real.pi * V))⁻¹ :=
@@ -174,11 +166,11 @@ theorem timeBell_fourier_atom (V x : ℝ) (hV : 0 < V) :
   have hb : 0 < (((V / 2 : ℝ) : ℂ)).re := by
     simp only [Complex.ofReal_re]; linarith
   have ht := fourierIntegral_gaussian hb (x : ℂ)
+  have hhalf : (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) := by norm_num
   have hcast : ((Real.pi : ℂ) / ((V / 2 : ℝ) : ℂ)) ^
       (1 / 2 : ℂ) = (Real.sqrt (Real.pi / (V / 2)) : ℂ) := by
-    rw [Real.sqrt_eq_rpow, Complex.ofReal_cpow (by positivity)]
-    push_cast
-    norm_num
+    rw [hhalf, ← Complex.ofReal_div, ← Complex.ofReal_cpow (by positivity),
+      ← Real.sqrt_eq_rpow]
   have he : (-(x : ℂ) ^ 2 / (4 * ((V / 2 : ℝ) : ℂ))) =
       ((-(1 / (2 * V)) * x ^ 2 : ℝ) : ℂ) := by
     push_cast
@@ -195,16 +187,22 @@ theorem timeBell_fourier_atom (V x : ℝ) (hV : 0 < V) :
     simp only [sub_zero, Complex.ofReal_div, Complex.ofReal_mul,
       Complex.ofReal_neg, Complex.ofReal_pow, Complex.ofReal_ofNat,
       Complex.ofReal_exp]
-    congr 1 <;> try ring
-    rw [show Complex.I * ((x : ℂ) * (t : ℂ)) =
-      Complex.I * (x : ℂ) * (t : ℂ) by ring]
+    simp only [mul_assoc]
     ring
-  rw [hread, integral_const_mul, ht]
+  have hnormReal : (1 / (2 * Real.pi)) *
+      Real.sqrt (Real.pi / (V / 2)) =
+        (Real.sqrt (2 * Real.pi * V))⁻¹ := by
+    calc
+      _ = Real.sqrt (Real.pi / (V / 2)) / (2 * Real.pi) := by ring
+      _ = _ := fourier_normalization V hV
+  have hnormComplex : (1 / (2 * Real.pi : ℂ)) *
+      (Real.sqrt (Real.pi / (V / 2)) : ℂ) =
+        (Real.sqrt (2 * Real.pi * V) : ℂ)⁻¹ := by
+    exact_mod_cast hnormReal
+  rw [hread, integral_const_mul, ht, ← mul_assoc, hnormComplex]
   unfold density bell
-  simp only [sub_zero]
-  have hn := congrArg (fun y : ℝ => (y : ℂ)) (fourier_normalization V hV)
-  push_cast at hn ⊢
-  rw [← hn]
+  simp only [sub_zero, Complex.ofReal_div, Complex.ofReal_exp]
+  rw [div_eq_mul_inv]
   ring
 
 def band (a b : ℝ) : Set ℝ := Icc a b
@@ -455,10 +453,12 @@ theorem GAUSSIAN_WINDOW_SUPPLY_NATIVE : GaussianWindowSupply := by
   have hC2 : 2 ≤ C := by dsimp [C]; linarith
   have hCC₁ : C₁ ≤ C := by dsimp [C]; linarith
   have hCC₂ : C₂ ≤ C := by dsimp [C]; linarith
-  have hlog (m : ℕ) : 0 < Real.log (scale m) := by
-    apply Real.log_pos
+  have hscale2 (m : ℕ) : (2 : ℝ) ≤ scale m := by
     unfold scale
-    positivity
+    push_cast
+    linarith [Nat.cast_nonneg (α := ℝ) m]
+  have hlog (m : ℕ) : 0 < Real.log (scale m) :=
+    Real.log_pos ((by norm_num : (1 : ℝ) < 2).trans_le (hscale2 m))
   refine ⟨{
     eta := η
     eta_pos := hη
@@ -522,10 +522,8 @@ theorem GAUSSIAN_WINDOW_SUPPLY_NATIVE : GaussianWindowSupply := by
     have hx : 0 < x := scale_pos m
     have hL : 0 < L := hlog m
     have hV := variance_pos B η L hB hη hL
-    have hminL : Real.log 2 ≤ L := by
-      apply Real.log_le_log (by norm_num)
-      unfold x scale
-      positivity
+    have hminL : Real.log 2 ≤ L :=
+      Real.log_le_log (by norm_num) (hscale2 m)
     have hlog2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
     have hv : variance B η L = λ * L := by
       unfold variance λ
@@ -562,9 +560,12 @@ theorem GAUSSIAN_WINDOW_SUPPLY_NATIVE : GaussianWindowSupply := by
         · positivity
       _ = C₂ * x ^ (-B - 1) := by
         have hpow : x * x ^ (-B - 2) = x ^ (-B - 1) := by
-          rw [← Real.rpow_one x, ← Real.rpow_add hx]
-          congr 1
-          ring
+          calc
+            _ = x ^ (1 : ℝ) * x ^ (-B - 2) := by rw [Real.rpow_one]
+            _ = _ := by
+              rw [← Real.rpow_add hx]
+              congr 1
+              ring
         dsimp [C₂]
         calc
           _ = (Real.sqrt (Real.pi / (λ * Real.log 2 / 4)) / (2 * Real.pi)) *
