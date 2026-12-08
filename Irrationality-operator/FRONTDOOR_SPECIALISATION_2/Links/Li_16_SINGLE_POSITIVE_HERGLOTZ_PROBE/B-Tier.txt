@@ -1,0 +1,6 @@
+Li_16 | SINGLE_POSITIVE_HERGLOTZ_PROBE
+Package: Links
+Requires: Li_14, Li_15
+Statement: The positive absolute-error resolvent at i is quantitatively equivalent to the weighted loss.
+Derivation: ../MASTER_MERGE.md (Li_16)
+Status: B-Tier analytical derivation, no native verification.

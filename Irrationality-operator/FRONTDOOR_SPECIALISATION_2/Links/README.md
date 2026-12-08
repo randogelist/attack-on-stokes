@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_12`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_17`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -28,3 +28,17 @@ Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz repres
 - `KINGS_SPECTRAL_ARITHMETIC_DUALITY`: [strengthened derivation](../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md), Li_08–Li_12.
 
 The original theorem has a source-bound work receipt; it does not certify Links. Li_07 and Li_10 provide representation interfaces, not the unresolved AHVR sector identifications. Li_12 records equivalences/reformulations, not proofs of the Challenger conjectures. No new formal theorem, compiler submission, evidence promotion or project goal change is claimed.
+
+## King–Master merge: Li_13–Li_17
+
+[Exact positive-moment merge](MASTER_MERGE.md) · [prepared Master receiver](../../../sieg-und-heil/MasterPackage/KingsLinksMasterMerge_uncompiled.lean).
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_13](Li_13_BOUNDED_MASTER_READOUT/B-Tier.txt) | BOUNDED_MASTER_READOUT | Li_04, Li_08 |
+| [Li_14](Li_14_TRUE_MOMENT_TRANSPORT/B-Tier.txt) | TRUE_MOMENT_TRANSPORT | Li_06, Li_13 |
+| [Li_15](Li_15_MASTER_SECTOR_MERGE/B-Tier.txt) | MASTER_SECTOR_MERGE | Li_12, Li_14 |
+| [Li_16](Li_16_SINGLE_POSITIVE_HERGLOTZ_PROBE/B-Tier.txt) | SINGLE_POSITIVE_HERGLOTZ_PROBE | Li_14, Li_15 |
+| [Li_17](Li_17_KINGS_LINKS_MASTER_ASSEMBLY/B-Tier.txt) | KINGS_LINKS_MASTER_ASSEMBLY | Li_07, Li_09, Li_10, Li_15, Li_16 |
+
+The merge uses literal V39/V40 coordinates. It provides exact representation equivalences, not the truth of the Master law. The formal receiver and exact King instantiation are not native-verified.

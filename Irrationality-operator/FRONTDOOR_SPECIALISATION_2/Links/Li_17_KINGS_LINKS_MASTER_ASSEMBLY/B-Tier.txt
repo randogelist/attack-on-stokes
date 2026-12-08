@@ -1,0 +1,6 @@
+Li_17 | KINGS_LINKS_MASTER_ASSEMBLY
+Package: Links
+Requires: Li_07, Li_09, Li_10, Li_15, Li_16
+Statement: Common positive moment atlas, packed scalar equivalence and V39/V40 closure receiver. Master law itself remains open.
+Derivation: ../MASTER_MERGE.md (Li_17)
+Status: B-Tier analytical derivation, no native verification.

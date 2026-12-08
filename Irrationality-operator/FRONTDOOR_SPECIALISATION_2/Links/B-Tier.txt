@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_12. Historical KH nodes are preserved.
+Names: Li_01–Li_17. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -87,3 +87,34 @@ Li_12 CHALLENGER_SPECIALISATIONS
   Status: on-paper derivation; not native-verified.
 
 No Challenger proof or formal evidence is promoted.
+
+King–Master merge root: KINGS_LINKS_MASTER_EQUIVALENCE
+Li_13 BOUNDED_MASTER_READOUT
+  Requires: Li_04, Li_08
+  Identity: Invertible bounded real coordinate encoding and exact King-baseline normalized residue recovery.
+  Derivation: MASTER_MERGE.md (Li_13)
+  Status: on-paper derivation; not native-verified.
+
+Li_14 TRUE_MOMENT_TRANSPORT
+  Requires: Li_06, Li_13
+  Identity: Coordinate convergence iff weighted total variation iff true compact Hausdorff moment and Herglotz convergence.
+  Derivation: MASTER_MERGE.md (Li_14)
+  Status: on-paper derivation; not native-verified.
+
+Li_15 MASTER_SECTOR_MERGE
+  Requires: Li_12, Li_14
+  Identity: Transport the literal V39 six-sector and V40 packed four-sector convergence predicates without changing their targets.
+  Derivation: MASTER_MERGE.md (Li_15)
+  Status: on-paper derivation; not native-verified.
+
+Li_16 SINGLE_POSITIVE_HERGLOTZ_PROBE
+  Requires: Li_14, Li_15
+  Identity: The positive absolute-error resolvent at i is quantitatively equivalent to the weighted loss.
+  Derivation: MASTER_MERGE.md (Li_16)
+  Status: on-paper derivation; not native-verified.
+
+Li_17 KINGS_LINKS_MASTER_ASSEMBLY
+  Requires: Li_07, Li_09, Li_10, Li_15, Li_16
+  Identity: Common positive moment atlas, packed scalar equivalence and V39/V40 closure receiver. Master law itself remains open.
+  Derivation: MASTER_MERGE.md (Li_17)
+  Status: on-paper derivation; not native-verified.

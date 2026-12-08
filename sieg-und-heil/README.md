@@ -343,3 +343,7 @@ SiegUndHeilConditional.REGISTERED_AX_MASTER_PACKAGE_CONDITIONAL_FORMAL_CLOSURE
 ```
 
 This repair is source-only until an assigned native E-worker checks it.
+
+## Links — King-weighted Master merge
+
+[KINGS_LINKS_MASTER_EQUIVALENCE](../Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MASTER_MERGE.md) connects literal V39/V40 coordinates to a genuine compact moment carrier and a non-cancelling scalar error. [Generic weighted-loss receiver](MasterPackage/KingsLinksMasterMerge_uncompiled.lean) is prepared; no native verification or Challenger proof is claimed.

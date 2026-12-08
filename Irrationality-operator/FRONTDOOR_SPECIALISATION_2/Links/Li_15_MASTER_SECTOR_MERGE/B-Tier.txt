@@ -1,0 +1,6 @@
+Li_15 | MASTER_SECTOR_MERGE
+Package: Links
+Requires: Li_12, Li_14
+Statement: Transport the literal V39 six-sector and V40 packed four-sector convergence predicates without changing their targets.
+Derivation: ../MASTER_MERGE.md (Li_15)
+Status: B-Tier analytical derivation, no native verification.

@@ -238,3 +238,7 @@ MASTER_PACKAGE
 ```
 
 No named Challenger is an AX or WX input to this capstone.
+
+## Links — King-weighted Master merge
+
+[Li_13–Li_17](../Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MASTER_MERGE.md) is the King–Master companion. The [prepared receiver](../sieg-und-heil/MasterPackage/KingsLinksMasterMerge_uncompiled.lean) resides in the working Master package. Existing targets and evidence are preserved.

@@ -27,3 +27,7 @@ B-Tier indexed only. Reuses the KINGS donor at 3fac855b3e2f7ca139fc0705f389ef756
 ## Links — King representation and arithmetic identities
 
 [Links](Links/README.md) · [Li_01–Li_12](Links/B-Tier.txt). The separate companion package indexes the fourfold representation and spectral arithmetic duality previously recorded as KH01–KH12. The donor proofs and King target are preserved; no Challenger closure or native verification is claimed.
+
+## Links — King–Master merge
+
+[KINGS_LINKS_MASTER_EQUIVALENCE](Links/MASTER_MERGE.md) extends Links to Li_17, with a true positive compact moment carrier and a single non-cancelling error resolvent. Existing targets and evidence are retained.

@@ -30,6 +30,20 @@
       ],
       "source": "KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md",
       "source_commit": "3acf350d7eb1161aea25c3b70c36be3092e1f347"
+    },
+    {
+      "id": "KINGS_LINKS_MASTER_EQUIVALENCE",
+      "nodes": [
+        "Li_13",
+        "Li_14",
+        "Li_15",
+        "Li_16",
+        "Li_17"
+      ],
+      "source": "MASTER_MERGE.md",
+      "donor_source_commit": "2329e45373d6bd93722f5973b34852517619c9fd",
+      "formal_candidate": "../../../sieg-und-heil/MasterPackage/KingsLinksMasterMerge_uncompiled.lean",
+      "status": "B_TIER_ANALYTICAL_WITH_UNCOMPILED_RECEIVER"
     }
   ],
   "nodes": [
@@ -199,8 +213,81 @@
       "source": "../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md",
       "source_section": "KH12",
       "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_13",
+      "title": "BOUNDED_MASTER_READOUT",
+      "requires": [
+        "Li_04",
+        "Li_08"
+      ],
+      "statement": "Invertible bounded real coordinate encoding and exact King-baseline normalized residue recovery.",
+      "folder": "Li_13_BOUNDED_MASTER_READOUT",
+      "source": "MASTER_MERGE.md",
+      "source_section": "Li_13",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_14",
+      "title": "TRUE_MOMENT_TRANSPORT",
+      "requires": [
+        "Li_06",
+        "Li_13"
+      ],
+      "statement": "Coordinate convergence iff weighted total variation iff true compact Hausdorff moment and Herglotz convergence.",
+      "folder": "Li_14_TRUE_MOMENT_TRANSPORT",
+      "source": "MASTER_MERGE.md",
+      "source_section": "Li_14",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_15",
+      "title": "MASTER_SECTOR_MERGE",
+      "requires": [
+        "Li_12",
+        "Li_14"
+      ],
+      "statement": "Transport the literal V39 six-sector and V40 packed four-sector convergence predicates without changing their targets.",
+      "folder": "Li_15_MASTER_SECTOR_MERGE",
+      "source": "MASTER_MERGE.md",
+      "source_section": "Li_15",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_16",
+      "title": "SINGLE_POSITIVE_HERGLOTZ_PROBE",
+      "requires": [
+        "Li_14",
+        "Li_15"
+      ],
+      "statement": "The positive absolute-error resolvent at i is quantitatively equivalent to the weighted loss.",
+      "folder": "Li_16_SINGLE_POSITIVE_HERGLOTZ_PROBE",
+      "source": "MASTER_MERGE.md",
+      "source_section": "Li_16",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_17",
+      "title": "KINGS_LINKS_MASTER_ASSEMBLY",
+      "requires": [
+        "Li_07",
+        "Li_09",
+        "Li_10",
+        "Li_15",
+        "Li_16"
+      ],
+      "statement": "Common positive moment atlas, packed scalar equivalence and V39/V40 closure receiver. Master law itself remains open.",
+      "folder": "Li_17_KINGS_LINKS_MASTER_ASSEMBLY",
+      "source": "MASTER_MERGE.md",
+      "source_section": "Li_17",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
-  "final_certification": false
+  "final_certification": false,
+  "master_merge": {
+    "source": "MASTER_MERGE.md",
+    "donor": "MasterPackage.ProviderFreeSingleHerglotzV40",
+    "master_conjecture_proved": false
+  }
 }

@@ -1,0 +1,6 @@
+Li_14 | TRUE_MOMENT_TRANSPORT
+Package: Links
+Requires: Li_06, Li_13
+Statement: Coordinate convergence iff weighted total variation iff true compact Hausdorff moment and Herglotz convergence.
+Derivation: ../MASTER_MERGE.md (Li_14)
+Status: B-Tier analytical derivation, no native verification.

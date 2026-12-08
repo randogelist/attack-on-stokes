@@ -1,0 +1,6 @@
+Li_13 | BOUNDED_MASTER_READOUT
+Package: Links
+Requires: Li_04, Li_08
+Statement: Invertible bounded real coordinate encoding and exact King-baseline normalized residue recovery.
+Derivation: ../MASTER_MERGE.md (Li_13)
+Status: B-Tier analytical derivation, no native verification.

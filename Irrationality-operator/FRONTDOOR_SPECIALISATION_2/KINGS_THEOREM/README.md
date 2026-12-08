@@ -80,3 +80,7 @@ Additive successor: [KINGS_CARDINAL_SPECTRUM_THEOREM](../ROYAL_COURT_IDENTITIES/
 ## Links
 
 [Links](../Links/README.md) is the companion identity package, using the canonical names `Li_01`–`Li_12` for the previous KH01–KH12 derivation nodes. The original fourfold representation and spectral arithmetic duality files remain the proof sources. This extension does not alter KX01–KX07, the Royal Court identities, the King theorem, or its source-bound work receipt.
+
+## Links — King–Master merge
+
+[Li_13–Li_17](../Links/MASTER_MERGE.md) connect King positive weights to V39/V40 Master data. The original King theorem does not prove the retained Master convergence law.
