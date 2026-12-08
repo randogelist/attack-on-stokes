@@ -263,12 +263,19 @@ There are countably many finite lists of character-weight pairs, coefficient tup
 
 ## 5. Explicit proof obligations
 
-1. **WX_DIRICHLET_PRIME_SUPPORT_NONDEGENERACY** — common-modulus lifting, distinctness of induced primitive characters, Dirichlet primes in arithmetic progressions, and character orthogonality.
-2. **WX_DIRICHLET_SHIFT_FIRST_COEFFICIENT** — absolute Dirichlet-series expansion and first nonzero coefficient asymptotic.
-3. **WX_FRONTDOOR_DIRICHLET_TAIL_BOUND** — exact maximal-digit tail estimate with the FRONTDOOR one-index/Lean zero-index translation.
-4. **WX_FRONTDOOR_DIRICHLET_FINITE_FIBER** — uniform late-digit separation for each fixed coefficient vector and finite fibers.
-5. **WX_FRONTDOOR_DIRICHLET_COUNTABLE_EXCLUSION** — countability of K_Dir, the relation index set, and the exceptional union.
-6. **FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE** — final assembly and Hausdorff-measure preservation.
+The Lean endpoint reduces the universal theorem to two inputs:
+
+1. **WX_FRONTDOOR_DIRICHLET_L_SERIES_SUMMABILITY** — prove absolute convergence of the outer FRONTDOOR deformation series for every admissible code, primitive character, and odd weight.
+2. **WX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS** — for every nonzero finitely supported coefficient vector over the chosen countable field, prove that the zero fiber of its linear combination with the constant 1 and the deformed L-series is finite.
+
+The second input is to be derived from the following mathematical sublemmas:
+
+- **WX_DIRICHLET_PRIME_SUPPORT_NONDEGENERACY** — common-modulus lifting, distinctness of induced primitive characters, Dirichlet primes in arithmetic progressions, and character orthogonality.
+- **WX_DIRICHLET_SHIFT_FIRST_COEFFICIENT** — absolute Dirichlet-series expansion and first nonzero coefficient asymptotic.
+- **WX_FRONTDOOR_DIRICHLET_TAIL_BOUND** — exact maximal-digit tail estimate with the FRONTDOOR one-index/Lean zero-index translation.
+- **WX_FRONTDOOR_DIRICHLET_FINITE_FIBER** — uniform late-digit separation for each fixed coefficient vector, hence finite fibers.
+
+The countable-exclusion argument and final endpoint assembly are already stated and proved conditionally in Endpoint_uncompiled.lean. They are prepared source, not native-verified results.
 
 ## 6. Lean endpoint
 
