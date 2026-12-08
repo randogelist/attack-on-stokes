@@ -2,7 +2,7 @@
 
 **Target:** FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE  
 **Branch:** main  
-**Status:** B-Tier derivation; not Lean-compiled; prime-local spectral construction remains open.
+**Status:** B-Tier derivation; conditional Lean receiver prepared in the parent Irrationality-operator package; not Lean-compiled; prime-local spectral construction remains open.
 
 ## 0. Exact target
 
