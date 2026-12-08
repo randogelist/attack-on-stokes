@@ -1,0 +1,81 @@
+{
+  "schema": "port-base-native-work-batch-v1",
+  "branch": "main",
+  "source_commit": "2e2c47ca8a5f6513e39a99c86dcf9be5338c98d6",
+  "upstream_repository": "CoolRmal/odd-zeta-irrationality",
+  "upstream_commit": "4a9a71ccbd1d7ef229bf149e56f3f8d6c53416eb",
+  "upstream_lean_files": 92,
+  "upstream_lean_bytes": 1512769,
+  "source_blob_identity_mismatches": 0,
+  "new_lean_modules": 7,
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "foundation": "NativeMathlib433",
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "scheduler_repository": "randogelist/test",
+  "scheduler_commit": "e728238d7b2e49886fdd761486e8828445d77aa2",
+  "requests": [
+    {
+      "request_id": "port-base-odd-zeta-pnt-2e2c47ca-e01-r1-20261208",
+      "verified": true,
+      "repository": "randogelist/attack-on-stokes",
+      "commit": "2e2c47ca8a5f6513e39a99c86dcf9be5338c98d6",
+      "package": "port-base",
+      "target": "+PortBasePNT_uncompiled:leanArts",
+      "worker": "leaner-e-01",
+      "state": "SUBMITTED",
+      "compiler_result": "UNKNOWN"
+    },
+    {
+      "request_id": "port-base-odd-zeta-arithmetic-2e2c47ca-e02-r1-20261208",
+      "verified": true,
+      "repository": "randogelist/attack-on-stokes",
+      "commit": "2e2c47ca8a5f6513e39a99c86dcf9be5338c98d6",
+      "package": "port-base",
+      "target": "+PortBaseArithmetic_uncompiled:leanArts",
+      "worker": "leaner-e-02",
+      "state": "SUBMITTED",
+      "compiler_result": "UNKNOWN"
+    },
+    {
+      "request_id": "port-base-odd-zeta-analysis-2e2c47ca-e03-r1-20261208",
+      "verified": true,
+      "repository": "randogelist/attack-on-stokes",
+      "commit": "2e2c47ca8a5f6513e39a99c86dcf9be5338c98d6",
+      "package": "port-base",
+      "target": "+PortBaseAnalysis_uncompiled:leanArts",
+      "worker": "leaner-e-03",
+      "state": "SUBMITTED",
+      "compiler_result": "UNKNOWN"
+    },
+    {
+      "request_id": "port-base-odd-zeta-numerics-2e2c47ca-e04-r1-20261208",
+      "verified": true,
+      "repository": "randogelist/attack-on-stokes",
+      "commit": "2e2c47ca8a5f6513e39a99c86dcf9be5338c98d6",
+      "package": "port-base",
+      "target": "+PortBaseNumerics_uncompiled:leanArts",
+      "worker": "leaner-e-04",
+      "state": "SUBMITTED",
+      "compiler_result": "UNKNOWN"
+    }
+  ],
+  "held_targets": [
+    "OddZeta.Arith.DeltaGrowth",
+    "OddZeta.Analytic.Saddle2",
+    "OddZeta.Family.CertSmall",
+    "OddZeta.Family.CertLarge",
+    "OddZeta.Final.Family",
+    "Solution6r",
+    "PortBaseCofinal_uncompiled",
+    "PortBaseProjectAdapter_uncompiled"
+  ],
+  "evidence_boundary": {
+    "no_assistant_local_lean": true,
+    "no_polling": true,
+    "source_preparation_is_native_pass": false,
+    "native_pass_is_final_certification": false,
+    "new_research_assumptions_introduced": false,
+    "final_certification": "NOT_ESTABLISHED"
+  },
+  "decision": "First-wave targets isolate compatibility of four upstream dependency fronts. Do not treat source preservation or scheduler publication as proof verification. No downstream request before predecessor diagnostics have been reconciled."
+}
