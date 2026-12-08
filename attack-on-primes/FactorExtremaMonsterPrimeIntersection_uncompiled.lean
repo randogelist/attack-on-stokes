@@ -10,9 +10,9 @@ structure.  Their nontrivial intersection is exactly primality.
 This module proves the intersection without assuming a separate
 `IsPrimePow ∧ Squarefree ↔ Prime` bridge.  A prime has canonical ascending
 factor list `[n]`, hence path-order count one and `Ω n = 1`.  Conversely, if
-the path-order count is both one and `(Ω n)!`, then `(Ω n)! = 1`; nontriviality
-excludes `Ω n = 0`, so the canonical factor list has length one and its unique
-entry is the prime `n`.
+the path-order count is both one and `Nat.factorial (Ω n)`, then
+`Nat.factorial (Ω n) = 1`; nontriviality excludes `Ω n = 0`, so the canonical
+factor list has length one and its unique entry is the prime `n`.
 
 Consequently, for every `1 < n`:
 
@@ -78,12 +78,12 @@ upper count. -/
 theorem prime_attains_both_path_count_extrema
     {n : ℕ} (hn : n.Prime) :
     primeFactorPermutationCount n = 1 ∧
-      primeFactorPermutationCount n = (Ω n)! := by
+      primeFactorPermutationCount n = Nat.factorial (Ω n) := by
   have hOne := primeFactorPermutationCount_eq_one_of_prime hn
   refine ⟨hOne, ?_⟩
   calc
     primeFactorPermutationCount n = 1 := hOne
-    _ = (Ω n)! := by rw [omega_eq_one_of_prime hn]
+    _ = Nat.factorial (Ω n) := by rw [omega_eq_one_of_prime hn]
 
 /-- Nontriviality forces positive arithmetic rank. -/
 theorem omega_pos_of_one_lt {n : ℕ} (hn : 1 < n) :
@@ -96,9 +96,9 @@ theorem omega_pos_of_one_lt {n : ℕ} (hn : 1 < n) :
 one. -/
 theorem omega_eq_one_of_count_extrema {n : ℕ} (hn : 1 < n)
     (hOne : primeFactorPermutationCount n = 1)
-    (hFactorial : primeFactorPermutationCount n = (Ω n)!) :
+    (hFactorial : primeFactorPermutationCount n = Nat.factorial (Ω n)) :
     Ω n = 1 := by
-  have hFactOne : (Ω n)! = 1 := hFactorial.symm.trans hOne
+  have hFactOne : Nat.factorial (Ω n) = 1 := hFactorial.symm.trans hOne
   rcases Nat.factorial_eq_one.mp hFactOne with hZero | hOneRank
   · exact (Nat.ne_of_gt (omega_pos_of_one_lt hn) hZero).elim
   · exact hOneRank
@@ -125,7 +125,7 @@ theorem prime_of_omega_eq_one {n : ℕ} (hn : 1 < n)
 /-- Simultaneous attainment of both count extrema forces primality. -/
 theorem prime_of_path_count_extrema {n : ℕ} (hn : 1 < n)
     (hOne : primeFactorPermutationCount n = 1)
-    (hFactorial : primeFactorPermutationCount n = (Ω n)!) :
+    (hFactorial : primeFactorPermutationCount n = Nat.factorial (Ω n)) :
     n.Prime :=
   prime_of_omega_eq_one hn
     (omega_eq_one_of_count_extrema hn hOne hFactorial)
@@ -134,7 +134,7 @@ theorem prime_of_path_count_extrema {n : ℕ} (hn : 1 < n)
 theorem primeFactorPermutationCount_both_extrema_iff_prime
     {n : ℕ} (hn : 1 < n) :
     (primeFactorPermutationCount n = 1 ∧
-      primeFactorPermutationCount n = (Ω n)!) ↔ n.Prime := by
+      primeFactorPermutationCount n = Nat.factorial (Ω n)) ↔ n.Prime := by
   constructor
   · rintro ⟨hOne, hFactorial⟩
     exact prime_of_path_count_extrema hn hOne hFactorial
@@ -166,7 +166,7 @@ primality. -/
 theorem orderedPrimeFactorization_card_both_extrema_iff_prime
     (n : ℕ) [NeZero n] (hn : 1 < n) :
     (Fintype.card (OrderedPrimeFactorization n) = 1 ∧
-      Fintype.card (OrderedPrimeFactorization n) = (Ω n)!) ↔
+      Fintype.card (OrderedPrimeFactorization n) = Nat.factorial (Ω n)) ↔
       n.Prime := by
   rw [orderedPrimeFactorization_card_eq_count,
     orderedPrimeFactorization_card_eq_count]
@@ -177,7 +177,7 @@ primality. -/
 theorem peelPath_card_both_extrema_iff_prime
     (n : ℕ) [NeZero n] (hn : 1 < n) :
     (Fintype.card (PeelPath n) = 1 ∧
-      Fintype.card (PeelPath n) = (Ω n)!) ↔ n.Prime := by
+      Fintype.card (PeelPath n) = Nat.factorial (Ω n)) ↔ n.Prime := by
   rw [peelPath_card_eq_count, peelPath_card_eq_count]
   exact primeFactorPermutationCount_both_extrema_iff_prime hn
 
@@ -186,7 +186,7 @@ primality. -/
 theorem wellFoundedPeelPath_card_both_extrema_iff_prime
     (n : ℕ) [NeZero n] (hn : 1 < n) :
     (Fintype.card (WellFoundedPeelPath n) = 1 ∧
-      Fintype.card (WellFoundedPeelPath n) = (Ω n)!) ↔
+      Fintype.card (WellFoundedPeelPath n) = Nat.factorial (Ω n)) ↔
       n.Prime := by
   rw [wellFoundedPeelPath_card_eq_count,
     wellFoundedPeelPath_card_eq_count]
@@ -197,7 +197,7 @@ exactly primality. -/
 theorem peelPath_unique_and_factorial_card_iff_prime
     (n : ℕ) [NeZero n] (hn : 1 < n) :
     ((∀ left right : PeelPath n, left = right) ∧
-      Fintype.card (PeelPath n) = (Ω n)!) ↔ n.Prime := by
+      Fintype.card (PeelPath n) = Nat.factorial (Ω n)) ↔ n.Prime := by
   constructor
   · rintro ⟨hUnique, hFactorialCard⟩
     have hPrimePower : IsPrimePow n :=
@@ -219,7 +219,7 @@ is exactly primality. -/
 theorem wellFoundedPeelPath_unique_and_factorial_card_iff_prime
     (n : ℕ) [NeZero n] (hn : 1 < n) :
     ((∀ left right : WellFoundedPeelPath n, left = right) ∧
-      Fintype.card (WellFoundedPeelPath n) = (Ω n)!) ↔
+      Fintype.card (WellFoundedPeelPath n) = Nat.factorial (Ω n)) ↔
       n.Prime := by
   constructor
   · rintro ⟨hUnique, hFactorialCard⟩
@@ -242,7 +242,7 @@ theorem wellFoundedPeelPath_unique_and_factorial_card_iff_prime
 def UniversalPrimeExtremaIntersectionTheory : Prop :=
   (∀ n : ℕ, 1 < n →
     ((primeFactorPermutationCount n = 1 ∧
-      primeFactorPermutationCount n = (Ω n)!) ↔ n.Prime)) ∧
+      primeFactorPermutationCount n = Nat.factorial (Ω n)) ↔ n.Prime)) ∧
   (∀ n : ℕ, 1 < n →
     ((IsPrimePow n ∧ Squarefree n) ↔ n.Prime))
 
