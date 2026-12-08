@@ -1,12 +1,12 @@
 {
-  "schema": "sieg-und-heil-canonical-v2",
-  "supersedes": "sieg-und-heil-canonical-v1 / PublicFrontdoorV8 / Frontier",
-  "correction": "principal AHVRPNT object is only the modulus-one anchor of an explicit character-wise lift; it is not reused for all primitive characters",
-  "classification": "B_TIER_A_TIERABLE_CANDIDATE_PREPARED_UNVERIFIED",
-  "canonical_frontdoor": "MasterPackage.PublicFrontdoorV9.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V9",
-  "canonical_frontier": "MasterPackage.FrontierV2.MASTER_FRONTIER_V2",
-  "frontier_capstone": "MasterPackage.FrontierV2.MASTER_FRONTIER_V2_CLOSES_V9",
-  "one_point_link": "Nonempty RegisteredPrincipalAHVRPNTCharacterwiseLift anchored at q=1 principal endpoint",
+  "schema": "sieg-und-heil-canonical-v3",
+  "classification": "B_TIER_CANONICAL_ALL_SECTOR_GP_PREPARED_UNVERIFIED",
+  "canonical_frontdoor": "MasterPackage.PublicFrontdoorV28.MASTER_PACKAGE_CANONICAL_ALL_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V28",
+  "canonical_native_cayley_frontdoor": "MasterPackage.PublicFrontdoorV28.NATIVE_CAYLEY_MASTER_PACKAGE_CANONICAL_ALL_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V28",
+  "canonical_frontier": "MasterPackage.FrontierV20.MASTER_FRONTIER_V20",
+  "frontier_capstone": "MasterPackage.FrontierV20.NATIVE_CAYLEY_MASTER_FRONTIER_V20_CLOSES_V28",
+  "canonical_gp_master": "MasterPackage.CanonicalAllSectorGPMasterV28.MASTER_FORMULATION_GP_CANONICAL",
+  "canonical_common_tower": "MasterPackage.CanonicalAllSectorGPMasterV28.canonicalAllSectorHausdorffData",
   "master_formulations": [
     "AHVR",
     "GP",
@@ -15,16 +15,56 @@
     "HERGLOTZ"
   ],
   "exact_challenger_specializations": 6,
-  "remaining_proposition_level_representation_ribs": [
-    "AHVR<->GP",
-    "BKQR<->HERGLOTZ"
+  "frontier_inputs": [
+    "explicit AHVR/GP provider packet",
+    "one canonical common GP formulation",
+    "one genuine interpolating BKQR/Herglotz series"
   ],
-  "theoremic_or_identified_ribs": [
-    "GP<->HVR via coordinate identification",
-    "HVR<->BKQR theoremic"
+  "removed_inputs": [
+    "arbitrary background Hausdorff moment tower",
+    "six separate AHVR sector assumptions",
+    "six sectorwise AHVR<->GP equivalence assumptions",
+    "GP/HVR coordinate-identification packet",
+    "independent marked-coordinate sampling packet",
+    "opaque BKQR/Herglotz reconstruction provider",
+    "abstract scalar tail-convergence proof"
   ],
+  "provider_observation": {
+    "repository": "randogelist/workflows-paradise",
+    "revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "pin_changed": false
+  },
   "evidence": {
-    "native_work_check": "NOT_ESTABLISHED_FOR_CANONICAL_FRONTDOOR",
+    "last_native_work_pass": {
+      "source_commit": "f3b34346e296d0f7d49d26156defa68cd659364a",
+      "request_id": "master-current-topdown-f3b34346-e01-r2",
+      "target": "+MasterPackage.CurrentTopDownAudit:leanArts",
+      "exit_code": 0,
+      "scope": "V9 conditional native work check"
+    },
+    "latest_finished_diagnostic": {
+      "generation": "master-v22-r4",
+      "source_commit": "b00383a5594453ce44034e18cf023a5e24e94547",
+      "request_id": "sieg-master-v22-b00383a5-e01-r4",
+      "run_id": 47957366084,
+      "job_id": 147110724151,
+      "target": "+MasterPackage.CurrentTopDownAuditV22:leanArts",
+      "exit_code": 1,
+      "first_failure": "ScaledReciprocalTailBKQRHerglotzRib absolute-value normalization"
+    },
+    "active_submission": {
+      "generation": "master-v22-r5",
+      "source_commit": "1020670e7787decbe37d3736e9fb234e07a4cf49",
+      "request_id": "sieg-master-v22-1020670e-e01-r5",
+      "target": "+MasterPackage.CurrentTopDownAuditV22:leanArts",
+      "worker": "leaner-e-01",
+      "state": "SUBMITTED"
+    },
+    "current_source_frontier": {
+      "source_commit": "689bccba79e13a80e09c545568fe2e561b47dfae",
+      "target": "+MasterPackage.CurrentTopDownAuditV28:leanArts",
+      "native_work_check": "NOT_SUBMITTED"
+    },
     "final_certification": "NONE",
     "database_admission": "NONE",
     "published_binary": "NONE"
