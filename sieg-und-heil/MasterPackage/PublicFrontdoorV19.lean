@@ -86,8 +86,7 @@ theorem MASTER_PACKAGE_GENUINE_HERGLOTZ_COEFFICIENT_EXPANSION_PUBLIC_CONDITIONAL
       SECTORS
       WX_AHVR_IFF_GP
       BKQR_HERGLOTZ_SAMPLING
-      BKQR_HERGLOTZ_EXPANSION.toScaledReciprocalTailRepresentation
-        .toTailMajorantRepresentation
+      BKQR_HERGLOTZ_EXPANSION.toScaledReciprocalTailRepresentation.toTailMajorantRepresentation
   exact
     ⟨hclosure,
       fun sector r =>
