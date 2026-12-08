@@ -158,11 +158,13 @@ The residue map and its exact target are new construction data; they are not sil
 The first dimension gate is
 
 \[
-\dim W_{p,K}\ge \kappa_p K
+\dim W_{p,7h}\ge 7\kappa_p h
 \tag{rank}
 \]
 
-for some \(\kappa_p>0\) and all sufficiently large admissible \(K\). It must be obtained by an explicit rank/codimension calculation for \(\mathfrak r_{p,K}\) and the known lower bound on \(\dim V_K^+\).
+for some \(\kappa_p>0\) and all sufficiently large admissible \(h\). It must be obtained by an explicit rank/codimension calculation for \(\mathfrak r_{p,7h}\) and the known lower bound on \(\dim V_{7h}^+\).
+
+Once this WX02 estimate is proved for every sufficiently large admissible \(h\), WX03 is automatic: choose \(h_p(n)=h_0(p)+n+2\) and \(K_p(n)=7h_p(n)\). The prepared Derived_uncompiled.lean file formalizes this implication. Thus the fixed-prime source difficulty belongs to the WX02 rank construction, not to a second independent WX03 arithmetic theorem.
 
 ### 3.2 Restricted positive pencils
 
@@ -389,8 +391,8 @@ The exact final declaration is
 
 ## 9. Critical source limitation
 
-The paper's local p-adic estimates are not yet a fixed-prime spectral family. In particular, Theorem 6.1(2)–(3) treats the outer range \(K/2<p\le K\), and Theorem 6.3(1) sets \(K=2p-1\). These are prime/truncation-scale statements; they do not supply, for each fixed \(p\), a sequence of pencils as \(K\to\infty\).
+The paper's local p-adic estimates are not yet a fixed-prime spectral family. In particular, Theorem 6.1(2)–(3) treats the outer range \(K/2<p\le K\), and Theorem 6.3(1) sets \(K=2p-1\). These are prime/truncation-scale statements; they do not themselves prove the fixed-prime rank lower bound required by WX02.
 
-Therefore the fixed-prime sequence, its limiting measure, and the persistence of p-adic separation in the limiting covariance moments are new obligations. They must be closed before the above spine yields T3.
+The source-level fixed-prime difficulty is the WX02 construction of \(V_{p,K}^{+}\cap C_{p,K}\) with dimension growing linearly in \(K\). WX03 is the formal sequence-selection consequence once that quantitative WX02 estimate is supplied; it is not an additional prime-distribution input. The limiting measure and persistence of p-adic separation in the limiting covariance moments remain separate WX04/WX05 obligations.
 
 No part of the finite-block genericity argument may be used to conceal this missing arithmetic construction.
