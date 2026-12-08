@@ -1,0 +1,32 @@
+{
+  "schema": "sieg-und-heil-frontier-v19",
+  "classification": "B_TIER_ONE_GP_MASTER_PREPARED_UNVERIFIED",
+  "capstone": "MasterPackage.FrontierV19.NATIVE_CAYLEY_MASTER_FRONTIER_V19_CLOSES_V27",
+  "public_frontdoor": "MasterPackage.PublicFrontdoorV27.NATIVE_CAYLEY_MASTER_PACKAGE_ONE_GP_MASTER_PUBLIC_CONDITIONAL_CLOSURE_V27",
+  "obligation_groups": [
+    "explicit AHVR/GP provider packet",
+    "one common GP formulation over all six provider-defined sector coordinates",
+    "one genuine interpolating BKQR/Herglotz series"
+  ],
+  "provider_packet": [
+    "complete universal-zero task presentation",
+    "character-wise sharp AHVRPNT endpoint with complete reconstruction-task presentation",
+    "eligible affine singular-series multiplicability"
+  ],
+  "removed_from_frontier": [
+    "six separate AHVR sector assumptions",
+    "all six sectorwise AHVR<->GP equivalence assumptions",
+    "GP/HVR coordinate-identification packet",
+    "independent marked-coordinate sampling packet",
+    "opaque BKQR/Herglotz reconstruction provider",
+    "abstract scalar tail convergence proof"
+  ],
+  "evidence": {
+    "source_commit": "b00383a5594453ce44034e18cf023a5e24e94547",
+    "target": "+MasterPackage.CurrentTopDownAuditV27:leanArts",
+    "native_work_check": "NOT_SUBMITTED",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
