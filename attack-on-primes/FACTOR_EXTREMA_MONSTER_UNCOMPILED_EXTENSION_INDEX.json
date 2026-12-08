@@ -1,9 +1,9 @@
 {
-  "schema": "factor-extrema-monster-uncompiled-extension-index-v10",
+  "schema": "factor-extrema-monster-uncompiled-extension-index-v11",
   "classification": "PREPARED_UNCOMPILED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "source_commit": "f03c0fd7e5f197a1616dbd269b2e378259393768",
+  "source_commit": "b4060e623969eaf7fd2bb16e159e3770fd946c24",
   "active_verified_candidate_unchanged": {
     "source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
     "request_id": "monster-a-tier-propdata-eef10a42-e01-r1",
@@ -16,111 +16,107 @@
       "stage": 1,
       "source": "FactorExtremaMonsterExpanded_uncompiled.lean",
       "work_check": "FactorExtremaMonsterExpandedWorkCheck_uncompiled.lean",
-      "role": "fully expanded receiver-free concrete theorem surface",
       "root": "FactorExtrema.Monster.MONSTER_THEOREM_EXPANDED_TERMINAL_ROOT",
+      "role": "fully expanded receiver-free concrete theorem surface",
       "status": "PREPARED_UNCOMPILED"
     },
     {
       "stage": 2,
       "source": "FactorExtremaMonsterAllPaths_uncompiled.lean",
       "work_check": "FactorExtremaMonsterAllPathsWorkCheck_uncompiled.lean",
-      "role": "all-path orbit certificate and exact monotone endpoint uniqueness",
       "root": "FactorExtrema.Monster.MONSTER_THEOREM_ALL_PATHS_TERMINAL_ROOT",
+      "role": "all-path orbit certificate and exact monotone endpoint uniqueness",
       "status": "PREPARED_UNCOMPILED"
     },
     {
       "stage": 3,
       "source": "FactorExtremaMonsterPathIsomorphism_uncompiled.lean",
       "work_check": "FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled.lean",
-      "role": "exact equivalence triangle among ordinary paths, well-founded paths, and ordered prime factorizations",
       "root": "FactorExtrema.Monster.MONSTER_THEOREM_PATH_ISOMORPHISM_TERMINAL_ROOT",
+      "role": "equivalence triangle among ordinary paths, well-founded paths, and ordered prime factorizations",
       "status": "PREPARED_UNCOMPILED"
     },
     {
       "stage": 4,
       "source": "FactorExtremaMonsterPathSupport_uncompiled.lean",
       "work_check": "FactorExtremaMonsterPathSupportWorkCheck_uncompiled.lean",
-      "role": "exact nonzero support classification, including zero and one",
       "root": "FactorExtrema.Monster.MONSTER_THEOREM_PATH_SUPPORT_TERMINAL_ROOT",
+      "role": "exact nonzero support classification, including zero and one",
       "status": "PREPARED_UNCOMPILED"
     },
     {
       "stage": 5,
       "source": "FactorExtremaMonsterPermutationOrbit_uncompiled.lean",
       "work_check": "FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled.lean",
-      "role": "exact type-level classification by the canonical prime-factor permutation orbit",
       "root": "FactorExtrema.Monster.MONSTER_THEOREM_PERMUTATION_ORBIT_TERMINAL_ROOT",
+      "role": "exact type-level classification by the canonical factor-list permutation orbit",
       "status": "PREPARED_UNCOMPILED"
     },
     {
       "stage": 6,
       "source": "FactorExtremaMonsterFiniteOrbit_uncompiled.lean",
       "work_check": "FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled.lean",
-      "role": "deduplicated finite enumeration, Fintype cardinal identities, positivity, and factorial upper bound",
       "root": "FactorExtrema.Monster.MONSTER_THEOREM_FINITE_ORBIT_TERMINAL_ROOT",
+      "role": "finite enumeration, Fintype cardinal identities, positivity, and factorial upper bound",
       "status": "PREPARED_UNCOMPILED"
     },
     {
       "stage": 7,
       "source": "FactorExtremaMonsterSquarefreeCount_uncompiled.lean",
       "work_check": "FactorExtremaMonsterSquarefreeCountWorkCheck_uncompiled.lean",
-      "role": "unconditional exact factorial count in the squarefree sector",
       "root": "FactorExtrema.Monster.MONSTER_THEOREM_SQUAREFREE_COUNT_TERMINAL_ROOT",
+      "role": "unconditional exact factorial count in the squarefree sector",
       "status": "PREPARED_UNCOMPILED"
     },
     {
       "stage": 8,
       "source": "FactorExtremaMonsterPrimePowerCount_uncompiled.lean",
       "work_check": "FactorExtremaMonsterPrimePowerCountWorkCheck_uncompiled.lean",
-      "role": "unconditional singleton orbit, complete path uniqueness, and cardinality one in the prime-power sector",
       "root": "FactorExtrema.Monster.MONSTER_THEOREM_EXTREMAL_COUNT_TERMINAL_ROOT",
+      "role": "unconditional singleton count and complete path uniqueness in the prime-power sector",
       "status": "PREPARED_UNCOMPILED"
     },
     {
       "stage": 9,
       "source": "FactorExtremaMonsterMultinomial_uncompiled.lean",
       "work_check": "FactorExtremaMonsterMultinomialWorkCheck_uncompiled.lean",
-      "role": "proved factorization multinomial formula plus one explicitly isolated general enumeration bridge",
       "root": "FactorExtrema.Monster.MONSTER_THEOREM_MULTINOMIAL_CONDITIONAL_ROOT",
+      "role": "proved factorization multinomial formula plus explicit general enumeration bridge",
+      "status": "PREPARED_UNCOMPILED_CONDITIONAL"
+    },
+    {
+      "stage": 10,
+      "source": "FactorExtremaMonsterDistinctPermutationRecurrence_uncompiled.lean",
+      "work_check": "FactorExtremaMonsterDistinctPermutationRecurrenceWorkCheck_uncompiled.lean",
+      "root": "FactorExtrema.Monster.MONSTER_THEOREM_DISTINCT_PERMUTATION_RECURRENCE_ROOT",
+      "role": "strong-induction reduction of the general bridge to a choose-positions filter recurrence",
       "status": "PREPARED_UNCOMPILED_CONDITIONAL"
     }
   ],
   "unconditional_delta": [
     "the concrete Monster package is exposed without receiver indirection",
-    "every peel path is classified by its ordered prime factors and strict Omega descent",
+    "every path carries strict prime-labelled Omega descent",
     "both monotone endpoint paths and certificates are unique as complete objects",
-    "PeelPath, WellFoundedPeelPath, and OrderedPrimeFactorization form an exact equivalence triangle",
+    "ordinary paths, well-founded paths, and ordered factorizations form an exact equivalence triangle",
     "all three spaces are inhabited exactly for nonzero naturals",
-    "all three spaces are exactly the canonical factor-list permutation orbit",
-    "the orbit has a deduplicated finite enumeration",
-    "the number of paths is positive and at most factorial(Omega(n))",
-    "for squarefree n the exact number of paths is factorial(Omega(n))",
-    "for prime-power n the orbit is a singleton and every complete path object is unique",
+    "all three spaces are the canonical factor-list permutation orbit",
+    "the orbit has a finite enumeration and positive cardinality bounded by factorial(Omega(n))",
+    "squarefree path count equals factorial(Omega(n))",
+    "prime-power path count equals one and complete path objects are unique",
     "the factorization multinomial equals factorial(Omega(n)) divided by the product of multiplicity factorials"
   ],
-  "extremal_count_sectors": {
-    "squarefree": {
-      "count": "factorial(Omega(n))",
-      "reason": "the canonical prime-factor list is noduplicated"
-    },
-    "prime_power": {
-      "count": 1,
-      "reason": "the canonical prime-factor list is a constant replicate",
-      "object_uniqueness": true
-    }
-  },
-  "isolated_open_bridge": {
-    "name": "FactorExtrema.Monster.MultinomialEnumerationBridge",
-    "statement": "for every n, the deduplicated List.permutations cardinal equals the factorization multinomial",
+  "bridge_reduction": {
+    "final_monster_bridge": "FactorExtrema.Monster.MultinomialEnumerationBridge",
+    "generic_bridge": "FactorExtrema.Monster.DistinctPermutationCountTheorem Nat",
+    "smallest_isolated_bridge": "FactorExtrema.Monster.DistinctPermutationFilterRecurrence Nat",
+    "smallest_bridge_statement": "choose the positions of one occurring symbol, then recurse after filtering all copies of that symbol",
+    "arithmetic_parallel": "Multiset.countPerms_filter_ne",
+    "recurrence_implies_generic_count_written": true,
+    "generic_count_implies_monster_bridge_written": true,
+    "recurrence_implies_universal_multinomial_count_written": true,
     "inhabitant_declared": false,
     "axiom_declared": false,
-    "theorem_equivalent_premise_hidden": false,
-    "conditional_consequences": [
-      "exact general ordered-factorization cardinality",
-      "exact general PeelPath cardinality",
-      "exact general WellFoundedPeelPath cardinality",
-      "universal multinomial count package"
-    ]
+    "hidden_theorem_equivalent_premise": false
   },
   "lake_targets": {
     "registered": true,
@@ -133,16 +129,21 @@
       "+FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterSquarefreeCountWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterPrimePowerCountWorkCheck_uncompiled:leanArts",
-      "+FactorExtremaMonsterMultinomialWorkCheck_uncompiled:leanArts"
+      "+FactorExtremaMonsterMultinomialWorkCheck_uncompiled:leanArts",
+      "+FactorExtremaMonsterDistinctPermutationRecurrenceWorkCheck_uncompiled:leanArts"
     ],
     "strongest_unconditional_target": "+FactorExtremaMonsterPrimePowerCountWorkCheck_uncompiled:leanArts",
-    "conditional_boundary_target": "+FactorExtremaMonsterMultinomialWorkCheck_uncompiled:leanArts"
+    "conditional_arithmetic_target": "+FactorExtremaMonsterMultinomialWorkCheck_uncompiled:leanArts",
+    "smallest_bridge_reduction_target": "+FactorExtremaMonsterDistinctPermutationRecurrenceWorkCheck_uncompiled:leanArts"
   },
   "execution": {
     "assistant_local_lean_or_lake": false,
     "github_hosted_lean": false,
     "native_worker_assigned_for_these_files": false,
-    "request_submitted_for_these_files": false
+    "request_submitted_for_these_files": false,
+    "queued": "UNKNOWN",
+    "running": "UNKNOWN",
+    "finished": "UNKNOWN"
   },
   "evidence_boundary": {
     "prepared_code_is_verified_proof": false,
