@@ -14,7 +14,7 @@ open SeriesExpansionBKQRHerglotzRib
 # Interpolating BKQR/Herglotz series
 
 The V20 frontier still carries marked-coordinate sampling as a separate exact
-identification.  This module derives it from a transparent Kronecker law on the
+identification. This module derives it from a transparent Kronecker law on the
 series coefficients:
 
 * at `plusSample m`, the plus coefficients select coordinate `m` and all minus
@@ -121,7 +121,7 @@ def BKQRHerglotzInterpolatingSeriesExpansion.toSamplingIdentification
     intro sector m
     simpa using congrArg Complex.re (S.target_minusSample sector m)
 
-/-- One interpolating series supplies the complete BKQR/Herglotz equivalence. -/
+/-- One interpolating series supplies the pointwise BKQR/Herglotz equivalence. -/
 theorem BKQR_AT_IFF_HERGLOTZ_AT_OF_INTERPOLATING_SERIES
     (B : BKQRData)
     (H : HerglotzData)
@@ -131,9 +131,26 @@ theorem BKQR_AT_IFF_HERGLOTZ_AT_OF_INTERPOLATING_SERIES
   BKQR_AT_IFF_HERGLOTZ_AT_OF_SAMPLING_AND_SERIES_EXPANSION
     B H S.toSamplingIdentification S.series sector
 
+/-- One interpolating series supplies the full formulation equivalence. -/
+theorem BKQR_FORMULATION_IFF_HERGLOTZ_FORMULATION_OF_INTERPOLATING_SERIES
+    (B : BKQRData)
+    (H : HerglotzData)
+    (S : BKQRHerglotzInterpolatingSeriesExpansion B H) :
+    BKQRFormulation B ↔ HerglotzFormulation H := by
+  constructor
+  · intro h sector
+    exact
+      (BKQR_AT_IFF_HERGLOTZ_AT_OF_INTERPOLATING_SERIES
+        B H S sector).mp (h sector)
+  · intro h sector
+    exact
+      (BKQR_AT_IFF_HERGLOTZ_AT_OF_INTERPOLATING_SERIES
+        B H S sector).mpr (h sector)
+
 #print axioms MasterPackage.InterpolatingSeriesBKQRHerglotzRib.BKQRHerglotzInterpolatingSeriesExpansion.profile_plusSample
 #print axioms MasterPackage.InterpolatingSeriesBKQRHerglotzRib.BKQRHerglotzInterpolatingSeriesExpansion.profile_minusSample
 #print axioms MasterPackage.InterpolatingSeriesBKQRHerglotzRib.BKQRHerglotzInterpolatingSeriesExpansion.toSamplingIdentification
 #print axioms MasterPackage.InterpolatingSeriesBKQRHerglotzRib.BKQR_AT_IFF_HERGLOTZ_AT_OF_INTERPOLATING_SERIES
+#print axioms MasterPackage.InterpolatingSeriesBKQRHerglotzRib.BKQR_FORMULATION_IFF_HERGLOTZ_FORMULATION_OF_INTERPOLATING_SERIES
 
 end MasterPackage.InterpolatingSeriesBKQRHerglotzRib
