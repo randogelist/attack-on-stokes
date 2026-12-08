@@ -130,7 +130,7 @@ theorem fixedPrimeDimension_tendsto
 
 /-- WX03 is a derived consequence of the quantitative rank lower bound
 already present in WX02. No additional prime-distribution input is used. -/
-theorem wxFixedPrimeScaling_of_kreinRank
+noncomputable def wxFixedPrimeScaling_of_kreinRank
     (P : PrimeFamily) (W1 : WX_PADIC_RESIDUE_MAP P)
     (W2 : WX_KREIN_PADIC_INTERSECTION P W1) :
     WX_FIXED_PRIME_SCALING P W1 W2 where
