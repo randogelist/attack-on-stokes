@@ -87,3 +87,7 @@ name = "Zeta7L1RNGRegistry_uncompiled"
 # Opt-in proof-template library for the fixed L1 RNG registry.
 [[lean_lib]]
 name = "Zeta7L1RNGTemplates_uncompiled"
+
+# Opt-in bordered rank and analytic factor certificate implication.
+[[lean_lib]]
+name = "Zeta7L1RNGBordered_uncompiled"
