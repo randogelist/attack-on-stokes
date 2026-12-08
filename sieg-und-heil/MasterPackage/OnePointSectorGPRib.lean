@@ -44,15 +44,36 @@ structure PrimitiveSharpTask where
   primitive : character.IsPrimitive
   test : TestFunction
 
+/-- Sharp prime statistic with its nonzero-modulus evidence carried explicitly. -/
+def sharpPrimeStatistic
+    (q : ℕ)
+    (hq : q ≠ 0)
+    (χ : DirichletCharacter ℂ q)
+    (X : ℕ)
+    (f : TestFunction) : ℝ := by
+  letI : NeZero q := ⟨hq⟩
+  exact AHVRPNTSharpCutoff.primeStatistic χ X f
+
+/-- Sharp zero statistic with its nonzero-modulus evidence carried explicitly. -/
+def sharpZeroStatistic
+    (q : ℕ)
+    (hq : q ≠ 0)
+    (χ : DirichletCharacter ℂ q)
+    (f : TestFunction) : ℝ := by
+  letI : NeZero q := ⟨hq⟩
+  exact AHVRPNTSharpCutoff.zeroStatistic χ f
+
 /-- Literal prime sequence attached to one sharp task. -/
 def PrimitiveSharpTask.primeStatistic
     (T : PrimitiveSharpTask) (X : ℕ) : ℝ :=
-  AHVRPNTSharpCutoff.primeStatistic T.character X T.test
+  sharpPrimeStatistic
+    T.modulus T.modulus_ne_zero T.character X T.test
 
 /-- Literal zero target attached to one sharp task. -/
 def PrimitiveSharpTask.zeroStatistic
     (T : PrimitiveSharpTask) : ℝ :=
-  AHVRPNTSharpCutoff.zeroStatistic T.character T.test
+  sharpZeroStatistic
+    T.modulus T.modulus_ne_zero T.character T.test
 
 /-- The character-wise endpoint proves the literal reconstruction for each task. -/
 theorem PrimitiveSharpTask.reconstruction
@@ -65,6 +86,8 @@ theorem PrimitiveSharpTask.reconstruction
   simpa only [
     PrimitiveSharpTask.primeStatistic,
     PrimitiveSharpTask.zeroStatistic,
+    sharpPrimeStatistic,
+    sharpZeroStatistic,
     E.prime_identification T.modulus T.character T.primitive,
     E.zero_identification T.modulus T.character T.primitive
   ] using h
@@ -79,9 +102,9 @@ structure OnePointTaskPresentation where
       (f : TestFunction),
       ∃ taskIndex : ℕ,
         (fun X : ℕ => (task taskIndex).primeStatistic X) =
-          (fun X : ℕ => AHVRPNTSharpCutoff.primeStatistic χ X f) ∧
+          (fun X : ℕ => sharpPrimeStatistic q hq χ X f) ∧
         (task taskIndex).zeroStatistic =
-          AHVRPNTSharpCutoff.zeroStatistic χ f
+          sharpZeroStatistic q hq χ f
 
 /-- The actual one-point provider together with its countable GP task presentation. -/
 structure OnePointGPRealization where
