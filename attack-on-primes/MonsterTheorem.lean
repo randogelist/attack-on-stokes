@@ -68,7 +68,7 @@ theorem degree_seedPolynomial {K : Type*} [Field K] (k : ℕ) :
 
 private theorem seedPolynomial_ne_zero {K : Type*} [Field K] (k : ℕ) :
     traceIter (X : K[X]) k ≠ 0 :=
-  Polynomial.ne_zero_of_natDegree_gt (by rw [degree_seedPolynomial]; positivity)
+  Polynomial.ne_zero_of_natDegree_gt (n := 0) (by rw [degree_seedPolynomial]; positivity)
 
 noncomputable def seedSet (K : Type*) [Field K] (k : ℕ) : Finset K := by
   classical
@@ -89,7 +89,7 @@ theorem card_successful_inputs_le {K : Type*} [Field K]
     S.card ≤ 2 ^ k * F.natDegree := by
   classical
   have hn : traceIter F k ≠ 0 :=
-    Polynomial.ne_zero_of_natDegree_gt (by rw [degree_traceIter]; positivity)
+    Polynomial.ne_zero_of_natDegree_gt (n := 0) (by rw [degree_traceIter]; positivity)
   have hs : S.val ⊆ (traceIter F k).roots := by
     intro x hx
     apply (Polynomial.mem_roots hn).mpr
@@ -297,7 +297,7 @@ theorem seedSet_card_of_torus {q k : ℕ} [Fact q.Prime]
   have hmem (i : Fin B) : c i ∈ seedSet (ZMod q) k := by
     apply mem_seedSet.mpr
     apply f.injective
-    rw [map_traceIter, hc, hseed, map_zero]
+    rw [map_traceIter, hc i, hseed i, map_zero]
   let S : Finset (ZMod q) := (Finset.univ : Finset (Fin B)).image c
   have hsub : S ⊆ seedSet (ZMod q) k := by
     intro x hx
@@ -459,5 +459,51 @@ theorem MONSTER_THEOREM_SHARP {p r : ℕ} [Fact (mersenne p).Prime]
     rw [Circuit.iterate_polynomial, eval_traceIter, Polynomial.eval_X,
       ← traceIter_add, show p - r + (r - 2) = p - 2 by omega]
     exact hx
+
+/-- Quantitative version: any finite set of successful inputs of a
+positive-degree polynomial circuit is bounded by the combined depth. -/
+theorem partial_circuit_bound {K : Type*} [Field K]
+    (c : Circuit K) (hF : 0 < c.polynomial.natDegree)
+    (n : ℕ) (S : Finset K)
+    (hS : ∀ x ∈ S, traceIter (c.polynomial.eval x) n = 0) :
+    S.card ≤ 2 ^ (n + c.mulDepth) := by
+  calc
+    S.card ≤ 2 ^ n * c.polynomial.natDegree :=
+      card_successful_inputs_le c.polynomial hF n S hS
+    _ ≤ 2 ^ n * 2 ^ c.mulDepth :=
+      Nat.mul_le_mul_left _ (Circuit.degree_le c)
+    _ = 2 ^ (n + c.mulDepth) := (pow_add 2 n c.mulDepth).symm
+
+/-- The combined conversion and verification depth cannot improve on
+p-2 for the universal positive-degree polynomial conversion model. -/
+theorem MONSTER_THEOREM_TOTAL_DEPTH {p r : ℕ} [Fact (mersenne p).Prime]
+    (h3 : 3 ≤ p) (hr : 2 ≤ r) (hrp : r ≤ p)
+    (c : Circuit (ZMod (mersenne p))) (hF : 0 < c.polynomial.natDegree)
+    (hmap : ∀ x : ZMod (mersenne p), traceIter x (p - 2) = 0 →
+      traceIter (c.polynomial.eval x) (r - 2) = 0) :
+    p - 2 ≤ c.mulDepth + (r - 2) := by
+  have h := MONSTER_THEOREM_CIRCUIT h3 hr hrp c hF hmap
+  omega
+
+/-- If the circuit saves b multiplication layers relative to p-r,
+then its number of successful full-depth seeds, multiplied by 2^b,
+cannot exceed the full seed count. This does not assume randomness. -/
+theorem MONSTER_THEOREM_PARTIAL_CIRCUIT {p r : ℕ} [Fact (mersenne p).Prime]
+    (h3 : 3 ≤ p) (hr : 2 ≤ r) (hrp : r ≤ p)
+    (c : Circuit (ZMod (mersenne p))) (hF : 0 < c.polynomial.natDegree)
+    (S : Finset (ZMod (mersenne p)))
+    (hS : ∀ x ∈ S, traceIter (c.polynomial.eval x) (r - 2) = 0)
+    (hd : c.mulDepth ≤ p - r) :
+    S.card * 2 ^ (p - r - c.mulDepth) ≤
+      (seedSet (ZMod (mersenne p)) (p - 2)).card := by
+  rw [mersenne_seedSet_card h3 (by omega : 2 ≤ p) le_rfl]
+  calc
+    S.card * 2 ^ (p - r - c.mulDepth) ≤
+        2 ^ (r - 2 + c.mulDepth) * 2 ^ (p - r - c.mulDepth) :=
+      Nat.mul_le_mul_right _ (partial_circuit_bound c hF (r - 2) S hS)
+    _ = 2 ^ (p - 2) := by
+      rw [← pow_add]
+      congr 1
+      omega
 
 end MonsterTheorem
