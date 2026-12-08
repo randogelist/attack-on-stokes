@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-current-identity-index-v2",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "branch": "main",
   "classification": "STATIC_CURRENT_STATE_INDEX",
   "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
@@ -23,11 +23,13 @@
     "machine_masterpackage_current": "A_TIER/EXTENDED_IDENTITY_ROOTS_V6.json",
     "machine_masterpackage_sampling_predecessor": "A_TIER/EXTENDED_IDENTITY_ROOTS_V4.json",
     "machine_ggh_current": "A_TIER/EXTENDED_IDENTITY_ROOTS_V5.json",
+    "machine_nse_smallness_decomposition": "A_TIER/EXTENDED_IDENTITY_ROOTS_V7.json",
     "general_human_index": "A_TIER/README.md",
     "general_axiom_inventory": "A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json",
     "general_root_base": "A_TIER/STRONG_IDENTITY_ROOTS.json",
     "strength_matrix": "A_TIER/AXIOM_IDENTITY_STRENGTH_MATRIX.md",
     "analytic_minfac_atlas": "A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md",
+    "nse_smallness_decomposition_atlas": "A_TIER/NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md",
     "current_dependency_graph": "A_TIER/CURRENT_DEPENDENCY_GRAPH_V16.md",
     "sampling_stage_dependency_graph": "A_TIER/CURRENT_DEPENDENCY_GRAPH_V13.md",
     "historical_broad_dependency_graph": "A_TIER/DEPENDENCY_GRAPH.md"
@@ -128,6 +130,22 @@
       "FRONTKNOB": "universal finite action iff total finite-budget certificate search",
       "extinction": "universal physical regularity iff finite-depth transfer extinction under continuation, sector, calibration, and PDE-readout inputs"
     },
+    "NSE_SMALLNESS_DECOMPOSITION": {
+      "zero_datum": "CInfSmall.ZeroMilestone.ZERO_DATUM_GLOBAL_REGULARITY is an exact endpoint-independent theorem",
+      "critical_small_receiver": "CInfSmall.C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY_OF_ENDPOINTS assembles the global conclusion from AnalyticEndpoints and strict homogeneous H^(1/2) smallness",
+      "critical_small_btier": "strict critical smallness gives critical decay, L4_t L6_x Serrin control, H1 continuation, and unrestricted Leray-Hopf uniqueness at B-Tier",
+      "decomposition_btier": "NSE_DECOMP_SMOOTH_SMALL uses an independent large 2D3C base and an anisotropically small remainder under the frozen exponential criterion",
+      "correction": "the autonomous base is not Pi_j u(t); the exact projected average is forced by the projected remainder interaction",
+      "class_geometry": "the critical-small and derivative/decomposition classes are incomparable by explicit high-frequency and large-shear examples",
+      "NOH_target": "NSE_NOH.NSE_NOH is a frozen goal proposition for all divergence-free x1-invariant L2 data",
+      "NOH_receiver": "NSE_NOH.from_analytic_ports closes the target from physical invariant split, planar global NSE, passive scalar, and exact 3D reconstruction",
+      "open_NOH_ports": [
+        "distributional invariance to physical SplitData",
+        "global planar L2 NSE",
+        "global passive scalar",
+        "physical 3D lift with trace, PDE, invariance, and energy"
+      ]
+    },
     "GrandRH_PLSI": {
       "global": "global PLSI conservation iff Grand-RH-plus for the same family",
       "local": "local PLSI conservation iff unramified finite-place Ramanujan",
@@ -167,6 +185,9 @@
     "MasterPackage_V13": "sampling-stage predecessor; no current request-bound finished result recorded by A_TIER",
     "MasterPackage_V16": "SUBMITTED / UNKNOWN on leaner-e-02",
     "analytic_minFac": "prepared source and static audit modules; no assigned native work check",
+    "critical_small_root": "zero datum exact; full nonzero critical-small Lean root conditional on AnalyticEndpoints and corrected audit pending",
+    "NSE_DECOMP_SMOOTH_SMALL": "B-Tier mathematical theorem; current complete Lean formal closure not established",
+    "NSE_NOH": "goal proposition plus conditional assembly; coefficient split does not establish physical ports",
     "QF_infinitesimal_batch": "twelve exact requests, terminal diagnostics unavailable, therefore UNKNOWN",
     "prime_root": "historical native work pass at exact source; density theorem retains explicit sieve premise",
     "GrandRH": "historical native work passes cover exact older revisions only",
