@@ -1,17 +1,17 @@
 {
-  "schema": "monster-theorem-a-tier-evidence-v4",
-  "classification": "THREE_STAGE_PUBLIC_ROOT_SUBMITTED_UNVERIFIED",
+  "schema": "monster-theorem-a-tier-evidence-v5",
+  "classification": "FRESH_CERTIFICATION_READOUT_SUBMITTED_UNVERIFIED",
   "branch": "main",
   "target": {
     "declaration": "MonsterTheorem.MONSTER_THEOREM",
     "repository": "randogelist/attack-on-stokes",
-    "source_commit": "6627cd641822ba907e3d966da47003647f5da17d",
+    "source_commit": "a46ce068ab30afec827ae4a4b3b42f4bb8390072",
     "source_file": "attack-on-primes/MonsterTheorem/Core.lean",
     "source_blob": "342c507304e74f322aa96368d28310cc0a9c6f6d",
-    "work_check_file": "attack-on-primes/MonsterTheorem/PublicRootWorkCheck.lean",
-    "work_check_blob": "475634702bd8729d7c8429c4914fd44d84792f2d",
+    "work_check_file": "attack-on-primes/MonsterTheorem/PublicRootCertificationWorkCheck.lean",
+    "work_check_blob": "89c68c2ae110371026133e7d20a6eff65dc6499f",
     "package": "attack-on-primes",
-    "lake_target": "+MonsterTheorem.PublicRootWorkCheck:leanArts",
+    "lake_target": "+MonsterTheorem.PublicRootCertificationWorkCheck:leanArts",
     "worker": "leaner-e-01"
   },
   "identity_boundary": {
@@ -45,7 +45,7 @@
   },
   "three_stage_dependency_spine": {
     "project_modules": [
-      "MonsterTheorem.PublicRootWorkCheck",
+      "MonsterTheorem.PublicRootCertificationWorkCheck",
       "MonsterTheorem.Core",
       "MonsterTheorem.Core.Torus",
       "MonsterTheorem.Core.Algebra"
@@ -58,7 +58,6 @@
       "MonsterTheorem.degree_lower_of_full_fibre",
       "MonsterTheorem.MONSTER_THEOREM"
     ],
-    "source_split_audit": "attack-on-primes/MONSTER_THEOREM_CORE_SPLIT_AUDIT.md",
     "excluded_project_layers": [
       "MonsterTheorem expression-circuit consequence module",
       "MonsterTheoremOptimality",
@@ -85,15 +84,12 @@
     "root": {
       "path": "attack-on-primes/MonsterTheorem/Core.lean",
       "blob": "342c507304e74f322aa96368d28310cc0a9c6f6d"
+    },
+    "fresh_readout": {
+      "path": "attack-on-primes/MonsterTheorem/PublicRootCertificationWorkCheck.lean",
+      "blob": "89c68c2ae110371026133e7d20a6eff65dc6499f"
     }
   },
-  "direct_mathlib_imports": [
-    "Mathlib.NumberTheory.LucasLehmer",
-    "Mathlib.FieldTheory.Finite.Basic",
-    "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
-    "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots",
-    "Mathlib.Tactic"
-  ],
   "foundation": {
     "lean_toolchain": "leanprover/lean4:v4.33.0",
     "fixed_toolchain": true,
@@ -105,35 +101,23 @@
     "provider_observation": "randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78",
     "provider_pin_changed": false
   },
-  "requests": {
-    "algebra": {
-      "request_id": "monster-theorem-algebra-6627cd64-e01-r1",
-      "target": "+MonsterTheorem.Core.AlgebraWorkCheck:leanArts",
-      "role": "diagnostic",
-      "required_for_public_root_pass": false
-    },
-    "torus": {
-      "request_id": "monster-theorem-torus-6627cd64-e01-r1",
-      "target": "+MonsterTheorem.Core.TorusWorkCheck:leanArts",
-      "role": "diagnostic",
-      "required_for_public_root_pass": false
-    },
-    "public_root": {
-      "request_id": "monster-theorem-root-6627cd64-e01-r1",
-      "target": "+MonsterTheorem.PublicRootWorkCheck:leanArts",
-      "role": "decisive",
-      "required_for_public_root_pass": true
-    },
+  "preferred_request": {
     "scheduler_repository": "randogelist/test",
-    "scheduler_publication_commit": "acf7a0c54b01d991ae8219460eaa736ff795e099",
+    "request_id": "monster-theorem-cert-readout-a46ce068-e01-r1",
+    "request_path": "requests/monster-theorem-cert-readout-a46ce068-e01-r1.json",
+    "request_publication_commit": "7075aaffc6d2f52d72394ebedd3c58ab578eb349",
+    "source_commit": "a46ce068ab30afec827ae4a4b3b42f4bb8390072",
+    "target": "+MonsterTheorem.PublicRootCertificationWorkCheck:leanArts",
     "assigned_worker": "leaner-e-01",
     "slot": "01",
     "expected_runner": "Leaner",
     "published_binding_readback": true,
     "state": "SUBMITTED"
   },
-  "minimal_public_root_readout": {
-    "module": "MonsterTheorem.PublicRootWorkCheck",
+  "fresh_readout_contract": {
+    "module": "MonsterTheorem.PublicRootCertificationWorkCheck",
+    "fresh_module_name": true,
+    "older_work_check_artifact_can_substitute": false,
     "arbitrary_application_forced": true,
     "required_declarations": [
       "MonsterTheorem.MONSTER_THEOREM"
@@ -141,40 +125,42 @@
     "required_axiom_readouts": [
       "MonsterTheorem.MONSTER_THEOREM"
     ],
-    "transitive_axiom_readout": true,
-    "diagnostic_layer_passes_required": false
+    "transitive_axiom_readout": true
   },
   "reader": {
     "repository": "randogelist/test",
-    "path": "monster-evidence/ReadMonsterTheoremThreeStageNative.ps1",
-    "revision": "20599acec660ad00e80e2adc301af4eeeff8128f",
-    "blob": "34f30b5b496aaa94548b58713eb41d6d804f929c",
-    "manifest": "monster-evidence/monster-theorem-three-stage-manifest.json",
-    "manifest_publication_commit": "a5a962f0c3b920c3a1b8cf3dd6c50e1b5df03212",
+    "path": "monster-evidence/ReadMonsterTheoremCertificationReadoutNative.ps1",
+    "revision": "af7950d55cbf0d00ba9b2fe723a78b2807517eed",
+    "blob": "f7c5fac3fa8e6cc9775a633cc4ad550ea392742b",
+    "manifest": "monster-evidence/monster-theorem-certification-readout-manifest.json",
+    "manifest_publication_commit": "dd4e3a4af43c238a0bce6acfbc8530eb338166ed",
     "runs_lean_or_lake": false,
     "polls_github_or_ci": false,
     "starts_or_restarts_work": false
   },
-  "historical_requests": [
+  "diagnostic_requests": [
     {
-      "request_id": "monster-theorem-core-root-ff8d259f-e01-r1",
-      "source_commit": "ff8d259fe8b2bda1b374879cb27bf81635b975bb",
-      "role": "pre-three-stage isolated public root",
-      "required_for_current_pass": false
+      "request_id": "monster-theorem-algebra-6627cd64-e01-r1",
+      "target": "+MonsterTheorem.Core.AlgebraWorkCheck:leanArts",
+      "required_for_preferred_pass": false
     },
     {
-      "request_id": "monster-theorem-public-root-6b0a46ec-e01-r1",
-      "source_commit": "6b0a46eca1b6f3baf2270be273f8f852c15ffa80",
-      "role": "pre-core-split public root",
-      "required_for_current_pass": false
+      "request_id": "monster-theorem-torus-6627cd64-e01-r1",
+      "target": "+MonsterTheorem.Core.TorusWorkCheck:leanArts",
+      "required_for_preferred_pass": false
+    },
+    {
+      "request_id": "monster-theorem-root-6627cd64-e01-r1",
+      "target": "+MonsterTheorem.PublicRootWorkCheck:leanArts",
+      "role": "pre-fresh-readout public root",
+      "required_for_preferred_pass": false
     }
   ],
   "static_review": {
     "core_split_audit": "attack-on-primes/MONSTER_THEOREM_CORE_SPLIT_AUDIT.md",
     "finite_field_audit": "attack-on-primes/MONSTER_THEOREM_ORIGINAL_MINIMAL_AUDIT.md",
     "identity_audit": "attack-on-primes/MONSTER_THEOREM_IDENTITY_BOUNDARY.md",
-    "exact_source_text_inspected": true,
-    "pinned_interfaces_inspected": true,
+    "reader_schema_checked_against_native_diagnostics": true,
     "sorry_token_found": false,
     "admit_token_found": false,
     "unsafe_token_found": false,
@@ -197,13 +183,11 @@
     "accepted": false
   },
   "native_evidence": {
-    "algebra": "UNKNOWN",
-    "torus": "UNKNOWN",
-    "public_root": "UNKNOWN",
-    "public_root_finished": "UNKNOWN",
-    "public_root_exit_code": null,
-    "public_declaration_readout": null,
-    "public_axiom_readout": null,
+    "state": "UNKNOWN",
+    "finished": "UNKNOWN",
+    "exit_code": null,
+    "declaration_readout": null,
+    "axiom_readout": null,
     "matching_exact_binding_observed": false
   },
   "promotion_gates": {
