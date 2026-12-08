@@ -1,9 +1,9 @@
 {
-  "schema": "factor-extrema-monster-uncompiled-extension-index-v7",
+  "schema": "factor-extrema-monster-uncompiled-extension-index-v8",
   "classification": "PREPARED_UNCOMPILED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "source_commit": "afac2af6a74fda08c8c2ab1cce76c8fbc2c13fa4",
+  "source_commit": "60351fbb08015a71fdeb71f76ac241e3a6e1f8da",
   "active_verified_candidate_unchanged": {
     "source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
     "request_id": "monster-a-tier-propdata-eef10a42-e01-r1",
@@ -114,6 +114,33 @@
     {
       "path": "attack-on-primes/FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled.lean",
       "role": "permutation-orbit declaration and axiom readout candidate"
+    },
+    {
+      "path": "attack-on-primes/FactorExtremaMonsterFiniteOrbit_uncompiled.lean",
+      "role": "deduplicated finite path enumeration, transported Fintype instances, cardinal identities, and factorial bound",
+      "principal_declarations": [
+        "FactorExtrema.Monster.primeFactorPermutationFinset",
+        "FactorExtrema.Monster.mem_primeFactorPermutationFinset",
+        "FactorExtrema.Monster.PrimeFactorPermutationFiniteOrbit",
+        "FactorExtrema.Monster.permutationOrbitFiniteEquiv",
+        "FactorExtrema.Monster.primeFactorPermutationCount",
+        "FactorExtrema.Monster.finitePermutationOrbit_card_eq_count",
+        "FactorExtrema.Monster.permutationOrbit_card_eq_count",
+        "FactorExtrema.Monster.orderedPrimeFactorization_card_eq_count",
+        "FactorExtrema.Monster.peelPath_card_eq_count",
+        "FactorExtrema.Monster.wellFoundedPeelPath_card_eq_count",
+        "FactorExtrema.Monster.orderedPrimeFactorizationFiniteOrbitEquiv",
+        "FactorExtrema.Monster.peelPathFiniteOrbitEquiv",
+        "FactorExtrema.Monster.wellFoundedPeelPathFiniteOrbitEquiv",
+        "FactorExtrema.Monster.primeFactorPermutationCount_pos",
+        "FactorExtrema.Monster.primeFactorPermutationCount_le_factorial",
+        "FactorExtrema.Monster.MONSTER_THEOREM_FINITE_PATH_ENUMERATION_ROOT",
+        "FactorExtrema.Monster.MONSTER_THEOREM_FINITE_ORBIT_TERMINAL_ROOT"
+      ]
+    },
+    {
+      "path": "attack-on-primes/FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled.lean",
+      "role": "finite enumeration, Fintype, cardinality, and axiom readout candidate"
     }
   ],
   "mathematical_delta": {
@@ -152,6 +179,13 @@
       "WellFoundedPeelPath(n) is exactly equivalent to that permutation orbit",
       "the least-prime path maps to the ascending orbit endpoint",
       "the greatest-prime path maps to the descending orbit endpoint"
+    ],
+    "finite_orbit_extension": [
+      "the permutation orbit is represented by a deduplicated Finset of List.permutations",
+      "all three nonzero path/factorization spaces inherit Fintype enumerations",
+      "their Fintype.card values equal the number of distinct factor orderings",
+      "the number of distinct factor orderings is positive",
+      "the number of distinct factor orderings is at most factorial(Omega(n))"
     ]
   },
   "lake_targets": {
@@ -161,21 +195,24 @@
       "+FactorExtremaMonsterAllPaths_uncompiled:leanArts",
       "+FactorExtremaMonsterPathIsomorphism_uncompiled:leanArts",
       "+FactorExtremaMonsterPathSupport_uncompiled:leanArts",
-      "+FactorExtremaMonsterPermutationOrbit_uncompiled:leanArts"
+      "+FactorExtremaMonsterPermutationOrbit_uncompiled:leanArts",
+      "+FactorExtremaMonsterFiniteOrbit_uncompiled:leanArts"
     ],
     "work_checks": [
       "+FactorExtremaMonsterExpandedWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterAllPathsWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterPathSupportWorkCheck_uncompiled:leanArts",
-      "+FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled:leanArts"
+      "+FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled:leanArts",
+      "+FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled:leanArts"
     ],
     "preferred_order": [
       "+FactorExtremaMonsterExpandedWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterAllPathsWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterPathSupportWorkCheck_uncompiled:leanArts",
-      "+FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled:leanArts"
+      "+FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled:leanArts",
+      "+FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled:leanArts"
     ]
   },
   "execution": {
