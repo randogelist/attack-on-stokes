@@ -199,11 +199,19 @@ Evidence: langlands-assembly/SOFT_A_TIER_POSITIVE_SATAKE_GRAM_REDUCTION.json.
 | Declaration | WX_KREIN_PADIC_INTERSECTION |
 | Classification | Uncompiled interface |
 
-It currently assumes dimension, basisRow, independent, spans, kappa, rank_lower, and a rational numerator/denominator heightBudget.
+The interface has now been refactored. It defines the exact constraint submodule, WX01 residue linear map, kernel, intersection, and the intersection dimension as its actual finrank. Its record keeps these obligations separate:
 
-**Reuse:** public data shape for the endpoint.
+- source dimension lower bound for the constraint subspace;
+- strict positivity of the actual Beukers quadratic form;
+- an eventual row-count density bound;
+- a spanning, independent basis of the exact intersection;
+- rational numerator/denominator height control.
 
-**Limitation:** rank_lower is assumed, not derived from rowCount; heightBudget has no asymptotic growth bound; no field proves positivity of the Beukers Gram form on every basis vector.
+The old free rank_lower field has been removed. The theorem WX_KREIN_PADIC_INTERSECTION.rank_lower is now derived in Derived_uncompiled.lean from rank-nullity and the row-count density input. The scale is kappa = rowDensity / 7. The coefficientMatrix readout is also exposed for WX04.
+
+**Reuse:** exact finite-dimensional source/residue intersection and derived rank-nullity endpoint.
+
+**Limitation:** source dimension, source Gram positivity, row-count density, and basis-height estimates remain explicit inputs. The derived module is uncompiled.
 
 ### N09 — Existing WX01 residue interface
 
@@ -354,3 +362,19 @@ If \(G_{p,h}\) is strictly positive definite on \(V_{p,h}\), then its restrictio
 - The existing WX02 and WX01 Lean interfaces remain uncompiled.
 - No WX02 native work pass, kernel audit, final certification, database admission, or publication is claimed.
 - No local Lean/Lake/kernel execution was performed.
+
+
+## 9. WX02 implementation update — 2026-12-08
+
+The first actual endpoint implementation is now present:
+
+- Input_uncompiled.lean defines the exact rational constraint submodule and the exact WX01 residue-kernel intersection.
+- Derived_uncompiled.lean proves the generic finite-dimensional rank-nullity bound and specializes it to WX02.
+- The endpoint dimension is the finrank of the literal intersection, not a free field.
+- kappa is derived from the explicit row-density margin.
+- WX03 now imports the derived WX02 module; WX04 receives the coefficientMatrix through the same dependency chain.
+- The opt-in FrontdoorSpecialisation1 library registers the new derived module.
+
+The following remain explicit, unproved inputs: source dimension, strict Beukers Gram positivity, eventual residue-row density, and height-controlled basis existence. The source row-density estimate has not yet been constructed from the pole/jet formula.
+
+No compilation or kernel audit was run. All new Lean files remain marked uncompiled.
