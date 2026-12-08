@@ -117,6 +117,9 @@
     "Mathlib.Algebra.BigOperators.Ring.Finset": [
       "N01",
       "N04"
+    ],
+    "Mathlib.Algebra.Polynomial.Degree.Lemmas": [
+      "N01"
     ]
   },
   "donors": [
@@ -189,6 +192,16 @@
       ],
       "role": "Cofinal integer-form receiver; requires a new exact adapter for zeta-seven polynomial lattice.",
       "status": "PROJECT_PROOF_DONOR_NOT_CORE_ONLY"
+    },
+    {
+      "path": "native-kernel/Zeta7Native/CoefficientClearing_uncompiled.lean",
+      "stages": [
+        "N01",
+        "N04",
+        "N05"
+      ],
+      "role": "Finite coefficient windows, exact common LCM, divisibility/minimality and integer coefficient clearing in Lean core.",
+      "status": "CORE_ONLY_TRANSITIVE_CANDIDATE_UNCOMPILED"
     }
   ],
   "donor_roots": [
