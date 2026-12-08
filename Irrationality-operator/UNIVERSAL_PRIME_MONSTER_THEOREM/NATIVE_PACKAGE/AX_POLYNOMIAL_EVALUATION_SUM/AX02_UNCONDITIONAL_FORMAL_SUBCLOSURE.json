@@ -1,0 +1,59 @@
+{
+  "classification": "AX02_UNCONDITIONAL_FORMAL_SUBCLOSURE_NATIVE_WORK_PASS",
+  "node": "AX02",
+  "repository": "randogelist/attack-on-stokes",
+  "source_commit": "6637b1164d70435b3cac0a960d126acec3ef108d",
+  "source_branch": "main",
+  "request_id": "universal-prime-monster-ax02-native-6637b116-e02-r1",
+  "scheduler_commit": "d8876e4c238d9afce8568a0c86157299709bf9a7",
+  "package": "Irrationality-operator",
+  "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_POLYNOMIAL_EVALUATION_SUM.NativeWorkCheck:leanArts",
+  "worker": "leaner-e-02",
+  "runner_name": "Leaner-02",
+  "slot": "02",
+  "run_id": "48178494391",
+  "run_attempt": "1",
+  "job_id": "147874938286",
+  "job_url": "https://github.com/randogelist/test/actions/runs/48178494391/job/147874938286",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "finished_utc": "2026-12-08T22:42:28.882232+00:00",
+  "observed_via": "request-bound native terminal events and declaration/axiom readouts in private CI job logs",
+  "supplier": "UniversalPrimeMonsterTheorem.ax01_native",
+  "declarations": [
+    {
+      "name": "UniversalPrimeMonsterTheorem.polynomialCancellation_native",
+      "type": "(q : ℕ) [Fact (Nat.Prime q)] : PolynomialCancellation q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UniversalPrimeMonsterTheorem.ax02_native",
+      "type": "(q : ℕ) [Fact (Nat.Prime q)] : PolynomialCancellation q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "UniversalPrimeMonsterTheorem.polynomial_eval_sum_zero_of_natDegree_lt_native",
+      "type": "(q : ℕ) [Fact (Nat.Prime q)] (G : (ZMod q)[X]) (hG : G.natDegree < q - 1) : ∑ x, eval x G = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "unresolved_research_hypotheses": [],
+  "work_pass": true,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "source_binding_note": "Applies only to the exact passing source and work-check binding. AX02 local Lean files were byte-compared as text at e2e4310dfce53a05e56af2d5473b503d81983a45 and were unchanged; this does not certify later dependency revisions."
+}
