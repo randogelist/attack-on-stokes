@@ -100,15 +100,20 @@ theorem thetaMomentLogWeightDerivative_bound
       (k:ℝ)*(Real.log T/2)^(k-1) :=
     mul_le_mul_of_nonneg_left hp hk
   have hfac : 0<(k.factorial:ℝ) := by exact_mod_cast Nat.factorial_pos k
-  apply (div_le_div_of_nonneg_right ?_ hfac.le)
+  have hnum :
+      (k:ℝ)*(Real.log t/2)^(k-1)*(t⁻¹/2) ≤
+        (k:ℝ)*(Real.log T/2)^(k-1)*(1/2) := by
+    calc
+      (k:ℝ)*(Real.log t/2)^(k-1)*(t⁻¹/2)
+          ≤ (k:ℝ)*(Real.log T/2)^(k-1)*(t⁻¹/2) :=
+            mul_le_mul_of_nonneg_right hkp (by positivity)
+      _ ≤ (k:ℝ)*(Real.log T/2)^(k-1)*(1/2) :=
+            mul_le_mul_of_nonneg_left hHalf
+              (mul_nonneg hk (pow_nonneg hL.1 _))
   calc
-    (k:ℝ)*(Real.log t/2)^(k-1)*(t⁻¹/2)
-        ≤ (k:ℝ)*(Real.log T/2)^(k-1)*(t⁻¹/2) :=
-          mul_le_mul_of_nonneg_right hkp (by positivity)
-    _ ≤ (k:ℝ)*(Real.log T/2)^(k-1)*(1/2) :=
-          mul_le_mul_of_nonneg_left hHalf
-            (mul_nonneg hk (pow_nonneg hL.1 _))
-    _ = (k:ℝ)*(Real.log T/2)^(k-1)/2 := by ring
+    _ ≤ ((k:ℝ)*(Real.log T/2)^(k-1)*(1/2))/(k.factorial:ℝ) :=
+      div_le_div_of_nonneg_right hnum hfac.le
+    _ = (k:ℝ)*(Real.log T/2)^(k-1)/(2*(k.factorial:ℝ)) := by ring
 
 /-- Exact derivative of the theta moment density. -/
 def thetaMomentDensityDerivative (k : ℕ) (t : ℝ) : ℂ :=
