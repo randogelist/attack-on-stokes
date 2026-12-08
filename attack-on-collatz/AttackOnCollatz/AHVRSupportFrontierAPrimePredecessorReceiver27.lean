@@ -1,5 +1,6 @@
 import AttackOnCollatz.AHVRSupportFrontierAExchange27
 import AttackOnCollatz.AHVRSupportFrontierAGeneratedAHVR27
+import AttackOnCollatz.AHVRSupportFrontierAGeneratedCofinal27
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +11,7 @@ namespace AttackOnCollatz
 # Exact prime-predecessor support target
 
 The one-way AHVRPNT/Mazur receiver has a concrete arithmetic sufficient
-condition: every eligible bad target has at least one prime predecessor.  If
+condition: every eligible bad target has at least one prime predecessor. If
 all prime starts reach one, such a predecessor cannot belong to a bad basin.
 
 The cofinal form below is the natural analytic target: every eligible bad basin
