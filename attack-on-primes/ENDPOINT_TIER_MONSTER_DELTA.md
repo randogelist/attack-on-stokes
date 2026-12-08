@@ -9,65 +9,87 @@ whole.
 ```text
 [AN-MONSTER-001] FactorExtrema.Monster.MONSTER_THEOREM
   Evidence: PREPARED_UNVERIFIED at
-  eef10a424e2656d351f9c9b9c12aa38f58808783.
+  5e76ead1b4e692ac7585edc74f349d76ac307ef4.
   Classification: A-TIER - NOT SURE IF.
 ```
 
-The public theorem is the direct, receiver-free source theorem:
+The public theorem is the direct, receiver-free declaration:
 
 ```lean
 FactorExtrema.Monster.MONSTER_THEOREM
   {n : ℕ} (hn : 1 < n) : ConcreteMonsterPackage n
 ```
 
-The preferred native request is the smallest work-check that contains the
-actual public theorem and all five direct gate proofs:
+## Preferred minimal native request
+
+The preferred work-check now contains exactly:
+
+```lean
+example {n : ℕ} (hn : 1 < n) :
+    ConcreteMonsterPackage n :=
+  MONSTER_THEOREM hn
+
+#check @FactorExtrema.Monster.MONSTER_THEOREM
+#print axioms FactorExtrema.Monster.MONSTER_THEOREM
+```
+
+It is a module facet of the already registered
+`FactorExtremaMonsterConcrete` library, so no additional `lean_lib` target is
+needed.
 
 ```text
-request = monster-direct-propdata-eef10a42-e01-r1
-source  = eef10a424e2656d351f9c9b9c12aa38f58808783
+request = monster-public-root-minimal-5e76ead1-e01-r1
+source  = 5e76ead1b4e692ac7585edc74f349d76ac307ef4
 package = attack-on-primes
-target  = +FactorExtremaMonsterDirectRootWorkCheck:leanArts
+target  = +FactorExtremaMonsterConcrete.PublicRootWorkCheck:leanArts
 worker  = leaner-e-01
 ```
 
-Its exact project dependency chain is:
+The exact project dependency chain is:
 
 ```text
-FactorExtremaMonsterDirectRootWorkCheck
+FactorExtremaMonsterConcrete.PublicRootWorkCheck
   -> FactorExtremaMonsterConcrete
       -> FactorExtremaMonsterWellFounded
           -> FactorExtremaMonsterSemantics
               -> FactorExtremaStructural
 ```
 
-This path excludes the generic gate receiver and also excludes the later
-canonical, exact-canonical, and terminal wrapper modules. Those modules may be
-verified independently, but they are not required to certify the public
-`MONSTER_THEOREM` declaration.
+This path excludes the generic gate receiver, receiver compatibility,
+canonical wrappers, exact-canonical wrappers, and the terminal package.
 
-## Supplementary stronger package
+The root-level `#print axioms` readout is transitive over the complete theorem
+proof term. Component-level work checks remain useful diagnostics but are not
+additional prerequisites for a native pass of this exact public theorem.
 
-The zero-input terminal strengthening remains:
+## Diagnostic and supplementary requests
 
-```lean
-FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_ROOT :
-  FactorExtrema.Monster.MonsterTerminalPackage
-```
-
-The broader repaired work-check is:
+The retained diagnostic chain is:
 
 ```text
-request = monster-a-tier-propdata-eef10a42-e01-r1
-source  = eef10a424e2656d351f9c9b9c12aa38f58808783
-package = attack-on-primes
-target  = +FactorExtremaMonsterATierWorkCheck:leanArts
-worker  = leaner-e-01
+monster-semantics-propdata-eef10a42-e01-r1
+  +FactorExtremaMonsterSemanticsWorkCheck:leanArts
+
+monster-well-founded-propdata-eef10a42-e01-r1
+  +FactorExtremaMonsterWellFoundedWorkCheck:leanArts
+
+monster-direct-propdata-eef10a42-e01-r1
+  +FactorExtremaMonsterDirectRootWorkCheck:leanArts
 ```
 
-It checks canonical and terminal wrappers in addition to the public theorem.
-A failure in those optional wrappers does not by itself refute or invalidate a
-successful exact direct-root work check.
+The supplementary zero-input and terminal checks are:
+
+```text
+monster-direct-universal-eef10a42-e01-r1
+  +FactorExtremaMonsterUniversalWorkCheck:leanArts
+
+monster-a-tier-propdata-eef10a42-e01-r1
+  +FactorExtremaMonsterATierWorkCheck:leanArts
+```
+
+None can replace the exact preferred minimal request, and none is required if
+the preferred request itself passes with the accepted declaration and axiom
+readouts.
 
 ## Concrete mathematical package
 
@@ -129,22 +151,28 @@ PREPARED_UNVERIFIED — no longer open paper obligations,
 but not native-verified or finally certified.
 ```
 
-## Source-invariance observation
+## Exact source identities
 
-Static GitHub readback established that the following direct-chain files at the
-pinned request revision remained unchanged through repository revision
-`25719454a67d6b2a87942b4fb079c388e2f84086`:
+At the preferred source revision:
 
 ```text
-FactorExtremaMonsterSemantics.lean
-FactorExtremaMonsterWellFounded.lean
+FactorExtremaMonsterConcrete/PublicRootWorkCheck.lean
+  be066d4961f15f19fbaea9eabda8a19393196bde
+
 FactorExtremaMonsterConcrete.lean
-FactorExtremaMonsterDirectRootWorkCheck.lean
+  0a8ee99bd147d6b85813a22da489d60a39fe3bf6
+
+FactorExtremaMonsterWellFounded.lean
+  0f884630a8c3cbc024ad90b3ee4c5406c5f9e075
+
+FactorExtremaMonsterSemantics.lean
+  f24852095b0a646c07e3478bb1393893550de991
+
+FactorExtremaStructural.lean
+  d261dce905a73d7dff68778da6457ef1ede3897f
 ```
 
-This observation does not replace native elaboration. It only establishes that
-later unrelated repository work did not alter the submitted direct theorem
-source.
+These identities are static source evidence only, not elaboration evidence.
 
 ## Non-promotion boundary
 
@@ -153,8 +181,8 @@ The preferred candidate remains unpromoted without all of:
 ```text
 matching request-bound native FINISHED receipt
 exit code 0
-complete expected declaration readout
-complete reviewed axiom readout
+public MONSTER_THEOREM declaration readout
+complete reviewed transitive axiom readout
 no sorryAx
 no project research axiom
 exact passing-revision freeze
