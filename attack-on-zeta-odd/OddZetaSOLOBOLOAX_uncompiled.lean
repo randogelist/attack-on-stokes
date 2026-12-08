@@ -24,7 +24,7 @@ def oddZetaValue (k : ℕ) : ℝ :=
   (riemannZeta ((oddWeight k : ℕ) : ℂ)).re
 
 def oddHarmonic (k n : ℕ) : ℝ :=
-  ∑ j in Finset.range n, 1 / ((j + 1 : ℝ) ^ oddWeight k)
+  ∑ j ∈ Finset.range n, 1 / ((j + 1 : ℝ) ^ oddWeight k)
 
 def oddZetaMoment (k n : ℕ) : ℝ :=
   oddZetaValue k - oddHarmonic k n
@@ -95,7 +95,7 @@ theorem pearson_gram_quadratic_nonnegative
 theorem moment_readout
     {k : ℕ} (M : OddZetaMomentModel k) (n : ℕ) :
     M.geometry.inner M.u (M.orbit n) = oddZetaMoment k n := by
-  simpa only [M.orbit_zero] using M.gram_readout 0 n
+  simpa only [M.orbit_zero, Nat.zero_add] using M.gram_readout 0 n
 
 theorem base_energy_eq_odd_zeta
     {k : ℕ} (M : OddZetaMomentModel k) :
