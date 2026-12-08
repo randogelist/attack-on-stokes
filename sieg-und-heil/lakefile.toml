@@ -19,6 +19,10 @@ path = "../attack-on-tpc"
 name = "GoldbachConjecture"
 path = "../Goldbach_conjecture"
 
+[[require]]
+name = "AttackOnHardyLittlewood"
+path = "../attack-on-hardy-littlewood"
+
 [[lean_lib]]
 name = "SiegUndHeilConditional"
 

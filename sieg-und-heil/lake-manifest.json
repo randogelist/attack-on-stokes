@@ -37,6 +37,15 @@
       "manifestFile": "lake-manifest.json",
       "inherited": false,
       "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AttackOnHardyLittlewood",
+      "dir": "../attack-on-hardy-littlewood",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
     }
   ],
   "name": "SiegUndHeilConditional",
