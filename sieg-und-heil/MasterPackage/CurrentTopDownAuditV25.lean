@@ -1,0 +1,54 @@
+import MasterPackage.FrontierV17
+
+set_option autoImplicit false
+
+/-!
+# Current MASTER_PACKAGE top-down audit V25
+
+This audit follows the one-sector-bridge source path:
+
+* complete countable presentation of actual universal nontrivial zeros;
+* constant Cayley-defect GP traces for zero-line;
+* explicit affine-correlation, affine-tail, twin, and Goldbach GP traces;
+* only the one-point AHVR/canonical-GP equivalence remains logical;
+* singular-series multiplicability remains explicit;
+* genuine interpolating BKQR/Herglotz series.
+-/
+
+#check MasterPackage.ZeroLineSectorGPRib.ZERO_LINE_SECTOR_TO_TRACE
+#check MasterPackage.ZeroLineSectorGPRib.ZERO_LINE_TRACE_TO_SECTOR
+#check MasterPackage.ZeroLineSectorGPRib.ZERO_LINE_SECTOR_IFF_TRACE
+#check MasterPackage.ZeroLineSectorGPRib.ZERO_LINE_TRACE_IFF_CANONICAL_GP
+
+#check MasterPackage.ZeroLineArithmeticGPRib.AHVR_ZERO_LINE_IFF_PRESENTED_CANONICAL_GP_FOR_AX
+#check MasterPackage.ZeroLineArithmeticGPRib.AHVR_AFFINE_CORRELATION_IFF_PRESENTED_CANONICAL_GP
+#check MasterPackage.ZeroLineArithmeticGPRib.AHVR_AFFINE_TAIL_IFF_PRESENTED_CANONICAL_GP
+#check MasterPackage.ZeroLineArithmeticGPRib.AHVR_TWIN_IFF_PRESENTED_CANONICAL_GP
+#check MasterPackage.ZeroLineArithmeticGPRib.AHVR_GOLDBACH_IFF_PRESENTED_CANONICAL_GP
+
+#check MasterPackage.AHVRCanonicalGPBridgeV25.OnePointZeroPresentationAndSingularSeriesBridges.toPointwise
+#check MasterPackage.AHVRCanonicalGPBridgeV25.ALL_BUT_ONE_POINT_ARE_THEOREMIC
+
+#check MasterPackage.PublicFrontdoorV25.MASTER_PACKAGE_ONE_SECTOR_BRIDGE_PUBLIC_CONDITIONAL_CLOSURE_V25
+#check MasterPackage.PublicFrontdoorV25.NATIVE_CAYLEY_MASTER_PACKAGE_ONE_SECTOR_BRIDGE_PUBLIC_CONDITIONAL_CLOSURE_V25
+
+#check MasterPackage.FrontierV17.MASTER_FRONTIER_V17_CLOSES_V25
+#check MasterPackage.FrontierV17.NATIVE_CAYLEY_MASTER_FRONTIER_V17_CLOSES_V25
+
+#print axioms MasterPackage.ZeroLineSectorGPRib.ZERO_LINE_SECTOR_IFF_TRACE
+#print axioms MasterPackage.ZeroLineSectorGPRib.ZERO_LINE_TRACE_IFF_CANONICAL_GP
+
+#print axioms MasterPackage.ZeroLineArithmeticGPRib.AHVR_ZERO_LINE_IFF_PRESENTED_CANONICAL_GP_FOR_AX
+#print axioms MasterPackage.ZeroLineArithmeticGPRib.AHVR_AFFINE_CORRELATION_IFF_PRESENTED_CANONICAL_GP
+#print axioms MasterPackage.ZeroLineArithmeticGPRib.AHVR_AFFINE_TAIL_IFF_PRESENTED_CANONICAL_GP
+#print axioms MasterPackage.ZeroLineArithmeticGPRib.AHVR_TWIN_IFF_PRESENTED_CANONICAL_GP
+#print axioms MasterPackage.ZeroLineArithmeticGPRib.AHVR_GOLDBACH_IFF_PRESENTED_CANONICAL_GP
+
+#print axioms MasterPackage.AHVRCanonicalGPBridgeV25.OnePointZeroPresentationAndSingularSeriesBridges.toPointwise
+#print axioms MasterPackage.AHVRCanonicalGPBridgeV25.ALL_BUT_ONE_POINT_ARE_THEOREMIC
+
+#print axioms MasterPackage.PublicFrontdoorV25.MASTER_PACKAGE_ONE_SECTOR_BRIDGE_PUBLIC_CONDITIONAL_CLOSURE_V25
+#print axioms MasterPackage.PublicFrontdoorV25.NATIVE_CAYLEY_MASTER_PACKAGE_ONE_SECTOR_BRIDGE_PUBLIC_CONDITIONAL_CLOSURE_V25
+
+#print axioms MasterPackage.FrontierV17.MASTER_FRONTIER_V17_CLOSES_V25
+#print axioms MasterPackage.FrontierV17.NATIVE_CAYLEY_MASTER_FRONTIER_V17_CLOSES_V25
