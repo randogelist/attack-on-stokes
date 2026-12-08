@@ -1,0 +1,43 @@
+import MasterPackage.GlobalDefectAtomicMasterV37_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# Current MASTER_PACKAGE top-down audit V37 — UNCOMPILED
+
+This audit follows the provider-light alternative:
+
+* one supremal Cayley-defect scalar replaces countable zero enumeration;
+* an approximate dense one-point task presentation replaces an assumed sharp
+  endpoint realization;
+* V34 supplies affine singular-series convergence and prime-power stripping;
+* a canonical positive atomic Herglotz transform replaces global interpolation;
+* affine tail and twin are reconstructed from affine correlation.
+
+The frontier consists of one data object and four GP coordinates.  No native
+work-pass, certification, database admission, or binary publication is claimed.
+-/
+
+#check MasterPackage.IndependentGlobalZeroDefectEdges.globalZeroDefect
+#check MasterPackage.IndependentGlobalZeroDefectEdges.GLOBAL_DEFECT_ZERO_IFF_CAYLEY_LOSS
+#check MasterPackage.IndependentGlobalZeroDefectEdges.GLOBAL_REPAIRED_ZERO_LINE_IFF_GP
+#check MasterPackage.IndependentDenseOnePointEdges.SHARP_AHVRPNT_IFF_COUNTABLE_CONVERGENCE
+#check MasterPackage.IndependentGlobalZeroDefectEdges.GLOBAL_REPAIRED_ONE_POINT_IFF_GP
+
+#check MasterPackage.GlobalDefectAtomicMasterV37.globalAtomicRepresentations
+#check MasterPackage.GlobalDefectAtomicMasterV37.globalAtomicAtlas
+#check MasterPackage.GlobalDefectAtomicMasterV37.GLOBAL_ATOMIC_GP_FOUR
+#check MasterPackage.GlobalDefectAtomicMasterV37.MASTER_AHVR_IFF_GLOBAL_ATOMIC_GP_FOUR
+#check MasterPackage.GlobalDefectAtomicMasterV37.NATIVE_CAYLEY_GLOBAL_ATOMIC_CLOSURE_V37
+#check MasterPackage.GlobalDefectAtomicMasterV37.NATIVE_GLOBAL_ATOMIC_FRONTIER_V37
+#check MasterPackage.GlobalDefectAtomicMasterV37.NATIVE_GLOBAL_ATOMIC_FRONTIER_V37_CLOSES
+
+#print axioms MasterPackage.IndependentGlobalZeroDefectEdges.GLOBAL_DEFECT_ZERO_IFF_CAYLEY_LOSS
+#print axioms MasterPackage.IndependentGlobalZeroDefectEdges.GLOBAL_REPAIRED_ZERO_LINE_IFF_GP
+#print axioms MasterPackage.IndependentDenseOnePointEdges.SHARP_AHVRPNT_IFF_COUNTABLE_CONVERGENCE
+#print axioms MasterPackage.IndependentGlobalZeroDefectEdges.GLOBAL_REPAIRED_ONE_POINT_IFF_GP
+
+#print axioms MasterPackage.GlobalDefectAtomicMasterV37.globalAtomicAtlas
+#print axioms MasterPackage.GlobalDefectAtomicMasterV37.MASTER_AHVR_IFF_GLOBAL_ATOMIC_GP_FOUR
+#print axioms MasterPackage.GlobalDefectAtomicMasterV37.NATIVE_CAYLEY_GLOBAL_ATOMIC_CLOSURE_V37
+#print axioms MasterPackage.GlobalDefectAtomicMasterV37.NATIVE_GLOBAL_ATOMIC_FRONTIER_V37_CLOSES
