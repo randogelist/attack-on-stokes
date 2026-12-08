@@ -4,7 +4,8 @@ import FactorExtremaMonsterAllPaths_uncompiled
 # Uncompiled work check for the all-path Monster root
 
 This target forces elaboration of the arbitrary-path orbit certificate, the
-universal all-path root, and the strongest prepared terminal package.
+canonical endpoint uniqueness bridges, the universal all-path root, and the
+strongest prepared terminal package.
 
 The filename is deliberately marked `_uncompiled`.  No native Lean or Lake
 execution has been performed for this source.
@@ -51,6 +52,26 @@ example {n : ℕ} (path : PeelPath n) :
     h.everyStepStrict step hstep,
     h.everyStepRankDrop step hstep⟩
 
+example {n : ℕ} (hn : 1 < n) (path : PeelPath n)
+    (hsorted : path.factors.SortedLE) :
+    path = leastPeelPath hn :=
+  MONSTER_THEOREM_ASCENDING_PEEL_PATH_UNIQUE hn path hsorted
+
+example {n : ℕ} (hn : 1 < n) (path : PeelPath n)
+    (hsorted : path.factors.SortedGE) :
+    path = greatestPeelPath hn :=
+  MONSTER_THEOREM_DESCENDING_PEEL_PATH_UNIQUE hn path hsorted
+
+example {n : ℕ} (hn : 1 < n) (path : WellFoundedPeelPath n)
+    (hsorted : path.path.factors.SortedLE) :
+    path = leastWellFoundedPeelPath hn :=
+  MONSTER_THEOREM_ASCENDING_WELL_FOUNDED_PATH_UNIQUE hn path hsorted
+
+example {n : ℕ} (hn : 1 < n) (path : WellFoundedPeelPath n)
+    (hsorted : path.path.factors.SortedGE) :
+    path = greatestWellFoundedPeelPath hn :=
+  MONSTER_THEOREM_DESCENDING_WELL_FOUNDED_PATH_UNIQUE hn path hsorted
+
 example : UniversalPeelPathOrbitTheory :=
   MONSTER_THEOREM_ALL_PEEL_PATHS_UNIVERSAL_ROOT
 
@@ -68,6 +89,10 @@ end FactorExtrema
 #check @FactorExtrema.Monster.PeelPathOrbitCertificate
 #check @FactorExtrema.Monster.peelPathOrbitCertificate
 #check @FactorExtrema.Monster.MONSTER_THEOREM_ANY_PEEL_PATH
+#check @FactorExtrema.Monster.MONSTER_THEOREM_ASCENDING_PEEL_PATH_UNIQUE
+#check @FactorExtrema.Monster.MONSTER_THEOREM_DESCENDING_PEEL_PATH_UNIQUE
+#check @FactorExtrema.Monster.MONSTER_THEOREM_ASCENDING_WELL_FOUNDED_PATH_UNIQUE
+#check @FactorExtrema.Monster.MONSTER_THEOREM_DESCENDING_WELL_FOUNDED_PATH_UNIQUE
 #check @FactorExtrema.Monster.UniversalPeelPathOrbitTheory
 #check @FactorExtrema.Monster.MONSTER_THEOREM_ALL_PEEL_PATHS_UNIVERSAL_ROOT
 #check @FactorExtrema.Monster.MonsterAllPathsTerminalPackage
@@ -75,5 +100,9 @@ end FactorExtrema
 
 #print axioms FactorExtrema.Monster.peelPathOrbitCertificate
 #print axioms FactorExtrema.Monster.MONSTER_THEOREM_ANY_PEEL_PATH
+#print axioms FactorExtrema.Monster.MONSTER_THEOREM_ASCENDING_PEEL_PATH_UNIQUE
+#print axioms FactorExtrema.Monster.MONSTER_THEOREM_DESCENDING_PEEL_PATH_UNIQUE
+#print axioms FactorExtrema.Monster.MONSTER_THEOREM_ASCENDING_WELL_FOUNDED_PATH_UNIQUE
+#print axioms FactorExtrema.Monster.MONSTER_THEOREM_DESCENDING_WELL_FOUNDED_PATH_UNIQUE
 #print axioms FactorExtrema.Monster.MONSTER_THEOREM_ALL_PEEL_PATHS_UNIVERSAL_ROOT
 #print axioms FactorExtrema.Monster.MONSTER_THEOREM_ALL_PATHS_TERMINAL_ROOT
