@@ -1,0 +1,155 @@
+{
+  "schema": "factor-extrema-monster-canonical-normal-form-evidence-v1",
+  "classification": "CANONICAL_UNIVERSAL_ROOT_SUBMITTED_UNVERIFIED",
+  "target": {
+    "pointwise_declaration": "FactorExtrema.Monster.MONSTER_THEOREM_CANONICAL_NORMAL_FORM",
+    "universal_declaration": "FactorExtrema.Monster.MONSTER_THEOREM_CANONICAL_UNIVERSAL_ROOT",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "e4089a3cbdbd065391ddee25ab87203d80381da4",
+    "package": "attack-on-primes",
+    "lake_target": "+FactorExtremaMonsterCanonicalWorkCheck:leanArts",
+    "worker": "leaner-e-01"
+  },
+  "source_files": {
+    "canonical_source": "attack-on-primes/FactorExtremaMonsterCanonical.lean",
+    "work_check": "attack-on-primes/FactorExtremaMonsterCanonicalWorkCheck.lean",
+    "dependency_audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_CANONICAL_DEPENDENCY_AUDIT.md",
+    "universal_source": "attack-on-primes/FactorExtremaMonsterUniversal.lean",
+    "well_founded_source": "attack-on-primes/FactorExtremaMonsterWellFounded.lean"
+  },
+  "canonical_contract": {
+    "all_prime_product_lists_permute_to_ascending": true,
+    "all_prime_product_lists_permute_to_descending": true,
+    "sorted_le_factorization_unique": true,
+    "sorted_ge_factorization_unique": true,
+    "sorted_le_peel_factor_data_unique": true,
+    "sorted_le_peel_residual_data_unique": true,
+    "sorted_ge_peel_factor_data_unique": true,
+    "sorted_ge_peel_residual_data_unique": true,
+    "normal_form_contains_concrete_certificate": true,
+    "normal_form_contains_two_well_founded_paths": true,
+    "pointwise_normal_form_equivalent_to_certificate_under_1_lt_n": true,
+    "universal_normal_form_equivalent_to_universal_certificate": true,
+    "adds_mathematical_premise": false
+  },
+  "dependency_boundary": {
+    "project_import_chain": [
+      "FactorExtremaMonsterCanonical",
+      "FactorExtremaMonsterUniversal",
+      "FactorExtremaMonsterConcrete",
+      "FactorExtremaMonsterWellFounded",
+      "FactorExtremaMonsterSemantics",
+      "FactorExtremaStructural"
+    ],
+    "imports_generic_receiver": false,
+    "uses_gate_typeclass_arguments": false,
+    "uses_arbitrary_specification": false,
+    "uses_free_assembly_map": false,
+    "uses_dummy_gate": false,
+    "uses_selected_integer": false,
+    "uses_theorem_equivalent_premise": false
+  },
+  "pinned_foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "native_package": "NativeMathlib433",
+    "api_signature_audit": {
+      "Nat.primeFactorsList_unique": "matched",
+      "List.Perm.eq_of_sortedLE": "matched",
+      "List.Perm.eq_of_sortedGE": "matched",
+      "FactorExtrema.Stripping.descendingFactors_perm_ascending": "matched"
+    },
+    "api_signature_audit_is_elaboration": false
+  },
+  "submission": {
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "request_id": "monster-canonical-e4089a3c-e01-r1",
+    "request_path": "requests/monster-canonical-e4089a3c-e01-r1.json",
+    "request_publication_commit": "e7358f1f48cd00e5758048087873fcb0d4a3b869",
+    "exact_binding_readback": true,
+    "state": "SUBMITTED"
+  },
+  "required_declaration_readout": [
+    "FactorExtrema.Monster.primeFactorList_perm_ascending",
+    "FactorExtrema.Monster.primeFactorList_perm_descending",
+    "FactorExtrema.Monster.sortedPrimeFactorization_eq_ascending",
+    "FactorExtrema.Monster.sortedPrimeFactorization_eq_descending",
+    "FactorExtrema.Monster.peelPath_factors_eq_ascending",
+    "FactorExtrema.Monster.peelPath_residuals_eq_ascending",
+    "FactorExtrema.Monster.peelPath_factors_eq_descending",
+    "FactorExtrema.Monster.peelPath_residuals_eq_descending",
+    "FactorExtrema.Monster.sortedLE_peelPath_data_unique",
+    "FactorExtrema.Monster.sortedGE_peelPath_data_unique",
+    "FactorExtrema.Monster.CanonicalMonsterNormalForm",
+    "FactorExtrema.Monster.canonicalMonsterNormalForm_of_certificate",
+    "FactorExtrema.Monster.MONSTER_THEOREM_CANONICAL_NORMAL_FORM",
+    "FactorExtrema.Monster.CANONICAL_MONSTER_NORMAL_FORM_IFF_CERTIFICATE",
+    "FactorExtrema.Monster.UniversalCanonicalMonsterTheory",
+    "FactorExtrema.Monster.MONSTER_THEOREM_CANONICAL_UNIVERSAL_ROOT",
+    "FactorExtrema.Monster.UNIVERSAL_CANONICAL_MONSTER_IFF_CERTIFICATE"
+  ],
+  "required_axiom_readout": [
+    "FactorExtrema.Monster.primeFactorList_perm_ascending",
+    "FactorExtrema.Monster.primeFactorList_perm_descending",
+    "FactorExtrema.Monster.sortedPrimeFactorization_eq_ascending",
+    "FactorExtrema.Monster.sortedPrimeFactorization_eq_descending",
+    "FactorExtrema.Monster.peelPath_factors_eq_ascending",
+    "FactorExtrema.Monster.peelPath_residuals_eq_ascending",
+    "FactorExtrema.Monster.peelPath_factors_eq_descending",
+    "FactorExtrema.Monster.peelPath_residuals_eq_descending",
+    "FactorExtrema.Monster.sortedLE_peelPath_data_unique",
+    "FactorExtrema.Monster.sortedGE_peelPath_data_unique",
+    "FactorExtrema.Monster.canonicalMonsterNormalForm_of_certificate",
+    "FactorExtrema.Monster.MONSTER_THEOREM_CANONICAL_NORMAL_FORM",
+    "FactorExtrema.Monster.CANONICAL_MONSTER_NORMAL_FORM_IFF_CERTIFICATE",
+    "FactorExtrema.Monster.MONSTER_THEOREM_CANONICAL_UNIVERSAL_ROOT",
+    "FactorExtrema.Monster.UNIVERSAL_CANONICAL_MONSTER_IFF_CERTIFICATE"
+  ],
+  "static_source_audit": {
+    "exact_source_readback": true,
+    "lake_targets_registered": true,
+    "sorry_token_found": false,
+    "admit_token_found": false,
+    "unsafe_token_found": false,
+    "explicit_axiom_declaration_found": false,
+    "assistant_local_lean_executed": false,
+    "github_hosted_lean_executed": false,
+    "static_inspection_is_native_verification": false
+  },
+  "native_evidence": {
+    "queued": "UNKNOWN",
+    "running": "UNKNOWN",
+    "finished": "UNKNOWN",
+    "exit_code": null,
+    "terminal_phase": null,
+    "run_id": null,
+    "run_attempt": null,
+    "job_id": null,
+    "observed_runner": null,
+    "diagnostics_receipt": null,
+    "declaration_readout": null,
+    "axiom_readout": null,
+    "matching_exact_binding_observed": false
+  },
+  "promotion_gates": {
+    "native_finished_exit_zero": false,
+    "expected_declaration_readout": false,
+    "expected_axiom_readout": false,
+    "no_sorryAx": false,
+    "no_project_research_axiom": false,
+    "semantic_audit_accepted": false,
+    "dependency_audit_accepted": false,
+    "exact_passing_revision_frozen": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promoted": false
+  },
+  "evidence_boundary": {
+    "prepared_code_is_verified_proof": false,
+    "native_exit_zero_is_final_certification": false,
+    "unknown_evidence_is_pass": false,
+    "provider_pin_changed": false
+  }
+}
