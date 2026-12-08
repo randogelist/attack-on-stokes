@@ -189,9 +189,11 @@ theorem atomicProfile_analytic (a : ℕ → ℝ) (ha : MassBound a) :
         linarith
       have hsub : DifferentiableWithinAt ℂ
           (fun v : ℂ => (n : ℂ) - v) U w :=
-        differentiableWithinAt_const.sub differentiableWithinAt_id
+        (differentiableWithinAt_const (c := (n : ℂ))).sub
+          differentiableWithinAt_id
       unfold cauchyAtom
-      exact differentiableWithinAt_const.mul (hsub.inv hne)
+      exact (differentiableWithinAt_const (c := (a n : ℂ))).mul
+        (hsub.inv hne)
     · intro n w hw
       exact atomicTerm_bound a ha n w δ hδ (show δ < w.im from hw).le
   exact hd.analyticOnNhd hU z hzU
