@@ -1,0 +1,197 @@
+IRRATIONALITY-SNIPA | ZETA7 L1 RNG SEARCH ARCHITECTURE
+Target: ZETA7_L1_RNG_MASTER_IMPLICATION
+Branch: main
+Scope: lateral B-Tier construction; no change to PROJECT_GOAL.txt.
+Evidence: paper derivation and prepared _uncompiled Lean source.
+Foundation edge publication: 0b08e73750f80ed26613830572292b160fae1447.
+Parent contract: GENERALIZED_PROBABILISTIC_L1_IRRATIONALITY and
+UNIFORM_SEEDED_SINGLE_NEGATIVE_IRRATIONALITY in B-Tier-derived.txt.
+
+1. OBJECTIVE AND NON-GOALS
+
+Design the seed space, decoder boundary, exact rational L1 gate, typed
+certificate admission and the one-hit implication BEFORE searching.
+No actual accepted seed is sought or supplied. A finite good determinant
+or many empirical good samples do not certify a cofinal asymptotic.
+A failed search is UNDETERMINED, never evidence of rationality.
+No global RE or conjectural axiom is introduced.
+
+2. FINITE SEARCH SPACE AND REGISTRY
+
+A raw seed s consists of finite natural-number generator and rank-rule
+codes, a finite list of rational triples (left, right, height), and a
+rational exceptional-prime budget sigma. The cells lie in [0,1/5],
+are pairwise nonoverlapping as half-open intervals, have total width 1/5,
+and nonnegative heights. The exact numerical gate is
+
+  B(s) = sigma + sum_i height_i * (right_i - left_i)
+  A = 25493/72000
+  scoreGate(s) = decide(B(s) < A).
+
+This is exact rational arithmetic, with no numerical tolerance.
+The profile list is a finite representation of an L1 step function.
+The numerical gate cannot certify the arithmetic or analytic premises.
+
+Fix a registry R before search. It interprets a raw finite code into
+a family F with dimensions h(k), rational numerator W_k and actual
+natural-number pole list J_k, an admitted cofinal scale predicate S(k),
+a total bucket rule for each (k,p), and a list of rank accounting terms
+(b_j,r_j) for each (k,p). The rank budget is sum_j b_j r_j.
+The registry is currently a typed interface; a concrete terminating
+generator-language decoder, rank proof templates and proof checker
+implementation are future construction work. The endpoint is universal
+in the fixed registry, not an assertion that arbitrary mathematical
+functions are computably encoded or that the verifier is complete.
+
+For a finite bit word w of length n choose probability 2^(-2n-1):
+sample the geometric length n with probability 2^(-n-1), then n
+independent fair bits. Summing over the 2^n words of length n and over
+n>=0 gives total mass one. Each finite word has positive mass.
+Proof objects may be checked externally with a bounded checker.
+All failures reject; no termination of the overall search is asserted.
+The finite word decoder may return none. A positive numerical gate
+alone does not return IRRATIONAL.
+
+3. ACTUAL DETERMINANT AND EXACT ARITHMETIC PARTITION
+
+For the one decoded family use the existing AffineMomentDeterminant,
+CanonicalNormalization and NormalizedCofinalBridge definitions:
+
+  z = Re(riemannZeta 7)
+  P_k(X) = actual affine moment determinant,
+  P_k^+ = positive leading-coefficient normalization,
+  D_k = canonical coefficient denominator,
+  Q_k = D_k P_k^+ in Z[X].
+
+Define c(k,p)=v_p(D_k), and partition the actual prime support at
+p <= floor(k/5), without freely chosen Lsmall/Llarge factors.
+
+  Dsmall(k) = product_(p in primeFactors(D_k), p<=k/5) p^c(k,p)
+  Dlarge(k) = product_(p in primeFactors(D_k), p>k/5) p^c(k,p).
+
+Exact factorization gives D_k=Dlarge(k)Dsmall(k). Both are positive.
+For f(k)=P_k^+(z)Dlarge(k), Q_k(z)=f(k)Dsmall(k).
+If h(k)<=k then deg Q_k<=k. Raw positivity implies f(k)>0.
+These identities are constructed, not arbitrary certificate fields.
+
+The total bucket map labels every small-support prime by one regular
+cell i or the exceptional tag none. A prime assigned to a regular cell
+must lie in its rational half-open interval p/k. The exceptional tag
+is charged the actual weighted valuation cost, not a free residual.
+
+Let M_i(k)=sum over regular bucket i of log p, and
+C_i(k)=sum over that bucket of c(k,p) log p. Let C_exc(k) be the
+corresponding actual exceptional cost. Then exactly
+
+  log Dsmall(k) = C_exc(k) + sum_i C_i(k).
+
+The proof uses the finite fiberwise sum identity. At a positive prime
+log p>=0. A checked matrix bound c(k,p)<=rankBudget(k,p) and a
+checked height bound rankBudget(k,p)<=k height_i imply
+
+  C_i(k)<=k height_i M_i(k).
+
+The full-pole matrix decomposition is a provider to be proved by the
+certificate. Listing rank terms does not establish this bound.
+
+4. CHECKED ASYMPTOTIC TRANSFER
+
+For all k in the same cofinal set S, require admissible poles,
+h(k)<=k and raw determinant positivity. Require the rank bound
+on those scales and the height bound eventually on S.
+
+For each epsilon>0 require, eventually on S for every cell i,
+
+  sum_(p<=k/5, left_i<p/k<=right_i) log p
+       <= k(width_i+epsilon).
+
+This fixed rational-window estimate is an ordinary PNT interface.
+It is not a moving-modulus conjecture. The present Lean source
+requires a checked proof of the estimate; a full formal PNT adapter
+has not yet been attached. Since each bucket is contained in its
+cell, it bounds M_i(k). Also require eventually on S
+
+  C_exc(k) <= k^2(sigma+epsilon).
+
+Given any epsilon>0 put H=sum_i height_i>=0 and
+u=(epsilon/2)/(H+1)>0. Apply the window estimate with u and the
+exceptional estimate with epsilon/2. For all sufficiently large k
+in S,
+
+  C_i(k) <= k^2 height_i(width_i+u)
+  log Dsmall(k) <= k^2[B(s)+epsilon/2+H*u]
+                <= k^2[B(s)+epsilon].
+
+This derives the aggregate bound from actual costs, rather than
+assuming the conclusion as an independent RE-03 field.
+The finite sum uses the exact rational norm cast into the reals.
+
+5. A PRIORI IRRATIONALITY RECEIVER
+
+The same decoded family and scales must supply, for each epsilon>0,
+eventually on S,
+
+  log f(k) <= -(A-epsilon)k^2.
+
+The positivity and energy proof must refer to the SAME actual moment
+determinant and actual large-prime factor. The paper energy result
+for a previous particular family is not automatically a proof for
+every seed.
+
+Assume the checked certificate and the exact strict gate B(s)<A.
+Set delta=(A-B(s))/3>0. Apply the two eventual bounds at delta.
+For arbitrarily large common scales,
+
+  0<Q_k(z)<=exp(-delta k^2), deg Q_k<=k.
+
+If z=a/b, b>0, then b^k Q_k(z) is a positive integer, whereas
+it is at most exp(k log b-delta k^2), which tends to zero.
+This contradiction uses the existing FactorBudget and PolynomialBridge
+receivers and excludes every possible rational denominator.
+
+Thus, for every fixed registry R,
+
+  (exists s, CertifiedHit(R,s)) => Irrational(Re(riemannZeta 7)).
+
+No existential hit is asserted. No use of the false former weighted
+Kummer assumption or the old four-RE wrapper is necessary.
+
+6. SOUND PROOF ADMISSION AND SNIPA SIGN
+
+VerifiedSeed(R,s) contains the interpreted mathematical family,
+the equality binding it to R(s), and the proof of all the certificate
+obligations. CertifiedHit is Nonempty(VerifiedSeed(R,s)) AND the
+decidable exact rational score gate. A typed result is mandatory.
+
+  W(s,none) = 1
+  W(s,some verified) = B(s)-A.
+
+Negative W implies a CertifiedHit and therefore irrationality.
+Equivalently, if z is rational, every such signed witness is nonnegative.
+The finite-word trial first decodes, then checks the exact score,
+then calls the typed proof checker. Rejections return none.
+An accepted typed result is sound. This interface is not yet a
+standalone executable proof verifier.
+
+7. LEAN SPINE / SOURCE ADMISSION
+
+Canonical folder: attack-on-zeta-odd/Zeta7Spine/L1RNG/
+Edges:
+  RationalProfile_uncompiled.lean
+  MatrixSieve_uncompiled.lean
+  SeedSpace_uncompiled.lean
+Bridges:
+  AsymptoticTransfer_uncompiled.lean
+  CertifiedHit_uncompiled.lean
+  MasterImplication_uncompiled.lean
+  SignedWitness_uncompiled.lean
+Opt-in root: attack-on-zeta-odd/Zeta7L1RNG_uncompiled.lean.
+Endpoint:
+  Zeta7Spine.L1RNG.ZETA7_L1_RNG_MASTER_IMPLICATION
+
+No new default imports, no modification to the old RE wrapper, no
+native migration, no proof hit, no Lean execution or certification.
+All new Lean files remain _uncompiled. Remaining work includes native
+source checking, concrete code registry, formal ordinary PNT window
+adapter, local matrix proof rules, and analytic certificate attachment.
+This is B-Tier prepared source and proof architecture only.
