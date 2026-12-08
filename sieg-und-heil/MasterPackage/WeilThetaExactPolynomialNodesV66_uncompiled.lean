@@ -49,34 +49,39 @@ def exactPolynomialNodePacket
         (‖b-a‖*((1/2+R.R^2*thetaMassConstant R.B)/R.diskRadius))/(J:ℝ)
         ≤ ‖xiPolynomial R.K m.coefficient
           (CountRectangle.segment a b (unitNode J j))‖) :
-    R.EdgeNodePacket m where
-  J := J
-  J_pos := hJ
-  μ := μ
-  μ_pos := hμ
-  η0 := 0
-  η0_nonneg := le_rfl
-  η1 := 0
-  η1_nonneg := le_rfl
-  ηRound := 0
-  ηRound_nonneg := le_rfl
-  xiValue := fun j =>
-    xiPolynomial R.K m.coefficient (CountRectangle.segment a b (unitNode J j))
-  derivativeValue := fun j =>
-    deriv (xiPolynomial R.K m.coefficient)
-      (CountRectangle.segment a b (unitNode J j))
-  integrandValue := fun j =>
-    (derivativeValue j/xiValue j)*(b-a)
-  xi_eval := by
-    intro j hj
-    simp
-  deriv_eval := by
-    intro j hj
-    simp
-  sample_gap := hgap
-  integrand_round := by
-    intro j hj
-    simp
+    R.EdgeNodePacket m := by
+  let polynomial : ℂ→ℂ := xiPolynomial R.K m.coefficient
+  let nodePoint : ℕ→ℂ :=
+    fun j => CountRectangle.segment a b (unitNode J j)
+  let xiValue : ℕ→ℂ := fun j => polynomial (nodePoint j)
+  let derivativeValue : ℕ→ℂ := fun j => deriv polynomial (nodePoint j)
+  refine {
+    J := J
+    J_pos := hJ
+    μ := μ
+    μ_pos := hμ
+    η0 := 0
+    η0_nonneg := le_rfl
+    η1 := 0
+    η1_nonneg := le_rfl
+    ηRound := 0
+    ηRound_nonneg := le_rfl
+    xiValue := xiValue
+    derivativeValue := derivativeValue
+    integrandValue := fun j => (derivativeValue j/xiValue j)*(b-a)
+    xi_eval := ?_
+    deriv_eval := ?_
+    sample_gap := ?_
+    integrand_round := ?_
+  }
+  · intro j hj
+    simp [xiValue,polynomial,nodePoint]
+  · intro j hj
+    simp [derivativeValue,polynomial,nodePoint]
+  · intro j hj
+    simpa [xiValue,polynomial,nodePoint] using hgap j hj
+  · intro j hj
+    simp [derivativeValue,xiValue,polynomial,nodePoint]
 
 /-- Rational Gaussian moment table plus exact polynomial evaluations
     yields the V51 edge packet. No Xi or derivative evaluation oracle is
@@ -88,17 +93,21 @@ def generatedExactThetaMomentEdgePacket
     (μ : ℝ) (hμ : 0<μ)
     (hgap : ∀ j, j≤J,
       μ+xiApproxRadius R.B R.R R.T R.K
-          ((autoGaussianThetaMomentTable T N R.K J p Nlog hT hJ).error)+
+          ((thetaMomentPacketForEdge R
+            (autoGaussianThetaMomentTableOnRegion R T N R.K J p Nlog
+              hT hJ hTR) R.hT).error)+
         (‖b-a‖*((1/2+R.R^2*thetaMassConstant R.B)/R.diskRadius))/(J:ℝ)
         ≤ ‖xiPolynomial R.K
           (thetaMomentPacketForEdge R
-            (autoGaussianThetaMomentTable T N R.K J p Nlog hT hJ) R.hT).coefficient
+            (autoGaussianThetaMomentTableOnRegion R T N R.K J p Nlog
+              hT hJ hTR) R.hT).coefficient
           (CountRectangle.segment a b (unitNode J j))‖) :
     ThetaMomentEdgePacket a b := by
-  let m := thetaMomentPacketForEdge R
-    (autoGaussianThetaMomentTable T N R.K J p Nlog hT hJ) R.hT
+  let M := autoGaussianThetaMomentTableOnRegion R T N R.K J p Nlog
+    hT hJ hTR
+  let m := thetaMomentPacketForEdge R M R.hT
   let nodes := exactPolynomialNodePacket R m J hJ μ hμ (by
-    simpa [m,autoGaussianThetaMomentTableOnRegion] using hgap)
+    simpa [m,M] using hgap)
   exact autoGaussianThetaMomentEdgePacket R T N J p Nlog hT hJ hTR nodes
 
 /-- The remaining sample gap is a finite set of exact inequalities;
