@@ -1,0 +1,5 @@
+AX01.supplication_03: Reindexing
+Status: B_TIER_DERIVATION_PLAN
+Multiplication by t permutes K, so S=sum x^k=t^k*S. Cancel 1-t^k to get S=0. No primitive-root theorem required.
+References: E01 E02 E05 E06 E07 E08 C01
+Open: exact Lean signatures, proof implementation and authorized native verification.

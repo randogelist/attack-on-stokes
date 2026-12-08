@@ -1,0 +1,7 @@
+CORE — Definitions and interfaces
+Status: B_TIER_PLANNED
+Requires: none
+Proposed public exports: imageCard, fibre, expression circuit, shared-register program
+References: E01 E02 E15 E16 E17 E18 E19 E20 (package-root endpoints/B-Tier.txt)
+S1 Finite field: K=ZMod q with Fact q.Prime. A(F)=univ.image F.eval, fibre=univ.filter (F.eval x=a), s=card A. q=2 included. Nonconstant evaluation, not only positive polynomial degree.
+S2 Circuit semantics: Reuse or isolate the generic Monster expression syntax and shared-register program syntax. Keep mulDepth and mulCount distinct. No Mersenne or torus assumptions.

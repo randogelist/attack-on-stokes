@@ -1,0 +1,5 @@
+AX03.supplication_03: Sum and degree
+Status: B_TIER_DERIVATION_PLAN
+Sum G.eval=c*(card B cast)!=0. There are s-1 factors, each degree <=natDegree F, so natDegree G <= (s-1)*natDegree F.
+References: E01 E02 E12 E13 E14 E21 C03
+Open: exact Lean signatures, proof implementation and authorized native verification.

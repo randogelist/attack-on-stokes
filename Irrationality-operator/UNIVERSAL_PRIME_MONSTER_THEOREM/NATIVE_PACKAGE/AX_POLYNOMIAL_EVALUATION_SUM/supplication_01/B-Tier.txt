@@ -1,0 +1,5 @@
+AX02.supplication_01: Support expansion
+Status: B_TIER_DERIVATION_PLAN
+Expand G.eval x as sum_{i in G.support} G.coeff i*x^i. Supported exponents i<=natDegree G<q-1. Zero polynomial allowed.
+References: E09 E10 E11 C02
+Open: exact Lean signatures, proof implementation and authorized native verification.

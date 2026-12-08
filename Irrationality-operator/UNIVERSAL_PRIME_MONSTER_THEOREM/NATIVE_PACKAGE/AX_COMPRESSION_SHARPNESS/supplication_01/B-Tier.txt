@@ -1,0 +1,5 @@
+AX07.supplication_01: Power image
+Status: B_TIER_DERIVATION_PLAN
+Let 2<=s<=q, m=s-1 divide q-1, d=(q-1)/m>=1. F=X^d. For x!=0, (x^d)^m=1 by Fermat, so nonzero image has at most m values. Each nonzero output has <=d preimages by root counting; counting q-1 nonzero inputs gives at least m outputs. Add zero. No cyclic group assumption.
+References: E01 E03 E04 E05 E06 E07 E22 C07
+Open: exact Lean signatures, proof implementation and authorized native verification.

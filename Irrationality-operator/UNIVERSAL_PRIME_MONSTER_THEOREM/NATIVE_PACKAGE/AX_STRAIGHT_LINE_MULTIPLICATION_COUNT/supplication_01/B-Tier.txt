@@ -1,0 +1,5 @@
+AX06.supplication_01: Generic donor
+Status: B_TIER_DERIVATION_PLAN
+MonsterTheorem.StraightLine.Program.polynomial_degree_le and output_degree_le are generic. Isolate or port from MonsterTheoremStraightLine.lean, which imports MonsterTheoremOptimality. Preserve register sharing.
+References: E18 E19 E20 C06
+Open: exact Lean signatures, proof implementation and authorized native verification.

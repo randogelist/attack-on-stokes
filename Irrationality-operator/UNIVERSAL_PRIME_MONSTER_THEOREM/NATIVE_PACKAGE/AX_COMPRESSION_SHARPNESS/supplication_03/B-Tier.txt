@@ -1,0 +1,5 @@
+AX07.supplication_03: Sharp depth
+Status: B_TIER_DERIVATION_PLAN
+For 1<=d<=2^t, induct on t and split d>1 into positive exponents <=2^(t-1). This constructs balanced expression depth <=t. AX05 forces least t with d<=2^t. No claim of exact shared multiplication count.
+References: E01 E03 E04 E05 E06 E07 E22 C07
+Open: exact Lean signatures, proof implementation and authorized native verification.

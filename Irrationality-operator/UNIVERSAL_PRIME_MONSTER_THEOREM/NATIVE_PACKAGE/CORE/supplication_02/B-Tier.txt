@@ -1,0 +1,5 @@
+CORE.supplication_02: Circuit semantics
+Status: B_TIER_DERIVATION_PLAN
+Reuse or isolate the generic Monster expression syntax and shared-register program syntax. Keep mulDepth and mulCount distinct. No Mersenne or torus assumptions.
+References: E01 E02 E15 E16 E17 E18 E19 E20
+Open: exact Lean signatures, proof implementation and authorized native verification.

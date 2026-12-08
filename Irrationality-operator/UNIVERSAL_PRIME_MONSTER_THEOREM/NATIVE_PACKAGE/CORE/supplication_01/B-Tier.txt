@@ -1,0 +1,5 @@
+CORE.supplication_01: Finite field
+Status: B_TIER_DERIVATION_PLAN
+K=ZMod q with Fact q.Prime. A(F)=univ.image F.eval, fibre=univ.filter (F.eval x=a), s=card A. q=2 included. Nonconstant evaluation, not only positive polynomial degree.
+References: E01 E02 E15 E16 E17 E18 E19 E20
+Open: exact Lean signatures, proof implementation and authorized native verification.

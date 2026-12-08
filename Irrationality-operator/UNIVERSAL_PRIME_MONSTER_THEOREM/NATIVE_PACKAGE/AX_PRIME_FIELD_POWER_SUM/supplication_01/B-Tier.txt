@@ -1,0 +1,5 @@
+AX01.supplication_01: Zero exponent
+Status: B_TIER_DERIVATION_PLAN
+For k=0, sum of 1 over K equals q cast into K, hence zero. Includes 0^0=1.
+References: E01 E02 E05 E06 E07 E08 C01
+Open: exact Lean signatures, proof implementation and authorized native verification.

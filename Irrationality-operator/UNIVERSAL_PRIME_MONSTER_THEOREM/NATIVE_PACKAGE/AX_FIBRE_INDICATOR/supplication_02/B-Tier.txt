@@ -1,0 +1,5 @@
+AX03.supplication_02: Unnormalized indicator
+Status: B_TIER_DERIVATION_PLAN
+G=product_{b in A.erase a}(F-C b). On B, G.eval x=c=product_{b in A.erase a}(a-b)!=0; off B, factor b=F.eval x makes G.eval x=0. No division.
+References: E01 E02 E12 E13 E14 E21 C03
+Open: exact Lean signatures, proof implementation and authorized native verification.

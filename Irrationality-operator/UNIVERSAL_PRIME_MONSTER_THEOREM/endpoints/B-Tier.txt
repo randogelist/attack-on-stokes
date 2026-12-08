@@ -1,0 +1,127 @@
+UNIVERSAL_PRIME_MONSTER_THEOREM — B-TIER REFERENCE REGISTER
+Repository: randogelist/attack-on-stokes; inspected revision ca7b112eddde373a6a7d330acb0c2b506ceec41c
+Foundation: Lean 4.33.0 / NativeMathlib433 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+Actual Mathlib sources: LeanCutout/NativeMathlib/MMSMFoundation/Mathlib.
+22 observed source entries (some grouped); 7 planned construction/interface entries.
+Source observation is not native verification or import availability.
+
+E01 — ZMod.card
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  finite field cardinality
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/ZMod/Defs.lean#L166
+
+E02 — ZMod.natCast_eq_zero_iff
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  cast zero iff divisibility
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/ZMod/Basic.lean#L519
+
+E03 — ZMod.pow_card_sub_one_eq_one
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  Fermat
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/FieldTheory/Finite/Basic.lean#L608
+
+E04 — ZMod.pow_card_sub_one
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  binary power indicator
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/FieldTheory/Finite/Basic.lean#L613
+
+E05 — Polynomial.card_roots'
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  root count
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/Polynomial/Roots.lean#L80
+
+E06 — Polynomial.card_le_degree_of_subset_roots
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  distinct roots <= degree
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/Polynomial/Roots.lean#L136
+
+E07 — Polynomial.mem_roots
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  root membership
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/Polynomial/Roots.lean#L110
+
+E08 — Polynomial.eval_sub
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  evaluation of subtraction
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L766
+
+E09 — Polynomial.eval_eq_sum
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  coefficient support expansion
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L256
+
+E10 — Polynomial.eval_monomial
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  monomial evaluation
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L299
+
+E11 — Polynomial.sum_monomial_eq
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  sum of monomials
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/Polynomial/Basic.lean#L921
+
+E12 — Polynomial.eval_prod
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  evaluation of product
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L675
+
+E13 — Polynomial.natDegree_prod
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  degree sum for nonzero factors
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/Polynomial/BigOperators.lean#L370
+
+E14 — Polynomial.natDegree_sub_C
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  subtract constant preserves natDegree
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/Polynomial/Degree/Operations.lean#L552
+
+E15 — MonsterTheorem.Circuit
+  PROJECT_SOURCE_DONOR; port/extraction pending
+  generic expression syntax
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/attack-on-primes/MonsterTheorem.lean#L35
+
+E16 — MonsterTheorem.Circuit.polynomial / mulDepth
+  PROJECT_SOURCE_DONOR; port/extraction pending
+  semantics; depth at line 51
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/attack-on-primes/MonsterTheorem.lean#L44
+
+E17 — MonsterTheorem.Circuit.degree_le
+  PROJECT_SOURCE_DONOR; port/extraction pending
+  degree <= 2^depth
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/attack-on-primes/MonsterTheorem.lean#L61
+
+E18 — MonsterTheorem.StraightLine.Program
+  PROJECT_SOURCE_DONOR; port/extraction pending
+  register program syntax
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/attack-on-primes/MonsterTheoremStraightLine.lean#L35
+
+E19 — MonsterTheorem.StraightLine.Program.polynomial / output / mulCount
+  PROJECT_SOURCE_DONOR; port/extraction pending
+  semantics; output line 66, count line 76
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/attack-on-primes/MonsterTheoremStraightLine.lean#L47
+
+E20 — MonsterTheorem.StraightLine.Program.polynomial_degree_le / output_degree_le
+  PROJECT_SOURCE_DONOR; port/extraction pending
+  degree <=2^mulCount; output bound line 168
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/attack-on-primes/MonsterTheoremStraightLine.lean#L101
+
+E21 — Polynomial.natDegree_comp_le
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  optional composition route
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/Polynomial/Degree/Lemmas.lean#L40
+
+E22 — Polynomial.eval_X / eval_C
+  PINNED_FOUNDATION_SOURCE_OBSERVED
+  constants and X (line 295)
+  https://github.com/randogelist/attack-on-stokes/blob/ca7b112eddde373a6a7d330acb0c2b506ceec41c/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/Polynomial/Eval/Defs.lean#L283
+
+PLANNED_NOT_FORMALIZED
+C01: finite sum reindexing and root-count multiplier construction
+C02: support degree bound and finite sum interchange
+C03: image/filter/erase cardinality and finite product/sum identities
+C04: AX04 compression theorem
+C05: AX05 expression depth
+C06: AX06 straight-line count
+C07: AX07 divisor and binary sharpness
+
+Mersenne-specific public roots, torus theorem and FactorExtrema excluded as premises. No exhaustive project-wide search claimed.

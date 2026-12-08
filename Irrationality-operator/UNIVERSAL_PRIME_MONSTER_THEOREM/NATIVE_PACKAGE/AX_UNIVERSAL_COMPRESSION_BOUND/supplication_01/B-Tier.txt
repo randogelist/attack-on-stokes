@@ -1,0 +1,5 @@
+AX04.supplication_01: Contradiction
+Status: B_TIER_DERIVATION_PLAN
+If (s-1)*natDegree F<q-1, AX03 supplies G with degree below q-1 and nonzero sum. AX02 gives zero. Therefore q-1<=(s-1)*natDegree F.
+References: C04
+Open: exact Lean signatures, proof implementation and authorized native verification.

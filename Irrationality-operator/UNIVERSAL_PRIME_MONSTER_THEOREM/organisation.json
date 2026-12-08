@@ -8,16 +8,85 @@
       {
         "id": "CORE",
         "folder": "CORE",
-        "role": "Prime-field polynomial and circuit definitions",
-        "requires": []
+        "role": "Definitions and interfaces",
+        "requires": [],
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "main_endpoints": {
+          "folder": "main-endpoints",
+          "index": "B-Tier.txt",
+          "planned_exports": [
+            "imageCard",
+            "fibre",
+            "expression circuit",
+            "shared-register program"
+          ]
+        },
+        "supplications": [
+          {
+            "folder": "supplication_01",
+            "index": "B-Tier.txt",
+            "role": "Finite field"
+          },
+          {
+            "folder": "supplication_02",
+            "index": "B-Tier.txt",
+            "role": "Circuit semantics"
+          }
+        ],
+        "endpoint_references": [
+          "E01",
+          "E02",
+          "E15",
+          "E16",
+          "E17",
+          "E18",
+          "E19",
+          "E20"
+        ],
+        "status": "B_TIER_PLANNED"
       },
       {
         "id": "AX01",
         "folder": "AX_PRIME_FIELD_POWER_SUM",
-        "role": "Power-sum cancellation below q-1",
+        "role": "Power-sum cancellation",
         "requires": [
           "CORE"
-        ]
+        ],
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "main_endpoints": {
+          "folder": "main-endpoints",
+          "index": "B-Tier.txt",
+          "planned_exports": [
+            "prime_field_power_sum_zero"
+          ]
+        },
+        "supplications": [
+          {
+            "folder": "supplication_01",
+            "index": "B-Tier.txt",
+            "role": "Zero exponent"
+          },
+          {
+            "folder": "supplication_02",
+            "index": "B-Tier.txt",
+            "role": "Nontrivial multiplier"
+          },
+          {
+            "folder": "supplication_03",
+            "index": "B-Tier.txt",
+            "role": "Reindexing"
+          }
+        ],
+        "endpoint_references": [
+          "E01",
+          "E02",
+          "E05",
+          "E06",
+          "E07",
+          "E08",
+          "C01"
+        ],
+        "status": "B_TIER_PLANNED"
       },
       {
         "id": "AX02",
@@ -25,52 +94,231 @@
         "role": "Polynomial evaluation-sum cancellation",
         "requires": [
           "AX01"
-        ]
+        ],
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "main_endpoints": {
+          "folder": "main-endpoints",
+          "index": "B-Tier.txt",
+          "planned_exports": [
+            "polynomial_eval_sum_zero_of_natDegree_lt"
+          ]
+        },
+        "supplications": [
+          {
+            "folder": "supplication_01",
+            "index": "B-Tier.txt",
+            "role": "Support expansion"
+          },
+          {
+            "folder": "supplication_02",
+            "index": "B-Tier.txt",
+            "role": "Finite sums"
+          }
+        ],
+        "endpoint_references": [
+          "E09",
+          "E10",
+          "E11",
+          "C02"
+        ],
+        "status": "B_TIER_PLANNED"
       },
       {
         "id": "AX03",
         "folder": "AX_FIBRE_INDICATOR",
-        "role": "Indicator of a nonempty proper fibre; nonzero field sum and degree bound",
+        "role": "Nonzero fibre sum and degree control",
         "requires": [
           "CORE"
-        ]
+        ],
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "main_endpoints": {
+          "folder": "main-endpoints",
+          "index": "B-Tier.txt",
+          "planned_exports": [
+            "fibre_indicator_sum_ne_zero",
+            "fibre_indicator_natDegree_le"
+          ]
+        },
+        "supplications": [
+          {
+            "folder": "supplication_01",
+            "index": "B-Tier.txt",
+            "role": "Fibre cardinality"
+          },
+          {
+            "folder": "supplication_02",
+            "index": "B-Tier.txt",
+            "role": "Unnormalized indicator"
+          },
+          {
+            "folder": "supplication_03",
+            "index": "B-Tier.txt",
+            "role": "Sum and degree"
+          }
+        ],
+        "endpoint_references": [
+          "E01",
+          "E02",
+          "E12",
+          "E13",
+          "E14",
+          "E21",
+          "C03"
+        ],
+        "status": "B_TIER_PLANNED"
       },
       {
         "id": "AX04",
         "folder": "AX_UNIVERSAL_COMPRESSION_BOUND",
-        "role": "(image cardinality - 1) * polynomial natDegree >= q - 1",
+        "role": "Universal polynomial degree obstruction",
         "requires": [
           "AX02",
           "AX03"
-        ]
+        ],
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "main_endpoints": {
+          "folder": "main-endpoints",
+          "index": "B-Tier.txt",
+          "planned_exports": [
+            "UNIVERSAL_PRIME_POLYNOMIAL_COMPRESSION"
+          ]
+        },
+        "supplications": [
+          {
+            "folder": "supplication_01",
+            "index": "B-Tier.txt",
+            "role": "Contradiction"
+          },
+          {
+            "folder": "supplication_02",
+            "index": "B-Tier.txt",
+            "role": "Public interface"
+          }
+        ],
+        "endpoint_references": [
+          "C04"
+        ],
+        "status": "B_TIER_PLANNED"
       },
       {
         "id": "AX05",
         "folder": "AX_EXPRESSION_CIRCUIT_DEPTH",
-        "role": "Expression-circuit degree growth and compression-depth bound",
+        "role": "Multiplication depth",
         "requires": [
           "CORE",
           "AX04"
-        ]
+        ],
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "main_endpoints": {
+          "folder": "main-endpoints",
+          "index": "B-Tier.txt",
+          "planned_exports": [
+            "UNIVERSAL_PRIME_EXPRESSION_DEPTH"
+          ]
+        },
+        "supplications": [
+          {
+            "folder": "supplication_01",
+            "index": "B-Tier.txt",
+            "role": "Generic donor"
+          },
+          {
+            "folder": "supplication_02",
+            "index": "B-Tier.txt",
+            "role": "Transfer"
+          }
+        ],
+        "endpoint_references": [
+          "E15",
+          "E16",
+          "E17",
+          "C05"
+        ],
+        "status": "B_TIER_PLANNED"
       },
       {
         "id": "AX06",
         "folder": "AX_STRAIGHT_LINE_MULTIPLICATION_COUNT",
-        "role": "Shared-register degree growth and multiplication-count bound",
+        "role": "Shared multiplication count",
         "requires": [
           "CORE",
           "AX04"
-        ]
+        ],
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "main_endpoints": {
+          "folder": "main-endpoints",
+          "index": "B-Tier.txt",
+          "planned_exports": [
+            "UNIVERSAL_PRIME_STRAIGHT_LINE_COUNT"
+          ]
+        },
+        "supplications": [
+          {
+            "folder": "supplication_01",
+            "index": "B-Tier.txt",
+            "role": "Generic donor"
+          },
+          {
+            "folder": "supplication_02",
+            "index": "B-Tier.txt",
+            "role": "Transfer"
+          }
+        ],
+        "endpoint_references": [
+          "E18",
+          "E19",
+          "E20",
+          "C06"
+        ],
+        "status": "B_TIER_PLANNED"
       },
       {
         "id": "AX07",
         "folder": "AX_COMPRESSION_SHARPNESS",
-        "role": "Binary compression sharpness; divisor-case degree sharpness; no general gate-count equality claim",
+        "role": "Degree and depth sharpness",
         "requires": [
           "CORE",
           "AX04",
           "AX05"
-        ]
+        ],
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "main_endpoints": {
+          "folder": "main-endpoints",
+          "index": "B-Tier.txt",
+          "planned_exports": [
+            "UNIVERSAL_PRIME_DIVISOR_DEGREE_SHARP",
+            "UNIVERSAL_PRIME_DIVISOR_DEPTH_SHARP",
+            "UNIVERSAL_PRIME_BINARY_SHARP"
+          ]
+        },
+        "supplications": [
+          {
+            "folder": "supplication_01",
+            "index": "B-Tier.txt",
+            "role": "Power image"
+          },
+          {
+            "folder": "supplication_02",
+            "index": "B-Tier.txt",
+            "role": "Sharp degree"
+          },
+          {
+            "folder": "supplication_03",
+            "index": "B-Tier.txt",
+            "role": "Sharp depth"
+          }
+        ],
+        "endpoint_references": [
+          "E01",
+          "E03",
+          "E04",
+          "E05",
+          "E06",
+          "E07",
+          "E22",
+          "C07"
+        ],
+        "status": "B_TIER_PLANNED"
       }
     ],
     "bridges": [],
@@ -88,24 +336,31 @@
     "folder": "endpoints",
     "index": "B-Tier.txt",
     "role": "project_theorem_reference_register",
-    "scope": "Prime-field sums, polynomial indicators, degree bounds, generic Monster arithmetic circuits and shared-register programs",
+    "existing_references": 22,
+    "planned_entries": 7,
+    "total_entries": 29,
+    "latest_collection_source": "ca7b112eddde373a6a7d330acb0c2b506ceec41c",
     "lean_import": false
   },
   "planning": {
-    "status": "LAYOUT_PROPOSED_ONLY",
+    "status": "B_TIER_HEURISTIC_LAYOUT_SOURCE_INDEXED",
     "template": "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/organisation.json",
-    "node_convention": {
-      "entrypoint": "SUB_PACKAGE_MAIN.lean",
-      "main_endpoints": "main-endpoints",
-      "supplications": "supplication_0X"
-    },
+    "template_note": "Physical NATIVE_PACKAGE as previously agreed, unlike legacy direct FDSP2 AX paths.",
     "target_premises": [
-      "q is prime",
-      "image cardinality is at least two"
+      "q prime",
+      "image cardinality >=2"
     ],
     "source_implemented": false,
+    "lean_files": "comment-only reserved entrypoints",
     "compiler_assigned": false,
     "work_pass": false,
-    "final_certification": false
+    "final_certification": false,
+    "foundation": {
+      "name": "NativeMathlib433",
+      "toolchain": "leanprover/lean4:v4.33.0",
+      "mathlib_pin": "db584cd6d46c92f209a44c0f1c829460d327499d",
+      "source_directory": "LeanCutout/NativeMathlib/MMSMFoundation"
+    },
+    "provider_observed_revision": "286f544daf68c3dbb0aba5f3493f105d92157d78"
   }
 }

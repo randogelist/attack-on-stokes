@@ -1,0 +1,5 @@
+AX04.supplication_02: Public interface
+Status: B_TIER_DERIVATION_PLAN
+Quantify over q prime and all F with imageCard>=2. AX02/03 are proved suppliers, not extra assumptions; use Nat inequalities, logs only as corollaries.
+References: C04
+Open: exact Lean signatures, proof implementation and authorized native verification.

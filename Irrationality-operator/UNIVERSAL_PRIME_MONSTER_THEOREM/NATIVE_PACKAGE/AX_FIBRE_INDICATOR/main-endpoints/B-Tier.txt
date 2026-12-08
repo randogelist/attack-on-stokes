@@ -1,0 +1,8 @@
+AX03 — Nonzero fibre sum and degree control
+Status: B_TIER_PLANNED
+Requires: CORE
+Proposed public exports: fibre_indicator_sum_ne_zero, fibre_indicator_natDegree_le
+References: E01 E02 E12 E13 E14 E21 C03 (package-root endpoints/B-Tier.txt)
+S1 Fibre cardinality: For A=image F, s=card A>=2, choose a in A. Fibre B of a is nonempty and proper. 1<=card B<=q-1, so its cast to ZMod q is nonzero.
+S2 Unnormalized indicator: G=product_{b in A.erase a}(F-C b). On B, G.eval x=c=product_{b in A.erase a}(a-b)!=0; off B, factor b=F.eval x makes G.eval x=0. No division.
+S3 Sum and degree: Sum G.eval=c*(card B cast)!=0. There are s-1 factors, each degree <=natDegree F, so natDegree G <= (s-1)*natDegree F.

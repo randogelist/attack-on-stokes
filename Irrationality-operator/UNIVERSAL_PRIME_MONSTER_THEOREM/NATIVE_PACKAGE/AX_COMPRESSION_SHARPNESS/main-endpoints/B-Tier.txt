@@ -1,0 +1,8 @@
+AX07 — Degree and depth sharpness
+Status: B_TIER_PLANNED
+Requires: CORE, AX04, AX05
+Proposed public exports: UNIVERSAL_PRIME_DIVISOR_DEGREE_SHARP, UNIVERSAL_PRIME_DIVISOR_DEPTH_SHARP, UNIVERSAL_PRIME_BINARY_SHARP
+References: E01 E03 E04 E05 E06 E07 E22 C07 (package-root endpoints/B-Tier.txt)
+S1 Power image: Let 2<=s<=q, m=s-1 divide q-1, d=(q-1)/m>=1. F=X^d. For x!=0, (x^d)^m=1 by Fermat, so nonzero image has at most m values. Each nonzero output has <=d preimages by root counting; counting q-1 nonzero inputs gives at least m outputs. Add zero. No cyclic group assumption.
+S2 Sharp degree: F=X^d has degree d, and AX04 forces >=d for s outputs. s=2 always works with d=q-1, including q=2. Nondivisor cases only lower bounds.
+S3 Sharp depth: For 1<=d<=2^t, induct on t and split d>1 into positive exponents <=2^(t-1). This constructs balanced expression depth <=t. AX05 forces least t with d<=2^t. No claim of exact shared multiplication count.

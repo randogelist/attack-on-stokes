@@ -1,0 +1,7 @@
+AX04 — Universal polynomial degree obstruction
+Status: B_TIER_PLANNED
+Requires: AX02, AX03
+Proposed public exports: UNIVERSAL_PRIME_POLYNOMIAL_COMPRESSION
+References: C04 (package-root endpoints/B-Tier.txt)
+S1 Contradiction: If (s-1)*natDegree F<q-1, AX03 supplies G with degree below q-1 and nonzero sum. AX02 gives zero. Therefore q-1<=(s-1)*natDegree F.
+S2 Public interface: Quantify over q prime and all F with imageCard>=2. AX02/03 are proved suppliers, not extra assumptions; use Nat inequalities, logs only as corollaries.

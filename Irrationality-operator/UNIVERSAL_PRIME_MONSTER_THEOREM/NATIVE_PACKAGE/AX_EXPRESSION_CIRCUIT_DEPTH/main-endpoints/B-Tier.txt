@@ -1,0 +1,7 @@
+AX05 — Multiplication depth
+Status: B_TIER_PLANNED
+Requires: CORE, AX04
+Proposed public exports: UNIVERSAL_PRIME_EXPRESSION_DEPTH
+References: E15 E16 E17 C05 (package-root endpoints/B-Tier.txt)
+S1 Generic donor: MonsterTheorem.Circuit.degree_le is generic over Field K. Isolate or port it from attack-on-primes/MonsterTheorem.lean, which imports MonsterTheorem.Core. No direct cross-package import yet.
+S2 Transfer: Apply AX04 to c.polynomial and natDegree <=2^c.mulDepth. Nat monotonicity gives q-1 <= (imageCard-1)*2^mulDepth.

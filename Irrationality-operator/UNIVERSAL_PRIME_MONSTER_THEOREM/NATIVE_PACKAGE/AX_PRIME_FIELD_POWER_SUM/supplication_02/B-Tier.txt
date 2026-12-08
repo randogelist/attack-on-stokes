@@ -1,0 +1,5 @@
+AX01.supplication_02: Nontrivial multiplier
+Status: B_TIER_DERIVATION_PLAN
+For 0<k<q-1, X^k-1 is nonzero of degree k. Root counting produces t!=0 with t^k!=1; otherwise at least q-1 roots.
+References: E01 E02 E05 E06 E07 E08 C01
+Open: exact Lean signatures, proof implementation and authorized native verification.

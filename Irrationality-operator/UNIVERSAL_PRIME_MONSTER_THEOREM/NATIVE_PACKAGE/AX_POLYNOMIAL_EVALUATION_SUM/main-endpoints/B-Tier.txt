@@ -1,0 +1,7 @@
+AX02 — Polynomial evaluation-sum cancellation
+Status: B_TIER_PLANNED
+Requires: AX01
+Proposed public exports: polynomial_eval_sum_zero_of_natDegree_lt
+References: E09 E10 E11 C02 (package-root endpoints/B-Tier.txt)
+S1 Support expansion: Expand G.eval x as sum_{i in G.support} G.coeff i*x^i. Supported exponents i<=natDegree G<q-1. Zero polynomial allowed.
+S2 Finite sums: Swap finite sums and apply AX01 termwise, pulling out each coefficient. Obtain sum_x G.eval x=0.

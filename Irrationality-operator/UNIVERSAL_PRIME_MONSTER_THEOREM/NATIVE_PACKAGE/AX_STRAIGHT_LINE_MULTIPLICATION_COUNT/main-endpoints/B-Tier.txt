@@ -1,0 +1,7 @@
+AX06 — Shared multiplication count
+Status: B_TIER_PLANNED
+Requires: CORE, AX04
+Proposed public exports: UNIVERSAL_PRIME_STRAIGHT_LINE_COUNT
+References: E18 E19 E20 C06 (package-root endpoints/B-Tier.txt)
+S1 Generic donor: MonsterTheorem.StraightLine.Program.polynomial_degree_le and output_degree_le are generic. Isolate or port from MonsterTheoremStraightLine.lean, which imports MonsterTheoremOptimality. Preserve register sharing.
+S2 Transfer: Apply AX04 to P.output and natDegree <=2^P.mulCount. Obtain q-1 <= (imageCard-1)*2^mulCount. No arbitrary gate-count optimality assertion.

@@ -1,0 +1,50 @@
+UNIVERSAL_PRIME_MONSTER_THEOREM — B-TIER DERIVATION
+K=ZMod q, q prime. s(F)=card(image F.eval on all K).
+For all F with s(F)>=2: q-1 <= (s(F)-1)*F.natDegree.
+For all division-free expression circuits c with s(c.polynomial)>=2:
+q-1 <= (s(c.polynomial)-1)*2^c.mulDepth.
+For all shared-register programs P with s(P.output)>=2:
+q-1 <= (s(P.output)-1)*2^P.mulCount.
+For 2<=s<=q and (s-1) divides q-1, d=(q-1)/(s-1):
+minimum degree d and minimum expression depth least t with d<=2^t.
+Witness F=X^d. Binary case s=2 works for every prime.
+Independent universal quantifications for the two computational models.
+No claim of exact shared multiplication count or general cryptographic hardness.
+
+Proof spine:
+CORE (Definitions and interfaces) requires none
+Finite field: K=ZMod q with Fact q.Prime. A(F)=univ.image F.eval, fibre=univ.filter (F.eval x=a), s=card A. q=2 included. Nonconstant evaluation, not only positive polynomial degree.
+Circuit semantics: Reuse or isolate the generic Monster expression syntax and shared-register program syntax. Keep mulDepth and mulCount distinct. No Mersenne or torus assumptions.
+
+AX01 (Power-sum cancellation) requires CORE
+Zero exponent: For k=0, sum of 1 over K equals q cast into K, hence zero. Includes 0^0=1.
+Nontrivial multiplier: For 0<k<q-1, X^k-1 is nonzero of degree k. Root counting produces t!=0 with t^k!=1; otherwise at least q-1 roots.
+Reindexing: Multiplication by t permutes K, so S=sum x^k=t^k*S. Cancel 1-t^k to get S=0. No primitive-root theorem required.
+
+AX02 (Polynomial evaluation-sum cancellation) requires AX01
+Support expansion: Expand G.eval x as sum_{i in G.support} G.coeff i*x^i. Supported exponents i<=natDegree G<q-1. Zero polynomial allowed.
+Finite sums: Swap finite sums and apply AX01 termwise, pulling out each coefficient. Obtain sum_x G.eval x=0.
+
+AX03 (Nonzero fibre sum and degree control) requires CORE
+Fibre cardinality: For A=image F, s=card A>=2, choose a in A. Fibre B of a is nonempty and proper. 1<=card B<=q-1, so its cast to ZMod q is nonzero.
+Unnormalized indicator: G=product_{b in A.erase a}(F-C b). On B, G.eval x=c=product_{b in A.erase a}(a-b)!=0; off B, factor b=F.eval x makes G.eval x=0. No division.
+Sum and degree: Sum G.eval=c*(card B cast)!=0. There are s-1 factors, each degree <=natDegree F, so natDegree G <= (s-1)*natDegree F.
+
+AX04 (Universal polynomial degree obstruction) requires AX02, AX03
+Contradiction: If (s-1)*natDegree F<q-1, AX03 supplies G with degree below q-1 and nonzero sum. AX02 gives zero. Therefore q-1<=(s-1)*natDegree F.
+Public interface: Quantify over q prime and all F with imageCard>=2. AX02/03 are proved suppliers, not extra assumptions; use Nat inequalities, logs only as corollaries.
+
+AX05 (Multiplication depth) requires CORE, AX04
+Generic donor: MonsterTheorem.Circuit.degree_le is generic over Field K. Isolate or port it from attack-on-primes/MonsterTheorem.lean, which imports MonsterTheorem.Core. No direct cross-package import yet.
+Transfer: Apply AX04 to c.polynomial and natDegree <=2^c.mulDepth. Nat monotonicity gives q-1 <= (imageCard-1)*2^mulDepth.
+
+AX06 (Shared multiplication count) requires CORE, AX04
+Generic donor: MonsterTheorem.StraightLine.Program.polynomial_degree_le and output_degree_le are generic. Isolate or port from MonsterTheoremStraightLine.lean, which imports MonsterTheoremOptimality. Preserve register sharing.
+Transfer: Apply AX04 to P.output and natDegree <=2^P.mulCount. Obtain q-1 <= (imageCard-1)*2^mulCount. No arbitrary gate-count optimality assertion.
+
+AX07 (Degree and depth sharpness) requires CORE, AX04, AX05
+Power image: Let 2<=s<=q, m=s-1 divide q-1, d=(q-1)/m>=1. F=X^d. For x!=0, (x^d)^m=1 by Fermat, so nonzero image has at most m values. Each nonzero output has <=d preimages by root counting; counting q-1 nonzero inputs gives at least m outputs. Add zero. No cyclic group assumption.
+Sharp degree: F=X^d has degree d, and AX04 forces >=d for s outputs. s=2 always works with d=q-1, including q=2. Nondivisor cases only lower bounds.
+Sharp depth: For 1<=d<=2^t, induct on t and split d>1 into positive exponents <=2^(t-1). This constructs balanced expression depth <=t. AX05 forces least t with d<=2^t. No claim of exact shared multiplication count.
+
+No research axioms. Prime characteristic is essential to the fibre-cardinality cast. No implication for arbitrary algorithms, factoring, primality, division, branching, cryptographic inversion or cryptographic hardness. Omega(log q) is linear in bit length. All Lean implementation and verification pending.

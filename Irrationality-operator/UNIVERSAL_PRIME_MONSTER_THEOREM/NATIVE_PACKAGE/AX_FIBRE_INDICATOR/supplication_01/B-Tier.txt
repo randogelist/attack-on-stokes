@@ -1,0 +1,5 @@
+AX03.supplication_01: Fibre cardinality
+Status: B_TIER_DERIVATION_PLAN
+For A=image F, s=card A>=2, choose a in A. Fibre B of a is nonempty and proper. 1<=card B<=q-1, so its cast to ZMod q is nonzero.
+References: E01 E02 E12 E13 E14 E21 C03
+Open: exact Lean signatures, proof implementation and authorized native verification.
