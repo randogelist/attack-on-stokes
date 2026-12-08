@@ -9,7 +9,7 @@ Consequently `List.permutations` contains no duplicates, so passing to the
 finite-set enumeration loses nothing.  The number of distinct factor orders,
 and therefore the cardinality of each path/factorization space, is exactly
 
-`(Ω n)!`.
+`Nat.factorial (Ω n)`.
 
 This is an unconditional specialization of the finite-orbit package.  No
 multinomial enumeration bridge is required.
@@ -46,36 +46,38 @@ theorem squarefree_permutations_nodup {n : ℕ}
 /-- Exact number of distinct prime-factor orderings in the squarefree sector. -/
 theorem squarefree_primeFactorPermutationCount_eq_factorial
     {n : ℕ} (hn : Squarefree n) :
-    primeFactorPermutationCount n = (Ω n)! := by
+    primeFactorPermutationCount n = Nat.factorial (Ω n) := by
   calc
     primeFactorPermutationCount n =
         ((Stripping.ascendingFactors n).permutations.toFinset).card := rfl
     _ = (Stripping.ascendingFactors n).permutations.length :=
       List.toFinset_card_of_nodup
         (squarefree_permutations_nodup hn)
-    _ = ((Stripping.ascendingFactors n).length)! :=
+    _ = Nat.factorial ((Stripping.ascendingFactors n).length) :=
       List.length_permutations _
-    _ = (Ω n)! := by
+    _ = Nat.factorial (Ω n) := by
       rw [Stripping.ascendingFactors_length]
 
 /-- Exact ordered-factorization cardinality in the squarefree sector. -/
 theorem squarefree_orderedPrimeFactorization_card_eq_factorial
     (n : ℕ) [NeZero n] (hn : Squarefree n) :
-    Fintype.card (OrderedPrimeFactorization n) = (Ω n)! := by
+    Fintype.card (OrderedPrimeFactorization n) =
+      Nat.factorial (Ω n) := by
   rw [orderedPrimeFactorization_card_eq_count,
     squarefree_primeFactorPermutationCount_eq_factorial hn]
 
 /-- Exact ordinary peel-path cardinality in the squarefree sector. -/
 theorem squarefree_peelPath_card_eq_factorial
     (n : ℕ) [NeZero n] (hn : Squarefree n) :
-    Fintype.card (PeelPath n) = (Ω n)! := by
+    Fintype.card (PeelPath n) = Nat.factorial (Ω n) := by
   rw [peelPath_card_eq_count,
     squarefree_primeFactorPermutationCount_eq_factorial hn]
 
 /-- Exact strict well-founded path cardinality in the squarefree sector. -/
 theorem squarefree_wellFoundedPeelPath_card_eq_factorial
     (n : ℕ) [NeZero n] (hn : Squarefree n) :
-    Fintype.card (WellFoundedPeelPath n) = (Ω n)! := by
+    Fintype.card (WellFoundedPeelPath n) =
+      Nat.factorial (Ω n) := by
   rw [wellFoundedPeelPath_card_eq_count,
     squarefree_primeFactorPermutationCount_eq_factorial hn]
 
@@ -83,9 +85,9 @@ theorem squarefree_wellFoundedPeelPath_card_eq_factorial
 factorial cardinality. -/
 theorem SQUAREFREE_PATH_CARDINALITY_TRIPLE
     (n : ℕ) [NeZero n] (hn : Squarefree n) :
-    Fintype.card (OrderedPrimeFactorization n) = (Ω n)! ∧
-    Fintype.card (PeelPath n) = (Ω n)! ∧
-    Fintype.card (WellFoundedPeelPath n) = (Ω n)! :=
+    Fintype.card (OrderedPrimeFactorization n) = Nat.factorial (Ω n) ∧
+    Fintype.card (PeelPath n) = Nat.factorial (Ω n) ∧
+    Fintype.card (WellFoundedPeelPath n) = Nat.factorial (Ω n) :=
   ⟨squarefree_orderedPrimeFactorization_card_eq_factorial n hn,
     squarefree_peelPath_card_eq_factorial n hn,
     squarefree_wellFoundedPeelPath_card_eq_factorial n hn⟩
@@ -94,7 +96,7 @@ theorem SQUAREFREE_PATH_CARDINALITY_TRIPLE
 free typeclass premise. -/
 def UniversalSquarefreePermutationCountTheory : Prop :=
   ∀ n : ℕ, Squarefree n →
-    primeFactorPermutationCount n = (Ω n)!
+    primeFactorPermutationCount n = Nat.factorial (Ω n)
 
 /-- Zero-input squarefree factorial-count root. -/
 theorem MONSTER_THEOREM_SQUAREFREE_PERMUTATION_COUNT_ROOT :
