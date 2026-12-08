@@ -1,0 +1,16 @@
+import FactorExtremaRankTwo
+
+/-! Static audit surface for the rank-two extremal package. -/
+
+#check FactorExtrema.RankTwo.leastPrimeCoatom_eq_one_iff_prime
+#check FactorExtrema.RankTwo.MIN_MAX_PRIME_PRODUCT_LE
+#check FactorExtrema.RankTwo.MAX_PROPER_FACTOR_EQ_MAX_PRIME_OF_OMEGA_EQ_TWO
+#check FactorExtrema.RankTwo.MIN_MAX_PRIME_PRODUCT_EQ_OF_OMEGA_EQ_TWO
+#check FactorExtrema.RankTwo.OMEGA_EQ_TWO_OF_MIN_MAX_PRIME_PRODUCT_EQ
+#check FactorExtrema.RankTwo.MIN_MAX_PRIME_PRODUCT_EQ_IFF_OMEGA_EQ_TWO
+#check FactorExtrema.RankTwo.RANK_TWO_EXTREMA_PACKAGE
+
+#print axioms FactorExtrema.RankTwo.MIN_MAX_PRIME_PRODUCT_LE
+#print axioms FactorExtrema.RankTwo.MAX_PROPER_FACTOR_EQ_MAX_PRIME_OF_OMEGA_EQ_TWO
+#print axioms FactorExtrema.RankTwo.MIN_MAX_PRIME_PRODUCT_EQ_IFF_OMEGA_EQ_TWO
+#print axioms FactorExtrema.RankTwo.RANK_TWO_EXTREMA_PACKAGE
