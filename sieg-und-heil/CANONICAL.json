@@ -1,21 +1,22 @@
 {
-  "schema": "sieg-und-heil-canonical-v4",
-  "classification": "B_TIER_REDUCED_FIVE_SECTOR_GP_PREPARED_UNVERIFIED",
-  "canonical_frontdoor": "MasterPackage.PublicFrontdoorV29.MASTER_PACKAGE_REDUCED_CANONICAL_GP_PUBLIC_CONDITIONAL_CLOSURE_V29",
-  "canonical_native_cayley_frontdoor": "MasterPackage.PublicFrontdoorV29.NATIVE_CAYLEY_MASTER_PACKAGE_REDUCED_CANONICAL_GP_PUBLIC_CONDITIONAL_CLOSURE_V29",
-  "canonical_frontier": "MasterPackage.FrontierV21.MASTER_FRONTIER_V21",
-  "frontier_capstone": "MasterPackage.FrontierV21.NATIVE_CAYLEY_MASTER_FRONTIER_V21_CLOSES_V29",
+  "schema": "sieg-und-heil-canonical-v5",
+  "classification": "B_TIER_REDUCED_FOUR_SECTOR_GP_PREPARED_UNVERIFIED",
+  "canonical_frontdoor": "MasterPackage.PublicFrontdoorV30.MASTER_PACKAGE_FOUR_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V30",
+  "canonical_native_cayley_frontdoor": "MasterPackage.PublicFrontdoorV30.NATIVE_CAYLEY_MASTER_PACKAGE_FOUR_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V30",
+  "canonical_frontier": "MasterPackage.FrontierV22.MASTER_FRONTIER_V22",
+  "frontier_capstone": "MasterPackage.FrontierV22.NATIVE_CAYLEY_MASTER_FRONTIER_V22_CLOSES_V30",
   "canonical_gp_master": "MasterPackage.CanonicalAllSectorGPMasterV28.MASTER_FORMULATION_GP_CANONICAL",
-  "reduced_gp_master": "MasterPackage.ReducedCanonicalGPMasterV29.MASTER_FORMULATION_GP_REDUCED",
+  "five_sector_gp_master": "MasterPackage.ReducedCanonicalGPMasterV29.MASTER_FORMULATION_GP_REDUCED",
+  "four_sector_gp_master": "MasterPackage.ReducedCanonicalGPMasterV30.MASTER_FORMULATION_GP_FOUR_SECTOR",
   "canonical_common_tower": "MasterPackage.CanonicalAllSectorGPMasterV28.canonicalAllSectorHausdorffData",
   "theoremic_gp_coordinates": [
-    "onePoint"
+    "onePoint",
+    "twinPair from affineTail"
   ],
   "remaining_gp_sector_limits": [
     "zeroLine",
     "affineCorrelation",
     "affineTail",
-    "twinPair",
     "goldbachReflection"
   ],
   "master_formulations": [
@@ -28,11 +29,12 @@
   "exact_challenger_specializations": 6,
   "frontier_inputs": [
     "explicit AHVR/GP provider packet",
-    "five reduced canonical GP sector limits",
+    "four reduced canonical GP sector limits",
     "one genuine interpolating BKQR/Herglotz series"
   ],
   "removed_inputs": [
     "one-point GP convergence input",
+    "twin GP convergence input",
     "arbitrary background Hausdorff moment tower",
     "six separate AHVR sector assumptions",
     "six sectorwise AHVR<->GP equivalence assumptions",
@@ -41,6 +43,12 @@
     "opaque BKQR/Herglotz reconstruction provider",
     "abstract scalar tail-convergence proof"
   ],
+  "twin_absorption": {
+    "eligible_system": "n, n + 2",
+    "source_theorem": "MasterPackage.AffineTailTwinReductionV30.AFFINE_TAIL_TO_TWIN_PRIME",
+    "gp_theorem": "MasterPackage.AffineTailTwinReductionV30.CANONICAL_AFFINE_TAIL_GP_TO_TWIN_GP",
+    "status": "SOURCE_PREPARED_UNVERIFIED"
+  },
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
     "revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
@@ -73,40 +81,21 @@
       "exit_code": 0,
       "scope": "V9 conditional native work check"
     },
-    "latest_finished_diagnostic": {
-      "generation": "master-v22-r7",
-      "source_commit": "70fe072b2e88bfa0f52f5e0563e94c01eaa47657",
-      "request_id": "sieg-master-v22-70fe072b-e01-r7",
-      "run_id": 47960023155,
-      "job_id": 147119851409,
-      "target": "+MasterPackage.CurrentTopDownAuditV22:leanArts",
-      "exit_code": 1,
-      "passed_through": "PublicFrontdoorV22, including coefficient, exact-series and interpolating-series ribs",
-      "first_failure": "FrontierV14 missing PublicFrontdoorV21 namespace opening"
-    },
-    "pre_dispatch_abort": {
-      "generation": "master-v22-r6",
-      "request_id": "sieg-master-v22-70fe072b-e01-r6",
-      "scheduler_commit": "d28c8d5b9e99810b075e9ead7de5e5fedbc9db8f",
-      "run_id": 47959669011,
-      "job_id": 147118468816,
-      "reason": "invalid previous release evidence literal; no native request selected"
-    },
     "active_submission": {
       "generation": "master-v29-r1",
       "source_commit": "75a203231d04c0243db816a0c4e6652af1ab4377",
       "request_id": "sieg-master-v29-75a20323-e01-r1",
       "scheduler_commit": "509de18bd7f1145a2b8ae5e80663a7d734b8caf5",
+      "workflow_run_id": 47961257494,
       "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
       "worker": "leaner-e-01",
-      "state": "SUBMITTED",
-      "immediate_observation": "NO_WORKFLOW_RUN_VISIBLE"
+      "state": "IN_PROGRESS_AT_SINGLE_OBSERVATION"
     },
     "current_source_frontier": {
-      "source_commit": "75a203231d04c0243db816a0c4e6652af1ab4377",
-      "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
-      "native_work_check": "SUBMITTED",
-      "note": "V15 through V19 result-type namespace openings repaired in one atomic source commit"
+      "source_commit": "7b1a839d0ae36d89ec78847dc1eb5e8616a9f6e5",
+      "target": "+MasterPackage.CurrentTopDownAuditV30:leanArts",
+      "native_work_check": "NOT_SUBMITTED",
+      "note": "affine-tail absorbs the twin GP coordinate; source only"
     },
     "final_certification": "NONE",
     "database_admission": "NONE",
