@@ -1,4 +1,5 @@
 import FRONTDOOR_SPECIALISATION_1.WX_FIXED_PRIME_SCALING.Input_uncompiled
+import FRONTDOOR_SPECIALISATION_1.WX_KREIN_PADIC_INTERSECTION.Derived_uncompiled
 import Mathlib.Order.Filter.AtTopBot.Field
 import Mathlib.Order.Filter.AtTopBot.Tendsto
 
