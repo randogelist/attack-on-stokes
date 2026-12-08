@@ -9,9 +9,9 @@ import FRONTDOOR_SPECIALISATION_2.AX_COUNTABLE_RELATION_EXCLUSION.Interface_unco
 /-!
 # FRONTDOOR_SPECIALISATION_2 main conditional closure
 
-The six mathematical AX inputs are explicit theorem arguments. The
-countable-exclusion step is a proved generic bridge and is not an additional
-research hypothesis.
+AX01 is proved from Mathlib's Dedekind linear-independence theorem.
+The five remaining mathematical inputs are explicit theorem arguments.
+Countable exclusion is a proved generic bridge, not a research hypothesis.
 -/
 
 noncomputable section
@@ -20,20 +20,22 @@ open scoped BigOperators
 
 namespace NumberTheory.FrontdoorSpecialisation2
 
-/-- Top-level conditional assembly from the six mathematical AX inputs.
-The countable-exclusion theorem is discharged from the finite-fiber output. -/
+/-- Top-level conditional assembly from the five remaining mathematical AX
+inputs. AX01 is derived from AX02 and the existing Mathlib theorem. -/
 theorem FRONTDOOR_SPECIALISATION_2_MAIN
     (K : Type*) [Field K] [Algebra K ℂ] [Countable K]
-    (AX01 : AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE)
     (AX02 : AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION)
     (AX03 : AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT)
     (AX04 : AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY)
     (AX05 : AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE)
     (AX06 : AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS K) :
     FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE_TARGET K := by
-  have hCoeff : LinearIndependent ℂ dirichletCoefficient :=
-    AX01 ℕ DirichletLIndex ℂ dirichletCoefficient
-      AX02.one AX02.mul AX02.injective
+  have hHomInj : Function.Injective (dirichletCoefficientHom AX02) :=
+    dirichletCoefficientHom_injective AX02
+  have hCoeff : LinearIndependent ℂ dirichletCoefficient := by
+    simpa [dirichletCoefficientHom] using
+      (AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE
+        ℕ DirichletLIndex ℂ (dirichletCoefficientHom AX02) hHomInj)
   have hLeading : DirichletShiftLeadingCoefficient :=
     AX03 hCoeff AX02.zero
   have hFibers := AX06 hLeading AX04 AX05
