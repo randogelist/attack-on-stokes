@@ -1,0 +1,137 @@
+{
+  "schema": "factor-extrema-monster-public-root-evidence-v1",
+  "classification": "CONCRETE_PUBLIC_ROOT_SUBMITTED_UNVERIFIED",
+  "target": {
+    "declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
+    "compatibility_alias": "FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE",
+    "generic_receiver": "FactorExtrema.Monster.MONSTER_THEOREM_FROM_GATES",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "1f50cf86b93379f4e2d80b015c7dd4bf79abf047",
+    "source_file": "attack-on-primes/FactorExtremaMonsterConcrete.lean",
+    "work_check_file": "attack-on-primes/FactorExtremaMonsterConcreteWorkCheck.lean",
+    "package": "attack-on-primes",
+    "lake_target": "+FactorExtremaMonsterConcreteWorkCheck:leanArts"
+  },
+  "gate_contract": {
+    "least_prime_peel": {
+      "statement": "FactorExtrema.Monster.LeastPrimePeelStatement",
+      "proof": "FactorExtrema.Monster.LEAST_PRIME_PEEL_GATE_PROOF"
+    },
+    "greatest_prime_peel": {
+      "statement": "FactorExtrema.Monster.GreatestPrimePeelStatement",
+      "proof": "FactorExtrema.Monster.GREATEST_PRIME_PEEL_GATE_PROOF"
+    },
+    "multiplicative_bv_descent": {
+      "statement": "FactorExtrema.Monster.MultiplicativeBVDescentStatement",
+      "proof": "FactorExtrema.Monster.MULTIPLICATIVE_BV_DESCENT_GATE_PROOF",
+      "interpretation": "discrete finite ordered stripping plus tropical product laws"
+    },
+    "arithmetic_geometry_spectral": {
+      "statement": "FactorExtrema.Monster.ArithmeticGeometrySpectralStatement",
+      "proof": "FactorExtrema.Monster.ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF"
+    },
+    "explicit_collapse": {
+      "statement": "FactorExtrema.Monster.ExplicitCollapseStatement",
+      "proof": "FactorExtrema.Monster.EXPLICIT_COLLAPSE_GATE_PROOF"
+    }
+  },
+  "assumption_boundary": {
+    "root_parameter": "n : Nat",
+    "root_hypothesis": "1 < n",
+    "theorem_equivalent_premise_consumed": false,
+    "free_assembly_map_consumed": false,
+    "selected_integer_consumed": false,
+    "dummy_gate_consumed": false,
+    "computational_compression_premise_consumed": false,
+    "continuous_bounded_variation_claimed": false
+  },
+  "static_source_audit": {
+    "exact_source_readback": true,
+    "exact_work_check_readback": true,
+    "lake_target_registered": true,
+    "public_name_is_concrete_root": true,
+    "generic_receiver_renamed": true,
+    "sorry_token_found": false,
+    "admit_token_found": false,
+    "unsafe_token_found": false,
+    "explicit_axiom_declaration_found": false,
+    "assistant_local_lean_executed": false,
+    "github_hosted_lean_executed": false,
+    "static_inspection_is_native_verification": false
+  },
+  "work_check": {
+    "requested_declarations": [
+      "FactorExtrema.Monster.LeastPrimePeelStatement",
+      "FactorExtrema.Monster.GreatestPrimePeelStatement",
+      "FactorExtrema.Monster.MultiplicativeBVDescentStatement",
+      "FactorExtrema.Monster.ArithmeticGeometrySpectralStatement",
+      "FactorExtrema.Monster.ExplicitCollapseStatement",
+      "FactorExtrema.Monster.LEAST_PRIME_PEEL_GATE_PROOF",
+      "FactorExtrema.Monster.GREATEST_PRIME_PEEL_GATE_PROOF",
+      "FactorExtrema.Monster.MULTIPLICATIVE_BV_DESCENT_GATE_PROOF",
+      "FactorExtrema.Monster.ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF",
+      "FactorExtrema.Monster.EXPLICIT_COLLAPSE_GATE_PROOF",
+      "FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE_RECEIVER",
+      "FactorExtrema.Monster.MONSTER_THEOREM",
+      "FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE"
+    ],
+    "requested_axiom_readouts": [
+      "FactorExtrema.Monster.LEAST_PRIME_PEEL_GATE_PROOF",
+      "FactorExtrema.Monster.GREATEST_PRIME_PEEL_GATE_PROOF",
+      "FactorExtrema.Monster.MULTIPLICATIVE_BV_DESCENT_GATE_PROOF",
+      "FactorExtrema.Monster.ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF",
+      "FactorExtrema.Monster.EXPLICIT_COLLAPSE_GATE_PROOF",
+      "FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE_RECEIVER",
+      "FactorExtrema.Monster.MONSTER_THEOREM",
+      "FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE"
+    ]
+  },
+  "submission": {
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "request_id": "monster-public-root-1f50cf86-e01-r1",
+    "request_path": "requests/monster-public-root-1f50cf86-e01-r1.json",
+    "request_publication_commit": "105b4fa5df6ebfdd5beeebd231f349b80c006f3f",
+    "assigned_worker": "leaner-e-01",
+    "expected_runner_name": "Leaner",
+    "published_binding_readback": true,
+    "state": "SUBMITTED",
+    "predecessor_request": "monster-concrete-5a90bd7f-e01-r1"
+  },
+  "native_evidence": {
+    "queued": "UNKNOWN",
+    "running": "UNKNOWN",
+    "finished": "UNKNOWN",
+    "exit_code": null,
+    "run_id": null,
+    "run_attempt": null,
+    "job_id": null,
+    "observed_runner": null,
+    "diagnostics_receipt": null,
+    "declaration_readout": null,
+    "axiom_readout": null,
+    "matching_exact_binding_observed": false
+  },
+  "promotion_gates": {
+    "exact_request_source_target_worker_binding": true,
+    "native_finished_exit_zero": false,
+    "expected_declaration_readout": false,
+    "expected_axiom_readout": false,
+    "no_sorryAx": false,
+    "no_project_research_axiom": false,
+    "dependency_audit_accepted": false,
+    "exact_passing_revision_frozen": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promoted": false
+  },
+  "evidence_boundary": {
+    "prepared_code_is_verified_proof": false,
+    "native_exit_zero_is_final_certification": false,
+    "work_pass_is_database_admission": false,
+    "work_pass_is_binary_publication": false,
+    "unknown_evidence_is_pass": false,
+    "provider_pin_changed": false
+  }
+}
