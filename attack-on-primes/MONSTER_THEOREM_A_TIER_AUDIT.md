@@ -2,7 +2,7 @@
 
 Branch: `main`  
 Primary target: `MonsterTheorem.MONSTER_THEOREM`  
-Classification: `ORIGINAL_MONSTER_THEOREM_MINIMAL_ROOT_SUBMITTED_UNVERIFIED`
+Classification: `ISOLATED_PUBLIC_ROOT_SUBMITTED_UNVERIFIED`
 
 ## 1. Target identity
 
@@ -20,8 +20,7 @@ FactorExtrema.Monster.MONSTER_THEOREM
 ```
 
 which is a separate structural factor-extrema package. Native evidence for one
-declaration cannot certify the other. The exact identity boundary is recorded
-in:
+declaration cannot certify the other. The identity boundary is recorded in:
 
 ```text
 attack-on-primes/MONSTER_THEOREM_IDENTITY_BOUNDARY.md
@@ -45,8 +44,8 @@ F : (ZMod (mersenne p))[X]
 hF : 0 < F.natDegree
 ```
 
-such that `F` maps every depth-`p` trace seed into the depth-`r` seed fibre,
-the theorem concludes:
+such that `F` maps every depth-`(p-2)` trace seed into the depth-`(r-2)`
+seed fibre, the theorem concludes:
 
 ```lean
 2 ^ (p - r) <= F.natDegree
@@ -68,12 +67,45 @@ traceIter / seedSet
 The torus argument establishes exact source-fibre cardinality. The polynomial
 root-count bound then forces the stated degree lower bound.
 
-The source also derives circuit-depth and sharpness consequences, but those are
-supplementary to certification of the exact public declaration.
+## 4. Isolated theorem core
 
-## 4. Import boundary
+The exact theorem and its complete mathematical dependency spine now live in:
 
-`MonsterTheorem.lean` imports only:
+```text
+attack-on-primes/MonsterTheorem/Core.lean
+module = MonsterTheorem.Core
+```
+
+The later expression-circuit and sharpness consequences remain in:
+
+```text
+attack-on-primes/MonsterTheorem.lean
+module = MonsterTheorem
+```
+
+That module imports `MonsterTheorem.Core`, preserving all existing declaration
+names for downstream consumers. The exact public-root work check imports the
+core directly. Its project chain is therefore:
+
+```text
+MonsterTheorem.PublicRootWorkCheck
+  -> MonsterTheorem.Core
+      -> pinned NativeMathlib433 imports
+```
+
+The preferred check no longer elaborates the circuit consequence module,
+optimality layer, straight-line layer, aggregate A-Tier package, or the
+factor-extrema project.
+
+Detailed split audit:
+
+```text
+attack-on-primes/MONSTER_THEOREM_CORE_SPLIT_AUDIT.md
+```
+
+## 5. Import boundary
+
+`MonsterTheorem.Core` imports only:
 
 ```text
 Mathlib.NumberTheory.LucasLehmer
@@ -87,12 +119,12 @@ No project research-provider module, generic factor-extrema receiver, selected
 seed premise, root-count axiom, circuit-complexity axiom, free assembly map, or
 theorem-equivalent premise is imported or consumed by the public theorem.
 
-## 5. Preferred minimal work check
+## 6. Preferred minimal work check
 
 Exact source revision:
 
 ```text
-6b0a46eca1b6f3baf2270be273f8f852c15ffa80
+ff8d259fe8b2bda1b374879cb27bf81635b975bb
 ```
 
 Module:
@@ -120,11 +152,11 @@ The root-level axiom readout is transitive over the complete theorem proof
 term. Component-level readouts remain diagnostics rather than additional
 requirements for this exact public-root work pass.
 
-## 6. Worker-1 request
+## 7. Worker-1 request
 
 ```text
-request = monster-theorem-public-root-6b0a46ec-e01-r1
-source  = 6b0a46eca1b6f3baf2270be273f8f852c15ffa80
+request = monster-theorem-core-root-ff8d259f-e01-r1
+source  = ff8d259fe8b2bda1b374879cb27bf81635b975bb
 package = attack-on-primes
 target  = +MonsterTheorem.PublicRootWorkCheck:leanArts
 worker  = leaner-e-01
@@ -133,12 +165,21 @@ worker  = leaner-e-01
 Scheduler publication:
 
 ```text
-dd48500c595be938699b7cb004e2891a40c86f9a
+52e10f994f5372d280f42e20ef1103642b88e961
 ```
 
 The exact five-field request binding was read back after publication.
 
-## 7. Pinned-interface and finite-field review
+The earlier request:
+
+```text
+monster-theorem-public-root-6b0a46ec-e01-r1
+```
+
+is retained as a pre-split historical request and is not required for the
+current isolated candidate.
+
+## 8. Pinned-interface and finite-field review
 
 The high-risk finite-field proof was statically checked against the pinned
 `NativeMathlib433` interfaces, including:
@@ -158,24 +199,24 @@ IsPrimitiveRoot.pow_inj
 Nat.eq_prime_pow_of_dvd_least_prime_pow
 ```
 
-No defensible source correction was found. This is static review, not Lean
-elaboration evidence.
+No defensible theorem-level correction was identified. This is static review,
+not Lean elaboration evidence.
 
-Detailed audit:
+Detailed finite-field audit:
 
 ```text
 attack-on-primes/MONSTER_THEOREM_ORIGINAL_MINIMAL_AUDIT.md
 ```
 
-## 8. Native evidence reader
+## 9. Native evidence reader
 
 Pinned reader:
 
 ```text
 repository = randogelist/test
-path       = monster-evidence/ReadOriginalMonsterTheoremNative.ps1
-revision   = b7efdf031dd2f927105921ba70e2ef730861ea7a
-manifest   = monster-evidence/original-monster-theorem-manifest.json
+path       = monster-evidence/ReadMonsterTheoremCoreRootNative.ps1
+revision   = f1fd7c500f6c13a0b5def113d3b2478ba058dc42
+manifest   = monster-evidence/monster-theorem-core-root-manifest.json
 ```
 
 It performs a single local diagnostics-store read. It does not run Lean or
@@ -202,28 +243,18 @@ Classical.choice
 Quot.sound
 ```
 
-## 9. Historical and supplementary requests
+## 10. Historical and supplementary packages
 
-The earlier request:
-
-```text
-monster-theorem-workcheck-59847a1e-e01-r1
-+MonsterTheoremWorkCheck:leanArts
-```
-
-checks a verbose component-level transcript for the same unchanged theorem
-source. It is retained as diagnostic evidence but is not required for the
-minimal public-root work pass.
-
-The strict, optimality, straight-line, and aggregate A-Tier packages remain
-supplementary strengthening layers. Their success cannot replace the exact
-public-root request, and their failure does not invalidate a successful exact
-public-root check unless it exposes a dependency defect in the public theorem.
+The verbose component work check, expression-circuit sharpness, polynomial
+optimality, straight-line optimality, and aggregate A-Tier packages remain
+supplementary. Their success cannot replace the exact isolated public-root
+request, and their failure does not invalidate a successful exact public-root
+check unless it exposes a dependency defect in `MonsterTheorem.Core`.
 
 The factor-extrema Monster requests are independently scoped and cannot lend
 promotion evidence to this theorem.
 
-## 10. Promotion gates
+## 11. Promotion gates
 
 `MonsterTheorem.MONSTER_THEOREM` becomes A-Tier only after all of:
 
@@ -233,40 +264,41 @@ promotion evidence to this theorem.
 4. public declaration readout;
 5. complete accepted transitive axiom readout;
 6. no `sorryAx`, project research axiom, or target-equivalent premise;
-7. import/dependency audit accepted;
+7. isolated import/dependency audit accepted;
 8. exact passing revision frozen;
 9. separate final-certification authority record.
 
 Native exit zero alone is a work pass, not final certification, database
 admission, binary publication, or A-Tier promotion.
 
-## 11. Scope boundary
+## 12. Scope boundary
 
 The theorem covers universal positive-degree polynomial conversion of the full
 source fibre. It does not claim a lower bound for arbitrary integer algorithms,
 rational or division circuits, branching algorithms, one selected input, or
 modulus-specific seed search.
 
-## 12. Current state
+## 13. Current state
 
 ```text
-source prepared:              true
-minimal work check prepared:  true
-Worker-1 request submitted:   true
-exact request readback:       true
-static finite-field audit:    complete
+isolated theorem core:         complete
+minimal work check:            complete
+Worker-1 request:              SUBMITTED
+exact request readback:        complete
+static finite-field audit:     complete
+core split audit:              complete
 
-QUEUED:                       UNKNOWN
-RUNNING:                      UNKNOWN
-FINISHED:                     UNKNOWN
-exit code:                    unobserved
-declaration readout:          unobserved
-axiom readout:                unobserved
-native work pass:             false
-final certification:          false
-database admission:           false
-binary publication:           false
-A-Tier promotion:             false
+QUEUED:                        UNKNOWN
+RUNNING:                       UNKNOWN
+FINISHED:                      UNKNOWN
+exit code:                     unobserved
+declaration readout:           unobserved
+axiom readout:                 unobserved
+native work pass:              false
+final certification:           false
+database admission:            false
+binary publication:            false
+A-Tier promotion:              false
 ```
 
 Missing, stale, inaccessible, or differently bound evidence remains `UNKNOWN`.
