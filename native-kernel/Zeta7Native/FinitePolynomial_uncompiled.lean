@@ -7,11 +7,10 @@ This module uses only Lean 4 core. Coefficients are stored in ascending
 degree order. It does not import Mathlib's Polynomial, Real, Matrix, or
 Tactic namespaces.
 
-The recurrence scaledEval is the integer numerator obtained by clearing
-a denominator power in a polynomial evaluated at a/b. Its exact connection
-to Rat evaluation is the next proof obligation; this module exposes the
-finite arithmetic object without assuming that identity.
--/ 
+The recurrence scaledEval is the integer numerator kernel intended for
+denominator clearing at a rational argument. Its exact connection to Rat
+evaluation remains a separate proof obligation.
+-/
 
 set_option autoImplicit false
 
@@ -32,11 +31,9 @@ def coefficient : IntPolynomial → Nat → Int
   | c :: _, 0 => c
   | _ :: tail, i + 1 => coefficient tail i
 
-/-- Horner evaluation of an integer polynomial in any semiring accepting
-integer casts. Coefficients are stored from constant term upward. -/
-def evalInt {R : Type} [Semiring R] [IntCast R]
-    (p : IntPolynomial) (x : R) : R :=
-  p.foldr (fun c acc => (Int.cast c) + x * acc) 0
+/-- Horner evaluation over the core integer ring. -/
+def evalInt (p : IntPolynomial) (x : Int) : Int :=
+  p.foldr (fun c acc => c + x * acc) 0
 
 /-- Horner evaluation of a rational polynomial at a rational argument. -/
 def evalRat (p : RatPolynomial) (x : Rat) : Rat :=
@@ -66,13 +63,12 @@ theorem degreeUpperBound_cons (c : Int) (p : IntPolynomial) :
   simp [degreeUpperBound]
 
 /-- Horner evaluation of the empty polynomial. -/
-theorem evalInt_nil {R : Type} [Semiring R] [IntCast R] (x : R) :
+theorem evalInt_nil (x : Int) :
     evalInt ([] : IntPolynomial) x = 0 := rfl
 
 /-- Horner evaluation of a coefficient followed by its tail. -/
-theorem evalInt_cons {R : Type} [Semiring R] [IntCast R]
-    (c : Int) (p : IntPolynomial) (x : R) :
-    evalInt (c :: p) x = (Int.cast c) + x * evalInt p x := rfl
+theorem evalInt_cons (c : Int) (p : IntPolynomial) (x : Int) :
+    evalInt (c :: p) x = c + x * evalInt p x := rfl
 
 /-- Rational Horner evaluation of the empty polynomial. -/
 theorem evalRat_nil (x : Rat) : evalRat ([] : RatPolynomial) x = 0 := rfl
@@ -80,9 +76,5 @@ theorem evalRat_nil (x : Rat) : evalRat ([] : RatPolynomial) x = 0 := rfl
 /-- Rational Horner evaluation of a coefficient followed by its tail. -/
 theorem evalRat_cons (c : Rat) (p : RatPolynomial) (x : Rat) :
     evalRat (c :: p) x = c + x * evalRat p x := rfl
-
-/-- A zero polynomial has zero integer evaluation. -/
-theorem evalInt_empty {R : Type} [Semiring R] [IntCast R] (x : R) :
-    evalInt [] x = 0 := rfl
 
 end Zeta7Native
