@@ -47,7 +47,7 @@
     "final_certification": false
   },
   "upstream_assembly": {
-    "status": "UPSTREAM_NATIVE_WORK_FAIL_AT_PIN",
+    "status": "REPAIR_PREPARED_NATIVE_RESULT_UNKNOWN",
     "source": "UpstreamTarget.lean",
     "introduced_at": "90e23de9972da69a0200c46a9bc3e0b99e04f967",
     "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KX05_upstream_candidate",
@@ -67,31 +67,75 @@
     ],
     "package": "Irrationality-operator",
     "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.UpstreamTarget:leanArts",
-    "native_result": "FINISHED",
+    "native_result": "UNKNOWN",
     "native_work_pass": false,
     "final_certification": false,
     "compiled_binary_published": false,
     "submission": "SUBMITTED",
     "notes": "Upstream source terms require verification. This target does not import the optional canonical exceptional-set companion. Preserve the earlier standalone request and KX07 receiver.",
-    "request_id": "kings-kx05-upstream-43e8efd7-e02-r1",
-    "source_commit": "43e8efd7c9895800d6acafe8fd24f00a5410b2f9",
-    "scheduler_commit": "ea8ae15643ac61eb155d78cdf14dd4620a88a9e0",
+    "request_id": "kings-kx05-upstream-1280784f-e02-r2",
+    "source_commit": "1280784f51ddb2f80766584bc9840e5f350e1eba",
+    "scheduler_commit": "41a512101fed652818d0c9a5ec1cda5ca03bc659",
     "worker": "leaner-e-02",
-    "last_observation": {
-      "state": "FINISHED",
-      "phase": "build",
-      "event_utc": "2026-12-08T22:43:29.831221+00:00",
-      "github_run_id": "48178931420",
-      "github_run_attempt": "1",
+    "previous_failure_receipt": "UPSTREAM_WORK_FAIL_43e8efd7.json",
+    "repair": {
+      "source": "../KX_POLYNOMIAL_TAYLOR_DOMINANCE/supplication_04/PolynomialQuadraticProvider.lean",
+      "changes": [
+        "Ring normalization after positive gradient-product simplification",
+        "Explicit MvPolynomial.induction_on motive"
+      ],
+      "statement_changed": false,
+      "classification": "PREPARED_UNVERIFIED"
+    }
+  },
+  "upstream_assembly_history": [
+    {
+      "status": "UPSTREAM_NATIVE_WORK_FAIL_AT_PIN",
+      "source": "UpstreamTarget.lean",
+      "introduced_at": "90e23de9972da69a0200c46a9bc3e0b99e04f967",
+      "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KX05_upstream_candidate",
+      "proposition": "KX05Endpoint K",
+      "explicit_research_arguments": [],
+      "typeclass_assumptions": [
+        "Field K",
+        "Algebra K ℂ",
+        "Countable K"
+      ],
+      "upstream_source_terms": [
+        "kx01_native",
+        "kx02_native",
+        "kx03_native",
+        "kx04_native",
+        "kx05_endpoint_of_fibers"
+      ],
+      "package": "Irrationality-operator",
+      "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.UpstreamTarget:leanArts",
+      "native_result": "FINISHED",
+      "native_work_pass": false,
+      "final_certification": false,
+      "compiled_binary_published": false,
+      "submission": "SUBMITTED",
+      "notes": "Upstream source terms require verification. This target does not import the optional canonical exceptional-set companion. Preserve the earlier standalone request and KX07 receiver.",
+      "request_id": "kings-kx05-upstream-43e8efd7-e02-r1",
+      "source_commit": "43e8efd7c9895800d6acafe8fd24f00a5410b2f9",
+      "scheduler_commit": "ea8ae15643ac61eb155d78cdf14dd4620a88a9e0",
+      "worker": "leaner-e-02",
+      "last_observation": {
+        "state": "FINISHED",
+        "phase": "build",
+        "event_utc": "2026-12-08T22:43:29.831221+00:00",
+        "github_run_id": "48178931420",
+        "github_run_attempt": "1",
+        "exit_code": 1,
+        "source": "Operator-provided request-bound native diagnostics",
+        "terminal_result": "FAIL"
+      },
       "exit_code": 1,
-      "source": "Operator-provided request-bound native diagnostics",
-      "terminal_result": "FAIL"
-    },
-    "exit_code": 1,
-    "phase": "build",
-    "finished_utc": "2026-12-08T22:43:29.831221+00:00",
-    "receipt": "UPSTREAM_WORK_FAIL_43e8efd7.json",
-    "blocking_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.supplication_04.PolynomialQuadraticProvider",
-    "repair_owner": "KX03"
-  }
+      "phase": "build",
+      "finished_utc": "2026-12-08T22:43:29.831221+00:00",
+      "receipt": "UPSTREAM_WORK_FAIL_43e8efd7.json",
+      "blocking_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.supplication_04.PolynomialQuadraticProvider",
+      "repair_owner": "KX03"
+    }
+  ]
 }
