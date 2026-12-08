@@ -86,7 +86,7 @@ The optional WX_AX_PRIME_FAMILY_IDENTIFICATION in WX09 is the correct place for 
 | WX05-C: moment-tail separation | Linear independence of σ_1,…,σ_d, plus no atom at zero, implies every tail of their moment vectors spans ℝ^d | N05-03–N05-09 | B-Tier derivation identified; native proof not yet prepared |
 | WX05-D: finite-dimensional selection | Tail spanning yields d distinct exponents with nonzero determinant at each fixed full code | N05-11–N05-12 | Ordinary finite-dimensional algebra; the selected block may depend on the full code |
 | WX05-E: leave-one-block-out and fixed-block uniformization | Select a block without using its own digits, then obtain one J that works for almost every complement | N05-13 plus a new uniformization argument | **Open.** Pointwise moment selection gives J=J(c), which may depend on the selected digits themselves |
-| WX05-F: prime separation | Centered covariance measures are linearly independent for almost every admissible complement at some point of the real digit box | WX04 prime-sensitive measure construction, source p-adic fingerprints, possible WX09 matching | **Open and upstream-dependent** |
+| WX05-F: prime separation | Centered covariance measures are linearly independent for almost every full code in the actual prime-sensitive measure family | WX04 prime-sensitive measure construction, source p-adic fingerprints, possible WX09 matching | **Open and upstream-dependent** |
 | WX05-G: mass positivity | C_{p,c(u)}>0 on the selected digit box | Positive deformation A_c(t)>0, positive ν_p, finite integral | Prove from the exact WX04 support/probability contract; not a substitute for rank |
 
 ## 4. Exact obstruction and the current WX04 dependency
@@ -153,9 +153,9 @@ It uses the native independent-subfamily/basis-extension route and reindexes the
 
 1. Preserve the existing WX_PRIME_COVARIANCE_MOMENT_RANK input type.
 2. Formalize the signed covariance measure and the exact derivative/moment identity.
-3. Prove the pointwise-complement moment-tail spanning lemma from finite-measure moment determinacy, using N05-03–N05-09.
+3. Prove the pointwise-code moment-tail spanning lemma from finite-measure moment determinacy, using N05-03–N05-09.
 4. Isolate finite-dimensional block selection as a separate theorem using N05-11–N05-12.
-5. Keep fixed-block uniformization and prime covariance-measure independence as separate open obligations; do not merge them into one opaque AX.
+5. Keep prime covariance-measure independence, leave-one-block-out selection, and fixed-block uniformization as separate open obligations; do not merge them into one opaque AX.
 6. Revisit the WX04 scale only through its own prime-sensitive spectral proof. Do not mark WX05 as satisfied while the δ_1 collapse remains.
 
 ## 7. Evidence boundary
