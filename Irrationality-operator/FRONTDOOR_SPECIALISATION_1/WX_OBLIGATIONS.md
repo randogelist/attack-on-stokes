@@ -99,7 +99,7 @@ The Jacobian entries are exactly
 \left(\frac1{z_0-t}-\mathscr R_{p_i,c}(z_0)\right)d\nu_{p_i}(t).
 \]
 
-A sufficient measure formulation is linear independence, for almost every frozen complement, of the centered signed covariance measures
+A sufficient measure formulation is: for almost every frozen complement, there is a point in the selected real digit block box at which the centered signed covariance measures
 
 \[
 d\sigma_{p_i,c,z_0}(t)=
@@ -109,7 +109,7 @@ d\sigma_{p_i,c,z_0}(t)=
 
 together with no atom at zero. The Hausdorff moment uniqueness argument then gives full rank among arbitrarily late moment vectors.
 
-The required independence must be derived from the prime-local construction. It is not supplied by positivity alone.
+The required independence must be derived from the prime-local construction. It is not supplied by positivity alone. The selected block must be fixed from the prime tuple, evaluation point, and lower cutoff before the complementary digits are sampled; this fixed-block quantifier is what permits the uniform Fubini/Schwartz–Zippel bound.
 
 ## WX06 — WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE
 
