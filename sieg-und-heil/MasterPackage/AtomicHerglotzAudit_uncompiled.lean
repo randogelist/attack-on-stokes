@@ -1,0 +1,24 @@
+import MasterPackage.AtomicHerglotzMasterEdges_uncompiled
+
+set_option autoImplicit false
+
+/-! Future native work-check target. All audit commands are unexecuted. -/
+
+#check MasterPackage.AtomicHerglotzEncoding.logit_logistic
+#check MasterPackage.AtomicHerglotzEncoding.ENCODED_MASS_CONVERGENCE_IFF
+#check MasterPackage.AtomicHerglotzEncoding.atomicProfile_analytic
+#check MasterPackage.AtomicHerglotzEncoding.atomicProfile_im_nonneg
+#check MasterPackage.AtomicHerglotzEncoding.INFINITE_POISSON_RESIDUE_LEAKAGE
+#check MasterPackage.AtomicHerglotzEncoding.GP_IFF_CONSTRUCTED_ATOMIC_HERGLOTZ
+#check MasterPackage.AtomicHerglotzMasterEdges.BKQR_IFF_CONSTRUCTED_ATOMIC_HERGLOTZ
+#check MasterPackage.AtomicHerglotzMasterEdges.REPAIRED_SINGLE_DEFECT_IFF_ATOMIC_HERGLOTZ
+#check MasterPackage.AtomicHerglotzMasterEdges.ATOMIC_HERGLOTZ_MASTER_FIVE_FORMULATIONS
+
+#print axioms MasterPackage.AtomicHerglotzEncoding.ENCODED_MASS_CONVERGENCE_IFF
+#print axioms MasterPackage.AtomicHerglotzEncoding.atomicProfile_analytic
+#print axioms MasterPackage.AtomicHerglotzEncoding.atomicProfile_im_nonneg
+#print axioms MasterPackage.AtomicHerglotzEncoding.INFINITE_POISSON_RESIDUE_LEAKAGE
+#print axioms MasterPackage.AtomicHerglotzEncoding.GP_IFF_CONSTRUCTED_ATOMIC_HERGLOTZ
+#print axioms MasterPackage.AtomicHerglotzMasterEdges.BKQR_IFF_CONSTRUCTED_ATOMIC_HERGLOTZ
+#print axioms MasterPackage.AtomicHerglotzMasterEdges.REPAIRED_SINGLE_DEFECT_IFF_ATOMIC_HERGLOTZ
+#print axioms MasterPackage.AtomicHerglotzMasterEdges.ATOMIC_HERGLOTZ_MASTER_FIVE_FORMULATIONS
