@@ -12,7 +12,7 @@ The interface asks, for each fixed prime \(p\in\mathcal P_0\), for truncations \
 \dim W_{p,K_p(n)}\to\infty.
 \]
 
-The WX02 interface already supplies
+The current WX02 derived module proves from its explicit source-dimension and residue-row-density inputs
 
 \[
 \kappa_p>0,\qquad
@@ -45,15 +45,17 @@ The canonical entrypoint is [main-endpoints/Endpoint_uncompiled.lean](main-endpo
 |---|---|---|
 | Contract | [Input_uncompiled.lean](Input_uncompiled.lean) | WX_FIXED_PRIME_SCALING (type only; kept narrow for conditional receivers) |
 | supplication_01 | [Truncation_uncompiled.lean](supplication_01/Truncation_uncompiled.lean) | fixedPrimeTruncation, fixedPrimeTruncation_pos, fixedPrimeTruncation_tendsto |
-| supplication_02 | [RankLower_uncompiled.lean](supplication_02/RankLower_uncompiled.lean) | fixedPrimeRankLower, fixedPrimeDimension_pos |
+| supplication_02 | [RankLower_uncompiled.lean](supplication_02/RankLower_uncompiled.lean) | fixedPrimeRankLower_at_truncation, fixedPrimeRankLower, fixedPrimeDimension_pos |
 | supplication_03 | [DimensionLimit_uncompiled.lean](supplication_03/DimensionLimit_uncompiled.lean) | fixedPrimeDimension_tendsto |
-| main-endpoints | [Endpoint_uncompiled.lean](main-endpoints/Endpoint_uncompiled.lean) | wxFixedPrimeScaling_of_kreinRank |
+| main-endpoints | [Endpoint_uncompiled.lean](main-endpoints/Endpoint_uncompiled.lean) | wxFixedPrimeScaling_of_kreinRank, wxFixedPrimeScaling_rank_lower |
 
 The main chain imports:
 
 ~~~lean
 import FRONTDOOR_SPECIALISATION_1.WX_FIXED_PRIME_SCALING.«main-endpoints».Endpoint_uncompiled
 ~~~
+
+The quantitative readout is for the identical record consumed by WX04, with the full source degree K = 7 * truncation p n. [WorkCheck_uncompiled.lean](WorkCheck_uncompiled.lean) is the isolated facade-only work check; its exact package/target is listed in [main-endpoints/README.md](main-endpoints/README.md).
 
 The older [Derived_uncompiled.lean](Derived_uncompiled.lean) is retained solely as a compatibility import, not a second proof implementation. The direct conditional receiver continues to import the narrow WX03 contract without requiring these proof modules. All modules remain explicitly uncompiled.
 
@@ -63,7 +65,7 @@ The parent Lake library registers only the WX03 subtree via its recursive glob; 
 
 ## Interface caveat
 
-The current WX02 Lean interface states the lower bound for every sufficiently large \(h\). If the source construction only provides a cofinal *admissible* subsequence, WX02 must encode that admissibility and a cofinal selector explicitly. Do not silently strengthen a sparse source result to all \(h\).
+The current WX02 derived rank_lower theorem states the lower bound for every sufficiently large \(h\). If the source construction only provides a cofinal *admissible* subsequence, WX02 must encode that admissibility and a cofinal selector explicitly. Do not silently strengthen a sparse source result to all \(h\).
 
 ## Dependency contract
 
@@ -74,4 +76,4 @@ The current WX02 Lean interface states the lower bound for every sufficiently la
 
 ## Evidence boundary
 
-The implication WX02 ⇒ WX03 is prepared as Lean source but remains uncompiled. The substantive source-side obligation is still the WX02 rank estimate for the actual positive/residue-kernel intersection. No proof, compilation, or A-Tier status is claimed for that estimate.
+The implication WX02 ⇒ WX03 is prepared as Lean source but remains uncompiled. The rank estimate is now derived from WX02's explicit positive_dimension and rowCount_bound hypotheses; establishing those hypotheses for the actual source remains separate. No proof, compilation, or A-Tier status is claimed for that estimate.

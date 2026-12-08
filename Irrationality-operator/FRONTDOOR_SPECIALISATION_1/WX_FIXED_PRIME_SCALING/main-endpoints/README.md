@@ -1,5 +1,22 @@
 # WX03 main-endpoints
 
-The sole assembly declaration is `NumberTheory.FrontdoorSpecialisation1.wxFixedPrimeScaling_of_kreinRank` in [Endpoint_uncompiled.lean](Endpoint_uncompiled.lean).
+The canonical assembly module is [Endpoint_uncompiled.lean](Endpoint_uncompiled.lean).
 
-It consumes the unchanged WX01 and WX02 objects and returns the existing `WX_FIXED_PRIME_SCALING P W1 W2` record. The three supplications provide truncation, rank and limit proofs; no new premise is added by the facade. See the [folder index](../README.md) for the full import graph. The old Derived module forwards here. Prepared source, not native-verified.
+| Public declaration (namespace NumberTheory.FrontdoorSpecialisation1) | Contract |
+|---|---|
+| wxFixedPrimeScaling_of_kreinRank | Constructs WX_FIXED_PRIME_SCALING P W1 W2 from the actual WX01 and WX02 inputs |
+| wxFixedPrimeScaling_rank_lower | Quantitative lower bound on the intersection dimension along the same record's truncation |
+
+The three numbered supplications provide truncation, rank and limit proofs. The facade introduces no new premise and selects no second sequence. WX02's rank_lower is now a derived theorem rather than a stored rank field; its source obligations remain explicit in WX02.
+
+The parent Main_uncompiled.lean imports this facade. The conditional receiver still accepts the WX03 record explicitly. The former Derived_uncompiled.lean remains a compatibility import.
+
+## Standalone work-check target
+
+Package: Irrationality-operator
+
+Target: +FRONTDOOR_SPECIALISATION_1.WX_FIXED_PRIME_SCALING.WorkCheck_uncompiled:leanArts
+
+[WorkCheck_uncompiled.lean](../WorkCheck_uncompiled.lean) imports only this facade and exercises the dependent record, all four proof fields, the exact selector and the quantitative readout. The target is registered by the existing recursive WX03 Lake glob. No compiler request has been submitted and no native result is claimed.
+
+See [the folder index](../README.md) for the import graph and [the B-Tier index](../B_TIER_NATIVE_INDEX.md) for the source dependencies.

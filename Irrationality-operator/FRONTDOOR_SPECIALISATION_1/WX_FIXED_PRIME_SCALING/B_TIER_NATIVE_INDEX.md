@@ -44,6 +44,10 @@ Thus the four WX03 fields follow from the WX02 lower-rank field and elementary o
 
 The canonical public assembly is [main-endpoints/Endpoint_uncompiled.lean](main-endpoints/Endpoint_uncompiled.lean). Its three supporting proof files are [supplication_01/Truncation_uncompiled.lean](supplication_01/Truncation_uncompiled.lean), [supplication_02/RankLower_uncompiled.lean](supplication_02/RankLower_uncompiled.lean), and [supplication_03/DimensionLimit_uncompiled.lean](supplication_03/DimensionLimit_uncompiled.lean). The original Derived_uncompiled.lean is a compatibility import only. The existing declaration names, record type, proof bodies and upstream WX02 assumptions are preserved.
 
+## Public readout and isolated target
+
+The facade additionally exports wxFixedPrimeScaling_rank_lower, proved by the supplication_02 bound fixedPrimeRankLower_at_truncation. It retains the full degree K = 7h along the exact WX03 record, with no second selector or additional premise. The ASCII-named [WorkCheck_uncompiled.lean](WorkCheck_uncompiled.lean) imports the facade alone and exercises this readout and every record field. See [main-endpoints/README.md](main-endpoints/README.md) for its exact native work-check target. All new code remains uncompiled.
+
 ## 1. Direct package index
 
 | ID | Native/project package | Reusable declarations or content | WX03 role | Evidence / limitation |

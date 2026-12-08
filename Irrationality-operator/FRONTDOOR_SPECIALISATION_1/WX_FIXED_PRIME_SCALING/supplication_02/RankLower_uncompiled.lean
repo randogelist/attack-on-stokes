@@ -3,8 +3,9 @@ import FRONTDOOR_SPECIALISATION_1.WX_FIXED_PRIME_SCALING.supplication_01.Truncat
 /-!
 WX03 supplication_02: rank lower bound and positive dimension.
 
-Moved from the existing derived bridge without changing its proof bodies
-or declaration names. Prepared source; not Lean-verified.
+The full bound at the selected truncation is exposed separately from its
+linear-in-n consequence. Existing declaration types are preserved.
+Prepared source; not Lean-verified.
 -/
 
 noncomputable section
@@ -14,6 +15,23 @@ open scoped Topology
 
 namespace NumberTheory.FrontdoorSpecialisation1
 
+/-- The full WX02 lower bound at the actual selected truncation.
+This retains the physical polynomial degree K = 7h, rather than only
+the weaker lower bound expressed using the sequence index n. -/
+theorem fixedPrimeRankLower_at_truncation
+    (P : PrimeFamily) (W1 : WX_PADIC_RESIDUE_MAP P)
+    (W2 : WX_KREIN_PADIC_INTERSECTION P W1)
+    (p : PrimeIndex P) (n : ℕ) :
+    W2.kappa p * ((7 * fixedPrimeTruncation P W1 W2 p n : ℕ) : ℝ) ≤
+      (W2.dimension p (fixedPrimeTruncation P W1 W2 p n) : ℝ) := by
+  have h0le :
+      Classical.choose (W2.rank_lower p) ≤
+        fixedPrimeTruncation P W1 W2 p n := by
+    unfold fixedPrimeTruncation
+    omega
+  have hrankAll := Classical.choose_spec (W2.rank_lower p)
+  exact hrankAll _ h0le
+
 /-- The WX02 rank estimate, evaluated along the selected fixed-prime
 truncation, dominates the linearly growing lower bound 7 κₚ (n+1). -/
 theorem fixedPrimeRankLower
@@ -22,11 +40,6 @@ theorem fixedPrimeRankLower
     (p : PrimeIndex P) (n : ℕ) :
     W2.kappa p * ((7 * (n + 1) : ℕ) : ℝ) ≤
       (W2.dimension p (fixedPrimeTruncation P W1 W2 p n) : ℝ) := by
-  have h0le :
-      Classical.choose (W2.rank_lower p) ≤
-        fixedPrimeTruncation P W1 W2 p n := by
-    unfold fixedPrimeTruncation
-    omega
   have hnle :
       n + 1 ≤ fixedPrimeTruncation P W1 W2 p n := by
     unfold fixedPrimeTruncation
@@ -38,8 +51,7 @@ theorem fixedPrimeRankLower
     apply mul_le_mul_of_nonneg_left
     · exact_mod_cast Nat.mul_le_mul_left 7 hnle
     · exact le_of_lt (W2.kappa_pos p)
-  have hrankAll := Classical.choose_spec (W2.rank_lower p)
-  exact hscale.trans (hrankAll _ h0le)
+  exact hscale.trans (fixedPrimeRankLower_at_truncation P W1 W2 p n)
 
 /-- The dimensions are positive along the selected truncation. -/
 theorem fixedPrimeDimension_pos
