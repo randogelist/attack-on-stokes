@@ -7,8 +7,8 @@ This delta supersedes stale Monster-specific entries in
 
 ```text
 [AN-MONSTER-001] MonsterTheorem.MONSTER_THEOREM
-  Evidence: ISOLATED_PUBLIC_ROOT_SUBMITTED_UNVERIFIED
-  Source: ff8d259fe8b2bda1b374879cb27bf81635b975bb
+  Evidence: THREE_STAGE_PUBLIC_ROOT_SUBMITTED_UNVERIFIED
+  Source: 6627cd641822ba907e3d966da47003647f5da17d
   Classification: A-TIER - NOT SURE IF
 ```
 
@@ -27,28 +27,62 @@ MonsterTheorem.MONSTER_THEOREM
     2 ^ (p - r) ≤ F.natDegree
 ```
 
-The exact theorem and its finite-field proof now live in:
+## Three-stage dependency surface
 
 ```text
-attack-on-primes/MonsterTheorem/Core.lean
-module = MonsterTheorem.Core
+MonsterTheorem.PublicRootWorkCheck
+  -> MonsterTheorem.Core
+      -> MonsterTheorem.Core.Torus
+          -> MonsterTheorem.Core.Algebra
+              -> pinned NativeMathlib433
 ```
 
-The public work-check imports that core directly, excluding the later circuit,
-optimality, straight-line, and aggregate A-Tier layers.
-
-Preferred Worker-1 request:
+The stages contain:
 
 ```text
-request = monster-theorem-core-root-ff8d259f-e01-r1
-source  = ff8d259fe8b2bda1b374879cb27bf81635b975bb
-package = attack-on-primes
-target  = +MonsterTheorem.PublicRootWorkCheck:leanArts
-worker  = leaner-e-01
+Algebra:
+  trace iteration, polynomial degree growth, seed-set root counting,
+  reciprocal-pair trace identity
+
+Torus:
+  algebraic-closure root construction, primitive order, Frobenius swap,
+  prime-field descent, injective trace family, exact seed cardinality
+
+Root:
+  generic full-fibre degree reduction and MONSTER_THEOREM
 ```
 
-The minimal work-check contains one arbitrary application, one declaration
-readout, and one transitive axiom readout for the exact public theorem.
+The decisive target excludes the later expression-circuit, optimality,
+straight-line, aggregate A-Tier, and separate factor-extrema modules.
+
+## Exact Worker-1 requests
+
+```text
+algebra request = monster-theorem-algebra-6627cd64-e01-r1
+algebra target  = +MonsterTheorem.Core.AlgebraWorkCheck:leanArts
+
+torus request   = monster-theorem-torus-6627cd64-e01-r1
+torus target    = +MonsterTheorem.Core.TorusWorkCheck:leanArts
+
+root request    = monster-theorem-root-6627cd64-e01-r1
+root target     = +MonsterTheorem.PublicRootWorkCheck:leanArts
+
+source          = 6627cd641822ba907e3d966da47003647f5da17d
+package         = attack-on-primes
+worker          = leaner-e-01
+```
+
+The algebra and torus requests are diagnostics. Only the exact public-root
+request is decisive for this declaration. A public-root pass already elaborates
+both imported stages, so diagnostic passes are not additional promotion gates.
+
+The minimal public-root work-check contains one arbitrary theorem application,
+one declaration readout, and one complete transitive axiom readout:
+
+```lean
+#check @MonsterTheorem.MONSTER_THEOREM
+#print axioms MonsterTheorem.MONSTER_THEOREM
+```
 
 Supporting records:
 
@@ -59,10 +93,6 @@ MONSTER_THEOREM_ORIGINAL_MINIMAL_AUDIT.md
 MONSTER_THEOREM_A_TIER_EVIDENCE.json
 MONSTER_THEOREM_FINAL_CERTIFICATION_CANDIDATE.json
 ```
-
-The pre-split request
-`monster-theorem-public-root-6b0a46ec-e01-r1` remains historical and is not an
-additional prerequisite for the isolated candidate.
 
 ## Separate factor-extrema theorem
 
@@ -81,20 +111,8 @@ FactorExtrema.Monster.MONSTER_THEOREM
     FactorExtrema.Monster.ConcreteMonsterPackage n
 ```
 
-It packages structural factor-extrema identities, least/greatest prime
-peeling, strict multiplicative descent, a spectral bridge, and explicit
-collapse. It is not a specialization or reformulation of
+It is not a specialization, reformulation, or proof of
 `MonsterTheorem.MONSTER_THEOREM`.
-
-Its preferred request remains:
-
-```text
-request = monster-public-root-minimal-5e76ead1-e01-r1
-source  = 5e76ead1b4e692ac7585edc74f349d76ac307ef4
-package = attack-on-primes
-target  = +FactorExtremaMonsterConcrete.PublicRootWorkCheck:leanArts
-worker  = leaner-e-01
-```
 
 ## Evidence non-substitution rule
 
@@ -105,9 +123,6 @@ pass(MonsterTheorem.MONSTER_THEOREM)
 pass(FactorExtrema.Monster.MONSTER_THEOREM)
   does not certify MonsterTheorem.MONSTER_THEOREM
 ```
-
-Every promotion must remain bound to the exact declaration, source revision,
-module target, worker, declaration output, and transitive axiom output.
 
 ## Primary theorem proof spine
 
@@ -124,7 +139,7 @@ It does not claim a lower bound for arbitrary integer algorithms, division or
 rational circuits, branching algorithms, one selected seed, or modulus-specific
 search.
 
-## Primary promotion boundary
+## Promotion boundary
 
 `MonsterTheorem.MONSTER_THEOREM` remains unpromoted without all of:
 
@@ -135,7 +150,7 @@ exact public declaration readout
 complete reviewed transitive axiom readout
 no sorryAx
 no project research axiom
-isolated dependency audit accepted
+three-stage dependency audit accepted
 exact passing-revision freeze
 separate final-certification authority
 ```
@@ -148,10 +163,7 @@ Classical.choice
 Quot.sound
 ```
 
-Prepared source, request publication, static audits, or a pass of the separate
-factor-extrema theorem cannot substitute for the required native evidence.
-
-Current state for both declarations remains:
+Current state:
 
 ```text
 native work pass:       false
