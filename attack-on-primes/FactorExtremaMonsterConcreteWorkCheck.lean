@@ -3,9 +3,10 @@ import FactorExtremaMonsterConcrete
 /-!
 # Work check for the concrete factor-extrema Monster theorem
 
-This target forces elaboration of all five concrete gate propositions, their
-unconditional proofs, the concrete typeclass instances, the specialized
-receiver, and the flattened theorem package.
+This target forces elaboration of the explicit suffix-product descent model,
+both complete divisor-valued peeling paths, the spectral bridge, the collapse
+coordinate map, all five unconditional gate proofs, the specialized receiver,
+and the flattened public theorem package.
 
 There are no dummy gate instances in this module.  Native success remains a
 work pass, not final certification or A-Tier promotion.
@@ -36,18 +37,54 @@ example {n : ℕ} (hn : 1 < n) :
     Ω (maxProperFactor n) = Ω n - 1 := by
   have h :=
     (MONSTER_THEOREM_CONCRETE_RECEIVER hn).spine.leastPrimePeelProof hn
-  exact h.2.2.2.2
+  rcases h with ⟨_, _, _, _, hrank, _⟩
+  exact hrank
 
 example {n : ℕ} (hn : 1 < n) :
     Ω (leastPrimeCoatom n) = Ω n - 1 := by
   have h :=
     (MONSTER_THEOREM_CONCRETE_RECEIVER hn).spine.greatestPrimePeelProof hn
-  exact h.2.2.2.2
+  rcases h with ⟨_, _, _, _, hrank, _⟩
+  exact hrank
+
+example {n : ℕ} (hn : 1 < n) :
+    Nonempty (MultiplicativeBVDescentWitness n) := by
+  have h :=
+    (MONSTER_THEOREM_CONCRETE_RECEIVER hn).spine.multiplicativeBVDescentProof
+  exact h.2.2 hn
+
+example {n : ℕ} (hn : 1 < n) :
+    (leastPeelPath hn).residuals.head? = some n :=
+  (leastPeelPath hn).starts_at
+
+example {n : ℕ} (hn : 1 < n) :
+    (greatestPeelPath hn).residuals.head? = some n :=
+  (greatestPeelPath hn).starts_at
+
+example {n : ℕ} (hn : 1 < n) :
+    (leastPeelPath hn).variation = Ω n := by
+  exact PeelPath.variation_eq_omega _
+
+example {n : ℕ} (hn : 1 < n) :
+    (greatestPeelPath hn).variation = Ω n := by
+  exact PeelPath.variation_eq_omega _
 
 end ConcreteWorkCheck
 end Monster
 end FactorExtrema
 
+#check @FactorExtrema.Monster.suffixProducts
+#check @FactorExtrema.Monster.IsMultiplicativePeel
+#check @FactorExtrema.Monster.mem_suffixProducts_dvd_prod
+#check @FactorExtrema.Monster.suffixProducts_isMultiplicativePeel
+#check @FactorExtrema.Monster.PeelPath
+#check @FactorExtrema.Monster.leastPeelPath
+#check @FactorExtrema.Monster.greatestPeelPath
+#check @FactorExtrema.Monster.MultiplicativeBVDescentWitness
+#check @FactorExtrema.Monster.multiplicativeBVDescentWitness
+#check @FactorExtrema.Monster.ArithmeticGeometrySpectralBridge
+#check @FactorExtrema.Monster.CollapseCoordinates
+#check @FactorExtrema.Monster.collapseCoordinates
 #check @FactorExtrema.Monster.LeastPrimePeelStatement
 #check @FactorExtrema.Monster.GreatestPrimePeelStatement
 #check @FactorExtrema.Monster.MultiplicativeBVDescentStatement
@@ -64,6 +101,11 @@ end FactorExtrema
 #check @FactorExtrema.Monster.MONSTER_THEOREM
 #check @FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE
 
+#print axioms FactorExtrema.Monster.mem_suffixProducts_dvd_prod
+#print axioms FactorExtrema.Monster.suffixProducts_isMultiplicativePeel
+#print axioms FactorExtrema.Monster.leastPeelPath
+#print axioms FactorExtrema.Monster.greatestPeelPath
+#print axioms FactorExtrema.Monster.multiplicativeBVDescentWitness
 #print axioms FactorExtrema.Monster.LEAST_PRIME_PEEL_GATE_PROOF
 #print axioms FactorExtrema.Monster.GREATEST_PRIME_PEEL_GATE_PROOF
 #print axioms FactorExtrema.Monster.MULTIPLICATIVE_BV_DESCENT_GATE_PROOF
