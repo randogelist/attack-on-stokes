@@ -1,0 +1,143 @@
+{
+  "schema": "factor-extrema-monster-direct-propdata-evidence-v1",
+  "classification": "REPAIRED_DIRECT_PUBLIC_ROOT_SUBMITTED_UNVERIFIED",
+  "target": {
+    "public_declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
+    "direct_root": "FactorExtrema.Monster.MONSTER_THEOREM_DIRECT",
+    "certificate_root": "FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
+    "package": "attack-on-primes",
+    "work_check_file": "attack-on-primes/FactorExtremaMonsterDirectRootWorkCheck.lean",
+    "lake_target": "+FactorExtremaMonsterDirectRootWorkCheck:leanArts",
+    "worker": "leaner-e-01"
+  },
+  "submission": {
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "request_id": "monster-direct-propdata-eef10a42-e01-r1",
+    "request_path": "requests/monster-direct-propdata-eef10a42-e01-r1.json",
+    "request_publication_commit": "df274fedcd6b381d99150763b58d401ac80d9892",
+    "exact_binding_readback": true,
+    "state": "SUBMITTED"
+  },
+  "scope": {
+    "imports": [
+      "FactorExtremaMonsterConcrete",
+      "FactorExtremaMonsterWellFounded",
+      "FactorExtremaMonsterSemantics",
+      "FactorExtremaStructural"
+    ],
+    "excludes": [
+      "FactorExtremaMonsterCanonical",
+      "FactorExtremaMonsterCanonicalExact",
+      "FactorExtremaMonsterTerminal",
+      "FactorExtremaMonsterSpine",
+      "FactorExtremaMonsterReceiverCompatibility"
+    ],
+    "purpose": "Verify the actual receiver-free public MONSTER_THEOREM independently of canonical and terminal wrappers."
+  },
+  "required_declaration_readout": [
+    "FactorExtrema.Monster.ConcreteMonsterPackage",
+    "FactorExtrema.Monster.ConcreteMonsterCertificate",
+    "FactorExtrema.Monster.MONSTER_THEOREM_DIRECT",
+    "FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE",
+    "FactorExtrema.Monster.MONSTER_THEOREM",
+    "FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE"
+  ],
+  "required_axiom_readout": [
+    "FactorExtrema.Monster.LEAST_PRIME_PEEL_GATE_PROOF",
+    "FactorExtrema.Monster.GREATEST_PRIME_PEEL_GATE_PROOF",
+    "FactorExtrema.Monster.MULTIPLICATIVE_BV_DESCENT_GATE_PROOF",
+    "FactorExtrema.Monster.ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF",
+    "FactorExtrema.Monster.EXPLICIT_COLLAPSE_GATE_PROOF",
+    "FactorExtrema.Monster.MONSTER_THEOREM_DIRECT",
+    "FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE",
+    "FactorExtrema.Monster.MONSTER_THEOREM",
+    "FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE"
+  ],
+  "foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "native_package": "NativeMathlib433",
+    "provider": "randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false
+  },
+  "historical_dependency_evidence": {
+    "structural_request": "factor-extrema-structural-d69f9bb2-e07-r7",
+    "structural_source": "d69f9bb28ccdd0e62df7b277954553ba48882259",
+    "structural_target": "+FactorExtremaStructuralWorkCheck:leanArts",
+    "structural_finished_exit_zero": true,
+    "structural_reported_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "structural_source_files_changed_before_target_source": false,
+    "historical_pass_is_current_monster_pass": false
+  },
+  "static_source_audit": {
+    "exact_source_readback": true,
+    "lake_target_registered": true,
+    "receiver_free_public_chain": true,
+    "prop_to_type_projection_blocker_in_import_chain": false,
+    "pinned_prime_factor_uniqueness_signature_matched": true,
+    "pinned_sorted_permutation_signatures_matched": true,
+    "pinned_card_factors_signatures_matched": true,
+    "sorry_token_found": false,
+    "admit_token_found": false,
+    "unsafe_token_found": false,
+    "explicit_axiom_declaration_found": false,
+    "assistant_local_lean_executed": false,
+    "github_hosted_lean_executed": false,
+    "static_inspection_is_native_verification": false
+  },
+  "native_evidence": {
+    "queued": "UNKNOWN",
+    "running": "UNKNOWN",
+    "finished": "UNKNOWN",
+    "exit_code": null,
+    "terminal_phase": null,
+    "run_id": null,
+    "run_attempt": null,
+    "job_id": null,
+    "observed_runner": null,
+    "diagnostics_receipt": null,
+    "declaration_readout": null,
+    "axiom_readout": null,
+    "matching_exact_binding_observed": false
+  },
+  "axiom_policy": {
+    "review_required": true,
+    "provisional_foundational_examples_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx_allowed": false,
+    "project_research_axiom_allowed": false,
+    "unreviewed_axiom_allowed": false,
+    "accepted": false
+  },
+  "promotion_gates": {
+    "native_finished_exit_zero": false,
+    "expected_declaration_readout": false,
+    "expected_axiom_readout": false,
+    "no_sorryAx": false,
+    "no_project_research_axiom": false,
+    "semantic_audit_accepted": false,
+    "dependency_audit_accepted": false,
+    "exact_passing_revision_frozen": false,
+    "native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promoted": false
+  },
+  "evidence_boundary": {
+    "prepared_code_is_verified_proof": false,
+    "submitted_is_finished": false,
+    "native_exit_zero_is_final_certification": false,
+    "unknown_evidence_is_pass": false
+  }
+}
