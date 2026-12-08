@@ -1,0 +1,498 @@
+WX05 | B-TIER NATIVE PACKAGE INDEX
+===================================
+Project: randogelist/attack-on-stokes
+Branch: main
+Scope: Irrationality-operator/FRONTDOOR_SPECIALISATION_1/WX_PRIME_COVARIANCE_MOMENT_RANK
+Parent target: FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE
+Source inspection: 183f44a80fff1f558a8aa336e321a33b01c376b8
+Foundation: Lean 4.33.0 / vendored NativeMathlib433
+Mathlib source pin: db584cd6d46c92f209a44c0f1c829460d327499d
+Provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78 (unchanged)
+Classification: B-Tier indexed mathematical derivation; uncompiled.
+
+1. FIXED ENDPOINT CONTRACT
+--------------------------
+Use one common prime family P and the actual measure family
+nu : PrimeIndex P -> Measure R supplied by WX04.
+
+Fix b>=2, 0<s<1, an injective prime tuple v:Fin d -> PrimeIndex P,
+a rational x>1 and a lower cutoff n. The existing frozen contract is
+
+  WX_PRIME_COVARIANCE_MOMENT_RANK P nu.
+
+It requires ONE injective block J:Fin d -> N, with every J_l>=n,
+such that for codeLaw-almost every full code c there exists a real
+block parameter u in InDigitBox b s J with positive masses and
+
+  det(covarianceMatrix P nu v (replaceBlock a(c) J u) x J) != 0.
+
+The block must be fixed before the complementary digits are sampled.
+For a fixed J, existence of a witness u is invariant under changes of
+the original digits at J. This is the exact complement-saturated
+condition; a code-dependent J(c) is not the same contract.
+
+The actual coefficient sequence a(c) is digitCoefficients b s c.
+For any fixed complement and real block u, write
+
+  A_u(t) = A_complement(t) + sum_l u_l*t^(J_l+1),
+  C_i(u) = integral A_u dnu_(v_i),
+  k_x(t) = 1/(x-t),
+  R_i(u) = integral A_u*k_x dnu_(v_i) / C_i(u).
+
+Here A_complement includes the constant 1. The matrix in the frozen
+contract is the Jacobian of the normalized response map:
+
+  M_(i,l)(u) =
+      (1/C_i(u)) integral t^(J_l+1)*(k_x(t)-R_i(u)) dnu_(v_i).
+
+The desired output is precisely RankBlock, not merely a nonsingular
+matrix for one code or some independently chosen measures. The case
+d=0 must be retained: the empty block is injective, its conditions are
+vacuous and the empty determinant is 1.
+
+2. NATIVE PROJECT PACKAGE INDEX
+-------------------------------
+N00  FRONTDOOR_SPECIALISATION_1/Core_uncompiled.lean.
+     PrimeFamily, PrimeIndex, digitCoefficients, deformation, mass,
+     response, realResponse, replaceBlock, InDigitBox, covarianceMatrix.
+     Direct exact definitions. Keep the denominator and moment
+     indexing unchanged.
+
+N01  WX_PRIME_LOCAL_SPECTRAL_LIMIT/Input_uncompiled.lean and B-Tier.txt.
+     WX_PRIME_LOCAL_SPECTRAL_LIMIT, probability, support_unit,
+     no_zero_atom, deformation_summable, mass_positive.
+     Direct actual measure carrier. The record alone does not prove
+     non-Dirac measures or prime separation; see the WX04 audit.
+
+N02  Frontdoor.Definitions, Frontdoor.CodingMeasureEdge.
+     DigitCode, codeDigits, codeLaw, codeDigits_admissible, digitLaw,
+     digitLaw_singleton, codeCylinder_mass.
+     Exact independent uniform digit law and fixed-block sampling.
+
+N03  Frontdoor.DenominatorEdge, Frontdoor.ClippingCriterionEdge,
+     Frontdoor.NativeCodingMeasure, Frontdoor.ConcreteScaleLimit.
+     Exact denominator/alphabet bounds, denom_sq_le_twice_ratio and
+     coding-measure infrastructure. Use the actual digit bounds to
+     construct a summable uniform majorant for the deformations.
+     Parent FRONTDOOR evidence is not covariance-rank evidence.
+
+N04  NativeMathlib433 /
+     Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan.
+     SignedMeasure, JordanDecomposition, positive/negative finite
+     measures. Signed covariance combinations and moment determinacy.
+
+N05  NativeMathlib433 / Mathlib.MeasureTheory.Measure.WithDensity,
+     Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass.
+     Weighted positive measures and zero-atom interfaces. Use exact
+     bounded signed densities (positive/negative parts), and weight by
+     t^(n+1) for the late-moment uniqueness argument.
+
+N06  NativeMathlib433 / Mathlib.Topology.ContinuousMap.Polynomial,
+     Mathlib.Topology.ContinuousMap.Weierstrass,
+     Mathlib.Topology.ContinuousMap.StoneWeierstrass.
+     Polynomial function algebra, separation of points and uniform
+     polynomial approximation on a compact interval. The real-valued
+     route suffices; no complex approximation is necessary.
+
+N07  NativeMathlib433 / Mathlib.MeasureTheory.Measure.FiniteMeasureExt,
+     Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real.
+     Finite-measure equality from integrals of a separating algebra,
+     or from all compactly supported continuous functions.
+     Adapt the real compact subtype Icc 0 1 to the actual measures.
+
+N08  NativeMathlib433 / Mathlib.MeasureTheory.Measure.ResolventTransform,
+     Mathlib.MeasureTheory.Integral.Bochner.Basic,
+     Mathlib.Analysis.Calculus.FDeriv.Basic.
+     Resolvent integrability and analyticity, affine-integral formulas
+     and quotient differentiation. The finite-block dependence is
+     affine in numerator and denominator, so no additional derivative
+     under an infinite parameter-dependent sum is required.
+
+N09  NativeMathlib433 / Mathlib.LinearAlgebra.Matrix.Determinant.Basic,
+     Mathlib.LinearAlgebra.Matrix.ToLin,
+     Mathlib.LinearAlgebra.Matrix.ToLinearEquiv.
+     Matrix.det, Matrix.vecMul_injective_iff and determinant/kernel
+     bridges. Preserve the selected moment vectors as columns.
+
+N10  NativeMathlib433 / Mathlib.LinearAlgebra.LinearIndependent.Lemmas,
+     Mathlib.LinearAlgebra.FiniteDimensional.Basic,
+     Mathlib.LinearAlgebra.FiniteDimensional.Lemmas,
+     Mathlib.LinearAlgebra.Basis.VectorSpace.
+     Independent subfamily selection, finite bases and finrank.
+     Direct tail-spanning to determinant route already used by the
+     local MomentTailSelection module.
+
+N11  NativeMathlib433 / Mathlib.MeasureTheory.Measure.Prod,
+     Mathlib.MeasureTheory.Integral.Prod,
+     Mathlib.MeasureTheory.Measure.FiniteMeasurePi.
+     Fixed finite-block/complement factorization, conditional integration
+     and resampling. Use complement-saturated measurable events.
+     Actual infinite-product/finite-coordinate adapters must be proved;
+     the native packages alone do not interchange the quantifiers.
+
+N12  NativeMathlib433 / Mathlib.LinearAlgebra.Vandermonde.
+     Vandermonde determinant/nondegeneracy pattern for the distinct
+     right-support-endpoint route in Section 4. This is an additional
+     sufficient B-Tier criterion, not an already proved WX05 provider.
+
+N13  NativeMathlib433 / compact interval measure and order/filter APIs
+     (including Mathlib.MeasureTheory.Measure.ProbabilityMeasure,
+     Mathlib.Order.Filter.AtTopBot.Tendsto).
+     Essential supremum of support, exponential moment concentration,
+     uniform ratio limits and continuity of finite determinants.
+     Select the exact additional imports during implementation.
+
+N14  WX_PRIME_COVARIANCE_MOMENT_RANK/Input_uncompiled.lean,
+     MomentTailSelection_uncompiled.lean, PROOF_DESIGN.md,
+     B_TIER_NATIVE_INDEX.md.
+     Existing local interface, prepared tail-selection proof bodies
+     and source-level moment-determinacy proof.
+     MomentTailSelection presently imports the Mathlib umbrella;
+     contraction to exact imports is a separate static/native task.
+
+N15  WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE/Input_uncompiled.lean
+     and its numbered local polynomial/grid/resampling subspine.
+     RankBlock receiver, scalar_bad_null, gridBound.
+     Downstream consumer only. A finite-cover alternative would need
+     a separate conditional bound on each saturated event.
+
+N16  langlands-assembly/LanglandsAssembly/NativeEndpoints.lean.
+     HVRPositiveResolvent, HVRBernsteinGrowth, PrincipalAHVR,
+     PrincipalAHVRPNT. Optional WX09 carrier contracts, not actual
+     prime-indexed covariance independence. Do not silently use the
+     copied research-axiom inhabitants in ATierableAxiomEndpoints.
+
+N17  sieg-und-heil/MasterPackage/RegisteredTwinRibs.lean,
+     AXTwinLink.lean.
+     Exact selected-object matching precedent only.
+     AXOnePointLink is deprecated; it cannot identify one endpoint with
+     every prime-local object. No optional AX import is needed for the
+     core WX05 analytic/algebraic derivation.
+
+N00-N15 identify the direct and supporting native source route.
+N16-N17 are optional identification context, not WX05 providers.
+The inventory reuses the existing B_TIER_NATIVE_INDEX source map.
+No cross-package API compatibility or native proof pass is asserted.
+
+3. NUMBERED SUPPLICATIONS (PROPOSED ORGANIZATION)
+-------------------------------------------------
+WX05.01  supplication_01 / AffineBlockReadout_uncompiled.lean
+  Prove the exact replacement identity and independence from the
+  original selected digits. With a fixed complementary code the
+  numerator and denominator of each realResponse are affine functions
+  of u. Establish 1 <= A_u <= B_(b,s)<infinity uniformly for all
+  admissible codes and real block choices, using the actual digit bounds.
+  Consequently 1 <= C_i(u) <= B_(b,s) for probabilities on [0,1].
+  Sources: N00,N01,N02,N03,N08.
+  State: direct conditional derivation, not implemented.
+
+WX05.02  supplication_02 / CovarianceDerivative_uncompiled.lean
+  Use the affine readout and quotient rule on the open positive-mass
+  neighborhood of an admissible block point. Prove the Jacobian is
+  literally covarianceMatrix with the same exponent J_l+1.
+  Sources: WX05.01,N00,N08.
+  State: mathematical formula present; Lean proof not written.
+
+WX05.03  supplication_03 / SignedCovariance_uncompiled.lean
+  Define the finite signed measure
+      d sigma_i(t) = C_i^(-1)*(k_x(t)-R_i) dnu_i(t).
+  Bounded density on [0,1] and no atom at zero follow from WX04.
+  Prove the exact moment readout M_(i,l)=integral t^(J_l+1)d sigma_i.
+  CORRECTION to PROOF_DESIGN.md Section 2:
+      integral A_u d sigma_i = 0,
+  whereas sigma_i([0,1]) need not vanish. Its total mass is
+      C_i^(-1)*(integral k_x dnu_i - R_i).
+  Do not assume ordinary zero mass. The tail-moment theorem does not
+  need it. Keep the density with respect to the ORIGINAL nu_i,
+  not the already deformed probability, to match covarianceMatrix.
+  Sources: WX05.01-02,N04,N05,N08.
+  State: direct measure construction with corrected identity.
+
+WX05.04  supplication_04 / LateMomentDeterminacy_uncompiled.lean
+  Given linearly independent finite signed measures sigma_i with
+  sigma_i({0})=0, prove every late moment-vector tail spans R^d.
+  If a nonzero vector annihilates all moments j>=n, combine the
+  measures into sigma and weight by t^(n+1).
+  The weighted measure has every polynomial moment zero, hence is
+  zero by Jordan decomposition, polynomial density and uniqueness.
+  Recover sigma=0 on (0,1] by restriction to [epsilon,1], where the
+  weighting has a bounded positive reciprocal; then use no atom at 0.
+  This contradicts independence. No ordinary zero-total-mass
+  hypothesis is needed.
+  Sources: N04-N07,N10,WX05.03.
+  State: B-Tier proof on paper; Lean bridge remains to be written.
+
+WX05.05  supplication_05 / MomentTailSelection_uncompiled.lean
+  Organize or import the existing local source without changing
+  declaration names:
+    NumberTheory.FrontdoorSpecialisation1.WX05.TailMomentSpans
+    NumberTheory.FrontdoorSpecialisation1.WX05.exists_injective_tail_moment_block
+    NumberTheory.FrontdoorSpecialisation1.WX05.det_ne_zero_of_column_linearIndependent
+    NumberTheory.FrontdoorSpecialisation1.WX05.exists_injective_tail_moment_block_det
+  The input is tail spanning for a fixed moment sequence. The output
+  is a late injective block with nonzero determinant.
+  Sources: N09,N10,N14.
+  State: existing prepared proof bodies; uncompiled. Does not itself
+  prove independence of the actual signed measures or uniformization.
+
+WX05.06  supplication_06 / PrimeCovarianceIndependence_uncompiled.lean
+  For the actual nu_p from WX04 establish linear independence of the
+  finite tuple of signed covariance measures for the required codes.
+  Non-Dirac individually and distinct pairwise are necessary but not
+  sufficient in arbitrary families. The signed density depends on
+  the common deformation. If all measures are supported on the same
+  finite set of m points, the weighted-zero identity puts their
+  signed vectors in an at-most-(m-1)-dimensional space.
+  A uniform support-separation route is indexed in Section 4.
+  Sources: N00,N01,N04,N05.
+  State: OPEN source-dependent spectral-family obligation.
+
+WX05.07  supplication_07 / SaturatedRankEvents_uncompiled.lean
+  For a FIXED late injective J, define E_J by existence of an
+  admissible real block point with positive masses and nonzero
+  determinant. Show replacement invariance: changing c on J cannot
+  change E_J. Show measurability on the complement, e.g. express
+  existence using a countable dense set in the closed digit box and
+  continuity of the determinant in u. Degenerate singleton intervals
+  and d=0 must be included in the dense-set construction. Establish
+  measurable dependence on the complementary coefficients using
+  the uniformly summable majorant.
+  Sources: WX05.01-02,N02,N03,N11.
+  State: direct route to fixed-event saturation; not a theorem that
+  one J works almost everywhere.
+
+WX05.08  supplication_08 / FixedBlockUniformization_uncompiled.lean
+  The pointwise route .04-.06 yields an injective J(c,n) at almost
+  every full code. This gives membership in the countable union of
+  E_J once .07 is established; it does NOT yield a single conull E_J.
+  A separate uniformization argument is required for the frozen
+  RankBlock contract. Do not condition on a code-dependent block as
+  though it had been chosen independently.
+  The sufficient distinct-support-endpoint route in Section 4 can
+  bypass the selection gap by giving a fixed consecutive block
+  working for EVERY code. Its actual spectral-family premise is open.
+  Sources: WX05.04-07,N11,N12,N13.
+  State: OPEN in general; conditional uniform-support route identified.
+
+WX05.09  supplication_09 / FiniteCoverAlternative_uncompiled.lean
+  Optional research route, not a replacement of the frozen contract.
+  From a conull countable union of saturated E_J, finite subcovers
+  in measure exist for each error tolerance. For downstream WX06
+  one also needs a quantitative estimate:
+      epsilon_n + m_n*delta_n -> 0,
+  where m_n is the number of selected late blocks and delta_n is
+  the conditional bad-fraction bound on each E_J.
+  Mere existence of a finite subcover gives no control of m_n versus
+  the growing alphabets. Exact event-wise conditional resampling is
+  also necessary. Do not claim the existing WX06 record follows
+  until this stronger route has its own proved receiver.
+  Sources: WX05.07-08,N02,N11,N15.
+  State: OPTIONAL OPEN alternative.
+
+WX05.10  supplication_10 / DistinctSupportEndpointRank_uncompiled.lean
+  Prove the sufficient fixed-block criterion of Section 4 for
+  non-Dirac probabilities on [0,1] with distinct right support
+  endpoints. Obtain uniform consecutive-moment ratios and a limiting
+  Vandermonde determinant, with one late block valid for all codes.
+  This combines prime covariance separation with fixed-block selection
+  without requiring a code-dependent measurable choice.
+  Sources: WX05.01-03,N09,N12,N13.
+  State: new conditional B-Tier derivation on paper; not implemented.
+  Actual WX04 support-endpoint separation is NOT established.
+
+4. SUFFICIENT FIXED-BLOCK ROUTE (NEW B-TIER DERIVATION)
+------------------------------------------------------
+The following is a conditional route to the EXISTING frozen WX05
+contract. It does not replace the measure family supplied by WX04.
+
+Assume for the actual family that every nu_p is non-Dirac and that
+the right endpoints beta_p=sup(supp nu_p) are pairwise distinct.
+Equivalently, one can use the essential supremum on [0,1].
+Assume a uniform deformation bound 1 <= A_c(t) <= B < infinity
+for fixed admissible b,s and all codes, as planned in WX05.01.
+These are sufficient conditions, not necessary ones.
+
+Fix a finite injective prime tuple v, x>1, and write beta_i=beta_(v_i).
+For d>0, non-Dirac probabilities imply beta_i>0.
+Put k(t)=1/(x-t). It is bounded, continuous and strictly increasing.
+
+Uniform gap:
+Since nu_i is not a point mass at beta_i, choose r_i<beta_i with
+nu_i([0,r_i])>0. For every deformation A,
+
+    k(beta_i)-R_i(A)
+      = integral A*(k(beta_i)-k(t)) dnu_i / integral A dnu_i
+      >= nu_i([0,r_i])*(k(beta_i)-k(r_i))/B
+      = gamma_i > 0.
+
+Thus g_(i,A)(t)=k(t)-R_i(A) is uniformly bounded in absolute value
+and uniformly positive near beta_i. Choose c_i<beta_i such that
+g_(i,A)(t)>=gamma_i/2 for all t>=c_i in the support, for every A.
+No code-dependent threshold is needed.
+
+Define m_(i,A)(L)=integral t^L*g_(i,A)(t)dnu_i(t).
+Choose r with c_i<r<beta_i and nu_i([r,beta_i])>0. Then
+
+    m_(i,A)(L)
+      >= (gamma_i/2)*nu_i([r,beta_i])*r^L - C*c_i^L.
+
+For sufficiently large L this is strictly positive uniformly in A.
+The negative part of the weighted density is at most C*c_i^L,
+which is negligible relative to the displayed positive lower bound.
+
+Uniform late-moment ratios:
+For each fixed nonnegative ell and each epsilon>0, choose a cutoff
+c<beta_i within epsilon of beta_i, also above the positivity cutoff.
+Choose r>c below beta_i with positive upper-tail mass. Repeat the
+lower bound with this r; the contribution from t<=c is exponentially
+negligible, uniformly in A. On the upper interval t>=c, t^ell is
+uniformly close to beta_i^ell. The total weighted variation divided
+by m_(i,A)(L) tends to 1 because the negative part is negligible.
+It follows that, uniformly over all code deformations,
+
+    m_(i,A)(L+ell) / m_(i,A)(L) -> beta_i^ell.
+
+Choose the consecutive block J_l=L-1+l for l=0,...,d-1.
+Take L>=n+1, so J_l>=n. At a full code use its own actual selected
+digit coefficients as the real witness u. After replacement the
+deformation is exactly A_c. The covariance matrix has entries
+
+    M_(i,l) = m_(i,A_c)(L+l) / C_i(A_c).
+
+Divide row i by its positive first entry m_(i,A_c)(L)/C_i(A_c).
+The normalized matrix tends uniformly over all codes to
+
+    V_(i,l)=beta_i^l.
+
+Its determinant is the Vandermonde product
+    product_(i<j)(beta_j-beta_i) != 0.
+
+By continuity of the finite determinant, for one sufficiently large
+L the original covariance determinant is nonzero for EVERY code.
+The block is fixed before sampling any complementary coordinates.
+This supplies the exact RankBlock contract. The empty tuple case
+uses the empty determinant convention separately.
+
+Hence, conditional on the actual prime-local family having non-Dirac
+probabilities with pairwise distinct right endpoints and the uniform
+digit deformation bound, the full WX05 statement follows by a direct
+fixed-block route. The no-zero-atom condition is not needed for this
+particular right-endpoint proof; it remains a field of WX04 and an
+essential premise of the general signed-tail determinacy argument.
+
+LIMITATION: WX04 does not presently establish distinct right endpoints;
+they may all equal 1 even when the measures differ. The high-degree
+Frobenius obstruction and bounded-codimension/common-scaling issue
+remain upstream. The proof is useful as a concrete target for the
+joint WX04/WX05 reassessment, not evidence that the actual measures
+satisfy its premise. Arbitrarily selected two-point measures would
+only prove an abstract variant, not the intended Beukers-derived target.
+
+5. PUBLIC SUBPACKAGE STRUCTURE (PROPOSED)
+----------------------------------------
+WX_PRIME_COVARIANCE_MOMENT_RANK/
+  SUB_PACKAGE_MAIN.lean
+  Input_uncompiled.lean
+  B-Tier.txt
+  B_TIER_NATIVE_INDEX.md
+  PROOF_DESIGN.md
+  MomentTailSelection_uncompiled.lean (compatibility if reorganized)
+  main-endpoints/
+    CovarianceReadout_uncompiled.lean
+    MomentRank_uncompiled.lean
+    FixedBlockRank_uncompiled.lean
+    Assembly_uncompiled.lean
+  supplication_01/AffineBlockReadout_uncompiled.lean
+  supplication_02/CovarianceDerivative_uncompiled.lean
+  supplication_03/SignedCovariance_uncompiled.lean
+  supplication_04/LateMomentDeterminacy_uncompiled.lean
+  supplication_05/MomentTailSelection_uncompiled.lean
+  supplication_06/PrimeCovarianceIndependence_uncompiled.lean
+  supplication_07/SaturatedRankEvents_uncompiled.lean
+  supplication_08/FixedBlockUniformization_uncompiled.lean
+  supplication_09/FiniteCoverAlternative_uncompiled.lean
+  supplication_10/DistinctSupportEndpointRank_uncompiled.lean
+
+Import direction:
+  numbered supplications -> local main-endpoints -> SUB_PACKAGE_MAIN
+  -> WX06 / FDSP1 main.
+
+Preserve the exact Input contract and existing declaration names.
+Keep a narrow contract import for the direct conditional receiver.
+Avoid duplicate declarations and cycles; the optional finite-cover
+route should not be required by the frozen fixed-block constructor.
+The current Lake registration lists Input and MomentTailSelection
+explicitly. A later source migration needs corresponding opt-in
+registration changes. The facade and numbered directories above are
+NOT created by this TXT-only commit.
+
+6. PUBLIC ENDPOINT REGISTER
+---------------------------
+EXISTING prepared declarations in NumberTheory.FrontdoorSpecialisation1:
+  RankBlock
+  WX_PRIME_COVARIANCE_MOMENT_RANK
+
+EXISTING prepared declarations in
+NumberTheory.FrontdoorSpecialisation1.WX05:
+  TailMomentSpans
+  exists_injective_tail_moment_block
+  det_ne_zero_of_column_linearIndependent
+  exists_injective_tail_moment_block_det
+
+PROPOSED public constructors/readouts (not implemented):
+  WX05_AFFINE_BLOCK_READOUT
+  WX05_COVARIANCE_JACOBIAN
+  WX05_SIGNED_COVARIANCE_READOUT
+  WX05_WEIGHTED_CENTERING
+  WX05_TAIL_SPANS_OF_MEASURE_INDEPENDENCE
+  WX05_POINTWISE_LATE_BLOCK
+  WX05_SATURATED_RANK_EVENT
+  WX05_CONULL_RANK_EVENT_COVER
+  WX05_FIXED_BLOCK_OF_UNIFORM_PROVIDER
+  WX05_UNIFORM_MOMENT_RATIO_OF_SUPPORT_ENDPOINT
+  WX05_RANK_OF_DISTINCT_SUPPORT_ENDPOINTS
+  WX05_FINITE_COVER_ALTERNATIVE (optional distinct contract).
+
+The desired constructor must construct the existing RankBlock/WX05
+proposition using the actual WX04 family and genuine remaining
+providers; it must not take WX05 itself as a premise or label the
+unresolved prime-family assumption as a proved theorem.
+
+7. RESEARCH AND EVIDENCE BOUNDARY
+---------------------------------
+The actual WX04 record can be inhabited by collapsing measures if
+other input fields are supplied; it has no non-Dirac field. For any
+nu_p=Dirac(t0), R_i(A)=1/(x-t0) and sigma_i=0. Thus the d=1 WX05 test
+already fails. If nu_p=nu_q for distinct primes, two covariance
+rows coincide and the d=2 test fails. Non-Dirac and pairwise distinct
+measures are necessary but generally not sufficient.
+
+The principal open burden is the actual prime-sensitive spectral
+family, including enough uniform rank or support separation.
+The usual moment-determinacy route proves only pointwise late
+selection. General fixed-block uniformization is open. The distinct
+right endpoint route is a new conditional B-Tier proof candidate
+that addresses the uniformization step under stronger explicit
+hypotheses; its premises are not established for WX04.
+
+Existing prepared source: the local TailMomentSpans/selection/det
+module. No native verification of that module or of the complete
+WX05 endpoint is claimed.
+
+The weighted-centering correction and right-endpoint proof are static
+mathematical findings. This TXT does not rewrite the older proof
+design or change the frozen Lean statement. No new AX or conjectural
+proof inhabitant is introduced.
+
+Suggested work order:
+  .01 -> .02 -> .03 -> .04 -> .05; in parallel .07;
+  pursue the actual prime separation in .06 jointly with WX04;
+  use .10 if its support hypotheses can be established, otherwise
+  retain the general .08 uniformization gate;
+  .09 is an optional independently justified alternative.
+
+No Lean, Lake, kernel audit, explicit hashing, CI scheduling or worker
+state polling was performed. No worker was assigned for this task.
+No proof verification, native work pass, final certification, database
+admission, binary publication, provider-pin adoption or project-goal
+change is claimed. This commit adds the TXT index only.
