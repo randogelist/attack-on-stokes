@@ -18,12 +18,12 @@ For each finite injective prime tuple (v:\mathrm{Fin}(d)\to\mathcal P_0), ration
 
 The matrix already defined in [Core_uncompiled.lean](../Core_uncompiled.lean) is
 
-[
+\[
 M_{i\ell}(c,u;J)=
 \frac{1}{C_{p_i,c(u)}}
 \int t^{J_\ell+1}
 \left(\frac{1}{x-t}-\mathscr R_{p_i,c(u)}(x)\right)d\nu_{p_i}(t).
-]
+\]
 
 The target is not merely pointwise nondegeneracy of a family of measures. Its quantifier requires a **single block (J)** for almost every frozen complement.
 
@@ -61,7 +61,7 @@ The intended native chain is:
 5. The assumed linear independence of the original signed covariance measures forces the coefficient vector to be zero.
 6. Therefore every tail of the covariance-moment vectors spans ℝ^d. N05-12 then selects d independent moment vectors in that tail.
 
-This is a reusable **pointwise-complement** theorem. It does not by itself prove the fixed-block quantifier in WX05; see Section 4.
+This is a reusable **pointwise-code** theorem. For each full code at which the covariance measures are independent, it gives a late block whose determinant is nonzero at that code. It does not show that the block is independent of its own digits or measurable from its complement; see Section 5.
 
 ## 2. Existing project AX packages: what they do and do not supply
 
@@ -84,8 +84,8 @@ The optional WX_AX_PRIME_FAMILY_IDENTIFICATION in WX09 is the correct place for 
 | WX05-A: covariance derivative | Derivative of the normalized resolvent under digit a_j is the centered moment divided by its mass | Core formula; N05-10 for resolvent differentiation; quotient rule | Exact formula is already encoded in covarianceMatrix; source-level proof bridge remains to be written |
 | WX05-B: signed-measure formulation | σ_{p,c,x}=C_{p,c}^{-1}((x-t)^{-1}-R_{p,c}(x))ν_p is finite and has no atom at zero | N05-03, N05-04, N05-14 | Conditional on WX04 support, finite mass, and no-atom fields |
 | WX05-C: moment-tail separation | Linear independence of σ_1,…,σ_d, plus no atom at zero, implies every tail of their moment vectors spans ℝ^d | N05-03–N05-09 | B-Tier derivation identified; native proof not yet prepared |
-| WX05-D: finite-dimensional selection | Tail spanning yields d distinct exponents with nonzero determinant | N05-11–N05-12 | Ordinary finite-dimensional algebra; independent of prime arithmetic |
-| WX05-E: fixed-block uniformization | One block J, independent of the complementary code, works for almost every complement | N05-13 plus a new uniformization argument | **Open.** Pointwise selection gives J=J(c_{J^c}), not the required single J |
+| WX05-D: finite-dimensional selection | Tail spanning yields d distinct exponents with nonzero determinant at each fixed full code | N05-11–N05-12 | Ordinary finite-dimensional algebra; the selected block may depend on the full code |
+| WX05-E: leave-one-block-out and fixed-block uniformization | Select a block without using its own digits, then obtain one J that works for almost every complement | N05-13 plus a new uniformization argument | **Open.** Pointwise moment selection gives J=J(c), which may depend on the selected digits themselves |
 | WX05-F: prime separation | Centered covariance measures are linearly independent for almost every admissible complement at some point of the real digit box | WX04 prime-sensitive measure construction, source p-adic fingerprints, possible WX09 matching | **Open and upstream-dependent** |
 | WX05-G: mass positivity | C_{p,c(u)}>0 on the selected digit box | Positive deformation A_c(t)>0, positive ν_p, finite integral | Prove from the exact WX04 support/probability contract; not a substitute for rank |
 
@@ -93,18 +93,18 @@ The optional WX_AX_PRIME_FAMILY_IDENTIFICATION in WX09 is the correct place for 
 
 The current WX04 README proves a collapse diagnostic for the unscaled compactification:
 
-[
+\[
 \nu_{p,K}\Rightarrow\delta_1
 \qquad\text{for every fixed }p.
-]
+\]
 
 For ν_p=δ_1, every positive deformation is still supported at t=1, so
 
-[
+\[
 R_{p,c}(x)=\frac1{x-1}
 \quad\text{and}\quad
 \sigma_{p,c,x}=0.
-]
+\]
 
 Thus every row of the WX05 covariance matrix is zero. No determinant argument, matrix-rank lemma, or Fubini step can repair this. The present spectral realization is obstructed before WX05.
 
@@ -114,25 +114,26 @@ A positive WX05 instantiation requires WX04 to deliver more than “no atom at z
 
 The existing WX05 contract is deliberately stronger than pointwise moment spanning:
 
-[
+\[
 \forall n\;\exists J\;\forall^{\text{a.e. complement}}c_{J^c}\;
 \exists u\;\det M(c_{J^c},u;J)\ne0.
-]
+\]
 
 The moment-determinacy argument in Section 1 gives, at best,
 
-[
-\forall n\;\forall^{\text{a.e. complement}}c_{J^c}\;
-\exists J=J(c_{J^c})\;\exists u\;\det M(c_{J^c},u;J)\ne0.
-]
+\[
+\forall n\;\forall^{\text{a.e. full code}}c\;
+\exists J=J(c,n)\;\exists u=c|_J\;
+\det M(c|_{J^c},u;J)\ne0.
+\]
 
-The order of ∃J and the almost-everywhere quantifier has changed. Compactness or countability alone does not move the quantifiers back.
+The selected block can depend on its own digits. Conditioning on the complement is therefore not justified by this pointwise statement. A separate leave-one-block-out selection theorem is needed before a countable or finite cover by complement-measurable rank events can be used.
 
 A separate sufficient alternative worth investigating is a **finite-cover block criterion**: for each n, choose finitely many late blocks J_1,…,J_m with complement-measurable rank events E_{J_r}, such that their union has complement measure at most ε_n, and the conditional Schwartz–Zippel bound on each E_{J_r} is δ_n, with
 
-[
+\[
 \varepsilon_n+m_n\delta_n\longrightarrow0.
-]
+\]
 
 This is not yet a replacement for the frozen WX05 contract: WX06 would need the corresponding conditional product-measure estimate, and the finite-cover growth bound must be proved. It is recorded as a possible route, not a closed theorem.
 
