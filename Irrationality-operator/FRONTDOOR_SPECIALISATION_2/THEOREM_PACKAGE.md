@@ -290,14 +290,14 @@ undeformed L-values.
 | AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY | Parent variable series + uniform L-bound | Paper derivation |
 | AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE | Parent weight clipping + tail | Paper derivation |
 | AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS | Quantitative first-digit domination | Paper derivation |
-| AX_COUNTABLE_RELATION_EXCLUSION | Countable union of finite fibers | Prepared conditional Lean source |
-| Root | Discharge both endpoint premises | Pending Lean implementation and verification |
+| AX_COUNTABLE_RELATION_EXCLUSION | Countable union of finite fibers | Generic proved bridge in prepared Lean source; not an AX input |
+| Root | Assemble AX01–AX06 and the countability bridge | Pending native verification |
 
 Three work blocks: M1 arithmetic separation and leading coefficient;
-M2 summability and digit domination; M3 finite fibers and native root
-assembly. The existing conditional endpoint is preserved. No new AX
-declarations, proof placeholders, research assumptions, Lake targets, or
-compiler requests are introduced by this specification.
+M2 summability and digit domination; M3 exact finite relation fibers and
+native root assembly. AX06 is the central remaining theorem. The countability
+bridge is derived, not assumed. No new global axioms or proof placeholders
+are introduced by this specification.
 
 The native foundation source directory is
 LeanCutout/NativeMathlib/MMSMFoundation, selected by
