@@ -76,13 +76,16 @@ rational vector in the kernel of the finite power matrix
 using `LinearMap.ker_ne_bot_of_finrank_lt` and
 `Module.finrank_pi`. The finite kernel is therefore no longer an RE input.
 
-The implementation stores the vector on the finite subtype `Psi_B`.
-Multiplying the finitely many rational denominators gives the integer
-weight vector of the published presentation. The Lean Pearson functional
-currently uses the rational vector directly; this is equivalent up to a
-common scalar. The determinant arithmetic normalization must absorb the
-corresponding rational power. Formalizing that finite rescaling remains a
-small arithmetic bridge.
+The implementation stores the kernel vector on the finite subtype `Psi_B`.
+It defines `kernelWeightDenominator` as the product of the finitely many
+positive rational denominators and `integerizedKernelWeight` as the resulting
+integer coordinate. The lemmas `integerizedKernelWeight_cast`,
+`exists_nonzero_integerized_kernel_coordinate`, and
+`integerizedKernelWeight_annihilates_int` specify the common-scalar
+identity, nonzero property, and integer annihilation. The Pearson functional
+and determinant now consume this integerized vector. The remaining source
+instantiation must align the published determinant normalization with this
+common scalar.
 
 ### PEARSON_COMMON_DENOMINATOR_BRIDGE
 The finite set of rational kernel coordinates and complementary rational
@@ -161,3 +164,22 @@ The elimination interface now stores rational weights on the finite subtype
 multiplication by one common positive denominator. The determinant arithmetic
 normalization must absorb this finite scalar; this is included in the
 remaining normalization-instantiation work, not elevated to an analytic RE.
+
+
+## Integer-weight normalization update (main)
+
+The rational kernel vector is no longer passed directly into the Pearson
+functional. It is converted coordinatewise to the integer-valued map
+`integerizedKernelWeight W.weight`, using the product of all coordinate
+denominators. The Pearson functional, Hankel matrix, and determinant now
+take integer-weight maps. The research convergence/integrality/nonvanishing/
+analytic interfaces are likewise indexed by the same integerized vector.
+
+The exact finite identities are exposed by:
+- `kernelWeightDenominator_pos`;
+- `integerizedKernelWeight_cast`;
+- `exists_nonzero_integerized_kernel_coordinate`;
+- `integerizedKernelWeight_annihilates_rat`;
+- `integerizedKernelWeight_annihilates_int`.
+
+All five are source-prepared and remain uncompiled.
