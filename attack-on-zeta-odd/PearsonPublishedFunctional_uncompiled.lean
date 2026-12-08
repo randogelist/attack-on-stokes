@@ -169,7 +169,7 @@ theorem exists_nonzero_rational_power_kernel
   intro k
   have hzero : A.mulVecLin v = 0 := LinearMap.mem_ker.mp hv
   have hk := congrFun hzero k
-  simpa [A, pearsonPowerMatrix, Matrix.mulVec, dotProduct] using hk
+  simpa [A, pearsonPowerMatrix, Matrix.mulVec, dotProduct, mul_comm] using hk
 
 /-- Rational elimination weights on the finite dilation set. -/
 structure EliminatingWeights (D : PublishedPearsonParameters) where
