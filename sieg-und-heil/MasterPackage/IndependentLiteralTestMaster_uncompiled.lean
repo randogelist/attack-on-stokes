@@ -63,8 +63,7 @@ theorem packed_literal_test_value
   have hm : (4*m+1)%4=1 := by omega
   have hd : (4*m+1)/4=m := by omega
   unfold packedMoment
-  simp only [rootSector,hm,hd,Nat.one_ne_zero,if_false,if_true]
-  rfl
+  simp only [rootSector,hm,hd,Nat.one_ne_zero,if_false,if_true] <;> rfl
 
 theorem packed_literal_test_target
     (U : UniversalCompletedLFamily) (AX : MinimalAXInputs) (m : ℕ) :
@@ -73,8 +72,7 @@ theorem packed_literal_test_target
   have hm : (4*m+1)%4=1 := by omega
   have hd : (4*m+1)/4=m := by omega
   unfold packedTarget
-  simp only [rootSector,hm,hd,Nat.one_ne_zero,if_false,if_true]
-  rfl
+  simp only [rootSector,hm,hd,Nat.one_ne_zero,if_false,if_true] <;> rfl
 
 theorem FULL_GRAM_ZERO_TO_SELECTED_TESTS
     (U : UniversalCompletedLFamily) (AX : MinimalAXInputs)
