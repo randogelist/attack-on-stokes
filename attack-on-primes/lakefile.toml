@@ -82,6 +82,12 @@ name = "FactorExtrema"
 name = "FactorExtremaWorkCheck"
 
 [[lean_lib]]
+name = "DivisorComplement"
+
+[[lean_lib]]
+name = "DivisorComplementWorkCheck"
+
+[[lean_lib]]
 name = "FactorExtremaMellin"
 
 [[lean_lib]]
