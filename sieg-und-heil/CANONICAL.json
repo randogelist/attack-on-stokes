@@ -1,12 +1,12 @@
 {
-  "schema": "sieg-und-heil-canonical-v8",
-  "classification": "B_TIER_V30_NATIVE_WORK_PASS_V31_R3_SUBMITTED_V33_PREPARED_UNVERIFIED",
+  "schema": "sieg-und-heil-canonical-v9",
+  "classification": "B_TIER_V31_NATIVE_WORK_PASS_V33_SUBMITTED_UNVERIFIED",
   "current_source_frontdoor": "MasterPackage.NativeStrippingFrontdoorV33.MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33",
   "current_native_cayley_frontdoor": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33",
   "current_source_frontier": "MasterPackage.NativeStrippingFrontdoorV33.MASTER_FRONTIER_NATIVE_STRIPPING_V33",
   "current_frontier_capstone": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_FRONTIER_NATIVE_STRIPPING_V33_CLOSES",
-  "last_passed_frontdoor": "MasterPackage.PublicFrontdoorV30.NATIVE_CAYLEY_MASTER_PACKAGE_FOUR_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V30",
-  "last_passed_frontier": "MasterPackage.FrontierV22.NATIVE_CAYLEY_MASTER_FRONTIER_V22_CLOSES_V30",
+  "last_passed_frontdoor": "MasterPackage.PublicFrontdoorV31.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V31",
+  "last_passed_frontier": "MasterPackage.FrontierV23.NATIVE_CAYLEY_MASTER_FRONTIER_V23_CLOSES_V31",
   "canonical_common_tower": "MasterPackage.CanonicalAllSectorGPMasterV28.canonicalAllSectorHausdorffData",
   "gp_roots": {
     "five_sector": "MasterPackage.ReducedCanonicalGPMasterV29.MASTER_FORMULATION_GP_REDUCED",
@@ -40,9 +40,9 @@
     "domination_to_pattern": "MasterPackage.AffinePrimePowerStrippingV31.PRIME_POWER_DOMINATION_TO_PATTERN_IN_WINDOW",
     "source_theorem": "MasterPackage.AffinePrimePowerStrippingV31.AFFINE_CORRELATION_AND_STRIPPING_TO_AFFINE_TAIL",
     "gp_theorem": "MasterPackage.AffinePrimePowerStrippingV31.CANONICAL_AFFINE_CORRELATION_GP_TO_AFFINE_TAIL_GP",
-    "repair_commit": "240735b5e035c8a10ef1ff53c90a653fe3b951cf",
-    "repair": "replace push_neg with an explicit contradiction witness for a prime pattern inside the finite window",
-    "status": "R3_SUBMITTED_UNVERIFIED"
+    "negation_repair_commit": "240735b5e035c8a10ef1ff53c90a653fe3b951cf",
+    "comment_repair_commit": "3fdf587ee8a65f3ad62f6efc7f2237964d1616f8",
+    "status": "V31_NATIVE_WORK_PASS"
   },
   "v32_native_contamination_bound": {
     "module": "MasterPackage.AffinePrimePowerNativeBoundV32",
@@ -50,7 +50,7 @@
     "finite_bound": "MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_AFFINE_CONTAMINATION_FINITE_BOUND",
     "vanishing": "MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_AFFINE_CONTAMINATION_VANISHES",
     "stripping": "MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_STRIPPING_OF_POSITIVE_SINGULAR_SERIES",
-    "status": "SOURCE_PREPARED_UNVERIFIED"
+    "status": "SUBMITTED_INSIDE_V33_AUDIT"
   },
   "v33_native_stripping": {
     "singular_series_module": "MasterPackage.AffineSingularSeriesPositivityV33",
@@ -59,9 +59,9 @@
     "twin_product_positivity": "MasterPackage.AffineSingularSeriesPositivityV33.TWIN_SINGULAR_SERIES_POS",
     "direct_tpc": "MasterPackage.AffineSingularSeriesPositivityV33.CANONICAL_AFFINE_CORRELATION_GP_TO_TPC",
     "audit": "MasterPackage.CurrentTopDownAuditV33",
-    "audit_source_commit": "240735b5e035c8a10ef1ff53c90a653fe3b951cf",
+    "audit_source_commit": "c83883378c2f7fad7ba24dd164d21f1ab9f0bdc0",
     "audit_target": "+MasterPackage.CurrentTopDownAuditV33:leanArts",
-    "status": "SOURCE_PREPARED_UNVERIFIED"
+    "status": "SUBMITTED_UNVERIFIED"
   },
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
@@ -70,51 +70,52 @@
   },
   "evidence": {
     "last_native_work_pass": {
+      "generation": "master-v31-r4",
+      "source_commit": "3fdf587ee8a65f3ad62f6efc7f2237964d1616f8",
+      "request_id": "sieg-master-v31-3fdf587e-e01-r4",
+      "scheduler_commit": "e071640a4551bf4e272206182bfb9a030757aa03",
+      "run_id": 47970844122,
+      "job_id": 147156334696,
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV31:leanArts",
+      "phase": "build",
+      "exit_code": 0,
+      "lake_jobs": 8800,
+      "axiom_report": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "V31 three-coordinate canonical GP conditional native work check"
+    },
+    "previous_native_work_pass": {
       "generation": "master-v30-r2",
       "source_commit": "ab6eaa8d54bdfaec37c26c463ba0532134a3b1ff",
       "request_id": "sieg-master-v30-ab6eaa8d-e01-r2",
       "scheduler_commit": "8b8573b6165a2341c31dd41379e8611fe3c6f078",
       "run_id": 47967636097,
       "job_id": 147145421071,
-      "worker": "leaner-e-01",
       "target": "+MasterPackage.CurrentTopDownAuditV30:leanArts",
-      "phase": "build",
       "exit_code": 0,
-      "lake_jobs": 8797,
-      "axiom_report": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
       "scope": "V30 four-coordinate canonical GP conditional native work check"
     },
-    "v31_r1": {
-      "generation": "master-v31-r1",
-      "source_commit": "dfbd739d967324f26ce5826d1016c2eb07ed77f7",
-      "request_id": "sieg-master-v31-dfbd739d-e01-r1",
-      "scheduler_commit": "a91c20598b67e5f0b2648f580fc94c751fde33b4",
-      "run_id": 47968460301,
-      "job_id": 147148233155,
-      "exit_code": 1,
-      "first_failure": "stale source retained the pre-V30 AffineForm.eval change failure"
-    },
-    "v31_r2": {
-      "generation": "master-v31-r2",
-      "source_commit": "ab6eaa8d54bdfaec37c26c463ba0532134a3b1ff",
-      "request_id": "sieg-master-v31-ab6eaa8d-e01-r2",
-      "scheduler_commit": "fdd36ef48b98e1243393ed94b7b74908efae7cb3",
-      "run_id": 47969445036,
-      "job_id": 147151590417,
-      "exit_code": 1,
-      "progress": "affineTailWeightedMass_decomposition built with only foundational axioms",
-      "first_failure": "push_neg made no progress at hNoPattern in PRIME_POWER_DOMINATION_TO_PATTERN_IN_WINDOW"
-    },
-    "active_submission": {
+    "v31_r3": {
       "generation": "master-v31-r3",
       "source_commit": "240735b5e035c8a10ef1ff53c90a653fe3b951cf",
       "request_id": "sieg-master-v31-240735b5-e01-r3",
       "scheduler_commit": "9b7cfbb4aa93b0cde7e108f45c1f08c655f1796f",
-      "target": "+MasterPackage.CurrentTopDownAuditV31:leanArts",
+      "run_id": 47970259650,
+      "job_id": 147154347545,
+      "exit_code": 1,
+      "progress": "AffinePrimePowerStrippingV31 built with only foundational axioms",
+      "first_failure": "doc-comment token four-/three-coordinate prematurely closed the comment in ReducedCanonicalGPMasterV31"
+    },
+    "active_submission": {
+      "generation": "master-v33-r1",
+      "source_commit": "c83883378c2f7fad7ba24dd164d21f1ab9f0bdc0",
+      "request_id": "sieg-master-v33-c8388337-e01-r1",
+      "scheduler_commit": "d87435c8925d9133c450d6d9da0edffbfadf7333",
+      "target": "+MasterPackage.CurrentTopDownAuditV33:leanArts",
       "worker": "leaner-e-01",
       "state": "SUBMITTED",
       "immediate_observation": "NO_WORKFLOW_RUN_VISIBLE"
