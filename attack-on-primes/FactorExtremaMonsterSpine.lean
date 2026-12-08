@@ -6,17 +6,16 @@ import FactorExtremaStructural
 This module provides the formal receiver architecture for the factor-extrema
 `MONSTER_THEOREM` target.
 
-A concrete `MonsterSpecification n` names five mathematical gate statements,
-the intended final conclusion, and the assembly map from those five statements
-to the conclusion.  The module then separates three layers:
+A concrete `MonsterSpecification n` names exactly five mathematical gate
+statements. The module then separates three layers:
 
 1. one class for each gate proof;
 2. `MonsterSpine`, the explicit five-proof packet;
-3. `MonsterConclusion`, which combines the existing unconditional structural
-   factor-extrema package with the supplied spine and its assembled conclusion.
+3. `MonsterConclusion`, which combines the existing structural
+   factor-extrema package with the supplied spine.
 
 No concrete Monster specification and no gate inhabitant is constructed here.
-Consequently this is a conditional formal closure only.  It is not an
+Consequently this is a conditional formal closure only. It is not an
 unconditional multiplicative theorem, an A-Tier promotion, or final
 certification.
 -/
@@ -26,25 +25,18 @@ set_option autoImplicit false
 namespace FactorExtrema
 namespace Monster
 
-/-- The mathematical contract consumed by the Monster closure receiver.
+/-- The exact five-proposition contract consumed by the Monster closure.
 
-The five statement fields are deliberately explicit.  A future concrete
-Monster theorem must instantiate them with the intended arithmetic content and
-must justify that `assemble` is not a target-equivalent circular premise. -/
+There is deliberately no free assembly map and no separate target-equivalent
+premise. The terminal readout is the statement carried by
+`explicitCollapseStatement`; a concrete future specification must state it
+explicitly. -/
 structure MonsterSpecification (n : ℕ) where
   leastPrimePeelStatement : Prop
   greatestPrimePeelStatement : Prop
   multiplicativeBVDescentStatement : Prop
   arithmeticGeometrySpectralStatement : Prop
   explicitCollapseStatement : Prop
-  finalConclusion : Prop
-  assemble :
-    leastPrimePeelStatement →
-    greatestPrimePeelStatement →
-    multiplicativeBVDescentStatement →
-    arithmeticGeometrySpectralStatement →
-    explicitCollapseStatement →
-    finalConclusion
 
 /-- Supplied proof of the least-prime peeling obligation. -/
 class LeastPrimePeelGate {n : ℕ}
@@ -66,7 +58,7 @@ class ArithmeticGeometrySpectralGate {n : ℕ}
     (spec : MonsterSpecification n) : Prop where
   proof : spec.arithmeticGeometrySpectralStatement
 
-/-- Supplied proof of the final explicit collapse/readout. -/
+/-- Supplied proof of the terminal explicit collapse/readout. -/
 class ExplicitCollapseGate {n : ℕ}
     (spec : MonsterSpecification n) : Prop where
   proof : spec.explicitCollapseStatement
@@ -100,25 +92,14 @@ def ofGates {n : ℕ} (spec : MonsterSpecification n)
   explicitCollapseProof :=
     (inferInstance : ExplicitCollapseGate spec).proof
 
-/-- Apply the specification's assembly map to a complete Monster spine. -/
-theorem close {n : ℕ} {spec : MonsterSpecification n}
-    (spine : MonsterSpine spec) : spec.finalConclusion :=
-  spec.assemble
-    spine.leastPrimePeelProof
-    spine.greatestPrimePeelProof
-    spine.multiplicativeBVDescentProof
-    spine.arithmeticGeometrySpectralProof
-    spine.explicitCollapseProof
-
 end MonsterSpine
 
 /-- The conditional Monster result: established structural factor-extrema
-geometry together with the exact five-gate packet and its final readout. -/
+geometry together with the exact five-gate packet. -/
 structure MonsterConclusion {n : ℕ}
     (spec : MonsterSpecification n) : Prop where
   structural : StructuralFactorPackage n
   spine : MonsterSpine spec
-  finalReadout : spec.finalConclusion
 
 /-- Close the Monster receiver from an explicit spine. -/
 theorem monsterConclusionOfSpine {n : ℕ} (hn : 1 < n)
@@ -126,7 +107,6 @@ theorem monsterConclusionOfSpine {n : ℕ} (hn : 1 < n)
     MonsterConclusion spec where
   structural := STRUCTURAL_FACTOR_EXTREMA hn
   spine := spine
-  finalReadout := MonsterSpine.close spine
 
 /-- Named conditional formal closure from the explicit five-gate spine. -/
 theorem MONSTER_THEOREM_CONDITIONAL_FORMAL_CLOSURE {n : ℕ}
@@ -147,8 +127,9 @@ theorem MONSTER_CONCLUSION_IFF_SPINE {n : ℕ} (hn : 1 < n)
 
 /-- Typeclass-facing root theorem.
 
-This declaration performs no gate construction.  It only packages the five
-supplied instances and applies the concrete specification's assembly map. -/
+This declaration performs no gate construction. It only packages the five
+supplied instances together with the existing structural factor-extrema
+package. -/
 theorem MONSTER_THEOREM {n : ℕ} (hn : 1 < n)
     (spec : MonsterSpecification n)
     [LeastPrimePeelGate spec]
