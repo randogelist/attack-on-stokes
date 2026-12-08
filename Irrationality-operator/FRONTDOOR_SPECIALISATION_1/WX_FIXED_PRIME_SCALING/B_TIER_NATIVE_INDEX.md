@@ -26,14 +26,15 @@ This makes WX03 a derived bridge **conditional on an inhabited WX02 record**. It
 For each fixed \(p\), choose \(h_0(p)\) from W2.rank_lower p and set
 
 \[
-h_p(n)=h_0(p)+n+1,\qquad K_p(n)=7h_p(n).
+h_p(n)=h_0(p)+n+2,\qquad K_p(n)=7h_p(n).
 \]
 
 Then \(h_p(n)\to\infty\), \(K_p(n)\to\infty\), and
 
 \[
 \dim W_{p,K_p(n)}
-\ge 7\kappa_p h_p(n)\longrightarrow\infty.
+\ge 7\kappa_p h_p(n)
+\ge 7\kappa_p(n+1)\longrightarrow\infty.
 \]
 
 Thus the four WX03 fields follow from the WX02 lower-rank field and elementary order/filter lemmas. The constants \(h_0(p)\) and \(\kappa_p\) may depend on \(p\); WX03 does not ask for uniformity across primes.
@@ -89,7 +90,7 @@ The separate attack-on-zeta-odd/Zeta7Spine package also uses Lean 4.33.0 and the
 | Step | Exact task | Reused package | Output |
 |---|---|---|---|
 | 3.1 | Freeze the WX02 rank contract and its admissible truncation quantifier | WX03-P00 | Exact parent hypothesis; no new axiom |
-| 3.2 | Choose \(h_0(p)\) from rank_lower p and define \(h_p(n)=h_0(p)+n+1\) | WX03-P00 | Explicit fixed-prime truncation |
+| 3.2 | Choose \(h_0(p)\) from rank_lower p and define \(h_p(n)=h_0(p)+n+2\) | WX03-P00 | Explicit fixed-prime truncation |
 | 3.3 | Prove truncation_pos and truncation_tendsto | WX03-P01 | First two WX03 fields |
 | 3.4 | Compare \(\dim W_{p,7h_p(n)}\) with \(7\kappa_p h_p(n)\) | WX03-P00, WX03-P01 | Positivity and divergence of dimensions |
 | 3.5 | Export the result as a derived theorem/module in this folder | WX03-P00–P01 | WX_FIXED_PRIME_SCALING constructed from WX02 |
@@ -109,4 +110,4 @@ The unresolved theorem is upstream:
 
 That requires the actual source-defined positive subspace, the exact rational residue map, a rank/codimension estimate, and the coefficient-height bounds. Neither the generic Mathlib packages nor the existence of the Lean interfaces supplies those facts.
 
-**Next construction:** add a separate Derived_uncompiled.lean bridge proving WX03 from WX02, then leave the bridge uncompiled until an explicitly assigned native worker is authorized. No source package, CI request, or theorem evidence is promoted by this index.
+**Prepared bridge:** Derived_uncompiled.lean now proves WX03 from the WX02 rank-lower interface and is included in the opt-in Lake glob. It remains uncompiled until an explicitly assigned native worker is authorized. No source package, CI request, or theorem evidence is promoted by this index.
