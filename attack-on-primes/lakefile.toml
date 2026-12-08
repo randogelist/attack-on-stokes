@@ -170,3 +170,6 @@ name = "MersenneShortenedHarness"
 
 [[lean_lib]]
 name = "MonsterTheorem"
+
+[[lean_lib]]
+name = "MonsterTheoremRigidity"
