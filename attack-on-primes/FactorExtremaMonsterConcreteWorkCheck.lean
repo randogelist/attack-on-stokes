@@ -4,11 +4,12 @@ import FactorExtremaMonsterConcrete
 # Work check for the concrete factor-extrema Monster theorem
 
 This target forces elaboration of the explicit suffix-product descent model,
-both complete divisor-valued peeling paths, the spectral bridge, the collapse
-coordinate map, all five unconditional gate proofs, the specialized receiver,
-and the flattened public theorem package.
+both complete divisor-valued peeling paths, exact multiplicative transitions,
+terminal residuals, the spectral bridge, the collapse coordinate map, all five
+unconditional gate proofs, the specialized receiver, the direct theorem route,
+the named certificate, and the public theorem package.
 
-There are no dummy gate instances in this module.  Native success remains a
+There are no dummy gate instances in this module. Native success remains a
 work pass, not final certification or A-Tier promotion.
 -/
 
@@ -62,6 +63,14 @@ example {n : ℕ} (hn : 1 < n) :
   (greatestPeelPath hn).starts_at
 
 example {n : ℕ} (hn : 1 < n) :
+    (leastPeelPath hn).residuals.getLast? = some 1 :=
+  (leastPeelPath hn).ends_at
+
+example {n : ℕ} (hn : 1 < n) :
+    (greatestPeelPath hn).residuals.getLast? = some 1 :=
+  (greatestPeelPath hn).ends_at
+
+example {n : ℕ} (hn : 1 < n) :
     (leastPeelPath hn).variation = Ω n := by
   exact PeelPath.variation_eq_omega _
 
@@ -69,15 +78,45 @@ example {n : ℕ} (hn : 1 < n) :
     (greatestPeelPath hn).variation = Ω n := by
   exact PeelPath.variation_eq_omega _
 
+example {n : ℕ} (hn : 1 < n) :
+    (leastPeelPath hn).steps.length = Ω n := by
+  exact PeelPath.steps_length _
+
+example {n : ℕ} (hn : 1 < n) :
+    (greatestPeelPath hn).steps.length = Ω n := by
+  exact PeelPath.steps_length _
+
+example {n : ℕ} (hn : 1 < n) {step : MultiplicativePeelStep}
+    (hstep : step ∈ (leastPeelPath hn).steps) :
+    step.factor.Prime ∧ step.factor * step.next = step.current := by
+  exact ⟨PeelPath.step_factor_prime _ hstep,
+    PeelPath.step_equation _ hstep⟩
+
+example {n : ℕ} (hn : 1 < n) :
+    ConcreteMonsterCertificate n :=
+  MONSTER_THEOREM_CERTIFICATE hn
+
+example {n : ℕ} (hn : 1 < n) :
+    ConcreteMonsterPackage n :=
+  MONSTER_THEOREM_DIRECT hn
+
 end ConcreteWorkCheck
 end Monster
 end FactorExtrema
 
 #check @FactorExtrema.Monster.suffixProducts
 #check @FactorExtrema.Monster.IsMultiplicativePeel
+#check @FactorExtrema.Monster.MultiplicativePeelStep
+#check @FactorExtrema.Monster.peelSteps
+#check @FactorExtrema.Monster.suffixProducts_getLast?_eq_one
+#check @FactorExtrema.Monster.factor_mem_of_mem_peelSteps
 #check @FactorExtrema.Monster.mem_suffixProducts_dvd_prod
 #check @FactorExtrema.Monster.suffixProducts_isMultiplicativePeel
 #check @FactorExtrema.Monster.PeelPath
+#check @FactorExtrema.Monster.PeelPath.steps
+#check @FactorExtrema.Monster.PeelPath.steps_length
+#check @FactorExtrema.Monster.PeelPath.step_factor_prime
+#check @FactorExtrema.Monster.PeelPath.step_equation
 #check @FactorExtrema.Monster.leastPeelPath
 #check @FactorExtrema.Monster.greatestPeelPath
 #check @FactorExtrema.Monster.MultiplicativeBVDescentWitness
@@ -97,12 +136,21 @@ end FactorExtrema
 #check @FactorExtrema.Monster.EXPLICIT_COLLAPSE_GATE_PROOF
 #check @FactorExtrema.Monster.concreteSpecification
 #check @FactorExtrema.Monster.ConcreteMonsterPackage
+#check @FactorExtrema.Monster.ConcreteMonsterCertificate
 #check @FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE_RECEIVER
+#check @FactorExtrema.Monster.MONSTER_THEOREM_FROM_CONCRETE_RECEIVER
+#check @FactorExtrema.Monster.MONSTER_THEOREM_DIRECT
+#check @FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE
 #check @FactorExtrema.Monster.MONSTER_THEOREM
 #check @FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE
 
+#print axioms FactorExtrema.Monster.suffixProducts_getLast?_eq_one
+#print axioms FactorExtrema.Monster.factor_mem_of_mem_peelSteps
 #print axioms FactorExtrema.Monster.mem_suffixProducts_dvd_prod
 #print axioms FactorExtrema.Monster.suffixProducts_isMultiplicativePeel
+#print axioms FactorExtrema.Monster.PeelPath.steps_length
+#print axioms FactorExtrema.Monster.PeelPath.step_factor_prime
+#print axioms FactorExtrema.Monster.PeelPath.step_equation
 #print axioms FactorExtrema.Monster.leastPeelPath
 #print axioms FactorExtrema.Monster.greatestPeelPath
 #print axioms FactorExtrema.Monster.multiplicativeBVDescentWitness
@@ -112,5 +160,8 @@ end FactorExtrema
 #print axioms FactorExtrema.Monster.ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF
 #print axioms FactorExtrema.Monster.EXPLICIT_COLLAPSE_GATE_PROOF
 #print axioms FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE_RECEIVER
+#print axioms FactorExtrema.Monster.MONSTER_THEOREM_FROM_CONCRETE_RECEIVER
+#print axioms FactorExtrema.Monster.MONSTER_THEOREM_DIRECT
+#print axioms FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE
 #print axioms FactorExtrema.Monster.MONSTER_THEOREM
 #print axioms FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE
