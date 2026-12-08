@@ -25,14 +25,15 @@ open NativeCayleyMinimalAX
 The one-way BKQR/Herglotz reconstruction provider of V7 has been replaced by
 an explicit truncation representation.  Every truncation is finite-coordinate;
 the only infinite passage is uniform tail control together with convergence of
-the target truncations.
+the target truncations.  The truncation packet is actual data, so the frontier
+lives in `Type`.
 -/
 
 structure MASTER_FRONTIER_V8
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
     (HERGLOTZ : HerglotzData)
-    (AX : MinimalAXInputs) : Prop where
+    (AX : MinimalAXInputs) where
   SECTORS :
     SixSectorObligationsMinimal U AX
   WX_AHVR_IFF_GP :
@@ -66,7 +67,7 @@ theorem MASTER_FRONTIER_V8_CLOSES_V16
 abbrev NATIVE_CAYLEY_MASTER_FRONTIER_V8
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
-    (HERGLOTZ : HerglotzData) : Prop :=
+    (HERGLOTZ : HerglotzData) :=
   MASTER_FRONTIER_V8
     U M HERGLOTZ NATIVE_CAYLEY_MINIMAL_AX_INPUTS
 
