@@ -565,3 +565,78 @@ separate construction:
 V64–V65 are prepared source candidates. They have not been compiled or
 numerically executed. No contour count, zero count, or RH conclusion is
 claimed.
+
+
+## 22. V66 — exact finite-polynomial contour nodes
+
+Inspection of the V51 `EdgeNodePacket` contract exposed an important
+simplification. Its three node functions are evaluations of the finite
+theta polynomial approximant and its derivative, together with the
+quotient sample formed from them. Once the moment table is fixed, these
+are exact Lean expressions:
+
+    xiValue(j)         = xiPolynomial(..., segment(j))
+    derivativeValue(j) = deriv xiPolynomial (segment(j))
+    integrandValue(j)  = (derivativeValue(j)/xiValue(j))*(b-a).
+
+V66 defines the packet using these exact functions and sets
+
+    eta0 = eta1 = etaRound = 0.
+
+Thus the independent node-evaluation and quotient-rounding error
+oracles are removed. The V49 Cauchy approximation and its derivative
+bound still account for the difference between the finite polynomial
+and the completed Xi. The only remaining numerical condition at each
+mesh node is the positive sample gap needed to keep the polynomial
+away from zero.
+
+New file:
+- `MasterPackage/WeilThetaExactPolynomialNodesV66_uncompiled.lean`
+
+## 23. V67 — rational squared-modulus sample-gap certificates
+
+V67 converts the remaining sample-gap inequalities into finite rational
+certificates. At each node, a certificate records rational values for
+the real and imaginary parts of the exact polynomial sample, together
+with a positive rational lower modulus (m_j) and
+
+    m_j^2 <= re_j^2 + im_j^2.
+
+The proof derives (m_j\le|\xi_K(z_j)|) from the exact identity
+(|z|^2=(\Re z)^2+(\Im z)^2). A common rational margin is accepted
+only when it dominates the V51 global theta approximation and disk
+variation allowance. The resulting finite table directly constructs
+the V66 exact polynomial node packet, then the ordinary V51/V52 edge
+packet.
+
+New file:
+- `MasterPackage/WeilThetaRationalPolynomialSampleGapV67_uncompiled.lean`
+
+The rational real/imaginary readbacks are exact proof fields, not
+floating-point approximations. For rational rectangle endpoints and
+the rational moment table, they reduce to finite rational arithmetic.
+The interval node construction is now separated from the sole remaining
+positive-margin certificate table.
+
+## 24. Remaining contour-level obligations
+
+After V67, the full theta-moment and edge-node numerical chain is:
+
+    rational moment intervals
+      -> V65 rational coefficient budget
+      -> finite xiPolynomial and derivative expressions
+      -> exact rational real/imaginary sample readbacks
+      -> positive rational squared-modulus margins
+      -> V49 holomorphic edge packet.
+
+Still required at the rectangle level:
+- four compatible edge regions and their exact geometry;
+- certified rational sample-gap tables on all four oriented edges;
+- the resulting positive boundary margin;
+- a rational enclosure for the contour integral/argument count;
+- strict separation of that count from the next integer;
+- the independent Hardy sign-change interval table and its analytic
+  zero correspondence.
+
+V66–V67 are prepared source candidates. They have not been compiled or
+numerically executed. No zero count or RH conclusion is claimed.
