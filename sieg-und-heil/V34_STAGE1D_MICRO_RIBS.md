@@ -1,10 +1,8 @@
 # V34 Stage 1D micro-ribs
 
-Status: `SOURCE_PREPARED_UNCOMPILED`.
-
-This index records the dependency split only. It does not promote source
-preparation to a native work pass, final certification, database admission, or
-theorem-binary publication.
+Status: `SOURCE_PREPARED_UNCOMPILED` unless an exact native release is recorded.
+Source preparation is not a native work pass, final certification, database
+admission, or theorem-binary publication.
 
 ## Passed prerequisites
 
@@ -37,8 +35,8 @@ Stage 1C lower:
 ```
 
 Stages 1A and 1B reported only `propext`, `Classical.choice`, and
-`Quot.sound`; no `sorryAx` was observed. The two Stage 1C directions were exact
-cache-restored target passes and emitted no fresh axiom transcript.
+`Quot.sound`; no `sorryAx` was observed. The Stage 1C directional targets were
+exact cache-restored work passes and emitted no fresh axiom transcript.
 
 The Stage 1C equality audit is the active Worker 1 generation. It contains only
 the antisymmetry assembly of the two passed inequalities.
@@ -66,10 +64,9 @@ root_unique_of_primitive
 ```
 
 The primitive coefficient implication is delegated to the passed Stage 1A
-`affine_coefficients_coprime` theorem. The remaining identity is uniqueness of
-a standard residue root of one primitive affine form modulo a prime. Static
-preflight found that its modular-cancellation pattern matches the already passed
-Stage 1B proof.
+`affine_coefficients_coprime` theorem. The remaining proof uses the same modular
+intercept and slope cancellation pattern already accepted in the Stage 1B
+native pass.
 
 Prepared target:
 
@@ -77,41 +74,88 @@ Prepared target:
 +MasterPackage.CurrentTopDownAuditV34Stage1D0_uncompiled:leanArts
 ```
 
-## Stage 1D1 — primitive root-count control
+## Stage 1D1A — primitive root-count upper bound
+
+```text
+module:
+  MasterPackage.FinitePrimitiveRootCountUpperV34_uncompiled
+
+audit:
+  MasterPackage.CurrentTopDownAuditV34Stage1D1A_uncompiled
+
+source commits:
+  module: 33814999f9dd8d636b9780aade2d979d31a3b00a
+  audit:  9d682b73bf4b5ed50ad7387835c3502797056e7f
+```
+
+Declaration:
+
+```lean
+localRootCount_le_card_of_primitive
+```
+
+This rib proves the single finite injection
+
+```text
+PrimitiveForms(S)
+  -> localRootCount(S,p) <= numberOfForms(S)
+```
+
+for every prime `p`. The standard-range bounds are named explicitly before the
+final call to `root_unique_of_primitive`, matching the passed Stage 1C upper
+proof shape.
+
+Prepared target:
+
+```text
++MasterPackage.CurrentTopDownAuditV34Stage1D1A_uncompiled:leanArts
+```
+
+## Stage 1D1B — automatic avoiding residue
+
+```text
+module:
+  MasterPackage.FinitePrimitiveAvoidingResidueV34_uncompiled
+
+audit:
+  MasterPackage.CurrentTopDownAuditV34Stage1D1B_uncompiled
+
+source commits:
+  module: c4b4de8e28786e64ad7ebb7fd33a46c92001ea83
+  audit:  a1deb25da707793f6113591bc7609e7341d369a7
+```
+
+Declaration:
+
+```lean
+avoiding_residue_of_card_lt_prime
+```
+
+It converts the preceding cardinal bound into:
+
+```text
+PrimitiveForms(S) and numberOfForms(S) < p
+  -> some residue modulo p is avoided by every form.
+```
+
+Prepared target:
+
+```text
++MasterPackage.CurrentTopDownAuditV34Stage1D1B_uncompiled:leanArts
+```
+
+## Stage 1D1 compatibility facade
 
 ```text
 module:
   MasterPackage.FinitePrimitiveRootCountV34_uncompiled
 
-audit:
-  MasterPackage.CurrentTopDownAuditV34Stage1D1_uncompiled
-
-initial source commits:
-  module: 210bbf59d5de6b611340e7124437d4da7e97c1e4
-  audit:  1160faa022ba3cc55fbe07a65f2510ebb1045ef2
-
-hardened module boundary:
-  4b8b3c64d54609db01b94564a8ed9f80fdf8721e
+facade commit:
+  dc3d94a3ca11673038a854dc09e89dae4b6440c4
 ```
 
-Declarations:
-
-```lean
-localRootCount_le_card_of_primitive
-avoiding_residue_of_card_lt_prime
-```
-
-This rib proves that killed residue classes inject into primitive affine forms,
-then obtains an avoiding residue whenever the prime exceeds the number of
-forms. The hardened source names the standard-range bounds before the final
-root-uniqueness call, matching the elaboration shape of the passed Stage 1C
-upper injection.
-
-Prepared target:
-
-```text
-+MasterPackage.CurrentTopDownAuditV34Stage1D1_uncompiled:leanArts
-```
+The facade imports Stage 1D1A and Stage 1D1B and preserves the historical
+namespace and theorem names used by all downstream certificate modules.
 
 ## Stage 1D — finite-obstruction assembly
 
@@ -136,12 +180,12 @@ ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_PRIMES
 ELIGIBLE_IFF_FINITE_LOCAL_CHECK
 ```
 
-The aggregate file performs only the finite small-prime assembly:
+The aggregate performs only the finite small-prime assembly:
 
 ```text
 Admissible(S)
   <-> PrimitiveForms(S)
-      and avoiding-residue checks for primes p <= number of forms
+      and avoiding-residue checks for primes p <= number of forms.
 ```
 
 Prepared target:
@@ -155,7 +199,8 @@ Prepared target:
 ```text
 Stage 1C equality
 -> Stage 1D0 primitive root uniqueness
--> Stage 1D1 primitive root-count control
+-> Stage 1D1A primitive root-count upper bound
+-> Stage 1D1B automatic avoiding residue
 -> Stage 1D finite-obstruction assembly
 -> Stage 1E finite root-count certificate
 -> Stage 1F finite positive-factor certificate
@@ -170,7 +215,7 @@ V34 Stage 1B native work pass:     ESTABLISHED
 V34 Stage 1C upper restored pass:  ESTABLISHED
 V34 Stage 1C lower restored pass:  ESTABLISHED
 V34 Stage 1C equality:             ACTIVE ON WORKER 1 / TERMINAL UNKNOWN
-V34 Stage 1D0/1D1/1D:             SOURCE PREPARED / _uncompiled
+V34 Stage 1D0/1D1A/1D1B/1D:       SOURCE PREPARED / _uncompiled
 final certification:               NONE
 database admission:                NONE
 theorem-binary publication:        NONE
