@@ -1,0 +1,144 @@
+WX01 | B-TIER NATIVE PACKAGE INDEX
+===================================
+Project: randogelist/attack-on-stokes
+Branch: main
+Scope: Irrationality-operator/FRONTDOOR_SPECIALISATION_1/WX_PADIC_RESIDUE_MAP
+Subject: P-adic residue map
+Parent target: FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE
+Source inspection: 0ad257c86a99592067c2748d6c5dfe60e1678805
+Foundation: Lean 4.33.0 / vendored NativeMathlib433
+Mathlib source pin: db584cd6d46c92f209a44c0f1c829460d327499d
+Provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78 (unchanged)
+Classification: B-Tier indexed mathematical derivation; uncompiled.
+
+1. FIXED ENDPOINT CONTRACT
+--------------------------
+Fix the actual PrimeFamily P. For h in N put K=7h and use the exact
+rational coefficient carrier Q^(K+1). For each prime p in P the WX01
+record gives a rational residue matrix R_(p,K), its row count, and
+its exact kernel. The matrix and kernel supplied to WX02 must be the
+same objects throughout FDSP1. The selected concrete construction
+uses q=p^floor(log_p K) for K>=p and the deepest prime-power layer.
+
+The concrete route exposes:
+  rank R_(p,K) <= p;
+  for K>=p, rank R_(p,K) = 1+floor(K/q);
+  for K>=p, nullity R_(p,K) = K-floor(K/q);
+  dim(V intersect ker R_(p,K)) >= dim(V)-rank R_(p,K).
+In particular, when the literal Krein constraint space has dimension
+at least h, dim(W_(p,K)) >= h-p in the natural-number sense.
+The exact rank formula requires K>=p; the construction must also
+handle K<p and the zero cutoff as specified by the source.
+
+2. NATIVE PROJECT PACKAGE INDEX
+-------------------------------
+N00  FRONTDOOR_SPECIALISATION_1/Core_uncompiled.lean.
+     PrimeFamily, PrimeIndex, Coeff, PositiveKreinRow; fixed Q carrier.
+N01  WX_PADIC_RESIDUE_MAP/Input_uncompiled.lean.
+     Frozen WX_PADIC_RESIDUE_MAP type and exact residue readout.
+N02  WX_PADIC_RESIDUE_MAP/Source_uncompiled.lean.
+     Literal source-side residue indexing and deepest-layer data.
+N03  WX_PADIC_RESIDUE_MAP/Valuation_uncompiled.lean.
+     Exact prime-power/valuation arithmetic on the selected layer.
+N04  WX_PADIC_RESIDUE_MAP/Residue_uncompiled.lean.
+     Constructed residue matrix and concrete row/rank bound.
+N05  WX_PADIC_RESIDUE_MAP/Kernel_uncompiled.lean.
+     Actual rational kernel and dimension/intersection inequalities.
+N06  WX_PADIC_RESIDUE_MAP/CoordinateKernel_uncompiled.lean.
+     Coordinate-kernel identification and exact rank/nullity.
+N07  WX_PADIC_RESIDUE_MAP/Assembly_uncompiled.lean.
+     Public construction and quantitative exported theorems.
+N08  NativeMathlib433 / Mathlib.NumberTheory.Padics.PadicVal.Basic,
+     Mathlib.NumberTheory.Padics.PadicVal.Defs, Mathlib.Data.Nat.Log.
+     Pinned valuation and prime-power arithmetic.
+N09  NativeMathlib433 / Mathlib.LinearAlgebra.Matrix.Rank,
+     Mathlib.LinearAlgebra.Matrix.ToLin.
+     Exact matrix rank/linear-map transport.
+N10  NativeMathlib433 / Mathlib.LinearAlgebra.Dimension.RankNullity,
+     Mathlib.LinearAlgebra.Dimension.Finrank,
+     Mathlib.LinearAlgebra.FiniteDimensional.Lemmas.
+     Kernel and finite-dimensional intersection estimates.
+N11  WX_KREIN_PADIC_INTERSECTION/Input_uncompiled.lean,
+     Derived_uncompiled.lean and B-Tier.txt.
+     Downstream consumer; not a provider of the residue matrix.
+
+The companion B_TIER_NATIVE_INDEX.md is the detailed original source
+map. Source availability and proof bodies do not certify compilation.
+
+3. NUMBERED SUPPLICATIONS (PROPOSED ORGANIZATION)
+-------------------------------------------------
+WX01.01 supplication_01 / Source_uncompiled.lean
+  Preserve the literal residue indexing and row/column conventions.
+  Distinguish the explicitly selected residue class from broader
+  source interpretations. Existing source; uncompiled.
+WX01.02 supplication_02 / Valuation_uncompiled.lean
+  Preserve the deepest-layer selection, prime-power inequalities
+  and small-cutoff cases. Existing source; uncompiled.
+WX01.03 supplication_03 / Residue_uncompiled.lean
+  Construct the same residue record and prove its rank <= p.
+  Distinguish padded row count 2*p^2 from the actual rank.
+  Existing source; uncompiled.
+WX01.04 supplication_04 / Kernel_uncompiled.lean
+  Form the actual rational kernel, identify membership, and prove
+  the dimension-loss inequality for intersections with V.
+  Existing source; uncompiled.
+WX01.05 supplication_05 / CoordinateKernel_uncompiled.lean
+  Preserve the exact kernel and for K>=p the exact rank and nullity
+  readouts. Verify all indexing and finite cardinality conventions.
+  Existing source; uncompiled.
+WX01.06 main-endpoints / Assembly_uncompiled.lean
+  Assemble the original dependent record and expose the existing
+  public construction and rank theorems. Existing source; uncompiled.
+
+4. PUBLIC SUBPACKAGE STRUCTURE (PROPOSED)
+----------------------------------------
+WX_PADIC_RESIDUE_MAP/
+  SUB_PACKAGE_MAIN.lean
+  Input_uncompiled.lean
+  B-Tier.txt
+  B_TIER_NATIVE_INDEX.md
+  supplication_01/Source_uncompiled.lean
+  supplication_02/Valuation_uncompiled.lean
+  supplication_03/Residue_uncompiled.lean
+  supplication_04/Kernel_uncompiled.lean
+  supplication_05/CoordinateKernel_uncompiled.lean
+  main-endpoints/Assembly_uncompiled.lean
+
+Import direction: numbered proofs -> main-endpoints ->
+SUB_PACKAGE_MAIN -> WX02/WX03. The present flat modules are retained.
+The proposed migration must keep compatibility imports where needed,
+preserve all declaration names and avoid duplicated declarations.
+
+5. PUBLIC ENDPOINT REGISTER (EXISTING PREPARED SOURCE)
+------------------------------------------------------
+Namespace NumberTheory.FrontdoorSpecialisation1:
+  WX01_constructed
+  WX01_NATIVE_CONSTRUCTION
+  WX01_NATIVE_INPUT
+  WX01_EXACT_KERNEL
+  WX01_EXACT_RANK
+  WX01_EXACT_NULLITY
+  WX01_INTERSECTION_EXACT_LOWER
+
+Also preserve the WX01.constructed and WX01.constructed_rank_le_prime,
+WX01.constructed_rowCount and WX01.intersection_dim_of_positive_dimension
+interfaces consumed by the existing WX02/WX03 source.
+
+6. RESEARCH AND EVIDENCE BOUNDARY
+---------------------------------
+The selected deepest-layer residue map has prepared source and exact
+rank/kernel proof bodies. Broader source alignment, if asserted, must
+be proved separately, not silently inferred from this concrete map.
+For fixed p, the rank loss is bounded independently of h; this gives
+dimension control but does not yield persistent spectral separation
+between primes. In particular it cannot resolve WX04 or WX05 alone.
+
+Local construction is a B-Tier candidate with no independent
+arithmetic hypothesis added for the selected concrete route. Native
+elaboration of the exact source has not been established here.
+
+No Lean, Lake, kernel audit, explicit hashing, CI scheduling or worker
+state polling was performed. No worker was assigned for this task.
+No native work pass, final certification, database admission,
+binary publication, provider-pin adoption or project-goal change
+is claimed. This commit adds the TXT index only.
