@@ -1,12 +1,12 @@
 # Conditional top-level assembly — FRONTDOOR_SPECIALISATION_2
 
 Status: B-Tier prepared source, uncompiled. The final target is unchanged.
-The root theorem takes six mathematical AX inputs. The countable-exclusion
+The root theorem takes five mathematical AX inputs. AX01 is a proved Mathlib bridge. The countable-exclusion
 step is a proved generic bridge, not a seventh research hypothesis.
 
 | Input | Directory | Required theorem |
 | --- | --- | --- |
-| AX01 | [AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE](AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE/Interface_uncompiled.lean) | Artin independence for distinct unital multiplicative functions |
+| AX01 | [AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE](AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE/Interface_uncompiled.lean) | Proved from Mathlib Dedekind independence; not a root hypothesis |
 | AX02 | [AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION](AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION/Interface_uncompiled.lean) | Concrete coefficient laws and injectivity |
 | AX03 | [AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT](AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT/Interface_uncompiled.lean) | First nonzero coefficient and quantitative shift asymptotic |
 | AX04 | [AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY](AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY/Interface_uncompiled.lean) | Uniform L-bound and absolute outer summability |
@@ -18,7 +18,6 @@ The top layer is [Main_uncompiled.lean](Main_uncompiled.lean).
 ~~~lean
 theorem FRONTDOOR_SPECIALISATION_2_MAIN
     (K : Type*) [Field K] [Algebra K ℂ] [Countable K]
-    (AX01 : AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE)
     (AX02 : AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION)
     (AX03 : AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT)
     (AX04 : AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY)
@@ -29,11 +28,12 @@ theorem FRONTDOOR_SPECIALISATION_2_MAIN
 
 Dependency order:
 
-1. AX01 and AX02 give linear independence of the concrete multiplicative Dirichlet coefficient functions.
-2. AX03 converts that independence and the zero coefficient at `n = 0` into the quantitative first-nonzero-coefficient estimate.
-3. AX04 supplies the absolute convergence conjunct of the target and the uniform L-series bounds.
-4. AX05 supplies the actual FRONTDOOR superlacunary domination and maximal tail estimate.
-5. AX06 consumes AX03–AX05 and proves the exact `DirichletFiniteRelationFibers` proposition used by the endpoint.
+1. AX02 packages the concrete coefficient functions as monoid homomorphisms and supplies their injectivity.
+2. AX01 applies Mathlib's `linearIndependent_monoidHom` theorem to obtain linear independence of the coefficient functions.
+3. AX03 converts that independence and the zero coefficient at `n = 0` into the quantitative first-nonzero-coefficient estimate.
+4. AX04 supplies the absolute convergence conjunct of the target and the uniform L-series bounds.
+5. AX05 supplies the actual FRONTDOOR superlacunary domination and maximal tail estimate.
+6. AX06 consumes AX03–AX05 and proves the exact `DirichletFiniteRelationFibers` proposition used by the endpoint.
 
 The `AX_COUNTABLE_RELATION_EXCLUSION` folder contains the generic theorem
 `AX_COUNTABLE_RELATION_EXCLUSION_of_endpoint`. It is proved from finite
@@ -48,7 +48,8 @@ handle the constant-only relation separately. No circular `endpoint_finite`
 field is included in an AX package.
 
 The final intended native root will retain only the ordinary field and
-countability binders once AX01–AX06 are supplied as actual theorems. The
+countability binders once AX02–AX06 are supplied as actual theorems. AX01 is
+already proved from the pinned Mathlib theorem. The
 geometric Hausdorff corollary remains separate. No claim is made about
 independence of the undeformed L-values or joint algebraic independence.
 
