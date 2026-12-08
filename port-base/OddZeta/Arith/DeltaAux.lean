@@ -234,7 +234,7 @@ theorem poleBrick_vge_iota (s : ℤ) (m : ℕ) (hm : m < p ^ 2)
   · have h := poleBrick_vge_count s m h1 l
     rw [padicValNat_factorial_of_lt_sq hm] at h
     have hc := card_Icc_filter_ne_zero_dvd hp s m
-    rw [ite_eq_left h0] at hc
+    rw [if_pos h0] at hc
     refine h.mono ?_
     rw [hc, hmp]
     omega
@@ -453,7 +453,7 @@ section Order
 theorem X_dvd_poleBrick {s : ℤ} {m : ℕ} (h : (0 : ℤ) ∉ Icc s (s + m)) :
     (X : PowerSeries ℚ) ∣ poleBrick s m := by
   unfold poleBrick
-  rw [ite_eq_right h]
+  rw [if_neg h]
   exact ⟨C (m.factorial : ℚ) * (∏ c ∈ Icc s (s + m), (C (c : ℚ) + X))⁻¹, by ring⟩
 
 theorem X_pow_dvd_list_prod {α : Type*} (l : List α) (f : α → PowerSeries ℚ) (q : α → Bool)

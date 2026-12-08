@@ -96,7 +96,7 @@ theorem mhat0_le_mhat1 (hP : P.Valid) : P.mhat0 ≤ P.mhat1 := by
 theorem dExp_eq (hP : P.Valid) {n p : ℕ} (hp : p ≤ P.mhat0 * n) : P.dExp n p = P.q - 1 := by
   unfold dExp
   have h1 : p ≤ P.mhat1 * n := hp.trans (Nat.mul_le_mul_right n (mhat0_le_mhat1 hP))
-  rw [ite_eq_left h1, List.filter_eq_self.2 fun m hm => by
+  rw [if_pos h1, List.filter_eq_self.2 fun m hm => by
     simpa using hp.trans (Nat.mul_le_mul_right n (mhat0_le_of_mem_mhats hm))]
   have : P.mhats.length = P.ps.length := by simp [mhats]
   have hr := hP.three_le_r
@@ -127,7 +127,7 @@ theorem dExp_ge (hsorted : P.ps.Pairwise (· ≤ ·)) {n k p : ℕ}
     exact (key η hb).trans (Nat.mul_le_mul_right n
       ((Nat.sub_le_sub_left ha _).trans (le_max_right _ _)))
   unfold dExp
-  rw [ite_eq_left hm1, mul_one]
+  rw [if_pos hm1, mul_one]
   have : poleCount P n k ≤ (P.mhats.filter fun m => p ≤ m * n).length := by
     unfold poleCount mhats
     rw [← List.countP_eq_length_filter, List.countP_map]
@@ -266,7 +266,7 @@ theorem large_case (hP : P.Valid) (hsorted : P.ps.Pairwise (· ≤ ·)) {p : ℕ
       (padicValNat_le_nat_log l).trans ((Nat.log_mono_right (by rw [mem_Icc] at hl; omega)).trans
         (log_le_one_of_lt_sq hs))
     refine (vge_cterm (hc i) hharm).mono ?_
-    rw [ite_eq_left hph]
+    rw [if_pos hph]
     have : i + P.r - 1 ≤ P.dExp n p := by omega
     have : ((i + P.r - 1 : ℕ) : ℤ) ≤ (P.dExp n p : ℤ) := by exact_mod_cast this
     push_cast at this ⊢
@@ -292,7 +292,7 @@ theorem Delta_mul_isInt (hP : P.Valid) (hsorted : P.ps.Pairwise (· ≤ ·)) {φ
           VGe p (-D) (DeltaAux.cterm P n i k) := by
       by_cases hs : p * p ≤ P.h0 n
       · have hD' : D = ((3 * P.q * Nat.log p (P.h0 n) : ℕ) : ℤ) := by
-          rw [hD, ite_eq_left (le_trans (Nat.le_mul_self p) hs), deltaExp, ite_eq_left hs]
+          rw [hD, if_pos (le_trans (Nat.le_mul_self p) hs), deltaExp, if_pos hs]
         rw [hD']
         exact ⟨fun k hk => (DeltaAux.small_case hP hk).1,
           fun k hk => (DeltaAux.small_case hP hk).2⟩
@@ -303,14 +303,14 @@ theorem Delta_mul_isInt (hP : P.Valid) (hsorted : P.ps.Pairwise (· ≤ ·)) {φ
           simp only [h0]
           omega
         have hD' : -D = (φ' ((n : ℝ) / p) : ℤ) - ((P.q - 1 : ℕ) : ℤ) := by
-          rw [hD, ite_eq_left hph, deltaExp, ite_eq_right hs, ite_eq_left hm,
+          rw [hD, if_pos hph, deltaExp, if_neg hs, if_pos hm,
             DeltaAux.dExp_eq hP hm]
           ring
         rw [hD']
         exact ⟨fun k hk => (DeltaAux.medium_case hP hφ hk hs').1,
           fun k hk => (DeltaAux.medium_case hP hφ hk hs').2⟩
       · have hD' : D = if p ≤ P.h0 n then (P.dExp n p : ℤ) else 0 := by
-          rw [hD, deltaExp, ite_eq_right hs, ite_eq_right hm, sub_zero]
+          rw [hD, deltaExp, if_neg hs, if_neg hm, sub_zero]
         rw [hD']
         exact ⟨fun k hk => (DeltaAux.large_case hP hsorted hk hs' (by omega)).1,
           fun k hk => (DeltaAux.large_case hP hsorted hk hs' (by omega)).2⟩

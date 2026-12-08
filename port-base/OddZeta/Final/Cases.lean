@@ -31,7 +31,7 @@ theorem weightedSum_eq_phiSum (m K : ℕ) (X : List ℚ) (vals : List ℕ) :
         have := (Rat.cast_le (K := ℝ)).mpr h
         push_cast at this
         exact this
-      rw [ite_eq_left h, ite_eq_left h']
+      rw [if_pos h, if_pos h']
       push_cast
       ring
     · have h' : ¬ 1 / (m : ℝ) ≤ (X.getD i 0 : ℝ) := by
@@ -41,7 +41,7 @@ theorem weightedSum_eq_phiSum (m K : ℕ) (X : List ℚ) (vals : List ℕ) :
           push_cast
           exact h''
         exact (Rat.cast_le (K := ℝ)).mp this
-      rw [ite_eq_right h, ite_eq_right h']
+      rw [if_neg h, if_neg h']
       simp
 
 /-- The step function of a checked certificate is bounded below by the values on the intervals
