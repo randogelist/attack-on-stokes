@@ -56,15 +56,15 @@ theorem FACTOR_CORNERS_EXPANDED {n : ℕ} (hn : 1 < n) :
   refine ⟨minFac_mul_maxProperFactor n,
     maxPrimeFactor_mul_leastPrimeCoatom hn,
     minFac_le_maxPrimeFactor hn, ?_⟩
-  apply (Nat.le_div_iff_mul_le (maxPrimeFactor_prime hn).pos).2
+  unfold maxProperFactor
+  apply (Nat.le_div_iff_mul_le (Nat.minFac_pos n)).2
   calc
-    leastPrimeCoatom n * maxPrimeFactor n = n := by
+    leastPrimeCoatom n * n.minFac ≤
+        leastPrimeCoatom n * maxPrimeFactor n :=
+      Nat.mul_le_mul_left (leastPrimeCoatom n) (minFac_le_maxPrimeFactor hn)
+    _ = n := by
       rw [mul_comm]
       exact maxPrimeFactor_mul_leastPrimeCoatom hn
-    _ = n.minFac * maxProperFactor n :=
-      (minFac_mul_maxProperFactor n).symm
-    _ ≤ maxProperFactor n * maxPrimeFactor n :=
-      Nat.mul_le_mul_right (maxProperFactor n) (minFac_le_maxPrimeFactor hn)
 
 /-- Global package: pointwise factor geometry plus tropical product laws. -/
 def UniversalStructuralFactorTheory : Prop :=
