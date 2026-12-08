@@ -1,0 +1,29 @@
+import MasterPackage.AffineSingularSeriesLocalArithmeticV34_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# V34 stage-1 top-down audit — UNCOMPILED
+
+This intentionally small audit isolates the finite local arithmetic needed by
+the later singular-series convergence proof.  It does not import the V34
+provider/front-door files and carries no native work-pass claim.
+-/
+
+#check MasterPackage.AffineSingularSeriesLocalArithmeticV34.affine_coefficients_coprime
+#check MasterPackage.AffineSingularSeriesLocalArithmeticV34.affine_eq_of_cross_products
+#check MasterPackage.AffineSingularSeriesLocalArithmeticV34.affine_coefficients_le_envelope
+#check MasterPackage.AffineSingularSeriesLocalArithmeticV34.slope_lt_of_large_prime
+#check MasterPackage.AffineSingularSeriesLocalArithmeticV34.cross_product_lt_of_large_prime
+#check MasterPackage.AffineSingularSeriesLocalArithmeticV34.affine_root_exists
+#check MasterPackage.AffineSingularSeriesLocalArithmeticV34.affine_eq_of_common_large_prime_root
+#check MasterPackage.AffineSingularSeriesLocalArithmeticV34.localRootCount_eq_card_of_large_prime
+
+#print axioms MasterPackage.AffineSingularSeriesLocalArithmeticV34.affine_coefficients_coprime
+#print axioms MasterPackage.AffineSingularSeriesLocalArithmeticV34.affine_eq_of_cross_products
+#print axioms MasterPackage.AffineSingularSeriesLocalArithmeticV34.affine_coefficients_le_envelope
+#print axioms MasterPackage.AffineSingularSeriesLocalArithmeticV34.slope_lt_of_large_prime
+#print axioms MasterPackage.AffineSingularSeriesLocalArithmeticV34.cross_product_lt_of_large_prime
+#print axioms MasterPackage.AffineSingularSeriesLocalArithmeticV34.affine_root_exists
+#print axioms MasterPackage.AffineSingularSeriesLocalArithmeticV34.affine_eq_of_common_large_prime_root
+#print axioms MasterPackage.AffineSingularSeriesLocalArithmeticV34.localRootCount_eq_card_of_large_prime
