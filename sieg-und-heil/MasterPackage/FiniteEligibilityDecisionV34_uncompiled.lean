@@ -19,7 +19,7 @@ eligibility to be replaced by a quantifier over an explicit finite type:
 * candidate avoiding residues are indexed by `Fin p`.
 
 This produces an actual decidable proposition for each fixed finite affine
-system.  It imports neither V32 nor V33 and remains source-only pending an exact
+system. It imports neither V32 nor V33 and remains source-only pending an exact
 native audit.
 -/
 
@@ -66,7 +66,9 @@ theorem ELIGIBLE_IFF_FINITE_TABLE (S : FiniteAffineSystem) :
 
 /-- A direct decision procedure for eligibility, without installing a global instance. -/
 def eligibleDecidable (S : FiniteAffineSystem) : Decidable S.Eligible :=
-  decidable_of_iff (FiniteEligibilityTable S) (ELIGIBLE_IFF_FINITE_TABLE S)
+  decidable_of_iff
+    (FiniteEligibilityTable S)
+    (ELIGIBLE_IFF_FINITE_TABLE S).symm
 
 /-- Executable Boolean attached to the finite table proposition. -/
 def finiteEligibilityDecision (S : FiniteAffineSystem) : Bool :=
