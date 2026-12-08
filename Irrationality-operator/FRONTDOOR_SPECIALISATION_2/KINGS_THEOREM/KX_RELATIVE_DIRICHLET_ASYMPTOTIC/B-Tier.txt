@@ -18,3 +18,13 @@ Endpoint: main-endpoints/Endpoint_uncompiled.lean
 Declaration: kx02_of_band_extraction
 Residual inputs: RelativeBandExtraction
 See ../CONDITIONAL_SPINE.md. No closure signal or verification implied.
+
+KX02 native endpoint construction
+Public exact statement: main-endpoints/Endpoint.lean (KX02)
+Public theorem candidate: main-endpoints/NativeProvider.lean
+Declaration: NumberTheory.FrontdoorSpecialisation2.Kings.kx02_native
+Native facade: NATIVE_SUB_PACKAGE_MAIN.lean
+Candidate external mathematical hypotheses: none
+Donors: AX01_CLOSURE, ax02_native.zero, AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT_native
+Work target: +FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_RELATIVE_DIRICHLET_ASYMPTOTIC.NATIVE_SUB_PACKAGE_MAIN:leanArts
+Status: PREPARED_UNCOMPILED. No work pass or final certification claimed.
