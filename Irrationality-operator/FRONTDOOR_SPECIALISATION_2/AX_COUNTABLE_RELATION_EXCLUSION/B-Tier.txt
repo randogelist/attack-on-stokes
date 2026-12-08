@@ -1,0 +1,443 @@
+AX07 — B-TIER INDEX AND COMPLETE PAPER DERIVATION
+================================================
+
+Endpoint: AX_COUNTABLE_RELATION_EXCLUSION
+Parent: FRONTDOOR_SPECIALISATION_2 (FDSP2)
+Branch: main
+Inspected source: 91bffcdf4091614d7e8bebd6dbc642fc5ce1de91
+Foundation: Lean 4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+Retained provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78
+Classification: B-Tier mathematical derivation; existing prepared
+Lean proof body; native verification of the current source outstanding.
+
+0. EXACT LOCAL CONTRACT
+-----------------------
+
+Fix K : Type* with [Field K] [Algebra K ℂ] [Countable K].
+For each b : ℕ and σ : ℝ use the actual definitions:
+
+  D = FrontdoorCode b σ
+  I = DirichletLIndex
+  I* = Option DirichletLIndex
+  Y(c) = dirichletLWithOne b σ c : I* → ℂ
+  Y(c)(none) = 1
+  Y(c)(some i) = dirichletLSeries b σ c i
+  R(c,g) = Finsupp.linearCombination K (Y(c)) g,
+    where g : I* →₀ K.
+
+The existing AX06 output is precisely
+
+  DirichletFiniteRelationFibers b σ K :=
+    ∀ g : Option DirichletLIndex →₀ K, g ≠ 0 →
+      {c : D | R(c,g)=0}.Finite.
+
+The existing AX07 proposition is
+
+  AX_COUNTABLE_RELATION_EXCLUSION
+    (K : Type*) [Field K] [Algebra K ℂ] [Countable K] :=
+    ∀ b σ, DirichletFiniteRelationFibers b σ K →
+      ∃ G : Set (FrontdoorCode b σ),
+        Set.Countable Gᶜ ∧
+        ∀ c ∈ G, LinearIndependent K (dirichletLWithOne b σ c).
+
+The existing proof-bearing wrapper is
+
+  theorem AX_COUNTABLE_RELATION_EXCLUSION_of_endpoint
+      (K : Type*) [Field K] [Algebra K ℂ] [Countable K] :
+      AX_COUNTABLE_RELATION_EXCLUSION K
+
+with proof body already present in main-endpoints/Endpoint_uncompiled.lean.
+It calls exists_coCountable_codes_of_finite_relation_fibers from
+the shared FDSP2 Endpoint_uncompiled.lean.
+
+AX07 is not a seventh independent research premise. Its finite-fibre
+input is the output of AX06. The ordinary Countable K assumption is
+essential to the countable-union method. No countability assumption
+is imposed on D. No choice of G simultaneously for all K is asserted.
+
+The local implication holds for all b and σ whenever the finite-fibre
+premise holds. The parent restrictions b>=2 and 0<σ<1 enter only
+when constructing that premise by AX06.
+
+1. INDEXED NATIVE PACKAGE REGISTER
+----------------------------------
+
+N01 — Actual FDSP2 index and relation definitions
+  PrimitiveDirichletCharacter, DirichletLIndex, FrontdoorCode,
+  dirichletLWithOne, DirichletFiniteRelationFibers.
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Endpoint_uncompiled.lean
+  Role: actual primitive-character/odd-weight indices and constant
+        Option.none coordinate; exact nonzero finite-relation fibre.
+  Status: existing project definitions.
+
+N02 — Finite character families at each modulus
+  DirichletCharacter.fintype
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/DirichletCharacter/Orthogonality.lean#L28
+  MulChar.finite
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/MulChar/Duality.lean#L39
+  Role: for a fixed modulus n, DirichletCharacter ℂ n is finite.
+        The vendored DirichletCharacter.fintype instance is stated
+        without a NeZero n binder, so the existing injection into
+        Σ n : ℕ, DirichletCharacter ℂ n is supported at all levels.
+  Status: pinned vendored foundation, proof-bearing instances.
+
+N03 — Finite-to-countable and injective transfer
+  Finite.to_countable, Function.Injective.countable
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Countable/Defs.lean#L53
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Countable/Defs.lean#L96
+  Role: each fixed-level character type is countable; transfer
+        countability through injective encodings of project types.
+  Status: pinned vendored proof-bearing declarations.
+
+N04 — Countable dependent sums and products
+  Countable instance for Sigma and product types
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Countable/Basic.lean#L89
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Countable/Basic.lean#L113
+  Existing project instances:
+    Countable PrimitiveDirichletCharacter
+    Countable DirichletLIndex
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Endpoint_uncompiled.lean
+  Role: countably many positive moduli, countably many weights.
+        Inject primitive character into its modulus and character;
+        inject weighted index into primitive character × ℕ.
+        Prop-valued fields do not distinguish equal index data.
+  Status: pinned vendored countability instances and existing
+        prepared project proof bodies; not a new native work pass.
+
+N05 — Countable augmented index
+  Option.instCountable
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Countable/Basic.lean#L74
+  Role: Countable (Option DirichletLIndex).
+        This retains the constant vector 1 as an actual index;
+        it is not an unindexed set union that could hide collisions.
+  Status: pinned vendored proof-bearing instance.
+
+N06 — Countable finitely supported vectors
+  Countable (α →₀ β) instance with [Countable α] [Countable β] [Zero β]
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Finsupp/Encodable.lean#L23
+  Role: Countable (Option DirichletLIndex →₀ K).
+        No countability claim about the full infinite function space
+        (Option DirichletLIndex → K) is needed.
+  Status: pinned vendored proof-bearing instance.
+
+N07 — Countable nonzero relation subtype
+  Subtype.countable
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Countable/Defs.lean#L89
+  Role: J = {g : Option DirichletLIndex →₀ K // g ≠ 0}
+        is countable. The zero vector must be excluded.
+  Status: pinned vendored proof-bearing instance.
+
+N08 — Finite fibres become countable
+  Set.Finite.countable
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Set/Countable.lean#L256
+  Role: for every g : J, AX06 supplies a finite zero fibre,
+        so that fibre is countable.
+  Status: pinned vendored proof-bearing declaration.
+  The actual finite-fibre provider is the preceding AX06
+  B-Tier derivation:
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS/B-Tier.txt
+  This is an upstream proof obligation in the native capstone,
+  not a new assumption introduced by AX07.
+
+N09 — Countable union and exact bad-set membership
+  Set.countable_iUnion
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Set/Countable.lean#L214
+  Set.mem_iUnion (used directly in the existing project proof;
+    see also mem_iUnion_of_mem in the pinned source)
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Set/Lattice.lean#L64
+  Role: union all nonzero-relation zero fibres; membership
+        is witnessed by an actual nonzero relation.
+  Status: pinned vendored proof-bearing declarations.
+
+N10 — Exact criterion for indexed linear independence
+  linearIndependent_iff
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/LinearAlgebra/LinearIndependent/Defs.lean#L726
+  Exact form:
+    LinearIndependent R v ↔
+      ∀ l, Finsupp.linearCombination R v l = 0 → l = 0.
+  Role: complement of the bad set consists exactly of codes
+        whose entire Option-indexed family is linearly independent.
+  Status: pinned vendored proof-bearing declaration.
+
+N11 — Existing project countable-exclusion theorem
+  NumberTheory.FrontdoorSpecialisation2.
+    exists_coCountable_codes_of_finite_relation_fibers
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Endpoint_uncompiled.lean
+  Role: the shared FDSP2 source already contains the full Lean
+        proof implementing N01–N10. Reuse its exact proposition
+        and proof rather than assuming genericity as an axiom.
+  Status: existing prepared theorem with proof body.
+
+N12 — Existing public wrapper and root receiver
+  AX_COUNTABLE_RELATION_EXCLUSION_of_endpoint
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_COUNTABLE_RELATION_EXCLUSION/main-endpoints/Endpoint_uncompiled.lean
+  FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Endpoint_uncompiled.lean
+  FRONTDOOR_SPECIALISATION_2_MAIN
+  https://github.com/randogelist/attack-on-stokes/blob/91bffcdf4091614d7e8bebd6dbc642fc5ce1de91/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Main_uncompiled.lean
+  Role: export the local AX07 implication and combine its
+        output with AX04.summable to close the exact root target.
+  Status: existing prepared proof-bearing Lean declarations.
+        Current main still takes AX02–AX06 explicitly; the
+        hypothesis-free capstone is not yet a native theorem.
+
+All Mathlib references refer to MMSMFoundation, selected by
+LeanCutout/NativeMathlib/Mathlib433/lakefile.toml. The separate
+4.34rc2 copy is not the selected foundation. The exact proof
+bodies and relevant countability APIs were read statically.
+No matching current native verification is asserted.
+
+2. B-TIER DERIVATION
+--------------------
+
+B07.1 — COUNTABLE PRIMITIVE-CHARACTER INDICES
+
+For each n : ℕ the fixed-level complex Dirichlet character type
+is finite by N02, hence countable by N03.
+
+A PrimitiveDirichletCharacter has a positive modulus n, a
+character of that modulus, and proof fields for positivity
+and primitivity. Map it into
+
+  Σ n : ℕ, DirichletCharacter ℂ n
+
+by retaining n and the character. Equality of these dependent
+pairs gives equality of the original structure: the dependent
+character is transported along the modulus equality, and
+proof irrelevance handles the two Prop-valued fields.
+
+This is an injective map into a countable dependent sum by N04.
+Thus PrimitiveDirichletCharacter is countable.
+
+B07.2 — COUNTABLE WEIGHTED AND AUGMENTED INDEX
+
+The actual DirichletLIndex retains one primitive character
+and a natural weight k>=1. Its injection into the product
+
+  PrimitiveDirichletCharacter × ℕ
+
+preserves both fields; proof irrelevance handles weight_pos.
+By N03–N04 the weighted index I is countable. By N05,
+
+  Countable (Option DirichletLIndex).
+
+This extends the index by exactly one constant coordinate
+and retains distinct arithmetic indices even if their values
+happen to collide at a bad code.
+
+B07.3 — COUNTABLE NONZERO FINITE RELATIONS
+
+Because K is countable, N06 supplies
+
+  Countable (I* →₀ K).
+
+Alternatively, each finitely supported vector can be encoded
+by a finite list of index/coefficient pairs from a countable
+alphabet; there are countably many such lists.
+
+N07 then gives the countable index type
+
+  J = {g : I* →₀ K // g ≠ 0}.
+
+The zero relation is excluded because its zero fibre is all of D.
+The coefficient field is fixed before the exceptional set is
+formed. There is no union over all possible countable fields.
+
+B07.4 — FINITE ZERO FIBRES AND THE GLOBAL BAD SET
+
+Fix b, σ and hfinite : DirichletFiniteRelationFibers b σ K.
+For each g : J define
+
+  E_g = {c : D | R(c,g.val)=0}.
+
+AX06's exact output, applied to g.property, gives E_g.Finite.
+By N08 each E_g is countable. Define
+
+  Bad = ⋃ g : J, E_g.
+
+By N09, since J is countable, Bad.Countable.
+The countable union argument requires only countability of
+individual fibres, but retain the existing stronger finite-fibre
+premise rather than modifying the registered AX07 interface.
+
+B07.5 — GOOD SET AND THE INDEXED INDEPENDENCE CRITERION
+
+Take G = Badᶜ. Then Gᶜ=Bad and Set.Countable Gᶜ.
+
+Fix c∈G. Suppose a finitely supported g : I* →₀ K satisfies
+R(c,g)=0. If g≠0, the pair ⟨g,g≠0⟩ belongs to J and c belongs
+to its zero fibre E_g, hence c∈Bad by Set.mem_iUnion.
+This contradicts c∈Badᶜ. Therefore g=0.
+
+Apply N10 to conclude
+
+  LinearIndependent K (dirichletLWithOne b σ c).
+
+Conversely, if the indexed family at c is linearly independent,
+no nonzero g can witness c∈Bad, so c∈G. Thus the canonical
+choice G is exactly the full linear-independence locus, although
+only its inclusion in that locus is needed by the frozen target.
+
+No separate proof about independence of the constant coordinate
+is necessary here: AX06 already covers every nonzero Option-indexed
+relation, including a constant-only one.
+
+B07.6 — EXISTING AX07 LOCAL MAIN ENDPOINT
+
+The shared prepared theorem already implements B07.1–B07.5.
+Its core is the exact Bad construction:
+
+  let Bad : Set (FrontdoorCode b σ) :=
+    ⋃ g : {g : Option DirichletLIndex →₀ K // g ≠ 0},
+      {c | Finsupp.linearCombination K (dirichletLWithOne b σ c) g.1 = 0}
+  have hBad : Set.Countable Bad := by
+    dsimp [Bad]
+    exact Set.countable_iUnion (fun g => (hfinite g.1 g.2).countable)
+
+The existing proof takes Badᶜ, invokes linearIndependent_iff,
+and excludes membership in Bad using the nonzero witness.
+The existing AX07 wrapper is:
+
+  theorem AX_COUNTABLE_RELATION_EXCLUSION_of_endpoint
+      (K : Type*) [Field K] [Algebra K ℂ] [Countable K] :
+      AX_COUNTABLE_RELATION_EXCLUSION K := by
+    intro b σ h
+    exact exists_coCountable_codes_of_finite_relation_fibers b σ K h
+
+There is no need to introduce a second AX07 receiver or duplicate
+the existing proof. Future local organization can expose and
+reuse this theorem through SUB_PACKAGE_MAIN.
+
+B07.7 — EXACT FDSP2 CAPSTONE ASSEMBLY (PAPER)
+
+The preceding indexed derivations give the following dependency
+order, with AX07 as the last mathematical bridge:
+
+  AX02 record
+    -> AX01 concrete coefficient independence
+    -> AX03 leading coefficient output (also using AX02.zero);
+
+  AX04 uniform bound and norm/complex summability;
+  AX05 actual weight domination, maximal summability and tail;
+
+  AX03 output + AX04 + AX05
+    -> AX06 finite relation fibres over K;
+
+  AX06 output + Countable K
+    -> AX07 co-countable independence locus;
+
+  AX04.summable + AX07
+    -> FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE_TARGET K.
+
+For clarity, the actual dependencies are not a simple serial
+AX01->AX02->... chain: the generic AX01 theorem is independent,
+its concrete application consumes AX02, and AX04 and AX05
+supply separate analytic inputs to AX06.
+
+The intended final theorem signature is
+
+  theorem FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE_native
+      (K : Type*) [Field K] [Algebra K ℂ] [Countable K] :
+      FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE_TARGET K
+
+with no remaining explicit research-AX premise. The ordinary
+field, algebra and countability binders remain. This is a
+proposed final native signature and a paper assembly, not
+a declaration added in this documentation batch.
+
+3. PROPOSED LOCAL SUPPLICATION INDEX
+------------------------------------
+
+AX07 is already much shorter than AX06. Do not invent extra
+mathematical work merely to populate directories. The following
+is a minimal proposed logical partition if local proof extraction
+is useful:
+
+supplication_01/  CountableRelations_uncompiled.lean
+  B07.1–B07.3; N01–N07.
+  Reuse the existing project Countable instances and the
+  Option/Finsupp/subtype countability machinery.
+
+supplication_02/  CountableBadSet_uncompiled.lean
+  B07.4; N08–N09.
+  Exact nonzero-relation union of finite fibres is countable.
+
+supplication_03/  GoodSetIndependence_uncompiled.lean
+  B07.5; N09–N11.
+  Complement countability and indexed independence.
+  Prefer reuse of the existing shared proof rather than
+  duplicate implementations of equivalent statements.
+
+main-endpoints/
+  Preserve AX_COUNTABLE_RELATION_EXCLUSION and the existing
+  AX_COUNTABLE_RELATION_EXCLUSION_of_endpoint theorem.
+  If local supplications are extracted, import them here;
+  no upstream AX06 implementation import is needed because
+  this generic bridge takes the finite-fibre premise directly.
+  Retain the shared root definitions below the assembly to
+  avoid circular imports.
+
+SUB_PACKAGE_MAIN.lean
+  Existing public local facade imports local main endpoints.
+  Retain Interface_uncompiled.lean as compatibility import.
+
+The three supplications are an optional planned partition, not
+new Lean files. The existing proof is already present and should
+remain the primary reuse route. The current batch writes only
+B-Tier.txt.
+
+4. SCOPE AND SEPARATE CONSEQUENCES
+---------------------------------
+
+The frozen root proves for each fixed countable coefficient
+field K, base b>=2 and interior parameter 0<σ<1:
+
+  (a) summability of every actual deformed Dirichlet series;
+  (b) existence of a co-countable set of admissible codes on which
+      the family indexed by Option DirichletLIndex is K-linearly
+      independent, including the constant vector 1.
+
+The exact exceptional set can be chosen as the union of all
+nonzero finite-relation zero fibres.
+
+The parent FRONTDOOR theorem can separately be used to pass from
+codes to the geometric family H_{b,σ}. The image of Bad is
+countable. Removing that image gives a good set of FRONTDOOR
+values with the same positive finite σ-dimensional Hausdorff
+measure, since σ>0. This geometric statement requires the
+parent measure theorem and standard countable-null result;
+it is not part of the frozen Lean root and is not promoted
+to a new verified endpoint by this index.
+
+Likewise the intended countable algebraically closed coefficient
+field generated by the original Dirichlet L-values can be
+constructed separately. The countable set of generators has
+countably many finite rational expressions, and algebraic
+closure inside ℂ remains countable because there are countably
+many nonzero polynomials and finitely many roots per polynomial.
+With that choice, independence from 1 makes each deformed
+value transcendental over the coefficient field. It does NOT
+give joint algebraic independence or irrationality of the
+undeformed L-values. This is a separate specialization,
+not a new formal assertion in AX07.
+
+5. EVIDENCE BOUNDARY
+--------------------
+
+B-Tier assessment: the exact AX07 implication has a complete
+paper derivation and an existing Lean proof body. The earlier
+AX01–AX06 indexes plus B07.7 give a complete indexed paper
+route to the frozen FDSP2 target; no unresolved research
+conjecture has been identified in this route.
+
+The current native capstone still receives AX02–AX06 as
+explicit theorem hypotheses. Those providers must be
+implemented and connected to the existing root. In particular,
+the paper derivations do not establish native work passes,
+kernel validation, final certification, database admission
+or binary publication. Existing source and historical receipts
+are not current proof evidence without matching scope.
+
+No Lean source change, local Lean/Lake/kernel audit, explicit
+hashing, worker assignment, CI dispatch/polling, provider-pin
+change, project-goal change or evidence promotion.
