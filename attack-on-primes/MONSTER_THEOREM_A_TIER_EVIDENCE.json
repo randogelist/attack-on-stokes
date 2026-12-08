@@ -1,15 +1,15 @@
 {
-  "schema": "monster-theorem-a-tier-evidence-v2",
-  "classification": "ORIGINAL_MONSTER_THEOREM_MINIMAL_ROOT_SUBMITTED_UNVERIFIED",
+  "schema": "monster-theorem-a-tier-evidence-v3",
+  "classification": "ISOLATED_PUBLIC_ROOT_SUBMITTED_UNVERIFIED",
   "branch": "main",
   "target": {
     "declaration": "MonsterTheorem.MONSTER_THEOREM",
     "repository": "randogelist/attack-on-stokes",
-    "source_commit": "6b0a46eca1b6f3baf2270be273f8f852c15ffa80",
-    "source_file": "attack-on-primes/MonsterTheorem.lean",
-    "source_blob": "e45845468ebe8b7bc2bc9b130b0104a977b88647",
+    "source_commit": "ff8d259fe8b2bda1b374879cb27bf81635b975bb",
+    "source_file": "attack-on-primes/MonsterTheorem/Core.lean",
+    "source_blob": "116da59b602fbf220aea613bcdc3db4747ea1942",
     "work_check_file": "attack-on-primes/MonsterTheorem/PublicRootWorkCheck.lean",
-    "work_check_blob": "6a8ab3f02ae87d9ec30e213c79c0b01691d6a98a",
+    "work_check_blob": "475634702bd8729d7c8429c4914fd44d84792f2d",
     "package": "attack-on-primes",
     "lake_target": "+MonsterTheorem.PublicRootWorkCheck:leanArts",
     "worker": "leaner-e-01"
@@ -17,9 +17,7 @@
   "identity_boundary": {
     "primary_root": "MonsterTheorem.MONSTER_THEOREM",
     "distinct_factor_extrema_root": "FactorExtrema.Monster.MONSTER_THEOREM",
-    "factor_extrema_root_is_primary_root": false,
-    "factor_extrema_pass_implies_primary_pass": false,
-    "primary_pass_implies_factor_extrema_pass": false,
+    "evidence_is_interchangeable": false,
     "audit": "attack-on-primes/MONSTER_THEOREM_IDENTITY_BOUNDARY.md"
   },
   "theorem_contract": {
@@ -45,13 +43,25 @@
       "modulus-specific seed search"
     ]
   },
-  "dependency_spine": {
-    "nodes": [
+  "isolated_dependency_spine": {
+    "project_modules": [
+      "MonsterTheorem.PublicRootWorkCheck",
+      "MonsterTheorem.Core"
+    ],
+    "theorem_nodes": [
       "MonsterTheorem.seedSet_card_of_torus",
       "MonsterTheorem.mersenne_seedSet_card",
       "MonsterTheorem.degree_lower_of_full_fibre",
       "MonsterTheorem.MONSTER_THEOREM"
     ],
+    "excluded_project_layers": [
+      "MonsterTheorem expression-circuit consequence module",
+      "MonsterTheoremOptimality",
+      "MonsterTheoremStraightLine",
+      "MonsterTheoremATierRoot",
+      "FactorExtrema.Monster"
+    ],
+    "source_split_audit": "attack-on-primes/MONSTER_THEOREM_CORE_SPLIT_AUDIT.md",
     "project_research_provider_imported": false,
     "generic_factor_extrema_receiver_consumed": false,
     "selected_seed_premise_consumed": false,
@@ -59,7 +69,7 @@
     "circuit_complexity_axiom_consumed": false,
     "target_equivalent_premise_consumed": false
   },
-  "direct_imports": [
+  "direct_mathlib_imports": [
     "Mathlib.NumberTheory.LucasLehmer",
     "Mathlib.FieldTheory.Finite.Basic",
     "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
@@ -74,10 +84,14 @@
       "type": "path",
       "path": "../LeanCutout/NativeMathlib/Mathlib433"
     },
+    "provider_observation": "randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78",
     "provider_pin_changed": false
   },
   "minimal_work_check": {
     "module": "MonsterTheorem.PublicRootWorkCheck",
+    "imports": [
+      "MonsterTheorem.Core"
+    ],
     "arbitrary_application_forced": true,
     "required_declarations": [
       "MonsterTheorem.MONSTER_THEOREM"
@@ -92,17 +106,44 @@
   "submission": {
     "scheduler_repository": "randogelist/test",
     "scheduler_branch": "main",
-    "request_id": "monster-theorem-public-root-6b0a46ec-e01-r1",
-    "request_path": "requests/monster-theorem-public-root-6b0a46ec-e01-r1.json",
-    "request_publication_commit": "dd48500c595be938699b7cb004e2891a40c86f9a",
+    "request_id": "monster-theorem-core-root-ff8d259f-e01-r1",
+    "request_path": "requests/monster-theorem-core-root-ff8d259f-e01-r1.json",
+    "request_publication_commit": "52e10f994f5372d280f42e20ef1103642b88e961",
     "assigned_worker": "leaner-e-01",
     "slot": "01",
     "expected_runner": "Leaner",
     "published_binding_readback": true,
     "state": "SUBMITTED"
   },
+  "reader": {
+    "repository": "randogelist/test",
+    "path": "monster-evidence/ReadMonsterTheoremCoreRootNative.ps1",
+    "revision": "f1fd7c500f6c13a0b5def113d3b2478ba058dc42",
+    "blob": "697fda4a021befc751f094f41804584f51d16b0d",
+    "manifest": "monster-evidence/monster-theorem-core-root-manifest.json",
+    "manifest_publication_commit": "49680f2b075a02ceeac4ec497b372579257adbcb",
+    "runs_lean_or_lake": false,
+    "polls_github_or_ci": false,
+    "starts_or_restarts_work": false
+  },
+  "historical_requests": [
+    {
+      "request_id": "monster-theorem-public-root-6b0a46ec-e01-r1",
+      "source_commit": "6b0a46eca1b6f3baf2270be273f8f852c15ffa80",
+      "target": "+MonsterTheorem.PublicRootWorkCheck:leanArts",
+      "role": "pre-split minimal public-root request",
+      "required_for_current_isolated_pass": false
+    },
+    {
+      "request_id": "monster-theorem-workcheck-59847a1e-e01-r1",
+      "target": "+MonsterTheoremWorkCheck:leanArts",
+      "role": "verbose component-level diagnostic",
+      "required_for_current_isolated_pass": false
+    }
+  ],
   "static_review": {
-    "audit": "attack-on-primes/MONSTER_THEOREM_ORIGINAL_MINIMAL_AUDIT.md",
+    "core_split_audit": "attack-on-primes/MONSTER_THEOREM_CORE_SPLIT_AUDIT.md",
+    "finite_field_audit": "attack-on-primes/MONSTER_THEOREM_ORIGINAL_MINIMAL_AUDIT.md",
     "identity_audit": "attack-on-primes/MONSTER_THEOREM_IDENTITY_BOUNDARY.md",
     "exact_source_text_inspected": true,
     "pinned_interfaces_inspected": true,
@@ -114,28 +155,6 @@
     "github_hosted_lean_executed": false,
     "static_review_is_native_verification": false
   },
-  "reader": {
-    "repository": "randogelist/test",
-    "path": "monster-evidence/ReadOriginalMonsterTheoremNative.ps1",
-    "revision": "b7efdf031dd2f927105921ba70e2ef730861ea7a",
-    "manifest": "monster-evidence/original-monster-theorem-manifest.json",
-    "manifest_publication_commit": "eba70fa40f0b647b6204f1a72bd3e8e750269a6c",
-    "runs_lean_or_lake": false,
-    "polls_github_or_ci": false,
-    "starts_or_restarts_work": false
-  },
-  "historical_diagnostics": [
-    {
-      "request_id": "monster-theorem-workcheck-59847a1e-e01-r1",
-      "target": "+MonsterTheoremWorkCheck:leanArts",
-      "required_for_minimal_public_root_pass": false
-    },
-    {
-      "request_id": "monster-strict-capstone-1ad37248-e01-r1",
-      "target": "+MonsterTheoremStrictWorkCheck:leanArts",
-      "required_for_minimal_public_root_pass": false
-    }
-  ],
   "axiom_policy": {
     "exact_observed_readout": null,
     "review_required": true,
