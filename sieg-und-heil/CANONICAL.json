@@ -1,6 +1,6 @@
 {
-  "schema": "sieg-und-heil-canonical-v21",
-  "classification": "B_TIER_V33_PUBLIC_PASS_V34_STAGE1A_STAGE1B_PASS_STAGE1C_UPPER_SUBMITTED_LATER_STAGES_PREPARED",
+  "schema": "sieg-und-heil-canonical-v22",
+  "classification": "B_TIER_V33_PUBLIC_PASS_V34_STAGE1A_STAGE1B_PASS_STAGE1C_UPPER_QUEUED_LATER_STAGES_PREPARED",
   "branch": "main",
   "evidence_separation": {
     "last_complete_public_frontier_pass": "master-v33-r3",
@@ -97,12 +97,13 @@
     "source_commit": "782051b33241bb99f5837449ea5be033a9e5d5d2",
     "request_id": "sieg-v34-stage1c-upper-782051b3-e01-r1",
     "scheduler_commit": "c4e6034968ad3f75ad09818e566b43b773c79f03",
+    "scheduler_run_id": 47985437702,
     "worker": "leaner-e-01",
     "target": "+MasterPackage.CurrentTopDownAuditV34Stage1CUpper_uncompiled:leanArts",
     "publication": "ACKNOWLEDGED",
-    "state_at_single_observation": "NO_MATCHING_RUN_VISIBLE",
-    "queue_state": "UNKNOWN",
-    "compiler_state": "UNKNOWN",
+    "state_at_single_observation": "QUEUED",
+    "queue_state": "OBSERVED",
+    "compiler_state": "NOT_OBSERVED",
     "terminal_result": "UNKNOWN",
     "native_work_pass": "NOT_ESTABLISHED"
   },
@@ -145,7 +146,7 @@
         "source_commit": "bc2bc9a6da65c976b28de00c0f47e69bccefee5f",
         "audit": "MasterPackage.CurrentTopDownAuditV34Stage1CUpper_uncompiled",
         "audit_commit": "782051b33241bb99f5837449ea5be033a9e5d5d2",
-        "submission_state": "SUBMITTED_UNVERIFIED",
+        "submission_state": "QUEUED_UNVERIFIED",
         "identity": "killed residues inject into affine forms"
       },
       "lower_bound": {
@@ -168,9 +169,11 @@
     },
     "stage_1d": {
       "module": "MasterPackage.FiniteLocalObstruction_uncompiled",
+      "source_commit": "f14bb49498be26fecc078d6a485203659bd25578",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1D_uncompiled",
       "submission_state": "NOT_SUBMITTED",
-      "normal_form": "admissibility iff primitive coefficients plus finite avoiding-residue checks"
+      "normal_form": "admissibility iff primitive coefficients plus finite avoiding-residue checks",
+      "passed_dependency_reused": "AffinePrimitiveLocalArithmeticV34.affine_coefficients_coprime"
     },
     "stage_1e": {
       "module": "MasterPackage.FiniteRootCountCertificateV34_uncompiled",
