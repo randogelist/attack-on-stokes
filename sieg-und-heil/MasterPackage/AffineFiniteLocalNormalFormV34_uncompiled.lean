@@ -1,4 +1,4 @@
-import MasterPackage.AffineSingularSeriesConvergenceV34_uncompiled
+import MasterPackage.AffineSingularSeriesConvergenceStage2V34_uncompiled
 import MasterPackage.FiniteLocalObstruction_uncompiled
 
 set_option autoImplicit false
@@ -12,7 +12,7 @@ namespace MasterPackage.AffineFiniteLocalNormalFormV34
 open ChallengerDefinitions
 open ArithmeticSpecialisations
 open AffineCorrelationSectorGPRib
-open AffineSingularSeriesConvergenceV34
+open AffineSingularSeriesConvergenceStage2V34
 open FiniteLocalObstruction
 
 /-!
@@ -25,10 +25,10 @@ The literal eligibility predicate for a finite affine system is equivalent to:
 * primitive coefficient pairs;
 * admissibility checks only at primes at most the number of forms.
 
-Combining that finite local obstruction theorem with the V34 singular-series
-convergence candidate rewrites the full quantitative affine Hardy--Littlewood
-sector as one normalized-correlation law over a finite local eligibility
-certificate.  No correlation limit is proved here.
+Combining that finite local obstruction theorem with the staged V34
+singular-series convergence candidate rewrites the full quantitative affine
+Hardy--Littlewood sector as one normalized-correlation law over a finite local
+eligibility certificate. No correlation limit is proved here.
 
 The filename is deliberately `_uncompiled`; this module carries no native
 work-pass, certification, database-admission or binary-publication evidence.
@@ -75,7 +75,8 @@ theorem NATIVE_FINITE_LOCAL_SINGULAR_SERIES :
 
 /--
 The full affine Hardy--Littlewood law has only the finite-local normalized
-correlation as conjectural content once the V34 arithmetic source is supplied.
+correlation as conjectural content once the staged V34 arithmetic source is
+supplied.
 -/
 theorem AFFINE_HARDY_LITTLEWOOD_IFF_FINITE_LOCAL_CORRELATION :
     AffineSector ↔ FiniteLocalNormalizedCorrelationSector :=
