@@ -1,0 +1,24 @@
+{
+  "schema": "port-base-import-contraction-v2",
+  "baseline": "6ef0aaeb660a9c459056aa03069a3dfde5c77641",
+  "entry": "Solution6r",
+  "before": 83,
+  "after": 81,
+  "removed": [
+    "OddZeta.Phi.Sum",
+    "OddZeta.Phi.DataA",
+    "OddZeta.Phi.DataB"
+  ],
+  "added": [
+    "OddZeta.Phi.SumCore"
+  ],
+  "arithBefore": 21,
+  "arithAfter": 19,
+  "originalCasesRetained": true,
+  "genericDeclarations": 18,
+  "specializedDeclarations": 4,
+  "genericTextPreserved": true,
+  "specializedTextPreserved": true,
+  "method": "Extract the generic phiSum and kernel-checkable fixed-point certificate machinery verbatim into Phi.SumCore, importing Phi.Check. Keep specialized A/B certificate theorems in Phi.Sum. Family.PhiBase imports SumCore directly; generated data and certificate proofs unchanged.",
+  "classification": "STATIC_SOURCE_CANDIDATE_NOT_NATIVE_VERIFIED"
+}
