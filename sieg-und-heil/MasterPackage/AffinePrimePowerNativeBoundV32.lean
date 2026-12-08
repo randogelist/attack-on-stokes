@@ -243,12 +243,14 @@ theorem affine_eval_le_envelope (S : FiniteAffineSystem)
   have hc : L.slope + L.intercept ≤ affineEnvelopeCoefficient S := by
     unfold affineEnvelopeCoefficient
     omega
+  have hn1 : n ≤ X + 1 := by omega
+  have hOne : 1 ≤ X + 1 := by omega
   unfold AffineForm.eval
   calc
-    _ ≤ L.slope * (X + 1) + L.intercept * (X + 1) :=
-      Nat.add_le_add (Nat.mul_le_mul_left _ (by omega))
-        (by simpa using Nat.mul_le_mul_left L.intercept
-          (show 1 ≤ X + 1 by omega))
+    _ ≤ L.slope * (X + 1) + L.intercept * (X + 1) := by
+      exact Nat.add_le_add
+        (Nat.mul_le_mul_left L.slope hn1)
+        (by simpa using Nat.mul_le_mul_left L.intercept hOne)
     _ = (L.slope + L.intercept) * (X + 1) := by rw [Nat.add_mul]
     _ ≤ _ := Nat.mul_le_mul_right _ hc
 
@@ -286,7 +288,7 @@ theorem NATIVE_AFFINE_CONTAMINATION_VANISHES
   have hη : 0 < η := div_pos hε hden
   have hlogSmall : ∀ᶠ y : ℝ in atTop,
       ‖Real.log y ^ (k : ℝ)‖ ≤ η * ‖y ^ (1 / 2 : ℝ)‖ :=
-    (Real.isLittleO_log_rpow_rpow_atTop (s := (1 / 2 : ℝ)) (k : ℝ)
+    (_root_.isLittleO_log_rpow_rpow_atTop (s := (1 / 2 : ℝ)) (k : ℝ)
       (by norm_num)).bound hη
   obtain ⟨N, hN⟩ := eventually_atTop.1 (hY.eventually hlogSmall)
   refine ⟨max N 1, ?_⟩
@@ -412,14 +414,21 @@ theorem domination_of_prime_pattern
     affinePrimePowerContamination S R X < affineTailWeightedMass S R X := by
   classical
   have hpos : 0 < affinePrimePatternMass S R X := by
-    unfold affinePrimePatternMass
-    have hs : (if S.PrimePatternAt n then S.mangoldtProduct n else 0) ≤
-        ∑ m ∈ Finset.Icc R X,
-          (if S.PrimePatternAt m then S.mangoldtProduct m else 0) :=
+    let w : ℕ → ℝ := fun m =>
+      if S.PrimePatternAt m then S.mangoldtProduct m else 0
+    change 0 < ∑ m ∈ Finset.Icc R X, w m
+    have hw (m : ℕ) : 0 ≤ w m := by
+      dsimp [w]
+      by_cases hm : S.PrimePatternAt m
+      · simp [hm, mangoldtProduct_nonneg S m]
+      · simp [hm]
+    have hs : w n ≤ ∑ m ∈ Finset.Icc R X, w m :=
       Finset.single_le_sum
-        (fun m _ => by split_ifs <;> first | exact mangoldtProduct_nonneg S m | exact le_rfl)
+        (fun m _ => hw m)
         (Finset.mem_Icc.mpr ⟨hRn, hnX⟩)
-    rw [if_pos h] at hs
+    have hwn : w n = S.mangoldtProduct n := by
+      simp [w, h]
+    rw [hwn] at hs
     exact (mangoldtProduct_pos_of_pattern S n h).trans_le hs
   rw [affineTailWeightedMass_decomposition]
   linarith
