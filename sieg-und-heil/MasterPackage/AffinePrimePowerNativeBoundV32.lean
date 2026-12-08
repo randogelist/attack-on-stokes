@@ -238,8 +238,10 @@ theorem affine_eval_le_envelope (S : FiniteAffineSystem)
     (L : AffineForm) (hL : L ∈ S.forms) (n X : ℕ) (hn : n ≤ X) :
     L.eval n ≤ affineEnvelopeCoefficient S * (X + 1) := by
   have hs : L.slope + L.intercept ≤
-      ∑ K ∈ S.forms, (K.slope + K.intercept) :=
-    Finset.single_le_sum (fun _ _ => Nat.zero_le _) hL
+      ∑ K ∈ S.forms, (K.slope + K.intercept) := by
+    exact Finset.single_le_sum
+      (f := fun K : AffineForm => K.slope + K.intercept)
+      (fun K _ => Nat.zero_le (K.slope + K.intercept)) hL
   have hc : L.slope + L.intercept ≤ affineEnvelopeCoefficient S := by
     unfold affineEnvelopeCoefficient
     omega
