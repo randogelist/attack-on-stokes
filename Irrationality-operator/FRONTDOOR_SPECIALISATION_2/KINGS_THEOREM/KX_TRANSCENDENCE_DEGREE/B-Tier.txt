@@ -11,3 +11,10 @@ DirichletLIndex is countably infinite: use the primitive trivial character of mo
 Next step: freeze a Lean endpoint under main-endpoints, split the actual
 construction into theorem-backed supplications, then assemble the endpoint.
 No worker authorization or compilation is implied by this record.
+
+CONDITIONAL SOURCE: PREPARED / UNCOMPILED
+Public facade: SUB_PACKAGE_MAIN.lean
+Endpoint: main-endpoints/Endpoint_uncompiled.lean
+Declaration: kx06_of_cardinal_bounds
+Residual inputs: DirichletIndexCardinality, IndependentFamilyLowerBound, GeneratedFieldUpperBound
+See ../CONDITIONAL_SPINE.md. No closure signal or verification implied.

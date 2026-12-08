@@ -11,3 +11,10 @@ Countability of MvPolynomial DirichletLIndex K follows from countability of vari
 Next step: freeze a Lean endpoint under main-endpoints, split the actual
 construction into theorem-backed supplications, then assemble the endpoint.
 No worker authorization or compilation is implied by this record.
+
+CONDITIONAL SOURCE: PREPARED / UNCOMPILED
+Public facade: SUB_PACKAGE_MAIN.lean
+Endpoint: main-endpoints/Endpoint_uncompiled.lean
+Declaration: kx05_of_nodes
+Residual inputs: none beyond upstream node outputs
+See ../CONDITIONAL_SPINE.md. No closure signal or verification implied.

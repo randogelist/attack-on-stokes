@@ -11,3 +11,10 @@ Induct on total degree. Nonzero constants have no zeros. Regular zeros are isola
 Next step: freeze a Lean endpoint under main-endpoints, split the actual
 construction into theorem-backed supplications, then assemble the endpoint.
 No worker authorization or compilation is implied by this record.
+
+CONDITIONAL SOURCE: PREPARED / UNCOMPILED
+Public facade: SUB_PACKAGE_MAIN.lean
+Endpoint: main-endpoints/Endpoint_uncompiled.lean
+Declaration: kx04_of_isolation_and_descent
+Residual inputs: DerivativeDescent
+See ../CONDITIONAL_SPINE.md. No closure signal or verification implied.

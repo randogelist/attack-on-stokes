@@ -39,3 +39,12 @@ no KX closure or A-Tierability is claimed.
 The separate opt-in Lake library KingsTheorem shares the existing package
 and toolchain. It does not change FDSP_2 or the existing default target.
 No worker is assigned by this source publication.
+
+## Conditional spine update
+
+The seven KX folders now have public Lean facades, main-endpoints and numbered
+supplications. [CONDITIONAL_SPINE.md](CONDITIONAL_SPINE.md) records the exact
+nine residual input arguments and the full source chain. The earlier
+four-provider receiver is preserved as KINGS_THEOREM_of_providers; the public
+KINGS_THEOREM now assembles the seven KX nodes. No compilation or closure
+evidence is claimed. The optional survivor geometry receiver is separate.

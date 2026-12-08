@@ -1,0 +1,45 @@
+# KINGS_THEOREM conditional spine
+
+Source construction: prepared, not compiled. The frozen KINGS_THEOREM_TARGET
+definition in NATIVE_PACKAGE/Core_uncompiled.lean is unchanged.
+
+Each KX subpackage exposes SUB_PACKAGE_MAIN.lean, which imports its own
+main-endpoints/Endpoint_uncompiled.lean. Actual supplications reside in
+numbered supplication folders. Cross-package calls use public facades.
+No research axiom declarations, sorry, or admit are introduced.
+
+| Node | Public theorem | Explicit residual input |
+| --- | --- | --- |
+| KX01 | kx01_of_growth | MaximalDigitGrowth |
+| KX02 | kx02_of_band_extraction | RelativeBandExtraction |
+| KX03 | kx03_of_nodes | LinearDominanceFromBounds, TaylorSmallFromGrowth |
+| KX04 | kx04_of_isolation_and_descent | DerivativeDescent |
+| KX05 | kx05_of_nodes | none beyond KX01 and KX04 |
+| KX06 | kx06_of_cardinal_bounds | DirichletIndexCardinality, IndependentFamilyLowerBound K, GeneratedFieldUpperBound K |
+| KX07 | kx07_of_nodes | full FRONTDOOR Statement provider |
+
+Direct source reuse: ax04_worker03_outer_norm_summable (all sigma);
+arithmeticCertificate_of_variable_tail, variableTerm_le_weight_denom,
+value_sub_finitePrefix_bounds and cutoff_le_weight from FRONTDOOR;
+AX01_CLOSURE, ax02_native.zero and AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT_native.
+The original FDSP_2 capstone is not a hypothesis. Neither the final KINGS
+proposition nor algebraic independence nor countable polynomial fibers are
+assumed as top-level inputs. KX03, KX04, KX05 contain real assembly proofs.
+
+The main target takes nine explicit mathematical inputs (including the
+parent statement provider). The optional survivor geometry companion
+kx07_with_geometry has a separate CountableRemovalGeometry obligation;
+it is not part of the frozen main target or required for its conditional
+closure. The parent compactness, perfection, and anchor remain parent properties.
+
+Zero-based indexing: first digit index j uses denom b (j+1), L-value shift j+1,
+and the tail begins at j+1. RelativeShiftBand uses the actual AX03 shift index r.
+All late-digit estimates in KX03 use r=j+1.
+
+Exact native work target (only after separate worker assignment):
+  package: Irrationality-operator
+  target: +FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Target_Theorem:leanArts
+  endpoint: NumberTheory.FrontdoorSpecialisation2.Kings.KINGS_THEOREM
+
+PREPARED_CONDITIONAL_SOURCE is not KINGS_THEOREM_CONDITIONAL_FORMAL_CLOSURE.
+The latter requires a matching native work pass of this exact endpoint.

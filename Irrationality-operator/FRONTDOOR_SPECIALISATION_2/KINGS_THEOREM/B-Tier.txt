@@ -62,3 +62,13 @@ Existing AX declaration references:
 Do not infer polynomial independence from FDSP_2's linear independence.
 Existing proofs/evidence are scoped to exact source; no new KX proof is
 admitted by this index.
+
+CONDITIONAL SPINE UPDATE
+See CONDITIONAL_SPINE.md and organisation.json for exact node declarations,
+supplications, and residual proof obligations. KX01 directly reuses the actual
+AX04 donor for every parameter, so a separate summability extension is no
+longer an input. AX03 is also consumed by its actual native source theorem.
+KX05 is assembled from countable complex polynomial fibers and code admission.
+KX07 retains the full parent statement, with survivor geometry as a separate
+companion. All seven conditional source endpoints are prepared; native pass
+and unconditional mathematical discharge remain outstanding.

@@ -89,7 +89,7 @@
       "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KINGS_THEOREM",
       "target_proposition": "NumberTheory.FrontdoorSpecialisation2.Kings.KINGS_THEOREM_TARGET",
       "organisation": "KINGS_THEOREM/organisation.json",
-      "status": "prepared_conditional_uncompiled"
+      "status": "prepared_seven_node_conditional_source_uncompiled"
     }
   ],
   "main_theorems_index": "MAIN_THEOREMS.md"

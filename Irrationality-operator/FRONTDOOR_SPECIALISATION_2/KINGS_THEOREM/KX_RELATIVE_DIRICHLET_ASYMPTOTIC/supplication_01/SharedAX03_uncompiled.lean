@@ -1,0 +1,16 @@
+import FRONTDOOR_SPECIALISATION_2.AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE.SUB_PACKAGE_CLOSURE
+import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.«main-endpoints».NativeProvider_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT.«main-endpoints».NativeProvider_uncompiled
+
+/-! Prepared conditional construction; no native verification is claimed. -/
+noncomputable section
+
+namespace NumberTheory.FrontdoorSpecialisation2.Kings
+
+open NumberTheory.FrontdoorSpecialisation2
+open scoped BigOperators
+
+theorem kx02_leading_from_ax03 : DirichletShiftLeadingCoefficient :=
+  AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT_native AX01_CLOSURE ax02_native.zero
+
+end NumberTheory.FrontdoorSpecialisation2.Kings
