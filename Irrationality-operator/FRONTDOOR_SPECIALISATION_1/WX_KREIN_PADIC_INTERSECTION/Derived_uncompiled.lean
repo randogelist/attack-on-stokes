@@ -68,7 +68,8 @@ theorem kreinResidueDimension_lower_bound
     (residueLinearMap P W1 p h)
     hPositive
 
-/-- The selected source basis remains inside the actual positive Gram cone. -/
+/-- Convert the density margin delta_p into the coefficient kappa_p
+for the physical degree K=7h. -/
 def WX_KREIN_PADIC_INTERSECTION.kappa
     {P : PrimeFamily} {W1 : WX_PADIC_RESIDUE_MAP P}
     (W2 : WX_KREIN_PADIC_INTERSECTION P W1)
