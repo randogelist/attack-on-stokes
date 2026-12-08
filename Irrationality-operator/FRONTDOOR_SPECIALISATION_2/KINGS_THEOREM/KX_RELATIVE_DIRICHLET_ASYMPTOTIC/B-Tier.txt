@@ -1,5 +1,5 @@
 KX02 | KX_RELATIVE_DIRICHLET_ASYMPTOTIC
-STATUS: OPEN — B-Tier indexed derivation candidate
+STATUS: NATIVE_WORK_PASS_AT_PIN — exact KX02 endpoint
 DEPENDENCIES: FDSP_2.AX01, FDSP_2.AX02, FDSP_2.AX03
 
 EXACT MATHEMATICAL OBLIGATION
@@ -40,3 +40,12 @@ One N>=1, a>0 and J control every r>=J and every lag>=0:
 The simpler bound is sufficient to estimate the full maximal-digit tail.
 The original exact KX02 native request is unchanged and remains unobserved.
 No work pass or final certification is claimed for either new adapter.
+
+NATIVE WORK PASS — exact source binding
+See NATIVE_WORK_PASS.json. The unconditional endpoint kx02_native : KX02
+compiled on worker 02 with exit 0 at source 5a93aed2188f09ab3ad920eba5b0f9580787b2ce.
+The earlier prepared/unobserved status entries above are historical.
+KX02_UNCONDITIONAL_CLOSURE is scoped to that exact endpoint and work pass,
+not final certification, database admission, or a downstream theorem.
+The optional relative-tail donor is still uncompiled. Its separate target is
++FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_RELATIVE_DIRICHLET_ASYMPTOTIC.TAIL_SUB_PACKAGE_MAIN:leanArts.
