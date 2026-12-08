@@ -247,3 +247,73 @@ attack-on-primes/MONSTER_THEOREM_STRICT_CAPSTONE_EVIDENCE.json
 This strict package is a source-level root assembly. Its submission does not
 establish a native pass, final certification, database admission, publication,
 or A-Tier promotion.
+
+## 11. Exact optimality promotion root
+
+The polynomial lower bound is now paired with an explicit converter attaining
+it in:
+
+```text
+attack-on-primes/MonsterTheoremOptimality.lean
+```
+
+Exact prepared revision:
+
+```text
+29ef76dc607eb462f256c905724661936d181454
+```
+
+The converter object stores exactly:
+
+```text
+- a polynomial over ZMod (mersenne p);
+- positive degree;
+- correctness on the complete depth-(p-2) source fibre.
+```
+
+The canonical converter is the `(p-r)`-fold trace iterate. Its degree is
+exactly `2^(p-r)`, so the polynomial theorem is non-vacuous and sharp:
+
+```lean
+MonsterTheorem.Optimality.MONSTER_THEOREM_POLYNOMIAL_OPTIMALITY
+```
+
+The final source-side promotion root combines exact polynomial optimality with
+the existing exact arithmetic-circuit sharpness theorem:
+
+```lean
+MonsterTheorem.Optimality.MONSTER_THEOREM_PROMOTION_ROOT
+```
+
+This adds no hypothesis beyond those of the concrete theorem. It does not use
+the generic factor-extrema receiver, a project research gate, a free assembly
+map, a selected-seed premise, or a target-equivalent premise.
+
+Native target:
+
+```text
++MonsterTheoremOptimalityWorkCheck:leanArts
+```
+
+Worker-1 request:
+
+```text
+monster-optimality-29ef76dc-e01-r1
+```
+
+Scheduler publication:
+
+```text
+773ce4f0238fc131a0a7d45f3b455461adad1208
+```
+
+Fail-closed evidence record:
+
+```text
+attack-on-primes/MONSTER_THEOREM_PROMOTION_ROOT_EVIDENCE.json
+```
+
+This is the preferred source-side promotion root because it records both lower
+bounds and matching witnesses. Native success and acceptable axiom readout are
+still unobserved, and no A-Tier promotion follows from source preparation or
+request publication alone.
