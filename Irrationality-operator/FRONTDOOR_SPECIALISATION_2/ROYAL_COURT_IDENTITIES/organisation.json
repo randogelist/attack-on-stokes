@@ -2,7 +2,7 @@
   "root": "ROYAL_COURT_IDENTITIES",
   "target": "TARGET.md",
   "theorem": "KINGS_CARDINAL_SPECTRUM_THEOREM",
-  "status": "B_TIER_INDEXED",
+  "status": "FORMAL_SOURCE_BATCH_PREPARED_UNCOMPILED",
   "branch": "main",
   "parent": "../KINGS_THEOREM",
   "parent_native_donor": {
@@ -26,8 +26,10 @@
         "FRONTDOOR"
       ],
       "obligation": "Countable complex polynomial zero fibers on every code space C(b,s), together with continuous coordinate readouts and a homeomorphism x_b : C(b,s) -> H(b,s).",
-      "status": "B_TIER_INDEXED",
-      "native_work_pass": false
+      "status": "FORMAL_SOURCE_PREPARED_UNCOMPILED",
+      "native_work_pass": false,
+      "facade": "CS01_KX04_POLYNOMIAL_FIBERS/SUB_PACKAGE_MAIN.lean",
+      "local_residual_inputs": []
     },
     {
       "id": "CS02",
@@ -38,8 +40,10 @@
         "CS01"
       ],
       "obligation": "For any uncountable S subset H(b,s), any fixed i in I, and any countable K <= C, |F_i(S)| = |S| and trdeg_K K(F_i(S)) = trdeg_K K(F(S)) = |S|.",
-      "status": "B_TIER_INDEXED",
-      "native_work_pass": false
+      "status": "FORMAL_SOURCE_PREPARED_UNCOMPILED",
+      "native_work_pass": false,
+      "facade": "CS02_UNCOUNTABLE_CARDINALITY_DETECTION/SUB_PACKAGE_MAIN.lean",
+      "local_residual_inputs": []
     },
     {
       "id": "CS03",
@@ -50,8 +54,12 @@
         "CS01"
       ],
       "obligation": "For every nonempty compact perfect Q subset H(b,s), every n >= 1 and nonzero P in K[X_(r,i) : r < n, i in I], its evaluation zero set in Q^n is closed and nowhere dense.",
-      "status": "B_TIER_INDEXED",
-      "native_work_pass": false
+      "status": "FORMAL_SOURCE_PREPARED_UNCOMPILED",
+      "native_work_pass": false,
+      "facade": "CS03_MULTIBLOCK_POLYNOMIAL_NOWHERE_DENSE/SUB_PACKAGE_MAIN.lean",
+      "local_residual_inputs": [
+        "CS03EmptyInterior K"
+      ]
     },
     {
       "id": "CS04",
@@ -63,8 +71,13 @@
         "CS03"
       ],
       "obligation": "Every uncountable analytic S subset H(b,s) contains a compact Cantor set P homeomorphic to {0,1}^N such that the indexed family (F_i(x))_(x,i in P x I) is algebraically independent over K.",
-      "status": "B_TIER_INDEXED",
-      "native_work_pass": false
+      "status": "FORMAL_SOURCE_PREPARED_UNCOMPILED",
+      "native_work_pass": false,
+      "facade": "CS04_PERFECT_ALGEBRAIC_INDEPENDENCE/SUB_PACKAGE_MAIN.lean",
+      "local_residual_inputs": [
+        "CS04AnalyticCantor",
+        "CS04PerfectFusion K"
+      ]
     },
     {
       "id": "CS05",
@@ -76,8 +89,10 @@
         "CS04"
       ],
       "obligation": "For the one perfect set P from CS04, every nonempty T subset P satisfies trdeg_K K(F(T)) = max(aleph0, |T|), and the spectrum over all T subset P is exactly {0} union [aleph0, continuum] in cardinal order.",
-      "status": "B_TIER_INDEXED",
-      "native_work_pass": false
+      "status": "FORMAL_SOURCE_PREPARED_UNCOMPILED",
+      "native_work_pass": false,
+      "facade": "CS05_EXACT_TRANSCENDENCE_SPECTRUM/SUB_PACKAGE_MAIN.lean",
+      "local_residual_inputs": []
     },
     {
       "id": "CS06",
@@ -90,8 +105,13 @@
         "CS05"
       ],
       "obligation": "On the same perfect independent P, the spectrum over analytic T subset P is exactly {0, aleph0, continuum}; the spectrum over arbitrary T is {0} union [aleph0, continuum]. CH iff these spectra agree iff the arbitrary spectrum has no strictly intermediate infinite degree. For every allowed cardinal kappa, continuum = kappa implies the corresponding exact spectrum; in particular continuum = aleph_n (finite n>=1) gives {0,aleph0,...,aleph_n}.",
-      "status": "B_TIER_INDEXED",
-      "native_work_pass": false
+      "status": "FORMAL_SOURCE_PREPARED_UNCOMPILED",
+      "native_work_pass": false,
+      "facade": "CS06_MODIFIED_CH_EQUIVALENCES/SUB_PACKAGE_MAIN.lean",
+      "local_residual_inputs": [],
+      "upstream_residual_inputs": [
+        "CS04AnalyticCantor"
+      ]
     },
     {
       "id": "CS07",
@@ -107,8 +127,15 @@
         "CS06"
       ],
       "obligation": "KINGS_CARDINAL_SPECTRUM_THEOREM: all b>=2, s in [0,1], countable K <= C, uncountable analytic S subset H(b,s) admit a single compact Cantor-independent P subset S, with exact arbitrary and analytic spectra, and the CH/modified-continuum consequences; additionally cardinality detection for every uncountable parameter subset.",
-      "status": "B_TIER_INDEXED",
-      "native_work_pass": false
+      "status": "FORMAL_SOURCE_PREPARED_UNCOMPILED",
+      "native_work_pass": false,
+      "facade": "CS07_UNIVERSAL_ROOT_ASSEMBLY/SUB_PACKAGE_MAIN.lean",
+      "local_residual_inputs": [],
+      "upstream_residual_inputs": [
+        "CS03EmptyInterior K",
+        "CS04AnalyticCantor",
+        "CS04PerfectFusion K"
+      ]
     }
   ],
   "formal_priorities": [
@@ -125,10 +152,36 @@
     "CH_required": false,
     "modified_continuum_values_conditional_only": true,
     "analytic_arbitrary_spectra_distinct": true,
-    "lean_source_prepared": false,
+    "lean_source_prepared": true,
     "compiler_assignment": null,
     "native_work_pass": false,
     "final_certification": false
   },
-  "project_goal_changed": false
+  "project_goal_changed": false,
+  "lean_library": "RoyalCourtIdentities",
+  "formal_target": "NATIVE_PACKAGE/Core.lean",
+  "conditional_target": "Conditional_Target_Theorem.lean",
+  "conditional_declaration": "NumberTheory.FrontdoorSpecialisation2.RoyalCourt.KINGS_CARDINAL_SPECTRUM_THEOREM_of_providers",
+  "formal_residual_inputs": [
+    "CS03EmptyInterior K",
+    "CS04AnalyticCantor",
+    "CS04PerfectFusion K"
+  ],
+  "prepared_work_targets": [
+    {
+      "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS02_Native_Target",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS02_Native_Target:leanArts",
+      "state": "PREPARED_UNSUBMITTED"
+    },
+    {
+      "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Cardinal_Native_Target",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Cardinal_Native_Target:leanArts",
+      "state": "PREPARED_UNSUBMITTED"
+    },
+    {
+      "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Conditional_Target_Theorem",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Conditional_Target_Theorem:leanArts",
+      "state": "PREPARED_UNSUBMITTED"
+    }
+  ]
 }

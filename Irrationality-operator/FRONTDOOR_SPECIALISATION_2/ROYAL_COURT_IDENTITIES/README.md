@@ -29,3 +29,7 @@ The root is intended to be provable in ordinary classical mathematics without as
 ## Evidence boundary
 
 The KINGS donor root has a native work pass at 3fac855b3e2f7ca139fc0705f389ef75644b4432, run 48181576671, worker leaner-e-02, exit 0. No transitive axiom audit or final certification is promoted by this extension. All CS obligations are new formal work. This publication adds only documentation and index files; no Lean library/default target change, compiler assignment, scheduling, or new axioms.
+
+## Formal source batch
+
+See [FORMAL_SPINE.md](FORMAL_SPINE.md) for proof candidates, remaining explicit contracts, and independent work-check targets. All new source is uncompiled.
