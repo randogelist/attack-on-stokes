@@ -46,3 +46,15 @@ One explicit input: KX03IsolationBridge.
 The candidate imports the existing KX01, KX02, KX04, KX05 and KX06 suppliers.
 Separate native check required; their source presence is not independent pass evidence.
 See INTEGRATION.md and INTEGRATED_SUB_PACKAGE_MAIN.lean.
+
+KX07 / KINGS UNCONDITIONAL NATIVE WORK PASS — AT PIN
+Source: 3fac855b3e2f7ca139fc0705f389ef75644b4432
+Request: kings-kx07-unconditional-3fac855b-e02-r2
+Run: 48181576671, attempt 1; worker 02; FINISHED exit 0; build 3807 jobs.
+Exact declaration: KINGS_THEOREM_unconditional_candidate : KINGS_THEOREM_TARGET K
+Proof: kx07_from_isolation_bridge K kx03_native.
+All seven active KX nodes are integrated without explicit research proof arguments.
+See UNCONDITIONAL_WORK_PASS_3fac855b.json. Prior local and failed-request receipts
+remain unchanged. This is native work evidence only, not a transitive axiom
+check, final certification, database admission, binary publication, or a
+separate verification of optional survivor geometry.

@@ -1,7 +1,7 @@
 {
   "root": "KINGS_THEOREM",
   "target": "Aligned_Target_Theorem.lean",
-  "status": "COARSE_NATIVE_WORK_PASS_AT_PIN_ALIGNED_SOURCE_PREPARED",
+  "status": "UNCONDITIONAL_NATIVE_WORK_PASS_AT_PIN",
   "parent_project": "FRONTDOOR_SPECIALISATION_2",
   "native_package": {
     "folder": "NATIVE_PACKAGE",
@@ -265,7 +265,24 @@
       "KX06",
       "KX07"
     ],
-    "detailed_entrypoint": "SUB_PACKAGE_MAIN.lean"
+    "detailed_entrypoint": "SUB_PACKAGE_MAIN.lean",
+    "integrated_work_pass": {
+      "source_commit": "3fac855b3e2f7ca139fc0705f389ef75644b4432",
+      "request_id": "kings-kx07-unconditional-3fac855b-e02-r2",
+      "receipt": "KX_FULL_FRONTDOOR_TRANSFER/UNCONDITIONAL_WORK_PASS_3fac855b.json",
+      "nodes": [
+        "KX01",
+        "KX02",
+        "KX03",
+        "KX04",
+        "KX05",
+        "KX06",
+        "KX07"
+      ],
+      "explicit_research_arguments": [],
+      "final_certification": false,
+      "scope": "Frozen root import tree, not separate checks of every historical facade or optional companion."
+    }
   },
   "shared_endpoints": {
     "index": "../endpoints/B-Tier.txt",
@@ -368,5 +385,63 @@
     "receiver": "Coarse_Target_Theorem.lean",
     "frozen_target": "NATIVE_PACKAGE/Core_uncompiled.lean",
     "native_work_pass": false
+  },
+  "unconditional_native": {
+    "classification": "UNCONDITIONAL_NATIVE_WORK_PASS_AT_PIN",
+    "signal": "KINGS_THEOREM_UNCONDITIONAL_NATIVE_WORK_PASS",
+    "source_repo": "randogelist/attack-on-stokes",
+    "source_commit": "3fac855b3e2f7ca139fc0705f389ef75644b4432",
+    "package_dir": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_FULL_FRONTDOOR_TRANSFER.UNCONDITIONAL_SUB_PACKAGE_MAIN:leanArts",
+    "worker": "leaner-e-02",
+    "slot": "02",
+    "runner_name": "Leaner-02",
+    "request_id": "kings-kx07-unconditional-3fac855b-e02-r2",
+    "github_run_id": "48181576671",
+    "github_run_attempt": "1",
+    "state": "FINISHED",
+    "exit_code": 0,
+    "phase": "build",
+    "finished_utc": "2026-12-08T22:57:19.610795+00:00",
+    "build_jobs": 3807,
+    "build_completed_successfully": true,
+    "evidence_source": "Operator-provided WSL native_diagnostics.py readback with matching immutable request, binding and terminal event, and actual final module build output.",
+    "built_modules": [
+      {
+        "module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.NATIVE_SUB_PACKAGE_MAIN",
+        "seconds": 14
+      },
+      {
+        "module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_FULL_FRONTDOOR_TRANSFER.UNCONDITIONAL_SUB_PACKAGE_MAIN",
+        "seconds": 3.8
+      }
+    ],
+    "cache_probe": "Earlier out-of-date probes resolved by actual successful build.",
+    "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KINGS_THEOREM_unconditional_candidate",
+    "proposition": "KINGS_THEOREM_TARGET K",
+    "explicit_research_arguments": [],
+    "typeclass_assumptions": [
+      "Field K",
+      "Algebra K ℂ",
+      "Countable K"
+    ],
+    "proof_term": "kx07_from_isolation_bridge K kx03_native",
+    "integrated_nodes": [
+      "KX01",
+      "KX02",
+      "KX03",
+      "KX04",
+      "KX05",
+      "KX06",
+      "KX07"
+    ],
+    "prior_failed_request": "kings-kx07-unconditional-55437da4-e02-r1",
+    "prior_failure_record": "UNCONDITIONAL_FAILURE_R1.md",
+    "optional_survivor_geometry_separately_verified": false,
+    "transitive_axiom_audit_performed": false,
+    "final_certification": false,
+    "database_admission": false,
+    "binary_publication": false,
+    "receipt": "KX_FULL_FRONTDOOR_TRANSFER/UNCONDITIONAL_WORK_PASS_3fac855b.json"
   }
 }

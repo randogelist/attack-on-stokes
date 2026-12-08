@@ -61,3 +61,14 @@ The original seven nodes are retained, with a lightweight public conditional
 facade separate from the detailed historical candidate facade. KX05 now
 supplies the exact CoarseFullCodeIndependence condition. The frozen theorem,
 coarse capstone, FDSP_2 theorem, and existing default Lake targets are unchanged.
+
+## Unconditional native root work pass (exact pin)
+
+**KINGS_THEOREM_UNCONDITIONAL_NATIVE_WORK_PASS**: all seven active KX nodes
+integrated in `KINGS_THEOREM_unconditional_candidate` with zero explicit
+research proof arguments at source `3fac855b3e2f7ca139fc0705f389ef75644b4432`.
+Native worker 02, run `48181576671`, attempt 1, exit 0, build 3807 jobs.
+See [root receipt](KX_FULL_FRONTDOOR_TRANSFER/UNCONDITIONAL_WORK_PASS_3fac855b.json). Earlier conditional and failed records
+remain historical and source-bound. Final certification, transitive axiom
+audit, database admission and binary publication are not established. The
+optional survivor-geometry companion is not independently verified by this receipt.
