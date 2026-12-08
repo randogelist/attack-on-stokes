@@ -1,4 +1,4 @@
-import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY.supplication_01.CubicMajorant_uncompiled
+import FRONTDOOR_SPECIALISATION_2.Endpoint_uncompiled
 import Frontdoor.VariableTailEdge
 import Mathlib.Analysis.Complex.Norm
 
