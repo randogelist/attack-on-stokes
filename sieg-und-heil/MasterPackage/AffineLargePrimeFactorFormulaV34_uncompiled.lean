@@ -49,6 +49,7 @@ theorem primeFactorNumerator_pos
     (S : FiniteAffineSystem) (hAdm : S.Admissible)
     (p : ℕ) (hp : p.Prime) :
     0 < 1 - (S.localRootCount p : ℝ) / (p : ℝ) := by
+  classical
   obtain ⟨r, hr, hAvoid⟩ := hAdm p hp
   let roots := (Finset.range p).filter
     (fun a => ∃ L ∈ S.forms, L.eval a % p = 0)
