@@ -1,0 +1,137 @@
+{
+  "schema": "sieg-uncompiled-native-batch-v21",
+  "branch": "main",
+  "frozen_source_commit": "a4bc0890f0457ccac897380ad65a512b6427b773",
+  "masterpackage_scope": "sieg-und-heil/MasterPackage/*_uncompiled.lean",
+  "exact_frozen_masterpackage_count": 354,
+  "count_derivation": {
+    "base_commit": "8982794e2953bdb1b1bb15fc99f964f230ff50f9",
+    "base_count": 354,
+    "added_in_scope": [],
+    "removed_in_scope": [],
+    "modified_in_scope": [
+      "MasterPackage/AffineCorrelationNonvanishingDickson_uncompiled.lean"
+    ],
+    "formula": "354 + 0 - 0 = 354"
+  },
+  "workflow_contract": {
+    "provider_repository": "randogelist/workflows-paradise",
+    "provider_commit": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false,
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "authorized_workers": [
+      "leaner-e-01",
+      "leaner-e-02"
+    ],
+    "assistant_local_lean_lake_kernel": false,
+    "github_hosted_lean": false,
+    "netcup_lean": false,
+    "fallback": null,
+    "polling": false
+  },
+  "v34_stage1c": {
+    "upper": {
+      "request_id": "sieg-v34-stage1c-upper-782051b3-e01-r1",
+      "worker": "leaner-e-01",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    "lower": {
+      "request_id": "sieg-v34-stage1c-lower-261a98a3-e01-r1",
+      "worker": "leaner-e-01",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    "equality": {
+      "generation": "master-v34-stage1c-equality-r1",
+      "request_id": "sieg-v34-stage1c-equality-5c0edb20-e01-r1",
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled:leanArts",
+      "scheduler_state": "ACTIVE_GENERATION",
+      "terminal_release_at_one_shot_read": "ABSENT",
+      "compiler_state": "UNKNOWN"
+    }
+  },
+  "affine_correlation_nonvanishing": {
+    "request_id": "uncompiled-affine-correlation-nonvanishing-75f2e29b-e02-r4-20261208",
+    "source_commit": "75f2e29bd633991b2d954b79d92379f0d3a2cae9",
+    "worker": "leaner-e-02",
+    "target": "+MasterPackage.CurrentTopDownAuditAffineCorrelationNonvanishing_uncompiled:leanArts",
+    "scheduler_commit": "e4b32118ce8b217074375a4730fa7ca973a53c9b",
+    "workflow_run": 47994277755,
+    "job": 147233799263,
+    "state": "FINISHED",
+    "exit_code": 0,
+    "built_modules": [
+      "MasterPackage.AffineCorrelationNonvanishingDickson_uncompiled",
+      "MasterPackage.CurrentTopDownAuditAffineCorrelationNonvanishing_uncompiled"
+    ],
+    "readout_roots": [
+      "MasterPackage.AffineCorrelationNonvanishingDefinitions.positive_limit_implies_positive_upper_mass",
+      "MasterPackage.AffineCorrelationNonvanishingMassBridge.positive_upper_mass_to_cofinal_prime_mass",
+      "MasterPackage.AffineCorrelationNonvanishingDickson.primePatternMass_stabilizes_of_no_pattern",
+      "MasterPackage.AffineCorrelationNonvanishingDickson.POSITIVE_UPPER_MASS_TO_COFINAL_PATTERN",
+      "MasterPackage.AffineCorrelationNonvanishingDickson.NONVANISHING_TO_DICKSON"
+    ],
+    "axiom_readout": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "warning": "push_neg is deprecated; the warning did not fail the exact target.",
+    "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+  },
+  "monster_sharp_bounds": {
+    "request_id": "uncompiled-monster-sharp-bounds-75f2e29b-e02-r4-20261208",
+    "source_commit": "75f2e29bd633991b2d954b79d92379f0d3a2cae9",
+    "worker": "leaner-e-02",
+    "target": "+FactorExtremaMonsterSharpBoundsWorkCheck_uncompiled:leanArts",
+    "scheduler_commit": "18b6c5fb0418ff320ef234ae8d4fac326802bb92",
+    "workflow_run": 47994288192,
+    "job": 147233843585,
+    "one_shot_state": "IN_PROGRESS_SOURCE_STAGING",
+    "terminal_result": "UNKNOWN",
+    "downstream_guard": "Do not submit SharpExtremaV2 before a matching terminal native work pass for this exact request."
+  },
+  "monster_downstream_hardening": {
+    "confirmed_failure_pattern": "Postfix factorial syntax of the form (Omega n)! failed in the native finite-orbit module.",
+    "prepared_repairs": [
+      {
+        "file": "attack-on-primes/FactorExtremaMonsterSharpExtremaV2_uncompiled.lean",
+        "commit": "074d1feccc53d4e99a3da2f54ef882677bc19a25",
+        "change": "Replace the remaining live upper-extremum factorial surface with Nat.factorial."
+      },
+      {
+        "file": "attack-on-primes/FactorExtremaMonsterPrimeIntersection_uncompiled.lean",
+        "commit": "0f02749fa44cfedccaba00ff0cf8c8f201d2f497",
+        "change": "Normalize every simultaneous-extrema factorial statement and intermediate equality to Nat.factorial."
+      },
+      {
+        "file": "attack-on-primes/FactorExtremaMonsterPrimeIntersectionWorkCheck_uncompiled.lean",
+        "commit": "a4bc0890f0457ccac897380ad65a512b6427b773",
+        "change": "Normalize the exact prime-intersection audit surface to Nat.factorial."
+      }
+    ],
+    "classification": "PREPARED_CODE_NOT_VERIFIED",
+    "next_target_after_sharp_bounds_pass": "+FactorExtremaMonsterSharpExtremaV2WorkCheck_uncompiled:leanArts"
+  },
+  "worker_allocation": {
+    "leaner-e-01": "V34 Stage 1C equality active generation",
+    "leaner-e-02": "Monster sharp-bounds r4 observed once in progress; affine nonvanishing r4 finished successfully"
+  },
+  "evidence_boundary": {
+    "frozen_count_is_moving_branch_count": false,
+    "filename_presence_is_compilation_evidence": false,
+    "source_repair_is_native_work_pass": false,
+    "submitted_is_queued_or_running": false,
+    "running_observation_is_terminal_result": false,
+    "native_exit_zero_is_final_certification": false,
+    "native_work_pass_is_database_admission": false,
+    "native_work_pass_is_published_binary": false,
+    "a_tier_promotion": false,
+    "missing_or_stale_observation": "UNKNOWN"
+  }
+}
