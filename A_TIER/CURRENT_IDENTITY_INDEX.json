@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-current-identity-index-v2",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "branch": "main",
   "classification": "STATIC_CURRENT_STATE_INDEX",
   "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
@@ -16,26 +16,25 @@
     "unknown_terminal_observation_is_pass": false
   },
   "precedence": {
+    "general_human_index": "A_TIER/README.md",
+    "strength_matrix": "A_TIER/AXIOM_IDENTITY_STRENGTH_MATRIX.md",
+    "general_axiom_inventory": "A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json",
+    "general_root_base": "A_TIER/STRONG_IDENTITY_ROOTS.json",
     "masterpackage_current": "A_TIER/MASTERPACKAGE_CURRENT_FRONTIER_V16.md",
     "masterpackage_sampling_predecessor": "A_TIER/MASTERPACKAGE_CURRENT_FRONTIER_V13.md",
     "masterpackage_six_sector_predecessor": "A_TIER/MASTERPACKAGE_MINIMAL_AX_FRONTIER_V12.md",
-    "masterpackage_historical_three_endpoint_route": "A_TIER/MASTERPACKAGE_MINIMAL_AX_FRONTIER.md",
     "machine_masterpackage_current": "A_TIER/EXTENDED_IDENTITY_ROOTS_V6.json",
-    "machine_masterpackage_sampling_predecessor": "A_TIER/EXTENDED_IDENTITY_ROOTS_V4.json",
     "machine_ggh_current": "A_TIER/EXTENDED_IDENTITY_ROOTS_V5.json",
     "machine_nse_smallness_decomposition": "A_TIER/EXTENDED_IDENTITY_ROOTS_V7.json",
     "machine_strong_measureman": "A_TIER/EXTENDED_IDENTITY_ROOTS_V8.json",
     "machine_dimension_domain_assembly": "A_TIER/EXTENDED_IDENTITY_ROOTS_V9.json",
-    "general_human_index": "A_TIER/README.md",
-    "general_axiom_inventory": "A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json",
-    "general_root_base": "A_TIER/STRONG_IDENTITY_ROOTS.json",
-    "strength_matrix": "A_TIER/AXIOM_IDENTITY_STRENGTH_MATRIX.md",
+    "machine_factor_extrema": "A_TIER/EXTENDED_IDENTITY_ROOTS_V10.json",
     "analytic_minfac_atlas": "A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md",
+    "factor_extrema_atlas": "A_TIER/FACTOR_EXTREMA_DUALITY_IDENTITIES.md",
     "nse_smallness_decomposition_atlas": "A_TIER/NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md",
     "strong_measureman_atlas": "A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md",
     "dimension_domain_assembly_atlas": "A_TIER/DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md",
     "current_dependency_graph": "A_TIER/CURRENT_DEPENDENCY_GRAPH_V16.md",
-    "sampling_stage_dependency_graph": "A_TIER/CURRENT_DEPENDENCY_GRAPH_V13.md",
     "historical_broad_dependency_graph": "A_TIER/DEPENDENCY_GRAPH.md"
   },
   "current_frontiers": {
@@ -46,7 +45,6 @@
       "native_cayley_capstone": "MasterPackage.PublicFrontdoorV16.NATIVE_CAYLEY_MASTER_PACKAGE_TRUNCATION_PUBLIC_CONDITIONAL_CLOSURE_V16",
       "normal_form": "MasterPackage.FrontierV8.NATIVE_CAYLEY_MASTER_FRONTIER_V8_CLOSES_V16",
       "fixed_native_object": "LanglandsAssembly.NativeTRCMForwardClosure.nativeCayleyIdentityPackage",
-      "fixed_native_object_class": "source-constructed geometric identity package, not the selected structural-Cayley research endpoint",
       "sector_inputs": [
         "zero-line",
         "one-point",
@@ -55,23 +53,19 @@
         "twin-pair",
         "Goldbach-reflection"
       ],
-      "canonical_coordinate_carrier": "one HausdorffMomentData object definitionally supplies canonical GP trace moments, HVR moments, and derived BKQR towers",
-      "remaining_coordinate_inputs": [
-        "BKQRHerglotzSamplingIdentification",
-        "BKQRHerglotzTruncationRepresentation"
-      ],
-      "remaining_logical_or_analytic_inputs": [
+      "canonical_coordinate_carrier": "one HausdorffMomentData definitionally supplies canonical GP trace moments, HVR moments, and derived BKQR towers",
+      "remaining_inputs": [
         "AHVR iff canonical GP in every sector",
+        "BKQRHerglotzSamplingIdentification",
         "finite BKQR coordinate representation for every truncation",
         "uniform approximation of the full Herglotz profile in the cutoff variable",
         "convergence of target truncations to the full target"
       ],
       "theoremic_ribs": [
-        "canonical GP iff HVR from the same Hausdorff tower",
+        "canonical GP iff HVR",
         "HVR iff derived BKQR",
-        "Herglotz to BKQR after exact marked-coordinate sampling",
-        "fixed finite BKQR truncation to finite Herglotz profile",
-        "uniform finite truncations to full Herglotz profile",
+        "Herglotz to BKQR from exact marked-coordinate sampling",
+        "BKQR to Herglotz from finite truncations and uniform passage",
         "BKQR iff Herglotz after sampling and controlled truncations"
       ],
       "removed_from_current_frontier": [
@@ -80,10 +74,6 @@
         "external GPTraceHausdorffIdentification",
         "opaque Herglotz-to-BKQR implication",
         "opaque BKQRToHerglotzReconstruction provider"
-      ],
-      "optional_endpoint_discharge_routes": [
-        "principal AHVRPNT for the one-point sector",
-        "HVR Bernstein for the twin-pair sector"
       ],
       "native_evidence": {
         "request_id": "master-current-v16-c163131e-e02-r1",
@@ -98,7 +88,7 @@
       "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
       "physical_identity": "exclusion measure zero iff ZeroDefect iff full regularity-domain mass iff horizonwise null infinite action",
       "certificate_identity": "regularity-domain mass = inf_horizon sup_budget prefix mass",
-      "selected_bridge": "MMSM iff physical ZeroDefect and null ordinary-regular-to-selected-GGH gap, under native soundness, measurability, and exact action-domain identification",
+      "selected_bridge": "MMSM iff physical ZeroDefect and null ordinary-regular-to-selected-GGH gap under native soundness, measurability, and exact action-domain identification",
       "open_native_inputs": [
         "fixed Gaussian law on every native cell",
         "native action-domain identification",
@@ -108,47 +98,36 @@
       ]
     },
     "DimensionDomainAssembly": {
-      "cell_index": "Case = {d : Nat // 2 <= d} x {torus, wholeSpace}; viscosity is a positive real subtype",
-      "cell_frontier": "FrontierAt = measurable selected admitted event + native exact-readout soundness + full selected mass",
-      "native_chain": "M4 ambient graph/Hilbert structure -> M3 ordinary NSE readout -> M1/M2 selected representation, yielding admitted subset regular",
-      "coverage_normal_form": "CoverageRoute mu M is exactly mu(M.admitted)=1",
-      "window_route": "finite-section exhaustion at every horizon plus a null all-window-to-selected realization gap yields CoverageRoute",
-      "action_route": "cutoff-event nullity plus physical soundness and a null regular-to-selected lift gap yields CoverageRoute",
-      "prefix_route": "per-family PrefixTightness plus domination and pathwise escape gives cutoff-event nullity and hence CoverageRoute",
-      "capped_route": "high-mass bands, domination below a cap, and frequently small capped expectations imply PrefixTightness",
-      "route_selection": "window or action route may vary independently with dimension, domain, and viscosity",
-      "direct_capstone": "MMSM_of_routes requires NativeSpine, admitted-event measurability, and one CoverageRoute in every cell; no cross-domain equivalence is used",
-      "exception_capstone": "MMSM_with_exceptions additionally returns null physical irregularity and null selected representation gap in every cell",
-      "ordinary_domain_equivalence": "the registered 3D periodic/whole-space NSE equivalence follows conditionally from both directed obstruction transfers",
-      "strong_measureman_transfer": "T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN is an open optional transfer target requiring law-, action-, readout-, soundness-, and null-gap preservation",
-      "anti_overstatement": "one T3 frontier does not close all-dimensional MMSM; ordinary NSE domain equivalence does not imply fixed-law Strong Measureman equivalence"
+      "cell_index": "finite dimension d>=2 x {torus, wholeSpace} x positive viscosity",
+      "cell_frontier": "measurable selected admission + native soundness + full selected mass",
+      "window_route": "finite-section exhaustion plus null realization gap",
+      "action_route": "cutoff-event nullity plus null regular-to-selected lift gap",
+      "prefix_route": "PrefixTightness plus domination and pathwise escape",
+      "capped_route": "high-mass band plus capped expectation control implies PrefixTightness",
+      "direct_capstone": "MMSM_of_routes requires one complete provider packet per cell and no cross-domain equivalence",
+      "exception_capstone": "MMSM_with_exceptions additionally yields null physical irregularity and null selected representation gap",
+      "ordinary_domain_equivalence": "conditional on both directed obstruction transfers",
+      "fixed_law_transfer": "T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN remains optional and open"
     },
     "StrongMeasureman": {
-      "generic_window_identity": "global selected witness exists iff every window, equivalently any cofinal window family, has a witness with the same datum, under an explicit compatible-family realization",
-      "global_image_identity": "the global trace image equals the intersection of the finite-window admitted trace images",
-      "probability_identity": "under a fixed probability law and measurable windows, global full mass iff every finite-window image has full mass",
-      "gap_identity": "the global regular-to-selected gap is the countable union of finite-window gaps and its measure is their supremum",
-      "finite_section_failure": "admitted-complement mass equals infinite-budget mass plus finite-budget nonadmitted mass",
-      "finite_section_coverage": "almost-sure admission iff admitted finite-budget sections cover arbitrarily close to unit mass",
-      "tightness_identity": "under measurable cutoff budgets and pathwise escape, null infinite supremum budget iff one strictly increasing cutoff subsequence is tight",
-      "atlas_identity": "selected strict-chart exact-readout event is open; if nonempty it has positive mass under an open-positive law",
-      "small_sector": "one horizon-independent critical smallness inequality gives exact selected representatives on every finite T3 window and an open positive-mass sector",
-      "half_line_gluing": "compatible uniformly bounded finite-window forcing or inverse-response coordinates glue uniquely to one half-line coordinate",
-      "T3_fixed_law_provider": "T3_PREFIX_TIGHTNESS; one threshold controls projected-horizon action in probability at arbitrarily late cutoffs",
-      "T3_sufficient_routes": [
-        "T3_RESOLUTION_PASS_MASS",
-        "T3_CERTIFICATE_MASS_EXHAUSTION",
-        "T3_CAPPED_BURST_CONCENTRATION"
-      ],
-      "T3_status": "open; T3-P CoverageRoute remains the load-bearing fixed-law provider",
+      "global_window_identity": "global witness iff all windows, equivalently any cofinal window family, under an explicit realization",
+      "global_image_identity": "global trace image equals the intersection of finite-window admitted images",
+      "full_mass_identity": "global full mass iff every measurable finite-window image has full mass",
+      "gap_identity": "global regular-to-selected gap is the union of finite-window gaps and its measure is their supremum",
+      "failure_decomposition": "admitted-complement mass = infinite-budget mass + finite-budget nonadmitted mass",
+      "finite_section_coverage": "almost-sure admission iff admitted finite-budget sections approach unit mass",
+      "tightness_identity": "null infinite supremum budget iff one cofinal cutoff subsequence is tight, under measurability and pathwise escape",
+      "atlas_identity": "strict exact-readout atlas is open; nonempty implies positive mass under an open-positive law",
+      "small_sector": "one horizon-independent critical inequality gives exact selected representatives on every finite T3 window and a positive-mass sector",
+      "half_line_gluing": "compatible uniformly bounded finite-window forcing or inverse-response coordinates glue uniquely to the half-line",
+      "T3_provider": "T3_PREFIX_TIGHTNESS",
+      "T3_status": "open",
       "R3_status": "open",
-      "cross_domain_status": "T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN is an open lateral transfer target, not a prerequisite of direct all-cell MMSM assembly",
-      "quantifier_obstruction": "pointwise finiteness at each fixed cutoff does not produce a self-consistent cutoff/threshold pair because stability chooses N after M while tail finiteness chooses M after n"
+      "cross_domain_status": "open lateral transfer target"
     },
     "GGH": {
-      "common_tree": "M1-M6",
-      "represented_domain_identity": "Qrep_T is bijective with D_T",
-      "fallback_identity": "pi_bar o Gamma_T = P_T; exact readout iff datum belongs to D_T",
+      "represented_domain_identity": "Qrep_T is bijective with the admitted domain D_T",
+      "fallback_identity": "pi_bar o Gamma_T = P_T; exact readout iff the datum belongs to D_T",
       "density_layers": [
         "smooth reference paths dense in ambient graph space",
         "smooth tangent directions dense in the closed Hilbert tangent fibre",
@@ -156,7 +135,7 @@
       ],
       "null_frontier": "accessible radial frontier is null in every positive-dimensional finite-dimensional section",
       "terminal_duality": "GGH_C iff not GGH_O under openness and small-data admission",
-      "Ehrenfest": "actual accessible endpoint implies graph escape, q_W degeneration, and divergent oriented Osgood-renormalized flux",
+      "Ehrenfest": "an actual accessible endpoint implies graph escape, q_W degeneration, and divergent oriented Osgood-renormalized flux",
       "terminal_branches": {
         "GGH_C": "universal exact admission, open",
         "GGH_O": "existence of an actual accessible obstruction, open"
@@ -166,77 +145,60 @@
       "periodic_action": "action finite at T iff T is before maximal lifetime; action infinite iff at or after lifetime",
       "regularity": "cofinal periodic action domain equals ordinary periodic global regularity",
       "QFB": "single calibrated QFB-window action finite iff ordinary periodic global regularity",
-      "QFA": "subcritical and bottom-up conditional closures retain explicit comparison, restart, smoothing, uniqueness, and existence inputs",
+      "QFA": "conditional closures retain explicit comparison, restart, smoothing, uniqueness, and existence inputs",
       "infinitesimal_QF": "certification from every positive onset iff strong evolution at every positive time",
       "bounded_core": "universal finite action iff finite action on the coded low-name core",
       "FRONTKNOB": "universal finite action iff total finite-budget certificate search",
-      "extinction": "universal physical regularity iff finite-depth transfer extinction under continuation, sector, calibration, and PDE-readout inputs"
+      "extinction": "universal physical regularity iff finite-depth transfer extinction under explicit continuation and PDE interfaces"
     },
     "NSE_SMALLNESS_DECOMPOSITION": {
-      "zero_datum": "CInfSmall.ZeroMilestone.ZERO_DATUM_GLOBAL_REGULARITY is an exact endpoint-independent theorem",
-      "critical_small_receiver": "CInfSmall.C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY_OF_ENDPOINTS assembles the global conclusion from AnalyticEndpoints and strict homogeneous H^(1/2) smallness",
-      "critical_small_btier": "strict critical smallness gives critical decay, L4_t L6_x Serrin control, H1 continuation, and unrestricted Leray-Hopf uniqueness at B-Tier",
-      "decomposition_btier": "NSE_DECOMP_SMOOTH_SMALL uses an independent large 2D3C base and an anisotropically small remainder under the frozen exponential criterion",
-      "correction": "the autonomous base is not Pi_j u(t); the exact projected average is forced by the projected remainder interaction",
-      "class_geometry": "the critical-small and derivative/decomposition classes are incomparable by explicit high-frequency and large-shear examples",
-      "NOH_target": "NSE_NOH.NSE_NOH is a frozen goal proposition for all divergence-free x1-invariant L2 data",
-      "NOH_receiver": "NSE_NOH.from_analytic_ports closes the target from physical invariant split, planar global NSE, passive scalar, and exact 3D reconstruction",
-      "open_NOH_ports": [
-        "distributional invariance to physical SplitData",
-        "global planar L2 NSE",
-        "global passive scalar",
-        "physical 3D lift with trace, PDE, invariance, and energy"
-      ]
+      "zero_datum": "exact endpoint-independent theorem",
+      "critical_small_receiver": "global conclusion from AnalyticEndpoints and strict homogeneous H^(1/2) smallness",
+      "critical_small_btier": "critical decay, L4_t L6_x Serrin control, H1 continuation, and unrestricted Leray-Hopf uniqueness",
+      "decomposition_btier": "independent large 2D3C base plus anisotropically small remainder under the frozen exponential criterion",
+      "correction": "the autonomous base is not Pi_j u(t); the projected average is forced by the remainder interaction",
+      "class_geometry": "critical-small and derivative/decomposition classes are incomparable",
+      "NOH_target": "all divergence-free coordinate-invariant L2 data, open",
+      "NOH_receiver": "physical split + global planar NSE + passive scalar + exact 3D reconstruction"
     },
     "GrandRH_PLSI": {
-      "global": "global PLSI conservation iff Grand-RH-plus for the same family",
-      "local": "local PLSI conservation iff unramified finite-place Ramanujan",
-      "joint": "global plus local conservation iff Grand-RH-plus and Ramanujan",
-      "arithmetic_frontier": "finite prime-Laguerre bound iff WeightedL1 iff WeightedL2 iff PositiveToeplitz iff circle moments iff AAUR, under registered analytic interfaces",
+      "global": "global PLSI conservation iff Grand-RH-plus",
+      "local": "local PLSI conservation iff unramified Ramanujan",
+      "arithmetic_frontier": "finite prime-Laguerre bound iff WeightedL1 iff WeightedL2 iff PositiveToeplitz iff circle moments iff AAUR under registered interfaces",
       "completed": "completed Grand RH iff automorphic WeightedL2 iff automorphic AAUR under exact continuation and exhaustive coverage",
-      "negative_obstruction": "raw universal identification with probability-normalized HVR moments fails at the zeroth moment under current normalization"
+      "negative_obstruction": "raw universal probability-normalized HVR identification fails at the zeroth moment"
     },
     "Arithmetic_Computation": {
-      "minFac_discrete": "q = Nat.minFac N iff q is the first nonzero divisor-hit coordinate",
-      "minFac_spectral": "q = Nat.minFac N iff q is the ground state of the finite nontrivial-divisor spectrum",
-      "minFac_covariance": "the exponential divisor kernel is a finite-rank covariance kernel because every evaluation matrix is a Gram matrix",
-      "minFac_thermodynamic": "free energy, Gibbs mean, and minus one half logarithmic slope converge to Nat.minFac N; Gibbs mean equals logarithmic slope at every finite parameter",
-      "minFac_limitations": "the exact and asymptotic encodings make no computational-compression, selected-value, or record-prime claim",
-      "prime_roots": "PrimeRoot x Nat is bijective with odd primes; roots are infinite; density one is conditional on the explicit nonroot sieve count",
-      "Collatz": "capture plus well-founded or finite-certified first returns to 20 mod 27 imply the shortcut Collatz conjecture",
-      "odd_zeta": "B q1 delta < 1 iff B Delta < q0 iff rational GGH packet score exceeds B/(B+1); uniform all-budget admission remains open"
+      "minFac_discrete": "q=minFac N iff q is the first nonzero divisor-hit coordinate",
+      "minFac_spectral": "q=minFac N iff q is the divisor-spectrum ground state",
+      "minFac_thermodynamic": "free energy, Gibbs mean, and minus one half logarithmic slope converge to minFac N",
+      "factor_extrema": "divisor complement is an order-reversing involution; min/max prime atoms and complementary coatoms form four canonical corners",
+      "factor_mellin": "D_n(-s)=exp(s log n)D_n(s); min-factor and max-proper kernels differ by a positive separable gauge",
+      "factor_tropical": "minFac(ab)=min(minFac a,minFac b) and maxPrimeFactor(ab)=max(maxPrimeFactor a,maxPrimeFactor b)",
+      "prime_power": "minFac n=maxPrimeFactor n iff n is a prime power, equivalently prime-support width is zero",
+      "prime_roots": "PrimeRoot x Nat is bijective with odd primes; roots are infinite; density one remains conditional on the explicit sieve count",
+      "Collatz": "capture plus well-founded or finite-certified first returns to 20 mod 27 imply shortcut Collatz",
+      "odd_zeta": "B q1 delta < 1 iff B Delta < q0 iff rational GGH packet score exceeds B/(B+1)"
     },
     "YangMills": {
       "local_axiom": "AttackOnYM.AX_NSE_B_T3_OBSTRUCTION",
-      "conditional_consequence": "NSE obstruction plus Fourierman and correctly identified physical GP/Markov providers imply a mass-gap obstruction for the supplied realization",
+      "conditional_consequence": "NSE obstruction plus correctly identified Fourierman and physical GP/Markov providers imply a mass-gap obstruction for the supplied realization",
       "cofinal_frontier": "cofinal normalized GP joint-defect estimates imply arbitrarily small conductance",
-      "open_identifications": [
-        "continuum Yang-Mills Markov realization",
-        "actual curvature observable",
-        "vacuum persistence",
-        "GGH auxiliary to physical Hamiltonian comparison",
-        "continuum packet survival"
-      ],
-      "limitation": "No conclusion about every admissible continuum Yang-Mills theory"
+      "limitation": "no conclusion about every admissible continuum Yang-Mills theory"
     }
   },
   "evidence_boundaries": {
-    "MasterPackage_V10": "SUBMITTED / UNKNOWN",
-    "MasterPackage_Frontier_V3": "SUBMITTED / UNKNOWN",
-    "MasterPackage_V12": "NOT_SUBMITTED in its historical register",
-    "MasterPackage_V13": "sampling-stage predecessor; no current request-bound finished result recorded by A_TIER",
     "MasterPackage_V16": "SUBMITTED / UNKNOWN on leaner-e-02",
-    "analytic_minFac": "prepared source and static audit modules; no assigned native work check",
-    "critical_small_root": "zero datum exact; full nonzero critical-small Lean root conditional on AnalyticEndpoints and corrected audit pending",
-    "NSE_DECOMP_SMOOTH_SMALL": "B-Tier mathematical theorem; current complete Lean formal closure not established",
+    "analytic_minFac": "prepared source, no assigned native work check",
+    "factor_extrema": "prepared universal source and registered libraries, no request-bound native work pass",
+    "critical_small_root": "zero datum exact; full nonzero Lean root conditional on AnalyticEndpoints",
+    "NSE_DECOMP_SMOOTH_SMALL": "B-Tier mathematical theorem; complete Lean closure not established",
     "NSE_NOH": "goal proposition plus conditional assembly; coefficient split does not establish physical ports",
-    "StrongMeasureman_generic": "generic null/window/finite-section/atlas/gluing sources present; current theorem register classifies current finite-section source as prepared and uncompiled",
-    "T3_STRONG_MEASUREMAN": "open; SM-T08/T3-P fixed-law full-mass provider remains open",
+    "T3_STRONG_MEASUREMAN": "open; fixed-law provider remains open",
     "R3_STRONG_MEASUREMAN": "open",
-    "T3_R3_StrongMeasureman_equivalence": "open lateral transfer target",
-    "MMSM_all_cell": "MMSM_of_routes is an exact final receiver; no complete per-cell provider family is established by the capstone",
-    "ordinary_NSE_domain_equivalence": "conditional on both directed obstruction transfers and does not imply fixed-law Strong Measureman transfer",
-    "QF_infinitesimal_batch": "twelve exact requests, terminal diagnostics unavailable, therefore UNKNOWN",
+    "MMSM_all_cell": "exact final receiver; no complete per-cell provider family is established by the capstone",
+    "ordinary_NSE_domain_equivalence": "conditional on both directed obstruction transfers and insufficient for fixed-law Strong Measureman transfer",
+    "QF_infinitesimal_batch": "terminal diagnostics unavailable, therefore UNKNOWN",
     "prime_root": "historical native work pass at exact source; density theorem retains explicit sieve premise",
     "GrandRH": "historical native work passes cover exact older revisions only",
     "GGH_common_tree": "historical support does not certify current M6 action, DU, EH, or terminal branches"
