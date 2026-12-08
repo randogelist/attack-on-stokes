@@ -1,0 +1,451 @@
+ATTACK-ON-STOKES CURRENT ENDPOINT TIER REGISTER — SUPPLEMENT 01
+VERSION: 1.0
+BRANCH: main
+BASE REGISTER: ENDPOINTS_BY_TIER_CURRENT.txt
+BASE REGISTER COMMIT: 7ebe6241f562c75d9fcc9e2f52e2994f6ea3735f
+PROVIDER OBSERVED: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+ACTIVE MASTERPACKAGE: V29 / Frontier V21
+PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS
+
+PURPOSE
+=======
+
+This file continues the numbering of ENDPOINTS_BY_TIER_CURRENT.txt. It adds
+endpoint-bearing packages that were underrepresented in the first register:
+
+  - Irrationality-operator;
+  - attack-on-hardy-littlewood;
+  - the constructive attack-on-collatz certificate spine;
+  - the Q41 symbolic/certificate spine in attack-on-primes;
+  - attack-on-ym.
+
+The four labels retain exactly the meanings fixed by the base register:
+
+  1. A-Tier unconditional
+  2. A-Tier - not sure if
+  3. A-Tier soft
+  4. B-Tier but A-Tierable within our scope
+
+A tier label records mathematical/dependency strength, not evidence promotion.
+A native work pass is not final certification, database admission, or a
+published theorem binary. Exact-revision evidence remains exact-revision only.
+
+EVIDENCE MARKERS
+================
+
+  CERTIFIED_EXACT_REVISION  exact final certification/database record exists.
+  WORK_PASS_EXACT_REVISION  request-bound native work pass at the named source.
+  CURRENT_SOURCE            declaration is visible on current main.
+  PREPARED_UNVERIFIED       source is present without a current request-bound pass.
+  B_TIER_DERIVATION         paper derivation or isolated open construction.
+
+
+==========================================================================
+1. A-TIER UNCONDITIONAL — CONTINUED
+==========================================================================
+
+[AU-041] IrrationalityOperator.Intermediate.B07 lacunary-family package
+  Declarations:
+    B07_lacunary_irrational_iff_cofinal_support
+    B07_lacunary_rational_shift_summable
+    B07_lacunary_scaled_irrational_iff_cofinal_support
+  Evidence: WORK_PASS_EXACT_REVISION at
+  90544e9d27c95ad6648e8546d6faf2c19d0193e7.
+  Native result: run 47659711987, attempt 1, job 146114263576,
+  worker leaner-e-05, finished/build, exit code 0.
+  For b >= 2, d >= 3, e > 0 and subexponential multiplicity growth, the
+  rationally shifted lacunary series is summable and is irrational exactly
+  when the weight sequence has cofinal positive support.
+  Boundary: no external analytic-provider premise occurs in the B07 theorem;
+  this does not assert a Dirichlet-zero spectral identification or
+  transcendence.
+
+[AU-042] AttackOnHardyLittlewood finite Chebyshev-curvature package
+  Declarations:
+    triangularKernel_curvature
+    triangularKernel_curvature_weighted
+    finiteChebyshevEnergyTerm_curvature
+    finiteChebyshevEnergy_curvature
+  Evidence: WORK_PASS_EXACT_REVISION at
+  40f33d791e82aa61155d67e19403b884afe8cde3.
+  Native result: request
+  hardy-littlewood-chebyshev-curvature-20261207-e02-40f33d79-01,
+  worker leaner-e-02, finished/build, exit code 0.
+  Exact finite identity: the second difference of the triangular overlap
+  energy equals the exact distance shell.
+  Boundary: the later warning-repair revision is pending a fresh exact native
+  check; no continuous von-Mangoldt or Hardy-Littlewood asymptotic conclusion
+  follows from this finite identity alone.
+
+
+==========================================================================
+2. A-TIER - NOT SURE IF — CONTINUED
+==========================================================================
+
+[AN-031] AttackOnCollatz.Certificate finite reach/coalescence algebra
+  Declarations:
+    reaches_refl
+    reaches_of_iterate
+    reaches_trans
+    reachesOne_step
+    reachesOne_iterate
+    reachesOne_of_coalesces_left
+    DirectPrimeDescentCert.toPrimeDescentCert
+  Evidence: PREPARED_UNVERIFIED / CURRENT_SOURCE.
+  Exact finite orbit transport and conversion of direct prime hits to
+  coalescence certificates. Withheld from unconditional promotion pending a
+  current package-level native and axiom audit.
+
+[AN-032] AttackOnCollatz.Certificate.threeEscapeGenerator
+  Evidence: PREPARED_UNVERIFIED / CURRENT_SOURCE.
+  Every positive input has a finite iterate that remains positive and is not
+  divisible by three. The proof uses strong induction and the parity split.
+  Boundary: this is only modulo-three escape; it does not prove basin-prime
+  production or universal Collatz convergence.
+
+[AN-033] AttackOnCollatz.Certificate raw certificate checker soundness
+  Declarations:
+    RawBasinPrimeCert.check_sound
+    RawPrimeDescentCert.check_sound
+    RawDirectPrimeDescentCert.check_sound
+    CheckedRawBasinPrimeGenerator.toGenerator
+    CheckedRawPrimeDescentGenerator.toGenerator
+    CheckedRawDirectPrimeDescentGenerator.toGenerator
+  Evidence: PREPARED_UNVERIFIED / CURRENT_SOURCE.
+  Boolean verification of finite raw data produces typed basin and descent
+  certificates. The global checked streams remain inputs rather than
+  constructed inhabitants.
+
+[AN-034] PrimeSeedAdmissibility Q41 fixed arithmetic preliminaries
+  Declarations:
+    q41_gt_recordSeed
+    q41_base_gcd
+  Evidence: PREPARED_UNVERIFIED / CURRENT_SOURCE.
+  The fixed candidate q41 = 82*recordSeed + 1 strictly exceeds the fixed seed,
+  and its required base-82 gcd is one.
+  Boundary: neither declaration proves q41 prime.
+
+[AN-035] PrimeSeedAdmissibility.Q41_RECORD_PRIME_OF_RESIDUE
+  Evidence: PREPARED_UNVERIFIED / CURRENT_SOURCE.
+  Pocklington/order implication: fixed-seed primality plus one exact residue
+  and the terminal 82nd-power congruence imply both Nat.Prime q41 and
+  recordSeed < q41.
+  Boundary: the theorem does not supply the seed-primality proof object or the
+  136-million-step numerical residue trace.
+
+[AN-036] PrimeSeedAdmissibility Q41 symbolic residue/trace package
+  Declarations:
+    Q41_SQUARES_FROM_27
+    Q41_RESIDUE_OF_SQUARE_TRACE
+    Q41_COMPOSITE_OF_RESIDUE
+  Evidence: PREPARED_UNVERIFIED / CURRENT_SOURCE.
+  The first declaration is symbolic and evaluates no giant modular powers; a
+  verified terminal trace determines the exact residue, while failure of the
+  residue test certifies compositeness without assuming seed primality.
+
+[AN-037] AttackOnHardyLittlewood exact finite shell combinatorics
+  Declarations include:
+    natDistance_eq_iff_oriented_gap
+    finiteDoubleSum_transpose
+    finiteDistanceShell_eq_two_shiftedCorrelation_of_symmetric
+    finiteChebyshevEnergy_product_curvature_shiftedCorrelation
+  Evidence: PREPARED_UNVERIFIED / CURRENT_SOURCE.
+  These are finite reindexing and shell identities. They are withheld pending
+  a dedicated current exact-revision work pass and consolidated axiom readout.
+
+[AN-038] IrrationalityOperator reusable integer-form certificate core
+  Declarations include:
+    irrational_of_positiveCertificate
+    denominator_pos
+    exact_denominator_clearing
+    partialSum_eq_sum
+    hvr_tail_pos
+    hvr_not_irrational_of_eventually_zero
+  Evidence: PREPARED_UNVERIFIED / CURRENT_SOURCE.
+  Exact denominator clearing, positive-small-integer-form soundness, strict
+  positive tails for cofinal support, and rationality for eventual-zero
+  support. The unconditional B07 family theorem is registered separately as
+  AU-041.
+
+[AN-039] AttackOnYM.gp_threshold_escape_bound
+  Evidence: PREPARED_UNVERIFIED / CURRENT_SOURCE.
+  Universal measurable threshold inequality bounding escape mass by a joint-law
+  defect integral. It consumes a supplied physical Markov interface but no NSE
+  obstruction axiom and no small-set hypothesis.
+  Boundary: the current source has no request-bound native work pass.
+
+
+==========================================================================
+3. A-TIER SOFT — CONTINUED
+==========================================================================
+
+[AS-039] AttackOnCollatz constructive certificate front door
+  Declarations:
+    COLLATZ_FROM_EFFECTIVE_AHVRPNT_AND_PRIME_DEFECT_MAJORANT
+    COLLATZ_A_TIER_CONSTRUCTIVE_CERTIFICATE_CLOSURE
+  Evidence: PREPARED_UNVERIFIED / CURRENT_SOURCE.
+  The formal receiver derives PositiveCollatz from an
+  EffectiveAHVRPNTBasinPrime and a finite-ranked PrimeDefectMajorant.
+  Boundary: both global certificate inhabitants remain open.
+
+[AS-040] AttackOnCollatz basin/descent intermediary closures
+  Declarations:
+    COLLATZ_FROM_EFFECTIVE_AHVR_BASIN_AND_STRICT_PRIME_DESCENT
+    COLLATZ_FROM_BASIN_PRIMES_AND_PRIME_DEFECT_MAJORANT
+  Evidence: PREPARED_UNVERIFIED / CURRENT_SOURCE.
+  The internal finite orbit transfer, prime induction, modulo-three escape and
+  defect-rank elimination are assembled once the stated global generators are
+  provided.
+
+[AS-041] AttackOnHardyLittlewood conditional pair closures
+  Declarations:
+    HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE
+    HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_OF_SPINE
+    HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FROM_WX_COMPONENTS
+    AX_RH_AX_PAIR_LOGDERIV_GRAM_AX_PAIR_BRIDGE_SPINE_TO_HARDY_LITTLEWOOD_PAIR_ALL_FIXED
+  Evidence: WORK_PASS_EXACT_REVISION at
+  8ca5ee6ed47e63e41e91527114dbde2e4861996e.
+  Native result: worker leaner-e-02, finished/build, exit code 0.
+  Boundary: AX_RH, WX_PAIR_LOGDERIV_GRAM and WX_PAIR_BRIDGE_SPINE are explicit
+  inputs; unconditional Hardy-Littlewood is not claimed.
+
+[AS-042] AttackOnHardyLittlewood fully decomposed 11-component closure
+  Declarations:
+    HARDY_LITTLEWOOD_PAIR_CONDITIONAL_FORMAL_CLOSURE_FULLY_DECOMPOSED
+    PAIR_PREBUILD_FULLY_DECOMPOSED_CONDITIONAL_FORMAL_CLOSURE
+    WX_PAIR_BRIDGE_SPINE_OF_COMPONENTS
+    HARDY_LITTLEWOOD_PAIR_B_TIER_PREBUILD_READY
+  Evidence: WORK_PASS_EXACT_REVISION at
+  f0702aedec436d54575531c8ba93b0db2e7f621e.
+  The formal assembly is axiom-free as a Lean implication but consumes five
+  pair-Gram work inputs, six bridge work inputs, and accepted AX_RH.
+
+[AS-043] AttackOnHardyLittlewood pair equivalence atlas
+  Declarations:
+    HARDY_LITTLEWOOD_PAIR_IFF_FINITE_TOEPLITZ_GRAM
+    HARDY_LITTLEWOOD_PAIR_IFF_BANDLIMITED_GRAM
+    HARDY_LITTLEWOOD_PAIR_IFF_CHEBYSHEV_CURVATURE
+    HARDY_LITTLEWOOD_PAIR_IFF_RENORMALIZED_RAMANUJAN_GRAM
+    HARDY_LITTLEWOOD_PAIR_EQUIVALENCE_ATLAS
+  Evidence: CURRENT_SOURCE.
+  Exact formal equivalence receivers do not inhabit either side and therefore
+  do not prove the Hardy-Littlewood pair law by themselves.
+
+[AS-044] AttackOnHardyLittlewood strengthened provider receivers
+  Families:
+    AHVR_HARDY_LITTLEWOOD_PRIMITIVE_AFFINE_PAIR_FROM_*
+    AHVR_HARDY_LITTLEWOOD_FINITE_FAMILY_FROM_*
+    AHVR_HARDY_LITTLEWOOD_TWO_FAMILY_RATIO_FROM_*
+  Registered provider routes include bilinear operators, Gram matrices, Gram
+  entries, oscillatory cells, differenced cells, phase increments, residue
+  multiplicities, and congruence fibers.
+  Evidence: CURRENT_SOURCE.
+  Boundary: each route assumes the corresponding provider/frontier structure.
+
+[AS-045] IrrationalityOperator reusable analytic-input receivers
+  Declarations:
+    irrational_of_cleared_tail
+    HVR_LACUNARY_FAMILY_IRRATIONALITY_of_tail
+    hvr_irrational_iff_infinite_support
+  Evidence: CURRENT_SOURCE.
+  These older reusable theorems consume explicit tail or LacunaryAnalyticInputs
+  hypotheses. They remain soft even though AU-041 constructs the full analytic
+  package for the specific b,d,c,e lacunary family.
+
+[AS-046] AttackOnYM.NSE_YM_QUANTITATIVE_GAP_COLLAPSE_of_obstruction /
+  AttackOnYM.NSE_YM_QUANTITATIVE_GAP_COLLAPSE
+  Evidence: PREPARED_UNVERIFIED / mixed prior exact-revision work support.
+  A supplied literal NSE_B(T3) obstruction, Fourierman divergence provider,
+  physical GP admission, escape readout and quadratic persistence imply a mass
+  gap obstruction for the supplied correctly identified YM realization. The
+  wrapper consumes AX_NSE_B_T3_OBSTRUCTION.
+
+[AS-047] AttackOnYM reduced selected-witness closure
+  Declarations:
+    NSE_YM_GAP_COLLAPSE_OF_SELECTED_WITNESS
+    NSE_YM_REDUCED_GAP_COLLAPSE_of_obstruction
+    NSE_YM_REDUCED_GAP_COLLAPSE
+  Evidence: PREPARED_UNVERIFIED / CURRENT_SOURCE.
+  The reduced capstone needs actual admission and normalized persistence only
+  for the selected obstructed datum and Fourierman witness.
+  Boundary: the physical admission and persistence are not constructed.
+
+[AS-048] AttackOnYM cofinal GP joint-defect closure
+  Declarations:
+    gap_collapse_of_cofinal_GP_joint_defect
+    NSE_YM_COFINAL_GP_GAP_COLLAPSE
+  Evidence: PREPARED_UNVERIFIED / CURRENT_SOURCE.
+  Arbitrarily small normalized cofinal joint-law defects at a fixed physical
+  time force the supplied realization's conductance, hence mass gap, to
+  collapse.
+  Boundary: actual continuum observable identification and the cofinal defect
+  estimate remain explicit obligations.
+
+
+==========================================================================
+4. B-TIER BUT A-TIERABLE WITHIN OUR SCOPE — CONTINUED
+==========================================================================
+
+[BA-043] EFFECTIVE_AHVRPNT_BASIN_PRIME
+  Evidence: B_TIER_DERIVATION.
+  For every positive target not divisible by three, construct a finite selector
+  window with positive checked prime count and exact finite orbit paths from a
+  selected prime into the target. This inhabits
+  Certificate.EffectiveAHVRPNTBasinPrime.
+
+[BA-044] PRIME_DEFECT_MAJORANT_CERTIFICATE
+  Evidence: B_TIER_DERIVATION.
+  Construct a finite natural-ranked state system covering every unsupported
+  prime and propagating each defect to a strictly lower-ranked state. This
+  inhabits Certificate.PrimeDefectMajorant and closes the second input of
+  AS-039.
+
+[BA-045] Hardy-Littlewood pair log-derivative Gram package
+  Evidence: B_TIER_DERIVATION.
+  Discharge the five registered components:
+    WX_SHIFT_BOX_UNIFORMITY
+    WX_DIAGONAL_IDENTIFICATION
+    WX_SINGULAR_SERIES_IDENTIFICATION
+    WX_MOVING_MELLIN_CONTROL
+    WX_SUBCRITICAL_ERROR
+  without assuming the final pair asymptotic.
+
+[BA-046] Hardy-Littlewood pair bridge spine
+  Evidence: B_TIER_DERIVATION.
+  Discharge the six registered bridge components:
+    WX_LOGDERIV_TO_WEIGHTED
+    WX_WEIGHTED_PRIME_PAIR
+    WX_TOEPLITZ_EQUIVALENCE
+    WX_BANDLIMITED_EQUIVALENCE
+    WX_CHEBYSHEV_CURVATURE_EQUIVALENCE
+    WX_RAMANUJAN_GRAM_EQUIVALENCE.
+
+[BA-047] Hardy-Littlewood continuous Chebyshev/von-Mangoldt transfer
+  Evidence: B_TIER_DERIVATION.
+  Identify the continuous truncated Chebyshev energy with the finite triangular
+  kernel, instantiate the weight by von Mangoldt data, control boundary terms,
+  and transfer the exact shell identity to the required asymptotic pair law.
+
+[BA-048] Hardy-Littlewood concrete strengthened frontier providers
+  Evidence: B_TIER_DERIVATION.
+  Construct at least one literal provider among the registered bilinear,
+  Gram-entry, oscillatory-cell, differenced-cell, phase-increment,
+  residue-multiplicity, or congruence-fiber frontiers, rather than only proving
+  that such a provider would imply the primitive affine, finite-family, and
+  two-family endpoints.
+
+[BA-049] Q41 terminal modular-squaring trace
+  Evidence: B_TIER_DERIVATION / COMPUTATIONAL_OBLIGATION.
+  Compute and retain the exact terminal value of
+  q41SquareSteps q41 (2^(2^27)) 136279814 using an authorized native route,
+  with an independently checkable transcript bound to the exact candidate.
+  Boundary: prepared C/GMP/NTT programs and benchmarks are not themselves a
+  primality certificate.
+
+[BA-050] Q41 exact primality-or-compositeness closure
+  Evidence: B_TIER_DERIVATION / COMPUTATIONAL_OBLIGATION.
+  Convert BA-049 through Q41_RESIDUE_OF_SQUARE_TRACE; then either exhibit
+  Q41_COMPOSITE_OF_RESIDUE or combine the terminal 82nd-power pass with the
+  fixed seed-primality proof in Q41_RECORD_PRIME_OF_RESIDUE. Admit only the
+  resulting exact checked proof object, not a benchmark exit code.
+
+[BA-051] UNIFORM_SEEDED_SINGLE_NEGATIVE_IRRATIONALITY
+  Evidence: B_TIER_DERIVATION.
+  Construct one measurable seeded witness W_f(x*,s), uniform for s in [0,1],
+  whose certified negative value excludes rationality. The Arccos harness and
+  finite witness calculations do not yet provide the required uniform theorem.
+
+[BA-052] YM_PHYSICAL_MARKOV_REALIZATION and YM_GP_OBSERVABLE_ADMISSION
+  Evidence: B_TIER_DERIVATION.
+  Construct the actual physical YMTransfer/YMMarkovInterface and identify the
+  GP observable family with the continuum Yang-Mills quantity used by the
+  conductance argument. Typed interfaces alone do not supply this physics.
+
+[BA-053] NSE_YM_COFINAL_GP_JOINT_DEFECT / normalized persistence
+  Evidence: B_TIER_DERIVATION.
+  Prove the cofinal normalized joint-defect estimate, or the stronger selected
+  normalized-persistence statement, for the physically identified observable.
+  This is the active analytical bridge into AS-047 or AS-048.
+
+[BA-054] YM finite-regulator ground-state/capacity transfer
+  Evidence: B_TIER_DERIVATION.
+  Formalize and connect the finite Kogut-Susskind ground-state form, optimized
+  condenser capacity, electric derivative bound, mixed GP trial-energy bound,
+  and necessary resolution estimate for one matched regulator diagonal.
+
+[BA-055] YM continuum witness survival and physical identification
+  Evidence: B_TIER_DERIVATION.
+  Prove normalized inner/exterior event masses survive the regulator limit and
+  that the selected lattice observables converge to the intended continuum
+  physical observable. Without these, no universal Yang-Mills mass-gap
+  conclusion is promoted.
+
+[BA-056] HVR/operator spectral identification beyond AU-041
+  Evidence: B_TIER_DERIVATION.
+  Identify the concrete lacunary series with the intended HVR/Dirichlet-zero
+  spectral quantity, including normalization and parameter coverage. AU-041
+  proves the number-theoretic lacunary theorem but not this spectral semantics
+  and not transcendence.
+
+
+==========================================================================
+5. COMBINED REGISTER SUMMARY
+==========================================================================
+
+Base register groups:
+  A-Tier unconditional:                         40
+  A-Tier - not sure if:                         30
+  A-Tier soft:                                  38
+  B-Tier but A-Tierable within our scope:       42
+  Base total:                                  150
+
+Supplement 01 groups:
+  A-Tier unconditional:                          2
+  A-Tier - not sure if:                          9
+  A-Tier soft:                                  10
+  B-Tier but A-Tierable within our scope:       14
+  Supplement total:                             35
+
+Combined conceptual register:
+  A-Tier unconditional:                         42
+  A-Tier - not sure if:                         39
+  A-Tier soft:                                  48
+  B-Tier but A-Tierable within our scope:       56
+  Combined total:                              185
+
+
+==========================================================================
+6. EXPLICIT NON-PROMOTION ADDITIONS
+==========================================================================
+
+This supplement does not promote:
+
+  - Hardy-Littlewood from the finite curvature identity or from a conditional
+    receiver consuming AX/WX inputs;
+  - PositiveCollatz without both global certificate generators;
+  - q41 primality without the exact terminal residue and checked seed/certificate
+    inputs;
+  - a universal Yang-Mills mass gap or mass-gap failure without actual physical
+    realization, observable identification, persistence/defect estimates, and
+    continuum survival;
+  - the HVR lacunary theorem to a Dirichlet-zero spectral theorem or a
+    transcendence theorem;
+  - UNIFORM_SEEDED_SINGLE_NEGATIVE_IRRATIONALITY from a finite Arccos harness;
+  - any native work pass to final certification, database admission, or binary
+    publication.
+
+
+==========================================================================
+7. EXECUTION BOUNDARY
+==========================================================================
+
+This supplement was produced by static repository inspection only.
+
+No assistant-local Lean, Lake, or kernel command was run.
+No explicit hashing was performed.
+No worker was assigned.
+No compile request was created.
+No CI or native request was polled, restarted, or inferred from stale state.
+No provider pin was changed.
+No project goal was changed.
+No evidence class was promoted by creation of this documentation file.
