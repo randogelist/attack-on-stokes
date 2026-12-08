@@ -1,0 +1,31 @@
+{
+  "id": "KX05",
+  "role": "aligned endpoint provider from KX04",
+  "status": "PREPARED_UNCOMPILED",
+  "target": "Target_Theorem.lean",
+  "target_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.Target_Theorem",
+  "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KX05_native",
+  "proposition": "NumberTheory.FrontdoorSpecialisation2.Kings.KX05Endpoint K",
+  "conditions": [
+    "KX04"
+  ],
+  "independent_local_mathematical_conditions": [],
+  "canonical_native_provider": "main-endpoints/NativeProvider.lean",
+  "existing_compiled_provider": "main-endpoints/ConditionalProvider.lean",
+  "existing_evidence": {
+    "file": "HANDOFF.md",
+    "source_commit": "001addc342623d56af9a06446eab49a46333918a",
+    "request": "kings-aligned-001addc3-e02-r1",
+    "classification": "INTEGRATED_CONDITIONAL_NATIVE_WORK_PASS_AT_PIN"
+  },
+  "supporting_endpoints": [
+    "kx05_endpoint_iff_badCodes_countable",
+    "kx05_badParameters_countable",
+    "kx05_badParameters_subset_full",
+    "kx05_badParameters_minimal",
+    "kx05_native_uniform_of_fibers"
+  ],
+  "new_supplication": "supplication_03/CanonicalExceptionalSet.lean",
+  "upstream_provider_needed": "KX04",
+  "preserve_existing_targets": true
+}

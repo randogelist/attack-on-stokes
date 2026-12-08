@@ -1,4 +1,42 @@
 KX05 | KX_UNIFORM_POLYNOMIAL_EXCLUSION
+ACTIVE PUBLIC CONTRACT: KX04 -> KX05Endpoint K (CoarseFullCodeIndependence K).
+STATUS: historical aligned conditional native work pass; standalone source prepared, uncompiled.
+DEPENDENCY: KX04 only. No independent local mathematical premise remains.
+KX01 admission is needed only for the optional uniform real-parameter receiver.
+
+1. Existing canonical exclusion proof
+   supplication_01/PolynomialCountability.lean
+   supplication_02/FullCodeExclusion.lean
+   main-endpoints/ConditionalProvider.lean
+   theorem kx05_endpoint_of_fibers
+   Compiled in the aligned work check at 001addc342623d56af9a06446eab49a46333918a.
+   See HANDOFF.md for exact source/worker/target/run binding.
+
+2. New standalone supply endpoint
+   Target_Theorem.lean
+   theorem KX05_native (K : Type*) [Field K] [Algebra K ℂ] [Countable K]
+       (hFib : KX04) : KX05Endpoint K
+   main-endpoints/NativeProvider.lean
+   No detailed KX03/KX04 implementations are imported.
+   No unconditional KX04 or KINGS proof is claimed.
+
+3. New canonical exceptional-set companion
+   supplication_03/CanonicalExceptionalSet.lean
+   The actual dependent full-code set is countable iff the KX05 public
+   condition holds. Its image under the FRONTDOOR value map is a countable
+   real exceptional set contained in H(b,1), minimal among the sets giving
+   full-family algebraic independence for every code outside the set.
+   The same set works for all sigma in [0,1] under CoarseCodeAdmission.
+   This minimality is not asserted for transcendence degree alone.
+
+Native work target:
++FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.Target_Theorem:leanArts
+
+Existing verified source modules and root assembly are preserved.
+New standalone source and additional theorems require their own work check.
+
+--- Historical B-Tier index follows ---
+KX05 | KX_UNIFORM_POLYNOMIAL_EXCLUSION
 STATUS: OPEN — B-Tier indexed derivation candidate
 DEPENDENCIES: KX01, KX04, FDSP_2.AX07
 
