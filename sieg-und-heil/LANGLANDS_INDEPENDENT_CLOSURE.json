@@ -1,0 +1,41 @@
+{
+  "classification": "B_TIER_INDEPENDENT_LANGLANDS_MASTER_AND_MEASURE_CERTIFICATE_UNCOMPILED",
+  "source_base": "d5755903c07cb2ce614373a3654548dcfbe77a1b",
+  "root": "MasterPackage.IndependentLanglandsClosure.Root",
+  "coordinates": [
+    "universal PLSI conservation",
+    "countable sharp AHVRPNT convergence",
+    "affine correlation GP",
+    "Goldbach reflection GP"
+  ],
+  "removed_from_receiving_signature": [
+    "exact enumeration of every zero pair",
+    "exact enumeration of every real compact test statistic",
+    "assumed character-wise sharp endpoint",
+    "external interpolating BKQR/Herglotz series"
+  ],
+  "retained": [
+    "approximate sharp task presentation",
+    "affine singular series and stripping",
+    "strict Langlands provider package",
+    "coverage and original completion residual for complete consequences"
+  ],
+  "replacement_core_faces": 23,
+  "master_realizations": [
+    "five forms",
+    "packed convergence",
+    "single interior Herglotz",
+    "fixed height",
+    "finite diagonal residual",
+    "moving finite Gram",
+    "observable energy"
+  ],
+  "measure_certificate": [
+    "full zero-divisor ordinate pushforward equality under conservation",
+    "exact critical-line atom multiplicity"
+  ],
+  "root_capstone": "MasterPackage.IndependentLanglandsClosure.ROOT_IFF_COMPLETE_CONSEQUENCES",
+  "native_target": "+MasterPackage.LanglandsUnifiedSurface_uncompiled:leanArts",
+  "native_work_pass": false,
+  "final_certification": false
+}
