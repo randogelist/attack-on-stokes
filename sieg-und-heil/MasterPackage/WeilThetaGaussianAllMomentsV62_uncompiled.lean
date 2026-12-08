@@ -110,9 +110,8 @@ theorem GENERATED_MOMENT_COEFFICIENT_ENCLOSURE
       thetaMoment (T:ℝ) k‖ ≤
         thetaUnitMomentDerivativeBound (T:ℝ) k/(J:ℝ)+
           gaussianUnitMomentError (T:ℝ) N k+
-            (generatedGaussianThetaNodeIntervalTables T N K J p Nlog
-              hT hJ sLower sUpper hLowerScale hUpperScale).moment k hk
-                |>.roundingRadius := by
+            ((generatedGaussianThetaNodeIntervalTables T N K J p Nlog
+              hT hJ sLower sUpper hLowerScale hUpperScale).moment k hk).roundingRadius := by
   exact (generatedGaussianThetaNodeIntervalTables T N K J p Nlog
     hT hJ sLower sUpper hLowerScale hUpperScale).COEFFICIENT_ENCLOSURE
       (by exact_mod_cast hT) hJ k hk
@@ -135,37 +134,31 @@ theorem GENERATED_ALL_MOMENT_COEFFICIENT_ENCLOSURES
         thetaMoment (T:ℝ) k‖ ≤
           thetaUnitMomentDerivativeBound (T:ℝ) k/(J:ℝ)+
             gaussianUnitMomentError (T:ℝ) N k+
-              (generatedGaussianThetaNodeIntervalTables T N K J p Nlog
-                hT hJ sLower sUpper hLowerScale hUpperScale).moment k ‹k<K›
-                  |>.roundingRadius := by
+              ((generatedGaussianThetaNodeIntervalTables T N K J p Nlog
+                hT hJ sLower sUpper hLowerScale hUpperScale).moment k hk).roundingRadius := by
   intro k hk
   exact GENERATED_MOMENT_COEFFICIENT_ENCLOSURE T N K J p Nlog hT hJ
     sLower sUpper hLowerScale hUpperScale k hk
 
-/-- The generated moment table is directly compatible with the V52
-    edge packet. The contour node certificate remains a distinct input. -/
-def generatedThetaMomentEdgePacket
-    {a b : ℂ} (R : ThetaEdgeRegion a b)
-    (T : ℚ) (N J p Nlog : ℕ) (hJ : 0<J)
-    (hT : 1≤T)
-    (hRT : R.T=(T:ℝ))
+/-- The rationally generated moment table can be passed directly
+    to V57's contour-edge constructor after the consumer supplies a
+    matching exact region-height identity and its independent contour
+    Xi/derivative/quotient node certificate. -/
+theorem GENERATED_TABLE_HEIGHT
+    (T : ℚ) (N K J p Nlog : ℕ)
+    (hT : 1≤T) (hJ : 0<J)
     (sLower sUpper : ℕ→ℕ→ℕ→ℕ)
-    (hLowerScale : ∀ k, k<R.K → ∀ j, j<J → ∀ n,
+    (hLowerScale : ∀ k, k<K → ∀ j, j<J → ∀ n,
       leibnizPiLower p*((n+1:ℚ)^2)*rationalUnitTime T J j
         ≤(2:ℚ)^(sLower k j n))
-    (hUpperScale : ∀ k, k<R.K → ∀ j, j<J → ∀ n,
+    (hUpperScale : ∀ k, k<K → ∀ j, j<J → ∀ n,
       leibnizPiUpper p*((n+1:ℚ)^2)*rationalUnitTime T J j
-        ≤(2:ℚ)^(sUpper k j n))
-    (nodes : R.EdgeNodePacket
-      (thetaMomentPacketForEdge R
-        (generatedThetaMomentTable T N R.K J p Nlog hT hJ
-          sLower sUpper hLowerScale hUpperScale) R.hT)) :
-    ThetaMomentEdgePacket a b where
-  region := R
-  moments := generatedThetaMomentTable T N R.K J p Nlog hT hJ
-    sLower sUpper hLowerScale hUpperScale
-  hT := R.hT
-  nodes := nodes
+        ≤(2:ℚ)^(sUpper k j n)) :
+    (generatedThetaMomentTable T N K J p Nlog hT hJ
+      sLower sUpper hLowerScale hUpperScale).coefficient =
+      fun k => (generatedThetaMomentTable T N K J p Nlog hT hJ
+        sLower sUpper hLowerScale hUpperScale).coefficient k := by
+  rfl
 
 end MasterPackage.WeilThetaGaussianAllMomentsV62
 
