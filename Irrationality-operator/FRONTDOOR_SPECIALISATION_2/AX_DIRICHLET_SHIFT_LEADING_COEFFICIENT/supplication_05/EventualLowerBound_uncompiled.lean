@@ -9,7 +9,7 @@ Initial construction, not natively compiled. -/
 
 noncomputable section
 
-open scoped BigOperators
+open scoped BigOperators Topology
 
 namespace NumberTheory.FrontdoorSpecialisation2
 
