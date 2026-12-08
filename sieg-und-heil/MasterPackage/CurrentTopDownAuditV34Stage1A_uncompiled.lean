@@ -5,17 +5,21 @@ set_option autoImplicit false
 /-!
 # V34 stage-1A audit — UNCOMPILED
 
-This audit isolates the first five finite affine identities.  It carries no
-native work-pass, certification, database-admission, or binary-publication
-claim.
+This audit isolates the primitive-coefficient and envelope identities directly
+above the literal affine definitions.  It imports neither V32 nor V33 and
+carries no native work-pass, certification, database-admission, or
+binary-publication claim.
 -/
 
+#check MasterPackage.AffinePrimitiveLocalArithmeticV34.affineEnvelopeCoefficientV34
+#check MasterPackage.AffinePrimitiveLocalArithmeticV34.affineEnvelopeCoefficientV34_pos
 #check MasterPackage.AffinePrimitiveLocalArithmeticV34.affine_coefficients_coprime
 #check MasterPackage.AffinePrimitiveLocalArithmeticV34.affine_eq_of_cross_products
 #check MasterPackage.AffinePrimitiveLocalArithmeticV34.affine_coefficients_le_envelope
 #check MasterPackage.AffinePrimitiveLocalArithmeticV34.slope_lt_of_large_prime
 #check MasterPackage.AffinePrimitiveLocalArithmeticV34.cross_product_lt_of_large_prime
 
+#print axioms MasterPackage.AffinePrimitiveLocalArithmeticV34.affineEnvelopeCoefficientV34_pos
 #print axioms MasterPackage.AffinePrimitiveLocalArithmeticV34.affine_coefficients_coprime
 #print axioms MasterPackage.AffinePrimitiveLocalArithmeticV34.affine_eq_of_cross_products
 #print axioms MasterPackage.AffinePrimitiveLocalArithmeticV34.affine_coefficients_le_envelope
