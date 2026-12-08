@@ -1,0 +1,115 @@
+{
+  "schema": "factor-extrema-monster-semantic-closure-v1",
+  "classification": "STRENGTHENED_PUBLIC_ROOT_SUBMITTED_UNVERIFIED",
+  "target": {
+    "declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "fc795a09c30b05a5c560f8a81a29979d8d9832d7",
+    "semantic_source_file": "attack-on-primes/FactorExtremaMonsterSemantics.lean",
+    "root_source_file": "attack-on-primes/FactorExtremaMonsterConcrete.lean",
+    "work_check_file": "attack-on-primes/FactorExtremaMonsterConcreteWorkCheck.lean",
+    "package": "attack-on-primes",
+    "lake_target": "+FactorExtremaMonsterConcreteWorkCheck:leanArts"
+  },
+  "semantic_strengthening": {
+    "suffix_product_residuals": "FactorExtrema.Monster.suffixProducts",
+    "recursive_peel_relation": "FactorExtrema.Monster.IsMultiplicativePeel",
+    "divisor_valued_path": "FactorExtrema.Monster.PeelPath",
+    "least_prime_first_path": "FactorExtrema.Monster.leastPeelPath",
+    "greatest_prime_first_path": "FactorExtrema.Monster.greatestPeelPath",
+    "bounded_variation_witness": "FactorExtrema.Monster.MultiplicativeBVDescentWitness",
+    "spectral_bridge": "FactorExtrema.Monster.ArithmeticGeometrySpectralBridge",
+    "collapse_map": "FactorExtrema.Monster.collapseCoordinates"
+  },
+  "descent_contract": {
+    "initial_residual": "n",
+    "terminal_residual_encoded_by_relation": "[1]",
+    "every_factor_prime": true,
+    "factor_product": "n",
+    "every_residual_divides_n": true,
+    "least_path_factor_order": "nondecreasing",
+    "greatest_path_factor_order": "nonincreasing",
+    "path_multisets_equal": true,
+    "least_variation": "Omega n",
+    "greatest_variation": "Omega n",
+    "continuous_bounded_variation_claimed": false
+  },
+  "gate_contract": {
+    "least_prime_peel": "one-step least-prime identities plus complete least-prime-first PeelPath",
+    "greatest_prime_peel": "one-step greatest-prime identities plus complete greatest-prime-first PeelPath",
+    "multiplicative_bv_descent": "tropical endpoint laws plus explicit two-direction MultiplicativeBVDescentWitness",
+    "arithmetic_geometry_spectral": "Mellin, Gibbs and moment-entropy duality in ArithmeticGeometrySpectralBridge",
+    "explicit_collapse": "readout through CollapseCoordinates(minFac,maxPrimeFactor,Omega)"
+  },
+  "assumption_boundary": {
+    "root_parameter": "n : Nat",
+    "root_hypothesis": "1 < n",
+    "gate_class_premise_consumed_by_public_root": false,
+    "theorem_equivalent_premise_consumed": false,
+    "free_assembly_map_consumed": false,
+    "selected_integer_consumed": false,
+    "dummy_gate_consumed": false,
+    "computational_compression_premise_consumed": false
+  },
+  "static_source_audit": {
+    "exact_semantic_source_readback": true,
+    "exact_root_source_readback": true,
+    "exact_work_check_readback": true,
+    "lake_target_registered": true,
+    "sorry_token_found": false,
+    "admit_token_found": false,
+    "unsafe_token_found": false,
+    "explicit_axiom_declaration_found": false,
+    "assistant_local_lean_executed": false,
+    "github_hosted_lean_executed": false,
+    "static_inspection_is_native_verification": false
+  },
+  "submission": {
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "request_id": "monster-bv-semantics-fc795a09-e01-r1",
+    "request_path": "requests/monster-bv-semantics-fc795a09-e01-r1.json",
+    "request_publication_commit": "c4ab103438d0f0cde3f487580f0628bf946d0453",
+    "assigned_worker": "leaner-e-01",
+    "expected_runner_name": "Leaner",
+    "published_binding_readback": true,
+    "state": "SUBMITTED"
+  },
+  "native_evidence": {
+    "queued": "UNKNOWN",
+    "running": "UNKNOWN",
+    "finished": "UNKNOWN",
+    "exit_code": null,
+    "run_id": null,
+    "run_attempt": null,
+    "job_id": null,
+    "observed_runner": null,
+    "diagnostics_receipt": null,
+    "declaration_readout": null,
+    "axiom_readout": null,
+    "matching_exact_binding_observed": false
+  },
+  "promotion_gates": {
+    "exact_request_source_target_worker_binding": true,
+    "native_finished_exit_zero": false,
+    "expected_declaration_readout": false,
+    "expected_axiom_readout": false,
+    "no_sorryAx": false,
+    "no_project_research_axiom": false,
+    "semantic_gate_audit_accepted": false,
+    "dependency_audit_accepted": false,
+    "exact_passing_revision_frozen": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promoted": false
+  },
+  "evidence_boundary": {
+    "prepared_code_is_verified_proof": false,
+    "native_exit_zero_is_final_certification": false,
+    "work_pass_is_database_admission": false,
+    "work_pass_is_binary_publication": false,
+    "unknown_evidence_is_pass": false,
+    "provider_pin_changed": false
+  }
+}
