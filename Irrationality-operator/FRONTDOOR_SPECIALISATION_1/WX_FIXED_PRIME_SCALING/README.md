@@ -21,6 +21,8 @@ The current WX02 derived module proves from its explicit source-dimension and re
 7\kappa_p h\le\dim W_{p,7h}.
 \]
 
+The Lean/paper index convention is important: the WX03 record field \(\texttt{truncation}\ p\ n\) stores \(h_p(n)\), while the paper cutoff is \(K_p(n)=7h_p(n)\). The Lean accessor \(\texttt{W2.dimension}\ p\ h\) is the dimension of the paper space \(W_{p,7h}\), whose coefficient space has width \(7h+1\). WX04 consumes the \(h\)-index directly; \(K_p(n)\) must not be passed as the second argument to the Lean dimension accessor.
+
 Choose
 
 \[

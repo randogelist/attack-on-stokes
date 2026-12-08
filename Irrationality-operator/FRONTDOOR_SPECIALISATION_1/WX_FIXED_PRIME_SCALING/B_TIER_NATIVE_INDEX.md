@@ -36,9 +36,11 @@ Then \(h_p(n)\to\infty\), \(K_p(n)\to\infty\), and
 \ge 7\kappa_p(n+1)\longrightarrow\infty.
 \]
 
-Thus the four WX03 fields follow from the WX02 lower-rank field and elementary order/filter lemmas. The constants \(h_0(p)\) and \(\kappa_p\) may depend on \(p\); WX03 does not ask for uniformity across primes.
+Thus the four WX03 proof fields follow from the derived WX02 rank_lower theorem and elementary order/filter lemmas. The constants \(h_0(p)\) and \(\kappa_p\) may depend on \(p\); WX03 does not ask for uniformity across primes.
 
 **Important interface check:** the current WX02 Lean interface states the lower bound for every sufficiently large \(h\). If the source construction only provides a cofinal *admissible* subsequence, the WX02 interface must encode that admissibility and a cofinal selector explicitly. Do not silently strengthen a sparse source result to all \(h\).
+
+**Lean/paper index convention:** in the paper \(K=7h\) labels the polynomial degree cutoff, whereas the Lean accessor \(\texttt{W2.dimension}\ p\ h\) takes the scale index \(h\). Thus \(\texttt{W2.dimension}\ p\ h\) represents \(\dim W_{p,7h}\). The WX03 record stores \(h_p(n)\); its corresponding paper cutoff is \(K_p(n)=7h_p(n)\). WX04 consumes the \(h\)-index. Do not pass \(K_p(n)\) to the Lean dimension accessor.
 
 ## WX03 local proof subspine
 

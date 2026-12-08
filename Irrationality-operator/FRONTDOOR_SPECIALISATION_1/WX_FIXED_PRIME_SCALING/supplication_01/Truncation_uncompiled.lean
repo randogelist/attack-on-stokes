@@ -17,7 +17,7 @@ open scoped Topology
 namespace NumberTheory.FrontdoorSpecialisation1
 
 /-- Choose truncation index h₀(p) + n + 2 from the WX02 threshold.
-The actual paper truncation is K = 7 * fixedPrimeTruncation. -/
+The WX03 record stores the h-index; the corresponding paper degree cutoff is K = 7 * fixedPrimeTruncation. -/
 noncomputable def fixedPrimeTruncation
     (P : PrimeFamily) (W1 : WX_PADIC_RESIDUE_MAP P)
     (W2 : WX_KREIN_PADIC_INTERSECTION P W1)

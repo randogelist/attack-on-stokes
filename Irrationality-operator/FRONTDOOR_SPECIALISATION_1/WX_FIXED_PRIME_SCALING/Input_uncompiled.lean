@@ -1,6 +1,6 @@
 import FRONTDOOR_SPECIALISATION_1.WX_KREIN_PADIC_INTERSECTION.Derived_uncompiled
 
-/-! WX03: growing dimensions for each fixed prime, not a moving-prime limit. -/
+/-! WX03 contract: truncation stores the h-index; the paper degree cutoff is K = 7*h. -/
 noncomputable section
 open Filter
 open scoped Topology
