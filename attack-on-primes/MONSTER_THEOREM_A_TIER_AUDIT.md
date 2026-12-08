@@ -1,30 +1,35 @@
-# MONSTER_THEOREM A-TIER AUDIT
+# MONSTER_THEOREM A-Tier audit
 
 Branch: `main`  
-Target: `MonsterTheorem.MONSTER_THEOREM`  
-Classification: `A_TIER_CANDIDATE_PREPARED_UNVERIFIED`
+Primary target: `MonsterTheorem.MONSTER_THEOREM`  
+Classification: `ORIGINAL_MONSTER_THEOREM_MINIMAL_ROOT_SUBMITTED_UNVERIFIED`
 
 ## 1. Target identity
 
-The concrete target is the declaration in `MonsterTheorem.lean`:
+The primary project theorem is:
 
 ```lean
 MonsterTheorem.MONSTER_THEOREM
 ```
 
-It is distinct from the generic conditional receiver:
+It is the sharp positive-degree polynomial seed-conversion lower bound. It is
+distinct from:
 
 ```lean
 FactorExtrema.Monster.MONSTER_THEOREM
 ```
 
-The generic receiver packages five supplied propositions. Its native pass can
-establish conditional formal closure only. It cannot certify the concrete
-polynomial lower-bound theorem.
+which is a separate structural factor-extrema package. Native evidence for one
+declaration cannot certify the other. The exact identity boundary is recorded
+in:
 
-## 2. Concrete theorem
+```text
+attack-on-primes/MONSTER_THEOREM_IDENTITY_BOUNDARY.md
+```
 
-For `p,r : Nat`, under
+## 2. Exact theorem contract
+
+For `p,r : Nat`, under:
 
 ```lean
 [Fact (mersenne p).Prime]
@@ -33,36 +38,38 @@ hr  : 2 <= r
 hrp : r <= p
 ```
 
-and for a positive-degree polynomial
+and for:
 
 ```lean
 F : (ZMod (mersenne p))[X]
+hF : 0 < F.natDegree
 ```
 
-which maps every full depth-`p` trace seed into the target depth-`r` seed
-fibre, the theorem concludes
+such that `F` maps every depth-`p` trace seed into the depth-`r` seed fibre,
+the theorem concludes:
 
 ```lean
 2 ^ (p - r) <= F.natDegree
 ```
 
-The prime-Mersenne condition is an explicit ordinary theorem hypothesis. The
-theorem does not claim that every Mersenne number is prime.
+The selected Mersenne modulus being prime is an ordinary theorem hypothesis.
+The theorem does not claim that every Mersenne number is prime.
 
-## 3. Direct mathematical spine
+## 3. Mathematical spine
 
 ```text
-seedSet_card_of_torus
-    -> mersenne_seedSet_card
-    -> degree_lower_of_full_fibre
-    -> MONSTER_THEOREM
-    -> Circuit.degree_le
-    -> MONSTER_THEOREM_CIRCUIT
-    -> MONSTER_THEOREM_SHARP
+traceIter / seedSet
+  -> seedSet_card_of_torus
+  -> mersenne_seedSet_card
+  -> degree_lower_of_full_fibre
+  -> MONSTER_THEOREM
 ```
 
-The final sharpness theorem gives both the universal circuit-depth lower bound
-and a repeated-squaring circuit attaining depth `p-r`.
+The torus argument establishes exact source-fibre cardinality. The polynomial
+root-count bound then forces the stated degree lower bound.
+
+The source also derives circuit-depth and sharpness consequences, but those are
+supplementary to certification of the exact public declaration.
 
 ## 4. Import boundary
 
@@ -76,244 +83,190 @@ Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 Mathlib.Tactic
 ```
 
-No project research-provider module is imported into the concrete root.
+No project research-provider module, generic factor-extrema receiver, selected
+seed premise, root-count axiom, circuit-complexity axiom, free assembly map, or
+theorem-equivalent premise is imported or consumed by the public theorem.
 
-Static inspection of the exact source found no `sorry`, `admit`, or `unsafe`
-declaration. The word `axiom` appears only in explanatory prose stating that
-the seed-cardinality theorem does not assume a root-count axiom. Static
-inspection is not a declaration-level axiom readout.
+## 5. Preferred minimal work check
 
-## 5. Direct work check
-
-Prepared source revision:
+Exact source revision:
 
 ```text
-59847a1e1697fa0b6e581cb0daa24daf02f15e61
+6b0a46eca1b6f3baf2270be273f8f852c15ffa80
 ```
 
 Module:
 
 ```text
-attack-on-primes/MonsterTheoremWorkCheck.lean
+attack-on-primes/MonsterTheorem/PublicRootWorkCheck.lean
+MonsterTheorem.PublicRootWorkCheck
 ```
 
-Lake target:
+Target:
 
 ```text
-+MonsterTheoremWorkCheck:leanArts
++MonsterTheorem.PublicRootWorkCheck:leanArts
 ```
 
-The module re-exports the polynomial root, circuit lower bound, and sharpness
-statements and requests axiom readouts for the full direct dependency chain.
+The module forces one arbitrary application of the exact theorem and emits
+only:
 
-Immutable worker-1 request:
+```lean
+#check @MonsterTheorem.MONSTER_THEOREM
+#print axioms MonsterTheorem.MONSTER_THEOREM
+```
+
+The root-level axiom readout is transitive over the complete theorem proof
+term. Component-level readouts remain diagnostics rather than additional
+requirements for this exact public-root work pass.
+
+## 6. Worker-1 request
+
+```text
+request = monster-theorem-public-root-6b0a46ec-e01-r1
+source  = 6b0a46eca1b6f3baf2270be273f8f852c15ffa80
+package = attack-on-primes
+target  = +MonsterTheorem.PublicRootWorkCheck:leanArts
+worker  = leaner-e-01
+```
+
+Scheduler publication:
+
+```text
+dd48500c595be938699b7cb004e2891a40c86f9a
+```
+
+The exact five-field request binding was read back after publication.
+
+## 7. Pinned-interface and finite-field review
+
+The high-risk finite-field proof was statically checked against the pinned
+`NativeMathlib433` interfaces, including:
+
+```text
+Polynomial.natDegree_sub_C
+Polynomial.natDegree_pow
+Polynomial.card_le_degree_of_subset_roots
+IsAlgClosed.exists_pow_nat_eq
+Subfield.mem_bot_iff_pow_eq_self
+mem_bot_iff_intCast
+CharP.cast_eq_zero_iff
+add_pow_expChar
+IsPrimitiveRoot.iff_orderOf
+IsPrimitiveRoot.pow_eq_one_iff_dvd
+IsPrimitiveRoot.pow_inj
+Nat.eq_prime_pow_of_dvd_least_prime_pow
+```
+
+No defensible source correction was found. This is static review, not Lean
+elaboration evidence.
+
+Detailed audit:
+
+```text
+attack-on-primes/MONSTER_THEOREM_ORIGINAL_MINIMAL_AUDIT.md
+```
+
+## 8. Native evidence reader
+
+Pinned reader:
+
+```text
+repository = randogelist/test
+path       = monster-evidence/ReadOriginalMonsterTheoremNative.ps1
+revision   = b7efdf031dd2f927105921ba70e2ef730861ea7a
+manifest   = monster-evidence/original-monster-theorem-manifest.json
+```
+
+It performs a single local diagnostics-store read. It does not run Lean or
+Lake, poll GitHub or CI, or start or restart work.
+
+Acceptance requires:
+
+```text
+exact request/source/package/target/slot/runner binding
+FINISHED
+exit code 0
+MonsterTheorem.MONSTER_THEOREM declaration readout
+MonsterTheorem.MONSTER_THEOREM transitive axiom readout
+no sorryAx
+no project research axiom
+no unreviewed axiom
+```
+
+Provisionally reviewed foundational axioms:
+
+```text
+propext
+Classical.choice
+Quot.sound
+```
+
+## 9. Historical and supplementary requests
+
+The earlier request:
 
 ```text
 monster-theorem-workcheck-59847a1e-e01-r1
++MonsterTheoremWorkCheck:leanArts
 ```
 
-Scheduler publication:
+checks a verbose component-level transcript for the same unchanged theorem
+source. It is retained as diagnostic evidence but is not required for the
+minimal public-root work pass.
 
-```text
-2e242709a6f5c2369145f59c0db998a93b6bb3db
-```
+The strict, optimality, straight-line, and aggregate A-Tier packages remain
+supplementary strengthening layers. Their success cannot replace the exact
+public-root request, and their failure does not invalidate a successful exact
+public-root check unless it exposes a dependency defect in the public theorem.
 
-## 6. Conditional receiver request
+The factor-extrema Monster requests are independently scoped and cannot lend
+promotion evidence to this theorem.
 
-The separate generic-spine request is:
+## 10. Promotion gates
 
-```text
-monster-spine-1acff7b1-e01-r1
-```
+`MonsterTheorem.MONSTER_THEOREM` becomes A-Tier only after all of:
 
-It targets:
-
-```text
-+FactorExtremaMonsterSpineWorkCheck:leanArts
-```
-
-Its success would justify the chat signal:
-
-```text
-!!!! conditional formal closure
-```
-
-It would not by itself promote the concrete theorem.
-
-## 7. Promotion gates
-
-The concrete root becomes A-Tier only after all of the following are recorded:
-
-1. exact request/source/target/worker binding;
-2. native E-worker `FINISHED` state;
+1. exact request/source/package/target/slot/runner binding;
+2. native `FINISHED` state;
 3. exit code `0`;
-4. expected declaration and axiom readout;
-5. no `sorryAx`, project research axiom, or target-equivalent premise;
-6. import/dependency audit accepted;
-7. exact passing revision frozen;
-8. separate final-certification record.
+4. public declaration readout;
+5. complete accepted transitive axiom readout;
+6. no `sorryAx`, project research axiom, or target-equivalent premise;
+7. import/dependency audit accepted;
+8. exact passing revision frozen;
+9. separate final-certification authority record.
 
-A native work pass is not final certification, database admission, or binary
-publication.
+Native exit zero alone is a work pass, not final certification, database
+admission, binary publication, or A-Tier promotion.
 
-## 8. Scope boundary
+## 11. Scope boundary
 
-The theorem covers universal positive-degree polynomial conversion and the
-corresponding division-free single-input arithmetic-circuit model. It does not
-claim a lower bound for arbitrary integer algorithms, rational circuits,
-branching algorithms, a single selected seed, or modulus-specific search.
+The theorem covers universal positive-degree polynomial conversion of the full
+source fibre. It does not claim a lower bound for arbitrary integer algorithms,
+rational or division circuits, branching algorithms, one selected input, or
+modulus-specific seed search.
 
-## 9. Machine-readable evidence ledger
-
-The fail-closed record is:
-
-```text
-attack-on-primes/MONSTER_THEOREM_A_TIER_EVIDENCE.json
-```
-
-It freezes:
-
-- the concrete theorem identity and exact source revision;
-- the direct import and dependency spine;
-- Lean `4.33.0` and the local `NativeMathlib433` foundation;
-- the exact worker-1 request binding;
-- the distinction from the generic conditional receiver;
-- all native, axiom, certification, admission, and publication gates.
-
-Until matching native evidence is inserted, `FINISHED`, exit code, diagnostics,
-axiom readout, final certification, database admission, binary publication,
-and A-Tier promotion remain false or `UNKNOWN`. Missing or stale observation
-cannot be interpreted as a pass.
-
-## 10. Strict concrete capstone
-
-The direct theorem family is additionally bundled without new mathematical
-premises in:
+## 12. Current state
 
 ```text
-attack-on-primes/MonsterTheoremStrict.lean
+source prepared:              true
+minimal work check prepared:  true
+Worker-1 request submitted:   true
+exact request readback:       true
+static finite-field audit:    complete
+
+QUEUED:                       UNKNOWN
+RUNNING:                      UNKNOWN
+FINISHED:                     UNKNOWN
+exit code:                    unobserved
+declaration readout:          unobserved
+axiom readout:                unobserved
+native work pass:             false
+final certification:          false
+database admission:           false
+binary publication:           false
+A-Tier promotion:             false
 ```
 
-Prepared source revision:
-
-```text
-1ad37248d4ab4df7043eb3ff32096e05f9d2e592
-```
-
-Root declaration:
-
-```lean
-MonsterTheorem.Strict.MONSTER_THEOREM_STRICT_CAPSTONE
-```
-
-The package contains direct proofs of:
-
-```text
-SeedCardinalityStatement
-PolynomialLowerBoundStatement
-CircuitLowerBoundStatement
-SharpnessStatement
-```
-
-Every field is discharged by `mersenne_seedSet_card`, `MONSTER_THEOREM`,
-`MONSTER_THEOREM_CIRCUIT`, or `MONSTER_THEOREM_SHARP`. The capstone does not
-consume the generic factor-extrema receiver, a project research gate, a free
-assembly map, a selected-seed premise, or a target-equivalent premise.
-
-Its native target is:
-
-```text
-+MonsterTheoremStrictWorkCheck:leanArts
-```
-
-The exact worker-1 request is:
-
-```text
-monster-strict-capstone-1ad37248-e01-r1
-```
-
-Scheduler publication:
-
-```text
-5c7eef7e3ff7ca14bb1725f78d9a0c5ceb506be1
-```
-
-The separate fail-closed ledger is:
-
-```text
-attack-on-primes/MONSTER_THEOREM_STRICT_CAPSTONE_EVIDENCE.json
-```
-
-This strict package is a source-level root assembly. Its submission does not
-establish a native pass, final certification, database admission, publication,
-or A-Tier promotion.
-
-## 11. Exact optimality promotion root
-
-The polynomial lower bound is now paired with an explicit converter attaining
-it in:
-
-```text
-attack-on-primes/MonsterTheoremOptimality.lean
-```
-
-Exact prepared revision:
-
-```text
-29ef76dc607eb462f256c905724661936d181454
-```
-
-The converter object stores exactly:
-
-```text
-- a polynomial over ZMod (mersenne p);
-- positive degree;
-- correctness on the complete depth-(p-2) source fibre.
-```
-
-The canonical converter is the `(p-r)`-fold trace iterate. Its degree is
-exactly `2^(p-r)`, so the polynomial theorem is non-vacuous and sharp:
-
-```lean
-MonsterTheorem.Optimality.MONSTER_THEOREM_POLYNOMIAL_OPTIMALITY
-```
-
-The final source-side promotion root combines exact polynomial optimality with
-the existing exact arithmetic-circuit sharpness theorem:
-
-```lean
-MonsterTheorem.Optimality.MONSTER_THEOREM_PROMOTION_ROOT
-```
-
-This adds no hypothesis beyond those of the concrete theorem. It does not use
-the generic factor-extrema receiver, a project research gate, a free assembly
-map, a selected-seed premise, or a target-equivalent premise.
-
-Native target:
-
-```text
-+MonsterTheoremOptimalityWorkCheck:leanArts
-```
-
-Worker-1 request:
-
-```text
-monster-optimality-29ef76dc-e01-r1
-```
-
-Scheduler publication:
-
-```text
-773ce4f0238fc131a0a7d45f3b455461adad1208
-```
-
-Fail-closed evidence record:
-
-```text
-attack-on-primes/MONSTER_THEOREM_PROMOTION_ROOT_EVIDENCE.json
-```
-
-This is the preferred source-side promotion root because it records both lower
-bounds and matching witnesses. Native success and acceptable axiom readout are
-still unobserved, and no A-Tier promotion follows from source preparation or
-request publication alone.
+Missing, stale, inaccessible, or differently bound evidence remains `UNKNOWN`.
