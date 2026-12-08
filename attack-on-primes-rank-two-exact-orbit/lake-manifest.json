@@ -1,0 +1,18 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AttackOnPrimesRankTwoOrbit",
+      "dir": "../attack-on-primes-rank-two-orbit",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "name": "AttackOnPrimesRankTwoExactOrbit",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}
