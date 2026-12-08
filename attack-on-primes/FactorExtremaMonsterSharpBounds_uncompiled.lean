@@ -38,17 +38,18 @@ theorem toFinset_card_eq_length_iff_nodup
     l.toFinset.card = l.length ↔ l.Nodup := by
   simpa using
     (Multiset.toFinset_card_eq_card_iff_nodup
-      (l : Multiset α))
+      (m := (l : Multiset α)))
 
 /-- The number of distinct permutations reaches the raw factorial count exactly
 when the source list has no repeated entries. -/
 theorem distinctPermutationCount_eq_factorial_iff_nodup
     {α : Type*} [DecidableEq α] (l : List α) :
-    distinctPermutationCount l = Nat.factorial (l.length) ↔ l.Nodup := by
+    l.permutations.toFinset.card = Nat.factorial (l.length) ↔
+      l.Nodup := by
   calc
-    distinctPermutationCount l = Nat.factorial (l.length) ↔
+    l.permutations.toFinset.card = Nat.factorial (l.length) ↔
         l.permutations.toFinset.card = l.permutations.length := by
-      rw [distinctPermutationCount, List.length_permutations]
+      rw [List.length_permutations]
     _ ↔ l.permutations.Nodup :=
       toFinset_card_eq_length_iff_nodup l.permutations
     _ ↔ l.Nodup := List.nodup_permutations_iff
@@ -73,8 +74,7 @@ theorem primeFactorPermutationCount_eq_factorial_iff_squarefree
   calc
     primeFactorPermutationCount n = Nat.factorial (Ω n) ↔
         (Stripping.ascendingFactors n).Nodup := by
-      simpa [primeFactorPermutationCount,
-        distinctPermutationCount] using hcount
+      simpa [primeFactorPermutationCount] using hcount
     _ ↔ Squarefree n := by
       simpa [Stripping.ascendingFactors] using
         (Nat.squarefree_iff_nodup_primeFactorsList hn).symm
