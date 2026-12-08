@@ -3,13 +3,15 @@ import FactorExtremaMonsterConcrete
 /-!
 # Isolated work check for the direct factor-extrema Monster root
 
-This target checks the direct theorem route separately from the generic
-five-gate receiver.  It forces elaboration of the six concrete package fields,
-the named certificate, the direct root, the public root, and the independent
-receiver cross-check.
+This target forces elaboration of the six concrete package fields, the named
+certificate, the direct root, and the public root. It imports no generic Monster
+specification or gate typeclass.
 
-There are no dummy gates in this module.  Native success is a scoped work pass,
-not final certification or A-Tier promotion.
+Receiver compatibility is checked by
+`FactorExtremaMonsterReceiverCompatibilityWorkCheck`.
+
+Native success is a scoped work pass, not final certification or A-Tier
+promotion.
 -/
 
 set_option autoImplicit false
@@ -27,9 +29,6 @@ example {n : ℕ} (hn : 1 < n) : ConcreteMonsterCertificate n :=
 
 example {n : ℕ} (hn : 1 < n) : ConcreteMonsterPackage n :=
   MONSTER_THEOREM hn
-
-example {n : ℕ} (hn : 1 < n) : ConcreteMonsterPackage n :=
-  MONSTER_THEOREM_FROM_CONCRETE_RECEIVER hn
 
 example {n : ℕ} (hn : 1 < n) :
     LeastPrimePeelStatement n ∧ GreatestPrimePeelStatement n := by
@@ -51,8 +50,6 @@ end FactorExtrema
 
 #check @FactorExtrema.Monster.ConcreteMonsterPackage
 #check @FactorExtrema.Monster.ConcreteMonsterCertificate
-#check @FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE_RECEIVER
-#check @FactorExtrema.Monster.MONSTER_THEOREM_FROM_CONCRETE_RECEIVER
 #check @FactorExtrema.Monster.MONSTER_THEOREM_DIRECT
 #check @FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE
 #check @FactorExtrema.Monster.MONSTER_THEOREM
@@ -63,7 +60,6 @@ end FactorExtrema
 #print axioms FactorExtrema.Monster.MULTIPLICATIVE_BV_DESCENT_GATE_PROOF
 #print axioms FactorExtrema.Monster.ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF
 #print axioms FactorExtrema.Monster.EXPLICIT_COLLAPSE_GATE_PROOF
-#print axioms FactorExtrema.Monster.MONSTER_THEOREM_FROM_CONCRETE_RECEIVER
 #print axioms FactorExtrema.Monster.MONSTER_THEOREM_DIRECT
 #print axioms FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE
 #print axioms FactorExtrema.Monster.MONSTER_THEOREM
