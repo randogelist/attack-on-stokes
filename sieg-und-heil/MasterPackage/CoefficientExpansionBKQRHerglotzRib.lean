@@ -34,9 +34,9 @@ def coefficientProfileApprox
     (sector : MasterSector)
     (r : ℕ)
     (z : ℂ) : ℂ :=
-  (∑ m in Finset.range N,
+  (∑ m ∈ Finset.range N,
       plusCoeff z m * (B.plusMoment sector r m : ℂ)) +
-    (∑ m in Finset.range N,
+    (∑ m ∈ Finset.range N,
       minusCoeff z m * (B.minusMoment sector r m : ℂ))
 
 /-- The first `N` BKQR-coordinate terms of the target profile. -/
@@ -46,9 +46,9 @@ def coefficientTargetApprox
     (N : ℕ)
     (sector : MasterSector)
     (z : ℂ) : ℂ :=
-  (∑ m in Finset.range N,
+  (∑ m ∈ Finset.range N,
       plusCoeff z m * (B.plusTarget sector m : ℂ)) +
-    (∑ m in Finset.range N,
+    (∑ m ∈ Finset.range N,
       minusCoeff z m * (B.minusTarget sector m : ℂ))
 
 /--
