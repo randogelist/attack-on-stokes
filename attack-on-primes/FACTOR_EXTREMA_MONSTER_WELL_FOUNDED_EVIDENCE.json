@@ -1,12 +1,13 @@
 {
-  "schema": "factor-extrema-monster-well-founded-evidence-v1",
-  "classification": "WELL_FOUNDED_PUBLIC_ROOT_SUBMITTED_UNVERIFIED",
+  "schema": "factor-extrema-monster-well-founded-evidence-v2",
+  "classification": "WELL_FOUNDED_PUBLIC_ROOT_AND_ISOLATED_CHECK_SUBMITTED_UNVERIFIED",
   "target": {
     "declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
     "repository": "randogelist/attack-on-stokes",
     "source_commit": "6a13f36af3d0f5a18ec4ecf802cf45c807999c07",
     "package": "attack-on-primes",
-    "lake_target": "+FactorExtremaMonsterConcreteWorkCheck:leanArts",
+    "root_lake_target": "+FactorExtremaMonsterConcreteWorkCheck:leanArts",
+    "isolated_lake_target": "+FactorExtremaMonsterWellFoundedWorkCheck:leanArts",
     "worker": "leaner-e-01"
   },
   "source_files": {
@@ -14,7 +15,9 @@
     "well_founded_layer": "attack-on-primes/FactorExtremaMonsterWellFounded.lean",
     "public_root": "attack-on-primes/FactorExtremaMonsterConcrete.lean",
     "well_founded_work_check": "attack-on-primes/FactorExtremaMonsterWellFoundedWorkCheck.lean",
-    "root_work_check": "attack-on-primes/FactorExtremaMonsterConcreteWorkCheck.lean"
+    "root_work_check": "attack-on-primes/FactorExtremaMonsterConcreteWorkCheck.lean",
+    "dependency_audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_WELL_FOUNDED_DEPENDENCY_AUDIT.md",
+    "final_certification_candidate": "attack-on-primes/FACTOR_EXTREMA_MONSTER_WELL_FOUNDED_FINAL_CERTIFICATION_CANDIDATE.json"
   },
   "strict_descent_contract": {
     "residual_alignment": "residuals = map step.current steps ++ [1]",
@@ -42,14 +45,39 @@
     "uses_dummy_gate": false,
     "uses_theorem_equivalent_premise": false
   },
-  "submission": {
-    "scheduler_repository": "randogelist/test",
-    "scheduler_branch": "main",
-    "request_id": "monster-well-founded-6a13f36a-e01-r1",
-    "request_path": "requests/monster-well-founded-6a13f36a-e01-r1.json",
-    "request_publication_commit": "a1a415d50538daa3a353fb72eb567d6d3774f4d8",
-    "exact_binding_readback": true,
-    "state": "SUBMITTED"
+  "pinned_foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "native_package": "NativeMathlib433",
+    "api_signature_audit": {
+      "ArithmeticFunction.cardFactors_mul": "matched",
+      "ArithmeticFunction.cardFactors_apply_prime": "matched",
+      "lt_mul_of_one_lt_left": "matched"
+    },
+    "api_signature_audit_is_elaboration": false
+  },
+  "submissions": {
+    "public_root": {
+      "scheduler_repository": "randogelist/test",
+      "scheduler_branch": "main",
+      "request_id": "monster-well-founded-6a13f36a-e01-r1",
+      "request_path": "requests/monster-well-founded-6a13f36a-e01-r1.json",
+      "request_publication_commit": "a1a415d50538daa3a353fb72eb567d6d3774f4d8",
+      "target": "+FactorExtremaMonsterConcreteWorkCheck:leanArts",
+      "exact_binding_readback": true,
+      "state": "SUBMITTED"
+    },
+    "isolated_strict_descent": {
+      "scheduler_repository": "randogelist/test",
+      "scheduler_branch": "main",
+      "request_id": "monster-well-founded-isolated-6a13f36a-e01-r1",
+      "request_path": "requests/monster-well-founded-isolated-6a13f36a-e01-r1.json",
+      "request_publication_commit": "30406c6d7d31f24e88396a3d925b8da20e1abb7f",
+      "target": "+FactorExtremaMonsterWellFoundedWorkCheck:leanArts",
+      "exact_binding_readback": true,
+      "state": "SUBMITTED",
+      "role": "diagnostic localization; does not replace public-root work check"
+    }
   },
   "static_source_audit": {
     "exact_source_readback": true,
@@ -63,23 +91,38 @@
     "static_inspection_is_native_verification": false
   },
   "native_evidence": {
-    "queued": "UNKNOWN",
-    "running": "UNKNOWN",
-    "finished": "UNKNOWN",
-    "exit_code": null,
-    "run_id": null,
-    "run_attempt": null,
-    "diagnostics_receipt": null,
-    "declaration_readout": null,
-    "axiom_readout": null,
-    "matching_exact_binding_observed": false
+    "public_root": {
+      "queued": "UNKNOWN",
+      "running": "UNKNOWN",
+      "finished": "UNKNOWN",
+      "exit_code": null,
+      "run_id": null,
+      "run_attempt": null,
+      "diagnostics_receipt": null,
+      "declaration_readout": null,
+      "axiom_readout": null,
+      "matching_exact_binding_observed": false
+    },
+    "isolated_strict_descent": {
+      "queued": "UNKNOWN",
+      "running": "UNKNOWN",
+      "finished": "UNKNOWN",
+      "exit_code": null,
+      "run_id": null,
+      "run_attempt": null,
+      "diagnostics_receipt": null,
+      "declaration_readout": null,
+      "axiom_readout": null,
+      "matching_exact_binding_observed": false
+    }
   },
   "promotion_gates": {
-    "native_finished_exit_zero": false,
+    "native_public_root_finished_exit_zero": false,
     "expected_declaration_readout": false,
     "expected_axiom_readout": false,
     "no_sorryAx": false,
     "no_project_research_axiom": false,
+    "semantic_audit_accepted": false,
     "dependency_audit_accepted": false,
     "exact_passing_revision_frozen": false,
     "final_certification": false,
@@ -90,6 +133,7 @@
   "evidence_boundary": {
     "prepared_code_is_verified_proof": false,
     "native_exit_zero_is_final_certification": false,
+    "isolated_exit_zero_is_public_root_pass": false,
     "unknown_evidence_is_pass": false,
     "provider_pin_changed": false
   }
