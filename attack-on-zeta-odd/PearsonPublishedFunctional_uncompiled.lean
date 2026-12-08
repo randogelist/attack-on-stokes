@@ -306,13 +306,6 @@ theorem pearsonFunctional_integerized_eq_commonDenominator
                         ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ))) := by
           ring
 
-/-- The Hankel matrix associated with the actual Pearson functional. -/
-noncomputable def pearsonHankel
-    (D : PublishedPearsonParameters) (w : D.PsiB → ℤ) (m : ℕ) :
-    Matrix (Fin m) (Fin m) ℝ :=
-  fun i j =>
-    pearsonFunctional D w (Polynomial.X ^ (i.val + j.val))
-
 /-- Hankel matrix associated with rational elimination weights. -/
 noncomputable def pearsonHankelRat
     (D : PublishedPearsonParameters) (v : D.PsiB → ℚ) (m : ℕ) :
