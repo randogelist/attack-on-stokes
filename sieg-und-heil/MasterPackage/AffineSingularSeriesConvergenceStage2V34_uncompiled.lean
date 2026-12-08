@@ -1,5 +1,6 @@
-import MasterPackage.AffineSingularSeriesLocalArithmeticV34_uncompiled
+import MasterPackage.AffineRootCountLocalArithmeticV34_uncompiled
 import MasterPackage.AffineCorrelationSectorGPRib
+import MasterPackage.AffineSingularSeriesPositivityV33
 
 set_option autoImplicit false
 noncomputable section
@@ -15,18 +16,23 @@ open AffineCorrelationSectorGPRib
 open AffinePrimePowerNativeBoundV32
 open AffinePrimePowerStrippingV31
 open AffineSingularSeriesPositivityV33
-open AffineSingularSeriesLocalArithmeticV34
+open AffinePrimitiveLocalArithmeticV34
+open AffineLargePrimeRootArithmeticV34
+open AffineRootCountLocalArithmeticV34
 open AffineTailTwinReductionV30
 
 /-!
 # V34 singular-series convergence stage — UNCOMPILED
 
-This second staged module begins only after the finite local-root theorem.  It
-proves the summable inverse-square defect, genuine multipliability and positivity
-of every eligible affine singular series, and then reconstructs the former
-affine-series provider.
+This second staged module begins only after the dependency-isolated finite
+local-root theorem.  It proves the summable inverse-square defect, genuine
+multipliability and positivity of every eligible affine singular series, and
+then reconstructs the former affine-series provider.
 
-The file remains `_uncompiled`; no native evidence is attached.
+V32/V33 are imported here only for the already-separated contamination and
+lower-defect lemmas.  The primitive/root/cardinality stages themselves no
+longer depend on them.  The file remains `_uncompiled`; no native evidence is
+attached.
 -/
 
 /-- Bernoulli lower bound for the denominator. -/
@@ -48,7 +54,7 @@ theorem one_sub_pow_ge_linear
 theorem singularFactor_le_one_of_large_prime
     (S : FiniteAffineSystem) (hEligible : S.Eligible)
     (p : ℕ) (hp : p.Prime)
-    (hLarge : affineEnvelopeCoefficient S ^ 2 < p) :
+    (hLarge : affineEnvelopeCoefficientV34 S ^ 2 < p) :
     S.singularFactor p ≤ 1 := by
   unfold FiniteAffineSystem.singularFactor
   rw [if_pos hp,
@@ -68,7 +74,7 @@ theorem singularFactor_le_one_of_large_prime
 /-- Absolute local-factor deviation is bounded by an inverse-square tail. -/
 theorem singularFactor_abs_defect_of_large
     (S : FiniteAffineSystem) (hEligible : S.Eligible)
-    (p : ℕ) (hLarge : affineEnvelopeCoefficient S ^ 2 < p) :
+    (p : ℕ) (hLarge : affineEnvelopeCoefficientV34 S ^ 2 < p) :
     |S.singularFactor p - 1| ≤
       ((S.forms.card : ℝ) ^ 2 * (2 : ℝ) ^ S.forms.card) /
         (p : ℝ) ^ 2 := by
@@ -85,7 +91,7 @@ theorem singularFactor_abs_defect_of_large
 theorem ELIGIBLE_SINGULAR_FACTOR_ABS_SUMMABLE
     (S : FiniteAffineSystem) (hEligible : S.Eligible) :
     Summable (fun p : ℕ => |S.singularFactor p - 1|) := by
-  let N := affineEnvelopeCoefficient S ^ 2 + 1
+  let N := affineEnvelopeCoefficientV34 S ^ 2 + 1
   let D : ℝ := (S.forms.card : ℝ) ^ 2 * (2 : ℝ) ^ S.forms.card
   have hmajor : Summable (fun p : ℕ => D / (p : ℝ) ^ 2) := by
     have h : Summable (fun p : ℕ => ((p : ℝ) ^ 2)⁻¹) :=
@@ -94,7 +100,7 @@ theorem ELIGIBLE_SINGULAR_FACTOR_ABS_SUMMABLE
   apply (_root_.summable_nat_add_iff N).1
   exact ((_root_.summable_nat_add_iff N).2 hmajor).of_nonneg_of_le
     (fun _ => abs_nonneg _) (fun p => by
-      have hN : affineEnvelopeCoefficient S ^ 2 < p + N := by
+      have hN : affineEnvelopeCoefficientV34 S ^ 2 < p + N := by
         dsimp [N]
         omega
       exact singularFactor_abs_defect_of_large S hEligible (p + N) hN)
