@@ -92,10 +92,10 @@
       "state": "IN_PROGRESS_AT_SINGLE_OBSERVATION"
     },
     "current_source_frontier": {
-      "source_commit": "7b1a839d0ae36d89ec78847dc1eb5e8616a9f6e5",
+      "source_commit": "b5b0c0b029cd0056aff57b901690be088b135cd4",
       "target": "+MasterPackage.CurrentTopDownAuditV30:leanArts",
       "native_work_check": "NOT_SUBMITTED",
-      "note": "affine-tail absorbs the twin GP coordinate; source only"
+      "note": "affine-tail absorbs the twin GP coordinate; modular proof stabilized; source only"
     },
     "final_certification": "NONE",
     "database_admission": "NONE",
