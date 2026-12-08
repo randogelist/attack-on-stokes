@@ -1,0 +1,15 @@
+{
+  "schema": "zeta7-static-contraction-operator-record-v1",
+  "classification": "OPERATOR_REPORTED_STATIC_SOURCE_READBACK",
+  "source_commit": "827dfc073c84ea9047cb899404cf7d2ecd328045",
+  "baseline_commit": "e412c6d251633853ac174d0298fa29f322cd3af6",
+  "baseline_modules": 3709,
+  "candidate_modules": 3221,
+  "removed_modules": 488,
+  "reduction_percent": 13.16,
+  "reported_marker": "STATIC_TACTIC_CONTRACTION_COMPLETE; LEAN_NOT_RUN; NO_PROOF_EVIDENCE",
+  "source_readback": "CONTRACTED_SOURCE_AND_GRAPH_READBACK_OK",
+  "lean_run": false,
+  "strict_native_completion": false,
+  "notes": "Operator pasted terminal readback on 2026-12-08; no independent compiler or certification claim."
+}

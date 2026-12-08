@@ -81,6 +81,42 @@
     "Mathlib.Tactic.NormNum": [
       "N01",
       "N03"
+    ],
+    "Mathlib.Analysis.PSeries": [
+      "N02",
+      "N06"
+    ],
+    "Mathlib.Data.Nat.Factorization.Basic": [
+      "N01"
+    ],
+    "Mathlib.Data.Nat.Choose.Basic": [
+      "N01",
+      "N05"
+    ],
+    "Mathlib.Data.Nat.Prime.Basic": [
+      "N01"
+    ],
+    "Mathlib.Tactic.Ring": [
+      "N01",
+      "N03"
+    ],
+    "Mathlib.Tactic.Ext": [
+      "N01",
+      "N07"
+    ],
+    "Mathlib.Tactic.ByContra": [
+      "N07"
+    ],
+    "Mathlib.Tactic.Positivity": [
+      "N03"
+    ],
+    "Mathlib.Data.Int.Cast.Field": [
+      "N01",
+      "N02"
+    ],
+    "Mathlib.Algebra.BigOperators.Ring.Finset": [
+      "N01",
+      "N04"
     ]
   },
   "donors": [

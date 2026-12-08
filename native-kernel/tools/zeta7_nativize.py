@@ -22,6 +22,17 @@ FOUND = PKG + "/native-foundation"
 VENDOR = "LeanCutout/NativeMathlib/MMSMFoundation"
 PINS = "LeanCutout/NativeMathlib/Mathlib433/SOURCE_PINS.json"
 ROOTS = ["SelfContainedZeta7", "Zeta7Spine"]
+SERIES_ROOT = "Zeta7Spine.SeriesIsolation.Closure_uncompiled"
+STANDARD_ROOT = "Zeta7Spine.SeriesIsolation.StandardAdapter_uncompiled"
+IDENTIFICATION_ROOT = "Zeta7Spine.SeriesIsolation.Identification_uncompiled"
+PROFILES = {
+    "original": (ROOTS, "+SelfContainedZeta7:leanArts"),
+    "series": ([SERIES_ROOT], "+" + SERIES_ROOT + ":leanArts"),
+    "identification": ([IDENTIFICATION_ROOT], "+" + IDENTIFICATION_ROOT + ":leanArts"),
+    "standard-adapter": ([STANDARD_ROOT], "+" + STANDARD_ROOT + ":leanArts"),
+}
+TACTIC_RECIPE = "native-kernel/zeta7-replacements-tactic-narrow_uncompiled.json"
+ZETA_IMPORT = "Mathlib.NumberTheory.LSeries.RiemannZeta"
 PROTECTED = {"SelfContainedZeta7", "SelfContainedZeta7.StrongConditionalClosure", "Zeta7Spine"}
 
 
@@ -100,8 +111,9 @@ def overlay(repo, src, stack, recipe):
     return Overlay(src, patches), records
 
 
-def plan(src, cfg, project, foundation, records, pins):
-    pending = deque(ROOTS)
+def plan(src, cfg, project, foundation, records, pins, profile="original"):
+    roots, target = PROFILES[profile]
+    pending = deque(roots)
     graph, paths, external, core = {}, {}, defaultdict(set), set()
     while pending:
         module = pending.popleft()
@@ -150,7 +162,7 @@ def plan(src, cfg, project, foundation, records, pins):
     work.sort(key=lambda r: (-r["downstream_modules"], r["module"]))
     return {"schema": "zeta7-native-plan-v1", "classification": "STATIC_ONLY_UNCOMPILED",
             "source_commit": src.revision, "toolchain": cfg["toolchain"], "foundation_pins": pins["revisions"],
-            "roots": ROOTS, "target": "+SelfContainedZeta7:leanArts",
+            "roots": roots, "target": target, "profile": profile,
             "project_modules": len(graph), "core_frontier": sorted(core),
             "direct_external_names": len(external), "direct_external_sites": sum(map(len, external.values())),
             "mathlib_names": sum(m == "Mathlib" or m.startswith("Mathlib.") for m in external),
@@ -159,8 +171,10 @@ def plan(src, cfg, project, foundation, records, pins):
             "unmapped_imports": sorted(set(external) - set(cfg["import_stages"])),
             "module_order": order, "module_imports": graph,
             "transitive_external_blockers": {m: sorted(v) for m, v in blockers.items()},
-            "root_external_blockers": {m: sorted(blockers[m]) for m in ROOTS},
+            "root_external_blockers": {m: sorted(blockers[m]) for m in roots},
             "replacement_worklist": work, "donors": donors, "staged_replacements": records,
+            "reachable_staged_replacements": [r["module"] for r in records if r["module"] in graph],
+            "unreachable_staged_replacements": [r["module"] for r in records if r["module"] not in graph],
             "strict_native_completion": False}
 
 
@@ -175,6 +189,35 @@ def dump_new(root, path, value):
     write_new(root, path, (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode())
 
 
+def selected_lakefile(config, graph, profile):
+    """For isolated roots, expose exactly the retained project modules as libraries.
+
+    Keep the package name/options and dependency lock. Do not generate a
+    phantom original root or default-build missing original source.
+    """
+    if profile == "original":
+        return config
+    expected = 'defaultTargets = ["SelfContainedZeta7"]'
+    if config.count(expected) != 1:
+        raise ValueError("unexpected original default target configuration")
+    if config.count("[[lean_lib]]") != 2:
+        raise ValueError("unexpected original project library declarations")
+    before, _, _ = config.partition("[[lean_lib]]")
+    grouped = defaultdict(list)
+    for module, row in graph.items():
+        if row["package"] == "project":
+            grouped[module.split(".")[0]].append(module)
+    if "Zeta7Spine" not in grouped or set(grouped) - {"Zeta7Spine", "SelfContainedZeta7", "Zeta7Native"}:
+        raise ValueError("unexpected selected project libraries")
+    # JSON string/array syntax here is also valid TOML basic string syntax.
+    before = before.replace(expected, 'defaultTargets = ["Zeta7Spine"]', 1)
+    for name, modules in sorted(grouped.items()):
+        before += "\n[[lean_lib]]\nname = " + json.dumps(name) + "\n"
+        before += "roots = " + json.dumps(sorted(modules)) + "\n"
+        before += "globs = " + json.dumps(sorted(modules)) + "\n"
+    return before
+
+
 def bundle(src, project, foundation, report, out, c_scanner):
     out = out.absolute()
     if out.exists() or out.is_symlink() or not out.parent.is_dir():
@@ -183,10 +226,18 @@ def bundle(src, project, foundation, report, out, c_scanner):
         flat, stage = Path(temp) / "flat", Path(temp) / "stage"
         flat.mkdir()
         stage.mkdir()
-        closure = copy_closure(project, [foundation], ROOTS, flat, c_scanner=c_scanner)
-        if closure["blocked_roots"] or closure["ready_roots"] != ROOTS:
+        roots = report["roots"]
+        closure = copy_closure(project, [foundation], roots, flat, c_scanner=c_scanner)
+        if closure["blocked_roots"] or closure["ready_roots"] != roots:
             raise ValueError("selected roots are blocked")
         graph = closure["modules"]
+        profile = report["profile"]
+        if profile == "series" and ZETA_IMPORT in graph:
+            raise ValueError("series-only root still reaches RiemannZeta; isolation blocked")
+        if profile in {"identification", "standard-adapter"} and ZETA_IMPORT not in graph:
+            raise ValueError("standard identification dependency is missing")
+        closure["profile"] = profile
+        closure["target"] = report["target"]
         uses_kernel = any(m == "Zeta7Native" or m.startswith("Zeta7Native.") for m in graph)
         uses_foundation = any(r["package"] == "foundation" for r in graph.values())
 
@@ -213,8 +264,9 @@ def bundle(src, project, foundation, report, out, c_scanner):
                 raise ValueError("exact dependency removal guard failed")
             config = config.replace(stanza, "", 1)
             lock["packages"] = []
-        if uses_kernel:
+        if uses_kernel and profile == "original":
             config += '\n[[lean_lib]]\nname = "Zeta7Native"\n'
+        config = selected_lakefile(config, graph, profile)
         tomllib.loads(config)
         write_new(stage, "lakefile.toml", config.encode())
         dump_new(stage, "lake-manifest.json", lock)
@@ -236,6 +288,9 @@ def bundle(src, project, foundation, report, out, c_scanner):
                          "STRONG_CONDITIONAL_CLOSURE.md", "NATIVE_MIGRATION_AUDIT_uncompiled.md",
                          "NATIVE_IMPORT_REGISTER_uncompiled.json", "RE_ZETA7_KUMMER_SPECTRAL_CLOSURE_B-Tier.txt"):
             write_new(stage, "metadata/original/" + filename, src.read(PKG + "/" + filename))
+        if profile != "original":
+            write_new(stage, "metadata/SERIES_ISOLATION_uncompiled.md", src.read(PKG + "/SERIES_ISOLATION_uncompiled.md"))
+            write_new(stage, "metadata/zeta7-series-graph_uncompiled.json", src.read("native-kernel/zeta7-series-graph_uncompiled.json"))
         write_new(stage, "metadata/SOURCE_PINS.json", src.read(PINS))
         for filename in ("LICENSE", "LICENSE.md", "LICENSE.txt", "NOTICE", "NOTICE.txt"):
             if src.contains(PKG + "/" + filename):
@@ -258,6 +313,8 @@ def main():
     parser.add_argument("--repo", type=Path, default=REPO)
     parser.add_argument("--ref", default="HEAD")
     parser.add_argument("--recipe", help="tracked reviewed replacement JSON")
+    parser.add_argument("--profile", choices=sorted(PROFILES), default="original",
+                        help="select original, series-only, identification or full compatibility root")
     parser.add_argument("--out", type=Path, help="fresh source bundle directory; otherwise print plan")
     parser.add_argument("--require-core-only", action="store_true")
     parser.add_argument("--c-scanner", type=Path, help="optional precompiled ci/lean_import_header.c scanner")
@@ -267,11 +324,14 @@ def main():
         src = GitSources(args.repo, args.ref, stack)
         cfg = read_json(src, "native-kernel/zeta7-nativization.json")
         pins = preflight(src, cfg)
-        view, records = overlay(args.repo, src, stack, args.recipe)
+        recipe = args.recipe
+        if recipe is None and args.profile != "original":
+            recipe = TACTIC_RECIPE
+        view, records = overlay(args.repo, src, stack, recipe)
         project = source_package("project", view, PKG, PKG + "/lakefile.toml")
         project.libraries.append(("native-kernel", ["Zeta7Native"], ["Zeta7Native"]))
         foundation = source_package("foundation", view, FOUND, FOUND + "/lakefile.toml")
-        report = plan(src, cfg, project, foundation, records, pins)
+        report = plan(src, cfg, project, foundation, records, pins, args.profile)
         if args.discover_donors:
             from zeta7_donor_index import discover
             report["declaration_donor_index"] = discover(src, project, report, cfg["donor_roots"])

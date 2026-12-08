@@ -101,3 +101,26 @@ or an equivalence proof. Private declarations and unresolved/missing source
 are not silently admitted. Run the independent static regression using
 `python -B native-kernel/tools/test_zeta7_donor_index.py` from the repository.
 The full production index and new Lean sources remain uncompiled.
+
+## Isolated target profiles
+
+The planner now accepts `--profile original|series|identification|standard-adapter`.
+The original remains the default. The other three use the reviewed tactic
+narrowing recipe by default, select one exact root, and generate project library
+roots/globs only for the reachable project modules. The original source wrapper
+and original package configuration are not modified. The series bundle fails
+closed if its collected graph still reaches Mathlib.NumberTheory.LSeries.RiemannZeta;
+identification and standard-adapter bundles require that dependency.
+
+Example from a full checkout, source-only:
+
+```powershell
+python -B ".\native-kernel\tools\zeta7_nativize.py" --ref HEAD --profile series --discover-donors --out "E:\z7n\series-candidate"
+````
+
+The named module targets are recorded in the source closure and plan JSON.
+Unreachable staged replacements are recorded separately. The series profile
+cannot substitute for the original-interface adapter's work check. Its reduced
+source graph is not proof of equivalence or Mathlib independence. No compiler
+execution is performed by these profiles. The generated Lake layout is
+statically checked, not yet validated by Lean/Lake.
