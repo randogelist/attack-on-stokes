@@ -83,7 +83,18 @@ for every fixed prime, independently of the choice of positive coefficient subsp
 
 The FRONTDOOR deformation of \(\delta_1\) leaves it equal to \(\delta_1\), hence every resulting response is \(1/(z-1)\). Thus the present unscaled spectral normalization cannot support WX05 or the algebraic-independence target. Mere absence of mass at zero does not prevent this collapse.
 
-**Required repair:** preserve the prime-local arithmetic construction but investigate a nontrivial spectral normalization or a different prime-sensitive measure readout before asserting WX05. No replacement normalization or additional axiom is selected here. The exact frozen target remains unchanged; the existing realization route is obstructed.
+**Required repair:** preserve the prime-local arithmetic construction but investigate a nontrivial spectral normalization or a different prime-sensitive measure readout before asserting WX05. The exact frozen target remains unchanged; the original realization route is obstructed.
+
+## Prepared conditional spectral interface
+
+The prepared Lean interface retains the same Beukers pencil but exposes a positive scale \(a_{p,K}\) as open construction data. For generalized eigenvalues \(\lambda_{p,K,i}=\beta_{p,K,i}^{-1}>0\), its compactified nodes are
+\[
+t_{p,K,i}=\frac{1}{1+a_{p,K}\lambda_{p,K,i}}
+=\frac{\beta_{p,K,i}}{\beta_{p,K,i}+a_{p,K}}.
+\]
+The case \(a_{p,K}=1\) is the original obstructed normalization. The existence of a scale and subsequence producing a prime-sensitive family satisfying WX05 is not established.
+
+[Input_uncompiled.lean](Input_uncompiled.lean) ties the nodes to the exact characteristic polynomial of the restricted pencil and takes the scale, weak limit, and deformation regularity as explicit hypotheses. This is a conditional interface, not a proof of its satisfiability.
 
 ## Evidence boundary
 
