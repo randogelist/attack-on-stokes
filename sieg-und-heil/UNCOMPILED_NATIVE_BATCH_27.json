@@ -1,0 +1,214 @@
+{
+  "schema": "sieg-uncompiled-native-batch-v27",
+  "branch": "main",
+  "frozen_inventory_source_commit": "22b94f72fe80ea7141eb18b61f1191766f0fdc1e",
+  "masterpackage_scope": "sieg-und-heil/MasterPackage/*_uncompiled.lean",
+  "exact_frozen_masterpackage_count": 354,
+  "masterpackage_count_derivation": {
+    "base_commit": "9183abb511ddf8ecd6dd1b49ae2c272baf8a8d18",
+    "base_count": 354,
+    "comparison_to_8fda38f257ccc74b68ce135d280abbbf8c51f5d1": {
+      "added_in_scope": [],
+      "removed_in_scope": [],
+      "modified_in_scope": []
+    },
+    "comparison_8fda38f257ccc74b68ce135d280abbbf8c51f5d1_to_frozen": {
+      "added_in_scope": [],
+      "removed_in_scope": [],
+      "modified_in_scope": [],
+      "out_of_scope_modified": [
+        "attack-on-zeta-odd/OddZetaIrrationalitySpine_uncompiled.lean",
+        "attack-on-zeta-odd/OddZetaResearchInputs_uncompiled.lean"
+      ]
+    },
+    "formula": "354 + 0 - 0 = 354"
+  },
+  "workflow_contract": {
+    "provider_repository": "randogelist/workflows-paradise",
+    "provider_commit": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false,
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "authorized_workers": [
+      "leaner-e-01",
+      "leaner-e-02"
+    ],
+    "assistant_local_lean_lake_kernel": false,
+    "github_hosted_lean": false,
+    "netcup_lean": false,
+    "fallback": null,
+    "polling": false
+  },
+  "v34_stage1c": {
+    "upper": {
+      "request_id": "sieg-v34-stage1c-upper-782051b3-e01-r1",
+      "worker": "leaner-e-01",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    "lower": {
+      "request_id": "sieg-v34-stage1c-lower-261a98a3-e01-r1",
+      "worker": "leaner-e-01",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    "equality": {
+      "generation": "master-v34-stage1c-equality-r1",
+      "request_id": "sieg-v34-stage1c-equality-5c0edb20-e01-r1",
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled:leanArts",
+      "scheduler_state": "ACTIVE_GENERATION",
+      "matching_release_marker": "ABSENT_AT_SINGLE_READ",
+      "compiler_state": "UNKNOWN"
+    }
+  },
+  "monster": {
+    "sharp_bounds": {
+      "request_id": "uncompiled-monster-sharp-bounds-898309ee-e02-r7-20261208",
+      "source_commit": "898309eeb836a393c72b770c10964712a78f60a3",
+      "worker": "leaner-e-02",
+      "target": "+FactorExtremaMonsterSharpBoundsWorkCheck_uncompiled:leanArts",
+      "workflow_run": 47996723887,
+      "job": 147241863941,
+      "state": "FINISHED",
+      "exit_code": 0,
+      "axiom_readout": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    "sharp_extrema_v2": {
+      "request_id": "uncompiled-monster-sharp-extrema-v2-2cac58f9-e02-r1-20261208",
+      "source_commit": "2cac58f95826844c6ffaf707c8966df36b383a88",
+      "worker": "leaner-e-02",
+      "target": "+FactorExtremaMonsterSharpExtremaV2WorkCheck_uncompiled:leanArts",
+      "scheduler_commit": "54d348757d02710a11f9ea73bb12c672b053376f",
+      "workflow_run": 47997244212,
+      "one_shot_state": "QUEUED",
+      "terminal_result": "UNKNOWN"
+    },
+    "downstream_guard": "Do not submit PrimeIntersection before a matching terminal native work pass for SharpExtremaV2."
+  },
+  "odd_zeta_root_inventory": {
+    "directory": "attack-on-zeta-odd",
+    "exact_root_uncompiled_lean_count": 5,
+    "files": [
+      "OddZetaSOLOBOLOAX_uncompiled.lean",
+      "PearsonWindowArithmetic_uncompiled.lean",
+      "OddZetaIrrationalitySpine_uncompiled.lean",
+      "PearsonPublishedFunctional_uncompiled.lean",
+      "OddZetaResearchInputs_uncompiled.lean"
+    ],
+    "all_registered_as_opt_in_lake_libraries": true
+  },
+  "odd_zeta": {
+    "solobolo_root": {
+      "request_id": "uncompiled-odd-zeta-soloboloax-41593a93-e02-r2-20261208",
+      "source_commit": "41593a93439b3459ba7ec968a651352703d8df6a",
+      "worker": "leaner-e-02",
+      "target": "+OddZetaSOLOBOLOAX_uncompiled:leanArts",
+      "workflow_run": 47996132447,
+      "job": 147239886601,
+      "state": "FINISHED",
+      "exit_code": 0,
+      "build_jobs": 3127,
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    "pearson_window_arithmetic": {
+      "r1": {
+        "request_id": "uncompiled-pearson-window-arithmetic-898309ee-e02-r1-20261208",
+        "source_commit": "898309eeb836a393c72b770c10964712a78f60a3",
+        "worker": "leaner-e-02",
+        "workflow_run": 47996771527,
+        "job": 147242012080,
+        "state": "FINISHED",
+        "exit_code": 1,
+        "classification": "TARGET_LOCAL_LEAN_FAILURE"
+      },
+      "repair": {
+        "commit": "8fe720fba77d718640bbfe2302ad61fa03b33fc2",
+        "source_blob": "ef5af9c3db2a6b352334665c1aca1d8565e0615c",
+        "classification": "PREPARED_CODE_NOT_VERIFIED"
+      },
+      "r2": {
+        "request_id": "uncompiled-pearson-window-arithmetic-8fe720fb-e02-r2-20261208",
+        "source_commit": "8fe720fba77d718640bbfe2302ad61fa03b33fc2",
+        "worker": "leaner-e-02",
+        "target": "+PearsonWindowArithmetic_uncompiled:leanArts",
+        "scheduler_commit": "996ae6b9bbe7cf93dea693b17b8187670c341b2b",
+        "workflow_run": 47997850597,
+        "one_shot_state": "QUEUED",
+        "terminal_result": "UNKNOWN"
+      }
+    },
+    "pearson_published_functional": {
+      "r1": {
+        "request_id": "uncompiled-pearson-published-functional-898309ee-e02-r1-20261208",
+        "source_commit": "898309eeb836a393c72b770c10964712a78f60a3",
+        "worker": "leaner-e-02",
+        "workflow_run": 47996783554,
+        "job": 147242058842,
+        "state": "FINISHED",
+        "exit_code": 1,
+        "classification": "TARGET_LOCAL_LEAN_FAILURE"
+      },
+      "repair": {
+        "commit": "9183abb511ddf8ecd6dd1b49ae2c272baf8a8d18",
+        "source_blob": "11f955ef905022ab914ec51c5638e67f9a5d1e30",
+        "classification": "PREPARED_CODE_NOT_VERIFIED"
+      },
+      "r2": {
+        "request_id": "uncompiled-pearson-published-functional-9183abb5-e02-r2-20261208",
+        "source_commit": "9183abb511ddf8ecd6dd1b49ae2c272baf8a8d18",
+        "worker": "leaner-e-02",
+        "target": "+PearsonPublishedFunctional_uncompiled:leanArts",
+        "scheduler_commit": "3a61f14b41feb501d2d481be5aa274f824e2163d",
+        "workflow_run": 47998036949,
+        "one_shot_state": "QUEUED",
+        "terminal_result": "UNKNOWN"
+      }
+    },
+    "irrationality_spine": {
+      "file": "attack-on-zeta-odd/OddZetaIrrationalitySpine_uncompiled.lean",
+      "repair_commit": "7a7510904cb4db4268fb0f13af0bab48f4cecd32",
+      "source_blob": "ee642eeb67efd459b4e2271d14ce3ea784d970fe",
+      "changes": [
+        "Replace false PearsonWindowProvider theorem projections with direct exists_irrational_coordinate applications."
+      ],
+      "classification": "PREPARED_CODE_NOT_VERIFIED",
+      "submission": "HELD_UNTIL_PEARSON_WINDOW_R2_NATIVE_WORK_PASS"
+    },
+    "research_inputs": {
+      "file": "attack-on-zeta-odd/OddZetaResearchInputs_uncompiled.lean",
+      "repair_commit": "22b94f72fe80ea7141eb18b61f1191766f0fdc1e",
+      "source_blob": "ce97734bedb27a8f995215a426ae4fc4f3501a0d",
+      "changes": [
+        "Replace false PublishedPearsonParameters projections with direct AdmissibleHankelSize, pearsonDeterminant, NAdmissible, Rn and symmetrizedPolynomialValue calls.",
+        "Replace false D.irrational_count_lower_bound projection with a direct irrational_count_lower_bound D application."
+      ],
+      "classification": "PREPARED_CODE_NOT_VERIFIED",
+      "submission": "HELD_UNTIL_PUBLISHED_PEARSON_R2_NATIVE_WORK_PASS"
+    }
+  },
+  "worker_allocation": {
+    "leaner-e-01": "V34 Stage 1C equality active generation; terminal result unknown",
+    "leaner-e-02": "Monster SharpExtremaV2 queued; repaired Pearson window r2 queued; repaired published Pearson r2 queued"
+  },
+  "evidence_boundary": {
+    "frozen_count_is_moving_branch_count": false,
+    "filename_presence_is_compilation_evidence": false,
+    "source_repair_is_native_work_pass": false,
+    "submitted_is_queued_or_running": false,
+    "queued_is_running": false,
+    "running_observation_is_terminal_result": false,
+    "native_exit_zero_is_final_certification": false,
+    "native_work_pass_is_database_admission": false,
+    "native_work_pass_is_published_binary": false,
+    "a_tier_promotion": false,
+    "missing_or_stale_observation": "UNKNOWN"
+  }
+}
