@@ -1,0 +1,142 @@
+{
+  "schema": "attack-on-stokes-extended-identity-roots-v7",
+  "version": "7.0.0",
+  "branch": "main",
+  "classification": "STATIC_SOURCE_INDEX_DELTA",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "evidence": {
+    "source_index_only": true,
+    "assistant_local_lean_run": false,
+    "kernel_audit_run": false,
+    "worker_assigned_by_this_index": false,
+    "compile_request_created_by_this_index": false,
+    "final_certification": false,
+    "database_admission": false,
+    "theorem_binary_publication": false
+  },
+  "status_classes": {
+    "EXACT_THEOREM": "Actual Lean theorem at the named source, subject to its source-bound historical evidence.",
+    "CONDITIONAL_RECEIVER": "Theorem assembling the conclusion from explicit unconstructed analytical ports or endpoint structures.",
+    "B_TIER_ANALYTICAL_THEOREM": "Complete on-paper derivation recorded as B-Tier, without current complete Lean formal closure.",
+    "FROZEN_TARGET": "Proposition defining the desired mathematical root, not an established theorem.",
+    "HISTORICAL_WORK_PASS_COMPONENT": "Exact submodule with source-bound historical native evidence; does not promote downstream physical closure.",
+    "EXACT_B_TIER_CLASS_GEOMETRY": "Explicit examples or inequalities proving class relations at the mathematical level."
+  },
+  "roots": [
+    {
+      "id": "ID-NSE-ZERO-DATUM",
+      "declaration": "CInfSmall.ZeroMilestone.ZERO_DATUM_GLOBAL_REGULARITY",
+      "kind": "theorem",
+      "class": "EXACT_THEOREM",
+      "source": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_433_v0_2_1_ZERO_FIX1/CInfSmall/ZeroUniqueness.lean",
+      "statement": "For every positive viscosity, the zero datum has the selected actual global smooth conclusion and unrestricted Leray-Hopf uniqueness.",
+      "inputs": [
+        "0 < nu"
+      ],
+      "limitation": "This is a singleton calibration and does not establish a nonzero critical-small class."
+    },
+    {
+      "id": "ID-NSE-CRITICAL-SMALL-RECEIVER",
+      "declaration": "CInfSmall.C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY_OF_ENDPOINTS",
+      "kind": "theorem",
+      "class": "CONDITIONAL_RECEIVER",
+      "source": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_433_v0_2_1_ZERO_FIX1/C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY.lean",
+      "statement": "An AnalyticEndpoints package plus the strict smooth homogeneous H^(1/2) smallness condition yields one global smooth unforced NSE solution with strong traces and unrestricted weak-strong uniqueness.",
+      "inputs": [
+        "AnalyticEndpoints C3 C6",
+        "0 < nu",
+        "SmallDatum nu C3 u0"
+      ],
+      "limitation": "The full AnalyticEndpoints inhabitant is not constructed in this package."
+    },
+    {
+      "id": "ID-NSE-CRITICAL-SMALL-BTIER",
+      "declaration": "C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY",
+      "kind": "mathematical theorem register",
+      "class": "B_TIER_ANALYTICAL_THEOREM",
+      "source": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_433_v0_2_1_ZERO_FIX1/C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY_B_TIER.txt",
+      "statement": "The strict critical condition ||u0||_(dot H^(1/2)) < nu/(8 C3^3) implies global smooth periodic NSE, strong all-Sobolev trace, Serrin control, and uniqueness against every Leray-Hopf competitor.",
+      "inputs": [
+        "periodic Sobolev embeddings",
+        "local H1 well-posedness and continuation",
+        "actual critical PDE energy identity"
+      ],
+      "limitation": "The register labels the complete mathematical result B-Tier; current full Lean closure and fresh corrected C-infinity audit are not established."
+    },
+    {
+      "id": "ID-NSE-DECOMP-SMOOTH-SMALL",
+      "declaration": "NSE_DECOMP_SMOOTH_SMALL",
+      "kind": "mathematical theorem register",
+      "class": "B_TIER_ANALYTICAL_THEOREM",
+      "source": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_433_v0_2_1_ZERO_FIX1/C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY_B_TIER.txt",
+      "statement": "A large coordinate-averaged 2D3C component plus a derivative-controlled anisotropically small remainder gives global smooth periodic NSE under the frozen exponential criterion.",
+      "inputs": [
+        "independent global 2D3C base",
+        "Iftimie anisotropic stability",
+        "anisotropic H^(2/3,1/3) to L6 embedding",
+        "H1 continuation and relative-energy uniqueness"
+      ],
+      "limitation": "The autonomous base is not Pi_j u(t); no current complete Lean formal closure is recorded."
+    },
+    {
+      "id": "ID-NSE-DECOMP-REMAINDER-BOUND",
+      "declaration": "decomposition admission inequalities",
+      "kind": "exact mathematical inequalities",
+      "class": "EXACT_B_TIER_CLASS_GEOMETRY",
+      "source": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_433_v0_2_1_ZERO_FIX1/C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY_B_TIER.txt",
+      "statement": "For r_j=(I-Pi_j)u0, ||r_j||_(dot H^(1/2)) is bounded by (2pi)^(-1/2) sqrt(||partial_j u0||_2 ||grad u0||_2), and the anisotropic stability norm is controlled by the same quantity up to a fixed geometric constant.",
+      "inputs": [
+        "orthogonal Fourier projection Pi_j",
+        "Fourier interpolation"
+      ],
+      "limitation": "These admission inequalities do not by themselves prove the nonlinear stability theorem."
+    },
+    {
+      "id": "ID-NSE-SMALL-DECOMP-INCOMPARABLE",
+      "declaration": "K_nu and D_nu noninclusion examples",
+      "kind": "explicit mathematical examples",
+      "class": "EXACT_B_TIER_CLASS_GEOMETRY",
+      "source": "LeanCutout/Library/C_INF_SIGMA_ZERO_SMALL_433_v0_2_1_ZERO_FIX1/C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY_B_TIER.txt",
+      "statement": "The critical-small class and the derivative/decomposition class are incomparable; explicit high-frequency and large-shear families witness both noninclusions.",
+      "inputs": [],
+      "limitation": "The examples classify two sufficient regularity regions and make no claim about all smooth data."
+    },
+    {
+      "id": "ID-NSE-NOH-TARGET",
+      "declaration": "NSE_NOH.NSE_NOH",
+      "kind": "definition of Prop",
+      "class": "FROZEN_TARGET",
+      "source": "LeanCutout/Library/NSE_NOH_CACHED_FIX16/NSE_NOH.lean",
+      "statement": "Every divergence-free x1-invariant L2 datum on T3 should admit a global L2-continuous, positive-time smooth, invariant unforced NSE solution with energy equality.",
+      "inputs": [],
+      "limitation": "The source explicitly declares this as a goal proposition, not a theorem."
+    },
+    {
+      "id": "ID-NSE-NOH-CONDITIONAL-ASSEMBLY",
+      "declaration": "NSE_NOH.from_analytic_ports",
+      "kind": "theorem",
+      "class": "CONDITIONAL_RECEIVER",
+      "source": "LeanCutout/Library/NSE_NOH_CACHED_FIX16/NSE_NOH.lean",
+      "statement": "A physical invariant L2 split, global planar L2 NSE flow, global passive scalar, and exact three-dimensional reconstruction imply NSE_NOH.",
+      "inputs": [
+        "AnalyticPorts.invariantSplit",
+        "AnalyticPorts.planarGlobalSmooth",
+        "AnalyticPorts.passiveGlobalSmooth",
+        "AnalyticPorts.reconstruct3D"
+      ],
+      "limitation": "No AnalyticPorts field is supplied by the theorem."
+    },
+    {
+      "id": "ID-NSE-NOH-N02-SPECTRAL-SPLIT",
+      "declaration": "NSE_NOH.n02_full_spectral_split",
+      "kind": "theorem family",
+      "class": "HISTORICAL_WORK_PASS_COMPONENT",
+      "source": "LeanCutout/Library/NSE_NOH_N02_A_TIER_CANDIDATE_v0_1_1_FASTCACHE/NSE_NOH_N02_Split.lean",
+      "statement": "At Fourier-coefficient level, the scalar/planar lift and extract maps are inverse on the supported space, divergence-free reduces to planar divergence-free, and finite-window energy splits exactly.",
+      "inputs": [
+        "zero-first-coordinate support"
+      ],
+      "limitation": "Distributional invariance to support, physical Fourier coefficients, Parseval, AE SplitData, planar/passive PDE, and reconstruction remain unresolved; the status file does not establish unconditional NSE_NOH."
+    }
+  ]
+}
