@@ -35,14 +35,17 @@ example {n : ℕ} (hn : 1 < n) :
       ExactCanonicalMonsterNormalForm n :=
   MONSTER_THEOREM_TERMINAL_POINTWISE hn
 
-example : UniversalConcreteMonsterTheory :=
-  MONSTER_THEOREM_TERMINAL_ROOT.universalPackage
+example : UniversalConcreteMonsterTheory := by
+  have h := MONSTER_THEOREM_TERMINAL_ROOT
+  exact h.universalPackage
 
-example : UniversalConcreteMonsterCertificateTheory :=
-  MONSTER_THEOREM_TERMINAL_ROOT.universalCertificate
+example : UniversalConcreteMonsterCertificateTheory := by
+  have h := MONSTER_THEOREM_TERMINAL_ROOT
+  exact h.universalCertificate
 
-example : UniversalExactCanonicalMonsterTheory :=
-  MONSTER_THEOREM_TERMINAL_ROOT.universalExactCanonical
+example : UniversalExactCanonicalMonsterTheory := by
+  have h := MONSTER_THEOREM_TERMINAL_ROOT
+  exact h.universalExactCanonical
 
 end TerminalWorkCheck
 end Monster
