@@ -1,229 +1,131 @@
 {
-  "schema": "factor-extrema-monster-uncompiled-extension-index-v8",
+  "schema": "factor-extrema-monster-uncompiled-extension-index-v9",
   "classification": "PREPARED_UNCOMPILED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "source_commit": "60351fbb08015a71fdeb71f76ac241e3a6e1f8da",
+  "source_commit": "a74b5e49142bbdcc4e09bfe8fcf410e8593d69e7",
   "active_verified_candidate_unchanged": {
     "source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
     "request_id": "monster-a-tier-propdata-eef10a42-e01-r1",
     "target": "+FactorExtremaMonsterATierWorkCheck:leanArts",
+    "worker": "leaner-e-01",
     "state": "SUBMITTED_UNVERIFIED"
   },
-  "prepared_files": [
+  "layers": [
     {
-      "path": "attack-on-primes/FactorExtremaMonsterExpanded_uncompiled.lean",
-      "role": "fully expanded receiver-free theorem surface",
-      "principal_declarations": [
-        "FactorExtrema.Monster.ExpandedMonsterPackage",
-        "FactorExtrema.Monster.MONSTER_THEOREM_EXPANDED",
-        "FactorExtrema.Monster.MONSTER_THEOREM_EXPANDED_UNIVERSAL_ROOT",
-        "FactorExtrema.Monster.MONSTER_THEOREM_EXPANDED_TERMINAL_ROOT"
-      ]
+      "stage": 1,
+      "source": "FactorExtremaMonsterExpanded_uncompiled.lean",
+      "work_check": "FactorExtremaMonsterExpandedWorkCheck_uncompiled.lean",
+      "role": "fully expanded receiver-free concrete theorem surface",
+      "root": "FactorExtrema.Monster.MONSTER_THEOREM_EXPANDED_TERMINAL_ROOT",
+      "status": "PREPARED_UNCOMPILED"
     },
     {
-      "path": "attack-on-primes/FactorExtremaMonsterExpandedWorkCheck_uncompiled.lean",
-      "role": "expanded-root declaration and axiom readout candidate"
+      "stage": 2,
+      "source": "FactorExtremaMonsterAllPaths_uncompiled.lean",
+      "work_check": "FactorExtremaMonsterAllPathsWorkCheck_uncompiled.lean",
+      "role": "all-path orbit certificate and exact monotone endpoint uniqueness",
+      "root": "FactorExtrema.Monster.MONSTER_THEOREM_ALL_PATHS_TERMINAL_ROOT",
+      "status": "PREPARED_UNCOMPILED"
     },
     {
-      "path": "attack-on-primes/FactorExtremaMonsterAllPaths_uncompiled.lean",
-      "role": "order-independent classification of every PeelPath and exact uniqueness of both monotone endpoints",
-      "principal_declarations": [
-        "FactorExtrema.Monster.PeelPathOrbitCertificate",
-        "FactorExtrema.Monster.MONSTER_THEOREM_ANY_PEEL_PATH",
-        "FactorExtrema.Monster.MONSTER_THEOREM_ASCENDING_PEEL_PATH_UNIQUE",
-        "FactorExtrema.Monster.MONSTER_THEOREM_DESCENDING_PEEL_PATH_UNIQUE",
-        "FactorExtrema.Monster.MONSTER_THEOREM_ASCENDING_WELL_FOUNDED_PATH_UNIQUE",
-        "FactorExtrema.Monster.MONSTER_THEOREM_DESCENDING_WELL_FOUNDED_PATH_UNIQUE",
-        "FactorExtrema.Monster.MONSTER_THEOREM_ALL_PEEL_PATHS_UNIVERSAL_ROOT",
-        "FactorExtrema.Monster.MONSTER_THEOREM_ALL_PATHS_TERMINAL_ROOT"
-      ]
+      "stage": 3,
+      "source": "FactorExtremaMonsterPathIsomorphism_uncompiled.lean",
+      "work_check": "FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled.lean",
+      "role": "exact equivalence triangle among ordinary paths, well-founded paths, and ordered prime factorizations",
+      "root": "FactorExtrema.Monster.MONSTER_THEOREM_PATH_ISOMORPHISM_TERMINAL_ROOT",
+      "status": "PREPARED_UNCOMPILED"
     },
     {
-      "path": "attack-on-primes/FactorExtremaMonsterAllPathsWorkCheck_uncompiled.lean",
-      "role": "all-path and endpoint-uniqueness declaration and axiom readout candidate"
+      "stage": 4,
+      "source": "FactorExtremaMonsterPathSupport_uncompiled.lean",
+      "work_check": "FactorExtremaMonsterPathSupportWorkCheck_uncompiled.lean",
+      "role": "exact nonzero support classification, including zero and one",
+      "root": "FactorExtrema.Monster.MONSTER_THEOREM_PATH_SUPPORT_TERMINAL_ROOT",
+      "status": "PREPARED_UNCOMPILED"
     },
     {
-      "path": "attack-on-primes/FactorExtremaMonsterPathIsomorphism_uncompiled.lean",
-      "role": "exact equivalence triangle among PeelPath, WellFoundedPeelPath, and ordered prime factorizations",
-      "principal_declarations": [
-        "FactorExtrema.Monster.OrderedPrimeFactorization",
-        "FactorExtrema.Monster.OrderedPrimeFactorization.toPeelPath",
-        "FactorExtrema.Monster.OrderedPrimeFactorization.toWellFoundedPeelPath",
-        "FactorExtrema.Monster.PeelPath.toOrderedPrimeFactorization",
-        "FactorExtrema.Monster.WellFoundedPeelPath.toOrderedPrimeFactorization",
-        "FactorExtrema.Monster.orderedPrimeFactorization_roundTrip",
-        "FactorExtrema.Monster.peelPath_roundTrip",
-        "FactorExtrema.Monster.peelPath_wellFounded_roundTrip",
-        "FactorExtrema.Monster.wellFoundedPeelPath_roundTrip",
-        "FactorExtrema.Monster.orderedPrimeFactorization_wellFounded_roundTrip",
-        "FactorExtrema.Monster.wellFoundedPeelPath_factorization_roundTrip",
-        "FactorExtrema.Monster.peelPathOrderedPrimeFactorizationEquiv",
-        "FactorExtrema.Monster.peelPathWellFoundedEquiv",
-        "FactorExtrema.Monster.wellFoundedPeelPathOrderedPrimeFactorizationEquiv",
-        "FactorExtrema.Monster.MONSTER_THEOREM_PEEL_PATH_FACTORIZATION_ISOMORPHISM_ROOT",
-        "FactorExtrema.Monster.MONSTER_THEOREM_FULL_PEEL_PATH_ISOMORPHISM_ROOT",
-        "FactorExtrema.Monster.MONSTER_THEOREM_PATH_ISOMORPHISM_TERMINAL_ROOT"
-      ]
+      "stage": 5,
+      "source": "FactorExtremaMonsterPermutationOrbit_uncompiled.lean",
+      "work_check": "FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled.lean",
+      "role": "exact type-level classification by the canonical prime-factor permutation orbit",
+      "root": "FactorExtrema.Monster.MONSTER_THEOREM_PERMUTATION_ORBIT_TERMINAL_ROOT",
+      "status": "PREPARED_UNCOMPILED"
     },
     {
-      "path": "attack-on-primes/FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled.lean",
-      "role": "full path-isomorphism triangle declaration and axiom readout candidate"
+      "stage": 6,
+      "source": "FactorExtremaMonsterFiniteOrbit_uncompiled.lean",
+      "work_check": "FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled.lean",
+      "role": "deduplicated finite enumeration, Fintype cardinal identities, positivity, and factorial upper bound",
+      "root": "FactorExtrema.Monster.MONSTER_THEOREM_FINITE_ORBIT_TERMINAL_ROOT",
+      "status": "PREPARED_UNCOMPILED"
     },
     {
-      "path": "attack-on-primes/FactorExtremaMonsterPathSupport_uncompiled.lean",
-      "role": "exact nonzero support classification for all three path/factorization types",
-      "principal_declarations": [
-        "FactorExtrema.Monster.canonicalOrderedPrimeFactorization",
-        "FactorExtrema.Monster.ORDERED_PRIME_FACTORIZATION_NONEMPTY_IFF_NE_ZERO",
-        "FactorExtrema.Monster.PEEL_PATH_NONEMPTY_IFF_NE_ZERO",
-        "FactorExtrema.Monster.WELL_FOUNDED_PEEL_PATH_NONEMPTY_IFF_NE_ZERO",
-        "FactorExtrema.Monster.PATH_SPACE_SUPPORT_TRIPLE",
-        "FactorExtrema.Monster.NO_PEEL_PATH_AT_ZERO",
-        "FactorExtrema.Monster.NO_WELL_FOUNDED_PEEL_PATH_AT_ZERO",
-        "FactorExtrema.Monster.PEEL_PATH_AT_ONE",
-        "FactorExtrema.Monster.WELL_FOUNDED_PEEL_PATH_AT_ONE",
-        "FactorExtrema.Monster.MONSTER_THEOREM_PATH_SPACE_SUPPORT_ROOT",
-        "FactorExtrema.Monster.MONSTER_THEOREM_PATH_SUPPORT_TERMINAL_ROOT"
-      ]
+      "stage": 7,
+      "source": "FactorExtremaMonsterSquarefreeCount_uncompiled.lean",
+      "work_check": "FactorExtremaMonsterSquarefreeCountWorkCheck_uncompiled.lean",
+      "role": "unconditional exact factorial count in the squarefree sector",
+      "root": "FactorExtrema.Monster.MONSTER_THEOREM_SQUAREFREE_COUNT_TERMINAL_ROOT",
+      "status": "PREPARED_UNCOMPILED"
     },
     {
-      "path": "attack-on-primes/FactorExtremaMonsterPathSupportWorkCheck_uncompiled.lean",
-      "role": "path-support declaration and axiom readout candidate"
-    },
-    {
-      "path": "attack-on-primes/FactorExtremaMonsterPermutationOrbit_uncompiled.lean",
-      "role": "exact classification by the literal permutation orbit of the canonical prime-factor list",
-      "principal_declarations": [
-        "FactorExtrema.Monster.PrimeFactorPermutationOrbit",
-        "FactorExtrema.Monster.OrderedPrimeFactorization.toPermutationOrbit",
-        "FactorExtrema.Monster.PrimeFactorPermutationOrbit.toOrderedPrimeFactorization",
-        "FactorExtrema.Monster.orderedPrimeFactorization_permutationOrbit_roundTrip",
-        "FactorExtrema.Monster.permutationOrbit_orderedPrimeFactorization_roundTrip",
-        "FactorExtrema.Monster.orderedPrimeFactorizationPermutationOrbitEquiv",
-        "FactorExtrema.Monster.peelPathPermutationOrbitEquiv",
-        "FactorExtrema.Monster.wellFoundedPeelPathPermutationOrbitEquiv",
-        "FactorExtrema.Monster.ascendingPermutationOrbit",
-        "FactorExtrema.Monster.descendingPermutationOrbit",
-        "FactorExtrema.Monster.leastPeelPath_toPermutationOrbit",
-        "FactorExtrema.Monster.greatestPeelPath_toPermutationOrbit",
-        "FactorExtrema.Monster.MONSTER_THEOREM_PERMUTATION_ORBIT_ISOMORPHISM_ROOT",
-        "FactorExtrema.Monster.MONSTER_THEOREM_PERMUTATION_ORBIT_TERMINAL_ROOT"
-      ]
-    },
-    {
-      "path": "attack-on-primes/FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled.lean",
-      "role": "permutation-orbit declaration and axiom readout candidate"
-    },
-    {
-      "path": "attack-on-primes/FactorExtremaMonsterFiniteOrbit_uncompiled.lean",
-      "role": "deduplicated finite path enumeration, transported Fintype instances, cardinal identities, and factorial bound",
-      "principal_declarations": [
-        "FactorExtrema.Monster.primeFactorPermutationFinset",
-        "FactorExtrema.Monster.mem_primeFactorPermutationFinset",
-        "FactorExtrema.Monster.PrimeFactorPermutationFiniteOrbit",
-        "FactorExtrema.Monster.permutationOrbitFiniteEquiv",
-        "FactorExtrema.Monster.primeFactorPermutationCount",
-        "FactorExtrema.Monster.finitePermutationOrbit_card_eq_count",
-        "FactorExtrema.Monster.permutationOrbit_card_eq_count",
-        "FactorExtrema.Monster.orderedPrimeFactorization_card_eq_count",
-        "FactorExtrema.Monster.peelPath_card_eq_count",
-        "FactorExtrema.Monster.wellFoundedPeelPath_card_eq_count",
-        "FactorExtrema.Monster.orderedPrimeFactorizationFiniteOrbitEquiv",
-        "FactorExtrema.Monster.peelPathFiniteOrbitEquiv",
-        "FactorExtrema.Monster.wellFoundedPeelPathFiniteOrbitEquiv",
-        "FactorExtrema.Monster.primeFactorPermutationCount_pos",
-        "FactorExtrema.Monster.primeFactorPermutationCount_le_factorial",
-        "FactorExtrema.Monster.MONSTER_THEOREM_FINITE_PATH_ENUMERATION_ROOT",
-        "FactorExtrema.Monster.MONSTER_THEOREM_FINITE_ORBIT_TERMINAL_ROOT"
-      ]
-    },
-    {
-      "path": "attack-on-primes/FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled.lean",
-      "role": "finite enumeration, Fintype, cardinality, and axiom readout candidate"
+      "stage": 8,
+      "source": "FactorExtremaMonsterMultinomial_uncompiled.lean",
+      "work_check": "FactorExtremaMonsterMultinomialWorkCheck_uncompiled.lean",
+      "role": "proved factorization multinomial formula plus one explicitly isolated general enumeration bridge",
+      "root": "FactorExtrema.Monster.MONSTER_THEOREM_MULTINOMIAL_CONDITIONAL_ROOT",
+      "status": "PREPARED_UNCOMPILED_CONDITIONAL"
     }
   ],
-  "mathematical_delta": {
-    "expanded_root_adds_premise": false,
-    "expanded_root_is_definitionally_equivalent_to_concrete_package": true,
-    "all_paths_extension": [
-      "every path factor list is a permutation of both canonical orderings",
-      "every residual chain is the suffix-product normal form of its factor order",
-      "variation and transition count equal Omega(n)",
-      "every transition has a prime factor and exact multiplication equation",
-      "every next residual is positive and strictly smaller",
-      "every transition lowers Omega by exactly one",
-      "every ascending path equals the canonical least-prime-first path as a complete object",
-      "every descending path equals the canonical greatest-prime-first path as a complete object",
-      "the same endpoint uniqueness holds for complete well-founded certificates"
-    ],
-    "path_isomorphism_extension": [
-      "every ordered prime factorization determines a PeelPath",
-      "every PeelPath determines its ordered prime factorization",
-      "factorization-to-path-to-factorization is the identity",
-      "path-to-factorization-to-path is the identity",
-      "every PeelPath determines a unique WellFoundedPeelPath and vice versa",
-      "every WellFoundedPeelPath is equivalent to an ordered prime factorization",
-      "PeelPath(n), WellFoundedPeelPath(n), and OrderedPrimeFactorization(n) form an exact equivalence triangle for every n"
-    ],
-    "path_support_extension": [
-      "OrderedPrimeFactorization(n) is nonempty exactly when n is nonzero",
-      "PeelPath(n) is nonempty exactly when n is nonzero",
-      "WellFoundedPeelPath(n) is nonempty exactly when n is nonzero",
-      "zero carries no path",
-      "one carries the canonical empty ordinary and well-founded paths"
-    ],
-    "permutation_orbit_extension": [
-      "ordered prime factorizations are exactly the permutation orbit of ascendingFactors(n) for nonzero n",
-      "PeelPath(n) is exactly equivalent to that permutation orbit",
-      "WellFoundedPeelPath(n) is exactly equivalent to that permutation orbit",
-      "the least-prime path maps to the ascending orbit endpoint",
-      "the greatest-prime path maps to the descending orbit endpoint"
-    ],
-    "finite_orbit_extension": [
-      "the permutation orbit is represented by a deduplicated Finset of List.permutations",
-      "all three nonzero path/factorization spaces inherit Fintype enumerations",
-      "their Fintype.card values equal the number of distinct factor orderings",
-      "the number of distinct factor orderings is positive",
-      "the number of distinct factor orderings is at most factorial(Omega(n))"
+  "unconditional_delta": [
+    "the concrete Monster package is exposed without receiver indirection",
+    "every peel path is classified by its ordered prime factors and strict Omega descent",
+    "both monotone endpoint paths and certificates are unique as complete objects",
+    "PeelPath, WellFoundedPeelPath, and OrderedPrimeFactorization form an exact equivalence triangle",
+    "all three spaces are inhabited exactly for nonzero naturals",
+    "all three spaces are exactly the canonical factor-list permutation orbit",
+    "the orbit has a deduplicated finite enumeration",
+    "the number of paths is positive and at most factorial(Omega(n))",
+    "for squarefree n the exact number of paths is factorial(Omega(n))",
+    "the factorization multinomial equals factorial(Omega(n)) divided by the product of multiplicity factorials"
+  ],
+  "isolated_open_bridge": {
+    "name": "FactorExtrema.Monster.MultinomialEnumerationBridge",
+    "statement": "for every n, the deduplicated List.permutations cardinal equals the factorization multinomial",
+    "inhabitant_declared": false,
+    "axiom_declared": false,
+    "theorem_equivalent_premise_hidden": false,
+    "conditional_consequences": [
+      "exact general ordered-factorization cardinality",
+      "exact general PeelPath cardinality",
+      "exact general WellFoundedPeelPath cardinality",
+      "universal multinomial count package"
     ]
   },
   "lake_targets": {
     "registered": true,
-    "source_modules": [
-      "+FactorExtremaMonsterExpanded_uncompiled:leanArts",
-      "+FactorExtremaMonsterAllPaths_uncompiled:leanArts",
-      "+FactorExtremaMonsterPathIsomorphism_uncompiled:leanArts",
-      "+FactorExtremaMonsterPathSupport_uncompiled:leanArts",
-      "+FactorExtremaMonsterPermutationOrbit_uncompiled:leanArts",
-      "+FactorExtremaMonsterFiniteOrbit_uncompiled:leanArts"
-    ],
-    "work_checks": [
-      "+FactorExtremaMonsterExpandedWorkCheck_uncompiled:leanArts",
-      "+FactorExtremaMonsterAllPathsWorkCheck_uncompiled:leanArts",
-      "+FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled:leanArts",
-      "+FactorExtremaMonsterPathSupportWorkCheck_uncompiled:leanArts",
-      "+FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled:leanArts",
-      "+FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled:leanArts"
-    ],
     "preferred_order": [
       "+FactorExtremaMonsterExpandedWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterAllPathsWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterPathSupportWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled:leanArts",
-      "+FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled:leanArts"
-    ]
+      "+FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled:leanArts",
+      "+FactorExtremaMonsterSquarefreeCountWorkCheck_uncompiled:leanArts",
+      "+FactorExtremaMonsterMultinomialWorkCheck_uncompiled:leanArts"
+    ],
+    "strongest_unconditional_target": "+FactorExtremaMonsterSquarefreeCountWorkCheck_uncompiled:leanArts",
+    "conditional_boundary_target": "+FactorExtremaMonsterMultinomialWorkCheck_uncompiled:leanArts"
   },
   "execution": {
     "assistant_local_lean_or_lake": false,
     "github_hosted_lean": false,
     "native_worker_assigned_for_these_files": false,
-    "request_submitted_for_these_files": false,
-    "lake_targets_registered": true
+    "request_submitted_for_these_files": false
   },
   "evidence_boundary": {
     "prepared_code_is_verified_proof": false,
+    "lake_registration_is_native_verification": false,
     "native_work_pass": false,
     "final_certification": false,
     "database_admission": false,
