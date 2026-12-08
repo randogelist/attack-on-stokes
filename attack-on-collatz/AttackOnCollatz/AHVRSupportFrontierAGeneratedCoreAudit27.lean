@@ -1,0 +1,7 @@
+import AttackOnCollatz.AHVRSupportFrontierAGeneratedCore27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.GENERATED_PRIME_BATCH_FAMILY_27_IFF_PRIME_SUPPORT
+#print axioms AttackOnCollatz.GENERATED_PRIME_BATCH_SCHEDULE_27_IMPLIES_PRIME_SUPPORT
+#print axioms AttackOnCollatz.COLLATZ_IMPLIES_GENERATED_PRIME_BATCH_FAMILY_27
