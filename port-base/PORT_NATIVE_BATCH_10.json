@@ -1,0 +1,98 @@
+{
+  "schema": "port-base-native-work-batch-v10",
+  "branch": "main",
+  "task": "!PORT!",
+  "previous": "port-base/PORT_NATIVE_BATCH_09.json",
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "observations": [
+    {
+      "worker": "leaner-e-01",
+      "run": 48087394080,
+      "job": 147551649226,
+      "request": "port-base-odd-zeta-saddle2-c4e7df0c-e01-r1-20261208",
+      "source": "c4e7df0c0ce722a38b76f4384c37104b108e751a",
+      "target": "+OddZeta.Analytic.Saddle2:leanArts",
+      "state": "BUILD_STEP_IN_PROGRESS_AT_SINGLE_OBSERVATION",
+      "native_process_observation": "UNAVAILABLE",
+      "compiler_result": "UNKNOWN"
+    },
+    {
+      "worker": "leaner-e-02",
+      "run": 48084102208,
+      "job": 147539920189,
+      "request": "port-base-odd-zeta-numerics-ad79fd6d-e02-r3-20261208",
+      "source": "ad79fd6dc7a4e194459960e08348fcc5f7564767",
+      "target": "+PortBaseNumerics_uncompiled:leanArts",
+      "state": "QUEUED",
+      "compiler_result": "UNKNOWN"
+    },
+    {
+      "worker": "leaner-e-07",
+      "run": 48086757193,
+      "job": 147549405415,
+      "request": "portmig-build-zeta-readout-9b095acf-e07-r1",
+      "source": "9b095acf6989aa4257d89ccff94119558492c581",
+      "target": "+OddZeta.Final.ZetaReadout:leanArts",
+      "state": "QUEUED",
+      "scheduler_validation": "PASS",
+      "worker_static_preflight": "UNKNOWN",
+      "compiler_result": "UNKNOWN"
+    }
+  ],
+  "contraction": {
+    "source": "47f4496f2d36d37a7f6264f2fd6d332ef2abef7e",
+    "entry": "Solution6r",
+    "before": 83,
+    "after": 81,
+    "arith_before": 21,
+    "arith_after": 19,
+    "removed": [
+      "OddZeta.Phi.Sum",
+      "OddZeta.Phi.DataA",
+      "OddZeta.Phi.DataB"
+    ],
+    "added": [
+      "OddZeta.Phi.SumCore"
+    ],
+    "generic_declarations_moved_verbatim": 18,
+    "specialized_declarations_preserved": 4,
+    "generated_uniform_certificate_body_unchanged": true,
+    "caseA_caseB_data_preserved": true,
+    "readback_verified": true,
+    "classification": "STATIC_SOURCE_CANDIDATE_NOT_NATIVE_VERIFIED",
+    "record": "port-base/provenance/PHI_SUM_CONTRACTION_02_uncompiled.json"
+  },
+  "next_release": {
+    "target": "+OddZeta.Family.Arith:leanArts",
+    "source": "47f4496f2d36d37a7f6264f2fd6d332ef2abef7e",
+    "guard": "Select an explicitly authorized worker after its outstanding request reaches a matching terminal state. The earlier arithmetic and PNT work passes supply the prerequisite evidence; compile this exact contracted source to verify the new dependency path.",
+    "state": "PREPARED_NOT_SUBMITTED"
+  },
+  "new_requests": 0,
+  "new_native_passes": 0,
+  "observed_distinct_imported_modules_built": 20,
+  "contracted_solution6r_local_modules_estimate": 81,
+  "initial_front_pass_count": 3,
+  "held_workers": {
+    "03": "Private-source enrollment unverified.",
+    "04": "Same."
+  },
+  "milestone": {
+    "signal": "!PORTED!",
+    "required_target": "+PortBaseProjectAdapter_uncompiled:leanArts",
+    "required_declaration": "ZetaOdd.Irrationality.ODD_ZETA_COFINAL_IRRATIONALITY_PORT",
+    "required_native_exit": 0,
+    "axiom_readout": "ordinary foundational axioms only",
+    "signal_emitted": false
+  },
+  "final_certification": "NOT_ESTABLISHED",
+  "constraints": {
+    "no_polling": true,
+    "no_assistant_local_lean": true,
+    "no_provider_pin_change": true,
+    "no_service_or_cache_reset": true,
+    "no_mutation_of_existing_requests": true,
+    "no_new_research_inputs": true,
+    "direct_authenticated_endpoint_connected": false
+  }
+}
