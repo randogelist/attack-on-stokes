@@ -128,10 +128,8 @@ structure EdgeNodePacket (m : MomentPacket P) where
       (CountRectangle.segment a b (unitNode J j))‖ ≤ η1
   sample_gap : ∀ j, j ≤ J,
     μ+(η0+xiApproxRadius P.B P.R P.T P.K m.error)+
-      (‖b-a‖*((2*(1/2+P.R^2*thetaMassConstant P.B)/P.diskRadius^2)/
-        μ+(1/2+P.R^2*thetaMassConstant P.B)*
-        (‖b-a‖*(1/2+P.R^2*thetaMassConstant P.B)/P.diskRadius^2))/μ^2)/
-        (J : ℝ) ≤ ‖xiValue j‖
+      (‖b-a‖*((1/2+P.R^2*thetaMassConstant P.B)/P.diskRadius))/(J : ℝ)
+        ≤ ‖xiValue j‖
   integrand_round : ∀ j, j < J,
     ‖integrandValue j-
       (derivativeValue j/xiValue j)*(b-a)‖ ≤ ηRound
