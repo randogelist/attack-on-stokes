@@ -92,7 +92,7 @@ theorem HERGLOTZ_AT_TO_BKQR_AT_OF_SAMPLING
         (H.targetProfile sector (plusSample m))).comp
         (h (plusSample m))
     simpa only [
-      Function.comp_apply,
+      Function.comp_def,
       I.plusProfileRe,
       I.plusTargetRe
     ] using hre
@@ -101,7 +101,7 @@ theorem HERGLOTZ_AT_TO_BKQR_AT_OF_SAMPLING
         (H.targetProfile sector (minusSample m))).comp
         (h (minusSample m))
     simpa only [
-      Function.comp_apply,
+      Function.comp_def,
       I.minusProfileRe,
       I.minusTargetRe
     ] using hre
