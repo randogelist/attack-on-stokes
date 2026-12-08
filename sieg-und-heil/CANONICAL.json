@@ -1,10 +1,10 @@
 {
-  "schema": "sieg-und-heil-canonical-v16",
-  "classification": "B_TIER_V31_NATIVE_WORK_PASS_V33_R3_ACTIVE_V34_TO_V40_PREPARED_UNCOMPILED",
+  "schema": "sieg-und-heil-canonical-v17",
+  "classification": "B_TIER_V33_NATIVE_WORK_PASS_V34_STAGE1A_ACTIVE_V34_TO_V40_PREPARED_UNCOMPILED",
   "branch": "main",
   "evidence_separation": {
-    "last_passed_generation": "master-v31-r4",
-    "active_submitted_generation": "master-v33-r3",
+    "last_passed_generation": "master-v33-r3",
+    "active_submitted_generation": "master-v34-stage1a-r1",
     "current_prepared_generation": "V40",
     "prepared_source_is_verified": false,
     "submitted_request_is_passed": false,
@@ -13,51 +13,67 @@
     "theorem_binary_publication": "NONE"
   },
   "last_native_work_pass": {
-    "generation": "master-v31-r4",
-    "source_commit": "3fdf587ee8a65f3ad62f6efc7f2237964d1616f8",
-    "request_id": "sieg-master-v31-3fdf587e-e01-r4",
-    "scheduler_commit": "e071640a4551bf4e272206182bfb9a030757aa03",
-    "run_id": 47970844122,
-    "job_id": 147156334696,
+    "generation": "master-v33-r3",
+    "source_commit": "1f2a857b2f22eb69c66d50575f1ce954d965090b",
+    "request_id": "sieg-master-v33-1f2a857b-e01-r3",
+    "scheduler_commit": "94b7832bf5a7f8ae634e17aacda91cdd0a1931da",
+    "run_id": 47976673219,
+    "job_id": 147175732259,
     "worker": "leaner-e-01",
-    "target": "+MasterPackage.CurrentTopDownAuditV31:leanArts",
+    "target": "+MasterPackage.CurrentTopDownAuditV33:leanArts",
     "phase": "build",
     "exit_code": 0,
-    "lake_jobs": 8800,
+    "lake_jobs": 8803,
     "axiom_report": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ],
     "sorryAx_observed": false,
-    "frontdoor": "MasterPackage.PublicFrontdoorV31.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V31",
-    "frontier": "MasterPackage.FrontierV23.NATIVE_CAYLEY_MASTER_FRONTIER_V23_CLOSES_V31"
+    "release_record": "randogelist/test/sieg-cycle/releases/master-v33-r3.json",
+    "frontdoor": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33",
+    "frontier": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_FRONTIER_NATIVE_STRIPPING_V33_CLOSES",
+    "scope": [
+      "higher-prime-power mass equals psi minus theta",
+      "unconditional square-root higher-prime-power bound",
+      "affine prime-power contamination is o(X)",
+      "positive normalized affine correlation gives cofinal actual prime patterns",
+      "positive singular series constructs the V31 stripping provider",
+      "eligible singular-series positivity conditional on genuine convergence",
+      "genuine convergence and positivity of the twin singular series",
+      "fixed-shift Hardy-Littlewood implies Twin Prime",
+      "affine Hardy-Littlewood implies Dickson",
+      "canonical affine-correlation GP implies Twin Prime and the twin GP coordinate",
+      "three-sector master closure with native stripping"
+    ]
+  },
+  "previous_native_work_pass": {
+    "generation": "master-v31-r4",
+    "source_commit": "3fdf587ee8a65f3ad62f6efc7f2237964d1616f8",
+    "request_id": "sieg-master-v31-3fdf587e-e01-r4",
+    "run_id": 47970844122,
+    "job_id": 147156334696,
+    "exit_code": 0,
+    "lake_jobs": 8800
   },
   "v33_r2_terminal_failure": {
     "generation": "master-v33-r2",
     "source_commit": "d23050902eac16fc09c0c347e69556afbf166010",
     "request_id": "sieg-master-v33-d2305090-e01-r2",
-    "scheduler_commit": "c625c2ad7e23417ab6cc4e4c9171c6ff13187c90",
     "run_id": 47972723405,
     "job_id": 147162617179,
-    "worker": "leaner-e-01",
-    "target": "+MasterPackage.CurrentTopDownAuditV33:leanArts",
-    "phase": "build",
     "exit_code": 1,
-    "first_failure": "Finset.single_le_sum could not infer the explicit affine-envelope summand in affine_eval_le_envelope",
-    "progress": "NATIVE_AFFINE_CONTAMINATION_FINITE_BOUND reported only foundational axioms before the failure",
-    "release_record": "randogelist/test/sieg-cycle/releases/master-v33-r2.json"
+    "first_failure": "Finset.single_le_sum could not infer the explicit affine-envelope summand in affine_eval_le_envelope"
   },
   "active_submission": {
-    "generation": "master-v33-r3",
-    "previous_generation": "master-v33-r2",
-    "source_commit": "1f2a857b2f22eb69c66d50575f1ce954d965090b",
-    "request_id": "sieg-master-v33-1f2a857b-e01-r3",
-    "scheduler_commit": "94b7832bf5a7f8ae634e17aacda91cdd0a1931da",
-    "scheduler_run_id": 47976673219,
+    "generation": "master-v34-stage1a-r1",
+    "previous_generation": "master-v33-r3",
+    "source_commit": "a8f8325a31a192e257f2ae18d56940750bfa543c",
+    "request_id": "sieg-v34-stage1a-a8f8325a-e01-r1",
+    "scheduler_commit": "38ff68c022599290941c7f7089fd8283e69ca1a6",
+    "scheduler_run_id": 47979855568,
     "worker": "leaner-e-01",
-    "target": "+MasterPackage.CurrentTopDownAuditV33:leanArts",
-    "repair": "supply the exact Finset.single_le_sum function and nonnegative summand",
+    "target": "+MasterPackage.CurrentTopDownAuditV34Stage1A_uncompiled:leanArts",
     "publication": "ACKNOWLEDGED",
     "state_at_single_observation": "SCHEDULER_RUN_IN_PROGRESS",
     "compiler_state": "UNKNOWN",
@@ -80,6 +96,7 @@
       "source_commit": "927f17333a55a4190bca1792bb4bce62795aeeed",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1A_uncompiled",
       "audit_commit": "a8f8325a31a192e257f2ae18d56940750bfa543c",
+      "submission_state": "ACTIVE_UNVERIFIED",
       "imports_v32_or_v33": false,
       "identities": [
         "local finite-system envelope positivity",
@@ -93,6 +110,7 @@
       "source_commit": "a5b955a56a94e86eb66a62ef1c7376674fc8fada",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1B_uncompiled",
       "audit_commit": "c59017809240ad5213c967a84160744e56495860",
+      "submission_state": "NOT_SUBMITTED",
       "imports_v32_or_v33": false,
       "identities": [
         "large-prime affine root existence",
@@ -105,6 +123,7 @@
       "source_commit": "df772d7be06198fc0c6d8e660ad444543a959960",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled",
       "audit_commit": "feaf08fd785eee5d784b748b6281d0cfdfc6fc27",
+      "submission_state": "NOT_SUBMITTED",
       "imports_v32_or_v33": false,
       "identity": "eventual localRootCount equals the number of affine forms",
       "proof_shape": "direct injections in both directions"
@@ -146,19 +165,6 @@
         "theoremic prime-power stripping provider",
         "normalized affine correlation implies affine tail, Dickson and Twin Prime"
       ]
-    },
-    "aggregate_stage_1": {
-      "module": "MasterPackage.AffineSingularSeriesLocalArithmeticV34_uncompiled",
-      "source_commit": "ab634b7414742f1af1d40e01efbf1e494a82271f",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1_uncompiled",
-      "audit_commit": "3e81767dc66670dac4f3003edca93d8890e3503b",
-      "role": "compatibility facade over Stages 1A to 1C"
-    },
-    "aggregate_stage_2": {
-      "module": "MasterPackage.AffineSingularSeriesConvergenceStage2V34_uncompiled",
-      "source_commit": "82a66a230e26b9e5a854fdd077d4d37201935253",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage2_uncompiled",
-      "role": "compatibility facade over Stages 2A to 2C"
     },
     "stage_3": {
       "module": "MasterPackage.AffineNativeProviderStage3V34_uncompiled",
