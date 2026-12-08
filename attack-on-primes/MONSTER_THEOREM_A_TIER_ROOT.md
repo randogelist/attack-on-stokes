@@ -196,3 +196,43 @@ The following are still required:
 
 A native work pass is not database admission or binary publication. Missing,
 stale, or unbound evidence remains `UNKNOWN` and cannot be promoted.
+
+## 8. Dependency and premise audit
+
+The static source-level audit is recorded in:
+
+```text
+attack-on-primes/MONSTER_THEOREM_DEPENDENCY_AUDIT.md
+```
+
+It freezes the exact project import chain:
+
+```text
+MonsterTheoremATierRoot
+    -> MonsterTheoremStraightLine
+        -> MonsterTheoremOptimality
+            -> MonsterTheorem
+                -> five named Mathlib imports
+```
+
+It separately records the ordinary theorem premises, converter membership and
+correctness fields, canonical witnesses, local `NativeMathlib433` foundation,
+and the distinction between registered Lake targets and the actual import
+closure. The audit is static and does not replace native import or axiom
+evidence.
+
+## 9. Final-certification candidate
+
+The fail-closed final-certification template is:
+
+```text
+attack-on-primes/MONSTER_THEOREM_FINAL_CERTIFICATION_CANDIDATE.json
+```
+
+It is bound to the exact source revision and worker-1 request above. All native
+observation, axiom acceptance, final-certification, database-admission, binary-
+publication, and A-Tier fields remain false, `null`, or `UNKNOWN` until matching
+evidence is inserted.
+
+The candidate explicitly records that native exit code `0` alone is only a work
+pass and cannot establish final certification.
