@@ -18,22 +18,24 @@ theorem kx04_of_isolation_and_descent (hIso : KX03)
   have h : ∀ n : ℕ, ∀ P : ComplexPolynomial, P.totalDegree = n →
       P ≠ 0 → (zeroFiber b P).Countable := by
     intro n
-    induction n using Nat.strong_induction_on with
-    | h n ih =>
-      intro P hn hP
-      rcases hDesc P hP with ⟨a, ha, rfl⟩ | ⟨i, hi, hlt⟩
-      · have he : zeroFiber b (MvPolynomial.C a) = ∅ := by
-          ext c
-          simp [zeroFiber, polynomialReadout, ha]
-        rw [he]
-        exact Set.countable_empty
-      · have hsmall : (zeroFiber b (MvPolynomial.pderiv i P)).Countable :=
-          ih _ (by simpa only [hn] using hlt) _ rfl hi
-        apply ((kx04_regular_countable hIso b hb P).union hsmall).mono
-        intro c hc
-        by_cases hd : polynomialReadout (MvPolynomial.pderiv i P) c = 0
-        · exact Or.inr hd
-        · exact Or.inl ⟨hc, ⟨i, hd⟩⟩
+    refine Nat.strong_induction_on n ?_
+    intro k ih P hk hP
+    rcases hDesc P hP with ⟨a, ha, hConst⟩ | ⟨i, hi, hlt⟩
+    · have he : zeroFiber b P = ∅ := by
+        rw [hConst]
+        ext c
+        simp [zeroFiber, polynomialReadout, ha]
+      rw [he]
+      exact Set.countable_empty
+    · have hlt' : (MvPolynomial.pderiv i P).totalDegree < k := by
+        simpa only [hk] using hlt
+      have hsmall : (zeroFiber b (MvPolynomial.pderiv i P)).Countable :=
+        ih _ hlt' _ rfl hi
+      refine ((kx04_regular_countable hIso b hb P).union hsmall).mono ?_
+      intro c hc
+      by_cases hd : polynomialReadout (MvPolynomial.pderiv i P) c = 0
+      · exact Or.inr hd
+      · exact Or.inl ⟨hc, ⟨i, hd⟩⟩
   intro P hP
   exact h P.totalDegree P rfl hP
 

@@ -25,3 +25,13 @@ kx04_derivative_descent_candidate : DerivativeDescent
 main-endpoints/NativeProvider_uncompiled.lean
 kx04_from_isolation_candidate : KX03 -> KX04
 Native verification pending. No new external research premise.
+
+KX04 WORKER HANDOFF — NATIVE BRIDGE CANDIDATE
+Exact public endpoint: NumberTheory.FrontdoorSpecialisation2.Kings.kx04_native
+Exact type: KX04CountabilityBridge (KX03 -> KX04)
+Native provider: main-endpoints/NativeProvider.lean
+External mathematical input: KX03 regular-zero isolation only; no derivative descent hypothesis.
+Prefix countability and derivative descent supplications import only the stable KX03 Endpoint, not its detailed implementation.
+Strong total-degree induction covers both regular and singular zeros.
+Native target: +FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_COUNTABLE_POLYNOMIAL_FIBERS.«main-endpoints».NativeProvider:leanArts
+STATUS: PREPARED_UNCOMPILED. No work pass or final certification claimed.

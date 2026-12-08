@@ -1,4 +1,4 @@
-import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.SUB_PACKAGE_MAIN
+import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.«main-endpoints».Endpoint
 import Mathlib.Algebra.MvPolynomial.Degrees
 
 /-! Prepared conditional construction; no native verification is claimed. -/

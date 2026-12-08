@@ -1,4 +1,4 @@
-import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.SUB_PACKAGE_MAIN
+import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.«main-endpoints».Endpoint
 import Mathlib.Data.Countable.Basic
 
 /-! Prepared conditional construction; no native verification is claimed. -/
@@ -28,11 +28,11 @@ theorem countable_of_prefix_isolation {b : ℕ} {R S : Set (FullCode b)}
       have hd : d.val ∈ R ∧ ∀ e ∈ S, prefixAgree J d.val e → e = d.val := d.property
       exact (hc.2 d.val (hsub hd.1) (fun j hj => congrFun h ⟨j, hj⟩)).symm
     letI : Countable (Rj J) := hf.countable
-    exact Set.to_countable _
-  apply (Set.countable_iUnion hJ).mono
+    exact Set.to_countable (Rj J)
+  refine (Set.countable_iUnion hJ).mono ?_
   intro c hc
   obtain ⟨J, h⟩ := hiso c hc
-  exact Set.mem_iUnion.mpr ⟨J, hc, h⟩
+  exact Set.mem_iUnion.mpr ⟨J, show c ∈ Rj J from ⟨hc, h⟩⟩
 
 theorem kx04_regular_countable (hIso : KX03) (b : ℕ) (hb : 2 ≤ b)
     (P : ComplexPolynomial) : (regularZeros b P).Countable :=

@@ -28,8 +28,12 @@ theorem kx04_pderiv_totalDegree_lt_candidate (P : ComplexPolynomial)
     rw [MvPolynomial.coeff_pderiv] at hc
     have hpc : P.coeff (d + Finsupp.single i 1) ≠ 0 := by
       intro hz
-      exact hc (by rw [hz, zero_mul])
-    have hdeg := MvPolynomial.le_totalDegree (MvPolynomial.mem_support_iff.mpr hpc)
+      apply hc
+      simp only [hz, zero_mul]
+    have hmem : d + Finsupp.single i 1 ∈ P.support :=
+      MvPolynomial.mem_support_iff.mpr hpc
+    have hdeg : (d + Finsupp.single i 1).sum (fun _ e => e) ≤ P.totalDegree :=
+      MvPolynomial.le_totalDegree hmem
     have hsum : (d + Finsupp.single i 1).sum (fun _ e => e) =
         d.sum (fun _ e => e) + 1 := by
       calc
@@ -37,7 +41,7 @@ theorem kx04_pderiv_totalDegree_lt_candidate (P : ComplexPolynomial)
           d.sum (fun _ e => e) +
             (Finsupp.single i (1 : ℕ)).sum (fun _ e => e) :=
           Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl)
-        _ = _ := by simp
+        _ = _ := by rw [Finsupp.sum_single_index (by rfl)]
     rw [hsum] at hdeg
     omega
   omega

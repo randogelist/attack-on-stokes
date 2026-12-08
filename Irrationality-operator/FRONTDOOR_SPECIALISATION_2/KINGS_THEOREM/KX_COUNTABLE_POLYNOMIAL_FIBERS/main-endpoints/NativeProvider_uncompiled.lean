@@ -1,4 +1,4 @@
-import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_COUNTABLE_POLYNOMIAL_FIBERS.SUB_PACKAGE_MAIN
+import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_COUNTABLE_POLYNOMIAL_FIBERS.«main-endpoints».Endpoint_uncompiled
 import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_COUNTABLE_POLYNOMIAL_FIBERS.supplication_03.DerivativeDescentProvider_uncompiled
 
 /-! Prepared source candidate; native verification pending. -/
