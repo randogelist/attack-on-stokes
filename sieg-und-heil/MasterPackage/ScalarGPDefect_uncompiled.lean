@@ -58,9 +58,15 @@ theorem weightedPrefix_tail_le (e : ℕ → ℝ) (he : ∀ m, e m ≤ 1)
   | succ j ih =>
     rw [Nat.add_succ, weightedPrefix_succ]
     have hi := ih (Nat.le_add_right k j)
-    have hterm := mul_le_mul_of_nonneg_left (he (k + j))
-      (weight_pos (k + j)).le
-    rw [mul_one, weight_eq_budget_sub] at hterm
+    have hterm :
+        weight (k + j) * e (k + j) ≤
+          budget (k + j) - budget (k + j + 1) := by
+      calc
+        weight (k + j) * e (k + j) ≤ weight (k + j) := by
+          simpa using mul_le_mul_of_nonneg_left
+            (he (k + j)) (weight_pos (k + j)).le
+        _ = budget (k + j) - budget (k + j + 1) :=
+          weight_eq_budget_sub (k + j)
     calc
       weightedPrefix e (k + j) + weight (k + j) * e (k + j) ≤
           (weightedPrefix e k + budget k - budget (k + j)) +
