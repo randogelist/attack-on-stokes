@@ -38,3 +38,11 @@ Run: 48175290954, attempt 1; native worker 02; exit 0; phase build.
 The parent provider and receiver both built. No local explicit research
 conditions remain; KX01, KX05 and KX06 remain upstream. See WORK_PASS.json.
 No imported-axiom audit or final certification is claimed.
+
+KX07 UPSTREAM INTEGRATION CANDIDATE
+Local closure is preserved; see WORK_PASS.json.
+New integration endpoint: kx07_from_isolation_bridge K hBridge.
+One explicit input: KX03IsolationBridge.
+The candidate imports the existing KX01, KX02, KX04, KX05 and KX06 suppliers.
+Separate native check required; their source presence is not independent pass evidence.
+See INTEGRATION.md and INTEGRATED_SUB_PACKAGE_MAIN.lean.
