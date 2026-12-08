@@ -1,8 +1,8 @@
 {
-  "schema": "factor-extrema-monster-uncompiled-native-batch-v3",
+  "schema": "factor-extrema-monster-uncompiled-native-batch-v4",
   "classification": "PREPARED_UNSUBMITTED_NATIVE_BATCH",
   "repository": "randogelist/attack-on-stokes",
-  "source_commit": "60351fbb08015a71fdeb71f76ac241e3a6e1f8da",
+  "source_commit": "a74b5e49142bbdcc4e09bfe8fcf410e8593d69e7",
   "package": "attack-on-primes",
   "foundation": {
     "lean": "leanprover/lean4:v4.33.0",
@@ -23,15 +23,9 @@
       "stage": 1,
       "name": "expanded_root",
       "target": "+FactorExtremaMonsterExpandedWorkCheck_uncompiled:leanArts",
-      "source_module": "FactorExtremaMonsterExpanded_uncompiled",
-      "work_check_module": "FactorExtremaMonsterExpandedWorkCheck_uncompiled",
-      "request_id": null,
-      "worker": null,
-      "required_readout": [
-        "FactorExtrema.Monster.ExpandedMonsterPackage",
+      "classification_on_exit_zero": "EXPANDED_ROOT_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+      "required_roots": [
         "FactorExtrema.Monster.EXPANDED_MONSTER_PACKAGE_IFF_CONCRETE",
-        "FactorExtrema.Monster.MONSTER_THEOREM_EXPANDED",
-        "FactorExtrema.Monster.MONSTER_THEOREM_EXPANDED_UNIVERSAL_ROOT",
         "FactorExtrema.Monster.MONSTER_THEOREM_EXPANDED_TERMINAL_ROOT"
       ]
     },
@@ -39,18 +33,11 @@
       "stage": 2,
       "name": "all_paths",
       "target": "+FactorExtremaMonsterAllPathsWorkCheck_uncompiled:leanArts",
-      "source_module": "FactorExtremaMonsterAllPaths_uncompiled",
-      "work_check_module": "FactorExtremaMonsterAllPathsWorkCheck_uncompiled",
-      "request_id": null,
-      "worker": null,
-      "required_readout": [
-        "FactorExtrema.Monster.PeelPathOrbitCertificate",
+      "classification_on_exit_zero": "ALL_PATHS_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+      "required_roots": [
         "FactorExtrema.Monster.MONSTER_THEOREM_ANY_PEEL_PATH",
         "FactorExtrema.Monster.MONSTER_THEOREM_ASCENDING_PEEL_PATH_UNIQUE",
         "FactorExtrema.Monster.MONSTER_THEOREM_DESCENDING_PEEL_PATH_UNIQUE",
-        "FactorExtrema.Monster.MONSTER_THEOREM_ASCENDING_WELL_FOUNDED_PATH_UNIQUE",
-        "FactorExtrema.Monster.MONSTER_THEOREM_DESCENDING_WELL_FOUNDED_PATH_UNIQUE",
-        "FactorExtrema.Monster.MONSTER_THEOREM_ALL_PEEL_PATHS_UNIVERSAL_ROOT",
         "FactorExtrema.Monster.MONSTER_THEOREM_ALL_PATHS_TERMINAL_ROOT"
       ]
     },
@@ -58,27 +45,11 @@
       "stage": 3,
       "name": "path_isomorphism",
       "target": "+FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled:leanArts",
-      "source_module": "FactorExtremaMonsterPathIsomorphism_uncompiled",
-      "work_check_module": "FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled",
-      "request_id": null,
-      "worker": null,
-      "required_readout": [
-        "FactorExtrema.Monster.OrderedPrimeFactorization",
-        "FactorExtrema.Monster.OrderedPrimeFactorization.toPeelPath",
-        "FactorExtrema.Monster.OrderedPrimeFactorization.toWellFoundedPeelPath",
-        "FactorExtrema.Monster.PeelPath.toOrderedPrimeFactorization",
-        "FactorExtrema.Monster.WellFoundedPeelPath.toOrderedPrimeFactorization",
-        "FactorExtrema.Monster.orderedPrimeFactorization_roundTrip",
-        "FactorExtrema.Monster.peelPath_roundTrip",
-        "FactorExtrema.Monster.peelPath_wellFounded_roundTrip",
-        "FactorExtrema.Monster.wellFoundedPeelPath_roundTrip",
-        "FactorExtrema.Monster.orderedPrimeFactorization_wellFounded_roundTrip",
-        "FactorExtrema.Monster.wellFoundedPeelPath_factorization_roundTrip",
+      "classification_on_exit_zero": "PATH_ISOMORPHISM_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+      "required_roots": [
         "FactorExtrema.Monster.peelPathOrderedPrimeFactorizationEquiv",
         "FactorExtrema.Monster.peelPathWellFoundedEquiv",
         "FactorExtrema.Monster.wellFoundedPeelPathOrderedPrimeFactorizationEquiv",
-        "FactorExtrema.Monster.MONSTER_THEOREM_PEEL_PATH_FACTORIZATION_ISOMORPHISM_ROOT",
-        "FactorExtrema.Monster.MONSTER_THEOREM_FULL_PEEL_PATH_ISOMORPHISM_ROOT",
         "FactorExtrema.Monster.MONSTER_THEOREM_PATH_ISOMORPHISM_TERMINAL_ROOT"
       ]
     },
@@ -86,21 +57,11 @@
       "stage": 4,
       "name": "path_support",
       "target": "+FactorExtremaMonsterPathSupportWorkCheck_uncompiled:leanArts",
-      "source_module": "FactorExtremaMonsterPathSupport_uncompiled",
-      "work_check_module": "FactorExtremaMonsterPathSupportWorkCheck_uncompiled",
-      "request_id": null,
-      "worker": null,
-      "required_readout": [
-        "FactorExtrema.Monster.canonicalOrderedPrimeFactorization",
-        "FactorExtrema.Monster.ORDERED_PRIME_FACTORIZATION_NONEMPTY_IFF_NE_ZERO",
-        "FactorExtrema.Monster.PEEL_PATH_NONEMPTY_IFF_NE_ZERO",
-        "FactorExtrema.Monster.WELL_FOUNDED_PEEL_PATH_NONEMPTY_IFF_NE_ZERO",
+      "classification_on_exit_zero": "PATH_SUPPORT_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+      "required_roots": [
         "FactorExtrema.Monster.PATH_SPACE_SUPPORT_TRIPLE",
         "FactorExtrema.Monster.NO_PEEL_PATH_AT_ZERO",
-        "FactorExtrema.Monster.NO_WELL_FOUNDED_PEEL_PATH_AT_ZERO",
         "FactorExtrema.Monster.PEEL_PATH_AT_ONE",
-        "FactorExtrema.Monster.WELL_FOUNDED_PEEL_PATH_AT_ONE",
-        "FactorExtrema.Monster.MONSTER_THEOREM_PATH_SPACE_SUPPORT_ROOT",
         "FactorExtrema.Monster.MONSTER_THEOREM_PATH_SUPPORT_TERMINAL_ROOT"
       ]
     },
@@ -108,24 +69,11 @@
       "stage": 5,
       "name": "permutation_orbit",
       "target": "+FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled:leanArts",
-      "source_module": "FactorExtremaMonsterPermutationOrbit_uncompiled",
-      "work_check_module": "FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled",
-      "request_id": null,
-      "worker": null,
-      "required_readout": [
-        "FactorExtrema.Monster.PrimeFactorPermutationOrbit",
-        "FactorExtrema.Monster.OrderedPrimeFactorization.toPermutationOrbit",
-        "FactorExtrema.Monster.PrimeFactorPermutationOrbit.toOrderedPrimeFactorization",
-        "FactorExtrema.Monster.orderedPrimeFactorization_permutationOrbit_roundTrip",
-        "FactorExtrema.Monster.permutationOrbit_orderedPrimeFactorization_roundTrip",
+      "classification_on_exit_zero": "PERMUTATION_ORBIT_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+      "required_roots": [
         "FactorExtrema.Monster.orderedPrimeFactorizationPermutationOrbitEquiv",
         "FactorExtrema.Monster.peelPathPermutationOrbitEquiv",
         "FactorExtrema.Monster.wellFoundedPeelPathPermutationOrbitEquiv",
-        "FactorExtrema.Monster.ascendingPermutationOrbit",
-        "FactorExtrema.Monster.descendingPermutationOrbit",
-        "FactorExtrema.Monster.leastPeelPath_toPermutationOrbit",
-        "FactorExtrema.Monster.greatestPeelPath_toPermutationOrbit",
-        "FactorExtrema.Monster.MONSTER_THEOREM_PERMUTATION_ORBIT_ISOMORPHISM_ROOT",
         "FactorExtrema.Monster.MONSTER_THEOREM_PERMUTATION_ORBIT_TERMINAL_ROOT"
       ]
     },
@@ -133,40 +81,51 @@
       "stage": 6,
       "name": "finite_orbit",
       "target": "+FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled:leanArts",
-      "source_module": "FactorExtremaMonsterFiniteOrbit_uncompiled",
-      "work_check_module": "FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled",
-      "request_id": null,
-      "worker": null,
-      "required_readout": [
-        "FactorExtrema.Monster.primeFactorPermutationFinset",
-        "FactorExtrema.Monster.mem_primeFactorPermutationFinset",
-        "FactorExtrema.Monster.PrimeFactorPermutationFiniteOrbit",
+      "classification_on_exit_zero": "FINITE_ORBIT_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+      "required_roots": [
         "FactorExtrema.Monster.permutationOrbitFiniteEquiv",
-        "FactorExtrema.Monster.primeFactorPermutationCount",
-        "FactorExtrema.Monster.finitePermutationOrbit_card_eq_count",
-        "FactorExtrema.Monster.permutationOrbit_card_eq_count",
-        "FactorExtrema.Monster.orderedPrimeFactorization_card_eq_count",
         "FactorExtrema.Monster.peelPath_card_eq_count",
-        "FactorExtrema.Monster.wellFoundedPeelPath_card_eq_count",
-        "FactorExtrema.Monster.orderedPrimeFactorizationFiniteOrbitEquiv",
-        "FactorExtrema.Monster.peelPathFiniteOrbitEquiv",
-        "FactorExtrema.Monster.wellFoundedPeelPathFiniteOrbitEquiv",
         "FactorExtrema.Monster.primeFactorPermutationCount_pos",
         "FactorExtrema.Monster.primeFactorPermutationCount_le_factorial",
-        "FactorExtrema.Monster.MONSTER_THEOREM_FINITE_PATH_ENUMERATION_ROOT",
         "FactorExtrema.Monster.MONSTER_THEOREM_FINITE_ORBIT_TERMINAL_ROOT"
       ]
+    },
+    {
+      "stage": 7,
+      "name": "squarefree_exact_count",
+      "target": "+FactorExtremaMonsterSquarefreeCountWorkCheck_uncompiled:leanArts",
+      "classification_on_exit_zero": "SQUAREFREE_EXACT_COUNT_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+      "required_roots": [
+        "FactorExtrema.Monster.squarefree_ascendingFactors_nodup",
+        "FactorExtrema.Monster.squarefree_permutations_nodup",
+        "FactorExtrema.Monster.squarefree_primeFactorPermutationCount_eq_factorial",
+        "FactorExtrema.Monster.SQUAREFREE_PATH_CARDINALITY_TRIPLE",
+        "FactorExtrema.Monster.MONSTER_THEOREM_SQUAREFREE_COUNT_TERMINAL_ROOT"
+      ]
+    },
+    {
+      "stage": 8,
+      "name": "multinomial_conditional_boundary",
+      "target": "+FactorExtremaMonsterMultinomialWorkCheck_uncompiled:leanArts",
+      "classification_on_exit_zero": "MULTINOMIAL_CONDITIONAL_BOUNDARY_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+      "required_roots": [
+        "FactorExtrema.Monster.primeFactorMultinomialCount_eq_countPerms",
+        "FactorExtrema.Monster.primeFactorMultinomialCount_formula",
+        "FactorExtrema.Monster.MultinomialEnumerationBridge",
+        "FactorExtrema.Monster.MULTINOMIAL_ENUMERATION_BRIDGE_IFF_EXPLICIT",
+        "FactorExtrema.Monster.MONSTER_THEOREM_MULTINOMIAL_COUNT_FROM_BRIDGE",
+        "FactorExtrema.Monster.MONSTER_THEOREM_MULTINOMIAL_CONDITIONAL_ROOT"
+      ],
+      "must_not_contain_bridge_inhabitant": true,
+      "must_not_promote_conditional_root": true
     }
   ],
   "dependency_order": {
-    "stage_2_imports_stage_1": true,
-    "stage_3_imports_stage_2": true,
-    "stage_4_imports_stage_3": true,
-    "stage_5_imports_stage_4": true,
-    "stage_6_imports_stage_5": true,
-    "preferred_diagnostic_order": [1, 2, 3, 4, 5, 6],
-    "strongest_single_target": "+FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled:leanArts",
-    "strongest_single_target_imports_all_prior_source_layers": true,
+    "linear_import_chain": true,
+    "preferred_diagnostic_order": [1, 2, 3, 4, 5, 6, 7, 8],
+    "strongest_unconditional_target": "+FactorExtremaMonsterSquarefreeCountWorkCheck_uncompiled:leanArts",
+    "strongest_chain_target": "+FactorExtremaMonsterMultinomialWorkCheck_uncompiled:leanArts",
+    "strongest_chain_target_is_conditional": true,
     "separate_work_checks_retained_for_fault_localization": true
   },
   "acceptance_policy": {
@@ -192,6 +151,7 @@
   "evidence_boundary": {
     "prepared_code_is_verified_proof": false,
     "lake_registration_is_native_verification": false,
+    "conditional_target_exit_zero_proves_bridge": false,
     "native_exit_zero_is_final_certification": false,
     "final_certification": false,
     "database_admission": false,
