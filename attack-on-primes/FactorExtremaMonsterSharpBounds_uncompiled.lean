@@ -74,7 +74,8 @@ theorem primeFactorPermutationCount_eq_factorial_iff_squarefree
   calc
     primeFactorPermutationCount n = Nat.factorial (Ω n) ↔
         (Stripping.ascendingFactors n).Nodup := by
-      simpa [primeFactorPermutationCount] using hcount
+      simpa [primeFactorPermutationCount,
+        primeFactorPermutationFinset] using hcount
     _ ↔ Squarefree n := by
       simpa [Stripping.ascendingFactors] using
         (Nat.squarefree_iff_nodup_primeFactorsList hn).symm
