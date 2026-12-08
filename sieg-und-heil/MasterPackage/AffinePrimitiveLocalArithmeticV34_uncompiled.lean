@@ -1,12 +1,13 @@
-import MasterPackage.AffineSingularSeriesPositivityV33
+import MasterPackage.Challengers
 
 set_option autoImplicit false
 noncomputable section
 
+open scoped BigOperators
+
 namespace MasterPackage.AffinePrimitiveLocalArithmeticV34
 
 open ChallengerDefinitions
-open AffinePrimePowerNativeBoundV32
 
 attribute [local instance] Classical.propDecidable
 
@@ -14,11 +15,21 @@ attribute [local instance] Classical.propDecidable
 # V34 primitive affine arithmetic — UNCOMPILED
 
 The first isolated arithmetic rib contains only coefficient primitivity,
-ratio rigidity, and the elementary envelope bounds.  It deliberately stops
-before any `ZMod` root construction.  This makes the first identities a
-separate native target rather than coupling them to the complete local-root
-argument.
+ratio rigidity, and elementary finite-system envelope bounds.  It imports the
+literal affine definitions directly and does not import V32 or V33.  Thus its
+future native target can reach these first identities without rebuilding the
+prime-power contamination or singular-series layers.
 -/
+
+/-- A local finite-system coefficient envelope used by the staged V34 proof. -/
+def affineEnvelopeCoefficientV34 (S : FiniteAffineSystem) : ℕ :=
+  1 + ∑ L ∈ S.forms, (L.slope + L.intercept)
+
+/-- The staged coefficient envelope is positive. -/
+theorem affineEnvelopeCoefficientV34_pos (S : FiniteAffineSystem) :
+    0 < affineEnvelopeCoefficientV34 S := by
+  unfold affineEnvelopeCoefficientV34
+  omega
 
 /-- Admissibility forces each affine form to have coprime coefficients. -/
 theorem affine_coefficients_coprime
@@ -36,7 +47,7 @@ theorem affine_coefficients_coprime
 /-- Positive primitive coefficient pairs are determined by their ratio. -/
 theorem affine_eq_of_cross_products
     (L K : AffineForm)
-    (hLa : 0 < L.slope) (hKa : 0 < K.slope)
+    (hLa : 0 < L.slope) (_hKa : 0 < K.slope)
     (hL : Nat.Coprime L.slope L.intercept)
     (hK : Nat.Coprime K.slope K.intercept)
     (hcross : L.slope * K.intercept = K.slope * L.intercept) :
@@ -62,26 +73,26 @@ theorem affine_eq_of_cross_products
   cases K
   simp_all
 
-/-- Each coefficient is bounded by the fixed finite-system envelope. -/
+/-- Each coefficient is bounded by the staged finite-system envelope. -/
 theorem affine_coefficients_le_envelope
     (S : FiniteAffineSystem) (L : AffineForm) (hL : L ∈ S.forms) :
-    L.slope ≤ affineEnvelopeCoefficient S ∧
-      L.intercept ≤ affineEnvelopeCoefficient S := by
+    L.slope ≤ affineEnvelopeCoefficientV34 S ∧
+      L.intercept ≤ affineEnvelopeCoefficientV34 S := by
   have h : L.slope + L.intercept ≤
       ∑ K ∈ S.forms, (K.slope + K.intercept) := by
     exact Finset.single_le_sum
       (f := fun K : AffineForm => K.slope + K.intercept)
       (fun K _ => Nat.zero_le (K.slope + K.intercept)) hL
-  unfold affineEnvelopeCoefficient
+  unfold affineEnvelopeCoefficientV34
   omega
 
-/-- A prime above the squared envelope exceeds every slope. -/
+/-- A prime above the squared staged envelope exceeds every slope. -/
 theorem slope_lt_of_large_prime
     (S : FiniteAffineSystem) (L : AffineForm) (hL : L ∈ S.forms)
-    (p : ℕ) (hp : affineEnvelopeCoefficient S ^ 2 < p) :
+    (p : ℕ) (hp : affineEnvelopeCoefficientV34 S ^ 2 < p) :
     L.slope < p := by
-  let A := affineEnvelopeCoefficient S
-  have hA : 1 ≤ A := affineEnvelopeCoefficient_pos S
+  let A := affineEnvelopeCoefficientV34 S
+  have hA : 1 ≤ A := affineEnvelopeCoefficientV34_pos S
   have hAsq : A ≤ A ^ 2 := by
     calc
       A = A * 1 := by simp
@@ -93,7 +104,7 @@ theorem slope_lt_of_large_prime
 theorem cross_product_lt_of_large_prime
     (S : FiniteAffineSystem) (L K : AffineForm)
     (hL : L ∈ S.forms) (hK : K ∈ S.forms)
-    (p : ℕ) (hp : affineEnvelopeCoefficient S ^ 2 < p) :
+    (p : ℕ) (hp : affineEnvelopeCoefficientV34 S ^ 2 < p) :
     L.slope * K.intercept < p := by
   have h := Nat.mul_le_mul
     (affine_coefficients_le_envelope S L hL).1
@@ -101,6 +112,7 @@ theorem cross_product_lt_of_large_prime
   rw [← pow_two] at h
   exact h.trans_lt hp
 
+#print axioms MasterPackage.AffinePrimitiveLocalArithmeticV34.affineEnvelopeCoefficientV34_pos
 #print axioms MasterPackage.AffinePrimitiveLocalArithmeticV34.affine_coefficients_coprime
 #print axioms MasterPackage.AffinePrimitiveLocalArithmeticV34.affine_eq_of_cross_products
 #print axioms MasterPackage.AffinePrimitiveLocalArithmeticV34.affine_coefficients_le_envelope
