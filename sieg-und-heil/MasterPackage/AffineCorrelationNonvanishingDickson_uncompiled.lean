@@ -52,11 +52,13 @@ theorem POSITIVE_UPPER_MASS_TO_COFINAL_PATTERN
     hMass (max (max N (R + 1)) (M + 1))
   have hNbase : N ≤ max (max N (R + 1)) (M + 1) :=
     le_trans (le_max_left N (R + 1)) (le_max_left _ _)
+  have hRbase : R + 1 ≤ max (max N (R + 1)) (M + 1) :=
+    le_trans (le_max_right N (R + 1)) (le_max_left _ _)
   have hMbase : M + 1 ≤ max (max N (R + 1)) (M + 1) :=
     le_max_right _ _
   have hNX : N ≤ X := hNbase.trans hXN
-  have hRX : R ≤ X := by omega
-  have hMX : M ≤ X := by omega
+  have hRX : R ≤ X := (Nat.le_succ R).trans (hRbase.trans hXN)
+  have hMX : M ≤ X := (Nat.le_succ M).trans (hMbase.trans hXN)
   have hContamDist := hN X hNX
   have hContamAbs :
       |affinePrimePowerContamination S 1 X / (X : ℝ)| < δ / 2 := by
