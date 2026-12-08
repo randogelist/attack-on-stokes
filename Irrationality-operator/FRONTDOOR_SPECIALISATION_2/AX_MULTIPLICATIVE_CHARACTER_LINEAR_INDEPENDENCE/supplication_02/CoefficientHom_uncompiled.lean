@@ -1,4 +1,4 @@
-import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.SUB_PACKAGE_MAIN
+import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.«main-endpoints».Endpoint_uncompiled
 
 /-! AX01: concrete adapter, conditional on AX02. Initial uncompiled source. -/
 noncomputable section
