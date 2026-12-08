@@ -40,22 +40,24 @@ Start with:
 12. [Universal factor-extrema roots](A_TIER/EXTENDED_IDENTITY_ROOTS_V10.json)
 13. [Priority Fourier geometry and finite-budget roots](A_TIER/EXTENDED_IDENTITY_ROOTS_V11.json)
 14. [QNSED and whole-space QFA closure roots](A_TIER/EXTENDED_IDENTITY_ROOTS_V12.json)
-15. [Grand-RH and PLSI atlas](A_TIER/GRAND_RH_PLSI_IDENTITIES.md)
-16. [NSE, QFB, and computability atlas](A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md)
-17. [NSE smallness and decomposition atlas](A_TIER/NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md)
-18. [Priority Fourier geometry atlas](A_TIER/PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md)
-19. [QNSED and physical QFA closure atlas](A_TIER/QNSED_QFA_CLOSURE_IDENTITIES.md)
-20. [Strong Measureman fixed-law atlas](A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md)
-21. [Dimension/domain assembly atlas](A_TIER/DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md)
-22. [GGH density and Ehrenfest atlas](A_TIER/GGH_DENSITY_EHRENFEST_IDENTITIES.md)
-23. [Arithmetic and certificate atlas](A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md)
-24. [Analytic minFac GP atlas](A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md)
-25. [Factor-extrema and divisor-duality atlas](A_TIER/FACTOR_EXTREMA_DUALITY_IDENTITIES.md)
-26. [Yang–Mills transfer atlas](A_TIER/YANG_MILLS_TRANSFER_IDENTITIES.md)
-27. [Audit-target manifest](A_TIER/GLOBAL_AUDIT_TARGETS.json)
-28. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
-29. [QUANTUM_EXCLUSION specification](docs/QUANTUM_EXCLUSION.md)
-30. [MMSM endpoint register](endpoints/MMSM_ENDPOINTS.md)
+15. [Fourierman analytic primitive roots](A_TIER/EXTENDED_IDENTITY_ROOTS_V13.json)
+16. [Grand-RH and PLSI atlas](A_TIER/GRAND_RH_PLSI_IDENTITIES.md)
+17. [NSE, QFB, and computability atlas](A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md)
+18. [NSE smallness and decomposition atlas](A_TIER/NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md)
+19. [Priority Fourier geometry atlas](A_TIER/PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md)
+20. [Fourierman analytic primitive atlas](A_TIER/FOURIERMAN_ANALYTIC_PRIMITIVES_IDENTITIES.md)
+21. [QNSED and physical QFA closure atlas](A_TIER/QNSED_QFA_CLOSURE_IDENTITIES.md)
+22. [Strong Measureman fixed-law atlas](A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md)
+23. [Dimension/domain assembly atlas](A_TIER/DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md)
+24. [GGH density and Ehrenfest atlas](A_TIER/GGH_DENSITY_EHRENFEST_IDENTITIES.md)
+25. [Arithmetic and certificate atlas](A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md)
+26. [Analytic minFac GP atlas](A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md)
+27. [Factor-extrema and divisor-duality atlas](A_TIER/FACTOR_EXTREMA_DUALITY_IDENTITIES.md)
+28. [Yang–Mills transfer atlas](A_TIER/YANG_MILLS_TRANSFER_IDENTITIES.md)
+29. [Audit-target manifest](A_TIER/GLOBAL_AUDIT_TARGETS.json)
+30. [Package README](B-Tier-Lean-Tree-Mirror/README.md)
+31. [QUANTUM_EXCLUSION specification](docs/QUANTUM_EXCLUSION.md)
+32. [MMSM endpoint register](endpoints/MMSM_ENDPOINTS.md)
 
 ## Current MasterPackage dependency surface
 
@@ -188,7 +190,7 @@ cross-domain equivalence remain open.
 
 ## Priority Fourier geometry and finite-budget continuation
 
-The priority layer now records exact all-dimensional Fourier-sector and phase
+The priority layer records exact all-dimensional Fourier-sector and phase
 identities together with the strongest current finite-budget continuation
 front.
 
@@ -211,6 +213,35 @@ The Euclidean and periodic pointwise capstones continue the **same supplied
 physical velocity** past the cap. Their finite weighted time budget, front,
 resolvent, solenoidal, and matching interfaces remain explicit inputs. They do
 not prove finite budget for every possible front.
+
+## Fourierman analytic primitive layer
+
+The continuation capstones rest on a now separately indexed exact primitive
+package:
+
+```text
+canonical finite-axis sorting and unique rank inversion;
+measurable coordinate-order sectors with exact Euclidean/periodic H1
+Pythagoras and boundary tie handling;
+relative-phase and common-phase cross-spectrum formulas;
+exact beta-kernel mass pi;
+projected heat-convolution bound b^(-1/2);
+quarter-power Duhamel bound pi/sqrt(nu);
+exact whole-space enstrophy/Fourier normalization;
+all-dimensional lattice shell and heat-mass estimates;
+continuous positive-lag operator-valued heat kernel;
+unique contraction-ball mild path;
+restart time nu^3/(128*pi^3*C^2*Q^2);
+terminal dyadic lower bound proportional to log 2;
+pressure L1 and weighted bounds with conservative splitting;
+Hermitian preservation and real Euclidean/torus velocity-pressure readout.
+```
+
+This resolves the local analytic construction and complex-to-real reconstruction
+seams for a selected slice. It does not prove that the temporal Fourierman
+budget is finite for every physical front, nor that an arbitrary constructed
+restart matches the supplied preterminal velocity without the explicit matching
+interfaces.
 
 ## QNSED and physical QFA
 
@@ -394,6 +425,10 @@ Historical and current receipts remain attached only to their exact source
 commits, packages, targets, workers, runs, and attempts. Source publication or
 a static register does not establish a native work pass, final certification,
 database admission, or a compiled theorem binary.
+
+The current V13 primitive source is registered and indexed, but no
+request-bound native work pass for the combined primitive package is asserted.
+The absence of such a receipt is recorded as unverified, not as failure.
 
 Compilation requires an explicitly assigned native E-backed WSL Leaner worker
 under [CI_WORKFLOW.md](CI_WORKFLOW.md) and [ci/workflow.json](ci/workflow.json).
