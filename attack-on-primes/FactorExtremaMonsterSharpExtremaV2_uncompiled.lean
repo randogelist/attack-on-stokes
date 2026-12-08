@@ -64,8 +64,9 @@ theorem pairwise_eq_of_sortedLE_sortedGE_v2 {factors : List ℕ}
     factors.Pairwise (· = ·) := by
   have hBoth :
       factors.Pairwise (fun a b : ℕ => a ≤ b ∧ a ≥ b) :=
-    pairwise_and_iff.mpr ⟨hle.pairwise, hge.pairwise⟩
-  exact hBoth.imp fun _ _ h => Nat.le_antisymm h.1 h.2
+    pairwise_and_iff.2 ⟨hle.pairwise, hge.pairwise⟩
+  exact List.Pairwise.imp
+    (fun h => Nat.le_antisymm h.1 h.2) hBoth
 
 /-- Any two members of a pairwise-equality list are equal. -/
 theorem eq_of_mem_of_mem_of_pairwise_eq_v2 {α : Type*}
