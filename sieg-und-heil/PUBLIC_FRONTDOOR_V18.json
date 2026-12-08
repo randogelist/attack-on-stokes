@@ -1,0 +1,31 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v18",
+  "classification": "B_TIER_GENUINE_HERGLOTZ_RECIPROCAL_TAIL_PREPARED_UNVERIFIED",
+  "generic_theorem": "MasterPackage.PublicFrontdoorV18.MASTER_PACKAGE_GENUINE_HERGLOTZ_RECIPROCAL_TAIL_PUBLIC_CONDITIONAL_CLOSURE_V18",
+  "native_cayley_theorem": "MasterPackage.PublicFrontdoorV18.NATIVE_CAYLEY_MASTER_PACKAGE_GENUINE_HERGLOTZ_RECIPROCAL_TAIL_PUBLIC_CONDITIONAL_CLOSURE_V18",
+  "semantic_repairs": {
+    "analytic_on_upper_half_plane": true,
+    "nonnegative_imaginary_part": true,
+    "legacy_herglotz_data_used_only_as_forgetful_convergence_carrier": true
+  },
+  "quantitative_tail": {
+    "rate": "1 / (N + 1)",
+    "abstract_tail_small_field_removed": true,
+    "derived_interface": "MasterPackage.TailMajorantBKQRHerglotzRib.HerglotzTailMajorantData"
+  },
+  "remaining_explicit_frontiers": [
+    "six concrete AHVR sector obligations",
+    "AHVR<->canonical GP pointwise rib",
+    "exact BKQR/Herglotz marked-coordinate sampling",
+    "finite-coordinate reciprocal profile and target error estimates"
+  ],
+  "evidence": {
+    "source_commit": "065401917c9751e36f682789cab593082c77017b",
+    "target": "+MasterPackage.CurrentTopDownAuditV18:leanArts",
+    "native_work_check": "NOT_SUBMITTED",
+    "submission_obstruction": "bounded sieg cyclic generation axlink-r5 remains ACTIVE; no new exact worker assignment was supplied for an ordinary request",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
