@@ -25,13 +25,15 @@ open NativeCayleyMinimalAX
 Zero-line is represented by a complete countable presentation of actual
 nontrivial zeros. All arithmetic normalized/cutoff laws are explicit GP traces.
 Only the one-point AHVR/canonical-GP equivalence remains as a logical bridge.
+The bridge packet contains actual presentation data, so this frontier lives in
+`Type`.
 -/
 
 structure MASTER_FRONTIER_V17
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
     (D : GenuineHerglotzData)
-    (AX : MinimalAXInputs) : Prop where
+    (AX : MinimalAXInputs) where
   SECTORS :
     SixSectorObligationsMinimal U AX
   AHVR_GP_ONE_POINT_ZERO_PRESENTATION_AND_SINGULAR_SERIES :
@@ -69,7 +71,7 @@ theorem MASTER_FRONTIER_V17_CLOSES_V25
 abbrev NATIVE_CAYLEY_MASTER_FRONTIER_V17
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
-    (D : GenuineHerglotzData) : Prop :=
+    (D : GenuineHerglotzData) :=
   MASTER_FRONTIER_V17 U M D NATIVE_CAYLEY_MINIMAL_AX_INPUTS
 
 /-- Native-Cayley V17 frontier closes the current V25 capstone. -/
