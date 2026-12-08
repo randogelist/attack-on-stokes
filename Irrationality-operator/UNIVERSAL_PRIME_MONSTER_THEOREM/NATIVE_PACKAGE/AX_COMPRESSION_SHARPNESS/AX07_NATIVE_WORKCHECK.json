@@ -1,0 +1,43 @@
+{
+  "node": "AX07",
+  "folder": "AX_COMPRESSION_SHARPNESS",
+  "classification": "INDEPENDENT_NATIVE_ENDPOINT_PREPARED_UNCOMPILED",
+  "scope": "AX07 only",
+  "root": "UniversalPrimeMonsterTheorem.ax07_native",
+  "signature": "(q : ℕ) [Fact q.Prime] : AX07SharpnessPackage q",
+  "binary_endpoint": "UniversalPrimeMonsterTheorem.ax07_binary_native",
+  "local_assembly": "UniversalPrimeMonsterTheorem.ax07_of_polynomial_bound",
+  "mathematical_hypotheses": [
+    "Fact q.Prime"
+  ],
+  "conclusions": [
+    "PowerImageWitness q",
+    "BalancedPowerWitness q",
+    "DivisorDegreeSharp q",
+    "DivisorDepthSharp q",
+    "AX07BinarySharp q"
+  ],
+  "dependency_nodes": [
+    "CORE",
+    "AX01",
+    "AX02",
+    "AX03",
+    "AX04",
+    "AX05"
+  ],
+  "direct_import_of_main_root": false,
+  "conditional_facade_unchanged": true,
+  "previous_verified_source": "2a216a7d3421774919e03413363a73861efc2610",
+  "previous_verified_root": "UniversalPrimeMonsterTheorem.UNIVERSAL_PRIME_MONSTER_THEOREM_native_candidate",
+  "previous_evidence": "../../UNCONDITIONAL_FORMAL_CLOSURE.json",
+  "previous_run": "48172730363",
+  "previous_job": "147854791283",
+  "package": "Irrationality-operator",
+  "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_COMPRESSION_SHARPNESS.NativeWorkCheck:leanArts",
+  "worker_role": "AX07",
+  "compiler_slot_for_independent_endpoint": null,
+  "submitted": false,
+  "work_pass": false,
+  "final_certification": false,
+  "notes": "Previously compiled providers and existing root are preserved; their evidence does not certify these newly introduced declarations. No inferred physical worker assignment; no dispatch."
+}

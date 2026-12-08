@@ -6,3 +6,16 @@ References: E01 E03 E04 E05 E06 E07 E22 C07 (package-root endpoints/B-Tier.txt)
 S1 Power image: Let 2<=s<=q, m=s-1 divide q-1, d=(q-1)/m>=1. F=X^d. For x!=0, (x^d)^m=1 by Fermat, so nonzero image has at most m values. Each nonzero output has <=d preimages by root counting; counting q-1 nonzero inputs gives at least m outputs. Add zero. No cyclic group assumption.
 S2 Sharp degree: F=X^d has degree d, and AX04 forces >=d for s outputs. s=2 always works with d=q-1, including q=2. Nondivisor cases only lower bounds.
 S3 Sharp depth: For 1<=d<=2^t, induct on t and split d>1 into positive exponents <=2^(t-1). This constructs balanced expression depth <=t. AX05 forces least t with d<=2^t. No claim of exact shared multiplication count.
+
+AX07 INDEPENDENT NATIVE ENDPOINT — SOURCE PREPARATION
+Status: PREPARED_UNCOMPILED
+Preserve original SUB_PACKAGE_MAIN.lean and all previously checked proof bodies.
+main-endpoints/NativeEndpoint.lean: AX07SharpnessPackage, ax07_of_polynomial_bound,
+  ax07_native, ax07_binary_native.
+NATIVE_SUB_PACKAGE_MAIN.lean: independent facade.
+NativeWorkCheck.lean: six arbitrary-prime applications and three axiom readouts.
+Actual power-image provider lower bound uses AX04; upper bound uses roots of X^m-1.
+This supersedes only the proposed S1 proof route above, not its statement.
+AX07_NATIVE_WORKCHECK.json records exact existing evidence and the new check target.
+No new mathematical premise, no claim of optimal shared multiplication count,
+no import of the public MonsterPackage root, and no new native pass claimed.
