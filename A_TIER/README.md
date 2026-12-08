@@ -19,7 +19,7 @@ This directory separates objects that must not be conflated:
 | File | Role | Evidence boundary |
 |---|---|---|
 | [`../A-TIERABLE-AXIOMS.md`](../A-TIERABLE-AXIOMS.md) | Historical central register for the canonical AX batch, equivalence atlases, the original MasterPackage architecture, MMSM, QUANTUM_EXCLUSION, and GGH. | Static source register; later files below supersede its active MasterPackage dependency surface. |
-| [`CURRENT_IDENTITY_INDEX.json`](CURRENT_IDENTITY_INDEX.json) | Compact current-state precedence index across MasterPackage V16, all-cell MMSM, Strong Measureman, Priority Fourier geometry, QNSED/QFA, GGH, PDE/computability, arithmetic, and Yang–Mills. | Static current-state metadata; no theorem or evidence promotion. |
+| [`CURRENT_IDENTITY_INDEX.json`](CURRENT_IDENTITY_INDEX.json) | Compact current-state precedence index across MasterPackage V16, all-cell MMSM, Strong Measureman, Priority Fourier geometry, Fourierman analytic primitives, QNSED/QFA, GGH, PDE/computability, arithmetic, and Yang–Mills. | Static current-state metadata; no theorem or evidence promotion. |
 | [`AXIOM_IDENTITY_STRENGTH_MATRIX.md`](AXIOM_IDENTITY_STRENGTH_MATRIX.md) | Separates definitional identities, exact theorems, limit passages, equivalences, receivers, visible axioms, target-strength frontiers, and evidence stages. | Classification and anti-circularity register only. |
 | [`MASTERPACKAGE_CURRENT_FRONTIER_V16.md`](MASTERPACKAGE_CURRENT_FRONTIER_V16.md) | Current uniform-truncation MasterPackage frontier: native Cayley carrier, six sectors, canonical moment tower, marked sampling, and controlled finite truncations. | Current static dependency register. The V16 request is `SUBMITTED / UNKNOWN`. |
 | [`MASTERPACKAGE_CURRENT_FRONTIER_V13.md`](MASTERPACKAGE_CURRENT_FRONTIER_V13.md) | Sampling-stage predecessor: removes the opaque Herglotz-to-BKQR direction and leaves one-way BKQR reconstruction. | Superseded by V16 for the reconstruction boundary; retained for provenance. |
@@ -30,6 +30,7 @@ This directory separates objects that must not be conflated:
 | [`NSE_QFB_COMPUTABILITY_IDENTITIES.md`](NSE_QFB_COMPUTABILITY_IDENTITIES.md) | Periodic action/lifetime, X=REGULAR, QFB, QFA, infinitesimal-QF, bounded Turing core, FRONTKNOB, and finite-depth extinction. | Conditional PDE/computability atlas; no universal regularity or recursive native implementation is supplied. |
 | [`NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md`](NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md) | Exact zero datum, critical H^(1/2) smallness, corrected large-2D3C decomposition, class noninclusions, and the rough coordinate-invariant `NSE_NOH` conditional assembly. | Mixed exact theorem, B-Tier theorem, receiver, historical component, and frozen-target status. |
 | [`PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md`](PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md) | Dimensional H1 sectors, phase/helical power, preterminal enstrophy, action–lifetime identities, finite-budget Fourierman restart, uniform trace, pressure, and pointwise continuation. | Finite-budget continuation is theoremic from explicit front/budget hypotheses; universal budget finiteness is not supplied. |
+| [`FOURIERMAN_ANALYTIC_PRIMITIVES_IDENTITIES.md`](FOURIERMAN_ANALYTIC_PRIMITIVES_IDENTITIES.md) | Finite-axis sorting, measurable sector Pythagoras, exact heat constants, whole-space/lattice heat bounds, L1 fixed-point restart, dyadic budget lower bounds, pressure, Hermitian symmetry, and real readout. | Exact primitive identities support the endpoint theorems but do not prove universal temporal-budget finiteness or physical-front matching. |
 | [`QNSED_QFA_CLOSURE_IDENTITIES.md`](QNSED_QFA_CLOSURE_IDENTITIES.md) | QFA normal forms, sharp H1 restarts, local and finite-horizon anchors, QFB localization, box witnesses, countable-time compactness, and periodic/native tail receivers. | Seven declarations have a historical exact-revision WSL receipt; full all-data physical QFA remains open. |
 | [`STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md`](STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md) | Null-ideal, window quotient, global/intersection, finite-section, tight-subsequence, atlas, small-sector, half-line gluing, and T³ fixed-law identities. | Exact generic theorems are separated from the still-open T³/R³ full-mass providers. |
 | [`DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md`](DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md) | Direct all-cell MMSM assembly, window/action route choice, prefix/capped bridges, ordinary domain equivalence, and optional fixed-law cross-domain transfer. | Logical assembly does not construct per-cell providers or a law-preserving transfer. |
@@ -50,6 +51,7 @@ This directory separates objects that must not be conflated:
 | [`EXTENDED_IDENTITY_ROOTS_V10.json`](EXTENDED_IDENTITY_ROOTS_V10.json) | Universal factor-extrema, divisor-complement, Mellin/Gibbs, tropical, and prime-power roots. | Prepared universal arithmetic source without a native work pass. |
 | [`EXTENDED_IDENTITY_ROOTS_V11.json`](EXTENDED_IDENTITY_ROOTS_V11.json) | Priority Fourier geometry, action–lifetime, late restart, uniform endpoint trace, physical evolution, pressure, and finite-budget pointwise continuation roots. | Current composite Fourierman source has no request-bound work pass located by this static audit. |
 | [`EXTENDED_IDENTITY_ROOTS_V12.json`](EXTENDED_IDENTITY_ROOTS_V12.json) | QNSED/QFA normal forms, local and finite-horizon anchors, box witnesses, compactness, comparison, and full-QFA receivers. | Historical receipt is exact-revision and declaration-scoped; the full target remains open. |
+| [`EXTENDED_IDENTITY_ROOTS_V13.json`](EXTENDED_IDENTITY_ROOTS_V13.json) | Fourierman finite-axis, sector, heat, lattice, L1 operator, unique restart, dyadic budget, pressure, Hermitian, and real-readout primitives. | Current primitive source is present; no request-bound work pass for the combined V13 package is asserted. |
 | [`A_TIERABLE_AXIOM_IDENTITY_ATLAS.json`](A_TIERABLE_AXIOM_IDENTITY_ATLAS.json) | Visible AX declarations, identity packages, local admissions, open providers, and anti-circularity rules. | Metadata only; not a kernel audit. |
 | [`AXIOM_ELIMINATION_ROADMAP.md`](AXIOM_ELIMINATION_ROADMAP.md) | Proof-recovery order from finite identities through object identification, bridges, MasterPackage, MMSM, and native GGH. | Planning document; no theorem or worker evidence. |
 | [`CURRENT_DEPENDENCY_GRAPH_V16.md`](CURRENT_DEPENDENCY_GRAPH_V16.md) | Current V16 and analytic-minFac dependency diagrams. | Current visualization only; open/provider nodes remain premises. |
@@ -119,7 +121,7 @@ Measureman transfer.
 
 ## Priority Fourier geometry and finite-budget continuation
 
-The priority identity layer now records:
+The priority identity layer records:
 
 ```text
 exact H1 coordinate-order sector partitions on R^d and T^d;
@@ -139,6 +141,33 @@ same-velocity pointwise NSE continuation past a cap from finite budget.
 The strongest endpoint is conditional on the displayed physical-front,
 resolvent, matching, and finite-budget interfaces. It does not prove that every
 front has finite budget.
+
+## Fourierman analytic primitive layer
+
+The primitive package below that capstone is now separately indexed:
+
+```text
+canonical finite-axis sorting with exact inverse ranks and uniqueness;
+measurable coordinate-order sectors with boundary tie handling;
+exact Euclidean and periodic H1 Pythagoras;
+relative-phase and common-phase cross-spectrum formulas;
+exact inverse-square-root time-kernel mass pi;
+projected heat-convolution L1 bound b^(-1/2);
+Duhamel bound pi/sqrt(nu) for quarter-power input singularities;
+exact whole-space enstrophy/Fourier normalization;
+all-dimensional lattice shell and heat-mass estimates;
+continuous operator-valued positive-lag heat kernel;
+unique contraction-ball mild path;
+restart time nu^3/(128*pi^3*C^2*Q^2);
+terminal dyadic lower bound proportional to log 2;
+pressure L1 and weighted bounds with exact conservative splitting;
+Hermitian preservation and real Euclidean/torus velocity-pressure readout.
+```
+
+These are exact primitive identities and local quantitative theorems. The
+remaining global seam is not the fixed-point construction itself, but proving
+finite temporal budget for the supplied front and matching the constructed
+restart to that same physical velocity.
 
 ## QNSED and physical QFA
 
@@ -286,7 +315,10 @@ EXTENDED_IDENTITY_ROOTS_V11.json
   = Priority Fourier geometry and finite-budget endpoint delta;
 
 EXTENDED_IDENTITY_ROOTS_V12.json
-  = QNSED/QFA anchors, compactness, and closure-receiver delta.
+  = QNSED/QFA anchors, compactness, and closure-receiver delta;
+
+EXTENDED_IDENTITY_ROOTS_V13.json
+  = Fourierman analytic primitives and local fixed-point delta.
 ```
 
 Read the strength class, inputs, and limitation with every declaration. An
@@ -311,8 +343,8 @@ source revision `37fdf3fe60a8f55f75f226c61307581a4bdb5058`. It does not certify
 current main or the full physical QFA target.
 
 No request-bound native result was located by this static audit for the current
-composite Fourierman endpoint modules. This is recorded as unknown/unverified,
-not as failure.
+composite Fourierman endpoint modules or the combined V13 primitive package.
+This is recorded as unknown/unverified, not as failure.
 
 No assistant-local Lean, Lake, kernel audit, hashing, status polling, worker
 submission, or evidence promotion was performed for this documentation batch.
