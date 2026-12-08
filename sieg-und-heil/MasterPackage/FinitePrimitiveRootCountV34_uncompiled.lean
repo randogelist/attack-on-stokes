@@ -45,9 +45,12 @@ theorem localRootCount_le_card_of_primitive
     have hr' := pick_spec r hr
     have hs' := pick_spec s hs
     rw [← he] at hs'
-    exact root_unique_of_primitive (pick r) (h _ hr'.1) p r s hp
-      (Finset.mem_range.mp (Finset.mem_filter.mp hr).1)
-      (Finset.mem_range.mp (Finset.mem_filter.mp hs).1) hr'.2 hs'.2
+    have hrp : r < p :=
+      Finset.mem_range.mp (Finset.mem_filter.mp hr).1
+    have hsp : s < p :=
+      Finset.mem_range.mp (Finset.mem_filter.mp hs).1
+    exact root_unique_of_primitive (pick r) (h _ hr'.1)
+      p r s hp hrp hsp hr'.2 hs'.2
 
 /-- Primitive forms cannot cover every residue once the prime exceeds their number. -/
 theorem avoiding_residue_of_card_lt_prime
