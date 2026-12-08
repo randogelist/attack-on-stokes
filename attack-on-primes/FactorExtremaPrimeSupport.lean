@@ -203,9 +203,22 @@ theorem primeSupportWidth_eq_zero_iff_primePower {n : ℕ} (hn : 1 < n) :
     exact_mod_cast Nat.minFac_pos n
   have hmaxpos : (0 : ℝ) < (maxPrimeFactor n : ℝ) := by
     exact_mod_cast (maxPrimeFactor_prime hn).pos
-  rw [primeSupportWidth, sub_eq_zero,
-    Real.strictMonoOn_log.injOn hminpos hmaxpos]
-  exact MINFAC_EQ_MAX_PRIME_FACTOR_IFF_PRIME_POWER hn
+  constructor
+  · intro hwidth
+    have hlog :
+        Real.log (maxPrimeFactor n : ℝ) = Real.log (n.minFac : ℝ) := by
+      unfold primeSupportWidth at hwidth
+      linarith
+    have hcast : (maxPrimeFactor n : ℝ) = (n.minFac : ℝ) :=
+      Real.log_injOn_pos hmaxpos hminpos hlog
+    have hnat : maxPrimeFactor n = n.minFac := by
+      exact_mod_cast hcast
+    exact (MINFAC_EQ_MAX_PRIME_FACTOR_IFF_PRIME_POWER hn).mp hnat.symm
+  · intro hpow
+    have hEq : n.minFac = maxPrimeFactor n :=
+      (MINFAC_EQ_MAX_PRIME_FACTOR_IFF_PRIME_POWER hn).mpr hpow
+    unfold primeSupportWidth
+    rw [← hEq, sub_self]
 
 /-- Bundled tropical endpoint laws. -/
 def TropicalPrimeSupportLaws : Prop :=
