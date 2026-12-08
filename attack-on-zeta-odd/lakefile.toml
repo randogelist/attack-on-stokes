@@ -79,3 +79,7 @@ name = "PearsonPochhammerArithmetic_uncompiled"
 # Opt-in one-hit L1 RNG implication spine (prepared, uncompiled).
 [[lean_lib]]
 name = "Zeta7L1RNG_uncompiled"
+
+# Opt-in concrete finite-code L1 RNG registry, separate from the first request.
+[[lean_lib]]
+name = "Zeta7L1RNGRegistry_uncompiled"
