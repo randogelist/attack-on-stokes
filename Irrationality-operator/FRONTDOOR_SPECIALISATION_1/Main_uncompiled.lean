@@ -1,4 +1,5 @@
 import FRONTDOOR_SPECIALISATION_1.WX_FRONTDOOR_HAUSDORFF_TRANSFER.Input_uncompiled
+import FRONTDOOR_SPECIALISATION_1.WX_FIXED_PRIME_SCALING.Derived_uncompiled
 import Frontdoor.ProjectAssembly
 
 /-!
@@ -22,8 +23,8 @@ structure WXInputs where
   primes : PrimeFamily
   WX01 : WX_PADIC_RESIDUE_MAP primes
   WX02 : WX_KREIN_PADIC_INTERSECTION primes WX01
-  WX03 : WX_FIXED_PRIME_SCALING primes WX01 WX02
-  WX04 : WX_PRIME_LOCAL_SPECTRAL_LIMIT primes WX01 WX02 WX03
+  WX04 : WX_PRIME_LOCAL_SPECTRAL_LIMIT primes WX01 WX02
+    (wxFixedPrimeScaling_of_kreinRank primes WX01 WX02)
   WX05 : WX_PRIME_COVARIANCE_MOMENT_RANK primes WX04.measure
   WX06 : WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE primes WX04.measure
   WX07 : WX_FUNCTION_SPECIALISATION
@@ -70,9 +71,10 @@ theorem code_exists_of_mem_H (b : ℕ) (s : ℝ) {x : ℝ}
   rw [hdigits]
   exact he
 
-/-- The actual top-layer implication: the eight mandatory named WX
-inputs, on one common carrier, yield full-critical-Hausdorff-measure
-prime-local functional algebraic independence over Q(z). -/
+/-- The actual top-layer implication: the seven independent WX input records
+(WX01, WX02, WX04–WX08), on one common carrier, yield full-critical-
+Hausdorff-measure prime-local functional algebraic independence over Q(z).
+WX03 is derived internally from the WX02 quantitative rank bound. -/
 theorem FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE
     (W : WXInputs) : T3Target W.primes W.WX04.measure := by
   classical
