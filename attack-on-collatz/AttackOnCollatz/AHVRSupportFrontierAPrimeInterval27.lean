@@ -26,6 +26,20 @@ def frontierAGeneratedPrimeIntervalCert27
   leftSteps := frontierAStepsToTwoFuel27 fuel p
   rightSteps := 0
 
+/-- A single accepted generated certificate proves that its source reaches
+`1`. This is the proof-producing fallback when an aggregate list checker is too
+large for kernel normalization. -/
+theorem frontierAPrime_reaches_one_of_generatedCertCheck
+    {fuel p : ℕ}
+    (hcheck : FrontierACheckPrimeCoalescenceCert27 p
+      (frontierAGeneratedPrimeIntervalCert27 fuel p) = true) :
+    ReachesOne p := by
+  have hvalid : FrontierAValidPrimeCoalescenceCert27 p
+      (frontierAGeneratedPrimeIntervalCert27 fuel p) :=
+    (frontierACheckPrimeCoalescenceCert27_eq_true_iff p
+      (frontierAGeneratedPrimeIntervalCert27 fuel p)).1 hcheck
+  exact reachesOne_of_validPrimeCoalescenceCert27_to_two hvalid rfl rfl
+
 /-- Independent Boolean checker for one closed prime interval. -/
 def frontierAGeneratedPrimeIntervalCheck27
     (L U fuel : ℕ) : Bool :=
