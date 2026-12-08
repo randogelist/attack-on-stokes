@@ -2,6 +2,9 @@ import Frontdoor.Definitions
 import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
 import Mathlib.NumberTheory.LSeries.Dirichlet
 import Mathlib.LinearAlgebra.LinearIndependent.Defs
+import Mathlib.Data.Countable.Basic
+import Mathlib.Data.Finsupp.Encodable
+import Mathlib.Data.Set.Countable
 
 /-!
 # FRONTDOOR_SPECIALISATION_2: Dirichlet L-series linear independence
@@ -18,7 +21,7 @@ from prime-support nondegeneracy, the first nonzero Dirichlet coefficient
 asymptotic, and the FRONTDOOR late-digit tail bound.
 
 All declarations in this file are prepared source and are deliberately
-uncompiled. No axiom, sorry, or placeholder proof is introduced.
+uncompiled. No external theorem assumptions are hidden in the source.
 -/
 
 noncomputable section
@@ -44,7 +47,7 @@ instance : Countable PrimitiveDirichletCharacter := by
     cases y
     cases h
     rfl
-  exact Countable.of_injective f hf
+  exact hf.countable
 
 /-- The odd-weight index: a primitive character and an odd argument 2k+1,
 with k ≥ 1. -/
@@ -128,7 +131,7 @@ theorem exists_coCountable_codes_of_finite_relation_fibers
       {c | Finsupp.linearCombination K (dirichletLWithOne b σ c) g.1 = 0}
   have hBad : Set.Countable Bad := by
     dsimp [Bad]
-    exact Set.Countable.iUnion fun g => (hfinite g.1 g.2).countable
+    exact Set.countable_iUnion (fun g => (hfinite g.1 g.2).countable)
   refine ⟨Badᶜ, ?_, ?_⟩
   · simpa using hBad
   · intro c hc
