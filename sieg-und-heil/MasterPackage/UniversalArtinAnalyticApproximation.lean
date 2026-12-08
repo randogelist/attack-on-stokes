@@ -1,5 +1,4 @@
 import MasterPackage.UniversalCayleyArtinOrderBridge
-import MasterPackage.UniversalCayleyApproximateTransport
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Analytic.IsolatedZeros
 
@@ -13,7 +12,6 @@ namespace MasterPackage.UniversalArtinAnalyticApproximation
 
 open LanglandsAssembly
 open MasterPackage.UniversalCayleyArtinOrderBridge
-open MasterPackage.UniversalCayleyApproximateTransport
 
 /-!
 # Local analytic Artin approximation and universal zero transfer
