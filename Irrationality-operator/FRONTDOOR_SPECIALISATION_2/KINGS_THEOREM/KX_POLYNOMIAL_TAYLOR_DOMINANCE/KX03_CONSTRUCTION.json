@@ -61,9 +61,9 @@
   ],
   "detailed_route": "SUB_PACKAGE_MAIN.lean",
   "upstream_detailed_imports_in_local_route": false,
-  "source_only": true,
-  "native_work_pass": false,
-  "unconditional_closure": false,
+  "source_only": false,
+  "native_work_pass": true,
+  "unconditional_closure": true,
   "linear_provider": {
     "status": "PREPARED_UNCOMPILED",
     "source": "supplication_02/RelativeLinearProvider.lean",
@@ -104,7 +104,7 @@
     "native_work_pass": false
   },
   "native_provider": {
-    "status": "PREPARED_UNCOMPILED",
+    "status": "NATIVE_WORK_PASS_AS_UPSTREAM_DEPENDENCY_AT_PIN",
     "source": "main-endpoints/NativeProvider.lean",
     "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.kx03_native",
     "type": "NumberTheory.FrontdoorSpecialisation2.Kings.KX03IsolationBridge",
@@ -118,6 +118,36 @@
       "kx01_maximal_digit_growth_candidate"
     ],
     "remaining_local_inputs": [],
-    "native_work_pass": false
+    "native_work_pass": true,
+    "work_pass_scope": "Exact source 3fac855b, KX03.NativeProvider built as dependency of KX05.UpstreamTarget; not a separate KX03 facade run.",
+    "standalone_target_result": "NOT_ESTABLISHED_BY_THIS_RECEIPT"
+  },
+  "native_work_pass_scope": "Exact source 3fac855b, KX03.NativeProvider built as dependency of KX05.UpstreamTarget; not a separate KX03 facade run.",
+  "unconditional_closure_scope": "Local KX03 isolation bridge, with ordinary KX01Endpoint and KX02 upstream contracts; those contracts are supplied in the successful KX05 assembly. Native work level only; no transitive axiom audit or final certification.",
+  "integrated_native_work_pass": {
+    "classification": "KX03_UNCONDITIONAL_LOCAL_CLOSURE_AT_PIN",
+    "source_commit": "3fac855b3e2f7ca139fc0705f389ef75644b4432",
+    "request_id": "kings-kx05-upstream-3fac855b-e02-r3",
+    "worker": "leaner-e-02",
+    "github_run_id": "48181121083",
+    "github_run_attempt": "1",
+    "package": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.UpstreamTarget:leanArts",
+    "state": "FINISHED",
+    "phase": "build",
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T22:54:36.442421+00:00",
+    "built_modules": [
+      "supplication_04.PolynomialQuadraticProvider",
+      "supplication_05.TaylorAbsorptionProvider",
+      "«main-endpoints».NativeProvider"
+    ],
+    "downstream_declaration": "KX05_upstream_candidate",
+    "local_declaration": "kx03_native",
+    "receipt": "../KX_UNIFORM_POLYNOMIAL_EXCLUSION/UPSTREAM_WORK_PASS_3fac855b.json",
+    "evidence": "Operator-provided request-bound native diagnostics and recorded sibling receipt",
+    "final_certification": false,
+    "database_admission": false,
+    "compiled_binary_published": false
   }
 }
