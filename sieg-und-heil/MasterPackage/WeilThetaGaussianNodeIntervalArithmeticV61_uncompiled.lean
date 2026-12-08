@@ -414,7 +414,7 @@ def generatedGaussianNodeIntervalTable
               sLower sUpper (hLowerScale i h) (hUpperScale i h)
           · simp [h])
         (Finset.mem_range.mpr hj)
-    have hcast :
+    have hfull :
         ((generatedNodeWidth T N k J p Nlog hT hJ j hj
           sLower sUpper (hLowerScale j hj) (hUpperScale j hj):ℚ):ℝ) ≤
           ((∑ i∈Finset.range J,
@@ -423,9 +423,25 @@ def generatedGaussianNodeIntervalTable
                 sLower sUpper (hLowerScale i hi) (hUpperScale i hi)
             else 0:ℚ):ℝ) := by
       exact_mod_cast (by simpa [hj] using hsingle)
-    simpa [WeilThetaGaussianRationalNodesV57.GaussianNodeRationalInterval.halfWidth,
-      generatedNodeWidth,
-      gaussianUnitMomentNodeRationalInterval] using hcast
+    have hhalf :
+        (node j hj).halfWidth ≤
+          (generatedNodeWidth T N k J p Nlog hT hJ j hj
+            sLower sUpper (hLowerScale j hj) (hUpperScale j hj):ℚ) := by
+      unfold WeilThetaGaussianRationalNodesV57.GaussianNodeRationalInterval.halfWidth
+      have heq :
+          ((node j hj).upper-(node j hj).lower:ℚ) =
+            generatedNodeWidth T N k J p Nlog hT hJ j hj
+              sLower sUpper (hLowerScale j hj) (hUpperScale j hj) := by
+        rfl
+      rw [heq]
+      have hnonneg := generatedNodeWidth_nonneg T N k J p Nlog hT hJ j hj
+        sLower sUpper (hLowerScale j hj) (hUpperScale j hj)
+      have hnonnegR :
+          0≤(generatedNodeWidth T N k J p Nlog hT hJ j hj
+            sLower sUpper (hLowerScale j hj) (hUpperScale j hj):ℚ) := by
+        exact_mod_cast hnonneg
+      nlinarith
+    exact hhalf.trans hfull
 
 end MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61
 
