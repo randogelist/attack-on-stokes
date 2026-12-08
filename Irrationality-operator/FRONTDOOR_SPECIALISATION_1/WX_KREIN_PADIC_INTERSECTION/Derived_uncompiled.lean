@@ -68,23 +68,6 @@ theorem kreinResidueDimension_lower_bound
     (residueLinearMap P W1 p h)
     hPositive
 
-/-- The endpoint dimension is the actual finrank of the literal
-Krein/residue intersection, not a separately postulated natural number. -/
-noncomputable def WX_KREIN_PADIC_INTERSECTION.dimension
-    {P : PrimeFamily} {W1 : WX_PADIC_RESIDUE_MAP P}
-    (_W2 : WX_KREIN_PADIC_INTERSECTION P W1)
-    (p : PrimeIndex P) (h : ℕ) : ℕ :=
-  kreinResidueDimension P W1 p h
-
-/-- Convert the residue-row density margin delta_p into the required
-coefficient of K=7h. -/
-/-- Matrix whose rows are the selected height-controlled basis vectors
-of the literal Krein/residue intersection. -/
-def coefficientMatrix (P : PrimeFamily) (W1 : WX_PADIC_RESIDUE_MAP P)
-    (W2 : WX_KREIN_PADIC_INTERSECTION P W1) (p : PrimeIndex P) (h : ℕ) :
-    Matrix (Fin (W2.dimension p h)) (Fin (7*h+1)) ℝ :=
-  fun i j => (W2.basisRow p h i j : ℝ)
-
 /-- The selected source basis remains inside the actual positive Gram cone. -/
 def WX_KREIN_PADIC_INTERSECTION.kappa
     {P : PrimeFamily} {W1 : WX_PADIC_RESIDUE_MAP P}
