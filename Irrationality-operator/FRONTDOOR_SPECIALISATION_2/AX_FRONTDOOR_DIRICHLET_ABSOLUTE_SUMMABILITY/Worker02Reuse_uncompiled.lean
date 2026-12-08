@@ -14,7 +14,8 @@ namespace NumberTheory.FrontdoorSpecialisation2
 
 /-- AX04.01 is the same zero-padded cubic sum already proved in AX03. -/
 theorem ax04_worker02_cubic_native : AX04_CubicMajorant := by
-  simpa only [AX04_CubicMajorant, ax03Cubic] using ax03_cubic_hasSum
+  change HasSum ax03Cubic dirichletLBound
+  exact ax03_cubic_hasSum
 
 /-- AX04.02 is the actual LSeries term bound, obtained from AX03's exact
 term identity and norm comparison. The zero index is already included. -/

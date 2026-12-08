@@ -1,0 +1,38 @@
+{
+  "schema": "fdsp2-ax04-worker02-reuse-v1",
+  "classification": "NATIVE_WORK_CHECK_NOT_FINAL_CERTIFICATION",
+  "first_attempt": {
+    "source_commit": "b3510a54af58f46156c71d974440300c134b61ec",
+    "scheduler_commit": "ba4d345b3cc1ea4de052978bc2b07662eacb9965",
+    "request_id": "fdsp2-ax04-reuse-b3510a54-e02-r1",
+    "worker": "leaner-e-02",
+    "package": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY.Worker02Reuse_uncompiled:leanArts",
+    "run_id": 48157920968,
+    "job_id": 147802397833,
+    "attempt": 1,
+    "exit_code": 1,
+    "phase": "build",
+    "finished_utc": "2026-12-08T20:49:42.212304+00:00",
+    "diagnostic": "line 17: HasSum ax03Cubic dirichletLBound vs HasSum (fun n => 1 / (n : ℝ)^3) dirichletLBound",
+    "partial_dependency_reports": {
+      "ax04_worker02_inner_native": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "ax04_worker02_digit_native": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "accepted_work_pass": false,
+    "log_url": "https://github.com/randogelist/test/actions/runs/48157920968/job/147802397833"
+  },
+  "repair": "Use change HasSum ax03Cubic dirichletLBound; exact ax03_cubic_hasSum instead of simpa-only.",
+  "repair_native_result": "UNKNOWN",
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false
+}

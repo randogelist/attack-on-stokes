@@ -1,6 +1,6 @@
 # AX04 independent reuse route (worker 02)
 
-Status: PREPARED_UNCOMPILED. No native work pass for this donor yet.
+Status: FIRST_ATTEMPT_FAILED; definitional adapter repaired, native retry pending.
 Scope: support the assigned AX04 branch without replacing its source.
 
 ## Existing proof supply
@@ -50,3 +50,18 @@ receiver. On matching native success the AX04 owner can import this donor
 and use ax04_worker02_native to supply the frozen receiver. The public
 facade and other AX packages remain unchanged. No final certification,
 database admission, local Lean/Lake/kernel execution, or explicit hashing.
+
+## First native attempt and repair
+
+Request fdsp2-ax04-reuse-b3510a54-e02-r1, source b3510a54af58f46156c71d974440300c134b61ec,
+worker leaner-e-02, run 48157920968 / job 147802397833 / attempt 1,
+exit 1 at 2026-12-08T20:49:42.212304+00:00. Source checkout succeeded.
+The sole Lean error was line 17: simp did not unfold the unapplied
+ax03Cubic function inside HasSum. The cubic adapter now explicitly
+changes the goal to HasSum ax03Cubic dirichletLBound and supplies the
+already proved theorem. The inner and digit adapters reported only
+propext, Classical.choice, Quot.sound in the failed build. This is
+useful diagnostic evidence, not a successful receiver work-check.
+The first cubic and receiver dependency reports included recovery
+sorryAx due to the elaboration error; no such evidence is accepted.
+The source repair changes no theorem statement or imports.
