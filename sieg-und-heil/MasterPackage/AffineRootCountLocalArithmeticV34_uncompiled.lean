@@ -32,6 +32,7 @@ theorem localRootCount_eq_card_of_large_prime
     (hLarge : affineEnvelopeCoefficientV34 S ^ 2 < p) :
     S.localRootCount p = S.forms.card := by
   classical
+  unfold FiniteAffineSystem.localRootCount
   let roots := (Finset.range p).filter
     (fun r => ∃ L ∈ S.forms, L.eval r % p = 0)
   change roots.card = S.forms.card
