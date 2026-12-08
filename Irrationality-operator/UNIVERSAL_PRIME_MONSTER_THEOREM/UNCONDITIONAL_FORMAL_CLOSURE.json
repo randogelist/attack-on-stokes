@@ -1,0 +1,91 @@
+{
+  "classification": "UNCONDITIONAL_FORMAL_CLOSURE_NATIVE_WORK_PASS",
+  "declaration": "UniversalPrimeMonsterTheorem.UNIVERSAL_PRIME_MONSTER_THEOREM_native_candidate",
+  "hypotheses": [
+    "Fact q.Prime"
+  ],
+  "conclusion": "MonsterPackage q",
+  "request": "universal-prime-monster-native-2a216a7d-e01-r2",
+  "source": "2a216a7d3421774919e03413363a73861efc2610",
+  "scheduler_commit": "d3b035fe48dccd0e7e11312c3430323ea1b52aea",
+  "package": "Irrationality-operator",
+  "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.NativeCandidateWorkCheck_uncompiled:leanArts",
+  "worker": "leaner-e-01",
+  "run": "48172730363",
+  "attempt": "1",
+  "job": "147854791283",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "finished_utc": "2026-12-08T22:09:23.050547+00:00",
+  "observed_via": "request-bound native terminal event and exact declaration/axiom readouts in private CI job logs",
+  "job_url": "https://github.com/randogelist/test/actions/runs/48172730363/job/147854791283",
+  "built_modules": [
+    "AX_COMPRESSION_SHARPNESS.supplication_01.PowerImage_native_uncompiled",
+    "NativeCandidate_uncompiled",
+    "NativeCandidateWorkCheck_uncompiled"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "providers": [
+    {
+      "declaration": "UniversalPrimeMonsterTheorem.powerSumCancellation_native_candidate",
+      "hypotheses": [
+        "Fact q.Prime"
+      ],
+      "result": "PowerSumCancellation q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "UniversalPrimeMonsterTheorem.fibreIndicatorWitness_native_candidate",
+      "hypotheses": [
+        "Fact q.Prime"
+      ],
+      "result": "FibreIndicatorWitness q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "UniversalPrimeMonsterTheorem.powerImageWitness_native_candidate",
+      "hypotheses": [
+        "Fact q.Prime",
+        "PolynomialBound q"
+      ],
+      "result": "PowerImageWitness q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "UniversalPrimeMonsterTheorem.balancedPowerWitness_native_candidate",
+      "hypotheses": [
+        "Fact q.Prime"
+      ],
+      "result": "BalancedPowerWitness q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "unresolved_research_hypotheses": [],
+  "conditional_work_pass": true,
+  "unconditional_work_pass": true,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "source_binding_note": "Evidence applies to the exact source revision above, not automatically to later main revisions."
+}

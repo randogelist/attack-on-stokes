@@ -43,7 +43,7 @@
           "E19",
           "E20"
         ],
-        "status": "CONDITIONAL_IMPORT_CLOSURE_WORK_PASS"
+        "status": "UNCONDITIONAL_ROOT_IMPORT_CLOSURE_WORK_PASS"
       },
       {
         "id": "AX01",
@@ -86,7 +86,7 @@
           "E08",
           "C01"
         ],
-        "status": "NATIVE_PROVIDER_COMPILED_R1_AXIOM_READOUT_PENDING"
+        "status": "UNCONDITIONAL_ROOT_IMPORT_CLOSURE_WORK_PASS"
       },
       {
         "id": "AX02",
@@ -121,7 +121,7 @@
           "E11",
           "C02"
         ],
-        "status": "CONDITIONAL_IMPORT_CLOSURE_WORK_PASS"
+        "status": "UNCONDITIONAL_ROOT_IMPORT_CLOSURE_WORK_PASS"
       },
       {
         "id": "AX03",
@@ -165,7 +165,7 @@
           "E21",
           "C03"
         ],
-        "status": "NATIVE_PROVIDER_COMPILED_R1_AXIOM_READOUT_PENDING"
+        "status": "UNCONDITIONAL_ROOT_IMPORT_CLOSURE_WORK_PASS"
       },
       {
         "id": "AX04",
@@ -198,7 +198,7 @@
         "endpoint_references": [
           "C04"
         ],
-        "status": "CONDITIONAL_IMPORT_CLOSURE_WORK_PASS"
+        "status": "UNCONDITIONAL_ROOT_IMPORT_CLOSURE_WORK_PASS"
       },
       {
         "id": "AX05",
@@ -234,7 +234,7 @@
           "E17",
           "C05"
         ],
-        "status": "CONDITIONAL_IMPORT_CLOSURE_WORK_PASS"
+        "status": "UNCONDITIONAL_ROOT_IMPORT_CLOSURE_WORK_PASS"
       },
       {
         "id": "AX06",
@@ -270,7 +270,7 @@
           "E20",
           "C06"
         ],
-        "status": "CONDITIONAL_IMPORT_CLOSURE_WORK_PASS"
+        "status": "UNCONDITIONAL_ROOT_IMPORT_CLOSURE_WORK_PASS"
       },
       {
         "id": "AX07",
@@ -318,7 +318,7 @@
           "E22",
           "C07"
         ],
-        "status": "BALANCED_POWER_PROVIDER_COMPILED_R1_POWER_IMAGE_REPAIRED_UNVERIFIED"
+        "status": "UNCONDITIONAL_ROOT_IMPORT_CLOSURE_WORK_PASS"
       }
     ],
     "bridges": [],
@@ -343,7 +343,7 @@
     "lean_import": false
   },
   "planning": {
-    "status": "CONDITIONAL_FORMAL_CLOSURE",
+    "status": "UNCONDITIONAL_FORMAL_CLOSURE",
     "template": "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/organisation.json",
     "template_note": "Physical NATIVE_PACKAGE as previously agreed, unlike legacy direct FDSP2 AX paths.",
     "target_premises": [
@@ -351,9 +351,9 @@
       "image cardinality >=2"
     ],
     "source_implemented": true,
-    "lean_files": "conditional proof candidate; explicit contracts remain",
+    "lean_files": "verified unconditional root with four discharged contracts at exact passing revision",
     "compiler_assigned": true,
-    "work_pass": false,
+    "work_pass": true,
     "final_certification": false,
     "foundation": {
       "name": "NativeMathlib433",
@@ -540,9 +540,9 @@
       ],
       "module": "UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.NativeCandidateWorkCheck_uncompiled",
       "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.NativeCandidateWorkCheck_uncompiled:leanArts",
-      "classification": "R1_FAILED_THREE_PROVIDERS_COMPILED_R2_SOURCE_REPAIRED_UNVERIFIED",
+      "classification": "UNCONDITIONAL_FORMAL_CLOSURE_NATIVE_WORK_PASS",
       "submitted": true,
-      "work_pass": false,
+      "work_pass": true,
       "conditional_request": "universal-prime-monster-conditional-f67bf175-e01-r4",
       "conditional_source": "f67bf1757cd527a2c8340351960d52f580b9abab",
       "separate_import_closure": true,
@@ -571,37 +571,196 @@
           ],
           "unconditional_root_pass": false,
           "provider_axiom_readouts_available": false
+        },
+        {
+          "classification": "UNCONDITIONAL_FORMAL_CLOSURE_NATIVE_WORK_PASS",
+          "declaration": "UniversalPrimeMonsterTheorem.UNIVERSAL_PRIME_MONSTER_THEOREM_native_candidate",
+          "hypotheses": [
+            "Fact q.Prime"
+          ],
+          "conclusion": "MonsterPackage q",
+          "request": "universal-prime-monster-native-2a216a7d-e01-r2",
+          "source": "2a216a7d3421774919e03413363a73861efc2610",
+          "scheduler_commit": "d3b035fe48dccd0e7e11312c3430323ea1b52aea",
+          "package": "Irrationality-operator",
+          "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.NativeCandidateWorkCheck_uncompiled:leanArts",
+          "worker": "leaner-e-01",
+          "run": "48172730363",
+          "attempt": "1",
+          "job": "147854791283",
+          "state": "FINISHED",
+          "phase": "build",
+          "exit_code": 0,
+          "finished_utc": "2026-12-08T22:09:23.050547+00:00",
+          "observed_via": "request-bound native terminal event and exact declaration/axiom readouts in private CI job logs",
+          "job_url": "https://github.com/randogelist/test/actions/runs/48172730363/job/147854791283",
+          "built_modules": [
+            "AX_COMPRESSION_SHARPNESS.supplication_01.PowerImage_native_uncompiled",
+            "NativeCandidate_uncompiled",
+            "NativeCandidateWorkCheck_uncompiled"
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "providers": [
+            {
+              "declaration": "UniversalPrimeMonsterTheorem.powerSumCancellation_native_candidate",
+              "hypotheses": [
+                "Fact q.Prime"
+              ],
+              "result": "PowerSumCancellation q",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "declaration": "UniversalPrimeMonsterTheorem.fibreIndicatorWitness_native_candidate",
+              "hypotheses": [
+                "Fact q.Prime"
+              ],
+              "result": "FibreIndicatorWitness q",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "declaration": "UniversalPrimeMonsterTheorem.powerImageWitness_native_candidate",
+              "hypotheses": [
+                "Fact q.Prime",
+                "PolynomialBound q"
+              ],
+              "result": "PowerImageWitness q",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "declaration": "UniversalPrimeMonsterTheorem.balancedPowerWitness_native_candidate",
+              "hypotheses": [
+                "Fact q.Prime"
+              ],
+              "result": "BalancedPowerWitness q",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "unresolved_research_hypotheses": [],
+          "conditional_work_pass": true,
+          "unconditional_work_pass": true,
+          "final_certification": false,
+          "database_admission": false,
+          "binary_publication": false,
+          "source_binding_note": "Evidence applies to the exact source revision above, not automatically to later main revisions."
         }
       ],
       "previous_work_check": {
-        "request": "universal-prime-monster-native-ddcb8a3e-e01-r1",
-        "source": "ddcb8a3e5cec4042f1ca701a0ae2af7c0fabd112",
-        "scheduler_commit": "898799d28166bbb058ccd96872d2d4cb815d6cca",
+        "classification": "UNCONDITIONAL_FORMAL_CLOSURE_NATIVE_WORK_PASS",
+        "declaration": "UniversalPrimeMonsterTheorem.UNIVERSAL_PRIME_MONSTER_THEOREM_native_candidate",
+        "hypotheses": [
+          "Fact q.Prime"
+        ],
+        "conclusion": "MonsterPackage q",
+        "request": "universal-prime-monster-native-2a216a7d-e01-r2",
+        "source": "2a216a7d3421774919e03413363a73861efc2610",
+        "scheduler_commit": "d3b035fe48dccd0e7e11312c3430323ea1b52aea",
+        "package": "Irrationality-operator",
+        "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.NativeCandidateWorkCheck_uncompiled:leanArts",
         "worker": "leaner-e-01",
-        "run": "48172060604",
+        "run": "48172730363",
         "attempt": "1",
-        "job": "147852502736",
+        "job": "147854791283",
         "state": "FINISHED",
-        "exit_code": 1,
-        "finished_utc": "2026-12-08T22:05:07.694368+00:00",
-        "observed_via": "request-bound native terminal event and compiler output in private CI job logs",
-        "passed_modules": [
-          "AX_PRIME_FIELD_POWER_SUM.supplication_03.NativeProvider_uncompiled",
-          "AX_FIBRE_INDICATOR.supplication_03.NativeProvider_uncompiled",
-          "AX_COMPRESSION_SHARPNESS.supplication_03.BalancedPower_native_uncompiled"
+        "phase": "build",
+        "exit_code": 0,
+        "finished_utc": "2026-12-08T22:09:23.050547+00:00",
+        "observed_via": "request-bound native terminal event and exact declaration/axiom readouts in private CI job logs",
+        "job_url": "https://github.com/randogelist/test/actions/runs/48172730363/job/147854791283",
+        "built_modules": [
+          "AX_COMPRESSION_SHARPNESS.supplication_01.PowerImage_native_uncompiled",
+          "NativeCandidate_uncompiled",
+          "NativeCandidateWorkCheck_uncompiled"
         ],
-        "failed_module": "AX_COMPRESSION_SHARPNESS.supplication_01.PowerImage_native_uncompiled",
-        "errors": [
-          "line 33:34: simplification rewrites C 1 to 1 before natDegree_X_pow_sub_C applies",
-          "line 41:35: simpa rewrites membership in the source multiset and target finset differently"
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
         ],
-        "unconditional_root_pass": false,
-        "provider_axiom_readouts_available": false
+        "providers": [
+          {
+            "declaration": "UniversalPrimeMonsterTheorem.powerSumCancellation_native_candidate",
+            "hypotheses": [
+              "Fact q.Prime"
+            ],
+            "result": "PowerSumCancellation q",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "UniversalPrimeMonsterTheorem.fibreIndicatorWitness_native_candidate",
+            "hypotheses": [
+              "Fact q.Prime"
+            ],
+            "result": "FibreIndicatorWitness q",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "UniversalPrimeMonsterTheorem.powerImageWitness_native_candidate",
+            "hypotheses": [
+              "Fact q.Prime",
+              "PolynomialBound q"
+            ],
+            "result": "PowerImageWitness q",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "UniversalPrimeMonsterTheorem.balancedPowerWitness_native_candidate",
+            "hypotheses": [
+              "Fact q.Prime"
+            ],
+            "result": "BalancedPowerWitness q",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "unresolved_research_hypotheses": [],
+        "conditional_work_pass": true,
+        "unconditional_work_pass": true,
+        "final_certification": false,
+        "database_admission": false,
+        "binary_publication": false,
+        "source_binding_note": "Evidence applies to the exact source revision above, not automatically to later main revisions."
       },
       "repair": {
-        "status": "SOURCE_REPAIRED_UNVERIFIED",
+        "status": "VERIFIED_BY_R2_NATIVE_WORK_PASS",
         "scope": "AX07a direct polynomial degree theorem application and Finset.mem_def conversion; preserve all mathematical statements and proof strategy."
-      }
+      },
+      "closure_source": "2a216a7d3421774919e03413363a73861efc2610",
+      "evidence_file": "UNCONDITIONAL_FORMAL_CLOSURE.json"
     }
   }
 }
