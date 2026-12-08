@@ -1,0 +1,26 @@
+import MasterPackage.FiniteEligibilityCertificateEquivalencesV34_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# V34 stage-1I0 audit — UNCOMPILED
+
+This audit follows Boolean success through each exact finite admissibility and
+local-factor representation. Concrete proof-object extraction is audited in the
+historical Stage 1I target.
+
+It imports neither V32 nor V33. No native work-pass, final-certification,
+database-admission, or theorem-binary-publication claim is attached.
+-/
+
+#check MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_finite_local
+#check MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_finite_root_count
+#check MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_finite_factor
+#check MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_all_prime_factors
+#check MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_all_local_factors
+
+#print axioms MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_finite_local
+#print axioms MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_finite_root_count
+#print axioms MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_finite_factor
+#print axioms MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_all_prime_factors
+#print axioms MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_all_local_factors
