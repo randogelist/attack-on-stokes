@@ -66,8 +66,11 @@ theorem lowerBound_le_norm : (P.lowerBound:ℝ)≤‖z‖ := by
   by_contra h
   have hlt : ‖z‖<(P.lowerBound:ℝ) := lt_of_not_ge h
   have hnorm : 0≤‖z‖ := norm_nonneg z
-  nlinarith [mul_self_lt_mul_self (show 0≤‖z‖ by positivity)
-    (show ‖z‖<(P.lowerBound:ℝ) by exact hlt)]
+  have hdiff : 0<(P.lowerBound:ℝ)-‖z‖ := sub_pos.mpr hlt
+  have hsum : 0<(P.lowerBound:ℝ)+‖z‖ :=
+    add_pos hμ (lt_of_le_of_lt hnorm hlt)
+  have hprod := mul_pos hdiff hsum
+  nlinarith
 
 end RationalPolynomialSampleCertificate
 
@@ -178,7 +181,7 @@ theorem rational_contour_node
     ∃ x y : ℚ,
       (CountRectangle.segment a b (unitNode J j)).re=(x:ℝ) ∧
       (CountRectangle.segment a b (unitNode J j)).im=(y:ℝ) := by
-  let u : ℚ := (j:J)/J
+  let u : ℚ := (j:ℚ)/(J:ℚ)
   let x : ℚ := A.realPart+u*(B.realPart-A.realPart)
   let y : ℚ := A.imagPart+u*(B.imagPart-A.imagPart)
   refine ⟨x,y,?_,?_⟩
@@ -197,6 +200,20 @@ theorem rational_contour_node
       Complex.sub_im,Complex.ofReal_re,Complex.ofReal_im,hu,
       A.imag_exact,B.imag_exact,y]
     ring
+
+/-- Fully generated Gaussian edge packet once a finite rational
+    sample-gap table is supplied for the exact generated moment packet. -/
+def generatedRationalSampleGapEdgePacket
+    {a b : ℂ} (R : ThetaEdgeRegion a b)
+    (T : ℚ) (N J p Nlog : ℕ)
+    (hT : 1≤T) (hJ : 0<J) (hTR : (T:ℝ)=R.T)
+    (S : RationalThetaEdgeCertificate R
+      (thetaMomentPacketForEdge R
+        (autoGaussianThetaMomentTableOnRegion R T N R.K J p Nlog
+          hT hJ hTR) R.hT) J) :
+    ThetaMomentEdgePacket a b := by
+  let nodes := S.toExactPolynomialNodePacket hJ
+  exact autoGaussianThetaMomentEdgePacket R T N J p Nlog hT hJ hTR nodes
 
 end MasterPackage.WeilThetaRationalPolynomialSampleGapV67
 
