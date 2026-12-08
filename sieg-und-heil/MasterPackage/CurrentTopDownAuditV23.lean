@@ -1,0 +1,50 @@
+import MasterPackage.FrontierV15
+
+set_option autoImplicit false
+
+/-!
+# Current MASTER_PACKAGE top-down audit V23
+
+This audit follows the three-sector-bridge source path:
+
+* encoded finite affine-tail GP tasks;
+* explicit future-twin and Goldbach-prefix GP traces;
+* one common arithmetic Hausdorff tower;
+* only zero-line, one-point, and affine-correlation representation bridges;
+* native Cayley and genuine interpolating Herglotz-series layers.
+-/
+
+#check MasterPackage.AffineTailSectorGPRib.decodedAffineSystem_taskCode
+#check MasterPackage.AffineTailSectorGPRib.decodedAffineRadius_taskCode
+#check MasterPackage.AffineTailSectorGPRib.AFFINE_TAIL_SECTOR_TO_TRACE
+#check MasterPackage.AffineTailSectorGPRib.AFFINE_TAIL_TRACE_TO_SECTOR
+#check MasterPackage.AffineTailSectorGPRib.AFFINE_TAIL_SECTOR_IFF_TRACE
+#check MasterPackage.AffineTailSectorGPRib.AFFINE_TAIL_TRACE_IFF_CANONICAL_GP
+#check MasterPackage.AffineTailSectorGPRib.AHVR_AFFINE_TAIL_IFF_ARITHMETIC_CANONICAL_GP
+#check MasterPackage.AffineTailSectorGPRib.AHVR_TWIN_IFF_ARITHMETIC_CANONICAL_GP
+#check MasterPackage.AffineTailSectorGPRib.AHVR_GOLDBACH_IFF_ARITHMETIC_CANONICAL_GP
+
+#check MasterPackage.AHVRCanonicalGPBridgeV23.ThreeSectorAHVRCanonicalGPBridges.toPointwise
+#check MasterPackage.AHVRCanonicalGPBridgeV23.THREE_ARITHMETIC_SECTORS_ARE_THEOREMIC
+
+#check MasterPackage.PublicFrontdoorV23.MASTER_PACKAGE_THREE_SECTOR_BRIDGE_PUBLIC_CONDITIONAL_CLOSURE_V23
+#check MasterPackage.PublicFrontdoorV23.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_BRIDGE_PUBLIC_CONDITIONAL_CLOSURE_V23
+
+#check MasterPackage.FrontierV15.MASTER_FRONTIER_V15_CLOSES_V23
+#check MasterPackage.FrontierV15.NATIVE_CAYLEY_MASTER_FRONTIER_V15_CLOSES_V23
+
+#print axioms MasterPackage.AffineTailSectorGPRib.decodedAffineSystem_taskCode
+#print axioms MasterPackage.AffineTailSectorGPRib.AFFINE_TAIL_SECTOR_IFF_TRACE
+#print axioms MasterPackage.AffineTailSectorGPRib.AFFINE_TAIL_TRACE_IFF_CANONICAL_GP
+#print axioms MasterPackage.AffineTailSectorGPRib.AHVR_AFFINE_TAIL_IFF_ARITHMETIC_CANONICAL_GP
+#print axioms MasterPackage.AffineTailSectorGPRib.AHVR_TWIN_IFF_ARITHMETIC_CANONICAL_GP
+#print axioms MasterPackage.AffineTailSectorGPRib.AHVR_GOLDBACH_IFF_ARITHMETIC_CANONICAL_GP
+
+#print axioms MasterPackage.AHVRCanonicalGPBridgeV23.ThreeSectorAHVRCanonicalGPBridges.toPointwise
+#print axioms MasterPackage.AHVRCanonicalGPBridgeV23.THREE_ARITHMETIC_SECTORS_ARE_THEOREMIC
+
+#print axioms MasterPackage.PublicFrontdoorV23.MASTER_PACKAGE_THREE_SECTOR_BRIDGE_PUBLIC_CONDITIONAL_CLOSURE_V23
+#print axioms MasterPackage.PublicFrontdoorV23.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_BRIDGE_PUBLIC_CONDITIONAL_CLOSURE_V23
+
+#print axioms MasterPackage.FrontierV15.MASTER_FRONTIER_V15_CLOSES_V23
+#print axioms MasterPackage.FrontierV15.NATIVE_CAYLEY_MASTER_FRONTIER_V15_CLOSES_V23
