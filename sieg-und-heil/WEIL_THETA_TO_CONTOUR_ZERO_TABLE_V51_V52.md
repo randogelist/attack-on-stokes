@@ -324,3 +324,156 @@ it specifies the exact certificate contract and proves how its width
 propagates into the moment coefficient bound. The four contour edge
 packets still require independent Xi, derivative and quotient node
 certificates.
+
+
+## 12. V58 — rational dyadic exponential enclosure
+
+For a nonnegative rational (q), choose a dyadic scale (M=2^s\ge q)
+and put (y=q/M\in[0,1]). The elementary exponential inequalities
+
+    1-y <= exp(-y) <= 1/(1+y)
+
+give the rational enclosure
+
+    (1-q/2^s)^(2^s) <= exp(-q)
+      <= (2^s/(2^s+q))^(2^s).
+
+V58 packages this as a finite exact rational certificate. It then
+propagates rational endpoint bounds through the decreasing map
+(q\mapsto e^{-q}), which is precisely the direction needed for a
+Gaussian factor.
+
+New file:
+- `MasterPackage/WeilThetaGaussianRationalExpV58_uncompiled.lean`
+
+## 13. V59 — internally generated rational pi interval
+
+Use the native Mathlib Leibniz series for (pi/4). Its even and odd
+partial sums give
+
+    4*S_(2p) <= pi <= 4*S_(2p+1),
+
+with rational endpoints and exact gap
+
+    4*S_(2p+1)-4*S_(2p) = 4/(4p+1).
+
+The lower endpoint is strengthened by taking its maximum with 3.
+Multiplying this interval by the rational square ((n+1)^2) and a
+rational time node gives the exponent bracket required by V58. This
+removes an externally supplied pi interval.
+
+New file:
+- `MasterPackage/WeilThetaGaussianPiRationalV59_uncompiled.lean`
+
+## 14. V60 — rational logarithmic moment weights
+
+For rational (t\ge1), put (z=(t-1)/(t+1)\in[0,1)). Then
+
+    log(t)/2 = atanh(z)
+      = sum_{i>=0} z^(2*i+1)/(2*i+1).
+
+The native Mathlib logarithm estimates provide a rational lower partial
+sum and a rational upper remainder:
+
+    S_N(z) <= log(t)/2
+      <= S_N(z) + z^(2*N+1)/(1-z^2).
+
+Taking natural powers and dividing by (k!) produces rational endpoint
+bounds for every positive moment weight ((\log(t)/2)^k/k!).
+
+New file:
+- `MasterPackage/WeilThetaGaussianLogRationalV60_uncompiled.lean`
+
+## 15. V61 — nonnegative rational interval algebra and node assembly
+
+V61 defines rational intervals for nonnegative reals and proves the
+operations used by the moment density: addition, multiplication,
+nonnegative scaling, positive rational division, natural powers and
+finite sums.
+
+It composes the prior certificates in their mathematical order:
+
+    pi bracket
+      -> Gaussian exponent bracket
+      -> exp(-pi*(n+1)^2*t) bracket
+      -> finite Gaussian sum bracket
+      -> divide by rational t
+      -> multiply by rational log-moment weight
+      -> multiply by rational (T-1).
+
+For rational (T\ge1) and the uniform mesh (u_j=j/J), each time node
+(t_j=1+(T-1)u_j) is rational. V61 constructs V57's node intervals
+from these rational operations and chooses the common table width as
+the finite sum of the individual rational node widths. The half-width
+condition is derived from that finite sum rather than supplied as an
+independent error oracle.
+
+New file:
+- `MasterPackage/WeilThetaGaussianNodeIntervalArithmeticV61_uncompiled.lean`
+
+## 16. V62 — all moments and contour-edge assembly
+
+V62 lifts the V61 one-moment table constructor to every retained
+moment (k<K). It returns V57's `GaussianThetaNodeIntervalTables`,
+then converts it to the complete V52 `ThetaMomentTable`. Its
+coefficient theorem carries the three independent contributions:
+
+    (T-1)^2 * D_k(T) / J
+      + Gaussian truncation error
+      + rational node-table rounding radius.
+
+An exact rational-height identity transports the generated table to a
+registered contour edge. With the independent Xi/derivative/quotient
+node packet supplied, it constructs the ordinary V52
+`ThetaMomentEdgePacket`.
+
+New file:
+- `MasterPackage/WeilThetaGaussianAllMomentsV62_uncompiled.lean`
+
+## 17. V63 — canonical dyadic scales
+
+The dyadic scale witnesses can themselves be generated. For (q\in\mathbb
+Q_{\ge0}), choose
+
+    s(q) = natAbs(q.num).
+
+Since (q\le natAbs(q.num)\) and (n\le2^n\), this guarantees
+(q\le2^{s(q)}). V63 uses this rule for both endpoints of every
+Gaussian exponent interval and removes all per-node scale-witness inputs
+from the all-moment table constructor.
+
+The resulting public constructor needs only the rational contour height,
+Gaussian truncation, moment cutoff, mesh size, pi precision and log
+precision. The scale is mathematically total but deliberately
+conservative; a bit-length-optimized selector can replace it later
+without changing the certificate interface.
+
+New file:
+- `MasterPackage/WeilThetaGaussianCanonicalScalesV63_uncompiled.lean`
+
+## 18. Remaining analytic-to-rational bridge
+
+The finite Gaussian values, (pi), logarithmic weights, dyadic
+exponentials, node rounding intervals and all-moment table now have
+rational construction paths. The derivative quadrature contribution
+still uses V55's analytic constant
+
+    D_k(T) = ((A_theta/2+2)*(log(T)/2)^k
+               + k*(log(T)/2)^(k-1))/k!,
+    A_theta = 3*pi*sum_{n in Z} n^2*exp(-pi*n^2).
+
+To turn the entire coefficient budget into a rational numerical
+certificate, the next analytical task is a certified rational upper
+bound for (A_theta), with a finite initial sum and an explicit
+summable tail. This is separate from the node evaluator and does not
+invalidate the exact V54/V55 analytic derivative proof.
+
+The other open obligations remain:
+- Xi polynomial and derivative evaluations on the four contour meshes;
+- positive boundary margins and quotient-rounding enclosures;
+- certified contour count below the next integer;
+- Hardy sign-change intervals and their analytic zero correspondence.
+
+V58–V63 remain source candidates only. No Lean compilation, exact
+rational interval evaluation run, contour certification, zero table or
+RH conclusion is claimed.
