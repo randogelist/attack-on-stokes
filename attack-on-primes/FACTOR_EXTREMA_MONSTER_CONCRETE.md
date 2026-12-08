@@ -1,20 +1,21 @@
 # FACTOR-EXTREMA MONSTER — CONCRETE FIVE-GATE ROOT
 
 Branch: `main`  
-Target: `FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE`  
-Classification: `CONCRETE_FIVE_GATE_CLOSURE_SUBMITTED_UNVERIFIED`
+Target: `FactorExtrema.Monster.MONSTER_THEOREM`  
+Classification: `CONCRETE_PUBLIC_ROOT_SUBMITTED_UNVERIFIED`
 
 ## 1. Exact source binding
 
-The native candidate is frozen at:
+The promoted public-root candidate is frozen at:
 
 ```text
-5a90bd7fbed82643c77cfb60a6b04a73e1a41205
+1f50cf86b93379f4e2d80b015c7dd4bf79abf047
 ```
 
 Files:
 
 ```text
+attack-on-primes/FactorExtremaMonsterSpine.lean
 attack-on-primes/FactorExtremaMonsterConcrete.lean
 attack-on-primes/FactorExtremaMonsterConcreteWorkCheck.lean
 ```
@@ -25,11 +26,26 @@ Lake target:
 +FactorExtremaMonsterConcreteWorkCheck:leanArts
 ```
 
-## 2. Concrete gate contract
+## 2. Public-name boundary
 
-The original `FactorExtrema.Monster.MONSTER_THEOREM` remains the generic
-five-gate receiver.  This module supplies one exact, non-dummy specification
-and proves every gate from existing factor-extrema theorems.
+The generic typeclass receiver is now:
+
+```lean
+FactorExtrema.Monster.MONSTER_THEOREM_FROM_GATES
+```
+
+The public theorem name is reserved for the unconditional concrete package:
+
+```lean
+FactorExtrema.Monster.MONSTER_THEOREM
+```
+
+`MONSTER_THEOREM_CONCRETE` remains a compatibility alias of that public root.
+
+## 3. Concrete gate contract
+
+The concrete module supplies one exact, non-dummy specification and proves
+every gate from existing factor-extrema theorems.
 
 ### Gate 1 — least-prime peel
 
@@ -68,7 +84,7 @@ CanonicalStrippingPackage(n) for every 1 < n
 ```
 
 The canonical ascending and descending stripping paths are monotone, multiply
-back to `n`, and have exactly `Ω(n)` entries.  No continuous bounded-variation
+back to `n`, and have exactly `Ω(n)` entries. No continuous bounded-variation
 claim is inferred.
 
 ### Gate 4 — arithmetic-geometric spectral bridge
@@ -96,15 +112,16 @@ primeSupportWidth(n) = 0 ↔ IsPrimePow(n),
   (minFac(n) * maxPrimeFactor(n) = n ↔ Ω(n)=2).
 ```
 
-## 3. Root declarations
+## 4. Root declarations
 
 ```lean
 FactorExtrema.Monster.concreteSpecification
 FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE_RECEIVER
+FactorExtrema.Monster.MONSTER_THEOREM
 FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE
 ```
 
-The final theorem returns the flattened package:
+The public theorem returns:
 
 ```text
 StructuralFactorPackage(n)
@@ -118,25 +135,28 @@ StructuralFactorPackage(n)
 No theorem-equivalent hypothesis, free assembly map, selected integer, dummy
 instance, or computational-compression assumption is used.
 
-## 4. Worker-1 submission
+## 5. Worker-1 submission
 
 ```text
-request = monster-concrete-5a90bd7f-e01-r1
+request = monster-public-root-1f50cf86-e01-r1
 worker  = leaner-e-01
-source  = 5a90bd7fbed82643c77cfb60a6b04a73e1a41205
+source  = 1f50cf86b93379f4e2d80b015c7dd4bf79abf047
 target  = +FactorExtremaMonsterConcreteWorkCheck:leanArts
 ```
 
 Scheduler publication:
 
 ```text
-30183637d4bfb1812e0d790058ed5e5d5f7c17b8
+105b4fa5df6ebfdd5beeebd231f349b80c006f3f
 ```
 
-## 5. Evidence boundary
+The earlier request `monster-concrete-5a90bd7f-e01-r1` remains immutable but
+predates the public-name promotion and is not the final review binding.
+
+## 6. Evidence boundary
 
 The source has been statically inspected and contains no `sorry`, `admit`,
-`unsafe`, or explicit `axiom` declaration.  Static inspection does not prove
+`unsafe`, or explicit `axiom` declaration. Static inspection does not prove
 elaboration or transitive axiom freedom.
 
 Promotion requires:
@@ -150,5 +170,5 @@ Promotion requires:
 7. exact passing-revision freeze;
 8. separate final certification.
 
-A native work pass is not database admission or binary publication.  Missing,
+A native work pass is not database admission or binary publication. Missing,
 stale, or differently bound observations remain `UNKNOWN`.
