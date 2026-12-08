@@ -109,7 +109,7 @@ d\sigma_{p_i,c,z_0}(t)=
 
 together with no atom at zero. The Hausdorff moment uniqueness argument then gives full rank among arbitrarily late moment vectors.
 
-The required independence must be derived from the prime-local construction. It is not supplied by positivity alone. The selected block must be fixed from the prime tuple, evaluation point, and lower cutoff before the complementary digits are sampled; this fixed-block quantifier is what permits the uniform Fubini/Schwartz–Zippel bound.
+The required independence must be derived from the prime-local construction. It is not supplied by positivity alone. The selected block must be fixed from the prime tuple, evaluation point, and lower cutoff before the complementary digits are sampled; this fixed-block quantifier is what permits the uniform Fubini/Schwartz–Zippel bound. Pointwise linear independence of covariance measures for each complement only supplies a complement-dependent late block. Uniformizing that choice to a single block valid for almost every complement is a separate part of WX05.
 
 ## WX06 — WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE
 
