@@ -14,5 +14,9 @@ path = "../langlands-assembly"
 name = "CollatzFrontierSuperCandidate"
 path = "frontier-super-cofinal"
 
+[[require]]
+name = "CollatzFrontierAZeroDensity"
+path = "frontier-a-zero-density"
+
 [[lean_lib]]
 name = "AttackOnCollatz"

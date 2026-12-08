@@ -1,0 +1,6 @@
+import AttackOnCollatz.AHVRSupportFrontierAUnifiedExchange27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.COFINAL_SATURATED_UNCOVERED_HARMONIC_SMALL_IFF_COFINAL_GENERATED_PRIME_CHECKS_27
+#print axioms AttackOnCollatz.FRONTIER_A_HARMONIC_COLLATZ_GENERATED_PRIME_TRIPLE_27

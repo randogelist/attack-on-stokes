@@ -1,0 +1,6 @@
+import AttackOnCollatz.AHVRSupportFrontierAEquivalence27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.FRONTIER_A_UNCOVERED_RETURN_EXCHANGE_27_IMPLIES_COLLATZ
+#print axioms AttackOnCollatz.COFINAL_SATURATED_BAD_UNCOVERED_HARMONIC_SMALL_27_IFF_COLLATZ

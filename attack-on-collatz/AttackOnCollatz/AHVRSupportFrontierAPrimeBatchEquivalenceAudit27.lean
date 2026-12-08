@@ -1,0 +1,6 @@
+import AttackOnCollatz.AHVRSupportFrontierAPrimeBatchEquivalence27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.frontierAPrimeCoalescenceDescent27_of_checkedBatchFamily
+#print axioms AttackOnCollatz.FRONTIER_A_PRIME_COALESCENCE_DESCENT_IFF_CHECKED_BATCH_FAMILY

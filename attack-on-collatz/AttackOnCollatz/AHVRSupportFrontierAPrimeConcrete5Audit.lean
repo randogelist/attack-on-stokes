@@ -1,0 +1,8 @@
+import AttackOnCollatz.AHVRSupportFrontierAPrimeConcrete5
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.frontierAPrimeCoalescenceBatch5_check
+#print axioms AttackOnCollatz.frontierAPrimeCoalescenceBatch5_valid
+#print axioms AttackOnCollatz.frontierA_all_primes_le_5_reach_one
+#print axioms AttackOnCollatz.FRONTIER_A_PRIME_CUTOFF_5_CERTIFIED

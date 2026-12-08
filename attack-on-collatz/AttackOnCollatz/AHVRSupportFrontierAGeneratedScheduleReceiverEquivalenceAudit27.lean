@@ -1,0 +1,7 @@
+import AttackOnCollatz.AHVRSupportFrontierAGeneratedScheduleReceiverEquivalence27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.collatzConjecture_iff_nonemptyGeneratedPrimeSchedule27
+#print axioms AttackOnCollatz.collatzConjecture_of_nonemptyGeneratedPrimeSchedule27
+#print axioms AttackOnCollatz.AHVRPNT_MAZUR_RECEIVER_COLLATZ_IFF_NONEMPTY_GENERATED_SCHEDULE_27

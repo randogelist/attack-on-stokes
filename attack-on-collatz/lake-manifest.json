@@ -28,6 +28,15 @@
       "manifestFile": "lake-manifest.json",
       "inherited": false,
       "dir": "frontier-super-cofinal"
+    },
+    {
+      "type": "path",
+      "name": "CollatzFrontierAZeroDensity",
+      "scope": "",
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "dir": "frontier-a-zero-density"
     }
   ],
   "name": "AttackOnCollatz",

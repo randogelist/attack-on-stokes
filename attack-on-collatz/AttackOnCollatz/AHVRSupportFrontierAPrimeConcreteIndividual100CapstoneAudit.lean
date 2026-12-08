@@ -1,0 +1,9 @@
+import AttackOnCollatz.AHVRSupportFrontierAPrimeConcreteIndividual100Capstone
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.FRONTIER_A_PRIME_CUTOFF_25_INDIVIDUALLY_CERTIFIED
+#print axioms AttackOnCollatz.frontierA_primes_26_50_individually_certified
+#print axioms AttackOnCollatz.frontierA_primes_51_75_individually_certified
+#print axioms AttackOnCollatz.frontierA_primes_76_100_individually_certified
+#print axioms AttackOnCollatz.FRONTIER_A_PRIME_CUTOFF_100_INDIVIDUALLY_CERTIFIED

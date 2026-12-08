@@ -1,0 +1,8 @@
+import AttackOnCollatz.AHVRSupportFrontierAPrimeChunked1000
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.frontierAGeneratedPrimeIntervalCheck27_eq_true_iff
+#print axioms AttackOnCollatz.frontierAPrime_reaches_one_of_intervalCheck
+#print axioms AttackOnCollatz.FrontierAPrimeChunked1000Witness27.reachesOne
+#print axioms AttackOnCollatz.FRONTIER_A_PRIME_CUTOFF_1000_OF_CHUNKED_WITNESS

@@ -1,0 +1,15 @@
+import AttackOnCollatz.AHVRSupportFrontierAPrimeChunked1000Concrete
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.frontierAPrimeChunk000_100_check
+#print axioms AttackOnCollatz.frontierAPrimeChunk101_200_check
+#print axioms AttackOnCollatz.frontierAPrimeChunk201_300_check
+#print axioms AttackOnCollatz.frontierAPrimeChunk301_400_check
+#print axioms AttackOnCollatz.frontierAPrimeChunk401_500_check
+#print axioms AttackOnCollatz.frontierAPrimeChunk501_600_check
+#print axioms AttackOnCollatz.frontierAPrimeChunk601_700_check
+#print axioms AttackOnCollatz.frontierAPrimeChunk701_800_check
+#print axioms AttackOnCollatz.frontierAPrimeChunk801_900_check
+#print axioms AttackOnCollatz.frontierAPrimeChunk901_1000_check
+#print axioms AttackOnCollatz.FRONTIER_A_PRIME_CUTOFF_1000_CHUNKED_CERTIFIED

@@ -1,0 +1,7 @@
+import AttackOnCollatz.AHVRSupportFrontierAGeneratedPackage27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.FrontierAExecutableClosurePackage27.generatedPrimeBatchFamily
+#print axioms AttackOnCollatz.FrontierAExecutableClosurePackage27.collatz_and_generatedPrimeBatchFamily
+#print axioms AttackOnCollatz.FRONTIER_A_EXECUTABLE_PACKAGE_IMPLIES_GENERATED_PRIME_BATCH_FAMILY
