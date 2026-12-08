@@ -43,10 +43,14 @@ theorem distanceShellSelector_eq_forward_add_backward
   have hiff := natDistance_eq_iff_oriented_gap h i j hh
   by_cases hd : natDistance i j = h
   · rcases hiff.mp hd with hf | hb
-    · have hnb : ¬ i = j + h := by omega
-      simp [distanceShellSelector, forwardGapSelector, hd, hf, hnb]
-    · have hnf : ¬ j = i + h := by omega
-      simp [distanceShellSelector, forwardGapSelector, hd, hnf, hb]
+    · subst j
+      have hnb : ¬ i = i + h + h := by omega
+      simp [distanceShellSelector, forwardGapSelector,
+        natDistance_self_add, hnb]
+    · subst i
+      have hnf : ¬ j = j + h + h := by omega
+      simp [distanceShellSelector, forwardGapSelector,
+        natDistance_add_self, hnf]
   · have hnf : ¬ j = i + h := by
       intro hf
       exact hd (hiff.mpr (Or.inl hf))
@@ -121,7 +125,13 @@ theorem finiteDoubleSumOn_transpose
   | cons x xs ih =>
       unfold finiteDoubleSumOn at ih ⊢
       simp only [List.map_cons, finiteNatSum]
-      simp only [finiteNatSum_map_add]
+      rw [finiteNatSum_map_add xs
+        (fun i => f i x)
+        (fun i => finiteNatSum (xs.map (fun j => f i j)))]
+      rw [finiteNatSum_map_add xs
+        (fun i => f x i)
+        (fun i => finiteNatSum (xs.map (fun j => f j i)))]
+      rw [ih]
       omega
 
 /-- Range-specialized finite Fubini theorem for `finiteDoubleSum`. -/
@@ -210,9 +220,20 @@ theorem finiteForwardGapInner_eq_cutoff
         ((List.range N).map (fun j =>
           forwardGapSelector h i j * weight i j)) =
       if i + h < N then weight i (i + h) else 0 := by
-  simpa [forwardGapSelector] using
-    finiteNatSum_range_singleton
-      N (i + h) (fun j => weight i j)
+  calc
+    finiteNatSum
+        ((List.range N).map (fun j =>
+          forwardGapSelector h i j * weight i j)) =
+      finiteNatSum
+        ((List.range N).map (fun j =>
+          if j = i + h then weight i j else 0)) := by
+      apply finiteNatSum_map_congr
+      intro j
+      by_cases hj : j = i + h <;>
+        simp [forwardGapSelector, hj]
+    _ = if i + h < N then weight i (i + h) else 0 := by
+      simpa using finiteNatSum_range_singleton
+        N (i + h) (fun j => weight i j)
 
 /-- One-sided shifted correlation with the cutoff condition inside the sum. -/
 def finiteShiftedCorrelation
