@@ -69,7 +69,7 @@ Evidence: Derived_uncompiled.lean is prepared and included in the opt-in Lake gl
 
 ## WX04 — WX_PRIME_LOCAL_SPECTRAL_LIMIT
 
-[Endpoint folder](WX_PRIME_LOCAL_SPECTRAL_LIMIT/README.md). [Prepared Lean input](WX_PRIME_LOCAL_SPECTRAL_LIMIT/Input_uncompiled.lean). [B-Tier native-package index](WX_PRIME_LOCAL_SPECTRAL_LIMIT/NATIVE_PACKAGE_INDEX.md). [Effective-rank normalization reduction](WX_PRIME_LOCAL_SPECTRAL_LIMIT/EFFECTIVE_RANK_NORMALIZATION.md).
+[Endpoint folder](WX_PRIME_LOCAL_SPECTRAL_LIMIT/README.md). [Prepared Lean input](WX_PRIME_LOCAL_SPECTRAL_LIMIT/Input_uncompiled.lean). [B-Tier native-package index](WX_PRIME_LOCAL_SPECTRAL_LIMIT/NATIVE_PACKAGE_INDEX.md). [Effective-rank normalization reduction](WX_PRIME_LOCAL_SPECTRAL_LIMIT/EFFECTIVE_RANK_NORMALIZATION.md). [Prepared finite-moment bridge](WX_PRIME_LOCAL_SPECTRAL_LIMIT/Normalization_uncompiled.lean).
 
 For each fixed prime \(p\), use the WX03 cofinal truncation \(r_p(n)\), with source degree \(K_{p,n}=7r_p(n)\), and let \(d_{p,n}=\dim W_{p,K_{p,n}}\). Restrict the actual Beukers pencil to \(W_{p,K_{p,n}}\), form
 
