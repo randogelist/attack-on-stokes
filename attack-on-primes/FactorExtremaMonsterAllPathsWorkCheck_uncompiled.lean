@@ -57,8 +57,9 @@ example : UniversalPeelPathOrbitTheory :=
 example : MonsterAllPathsTerminalPackage :=
   MONSTER_THEOREM_ALL_PATHS_TERMINAL_ROOT
 
-example : MonsterExpandedTerminalPackage :=
-  MONSTER_THEOREM_ALL_PATHS_TERMINAL_ROOT.expandedTerminal
+example : MonsterExpandedTerminalPackage := by
+  have h := MONSTER_THEOREM_ALL_PATHS_TERMINAL_ROOT
+  exact h.expandedTerminal
 
 end AllPathsWorkCheck
 end Monster
