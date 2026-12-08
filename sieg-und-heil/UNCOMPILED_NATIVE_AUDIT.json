@@ -1,10 +1,10 @@
 {
-  "schema": "sieg-uncompiled-native-audit-v2",
+  "schema": "sieg-uncompiled-native-audit-v3",
   "branch": "main",
   "inventory_basis": {
-    "commit": "7bd895b1eef5cfd4df0ffcb3822893fd3638dfdb",
+    "commit": "a6f8392698babd368aea06dbd2e7c3af64eeb7d8",
     "scope": "sieg-und-heil/MasterPackage/*_uncompiled.lean",
-    "count": 122,
+    "count": 143,
     "classification": "filename_inventory_not_certification"
   },
   "evidence_boundary": {
@@ -31,6 +31,30 @@
       "status": "NATIVE_WORK_PASS",
       "exit_code": 0,
       "notes": "Exact target built successfully. Printed theorem dependencies contain only standard Lean axioms. Not final certification."
+    },
+    {
+      "file": "MasterPackage/FiniteLocalObstruction_uncompiled.lean",
+      "source_commit": "69449e71b7a6e4444f62f7a13211cff35259c539",
+      "worker": "leaner-e-01",
+      "request": "uncompiled-masterpackage-69449e71-b01-13-finite-local-obstruction-uncompiled-e01",
+      "scheduler_commit": "e89a8a9531035eb225075ad6efef07272781c6ae",
+      "run": 47972006925,
+      "job": 147160215781,
+      "status": "NATIVE_WORK_PASS",
+      "exit_code": 0,
+      "notes": "Exact target build step completed successfully in the historical 42-file batch. Not final certification."
+    },
+    {
+      "file": "MasterPackage/SpectralTransportEdges_uncompiled.lean",
+      "source_commit": "69449e71b7a6e4444f62f7a13211cff35259c539",
+      "worker": "leaner-e-02",
+      "request": "uncompiled-masterpackage-69449e71-b01-38-spectral-transport-edges-uncompiled-e02",
+      "scheduler_commit": "e89a8a9531035eb225075ad6efef07272781c6ae",
+      "run": 47972006925,
+      "job": 147160215901,
+      "status": "NATIVE_WORK_PASS",
+      "exit_code": 0,
+      "notes": "Exact target build step completed successfully in the historical 42-file batch. Not final certification."
     },
     {
       "file": "MasterPackage/DirectChallengerEdges_uncompiled.lean",
@@ -147,11 +171,68 @@
       "scheduler_commit": "223e6a27efe4691724e0777c11f74e30dd482c69",
       "status": "SUBMITTED",
       "notes": "Independent current-source candidate. No queued, running, or terminal state inferred from publication."
+    },
+    {
+      "file": "MasterPackage/HerglotzBoundaryEdges_uncompiled.lean",
+      "attempts": [
+        {
+          "source_commit": "69449e71b7a6e4444f62f7a13211cff35259c539",
+          "worker": "leaner-e-02",
+          "request": "uncompiled-masterpackage-69449e71-b01-14-herglotz-boundary-edges-uncompiled-e02",
+          "scheduler_commit": "e89a8a9531035eb225075ad6efef07272781c6ae",
+          "run": 47972006925,
+          "job": 147160215813,
+          "status": "LEAN_FAILURE",
+          "exit_code": 1,
+          "diagnostic": "HerglotzBoundaryEdges_uncompiled.lean:59:6 failed to infer the intermediate point in add_le_add_left (dist_triangle _ _ _) _."
+        },
+        {
+          "source_commit": "52ce555ac808964f69b7f313b1ced6acbbf2bc95",
+          "worker": "leaner-e-02",
+          "request": "uncompiled-herglotz-boundary-52ce555a-e02-r2-20261208",
+          "scheduler_commit": "f0afe7f9a502efdba271e50337394c7b706059b5",
+          "status": "SUBMITTED",
+          "repair": "Supply all three explicit points to dist_triangle and the explicit left addend to add_le_add_left."
+        }
+      ]
     }
   ],
-  "next_independent_candidate": {
-    "file": "MasterPackage/HerglotzBoundaryEdges_uncompiled.lean",
-    "reason": "Imports compiled interpolation and genuine-Herglotz ribs and is independent of the currently submitted scalar, weighted, and one-point targets.",
-    "status": "STATICALLY_INSPECTED_NOT_SUBMITTED"
+  "historical_reached_lean_pending_repair": [
+    {
+      "file": "MasterPackage/AHVRTwoPointPairBridgeV35_uncompiled.lean",
+      "worker": "leaner-e-01",
+      "run": 47972006925,
+      "job": 147160215679
+    },
+    {
+      "file": "MasterPackage/AffineNativeProviderV34_uncompiled.lean",
+      "worker": "leaner-e-02",
+      "run": 47972006925,
+      "job": 147160215711
+    },
+    {
+      "file": "MasterPackage/LiteralPairGramV35_uncompiled.lean",
+      "worker": "leaner-e-02",
+      "run": 47972006925,
+      "job": 147160215805
+    },
+    {
+      "file": "MasterPackage/LiteralChallengerEdges_uncompiled.lean",
+      "worker": "leaner-e-01",
+      "run": 47972006925,
+      "job": 147160215849
+    },
+    {
+      "file": "MasterPackage/SingularSeriesEdges_uncompiled.lean",
+      "worker": "leaner-e-01",
+      "run": 47972006925,
+      "job": 147160215946
+    }
+  ],
+  "next_repair_candidate": {
+    "file": "MasterPackage/LiteralChallengerEdges_uncompiled.lean",
+    "historical_run": 47972006925,
+    "historical_job": 147160215849,
+    "status": "DIAGNOSTIC_EXTRACTION_PENDING"
   }
 }
