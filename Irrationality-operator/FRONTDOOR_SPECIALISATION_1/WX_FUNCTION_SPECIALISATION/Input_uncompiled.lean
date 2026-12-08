@@ -29,7 +29,11 @@ theorem function_independent_of_scalar_good
   intro d v hv Q hQ
   obtain ⟨x, q, hx, hq, hread⟩ := W7 d Q hQ
   refine ⟨x, hx, ?_⟩
-  rw [hread (fun i => responseFamily P ν b s c (v i) (x : ℂ))]
-  exact hgood (⟨d, ⟨v, hv⟩, ⟨x, hx⟩, ⟨q, hq⟩⟩ : ScalarTest P)
+  let y : Fin d → ℂ := fun i =>
+    responseFamily P ν b s c (v i) (x : ℂ)
+  intro hzero
+  apply hgood (⟨d, ⟨v, hv⟩, ⟨x, hx⟩, ⟨q, hq⟩⟩ : ScalarTest P)
+  change evalQPoly q y = 0
+  exact (hread y).symm.trans hzero
 
 end NumberTheory.FrontdoorSpecialisation1
