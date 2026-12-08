@@ -56,7 +56,10 @@ theorem gibbsMass_sum_one {n : ℕ} (hn : 0 < n) (s : ℝ) :
 theorem GIBBS_MASS_COMPLEMENT {n : ℕ} (hn : 0 < n)
     (d : DivisorComplement.Divisor n) (s : ℝ) :
     gibbsMass n s (n / d.1) = gibbsMass n (-s) d.1 := by
-  have hnum := divisorWeight_complement hn d.2 (-s)
+  have hnum :
+      divisorWeight s (n / d.1) =
+        Real.exp ((-s) * Real.log (n : ℝ)) * divisorWeight (-s) d.1 := by
+    simpa only [neg_neg] using divisorWeight_complement hn d.2 (-s)
   have hden := DIVISOR_MELLIN_REFLECTION hn s
   have hZ : divisorMellin n s ≠ 0 := (divisorMellin_pos hn s).ne'
   unfold gibbsMass
