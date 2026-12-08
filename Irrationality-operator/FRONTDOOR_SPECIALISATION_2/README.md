@@ -8,6 +8,8 @@
 
 This directory records an attainable linear-independence specialization of the certified FRONTDOOR parameter family. It deliberately targets linear independence of constructed Dirichlet L-series, not full algebraic independence of their values or functions. It does not modify, weaken, or reclassify the parent FRONTDOOR theorem.
 
+The main theorem layer includes the [Dirichlet-character endpoint register](endpoints/B-Tier.txt): 23 existing project declaration references and five proposed elementary exports. It is a B-Tier reference inventory, not a Lean import or an additional hypothesis layer.
+
 ## 1. Parent theorem and inherited parameter space
 
 The parent theorem is

@@ -1,0 +1,253 @@
+DIRICHLET_CHARACTER_ENDPOINTS — B-TIER REFERENCE REGISTER
+========================================================
+Package: FRONTDOOR_SPECIALISATION_2 (FDSP2)
+Repository: randogelist/attack-on-stokes
+Branch: main
+Inspected source: 6289f5077bdc1d43fd2ecfc10e1ad110c8a126da
+Foundation: Lean 4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+Provider pin retained: 286f544daf68c3dbb0aba5f3493f105d92157d78
+
+Scope: main theorem layer / endpoints. Reference inventory, not a
+new Lean library, native import facade, assumption list, or evidence
+promotion. Preserve the 28 DC identifiers from the reviewed B-Tier
+draft: 23 references to existing project declarations, 5 proposed
+public elementary exports. Historical donor source, current prepared
+proofs, and conditional receivers are deliberately distinguished.
+No project-wide exhaustive theorem database search is claimed.
+
+
+I. DIRICHLET ARITHMETIC AND COEFFICIENT IDENTITIES
+--------------------------------------------------
+
+DC01 — AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE/main-endpoints/Endpoint_uncompiled.lean
+  Classification: PREPARED_PROOF; direct
+  Contract: For an injective family i ↦ f_i of multiplicative monoid homomorphisms M →* F into a domain, the functions f_i are F-linearly independent. Reuses Mathlib linearIndependent_monoidHom and LinearIndependent.comp. For FDSP2 the concrete application needs DC02 and the coefficient laws.
+
+DC02 — dirichletCoefficientHom_injective
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE/main-endpoints/Endpoint_uncompiled.lean
+  Classification: PREPARED_PROOF_WITH_EXPLICIT_INPUT; direct
+  Contract: Given AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION, the packaged weighted coefficient monoid homomorphisms are injectively indexed. This consumes AX02.injective; it does not itself discharge AX02.
+
+DC03 — norm_sub_primitive_le
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/LeanCutout/CompilePackets/RemoteAHVR/upstream/ConductorCorrection.lean
+  Classification: HISTORICAL_DONOR_SOURCE; optional
+  Contract: For a character χ modulo q with NeZero q and its associated primitive character χ*, the norm of the difference of the Λ-weighted character sums over Icc 1 N is bounded by (Nat.log 2 N) * Real.log q. Useful conductor arithmetic, but not a proof of weighted coefficient injectivity.
+
+DC04 — sum_not_coprime_le
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/LeanCutout/CompilePackets/RemoteAHVR/upstream/ConductorCorrection.lean
+  Classification: HISTORICAL_DONOR_SOURCE; optional
+  Contract: For q ≠ 0, the sum of Λ(n) over n in Icc 1 N not coprime to q is at most (Nat.log 2 N) * Real.log q. Supplies the conductor-correction estimate.
+
+DC05 — twistCoeff_norm_le_log
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/sieg-und-heil/MasterPackage/IndependentBoundaryGapEstimate_uncompiled.lean
+  Classification: PREPARED_PROOF; optional
+  Contract: For positive modulus q and the actual twistCoeff χ n = χ(n)Λ(n), its norm is at most log n. The proof uses DirichletCharacter.norm_le_one and the von Mangoldt bound. FDSP2 uses the underlying unweighted norm bound, not this prime-weighted estimate.
+
+DC06 — primitive_nonprincipal_of_level_ne_one
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/sieg-und-heil/MasterPackage/UniversalHVRLiteralDirichletClosure_uncompiled.lean
+  Classification: PREPARED_PROOF; optional
+  Contract: A primitive character at a nonzero modulus q ≠ 1 is not the principal character. Preserve the level-one case; it is needed for ζ and is not to be excluded from FDSP2.
+
+
+II. DIRICHLET L-FUNCTION ANALYSIS
+---------------------------------
+
+DC07 — GlobalTheory.LLeft.LFunction_eq
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/SummableNinePowMulInvSqSucc.lean
+  Classification: HISTORICAL_DONOR_SOURCE; analytical extension
+  Contract: For q ≠ 0 and χ ≠ 1 there are bounded coefficients b(n), μ₁, μ₂, μ₃ giving the explicit third finite-difference representation of L(s,χ) for Re(s)>-15/8. Bounds: |b(n)|≤8q³, |μ₁|≤q, |μ₂|≤2q², |μ₃|≤4q³.
+
+DC08 — GlobalTheory.LLeft.norm_LFunction_le_poly_left
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/SummableNinePowMulInvSqSucc.lean
+  Classification: HISTORICAL_DONOR_SOURCE; analytical extension
+  Contract: There exists C>0 such that |L(s,χ)|≤C q⁴ (|s|+2)⁴ for q ≠ 0, χ ≠ 1 and Re(s)≥-7/4. This is not the uniform ζ(3) bound across all conductors that AX04 needs.
+
+DC09 — regularizedDirichlet_entire
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/sieg-und-heil/MasterPackage/UniversalHVRLiteralDirichletClosure_uncompiled.lean
+  Classification: PREPARED_PROOF; analytical extension
+  Contract: For primitive χ, the regularized Dirichlet family is entire. The q=1 branch uses the pole-removed zeta function; otherwise the actual LFunction χ is used.
+
+DC10 — regularizedDirichlet_nonzero_euler
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/sieg-und-heil/MasterPackage/UniversalHVRLiteralDirichletClosure_uncompiled.lean
+  Classification: PREPARED_PROOF; analytical extension
+  Contract: The regularized Dirichlet family is nonzero for Re(s)>1.
+
+DC11 — rawDirichletPrefix_tendsto
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/sieg-und-heil/MasterPackage/UniversalHVRLiteralDirichletClosure_uncompiled.lean
+  Classification: PREPARED_PROOF; analytical extension
+  Contract: For Re(s)>1, the prefix of the actual character-twisted von Mangoldt Dirichlet series, starting at n=2, tends to -L'(s,χ)/L(s,χ). This is a logarithmic derivative, not the unweighted L-value in FDSP2.
+
+DC12 — correctedDirichletPrefix_tendsto
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/sieg-und-heil/MasterPackage/UniversalHVRLiteralDirichletClosure_uncompiled.lean
+  Classification: PREPARED_PROOF; analytical extension
+  Contract: For Re(s)>1 the corrected prefix tends to -L'(s,χ)/L(s,χ) - (ζ(s)-1 if q=1, otherwise 0).
+
+DC13 — PrimitiveFactor.nonzero_of_one_le_re
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/sieg-und-heil/MasterPackage/DirichletDedekindFactorizationReadout_uncompiled.lean
+  Classification: PREPARED_PROOF; analytical extension
+  Contract: For a supplied primitive factor, its literal LFunction is nonzero when Re(s)≥1 and s≠1.
+
+
+III. AHVRPNT AND LANGLANDS
+--------------------------
+
+DC14 — AHVR.PrimeReconstruction.fullMellin_eq_correctedResponse
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/AHVRPrimeContinuation.lean
+  Classification: HISTORICAL_DONOR_CONDITIONAL_PROOF; higher analysis
+  Contract: Under primitivity and the explicit square-root/log-square bound on psiError χ t, the full Mellin transform equals completionCorrection χ s minus characterResponse χ s for Re(s)>1/2. Keep the error bound as an explicit premise.
+
+DC15 — AHVRPNT_TO_LOCAL_L1_BOUNDEDNESS_NATIVE_DUALITY
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffDuality.lean
+  Classification: SOURCE_PROOF_WITH_EXPLICIT_INPUT; higher analysis
+  Contract: SharpReconstruction χ implies LocalL1Bound χ using the actual local duality provider. No unconditional sharp reconstruction is supplied by this implication.
+
+DC16 — primeLaguerreTerm_eq_dirichlet
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/langlands-assembly/LanglandsAssembly/DirichletLaguerreFiniteIdentity.lean
+  Classification: SOURCE_PROOF_WITH_EXPLICIT_INPUT; higher analysis
+  Contract: For the supplied automorphic DirichletLaguerreSpecialization and n≥2, the actual prime-Laguerre term equals LSeries.term (twistCoeff χ) 3 n times laguerreOne k (5 log n). This uses χ(n)Λ(n), not χ(n) alone.
+
+DC17 — finitePrimeLaguerre_eq_dirichletWindow
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/langlands-assembly/LanglandsAssembly/DirichletLaguerreFiniteIdentity.lean
+  Classification: SOURCE_PROOF_WITH_EXPLICIT_INPUT; higher analysis
+  Contract: With the same specialization, finitePrimeLaguerre equals poleTaylorCoefficient minus five times the finite Dirichlet-Laguerre window at primeCutoff k.
+
+DC18 — characterwiseFiniteBounds_of_primitiveDirichletGRH
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/attack-on-zeta/OddZetaConditional/PrimitiveDirichletLaguerreBoundsCore.lean
+  Classification: CONDITIONAL_RECEIVER; higher analysis
+  Contract: Given the Model and literal primitive Dirichlet GRH, obtains CharacterwiseFinitePrimeLaguerreBounds M. Retains the model's arithmetic, specialization, zero-readout and equivalence assumptions.
+
+
+IV. SPECTRAL AND RH-RELATED ENDPOINTS
+-------------------------------------
+
+DC19 — PLSI_SPECTRAL_CONSERVATION_IFF_PRIMITIVE_DIRICHLET_GRH
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/endpoints/poisson-lelong/PoissonLelong.lean
+  Classification: CONDITIONAL_RECEIVER; spectral extension
+  Contract: Given a DirichletHarness for each primitive character at positive modulus, spectral conservation of all the supplied data is equivalent to literal PrimitiveDirichletGRH. The harness includes the analytic and exact zero-readout providers.
+
+DC20 — LanglandsAssembly.NativeImports.DIRICHLET_GRH_CLOSURE_ATLAS
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/langlands-assembly/LanglandsAssembly/NativeImports/DirichletGRH.lean
+  Classification: PARAMETERIZED_RECEIVER; spectral extension
+  Contract: Exports the equivalence atlas from an explicit DirichletIdentityPackage. Primitive, textbook, finite-factorization, Cayley and completed-factor propositions and their equivalences are supplied by the package. Does not construct that package or prove GRH.
+
+DC21 — LanglandsAssembly.NativeImports.RH_IFF_PRIMITIVE_DIRICHLET_GRH
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/langlands-assembly/LanglandsAssembly/NativeImports/DirichletGRH.lean
+  Classification: PARAMETERIZED_RECEIVER; spectral extension
+  Contract: RH iff the package's primitive GRH proposition, given the explicit IdentityPackage and generalizedCayleyLift proof. It is not an unconditional RH↔GRH theorem.
+
+DC22 — FIELDWISE_DEDEKIND_RH_OF_DIRICHLET_FACTORIZATION
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/sieg-und-heil/MasterPackage/DirichletDedekindFactorizationReadout_uncompiled.lean
+  Classification: CONDITIONAL_RECEIVER; spectral extension
+  Contract: Given a FieldFactorization of the Dedekind zeta function by literal primitive Dirichlet L-functions, and PrimitiveDirichletGRH, produces a holomorphic continuation off 1 agreeing with the Dedekind zeta in Re(s)>1, with zeros in Re(s)>0 off 1 confined to Re(s)=1/2. Does not provide a factorization for every number field.
+
+DC23 — A_TIER_AHVRPNT_TO_PRIMITIVE_DIRICHLET_GRH
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/langlands-assembly/LanglandsAssembly/AHVRPNTATierSharpMaster.lean
+  Classification: CONDITIONAL_RECEIVER; spectral extension
+  Contract: A CharacterwiseSharpAHVRPNTEndpoint E together with SharpCutoffMasterConditions C supplies literal PrimitiveDirichletGRH. The named A_TIER prefix is not an independent evidence classification.
+
+
+V. PROPOSED ELEMENTARY EXPORTS
+------------------------------
+
+DC24 — PRIMITIVE_DIRICHLET_WEIGHTED_COEFFICIENT_INJECTIVITY
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION/B-Tier.txt
+  Classification: PROPOSED_EXPORT; B_TIER_DERIVED; direct
+  Contract: For primitive character/odd-weight indices i=(χ,k), k≥1, the map i ↦ (n ↦ χ(n)/(n:ℂ)^(2k+1)) is injective. The coefficient at n=0 is defined by total division, so is zero even at modulus one. Distinguish weights by evaluation at 1+m_i*m_j; compare characters at a common level and recover the primitive conductor. The existing AX02 record additionally requires zero, one and multiplication laws.
+
+DC25 — PRIMITIVE_DIRICHLET_WEIGHTED_COEFFICIENT_INDEPENDENCE
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE/B_TIER_INDEX.md
+  Classification: PROPOSED_EXPORT; B_TIER_DERIVED; direct
+  Contract: The concrete indexed weighted coefficient functions are ℂ-linearly independent. Package the DC24 coefficients as multiplicative functions and apply DC01. Exact local source is the AX01 facade; proof of AX02's four fields is still needed for a closed native export.
+
+DC26 — DIRICHLET_SHIFTED_RELATION_ASYMPTOTIC
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT/B-Tier.txt
+  Classification: PROPOSED_EXPORT; B_TIER_DERIVED; direct
+  Contract: For every nonzero finite coefficient vector g, choose the least N≥1 with a_g(N)≠0, where a_g(n)=∑g_i χ_i(n)/n^(2k_i+1). For A_g(r)=∑g_i L(2k_i+1+2r,χ_i), N^(2r) A_g(r)→a_g(N). The exact AX03 estimate is |N^(2r)A_g(r)-a_g(N)|≤B_g(N/(N+1))^(2r), B_g=ζ(3)∑|g_i|. It yields the eventual lower bound |A_g(r)|≥|a_g(N)|/(2N^(2r)).
+
+DC27 — DIRICHLET_ODD_L_UNIFORM_BOUND
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY/B-Tier.txt
+  Classification: PROPOSED_EXPORT; B_TIER_DERIVED; direct
+  Contract: For each primitive χ, k≥1 and r≥0, |L(2k+1+2r,χ)|≤ζ(3), using |χ(n)|≤1 and the cubic p-series. This is the inner bound of AX04; the outer digit-series convergence additionally uses FRONTDOOR arithmetic.
+
+DC28 — DIRICHLET_PRIMITIVE_INDEX_COUNTABILITY
+  Source: https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_COUNTABLE_RELATION_EXCLUSION/B-Tier.txt
+  Classification: PROPOSED_PUBLIC_EXPORT_OF_EXISTING_PREPARED_INSTANCES; direct
+  Contract: The primitive-character index, character/positive-odd-weight index and its Option augmentation are countable. Existing Countable instances for the first two are in the shared Endpoint_uncompiled.lean. Countability of finite vectors over a countable field follows from Mathlib Data.Finsupp.Encodable. No claim about the full infinite coefficient function space.
+
+
+VI. FOUNDATION REFERENCES AND SUPPLY CUT
+----------------------------------------
+
+Mathlib declarations are not counted as our own DC endpoints.
+The selected vendored foundation is
+LeanCutout/NativeMathlib/MMSMFoundation/Mathlib.
+
+  LinearAlgebra/LinearIndependent/Basic.lean
+    linearIndependent_monoidHom
+  LinearAlgebra/LinearIndependent/Defs.lean
+    LinearIndependent.comp, linearIndependent_iff
+  NumberTheory/DirichletCharacter/Basic.lean
+    primitive-character and conductor/change-level machinery
+  NumberTheory/DirichletCharacter/Orthogonality.lean
+    DirichletCharacter.fintype
+  NumberTheory/LSeries/Dirichlet.lean
+    DirichletCharacter.norm_le_one and
+    DirichletCharacter.LSeriesSummable_of_one_lt_re
+  Data/Countable/Basic.lean
+  Data/Finsupp/Encodable.lean
+  Data/Set/Countable.lean
+
+Consult the exact AX01–AX04 and AX07 B-Tier indexes for full
+declaration locations, binder conditions and derivations.
+
+Direct mathematical supply for FDSP2:
+  AX01 / DC01 + DC02
+  AX02 / DC24
+  AX03 / DC26, using DC25
+  AX04 / DC27 + parent digit summability
+  AX05 / parent superlacunary weight and maximal-tail estimates
+  AX06 / first differing digit and finite-prefix injection
+  AX07 / DC28 + finite-relation countable exclusion
+
+DC24–DC28 are proposed public theorem exports, not new declarations
+created by this file. AX01 and AX07 already have prepared proofs.
+The minimal useful shared Dirichlet core would expose DC24–DC28,
+using DC01 and DC02 internally, independently of FRONTDOOR.
+DC03–DC06 are supplementary arithmetic references, not necessary
+inputs. DC07–DC18 form optional analytical extensions. DC19–DC23
+are separate conditional spectral extensions and must not enter the
+unconditional FDSP2 proof as assumptions.
+
+Additional related source anchors (not additional DC entries):
+  https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/sieg-und-heil/MasterPackage/IndependentCountableSharpTests_uncompiled.lean
+    PrimitiveKey, TestKey, testKeys_surjective, and
+    LITERAL_TEST_CONVERGENCE_IFF_CHART: related countable indexing.
+  https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/Goldbach_conjecture/GoldbachConjecture/FiniteCore.lean
+    characterSum, evenEnergy, oddEnergy, parityGap:
+    existing finite character definitions; ParityEnergyIdentity is
+    a proposition/obligation, not an already proved parity-energy theorem.
+  https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/langlands-assembly/LanglandsAssembly/DirichletDedekindGrandRHChain.lean
+    Full RH–Dirichlet–Dedekind–Grand chain with explicit bridge inputs.
+  https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/endpoints/native-imports/dirichlet-grh-a-tier.json
+    PREPARED_PENDING_NATIVE_OLEAN_MIRROR; parameterized public roots;
+    the copied axiom-backed identities inhabitant is not re-exported.
+  https://github.com/randogelist/attack-on-stokes/blob/6289f5077bdc1d43fd2ecfc10e1ad110c8a126da/attack-on-zeta/zeta3-native/AHVRPNT_PROVENANCE.md
+    Historical principal-character route and exact source bindings;
+    these are not evidence of a universal primitive-character provider.
+
+VII. EVIDENCE AND ORGANISATION
+-----------------------------
+
+This directory is a reference layer at the theorem-package root,
+not a new node of the AX spine. Its B-Tier.txt is consumed by human
+and project planning, not imported by the Lean capstone. Existing
+AX SUB_PACKAGE_MAIN facades and the target remain unchanged.
+
+FDSP2 retains COMPILABLE THEOREM: seven indexed B-Tier derivations
+and existing conditional formal assembly. Native verification and
+final certification are not requirements of that designation.
+Current Lean source still has the explicit AX02–AX06 inputs.
+No new theorem, new research premise, native proof claim, changed
+project goal, compiler action or provider-pin change follows from
+this register.

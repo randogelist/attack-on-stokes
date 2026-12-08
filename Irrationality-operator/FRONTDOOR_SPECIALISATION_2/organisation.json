@@ -5,19 +5,73 @@
     "folder": "NATIVE_PACKAGE",
     "entrypoint": "SUB_PACKAGE_MAIN.lean",
     "nodes": [
-      {"id": "CORE", "requires": []},
-      {"id": "AX01", "requires": ["AX02"]},
-      {"id": "AX02", "requires": ["CORE"]},
-      {"id": "AX03", "requires": ["AX02"]},
-      {"id": "AX04", "requires": ["AX03"]},
-      {"id": "AX05", "requires": ["CORE"]},
-      {"id": "AX06", "requires": ["AX03", "AX04", "AX05"]},
-      {"id": "AX07", "requires": ["CORE"]}
+      {
+        "id": "CORE",
+        "requires": []
+      },
+      {
+        "id": "AX01",
+        "requires": [
+          "AX02"
+        ]
+      },
+      {
+        "id": "AX02",
+        "requires": [
+          "CORE"
+        ]
+      },
+      {
+        "id": "AX03",
+        "requires": [
+          "AX02"
+        ]
+      },
+      {
+        "id": "AX04",
+        "requires": [
+          "AX03"
+        ]
+      },
+      {
+        "id": "AX05",
+        "requires": [
+          "CORE"
+        ]
+      },
+      {
+        "id": "AX06",
+        "requires": [
+          "AX03",
+          "AX04",
+          "AX05"
+        ]
+      },
+      {
+        "id": "AX07",
+        "requires": [
+          "CORE"
+        ]
+      }
     ],
     "bridges": [],
     "target_requires": [
-      "AX01", "AX02", "AX03", "AX04",
-      "AX05", "AX06", "AX07"
+      "AX01",
+      "AX02",
+      "AX03",
+      "AX04",
+      "AX05",
+      "AX06",
+      "AX07"
     ]
+  },
+  "endpoints": {
+    "folder": "endpoints",
+    "index": "B-Tier.txt",
+    "role": "project_theorem_reference_register",
+    "scope": "Dirichlet-character endpoints",
+    "existing_references": 23,
+    "proposed_exports": 5,
+    "lean_import": false
   }
 }
