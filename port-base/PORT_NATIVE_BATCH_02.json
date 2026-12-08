@@ -1,0 +1,95 @@
+{
+  "schema": "port-base-native-work-batch-v2",
+  "branch": "main",
+  "previous": "port-base/PORT_NATIVE_BATCH_01.json",
+  "first_source": "2e2c47ca8a5f6513e39a99c86dcf9be5338c98d6",
+  "first_scheduler_commit": "e728238d7b2e49886fdd761486e8828445d77aa2",
+  "run": 48013025654,
+  "attempt": 1,
+  "observations": [
+    {
+      "worker": "leaner-e-01",
+      "job": 147295380832,
+      "request": "port-base-odd-zeta-pnt-2e2c47ca-e01-r1-20261208",
+      "state": "FINISHED",
+      "exit_code": 1,
+      "phase": "build",
+      "built_before_failure": [
+        "OddZeta.PNT.SmoothExistence",
+        "OddZeta.PNT.Sobolev"
+      ],
+      "diagnostic": "OddZeta/PNT/Fourier.lean:31:24 unsolved goals z : Circle ⊢ ‖↑z‖ = 1"
+    },
+    {
+      "worker": "leaner-e-02",
+      "job": 147295380818,
+      "request": "port-base-odd-zeta-arithmetic-2e2c47ca-e02-r1-20261208",
+      "state": "BUILD_STEP_IN_PROGRESS_AT_SINGLE_OBSERVATION",
+      "compiler_result": "UNKNOWN"
+    },
+    {
+      "worker": "leaner-e-03",
+      "job": 147295380802,
+      "request": "port-base-odd-zeta-analysis-2e2c47ca-e03-r1-20261208",
+      "state": "SOURCE_CHECKOUT_FAILURE",
+      "checkout_exit_code": 128,
+      "compiler_result": "NOT_STARTED",
+      "diagnostic": "Repository not found",
+      "build_step_skipped": true
+    },
+    {
+      "worker": "leaner-e-04",
+      "job": 147295380798,
+      "request": "port-base-odd-zeta-numerics-2e2c47ca-e04-r1-20261208",
+      "state": "SOURCE_CHECKOUT_FAILURE",
+      "checkout_exit_code": 128,
+      "compiler_result": "NOT_STARTED",
+      "diagnostic": "Repository not found",
+      "build_step_skipped": true
+    }
+  ],
+  "repair": {
+    "source": "822aa558879d7fb77a73fa42978d269553ce4570",
+    "file": "port-base/OddZeta/PNT/Fourier.lean",
+    "change": "Explicit Circle.norm_coe rather than generic simp for the NNReal norm conversion.",
+    "classification": "PREPARED_NOT_VERIFIED"
+  },
+  "retry": {
+    "request": "port-base-odd-zeta-pnt-822aa558-e01-r2-20261208",
+    "worker": "leaner-e-01",
+    "source": "822aa558879d7fb77a73fa42978d269553ce4570",
+    "package": "port-base",
+    "target": "+PortBasePNT_uncompiled:leanArts",
+    "scheduler_commit": "d3be5206b7b4fd7db7e32d84adaeebf661bcbe06",
+    "binding_readback": true,
+    "state": "SUBMITTED",
+    "compiler_result": "UNKNOWN"
+  },
+  "checkout_repair": {
+    "scheduler_commit": "b8c578a6eb0a97d5a8737e695d4844c3d66e364c",
+    "file": ".github/workflows/unified-leaner.yml",
+    "route_readback": true,
+    "added_routes": {
+      "03": "LEAN_SOURCE_DEPLOY_KEY_BUILDER_03",
+      "04": "LEAN_SOURCE_DEPLOY_KEY_BUILDER_04"
+    },
+    "existing_routes_preserved": true,
+    "credential_enrollment": "OPERATOR_REQUIRED; connector has no deploy-key/secret management capability",
+    "no_credential_values_read_or_changed": true,
+    "prepared_retry_ids": [
+      "port-base-odd-zeta-analysis-822aa558-e03-r2-20261208",
+      "port-base-odd-zeta-numerics-822aa558-e04-r2-20261208"
+    ],
+    "prepared_retry_state": "NOT_SUBMITTED; gated on credential metadata readback"
+  },
+  "native_pass_count_new": 0,
+  "conditional_input_changes": 0,
+  "final_certification": "NOT_ESTABLISHED",
+  "constraints": {
+    "no_polling": true,
+    "no_local_lean": true,
+    "no_worker_reassignment": true,
+    "no_provider_pin_change": true,
+    "no_service_or_cache_reset": true
+  }
+}
