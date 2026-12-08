@@ -1,0 +1,95 @@
+{
+  "schema": "sieg-uncompiled-native-audit-v1",
+  "branch": "main",
+  "inventory_basis": {
+    "commit": "d165e3f45a59cd4780432669aa9b031eb74e16df",
+    "scope": "sieg-und-heil/MasterPackage/*_uncompiled.lean",
+    "classification": "filename_inventory_not_certification"
+  },
+  "evidence_boundary": {
+    "native_exit_zero": "scoped_native_work_pass_only",
+    "native_work_pass_is_final_certification": false,
+    "queued_or_submitted_is_pass": false,
+    "missing_or_stale_observation": "UNKNOWN"
+  },
+  "workers": {
+    "leaner-e-01": "authorized",
+    "leaner-e-02": "authorized",
+    "leaner-e-03": "authorized_but_private_source_checkout_route_obstructed"
+  },
+  "entries": [
+    {
+      "file": "MasterPackage/IndependentPoissonResidueEdges_uncompiled.lean",
+      "source_commit": "ebb0b4eb20c5f5322333e263399883f7d1849fb1",
+      "worker": "leaner-e-02",
+      "request": "uncompiled-poisson-residue-ebb0b4eb-e02-r1-20261208",
+      "scheduler_commit": "a6e4c6674660e3f827935fe494b0d9f815ea2935",
+      "run": 47971493379,
+      "job": 147158486367,
+      "status": "NATIVE_WORK_PASS",
+      "exit_code": 0,
+      "notes": "Exact target built successfully. Printed theorem dependencies contain only standard Lean axioms. Not final certification."
+    },
+    {
+      "file": "MasterPackage/ScalarGPDefect_uncompiled.lean",
+      "initial_source_commit": "ebb0b4eb20c5f5322333e263399883f7d1849fb1",
+      "initial_worker": "leaner-e-01",
+      "initial_request": "uncompiled-scalar-gp-defect-ebb0b4eb-e01-r1-20261208",
+      "initial_run": 47971473109,
+      "initial_job": 147158423358,
+      "initial_status": "LEAN_FAILURE",
+      "repair_commit": "0025e9d8ff5368e3d553bfd089e54b1b6c8a5699",
+      "repair_scope": [
+        "specialize induction hypothesis before linarith",
+        "replace brittle ordered-multiplication extraction by nlinarith",
+        "make joint finite-sum target explicit before exact"
+      ],
+      "retry_request": "uncompiled-scalar-gp-defect-0025e9d8-e01-r2-20261208",
+      "retry_scheduler_commit": "8a2ef61bf6019e7c2673058b27563d09e2afa2ff",
+      "retry_run": 47972706004,
+      "retry_job": 147162554250,
+      "status": "QUEUED"
+    },
+    {
+      "file": "MasterPackage/AffineSingularSeriesConvergenceV34_uncompiled.lean",
+      "initial_source_commit": "ebb0b4eb20c5f5322333e263399883f7d1849fb1",
+      "worker_03_request": "uncompiled-affine-v34-ebb0b4eb-e03-r1-20261208",
+      "worker_03_run": 47971508208,
+      "worker_03_job": 147158542238,
+      "worker_03_status": "CHECKOUT_OBSTRUCTION",
+      "worker_03_notes": "Private attack-on-stokes checkout failed before Lean; this is not theorem evidence.",
+      "worker_02_old_source_request": "uncompiled-affine-v34-ebb0b4eb-e02-r2-20261208",
+      "worker_02_old_source_run": 47971805306,
+      "worker_02_old_source_job": 147159536140,
+      "worker_02_old_source_status": "UPSTREAM_DEPENDENCY_LEAN_FAILURE",
+      "worker_02_old_source_notes": "The target was not reached; the old-source AffinePrimePowerNativeBoundV32 dependency failed. Current main already contains the corresponding dependency repairs.",
+      "retry_source_commit": "0025e9d8ff5368e3d553bfd089e54b1b6c8a5699",
+      "retry_request": "uncompiled-affine-v34-0025e9d8-e02-r3-20261208",
+      "retry_scheduler_commit": "0b72cceb1c6b5636689e6eb9e7896bffb7bb6f74",
+      "retry_run": 47972793384,
+      "retry_job": 147162855315,
+      "status": "QUEUED"
+    },
+    {
+      "file": "MasterPackage/WeightedGPBridge_uncompiled.lean",
+      "source_commit": "0025e9d8ff5368e3d553bfd089e54b1b6c8a5699",
+      "worker": "leaner-e-01",
+      "request": "uncompiled-weighted-gp-0025e9d8-e01-r1-20261208",
+      "scheduler_commit": "77ec59141c0e654740b80f6a43db754d5065bd58",
+      "status": "QUEUED"
+    },
+    {
+      "file": "MasterPackage/DirectChallengerEdges_uncompiled.lean",
+      "source_commit": "0025e9d8ff5368e3d553bfd089e54b1b6c8a5699",
+      "worker": "leaner-e-02",
+      "request": "uncompiled-direct-challenger-0025e9d8-e02-r1-20261208",
+      "scheduler_commit": "c0c76045376f24dbebac8dec8dbc50fb2079a851",
+      "status": "QUEUED"
+    }
+  ],
+  "next_independent_candidate": {
+    "file": "MasterPackage/OnePointDenseEdges_uncompiled.lean",
+    "reason": "Imports the compiled one-point rib and is independent of the four active requests.",
+    "status": "STATICALLY_INSPECTED_NOT_SUBMITTED"
+  }
+}
