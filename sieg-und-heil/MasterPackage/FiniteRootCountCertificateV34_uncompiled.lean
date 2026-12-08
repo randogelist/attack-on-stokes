@@ -133,10 +133,18 @@ theorem ELIGIBLE_IFF_FINITE_ROOT_COUNT_CHECK
       (ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_ROOT_COUNTS S).2
         ⟨hPrimitive, hSmall⟩⟩
 
+/-- The existential and root-count finite eligibility certificates coincide. -/
+theorem FINITE_LOCAL_CHECK_IFF_FINITE_ROOT_COUNT_CHECK
+    (S : FiniteAffineSystem) :
+    FiniteEligibleCheck S ↔ FiniteRootCountEligibleCheck S :=
+  (ELIGIBLE_IFF_FINITE_LOCAL_CHECK S).symm.trans
+    (ELIGIBLE_IFF_FINITE_ROOT_COUNT_CHECK S)
+
 #print axioms MasterPackage.FiniteRootCountCertificateV34.localRootCount_lt_iff_exists_avoiding_residue
 #print axioms MasterPackage.FiniteRootCountCertificateV34.SMALL_PRIME_ADMISSIBILITY_IFF_ROOT_COUNT
 #print axioms MasterPackage.FiniteRootCountCertificateV34.all_prime_rootCount_lt_of_finite_check
 #print axioms MasterPackage.FiniteRootCountCertificateV34.ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_ROOT_COUNTS
 #print axioms MasterPackage.FiniteRootCountCertificateV34.ELIGIBLE_IFF_FINITE_ROOT_COUNT_CHECK
+#print axioms MasterPackage.FiniteRootCountCertificateV34.FINITE_LOCAL_CHECK_IFF_FINITE_ROOT_COUNT_CHECK
 
 end MasterPackage.FiniteRootCountCertificateV34
