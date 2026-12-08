@@ -68,16 +68,26 @@ of irrational odd zeta values.
 
 ## 3. Technical bridges, not research axioms
 
-### PEARSON_FINITE_KERNEL_BRIDGE
-If the number of irrational odd-zeta coordinates is less than |Psi_B|,
-finite-dimensional rank-nullity supplies a nonzero integer weight vector
-annihilating the corresponding power sums. This is ordinary linear algebra
-and should be proved internally.
+### PEARSON_FINITE_KERNEL_RANK_NULLITY — PROVED IN THE SKELETON
+
+The module `exists_nonzero_rational_power_kernel` constructs a nonzero
+rational vector in the kernel of the finite power matrix
+  A(k,b) = b^(2k+3),
+using `LinearMap.ker_ne_bot_of_finrank_lt` and
+`Module.finrank_pi`. The finite kernel is therefore no longer an RE input.
+
+The implementation stores the vector on the finite subtype `Psi_B`.
+A finite product of its rational denominators converts it to the integer
+weight vector used in the paper. The Pearson determinant normalization
+absorbs this common scalar; that exact rescaling should be formalized as a
+small arithmetic bridge.
 
 ### PEARSON_COMMON_DENOMINATOR_BRIDGE
-The finite set of complementary rational odd-zeta values admits a common
-positive integer denominator A_0. This is finite rational arithmetic, not
-an analytic research assumption.
+The finite set of rational kernel coordinates and complementary rational
+odd-zeta values admits a common positive integer denominator. This is finite
+rational arithmetic, not an analytic research assumption. The current
+Pearson functional uses the rational kernel vector directly; its denominator
+must be included in the rational determinant normalization.
 
 ### PEARSON_SERIES_CONVERGENCE_BRIDGE
 The summand has the source-prescribed decay after symmetrization. Its absolute
@@ -104,7 +114,7 @@ It is not needed for the conditional irrationality count.
 
 The source-shaped module already proves the formal implication:
 
-  PEARSON_FINITE_KERNEL_BRIDGE
+  PEARSON_FINITE_KERNEL_RANK_NULLITY (internal theorem)
   + RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE
   + RE_PEARSON_NONVANISHING
   + RE_PEARSON_ARITHMETIC_INTEGRALITY
@@ -136,3 +146,18 @@ zeta value is irrational follows.
 
 The general PearsonWindowArithmetic and OddZetaIrrationalitySpine modules
 remain as a source-agnostic determinant interface.
+
+
+## Rank-nullity update (main)
+
+The Pearson module now defines `pearsonPowerMatrix` with row type
+`D.irrationalIndices` and column type `D.PsiB`. Its map on finite rational
+function spaces has source dimension |Psi_B| and target dimension
+|irrationalIndices|. Under the strict cardinality inequality, the kernel is
+nontrivial by rank-nullity, producing a nonzero rational annihilator.
+
+The elimination interface now stores rational weights on the finite subtype
+`D.PsiB`. They are equivalent to the paper's integer weights after
+multiplication by one common positive denominator. The determinant arithmetic
+normalization must absorb this finite scalar; this is included in the
+remaining normalization-instantiation work, not elevated to an analytic RE.
