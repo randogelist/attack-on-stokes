@@ -199,5 +199,26 @@
     "explicit_hashing_requires_authorization": true,
     "no_research_evidence_promotion": true,
     "legacy_direct_stokes_certification": "HISTORICAL_ONLY"
+  },
+  "zeta7_migration": {
+    "classification": "PREPARED_NOT_NATIVE_VERIFIED",
+    "prefix": "z7mig-",
+    "worker": "leaner-e-07",
+    "source_repository": "randogelist/attack-on-stokes",
+    "generated_package": "zeta7-migration-bundle",
+    "operations": [
+      "static",
+      "build",
+      "core"
+    ],
+    "recipe": "native-kernel/zeta7-remote-recipe_uncompiled.json",
+    "one_request_per_push": true,
+    "mixed_batches": false,
+    "static_lean_execution": false,
+    "cache": "native slot07, existing vendored source tree and foundation config object IDs",
+    "persistent_static_storage": "~/.local/share/leaner-zeta7-migration",
+    "direct_remote_assistant_connected": false,
+    "automatic_retry": false,
+    "proof_evidence_promotion": false
   }
 }

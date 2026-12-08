@@ -95,3 +95,54 @@ promotion.
 
 The expanded historical operational guide remains at
 `ci/archive/CI_WORKFLOW_2026-12-04.md`.
+
+## Separate scoped ZETA7 migration pilot (worker 07)
+
+This addendum concerns only the independently authorized ZETA7 migration work. It does not modify the MMSM project goal or its execution and evidence requirements.
+
+The operator assigned `leaner-e-07` to ZETA7 remote source migration,
+static regression, contraction and native compilation. The new `z7mig-`
+request prefix is limited to `randogelist/attack-on-stokes` and that worker.
+It extends the existing five-field immutable request format, without a new
+runner service, remote shell, port, credential, provider pin or scheduler.
+
+- `z7mig-static-<id>`: package `zeta7-migration-bundle`, exact profile
+  module target; run pinned Python tests, optional C header scanner test,
+  graph collection and source readback. Never execute Lean or Lake.
+- `z7mig-build-<id>`: same package and exact profile target; first stage
+  the exact source/recipe, retain a byte-verified source bundle, copy it
+  into the private checkout and revalidate the exact request/run/attempt
+  binding before the normal supervised native compiler controller.
+- `z7mig-core-<id>`: package `native-kernel`, named
+  `+Zeta7Native[.MODULE]:leanArts` target; existing native build route.
+
+Allowed bundle targets are `+SelfContainedZeta7:leanArts` and the three
+named `Zeta7Spine.SeriesIsolation` closure, identification and standard
+adapter modules ending in `_uncompiled:leanArts`. The current recipe
+is the tracked `native-kernel/zeta7-remote-recipe_uncompiled.json` in
+the exact requested source commit. A future source revision may change
+that recipe; the scheduler does not accept a free command or recipe path.
+One new migration request per push, no mixed batch or automatic retry.
+The ordinary runner serializes jobs on its one assigned slot.
+
+Static source checkout uses full history to resolve the recipe's exact
+reviewed baseline commits. Source staging retains request/run-attempt
+binding, logs, bundle and static receipt under worker-07's E-backed home:
+`~/.local/share/leaner-zeta7-migration/<request>/<run>-<attempt>/`.
+A static-stage completion is not a Lean work pass. The generated build
+package is outside the original source package, and its files are
+byte-compared against the retained source bundle before invoking the
+existing compiler controller. Its persistent cache is isolated by exact
+existing vendored-source tree and foundation configuration object IDs
+and the pinned Lean version. The first compatible cache may be cold;
+subsequent matching work reuses it. No explicit hashing, broad foreign
+cache probing, remote download cache, fallback or service change.
+Only the generated build route uses offline Lake; the core route
+retains the established ordinary controller behavior.
+
+Static diagnostics appear in ordinary request-bound GitHub job logs and
+the E-local receipt. Compiler diagnostics remain in the existing native
+diagnostic store. There is no direct authenticated assistant endpoint
+and no polling. A missing result remains UNKNOWN; no automatic retry
+or proof certification follows. The integration source requires a
+matching native smoke receipt before claiming operational readiness.
