@@ -217,10 +217,10 @@ theorem SIGN_CONTOUR_SATURATION_COMPLETE
   · exact hUpper
   · exact hgap
 
-/-- The count saturation also proves that every certified local interval
-    contains exactly one critical-line ordinate counted with multiplicity
-    only when its local lower count is independently exactly one. -/
-theorem SIGN_CHANGE_TABLE_EXACT_UNDER_INTEGER_GAP
+/-- Count saturation proves the proposed sign-change root table is a
+    complete critical-line zero window; it does not assert simplicity
+    unless the total count equals the number of intervals. -/
+theorem SIGN_CHANGE_TABLE_COMPLETE_UNDER_INTEGER_GAP
     (hS : ZeroKernelSummable) (M : ℕ) (D : HardyLineInterface)
     (P : HardySignChangePacket (M+1) D.hardyZ)
     (C : RectangularCountCertificate (M+1))
