@@ -1,0 +1,442 @@
+AX05 — B-TIER INDEX AND COMPLETE PAPER DERIVATION
+================================================
+
+Endpoint: AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE
+Parent: FRONTDOOR_SPECIALISATION_2 (FDSP2)
+Branch: main
+Inspected source: ed13c74bea071e50e6ae6e66c1d469db8493b10b
+Foundation: Lean 4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+Retained provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78
+Classification: B-Tier mathematical derivation; native construction pending.
+
+0. EXACT LOCAL CONTRACT
+-----------------------
+
+Work with the actual zero-indexed definitions in Frontdoor.Definitions:
+
+  q_n = b^(3^(n+1)) + 1
+  r_n = ratio b n
+  η = exponent σ = 2*(1-σ)/(1+2*σ)
+  w_n = weight b σ n
+      = min (r_n / 2) (max ((n+3)^2) (ceil(q_n^η)))
+  m_n = alphabet b σ n = r_n / w_n
+  M(n) = maximalDigitTerm b σ n = m_n / q_(n+1).
+
+The divisions in the definitions of w_n and m_n are natural-number
+division; q_n^η is a real power; M(n) is real division.
+
+The exact existing AX05 record has three fields:
+
+  domination:
+    ∀ b σ, 2 ≤ b → 0 < σ → σ < 1 → ∀ N : ℕ, 1 ≤ N →
+      Tendsto (fun j : ℕ => (N:ℝ)^(2*(j+1)) /
+        (weight b σ (j+1):ℝ)) atTop (nhds (0:ℝ))
+
+  maximalSummable:
+    ∀ b σ, 2 ≤ b → 0 < σ → σ < 1 →
+      Summable (maximalDigitTerm b σ)
+
+  tail:
+    ∀ b σ, 2 ≤ b → 0 < σ → σ < 1 → ∀ j : ℕ,
+      (∑' n : ℕ, maximalDigitTerm b σ (n+(j+1))) ≤
+        2 / ((denom b (j+1):ℝ) * (weight b σ (j+1):ℝ)).
+
+All three fields must be retained. The final field is an all-j
+bound, not an eventual bound, and the denominator is q_(j+1)
+times w_(j+1). The shift j+1 is essential: it is the first
+omitted digit after the first differing coordinate j.
+
+The proposed native endpoint is an inhabitant of the EXISTING
+AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE proposition, without external
+research premises. No AX01–AX04 theorem is required.
+
+1. INDEXED NATIVE PACKAGE REGISTER
+----------------------------------
+
+N01 — Frozen FRONTDOOR and FDSP2 definitions
+  NumberTheory.Frontdoor.denom, ratio, exponent, weight, alphabet,
+  Admissible; maximalDigitTerm; AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE.
+  Sources:
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/Irrationality-operator/Frontdoor/Definitions.lean
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE/main-endpoints/Endpoint_uncompiled.lean
+  Role: actual cubic denominators, clipped weights, maximal code,
+        and exact three-field receiver.
+  Status: existing project definitions / prepared receiver.
+
+N02 — Interior exponent range
+  NumberTheory.Frontdoor.exponent_pos, exponent_lt_two, exponent_nonneg
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/Irrationality-operator/Frontdoor/AlphabetEdge.lean
+  Role: 0<η<2 from 0<σ<1; η>0 is required for superlacunary decay.
+  Status: proof-bearing native parent declarations.
+  Historical direct work pass: source 5c2d3056052d0d77d7a1bc027e351ad41638d7a1,
+  request frontdoor-edge-alphabet-20261206-191547-r2-e09,
+  run 47691255964, job 146214109845, exit 0.
+  Current module text is identical to that recorded source.
+
+N03 — Exact denominator positivity and cast formula
+  NumberTheory.Frontdoor.denom_positive, denom_cast_positive, denom_cast
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/Irrationality-operator/Frontdoor/DenominatorEdge.lean
+  Role: q_n>0 and (q_n:ℝ)=(b:ℝ)^(3^(n+1))+1.
+        Use the explicit power, not merely the lower bound 2^n.
+  Status: existing proof-bearing native parent declarations.
+  Historical dependency build is indexed in FRONTDOOR_SPINE.json
+  (source 2a6f12f2a22c6f3616c01801fb3195e69b461c41,
+   run 47699259745, job 146239351314).
+
+N04 — Eventual exact unclipping
+  NumberTheory.Frontdoor.eventual_interior_clipping,
+  eventual_weight_eq_ceil
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/Irrationality-operator/Frontdoor/EventualClippingEdge.lean
+  Role: beyond one cutoff depending on b and σ, w_n=ceil(q_n^η).
+        This proves the concrete unclipping, rather than assuming it.
+  Status: proof-bearing native parent declarations.
+  Historical direct work pass: source ae0eb9424b2d7713da6c99ef9fbdb749b5ca282e,
+  request frontdoor-edge-eventualclip-20261206-r1-e09,
+  run 47694605174, job 146224673560, exit 0.
+  Current module text is identical to that recorded source.
+
+N05 — Lower bound for the actual clipped weight
+  Nat.le_ceil
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/Order/Floor/Semiring.lean#L178
+  NumberTheory.Frontdoor.weight_rpow_bounds_of_clipping
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/Irrationality-operator/Frontdoor/InteriorWeightEdge.lean#L37
+  Role: q_n^η <= (w_n:ℝ) eventually, directly from N04 and the
+        ceiling property, or via the existing two-sided estimate.
+  Status: pinned vendored proof and native parent declaration.
+  InteriorWeightEdge historical work pass: source
+  7d67752c4ccd626b51ba8857bb2e50fe03a61b95,
+  run 47693746925, job 146221956146, exit 0.
+
+N06 — Finite cutoff for every coordinate
+  NumberTheory.Frontdoor.cubic_cutoff,
+  cubic_ratio_cutoff_mul
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/Irrationality-operator/Frontdoor/CubicGrowthEdge.lean#L48
+  Role: (n+3)^2 <= r_n/2 for every n, from b>=2.
+  Status: proof-bearing native parent declarations.
+  Historical direct work pass: source 5c2d3056052d0d77d7a1bc027e351ad41638d7a1,
+  request frontdoor-edge-growth-20261206-r1-e05,
+  run 47691843536, job 146215957780, exit 0.
+  Current module text is identical to that recorded source.
+
+N07 — Positive weights and nonempty finite alphabets
+  NumberTheory.Frontdoor.weight_pos_of_cutoff,
+  alphabet_ge_two_of_cutoff
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/Irrationality-operator/Frontdoor/AlphabetEdge.lean
+  Role: w_n>0 and m_n>=2 at every coordinate using N06.
+        In particular the maximal code c_max(n)=m_n is admissible.
+  Status: native parent declarations; see N02 receipt.
+
+N08 — Parent digit terms and summability
+  NumberTheory.Frontdoor.variableTerm,
+  variableTerm_nonneg, variable_series_summable
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/Irrationality-operator/Frontdoor/VariableTailEdge.lean
+  Role: instantiate c_max in the exact parent theorem
+    (b : ℕ) (hb : 2 ≤ b) (s : ℝ)
+    (c : ℕ → ℕ) (hc : Admissible b s c) :
+      Summable (variableTerm b c).
+  The sequence is definitionally maximalDigitTerm b σ.
+  Status: native parent declarations.
+  Historical direct work pass: source 1854b7c35367dd3f26e6e0489b4c6628c4c739ca,
+  request frontdoor-edge-variabletail-20261206-r1-e09,
+  target +Frontdoor.VariableTailEdge:leanArts,
+  worker Leaner-09, run 47695217420, job 146226603494, exit 0.
+  Current module text is identical to that recorded source.
+
+N09 — Parent all-index quantitative tail
+  NumberTheory.Frontdoor.variableTail, variableTail_bounds
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/Irrationality-operator/Frontdoor/VariableTailEdge.lean
+  Exact theorem:
+    (b : ℕ) (hb : 2 ≤ b) (s : ℝ) (hs : 0 ≤ s) (ht : s ≤ 1)
+    (c : ℕ → ℕ) (hc : Admissible b s c) (n : ℕ) :
+      0 < variableTail b c n ∧
+        variableTail b c n ≤
+          2 / ((weight b s n : ℝ) * (denom b n : ℝ)).
+  Role: instantiate c_max and n=j+1, take the second conjunct,
+        unfold the exact sequence and commute the denominator factors.
+  Status: existing native parent proof; see N08 receipt.
+
+N10 — Real power order and normalization
+  Real.rpow_pos_of_pos, rpow_neg, rpow_pow_comm,
+  rpow_le_rpow_of_nonpos, rpow_le_rpow_of_exponent_ge,
+  rpow_lt_one_of_one_lt_of_neg
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/SpecialFunctions/Pow/Real.lean
+  Role: q_n^(-η) <= (b^(-η))^(3^(n+1)); normalize products of
+        natural and real powers; prove the base a=b^(-η) is in (0,1).
+  Status: pinned vendored proof-bearing declarations.
+
+N11 — Polynomial versus fixed-base exponential
+  tendsto_pow_const_div_const_pow_of_one_lt
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/SpecificLimits/Normed.lean#L182
+  Role: n^2/3^n -> 0; consequently n^2 <= 3^(n+1)
+        for all sufficiently large n.
+  Status: pinned vendored proof-bearing declaration.
+  An elementary natural induction can alternatively give this
+  inequality, avoiding the extra asymptotic lemma.
+
+N12 — Geometric convergence and order limit passage
+  tendsto_pow_atTop_nhds_zero_of_lt_one
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/SpecificLimits/Basic.lean#L188
+  Role: a^n -> 0 for 0<a<1, and (1/2)^n -> 0.
+        Use ordinary filter scalar multiplication, eventual inequalities,
+        and squeeze/order characterization of real convergence.
+  Status: pinned vendored proof-bearing declaration. The exact
+        order/filter tactic invocations remain for native elaboration.
+  The parent EventualClippingEdge already uses tendsto_order and
+  eventually_atTop for this kind of cutoff extraction.
+
+N13 — Existing weaker denominator majorant (support / alternative)
+  NumberTheory.Frontdoor.denom_cast_ge_two_pow,
+  summable_denom_rpow_neg, summable_nat_pow_mul_denom_rpow_neg
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/Irrationality-operator/Frontdoor/GeometricGrowthEdge.lean
+  Role: parent proof of eventual clipping and digit summability.
+        Important: the lower bound 2^n or polynomial-weighted
+        summability by itself does NOT prove domination of every
+        fixed exponential N^(2*n). Use N03 and N10–N12 for that.
+  Status: native parent declarations; historical work pass source
+  7d67752c4ccd626b51ba8857bb2e50fe03a61b95,
+  run 47693746925, job 146221956177, exit 0.
+
+Evidence registers:
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/Irrationality-operator/FRONTDOOR_SPINE.json
+  https://github.com/randogelist/attack-on-stokes/blob/ed13c74bea071e50e6ae6e66c1d469db8493b10b/Irrationality-operator/FRONTDOOR_ADMISSION.json
+
+Historical work passes are source- and target-bound. The four direct
+module text comparisons above do not establish current transitive
+dependency identity or an AX05 work pass. No explicit hashing performed.
+
+2. B-TIER DERIVATION
+--------------------
+
+B05.1 — INTERIOR EXPONENT AND ALL-INDEX POSITIVITY
+
+Fix b>=2, 0<σ<1, and N>=1. By N02, η=exponent σ satisfies
+0<η<2. Every q_n is strictly positive by N03. By N06 and N07,
+every w_n>0 and every m_n>=2. Thus all quotients in the frozen
+record are ordinary positive-denominator real quotients.
+The maximal sequence c_max(n):=alphabet b σ n satisfies
+
+  ∀ n, 1 <= c_max(n) ∧ c_max(n) <= alphabet b σ n,
+
+by the all-coordinate lower bound and reflexivity. It is an
+actual admissible code, not just an unconstrained majorant.
+
+B05.2 — EVENTUAL LOWER WEIGHT BOUND
+
+N04 provides J_clip with, for all n>=J_clip,
+
+  w_n = ceil(q_n^η).
+
+By N05 and η>0,
+
+  0 < q_n^η <= (w_n:ℝ).
+
+Hence for those n,
+
+  0 <= N^(2*n)/w_n <= N^(2*n)*q_n^(-η).
+
+No claim of unclipping at every coordinate is needed. The
+all-index positivity from B05.1 is independent of this cutoff.
+
+B05.3 — EXPLICIT SUPERLACUNARY DENOMINATOR ESTIMATE
+
+Set a=(b:ℝ)^(-η). Since b>=2 and η>0, N10 gives 0<a<1.
+The exact formula q_n=b^(3^(n+1))+1 and monotonicity of the
+negative real power yield, for every n,
+
+  q_n^(-η)
+    <= (b^(3^(n+1)))^(-η)
+     = a^(3^(n+1)).
+
+Use Real.rpow_pow_comm to justify the last equality with the
+natural exponent 3^(n+1). The weak q_n>=2^n estimate is not
+substituted for the exact cubic denominator formula.
+
+B05.4 — QUADRATIC-EXPONENT LOWER BOUND
+
+By N11 with k=2 and fixed base 3,
+
+  (n:ℝ)^2 / (3:ℝ)^n -> 0.
+
+Eventually this quotient is less than 1. Positive denominator
+cancellation gives n^2 <= 3^n <= 3^(n+1) after identifying
+natural powers with their real casts. By 0<a<1 and monotonicity
+of powers in their exponent,
+
+  a^(3^(n+1)) <= a^(n^2).
+
+Thus eventually
+
+  N^(2*n)*q_n^(-η)
+    <= N^(2*n)*a^(n^2)
+     = (N^2*a^n)^n.
+
+Here n^2=n*n; the equality uses ordinary natural power
+identities and commutativity. No variable-exponent real-power
+limit is required.
+
+B05.5 — GEOMETRIC SQUEEZE AND EXACT SHIFT
+
+By N12, a^n -> 0. For the fixed N, scalar multiplication gives
+N^2*a^n -> 0. Therefore there exists J_geom such that
+for every n>=J_geom,
+
+  0 <= N^2*a^n <= 1/2.
+
+Combining B05.2–B05.4 at the maximum of the finite cutoffs gives
+
+  0 <= N^(2*n)/w_n <= (1/2)^n
+
+for all sufficiently large n. Again N12 gives (1/2)^n -> 0.
+The real squeeze/order limit theorem yields
+
+  N^(2*n)/w_n -> 0.
+
+Apply this eventual comparison at n=j+1 (or compose with the
+cofinal map j↦j+1). The shifted upper sequence (1/2)^(j+1)
+also tends to zero. This proves exactly the domination field:
+
+  Tendsto (fun j => (N:ℝ)^(2*(j+1)) /
+    (weight b σ (j+1):ℝ)) atTop (nhds 0).
+
+The proof covers N=1 and all fixed larger natural N. The cutoffs
+may depend on b, σ, N. No uniformity across N or σ is asserted.
+The interior condition is substantive: at σ=1 the weight has
+quadratic rather than superlacunary growth.
+
+B05.6 — MAXIMAL DIGIT SERIES SUMMABILITY
+
+Use the admissible maximal code c_max from B05.1. The native
+parent theorem N08, instantiated with b, hb, σ, c_max and its
+admissibility proof, gives
+
+  Summable (variableTerm b c_max).
+
+Unfold the two term definitions:
+
+  variableTerm b c_max n
+    = (alphabet b σ n:ℝ)/(denom b (n+1):ℝ)
+    = maximalDigitTerm b σ n.
+
+Consequently Summable (maximalDigitTerm b σ), exactly the
+second AX05 field. This proof does not depend on B05.2–B05.5.
+
+B05.7 — ALL-INDEX MAXIMAL TAIL
+
+Fix any j : ℕ, without any eventual restriction. Apply N09 to
+c_max with n=j+1 and the weak interior bounds 0<=σ<=1:
+
+  variableTail b c_max (j+1)
+    <= 2 / (w_(j+1)*q_(j+1)).
+
+By definition,
+
+  variableTail b c_max (j+1)
+    = sum_(k>=0) maximalDigitTerm b σ (k+(j+1)).
+
+Commute the two real denominator factors to obtain the exact
+third field of AX05:
+
+  sum_(k>=0) m_(k+j+1)/q_(k+j+2)
+    <= 2 / (q_(j+1)*w_(j+1)).
+
+The first omitted digit is at j+1 with denominator q_(j+2);
+the right-hand side uses the preceding denominator q_(j+1).
+This is an all-j estimate with the original constant 2.
+No new constant, asymptotic assumption, or AX04 premise occurs.
+
+B05.8 — LOCAL MAIN ENDPOINT
+
+Construct the existing AX05 record with B05.5, B05.6, B05.7.
+
+Proposed public Lean signature:
+
+  theorem ax05_native :
+    AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE
+
+All three fields have unconditional paper derivations.
+The proposed name is not a new Lean declaration in this batch.
+
+3. PROPOSED LOCAL SUPPLICATION INDEX
+------------------------------------
+
+supplication_01/  MaximalCode_uncompiled.lean
+  B05.1; N01–N03, N06–N07.
+  Exact maximal admissible code and denominator/weight positivity.
+
+supplication_02/  InteriorWeightLower_uncompiled.lean
+  B05.2; N04–N05.
+  Eventual lower power bound for the actual clipped weights.
+
+supplication_03/  SuperlacunaryGrowth_uncompiled.lean
+  B05.3–B05.5; N03, N10–N12.
+  Explicit cubic growth, quadratic exponent comparison, geometric
+  squeeze, and exact j+1 domination field.
+
+supplication_04/  MaximalSeries_uncompiled.lean
+  B05.6; N08.
+  Identify maximalDigitTerm with the parent admissible series
+  and prove summability.
+
+supplication_05/  MaximalTail_uncompiled.lean
+  B05.7; N09.
+  Specialize the actual parent tail estimate, all j, constant 2.
+
+main-endpoints/
+  Preserve the existing maximalDigitTerm definition and AX05
+  receiver proposition. Assemble the three fields from these
+  supplications. Extract a lower definitions module if needed
+  to avoid import cycles; do not make a local proof depend on
+  the assembly importing that proof.
+
+SUB_PACKAGE_MAIN.lean
+  Public local facade, importing assembled endpoints only.
+  Retain Interface_uncompiled.lean as compatibility import.
+
+The five supplications are planned modules, not newly created
+Lean files. This batch writes only B-Tier.txt.
+
+4. DOWNSTREAM CONTRACT
+-----------------------
+
+For a fixed relation g, AX03 supplies N>=1 and a_g(N)≠0 with
+eventually |A_g(j+1)|>=|a_g(N)|/(2*N^(2*(j+1))).
+AX04 supplies the uniform L-value bound and absolute summability.
+AX05 now supplies the exact mathematical comparison
+
+  N^(2*(j+1))/w_(j+1) -> 0,
+
+and the all-index maximal-digit tail estimate.
+
+In AX06, the error from later differing digits is bounded by
+
+  2*B_g/(q_(j+1)*w_(j+1)),
+
+where B_g=dirichletLBound*sum_i |g_i|. For fixed g, use the
+domination field to choose a cutoff after which
+
+  2*B_g*N^(2*(j+1))/w_(j+1) <= |a_g(N)|/4.
+
+This is the correct scale for comparing the residual to the
+leading differing-digit lower bound. AX06 still has to assemble
+the difference identity and finite-fiber argument. AX05 alone
+does not establish finite relation fibers or independence.
+
+5. EVIDENCE BOUNDARY
+--------------------
+
+B-Tier assessment: all three AX05 fields are mathematically closed
+using the actual parent FRONTDOOR declarations and the indexed
+ordinary real-power and convergence theorems. No remaining
+research conjecture has been identified in AX05.
+
+The new superlacunary-growth bridge is derived on paper; it is
+not represented as a previously compiled project theorem.
+Exact real-power, cast, and filter elaboration and the new local
+assembly remain for authorized native verification.
+
+The current AX05 record remains an explicit premise in the
+global conditional FDSP2 assembly. This documentation batch
+does not remove it. No Lean source change, local Lean/Lake/kernel
+audit, explicit hashing, worker assignment, CI dispatch/polling,
+provider-pin change, project-goal change, native work pass,
+final certification, database admission or binary publication.
