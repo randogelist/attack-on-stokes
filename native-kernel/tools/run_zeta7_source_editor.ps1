@@ -46,7 +46,7 @@ try {
         $obj = Join-Path $tempDir 'zeta7_source_editor.obj'
         Push-Location $tempDir
         try {
-            & $compiler.Source /nologo /std:c11 /O2 /W4 /D_CRT_SECURE_NO_WARNINGS "/Fo:$obj" "/Fe:$exe" $source
+            & $compiler.Source /nologo /std:c11 /O2 /W4 /D_CRT_SECURE_NO_WARNINGS "/Fo$obj" "/Fe$exe" $source
             if ($LASTEXITCODE -ne 0) { throw "MSVC compilation failed: $LASTEXITCODE" }
         }
         finally { Pop-Location }
