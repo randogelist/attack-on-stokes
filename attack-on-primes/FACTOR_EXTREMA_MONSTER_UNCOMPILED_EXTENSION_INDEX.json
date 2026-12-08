@@ -1,9 +1,9 @@
 {
-  "schema": "factor-extrema-monster-uncompiled-extension-index-v2",
+  "schema": "factor-extrema-monster-uncompiled-extension-index-v3",
   "classification": "PREPARED_UNCOMPILED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "source_commit": "5e4b9002c83de0926a8272f6b781a8a25bca9380",
+  "source_commit": "3c98e35d705978c61b62efd32c203e68e1593eca",
   "active_verified_candidate_unchanged": {
     "source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
     "request_id": "monster-a-tier-propdata-eef10a42-e01-r1",
@@ -42,6 +42,24 @@
     {
       "path": "attack-on-primes/FactorExtremaMonsterAllPathsWorkCheck_uncompiled.lean",
       "role": "all-path and endpoint-uniqueness declaration and axiom readout candidate"
+    },
+    {
+      "path": "attack-on-primes/FactorExtremaMonsterPathIsomorphism_uncompiled.lean",
+      "role": "exact two-sided equivalence between PeelPath objects and ordered prime factorizations",
+      "principal_declarations": [
+        "FactorExtrema.Monster.OrderedPrimeFactorization",
+        "FactorExtrema.Monster.OrderedPrimeFactorization.toPeelPath",
+        "FactorExtrema.Monster.PeelPath.toOrderedPrimeFactorization",
+        "FactorExtrema.Monster.orderedPrimeFactorization_roundTrip",
+        "FactorExtrema.Monster.peelPath_roundTrip",
+        "FactorExtrema.Monster.peelPathOrderedPrimeFactorizationEquiv",
+        "FactorExtrema.Monster.MONSTER_THEOREM_PEEL_PATH_FACTORIZATION_ISOMORPHISM_ROOT",
+        "FactorExtrema.Monster.MONSTER_THEOREM_PATH_ISOMORPHISM_TERMINAL_ROOT"
+      ]
+    },
+    {
+      "path": "attack-on-primes/FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled.lean",
+      "role": "two-sided path-isomorphism declaration and axiom readout candidate"
     }
   ],
   "mathematical_delta": {
@@ -57,6 +75,13 @@
       "every ascending path equals the canonical least-prime-first path as a complete object",
       "every descending path equals the canonical greatest-prime-first path as a complete object",
       "the same endpoint uniqueness holds for complete well-founded certificates"
+    ],
+    "path_isomorphism_extension": [
+      "every ordered prime factorization determines a PeelPath",
+      "every PeelPath determines its ordered prime factorization",
+      "factorization-to-path-to-factorization is the identity",
+      "path-to-factorization-to-path is the identity",
+      "PeelPath(n) is equivalent to OrderedPrimeFactorization(n) for every n"
     ]
   },
   "execution": {
