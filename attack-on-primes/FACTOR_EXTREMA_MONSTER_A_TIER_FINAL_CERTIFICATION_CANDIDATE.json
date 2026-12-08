@@ -1,36 +1,35 @@
 {
-  "schema": "factor-extrema-monster-a-tier-final-certification-candidate-v3",
-  "classification": "DIRECT_PUBLIC_ROOT_FINAL_CERTIFICATION_CANDIDATE_NOT_CERTIFIED",
+  "schema": "factor-extrema-monster-a-tier-final-certification-candidate-v4",
+  "classification": "MINIMAL_PUBLIC_ROOT_FINAL_CERTIFICATION_CANDIDATE_NOT_CERTIFIED",
   "preferred_target": {
     "public_declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
-    "direct_proof": "FactorExtrema.Monster.MONSTER_THEOREM_DIRECT",
-    "named_certificate": "FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE",
+    "type": "{n : Nat} -> 1 < n -> FactorExtrema.Monster.ConcreteMonsterPackage n",
     "repository": "randogelist/attack-on-stokes",
-    "source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
+    "source_commit": "5e76ead1b4e692ac7585edc74f349d76ac307ef4",
     "package": "attack-on-primes",
-    "work_check": "+FactorExtremaMonsterDirectRootWorkCheck:leanArts",
-    "work_check_file": "attack-on-primes/FactorExtremaMonsterDirectRootWorkCheck.lean"
+    "work_check": "+FactorExtremaMonsterConcrete.PublicRootWorkCheck:leanArts",
+    "work_check_file": "attack-on-primes/FactorExtremaMonsterConcrete/PublicRootWorkCheck.lean",
+    "module_facet_parent_library": "FactorExtremaMonsterConcrete"
   },
   "preferred_native_request": {
-    "request_id": "monster-direct-propdata-eef10a42-e01-r1",
-    "request_path": "requests/monster-direct-propdata-eef10a42-e01-r1.json",
-    "request_publication_commit": "df274fedcd6b381d99150763b58d401ac80d9892",
+    "request_id": "monster-public-root-minimal-5e76ead1-e01-r1",
+    "request_path": "requests/monster-public-root-minimal-5e76ead1-e01-r1.json",
+    "request_publication_commit": "0176514cae56e4f300db09ee87c2bd85608ed43b",
     "assigned_worker": "leaner-e-01",
     "expected_runner_name": "Leaner",
+    "slot": "01",
     "exact_binding_readback": true
   },
-  "supplementary_stronger_package": {
-    "terminal_declaration": "FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_ROOT",
-    "work_check": "+FactorExtremaMonsterATierWorkCheck:leanArts",
-    "request_id": "monster-a-tier-propdata-eef10a42-e01-r1",
-    "request_publication_commit": "3595402f1306c5c0f93463092cb27b246633843c",
-    "required_for_public_monster_theorem_certification": false,
-    "reason": "Canonical, exact-canonical, and terminal wrappers strengthen the package but are not dependencies of the public MONSTER_THEOREM declaration."
-  },
-  "foundation": {
-    "lean_toolchain": "leanprover/lean4:v4.33.0",
-    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
-    "native_package": "NativeMathlib433"
+  "minimal_readout_contract": {
+    "required_declarations": [
+      "FactorExtrema.Monster.MONSTER_THEOREM"
+    ],
+    "required_axiom_readouts": [
+      "FactorExtrema.Monster.MONSTER_THEOREM"
+    ],
+    "reason": "The public theorem's #print axioms readout is transitive over the complete proof term. The example in the work-check separately forces application at an arbitrary nontrivial integer.",
+    "component_level_readouts_required_for_native_public_root_pass": false,
+    "component_level_readouts_retained_as_diagnostic_evidence": true
   },
   "theorem_contract": {
     "ordinary_pointwise_parameters": [
@@ -54,7 +53,7 @@
   },
   "dependency_contract": {
     "project_chain": [
-      "FactorExtremaMonsterDirectRootWorkCheck",
+      "FactorExtremaMonsterConcrete.PublicRootWorkCheck",
       "FactorExtremaMonsterConcrete",
       "FactorExtremaMonsterWellFounded",
       "FactorExtremaMonsterSemantics",
@@ -67,29 +66,24 @@
       "FactorExtremaMonsterSpine",
       "FactorExtremaMonsterReceiverCompatibility"
     ],
-    "prop_data_repair_required_for_preferred_target": false,
-    "canonical_object_uniqueness_required_for_preferred_target": false,
-    "terminal_wrapper_required_for_preferred_target": false
+    "source_blobs": {
+      "attack-on-primes/FactorExtremaMonsterConcrete/PublicRootWorkCheck.lean": "be066d4961f15f19fbaea9eabda8a19393196bde",
+      "attack-on-primes/FactorExtremaMonsterConcrete.lean": "0a8ee99bd147d6b85813a22da489d60a39fe3bf6",
+      "attack-on-primes/FactorExtremaMonsterWellFounded.lean": "0f884630a8c3cbc024ad90b3ee4c5406c5f9e075",
+      "attack-on-primes/FactorExtremaMonsterSemantics.lean": "f24852095b0a646c07e3478bb1393893550de991",
+      "attack-on-primes/FactorExtremaStructural.lean": "d261dce905a73d7dff68778da6457ef1ede3897f"
+    },
+    "canonical_object_uniqueness_required": false,
+    "terminal_wrapper_required": false,
+    "generic_receiver_required": false
   },
-  "required_declarations": [
-    "FactorExtrema.Monster.ConcreteMonsterPackage",
-    "FactorExtrema.Monster.ConcreteMonsterCertificate",
-    "FactorExtrema.Monster.MONSTER_THEOREM_DIRECT",
-    "FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE",
-    "FactorExtrema.Monster.MONSTER_THEOREM",
-    "FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE"
-  ],
-  "required_axiom_readouts": [
-    "FactorExtrema.Monster.LEAST_PRIME_PEEL_GATE_PROOF",
-    "FactorExtrema.Monster.GREATEST_PRIME_PEEL_GATE_PROOF",
-    "FactorExtrema.Monster.MULTIPLICATIVE_BV_DESCENT_GATE_PROOF",
-    "FactorExtrema.Monster.ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF",
-    "FactorExtrema.Monster.EXPLICIT_COLLAPSE_GATE_PROOF",
-    "FactorExtrema.Monster.MONSTER_THEOREM_DIRECT",
-    "FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE",
-    "FactorExtrema.Monster.MONSTER_THEOREM",
-    "FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE"
-  ],
+  "foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "native_package": "NativeMathlib433",
+    "provider_observation": "randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false
+  },
   "axiom_policy": {
     "exact_observed_readout": null,
     "review_required": true,
@@ -104,17 +98,27 @@
     "accepted": false
   },
   "supporting_evidence": {
-    "direct_submission_evidence": "attack-on-primes/FACTOR_EXTREMA_MONSTER_DIRECT_PROPDATA_EVIDENCE.json",
+    "minimal_submission_evidence": "attack-on-primes/FACTOR_EXTREMA_MONSTER_MINIMAL_PUBLIC_ROOT_EVIDENCE.json",
     "direct_source_invariance_audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_DIRECT_SOURCE_INVARIANCE_AUDIT.md",
+    "direct_elaboration_risk_audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_DIRECT_ELABORATION_AUDIT.md",
     "structural_base_native_result": "attack-on-primes/FACTOR_EXTREMA_NATIVE_RESULT.json",
-    "structural_request": "factor-extrema-structural-d69f9bb2-e07-r7",
-    "structural_finished_exit_zero": true,
-    "structural_reported_axioms": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
+    "diagnostic_requests": [
+      "monster-semantics-propdata-eef10a42-e01-r1",
+      "monster-well-founded-propdata-eef10a42-e01-r1",
+      "monster-direct-propdata-eef10a42-e01-r1"
     ],
+    "diagnostic_request_passes_required_for_minimal_public_root_work_pass": false,
     "historical_structural_pass_is_current_monster_pass": false
+  },
+  "native_reader": {
+    "repository": "randogelist/test",
+    "path": "monster-evidence/ReadMonsterMinimalPublicRootNative.ps1",
+    "revision": "be6e9b99795632c4eaeacda3950b987953b7dfed",
+    "blob": "681e53d381808eb5c9e97433daa4e977eb029d98",
+    "manifest": "monster-evidence/minimal-public-root-manifest.json",
+    "runs_lean_or_lake": false,
+    "polls_github_or_ci": false,
+    "starts_or_restarts_work": false
   },
   "native_observation": {
     "state": "UNKNOWN",
@@ -132,23 +136,24 @@
   },
   "certification_decision_rule": {
     "all_required": [
-      "exact preferred request/source/package/target/worker binding matched",
+      "exact preferred request/source/package/target/slot/runner binding matched",
       "native state FINISHED",
       "native exit code 0",
-      "all required direct-root declaration readouts present",
-      "all required direct-root axiom readouts present and accepted",
+      "public MONSTER_THEOREM declaration readout present",
+      "public MONSTER_THEOREM transitive axiom readout present and accepted",
       "no sorryAx",
       "no project research axiom",
       "no theorem-equivalent premise",
-      "strict-descent audit accepted",
-      "receiver-free direct dependency audit accepted",
+      "strict-descent and receiver-free dependency audits accepted",
       "exact passing revision frozen",
       "separate final-certification authority record present"
     ],
     "not_required_for_public_root": [
+      "conditional receiver work pass",
+      "component isolation work passes",
+      "universal wrapper work pass",
       "canonical normal-form work pass",
-      "exact-canonical object-uniqueness work pass",
-      "terminal wrapper work pass"
+      "terminal package work pass"
     ],
     "missing_or_stale_observation_result": "UNKNOWN",
     "native_exit_zero_alone_result": "WORK_PASS_NOT_FINAL_CERTIFICATION"
