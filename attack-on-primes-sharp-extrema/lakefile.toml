@@ -1,0 +1,23 @@
+name = "AttackOnPrimesSharpExtrema"
+defaultTargets = ["FactorExtremaMonsterSharpExtremaV2WorkCheck_uncompiled"]
+fixedToolchain = true
+
+[[require]]
+name = "AttackOnPrimes"
+path = "../attack-on-primes"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterSharpBounds_uncompiled"
+srcDir = "../attack-on-primes"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterSharpBoundsWorkCheck_uncompiled"
+srcDir = "../attack-on-primes"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterSharpExtremaV2_uncompiled"
+srcDir = "../attack-on-primes"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterSharpExtremaV2WorkCheck_uncompiled"
+srcDir = "../attack-on-primes"
