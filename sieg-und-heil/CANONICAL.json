@@ -83,6 +83,15 @@
     "change": "open SectorIdentityMinimal so MinimalAXInputs resolves throughout the remaining V29 path",
     "status": "SUBMITTED_FOR_NATIVE_WORK_CHECK"
   },
+  "v30_minimal_carrier_scope_repair": {
+    "source_commit": "2fdcb37fbcb7bd659edeb7a780906a96789ffd38",
+    "modules": [
+      "MasterPackage.PublicFrontdoorV30",
+      "MasterPackage.FrontierV22"
+    ],
+    "change": "open SectorIdentityMinimal in the prepared four-coordinate capstone and frontier",
+    "status": "SOURCE_PREPARED_UNVERIFIED"
+  },
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
     "revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
@@ -140,10 +149,10 @@
       "immediate_observation": "NO_WORKFLOW_RUN_VISIBLE"
     },
     "current_source_frontier": {
-      "source_commit": "c08040d00d1f8758ba5533ab624823d90c259a20",
+      "source_commit": "2fdcb37fbcb7bd659edeb7a780906a96789ffd38",
       "target": "+MasterPackage.CurrentTopDownAuditV30:leanArts",
       "native_work_check": "NOT_SUBMITTED",
-      "note": "V30 affine-tail absorption retained; V29 minimal-carrier scope retry takes priority"
+      "note": "V30 affine-tail absorption and minimal-carrier scope repairs retained while V29 r6 occupies the cyclic lane"
     },
     "final_certification": "NONE",
     "database_admission": "NONE",
