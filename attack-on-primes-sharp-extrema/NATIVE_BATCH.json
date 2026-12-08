@@ -1,0 +1,92 @@
+{
+  "schema": "factor-extrema-monster-sharp-extrema-native-batch-v1",
+  "classification": "PREPARED_UNSUBMITTED_NATIVE_BATCH",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "TO_BE_FROZEN_AT_SUBMISSION",
+  "package": "attack-on-primes-sharp-extrema",
+  "foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "parent_package": "../attack-on-primes",
+    "compatible_native_cache_required": true
+  },
+  "superseded_files": [
+    {
+      "path": "attack-on-primes/FactorExtremaMonsterSharpExtrema_uncompiled.lean",
+      "reason": "unregistered first draft; corrected by the V2 source",
+      "eligible_for_submission": false
+    }
+  ],
+  "ordered_targets": [
+    {
+      "stage": 1,
+      "name": "sharp_bounds",
+      "target": "+FactorExtremaMonsterSharpBoundsWorkCheck_uncompiled:leanArts",
+      "source": "attack-on-primes/FactorExtremaMonsterSharpBounds_uncompiled.lean",
+      "work_check": "attack-on-primes/FactorExtremaMonsterSharpBoundsWorkCheck_uncompiled.lean",
+      "classification_on_exit_zero": "SHARP_BOUNDS_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+      "required_roots": [
+        "FactorExtrema.Monster.toFinset_card_eq_length_iff_nodup",
+        "FactorExtrema.Monster.distinctPermutationCount_eq_factorial_iff_nodup",
+        "FactorExtrema.Monster.primeFactorPermutationCount_bounds",
+        "FactorExtrema.Monster.primeFactorPermutationCount_eq_factorial_iff_squarefree",
+        "FactorExtrema.Monster.primeFactorPermutationCount_lt_factorial_of_not_squarefree",
+        "FactorExtrema.Monster.MONSTER_THEOREM_SHARP_PATH_COUNT_BOUNDS_ROOT",
+        "FactorExtrema.Monster.MONSTER_THEOREM_SHARP_BOUNDS_TERMINAL_ROOT"
+      ]
+    },
+    {
+      "stage": 2,
+      "name": "sharp_extrema_v2",
+      "target": "+FactorExtremaMonsterSharpExtremaV2WorkCheck_uncompiled:leanArts",
+      "source": "attack-on-primes/FactorExtremaMonsterSharpExtremaV2_uncompiled.lean",
+      "work_check": "attack-on-primes/FactorExtremaMonsterSharpExtremaV2WorkCheck_uncompiled.lean",
+      "classification_on_exit_zero": "SHARP_EXTREMA_V2_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+      "required_roots": [
+        "FactorExtrema.Monster.canonicalFactorLists_eq_of_permutationCount_eq_one_v2",
+        "FactorExtrema.Monster.pairwise_eq_of_sortedLE_sortedGE_v2",
+        "FactorExtrema.Monster.eq_of_mem_of_mem_of_pairwise_eq_v2",
+        "FactorExtrema.Monster.minFac_eq_maxPrimeFactor_of_permutationCount_eq_one_v2",
+        "FactorExtrema.Monster.primeFactorPermutationCount_eq_one_iff_primePower_v2",
+        "FactorExtrema.Monster.orderedPrimeFactorization_card_eq_one_iff_primePower_v2",
+        "FactorExtrema.Monster.peelPath_card_eq_one_iff_primePower_v2",
+        "FactorExtrema.Monster.wellFoundedPeelPath_card_eq_one_iff_primePower_v2",
+        "FactorExtrema.Monster.all_peelPaths_equal_iff_primePower_v2",
+        "FactorExtrema.Monster.all_wellFoundedPeelPaths_equal_iff_primePower_v2",
+        "FactorExtrema.Monster.MONSTER_THEOREM_SHARP_PATH_COUNT_EXTREMA_ROOT_V2",
+        "FactorExtrema.Monster.MONSTER_THEOREM_SHARP_EXTREMA_TERMINAL_ROOT_V2"
+      ]
+    }
+  ],
+  "execution_authority": {
+    "worker_assignment_required": true,
+    "assigned_workers": [],
+    "requests_created": false,
+    "requests_submitted": false,
+    "assistant_local_lean_or_lake": false,
+    "github_hosted_lean": false,
+    "fallback": null
+  },
+  "acceptance_policy": {
+    "exact_request_binding_required": true,
+    "native_finished_required": true,
+    "exit_code_zero_required": true,
+    "complete_declaration_readout_required": true,
+    "complete_axiom_readout_required": true,
+    "sorryAx_allowed": false,
+    "project_research_axiom_allowed": false,
+    "unreviewed_axiom_allowed": false,
+    "missing_or_stale_observation": "UNKNOWN"
+  },
+  "evidence_boundary": {
+    "prepared_code_is_verified_proof": false,
+    "lake_registration_is_native_verification": false,
+    "native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promotion": false,
+    "provider_pin_changed": false,
+    "project_goal_changed": false
+  }
+}
