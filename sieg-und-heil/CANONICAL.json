@@ -65,7 +65,13 @@
     "source_commit": "6b15a8c4da1673060de65cf4f8667ce5d9728c07",
     "module": "MasterPackage.GPMasterInputV27",
     "change": "import MasterObligationsV5 and open MomentBKQRRib so the six-sector and Hausdorff carriers are in scope",
-    "status": "SUBMITTED_FOR_NATIVE_WORK_CHECK"
+    "status": "R4_MODULE_BUILT_WITHOUT_SORRYAX"
+  },
+  "v27_frontdoor_namespace_repair": {
+    "source_commit": "91f306169045bd6773a7412b09717dfe21b85b21",
+    "module": "MasterPackage.PublicFrontdoorV27",
+    "change": "open PublicFrontdoorV21 so GenuineInterpolatingSeriesPublicClosureResultV21 resolves in the V27 capstone",
+    "status": "R5_IN_PROGRESS_AT_SINGLE_OBSERVATION"
   },
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
@@ -100,34 +106,34 @@
       "scope": "V9 conditional native work check"
     },
     "latest_finished_diagnostic": {
-      "generation": "master-v29-r3",
-      "source_commit": "e7d826bd9fc4f39a9dee58f64fdd2038005093dc",
-      "request_id": "sieg-master-v29-e7d826bd-e01-r3",
-      "scheduler_commit": "359ad2a121dbba241c54e01e2787faa12dd40087",
-      "run_id": 47964121627,
-      "job_id": 147133815811,
-      "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
-      "phase": "build",
-      "exit_code": 1,
-      "progress": "OnePointSectorGPRib, AllSectorTraceGPRib and AHVRCanonicalGPBridgeV26 built with only propext, Classical.choice and Quot.sound",
-      "first_failure": "GPMasterInputV27 did not import MasterObligationsV5 or open MomentBKQRRib",
-      "effect": "the six-sector and Hausdorff carrier identifiers were out of scope"
-    },
-    "active_submission": {
       "generation": "master-v29-r4",
       "source_commit": "6b15a8c4da1673060de65cf4f8667ce5d9728c07",
       "request_id": "sieg-master-v29-6b15a8c4-e01-r4",
       "scheduler_commit": "09a86868a9b90c60dc141dec2c4130e3bde8b3a9",
+      "run_id": 47964564462,
+      "job_id": 147135205180,
+      "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
+      "phase": "build",
+      "exit_code": 1,
+      "progress": "GPMasterInputV27, CanonicalAllSectorGPMasterV28 and ReducedCanonicalGPMasterV29 built with only propext, Classical.choice and Quot.sound",
+      "first_failure": "PublicFrontdoorV27 referenced GenuineInterpolatingSeriesPublicClosureResultV21 without opening PublicFrontdoorV21",
+      "effect": "the generic V27 capstone was unavailable and the native wrapper retained sorryAx"
+    },
+    "active_submission": {
+      "generation": "master-v29-r5",
+      "source_commit": "91f306169045bd6773a7412b09717dfe21b85b21",
+      "request_id": "sieg-master-v29-91f30616-e01-r5",
+      "scheduler_commit": "6f01f291575ac6c609f2032c270dbbef3aee7525",
+      "workflow_run_id": 47965158226,
       "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
       "worker": "leaner-e-01",
-      "state": "SUBMITTED",
-      "immediate_observation": "NO_WORKFLOW_RUN_VISIBLE"
+      "state": "IN_PROGRESS_AT_SINGLE_OBSERVATION"
     },
     "current_source_frontier": {
-      "source_commit": "6b15a8c4da1673060de65cf4f8667ce5d9728c07",
+      "source_commit": "91f306169045bd6773a7412b09717dfe21b85b21",
       "target": "+MasterPackage.CurrentTopDownAuditV30:leanArts",
       "native_work_check": "NOT_SUBMITTED",
-      "note": "V30 affine-tail absorption retained; V29 restored-import retry takes priority"
+      "note": "V30 affine-tail absorption retained; V29 V21-result namespace retry takes priority"
     },
     "final_certification": "NONE",
     "database_admission": "NONE",
