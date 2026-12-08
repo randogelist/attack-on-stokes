@@ -1,0 +1,37 @@
+{
+  "schema": "sieg-uncompiled-filename-inventory-supplement-v2",
+  "branch": "main",
+  "base_commit": "7eb5d6560cf4e74f95e93c65324c03904b6fb510",
+  "base_count": 232,
+  "head_commit": "ce1461a44c1ca4fbed6e8cf445a9de8fe7494049",
+  "comparison": {
+    "commits": 9,
+    "too_large": false,
+    "scope": "sieg-und-heil/MasterPackage/*_uncompiled.lean",
+    "added_in_scope": [
+      "MasterPackage/IndependentMovingSharpShortGap_uncompiled.lean",
+      "MasterPackage/WeilContourMeshV48_uncompiled.lean",
+      "MasterPackage/WeilContourSampleCertificateV48_uncompiled.lean"
+    ],
+    "removed_in_scope": [],
+    "renamed_out_of_scope": []
+  },
+  "exact_count_at_head": 235,
+  "formula": "232 + 3 = 235",
+  "classification": "filename_inventory_only_not_compilation_evidence",
+  "static_inspection": {
+    "deterministic_target_local_patch_found": false,
+    "native_elaboration_required": true,
+    "first_worker_targets": [
+      "MasterPackage/IndependentMovingSharpShortGap_uncompiled.lean",
+      "MasterPackage/WeilContourMeshV48_uncompiled.lean"
+    ],
+    "dependent_followup": "MasterPackage/WeilContourSampleCertificateV48_uncompiled.lean"
+  },
+  "evidence_boundary": {
+    "frozen_commit_count_is_live_moving_branch_count": false,
+    "filename_presence_is_compilation_evidence": false,
+    "prepared_code_is_verified": false,
+    "native_work_pass_is_final_certification": false
+  }
+}
