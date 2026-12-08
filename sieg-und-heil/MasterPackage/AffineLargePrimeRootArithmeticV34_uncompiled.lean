@@ -6,7 +6,6 @@ noncomputable section
 namespace MasterPackage.AffineLargePrimeRootArithmeticV34
 
 open ChallengerDefinitions
-open AffinePrimePowerNativeBoundV32
 open AffinePrimitiveLocalArithmeticV34
 
 attribute [local instance] Classical.propDecidable
@@ -15,8 +14,9 @@ attribute [local instance] Classical.propDecidable
 # V34 large-prime affine roots — UNCOMPILED
 
 This second isolated rib starts from the primitive/envelope identities and
-contains only the `ZMod` root construction and the common-root rigidity
-argument.  Root counting is left to the next module.
+contains only the `ZMod` root construction, uniqueness of one affine root, and
+the common-root rigidity argument.  It imports neither V32 nor V33.  Root
+counting is left to the next module.
 -/
 
 /-- A nonzero slope modulo a prime gives one affine root. -/
@@ -40,12 +40,32 @@ theorem affine_root_exists
   have hd := (ZMod.natCast_eq_zero_iff (L.eval z.val) p).mp hz
   exact Nat.dvd_iff_mod_eq_zero.mp hd
 
+/-- A positive slope below p has at most one root in the standard residue range. -/
+theorem affine_root_unique
+    (L : AffineForm) (p : ℕ) (hp : p.Prime)
+    (hLa : 0 < L.slope) (hLap : L.slope < p)
+    (r s : ℕ) (hr : r < p) (hs : s < p)
+    (hr0 : L.eval r % p = 0) (hs0 : L.eval s % p = 0) :
+    r = s := by
+  have hndvd : ¬ p ∣ L.slope := by
+    intro hd
+    exact (not_le_of_gt hLap) (Nat.le_of_dvd hLa hd)
+  have he : Nat.ModEq p (L.eval r) (L.eval s) :=
+    hr0.trans hs0.symm
+  have hMul : Nat.ModEq p (L.slope * r) (L.slope * s) :=
+    Nat.ModEq.add_right_cancel' L.intercept he
+  have hCoprime : Nat.Coprime p L.slope :=
+    hp.coprime_iff_not_dvd.mpr hndvd
+  have hrs := Nat.ModEq.cancel_left_of_coprime hCoprime hMul
+  change r % p = s % p at hrs
+  rwa [Nat.mod_eq_of_lt hr, Nat.mod_eq_of_lt hs] at hrs
+
 /-- A common root at a sufficiently large prime forces identical forms. -/
 theorem affine_eq_of_common_large_prime_root
     (S : FiniteAffineSystem) (hEligible : S.Eligible)
     (L K : AffineForm) (hL : L ∈ S.forms) (hK : K ∈ S.forms)
     (p r : ℕ) (hp : p.Prime)
-    (hLarge : affineEnvelopeCoefficient S ^ 2 < p)
+    (hLarge : affineEnvelopeCoefficientV34 S ^ 2 < p)
     (hrL : L.eval r % p = 0) (hrK : K.eval r % p = 0) :
     L = K := by
   letI : Fact p.Prime := ⟨hp⟩
@@ -83,6 +103,7 @@ theorem affine_eq_of_common_large_prime_root
     (affine_coefficients_coprime S hEligible.2.2 K hK) hcross
 
 #print axioms MasterPackage.AffineLargePrimeRootArithmeticV34.affine_root_exists
+#print axioms MasterPackage.AffineLargePrimeRootArithmeticV34.affine_root_unique
 #print axioms MasterPackage.AffineLargePrimeRootArithmeticV34.affine_eq_of_common_large_prime_root
 
 end MasterPackage.AffineLargePrimeRootArithmeticV34
