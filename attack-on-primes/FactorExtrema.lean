@@ -206,7 +206,7 @@ theorem maxPrimeFactor_eq_self_of_prime {p : ℕ} (hp : p.Prime) :
   apply le_antisymm
   · exact Nat.le_of_dvd hp.pos (maxPrimeFactor_dvd hp.one_lt)
   · apply primeFactor_le_maxPrimeFactor hp.one_lt
-    exact hp.mem_primeFactors (dvd_refl p) hp.ne_one
+    exact hp.mem_primeFactors (dvd_refl p) hp.ne_zero
 
 /-- The four-corner structural package. -/
 structure FactorCorners (n : ℕ) where
