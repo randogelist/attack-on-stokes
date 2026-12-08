@@ -1,0 +1,344 @@
+WX03 | B-TIER NATIVE PACKAGE INDEX
+===================================
+Project: randogelist/attack-on-stokes
+Branch: main
+Scope: Irrationality-operator/FRONTDOOR_SPECIALISATION_1/WX_FIXED_PRIME_SCALING
+Parent target: FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE
+Source inspection: ec0ed4c4fe1392b9eb932d924bf4bff7f2cffbcf
+Foundation: Lean 4.33.0 / vendored NativeMathlib433
+Mathlib source pin: db584cd6d46c92f209a44c0f1c829460d327499d
+Provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78 (unchanged)
+Classification: B-Tier derived conditional bridge; uncompiled.
+
+1. FIXED ENDPOINT CONTRACT
+--------------------------
+Fix the SAME prime family P, residue record W1: WX_PADIC_RESIDUE_MAP P,
+and intersection record W2: WX_KREIN_PADIC_INTERSECTION P W1.
+
+For each fixed p in P choose h_p(n) in N, with K_p(n)=7*h_p(n).
+Let d_p(n)=W2.dimension p (h_p(n)) be the actual rational finrank of
+the literal Krein/residue intersection W_(p,K_p(n)).
+
+The existing dependent record is
+
+  WX_FIXED_PRIME_SCALING P W1 W2
+
+with fields
+
+  truncation: PrimeIndex P -> N -> N
+  truncation_pos: for all p,n, 0 < truncation p n
+  truncation_tendsto: for all p, Tendsto (truncation p) atTop atTop
+  dimension_pos: for all p,n, 0 < W2.dimension p (truncation p n)
+  dimension_tendsto: for all p,
+      Tendsto (fun n => W2.dimension p (truncation p n)) atTop atTop.
+
+The stored truncation is h, NOT K. The ambient coefficient dimension is
+7h+1. WX04 must use the identical h-index for every basis, Gram matrix,
+spectral readout and empirical measure. Do not pass 7h as the Lean
+dimension accessor's second argument.
+
+WX03 is a derived bridge, not an independent prime-distribution or
+p-adic spectral theorem. It does not construct an inhabitant of WX02.
+
+2. NATIVE PROJECT PACKAGE INDEX
+-------------------------------
+N00  FRONTDOOR_SPECIALISATION_1/Core_uncompiled.lean
+     PrimeFamily, PrimeIndex, Coeff, PositiveKreinRow.
+     Exact dependent carriers. Direct shared context.
+
+N01  WX_KREIN_PADIC_INTERSECTION/Input_uncompiled.lean
+     kreinConstraintSubspace, residueKernelSubspace,
+     kreinResidueIntersection, kreinResidueDimension,
+     WX_KREIN_PADIC_INTERSECTION.dimension.
+     The actual intersection finrank, not a free dimension parameter.
+     Direct upstream contract; no native verification claimed.
+
+N02  WX_KREIN_PADIC_INTERSECTION/Derived_uncompiled.lean
+     WX_KREIN_PADIC_INTERSECTION.kappa,
+     WX_KREIN_PADIC_INTERSECTION.kappa_pos,
+     WX_KREIN_PADIC_INTERSECTION.rank_lower,
+     WX_KREIN_PADIC_INTERSECTION.constructed_intersection_lower_bound,
+     WX_KREIN_PADIC_INTERSECTION.constructed_rowCount_bound.
+     Direct quantitative provider. Generic rank bound is derived from
+     the source dimension and eventual row-density premises.
+     The concrete rank route uses the selected WX01 residue matrix.
+     See also WX02/B-Tier.txt (under the full WX02 directory name).
+
+N03  WX_PADIC_RESIDUE_MAP/{Residue,Kernel,CoordinateKernel,Assembly}_uncompiled.lean
+     WX01.constructed, WX01.constructed_rank_le_prime,
+     WX01.constructed_rowCount, WX01.intersection_dim_of_positive_dimension,
+     WX01_EXACT_RANK, WX01_INTERSECTION_EXACT_LOWER.
+     Concrete rank <= p; padded row count 2*p^2. The exact rank is
+     1+floor(K/q) for K>=p, q=p^floor(log_p K).
+     Direct upstream dependency for the concrete route.
+     The existing WX03 concrete proof uses rank <= p, not the exact-rank
+     refinement. Do not claim a new exact-rank WX03 declaration.
+
+N04  NativeMathlib433 / Mathlib.Order.Filter.AtTopBot.Tendsto
+     StrictMono.tendsto_atTop, Filter.tendsto_atTop_mono,
+     Filter.Tendsto.eventually_ge_atTop, Filter.tendsto_atTop.
+     Direct order/filter foundation for divergence of truncations and
+     dimensions; verified source names, not an execution result.
+
+N05  NativeMathlib433 / Mathlib.Order.Filter.AtTopBot.Field
+     Filter.Tendsto.const_mul_atTop, tendsto_const_mul_atTop_of_pos.
+     Positive scalar multiplication preserves divergence to infinity.
+     The current generic proof also uses tendsto_natCast_atTop_atTop,
+     natural/real coercion, positivity, ring, and omega.
+     Exact elaboration of the current proof remains to be checked.
+
+N06  NativeMathlib433 / Mathlib.LinearAlgebra.Dimension.RankNullity,
+     Mathlib.LinearAlgebra.Dimension.Finrank,
+     Mathlib.LinearAlgebra.FiniteDimensional.Lemmas.
+     Upstream WX02 dimension machinery; not an extra WX03 hypothesis.
+
+N07  NativeMathlib433 / Mathlib.NumberTheory.Padics.PadicVal.{Basic,Defs},
+     Mathlib.Data.Nat.Log, Mathlib.LinearAlgebra.Matrix.Rank,
+     Mathlib.LinearAlgebra.Matrix.ToLin.
+     Upstream WX01 exact deepest-layer residue and rank arithmetic.
+     No direct need for p-adic convergence or prime-distribution results
+     in either WX03 constructor.
+
+N08  NativeMathlib433 / Mathlib.NumberTheory.Padics.PadicNorm,
+     Mathlib.NumberTheory.Padics.PadicNumbers.
+     Optional upstream arithmetic context from B_TIER_NATIVE_INDEX.md.
+     Not required for the fixed-prime truncation/finrank argument.
+
+N09  NativeMathlib433 / Mathlib.LinearAlgebra.Matrix.Determinant.Basic,
+     Mathlib.LinearAlgebra.Matrix.FiniteDimensional,
+     Mathlib.LinearAlgebra.Vandermonde.
+     Optional upstream finite determinant and rank support.
+     No prime-sensitive limit follows from these generic identities.
+
+N10  NativeMathlib433 /
+     Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional.
+     Optional upstream dimension/orthogonality pattern.
+     Not an identification with the indefinite Beukers/Krein form.
+
+N11  port-base/OddZeta/Arith/{Valuation,Bricks}.lean.
+     Indexed auxiliary rational valuation and polynomial/pole-brick
+     arithmetic. Outside the current direct dependency graph.
+
+N12  attack-on-zeta-odd/Zeta7Spine/AffineMomentDeterminant.lean,
+     WeightedVandermonde.lean, PolynomialMomentFunctional.lean,
+     LagrangeRemainder.lean, PartialFractionBridge.lean.
+     Indexed auxiliary moment/pencil, finite determinant and residue
+     constructions. Separate package; no WX03 provider is supplied by
+     these files and no cross-package compatibility is asserted.
+
+N13  Irrationality-operator/NativeImports/Frontdoor.lean.
+     Parent FRONTDOOR context only. Not required by the rank-to-scaling
+     argument. Historical parent evidence does not transfer to WX03.
+
+N14  WX_FIXED_PRIME_SCALING/Input_uncompiled.lean,
+     supplication_01 through supplication_04,
+     main-endpoints/Endpoint_uncompiled.lean,
+     WorkCheck_uncompiled.lean.
+     Actual prepared local implementation and interface check.
+     Derived_uncompiled.lean is a compatibility import, not another proof.
+
+N00-N05 and N14 identify the direct WX03 route; N06-N07 supply the
+upstream WX01/WX02 mathematics. N08-N13 are auxiliary source-map
+entries retained from the existing B_TIER_NATIVE_INDEX.md; they need
+not be imported. Their independent proof status has not been upgraded.
+
+3. NUMBERED SUPPLICATIONS (EXISTING)
+-----------------------------------
+WX03.01  supplication_01/Truncation_uncompiled.lean
+  Generic construction. From W2.rank_lower p choose h0(p) with
+
+      exists h0, forall h>=h0: kappa_p * (7h) <= dim W_(p,7h),
+      kappa_p > 0.
+
+  Define h_p(n)=h0(p)+n+2 and K_p(n)=7*h_p(n).
+  h_p is strictly increasing, positive, and tends to infinity.
+  Public local declarations:
+    fixedPrimeTruncation
+    fixedPrimeTruncation_pos
+    fixedPrimeTruncation_tendsto
+  Dependencies: N01,N02,N04.
+  State: proof bodies present, uncompiled.
+
+WX03.02  supplication_02/RankLower_uncompiled.lean
+  At exactly the selected h_p(n), use the same threshold witness.
+  Derive
+
+      d_p(n) >= 7*kappa_p*h_p(n) >= 7*kappa_p*(n+1) > 0.
+
+  Public local declarations:
+    fixedPrimeRankLower_at_truncation
+    fixedPrimeRankLower
+    fixedPrimeDimension_pos
+  Dependencies: WX03.01, N02,N05.
+  State: proof bodies present, uncompiled.
+
+WX03.03  supplication_03/DimensionLimit_uncompiled.lean
+  Since kappa_p>0, the positive linear lower bound tends to infinity.
+  Compare in R, then transfer eventual natural lower bounds back to N.
+  Output: Tendsto d_p atTop atTop.
+  Public local declaration:
+    fixedPrimeDimension_tendsto
+  Dependencies: WX03.02, N04,N05.
+  State: proof body present, uncompiled.
+
+WX03.04  supplication_04/ConstructedResidue_uncompiled.lean
+  Alternative explicit selector for W1=WX01.constructed P. It consumes
+  the same actual W2 record on this residue map. Set
+
+      h_p(n) = 2*p+n+2,
+      K_p(n) = 7*(2*p+n+2),
+      d_p(n) = dim W_(p,K_p(n)).
+
+  The prepared WX02 constructed-intersection bound gives
+
+      d_p(n) >= h_p(n)-p = p+n+2,
+      h_p(n) <= 2*d_p(n),
+      K_p(n) <= 14*d_p(n).
+
+  Thus h_p(n) and d_p(n) are positive and tend to infinity.
+  Mathematically the bound also implies
+      liminf_(n->infty) d_p(n)/h_p(n) >= 1
+  for each fixed p, not equality or a prime-sensitive spectral limit.
+  This ratio is an indexed consequence, not a currently exported Lean
+  declaration.
+
+  Public local declarations:
+    constructedPrimeTruncation
+    constructedPrimeTruncation_pos
+    constructedPrimeTruncation_tendsto
+    constructedPrimeDimension_rank_loss
+    constructedPrimeDimension_linear_lower
+    constructedPrimeDimension_pos
+    constructedPrimeDimension_tendsto
+    constructedPrimeDimension_half_lower
+  Dependencies: N02,N03,N04 and existing imported WX03.03.
+  The concrete construction needs no extra rowDensity equality; its
+  proof of the dimension bound only uses the source dimension premise
+  and constructed WX01 rank bound. An inhabited W2 remains necessary
+  to construct the unchanged dependent WX03 record.
+  State: proof bodies present, uncompiled.
+
+4. PUBLIC SUBPACKAGE STRUCTURE
+------------------------------
+Current tree:
+
+WX_FIXED_PRIME_SCALING/
+  Input_uncompiled.lean
+  Derived_uncompiled.lean
+  B_TIER_NATIVE_INDEX.md
+  B-Tier.txt
+  WorkCheck_uncompiled.lean
+  main-endpoints/
+    Endpoint_uncompiled.lean
+    README.md
+  supplication_01/Truncation_uncompiled.lean
+  supplication_02/RankLower_uncompiled.lean
+  supplication_03/DimensionLimit_uncompiled.lean
+  supplication_04/ConstructedResidue_uncompiled.lean
+
+Required public facade convention (PROPOSED, not applied by this index):
+
+  SUB_PACKAGE_MAIN.lean
+    import FRONTDOOR_SPECIALISATION_1.WX_FIXED_PRIME_SCALING.«main-endpoints».Endpoint_uncompiled
+
+The local main-endpoints module already assembles the four supplications
+and imports the frozen Input contract. SUB_PACKAGE_MAIN must re-export
+that assembly without duplicating declarations. Keep the existing
+Derived_uncompiled compatibility import. The existing conditional receiver
+may retain its narrow Input contract; do not make a conditional-only
+target unnecessarily depend on all proof-producing modules.
+
+Current FDSP1 Main_uncompiled imports the main-endpoints facade directly
+and selects wxFixedPrimeScaling_of_kreinRank. The desired future public
+import is SUB_PACKAGE_MAIN. Changing the import surface need not change
+the selected constructor. No such import change is made by this TXT.
+
+Generic mathematical dependency:
+  WX02.rank_lower -> .01 -> .02 -> .03 -> main-endpoints.
+
+Concrete mathematical dependency:
+  WX01.constructed + WX02.constructed_intersection_lower_bound
+  -> .04 -> main-endpoints.
+
+The current Lean import of .03 by .04 is a source-layout dependency, not
+an additional mathematical assumption of the concrete construction.
+
+5. PUBLIC ENDPOINT REGISTER (EXISTING PREPARED SOURCE)
+------------------------------------------------------
+All declarations are in NumberTheory.FrontdoorSpecialisation1.
+
+E01  wxFixedPrimeScaling_of_kreinRank
+  (P : PrimeFamily) (W1 : WX_PADIC_RESIDUE_MAP P)
+  (W2 : WX_KREIN_PADIC_INTERSECTION P W1) :
+      WX_FIXED_PRIME_SCALING P W1 W2.
+  Generic dependent record, h0(p)+n+2.
+
+E02  wxFixedPrimeScaling_rank_lower
+  Quantitative readout on the EXACT record constructed by E01:
+      kappa_p * (7*truncation p n) <=
+        W2.dimension p (truncation p n).
+  No separately chosen sequence.
+
+E03  wxFixedPrimeScaling_of_constructedResidue
+  (P : PrimeFamily)
+  (W2 : WX_KREIN_PADIC_INTERSECTION P (WX01.constructed P)) :
+      WX_FIXED_PRIME_SCALING P (WX01.constructed P) W2.
+  Explicit concrete selector 2*p+n+2.
+
+E04  wxFixedPrimeScaling_constructed_rank_loss
+      h_p(n)-p <= d_p(n) on E03.
+
+E05  wxFixedPrimeScaling_constructed_linear_lower
+      p+n+2 <= d_p(n) on E03.
+
+E06  wxFixedPrimeScaling_constructed_degree_bound
+      7*h_p(n) <= 14*d_p(n) on E03.
+
+The two constructors have different dependent types and selectors.
+Switching FDSP1 to E03 requires matching the actual WX01 construction,
+the WX02 record and all dependent WX04 data to E03. Do not silently use
+its sharper degree bound for a different selector.
+
+6. RESEARCH AND EVIDENCE BOUNDARY
+---------------------------------
+LOCAL WX03: all four supplications and six public endpoint declarations
+already have prepared source. No independent new research premise is
+required for the stated conditional WX03 bridge. Native elaboration
+remains unverified.
+
+UPSTREAM WX02: actual source-dimension proof and a valid real strict
+Krein-positivity provider remain to be established, together with the
+remaining exact record construction. The generic rank route uses the
+row-density field; for the concrete WX01 matrix the prepared construction
+supplies a half-density threshold 4*p^2, while the sharper rank route
+gives the dimension threshold 2*p. Stronger asymptotic integer height
+is a separate issue if invoked downstream.
+
+ADMISSIBILITY: the present rank_lower contract quantifies over every
+sufficiently large h. If the intended source is only valid on a cofinal
+admissible subsequence, expose and prove cofinality of its selector.
+Do not replace an eventual-all-h premise by a sparse theorem silently.
+
+DOWNSTREAM WX04: d_p(n)->infinity and K_p(n)<=14*d_p(n) are dimension
+control only. They imply neither spectral effective rank, positivity of
+the actual real restricted Gram form, nondegenerate spectral limits,
+nor prime separation. WX04 consumes the same record; WX05 retains its
+independent covariance-moment rank obligation.
+
+NEGATIVE MATCHES: moving-prime estimates do not prove fixed-prime
+growth. Krein-Milman does not prove indefinite Krein positivity.
+The 2-adic harmonic-number valuation theorem does not prove an
+arbitrary fixed odd-prime residue theorem.
+
+Isolated native work-check (not submitted):
+  package: Irrationality-operator
+  target: +FRONTDOOR_SPECIALISATION_1.WX_FIXED_PRIME_SCALING.WorkCheck_uncompiled:leanArts
+  WorkCheck_uncompiled imports the existing facade and exercises both
+  constructors, the four proof projections, the selectors and the
+  quantitative readouts.
+
+No Lean, Lake, kernel audit, explicit hashing, CI scheduling or worker
+state polling was performed. No worker was assigned for this task.
+No proof verification, native work pass, final certification, database
+admission, binary publication, provider-pin adoption or project-goal
+change is claimed. This commit adds the TXT index only.
