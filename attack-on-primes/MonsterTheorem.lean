@@ -1,10 +1,10 @@
-import MonsterTheoremCore
+import MonsterTheorem.Core
 
 /-!
 # Circuit and sharpness consequences of MONSTER_THEOREM
 
 The exact public polynomial lower bound and its finite-field proof now live in
-`MonsterTheoremCore`. This module contains the attaining polynomial, expression
+`MonsterTheorem.Core`. This module contains the attaining polynomial, expression
 circuit model, sharpness theorem, total-depth consequence, and partial-success
 bound.
 
