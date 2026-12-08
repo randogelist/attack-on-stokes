@@ -1171,8 +1171,7 @@ theorem shifted_power_summable (r : ℕ) (hr : 1 < r) (x : ℝ) (hx : 0 < x) :
     · intro ν
       have hle : (((ν + 1 : ℕ) : ℝ))^r ≤
           (((ν + 1 : ℕ) : ℝ) + x)^r := by
-        gcongr
-        linarith
+        gcongr <;> linarith
       exact one_div_le_one_div_of_le (by positivity) hle
   exact (summable_nat_add_iff 1).1 htail
 
