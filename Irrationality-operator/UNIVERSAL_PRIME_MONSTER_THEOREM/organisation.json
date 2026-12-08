@@ -374,22 +374,35 @@
       "module": "UNIVERSAL_PRIME_MONSTER_THEOREM.ConditionalWorkCheck",
       "classification": "CONDITIONAL_NOT_UNCONDITIONAL",
       "previous_work_check": {
-        "request": "universal-prime-monster-conditional-8ef7fee6-e01-r2",
-        "source": "8ef7fee67448c6ab4771ff6c0196b47f4d76780e",
+        "request": "universal-prime-monster-conditional-d5a92136-e01-r3",
+        "source": "d5a921366ead2f9b67b3d4091fa3e449fd7dab64",
         "worker": "leaner-e-01",
-        "run": "48170051396",
+        "run": "48170620084",
         "attempt": "1",
+        "job": "147847421424",
         "state": "FINISHED",
         "exit_code": 1,
-        "finished_utc": "2026-12-08T21:53:11.983308+00:00",
-        "observed_via": "operator supplied request-bound native diagnostics",
-        "failed_module": "CORE.supplication_02.Circuits",
-        "primary_error": "Unnecessary generalizing argument; index is generalized automatically",
-        "conditional_root_reached": false
+        "finished_utc": "2026-12-08T21:56:35.353539+00:00",
+        "observed_via": "operator supplied native diagnostics and separately requested CI job log read",
+        "passed_modules": [
+          "CORE",
+          "AX01 contract",
+          "AX02 conditional proof",
+          "AX03 contract",
+          "AX04 conditional proof",
+          "AX05",
+          "AX06",
+          "AX07 conditional sharpness",
+          "NATIVE_PACKAGE.SUB_PACKAGE_MAIN"
+        ],
+        "failed_module": "Target_Theorem",
+        "primary_error": "Cannot infer implicit argument n when elaborating have h06",
+        "conditional_root_reached": true,
+        "conditional_root_pass": false
       },
       "repair": {
         "status": "SOURCE_REPAIRED_UNVERIFIED",
-        "scope": "Remove redundant generalizing index from dependent induction; retain R1 universe repair; no mathematical statement changes."
+        "scope": "Explicit StraightLineBound q type and dependent program-size binder in h06. No theorem signature or mathematical contract changes."
       },
       "work_check_history": [
         {
@@ -420,6 +433,33 @@
           "failed_module": "CORE.supplication_02.Circuits",
           "primary_error": "Unnecessary generalizing argument; index is generalized automatically",
           "conditional_root_reached": false
+        },
+        {
+          "request": "universal-prime-monster-conditional-d5a92136-e01-r3",
+          "source": "d5a921366ead2f9b67b3d4091fa3e449fd7dab64",
+          "worker": "leaner-e-01",
+          "run": "48170620084",
+          "attempt": "1",
+          "job": "147847421424",
+          "state": "FINISHED",
+          "exit_code": 1,
+          "finished_utc": "2026-12-08T21:56:35.353539+00:00",
+          "observed_via": "operator supplied native diagnostics and separately requested CI job log read",
+          "passed_modules": [
+            "CORE",
+            "AX01 contract",
+            "AX02 conditional proof",
+            "AX03 contract",
+            "AX04 conditional proof",
+            "AX05",
+            "AX06",
+            "AX07 conditional sharpness",
+            "NATIVE_PACKAGE.SUB_PACKAGE_MAIN"
+          ],
+          "failed_module": "Target_Theorem",
+          "primary_error": "Cannot infer implicit argument n when elaborating have h06",
+          "conditional_root_reached": true,
+          "conditional_root_pass": false
         }
       ]
     },
