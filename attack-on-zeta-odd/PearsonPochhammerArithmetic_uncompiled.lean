@@ -409,10 +409,10 @@ theorem source_normalized_moment_det_identity
     (m : ℕ) (hm : AdmissibleHankelSize D m) :
     (sourceNormalizationInt D m : ℝ) *
         pearsonDeterminant D (fun b => integerizedKernelWeight W.weight b) m =
-      (fun i j : Fin m => (sourceLCM D.n : ℝ) ^ D.s *
-        pearsonFunctional D (fun b => integerizedKernelWeight W.weight b)
-          (sourceBasis D.n i.val * sourceBasis D.n j.val) :
-            Matrix (Fin m) (Fin m) ℝ).det := by
+      (show Matrix (Fin m) (Fin m) ℝ from
+        fun i j => (sourceLCM D.n : ℝ) ^ D.s *
+          pearsonFunctional D (fun b => integerizedKernelWeight W.weight b)
+            (sourceBasis D.n i.val * sourceBasis D.n j.val)).det := by
   rw [← source_normalization_det_identity]
   apply congrArg Matrix.det
   ext i j
@@ -585,5 +585,90 @@ theorem RE_PEARSON_ARITHMETIC_INTEGRALITY_of_partial_fraction
     RE_PEARSON_ARITHMETIC_INTEGRALITY D W S :=
   RE_PEARSON_ARITHMETIC_INTEGRALITY_of_pochhammer D W S hScale hRead
     (pochhammer_moment_integrality_of_partial_fraction D W hPF)
+
+
+/-! ## Source-aligned arithmetic assembly without a readout field -/
+
+/-- The remaining size selection data do not choose a normalization. -/
+structure PearsonSourceSizeSelection (D : PublishedPearsonParameters) where
+  admissible : ℕ → Prop
+  admissible_subset : ∀ m, admissible m → AdmissibleHankelSize D m
+  analytic_range : ∀ m, admissible m →
+    2 * (m : ℝ) ≤ ((D.s : ℝ) - D.B ^ 2 - 10) * (D.n : ℝ)
+
+/-- The rational-weight normalizer is fixed by the integer-weight source
+normalizer and the common denominator. It is not a research parameter. -/
+def sourceAlignedDeterminantScale
+    (D : PublishedPearsonParameters) (W : EliminatingWeights D)
+    (T : PearsonSourceSizeSelection D) : PearsonDeterminantScale D W where
+  admissible := T.admissible
+  admissible_subset := T.admissible_subset
+  analytic_range := T.analytic_range
+  normalizationRat := sourceNormalizationRat D W
+  normalizationRat_pos := sourceNormalizationRat_pos D W
+
+/-- The arithmetic determinant input is derived from the local arithmetic
+RE and existing convergence, with the normalization fixed definitionally. -/
+theorem source_aligned_arithmetic_integrality
+    (D : PublishedPearsonParameters) (W : EliminatingWeights D)
+    (T : PearsonSourceSizeSelection D)
+    (hConv : RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE D W)
+    (hPF : RE_PEARSON_PARTIAL_FRACTION_ARITHMETIC D W) :
+    RE_PEARSON_ARITHMETIC_INTEGRALITY D W
+      (sourceAlignedDeterminantScale D W T) :=
+  RE_PEARSON_ARITHMETIC_INTEGRALITY_of_partial_fraction
+    D W (sourceAlignedDeterminantScale D W T) (fun _ => rfl)
+    (pearsonPochhammerBasisReadout_of_convergence D W hConv) hPF
+
+/-- The strengthened receiver removes determinant integrality, basis
+readout and normalizer alignment from the independent input list.
+The remaining local partial-fraction arithmetic and analytic REs are
+explicit and still need source-specific proofs. -/
+structure PearsonPochhammerResearchInstance (D : PublishedPearsonParameters) where
+  series_convergence : ∀ W : EliminatingWeights D,
+    RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE D W
+  sizes : ∀ W : EliminatingWeights D, PearsonSourceSizeSelection D
+  partial_fraction : ∀ W : EliminatingWeights D,
+    RE_PEARSON_PARTIAL_FRACTION_ARITHMETIC D W
+  nonvanishing : ∀ W : EliminatingWeights D,
+    RE_PEARSON_NONVANISHING D W (sourceAlignedDeterminantScale D W (sizes W))
+  analytic_smallness : ∀ W : EliminatingWeights D,
+    RE_PEARSON_ANALYTIC_SMALLNESS D W (sourceAlignedDeterminantScale D W (sizes W))
+
+def PearsonPochhammerResearchInstance.toResearchInstance
+    {D : PublishedPearsonParameters} (R : PearsonPochhammerResearchInstance D) :
+    PearsonResearchInstance D where
+  series_convergence := R.series_convergence
+  scale := fun W => sourceAlignedDeterminantScale D W (R.sizes W)
+  nonvanishing := R.nonvanishing
+  arithmetic_integrality := fun W =>
+    source_aligned_arithmetic_integrality D W (R.sizes W)
+      (R.series_convergence W) (R.partial_fraction W)
+  analytic_smallness := R.analytic_smallness
+
+theorem conditional_count_of_pochhammer
+    (D : PublishedPearsonParameters) (R : PearsonPochhammerResearchInstance D) :
+    D.PsiB.card ≤ D.irrationalIndices.card :=
+  conditional_count_at_parameter D R.toResearchInstance
+
+/-- Cofinal receiver with the localized partial-fraction RE in place of
+the determinant-integrality RE. This is a fixed-parameter abstraction,
+not a proof of the literature's sufficiently-large-n parameter selection. -/
+structure OddZetaPochhammerResearchProgram where
+  family : PearsonParameterFamily
+  instanceFor : ∀ (s : ℕ) (hs : family.threshold < s) (ho : s % 2 = 1),
+    PearsonPochhammerResearchInstance (family.parameters s hs ho)
+
+def OddZetaPochhammerResearchProgram.toResearchProgram
+    (R : OddZetaPochhammerResearchProgram) : OddZetaPearsonResearchProgram where
+  family := R.family
+  instanceFor := fun s hs ho => (R.instanceFor s hs ho).toResearchInstance
+
+theorem ODD_ZETA_POCHHAMMER_RE_CONDITIONAL_CLOSURE
+    (R : OddZetaPochhammerResearchProgram) :
+    ∀ M : ℕ, ∃ s : ℕ, ∃ hs : R.family.threshold < s,
+      ∃ ho : s % 2 = 1,
+        M ≤ (R.family.parameters s hs ho).irrationalIndices.card :=
+  ODD_ZETA_PEARSON_RE_IRRATIONALITY_CLOSURE R.toResearchProgram
 
 end ZetaOdd.PearsonPochhammer
