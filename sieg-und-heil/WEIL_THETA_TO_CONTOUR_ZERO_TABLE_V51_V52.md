@@ -282,3 +282,45 @@ derivative and free moment-node-error assumptions, but do not yet provide:
 - the Hardy sign-change interval table and its analytic zero correspondence.
 
 All V54–V56 modules retain the `_uncompiled` suffix.
+
+
+## 11. V57 — rational intervals for finite Gaussian nodes
+
+V57 replaces V56's exact `Real.exp` node expressions with rational
+midpoints plus explicit interval certificates. For every finite mesh
+node (j<J) and Gaussian summand index (n<N), the packet now requires
+a rational interval that brackets the exact finite Gaussian moment-node
+value. A common rational half-width (arepsilon_{N,k,J}) is attached
+to the whole finite node table.
+
+The interval midpoint error is proved from order alone. V56's analytic
+Gaussian tail then gives the total mesh-node error
+
+    eta_total = (T-1)*gaussianTailRadius(N)*momentWeight(k,T)
+                + epsilon_{N,k,J}.
+
+The coefficient enclosure becomes
+
+    ||c_k-thetaMoment(T,k)||
+      <= (T-1)^2*D_k(T)/J
+         +(T-1)*2*exp(-(N+1)^2)*(log(T)/2)^k/k!
+         +epsilon_{N,k,J}.
+
+V56 also now records the elementary rational tail bound
+
+    gaussianTailRadius(N)
+      <= 2/(1+(N+1)^2),
+
+from (e^x\ge1+x). Thus the analytic truncation term has a rational
+polynomial majorant; the remaining interval radius is the finite
+certificate supplied by the numeric evaluator.
+
+New file:
+- `MasterPackage/WeilThetaGaussianRationalNodesV57_uncompiled.lean`
+
+The rational lower/upper endpoint inequalities are explicit proof fields.
+V57 does not implement a floating-point or interval-arithmetic engine;
+it specifies the exact certificate contract and proves how its width
+propagates into the moment coefficient bound. The four contour edge
+packets still require independent Xi, derivative and quotient node
+certificates.
