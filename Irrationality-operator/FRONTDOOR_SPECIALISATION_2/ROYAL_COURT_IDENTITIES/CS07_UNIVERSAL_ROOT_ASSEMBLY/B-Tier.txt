@@ -1,0 +1,13 @@
+CS07 | Universal root assembly
+STATUS: B-TIER INDEXED; NOT NATIVE VERIFIED
+REQUIRES: CS01, CS02, CS03, CS04, CS05, CS06
+
+EXACT MATHEMATICAL OBLIGATION
+KINGS_CARDINAL_SPECTRUM_THEOREM: all b>=2, s in [0,1], countable K <= C, uncountable analytic S subset H(b,s) admit a single compact Cantor-independent P subset S, with exact arbitrary and analytic spectra, and the CH/modified-continuum consequences; additionally cardinality detection for every uncountable parameter subset.
+
+DERIVATION ROUTE
+Assemble the exact six public contracts, reusing KINGS/FRONTDOOR theorem terms at the donor pin. Keep analytic versus arbitrary parameter classes separate. The intended unconditional root has no additional research proof premises; any missing standard theorem or library theorem is an explicit temporary bridge obligation until discharged. Start with CS02 and the cardinal arithmetic part of CS05, then CS03 and compact-perfect fusion, then the analytic perfect-set upgrade and CS06. No axiom, sorry, dummy theorem, or changed KINGS target is introduced by this index.
+
+EVIDENCE AND NEXT STEP
+B-Tier indexed only; no Lean root source or native verification yet.
+No new Lean axiom or native work pass is claimed.

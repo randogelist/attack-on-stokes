@@ -72,3 +72,7 @@ See [root receipt](KX_FULL_FRONTDOOR_TRANSFER/UNCONDITIONAL_WORK_PASS_3fac855b.j
 remain historical and source-bound. Final certification, transitive axiom
 audit, database admission and binary publication are not established. The
 optional survivor-geometry companion is not independently verified by this receipt.
+
+## ROYAL_COURT_IDENTITIES
+
+Additive successor: [KINGS_CARDINAL_SPECTRUM_THEOREM](../ROYAL_COURT_IDENTITIES/TARGET.md), with [CS01–CS07](../ROYAL_COURT_IDENTITIES/README.md). B-Tier indexed; separate native and certification gates. This does not alter the original KINGS target or its receipt.

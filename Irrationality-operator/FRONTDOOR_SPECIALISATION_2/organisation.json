@@ -95,5 +95,17 @@
       "coarse_work_pass": "KINGS_THEOREM/COARSE_WORK_PASS.json"
     }
   ],
-  "main_theorems_index": "MAIN_THEOREMS.md"
+  "main_theorems_index": "MAIN_THEOREMS.md",
+  "identity_extensions": [
+    {
+      "id": "ROYAL_COURT_IDENTITIES",
+      "folder": "ROYAL_COURT_IDENTITIES",
+      "theorem": "KINGS_CARDINAL_SPECTRUM_THEOREM",
+      "target": "ROYAL_COURT_IDENTITIES/TARGET.md",
+      "organisation": "ROYAL_COURT_IDENTITIES/organisation.json",
+      "status": "B_TIER_INDEXED",
+      "parent": "KINGS_THEOREM",
+      "native_work_pass": false
+    }
+  ]
 }

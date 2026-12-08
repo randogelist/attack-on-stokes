@@ -1,0 +1,13 @@
+CS03 | Multiblock polynomial relations are nowhere dense
+STATUS: B-TIER INDEXED; NOT NATIVE VERIFIED
+REQUIRES: CS01
+
+EXACT MATHEMATICAL OBLIGATION
+For every nonempty compact perfect Q subset H(b,s), every n >= 1 and nonzero P in K[X_(r,i) : r < n, i in I], its evaluation zero set in Q^n is closed and nowhere dense.
+
+DERIVATION ROUTE
+Only finitely many variables occur. Closedness follows from coordinate continuity. Induct on n. For n=1, every nonempty relatively open subset of Q is uncountable and the zero fiber is countable. For n>1, regard P as a polynomial in the last block with coefficient polynomials in earlier blocks; choose one nonzero coefficient polynomial. In any nonempty open rectangle, choose earlier parameters where this coefficient does not vanish by induction. The last-block specialization is a nonzero complex polynomial, so a last parameter outside its countable zero fiber exists in the last open set. Hence no nonempty open rectangle lies in the zero set. Include all arities and all ordered distinct parameter tuples in CS04; distinctness need not be imposed for the nowhere-dense proof.
+
+EVIDENCE AND NEXT STEP
+On-paper deduction; formal multivariable block decomposition and topology pending.
+No new Lean axiom or native work pass is claimed.

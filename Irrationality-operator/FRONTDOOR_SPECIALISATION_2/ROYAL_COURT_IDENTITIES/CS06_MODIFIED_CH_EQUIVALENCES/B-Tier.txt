@@ -1,0 +1,13 @@
+CS06 | Restricted MCH and classical CH equivalences
+STATUS: B-TIER INDEXED; NOT NATIVE VERIFIED
+REQUIRES: CS02, CS04, CS05
+
+EXACT MATHEMATICAL OBLIGATION
+On the same perfect independent P, the spectrum over analytic T subset P is exactly {0, aleph0, continuum}; the spectrum over arbitrary T is {0} union [aleph0, continuum]. CH iff these spectra agree iff the arbitrary spectrum has no strictly intermediate infinite degree. For every allowed cardinal kappa, continuum = kappa implies the corresponding exact spectrum; in particular continuum = aleph_n (finite n>=1) gives {0,aleph0,...,aleph_n}.
+
+DERIVATION ROUTE
+Analytic perfect-set theorem implies every uncountable analytic T has size continuum; nonempty countable T gives degree aleph0. Empty, singleton and P realize all three displayed analytic degrees. Conversely arbitrary subsets realize all cardinals in the interval by CS05, including aleph1. Thus equality of spectra forces continuum=aleph1; the reverse implication is immediate. Define MCH_analytic as the provable analytic cardinality dichotomy, not an axiom. If modified continuum hypothesis instead specifies continuum = kappa (e.g. aleph2), treat it as an explicit specialization hypothesis only, never a proof of the continuum value or of its consistency. Under not CH there are intermediate degrees realized by arbitrary subsets, but not by analytic subsets of P. No implication proving CH or not CH in ZFC is claimed.
+
+EVIDENCE AND NEXT STEP
+On-paper deduction; precise Lean definitions of analytic sets and cardinal equivalences pending.
+No new Lean axiom or native work pass is claimed.

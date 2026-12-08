@@ -1,0 +1,13 @@
+CS05 | Exact transcendence-degree spectrum
+STATUS: B-TIER INDEXED; NOT NATIVE VERIFIED
+REQUIRES: CS02, CS04
+
+EXACT MATHEMATICAL OBLIGATION
+For the one perfect set P from CS04, every nonempty T subset P satisfies trdeg_K K(F(T)) = max(aleph0, |T|), and the spectrum over all T subset P is exactly {0} union [aleph0, continuum] in cardinal order.
+
+DERIVATION ROUTE
+The indexed family on T x I is algebraically independent and generates K(F(T)); hence it is a transcendence basis. I is countably infinite. The empty subset generates K and has transcendence degree zero. Every cardinal <= continuum is realized by a subset of P by choice; for infinite kappa choose |T|=kappa. With b>=2 and s=0 all these parameter subsets have Hausdorff dimension zero by monotonicity and nonemptiness. The whole perfect set need not have Hausdorff dimension s when s>0; do not assert that.
+
+EVIDENCE AND NEXT STEP
+On-paper deduction; formal spectrum and cardinal interval identity pending.
+No new Lean axiom or native work pass is claimed.

@@ -1,0 +1,31 @@
+# ROYAL_COURT_IDENTITIES
+
+**Branch:** main  
+**Scope:** additive KINGS theorem extension within FRONTDOOR_SPECIALISATION_2  
+**Root:** `KINGS_CARDINAL_SPECTRUM_THEOREM`  
+**Status:** B-Tier indexed construction; not native-verified.
+
+The user-approved CS01–CS07 spine extends the KINGS polynomial-fiber result to cardinality detection, perfect jointly algebraically independent parameter families, the exact transcendence-degree spectrum, and precise modified/classical continuum-hypothesis configurations.
+
+The root is intended to be provable in ordinary classical mathematics without assuming CH. A particular continuum value is only a hypothesis for the corresponding specialized consequence. The original KINGS theorem and native evidence are retained unchanged.
+
+## Navigation
+
+- [Frozen mathematical target](TARGET.md)
+- [B-Tier construction index](B-Tier.txt)
+- [Machine-readable organization](organisation.json)
+- [Existing KINGS native work receipt](../KINGS_THEOREM/KX_FULL_FRONTDOOR_TRANSFER/UNCONDITIONAL_WORK_PASS_3fac855b.json)
+
+| Node | Obligation | Dependencies |
+| --- | --- | --- |
+| [CS01](CS01_KX04_POLYNOMIAL_FIBERS/B-Tier.txt) | Reuse the compiled KX04 polynomial fibers | KINGS / FRONTDOOR |
+| [CS02](CS02_UNCOUNTABLE_CARDINALITY_DETECTION/B-Tier.txt) | Exact uncountable cardinality detection | CS01 |
+| [CS03](CS03_MULTIBLOCK_POLYNOMIAL_NOWHERE_DENSE/B-Tier.txt) | Multiblock polynomial relations are nowhere dense | CS01 |
+| [CS04](CS04_PERFECT_ALGEBRAIC_INDEPENDENCE/B-Tier.txt) | Perfect algebraically independent set construction | CS01, CS03 |
+| [CS05](CS05_EXACT_TRANSCENDENCE_SPECTRUM/B-Tier.txt) | Exact transcendence-degree spectrum | CS02, CS04 |
+| [CS06](CS06_MODIFIED_CH_EQUIVALENCES/B-Tier.txt) | Restricted MCH and classical CH equivalences | CS02, CS04, CS05 |
+| [CS07](CS07_UNIVERSAL_ROOT_ASSEMBLY/B-Tier.txt) | Universal root assembly | CS01, CS02, CS03, CS04, CS05, CS06 |
+
+## Evidence boundary
+
+The KINGS donor root has a native work pass at 3fac855b3e2f7ca139fc0705f389ef75644b4432, run 48181576671, worker leaner-e-02, exit 0. No transitive axiom audit or final certification is promoted by this extension. All CS obligations are new formal work. This publication adds only documentation and index files; no Lean library/default target change, compiler assignment, scheduling, or new axioms.

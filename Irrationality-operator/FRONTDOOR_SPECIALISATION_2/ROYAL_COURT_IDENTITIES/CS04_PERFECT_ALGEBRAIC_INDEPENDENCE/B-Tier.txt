@@ -1,0 +1,13 @@
+CS04 | Perfect algebraically independent set construction
+STATUS: B-TIER INDEXED; NOT NATIVE VERIFIED
+REQUIRES: CS01, CS03
+
+EXACT MATHEMATICAL OBLIGATION
+Every uncountable analytic S subset H(b,s) contains a compact Cantor set P homeomorphic to {0,1}^N such that the indexed family (F_i(x))_(x,i in P x I) is algebraically independent over K.
+
+DERIVATION ROUTE
+Use the analytic perfect-set theorem to obtain a Cantor subset Q of S (in the Polish real line; transfer to code topology as needed). Enumerate the countably many nonzero finite-block polynomials over K, since K and I are countable. Apply the perfect-independent-set (Mycielski) construction to the closed nowhere-dense relations of CS03, or prove it directly by binary-tree fusion: at each level choose disjoint nonempty relative clopen descendants of shrinking diameter, refine the finite product rectangles of pairwise distinct nodes to avoid the finitely many enumerated relations, and retain nesting. In the limit each ordered tuple of distinct branches eventually separates and meets all constraints. Group every finite polynomial relation of the product-indexed family into its distinct parameter blocks. This gives algebraic independence, not merely pointwise independence. Do not claim every arbitrary uncountable subset contains a perfect subset. If the analytic perfect-set theorem is unavailable in the pinned foundation, expose it as a precise standard theorem obligation and implement it separately; a compact-perfect-input receiver is an initial subtarget, not the full analytic theorem.
+
+EVIDENCE AND NEXT STEP
+On-paper route; analytic perfect-set theorem and fusion are new formal obligations.
+No new Lean axiom or native work pass is claimed.

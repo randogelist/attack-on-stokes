@@ -18,3 +18,8 @@ Current KINGS construction: [Aligned KX spine](KINGS_THEOREM/ALIGNED_SPINE.md)
 and [Aligned_Target_Theorem.lean](KINGS_THEOREM/Aligned_Target_Theorem.lean).
 The [coarse work pass](KINGS_THEOREM/COARSE_WORK_PASS.json) is scoped to its
 original source commit; the aligned target remains a separate work check.
+
+## ROYAL_COURT_IDENTITIES — additive identity extension
+
+[KINGS_CARDINAL_SPECTRUM_THEOREM](ROYAL_COURT_IDENTITIES/TARGET.md) · [CS01–CS07 construction index](ROYAL_COURT_IDENTITIES/README.md).
+B-Tier indexed only. Reuses the KINGS donor at 3fac855b3e2f7ca139fc0705f389ef75644b4432 without modifying the existing KINGS theorem or receipts.

@@ -1,0 +1,44 @@
+ROYAL_COURT_IDENTITIES — KINGS_CARDINAL_SPECTRUM_THEOREM
+B-TIER INDEXED; no native verification.
+
+CS01 | Reuse the compiled KX04 polynomial fibers
+Requires: KINGS / FRONTDOOR
+Endpoint: Countable complex polynomial zero fibers on every code space C(b,s), together with continuous coordinate readouts and a homeomorphism x_b : C(b,s) -> H(b,s).
+Index: CS01_KX04_POLYNOMIAL_FIBERS/B-Tier.txt
+Status: KX04 countability has integrated native evidence at the donor pin. New topology and restriction adapters require formal construction.
+
+CS02 | Exact uncountable cardinality detection
+Requires: CS01
+Endpoint: For any uncountable S subset H(b,s), any fixed i in I, and any countable K <= C, |F_i(S)| = |S| and trdeg_K K(F_i(S)) = trdeg_K K(F(S)) = |S|.
+Index: CS02_UNCOUNTABLE_CARDINALITY_DETECTION/B-Tier.txt
+Status: On-paper deduction; formal cardinal arithmetic and transcendence basis adapters pending.
+
+CS03 | Multiblock polynomial relations are nowhere dense
+Requires: CS01
+Endpoint: For every nonempty compact perfect Q subset H(b,s), every n >= 1 and nonzero P in K[X_(r,i) : r < n, i in I], its evaluation zero set in Q^n is closed and nowhere dense.
+Index: CS03_MULTIBLOCK_POLYNOMIAL_NOWHERE_DENSE/B-Tier.txt
+Status: On-paper deduction; formal multivariable block decomposition and topology pending.
+
+CS04 | Perfect algebraically independent set construction
+Requires: CS01, CS03
+Endpoint: Every uncountable analytic S subset H(b,s) contains a compact Cantor set P homeomorphic to {0,1}^N such that the indexed family (F_i(x))_(x,i in P x I) is algebraically independent over K.
+Index: CS04_PERFECT_ALGEBRAIC_INDEPENDENCE/B-Tier.txt
+Status: On-paper route; analytic perfect-set theorem and fusion are new formal obligations.
+
+CS05 | Exact transcendence-degree spectrum
+Requires: CS02, CS04
+Endpoint: For the one perfect set P from CS04, every nonempty T subset P satisfies trdeg_K K(F(T)) = max(aleph0, |T|), and the spectrum over all T subset P is exactly {0} union [aleph0, continuum] in cardinal order.
+Index: CS05_EXACT_TRANSCENDENCE_SPECTRUM/B-Tier.txt
+Status: On-paper deduction; formal spectrum and cardinal interval identity pending.
+
+CS06 | Restricted MCH and classical CH equivalences
+Requires: CS02, CS04, CS05
+Endpoint: On the same perfect independent P, the spectrum over analytic T subset P is exactly {0, aleph0, continuum}; the spectrum over arbitrary T is {0} union [aleph0, continuum]. CH iff these spectra agree iff the arbitrary spectrum has no strictly intermediate infinite degree. For every allowed cardinal kappa, continuum = kappa implies the corresponding exact spectrum; in particular continuum = aleph_n (finite n>=1) gives {0,aleph0,...,aleph_n}.
+Index: CS06_MODIFIED_CH_EQUIVALENCES/B-Tier.txt
+Status: On-paper deduction; precise Lean definitions of analytic sets and cardinal equivalences pending.
+
+CS07 | Universal root assembly
+Requires: CS01, CS02, CS03, CS04, CS05, CS06
+Endpoint: KINGS_CARDINAL_SPECTRUM_THEOREM: all b>=2, s in [0,1], countable K <= C, uncountable analytic S subset H(b,s) admit a single compact Cantor-independent P subset S, with exact arbitrary and analytic spectra, and the CH/modified-continuum consequences; additionally cardinality detection for every uncountable parameter subset.
+Index: CS07_UNIVERSAL_ROOT_ASSEMBLY/B-Tier.txt
+Status: B-Tier indexed only; no Lean root source or native verification yet.

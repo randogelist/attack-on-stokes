@@ -1,0 +1,13 @@
+CS01 | Reuse the compiled KX04 polynomial fibers
+STATUS: B-TIER INDEXED; NOT NATIVE VERIFIED
+REQUIRES: KINGS.KX04, KINGS.KX01, FRONTDOOR
+
+EXACT MATHEMATICAL OBLIGATION
+Countable complex polynomial zero fibers on every code space C(b,s), together with continuous coordinate readouts and a homeomorphism x_b : C(b,s) -> H(b,s).
+
+DERIVATION ROUTE
+Consume kx04_native (kx03_endpoint_of_bridge kx01_native kx02_native kx03_native) from the KINGS root import tree. Restrict its full-code fibers via KX01 admission, preserving coordinates. Give the finite alphabets the discrete topology and the code space the product topology. The parent maximal-digit tail estimate and uniform Dirichlet bound give uniform convergence of the coordinate series and real readout. For distinct codes with first differing digit j, the real leading increment is at least 1/q_j, while the absolute tail is at most 2/(q_j w_(j+1)) < 1/q_j. Thus the real readout is injective; compact-to-Hausdorff gives the homeomorphism. Transfer analytic subsets and perfect sets through this map. Inspect the pinned Lean topology APIs and reuse actual tail and coding lemmas rather than assuming these conclusions.
+
+EVIDENCE AND NEXT STEP
+KX04 countability has integrated native evidence at the donor pin. New topology and restriction adapters require formal construction.
+No new Lean axiom or native work pass is claimed.
