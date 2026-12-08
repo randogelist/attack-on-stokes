@@ -1,0 +1,14 @@
+name = "SelfContainedZeta7"
+version = "0.1.0"
+defaultTargets = ["SelfContainedZeta7"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "Zeta7Spine"
+
+[[lean_lib]]
+name = "SelfContainedZeta7"
