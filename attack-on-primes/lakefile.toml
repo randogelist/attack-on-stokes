@@ -262,6 +262,12 @@ name = "FactorExtremaMonsterSquarefreeCount_uncompiled"
 name = "FactorExtremaMonsterSquarefreeCountWorkCheck_uncompiled"
 
 [[lean_lib]]
+name = "FactorExtremaMonsterPrimePowerCount_uncompiled"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterPrimePowerCountWorkCheck_uncompiled"
+
+[[lean_lib]]
 name = "FactorExtremaMonsterMultinomial_uncompiled"
 
 [[lean_lib]]
