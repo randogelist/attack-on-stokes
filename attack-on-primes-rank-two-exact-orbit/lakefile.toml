@@ -1,0 +1,15 @@
+name = "AttackOnPrimesRankTwoExactOrbit"
+defaultTargets = ["FactorExtremaMonsterRankTwoExactOrbitWorkCheck_uncompiled"]
+fixedToolchain = true
+
+[[require]]
+name = "AttackOnPrimesRankTwoOrbit"
+path = "../attack-on-primes-rank-two-orbit"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterRankTwoExactOrbit_uncompiled"
+srcDir = "../attack-on-primes"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterRankTwoExactOrbitWorkCheck_uncompiled"
+srcDir = "../attack-on-primes"
