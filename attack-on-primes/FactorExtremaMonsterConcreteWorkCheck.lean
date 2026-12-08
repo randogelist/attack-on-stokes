@@ -27,11 +27,13 @@ namespace ConcreteWorkCheck
 
 example {n : ℕ} (hn : 1 < n) :
     n.minFac = maxPrimeFactor n ↔ IsPrimePow n := by
-  exact (MONSTER_THEOREM_CERTIFICATE hn).explicitCollapse hn |>.1
+  have h := (MONSTER_THEOREM_CERTIFICATE hn).explicitCollapse hn
+  exact h.1
 
 example {n : ℕ} (hn : 1 < n) (hcomp : ¬n.Prime) :
     n.minFac * maxPrimeFactor n = n ↔ Ω n = 2 := by
-  exact (MONSTER_THEOREM_CERTIFICATE hn).explicitCollapse hn |>.2.2 hcomp
+  have h := (MONSTER_THEOREM_CERTIFICATE hn).explicitCollapse hn
+  exact h.2.2 hcomp
 
 example {n : ℕ} (hn : 1 < n) :
     Ω (maxProperFactor n) = Ω n - 1 := by
