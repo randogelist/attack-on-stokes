@@ -33,15 +33,11 @@ theorem positive_upper_mass_to_cofinal_prime_mass
   have hN₀X : N₀ ≤ X := (le_max_right N N₀).trans hNX₀
   have hContamDist := hN₀ X hN₀X
   have hContamAbs :
-      |affinePrimePowerContamination S 1 X / (X : ℝ)| < δ / 2 := by
+      |affinePrimePowerContamination S 1 X| / (X : ℝ) < δ / 2 := by
     simpa [Real.dist_eq] using hContamDist
-  have hContamNonneg :
-      0 ≤ affinePrimePowerContamination S 1 X / (X : ℝ) :=
-    div_nonneg (affinePrimePowerContamination_nonneg S 1 X)
-      (by positivity)
   have hContam :
       affinePrimePowerContamination S 1 X / (X : ℝ) < δ / 2 := by
-    rw [abs_of_nonneg hContamNonneg] at hContamAbs
+    rw [abs_of_nonneg (affinePrimePowerContamination_nonneg S 1 X)] at hContamAbs
     exact hContamAbs
   have hDecomp :
       S.weightedCorrelation X =
