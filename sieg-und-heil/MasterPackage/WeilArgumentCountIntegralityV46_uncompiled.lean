@@ -101,7 +101,7 @@ theorem ENCLOSED_ZERO_COUNT_LE_UPPER
     have h := (neg_le_abs (Q.approximateCount-C.rectangle.argumentCount)).trans harg
     linarith
   rw [C.ARGUMENT_COUNT_EQ_NAT]
-  exact hupper
+  simpa [add_comm] using hupper
 
 /-- A real upper enclosure below N+1 forces the integer divisor count
     to be at most N. -/
@@ -186,7 +186,7 @@ theorem NUMERICAL_CONTOUR_AND_HARDY_SIGNS_GIVE_COMPLETE_WINDOW
     rcases Finset.mem_image.mp ht with ⟨i,hi,rfl⟩
     have hr := P.rootAt_mem D.continuous i (Finset.mem_range.mp hi)
     have hh := P.inside i (Finset.mem_range.mp hi)
-    exact abs_le.mpr ⟨hr.1.1.trans hh.1,hr.1.2.trans hh.2⟩
+    exact abs_le.mpr ⟨hh.1.trans hr.1.1,hr.1.2.trans hh.2⟩
   · exact (P.count : ℝ)
   · exact hupper
   · linarith
