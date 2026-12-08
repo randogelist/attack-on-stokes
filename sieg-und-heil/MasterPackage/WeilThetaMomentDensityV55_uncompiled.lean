@@ -233,9 +233,10 @@ theorem thetaMomentUnitDerivativeBound
       have h := mul_le_mul_of_nonneg_left hu1 (sub_nonneg.mpr hT)
       linarith
     have hPath : HasDerivAt (fun v : ℝ => 1+(T-1)*v) (T-1) u := by
-      simpa using ((hasDerivAt_id u).const_mul (T-1)).const_add 1
+      convert (hasDerivAt_const u (1:ℝ)).add
+        ((hasDerivAt_id u).const_mul (T-1)) using 1 <;> ring
     have hDensity := (momentDensity_hasDerivAt k (1+(T-1)*u) ht).comp u hPath
-    have hScaled := hDensity.const_mul (T-1)
+    have hScaled := hDensity.const_mul ((T-1:ℝ):ℂ)
     have hTarget : HasDerivAt (unitMomentIntegrand T k) (thetaUnitMomentDerivative T k u) u := by
       simpa [unitMomentIntegrand,thetaUnitMomentDerivative,
         mul_assoc,mul_left_comm,mul_comm] using hScaled
