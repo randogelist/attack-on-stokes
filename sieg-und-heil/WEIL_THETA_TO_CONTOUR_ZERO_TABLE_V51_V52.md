@@ -477,3 +477,91 @@ The other open obligations remain:
 V58–V63 remain source candidates only. No Lean compilation, exact
 rational interval evaluation run, contour certification, zero table or
 RH conclusion is claimed.
+
+
+## 19. V64 — rational bound for the theta Fourier derivative constant
+
+V54's fixed Fourier derivative majorant is
+
+    A_theta = 3*pi * sum_(n in Z) |n|^2*exp(-pi*n^2).
+
+V64 uses V50's weighted exponential inequality
+
+    x*exp(-x) <= 2*exp(-x/2)
+
+at (x=\pi n^2). Since (pi>3), the positive modes satisfy
+
+    n^2*exp(-pi*n^2) <= exp(-3*n/2) <= (1/2)^n.
+
+Evenness pairs the positive and negative integer modes, while the
+geometric series bounds their total by 4. With (pi<4), this proves
+
+    A_theta <= 48,
+    thetaPrefactorDerivativeBound <= 26.
+
+The rational number 26 is therefore a certified replacement for V54's
+previously unevaluated prefactor derivative majorant. This is a coarse
+bound, chosen for a short exact proof rather than numerical sharpness.
+
+New file:
+- `MasterPackage/WeilThetaGaussianMajorantV64_uncompiled.lean`
+
+## 20. V65 — wholly rational theta-moment coefficient error budget
+
+V65 combines:
+- V64's rational prefactor-derivative constant 26;
+- V60's rational upper bound for each logarithmic moment weight;
+- V56's rational polynomial Gaussian-tail majorant;
+- V63's rational node-table rounding radius.
+
+It constructs a rational density-derivative envelope
+
+    D_k^rat(T,Nlog)
+      = (26*U(T,Nlog)^k + k*U(T,Nlog)^(k-1))/k!,
+
+where (U(T,Nlog)) is V60's rational upper endpoint for
+(log(T)/2). It then proves that the coefficient error is bounded by
+the rational quantity
+
+    E(T,N,J,k)
+      = (T-1)^2 * D_k^rat(T,Nlog) / J
+        + (T-1) * 2/(1+(N+1)^2) * w_k^upper(T,Nlog)
+        + epsilon_round(k,J).
+
+The first, second and third terms bound the mesh derivative,
+infinite Gaussian truncation, and finite rational-node rounding
+respectively. The theorem
+`AUTO_GAUSSIAN_COEFFICIENT_ERROR_RATIONAL` supplies the exact Lean
+statement for each moment coefficient.
+
+New file:
+- `MasterPackage/WeilThetaGaussianRationalCoefficientBudgetV65_uncompiled.lean`
+
+## 21. Updated evidence boundary
+
+The theta-moment construction now has a rational source path from
+scalar approximants through the full finite moment table and its
+coefficient error budget:
+
+    rational pi
+      -> rational Gaussian exponents
+      -> rational dyadic exponentials
+      -> finite Gaussian sums
+      -> rational logarithmic weights
+      -> rational finite moment-density nodes
+      -> generated V57 node interval tables
+      -> all-moment V52 table
+      -> rational coefficient uncertainty.
+
+This does not certify the contour count. The following still require
+separate construction:
+- Xi polynomial and derivative evaluations on each of the four contour
+  meshes;
+- positive boundary margins and quotient-rounding enclosures;
+- a contour count with error below the next integer;
+- the Hardy sign-change interval table and its analytic zero
+  correspondence.
+
+V64–V65 are prepared source candidates. They have not been compiled or
+numerically executed. No contour count, zero count, or RH conclusion is
+claimed.
