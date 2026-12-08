@@ -1,0 +1,68 @@
+{
+  "schema": "sieg-uncompiled-native-batch-v5",
+  "branch": "main",
+  "source_commit": "71b4f6b38f2b6bf2b331de81bd8634decd76fa0e",
+  "exact_frozen_uncompiled_count": 243,
+  "authorized_workers": [
+    "leaner-e-01",
+    "leaner-e-02"
+  ],
+  "current_head_submissions": [
+    {
+      "file": "MasterPackage/FiniteLocalObstruction_uncompiled.lean",
+      "target": "+MasterPackage.FiniteLocalObstruction_uncompiled:leanArts",
+      "worker": "leaner-e-01",
+      "request": "uncompiled-finite-local-obstruction-71b4f6b3-e01-r2-20261208",
+      "scheduler_commit": "8155807e30f39ae5c4f96ef7ab6ef1c594969c3e",
+      "state": "SUBMITTED"
+    },
+    {
+      "file": "MasterPackage/CurrentTopDownAuditV34FiniteLocal_uncompiled.lean",
+      "target": "+MasterPackage.CurrentTopDownAuditV34FiniteLocal_uncompiled:leanArts",
+      "worker": "leaner-e-02",
+      "request": "uncompiled-v34-finite-local-audit-71b4f6b3-e02-r2-20261208",
+      "scheduler_commit": "ed0728c646a52efcead8c93effabc9101565a7e3",
+      "state": "SUBMITTED"
+    }
+  ],
+  "superseded_for_current_head_coverage": [
+    {
+      "request": "uncompiled-v34-stage1d-audit-40823693-e01-r1-20261208",
+      "reason": "FiniteLocalObstruction_uncompiled changed after source commit 40823693; any result remains valid only for that older exact binding."
+    },
+    {
+      "request": "uncompiled-v34-finite-local-audit-40823693-e02-r1-20261208",
+      "reason": "FiniteLocalObstruction_uncompiled changed after source commit 40823693; any result remains valid only for that older exact binding."
+    }
+  ],
+  "new_held_chain": [
+    {
+      "file": "MasterPackage/IndependentCountableSharpTests_uncompiled.lean",
+      "direct_dependency": "MasterPackage/IndependentCompactTestGraph_uncompiled.lean",
+      "state": "PREPARED_NOT_SUBMITTED"
+    },
+    {
+      "file": "MasterPackage/IndependentLiteralTestMaster_uncompiled.lean",
+      "direct_dependency": "MasterPackage/IndependentCountableSharpTests_uncompiled.lean",
+      "state": "PREPARED_NOT_SUBMITTED"
+    }
+  ],
+  "dependency_order": [
+    "MasterPackage/IndependentMovingSharpShortGap_uncompiled.lean",
+    "MasterPackage/IndependentSubsqrtFullMaster_uncompiled.lean",
+    "MasterPackage/IndependentCompactTestGraph_uncompiled.lean",
+    "MasterPackage/IndependentCountableSharpTests_uncompiled.lean",
+    "MasterPackage/IndependentLiteralTestMaster_uncompiled.lean"
+  ],
+  "static_inspection": {
+    "finite_local_core": "Current source inspected; no deterministic replacement was justified without a matching compiler diagnostic.",
+    "literal_test_chain": "The two new modules were inspected and retained behind their direct dependency chain; no speculative source mutation was made."
+  },
+  "evidence_boundary": {
+    "older_exact_request_result_is_current_head_result": false,
+    "submitted_is_queued_or_running": false,
+    "missing_observation": "UNKNOWN",
+    "prepared_code_is_verified": false,
+    "native_exit_zero_is_final_certification": false
+  }
+}
