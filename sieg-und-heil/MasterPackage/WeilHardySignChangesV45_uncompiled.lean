@@ -132,7 +132,7 @@ theorem rootValues_subset_actual (hS : ZeroKernelSummable)
   have hr := P.rootAt_mem hZ i hi'
   have hin := P.inside i hi'
   have hroot : |P.rootAt hZ i| ≤ (H : ℝ) := by
-    exact abs_le.mpr ⟨hr.1.1.trans (hin.1),hr.1.2.trans hin.2⟩
+    exact abs_le.mpr ⟨hin.1.trans hr.1.1,hr.1.2.trans hin.2⟩
   exact (mem_actualZeroWindow_iff hS H _).2
     ⟨hroot,hz _ hr.2⟩
 
@@ -212,7 +212,7 @@ theorem SIGN_CONTOUR_SATURATION_COMPLETE
     rcases Finset.mem_image.mp ht with ⟨i,hi,rfl⟩
     have hr := P.rootAt_mem D.continuous i (Finset.mem_range.mp hi)
     have hh := P.inside i (Finset.mem_range.mp hi)
-    exact abs_le.mpr ⟨hr.1.1.trans hh.1,hr.1.2.trans hh.2⟩
+    exact abs_le.mpr ⟨hh.1.trans hr.1.1,hr.1.2.trans hh.2⟩
   · exact C.upper
   · exact hUpper
   · exact hgap
