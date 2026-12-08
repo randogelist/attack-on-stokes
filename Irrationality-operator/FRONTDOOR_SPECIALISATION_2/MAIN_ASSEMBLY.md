@@ -1,6 +1,6 @@
 # Conditional top-level assembly — FRONTDOOR_SPECIALISATION_2
 
-Status: B-Tier prepared source, uncompiled. The final target is unchanged.
+Status: [COMPILABLE THEOREM](COMPILABLE_THEOREM.txt) — all seven B-Tier indexes complete; conditional Lean assembly present. Native discharge of AX02–AX06 and matching current-source work verification remain outstanding. The final target is unchanged.
 The root theorem takes five mathematical AX inputs. AX01 is a proved Mathlib bridge. The countable-exclusion
 step is a proved generic bridge, not a seventh research hypothesis.
 

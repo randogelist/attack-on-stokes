@@ -1,0 +1,93 @@
+FDSP2 — COMPILABLE THEOREM
+===========================
+
+Classification assigned by user: 2026-12-08
+Repository: randogelist/attack-on-stokes
+Branch: main
+Package: Irrationality-operator
+Inspected baseline: e7e5f540b025eb10b867dd41f401c99e8e2c0ad0
+Provider pin retained: 286f544daf68c3dbb0aba5f3493f105d92157d78
+Foundation: Lean 4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+
+READINESS CLASSIFICATION: COMPILABLE THEOREM
+B-TIER INDEXED PAPER DERIVATION: COMPLETE (7/7)
+CONDITIONAL FORMAL ASSEMBLY: PRESENT IN LEAN SOURCE
+UNCONDITIONAL NATIVE IMPLEMENTATION: PENDING
+CURRENT NATIVE WORK PASS: NOT ESTABLISHED BY THIS RECORD
+FINAL CERTIFICATION / DATABASE ADMISSION / THEOREM-BINARY: NOT ESTABLISHED
+
+Meaning of classification:
+The complete indexed paper route is available and the explicit
+conditional Lean capstone exists. No unresolved research conjecture
+has been identified in the indexed route. COMPILABLE THEOREM is a
+readiness designation for implementation and native work checking,
+not a claim that the unconditional target currently compiles.
+
+1. FROZEN TARGET
+
+NumberTheory.FrontdoorSpecialisation2.
+  FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE_TARGET K
+
+For every countable coefficient field K with an algebra map to ℂ,
+every b>=2 and 0<σ<1, the actual FRONTDOOR-deformed Dirichlet series
+are summable, and a co-countable set of admissible codes has indexed
+K-linear independence including the constant 1.
+
+The existing conditional capstone:
+  NumberTheory.FrontdoorSpecialisation2.
+    FRONTDOOR_SPECIALISATION_2_CONDITIONAL_CLOSURE
+  Main_uncompiled.lean
+  Explicit hypotheses: AX02, AX03, AX04, AX05, AX06 K.
+
+AX01 and AX07 have prepared proof bodies and are not additional
+research hypotheses. AX02--AX06 are still explicit inputs in the
+current capstone. Their B-Tier proofs must be implemented locally.
+
+2. INDEX REGISTER
+
+AX01 (8 entries): AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE/B_TIER_INDEX.md
+AX02 (12 entries): AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION/B-Tier.txt
+AX03 (14 entries): AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT/B-Tier.txt
+AX04 (11 entries): AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY/B-Tier.txt
+AX05 (13 entries): AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE/B-Tier.txt
+AX06 (14 entries): AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS/B-Tier.txt
+AX07 (12 entries): AX_COUNTABLE_RELATION_EXCLUSION/B-Tier.txt
+
+Total: 7/7 indexed; 84 input entries including overlaps.
+These are proof/source references, not 84 separately verified binaries.
+
+3. CONSTRUCTION ORDER
+
+AX02 -> concrete AX01 -> AX03 output;
+AX04 and AX05 are independent of the preceding research premises;
+AX03 output + AX04 + AX05 -> AX06;
+AX06 -> AX07;
+AX04.summable + AX07 -> FDSP2.
+
+Maintain each subpackage's SUB_PACKAGE_MAIN -> local main-endpoints
+-> local supplications import contract. Preserve public signatures.
+Reuse existing AX01/AX07 proofs and the native parent FRONTDOOR
+declarations. Discharge AX02--AX06 by theorem providers, without
+introducing new research axioms or weakening the target.
+
+Intended strict mathematical root (not yet a declaration):
+
+  theorem FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE_native
+      (K : Type*) [Field K] [Algebra K ℂ] [Countable K] :
+      FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE_TARGET K
+
+Registered library: FrontdoorSpecialisation2
+Existing conditional module: FRONTDOOR_SPECIALISATION_2.Main_uncompiled
+
+4. EVIDENCE AND EXECUTION BOUNDARY
+
+The user's designation is not an A-Tier promotion or compilation
+authorization. Conditional source assembly is distinct from a
+matching native work-pass receipt. A historical conditional receipt,
+if established, retains its exact source/worker/target scope and
+cannot certify the current relocated or future unconditional source.
+
+No compiler execution, worker assignment, CI dispatch, state polling,
+explicit hashing, kernel audit, provider-pin change, project-goal
+change, certification, database admission or binary publication is
+performed by this classification record.

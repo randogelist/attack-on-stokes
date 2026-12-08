@@ -4,7 +4,7 @@
 **Package:** Irrationality-operator  
 **Working branch:** main  
 **Target:** T4 — FRONTDOOR Dirichlet L-series linear independence  
-**Classification:** B-Tier research target; unproved and not Lean-verified
+**Classification:** [COMPILABLE THEOREM](COMPILABLE_THEOREM.txt) — B-Tier indexed paper derivation complete; conditional Lean assembly present; unconditional native construction pending
 
 This directory records an attainable linear-independence specialization of the certified FRONTDOOR parameter family. It deliberately targets linear independence of constructed Dirichlet L-series, not full algebraic independence of their values or functions. It does not modify, weaken, or reclassify the parent FRONTDOOR theorem.
 
@@ -130,7 +130,9 @@ Writing X_{b,σ} for the image of G_{b,σ} under the unique FRONTDOOR coding map
 
 This target concerns the constructed series. It does not assert linear independence of the original Dirichlet L-values, algebraic independence of the constructed series, or irrationality of any individual L(n,χ).
 
-## 4. Proposed proof spine
+## 4. Earlier proof-route sketch (historical)
+
+The current canonical route is the seven indexed AX derivations linked in [COMPILABLE_THEOREM.txt](COMPILABLE_THEOREM.txt). The earlier prime-distribution route below is superseded by the multiplicative-character route, which needs no prime-distribution theorem.
 
 ### 4.1 Dirichlet prime-support nondegeneracy
 
@@ -337,9 +339,9 @@ The capstone imports only the seven `SUB_PACKAGE_MAIN` entry points. Cross-AX de
 
 - This is the second FRONTDOOR specialization, distinct from FRONTDOOR_SPECIALISATION_1, which targets prime-local resolvent algebraic independence.
 - The present target is linear independence of constructed Dirichlet L-series over K_Dir. It is deliberately weaker than algebraic independence.
-- Dirichlet's theorem on primes in arithmetic progressions and character orthogonality are explicit mathematical inputs; their exact library availability and formal interfaces remain to be checked.
+- The canonical indexed route uses Dedekind independence of multiplicative functions and primitive coefficient separation; no prime-distribution theorem is required.
 - The parent FRONTDOOR theorem and its A-Tier evidence remain unchanged.
-- This folder remains a B-Tier research specialization. The Lean endpoint, seven AX folders, top-level conditional assembly, and Lake target are prepared but uncompiled; no worker assignment, CI request, compilation, or kernel audit has been performed.
+- The seven B-Tier indexes and conditional Lean assembly support the user-assigned COMPILABLE THEOREM readiness designation. AX02–AX06 still require theorem-backed native providers. No current-source native work pass or final certification is established by this designation.
 - Prepared source, native work pass, final certification, database admission, and published binary remain separate evidence stages.
 
 ## 8. Source anchors
