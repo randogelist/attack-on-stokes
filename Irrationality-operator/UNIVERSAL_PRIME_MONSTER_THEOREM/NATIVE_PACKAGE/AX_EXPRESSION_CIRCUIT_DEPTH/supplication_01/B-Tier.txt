@@ -1,5 +1,13 @@
 AX05.supplication_01: Generic donor
-Status: B_TIER_DERIVATION_PLAN
-MonsterTheorem.Circuit.degree_le is generic over Field K. Isolate or port it from attack-on-primes/MonsterTheorem.lean, which imports MonsterTheorem.Core. No direct cross-package import yet.
+Status: EXISTING_CORE_DONOR_IN_VERIFIED_ROOT
+Exact local declaration:
+  UniversalPrimeMonsterTheorem.Circuit.degree_le
+  {K : Type*} [Field K] (c : Circuit K) :
+    c.polynomial.natDegree ≤ 2 ^ c.mulDepth
+Source: ../../CORE/supplication_02/Circuits.lean
+Original donor: MonsterTheorem.Circuit.degree_le in attack-on-primes/MonsterTheorem.lean.
 References: E15 E16 E17 C05
-Open: exact Lean signatures, proof implementation and authorized native verification.
+The generic donor is already isolated in shared CORE; do not copy it into
+AX05, introduce a research axiom, or add a Mersenne-specific dependency.
+The existing transfer uses this donor directly. No source modification to CORE.
+Historical unconditional root work pass: 2a216a7d3421774919e03413363a73861efc2610.

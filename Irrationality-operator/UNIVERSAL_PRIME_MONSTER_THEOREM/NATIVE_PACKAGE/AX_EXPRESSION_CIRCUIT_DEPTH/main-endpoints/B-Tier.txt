@@ -1,7 +1,18 @@
 AX05 — Multiplication depth
-Status: B_TIER_PLANNED
-Requires: CORE, AX04
-Proposed public exports: UNIVERSAL_PRIME_EXPRESSION_DEPTH
+Status: EXISTING_TRANSFER_IN_VERIFIED_ROOT; STANDALONE_NATIVE_ENDPOINT_PREPARED
+Requires: CORE, AX04, with AX01/AX02/AX03 supplying AX04 in the native route.
+Existing export (preserved): UNIVERSAL_PRIME_EXPRESSION_DEPTH
+  (q : ℕ) [Fact q.Prime] (hpoly : PolynomialBound q) : ExpressionBound q
+New opt-in exports (uncompiled): UNIVERSAL_PRIME_EXPRESSION_DEPTH_native
+  and ax05_native
+  (q : ℕ) [Fact q.Prime] : ExpressionBound q
+ExpressionBound q =
+  ∀ c : Circuit (ZMod q), 2 ≤ imageCard q c.polynomial →
+    q - 1 ≤ (imageCard q c.polynomial - 1) * 2 ^ c.mulDepth
 References: E15 E16 E17 C05 (package-root endpoints/B-Tier.txt)
-S1 Generic donor: MonsterTheorem.Circuit.degree_le is generic over Field K. Isolate or port it from attack-on-primes/MonsterTheorem.lean, which imports MonsterTheorem.Core. No direct cross-package import yet.
-S2 Transfer: Apply AX04 to c.polynomial and natDegree <=2^c.mulDepth. Nat monotonicity gives q-1 <= (imageCard-1)*2^mulDepth.
+S1 Generic donor: CORE.supplication_02.Circuits, Circuit.degree_le.
+S2 Existing transfer: supplication_02/Proof.lean.
+S2 Native endpoint candidate: supplication_02/NativeTransfer.lean, consuming ax04_native from its native facade.
+Facades: Endpoint.lean (unchanged); NativeEndpoint.lean (opt-in).
+Historical root work pass: 2a216a7d3421774919e03413363a73861efc2610.
+No independent AX05 native work pass or final certification is claimed.

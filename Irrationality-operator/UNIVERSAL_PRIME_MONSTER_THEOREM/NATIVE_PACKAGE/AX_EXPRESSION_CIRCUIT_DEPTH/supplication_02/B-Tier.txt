@@ -1,5 +1,13 @@
 AX05.supplication_02: Transfer
-Status: B_TIER_DERIVATION_PLAN
-Apply AX04 to c.polynomial and natDegree <=2^c.mulDepth. Nat monotonicity gives q-1 <= (imageCard-1)*2^mulDepth.
+Status: EXISTING_TRANSFER_IN_VERIFIED_ROOT; NATIVE_ASSEMBLY_PREPARED
+Existing Proof.lean preserves the original exact conditional transfer.
+Apply AX04 to c.polynomial and natDegree <=2^c.mulDepth.
+Nat monotonicity gives q-1 <= (imageCard-1)*2^mulDepth.
+
+NativeTransfer.lean consumes the newly exposed canonical ax04_native
+supplier through AX04.NATIVE_SUB_PACKAGE_MAIN, then invokes the existing
+UNIVERSAL_PRIME_EXPRESSION_DEPTH. It adds no mathematical hypothesis beyond
+Fact q.Prime, and does not duplicate upstream AX01–AX04 assembly.
+No import of Target_Theorem, MonsterPackage, AX06, or AX07.
+No new independent work pass; pending authorized native compilation.
 References: E15 E16 E17 C05
-Open: exact Lean signatures, proof implementation and authorized native verification.
