@@ -1,4 +1,4 @@
-import MasterPackage.Challengers
+import MasterPackage.AffinePrimitiveLocalArithmeticV34_uncompiled
 
 set_option autoImplicit false
 noncomputable section
@@ -6,6 +6,9 @@ noncomputable section
 namespace MasterPackage.FiniteLocalObstruction
 
 open ChallengerDefinitions
+open AffinePrimitiveLocalArithmeticV34
+
+attribute [local instance] Classical.propDecidable
 
 /-!
 SOURCE ONLY — UNCOMPILED.
@@ -13,6 +16,11 @@ For a finite affine system, global admissibility is equivalent to primitive
 coefficients and testing primes at most the number of forms. The large-prime
 argument is a finite injection: each primitive affine form kills at most one
 residue. This is independent of singular-series convergence and RH.
+
+The primitive-coefficient implication is now delegated to the already
+native-work-checked Stage 1A theorem. The remaining source isolates primitive
+root uniqueness, finite root-count control, and the finite obstruction
+criterion itself.
 -/
 
 def PrimitiveForms (S : FiniteAffineSystem) : Prop :=
@@ -26,17 +34,12 @@ def FiniteEligibleCheck (S : FiniteAffineSystem) : Prop :=
   S.Nonempty ∧ S.PositiveSlopes ∧ PrimitiveForms S ∧
     SmallPrimeAdmissibility S
 
+/-- The passed Stage 1A coefficient theorem supplies the primitive-form field. -/
 theorem primitiveForms_of_admissible
     (S : FiniteAffineSystem) (h : S.Admissible) :
     PrimitiveForms S := by
   intro L hL
-  by_contra hn
-  obtain ⟨p, hp, ha, hb⟩ := Nat.Prime.not_coprime_iff_dvd.mp hn
-  obtain ⟨r, _, hr⟩ := h p hp
-  have hd : p ∣ L.eval r := by
-    unfold AffineForm.eval
-    exact dvd_add (dvd_mul_of_dvd_left ha r) hb
-  exact hr L hL (Nat.dvd_iff_mod_eq_zero.mp hd)
+  exact affine_coefficients_coprime S h L hL
 
 /-- No primitive affine form can have two distinct roots mod a prime. -/
 theorem root_unique_of_primitive
@@ -99,6 +102,7 @@ theorem localRootCount_le_card_of_primitive
       (Finset.mem_range.mp (Finset.mem_filter.mp hr).1)
       (Finset.mem_range.mp (Finset.mem_filter.mp hs).1) hr'.2 hs'.2
 
+/-- Primitive forms cannot cover every residue once p exceeds their number. -/
 theorem avoiding_residue_of_card_lt_prime
     (S : FiniteAffineSystem) (h : PrimitiveForms S)
     (p : ℕ) (hp : p.Prime) (hlarge : S.forms.card < p) :
@@ -136,11 +140,13 @@ theorem ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_PRIMES
     · exact hsmall p hp h
     · exact avoiding_residue_of_card_lt_prime S hprim p hp (lt_of_not_ge h)
 
+/-- Eligibility is equivalent to its completely finite local certificate. -/
 theorem ELIGIBLE_IFF_FINITE_LOCAL_CHECK (S : FiniteAffineSystem) :
     S.Eligible ↔ FiniteEligibleCheck S := by
   constructor
   · rintro ⟨hn, hs, ha⟩
-    obtain ⟨hp, hl⟩ := (ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_PRIMES S).mp ha
+    obtain ⟨hp, hl⟩ :=
+      (ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_PRIMES S).mp ha
     exact ⟨hn, hs, hp, hl⟩
   · rintro ⟨hn, hs, hp, hl⟩
     exact ⟨hn, hs,
