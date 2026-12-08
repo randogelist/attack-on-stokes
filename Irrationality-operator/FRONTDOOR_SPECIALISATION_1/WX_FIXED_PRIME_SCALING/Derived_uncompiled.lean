@@ -109,8 +109,6 @@ theorem fixedPrimeDimension_tendsto
     apply Filter.tendsto_atTop_mono
       (f := fun n : ℕ => (7 * W2.kappa p) * (n : ℝ))
     · intro n
-      have hsucc : (n : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by
-        exact_mod_cast Nat.le_succ n
       have hscale :
           (7 * W2.kappa p) * (n : ℝ) ≤
             W2.kappa p * ((7 * (n + 1) : ℕ) : ℝ) := by
