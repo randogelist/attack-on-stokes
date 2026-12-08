@@ -48,3 +48,7 @@ nine residual input arguments and the full source chain. The earlier
 four-provider receiver is preserved as KINGS_THEOREM_of_providers; the public
 KINGS_THEOREM now assembles the seven KX nodes. No compilation or closure
 evidence is claimed. The optional survivor geometry receiver is separate.
+
+## Reduced conditional candidate
+
+The original capstone is preserved. See [Reduced_Target_Theorem.lean](Reduced_Target_Theorem.lean) and [CONDITIONAL_SPINE.md](CONDITIONAL_SPINE.md) for a four-input source-level reduction. No native work pass is claimed.

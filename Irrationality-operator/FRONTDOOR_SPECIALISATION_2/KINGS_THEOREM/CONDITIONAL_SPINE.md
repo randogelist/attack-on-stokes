@@ -43,3 +43,29 @@ Exact native work target (only after separate worker assignment):
 
 PREPARED_CONDITIONAL_SOURCE is not KINGS_THEOREM_CONDITIONAL_FORMAL_CLOSURE.
 The latter requires a matching native work pass of this exact endpoint.
+
+## Reduced conditional source route
+
+A separate `Reduced_Target_Theorem.lean` preserves the frozen target and the
+original nine-input conditional receiver. Five inputs now have source-level
+provider candidates: MaximalDigitGrowth, RelativeBandExtraction,
+DirichletIndexCardinality, IndependentFamilyLowerBound K, and
+GeneratedFieldUpperBound K (the last in the actual countable-K scope).
+These are candidate proof bodies, not native work passes.
+
+* KX01 reuses AX05's geometric denominator comparison at σ = 1/4, where
+  the exponent is exactly one, independent of the full maximal digit family.
+* KX02 reuses the quantitative AX03 remainder and obtains a factor-three band.
+* KX06 lifts the L-family into the generated intermediate field, uses the
+  modulus-one primitive character to identify the index cardinality,
+  and bounds the generated field using countability.
+
+The reduced receiver consumes four explicit inputs: the parent FRONTDOOR
+statement, LinearDominanceFromBounds, TaylorSmallFromGrowth, and
+DerivativeDescent. An optional direct parent-source receiver imports
+`NumberTheory.Frontdoor.frontdoor_native` and consumes only the latter three.
+The source is uncompiled. Do not treat any candidate as discharged in the
+evidence register.
+
+Exact reduced work target:
+`+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Reduced_Target_Theorem:leanArts`

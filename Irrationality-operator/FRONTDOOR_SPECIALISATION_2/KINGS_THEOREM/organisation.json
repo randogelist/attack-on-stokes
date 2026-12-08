@@ -26,8 +26,12 @@
           "KX_FULL_PARAMETER_ADMISSION/supplication_01/FullCodeAdmission_uncompiled.lean",
           "KX_FULL_PARAMETER_ADMISSION/supplication_02/FullSummability_uncompiled.lean",
           "KX_FULL_PARAMETER_ADMISSION/supplication_03/DigitBounds_uncompiled.lean",
-          "KX_FULL_PARAMETER_ADMISSION/supplication_04/DigitGrowth_uncompiled.lean"
-        ]
+          "KX_FULL_PARAMETER_ADMISSION/supplication_04/DigitGrowth_uncompiled.lean",
+          "KX_FULL_PARAMETER_ADMISSION/supplication_05/DigitGrowthProvider_uncompiled.lean"
+        ],
+        "native_provider_candidate": "KX_FULL_PARAMETER_ADMISSION/main-endpoints/NativeProvider_uncompiled.lean",
+        "candidate_residual_inputs": [],
+        "candidate_status": "PREPARED_UNCOMPILED"
       },
       {
         "id": "KX02",
@@ -47,8 +51,12 @@
         ],
         "supplications": [
           "KX_RELATIVE_DIRICHLET_ASYMPTOTIC/supplication_01/SharedAX03_uncompiled.lean",
-          "KX_RELATIVE_DIRICHLET_ASYMPTOTIC/supplication_02/RelativeBand_uncompiled.lean"
-        ]
+          "KX_RELATIVE_DIRICHLET_ASYMPTOTIC/supplication_02/RelativeBand_uncompiled.lean",
+          "KX_RELATIVE_DIRICHLET_ASYMPTOTIC/supplication_03/RelativeBandProvider_uncompiled.lean"
+        ],
+        "native_provider_candidate": "KX_RELATIVE_DIRICHLET_ASYMPTOTIC/main-endpoints/NativeProvider_uncompiled.lean",
+        "candidate_residual_inputs": [],
+        "candidate_status": "PREPARED_UNCOMPILED"
       },
       {
         "id": "KX03",
@@ -128,8 +136,14 @@
         ],
         "supplications": [
           "KX_TRANSCENDENCE_DEGREE/supplication_01/TrdegLower_uncompiled.lean",
-          "KX_TRANSCENDENCE_DEGREE/supplication_02/TrdegUpper_uncompiled.lean"
-        ]
+          "KX_TRANSCENDENCE_DEGREE/supplication_02/TrdegUpper_uncompiled.lean",
+          "KX_TRANSCENDENCE_DEGREE/supplication_03/IndexCardinalityProvider_uncompiled.lean",
+          "KX_TRANSCENDENCE_DEGREE/supplication_04/TrdegLowerProvider_uncompiled.lean",
+          "KX_TRANSCENDENCE_DEGREE/supplication_05/TrdegUpperProvider_uncompiled.lean"
+        ],
+        "native_provider_candidate": "KX_TRANSCENDENCE_DEGREE/main-endpoints/NativeProvider_uncompiled.lean",
+        "candidate_residual_inputs": [],
+        "candidate_status": "PREPARED_UNCOMPILED"
       },
       {
         "id": "KX07",
@@ -174,5 +188,24 @@
   "conditional_spine": "CONDITIONAL_SPINE.md",
   "target_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Target_Theorem",
   "frozen_target_unchanged": true,
-  "conditional_work_pass": false
+  "conditional_work_pass": false,
+  "reduced_conditional": {
+    "target": "Reduced_Target_Theorem.lean",
+    "declaration": "KINGS_THEOREM_reduced",
+    "status": "PREPARED_UNCOMPILED",
+    "inputs": [
+      "FRONTDOOR Statement provider",
+      "LinearDominanceFromBounds",
+      "TaylorSmallFromGrowth",
+      "DerivativeDescent"
+    ],
+    "candidate_discharges": [
+      "MaximalDigitGrowth",
+      "RelativeBandExtraction",
+      "DirichletIndexCardinality",
+      "IndependentFamilyLowerBound K",
+      "GeneratedFieldUpperBound K (countable K)"
+    ],
+    "optional_parent_source": "NATIVE_PACKAGE/ParentSourceReceiver_uncompiled.lean"
+  }
 }
