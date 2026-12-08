@@ -23,7 +23,9 @@ reconstruction assumption is used. -/
 theorem rpow_damping_diff (x b c : ℝ) (hx : 1≤x) (hbc : b≤c) :
     |x^(-b)-x^(-c)| ≤ (c-b)*Real.log x*Real.exp (-b*Real.log x) := by
   have hx0 : 0<x := zero_lt_one.trans_le hx
-  rw [Real.rpow_def_of_pos hx0,Real.rpow_def_of_pos hx0]
+  rw [Real.rpow_def_of_pos hx0 (-b),Real.rpow_def_of_pos hx0 (-c)]
+  rw [show Real.log x * (-b) = -b * Real.log x by ring,
+    show Real.log x * (-c) = -c * Real.log x by ring]
   exact HORIZONTAL_DAMPING_DIFFERENCE (Real.log x) b c (Real.log_nonneg hx) hbc
 
 theorem inv_sqrt_step_le (n : ℕ) :
