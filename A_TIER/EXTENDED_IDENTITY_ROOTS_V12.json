@@ -1,0 +1,361 @@
+{
+  "schema": "attack-on-stokes-extended-identity-roots-v12",
+  "version": "12.0.0",
+  "branch": "main",
+  "classification": "STATIC_SOURCE_INDEX_DELTA",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "evidence": {
+    "source_index_only": true,
+    "assistant_local_lean_run": false,
+    "kernel_audit_run": false,
+    "worker_assigned_by_this_index": false,
+    "compile_request_created_by_this_index": false,
+    "full_qfa_native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "theorem_binary_publication": false
+  },
+  "historical_receipt": {
+    "source": "PriorityBase/CanonicalIdentities/XRegular/qfa-worker-receipt.json",
+    "source_revision": "37fdf3fe60a8f55f75f226c61307581a4bdb5058",
+    "compiler": "Lean 4.33.0 x86_64-unknown-linux-gnu",
+    "runner": "WSL Leaner",
+    "target": "lake --no-cache build +XRegular.QNSED:leanArts",
+    "scope": [
+      "AttackOnStokes.QFAEquivalence3.QFA_finite_horizon",
+      "AttackOnStokes.QFAEquivalence3.exists_nonzero_qfa_finite_horizon",
+      "AttackOnStokes.QFAEquivalence3.exists_ne_zero_physicalH1Sigma",
+      "AttackOnStokes.QFAEquivalence3.qfa_h1_local",
+      "AttackOnStokes.QFAEquivalence3.qfa_energy_approximation",
+      "AttackOnStokes.QFAEquivalence3.qfa_from_qfb_datum",
+      "AttackOnStokes.QFAEquivalence3.small_data_mild_on_horizon"
+    ],
+    "reported_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "limitation": "The receipt is bound to the exact source revision and named declarations. It does not certify current main, all QNSED imports, provider structures, or the full physical QFA target."
+  },
+  "status_classes": {
+    "EXACT_QFA_NORMAL_FORM": "Exact equivalence or failure decomposition exposing the true all-data QFA obligations.",
+    "UNCONDITIONAL_LOCAL_OR_FINITE_HORIZON": "Unconditional exact local, approximation, or finite-horizon theorem for the stated data class.",
+    "CONDITIONAL_DOMAIN_EQUIVALENCE": "Exact equivalence relative to explicit periodic/whole-space obstruction or recovery transfers.",
+    "EXACT_PERIODIC_WITNESS": "Exact QFB witness, scaling, box-projection, or trace statement.",
+    "COMPACTNESS_OR_LIMIT_RECEIVER": "Compactness or limit theorem whose identification and nonlinear recovery obligations remain explicit.",
+    "FULL_QFA_RECEIVER": "Theorem deriving the full physical QFA target from named existence, comparison, or recovery packages.",
+    "FULL_QFA_TARGET": "The all-data whole-space QFA conclusion, not unconditionally inhabited by the indexed source."
+  },
+  "roots": [
+    {
+      "id": "ID-QFA-NONZERO-TAIL-NORMAL-FORM",
+      "declaration": "AttackOnStokes.QFAEquivalence3.qfaAt_iff_nonzero_tails",
+      "kind": "theorem",
+      "class": "EXACT_QFA_NORMAL_FORM",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAEquivalence3.lean",
+      "statement": "At fixed positive viscosity, all-data physical QFA is equivalent to weak existence plus smooth tail, original-gradient energy equality, and exact-trace future uniqueness for every nonzero-data Leray-Hopf path after every strict cutoff start.",
+      "inputs": ["positive viscosity"],
+      "limitation": "The equivalence does not construct the nonzero tails."
+    },
+    {
+      "id": "ID-QFA-ALL-VISCOSITY-NORMAL-FORM",
+      "declaration": "AttackOnStokes.QFAEquivalence3.physicalQFA_iff_nonzero_tails",
+      "kind": "theorem",
+      "class": "EXACT_QFA_NORMAL_FORM",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAEquivalence3.lean",
+      "statement": "The full physical QFA statement is equivalent to the nonzero-tail package at every positive viscosity, with the zero datum supplied by its independent theorem.",
+      "inputs": [],
+      "limitation": "No all-viscosity tail provider is constructed."
+    },
+    {
+      "id": "ID-QFA-PERIODIC-BUDGET-NORMAL-FORM",
+      "declaration": "AttackOnStokes.XRegular.nseB_iff_all_qfb_budgets_finite",
+      "kind": "theorem",
+      "class": "EXACT_QFA_NORMAL_FORM",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFBEquivalence3.lean",
+      "statement": "Periodic smooth-data solvability at fixed viscosity is equivalent to finiteness of every smooth datum's supremal native QFB action budget.",
+      "inputs": ["positive viscosity"],
+      "limitation": "The theorem does not prove universal budget finiteness."
+    },
+    {
+      "id": "ID-QFA-PERIODIC-OBSTRUCTION-BUDGET",
+      "declaration": "AttackOnStokes.XRegular.periodic_obstruction_iff_qfb_budget_top",
+      "kind": "theorem",
+      "class": "EXACT_QFA_NORMAL_FORM",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFBEquivalence3.lean",
+      "statement": "A periodic smooth-data obstruction exists exactly when some smooth datum has infinite native QFB budget.",
+      "inputs": ["positive viscosity"],
+      "limitation": "No obstructing datum is constructed."
+    },
+    {
+      "id": "ID-QFA-AB-QFB-TRANSFER",
+      "declaration": "AttackOnStokes.XRegular.nseAB_iff_qfb_obstruction_transfer",
+      "kind": "theorem",
+      "class": "CONDITIONAL_DOMAIN_EQUIVALENCE",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFBEquivalence3.lean",
+      "statement": "The three-dimensional whole-space/periodic smooth-data equivalence holds exactly when whole-space obstruction and periodic infinite-QFB-budget obstruction transfer in both directions.",
+      "inputs": ["positive viscosity"],
+      "limitation": "Neither directed transfer is constructed by the equivalence."
+    },
+    {
+      "id": "ID-QFA-AB-TRANSFER-WITH-TAILS",
+      "declaration": "AttackOnStokes.XRegular.nseAB_iff_transfer_before_qfb_cutoff",
+      "kind": "theorem",
+      "class": "CONDITIONAL_DOMAIN_EQUIVALENCE",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFBEquivalence3.lean",
+      "statement": "The same domain equivalence is characterized by transfer to a periodic maximal front ending at or before its datum's QFB cutoff while every periodic weak path retains the complete PO07 tail conclusion.",
+      "inputs": ["positive viscosity"],
+      "limitation": "The physical cross-domain transfer remains open."
+    },
+    {
+      "id": "ID-QFA-SHARP-H1-RESTART",
+      "declaration": "AttackOnStokes.QFAEquivalence3.restart_before_physical_cutoff",
+      "kind": "theorem",
+      "class": "UNCONDITIONAL_LOCAL_OR_FINITE_HORIZON",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAEquivalence3.lean",
+      "statement": "Every supplied nonzero-data whole-space Leray-Hopf path has a calibrated H1 restart strictly before its sharp physical QFA cutoff.",
+      "inputs": ["positive viscosity", "nonzero datum", "Leray-Hopf path"],
+      "limitation": "The theorem does not supply an all-positive-time tail from the restart."
+    },
+    {
+      "id": "ID-QFA-FAILURE-DECOMPOSITION",
+      "declaration": "AttackOnStokes.QFAEquivalence3.fails_iff_missing_path_or_bad_restart",
+      "kind": "theorem",
+      "class": "EXACT_QFA_NORMAL_FORM",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAEquivalence3.lean",
+      "statement": "Failure of the nonzero datum conclusion is exactly absence of a weak path or failure of smoothness, energy equality, or unique future after a strict tail start following a calibrated H1 restart.",
+      "inputs": ["positive viscosity", "nonzero datum"],
+      "limitation": "The theorem classifies failure without excluding either branch."
+    },
+    {
+      "id": "ID-QFA-CLOCK-COMPARISON",
+      "declaration": "AttackOnStokes.QFAEquivalence3.periodic_cutoff_covers_qfa_iff",
+      "kind": "theorem",
+      "class": "EXACT_QFA_NORMAL_FORM",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAEquivalence3.lean",
+      "statement": "Periodic QFB tail times cover every strict whole-space QFA start under a positive clock conversion exactly when the displayed fourth-power energy inequality holds.",
+      "inputs": ["positive viscosity", "positive clock conversion"],
+      "limitation": "The inequality does not construct approximating paths or limit identification."
+    },
+    {
+      "id": "ID-QFA-EQUAL-NORM-CUTOFF-GAP",
+      "declaration": "AttackOnStokes.QFAEquivalence3.qfa_cutoff_lt_periodic_of_equal_norm",
+      "kind": "theorem",
+      "class": "EXACT_QFA_NORMAL_FORM",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAEquivalence3.lean",
+      "statement": "At equal nonzero L2 norms and fixed positive viscosity, the sharp whole-space QFA cutoff is strictly earlier than the periodic QFB cutoff.",
+      "inputs": ["positive viscosity", "equal nonzero norms"],
+      "limitation": "The favorable clock gap does not provide whole-space recovery."
+    },
+    {
+      "id": "ID-QFA-H1-LOCAL",
+      "declaration": "AttackOnStokes.QFAEquivalence3.qfa_h1_local",
+      "kind": "theorem",
+      "class": "UNCONDITIONAL_LOCAL_OR_FINITE_HORIZON",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAH1Window.lean",
+      "statement": "Every solenoidal whole-space H1 datum at positive viscosity has an exact-data positive mild window with uniqueness inside its fixed-point ball.",
+      "inputs": ["positive viscosity", "physical H1 sigma datum"],
+      "limitation": "The duration can depend on the datum."
+    },
+    {
+      "id": "ID-QFA-FINITE-HORIZON",
+      "declaration": "AttackOnStokes.QFAEquivalence3.QFA_finite_horizon",
+      "kind": "theorem",
+      "class": "UNCONDITIONAL_LOCAL_OR_FINITE_HORIZON",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAFiniteHorizon.lean",
+      "statement": "For every positive horizon and viscosity, one positive H1 radius and path ball give exact mild evolution for every datum in the ball on an interval extending more than that horizon beyond its own sharp cutoff.",
+      "inputs": ["positive viscosity", "positive finite horizon"],
+      "limitation": "The admissible radius may shrink with the horizon."
+    },
+    {
+      "id": "ID-QFA-NONZERO-FINITE-HORIZON",
+      "declaration": "AttackOnStokes.QFAEquivalence3.exists_nonzero_qfa_finite_horizon",
+      "kind": "theorem",
+      "class": "UNCONDITIONAL_LOCAL_OR_FINITE_HORIZON",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAFiniteHorizon.lean",
+      "statement": "For every positive horizon and viscosity there is a nonzero H1 datum with a mild evolution lasting more than that horizon beyond its sharp cutoff.",
+      "inputs": ["positive viscosity", "positive finite horizon"],
+      "limitation": "The datum may depend on the requested horizon."
+    },
+    {
+      "id": "ID-QFA-HEAT-TRACE",
+      "declaration": "AttackOnStokes.QFAEquivalence3.qfa_energy_heat_trace",
+      "kind": "theorem",
+      "class": "UNCONDITIONAL_LOCAL_OR_FINITE_HORIZON",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAEnergyApproximation.lean",
+      "statement": "Projected whole-space heat regularizations of every solenoidal energy datum converge strongly in full-volume L2 to the original datum as heat time tends to zero from above.",
+      "inputs": ["positive viscosity", "energy datum"],
+      "limitation": "This is linear trace convergence."
+    },
+    {
+      "id": "ID-QFA-NONLINEAR-ENERGY-APPROXIMATION",
+      "declaration": "AttackOnStokes.QFAEquivalence3.qfa_energy_approximation",
+      "kind": "theorem",
+      "class": "UNCONDITIONAL_LOCAL_OR_FINITE_HORIZON",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAEnergyApproximation.lean",
+      "statement": "At sufficiently small heat times, actual nonlinear H1 mild paths from the regularized data remain within any prescribed full-volume L2 tolerance of the original energy datum on a positive interval.",
+      "inputs": ["positive viscosity", "energy datum", "positive tolerance"],
+      "limitation": "The positive intervals may shrink with regularization."
+    },
+    {
+      "id": "ID-QFA-DATUM-ONLY-QFB-TRANSFER",
+      "declaration": "AttackOnStokes.QFAEquivalence3.qfa_from_qfb_datum",
+      "kind": "theorem",
+      "class": "EXACT_PERIODIC_WITNESS",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAFromQFB.lean",
+      "statement": "Every admissible periodic datum has one QFB weak path valid for all strict tail times, and every admissible path from the same datum yields localized whole-space mild windows around every later smooth slice and physical ball.",
+      "inputs": ["positive viscosity", "periodic energy-sigma-zero datum"],
+      "limitation": "The localized window and duration may depend on the slice and ball."
+    },
+    {
+      "id": "ID-QFA-MOD-JUNCTION",
+      "declaration": "AttackOnStokes.QFAEquivalence3.QFA_mod",
+      "kind": "theorem",
+      "class": "COMPACTNESS_OR_LIMIT_RECEIVER",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAMod.lean",
+      "statement": "A smooth periodic QFB slice gives localized whole-space mild windows sharing strong initial trace with every supplied weak path; zero data close directly and nonzero data have calibrated native H1 restarts before their cutoff.",
+      "inputs": ["positive viscosity", "periodic QFB path", "strict periodic tail start"],
+      "limitation": "Agreement beyond the initial trace requires the finite-window weak-strong comparison."
+    },
+    {
+      "id": "ID-QFA-RESCALE-CLASSICAL-TAIL",
+      "declaration": "AttackOnStokes.QFAEquivalence3.BoxWitness.rescale_classicalTail",
+      "kind": "theorem",
+      "class": "EXACT_PERIODIC_WITNESS",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QNSEDWitness.lean",
+      "statement": "Parabolic scaling of a periodic QFB classical tail gives a pointwise whole-space classical tail at the original viscosity with the physical pressure gauge.",
+      "inputs": ["positive inverse box side", "positive tail start", "periodic classical tail"],
+      "limitation": "The rescaled velocity remains tied to one periodic cell."
+    },
+    {
+      "id": "ID-QFA-LINKED-WITNESS",
+      "declaration": "AttackOnStokes.QFAEquivalence3.BoxWitness.exists_linked_witness",
+      "kind": "theorem",
+      "class": "EXACT_PERIODIC_WITNESS",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QNSEDWitness.lean",
+      "statement": "Every admissible periodic box datum has one actual QFB weak path whose rescaled smooth representative, energy equality, and unique future are linked at every admissible physical tail time.",
+      "inputs": ["positive viscosity", "positive inverse box side", "periodic admissible datum"],
+      "limitation": "The theorem is boxwise and does not identify a whole-space limit."
+    },
+    {
+      "id": "ID-QFA-BOX-DATUM-ADMISSIBLE",
+      "declaration": "AttackOnStokes.QFAEquivalence3.BoxWitness.boxDatum_admissible",
+      "kind": "theorem",
+      "class": "EXACT_PERIODIC_WITNESS",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QNSEDWitness.lean",
+      "statement": "The projected rescaled physical box datum satisfies the exact periodic pressure-gradient annihilation and mean-zero admission conditions.",
+      "inputs": ["positive inverse box side", "whole-space energy datum", "box corner"],
+      "limitation": "Admissibility is cellwise and not a strong convergence statement."
+    },
+    {
+      "id": "ID-QFA-BOX-PROBE-IDENTITY",
+      "declaration": "AttackOnStokes.QFAEquivalence3.BoxWitness.boxDatum_inner",
+      "kind": "theorem",
+      "class": "EXACT_PERIODIC_WITNESS",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QNSEDWitness.lean",
+      "statement": "Every admissible periodic velocity probe pairs with the projected box datum exactly as with the rescaled original whole-space datum on that cell.",
+      "inputs": ["positive inverse box side", "admissible periodic probe"],
+      "limitation": "The probe identity alone does not provide full-volume strong convergence."
+    },
+    {
+      "id": "ID-QFA-WITNESS-FROM-DATUM",
+      "declaration": "AttackOnStokes.QFAEquivalence3.BoxWitness.exists_witness_from_datum",
+      "kind": "theorem",
+      "class": "EXACT_PERIODIC_WITNESS",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QNSEDWitness.lean",
+      "statement": "Every whole-space energy datum and chosen physical box supply one QFB path that works for all physical times beyond the converted QFA cutoff.",
+      "inputs": ["positive viscosity", "positive inverse box side", "energy datum", "box corner"],
+      "limitation": "One witness per box is not yet a common whole-space solution."
+    },
+    {
+      "id": "ID-QFA-WEAK-SUBSEQUENCE",
+      "declaration": "AttackOnStokes.QFAEquivalence3.BoxWitness.weak_subsequence_at_times",
+      "kind": "theorem",
+      "class": "COMPACTNESS_OR_LIMIT_RECEIVER",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QNSEDCompactness.lean",
+      "statement": "For any countable list of nonnegative observation times, one common subsequence of full-volume zero-extended cell slices converges weakly at every listed time and each limit retains the initial norm bound.",
+      "inputs": ["positive viscosity", "box paths", "countable nonnegative times"],
+      "limitation": "Weak convergence alone does not pass the nonlinear term or identify the prescribed whole-space path."
+    },
+    {
+      "id": "ID-QFA-LINKED-WEAK-LIMIT",
+      "declaration": "AttackOnStokes.QFAEquivalence3.BoxWitness.exists_linked_weak_limit",
+      "kind": "theorem",
+      "class": "COMPACTNESS_OR_LIMIT_RECEIVER",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QNSEDCompactness.lean",
+      "statement": "Choosing the cell paths from QFB yields linked periodic tails and one common weakly convergent subsequence at all prescribed countable times.",
+      "inputs": ["positive viscosity", "energy datum", "chosen boxes and times"],
+      "limitation": "Nonlinear, gradient, energy, and uniqueness recovery remain separate."
+    },
+    {
+      "id": "ID-QFA-ELAPSED-TAIL-TRANSLATION",
+      "declaration": "AttackOnStokes.QFAEquivalence3.tails_of_elapsed_time",
+      "kind": "theorem",
+      "class": "EXACT_QFA_NORMAL_FORM",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QNSEDRestartClosure.lean",
+      "statement": "Smoothness, original-gradient energy equality, and unique future for a shifted path translate exactly back to the original physical trajectory.",
+      "inputs": ["nonnegative restart time", "later tail start", "three shifted tail conclusions"],
+      "limitation": "The theorem transports supplied conclusions."
+    },
+    {
+      "id": "ID-QFA-SUBCRITICAL-H1-CLOSURE",
+      "declaration": "AttackOnStokes.QFAEquivalence3.physicalQFA_of_subcriticalH1_tails",
+      "kind": "theorem",
+      "class": "FULL_QFA_RECEIVER",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QNSEDRestartClosure.lean",
+      "statement": "Whole-space weak existence for every nonzero energy datum plus all-positive-time tails for every calibrated subcritical H1 datum imply the full physical QFA statement.",
+      "inputs": ["nonzero-data weak existence at every positive viscosity", "SubcriticalH1Tails at every positive viscosity"],
+      "limitation": "The subcritical all-positive-time tail provider is not constructed by the receiver."
+    },
+    {
+      "id": "ID-QFA-H1-COMPARISON-CLOSURE",
+      "declaration": "AttackOnStokes.QFAEquivalence3.uniqueFuture_after_cutoff_of_h1_window_comparison",
+      "kind": "theorem",
+      "class": "FULL_QFA_RECEIVER",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFACalibratedContinuation.lean",
+      "statement": "Finite weak-strong comparison for every native H1 mild window implies future uniqueness after every strict physical cutoff for every supplied original Leray-Hopf path.",
+      "inputs": ["positive viscosity", "H1WindowWeakComparison", "original Leray-Hopf path"],
+      "limitation": "H1WindowWeakComparison remains the load-bearing finite-window theorem."
+    },
+    {
+      "id": "ID-QFA-TAIL-LIMITS",
+      "declaration": "AttackOnStokes.QFAEquivalence3.TailLimits.smooth_and_energy",
+      "kind": "theorem",
+      "class": "COMPACTNESS_OR_LIMIT_RECEIVER",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QNSED.lean",
+      "statement": "A TailLimits package recovers a smooth whole-space tail representing the prescribed original path and the exact original-gradient tail energy equality.",
+      "inputs": ["TailLimits structure with differential, energy-drop, and dissipation limits"],
+      "limitation": "The theorem does not construct the limits."
+    },
+    {
+      "id": "ID-QFA-MIXED-PERIODIC-NATIVE-CLOSURE",
+      "declaration": "AttackOnStokes.QFAEquivalence3.physicalQFA_of_periodic_or_native_tails",
+      "kind": "theorem",
+      "class": "FULL_QFA_RECEIVER",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QNSED.lean",
+      "statement": "Full physical QFA follows when every nonzero original path and strict tail start has either matched periodic recovery for every competing future or native continuation from its calibrated H1 restart.",
+      "inputs": ["nonzero-data weak existence", "pathwise periodic-or-native tail cover"],
+      "limitation": "The cover alternatives are explicit analytical providers."
+    },
+    {
+      "id": "ID-QFA-PERIODIC-RECOVERY-CLOSURE",
+      "declaration": "AttackOnStokes.QFAEquivalence3.physicalQFA_of_periodic_recovery",
+      "kind": "theorem",
+      "class": "FULL_QFA_RECEIVER",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QNSED.lean",
+      "statement": "A PeriodicRecovery package at every positive viscosity implies the full physical whole-space QFA statement.",
+      "inputs": ["PeriodicRecovery at every positive viscosity"],
+      "limitation": "PeriodicRecovery includes weak existence and matched nonlinear, energy, gradient, and future limits and is not constructed by the capstone."
+    },
+    {
+      "id": "ID-QFA-FULL-TARGET",
+      "declaration": "MethbokeAddon.QuasiFeffermanA.PhysicalRoot.QuasiFeffermanA",
+      "kind": "definition",
+      "class": "FULL_QFA_TARGET",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QNSED.lean",
+      "statement": "Every positive viscosity and every solenoidal finite-energy datum on R3 has the registered whole-space weak-path smooth-tail, energy-equality, and future-uniqueness conclusion after its sharp physical cutoff.",
+      "inputs": [],
+      "limitation": "The indexed repository sources provide receivers and partial anchors, not an unconditional inhabitant of this target."
+    }
+  ]
+}
