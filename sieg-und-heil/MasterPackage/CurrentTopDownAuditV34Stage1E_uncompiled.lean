@@ -1,0 +1,29 @@
+import MasterPackage.FiniteRootCountCertificateV34_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# V34 stage-1E audit — UNCOMPILED
+
+This audit isolates the finite root-count form of affine admissibility.  It
+imports only the literal affine definitions and the Stage-1D finite local
+obstruction layer; it does not depend on V32 or V33.
+
+No native work-pass, certification, database-admission, or binary-publication
+claim is attached.
+-/
+
+#check MasterPackage.FiniteRootCountCertificateV34.SmallPrimeRootCountCheck
+#check MasterPackage.FiniteRootCountCertificateV34.FiniteRootCountEligibleCheck
+
+#check MasterPackage.FiniteRootCountCertificateV34.localRootCount_lt_iff_exists_avoiding_residue
+#check MasterPackage.FiniteRootCountCertificateV34.SMALL_PRIME_ADMISSIBILITY_IFF_ROOT_COUNT
+#check MasterPackage.FiniteRootCountCertificateV34.all_prime_rootCount_lt_of_finite_check
+#check MasterPackage.FiniteRootCountCertificateV34.ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_ROOT_COUNTS
+#check MasterPackage.FiniteRootCountCertificateV34.ELIGIBLE_IFF_FINITE_ROOT_COUNT_CHECK
+
+#print axioms MasterPackage.FiniteRootCountCertificateV34.localRootCount_lt_iff_exists_avoiding_residue
+#print axioms MasterPackage.FiniteRootCountCertificateV34.SMALL_PRIME_ADMISSIBILITY_IFF_ROOT_COUNT
+#print axioms MasterPackage.FiniteRootCountCertificateV34.all_prime_rootCount_lt_of_finite_check
+#print axioms MasterPackage.FiniteRootCountCertificateV34.ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_ROOT_COUNTS
+#print axioms MasterPackage.FiniteRootCountCertificateV34.ELIGIBLE_IFF_FINITE_ROOT_COUNT_CHECK
