@@ -1,9 +1,9 @@
 {
-  "schema": "factor-extrema-monster-uncompiled-extension-index-v11",
+  "schema": "factor-extrema-monster-uncompiled-extension-index-v12",
   "classification": "PREPARED_UNCOMPILED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "source_commit": "b4060e623969eaf7fd2bb16e159e3770fd946c24",
+  "source_commit": "e75547a46d349b05b798170053d9fa034e6cdbd9",
   "active_verified_candidate_unchanged": {
     "source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
     "request_id": "monster-a-tier-propdata-eef10a42-e01-r1",
@@ -91,6 +91,14 @@
       "root": "FactorExtrema.Monster.MONSTER_THEOREM_DISTINCT_PERMUTATION_RECURRENCE_ROOT",
       "role": "strong-induction reduction of the general bridge to a choose-positions filter recurrence",
       "status": "PREPARED_UNCOMPILED_CONDITIONAL"
+    },
+    {
+      "stage": 11,
+      "source": "FactorExtremaMonsterPermutationMask_uncompiled.lean",
+      "work_check": "FactorExtremaMonsterPermutationMaskWorkCheck_uncompiled.lean",
+      "root": "FactorExtrema.Monster.MONSTER_THEOREM_PERMUTATION_MASK_ROOT",
+      "role": "unconditional binomial mask cardinality and reduction to a concrete mask/remainder equivalence",
+      "status": "PREPARED_UNCOMPILED_CONDITIONAL"
     }
   ],
   "unconditional_delta": [
@@ -103,17 +111,21 @@
     "the orbit has a finite enumeration and positive cardinality bounded by factorial(Omega(n))",
     "squarefree path count equals factorial(Omega(n))",
     "prime-power path count equals one and complete path objects are unique",
-    "the factorization multinomial equals factorial(Omega(n)) divided by the product of multiplicity factorials"
+    "the factorization multinomial equals factorial(Omega(n)) divided by the product of multiplicity factorials",
+    "the finite type of k selected positions among n has cardinality n.choose k"
   ],
   "bridge_reduction": {
     "final_monster_bridge": "FactorExtrema.Monster.MultinomialEnumerationBridge",
     "generic_bridge": "FactorExtrema.Monster.DistinctPermutationCountTheorem Nat",
-    "smallest_isolated_bridge": "FactorExtrema.Monster.DistinctPermutationFilterRecurrence Nat",
-    "smallest_bridge_statement": "choose the positions of one occurring symbol, then recurse after filtering all copies of that symbol",
+    "recurrence_bridge": "FactorExtrema.Monster.DistinctPermutationFilterRecurrence Nat",
+    "smallest_isolated_bridge": "FactorExtrema.Monster.DistinctPermutationMaskEquivBridge Nat",
+    "smallest_bridge_statement": "a distinct permutation is equivalent to a selected-position mask for one occurring symbol together with a distinct permutation of the filtered remainder",
+    "mask_cardinality_theorem": "FactorExtrema.Monster.positionMask_card_eq_choose",
     "arithmetic_parallel": "Multiset.countPerms_filter_ne",
+    "mask_equiv_implies_recurrence_written": true,
     "recurrence_implies_generic_count_written": true,
     "generic_count_implies_monster_bridge_written": true,
-    "recurrence_implies_universal_multinomial_count_written": true,
+    "mask_equiv_implies_universal_multinomial_count_written": true,
     "inhabitant_declared": false,
     "axiom_declared": false,
     "hidden_theorem_equivalent_premise": false
@@ -130,11 +142,13 @@
       "+FactorExtremaMonsterSquarefreeCountWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterPrimePowerCountWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterMultinomialWorkCheck_uncompiled:leanArts",
-      "+FactorExtremaMonsterDistinctPermutationRecurrenceWorkCheck_uncompiled:leanArts"
+      "+FactorExtremaMonsterDistinctPermutationRecurrenceWorkCheck_uncompiled:leanArts",
+      "+FactorExtremaMonsterPermutationMaskWorkCheck_uncompiled:leanArts"
     ],
     "strongest_unconditional_target": "+FactorExtremaMonsterPrimePowerCountWorkCheck_uncompiled:leanArts",
     "conditional_arithmetic_target": "+FactorExtremaMonsterMultinomialWorkCheck_uncompiled:leanArts",
-    "smallest_bridge_reduction_target": "+FactorExtremaMonsterDistinctPermutationRecurrenceWorkCheck_uncompiled:leanArts"
+    "recurrence_reduction_target": "+FactorExtremaMonsterDistinctPermutationRecurrenceWorkCheck_uncompiled:leanArts",
+    "smallest_bridge_reduction_target": "+FactorExtremaMonsterPermutationMaskWorkCheck_uncompiled:leanArts"
   },
   "execution": {
     "assistant_local_lean_or_lake": false,
