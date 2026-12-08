@@ -1,5 +1,6 @@
 import DivisorComplement
 import FactorExtrema
+import FactorExtremaCoatomLaws
 import FactorExtremaGibbs
 import FactorExtremaMellin
 import FactorExtremaPrimeSupport
@@ -17,7 +18,8 @@ specialization:
 5. exact divisor Mellin reflection and kernel gauge;
 6. measure-level Gibbs reflection under complementation;
 7. tropical min/max laws on prime support;
-8. prime-power collapse of the two prime endpoints.
+8. scaled tropical max/min laws on prime coatoms;
+9. prime-power collapse of the two prime endpoints.
 
 No computational-compression or selected-number claim is introduced.
 -/
@@ -74,17 +76,18 @@ theorem FACTOR_CORNERS_EXPANDED {n : ℕ} (hn : 1 < n) :
       rw [mul_comm]
       exact maxPrimeFactor_mul_leastPrimeCoatom hn
 
-/-- Global package: pointwise factor geometry plus tropical product laws. -/
+/-- Global package: pointwise geometry plus atom and coatom product laws. -/
 def UniversalStructuralFactorTheory : Prop :=
   (∀ n, 1 < n → StructuralFactorPackage n) ∧
-  PrimeSupport.TropicalPrimeSupportLaws
+  PrimeSupport.TropicalPrimeSupportLaws ∧
+  CoatomLaws.TropicalCoatomLaws
 
 /-- Universal structural factor theory. -/
 theorem UNIVERSAL_STRUCTURAL_FACTOR_THEORY :
     UniversalStructuralFactorTheory := by
-  constructor
-  · intro n hn
-    exact STRUCTURAL_FACTOR_EXTREMA hn
-  · exact PrimeSupport.TROPICAL_PRIME_SUPPORT_LAWS
+  refine ⟨?_, PrimeSupport.TROPICAL_PRIME_SUPPORT_LAWS,
+    CoatomLaws.TROPICAL_COATOM_LAWS⟩
+  intro n hn
+  exact STRUCTURAL_FACTOR_EXTREMA hn
 
 end FactorExtrema
