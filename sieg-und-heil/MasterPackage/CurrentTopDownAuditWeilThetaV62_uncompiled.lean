@@ -1,0 +1,32 @@
+import MasterPackage.WeilThetaGaussianAllMomentsV62_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# Weil theta V62 isolated audit — UNCOMPILED
+
+This audit begins only after the V61 module has elaborated.  It forces the
+all-moment node-table constructor, the certified and public moment tables,
+the coefficient-enclosure family, the exact region-height transport, and the
+edge-packet assembly.
+
+The split preserves diagnostic order V61 before V62.  No native work-pass,
+final certification, database admission, binary publication, or A-Tier
+promotion is claimed.
+-/
+
+#check MasterPackage.WeilThetaGaussianAllMomentsV62.generatedGaussianThetaNodeIntervalTables
+#check MasterPackage.WeilThetaGaussianAllMomentsV62.generatedCertifiedThetaMomentTable
+#check MasterPackage.WeilThetaGaussianAllMomentsV62.generatedThetaMomentTable
+#check MasterPackage.WeilThetaGaussianAllMomentsV62.GENERATED_MOMENT_COEFFICIENT_ENCLOSURE
+#check MasterPackage.WeilThetaGaussianAllMomentsV62.GENERATED_ALL_MOMENT_COEFFICIENT_ENCLOSURES
+#check MasterPackage.WeilThetaGaussianAllMomentsV62.generatedThetaMomentTableOnRegion
+#check MasterPackage.WeilThetaGaussianAllMomentsV62.generatedThetaMomentEdgePacket
+
+#print axioms MasterPackage.WeilThetaGaussianAllMomentsV62.generatedGaussianThetaNodeIntervalTables
+#print axioms MasterPackage.WeilThetaGaussianAllMomentsV62.generatedCertifiedThetaMomentTable
+#print axioms MasterPackage.WeilThetaGaussianAllMomentsV62.generatedThetaMomentTable
+#print axioms MasterPackage.WeilThetaGaussianAllMomentsV62.GENERATED_MOMENT_COEFFICIENT_ENCLOSURE
+#print axioms MasterPackage.WeilThetaGaussianAllMomentsV62.GENERATED_ALL_MOMENT_COEFFICIENT_ENCLOSURES
+#print axioms MasterPackage.WeilThetaGaussianAllMomentsV62.generatedThetaMomentTableOnRegion
+#print axioms MasterPackage.WeilThetaGaussianAllMomentsV62.generatedThetaMomentEdgePacket
