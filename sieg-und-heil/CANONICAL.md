@@ -2,33 +2,33 @@
 
 ## Evidence-separated status
 
-### Latest established native work pass
+### Latest established native work pass: V29
 
 ```lean
-MasterPackage.PublicFrontdoorV22.
-  NATIVE_CAYLEY_MASTER_PACKAGE_FOUR_SECTOR_BRIDGE_PUBLIC_CONDITIONAL_CLOSURE_V22
+MasterPackage.PublicFrontdoorV29.
+  NATIVE_CAYLEY_MASTER_PACKAGE_REDUCED_CANONICAL_GP_PUBLIC_CONDITIONAL_CLOSURE_V29
 
-MasterPackage.FrontierV14.
-  NATIVE_CAYLEY_MASTER_FRONTIER_V14_CLOSES_V22
+MasterPackage.FrontierV21.
+  NATIVE_CAYLEY_MASTER_FRONTIER_V21_CLOSES_V29
 ```
 
 Exact scoped work evidence:
 
 ```text
-generation: master-v22-r8
-source:     6518c6bfc150db4912df2bb9c89e0b7a780731f6
-request:    sieg-master-v22-6518c6bf-e01-r8
-scheduler:  b116e459c32eb470f56acb6581898795bc2c59b8
-run:        47960629487
-job:        147121883058
+generation: master-v29-r6
+source:     c08040d00d1f8758ba5533ab624823d90c259a20
+request:    sieg-master-v29-c08040d0-e01-r6
+scheduler:  743340902240d82b78c9f1a4ad0db62b9cd724c2
+run:        47965698966
+job:        147138951034
 worker:     leaner-e-01
-target:     +MasterPackage.CurrentTopDownAuditV22:leanArts
+target:     +MasterPackage.CurrentTopDownAuditV29:leanArts
 phase:      build
 exit:       0
-jobs:       8782
+jobs:       8794
 ```
 
-The audited declarations reported only:
+The audited V29 declarations reported only:
 
 ```text
 propext
@@ -36,41 +36,51 @@ Classical.choice
 Quot.sound
 ```
 
-No `sorryAx` was reported in the exact V22 audit. This is a scoped native work
+No `sorryAx` was reported in the exact V29 audit. This is a scoped native work
 pass, not final certification, database admission, or theorem-binary
 publication.
 
 The passed path includes:
 
 ```text
-finite BKQR reconstruction
-truncation reconstruction
-scalar and scaled-reciprocal tail reconstruction
-finite coefficient expansion
-exact infinite-series expansion
-Kronecker interpolating series
-BKQR <-> Herglotz
-explicit twin and Goldbach GP coordinates
-V22 public closure and FrontierV14
+explicit one-point sharp-statistic task realization
+all-sector AHVR/canonical-GP provider atlas
+one common GP master identity
+canonical provider-defined Hausdorff tower
+one-point removal from the conjectural GP root
+five-coordinate reduced GP root
+V27, V28 and V29 public closures
+FrontierV21
 ```
+
+The previous package-wide work pass was V22 r8 at source
+`6518c6bfc150db4912df2bb9c89e0b7a780731f6`.
 
 ---
 
-## Active V29 native audit
+## Active V30 native audit
 
 ```text
-generation: master-v29-r1
-source:     75a203231d04c0243db816a0c4e6652af1ab4377
-request:    sieg-master-v29-75a20323-e01-r1
-scheduler:  509de18bd7f1145a2b8ae5e80663a7d734b8caf5
-run:        47961257494
+generation: master-v30-r1
+previous:   master-v29-r6
+source:     8dfa27d7df61e806b3059426927090b23961e9f5
+request:    sieg-master-v30-8dfa27d7-e01-r1
+scheduler:  4195dfbc4c7981d774ac6c7efc3b4d247d704064
+run:        47966283266
+job:        147140901669
 worker:     leaner-e-01
-target:     +MasterPackage.CurrentTopDownAuditV29:leanArts
+target:     +MasterPackage.CurrentTopDownAuditV30:leanArts
 ```
 
-At the single permitted status observation the workflow was in progress. No
-later status read has been made. Therefore its terminal state and work-pass
-status remain unknown.
+At the single request-bound observation, scheduler preflight had passed and the
+assigned native job was in progress. No terminal result is inferred.
+
+```text
+request publication:   ACKNOWLEDGED
+scheduler execution:   IN PROGRESS AT SINGLE OBSERVATION
+terminal result:       UNKNOWN
+native work pass:      NOT ESTABLISHED
+```
 
 ---
 
@@ -84,70 +94,79 @@ MasterPackage.FrontierV22.
   NATIVE_CAYLEY_MASTER_FRONTIER_V22_CLOSES_V30
 ```
 
-Prepared audit binding:
-
-```text
-source:    7b1a839d0ae36d89ec78847dc1eb5e8616a9f6e5
-target:    +MasterPackage.CurrentTopDownAuditV30:leanArts
-request:   NOT SUBMITTED
-terminal:  UNKNOWN
-```
-
 Classification:
 
 ```text
-B_TIER_REDUCED_FOUR_SECTOR_GP_PREPARED_UNVERIFIED
+B_TIER_V29_NATIVE_WORK_PASS_V30_SUBMITTED_UNVERIFIED
 ```
 
-V30 is source-prepared and has no native work evidence yet.
+V30 has three public obligation groups:
+
+```text
+1. explicit AHVR/GP provider packet
+2. four canonical GP sector limits
+3. one genuine interpolating BKQR/Herglotz series
+```
+
+The four remaining GP coordinates are:
+
+```text
+zeroLine
+affineCorrelation
+affineTail
+goldbachReflection
+```
+
+The one-point coordinate is supplied theoremically by its explicit
+character-wise endpoint realization. The twin coordinate is reconstructed from
+the stronger affine-tail coordinate.
 
 ---
 
-## Workflow and provider boundary
+## Twin absorption in V30
 
-Observed provider revision:
-
-```text
-randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
-```
-
-No provider pin was changed. The work-check route remains:
+The affine-tail law quantifies over every eligible finite positive-slope affine
+system. The distinguished system
 
 ```text
-source repository: randogelist/attack-on-stokes
-scheduler:         private randogelist/test/main
-execution:         native Debian WSL2 Leaner on E:\
-fallback:          none
+n
+n + 2
 ```
 
-Lean, Lake, and kernel audits are forbidden in the assistant workspace,
-GitHub-hosted runners, Netcup, and Docker.
+is eligible: for every prime `p`, the residue `p - 1` makes both forms nonzero
+modulo `p`.
 
----
-
-## Native structural Cayley carrier
-
-The project-specific structural object is:
+The prepared source proves:
 
 ```lean
-LanglandsAssembly.NativeTRCMForwardClosure.nativeCayleyIdentityPackage
+MasterPackage.AffineTailTwinReductionV30.twinPair_admissible
+MasterPackage.AffineTailTwinReductionV30.AFFINE_TAIL_TO_TWIN_PRIME
+MasterPackage.AffineTailTwinReductionV30.CANONICAL_AFFINE_TAIL_GP_TO_TWIN_GP
 ```
 
-used through:
+The four-coordinate root is:
 
 ```lean
-MasterPackage.NativeCayleyMinimalAX.NATIVE_CAYLEY_MINIMAL_AX_INPUTS
+MasterPackage.ReducedCanonicalGPMasterV30.MASTER_FORMULATION_GP_FOUR_SECTOR
 ```
 
-Its defect, contraction, energy-saturation, and positive wedge-capture fields
-are directly constructed. The later literature-conditional TR/CM theorem is
-not used to build this carrier.
+with source-level normal forms:
+
+```lean
+REDUCED_GP_IFF_FOUR_SECTOR_GP
+MASTER_AHVR_IFF_FOUR_SECTOR_GP
+FOUR_SECTOR_GP_IFF_SIX_SECTORS
+```
+
+No new axiom or provider field is introduced by this reduction. Its evidence
+state remains unverified until the active V30 request reaches a request-bound
+terminal result.
 
 ---
 
 ## Explicit AHVR/GP providers
 
-The provider packet remains:
+The provider packet is:
 
 ```lean
 MasterPackage.AHVRCanonicalGPBridgeV26.ExplicitAHVRGPProviders
@@ -165,17 +184,17 @@ Its `toPointwise` theorem generates all six AHVR/canonical-GP equivalences.
 
 ### Zero-line
 
-A complete countable presentation supplies each actual nontrivial universal
-zero. The GP coordinate is the constant Cayley defect of that zero, with target
-zero. Coordinate convergence is equivalent to universal Cayley zero loss.
+A complete countable presentation supplies actual nontrivial universal zeros.
+The GP coordinate is the constant Cayley defect of the presented zero, with
+target zero.
 
 ### One-point
 
 The realization contains a character-wise sharp AHVRPNT endpoint and a complete
 countable presentation of primitive-character/test tasks. Each GP coordinate is
 the literal sharp prime statistic with the literal sharp zero statistic as its
-target. The endpoint reconstruction field proves every presented one-point
-coordinate limit.
+target. The endpoint reconstruction field proves every presented coordinate
+limit.
 
 ### Affine correlation
 
@@ -184,16 +203,17 @@ von-Mangoldt correlation and its target is the actual singular series. The
 full affine sector separates into singular-series multiplicability and this GP
 convergence law.
 
-### Affine tail, twin, and Goldbach
+### Affine tail, twin and Goldbach
 
 These use explicit finite-window or tail indicators. Their convergence laws are
-theoremically equivalent to the corresponding AHVR sectors.
+theoremically equivalent to the corresponding AHVR sectors. V30 additionally
+shows that affine tail absorbs the twin coordinate.
 
 ---
 
 ## Canonical all-sector GP carrier
 
-V28 fixed a zero background beneath the six explicit coordinate overrides:
+The fixed background and provider-determined common tower are:
 
 ```lean
 MasterPackage.CanonicalAllSectorGPMasterV28.zeroBackgroundHausdorffData
@@ -206,92 +226,14 @@ The full canonical law is:
 MasterPackage.CanonicalAllSectorGPMasterV28.MASTER_FORMULATION_GP_CANONICAL
 ```
 
-with exact normal forms:
-
-```lean
-MASTER_AHVR_IFF_CANONICAL_GP
-CANONICAL_GP_IFF_SIX_SECTORS
-```
-
-This removes an arbitrary background moment parameter; it does not prove the
-remaining GP limits.
-
----
-
-## V29: one-point coordinate removed
-
-V29 introduced:
+V29 reduces it to:
 
 ```lean
 MasterPackage.ReducedCanonicalGPMasterV29.MASTER_FORMULATION_GP_REDUCED
 ```
 
-The one-point coordinate is reconstructed from the endpoint provider by:
-
-```lean
-CANONICAL_GP_OF_REDUCED_GP
-```
-
-The V29 root therefore contains:
-
-```text
-zeroLine
-affineCorrelation
-affineTail
-twinPair
-goldbachReflection
-```
-
----
-
-## V30: twin coordinate absorbed by affine tail
-
-The affine-tail law quantifies over every eligible finite positive-slope affine
-system. The distinguished system
-
-```text
-n
-n + 2
-```
-
-is eligible: for every prime `p`, the residue `p - 1` makes both forms nonzero
-modulo `p`.
-
-The new source proves:
-
-```lean
-MasterPackage.AffineTailTwinReductionV30.twinPair_admissible
-MasterPackage.AffineTailTwinReductionV30.AFFINE_TAIL_TO_TWIN_PRIME
-MasterPackage.AffineTailTwinReductionV30.CANONICAL_AFFINE_TAIL_GP_TO_TWIN_GP
-```
-
-Thus the affine-tail GP coordinate reconstructs the canonical twin GP
-coordinate. V30 defines:
-
-```lean
-MasterPackage.ReducedCanonicalGPMasterV30.MASTER_FORMULATION_GP_FOUR_SECTOR
-```
-
-with exactly:
-
-```text
-zeroLine
-affineCorrelation
-affineTail
-goldbachReflection
-```
-
-The exact source-level normal forms are:
-
-```lean
-REDUCED_GP_IFF_FOUR_SECTOR_GP
-MASTER_AHVR_IFF_FOUR_SECTOR_GP
-FOUR_SECTOR_GP_IFF_SIX_SECTORS
-```
-
-No new axiom or provider field is introduced by this reduction. Its Lean source
-is nevertheless unverified until the V30 audit receives a request-bound native
-result.
+by removing the theoremic one-point coordinate. V30 further removes the twin
+coordinate through affine-tail specialization.
 
 ---
 
@@ -315,34 +257,8 @@ scaled C/(N+1) tail bounds
 Kronecker marked-coordinate interpolation
 ```
 
-It theoremically generates marked-coordinate sampling and the full BKQR/Herglotz
-formulation equivalence.
-
----
-
-## Current V22 frontier structure
-
-The V30 source frontier has three obligation groups:
-
-```text
-1. explicit AHVR/GP provider packet
-2. four canonical GP sector limits
-3. one genuine interpolating BKQR/Herglotz series
-```
-
-Removed from the current frontier:
-
-```text
-one-point GP convergence input
-twin GP convergence input
-arbitrary background Hausdorff tower
-six separate AHVR sector assumptions
-six sectorwise AHVR<->GP equivalence assumptions
-GP/HVR coordinate-identification packet
-independent marked-coordinate sampling packet
-opaque BKQR/Herglotz reconstruction provider
-abstract scalar tail-convergence proof
-```
+It theoremically generates marked-coordinate sampling and the full
+BKQR/Herglotz formulation equivalence.
 
 ---
 
@@ -371,17 +287,36 @@ No open Challenger is inserted as an AX input.
 
 ---
 
+## Workflow and provider boundary
+
+Observed provider revision:
+
+```text
+randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+```
+
+No provider pin was changed. The work-check route remains:
+
+```text
+source repository: randogelist/attack-on-stokes
+scheduler:         private randogelist/test/main
+execution:         native Debian WSL2 Leaner on E:\
+fallback:          none
+```
+
+Lean, Lake, and kernel audits are forbidden in the assistant workspace,
+GitHub-hosted runners, Netcup, and Docker.
+
+---
+
 ## Promotion boundary
 
 ```text
-V22 native work pass:        ESTABLISHED
-V22 final certification:     NONE
+V29 native work pass:        ESTABLISHED
+V29 final certification:     NONE
 
-V29 native request:          IN PROGRESS AT SINGLE OBSERVATION
-V29 terminal result:         UNKNOWN
-
-V30 source:                  PUBLISHED
-V30 request:                 NOT SUBMITTED
+V30 native request:          IN PROGRESS AT SINGLE OBSERVATION
+V30 terminal result:         UNKNOWN
 V30 native work pass:        NOT ESTABLISHED
 
 final certification:         NONE
