@@ -1,5 +1,5 @@
 {
-  "schema": "sieg-uncompiled-native-audit-supplement-v2",
+  "schema": "sieg-uncompiled-native-audit-supplement-v3",
   "branch": "main",
   "created_from_observations_on": "2026-12-08",
   "worker_scope": [
@@ -47,10 +47,27 @@
         }
       },
       {
+        "file": "MasterPackage/AHVRTwoPointPairBridgeV35_uncompiled.lean",
+        "job": 147160215679,
+        "worker": "leaner-e-01",
+        "classification": "DEPENDENCY_BLOCKED_TARGET_NOT_REACHED",
+        "blocking_dependencies": [
+          "AttackOnHardyLittlewood.ChebyshevShell",
+          "MasterPackage.AffinePrimePowerNativeBoundV32"
+        ],
+        "resolution_evidence": {
+          "affine_dependency_repair_commit": "1f2a857b2f22eb69c66d50575f1ce954d965090b",
+          "affine_downstream_status": "NATIVE_WORK_PASS",
+          "chebyshev_shell_repair_commit": "c965310914d8203b6770dbe5051524868714159e",
+          "chebyshev_shell_status": "PREPARED_CODE_NOT_VERIFIED",
+          "bridge_status": "TARGET_STILL_NOT_REACHED"
+        }
+      },
+      {
         "file": "MasterPackage/SingularSeriesEdges_uncompiled.lean",
         "job": 147160215946,
         "worker": "leaner-e-01",
-        "classification": "TARGET_LOCAL_LEAN_FAILURE_REPAIRED_NOT_SUBMITTED",
+        "classification": "TARGET_LOCAL_LEAN_FAILURE_REPAIRED_AND_RESUBMITTED",
         "diagnostic": "Strict positivity for the two squared denominators was not inferred by positivity at historical line 188.",
         "repair_commit": "ea74f8470b7d3f6ad398414a9162f6a6360ad2cd",
         "repair": [
@@ -58,7 +75,7 @@
           "derive 0 < (p : Real) - 1 explicitly",
           "derive both squared-denominator facts with sq_pos_of_pos"
         ],
-        "submission_status": "NOT_SUBMITTED_ACTIVE_CYCLE_FULL"
+        "resubmission_source_commit": "c629e081e4d04b4b1d2cdff39ed065a9bd607766"
       }
     ]
   },
@@ -97,14 +114,14 @@
       "run": 47974933816,
       "job": 147169967274,
       "exit_code": 1,
-      "classification": "TARGET_LOCAL_LEAN_FAILURE_REPAIRED_NOT_RESUBMITTED",
+      "classification": "TARGET_LOCAL_LEAN_FAILURE_REPAIRED_AND_RESUBMITTED",
       "diagnostics": [
         "the hidden NeZero instance binder was omitted from the endpoint field equation",
         "the triangle inequality was added on the wrong side",
         "dependent task projections did not simplify to the literal sharp statistics"
       ],
       "repair_commit": "23c08a5177636bf3ac516ba1d3ea5d4682ba96a1",
-      "submission_status": "NOT_SUBMITTED_ACTIVE_CYCLE_FULL"
+      "resubmission_source_commit": "c629e081e4d04b4b1d2cdff39ed065a9bd607766"
     },
     {
       "file": "MasterPackage/HerglotzBoundaryEdges_uncompiled.lean",
@@ -127,7 +144,9 @@
       "worker": "leaner-e-01",
       "request": "uncompiled-scalar-gp-defect-99f23c64-e01-r4-20261208",
       "scheduler_commit": "78a093ac7db6366ac5f4d9cb2f2a0701a48c3554",
-      "status": "SUBMITTED"
+      "run": 47978046640,
+      "job": 147180329697,
+      "status": "RUNNING_OBSERVED_ONCE"
     },
     {
       "file": "MasterPackage/HerglotzBoundaryEdges_uncompiled.lean",
@@ -135,18 +154,51 @@
       "worker": "leaner-e-02",
       "request": "uncompiled-herglotz-boundary-99f23c64-e02-r3-20261208",
       "scheduler_commit": "66a97ba7d6155057c8ef1a9ce33c114515c52a9f",
+      "run": 47978060592,
+      "job": 147180396932,
+      "status": "RUNNING_OBSERVED_ONCE"
+    },
+    {
+      "file": "MasterPackage/SingularSeriesEdges_uncompiled.lean",
+      "source_commit": "c629e081e4d04b4b1d2cdff39ed065a9bd607766",
+      "worker": "leaner-e-01",
+      "request": "uncompiled-singular-series-c629e081-e01-r2-20261208",
+      "scheduler_commit": "5a0f7638f4b0d981f09bc22243437620b8dbadd7",
+      "status": "SUBMITTED"
+    },
+    {
+      "file": "MasterPackage/OnePointDenseEdges_uncompiled.lean",
+      "source_commit": "c629e081e4d04b4b1d2cdff39ed065a9bd607766",
+      "worker": "leaner-e-02",
+      "request": "uncompiled-one-point-dense-c629e081-e02-r2-20261208",
+      "scheduler_commit": "5080a4e8d40ca17daa84b3d9b8477e2eb640719d",
       "status": "SUBMITTED"
     }
   ],
   "prepared_not_submitted": [
     {
-      "file": "MasterPackage/OnePointDenseEdges_uncompiled.lean",
-      "source_commit": "23c08a5177636bf3ac516ba1d3ea5d4682ba96a1",
+      "file": "AttackOnHardyLittlewood/ChebyshevShell.lean",
+      "repair_commit": "c965310914d8203b6770dbe5051524868714159e",
+      "status": "PREPARED_CODE_NOT_VERIFIED",
+      "repairs": [
+        "explicitly normalize both positive orientation branches",
+        "split the two finite Fubini tail sums before arithmetic closure",
+        "convert the selector-times-weight summand pointwise before applying the singleton-sum theorem"
+      ]
+    },
+    {
+      "file": "MasterPackage/AHVRTwoPointPairBridgeV35_uncompiled.lean",
+      "status": "DEPENDENCY_REPAIRED_TARGET_NOT_YET_REACHED",
+      "next_required_check": "build the exact bridge target after a worker slot is released"
+    },
+    {
+      "file": "MasterPackage/IndependentDenseOnePointEdges_uncompiled.lean",
+      "repair_commit": "8c97aab202146074570af654eb0dcd1b959e02d7",
       "status": "PREPARED_CODE_NOT_VERIFIED"
     },
     {
-      "file": "MasterPackage/SingularSeriesEdges_uncompiled.lean",
-      "repair_commit": "ea74f8470b7d3f6ad398414a9162f6a6360ad2cd",
+      "file": "MasterPackage/GlobalOnePointDefectV39_uncompiled.lean",
+      "repair_commit": "be1315cb37cd52157be50d058278f707c2646c63",
       "status": "PREPARED_CODE_NOT_VERIFIED"
     }
   ],
