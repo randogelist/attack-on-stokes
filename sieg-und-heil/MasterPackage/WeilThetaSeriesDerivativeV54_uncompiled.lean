@@ -100,9 +100,7 @@ theorem thetaRemainderComplex_hasDerivAt
     simpa using hz
   have hTheta := hasFDerivAt_jacobiTheta₂ 0 hτ
   have hPath :
-      HasFDerivAt (fun w : ℂ => (0:ℂ,Complex.I*w))
-        ((hasFDerivAt_const (0:ℂ) z).prodMk
-          (hasDerivAt_const_mul (x:=z) Complex.I).hasFDerivAt).fderiv z z := by
+      HasFDerivAt (fun w : ℂ => (0:ℂ,Complex.I*w)) _ z := by
     simpa using (hasFDerivAt_const (0:ℂ) z).prodMk
       (hasDerivAt_const_mul (x:=z) Complex.I).hasFDerivAt
   have hComp := hTheta.comp z hPath
