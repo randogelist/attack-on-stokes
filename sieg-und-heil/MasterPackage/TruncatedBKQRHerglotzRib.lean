@@ -142,7 +142,7 @@ theorem HerglotzTruncationData.tendsto_profile_of_truncations
               (T.targetApprox N sector z) +
             dist (T.targetApprox N sector z)
               (H.targetProfile sector z)) :=
-      add_le_add_left hSecondTriangle _
+      add_le_add_right hSecondTriangle _
     _ < ε := by
       linarith
 
