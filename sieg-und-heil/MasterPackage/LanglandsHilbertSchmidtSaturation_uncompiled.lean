@@ -40,8 +40,7 @@ theorem scalar_anchor_norm_sq (B t : ℝ) :
   have hi : ((t : ℂ) - imaginaryAnchor B).im = -B := by
     simp [Complex.sub_im, imaginaryAnchor_im]
   rw [Complex.sq_norm, Complex.normSq_inv, Complex.normSq_apply, hr, hi]
-  congr 1
-  ring
+  congr 1 <;> ring
 
 theorem scalar_anchor_energy (B t : ℝ) :
     B * ‖((t : ℂ) - imaginaryAnchor B)⁻¹‖ ^ 2 =
@@ -158,6 +157,7 @@ theorem HILBERT_SCHMIDT_OF_ONE_RESOLVENT
     (hS : ResolventInverse (ordinate D) w S)
     (h : HilbertSchmidtColumns D S) :
     HilbertSchmidtColumns D R := by
+  change Summable (fun j : ZeroCopy D => ‖S (zeroBasisVector D j)‖ ^ 2) at h
   let c : ℝ := 1 + ‖z - w‖ * ‖R‖
   have hc : 0 ≤ c := by dsimp [c]; positivity
   have hs : Summable (fun j : ZeroCopy D =>
@@ -198,6 +198,8 @@ theorem RESOLVENT_DIFFERENCE_DIAGONAL_SUMMABLE
     (hHSR : HilbertSchmidtColumns D R) (hHSS : HilbertSchmidtColumns D S) :
     Summable (fun j : ZeroCopy D =>
       ‖(R - S) (zeroBasisVector D j) j‖) := by
+  change Summable (fun j : ZeroCopy D => ‖R (zeroBasisVector D j)‖ ^ 2) at hHSR
+  change Summable (fun j : ZeroCopy D => ‖S (zeroBasisVector D j)‖ ^ 2) at hHSS
   have hb : Summable (fun j : ZeroCopy D => ‖z-w‖ *
       (‖R (zeroBasisVector D j)‖^2 + ‖S (zeroBasisVector D j)‖^2) / 2) :=
     ((hHSR.add hHSS).mul_left ‖z-w‖).div_const 2
@@ -221,6 +223,21 @@ theorem RESOLVENT_DIFFERENCE_DIAGONAL_SUMMABLE
         ‖S (zeroBasisVector D j)‖^2) / 2) :=
         mul_le_mul_of_nonneg_left hh (norm_nonneg _)
       _ = _ := by ring
+
+/-- Arithmetic already identifies the critical-copy Hilbert--Schmidt
+energy. It is the equality with the full response that is open. -/
+theorem ANCHOR_ENERGY_EQ_ARITHMETIC
+    (C : ExactMasterContext) (M : ExactMasterBridgePackage C)
+    (i : C.langlandsFamily.Datum)
+    (R : ZeroHilbert (M.globalAdapter.data i) →L[ℂ]
+      ZeroHilbert (M.globalAdapter.data i))
+    (hR : ResolventInverse (ordinate (M.globalAdapter.data i))
+      (imaginaryAnchor (M.weightedReadout.anchor i)) R) :
+    M.weightedReadout.anchor i * columnEnergy (M.globalAdapter.data i) R =
+      M.weightedReadout.arithmeticLimit i :=
+  (ANCHOR_ENERGY_EQ_CRITICAL (M.globalAdapter.data i) (M.globalAdapter.analytic i)
+    (M.weightedReadout.anchor i) (M.weightedReadout.decomposition i) R hR).trans
+    (AHVRPNT_WEIGHTED_READOUT_EXACT M.weightedReadout i).symm
 
 /-- A genuine reverse edge: equality with the full logarithmic derivative,
 not mere Hilbert--Schmidt membership, detects all off-line zeros. -/
@@ -333,6 +350,7 @@ theorem HS_SATURATION_AND_ARITHMETIC_TO_CONSEQUENCES
 
 end MasterPackage.LanglandsHilbertSchmidtSaturation
 
+#print axioms MasterPackage.LanglandsHilbertSchmidtSaturation.ANCHOR_ENERGY_EQ_ARITHMETIC
 #print axioms MasterPackage.LanglandsHilbertSchmidtSaturation.IMAGINARY_PART_EQ_RESOLVENT_GRAM
 #print axioms MasterPackage.LanglandsHilbertSchmidtSaturation.ALL_RESOLVENTS_HILBERT_SCHMIDT
 #print axioms MasterPackage.LanglandsHilbertSchmidtSaturation.RESOLVENT_DIFFERENCE_DIAGONAL_SUMMABLE
