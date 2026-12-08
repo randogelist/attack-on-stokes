@@ -2,7 +2,7 @@
 
 **Spine endpoint:** WX05  
 **Batch:** Prime-local spectral construction  
-**Status:** OPEN — B-Tier; current upstream normalization gives zero rank; not Lean-verified.
+**Status:** OPEN — B-Tier; native package index and proof design prepared; current upstream normalization gives zero rank; not Lean-verified.
 
 ## Exact obligation
 
@@ -38,6 +38,19 @@ are linearly independent and have no atom at zero. The Hausdorff moment uniquene
 
 The required independence must be derived from the prime-local construction. It is not supplied by positivity alone. The selected block must be fixed from the prime tuple, evaluation point, and lower cutoff before the complementary digits are sampled; this fixed-block quantifier is what permits the uniform Fubini/Schwartz–Zippel bound. Pointwise linear independence of covariance measures for each complement only supplies a complement-dependent late block. Uniformizing that choice to a single block valid for almost every complement is a separate part of WX05.
 
+## B-Tier indexed package map
+
+- [B_TIER_NATIVE_INDEX.md](B_TIER_NATIVE_INDEX.md) indexes the reusable FRONTDOOR, measure-theoretic, polynomial-density, signed-measure, resolvent, and finite-dimensional native packages.
+- [PROOF_DESIGN.md](PROOF_DESIGN.md) gives the covariance-measure formulation, pointwise moment-tail proof, exact quantifier gap, and a possible finite-cover route.
+- The upstream WX01–WX03 package map remains in [WX03's native index](../WX_FIXED_PRIME_SCALING/B_TIER_NATIVE_INDEX.md).
+
+The design splits the work into two noninterchangeable obligations:
+
+1. **WX05-M — pointwise moment-tail rank:** prime covariance-measure independence plus no atom at zero gives spanning of every late moment tail, then finite-dimensional algebra selects a block for each fixed complement.
+2. **WX05-U — fixed-block uniformization:** select one block independently of the complementary code, or prove the finite-cover alternative with the conditional product-measure estimate needed by WX06.
+
+WX05-M does not imply WX05-U. The existing Input_uncompiled.lean contract is preserved.
+
 ## Dependency contract
 
 - Inputs: WX_PRIME_LOCAL_SPECTRAL_LIMIT; certified FRONTDOOR digit bounds.
@@ -46,7 +59,7 @@ The required independence must be derived from the prime-local construction. It 
 
 ## First proof task
 
-Prove covariance-moment rank with fixed late blocks, preserving the quantifier over almost every frozen complement. A nondegenerate prime-dependent measure family is essential.
+Start with the exact derivative identity and the signed covariance measure. Prove the pointwise-complement moment-tail lemma using the native moment-determinacy packages. Keep the fixed-block uniformization as a separate open theorem. A nondegenerate prime-dependent measure family is essential.
 
 ## Upstream obstruction
 
@@ -54,4 +67,4 @@ The [WX04 spectral-collapse diagnostic](../WX_PRIME_LOCAL_SPECTRAL_LIMIT/README.
 
 ## Evidence boundary
 
-This folder reserves one endpoint of the existing spine; it declares no new axiom and claims no native proof verification or compilation. See [WX register](../WX_OBLIGATIONS.md), [proof spine](../PROOF_SPINE.md), and [source audit](../SOURCE_AUDIT.md).
+This folder reserves one endpoint of the existing spine; it declares no new axiom and claims no native proof verification or compilation. The new index and design are static B-Tier artifacts. See [WX register](../WX_OBLIGATIONS.md), [proof spine](../PROOF_SPINE.md), and [source audit](../SOURCE_AUDIT.md).
