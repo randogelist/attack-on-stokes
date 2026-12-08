@@ -69,9 +69,11 @@
     "folder": "endpoints",
     "index": "B-Tier.txt",
     "role": "project_theorem_reference_register",
-    "scope": "Dirichlet-character endpoints",
-    "existing_references": 23,
+    "scope": "Dirichlet characters and reusable cross-project theorem supply",
+    "existing_references": 55,
     "proposed_exports": 5,
-    "lean_import": false
+    "lean_import": false,
+    "total_entries": 60,
+    "latest_collection_source": "de9c335cca478d6b1ec44e132373f27ba01ab718"
   }
 }

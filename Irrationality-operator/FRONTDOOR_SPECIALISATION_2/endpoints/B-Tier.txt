@@ -251,3 +251,281 @@ Current Lean source still has the explicit AX02–AX06 inputs.
 No new theorem, new research premise, native proof claim, changed
 project goal, compiler action or provider-pin change follows from
 this register.
+
+
+REPOSITORY-WIDE COLLECTION — SUPPLEMENT 01
+==========================================
+Inspected source: de9c335cca478d6b1ec44e132373f27ba01ab718
+Scope: full tracked path inventory (36,567 entries, not truncated),
+including project, historical cutouts and native import surfaces.
+The project-source candidate filter selected 2,480 Lean paths
+(excluding LeanCutout/, NativeMathlib/ and Mathlib subpaths).
+Targeted name/content search and signature inspection were used;
+this is not a line-by-line audit of every file or a complete database
+inventory. All entries below are existing declarations, not new
+proposed exports. FDSP2 relevance is distinguished from evidence.
+
+VIII. FRONTDOOR NATIVE ARITHMETIC AND FINITE PREFIX SUPPLY
+----------------------------------------------------------
+
+DC29 — NumberTheory.Frontdoor.variable_series_summable
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/Frontdoor/VariableTailEdge.lean#L65
+  Classification: DIRECT / AX04–AX05; historical work pass
+  Contract: For b≥2 and admissible c, Summable (variableTerm b c), i.e. ∑ c_n/q_(n+1) converges. Reuse directly with the uniform Dirichlet norm bound; no full FRONTDOOR theorem needed.
+
+DC30 — NumberTheory.Frontdoor.variableTail_bounds
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/Frontdoor/VariableTailEdge.lean#L156
+  Classification: DIRECT / AX05–AX06; historical work pass
+  Contract: For b≥2, 0≤σ≤1 and admissible c, 0<∑_{k≥n}c_k/q_(k+1)≤2/(w_n q_n). Apply to maximal digits after establishing their admissibility. Index shift n=j+1 controls the remainder after a first differing digit j.
+
+DC31 — NumberTheory.Frontdoor.variableTerm_shift_le_geometric
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/Frontdoor/VariableTailEdge.lean#L120
+  Classification: DIRECT SUPPORT / AX05; historical work pass
+  Contract: Under the same admission hypotheses, variableTerm b c (k+n)≤(1/2)^k/(w_n q_n). Supplies a termwise majorant behind DC30 and a reusable convergence proof template.
+
+DC32 — NumberTheory.Frontdoor.eventual_weight_eq_ceil
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/Frontdoor/EventualClippingEdge.lean#L126
+  Classification: DIRECT / AX05; historical work pass
+  Contract: For b≥2 and 0<σ<1, eventually w_n=ceil(q_n^exponent(σ)). Use the explicit cubic denominator growth and positive exponent to derive the new N^(2n)/w_n→0 bridge. The latter is not identical to this theorem.
+
+DC33 — NumberTheory.Frontdoor.summable_denom_rpow_neg
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/Frontdoor/GeometricGrowthEdge.lean#L53
+  Classification: DIRECT SUPPORT / AX04–AX05; historical work pass
+  Contract: For b≥2 and t>0, Summable (n↦q_n^(-t)). Useful for majorant comparison and for extracting a shared arithmetic-only parent package.
+
+DC34 — NumberTheory.Frontdoor.alphabet_ge_two_of_cutoff
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/Frontdoor/AlphabetEdge.lean#L111
+  Classification: DIRECT SUPPORT / AX05; historical work pass
+  Contract: From (n+3)^2≤ratio b n/2 obtain 2≤alphabet b σ n. Ensures the maximal admissible digit code exists, and supports a separate binary-code uncountability argument.
+
+DC35 — NumberTheory.Frontdoor.cubic_cutoff
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/Frontdoor/CubicGrowthEdge.lean#L61
+  Classification: DIRECT SUPPORT / AX05; historical work pass
+  Contract: For b≥2, (n+3)^2≤ratio b n/2 for every n. Supplies the hypothesis of DC34 (and weight positivity).
+
+DC36 — NumberTheory.Frontdoor.prefixDigits_card
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/Frontdoor/FiniteCoverEdge.lean#L38
+  Classification: DIRECT OPTIONAL QUANTITATIVE / AX06; historical work pass
+  Contract: Fintype.card (PrefixDigits b σ J)=prefixCount b σ J=∏_{j<J}alphabet b σ j. An injection of an affine fibre into this finite prefix type proves the exact cardinality bound. Bare finiteness alone needs only the finite prefix type, not this formula.
+
+DC37 — NumberTheory.Frontdoor.prefixNum_eq_imp_eq_before
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/Frontdoor/PrefixSeparationEdge.lean#L46
+  Classification: OPTIONAL / AX06 alternative prefix encoding; historical work pass
+  Contract: If c_j,d_j<ratio b j for j<n and prefixNum b c n=prefixNum b d n, then c_j=d_j for every j<n. The receiver can use integer numerators rather than tuples if desired; the existing prefix-tuple proof is simpler.
+
+DC38 — NumberTheory.Frontdoor.value_update_of_summable
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/Frontdoor/NativeTopology.lean#L73
+  Classification: ADAPTATION / AX06; historical work pass
+  Contract: If the scalar digit series is summable, replacing c_n with d changes value b c by exactly (d-c_n)/q_(n+1), with subtraction in ℝ. Template for the complex, finite-relation-weighted version, not a proof of that version.
+
+DC39 — NumberTheory.Frontdoor.cubicSystem_admitted
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/Frontdoor/ConcreteAdmission.lean#L15
+  Classification: OPTIONAL GENERAL-SYSTEM PACKAGING; historical work pass
+  Contract: For b≥2 and 0≤σ≤1, General.Admitted (cubicSystem b σ). Bundles positivity, denominator step, weight monotonicity/unboundedness and ratio admission. Does not construct either of the historical General research axiom inhabitants.
+
+
+IX. FDSP1 FINITE-GRID AND POLYNOMIAL TRANSFER DONORS
+----------------------------------------------------
+
+DC40 — NumberTheory.FrontdoorSpecialisation1.wx06_alphabet_growth
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/FRONTDOOR_SPECIALISATION_1/NATIVE_PACKAGE/BRIDGE_WX06_WX07/Supplication_01_AlphabetGrowth_uncompiled.lean#L16
+  Classification: PREPARED PROOF / OPTIONAL FDSP1 DONOR
+  Contract: For b≥2, 0<σ<1 and every m, eventually m≤alphabet b σ j. Useful if developing finite-block polynomial tests or a generic nonvanishing extension; not necessary for FDSP2's countable union of finite fibres.
+
+DC41 — NumberTheory.FrontdoorSpecialisation1.wx06_sz_fraction_le
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/FRONTDOOR_SPECIALISATION_1/NATIVE_PACKAGE/BRIDGE_WX06_WX07/Supplication_04_FiniteGridBound_uncompiled.lean#L16
+  Classification: PREPARED PROOF / GENERIC OPTIONAL ALGEBRA
+  Contract: For nonzero real multivariate polynomial R of total degree≤D and finite coordinate grids S_i of sizes≥m>0, its zero fraction in the product grid is at most D/m (as ENNReal). This is a general finite-grid bound; the polynomial nondegeneracy premise is essential.
+
+DC42 — NumberTheory.FrontdoorSpecialisation1.wx06_conditional_fraction_le
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/FRONTDOOR_SPECIALISATION_1/NATIVE_PACKAGE/BRIDGE_WX06_WX07/Supplication_04_FiniteGridBound_uncompiled.lean#L48
+  Classification: PREPARED PROOF WITH EXPLICIT READOUT / OPTIONAL
+  Contract: For a supplied nonzero block polynomial with degree bound and exact zero-readout equivalence, bounds the conditional bad grid fraction by gridBound. The exact FDSP1 response model must not be identified with the FDSP2 Dirichlet deformation without a new adapter.
+
+DC43 — NumberTheory.FrontdoorSpecialisation1.wx06_probability_bound_of_supplications
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/FRONTDOOR_SPECIALISATION_1/NATIVE_PACKAGE/BRIDGE_WX06_WX07/Supplication_05_ProductTransfer_uncompiled.lean#L30
+  Classification: CONDITIONAL RECEIVER / OPTIONAL
+  Contract: Under WX06BlockPolynomial, WX06BlockResampling, RankBlock and grid-size premises, bounds codeLaw(scalarBad) by gridBound. Does not construct the polynomial or product-resampling providers. Could inform a future almost-everywhere polynomial avoidance theorem.
+
+DC44 — NumberTheory.FrontdoorSpecialisation1.function_independent_of_scalar_good
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/FRONTDOOR_SPECIALISATION_1/NATIVE_PACKAGE/BRIDGE_WX07_WX08/Supplication_01_FunctionIndependence_uncompiled.lean#L12
+  Classification: CONDITIONAL RECEIVER / OPTIONAL
+  Contract: Given WX_FUNCTION_SPECIALISATION and nonvanishing of every scalarEval test at c, obtains FunctionIndependent for the response family. Not an unconditional algebraic-independence theorem for FDSP2; possible downstream receiver after a separately established test identification.
+
+
+X. EARLIER LACUNARY IRRATIONALITY FAMILY
+----------------------------------------
+
+DC45 — IrrationalityOperator.Intermediate.B07_lacunary_rational_shift_summable
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/Intermediate/Bridge07.lean#L61
+  Classification: HISTORICAL WORK PASS / RESTRICTED ALTERNATIVE
+  Contract: For b≥2,d≥3,e>0 and log(1+w_j)/d^j→0, ∑ w_j/(b^(d^j)+c/e) converges. The maximal FRONTDOOR digits generally fail this subexponential hypothesis; cannot replace DC29 for all admissible codes.
+
+DC46 — IrrationalityOperator.Intermediate.B07_lacunary_irrational_iff_cofinal_support
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/Intermediate/Bridge07.lean#L72
+  Classification: HISTORICAL WORK PASS / RESTRICTED EXTENSION
+  Contract: Under the same growth hypotheses, the rationally shifted lacunary series is irrational iff its positive support is cofinal. Useful for separate arithmetic specializations, not for unweighted L-value irrationality or FDSP2 independence.
+
+DC47 — IrrationalityOperator.Intermediate.E08_lacunary_tail_envelope
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/Intermediate/Edge08.lean#L25
+  Classification: SOURCE PROOF WITH EXPLICIT MAJORANT / RESTRICTED EXTENSION
+  Contract: For b≥2,d≥3, a summable natural numerator/denominator series and eventual term bound exp(-(3/4)d^j log b), obtains an eventual tail bound lacunaryV b d n=2 exp(-(3/4)d^n log b). Requires the stated majorant; no automatic transfer to maximal FRONTDOOR digits.
+
+
+XI. AHVRPNT UNIFORM DIRICHLET SERIES BOUNDS
+-------------------------------------------
+
+DC48 — GlobalTheory.LLower.norm_LSeries_le
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TsumOneDivRpowLe.lean#L46
+  Classification: HISTORICAL DONOR SOURCE / STRONG ALTERNATIVE AX04 INNER BOUND
+  Contract: For f:ℕ→ℂ with ‖f(n)‖≤1 and Re(s)>1, ‖LSeries f s‖≤Re(s)/(Re(s)-1). At Re(s)≥3 this is ≤3/2 independently of conductor. An exact donor for a weaker uniform bound; it does not alone give AX04's frozen sharper ζ(3) constant. Reuse its generic comparison pattern or prove the sharper bound as indexed.
+
+DC49 — GlobalTheory.LLower.tsum_one_div_rpow_le
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TsumOneDivRpowLe.lean#L6
+  Classification: HISTORICAL DONOR SOURCE / AX03–AX04 SUPPORT
+  Contract: For real t>1, ∑_{n≥0}1/(n+1)^t≤t/(t-1). Provides explicit p-series majorant; no primitive-character assumption.
+
+DC50 — GlobalTheory.LLower.norm_LFunction_ge
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/LeanCutout/AHVRPNT/03d04eadf1a3f54943ee2020a54492f552deaab7/project/src/Development/AbelianVarietyTheory/Proofs/GlobalInterpolation/TsumOneDivRpowLe.lean#L62
+  Classification: HISTORICAL DONOR SOURCE / OPTIONAL TWO-SIDED L-BOUND
+  Contract: For q≠0 and Re(s)>1, (Re(s)-1)/Re(s)≤‖LFunction χ s‖. Together with DC48 and the half-plane LFunction/LSeries identification this bounds |L(s,χ)| between 2/3 and 3/2 when Re(s)≥3. Individual nonvanishing is not finite-relation nonvanishing; AX03 remains necessary.
+
+
+XII. CHARACTER PHASES, EULER PRODUCTS AND COMPLETIONS
+-----------------------------------------------------
+
+DC51 — MasterPackage.AbelianDedekindLocalEuler.ROOT_PHASE_PRODUCT
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/sieg-und-heil/MasterPackage/AbelianDedekindLocalEuler_uncompiled.lean#L31
+  Classification: PREPARED PROOF / OPTIONAL CHARACTER PHASE ALGEBRA
+  Contract: For f>0 and a primitive f-th root ζ, ∏_{j<f}(1-ζ^j x)=1-x^f. Useful for finite phase decomposition and Euler factors; does not identify weighted coefficient functions.
+
+DC52 — MasterPackage.AbelianDedekindLocalEuler.primitiveFactor_euler_limit
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/sieg-und-heil/MasterPackage/AbelianDedekindLocalEuler_uncompiled.lean#L94
+  Classification: PREPARED PROOF / OPTIONAL EULER ANALYSIS
+  Contract: For a supplied literal PrimitiveFactor A and Re(s)>1, its finite prime Euler products tend to A.value s=LFunction A.character s. Relevant to future Euler-product deformations; FDSP2 currently needs only the absolutely convergent ordinary L-series.
+
+DC53 — MasterPackage.AbelianDedekindLocalEuler.FIELD_EULER_PRODUCT_ASSEMBLY
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/sieg-und-heil/MasterPackage/AbelianDedekindLocalEuler_uncompiled.lean#L135
+  Classification: CONDITIONAL RECEIVER / OPTIONAL DEDekIND EXTENSION
+  Contract: Given FieldEulerSplittingReadout K, the Dedekind zeta function equals the finite product of the supplied primitive factors for Re(s)>1. The input supplies local phase distributions, residue degrees and the ideal Euler limit. No universal existence of that readout is asserted.
+
+DC54 — LanglandsAssembly.AHVRPNTStandardCompletionBridge.completion_one_sub_nonprincipal
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/langlands-assembly/LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean#L101
+  Classification: SOURCE PROOF / OPTIONAL COMPLETION ANALYSIS
+  Contract: For primitive nonprincipal χ at positive modulus, completion χ(1-s)=χ.rootNumber * completion χ⁻¹(s). Preserve the distinct principal level-one branch. Not required in the right-half-plane FDSP2 route.
+
+DC55 — LanglandsAssembly.AHVRPNTStandardCompletionBridge.completion_eq_zero_of_LFunction_eq_zero
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/langlands-assembly/LanglandsAssembly/AHVRPNTStandardCompletionBridge.lean#L129
+  Classification: SOURCE PROOF / OPTIONAL SPECTRAL ADAPTER
+  Contract: For primitive χ and 0<Re(s)<1, LFunction χ s=0 implies completion χ s=0. Useful for exact PLSI/GRH normalization; does not prove any zero confinement.
+
+
+XIII. CROSS-PROJECT FINITE MOMENTS, DOMINANCE AND COUNTABILITY
+--------------------------------------------------------------
+
+DC56 — Zeta7Spine.WeightedVandermonde.det_weightedHankel_ne_zero
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/attack-on-zeta-odd/Zeta7Spine/WeightedVandermonde.lean#L68
+  Classification: SOURCE PROOF / OPTIONAL FINITE-MOMENT ALGEBRA
+  Contract: For injective rational nodes z:Fin h→ℚ and nonzero rational weights w_j, det((∑_j w_j z_j^(i+l))_(i,l))≠0. Finite moment separation/rank method for possible finite Dirichlet coefficient probes. Exact theorem is over ℚ; complex coefficient transfer and actual finite-rank adapter are not supplied.
+
+DC57 — Zeta7Spine.WeightedVandermonde.det_residueWeightedHankel
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/attack-on-zeta-odd/Zeta7Spine/WeightedVandermonde.lean#L144
+  Classification: SOURCE PROOF / OPTIONAL DETERMINANT IDENTITY
+  Contract: For injective rational nodes z and rational numerators b_j, the residue-weighted Hankel determinant equals (-1)^(h(h-1)/2)∏b_j, using weights b_j/∏_{l≠j}(z_j-z_l). Potential exact finite interpolation supply, not a substitute for DC25.
+
+DC58 — Zeta7Spine.QuadraticDecay.quadratic_decay_threshold
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/attack-on-zeta-odd/Zeta7Spine/QuadraticDecay.lean#L40
+  Classification: SOURCE PROOF / ADAPTATION AX05
+  Contract: For c>0 and natural b>0, eventually every v with 0<v≤exp(-c k²) satisfies |v| b^k<1. Generic exponential-vs-quadratic-exponential threshold. Useful proof pattern for growth dominance; proving a suitable bound on 1/w_k and the exact limit in AX05 still requires a bridge.
+
+DC59 — MasterPackage.IndependentFixedHeightInverse.OFF_DIAGONAL_PROBE_ERROR_LE_HALF_SUP
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/sieg-und-heil/MasterPackage/IndependentFixedHeightInverse_uncompiled.lean#L92
+  Classification: PREPARED PROOF / ANALOGOUS DOMINANCE MECHANISM
+  Contract: For the existing encoded real mass sequences and fixed Poisson probe, |fixedProbeDifference(a,b,m)-massDifference(a,b,m)|≤massSup(a,b)/2. A concrete leading-term/error dominance construction (diagonal split at line 64). Different kernel/normalization; cannot directly discharge complex late-digit separation.
+
+DC60 — MasterPackage.IndependentCountableSharpTests.testKeys_surjective
+  Source: https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/sieg-und-heil/MasterPackage/IndependentCountableSharpTests_uncompiled.lean#L175
+  Classification: PREPARED PROOF / OPTIONAL COUNTABLE INDEX TEMPLATE
+  Contract: The explicitly chosen enumeration ℕ→TestKey is surjective, with TestKey=PrimitiveKey×ℕ×ℕ and PrimitiveKey retaining positive modulus and primitive character. Similar to DC28; reuse its dependent-index organization only if needed. FDSP2 already has prepared Countable instances and no sharp-test convergence premise is needed.
+
+
+XIV. HISTORICAL WORK EVIDENCE AND USE BOUNDARY
+---------------------------------------------
+
+The historical parent module work-pass anchors are recorded in
+https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/FRONTDOOR_SPINE.json.
+They are exact-revision receipts, not proof validation of this register.
+
+  DC29–DC31: VariableTailEdge, source 1854b7c35367dd3f26e6e0489b4c6628c4c739ca,
+      request frontdoor-edge-variabletail-20261206-r1-e09, run 47695217420,
+      job 146226603494, exit 0.
+  DC32: EventualClippingEdge, source ae0eb9424b2d7713da6c99ef9fbdb749b5ca282e,
+      request frontdoor-edge-eventualclip-20261206-r1-e09,
+      run 47694605174, job 146224673560, exit 0.
+  DC33: GeometricGrowthEdge, source 7d67752c4ccd626b51ba8857bb2e50fe03a61b95,
+      request frontdoor-edge-geometric-20261206-r1-e09,
+      run 47693746925, job 146221956177, exit 0.
+  DC34: AlphabetEdge, source 5c2d3056052d0d77d7a1bc027e351ad41638d7a1,
+      request frontdoor-edge-alphabet-20261206-191547-r2-e09,
+      run 47691255964, job 146214109845, exit 0.
+  DC35: CubicGrowthEdge, source 5c2d3056052d0d77d7a1bc027e351ad41638d7a1,
+      request frontdoor-edge-growth-20261206-r1-e05,
+      run 47691843536, job 146215957780, exit 0.
+  DC36: FiniteCoverEdge, source a8470321770587dc90a7bfe95f9c3346a870f3bb,
+      request frontdoor-edge-finitecover-20261206-r1-e05,
+      run 47695878364, job 146228684126, exit 0.
+  DC37: PrefixSeparationEdge, source 9fa3e86da796fd42aab2c7b9fcab97ac10d43acc,
+      request frontdoor-edge-prefixseparation-20261206-r1-e09,
+      run 47697640247, job 146234233761, exit 0.
+  DC38: NativeTopology, source a8470321770587dc90a7bfe95f9c3346a870f3bb,
+      request frontdoor-bridge-nativetopology-20261206-r1-e09,
+      run 47695878364, job 146228684120, exit 0.
+  DC39: ConcreteAdmission, source 1854b7c35367dd3f26e6e0489b4c6628c4c739ca,
+      request frontdoor-bridge-admission-20261206-r1-e05,
+      run 47695437644, job 146227276593, exit 0.
+  DC45–DC46: B07 historical work pass, source
+      90544e9d27c95ad6648e8546d6faf2c19d0193e7, run 47659711987,
+      attempt 1, job 146114263576, leaner-e-05, exit 0;
+      https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_01.txt [AU-041].
+      Same Bridge07 theorem text had been compared at the preceding
+      inspected source 6289f5077bdc1d43fd2ecfc10e1ad110c8a126da.
+
+Other supplement declarations are source references only unless a
+separate exact source/target work receipt is recovered. No evidence
+is inferred from filenames, successful import graphs, or historical
+A-Tier nomenclature.
+
+XV. CURRENT FDSP2 RECEIVER MAP
+------------------------------
+
+Direct parent suppliers: DC29, DC30, DC32.
+Supporting parent arithmetic: DC31, DC33–DC35.
+Quantitative fibre counting: DC36 (DC37 optional).
+Alternative bound donor: DC48–DC49 (not a replacement for ζ(3)).
+Useful optional future extension: DC40–DC44 polynomial grid method,
+DC51–DC55 Euler/functional equation, DC56–DC58 moment/growth algebra.
+
+Local construction is also progressing independently:
+  https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY/supplication_02/UniformDirichletBound_uncompiled.lean
+    ax04_inner_term_le, ax04_inner_norm_summable, ax04_uniform_bound:
+    existing prepared proofs at this source; DC27 is the proposed
+    public export of the inner uniform bound.
+  https://github.com/randogelist/attack-on-stokes/blob/de9c335cca478d6b1ec44e132373f27ba01ab718/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS/supplication_03/LateDigitSeparation_uncompiled.lean
+    ax06_late_digit_separation: prepared proof body, consuming the
+    explicit AX03 output, AX04, AX05 and g≠0, establishing the
+    quantitative first-different-digit lower bound.
+
+These local source anchors do not increase the DC count or alter the
+capstone's explicit premises. No proof file is changed by this register.
+The current direct supply cut remains parent arithmetic plus the
+elementary Mathlib-based Dirichlet core; the additional spectral
+providers, historical research axioms and conditional packages are
+NOT new dependencies of FDSP2.
+
+Combined register: DC01–DC60 (60 distinct entries).
+Existing declaration references: 55.
+Proposed public elementary exports: 5.
+Supplement additions: 32 existing declaration references.
+No changes to project goal, classification, proof imports or provider pin.
+No Lean/Lake/kernel audit, explicit hashing, worker assignment, CI
+submission or polling, native proof claim, or certification promotion.
