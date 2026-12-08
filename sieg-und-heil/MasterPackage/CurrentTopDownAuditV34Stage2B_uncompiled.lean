@@ -1,0 +1,21 @@
+import MasterPackage.AffineSingularSeriesConvergenceStage2BV34_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# V34 Stage-2B audit — UNCOMPILED
+
+This audit contains only absolute summability and genuine positivity of the
+affine singular product.  It carries no native work-pass or certification
+claim.
+-/
+
+#check MasterPackage.AffineSingularSeriesConvergenceStage2BV34.ELIGIBLE_SINGULAR_FACTOR_ABS_SUMMABLE
+#check MasterPackage.AffineSingularSeriesConvergenceStage2BV34.ELIGIBLE_SINGULAR_SERIES_CONVERGES_AND_POSITIVE
+#check MasterPackage.AffineSingularSeriesConvergenceStage2BV34.ELIGIBLE_SINGULAR_SERIES_CONVERGES
+#check MasterPackage.AffineSingularSeriesConvergenceStage2BV34.ELIGIBLE_SINGULAR_SERIES_POSITIVE
+
+#print axioms MasterPackage.AffineSingularSeriesConvergenceStage2BV34.ELIGIBLE_SINGULAR_FACTOR_ABS_SUMMABLE
+#print axioms MasterPackage.AffineSingularSeriesConvergenceStage2BV34.ELIGIBLE_SINGULAR_SERIES_CONVERGES_AND_POSITIVE
+#print axioms MasterPackage.AffineSingularSeriesConvergenceStage2BV34.ELIGIBLE_SINGULAR_SERIES_CONVERGES
+#print axioms MasterPackage.AffineSingularSeriesConvergenceStage2BV34.ELIGIBLE_SINGULAR_SERIES_POSITIVE
