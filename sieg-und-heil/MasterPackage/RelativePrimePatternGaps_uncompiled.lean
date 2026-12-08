@@ -179,7 +179,10 @@ theorem AFFINE_CORRELATION_TO_RELATIVE_WINDOW_HITS
         (q : ℝ) * (w : ℝ) ≤ 2 * (X : ℝ) := hwhi
         _ < (ε * (q : ℝ)) * (X : ℝ) := hh
         _ = (q : ℝ) * (ε * (X : ℝ)) := by ring
-    exact (mul_lt_mul_left hqr).mp hmul
+    by_contra hnot
+    have hge : ε * (X : ℝ) ≤ (w : ℝ) := le_of_not_gt hnot
+    have hmul' := mul_le_mul_of_nonneg_left hge hqr.le
+    exact (not_lt_of_ge hmul') hmul
   obtain ⟨n, hn, hnY, hp⟩ := hK X Y
     ((le_max_left K q).trans hX) hXY hWidth
   have hnYr : (n : ℝ) ≤ (Y : ℝ) := by exact_mod_cast hnY
