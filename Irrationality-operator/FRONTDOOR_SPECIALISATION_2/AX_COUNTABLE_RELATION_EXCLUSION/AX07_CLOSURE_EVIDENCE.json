@@ -62,8 +62,29 @@
     "status": "EXISTING_STATIC_IMPORT_AND_CALL_CONFIRMED",
     "inspected_commit": "6336a5f71d5c1b1ad7166f591e94b4afc724adc9"
   },
-  "evidence_boundary": "Both passes are bound to their exact requested source commits; no new native check of later main or the FDSP2 receiver is claimed. No separate axiom audit was performed. No final certification, database admission or binary publication.",
+  "evidence_boundary": "All three native work passes are bound to their exact requested source commits. The isolated final receiver has a native work pass; the full FDSP2 Main_uncompiled module and subsequent main revisions are not verified by these receipts. No separate axiom audit was performed. No final certification, database admission or binary publication.",
   "final_certification": false,
   "database_admission": false,
-  "published_binary": false
+  "published_binary": false,
+  "receiver_native_work_pass": {
+    "signal": "AX07_FDSP2_RECEIVER_PASS",
+    "source_commit": "0fa8cf03352b65f714cbbca678b226686950ff24",
+    "theorem": "NumberTheory.FrontdoorSpecialisation2.FRONTDOOR_SPECIALISATION_2_of_summable_and_finite_fibers",
+    "request_id": "fdsp2-ax07-receiver-0fa8cf03-e07-r1",
+    "scheduler_commit": "36e2261ac783e98fcbcc427b067e55464afd757e",
+    "worker": "leaner-e-07",
+    "package": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.AX_COUNTABLE_RELATION_EXCLUSION.FDSP2Receiver_uncompiled:leanArts",
+    "run_id": 48153617736,
+    "job_id": 147787134023,
+    "attempt": 1,
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T20:26:30.594108+00:00",
+    "build_jobs": 3496,
+    "log_url": "https://github.com/randogelist/test/actions/runs/48153617736/job/147787134023",
+    "remaining_inputs": [
+      "DirichletLSeriesSummable for every admissible b, σ (AX04 output)",
+      "DirichletFiniteRelationFibers for every admissible b, σ (AX06 output)"
+    ]
+  }
 }
