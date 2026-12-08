@@ -74,4 +74,31 @@ theorem exists_injective_tail_moment_block
       hli.comp e e.injective
     simpa [J, f] using hli'
 
+/--
+If the columns of a square real matrix are linearly independent, its
+determinant is nonzero. This is the matrix bridge needed to turn the
+selected moment-vector basis into the WX05 covariance determinant.
+-/
+theorem det_ne_zero_of_column_linearIndependent
+    {d : ℕ} (M : Matrix (Fin d) (Fin d) ℝ)
+    (hli : LinearIndependent ℝ (fun j : Fin d => fun i : Fin d => M i j)) :
+    M.det ≠ 0 := by
+  have hrows : LinearIndependent ℝ (Matrix.transpose M).row := by
+    simpa only [Matrix.row_transpose] using hli
+  have hinj : Function.Injective (Matrix.transpose M).vecMul :=
+    Matrix.vecMul_injective_iff.mpr hrows
+  have hnoKernel :
+      ¬ ∃ v : Fin d → ℝ, v ≠ 0 ∧ v ᵥ* Matrix.transpose M = 0 := by
+    rintro ⟨v, hv, hv0⟩
+    have hz : (Matrix.transpose M).vecMul v =
+        (Matrix.transpose M).vecMul 0 := by
+      simpa using hv0
+    exact hv (hinj hz)
+  have hdet : (Matrix.transpose M).det ≠ 0 := by
+    intro hz
+    obtain ⟨v, hv, hv0⟩ :=
+      Matrix.exists_vecMul_eq_zero_iff.mpr hz
+    exact hnoKernel ⟨v, hv, hv0⟩
+  simpa [Matrix.det_transpose] using hdet
+
 end NumberTheory.FrontdoorSpecialisation1.WX05
