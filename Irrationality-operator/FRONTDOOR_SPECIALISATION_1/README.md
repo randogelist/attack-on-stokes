@@ -1,5 +1,17 @@
 # FRONTDOOR_SPECIALISATION_1
 
+## Canonical node–bridge layout
+
+The public native package now lives in [NATIVE_PACKAGE](NATIVE_PACKAGE/README.md).
+Its [SUB_PACKAGE_MAIN.lean](NATIVE_PACKAGE/SUB_PACKAGE_MAIN.lean) is the
+mandatory target import; [SPINE.json](NATIVE_PACKAGE/SPINE.json) records the
+named WX nodes and numbered bridge supplications. Each original WX directory
+retains its B-Tier TXT and a public compatibility facade. The original source
+paths referenced below remain usable as compatibility imports. WX09 is
+optional and is not included in the mandatory opt-in library. The main and
+conditional theorem statements, proof bodies, existing assumptions, and
+project goal are unchanged. This structural migration is uncompiled.
+
 **Repository:** randogelist/attack-on-stokes  
 **Package:** Irrationality-operator/FRONTDOOR_SPECIALISATION_1 (isolated opt-in package)  
 **Working branch:** main  

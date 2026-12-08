@@ -1,0 +1,5 @@
+import FRONTDOOR_SPECIALISATION_1.NATIVE_PACKAGE.WX_FIXED_PRIME_SCALING_uncompiled
+import FRONTDOOR_SPECIALISATION_1.NATIVE_PACKAGE.BRIDGE_WX03_WX04.SUB_PACKAGE_MAIN
+
+/-! Stable public facade for WX03. Canonical proof modules are in
+FRONTDOOR_SPECIALISATION_1/NATIVE_PACKAGE. Prepared source; not native-verified. -/

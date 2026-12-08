@@ -1,0 +1,5 @@
+import FRONTDOOR_SPECIALISATION_1.NATIVE_PACKAGE.WX_PADIC_RESIDUE_MAP_uncompiled
+import FRONTDOOR_SPECIALISATION_1.NATIVE_PACKAGE.BRIDGE_WX01_WX02.SUB_PACKAGE_MAIN
+
+/-! Stable public facade for WX01. Canonical proof modules are in
+FRONTDOOR_SPECIALISATION_1/NATIVE_PACKAGE. Prepared source; not native-verified. -/

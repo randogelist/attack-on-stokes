@@ -1,0 +1,172 @@
+{
+  "root": "FRONTDOOR_SPECIALISATION_1",
+  "target": "Main_uncompiled.lean",
+  "conditional_target": "ConditionalMain_uncompiled.lean",
+  "native_package": {
+    "folder": "NATIVE_PACKAGE",
+    "entrypoint": "SUB_PACKAGE_MAIN.lean",
+    "shared_core": "Core_uncompiled.lean",
+    "spine": [
+      {
+        "type": "node",
+        "id": "WX01",
+        "file": "WX_PADIC_RESIDUE_MAP_uncompiled.lean",
+        "b_tier_index": "../WX_PADIC_RESIDUE_MAP/B-Tier.txt"
+      },
+      {
+        "type": "bridge",
+        "from": "WX01",
+        "to": "WX02",
+        "folder": "BRIDGE_WX01_WX02",
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "supplications": [
+          "Supplication_01_Source_uncompiled.lean",
+          "Supplication_02_Valuation_uncompiled.lean",
+          "Supplication_03_Residue_uncompiled.lean",
+          "Supplication_04_Kernel_uncompiled.lean",
+          "Supplication_05_CoordinateKernel_uncompiled.lean"
+        ],
+        "state": "Selected residue construction and rank/kernel readouts prepared; broader source alignment separate."
+      },
+      {
+        "type": "node",
+        "id": "WX02",
+        "file": "WX_KREIN_PADIC_INTERSECTION_uncompiled.lean",
+        "b_tier_index": "../WX_KREIN_PADIC_INTERSECTION/B-Tier.txt"
+      },
+      {
+        "type": "bridge",
+        "from": "WX02",
+        "to": "WX03",
+        "folder": "BRIDGE_WX02_WX03",
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "supplications": [
+          "Supplication_01_RankNullity_uncompiled.lean"
+        ],
+        "state": "Rank-nullity bridge prepared; actual WX02 positivity and inhabitant remain open."
+      },
+      {
+        "type": "node",
+        "id": "WX03",
+        "file": "WX_FIXED_PRIME_SCALING_uncompiled.lean",
+        "b_tier_index": "../WX_FIXED_PRIME_SCALING/B-Tier.txt"
+      },
+      {
+        "type": "bridge",
+        "from": "WX03",
+        "to": "WX04",
+        "folder": "BRIDGE_WX03_WX04",
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "supplications": [
+          "Supplication_01_Truncation_uncompiled.lean",
+          "Supplication_02_RankLower_uncompiled.lean",
+          "Supplication_03_DimensionLimit_uncompiled.lean",
+          "Supplication_04_ConstructedResidue_uncompiled.lean"
+        ],
+        "state": "Both fixed-prime scaling constructors and rank readouts prepared, conditional on WX02."
+      },
+      {
+        "type": "node",
+        "id": "WX04",
+        "file": "WX_PRIME_LOCAL_SPECTRAL_LIMIT_uncompiled.lean",
+        "b_tier_index": "../WX_PRIME_LOCAL_SPECTRAL_LIMIT/B-Tier.txt"
+      },
+      {
+        "type": "bridge",
+        "from": "WX04",
+        "to": "WX05",
+        "folder": "BRIDGE_WX04_WX05",
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "supplications": [
+          "Supplication_01_TraceNormalization_uncompiled.lean"
+        ],
+        "state": "Finite normalization identities prepared; actual real spectral positivity and prime-sensitive spread open."
+      },
+      {
+        "type": "node",
+        "id": "WX05",
+        "file": "WX_PRIME_COVARIANCE_MOMENT_RANK_uncompiled.lean",
+        "b_tier_index": "../WX_PRIME_COVARIANCE_MOMENT_RANK/B-Tier.txt"
+      },
+      {
+        "type": "bridge",
+        "from": "WX05",
+        "to": "WX06",
+        "folder": "BRIDGE_WX05_WX06",
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "supplications": [
+          "Supplication_01_MomentTailSelection_uncompiled.lean"
+        ],
+        "state": "Pointwise late-moment selection prepared; actual covariance independence and fixed-block uniformization open."
+      },
+      {
+        "type": "node",
+        "id": "WX06",
+        "file": "WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE_uncompiled.lean",
+        "b_tier_index": "../WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE/B-Tier.txt"
+      },
+      {
+        "type": "bridge",
+        "from": "WX06",
+        "to": "WX07",
+        "folder": "BRIDGE_WX06_WX07",
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "supplications": [
+          "Supplication_01_AlphabetGrowth_uncompiled.lean",
+          "Supplication_02_GridSmall_uncompiled.lean",
+          "Supplication_03_BlockPolynomial_uncompiled.lean",
+          "Supplication_04_FiniteGridBound_uncompiled.lean",
+          "Supplication_05_ProductTransfer_uncompiled.lean"
+        ],
+        "state": "Conditional receiver and grid lemmas prepared; two local provider proofs remain."
+      },
+      {
+        "type": "node",
+        "id": "WX07",
+        "file": "WX_FUNCTION_SPECIALISATION_uncompiled.lean",
+        "b_tier_index": "../WX_FUNCTION_SPECIALISATION/B-Tier.txt"
+      },
+      {
+        "type": "bridge",
+        "from": "WX07",
+        "to": "WX08",
+        "folder": "BRIDGE_WX07_WX08",
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "supplications": [
+          "Supplication_01_FunctionIndependence_uncompiled.lean"
+        ],
+        "state": "Existing scalar-to-function receiver prepared; WX07 specialization provider and independent WX08 null transfer not yet implemented."
+      },
+      {
+        "type": "node",
+        "id": "WX08",
+        "file": "WX_FRONTDOOR_HAUSDORFF_TRANSFER_uncompiled.lean",
+        "b_tier_index": "../WX_FRONTDOOR_HAUSDORFF_TRANSFER/B-Tier.txt"
+      }
+    ]
+  },
+  "optional_extension": {
+    "target": "MainAX_uncompiled.lean",
+    "entrypoint": "NATIVE_PACKAGE/OPTIONAL_SUB_PACKAGE_MAIN.lean",
+    "spine": [
+      {
+        "type": "bridge",
+        "from": "WX08",
+        "to": "WX09",
+        "folder": "BRIDGE_WX08_WX09",
+        "entrypoint": "SUB_PACKAGE_MAIN.lean",
+        "supplications": [
+          "Supplication_01_AXReconstruction_uncompiled.lean"
+        ],
+        "state": "Optional AX reconstruction receiver prepared; actual AX-family identification open."
+      },
+      {
+        "type": "node",
+        "id": "WX09",
+        "file": "WX_AX_PRIME_FAMILY_IDENTIFICATION_uncompiled.lean",
+        "b_tier_index": "../WX_AX_PRIME_FAMILY_IDENTIFICATION/B-Tier.txt"
+      }
+    ]
+  },
+  "semantics": "Ordering is an architectural register, not an assertion that the source node implies the next node. WX08 transfer is independent of WX07; WX09 optional. Every node and bridge remains prepared/uncompiled."
+}
