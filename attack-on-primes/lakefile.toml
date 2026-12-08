@@ -94,6 +94,12 @@ name = "FactorExtremaMellin"
 name = "FactorExtremaMellinWorkCheck"
 
 [[lean_lib]]
+name = "FactorExtremaGibbs"
+
+[[lean_lib]]
+name = "FactorExtremaGibbsWorkCheck"
+
+[[lean_lib]]
 name = "FactorExtremaPrimeSupport"
 
 [[lean_lib]]
