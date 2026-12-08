@@ -123,7 +123,7 @@ theorem MIDPOINT_NODE_ERROR (j : ℕ) (hj : j<J) :
   rw [show gaussianUnitMomentValue T N k J j =
     (gaussianUnitMomentValueReal T N k J j:ℂ) by
       simp [gaussianUnitMomentValue,gaussianUnitMomentValueReal]]
-  simpa only [Complex.norm_real,Real.norm_eq_abs] using hreal
+  simpa only [Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs] using hreal
 
 /-- The uniform rational-rounding radius plus the analytic Gaussian tail. -/
 def totalNodeError (T : ℝ) (N k : ℕ) : ℝ :=
