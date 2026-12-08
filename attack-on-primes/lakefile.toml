@@ -181,4 +181,10 @@ name = "MonsterTheoremStrict"
 name = "MonsterTheoremStrictWorkCheck"
 
 [[lean_lib]]
+name = "MonsterTheoremOptimality"
+
+[[lean_lib]]
+name = "MonsterTheoremOptimalityWorkCheck"
+
+[[lean_lib]]
 name = "MonsterTheoremRigidity"
