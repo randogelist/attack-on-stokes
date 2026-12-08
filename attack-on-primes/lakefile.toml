@@ -94,10 +94,22 @@ name = "FactorExtremaOrbit"
 name = "FactorExtremaOrbitWorkCheck"
 
 [[lean_lib]]
+name = "FactorExtremaExponentBox"
+
+[[lean_lib]]
+name = "FactorExtremaExponentBoxWorkCheck"
+
+[[lean_lib]]
 name = "FactorExtremaRank"
 
 [[lean_lib]]
 name = "FactorExtremaRankWorkCheck"
+
+[[lean_lib]]
+name = "FactorExtremaStripping"
+
+[[lean_lib]]
+name = "FactorExtremaStrippingWorkCheck"
 
 [[lean_lib]]
 name = "FactorExtremaMellin"
