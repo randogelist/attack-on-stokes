@@ -1,0 +1,50 @@
+name = "CollatzFrontierAZeroDensity"
+version = "0.2.0"
+defaultTargets = ["FrontierAZeroDensity"]
+
+[[require]]
+name = "NativeMathlib433"
+path = "../../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "FrontierAZeroDensity"
+
+[[lean_lib]]
+name = "FrontierAActualProfile"
+roots = ["ActualRestartProfile"]
+globs = [
+  "ActualRestartProfile",
+  "ActualRestartProfileCore",
+  "ActualRestartProfileMass",
+  "ActualRestartProfileMax",
+  "BoundaryAndBlocks",
+  "BrutalChain",
+  "FocusedImports",
+  "HypothesisDischarge",
+  "Dagger.Harmonic",
+  "Dagger.DensityTransfer",
+  "Dagger.Restart",
+  "Dagger.Partition",
+  "Framework.RankToCollatz",
+  "Framework.JointDynamics"
+]
+
+[[lean_lib]]
+name = "FrontierADirectBasin"
+roots = ["DirectBasinClosure"]
+globs = ["DirectBasinClosure"]
+
+[[lean_lib]]
+name = "FrontierAHardTarget"
+roots = ["FrontierTarget"]
+globs = ["FrontierTarget"]
+
+[[lean_lib]]
+name = "FrontierAMazurAnchor"
+roots = ["MazurLiteratureAnchor"]
+globs = ["MazurLiteratureAnchor"]
+
+[[lean_lib]]
+name = "FrontierAZeroDensityClosure"
+roots = ["ZeroDensityClosure"]
+globs = ["ZeroDensityClosure"]

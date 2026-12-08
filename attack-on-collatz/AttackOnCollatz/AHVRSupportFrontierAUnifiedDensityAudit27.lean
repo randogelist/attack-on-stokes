@@ -1,0 +1,7 @@
+import AttackOnCollatz.AHVRSupportFrontierAUnifiedDensity27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.COFINAL_GENERATED_CHECKS_IFF_FAILURE_HARMONIC_SMALL_27
+#print axioms AttackOnCollatz.SATURATED_UNCOVERED_HARMONIC_SMALL_IFF_GENERATED_FAILURE_HARMONIC_SMALL_27
+#print axioms AttackOnCollatz.FRONTIER_A_UNIFIED_HARMONIC_DENSITY_QUADRUPLE_27

@@ -1,0 +1,6 @@
+import AttackOnCollatz.AHVRSupportFrontierAGeneratedScheduleReceiver27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.FrontierAGeneratedPrimeBatchSchedule27.collatzConjecture
+#print axioms AttackOnCollatz.AHVRPNT_MAZUR_RECEIVER_COLLATZ_OF_COFINAL_GENERATED_PRIME_SCHEDULE_27

@@ -1,0 +1,8 @@
+import AttackOnCollatz.AHVRSupportFrontierAPrimePredecessorLogMass27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.PRIME_PREDECESSOR_TAIL_LOG_MASS_POS_IFF_COUNT_POS_27
+#print axioms AttackOnCollatz.ELIGIBLE_BAD_BASIN_PRIME_LOG_MASS_COFINAL_IFF_TAIL_COUNT_27
+#print axioms AttackOnCollatz.ahvrpntMazurPrimeSupportReceiver27_of_primeLogMass
+#print axioms AttackOnCollatz.COLLATZ_OF_PRIME_LOG_MASS_AND_COFINAL_GENERATED_CHECKS_27

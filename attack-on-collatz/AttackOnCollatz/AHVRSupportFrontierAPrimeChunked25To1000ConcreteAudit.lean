@@ -1,0 +1,10 @@
+import AttackOnCollatz.AHVRSupportFrontierAPrimeChunked25To1000Concrete
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.frontierAPrimeChunk25GroupA_check
+#print axioms AttackOnCollatz.frontierAPrimeChunk25GroupB_check
+#print axioms AttackOnCollatz.frontierAPrimeChunk25GroupC_check
+#print axioms AttackOnCollatz.frontierAPrimeChunk25GroupD_check
+#print axioms AttackOnCollatz.FrontierAPrimeChunked25To1000Witness27.reachesOne
+#print axioms AttackOnCollatz.FRONTIER_A_PRIME_CUTOFF_1000_CHUNKED_25_CERTIFIED

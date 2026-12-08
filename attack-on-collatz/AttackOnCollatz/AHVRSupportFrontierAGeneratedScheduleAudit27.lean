@@ -1,0 +1,7 @@
+import AttackOnCollatz.AHVRSupportFrontierAGeneratedSchedule27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.frontierAGeneratedPrimeCoalescenceBatch27_check_mono
+#print axioms AttackOnCollatz.FrontierAGeneratedPrimeBatchSchedule27.batchFamily
+#print axioms AttackOnCollatz.FrontierAGeneratedPrimeBatchSchedule27.primeSupport
