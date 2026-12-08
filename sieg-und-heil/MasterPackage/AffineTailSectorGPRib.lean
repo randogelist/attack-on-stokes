@@ -98,10 +98,14 @@ theorem AFFINE_TAIL_SECTOR_TO_TRACE
       by_cases hEligible : S.Eligible
       · obtain ⟨X₀, _hRX₀, hcount⟩ :=
           h S hEligible (decodedAffineRadius task)
+        have hcard :
+            0 < ((Finset.Icc (decodedAffineRadius task) X₀).filter
+              (fun n => S.PrimePatternAt n)).card := by
+          simpa [ArithmeticSpecialisations.affineTailPrimePatternCount] using hcount
         have hnonempty :
             ((Finset.Icc (decodedAffineRadius task) X₀).filter
               (fun n => S.PrimePatternAt n)).Nonempty :=
-          Finset.card_pos.mp hcount
+          Finset.card_pos.mp hcard
         obtain ⟨n, hn⟩ := hnonempty
         have hmem := Finset.mem_filter.mp hn
         have hinterval := Finset.mem_Icc.mp hmem.1
