@@ -30,7 +30,7 @@ theorem UNSQUASH_DIFFERENCE_BOUND {u v : ℝ}
       |(u-v)*(1-|v|) + v*(|u|-|v|)| ≤ |u-v| := by
     calc
       _ ≤ |(u-v)*(1-|v|)| + |v*(|u|-|v|)| := abs_add_le _ _
-      _ = |u-v|*(1-|v|) + |v|*||u|-|v|| := by
+      _ = |u-v|*(1-|v|) + |v| * | |u| - |v| | := by
         rw [abs_mul, abs_mul, abs_of_pos dv]
       _ ≤ |u-v|*(1-|v|) + |v|*|u-v| :=
         add_le_add_left
