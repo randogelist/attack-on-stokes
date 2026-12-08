@@ -35,8 +35,32 @@
     "log_url": "https://github.com/randogelist/test/actions/runs/48153321248/job/147786056558"
   },
   "repair": "Add relationShift to simp-only unfold list in ax06_worker02_differenceTerm_norm. No theorem signature or bound changed.",
-  "repair_native_result": "UNKNOWN",
+  "repair_native_result": "NATIVE_WORK_PASS",
   "final_certification": false,
   "database_admission": false,
-  "published_binary": false
+  "published_binary": false,
+  "receiver_work_pass": {
+    "source_commit": "42413919c5e8b4e9c0cd1836b7b74b93792ac507",
+    "scheduler_commit": "ac618a357ffdcd25e9ef194fb3e9e87b725c5a8d",
+    "request_id": "fdsp2-ax06-receiver-42413919-e02-r2",
+    "worker": "leaner-e-02",
+    "package": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.Worker02Receiver_uncompiled:leanArts",
+    "run_id": 48153683214,
+    "job_id": 147787343682,
+    "attempt": 1,
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T20:26:50.019097+00:00",
+    "build_jobs": 3515,
+    "theorem": "NumberTheory.FrontdoorSpecialisation2.ax06_worker02_receiver",
+    "theorem_type": "AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS K",
+    "reported_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "nonblocking_warnings": 3,
+    "scope": "Exact AX06 bridge; original upstream mathematical arguments are retained inside the frozen proposition. Does not close AX03-AX05 or the full FDSP2 theorem.",
+    "log_url": "https://github.com/randogelist/test/actions/runs/48153683214/job/147787343682"
+  }
 }
