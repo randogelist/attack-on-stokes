@@ -1,0 +1,187 @@
+WX06 | B-TIER NATIVE PACKAGE INDEX
+===================================
+Project: randogelist/attack-on-stokes
+Branch: main
+Scope: Irrationality-operator/FRONTDOOR_SPECIALISATION_1/WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE
+Subject: Finite-block dominance
+Parent target: FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE
+Source inspection: 0ad257c86a99592067c2748d6c5dfe60e1678805
+Foundation: Lean 4.33.0 / vendored NativeMathlib433
+Mathlib source pin: db584cd6d46c92f209a44c0f1c829460d327499d
+Provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78 (unchanged)
+Classification: B-Tier indexed mathematical derivation; uncompiled.
+
+1. FIXED ENDPOINT CONTRACT
+--------------------------
+Fix P and the SAME measure family nu as WX04/WX05. For a ScalarTest T
+let d=T.1, Q=T.2.2.2.1, D=polyDegree Q. For a fixed injective block J,
+RankBlock supplies an almost-everywhere nonzero covariance determinant
+at some point of the real digit box. For every integer m>0 bounded by
+all selected alphabet sizes the frozen WX06 record requires
+
+  codeLaw(scalarBad P nu b s T) <= ENNReal.ofReal(d*D/m).
+
+Its other two fields are alphabet_growth and grid_small. The existing
+scalar_bad_null theorem combines these three fields with WX05.
+No additional prime-family or independence assumption is needed for
+the local dominance proof beyond the actual positive compactly
+supported measure family, digit bounds and RankBlock.
+
+2. NATIVE PROJECT PACKAGE INDEX
+-------------------------------
+N00  Core_uncompiled.lean: QPoly, evalQPoly, polyDegree, ScalarTest,
+     scalarBad, replaceBlock, covarianceMatrix.
+N01  WX05/Input_uncompiled.lean (full folder name in repository).
+     RankBlock and WX_PRIME_COVARIANCE_MOMENT_RANK.
+N02  Frontdoor.CodingMeasureEdge, Frontdoor.NativeCodingMeasure,
+     Frontdoor.PrefixGridEdge: uniform digit law, product law and
+     finite grid/cylinder counts.
+N03  Frontdoor.DenominatorEdge, Frontdoor.AlphabetEdge,
+     Frontdoor.CubicGrowthEdge, Frontdoor.WeightAdmissionEdge:
+     denominator and ratio growth, digit admissibility.
+N04  Frontdoor.EventualClippingEdge, Frontdoor.InteriorWeightEdge,
+     Frontdoor.GeometricGrowthEdge, Frontdoor.ClippingCriterionEdge:
+     eventual ceiling and denom_sq_le_twice_ratio.
+N05  Frontdoor.VariableTailEdge: uniform summable digit-series
+     majorants and continuity/measurability route.
+N06  NativeMathlib433 / Mathlib.Algebra.MvPolynomial.Basic,
+     Eval, Degrees: actual sparse polynomial conversion, evaluation,
+     degree bound and denominator clearing.
+N07  NativeMathlib433 / Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv:
+     strict derivative and open local image. The derivative must be
+     identified with the exact covariance matrix.
+N08  NativeMathlib433 / Mathlib.Algebra.MvPolynomial.SchwartzZippel:
+     dependent finite-grid polynomial bound.
+N09  NativeMathlib433 / Mathlib.Data.ENNReal.Real,
+     Mathlib.Algebra.Order.Archimedean.Basic:
+     gridBound can be made arbitrarily small, including epsilon=top.
+N10  NativeMathlib433 / Mathlib.Probability.ProductMeasure,
+     Mathlib.MeasureTheory.Measure.Prod,
+     Mathlib.MeasureTheory.Integral.Lebesgue.Basic:
+     actual block/complement product law, finite resampling and
+     integral bounds. Existing assembly notes identify the infinitePi
+     and product-measure API; precise adapters still require proof.
+N11  WX06/supplication_01 through supplication_05 and
+     main-endpoints/Endpoint_uncompiled.lean: existing implementation.
+N12  WX06/WorkCheck_uncompiled.lean: isolated prepared work check.
+
+The detailed B_TIER_INDEX.md and ASSEMBLY.md preserve the earlier
+source map and scoped historical parent receipts.
+
+3. NUMBERED SUPPLICATIONS (EXISTING)
+-----------------------------------
+WX06.01 supplication_01/AlphabetGrowth_uncompiled.lean
+  wx06_alphabet_growth. With q=denom(b,j), r=ratio(b,j),
+  theta=2(1-s)/(1+2s)<2, the eventual bound w<=2*q^theta and
+  q^2<=2r give m*w<=r once 4m<=q^(2-theta).
+  Thus alphabet=floor(r/w)>=m eventually. Proof body prepared.
+WX06.02 supplication_02/GridSmall_uncompiled.lean
+  wx06_grid_small. Positive ENNReal threshold and Archimedean
+  denominator growth. Proof body prepared.
+WX06.03 supplication_03/BlockPolynomial_uncompiled.lean
+  wx06DigitGrid, wx06DigitGrid_card, wx06_replaceBlock_congr,
+  wx06BlockEval, wx06BadGrid, wx06ConditionalBadFraction.
+  Grid identities and replacement invariance are prepared.
+  WX06BlockPolynomial remains an explicit Prop provider.
+WX06.04 supplication_04/FiniteGridBound_uncompiled.lean
+  wx06_sz_fraction_le and wx06_conditional_fraction_le.
+  Apply dependent-grid Schwartz-Zippel to an already nonzero
+  polynomial with the correct degree bound. Proof bodies prepared.
+WX06.05 supplication_05/ProductTransfer_uncompiled.lean
+  WX06BlockResampling remains an explicit Prop provider.
+  wx06_probability_bound_of_supplications derives the global
+  probability bound from the two local providers. Proof body prepared.
+
+4. B-TIER PROOFS FOR THE TWO LOCAL PROVIDERS
+--------------------------------------------
+A. WX06BlockPolynomial.
+For each fixed complement, write the real block responses as
+F_i(u)=N_i(u)/C_i(u), with affine N_i and C_i. On the digit box all
+C_i>0 by WX04 probability/support and the uniform positive
+deformation bounds. At the RankBlock witness, the covariance matrix
+is the derivative by WX05's affine quotient readout. Its determinant
+is nonzero, so the real rational map has an open local image on a
+positive-denominator neighborhood in R^d (even if the witness lies
+on the boundary of the digit box).
+
+Cast Q from Q to R, retaining nonzeroness. For each exponent vector
+alpha in its finite support define the cleared polynomial
+
+  R(u) = sum_alpha Q_alpha *
+         product_i N_i(u)^alpha_i * C_i(u)^(D-alpha_i).
+
+Each alpha_i<=D, and each summand has degree <=dD. Thus
+R.totalDegree<=dD, and on the positive-mass neighborhood and every
+digit-grid point,
+
+  R(u) = Q(F(u))*product_i C_i(u)^D.
+
+If R were identically zero, Q would vanish on the open local image.
+A nonzero real multivariate polynomial cannot vanish on an open set:
+restrict to an open product box and use univariate root finiteness
+and induction on the variable count. Contradiction. The resulting
+nonzero real R has the required grid zero equivalence. For d=0,
+Q is a nonzero constant and the bad set is empty. This is a
+mathematical proof route; the exact sparse QPoly and derivative
+adapters and full Lean implementation are still missing.
+
+B. WX06BlockResampling.
+For an injective finite J, reindex the countable product coordinates
+into its finite selected block and its complement. The coordinate
+probabilities are uniform. The resulting product law is equal to
+the original codeLaw under the reindexing by finite-cylinder
+uniqueness. For each complement, resampling the selected digits
+is precisely the uniform grid measure, via the injective maps
+r -> (r+1)/denom(b,J_i+1). The event scalarBad is measurable:
+the uniform summable digit majorant yields continuity of the
+integrals of the bounded kernels and the denominator, and the
+denominator is positive. The conditional bad fraction is constant
+on each old-block fiber by wx06_replaceBlock_congr. Fubini gives
+
+  codeLaw(scalarBad) = integral conditionalBadFraction dcodeLaw.
+
+The identity does not require RankBlock or the polynomial provider.
+The case d=0 uses the singleton empty grid. This is a direct
+mathematical derivation, but no complete Lean proof is present.
+Both providers must be built on the actual nu, not an arbitrary
+measure without the necessary support/integrability assumptions.
+
+5. PUBLIC SUBPACKAGE STRUCTURE (PROPOSED)
+----------------------------------------
+Keep the existing numbered directories and main-endpoints facade.
+Add later the stable public import:
+  SUB_PACKAGE_MAIN.lean
+    import FRONTDOOR_SPECIALISATION_1.WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE.«main-endpoints».Endpoint_uncompiled
+Do not duplicate the existing proof declarations. Preserve the
+narrow Input contract for direct conditional receivers.
+
+6. PUBLIC ENDPOINT REGISTER
+---------------------------
+Existing:
+  WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE
+  scalar_bad_null
+  WX06BlockPolynomial
+  WX06BlockResampling
+  wxFiniteBlockDominance_of_supplications
+  wx06_scalar_bad_null_of_supplications
+Proposed provider theorems:
+  WX06_BLOCK_POLYNOMIAL_OF_ACTUAL_MEASURES
+  WX06_BLOCK_RESAMPLING_OF_ACTUAL_MEASURES
+  WX06_CONSTRUCTED_OF_ACTUAL_MEASURES
+
+7. RESEARCH AND EVIDENCE BOUNDARY
+---------------------------------
+Two explicit local provider proofs remain in Lean; the preceding
+B-Tier arguments explain how to derive them under the actual WX04
+measure hypotheses. There is no independent arithmetic conjecture
+required by this local closure. The arbitrary-measure provider types
+are not asserted universally without the stated measure assumptions.
+WX05 remains a genuine upstream rank requirement. A finite-cover
+alternative would require an additional event-wise conditional bound.
+No existing sources or evidence classifications are altered.
+
+No Lean, Lake, kernel audit, explicit hashing, CI scheduling or worker
+state polling was performed. No worker was assigned for this task.
+No native work pass, final certification, database admission,
+binary publication, provider-pin adoption or project-goal change
+is claimed. This commit adds the TXT index only.
