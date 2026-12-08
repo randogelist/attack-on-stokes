@@ -43,4 +43,8 @@ change, no local Lean/Lake/kernel execution, no explicit hashing.
 The existing source theorem is exposed by SUB_PACKAGE_MAIN.lean without
 rewriting any of its five discharge proofs. The exact integration check is
 +FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.PublicWorkCheck_uncompiled:leanArts.
-Its result remains unobserved until a matching native receipt exists.
+The public integration work-check passed on exact source
+6ae13edd4a81cba4fbb5399fe36367324ffdea7c, worker leaner-e-02, run
+48150125339 / job 147774831094 / attempt 1, exit 0. Its dependency report
+contains only propext, Classical.choice, Quot.sound. See the evidence JSON.
+This records a scoped native work pass, not final certification.

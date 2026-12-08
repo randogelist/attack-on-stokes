@@ -50,8 +50,28 @@
     "log_url": "https://github.com/randogelist/test/actions/runs/48148608865/job/147769474093",
     "nonblocking_warnings": 3
   },
-  "public_facade_status": "PREPARED_FOR_SEPARATE_WORK_CHECK",
+  "public_facade_status": "NATIVE_WORK_PASS",
   "final_certification": false,
   "database_admission": false,
-  "published_binary": false
+  "published_binary": false,
+  "public_facade_work_pass": {
+    "source_commit": "6ae13edd4a81cba4fbb5399fe36367324ffdea7c",
+    "scheduler_commit": "d6598848d0a1c1a03851b46b5d5be741acb16828",
+    "request_id": "fdsp2-ax02-public-6ae13edd-e02-r1",
+    "worker": "leaner-e-02",
+    "package": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.PublicWorkCheck_uncompiled:leanArts",
+    "run_id": 48150125339,
+    "job_id": 147774831094,
+    "attempt": 1,
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T20:09:08.858857+00:00",
+    "build_jobs": 3502,
+    "reported_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "log_url": "https://github.com/randogelist/test/actions/runs/48150125339/job/147774831094"
+  }
 }
