@@ -19,7 +19,7 @@ This directory separates objects that must not be conflated:
 | File | Role | Evidence boundary |
 |---|---|---|
 | [`../A-TIERABLE-AXIOMS.md`](../A-TIERABLE-AXIOMS.md) | Historical central register for the canonical AX batch, equivalence atlases, the original MasterPackage architecture, MMSM, QUANTUM_EXCLUSION, and GGH. | Static source register; later files below supersede its active MasterPackage dependency surface. |
-| [`CURRENT_IDENTITY_INDEX.json`](CURRENT_IDENTITY_INDEX.json) | Compact current-state precedence index across MasterPackage V16, all-cell MMSM, Strong Measureman, GGH, PDE/computability, NSE smallness/decomposition, Grand-RH/PLSI, arithmetic, and Yang–Mills. | Static current-state metadata; no theorem or evidence promotion. |
+| [`CURRENT_IDENTITY_INDEX.json`](CURRENT_IDENTITY_INDEX.json) | Compact current-state precedence index across MasterPackage V16, all-cell MMSM, Strong Measureman, Priority Fourier geometry, QNSED/QFA, GGH, PDE/computability, arithmetic, and Yang–Mills. | Static current-state metadata; no theorem or evidence promotion. |
 | [`AXIOM_IDENTITY_STRENGTH_MATRIX.md`](AXIOM_IDENTITY_STRENGTH_MATRIX.md) | Separates definitional identities, exact theorems, limit passages, equivalences, receivers, visible axioms, target-strength frontiers, and evidence stages. | Classification and anti-circularity register only. |
 | [`MASTERPACKAGE_CURRENT_FRONTIER_V16.md`](MASTERPACKAGE_CURRENT_FRONTIER_V16.md) | Current uniform-truncation MasterPackage frontier: native Cayley carrier, six sectors, canonical moment tower, marked sampling, and controlled finite truncations. | Current static dependency register. The V16 request is `SUBMITTED / UNKNOWN`. |
 | [`MASTERPACKAGE_CURRENT_FRONTIER_V13.md`](MASTERPACKAGE_CURRENT_FRONTIER_V13.md) | Sampling-stage predecessor: removes the opaque Herglotz-to-BKQR direction and leaves one-way BKQR reconstruction. | Superseded by V16 for the reconstruction boundary; retained for provenance. |
@@ -29,23 +29,27 @@ This directory separates objects that must not be conflated:
 | [`GRAND_RH_PLSI_IDENTITIES.md`](GRAND_RH_PLSI_IDENTITIES.md) | Poisson–Lelong, PLSI, prime-Laguerre, weighted Fourier, circle-moment, AAUR, Taylor, and completed Grand-RH identities. | Conditional identity catalogue; no actual all-automorphic provider is supplied. |
 | [`NSE_QFB_COMPUTABILITY_IDENTITIES.md`](NSE_QFB_COMPUTABILITY_IDENTITIES.md) | Periodic action/lifetime, X=REGULAR, QFB, QFA, infinitesimal-QF, bounded Turing core, FRONTKNOB, and finite-depth extinction. | Conditional PDE/computability atlas; no universal regularity or recursive native implementation is supplied. |
 | [`NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md`](NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md) | Exact zero datum, critical H^(1/2) smallness, corrected large-2D3C decomposition, class noninclusions, and the rough coordinate-invariant `NSE_NOH` conditional assembly. | Mixed exact theorem, B-Tier theorem, receiver, historical component, and frozen-target status. |
+| [`PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md`](PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md) | Dimensional H1 sectors, phase/helical power, preterminal enstrophy, action–lifetime identities, finite-budget Fourierman restart, uniform trace, pressure, and pointwise continuation. | Finite-budget continuation is theoremic from explicit front/budget hypotheses; universal budget finiteness is not supplied. |
+| [`QNSED_QFA_CLOSURE_IDENTITIES.md`](QNSED_QFA_CLOSURE_IDENTITIES.md) | QFA normal forms, sharp H1 restarts, local and finite-horizon anchors, QFB localization, box witnesses, countable-time compactness, and periodic/native tail receivers. | Seven declarations have a historical exact-revision WSL receipt; full all-data physical QFA remains open. |
 | [`STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md`](STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md) | Null-ideal, window quotient, global/intersection, finite-section, tight-subsequence, atlas, small-sector, half-line gluing, and T³ fixed-law identities. | Exact generic theorems are separated from the still-open T³/R³ full-mass providers. |
 | [`DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md`](DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md) | Direct all-cell MMSM assembly, window/action route choice, prefix/capped bridges, ordinary domain equivalence, and optional fixed-law cross-domain transfer. | Logical assembly does not construct per-cell providers or a law-preserving transfer. |
 | [`GGH_DENSITY_EHRENFEST_IDENTITIES.md`](GGH_DENSITY_EHRENFEST_IDENTITIES.md) | Admitted-domain quotient/readout isomorphism, M4/M5 graph and Lie structures, M6 density/null-frontier identities, quantitative action gauge, DU duality, and Ehrenfest/Osgood laws. | Mixed theorem architecture and B-Tier A-Tierable candidates; terminal GGH_C/GGH_O remain open. |
 | [`ARITHMETIC_COMPUTATIONAL_IDENTITIES.md`](ARITHMETIC_COMPUTATIONAL_IDENTITIES.md) | Discrete minFac first-hit, prime-root decomposition/density, Collatz first-return certificates, and odd-zeta integer/Gram/GGH score identities. | Mixed exact, historical-work-pass, conditional, and B-Tier boundaries. |
 | [`MINFAC_ANALYTIC_GP_IDENTITIES.md`](MINFAC_ANALYTIC_GP_IDENTITIES.md) | Universal divisor-spectrum, covariance-kernel, free-energy, Gibbs-mean, and logarithmic-slope encodings of `Nat.minFac`. | Prepared source only; no native pass or complexity claim. |
-| [`FACTOR_EXTREMA_DUALITY_IDENTITIES.md`](FACTOR_EXTREMA_DUALITY_IDENTITIES.md) | Divisor-complement self-duality, four-corner atom/coatom geometry, Mellin reflection, tropical prime-support laws, and prime-power endpoint collapse. | Universal prepared arithmetic source; no native pass or factorization-complexity claim. |
+| [`FACTOR_EXTREMA_DUALITY_IDENTITIES.md`](FACTOR_EXTREMA_DUALITY_IDENTITIES.md) | Divisor-complement self-duality, four-corner atom/coatom geometry, Mellin and Gibbs reflection, tropical prime-support laws, and prime-power endpoint collapse. | Universal prepared arithmetic source; no native pass or factorization-complexity claim. |
 | [`YANG_MILLS_TRANSFER_IDENTITIES.md`](YANG_MILLS_TRANSFER_IDENTITIES.md) | NSE obstruction to GP/Markov conductance and Yang–Mills gap-obstruction receivers, plus physical GGH packet-transfer frontiers. | Conditional physics catalogue; no continuum-theory identification or Millennium conclusion. |
 | [`STRONG_IDENTITY_ROOTS.json`](STRONG_IDENTITY_ROOTS.json) | Initial machine theorem-root index for RH/Grand/PLSI/MMSM/GGH. | Static source index; not a kernel audit. |
 | [`EXTENDED_IDENTITY_ROOTS_V2.json`](EXTENDED_IDENTITY_ROOTS_V2.json) | NSE/QFB/computability, prime roots, Collatz, odd zeta, Yang–Mills, and historical V10 roots. | Static source index; later deltas supersede current-frontier entries. |
 | [`EXTENDED_IDENTITY_ROOTS_V3.json`](EXTENDED_IDENTITY_ROOTS_V3.json) | V12 six-sector MasterPackage delta. | Valid six-sector predecessor; final representation boundary refined later. |
 | [`EXTENDED_IDENTITY_ROOTS_V4.json`](EXTENDED_IDENTITY_ROOTS_V4.json) | V13 sampled-Herglotz theorem-root delta. | Superseded by V6 for current MasterPackage precedence. |
 | [`EXTENDED_IDENTITY_ROOTS_V5.json`](EXTENDED_IDENTITY_ROOTS_V5.json) | GGH represented-domain, density, null-frontier, quantitative action, DU, Ehrenfest, and terminal-branch roots. | Static source index; proposed B-Tier endpoints remain unverified where indicated. |
-| [`EXTENDED_IDENTITY_ROOTS_V6.json`](EXTENDED_IDENTITY_ROOTS_V6.json) | Current V16/native-Cayley/truncation roots plus the universal analytic minFac package. | Static source index; V16 is `SUBMITTED / UNKNOWN`, analytic minFac has no assigned worker. |
+| [`EXTENDED_IDENTITY_ROOTS_V6.json`](EXTENDED_IDENTITY_ROOTS_V6.json) | Current V16/native-Cayley/truncation roots plus the universal analytic minFac package. | V16 is `SUBMITTED / UNKNOWN`; analytic minFac has no assigned worker. |
 | [`EXTENDED_IDENTITY_ROOTS_V7.json`](EXTENDED_IDENTITY_ROOTS_V7.json) | Zero-datum, critical-small, decomposition, class-geometry, `NSE_NOH`, and coefficient-split roots. | Status ranges from exact theorem to B-Tier theorem and frozen target. |
 | [`EXTENDED_IDENTITY_ROOTS_V8.json`](EXTENDED_IDENTITY_ROOTS_V8.json) | Strong Measureman null/window/finite-section/atlas/gluing identities and the open T³/R³ fixed-law frontiers. | Generic theorem sources do not close `SM-T08`, `SM-T09`, or the cross-domain equivalence. |
 | [`EXTENDED_IDENTITY_ROOTS_V9.json`](EXTENDED_IDENTITY_ROOTS_V9.json) | Dimension/domain cell index, route receivers, all-cell MMSM capstones, and optional domain-transfer roots. | Direct assembly remains conditional on one complete provider packet per cell. |
-| [`EXTENDED_IDENTITY_ROOTS_V10.json`](EXTENDED_IDENTITY_ROOTS_V10.json) | Universal factor-extrema, divisor-complement, Mellin, tropical, and prime-power roots. | Prepared universal arithmetic source without a native work pass. |
+| [`EXTENDED_IDENTITY_ROOTS_V10.json`](EXTENDED_IDENTITY_ROOTS_V10.json) | Universal factor-extrema, divisor-complement, Mellin/Gibbs, tropical, and prime-power roots. | Prepared universal arithmetic source without a native work pass. |
+| [`EXTENDED_IDENTITY_ROOTS_V11.json`](EXTENDED_IDENTITY_ROOTS_V11.json) | Priority Fourier geometry, action–lifetime, late restart, uniform endpoint trace, physical evolution, pressure, and finite-budget pointwise continuation roots. | Current composite Fourierman source has no request-bound work pass located by this static audit. |
+| [`EXTENDED_IDENTITY_ROOTS_V12.json`](EXTENDED_IDENTITY_ROOTS_V12.json) | QNSED/QFA normal forms, local and finite-horizon anchors, box witnesses, compactness, comparison, and full-QFA receivers. | Historical receipt is exact-revision and declaration-scoped; the full target remains open. |
 | [`A_TIERABLE_AXIOM_IDENTITY_ATLAS.json`](A_TIERABLE_AXIOM_IDENTITY_ATLAS.json) | Visible AX declarations, identity packages, local admissions, open providers, and anti-circularity rules. | Metadata only; not a kernel audit. |
 | [`AXIOM_ELIMINATION_ROADMAP.md`](AXIOM_ELIMINATION_ROADMAP.md) | Proof-recovery order from finite identities through object identification, bridges, MasterPackage, MMSM, and native GGH. | Planning document; no theorem or worker evidence. |
 | [`CURRENT_DEPENDENCY_GRAPH_V16.md`](CURRENT_DEPENDENCY_GRAPH_V16.md) | Current V16 and analytic-minFac dependency diagrams. | Current visualization only; open/provider nodes remain premises. |
@@ -56,8 +60,7 @@ This directory separates objects that must not be conflated:
 
 ## Current MasterPackage frontier V16
 
-The historical ten-field AX batch remains a project-wide registry. It is not
-the fixed carrier of the current native-Cayley MasterPackage theorem.
+The active dependency surface is:
 
 ```text
 native Cayley identity package
@@ -78,7 +81,7 @@ canonical GP ↔ HVR ↔ derived BKQR ↔ Herglotz
 + Strong Goldbach.
 ```
 
-The current theorem type no longer carries the historical ten-field batch, the
+The theorem type no longer carries the historical ten-field AX batch, the
 selected structural-Cayley endpoint, an external GP/HVR identification, or
 opaque BKQR/Herglotz implications. The remaining frontier is concentrated in:
 
@@ -90,12 +93,9 @@ finite truncation representations with uniform profile tails
 and convergent target truncations.
 ```
 
-Principal AHVRPNT and HVR Bernstein remain optional sector-discharge routes,
-not capstone dependencies.
+## Direct all-cell MMSM and Strong Measureman
 
-## Direct all-cell MMSM versus transfer
-
-The final cell index is literally:
+The final cell index is:
 
 ```text
 finite dimension d >= 2
@@ -103,55 +103,92 @@ finite dimension d >= 2
 × positive viscosity.
 ```
 
-At one cell, `FrontierAt` means:
+At one cell, `FrontierAt` means measurable selected admission, native
+exact-readout soundness, and full selected mass under the fixed law.
+`MMSM_of_routes` receives one complete packet in every cell. The route may be
+window-based or action-based and may vary with the cell and viscosity.
+
+The generic Strong Measureman source proves countable-horizon, finite-section,
+tight-subsequence, atlas, small-sector, and half-line gluing identities. The
+open periodic provider remains `T3_PREFIX_TIGHTNESS`; therefore T³, R³, and
+their fixed-law equivalence remain open.
+
+Ordinary smooth-data T³/R³ equivalence is only conditional on the two directed
+obstruction transfers and is not sufficient for the law-preserving Strong
+Measureman transfer.
+
+## Priority Fourier geometry and finite-budget continuation
+
+The priority identity layer now records:
 
 ```text
-measurable selected admission;
-native exact-readout soundness;
-full selected mass under the fixed law.
+exact H1 coordinate-order sector partitions on R^d and T^d;
+modewise Fourier phase invariance for every complex-linear polarization;
+real-subspace preservation for odd phases;
+helical power and mixed helical cross-spectrum invariance;
+preterminal cutoff-uniform canonical enstrophy;
+T3 action finite exactly before, and infinite exactly at or after,
+the native maximal lifetime;
+late measured restarts from finite squared Fourierman time budget;
+matched physical restart consolidation;
+uniform endpoint trace in spatial sup norm;
+conservative momentum-rate evolution and normalized pressure;
+same-velocity pointwise NSE continuation past a cap from finite budget.
 ```
 
-`MMSM_of_routes` receives one complete packet in every cell:
+The strongest endpoint is conditional on the displayed physical-front,
+resolvent, matching, and finite-budget interfaces. It does not prove that every
+front has finite budget.
+
+## QNSED and physical QFA
+
+The all-data whole-space target is normalized as:
 
 ```text
-NativeSpine
-+ admitted-event measurability
-+ one CoverageRoute
----------------------------
-MMSM in all cells.
+physical QFA
+↔ for every nonzero datum:
+   weak existence
+   + smooth tail after every strict cutoff start
+   + energy equality for the original weak gradient
+   + unique future from the exact restart trace.
 ```
 
-The route may be window-based or action-based and may vary with the cell and
-viscosity. Prefix tightness and capped-burst concentration are theoremic bridges
-into the action route, not proofs of their analytical premises.
-
-Ordinary three-dimensional periodic/whole-space NSE equivalence is conditional
-on two directed obstruction transfers. The stronger fixed-law target
-`T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN` must additionally preserve the
-laws, actions, readouts, selected soundness, and null gaps. It remains optional
-for direct all-cell assembly and remains open.
-
-## Strong Measureman fixed-law identities
-
-The exact generic source includes:
+Unconditional current anchors include:
 
 ```text
-countable conull conjunctions;
-canonical equal-readout window quotients and restrictions;
-global witness iff all or any cofinal family of windows;
-global trace image = intersection of finite-window images;
-global regular-to-selected gap = union of finite-window gaps;
-finite-budget failure decomposition;
-almost-sure admission iff finite-section mass exhaustion;
-null infinite budget iff one cofinal cutoff subsequence is tight;
-open exact-readout atlas events and positive mass;
-uniform small-data admission on every finite T³ window;
-unique gluing of compatible L² forces and inverse responses on the half-line.
+sharp calibrated H1 restart before the physical cutoff;
+exact local H1 mild evolution from every H1 datum;
+for every finite horizon, a positive H1 ball evolving beyond its own cutoff;
+nonzero finite-horizon examples;
+strong L2 heat-trace approximation of arbitrary energy data;
+nonlinear mild approximations on positive intervals;
+datum-only QFB localization into whole-space mild windows;
+boxwise QFB witnesses and exact scaling;
+one weakly convergent subsequence at every prescribed countable set of times.
 ```
 
-The open T³ provider is `T3_PREFIX_TIGHTNESS`: one fixed threshold must control
-projected-horizon action in probability at arbitrarily late cutoffs. Hence T³,
-R³, and their fixed-law equivalence remain open.
+The full target can be closed by either:
+
+```text
+whole-space weak existence
++ all-positive-time subcritical H1 tails;
+```
+
+or by:
+
+```text
+periodic box witnesses
++ identification of weak limits with the prescribed original path
++ nonlinear differential-term recovery
++ exact original-gradient energy/dissipation recovery
++ paired-future probe recovery;
+```
+
+or pathwise by a mixture of these two routes.
+
+The finite H1-window weak–strong comparison is the sharp uniqueness frontier.
+The recovery/comparison packages remain explicit providers; full all-data QFA
+is not established by the receiving theorems.
 
 ## Smooth smallness and 2D3C decomposition
 
@@ -160,7 +197,7 @@ The PDE register separates:
 ```text
 critical homogeneous H^(1/2) smallness;
 large independent 2D3C base plus small anisotropic remainder;
-exact coordinate-invariant L² reduction to 2D NSE and a passive scalar.
+exact coordinate-invariant L2 reduction to 2D NSE and a passive scalar.
 ```
 
 The zero datum has an endpoint-independent exact theorem. The general smooth
@@ -169,50 +206,28 @@ retains an explicit `AnalyticEndpoints` package.
 
 `NSE_DECOMP_SMOOTH_SMALL` uses an independent global 2D3C base, not
 `Pi_j u(t)`, whose exact projected equation is forced by the remainder
-self-interaction. Explicit examples show the critical-small and decomposition
-classes are incomparable.
+self-interaction. `NSE_NOH.NSE_NOH` remains a frozen target for rough
+coordinate-invariant L2 data.
 
-`NSE_NOH.NSE_NOH` remains a frozen target for rough coordinate-invariant L²
-data. Its conditional theorem still requires physical invariant splitting,
-planar global NSE, a passive scalar, and exact three-dimensional reconstruction.
+## Universal arithmetic identities
 
-## Universal factor geometry
-
-For every positive integer, divisor complementation
+For every `N>1`, `Nat.minFac N` is simultaneously:
 
 ```text
-d ↦ n/d
+the first active divisor coordinate;
+the finite divisor-spectrum ground state;
+the zero-temperature free-energy limit;
+the Gibbs-mean limit;
+the logarithmic-slope limit.
 ```
 
-is an involutive order anti-equivalence. For `n>1`, the four canonical corners
-are:
+For every positive integer, divisor complementation `d ↦ n/d` is an involutive
+order anti-equivalence. The divisor Mellin polynomial and its normalized Gibbs
+law satisfy exact reflection identities. Least and greatest prime factors obey
+tropical multiplication, and they coincide exactly for prime powers.
 
-```text
-least prime atom        = minFac n;
-greatest prime atom     = maxPrimeFactor n;
-least prime coatom      = n/maxPrimeFactor n;
-greatest prime coatom   = n/minFac n.
-```
-
-The divisor Mellin polynomial satisfies an exact reflection equation and its
-minimum-factor and maximum-proper kernels differ only by a separable positive
-gauge. Prime-support endpoints obey tropical multiplication laws:
-
-```text
-minFac(ab)=min(minFac a,minFac b);
-maxPrimeFactor(ab)=max(maxPrimeFactor a,maxPrimeFactor b).
-```
-
-The two prime endpoints coincide exactly for prime powers. These are universal
-structural identities, not factorization-complexity results.
-
-## Universal analytic `minFac` identity
-
-For every `N>1`, `Nat.minFac N` is simultaneously the finite divisor-spectrum
-ground state, the zero-temperature free-energy limit, the Gibbs-mean limit, and
-the logarithmic-slope limit. The exponential divisor kernel is a finite-rank
-covariance kernel because every evaluation matrix is a Gram matrix. This is a
-universal analytic encoding, not an efficient factorization claim.
+These are universal structural or analytical encodings, not factorization
+complexity improvements.
 
 ## GGH structural and terminal layers
 
@@ -237,9 +252,6 @@ remainder. Under small-data admission and openness, `GGH_C ↔ not GGH_O`.
 ## Machine-readable precedence
 
 ```text
-CURRENT_IDENTITY_INDEX.json
-  = compact current-state precedence and frontier summary;
-
 STRONG_IDENTITY_ROOTS.json
   = initial RH/Grand/PLSI/MMSM/GGH roots;
 
@@ -247,7 +259,7 @@ EXTENDED_IDENTITY_ROOTS_V2.json
   = PDE/computability/arithmetic/physics extension;
 
 EXTENDED_IDENTITY_ROOTS_V3.json
-  = V12 six-sector delta;
+  = V12 six-sector MasterPackage delta;
 
 EXTENDED_IDENTITY_ROOTS_V4.json
   = V13 sampled-Herglotz delta;
@@ -268,17 +280,23 @@ EXTENDED_IDENTITY_ROOTS_V9.json
   = all-cell dimension/domain assembly delta;
 
 EXTENDED_IDENTITY_ROOTS_V10.json
-  = universal factor-extrema/divisor-duality delta.
+  = factor-extrema/divisor-duality delta;
+
+EXTENDED_IDENTITY_ROOTS_V11.json
+  = Priority Fourier geometry and finite-budget endpoint delta;
+
+EXTENDED_IDENTITY_ROOTS_V12.json
+  = QNSED/QFA anchors, compactness, and closure-receiver delta.
 ```
 
 Read the strength class, inputs, and limitation with every declaration. An
-`iff` theorem does not prove either side; an explicit truncation, realization,
-coherence, tightness, transfer, or analytical-port structure remains
-substantive work.
+`iff` theorem does not prove either side; an explicit truncation, finite budget,
+matched restart, realization, comparison, compactness, or recovery structure
+remains substantive work.
 
 ## Evidence boundaries
 
-The current MasterPackage request is:
+The current MasterPackage request remains:
 
 ```text
 request: master-current-v16-c163131e-e02-r1
@@ -288,10 +306,13 @@ state: SUBMITTED
 terminal_result: UNKNOWN.
 ```
 
-The analytic minFac target remains `NOT_SUBMITTED`. Strong Measureman `SM-T08`
-and `SM-T09`, all-cell provider construction, rough `NSE_NOH`, GGH terminal
-branches, and cross-domain fixed-law transfer remain open or conditional as
-recorded in their exact registers.
+The QNSED worker receipt applies only to seven named declarations at exact
+source revision `37fdf3fe60a8f55f75f226c61307581a4bdb5058`. It does not certify
+current main or the full physical QFA target.
+
+No request-bound native result was located by this static audit for the current
+composite Fourierman endpoint modules. This is recorded as unknown/unverified,
+not as failure.
 
 No assistant-local Lean, Lake, kernel audit, hashing, status polling, worker
 submission, or evidence promotion was performed for this documentation batch.
