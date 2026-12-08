@@ -1,11 +1,12 @@
-import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE.supplication_01.MaximalCode_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE.subspine.DominationBridge_uncompiled
 import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE.supplication_02.InteriorWeightLower_uncompiled
 import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
-/-! AX05.3: new superlacunary comparison, using the parent's exact
-cubic denominator, interior exponent, and actual weight lower bound.
-All conclusions are ordinary theorems; no new research premise.
-Initial source candidate; native elaboration pending. -/
+/-! AX05.3: discharge the geometric denominator sub-axiom separately.
+The concrete cubic denominator and the parent's interior exponent are
+the only project-specific analytic inputs to this comparison.
+Native elaboration remains pending. -/
 
 noncomputable section
 
@@ -35,13 +36,14 @@ private theorem ax05_eventual_square_le_cubic :
       rw [pow_succ]
       omega
 
-/-- Before the index shift, every fixed exponential is dominated by
-the actual FRONTDOOR interior weight. -/
-theorem ax05_weight_dominance
+/-- Quantitative comparison for the actual cubic denominator.
+It does not depend on weights, maximal digit sums, or the AX05 conclusion. -/
+theorem ax05_denom_geometric_bound
     (b : ℕ) (hb : 2 ≤ b) (σ : ℝ) (hs : 0 < σ) (ht : σ < 1)
     (N : ℕ) :
-    Tendsto (fun n : ℕ =>
-      (N : ℝ) ^ (2 * n) / (weight b σ n : ℝ)) atTop (nhds (0 : ℝ)) := by
+    ∀ᶠ n : ℕ in atTop,
+      (N : ℝ) ^ (2 * n) / (denom b n : ℝ) ^ exponent σ ≤
+        (1 / 2 : ℝ) ^ n := by
   let η : ℝ := exponent σ
   have hη : 0 < η := exponent_pos σ hs.le ht
   have hb1 : (1 : ℝ) < (b : ℝ) := by
@@ -59,52 +61,49 @@ theorem ax05_weight_dominance
   have hsmall : ∀ᶠ n : ℕ in atTop,
       (N : ℝ)^2 * a^n < (1 / 2 : ℝ) :=
     (tendsto_order.1 hscaled).2 (1 / 2 : ℝ) (by norm_num)
-  have hcompare : ∀ᶠ n : ℕ in atTop,
-      (N : ℝ)^(2 * n) / (weight b σ n : ℝ) ≤ (1 / 2 : ℝ)^n := by
-    filter_upwards [ax05_eventual_weight_lower b hb σ hs ht,
-      ax05_eventual_square_le_cubic, hsmall] with n hw hsq hsm
-    have hqpos : (0 : ℝ) < (denom b n : ℝ) := denom_cast_positive b n
-    have hp : (0 : ℝ) < (denom b n : ℝ)^η := Real.rpow_pos_of_pos hqpos η
-    have hwpos : (0 : ℝ) < (weight b σ n : ℝ) := by
-      exact_mod_cast ax05_weight_pos b hb σ n
-    have hqlo : (b : ℝ) ^ (3 ^ (n + 1)) ≤ (denom b n : ℝ) := by
-      rw [denom_cast]
-      linarith
-    have hqneg : (denom b n : ℝ)^(-η) ≤ a^(3^(n+1)) := by
-      calc
-        (denom b n : ℝ)^(-η) ≤ ((b : ℝ)^(3^(n+1)))^(-η) :=
-          Real.rpow_le_rpow_of_nonpos (pow_pos hbpos _) hqlo (neg_nonpos.mpr hη.le)
-        _ = a^(3^(n+1)) := (Real.rpow_pow_comm hbpos.le (-η) _).symm
-    have hN0 : (0 : ℝ) ≤ (N : ℝ) := Nat.cast_nonneg N
-    have hNpow : (0 : ℝ) ≤ (N : ℝ)^(2*n) := pow_nonneg hN0 _
+  filter_upwards [ax05_eventual_square_le_cubic, hsmall] with n hsq hsm
+  have hqpos : (0 : ℝ) < (denom b n : ℝ) := denom_cast_positive b n
+  have hqlo : (b : ℝ) ^ (3 ^ (n + 1)) ≤ (denom b n : ℝ) := by
+    rw [denom_cast]
+    linarith
+  have hqneg : (denom b n : ℝ)^(-η) ≤ a^(3^(n+1)) := by
     calc
-      (N : ℝ)^(2*n) / (weight b σ n : ℝ) ≤
-          (N : ℝ)^(2*n) / (denom b n : ℝ)^η := by
-        exact (div_le_div_iff₀ hwpos hp).2 (mul_le_mul_of_nonneg_left hw hNpow)
-      _ = (N : ℝ)^(2*n) * (denom b n : ℝ)^(-η) := by
-        rw [Real.rpow_neg hqpos.le η, div_eq_mul_inv]
-      _ ≤ (N : ℝ)^(2*n) * a^(3^(n+1)) :=
-        mul_le_mul_of_nonneg_left hqneg hNpow
-      _ ≤ (N : ℝ)^(2*n) * a^(n*n) :=
-        mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one ha0.le ha1.le hsq) hNpow
-      _ = ((N : ℝ)^2 * a^n)^n := by
-        rw [mul_pow, pow_mul (N : ℝ) 2 n, pow_mul a n n]
-      _ ≤ (1 / 2 : ℝ)^n :=
-        pow_le_pow_left₀ (mul_nonneg (pow_nonneg hN0 _) (pow_nonneg ha0.le n)) hsm.le n
-  have hgeom : Tendsto (fun n : ℕ => (1 / 2 : ℝ)^n)
-      atTop (nhds (0 : ℝ)) :=
-    tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
-  apply tendsto_order.2
-  constructor
-  · intro l hl
-    exact Eventually.of_forall (fun n =>
-      lt_of_lt_of_le hl (div_nonneg (pow_nonneg (Nat.cast_nonneg N) _)
-        (Nat.cast_nonneg _)))
-  · intro u hu
-    filter_upwards [hcompare, (tendsto_order.1 hgeom).2 u hu] with n hle hlt
-    exact hle.trans_lt hlt
+      (denom b n : ℝ)^(-η) ≤ ((b : ℝ)^(3^(n+1)))^(-η) :=
+        Real.rpow_le_rpow_of_nonpos (pow_pos hbpos _) hqlo (neg_nonpos.mpr hη.le)
+      _ = a^(3^(n+1)) := (Real.rpow_pow_comm hbpos.le (-η) _).symm
+  have hN0 : (0 : ℝ) ≤ (N : ℝ) := Nat.cast_nonneg N
+  have hNpow : (0 : ℝ) ≤ (N : ℝ)^(2*n) := pow_nonneg hN0 _
+  change (N : ℝ)^(2*n) / (denom b n : ℝ)^η ≤ (1 / 2 : ℝ)^n
+  calc
+    (N : ℝ)^(2*n) / (denom b n : ℝ)^η =
+        (N : ℝ)^(2*n) * (denom b n : ℝ)^(-η) := by
+      rw [Real.rpow_neg hqpos.le η, div_eq_mul_inv]
+    _ ≤ (N : ℝ)^(2*n) * a^(3^(n+1)) :=
+      mul_le_mul_of_nonneg_left hqneg hNpow
+    _ ≤ (N : ℝ)^(2*n) * a^(n*n) :=
+      mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one ha0.le ha1.le hsq) hNpow
+    _ = ((N : ℝ)^2 * a^n)^n := by
+      rw [mul_pow, pow_mul (N : ℝ) 2 n, pow_mul a n n]
+    _ ≤ (1 / 2 : ℝ)^n :=
+      pow_le_pow_left₀ (mul_nonneg (pow_nonneg hN0 _) (pow_nonneg ha0.le n)) hsm.le n
 
-/-- Exact shifted domination required by AX05 and the AX06 tail receiver. -/
+/-- The second explicit sub-axiom, now with a complete proof candidate. -/
+theorem ax05_subax_denom_geometric_native :
+    AX05_SUBAX_DENOM_GEOMETRIC_BOUND := by
+  intro b σ hb hs ht N _hN
+  exact ax05_denom_geometric_bound b hb σ hs ht N
+
+/-- Preserve the original stronger helper with unrestricted N. -/
+theorem ax05_weight_dominance
+    (b : ℕ) (hb : 2 ≤ b) (σ : ℝ) (hs : 0 < σ) (ht : σ < 1)
+    (N : ℕ) :
+    Tendsto (fun n : ℕ =>
+      (N : ℝ) ^ (2 * n) / (weight b σ n : ℝ)) atTop (nhds (0 : ℝ)) :=
+  ax05_weight_dominance_of_eventual_bounds b σ hb N
+    (ax05_eventual_weight_lower b hb σ hs ht)
+    (ax05_denom_geometric_bound b hb σ hs ht N)
+
+/-- Original shifted helper; statement unchanged. -/
 theorem ax05_shifted_weight_dominance
     (b : ℕ) (hb : 2 ≤ b) (σ : ℝ) (hs : 0 < σ) (ht : σ < 1)
     (N : ℕ) :
