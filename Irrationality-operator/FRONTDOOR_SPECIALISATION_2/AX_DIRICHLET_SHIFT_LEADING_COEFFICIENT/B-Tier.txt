@@ -1,0 +1,411 @@
+AX03 — B-TIER INDEX AND COMPLETE PAPER DERIVATION
+================================================
+
+Endpoint: AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT
+Parent: FRONTDOOR_SPECIALISATION_2 (FDSP2)
+Branch: main
+Inspected source: 4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106
+Foundation: Lean 4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+Retained provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78
+Classification: B-Tier mathematical derivation; native construction pending.
+
+0. EXACT LOCAL CONTRACT
+-----------------------
+
+Use the actual existing definitions, not an abstract replacement
+Dirichlet series. For i : DirichletLIndex and r,n : ℕ, put
+
+  s_i = 2*k_i+1 >= 3
+  f_i(n) = dirichletCoefficient i n
+  V_i(r) = dirichletLValue i r = L(s_i+2*r,χ_i)
+  a_g(n) = relationCoefficient g n = sum_i g_i*f_i(n)
+  A_g(r) = relationShift g r       = sum_i g_i*V_i(r)
+  Z = dirichletLBound = sum_(j>=0) 1/(j+1)^3
+  C_g = sum_i |g_i|
+  B_g = relationBound g = Z*C_g.
+
+All sums over i are finitely supported, g : DirichletLIndex →₀ ℂ.
+The Lean sums in n run over ℕ, and division in ℂ and ℝ is total.
+
+Existing AX03 proposition:
+
+  AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT :=
+    LinearIndependent ℂ dirichletCoefficient →
+    (∀ i, dirichletCoefficient i 0 = 0) →
+    DirichletShiftLeadingCoefficient.
+
+For every g ≠ 0, the conclusion requires one integer N >= 1 with
+a_g(N) ≠ 0 and a_g(n)=0 for all n<N, together with
+
+  ∀ r : ℕ,
+    |N^(2*r)*A_g(r)-a_g(N)|
+      <= B_g*(N/(N+1))^(2*r),
+
+and
+
+  ∃ R : ℕ, ∀ r >= R,
+    |a_g(N)|/(2*N^(2*r)) <= |A_g(r)|.
+
+These are the exact four output clauses (positivity/nonvanishing,
+minimality, quantitative all-shift estimate, eventual lower bound)
+of the existing receiver. No weakening to merely eventual
+nonvanishing is permitted. The eventual native main theorem should
+inhabit the existing AX03 proposition; the two ordinary input binders
+remain unchanged.
+
+1. INDEXED NATIVE PACKAGE REGISTER
+----------------------------------
+
+N01 — Exact FDSP2 coefficient, shift and relation definitions
+  dirichletLValue; DirichletLIndex; dirichletCoefficient;
+  relationCoefficient; relationShift; dirichletLBound; relationBound.
+  Sources:
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Endpoint_uncompiled.lean
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION/main-endpoints/Endpoint_uncompiled.lean
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT/main-endpoints/Endpoint_uncompiled.lean
+  Role: frozen objects, weight_pos, and exact theorem contract.
+  Status: existing project definitions / prepared receiver.
+
+N02 — Finite-relation nonvanishing
+  linearIndependent_iff
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/LinearAlgebra/LinearIndependent/Defs.lean#L726
+  Finsupp.linearCombination_apply
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean#L59
+  Role: a nonzero finitely supported vector cannot give the zero
+        function. Read its evaluations as relationCoefficient.
+  Status: pinned vendored proof-bearing declarations.
+  AX01's existing B_TIER_INDEX.md B01.5 records the same paper bridge.
+  AX03 does not need to import the AX01 implementation; it receives
+  linear independence explicitly.
+
+N03 — Least natural witness
+  Nat.find_spec; Nat.find_min; Nat.find_min'
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Nat/Find.lean#L75
+  Role: select the least n with a_g(n) ≠ 0; exclude n=0 via the
+        existing zero-coordinate premise.
+  Status: pinned vendored proof-bearing declarations.
+
+N04 — Uniform character norm
+  DirichletCharacter.norm_le_one
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/DirichletCharacter/Bounds.lean#L33
+  Role: |χ_i(n)| <= 1 on every residue, including nonunits.
+  Status: pinned vendored proof-bearing declaration.
+
+N05 — Exact Dirichlet L-series semantics
+  LSeries.term; LSeries.term_zero; LSeries.term_of_ne_zero; LSeries
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/LSeries/Basic.lean#L74
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/LSeries/Basic.lean#L164
+  Role: L is the actual tsum, with an explicit zero term at n=0.
+  Status: pinned vendored definitions and lemmas.
+  Do not use LSeries_def₀ on the raw character sequence without
+  proving its zero-value hypothesis (modulus 1 is an edge case).
+
+N06 — Complex exponent normalization
+  Complex.cpow_natCast
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/SpecialFunctions/Pow/Complex.lean#L124
+  Role: the complex L-series exponent is the natural cast of s_i+2*r.
+        Convert to a natural power and use pow_add.
+  Status: pinned vendored proof-bearing declaration.
+
+N07 — Dirichlet absolute convergence
+  DirichletCharacter.LSeriesSummable_of_one_lt_re
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/LSeries/Dirichlet.lean#L188
+  Role: absolute convergence at every actual argument s_i+2*r >= 3.
+  Status: pinned vendored proof-bearing declaration.
+  This is an inner Dirichlet-series fact, not AX04's outer digit-series
+  summability. It can also be proved directly by N04 and N08–N09.
+
+N08 — Cubic p-series and shifted majorant
+  Real.summable_one_div_nat_pow
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/PSeries.lean#L330
+  summable_nat_add_iff (additive theorem generated in source)
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Topology/Algebra/InfiniteSum/NatInt.lean#L221
+  Role: d(n)=1/(n:ℝ)^3 (d(0)=0) is summable; its tsum equals the
+        exact one-shifted dirichletLBound.
+  Status: pinned vendored foundation. For the tsum equality use N12.
+
+N09 — Direct comparison / absolute summability
+  Summable.of_norm_bounded; Summable.of_norm
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/Normed/Group/InfiniteSum.lean#L111
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/Normed/Group/InfiniteSum.lean#L194
+  Role: summability of coefficient, shifted and residual complex
+        sequences from their nonnegative real majorants.
+  Status: pinned vendored proof-bearing declarations.
+
+N10 — Finite sum and scalar transport of infinite sums
+  Summable.mul_left; Summable.tsum_mul_left
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Topology/Algebra/InfiniteSum/Ring.lean#L45
+  Finite-family HasSum combination from additive counterpart of
+  hasProd_prod, generated by to_additive:
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Topology/Algebra/InfiniteSum/Basic.lean#L345
+  Role: exchange the finite support sum with the absolutely
+        convergent inner tsum and move the fixed normalizing scalar
+        N^(2*r) into the series.
+  Status: pinned vendored proofs; the generated additive API and
+        concrete finite-support adapter require elaboration checking.
+
+N11 — Quantitative norm comparison for tsum
+  tsum_of_norm_bounded; norm_tsum_le_tsum_norm
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/Normed/Group/InfiniteSum.lean#L140
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/Normed/Group/InfiniteSum.lean#L149
+  Role: bound the entire residual by the exact HasSum majorant.
+  Status: pinned vendored proof-bearing declarations.
+  Use tsum_of_norm_bounded directly to avoid separate tail-tsum
+  norm summability bookkeeping, but establish residual convergence
+  by N09 as well.
+
+N12 — Exact finite prefix plus infinite tail
+  Additive counterpart of Multipliable.prod_mul_tprod_nat_add
+  (Summable.sum_add_tsum_nat_add) and the zero-term splitting lemma.
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Topology/Algebra/InfiniteSum/NatInt.lean#L233
+  Role: split at N+1, all coordinates below N vanish, and the term
+        at N is exactly a_g(N); also identify the cubic majorant sum
+        with dirichletLBound by splitting at 1.
+  Status: pinned vendored source with to_additive; generated API and
+        invocation to be checked natively.
+
+N13 — Geometric decay
+  tendsto_pow_atTop_nhds_zero_of_lt_one
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/SpecificLimits/Basic.lean#L188
+  Role: for ρ=N/(N+1) in (0,1), (ρ²)^r=ρ^(2*r) tends to zero.
+  Status: pinned vendored proof-bearing declaration.
+
+N14 — Order comparison for nonnegative series
+  Additive counterpart of Multipliable.tprod_le_tprod and tsum_nonneg
+  https://github.com/randogelist/attack-on-stokes/blob/4d6eb5fcd1ce29fcb50c2a5f2d9ddf16699c8106/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Topology/Algebra/InfiniteSum/Order.lean#L132
+  Role: optional direct bound sum |a_g(n)| <= B_g, and nonnegativity
+        of the exact majorant. The residual proof can instead use
+        N11 and the HasSum of the majorant directly.
+  Status: pinned vendored source; optional alternative.
+
+All native Mathlib references refer to MMSMFoundation, selected by
+LeanCutout/NativeMathlib/Mathlib433/lakefile.toml. No theorem from the
+4.34rc2 copy is required. Standard norm, cast, natural power, ordered
+field, finite sum and filter arithmetic remains to be elaborated;
+no new mathematical assumption is needed for those steps.
+
+2. B-TIER DERIVATION
+--------------------
+
+B03.1 — POSITIVE LEAST COEFFICIENT
+
+Fix g ≠ 0. If every a_g(n)=0, N02 and function extensionality imply
+Finsupp.linearCombination ℂ dirichletCoefficient g = 0, then g=0,
+a contradiction. Choose N := Nat.find of the nonvanishing witness
+(N03). The zero-coordinate premise gives a_g(0)=0, so N>=1.
+Nat.find_spec gives a_g(N)≠0 and Nat.find_min gives a_g(n)=0 for
+every n<N. This uses exactly AX03's two existing input binders.
+
+B03.2 — EXACT CUBIC MAJORANT
+
+Define d(n)=1/(n:ℝ)^3 on all ℕ. In Lean d(0)=0 by total division.
+N08 gives Summable d. Splitting at 1 with N12 gives
+
+  sum_(n>=0) d(n) = 0 + sum_(j>=0) d(j+1) = Z.
+
+In particular Z>=0; actually Z>=1, but strict positivity is not
+needed for the target bound. For n>=1, N04 and s_i>=3 give
+
+  |f_i(n)| = |χ_i(n)|/n^s_i <= 1/n^3 = d(n).
+
+For n=0 the same inequality holds by the zero-coordinate premise.
+Consequently,
+
+  |a_g(n)| <= sum_i |g_i|*|f_i(n)| <= C_g*d(n).
+
+The majorant C_g*d(n) is nonnegative, summable, and has sum B_g.
+This yields summability of a_g and absolute coefficient mass
+bounded by B_g (N09, N10, optionally N14).
+
+B03.3 — EXACT INTEGER-SHIFT TERM IDENTITY
+
+For every n>=1 and r>=0, N05–N06 give
+
+  LSeries.term χ_i (s_i+2*r) n
+    = χ_i(n)/n^(s_i+2*r)
+    = f_i(n)/(n:ℂ)^(2*r).
+
+At n=0 the left term is zero by LSeries.term_zero, and the right
+term is zero because f_i(0)=0. This remains true for r=0 where
+(0:ℂ)^0=1. Never cancel a zero denominator. Thus the identity
+holds on all ℕ without assuming χ_i(0)=0.
+
+For n>=1 the shifted term norm is bounded by d(n), since 2*r>=0.
+The zero term is harmless. Hence the actual series converges
+absolutely (N07 or N08–N09), and
+
+  V_i(r) = sum_(n>=0) f_i(n)/(n:ℂ)^(2*r).
+
+No analytic continuation or unverified Dirichlet-series expansion
+is invoked: V_i is already the LSeries tsum.
+
+B03.4 — FINITE RELATION SERIES EXPANSION
+
+Exchange the finite support sum and the convergent series using
+N10, or use induction on the finite support and the HasSum addition
+and scalar multiplication laws:
+
+  A_g(r) = sum_i g_i*V_i(r)
+         = sum_(n>=0) a_g(n)/(n:ℂ)^(2*r).
+
+The shifted relation series is absolutely convergent: for n>=1,
+|a_g(n)/(n:ℂ)^(2*r)| <= C_g*d(n), and at n=0 it is zero.
+This also gives the useful local consequence
+
+  |A_g(r)| <= B_g   (all r>=0).
+
+This extra bound can be indexed for downstream AX06 without
+changing AX03's frozen contract.
+
+B03.5 — NORMALIZED RESIDUAL IDENTITY
+
+Fix r>=0. Set
+
+  h_r(n) = (N:ℂ)^(2*r) * (a_g(n)/(n:ℂ)^(2*r)).
+
+It is summable by scalar transport (N10). Its sum equals
+N^(2*r)*A_g(r). For n<N, h_r(n)=0, including n=0. At n=N,
+N>=1 permits cancellation and h_r(N)=a_g(N).
+
+Define the zero-padded residual on ℕ:
+
+  t_r(n) = if N<n then h_r(n) else 0.
+
+Using the exact finite prefix split at N+1 (N12), or the pointwise
+decomposition h_r = single_N(a_g(N)) + t_r, obtain
+
+  N^(2*r)*A_g(r)-a_g(N) = sum_(n>=0) t_r(n).
+
+The zero-padded form avoids losing a factor in the tail bound.
+All sums are summable; t_r is also summable by the next comparison.
+
+B03.6 — ALL-SHIFT QUANTITATIVE REMAINDER
+
+Put ρ=N/(N+1), interpreted in ℝ. Since N>=1, 0<ρ<1.
+For n>N, n>=N+1, and ordinary nonnegative power monotonicity gives
+
+  |h_r(n)| = |a_g(n)|*(N/n)^(2*r)
+           <= C_g*d(n)*ρ^(2*r).
+
+For n<=N the residual t_r(n) is zero and the same bound holds.
+The real sequence C_g*d(n)*ρ^(2*r) is nonnegative and summable
+with exact sum B_g*ρ^(2*r). By N09 and N11,
+
+  |N^(2*r)*A_g(r)-a_g(N)|
+    = |sum_n t_r(n)|
+    <= B_g*ρ^(2*r).
+
+This proves the exact requested inequality for EVERY r : ℕ,
+including r=0. It uses no loss in the specified constant B_g.
+
+B03.7 — EVENTUAL LOWER BOUND
+
+By N13 applied to ρ² in (0,1),
+
+  ρ^(2*r) = (ρ²)^r -> 0.
+
+Thus B_g*ρ^(2*r) -> 0. Since a_g(N)≠0, choose R such that
+for every r>=R,
+
+  B_g*ρ^(2*r) <= |a_g(N)|/2.
+
+No division by B_g is needed, so this step requires no separate
+strict-positivity proof for B_g. The reverse triangle inequality
+and B03.6 give
+
+  |a_g(N)| <= |N^(2*r)*A_g(r)-a_g(N)|
+                + N^(2*r)*|A_g(r)|,
+
+hence
+
+  |a_g(N)|/2 <= N^(2*r)*|A_g(r)|.
+
+Since N^(2*r)>0, divide to obtain exactly
+
+  |a_g(N)|/(2*N^(2*r)) <= |A_g(r)|.
+
+In particular A_g(r)≠0 eventually; that is a consequence, not a
+replacement for the required quantitative inequality.
+
+B03.8 — LOCAL MAIN ENDPOINT
+
+For every nonzero g, B03.1 supplies the same N used throughout
+B03.2–B03.7; B03.6 supplies the all-r bound, and B03.7 supplies
+the eventual lower bound. Assemble the existing existential and
+conjunction fields of DirichletShiftLeadingCoefficient.
+
+The target Lean declaration is an inhabitant of
+
+  AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT
+
+using only the existing independence and zero-coordinate inputs.
+The paper derivation closes the bridge with no new research premise.
+
+3. PROPOSED LOCAL SUPPLICATION INDEX
+------------------------------------
+
+supplication_01/  LeastCoefficient_uncompiled.lean
+  B03.1; N02–N03; nonzero finite relation and least positive witness.
+
+supplication_02/  CubicMajorant_uncompiled.lean
+  B03.2; N04, N08–N10, N12; exact Z and coefficient majorant.
+
+supplication_03/  DirichletShiftExpansion_uncompiled.lean
+  B03.3–B03.4; N05–N10; actual shifted LSeries expansion and
+  finite-relation summability. Optional uniform relation bound.
+
+supplication_04/  NormalizedRemainder_uncompiled.lean
+  B03.5–B03.6; N09–N12; exact zero-padded residual and uniform
+  quantitative all-shift estimate.
+
+supplication_05/  EventualLowerBound_uncompiled.lean
+  B03.7; N13; geometric limit and positive denominator cancellation.
+
+main-endpoints/
+  Preserve the existing definitions and proposition. Extract a local
+  definitions module if needed so supporting proofs do not import the
+  main assembly that imports them. Assemble B03.8 from the five
+  supplications. Expose the exact AX03 proposition as a proved theorem
+  through SUB_PACKAGE_MAIN.lean, not a new AX assumption.
+
+SUB_PACKAGE_MAIN.lean
+  Public entry point imports the local main endpoint(s). Preserve
+  Interface_uncompiled.lean as the compatibility import.
+
+The five supplications are planned modules, not new Lean files in
+this documentation batch.
+
+4. DOWNSTREAM CONTRACT AND BOUNDARIES
+-------------------------------------
+
+AX01 (concrete coefficient independence) + AX02.zero
+  -> AX03 least positive surviving coefficient
+  -> quantitative decay scale N^(-2*r)
+  -> AX06 first-differing-digit lower bound, using r=j+1.
+
+AX03 concerns the inner Dirichlet-series sum. It does NOT need AX04
+(outer FRONTDOOR summability), AX05 (digit-tail dominance), or AX06.
+The existing AX04 uses dirichletLBound, so there must be no reverse
+import from AX03 into AX04. The uniform |V_i(r)|<=Z estimate from
+B03.3 is also reusable for AX04, subject to formal exposure.
+
+Do not infer independence or nonvanishing at every shift, at all
+primes, or of the undeformed L-values. The target only gives the
+specific eventual lower bound for each fixed nonzero finite g.
+
+5. EVIDENCE BOUNDARY
+--------------------
+
+B-Tier assessment: complete on-paper proof of the frozen AX03
+implication using existing project definitions and proof-bearing
+vendored native foundation declarations. No remaining research
+conjecture has been identified in this bridge. Exact generated
+additive API calls, cast/norm algebra and transitive imports remain
+to be checked during implementation and authorized native compilation.
+
+The AX03 proposition still occurs as an explicit premise of the
+current global conditional assembly. This index does not remove it.
+No Lean source change, native work pass, final certification,
+database admission, or binary publication is claimed. No local
+Lean/Lake/kernel audit, explicit hashing, worker assignment, CI
+dispatch/polling, provider-pin change, or project-goal change occurred.
