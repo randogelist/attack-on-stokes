@@ -34,8 +34,8 @@ structure PearsonDeterminantScale
     ∀ m, admissible m →
       2 * (m : ℝ) ≤
         ((D.s : ℝ) - D.B ^ 2 - 10) * (D.n : ℝ)
-  normalization : ℕ → ℚ
-  normalization_pos : ∀ m, 0 < normalization m
+  normalizationRat : ℕ → ℚ
+  normalizationRat_pos : ∀ m, 0 < normalizationRat m
 
 /-- RE-01: at least one admissible Pearson Hankel determinant is nonzero. -/
 def RE_PEARSON_NONVANISHING
@@ -53,7 +53,7 @@ def RE_PEARSON_ARITHMETIC_INTEGRALITY
     (S : PearsonDeterminantScale D W) : Prop :=
   ∀ m, S.admissible m →
     ∃ z : ℤ,
-      (S.normalization m : ℝ) *
+      (S.normalizationRat m : ℝ) *
         pearsonDeterminant D
           (fun b => integerizedKernelWeight W.weight b) m = (z : ℝ)
 
@@ -62,14 +62,15 @@ def RE_PEARSON_ANALYTIC_SMALLNESS
     (D : PublishedPearsonParameters) (W : EliminatingWeights D)
     (S : PearsonDeterminantScale D W) : Prop :=
   ∀ m, S.admissible m →
-    |(S.normalization m : ℝ) *
+    |(S.normalizationRat m : ℝ) *
       pearsonDeterminant D
         (fun b => integerizedKernelWeight W.weight b) m| < 1
 
 /--
-Build the existing determinant-gate record from the three separate research
-inputs. The integer lower bound is not an input: it follows from this record's
-nonvanishing and integer-normalization fields.
+Transport the rational-weight Pearson research gates to the integer-weight
+Pearson determinant. The common denominator contributes exactly D(v)^m to
+the determinant, so dividing the normalization by D(v)^m leaves the
+normalized determinant unchanged.
 -/
 def determinantGatesOfRE
     (D : PublishedPearsonParameters) (W : EliminatingWeights D)
@@ -77,15 +78,31 @@ def determinantGatesOfRE
     (hN : RE_PEARSON_NONVANISHING D W S)
     (hI : RE_PEARSON_ARITHMETIC_INTEGRALITY D W S)
     (hA : RE_PEARSON_ANALYTIC_SMALLNESS D W S) :
-    PearsonDeterminantGates D W :=
-  { admissible := S.admissible
-    admissible_subset := S.admissible_subset
-    analytic_range := S.analytic_range
-    normalization := S.normalization
-    normalization_pos := S.normalization_pos
-    nonvanishing_exists := hN
-    integer_normalization := hI
-    analytic_small := hA }
+    PearsonDeterminantGates D W := by
+  refine
+    { admissible := S.admissible
+      admissible_subset := S.admissible_subset
+      analytic_range := S.analytic_range
+      normalization := integerizedPearsonNormalization W.weight S.normalizationRat
+      normalization_pos := integerizedPearsonNormalization_pos
+        W.weight S.normalizationRat S.normalizationRat_pos
+      nonvanishing_exists := ?_
+      integer_normalization := ?_
+      analytic_small := ?_ }
+  · obtain ⟨m, hm, hdet⟩ := hN
+    have hden : ((kernelWeightDenominator W.weight : ℚ) : ℝ) ≠ 0 := by
+      exact_mod_cast (ne_of_gt (kernelWeightDenominator_pos W.weight))
+    have hpow : (kernelWeightDenominator W.weight : ℝ) ^ m ≠ 0 :=
+      pow_ne_zero m hden
+    refine ⟨m, hm, ?_⟩
+    rw [pearsonDeterminant_integerized_eq_commonDenominator_pow]
+    exact mul_ne_zero hpow hdet
+  · intro m hm
+    exact integerizedPearson_integrality_of_rat D W.weight
+      S.normalizationRat m (hI m hm)
+  · intro m hm
+    rw [pearson_normalizedDeterminant_integerization_invariant]
+    exact hA m hm
 
 /--
 RE-04: absolute convergence of the actual weighted progression series.
