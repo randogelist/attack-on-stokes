@@ -159,8 +159,8 @@ theorem pairResidueCount_prime (p : ℕ) (hp : p.Prime) :
       Finset.card_univ, ZMod.card]
   by_cases h : p=2
   · have h2 : (2 : ZMod p) = 0 := by
-      have hh : (2 : ℕ) = p := h.symm
-      simpa only [hh] using ZMod.natCast_self p
+      subst p
+      exact ZMod.natCast_self 2
     have hnot : (-2 : ZMod p) ∉ s := by simp [s, h2]
     rw [he, Finset.erase_eq_of_notMem hnot, hcard, if_pos h, h]
     norm_num
@@ -254,7 +254,7 @@ theorem PRIME_WHEEL_BASELINE_EQ_FINITE_SINGULAR_PRODUCT
       apply Nat.coprime_prod_right_iff.mpr
       intro q hq
       exact (Nat.coprime_primes hp (hPr q hq)).mpr
-        (fun he => hnot (he ▸ hq))
+        (fun he => hnot (he.symm ▸ hq))
     rw [wheelModulus, Finset.prod_insert hnot]
     change primeWheelBaseline (p*wheelModulus P) = _
     rw [primeWheelBaseline_mul p (wheelModulus P) hp.pos
