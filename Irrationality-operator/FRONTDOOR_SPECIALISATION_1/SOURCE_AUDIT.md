@@ -76,7 +76,15 @@ They do not definitionally provide the family \((\nu_p)_{p\in\mathcal P_0}\). A 
 
 AX_SOLOBOLO_ODD_ZETA_EQUIVALENCE is a separate proposition-valued odd-zeta Gram input. It is not a field of the AxiomEndpointBatch, and it is not needed for the elementary FRONTDOOR genericity reduction once the prime-local measures and covariance-rank input are supplied.
 
-## 6. Evidence classification
+## The source also does not provide a fixed-prime lower bound for the relative-pencil trace
+
+\[
+\operatorname{tr}\!\left(M_{p,n}^{-1/2}G_{p,n}M_{p,n}^{-1/2}\right)
+\]
+
+or the equivalent linear effective-rank estimate needed by the trace-normalized WX04 compactification. The uniform Frobenius bound only controls the second spectral moment from above; it does not prevent concentration in \(o(d_{p,n})\) eigen-directions. The exact missing implication and counterexample are recorded in WX_PRIME_LOCAL_SPECTRAL_LIMIT/EFFECTIVE_RANK_NORMALIZATION.md.
+
+6. Evidence classification
 
 - Parent FRONTDOOR: retain its existing A-Tier evidence.
 - This specialization: B-Tier derivation only.
