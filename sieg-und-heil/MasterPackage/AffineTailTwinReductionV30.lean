@@ -54,11 +54,8 @@ theorem twinPair_admissible :
       omega
     rw [heq]
     have hmod : (p + 1) % p = 1 := by
-      calc
-        (p + 1) % p = (0 + 1) % p := by
-          rw [Nat.add_mod, Nat.mod_self,
-            Nat.mod_eq_of_lt hp.one_lt]
-        _ = 1 := Nat.mod_eq_of_lt hp.one_lt
+      rw [Nat.add_comm, Nat.add_mod_right,
+        Nat.mod_eq_of_lt hp.one_lt]
     rw [hmod]
     norm_num
 
