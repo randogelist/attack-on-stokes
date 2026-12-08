@@ -1,6 +1,7 @@
 import DivisorComplement
 import FactorExtrema
 import FactorExtremaCoatomLaws
+import FactorExtremaDivisorProduct
 import FactorExtremaExponentBox
 import FactorExtremaGibbs
 import FactorExtremaLattice
@@ -18,18 +19,19 @@ specialization:
 
 1. divisor-complement self-duality;
 2. square/fixed-point orbit structure;
-3. divisor/exponent-box equivalence;
-4. divisibility/gcd/lcm lattice coordinates;
-5. least and greatest prime atoms;
-6. their complementary least and greatest prime coatoms;
-7. greatest-proper-divisor characterization;
-8. rank reversal and palindromy of divisor slices;
-9. canonical ascending and descending prime stripping;
-10. exact divisor Mellin reflection and kernel gauge;
-11. measure-level Gibbs reflection under complementation;
-12. tropical min/max laws on prime support;
-13. scaled tropical max/min laws on prime coatoms;
-14. prime-power collapse of the two prime endpoints.
+3. divisor-count parity and product identities;
+4. divisor/exponent-box equivalence;
+5. divisibility/gcd/lcm lattice coordinates;
+6. least and greatest prime atoms;
+7. their complementary least and greatest prime coatoms;
+8. greatest-proper-divisor characterization;
+9. rank reversal and palindromy of divisor slices;
+10. canonical ascending and descending prime stripping;
+11. exact divisor Mellin reflection and kernel gauge;
+12. measure-level Gibbs reflection under complementation;
+13. tropical min/max laws on prime support;
+14. scaled tropical max/min laws on prime coatoms;
+15. prime-power collapse of the two prime endpoints.
 
 No computational-compression or selected-number claim is introduced.
 -/
@@ -43,6 +45,7 @@ namespace FactorExtrema
 def StructuralFactorPackage (n : ℕ) : Prop :=
   DivisorComplement.DivisorSelfDuality n ∧
   DivisorComplement.ComplementOrbitStructure n ∧
+  DivisorProduct.DivisorOrbitArithmetic n ∧
   ExponentBox.DivisorExponentBoxStructure n ∧
   DivisorLattice.DivisorLatticeCoordinateStructure n ∧
   IsLeastPrimeAtom n n.minFac ∧
@@ -64,6 +67,7 @@ theorem STRUCTURAL_FACTOR_EXTREMA {n : ℕ} (hn : 1 < n) :
   have hcoatoms := extremal_prime_coatoms hn
   exact ⟨DivisorComplement.DIVISOR_COMPLEMENT_SELF_DUALITY (by omega),
     DivisorComplement.COMPLEMENT_ORBIT_STRUCTURE (by omega),
+    DivisorProduct.DIVISOR_ORBIT_ARITHMETIC (by omega),
     ExponentBox.DIVISOR_EXPONENT_BOX_STRUCTURE (by omega),
     DivisorLattice.DIVISOR_LATTICE_COORDINATE_STRUCTURE (by omega),
     minFac_isLeastPrimeAtom hn,
