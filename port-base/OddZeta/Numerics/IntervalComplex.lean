@@ -39,7 +39,7 @@ theorem arg_eq_angleT {X Y : ℝ} (h : X ≠ 0 ∨ Y ≠ 0) :
   rcases lt_trichotomy X 0 with hX | hX | hX
   · -- `X < 0`
     have hX' : X ≠ 0 := hX.ne
-    simp only [angleT, ite_eq_right hX', ite_eq_right (not_le.mpr hX)]
+    simp only [angleT, if_neg hX', if_neg (not_le.mpr hX)]
     set z : ℂ := X + Y * Complex.I with hz
     have hneg : -z = ((-X : ℝ) : ℂ) + ((-Y : ℝ) : ℂ) * Complex.I := by
       simp only [hz, Complex.ofReal_neg]; ring
@@ -47,27 +47,27 @@ theorem arg_eq_angleT {X Y : ℝ} (h : X ≠ 0 ∨ Y ≠ 0) :
       rw [hneg, arg_of_re_pos' (neg_pos.mpr hX), neg_div_neg_eq]
     rcases lt_trichotomy Y 0 with hY | hY | hY
     · have h := Complex.arg_neg_eq_arg_add_pi_of_im_neg (x := z) (by simpa [hz] using hY)
-      rw [ite_eq_right (not_le.mpr hY), abs_of_neg hY, abs_of_neg hX, neg_div_neg_eq]
+      rw [if_neg (not_le.mpr hY), abs_of_neg hY, abs_of_neg hX, neg_div_neg_eq]
       linarith
     · subst hY
       have : z = (X : ℂ) := by simp [hz]
-      rw [this, Complex.arg_ofReal_of_neg hX, ite_eq_left le_rfl]
+      rw [this, Complex.arg_ofReal_of_neg hX, if_pos le_rfl]
       simp
     · have h := Complex.arg_neg_eq_arg_sub_pi_of_im_pos (x := z) (by simpa [hz] using hY)
-      rw [ite_eq_left hY.le, abs_of_pos hY, abs_of_neg hX]
+      rw [if_pos hY.le, abs_of_pos hY, abs_of_neg hX]
       have : arctan (Y / X) = -arctan (Y / -X) := by rw [div_neg, arctan_neg, neg_neg]
       linarith
   · -- `X = 0`
     subst hX
     have hY : Y ≠ 0 := h.resolve_left (fun h => h rfl)
-    simp only [angleT, ite_eq_left le_rfl]
+    simp only [angleT, if_pos le_rfl]
     rcases lt_or_gt_of_ne hY with hY | hY
-    · rw [ite_eq_right (not_le.mpr hY)]
+    · rw [if_neg (not_le.mpr hY)]
       exact Complex.arg_eq_neg_pi_div_two_iff.mpr ⟨by simp, by simpa using hY⟩
-    · rw [ite_eq_left hY.le]
+    · rw [if_pos hY.le]
       exact Complex.arg_eq_pi_div_two_iff.mpr ⟨by simp, by simpa using hY⟩
   · -- `X > 0`
-    simp only [angleT, ite_eq_right hX.ne', ite_eq_left hX.le, abs_of_pos hX]
+    simp only [angleT, if_neg hX.ne', if_pos hX.le, abs_of_pos hX]
     rw [arg_of_re_pos' hX]
     split_ifs with hY
     · rw [abs_of_nonneg hY]
@@ -110,7 +110,7 @@ theorem angleT_rat (x y : ℚ) :
   · have hxr : (x : ℝ) ≠ 0 := by exact_mod_cast hx
     have hq : x.num.natAbs * y.den ≠ 0 :=
       Nat.mul_ne_zero (by simpa using hx) y.den_pos.ne'
-    rw [ite_eq_right hxr, ite_eq_right hq, rat_abs_eq, rat_abs_eq]
+    rw [if_neg hxr, if_neg hq, rat_abs_eq, rat_abs_eq]
     congr 1
     push_cast
     have : (x.num.natAbs : ℝ) ≠ 0 := by
@@ -156,7 +156,7 @@ theorem argCore_spec {x y : ℚ} (h : x ≠ 0 ∨ y ≠ 0) {P : ℕ} (hP : P ≤
     have hy' : ¬ (0 : ℝ) ≤ y := by
       have := (intNonneg_iff y.num).not.mp (by simp [hy])
       exact_mod_cast fun h' => this (Rat.num_nonneg.mpr (by exact_mod_cast h'))
-    simp only [Bool.cond_false, ite_eq_right hx', ite_eq_right hy', Nat.cast_zero, zero_sub]
+    simp only [Bool.cond_false, if_neg hx', if_neg hy', Nat.cast_zero, zero_sub]
     have e1 := natCast_sub_ge (((piT + 64) >>> (256 - P)) + 1) r.1
     have e2 : (((piT >>> (256 - P)) - r.2 : ℕ) : ℝ) ≤ 2 ^ P * (π - T) :=
       natCast_sub_le_of (by nlinarith) (by rw [mul_sub]; linarith)
@@ -167,7 +167,7 @@ theorem argCore_spec {x y : ℚ} (h : x ≠ 0 ∨ y ≠ 0) {P : ℕ} (hP : P ≤
     have hy' : (0 : ℝ) ≤ y := by
       have := (intNonneg_iff y.num).mp hy
       exact_mod_cast Rat.num_nonneg.mp this
-    simp only [Bool.cond_false, Bool.cond_true, ite_eq_right hx', ite_eq_left hy', Nat.cast_zero,
+    simp only [Bool.cond_false, Bool.cond_true, if_neg hx', if_pos hy', Nat.cast_zero,
       sub_zero]
     have e1 := natCast_sub_ge (((piT + 64) >>> (256 - P)) + 1) r.1
     have e2 : (((piT >>> (256 - P)) - r.2 : ℕ) : ℝ) ≤ 2 ^ P * (π - T) :=
@@ -179,7 +179,7 @@ theorem argCore_spec {x y : ℚ} (h : x ≠ 0 ∨ y ≠ 0) {P : ℕ} (hP : P ≤
     have hy' : ¬ (0 : ℝ) ≤ y := by
       have := (intNonneg_iff y.num).not.mp (by simp [hy])
       exact_mod_cast fun h' => this (Rat.num_nonneg.mpr (by exact_mod_cast h'))
-    simp only [Bool.cond_false, Bool.cond_true, ite_eq_left hx', ite_eq_right hy', Nat.cast_zero,
+    simp only [Bool.cond_false, Bool.cond_true, if_pos hx', if_neg hy', Nat.cast_zero,
       zero_sub]
     constructor <;> linarith
   · have hx' : (0 : ℝ) ≤ x := by
@@ -188,7 +188,7 @@ theorem argCore_spec {x y : ℚ} (h : x ≠ 0 ∨ y ≠ 0) {P : ℕ} (hP : P ≤
     have hy' : (0 : ℝ) ≤ y := by
       have := (intNonneg_iff y.num).mp hy
       exact_mod_cast Rat.num_nonneg.mp this
-    simp only [Bool.cond_true, ite_eq_left hx', ite_eq_left hy', Nat.cast_zero, sub_zero]
+    simp only [Bool.cond_true, if_pos hx', if_pos hy', Nat.cast_zero, sub_zero]
     exact ⟨r1, r2⟩
 
 /-- Lower bound for `Complex.arg (x + y i)`, with denominator `2^min prec 240`. -/

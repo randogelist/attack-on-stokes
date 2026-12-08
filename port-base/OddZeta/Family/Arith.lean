@@ -100,10 +100,10 @@ theorem weightedSum_eq_ratCast_phiSum (m K : ℕ) (X : List ℚ) (vals : List �
       push_cast
       rfl
     by_cases h : (1 / m : ℚ) ≤ X.getD i 0
-    · rw [ite_eq_left h, ite_eq_left (hc.1 h)]
+    · rw [if_pos h, if_pos (hc.1 h)]
       push_cast
       ring
-    · rw [ite_eq_right h, ite_eq_right (mt hc.2 h)]
+    · rw [if_neg h, if_neg (mt hc.2 h)]
       simp
 
 theorem weightedSum_base_ge : (116.2 : ℝ) ≤ weightedSum 54 20 XBase valsBase := by
