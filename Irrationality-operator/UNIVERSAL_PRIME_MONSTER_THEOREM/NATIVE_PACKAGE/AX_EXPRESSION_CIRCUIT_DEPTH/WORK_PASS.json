@@ -1,0 +1,48 @@
+{
+  "classification": "AX05_UNCONDITIONAL_FORMAL_SUBCLOSURE_NATIVE_WORK_PASS",
+  "declaration": "UniversalPrimeMonsterTheorem.ax05_native",
+  "signature": "(q : ℕ) [Fact q.Prime] : ExpressionBound q",
+  "ordinary_hypotheses": [
+    "Fact q.Prime"
+  ],
+  "unresolved_research_hypotheses": [],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "request": "universal-prime-monster-ax05-native-803b90a9-e05-r2",
+  "source": "803b90a922247c88df22e3240d63b38f41e33c29",
+  "scheduler_commit": "dbede37301ff7203e60b75ee43242b43076b7a53",
+  "package": "Irrationality-operator",
+  "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_EXPRESSION_CIRCUIT_DEPTH.NativeWorkCheck:leanArts",
+  "worker": "leaner-e-05",
+  "runner_name": "Leaner-05",
+  "run": "48179057583",
+  "attempt": "1",
+  "job": "147876893552",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "finished_utc": "2026-12-08T22:43:03.806224+00:00",
+  "job_url": "https://github.com/randogelist/test/actions/runs/48179057583/job/147876893552",
+  "observed_via": "exact request-bound native LEANER_TEST terminal event, built work-check module, and ax05_native declaration and complete axiom readout in private CI job logs",
+  "built_modules": [
+    "supplication_02.NativeTransfer",
+    "«main-endpoints».NativeEndpoint",
+    "NATIVE_SUB_PACKAGE_MAIN",
+    "NativeWorkCheck"
+  ],
+  "previous_attempt": {
+    "request": "universal-prime-monster-ax05-native-803b90a9-e05-r1",
+    "run": "48176345416",
+    "job": "147867387700",
+    "outcome": "SOURCE_CHECKOUT_FAILED_BEFORE_LEAN",
+    "git_exit_code": 128
+  },
+  "native_work_pass": true,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "source_binding_note": "Applies only to the exact passing source revision and declaration. Later source revisions and final certification require separate matching evidence."
+}
