@@ -38,13 +38,15 @@ theorem positive_limit_implies_positive_upper_mass
   intro N
   obtain ⟨N₀, hN₀⟩ := (Metric.tendsto_atTop.mp hlim)
     (σ / 2) (by linarith)
-  obtain ⟨X, hXbase, hXpos, hWeighted⟩ := hlim_placeholder
+  let X := max (max N N₀) 1
   have hNX : N ≤ X := by
-    exact (le_trans (le_max_left N N₀)
-      (le_trans (le_max_left (max N N₀) 1) hXbase))
+    exact le_trans (le_max_left N N₀)
+      (le_trans (le_max_left (max N N₀) 1) le_rfl)
   have hN₀X : N₀ ≤ X := by
-    exact (le_trans (le_max_right N N₀)
-      (le_trans (le_max_left (max N N₀) 1) hXbase))
+    exact le_trans (le_max_right N N₀)
+      (le_trans (le_max_left (max N N₀) 1) le_rfl)
+  have hXpos : 1 ≤ X :=
+    le_trans (le_max_right (max N N₀) 1) le_rfl
   have hdist := hN₀ X hN₀X
   have h' : |S.weightedCorrelation X / (X : ℝ) - σ| < σ / 2 := by
     simpa [Real.dist_eq] using hdist
