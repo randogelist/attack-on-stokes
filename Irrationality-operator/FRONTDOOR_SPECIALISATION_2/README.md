@@ -291,7 +291,7 @@ hypothesis.
 The prepared Lean modules are:
 
 - `Endpoint_uncompiled.lean` — definitions and frozen target.
-- `Main_uncompiled.lean` — six-input top-level conditional closure.
+- `Main_uncompiled.lean` — five-input top-level conditional closure, including the named endpoint `FRONTDOOR_SPECIALISATION_2_CONDITIONAL_CLOSURE`.
 - `AX_*/Interface_uncompiled.lean` — six AX interfaces, of which AX01 is proved and AX02–AX06 remain inputs.
 
 The public target is:
