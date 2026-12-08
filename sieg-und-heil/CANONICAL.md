@@ -59,34 +59,34 @@ No V17 pass is inferred from source or request publication.
 ### Current source frontier
 
 ```lean
-MasterPackage.PublicFrontdoorV19.
-  NATIVE_CAYLEY_MASTER_PACKAGE_GENUINE_HERGLOTZ_COEFFICIENT_EXPANSION_PUBLIC_CONDITIONAL_CLOSURE_V19
+MasterPackage.PublicFrontdoorV20.
+  NATIVE_CAYLEY_MASTER_PACKAGE_GENUINE_HERGLOTZ_SERIES_EXPANSION_PUBLIC_CONDITIONAL_CLOSURE_V20
 
-MasterPackage.FrontierV11.
-  NATIVE_CAYLEY_MASTER_FRONTIER_V11_CLOSES_V19
+MasterPackage.FrontierV12.
+  NATIVE_CAYLEY_MASTER_FRONTIER_V12_CLOSES_V20
 ```
 
 Prepared audit binding:
 
 ```text
-source:    d3c9dac4d83e7cd094829a0f20f473ab8d2112bd
-target:    +MasterPackage.CurrentTopDownAuditV19:leanArts
+source:    9030d7eb3f6e65924c1f6c349baec44184265969
+target:    +MasterPackage.CurrentTopDownAuditV20:leanArts
 request:   NOT SUBMITTED
 terminal:  UNKNOWN
 ```
 
 The bounded `sieg-` cyclic lane remains occupied by active generation
-`axlink-r5`, and no new exact ordinary-worker assignment was supplied. V19 is
+`axlink-r5`, and no new exact ordinary-worker assignment was supplied. V20 is
 therefore source-prepared and unverified rather than queued or running.
 
 Classification:
 
 ```text
-B_TIER_GENUINE_HERGLOTZ_COEFFICIENT_EXPANSION_PREPARED_UNVERIFIED
+B_TIER_GENUINE_HERGLOTZ_EXACT_SERIES_PREPARED_UNVERIFIED
 ```
 
-V18 remains a preserved intermediate source generation. V19 supersedes its
-unit-normalized reciprocal tail and independently supplied finite truncations.
+V18 and V19 remain preserved intermediate source generations. V20 adds literal
+summable infinite-series semantics to the V19 coefficient truncations.
 
 ---
 
@@ -168,7 +168,7 @@ the current public theorem type.
 
 ---
 
-## Explicit BKQR coefficient expansion
+## Exact BKQR coordinate series
 
 Exact marked-coordinate sampling proves:
 
@@ -176,10 +176,10 @@ Exact marked-coordinate sampling proves:
 HerglotzAt -> BKQRAt
 ```
 
-The reverse direction is reconstructed from one visible expansion:
+The reverse direction is reconstructed from:
 
 ```lean
-BKQRHerglotzCoefficientExpansion
+BKQRHerglotzSeriesExpansion
 ```
 
 with coefficient functions:
@@ -189,7 +189,11 @@ plusCoeff  : ℂ -> ℕ -> ℂ
 minusCoeff : ℂ -> ℕ -> ℂ
 ```
 
-The `N`th profile and target approximations are definitionally:
+For every sector, cutoff, and profile point, the plus and minus coordinate
+series are summable and the full genuine Herglotz profile is literally their
+sum. The same holds for the target profile.
+
+The `N`th truncation is definitionally:
 
 ```text
 sum over m < N of plusCoeff(z,m)  * plusMoment(m)
@@ -197,37 +201,38 @@ sum over m < N of plusCoeff(z,m)  * plusMoment(m)
 sum over m < N of minusCoeff(z,m) * minusMoment(m)
 ```
 
-Therefore every fixed truncation is automatically a
+Hence every fixed truncation is automatically a
 `FiniteBKQRHerglotzRepresentation`; no separate finite-representation packet is
 a frontier field.
 
-The remaining analytic estimate is:
+The remaining analytic estimate is the actual series-tail bound:
 
 ```text
-profile remainder <= C / (N + 1), uniformly in the cutoff
-target remainder  <= C / (N + 1)
+distance(full profile series, first N terms) <= C / (N + 1)
+distance(first N target terms, full target series) <= C / (N + 1)
 0 <= C
 ```
 
-The standard reciprocal limit proves this rate tends to zero and supplies the
-V17 scalar-majorant and V16 uniform-truncation interfaces. Consequently:
+The standard reciprocal limit supplies the V17 scalar-majorant and V16 uniform-
+truncation interfaces. Consequently:
 
 ```lean
-BKQR_AT_TO_HERGLOTZ_AT_OF_COEFFICIENT_EXPANSION
+BKQR_AT_TO_HERGLOTZ_AT_OF_SERIES_EXPANSION
 ```
 
-is theoremic from those displayed remainder estimates.
+is theoremic from the literal series identities, summability, and displayed
+remainder estimates.
 
 ---
 
-## Current V11 frontier
+## Current V12 frontier
 
 ```text
 1. Six concrete AHVR sector obligations
 2. AHVR <-> canonical GP, sector by sector
 3. Exact BKQR/Herglotz marked-coordinate sampling
-4. One explicit plus/minus coefficient expansion with
-   C/(N+1) profile and target remainder estimates
+4. One literal summable plus/minus BKQR series with
+   C/(N+1) remainder bounds for the actual series tails
 ```
 
 The following are no longer frontier fields:
@@ -238,6 +243,7 @@ opaque Herglotz-to-BKQR implication
 opaque BKQR-to-Herglotz reconstruction provider
 abstract scalar tail-convergence proof
 independently supplied finite profile representations
+finite approximants without an exact infinite-series identity
 unit-normalized reciprocal constant
 semantically unconstrained Herglotz target
 ```
@@ -273,9 +279,9 @@ These equivalences and implications do not inhabit an open Challenger.
 ```text
 V9 native work pass:        ESTABLISHED
 V17 request:                SUBMITTED; TERMINAL UNKNOWN
-V19 source:                 PUBLISHED
-V19 request:                NOT SUBMITTED
-V19 native work pass:       NOT ESTABLISHED
+V20 source:                 PUBLISHED
+V20 request:                NOT SUBMITTED
+V20 native work pass:       NOT ESTABLISHED
 final certification:        NONE
 database admission:         NONE
 theorem-binary publication: NONE
