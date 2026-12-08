@@ -564,3 +564,27 @@ finite-tail estimates and exact progression readouts remain unproved inputs.
 
 Source prepared, uncompiled. No new global Lean axiom declaration;
 no unconditional irrationality claim or evidence promotion.
+
+
+18. PEARSON FINITE-BASIS LINEARITY — TRANS_63
+
+Source-prepared theorem declarations in PearsonPochhammerArithmetic_uncompiled:
+  pearsonFunctional_finset_combination
+  sourceBasis_expansion
+  sourceBasis_product_expansion
+  hankel_monomial_admissible
+  pearsonPochhammerBasisReadout_of_convergence
+  source_normalized_moment_det_identity
+  source_aligned_arithmetic_integrality
+  ODD_ZETA_POCHHAMMER_RE_CONDITIONAL_CLOSURE
+
+The previous independent PearsonPochhammerBasisReadout hypothesis is
+derived from the existing series-convergence input. The source-aligned
+normalization is now fixed definitionally in sourceAlignedDeterminantScale.
+The stronger PearsonPochhammerResearchInstance builds the old receiver
+from local partial-fraction arithmetic, convergence, size selection,
+nonvanishing and analytic-smallness fields. No new global axiom declaration.
+
+Status: source prepared, uncompiled. This is a fixed-parameter conditional
+receiver, not a reconstruction of the paper's sufficiently-large-n choice
+or its coefficient estimates. No evidence promotion.
