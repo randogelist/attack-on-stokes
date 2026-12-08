@@ -1,0 +1,177 @@
+{
+  "schema": "monster-theorem-original-public-root-evidence-v1",
+  "classification": "ORIGINAL_MONSTER_THEOREM_MINIMAL_ROOT_SUBMITTED_UNVERIFIED",
+  "branch": "main",
+  "target": {
+    "declaration": "MonsterTheorem.MONSTER_THEOREM",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "6b0a46eca1b6f3baf2270be273f8f852c15ffa80",
+    "source_file": "attack-on-primes/MonsterTheorem.lean",
+    "source_blob": "e45845468ebe8b7bc2bc9b130b0104a977b88647",
+    "work_check_file": "attack-on-primes/MonsterTheorem/PublicRootWorkCheck.lean",
+    "work_check_blob": "6a8ab3f02ae87d9ec30e213c79c0b01691d6a98a",
+    "package": "attack-on-primes",
+    "lake_target": "+MonsterTheorem.PublicRootWorkCheck:leanArts",
+    "worker": "leaner-e-01"
+  },
+  "identity_boundary": {
+    "primary_root": "MonsterTheorem.MONSTER_THEOREM",
+    "distinct_factor_extrema_root": "FactorExtrema.Monster.MONSTER_THEOREM",
+    "factor_extrema_root_is_primary_root": false,
+    "factor_extrema_pass_implies_primary_pass": false,
+    "primary_pass_implies_factor_extrema_pass": false,
+    "audit": "attack-on-primes/MONSTER_THEOREM_IDENTITY_BOUNDARY.md"
+  },
+  "theorem_contract": {
+    "parameters": [
+      "p r : Nat",
+      "[Fact (mersenne p).Prime]",
+      "h3 : 3 <= p",
+      "hr : 2 <= r",
+      "hrp : r <= p",
+      "F : Polynomial (ZMod (mersenne p))",
+      "hF : 0 < F.natDegree",
+      "hmap : every depth-(p-2) seed is mapped into the depth-(r-2) seed fibre"
+    ],
+    "conclusion": "2^(p-r) <= F.natDegree",
+    "prime_mersenne_modulus_is_ordinary_hypothesis": true,
+    "claims_all_mersenne_numbers_prime": false,
+    "covered_model": "universal positive-degree polynomial full-fibre conversion",
+    "excluded_models": [
+      "arbitrary integer algorithms",
+      "rational or division circuits",
+      "branching algorithms",
+      "one selected input seed",
+      "modulus-specific seed search"
+    ]
+  },
+  "dependency_spine": [
+    "MonsterTheorem.seedSet_card_of_torus",
+    "MonsterTheorem.mersenne_seedSet_card",
+    "MonsterTheorem.degree_lower_of_full_fibre",
+    "MonsterTheorem.MONSTER_THEOREM"
+  ],
+  "direct_imports": [
+    "Mathlib.NumberTheory.LucasLehmer",
+    "Mathlib.FieldTheory.Finite.Basic",
+    "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+    "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots",
+    "Mathlib.Tactic"
+  ],
+  "foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "native_package": "NativeMathlib433",
+    "dependency_type": "path",
+    "dependency_path": "../LeanCutout/NativeMathlib/Mathlib433",
+    "provider_pin_changed": false
+  },
+  "minimal_work_check": {
+    "arbitrary_theorem_application_forced": true,
+    "required_declarations": [
+      "MonsterTheorem.MONSTER_THEOREM"
+    ],
+    "required_axiom_readouts": [
+      "MonsterTheorem.MONSTER_THEOREM"
+    ],
+    "axiom_readout_is_transitive_over_proof_term": true,
+    "dedicated_lean_lib_registration_required": false,
+    "module_facet_parent_library": "MonsterTheorem"
+  },
+  "submission": {
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "request_id": "monster-theorem-public-root-6b0a46ec-e01-r1",
+    "request_path": "requests/monster-theorem-public-root-6b0a46ec-e01-r1.json",
+    "request_publication_commit": "dd48500c595be938699b7cb004e2891a40c86f9a",
+    "assigned_worker": "leaner-e-01",
+    "slot": "01",
+    "expected_runner": "Leaner",
+    "published_binding_readback": true,
+    "state": "SUBMITTED"
+  },
+  "reader": {
+    "repository": "randogelist/test",
+    "path": "monster-evidence/ReadOriginalMonsterTheoremNative.ps1",
+    "revision": "b7efdf031dd2f927105921ba70e2ef730861ea7a",
+    "manifest": "monster-evidence/original-monster-theorem-manifest.json",
+    "manifest_publication_commit": "eba70fa40f0b647b6204f1a72bd3e8e750269a6c",
+    "runs_lean_or_lake": false,
+    "polls_github_or_ci": false,
+    "starts_or_restarts_work": false
+  },
+  "historical_requests": [
+    {
+      "request_id": "monster-theorem-workcheck-59847a1e-e01-r1",
+      "target": "+MonsterTheoremWorkCheck:leanArts",
+      "role": "verbose component-level diagnostic",
+      "required_for_minimal_public_root_pass": false
+    },
+    {
+      "request_id": "monster-strict-capstone-1ad37248-e01-r1",
+      "target": "+MonsterTheoremStrictWorkCheck:leanArts",
+      "role": "supplementary strict package",
+      "required_for_minimal_public_root_pass": false
+    }
+  ],
+  "static_source_audit": {
+    "exact_source_text_inspected": true,
+    "sorry_token_found": false,
+    "admit_token_found": false,
+    "unsafe_token_found": false,
+    "explicit_axiom_declaration_found": false,
+    "project_research_provider_import_found": false,
+    "assistant_local_lean_executed": false,
+    "github_hosted_lean_executed": false,
+    "static_inspection_is_native_verification": false
+  },
+  "axiom_policy": {
+    "allowed_after_explicit_review": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx_allowed": false,
+    "project_research_axiom_allowed": false,
+    "unreviewed_axiom_allowed": false,
+    "accepted": false
+  },
+  "native_evidence": {
+    "queued": "UNKNOWN",
+    "running": "UNKNOWN",
+    "finished": "UNKNOWN",
+    "exit_code": null,
+    "run_id": null,
+    "run_attempt": null,
+    "job_id": null,
+    "observed_runner": null,
+    "diagnostics_receipt": null,
+    "declaration_readout": null,
+    "axiom_readout": null,
+    "matching_exact_binding_observed": false
+  },
+  "promotion_gates": {
+    "exact_request_source_target_worker_binding": true,
+    "native_finished_exit_zero": false,
+    "public_declaration_readout": false,
+    "public_transitive_axiom_readout": false,
+    "no_sorryAx": false,
+    "no_project_research_axiom": false,
+    "no_target_equivalent_premise": false,
+    "import_dependency_audit_accepted": false,
+    "exact_passing_revision_frozen": false,
+    "native_work_pass": false,
+    "final_certification_authority": null,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promoted": false
+  },
+  "evidence_boundary": {
+    "prepared_code_is_verified_proof": false,
+    "submitted_is_finished": false,
+    "unknown_evidence_is_pass": false,
+    "native_exit_zero_is_final_certification": false,
+    "work_pass_is_database_admission": false,
+    "work_pass_is_binary_publication": false
+  }
+}
