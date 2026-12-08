@@ -57,7 +57,8 @@ theorem exists_injective_tail_moment_block
   have hcard : Fintype.card κ = d := by
     have hB : finrank ℝ (Fin d → ℝ) = Fintype.card κ :=
       finrank_eq_card_basis B
-    have hdim : finrank ℝ (Fin d → ℝ) = d := by simp
+    have hdim : finrank ℝ (Fin d → ℝ) = d := by
+      simp only [Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
     omega
   let e : Fin d ≃ κ :=
     (Equiv.cast hcard.symm).trans (Fintype.equivFin κ).symm
