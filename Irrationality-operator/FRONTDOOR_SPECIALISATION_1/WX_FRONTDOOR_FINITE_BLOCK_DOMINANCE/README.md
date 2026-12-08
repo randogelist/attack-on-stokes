@@ -24,6 +24,12 @@ This is a proof obligation with an elementary algebraic proof once WX05 is avail
 - Downstream: WX_FUNCTION_SPECIALISATION.
 - Parent target: FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE.
 
+## B-Tier native-package index
+
+See [B_TIER_INDEX.md](B_TIER_INDEX.md) for the indexed source map, exact native FRONTDOOR work-check receipts, pinned Mathlib polynomial/Schwartz–Zippel/inverse-function-theorem APIs, and the ordered B-Tier proof chain.
+
+The index distinguishes already-native supporting packages from new WX06 bridges. In particular, it identifies the sharp Schwartz–Zippel supremum-over-monomials route needed to retain the current \(d\deg(Q)/m\) bound, and records the measurability, real/complex response, and product-measure steps that remain to be proved.
+
 ## First proof task
 
 Formalize the rational-map dominance argument, denominator clearing and the finite-grid Schwartz–Zippel bound. Keep the rank premise explicit.
