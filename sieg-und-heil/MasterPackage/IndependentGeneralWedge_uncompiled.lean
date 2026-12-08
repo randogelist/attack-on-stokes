@@ -17,6 +17,13 @@ def halfPlane : Set ℂ := {z | (1/2 : ℝ)<z.re}
 theorem halfPlane_open : IsOpen halfPlane :=
   isOpen_lt continuous_const Complex.continuous_re
 
+/-- The vertical affine line with fixed real part is continuous. -/
+theorem continuous_mk_const_re (x : ℝ) :
+    Continuous (fun t : ℝ => Complex.mk x t) := by
+  have h : Continuous (fun t : ℝ => (x : ℂ) + (t : ℂ) * Complex.I) :=
+    continuous_const.add (Complex.continuous_ofReal.mul continuous_const)
+  simpa only [Complex.mk_eq_add_mul_I] using h
+
 def verticalNorm (g : ℂ → ℂ) (x T : ℝ) : ℝ :=
   ∫ t in Icc (-T) T, |(g (Complex.mk x t)).re|
 
@@ -36,9 +43,10 @@ theorem wedge_im (g : ℂ → ℂ) (hg : DifferentiableOn ℂ g halfPlane)
     exact (lt_min hc hz').trans_le hx.1
   have hv : ContinuousOn (fun y : ℝ => g (Complex.mk z.re y))
       (uIcc 0 z.im) := by
-    apply hg.continuousOn.comp (by fun_prop)
-    intro y hy
-    exact hz'
+    have hcomp := hg.continuousOn.comp
+      (continuous_mk_const_re z.re).continuousOn
+      (fun _ _ => hz')
+    simpa only [Function.comp_apply] using hcomp
   have hi : (∫ x in c..z.re, g (x : ℂ)).im=0 := by
     have he := Complex.imCLM.intervalIntegral_comp_comm hh.intervalIntegrable
     change (∫ x in c..z.re, (g (x : ℂ)).im) =
@@ -53,11 +61,18 @@ theorem wedge_im (g : ℂ → ℂ) (hg : DifferentiableOn ℂ g halfPlane)
   have hr := Complex.reCLM.intervalIntegral_comp_comm hv.intervalIntegrable
   change (∫ y in (0 : ℝ)..z.im, (g (Complex.mk z.re y)).re) =
     (∫ y in (0 : ℝ)..z.im, g (Complex.mk z.re y)).re at hr
+  have hvint :
+      (∫ y in (0 : ℝ)..z.im,
+        g ((z.re : ℂ) + (y : ℂ) * Complex.I)) =
+      ∫ y in (0 : ℝ)..z.im, g (Complex.mk z.re y) := by
+    apply intervalIntegral.integral_congr
+    intro y _hy
+    simp only [Complex.mk_eq_add_mul_I]
   unfold Complex.wedgeIntegral
-  simp only [Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_zero,
-    zero_mul, add_zero, smul_eq_mul, Complex.add_im, Complex.mul_im,
+  simp only [Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero,
+    smul_eq_mul]
+  rw [hvint, Complex.add_im, hi, zero_add, Complex.mul_im,
     Complex.I_re, Complex.I_im, zero_mul, one_mul, zero_add]
-  simp only [← Complex.mk_eq_add_mul_I,hi,zero_add]
   exact hr.symm
 
 theorem wedge_im_abs_le_verticalNorm (g : ℂ → ℂ)
@@ -70,7 +85,8 @@ theorem wedge_im_abs_le_verticalNorm (g : ℂ → ℂ)
   let f : ℝ → ℝ := fun t => (g (Complex.mk z.re t)).re
   have hcont : Continuous f := by
     have h : Continuous (fun t : ℝ => g (Complex.mk z.re t)) := by
-      exact hg.continuousOn.comp_continuous (by fun_prop) (fun _ => hz)
+      exact hg.continuousOn.comp_continuous
+        (continuous_mk_const_re z.re) (fun _ => hz)
     exact Complex.continuous_re.comp h
   have hint : IntegrableOn (fun t => |f t|) (Icc (-T) T) :=
     hcont.abs.continuousOn.integrableOn_compact isCompact_Icc
@@ -132,7 +148,8 @@ theorem disk_bound_of_verticalNorm (g : ℂ → ℂ)
     simpa only [mem_ball,dist_eq_norm,add_sub_cancel_left,sub_zero] using hv'
   have hfd : DifferentiableOn ℂ f (ball 0 R) := by
     dsimp [f]
-    exact differentiableOn_const.mul (hWd.comp (by fun_prop) hmaps)
+    exact (differentiableOn_const (-Complex.I)).mul
+      (hWd.comp (by fun_prop) hmaps)
   have hf0 : f 0=0 := by simp [f,W,Complex.wedgeIntegral]
   have hfre : MapsTo f (ball 0 R) {v | v.re≤M} := by
     intro v hv'
@@ -177,7 +194,7 @@ theorem disk_bound_of_verticalNorm (g : ℂ → ℂ)
   change ‖g z‖≤2*M*R/δ^2
   calc
     _≤(2*M*R/δ)/δ := hC
-    _=_ := by ring
+    _=_ := by ring_nf
 
 /-!
 SOURCE PREPARED / UNCOMPILED. The real-axis-real wedge estimate above is
@@ -199,7 +216,8 @@ theorem horizontalSym_differentiableOn (g : ℂ → ℂ)
       change (1/2 : ℝ)<z.re at hz
       change (1/2 : ℝ) < (z+(h : ℂ)*Complex.I).re
       simpa only [Complex.add_re,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,
-        Complex.I_re,Complex.I_im,mul_zero,sub_zero,add_zero] using hz)
+        Complex.I_re,Complex.I_im,mul_zero,zero_mul,sub_zero,zero_sub,neg_zero,
+        add_zero] using hz)
   have hfc : DifferentiableOn ℂ (conj ∘ f ∘ conj) halfPlane := by
     intro z hz
     have hz' : conj z ∈ halfPlane := by simpa [halfPlane] using hz
@@ -261,8 +279,11 @@ theorem HORIZONTAL_SYM_VERTICAL_NORM_LE
     (hT : R+|h| ≤ T) :
     verticalNorm (horizontalSym g h) x R ≤ verticalNorm g x T := by
   let u : ℝ → ℝ := fun t => (g (Complex.mk x t)).re
-  have hu : Continuous u := Complex.continuous_re.comp
-    (hg.continuousOn.comp_continuous (by fun_prop) (fun _ => hx))
+  have hu0 : Continuous (fun t : ℝ => g (Complex.mk x t)) :=
+    hg.continuousOn.comp_continuous (continuous_mk_const_re x) (fun _ => hx)
+  have hu : Continuous u := by
+    dsimp [u]
+    exact Complex.continuous_re.comp hu0
   have hi : IntegrableOn (fun t => |u (t+h)|) (Icc (-R) R) :=
     (hu.comp (by fun_prop : Continuous (fun t : ℝ => t+h))).abs.continuousOn.integrableOn_Icc
   have hj : IntegrableOn (fun t => |u (-t+h)|) (Icc (-R) R) :=
@@ -271,13 +292,16 @@ theorem HORIZONTAL_SYM_VERTICAL_NORM_LE
       (Icc (-R) R) := by
     have hc : Continuous (fun t : ℝ => horizontalSym g h (Complex.mk x t)) :=
       (horizontalSym_differentiableOn g hg h).continuousOn.comp_continuous
-        (by fun_prop) (fun _ => hx)
+        (continuous_mk_const_re x) (fun _ => hx)
     exact (Complex.continuous_re.comp hc).abs.continuousOn.integrableOn_Icc
   unfold verticalNorm
   calc
     _ ≤ ∫ t in Icc (-R) R, (|u (t+h)|+|u (-t+h)|)/2 := by
       apply integral_mono hs ((hi.add hj).div_const 2)
       intro t
+      change |(horizontalSym g h (Complex.mk x t)).re| ≤
+        (|(g (Complex.mk x (t+h))).re|+
+          |(g (Complex.mk x (-t+h))).re|)/2
       rw [horizontalSym_re,abs_div,abs_of_pos (by norm_num : (0 : ℝ)<2)]
       exact div_le_div_of_nonneg_right (abs_add_le _ _) (by norm_num)
     _ = ∫ t in Icc (-R) R, |u (t+h)| := by
