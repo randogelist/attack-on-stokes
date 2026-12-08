@@ -1,0 +1,267 @@
+{
+  "schema": "attack-on-stokes-extended-identity-roots-v9",
+  "version": "9.0.0",
+  "branch": "main",
+  "classification": "STATIC_SOURCE_INDEX_DELTA",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "evidence": {
+    "source_index_only": true,
+    "assistant_local_lean_run": false,
+    "kernel_audit_run": false,
+    "worker_assigned_by_this_index": false,
+    "compile_request_created_by_this_index": false,
+    "all_cell_frontier_closed": false,
+    "cross_domain_transfer_closed": false,
+    "final_certification": false,
+    "database_admission": false,
+    "theorem_binary_publication": false
+  },
+  "status_classes": {
+    "EXACT_DEFINITION": "Definition of the cell index, model, frontier, or all-cell proposition.",
+    "EXACT_LOGICAL_ASSEMBLY": "Lean theorem combining already supplied nodes without manufacturing analytical providers.",
+    "CONDITIONAL_COVERAGE_RECEIVER": "Lean theorem deriving full selected mass from explicit window, action, tightness, or null-gap premises.",
+    "FINAL_ALL_CELL_RECEIVER": "All-dimensional theorem from one complete provider packet in every cell.",
+    "CONDITIONAL_DOMAIN_EQUIVALENCE": "Equivalence theorem requiring directed transfers as premises.",
+    "OPEN_TRANSFER_TARGET": "Cross-domain transfer or equivalence whose law, readout, and null-gap providers are not constructed."
+  },
+  "roots": [
+    {
+      "id": "ID-MMSM-CELL-INDEX",
+      "declaration": "BTierLeanTreeMirror.MMSM.Case",
+      "kind": "definition",
+      "class": "EXACT_DEFINITION",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean",
+      "statement": "A cell is a finite dimension d at least two paired with either the torus or whole-space registered domain.",
+      "inputs": [],
+      "limitation": "The index does not construct any native model or law."
+    },
+    {
+      "id": "ID-MMSM-FRONTIER-AT",
+      "declaration": "BTierLeanTreeMirror.MMSM.FrontierAt",
+      "kind": "definition",
+      "class": "EXACT_DEFINITION",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean",
+      "statement": "One cell frontier is measurable selected admission, exact-readout soundness, and probability one under the fixed law.",
+      "inputs": [],
+      "limitation": "No component is inhabited by the definition."
+    },
+    {
+      "id": "ID-MMSM-NATIVE-SOUNDNESS",
+      "declaration": "BTierLeanTreeMirror.MMSM.NativeSpine.soundness",
+      "kind": "theorem",
+      "class": "EXACT_LOGICAL_ASSEMBLY",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean",
+      "statement": "The native M4 to M3 to M1/M2 chain implies that every selected exact-readout datum is ordinarily regular.",
+      "inputs": [
+        "NativeSpine"
+      ],
+      "limitation": "The theorem does not construct the native spine, measurability, or coverage."
+    },
+    {
+      "id": "ID-MMSM-FULL-OF-NULL-GAP",
+      "declaration": "BTierLeanTreeMirror.MMSM.full_of_null_gap",
+      "kind": "theorem",
+      "class": "EXACT_LOGICAL_ASSEMBLY",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean",
+      "statement": "Full mass of W plus nullity of W minus A implies full mass of A under one probability law.",
+      "inputs": [
+        "mu W = 1",
+        "mu (W \\ A) = 0"
+      ],
+      "limitation": "Neither premise is proved by the theorem."
+    },
+    {
+      "id": "ID-MMSM-FRONTIER-NULL-EXCEPTIONS",
+      "declaration": "BTierLeanTreeMirror.MMSM.frontier_null_exceptions",
+      "kind": "theorem",
+      "class": "EXACT_LOGICAL_ASSEMBLY",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Common.lean",
+      "statement": "A proved cell frontier implies null physical irregularity and a null regular-to-selected representation gap.",
+      "inputs": [
+        "FrontierAt mu M"
+      ],
+      "limitation": "Before the frontier is proved, the two nullities remain separate obligations."
+    },
+    {
+      "id": "ID-MMSM-WINDOW-MASS",
+      "declaration": "BTierLeanTreeMirror.MMSM.window_mass",
+      "kind": "theorem",
+      "class": "EXACT_LOGICAL_ASSEMBLY",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean",
+      "statement": "All-window admitted mass equals the infimum over horizons of the supremum over finite certificate budgets of finite-trace mass.",
+      "inputs": [
+        "measurable finite trace sections",
+        "fixed probability law"
+      ],
+      "limitation": "The theorem does not show the inner suprema equal one."
+    },
+    {
+      "id": "ID-MMSM-COVERAGE-SECTIONS",
+      "declaration": "BTierLeanTreeMirror.MMSM.coverage_of_sections",
+      "kind": "theorem",
+      "class": "CONDITIONAL_COVERAGE_RECEIVER",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Window.lean",
+      "statement": "Full finite-section mass at every horizon plus a null all-window-to-selected realization gap imply the selected CoverageRoute.",
+      "inputs": [
+        "finite-section measurability",
+        "full horizon mass",
+        "null realization gap"
+      ],
+      "limitation": "The analytical finite-section and gap providers remain explicit."
+    },
+    {
+      "id": "ID-MMSM-COVERAGE-CUTOFFS",
+      "declaration": "BTierLeanTreeMirror.MMSM.coverage_of_cutoffs",
+      "kind": "theorem",
+      "class": "CONDITIONAL_COVERAGE_RECEIVER",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Action.lean",
+      "statement": "Countable physical cutoff-event nullity, physical soundness, and a null regular-to-selected trace gap imply full selected mass.",
+      "inputs": [
+        "breakdown inclusion in cutoff infinite-budget events",
+        "nullity of every cutoff infinite-budget event",
+        "null lift gap"
+      ],
+      "limitation": "The theorem does not prove event nullity or the lift gap."
+    },
+    {
+      "id": "ID-MMSM-PREFIX-TIGHTNESS-NULL",
+      "declaration": "BTierLeanTreeMirror.MMSM.infiniteBudget_null_of_prefixTightness",
+      "kind": "theorem",
+      "class": "CONDITIONAL_COVERAGE_RECEIVER",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/PrefixTightness.lean",
+      "statement": "Frequently small projected-cutoff tails at finite thresholds force nullity of the infinite full-budget event under domination and pathwise escape.",
+      "inputs": [
+        "projected cutoffs below full budget",
+        "infinite full budget implies projected escape",
+        "PrefixTightness"
+      ],
+      "limitation": "PrefixTightness remains the live fixed-law provider."
+    },
+    {
+      "id": "ID-MMSM-COVERAGE-PREFIX-TIGHTNESS",
+      "declaration": "BTierLeanTreeMirror.MMSM.coverage_of_prefixTightness",
+      "kind": "theorem",
+      "class": "CONDITIONAL_COVERAGE_RECEIVER",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/PrefixTightness.lean",
+      "statement": "One prefix-tightness provider for every outer cutoff family, together with domination, escape, breakdown inclusion, and a null lift gap, yields the selected CoverageRoute.",
+      "inputs": [
+        "per-family PrefixTightness",
+        "domination",
+        "escape",
+        "breakdown inclusion",
+        "null lift gap"
+      ],
+      "limitation": "The theorem is a receiver and does not produce a probability estimate."
+    },
+    {
+      "id": "ID-MMSM-CAPPED-TAIL",
+      "declaration": "BTierLeanTreeMirror.MMSM.tail_mul_le_cappedMean",
+      "kind": "theorem",
+      "class": "EXACT_LOGICAL_ASSEMBLY",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/CappedTightness.lean",
+      "statement": "The crossing probability times the cap is bounded by the expectation of the capped nonnegative observable.",
+      "inputs": [
+        "measurable nonnegative observable",
+        "nonnegative cap",
+        "fixed probability law"
+      ],
+      "limitation": "The inequality does not construct the evolved observable or bound its capped expectation."
+    },
+    {
+      "id": "ID-MMSM-CAPPED-TO-PREFIX",
+      "declaration": "BTierLeanTreeMirror.MMSM.prefixTightness_of_cappedBurst",
+      "kind": "theorem",
+      "class": "CONDITIONAL_COVERAGE_RECEIVER",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/CappedTightness.lean",
+      "statement": "A high-mass band, pointwise action domination below a cap, and frequently small capped expectations imply the live PrefixTightness endpoint.",
+      "inputs": [
+        "CappedBurstPremise"
+      ],
+      "limitation": "The capped-burst premise is the analytical provider and is not constructed."
+    },
+    {
+      "id": "ID-MMSM-FRONTIER-ROUTES",
+      "declaration": "StrongMeasureman.AllDimensions.ConditionalCore.frontierOfRoutes",
+      "kind": "theorem",
+      "class": "EXACT_LOGICAL_ASSEMBLY",
+      "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/ConditionalCore.lean",
+      "statement": "Each dimension/domain/viscosity cell may use either a window route or an action route, with the route choice varying by cell and viscosity.",
+      "inputs": [
+        "window-route receiver",
+        "action-route receiver",
+        "one route per cell"
+      ],
+      "limitation": "The theorem does not prove either route exists."
+    },
+    {
+      "id": "ID-MMSM-CLOSURE-NODES",
+      "declaration": "StrongMeasureman.AllDimensions.ConditionalCore.closureOfNodes",
+      "kind": "theorem",
+      "class": "EXACT_LOGICAL_ASSEMBLY",
+      "source": "MAJOR_MAJOR_STRONG_MEASUREMAN_ALL_DIMENSIONS/dependencies/ConditionalCore.lean",
+      "statement": "Seven explicit mass-transfer, finite-section, route, measurability, soundness, and null-exception nodes assemble all cell frontiers and both null exception statements.",
+      "inputs": [
+        "nodes e0 through e6",
+        "per-cell measurability",
+        "per-cell soundness",
+        "per-cell route choice"
+      ],
+      "limitation": "Every analytical node remains an explicit premise."
+    },
+    {
+      "id": "ID-MMSM-ALL-CELL-CAPSTONE",
+      "declaration": "BTierLeanTreeMirror.MMSM.MMSM_of_routes",
+      "kind": "theorem",
+      "class": "FINAL_ALL_CELL_RECEIVER",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Frontier.lean",
+      "statement": "A native soundness spine, admitted-event measurability, and one full-mass CoverageRoute in every finite-dimensional torus/whole-space positive-viscosity cell imply MMSM in all cells.",
+      "inputs": [
+        "per-cell NativeSpine",
+        "per-cell admitted-event measurability",
+        "per-cell CoverageRoute",
+        "fixed probability law in every cell"
+      ],
+      "limitation": "The capstone does not supply any cell provider and requires no cross-domain equivalence."
+    },
+    {
+      "id": "ID-MMSM-ALL-CELL-EXCEPTIONS",
+      "declaration": "BTierLeanTreeMirror.MMSM.MMSM_with_exceptions",
+      "kind": "theorem",
+      "class": "FINAL_ALL_CELL_RECEIVER",
+      "source": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror/MMSM/Frontier.lean",
+      "statement": "The same per-cell provider packet gives all-cell MMSM together with null physical irregularity and null selected representation gap in every cell.",
+      "inputs": [
+        "same inputs as MMSM_of_routes"
+      ],
+      "limitation": "The exception conclusions are downstream of, not substitutes for, the full frontier providers."
+    },
+    {
+      "id": "ID-NSE-DOMAIN-EQUIVALENCE-TRANSFERS",
+      "declaration": "AttackOnStokes.QFAEquivalence3.BottomUp.edge_domains",
+      "kind": "theorem",
+      "class": "CONDITIONAL_DOMAIN_EQUIVALENCE",
+      "source": "PriorityBase/CanonicalIdentities/XRegular/QFAClosureEdges.lean",
+      "statement": "The two directed periodic-to-whole and whole-to-periodic obstruction transfers imply the registered three-dimensional NSE domain equivalence at every positive viscosity.",
+      "inputs": [
+        "PeriodicToWhole3",
+        "WholeToPeriodic3"
+      ],
+      "limitation": "The theorem does not construct either transfer and does not transport probability laws or selected GGH structures."
+    },
+    {
+      "id": "ID-SM-DOMAIN-TRANSFER-TARGET",
+      "declaration": "T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN",
+      "kind": "research target",
+      "class": "OPEN_TRANSFER_TARGET",
+      "source": "endpoints/MAIN_FRONTIER.txt",
+      "statement": "A cross-domain equivalence should transfer prescribed laws, measurable native actions/readouts, selected GGH soundness, and both nullity statements between the T3 and R3 Strong Measureman endpoints.",
+      "inputs": [
+        "law-preserving transport",
+        "native action/readout transport",
+        "selected-GGH soundness transport",
+        "null-gap and full-mass transport"
+      ],
+      "limitation": "Both endpoints and the unconditional transfer remain open; direct MMSM assembly can proceed without this theorem."
+    }
+  ]
+}
