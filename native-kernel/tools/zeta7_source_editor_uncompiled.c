@@ -303,30 +303,35 @@ static const Root *resolve_root(const Config *c, const char *module) {
 }
 
 static char *module_relpath(const char *module, const char *prefix) {
-    size_t pn = strlen(prefix), n, i;
+    size_t pn = strlen(prefix), tn, n, i;
     const char *tail;
     char *out;
     if (!strcmp(module, prefix)) {
-        n = pn + 6; out = (char *)malloc(n);
+        n = pn + 6;
+        out = (char *)malloc(n);
         if (!out) return NULL;
-        snprintf(out, n, "%s.lean", prefix);
+        memcpy(out, prefix, pn);
+        memcpy(out + pn, ".lean", 6);
         return out;
     }
     tail = module + pn + 1;
-    n = strlen(prefix) + strlen(tail) + 8;
+    tn = strlen(tail);
+    n = pn + 1 + tn + 6;
     out = (char *)malloc(n);
     if (!out) return NULL;
-    snprintf(out, n, "%s/%s.lean", prefix, tail);
-    for (i = 0; out[i]; ++i) if (out[i] == '.') out[i] = '/';
+    memcpy(out, prefix, pn);
+    out[pn] = '/';
+    for (i = 0; i < tn; ++i) out[pn + 1 + i] = tail[i] == '.' ? '/' : tail[i];
+    memcpy(out + pn + 1 + tn, ".lean", 6);
     return out;
 }
 
 static char *module_output_relpath(const char *module) {
-    size_t n = strlen(module) + 6, i;
+    size_t mn = strlen(module), n = mn + 6, i;
     char *out = (char *)malloc(n);
     if (!out) return NULL;
-    snprintf(out, n, "%s.lean", module);
-    for (i = 0; out[i]; ++i) if (out[i] == '.') out[i] = '/';
+    for (i = 0; i < mn; ++i) out[i] = module[i] == '.' ? '/' : module[i];
+    memcpy(out + mn, ".lean", 6);
     return out;
 }
 
