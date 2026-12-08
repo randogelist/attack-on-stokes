@@ -52,6 +52,9 @@ theorem affine_root_unique
     exact (not_le_of_gt hLap) (Nat.le_of_dvd hLa hd)
   have he : Nat.ModEq p (L.eval r) (L.eval s) :=
     hr0.trans hs0.symm
+  change Nat.ModEq p
+    (L.slope * r + L.intercept)
+    (L.slope * s + L.intercept) at he
   have hMul : Nat.ModEq p (L.slope * r) (L.slope * s) :=
     Nat.ModEq.add_right_cancel' L.intercept he
   have hCoprime : Nat.Coprime p L.slope :=
