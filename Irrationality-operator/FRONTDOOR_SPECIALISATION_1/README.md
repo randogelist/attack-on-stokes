@@ -104,7 +104,7 @@ The mandatory spine is WX01–WX08. WX09 is a separate, optional AX identificati
 The following source files contain proof bodies and typed research interfaces, but have not been elaborated or compiled by Lean.
 
 - [Core_uncompiled.lean](Core_uncompiled.lean): actual FRONTDOOR digit code, rational Beukers pencil, resolvent family and exact polynomial tests.
-- [Main_uncompiled.lean](Main_uncompiled.lean): eight mandatory dependent WX inputs, scalar nullity, countable exceptional-set union, functional independence and critical Hausdorff transfer.
+- [Main_uncompiled.lean](Main_uncompiled.lean): seven independent WX input records (WX01, WX02, WX04–WX08), with WX03 derived internally from WX02; scalar nullity, countable exceptional-set union, functional independence and critical Hausdorff transfer.
 - [MainAX_uncompiled.lean](MainAX_uncompiled.lean): optional ninth WX input, using the existing LanglandsAssembly endpoint types for explicit HVR/AHVR/AHVRPNT identification.
 
 Every endpoint directory contains an `Input_uncompiled.lean` file:
@@ -127,7 +127,7 @@ theorem FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE
     T3Target W.primes W.WX04.measure
 ~~~
 
-`FRONTDOOR_T3_OF_WX` gives the existential form. `FRONTDOOR_T3_WITH_AX_IDENTIFICATION` gives the all-nine-input extension. Each research assumption is an explicit typed parameter: no global axiom declaration, proof of an inhabitant of the input packet, or unconditional T3 claim is introduced.
+`FRONTDOOR_T3_OF_WX` gives the existential form. `FRONTDOOR_T3_WITH_AX_IDENTIFICATION` adds the optional WX09 exact-type AX transport. WX03 is derived from WX02, so the base receiver has seven independent input records and the extended receiver adds the WX09 identification data. Each remaining research assumption is an explicit typed parameter: no global axiom declaration, proof of an inhabitant of the input packet, or unconditional T3 claim is introduced.
 
 The core target `FrontdoorSpecialisation1` is registered as an opt-in library in the existing `Irrationality-operator/lakefile.toml`. It reuses the parent package's pinned Lean 4.33.0 toolchain and committed `lake-manifest.json`; the existing default target remains unchanged. The optional `MainAX_uncompiled.lean` remains outside this core build because it additionally imports `LanglandsAssembly`. The parent package's certified targets and historical evidence are untouched.
 
