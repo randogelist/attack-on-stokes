@@ -1,0 +1,26 @@
+import MasterPackage.FiniteLocalFactorCertificateV34_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# V34 stage-1F audit — UNCOMPILED
+
+This audit isolates the exact conversion between missing residues and positive
+local singular factors.  It imports neither V32 nor V33 and carries no native
+work-pass, certification, database-admission, or binary-publication claim.
+-/
+
+#check MasterPackage.FiniteLocalFactorCertificateV34.SmallPrimeFactorPositivity
+#check MasterPackage.FiniteLocalFactorCertificateV34.FiniteFactorEligibleCheck
+
+#check MasterPackage.FiniteLocalFactorCertificateV34.singularFactor_pos_iff_localRootCount_lt
+#check MasterPackage.FiniteLocalFactorCertificateV34.SMALL_PRIME_ROOT_COUNT_IFF_FACTOR_POSITIVITY
+#check MasterPackage.FiniteLocalFactorCertificateV34.ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_FACTOR_POSITIVITY
+#check MasterPackage.FiniteLocalFactorCertificateV34.ELIGIBLE_IFF_FINITE_FACTOR_CHECK
+#check MasterPackage.FiniteLocalFactorCertificateV34.FINITE_ROOT_COUNT_CHECK_IFF_FINITE_FACTOR_CHECK
+
+#print axioms MasterPackage.FiniteLocalFactorCertificateV34.singularFactor_pos_iff_localRootCount_lt
+#print axioms MasterPackage.FiniteLocalFactorCertificateV34.SMALL_PRIME_ROOT_COUNT_IFF_FACTOR_POSITIVITY
+#print axioms MasterPackage.FiniteLocalFactorCertificateV34.ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_FACTOR_POSITIVITY
+#print axioms MasterPackage.FiniteLocalFactorCertificateV34.ELIGIBLE_IFF_FINITE_FACTOR_CHECK
+#print axioms MasterPackage.FiniteLocalFactorCertificateV34.FINITE_ROOT_COUNT_CHECK_IFF_FINITE_FACTOR_CHECK
