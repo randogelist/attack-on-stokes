@@ -349,6 +349,8 @@ theorem SINGLE_HEIGHT_SUBPOLY_OF_REAL_L1
   obtain ⟨B, A, hB, hA, hmass⟩ := hMass
   intro ε hε
   obtain ⟨G⟩ := W B ε hB hε
+  have hG : 0 ≤ G.C := G.C_nonneg
+  have hEta : 0 < G.eta := G.eta_pos
   obtain ⟨D, hD, hL⟩ := hL1 G.T (ε / 2) G.T_pos (by linarith)
   refine ⟨2 * A + 4 * G.C * A + 2 * G.C * D, by positivity, ?_⟩
   intro m
@@ -456,6 +458,63 @@ theorem AHVRPNT_TO_REAL_BOUNDARY_PACKET
   have he := (div_le_iff₀ hp).mp hm
   simpa only [BOUNDARY_SIGNAL_EQ, hread, scale, Nat.add_assoc, Nat.reduceAdd] using he
 
+/-- For nonprincipal moduli the literal finite prime sum is exactly the
+positive-frequency packet (the terms at 0 and 1 vanish). -/
+theorem NONPRINCIPAL_BOUNDARY_PACKET_READOUT
+    (q : ℕ) (χ : DirichletCharacter ℂ q) (hq : q ≠ 1)
+    (m : ℕ) (t : ℝ) :
+    (boundaryPrefix (twistCoeff χ) m t).re = boundarySum χ (m + 1) t := by
+  unfold boundarySum correctedPrimeSum
+  rw [if_neg hq, sub_zero]
+  congr 1
+  unfold boundaryPrefix dirichletPrefix primeSum
+  rw [show (m + 1) + 1 = 2 + m by omega, Finset.sum_range_add]
+  have hsmall : (∑ j ∈ Finset.range 2,
+      LSeries.term (twistCoeff χ) (criticalPoint t) j) = 0 := by
+    norm_num [Finset.sum_range_succ, LSeries.term_zero, LSeries.term_of_ne_zero,
+      twistCoeff]
+  rw [hsmall, zero_add]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [dirichletKernel_eq_cpow, LSeries.term_of_ne_zero (show 2 + j ≠ 0 by omega),
+    Complex.cpow_neg, div_eq_mul_inv, Nat.add_comm 2 j]
+
+/-- A bounded local L1 discrepancy suffices, rather than exact equality.
+For the principal character this accommodates replacing the continuous
+integral subtraction by the discrete coefficient subtraction c(n)=
+vonMangoldt(n)-1. The error is a uniformly bounded sum-integral discrepancy
+on a fixed compact height interval; that particular estimate is not
+formalized here. -/
+theorem AHVRPNT_TO_REAL_BOUNDARY_PACKET_OF_BOUNDED_READOUT
+    (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
+    (hprim : χ.IsPrimitive) (hSharp : SharpReconstruction χ)
+    (c : ℕ → ℂ)
+    (hread : ∀ T : ℝ, 0 < T → ∃ E : ℝ, 0 ≤ E ∧
+      ∀ m : ℕ, localL1 (fun t => (boundaryPrefix c m t).re) T ≤
+        localL1 (boundarySum χ (m + 1)) T + E) :
+    RealBoundaryL1Subpoly (boundaryAmplitude c) boundaryFrequency := by
+  have hL1 := AHVRPNTSharpCutoffDuality.AHVRPNT_TO_LOCAL_L1_BOUNDEDNESS_NATIVE_DUALITY χ hSharp
+  have hsub := MOVING_ABSCISSA_CANCELLATION_TRANSFER χ
+    (AHVRPNTMovingAbelClosure.MOVING_ABEL_TARGET_NATIVE q χ hprim) hL1
+  intro T ε hT hε
+  obtain ⟨C, hC, h⟩ := hsub T hT ε hε
+  obtain ⟨E, hE, herror⟩ := hread T hT
+  refine ⟨C + E, add_nonneg hC hE, ?_⟩
+  intro m
+  have hm := h (m + 1)
+  unfold scaledBoundaryNorm at hm
+  have hp : 0 < Real.rpow (((m + 1) + 1 : ℕ) : ℝ) ε := by positivity
+  have he : localL1 (boundarySum χ (m + 1)) T ≤ C * scale m ^ ε := by
+    simpa only [scale, Nat.add_assoc, Nat.reduceAdd] using (div_le_iff₀ hp).mp hm
+  have hpow : 1 ≤ scale m ^ ε := Real.one_le_rpow (scale_one_le m) hε.le
+  have hEt : E ≤ E * scale m ^ ε := by
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left hpow hE
+  simp_rw [BOUNDARY_SIGNAL_EQ]
+  calc
+    _ ≤ localL1 (boundarySum χ (m + 1)) T + E := herror m
+    _ ≤ C * scale m ^ ε + E * scale m ^ ε := add_le_add he hEt
+    _ = _ := by ring
+
 /-- No moving-conductor assumption enters this receiving theorem. Actual
 arithmetic mass, Euler normalization and the Gaussian realization remain
 visible, as does the literal sharp reconstruction hypothesis. -/
@@ -488,3 +547,5 @@ end MasterPackage.UniversalHVRRealBoundaryLift
 #print axioms MasterPackage.UniversalHVRRealBoundaryLift.SINGLE_HEIGHT_SUBPOLY_OF_REAL_L1
 #print axioms MasterPackage.UniversalHVRRealBoundaryLift.AHVRPNT_TO_REAL_BOUNDARY_PACKET
 #print axioms MasterPackage.UniversalHVRRealBoundaryLift.ZERO_EXCLUSION_OF_AHVRPNT_REAL_BOUNDARY_WINDOWS
+#print axioms MasterPackage.UniversalHVRRealBoundaryLift.NONPRINCIPAL_BOUNDARY_PACKET_READOUT
+#print axioms MasterPackage.UniversalHVRRealBoundaryLift.AHVRPNT_TO_REAL_BOUNDARY_PACKET_OF_BOUNDED_READOUT
