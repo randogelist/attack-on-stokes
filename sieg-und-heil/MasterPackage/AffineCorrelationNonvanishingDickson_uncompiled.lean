@@ -8,6 +8,7 @@ namespace MasterPackage.AffineCorrelationNonvanishingDickson
 open MasterPackage.ChallengerDefinitions
 open MasterPackage.AffineCorrelationNonvanishingDefinitions
 open MasterPackage.AffineCorrelationNonvanishingMassBridge
+open MasterPackage.AffinePrimePowerNativeBoundV32
 open MasterPackage.AffinePrimePowerStrippingV31
 
 /--
@@ -61,15 +62,12 @@ theorem POSITIVE_UPPER_MASS_TO_COFINAL_PATTERN
   have hMX : M ≤ X := (Nat.le_succ M).trans (hMbase.trans hXN)
   have hContamDist := hN X hNX
   have hContamAbs :
-      |affinePrimePowerContamination S 1 X / (X : ℝ)| < δ / 2 := by
+      |affinePrimePowerContamination S 1 X| / (X : ℝ) < δ / 2 := by
     simpa [Real.dist_eq] using hContamDist
-  have hContamNonneg :
-      0 ≤ affinePrimePowerContamination S 1 X / (X : ℝ) :=
-    div_nonneg (affinePrimePowerContamination_nonneg S 1 X)
-      (by positivity)
   have hContam :
       affinePrimePowerContamination S 1 X / (X : ℝ) < δ / 2 := by
-    rw [abs_of_nonneg hContamNonneg] at hContamAbs
+    rw [abs_of_nonneg
+      (affinePrimePowerContamination_nonneg S 1 X)] at hContamAbs
     exact hContamAbs
   have hprefix :
       affinePrimePatternMass S 1 X =
@@ -88,8 +86,7 @@ theorem POSITIVE_UPPER_MASS_TO_COFINAL_PATTERN
     have hWeighted' :
         δ ≤ affinePrimePatternMass S 1 X / (X : ℝ) +
           affinePrimePowerContamination S 1 X / (X : ℝ) := by
-      rw [add_div]
-      exact hWeighted
+      simpa [add_div] using hWeighted
     linarith
   rw [hprefix] at hprimeLower
   have hLarge : 2 * affinePrimePatternMass S 1 R / δ < (X : ℝ) := by
