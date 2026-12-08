@@ -1,3 +1,4 @@
+import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.Receiver_uncompiled
 import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.supplication_05.OptionScalarTransfer_uncompiled
 
 /-!
@@ -11,15 +12,6 @@ supplications. This is initial source construction, not a native work pass.
 noncomputable section
 open scoped BigOperators
 namespace NumberTheory.FrontdoorSpecialisation2
-
-/-- AX06: the exact finite-fiber bridge, with unchanged public type. -/
-def AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS
-    (K : Type*) [Field K] [Algebra K ℂ] : Prop :=
-  DirichletShiftLeadingCoefficient →
-    AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY →
-    AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE →
-    ∀ b σ, 2 ≤ b → 0 < σ → σ < 1 →
-      DirichletFiniteRelationFibers b σ K
 
 /-- Initial theorem-backed implementation of AX06. No AX06 premise is used. -/
 theorem ax06_native (K : Type*) [Field K] [Algebra K ℂ] :

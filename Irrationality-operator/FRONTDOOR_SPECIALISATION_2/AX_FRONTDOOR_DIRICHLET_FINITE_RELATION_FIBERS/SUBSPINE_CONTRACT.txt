@@ -41,3 +41,13 @@ so both the native candidate and subspine use exactly the same definitions.
 Original ax06_native and main-endpoints/Endpoint_uncompiled are retained.
 No changes outside AX06; no parent capstone changes.
 Work-check status is separate from unconditional closure and certification.
+
+Exact public adapter preparation:
+  Receiver_uncompiled.lean contains the unchanged original AX06 proposition.
+  ConditionalMain_uncompiled.lean imports ax06_of_subaxioms directly.
+  Exact work-check target:
+    +FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.ConditionalMain_uncompiled:leanArts
+  AX03 and AX05 are imported through their contract-only modules.
+  AX04 currently exposes its contract through the native-candidate endpoint; a
+  dedicated contract import remains an upstream dependency-isolation task.
+  The initial subspine request remains unchanged; no duplicate request here.

@@ -1,8 +1,8 @@
-import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.«main-endpoints».Endpoint_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.Receiver_uncompiled
 import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.SUBSPINE_MAIN
 
-/-! Exact public-contract adapter. Kept outside the isolated work-check
-root until the upstream AX interfaces are separated from their proof bodies. -/
+/-! Exact public-contract adapter. Uses the shared frozen receiver rather than
+importing the initial AX06 native proof candidate. -/
 
 noncomputable section
 namespace NumberTheory.FrontdoorSpecialisation2
