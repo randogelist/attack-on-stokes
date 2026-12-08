@@ -262,6 +262,171 @@ theorem rationalUnitTime_cast
   push_cast
   ring
 
+
+/-- Rational enclosure for the finite Gaussian moment density at the
+    rational time corresponding to a V48 unit-mesh node. -/
+def gaussianUnitMomentNodeInterval
+    (T : ℚ) (N k J p Nlog : ℕ)
+    (hT : 1≤T) (hJ : 0<J)
+    (j : ℕ) (hj : j<J)
+    (sLower sUpper : ℕ→ℕ→ℕ)
+    (hLowerScale : ∀ n,
+      leibnizPiLower p*((n+1:ℚ)^2)*rationalUnitTime T J j
+        ≤(2:ℚ)^(sLower j n))
+    (hUpperScale : ∀ n,
+      leibnizPiUpper p*((n+1:ℚ)^2)*rationalUnitTime T J j
+        ≤(2:ℚ)^(sUpper j n)) :
+    RationalNonnegativeInterval
+      (WeilThetaGaussianRationalNodesV57.gaussianUnitMomentValueReal
+        (T:ℝ) N k J j) := by
+  let t := rationalUnitTime T J j
+  have hTminus : 0≤T-1 := by linarith
+  have hj0 : 0≤(j:ℚ)/(J:ℚ) := by positivity
+  have hj1 : (j:ℚ)/(J:ℚ)≤1 := by
+    apply (div_le_one (by exact_mod_cast hJ : (0:ℚ)<(J:ℚ))).2
+    exact_mod_cast (Nat.le_of_lt hj)
+  have ht : 1≤t := by
+    dsimp [t,rationalUnitTime]
+    nlinarith [mul_nonneg hTminus hj0]
+  have hDensity := finiteMomentDensityInterval t N k p Nlog ht
+    (sLower j) (sUpper j)
+    (fun n => hLowerScale n)
+    (fun n => hUpperScale n)
+  have hScaled := hDensity.scale (T-1) hTminus
+  have htime : (t:ℝ)=1+((T:ℝ)-1)*unitNode J j := by
+    dsimp [t]
+    exact rationalUnitTime_cast T J j
+  have hvalue :
+      WeilThetaGaussianRationalNodesV57.gaussianUnitMomentValueReal
+        (T:ℝ) N k J j =
+          ((T:ℝ)-1)*finiteMomentDensity N k (t:ℝ) := by
+    unfold WeilThetaGaussianRationalNodesV57.gaussianUnitMomentValueReal
+    rw [← htime]
+  simpa [hvalue] using hScaled
+
+/-- Convert an interval-algebra node into V57's rational endpoint
+    structure. -/
+def gaussianUnitMomentNodeRationalInterval
+    (T : ℚ) (N k J p Nlog : ℕ)
+    (hT : 1≤T) (hJ : 0<J)
+    (j : ℕ) (hj : j<J)
+    (sLower sUpper : ℕ→ℕ→ℕ)
+    (hLowerScale : ∀ n,
+      leibnizPiLower p*((n+1:ℚ)^2)*rationalUnitTime T J j
+        ≤(2:ℚ)^(sLower j n))
+    (hUpperScale : ∀ n,
+      leibnizPiUpper p*((n+1:ℚ)^2)*rationalUnitTime T J j
+        ≤(2:ℚ)^(sUpper j n)) :
+    WeilThetaGaussianRationalNodesV57.GaussianNodeRationalInterval
+      (T:ℝ) N k J j where
+  lower := (gaussianUnitMomentNodeInterval T N k J p Nlog hT hJ j hj
+    sLower sUpper hLowerScale hUpperScale).lower
+  upper := (gaussianUnitMomentNodeInterval T N k J p Nlog hT hJ j hj
+    sLower sUpper hLowerScale hUpperScale).upper
+  ordered := by
+    have P := gaussianUnitMomentNodeInterval T N k J p Nlog hT hJ j hj
+      sLower sUpper hLowerScale hUpperScale
+    exact_mod_cast P.lower_le.trans P.le_upper
+  lower_le_value :=
+    (gaussianUnitMomentNodeInterval T N k J p Nlog hT hJ j hj
+      sLower sUpper hLowerScale hUpperScale).lower_le
+  value_le_upper :=
+    (gaussianUnitMomentNodeInterval T N k J p Nlog hT hJ j hj
+      sLower sUpper hLowerScale hUpperScale).le_upper
+
+/-- Rational width of one generated mesh-node interval. -/
+def generatedNodeWidth
+    (T : ℚ) (N k J p Nlog : ℕ)
+    (hT : 1≤T) (hJ : 0<J)
+    (j : ℕ) (hj : j<J)
+    (sLower sUpper : ℕ→ℕ→ℕ)
+    (hLowerScale : ∀ n,
+      leibnizPiLower p*((n+1:ℚ)^2)*rationalUnitTime T J j
+        ≤(2:ℚ)^(sLower j n))
+    (hUpperScale : ∀ n,
+      leibnizPiUpper p*((n+1:ℚ)^2)*rationalUnitTime T J j
+        ≤(2:ℚ)^(sUpper j n)) : ℚ :=
+  (gaussianUnitMomentNodeRationalInterval T N k J p Nlog hT hJ j hj
+    sLower sUpper hLowerScale hUpperScale).upper -
+  (gaussianUnitMomentNodeRationalInterval T N k J p Nlog hT hJ j hj
+    sLower sUpper hLowerScale hUpperScale).lower
+
+theorem generatedNodeWidth_nonneg
+    (T : ℚ) (N k J p Nlog : ℕ)
+    (hT : 1≤T) (hJ : 0<J)
+    (j : ℕ) (hj : j<J)
+    (sLower sUpper : ℕ→ℕ→ℕ)
+    (hLowerScale : ∀ n,
+      leibnizPiLower p*((n+1:ℚ)^2)*rationalUnitTime T J j
+        ≤(2:ℚ)^(sLower j n))
+    (hUpperScale : ∀ n,
+      leibnizPiUpper p*((n+1:ℚ)^2)*rationalUnitTime T J j
+        ≤(2:ℚ)^(sUpper j n)) :
+    0≤generatedNodeWidth T N k J p Nlog hT hJ j hj
+      sLower sUpper hLowerScale hUpperScale := by
+  unfold generatedNodeWidth
+  have P := gaussianUnitMomentNodeInterval T N k J p Nlog hT hJ j hj
+    sLower sUpper hLowerScale hUpperScale
+  have hwidth : (P.lower:ℝ)≤(P.upper:ℝ) :=
+    P.lower_le.trans P.le_upper
+  exact_mod_cast sub_nonneg.mpr hwidth
+
+/-- Build the complete V57 node table from rational pi/log/exponential
+    certificates. Its uniform half-width is the finite sum of individual
+    rational node widths, so it requires no separate width oracle. -/
+def generatedGaussianNodeIntervalTable
+    (T : ℚ) (N k J p Nlog : ℕ)
+    (hT : 1≤T) (hJ : 0<J)
+    (sLower sUpper : ℕ→ℕ→ℕ)
+    (hLowerScale : ∀ j, j<J → ∀ n,
+      leibnizPiLower p*((n+1:ℚ)^2)*rationalUnitTime T J j
+        ≤(2:ℚ)^(sLower j n))
+    (hUpperScale : ∀ j, j<J → ∀ n,
+      leibnizPiUpper p*((n+1:ℚ)^2)*rationalUnitTime T J j
+        ≤(2:ℚ)^(sUpper j n)) :
+    WeilThetaGaussianRationalNodesV57.GaussianNodeIntervalTable
+      (T:ℝ) N k J where
+  node := fun j hj =>
+    gaussianUnitMomentNodeRationalInterval T N k J p Nlog hT hJ j hj
+      sLower sUpper (hLowerScale j hj) (hUpperScale j hj)
+  uniformHalfWidth :=
+    ∑ j∈Finset.range J,
+      if hj : j<J then
+        generatedNodeWidth T N k J p Nlog hT hJ j hj
+          sLower sUpper (hLowerScale j hj) (hUpperScale j hj)
+      else 0
+  uniformHalfWidth_nonneg := by
+    apply Finset.sum_nonneg
+    intro j hj
+    by_cases h : j<J
+    · simp [h]
+      exact generatedNodeWidth_nonneg T N k J p Nlog hT hJ j h
+        sLower sUpper (hLowerScale j h) (hUpperScale j h)
+    · simp [h]
+  halfWidth_bound := by
+    intro j hj
+    have hsingle :=
+      Finset.single_le_sum
+        (fun i hi => by
+          by_cases h : i<J
+          · simp [h]
+            exact generatedNodeWidth_nonneg T N k J p Nlog hT hJ i h
+              sLower sUpper (hLowerScale i h) (hUpperScale i h)
+          · simp [h])
+        (Finset.mem_range.mpr hj)
+    have hcast :
+        ((generatedNodeWidth T N k J p Nlog hT hJ j hj
+          sLower sUpper (hLowerScale j hj) (hUpperScale j hj):ℚ):ℝ) ≤
+          ((∑ i∈Finset.range J,
+            if hi : i<J then
+              generatedNodeWidth T N k J p Nlog hT hJ i hi
+                sLower sUpper (hLowerScale i hi) (hUpperScale i hi)
+            else 0:ℚ):ℝ) := by
+      exact_mod_cast (by simpa [hj] using hsingle)
+    simpa [WeilThetaGaussianRationalNodesV57.GaussianNodeRationalInterval.halfWidth,
+      generatedNodeWidth,
+      gaussianUnitMomentNodeRationalInterval] using hcast
+
 end MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61
 
 #print axioms MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61.RationalNonnegativeInterval.mul
