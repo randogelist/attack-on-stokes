@@ -1,0 +1,269 @@
+import Mathlib
+import OddZetaSOLOBOLOAX_uncompiled
+
+/-!
+# TRANS_60 — published Pearson functional and determinant receiver [UNCOMPILED]
+
+This file models the actual weighted Pochhammer construction used in the
+quantitative odd-zeta irrationality argument.
+
+Important separation:
+* the SOLOBOLO AX models the canonical Hurwitz moments
+    zeta(s) - H_n^(s);
+* this file models the distinct weighted Pearson functional L_n built from
+  R_n(t), arithmetic progressions j/b, and elimination weights w_b.
+The Pearson Hankel determinant is not identified with the canonical
+L2(0,1) Gram matrix by this file. Any such identification requires a
+separate exact adapter theorem.
+-/
+
+noncomputable section
+open scoped BigOperators
+
+namespace ZetaOdd.PearsonPublished
+
+open ZetaOdd.SOLOBOLO
+
+/-- Rising factorial (x)_m. -/
+def rising (x : ℝ) (m : ℕ) : ℝ :=
+  ∏ j in Finset.range m, (x + (j : ℝ))
+
+/-- Indices k for odd zeta values ζ(3), ζ(5), ... not exceeding s. -/
+def oddIndicesThrough (s : ℕ) : Finset ℕ :=
+  (Finset.range (s + 1)).filter (fun k => 2 * k + 3 ≤ s)
+
+/--
+Finite parameters for the published Pearson construction.
+The actual arithmetic definitions of PsiB and ZB are represented by finite
+sets together with their source properties; A1 and A2 are the positive scale
+factors from the rational function.
+-/
+structure PublishedPearsonParameters where
+  s : ℕ
+  n : ℕ
+  s_odd : s % 2 = 1
+  s_large : 100 < s
+  n_even : n % 2 = 0
+  n_pos : 0 < n
+  B : ℝ
+  B_gt_one : 1 < B
+  B_range : B ^ 2 < (s : ℝ) / 100
+  PsiB : Finset ℕ
+  PsiB_pos : ∀ b ∈ PsiB, 0 < b
+  ZB : Finset ℚ
+  ZB_pos : ∀ θ ∈ ZB, 0 < θ
+  ZB_lt_one : ∀ θ ∈ ZB, θ < 1
+  ZB_reflection : ∀ θ ∈ ZB, 1 - θ ∈ ZB
+  ZB_card_le_s : ZB.card ≤ s
+  ZB_card_bound : (ZB.card : ℝ) ≤ B ^ 2
+  A1 : ℝ
+  A1_pos : 0 < A1
+  A2 : ℝ
+  A2_pos : 0 < A2
+  A0 : ℕ
+  A0_pos : 0 < A0
+  irrationalIndices : Finset ℕ
+  irrationalIndices_spec :
+    ∀ k ∈ oddIndicesThrough s,
+      (k ∈ irrationalIndices ↔ Irrational (oddZetaValue k))
+  rational_values_common_denominator :
+    ∀ k ∈ oddIndicesThrough s, k ∉ irrationalIndices →
+      ∃ z : ℤ, (A0 : ℝ) * oddZetaValue k = (z : ℝ)
+
+/-- The exact Pochhammer rational function R_n(t) from the published construction. -/
+def Rn (D : PublishedPearsonParameters) (t : ℝ) : ℝ :=
+  D.A1 ^ D.n *
+    D.A2 ^ D.n *
+    (Nat.factorial D.n : ℝ) ^ (D.s - D.ZB.card) *
+    (∏ θ in D.ZB, rising (t + (θ : ℝ)) D.n) /
+    (rising t (D.n + 1)) ^ D.s
+
+/-- Symmetrized polynomial factor P(t+n/2)+P(-t-n/2). -/
+def symmetrizedPolynomialValue
+    (D : PublishedPearsonParameters) (P : Polynomial ℝ) (t : ℝ) : ℝ :=
+  P.eval (t + (D.n : ℝ) / 2) +
+    P.eval (-t - (D.n : ℝ) / 2)
+
+/-- The degree-admissibility condition from the published construction. -/
+def NAdmissible (D : PublishedPearsonParameters)
+    (P : Polynomial ℝ) : Prop :=
+  P.natDegree + 2 ≤ (D.n + 1) * D.s - D.n * D.ZB.card
+
+/--
+Absolute-convergence obligation for the defining weighted progression
+series. The source proves this for every n-admissible polynomial because
+the symmetrized rational summand is O(t^(-2)).
+-/
+structure PearsonSeriesConvergence
+    (D : PublishedPearsonParameters) (w : ℕ → ℤ) where
+  summable :
+    ∀ P : Polynomial ℝ, D.NAdmissible P →
+      ∀ b ∈ D.PsiB, ∀ j ∈ Finset.Icc 1 b,
+        Summable (fun ν : ℕ =>
+          |D.Rn ((ν : ℝ) + (j : ℝ) / (b : ℝ)) *
+            D.symmetrizedPolynomialValue P
+              ((ν : ℝ) + (j : ℝ) / (b : ℝ))|)
+
+/-- The weighted arithmetic-progression Pearson functional L_n(P). -/
+noncomputable def pearsonFunctional
+    (D : PublishedPearsonParameters) (w : ℕ → ℤ)
+    (P : Polynomial ℝ) : ℝ :=
+  (D.A0 : ℝ) *
+    ∑ b in D.PsiB,
+      (w b : ℝ) *
+        ∑ j in Finset.Icc 1 b,
+          ∑' ν : ℕ,
+            D.Rn ((ν : ℝ) + (j : ℝ) / (b : ℝ)) *
+              D.symmetrizedPolynomialValue P
+                ((ν : ℝ) + (j : ℝ) / (b : ℝ))
+
+/-- The Hankel matrix associated with the actual Pearson functional. -/
+noncomputable def pearsonHankel
+    (D : PublishedPearsonParameters) (w : ℕ → ℤ) (m : ℕ) :
+    Matrix (Fin m) (Fin m) ℝ :=
+  fun i j =>
+    D.pearsonFunctional w (Polynomial.X ^ (i.val + j.val))
+
+/-- The actual determinant Delta_{n,m}=det(L_n(t^(i+j))). -/
+noncomputable def pearsonDeterminant
+    (D : PublishedPearsonParameters) (w : ℕ → ℤ) (m : ℕ) : ℝ :=
+  (D.pearsonHankel w m).det
+
+/-- Admissible Hankel sizes from 2m <= (n+1)s - n|Z_B|. -/
+def AdmissibleHankelSize
+    (D : PublishedPearsonParameters) (m : ℕ) : Prop :=
+  0 < m ∧ 2 * m ≤ (D.n + 1) * D.s - D.n * D.ZB.card
+
+/--
+The elimination weights annihilate all actually irrational odd-zeta indices
+up to s. Their existence under a cardinality inequality is the finite
+integer-kernel step of the published elimination argument.
+-/
+structure EliminatingWeights (D : PublishedPearsonParameters) where
+  weight : ℕ → ℤ
+  nonzero : ∃ b ∈ D.PsiB, weight b ≠ 0
+  annihilates_irrational_indices :
+    ∀ k ∈ D.irrationalIndices,
+      ∑ b in D.PsiB,
+        (weight b : ℝ) * (b : ℝ) ^ (2 * k + 3) = 0
+
+/-- The source's linear-algebra elimination step, exposed as a construction obligation. -/
+structure EliminationWeightProvider (D : PublishedPearsonParameters) where
+  weights_of_few_irrationals :
+    D.irrationalIndices.card < D.PsiB.card →
+      Nonempty (EliminatingWeights D)
+
+/--
+Arithmetic and analytic determinant gates for the same published Pearson
+Hankel determinants. The scale is rational (not necessarily an integer),
+because the published normalization includes factorial basis factors.
+-/
+structure PearsonDeterminantGates
+    (D : PublishedPearsonParameters) (W : EliminatingWeights D) where
+  admissible : ℕ → Prop
+  admissible_subset :
+    ∀ m, admissible m → D.AdmissibleHankelSize m
+  analytic_range :
+    ∀ m, admissible m →
+      2 * (m : ℝ) ≤
+        ((D.s : ℝ) - D.B ^ 2 - 10) * (D.n : ℝ)
+  normalization : ℕ → ℚ
+  normalization_pos : ∀ m, 0 < normalization m
+  nonvanishing_exists :
+    ∃ m, admissible m ∧ D.pearsonDeterminant W.weight m ≠ 0
+  integer_normalization :
+    ∀ m, admissible m →
+      ∃ z : ℤ,
+        (normalization m : ℝ) * D.pearsonDeterminant W.weight m = (z : ℝ)
+  analytic_small :
+    ∀ m, admissible m →
+      |(normalization m : ℝ) * D.pearsonDeterminant W.weight m| < 1
+
+/-- A nonzero integer has real absolute value at least one. -/
+theorem int_abs_ge_one {z : ℤ} (hz : z ≠ 0) :
+    (1 : ℝ) ≤ |(z : ℝ)| := by
+  by_cases h : 0 ≤ z
+  · have hz' : (1 : ℤ) ≤ z := by omega
+    rw [abs_of_nonneg (show (0 : ℝ) ≤ (z : ℝ) by exact_mod_cast h)]
+    exact_mod_cast hz'
+  · have hzneg : z < 0 := by omega
+    have hz' : (1 : ℤ) ≤ -z := by omega
+    rw [abs_of_neg (show (z : ℝ) < 0 by exact_mod_cast hzneg)]
+    exact_mod_cast hz'
+
+/-- The same nonzero determinant is an integer of absolute value at least one. -/
+theorem selected_determinant_lower_bound
+    (D : PublishedPearsonParameters) (W : EliminatingWeights D)
+    (G : PearsonDeterminantGates D W) :
+    ∃ m, G.admissible m ∧
+      1 ≤ |(G.normalization m : ℝ) * D.pearsonDeterminant W.weight m| := by
+  obtain ⟨m, hm, hdet⟩ := G.nonvanishing_exists
+  obtain ⟨z, hz⟩ := G.integer_normalization m hm
+  have hnorm : (G.normalization m : ℝ) ≠ 0 := by
+    exact_mod_cast (ne_of_gt (G.normalization_pos m))
+  have hval :
+      (G.normalization m : ℝ) * D.pearsonDeterminant W.weight m ≠ 0 :=
+    mul_ne_zero hnorm hdet
+  have hz0 : z ≠ 0 := by
+    intro hz0
+    apply hval
+    rw [hz, hz0]
+    simp
+  refine ⟨m, hm, ?_⟩
+  calc
+    1 ≤ |(z : ℝ)| := int_abs_ge_one hz0
+    _ = |(G.normalization m : ℝ) *
+          D.pearsonDeterminant W.weight m| := by rw [← hz]
+
+/-- Joint gate contradiction for a fixed elimination-weight vector. -/
+theorem no_simultaneous_gate_closure
+    (D : PublishedPearsonParameters) (W : EliminatingWeights D)
+    (G : PearsonDeterminantGates D W) : False := by
+  obtain ⟨m, hm, hlarge⟩ := selected_determinant_lower_bound D W G
+  have hsmall := G.analytic_small m hm
+  exact (not_lt_of_ge hlarge) hsmall
+
+/--
+The quantitative odd-zeta exclusion receiver: if the few-irrationals
+hypothesis supplies elimination weights and the published Pearson
+arithmetic/nonvanishing/analytic gates are instantiated for those weights,
+the hypothesis is contradictory.
+-/
+theorem irrational_count_not_small
+    (D : PublishedPearsonParameters)
+    (E : EliminationWeightProvider D)
+    (G : ∀ W : EliminatingWeights D, PearsonDeterminantGates D W) :
+    ¬ D.irrationalIndices.card < D.PsiB.card := by
+  intro hsmall
+  obtain ⟨W⟩ := E.weights_of_few_irrationals hsmall
+  exact no_simultaneous_gate_closure D W (G W)
+
+/-- Consequently, the number of irrational odd-zeta values up to s is at least |Psi_B|. -/
+theorem irrational_count_lower_bound
+    (D : PublishedPearsonParameters)
+    (E : EliminationWeightProvider D)
+    (G : ∀ W : EliminatingWeights D, PearsonDeterminantGates D W) :
+    D.PsiB.card ≤ D.irrationalIndices.card := by
+  exact Nat.le_of_not_gt (irrational_count_not_small D E G)
+
+/--
+Combined SOLOBOLO/Pearson conditional formula. The first conjunct is the
+published quantitative counting receiver; the second records the independent
+canonical Hurwitz-moment Gram positivity supplied by the single named AX.
+No equality between the two Hankel matrices is asserted.
+-/
+theorem ODD_ZETA_SOLOBOLO_PEARSON_QUANTITATIVE_FORMULA
+    (AX : AX_SOLOBOLO_ODD_ZETA_EQUIVALENCE)
+    (D : PublishedPearsonParameters)
+    (E : EliminationWeightProvider D)
+    (G : ∀ W : EliminatingWeights D, PearsonDeterminantGates D W) :
+    D.PsiB.card ≤ D.irrationalIndices.card ∧
+      (∀ k n (c : Fin n → ℝ),
+        0 ≤ ∑ i : Fin n, ∑ j : Fin n,
+          c i * c j * oddZetaMoment k (i.val + j.val)) := by
+  constructor
+  · exact irrational_count_lower_bound D E G
+  · intro k n c
+    exact pearson_gram_quadratic_nonnegative (Classical.choice (AX k)) n c
+
+end ZetaOdd.PearsonPublished
