@@ -32,7 +32,7 @@ Positivity of the zero readout is simply positivity of multiplicities. -/
 def endpointOfSharp
     (h : AHVRPNTSharpCutoff.AHVRPNT_UNCONDITIONAL) :
     CharacterwiseSharpAHVRPNTEndpoint where
-  endpoint q χ hp := {
+  endpoint := fun q _inst χ hp => {
     primeStatistic := AHVRPNTSharpCutoff.primeStatistic χ
     zeroStatistic := AHVRPNTSharpCutoff.zeroStatistic χ
     reconstruction := h q χ hp
@@ -93,12 +93,11 @@ theorem SHARP_AHVRPNT_IFF_COUNTABLE_CONVERGENCE
   · intro h j
     exact (P.task j).reconstruction (endpointOfSharp h)
   · intro h q _ χ hp f
-    let T : PrimitiveSharpTask :=
+    change Tendsto
+      (fun X : ℕ => sharpPrimeStatistic q (NeZero.ne q) χ X f)
+      atTop (𝓝 (sharpZeroStatistic q (NeZero.ne q) χ f))
+    exact ALL_TASKS_OF_COUNTABLE_CONVERGENCE P h
       ⟨q, NeZero.ne q, χ, hp, f⟩
-    have ht := ALL_TASKS_OF_COUNTABLE_CONVERGENCE P h T
-    simpa [T, PrimitiveSharpTask.primeStatistic,
-      PrimitiveSharpTask.zeroStatistic, sharpPrimeStatistic,
-      sharpZeroStatistic] using ht
 
 /-- The remaining five sector overrides are retained literally. No
 character-wise sharp endpoint is required to *define* this carrier. -/
