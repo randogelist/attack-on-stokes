@@ -3,6 +3,7 @@ import FactorExtrema
 import FactorExtremaCoatomLaws
 import FactorExtremaExponentBox
 import FactorExtremaGibbs
+import FactorExtremaLattice
 import FactorExtremaMellin
 import FactorExtremaOrbit
 import FactorExtremaPrimeSupport
@@ -18,16 +19,17 @@ specialization:
 1. divisor-complement self-duality;
 2. square/fixed-point orbit structure;
 3. divisor/exponent-box equivalence;
-4. least and greatest prime atoms;
-5. their complementary least and greatest prime coatoms;
-6. greatest-proper-divisor characterization;
-7. rank reversal and palindromy of divisor slices;
-8. canonical ascending and descending prime stripping;
-9. exact divisor Mellin reflection and kernel gauge;
-10. measure-level Gibbs reflection under complementation;
-11. tropical min/max laws on prime support;
-12. scaled tropical max/min laws on prime coatoms;
-13. prime-power collapse of the two prime endpoints.
+4. divisibility/gcd/lcm lattice coordinates;
+5. least and greatest prime atoms;
+6. their complementary least and greatest prime coatoms;
+7. greatest-proper-divisor characterization;
+8. rank reversal and palindromy of divisor slices;
+9. canonical ascending and descending prime stripping;
+10. exact divisor Mellin reflection and kernel gauge;
+11. measure-level Gibbs reflection under complementation;
+12. tropical min/max laws on prime support;
+13. scaled tropical max/min laws on prime coatoms;
+14. prime-power collapse of the two prime endpoints.
 
 No computational-compression or selected-number claim is introduced.
 -/
@@ -42,6 +44,7 @@ def StructuralFactorPackage (n : ℕ) : Prop :=
   DivisorComplement.DivisorSelfDuality n ∧
   DivisorComplement.ComplementOrbitStructure n ∧
   ExponentBox.DivisorExponentBoxStructure n ∧
+  DivisorLattice.DivisorLatticeCoordinateStructure n ∧
   IsLeastPrimeAtom n n.minFac ∧
   IsGreatestPrimeAtom n (maxPrimeFactor n) ∧
   (maxProperFactor n ∈ n.properDivisors ∧
@@ -62,6 +65,7 @@ theorem STRUCTURAL_FACTOR_EXTREMA {n : ℕ} (hn : 1 < n) :
   exact ⟨DivisorComplement.DIVISOR_COMPLEMENT_SELF_DUALITY (by omega),
     DivisorComplement.COMPLEMENT_ORBIT_STRUCTURE (by omega),
     ExponentBox.DIVISOR_EXPONENT_BOX_STRUCTURE (by omega),
+    DivisorLattice.DIVISOR_LATTICE_COORDINATE_STRUCTURE (by omega),
     minFac_isLeastPrimeAtom hn,
     maxPrimeFactor_isGreatestPrimeAtom hn,
     hproper,
