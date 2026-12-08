@@ -12,6 +12,7 @@ open InterpolatingSeriesBKQRHerglotzRib
 open GenuineHerglotz
 open AHVRCanonicalGPBridgeV26
 open CanonicalAllSectorGPMasterV28
+open PublicFrontdoorV21
 open PublicFrontdoorV27
 open NativeCayleyMinimalAX
 
