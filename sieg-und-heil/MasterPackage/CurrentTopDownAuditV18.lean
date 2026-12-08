@@ -1,0 +1,36 @@
+import MasterPackage.FrontierV10
+
+set_option autoImplicit false
+
+/-!
+# Current genuine reciprocal-tail MASTER_PACKAGE audit V18
+
+This audit follows the current source path and prints the kernel dependencies
+of the new semantic and quantitative reductions separately from the capstone.
+-/
+
+#check MasterPackage.GenuineHerglotz.GenuineHerglotzData
+#check MasterPackage.GenuineHerglotz.GenuineHerglotzData.toHerglotzData
+#check MasterPackage.GenuineHerglotz.genuineHerglotzAt_iff
+#check MasterPackage.GenuineHerglotz.target_is_analytic
+#check MasterPackage.GenuineHerglotz.target_im_nonnegative
+
+#check MasterPackage.ReciprocalTailBKQRHerglotzRib.HerglotzReciprocalTailData.toTailMajorantData
+#check MasterPackage.ReciprocalTailBKQRHerglotzRib.BKQR_AT_TO_HERGLOTZ_AT_OF_RECIPROCAL_TAIL
+#check MasterPackage.ReciprocalTailBKQRHerglotzRib.BKQR_AT_IFF_HERGLOTZ_AT_OF_SAMPLING_AND_RECIPROCAL_TAIL
+
+#check MasterPackage.CanonicalGPHVRRib.CANONICAL_GP_TRACE_MOMENT_IFF_HVR_MOMENT
+#check MasterPackage.MomentBKQRRib.HVR_MOMENT_IFF_DERIVED_BKQR
+
+#check MasterPackage.PublicFrontdoorV18.MASTER_PACKAGE_GENUINE_HERGLOTZ_RECIPROCAL_TAIL_PUBLIC_CONDITIONAL_CLOSURE_V18
+#check MasterPackage.PublicFrontdoorV18.NATIVE_CAYLEY_MASTER_PACKAGE_GENUINE_HERGLOTZ_RECIPROCAL_TAIL_PUBLIC_CONDITIONAL_CLOSURE_V18
+#check MasterPackage.FrontierV10.MASTER_FRONTIER_V10_CLOSES_V18
+#check MasterPackage.FrontierV10.NATIVE_CAYLEY_MASTER_FRONTIER_V10_CLOSES_V18
+
+#print axioms MasterPackage.GenuineHerglotz.genuineHerglotzAt_iff
+#print axioms MasterPackage.GenuineHerglotz.target_is_analytic
+#print axioms MasterPackage.ReciprocalTailBKQRHerglotzRib.HerglotzReciprocalTailData.toTailMajorantData
+#print axioms MasterPackage.ReciprocalTailBKQRHerglotzRib.BKQR_AT_TO_HERGLOTZ_AT_OF_RECIPROCAL_TAIL
+#print axioms MasterPackage.PublicFrontdoorV18.MASTER_PACKAGE_GENUINE_HERGLOTZ_RECIPROCAL_TAIL_PUBLIC_CONDITIONAL_CLOSURE_V18
+#print axioms MasterPackage.PublicFrontdoorV18.NATIVE_CAYLEY_MASTER_PACKAGE_GENUINE_HERGLOTZ_RECIPROCAL_TAIL_PUBLIC_CONDITIONAL_CLOSURE_V18
+#print axioms MasterPackage.FrontierV10.NATIVE_CAYLEY_MASTER_FRONTIER_V10_CLOSES_V18
