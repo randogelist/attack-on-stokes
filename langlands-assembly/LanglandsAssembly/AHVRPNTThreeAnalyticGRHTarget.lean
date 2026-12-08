@@ -32,8 +32,8 @@ exactly three analytic construction targets:
 No inhabitant of any of these three targets is declared here.
 -/
 
-/-- The formerly open family-wide local-duality target is theoremically closed. -/
-theorem LOCAL_DUALITY_TARGET_NATIVE :
+/-- The formerly open family-wide local-duality target is natively constructed. -/
+def LOCAL_DUALITY_TARGET_NATIVE :
     AHVRPNTOnlyAxiomAssembly.LocalDualityTarget := by
   intro q _ χ hχ T hT
   exact actualLocalDualityProvider χ T
