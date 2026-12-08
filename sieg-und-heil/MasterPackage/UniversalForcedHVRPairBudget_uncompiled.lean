@@ -109,7 +109,7 @@ theorem TARGET_RADIUS_BOUND_OF_COFINAL_PAIRS
   intro k hk
   by_contra hn
   have he := (radiusWeight_norm_tendsto c d hmatch r k).eventually
-    (gt_mem_nhds (lt_of_not_ge hn))
+    (lt_mem_nhds (lt_of_not_ge hn))
   obtain ⟨N, hN⟩ := eventually_atTop.1 he
   obtain ⟨n, hnN, hp⟩ := hbudget k N
   exact (not_lt_of_ge (norm_le_of_pairPositive hM
@@ -188,8 +188,10 @@ theorem DISK_ZERO_EXCLUSION_OF_FORCED_PACKET_BOUND
     (hbound : ∀ k : ℕ, 0 < k → ‖radiusWeight r d k‖ ≤ M) :
     ∀ z ∈ ball (0 : ℂ) r, F z ≠ 0 := by
   let R : ℝ≥0 := ⟨r, hr.le⟩
-  have hR : 0 < R := by exact_mod_cast hr
-  have hR1 : R ≤ 1 := by exact_mod_cast hr1
+  have hR : 0 < R := by
+    exact_mod_cast (show 0 < (R : ℝ) from hr)
+  have hR1 : R ≤ 1 := by
+    exact_mod_cast (show (R : ℝ) ≤ 1 from hr1)
   exact zeroFree_of_logarithmicCoefficientBound F R
     (M + D + ‖logarithmicTaylor F 0‖) hR hR1 hF h0
     (LOG_TAYLOR_RADIUS_BOUND_OF_FORCED_PACKET F d r M D
@@ -229,7 +231,7 @@ theorem DISK_ZERO_FORCES_PERSISTENT_NEGATIVE_HVR_DETERMINANT
       hr hr1 hM hD hF h0 htail hb z hz) hzero
   obtain ⟨k, hk, hv⟩ := hex
   have he := (radiusWeight_norm_tendsto c d hmatch r k).eventually
-    (gt_mem_nhds hv)
+    (lt_mem_nhds hv)
   obtain ⟨N, hN⟩ := eventually_atTop.1 he
   refine ⟨k, hk, N, ?_⟩
   intro n hn
