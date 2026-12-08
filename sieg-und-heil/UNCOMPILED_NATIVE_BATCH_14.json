@@ -1,0 +1,134 @@
+{
+  "schema": "sieg-uncompiled-native-batch-v14",
+  "branch": "main",
+  "frozen_source_commit": "a4c6d90c4d00a3d1cf6e0ea765ca932306e9d71e",
+  "scope": "sieg-und-heil/MasterPackage/*_uncompiled.lean",
+  "exact_frozen_count": 340,
+  "count_derivation": {
+    "base_commit": "00645e3eb9682a8077dfb229e7911bf894895af9",
+    "base_count": 333,
+    "added_in_scope": [
+      "MasterPackage/CurrentTopDownAuditV34Stage1H0_uncompiled.lean",
+      "MasterPackage/CurrentTopDownAuditV34Stage1I0_uncompiled.lean",
+      "MasterPackage/FiniteEligibilityCertificateEquivalencesV34_uncompiled.lean",
+      "MasterPackage/FiniteEligibilityTableEquivalenceV34_uncompiled.lean",
+      "MasterPackage/CurrentTopDownAuditWeilThetaV65_uncompiled.lean",
+      "MasterPackage/WeilThetaExactPolynomialNodesV66_uncompiled.lean",
+      "MasterPackage/CurrentTopDownAuditWeilThetaV66_uncompiled.lean"
+    ],
+    "removed_in_scope": [],
+    "formula": "333 + 7 = 340"
+  },
+  "workflow_contract": {
+    "provider_repository": "randogelist/workflows-paradise",
+    "provider_commit": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false,
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "assistant_local_lean_lake_kernel": false,
+    "github_hosted_lean": false,
+    "netcup_lean": false,
+    "fallback": null,
+    "polling": false
+  },
+  "v34_stage1c": {
+    "upper": {
+      "generation": "master-v34-stage1c-upper-r1",
+      "request_id": "sieg-v34-stage1c-upper-782051b3-e01-r1",
+      "worker": "leaner-e-01",
+      "source_commit": "782051b33241bb99f5837449ea5be033a9e5d5d2",
+      "target": "+MasterPackage.CurrentTopDownAuditV34Stage1CUpper_uncompiled:leanArts",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "evidence": "native_diagnostics release marker",
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    "lower": {
+      "generation": "master-v34-stage1c-lower-r1",
+      "request_id": "sieg-v34-stage1c-lower-261a98a3-e01-r1",
+      "worker": "leaner-e-01",
+      "source_commit": "261a98a3f4c93cc3cd89c3cfe2b1c88e263a6da5",
+      "target": "+MasterPackage.CurrentTopDownAuditV34Stage1CLower_uncompiled:leanArts",
+      "scheduler_state": "ACTIVE_GENERATION",
+      "compiler_state": "UNKNOWN",
+      "terminal_result": "UNKNOWN",
+      "source_drift": false
+    },
+    "aggregate": {
+      "target": "+MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled:leanArts",
+      "state": "HELD",
+      "guard": "Require the matching terminal release marker for the lower generation, then bind the refactored aggregate facade to a fresh source commit."
+    }
+  },
+  "new_v34_micro_ribs": {
+    "order": [
+      "MasterPackage/FiniteEligibilityTableEquivalenceV34_uncompiled.lean",
+      "MasterPackage/CurrentTopDownAuditV34Stage1H0_uncompiled.lean",
+      "MasterPackage/FiniteEligibilityCertificateEquivalencesV34_uncompiled.lean",
+      "MasterPackage/CurrentTopDownAuditV34Stage1I0_uncompiled.lean"
+    ],
+    "classification": "PREPARED_UNCOMPILED",
+    "submission": "HELD_BEHIND_ACTIVE_STAGE1C_GENERATION",
+    "deterministic_static_fault_found": false
+  },
+  "theta_ladder_extension": {
+    "prepared_audits": [
+      {
+        "source": "MasterPackage/WeilThetaGaussianRationalCoefficientBudgetV65_uncompiled.lean",
+        "audit": "MasterPackage/CurrentTopDownAuditWeilThetaV65_uncompiled.lean",
+        "commit": "82a89bce9f3128ae1be84be1043c6672181a6eb6"
+      },
+      {
+        "source": "MasterPackage/WeilThetaExactPolynomialNodesV66_uncompiled.lean",
+        "audit": "MasterPackage/CurrentTopDownAuditWeilThetaV66_uncompiled.lean",
+        "commit": "874af8df43918436b8654989f7cc81057b277bda"
+      }
+    ],
+    "v66_concurrent_reconciliation": {
+      "source_blob": "1426216985408210e8558f5c92b2c2a45c8e8a20",
+      "resolved": [
+        "The exact polynomial integrand now uses local polynomial, node-point, xi-value and derivative-value functions instead of unresolved sibling-field references.",
+        "The generated moment table is transported to R.T through autoGaussianThetaMomentTableOnRegion before constructing the edge packet."
+      ],
+      "assistant_overwrite_performed": false,
+      "classification": "STATIC_SOURCE_RECONCILIATION_NOT_NATIVE_PASS"
+    },
+    "submission": "HELD_BEHIND_V51_TO_V64_TERMINAL_DIAGNOSTICS"
+  },
+  "affine_correlation_nonvanishing_submission": {
+    "source_commit": "874af8df43918436b8654989f7cc81057b277bda",
+    "audit": "MasterPackage/CurrentTopDownAuditAffineCorrelationNonvanishing_uncompiled.lean",
+    "request_id": "uncompiled-affine-correlation-nonvanishing-874af8df-e02-r1-20261208",
+    "worker": "leaner-e-02",
+    "target": "+MasterPackage.CurrentTopDownAuditAffineCorrelationNonvanishing_uncompiled:leanArts",
+    "scheduler_commit": "c3081e3aec63663173315ad490de72e9a4a4a1cb",
+    "workflow_run": 47990693660,
+    "one_shot_observation": {
+      "workflow_state": "IN_PROGRESS",
+      "validation_job": 147221969411,
+      "validation_state": "IN_PROGRESS",
+      "compiler_job_observed": false,
+      "compiler_state": "UNKNOWN"
+    },
+    "static_scope": [
+      "MasterPackage/AffineCorrelationNonvanishingDefinitions_uncompiled.lean",
+      "MasterPackage/AffineCorrelationNonvanishingMassBridge_uncompiled.lean",
+      "MasterPackage/AffineCorrelationNonvanishingDickson_uncompiled.lean"
+    ],
+    "deterministic_static_fault_found": false,
+    "state_claim": "SUBMITTED_WITH_PLANNER_VALIDATION_OBSERVED"
+  },
+  "evidence_boundary": {
+    "frozen_count_is_moving_branch_count": false,
+    "filename_presence_is_compilation_evidence": false,
+    "planner_validation_is_compiler_running": false,
+    "workflow_in_progress_is_native_running": false,
+    "prepared_audit_is_native_work_pass": false,
+    "static_source_reconciliation_is_native_work_pass": false,
+    "native_exit_zero_is_final_certification": false,
+    "native_work_pass_is_database_admission": false,
+    "native_work_pass_is_published_binary": false,
+    "a_tier_promotion": false,
+    "missing_or_stale_observation": "UNKNOWN"
+  }
+}
