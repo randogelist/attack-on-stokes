@@ -215,7 +215,7 @@ theorem singularFactor_lower_defect_bound
     calc
       1 - S.singularFactor p = (b - (1 - (S.localRootCount p : ℝ)*t))/b := by
         rw [hfactor]
-        field_simp [hb0.ne']
+        field_simp [hb0.ne'] <;> ring
       _ ≤ (k : ℝ)^2*t^2/b := div_le_div_of_nonneg_right hbad hb0.le
       _ ≤ (k : ℝ)^2*t^2*(2 : ℝ)^k := hscale
       _ = _ := by
@@ -297,10 +297,141 @@ theorem NATIVE_AFFINE_PRIME_POWER_STRIPPING :
     AffinePrimePowerStrippingProvider :=
   NATIVE_STRIPPING_OF_POSITIVE_SINGULAR_SERIES ELIGIBLE_SINGULAR_SERIES_POS
 
-/-- Twin positivity is obtained by the general comparison. -/
+/-- Literal twin system with two distinct forms. -/
+theorem twin_forms_card :
+    (pairPattern 2).toAffineSystem.forms.card = 2 := by
+  decide
+
+/-- Zero is killed by the first form of the twin pattern. -/
+theorem twin_zero_is_root (p : ℕ) (hp : p.Prime) :
+    0 ∈ (Finset.range p).filter
+      (fun r => ∃ L ∈ (pairPattern 2).toAffineSystem.forms,
+        L.eval r % p = 0) := by
+  apply Finset.mem_filter.mpr
+  refine ⟨Finset.mem_range.mpr hp.pos, ⟨⟨1, 0⟩, ?_, ?_⟩⟩
+  · change (⟨1, 0⟩ : AffineForm) ∈
+      ((pairPattern 2).shifts.image (fun a => (⟨1, a⟩ : AffineForm)))
+    exact Finset.mem_image.mpr ⟨0, by simp [pairPattern], rfl⟩
+  · simp [AffineForm.eval]
+
+/-- At every odd prime, the second form also kills the distinct residue p-2. -/
+theorem twin_second_root (p : ℕ) (hp3 : 3 ≤ p) :
+    p - 2 ∈ (Finset.range p).filter
+      (fun r => ∃ L ∈ (pairPattern 2).toAffineSystem.forms,
+        L.eval r % p = 0) := by
+  apply Finset.mem_filter.mpr
+  refine ⟨Finset.mem_range.mpr (by omega), ⟨⟨1, 2⟩, ?_, ?_⟩⟩
+  · change (⟨1, 2⟩ : AffineForm) ∈
+      ((pairPattern 2).shifts.image (fun a => (⟨1, a⟩ : AffineForm)))
+    exact Finset.mem_image.mpr ⟨2, by simp [pairPattern], rfl⟩
+  · have heq : (⟨1, 2⟩ : AffineForm).eval (p - 2) = p := by
+      simp only [AffineForm.eval, one_mul]
+      omega
+    rw [heq, Nat.mod_self]
+
+theorem twin_root_count_two :
+    (pairPattern 2).toAffineSystem.localRootCount 2 = 1 := by
+  have hlt := localRootCount_lt_prime
+    (pairPattern 2).toAffineSystem twinPair_admissible 2 Nat.prime_two
+  have hpos : 0 < (pairPattern 2).toAffineSystem.localRootCount 2 := by
+    unfold FiniteAffineSystem.localRootCount
+    exact Finset.card_pos.mpr ⟨0, twin_zero_is_root 2 Nat.prime_two⟩
+  omega
+
+theorem twin_root_count_odd_prime (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
+    (pairPattern 2).toAffineSystem.localRootCount p = 2 := by
+  classical
+  have hupper := localRootCount_le_card
+    (pairPattern 2).toAffineSystem twinPair_admissible p hp
+  rw [twin_forms_card] at hupper
+  apply le_antisymm hupper
+  unfold FiniteAffineSystem.localRootCount
+  have hsub : ({0, p - 2} : Finset ℕ) ⊆
+      (Finset.range p).filter
+        (fun r => ∃ L ∈ (pairPattern 2).toAffineSystem.forms,
+          L.eval r % p = 0) := by
+    intro r hr
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hr
+    rcases hr with rfl | rfl
+    · exact twin_zero_is_root p hp
+    · exact twin_second_root p hp3
+  have hc := Finset.card_le_card hsub
+  have hne : (0 : ℕ) ≠ p - 2 := by omega
+  simpa [hne] using hc
+
+/-- Exact factor at the exceptional prime 2. -/
+theorem twin_factor_two :
+    (pairPattern 2).toAffineSystem.singularFactor 2 = 2 := by
+  norm_num [FiniteAffineSystem.singularFactor, Nat.prime_two,
+    twin_root_count_two, twin_forms_card]
+
+/-- Literal Euler factor at each odd prime. -/
+theorem twin_factor_odd_prime (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
+    (pairPattern 2).toAffineSystem.singularFactor p =
+      1 - 1 / ((p : ℝ)-1)^2 := by
+  rw [FiniteAffineSystem.singularFactor, if_pos hp,
+    twin_root_count_odd_prime p hp hp3, twin_forms_card]
+  have hp3r : (3 : ℝ) ≤ p := by exact_mod_cast hp3
+  have hp0 : 0 < (p : ℝ) := by linarith
+  have hp1 : 0 < (p : ℝ)-1 := by linarith
+  have hden : 0 < 1 - 1 / (p : ℝ) := by
+    apply sub_pos.mpr
+    exact (div_lt_iff₀ hp0).2 (by linarith)
+  push_cast
+  field_simp [hp0.ne', hp1.ne', hden.ne'] <;> ring
+
+/-- The full twin factor deviation (not just the lower deviation) is summable. -/
+theorem twin_factor_abs_defect (p : ℕ) :
+    |(pairPattern 2).toAffineSystem.singularFactor p - 1| ≤
+      4 / (p : ℝ)^2 := by
+  by_cases hp : p.Prime
+  · by_cases hp2 : p = 2
+    · subst p
+      norm_num [twin_factor_two]
+    · have hp3 : 3 ≤ p := by
+        have := hp.two_le
+        omega
+      have hp3r : (3 : ℝ) ≤ p := by exact_mod_cast hp3
+      have hp0 : 0 < (p : ℝ) := by linarith
+      have hp1 : 0 < (p : ℝ)-1 := by linarith
+      rw [twin_factor_odd_prime p hp hp3]
+      rw [show (1 - 1 / ((p : ℝ)-1)^2) - 1 =
+        -(1 / ((p : ℝ)-1)^2) by ring, abs_neg,
+        abs_of_nonneg (by positivity : 0 ≤ 1 / ((p : ℝ)-1)^2)]
+      apply (div_le_div_iff₀ (sq_pos_of_pos hp1) (sq_pos_of_pos hp0)).2
+      have h := mul_nonneg (show 0 ≤ (p : ℝ)-2 by linarith)
+        (show 0 ≤ 3*(p : ℝ)-2 by linarith)
+      nlinarith only [h]
+  · simp only [FiniteAffineSystem.singularFactor, if_neg hp, sub_self, abs_zero]
+    positivity
+
+/-- Genuine convergence of the twin Euler product. -/
+theorem TWIN_SINGULAR_SERIES_CONVERGES :
+    (pairPattern 2).SingularSeriesConverges := by
+  change Multipliable (pairPattern 2).toAffineSystem.singularFactor
+  let f := (pairPattern 2).toAffineSystem.singularFactor
+  have hmajor : Summable (fun n : ℕ => 4 / (n : ℝ)^2) := by
+    have h : Summable (fun n : ℕ => ((n : ℝ)^2)⁻¹) :=
+      Real.summable_nat_pow_inv.mpr (by decide)
+    simpa only [div_eq_mul_inv] using h.mul_left 4
+  have hnorm : Summable (fun n : ℕ => ‖f n - 1‖) :=
+    hmajor.of_nonneg_of_le (fun _ => norm_nonneg _)
+      (fun n => by rw [Real.norm_eq_abs]; exact twin_factor_abs_defect n)
+  have hsum : Summable (fun n : ℕ => f n - 1) := hnorm.of_norm
+  have hlog : Summable (fun n : ℕ => Real.log (f n)) := by
+    convert Real.summable_log_one_add_of_summable hsum using 1
+    funext n
+    congr 1
+    ring
+  exact Real.multipliable_of_summable_log
+    (singularFactor_pos (pairPattern 2).toAffineSystem twinPair_admissible) hlog
+
+/-- The genuine convergent twin product is positive, not the default tprod. -/
 theorem TWIN_SINGULAR_SERIES_POS :
     0 < (pairPattern 2).singularSeries :=
-  ELIGIBLE_SINGULAR_SERIES_POS (pairPattern 2).toAffineSystem twinPair_eligible
+  ELIGIBLE_SINGULAR_SERIES_POS_OF_CONVERGENCE
+    (pairPattern 2).toAffineSystem twinPair_admissible
+    TWIN_SINGULAR_SERIES_CONVERGES
 
 theorem HARDY_LITTLEWOOD_FIXED_SHIFT_TO_TPC
     (h : FixedShiftSector) : AttackOnTPC.TwinPrimeConjecture :=
@@ -378,3 +509,6 @@ end MasterPackage.AffineSingularSeriesPositivityV33
 #print axioms MasterPackage.AffineSingularSeriesPositivityV33.AFFINE_HARDY_LITTLEWOOD_TO_DICKSON_NATIVE
 #print axioms MasterPackage.AffineSingularSeriesPositivityV33.CANONICAL_AFFINE_CORRELATION_GP_TO_TPC
 #print axioms MasterPackage.AffineSingularSeriesPositivityV33.MASTER_AHVR_IFF_THREE_SECTOR_GP_NATIVE_STRIPPING
+
+#print axioms MasterPackage.AffineSingularSeriesPositivityV33.TWIN_SINGULAR_SERIES_CONVERGES
+#print axioms MasterPackage.AffineSingularSeriesPositivityV33.TWIN_SINGULAR_SERIES_POS
