@@ -136,6 +136,19 @@ theorem RECTANGLE_ARGUMENT_COUNT_ERROR :
       (Q.left.midpointApproximation-Q.left.reparameterizedIntegral))/
       (2*Real.pi) by ring]
   rw [abs_div,abs_of_pos (by positivity : 0 < 2*Real.pi)]
+  let A := Q.bottom.midpointApproximation-Q.bottom.reparameterizedIntegral
+  let B := Q.right.midpointApproximation-Q.right.reparameterizedIntegral
+  let D := Q.top.midpointApproximation-Q.top.reparameterizedIntegral
+  let E := Q.left.midpointApproximation-Q.left.reparameterizedIntegral
+  have hAB : |A+B| ≤ |A|+|B| := abs_add_le _ _
+  have hABC : |A+B+D| ≤ |A|+|B|+|D| := by
+    calc
+      _ ≤ |A+B|+|D| := abs_add_le _ _
+      _ ≤ _ := add_le_add_right hAB _
+  have hABDE : |A+B+D+E| ≤ |A|+|B|+|D|+|E| := by
+    calc
+      _ ≤ |A+B+D|+|E| := abs_add_le _ _
+      _ ≤ _ := add_le_add_right hABC _
   have hs : |(Q.bottom.midpointApproximation-Q.bottom.reparameterizedIntegral)+
       (Q.right.midpointApproximation-Q.right.reparameterizedIntegral)+
       (Q.top.midpointApproximation-Q.top.reparameterizedIntegral)+
@@ -143,12 +156,11 @@ theorem RECTANGLE_ARGUMENT_COUNT_ERROR :
       Q.bottom.certifiedRadius+Q.right.certifiedRadius+
       Q.top.certifiedRadius+Q.left.certifiedRadius := by
     calc
-      _ ≤ |Q.bottom.midpointApproximation-Q.bottom.reparameterizedIntegral|+
-        |Q.right.midpointApproximation-Q.right.reparameterizedIntegral|+
-        |Q.top.midpointApproximation-Q.top.reparameterizedIntegral|+
-        |Q.left.midpointApproximation-Q.left.reparameterizedIntegral| := by
-          repeat rw [abs_add_le]
-      _ ≤ _ := by linarith [hb,hr,ht,hl]
+      _ = |A+B+D+E| := by simp [A,B,D,E]; ring_nf
+      _ ≤ |A|+|B|+|D|+|E| := hABDE
+      _ ≤ _ := by
+        dsimp [A,B,D,E]
+        linarith [hb,hr,ht,hl]
   exact div_le_div_of_nonneg_right hs (by positivity)
 
 theorem TO_RECTANGULAR_COUNT_CERTIFICATE
