@@ -1,11 +1,10 @@
 import FactorExtremaMonsterSemantics
 
 /-!
-# Concrete factor-extrema Monster theorem
+# Direct concrete factor-extrema Monster theorem
 
-This module gives the five abstract gates in `FactorExtremaMonsterSpine` one
-exact arithmetic meaning and discharges all five from the existing
-factor-extrema theory.
+This module gives the five Monster gates exact arithmetic meanings and proves
+them directly from the unconditional factor-extrema theory.
 
 The concrete contract is:
 
@@ -23,15 +22,10 @@ The concrete contract is:
 5. explicit collapse is read from the coordinate map
    `(minFac n, maxPrimeFactor n, Ω n)`.
 
-No theorem-equivalent assumption, free assembly map, selected integer, or
-computational-compression premise is introduced. The bounded-variation claim
-is discrete and exact: the variation is the number of multiplicative peel
-steps, proved equal to `Ω n` in both directions.
-
-The public declaration `FactorExtrema.Monster.MONSTER_THEOREM` is proved
-through the direct theorem route, without typeclass inference. The generic
-receiver remains available as `MONSTER_THEOREM_FROM_GATES`, and its concrete
-specialization is retained as a separately checked compatibility route.
+The public declaration `FactorExtrema.Monster.MONSTER_THEOREM` is proved by a
+direct six-field assembly. This module imports neither `MonsterSpecification`
+nor any gate typeclass. Generic-receiver compatibility is isolated in
+`FactorExtremaMonsterReceiverCompatibility.lean`.
 
 Prepared source is not a native work pass or final certification.
 -/
@@ -154,34 +148,6 @@ theorem EXPLICIT_COLLAPSE_GATE_PROOF (n : ℕ) :
     fun hcomp =>
       RankTwo.MIN_MAX_PRIME_PRODUCT_EQ_IFF_OMEGA_EQ_TWO hn hcomp⟩
 
-/-- The exact concrete five-gate specification. -/
-def concreteSpecification (n : ℕ) : MonsterSpecification n where
-  leastPrimePeelStatement := LeastPrimePeelStatement n
-  greatestPrimePeelStatement := GreatestPrimePeelStatement n
-  multiplicativeBVDescentStatement := MultiplicativeBVDescentStatement n
-  arithmeticGeometrySpectralStatement := ArithmeticGeometrySpectralStatement n
-  explicitCollapseStatement := ExplicitCollapseStatement n
-
-instance concreteLeastPrimePeelGate (n : ℕ) :
-    LeastPrimePeelGate (concreteSpecification n) where
-  proof := LEAST_PRIME_PEEL_GATE_PROOF n
-
-instance concreteGreatestPrimePeelGate (n : ℕ) :
-    GreatestPrimePeelGate (concreteSpecification n) where
-  proof := GREATEST_PRIME_PEEL_GATE_PROOF n
-
-instance concreteMultiplicativeBVDescentGate (n : ℕ) :
-    MultiplicativeBVDescentGate (concreteSpecification n) where
-  proof := MULTIPLICATIVE_BV_DESCENT_GATE_PROOF n
-
-instance concreteArithmeticGeometrySpectralGate (n : ℕ) :
-    ArithmeticGeometrySpectralGate (concreteSpecification n) where
-  proof := ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF n
-
-instance concreteExplicitCollapseGate (n : ℕ) :
-    ExplicitCollapseGate (concreteSpecification n) where
-  proof := EXPLICIT_COLLAPSE_GATE_PROOF n
-
 /-- Backward-compatible conjunction form of the complete theorem package. -/
 def ConcreteMonsterPackage (n : ℕ) : Prop :=
   StructuralFactorPackage n ∧
@@ -200,25 +166,8 @@ structure ConcreteMonsterCertificate (n : ℕ) : Prop where
   arithmeticGeometrySpectral : ArithmeticGeometrySpectralStatement n
   explicitCollapse : ExplicitCollapseStatement n
 
-/-- The generic receiver specialized to the exact concrete contract. -/
-theorem MONSTER_THEOREM_CONCRETE_RECEIVER {n : ℕ} (hn : 1 < n) :
-    MonsterConclusion (concreteSpecification n) :=
-  MONSTER_THEOREM_FROM_GATES hn (concreteSpecification n)
-
-/-- Flatten the concrete receiver. This is retained to audit agreement between
-the reusable receiver route and the direct public route. -/
-theorem MONSTER_THEOREM_FROM_CONCRETE_RECEIVER {n : ℕ} (hn : 1 < n) :
-    ConcreteMonsterPackage n := by
-  have h := MONSTER_THEOREM_CONCRETE_RECEIVER hn
-  exact ⟨h.structural,
-    h.spine.leastPrimePeelProof,
-    h.spine.greatestPrimePeelProof,
-    h.spine.multiplicativeBVDescentProof,
-    h.spine.arithmeticGeometrySpectralProof,
-    h.spine.explicitCollapseProof⟩
-
-/-- Direct unconditional concrete closure. No typeclass inference or arbitrary
-specification appears in this theorem's proof route. -/
+/-- Direct unconditional concrete closure. No typeclass inference, arbitrary
+specification, or receiver theorem appears in this proof route. -/
 theorem MONSTER_THEOREM_DIRECT {n : ℕ} (hn : 1 < n) :
     ConcreteMonsterPackage n :=
   ⟨STRUCTURAL_FACTOR_EXTREMA hn,
