@@ -1,5 +1,4 @@
-import OddZeta.Analytic.Saddle
-import OddZeta.Analytic.SaddleAux
+import OddZeta.Analytic.SaddleCore
 
 /-!
 # Auxiliary facts about the path `L` for the saddle-point asymptotics
@@ -88,30 +87,6 @@ theorem Ghat_ne_zero_of_mem (hD : P.PathCert D b c c₀ ε₀) {u : ℂ} (hu : u
   have := hD.path_eta0 u hu
   rw [h, norm_zero] at this
   linarith [hD.c₀_pos]
-
-/-! ### The phase `Fd` -/
-
-theorem hasDerivAt_Fd {z : ℂ} (hz : P.Good z) :
-    HasDerivAt P.Fd (P.f' z + I * ((P.r : ℂ) - 2) * Real.pi) z := by
-  have := (hasDerivAt_f hz).add ((hasDerivAt_id' z).const_mul (I * ((P.r : ℂ) - 2) * Real.pi))
-  convert this using 1
-  · rfl
-  · ring
-
-theorem re_Fd (u : ℂ) : (P.Fd u).re = (P.f u).re - (P.r - 2) * Real.pi * u.im := by
-  unfold Fd
-  rw [add_re, re_I_mul_sub_two]
-  ring
-
-theorem im_Fd' (w : ℂ) : (w + I * ((P.r : ℂ) - 2) * Real.pi).im = w.im + (P.r - 2) * Real.pi := by
-  simp only [add_im, mul_im, mul_re, I_re, I_im, ofReal_re, ofReal_im, sub_re, sub_im,
-    natCast_re, natCast_im, re_ofNat, im_ofNat]
-  ring
-
-theorem re_Fd' (w : ℂ) : (w + I * ((P.r : ℂ) - 2) * Real.pi).re = w.re := by
-  simp only [add_re, mul_im, mul_re, I_re, I_im, ofReal_re, ofReal_im, sub_re, sub_im,
-    natCast_re, natCast_im, re_ofNat, im_ofNat]
-  ring
 
 /-! ### Monotonicity of `Re Fd` along `L \ σ` -/
 

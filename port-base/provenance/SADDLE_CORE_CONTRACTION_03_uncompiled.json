@@ -1,0 +1,23 @@
+{
+  "schema": "port-base-import-contraction-v3",
+  "baseline": "082a6f28ddae1eb90fe895ef56f50cf13d519ac7",
+  "entry": "Solution6r",
+  "before": 81,
+  "after": 78,
+  "removed": [
+    "OddZeta.Analytic.SaddleAsymp",
+    "OddZeta.Analytic.SaddleAux4",
+    "OddZeta.Analytic.SaddleAux3",
+    "OddZeta.Analytic.SaddleAux2"
+  ],
+  "added": [
+    "OddZeta.Analytic.SaddleCore"
+  ],
+  "saddleBefore": 22,
+  "saddleAfter": 19,
+  "movedDeclarations": 12,
+  "legacySpecializedPathRetained": true,
+  "movedTextPreserved": true,
+  "method": "Extract path-independent phase, normalization, integrand and dominant-mode algebra declarations into SaddleCore, preserving source bodies and namespaces; keep specialized legacy modules and import access, retarget Saddle2Aux only. Review of all 22 explicit transitive users of Saddle2Aux found no direct use of removed specialized declarations, except comments and separately defined PathData2/Fam lemmas. This is lexical evidence, not elaboration or semantic dependency proof.",
+  "classification": "STATIC_SOURCE_CANDIDATE_NOT_NATIVE_VERIFIED"
+}

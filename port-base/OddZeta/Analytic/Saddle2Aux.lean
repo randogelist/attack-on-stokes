@@ -1,4 +1,4 @@
-import OddZeta.Analytic.SaddleAsymp
+import OddZeta.Analytic.SaddleCore
 
 /-!
 # Path-independent pieces of the saddle-point asymptotics

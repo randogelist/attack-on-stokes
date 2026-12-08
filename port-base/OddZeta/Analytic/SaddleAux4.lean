@@ -12,23 +12,9 @@ namespace OddZeta
 
 open Complex MeasureTheory Filter Topology
 
-/-- The algebra behind the identification of the dominant mode on `σ`. -/
-theorem key_identity {Q v T E G c sq e1 eh EH AA fe Gh ε : ℂ} (hc : c ≠ 0) (hAA : AA ≠ 0)
-    (hEH : EH ≠ 0) (hfe : fe ≠ 0) (hGh : Gh ≠ 0) (hQ : Q = c * sq / (AA * EH))
-    (hε : ε = G / (AA * fe * Gh) - 1) (hexp : E * fe = e1 * eh * EH) :
-    Q * (v * (T * G)) =
-      e1 * (sq * (eh * (v * Gh) * (1 + ε))) + Q * v * ((T - c⁻¹ * E) * G) := by
-  subst hQ hε
-  field_simp
-  linear_combination (sq * v * G) * hexp
-
 namespace Params
 
 variable {P : Params} {D : PathData} {b c c₀ ε₀ : ℝ}
-
-theorem norm_cexp_I_mul (n : ℕ) (α : ℝ) : ‖cexp (I * (n * α))‖ = 1 := by
-  rw [show I * ((n : ℂ) * α) = ((n * α : ℝ) : ℂ) * I by push_cast; ring]
-  exact norm_exp_ofReal_mul_I _
 
 /-- The segment `σ`. -/
 theorem tendsto_sigma (hP : P.Valid) (hD : P.PathCert D b c c₀ ε₀) {C : ℝ} {N : ℕ}
