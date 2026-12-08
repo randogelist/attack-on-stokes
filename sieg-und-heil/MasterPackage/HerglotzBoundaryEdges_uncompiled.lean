@@ -56,7 +56,12 @@ theorem INTERIOR_LIMIT_TO_BOUNDARY_LIMIT
     _ ≤ dist (D.profile s r b) (D.profile s r z) +
         (dist (D.profile s r z) (D.targetProfile s z) +
           dist (D.targetProfile s z) (D.targetProfile s b)) :=
-      add_le_add_left (dist_triangle _ _ _) _
+      add_le_add_left
+        (dist_triangle
+          (D.profile s r z)
+          (D.targetProfile s z)
+          (D.targetProfile s b))
+        (dist (D.profile s r b) (D.profile s r z))
     _ < ε := by linarith
 
 theorem INTERIOR_HERGLOTZ_TO_BKQR_OF_BOUNDARY
