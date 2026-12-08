@@ -169,10 +169,16 @@ name = "FactorExtremaMonsterSpineWorkCheck"
 name = "FactorExtremaMonsterSemantics"
 
 [[lean_lib]]
+name = "FactorExtremaMonsterSemanticsWorkCheck"
+
+[[lean_lib]]
 name = "FactorExtremaMonsterConcrete"
 
 [[lean_lib]]
 name = "FactorExtremaMonsterConcreteWorkCheck"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterDirectRootWorkCheck"
 
 [[lean_lib]]
 name = "MersenneShortenedHarness"
