@@ -1,0 +1,32 @@
+import MasterPackage.WeilThetaRationalPolynomialSampleGapV67_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# Weil theta V67 isolated audit — UNCOMPILED
+
+This audit follows the V61–V66 ladder and forces the exact rational complex
+sample readback, the squared-modulus lower certificate, the common edge-budget
+transport, the zero-radius node packet, rational contour-node interpolation,
+and the generated edge-packet assembly.
+
+No theorem source is repaired in this audit.  No native work-pass, final
+certification, database admission, binary publication, or A-Tier promotion is
+claimed.
+-/
+
+#check MasterPackage.WeilThetaRationalPolynomialSampleGapV67.RationalPolynomialSampleCertificate.lowerBound_le_norm
+#check MasterPackage.WeilThetaRationalPolynomialSampleGapV67.RationalPolynomialSampleTable.sample_lower_bound
+#check MasterPackage.WeilThetaRationalPolynomialSampleGapV67.RationalPolynomialSampleTable.sample_gap_of_rational_budget
+#check MasterPackage.WeilThetaRationalPolynomialSampleGapV67.RationalPolynomialSampleTable.toExactPolynomialNodePacket
+#check MasterPackage.WeilThetaRationalPolynomialSampleGapV67.RationalThetaEdgeCertificate.toExactPolynomialNodePacket
+#check MasterPackage.WeilThetaRationalPolynomialSampleGapV67.RationalThetaEdgeCertificate.ZERO_EVALUATION_RADII
+#check MasterPackage.WeilThetaRationalPolynomialSampleGapV67.rational_contour_node
+#check MasterPackage.WeilThetaRationalPolynomialSampleGapV67.generatedRationalSampleGapEdgePacket
+
+#print axioms MasterPackage.WeilThetaRationalPolynomialSampleGapV67.RationalPolynomialSampleCertificate.lowerBound_le_norm
+#print axioms MasterPackage.WeilThetaRationalPolynomialSampleGapV67.RationalPolynomialSampleTable.sample_gap_of_rational_budget
+#print axioms MasterPackage.WeilThetaRationalPolynomialSampleGapV67.RationalPolynomialSampleTable.toExactPolynomialNodePacket
+#print axioms MasterPackage.WeilThetaRationalPolynomialSampleGapV67.RationalThetaEdgeCertificate.ZERO_EVALUATION_RADII
+#print axioms MasterPackage.WeilThetaRationalPolynomialSampleGapV67.rational_contour_node
+#print axioms MasterPackage.WeilThetaRationalPolynomialSampleGapV67.generatedRationalSampleGapEdgePacket
