@@ -2,7 +2,7 @@
 
 **Spine endpoint:** WX02  
 **Batch:** Arithmetic geometry  
-**Status:** OPEN — B-Tier research obligation; not Lean-verified.
+**Status:** OPEN — B-Tier derivation prepared; not Lean-verified.
 
 ## Exact obligation
 
@@ -22,20 +22,72 @@ Prove an explicit lower bound
 
 for some \(\kappa_p>0\) and all sufficiently large admissible \(K\). Preserve the coefficient-height bounds required by the determinant and spectral estimates.
 
-The positive cone \(V_K^+\) must be the actual subspace from the source theorem, not an unspecified positive cone.
+The source constraint space is the actual rational polynomial space from Theorem 6.3(2), represented by `PositiveKreinRow` in Core_uncompiled.lean. That predicate records the polynomial shape and negative-moment annihilation; it does not itself encode a positivity proof. Strict positivity of the actual Beukers Gram form is therefore a separate field.
+
+## Current implementation
+
+### Input_uncompiled.lean
+
+- Defines `kreinConstraintSubspace` as the literal rational submodule of coefficient vectors satisfying the source polynomial-shape and first-h negative-Krein-moment constraints.
+- Defines `residueLinearMap` from the exact WX01 rational residue matrix.
+- Defines the exact kernel and the intersection submodule.
+- Defines the intersection dimension as its actual `Module.finrank`.
+- Refactors the endpoint record so it no longer assumes an unexplained `rank_lower` field.
+- Keeps the source dimension, source Gram positivity, residue-row density, basis spanning, independence, and coefficient-height obligations explicit and separate.
+
+### Derived_uncompiled.lean
+
+The new generic theorem `finrank_intersection_ker_lower_bound` proves by native finite-dimensional rank-nullity that
+
+\[
+\dim(V\cap\ker R)\ge \dim V-\operatorname{rowCount}(R).
+\]
+
+Applied to the actual WX02 submodule, this gives
+
+\[
+\boxed{\dim W_{p,7h}\ge h-\operatorname{rowCount}(\mathfrak r_{p,h}).}
+\]
+
+The endpoint now derives the required linear bound from the two explicit quantitative inputs
+
+\[
+\dim V_{7h}^+\ge h,
+\qquad
+\operatorname{rowCount}(\mathfrak r_{p,h})
+\le (1-\delta_p)h
+\]
+
+for all sufficiently large h. It then sets
+
+\[
+\kappa_p=\frac{\delta_p}{7},
+\qquad
+\dim W_{p,K}\ge\kappa_p K,\quad K=7h.
+\]
+
+The derived theorem is `WX_KREIN_PADIC_INTERSECTION.rank_lower`. WX03's fixed-prime scaling now imports this derived endpoint, rather than consuming a free rank-lower field.
+
+The actual coefficient matrix used by WX04 is exposed as `coefficientMatrix` from the selected basis.
 
 ## Dependency contract
 
-- Inputs: WX_PADIC_RESIDUE_MAP; actual positive subspace V_K^+.
-- Downstream: WX_FIXED_PRIME_SCALING; WX_PRIME_LOCAL_SPECTRAL_LIMIT
+- Inputs: WX_PADIC_RESIDUE_MAP; the actual source Krein-constraint subspace; its positive Gram property; the eventual residue-row density estimate.
+- Downstream: WX_FIXED_PRIME_SCALING; WX_PRIME_LOCAL_SPECTRAL_LIMIT.
 - Parent target: FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE.
 
-## Native-package index and first proof task
+## Remaining proof obligations
 
-See [NATIVE_PACKAGE_INDEX.md](NATIVE_PACKAGE_INDEX.md) for the B-Tier index of reusable native packages, source-theorem map, evidence boundaries, and exact rank-nullity derivation.
-
-The first proof task is to prove the rank-nullity lower bound using the actual residue map and its restriction to V_K^+. Treat coefficient height and positivity as separate requirements. In particular, do not infer a linear-dimensional intersection until the eventual row-count bound for WX01 is available.
+1. **Source dimension:** prove the literal constraint subspace has dimension at least h. The 4h-dimensional polynomial parameter space and 3h linear constraints give the intended count, but the coefficient-map injectivity and exact constraint map still need a native proof.
+2. **Source positivity:** prove the actual Beukers quadratic form is strictly positive on every nonzero vector in this subspace. This is separate from the negative-moment kernel definition.
+3. **Residue density:** derive the eventual bound on `rowCount` from the exact pole/jet matrix in WX01. The rank-nullity theorem does not prove this arithmetic estimate.
+4. **Basis height:** construct a basis of the exact intersection with the numerator/denominator height control needed by the determinant estimates. Rational existence or arbitrary `Module.finBasis` selection does not imply the required height bound.
+5. **Native work check:** compile the updated WX02 input and derived modules, together with the affected WX03/WX04 import closure, on an explicitly assigned native E: worker.
 
 ## Evidence boundary
 
-This folder reserves one endpoint of the existing spine; it declares no new axiom and claims no proof or compilation. See [WX register](../WX_OBLIGATIONS.md), [proof spine](../PROOF_SPINE.md), and [source audit](../SOURCE_AUDIT.md).
+- Parent FRONTDOOR retains its historical A-Tier evidence.
+- The WX02 rank-nullity implication is prepared as Lean source, not natively compiled.
+- The source dimension, positive Gram property, residue-row density, and basis-height estimates remain explicit obligations.
+- No WX02 native work pass, kernel audit, final certification, database admission, or publication is claimed.
+- No assistant-local Lean/Lake/kernel execution was performed.
