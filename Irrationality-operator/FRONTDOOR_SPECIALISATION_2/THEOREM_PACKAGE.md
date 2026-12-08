@@ -61,23 +61,19 @@ finitely many roots.
 
 ### AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE
 
-For a monoid M and field F, every finite indexed family of pairwise distinct
-unital multiplicative functions M -> F (zero values permitted) is linearly
-independent over F.
+This interface is discharged by the pinned Mathlib theorem
+`linearIndependent_monoidHom` in
+`Mathlib.LinearAlgebra.LinearIndependent.Basic`.
 
-Proof: suppose a nontrivial relation exists and choose one with the least
-number of nonzero coefficients. A one-term relation is impossible by
-evaluation at the identity. Write the relation as sum a_i f_i(x)=0, with
-all a_i nonzero. Select two distinct functions f_r,f_s and an element y
-with f_r(y) != f_s(y). Subtract f_r(y) times the relation at x from the
-relation at xy. The resulting relation is
+For a multiplicative monoid M and an integral domain F, Mathlib proves that
+the family of all monoid homomorphisms M ->* F, viewed as functions M -> F,
+is linearly independent over F. Restricting this family along an injective
+indexing map preserves linear independence.
 
-\[
-\sum_i a_i(f_i(y)-f_r(y))f_i(x)=0.
-\]
-
-Its rth coefficient vanishes, its sth coefficient does not, and its support
-is strictly smaller. Contradiction.
+The specialization packages each concrete Dirichlet coefficient function
+as a monoid homomorphism in AX02. AX01 then applies the Mathlib theorem to
+that injective family. Thus AX01 is a proved library bridge, not a remaining
+research hypothesis in the top-level closure.
 
 ### AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION
 
@@ -284,7 +280,7 @@ undeformed L-values.
 
 | Proposed interface | Mathematical route | Evidence |
 | --- | --- | --- |
-| AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE | Minimal-support relation | Paper derivation |
+| AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE | Mathlib `linearIndependent_monoidHom` plus injective reindexing | Proved library bridge in prepared Lean source |
 | AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION | Common modulus, conductor invariance | Paper derivation |
 | AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT | Absolutely summable Dirichlet coefficients | Paper derivation |
 | AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY | Parent variable series + uniform L-bound | Paper derivation |
@@ -293,10 +289,10 @@ undeformed L-values.
 | AX_COUNTABLE_RELATION_EXCLUSION | Countable union of finite fibers | Generic proved bridge in prepared Lean source; not an AX input |
 | Root | Assemble AX01–AX06 and the countability bridge | Pending native verification |
 
-Three work blocks: M1 arithmetic separation and leading coefficient;
+Three work blocks: M1 concrete coefficient separation and leading coefficient;
 M2 summability and digit domination; M3 exact finite relation fibers and
-native root assembly. AX06 is the central remaining theorem. The countability
-bridge is derived, not assumed. No new global axioms or proof placeholders
+native root assembly. AX06 is the central remaining theorem. AX01 and the
+countability bridge are derived from existing Mathlib/generic Lean results. No new global axioms or proof placeholders
 are introduced by this specification.
 
 The native foundation source directory is
