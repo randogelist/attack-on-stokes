@@ -532,3 +532,35 @@ The RE gate assembler determinantGatesOfRE transports rational nonvanishing,
 integrality and analytic-smallness inputs to the integer-weight determinant
 used by the contradiction. The normalization transport itself is not a
 research axiom. Source remains _uncompiled; no execution or evidence promotion.
+
+
+17. PEARSON POCHHAMMER AND PARTIAL-FRACTION ARITHMETIC — INTERNAL RECEIVERS
+
+Module: PearsonPochhammerArithmetic_uncompiled.lean (opt-in Lake target).
+Literature: Fischler–Lai–Sprang–Zudilin, arXiv:2611.16156v1,
+Lemma 3.1 and Proposition 3.2.
+
+The integer-weight normalization is
+  d_n^(s*m)/(product_(i<m) (n!^(i/n)*(i mod n)!))^2.
+The source polynomial basis U_i=(t)_i/(n!^(i/n)*(i mod n)!)
+has a lower triangular coefficient matrix C. The finite determinant
+identity and integral-entry determinant theorem are internal receivers.
+The source normalization for the rational comparison determinant is
+D(v)^m times the above integer-weight normalization.
+
+New local research input:
+  RE_PEARSON_PARTIAL_FRACTION_ARITHMETIC
+consumes exact scaled partial-fraction readouts and integrality of the
+scaled rational coefficient and finite-tail corrections, for each
+admissible basis product U_i*U_j. The theorem partial_fraction_moment_integral
+uses integer power-kernel cancellation and the common denominator A0
+for complementary rational zeta values. The previous determinant-level
+arithmetic RE is then derived using
+  RE_PEARSON_ARITHMETIC_INTEGRALITY_of_partial_fraction
+under the explicit technical basis readout PearsonPochhammerBasisReadout
+and normalization alignment. That readout still requires proof from
+convergence and polynomial linearity. The source coefficient estimates,
+finite-tail estimates and exact progression readouts remain unproved inputs.
+
+Source prepared, uncompiled. No new global Lean axiom declaration;
+no unconditional irrationality claim or evidence promotion.
