@@ -1,0 +1,25 @@
+import MasterPackage.AffineNativeStrippingStage2CV34_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# V34 Stage-2C audit — UNCOMPILED
+
+This audit checks construction of the affine singular-series and stripping
+providers from the isolated convergence theorem.  It carries no native
+work-pass or certification claim.
+-/
+
+#check MasterPackage.AffineNativeStrippingStage2CV34.NATIVE_AFFINE_SINGULAR_SERIES_SECTOR
+#check MasterPackage.AffineNativeStrippingStage2CV34.NATIVE_AFFINE_STRIPPING_OF_GENUINE_CONVERGENCE
+#check MasterPackage.AffineNativeStrippingStage2CV34.NORMALIZED_AFFINE_CORRELATION_TO_AFFINE_TAIL
+#check MasterPackage.AffineNativeStrippingStage2CV34.AFFINE_HARDY_LITTLEWOOD_IFF_NORMALIZED_CORRELATION
+#check MasterPackage.AffineNativeStrippingStage2CV34.NORMALIZED_AFFINE_CORRELATION_TO_DICKSON
+#check MasterPackage.AffineNativeStrippingStage2CV34.NORMALIZED_AFFINE_CORRELATION_TO_TPC
+
+#print axioms MasterPackage.AffineNativeStrippingStage2CV34.NATIVE_AFFINE_SINGULAR_SERIES_SECTOR
+#print axioms MasterPackage.AffineNativeStrippingStage2CV34.NATIVE_AFFINE_STRIPPING_OF_GENUINE_CONVERGENCE
+#print axioms MasterPackage.AffineNativeStrippingStage2CV34.NORMALIZED_AFFINE_CORRELATION_TO_AFFINE_TAIL
+#print axioms MasterPackage.AffineNativeStrippingStage2CV34.AFFINE_HARDY_LITTLEWOOD_IFF_NORMALIZED_CORRELATION
+#print axioms MasterPackage.AffineNativeStrippingStage2CV34.NORMALIZED_AFFINE_CORRELATION_TO_DICKSON
+#print axioms MasterPackage.AffineNativeStrippingStage2CV34.NORMALIZED_AFFINE_CORRELATION_TO_TPC
