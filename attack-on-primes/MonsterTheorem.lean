@@ -151,35 +151,19 @@ private theorem reciprocal_trace_eq {K : Type*} [Field K] {u v a b : K}
   · exact Or.inl (sub_eq_zero.mp h)
   · exact Or.inr (sub_eq_zero.mp h)
 
-/-- The Frobenius-fixed elements of the algebraic closure are precisely
-the image of ZMod q. The root count proof makes descent explicit. -/
+/-- Frobenius-fixed elements descend through the prime subfield.
+Use the pinned foundation's prime-subfield characterization directly,
+rather than rebuilding the finite-field root-count argument here. -/
 private theorem fixed_in_base {q : ℕ} [Fact q.Prime]
     (x : AlgebraicClosure (ZMod q)) (hx : x ^ q = x) :
     ∃ c : ZMod q, algebraMap (ZMod q) (AlgebraicClosure (ZMod q)) c = x := by
-  classical
   let K := AlgebraicClosure (ZMod q)
-  let f : ZMod q →+* K := algebraMap _ _
-  let S : Finset K := (Finset.univ : Finset (ZMod q)).image f
-  let P : K[X] := X ^ q - X
-  have hq : q.Prime := Fact.out
-  have hP : P ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero K hq.one_lt
-  have hdeg : P.natDegree = q := FiniteField.X_pow_card_sub_X_natDegree_eq K hq.one_lt
-  have hcard : S.card = q := by
-    dsimp [S]
-    rw [Finset.card_image_of_injective _ f.injective, Finset.card_univ, ZMod.card]
-  have hroots : ∀ y ∈ S, P.eval y = 0 := by
-    intro y hy
-    obtain ⟨c, _, rfl⟩ := Finset.mem_image.mp (show y ∈ Finset.univ.image f from hy)
-    have h : (f c) ^ q = f c := by rw [← map_pow, ZMod.pow_card]
-    simp [P, h]
-  have heq : P.roots = S.val :=
-    Polynomial.roots_eq_of_natDegree_le_card_of_ne_zero hroots (by rw [hdeg, hcard]) hP
-  have hm : x ∈ P.roots :=
-    (Polynomial.mem_roots hP).mpr (by change P.eval x = 0; simp [P, hx])
-  rw [heq] at hm
-  have hs : x ∈ S := by simpa using hm
-  obtain ⟨c, _, hc⟩ := Finset.mem_image.mp (show x ∈ Finset.univ.image f from hs)
-  exact ⟨c, hc⟩
+  have hm : x ∈ (⊥ : Subfield K) :=
+    (Subfield.mem_bot_iff_pow_eq_self K q).mpr hx
+  obtain ⟨z, hz⟩ := (mem_bot_iff_intCast q K).mp hm
+  refine ⟨(z : ZMod q), ?_⟩
+  rw [map_intCast]
+  exact hz
 
 /-- Exact seed cardinality without assuming a root-count axiom. An
 explicit set of primitive-root traces indexed by Fin (2^k) descends to
@@ -208,7 +192,8 @@ theorem seedSet_card_of_torus {q k : ℕ} [Fact q.Prime]
   obtain ⟨ζ, hζ⟩ := IsAlgClosed.exists_pow_nat_eq (-1 : K) hHpos
   have hζM : ζ ^ M = 1 := by
     calc
-      ζ ^ M = (ζ ^ H) ^ 2 := by rw [← pow_mul, hM, Nat.mul_comm H 2]
+      ζ ^ M = ζ ^ (H * 2) := by rw [hM, Nat.mul_comm H 2]
+      _ = (ζ ^ H) ^ 2 := pow_mul ζ H 2
       _ = 1 := by rw [hζ]; simp
   have horder : orderOf ζ = M := by
     dsimp [M]
@@ -249,26 +234,30 @@ theorem seedSet_card_of_torus {q k : ℕ} [Fact q.Prime]
     rw [h, mul_zero] at hh
     exact zero_ne_one hh
   have hhalf (i : Fin B) : u i ^ H = -1 := by
-    dsimp [u]
-    rw [← pow_mul, Nat.mul_comm (a i) H, pow_mul, hζ]
-    simp [a, pow_add, pow_mul]
+    calc
+      u i ^ H = ζ ^ (a i * H) := (pow_mul ζ (a i) H).symm
+      _ = ζ ^ (H * a i) := by rw [Nat.mul_comm (a i) H]
+      _ = (ζ ^ H) ^ a i := pow_mul ζ H (a i)
+      _ = -1 := by rw [hζ]; simp [a, pow_add, pow_mul]
   have hseed (i : Fin B) : traceIter (tr i) k = 0 :=
     trace_zero (huv i) k (hhalf i)
   have huq (i : Fin B) : u i ^ q = v i := by
     apply mul_right_cancel₀ (hu i)
     calc
       u i ^ q * u i = u i ^ (q + 1) := (pow_succ _ _).symm
-      _ = 1 := by
-        dsimp [u]
-        rw [← pow_mul, Nat.mul_comm (a i) (q + 1), pow_mul, hζq, one_pow]
+      _ = ζ ^ (a i * (q + 1)) := (pow_mul ζ (a i) (q + 1)).symm
+      _ = ζ ^ ((q + 1) * a i) := by rw [Nat.mul_comm (a i) (q + 1)]
+      _ = (ζ ^ (q + 1)) ^ a i := pow_mul ζ (q + 1) (a i)
+      _ = 1 := by rw [hζq, one_pow]
       _ = v i * u i := by rw [mul_comm, huv]
   have hvq (i : Fin B) : v i ^ q = u i := by
     apply mul_right_cancel₀ (hv i)
     calc
       v i ^ q * v i = v i ^ (q + 1) := (pow_succ _ _).symm
-      _ = 1 := by
-        dsimp [v]
-        rw [← pow_mul, Nat.mul_comm (b i) (q + 1), pow_mul, hζq, one_pow]
+      _ = ζ ^ (b i * (q + 1)) := (pow_mul ζ (b i) (q + 1)).symm
+      _ = ζ ^ ((q + 1) * b i) := by rw [Nat.mul_comm (b i) (q + 1)]
+      _ = (ζ ^ (q + 1)) ^ b i := pow_mul ζ (q + 1) (b i)
+      _ = 1 := by rw [hζq, one_pow]
       _ = u i * v i := (huv i).symm
   have hfixed (i : Fin B) : tr i ^ q = tr i := by
     dsimp [tr]
