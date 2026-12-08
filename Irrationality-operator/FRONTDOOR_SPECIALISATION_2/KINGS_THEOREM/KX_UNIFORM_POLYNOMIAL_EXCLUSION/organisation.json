@@ -63,7 +63,11 @@
     "native_work_pass": false,
     "final_certification": false,
     "compiled_binary_published": false,
-    "submission": "NOT_SUBMITTED",
-    "notes": "Upstream source terms require verification. This target does not import the optional canonical exceptional-set companion. Preserve the earlier standalone request and KX07 receiver."
+    "submission": "SUBMITTED",
+    "notes": "Upstream source terms require verification. This target does not import the optional canonical exceptional-set companion. Preserve the earlier standalone request and KX07 receiver.",
+    "request_id": "kings-kx05-upstream-43e8efd7-e02-r1",
+    "source_commit": "43e8efd7c9895800d6acafe8fd24f00a5410b2f9",
+    "scheduler_commit": "ea8ae15643ac61eb155d78cdf14dd4620a88a9e0",
+    "worker": "leaner-e-02"
   }
 }
