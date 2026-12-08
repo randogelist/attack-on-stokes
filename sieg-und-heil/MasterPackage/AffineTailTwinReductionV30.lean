@@ -47,10 +47,10 @@ theorem twinPair_admissible :
   have hh' : h = 0 ∨ h = 2 := by
     simpa [pairPattern] using hh
   rcases hh' with rfl | rfl
-  · change (p - 1) % p ≠ 0
+  · simp only [AffineForm.eval, one_mul, add_zero]
     rw [Nat.mod_eq_of_lt (by omega)]
     omega
-  · change (p - 1 + 2) % p ≠ 0
+  · simp only [AffineForm.eval, one_mul]
     have heq : p - 1 + 2 = p + 1 := by
       omega
     rw [heq]
