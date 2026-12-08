@@ -1,0 +1,15 @@
+import FactorExtremaOrbit
+
+/-! Static audit surface for complement fixed-point structure. -/
+
+#check FactorExtrema.DivisorComplement.complement_fixed_iff_square
+#check FactorExtrema.DivisorComplement.complement_fixed_exists_iff_square
+#check FactorExtrema.DivisorComplement.complement_fixed_unique
+#check FactorExtrema.DivisorComplement.square_root_is_unique_fixed
+#check FactorExtrema.DivisorComplement.COMPLEMENT_ORBIT_STRUCTURE
+
+#print axioms FactorExtrema.DivisorComplement.complement_fixed_iff_square
+#print axioms FactorExtrema.DivisorComplement.complement_fixed_exists_iff_square
+#print axioms FactorExtrema.DivisorComplement.complement_fixed_unique
+#print axioms FactorExtrema.DivisorComplement.square_root_is_unique_fixed
+#print axioms FactorExtrema.DivisorComplement.COMPLEMENT_ORBIT_STRUCTURE
