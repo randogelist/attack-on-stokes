@@ -137,13 +137,44 @@ finiteEligibilityDecision_eq_true_iff
 finiteEligibilityDecision_eq_false_iff
 ```
 
-Audit:
+The direct decision term now transports decidability through the correctly
+oriented equivalence
 
 ```text
-CurrentTopDownAuditV34Stage1H_uncompiled
+FiniteEligibilityTable(S) <-> Eligible(S).
+```
+
+Exact corrected source and audit boundaries:
+
+```text
+source: 8efaf1a1218c6b9e4388829f8a596703b9a5564c
+audit:  96ee3541cdbd661c31dd93759e5b7eeacce8ae07
 ```
 
 This is source-only; the Boolean checker has not received a native work pass.
+
+## Stage 1I: Boolean certificate readouts
+
+`FiniteEligibilityReadoutV34_uncompiled` transports one successful Boolean
+result into every exact finite representation:
+
+```text
+finite avoiding-residue eligibility
+finite local-root-count eligibility
+finite positive-factor eligibility
+positivity of every prime local factor
+positivity of the full totalized local-factor sequence
+```
+
+It also extracts the global admissibility proof and pointwise strict positivity
+of every literal local factor.
+
+```text
+source: 336e104a7269b4adcece3d9e6c6131b8f00101d8
+audit:  cb0480d11992670efcbfc960a7806d42830f1bb4
+```
+
+No native pass is claimed.
 
 ## Stages 2A and 2B
 
@@ -218,7 +249,7 @@ V33 complete public-frontier pass: ESTABLISHED
 V34 Stage 1A native work pass:     ESTABLISHED
 V34 Stage 1B r1 terminal result:   UNKNOWN
 V34 Stage 1B hardened retry:       PREPARED / NOT SUBMITTED
-Stages 1C--1H:                     SOURCE PREPARED / _uncompiled
+Stages 1C--1I:                     SOURCE PREPARED / _uncompiled
 Stages 2A--3:                      SOURCE PREPARED / _uncompiled
 finite normal forms:               SOURCE PREPARED / _uncompiled
 final certification:               NONE
