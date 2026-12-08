@@ -161,8 +161,7 @@ theorem exists_nonzero_rational_power_kernel
   have hdim :
       Module.finrank ℚ (D.irrationalIndices → ℚ) <
         Module.finrank ℚ (D.PsiB → ℚ) := by
-    rw [Module.finrank_pi, Module.finrank_pi]
-    simpa using hcard
+    simpa only [Module.finrank_pi, Fintype.card_coe] using hcard
   have hker : LinearMap.ker A.mulVecLin ≠ ⊥ :=
     LinearMap.ker_ne_bot_of_finrank_lt hdim
   obtain ⟨v, hv, hvne⟩ := (LinearMap.ker A.mulVecLin).ne_bot_iff.mp hker
