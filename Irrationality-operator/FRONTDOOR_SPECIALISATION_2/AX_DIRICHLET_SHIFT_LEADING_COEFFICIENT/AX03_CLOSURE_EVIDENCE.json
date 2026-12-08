@@ -1,0 +1,69 @@
+{
+  "schema": "fdsp2-ax03-local-closure-v1",
+  "status": "AX03_UNCONDITIONAL_CLOSURE",
+  "conditional_signal": "AX03_CONDITIONAL_FORMAL_SUBCLOSURE",
+  "scope": "LOCAL_UNCONDITIONAL_BRIDGE_NATIVE_WORK_PASS",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "ee64c01a0bf9ac670536b5c695eab8ed5453ac14",
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "lean": "4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "theorem": "NumberTheory.FrontdoorSpecialisation2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT_native",
+  "theorem_type": "NumberTheory.FrontdoorSpecialisation2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT",
+  "verified_import": "FRONTDOOR_SPECIALISATION_2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT.«main-endpoints».NativeProvider_uncompiled",
+  "audited_receiver": "NumberTheory.FrontdoorSpecialisation2.ax03_native_workcheck",
+  "assembly": "AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT_of_subaxioms",
+  "native_discharge_theorems": [
+    "AX03_SUBAX_01_native",
+    "AX03_SUBAX_02_native",
+    "AX03_SUBAX_03_native",
+    "AX03_SUBAX_04_native",
+    "AX03_SUBAX_05_native"
+  ],
+  "unresolved_subaxiom_premises": [],
+  "original_bridge_inputs": [
+    "LinearIndependent ℂ dirichletCoefficient",
+    "∀ i, dirichletCoefficient i 0 = 0"
+  ],
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "conditional_work_pass": {
+    "source_commit": "267d694cf3529d2a3d266f856e97464e993a9e0c",
+    "request_id": "fdsp2-ax03-subspine-267d694c-e03-r2",
+    "scheduler_commit": "48b8efa439ee32df96aeb414e4ff26f34d03929a",
+    "worker": "leaner-e-03",
+    "package": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT.subspine.ConditionalEndpoint_uncompiled:leanArts",
+    "run_id": 48156113701,
+    "job_id": 147795927840,
+    "attempt": 1,
+    "exit_code": 0,
+    "phase": "restored",
+    "finished_utc": "2026-12-08T20:41:16.263160+00:00",
+    "log_url": "https://github.com/randogelist/test/actions/runs/48156113701/job/147795927840"
+  },
+  "unconditional_work_pass": {
+    "request_id": "fdsp2-ax03-native-ee64c01a-e03-r3",
+    "scheduler_commit": "c46ee93c17f6c3b43eebc64fc14b26b90ef704de",
+    "worker": "leaner-e-03",
+    "package": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT.subspine.NativeEndpoint_uncompiled:leanArts",
+    "run_id": 48156716307,
+    "job_id": 147798101587,
+    "attempt": 1,
+    "exit_code": 0,
+    "phase": "build",
+    "finished_utc": "2026-12-08T20:43:07.417071+00:00",
+    "build_jobs": 3502,
+    "log_url": "https://github.com/randogelist/test/actions/runs/48156716307/job/147798101587"
+  },
+  "public_facade_status": "NOT_RECHECKED_USE_VERIFIED_IMPORT",
+  "global_fdsp2_assembly_changed": false,
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false
+}
