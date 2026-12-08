@@ -1,6 +1,6 @@
 {
-  "schema": "sieg-und-heil-canonical-v6",
-  "classification": "B_TIER_V30_NATIVE_WORK_PASS_V31_SUBMITTED_UNVERIFIED",
+  "schema": "sieg-und-heil-canonical-v7",
+  "classification": "B_TIER_V30_NATIVE_WORK_PASS_V31_SUBMITTED_V32_PREPARED_UNVERIFIED",
   "canonical_frontdoor": "MasterPackage.PublicFrontdoorV31.MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V31",
   "canonical_native_cayley_frontdoor": "MasterPackage.PublicFrontdoorV31.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V31",
   "canonical_frontier": "MasterPackage.FrontierV23.MASTER_FRONTIER_V23",
@@ -12,7 +12,7 @@
   "canonical_common_tower": "MasterPackage.CanonicalAllSectorGPMasterV28.canonicalAllSectorHausdorffData",
   "theoremic_gp_coordinates": [
     "onePoint from the explicit character-wise endpoint realization",
-    "affineTail from affineCorrelation plus AffinePrimePowerStrippingProvider",
+    "affineTail from affineCorrelation plus a prime-power stripping theorem",
     "twinPair from affineTail through the eligible system n, n + 2"
   ],
   "remaining_v31_gp_sector_limits": [
@@ -20,31 +20,11 @@
     "affineCorrelation",
     "goldbachReflection"
   ],
-  "master_formulations": [
-    "AHVR",
-    "GP",
-    "HVR",
-    "BKQR",
-    "HERGLOTZ"
-  ],
-  "exact_challenger_specializations": 6,
   "frontier_inputs": [
     "explicit AHVR/GP provider packet",
-    "explicit affine prime-power stripping provider",
+    "affine prime-power stripping or positive-singular-series discharge",
     "three reduced canonical GP sector limits",
     "one genuine interpolating BKQR/Herglotz series"
-  ],
-  "removed_inputs": [
-    "one-point GP convergence input",
-    "twin GP convergence input",
-    "independent affine-tail GP convergence input under the stripping provider",
-    "arbitrary background Hausdorff moment tower",
-    "six separate AHVR sector assumptions",
-    "six sectorwise AHVR<->GP equivalence assumptions",
-    "GP/HVR coordinate-identification packet",
-    "independent marked-coordinate sampling packet",
-    "opaque BKQR/Herglotz reconstruction provider",
-    "abstract scalar tail-convergence proof"
   ],
   "v30_twin_absorption": {
     "eligible_system": "n, n + 2",
@@ -61,6 +41,17 @@
     "frontdoor": "MasterPackage.PublicFrontdoorV31.MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V31",
     "frontier": "MasterPackage.FrontierV23.MASTER_FRONTIER_V23",
     "status": "SUBMITTED_FOR_NATIVE_WORK_CHECK"
+  },
+  "v32_native_contamination_bound": {
+    "source_commit": "12aaec3c1b5290a098f6777987845c920d58480c",
+    "module": "MasterPackage.AffinePrimePowerNativeBoundV32",
+    "audit_target": "+MasterPackage.CurrentTopDownAuditV32:leanArts",
+    "higher_power_identity": "MasterPackage.AffinePrimePowerNativeBoundV32.higherPowerMass_eq_chebyshev",
+    "finite_bound": "MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_AFFINE_CONTAMINATION_FINITE_BOUND",
+    "vanishing": "MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_AFFINE_CONTAMINATION_VANISHES",
+    "stripping": "MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_STRIPPING_OF_POSITIVE_SINGULAR_SERIES",
+    "direct_tpc": "MasterPackage.AffinePrimePowerNativeBoundV32.CANONICAL_AFFINE_CORRELATION_GP_TO_TPC_OF_POSITIVE_TWIN_SERIES",
+    "status": "SOURCE_PREPARED_UNVERIFIED"
   },
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
@@ -98,19 +89,6 @@
       "exit_code": 0,
       "scope": "V29 reduced canonical GP conditional native work check"
     },
-    "latest_failed_diagnostic": {
-      "generation": "master-v30-r1",
-      "source_commit": "8dfa27d7df61e806b3059426927090b23961e9f5",
-      "request_id": "sieg-master-v30-8dfa27d7-e01-r1",
-      "scheduler_commit": "4195dfbc4c7981d774ac6c7efc3b4d247d704064",
-      "run_id": 47966283266,
-      "job_id": 147140901669,
-      "target": "+MasterPackage.CurrentTopDownAuditV30:leanArts",
-      "phase": "build",
-      "exit_code": 1,
-      "first_failure": "AffineTailTwinReductionV30 used change before unfolding AffineForm.eval",
-      "repair": "ab6eaa8d54bdfaec37c26c463ba0532134a3b1ff"
-    },
     "active_submission": {
       "generation": "master-v31-r1",
       "source_commit": "dfbd739d967324f26ce5826d1016c2eb07ed77f7",
@@ -121,11 +99,10 @@
       "state": "SUBMITTED",
       "immediate_observation": "NO_WORKFLOW_RUN_VISIBLE"
     },
-    "current_source_frontier": {
-      "source_commit": "dfbd739d967324f26ce5826d1016c2eb07ed77f7",
-      "target": "+MasterPackage.CurrentTopDownAuditV31:leanArts",
-      "native_work_check": "SUBMITTED",
-      "note": "V31 isolates affine prime-power stripping as the explicit analytic premise needed to derive affineTail from affineCorrelation"
+    "prepared_next_audit": {
+      "source_commit": "12aaec3c1b5290a098f6777987845c920d58480c",
+      "target": "+MasterPackage.CurrentTopDownAuditV32:leanArts",
+      "native_work_check": "NOT_SUBMITTED"
     },
     "final_certification": "NONE",
     "database_admission": "NONE",
