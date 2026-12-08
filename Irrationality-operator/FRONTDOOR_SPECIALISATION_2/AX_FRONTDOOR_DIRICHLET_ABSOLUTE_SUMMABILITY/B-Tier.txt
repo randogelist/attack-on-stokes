@@ -1,0 +1,348 @@
+AX04 — B-TIER INDEX AND COMPLETE PAPER DERIVATION
+================================================
+
+Endpoint: AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY
+Parent: FRONTDOOR_SPECIALISATION_2 (FDSP2)
+Branch: main
+Inspected source: 183f44a80fff1f558a8aa336e321a33b01c376b8
+Foundation: Lean 4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+Retained provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78
+Classification: B-Tier mathematical derivation; native construction pending.
+
+0. EXACT LOCAL CONTRACT
+-----------------------
+
+Use the actual existing FDSP2 definitions:
+
+  i : DirichletLIndex
+  s_i = 2*k_i+1 >= 3
+  V_i(r) = dirichletLValue i r = L(s_i+2*r,χ_i)
+  Z = dirichletLBound = sum_(j>=0) 1/(j+1)^3
+  q_j = NumberTheory.Frontdoor.denom b j
+  c : FrontdoorCode b σ
+  D_c(j) = c_j/q_(j+1) = Frontdoor.variableTerm b c.val j
+  T_i(c,j) = dirichletLTerm b σ c i j
+           = (c_j/q_(j+1) : ℂ)*V_i(j+1).
+
+Throughout this file c_j denotes the actual zero-based coordinate
+c.val j. The L-value in T_i is shifted by j+1.
+
+Existing AX04 record, with exactly three fields:
+
+  uniform_bound : ∀ i r, ‖dirichletLValue i r‖ ≤ dirichletLBound
+
+  normSummable : ∀ b σ, 2 ≤ b → 0 < σ → σ < 1 →
+    ∀ (c : FrontdoorCode b σ) (i : DirichletLIndex),
+      Summable (fun j : ℕ => ‖dirichletLTerm b σ c i j‖)
+
+  summable : ∀ b σ, 2 ≤ b → 0 < σ → σ < 1 →
+    DirichletLSeriesSummable b σ.
+
+The eventual native theorem must inhabit the existing proposition
+AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY without any research
+premise. Do not silently drop the normSummable field or confuse the
+inner Dirichlet L-series with the outer FRONTDOOR deformation series.
+
+1. INDEXED NATIVE PACKAGE REGISTER
+----------------------------------
+
+N01 — FDSP2 definitions and frozen receiver
+  DirichletLIndex, dirichletLValue, FrontdoorCode, dirichletLTerm,
+  DirichletLSeriesSummable, dirichletLBound,
+  AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY.
+  Sources:
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Endpoint_uncompiled.lean
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT/main-endpoints/Endpoint_uncompiled.lean
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY/main-endpoints/Endpoint_uncompiled.lean
+  Role: weight_pos, exact exponent, actual complex term, code subtype,
+        exact majorant and all three output fields.
+  Status: existing project definitions / prepared receiver.
+
+N02 — Dirichlet character uniform bound
+  DirichletCharacter.norm_le_one
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/DirichletCharacter/Bounds.lean#L33
+  Role: |χ(a)| <= 1 on every modular residue; no primality or unit
+        restriction required for the inequality.
+  Status: pinned vendored proof-bearing declaration.
+
+N03 — Exact LSeries semantics
+  LSeries.term, LSeries.term_zero, LSeries.term_of_ne_zero, LSeries
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/LSeries/Basic.lean#L74
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/LSeries/Basic.lean#L164
+  Role: identify the actual L-value with its tsum and explicitly
+        handle n=0. Do not assume the raw character vanishes at zero
+        in the exceptional modulus-one case.
+  Status: pinned vendored definitions and lemmas.
+
+N04 — Natural complex exponent normalization
+  Complex.cpow_natCast
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/SpecialFunctions/Pow/Complex.lean#L124
+  Role: convert the complex cast of the natural exponent
+        s_i+2*r into a natural power; norm of positive natural casts
+        and monotonicity of powers then give the real majorant.
+  Status: pinned vendored proof-bearing declaration.
+
+N05 — Actual Dirichlet convergence
+  DirichletCharacter.LSeriesSummable_of_one_lt_re
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/LSeries/Dirichlet.lean#L188
+  Role: each inner L-series is summable at Re(s_i+2*r) >= 3.
+        Alternatively use the explicit norm comparison N06/N07.
+  Status: pinned vendored proof-bearing declaration.
+
+N06 — Exact cubic p-series and one-shifted sum
+  Real.summable_one_div_nat_pow
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/PSeries.lean#L330
+  Summable.sum_add_tsum_nat_add (generated additive counterpart)
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Topology/Algebra/InfiniteSum/NatInt.lean#L233
+  Role: d(n)=1/(n:ℝ)^3 is summable, with d(0)=0 by total division.
+        Split at 1 to identify its sum exactly with Z.
+  Status: pinned vendored proofs; the split API is also explicitly
+        used by the existing parent VariableTailEdge module.
+
+N07 — Comparison, norm bound, absolute-to-complex convergence
+  Summable.of_norm_bounded
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/Normed/Group/InfiniteSum.lean#L111
+  tsum_of_norm_bounded, norm_tsum_le_tsum_norm
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/Normed/Group/InfiniteSum.lean#L140
+  Summable.of_norm
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/Normed/Group/InfiniteSum.lean#L194
+  Role: bound the actual L-value and prove norm summability and
+        then complex summability of T_i(c,j).
+  Status: pinned vendored proof-bearing declarations.
+
+N08 — Actual FRONTDOOR parameter system
+  NumberTheory.Frontdoor.denom, Admissible, value
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/Irrationality-operator/Frontdoor/Definitions.lean#L29
+  NumberTheory.Frontdoor.denom_positive, denom_cast_positive
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/Irrationality-operator/Frontdoor/DenominatorEdge.lean#L19
+  Role: q_j is a positive natural denominator; c.val is precisely
+        an admissible sequence. Enables real/complex cast
+        identification with no change of index.
+  Status: existing project definitions and proof-bearing declarations.
+
+N09 — Parent variable-digit convergence (primary native reuse)
+  NumberTheory.Frontdoor.variableTerm,
+  NumberTheory.Frontdoor.variableTerm_nonneg,
+  NumberTheory.Frontdoor.variable_series_summable
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/Irrationality-operator/Frontdoor/VariableTailEdge.lean
+  Exact summability signature:
+    (b : ℕ) (hb : 2 ≤ b) (s : ℝ)
+    (c : ℕ → ℕ) (hc : Admissible b s c) :
+      Summable (variableTerm b c).
+  Role: the unweighted OUTER digit series is already summable.
+        The source also gives its nonnegative term identity.
+        No hypothesis of AX03, AX05, or new FRONTDOOR theorem is needed.
+
+  Historical native work-pass record:
+    source: 1854b7c35367dd3f26e6e0489b4c6628c4c739ca
+    request: frontdoor-edge-variabletail-20261206-r1-e09
+    target: +Frontdoor.VariableTailEdge:leanArts
+    worker: Leaner-09
+    run: 47695217420; attempt: 1; job: 146226603494; exit: 0
+    source record:
+    https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/Irrationality-operator/FRONTDOOR_ADMISSION.json#L639
+    Current VariableTailEdge.lean text was compared directly and is
+    identical to the historical target module text. This is not a
+    new transitive dependency verification or an AX04 work pass.
+
+N10 — Parent denominator majorant (alternative or uniform estimate)
+  NumberTheory.Frontdoor.variableTerm_le_inv_denom
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/Irrationality-operator/Frontdoor/VariableTailEdge.lean
+  NumberTheory.Frontdoor.summable_denom_rpow_neg
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/Irrationality-operator/Frontdoor/GeometricGrowthEdge.lean#L53
+  Role: D_c(j) <= 1/q_j with a summable majorant independent
+        of c and σ; useful for uniform absolute tail bounds.
+        The primary proof only needs N09.
+  Status: existing project proof-bearing declarations.
+
+N11 — Scalar multiplication of summable real sequences
+  Summable.mul_left, Summable.tsum_mul_left
+  https://github.com/randogelist/attack-on-stokes/blob/183f44a80fff1f558a8aa336e321a33b01c376b8/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Topology/Algebra/InfiniteSum/Ring.lean#L45
+  Role: Z*D_c is summable and its sum is Z*sum_j D_c(j).
+  Status: pinned vendored proof-bearing declarations.
+
+All Mathlib references refer to MMSMFoundation, selected by
+LeanCutout/NativeMathlib/Mathlib433/lakefile.toml. No theorem from the
+4.34rc2 copy is required. Exact cast, norm and comparison invocations
+remain to be checked during implementation and authorized compilation.
+
+2. B-TIER DERIVATION
+--------------------
+
+B04.1 — EXACT CUBIC MAJORANT
+
+Let d : ℕ → ℝ be d(n)=1/(n:ℝ)^3, using Lean total division.
+Then d(0)=0, every d(n)>=0, and N06 gives Summable d.
+Splitting its sum at 1 gives exactly
+
+  ∑' n, d(n) = ∑' j, 1/(j+1)^3 = Z.
+
+In particular Z>=0 (in fact Z>=1). Retain dirichletLBound as
+defined by the current AX03 module; no alternate constant is needed.
+
+B04.2 — INNER DIRICHLET TERM COMPARISON
+
+Fix any index i and shift r : ℕ. Set t=s_i+2*r>=3.
+For n>=1, N02–N04 give
+
+  |LSeries.term χ_i (t:ℂ) n|
+      = |χ_i(n)|/n^t
+      <= 1/n^t
+      <= 1/n^3
+      = d(n).
+
+For n=0 the LSeries term is zero by its actual definition, and
+d(0)=0. Thus the bound holds on all ℕ, including modulus 1.
+No zero-coordinate hypothesis on the raw character, and no
+AX02 record, is needed.
+
+The inner series and its norm sequence are summable by comparison.
+N05 supplies the same complex summability independently.
+
+B04.3 — UNIFORM L-VALUE BOUND
+
+Unfold dirichletLValue and LSeries using N01 and N03.
+Apply N07 (tsum_of_norm_bounded) to the exact HasSum of d with
+sum Z and the termwise bound B04.2:
+
+  |V_i(r)| <= Z     for every i and r.
+
+This proves the first AX04 field. The statement has no hypothesis
+on b, σ, c, or the independence of coefficient functions.
+
+B04.4 — IDENTIFY THE OUTER PARENT SERIES
+
+Fix b>=2, 0<σ<1, and c : FrontdoorCode b σ.
+The subtype property c.property is exactly the admissibility
+premise for the parent native theorem N09. It gives
+
+  Summable (Frontdoor.variableTerm b c.val),
+
+i.e. Summable D_c. Its terms are nonnegative by N09.
+N08 gives q_(j+1)>0 for every j. Therefore in ℂ
+
+  |(c_j:ℂ)/(q_(j+1):ℂ)|
+       = (c_j:ℝ)/(q_(j+1):ℝ)
+       = D_c(j).
+
+This is a norm/cast identification using norm_div, norms of
+natural casts, and the parent definition. Preserve j+1 in both
+the parent denominator and the FDSP2 term.
+
+B04.5 — SUMMABLE NORM MAJORANT
+
+By norm multiplicativity and B04.3–B04.4,
+
+  |T_i(c,j)|
+       = D_c(j)*|V_i(j+1)|
+       <= D_c(j)*Z
+       = Z*D_c(j).
+
+The majorant Z*D_c is nonnegative and summable by N11. Apply
+direct comparison in ℝ to the norm sequence: its own real norm
+equals itself, since it is nonnegative. N07 yields
+
+  Summable (fun j => ‖dirichletLTerm b σ c i j‖).
+
+This is exactly the second AX04 field. No uniformity in j or i
+beyond B04.3 is assumed.
+
+As an optional quantitative readout from the same argument,
+
+  ∑' j, |T_i(c,j)| <= Z * ∑' j, D_c(j).
+
+Furthermore N10 yields the uniform envelope
+|T_i(c,j)| <= Z/q_j, independently of c, i and σ, for admissible
+codes with b>=2. These are consequences, not added hypotheses.
+
+B04.6 — ABSOLUTE-TO-COMPLEX CONVERGENCE
+
+Apply N07 (Summable.of_norm) to B04.5 in the complete normed
+additive group ℂ. This gives
+
+  Summable (dirichletLTerm b σ c i).
+
+Quantify over c and i and unfold DirichletLSeriesSummable b σ.
+This proves the third AX04 field. The constant term V_i(0) in
+dirichletLSeries is outside the infinite sum and requires no
+separate convergence assumption.
+
+B04.7 — LOCAL MAIN ENDPOINT
+
+Construct the existing AX04 record with B04.3, B04.5, B04.6.
+All three fields have unconditional paper derivations in the
+frozen semantics. Proposed public theorem type:
+
+  theorem ax04_native :
+    AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY
+
+No new research premise or modified receiver is required.
+The name above is a proposed declaration, not a new Lean file.
+
+3. PROPOSED LOCAL SUPPLICATION INDEX
+------------------------------------
+
+supplication_01/  CubicMajorant_uncompiled.lean
+  B04.1; N06; exact real cubic majorant and shifted tsum equality.
+  Reuse AX03's future cubic-majorant theorem if exposed without
+  dependence on the AX03 proposition. Otherwise establish directly.
+
+supplication_02/  UniformDirichletBound_uncompiled.lean
+  B04.2–B04.3; N01–N07; actual LSeries terms and exact uniform bound.
+
+supplication_03/  ParentDigitSummability_uncompiled.lean
+  B04.4; N08–N09; apply the actual parent theorem to the code
+  subtype and prove the exact norm/cast identity.
+
+supplication_04/  OuterAbsoluteSummability_uncompiled.lean
+  B04.5–B04.6; N07, N11; nonnegative scalar majorant, norm
+  convergence and complex convergence. Optional N10 envelope.
+
+main-endpoints/
+  Preserve the existing AX04 proposition and public names.
+  Assemble B04.7 by importing the local supplications.
+  If a helper needs local definitions, extract those definitions
+  to a lower module to avoid importing the assembly from its
+  own supporting proof. Do not weaken the three-field contract.
+
+SUB_PACKAGE_MAIN.lean
+  Remains the public facade; imports locally assembled endpoints.
+  Interface_uncompiled.lean remains a compatibility import.
+
+The four supplications are planned modules, not newly created
+Lean files. This batch writes only B-Tier.txt.
+
+4. DOWNSTREAM CONTRACT AND BOUNDARIES
+-------------------------------------
+
+Parent FRONTDOOR variable_series_summable
+  + uniform L-value bound
+  -> absolute convergence of the actual deformed series
+  -> AX04
+  -> AX06 may use termwise differences and finite relation sums
+     with justified convergence.
+
+AX04 uses AX03's existing dirichletLBound definition but does NOT
+need the leading-coefficient theorem or any AX01–AX03 research
+premise. AX05's lacunary dominance is not needed for AX04.
+AX04 alone does not establish finite relation fibers or the final
+linear-independence conclusion.
+
+5. EVIDENCE BOUNDARY
+--------------------
+
+B-Tier assessment: all three AX04 fields are mathematically closed
+by the exact native parent summability theorem and elementary
+Dirichlet-series comparison. No remaining research conjecture
+has been identified in AX04.
+
+The parent VariableTailEdge receipt is historical and source-bound.
+Its unchanged module text is useful reuse evidence, not proof of
+current transitive imports or of this new specialization.
+
+The current AX04 proposition is still an explicit premise in the
+global conditional FDSP2 assembly. This documentation batch does
+not remove it or claim a native pass. No Lean source change,
+local Lean/Lake/kernel audit, explicit hashing, worker assignment,
+CI dispatch/polling, provider-pin change, project-goal change,
+final certification, database admission or binary publication.
