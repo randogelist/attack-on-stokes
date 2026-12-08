@@ -175,7 +175,7 @@ theorem encodedSeries_im_nonneg (a : ℕ → ℝ) {z : ℂ} (hz : 0 < z.im) :
   apply tsum_nonneg
   intro n
   simp only [encodedTerm, Complex.mul_im, Complex.ofReal_re,
-    Complex.ofReal_im, mul_zero, add_zero]
+    Complex.ofReal_im, zero_mul, add_zero]
   exact mul_nonneg (encodedMass_pos n (a n)).le (cauchyAtom_im_nonneg n hz)
 
 /-- Genuine analyticity in the upper half-plane from the locally summable
@@ -275,7 +275,7 @@ theorem ENCODED_POISSON_INTERIOR_READOUT (a : ℕ → ℝ) (m : ℕ) {y : ℝ}
   apply tsum_congr
   intro n
   simp only [encodedTerm, Complex.mul_im, Complex.ofReal_re,
-    Complex.ofReal_im, mul_zero, add_zero]
+    Complex.ofReal_im, zero_mul, add_zero]
   rw [← cauchyAtom_poisson_readout m n y]
   ring
 
