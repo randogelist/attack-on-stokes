@@ -1,5 +1,6 @@
 import DivisorComplement
 import FactorExtrema
+import FactorExtremaGibbs
 import FactorExtremaMellin
 import FactorExtremaPrimeSupport
 
@@ -14,8 +15,9 @@ specialization:
 3. their complementary least and greatest prime coatoms;
 4. greatest-proper-divisor characterization;
 5. exact divisor Mellin reflection and kernel gauge;
-6. tropical min/max laws on prime support;
-7. prime-power collapse of the two prime endpoints.
+6. measure-level Gibbs reflection under complementation;
+7. tropical min/max laws on prime support;
+8. prime-power collapse of the two prime endpoints.
 
 No computational-compression or selected-number claim is introduced.
 -/
@@ -35,6 +37,7 @@ def StructuralFactorPackage (n : ℕ) : Prop :=
   IsPrimeCoatom n (leastPrimeCoatom n) ∧
   IsPrimeCoatom n (maxProperFactor n) ∧
   Mellin.MellinExtremaDuality n ∧
+  Mellin.GibbsComplementDuality n ∧
   (n.minFac = maxPrimeFactor n ↔ IsPrimePow n)
 
 /-- Universal pointwise structural closure. -/
@@ -49,6 +52,7 @@ theorem STRUCTURAL_FACTOR_EXTREMA {n : ℕ} (hn : 1 < n) :
     hcoatoms.1,
     hcoatoms.2,
     Mellin.MELLIN_EXTREMA_DUALITY (by omega),
+    Mellin.GIBBS_COMPLEMENT_DUALITY (by omega),
     PrimeSupport.MINFAC_EQ_MAX_PRIME_FACTOR_IFF_PRIME_POWER hn⟩
 
 /-- Expanded four-corner arithmetic identities. -/
