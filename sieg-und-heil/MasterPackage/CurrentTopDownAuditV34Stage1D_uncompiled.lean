@@ -3,19 +3,18 @@ import MasterPackage.FiniteLocalObstruction_uncompiled
 set_option autoImplicit false
 
 /-!
-# V34 stage-1D assembly audit — UNCOMPILED
+# V34 stage-1D eligibility audit — UNCOMPILED
 
-Primitive-root uniqueness and primitive root-count control now have dedicated
-Stage 1D0 and Stage 1D1 audits. This target checks only the small-prime
-predicate and the two final finite-obstruction equivalences. It imports neither
-V32 nor V33 and carries no native work-pass, certification, database-admission,
-or binary-publication claim.
+Primitive-root uniqueness, primitive root-count control, and global
+admissibility now have dedicated Stage 1D0, Stage 1D1A, Stage 1D1B, and Stage
+1D2 audits.  This final Stage 1D target checks only the finite eligibility
+carrier and its transport from global admissibility.
+
+It imports neither V32 nor V33 and carries no native work-pass,
+certification, database-admission, or theorem-binary-publication claim.
 -/
 
-#check MasterPackage.FiniteLocalObstruction.SmallPrimeAdmissibility
 #check MasterPackage.FiniteLocalObstruction.FiniteEligibleCheck
-#check MasterPackage.FiniteLocalObstruction.ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_PRIMES
 #check MasterPackage.FiniteLocalObstruction.ELIGIBLE_IFF_FINITE_LOCAL_CHECK
 
-#print axioms MasterPackage.FiniteLocalObstruction.ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_PRIMES
 #print axioms MasterPackage.FiniteLocalObstruction.ELIGIBLE_IFF_FINITE_LOCAL_CHECK
