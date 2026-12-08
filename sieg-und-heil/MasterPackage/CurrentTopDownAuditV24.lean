@@ -1,0 +1,47 @@
+import MasterPackage.FrontierV16
+
+set_option autoImplicit false
+
+/-!
+# Current MASTER_PACKAGE top-down audit V24
+
+This audit follows the current two-sector plus singular-series source path:
+
+* explicit normalized affine-correlation GP trace;
+* explicit affine-tail, twin, and Goldbach GP traces;
+* one common all-arithmetic Hausdorff tower;
+* only zero-line and one-point sector equivalences;
+* one explicit Euler-product multiplicability input;
+* native Cayley and genuine interpolating Herglotz-series layers.
+-/
+
+#check MasterPackage.AffineCorrelationSectorGPRib.AFFINE_SECTOR_IFF_SINGULAR_AND_CORRELATION
+#check MasterPackage.AffineCorrelationSectorGPRib.decodedCorrelationSystem_taskCode
+#check MasterPackage.AffineCorrelationSectorGPRib.AFFINE_CORRELATION_SECTOR_TO_TRACE
+#check MasterPackage.AffineCorrelationSectorGPRib.AFFINE_CORRELATION_TRACE_TO_SECTOR
+#check MasterPackage.AffineCorrelationSectorGPRib.AFFINE_CORRELATION_SECTOR_IFF_TRACE
+#check MasterPackage.AffineCorrelationSectorGPRib.AFFINE_CORRELATION_TRACE_IFF_CANONICAL_GP
+#check MasterPackage.AffineCorrelationSectorGPRib.AHVR_AFFINE_CORRELATION_IFF_ALL_ARITHMETIC_CANONICAL_GP
+
+#check MasterPackage.AHVRCanonicalGPBridgeV24.TwoSectorAndSingularSeriesBridges.toPointwise
+#check MasterPackage.AHVRCanonicalGPBridgeV24.ARITHMETIC_GP_FRONTIER_IS_SINGULAR_SERIES
+
+#check MasterPackage.PublicFrontdoorV24.MASTER_PACKAGE_TWO_SECTOR_SINGULAR_SERIES_PUBLIC_CONDITIONAL_CLOSURE_V24
+#check MasterPackage.PublicFrontdoorV24.NATIVE_CAYLEY_MASTER_PACKAGE_TWO_SECTOR_SINGULAR_SERIES_PUBLIC_CONDITIONAL_CLOSURE_V24
+
+#check MasterPackage.FrontierV16.MASTER_FRONTIER_V16_CLOSES_V24
+#check MasterPackage.FrontierV16.NATIVE_CAYLEY_MASTER_FRONTIER_V16_CLOSES_V24
+
+#print axioms MasterPackage.AffineCorrelationSectorGPRib.AFFINE_SECTOR_IFF_SINGULAR_AND_CORRELATION
+#print axioms MasterPackage.AffineCorrelationSectorGPRib.AFFINE_CORRELATION_SECTOR_IFF_TRACE
+#print axioms MasterPackage.AffineCorrelationSectorGPRib.AFFINE_CORRELATION_TRACE_IFF_CANONICAL_GP
+#print axioms MasterPackage.AffineCorrelationSectorGPRib.AHVR_AFFINE_CORRELATION_IFF_ALL_ARITHMETIC_CANONICAL_GP
+
+#print axioms MasterPackage.AHVRCanonicalGPBridgeV24.TwoSectorAndSingularSeriesBridges.toPointwise
+#print axioms MasterPackage.AHVRCanonicalGPBridgeV24.ARITHMETIC_GP_FRONTIER_IS_SINGULAR_SERIES
+
+#print axioms MasterPackage.PublicFrontdoorV24.MASTER_PACKAGE_TWO_SECTOR_SINGULAR_SERIES_PUBLIC_CONDITIONAL_CLOSURE_V24
+#print axioms MasterPackage.PublicFrontdoorV24.NATIVE_CAYLEY_MASTER_PACKAGE_TWO_SECTOR_SINGULAR_SERIES_PUBLIC_CONDITIONAL_CLOSURE_V24
+
+#print axioms MasterPackage.FrontierV16.MASTER_FRONTIER_V16_CLOSES_V24
+#print axioms MasterPackage.FrontierV16.NATIVE_CAYLEY_MASTER_FRONTIER_V16_CLOSES_V24
