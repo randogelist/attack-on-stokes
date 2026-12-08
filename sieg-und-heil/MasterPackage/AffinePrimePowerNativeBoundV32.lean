@@ -13,6 +13,8 @@ open ArithmeticSpecialisations
 open AffineTailTwinReductionV30
 open AffinePrimePowerStrippingV31
 
+attribute [local instance] Classical.propDecidable
+
 /-!
 # V32: native affine prime-power stripping
 
@@ -451,6 +453,77 @@ theorem HARDY_LITTLEWOOD_FIXED_SHIFT_AND_POSITIVE_TWIN_SERIES_TO_TPC
   TWIN_PAIR_SECTOR_AND_POSITIVE_SERIES_TO_TPC
     (PRIME_PAIR_SECTOR_TO_TWIN_PAIR (FIXED_SHIFT_TO_PRIME_PAIR_SECTOR h)) hPos
 
+
+/-!
+## Integration with the actual canonical GP carrier
+
+The direct route only needs positivity of the twin singular constant.
+It does not assume the whole affine-tail law, a global singular-series
+positivity provider, or any separate twin-coordinate hypothesis.
+-/
+
+open LanglandsAssembly
+open SectorIdentity
+open SectorIdentityMinimal
+open GPTraceMomentRib
+open CanonicalGPHVRRib
+open MomentBKQRRib
+open AHVRCanonicalGPBridgeV26
+open CanonicalAllSectorGPMasterV28
+open MasterObligationsV5
+open ReducedCanonicalGPMasterV31
+
+/-- Affine correlation GP specializes directly to actual twin primes. -/
+theorem CANONICAL_AFFINE_CORRELATION_GP_TO_TPC_OF_POSITIVE_TWIN_SERIES
+    (U : UniversalCompletedLFamily)
+    (AX : MinimalAXInputs)
+    (P : ExplicitAHVRGPProviders U)
+    (hGP : GPTraceMomentAt
+      (gpTraceDataOfHausdorff
+        (canonicalAllSectorHausdorffData U AX P)) .affineCorrelation)
+    (hPos : 0 < (pairPattern 2).singularSeries) :
+    AttackOnTPC.TwinPrimeConjecture := by
+  have hAffine : AHVRSectorStatementMinimal U AX .affineCorrelation := by
+    apply (P.toPointwise AX zeroBackgroundHausdorffData
+      .affineCorrelation).mpr
+    simpa [canonicalAllSectorHausdorffData, allSectorHausdorffData] using hGP
+  change AffineSector at hAffine
+  exact HARDY_LITTLEWOOD_FIXED_SHIFT_AND_POSITIVE_TWIN_SERIES_TO_TPC
+    (AFFINE_HARDY_LITTLEWOOD_TO_FIXED_SHIFT hAffine) hPos
+
+/-- Direct absorption of the canonical twin GP coordinate from affine correlation. -/
+theorem CANONICAL_AFFINE_CORRELATION_GP_TO_TWIN_GP_OF_POSITIVE_TWIN_SERIES
+    (U : UniversalCompletedLFamily)
+    (AX : MinimalAXInputs)
+    (P : ExplicitAHVRGPProviders U)
+    (hGP : GPTraceMomentAt
+      (gpTraceDataOfHausdorff
+        (canonicalAllSectorHausdorffData U AX P)) .affineCorrelation)
+    (hPos : 0 < (pairPattern 2).singularSeries) :
+    GPTraceMomentAt
+      (gpTraceDataOfHausdorff
+        (canonicalAllSectorHausdorffData U AX P)) .twinPair := by
+  have hTwin : AHVRSectorStatementMinimal U AX .twinPair := by
+    change TwinGPTailSector
+    exact AttackOnTPC.TPC_IFF_GP_TAIL_FLOOR.mp
+      (CANONICAL_AFFINE_CORRELATION_GP_TO_TPC_OF_POSITIVE_TWIN_SERIES
+        U AX P hGP hPos)
+  have hTwinGP := (P.toPointwise AX zeroBackgroundHausdorffData
+    .twinPair).mp hTwin
+  simpa [canonicalAllSectorHausdorffData, allSectorHausdorffData] using hTwinGP
+
+/-- All eligible singular-series positivity supplies the V31 three-sector reduction
+    without an independent prime-power-stripping provider. -/
+theorem MASTER_AHVR_IFF_THREE_SECTOR_GP_OF_POSITIVE_SINGULAR_SERIES
+    (U : UniversalCompletedLFamily)
+    (AX : MinimalAXInputs)
+    (P : ExplicitAHVRGPProviders U)
+    (hPos : ∀ S : FiniteAffineSystem, S.Eligible → 0 < S.singularSeries) :
+    MASTER_FORMULATION_AHVR_MINIMAL U AX ↔
+      MASTER_FORMULATION_GP_THREE_SECTOR U AX P :=
+  MASTER_AHVR_IFF_THREE_SECTOR_GP U AX P
+    (NATIVE_STRIPPING_OF_POSITIVE_SINGULAR_SERIES hPos)
+
 end MasterPackage.AffinePrimePowerNativeBoundV32
 
 #print axioms MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_AFFINE_CONTAMINATION_FINITE_BOUND
@@ -458,3 +531,7 @@ end MasterPackage.AffinePrimePowerNativeBoundV32
 #print axioms MasterPackage.AffinePrimePowerNativeBoundV32.POSITIVE_CORRELATION_TO_COFINAL_PATTERN
 #print axioms MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_STRIPPING_OF_POSITIVE_SINGULAR_SERIES
 #print axioms MasterPackage.AffinePrimePowerNativeBoundV32.HARDY_LITTLEWOOD_FIXED_SHIFT_AND_POSITIVE_TWIN_SERIES_TO_TPC
+
+#print axioms MasterPackage.AffinePrimePowerNativeBoundV32.CANONICAL_AFFINE_CORRELATION_GP_TO_TPC_OF_POSITIVE_TWIN_SERIES
+#print axioms MasterPackage.AffinePrimePowerNativeBoundV32.CANONICAL_AFFINE_CORRELATION_GP_TO_TWIN_GP_OF_POSITIVE_TWIN_SERIES
+#print axioms MasterPackage.AffinePrimePowerNativeBoundV32.MASTER_AHVR_IFF_THREE_SECTOR_GP_OF_POSITIVE_SINGULAR_SERIES
