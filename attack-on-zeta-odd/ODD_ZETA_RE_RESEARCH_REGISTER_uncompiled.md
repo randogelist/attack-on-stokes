@@ -355,3 +355,47 @@ also remains to be connected to the previous RE receiver.
 
 All new declarations are source-prepared and uncompiled. No new RE is
 declared for the cancellation identities themselves; no evidence promotion.
+
+
+## TRANS_65 — Hurwitz dilation and rational pole-data receiver
+
+The DilationArithmetic namespace in PearsonPochhammerArithmetic_uncompiled.lean
+adds the following exact source-level identities.
+
+- sum_range_blocks and hurwitz_dilation_cutoff partition the first b*N
+  positive integers into N consecutive blocks, with residues 1,...,b.
+- hurwitz_dilation passes the finite cutoff identity to the limit for r>1.
+- positiveZetaSeries_eq_riemannZeta identifies the positive-integer series
+  with the real part of the actual Mathlib riemannZeta value.
+- dilated_odd_pole_readout and source_progression_dilation_readout retain
+  every finite head correction and produce the ordinary odd-zeta readout.
+- rationalPoleTotal_cast and rationalBlockCorrection_cast identify the
+  explicitly defined rational residues and finite corrections with their
+  real evaluations.
+- source_functional_dilation_readout and source_scaled_dilation_readout
+  derive the weighted readout using the existing integer elimination
+  power sums. No independent dilation or weighted-readout premise remains.
+
+The new RE_PEARSON_RATIONAL_POLE_DATA input supplies an exact rational
+partial-fraction array for each admissible Pochhammer basis product,
+a nonpole expansion, first-order source decay, and the scaled coefficient
+and finite-correction integer bounds. The arithmetic bounds are on the
+antisymmetrized array; division by two is not silently assumed harmless.
+rationalAntisymmetrized_eq_of_reflection proves that an already
+reflection-compatible source array is unchanged.
+
+partial_fraction_arithmetic_of_rational_poles builds the previous
+RE_PEARSON_PARTIAL_FRACTION_ARITHMETIC from this input and convergence.
+ODD_ZETA_DILATION_RE_CONDITIONAL_CLOSURE is the new cofinal count receiver.
+
+Remaining obligations: construct the exact rational partial fractions of
+the source, prove the concrete degree-to-decay estimate and the source
+coefficient/tail denominator bounds, derive the necessary convergence
+and instantiate the source parameters and analytic determinant gates.
+The fixed-n receiver does not establish a sufficiently-large-n choice
+after selecting the elimination weights and their denominator.
+The count concerns the number of irrational odd-zeta values, not the
+irrationality of zeta(7) individually.
+
+Status: source prepared; uncompiled. No new global Lean axiom declaration,
+no native work pass or evidence promotion.
