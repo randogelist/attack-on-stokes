@@ -188,8 +188,7 @@ theorem matrix_rank_eq_selectedColumns {p K : ℕ} (hp : Nat.Prime p)
     change matrix p K (row i) j.val = Matrix.diagonal d i j
     by_cases hij : i = j
     · subst j
-      rw [Matrix.diagonal_apply_eq]
-      rfl
+      exact (Matrix.diagonal_apply_eq d i).symm
     · have hji : j.val ≠ i.val := fun h => hij (Subtype.ext h.symm)
       have hz : matrix p K (row i) j.val = 0 :=
         (Classical.choose_spec (hIso i)).2 j.val hji
