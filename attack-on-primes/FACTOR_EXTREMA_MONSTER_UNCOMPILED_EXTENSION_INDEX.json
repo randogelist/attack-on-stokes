@@ -1,9 +1,9 @@
 {
-  "schema": "factor-extrema-monster-uncompiled-extension-index-v3",
+  "schema": "factor-extrema-monster-uncompiled-extension-index-v4",
   "classification": "PREPARED_UNCOMPILED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "source_commit": "3c98e35d705978c61b62efd32c203e68e1593eca",
+  "source_commit": "ca53b21fcf6483f0e207148a962c1f10ea9b502b",
   "active_verified_candidate_unchanged": {
     "source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
     "request_id": "monster-a-tier-propdata-eef10a42-e01-r1",
@@ -45,21 +45,30 @@
     },
     {
       "path": "attack-on-primes/FactorExtremaMonsterPathIsomorphism_uncompiled.lean",
-      "role": "exact two-sided equivalence between PeelPath objects and ordered prime factorizations",
+      "role": "exact equivalence triangle among PeelPath, WellFoundedPeelPath, and ordered prime factorizations",
       "principal_declarations": [
         "FactorExtrema.Monster.OrderedPrimeFactorization",
         "FactorExtrema.Monster.OrderedPrimeFactorization.toPeelPath",
+        "FactorExtrema.Monster.OrderedPrimeFactorization.toWellFoundedPeelPath",
         "FactorExtrema.Monster.PeelPath.toOrderedPrimeFactorization",
+        "FactorExtrema.Monster.WellFoundedPeelPath.toOrderedPrimeFactorization",
         "FactorExtrema.Monster.orderedPrimeFactorization_roundTrip",
         "FactorExtrema.Monster.peelPath_roundTrip",
+        "FactorExtrema.Monster.peelPath_wellFounded_roundTrip",
+        "FactorExtrema.Monster.wellFoundedPeelPath_roundTrip",
+        "FactorExtrema.Monster.orderedPrimeFactorization_wellFounded_roundTrip",
+        "FactorExtrema.Monster.wellFoundedPeelPath_factorization_roundTrip",
         "FactorExtrema.Monster.peelPathOrderedPrimeFactorizationEquiv",
+        "FactorExtrema.Monster.peelPathWellFoundedEquiv",
+        "FactorExtrema.Monster.wellFoundedPeelPathOrderedPrimeFactorizationEquiv",
         "FactorExtrema.Monster.MONSTER_THEOREM_PEEL_PATH_FACTORIZATION_ISOMORPHISM_ROOT",
+        "FactorExtrema.Monster.MONSTER_THEOREM_FULL_PEEL_PATH_ISOMORPHISM_ROOT",
         "FactorExtrema.Monster.MONSTER_THEOREM_PATH_ISOMORPHISM_TERMINAL_ROOT"
       ]
     },
     {
       "path": "attack-on-primes/FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled.lean",
-      "role": "two-sided path-isomorphism declaration and axiom readout candidate"
+      "role": "full path-isomorphism triangle declaration and axiom readout candidate"
     }
   ],
   "mathematical_delta": {
@@ -81,7 +90,9 @@
       "every PeelPath determines its ordered prime factorization",
       "factorization-to-path-to-factorization is the identity",
       "path-to-factorization-to-path is the identity",
-      "PeelPath(n) is equivalent to OrderedPrimeFactorization(n) for every n"
+      "every PeelPath determines a unique WellFoundedPeelPath and vice versa",
+      "every WellFoundedPeelPath is equivalent to an ordered prime factorization",
+      "PeelPath(n), WellFoundedPeelPath(n), and OrderedPrimeFactorization(n) form an exact equivalence triangle for every n"
     ]
   },
   "execution": {
