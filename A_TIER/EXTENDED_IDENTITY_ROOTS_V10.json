@@ -1,0 +1,181 @@
+{
+  "schema": "attack-on-stokes-extended-identity-roots-v10",
+  "version": "10.0.0",
+  "branch": "main",
+  "classification": "STATIC_SOURCE_INDEX_DELTA",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "evidence": {
+    "source_index_only": true,
+    "assistant_local_lean_run": false,
+    "kernel_audit_run": false,
+    "worker_assigned_by_this_index": false,
+    "compile_request_created_by_this_index": false,
+    "native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "theorem_binary_publication": false
+  },
+  "status_classes": {
+    "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY": "Universal exact theorem over positive or nontrivial natural numbers, without selected numerical data or research axioms.",
+    "UNIVERSAL_STRUCTURAL_CAPSTONE": "Bundled source theorem assembling several exact universal arithmetic identities.",
+    "PREPARED_UNVERIFIED": "Prepared Lean source or Lake target without a request-bound native work pass."
+  },
+  "roots": [
+    {
+      "id": "ID-FACTOR-DIVISOR-COMPLEMENT",
+      "declaration": "FactorExtrema.DivisorComplement.DIVISOR_COMPLEMENT_SELF_DUALITY",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/DivisorComplement.lean",
+      "statement": "For every positive integer, d maps to n/d as an involutive self-equivalence of the finite divisor type and reverses divisibility.",
+      "inputs": [
+        "0 < n"
+      ],
+      "limitation": "The order anti-equivalence gives structural duality and no faster factorization algorithm."
+    },
+    {
+      "id": "ID-FACTOR-MIN-MAX-PROPER",
+      "declaration": "FactorExtrema.MAX_PROPER_FACTOR_CHARACTERIZATION",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/FactorExtrema.lean",
+      "statement": "For n greater than one, n divided by Nat.minFac n is the greatest proper divisor, and Nat.minFac n times this coatom is exactly n.",
+      "inputs": [
+        "1 < n"
+      ],
+      "limitation": "The theorem characterizes the greatest proper divisor but does not compute Nat.minFac more efficiently."
+    },
+    {
+      "id": "ID-FACTOR-PRIMALITY-COATOM",
+      "declaration": "FactorExtrema.maxProperFactor_eq_one_iff_prime",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/FactorExtrema.lean",
+      "statement": "A nontrivial integer is prime exactly when its greatest proper divisor, equivalently the complement of its least prime atom, is one.",
+      "inputs": [
+        "1 < n"
+      ],
+      "limitation": "This is an exact characterization, not a primality-testing complexity result."
+    },
+    {
+      "id": "ID-FACTOR-GREATEST-PRIME-ATOM",
+      "declaration": "FactorExtrema.maxPrimeFactor_isGreatestPrimeAtom",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/FactorExtrema.lean",
+      "statement": "The selected maxPrimeFactor is the greatest prime atom of the divisor lattice for every nontrivial integer.",
+      "inputs": [
+        "1 < n"
+      ],
+      "limitation": "No selected numerical value or computation is supplied."
+    },
+    {
+      "id": "ID-FACTOR-FOUR-CORNERS",
+      "declaration": "FactorExtrema.FACTOR_CORNERS_EXPANDED",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/FactorExtremaStructural.lean",
+      "statement": "The least and greatest prime atoms multiply with their complementary greatest and least prime coatoms to n, with the atom and coatom orders reversed.",
+      "inputs": [
+        "1 < n"
+      ],
+      "limitation": "The four-corner geometry is structural and does not enumerate the divisor lattice."
+    },
+    {
+      "id": "ID-FACTOR-MELLIN-REFLECTION",
+      "declaration": "FactorExtrema.Mellin.DIVISOR_MELLIN_REFLECTION",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/FactorExtremaMellin.lean",
+      "statement": "The finite divisor Mellin polynomial satisfies D_n(-s)=exp(s log n)D_n(s) for every positive integer and real s.",
+      "inputs": [
+        "0 < n"
+      ],
+      "limitation": "This is a finite divisor reflection identity and not an analytic-continuation theorem."
+    },
+    {
+      "id": "ID-FACTOR-MELLIN-EVEN",
+      "declaration": "FactorExtrema.Mellin.CENTERED_DIVISOR_MELLIN_EVEN",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/FactorExtremaMellin.lean",
+      "statement": "After centering by one half of log n, the divisor Mellin polynomial is exactly even in the spectral parameter.",
+      "inputs": [
+        "0 < n"
+      ],
+      "limitation": "The identity is finite and algebraic-analytic, with no zeta-function claim."
+    },
+    {
+      "id": "ID-FACTOR-KERNEL-GAUGE",
+      "declaration": "FactorExtrema.Mellin.MAX_PROPER_MIN_FACTOR_KERNEL_GAUGE",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/FactorExtremaMellin.lean",
+      "statement": "The greatest-proper-factor kernel is the least-nontrivial-factor kernel multiplied by a separable strictly positive complement gauge.",
+      "inputs": [
+        "0 < n"
+      ],
+      "limitation": "Positive gauge equivalence does not imply a computational reduction."
+    },
+    {
+      "id": "ID-FACTOR-TROPICAL-MIN",
+      "declaration": "FactorExtrema.PrimeSupport.MINFAC_MUL_EQ_MIN",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/FactorExtremaPrimeSupport.lean",
+      "statement": "The least prime factor converts multiplication of nontrivial integers into the tropical minimum of the two least prime factors.",
+      "inputs": [
+        "1 < a",
+        "1 < b"
+      ],
+      "limitation": "The theorem concerns prime-support endpoints, not greatest proper divisors."
+    },
+    {
+      "id": "ID-FACTOR-TROPICAL-MAX",
+      "declaration": "FactorExtrema.PrimeSupport.MAX_PRIME_FACTOR_MUL_EQ_MAX",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/FactorExtremaPrimeSupport.lean",
+      "statement": "The greatest prime factor converts multiplication of nontrivial integers into the tropical maximum of the two greatest prime factors.",
+      "inputs": [
+        "1 < a",
+        "1 < b"
+      ],
+      "limitation": "The theorem is a support law and does not reveal the endpoints without factor data."
+    },
+    {
+      "id": "ID-FACTOR-PRIME-POWER-COLLAPSE",
+      "declaration": "FactorExtrema.PrimeSupport.MINFAC_EQ_MAX_PRIME_FACTOR_IFF_PRIME_POWER",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/FactorExtremaPrimeSupport.lean",
+      "statement": "The least and greatest prime-support endpoints coincide exactly when the integer is a prime power.",
+      "inputs": [
+        "1 < n"
+      ],
+      "limitation": "The reversible criterion is structural and no selected prime-power decomposition is computed."
+    },
+    {
+      "id": "ID-FACTOR-WIDTH",
+      "declaration": "FactorExtrema.PrimeSupport.primeSupportWidth_eq_zero_iff_primePower",
+      "kind": "theorem",
+      "class": "UNIVERSAL_FINITE_ARITHMETIC_IDENTITY",
+      "source": "attack-on-primes/FactorExtremaPrimeSupport.lean",
+      "statement": "The logarithmic width between greatest and least prime factors is nonnegative and vanishes exactly for prime powers.",
+      "inputs": [
+        "1 < n"
+      ],
+      "limitation": "The width is an exact diagnostic, not a quantitative factorization method."
+    },
+    {
+      "id": "ID-FACTOR-STRUCTURAL-CAPSTONE",
+      "declaration": "FactorExtrema.UNIVERSAL_STRUCTURAL_FACTOR_THEORY",
+      "kind": "theorem",
+      "class": "UNIVERSAL_STRUCTURAL_CAPSTONE",
+      "source": "attack-on-primes/FactorExtremaStructural.lean",
+      "statement": "Every nontrivial integer has divisor self-duality, four-corner atom/coatom geometry, Mellin duality, prime-power endpoint collapse, and the universal tropical product laws.",
+      "inputs": [],
+      "limitation": "Prepared source is universal and example-free but has no request-bound native work pass or complexity claim."
+    }
+  ]
+}
