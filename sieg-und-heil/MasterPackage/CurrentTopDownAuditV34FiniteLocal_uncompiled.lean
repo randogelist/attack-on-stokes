@@ -1,0 +1,29 @@
+import MasterPackage.AffineFiniteLocalNormalFormV34_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# V34 finite-local normal-form audit — UNCOMPILED
+
+This audit joins the finite local obstruction criterion to the staged V34
+singular-series and stripping ladder. It is intentionally downstream of the
+micro-stage audits and carries no native work-pass or certification claim.
+-/
+
+#check MasterPackage.AffineFiniteLocalNormalFormV34.FiniteLocalNormalizedCorrelationSector
+#check MasterPackage.AffineFiniteLocalNormalFormV34.FiniteLocalSingularSeriesSector
+#check MasterPackage.AffineFiniteLocalNormalFormV34.NORMALIZED_CORRELATION_IFF_FINITE_LOCAL
+#check MasterPackage.AffineFiniteLocalNormalFormV34.SINGULAR_SERIES_IFF_FINITE_LOCAL
+#check MasterPackage.AffineFiniteLocalNormalFormV34.NATIVE_FINITE_LOCAL_SINGULAR_SERIES
+#check MasterPackage.AffineFiniteLocalNormalFormV34.AFFINE_HARDY_LITTLEWOOD_IFF_FINITE_LOCAL_CORRELATION
+#check MasterPackage.AffineFiniteLocalNormalFormV34.FINITE_LOCAL_CORRELATION_TO_AFFINE_TAIL
+#check MasterPackage.AffineFiniteLocalNormalFormV34.FINITE_LOCAL_CORRELATION_TO_DICKSON
+#check MasterPackage.AffineFiniteLocalNormalFormV34.FINITE_LOCAL_CORRELATION_TO_TPC
+
+#print axioms MasterPackage.AffineFiniteLocalNormalFormV34.NORMALIZED_CORRELATION_IFF_FINITE_LOCAL
+#print axioms MasterPackage.AffineFiniteLocalNormalFormV34.SINGULAR_SERIES_IFF_FINITE_LOCAL
+#print axioms MasterPackage.AffineFiniteLocalNormalFormV34.NATIVE_FINITE_LOCAL_SINGULAR_SERIES
+#print axioms MasterPackage.AffineFiniteLocalNormalFormV34.AFFINE_HARDY_LITTLEWOOD_IFF_FINITE_LOCAL_CORRELATION
+#print axioms MasterPackage.AffineFiniteLocalNormalFormV34.FINITE_LOCAL_CORRELATION_TO_AFFINE_TAIL
+#print axioms MasterPackage.AffineFiniteLocalNormalFormV34.FINITE_LOCAL_CORRELATION_TO_DICKSON
+#print axioms MasterPackage.AffineFiniteLocalNormalFormV34.FINITE_LOCAL_CORRELATION_TO_TPC
