@@ -261,6 +261,7 @@ def main():
     parser.add_argument("--out", type=Path, help="fresh source bundle directory; otherwise print plan")
     parser.add_argument("--require-core-only", action="store_true")
     parser.add_argument("--c-scanner", type=Path, help="optional precompiled ci/lean_import_header.c scanner")
+    parser.add_argument("--discover-donors", action="store_true", help="scan registered project source roots for lexical declaration matches")
     args = parser.parse_args()
     with ExitStack() as stack:
         src = GitSources(args.repo, args.ref, stack)
@@ -271,6 +272,9 @@ def main():
         project.libraries.append(("native-kernel", ["Zeta7Native"], ["Zeta7Native"]))
         foundation = source_package("foundation", view, FOUND, FOUND + "/lakefile.toml")
         report = plan(src, cfg, project, foundation, records, pins)
+        if args.discover_donors:
+            from zeta7_donor_index import discover
+            report["declaration_donor_index"] = discover(src, project, report, cfg["donor_roots"])
         if args.require_core_only and report["direct_external_names"]:
             raise ValueError(f"core-only gate blocked: {report['direct_external_names']} external imports remain")
         if args.out:

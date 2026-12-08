@@ -82,3 +82,22 @@ not yet been verified on the full production source. No compiler has been
 assigned for this work. A separate exact E-worker request and declaration/
 axiom verification are required. No final certification or !NATIVE! marker
 is claimed.
+
+## Automatic declaration-level donor discovery
+
+Use the existing planner with the optional `--discover-donors` switch:
+
+```powershell
+python -B ".\native-kernel\tools\zeta7_nativize.py" --ref HEAD --discover-donors
+```
+
+The index scans the tracked native kernel, zeta-three native assembly,
+original zeta-seven spine and irrationality operator in the same resolved
+source commit. It ranks lexical identifier and concept matches, reports
+imports, checks the native-kernel import graph for core-only candidates,
+excludes byte-identical copies, and skips work-check/obvious flagged sources.
+The output is a suggestion register, not a declaration-level dependency audit
+or an equivalence proof. Private declarations and unresolved/missing source
+are not silently admitted. Run the independent static regression using
+`python -B native-kernel/tools/test_zeta7_donor_index.py` from the repository.
+The full production index and new Lean sources remain uncompiled.

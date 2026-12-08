@@ -154,5 +154,11 @@
       "role": "Cofinal integer-form receiver; requires a new exact adapter for zeta-seven polynomial lattice.",
       "status": "PROJECT_PROOF_DONOR_NOT_CORE_ONLY"
     }
+  ],
+  "donor_roots": [
+    "native-kernel/Zeta7Native/",
+    "attack-on-zeta/OddZetaConditional/Zeta3Native/",
+    "attack-on-zeta-odd/Zeta7Spine/",
+    "Irrationality-operator/"
   ]
 }
