@@ -1,0 +1,1016 @@
+ATTACK-ON-STOKES ENDPOINT TIER REGISTER
+VERSION: 1.0
+BRANCH: main
+INSPECTED THROUGH: c70ce1900af4327d3f155d10685b573ff43f9533
+PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS
+WORKFLOW PROVIDER OBSERVED: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+
+PURPOSE
+=======
+
+This file assigns one primary status to the strongest named endpoints currently
+visible in attack-on-stokes. It is a dependency and proof-maturity register. It
+is not a compiler result, final certification, database admission, or theorem
+binary publication.
+
+The four requested classes mean:
+
+A-TIER UNCONDITIONAL
+  An actual Lean theorem or certified endpoint whose statement does not consume
+  a project research axiom, a target-equivalent provider, or the desired
+  conclusion repackaged as a hypothesis. Ordinary mathematical hypotheses such
+  as nu>0, smoothness, integrability, or a supplied solution object are allowed.
+  The evidence tag still records whether the current source has a request-bound
+  native pass.
+
+A-TIER - NOT SURE IF
+  A source endpoint that appears unconditional or nearly so, but is not yet
+  admitted to the unconditional list because the current exact dependency
+  readout, current native compilation, normalization audit, or source-coherence
+  check is missing or stale.
+
+A-TIER SOFT
+  An exact Lean implication, equivalence, or receiving theorem whose conclusion
+  follows only after explicit AX, TARGET, bridge, compactness, comparison,
+  uniformity, full-mass, or recovery structures are supplied. The receiver can
+  itself be fully formal while the promoted mathematical conclusion remains
+  conditional.
+
+B-TIER BUT A-TIERABLE WITHIN OUR SCOPE
+  A paper-level derivation, formal theorem architecture, or sharply isolated
+  obligation for which the remaining work is plausibly expressible in the
+  current Lean/project stack. This label does not mean that the proof is short,
+  compiled, or already correct.
+
+EVIDENCE TAGS
+=============
+
+CERTIFIED_EXACT_REVISION
+  Final certificate/database evidence exists for the exact recorded source.
+
+WORK_PASS_EXACT_REVISION
+  A native work pass exists, but only for the exact recorded source, package,
+  target, worker, run, and attempt.
+
+CURRENT_SOURCE
+  A theorem is present in current source. No native work pass is inferred.
+
+PREPARED_SOURCE
+  Candidate Lean source exists, but its current exact compilation/dependency
+  status is not established here.
+
+B_TIER_DERIVATION
+  The mathematical derivation or formalization plan exists without a complete
+  current Lean endpoint.
+
+No endpoint is intentionally assigned to more than one primary class. A soft
+receiver may contain unconditional lemmas internally; the listed primary class
+tracks the strength of the displayed endpoint.
+
+
+==========================================================================
+1. A-TIER UNCONDITIONAL
+==========================================================================
+
+[AU-001] NumberTheory.Frontdoor.frontdoor_native
+  Evidence: CERTIFIED_EXACT_REVISION.
+  Source record: A_TIER/FRONTDOOR.json.
+  Reason: strict source-bound A-Tier certificate, fresh import and binary
+  readback, with database admission recorded for the exact theorem.
+  Boundary: the record remains bound to its exact source commit and theorem
+  type; it does not certify unrelated endpoints.
+
+[AU-002] CInfSmall.ZeroMilestone.ZERO_DATUM_GLOBAL_REGULARITY
+  Evidence: CURRENT_SOURCE.
+  Reason: exact endpoint-independent global regularity and uniqueness for the
+  zero datum at positive viscosity.
+  Boundary: singleton datum only.
+
+[AU-003] CInfSmall.ZERO_SMALL_DATUM_CALIBRATION
+  Evidence: CURRENT_SOURCE.
+  Reason: explicit zero datum inhabits every positive-viscosity smallness
+  context without an analytic endpoint package.
+  Boundary: it does not give a nonzero small-data class.
+
+[AU-004] MethbokeAddon.WeakFouriermanB.smooth_datum_maximal_classical_front_exists
+  Evidence: CURRENT_SOURCE.
+  Reason: every smooth periodic sigma-zero datum at positive viscosity has a
+  maximal classical velocity-pressure front.
+  Boundary: the lifetime is not asserted infinite.
+
+[AU-005] MethbokeAddon.QuasiFeffermanA.LerayHopf.exists_safe_h1_restart
+  Evidence: CURRENT_SOURCE.
+  Reason: every supplied nonzero-data whole-space Leray-Hopf path has a
+  positive-time H1 restart with the calibrated product bound.
+  Boundary: restart existence alone does not give global continuation or
+  weak-strong comparison.
+
+[AU-006] AttackOnStokes.QFAEquivalence3.qfa_h1_local
+  Evidence: WORK_PASS_EXACT_REVISION at source
+  37fdf3fe60a8f55f75f226c61307581a4bdb5058.
+  Reason: every physical solenoidal H1 datum has an exact-data positive mild
+  window at positive viscosity.
+  Boundary: local duration may depend on the datum.
+
+[AU-007] AttackOnStokes.QFAEquivalence3.QFA_finite_horizon
+  Evidence: WORK_PASS_EXACT_REVISION at source
+  37fdf3fe60a8f55f75f226c61307581a4bdb5058.
+  Reason: for every prescribed positive horizon, a positive H1 ball has one
+  exact mild evolution extending more than that horizon beyond its own cutoff.
+  Boundary: the radius may shrink with the horizon.
+
+[AU-008] AttackOnStokes.QFAEquivalence3.exists_nonzero_qfa_finite_horizon
+  Evidence: WORK_PASS_EXACT_REVISION at source
+  37fdf3fe60a8f55f75f226c61307581a4bdb5058.
+  Reason: every finite horizon has a nonzero exact-data mild example extending
+  beyond its physical cutoff.
+  Boundary: the datum may depend on the horizon.
+
+[AU-009] AttackOnStokes.QFAEquivalence3.qfa_energy_heat_trace
+  Evidence: CURRENT_SOURCE.
+  Reason: projected heat regularizations of every solenoidal energy datum
+  converge strongly in full-volume L2 to the original datum.
+  Boundary: this is an initial-trace approximation, not a global nonlinear
+  solution theorem.
+
+[AU-010] AttackOnStokes.QFAEquivalence3.qfa_energy_approximation
+  Evidence: WORK_PASS_EXACT_REVISION at source
+  37fdf3fe60a8f55f75f226c61307581a4bdb5058.
+  Reason: arbitrary energy data are approximated by actual nonlinear mild
+  windows from heat-regularized H1 data.
+  Boundary: the positive duration may shrink with regularization.
+
+[AU-011] AttackOnStokes.QFAEquivalence3.qfa_from_qfb_datum
+  Evidence: WORK_PASS_EXACT_REVISION at source
+  37fdf3fe60a8f55f75f226c61307581a4bdb5058.
+  Reason: one admissible periodic datum supplies one QFB path valid for all
+  strict tail times and localized whole-space mild windows around every later
+  smooth slice and ball.
+  Boundary: the local windows need not assemble into one global R3 path.
+
+[AU-012] AttackOnStokes.QFAEquivalence3.restart_before_physical_cutoff
+  Evidence: CURRENT_SOURCE.
+  Reason: every supplied nonzero-data Leray-Hopf path has a calibrated H1
+  restart strictly before the sharp physical QFA cutoff.
+  Boundary: later tail regularity remains separate.
+
+[AU-013] PriorityIdentities.DimensionalH1Sectors.sum_norm_sector_sq
+  Evidence: CURRENT_SOURCE.
+  Reason: on R^d and T^d, all coordinate-order sectors exactly split the
+  squared physical H1 norm in every finite dimension.
+  Boundary: linear Pythagoras does not select a nonlinear regular sector.
+
+[AU-014] PriorityIdentities.EuclideanH1Sectors.sum_norm_sector_sq
+  Evidence: CURRENT_SOURCE.
+  Reason: exact physical divergence-free H1 sector decomposition on R^d using
+  the true L2 Fourier transform and fixed boundary tie handling.
+  Boundary: no nonlinear estimate follows automatically.
+
+[AU-015] PriorityIdentities.PeriodicH1Sectors.sum_norm_sector_sq
+  Evidence: CURRENT_SOURCE.
+  Reason: exact inhomogeneous H1 Pythagoras for real solenoidal periodic fields
+  in every finite dimension.
+  Boundary: no regularity conclusion follows from the partition alone.
+
+[AU-016] PriorityBase.FourierPhasePower.projectedPower
+  Evidence: CURRENT_SOURCE.
+  Reason: every unit scalar Fourier phase preserves the power seen by every
+  complex-linear polarization map.
+  Boundary: modewise power invariance is not nonlinear PDE invariance.
+
+[AU-017] PriorityBase.FourierPhasePower.periodic_projectedPower
+  Evidence: CURRENT_SOURCE.
+  Reason: arbitrary lattice phases preserve every modewise polarization power
+  on the physical torus.
+  Boundary: oddness is additionally required to preserve the real subspace.
+
+[AU-018] PriorityBase.FourierPhasePower.euclidean_projectedPower
+  Evidence: CURRENT_SOURCE.
+  Reason: temperate Fourier phase multiplication and inversion preserve every
+  frequencywise polarization power of a Euclidean Schwartz field.
+  Boundary: no NSE symmetry is asserted.
+
+[AU-019] PriorityBase.PhasePower.helical_crossSpectrum
+  Evidence: CURRENT_SOURCE.
+  Reason: a common odd real phase preserves all mixed helical polarization
+  inner products of two Schwartz velocities.
+  Boundary: spectral and modewise only.
+
+[AU-020] AttackOnStokes.XRegular.T3_ACTION_FINITE_IFF_BEFORE
+  Evidence: CURRENT_SOURCE.
+  Reason: for the native maximal periodic front, action at T is finite exactly
+  when T is strictly before the front lifetime.
+  Boundary: it detects but does not exclude finite lifetime.
+
+[AU-021] AttackOnStokes.XRegular.T3_ACTION_TOP_IFF_AT_OR_AFTER
+  Evidence: CURRENT_SOURCE.
+  Reason: native periodic action is infinite exactly at or after the maximal
+  lifetime, including equality with a finite terminal time.
+  Boundary: no universal finiteness is supplied.
+
+[AU-022] AttackOnStokes.XRegular.T3_ACTION_EVENTUALLY_EXCEEDS
+  Evidence: CURRENT_SOURCE.
+  Reason: at or after the native lifetime every finite cutoff budget is
+  eventually exceeded.
+  Boundary: scoped to the supplied maximal front.
+
+[AU-023] AttackOnStokes.XRegular.T3_X_EQ_REGULAR
+  Evidence: CURRENT_SOURCE.
+  Reason: the cofinal finite-action domain equals the ordinary periodic
+  smooth-data regularity domain at fixed positive viscosity.
+  Boundary: equality of sets does not prove that every datum belongs to them.
+
+[AU-024] AttackOnStokes.XRegular.T3_QFB_ACTION_IFF_REGULAR
+  Evidence: CURRENT_SOURCE.
+  Reason: the single calibrated QFB-window action is finite exactly for a
+  globally regular periodic smooth datum.
+  Boundary: the action is not proved finite for every datum.
+
+[AU-025] AttackOnStokes.XRegular.T3_GLOBAL_PAIR_UNIQUE
+  Evidence: CURRENT_SOURCE.
+  Reason: two global smooth velocity-pressure pairs from the same smooth datum
+  agree on all nonnegative times in the native pressure gauge.
+  Boundary: assumes both global pairs already exist.
+
+[AU-026] PrimeSeedAdmissibility.MinFacGP.MINFAC_EQ_IFF_GP_FIRST_HIT
+  Evidence: CURRENT_SOURCE.
+  Reason: q is Nat.minFac N exactly when q is the first nonzero coordinate of
+  the nontrivial-divisor diagonal, for N != 1.
+  Boundary: no factorization complexity reduction.
+
+[AU-027] PrimeSeedAdmissibility.MinFacGP.PRIME_STEP_EQ_IFF_GP_FIRST_HIT
+  Evidence: CURRENT_SOURCE.
+  Reason: the selected Mersenne successor is exactly the first active divisor
+  coordinate of its Mersenne number.
+  Boundary: the identity does not compute the coordinate.
+
+[AU-028] fromRootDepth_bijective / primeRootEquiv
+  Evidence: WORK_PASS_EXACT_REVISION at source
+  acd8b72d54c21756f0bad28aff9e46cda2dfb06f.
+  Reason: PrimeRoot x Nat is exactly equivalent to the odd primes.
+  Boundary: no density statement follows.
+
+[AU-029] prime_root_unique_decomposition
+  Evidence: WORK_PASS_EXACT_REVISION at source
+  acd8b72d54c21756f0bad28aff9e46cda2dfb06f.
+  Reason: every odd prime has one and only one selected root/depth pair.
+  Boundary: exact partition, not asymptotics.
+
+[AU-030] primeRoots_infinite / exists_primeRoot_gt
+  Evidence: WORK_PASS_EXACT_REVISION at source
+  acd8b72d54c21756f0bad28aff9e46cda2dfb06f.
+  Reason: the selected prime-root set is infinite and unbounded without a PNT
+  or sieve premise.
+  Boundary: relative density remains separate.
+
+[AU-031] StrongMeasureman.NullIdeal.conull_forall_iff
+  Evidence: CURRENT_SOURCE.
+  Reason: a countable conjunction is conull exactly when every member is
+  conull in the registered null ideal.
+  Boundary: the theorem does not prove any concrete event conull.
+
+[AU-032] StrongMeasureman.measure_iInter_eq_one_iff
+  Evidence: CURRENT_SOURCE.
+  Reason: for measurable events under a probability law, the countable
+  intersection has mass one exactly when every event has mass one.
+  Boundary: event measurability and individual mass-one estimates are inputs.
+
+[AU-033] Windows.global_iff_all_windows
+  Evidence: CURRENT_SOURCE.
+  Reason: under an explicit realization, a global witness exists exactly when
+  witnesses exist on all finite windows.
+  Boundary: the physical realization itself is not constructed by this logic.
+
+[AU-034] Windows.global_iff_cofinal_windows
+  Evidence: CURRENT_SOURCE.
+  Reason: any cofinal family of compatible finite windows suffices for the
+  global witness.
+  Boundary: compatibility and realization remain genuine hypotheses.
+
+[AU-035] Windows.missing_global_iff_missing_window
+  Evidence: CURRENT_SOURCE.
+  Reason: failure of a global witness localizes to failure on one finite
+  window.
+  Boundary: logical localization only.
+
+[AU-036] Windows.range_global_eq_iInter
+  Evidence: CURRENT_SOURCE.
+  Reason: the global trace image is exactly the intersection of all finite
+  window trace images.
+  Boundary: no full-mass estimate is supplied.
+
+[AU-037] StrongMeasureman.finiteSection_failure_identity
+  Evidence: CURRENT_SOURCE.
+  Reason: admitted-complement mass splits exactly into infinite-budget mass
+  plus finite-budget nonadmitted mass.
+  Boundary: either summand can remain positive.
+
+[AU-038] StrongMeasureman.admission_iff_finiteSection_coverage
+  Evidence: CURRENT_SOURCE.
+  Reason: almost-sure admission is equivalent to admitted finite-budget
+  sections approaching mass one under one fixed law.
+  Boundary: it does not prove the required exhaustion estimate.
+
+[AU-039] AttackOnStokes.QFAEquivalence3.periodic_cutoff_covers_qfa_iff
+  Evidence: CURRENT_SOURCE.
+  Reason: the exact clock/energy inequality characterizes when a periodic QFB
+  cutoff covers every strict whole-space QFA start.
+  Boundary: it does not construct the required periodic approximations.
+
+[AU-040] AttackOnStokes.QFAEquivalence3.tails_of_elapsed_time
+  Evidence: CURRENT_SOURCE.
+  Reason: smoothness, energy equality, and unique future for a shifted path
+  translate exactly back to the original path and original gradient.
+  Boundary: the shifted tail conclusions are inputs.
+
+
+==========================================================================
+2. A-TIER - NOT SURE IF
+==========================================================================
+
+These are withheld from the unconditional section primarily because current
+request-bound compilation, exact axiom readout, or cross-file coherence has not
+been established for the current source package.
+
+[AN-001] MinFacGP.Analytic.FULL_ANALYTIC_MINFAC_ENCODING
+  Evidence: PREPARED_SOURCE.
+  Likely status: unconditional universal theorem for N>1.
+  Uncertainty: no assigned current native work check for the combined analytic
+  package.
+
+[AN-002] MinFacGP.Analytic.kernel_eq_inner_featureVector /
+  kernelMatrix_posSemidef / DIVISOR_GP_COVARIANCE_KERNEL
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact finite Gram/covariance identities.
+  Uncertainty: current package compilation and axiom readout are unobserved.
+
+[AN-003] MinFacGP.Analytic.normalizedVariance_tendsto_one
+  Evidence: PREPARED_SOURCE.
+  Likely status: unconditional finite-spectrum concentration.
+  Uncertainty: current native result absent.
+
+[AN-004] MinFacGP.Analytic.freeEnergy_tendsto_minFac /
+  gibbsMean_tendsto_minFac / logarithmicSlope_tendsto_minFac
+  Evidence: PREPARED_SOURCE.
+  Likely status: unconditional asymptotic recovery for each fixed N>1.
+  Uncertainty: combined analytic dependency surface has not received a current
+  request-bound audit.
+
+[AN-005] FactorExtrema.DivisorComplement.DIVISOR_COMPLEMENT_SELF_DUALITY
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact universal divisor anti-equivalence.
+  Uncertainty: no current native pass for the factor-extrema package.
+
+[AN-006] FactorExtrema.COMPLEMENT_ORBIT_STRUCTURE
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact complement fixed-point/square orbit theorem.
+  Uncertainty: source package not request-bound checked.
+
+[AN-007] FactorExtrema.DIVISOR_ORBIT_ARITHMETIC
+  Includes: ODD_CARD_DIVISORS_IFF_SQUARE, DIVISOR_PRODUCT_SQUARE,
+  DIVISOR_PRODUCT_OF_NONSQUARE, DIVISOR_PRODUCT_OF_SQUARE_ROOT.
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact finite arithmetic.
+  Uncertainty: latest source was added after the earlier A_TIER arithmetic
+  index and has no current native work pass.
+
+[AN-008] FactorExtrema.ExponentBox.DIVISOR_EXPONENT_BOX_STRUCTURE
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact finite product-of-chains model for divisors.
+  Uncertainty: current compilation/dependency readout absent.
+
+[AN-009] FactorExtrema.Lattice.DIVISOR_LATTICE_COORDINATE_STRUCTURE
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact divisibility/gcd/lcm/complement coordinate theorem.
+  Uncertainty: current package not checked on an assigned worker.
+
+[AN-010] FactorExtrema.Rank.DIVISOR_RANK_PALINDROMY
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact rank-reversal and slice-cardinality symmetry.
+  Uncertainty: no current native result.
+
+[AN-011] FactorExtrema.Stripping.CANONICAL_STRIPPING_PACKAGE
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact ascending/descending prime-factor stripping identities.
+  Uncertainty: current package audit absent.
+
+[AN-012] FactorExtrema.Mellin.MELLIN_EXTREMA_DUALITY
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact finite Mellin reflection and positive kernel gauge.
+  Uncertainty: no request-bound native pass.
+
+[AN-013] FactorExtrema.Mellin.GIBBS_COMPLEMENT_DUALITY
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact probability transport and expectation reflection.
+  Uncertainty: current compilation unobserved.
+
+[AN-014] FactorExtrema.Mellin.MOMENT_ENTROPY_DUALITY
+  Includes: CENTERED_MOMENT_REFLECTION,
+  LOG_DIVISOR_VARIANCE_REFLECTION, GIBBS_ENTROPY_REFLECTION.
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact universal moment/variance/entropy reflection.
+  Uncertainty: newest current source has no request-bound native pass.
+
+[AN-015] FactorExtrema.PrimeSupport.TROPICAL_PRIME_SUPPORT_LAWS /
+  FactorExtrema.TROPICAL_COATOM_LAWS
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact multiplication-to-min/max laws.
+  Uncertainty: no current package verification.
+
+[AN-016] FactorExtrema.STRUCTURAL_FACTOR_EXTREMA /
+  FactorExtrema.UNIVERSAL_STRUCTURAL_FACTOR_THEORY
+  Evidence: PREPARED_SOURCE.
+  Likely status: universal structural capstone.
+  Uncertainty: large composite import surface and no current work pass.
+
+[AN-017] Mejor.Fourierman.fourierman_bilinear_time_kernel /
+  fourierman_projected_heat_convolution_L1 /
+  fourierman_duhamel_fourierL1
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact quantitative heat/Duhamel primitives.
+  Uncertainty: current combined Fourierman primitive target has no
+  request-bound native pass.
+
+[AN-018] Mejor.Fourierman.fourierman_euclidean_heat_fourierL1 /
+  fourierman_periodic_heat_fourierL1
+  Evidence: PREPARED_SOURCE.
+  Likely status: unconditional one-slice weighted heat estimates.
+  Uncertainty: current exact dependency audit absent.
+
+[AN-019] Mejor.Fourierman.fourierman_mild_path_existsUnique /
+  fourierman_restart_time_eq
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact local contraction theorem and reciprocal-square lifespan.
+  Uncertainty: current package compilation not observed.
+
+[AN-020] Mejor.Fourierman.fourierman_dyadic_budget_lower_of_restart_bound
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact terminal-window budget lower bound.
+  Uncertainty: no current native work pass.
+
+[AN-021] Mejor.Fourierman.fourierman_pressure_L1 /
+  fourierman_pressure_weighted /
+  fourierman_convection_pressure_split
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact pressure and conservative momentum identities.
+  Uncertainty: current composite source unverified.
+
+[AN-022] Mejor.Fourierman.fourierman_restart_hermitian /
+  fourierman_euclidean_real_restart /
+  fourierman_torus_real_restart
+  Evidence: PREPARED_SOURCE.
+  Likely status: exact complex-to-real reconstruction for the selected restart.
+  Uncertainty: no request-bound current audit.
+
+[AN-023] GGH_REGULAR_REPRESENTATION_QUOTIENT / Qrep_T equivalent D_T
+  Evidence: mixed historical support and current static register.
+  Likely status: exact representation of the already admitted domain.
+  Uncertainty: declaration-level current M1-M3 dependency readout is not
+  consolidated in this register.
+
+[AN-024] GGH fallback fidelity: pi_bar o Gamma_T = P_T and
+  pi_bar(Gamma_T(a))=a iff a is admitted
+  Evidence: mixed historical support.
+  Likely status: exact quotient/readout theorem.
+  Uncertainty: current exact source/evidence binding is not singularly audited.
+
+[AN-025] LanglandsAssembly.NativeTRCMForwardClosure.nativeCayleyIdentityPackage /
+  NATIVE_CAYLEY_MINIMAL_AX_INPUTS
+  Evidence: CURRENT_SOURCE; V16 audit request remains SUBMITTED/UNKNOWN.
+  Likely status: source-constructed structural carrier without the historical
+  selected Cayley AX endpoint.
+  Uncertainty: terminal dependency readout for the current target is unknown.
+
+[AN-026] Canonical GP/HVR and HVR/derived-BKQR ribs
+  Evidence: CURRENT_SOURCE/static atlas.
+  Likely status: definitional/exact coordinate transformations from one
+  Hausdorff moment tower.
+  Uncertainty: current full import-surface audit has not been observed.
+
+
+==========================================================================
+3. A-TIER SOFT
+==========================================================================
+
+[AS-001] MasterPackage.PublicFrontdoorV16.
+  MASTER_PACKAGE_TRUNCATION_PUBLIC_CONDITIONAL_CLOSURE_V16
+  Evidence: CURRENT_SOURCE; audit SUBMITTED/UNKNOWN.
+  Soft input: six AHVR sectors, AHVR/canonical-GP equivalences, exact sampling,
+  and controlled truncation providers.
+  Conclusion: the five-formulation MasterPackage and Challenger exits.
+
+[AS-002] MasterPackage.PublicFrontdoorV16.
+  NATIVE_CAYLEY_MASTER_PACKAGE_TRUNCATION_PUBLIC_CONDITIONAL_CLOSURE_V16
+  Evidence: CURRENT_SOURCE; audit SUBMITTED/UNKNOWN.
+  Soft input: the V16 frontier packet.
+  Conclusion: MasterPackage closure using the native Cayley carrier.
+
+[AS-003] MasterPackage.FrontierV8.
+  NATIVE_CAYLEY_MASTER_FRONTIER_V8_CLOSES_V16
+  Evidence: CURRENT_SOURCE.
+  Soft input: the explicit four-group V8 frontier.
+  Conclusion: the complete V16 receiver.
+
+[AS-004] MASTER_FORMULATION_AHVR_MINIMAL_IFF_SIX_SECTORS
+  Evidence: CURRENT_SOURCE.
+  Soft input: none beyond the definitions.
+  Softness reason: an equivalence normal form does not prove any of the six
+  sector propositions.
+
+[AS-005] Global PLSI conservation iff GRAND_RH_PLUS
+  Evidence: conditional identity source/static atlas.
+  Soft input: exact Poisson-Lelong analytic providers and family
+  identification.
+  Conclusion: global spectral conservation/Grand-RH equivalence.
+
+[AS-006] Local PLSI conservation iff unramified Ramanujan
+  Evidence: conditional identity source/static atlas.
+  Soft input: exact local Satake adapter and coverage.
+  Conclusion: local PLSI/Ramanujan equivalence.
+
+[AS-007] Prime-Laguerre bound iff WeightedL1 iff WeightedL2 iff
+  PositiveToeplitz iff circle moments iff AAUR
+  Evidence: conditional identity source/static atlas.
+  Soft input: the registered arithmetic/Fourier interfaces.
+  Conclusion: six equivalent analytic formulations.
+
+[AS-008] Completed Grand RH iff automorphic WeightedL2 iff automorphic AAUR
+  Evidence: conditional identity source/static atlas.
+  Soft input: continuation, zero correspondence, and exhaustive automorphic
+  coverage.
+  Conclusion: completed-family equivalence.
+
+[AS-009] FULL_UNIVERSAL_GRAND_DEDEKIND_EQUIVALENCE_CHAIN_OF_CAYLEY_BRIDGES
+  Evidence: CURRENT_SOURCE/static register.
+  Soft input: UniversalGrandRHCayleyBridge and DedekindGrandRHCayleyBridge.
+  Conclusion: selected six-node Universal/Grand/Dedekind chain.
+
+[AS-010] Hypothesized.HYPOTHESIZED_UNIVERSAL_RH_PLUS_FROM_DEDEKIND_ENDPOINT
+  Evidence: AX-backed selected source.
+  Soft input: selected Dedekind-RH endpoint plus structural and cross-family
+  bridge packages.
+  Conclusion: Universal-RH-plus for the selected family.
+
+[AS-011] CInfSmall.C_INF_SIGMA_ZERO_SMALL_GLOBAL_REGULARITY_OF_ENDPOINTS
+  Evidence: CURRENT_SOURCE.
+  Soft input: AnalyticEndpoints C3 C6 and strict H^(1/2) smallness.
+  Conclusion: global smooth solution, strong trace, and unrestricted
+  Leray-Hopf uniqueness.
+
+[AS-012] NSE_NOH.from_analytic_ports
+  Evidence: CURRENT_SOURCE conditional assembler.
+  Soft input: physical invariant splitting, global planar NSE, passive scalar,
+  and exact 3D reconstruction.
+  Conclusion: the frozen coordinate-invariant L2 endpoint.
+
+[AS-013] AttackOnStokes.XRegular.nseAB_iff_qfb_obstruction_transfer
+  Evidence: CURRENT_SOURCE.
+  Soft input: the two directed obstruction transfers.
+  Conclusion: smooth-data R3/T3 solvability equivalence in QFB language.
+
+[AS-014] AttackOnStokes.XRegular.nseAB_iff_transfer_before_qfb_cutoff
+  Evidence: CURRENT_SOURCE.
+  Soft input: whole-space/periodic obstruction transfer.
+  Conclusion: exact obstruction normal form with periodic lifetime at or before
+  the datum's QFB cutoff.
+
+[AS-015] AttackOnStokes.QFAEquivalence3.qfaAt_iff_nonzero_tails /
+  physicalQFA_iff_nonzero_tails
+  Evidence: CURRENT_SOURCE.
+  Softness reason: exact target normal form, but no tails are constructed.
+
+[AS-016] AttackOnStokes.QFAEquivalence3.physicalQFA_of_subcriticalH1_tails
+  Evidence: CURRENT_SOURCE.
+  Soft input: nonzero-data weak existence and all-positive-time subcritical H1
+  tails.
+  Conclusion: full physical QFA.
+
+[AS-017] AttackOnStokes.QFAEquivalence3.
+  uniqueFuture_after_cutoff_of_h1_window_comparison
+  Evidence: CURRENT_SOURCE.
+  Soft input: H1WindowWeakComparison.
+  Conclusion: complete future uniqueness after every strict cutoff start.
+
+[AS-018] AttackOnStokes.QFAEquivalence3.physicalQFA_of_periodic_recovery
+  Evidence: CURRENT_SOURCE.
+  Soft input: PeriodicRecovery at every positive viscosity.
+  Conclusion: full physical QFA.
+
+[AS-019] AttackOnStokes.QFAEquivalence3.
+  physicalQFA_of_periodic_or_native_tails
+  Evidence: CURRENT_SOURCE.
+  Soft input: pathwise coverage by matched periodic tails or calibrated native
+  restart tails.
+  Conclusion: full physical QFA.
+
+[AS-020] Mejor.Fourierman.fourierman_euclidean_finite_budget_pointwise
+  Evidence: CURRENT_SOURCE, no current composite native pass located.
+  Soft input: supplied physical front, resolvent chain, solenoidality, physical
+  matching, and finite weighted time budget.
+  Conclusion: same-velocity pointwise NSE continuation past the cap.
+
+[AS-021] Mejor.Fourierman.fourierman_periodic_finite_budget_pointwise
+  Evidence: CURRENT_SOURCE, no current composite native pass located.
+  Soft input: supplied periodic physical front, derivative/resolvent data,
+  matching, and finite weighted lattice time budget.
+  Conclusion: same-velocity periodic pointwise continuation past the cap.
+
+[AS-022] BTierLeanTreeMirror.MMSM.MMSM_of_routes
+  Evidence: CURRENT_SOURCE exact receiver.
+  Soft input: one complete NativeSpine, measurable admission, and one full-mass
+  CoverageRoute in every dimension/domain/viscosity cell.
+  Conclusion: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS.
+
+[AS-023] BTierLeanTreeMirror.MMSM.MMSM_with_exceptions
+  Evidence: CURRENT_SOURCE exact receiver.
+  Soft input: the same all-cell provider family.
+  Conclusion: MMSM plus null physical irregularity and null selected gap.
+
+[AS-024] BTierLeanTreeMirror.MMSM.
+  MMSM_iff_quantum_exclusion_and_null_gap
+  Evidence: CURRENT_SOURCE conditional equivalence.
+  Soft input: native soundness, measurability, exact action-domain
+  identification, ZeroDefect, and null selected-representation gap.
+  Conclusion: equivalence of MMSM with the two-nullity architecture.
+
+[AS-025] coverage_of_sections / coverage_of_realization
+  Evidence: CURRENT_SOURCE.
+  Soft input: finite-section mass exhaustion and either null realization gap or
+  exact realization.
+  Conclusion: full selected mass in one cell.
+
+[AS-026] coverage_of_cutoffs / coverage_of_prefixTightness
+  Evidence: CURRENT_SOURCE.
+  Soft input: cutoff-event nullity, domination, pathwise escape, and null
+  selected lift gap.
+  Conclusion: one-cell full selected mass.
+
+[AS-027] infiniteBudget_null_of_prefixTightness
+  Evidence: CURRENT_SOURCE.
+  Soft input: PrefixTightness, domination, measurability, and pathwise escape.
+  Conclusion: null infinite-budget event.
+
+[AS-028] GGH_C iff not GGH_O
+  Evidence: conditional theorem architecture.
+  Soft input: openness and small-data admission plus the exact definition of
+  accessible obstruction.
+  Conclusion: complementarity of the two terminal branches.
+  Boundary: it chooses neither branch.
+
+[AS-029] PRIME_ROOT_DENSITY_ONE_OF_SIEVE_BOUND /
+  PRIME_ROOT_DENSITY_ERROR_OF_SIEVE_BOUND
+  Evidence: WORK_PASS_EXACT_REVISION for the receiver at
+  acd8b72d54c21756f0bad28aff9e46cda2dfb06f.
+  Soft input: NonrootSieveCountingBound.
+  Conclusion: prime-root relative density one and its error estimate.
+
+[AS-030] WELLFOUNDED_FIRST_RETURN_27_IMPLIES_COLLATZ
+  Evidence: CURRENT_SOURCE receiver.
+  Soft input: bad-orbit capture into 20 mod 27 and well-founded first returns.
+  Conclusion: CollatzConjecture.
+
+[AS-031] MONKS_AND_WELLFOUNDED_FIRST_RETURN_27_IMPLIES_COLLATZ
+  Evidence: CURRENT_SOURCE receiver.
+  Soft input: unbounded-orbit capture, cycle capture, and well-founded selected
+  returns.
+  Conclusion: CollatzConjecture.
+
+[AS-032] Finite Collatz return-certificate receiver
+  Evidence: CURRENT_SOURCE architecture.
+  Soft input: finite residue/affine edge table plus proof that every actual
+  first return is represented.
+  Conclusion: CollatzConjecture.
+
+[AS-033] TPC fixed-anchor and Weil shifted-margin receivers
+  Evidence: conditional source/static register.
+  Soft input: cofinal spectral-pair or shifted-margin admission packages.
+  Conclusion: the registered TPC/Grand-RH consequence chain.
+
+[AS-034] Goldbach parity-energy receiver
+  Evidence: conditional source/static register.
+  Soft input: exact parity-energy equality, positive parity gap, and finite base
+  coverage where required.
+  Conclusion: the registered Strong Goldbach closure.
+
+[AS-035] AttackOnYM mass-gap-obstruction transfer
+  Evidence: CURRENT_SOURCE receiver with package-local AX dependency.
+  Soft input: AX_NSE_B_T3_OBSTRUCTION, selected Fourierman divergence, physical
+  Yang-Mills Markov/GP identification, and escape/cofinal defect estimates.
+  Conclusion: gap obstruction for the supplied realization only.
+
+[AS-036] Full action iff bounded low-name core
+  Evidence: conditional computation atlas.
+  Soft input: effective coding and exact low-basis realization.
+  Conclusion: universal action finiteness from the bounded coded core.
+
+[AS-037] Full action iff FRONTKNOB totality
+  Evidence: conditional computation atlas.
+  Soft input: native recursive certificate semantics.
+  Conclusion: universal finite action from total finite-budget search.
+  Boundary: a Lean Bool function alone is not an effective algorithm.
+
+[AS-038] Physical regularity iff finite-depth transfer extinction
+  Evidence: conditional receiver/equivalence atlas.
+  Soft input: continuation, sector recovery, calibration, and PDE readout.
+  Conclusion: universal physical regularity.
+
+[AS-039] Weak_Fourierman_B same-trajectory continuation
+  Evidence: conditional continuation theorem.
+  Soft input: finite Fourierman budget for the same supplied trajectory.
+  Conclusion: continuation of that trajectory past the candidate endpoint.
+
+
+==========================================================================
+4. B-TIER BUT A-TIERABLE WITHIN OUR SCOPE
+==========================================================================
+
+[BA-001] Construct the full CInfSmall.AnalyticEndpoints package
+  Evidence: B_TIER_DERIVATION.
+  Target endpoint: remove the external endpoint record from the nonzero
+  H^(1/2)-small global regularity theorem.
+  Remaining scope: periodic Sobolev constants, local physical realization,
+  critical pairing, continuation, smooth trace, and weak-strong uniqueness.
+
+[BA-002] NSE_DECOMP_SMOOTH_SMALL
+  Evidence: B_TIER_DERIVATION.
+  Target endpoint: formalize the corrected independent 2D3C base plus
+  anisotropically small remainder theorem with the exponential criterion.
+  Remaining scope: exact anisotropic estimates, base/remainder realization,
+  Serrin control, continuation, and unrestricted uniqueness.
+
+[BA-003] NSE_NOH physical-port closure
+  Evidence: B_TIER_DERIVATION plus conditional Lean receiver.
+  Target endpoint: rough coordinate-invariant L2 data give a global smooth
+  positive-time 3D solution.
+  Remaining scope: physical invariant split, planar rough-data NSE, passive
+  scalar, and exact 3D reconstruction.
+
+[BA-004] NSE_FOURIER_RANK_LE_TWO_GLOBAL_REGULARITY
+  Evidence: B_TIER architecture.
+  Target endpoint: lattice Fourier rank at most two reduces to a globally
+  regular lower-dimensional/2D3C dynamics.
+  Remaining scope: exact lattice-span reduction, pressure compatibility, and
+  reconstruction in the physical solution class.
+
+[BA-005] H1WindowWeakComparison
+  Evidence: B_TIER_DERIVATION with most finite-test and relative-energy
+  infrastructure already present.
+  Target endpoint: every Leray-Hopf competitor agrees with the native H1 mild
+  solution throughout its finite window.
+  Remaining scope: pass the finite-test relative-energy identity to the actual
+  time-dependent mild solution.
+
+[BA-006] SubcriticalH1Tails for every positive elapsed time
+  Evidence: B_TIER closure route.
+  Target endpoint: calibrated small-product H1 restarts have smoothness,
+  original-gradient energy equality, and unique future at every positive time.
+  Remaining scope: continuation and comparison after the local window.
+
+[BA-007] QNSED weak-limit identification
+  Evidence: B_TIER recovery architecture.
+  Target endpoint: identify the common periodic-box weak limits with the
+  prescribed whole-space Leray-Hopf trajectory.
+  Remaining scope: initial trace, time consistency, uniqueness class, and box
+  exhaustion.
+
+[BA-008] QNSED nonlinear differential-term recovery
+  Evidence: B_TIER recovery architecture.
+  Target endpoint: pass acceleration, convection, pressure, and Laplacian from
+  periodic classical tails to the whole-space limit.
+  Remaining scope: compactness strong enough for the quadratic term and exact
+  normalization.
+
+[BA-009] QNSED original-gradient energy/dissipation recovery
+  Evidence: B_TIER recovery architecture.
+  Target endpoint: recover the energy drop and accumulated dissipation of the
+  original weak gradient, not merely lower semicontinuity.
+  Remaining scope: equality-level convergence.
+
+[BA-010] QNSED paired-future probe recovery
+  Evidence: B_TIER recovery architecture.
+  Target endpoint: compare every rival future from the exact restart trace by a
+  common periodic probe sequence.
+  Remaining scope: construction of matched pairs and convergence of both
+  futures under the same probes.
+
+[BA-011] Fourierman physical same-velocity matching from finite budget
+  Evidence: B_TIER endpoint architecture.
+  Target endpoint: construct the compact-subwindow matching hypotheses from a
+  supplied physical front and its Fourier/resolvent data.
+  Remaining scope: exact representative, overlap uniqueness, and uniform
+  subwindow compatibility.
+
+[BA-012] GGH finite-packet coercivity and graph inversion
+  Evidence: B_TIER GGH Candidate 1.
+  Target endpoint: a native finite Gram/coercivity estimate that yields the
+  required response inverse and exact graph hit.
+  Remaining scope: uniform lower bound, packet exhaustion, and compatibility
+  with the nonlinear Stokes graph.
+
+[BA-013] GGH smooth tangent and admitted-manifold density package
+  Evidence: B_TIER M6 architecture.
+  Target endpoint: formalize ambient reference density, closed tangent-fibre
+  density, and relative smooth density as three separate theorems.
+  Remaining scope: topology and chart compatibility without promoting relative
+  density to ambient universal regularity.
+
+[BA-014] GGH_FINITE_SECTION_NULL_FRONTIER
+  Evidence: B_TIER derivation.
+  Target endpoint: every positive-dimensional finite-dimensional section meets
+  the accessible radial frontier in a Borel null set.
+  Remaining scope: measurable endpoint graphs and finite-dimensional polar or
+  affine Fubini formalization.
+
+[BA-015] GGH_LOGARITHMIC_BOUNDARY_ACTION
+  Evidence: B_TIER derivation.
+  Target endpoint: logarithmic lower bound on critical action near an actual
+  missing datum.
+  Remaining scope: formal response lower bound, exponential upper bound, and
+  compactified action arithmetic.
+
+[BA-016] GGH action compactification and flat admission gauge
+  Evidence: B_TIER derivation.
+  Target endpoints: admitted domain equals finite extended action; construct a
+  globally smooth flat gauge positive exactly on admission.
+  Remaining scope: compactified-order continuity and smooth flat-function
+  composition.
+
+[BA-017] GGH Ehrenfest/Osgood endpoint necessity theorem
+  Evidence: B_TIER derivation with exact operator identity support.
+  Target endpoint: an actual accessible finite endpoint forces graph escape,
+  q_W degeneration, and divergent oriented normalized flux.
+  Remaining scope: formal ray differentiation, positivity, and Osgood
+  renormalization.
+
+[BA-018] POINTWISE_ISOMORPHISM finite-budget section
+  Evidence: B_TIER design.
+  Target endpoint: exact trace-preserving two-sided GGH section isomorphism on
+  each registered finite Fourier budget.
+  Remaining scope: exact quotient/readout maps, continuity, and compatibility
+  as the budget grows.
+
+[BA-019] BKQR/Herglotz marked-coordinate sampling
+  Evidence: B_TIER V16 representation frontier.
+  Target endpoint: exact equations identifying the intended Herglotz profile at
+  all marked coordinates with the BKQR tower.
+  Remaining scope: normalization and continuity of real-part evaluation.
+
+[BA-020] BKQR finite truncation reconstruction and uniform profile passage
+  Evidence: B_TIER V16 representation frontier.
+  Target endpoint: every finite Herglotz truncation has BKQR coordinates, the
+  profile error is uniform in the cutoff variable, and target truncations
+  converge.
+  Remaining scope: explicit truncation formulas and one three-error limit.
+
+[BA-021] AHVR-to-canonical-GP sector adapters
+  Evidence: B_TIER architecture only for the representation seam.
+  Target endpoint: exact sectorwise equivalence between AHVR and the canonical
+  GP moment tower.
+  Remaining scope: object identification and normalization.
+  Boundary: this does not register the truth of the six conjecture-strength
+  AHVR sector propositions as A-Tierable.
+
+[BA-022] Poisson-Lelong exact analytic provider package
+  Evidence: B_TIER analytic architecture.
+  Target endpoint: discharge the analytic provider fields behind global/local
+  PLSI equivalences without assuming the RH/Ramanujan conclusions.
+  Remaining scope: zero counting, boundary terms, and family normalization.
+
+[BA-023] Local Satake and HVR-Satake transport adapters
+  Evidence: B_TIER analytic architecture.
+  Target endpoint: exact local object identification and cofinal transport
+  needed by the local PLSI/Ramanujan equivalence.
+  Remaining scope: normalization, ramified-place exclusions, and coverage.
+
+[BA-024] NonrootSieveCountingBound
+  Evidence: B_TIER paper derivation and theoremic finite sieve reduction.
+  Target endpoint: formalize the uniform two-prime sieve and reciprocal-totient
+  estimate giving N(X) <= C X log log X/(log X)^2.
+  Remaining scope: analytic number-theory estimates, not the root partition.
+
+[BA-025] Factor-extrema explicit uniform log-divisor variance
+  Evidence: B_TIER extension target.
+  Target endpoint: quantitative closed formula/bound beyond the exact finite
+  average already in source.
+  Remaining scope: finite-product algebra and explicit constants.
+
+[BA-026] Factor-extrema higher Gibbs moment and entropy parity package
+  Evidence: B_TIER extension target, partially promoted by
+  MOMENT_ENTROPY_DUALITY.
+  Target endpoint: complete higher derivative/cumulant identities and all
+  parity consequences in the desired bundled form.
+  Remaining scope: derivative calculus and package integration.
+
+[BA-027] Factor-extrema rank-two equality characterization
+  Evidence: B_TIER extension target.
+  Target endpoint: exact characterization of equality cases in the rank-two or
+  two-prime-support regime.
+  Remaining scope: exponent-box combinatorics.
+
+[BA-028] Fully recursive divisor-valued stripping-chain objects
+  Evidence: B_TIER extension target.
+  Target endpoint: recursive chains carrying every intermediate divisor and
+  proof of exact least/greatest prime stripping.
+  Remaining scope: termination and multiset/product invariants.
+
+[BA-029] Successive tropical recovery of the ordered divisor spectrum
+  Evidence: B_TIER extension target.
+  Target endpoint: recover ordered prime-support endpoints iteratively from the
+  tropical stripping laws.
+  Remaining scope: recursion and multiplicity bookkeeping.
+
+[BA-030] Prime-support Mellin reflection rigidity
+  Evidence: B_TIER extension target.
+  Target endpoint: characterize when the finite Mellin reflection data force a
+  prescribed prime-support geometry.
+  Remaining scope: finite exponential-polynomial uniqueness.
+
+[BA-031] Collatz finite residue/affine coverage proof
+  Evidence: B_TIER constructive route.
+  Target endpoint: prove that every actual selected first return is represented
+  by a finite checked edge table.
+  Remaining scope: exhaustive modular lifting and positivity guards.
+  Boundary: bad-orbit capture into the selected section remains a separate
+  target-strength statement.
+
+[BA-032] Goldbach finite parity-energy equality
+  Evidence: B_TIER finite identity route where still represented by an AX or
+  external stub.
+  Target endpoint: replace the finite equality stub by direct counting/algebra.
+  Remaining scope: exact normalization and finite convolution bookkeeping.
+  Boundary: positivity of the parity gap remains conjecture-strength.
+
+[BA-033] NOETHER_CLOSURE
+  Evidence: B_TIER named closure candidate.
+  Target endpoint: formalize the conserved/symmetry closure in the registered
+  PDE/operator setting.
+  Remaining scope: exact observable, differentiability, and boundary terms.
+
+[BA-034] AX_NSE_B_OMEGA_SPACETIME_EQUIVALENCE
+  Evidence: B_TIER named equivalence architecture.
+  Target endpoint: replace the selected AX interface by an explicit
+  spacetime/Fourier identification theorem.
+  Remaining scope: normalization and two directed implications.
+
+[BA-035] DENSITY_NULL_SINGULARITIES
+  Evidence: B_TIER named measure/density candidate.
+  Target endpoint: formalize the precise law, measurable singular event, and
+  nullity mechanism.
+  Remaining scope: fixed-law estimate; no promotion from finite-dimensional
+  frontier nullity is allowed.
+
+[BA-036] JOINT_CUTOFF_REPRESENTATIVE_FULL
+  Evidence: B_TIER named representative candidate.
+  Target endpoint: one joint cutoff family represents the required physical
+  trajectory and all limiting readouts.
+  Remaining scope: compatibility, nonlinear convergence, and exact trace.
+
+[BA-037] geometric_fefferman_closure_candidate
+  Evidence: B_TIER named closure candidate.
+  Target endpoint: formalize the geometric Fefferman criterion and its exact
+  continuation implication.
+  Remaining scope: geometric observable, coercive estimate, and physical
+  readout.
+
+
+==========================================================================
+5. EXPLICIT NON-PROMOTION LIST
+==========================================================================
+
+The following are not registered here as unconditional, not-sure-if
+unconditional, soft conclusions already inhabited, or B-Tier proofs ready for
+routine formalization. They remain target-strength research propositions unless
+an exact separate proof is supplied:
+
+  - the six concrete MasterPackage AHVR sector propositions themselves;
+  - Universal RH, Grand RH, Dedekind RH, Hardy-Littlewood, Twin Primes, and
+    Strong Goldbach as inhabited conclusions;
+  - GGH_C universal exact admission;
+  - GGH_O existence of an actual accessible obstruction;
+  - T3_PREFIX_TIGHTNESS and the full fixed-law T3/R3 Strong Measureman claims;
+  - MMSM_ALL_DIMENSIONS_BOTH_DOMAINS without the complete per-cell providers;
+  - full all-data physical QFA without comparison/recovery providers;
+  - universal finiteness of every Fourierman terminal budget;
+  - Collatz bad-orbit capture into 20 mod 27;
+  - uniform odd-zeta all-budget admission;
+  - the physical continuum Yang-Mills identification and mass-gap conclusion;
+  - a claimed primality result for Q_41 without its completed computation and
+    exact certificate.
+
+
+==========================================================================
+6. EVIDENCE BOUNDARY
+==========================================================================
+
+This register was produced by static repository inspection only.
+
+No assistant-local Lean, Lake, or kernel command was run.
+No hashing was performed.
+No worker was assigned.
+No compile request was created.
+No existing request was polled or restarted.
+No native result was promoted to final certification, database admission, or
+publication.
+
+The current MasterPackage V16 request remains recorded as SUBMITTED/UNKNOWN;
+this file does not change that state.
