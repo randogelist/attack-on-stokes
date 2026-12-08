@@ -56,3 +56,15 @@ Endpoint: main-endpoints/Endpoint_uncompiled.lean
 Declaration: kx05_of_nodes
 Residual inputs: none beyond upstream node outputs
 See ../CONDITIONAL_SPINE.md. No closure signal or verification implied.
+
+--- Upstream assembly candidate (additive) ---
+Module: UpstreamTarget.lean
+Declaration: NumberTheory.FrontdoorSpecialisation2.Kings.KX05_upstream_candidate
+Proposition: KX05Endpoint K
+Supplies: kx01_native, kx02_native, kx03_native, kx04_native, kx05_endpoint_of_fibers.
+No explicit external mathematical proof argument; imported source candidates
+remain subject to native verification and axiom/evidence gates.
+Status: PREPARED_UNCOMPILED.
+Target: +FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.UpstreamTarget:leanArts
+This target does not import the optional canonical exceptional-set companion,
+does not alter the previous Target_Theorem.lean, and has no new compile request.
