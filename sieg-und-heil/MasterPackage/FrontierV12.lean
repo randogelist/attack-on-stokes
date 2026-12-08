@@ -24,14 +24,15 @@ open NativeCayleyMinimalAX
 
 The BKQR/Herglotz profile is now required to be the literal sum of two summable
 coordinate series.  The only remainder assumption is the scaled reciprocal
-bound for the actual series tails.
+bound for the actual series tails.  The series packet is actual data, so this
+frontier lives in `Type`.
 -/
 
 structure MASTER_FRONTIER_V12
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
     (D : GenuineHerglotzData)
-    (AX : MinimalAXInputs) : Prop where
+    (AX : MinimalAXInputs) where
   SECTORS :
     SixSectorObligationsMinimal U AX
   WX_AHVR_IFF_GP :
@@ -65,7 +66,7 @@ theorem MASTER_FRONTIER_V12_CLOSES_V20
 abbrev NATIVE_CAYLEY_MASTER_FRONTIER_V12
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
-    (D : GenuineHerglotzData) : Prop :=
+    (D : GenuineHerglotzData) :=
   MASTER_FRONTIER_V12
     U M D NATIVE_CAYLEY_MINIMAL_AX_INPUTS
 
