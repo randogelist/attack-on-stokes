@@ -1,0 +1,53 @@
+import MasterPackage.FrontierV11
+
+set_option autoImplicit false
+
+/-!
+# Current MASTER_PACKAGE top-down audit V19
+
+This audit follows the current source path:
+
+* native Cayley structural carrier;
+* canonical GP/HVR moment carrier;
+* theoremic HVR/derived-BKQR rib;
+* genuine Herglotz semantics;
+* exact marked-coordinate sampling;
+* explicit plus/minus BKQR coefficient truncations;
+* scaled reciprocal profile and target remainders;
+* six-sector and AHVR/canonical-GP frontiers.
+-/
+
+#check MasterPackage.ScaledReciprocalTailBKQRHerglotzRib.HerglotzScaledReciprocalTailData.toTailMajorantData
+#check MasterPackage.ScaledReciprocalTailBKQRHerglotzRib.BKQR_AT_TO_HERGLOTZ_AT_OF_SCALED_RECIPROCAL_TAIL
+
+#check MasterPackage.CoefficientExpansionBKQRHerglotzRib.BKQRHerglotzCoefficientExpansion.finiteRepresentation
+#check MasterPackage.CoefficientExpansionBKQRHerglotzRib.BKQRHerglotzCoefficientExpansion.toScaledReciprocalTailRepresentation
+#check MasterPackage.CoefficientExpansionBKQRHerglotzRib.BKQR_AT_TO_HERGLOTZ_AT_OF_COEFFICIENT_EXPANSION
+#check MasterPackage.CoefficientExpansionBKQRHerglotzRib.BKQR_AT_IFF_HERGLOTZ_AT_OF_SAMPLING_AND_COEFFICIENT_EXPANSION
+
+#check MasterPackage.GenuineHerglotz.genuineHerglotzAt_iff
+#check MasterPackage.GenuineHerglotz.target_is_analytic
+#check MasterPackage.GenuineHerglotz.target_im_nonnegative
+
+#check MasterPackage.CanonicalGPHVRRib.CANONICAL_GP_TRACE_MOMENT_IFF_HVR_MOMENT
+#check MasterPackage.MomentBKQRRib.HVR_MOMENT_IFF_DERIVED_BKQR
+
+#check MasterPackage.PublicFrontdoorV19.MASTER_PACKAGE_GENUINE_HERGLOTZ_COEFFICIENT_EXPANSION_PUBLIC_CONDITIONAL_CLOSURE_V19
+#check MasterPackage.PublicFrontdoorV19.NATIVE_CAYLEY_MASTER_PACKAGE_GENUINE_HERGLOTZ_COEFFICIENT_EXPANSION_PUBLIC_CONDITIONAL_CLOSURE_V19
+
+#check MasterPackage.FrontierV11.MASTER_FRONTIER_V11_CLOSES_V19
+#check MasterPackage.FrontierV11.NATIVE_CAYLEY_MASTER_FRONTIER_V11_CLOSES_V19
+
+#print axioms MasterPackage.ScaledReciprocalTailBKQRHerglotzRib.HerglotzScaledReciprocalTailData.toTailMajorantData
+#print axioms MasterPackage.CoefficientExpansionBKQRHerglotzRib.BKQRHerglotzCoefficientExpansion.finiteRepresentation
+#print axioms MasterPackage.CoefficientExpansionBKQRHerglotzRib.BKQR_AT_TO_HERGLOTZ_AT_OF_COEFFICIENT_EXPANSION
+#print axioms MasterPackage.CoefficientExpansionBKQRHerglotzRib.BKQR_AT_IFF_HERGLOTZ_AT_OF_SAMPLING_AND_COEFFICIENT_EXPANSION
+
+#print axioms MasterPackage.CanonicalGPHVRRib.CANONICAL_GP_TRACE_MOMENT_IFF_HVR_MOMENT
+#print axioms MasterPackage.MomentBKQRRib.HVR_MOMENT_IFF_DERIVED_BKQR
+
+#print axioms MasterPackage.PublicFrontdoorV19.MASTER_PACKAGE_GENUINE_HERGLOTZ_COEFFICIENT_EXPANSION_PUBLIC_CONDITIONAL_CLOSURE_V19
+#print axioms MasterPackage.PublicFrontdoorV19.NATIVE_CAYLEY_MASTER_PACKAGE_GENUINE_HERGLOTZ_COEFFICIENT_EXPANSION_PUBLIC_CONDITIONAL_CLOSURE_V19
+
+#print axioms MasterPackage.FrontierV11.MASTER_FRONTIER_V11_CLOSES_V19
+#print axioms MasterPackage.FrontierV11.NATIVE_CAYLEY_MASTER_FRONTIER_V11_CLOSES_V19
