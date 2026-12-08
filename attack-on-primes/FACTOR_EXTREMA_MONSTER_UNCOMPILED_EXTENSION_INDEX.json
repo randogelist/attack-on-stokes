@@ -1,9 +1,9 @@
 {
-  "schema": "factor-extrema-monster-uncompiled-extension-index-v9",
+  "schema": "factor-extrema-monster-uncompiled-extension-index-v10",
   "classification": "PREPARED_UNCOMPILED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "source_commit": "a74b5e49142bbdcc4e09bfe8fcf410e8593d69e7",
+  "source_commit": "f03c0fd7e5f197a1616dbd269b2e378259393768",
   "active_verified_candidate_unchanged": {
     "source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
     "request_id": "monster-a-tier-propdata-eef10a42-e01-r1",
@@ -70,6 +70,14 @@
     },
     {
       "stage": 8,
+      "source": "FactorExtremaMonsterPrimePowerCount_uncompiled.lean",
+      "work_check": "FactorExtremaMonsterPrimePowerCountWorkCheck_uncompiled.lean",
+      "role": "unconditional singleton orbit, complete path uniqueness, and cardinality one in the prime-power sector",
+      "root": "FactorExtrema.Monster.MONSTER_THEOREM_EXTREMAL_COUNT_TERMINAL_ROOT",
+      "status": "PREPARED_UNCOMPILED"
+    },
+    {
+      "stage": 9,
       "source": "FactorExtremaMonsterMultinomial_uncompiled.lean",
       "work_check": "FactorExtremaMonsterMultinomialWorkCheck_uncompiled.lean",
       "role": "proved factorization multinomial formula plus one explicitly isolated general enumeration bridge",
@@ -87,8 +95,20 @@
     "the orbit has a deduplicated finite enumeration",
     "the number of paths is positive and at most factorial(Omega(n))",
     "for squarefree n the exact number of paths is factorial(Omega(n))",
+    "for prime-power n the orbit is a singleton and every complete path object is unique",
     "the factorization multinomial equals factorial(Omega(n)) divided by the product of multiplicity factorials"
   ],
+  "extremal_count_sectors": {
+    "squarefree": {
+      "count": "factorial(Omega(n))",
+      "reason": "the canonical prime-factor list is noduplicated"
+    },
+    "prime_power": {
+      "count": 1,
+      "reason": "the canonical prime-factor list is a constant replicate",
+      "object_uniqueness": true
+    }
+  },
   "isolated_open_bridge": {
     "name": "FactorExtrema.Monster.MultinomialEnumerationBridge",
     "statement": "for every n, the deduplicated List.permutations cardinal equals the factorization multinomial",
@@ -112,9 +132,10 @@
       "+FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterSquarefreeCountWorkCheck_uncompiled:leanArts",
+      "+FactorExtremaMonsterPrimePowerCountWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterMultinomialWorkCheck_uncompiled:leanArts"
     ],
-    "strongest_unconditional_target": "+FactorExtremaMonsterSquarefreeCountWorkCheck_uncompiled:leanArts",
+    "strongest_unconditional_target": "+FactorExtremaMonsterPrimePowerCountWorkCheck_uncompiled:leanArts",
     "conditional_boundary_target": "+FactorExtremaMonsterMultinomialWorkCheck_uncompiled:leanArts"
   },
   "execution": {
