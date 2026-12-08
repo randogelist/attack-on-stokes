@@ -1,14 +1,14 @@
 {
-  "schema": "monster-theorem-final-certification-candidate-v3",
-  "classification": "ISOLATED_PUBLIC_ROOT_FINAL_CERTIFICATION_CANDIDATE_NOT_CERTIFIED",
+  "schema": "monster-theorem-final-certification-candidate-v4",
+  "classification": "THREE_STAGE_PUBLIC_ROOT_FINAL_CERTIFICATION_CANDIDATE_NOT_CERTIFIED",
   "branch": "main",
   "primary_target": {
     "declaration": "MonsterTheorem.MONSTER_THEOREM",
     "type": "{p r : Nat} -> [Fact (mersenne p).Prime] -> 3 <= p -> 2 <= r -> r <= p -> (F : Polynomial (ZMod (mersenne p))) -> 0 < F.natDegree -> full_fibre_map F p r -> 2^(p-r) <= F.natDegree",
     "repository": "randogelist/attack-on-stokes",
-    "source_commit": "ff8d259fe8b2bda1b374879cb27bf81635b975bb",
+    "source_commit": "6627cd641822ba907e3d966da47003647f5da17d",
     "source_file": "attack-on-primes/MonsterTheorem/Core.lean",
-    "source_blob": "116da59b602fbf220aea613bcdc3db4747ea1942",
+    "source_blob": "342c507304e74f322aa96368d28310cc0a9c6f6d",
     "work_check_file": "attack-on-primes/MonsterTheorem/PublicRootWorkCheck.lean",
     "work_check_blob": "475634702bd8729d7c8429c4914fd44d84792f2d",
     "package": "attack-on-primes",
@@ -17,18 +17,30 @@
   "preferred_native_request": {
     "scheduler_repository": "randogelist/test",
     "scheduler_branch": "main",
-    "request_id": "monster-theorem-core-root-ff8d259f-e01-r1",
-    "request_path": "requests/monster-theorem-core-root-ff8d259f-e01-r1.json",
-    "request_publication_commit": "52e10f994f5372d280f42e20ef1103642b88e961",
+    "request_id": "monster-theorem-root-6627cd64-e01-r1",
+    "request_path": "requests/monster-theorem-root-6627cd64-e01-r1.json",
+    "request_publication_commit": "acf7a0c54b01d991ae8219460eaa736ff795e099",
     "assigned_worker": "leaner-e-01",
     "slot": "01",
     "expected_runner_name": "Leaner",
     "expected_source_repository": "randogelist/attack-on-stokes",
-    "expected_source_commit": "ff8d259fe8b2bda1b374879cb27bf81635b975bb",
+    "expected_source_commit": "6627cd641822ba907e3d966da47003647f5da17d",
     "expected_package": "attack-on-primes",
     "expected_target": "+MonsterTheorem.PublicRootWorkCheck:leanArts",
     "exact_binding_readback": true
   },
+  "diagnostic_requests": [
+    {
+      "request_id": "monster-theorem-algebra-6627cd64-e01-r1",
+      "target": "+MonsterTheorem.Core.AlgebraWorkCheck:leanArts",
+      "required_for_public_root_certification": false
+    },
+    {
+      "request_id": "monster-theorem-torus-6627cd64-e01-r1",
+      "target": "+MonsterTheorem.Core.TorusWorkCheck:leanArts",
+      "required_for_public_root_certification": false
+    }
+  ],
   "identity_contract": {
     "primary_declaration": "MonsterTheorem.MONSTER_THEOREM",
     "distinct_factor_extrema_declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
@@ -64,14 +76,16 @@
     ],
     "arbitrary_application_forced": true,
     "axiom_readout_is_transitive_over_complete_proof_term": true,
-    "component_level_readouts_required_for_native_public_root_pass": false
+    "diagnostic_layer_readouts_required_for_public_root_pass": false
   },
   "dependency_review": {
     "core_split_audit": "attack-on-primes/MONSTER_THEOREM_CORE_SPLIT_AUDIT.md",
     "finite_field_audit": "attack-on-primes/MONSTER_THEOREM_ORIGINAL_MINIMAL_AUDIT.md",
     "project_import_chain": [
       "MonsterTheorem.PublicRootWorkCheck",
-      "MonsterTheorem.Core"
+      "MonsterTheorem.Core",
+      "MonsterTheorem.Core.Torus",
+      "MonsterTheorem.Core.Algebra"
     ],
     "excluded_project_layers": [
       "MonsterTheorem expression-circuit consequence module",
@@ -109,19 +123,28 @@
     "authoritative_ledger": "attack-on-primes/MONSTER_THEOREM_A_TIER_EVIDENCE.json",
     "identity_boundary": "attack-on-primes/MONSTER_THEOREM_IDENTITY_BOUNDARY.md",
     "core_split_audit": "attack-on-primes/MONSTER_THEOREM_CORE_SPLIT_AUDIT.md",
-    "minimal_finite_field_audit": "attack-on-primes/MONSTER_THEOREM_ORIGINAL_MINIMAL_AUDIT.md",
-    "historical_pre_split_ledger": "attack-on-primes/MONSTER_THEOREM_ORIGINAL_PUBLIC_ROOT_EVIDENCE.json"
+    "minimal_finite_field_audit": "attack-on-primes/MONSTER_THEOREM_ORIGINAL_MINIMAL_AUDIT.md"
+  },
+  "native_reader": {
+    "repository": "randogelist/test",
+    "path": "monster-evidence/ReadMonsterTheoremThreeStageNative.ps1",
+    "revision": "20599acec660ad00e80e2adc301af4eeeff8128f",
+    "blob": "34f30b5b496aaa94548b58713eb41d6d804f929c",
+    "manifest": "monster-evidence/monster-theorem-three-stage-manifest.json",
+    "manifest_publication_commit": "a5a962f0c3b920c3a1b8cf3dd6c50e1b5df03212",
+    "runs_lean_or_lake": false,
+    "polls_github_or_ci": false,
+    "starts_or_restarts_work": false
   },
   "historical_and_supplementary_requests": [
     {
-      "request_id": "monster-theorem-public-root-6b0a46ec-e01-r1",
-      "source_commit": "6b0a46eca1b6f3baf2270be273f8f852c15ffa80",
-      "role": "pre-split minimal public-root request",
+      "request_id": "monster-theorem-core-root-ff8d259f-e01-r1",
+      "role": "pre-three-stage isolated public root",
       "required_for_current_public_root_certification": false
     },
     {
-      "request_id": "monster-theorem-workcheck-59847a1e-e01-r1",
-      "role": "verbose component-level diagnostic",
+      "request_id": "monster-theorem-public-root-6b0a46ec-e01-r1",
+      "role": "pre-core-split public root",
       "required_for_current_public_root_certification": false
     },
     {
@@ -135,17 +158,6 @@
       "required_for_current_public_root_certification": false
     }
   ],
-  "native_reader": {
-    "repository": "randogelist/test",
-    "path": "monster-evidence/ReadMonsterTheoremCoreRootNative.ps1",
-    "revision": "f1fd7c500f6c13a0b5def113d3b2478ba058dc42",
-    "blob": "697fda4a021befc751f094f41804584f51d16b0d",
-    "manifest": "monster-evidence/monster-theorem-core-root-manifest.json",
-    "manifest_publication_commit": "49680f2b075a02ceeac4ec497b372579257adbcb",
-    "runs_lean_or_lake": false,
-    "polls_github_or_ci": false,
-    "starts_or_restarts_work": false
-  },
   "axiom_policy": {
     "exact_observed_readout": null,
     "review_required": true,
@@ -185,12 +197,14 @@
       "no sorryAx",
       "no project research axiom",
       "no target-equivalent premise",
-      "isolated dependency audit accepted",
+      "three-stage dependency audit accepted",
       "exact passing revision frozen",
       "separate final-certification authority record present"
     ],
     "not_required_for_primary_public_root": [
-      "pre-split public-root work pass",
+      "algebra diagnostic work pass",
+      "torus diagnostic work pass",
+      "pre-three-stage public-root work pass",
       "FactorExtrema.Monster.MONSTER_THEOREM work pass",
       "circuit sharpness work pass",
       "straight-line optimality work pass",
