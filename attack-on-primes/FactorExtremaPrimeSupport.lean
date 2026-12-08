@@ -42,7 +42,7 @@ theorem supportMin_union {S T : Finset ℕ}
     supportMin (S ∪ T) = min (supportMin S) (supportMin T) := by
   classical
   have hU : (S ∪ T).Nonempty := hS.mono Finset.subset_union_left
-  simpa only [supportMin, dif_pos hU, dif_pos hS, dif_pos hT, inf_eq_min] using
+  simpa only [supportMin, dif_pos hU, dif_pos hS, dif_pos hT] using
     (Finset.min'_union hS hT)
 
 /-- Greatest support endpoint converts union into maximum. -/
@@ -51,7 +51,7 @@ theorem supportMax_union {S T : Finset ℕ}
     supportMax (S ∪ T) = max (supportMax S) (supportMax T) := by
   classical
   have hU : (S ∪ T).Nonempty := hS.mono Finset.subset_union_left
-  simpa only [supportMax, dif_pos hU, dif_pos hS, dif_pos hT, sup_eq_max] using
+  simpa only [supportMax, dif_pos hU, dif_pos hS, dif_pos hT] using
     (Finset.max'_union hS hT)
 
 /-- The least prime-support endpoint is `Nat.minFac`. -/
