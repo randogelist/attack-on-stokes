@@ -443,3 +443,41 @@ The conditional conclusion is a lower bound for the number of irrational
 odd-zeta values, not irrationality of every individual odd zeta value.
 All source modules are opt-in and marked _uncompiled. No default target,
 toolchain pin, dependency pin, project goal, or evidence status is changed.
+
+
+14. PEARSON FINITE KERNEL CLOSED BY RANK-NULLITY
+
+Updated source:
+  PearsonPublishedFunctional_uncompiled.lean
+  OddZetaResearchInputs_uncompiled.lean
+
+The previous PEARSON_FINITE_KERNEL_BRIDGE research interface has been removed.
+The source now defines the finite rational power matrix
+  A(k,b) = b^(2*k+3),
+with rows indexed by D.irrationalIndices and columns by D.PsiB.
+
+Under
+  D.irrationalIndices.card < D.PsiB.card,
+the induced map
+  (D.PsiB -> ℚ) ->ₗ[ℚ] (D.irrationalIndices -> ℚ)
+has nontrivial kernel by
+  LinearMap.ker_ne_bot_of_finrank_lt
+and
+  Module.finrank_pi.
+
+The theorem
+  exists_nonzero_rational_power_kernel
+constructs a nonzero rational annihilator. The constructed
+finiteKernelEliminationWeightProvider supplies the elimination weights to
+the Pearson counting receiver. Thus finite-dimensional kernel existence
+is no longer an RE input.
+
+Normalization note: the current formal weights are rational-valued on the
+finite subtype Psi_B. Multiplication by the product of their finitely many
+denominators recovers the integer weights in the published presentation.
+The determinant normalization must absorb the resulting common scalar.
+This is finite arithmetic; the exact denominator transport remains a small
+technical bridge, not an analytic research assumption.
+
+All affected files remain _uncompiled. No compile result or evidence
+promotion is claimed.
