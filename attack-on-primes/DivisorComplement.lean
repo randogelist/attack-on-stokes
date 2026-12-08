@@ -58,10 +58,18 @@ theorem complement_involutive {n : ℕ} (hn : n ≠ 0) :
 theorem complement_dvd_iff {n : ℕ} (hn : n ≠ 0)
     (d e : Divisor n) :
     (complement hn e).1 ∣ (complement hn d).1 ↔ d.1 ∣ e.1 := by
-  simpa [complement_apply] using
-    (Nat.div_dvd_div_iff_left (Nat.pos_of_ne_zero hn)
-      (Nat.dvd_of_mem_divisors e.2)
-      (Nat.dvd_of_mem_divisors d.2))
+  change n / e.1 ∣ n / d.1 ↔ d.1 ∣ e.1
+  constructor
+  · intro h
+    have h' : n / (n / d.1) ∣ n / (n / e.1) :=
+      Nat.div_dvd_div_left
+        (Nat.div_dvd_of_dvd (Nat.dvd_of_mem_divisors d.2)) h
+    rw [Nat.div_div_self (Nat.dvd_of_mem_divisors d.2) hn,
+      Nat.div_div_self (Nat.dvd_of_mem_divisors e.2) hn] at h'
+    exact h'
+  · intro h
+    exact Nat.div_dvd_div_left
+      (Nat.dvd_of_mem_divisors e.2) h
 
 /-- The bottom divisor is sent to the top divisor. -/
 theorem complement_one {n : ℕ} (hn : n ≠ 0) :
@@ -71,7 +79,8 @@ theorem complement_one {n : ℕ} (hn : n ≠ 0) :
 /-- The top divisor is sent to the bottom divisor. -/
 theorem complement_self {n : ℕ} (hn : n ≠ 0) :
     (complement hn ⟨n, Nat.mem_divisors_self n hn⟩ : ℕ) = 1 := by
-  simp [complement_apply, hn]
+  change n / n = 1
+  exact Nat.div_self (Nat.pos_of_ne_zero hn)
 
 /-- Least prime atom represented as an element of the divisor type. -/
 def leastAtom {n : ℕ} (hn : 1 < n) : Divisor n :=
