@@ -185,8 +185,10 @@ theorem twin_factor_inverse_square_bound (p : ℕ) :
     · have hpgt : 2 < p := by have := hp.two_le; omega
       rw [twin_factor_of_prime_gt_two p hp hpgt]
       have hpR : (2 : ℝ) < (p : ℝ) := by exact_mod_cast hpgt
-      have hden : 0 < ((p : ℝ) - 1)^2 := by positivity
-      have hpden : 0 < (p : ℝ)^2 := by positivity
+      have hpPos : 0 < (p : ℝ) := by linarith
+      have hpMinusOnePos : 0 < (p : ℝ) - 1 := by linarith
+      have hden : 0 < ((p : ℝ) - 1)^2 := sq_pos_of_pos hpMinusOnePos
+      have hpden : 0 < (p : ℝ)^2 := sq_pos_of_pos hpPos
       have heq : 1 - 1 / ((p : ℝ) - 1)^2 - 1 =
           -(1 / ((p : ℝ) - 1)^2) := by ring
       rw [heq, abs_neg, abs_of_nonneg (by positivity : 0 ≤ 1 / ((p : ℝ) - 1)^2)]
