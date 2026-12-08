@@ -1,0 +1,38 @@
+import MasterPackage.FrontierV20
+
+set_option autoImplicit false
+
+/-!
+# Current MASTER_PACKAGE top-down audit V28
+
+This audit follows the base-free canonical source path:
+
+* explicit zero-line and one-point provider presentations;
+* affine singular-series multiplicability;
+* one fixed zero background beneath the complete six-sector override;
+* one canonical common GP formulation equivalent to all six AHVR sectors;
+* one genuine interpolating BKQR/Herglotz series.
+-/
+
+#check MasterPackage.CanonicalAllSectorGPMasterV28.zeroBackgroundHausdorffData
+#check MasterPackage.CanonicalAllSectorGPMasterV28.canonicalAllSectorHausdorffData
+#check MasterPackage.CanonicalAllSectorGPMasterV28.MASTER_FORMULATION_GP_CANONICAL
+#check MasterPackage.CanonicalAllSectorGPMasterV28.MASTER_AHVR_IFF_CANONICAL_GP
+#check MasterPackage.CanonicalAllSectorGPMasterV28.sixSectorObligationsOfCanonicalGP
+#check MasterPackage.CanonicalAllSectorGPMasterV28.CANONICAL_GP_OF_SIX_SECTORS
+#check MasterPackage.CanonicalAllSectorGPMasterV28.CANONICAL_GP_IFF_SIX_SECTORS
+
+#check MasterPackage.PublicFrontdoorV28.MASTER_PACKAGE_CANONICAL_ALL_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V28
+#check MasterPackage.PublicFrontdoorV28.NATIVE_CAYLEY_MASTER_PACKAGE_CANONICAL_ALL_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V28
+
+#check MasterPackage.FrontierV20.MASTER_FRONTIER_V20_CLOSES_V28
+#check MasterPackage.FrontierV20.NATIVE_CAYLEY_MASTER_FRONTIER_V20_CLOSES_V28
+
+#print axioms MasterPackage.CanonicalAllSectorGPMasterV28.MASTER_AHVR_IFF_CANONICAL_GP
+#print axioms MasterPackage.CanonicalAllSectorGPMasterV28.CANONICAL_GP_IFF_SIX_SECTORS
+
+#print axioms MasterPackage.PublicFrontdoorV28.MASTER_PACKAGE_CANONICAL_ALL_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V28
+#print axioms MasterPackage.PublicFrontdoorV28.NATIVE_CAYLEY_MASTER_PACKAGE_CANONICAL_ALL_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V28
+
+#print axioms MasterPackage.FrontierV20.MASTER_FRONTIER_V20_CLOSES_V28
+#print axioms MasterPackage.FrontierV20.NATIVE_CAYLEY_MASTER_FRONTIER_V20_CLOSES_V28
