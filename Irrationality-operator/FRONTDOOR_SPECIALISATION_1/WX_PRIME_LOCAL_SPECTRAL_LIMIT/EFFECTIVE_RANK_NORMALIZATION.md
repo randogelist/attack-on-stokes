@@ -282,7 +282,67 @@ This is the proposed new endpoint:
 
 The uploaded paper's Theorem 6.10(2) does not prove it: that theorem bounds \(\det(CC^T)\) for integer coefficient matrices of polynomially bounded height. It does not bound \(\operatorname{tr}(M^{-1}G)\), and WX02's rational numerator/denominator budget does not yet imply its polynomial integer-height hypothesis.
 
-## 8. Stieltjes local-uniform convergence after weak convergence
+## 8. Basis-free projection identity: the exact source-side quantity
+
+The trace lower bound has a basis-free form. Let \(X\) be any full-row-rank coefficient matrix whose rows span the actual intersection \(W_{p,K}\), and put
+
+\[
+M=XX^T,\qquad Y=M^{-1/2}X,\qquad P=Y^TY=X^TM^{-1}X.
+\]
+
+Then \(YY^T=I_d\), and \(P\) is the orthogonal projection in the monomial coefficient space onto \(W_{p,K}\). For the symmetric Beukers matrix \(T_K\),
+
+\[
+D=YT_KY^T.
+\]
+
+Cyclicity of trace gives the exact identities
+
+\[
+\boxed{
+\operatorname{tr}(D)=\operatorname{tr}(P T_K),
+\qquad
+\operatorname{tr}(D^2)=\|P T_K P\|_F^2.
+}
+\]
+
+Consequently,
+
+\[
+\boxed{
+\operatorname{erank}(D)
+=
+\frac{\operatorname{tr}(P T_K)^2}
+     {\|P T_K P\|_F^2}.
+}
+\]
+
+This removes basis-coordinate artifacts from the remaining obligation. The sufficient WX04-E1 statement is exactly
+
+\[
+\boxed{
+\operatorname{tr}(P_{p,K}T_K)
+\ge c_p\sqrt{\dim W_{p,K}}
+}
+\]
+
+along the WX03 fixed-prime sequence.
+
+The denominator is already controlled by the uniform Frobenius bound on \(T_K\). Thus the open problem is a lower bound for the positive trace of the Beukers operator compressed to the literal p-adic residue/Krein intersection.
+
+The source Krein decomposition explains why this trace should be interpreted as total positive moment energy on an admissible positive subspace. Turning that interpretation into the displayed quantitative lower bound requires the actual WX02 annihilation/positivity theorem; it is not supplied by the name of the subspace or by its dimension alone.
+
+This is the most direct interface between WX02 and WX04:
+
+\[
+\text{p-adic residue kernel}
+\cap
+\text{positive Krein subspace}
+\quad\Longrightarrow\quad
+\text{lower bound on }\operatorname{tr}(P_{p,K}T_K).
+\]
+
+## 9. Stieltjes local-uniform convergence after weak convergence
 
 Once \(\nu_{p,n_j}\Rightarrow\nu_p\), the kernel
 
@@ -309,13 +369,13 @@ All probability-measure Stieltjes transforms therefore have the same Lipschitz c
 
 The native resolvent-transform package also supplies analyticity of each limiting transform away from its support. The locally_uniform field should be derived from weak convergence and the compact-set Lipschitz estimate, not left as an independent research input.
 
-## 9. Next proof batch
+## 10. Next proof batch
 
 1. Derive slope_pos from WX02 basis independence.
 2. Keep gram_pos blocked until the WX02 strict Krein-positivity audit is resolved.
 3. Define \(D=M^{-1/2}GM^{-1/2}\) using the pinned matrix CFC/spectral packages.
 4. Derive its eigenvalue and characteristic readout.
-5. Prove WX04-E1, preferably through a prime-sensitive lower bound for \(\operatorname{tr}(M^{-1}G)\).
+5. Prove WX04-E1 in basis-free form, preferably through a prime-sensitive lower bound for \(\operatorname{tr}(P_{p,K}T_K)\).
 6. Set \(a=d/\operatorname{tr}(D)\) and derive (3)–(7).
 7. Construct empirical probability measures on the compact subtype Icc 0 1, take a subsequence, and derive no_zero_atom.
 8. Derive local uniform Stieltjes convergence and then the FRONTDOOR deformation regularity fields.
