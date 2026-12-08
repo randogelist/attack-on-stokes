@@ -3,10 +3,10 @@ import FactorExtremaMonsterSpine
 /-!
 # Work check for the factor-extrema Monster conditional spine
 
-The `dummySpecification` below is tagged architecture-only.  Every gate and
-its final readout are `True`; it checks only that the five typeclass gates feed
-the explicit spine and root closure.  It carries no mathematical evidence for
-a concrete Monster theorem and must never be promoted as a gate construction.
+The `dummySpecification` below is tagged architecture-only. Every gate
+statement is `True`; it checks only that the five typeclass gates feed the
+explicit spine and root closure. It carries no mathematical evidence for a
+concrete Monster theorem and must never be promoted as a gate construction.
 -/
 
 set_option autoImplicit false
@@ -15,15 +15,13 @@ namespace FactorExtrema
 namespace Monster
 namespace WorkCheck
 
-/-- DUMMY_ARCHITECTURE_ONLY: a harmless wiring specification. -/
+/-- DUMMY_ARCHITECTURE_ONLY: a harmless five-gate wiring specification. -/
 def dummySpecification (n : ℕ) : MonsterSpecification n where
   leastPrimePeelStatement := True
   greatestPrimePeelStatement := True
   multiplicativeBVDescentStatement := True
   arithmeticGeometrySpectralStatement := True
   explicitCollapseStatement := True
-  finalConclusion := True
-  assemble := fun _ _ _ _ _ => True.intro
 
 instance dummyLeastPrimePeelGate (n : ℕ) :
     LeastPrimePeelGate (dummySpecification n) where
