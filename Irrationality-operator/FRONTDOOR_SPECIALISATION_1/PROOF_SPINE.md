@@ -240,7 +240,13 @@ For a finite prime tuple \(p_1,\ldots,p_d\) and a block of distinct digit positi
 \tag{Jacobian}
 \]
 
-This formula is the exact bridge from prime-local moment data to FRONTDOOR digit transversality.
+This formula is the exact bridge from prime-local moment data to FRONTDOOR digit transversality. A sufficient source-side condition is that, for almost every frozen complement and some point of the selected real block box, the \(d\) centered signed covariance measures
+\[
+d\sigma_{p_i,c,z_0}(t)=
+\frac{1}{C_{p_i,c}}
+\left(g_{z_0}(t)-\mathscr R_{p_i,c}(z_0)\right)d\nu_{p_i}(t)
+\]
+are linearly independent and have no atom at zero. Their moment vectors then span \(\mathbb R^d\) arbitrarily far out: otherwise a nonzero linear combination would have all sufficiently high moments zero, so multiplication by a power of \(t\) would give the zero measure by Hausdorff moment determinacy, forcing the combination to be supported at \(\{0\}\), a contradiction.
 
 ## 5. Finite-block algebraic dominance
 
@@ -280,13 +286,19 @@ the multivariate Schwartz–Zippel bound gives
 \tag{SZ}
 \]
 
-The bound is useful because \(M_j(s)\to\infty\) for every fixed \(0<s<1\).
+The bound is useful because \(M_j(s)\to\infty\) for every fixed \(0<s<1\). Indeed, for interior \(s\), the FRONTDOOR clipping is eventually inactive, \(w_j(s)\asymp q_j^{\theta_s}\) with \(\theta_s=2(1-s)/(1+2s)<2\), and \(r_j\asymp q_j^2\). Hence \(M_j(s)\asymp q_j^{2-\theta_s}\to\infty\).
 
 ## 6. Generic scalar independence implies function independence
 
-Suppose the finite-block rank condition is available for every finite prime tuple, every rational \(z_0>1\), and arbitrarily late blocks, for almost every frozen complement.
+Suppose the finite-block rank condition is available for every finite prime tuple and rational \(z_0>1\): for every \(n\), there is a fixed block \(J_n\) of \(d\) indices, all at least \(n\), such that for product-almost every assignment of the other digits the rational block map has nonzero Jacobian somewhere in its real digit box.
 
-Then (SZ), Fubini, and the fact that \(\min_{j\ge n}M_j(s)\to\infty\) imply
+For such a frozen complement, the conditional zero probability is at most
+\[
+\frac{d\deg Q}{\min_{\ell}M_{j_\ell}(s)}
+\le
+\frac{d\deg Q}{\inf_{j\ge n}M_j(s)}.
+\]
+Fubini and \(\inf_{j\ge n}M_j(s)\to\infty\) therefore imply
 
 \[
 \mathbb P_{b,s}
