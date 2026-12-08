@@ -1,0 +1,92 @@
+{
+  "schema": "port-base-native-work-batch-v5",
+  "branch": "main",
+  "previous": "port-base/PORT_NATIVE_BATCH_04.json",
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "observations": [
+    {
+      "worker": "leaner-e-02",
+      "run": 48015335865,
+      "job": 147303007392,
+      "attempt": 1,
+      "request": "port-base-odd-zeta-arithmetic-d222127b-e02-r3-20261208",
+      "source": "d222127b431aee5ab152046a4bbd3d3ff24784f6",
+      "target": "+PortBaseArithmetic_uncompiled:leanArts",
+      "phase": "build",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "build_jobs": 8701,
+      "newly_built": [
+        "OddZeta.Arith.DeltaAux",
+        "OddZeta.Arith.Delta",
+        "PortBaseArithmetic_uncompiled"
+      ],
+      "checked_declaration": "OddZeta.Params.Delta_mul_isInt",
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    {
+      "worker": "leaner-e-01",
+      "run": 48015335865,
+      "job": 147303007540,
+      "request": "port-base-odd-zeta-final-assembly-d222127b-e01-r1-20261208",
+      "source": "d222127b431aee5ab152046a4bbd3d3ff24784f6",
+      "target": "+OddZeta.Final.Assembly:leanArts",
+      "state": "BUILD_STEP_IN_PROGRESS_AT_SINGLE_OBSERVATION",
+      "compiler_result": "UNKNOWN"
+    }
+  ],
+  "handoff": {
+    "request_id": "port-base-odd-zeta-delta-growth-d222127b-e02-r1-20261208",
+    "source": "d222127b431aee5ab152046a4bbd3d3ff24784f6",
+    "package": "port-base",
+    "worker": "leaner-e-02",
+    "target": "+OddZeta.Arith.DeltaGrowth:leanArts",
+    "scheduler_commit": "3b43eab00f87e971baca58213d76bd9856dcc9b9",
+    "state": "SUBMITTED",
+    "compiler_result": "UNKNOWN",
+    "verified_request_binding": true,
+    "dependency_guard": "Arithmetic r3 native exit 0; PNT r3 native exit 0; PNT source unchanged between those exact source commits."
+  },
+  "preventive_repair": {
+    "source": "74c46775c32540dd253a715243c318e4148f21f0",
+    "files": [
+      {
+        "path": "port-base/OddZeta/Numerics/IntervalComplex.lean",
+        "replacements": 20
+      },
+      {
+        "path": "port-base/OddZeta/Family/Arith.lean",
+        "replacements": 4
+      }
+    ],
+    "readback": [
+      {
+        "path": "port-base/OddZeta/Numerics/IntervalComplex.lean",
+        "sha": "e258d97f1e11d74ab5b86e374ea0de67ac67715a",
+        "remainingAliases": 0
+      },
+      {
+        "path": "port-base/OddZeta/Family/Arith.lean",
+        "sha": "f11bb47f128006940816013f76531772ee01061e",
+        "remainingAliases": 0
+      }
+    ],
+    "classification": "STATIC_PREVENTIVE_PORT_NOT_VERIFIED",
+    "concurrent_change_preserved": true
+  },
+  "held_workers": {
+    "03": "Private-source checkout previously failed; dedicated secret mapping exists; enrollment and checkout not verified; no enrollment retry in scheduler changes observed.",
+    "04": "Same."
+  },
+  "initial_front_pass_count": 2,
+  "observed_distinct_imported_modules_built": 13,
+  "final_certification": "NOT_ESTABLISHED",
+  "constraints": {
+    "no_polling": true,
+    "no_assistant_local_lean": true,
+    "no_worker_reassignment_of_existing_requests": true,
+    "no_provider_pin_change": true,
+    "no_service_or_cache_reset": true,
+    "no_new_research_inputs": true
+  }
+}
