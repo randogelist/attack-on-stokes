@@ -73,7 +73,7 @@ example (n : ℕ) : 0 < primeFactorPermutationCount n :=
   primeFactorPermutationCount_pos n
 
 example (n : ℕ) :
-    primeFactorPermutationCount n ≤ (Ω n)! :=
+    primeFactorPermutationCount n ≤ Nat.factorial (Ω n) :=
   primeFactorPermutationCount_le_factorial n
 
 example : UniversalFinitePathEnumerationTheory :=
@@ -102,6 +102,7 @@ end FactorExtrema
 #check @FactorExtrema.Monster.permutationOrbitFiniteEquiv
 #check @FactorExtrema.Monster.primeFactorPermutationCount
 #check @FactorExtrema.Monster.finitePermutationOrbit_card_eq_count
+#check @FactorExtrema.Monster.primeFactorPermutationFiniteOrbitFintype
 #check @FactorExtrema.Monster.primeFactorPermutationOrbitFintype
 #check @FactorExtrema.Monster.permutationOrbit_card_eq_count
 #check @FactorExtrema.Monster.orderedPrimeFactorizationFintype
