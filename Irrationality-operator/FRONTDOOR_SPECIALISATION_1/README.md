@@ -105,7 +105,7 @@ The following source files contain proof bodies and typed research interfaces, b
 
 - [Core_uncompiled.lean](Core_uncompiled.lean): actual FRONTDOOR digit code, rational Beukers pencil, resolvent family and exact polynomial tests.
 - [Main_uncompiled.lean](Main_uncompiled.lean): seven independent WX input records (WX01, WX02, WX04–WX08), with WX03 derived internally from WX02; scalar nullity, countable exceptional-set union, functional independence and critical Hausdorff transfer.
-- [MainAX_uncompiled.lean](MainAX_uncompiled.lean): optional ninth WX input, using the existing LanglandsAssembly endpoint types for explicit HVR/AHVR/AHVRPNT identification.
+- [MainAX_uncompiled.lean](MainAX_uncompiled.lean): optional WX09 endpoint-identification extension, using the existing LanglandsAssembly types for explicit HVR/AHVR/AHVRPNT identification.
 
 Every endpoint directory contains an `Input_uncompiled.lean` file:
 
