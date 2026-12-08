@@ -1,4 +1,4 @@
-import FRONTDOOR_SPECIALISATION_1.WX_PADIC_RESIDUE_MAP.Kernel_uncompiled
+import FRONTDOOR_SPECIALISATION_1.WX_PADIC_RESIDUE_MAP.CoordinateKernel_uncompiled
 
 /-!
 WX01.8. The constructed input uses the exact existing WX_PADIC_RESIDUE_MAP
@@ -43,5 +43,48 @@ for this explicitly selected source interpretation. -/
 theorem WX01_NATIVE_INPUT (P : PrimeFamily) :
     Nonempty (WX_PADIC_RESIDUE_MAP P) :=
   ⟨WX01_constructed P⟩
+
+/-!
+Stable quantitative endpoint extensions. Existing WX01_NATIVE_INPUT and
+WX01_NATIVE_CONSTRUCTION signatures are preserved. Downstream users can
+import this module alone rather than the individual proof files.
+-/
+theorem WX01_EXACT_KERNEL (P : PrimeFamily) (p : PrimeIndex P)
+    (h : ℕ) (hK : p.val ≤ 7*h) (v : Coeff h) :
+    residueKernel P (WX01_constructed P) p h v ↔
+      ∀ j : Fin (7*h+1), WX01.scale p.val (7*h) ∣ j.val → v j = 0 :=
+  WX01.constructed_kernel_iff_coordinate P p h hK v
+
+theorem WX01_EXACT_RANK (P : PrimeFamily) (p : PrimeIndex P)
+    (h : ℕ) (hK : p.val ≤ 7*h) :
+    ((WX01_constructed P).residueMatrix p h).rank =
+      (7*h) / WX01.scale p.val (7*h) + 1 :=
+  WX01.matrix_rank_exact (P.prime_mem p.val p.property) hK
+
+theorem WX01_EXACT_NULLITY (P : PrimeFamily) (p : PrimeIndex P)
+    (h : ℕ) (hK : p.val ≤ 7*h) :
+    Module.finrank ℚ (WX01.residueSubspace P (WX01_constructed P) p h) =
+      7*h - (7*h) / WX01.scale p.val (7*h) := by
+  have hr := WX01_EXACT_RANK P p h hK
+  have hn := WX01.residue_rank_nullity P (WX01_constructed P) p h
+  omega
+
+/-- Sharp rank-based intersection estimate for a rational subspace. -/
+theorem WX01_INTERSECTION_EXACT_LOWER (P : PrimeFamily) (p : PrimeIndex P)
+    (h : ℕ) (hK : p.val ≤ 7*h) (V : Submodule ℚ (Coeff h)) :
+    Module.finrank ℚ V - ((7*h) / WX01.scale p.val (7*h) + 1) ≤
+      Module.finrank ℚ (V ⊓ WX01.residueSubspace P (WX01_constructed P) p h) := by
+  let C := WX01.residueSubspace P (WX01_constructed P) p h
+  have hr := WX01_EXACT_RANK P p h hK
+  have hn : ((WX01_constructed P).residueMatrix p h).rank +
+      Module.finrank ℚ C = 7*h+1 :=
+    WX01.residue_rank_nullity P (WX01_constructed P) p h
+  have hsum := Submodule.finrank_sup_add_finrank_inf_eq V C
+  have hsup : Module.finrank ℚ (V ⊔ C : Submodule ℚ (Coeff h)) ≤ 7*h+1 := by
+    simpa [Coeff, Module.finrank_pi] using
+      (Submodule.finrank_le (V ⊔ C : Submodule ℚ (Coeff h)))
+  change Module.finrank ℚ V - ((7*h) / WX01.scale p.val (7*h) + 1) ≤
+    Module.finrank ℚ (V ⊓ C : Submodule ℚ (Coeff h))
+  omega
 
 end NumberTheory.FrontdoorSpecialisation1
