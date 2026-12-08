@@ -193,4 +193,10 @@ name = "MonsterTheoremStraightLine"
 name = "MonsterTheoremStraightLineWorkCheck"
 
 [[lean_lib]]
+name = "MonsterTheoremATierRoot"
+
+[[lean_lib]]
+name = "MonsterTheoremATierRootWorkCheck"
+
+[[lean_lib]]
 name = "MonsterTheoremRigidity"
