@@ -70,7 +70,7 @@ theorem kx03_gradient_mul_X {b : ℕ} (P : ComplexPolynomial)
   by_cases hk : k = i
   · subst k
     simp [polynomialGradient_apply, polynomialReadout, MvPolynomial.pderiv_mul,
-      Finsupp.single_apply, smul_eq_mul, mul_comm]
+      Finsupp.single_apply, smul_eq_mul, mul_comm] <;> ring
   · have hki : i ≠ k := Ne.symm hk
     simp [polynomialGradient_apply, polynomialReadout, MvPolynomial.pderiv_mul,
       Finsupp.single_apply, hk, hki, smul_eq_mul, mul_comm]
@@ -124,7 +124,14 @@ theorem kx03_polynomial_quadratic_bound {b : ℕ} (c : FullCode b)
         ‖kx03_polyDelta P c d‖ ≤ A * digitScale j c d ∧
         ‖kx03_polyRemainder P c d‖ ≤ B * (digitScale j c d)^2 := by
   classical
-  refine MvPolynomial.induction_on P ?_ ?_ ?_
+  refine MvPolynomial.induction_on
+    (motive := fun Q : ComplexPolynomial =>
+      ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧
+        ∀ (j : ℕ) (d : FullCode b), firstDifference j c d →
+          digitScale j c d ≤ 1 →
+          ‖kx03_polyDelta Q c d‖ ≤ A * digitScale j c d ∧
+          ‖kx03_polyRemainder Q c d‖ ≤ B * (digitScale j c d)^2)
+    P ?_ ?_ ?_
   · intro z
     refine ⟨0, 0, le_rfl, le_rfl, ?_⟩
     intro j d _ _
