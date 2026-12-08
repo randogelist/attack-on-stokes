@@ -172,6 +172,12 @@ name = "FactorExtremaMonsterSemantics"
 name = "FactorExtremaMonsterSemanticsWorkCheck"
 
 [[lean_lib]]
+name = "FactorExtremaMonsterWellFounded"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterWellFoundedWorkCheck"
+
+[[lean_lib]]
 name = "FactorExtremaMonsterConcrete"
 
 [[lean_lib]]
