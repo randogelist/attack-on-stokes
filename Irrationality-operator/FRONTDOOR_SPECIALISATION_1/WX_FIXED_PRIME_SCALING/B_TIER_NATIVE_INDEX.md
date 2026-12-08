@@ -3,7 +3,7 @@
 **Assigned endpoint:** WX_FIXED_PRIME_SCALING  
 **Parent:** FRONTDOOR_SPECIALISATION_1  
 **Branch inspected:** main  
-**Purpose:** index reusable native/project packages before adding a proof bridge.  
+**Purpose:** index reusable native/project packages for the WX03 derived bridge and upstream WX02 rank construction.  
 **Evidence:** static source inspection only; no Lean/Lake execution or native result is claimed.
 
 ## 0. Exact endpoint and first structural reduction
