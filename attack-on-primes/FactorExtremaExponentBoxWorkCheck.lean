@@ -1,0 +1,16 @@
+import FactorExtremaExponentBox
+
+/-! Static audit surface for the divisor exponent-box package. -/
+
+#check FactorExtrema.ExponentBox.divisorEquivExponentBox
+#check FactorExtrema.ExponentBox.divisor_dvd_iff_coordinate_le
+#check FactorExtrema.ExponentBox.complement_coordinate
+#check FactorExtrema.ExponentBox.DIVISOR_CARD_EQ_EXPONENT_BOX_PRODUCT
+#check FactorExtrema.ExponentBox.ONE_COORDINATE_BOX_IFF_PRIME_POWER
+#check FactorExtrema.ExponentBox.DIVISOR_EXPONENT_BOX_STRUCTURE
+
+#print axioms FactorExtrema.ExponentBox.divisor_dvd_iff_coordinate_le
+#print axioms FactorExtrema.ExponentBox.complement_coordinate
+#print axioms FactorExtrema.ExponentBox.DIVISOR_CARD_EQ_EXPONENT_BOX_PRODUCT
+#print axioms FactorExtrema.ExponentBox.ONE_COORDINATE_BOX_IFF_PRIME_POWER
+#print axioms FactorExtrema.ExponentBox.DIVISOR_EXPONENT_BOX_STRUCTURE
