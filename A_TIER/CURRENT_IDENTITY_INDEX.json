@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-current-identity-index-v2",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "branch": "main",
   "classification": "STATIC_CURRENT_STATE_INDEX",
   "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
@@ -25,6 +25,7 @@
     "machine_ggh_current": "A_TIER/EXTENDED_IDENTITY_ROOTS_V5.json",
     "machine_nse_smallness_decomposition": "A_TIER/EXTENDED_IDENTITY_ROOTS_V7.json",
     "machine_strong_measureman": "A_TIER/EXTENDED_IDENTITY_ROOTS_V8.json",
+    "machine_dimension_domain_assembly": "A_TIER/EXTENDED_IDENTITY_ROOTS_V9.json",
     "general_human_index": "A_TIER/README.md",
     "general_axiom_inventory": "A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json",
     "general_root_base": "A_TIER/STRONG_IDENTITY_ROOTS.json",
@@ -32,6 +33,7 @@
     "analytic_minfac_atlas": "A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md",
     "nse_smallness_decomposition_atlas": "A_TIER/NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md",
     "strong_measureman_atlas": "A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md",
+    "dimension_domain_assembly_atlas": "A_TIER/DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md",
     "current_dependency_graph": "A_TIER/CURRENT_DEPENDENCY_GRAPH_V16.md",
     "sampling_stage_dependency_graph": "A_TIER/CURRENT_DEPENDENCY_GRAPH_V13.md",
     "historical_broad_dependency_graph": "A_TIER/DEPENDENCY_GRAPH.md"
@@ -104,6 +106,22 @@
         "selected-representation null gap",
         "NativeSpine soundness"
       ]
+    },
+    "DimensionDomainAssembly": {
+      "cell_index": "Case = {d : Nat // 2 <= d} x {torus, wholeSpace}; viscosity is a positive real subtype",
+      "cell_frontier": "FrontierAt = measurable selected admitted event + native exact-readout soundness + full selected mass",
+      "native_chain": "M4 ambient graph/Hilbert structure -> M3 ordinary NSE readout -> M1/M2 selected representation, yielding admitted subset regular",
+      "coverage_normal_form": "CoverageRoute mu M is exactly mu(M.admitted)=1",
+      "window_route": "finite-section exhaustion at every horizon plus a null all-window-to-selected realization gap yields CoverageRoute",
+      "action_route": "cutoff-event nullity plus physical soundness and a null regular-to-selected lift gap yields CoverageRoute",
+      "prefix_route": "per-family PrefixTightness plus domination and pathwise escape gives cutoff-event nullity and hence CoverageRoute",
+      "capped_route": "high-mass bands, domination below a cap, and frequently small capped expectations imply PrefixTightness",
+      "route_selection": "window or action route may vary independently with dimension, domain, and viscosity",
+      "direct_capstone": "MMSM_of_routes requires NativeSpine, admitted-event measurability, and one CoverageRoute in every cell; no cross-domain equivalence is used",
+      "exception_capstone": "MMSM_with_exceptions additionally returns null physical irregularity and null selected representation gap in every cell",
+      "ordinary_domain_equivalence": "the registered 3D periodic/whole-space NSE equivalence follows conditionally from both directed obstruction transfers",
+      "strong_measureman_transfer": "T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN is an open optional transfer target requiring law-, action-, readout-, soundness-, and null-gap preservation",
+      "anti_overstatement": "one T3 frontier does not close all-dimensional MMSM; ordinary NSE domain equivalence does not imply fixed-law Strong Measureman equivalence"
     },
     "StrongMeasureman": {
       "generic_window_identity": "global selected witness exists iff every window, equivalently any cofinal window family, has a witness with the same datum, under an explicit compatible-family realization",
@@ -216,6 +234,8 @@
     "T3_STRONG_MEASUREMAN": "open; SM-T08/T3-P fixed-law full-mass provider remains open",
     "R3_STRONG_MEASUREMAN": "open",
     "T3_R3_StrongMeasureman_equivalence": "open lateral transfer target",
+    "MMSM_all_cell": "MMSM_of_routes is an exact final receiver; no complete per-cell provider family is established by the capstone",
+    "ordinary_NSE_domain_equivalence": "conditional on both directed obstruction transfers and does not imply fixed-law Strong Measureman transfer",
     "QF_infinitesimal_batch": "twelve exact requests, terminal diagnostics unavailable, therefore UNKNOWN",
     "prime_root": "historical native work pass at exact source; density theorem retains explicit sieve premise",
     "GrandRH": "historical native work passes cover exact older revisions only",
