@@ -189,11 +189,17 @@ M_{p,K}
 G_{p,K}(\zeta(7))^{-1/2}\succ0.
 \]
 
-Let \(\beta_{p,K,1},\ldots,\beta_{p,K,h_{p,K}}>0\) be its eigenvalues, and compactify them by
+Let \(\beta_{p,K,1},\ldots,\beta_{p,K,h_{p,K}}>0\) be its eigenvalues.
+
+The original compactification \(\beta/(1+\beta)\) collapses under growing dimension; see [WX04](WX_PRIME_LOCAL_SPECTRAL_LIMIT/README.md). The conditional receiver therefore uses an explicit, still-open positive rescaling:
 
 \[
-t_{p,K,j}=\frac{\beta_{p,K,j}}{1+\beta_{p,K,j}}\in(0,1).
+t_{p,K,j}=\frac{\beta_{p,K,j}}{\beta_{p,K,j}+a_{p,K}}
+=\frac1{1+a_{p,K}\lambda_{p,K,j}}\in(0,1),
+\qquad \lambda_{p,K,j}=\beta_{p,K,j}^{-1},\quad a_{p,K}>0.
 \]
+
+No choice of \(a_{p,K}\) is claimed to supply prime separation.
 
 Define the empirical probability measure
 
