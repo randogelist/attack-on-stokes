@@ -115,17 +115,15 @@ theorem MIDPOINT_NODE_ERROR (j : ℕ) (hj : j<J) :
       P.roundingRadius := by
   have h := (P.node j hj).MIDPOINT_ERROR
   have hwidth := P.halfWidth_bound j hj
-  change |(P.node j hj).midpoint-
-    gaussianUnitMomentValueReal T N k J j|≤P.roundingRadius at h
+  have hwidth' : (P.node j hj).halfWidth≤P.roundingRadius := by
+    simpa [roundingRadius] using hwidth
+  have hreal := h.trans hwidth'
   change ‖((P.node j hj).midpoint:ℂ)-
     gaussianUnitMomentValue T N k J j‖≤P.roundingRadius
-  rw [show (P.midpointValue j hj:ℂ)=
-    (P.node j hj).midpoint by rfl]
   rw [show gaussianUnitMomentValue T N k J j =
     (gaussianUnitMomentValueReal T N k J j:ℂ) by
       simp [gaussianUnitMomentValue,gaussianUnitMomentValueReal]]
-  simpa only [Complex.norm_real,Real.norm_eq_abs] using
-    h.trans (hwidth.trans_eq (by rfl))
+  simpa only [Complex.norm_real,Real.norm_eq_abs] using hreal
 
 /-- The uniform rational-rounding radius plus the analytic Gaussian tail. -/
 def totalNodeError (T : ℝ) (N k : ℕ) : ℝ :=
@@ -164,7 +162,7 @@ def toCertifiedMomentQuadrature (hT : 1≤T) (hJ : 0<J) :
 
 theorem RATIONAL_GAUSSIAN_COEFFICIENT_ENCLOSURE
     (hT : 1≤T) (hJ : 0<J) :
-    ‖P.toCertifiedMomentQuadrature hT hJ |>.toMomentEntry.coefficient-
+    ‖(P.toCertifiedMomentQuadrature hT hJ).toMomentEntry.coefficient-
       thetaMoment T k‖≤
         thetaUnitMomentDerivativeBound T k/(J:ℝ)+
           gaussianUnitMomentError T N k+P.roundingRadius :=
@@ -192,12 +190,13 @@ def toThetaMomentTable (hT : 1≤T) (hJ : 0<J) :
 
 theorem COEFFICIENT_ENCLOSURE
     (hT : 1≤T) (hJ : 0<J) (k : ℕ) (hk : k<K) :
-    ‖P.toThetaMomentTable hT hJ |>.coefficient k-thetaMoment T k‖≤
+    ‖(P.toThetaMomentTable hT hJ).coefficient k-thetaMoment T k‖≤
       thetaUnitMomentDerivativeBound T k/(J:ℝ)+
         gaussianUnitMomentError T N k+
           (P.moment k hk).roundingRadius := by
   have h := (P.moment k hk).RATIONAL_GAUSSIAN_COEFFICIENT_ENCLOSURE hT hJ
-  simpa [toThetaMomentTable,ThetaMomentTable.coefficient_error] using h
+  simpa [toThetaMomentTable,ThetaMomentTable.coefficient_error,
+    CertifiedThetaMomentTable.toThetaMomentTable] using h
 
 end GaussianThetaNodeIntervalTables
 
