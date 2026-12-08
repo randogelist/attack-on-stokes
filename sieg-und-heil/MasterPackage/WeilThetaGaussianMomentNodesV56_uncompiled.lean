@@ -51,6 +51,19 @@ def gaussianUnitMomentValue
 def gaussianUnitMomentError (T : ℝ) (N k : ℕ) : ℝ :=
   (T-1)*gaussianTailRadius N*momentWeight k T
 
+/-- Elementary rational majorant for the Gaussian truncation radius. -/
+theorem gaussianTailRadius_rational_le (N : ℕ) :
+    gaussianTailRadius N ≤ 2/(1+((N:ℝ)+1)^2) := by
+  let x : ℝ := ((N:ℝ)+1)^2
+  have hx : 0≤x := sq_nonneg _
+  have hexp : 1+x≤Real.exp x := Real.add_one_le_exp x
+  have hInv : Real.exp (-x)≤1/(1+x) := by
+    rw [Real.exp_neg]
+    exact (inv_le_inv₀ (by positivity : 0<1+x) (Real.exp_pos x)).2 hexp
+  unfold gaussianTailRadius
+  dsimp [x]
+  exact mul_le_mul_of_nonneg_left hInv (by norm_num)
+
 theorem gaussianUnitMomentError_nonneg
     (T : ℝ) (N k : ℕ) (hT : 1≤T) :
     0≤gaussianUnitMomentError T N k := by
