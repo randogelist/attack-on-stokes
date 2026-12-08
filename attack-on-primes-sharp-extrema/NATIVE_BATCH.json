@@ -1,9 +1,9 @@
 {
   "schema": "factor-extrema-monster-sharp-extrema-native-batch-v1",
-  "classification": "PREPARED_UNSUBMITTED_NATIVE_BATCH",
+  "classification": "SHARP_BOUNDS_SUBMITTED_SHARP_EXTREMA_HELD",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "source_commit": "TO_BE_FROZEN_AT_SUBMISSION",
+  "source_commit": "ac864b4df994f0cd8a3a758c98b6fd2ae4dca719",
   "package": "attack-on-primes-sharp-extrema",
   "foundation": {
     "lean": "leanprover/lean4:v4.33.0",
@@ -33,7 +33,13 @@
         "FactorExtrema.Monster.primeFactorPermutationCount_lt_factorial_of_not_squarefree",
         "FactorExtrema.Monster.MONSTER_THEOREM_SHARP_PATH_COUNT_BOUNDS_ROOT",
         "FactorExtrema.Monster.MONSTER_THEOREM_SHARP_BOUNDS_TERMINAL_ROOT"
-      ]
+      ],
+      "submission": {
+        "request_id": "uncompiled-monster-sharp-bounds-ac864b4d-e02-r1-20261208",
+        "worker": "leaner-e-02",
+        "scheduler_commit": "8f600b4d803a48a9972588a7cc6341c621cece21",
+        "state": "SUBMITTED"
+      }
     },
     {
       "stage": 2,
@@ -55,14 +61,19 @@
         "FactorExtrema.Monster.all_wellFoundedPeelPaths_equal_iff_primePower_v2",
         "FactorExtrema.Monster.MONSTER_THEOREM_SHARP_PATH_COUNT_EXTREMA_ROOT_V2",
         "FactorExtrema.Monster.MONSTER_THEOREM_SHARP_EXTREMA_TERMINAL_ROOT_V2"
-      ]
+      ],
+      "submission": {
+        "state": "HELD_BEHIND_STAGE_1_TERMINAL_RESULT"
+      }
     }
   ],
   "execution_authority": {
     "worker_assignment_required": true,
-    "assigned_workers": [],
-    "requests_created": false,
-    "requests_submitted": false,
+    "assigned_workers": [
+      "leaner-e-02"
+    ],
+    "requests_created": true,
+    "requests_submitted": true,
     "assistant_local_lean_or_lake": false,
     "github_hosted_lean": false,
     "fallback": null
@@ -81,6 +92,7 @@
   "evidence_boundary": {
     "prepared_code_is_verified_proof": false,
     "lake_registration_is_native_verification": false,
+    "submission_is_queued_or_running": false,
     "native_work_pass": false,
     "final_certification": false,
     "database_admission": false,
