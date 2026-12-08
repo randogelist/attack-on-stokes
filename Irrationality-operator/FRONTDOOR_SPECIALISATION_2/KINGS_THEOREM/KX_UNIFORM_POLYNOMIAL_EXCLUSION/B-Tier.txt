@@ -67,4 +67,4 @@ remain subject to native verification and axiom/evidence gates.
 Status: PREPARED_UNCOMPILED.
 Target: +FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.UpstreamTarget:leanArts
 This target does not import the optional canonical exceptional-set companion,
-does not alter the previous Target_Theorem.lean. Request kings-kx05-upstream-43e8efd7-e02-r1 was submitted; last operator observation RUNNING/cache-probe, terminal result UNKNOWN.
+does not alter the previous Target_Theorem.lean. Request kings-kx05-upstream-43e8efd7-e02-r1 finished exit 1 at the exact source pin; KX03 PolynomialQuadraticProvider failed elaboration. See UPSTREAM_WORK_FAIL_43e8efd7.json and support/KX03_UPSTREAM_FAILURE_HANDOFF.md. KX05 standalone pass remains valid.

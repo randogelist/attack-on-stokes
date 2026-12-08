@@ -47,7 +47,7 @@
     "final_certification": false
   },
   "upstream_assembly": {
-    "status": "PREPARED_UNCOMPILED",
+    "status": "UPSTREAM_NATIVE_WORK_FAIL_AT_PIN",
     "source": "UpstreamTarget.lean",
     "introduced_at": "90e23de9972da69a0200c46a9bc3e0b99e04f967",
     "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KX05_upstream_candidate",
@@ -67,7 +67,7 @@
     ],
     "package": "Irrationality-operator",
     "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.UpstreamTarget:leanArts",
-    "native_result": "UNKNOWN",
+    "native_result": "FINISHED",
     "native_work_pass": false,
     "final_certification": false,
     "compiled_binary_published": false,
@@ -78,17 +78,20 @@
     "scheduler_commit": "ea8ae15643ac61eb155d78cdf14dd4620a88a9e0",
     "worker": "leaner-e-02",
     "last_observation": {
-      "state": "RUNNING",
-      "phase": "cache-probe",
-      "event_utc": "2026-12-08T22:43:11.027553+00:00",
+      "state": "FINISHED",
+      "phase": "build",
+      "event_utc": "2026-12-08T22:43:29.831221+00:00",
       "github_run_id": "48178931420",
       "github_run_attempt": "1",
-      "compiler_pid": 89188,
-      "exit_code": null,
+      "exit_code": 1,
       "source": "Operator-provided request-bound native diagnostics",
-      "diagnostic_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.supplication_04.PolynomialQuadraticProvider",
-      "diagnostic": "target is out-of-date and needs to be rebuilt",
-      "terminal_result": "UNKNOWN"
-    }
+      "terminal_result": "FAIL"
+    },
+    "exit_code": 1,
+    "phase": "build",
+    "finished_utc": "2026-12-08T22:43:29.831221+00:00",
+    "receipt": "UPSTREAM_WORK_FAIL_43e8efd7.json",
+    "blocking_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.supplication_04.PolynomialQuadraticProvider",
+    "repair_owner": "KX03"
   }
 }

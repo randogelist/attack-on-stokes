@@ -89,3 +89,7 @@ worker `leaner-e-02`: operator-observed RUNNING/cache-probe, event time
 2026-12-08T22:43:11.027553+00:00. PolynomialQuadraticProvider required
 rebuilding. This is not a terminal Lean error or success. Terminal result
 remains UNKNOWN. No new request, polling, or final certification.
+
+## Upstream terminal result (supersedes prior RUNNING observation)
+
+The exact upstream request finished at 2026-12-08T22:43:29.831221+00:00 with exit 1 in the build phase. Both errors are in KX03 PolynomialQuadraticProvider (lines 71 and 127). The cache-probe misses are not the terminal cause. The standalone KX05 pass remains unchanged. See [failure receipt](UPSTREAM_WORK_FAIL_43e8efd7.json) and [KX03 repair handoff](support/KX03_UPSTREAM_FAILURE_HANDOFF.md). No sibling source change or new request.

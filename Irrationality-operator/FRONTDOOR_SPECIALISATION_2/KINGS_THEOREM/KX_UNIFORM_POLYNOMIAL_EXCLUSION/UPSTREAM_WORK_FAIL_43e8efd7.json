@@ -1,0 +1,42 @@
+{
+  "classification": "UPSTREAM_NATIVE_WORK_FAIL_AT_PIN",
+  "source_repo": "randogelist/attack-on-stokes",
+  "source_commit": "43e8efd7c9895800d6acafe8fd24f00a5410b2f9",
+  "package_dir": "Irrationality-operator",
+  "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.UpstreamTarget:leanArts",
+  "worker": "leaner-e-02",
+  "slot": "02",
+  "runner_name": "Leaner-02",
+  "request_id": "kings-kx05-upstream-43e8efd7-e02-r1",
+  "scheduler_commit": "ea8ae15643ac61eb155d78cdf14dd4620a88a9e0",
+  "github_run_id": "48178931420",
+  "github_run_attempt": "1",
+  "state": "FINISHED",
+  "exit_code": 1,
+  "phase": "build",
+  "finished_utc": "2026-12-08T22:43:29.831221+00:00",
+  "evidence_source": "Operator-provided native_diagnostics.py logs, matching request binding, terminal event and compiler log. No GitHub status polling.",
+  "failed_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.supplication_04.PolynomialQuadraticProvider",
+  "errors": [
+    {
+      "line": 71,
+      "column": 2,
+      "kind": "unsolved goals",
+      "detail": "Positive branch of kx03_gradient_mul_X reduces to a + b = b + a."
+    },
+    {
+      "line": 127,
+      "column": 2,
+      "kind": "Type mismatch",
+      "detail": "MvPolynomial.induction_on P ?m.96 ?m.97 ?m.98 has type ?m.95 P; expected simultaneous linear-increment/quadratic-remainder existential bound."
+    }
+  ],
+  "cache_probe_exit_code": 3,
+  "actual_build_exit_code": 1,
+  "local_KX05_standalone_work_pass_unaffected": true,
+  "upstream_native_work_pass": false,
+  "final_certification": false,
+  "repair_owner": "KX03",
+  "repair_handoff": "support/KX03_UPSTREAM_FAILURE_HANDOFF.md",
+  "retry_submitted": false
+}
