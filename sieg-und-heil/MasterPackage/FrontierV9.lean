@@ -24,14 +24,15 @@ open NativeCayleyMinimalAX
 
 The infinite BKQR/Herglotz passage is now represented by one finite-coordinate
 truncation family and one scalar error sequence controlling the full profile
-and target tails.
+and target tails.  The tail representation is actual data, so this frontier
+lives in `Type`.
 -/
 
 structure MASTER_FRONTIER_V9
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
     (HERGLOTZ : HerglotzData)
-    (AX : MinimalAXInputs) : Prop where
+    (AX : MinimalAXInputs) where
   SECTORS :
     SixSectorObligationsMinimal U AX
   WX_AHVR_IFF_GP :
@@ -65,7 +66,7 @@ theorem MASTER_FRONTIER_V9_CLOSES_V17
 abbrev NATIVE_CAYLEY_MASTER_FRONTIER_V9
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
-    (HERGLOTZ : HerglotzData) : Prop :=
+    (HERGLOTZ : HerglotzData) :=
   MASTER_FRONTIER_V9
     U M HERGLOTZ NATIVE_CAYLEY_MINIMAL_AX_INPUTS
 
