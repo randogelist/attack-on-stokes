@@ -35,6 +35,7 @@ Compactness supplies subsequential existence only. It does not supply uniqueness
 
 - [NATIVE_PACKAGE_INDEX.md](NATIVE_PACKAGE_INDEX.md) — pinned native packages, reusable declarations, exact WX04 field map, and upstream boundaries.
 - [EFFECTIVE_RANK_NORMALIZATION.md](EFFECTIVE_RANK_NORMALIZATION.md) — trace-normalized spectral scale, effective-rank criterion, no-zero-atom proof, and the remaining trace lower bound.
+- [Normalization_uncompiled.lean](Normalization_uncompiled.lean) — finite trace-scale and normalized first/second-moment identities; prepared and uncompiled.
 
 ## First proof task
 
