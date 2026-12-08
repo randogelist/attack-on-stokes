@@ -196,6 +196,7 @@ theorem horizontalSym_differentiableOn (g : ℂ → ℂ)
   let f : ℂ → ℂ := fun z => g (z+(h : ℂ)*Complex.I)
   have hf : DifferentiableOn ℂ f halfPlane := by
     exact hg.comp (by fun_prop) (fun z hz => by
+      change (1/2 : ℝ)<z.re at hz
       change (1/2 : ℝ) < (z+(h : ℂ)*Complex.I).re
       simpa only [Complex.add_re,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,
         Complex.I_re,Complex.I_im,mul_zero,sub_zero,add_zero] using hz)
@@ -240,9 +241,10 @@ theorem shifted_abs_integral_le (u : ℝ → ℝ) (hu : Continuous u)
   rw [he]
   apply setIntegral_mono_set (hu.abs.continuousOn.integrableOn_compact isCompact_Icc)
     (Eventually.of_forall (fun t => abs_nonneg (u t)))
-  apply Set.eventuallyLE_of_subset
-  intro t ht
-  exact ⟨by linarith [ht.1,neg_le_abs h],by linarith [ht.2,le_abs_self h]⟩
+  have hsub : Icc (-R+h) (R+h) ⊆ Icc (-T) T := by
+    intro t ht
+    exact ⟨by linarith [ht.1,neg_le_abs h],by linarith [ht.2,le_abs_self h]⟩
+  exact hsub.eventuallyLE
 
 theorem reflected_abs_integral_eq (u : ℝ → ℝ) (R h : ℝ) (hR : 0 ≤ R) :
     (∫ t in Icc (-R) R, |u (-t+h)|) = ∫ t in Icc (-R) R, |u (t+h)| := by
