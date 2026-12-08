@@ -6,6 +6,7 @@ as explicit technical inputs until they are proved in this folder.
 No scalar-nullity or algebraic-independence conclusion is assumed. -/
 noncomputable section
 open MeasureTheory
+open scoped ENNReal
 namespace NumberTheory.FrontdoorSpecialisation1
 
 open NumberTheory.Frontdoor
