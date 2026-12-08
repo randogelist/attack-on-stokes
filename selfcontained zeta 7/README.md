@@ -60,3 +60,12 @@ is +SelfContainedZeta7:leanArts.
 
 A native work pass verifies source compilation only. It does not prove
 RE-01 through RE-04 or unconditional irrationality of zeta(7).
+
+
+## B-Tier derivation
+
+The refined Kummer–spectral conditional proof architecture is documented in
+[RE_ZETA7_KUMMER_SPECTRAL_CLOSURE_B-Tier.txt](RE_ZETA7_KUMMER_SPECTRAL_CLOSURE_B-Tier.txt).
+It is a separate route from the mixed AHVRPNT/GP/HVR Hankel-root derivation.
+The document records the four RE inputs, the B11–B13 deduction, the
+non-circularity checks, and the still-open RE-01 → RE-02 → RE-03 dependency.
