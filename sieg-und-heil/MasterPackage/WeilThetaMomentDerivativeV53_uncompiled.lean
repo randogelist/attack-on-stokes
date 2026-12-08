@@ -45,9 +45,13 @@ theorem LIPSCHITZ (u : ℝ) (hu : u ∈ Set.Icc (0 : ℝ) 1)
     (v : ℝ) (hv : v ∈ Set.Icc (0 : ℝ) 1) :
     ‖unitMomentIntegrand T k u-unitMomentIntegrand T k v‖≤
       D.L*|u-v| := by
-  simpa only [Real.norm_eq_abs] using
-    Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
-      D.hasDerivWithin D.derivative_norm (convex_Icc (0 : ℝ) 1) hu hv
+  have h := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+    D.hasDerivWithin D.derivative_norm (convex_Icc (0 : ℝ) 1) hu hv
+  calc
+    _ = ‖unitMomentIntegrand T k v-unitMomentIntegrand T k u‖ :=
+      norm_sub_rev _ _
+    _ ≤ D.L*‖v-u‖ := h
+    _ = D.L*|u-v| := by rw [Real.norm_eq_abs,abs_sub_comm]
 
 end MomentUnitDerivativeBound
 
