@@ -90,7 +90,7 @@ theorem powerEndpoint_product (A b : ℝ) (hA : 0<A) :
     A^(1/4-b:ℝ)*A^(1/4:ℝ)=Real.sqrt A*Real.exp (-b*Real.log A) := by
   rw [←Real.rpow_add hA,show (1/4-b:ℝ)+1/4=1/2+(-b) by ring,
     Real.rpow_add hA,←Real.sqrt_eq_rpow,Real.rpow_def_of_pos hA (-b)]
-  congr 1 <;> ring
+  rw [show Real.log A * (-b) = -b * Real.log A by ring]
 
 /-- Literal term difference, now retaining the entire damping factor. -/
 theorem TERM_DRIFT_RETAINED_DAMPING
@@ -139,7 +139,8 @@ theorem PRIME_DRIFT_RETAINED_DAMPING
     ‖primeSum χ A (point b t)-primeSum χ A (point c t)‖ ≤
       4*(c-b)*(Real.log (A:ℝ))^2*Real.sqrt (A:ℝ)*Real.exp (-b*Real.log (A:ℝ)) := by
   let C := (c-b)*(Real.log (A:ℝ))^2*(A:ℝ)^(1/4-b:ℝ)
-  have hC : 0≤C := by positivity
+  have hC : 0≤C := mul_nonneg (mul_nonneg (sub_nonneg.mpr hbc) (sq_nonneg _))
+    (Real.rpow_nonneg (by positivity) _)
   have ha : 0<(A:ℝ) := by exact_mod_cast (show 0<A by omega)
   unfold primeSum
   rw [←Finset.sum_sub_distrib]
