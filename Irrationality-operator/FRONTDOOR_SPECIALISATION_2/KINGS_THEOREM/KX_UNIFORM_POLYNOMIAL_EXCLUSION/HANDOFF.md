@@ -64,3 +64,28 @@ or certification is claimed.
 Classification: integrated conditional native work pass at the original pin.
 Not a standalone native request, final certification, database admission,
 published binary, or discharge of KX04. No new compilation was submitted.
+
+## Standalone conditional native work pass
+
+Signal: `KX05_CONDITIONAL_FORMAL_SUBCLOSURE` (native work-check scope only).
+
+The operator's request-bound native diagnostic readback records exit 0 for
+`kings-kx05-0bd397ad-e02-r1`, source `0bd397ad980dab27033cb5ee2bfbeb1aa2fa3d23`,
+worker `leaner-e-02`, run 48176073193 attempt 1, finished
+2026-12-08T22:32:50.986172+00:00. The actual build completed all 3531 jobs and
+built CanonicalExceptionalSet, NativeProvider and Target_Theorem. The preceding
+out-of-date cache diagnostics were resolved by rebuilding. See
+[STANDALONE_WORK_PASS.json](STANDALONE_WORK_PASS.json) for the exact binding.
+
+The standalone proof remains conditional on KX04. Its three new Lean source
+files were read back unchanged at `e2e4310dfce53a05e56af2d5473b503d81983a45`; no full transitive dependency
+comparison or new current-main work pass is claimed.
+
+## Upstream assembly observation
+
+Request `kings-kx05-upstream-43e8efd7-e02-r1`, source
+`43e8efd7c9895800d6acafe8fd24f00a5410b2f9`, run 48178931420 attempt 1,
+worker `leaner-e-02`: operator-observed RUNNING/cache-probe, event time
+2026-12-08T22:43:11.027553+00:00. PolynomialQuadraticProvider required
+rebuilding. This is not a terminal Lean error or success. Terminal result
+remains UNKNOWN. No new request, polling, or final certification.

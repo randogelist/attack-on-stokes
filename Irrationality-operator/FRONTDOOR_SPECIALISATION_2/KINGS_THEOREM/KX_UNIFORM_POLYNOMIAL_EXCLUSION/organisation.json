@@ -1,7 +1,7 @@
 {
   "id": "KX05",
   "role": "aligned endpoint provider from KX04",
-  "status": "PREPARED_UNCOMPILED",
+  "status": "STANDALONE_CONDITIONAL_NATIVE_WORK_PASS_AT_PIN",
   "target": "Target_Theorem.lean",
   "target_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.Target_Theorem",
   "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KX05_native",
@@ -35,8 +35,16 @@
     "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.Target_Theorem:leanArts",
     "worker": "leaner-e-02",
     "publication": "SUBMITTED",
-    "native_result": "UNKNOWN",
-    "duplicate_submission": false
+    "native_result": "FINISHED",
+    "duplicate_submission": false,
+    "exit_code": 0,
+    "phase": "build",
+    "native_work_pass": true,
+    "receipt": "STANDALONE_WORK_PASS.json",
+    "github_run_id": "48176073193",
+    "github_run_attempt": "1",
+    "finished_utc": "2026-12-08T22:32:50.986172+00:00",
+    "final_certification": false
   },
   "upstream_assembly": {
     "status": "PREPARED_UNCOMPILED",
@@ -68,6 +76,19 @@
     "request_id": "kings-kx05-upstream-43e8efd7-e02-r1",
     "source_commit": "43e8efd7c9895800d6acafe8fd24f00a5410b2f9",
     "scheduler_commit": "ea8ae15643ac61eb155d78cdf14dd4620a88a9e0",
-    "worker": "leaner-e-02"
+    "worker": "leaner-e-02",
+    "last_observation": {
+      "state": "RUNNING",
+      "phase": "cache-probe",
+      "event_utc": "2026-12-08T22:43:11.027553+00:00",
+      "github_run_id": "48178931420",
+      "github_run_attempt": "1",
+      "compiler_pid": 89188,
+      "exit_code": null,
+      "source": "Operator-provided request-bound native diagnostics",
+      "diagnostic_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.supplication_04.PolynomialQuadraticProvider",
+      "diagnostic": "target is out-of-date and needs to be rebuilt",
+      "terminal_result": "UNKNOWN"
+    }
   }
 }

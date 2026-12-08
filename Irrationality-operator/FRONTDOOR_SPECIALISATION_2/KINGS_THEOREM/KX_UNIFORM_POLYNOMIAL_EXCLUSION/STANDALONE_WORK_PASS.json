@@ -1,0 +1,49 @@
+{
+  "schema": "leaner-e-request-bound-native-work-pass-v1",
+  "classification": "STANDALONE_CONDITIONAL_NATIVE_WORK_PASS_AT_PIN",
+  "signal": "KX05_CONDITIONAL_FORMAL_SUBCLOSURE",
+  "evidence_source": "Operator-provided WSL native_diagnostics.py readback; exact record and terminal event match immutable scheduler request; no independent assistant-side native observation.",
+  "source_repo": "randogelist/attack-on-stokes",
+  "source_commit": "0bd397ad980dab27033cb5ee2bfbeb1aa2fa3d23",
+  "package_dir": "Irrationality-operator",
+  "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.Target_Theorem:leanArts",
+  "request_id": "kings-kx05-0bd397ad-e02-r1",
+  "worker": "leaner-e-02",
+  "runner_name": "Leaner-02",
+  "slot": "02",
+  "github_run_id": "48176073193",
+  "github_run_attempt": "1",
+  "state": "FINISHED",
+  "exit_code": 0,
+  "phase": "build",
+  "finished_utc": "2026-12-08T22:32:50.986172+00:00",
+  "build_completed_successfully": true,
+  "build_jobs": 3531,
+  "newly_built_modules": [
+    "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.supplication_03.CanonicalExceptionalSet",
+    "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.«main-endpoints».NativeProvider",
+    "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.Target_Theorem"
+  ],
+  "compiler_log_terminal_excerpt": [
+    "✔ [3529/3531] Built FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.supplication_03.CanonicalExceptionalSet (5.7s)",
+    "✔ [3530/3531] Built FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.«main-endpoints».NativeProvider (2.2s)",
+    "✔ [3531/3531] Built FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.Target_Theorem (2.1s)",
+    "Build completed successfully (3531 jobs)."
+  ],
+  "preceding_cache_probe_diagnostics": "Repeated out-of-date and needs to be rebuilt; resolved by actual successful build.",
+  "source_readback": {
+    "compared_at": "e2e4310dfce53a05e56af2d5473b503d81983a45",
+    "files_unchanged": [
+      "Target_Theorem.lean",
+      "main-endpoints/NativeProvider.lean",
+      "supplication_03/CanonicalExceptionalSet.lean"
+    ],
+    "complete_transitive_dependency_comparison": false
+  },
+  "condition": "KX04",
+  "independent_local_mathematical_conditions": [],
+  "unconditional_proof": false,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false
+}

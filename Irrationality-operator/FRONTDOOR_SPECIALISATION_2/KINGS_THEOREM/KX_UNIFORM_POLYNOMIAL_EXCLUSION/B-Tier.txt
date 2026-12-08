@@ -1,6 +1,6 @@
 KX05 | KX_UNIFORM_POLYNOMIAL_EXCLUSION
 ACTIVE PUBLIC CONTRACT: KX04 -> KX05Endpoint K (CoarseFullCodeIndependence K).
-STATUS: historical aligned conditional native work pass; standalone source prepared, uncompiled.
+STATUS: standalone conditional native work pass at 0bd397ad980dab27033cb5ee2bfbeb1aa2fa3d23; aligned historical pass retained.
 DEPENDENCY: KX04 only. No independent local mathematical premise remains.
 KX01 admission is needed only for the optional uniform real-parameter receiver.
 
@@ -33,7 +33,7 @@ Native work target:
 +FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.Target_Theorem:leanArts
 
 Existing verified source modules and root assembly are preserved.
-New standalone source and additional theorems require their own work check.
+Standalone target and canonical exceptional-set companion built successfully; see STANDALONE_WORK_PASS.json.
 
 --- Historical B-Tier index follows ---
 KX05 | KX_UNIFORM_POLYNOMIAL_EXCLUSION
@@ -67,4 +67,4 @@ remain subject to native verification and axiom/evidence gates.
 Status: PREPARED_UNCOMPILED.
 Target: +FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.UpstreamTarget:leanArts
 This target does not import the optional canonical exceptional-set companion,
-does not alter the previous Target_Theorem.lean, and has no new compile request.
+does not alter the previous Target_Theorem.lean. Request kings-kx05-upstream-43e8efd7-e02-r1 was submitted; last operator observation RUNNING/cache-probe, terminal result UNKNOWN.
