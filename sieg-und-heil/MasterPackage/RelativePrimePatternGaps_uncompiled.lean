@@ -116,7 +116,7 @@ theorem NEXT_HIT_RATIO_ONE_IFF_SUBLINEAR_GAP
         Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1))
     exact hSub.congr' heq
   · intro hLim
-    have hSub := hLim.congr' heq.symm
+    have hSub := hLim.congr' (heq.mono fun X hX => hX.symm)
     have hAdd := hSub.add (tendsto_const_nhds :
       Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1))
     simpa using hAdd
@@ -158,7 +158,9 @@ theorem AFFINE_CORRELATION_TO_RELATIVE_WINDOW_HITS
   have hqX : q ≤ X := (le_max_right K q).trans hX
   let w := X / q + 1
   let Y := X + w
-  have hXY : X < Y := by dsimp [Y, w]; omega
+  have hXY : X < Y := by
+    dsimp [Y, w]
+    exact Nat.lt_add_of_pos_right (Nat.succ_pos (X / q))
   have hx : 0 < (X : ℝ) := by exact_mod_cast (hqn.trans_le hqX)
   obtain ⟨hwlo, hwhi⟩ := rounded_width_bounds X q hqn hqX
   change (X : ℝ) < (q : ℝ) * (w : ℝ) at hwlo
@@ -172,11 +174,12 @@ theorem AFFINE_CORRELATION_TO_RELATIVE_WINDOW_HITS
     linarith
   have hlt : (w : ℝ) < ε * (X : ℝ) := by
     have hh := mul_lt_mul_of_pos_right hqε hx
-    apply (mul_lt_mul_left hqr).mp
-    calc
-      (q : ℝ) * (w : ℝ) ≤ 2 * (X : ℝ) := hwhi
-      _ < (ε * (q : ℝ)) * (X : ℝ) := hh
-      _ = (q : ℝ) * (ε * (X : ℝ)) := by ring
+    have hmul : (q : ℝ) * (w : ℝ) < (q : ℝ) * (ε * (X : ℝ)) := by
+      calc
+        (q : ℝ) * (w : ℝ) ≤ 2 * (X : ℝ) := hwhi
+        _ < (ε * (q : ℝ)) * (X : ℝ) := hh
+        _ = (q : ℝ) * (ε * (X : ℝ)) := by ring
+    exact (mul_lt_mul_left hqr).mp hmul
   obtain ⟨n, hn, hnY, hp⟩ := hK X Y
     ((le_max_left K q).trans hX) hXY hWidth
   have hnYr : (n : ℝ) ≤ (Y : ℝ) := by exact_mod_cast hnY

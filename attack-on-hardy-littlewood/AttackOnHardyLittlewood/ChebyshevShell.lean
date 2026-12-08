@@ -132,7 +132,7 @@ theorem finiteDoubleSumOn_transpose
         (fun i => f x i)
         (fun i => finiteNatSum (xs.map (fun j => f j i)))]
       rw [ih]
-      omega
+      ac_rfl
 
 /-- Range-specialized finite Fubini theorem for `finiteDoubleSum`. -/
 theorem finiteDoubleSum_transpose

@@ -48,10 +48,15 @@ theorem radius_gap_bounds (n : ℕ) :
     2 * isolationRadius n ≤ frequency n - frequency (n - 1) ∧
     2 * isolationRadius n ≤ frequency (n + 1) - frequency n := by
   unfold isolationRadius
-  exact ⟨by linarith [min_le_left (frequency n - frequency (n - 1))
-      (frequency (n + 1) - frequency n)],
-    by linarith [min_le_right (frequency n - frequency (n - 1))
-      (frequency (n + 1) - frequency n)]⟩
+  constructor
+  · have hmin := min_le_left
+      (frequency n - frequency (n - 1))
+      (frequency (n + 1) - frequency n)
+    linarith
+  · have hmin := min_le_right
+      (frequency n - frequency (n - 1))
+      (frequency (n + 1) - frequency n)
+    linarith
 
 theorem radius_lt_frequency {n : ℕ} (hn : 2 ≤ n) :
     isolationRadius n < frequency n := by

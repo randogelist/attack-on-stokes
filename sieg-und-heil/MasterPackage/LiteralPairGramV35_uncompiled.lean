@@ -119,8 +119,9 @@ theorem pair_mangoldtProduct_eq (d n : ℕ) (hd : 0 < d) :
   rw [pair_forms]
   have hne : (⟨1,0⟩ : AffineForm) ≠ ⟨1,d⟩ := by
     intro he
-    have := congrArg AffineForm.intercept he
-    omega
+    have h0d : (0 : ℕ) = d := by
+      simpa using congrArg AffineForm.intercept he
+    exact (Nat.ne_of_gt hd) h0d.symm
   rw [Finset.prod_insert (by simpa using hne), Finset.prod_singleton]
   simp [AffineForm.eval]
 
@@ -136,14 +137,16 @@ theorem pair_primePattern_iff (d n : ℕ) :
   rw [pair_forms]
   constructor
   · intro h
-    exact ⟨by simpa [AffineForm.eval] using
-      h ⟨1,0⟩ (by simp), by simpa [AffineForm.eval] using
-      h ⟨1,d⟩ (by simp)⟩
-  · rintro ⟨h0, hd⟩ L hL
+    constructor
+    · simpa [AffineForm.eval] using h ⟨1,0⟩ (by simp)
+    · simpa [AffineForm.eval] using h ⟨1,d⟩ (by simp)
+  · rintro ⟨h0, hd'⟩ L hL
     simp only [Finset.mem_insert, Finset.mem_singleton] at hL
-    rcases hL with rfl | rfl
-    · simpa [AffineForm.eval] using h0
-    · simpa [AffineForm.eval] using hd
+    rcases hL with hL | hL
+    · subst L
+      simpa [AffineForm.eval] using h0
+    · subst L
+      simpa [AffineForm.eval] using hd'
 
 theorem pair_primePatternMass_eq (d X : ℕ) (hd : 0 < d) :
     affinePrimePatternMass (pairPattern d).toAffineSystem 1 X =
@@ -200,6 +203,8 @@ theorem LITERAL_PAIR_WEIGHTED_IFF_PRIME_LOG_LAW
   have hSlopes : S.PositiveSlopes := (pair_eligible_even d he).2.1
   constructor
   · intro h
+    change Tendsto (fun X : ℕ => pairWeightedMass d X / (X : ℝ))
+      atTop (𝓝 (pairSingularConstant d)) at h
     have hCorr : Tendsto (fun X : ℕ => S.weightedCorrelation X / (X : ℝ))
         atTop (𝓝 (pairSingularConstant d)) := by
       change Tendsto (fun X : ℕ => (pairPattern d).weightedCorrelation X / (X : ℝ))
@@ -229,6 +234,8 @@ theorem LITERAL_PAIR_WEIGHTED_IFF_PRIME_LOG_LAW
 theorem LITERAL_PAIR_LAW_TO_COFINAL_PRIMES
     (d : ℕ) (hd : 0 < d) (he : 2 ∣ d) (h : LiteralPairLaw d) :
     ∀ R : ℕ, ∃ n : ℕ, R ≤ n ∧ pairPrimeAt d n := by
+  change Tendsto (fun X : ℕ => pairWeightedMass d X / (X : ℝ))
+    atTop (𝓝 (pairSingularConstant d)) at h
   let S := (pairPattern d).toAffineSystem
   have hEligible : S.Eligible := pair_eligible_even d he
   have hPos : 0 < S.singularSeries :=
