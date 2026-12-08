@@ -1,0 +1,22 @@
+import MasterPackage.GlobalLocalFactorPositivityEquivalenceV34_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# V34 stage-1G0 audit — UNCOMPILED
+
+This audit isolates global admissibility as positivity of every prime local
+factor, the extension to all natural indices, and their direct equivalence.  It
+imports neither V32 nor V33 and carries no native work-pass, certification,
+database-admission, or theorem-binary-publication claim.
+-/
+
+#check MasterPackage.GlobalLocalFactorCertificateV34.AllPrimeFactorPositivity
+#check MasterPackage.GlobalLocalFactorCertificateV34.AllLocalFactorPositivity
+#check MasterPackage.GlobalLocalFactorCertificateV34.ADMISSIBLE_IFF_ALL_PRIME_FACTOR_POSITIVITY
+#check MasterPackage.GlobalLocalFactorCertificateV34.ALL_PRIME_FACTOR_POSITIVITY_IFF_ALL_LOCAL_FACTOR_POSITIVITY
+#check MasterPackage.GlobalLocalFactorCertificateV34.ADMISSIBLE_IFF_ALL_LOCAL_FACTOR_POSITIVITY
+
+#print axioms MasterPackage.GlobalLocalFactorCertificateV34.ADMISSIBLE_IFF_ALL_PRIME_FACTOR_POSITIVITY
+#print axioms MasterPackage.GlobalLocalFactorCertificateV34.ALL_PRIME_FACTOR_POSITIVITY_IFF_ALL_LOCAL_FACTOR_POSITIVITY
+#print axioms MasterPackage.GlobalLocalFactorCertificateV34.ADMISSIBLE_IFF_ALL_LOCAL_FACTOR_POSITIVITY
