@@ -96,7 +96,7 @@ series. The source proves this for every n-admissible polynomial because
 the symmetrized rational summand is O(t^(-2)).
 -/
 structure PearsonSeriesConvergence
-    (D : PublishedPearsonParameters) (w : D.PsiB → ℚ) where
+    (D : PublishedPearsonParameters) (w : D.PsiB → ℤ) where
   summable :
     ∀ P : Polynomial ℝ, D.NAdmissible P →
       ∀ b ∈ D.PsiB, ∀ j ∈ Finset.Icc 1 b,
@@ -107,7 +107,7 @@ structure PearsonSeriesConvergence
 
 /-- The weighted arithmetic-progression Pearson functional L_n(P). -/
 noncomputable def pearsonFunctional
-    (D : PublishedPearsonParameters) (w : D.PsiB → ℚ)
+    (D : PublishedPearsonParameters) (w : D.PsiB → ℤ)
     (P : Polynomial ℝ) : ℝ :=
   (D.A0 : ℝ) *
     ∑ b : D.PsiB,
@@ -120,7 +120,7 @@ noncomputable def pearsonFunctional
 
 /-- The Hankel matrix associated with the actual Pearson functional. -/
 noncomputable def pearsonHankel
-    (D : PublishedPearsonParameters) (w : D.PsiB → ℚ) (m : ℕ) :
+    (D : PublishedPearsonParameters) (w : D.PsiB → ℤ) (m : ℕ) :
     Matrix (Fin m) (Fin m) ℝ :=
   fun i j =>
     D.pearsonFunctional w (Polynomial.X ^ (i.val + j.val))
@@ -301,14 +301,14 @@ structure PearsonDeterminantGates
   normalization : ℕ → ℚ
   normalization_pos : ∀ m, 0 < normalization m
   nonvanishing_exists :
-    ∃ m, admissible m ∧ D.pearsonDeterminant W.weight m ≠ 0
+    ∃ m, admissible m ∧ D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m ≠ 0
   integer_normalization :
     ∀ m, admissible m →
       ∃ z : ℤ,
-        (normalization m : ℝ) * D.pearsonDeterminant W.weight m = (z : ℝ)
+        (normalization m : ℝ) * D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m = (z : ℝ)
   analytic_small :
     ∀ m, admissible m →
-      |(normalization m : ℝ) * D.pearsonDeterminant W.weight m| < 1
+      |(normalization m : ℝ) * D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m| < 1
 
 /-- A nonzero integer has real absolute value at least one. -/
 theorem int_abs_ge_one {z : ℤ} (hz : z ≠ 0) :
@@ -327,13 +327,13 @@ theorem selected_determinant_lower_bound
     (D : PublishedPearsonParameters) (W : EliminatingWeights D)
     (G : PearsonDeterminantGates D W) :
     ∃ m, G.admissible m ∧
-      1 ≤ |(G.normalization m : ℝ) * D.pearsonDeterminant W.weight m| := by
+      1 ≤ |(G.normalization m : ℝ) * D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m| := by
   obtain ⟨m, hm, hdet⟩ := G.nonvanishing_exists
   obtain ⟨z, hz⟩ := G.integer_normalization m hm
   have hnorm : (G.normalization m : ℝ) ≠ 0 := by
     exact_mod_cast (ne_of_gt (G.normalization_pos m))
   have hval :
-      (G.normalization m : ℝ) * D.pearsonDeterminant W.weight m ≠ 0 :=
+      (G.normalization m : ℝ) * D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m ≠ 0 :=
     mul_ne_zero hnorm hdet
   have hz0 : z ≠ 0 := by
     intro hz0
@@ -344,7 +344,7 @@ theorem selected_determinant_lower_bound
   calc
     1 ≤ |(z : ℝ)| := int_abs_ge_one hz0
     _ = |(G.normalization m : ℝ) *
-          D.pearsonDeterminant W.weight m| := by rw [← hz]
+          D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m| := by rw [← hz]
 
 /-- Joint gate contradiction for a fixed elimination-weight vector. -/
 theorem no_simultaneous_gate_closure
