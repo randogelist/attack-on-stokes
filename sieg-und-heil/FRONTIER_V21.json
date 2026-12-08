@@ -1,0 +1,38 @@
+{
+  "schema": "sieg-und-heil-frontier-v21",
+  "classification": "B_TIER_REDUCED_FIVE_SECTOR_GP_PREPARED_UNVERIFIED",
+  "capstone": "MasterPackage.FrontierV21.NATIVE_CAYLEY_MASTER_FRONTIER_V21_CLOSES_V29",
+  "public_frontdoor": "MasterPackage.PublicFrontdoorV29.NATIVE_CAYLEY_MASTER_PACKAGE_REDUCED_CANONICAL_GP_PUBLIC_CONDITIONAL_CLOSURE_V29",
+  "obligation_groups": [
+    "explicit AHVR/GP provider packet",
+    "five reduced canonical GP sector limits",
+    "one genuine interpolating BKQR/Herglotz series"
+  ],
+  "theoremic_coordinate": "onePoint",
+  "remaining_gp_sector_limits": [
+    "zeroLine",
+    "affineCorrelation",
+    "affineTail",
+    "twinPair",
+    "goldbachReflection"
+  ],
+  "removed_from_frontier": [
+    "one-point GP convergence input",
+    "arbitrary background Hausdorff moment tower",
+    "six separate AHVR sector assumptions",
+    "all six sectorwise AHVR<->GP equivalence assumptions",
+    "GP/HVR coordinate-identification packet",
+    "independent marked-coordinate sampling packet",
+    "opaque BKQR/Herglotz reconstruction provider",
+    "abstract scalar tail convergence proof"
+  ],
+  "evidence": {
+    "source_commit": "3ab68350664d47818972fcb303c635ea12211fb2",
+    "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
+    "native_work_check": "NOT_SUBMITTED",
+    "active_native_generation": "master-v22-r5",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
