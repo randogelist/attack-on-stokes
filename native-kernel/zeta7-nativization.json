@@ -93,6 +93,15 @@
       "status": "CORE_ONLY_IMPORT_CANDIDATE_UNCOMPILED"
     },
     {
+      "path": "native-kernel/Zeta7Native/DenominatorClearing_uncompiled.lean",
+      "stages": [
+        "N01",
+        "N07"
+      ],
+      "role": "Candidate core Rat scaledEval equality, rational lattice floor and strict-subunit contradiction. Direct imports include the local finite polynomial kernel; real-valued compatibility still open.",
+      "status": "CORE_ONLY_TRANSITIVE_CANDIDATE_UNCOMPILED"
+    },
+    {
       "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/IntegerForms.lean",
       "stages": [
         "N01",
