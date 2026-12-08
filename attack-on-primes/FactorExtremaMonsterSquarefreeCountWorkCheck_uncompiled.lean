@@ -30,25 +30,25 @@ example {n : ℕ} (hn : Squarefree n) :
   squarefree_permutations_nodup hn
 
 example {n : ℕ} (hn : Squarefree n) :
-    primeFactorPermutationCount n = (Ω n)! :=
+    primeFactorPermutationCount n = Nat.factorial (Ω n) :=
   squarefree_primeFactorPermutationCount_eq_factorial hn
 
 example (n : ℕ) [NeZero n] (hn : Squarefree n) :
-    Fintype.card (OrderedPrimeFactorization n) = (Ω n)! :=
+    Fintype.card (OrderedPrimeFactorization n) = Nat.factorial (Ω n) :=
   squarefree_orderedPrimeFactorization_card_eq_factorial n hn
 
 example (n : ℕ) [NeZero n] (hn : Squarefree n) :
-    Fintype.card (PeelPath n) = (Ω n)! :=
+    Fintype.card (PeelPath n) = Nat.factorial (Ω n) :=
   squarefree_peelPath_card_eq_factorial n hn
 
 example (n : ℕ) [NeZero n] (hn : Squarefree n) :
-    Fintype.card (WellFoundedPeelPath n) = (Ω n)! :=
+    Fintype.card (WellFoundedPeelPath n) = Nat.factorial (Ω n) :=
   squarefree_wellFoundedPeelPath_card_eq_factorial n hn
 
 example (n : ℕ) [NeZero n] (hn : Squarefree n) :
-    Fintype.card (OrderedPrimeFactorization n) = (Ω n)! ∧
-    Fintype.card (PeelPath n) = (Ω n)! ∧
-    Fintype.card (WellFoundedPeelPath n) = (Ω n)! :=
+    Fintype.card (OrderedPrimeFactorization n) = Nat.factorial (Ω n) ∧
+    Fintype.card (PeelPath n) = Nat.factorial (Ω n) ∧
+    Fintype.card (WellFoundedPeelPath n) = Nat.factorial (Ω n) :=
   SQUAREFREE_PATH_CARDINALITY_TRIPLE n hn
 
 example : UniversalSquarefreePermutationCountTheory :=
