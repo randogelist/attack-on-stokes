@@ -1,0 +1,30 @@
+{
+  "schema": "sieg-und-heil-frontier-v16",
+  "classification": "B_TIER_TWO_SECTOR_SINGULAR_SERIES_PREPARED_UNVERIFIED",
+  "capstone": "MasterPackage.FrontierV16.NATIVE_CAYLEY_MASTER_FRONTIER_V16_CLOSES_V24",
+  "public_frontdoor": "MasterPackage.PublicFrontdoorV24.NATIVE_CAYLEY_MASTER_PACKAGE_TWO_SECTOR_SINGULAR_SERIES_PUBLIC_CONDITIONAL_CLOSURE_V24",
+  "obligation_groups": [
+    "six concrete AHVR sectors",
+    "zero-line AHVR<->canonical GP sectorwise equivalence",
+    "one-point AHVR<->canonical GP sectorwise equivalence",
+    "eligible affine singular-series multiplicability",
+    "one genuine interpolating BKQR/Herglotz series"
+  ],
+  "removed_from_representation_frontier": [
+    "affine normalized-correlation logical bridge",
+    "affine-tail logical bridge",
+    "twin-pair logical bridge",
+    "Goldbach-reflection logical bridge",
+    "GP/HVR coordinate-identification packet",
+    "independent marked-coordinate sampling packet",
+    "opaque BKQR/Herglotz reconstruction provider"
+  ],
+  "evidence": {
+    "source_commit": "c1d48fa4364905f8d53aa9467154a9abb4af07c0",
+    "target": "+MasterPackage.CurrentTopDownAuditV24:leanArts",
+    "native_work_check": "NOT_SUBMITTED",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
