@@ -14,6 +14,7 @@ open GenuineHerglotz
 open OnePointSectorGPRib
 open AHVRCanonicalGPBridgeV26
 open GPMasterInputV27
+open PublicFrontdoorV21
 open PublicFrontdoorV26
 open NativeCayleyMinimalAX
 
