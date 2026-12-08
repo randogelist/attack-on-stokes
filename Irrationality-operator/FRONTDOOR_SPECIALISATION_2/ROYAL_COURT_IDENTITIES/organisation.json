@@ -2,7 +2,7 @@
   "root": "ROYAL_COURT_IDENTITIES",
   "target": "TARGET.md",
   "theorem": "KINGS_CARDINAL_SPECTRUM_THEOREM",
-  "status": "FORMAL_SOURCE_BATCH_PREPARED_UNCOMPILED",
+  "status": "CS02_NATIVE_REQUEST_SUBMITTED",
   "branch": "main",
   "parent": "../KINGS_THEOREM",
   "parent_native_donor": {
@@ -153,7 +153,7 @@
     "modified_continuum_values_conditional_only": true,
     "analytic_arbitrary_spectra_distinct": true,
     "lean_source_prepared": true,
-    "compiler_assignment": null,
+    "compiler_assignment": "leaner-e-01",
     "native_work_pass": false,
     "final_certification": false
   },
@@ -171,7 +171,13 @@
     {
       "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS02_Native_Target",
       "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS02_Native_Target:leanArts",
-      "state": "PREPARED_UNSUBMITTED"
+      "state": "SUBMITTED",
+      "native_result": "UNKNOWN",
+      "request_id": "royal-court-cs02-52ac2d13-e01-r1",
+      "source_commit": "52ac2d138f4c0fa067c5d99f140c13e7f19c3683",
+      "worker": "leaner-e-01",
+      "scheduler_commit": "b939862488f88e3a2553f3188354d3b704133903",
+      "final_certification": false
     },
     {
       "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Cardinal_Native_Target",
