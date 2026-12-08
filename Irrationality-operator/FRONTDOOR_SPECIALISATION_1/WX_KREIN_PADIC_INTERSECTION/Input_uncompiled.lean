@@ -21,7 +21,7 @@ def kreinConstraintSubspace (h : ℕ) : Submodule ℚ (Coeff h) where
   carrier := {v | PositiveKreinRow h v}
   zero_mem' := by
     change PositiveKreinRow h 0
-    refine ⟨0, ?_, ?_⟩
+    refine ⟨⟨(0 : Fin (4*h) → ℚ), ?_⟩, ?_⟩
     · intro r
       simp
     · intro m hm k
@@ -30,27 +30,42 @@ def kreinConstraintSubspace (h : ℕ) : Submodule ℚ (Coeff h) where
     intro v w hv hw
     change PositiveKreinRow h v at hv
     change PositiveKreinRow h w at hw
-    rcases hv with ⟨qv, hqv, hv⟩
-    rcases hw with ⟨qw, hqw, hw⟩
+    rcases hv with ⟨⟨qv, hqv⟩, hv⟩
+    rcases hw with ⟨⟨qw, hqw⟩, hw⟩
     change PositiveKreinRow h (v + w)
-    refine ⟨qv + qw, ?_, ?_⟩
+    refine ⟨⟨qv + qw, ?_⟩, ?_⟩
     · intro r
-      rw [hqv r, hqw r]
-      simp [Finset.sum_add_distrib, add_mul]
+      change v r + w r = _
+      rw [hqv r, hqw r, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro j hj
+      by_cases H : r.val = 2*h+i.val+j.val <;>
+        simp [H, Pi.add_apply, add_mul]
     · intro m hm k
-      simp [Finset.sum_add_distrib, add_mul, hv m hm k, hw m hm k]
+      simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib,
+        hv m hm k, hw m hm k, add_zero]
   smul_mem' := by
     intro c v hv
     change PositiveKreinRow h v at hv
-    rcases hv with ⟨q, hq, hmom⟩
+    rcases hv with ⟨⟨q, hq⟩, hmom⟩
     change PositiveKreinRow h (c • v)
-    refine ⟨c • q, ?_, ?_⟩
+    refine ⟨⟨c • q, ?_⟩, ?_⟩
     · intro r
       change c * v r = _
-      rw [hq r]
-      simp [Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
+      rw [hq r, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j hj
+      by_cases H : r.val = 2*h+i.val+j.val <;>
+        simp [H, Pi.smul_apply, smul_eq_mul, mul_assoc]
     · intro m hm k
-      simp [Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm, hmom m hm k]
+      simp only [Pi.smul_apply, smul_eq_mul, mul_assoc,
+        ← Finset.mul_sum, hmom m hm k, mul_zero]
 
 @[simp]
 theorem mem_kreinConstraintSubspace_iff (h : ℕ) (v : Coeff h) :
@@ -88,13 +103,13 @@ theorem residueKernel_iff_subspace (P : PrimeFamily)
   constructor
   · intro hv
     change residueLinearMap P W p h v = 0
-    ext i
-    simp [residueLinearMap, residueKernel, Matrix.mulVecLin_apply, hv i]
+    funext i
+    change (∑ j : Fin (7*h+1), W.residueMatrix p h i j * v j) = 0
+    exact hv i
   · intro hv
     change residueLinearMap P W p h v = 0 at hv
     intro i
-    have hi := congrFun hv i
-    simpa [residueLinearMap, residueKernel, Matrix.mulVecLin_apply] using hi
+    exact congrFun hv i
 
 /-- The source Beukers quadratic form on the actual monomial coefficient
 space. This is kept separate from the negative-moment kernel predicate. -/
@@ -132,5 +147,20 @@ structure WX_KREIN_PADIC_INTERSECTION (P : PrimeFamily)
   height_bound : ∀ p h i j,
     (basisRow p h i j).num.natAbs ≤ heightBudget p h ∧
     (basisRow p h i j).den ≤ heightBudget p h
+
+/-- The endpoint dimension is the actual finrank of the literal
+Krein/residue intersection, not a separately postulated natural number. -/
+noncomputable def WX_KREIN_PADIC_INTERSECTION.dimension
+    {P : PrimeFamily} {W1 : WX_PADIC_RESIDUE_MAP P}
+    (_W2 : WX_KREIN_PADIC_INTERSECTION P W1)
+    (p : PrimeIndex P) (h : ℕ) : ℕ :=
+  kreinResidueDimension P W1 p h
+
+/-- Matrix whose rows are the selected height-controlled basis vectors
+of the literal Krein/residue intersection. -/
+def coefficientMatrix (P : PrimeFamily) (W1 : WX_PADIC_RESIDUE_MAP P)
+    (W2 : WX_KREIN_PADIC_INTERSECTION P W1) (p : PrimeIndex P) (h : ℕ) :
+    Matrix (Fin (W2.dimension p h)) (Fin (7*h+1)) ℝ :=
+  fun i j => (W2.basisRow p h i j : ℝ)
 
 end NumberTheory.FrontdoorSpecialisation1
