@@ -7,6 +7,9 @@ set_option autoImplicit false
 
 This audit isolates the exact large-prime Euler-factor formula and the two
 strict-positivity facts used before all quantitative local-factor estimates.
+The retained numerator proof installs its finite-filter classical instance
+locally.
+
 It imports neither V32 nor V33 and carries no native work-pass, certification,
 database-admission, or binary-publication claim.
 -/
