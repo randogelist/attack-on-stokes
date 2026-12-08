@@ -41,19 +41,26 @@ The following are source-supported:
 The uploaded paper does not provide:
 
 1. a completed family \(C_{p,K}\) of residue-annihilating rational subspaces with a dimension theorem;
-2. a fixed-prime sequence of growing pencils for every fixed \(p\);
+2. the source-side rank lower bound for the actual intersections \(V_K^+\cap C_{p,K}\), with the coefficient-height bounds required downstream;
 3. a prime-indexed sequence of limiting probability measures \(\nu_p\);
 4. persistence of p-adic determinant fingerprints in the real limiting spectral moments;
 5. linear independence of the centered covariance measures used in WX05;
 6. FRONTDOOR-generic algebraic independence of the deformed resolvent functions.
 
-The paper's Section 7 identifies the p-adic-subspace/positive-Krein intersection as a future direction. The present specialization develops that direction; it must not report it as already proved.
+The fixed-prime sequence in WX03 is a formal consequence of the WX02 rank lower bound once that bound holds for every sufficiently large admissible truncation. The paper does not establish that rank lower bound. The present specialization develops the paper's proposed intersection direction; it must not report it as already proved.
 
-## 4. Important fixed-prime scaling obstruction
+## 4. Important fixed-prime scaling boundary
 
-The source's Theorem 6.1(2)–(3) treats a prime in the outer range \(K/2<p\le K\). Theorem 6.3(1) chooses \(K=2p-1\). These are finite prime/truncation-scale results. They do not alone give a sequence \(K\to\infty\) for each fixed prime \(p\).
+The source's Theorem 6.1(2)–(3) treats a prime in the outer range \(K/2<p\le K\). Theorem 6.3(1) chooses \(K=2p-1\). These finite prime/truncation-scale results do not themselves give a fixed-\(p\), \(K\to\infty\) family.
 
-A fixed-prime scaling construction is therefore a first-order obligation, not a routine consequence of compactness.
+The missing source-side step is the WX02 estimate
+
+\[
+\dim(V_{7h}^{+}\cap\ker\mathfrak r_{p,7h})
+\ge 7\kappa_p h
+\]
+
+for every sufficiently large admissible \(h\), with \(\kappa_p>0\). Once this is established, WX03 follows by choosing \(h_p(n)=h_0(p)+n+2\). If only a cofinal admissible subsequence is available, the interface must encode that selector rather than claiming the stronger all-large-\(h\) bound.
 
 ## 5. AX source audit
 
