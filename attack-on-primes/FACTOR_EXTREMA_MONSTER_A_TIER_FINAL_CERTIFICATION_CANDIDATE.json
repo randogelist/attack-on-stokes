@@ -1,19 +1,19 @@
 {
-  "schema": "factor-extrema-monster-a-tier-final-certification-candidate-v1",
+  "schema": "factor-extrema-monster-a-tier-final-certification-candidate-v2",
   "classification": "FINAL_CERTIFICATION_CANDIDATE_NOT_CERTIFIED",
   "target": {
     "public_declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
     "terminal_declaration": "FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_ROOT",
     "repository": "randogelist/attack-on-stokes",
-    "source_commit": "dbe27bcd2eefde086cb62fdb5ed9e8172e84cebf",
+    "source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
     "package": "attack-on-primes",
     "work_check": "+FactorExtremaMonsterATierWorkCheck:leanArts",
     "work_check_file": "attack-on-primes/FactorExtremaMonsterATierWorkCheck.lean"
   },
   "native_request": {
-    "request_id": "monster-a-tier-decisive-dbe27bcd-e01-r1",
-    "request_path": "requests/monster-a-tier-decisive-dbe27bcd-e01-r1.json",
-    "request_publication_commit": "42686c87f812a5f2a86eff4906513218b0a325ce",
+    "request_id": "monster-a-tier-propdata-eef10a42-e01-r1",
+    "request_path": "requests/monster-a-tier-propdata-eef10a42-e01-r1.json",
+    "request_publication_commit": "3595402f1306c5c0f93463092cb27b246633843c",
     "assigned_worker": "leaner-e-01",
     "expected_runner_name": "Leaner"
   },
@@ -30,6 +30,8 @@
     "public_result": "ConcreteMonsterPackage n",
     "terminal_zero_input_package": true,
     "strict_well_founded_descent": true,
+    "canonical_path_data_stored_in_type": true,
+    "canonical_theorem_surface_is_nonempty_prop": true,
     "exact_canonical_path_uniqueness": true,
     "uses_generic_receiver": false,
     "uses_gate_typeclass_arguments": false,
@@ -38,6 +40,12 @@
     "uses_dummy_gate": false,
     "uses_selected_integer": false,
     "uses_theorem_equivalent_premise": false
+  },
+  "prop_data_repair": {
+    "prior_blocker": "The prior canonical Prop structure attempted to project Type-valued path data.",
+    "repair": "Store paths in CanonicalMonsterNormalFormData and ExactCanonicalMonsterNormalFormData; expose Nonempty wrappers as the public propositions.",
+    "prior_request_superseded": "monster-a-tier-decisive-dbe27bcd-e01-r1",
+    "repair_native_verification": "UNKNOWN"
   },
   "required_declarations": [
     "FactorExtrema.STRUCTURAL_FACTOR_EXTREMA",
@@ -53,6 +61,14 @@
     "FactorExtrema.Monster.MONSTER_THEOREM_DIRECT",
     "FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE",
     "FactorExtrema.Monster.MONSTER_THEOREM",
+    "FactorExtrema.Monster.CanonicalMonsterNormalFormData",
+    "FactorExtrema.Monster.CanonicalMonsterNormalForm",
+    "FactorExtrema.Monster.canonicalMonsterNormalFormData_of_certificate",
+    "FactorExtrema.Monster.MONSTER_THEOREM_CANONICAL_NORMAL_FORM",
+    "FactorExtrema.Monster.ExactCanonicalMonsterNormalFormData",
+    "FactorExtrema.Monster.ExactCanonicalMonsterNormalForm",
+    "FactorExtrema.Monster.exactCanonicalMonsterNormalFormData_of_canonical",
+    "FactorExtrema.Monster.MONSTER_THEOREM_EXACT_CANONICAL_NORMAL_FORM",
     "FactorExtrema.Monster.MONSTER_THEOREM_EXACT_CANONICAL_UNIVERSAL_ROOT",
     "FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_ROOT",
     "FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_POINTWISE"
@@ -86,7 +102,7 @@
   },
   "certification_decision_rule": {
     "all_required": [
-      "exact request/source/package/target/worker binding matched",
+      "exact repaired request/source/package/target/worker binding matched",
       "native state FINISHED",
       "native exit code 0",
       "all required declaration readouts present",
@@ -94,6 +110,7 @@
       "no sorryAx",
       "no project research axiom",
       "no theorem-equivalent premise",
+      "Prop-to-Type projection blocker absent",
       "strict-descent audit accepted",
       "canonical-object uniqueness audit accepted",
       "receiver-free dependency audit accepted",
