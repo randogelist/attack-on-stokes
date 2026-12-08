@@ -1,0 +1,346 @@
+{
+  "schema": "attack-on-stokes-extended-identity-roots-v8",
+  "version": "8.0.0",
+  "branch": "main",
+  "classification": "STATIC_SOURCE_INDEX_DELTA",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "evidence": {
+    "source_index_only": true,
+    "assistant_local_lean_run": false,
+    "kernel_audit_run": false,
+    "worker_assigned_by_this_index": false,
+    "compile_request_created_by_this_index": false,
+    "current_T3_endpoint_closed": false,
+    "current_R3_endpoint_closed": false,
+    "current_cross_domain_equivalence_closed": false,
+    "final_certification": false,
+    "database_admission": false,
+    "theorem_binary_publication": false
+  },
+  "status_classes": {
+    "EXACT_GENERIC_IDENTITY": "Lean theorem about abstract windows, measures, budgets, or Hilbert coordinates; no physical provider is manufactured.",
+    "CONDITIONAL_GENERIC_IDENTITY": "Exact theorem from explicit realization, coherence, measurability, escape, or full-support hypotheses.",
+    "OPEN_FIXED_LAW_PROVIDER": "Target-strength probability estimate under the specified fixed law.",
+    "OPEN_SPECIALIZATION": "Named T3 or R3 Strong Measureman endpoint not established by the indexed source.",
+    "OPEN_TRANSFER_TARGET": "Cross-domain transfer/equivalence target whose endpoint and law-preservation providers remain open.",
+    "HISTORICAL_COMPONENT_EVIDENCE": "Source-bound older native evidence for components only; not a current endpoint pass."
+  },
+  "roots": [
+    {
+      "id": "ID-SM-NULL-IDEAL-CONJUNCTION",
+      "declaration": "StrongMeasureman.NullIdeal.conull_forall_iff",
+      "kind": "theorem",
+      "class": "EXACT_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanNullSets.lean",
+      "statement": "A countable conjunction is conull exactly when every constituent event is conull, without a nesting assumption.",
+      "inputs": [
+        "NullIdeal"
+      ],
+      "limitation": "The abstract null ideal does not construct the prescribed Gaussian law or a physical exceptional set."
+    },
+    {
+      "id": "ID-SM-PROBABILITY-INTERSECTION",
+      "declaration": "StrongMeasureman.measure_iInter_eq_one_iff",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanProbability.lean",
+      "statement": "For measurable events under one probability law, the countable intersection has mass one exactly when every event has mass one.",
+      "inputs": [
+        "IsProbabilityMeasure",
+        "measurability of every event"
+      ],
+      "limitation": "The theorem does not prove any constituent event has full mass."
+    },
+    {
+      "id": "ID-SM-GLOBAL-ALL-WINDOWS",
+      "declaration": "StrongMeasureman.Windows.global_iff_all_windows",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanWindowCore.lean",
+      "statement": "An exact global witness with datum a exists exactly when every finite window has a witness with datum a, given an explicit realization of compatible quotient classes.",
+      "inputs": [
+        "Windows.Realization"
+      ],
+      "limitation": "The realization structure contains the substantive global gluing provider."
+    },
+    {
+      "id": "ID-SM-GLOBAL-COFINAL-WINDOWS",
+      "declaration": "StrongMeasureman.Windows.global_iff_cofinal_windows",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanWindowCore.lean",
+      "statement": "Any cofinal, possibly unordered collection of horizons characterizes existence of a global witness.",
+      "inputs": [
+        "Windows.Realization",
+        "cofinal horizon map"
+      ],
+      "limitation": "Cofinality does not create finite-window witnesses."
+    },
+    {
+      "id": "ID-SM-MISSING-GLOBAL-WINDOW",
+      "declaration": "StrongMeasureman.Windows.missing_global_iff_missing_window",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanWindowCore.lean",
+      "statement": "Failure of global representability is equivalent to failure on at least one finite window.",
+      "inputs": [
+        "Windows.Realization"
+      ],
+      "limitation": "The theorem localizes failure but does not show that a failure exists."
+    },
+    {
+      "id": "ID-SM-RANGE-INTERSECTION",
+      "declaration": "StrongMeasureman.Windows.range_global_eq_iInter",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanWindowSets.lean",
+      "statement": "The global trace image is exactly the intersection of all finite-window admitted trace images.",
+      "inputs": [
+        "Windows.Realization"
+      ],
+      "limitation": "The equality does not prove any finite-window image has full measure."
+    },
+    {
+      "id": "ID-SM-REGULAR-GAP-SUP",
+      "declaration": "StrongMeasureman.Windows.measure_regular_gap_eq_iSup",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanWindows.lean",
+      "statement": "The measure of the global regular-to-selected lift gap is the supremum of the finite-window lift-gap measures.",
+      "inputs": [
+        "Windows.Realization",
+        "measure on data"
+      ],
+      "limitation": "The theorem does not make the finite-window gaps null."
+    },
+    {
+      "id": "ID-SM-FULL-MASS-ALL-WINDOWS",
+      "declaration": "StrongMeasureman.Windows.full_measure_iff_all_windows",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanWindows.lean",
+      "statement": "The global trace image has probability one exactly when every measurable finite-window trace image has probability one.",
+      "inputs": [
+        "Windows.Realization",
+        "measurable finite-window images",
+        "fixed probability law"
+      ],
+      "limitation": "The identity does not supply finite-window full mass."
+    },
+    {
+      "id": "ID-SM-FINITE-SECTION-FAILURE",
+      "declaration": "StrongMeasureman.finiteSection_failure_identity",
+      "kind": "theorem",
+      "class": "EXACT_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanFiniteSections.lean",
+      "statement": "The admitted-complement mass splits exactly into infinite-budget mass and finite-budget nonadmitted mass, with the corresponding finite-section limits.",
+      "inputs": [
+        "measurable extended budget",
+        "measurable admitted event",
+        "soundness A subset {K < infinity}",
+        "fixed probability law"
+      ],
+      "limitation": "The identity does not prove either failure component has zero mass."
+    },
+    {
+      "id": "ID-SM-ADMISSION-FINITE-SECTIONS",
+      "declaration": "StrongMeasureman.admission_iff_finiteSection_coverage",
+      "kind": "theorem",
+      "class": "EXACT_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanFiniteSections.lean",
+      "statement": "Almost-sure admission is equivalent to covering arbitrarily close to unit probability by admitted data on one positive finite budget section.",
+      "inputs": [
+        "soundness A subset {K < infinity}",
+        "fixed probability law"
+      ],
+      "limitation": "One positive-mass or one fixed-tolerance section is insufficient."
+    },
+    {
+      "id": "ID-SM-NULL-BUDGET-TIGHT-SUBSEQUENCE",
+      "declaration": "StrongMeasureman.infiniteBudget_null_iff_exists_tight_subsequence",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanFiniteSections.lean",
+      "statement": "The infinite-supremum budget event is null exactly when one strictly increasing cutoff subsequence is asymptotically tight under the same law.",
+      "inputs": [
+        "measurability of every cutoff budget",
+        "pathwise escape on infinite supremum",
+        "fixed probability law"
+      ],
+      "limitation": "The theorem does not prove tightness for the native cutoff actions."
+    },
+    {
+      "id": "ID-SM-BUDGET-COVERAGE-TIGHT-SUBSEQUENCE",
+      "declaration": "StrongMeasureman.budget_coverage_iff_exists_tight_subsequence",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanFiniteSections.lean",
+      "statement": "Vanishing tail mass of the supremum budget is equivalent to one asymptotically tight cofinal subsequence under measurability and pathwise escape.",
+      "inputs": [
+        "measurability",
+        "pathwise escape",
+        "fixed probability law"
+      ],
+      "limitation": "This is the generic receiver beneath, not a proof of, T3 prefix tightness."
+    },
+    {
+      "id": "ID-SM-ATLAS-OPEN",
+      "declaration": "StrongMeasureman.isOpen_atlasTraces",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanAtlas.lean",
+      "statement": "The exact-readout event generated by selected strict GGH charts is open when the heat/readout map is continuous.",
+      "inputs": [
+        "continuous heat composed with datum map"
+      ],
+      "limitation": "Openness does not imply nonemptiness or full mass."
+    },
+    {
+      "id": "ID-SM-ATLAS-POSITIVE-MASS",
+      "declaration": "StrongMeasureman.measure_atlasTraces_pos",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanAtlas.lean",
+      "statement": "A nonempty open exact-readout atlas event has positive mass under a law positive on every nonempty open set.",
+      "inputs": [
+        "open-positive measure",
+        "continuous heat/readout map",
+        "nonempty atlas event"
+      ],
+      "limitation": "Positive mass is not probability one."
+    },
+    {
+      "id": "ID-SM-REPRESENTATIVE-AT-REFERENCE",
+      "declaration": "StrongMeasureman.representative_at_reference",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanAtlas.lean",
+      "statement": "An exact smooth graph hit with a bounded right inverse is its own strict GGH reference and yields a representative with zero correction and exact readout.",
+      "inputs": [
+        "smooth graph hit",
+        "bounded right inverse of the linearized graph"
+      ],
+      "limitation": "The theorem does not construct the exact hit or response inverse."
+    },
+    {
+      "id": "ID-SM-SMALL-ALL-WINDOWS",
+      "declaration": "StrongMeasureman.Periodic.small_admission_all_windows",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanSmallAtlas.lean",
+      "statement": "One horizon-independent critical smallness inequality gives an exact selected representative with the original readout on every positive finite periodic window.",
+      "inputs": [
+        "zero datum is smooth",
+        "zero reference is smooth",
+        "4 uniformKappa(nu) norm(a) < 1"
+      ],
+      "limitation": "The theorem covers a positive-radius sector, not all data."
+    },
+    {
+      "id": "ID-SM-SMALL-SECTOR-POSITIVE-MASS",
+      "declaration": "StrongMeasureman.Periodic.small_sector_open_pos",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanSmallAtlas.lean",
+      "statement": "The uniform periodic small-admission sector is open and has positive mass under a full-support law whose continuous critical trace map attains zero.",
+      "inputs": [
+        "open-positive measure",
+        "continuous datum map",
+        "zero in its range"
+      ],
+      "limitation": "Positive mass does not establish Strong Measureman."
+    },
+    {
+      "id": "ID-SM-GLOBAL-FORCING-GLUE",
+      "declaration": "StrongMeasureman.GlobalForcing.glue",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanGlobalForcing.lean",
+      "statement": "Compatible uniformly bounded local Bochner L2 forces on all integer windows glue uniquely to one half-line force with the same bound.",
+      "inputs": [
+        "window compatibility",
+        "one uniform L2 norm bound"
+      ],
+      "limitation": "The theorem does not prove compatibility or uniform bounds for physical responses."
+    },
+    {
+      "id": "ID-SM-HORIZON-INVERSE-NATURALITY",
+      "declaration": "StrongMeasureman.TorusHorizonResponse.restrict_inverse_of_linear",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanHorizonResponse.lean",
+      "statement": "If periodic linearized graph maps commute with horizon restriction, their registered two-sided inverses commute with restriction.",
+      "inputs": [
+        "linearized-map commutation with restriction",
+        "two-sided finite-window inverse laws"
+      ],
+      "limitation": "The commutation premise must be proved for the intended physical restriction."
+    },
+    {
+      "id": "ID-SM-HALFLINE-RESPONSE",
+      "declaration": "StrongMeasureman.TorusHorizonResponse.solve_halfLine_of_coherent",
+      "kind": "theorem",
+      "class": "CONDITIONAL_GENERIC_IDENTITY",
+      "source": "B-Tier-Major-Major/StrongMeasuremanHalfLineResponse.lean",
+      "statement": "A coherent uniformly bounded family of actual finite-window inverse responses has one unique half-line trace/force coordinate with the uniform inverse bound.",
+      "inputs": [
+        "coherence of finite-window responses",
+        "uniform graph bounds"
+      ],
+      "limitation": "Coherence is an explicit provider, not a theorem consequence here."
+    },
+    {
+      "id": "ID-SM-T3-PREFIX-TIGHTNESS",
+      "declaration": "T3_PREFIX_TIGHTNESS",
+      "kind": "analytical provider target",
+      "class": "OPEN_FIXED_LAW_PROVIDER",
+      "source": "endpoints/T3_FIXED_LAW_CLOSURE.md",
+      "statement": "For each positive viscosity and every epsilon, one finite threshold controls the projected-horizon action in probability at arbitrarily large physical cutoffs under the prescribed fixed Gaussian law.",
+      "inputs": [],
+      "limitation": "No uniform estimate for the actual native action is currently registered."
+    },
+    {
+      "id": "ID-SM-T3-ENDPOINT",
+      "declaration": "T3_STRONG_MEASUREMAN",
+      "kind": "specialization target",
+      "class": "OPEN_SPECIALIZATION",
+      "source": "endpoints/STRONG_MEASUREMAN_THEOREMS.md",
+      "statement": "The selected T3 torus GGH frontier has full mass for every positive viscosity under the prescribed fixed law.",
+      "inputs": [
+        "T3-C",
+        "T3-N",
+        "T3-P"
+      ],
+      "limitation": "The fixed-law CoverageRoute provider T3-P remains open; historical component work does not close the consolidated endpoint."
+    },
+    {
+      "id": "ID-SM-R3-ENDPOINT",
+      "declaration": "R3_STRONG_MEASUREMAN",
+      "kind": "specialization target",
+      "class": "OPEN_SPECIALIZATION",
+      "source": "endpoints/STRONG_MEASUREMAN_THEOREMS.md",
+      "statement": "The selected three-dimensional whole-space GGH frontier has full mass under the prescribed law for every positive viscosity.",
+      "inputs": [
+        "fixed law and measurability",
+        "native exact-readout spine",
+        "full-mass CoverageRoute"
+      ],
+      "limitation": "The endpoint remains open."
+    },
+    {
+      "id": "ID-SM-T3-R3-EQUIVALENCE",
+      "declaration": "T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN",
+      "kind": "cross-domain research target",
+      "class": "OPEN_TRANSFER_TARGET",
+      "source": "endpoints/MAIN_FRONTIER.txt",
+      "statement": "A fixed-law conditional transfer should identify the T3 and R3 Strong Measureman endpoints while preserving the native models, laws, readouts, and null gaps.",
+      "inputs": [
+        "law-preserving domain transfer",
+        "native action/readout transfer",
+        "selected-GGH soundness transfer",
+        "null-gap transfer"
+      ],
+      "limitation": "Both endpoints and the unconditional equivalence remain open; the transfer is not needed for direct all-cell MMSM assembly."
+    }
+  ]
+}
