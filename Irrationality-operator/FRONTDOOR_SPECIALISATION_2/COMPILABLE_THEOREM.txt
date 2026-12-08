@@ -13,15 +13,17 @@ READINESS CLASSIFICATION: COMPILABLE THEOREM
 B-TIER INDEXED PAPER DERIVATION: COMPLETE (7/7)
 CONDITIONAL FORMAL ASSEMBLY: PRESENT IN LEAN SOURCE
 UNCONDITIONAL NATIVE IMPLEMENTATION: PENDING
-CURRENT NATIVE WORK PASS: NOT ESTABLISHED BY THIS RECORD
-FINAL CERTIFICATION / DATABASE ADMISSION / THEOREM-BINARY: NOT ESTABLISHED
+NATIVE VERIFICATION / FINAL CERTIFICATION: NOT REQUIRED FOR THIS CLASSIFICATION
 
 Meaning of classification:
 The complete indexed paper route is available and the explicit
 conditional Lean capstone exists. No unresolved research conjecture
 has been identified in the indexed route. COMPILABLE THEOREM is a
-readiness designation for implementation and native work checking,
-not a claim that the unconditional target currently compiles.
+readiness designation based on the completed B-Tier derivation and
+conditional Lean assembly. Native verification, final certification,
+database admission and binary publication are not requirements or
+outstanding tasks of this designation. This does not claim that the
+unconditional target currently compiles.
 
 1. FROZEN TARGET
 
@@ -82,7 +84,8 @@ Existing conditional module: FRONTDOOR_SPECIALISATION_2.Main_uncompiled
 4. EVIDENCE AND EXECUTION BOUNDARY
 
 The user's designation is not an A-Tier promotion or compilation
-authorization. Conditional source assembly is distinct from a
+authorization. Native verification and final certification are outside
+the scope of this designation, not pending criteria. Conditional source assembly is distinct from a
 matching native work-pass receipt. A historical conditional receipt,
 if established, retains its exact source/worker/target scope and
 cannot certify the current relocated or future unconditional source.

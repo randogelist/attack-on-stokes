@@ -341,7 +341,7 @@ The capstone imports only the seven `SUB_PACKAGE_MAIN` entry points. Cross-AX de
 - The present target is linear independence of constructed Dirichlet L-series over K_Dir. It is deliberately weaker than algebraic independence.
 - The canonical indexed route uses Dedekind independence of multiplicative functions and primitive coefficient separation; no prime-distribution theorem is required.
 - The parent FRONTDOOR theorem and its A-Tier evidence remain unchanged.
-- The seven B-Tier indexes and conditional Lean assembly support the user-assigned COMPILABLE THEOREM readiness designation. AX02–AX06 still require theorem-backed native providers. No current-source native work pass or final certification is established by this designation.
+- The seven B-Tier indexes and conditional Lean assembly support the user-assigned COMPILABLE THEOREM readiness designation. AX02–AX06 still require theorem-backed native providers. Native verification and final certification are not required for this designation; it does not assert either has occurred.
 - Prepared source, native work pass, final certification, database admission, and published binary remain separate evidence stages.
 
 ## 8. Source anchors
