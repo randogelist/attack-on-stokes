@@ -141,7 +141,8 @@ theorem exists_coCountable_codes_of_finite_relation_fibers
     by_contra hne
     have hmem : c ∈ Bad := by
       exact Set.mem_iUnion.mpr ⟨⟨g, hne⟩, hg⟩
-    exact (Set.mem_compl_iff.mp hc) hmem
+    change c ∉ Bad at hc
+    exact hc hmem
 
 /-- Exact universal target. It is stated for an arbitrary countable field
 embedded in the complex numbers; in particular it can be instantiated with
