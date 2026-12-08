@@ -1,6 +1,7 @@
 import Zeta7Native.PoleMomentPencil_uncompiled
 import Zeta7Spine.NativeMomentCompatibility_uncompiled
 import Mathlib.Algebra.Polynomial.Degree.Support
+import Mathlib.Data.Finset.Sort
 
 /-!
 N04/N05 exact finite pole-pencil compatibility candidate. The original
@@ -266,5 +267,55 @@ theorem original_pencil_has_native_readout {h : Nat} (W : ℚ[X])
       toPolynomial (momentDeterminantCore w poles) = Ref.momentDeterminant W poles := by
   obtain ⟨w, hw⟩ := toPolynomial_surjective W
   exact ⟨w, hw, by rw [native_pole_moment_determinant_eq, hw]⟩
+
+/-- Each multiplication by a monic power has its exact polynomial readout. -/
+theorem mulMonicPower_toPolynomial (a : ℚ) (m : Nat) (p : RatPolynomial) :
+    toPolynomial (mulMonicPower a m p) =
+      (X + C a) ^ m * toPolynomial p := by
+  induction m with
+  | zero => simp [mulMonicPower]
+  | succ m ih =>
+      rw [mulMonicPower, toPolynomial_mulAffine, ih, pow_succ]
+      simp only [map_one, mul_one]
+      ring
+
+private theorem weightFold_toPolynomial (zs : List Nat) (m : Nat)
+    (p : RatPolynomial) (hn : zs.Nodup) :
+    toPolynomial (zs.foldl
+      (fun q a => mulMonicPower ((a : Rat) ^ (2 : Nat)) m q) p) =
+      (∏ a ∈ zs.toFinset, (X + C ((a : ℚ) ^ (2 : Nat))) ^ m) *
+        toPolynomial p := by
+  induction zs generalizing p with
+  | nil => simp
+  | cons a zs ih =>
+      have h := List.nodup_cons.mp hn
+      have ha : a ∉ zs.toFinset := by simpa using h.1
+      rw [List.foldl_cons, ih _ h.2, mulMonicPower_toPolynomial,
+        List.toFinset_cons, Finset.prod_insert ha]
+      ring
+
+/-- The concrete numerator generator, not just an existential encoding. -/
+theorem weightCore_eq_of_nodup (zs : List Nat) (m : Nat) (hn : zs.Nodup) :
+    toPolynomial (weightCore zs m) =
+      Zeta7Spine.AffineMomentDeterminant.weightPolynomial zs.toFinset m := by
+  unfold weightCore Zeta7Spine.AffineMomentDeterminant.weightPolynomial
+  rw [weightFold_toPolynomial _ _ _ hn]
+  simp [toPolynomial]
+
+/-- A deterministic sorted enumeration realizes the original finite zero set. -/
+theorem weightCore_sorted_eq (s : Finset Nat) (m : Nat) :
+    toPolynomial (weightCore (s.sort (· ≤ ·)) m) =
+      Zeta7Spine.AffineMomentDeterminant.weightPolynomial s m := by
+  rw [weightCore_eq_of_nodup _ _ (Finset.sort_nodup s (· ≤ ·)),
+    Finset.sort_toFinset]
+
+/-- Exact readout of the generated native determinant for the original
+weight family, including the empty zero set and multiplicity zero. -/
+theorem generated_pencil_eq {h : Nat} (s : Finset Nat) (m : Nat)
+    (poles : Fin h → Nat) :
+    toPolynomial (momentDeterminantCore (weightCore (s.sort (· ≤ ·)) m) poles) =
+      Ref.momentDeterminant
+        (Zeta7Spine.AffineMomentDeterminant.weightPolynomial s m) poles := by
+  rw [native_pole_moment_determinant_eq, weightCore_sorted_eq]
 
 end Zeta7Spine.NativePoleMomentCompatibility
