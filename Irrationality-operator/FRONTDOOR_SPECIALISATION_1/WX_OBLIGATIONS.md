@@ -6,6 +6,8 @@ The single target is FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE. 
 
 ## WX01 — WX_PADIC_RESIDUE_MAP
 
+[Endpoint folder](WX_PADIC_RESIDUE_MAP/README.md).
+
 Construct, for each admissible prime \(p\) and truncation \(K\), an exact rational linear map
 
 \[
@@ -25,6 +27,8 @@ Required output:
 The paper's local blocks are inputs for this derivation, not a definition of the full map.
 
 ## WX02 — WX_KREIN_PADIC_INTERSECTION
+
+[Endpoint folder](WX_KREIN_PADIC_INTERSECTION/README.md).
 
 Define
 
@@ -46,6 +50,8 @@ The positive cone \(V_K^+\) must be the actual subspace from the source theorem,
 
 ## WX03 — WX_FIXED_PRIME_SCALING
 
+[Endpoint folder](WX_FIXED_PRIME_SCALING/README.md).
+
 Construct a growing sequence of admissible truncations \(K\to\infty\) for each fixed prime \(p\in\mathcal P_0\), with
 
 \[
@@ -57,6 +63,8 @@ This is a separate obligation. The cited outer-range local theorem has \(K/2<p\l
 The inner-range multi-pole results may help, but their exact hypotheses must be checked before using them for fixed \(p\).
 
 ## WX04 — WX_PRIME_LOCAL_SPECTRAL_LIMIT
+
+[Endpoint folder](WX_PRIME_LOCAL_SPECTRAL_LIMIT/README.md).
 
 For each fixed \(p\), restrict the actual Beukers pencil to \(W_{p,K}\), form
 
@@ -77,7 +85,11 @@ Prove:
 
 Compactness supplies subsequential existence only. It does not supply uniqueness or prime separation.
 
+The unscaled relative-pencil normalization in the displayed construction also has a spectral-collapse obstruction, recorded in the WX04 endpoint folder. Any replacement must establish a nondegenerate, prime-sensitive limit before WX05 can be instantiated.
+
 ## WX05 — WX_PRIME_COVARIANCE_MOMENT_RANK
+
+[Endpoint folder](WX_PRIME_COVARIANCE_MOMENT_RANK/README.md).
 
 This is the principal arithmetic-to-algebraic bridge.
 
@@ -107,11 +119,13 @@ d\sigma_{p_i,c,z_0}(t)=
 \left(\frac1{z_0-t}-\mathscr R_{p_i,c}(z_0)\right)d\nu_{p_i}(t),
 \]
 
-together with no atom at zero. The Hausdorff moment uniqueness argument then gives full rank among arbitrarily late moment vectors.
+are linearly independent as signed measures, with no atom at zero. The Hausdorff moment uniqueness argument then gives full rank among arbitrarily late moment vectors.
 
 The required independence must be derived from the prime-local construction. It is not supplied by positivity alone. The selected block must be fixed from the prime tuple, evaluation point, and lower cutoff before the complementary digits are sampled; this fixed-block quantifier is what permits the uniform Fubini/Schwartz–Zippel bound. Pointwise linear independence of covariance measures for each complement only supplies a complement-dependent late block. Uniformizing that choice to a single block valid for almost every complement is a separate part of WX05.
 
 ## WX06 — WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE
+
+[Endpoint folder](WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE/README.md).
 
 Prove the exact finite-block lemma:
 
@@ -127,9 +141,13 @@ This is a proof obligation with an elementary algebraic proof once WX05 is avail
 
 ## WX07 — WX_FUNCTION_SPECIALISATION
 
+[Endpoint folder](WX_FUNCTION_SPECIALISATION/README.md).
+
 Prove the rational evaluation reduction: every nonzero polynomial over \(\mathbb Q(z)\) has a rational specialization \(z_0>1\) at which it remains a nonzero polynomial over \(\mathbb Q\), avoiding all coefficient poles. This turns scalar generic algebraic independence at rational \(z_0\) into algebraic independence of analytic functions over \(\mathbb Q(z)\).
 
 ## WX08 — WX_FRONTDOOR_HAUSDORFF_TRANSFER
+
+[Endpoint folder](WX_FRONTDOOR_HAUSDORFF_TRANSFER/README.md).
 
 Use the already proved FRONTDOOR scale relation
 
@@ -140,6 +158,8 @@ N_nD_n^s\to L_{b,s}\in(0,\infty)
 to show that every uniform-product-null set of codes has \(\mathcal H^s\)-null image. This is a new transfer lemma for the specialization, but it uses only the exact parent cylinder estimates.
 
 ## WX09 — WX_AX_PRIME_FAMILY_IDENTIFICATION
+
+[Endpoint folder](WX_AX_PRIME_FAMILY_IDENTIFICATION/README.md).
 
 Optional AX transport, required only if the spectral construction is claimed to be an instance of the registered HVR/AHVR/AHVRPNT endpoints:
 
