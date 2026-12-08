@@ -194,7 +194,9 @@ theorem thetaRemainder_norm_le_four (t : ℝ) (ht : 1≤t) :
   have h := THETA_REMAINDER_DECAY t ht
   have he : Real.exp (-t)≤1 :=
     Real.exp_le_one_iff.mpr (by linarith)
-  exact h.trans (by nlinarith [mul_nonneg (by norm_num : (0:ℝ)≤4) (Real.exp_nonneg (-t))])
+  calc
+    _ ≤ 4*Real.exp (-t) := h
+    _ ≤ 4 := mul_le_mul_of_nonneg_left he (by norm_num)
 
 /-- Explicit derivative envelope for the prefactor on the entire moment
     integration range [1,T]. -/
