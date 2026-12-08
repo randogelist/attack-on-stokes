@@ -18,10 +18,10 @@ open ScaledReciprocalTailBKQRHerglotzRib
 
 The V18 tail interface still accepts an arbitrary family of finite profiles and
 then separately asks for a finite BKQR-coordinate representation at every
-truncation.  Here the finite profiles are defined directly as the first `N`
+truncation. Here the finite profiles are defined directly as the first `N`
 terms of one visible plus/minus coefficient expansion.
 
-Consequently the finite-coordinate representation is definitional.  The only
+Consequently the finite-coordinate representation is definitional. The only
 analytic input left on this edge is the scaled reciprocal estimate for the
 remainder of that explicit expansion.
 -/
@@ -100,8 +100,7 @@ def BKQRHerglotzCoefficientExpansion.finiteRepresentation
     (N : ℕ) :
     FiniteBKQRHerglotzRepresentation
       B
-      (C.toScaledReciprocalTailData.toTailMajorantData
-        .toTruncationData.approximation N) where
+      (C.toScaledReciprocalTailData.toTailMajorantData.toTruncationData.approximation N) where
   support := fun _ => Finset.range N
   plusCoeff := C.plusCoeff
   minusCoeff := C.minusCoeff
