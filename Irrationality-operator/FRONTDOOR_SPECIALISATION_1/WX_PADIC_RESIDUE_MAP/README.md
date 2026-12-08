@@ -34,6 +34,10 @@ The paper's local blocks are inputs for this derivation, not a definition of the
 
 Derive the exact residue operator on a specified rational polynomial space. Distinguish rational linear equalities from congruence conditions on a lattice; a congruence kernel is not automatically a Q-linear subspace.
 
+## B-Tier native package index
+
+The dependency and source map is recorded in [B_TIER_NATIVE_INDEX.md](B_TIER_NATIVE_INDEX.md). It distinguishes verified native library APIs from source-level research inputs and leaves the source-to-matrix construction explicitly open.
+
 ## Evidence boundary
 
 This folder reserves one endpoint of the existing spine; it declares no new axiom and claims no proof or compilation. See [WX register](../WX_OBLIGATIONS.md), [proof spine](../PROOF_SPINE.md), and [source audit](../SOURCE_AUDIT.md).
