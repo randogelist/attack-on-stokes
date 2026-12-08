@@ -60,27 +60,25 @@ phase:     build
 exit:      1
 ```
 
-V22 r4 established useful diagnostic progress only:
+V22 r4 reached and built:
 
 ```text
-TruncatedBKQRHerglotzRib                         built
-PublicFrontdoorV16                               built
-TailMajorantBKQRHerglotzRib                      built
-PublicFrontdoorV17                               built
-ScaledReciprocalTailBKQRHerglotzRib              failed
+TruncatedBKQRHerglotzRib
+PublicFrontdoorV16
+TailMajorantBKQRHerglotzRib
+PublicFrontdoorV17
 ```
 
-The truncation theorem printed only the ordinary logical axioms
-`propext`, `Classical.choice`, and `Quot.sound`; the earlier `sorryAx` signal
-was removed from that layer. The next failure was the conversion
+It then failed in `ScaledReciprocalTailBKQRHerglotzRib`.  The limit statement
+was correct, but broad simplification turned
 
 ```text
 dist (C/(n+1)) 0 < ε
 ```
 
-to the signed inequality `C/(n+1) < ε`: simplification normalized the distance
-to `|C|/|n+1|`. The source now rewrites `Real.dist_eq`, `sub_zero`, and the
-proved nonnegativity in three explicit steps.
+into an absolute-value quotient while the goal retained the signed quotient.
+The repair now rewrites `Real.dist_eq`, `sub_zero`, and the separately proved
+nonnegativity in explicit steps.
 
 Repair source:
 
@@ -98,32 +96,27 @@ worker:     leaner-e-01
 target:     +MasterPackage.CurrentTopDownAuditV22:leanArts
 ```
 
-The immutable request is published. This establishes only:
-
-```text
-SUBMITTED
-```
-
-No later queue, compiler, or terminal state has been read for r5. Missing later
-observation remains `UNKNOWN`; submission is not a pass.
+The immutable request is published. This establishes only `SUBMITTED`. No later
+queue, compiler, or terminal state has been read for r5; missing later
+observation remains `UNKNOWN`.
 
 ---
 
 ## Current source frontier
 
 ```lean
-MasterPackage.PublicFrontdoorV28.
-  NATIVE_CAYLEY_MASTER_PACKAGE_CANONICAL_ALL_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V28
+MasterPackage.PublicFrontdoorV29.
+  NATIVE_CAYLEY_MASTER_PACKAGE_REDUCED_CANONICAL_GP_PUBLIC_CONDITIONAL_CLOSURE_V29
 
-MasterPackage.FrontierV20.
-  NATIVE_CAYLEY_MASTER_FRONTIER_V20_CLOSES_V28
+MasterPackage.FrontierV21.
+  NATIVE_CAYLEY_MASTER_FRONTIER_V21_CLOSES_V29
 ```
 
 Prepared audit binding:
 
 ```text
-source:    689bccba79e13a80e09c545568fe2e561b47dfae
-target:    +MasterPackage.CurrentTopDownAuditV28:leanArts
+source:    3ab68350664d47818972fcb303c635ea12211fb2
+target:    +MasterPackage.CurrentTopDownAuditV29:leanArts
 request:   NOT SUBMITTED
 terminal:  UNKNOWN
 ```
@@ -131,10 +124,10 @@ terminal:  UNKNOWN
 Classification:
 
 ```text
-B_TIER_CANONICAL_ALL_SECTOR_GP_PREPARED_UNVERIFIED
+B_TIER_REDUCED_FIVE_SECTOR_GP_PREPARED_UNVERIFIED
 ```
 
-V28 is source-prepared. It has not received a native work check.
+V29 is source-prepared. It has not received a native work check.
 
 ---
 
@@ -216,8 +209,8 @@ one complete countable presentation of primitive-character/test tasks
 ```
 
 Each GP coordinate is the literal sharp prime statistic, with the literal sharp
-zero statistic as target. The endpoint reconstruction field proves the
-presented coordinate limits.
+zero statistic as target. The endpoint reconstruction field itself proves every
+presented one-point coordinate limit.
 
 ### Affine correlation
 
@@ -236,37 +229,27 @@ normalized-correlation GP convergence
 These are explicit finite-window or tail indicators. Their convergence laws
 are theoremically equivalent to the corresponding AHVR sectors.
 
-No sectorwise AHVR/GP equivalence remains as a V28 frontier field.
+No sectorwise AHVR/GP equivalence remains as a V29 frontier field.
 
 ---
 
-## Canonical all-sector GP master
+## Canonical all-sector GP carrier
 
-V27 still accepted an arbitrary background Hausdorff tower `M`. The nested
-provider construction subsequently overrides all six constructors:
-
-```text
-zeroLine
-onePoint
-affineCorrelation
-affineTail
-twinPair
-goldbachReflection
-```
-
-V28 therefore fixes one zero background:
+V27 accepted an arbitrary background Hausdorff tower `M`, even though the
+provider construction overrides all six sector coordinates. V28 removed that
+irrelevant degree of freedom by fixing:
 
 ```lean
 MasterPackage.CanonicalAllSectorGPMasterV28.zeroBackgroundHausdorffData
 ```
 
-and defines the canonical provider-determined tower:
+and defining:
 
 ```lean
 MasterPackage.CanonicalAllSectorGPMasterV28.canonicalAllSectorHausdorffData
 ```
 
-The single logical root is:
+The full canonical GP law is:
 
 ```lean
 MasterPackage.CanonicalAllSectorGPMasterV28.MASTER_FORMULATION_GP_CANONICAL
@@ -279,8 +262,55 @@ MASTER_AHVR_IFF_CANONICAL_GP
 CANONICAL_GP_IFF_SIX_SECTORS
 ```
 
-Thus the arbitrary background moment parameter is no longer a public input.
 This is a representation reduction, not a proof of the remaining GP law.
+
+---
+
+## Reduced five-sector GP root
+
+The full canonical GP formulation still quantified over the one-point
+coordinate, although `OnePointGPRealization` already proves that coordinate.
+V29 removes it from the conjectural root.
+
+The reduced formulation is:
+
+```lean
+MasterPackage.ReducedCanonicalGPMasterV29.MASTER_FORMULATION_GP_REDUCED
+```
+
+It contains exactly:
+
+```text
+zeroLine
+affineCorrelation
+affineTail
+twinPair
+goldbachReflection
+```
+
+The omitted coordinate is:
+
+```text
+onePoint
+```
+
+and it is reconstructed from the endpoint provider by:
+
+```lean
+CANONICAL_GP_OF_REDUCED_GP
+```
+
+The exact normal forms are:
+
+```lean
+CANONICAL_GP_IFF_REDUCED_GP
+MASTER_AHVR_IFF_REDUCED_GP
+REDUCED_GP_IFF_SIX_SECTORS
+```
+
+Thus the V29 GP root contains five unresolved sector limits rather than six.
+The one-point endpoint and task presentation remain explicit provider data; only
+the redundant one-point convergence hypothesis has disappeared.
 
 ---
 
@@ -309,19 +339,20 @@ BKQR/Herglotz formulation equivalence.
 
 ---
 
-## Current V20 frontier
+## Current V21 frontier
 
 The current source frontier has exactly three obligation groups:
 
 ```text
 1. explicit AHVR/GP provider packet
-2. one canonical common GP formulation
+2. five reduced canonical GP sector limits
 3. one genuine interpolating BKQR/Herglotz series
 ```
 
 Removed from the frontier:
 
 ```text
+one-point GP convergence input
 arbitrary background Hausdorff tower
 six separate AHVR sector assumptions
 six sectorwise AHVR<->GP equivalence assumptions
@@ -375,9 +406,9 @@ V22 r2 diagnostic:          FINISHED / BUILD EXIT 1
 V22 r3 diagnostic:          FINISHED / BUILD EXIT 1
 V22 r4 diagnostic:          FINISHED / BUILD EXIT 1
 V22 r5 request:             SUBMITTED; later state UNKNOWN
-V28 source:                 PUBLISHED
-V28 request:                NOT SUBMITTED
-V28 native work pass:       NOT ESTABLISHED
+V29 source:                 PUBLISHED
+V29 request:                NOT SUBMITTED
+V29 native work pass:       NOT ESTABLISHED
 final certification:        NONE
 database admission:         NONE
 theorem-binary publication: NONE
