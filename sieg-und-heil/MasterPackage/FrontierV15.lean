@@ -22,14 +22,15 @@ open NativeCayleyMinimalAX
 
 Affine-tail, twin, and Goldbach representation ribs are theoremic in the common
 arithmetic moment tower.  The active representation frontier is reduced to
-zero-line, one-point, and full quantitative affine correlation.
+zero-line, one-point, and full quantitative affine correlation.  Its
+interpolating-series field is actual data, so the carrier lives in `Type`.
 -/
 
 structure MASTER_FRONTIER_V15
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
     (D : GenuineHerglotzData)
-    (AX : MinimalAXInputs) : Prop where
+    (AX : MinimalAXInputs) where
   SECTORS :
     SixSectorObligationsMinimal U AX
   AHVR_GP_THREE_SECTOR_BRIDGES :
@@ -62,7 +63,7 @@ theorem MASTER_FRONTIER_V15_CLOSES_V23
 abbrev NATIVE_CAYLEY_MASTER_FRONTIER_V15
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
-    (D : GenuineHerglotzData) : Prop :=
+    (D : GenuineHerglotzData) :=
   MASTER_FRONTIER_V15 U M D NATIVE_CAYLEY_MINIMAL_AX_INPUTS
 
 /-- Native-Cayley V15 frontier closes the current V23 capstone. -/
