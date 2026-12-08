@@ -1,0 +1,197 @@
+WX09 | B-TIER NATIVE PACKAGE INDEX
+===================================
+Project: randogelist/attack-on-stokes
+Branch: main
+Scope: Irrationality-operator/FRONTDOOR_SPECIALISATION_1/WX_AX_PRIME_FAMILY_IDENTIFICATION
+Subject: Optional AX family identification
+Parent target: FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE
+Source inspection: 0ad257c86a99592067c2748d6c5dfe60e1678805
+Foundation: Lean 4.33.0 / vendored NativeMathlib433
+Mathlib source pin: db584cd6d46c92f209a44c0f1c829460d327499d
+Provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78 (unchanged)
+Classification: B-Tier indexed mathematical derivation; uncompiled.
+
+1. FIXED ENDPOINT CONTRACT
+--------------------------
+WX09 is OPTIONAL. It extends the mandatory WX01-WX08 core and does
+not supply missing WX04/WX05 evidence. Fix the actual prime family P,
+the same limiting measure family nu, an independently specified
+actualPrimeStatistic:PrimeIndex P -> N -> TestFunction -> R,
+and actualDeterminant:PrimeIndex P -> C -> C.
+
+The existing WX_AX_PRIME_FAMILY_IDENTIFICATION record contains
+hvr(p):HVRPositiveResolvent, ahvr(p):PrincipalAHVR,
+pnt(p):PrincipalAHVRPNT for each prime, with the seven exact links:
+  hvr_measure_eq
+  hvr_moment_eq
+  hvr_resolvent_eq
+  ahvr_measure_eq
+  ahvr_determinant_eq
+  primeStatistic_eq
+  zeroStatistic_eq
+
+The target links actual spectral measures, normalized moments,
+the power-series resolvent, the actual determinant, the actual
+prime statistic and the actual zero statistic. Do not select
+unrelated AX inhabitants merely because their types match.
+
+2. NATIVE PROJECT PACKAGE INDEX
+-------------------------------
+N00  FRONTDOOR_SPECIALISATION_1/Core_uncompiled.lean:
+     actual shared carriers, measures and Stieltjes responses.
+N01  WX_PRIME_LOCAL_SPECTRAL_LIMIT/Input_uncompiled.lean and B-Tier.txt:
+     actual chosen spectral family, positive scales and subsequences.
+N02  Main_uncompiled.lean: WXInputs, T3Target and mandatory receiver.
+N03  WX_AX_PRIME_FAMILY_IDENTIFICATION/Input_uncompiled.lean:
+     frozen primewise family and all matching equations.
+N04  MainAX_uncompiled.lean:
+     AllWXInputs, FRONTDOOR_T3_WITH_AX_IDENTIFICATION.
+     Existing conditional primewise reconstruction receiver.
+N05  langlands-assembly/LanglandsAssembly/NativeEndpoints.lean:
+     HVRPositiveResolvent, PrincipalAHVR, PrincipalAHVRPNT,
+     NativeEndpointBatch; exact abstract record fields.
+     HVR contains its own probability, moments and log-derivative
+     identifications. AHVR contains operator/spectral/zero-measure,
+     determinant/amplitude and ODE fields. AHVRPNT contains the
+     prime/zero reconstruction and positivity contracts.
+N06  langlands-assembly/LanglandsAssembly/ATierableAxiomEndpoints.lean:
+     registered copied research-axiom inhabitants, if retained.
+     Provenance only; not a theorem-proved family of actual WX04
+     objects. Do not import them to hide unresolved premises.
+N07  sieg-und-heil/MasterPackage/RegisteredTwinRibs.lean,
+     AXTwinLink.lean: existing exact selected-object matching pattern.
+     AXOnePointLink is deprecated; no universal identification follows.
+N08  NativeMathlib433 / Mathlib.MeasureTheory.Measure.ResolventTransform,
+     Mathlib.MeasureTheory.Integral.Bochner.Basic:
+     compact support, transform equality, moments and kernel changes.
+N09  NativeMathlib433 / matrix spectral theorem, operator functional
+     calculus and trace-class determinant infrastructure:
+     candidate adapters for the actual Beukers operator and limit.
+     Exact suitable APIs and the substantive infinite-limit identities
+     must be established, not inferred from generic matrix facts.
+N10  NativeMathlib433 / order/filter limits:
+     transport of Tendsto along equal statistics and measures.
+N11  WX05/B-Tier.txt (under the full WX05 folder name):
+     separate covariance-rank requirement. No optional AX identity
+     is a substitute for this requirement.
+
+3. NUMBERED SUPPLICATIONS (PROPOSED)
+------------------------------------
+WX09.01 supplication_01 / ActualFamilyReadout_uncompiled.lean
+  Define the actual determinant and actual prime statistic
+  independently from the WX09 record, preserving normalization,
+  cutoff and test-function conventions. This is not a free
+  redefinition designed to make equalities reflexive.
+  State: OPEN source-dependent identification.
+WX09.02 supplication_02 / HVRMeasureMoments_uncompiled.lean
+  Identify the HVR measure and normalized moment sequence with
+  nu_p and its actual moments. The probability/support fields
+  may be inherited from WX04; the actual endpoint identities
+  cannot be obtained from those fields alone.
+  State: conditional transport, actual identification OPEN.
+WX09.03 supplication_03 / HVRResolvent_uncompiled.lean
+  Prove the exact HVR resolvent equality on |z|<1. For z!=0,
+  the HVR kernel 1/(1-z*t) equals z^(-1)/(z^(-1)-t).
+  At z=0 its integral is 1. This is a direct analytic kernel
+  bridge to baseStieltjes; it does not prove the actual registered
+  log-derivative germ/upper-half-plane identification.
+  State: kernel identity elementary, source matching OPEN.
+WX09.04 supplication_04 / AHVROperator_uncompiled.lean
+  Establish the real self-adjoint/operator/vector realization,
+  its actual spectral and zero measures, and any required
+  reference-trace summability and ODE. Match the precise
+  PrincipalAHVR fields. Finite symmetric matrices alone do not
+  produce this registered limiting operator.
+  State: OPEN actual operator/source identification.
+WX09.05 supplication_05 / AHVRDeterminant_uncompiled.lean
+  Identify the actual determinant and amplitude with the
+  registered determinant on the same operator family.
+  State: OPEN; normalization and possible limit must be proved.
+WX09.06 supplication_06 / AHVRPNTReconstruction_uncompiled.lean
+  Identify the independently defined prime statistic and zero
+  statistic with the actual measure integrals. Establish the
+  registered reconstruction rather than defining the statistic
+  as its proposed limit. State: OPEN arithmetic provider.
+WX09.07 main-endpoints / Assembly_uncompiled.lean
+  Construct the existing matching record from the exact seven
+  links and actual native endpoint family; expose the existing
+  MainAX conditional receiver and limit transport.
+  State: receiver prepared, providers unresolved.
+
+4. B-TIER CONDITIONAL DERIVATION
+---------------------------------
+For a supplied WX09 record the AHVRPNT reconstruction field gives
+
+  Tendsto (fun X => (pnt p).primeStatistic X f) atTop
+    (nhds ((pnt p).zeroStatistic f)).
+
+Rewrite primeStatistic_eq and zeroStatistic_eq. This yields exactly
+
+  Tendsto (fun X => actualPrimeStatistic p X f) atTop
+    (nhds (integral f dnu_p)).
+
+Conjoin the mandatory FDSP1 T3Target from the core with the HVR
+and AHVR measure equalities and actual determinant equality. This
+is the existing theorem FRONTDOOR_T3_WITH_AX_IDENTIFICATION,
+with prepared proof body. The implication is straightforward
+and does not prove the matching-record inhabitant.
+
+The bare PrincipalAHVR type has abstract Hilbert and Operator
+types and a supplied selfAdjointPredicate. A purely formal
+inhabitant of those abstract fields is NOT evidence that the
+actual Beukers limiting operator is the registered operator.
+Similarly a tautologically selected primeStatistic or determinant
+cannot establish the intended arithmetic identification. Keep
+the actual-object provenance explicit.
+
+5. PUBLIC SUBPACKAGE STRUCTURE (PROPOSED)
+----------------------------------------
+WX_AX_PRIME_FAMILY_IDENTIFICATION/
+  SUB_PACKAGE_MAIN.lean
+  Input_uncompiled.lean
+  B-Tier.txt
+  supplication_01/ActualFamilyReadout_uncompiled.lean
+  supplication_02/HVRMeasureMoments_uncompiled.lean
+  supplication_03/HVRResolvent_uncompiled.lean
+  supplication_04/AHVROperator_uncompiled.lean
+  supplication_05/AHVRDeterminant_uncompiled.lean
+  supplication_06/AHVRPNTReconstruction_uncompiled.lean
+  main-endpoints/Assembly_uncompiled.lean
+
+Preserve the optional import direction. Input currently imports
+Main_uncompiled and LanglandsAssembly.NativeEndpoints. Do NOT
+make mandatory Main import the WX09 facade; that creates a cycle
+and changes the core dependency contract. Use MainAX as the
+optional consumer, keeping it outside the mandatory closure.
+The optional package dependency/registration must be checked
+before attempting a native work request.
+
+6. PUBLIC ENDPOINT REGISTER
+---------------------------
+Existing:
+  WX_AX_PRIME_FAMILY_IDENTIFICATION
+  AllWXInputs
+  FRONTDOOR_T3_WITH_AX_IDENTIFICATION
+Proposed:
+  WX09_ACTUAL_FAMILY_READOUT
+  WX09_HVR_MEASURE_MOMENTS
+  WX09_HVR_RESOLVENT_MATCH
+  WX09_AHVR_OPERATOR_MATCH
+  WX09_AHVR_DETERMINANT_MATCH
+  WX09_AHVRPNT_STATISTIC_MATCH
+  WX09_CONSTRUCTED_OF_EXACT_MATCHES
+
+7. RESEARCH AND EVIDENCE BOUNDARY
+---------------------------------
+The optional matching implication already has prepared source.
+The real source-to-registered-family identifications are open
+research obligations, not consequences of the abstract record
+definitions or of the core FDSP1 statement. The target is not
+an unconditional AX closure. No extra AX assumption is added
+to WX01-WX08. WX09 is indexed, not mathematically discharged.
+
+No Lean, Lake, kernel audit, explicit hashing, CI scheduling or worker
+state polling was performed. No worker was assigned for this task.
+No native work pass, final certification, database admission,
+binary publication, provider-pin adoption or project-goal change
+is claimed. This commit adds the TXT index only.
