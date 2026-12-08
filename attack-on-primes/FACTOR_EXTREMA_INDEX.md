@@ -228,7 +228,37 @@ LOG_DIVISOR_EXPECTATION_ZERO
 GIBBS_COMPLEMENT_DUALITY
 ```
 
-### 11. Prime-support semilattice
+### 11. Centered moments, variance, and entropy
+
+Files:
+
+- [`FactorExtremaMoments.lean`](FactorExtremaMoments.lean)
+- [`FactorExtremaMomentsWorkCheck.lean`](FactorExtremaMomentsWorkCheck.lean)
+
+Complementation negates the centered log coordinate and transports the
+`s`-Gibbs law to the `(-s)`-law. Hence the `k`th centered moment acquires the
+factor `(-1)^k`; the true variance and canonical entropy are even in `s`.
+At `s=0`, all odd centered moments vanish and the variance is given by an
+exact uniform finite-average formula.
+
+Principal endpoints:
+
+```text
+centeredLog_complement
+CENTERED_MOMENT_REFLECTION
+centeredMoment_even_reflection
+centeredMoment_odd_reflection
+CENTERED_MOMENT_ZERO_ODD
+CENTERED_MOMENT_ZERO_EQ_AVERAGE
+LOG_DIVISOR_VARIANCE_REFLECTION
+UNIFORM_LOG_DIVISOR_VARIANCE_FORMULA
+LOG_DIVISOR_MELLIN_REFLECTION
+GIBBS_ENTROPY_REFLECTION
+GIBBS_ENTROPY_ZERO
+MOMENT_ENTROPY_DUALITY
+```
+
+### 12. Prime-support semilattice
 
 Files:
 
@@ -246,7 +276,7 @@ primeSupportWidth_eq_zero_iff_primePower
 TROPICAL_PRIME_SUPPORT_LAWS
 ```
 
-### 12. Coatom product laws
+### 13. Coatom product laws
 
 Files:
 
@@ -261,7 +291,7 @@ LEAST_PRIME_COATOM_MUL_EQ_SCALED_MIN
 TROPICAL_COATOM_LAWS
 ```
 
-### 13. Consolidated capstone
+### 14. Consolidated capstone
 
 Files:
 
@@ -271,8 +301,9 @@ Files:
 The pointwise capstone now includes divisor self-duality, square orbit
 structure, divisor-count parity, exact divisor-product formulas, exponent-box
 geometry, divisibility/gcd/lcm coordinates, rank palindromy, both canonical
-stripping orders, Mellin/Gibbs reflection, four-corner geometry, and the
-prime-power collapse criterion.
+stripping orders, Mellin/Gibbs reflection, all centered-moment parity,
+variance/entropy reflection, four-corner geometry, and the prime-power collapse
+criterion.
 
 Capstones:
 
@@ -308,8 +339,8 @@ The following deeper statements remain B-Tier targets unless separately
 promoted into source and compiled:
 
 ```text
-explicit uniform log-divisor variance
-all Gibbs moment and entropy parity identities
+prime-factor closed form for uniform log-divisor variance
+higher cumulant factorization over prime coordinates
 rank-two equality characterization
 fully recursive divisor-valued stripping-chain objects
 successive tropical recovery of the ordered divisor spectrum
