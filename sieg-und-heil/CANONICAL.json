@@ -1,28 +1,30 @@
 {
-  "schema": "sieg-und-heil-canonical-v7",
-  "classification": "B_TIER_V30_NATIVE_WORK_PASS_V31_SUBMITTED_V32_PREPARED_UNVERIFIED",
-  "canonical_frontdoor": "MasterPackage.PublicFrontdoorV31.MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V31",
-  "canonical_native_cayley_frontdoor": "MasterPackage.PublicFrontdoorV31.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V31",
-  "canonical_frontier": "MasterPackage.FrontierV23.MASTER_FRONTIER_V23",
-  "frontier_capstone": "MasterPackage.FrontierV23.NATIVE_CAYLEY_MASTER_FRONTIER_V23_CLOSES_V31",
-  "canonical_gp_master": "MasterPackage.CanonicalAllSectorGPMasterV28.MASTER_FORMULATION_GP_CANONICAL",
-  "five_sector_gp_master": "MasterPackage.ReducedCanonicalGPMasterV29.MASTER_FORMULATION_GP_REDUCED",
-  "four_sector_gp_master": "MasterPackage.ReducedCanonicalGPMasterV30.MASTER_FORMULATION_GP_FOUR_SECTOR",
-  "three_sector_gp_master": "MasterPackage.ReducedCanonicalGPMasterV31.MASTER_FORMULATION_GP_THREE_SECTOR",
+  "schema": "sieg-und-heil-canonical-v8",
+  "classification": "B_TIER_V30_NATIVE_WORK_PASS_V31_R3_SUBMITTED_V33_PREPARED_UNVERIFIED",
+  "current_source_frontdoor": "MasterPackage.NativeStrippingFrontdoorV33.MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33",
+  "current_native_cayley_frontdoor": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33",
+  "current_source_frontier": "MasterPackage.NativeStrippingFrontdoorV33.MASTER_FRONTIER_NATIVE_STRIPPING_V33",
+  "current_frontier_capstone": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_FRONTIER_NATIVE_STRIPPING_V33_CLOSES",
+  "last_passed_frontdoor": "MasterPackage.PublicFrontdoorV30.NATIVE_CAYLEY_MASTER_PACKAGE_FOUR_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V30",
+  "last_passed_frontier": "MasterPackage.FrontierV22.NATIVE_CAYLEY_MASTER_FRONTIER_V22_CLOSES_V30",
   "canonical_common_tower": "MasterPackage.CanonicalAllSectorGPMasterV28.canonicalAllSectorHausdorffData",
+  "gp_roots": {
+    "five_sector": "MasterPackage.ReducedCanonicalGPMasterV29.MASTER_FORMULATION_GP_REDUCED",
+    "four_sector": "MasterPackage.ReducedCanonicalGPMasterV30.MASTER_FORMULATION_GP_FOUR_SECTOR",
+    "three_sector": "MasterPackage.ReducedCanonicalGPMasterV31.MASTER_FORMULATION_GP_THREE_SECTOR"
+  },
   "theoremic_gp_coordinates": [
     "onePoint from the explicit character-wise endpoint realization",
-    "affineTail from affineCorrelation plus a prime-power stripping theorem",
+    "affineTail from affineCorrelation plus prime-power stripping",
     "twinPair from affineTail through the eligible system n, n + 2"
   ],
-  "remaining_v31_gp_sector_limits": [
+  "remaining_three_sector_gp_limits": [
     "zeroLine",
     "affineCorrelation",
     "goldbachReflection"
   ],
-  "frontier_inputs": [
+  "current_source_frontier_inputs": [
     "explicit AHVR/GP provider packet",
-    "affine prime-power stripping or positive-singular-series discharge",
     "three reduced canonical GP sector limits",
     "one genuine interpolating BKQR/Herglotz series"
   ],
@@ -33,24 +35,32 @@
     "status": "V30_NATIVE_WORK_PASS"
   },
   "v31_prime_power_stripping": {
-    "source_commit": "dfbd739d967324f26ce5826d1016c2eb07ed77f7",
     "provider": "MasterPackage.AffinePrimePowerStrippingV31.AffinePrimePowerStrippingProvider",
     "mass_decomposition": "MasterPackage.AffinePrimePowerStrippingV31.affineTailWeightedMass_decomposition",
+    "domination_to_pattern": "MasterPackage.AffinePrimePowerStrippingV31.PRIME_POWER_DOMINATION_TO_PATTERN_IN_WINDOW",
     "source_theorem": "MasterPackage.AffinePrimePowerStrippingV31.AFFINE_CORRELATION_AND_STRIPPING_TO_AFFINE_TAIL",
     "gp_theorem": "MasterPackage.AffinePrimePowerStrippingV31.CANONICAL_AFFINE_CORRELATION_GP_TO_AFFINE_TAIL_GP",
-    "frontdoor": "MasterPackage.PublicFrontdoorV31.MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V31",
-    "frontier": "MasterPackage.FrontierV23.MASTER_FRONTIER_V23",
-    "status": "SUBMITTED_FOR_NATIVE_WORK_CHECK"
+    "repair_commit": "240735b5e035c8a10ef1ff53c90a653fe3b951cf",
+    "repair": "replace push_neg with an explicit contradiction witness for a prime pattern inside the finite window",
+    "status": "R3_SUBMITTED_UNVERIFIED"
   },
   "v32_native_contamination_bound": {
-    "source_commit": "12aaec3c1b5290a098f6777987845c920d58480c",
     "module": "MasterPackage.AffinePrimePowerNativeBoundV32",
-    "audit_target": "+MasterPackage.CurrentTopDownAuditV32:leanArts",
     "higher_power_identity": "MasterPackage.AffinePrimePowerNativeBoundV32.higherPowerMass_eq_chebyshev",
     "finite_bound": "MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_AFFINE_CONTAMINATION_FINITE_BOUND",
     "vanishing": "MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_AFFINE_CONTAMINATION_VANISHES",
     "stripping": "MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_STRIPPING_OF_POSITIVE_SINGULAR_SERIES",
-    "direct_tpc": "MasterPackage.AffinePrimePowerNativeBoundV32.CANONICAL_AFFINE_CORRELATION_GP_TO_TPC_OF_POSITIVE_TWIN_SERIES",
+    "status": "SOURCE_PREPARED_UNVERIFIED"
+  },
+  "v33_native_stripping": {
+    "singular_series_module": "MasterPackage.AffineSingularSeriesPositivityV33",
+    "stripping_theorem": "MasterPackage.AffineSingularSeriesPositivityV33.NATIVE_AFFINE_PRIME_POWER_STRIPPING",
+    "twin_product_convergence": "MasterPackage.AffineSingularSeriesPositivityV33.TWIN_SINGULAR_SERIES_CONVERGES",
+    "twin_product_positivity": "MasterPackage.AffineSingularSeriesPositivityV33.TWIN_SINGULAR_SERIES_POS",
+    "direct_tpc": "MasterPackage.AffineSingularSeriesPositivityV33.CANONICAL_AFFINE_CORRELATION_GP_TO_TPC",
+    "audit": "MasterPackage.CurrentTopDownAuditV33",
+    "audit_source_commit": "240735b5e035c8a10ef1ff53c90a653fe3b951cf",
+    "audit_target": "+MasterPackage.CurrentTopDownAuditV33:leanArts",
     "status": "SOURCE_PREPARED_UNVERIFIED"
   },
   "provider_observation": {
@@ -78,31 +88,36 @@
       ],
       "scope": "V30 four-coordinate canonical GP conditional native work check"
     },
-    "previous_native_work_pass": {
-      "generation": "master-v29-r6",
-      "source_commit": "c08040d00d1f8758ba5533ab624823d90c259a20",
-      "request_id": "sieg-master-v29-c08040d0-e01-r6",
-      "scheduler_commit": "743340902240d82b78c9f1a4ad0db62b9cd724c2",
-      "run_id": 47965698966,
-      "job_id": 147138951034,
-      "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
-      "exit_code": 0,
-      "scope": "V29 reduced canonical GP conditional native work check"
-    },
-    "active_submission": {
+    "v31_r1": {
       "generation": "master-v31-r1",
       "source_commit": "dfbd739d967324f26ce5826d1016c2eb07ed77f7",
       "request_id": "sieg-master-v31-dfbd739d-e01-r1",
       "scheduler_commit": "a91c20598b67e5f0b2648f580fc94c751fde33b4",
+      "run_id": 47968460301,
+      "job_id": 147148233155,
+      "exit_code": 1,
+      "first_failure": "stale source retained the pre-V30 AffineForm.eval change failure"
+    },
+    "v31_r2": {
+      "generation": "master-v31-r2",
+      "source_commit": "ab6eaa8d54bdfaec37c26c463ba0532134a3b1ff",
+      "request_id": "sieg-master-v31-ab6eaa8d-e01-r2",
+      "scheduler_commit": "fdd36ef48b98e1243393ed94b7b74908efae7cb3",
+      "run_id": 47969445036,
+      "job_id": 147151590417,
+      "exit_code": 1,
+      "progress": "affineTailWeightedMass_decomposition built with only foundational axioms",
+      "first_failure": "push_neg made no progress at hNoPattern in PRIME_POWER_DOMINATION_TO_PATTERN_IN_WINDOW"
+    },
+    "active_submission": {
+      "generation": "master-v31-r3",
+      "source_commit": "240735b5e035c8a10ef1ff53c90a653fe3b951cf",
+      "request_id": "sieg-master-v31-240735b5-e01-r3",
+      "scheduler_commit": "9b7cfbb4aa93b0cde7e108f45c1f08c655f1796f",
       "target": "+MasterPackage.CurrentTopDownAuditV31:leanArts",
       "worker": "leaner-e-01",
       "state": "SUBMITTED",
       "immediate_observation": "NO_WORKFLOW_RUN_VISIBLE"
-    },
-    "prepared_next_audit": {
-      "source_commit": "12aaec3c1b5290a098f6777987845c920d58480c",
-      "target": "+MasterPackage.CurrentTopDownAuditV32:leanArts",
-      "native_work_check": "NOT_SUBMITTED"
     },
     "final_certification": "NONE",
     "database_admission": "NONE",
