@@ -1,6 +1,6 @@
 {
-  "schema": "sieg-und-heil-canonical-v17",
-  "classification": "B_TIER_V33_NATIVE_WORK_PASS_V34_STAGE1A_ACTIVE_V34_TO_V40_PREPARED_UNCOMPILED",
+  "schema": "sieg-und-heil-canonical-v18",
+  "classification": "B_TIER_V33_NATIVE_WORK_PASS_V34_STAGE1A_QUEUED_V34_TO_V40_PREPARED_UNCOMPILED",
   "branch": "main",
   "evidence_separation": {
     "last_passed_generation": "master-v33-r3",
@@ -75,8 +75,8 @@
     "worker": "leaner-e-01",
     "target": "+MasterPackage.CurrentTopDownAuditV34Stage1A_uncompiled:leanArts",
     "publication": "ACKNOWLEDGED",
-    "state_at_single_observation": "SCHEDULER_RUN_IN_PROGRESS",
-    "compiler_state": "UNKNOWN",
+    "state_at_single_observation": "QUEUED",
+    "compiler_state": "NOT_OBSERVED",
     "terminal_result": "UNKNOWN",
     "native_work_pass": "NOT_ESTABLISHED"
   },
@@ -86,10 +86,12 @@
       "V34_STAGE_1A_PRIMITIVE_COEFFICIENTS",
       "V34_STAGE_1B_LARGE_PRIME_ROOTS",
       "V34_STAGE_1C_EVENTUAL_ROOT_COUNT",
+      "V34_STAGE_1D_FINITE_LOCAL_ADMISSIBILITY",
       "V34_STAGE_2A_LOCAL_FACTOR_ESTIMATES",
       "V34_STAGE_2B_EULER_PRODUCT_CONVERGENCE",
       "V34_STAGE_2C_THEOREMIC_AFFINE_PROVIDERS",
-      "V34_STAGE_3_REDUCED_PROVIDER_FRONTDOOR"
+      "V34_STAGE_3_REDUCED_PROVIDER_FRONTDOOR",
+      "V34_FINITE_LOCAL_NORMAL_FORM"
     ],
     "stage_1a": {
       "module": "MasterPackage.AffinePrimitiveLocalArithmeticV34_uncompiled",
@@ -127,6 +129,20 @@
       "imports_v32_or_v33": false,
       "identity": "eventual localRootCount equals the number of affine forms",
       "proof_shape": "direct injections in both directions"
+    },
+    "stage_1d": {
+      "module": "MasterPackage.FiniteLocalObstruction_uncompiled",
+      "source_commit": "216a5c983e087e883dee1cc543b6b55d81b26f9c",
+      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1D_uncompiled",
+      "audit_commit": "8080ecfd55a167eecc127c5159421b27ebaf281a",
+      "submission_state": "NOT_SUBMITTED",
+      "imports_v32_or_v33": false,
+      "identities": [
+        "primitive coefficients imply at most one killed residue per form",
+        "primes larger than the number of forms admit an avoiding residue",
+        "global admissibility iff primitive coefficients plus small-prime checks",
+        "eligibility iff a finite local certificate"
+      ]
     },
     "stage_2a": {
       "module": "MasterPackage.AffineSingularSeriesLocalFactorStage2AV34_uncompiled",
@@ -170,6 +186,14 @@
       "module": "MasterPackage.AffineNativeProviderStage3V34_uncompiled",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage3_uncompiled",
       "status": "SOURCE_PREPARED_UNCOMPILED"
+    },
+    "finite_local_normal_form": {
+      "module": "MasterPackage.AffineFiniteLocalNormalFormV34_uncompiled",
+      "source_commit": "db4eded4f519da33a93117492e57cc8a2b62b20f",
+      "audit": "MasterPackage.CurrentTopDownAuditV34FiniteLocal_uncompiled",
+      "audit_commit": "40823693ff053cd2202c326b3019d0f88b5eee14",
+      "status": "SOURCE_PREPARED_UNCOMPILED",
+      "normal_form": "Affine Hardy-Littlewood iff finite-local normalized affine correlation"
     }
   },
   "prepared_top_down_reductions": {
