@@ -243,7 +243,7 @@ theorem thetaPrefactor_derivative_norm_bound
       nlinarith [sq_nonneg (t-1)]
     rw [add_div,h1]
     have h3 : thetaDerivativeMajorant/(2*t)≤thetaDerivativeMajorant/2 :=
-      div_le_div_of_nonneg_left (by positivity)
+      div_le_div_of_nonneg_left thetaDerivativeMajorant_nonneg
         (by norm_num : (0:ℝ)<2) (by linarith)
     linarith
   exact (div_le_div_of_nonneg_right hnum (by positivity)).trans hratio
