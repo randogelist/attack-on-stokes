@@ -1,0 +1,49 @@
+{
+  "schema": "sieg-uncompiled-filename-inventory-supplement-v3",
+  "branch": "main",
+  "base_commit": "ce1461a44c1ca4fbed6e8cf445a9de8fe7494049",
+  "base_count": 235,
+  "head_commit": "40823693ff053cd2202c326b3019d0f88b5eee14",
+  "comparison": {
+    "commits": 25,
+    "too_large": false,
+    "scope": "sieg-und-heil/MasterPackage/*_uncompiled.lean",
+    "added_in_scope": [
+      "MasterPackage/CurrentTopDownAuditV34FiniteLocal_uncompiled.lean",
+      "MasterPackage/CurrentTopDownAuditV34Stage1D_uncompiled.lean",
+      "MasterPackage/IndependentCompactTestGraph_uncompiled.lean",
+      "MasterPackage/IndependentSubsqrtFullMaster_uncompiled.lean",
+      "MasterPackage/WeilCauchyDiskBoundsV49_uncompiled.lean",
+      "MasterPackage/WeilHolomorphicContourPacketV49_uncompiled.lean"
+    ],
+    "modified_in_scope": [
+      "MasterPackage/AffineFiniteLocalNormalFormV34_uncompiled.lean"
+    ],
+    "removed_in_scope": [],
+    "renamed_out_of_scope": []
+  },
+  "exact_count_at_head": 241,
+  "formula": "235 + 6 = 241",
+  "classification": "filename_inventory_only_not_compilation_evidence",
+  "dependency_layers": {
+    "submitted_independent_audits": [
+      "MasterPackage/CurrentTopDownAuditV34Stage1D_uncompiled.lean",
+      "MasterPackage/CurrentTopDownAuditV34FiniteLocal_uncompiled.lean"
+    ],
+    "blocked_by_submitted_moving_short_gap": [
+      "MasterPackage/IndependentSubsqrtFullMaster_uncompiled.lean",
+      "MasterPackage/IndependentCompactTestGraph_uncompiled.lean"
+    ],
+    "blocked_by_v48_mesh_and_sample_chain": [
+      "MasterPackage/WeilCauchyDiskBoundsV49_uncompiled.lean",
+      "MasterPackage/WeilHolomorphicContourPacketV49_uncompiled.lean"
+    ]
+  },
+  "evidence_boundary": {
+    "frozen_commit_count_is_live_moving_branch_count": false,
+    "filename_presence_is_compilation_evidence": false,
+    "submitted_is_pass": false,
+    "prepared_code_is_verified": false,
+    "native_work_pass_is_final_certification": false
+  }
+}
