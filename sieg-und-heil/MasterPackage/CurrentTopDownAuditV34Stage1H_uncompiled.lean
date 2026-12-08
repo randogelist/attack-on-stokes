@@ -1,0 +1,22 @@
+import MasterPackage.FiniteEligibilityDecisionV34_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# V34 stage-1H audit — UNCOMPILED
+
+This audit isolates the genuinely finite decision-table formulation of affine
+eligibility and its Boolean readout.  It imports neither V32 nor V33 and carries
+no native work-pass, certification, database-admission, or binary-publication
+claim.
+-/
+
+#check MasterPackage.FiniteEligibilityDecisionV34.FiniteEligibilityTable
+#check MasterPackage.FiniteEligibilityDecisionV34.finiteEligibilityDecision
+#check MasterPackage.FiniteEligibilityDecisionV34.ELIGIBLE_IFF_FINITE_TABLE
+#check MasterPackage.FiniteEligibilityDecisionV34.finiteEligibilityDecision_eq_true_iff
+#check MasterPackage.FiniteEligibilityDecisionV34.finiteEligibilityDecision_eq_false_iff
+
+#print axioms MasterPackage.FiniteEligibilityDecisionV34.ELIGIBLE_IFF_FINITE_TABLE
+#print axioms MasterPackage.FiniteEligibilityDecisionV34.finiteEligibilityDecision_eq_true_iff
+#print axioms MasterPackage.FiniteEligibilityDecisionV34.finiteEligibilityDecision_eq_false_iff
