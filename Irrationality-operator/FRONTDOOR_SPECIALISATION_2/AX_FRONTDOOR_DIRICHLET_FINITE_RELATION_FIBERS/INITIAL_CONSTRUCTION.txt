@@ -33,7 +33,14 @@ Direct project reuse:
 
 Native elaboration is pending: tactics, exact generated Mathlib APIs,
 dependent finite-prefix coercions and filter arithmetic remain to check.
-No worker assigned. No local Lean/Lake/kernel execution, scheduler request,
+At initial publication no worker was assigned. The operator subsequently
+assigned leaner-e-06 for the AX06 chat scope. This is authorization only,
+not an observed compiler registration, lease or build result.
+No local Lean/Lake/kernel execution, scheduler request,
 new global research axioms, placeholder proofs, evidence promotion or goal
 change. The central FDSP2 capstone has not been edited; other AX owners
 can consume ax06_native once their theorem providers are supplied.
+
+Static follow-up: narrow the broad tactic umbrella to named tactic imports;
+make the finite-support sum, summable scalar transport, positive denominator
+and cardinality dependencies explicit. All proof bodies remain uncompiled.

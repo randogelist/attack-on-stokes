@@ -64,7 +64,7 @@ theorem ax06_differenceTail_norm_le {b : ℕ} {σ : ℝ}
       tsum_of_norm_bounded (hm.mul_left (relationBound g)).hasSum
         (fun k => ax06_differenceTerm_majorant h04 g c d (k + (j + 1)))
     _ = relationBound g * (∑' k : ℕ, maximalDigitTerm b σ (k + (j + 1))) :=
-      tsum_mul_left
+      hm.tsum_mul_left (relationBound g)
     _ ≤ relationBound g * (2 /
         ((NumberTheory.Frontdoor.denom b (j + 1) : ℝ) *
           (NumberTheory.Frontdoor.weight b σ (j + 1) : ℝ))) :=

@@ -5,7 +5,12 @@ import Frontdoor.DenominatorEdge
 import Mathlib.Analysis.Complex.Norm
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.Ring
-import Mathlib.Tactic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Lean.Elab.Tactic.Omega
 
 /-! AX06 supplication 01: actual affine difference and its summable majorant.
 Initial proof-bearing source candidate; not natively elaborated. -/
@@ -108,7 +113,8 @@ theorem ax06_differenceTerm_majorant {b : ℕ} {σ : ℝ}
           (NumberTheory.Frontdoor.denom_cast_positive b (n + 1)).le
       · exact ax06_relationShift_norm_le h04 g (n + 1)
       · exact norm_nonneg _
-      · positivity
+      · exact div_nonneg (Nat.cast_nonneg _)
+          (NumberTheory.Frontdoor.denom_cast_positive b (n + 1)).le
     _ = _ := mul_comm _ _
 
 theorem ax06_differenceTerm_summable {b : ℕ} {σ : ℝ}
@@ -135,7 +141,7 @@ theorem ax06_affine_difference_eq_tsum {b : ℕ} {σ : ℝ}
     intro i hi
     exact (((h04.summable b σ hb hs ht d i).hasSum.sub
       (h04.summable b σ hb hs ht c i).hasSum)).mul_left (g i)
-  have hsum := hasSum_sum hh
+  have hsum := hasSum_sum (s := g.support) hh
   have hterm : (fun n : ℕ => ∑ i ∈ g.support,
       g i * (dirichletLTerm b σ d i n - dirichletLTerm b σ c i n)) =
       ax06DifferenceTerm g c d := by

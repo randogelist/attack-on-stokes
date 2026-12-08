@@ -50,7 +50,8 @@ theorem ax06_late_digit_separation {b : ℕ} {σ : ℝ}
   have hNp : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
   have hp : 0 < p := pow_pos hNp _
   have ha' : 0 < a := ha0
-  have hRj : R ≤ j + 1 := by omega
+  have hRj : R ≤ j + 1 :=
+    le_trans (le_trans (le_max_left R J0) hj) (Nat.le_succ j)
   have hJj : J0 ≤ j := le_trans (le_max_right _ _) hj
   have hlead : a / (2 * p) ≤ ‖relationShift g (j + 1)‖ := hR _ hRj
   have hsmall : (2 * B) * (p / w) < a / 4 := hJ0 j hJj
@@ -59,8 +60,11 @@ theorem ax06_late_digit_separation {b : ℕ} {σ : ℝ}
     exact (div_lt_iff₀ hw).1 hsmall
   have htailbound : 2 * B / (q * w) ≤ a / (4 * q * p) := by
     apply (div_le_div_iff₀ (mul_pos hq hw) (by positivity : 0 < 4 * q * p)).2
-    have hh := mul_le_mul_of_nonneg_right hcross.le (show 0 ≤ 4 * q by positivity)
-    nlinarith only [hh]
+    calc
+      (2 * B) * (4 * q * p) = ((2 * B) * p) * (4 * q) := by ring
+      _ ≤ ((a / 4) * w) * (4 * q) :=
+        mul_le_mul_of_nonneg_right hcross.le (show 0 ≤ 4 * q by positivity)
+      _ = a * (q * w) := by ring
   have hfirst : a / (2 * q * p) ≤ ‖ax06DifferenceTerm g c d j‖ := by
     rw [ax06_differenceTerm_norm]
     change a / (2 * q * p) ≤ |ax06SignedDigit c d j| / q * ‖relationShift g (j + 1)‖

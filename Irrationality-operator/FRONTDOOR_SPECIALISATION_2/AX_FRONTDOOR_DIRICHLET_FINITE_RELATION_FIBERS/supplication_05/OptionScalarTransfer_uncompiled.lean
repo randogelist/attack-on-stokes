@@ -25,11 +25,11 @@ theorem ax06_option_linearCombination_eq {b : ℕ} {σ : ℝ}
     Finsupp.support_mapRange_of_injective (map_zero (algebraMap K ℂ)) h.some hinj
   rw [Finsupp.linearCombination_option]
   simp only [dirichletLWithOne, Function.comp_apply, Algebra.smul_def, mul_one,
-    Finsupp.linearCombination_apply, dirichletAffineValue, Finsupp.sum, hsupport]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro i hi
-  simp only [ax06ComplexCoefficients, Finsupp.mapRange_apply, Algebra.smul_def]
+    Finsupp.linearCombination_apply, dirichletAffineValue, Finsupp.sum, hsupport] <;>
+    congr 1 <;>
+    apply Finset.sum_congr rfl <;>
+    intro i hi <;>
+    simp only [ax06ComplexCoefficients, Finsupp.mapRange_apply, Algebra.smul_def]
 
 theorem ax06_option_finite_fibers {b : ℕ} {σ : ℝ}
     (K : Type*) [Field K] [Algebra K ℂ]

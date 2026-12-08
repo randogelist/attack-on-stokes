@@ -2,6 +2,7 @@ import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.
 import Frontdoor.FiniteCoverEdge
 import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Data.Fintype.Card
+import Mathlib.SetTheory.Cardinal.Finite
 
 /-! AX06 supplication 04: reuse the actual parent FRONTDOOR finite
 prefix space; affine fibers inject into that space. Prepared source only. -/
@@ -52,7 +53,7 @@ theorem ax06_affine_fiber_prefix_injective {b : ℕ} {σ : ℝ}
     have ha' : 0 < ‖relationCoefficient g N‖ := norm_pos_iff.mpr ha
     have hq := NumberTheory.Frontdoor.denom_cast_positive b (j + 1)
     have hNp : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
-    positivity
+    exact div_pos ha' (mul_pos (mul_pos (by norm_num) hq) (pow_pos hNp _))
   have hsep' := hsep c d j hJ hj hpre
   change dirichletAffineValue b σ g c = β at hc
   change dirichletAffineValue b σ g d = β at hd
