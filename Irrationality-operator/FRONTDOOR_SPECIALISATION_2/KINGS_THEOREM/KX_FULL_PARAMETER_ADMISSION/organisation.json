@@ -41,5 +41,19 @@
       "kx01_difference_growth"
     ]
   },
-  "preserve_existing_targets": true
+  "preserve_existing_targets": true,
+  "relative_tail_extension": {
+    "status": "PREPARED_UNCOMPILED",
+    "provider": "supplication_07/RelativeTail_uncompiled.lean",
+    "module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_FULL_PARAMETER_ADMISSION.supplication_07.RelativeTail_uncompiled",
+    "exports": [
+      "kx01_distinct_digit_abs_ge_one",
+      "kx01_distinct_digit_inv_denom_le",
+      "kx01_relative_difference_tail_bound",
+      "kx01_three_tail_le_half_digit"
+    ],
+    "new_mathematical_provider_arguments": [],
+    "purpose": "KX03 relative linear and Taylor bounds",
+    "submitted_targets_unchanged": true
+  }
 }

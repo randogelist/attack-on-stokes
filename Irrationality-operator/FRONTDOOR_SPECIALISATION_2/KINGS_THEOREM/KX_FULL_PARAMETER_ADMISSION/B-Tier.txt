@@ -35,3 +35,9 @@ Pairwise digit majorant, shifted absolute-tail summability and bound,
 and uniform late-digit decay are exported without new provider arguments.
 Supplication: supplication_06/PairwiseDigitBounds_uncompiled.lean
 Public KX01 target unchanged; no native evidence promotion.
+
+RELATIVE TAIL HANDOFF — PREPARED UNCOMPILED
+Provider: supplication_07/RelativeTail_uncompiled.lean
+kx01_relative_difference_tail_bound: tail <= 2 D / w_next
+kx01_three_tail_le_half_digit: 3 tail <= D/2
+No new mathematical provider conditions; prior targets unchanged.
