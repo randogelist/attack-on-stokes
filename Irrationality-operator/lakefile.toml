@@ -131,3 +131,21 @@ globs = [
   "NativeImports.Frontdoor",
   "NativeImports.WorkCheck",
 ]
+
+# FRONTDOOR_SPECIALISATION_1: conditional prime-local resolvent algebraic independence.
+# This opt-in library is deliberately excluded from the existing default target.
+[[lean_lib]]
+name = "FrontdoorSpecialisation1"
+roots = []
+globs = [
+  "FRONTDOOR_SPECIALISATION_1.Core_uncompiled",
+  "FRONTDOOR_SPECIALISATION_1.WX_PADIC_RESIDUE_MAP.Input_uncompiled",
+  "FRONTDOOR_SPECIALISATION_1.WX_KREIN_PADIC_INTERSECTION.Input_uncompiled",
+  "FRONTDOOR_SPECIALISATION_1.WX_FIXED_PRIME_SCALING.Input_uncompiled",
+  "FRONTDOOR_SPECIALISATION_1.WX_PRIME_LOCAL_SPECTRAL_LIMIT.Input_uncompiled",
+  "FRONTDOOR_SPECIALISATION_1.WX_PRIME_COVARIANCE_MOMENT_RANK.Input_uncompiled",
+  "FRONTDOOR_SPECIALISATION_1.WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE.Input_uncompiled",
+  "FRONTDOOR_SPECIALISATION_1.WX_FUNCTION_SPECIALISATION.Input_uncompiled",
+  "FRONTDOOR_SPECIALISATION_1.WX_FRONTDOOR_HAUSDORFF_TRANSFER.Input_uncompiled",
+  "FRONTDOOR_SPECIALISATION_1.Main_uncompiled",
+]
