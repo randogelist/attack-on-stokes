@@ -62,3 +62,18 @@ Sub-axiom provider preparation (not part of the frozen conditional target):
   This connects the original analytic candidate to the same three sub-axioms,
   without assuming any additional research proposition.
   The conditional target stays ax06_of_subaxioms; providers remain uncompiled.
+
+Optional elementary provider reduction:
+  SUBSPINE/ElementaryProviders_uncompiled.lean:
+    ax06_subspine_difference_hasSum
+    ax06_sa01_of_series_summable
+    ax06_sa03_from_finsupp
+    ax06_subspine_of_late_dominance
+  main-endpoints/ReducedConditional_uncompiled.lean:
+    ax06_of_late_dominance (only SA02 remains a local explicit premise).
+  ReducedMain_uncompiled.lean: optional work-check root.
+  SA01 uses actual AX04.summable only, not AX05; SA03 uses the pinned
+  Finsupp Option and scalar-transport theorems alone. These proof bodies
+  are source candidates, not verified providers. The frozen
+  ax06_of_subaxioms and ConditionalMain_uncompiled remain unchanged.
+  AX04 contract isolation: available and selected.
