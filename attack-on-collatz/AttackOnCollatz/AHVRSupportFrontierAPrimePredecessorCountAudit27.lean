@@ -1,0 +1,8 @@
+import AttackOnCollatz.AHVRSupportFrontierAPrimePredecessorCount27
+
+set_option autoImplicit false
+
+#print axioms AttackOnCollatz.primePredecessorTailCount27_pos_iff
+#print axioms AttackOnCollatz.ELIGIBLE_BAD_BASIN_PRIME_TAIL_COUNT_COFINAL_IFF_PRIME_PREDECESSORS_27
+#print axioms AttackOnCollatz.ahvrpntMazurPrimeSupportReceiver27_of_primeTailCounts
+#print axioms AttackOnCollatz.COLLATZ_OF_PRIME_TAIL_COUNTS_AND_COFINAL_GENERATED_CHECKS_27
