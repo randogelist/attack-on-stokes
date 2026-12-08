@@ -1,0 +1,18 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AttackOnPrimes",
+      "dir": "../attack-on-primes",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "name": "AttackOnPrimesSharpExtrema",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}
