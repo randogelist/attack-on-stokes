@@ -74,3 +74,27 @@ name = "MinFacGPAnalytic"
 
 [[lean_lib]]
 name = "MinFacGPAnalyticWorkCheck"
+
+[[lean_lib]]
+name = "FactorExtrema"
+
+[[lean_lib]]
+name = "FactorExtremaWorkCheck"
+
+[[lean_lib]]
+name = "FactorExtremaMellin"
+
+[[lean_lib]]
+name = "FactorExtremaMellinWorkCheck"
+
+[[lean_lib]]
+name = "FactorExtremaPrimeSupport"
+
+[[lean_lib]]
+name = "FactorExtremaPrimeSupportWorkCheck"
+
+[[lean_lib]]
+name = "FactorExtremaStructural"
+
+[[lean_lib]]
+name = "FactorExtremaStructuralWorkCheck"
