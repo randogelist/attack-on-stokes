@@ -1,0 +1,31 @@
+import MasterPackage.WeilThetaRationalMomentCoefficientV68_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# Weil theta V68 isolated audit — UNCOMPILED
+
+This audit forces the exact rational midpoint cast, the finite rational
+quadrature coefficient, the all-moment table readback, and the canonical V63
+specialization.
+
+It is deliberately separated from later polynomial evaluation layers so any
+compiler failure is bound to the exact coefficient-readback module. No native
+work-pass, final certification, database admission, binary publication, or
+A-Tier promotion is claimed.
+-/
+
+#check MasterPackage.WeilThetaRationalMomentCoefficientV68.rationalNodeMidpoint
+#check MasterPackage.WeilThetaRationalMomentCoefficientV68.rationalNodeMidpoint_cast
+#check MasterPackage.WeilThetaRationalMomentCoefficientV68.rationalNodeMidpoint_complex
+#check MasterPackage.WeilThetaRationalMomentCoefficientV68.rationalMomentCoefficient
+#check MasterPackage.WeilThetaRationalMomentCoefficientV68.RATIONAL_MOMENT_COEFFICIENT_EQ
+#check MasterPackage.WeilThetaRationalMomentCoefficientV68.rationalMomentCoefficientTable
+#check MasterPackage.WeilThetaRationalMomentCoefficientV68.RATIONAL_THETA_MOMENT_TABLE_COEFFICIENT
+#check MasterPackage.WeilThetaRationalMomentCoefficientV68.AUTO_GAUSSIAN_THETA_COEFFICIENT_IS_RATIONAL
+
+#print axioms MasterPackage.WeilThetaRationalMomentCoefficientV68.rationalNodeMidpoint_cast
+#print axioms MasterPackage.WeilThetaRationalMomentCoefficientV68.rationalNodeMidpoint_complex
+#print axioms MasterPackage.WeilThetaRationalMomentCoefficientV68.RATIONAL_MOMENT_COEFFICIENT_EQ
+#print axioms MasterPackage.WeilThetaRationalMomentCoefficientV68.RATIONAL_THETA_MOMENT_TABLE_COEFFICIENT
+#print axioms MasterPackage.WeilThetaRationalMomentCoefficientV68.AUTO_GAUSSIAN_THETA_COEFFICIENT_IS_RATIONAL
