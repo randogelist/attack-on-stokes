@@ -263,6 +263,12 @@ There are countably many finite lists of character-weight pairs, coefficient tup
 
 ## 5. Explicit proof obligations
 
+**Current route:** [THEOREM_PACKAGE.md](THEOREM_PACKAGE.md) replaces the earlier
+prime-distribution route in this README with multiplicative-character
+independence. [MAIN_ASSEMBLY.md](MAIN_ASSEMBLY.md) records the seven separate
+AX interfaces and the conditional top-level Lean theorem. The frozen target
+is unchanged; the older route below is retained for provenance.
+
 The Lean endpoint reduces the universal theorem to two inputs:
 
 1. **WX_FRONTDOOR_DIRICHLET_L_SERIES_SUMMABILITY** — prove absolute convergence of the outer FRONTDOOR deformation series for every admissible code, primitive character, and odd weight.
@@ -325,7 +331,7 @@ by Lean. No worker assignment or CI request has been made.
 - The present target is linear independence of constructed Dirichlet L-series over K_Dir. It is deliberately weaker than algebraic independence.
 - Dirichlet's theorem on primes in arithmetic progressions and character orthogonality are explicit mathematical inputs; their exact library availability and formal interfaces remain to be checked.
 - The parent FRONTDOOR theorem and its A-Tier evidence remain unchanged.
-- This folder remains a B-Tier research specialization. The Lean endpoint and Lake target are prepared but uncompiled; no worker assignment, CI request, compilation, or kernel audit has been performed.
+- This folder remains a B-Tier research specialization. The Lean endpoint, seven AX folders, top-level conditional assembly, and Lake target are prepared but uncompiled; no worker assignment, CI request, compilation, or kernel audit has been performed.
 - Prepared source, native work pass, final certification, database admission, and published binary remain separate evidence stages.
 
 ## 8. Source anchors
