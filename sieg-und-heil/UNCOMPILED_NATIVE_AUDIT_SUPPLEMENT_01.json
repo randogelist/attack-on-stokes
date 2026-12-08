@@ -1,5 +1,5 @@
 {
-  "schema": "sieg-uncompiled-native-audit-supplement-v1",
+  "schema": "sieg-uncompiled-native-audit-supplement-v2",
   "branch": "main",
   "created_from_observations_on": "2026-12-08",
   "worker_scope": [
@@ -62,30 +62,92 @@
       }
     ]
   },
-  "current_cycle": [
-    {
-      "file": "MasterPackage/ScalarGPDefect_uncompiled.lean",
-      "worker": "leaner-e-01",
-      "request": "uncompiled-scalar-gp-defect-7bd895b1-e01-r3-20261208",
-      "status": "SUBMITTED"
-    },
+  "completed_cycle_01": [
     {
       "file": "MasterPackage/WeightedGPBridge_uncompiled.lean",
-      "worker": "leaner-e-01",
+      "source_commit": "0025e9d8ff5368e3d553bfd089e54b1b6c8a5699",
+      "scheduler_commit": "77ec59141c0e654740b80f6a43db754d5065bd58",
       "request": "uncompiled-weighted-gp-0025e9d8-e01-r1-20261208",
-      "status": "RUNNING_OBSERVED_ONCE"
+      "worker": "leaner-e-01",
+      "run": 47972867580,
+      "job": 147163111409,
+      "exit_code": 0,
+      "status": "NATIVE_WORK_PASS"
+    },
+    {
+      "file": "MasterPackage/ScalarGPDefect_uncompiled.lean",
+      "source_commit": "7bd895b1eef5cfd4df0ffcb3822893fd3638dfdb",
+      "scheduler_commit": "2363709b6b12acca65d408e6b4a4b2a9013eaa35",
+      "request": "uncompiled-scalar-gp-defect-7bd895b1-e01-r3-20261208",
+      "worker": "leaner-e-01",
+      "run": 47974870054,
+      "job": 147169750150,
+      "exit_code": 1,
+      "classification": "TARGET_LOCAL_LEAN_FAILURE_REPAIRED_AND_RESUBMITTED",
+      "diagnostic": "The rewritten telescoping weight no longer matched the unreduced summand expected by add_le_add.",
+      "repair_commit": "b5fe5ed76f36e18df3bfeac1a3cc19ad3063a802",
+      "resubmission_source_commit": "99f23c648ee9f401b06db7a6f50314a95998b726"
     },
     {
       "file": "MasterPackage/OnePointDenseEdges_uncompiled.lean",
-      "worker": "leaner-e-02",
+      "source_commit": "7bd895b1eef5cfd4df0ffcb3822893fd3638dfdb",
+      "scheduler_commit": "223e6a27efe4691724e0777c11f74e30dd482c69",
       "request": "uncompiled-one-point-dense-7bd895b1-e02-r1-20261208",
+      "worker": "leaner-e-02",
+      "run": 47974933816,
+      "job": 147169967274,
+      "exit_code": 1,
+      "classification": "TARGET_LOCAL_LEAN_FAILURE_REPAIRED_NOT_RESUBMITTED",
+      "diagnostics": [
+        "the hidden NeZero instance binder was omitted from the endpoint field equation",
+        "the triangle inequality was added on the wrong side",
+        "dependent task projections did not simplify to the literal sharp statistics"
+      ],
+      "repair_commit": "23c08a5177636bf3ac516ba1d3ea5d4682ba96a1",
+      "submission_status": "NOT_SUBMITTED_ACTIVE_CYCLE_FULL"
+    },
+    {
+      "file": "MasterPackage/HerglotzBoundaryEdges_uncompiled.lean",
+      "source_commit": "52ce555ac808964f69b7f313b1ced6acbbf2bc95",
+      "scheduler_commit": "f0afe7f9a502efdba271e50337394c7b706059b5",
+      "request": "uncompiled-herglotz-boundary-52ce555a-e02-r2-20261208",
+      "worker": "leaner-e-02",
+      "run": 47975298550,
+      "job": 147171188936,
+      "exit_code": 1,
+      "classification": "TARGET_LOCAL_LEAN_FAILURE_REPAIRED_AND_RESUBMITTED",
+      "diagnostic": "add_le_add_left produced the triangle inequality with the common summand on the opposite side.",
+      "repair_commit": "99f23c648ee9f401b06db7a6f50314a95998b726"
+    }
+  ],
+  "current_cycle_02": [
+    {
+      "file": "MasterPackage/ScalarGPDefect_uncompiled.lean",
+      "source_commit": "99f23c648ee9f401b06db7a6f50314a95998b726",
+      "worker": "leaner-e-01",
+      "request": "uncompiled-scalar-gp-defect-99f23c64-e01-r4-20261208",
+      "scheduler_commit": "78a093ac7db6366ac5f4d9cb2f2a0701a48c3554",
       "status": "SUBMITTED"
     },
     {
       "file": "MasterPackage/HerglotzBoundaryEdges_uncompiled.lean",
+      "source_commit": "99f23c648ee9f401b06db7a6f50314a95998b726",
       "worker": "leaner-e-02",
-      "request": "uncompiled-herglotz-boundary-52ce555a-e02-r2-20261208",
+      "request": "uncompiled-herglotz-boundary-99f23c64-e02-r3-20261208",
+      "scheduler_commit": "66a97ba7d6155057c8ef1a9ce33c114515c52a9f",
       "status": "SUBMITTED"
+    }
+  ],
+  "prepared_not_submitted": [
+    {
+      "file": "MasterPackage/OnePointDenseEdges_uncompiled.lean",
+      "source_commit": "23c08a5177636bf3ac516ba1d3ea5d4682ba96a1",
+      "status": "PREPARED_CODE_NOT_VERIFIED"
+    },
+    {
+      "file": "MasterPackage/SingularSeriesEdges_uncompiled.lean",
+      "repair_commit": "ea74f8470b7d3f6ad398414a9162f6a6360ad2cd",
+      "status": "PREPARED_CODE_NOT_VERIFIED"
     }
   ],
   "filename_census": {
