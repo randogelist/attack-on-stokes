@@ -1,0 +1,69 @@
+{
+  "schema": "fdsp2-ax07-local-closure-v1",
+  "status": "AX07_CLOSED",
+  "signal": "AX07_UNCONDITIONAL_FORMAL_SUBCLOSURE",
+  "scope": "LOCAL_UNCONDITIONAL_ROOT_NATIVE_WORK_PASS",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "eb55ae38140842a0d4b119d0a9b429badfd91e10",
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "lean": "4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "theorem": "NumberTheory.FrontdoorSpecialisation2.AX_COUNTABLE_RELATION_EXCLUSION_of_endpoint",
+  "theorem_type": "(K : Type*) [Field K] [Algebra K ℂ] [Countable K] : AX_COUNTABLE_RELATION_EXCLUSION K",
+  "native_discharge_theorems": [
+    "ax07_subax_01_native",
+    "ax07_subax_02_native",
+    "ax07_subax_03_native"
+  ],
+  "assembly": "AX_COUNTABLE_RELATION_EXCLUSION_of_subaxioms",
+  "unresolved_local_research_premises": [],
+  "ordinary_upstream_premise": "DirichletFiniteRelationFibers b σ K (the antecedent of the exact AX07 implication, supplied by AX06)",
+  "conditional_work_pass": {
+    "source_commit": "e8dd77a201b063e4e8d6989ec65b1259526ec092",
+    "request_id": "fdsp2-ax07-subspine-e8dd77a2-e07-r1",
+    "scheduler_commit": "f451c8ea1e5278912ac20280556557735ef987f2",
+    "worker": "leaner-e-07",
+    "package": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.AX_COUNTABLE_RELATION_EXCLUSION.subspine.ConditionalEndpoint_uncompiled:leanArts",
+    "run_id": 48147787286,
+    "job_id": 147766508565,
+    "attempt": 1,
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T20:20:13.671996+00:00",
+    "build_jobs": 3490,
+    "log_url": "https://github.com/randogelist/test/actions/runs/48147787286/job/147766508565"
+  },
+  "unconditional_work_pass": {
+    "request_id": "fdsp2-ax07-closure-eb55ae38-e07-r1",
+    "scheduler_commit": "725bcc05b431306830e11bcb338c257290b72961",
+    "worker": "leaner-e-07",
+    "package": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.AX_COUNTABLE_RELATION_EXCLUSION.SUB_PACKAGE_MAIN:leanArts",
+    "run_id": 48148429333,
+    "job_id": 147768802950,
+    "attempt": 1,
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T20:22:32.099965+00:00",
+    "build_jobs": 3495,
+    "log_url": "https://github.com/randogelist/test/actions/runs/48148429333/job/147768802950",
+    "nonblocking_warnings": [
+      {
+        "module": "FRONTDOOR_SPECIALISATION_2.AX_COUNTABLE_RELATION_EXCLUSION.supplication_02.CountableBadSet_uncompiled",
+        "line": 21,
+        "message": "The goal is a proposition, so let is preferred over letI."
+      }
+    ]
+  },
+  "public_facade_status": "NATIVE_WORK_PASS_AT_SOURCE_COMMIT",
+  "receiver": {
+    "module": "FRONTDOOR_SPECIALISATION_2.Main_uncompiled",
+    "theorem": "NumberTheory.FrontdoorSpecialisation2.FRONTDOOR_SPECIALISATION_2_MAIN",
+    "status": "EXISTING_STATIC_IMPORT_AND_CALL_CONFIRMED",
+    "inspected_commit": "6336a5f71d5c1b1ad7166f591e94b4afc724adc9"
+  },
+  "evidence_boundary": "Both passes are bound to their exact requested source commits; no new native check of later main or the FDSP2 receiver is claimed. No separate axiom audit was performed. No final certification, database admission or binary publication.",
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false
+}
