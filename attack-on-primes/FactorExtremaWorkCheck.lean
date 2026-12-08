@@ -1,0 +1,26 @@
+import FactorExtrema
+
+/-! Static audit surface for structural min/max factor extrema. -/
+
+#check FactorExtrema.minFac_mul_maxProperFactor
+#check FactorExtrema.MAX_PROPER_FACTOR_CHARACTERIZATION
+#check FactorExtrema.maxProperFactor_eq_one_iff_prime
+#check FactorExtrema.maxPrimeFactor_prime
+#check FactorExtrema.maxPrimeFactor_dvd
+#check FactorExtrema.minFac_le_maxPrimeFactor
+#check FactorExtrema.minFac_isLeastPrimeAtom
+#check FactorExtrema.maxPrimeFactor_isGreatestPrimeAtom
+#check FactorExtrema.maxPrimeFactor_mul_leastPrimeCoatom
+#check FactorExtrema.extremal_prime_coatoms
+#check FactorExtrema.canonicalFactorCorners
+
+#print axioms FactorExtrema.minFac_mul_maxProperFactor
+#print axioms FactorExtrema.MAX_PROPER_FACTOR_CHARACTERIZATION
+#print axioms FactorExtrema.maxProperFactor_eq_one_iff_prime
+#print axioms FactorExtrema.maxPrimeFactor_prime
+#print axioms FactorExtrema.minFac_le_maxPrimeFactor
+#print axioms FactorExtrema.minFac_isLeastPrimeAtom
+#print axioms FactorExtrema.maxPrimeFactor_isGreatestPrimeAtom
+#print axioms FactorExtrema.maxPrimeFactor_mul_leastPrimeCoatom
+#print axioms FactorExtrema.extremal_prime_coatoms
+#print axioms FactorExtrema.canonicalFactorCorners
