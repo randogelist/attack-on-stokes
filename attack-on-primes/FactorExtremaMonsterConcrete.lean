@@ -1,4 +1,4 @@
-import FactorExtremaMonsterSpine
+import FactorExtremaMonsterSemantics
 
 /-!
 # Concrete factor-extrema Monster theorem
@@ -9,20 +9,23 @@ factor-extrema theory.
 
 The concrete contract is:
 
-1. least-prime peeling removes `Nat.minFac n`, lowers `Ω` by one, and subtracts
-   its factorization coordinate;
-2. greatest-prime peeling removes `maxPrimeFactor n` with the dual identities;
-3. multiplicative bounded descent means the tropical atom/coatom product laws
-   together with finite canonical stripping paths of length `Ω n`;
-4. the arithmetic-geometric spectral gate is the exact Mellin, Gibbs, moment,
-   variance, and entropy reflection package;
-5. explicit collapse consists of prime-power endpoint collapse, zero
-   prime-support width, and the rank-two extremal-product criterion.
+1. least-prime peeling removes `Nat.minFac n`, lowers `Ω` by one, subtracts its
+   factorization coordinate, and extends to the complete least-prime-first
+   residual-divisor path;
+2. greatest-prime peeling removes `maxPrimeFactor n` with the dual identities
+   and complete greatest-prime-first path;
+3. multiplicative bounded variation means the two explicit ordered peeling
+   paths, every residual dividing `n`, and exactly `Ω n` multiplicative steps,
+   together with the tropical atom/coatom product laws;
+4. the arithmetic-geometric spectral gate is the concrete Mellin/Gibbs/
+   moment-entropy bridge;
+5. explicit collapse is read from the coordinate map
+   `(minFac n, maxPrimeFactor n, Ω n)`.
 
 No theorem-equivalent assumption, free assembly map, selected integer, or
-computational-compression premise is introduced.  The name “bounded descent”
-is used in the discrete sense recorded above: the ordered stripping paths are
-finite and have exactly `Ω n` steps.
+computational-compression premise is introduced.  The bounded-variation claim
+is discrete and exact: the variation is the number of multiplicative peel
+steps, proved equal to `Ω n` in both directions.
 
 The public declaration `FactorExtrema.Monster.MONSTER_THEOREM` is the
 unconditional concrete package.  The generic typeclass receiver remains
@@ -39,7 +42,8 @@ open scoped ArithmeticFunction.Omega
 namespace FactorExtrema
 namespace Monster
 
-/-- Exact least-prime peeling contract. -/
+/-- Exact least-prime peeling contract, including the complete divisor-valued
+least-prime-first descent path. -/
 def LeastPrimePeelStatement (n : ℕ) : Prop :=
   ∀ hn : 1 < n,
     n.minFac.Prime ∧
@@ -47,9 +51,12 @@ def LeastPrimePeelStatement (n : ℕ) : Prop :=
     maxProperFactor n < n ∧
     (maxProperFactor n).factorization =
       n.factorization - Finsupp.single n.minFac 1 ∧
-    Ω (maxProperFactor n) = Ω n - 1
+    Ω (maxProperFactor n) = Ω n - 1 ∧
+    ∃ path : PeelPath n,
+      path.factors = Stripping.ascendingFactors n
 
-/-- Exact greatest-prime peeling contract. -/
+/-- Exact greatest-prime peeling contract, including the complete
+greatest-prime-first descent path. -/
 def GreatestPrimePeelStatement (n : ℕ) : Prop :=
   ∀ hn : 1 < n,
     (maxPrimeFactor n).Prime ∧
@@ -57,82 +64,89 @@ def GreatestPrimePeelStatement (n : ℕ) : Prop :=
     leastPrimeCoatom n < n ∧
     (leastPrimeCoatom n).factorization =
       n.factorization - Finsupp.single (maxPrimeFactor n) 1 ∧
-    Ω (leastPrimeCoatom n) = Ω n - 1
+    Ω (leastPrimeCoatom n) = Ω n - 1 ∧
+    ∃ path : PeelPath n,
+      path.factors = Stripping.descendingFactors n
 
-/-- Concrete discrete multiplicative bounded-descent contract.
+/-- Concrete discrete multiplicative bounded-variation contract.
 
-The universal tropical multiplication laws control the two prime-support
-endpoints and their complementary coatoms.  For the selected integer, the
-canonical stripping package gives two monotone ordered factorizations, each
-with exactly `Ω n` steps. -/
+The witness carries both complete residual-divisor paths, their order, their
+common prime-factor multiset, and the exact variation identity `variation = Ω
+n`. -/
 def MultiplicativeBVDescentStatement (n : ℕ) : Prop :=
   PrimeSupport.TropicalPrimeSupportLaws ∧
   CoatomLaws.TropicalCoatomLaws ∧
-  (∀ hn : 1 < n, Stripping.CanonicalStrippingPackage n)
+  (∀ hn : 1 < n, Nonempty (MultiplicativeBVDescentWitness n))
 
 /-- Concrete arithmetic-geometric spectral contract. -/
 def ArithmeticGeometrySpectralStatement (n : ℕ) : Prop :=
-  ∀ hn : 0 < n,
-    Mellin.MellinExtremaDuality n ∧
-    Mellin.GibbsComplementDuality n ∧
-    Mellin.MomentEntropyDuality n
+  ∀ hn : 0 < n, ArithmeticGeometrySpectralBridge n
 
-/-- Concrete terminal collapse contract.
+/-- Concrete terminal collapse contract through the explicit coordinate map.
 
 The first two equivalences identify one-point prime support algebraically and
 geometrically.  The final implication identifies the rank-two collapse of the
 extremal-prime product for composite integers. -/
 def ExplicitCollapseStatement (n : ℕ) : Prop :=
   ∀ hn : 1 < n,
-    (n.minFac = maxPrimeFactor n ↔ IsPrimePow n) ∧
+    let coordinates := collapseCoordinates n
+    (coordinates.leastPrime = coordinates.greatestPrime ↔ IsPrimePow n) ∧
     (PrimeSupport.primeSupportWidth n = 0 ↔ IsPrimePow n) ∧
     (¬n.Prime →
-      (n.minFac * maxPrimeFactor n = n ↔ Ω n = 2))
+      (coordinates.leastPrime * coordinates.greatestPrime = n ↔
+        coordinates.rank = 2))
 
-/-- Least-prime peeling is already unconditional in the structural package. -/
+/-- Least-prime peeling and its complete residual path are unconditional. -/
 theorem LEAST_PRIME_PEEL_GATE_PROOF (n : ℕ) :
     LeastPrimePeelStatement n := by
   intro hn
-  exact ⟨Nat.minFac_prime (by omega),
+  refine ⟨Nat.minFac_prime (by omega),
     minFac_mul_maxProperFactor n,
     maxProperFactor_lt hn,
     Stripping.leastPrime_strip_factorization hn,
-    Rank.omega_maxProperFactor hn⟩
+    Rank.omega_maxProperFactor hn, ?_⟩
+  exact ⟨leastPeelPath hn, rfl⟩
 
-/-- Greatest-prime peeling is already unconditional in the structural
-package. -/
+/-- Greatest-prime peeling and its complete residual path are unconditional. -/
 theorem GREATEST_PRIME_PEEL_GATE_PROOF (n : ℕ) :
     GreatestPrimePeelStatement n := by
   intro hn
-  exact ⟨maxPrimeFactor_prime hn,
+  refine ⟨maxPrimeFactor_prime hn,
     maxPrimeFactor_mul_leastPrimeCoatom hn,
     leastPrimeCoatom_lt hn,
     Stripping.greatestPrime_strip_factorization hn,
-    Rank.omega_leastPrimeCoatom hn⟩
+    Rank.omega_leastPrimeCoatom hn, ?_⟩
+  exact ⟨greatestPeelPath hn, rfl⟩
 
-/-- Tropical multiplication laws plus the finite canonical stripping package
-close the concrete multiplicative bounded-descent gate. -/
+/-- Tropical multiplication laws plus the two exact finite-variation peeling
+paths close the concrete multiplicative bounded-descent gate. -/
 theorem MULTIPLICATIVE_BV_DESCENT_GATE_PROOF (n : ℕ) :
     MultiplicativeBVDescentStatement n := by
   refine ⟨PrimeSupport.TROPICAL_PRIME_SUPPORT_LAWS,
     CoatomLaws.TROPICAL_COATOM_LAWS, ?_⟩
   intro hn
-  exact Stripping.CANONICAL_STRIPPING_PACKAGE hn
+  exact ⟨multiplicativeBVDescentWitness hn⟩
 
 /-- Mellin, Gibbs, centered-moment, variance, and entropy reflection close the
 concrete arithmetic-geometric spectral gate. -/
 theorem ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF (n : ℕ) :
     ArithmeticGeometrySpectralStatement n := by
   intro hn
-  exact ⟨Mellin.MELLIN_EXTREMA_DUALITY hn,
-    Mellin.GIBBS_COMPLEMENT_DUALITY hn,
-    Mellin.MOMENT_ENTROPY_DUALITY hn⟩
+  exact {
+    mellin := Mellin.MELLIN_EXTREMA_DUALITY hn
+    gibbs := Mellin.GIBBS_COMPLEMENT_DUALITY hn
+    momentEntropy := Mellin.MOMENT_ENTROPY_DUALITY hn
+  }
 
 /-- Prime-power endpoint collapse and rank-two product collapse close the
-terminal gate. -/
+terminal coordinate readout. -/
 theorem EXPLICIT_COLLAPSE_GATE_PROOF (n : ℕ) :
     ExplicitCollapseStatement n := by
   intro hn
+  change (n.minFac = maxPrimeFactor n ↔ IsPrimePow n) ∧
+    (PrimeSupport.primeSupportWidth n = 0 ↔ IsPrimePow n) ∧
+    (¬n.Prime →
+      (n.minFac * maxPrimeFactor n = n ↔ Ω n = 2))
   exact ⟨PrimeSupport.MINFAC_EQ_MAX_PRIME_FACTOR_IFF_PRIME_POWER hn,
     PrimeSupport.primeSupportWidth_eq_zero_iff_primePower hn,
     fun hcomp =>
