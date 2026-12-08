@@ -1,9 +1,9 @@
 {
-  "schema": "factor-extrema-monster-uncompiled-extension-index-v1",
+  "schema": "factor-extrema-monster-uncompiled-extension-index-v2",
   "classification": "PREPARED_UNCOMPILED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "source_commit": "50e6e1600562101d1f3b5fb0762e5e7c28b56989",
+  "source_commit": "5e4b9002c83de0926a8272f6b781a8a25bca9380",
   "active_verified_candidate_unchanged": {
     "source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
     "request_id": "monster-a-tier-propdata-eef10a42-e01-r1",
@@ -27,17 +27,21 @@
     },
     {
       "path": "attack-on-primes/FactorExtremaMonsterAllPaths_uncompiled.lean",
-      "role": "order-independent classification of every PeelPath",
+      "role": "order-independent classification of every PeelPath and exact uniqueness of both monotone endpoints",
       "principal_declarations": [
         "FactorExtrema.Monster.PeelPathOrbitCertificate",
         "FactorExtrema.Monster.MONSTER_THEOREM_ANY_PEEL_PATH",
+        "FactorExtrema.Monster.MONSTER_THEOREM_ASCENDING_PEEL_PATH_UNIQUE",
+        "FactorExtrema.Monster.MONSTER_THEOREM_DESCENDING_PEEL_PATH_UNIQUE",
+        "FactorExtrema.Monster.MONSTER_THEOREM_ASCENDING_WELL_FOUNDED_PATH_UNIQUE",
+        "FactorExtrema.Monster.MONSTER_THEOREM_DESCENDING_WELL_FOUNDED_PATH_UNIQUE",
         "FactorExtrema.Monster.MONSTER_THEOREM_ALL_PEEL_PATHS_UNIVERSAL_ROOT",
         "FactorExtrema.Monster.MONSTER_THEOREM_ALL_PATHS_TERMINAL_ROOT"
       ]
     },
     {
       "path": "attack-on-primes/FactorExtremaMonsterAllPathsWorkCheck_uncompiled.lean",
-      "role": "all-path declaration and axiom readout candidate"
+      "role": "all-path and endpoint-uniqueness declaration and axiom readout candidate"
     }
   ],
   "mathematical_delta": {
@@ -49,7 +53,10 @@
       "variation and transition count equal Omega(n)",
       "every transition has a prime factor and exact multiplication equation",
       "every next residual is positive and strictly smaller",
-      "every transition lowers Omega by exactly one"
+      "every transition lowers Omega by exactly one",
+      "every ascending path equals the canonical least-prime-first path as a complete object",
+      "every descending path equals the canonical greatest-prime-first path as a complete object",
+      "the same endpoint uniqueness holds for complete well-founded certificates"
     ]
   },
   "execution": {
