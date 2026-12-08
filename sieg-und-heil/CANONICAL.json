@@ -1,87 +1,158 @@
 {
-  "schema": "sieg-und-heil-canonical-v12",
-  "classification": "B_TIER_V31_NATIVE_WORK_PASS_V33_R2_QUEUED_V34_PREPARED_UNVERIFIED",
-  "current_source_frontdoor": "MasterPackage.NativeStrippingFrontdoorV33.MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33",
-  "current_native_cayley_frontdoor": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33",
-  "current_source_frontier": "MasterPackage.NativeStrippingFrontdoorV33.MASTER_FRONTIER_NATIVE_STRIPPING_V33",
-  "current_frontier_capstone": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_FRONTIER_NATIVE_STRIPPING_V33_CLOSES",
+  "schema": "sieg-und-heil-canonical-v13",
+  "classification": "B_TIER_V31_NATIVE_WORK_PASS_V33_R2_RUNNING_V34_TO_V40_PREPARED_UNCOMPILED",
+  "evidence_separation": {
+    "last_passed_generation": "master-v31-r4",
+    "active_submitted_generation": "master-v33-r2",
+    "current_prepared_generation": "V40",
+    "prepared_source_is_verified": false,
+    "submitted_request_is_passed": false
+  },
   "last_passed_frontdoor": "MasterPackage.PublicFrontdoorV31.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V31",
   "last_passed_frontier": "MasterPackage.FrontierV23.NATIVE_CAYLEY_MASTER_FRONTIER_V23_CLOSES_V31",
-  "canonical_common_tower": "MasterPackage.CanonicalAllSectorGPMasterV28.canonicalAllSectorHausdorffData",
-  "gp_roots": {
+  "active_submitted_frontdoor": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33",
+  "current_prepared_identity": "MasterPackage.ProviderFreeSingleHerglotzV40.MASTER_AHVR_IFF_PROVIDER_FREE_SINGLE_HERGLOTZ",
+  "current_prepared_frontdoor": "MasterPackage.ProviderFreeSingleHerglotzV40.NATIVE_CAYLEY_PROVIDER_FREE_SINGLE_HERGLOTZ_CLOSURE_V40",
+  "current_prepared_frontier": "MasterPackage.ProviderFreeSingleHerglotzV40.NATIVE_PROVIDER_FREE_SINGLE_FRONTIER_V40",
+  "current_prepared_capstone": "MasterPackage.ProviderFreeSingleHerglotzV40.NATIVE_PROVIDER_FREE_SINGLE_FRONTIER_V40_CLOSES",
+  "current_prepared_audit": "MasterPackage.CurrentTopDownAuditV40_uncompiled",
+  "current_prepared_audit_commit": "7ef4a069b3f6f4e6568961927f2f1ec5a2b6a338",
+  "current_prepared_status": "SOURCE_PREPARED_UNCOMPILED",
+  "gp_reduction_history": {
     "five_sector": "MasterPackage.ReducedCanonicalGPMasterV29.MASTER_FORMULATION_GP_REDUCED",
     "four_sector": "MasterPackage.ReducedCanonicalGPMasterV30.MASTER_FORMULATION_GP_FOUR_SECTOR",
-    "three_sector": "MasterPackage.ReducedCanonicalGPMasterV31.MASTER_FORMULATION_GP_THREE_SECTOR"
+    "three_sector": "MasterPackage.ReducedCanonicalGPMasterV31.MASTER_FORMULATION_GP_THREE_SECTOR",
+    "provider_free_four_sector": "MasterPackage.ProviderFreeAtomicMasterV39.PROVIDER_FREE_GP_FOUR",
+    "provider_free_single_root": "MasterPackage.ProviderFreeSingleHerglotzV40.PROVIDER_FREE_SINGLE_HERGLOTZ_ROOT"
   },
-  "theoremic_gp_coordinates": [
-    "onePoint from the explicit character-wise endpoint realization",
+  "theoremic_coordinate_reductions": [
+    "onePoint from the explicit endpoint in the V31 passed path",
     "affineTail from affineCorrelation plus prime-power stripping",
-    "twinPair from affineTail through the eligible system n, n + 2"
+    "twinPair from affineTail through the eligible system n,n+2",
+    "affine singular-series convergence from the staged V34 inverse-square local-factor argument, prepared only",
+    "BKQR/Herglotz equivalence from the canonical normalized atomic encoding, prepared only",
+    "zeroLine from one global supremal Cayley-defect scalar, prepared only",
+    "onePoint from one global supremal persistent sharp-error scalar, prepared only"
   ],
-  "remaining_three_sector_gp_limits": [
-    "zeroLine",
-    "affineCorrelation",
-    "goldbachReflection"
-  ],
-  "current_source_frontier_inputs": [
-    "explicit AHVR/GP provider packet",
-    "three reduced canonical GP sector limits",
-    "one genuine interpolating BKQR/Herglotz series"
-  ],
-  "v30_twin_absorption": {
-    "eligible_system": "n, n + 2",
-    "source_theorem": "MasterPackage.AffineTailTwinReductionV30.AFFINE_TAIL_TO_TWIN_PRIME",
-    "gp_theorem": "MasterPackage.AffineTailTwinReductionV30.CANONICAL_AFFINE_TAIL_GP_TO_TWIN_GP",
-    "status": "V30_NATIVE_WORK_PASS"
-  },
-  "v31_prime_power_stripping": {
-    "provider": "MasterPackage.AffinePrimePowerStrippingV31.AffinePrimePowerStrippingProvider",
-    "mass_decomposition": "MasterPackage.AffinePrimePowerStrippingV31.affineTailWeightedMass_decomposition",
-    "domination_to_pattern": "MasterPackage.AffinePrimePowerStrippingV31.PRIME_POWER_DOMINATION_TO_PATTERN_IN_WINDOW",
-    "source_theorem": "MasterPackage.AffinePrimePowerStrippingV31.AFFINE_CORRELATION_AND_STRIPPING_TO_AFFINE_TAIL",
-    "gp_theorem": "MasterPackage.AffinePrimePowerStrippingV31.CANONICAL_AFFINE_CORRELATION_GP_TO_AFFINE_TAIL_GP",
-    "negation_repair_commit": "240735b5e035c8a10ef1ff53c90a653fe3b951cf",
-    "comment_repair_commit": "3fdf587ee8a65f3ad62f6efc7f2237964d1616f8",
-    "status": "V31_NATIVE_WORK_PASS"
-  },
-  "v32_native_contamination_bound": {
-    "module": "MasterPackage.AffinePrimePowerNativeBoundV32",
-    "higher_power_identity": "MasterPackage.AffinePrimePowerNativeBoundV32.higherPowerMass_eq_chebyshev",
-    "finite_bound": "MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_AFFINE_CONTAMINATION_FINITE_BOUND",
-    "vanishing": "MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_AFFINE_CONTAMINATION_VANISHES",
-    "stripping": "MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_STRIPPING_OF_POSITIVE_SINGULAR_SERIES",
-    "diagnostic_repair_commit": "d23050902eac16fc09c0c347e69556afbf166010",
-    "repairs": [
-      "make the affine envelope inequalities explicit",
-      "use the pinned root-namespace isLittleO_log_rpow_rpow_atTop declaration",
-      "name the prime-pattern mass summand before applying Finset.single_le_sum"
+  "v31_native_work_pass": {
+    "generation": "master-v31-r4",
+    "source_commit": "3fdf587ee8a65f3ad62f6efc7f2237964d1616f8",
+    "request_id": "sieg-master-v31-3fdf587e-e01-r4",
+    "scheduler_commit": "e071640a4551bf4e272206182bfb9a030757aa03",
+    "run_id": 47970844122,
+    "job_id": 147156334696,
+    "worker": "leaner-e-01",
+    "target": "+MasterPackage.CurrentTopDownAuditV31:leanArts",
+    "phase": "build",
+    "exit_code": 0,
+    "lake_jobs": 8800,
+    "axiom_report": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ],
-    "status": "R2_QUEUED_UNVERIFIED"
+    "sorryAx_observed": false,
+    "scope": "V31 three-coordinate canonical GP conditional native work check"
   },
-  "v33_native_stripping": {
-    "singular_series_module": "MasterPackage.AffineSingularSeriesPositivityV33",
-    "stripping_theorem": "MasterPackage.AffineSingularSeriesPositivityV33.NATIVE_AFFINE_PRIME_POWER_STRIPPING",
-    "twin_product_convergence": "MasterPackage.AffineSingularSeriesPositivityV33.TWIN_SINGULAR_SERIES_CONVERGES",
-    "twin_product_positivity": "MasterPackage.AffineSingularSeriesPositivityV33.TWIN_SINGULAR_SERIES_POS",
-    "direct_tpc": "MasterPackage.AffineSingularSeriesPositivityV33.CANONICAL_AFFINE_CORRELATION_GP_TO_TPC",
-    "audit": "MasterPackage.CurrentTopDownAuditV33",
-    "audit_source_commit": "d23050902eac16fc09c0c347e69556afbf166010",
-    "audit_target": "+MasterPackage.CurrentTopDownAuditV33:leanArts",
-    "status": "R2_QUEUED_UNVERIFIED"
+  "v33_r1_failure": {
+    "source_commit": "c83883378c2f7fad7ba24dd164d21f1ab9f0bdc0",
+    "request_id": "sieg-master-v33-c8388337-e01-r1",
+    "run_id": 47971347975,
+    "job_id": 147158048646,
+    "exit_code": 1,
+    "first_failures": [
+      "parser error in affine_eval_le_envelope",
+      "incorrect Real namespace on isLittleO_log_rpow_rpow_atTop",
+      "unresolved summand function in domination_of_prime_pattern"
+    ]
   },
-  "v34_provider_reduction": {
-    "convergence_module": "MasterPackage.AffineSingularSeriesConvergenceV34_uncompiled",
-    "provider_module": "MasterPackage.AffineNativeProviderV34_uncompiled",
-    "audit": "MasterPackage.CurrentTopDownAuditV34_uncompiled",
-    "audit_source_commit": "19e906f20375c747d7af914b6c4e61d3a1256137",
-    "finite_local_normal_form_module": "MasterPackage.AffineFiniteLocalNormalFormV34_uncompiled",
-    "finite_local_normal_form_commit": "7a48a15721bee163ee5296b318c7e7824b803f44",
-    "finite_local_identity": "MasterPackage.AffineFiniteLocalNormalFormV34.AFFINE_HARDY_LITTLEWOOD_IFF_FINITE_LOCAL_CORRELATION",
-    "hardening": [
-      "install explicit Fact p.Prime and NeZero p before the common-root ZMod calculation",
-      "rewrite eligibility as primitive coefficients plus checks at primes no larger than the form count",
-      "retain every V34 filename as _uncompiled and make no native evidence claim"
+  "v33_r2_active_submission": {
+    "generation": "master-v33-r2",
+    "source_commit": "d23050902eac16fc09c0c347e69556afbf166010",
+    "request_id": "sieg-master-v33-d2305090-e01-r2",
+    "scheduler_commit": "c625c2ad7e23417ab6cc4e4c9171c6ff13187c90",
+    "run_id": 47972723405,
+    "job_id": 147162617179,
+    "worker": "leaner-e-01",
+    "target": "+MasterPackage.CurrentTopDownAuditV33:leanArts",
+    "preflight": "SUCCESS",
+    "state_at_single_observation": "IN_PROGRESS",
+    "terminal_result": "UNKNOWN",
+    "native_work_pass": "NOT_ESTABLISHED"
+  },
+  "v34_staged_arithmetic": {
+    "stage1_local_arithmetic_module": "MasterPackage.AffineSingularSeriesLocalArithmeticV34_uncompiled",
+    "stage1_source_commit": "af35d5abe16d10af6da64690b6f342ddb157e9a7",
+    "stage1_audit": "MasterPackage.CurrentTopDownAuditV34Stage1_uncompiled",
+    "stage1_audit_commit": "17cb338a90de4b912d0ef7f8c453d0b7640db677",
+    "stage2_convergence_module": "MasterPackage.AffineSingularSeriesConvergenceStage2V34_uncompiled",
+    "stage2_source_commit": "9dea7f9f33c9a955a4a6a51fa56fb5b079bbdf85",
+    "stage2_audit": "MasterPackage.CurrentTopDownAuditV34Stage2_uncompiled",
+    "stage2_audit_commit": "aaa579210b9555309e189bb24e6dde9703ffb68a",
+    "stage3_provider_module": "MasterPackage.AffineNativeProviderStage3V34_uncompiled",
+    "stage3_source_commit": "832653628df1ba88742934dd5ecfe7f6d7bce83b",
+    "stage3_audit": "MasterPackage.CurrentTopDownAuditV34Stage3_uncompiled",
+    "stage3_audit_commit": "4759207c57de786586ba9d8c93a8ae118a6ee866",
+    "finite_local_normal_form": "MasterPackage.AffineFiniteLocalNormalFormV34_uncompiled",
+    "status": "SOURCE_PREPARED_UNCOMPILED"
+  },
+  "v35_series_free_atomic": {
+    "module": "MasterPackage.SeriesFreeAtomicMasterV35_uncompiled",
+    "source_commit": "654f828b1b5ab5c1cac9665bf0f200ea7a83a82b",
+    "audit": "MasterPackage.CurrentTopDownAuditV35_uncompiled",
+    "audit_commit": "d22464981c795d670de6e3974ab6da2d9ffa21ff",
+    "removed_frontier_input": "BKQRHerglotzInterpolatingSeriesExpansion",
+    "status": "SOURCE_PREPARED_UNCOMPILED"
+  },
+  "v36_reduced_provider_atomic": {
+    "module": "MasterPackage.NativeAtomicReducedProviderV36_uncompiled",
+    "source_commit": "adc30a70bad19d93e9a4b2de081f436117d02601",
+    "audit": "MasterPackage.CurrentTopDownAuditV36_uncompiled",
+    "audit_commit": "a6f8392698babd368aea06dbd2e7c3af64eeb7d8",
+    "provider_data": [
+      "complete zero-line presentation",
+      "explicit one-point realization"
     ],
+    "status": "SOURCE_PREPARED_UNCOMPILED"
+  },
+  "v37_global_defect_atomic": {
+    "module": "MasterPackage.GlobalDefectAtomicMasterV37_uncompiled",
+    "source_commit": "f20afc1195297cd9454475d17c16eea64d6c8eab",
+    "audit": "MasterPackage.CurrentTopDownAuditV37_uncompiled",
+    "audit_commit": "8a57071f0074918a3225fd846f22bf8f89dc9e6e",
+    "provider_data": [
+      "ApproximateSharpPresentation"
+    ],
+    "gp_coordinates": [
+      "zeroLine",
+      "onePoint",
+      "affineCorrelation",
+      "goldbachReflection"
+    ],
+    "status": "SOURCE_PREPARED_UNCOMPILED"
+  },
+  "v38_single_root_with_presentation": {
+    "module": "MasterPackage.GlobalSingleHerglotzRootV38_uncompiled",
+    "source_commit": "f19b44fcd90c5dc8f60c52411afb25c4c8bbcb69",
+    "identity": "MasterPackage.GlobalSingleHerglotzRootV38.MASTER_AHVR_IFF_GLOBAL_SINGLE_HERGLOTZ",
+    "frontier": "one ApproximateSharpPresentation plus one Herglotz convergence proposition",
+    "status": "SOURCE_PREPARED_UNCOMPILED"
+  },
+  "v39_provider_free_atomic": {
+    "defect_module": "MasterPackage.GlobalOnePointDefectV39_uncompiled",
+    "defect_source_commit": "ce2aa8a8c3483a1fe9b432c897eaed770b4142dc",
+    "master_module": "MasterPackage.ProviderFreeAtomicMasterV39_uncompiled",
+    "master_source_commit": "d3bfd9a510b31fb9de77dd30454611e8d0efea5f",
+    "frontier": "one provider-free four-coordinate GP proposition",
+    "status": "SOURCE_PREPARED_UNCOMPILED"
+  },
+  "v40_provider_free_single_root": {
+    "module": "MasterPackage.ProviderFreeSingleHerglotzV40_uncompiled",
+    "source_commit": "d56f633fa4e7892a8cac7549efb69caac5832349",
+    "audit": "MasterPackage.CurrentTopDownAuditV40_uncompiled",
+    "audit_commit": "7ef4a069b3f6f4e6568961927f2f1ec5a2b6a338",
+    "identity": "MasterPackage.ProviderFreeSingleHerglotzV40.MASTER_AHVR_IFF_PROVIDER_FREE_SINGLE_HERGLOTZ",
+    "frontier": "one provider-free genuine interior Herglotz convergence proposition",
     "status": "SOURCE_PREPARED_UNCOMPILED"
   },
   "provider_observation": {
@@ -89,67 +160,9 @@
     "revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
     "pin_changed": false
   },
-  "evidence": {
-    "last_native_work_pass": {
-      "generation": "master-v31-r4",
-      "source_commit": "3fdf587ee8a65f3ad62f6efc7f2237964d1616f8",
-      "request_id": "sieg-master-v31-3fdf587e-e01-r4",
-      "scheduler_commit": "e071640a4551bf4e272206182bfb9a030757aa03",
-      "run_id": 47970844122,
-      "job_id": 147156334696,
-      "worker": "leaner-e-01",
-      "target": "+MasterPackage.CurrentTopDownAuditV31:leanArts",
-      "phase": "build",
-      "exit_code": 0,
-      "lake_jobs": 8800,
-      "axiom_report": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
-      "scope": "V31 three-coordinate canonical GP conditional native work check"
-    },
-    "previous_native_work_pass": {
-      "generation": "master-v30-r2",
-      "source_commit": "ab6eaa8d54bdfaec37c26c463ba0532134a3b1ff",
-      "request_id": "sieg-master-v30-ab6eaa8d-e01-r2",
-      "scheduler_commit": "8b8573b6165a2341c31dd41379e8611fe3c6f078",
-      "run_id": 47967636097,
-      "job_id": 147145421071,
-      "target": "+MasterPackage.CurrentTopDownAuditV30:leanArts",
-      "exit_code": 0,
-      "scope": "V30 four-coordinate canonical GP conditional native work check"
-    },
-    "v33_r1": {
-      "generation": "master-v33-r1",
-      "source_commit": "c83883378c2f7fad7ba24dd164d21f1ab9f0bdc0",
-      "request_id": "sieg-master-v33-c8388337-e01-r1",
-      "scheduler_commit": "d87435c8925d9133c450d6d9da0edffbfadf7333",
-      "run_id": 47971347975,
-      "job_id": 147158048646,
-      "exit_code": 1,
-      "progress": "NATIVE_AFFINE_CONTAMINATION_FINITE_BOUND elaborated with only foundational axioms",
-      "first_failures": [
-        "parser error in affine_eval_le_envelope",
-        "incorrect Real namespace on isLittleO_log_rpow_rpow_atTop",
-        "unresolved summand function in domination_of_prime_pattern"
-      ]
-    },
-    "active_submission": {
-      "generation": "master-v33-r2",
-      "source_commit": "d23050902eac16fc09c0c347e69556afbf166010",
-      "request_id": "sieg-master-v33-d2305090-e01-r2",
-      "scheduler_commit": "c625c2ad7e23417ab6cc4e4c9171c6ff13187c90",
-      "run_id": 47972723405,
-      "job_id": 147162617179,
-      "target": "+MasterPackage.CurrentTopDownAuditV33:leanArts",
-      "worker": "leaner-e-01",
-      "state": "QUEUED_AT_SINGLE_OBSERVATION",
-      "preflight": "SUCCESS",
-      "terminal_result": "UNKNOWN"
-    },
+  "promotion_boundary": {
     "final_certification": "NONE",
     "database_admission": "NONE",
-    "published_binary": "NONE"
+    "theorem_binary_publication": "NONE"
   }
 }
