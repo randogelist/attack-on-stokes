@@ -213,20 +213,35 @@ The old free rank_lower field has been removed. The theorem WX_KREIN_PADIC_INTER
 
 **Limitation:** source dimension, source Gram positivity, row-count density, and basis-height estimates remain explicit inputs. The derived module is uncompiled.
 
-### N09 — Existing WX01 residue interface
+### N09 — WX01 source/residue construction
 
 | Field | Record |
 |---|---|
 | Package | Irrationality-operator |
-| Module | FRONTDOOR_SPECIALISATION_1/WX_PADIC_RESIDUE_MAP/Input_uncompiled.lean |
-| Declaration | WX_PADIC_RESIDUE_MAP |
-| Classification | Uncompiled interface |
+| Modules | WX_PADIC_RESIDUE_MAP/Input_uncompiled.lean; Source_uncompiled.lean; Valuation_uncompiled.lean; Residue_uncompiled.lean; Kernel_uncompiled.lean; Assembly_uncompiled.lean |
+| Classification | Prepared source; all modules remain uncompiled |
 
-It exposes rowCount, residueMatrix, pole, jetOrder, and entrywise exact p-adic valuations.
+The WX01 package has been extended beyond its base record:
 
-**Reuse:** exact rational matrix defining the residue kernel.
+- Source_uncompiled.lean expands the literal weight-seven rational pencil into finite shifted-pole terms.
+- Valuation_uncompiled.lean isolates the deepest p-adic denominator layer.
+- Residue_uncompiled.lean constructs the padded source-derived matrix with rowCount = 2 p^2 and proves its rank is at most p.
+- Kernel_uncompiled.lean proves exact rational rank-nullity, a kernel dimension bound, an intersection dimension bound for every rational subspace, and real-kernel/span compatibility.
+- Assembly_uncompiled.lean exposes WX01_NATIVE_CONSTRUCTION and WX01_NATIVE_INPUT.
 
-**Limitation:** it supplies no asymptotic upper bound on rowCount p h, no rank estimate for its restriction to \(V_K^+\), and no construction of the pole/jet matrix from the source functional.
+The strongest reusable theorem for WX02 is WX01.intersection_dim_of_positive_dimension: for every rational subspace V of the coefficient space,
+
+\[
+\operatorname{finrank}(V)-p
+\le
+\operatorname{finrank}(V\cap\ker\mathfrak r_{p,h}).
+\]
+
+In particular, once the source Krein-constraint subspace has dimension at least h, the concrete WX01 construction gives intersection dimension at least h-p. This is stronger than using the padded row count 2p^2.
+
+**Reuse:** exact rational residue matrix, its source-derived rank bound, and the general subspace-intersection estimate.
+
+**Limitation:** these WX01 files are themselves marked uncompiled. They do not prove source Krein positivity, a height-controlled basis of the intersection, or the remaining WX02 source-dimension theorem.
 
 ### N10 — Pinned finite-dimensional linear algebra
 
