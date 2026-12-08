@@ -1,8 +1,8 @@
 {
-  "schema": "factor-extrema-monster-uncompiled-native-batch-v1",
+  "schema": "factor-extrema-monster-uncompiled-native-batch-v2",
   "classification": "PREPARED_UNSUBMITTED_NATIVE_BATCH",
   "repository": "randogelist/attack-on-stokes",
-  "source_commit": "f90fddb1bc2fa557954c1b47a2ee7acbc49497c8",
+  "source_commit": "afac2af6a74fda08c8c2ab1cce76c8fbc2c13fa4",
   "package": "attack-on-primes",
   "foundation": {
     "lean": "leanprover/lean4:v4.33.0",
@@ -103,14 +103,40 @@
         "FactorExtrema.Monster.MONSTER_THEOREM_PATH_SPACE_SUPPORT_ROOT",
         "FactorExtrema.Monster.MONSTER_THEOREM_PATH_SUPPORT_TERMINAL_ROOT"
       ]
+    },
+    {
+      "stage": 5,
+      "name": "permutation_orbit",
+      "target": "+FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled:leanArts",
+      "source_module": "FactorExtremaMonsterPermutationOrbit_uncompiled",
+      "work_check_module": "FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled",
+      "request_id": null,
+      "worker": null,
+      "required_readout": [
+        "FactorExtrema.Monster.PrimeFactorPermutationOrbit",
+        "FactorExtrema.Monster.OrderedPrimeFactorization.toPermutationOrbit",
+        "FactorExtrema.Monster.PrimeFactorPermutationOrbit.toOrderedPrimeFactorization",
+        "FactorExtrema.Monster.orderedPrimeFactorization_permutationOrbit_roundTrip",
+        "FactorExtrema.Monster.permutationOrbit_orderedPrimeFactorization_roundTrip",
+        "FactorExtrema.Monster.orderedPrimeFactorizationPermutationOrbitEquiv",
+        "FactorExtrema.Monster.peelPathPermutationOrbitEquiv",
+        "FactorExtrema.Monster.wellFoundedPeelPathPermutationOrbitEquiv",
+        "FactorExtrema.Monster.ascendingPermutationOrbit",
+        "FactorExtrema.Monster.descendingPermutationOrbit",
+        "FactorExtrema.Monster.leastPeelPath_toPermutationOrbit",
+        "FactorExtrema.Monster.greatestPeelPath_toPermutationOrbit",
+        "FactorExtrema.Monster.MONSTER_THEOREM_PERMUTATION_ORBIT_ISOMORPHISM_ROOT",
+        "FactorExtrema.Monster.MONSTER_THEOREM_PERMUTATION_ORBIT_TERMINAL_ROOT"
+      ]
     }
   ],
   "dependency_order": {
     "stage_2_imports_stage_1": true,
     "stage_3_imports_stage_2": true,
     "stage_4_imports_stage_3": true,
-    "preferred_diagnostic_order": [1, 2, 3, 4],
-    "strongest_single_target": "+FactorExtremaMonsterPathSupportWorkCheck_uncompiled:leanArts",
+    "stage_5_imports_stage_4": true,
+    "preferred_diagnostic_order": [1, 2, 3, 4, 5],
+    "strongest_single_target": "+FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled:leanArts",
     "strongest_single_target_imports_all_prior_source_layers": true,
     "separate_work_checks_retained_for_fault_localization": true
   },
