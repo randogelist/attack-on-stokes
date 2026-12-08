@@ -115,16 +115,13 @@ end CertifiedThetaMomentTable
     V51's edge-local moment packet. -/
 def thetaEdgeMomentPacketOfDerivativeData
     {a b : ℂ} (R : ThetaEdgeRegion a b)
-    (M : CertifiedThetaMomentTable R.T R.K) (hT : 1≤R.T) :
+    (M : CertifiedThetaMomentTable R.T R.K) (hT : 1≤R.T)
+    (N : R.EdgeNodePacket (thetaMomentPacketForEdge R M.toThetaMomentTable hT)) :
     ThetaMomentEdgePacket a b where
   region := R
   moments := M.toThetaMomentTable
   hT := hT
-  nodes := by
-    exact (by
-      change R.EdgeNodePacket
-        (thetaMomentPacketForEdge R M.toThetaMomentTable hT)
-      assumption)
+  nodes := N
 
 /-- The only remaining moment arithmetic inputs are derivative norms
     and node enclosures, both indexed by finite k and j. -/
