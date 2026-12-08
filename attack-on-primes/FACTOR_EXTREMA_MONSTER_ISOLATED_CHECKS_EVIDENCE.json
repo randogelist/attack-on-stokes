@@ -1,0 +1,61 @@
+{
+  "schema": "factor-extrema-monster-isolated-checks-v1",
+  "classification": "ISOLATED_NATIVE_CHECKS_SUBMITTED_UNVERIFIED",
+  "repository": "randogelist/attack-on-stokes",
+  "source_commit": "05fe9a93c69a9015339a16bd877726af78c21e47",
+  "package": "attack-on-primes",
+  "assigned_worker": "leaner-e-01",
+  "checks": {
+    "semantics": {
+      "source_file": "attack-on-primes/FactorExtremaMonsterSemanticsWorkCheck.lean",
+      "target": "+FactorExtremaMonsterSemanticsWorkCheck:leanArts",
+      "request_id": "monster-semantics-isolation-05fe9a93-e01-r1",
+      "request_publication_commit": "ba0cf3d1bc69c9dc36c0a525044d2679fe8678aa",
+      "scope": [
+        "suffix-product residual chain",
+        "terminal residual one",
+        "prime-labelled exact transitions",
+        "step count equals Omega",
+        "variation equals Omega",
+        "least and greatest canonical paths"
+      ],
+      "state": "SUBMITTED",
+      "finished": "UNKNOWN",
+      "exit_code": null,
+      "axiom_readout": null
+    },
+    "direct_root": {
+      "source_file": "attack-on-primes/FactorExtremaMonsterDirectRootWorkCheck.lean",
+      "target": "+FactorExtremaMonsterDirectRootWorkCheck:leanArts",
+      "request_id": "monster-direct-root-isolation-05fe9a93-e01-r1",
+      "request_publication_commit": "e55046e088282efe25a428f3cbbd97ac2d93cdce",
+      "scope": [
+        "six-field concrete package",
+        "named certificate",
+        "direct theorem route",
+        "public MONSTER_THEOREM",
+        "receiver cross-check"
+      ],
+      "state": "SUBMITTED",
+      "finished": "UNKNOWN",
+      "exit_code": null,
+      "axiom_readout": null
+    }
+  },
+  "relationship_to_terminal_candidate": {
+    "terminal_request": "monster-direct-terminal-0a49f901-e01-r1",
+    "isolated_checks_replace_terminal_check": false,
+    "purpose": "localize semantic versus root-assembly elaboration failures"
+  },
+  "evidence_boundary": {
+    "assistant_local_lean_executed": false,
+    "github_hosted_lean_executed": false,
+    "native_exit_zero_is_final_certification": false,
+    "unknown_evidence_is_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promoted": false,
+    "provider_pin_changed": false
+  }
+}
