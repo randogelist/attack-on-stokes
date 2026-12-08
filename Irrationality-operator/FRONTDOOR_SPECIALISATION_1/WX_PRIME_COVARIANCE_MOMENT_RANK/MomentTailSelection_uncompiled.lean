@@ -30,8 +30,10 @@ A tail-spanning sequence in a finite-dimensional coordinate space contains
 a basis indexed by Fin d. The resulting indices are distinct and all lie
 in the requested tail.
 
-This is the finite-dimensional selection step only. In WX05, the selected
-block is still allowed to depend on the frozen complement at this stage.
+This is the finite-dimensional selection step only. When the moment
+sequence is formed from a full code, the selected block may depend on that
+full code, including the digits at the selected indices. This theorem does
+not establish the fixed-block RankBlock quantifier.
 -/
 theorem exists_injective_tail_moment_block
     {d : ℕ} (moment : ℕ → Fin d → ℝ)
