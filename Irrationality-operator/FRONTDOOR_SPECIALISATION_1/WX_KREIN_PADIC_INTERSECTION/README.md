@@ -30,9 +30,11 @@ The positive cone \(V_K^+\) must be the actual subspace from the source theorem,
 - Downstream: WX_FIXED_PRIME_SCALING; WX_PRIME_LOCAL_SPECTRAL_LIMIT
 - Parent target: FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE.
 
-## First proof task
+## Native-package index and first proof task
 
-Prove the rank-nullity lower bound using the actual residue map and its restriction to V_K^+. Treat coefficient height and positivity as separate requirements.
+See [NATIVE_PACKAGE_INDEX.md](NATIVE_PACKAGE_INDEX.md) for the B-Tier index of reusable native packages, source-theorem map, evidence boundaries, and exact rank-nullity derivation.
+
+The first proof task is to prove the rank-nullity lower bound using the actual residue map and its restriction to V_K^+. Treat coefficient height and positivity as separate requirements. In particular, do not infer a linear-dimensional intersection until the eventual row-count bound for WX01 is available.
 
 ## Evidence boundary
 
