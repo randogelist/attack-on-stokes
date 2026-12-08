@@ -1,0 +1,94 @@
+{
+  "schema": "port-base-native-work-batch-v9",
+  "branch": "main",
+  "task": "!PORT!",
+  "previous": "port-base/PORT_NATIVE_BATCH_08.json",
+  "remote_integration": "port-base/PORT_REMOTE_WORKER_07.json",
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "observations": [
+    {
+      "worker": "leaner-e-01",
+      "run": 48084102208,
+      "job": 147539920160,
+      "attempt": 1,
+      "request": "port-base-odd-zeta-analysis-ad79fd6d-e01-r3-20261208",
+      "source": "ad79fd6dc7a4e194459960e08348fcc5f7564767",
+      "target": "+PortBaseAnalysis_uncompiled:leanArts",
+      "phase": "build",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "build_jobs": 8698,
+      "newly_built": [
+        "OddZeta.Analysis.VerticalLine",
+        "PortBaseAnalysis_uncompiled"
+      ],
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    {
+      "worker": "leaner-e-02",
+      "run": 48084102208,
+      "job": 147539920189,
+      "request": "port-base-odd-zeta-numerics-ad79fd6d-e02-r3-20261208",
+      "source": "ad79fd6dc7a4e194459960e08348fcc5f7564767",
+      "target": "+PortBaseNumerics_uncompiled:leanArts",
+      "state": "QUEUED",
+      "compiler_result": "UNKNOWN"
+    },
+    {
+      "worker": "leaner-e-07",
+      "run": 48086757193,
+      "job": 147549405415,
+      "request": "portmig-build-zeta-readout-9b095acf-e07-r1",
+      "source": "9b095acf6989aa4257d89ccff94119558492c581",
+      "target": "+OddZeta.Final.ZetaReadout:leanArts",
+      "state": "QUEUED",
+      "scheduler_validation": "PASS",
+      "worker_static_preflight": "UNKNOWN",
+      "compiler_result": "UNKNOWN"
+    }
+  ],
+  "handoff": {
+    "request_id": "port-base-odd-zeta-saddle2-c4e7df0c-e01-r1-20261208",
+    "repository": "randogelist/attack-on-stokes",
+    "commit": "c4e7df0c0ce722a38b76f4384c37104b108e751a",
+    "package": "port-base",
+    "target": "+OddZeta.Analytic.Saddle2:leanArts",
+    "worker": "leaner-e-01",
+    "scheduler_commit": "1d781d23c066684feae128f57cf2d762085de9bd",
+    "binding_verified": true,
+    "state": "SUBMITTED",
+    "compiler_result": "UNKNOWN",
+    "reason": "Analytical foundation r3 terminal exit 0. Relevant analytical sources unchanged in exact source comparison. Prior authorization of workers 01–04 remains in force; independent worker-07 scope preserved."
+  },
+  "static_adapter_check": {
+    "sequence_definition": "ZetaOdd.Irrationality.oddZetaSequence k = ZetaOdd.SOLOBOLO.oddZetaValue k",
+    "value_definition": "(riemannZeta ((2 * k + 3 : Nat) : C)).re",
+    "matches_port_expression": true,
+    "classification": "STATIC_ONLY_NOT_NATIVE_VERIFIED"
+  },
+  "initial_front_pass_count": 3,
+  "observed_distinct_imported_modules_built": 20,
+  "contracted_solution6r_local_modules_estimate": 83,
+  "held_workers": {
+    "03": "Private-source enrollment unverified.",
+    "04": "Same."
+  },
+  "milestone": {
+    "signal": "!PORTED!",
+    "required_target": "+PortBaseProjectAdapter_uncompiled:leanArts",
+    "native_exit": 0,
+    "axiom_readout": "ordinary foundational axioms only",
+    "signal_emitted": false
+  },
+  "source_repairs_this_batch": 0,
+  "final_certification": "NOT_ESTABLISHED",
+  "constraints": {
+    "no_polling": true,
+    "no_assistant_local_lean": true,
+    "no_provider_pin_change": true,
+    "no_service_or_cache_reset": true,
+    "no_mutation_of_existing_requests": true,
+    "no_new_research_inputs": true,
+    "direct_authenticated_endpoint_connected": false
+  }
+}
