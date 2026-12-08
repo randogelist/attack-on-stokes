@@ -6,11 +6,12 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 /-!
 WX02 derived edge.
 
-The central finite-dimensional intersection estimate is proved from native
-rank-nullity. The only quantitative source input is an eventual upper bound
-on the number of exact rational residue rows. No rank_lower field is assumed.
-This file is intentionally marked uncompiled until an explicitly assigned
-native E: worker is authorized.
+The generic finite-dimensional intersection estimate is proved from native
+rank-nullity using the exact row count. The concrete WX01 specialization also
+uses its stronger source-derived matrix-rank bound rank <= p, yielding h-p
+intersection dimension. No rank_lower field is assumed. This file is
+intentionally marked uncompiled until an explicitly assigned native E:
+worker is authorized.
 -/
 
 set_option autoImplicit false
