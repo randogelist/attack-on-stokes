@@ -1,6 +1,7 @@
 import FRONTDOOR_SPECIALISATION_1.WX_AX_PRIME_FAMILY_IDENTIFICATION.Input_uncompiled
 
-/-! All-nine WX conditional receiver with optional exact-type AX transport.
+/-! All-nine endpoint receiver with optional exact-type AX transport.
+WX03 is derived internally from WX02; WX09 adds the AX identification.
 The extra identification does not substitute for covariance rank. -/
 noncomputable section
 open MeasureTheory Filter
