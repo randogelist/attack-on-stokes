@@ -14,8 +14,9 @@ residual data are canonical:
 * consequently, every sorted `PeelPath n` has the same factor and residual data
   as the corresponding canonical path.
 
-The resulting normal form refines the named Monster certificate without adding
-any mathematical premise. The module remains receiver-free.
+The path-bearing record lives in `Type`; the public theorem proposition is its
+`Nonempty` wrapper. This avoids projecting data out of `Prop` while preserving
+an assumption-free proposition-valued theorem surface.
 
 Prepared source is not a native work pass or final certification.
 -/
@@ -137,9 +138,10 @@ theorem sortedGE_peelPath_data_unique {n : ℕ} (left right : PeelPath n)
       _ = right.residuals :=
         (peelPath_residuals_eq_descending right hright).symm
 
-/-- A concrete Monster certificate together with canonical least/greatest
-well-founded paths and uniqueness of their factor/residual normal forms. -/
-structure CanonicalMonsterNormalForm (n : ℕ) : Prop where
+/-- Data record for a concrete Monster certificate together with canonical
+least/greatest well-founded paths and uniqueness of their factor/residual normal
+forms. It intentionally lives in `Type`, because it contains path data. -/
+structure CanonicalMonsterNormalFormData (n : ℕ) where
   certificate : ConcreteMonsterCertificate n
   least : WellFoundedPeelPath n
   greatest : WellFoundedPeelPath n
@@ -160,23 +162,23 @@ structure CanonicalMonsterNormalForm (n : ℕ) : Prop where
       path.factors = greatest.path.factors ∧
         path.residuals = greatest.path.residuals
 
-/-- Canonical normal form from any concrete certificate. The normal-form fields
-are theoremic and add no premise beyond nontriviality of `n`. -/
-theorem canonicalMonsterNormalForm_of_certificate {n : ℕ} (hn : 1 < n)
+/-- Proposition-valued canonical normal form. -/
+def CanonicalMonsterNormalForm (n : ℕ) : Prop :=
+  Nonempty (CanonicalMonsterNormalFormData n)
+
+/-- Construct the canonical data record from any concrete certificate. -/
+def canonicalMonsterNormalFormData_of_certificate {n : ℕ} (hn : 1 < n)
     (certificate : ConcreteMonsterCertificate n) :
-    CanonicalMonsterNormalForm n := by
-  refine {
-    certificate := certificate
-    least := leastWellFoundedPeelPath hn
-    greatest := greatestWellFoundedPeelPath hn
-    least_factors := rfl
-    greatest_factors := rfl
-    least_residuals := rfl
-    greatest_residuals := rfl
-    ascending_data_unique := ?_
-    descending_data_unique := ?_
-  }
-  · intro path hsorted
+    CanonicalMonsterNormalFormData n where
+  certificate := certificate
+  least := leastWellFoundedPeelPath hn
+  greatest := greatestWellFoundedPeelPath hn
+  least_factors := rfl
+  greatest_factors := rfl
+  least_residuals := rfl
+  greatest_residuals := rfl
+  ascending_data_unique := by
+    intro path hsorted
     constructor
     · calc
         path.factors = Stripping.ascendingFactors n :=
@@ -186,7 +188,8 @@ theorem canonicalMonsterNormalForm_of_certificate {n : ℕ} (hn : 1 < n)
         path.residuals = suffixProducts (Stripping.ascendingFactors n) :=
           peelPath_residuals_eq_ascending path hsorted
         _ = (leastWellFoundedPeelPath hn).path.residuals := rfl
-  · intro path hsorted
+  descending_data_unique := by
+    intro path hsorted
     constructor
     · calc
         path.factors = Stripping.descendingFactors n :=
@@ -197,22 +200,32 @@ theorem canonicalMonsterNormalForm_of_certificate {n : ℕ} (hn : 1 < n)
           peelPath_residuals_eq_descending path hsorted
         _ = (greatestWellFoundedPeelPath hn).path.residuals := rfl
 
+/-- Canonical normal-form proposition from any concrete certificate. -/
+theorem canonicalMonsterNormalForm_of_certificate {n : ℕ} (hn : 1 < n)
+    (certificate : ConcreteMonsterCertificate n) :
+    CanonicalMonsterNormalForm n := by
+  show Nonempty (CanonicalMonsterNormalFormData n)
+  exact ⟨canonicalMonsterNormalFormData_of_certificate hn certificate⟩
+
 /-- Canonical pointwise Monster normal form. -/
 theorem MONSTER_THEOREM_CANONICAL_NORMAL_FORM {n : ℕ} (hn : 1 < n) :
     CanonicalMonsterNormalForm n :=
   canonicalMonsterNormalForm_of_certificate hn
     (MONSTER_THEOREM_CERTIFICATE hn)
 
-/-- At every nontrivial integer, the canonical normal form and the named
-certificate are equivalent. -/
+/-- At every nontrivial integer, the canonical normal-form proposition and the
+named certificate are equivalent. -/
 theorem CANONICAL_MONSTER_NORMAL_FORM_IFF_CERTIFICATE {n : ℕ}
     (hn : 1 < n) :
     CanonicalMonsterNormalForm n ↔ ConcreteMonsterCertificate n := by
+  change Nonempty (CanonicalMonsterNormalFormData n) ↔
+    ConcreteMonsterCertificate n
   constructor
   · intro h
-    exact h.certificate
+    rcases h with ⟨data⟩
+    exact data.certificate
   · intro h
-    exact canonicalMonsterNormalForm_of_certificate hn h
+    exact ⟨canonicalMonsterNormalFormData_of_certificate hn h⟩
 
 /-- Zero-input universal canonical Monster theory. -/
 def UniversalCanonicalMonsterTheory : Prop :=
@@ -231,9 +244,9 @@ theorem UNIVERSAL_CANONICAL_MONSTER_IFF_CERTIFICATE :
       UniversalConcreteMonsterCertificateTheory := by
   constructor
   · intro h n hn
-    exact (h n hn).certificate
+    exact (CANONICAL_MONSTER_NORMAL_FORM_IFF_CERTIFICATE hn).mp (h n hn)
   · intro h n hn
-    exact canonicalMonsterNormalForm_of_certificate hn (h n hn)
+    exact (CANONICAL_MONSTER_NORMAL_FORM_IFF_CERTIFICATE hn).mpr (h n hn)
 
 end Monster
 end FactorExtrema
