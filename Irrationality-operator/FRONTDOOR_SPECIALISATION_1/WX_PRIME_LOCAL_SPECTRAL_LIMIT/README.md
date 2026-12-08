@@ -31,6 +31,11 @@ Compactness supplies subsequential existence only. It does not supply uniqueness
 - Downstream: WX_PRIME_COVARIANCE_MOMENT_RANK.
 - Parent target: FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE.
 
+## B-Tier work records
+
+- [NATIVE_PACKAGE_INDEX.md](NATIVE_PACKAGE_INDEX.md) — pinned native packages, reusable declarations, exact WX04 field map, and upstream boundaries.
+- [EFFECTIVE_RANK_NORMALIZATION.md](EFFECTIVE_RANK_NORMALIZATION.md) — trace-normalized spectral scale, effective-rank criterion, no-zero-atom proof, and the remaining trace lower bound.
+
 ## First proof task
 
 Establish the exact spectral readout and determine the normalization necessary for a nondegenerate prime-local limit. The current compactification has the obstruction recorded below.
