@@ -36,8 +36,8 @@ theorem hasSum_serTerm (neg : Bool) {u : ℝ} (hu : |u| < 1) :
   cases neg
   · have h := (Real.hasSum_log_sub_log_of_abs_lt_one hu).div_const 2
     simp only [serF, Bool.false_eq_true, ↓reduceIte]
-    convert h using 1
-    funext k
+    refine h.congr_fun ?_
+    intro k
     simp only [serTerm, serSign, Bool.false_eq_true, ↓reduceIte, one_pow, one_mul]
     field_simp
   · have h := Real.hasSum_arctan (x := u) (by simpa [Real.norm_eq_abs] using hu)

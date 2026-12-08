@@ -83,9 +83,10 @@ theorem integral_vert_inv_pow {M : ℝ} {p : ℂ} (hp : p.re ≠ M) {j : ℕ} (h
     have hz := vert_ne_zero hp y
     have := (((hasDerivAt_vert M p y).fun_pow (k + 1)).fun_inv
       (pow_ne_zero _ hz)).const_mul (I / (k + 1))
-    convert this using 1
+    refine this.congr_deriv ?_
+    symm
     generalize (M : ℂ) + y * I - p = z at hz ⊢
-    simp only [Nat.add_sub_cancel]
+    try simp only [Nat.add_sub_cancel]
     calc (z ^ (k + 2))⁻¹ = -(I * I) * (z ^ k / (z ^ (k + 1)) ^ 2) := by
           rw [I_mul_I]; field_simp; ring
       _ = _ := by push_cast; field_simp
@@ -117,7 +118,7 @@ theorem tendsto_integral_vert_inv_of_re_lt {M : ℝ} {p : ℂ} (hp : p.re < M) :
       (((M : ℂ) + y * I - p)⁻¹) y := by
     intro y
     have := ((hasDerivAt_vert M p y).clog_real (hslit y)).const_mul (-I)
-    convert this using 1
+    refine this.congr_deriv ?_
     have hz := vert_ne_zero hp.ne y
     generalize (M : ℂ) + y * I - p = z at hz ⊢
     rw [← mul_div_assoc, neg_mul, I_mul_I, neg_neg, one_div]
