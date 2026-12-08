@@ -70,6 +70,25 @@ The derived theorem is `WX_KREIN_PADIC_INTERSECTION.rank_lower`. WX03's fixed-pr
 
 The actual coefficient matrix used by WX04 is exposed as `coefficientMatrix` from the selected basis.
 
+### Stronger specialization to the constructed WX01 matrix
+
+The current WX01 residue package also proves that its selected matrix has rank at most p, although it has 2p² padded rows. WX01.Kernel_uncompiled.lean provides the stronger intersection estimate
+
+[
+dim(Vcapkermathfrak r_{p,h})gedim V-p.
+]
+
+WX02 Derived_uncompiled.lean now imports this result and adds `rank_lower_of_constructed`. For the concrete WX01 construction, with rowDensity (=1/2), it gives
+
+[
+hge2p
+quadLongrightarrowquad
+dim W_{p,7h}ge h-pge h/2
+=rac1{14}K.
+]
+
+The generic row-count route remains available for an arbitrary WX01 input. The constructed-WX01 specialization is stronger: its threshold is (2p), rather than (4p^2). Both results are prepared Lean source and remain uncompiled.
+
 ## Dependency contract
 
 - Inputs: WX_PADIC_RESIDUE_MAP; the actual source Krein-constraint subspace; its positive Gram property; the eventual residue-row density estimate.
