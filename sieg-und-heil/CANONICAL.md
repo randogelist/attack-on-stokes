@@ -43,11 +43,12 @@ Prime, and the canonical twin GP coordinate into affine correlation.
 
 ---
 
-## Latest isolated arithmetic work pass: V34 Stage 1A
+## Passed isolated V34 arithmetic layers
+
+### Stage 1A — primitive coefficients and coefficient envelope
 
 ```text
 generation: master-v34-stage1a-r1
-previous:   master-v33-r3
 source:     a8f8325a31a192e257f2ae18d56940750bfa543c
 request:    sieg-v34-stage1a-a8f8325a-e01-r1
 scheduler:  38ff68c022599290941c7f7089fd8283e69ca1a6
@@ -62,13 +63,7 @@ axioms:     propext, Classical.choice, Quot.sound
 sorryAx:    not observed
 ```
 
-The matching terminal release is:
-
-```text
-randogelist/test/sieg-cycle/releases/master-v34-stage1a-r1.json
-```
-
-The passed identities are:
+Passed declarations:
 
 ```lean
 affineEnvelopeCoefficientV34_pos
@@ -79,19 +74,7 @@ slope_lt_of_large_prime
 cross_product_lt_of_large_prime
 ```
 
-Thus the first finite arithmetic layer is now work-checked:
-
-```text
-admissibility -> primitive coefficient pairs
-positive primitive affine forms are rigid under cross-product equality
-all coefficients and cross products obey one finite-system envelope
-```
-
-This isolated pass does not by itself certify the complete V34 frontier.
-
----
-
-## Active V34 Stage 1B audit
+### Stage 1B — large-prime affine roots
 
 ```text
 generation: master-v34-stage1b-r1
@@ -100,15 +83,23 @@ source:     c59017809240ad5213c967a84160744e56495860
 request:    sieg-v34-stage1b-c5901780-e01-r1
 scheduler:  dff16ab7cdf0febfa6b515752a37044a9bad31aa
 run:        47982183069
+job:        147193955190
 worker:     leaner-e-01
 target:     +MasterPackage.CurrentTopDownAuditV34Stage1B_uncompiled:leanArts
+phase:      build
+exit:       0
+jobs:       8696
+axioms:     propext, Classical.choice, Quot.sound
+sorryAx:    not observed
 ```
 
-At the single request-bound observation, the assigned native job was queued.
-Compiler execution and terminal result remain unknown; no Stage 1B pass is
-inferred.
+Matching terminal release:
 
-The target isolates:
+```text
+randogelist/test/sieg-cycle/releases/master-v34-stage1b-r1.json
+```
+
+Passed declarations:
 
 ```lean
 affine_root_exists
@@ -116,111 +107,118 @@ affine_root_unique
 affine_eq_of_common_large_prime_root
 ```
 
-The immutable r1 source predates a later hardening. The retained candidate at
-`a5b955a56a94e86eb66a62ef1c7376674fc8fada` explicitly unfolds
-`AffineForm.eval` before modular additive cancellation.
+Thus the following finite arithmetic is work-checked:
+
+```text
+0 < slope < p -> one standard residue root modulo p
+one positive slope has at most one standard residue root modulo p
+common root above the squared coefficient envelope -> equal affine forms
+```
+
+These are scoped native work passes, not final certification or a complete V34
+public-frontier pass.
+
+---
+
+## Active V34 Stage 1C upper-bound audit
+
+```text
+generation: master-v34-stage1c-upper-r1
+previous:   master-v34-stage1b-r1
+source:     782051b33241bb99f5837449ea5be033a9e5d5d2
+request:    sieg-v34-stage1c-upper-782051b3-e01-r1
+scheduler:  c4e6034968ad3f75ad09818e566b43b773c79f03
+worker:     leaner-e-01
+target:     +MasterPackage.CurrentTopDownAuditV34Stage1CUpper_uncompiled:leanArts
+```
+
+At the single immediate observation, no matching scheduler run was visible.
+Therefore:
+
+```text
+request publication:   ACKNOWLEDGED
+queue acknowledgement: UNKNOWN
+compiler execution:    UNKNOWN
+terminal result:       UNKNOWN
+native work pass:      NOT ESTABLISHED
+```
+
+The target isolates:
+
+```lean
+MasterPackage.AffineRootCountUpperBoundV34.
+  localRootCount_le_card_of_large_prime
+```
+
+The proof selects one witnessing form for each killed residue. The passed root
+uniqueness theorem makes the selection injective, yielding
+
+```text
+localRootCount(S,p) <= number of forms.
+```
 
 ---
 
 ## V34 dependency-isolated arithmetic ladder
 
-The intended native order is:
-
 ```text
-Stage 1A  primitive coefficients and coefficient envelopes       PASSED
-Stage 1B  large-prime root existence, uniqueness and rigidity    ACTIVE
-Stage 1C  eventual exact local-root count                         PREPARED
-Stage 1D  finite avoiding-residue admissibility                   PREPARED
-Stage 1E  finite root-count admissibility                         PREPARED
-Stage 1F  finite positive-local-factor admissibility              PREPARED
-Stage 1G  global local-factor positivity normal form              PREPARED
-Stage 1H  finite eligibility decision table                       PREPARED
-Stage 2A  inverse-square local-factor defects                     PREPARED
-Stage 2B  genuine positive Euler-product convergence              PREPARED
-Stage 2C  theoremic singular-series and stripping providers       PREPARED
-Stage 3   reduced-provider public front door                      PREPARED
-Final     finite correlation normal forms                         PREPARED
+Stage 1A   primitive coefficients and coefficient envelope        PASSED
+Stage 1B   large-prime roots, uniqueness and rigidity             PASSED
+Stage 1C↑  killed residues inject into affine forms                SUBMITTED
+Stage 1C↓  affine forms inject into killed residues                PREPARED
+Stage 1C   eventual exact local-root count                         PREPARED
+Stage 1D   finite avoiding-residue admissibility                   PREPARED
+Stage 1E   finite root-count admissibility                         PREPARED
+Stage 1F   finite positive-local-factor admissibility              PREPARED
+Stage 1G   global local-factor positivity normal form              PREPARED
+Stage 1H   finite Boolean eligibility table                        PREPARED
+Stage 1I   Boolean certificate readouts                            PREPARED
+Stage 2A0  exact large-prime Euler-factor formula                  PREPARED
+Stage 2A   inverse-square local-factor defects                     PREPARED
+Stage 2B   genuine positive Euler-product convergence              PREPARED
+Stage 2C   theoremic singular-series and stripping providers       PREPARED
+Stage 3    reduced-provider public front door                      PREPARED
+Final      finite correlation normal forms                         PREPARED
 ```
 
-### Stage 1C — split cardinal diagnostics
+### Remaining Stage 1C directions
 
-The eventual root-count identity has been divided into two exact finite
-injections:
+Prepared lower-bound theorem:
 
 ```lean
-MasterPackage.AffineRootCountUpperBoundV34.
-  localRootCount_le_card_of_large_prime
-
 MasterPackage.AffineRootCountLowerBoundV34.
   card_le_localRootCount_of_large_prime
 ```
 
-with independent audits:
+It chooses one root for every form and applies common-root rigidity for
+injectivity:
 
 ```text
-MasterPackage.CurrentTopDownAuditV34Stage1CUpper_uncompiled
-MasterPackage.CurrentTopDownAuditV34Stage1CLower_uncompiled
+number of forms <= localRootCount(S,p).
 ```
 
-The aggregate theorem is now only antisymmetry:
+The aggregate equality is only antisymmetry:
 
 ```lean
 MasterPackage.AffineRootCountLocalArithmeticV34.
   localRootCount_eq_card_of_large_prime
 ```
 
-```text
-killed residues -> forms: root uniqueness
-forms -> killed residues: root existence plus common-root rigidity
-```
+All Stage 1A–1C modules avoid V32 and V33.
 
-All three modules import neither V32 nor V33. They remain source-prepared and
-uncompiled.
+### Finite admissibility and decision chain
 
-### Stages 1D–1G — exact finite admissibility certificates
-
-The prepared equivalence chain is:
+The prepared exact chain is:
 
 ```text
-Admissible(S)
-  <-> primitive coefficient pairs
-      + avoiding-residue checks for primes p <= |S|
-
-  <-> primitive coefficient pairs
-      + localRootCount(p) < p for primes p <= |S|
-
-  <-> primitive coefficient pairs
-      + singularFactor(p) > 0 for primes p <= |S|
-
-  <-> singularFactor(p) > 0 for every prime p
-  <-> singularFactor(p) > 0 for every natural p
+Eligible(S)
+  <-> finite avoiding-residue certificate
+  <-> finite local-root-count certificate
+  <-> finite positive-local-factor certificate
+  <-> explicit finite eligibility table
 ```
 
-Files and audits:
-
-```text
-FiniteLocalObstruction_uncompiled
-CurrentTopDownAuditV34Stage1D_uncompiled
-
-FiniteRootCountCertificateV34_uncompiled
-CurrentTopDownAuditV34Stage1E_uncompiled
-
-FiniteLocalFactorCertificateV34_uncompiled
-CurrentTopDownAuditV34Stage1F_uncompiled
-
-GlobalLocalFactorCertificateV34_uncompiled
-CurrentTopDownAuditV34Stage1G_uncompiled
-```
-
-### Stage 1H — finite decision table
-
-```text
-MasterPackage.FiniteEligibilityDecisionV34_uncompiled
-MasterPackage.CurrentTopDownAuditV34Stage1H_uncompiled
-```
-
-For one fixed finite affine system, every eligibility quantifier is represented
-over an explicit finite type:
+The table ranges only over:
 
 ```text
 forms:    subtype of S.forms
@@ -228,7 +226,7 @@ primes:   Fin (S.forms.card + 1)
 residues: Fin p
 ```
 
-The prepared source supplies:
+Source declarations include:
 
 ```lean
 ELIGIBLE_IFF_FINITE_TABLE
@@ -238,30 +236,39 @@ finiteEligibilityDecision_eq_true_iff
 finiteEligibilityDecision_eq_false_iff
 ```
 
-Thus eligibility of a fixed finite system has a source-level finite Boolean
-checker. This is not yet a native work pass.
+The Stage 1I readout layer transports Boolean success to all finite
+certificates, global admissibility, and positivity of every local factor.
+None of Stages 1D–1I has a native pass yet.
 
-### Stages 2A–2C
+### Local-factor and Euler-product chain
 
-The prepared analytic chain is:
+Stage 2A0 isolates the literal large-prime formula
 
 ```text
-eventual exact local-root count
+F_S(p) = (1 - |S| / p) / (1 - 1 / p)^|S|.
+```
+
+The prepared analytic route is:
+
+```text
+exact large-prime factor formula
+  -> Bernoulli and quadratic denominator bounds
   -> |singularFactor(p) - 1| <= C_S / p^2
   -> Summable |singularFactor - 1|
+  -> summable logarithms
   -> explicit positive HasProd witness
   -> genuine Multipliable and positive singular series
   -> theoremic affine singular-series provider
   -> theoremic prime-power-stripping provider
 ```
 
-Stages 1A through 2B import neither V32 nor V33. V32 first re-enters at Stage
-2C, where the already passed contamination estimate is required.
+Stages through 2B import neither V32 nor V33. V32 first re-enters at Stage 2C
+for the already passed contamination estimate.
 
-### Finite numerical normal forms
+### Finite correlation normal forms
 
-The prepared affine sector has three propositionally equivalent finite
-indexings:
+The remaining affine normalized-correlation law has three prepared equivalent
+finite indexings:
 
 ```text
 Affine Hardy--Littlewood
@@ -270,9 +277,9 @@ Affine Hardy--Littlewood
   <-> finite-positive-factor normalized correlation
 ```
 
-Each implies affine tail, Dickson, and Twin Prime once the staged arithmetic is
-available. These are reformulations, not proofs of the normalized correlation
-law.
+Together with the staged arithmetic, each formulation yields affine tail,
+Dickson, and Twin Prime. These are reformulations, not proofs of the remaining
+correlation limit.
 
 ---
 
@@ -283,17 +290,6 @@ The strongest source-only candidate remains:
 ```lean
 MasterPackage.ProviderFreeSingleHerglotzV40.
   MASTER_AHVR_IFF_PROVIDER_FREE_SINGLE_HERGLOTZ
-```
-
-The route proposes:
-
-```text
-V35  construct a canonical normalized atomic Herglotz carrier
-V36  remove affine-series and interpolation providers
-V37  replace exact zero enumeration by one global Cayley-defect scalar
-V38  pack retained coordinates into one interior Herglotz law
-V39  replace one-point provider data by one persistent-error scalar
-V40  retain one provider-free genuine interior Herglotz proposition
 ```
 
 Every V35–V40 file remains `_uncompiled`. These are exact re-encoding and
@@ -316,8 +312,9 @@ in the assistant workspace.
 ```text
 V33 complete public-frontier pass: ESTABLISHED
 V34 Stage 1A isolated pass:        ESTABLISHED
-V34 Stage 1B:                      QUEUED AT ONE OBSERVATION
-V34 Stage 1B terminal result:      UNKNOWN
+V34 Stage 1B isolated pass:        ESTABLISHED
+V34 Stage 1C upper request:        SUBMITTED
+V34 Stage 1C upper terminal state: UNKNOWN
 V34 later stages:                  PREPARED / _uncompiled
 V35–V40:                           PREPARED / _uncompiled
 
