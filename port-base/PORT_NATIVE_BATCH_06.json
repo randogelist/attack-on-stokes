@@ -1,0 +1,93 @@
+{
+  "schema": "port-base-native-work-batch-v6",
+  "branch": "main",
+  "previous": "port-base/PORT_NATIVE_BATCH_05.json",
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "observations": [
+    {
+      "worker": "leaner-e-01",
+      "run": 48015335865,
+      "job": 147303007540,
+      "attempt": 1,
+      "request": "port-base-odd-zeta-final-assembly-d222127b-e01-r1-20261208",
+      "source": "d222127b431aee5ab152046a4bbd3d3ff24784f6",
+      "target": "+OddZeta.Final.Assembly:leanArts",
+      "phase": "build",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "build_jobs": 8693,
+      "newly_built": [
+        "OddZeta.Final.Assembly"
+      ],
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    {
+      "worker": "leaner-e-02",
+      "run": 48015886237,
+      "job": 147304812082,
+      "attempt": 1,
+      "request": "port-base-odd-zeta-delta-growth-d222127b-e02-r1-20261208",
+      "source": "d222127b431aee5ab152046a4bbd3d3ff24784f6",
+      "target": "+OddZeta.Arith.DeltaGrowth:leanArts",
+      "phase": "build",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "build_jobs": 8706,
+      "newly_built": [
+        "OddZeta.Arith.DeltaGrowth"
+      ],
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    }
+  ],
+  "scheduler_commit": "45ab0f0ea89f4611b862ee7c31aafb4ffdafd1bf",
+  "requests": [
+    {
+      "request_id": "port-base-odd-zeta-analysis-b3201b12-e01-r2-20261208",
+      "repository": "randogelist/attack-on-stokes",
+      "commit": "b3201b12633f72972bd988cf321d53ef3b019fbc",
+      "package": "port-base",
+      "target": "+PortBaseAnalysis_uncompiled:leanArts",
+      "worker": "leaner-e-01",
+      "verified": true,
+      "state": "SUBMITTED",
+      "compiler_result": "UNKNOWN"
+    },
+    {
+      "request_id": "port-base-odd-zeta-numerics-b3201b12-e02-r2-20261208",
+      "repository": "randogelist/attack-on-stokes",
+      "commit": "b3201b12633f72972bd988cf321d53ef3b019fbc",
+      "package": "port-base",
+      "target": "+PortBaseNumerics_uncompiled:leanArts",
+      "worker": "leaner-e-02",
+      "verified": true,
+      "state": "SUBMITTED",
+      "compiler_result": "UNKNOWN"
+    }
+  ],
+  "worker_decision": "Use available explicitly authorized workers 01 and 02 for fresh analysis/numerics requests; preserve original failed 03/04 requests and credential configuration. No enrollment retry recorded as of inspected scheduler tree. No duplicate active port request for these targets observed.",
+  "held_workers": {
+    "03": "Private-source enrollment unverified; original checkout failure not a Lean failure.",
+    "04": "Same."
+  },
+  "initial_front_pass_count": 2,
+  "observed_distinct_imported_modules_built": 15,
+  "source_repairs_this_batch": 0,
+  "held_next": [
+    "OddZeta.Family.Arith (uniform-family arithmetic instance)",
+    "OddZeta.Analytic.Saddle / Saddle2",
+    "OddZeta.Family.CertSmall / CertLarge",
+    "OddZeta.Final.Family",
+    "Solution6r",
+    "PortBaseCofinal_uncompiled",
+    "PortBaseProjectAdapter_uncompiled"
+  ],
+  "final_certification": "NOT_ESTABLISHED",
+  "constraints": {
+    "no_polling": true,
+    "no_assistant_local_lean": true,
+    "no_mutation_of_existing_requests": true,
+    "no_provider_pin_change": true,
+    "no_service_or_cache_reset": true,
+    "no_new_research_inputs": true
+  }
+}
