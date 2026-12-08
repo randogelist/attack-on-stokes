@@ -2,7 +2,7 @@
 
 Branch: main
 Scope: second main theorem inside FRONTDOOR_SPECIALISATION_2
-Status: B-Tier derivation candidate; source prepared, no compilation or proof certification.
+Status: B-Tier; coarse conditional capstone has a source-bound native work pass; aligned conditional assembly prepared, not yet native-verified.
 
 For every countable subfield K of C and integer b >= 2, preserve the
 complete FRONTDOOR theorem and construct a single countable exceptional
@@ -52,3 +52,12 @@ evidence is claimed. The optional survivor geometry receiver is separate.
 ## Reduced conditional candidate
 
 The original capstone is preserved. See [Reduced_Target_Theorem.lean](Reduced_Target_Theorem.lean) and [CONDITIONAL_SPINE.md](CONDITIONAL_SPINE.md) for a four-input source-level reduction. No native work pass is claimed.
+
+## Active KX endpoint architecture
+
+[Aligned spine](ALIGNED_SPINE.md) · [Active target](Aligned_Target_Theorem.lean) · [Coarse work receipt](COARSE_WORK_PASS.json).
+
+The original seven nodes are retained, with a lightweight public conditional
+facade separate from the detailed historical candidate facade. KX05 now
+supplies the exact CoarseFullCodeIndependence condition. The frozen theorem,
+coarse capstone, FDSP_2 theorem, and existing default Lake targets are unchanged.

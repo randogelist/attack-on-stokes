@@ -111,3 +111,10 @@ Exact first-pass native target:
 
 Classification: PREPARED_CONDITIONAL_SOURCE_UNCOMPILED. Matching native
 work evidence is required before emitting a conditional formal closure sign.
+
+## Active aligned construction
+
+See [ALIGNED_SPINE.md](ALIGNED_SPINE.md). The seven original folders supply
+the exact five coarse conditions through the new lightweight public contracts.
+The coarse capstone has a source-bound operator-reported native pass; the
+aligned conditional source requires its own work check.

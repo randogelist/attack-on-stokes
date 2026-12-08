@@ -1,3 +1,4 @@
+import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.«main-endpoints».Endpoint
 import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_FULL_PARAMETER_ADMISSION.SUB_PACKAGE_MAIN
 import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_RELATIVE_DIRICHLET_ASYMPTOTIC.SUB_PACKAGE_MAIN
 import Mathlib.Algebra.MvPolynomial.PDeriv
@@ -11,11 +12,7 @@ namespace NumberTheory.FrontdoorSpecialisation2.Kings
 open NumberTheory.FrontdoorSpecialisation2
 open scoped BigOperators
 
-abbrev FullCode (b : ℕ) := FrontdoorCode b 1
-abbrev ComplexPolynomial := MvPolynomial DirichletLIndex ℂ
 
-def prefixAgree {b : ℕ} (J : ℕ) (c d : FullCode b) : Prop :=
-  ∀ j : ℕ, j < J → c.val j = d.val j
 
 def firstDifference {b : ℕ} (j : ℕ) (c d : FullCode b) : Prop :=
   prefixAgree j c d ∧ c.val j ≠ d.val j
@@ -35,15 +32,7 @@ theorem exists_firstDifference {b : ℕ} (c d : FullCode b) (hne : d ≠ c) :
   by_contra h
   exact (Nat.not_lt_of_ge (Nat.find_min' hex h)) hk
 
-def polynomialReadout {b : ℕ} (P : ComplexPolynomial) (c : FullCode b) : ℂ :=
-  MvPolynomial.eval (dirichletLSeries b 1 c) P
 
-def zeroFiber (b : ℕ) (P : ComplexPolynomial) : Set (FullCode b) :=
-  {c | polynomialReadout P c = 0}
-
-def regularZeros (b : ℕ) (P : ComplexPolynomial) : Set (FullCode b) :=
-  {c | polynomialReadout P c = 0 ∧
-    ∃ i : DirichletLIndex, polynomialReadout (MvPolynomial.pderiv i P) c ≠ 0}
 
 /-- The gradient is genuinely finitely supported, not an arbitrary sequence. -/
 def polynomialGradient {b : ℕ} (P : ComplexPolynomial) (c : FullCode b) :

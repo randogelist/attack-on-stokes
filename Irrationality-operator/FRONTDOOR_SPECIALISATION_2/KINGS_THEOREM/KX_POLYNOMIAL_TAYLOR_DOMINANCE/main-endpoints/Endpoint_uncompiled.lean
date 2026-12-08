@@ -1,3 +1,4 @@
+import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.«main-endpoints».Endpoint
 import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.supplication_02.LinearDominance_uncompiled
 import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.supplication_03.TaylorRemainder_uncompiled
 
@@ -9,11 +10,7 @@ namespace NumberTheory.FrontdoorSpecialisation2.Kings
 open NumberTheory.FrontdoorSpecialisation2
 open scoped BigOperators
 
-/-- Exact new KX03 endpoint, with isolation relative to the whole zero fiber. -/
-def KX03 : Prop :=
-  ∀ (b : ℕ), 2 ≤ b → ∀ (P : ComplexPolynomial) (c : FullCode b),
-    c ∈ regularZeros b P →
-    ∃ J : ℕ, ∀ d ∈ zeroFiber b P, prefixAgree J c d → d = c
+
 
 theorem kx03_of_linear_and_taylor (hLin : RelativeLinearSeparation)
     (hTaylor : PolynomialTaylorSmall) : KX03 := by

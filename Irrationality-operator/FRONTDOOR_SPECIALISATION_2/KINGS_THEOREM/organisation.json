@@ -1,11 +1,11 @@
 {
   "root": "KINGS_THEOREM",
-  "target": "Target_Theorem.lean",
-  "status": "PREPARED_CONDITIONAL_SOURCE_UNCOMPILED",
+  "target": "Aligned_Target_Theorem.lean",
+  "status": "COARSE_NATIVE_WORK_PASS_AT_PIN_ALIGNED_SOURCE_PREPARED",
   "parent_project": "FRONTDOOR_SPECIALISATION_2",
   "native_package": {
     "folder": "NATIVE_PACKAGE",
-    "entrypoint": "SUB_PACKAGE_MAIN.lean",
+    "entrypoint": "ALIGNED_SUB_PACKAGE_MAIN.lean",
     "nodes": [
       {
         "id": "KX01",
@@ -13,14 +13,16 @@
         "index": "B-Tier.txt",
         "requires": [
           "FRONTDOOR.NativeArithmetic",
-          "FDSP_2.AX04"
+          "FDSP_2.AX04",
+          "FDSP_2.AX05"
         ],
-        "status": "CONDITIONAL_SOURCE_PREPARED_UNCOMPILED",
-        "entrypoint": "KX_FULL_PARAMETER_ADMISSION/SUB_PACKAGE_MAIN.lean",
-        "endpoint": "KX_FULL_PARAMETER_ADMISSION/main-endpoints/Endpoint_uncompiled.lean",
-        "declaration": "kx01_of_growth",
+        "status": "ALIGNED_CONDITIONAL_SOURCE_PREPARED_UNCOMPILED",
+        "entrypoint": "KX_FULL_PARAMETER_ADMISSION/CONDITIONAL_SUB_PACKAGE_MAIN.lean",
+        "endpoint": "KX_FULL_PARAMETER_ADMISSION/main-endpoints/Endpoint.lean",
+        "declaration": "kx01_endpoint_of_conditions",
         "residual_inputs": [
-          "MaximalDigitGrowth"
+          "CoarseCodeAdmission",
+          "FullRangeSummability"
         ],
         "supplications": [
           "KX_FULL_PARAMETER_ADMISSION/supplication_01/FullCodeAdmission_uncompiled.lean",
@@ -31,7 +33,19 @@
         ],
         "native_provider_candidate": "KX_FULL_PARAMETER_ADMISSION/main-endpoints/NativeProvider_uncompiled.lean",
         "candidate_residual_inputs": [],
-        "candidate_status": "PREPARED_UNCOMPILED"
+        "candidate_status": "PREPARED_UNCOMPILED",
+        "detailed_entrypoint": "KX_FULL_PARAMETER_ADMISSION/SUB_PACKAGE_MAIN.lean",
+        "detailed_endpoint": "KX_FULL_PARAMETER_ADMISSION/main-endpoints/Endpoint_uncompiled.lean",
+        "detailed_declaration": "kx01_of_growth",
+        "detailed_residual_inputs": [
+          "MaximalDigitGrowth"
+        ],
+        "detailed_requires": [
+          "FRONTDOOR.NativeArithmetic",
+          "FDSP_2.AX04"
+        ],
+        "conditional_provider": "KX_FULL_PARAMETER_ADMISSION/main-endpoints/ConditionalProvider.lean",
+        "public_contract": "KX01Endpoint"
       },
       {
         "id": "KX02",
@@ -42,11 +56,12 @@
           "FDSP_2.AX02",
           "FDSP_2.AX03"
         ],
-        "status": "CONDITIONAL_SOURCE_PREPARED_UNCOMPILED",
-        "entrypoint": "KX_RELATIVE_DIRICHLET_ASYMPTOTIC/SUB_PACKAGE_MAIN.lean",
-        "endpoint": "KX_RELATIVE_DIRICHLET_ASYMPTOTIC/main-endpoints/Endpoint_uncompiled.lean",
-        "declaration": "kx02_of_band_extraction",
+        "status": "ALIGNED_CONDITIONAL_SOURCE_PREPARED_UNCOMPILED",
+        "entrypoint": "KX_RELATIVE_DIRICHLET_ASYMPTOTIC/CONDITIONAL_SUB_PACKAGE_MAIN.lean",
+        "endpoint": "KX_RELATIVE_DIRICHLET_ASYMPTOTIC/main-endpoints/Endpoint.lean",
+        "declaration": "kx02_endpoint_of_leading",
         "residual_inputs": [
+          "DirichletShiftLeadingCoefficient",
           "RelativeBandExtraction"
         ],
         "supplications": [
@@ -56,7 +71,20 @@
         ],
         "native_provider_candidate": "KX_RELATIVE_DIRICHLET_ASYMPTOTIC/main-endpoints/NativeProvider_uncompiled.lean",
         "candidate_residual_inputs": [],
-        "candidate_status": "PREPARED_UNCOMPILED"
+        "candidate_status": "PREPARED_UNCOMPILED",
+        "detailed_entrypoint": "KX_RELATIVE_DIRICHLET_ASYMPTOTIC/SUB_PACKAGE_MAIN.lean",
+        "detailed_endpoint": "KX_RELATIVE_DIRICHLET_ASYMPTOTIC/main-endpoints/Endpoint_uncompiled.lean",
+        "detailed_declaration": "kx02_of_band_extraction",
+        "detailed_residual_inputs": [
+          "RelativeBandExtraction"
+        ],
+        "detailed_requires": [
+          "FDSP_2.AX01",
+          "FDSP_2.AX02",
+          "FDSP_2.AX03"
+        ],
+        "conditional_provider": "KX_RELATIVE_DIRICHLET_ASYMPTOTIC/main-endpoints/ConditionalProvider.lean",
+        "public_contract": "KX02"
       },
       {
         "id": "KX03",
@@ -66,19 +94,31 @@
           "KX01",
           "KX02"
         ],
-        "status": "CONDITIONAL_SOURCE_PREPARED_UNCOMPILED",
-        "entrypoint": "KX_POLYNOMIAL_TAYLOR_DOMINANCE/SUB_PACKAGE_MAIN.lean",
-        "endpoint": "KX_POLYNOMIAL_TAYLOR_DOMINANCE/main-endpoints/Endpoint_uncompiled.lean",
-        "declaration": "kx03_of_nodes",
+        "status": "ALIGNED_CONDITIONAL_SOURCE_PREPARED_UNCOMPILED",
+        "entrypoint": "KX_POLYNOMIAL_TAYLOR_DOMINANCE/CONDITIONAL_SUB_PACKAGE_MAIN.lean",
+        "endpoint": "KX_POLYNOMIAL_TAYLOR_DOMINANCE/main-endpoints/Endpoint.lean",
+        "declaration": "kx03_endpoint_of_bridge",
         "residual_inputs": [
-          "LinearDominanceFromBounds",
-          "TaylorSmallFromGrowth"
+          "KX03IsolationBridge"
         ],
         "supplications": [
           "KX_POLYNOMIAL_TAYLOR_DOMINANCE/supplication_01/PolynomialCore_uncompiled.lean",
           "KX_POLYNOMIAL_TAYLOR_DOMINANCE/supplication_02/LinearDominance_uncompiled.lean",
           "KX_POLYNOMIAL_TAYLOR_DOMINANCE/supplication_03/TaylorRemainder_uncompiled.lean"
-        ]
+        ],
+        "detailed_entrypoint": "KX_POLYNOMIAL_TAYLOR_DOMINANCE/SUB_PACKAGE_MAIN.lean",
+        "detailed_endpoint": "KX_POLYNOMIAL_TAYLOR_DOMINANCE/main-endpoints/Endpoint_uncompiled.lean",
+        "detailed_declaration": "kx03_of_nodes",
+        "detailed_residual_inputs": [
+          "LinearDominanceFromBounds",
+          "TaylorSmallFromGrowth"
+        ],
+        "detailed_requires": [
+          "KX01",
+          "KX02"
+        ],
+        "conditional_provider": "KX_POLYNOMIAL_TAYLOR_DOMINANCE/main-endpoints/ConditionalProvider.lean",
+        "public_contract": "KX03"
       },
       {
         "id": "KX04",
@@ -87,12 +127,12 @@
         "requires": [
           "KX03"
         ],
-        "status": "CONDITIONAL_SOURCE_PREPARED_UNCOMPILED",
-        "entrypoint": "KX_COUNTABLE_POLYNOMIAL_FIBERS/SUB_PACKAGE_MAIN.lean",
-        "endpoint": "KX_COUNTABLE_POLYNOMIAL_FIBERS/main-endpoints/Endpoint_uncompiled.lean",
-        "declaration": "kx04_of_isolation_and_descent",
+        "status": "ALIGNED_CONDITIONAL_SOURCE_PREPARED_UNCOMPILED",
+        "entrypoint": "KX_COUNTABLE_POLYNOMIAL_FIBERS/CONDITIONAL_SUB_PACKAGE_MAIN.lean",
+        "endpoint": "KX_COUNTABLE_POLYNOMIAL_FIBERS/main-endpoints/Endpoint.lean",
+        "declaration": "kx04_endpoint_of_bridge",
         "residual_inputs": [
-          "DerivativeDescent"
+          "KX04CountabilityBridge"
         ],
         "supplications": [
           "KX_COUNTABLE_POLYNOMIAL_FIBERS/supplication_01/PrefixCountability_uncompiled.lean",
@@ -101,42 +141,58 @@
         ],
         "native_provider_candidate": "KX_COUNTABLE_POLYNOMIAL_FIBERS/main-endpoints/NativeProvider_uncompiled.lean",
         "candidate_residual_inputs": [],
-        "candidate_status": "PREPARED_UNCOMPILED"
+        "candidate_status": "PREPARED_UNCOMPILED",
+        "detailed_entrypoint": "KX_COUNTABLE_POLYNOMIAL_FIBERS/SUB_PACKAGE_MAIN.lean",
+        "detailed_endpoint": "KX_COUNTABLE_POLYNOMIAL_FIBERS/main-endpoints/Endpoint_uncompiled.lean",
+        "detailed_declaration": "kx04_of_isolation_and_descent",
+        "detailed_residual_inputs": [
+          "DerivativeDescent"
+        ],
+        "detailed_requires": [
+          "KX03"
+        ],
+        "conditional_provider": "KX_COUNTABLE_POLYNOMIAL_FIBERS/main-endpoints/ConditionalProvider.lean",
+        "public_contract": "KX04"
       },
       {
         "id": "KX05",
         "folder": "KX_UNIFORM_POLYNOMIAL_EXCLUSION",
         "index": "B-Tier.txt",
         "requires": [
-          "KX01",
-          "KX04",
-          "FDSP_2.AX07"
+          "KX04"
         ],
-        "status": "CONDITIONAL_SOURCE_PREPARED_UNCOMPILED",
-        "entrypoint": "KX_UNIFORM_POLYNOMIAL_EXCLUSION/SUB_PACKAGE_MAIN.lean",
-        "endpoint": "KX_UNIFORM_POLYNOMIAL_EXCLUSION/main-endpoints/Endpoint_uncompiled.lean",
-        "declaration": "kx05_of_nodes",
+        "status": "ALIGNED_CONDITIONAL_SOURCE_PREPARED_UNCOMPILED",
+        "entrypoint": "KX_UNIFORM_POLYNOMIAL_EXCLUSION/CONDITIONAL_SUB_PACKAGE_MAIN.lean",
+        "endpoint": "KX_UNIFORM_POLYNOMIAL_EXCLUSION/main-endpoints/Endpoint.lean",
+        "declaration": "kx05_endpoint_of_fibers",
         "residual_inputs": [],
         "supplications": [
           "KX_UNIFORM_POLYNOMIAL_EXCLUSION/supplication_01/PolynomialCountability_uncompiled.lean",
           "KX_UNIFORM_POLYNOMIAL_EXCLUSION/supplication_02/UniformExclusion_uncompiled.lean"
-        ]
+        ],
+        "detailed_entrypoint": "KX_UNIFORM_POLYNOMIAL_EXCLUSION/SUB_PACKAGE_MAIN.lean",
+        "detailed_endpoint": "KX_UNIFORM_POLYNOMIAL_EXCLUSION/main-endpoints/Endpoint_uncompiled.lean",
+        "detailed_declaration": "kx05_of_nodes",
+        "detailed_residual_inputs": [],
+        "detailed_requires": [
+          "KX01",
+          "KX04",
+          "FDSP_2.AX07"
+        ],
+        "conditional_provider": "KX_UNIFORM_POLYNOMIAL_EXCLUSION/main-endpoints/ConditionalProvider.lean",
+        "public_contract": "KX05Endpoint K"
       },
       {
         "id": "KX06",
         "folder": "KX_TRANSCENDENCE_DEGREE",
         "index": "B-Tier.txt",
-        "requires": [
-          "KX05"
-        ],
-        "status": "CONDITIONAL_SOURCE_PREPARED_UNCOMPILED",
-        "entrypoint": "KX_TRANSCENDENCE_DEGREE/SUB_PACKAGE_MAIN.lean",
-        "endpoint": "KX_TRANSCENDENCE_DEGREE/main-endpoints/Endpoint_uncompiled.lean",
-        "declaration": "kx06_of_cardinal_bounds",
+        "requires": [],
+        "status": "ALIGNED_CONDITIONAL_SOURCE_PREPARED_UNCOMPILED",
+        "entrypoint": "KX_TRANSCENDENCE_DEGREE/CONDITIONAL_SUB_PACKAGE_MAIN.lean",
+        "endpoint": "KX_TRANSCENDENCE_DEGREE/main-endpoints/Endpoint.lean",
+        "declaration": "kx06_endpoint_of_transfer",
         "residual_inputs": [
-          "DirichletIndexCardinality",
-          "IndependentFamilyLowerBound",
-          "GeneratedFieldUpperBound"
+          "TrdegTransfer K"
         ],
         "supplications": [
           "KX_TRANSCENDENCE_DEGREE/supplication_01/TrdegLower_uncompiled.lean",
@@ -147,7 +203,20 @@
         ],
         "native_provider_candidate": "KX_TRANSCENDENCE_DEGREE/main-endpoints/NativeProvider_uncompiled.lean",
         "candidate_residual_inputs": [],
-        "candidate_status": "PREPARED_UNCOMPILED"
+        "candidate_status": "PREPARED_UNCOMPILED",
+        "detailed_entrypoint": "KX_TRANSCENDENCE_DEGREE/SUB_PACKAGE_MAIN.lean",
+        "detailed_endpoint": "KX_TRANSCENDENCE_DEGREE/main-endpoints/Endpoint_uncompiled.lean",
+        "detailed_declaration": "kx06_of_cardinal_bounds",
+        "detailed_residual_inputs": [
+          "DirichletIndexCardinality",
+          "IndependentFamilyLowerBound",
+          "GeneratedFieldUpperBound"
+        ],
+        "detailed_requires": [
+          "KX05"
+        ],
+        "conditional_provider": "KX_TRANSCENDENCE_DEGREE/main-endpoints/ConditionalProvider.lean",
+        "public_contract": "KX06 K"
       },
       {
         "id": "KX07",
@@ -157,19 +226,34 @@
           "KX01",
           "KX05",
           "KX06",
+          "COARSE_WORK_PASS",
           "FRONTDOOR.frontdoor_native"
         ],
-        "status": "CONDITIONAL_SOURCE_PREPARED_UNCOMPILED",
-        "entrypoint": "KX_FULL_FRONTDOOR_TRANSFER/SUB_PACKAGE_MAIN.lean",
-        "endpoint": "KX_FULL_FRONTDOOR_TRANSFER/main-endpoints/Endpoint_uncompiled.lean",
-        "declaration": "kx07_of_nodes",
+        "status": "ALIGNED_CONDITIONAL_SOURCE_PREPARED_UNCOMPILED",
+        "entrypoint": "KX_FULL_FRONTDOOR_TRANSFER/CONDITIONAL_SUB_PACKAGE_MAIN.lean",
+        "endpoint": "KX_FULL_FRONTDOOR_TRANSFER/main-endpoints/Endpoint.lean",
+        "declaration": "kx07_endpoint_of_nodes",
         "residual_inputs": [
-          "FRONTDOOR Statement provider"
+          "KX07Parent"
         ],
         "supplications": [
           "KX_FULL_FRONTDOOR_TRANSFER/supplication_01/RootReceiver_uncompiled.lean",
           "KX_FULL_FRONTDOOR_TRANSFER/supplication_02/SurvivorGeometry_uncompiled.lean"
-        ]
+        ],
+        "detailed_entrypoint": "KX_FULL_FRONTDOOR_TRANSFER/SUB_PACKAGE_MAIN.lean",
+        "detailed_endpoint": "KX_FULL_FRONTDOOR_TRANSFER/main-endpoints/Endpoint_uncompiled.lean",
+        "detailed_declaration": "kx07_of_nodes",
+        "detailed_residual_inputs": [
+          "FRONTDOOR Statement provider"
+        ],
+        "detailed_requires": [
+          "KX01",
+          "KX05",
+          "KX06",
+          "FRONTDOOR.frontdoor_native"
+        ],
+        "conditional_provider": "KX_FULL_FRONTDOOR_TRANSFER/main-endpoints/ConditionalProvider.lean",
+        "public_contract": "KX07Parent"
       }
     ],
     "target_requires": [
@@ -180,7 +264,8 @@
       "KX05",
       "KX06",
       "KX07"
-    ]
+    ],
+    "detailed_entrypoint": "SUB_PACKAGE_MAIN.lean"
   },
   "shared_endpoints": {
     "index": "../endpoints/B-Tier.txt",
@@ -190,7 +275,7 @@
   "lake_library": "KingsTheorem",
   "original_target_preserved": true,
   "conditional_spine": "CONDITIONAL_SPINE.md",
-  "target_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Target_Theorem",
+  "target_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Aligned_Target_Theorem",
   "frozen_target_unchanged": true,
   "conditional_work_pass": false,
   "reduced_conditional": {
@@ -232,7 +317,7 @@
     "target": "Coarse_Target_Theorem.lean",
     "declaration": "KINGS_THEOREM_COARSE",
     "target_proposition": "KINGS_THEOREM_TARGET",
-    "status": "PREPARED_UNCOMPILED",
+    "status": "NATIVE_WORK_PASS_AT_PIN",
     "inputs": [
       "CoarseParentFrontdoor",
       "CoarseCodeAdmission",
@@ -262,6 +347,26 @@
       ]
     },
     "detailed_target_preserved": true,
-    "preferred_initial_work_check": true
+    "preferred_initial_work_check": false,
+    "evidence": "COARSE_WORK_PASS.json"
+  },
+  "historical_detailed_target": "Target_Theorem.lean",
+  "aligned_conditional": {
+    "target": "Aligned_Target_Theorem.lean",
+    "declaration": "KINGS_THEOREM_ALIGNED",
+    "status": "PREPARED_UNCOMPILED",
+    "inputs": [
+      "KX07Parent",
+      "CoarseCodeAdmission",
+      "FullRangeSummability",
+      "DirichletShiftLeadingCoefficient",
+      "RelativeBandExtraction",
+      "KX03IsolationBridge",
+      "KX04CountabilityBridge",
+      "TrdegTransfer K"
+    ],
+    "receiver": "Coarse_Target_Theorem.lean",
+    "frozen_target": "NATIVE_PACKAGE/Core_uncompiled.lean",
+    "native_work_pass": false
   }
 }

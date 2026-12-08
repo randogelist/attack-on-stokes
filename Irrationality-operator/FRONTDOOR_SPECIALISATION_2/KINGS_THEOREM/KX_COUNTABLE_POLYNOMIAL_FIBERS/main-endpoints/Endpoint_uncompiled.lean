@@ -1,3 +1,4 @@
+import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_COUNTABLE_POLYNOMIAL_FIBERS.«main-endpoints».Endpoint
 import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_COUNTABLE_POLYNOMIAL_FIBERS.supplication_01.PrefixCountability_uncompiled
 import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_COUNTABLE_POLYNOMIAL_FIBERS.supplication_02.DerivativeDescent_uncompiled
 
@@ -9,9 +10,7 @@ namespace NumberTheory.FrontdoorSpecialisation2.Kings
 open NumberTheory.FrontdoorSpecialisation2
 open scoped BigOperators
 
-def KX04 : Prop :=
-  ∀ b : ℕ, 2 ≤ b → ∀ P : ComplexPolynomial, P ≠ 0 →
-    (zeroFiber b P).Countable
+
 
 theorem kx04_of_isolation_and_descent (hIso : KX03)
     (hDesc : DerivativeDescent) : KX04 := by

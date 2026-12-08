@@ -89,7 +89,10 @@
       "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KINGS_THEOREM",
       "target_proposition": "NumberTheory.FrontdoorSpecialisation2.Kings.KINGS_THEOREM_TARGET",
       "organisation": "KINGS_THEOREM/organisation.json",
-      "status": "prepared_seven_node_conditional_source_uncompiled"
+      "status": "coarse_conditional_native_work_pass_at_pin_aligned_source_prepared",
+      "active_conditional_target": "KINGS_THEOREM/Aligned_Target_Theorem.lean",
+      "active_conditional_declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KINGS_THEOREM_ALIGNED",
+      "coarse_work_pass": "KINGS_THEOREM/COARSE_WORK_PASS.json"
     }
   ],
   "main_theorems_index": "MAIN_THEOREMS.md"

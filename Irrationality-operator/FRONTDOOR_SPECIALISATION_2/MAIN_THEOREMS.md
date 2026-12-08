@@ -13,3 +13,8 @@ KINGS_THEOREM shares the existing endpoint register at
 arithmetic/analytic endpoints, not just its final linear-independence proposition.
 New providers have a separate KX namespace and must be proved individually.
 The parent project goal and the original FDSP_2 target are unchanged.
+
+Current KINGS construction: [Aligned KX spine](KINGS_THEOREM/ALIGNED_SPINE.md)
+and [Aligned_Target_Theorem.lean](KINGS_THEOREM/Aligned_Target_Theorem.lean).
+The [coarse work pass](KINGS_THEOREM/COARSE_WORK_PASS.json) is scoped to its
+original source commit; the aligned target remains a separate work check.

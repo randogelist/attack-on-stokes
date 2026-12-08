@@ -8,8 +8,6 @@ namespace NumberTheory.FrontdoorSpecialisation2.Kings
 open NumberTheory.FrontdoorSpecialisation2
 open scoped BigOperators
 
-abbrev KX02 : Prop := RelativeShiftBand
-
 theorem kx02_of_band_extraction (hBand : RelativeBandExtraction) : KX02 :=
   hBand kx02_leading_from_ax03
 

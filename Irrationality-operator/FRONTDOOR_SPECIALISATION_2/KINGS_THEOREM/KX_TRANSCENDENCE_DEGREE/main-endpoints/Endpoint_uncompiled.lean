@@ -1,3 +1,4 @@
+import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_TRANSCENDENCE_DEGREE.«main-endpoints».Endpoint
 import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_TRANSCENDENCE_DEGREE.supplication_01.TrdegLower_uncompiled
 import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_TRANSCENDENCE_DEGREE.supplication_02.TrdegUpper_uncompiled
 
@@ -8,8 +9,6 @@ namespace NumberTheory.FrontdoorSpecialisation2.Kings
 
 open NumberTheory.FrontdoorSpecialisation2
 open scoped BigOperators
-
-abbrev KX06 (K : Type*) [Field K] [Algebra K ℂ] : Prop := TrdegTransfer K
 
 theorem kx06_of_cardinal_bounds (K : Type*) [Field K] [Algebra K ℂ]
     (hIndex : DirichletIndexCardinality) (hLower : IndependentFamilyLowerBound K)

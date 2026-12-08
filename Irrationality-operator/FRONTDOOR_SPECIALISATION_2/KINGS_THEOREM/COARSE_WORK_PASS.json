@@ -1,0 +1,30 @@
+{
+  "classification": "OPERATOR_REPORTED_NATIVE_WORK_PASS",
+  "request_id": "kings-coarse-073b1df0-e02-r1",
+  "source_repo": "randogelist/attack-on-stokes",
+  "source_commit": "073b1df09da966e5abeeb9ccc189a8e3a51b389c",
+  "package_dir": "Irrationality-operator",
+  "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Coarse_Target_Theorem:leanArts",
+  "worker": "leaner-e-02",
+  "runner_name": "Leaner-02",
+  "slot": "02",
+  "github_run_id": "48171172260",
+  "github_run_attempt": "1",
+  "state": "FINISHED",
+  "exit_code": 0,
+  "phase": "build",
+  "finished_utc": "2026-12-08T21:59:24.921178+00:00",
+  "compiler_log_excerpt": [
+    "Built FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.NATIVE_PACKAGE.COARSE.Conditions",
+    "Built FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.NATIVE_PACKAGE.COARSE.Receiver",
+    "Built FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.NATIVE_PACKAGE.COARSE.Exclusion",
+    "Built FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.NATIVE_PACKAGE.COARSE.SUB_PACKAGE_MAIN",
+    "Built FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Coarse_Target_Theorem",
+    "Build completed successfully (3513 jobs)."
+  ],
+  "receipt_source": "User pasted native diagnostics output in conversation; no CI polling",
+  "conditional_only": true,
+  "final_certification": false,
+  "database_admission": false,
+  "publication_of_binary": false
+}

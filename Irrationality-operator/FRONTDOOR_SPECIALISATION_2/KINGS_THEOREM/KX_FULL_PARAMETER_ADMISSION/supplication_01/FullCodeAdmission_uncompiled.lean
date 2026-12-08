@@ -1,3 +1,4 @@
+import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_FULL_PARAMETER_ADMISSION.«main-endpoints».Endpoint
 import FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.NATIVE_PACKAGE.Core_uncompiled
 import Frontdoor.NativeArithmetic
 
@@ -9,11 +10,7 @@ namespace NumberTheory.FrontdoorSpecialisation2.Kings
 open NumberTheory.FrontdoorSpecialisation2
 open scoped BigOperators
 
-/-- Admissibility is monotone into the full family. -/
-def FullCodeAdmission : Prop :=
-  ∀ (b : ℕ) (σ : ℝ), 2 ≤ b → 0 ≤ σ → σ ≤ 1 →
-    ∀ c : ℕ → ℕ, NumberTheory.Frontdoor.Admissible b σ c →
-      NumberTheory.Frontdoor.Admissible b 1 c
+
 
 theorem kx01_admission_from_frontdoor : FullCodeAdmission := by
   intro b σ hb hs ht c hc j
