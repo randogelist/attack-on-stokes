@@ -69,3 +69,25 @@ evidence register.
 
 Exact reduced work target:
 `+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Reduced_Target_Theorem:leanArts`
+
+## KX04 derivative-descent provider candidate
+
+The new supplication proves strict partial-derivative degree descent from
+`MvPolynomial.coeff_pderiv`: every monomial of the derivative comes from
+a monomial of the parent with total degree increased by one. A variable
+in the parent support produces a nonzero derivative coefficient because
+the coefficient is multiplied by a nonzero positive integer in C.
+The remaining branch is a nonzero constant via
+`MvPolynomial.vars_eq_empty_iff_eq_C`.
+
+The exact `DerivativeDescent` contract is retained. The candidate
+`kx04_derivative_descent_candidate` removes it as an external argument
+of the new `KINGS_THEOREM_analytic_reduced` receiver. The optional direct
+parent-source receiver `KINGS_THEOREM_two_analytic_bridges` takes just
+`LinearDominanceFromBounds` and `TaylorSmallFromGrowth`.
+
+The original nine-input capstone and four-input reduced target remain
+unchanged. This is a new source candidate, not a work pass.
+
+Future native target, separately bound to its published source:
+`+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.NATIVE_PACKAGE.AnalyticReceiver_uncompiled:leanArts`

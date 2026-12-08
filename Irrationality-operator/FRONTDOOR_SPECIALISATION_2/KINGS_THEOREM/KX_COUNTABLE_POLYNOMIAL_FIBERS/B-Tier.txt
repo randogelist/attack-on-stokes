@@ -18,3 +18,10 @@ Endpoint: main-endpoints/Endpoint_uncompiled.lean
 Declaration: kx04_of_isolation_and_descent
 Residual inputs: DerivativeDescent
 See ../CONDITIONAL_SPINE.md. No closure signal or verification implied.
+
+NEW SOURCE CANDIDATE
+supplication_03/DerivativeDescentProvider_uncompiled.lean
+kx04_derivative_descent_candidate : DerivativeDescent
+main-endpoints/NativeProvider_uncompiled.lean
+kx04_from_isolation_candidate : KX03 -> KX04
+Native verification pending. No new external research premise.

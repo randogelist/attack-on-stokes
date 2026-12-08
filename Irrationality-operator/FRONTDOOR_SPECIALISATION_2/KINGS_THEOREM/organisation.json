@@ -96,8 +96,12 @@
         ],
         "supplications": [
           "KX_COUNTABLE_POLYNOMIAL_FIBERS/supplication_01/PrefixCountability_uncompiled.lean",
-          "KX_COUNTABLE_POLYNOMIAL_FIBERS/supplication_02/DerivativeDescent_uncompiled.lean"
-        ]
+          "KX_COUNTABLE_POLYNOMIAL_FIBERS/supplication_02/DerivativeDescent_uncompiled.lean",
+          "KX_COUNTABLE_POLYNOMIAL_FIBERS/supplication_03/DerivativeDescentProvider_uncompiled.lean"
+        ],
+        "native_provider_candidate": "KX_COUNTABLE_POLYNOMIAL_FIBERS/main-endpoints/NativeProvider_uncompiled.lean",
+        "candidate_residual_inputs": [],
+        "candidate_status": "PREPARED_UNCOMPILED"
       },
       {
         "id": "KX05",
@@ -207,5 +211,21 @@
       "GeneratedFieldUpperBound K (countable K)"
     ],
     "optional_parent_source": "NATIVE_PACKAGE/ParentSourceReceiver_uncompiled.lean"
+  },
+  "analytic_reduced_conditional": {
+    "target": "NATIVE_PACKAGE/AnalyticReceiver_uncompiled.lean",
+    "declaration": "KINGS_THEOREM_analytic_reduced",
+    "status": "PREPARED_UNCOMPILED",
+    "inputs": [
+      "FRONTDOOR Statement provider",
+      "LinearDominanceFromBounds",
+      "TaylorSmallFromGrowth"
+    ],
+    "additional_candidate_discharge": "DerivativeDescent",
+    "optional_parent_source": "NATIVE_PACKAGE/AnalyticParentSourceReceiver_uncompiled.lean",
+    "optional_parent_source_inputs": [
+      "LinearDominanceFromBounds",
+      "TaylorSmallFromGrowth"
+    ]
   }
 }
