@@ -14,14 +14,13 @@ The folder's Lean contract is WX_FIXED_PRIME_SCALING P W1 W2, with fields:
 - positivity and atTop growth of each fixed-prime truncation;
 - positivity and atTop growth of W2.dimension p (truncation p n).
 
-The parent WX02 input already contains the quantitative fields:
+WX02 no longer stores kappa or rank_lower as free fields. Its Input_uncompiled.lean defines the literal Krein-constraint subspace, the exact WX01 residue kernel, their intersection, and the intersection finrank. It keeps an eventual row-count density margin delta_p as an explicit arithmetic input.
 
-    kappa : PrimeIndex P → ℝ
-    kappa_pos : ∀ p, 0 < kappa p
-    rank_lower : ∀ p, ∃ h0 : ℕ, ∀ h, h0 ≤ h →
-      kappa p * ((7*h : ℕ) : ℝ) ≤ (dimension p h : ℝ)
+WX02 Derived_uncompiled.lean defines kappa_p = delta_p / 7 and proves WX_KREIN_PADIC_INTERSECTION.rank_lower by restricting the residue map to the source subspace and applying finite-dimensional rank-nullity:
 
-This makes WX03 a derived bridge **conditional on an inhabited WX02 record**. It is not a second independent prime-distribution theorem.
+    finrank (V_h ∩ ker R_{p,h}) ≥ finrank(V_h) - rowCount(p,h).
+
+Using finrank(V_h) ≥ h and rowCount(p,h) ≤ (1-delta_p)h gives the required linear bound. Thus WX03 is derived **conditional on the source-dimension, positive-Gram, row-density, and height-controlled-basis inputs in WX02**. It is not a second independent prime-distribution theorem.
 
 For each fixed \(p\), choose \(h_0(p)\) from W2.rank_lower p and set
 
@@ -49,7 +48,7 @@ The canonical public assembly is [main-endpoints/Endpoint_uncompiled.lean](main-
 
 | ID | Native/project package | Reusable declarations or content | WX03 role | Evidence / limitation |
 |---|---|---|---|---|
-| WX03-P00 | FRONTDOOR_SPECIALISATION_1/WX_KREIN_PADIC_INTERSECTION/Input_uncompiled.lean | dimension, kappa, kappa_pos, rank_lower, plus basis/span/height fields | **Direct parent.** Supplies the linear lower bound from which WX03 is derived | Explicit input interface; its mathematical inhabitant remains open and uncompiled |
+| WX03-P00 | FRONTDOOR_SPECIALISATION_1/WX_KREIN_PADIC_INTERSECTION/Input_uncompiled.lean + Derived_uncompiled.lean | exact intersection finrank, source dimension/positivity, row-density margin, derived kappa and rank_lower, basis/span/height fields | **Direct parent.** Supplies the derived linear lower bound from which WX03 is constructed | Explicit input interface and prepared rank-nullity proof; remains uncompiled |
 | WX03-P01 | Mathlib/Order/Filter/AtTopBot/Tendsto.lean | Filter.tendsto_atTop_mono, StrictMono.tendsto_atTop, eventual lower-bound characterisation of Tendsto _ atTop atTop | Proves truncation and dimension divergence by comparison | Source present in LeanCutout/NativeMathlib/MMSMFoundation; package native compilation is not asserted here |
 | WX03-P02 | Mathlib/LinearAlgebra/Dimension/RankNullity.lean | LinearMap.rank_range_add_rank_ker, Submodule.rank_quotient_add_rank | Upstream WX02: converts residue-map rank/codimension information into kernel-dimension estimates | Reusable rank-nullity mathematics; does not itself prove the required p-adic rank bound |
 | WX03-P03 | Mathlib/NumberTheory/Padics/PadicVal/Basic.lean and PadicVal/Defs.lean | Rational/integer/natural p-adic valuations; factorial and binomial valuation results (Legendre/Kummer interfaces) | Upstream WX01/WX02: exact valuation bookkeeping for residue rows and coefficient bounds | Generic p-adic arithmetic only; no Beukers residue map is supplied |
