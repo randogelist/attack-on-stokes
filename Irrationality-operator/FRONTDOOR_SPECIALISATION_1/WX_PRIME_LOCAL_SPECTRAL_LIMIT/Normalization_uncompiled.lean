@@ -97,8 +97,8 @@ theorem normalized_second_moment_eq_card_div_effectiveRank
               ring
       _ = ((Fintype.card ι : ℝ) / spectralTrace λ)^2 *
             spectralSecondMoment λ := by
+              unfold spectralSecondMoment
               rw [← Finset.mul_sum]
-              rfl
   have hc : (Fintype.card ι : ℝ) ≠ 0 :=
     ne_of_gt (card_real_pos ι)
   have hs : spectralTrace λ ≠ 0 :=
