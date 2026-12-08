@@ -1,9 +1,9 @@
 {
-  "schema": "factor-extrema-monster-uncompiled-extension-index-v5",
+  "schema": "factor-extrema-monster-uncompiled-extension-index-v6",
   "classification": "PREPARED_UNCOMPILED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "source_commit": "6b595d47757301151c41e4c90253cea7d9e6bd56",
+  "source_commit": "f90fddb1bc2fa557954c1b47a2ee7acbc49497c8",
   "active_verified_candidate_unchanged": {
     "source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
     "request_id": "monster-a-tier-propdata-eef10a42-e01-r1",
@@ -69,6 +69,27 @@
     {
       "path": "attack-on-primes/FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled.lean",
       "role": "full path-isomorphism triangle declaration and axiom readout candidate"
+    },
+    {
+      "path": "attack-on-primes/FactorExtremaMonsterPathSupport_uncompiled.lean",
+      "role": "exact nonzero support classification for all three path/factorization types",
+      "principal_declarations": [
+        "FactorExtrema.Monster.canonicalOrderedPrimeFactorization",
+        "FactorExtrema.Monster.ORDERED_PRIME_FACTORIZATION_NONEMPTY_IFF_NE_ZERO",
+        "FactorExtrema.Monster.PEEL_PATH_NONEMPTY_IFF_NE_ZERO",
+        "FactorExtrema.Monster.WELL_FOUNDED_PEEL_PATH_NONEMPTY_IFF_NE_ZERO",
+        "FactorExtrema.Monster.PATH_SPACE_SUPPORT_TRIPLE",
+        "FactorExtrema.Monster.NO_PEEL_PATH_AT_ZERO",
+        "FactorExtrema.Monster.NO_WELL_FOUNDED_PEEL_PATH_AT_ZERO",
+        "FactorExtrema.Monster.PEEL_PATH_AT_ONE",
+        "FactorExtrema.Monster.WELL_FOUNDED_PEEL_PATH_AT_ONE",
+        "FactorExtrema.Monster.MONSTER_THEOREM_PATH_SPACE_SUPPORT_ROOT",
+        "FactorExtrema.Monster.MONSTER_THEOREM_PATH_SUPPORT_TERMINAL_ROOT"
+      ]
+    },
+    {
+      "path": "attack-on-primes/FactorExtremaMonsterPathSupportWorkCheck_uncompiled.lean",
+      "role": "path-support declaration and axiom readout candidate"
     }
   ],
   "mathematical_delta": {
@@ -93,6 +114,13 @@
       "every PeelPath determines a unique WellFoundedPeelPath and vice versa",
       "every WellFoundedPeelPath is equivalent to an ordered prime factorization",
       "PeelPath(n), WellFoundedPeelPath(n), and OrderedPrimeFactorization(n) form an exact equivalence triangle for every n"
+    ],
+    "path_support_extension": [
+      "OrderedPrimeFactorization(n) is nonempty exactly when n is nonzero",
+      "PeelPath(n) is nonempty exactly when n is nonzero",
+      "WellFoundedPeelPath(n) is nonempty exactly when n is nonzero",
+      "zero carries no path",
+      "one carries the canonical empty ordinary and well-founded paths"
     ]
   },
   "lake_targets": {
@@ -100,17 +128,20 @@
     "source_modules": [
       "+FactorExtremaMonsterExpanded_uncompiled:leanArts",
       "+FactorExtremaMonsterAllPaths_uncompiled:leanArts",
-      "+FactorExtremaMonsterPathIsomorphism_uncompiled:leanArts"
+      "+FactorExtremaMonsterPathIsomorphism_uncompiled:leanArts",
+      "+FactorExtremaMonsterPathSupport_uncompiled:leanArts"
     ],
     "work_checks": [
       "+FactorExtremaMonsterExpandedWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterAllPathsWorkCheck_uncompiled:leanArts",
-      "+FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled:leanArts"
+      "+FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled:leanArts",
+      "+FactorExtremaMonsterPathSupportWorkCheck_uncompiled:leanArts"
     ],
     "preferred_order": [
       "+FactorExtremaMonsterExpandedWorkCheck_uncompiled:leanArts",
       "+FactorExtremaMonsterAllPathsWorkCheck_uncompiled:leanArts",
-      "+FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled:leanArts"
+      "+FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled:leanArts",
+      "+FactorExtremaMonsterPathSupportWorkCheck_uncompiled:leanArts"
     ]
   },
   "execution": {
