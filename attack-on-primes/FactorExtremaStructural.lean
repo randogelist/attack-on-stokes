@@ -1,3 +1,4 @@
+import DivisorComplement
 import FactorExtrema
 import FactorExtremaMellin
 import FactorExtremaPrimeSupport
@@ -8,12 +9,13 @@ import FactorExtremaPrimeSupport
 This file assembles the intrinsic arithmetic layers before any numerical
 specialization:
 
-1. least and greatest prime atoms;
-2. their complementary least and greatest prime coatoms;
-3. greatest-proper-divisor characterization;
-4. exact divisor Mellin reflection and kernel gauge;
-5. tropical min/max laws on prime support;
-6. prime-power collapse of the two prime endpoints.
+1. divisor-complement self-duality;
+2. least and greatest prime atoms;
+3. their complementary least and greatest prime coatoms;
+4. greatest-proper-divisor characterization;
+5. exact divisor Mellin reflection and kernel gauge;
+6. tropical min/max laws on prime support;
+7. prime-power collapse of the two prime endpoints.
 
 No computational-compression or selected-number claim is introduced.
 -/
@@ -25,6 +27,7 @@ namespace FactorExtrema
 
 /-- The complete pointwise structural package for one nontrivial integer. -/
 def StructuralFactorPackage (n : ℕ) : Prop :=
+  DivisorComplement.DivisorSelfDuality n ∧
   IsLeastPrimeAtom n n.minFac ∧
   IsGreatestPrimeAtom n (maxPrimeFactor n) ∧
   (maxProperFactor n ∈ n.properDivisors ∧
@@ -39,7 +42,8 @@ theorem STRUCTURAL_FACTOR_EXTREMA {n : ℕ} (hn : 1 < n) :
     StructuralFactorPackage n := by
   have hproper := MAX_PROPER_FACTOR_CHARACTERIZATION hn
   have hcoatoms := extremal_prime_coatoms hn
-  exact ⟨minFac_isLeastPrimeAtom hn,
+  exact ⟨DivisorComplement.DIVISOR_COMPLEMENT_SELF_DUALITY (by omega),
+    minFac_isLeastPrimeAtom hn,
     maxPrimeFactor_isGreatestPrimeAtom hn,
     hproper,
     hcoatoms.1,
