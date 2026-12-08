@@ -1,5 +1,16 @@
-import Mathlib
 import Frontdoor.CodingMeasureEdge
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Calculus.FDeriv.Basic
+import Mathlib.Data.Finsupp.Encodable
+import Mathlib.Algebra.BigOperators.Finsupp.Basic
+import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Data.Nat.Prime.Defs
+import Mathlib.LinearAlgebra.LinearIndependent.Defs
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.NumberTheory.LSeries.RiemannZeta
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Measure.Dirac
+import Lean.Elab.Tactic.Omega
 /-!
 Shared carriers for FRONTDOOR_SPECIALISATION_1.
 Prepared, uncompiled source. No global research axiom is declared.
