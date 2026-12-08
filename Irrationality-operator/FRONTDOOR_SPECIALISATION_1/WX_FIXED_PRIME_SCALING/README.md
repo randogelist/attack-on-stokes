@@ -4,6 +4,8 @@
 **Batch:** Prime-local spectral construction  
 **Status:** OPEN — B-Tier research obligation; not Lean-verified.
 
+**Native package index:** [B_TIER_NATIVE_INDEX.md](B_TIER_NATIVE_INDEX.md). This indexes reusable packages and records the WX02 ⇒ WX03 derived route.
+
 ## Exact obligation
 
 Construct a growing sequence of admissible truncations \(K\to\infty\) for each fixed prime \(p\in\mathcal P_0\), with
