@@ -21,22 +21,18 @@ theorem kx06_upper_countable_candidate (K : Type u) [Field K] [Algebra K ℂ]
   let s : Set ℂ := Set.range (generatedFamily b σ c)
   have hs0 : Cardinal.mk s ≤ Cardinal.aleph0 :=
     (Set.countable_range (generatedFamily b σ c)).le_aleph0
-  have hK : Cardinal.lift.{0} (Cardinal.mk K) ≤ Cardinal.aleph0 := by
-    simpa only [Cardinal.lift_aleph0] using
-      (Cardinal.lift_le.mpr (Cardinal.mk_le_aleph0 (α := K)))
-  have hs : Cardinal.lift.{u} (Cardinal.mk s) ≤ Cardinal.aleph0 := by
-    simpa only [Cardinal.lift_aleph0] using (Cardinal.lift_le.mpr hs0)
+  have hK : Cardinal.lift.{0} (Cardinal.mk K) ≤ Cardinal.aleph0 :=
+    Cardinal.lift_le_aleph0.mpr (Cardinal.mk_le_aleph0 (α := K))
+  have hs : Cardinal.lift.{u} (Cardinal.mk s) ≤ Cardinal.aleph0 :=
+    Cardinal.lift_le_aleph0.mpr hs0
   have hF : Cardinal.lift.{u} (Cardinal.mk (↥(generatedField K b σ c))) ≤
       Cardinal.aleph0 := by
     change Cardinal.lift.{u} (Cardinal.mk (↥(IntermediateField.adjoin K s))) ≤
       Cardinal.aleph0
     exact (IntermediateField.lift_cardinalMk_adjoin_le K s).trans
       (sup_le (sup_le hK hs) le_rfl)
-  have hcard : Cardinal.mk (↥(generatedField K b σ c)) ≤ Cardinal.aleph0 := by
-    exact Cardinal.lift_le.mp (show
-      Cardinal.lift.{u} (Cardinal.mk (↥(generatedField K b σ c))) ≤
-        Cardinal.lift.{u} (Cardinal.aleph0 : Cardinal.{0}) from by
-          simpa only [Cardinal.lift_aleph0] using hF)
+  have hcard : Cardinal.mk (↥(generatedField K b σ c)) ≤ Cardinal.aleph0 :=
+    Cardinal.lift_le_aleph0.mp hF
   obtain ⟨B, hB⟩ := exists_isTranscendenceBasis K (↥(generatedField K b σ c))
   rw [← hB.cardinalMk_eq_trdeg]
   exact (Cardinal.mk_le_of_injective (f := fun z : B => z.val)

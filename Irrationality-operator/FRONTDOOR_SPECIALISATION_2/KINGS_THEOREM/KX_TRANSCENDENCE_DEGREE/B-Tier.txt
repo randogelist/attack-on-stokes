@@ -18,3 +18,16 @@ Endpoint: main-endpoints/Endpoint_uncompiled.lean
 Declaration: kx06_of_cardinal_bounds
 Residual inputs: DirichletIndexCardinality, IndependentFamilyLowerBound, GeneratedFieldUpperBound
 See ../CONDITIONAL_SPINE.md. No closure signal or verification implied.
+
+KX06 NATIVE PROVIDER WORK PACKET
+Public target: Native_Endpoint.lean
+Declaration: NumberTheory.FrontdoorSpecialisation2.Kings.kx06_native
+Exact type: (K : Type*) [Field K] [Algebra K ℂ] [Countable K] -> KX06 K
+Local conditional declaration: kx06_conditional_of_bounds
+Construction dependencies: none on KX01–KX05 or KX07.
+Ordinary antecedent: AlgebraicIndependent of the L-family, inside TrdegTransfer.
+External research conditions: none in the countable-field KINGS scope.
+Index, lower and upper providers remain separate supplications.
+Upper proof uses pinned Cardinal.lift_le_aleph0 in both directions.
+No change to the compiled coarse or aligned theorem statements.
+Status: source prepared; native work pass not yet observed.
