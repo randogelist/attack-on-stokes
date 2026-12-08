@@ -202,6 +202,31 @@
       ],
       "role": "Finite coefficient windows, exact common LCM, divisibility/minimality and integer coefficient clearing in Lean core.",
       "status": "CORE_ONLY_TRANSITIVE_CANDIDATE_UNCOMPILED"
+    },
+    {
+      "path": "native-kernel/Zeta7Native/FiniteRat_uncompiled.lean",
+      "stages": [
+        "N04",
+        "N05"
+      ],
+      "role": "Core rational finite sums and affine coefficient arithmetic with candidate length and evaluation identities.",
+      "status": "CORE_ONLY_TRANSITIVE_CANDIDATE_UNCOMPILED"
+    },
+    {
+      "path": "native-kernel/Zeta7Native/Bernoulli_uncompiled.lean",
+      "stages": [
+        "N05"
+      ],
+      "role": "Standard Bernoulli recurrence, seventh harmonic sums and weight-seven monomial/polynomial moment reference.",
+      "status": "CORE_ONLY_TRANSITIVE_CANDIDATE_UNCOMPILED"
+    },
+    {
+      "path": "native-kernel/Zeta7Native/AffineDeterminant_uncompiled.lean",
+      "stages": [
+        "N04"
+      ],
+      "role": "Exact Laplace expansion of rational affine matrix pencils; candidate degree and scalar evaluation identities.",
+      "status": "CORE_ONLY_TRANSITIVE_CANDIDATE_UNCOMPILED"
     }
   ],
   "donor_roots": [
