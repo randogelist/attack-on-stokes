@@ -1,6 +1,6 @@
 {
   "schema": "sieg-und-heil-canonical-v5",
-  "classification": "B_TIER_REDUCED_FOUR_SECTOR_GP_PREPARED_UNVERIFIED",
+  "classification": "B_TIER_V29_NATIVE_WORK_PASS_V30_SUBMITTED_UNVERIFIED",
   "canonical_frontdoor": "MasterPackage.PublicFrontdoorV30.MASTER_PACKAGE_FOUR_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V30",
   "canonical_native_cayley_frontdoor": "MasterPackage.PublicFrontdoorV30.NATIVE_CAYLEY_MASTER_PACKAGE_FOUR_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V30",
   "canonical_frontier": "MasterPackage.FrontierV22.MASTER_FRONTIER_V22",
@@ -47,31 +47,31 @@
     "eligible_system": "n, n + 2",
     "source_theorem": "MasterPackage.AffineTailTwinReductionV30.AFFINE_TAIL_TO_TWIN_PRIME",
     "gp_theorem": "MasterPackage.AffineTailTwinReductionV30.CANONICAL_AFFINE_TAIL_GP_TO_TWIN_GP",
-    "status": "SOURCE_PREPARED_UNVERIFIED"
+    "status": "SUBMITTED_FOR_NATIVE_WORK_CHECK"
   },
   "one_point_modulus_repair": {
     "source_commit": "711ed24f665c40a329ef08790bb125ff7f11dbca",
     "module": "MasterPackage.OnePointSectorGPRib",
     "change": "carry q != 0 through explicit sharp prime and zero statistic wrappers",
-    "status": "R2_FINISHED_EXIT_1_INSTANCE_OBLIGATION_REMOVED"
+    "status": "V29_NATIVE_WORK_PASS"
   },
   "one_point_eta_repair": {
     "source_commit": "e7d826bd9fc4f39a9dee58f64fdd2038005093dc",
     "module": "MasterPackage.OnePointSectorGPRib",
     "change": "eta-expand T.primeStatistic before simplification so the wrapper unfolds at a fully applied argument",
-    "status": "R3_MODULE_BUILT_WITHOUT_SORRYAX"
+    "status": "V29_NATIVE_WORK_PASS"
   },
   "v27_import_boundary_repair": {
     "source_commit": "6b15a8c4da1673060de65cf4f8667ce5d9728c07",
     "module": "MasterPackage.GPMasterInputV27",
     "change": "import MasterObligationsV5 and open MomentBKQRRib so the six-sector and Hausdorff carriers are in scope",
-    "status": "R4_MODULE_BUILT_WITHOUT_SORRYAX"
+    "status": "V29_NATIVE_WORK_PASS"
   },
   "v27_frontdoor_namespace_repair": {
     "source_commit": "91f306169045bd6773a7412b09717dfe21b85b21",
     "module": "MasterPackage.PublicFrontdoorV27",
     "change": "open PublicFrontdoorV21 so GenuineInterpolatingSeriesPublicClosureResultV21 resolves in the V27 capstone",
-    "status": "R5_MODULE_BUILT_WITHOUT_SORRYAX"
+    "status": "V29_NATIVE_WORK_PASS"
   },
   "minimal_carrier_scope_repair": {
     "source_commit": "c08040d00d1f8758ba5533ab624823d90c259a20",
@@ -81,7 +81,7 @@
       "MasterPackage.FrontierV21"
     ],
     "change": "open SectorIdentityMinimal so MinimalAXInputs resolves throughout the remaining V29 path",
-    "status": "SUBMITTED_FOR_NATIVE_WORK_CHECK"
+    "status": "V29_NATIVE_WORK_PASS"
   },
   "v30_minimal_carrier_scope_repair": {
     "source_commit": "2fdcb37fbcb7bd659edeb7a780906a96789ffd38",
@@ -89,8 +89,8 @@
       "MasterPackage.PublicFrontdoorV30",
       "MasterPackage.FrontierV22"
     ],
-    "change": "open SectorIdentityMinimal in the prepared four-coordinate capstone and frontier",
-    "status": "SOURCE_PREPARED_UNVERIFIED"
+    "change": "open SectorIdentityMinimal in the four-coordinate capstone and frontier",
+    "status": "SUBMITTED_FOR_NATIVE_WORK_CHECK"
   },
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
@@ -99,60 +99,50 @@
   },
   "evidence": {
     "last_native_work_pass": {
+      "generation": "master-v29-r6",
+      "source_commit": "c08040d00d1f8758ba5533ab624823d90c259a20",
+      "request_id": "sieg-master-v29-c08040d0-e01-r6",
+      "scheduler_commit": "743340902240d82b78c9f1a4ad0db62b9cd724c2",
+      "run_id": 47965698966,
+      "job_id": 147138951034,
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
+      "phase": "build",
+      "exit_code": 0,
+      "lake_jobs": 8794,
+      "axiom_report": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "V29 reduced canonical GP conditional native work check"
+    },
+    "previous_native_work_pass": {
       "generation": "master-v22-r8",
       "source_commit": "6518c6bfc150db4912df2bb9c89e0b7a780731f6",
       "request_id": "sieg-master-v22-6518c6bf-e01-r8",
       "scheduler_commit": "b116e459c32eb470f56acb6581898795bc2c59b8",
       "run_id": 47960629487,
       "job_id": 147121883058,
-      "worker": "leaner-e-01",
       "target": "+MasterPackage.CurrentTopDownAuditV22:leanArts",
-      "phase": "build",
       "exit_code": 0,
-      "lake_jobs": 8782,
-      "axiom_report": [
-        "propext",
-        "Classical.choice",
-        "Quot.sound"
-      ],
       "scope": "V22 four-sector-bridge conditional native work check"
     },
-    "previous_native_work_pass": {
-      "source_commit": "f3b34346e296d0f7d49d26156defa68cd659364a",
-      "request_id": "master-current-topdown-f3b34346-e01-r2",
-      "target": "+MasterPackage.CurrentTopDownAudit:leanArts",
-      "exit_code": 0,
-      "scope": "V9 conditional native work check"
-    },
-    "latest_finished_diagnostic": {
-      "generation": "master-v29-r5",
-      "source_commit": "91f306169045bd6773a7412b09717dfe21b85b21",
-      "request_id": "sieg-master-v29-91f30616-e01-r5",
-      "scheduler_commit": "6f01f291575ac6c609f2032c270dbbef3aee7525",
-      "run_id": 47965158226,
-      "job_id": 147137190892,
-      "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
-      "phase": "build",
-      "exit_code": 1,
-      "progress": "PublicFrontdoorV27 built with only propext, Classical.choice and Quot.sound",
-      "first_failure": "PublicFrontdoorV28 did not open SectorIdentityMinimal, so MinimalAXInputs was out of scope",
-      "effect": "the V28 generic capstone retained an elaboration hole and downstream V29 modules were not completed"
-    },
     "active_submission": {
-      "generation": "master-v29-r6",
-      "source_commit": "c08040d00d1f8758ba5533ab624823d90c259a20",
-      "request_id": "sieg-master-v29-c08040d0-e01-r6",
-      "scheduler_commit": "743340902240d82b78c9f1a4ad0db62b9cd724c2",
-      "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
+      "generation": "master-v30-r1",
+      "source_commit": "8dfa27d7df61e806b3059426927090b23961e9f5",
+      "request_id": "sieg-master-v30-8dfa27d7-e01-r1",
+      "scheduler_commit": "4195dfbc4c7981d774ac6c7efc3b4d247d704064",
+      "target": "+MasterPackage.CurrentTopDownAuditV30:leanArts",
       "worker": "leaner-e-01",
       "state": "SUBMITTED",
       "immediate_observation": "NO_WORKFLOW_RUN_VISIBLE"
     },
     "current_source_frontier": {
-      "source_commit": "2fdcb37fbcb7bd659edeb7a780906a96789ffd38",
+      "source_commit": "8dfa27d7df61e806b3059426927090b23961e9f5",
       "target": "+MasterPackage.CurrentTopDownAuditV30:leanArts",
-      "native_work_check": "NOT_SUBMITTED",
-      "note": "V30 affine-tail absorption and minimal-carrier scope repairs retained while V29 r6 occupies the cyclic lane"
+      "native_work_check": "SUBMITTED",
+      "note": "V30 removes the twin GP premise by deriving it from affineTail through the eligible system n, n + 2"
     },
     "final_certification": "NONE",
     "database_admission": "NONE",
