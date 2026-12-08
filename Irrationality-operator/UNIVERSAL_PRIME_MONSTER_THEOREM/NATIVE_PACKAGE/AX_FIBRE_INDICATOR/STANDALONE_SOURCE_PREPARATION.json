@@ -1,0 +1,62 @@
+{
+  "classification": "STANDALONE_SOURCE_PREPARED_UNVERIFIED",
+  "role": "AX03",
+  "source_module": "UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_FIBRE_INDICATOR.StandaloneSource",
+  "workcheck_module": "UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_FIBRE_INDICATOR.StandaloneWorkCheck",
+  "package": "Irrationality-operator",
+  "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_FIBRE_INDICATOR.StandaloneWorkCheck:leanArts",
+  "formal_statements": [
+    {
+      "declaration": "UniversalPrimeMonsterTheorem.fibreIndicatorWitness_native_candidate",
+      "lean_signature": "(q : ℕ) → [Fact q.Prime] → UniversalPrimeMonsterTheorem.FibreIndicatorWitness q"
+    }
+  ],
+  "source_file": "StandaloneSource.lean",
+  "compiled_binary": null,
+  "foundation": {
+    "toolchain": "leanprover/lean4:v4.33.0",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "imports": [
+      "Mathlib.FieldTheory.Finite.Basic",
+      "Mathlib.Algebra.Polynomial.BigOperators",
+      "Mathlib.Tactic"
+    ]
+  },
+  "historical_evidence": {
+    "source": "2a216a7d3421774919e03413363a73861efc2610",
+    "request": "universal-prime-monster-native-2a216a7d-e01-r2",
+    "worker": "leaner-e-01",
+    "run": "48172730363",
+    "job": "147854791283",
+    "exit_code": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "scope": "original modular provider only"
+  },
+  "inspected_source": "47235053b844d13c40db1f5ed62c284c2a27a9c0",
+  "preparation": {
+    "source_paths": [
+      "Irrationality-operator/UNIVERSAL_PRIME_MONSTER_THEOREM/NATIVE_PACKAGE/CORE/supplication_01/Field.lean",
+      "Irrationality-operator/UNIVERSAL_PRIME_MONSTER_THEOREM/NATIVE_PACKAGE/AX_FIBRE_INDICATOR/main-endpoints/Contract.lean",
+      "Irrationality-operator/UNIVERSAL_PRIME_MONSTER_THEOREM/NATIVE_PACKAGE/AX_FIBRE_INDICATOR/supplication_03/NativeProvider_uncompiled.lean"
+    ],
+    "source_text_matches_historical_revision": true,
+    "existing_proof_body_change": "Return hGdeg equality in private helper; public adapter projects hG.le.",
+    "project_local_imports": 0,
+    "workcheck_imports": [
+      "UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_FIBRE_INDICATOR.StandaloneSource"
+    ],
+    "lake_registration": "existing UniversalPrimeMonsterTheorem NATIVE_PACKAGE.+ glob",
+    "integration_warning": "Alternative provider with identical fully qualified names. Do not combine with original project imports.",
+    "old_files_modified": false
+  },
+  "compiler_worker": null,
+  "request": null,
+  "native_work_pass": false,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false
+}
