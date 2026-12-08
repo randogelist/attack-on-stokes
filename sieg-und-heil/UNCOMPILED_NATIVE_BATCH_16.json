@@ -1,0 +1,148 @@
+{
+  "schema": "sieg-uncompiled-native-batch-v16",
+  "branch": "main",
+  "frozen_source_commit": "017051712f87ad0e2bc9b0505e45e700d62ad9a4",
+  "scope": "sieg-und-heil/MasterPackage/*_uncompiled.lean",
+  "exact_frozen_count": 348,
+  "count_derivation": {
+    "base_commit": "068a5e17122f620623bcb7c0f87ed48eddee73a0",
+    "base_count": 342,
+    "added_in_scope": [
+      "MasterPackage/WeilThetaRationalMomentCoefficientV68_uncompiled.lean",
+      "MasterPackage/CurrentTopDownAuditWeilThetaV68_uncompiled.lean",
+      "MasterPackage/WeilThetaGaussianPolynomialRationalCoordinatesV69_uncompiled.lean",
+      "MasterPackage/CurrentTopDownAuditWeilThetaV69_uncompiled.lean",
+      "MasterPackage/WeilThetaRationalContourEdgeMarginsV70_uncompiled.lean",
+      "MasterPackage/CurrentTopDownAuditWeilThetaV70_uncompiled.lean"
+    ],
+    "removed_in_scope": [],
+    "formula": "342 + 6 = 348",
+    "modified_in_scope": [
+      "MasterPackage/AffineCorrelationNonvanishingDefinitions_uncompiled.lean"
+    ]
+  },
+  "workflow_contract": {
+    "provider_repository": "randogelist/workflows-paradise",
+    "provider_commit": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false,
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "authorized_workers": ["leaner-e-01", "leaner-e-02"],
+    "assistant_local_lean_lake_kernel": false,
+    "github_hosted_lean": false,
+    "netcup_lean": false,
+    "fallback": null,
+    "polling": false
+  },
+  "v34_stage1c": {
+    "upper": {
+      "request_id": "sieg-v34-stage1c-upper-782051b3-e01-r1",
+      "source_commit": "782051b33241bb99f5837449ea5be033a9e5d5d2",
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV34Stage1CUpper_uncompiled:leanArts",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    "lower": {
+      "request_id": "sieg-v34-stage1c-lower-261a98a3-e01-r1",
+      "source_commit": "261a98a3f4c93cc3cd89c3cfe2b1c88e263a6da5",
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV34Stage1CLower_uncompiled:leanArts",
+      "state": "FINISHED",
+      "exit_code": 0,
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    "equality": {
+      "generation": "master-v34-stage1c-equality-r1",
+      "previous_generation": "master-v34-stage1c-lower-r1",
+      "request_id": "sieg-v34-stage1c-equality-5c0edb20-e01-r1",
+      "source_commit": "5c0edb20217a8af0f3b76b58c9242f563faec5a0",
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled:leanArts",
+      "scheduler_state": "ACTIVE_GENERATION",
+      "terminal_release": "ABSENT_AT_ONE_SHOT_READ",
+      "compiler_state": "UNKNOWN",
+      "source_identity": {
+        "audit_blob_at_request_and_frozen_main": "b4402984b972d37df4b8f189c7dfd63df250811c",
+        "aggregate_theorem_blob_at_request_and_frozen_main": "daabb57d07976342068b2d2a1a1d80dfdd29650e",
+        "drift": false
+      }
+    }
+  },
+  "affine_correlation_nonvanishing": {
+    "failed_request": {
+      "request_id": "uncompiled-affine-correlation-nonvanishing-874af8df-e02-r1-20261208",
+      "source_commit": "874af8df43918436b8654989f7cc81057b277bda",
+      "worker": "leaner-e-02",
+      "target": "+MasterPackage.CurrentTopDownAuditAffineCorrelationNonvanishing_uncompiled:leanArts",
+      "workflow_run": 47990693660,
+      "job": 147222039223,
+      "state": "FINISHED",
+      "exit_code": 1,
+      "classification": "TARGET_LOCAL_LEAN_FAILURE",
+      "diagnostic": "MasterPackage/AffineCorrelationNonvanishingDefinitions_uncompiled.lean:35:13: Unknown identifier `𝓝`"
+    },
+    "repair": {
+      "file": "MasterPackage/AffineCorrelationNonvanishingDefinitions_uncompiled.lean",
+      "commit": "3e19c909c5b4b054908b3426d27d44a12b72e5a0",
+      "change": "Open the scoped Topology notation required by `𝓝`.",
+      "source_blob": "88da70f469ec6d67cd9140c6985a1206eb800718"
+    },
+    "retry": {
+      "request_id": "uncompiled-affine-correlation-nonvanishing-3e19c909-e02-r2-20261208",
+      "source_commit": "3e19c909c5b4b054908b3426d27d44a12b72e5a0",
+      "worker": "leaner-e-02",
+      "target": "+MasterPackage.CurrentTopDownAuditAffineCorrelationNonvanishing_uncompiled:leanArts",
+      "scheduler_commit": "2e2be28db38cfafc5a154c9b0a8790c13491e6c4",
+      "state": "SUBMITTED"
+    }
+  },
+  "theta_extension": {
+    "v68": {
+      "source": "MasterPackage/WeilThetaRationalMomentCoefficientV68_uncompiled.lean",
+      "repair_commit": "48c19d72e1251e8db3cebc84547d6fedb64b389f",
+      "repairs": [
+        "Replace reversed nonzero equality casts with direct positivity proofs for real and rational J.",
+        "Replace the nonexistent singular GaussianThetaNodeIntervalTable namespace with GaussianNodeIntervalTable."
+      ],
+      "audit": "MasterPackage/CurrentTopDownAuditWeilThetaV68_uncompiled.lean",
+      "audit_commit": "0832b5d88eb27e1a003f3d6da6d60756a40671a0",
+      "classification": "PREPARED_UNCOMPILED_NOT_NATIVE_VERIFIED"
+    },
+    "v69": {
+      "source": "MasterPackage/WeilThetaGaussianPolynomialRationalCoordinatesV69_uncompiled.lean",
+      "source_blob": "4b1b6e1a0da7c073f47dabde815b917bdeb67326",
+      "audit": "MasterPackage/CurrentTopDownAuditWeilThetaV69_uncompiled.lean",
+      "audit_commit": "e7102216ab953722a78d751f9f3e9b496f26c193",
+      "deterministic_static_fault_found": false,
+      "classification": "PREPARED_UNCOMPILED_NOT_NATIVE_VERIFIED"
+    },
+    "v70": {
+      "source": "MasterPackage/WeilThetaRationalContourEdgeMarginsV70_uncompiled.lean",
+      "source_blob": "8a1820630d8d623811bf17caabd5ac37ad12f31f",
+      "audit": "MasterPackage/CurrentTopDownAuditWeilThetaV70_uncompiled.lean",
+      "audit_commit": "017051712f87ad0e2bc9b0505e45e700d62ad9a4",
+      "deterministic_static_fault_found": false,
+      "classification": "PREPARED_UNCOMPILED_NOT_NATIVE_VERIFIED"
+    },
+    "submission": "HELD_WHILE_WORKER_01_STAGE1C_EQUALITY_AND_WORKER_02_AFFINE_RETRY_ARE ACTIVE_OR_SUBMITTED"
+  },
+  "worker_allocation": {
+    "leaner-e-01": "V34 Stage 1C equality active generation",
+    "leaner-e-02": "Affine correlation nonvanishing repaired retry submitted"
+  },
+  "evidence_boundary": {
+    "frozen_count_is_moving_branch_count": false,
+    "filename_presence_is_compilation_evidence": false,
+    "source_repair_is_native_work_pass": false,
+    "prepared_audit_is_native_work_pass": false,
+    "submitted_is_queued_or_running": false,
+    "active_generation_is_native_running": false,
+    "native_exit_zero_is_final_certification": false,
+    "native_work_pass_is_database_admission": false,
+    "native_work_pass_is_published_binary": false,
+    "a_tier_promotion": false,
+    "missing_or_stale_observation": "UNKNOWN"
+  }
+}
