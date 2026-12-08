@@ -1,5 +1,5 @@
 {
-  "schema": "sieg-und-heil-canonical-v15",
+  "schema": "sieg-und-heil-canonical-v16",
   "classification": "B_TIER_V31_NATIVE_WORK_PASS_V33_R3_ACTIVE_V34_TO_V40_PREPARED_UNCOMPILED",
   "branch": "main",
   "evidence_separation": {
@@ -64,14 +64,15 @@
     "terminal_result": "UNKNOWN",
     "native_work_pass": "NOT_ESTABLISHED"
   },
-  "v34_micro_staged_local_arithmetic": {
+  "v34_arithmetic_ladder": {
     "status": "SOURCE_PREPARED_UNCOMPILED",
-    "dependency_boundary": "Stages 1A, 1B and 1C import neither V32 nor V33",
     "submission_order": [
       "V34_STAGE_1A_PRIMITIVE_COEFFICIENTS",
       "V34_STAGE_1B_LARGE_PRIME_ROOTS",
       "V34_STAGE_1C_EVENTUAL_ROOT_COUNT",
-      "V34_STAGE_2_EULER_PRODUCT_CONVERGENCE",
+      "V34_STAGE_2A_LOCAL_FACTOR_ESTIMATES",
+      "V34_STAGE_2B_EULER_PRODUCT_CONVERGENCE",
+      "V34_STAGE_2C_THEOREMIC_AFFINE_PROVIDERS",
       "V34_STAGE_3_REDUCED_PROVIDER_FRONTDOOR"
     ],
     "stage_1a": {
@@ -79,6 +80,7 @@
       "source_commit": "927f17333a55a4190bca1792bb4bce62795aeeed",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1A_uncompiled",
       "audit_commit": "a8f8325a31a192e257f2ae18d56940750bfa543c",
+      "imports_v32_or_v33": false,
       "identities": [
         "local finite-system envelope positivity",
         "admissibility implies primitive coefficients",
@@ -91,6 +93,7 @@
       "source_commit": "a5b955a56a94e86eb66a62ef1c7376674fc8fada",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1B_uncompiled",
       "audit_commit": "c59017809240ad5213c967a84160744e56495860",
+      "imports_v32_or_v33": false,
       "identities": [
         "large-prime affine root existence",
         "uniqueness of one affine root in the standard residue range",
@@ -102,8 +105,47 @@
       "source_commit": "df772d7be06198fc0c6d8e660ad444543a959960",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled",
       "audit_commit": "feaf08fd785eee5d784b748b6281d0cfdfc6fc27",
+      "imports_v32_or_v33": false,
       "identity": "eventual localRootCount equals the number of affine forms",
-      "proof_shape": "direct injections in both directions; no inherited V33 root-count lemma"
+      "proof_shape": "direct injections in both directions"
+    },
+    "stage_2a": {
+      "module": "MasterPackage.AffineSingularSeriesLocalFactorStage2AV34_uncompiled",
+      "source_commit": "baca95114b77aa189bba7a55d8de1caac1daa7c5",
+      "audit": "MasterPackage.CurrentTopDownAuditV34Stage2A_uncompiled",
+      "audit_commit": "21788e00cb5405080d5fbeb18f7f16d15b0bf82c",
+      "imports_v32_or_v33": false,
+      "identities": [
+        "local-root count is below every admissible prime",
+        "strict positivity of every local singular factor",
+        "Bernoulli and quadratic denominator bounds",
+        "inverse-square absolute local-factor defect beyond a finite head"
+      ]
+    },
+    "stage_2b": {
+      "module": "MasterPackage.AffineSingularSeriesConvergenceStage2BV34_uncompiled",
+      "source_commit": "fd32ca94b531e2e733e6b346ef270ff44722425c",
+      "audit": "MasterPackage.CurrentTopDownAuditV34Stage2B_uncompiled",
+      "audit_commit": "65caa11f6de316e120e22ff3b1f32394bf640b6f",
+      "imports_v32_or_v33": false,
+      "identities": [
+        "absolute summability of singularFactor minus one",
+        "genuine Multipliable singular series",
+        "strict positivity from the explicit HasProd witness"
+      ]
+    },
+    "stage_2c": {
+      "module": "MasterPackage.AffineNativeStrippingStage2CV34_uncompiled",
+      "source_commit": "6a615920af20eb42cac5a86db7d257afc86afae6",
+      "audit": "MasterPackage.CurrentTopDownAuditV34Stage2C_uncompiled",
+      "audit_commit": "67860ecdbeb8392f2869fb5fb8957a2cb6a6c5e9",
+      "imports_v32": true,
+      "imports_v33": false,
+      "identities": [
+        "theoremic affine singular-series provider",
+        "theoremic prime-power stripping provider",
+        "normalized affine correlation implies affine tail, Dickson and Twin Prime"
+      ]
     },
     "aggregate_stage_1": {
       "module": "MasterPackage.AffineSingularSeriesLocalArithmeticV34_uncompiled",
@@ -112,12 +154,11 @@
       "audit_commit": "3e81767dc66670dac4f3003edca93d8890e3503b",
       "role": "compatibility facade over Stages 1A to 1C"
     },
-    "stage_2": {
+    "aggregate_stage_2": {
       "module": "MasterPackage.AffineSingularSeriesConvergenceStage2V34_uncompiled",
-      "source_commit": "a9458dfecf5a0598377ad649b04a80df0249e486",
+      "source_commit": "82a66a230e26b9e5a854fdd077d4d37201935253",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage2_uncompiled",
-      "status": "SOURCE_PREPARED_UNCOMPILED",
-      "dependency": "begins at the isolated Stage 1C theorem and imports V32/V33 only for contamination and lower-defect lemmas"
+      "role": "compatibility facade over Stages 2A to 2C"
     },
     "stage_3": {
       "module": "MasterPackage.AffineNativeProviderStage3V34_uncompiled",
