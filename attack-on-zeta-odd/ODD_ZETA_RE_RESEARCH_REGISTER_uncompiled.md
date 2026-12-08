@@ -183,3 +183,52 @@ The exact finite identities are exposed by:
 - `integerizedKernelWeight_annihilates_int`.
 
 All five are source-prepared and remain uncompiled.
+
+
+## Rational-to-integer determinant normalization (internal identity)
+
+The source Pearson functional is now defined on both rational weights
+(`pearsonFunctionalRat`) and integer weights (`pearsonFunctional`).
+For a rational elimination vector (v:Psi_B\to\mathbb Q), define
+
+  D(v) = product_{b in Psi_B} denominator(v_b),
+  w_b = integerizedKernelWeight(v,b) in Z.
+
+The coordinate identity proved in Lean is
+
+  w_b = D(v) * v_b.
+
+By linearity of the progression functional, every entry of the integer-weight
+Pearson Hankel matrix is D(v) times the corresponding rational-weight entry.
+The determinant is homogeneous of degree m, hence
+
+  Delta_integer(v,m) = D(v)^m * Delta_rational(v,m).
+
+The published rational normalization therefore transports as
+
+  N_integer(v,m) = N_rational(m) / D(v)^m,
+
+and the normalized determinant is exactly invariant:
+
+  N_integer(v,m) * Delta_integer(v,m)
+    = N_rational(m) * Delta_rational(v,m).
+
+Lean declarations:
+- `pearsonFunctionalRat`
+- `pearsonFunctional_integerized_eq_commonDenominator`
+- `pearsonHankelRat`, `pearsonDeterminantRat`
+- `pearsonHankel_integerized_eq_commonDenominator`
+- `pearsonDeterminant_integerized_eq_commonDenominator_pow`
+- `integerizedPearsonNormalization_pos`
+- `pearson_normalizedDeterminant_integerization_invariant`
+- `integerizedPearson_integrality_of_rat`
+
+The RE-01/02/03 interfaces now refer to the rational-weight Pearson
+determinant and the source rational normalization. The construction
+`determinantGatesOfRE` derives the integer-weight gates used by the
+counting contradiction. Thus the rational-to-integer normalization
+transport is no longer an RE hypothesis; the determinant estimates themselves
+remain research inputs.
+
+All affected Lean sources remain `_uncompiled`. This is source-level
+formalization only, not a native work pass or mathematical certification.
