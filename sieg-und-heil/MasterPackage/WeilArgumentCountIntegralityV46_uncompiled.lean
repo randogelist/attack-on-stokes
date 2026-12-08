@@ -111,7 +111,8 @@ theorem ENCLOSED_ZERO_COUNT_SATURATES
     C.enclosedZeroCount ≤ N := by
   have h := C.ENCLOSED_ZERO_COUNT_LE_UPPER Q
   have hlt : (C.enclosedZeroCount : ℝ) < (N : ℝ)+1 := h.trans_lt hgap
-  exact_mod_cast (by exact_mod_cast hlt : C.enclosedZeroCount < N+1)
+  have hltNat : C.enclosedZeroCount < N+1 := by exact_mod_cast hlt
+  omega
 
 /-- The Hardy sign changes are a lower bound for the actual critical
     divisor count, which is itself bounded by the total rectangle count. -/
