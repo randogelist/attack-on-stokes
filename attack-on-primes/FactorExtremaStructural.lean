@@ -10,6 +10,7 @@ import FactorExtremaMoments
 import FactorExtremaOrbit
 import FactorExtremaPrimeSupport
 import FactorExtremaRank
+import FactorExtremaRankTwo
 import FactorExtremaStripping
 
 /-!
@@ -27,13 +28,14 @@ specialization:
 7. their complementary least and greatest prime coatoms;
 8. greatest-proper-divisor characterization;
 9. rank reversal and palindromy of divisor slices;
-10. canonical ascending and descending prime stripping;
-11. exact divisor Mellin reflection and kernel gauge;
-12. measure-level Gibbs reflection under complementation;
-13. centered-moment, variance, and entropy reflection;
-14. tropical min/max laws on prime support;
-15. scaled tropical max/min laws on prime coatoms;
-16. prime-power collapse of the two prime endpoints.
+10. rank-two equality characterization for extremal prime factors;
+11. canonical ascending and descending prime stripping;
+12. exact divisor Mellin reflection and kernel gauge;
+13. measure-level Gibbs reflection under complementation;
+14. centered-moment, variance, and entropy reflection;
+15. tropical min/max laws on prime support;
+16. scaled tropical max/min laws on prime coatoms;
+17. prime-power collapse of the two prime endpoints.
 
 No computational-compression or selected-number claim is introduced.
 -/
@@ -57,6 +59,7 @@ def StructuralFactorPackage (n : ℕ) : Prop :=
   IsPrimeCoatom n (leastPrimeCoatom n) ∧
   IsPrimeCoatom n (maxProperFactor n) ∧
   Rank.RankPalindromic n ∧
+  RankTwo.RankTwoExtremaPackage n ∧
   Stripping.CanonicalStrippingPackage n ∧
   Mellin.MellinExtremaDuality n ∧
   Mellin.GibbsComplementDuality n ∧
@@ -79,6 +82,7 @@ theorem STRUCTURAL_FACTOR_EXTREMA {n : ℕ} (hn : 1 < n) :
     hcoatoms.1,
     hcoatoms.2,
     Rank.DIVISOR_RANK_PALINDROMY (by omega),
+    RankTwo.RANK_TWO_EXTREMA_PACKAGE hn,
     Stripping.CANONICAL_STRIPPING_PACKAGE hn,
     Mellin.MELLIN_EXTREMA_DUALITY (by omega),
     Mellin.GIBBS_COMPLEMENT_DUALITY (by omega),
