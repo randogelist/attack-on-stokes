@@ -166,7 +166,7 @@ for some \(\kappa_p>0\) and all sufficiently large admissible \(K\). It must be 
 
 ### 3.2 Restricted positive pencils
 
-Choose a basis \(A_{p,K,0},\ldots,A_{p,K,h_{p,K}-1}\) of \(W_{p,K}\), and restrict the two-variable Beukers pencil to this basis:
+Choose a basis \(A_{p,K,0},\ldots,A_{p,K,h_{p,K}-1}\) of \(W_{p,K}\), and let \(X_{p,K}\) be its coefficient matrix. Restrict the two-variable Beukers pencil to this basis:
 
 \[
 G_{p,K}(Z)=G^{(7)}_{A_{p,K}}(Z),
@@ -177,7 +177,7 @@ M_{p,K}=[Z]G_{p,K}(Z).
 Because \(W_{p,K}\subseteq V_K^+\), the evaluation matrix at \(Z=\zeta(7)\) is positive definite. Because the basis is linearly independent,
 
 \[
-M_{p,K}=C_{p,K}C_{p,K}^{T}\succ0.
+M_{p,K}=X_{p,K}X_{p,K}^{T}\succ0.
 \]
 
 Set
