@@ -2,7 +2,7 @@
 
 Branch: `main`  
 Primary target: `MonsterTheorem.MONSTER_THEOREM`  
-Classification: `ISOLATED_PUBLIC_ROOT_SUBMITTED_UNVERIFIED`
+Classification: `THREE_STAGE_PUBLIC_ROOT_SUBMITTED_UNVERIFIED`
 
 ## 1. Target identity
 
@@ -12,7 +12,7 @@ The primary project theorem is:
 MonsterTheorem.MONSTER_THEOREM
 ```
 
-It is the sharp positive-degree polynomial seed-conversion lower bound. It is
+It is the positive-degree polynomial seed-conversion lower bound. It is
 distinct from:
 
 ```lean
@@ -67,35 +67,53 @@ traceIter / seedSet
 The torus argument establishes exact source-fibre cardinality. The polynomial
 root-count bound then forces the stated degree lower bound.
 
-## 4. Isolated theorem core
+## 4. Three-stage theorem core
 
-The exact theorem and its complete mathematical dependency spine now live in:
-
-```text
-attack-on-primes/MonsterTheorem/Core.lean
-module = MonsterTheorem.Core
-```
-
-The later expression-circuit and sharpness consequences remain in:
-
-```text
-attack-on-primes/MonsterTheorem.lean
-module = MonsterTheorem
-```
-
-That module imports `MonsterTheorem.Core`, preserving all existing declaration
-names for downstream consumers. The exact public-root work check imports the
-core directly. Its project chain is therefore:
+The exact project dependency chain is now:
 
 ```text
 MonsterTheorem.PublicRootWorkCheck
   -> MonsterTheorem.Core
-      -> pinned NativeMathlib433 imports
+      -> MonsterTheorem.Core.Torus
+          -> MonsterTheorem.Core.Algebra
+              -> pinned NativeMathlib433 imports
 ```
 
-The preferred check no longer elaborates the circuit consequence module,
-optimality layer, straight-line layer, aggregate A-Tier package, or the
-factor-extrema project.
+### Algebra stage
+
+```text
+attack-on-primes/MonsterTheorem/Core/Algebra.lean
+```
+
+This contains trace iteration, polynomial degree growth, seed-set root counting,
+and the reciprocal-pair trace identity.
+
+### Torus stage
+
+```text
+attack-on-primes/MonsterTheorem/Core/Torus.lean
+```
+
+This contains the algebraic-closure root construction, primitive-order proof,
+Frobenius swap, prime-field descent, injective trace family, and exact Mersenne
+seed cardinality.
+
+### Final root stage
+
+```text
+attack-on-primes/MonsterTheorem/Core.lean
+```
+
+This contains only:
+
+```text
+degree_lower_of_full_fibre
+MONSTER_THEOREM
+```
+
+The later expression-circuit and sharpness consequences remain in
+`attack-on-primes/MonsterTheorem.lean`, which imports the core and preserves all
+existing downstream declaration names.
 
 Detailed split audit:
 
@@ -105,7 +123,7 @@ attack-on-primes/MONSTER_THEOREM_CORE_SPLIT_AUDIT.md
 
 ## 5. Import boundary
 
-`MonsterTheorem.Core` imports only:
+The direct Mathlib imports are:
 
 ```text
 Mathlib.NumberTheory.LucasLehmer
@@ -119,65 +137,62 @@ No project research-provider module, generic factor-extrema receiver, selected
 seed premise, root-count axiom, circuit-complexity axiom, free assembly map, or
 theorem-equivalent premise is imported or consumed by the public theorem.
 
-## 6. Preferred minimal work check
+## 6. Exact source revision and work checks
 
 Exact source revision:
 
 ```text
-ff8d259fe8b2bda1b374879cb27bf81635b975bb
+6627cd641822ba907e3d966da47003647f5da17d
 ```
 
-Module:
+Diagnostic algebra target:
 
 ```text
-attack-on-primes/MonsterTheorem/PublicRootWorkCheck.lean
-MonsterTheorem.PublicRootWorkCheck
++MonsterTheorem.Core.AlgebraWorkCheck:leanArts
 ```
 
-Target:
+Diagnostic torus target:
+
+```text
++MonsterTheorem.Core.TorusWorkCheck:leanArts
+```
+
+Decisive public-root target:
 
 ```text
 +MonsterTheorem.PublicRootWorkCheck:leanArts
 ```
 
-The module forces one arbitrary application of the exact theorem and emits
-only:
+The public-root module forces one arbitrary application of the exact theorem and
+emits only:
 
 ```lean
 #check @MonsterTheorem.MONSTER_THEOREM
 #print axioms MonsterTheorem.MONSTER_THEOREM
 ```
 
-The root-level axiom readout is transitive over the complete theorem proof
-term. Component-level readouts remain diagnostics rather than additional
-requirements for this exact public-root work pass.
+The root-level axiom readout is transitive over the complete theorem proof term.
+The diagnostic requests localize failures but are not additional prerequisites
+if the public-root target itself passes.
 
-## 7. Worker-1 request
-
-```text
-request = monster-theorem-core-root-ff8d259f-e01-r1
-source  = ff8d259fe8b2bda1b374879cb27bf81635b975bb
-package = attack-on-primes
-target  = +MonsterTheorem.PublicRootWorkCheck:leanArts
-worker  = leaner-e-01
-```
-
-Scheduler publication:
+## 7. Exact Worker-1 requests
 
 ```text
-52e10f994f5372d280f42e20ef1103642b88e961
+algebra request = monster-theorem-algebra-6627cd64-e01-r1
+torus request   = monster-theorem-torus-6627cd64-e01-r1
+root request    = monster-theorem-root-6627cd64-e01-r1
+source          = 6627cd641822ba907e3d966da47003647f5da17d
+package         = attack-on-primes
+worker          = leaner-e-01
 ```
 
-The exact five-field request binding was read back after publication.
-
-The earlier request:
+Scheduler publication containing all three exact bindings:
 
 ```text
-monster-theorem-public-root-6b0a46ec-e01-r1
+acf7a0c54b01d991ae8219460eaa736ff795e099
 ```
 
-is retained as a pre-split historical request and is not required for the
-current isolated candidate.
+The exact five-field bindings were read back after publication.
 
 ## 8. Pinned-interface and finite-field review
 
@@ -214,27 +229,28 @@ Pinned reader:
 
 ```text
 repository = randogelist/test
-path       = monster-evidence/ReadMonsterTheoremCoreRootNative.ps1
-revision   = f1fd7c500f6c13a0b5def113d3b2478ba058dc42
-manifest   = monster-evidence/monster-theorem-core-root-manifest.json
+path       = monster-evidence/ReadMonsterTheoremThreeStageNative.ps1
+revision   = 20599acec660ad00e80e2adc301af4eeeff8128f
+manifest   = monster-evidence/monster-theorem-three-stage-manifest.json
 ```
 
-It performs a single local diagnostics-store read. It does not run Lean or
-Lake, poll GitHub or CI, or start or restart work.
+It performs one local diagnostics-store read for each exact request. It does not
+run Lean or Lake, poll GitHub or CI, or start or restart work.
 
-Acceptance requires:
+For each layer it requires:
 
 ```text
 exact request/source/package/target/slot/runner binding
 FINISHED
 exit code 0
-MonsterTheorem.MONSTER_THEOREM declaration readout
-MonsterTheorem.MONSTER_THEOREM transitive axiom readout
+required declaration readouts
+required transitive axiom readouts
 no sorryAx
 no project research axiom
 no unreviewed axiom
 ```
 
+The public-root result alone controls the public-root work-pass signal.
 Provisionally reviewed foundational axioms:
 
 ```text
@@ -245,11 +261,10 @@ Quot.sound
 
 ## 10. Historical and supplementary packages
 
-The verbose component work check, expression-circuit sharpness, polynomial
-optimality, straight-line optimality, and aggregate A-Tier packages remain
-supplementary. Their success cannot replace the exact isolated public-root
-request, and their failure does not invalidate a successful exact public-root
-check unless it exposes a dependency defect in `MonsterTheorem.Core`.
+Pre-three-stage requests, verbose component checks, expression-circuit
+sharpness, polynomial optimality, straight-line optimality, and aggregate
+A-Tier packages remain historical or supplementary. Their success cannot
+replace the exact current public-root request.
 
 The factor-extrema Monster requests are independently scoped and cannot lend
 promotion evidence to this theorem.
@@ -258,13 +273,13 @@ promotion evidence to this theorem.
 
 `MonsterTheorem.MONSTER_THEOREM` becomes A-Tier only after all of:
 
-1. exact request/source/package/target/slot/runner binding;
+1. exact public-root request/source/package/target/slot/runner binding;
 2. native `FINISHED` state;
 3. exit code `0`;
 4. public declaration readout;
 5. complete accepted transitive axiom readout;
 6. no `sorryAx`, project research axiom, or target-equivalent premise;
-7. isolated import/dependency audit accepted;
+7. three-stage import/dependency audit accepted;
 8. exact passing revision frozen;
 9. separate final-certification authority record.
 
@@ -281,12 +296,15 @@ modulus-specific seed search.
 ## 13. Current state
 
 ```text
-isolated theorem core:         complete
-minimal work check:            complete
-Worker-1 request:              SUBMITTED
-exact request readback:        complete
+three-stage theorem core:      complete
+algebra diagnostic target:     complete
+torus diagnostic target:       complete
+minimal public-root target:    complete
+Worker-1 requests:             SUBMITTED
+exact request readbacks:       complete
 static finite-field audit:     complete
-core split audit:              complete
+three-stage split audit:       complete
+one-shot native reader:        complete
 
 QUEUED:                        UNKNOWN
 RUNNING:                       UNKNOWN
