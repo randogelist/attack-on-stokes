@@ -16,16 +16,6 @@ open IndependentPoissonResidueEdges
 open SectorIdentity FiveFormulations GenuineHerglotz
 open MomentBKQRRib GPTraceMomentRib CanonicalGPHVRRib
 
-/-!
-SOURCE PREPARED / UNCOMPILED. No new axiom.
-A canonical positive atomic Herglotz encoding of an arbitrary signed real
-coordinate tower. The coordinate map is a homeomorphism onto (-1,1);
-dyadic masses control all tails, without boundedness of the raw tower.
-The resulting analytic transform is a NEW nonlinear encoding, not an
-inhabitant of the old impossible linear Kronecker expansion.
-Outside the open upper half-plane the function is extended by zero.
--/
-
 def squash (x : ℝ) : ℝ := x / (1 + |x|)
 def unsquash (u : ℝ) : ℝ := u / (1 - |u|)
 
@@ -40,13 +30,11 @@ theorem unsquash_squash (x : ℝ) : unsquash (squash x) = x := by
   have he : 1 - |squash x| = 1 / (1 + |x|) := by
     unfold squash
     rw [abs_div, abs_of_pos hd]
-    field_simp [hd.ne']
-    <;> ring
+    field_simp [hd.ne'] <;> ring
   unfold unsquash
   rw [he]
   unfold squash
-  field_simp [hd.ne']
-  <;> ring
+  field_simp [hd.ne'] <;> ring
 
 theorem continuous_squash : Continuous squash := by
   unfold squash
@@ -72,6 +60,7 @@ theorem TENDSTO_SQUASH_IFF (a : ℕ → ℝ) (b : ℝ) :
     exact continuous_squash.continuousAt.tendsto.comp h
 
 def dyadicWeight (n : ℕ) : ℝ := (1 / 2 : ℝ)^n
+
 def encodedMass (n : ℕ) (x : ℝ) : ℝ :=
   dyadicWeight n * (1 + squash x)
 
@@ -103,8 +92,7 @@ theorem encodedMass_le (n : ℕ) (x : ℝ) :
 theorem encodedMass_readout (n : ℕ) (x : ℝ) :
     encodedMass n x / dyadicWeight n - 1 = squash x := by
   unfold encodedMass
-  field_simp [(dyadicWeight_pos n).ne']
-  <;> ring
+  field_simp [(dyadicWeight_pos n).ne'] <;> ring
 
 theorem ENCODED_MASS_CONVERGENCE_IFF (n : ℕ) (a : ℕ → ℝ) (b : ℝ) :
     Tendsto (fun r => encodedMass n (a r)) atTop (𝓝 (encodedMass n b)) ↔
@@ -160,7 +148,8 @@ theorem encodedTerm_norm_le (a : ℕ → ℝ) (n : ℕ) {z : ℂ}
   calc
     _ ≤ (2 * dyadicWeight n) * z.im⁻¹ :=
       mul_le_mul (encodedMass_le n (a n)) (cauchyAtom_norm_le n hz)
-        (norm_nonneg _) (by positivity)
+        (norm_nonneg _)
+        (mul_nonneg (by norm_num) (dyadicWeight_pos n).le)
     _ = _ := by ring
 
 theorem encodedTerm_summable (a : ℕ → ℝ) {z : ℂ} (hz : 0 < z.im) :
@@ -178,8 +167,6 @@ theorem encodedSeries_im_nonneg (a : ℕ → ℝ) {z : ℂ} (hz : 0 < z.im) :
     Complex.ofReal_im, zero_mul, add_zero]
   exact mul_nonneg (encodedMass_pos n (a n)).le (cauchyAtom_im_nonneg n hz)
 
-/-- Genuine analyticity in the upper half-plane from the locally summable
-Cauchy series; the raw coordinate family is completely arbitrary. -/
 theorem encodedProfile_analytic (a : ℕ → ℝ) :
     AnalyticOnNhd ℂ (encodedProfile a) upperHalfPlane := by
   intro z hz
@@ -202,8 +189,10 @@ theorem encodedProfile_analytic (a : ℕ → ℝ) :
         simp at hi
         linarith
       unfold encodedTerm cauchyAtom
-      exact (differentiableAt_const.mul
-        ((differentiableAt_const.sub differentiableAt_id).inv hne)).differentiableWithinAt
+      exact ((differentiableAt_const
+          (c := (encodedMass n (a n) : ℂ))).mul
+        (((differentiableAt_const (c := (n : ℂ))).sub
+          differentiableAt_id).inv hne)).differentiableWithinAt
     · intro n w hw
       have hw' : δ < w.im := hw
       have hw0 : 0 < w.im := hδ.trans hw'
@@ -222,8 +211,6 @@ theorem encodedProfile_im_nonneg (a : ℕ → ℝ) (z : ℂ)
   change 0 < z.im at hz
   simpa [encodedProfile, hz] using encodedSeries_im_nonneg a hz
 
-/-- Coordinatewise convergence gives convergence of every complex probe by
-a single dyadic dominating series. No uniform bound on the raw tower. -/
 theorem COORDINATES_TO_ENCODED_PROFILE
     (a : ℕ → ℕ → ℝ) (b : ℕ → ℝ)
     (h : ∀ n, Tendsto (fun r => a r n) atTop (𝓝 (b n))) :
@@ -244,20 +231,23 @@ theorem COORDINATES_TO_ENCODED_PROFILE
       (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℂ)) atTop (𝓝 0))
 
 def encodedPoissonProbe (a : ℕ → ℝ) (m : ℕ) (y : ℝ) : ℝ :=
-  ∑' n : ℕ, encodedMass n (a n) * poissonKernel m n y
+  ∑' n : ℕ, encodedMass n (a n) *
+    IndependentPoissonResidueEdges.poissonKernel m n y
 
 theorem poissonKernel_le_one (m n : ℕ) {y : ℝ} (hy : 0 < y) :
-    poissonKernel m n y ≤ 1 := by
-  unfold poissonKernel
+    IndependentPoissonResidueEdges.poissonKernel m n y ≤ 1 := by
+  unfold IndependentPoissonResidueEdges.poissonKernel
   have hd : 0 < ((n : ℝ) - (m : ℝ))^2 + y^2 := by positivity
   apply (div_le_iff₀ hd).mpr
   linarith [sq_nonneg ((n : ℝ) - (m : ℝ))]
 
 theorem encodedPoisson_summable (a : ℕ → ℝ) (m : ℕ) {y : ℝ}
-    (hy : 0 < y) : Summable (fun n => encodedMass n (a n) * poissonKernel m n y) := by
+    (hy : 0 < y) : Summable (fun n => encodedMass n (a n) *
+      IndependentPoissonResidueEdges.poissonKernel m n y) := by
   apply (dyadicWeight_hasSum.summable.mul_left (2 : ℝ)).of_nonneg_of_le
   · intro n
-    exact mul_nonneg (encodedMass_pos n (a n)).le (poissonKernel_nonneg m n y)
+    exact mul_nonneg (encodedMass_pos n (a n)).le
+      (IndependentPoissonResidueEdges.poissonKernel_nonneg m n y)
   · intro n
     calc
       _ ≤ encodedMass n (a n) * 1 := mul_le_mul_of_nonneg_left
@@ -276,32 +266,34 @@ theorem ENCODED_POISSON_INTERIOR_READOUT (a : ℕ → ℝ) (m : ℕ) {y : ℝ}
   intro n
   simp only [encodedTerm, Complex.mul_im, Complex.ofReal_re,
     Complex.ofReal_im, zero_mul, add_zero]
-  rw [← cauchyAtom_poisson_readout m n y]
+  rw [← IndependentPoissonResidueEdges.cauchyAtom_poisson_readout m n y]
   ring
 
-/-- Infinite residue estimate, obtained by passing the finite estimate to
-the summable limit. A single bound 4 controls all encoded towers. -/
 theorem ENCODED_POISSON_RESIDUE_LEAKAGE
     (a : ℕ → ℝ) (m : ℕ) {y : ℝ} (hy : 0 < y) :
     0 ≤ encodedPoissonProbe a m y - encodedMass m (a m) ∧
       encodedPoissonProbe a m y - encodedMass m (a m) ≤ y^2 * 4 := by
-  have hs : Tendsto (fun N : ℕ => poissonProbe (Finset.range N)
-      (fun n => encodedMass n (a n)) m y) atTop
+  have hs : Tendsto (fun N : ℕ =>
+      IndependentPoissonResidueEdges.poissonProbe (Finset.range N)
+        (fun n => encodedMass n (a n)) m y) atTop
         (𝓝 (encodedPoissonProbe a m y)) :=
     (encodedPoisson_summable a m hy).hasSum.tendsto_sum_nat
   have ht := hs.sub (tendsto_const_nhds : Tendsto
     (fun _ : ℕ => encodedMass m (a m)) atTop (𝓝 (encodedMass m (a m))))
   have hb : ∀ᶠ N : ℕ in atTop,
-      0 ≤ poissonProbe (Finset.range N) (fun n => encodedMass n (a n)) m y -
-          encodedMass m (a m) ∧
-        poissonProbe (Finset.range N) (fun n => encodedMass n (a n)) m y -
-          encodedMass m (a m) ≤ y^2 * 4 := by
+      0 ≤ IndependentPoissonResidueEdges.poissonProbe (Finset.range N)
+          (fun n => encodedMass n (a n)) m y - encodedMass m (a m) ∧
+        IndependentPoissonResidueEdges.poissonProbe (Finset.range N)
+          (fun n => encodedMass n (a n)) m y - encodedMass m (a m) ≤ y^2 * 4 := by
     filter_upwards [eventually_ge_atTop (m + 1)] with N hN
-    exact FINITE_POISSON_RESIDUE_LEAKAGE (Finset.range N)
-      (fun n => encodedMass n (a n)) (fun n => (encodedMass_pos n (a n)).le)
+    exact IndependentPoissonResidueEdges.FINITE_POISSON_RESIDUE_LEAKAGE
+      (Finset.range N) (fun n => encodedMass n (a n))
+      (fun n => (encodedMass_pos n (a n)).le)
       m (Finset.mem_range.mpr (by omega)) (encodedMass_sum_le_four _ a) hy
-  exact ⟨le_of_tendsto_of_tendsto tendsto_const_nhds ht (hb.mono fun _ h => h.1),
-    le_of_tendsto_of_tendsto ht tendsto_const_nhds (hb.mono fun _ h => h.2)⟩
+  exact ⟨le_of_tendsto_of_tendsto tendsto_const_nhds ht
+      (hb.mono fun _ h => h.1),
+    le_of_tendsto_of_tendsto ht tendsto_const_nhds
+      (hb.mono fun _ h => h.2)⟩
 
 theorem ENCODED_PROFILE_TO_COORDINATES
     (a : ℕ → ℕ → ℝ) (b : ℕ → ℝ)
@@ -310,7 +302,7 @@ theorem ENCODED_PROFILE_TO_COORDINATES
     ∀ m, Tendsto (fun r => a r m) atTop (𝓝 (b m)) := by
   intro m
   apply (ENCODED_MASS_CONVERGENCE_IFF m (fun r => a r m) (b m)).mp
-  apply COORDINATE_CONVERGENCE_OF_INTERIOR_PROBES
+  apply IndependentPoissonResidueEdges.COORDINATE_CONVERGENCE_OF_INTERIOR_PROBES
     (fun r => encodedMass m (a r m)) (encodedMass m (b m))
     (fun r y => encodedPoissonProbe (a r) m y)
     (fun y => encodedPoissonProbe b m y)
@@ -335,10 +327,9 @@ theorem ENCODED_PROFILE_TO_COORDINATES
       (encodedProfile b (Complex.mk (m : ℝ) y))).comp
       (h (Complex.mk (m : ℝ) y) hy)
     have hc : Tendsto (fun _ : ℕ => y) atTop (𝓝 y) := tendsto_const_nhds
-    simpa only [Function.comp_def, ENCODED_POISSON_INTERIOR_READOUT _ m hy] using hc.mul hi
+    simpa only [Function.comp_def, ENCODED_POISSON_INTERIOR_READOUT _ m hy]
+      using hc.mul hi
 
-/-- Canonical genuine Herglotz data for every raw tower, without a provider
-asserting its existence or an arbitrary linear interpolation. -/
 def normalizedHerglotzData (M : HausdorffMomentData) : GenuineHerglotzData where
   profile := fun s r => encodedProfile (M.moment s r)
   targetProfile := fun s => encodedProfile (M.targetMoment s)
