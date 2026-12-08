@@ -5,9 +5,9 @@ import FactorExtremaMonsterConcrete
 
 This target forces elaboration of the explicit suffix-product descent model,
 both complete divisor-valued peeling paths, exact multiplicative transitions,
-terminal residuals, the spectral bridge, the collapse coordinate map, all five
-unconditional gate proofs, the direct theorem route, the named certificate, and
-the public theorem package.
+terminal residuals, positivity, strict descent, exact `Ω` descent, the spectral
+bridge, the collapse coordinate map, all five unconditional gate proofs, the
+direct theorem route, the named certificate, and the public theorem package.
 
 It imports no generic Monster specification or gate typeclass. Receiver
 compatibility is checked in a separate target.
@@ -48,7 +48,7 @@ example {n : ℕ} (hn : 1 < n) :
   exact hrank
 
 example {n : ℕ} (hn : 1 < n) :
-    Nonempty (MultiplicativeBVDescentWitness n) := by
+    Nonempty (WellFoundedMultiplicativeBVDescentWitness n) := by
   exact (MONSTER_THEOREM_CERTIFICATE hn).multiplicativeBVDescent.2.2 hn
 
 example {n : ℕ} (hn : 1 < n) :
@@ -89,6 +89,15 @@ example {n : ℕ} (hn : 1 < n) {step : MultiplicativePeelStep}
   exact ⟨PeelPath.step_factor_prime _ hstep,
     PeelPath.step_equation _ hstep⟩
 
+example {n : ℕ} (hn : 1 < n) {step : MultiplicativePeelStep}
+    (hstep : step ∈ (leastWellFoundedPeelPath hn).path.steps) :
+    0 < step.next ∧
+      step.next < step.current ∧
+      Ω step.next = Ω step.current - 1 := by
+  exact ⟨(leastWellFoundedPeelPath hn).next_positive step hstep,
+    (leastWellFoundedPeelPath hn).strict_descent step hstep,
+    (leastWellFoundedPeelPath hn).rank_descent step hstep⟩
+
 example {n : ℕ} (hn : 1 < n) :
     ConcreteMonsterCertificate n :=
   MONSTER_THEOREM_CERTIFICATE hn
@@ -122,6 +131,17 @@ end FactorExtrema
 #check @FactorExtrema.Monster.greatestPeelPath
 #check @FactorExtrema.Monster.MultiplicativeBVDescentWitness
 #check @FactorExtrema.Monster.multiplicativeBVDescentWitness
+#check @FactorExtrema.Monster.primeList_prod_pos
+#check @FactorExtrema.Monster.peelSteps_currents_append_one
+#check @FactorExtrema.Monster.peelStep_next_pos_of_prime_factors
+#check @FactorExtrema.Monster.peelStep_next_lt_current_of_prime_factors
+#check @FactorExtrema.Monster.peelStep_rank_drop_of_prime_factors
+#check @FactorExtrema.Monster.WellFoundedPeelPath
+#check @FactorExtrema.Monster.wellFoundedPeelPath
+#check @FactorExtrema.Monster.leastWellFoundedPeelPath
+#check @FactorExtrema.Monster.greatestWellFoundedPeelPath
+#check @FactorExtrema.Monster.WellFoundedMultiplicativeBVDescentWitness
+#check @FactorExtrema.Monster.wellFoundedMultiplicativeBVDescentWitness
 #check @FactorExtrema.Monster.ArithmeticGeometrySpectralBridge
 #check @FactorExtrema.Monster.CollapseCoordinates
 #check @FactorExtrema.Monster.collapseCoordinates
@@ -152,6 +172,15 @@ end FactorExtrema
 #print axioms FactorExtrema.Monster.leastPeelPath
 #print axioms FactorExtrema.Monster.greatestPeelPath
 #print axioms FactorExtrema.Monster.multiplicativeBVDescentWitness
+#print axioms FactorExtrema.Monster.primeList_prod_pos
+#print axioms FactorExtrema.Monster.peelSteps_currents_append_one
+#print axioms FactorExtrema.Monster.peelStep_next_pos_of_prime_factors
+#print axioms FactorExtrema.Monster.peelStep_next_lt_current_of_prime_factors
+#print axioms FactorExtrema.Monster.peelStep_rank_drop_of_prime_factors
+#print axioms FactorExtrema.Monster.wellFoundedPeelPath
+#print axioms FactorExtrema.Monster.leastWellFoundedPeelPath
+#print axioms FactorExtrema.Monster.greatestWellFoundedPeelPath
+#print axioms FactorExtrema.Monster.wellFoundedMultiplicativeBVDescentWitness
 #print axioms FactorExtrema.Monster.LEAST_PRIME_PEEL_GATE_PROOF
 #print axioms FactorExtrema.Monster.GREATEST_PRIME_PEEL_GATE_PROOF
 #print axioms FactorExtrema.Monster.MULTIPLICATIVE_BV_DESCENT_GATE_PROOF
