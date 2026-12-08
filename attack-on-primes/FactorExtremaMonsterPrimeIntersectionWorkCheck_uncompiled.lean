@@ -35,7 +35,7 @@ example {n : ℕ} (hn : n.Prime) :
 
 example {n : ℕ} (hn : n.Prime) :
     primeFactorPermutationCount n = 1 ∧
-      primeFactorPermutationCount n = (Ω n)! :=
+      primeFactorPermutationCount n = Nat.factorial (Ω n) :=
   prime_attains_both_path_count_extrema hn
 
 example {n : ℕ} (hn : 1 < n) : 0 < Ω n :=
@@ -43,7 +43,7 @@ example {n : ℕ} (hn : 1 < n) : 0 < Ω n :=
 
 example {n : ℕ} (hn : 1 < n)
     (hOne : primeFactorPermutationCount n = 1)
-    (hFactorial : primeFactorPermutationCount n = (Ω n)!) :
+    (hFactorial : primeFactorPermutationCount n = Nat.factorial (Ω n)) :
     Ω n = 1 :=
   omega_eq_one_of_count_extrema hn hOne hFactorial
 
@@ -53,7 +53,7 @@ example {n : ℕ} (hn : 1 < n) (hOmega : Ω n = 1) :
 
 example {n : ℕ} (hn : 1 < n) :
     (primeFactorPermutationCount n = 1 ∧
-      primeFactorPermutationCount n = (Ω n)!) ↔ n.Prime :=
+      primeFactorPermutationCount n = Nat.factorial (Ω n)) ↔ n.Prime :=
   primeFactorPermutationCount_both_extrema_iff_prime hn
 
 example {n : ℕ} (hn : 1 < n) :
@@ -62,29 +62,29 @@ example {n : ℕ} (hn : 1 < n) :
 
 example (n : ℕ) [NeZero n] (hn : 1 < n) :
     (Fintype.card (OrderedPrimeFactorization n) = 1 ∧
-      Fintype.card (OrderedPrimeFactorization n) = (Ω n)!) ↔
+      Fintype.card (OrderedPrimeFactorization n) = Nat.factorial (Ω n)) ↔
       n.Prime :=
   orderedPrimeFactorization_card_both_extrema_iff_prime n hn
 
 example (n : ℕ) [NeZero n] (hn : 1 < n) :
     (Fintype.card (PeelPath n) = 1 ∧
-      Fintype.card (PeelPath n) = (Ω n)!) ↔ n.Prime :=
+      Fintype.card (PeelPath n) = Nat.factorial (Ω n)) ↔ n.Prime :=
   peelPath_card_both_extrema_iff_prime n hn
 
 example (n : ℕ) [NeZero n] (hn : 1 < n) :
     (Fintype.card (WellFoundedPeelPath n) = 1 ∧
-      Fintype.card (WellFoundedPeelPath n) = (Ω n)!) ↔
+      Fintype.card (WellFoundedPeelPath n) = Nat.factorial (Ω n)) ↔
       n.Prime :=
   wellFoundedPeelPath_card_both_extrema_iff_prime n hn
 
 example (n : ℕ) [NeZero n] (hn : 1 < n) :
     ((∀ left right : PeelPath n, left = right) ∧
-      Fintype.card (PeelPath n) = (Ω n)!) ↔ n.Prime :=
+      Fintype.card (PeelPath n) = Nat.factorial (Ω n)) ↔ n.Prime :=
   peelPath_unique_and_factorial_card_iff_prime n hn
 
 example (n : ℕ) [NeZero n] (hn : 1 < n) :
     ((∀ left right : WellFoundedPeelPath n, left = right) ∧
-      Fintype.card (WellFoundedPeelPath n) = (Ω n)!) ↔
+      Fintype.card (WellFoundedPeelPath n) = Nat.factorial (Ω n)) ↔
       n.Prime :=
   wellFoundedPeelPath_unique_and_factorial_card_iff_prime n hn
 
