@@ -2,6 +2,7 @@ import LanglandsAssembly
 import MasterPackage.LanglandsUnified_uncompiled
 import MasterPackage.LanglandsRoundtrip_uncompiled
 import MasterPackage.LanglandsCompleteReceipt_uncompiled
+import MasterPackage.LanglandsSpectralMeasure_uncompiled
 
 /-!
 # Sieg und Heil: unified parameterized Langlands source surface
