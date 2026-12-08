@@ -1,0 +1,128 @@
+{
+  "schema": "factor-extrema-monster-exact-canonical-final-certification-candidate-v1",
+  "classification": "FINAL_CERTIFICATION_CANDIDATE_NOT_CERTIFIED",
+  "target": {
+    "pointwise_declaration": "FactorExtrema.Monster.MONSTER_THEOREM_EXACT_CANONICAL_NORMAL_FORM",
+    "universal_declaration": "FactorExtrema.Monster.MONSTER_THEOREM_EXACT_CANONICAL_UNIVERSAL_ROOT",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "80f29c51475696e00db7c51cbe6868639db76d0b",
+    "package": "attack-on-primes",
+    "work_check": "+FactorExtremaMonsterCanonicalExactWorkCheck:leanArts"
+  },
+  "native_request": {
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "request_id": "monster-exact-canonical-80f29c51-e01-r1",
+    "request_path": "requests/monster-exact-canonical-80f29c51-e01-r1.json",
+    "request_publication_commit": "4c2e70606423703955b5882e65e35580c8c996be",
+    "assigned_worker": "leaner-e-01",
+    "expected_runner_name": "Leaner",
+    "expected_source_repository": "randogelist/attack-on-stokes",
+    "expected_source_commit": "80f29c51475696e00db7c51cbe6868639db76d0b",
+    "expected_package": "attack-on-primes",
+    "expected_target": "+FactorExtremaMonsterCanonicalExactWorkCheck:leanArts"
+  },
+  "theorem_contract": {
+    "universal_statement": "forall n : Nat, 1 < n -> ExactCanonicalMonsterNormalForm n",
+    "complete_peel_path_object_uniqueness": true,
+    "complete_well_founded_path_object_uniqueness": true,
+    "ascending_and_descending_normal_forms": true,
+    "equivalent_to_universal_canonical_data_normal_form": true,
+    "uses_generic_receiver": false,
+    "uses_gate_typeclass_arguments": false,
+    "uses_arbitrary_specification": false,
+    "uses_free_assembly_map": false,
+    "uses_dummy_gate": false,
+    "uses_theorem_equivalent_premise": false
+  },
+  "foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "native_package": "NativeMathlib433",
+    "audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_EXACT_CANONICAL_AUDIT.md",
+    "evidence_ledger": "attack-on-primes/FACTOR_EXTREMA_MONSTER_EXACT_CANONICAL_EVIDENCE.json"
+  },
+  "required_declaration_readout": [
+    "FactorExtrema.Monster.peelPath_eq_of_data_eq",
+    "FactorExtrema.Monster.sortedLE_peelPath_unique",
+    "FactorExtrema.Monster.sortedGE_peelPath_unique",
+    "FactorExtrema.Monster.wellFoundedPeelPath_eq_of_path_eq",
+    "FactorExtrema.Monster.sortedLE_wellFoundedPeelPath_unique",
+    "FactorExtrema.Monster.sortedGE_wellFoundedPeelPath_unique",
+    "FactorExtrema.Monster.CanonicalMonsterNormalForm.least_sorted",
+    "FactorExtrema.Monster.CanonicalMonsterNormalForm.greatest_sorted",
+    "FactorExtrema.Monster.ExactCanonicalMonsterNormalForm",
+    "FactorExtrema.Monster.exactCanonicalMonsterNormalForm_of_canonical",
+    "FactorExtrema.Monster.MONSTER_THEOREM_EXACT_CANONICAL_NORMAL_FORM",
+    "FactorExtrema.Monster.EXACT_CANONICAL_MONSTER_NORMAL_FORM_IFF_CANONICAL",
+    "FactorExtrema.Monster.UniversalExactCanonicalMonsterTheory",
+    "FactorExtrema.Monster.MONSTER_THEOREM_EXACT_CANONICAL_UNIVERSAL_ROOT",
+    "FactorExtrema.Monster.UNIVERSAL_EXACT_CANONICAL_MONSTER_IFF_CANONICAL"
+  ],
+  "axiom_policy": {
+    "exact_observed_readout": null,
+    "review_required": true,
+    "provisional_foundational_examples_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx_allowed": false,
+    "project_research_axiom_allowed": false,
+    "unreviewed_axiom_allowed": false,
+    "accepted": false
+  },
+  "native_observation": {
+    "state": "UNKNOWN",
+    "queued": "UNKNOWN",
+    "running": "UNKNOWN",
+    "finished": "UNKNOWN",
+    "exit_code": null,
+    "terminal_phase": null,
+    "run_id": null,
+    "run_attempt": null,
+    "job_id": null,
+    "observed_runner": null,
+    "exact_binding_matched": false,
+    "declaration_readout": null,
+    "axiom_readout": null,
+    "diagnostics_receipt": null
+  },
+  "certification_decision_rule": {
+    "all_required": [
+      "exact request/source/package/target/worker binding matched",
+      "native state FINISHED",
+      "native exit code 0",
+      "all required declarations present",
+      "complete axiom readout present and accepted",
+      "no sorryAx",
+      "no project research axiom",
+      "no theorem-equivalent premise",
+      "exact canonical audit accepted",
+      "dependency audit accepted",
+      "exact passing revision frozen",
+      "separate final-certification authority record present"
+    ],
+    "missing_or_stale_observation_result": "UNKNOWN",
+    "native_exit_zero_alone_result": "WORK_PASS_NOT_FINAL_CERTIFICATION"
+  },
+  "decision": {
+    "native_work_pass": false,
+    "semantic_audit_accepted": false,
+    "dependency_audit_accepted": false,
+    "exact_passing_revision_frozen": false,
+    "final_certification_authority": null,
+    "final_certification_receipt": null,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promoted": false
+  },
+  "execution_boundary": {
+    "assistant_local_lean_executed": false,
+    "github_hosted_lean_executed": false,
+    "netcup_lean_executed": false,
+    "provider_pin_changed": false,
+    "status_read_starts_or_restarts_build": false
+  }
+}
