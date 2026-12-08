@@ -72,22 +72,22 @@ of irrational odd zeta values.
 
 The module `exists_nonzero_rational_power_kernel` constructs a nonzero
 rational vector in the kernel of the finite power matrix
-  A(k,b) = b^(2k+3),
+  A(k,b) = b^(2*k+3),
 using `LinearMap.ker_ne_bot_of_finrank_lt` and
 `Module.finrank_pi`. The finite kernel is therefore no longer an RE input.
 
 The implementation stores the vector on the finite subtype `Psi_B`.
-A finite product of its rational denominators converts it to the integer
-weight vector used in the paper. The Pearson determinant normalization
-absorbs this common scalar; that exact rescaling should be formalized as a
+Multiplying the finitely many rational denominators gives the integer
+weight vector of the published presentation. The Lean Pearson functional
+currently uses the rational vector directly; this is equivalent up to a
+common scalar. The determinant arithmetic normalization must absorb the
+corresponding rational power. Formalizing that finite rescaling remains a
 small arithmetic bridge.
 
 ### PEARSON_COMMON_DENOMINATOR_BRIDGE
 The finite set of rational kernel coordinates and complementary rational
 odd-zeta values admits a common positive integer denominator. This is finite
-rational arithmetic, not an analytic research assumption. The current
-Pearson functional uses the rational kernel vector directly; its denominator
-must be included in the rational determinant normalization.
+rational arithmetic, not an analytic research assumption.
 
 ### PEARSON_SERIES_CONVERGENCE_BRIDGE
 The summand has the source-prescribed decay after symmetrization. Its absolute
