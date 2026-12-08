@@ -128,7 +128,7 @@ theorem GENERATED_ALL_MOMENT_COEFFICIENT_ENCLOSURES
     (hUpperScale : ∀ k, k<K → ∀ j, j<J → ∀ n,
       leibnizPiUpper p*((n+1:ℚ)^2)*rationalUnitTime T J j
         ≤(2:ℚ)^(sUpper k j n)) :
-    ∀ k, k<K →
+    ∀ k, ∀ hk : k<K,
       ‖(generatedThetaMomentTable T N K J p Nlog hT hJ
           sLower sUpper hLowerScale hUpperScale).coefficient k-
         thetaMoment (T:ℝ) k‖ ≤
@@ -140,13 +140,15 @@ theorem GENERATED_ALL_MOMENT_COEFFICIENT_ENCLOSURES
   exact GENERATED_MOMENT_COEFFICIENT_ENCLOSURE T N K J p Nlog hT hJ
     sLower sUpper hLowerScale hUpperScale k hk
 
-/-- The rationally generated moment table can be passed directly
-    to V57's contour-edge constructor after the consumer supplies a
-    matching exact region-height identity and its independent contour
-    Xi/derivative/quotient node certificate. -/
-theorem GENERATED_TABLE_HEIGHT
+/-- Re-express a generated table at the exact real height of a
+    registered contour edge. This transport changes no coefficient or
+    interval endpoint; it only reconciles the rational T name with the
+    edge region's real parameter. -/
+def generatedThetaMomentTableOnRegion
+    {a b : ℂ} (R : ThetaEdgeRegion a b)
     (T : ℚ) (N K J p Nlog : ℕ)
     (hT : 1≤T) (hJ : 0<J)
+    (hTR : (T:ℝ)=R.T)
     (sLower sUpper : ℕ→ℕ→ℕ→ℕ)
     (hLowerScale : ∀ k, k<K → ∀ j, j<J → ∀ n,
       leibnizPiLower p*((n+1:ℚ)^2)*rationalUnitTime T J j
@@ -154,11 +156,36 @@ theorem GENERATED_TABLE_HEIGHT
     (hUpperScale : ∀ k, k<K → ∀ j, j<J → ∀ n,
       leibnizPiUpper p*((n+1:ℚ)^2)*rationalUnitTime T J j
         ≤(2:ℚ)^(sUpper k j n)) :
-    (generatedThetaMomentTable T N K J p Nlog hT hJ
-      sLower sUpper hLowerScale hUpperScale).coefficient =
-      fun k => (generatedThetaMomentTable T N K J p Nlog hT hJ
-        sLower sUpper hLowerScale hUpperScale).coefficient k := by
-  rfl
+    ThetaMomentTable R.T K := by
+  rw [← hTR]
+  exact generatedThetaMomentTable T N K J p Nlog hT hJ
+    sLower sUpper hLowerScale hUpperScale
+
+/-- Assemble the generated rational Gaussian moment table into an
+    existing V52 contour-edge packet. Xi/derivative/quotient node
+    certificates remain independent inputs. -/
+def generatedThetaMomentEdgePacket
+    {a b : ℂ} (R : ThetaEdgeRegion a b)
+    (T : ℚ) (N J p Nlog : ℕ)
+    (hT : 1≤T) (hJ : 0<J)
+    (hTR : (T:ℝ)=R.T)
+    (sLower sUpper : ℕ→ℕ→ℕ→ℕ)
+    (hLowerScale : ∀ k, k<R.K → ∀ j, j<J → ∀ n,
+      leibnizPiLower p*((n+1:ℚ)^2)*rationalUnitTime T J j
+        ≤(2:ℚ)^(sLower k j n))
+    (hUpperScale : ∀ k, k<R.K → ∀ j, j<J → ∀ n,
+      leibnizPiUpper p*((n+1:ℚ)^2)*rationalUnitTime T J j
+        ≤(2:ℚ)^(sUpper k j n))
+    (nodes : R.EdgeNodePacket
+      (thetaMomentPacketForEdge R
+        (generatedThetaMomentTableOnRegion R T N R.K J p Nlog
+          hT hJ hTR sLower sUpper hLowerScale hUpperScale) R.hT)) :
+    ThetaMomentEdgePacket a b where
+  region := R
+  moments := generatedThetaMomentTableOnRegion R T N R.K J p Nlog
+    hT hJ hTR sLower sUpper hLowerScale hUpperScale
+  hT := R.hT
+  nodes := nodes
 
 end MasterPackage.WeilThetaGaussianAllMomentsV62
 
