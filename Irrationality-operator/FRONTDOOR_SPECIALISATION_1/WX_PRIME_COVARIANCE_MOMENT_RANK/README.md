@@ -26,17 +26,17 @@ The Jacobian entries are exactly
 \left(\frac1{z_0-t}-\mathscr R_{p_i,c}(z_0)\right)d\nu_{p_i}(t).
 \]
 
-A sufficient measure formulation is: for almost every frozen complement, there is a point in the selected real digit block box at which the centered signed covariance measures
+A useful intermediate measure condition for WX05-M is: for almost every full code, the centered signed covariance measures
 
 \[
 d\sigma_{p_i,c,z_0}(t)=
 \frac{1}{C_{p_i,c}}
-\left(\frac1{z_0-t}-\mathscr R_{p_i,c}(z_0)\right)d\nu_{p_i}(t),
+\left(\frac1{z_0-t}-\mathscr R_{p_i,c}(z_0)\right)d\nu_{p_i}(t)
 \]
 
-are linearly independent and have no atom at zero. The Hausdorff moment uniqueness argument then gives full rank among arbitrarily late moment vectors for that full code. The selected indices may depend on the full code, including the digits at those indices; this is not yet a block that can be fixed before conditioning on the complement.
+are linearly independent and have no atom at zero. The Hausdorff moment uniqueness argument then gives spanning of every late moment tail for that full code. Finite-dimensional selection produces a block \(J(c,n)\) with nonzero determinant at the code's own digit values. This is weaker than the fixed-block RankBlock contract.
 
-The required independence must be derived from the prime-local construction. It is not supplied by positivity alone. The selected block must be fixed from the prime tuple, evaluation point, and lower cutoff before the complementary digits are sampled; this fixed-block quantifier is what permits the uniform Fubini/Schwartz–Zippel bound. Pointwise linear independence of covariance measures for each complement only supplies a complement-dependent late block. Uniformizing that choice to a single block valid for almost every complement is a separate part of WX05.
+The required independence must be derived from the prime-local construction. It is not supplied by positivity alone. Even if it holds for almost every full code, the moment-tail argument may select a block using the very digits in that block. WX05 therefore also needs a leave-one-block-out selection argument, followed by fixed-block uniformization (or a proved finite-cover alternative) before the uniform Fubini/Schwartz–Zippel bound can be applied.
 
 ## B-Tier indexed package map
 
