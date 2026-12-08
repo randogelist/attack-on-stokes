@@ -1,0 +1,28 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v25",
+  "classification": "B_TIER_ONE_SECTOR_BRIDGE_PREPARED_UNVERIFIED",
+  "generic_theorem": "MasterPackage.PublicFrontdoorV25.MASTER_PACKAGE_ONE_SECTOR_BRIDGE_PUBLIC_CONDITIONAL_CLOSURE_V25",
+  "native_cayley_theorem": "MasterPackage.PublicFrontdoorV25.NATIVE_CAYLEY_MASTER_PACKAGE_ONE_SECTOR_BRIDGE_PUBLIC_CONDITIONAL_CLOSURE_V25",
+  "zero_line_reduction": {
+    "complete_countable_zero_presentation": true,
+    "trace_coordinate": "constant Cayley defect of each presented nontrivial zero",
+    "target": 0,
+    "universal_zero_loss_equivalent_to_trace": true
+  },
+  "remaining_explicit_frontiers": [
+    "six concrete AHVR sector obligations",
+    "one-point AHVR<->canonical GP bridge",
+    "complete countable presentation of universal nontrivial zeros",
+    "eligible affine singular-series multiplicability",
+    "one genuine interpolating BKQR/Herglotz series"
+  ],
+  "evidence": {
+    "source_commit": "d0ac62697005998205009934bb460ed0af5ec518",
+    "target": "+MasterPackage.CurrentTopDownAuditV25:leanArts",
+    "native_work_check": "NOT_SUBMITTED",
+    "submission_obstruction": "repaired bounded cyclic generation master-v22-r2 is queued on leaner-e-01",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
