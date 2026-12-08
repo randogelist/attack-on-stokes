@@ -83,6 +83,11 @@ Verified declarations include:
 - padicValRat.of_nat;
 - padicValRat.multiplicity_sub_multiplicity;
 - padicValRat.defn;
+- padicValRat.mul;
+- padicValRat.pow;
+- padicValRat.inv;
+- padicValRat.div;
+- padicValRat.add_eq_min;
 - one_le_padicValNat_of_dvd;
 - dvd_iff_padicValNat_ne_zero.
 
@@ -121,7 +126,8 @@ Verified declarations include:
 - Matrix.rank_le_width;
 - Matrix.rank_submatrix_le;
 - Matrix.rank_of_det_ne_zero;
-- Matrix.rank_mul_le.
+- Matrix.rank_mul_le;
+- Matrix.rank_transpose.
 
 Matrix.rank is defined through the finite dimension of the range of the corresponding mulVec linear map.
 
@@ -226,7 +232,7 @@ P(-k),\qquad P'(-k).
 \]
 Its coefficients depend on an integer relation \(a\zeta(5)+b\zeta(6)=c\), with b nonzero. Under the theorem's prime and congruence hypotheses, the associated determinant has an exact negative q-adic valuation.
 
-Use: a concrete two-jet, multi-pole candidate. It is relation-dependent, so its relation coefficients and n must be represented in the WX01 data if this is the chosen source.
+Under its stated hypotheses, with q>max(|b|,11), q congruent to 1 modulo 9, m=(q-1)/9, and n=2m, the associated determinant satisfies v_q(J_{2m})=-36m. Use: a concrete two-jet, multi-pole candidate. It is relation-dependent, so its relation coefficients and n must be represented in the WX01 data if this is the chosen source.
 
 ### S04 — Theorem 6.9(1): triple-pole functional
 
@@ -236,19 +242,19 @@ a_0\zeta(s)+a_1\zeta(s+1)+a_2\zeta(s+2)=c,
 \quad s\in\{3,4\},\quad a_2\ne0.
 \]
 
-Use: a three-jet candidate and a source of exact p-adic determinant valuations. It is not automatically a weight-seven, relation-independent WX01 map.
+Under q>max(|a_2|,13), q congruent to 1 modulo 9, m=(q-1)/9, and n=2m, the determinant satisfies v_q(J_{2m}^{(3)})=-3(s+3)m. Use: a three-jet candidate and a source of exact p-adic determinant valuations. It is not automatically a weight-seven, relation-independent WX01 map.
 
 ### S05 — Theorem 6.9(2): simultaneous multi-weight double-pole functional
 
 The source extends the double-pole functional to a finite tuple of weights and gives an exact p-adic determinant valuation when the top-weight coefficient is nonzero.
 
-Use: a possible parameterized multi-weight source. The weight tuple and coefficient tuple are part of the mathematical data and cannot be omitted from the formal interface.
+Under q>max(|a_1|,...,|a_d|,s_d+5), q congruent to 1 modulo 9, m=(q-1)/9, and n=2m, the determinant satisfies v_q(J_{2m}^{[s]})=-6s_d m=-3s_d n. Use: a possible parameterized multi-weight source. The weight tuple and coefficient tuple are part of the mathematical data and cannot be omitted from the formal interface.
 
 ### S06 — Theorem 6.7: multi-weight two-variable Beukers/Krein pencil
 
 This theorem supplies a multi-weight two-variable measure, a pencil, a Krein decomposition, positive and negative polynomial subspaces, and a prime-scale determinant statement under its stated linear-relation hypothesis.
 
-Use: a possible multi-weight extension of the two-variable Beukers architecture. It is not itself a pole/jet coordinate map.
+Under the theorem's relation hypothesis and q>max(|a_1|,...,|a_k|,2m^*+3), with K=2q-1 and h=q, the source gives v_q(Delta_{A_q}^{[a]}(c))=-(2m^*+1)q. Use: a possible multi-weight extension of the two-variable Beukers architecture. It is not itself a pole/jet coordinate map.
 
 ### S07 — Theorem 6.3(2): positive polynomial subspace
 
