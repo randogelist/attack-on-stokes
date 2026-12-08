@@ -144,19 +144,15 @@ This is a theorem about actual finite signed measures. It must not be replaced b
 
 The pure finite-dimensional implication now has a prepared source module: [MomentTailSelection_uncompiled.lean](MomentTailSelection_uncompiled.lean). It takes the tail-spanning proposition as input and selects a distinct Fin d block with independent moment vectors. The module is registered in the opt-in Lake library but remains uncompiled.
 
-From (4), for each fixed collection \(\sigma_1,\ldots,\sigma_d\) and each cutoff \(n\), choose \(d\) distinct indices
+For a fixed **full code** at which the covariance measures are linearly independent, apply (4) and choose \(d\) distinct indices
 
 \[
 j_1,\ldots,j_d\ge n
 \]
 
-such that \(v_{j_1},\ldots,v_{j_d}\) are linearly independent. The determinant of the matrix with these vectors as columns is nonzero.
+such that \(v_{j_1},\ldots,v_{j_d}\) are linearly independent. The determinant of the matrix with these vectors as columns is nonzero. The real block point is the restriction of that same full code to the selected coordinates.
 
-Applied to (2), this proves:
-
-> For each fixed complementary assignment and each block point at which the covariance measures are linearly independent, there exists a late block \(J\) with nonzero covariance determinant.
-
-The block obtained here may depend on the complementary assignment.
+Thus the lemma gives a code-dependent block \(J=J(c,n)\) with a nonzero determinant at that code. It does **not** show that \(J\) is independent of its own digit coordinates, measurable with respect to the complement, or fixed across almost every complement.
 
 ## 5. The quantifier gap: fixed-block uniformization
 
