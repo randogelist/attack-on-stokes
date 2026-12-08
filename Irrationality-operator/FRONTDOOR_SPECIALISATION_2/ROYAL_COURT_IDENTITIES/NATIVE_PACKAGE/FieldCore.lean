@@ -9,7 +9,6 @@ noncomputable section
 namespace NumberTheory.FrontdoorSpecialisation2.RoyalCourt
 
 open NumberTheory.FrontdoorSpecialisation2
-open NumberTheory.FrontdoorSpecialisation2.Kings
 open NumberTheory.Frontdoor
 open scoped Cardinal BigOperators
 universe u
