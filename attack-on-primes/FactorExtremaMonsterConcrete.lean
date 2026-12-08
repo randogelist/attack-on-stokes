@@ -15,21 +15,23 @@ The concrete contract is:
 2. greatest-prime peeling removes `maxPrimeFactor n` with the dual identities
    and complete greatest-prime-first path;
 3. multiplicative bounded variation means the two explicit ordered peeling
-   paths, every residual dividing `n`, and exactly `Ω n` multiplicative steps,
-   together with the tropical atom/coatom product laws;
+   paths, every residual dividing `n`, exactly `Ω n` multiplicative steps, an
+   exact equation at every step, and terminal residual `1`, together with the
+   tropical atom/coatom product laws;
 4. the arithmetic-geometric spectral gate is the concrete Mellin/Gibbs/
    moment-entropy bridge;
 5. explicit collapse is read from the coordinate map
    `(minFac n, maxPrimeFactor n, Ω n)`.
 
 No theorem-equivalent assumption, free assembly map, selected integer, or
-computational-compression premise is introduced.  The bounded-variation claim
+computational-compression premise is introduced. The bounded-variation claim
 is discrete and exact: the variation is the number of multiplicative peel
 steps, proved equal to `Ω n` in both directions.
 
-The public declaration `FactorExtrema.Monster.MONSTER_THEOREM` is the
-unconditional concrete package.  The generic typeclass receiver remains
-available as `MONSTER_THEOREM_FROM_GATES`.
+The public declaration `FactorExtrema.Monster.MONSTER_THEOREM` is proved
+through the direct theorem route, without typeclass inference. The generic
+receiver remains available as `MONSTER_THEOREM_FROM_GATES`, and its concrete
+specialization is retained as a separately checked compatibility route.
 
 Prepared source is not a native work pass or final certification.
 -/
@@ -71,8 +73,8 @@ def GreatestPrimePeelStatement (n : ℕ) : Prop :=
 /-- Concrete discrete multiplicative bounded-variation contract.
 
 The witness carries both complete residual-divisor paths, their order, their
-common prime-factor multiset, and the exact variation identity `variation = Ω
-n`. -/
+common prime-factor multiset, exact transition equations, terminal residuals,
+and the exact variation identity `variation = Ω n`. -/
 def MultiplicativeBVDescentStatement (n : ℕ) : Prop :=
   PrimeSupport.TropicalPrimeSupportLaws ∧
   CoatomLaws.TropicalCoatomLaws ∧
@@ -85,7 +87,7 @@ def ArithmeticGeometrySpectralStatement (n : ℕ) : Prop :=
 /-- Concrete terminal collapse contract through the explicit coordinate map.
 
 The first two equivalences identify one-point prime support algebraically and
-geometrically.  The final implication identifies the rank-two collapse of the
+geometrically. The final implication identifies the rank-two collapse of the
 extremal-prime product for composite integers. -/
 def ExplicitCollapseStatement (n : ℕ) : Prop :=
   ∀ hn : 1 < n,
@@ -180,7 +182,7 @@ instance concreteExplicitCollapseGate (n : ℕ) :
     ExplicitCollapseGate (concreteSpecification n) where
   proof := EXPLICIT_COLLAPSE_GATE_PROOF n
 
-/-- The complete explicit theorem package produced by the concrete receiver. -/
+/-- Backward-compatible conjunction form of the complete theorem package. -/
 def ConcreteMonsterPackage (n : ℕ) : Prop :=
   StructuralFactorPackage n ∧
   LeastPrimePeelStatement n ∧
@@ -189,14 +191,23 @@ def ConcreteMonsterPackage (n : ℕ) : Prop :=
   ArithmeticGeometrySpectralStatement n ∧
   ExplicitCollapseStatement n
 
+/-- Named-field form of the complete concrete theorem package. -/
+structure ConcreteMonsterCertificate (n : ℕ) : Prop where
+  structural : StructuralFactorPackage n
+  leastPrimePeel : LeastPrimePeelStatement n
+  greatestPrimePeel : GreatestPrimePeelStatement n
+  multiplicativeBVDescent : MultiplicativeBVDescentStatement n
+  arithmeticGeometrySpectral : ArithmeticGeometrySpectralStatement n
+  explicitCollapse : ExplicitCollapseStatement n
+
 /-- The generic receiver specialized to the exact concrete contract. -/
 theorem MONSTER_THEOREM_CONCRETE_RECEIVER {n : ℕ} (hn : 1 < n) :
     MonsterConclusion (concreteSpecification n) :=
   MONSTER_THEOREM_FROM_GATES hn (concreteSpecification n)
 
-/-- Unconditional concrete formal closure of all five factor-extrema Monster
-gates for every nontrivial integer. -/
-theorem MONSTER_THEOREM {n : ℕ} (hn : 1 < n) :
+/-- Flatten the concrete receiver. This is retained to audit agreement between
+the reusable receiver route and the direct public route. -/
+theorem MONSTER_THEOREM_FROM_CONCRETE_RECEIVER {n : ℕ} (hn : 1 < n) :
     ConcreteMonsterPackage n := by
   have h := MONSTER_THEOREM_CONCRETE_RECEIVER hn
   exact ⟨h.structural,
@@ -205,6 +216,33 @@ theorem MONSTER_THEOREM {n : ℕ} (hn : 1 < n) :
     h.spine.multiplicativeBVDescentProof,
     h.spine.arithmeticGeometrySpectralProof,
     h.spine.explicitCollapseProof⟩
+
+/-- Direct unconditional concrete closure. No typeclass inference or arbitrary
+specification appears in this theorem's proof route. -/
+theorem MONSTER_THEOREM_DIRECT {n : ℕ} (hn : 1 < n) :
+    ConcreteMonsterPackage n :=
+  ⟨STRUCTURAL_FACTOR_EXTREMA hn,
+    LEAST_PRIME_PEEL_GATE_PROOF n,
+    GREATEST_PRIME_PEEL_GATE_PROOF n,
+    MULTIPLICATIVE_BV_DESCENT_GATE_PROOF n,
+    ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF n,
+    EXPLICIT_COLLAPSE_GATE_PROOF n⟩
+
+/-- Named-field direct certificate. -/
+theorem MONSTER_THEOREM_CERTIFICATE {n : ℕ} (hn : 1 < n) :
+    ConcreteMonsterCertificate n where
+  structural := STRUCTURAL_FACTOR_EXTREMA hn
+  leastPrimePeel := LEAST_PRIME_PEEL_GATE_PROOF n
+  greatestPrimePeel := GREATEST_PRIME_PEEL_GATE_PROOF n
+  multiplicativeBVDescent := MULTIPLICATIVE_BV_DESCENT_GATE_PROOF n
+  arithmeticGeometrySpectral := ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF n
+  explicitCollapse := EXPLICIT_COLLAPSE_GATE_PROOF n
+
+/-- Public unconditional concrete formal closure of all five factor-extrema
+Monster gates for every nontrivial integer. -/
+theorem MONSTER_THEOREM {n : ℕ} (hn : 1 < n) :
+    ConcreteMonsterPackage n :=
+  MONSTER_THEOREM_DIRECT hn
 
 /-- Compatibility alias for the explicitly concrete name used during the
 transition from the generic receiver. -/
