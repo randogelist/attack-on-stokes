@@ -1,0 +1,192 @@
+{
+  "classification": "MONSTER_REPLACED_AXIOMS_UNCONDITIONAL_WORK_PASS",
+  "declaration": "UniversalPrimeMonsterTheorem.UNIVERSAL_PRIME_MONSTER_THEOREM_replaced_axioms_native",
+  "hypotheses": [
+    "Fact q.Prime"
+  ],
+  "conclusion": "MonsterPackage q",
+  "source_repo": "randogelist/attack-on-stokes",
+  "source": "717720486a22c3781498d52732963a0cf9308425",
+  "request": "universal-prime-monster-replaced-axioms-71772048-e01-r1",
+  "scheduler_commit": "83d83e58a02af3737cc5d9df743ffad2d12dd6e2",
+  "package": "Irrationality-operator",
+  "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.ReplacedAxiomsWorkCheck_uncompiled:leanArts",
+  "worker": "leaner-e-01",
+  "runner_name": "Leaner",
+  "slot": "01",
+  "run": "48183048478",
+  "attempt": "1",
+  "job": "147890936794",
+  "job_url": "https://github.com/randogelist/test/actions/runs/48183048478/job/147890936794",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "build_started_utc": "2026-12-08T23:06:37.971963+00:00",
+  "finished_utc": "2026-12-08T23:07:21.655614+00:00",
+  "build_seconds": 43.683651,
+  "lake_reported_jobs": 3038,
+  "built_modules": [
+    "UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_UNIVERSAL_COMPRESSION_BOUND.supplication_02.NativeProof",
+    "UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_STRAIGHT_LINE_MULTIPLICATION_COUNT.supplication_02.NativeTransfer_uncompiled",
+    "UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.ReplacedAxiomsRoot_uncompiled",
+    "UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.ReplacedAxiomsWorkCheck_uncompiled"
+  ],
+  "observed_via": "One-shot retrieval of completed private CI job logs: matching native LEANER_TEST build-phase running, compiler-leader-reaped, lake-exit and finished events; exact declaration and transitive axiom readouts.",
+  "cache_only": false,
+  "application_checks": 14,
+  "axiom_readouts": [
+    {
+      "node": "AX01",
+      "declaration": "UniversalPrimeMonsterTheorem.ax01_native",
+      "signature": "(q : ℕ) [Fact (Nat.Prime q)] : PowerSumCancellation q",
+      "hypotheses": [
+        "Fact q.Prime"
+      ],
+      "conclusion": "PowerSumCancellation q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unresolved_research_hypotheses": [],
+      "check_line": 34,
+      "axiom_line": 35
+    },
+    {
+      "node": "AX02",
+      "declaration": "UniversalPrimeMonsterTheorem.ax02_native",
+      "signature": "(q : ℕ) [Fact (Nat.Prime q)] : PolynomialCancellation q",
+      "hypotheses": [
+        "Fact q.Prime"
+      ],
+      "conclusion": "PolynomialCancellation q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unresolved_research_hypotheses": [],
+      "check_line": 36,
+      "axiom_line": 37
+    },
+    {
+      "node": "AX03",
+      "declaration": "UniversalPrimeMonsterTheorem.fibreIndicatorWitness_native_candidate",
+      "signature": "(q : ℕ) [Fact (Nat.Prime q)] : FibreIndicatorWitness q",
+      "hypotheses": [
+        "Fact q.Prime"
+      ],
+      "conclusion": "FibreIndicatorWitness q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unresolved_research_hypotheses": [],
+      "check_line": 38,
+      "axiom_line": 39
+    },
+    {
+      "node": "AX04",
+      "declaration": "UniversalPrimeMonsterTheorem.ax04_native",
+      "signature": "(q : ℕ) [Fact (Nat.Prime q)] : PolynomialBound q",
+      "hypotheses": [
+        "Fact q.Prime"
+      ],
+      "conclusion": "PolynomialBound q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unresolved_research_hypotheses": [],
+      "check_line": 40,
+      "axiom_line": 41
+    },
+    {
+      "node": "AX05",
+      "declaration": "UniversalPrimeMonsterTheorem.ax05_native",
+      "signature": "(q : ℕ) [Fact (Nat.Prime q)] : ExpressionBound q",
+      "hypotheses": [
+        "Fact q.Prime"
+      ],
+      "conclusion": "ExpressionBound q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unresolved_research_hypotheses": [],
+      "check_line": 42,
+      "axiom_line": 43
+    },
+    {
+      "node": "AX06",
+      "declaration": "UniversalPrimeMonsterTheorem.ax06_native",
+      "signature": "(q : ℕ) [Fact (Nat.Prime q)] : StraightLineBound q",
+      "hypotheses": [
+        "Fact q.Prime"
+      ],
+      "conclusion": "StraightLineBound q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unresolved_research_hypotheses": [],
+      "check_line": 44,
+      "axiom_line": 45
+    },
+    {
+      "node": "AX07",
+      "declaration": "UniversalPrimeMonsterTheorem.ax07_native",
+      "signature": "(q : ℕ) [Fact (Nat.Prime q)] : AX07SharpnessPackage q",
+      "hypotheses": [
+        "Fact q.Prime"
+      ],
+      "conclusion": "AX07SharpnessPackage q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unresolved_research_hypotheses": [],
+      "check_line": 46,
+      "axiom_line": 47
+    },
+    {
+      "node": "ROOT",
+      "declaration": "UniversalPrimeMonsterTheorem.UNIVERSAL_PRIME_MONSTER_THEOREM_replaced_axioms_native",
+      "signature": "(q : ℕ) [Fact (Nat.Prime q)] : MonsterPackage q",
+      "hypotheses": [
+        "Fact q.Prime"
+      ],
+      "conclusion": "MonsterPackage q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unresolved_research_hypotheses": [],
+      "check_line": 48,
+      "axiom_line": 49
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unresolved_research_hypotheses": [],
+  "work_pass": true,
+  "unconditional_work_pass": true,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "dependency_changes": {
+    "AX04": "Consumes ax02_native and modular fibreIndicatorWitness_native_candidate",
+    "AX06": "Consumes ax04_native via private alias",
+    "ROOT": "Direct assembly of AX04, AX05, AX06, AX07 into the unchanged MonsterPackage; AX01, AX02, AX03 supplied transitively and checked explicitly."
+  },
+  "scope_note": "The compiled target is the named replacement-root work check, not an aggregate library build, clean-cache rebuild, standalone flattened AX03, separate final certification or packaging. Evidence binds only the exact source revision above."
+}
