@@ -20,15 +20,26 @@
     "kx01_absoluteSummability"
   ],
   "quantitative_extension": {
-    "declaration": "kx01_native_candidate",
+    "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KX01_quantitative_native",
     "provider": "main-endpoints/NativeProvider_uncompiled.lean",
     "contract": "KX01",
-    "status": "EXISTING_SEPARATE_CANDIDATE_NOT_CHECKED",
+    "status": "PREPARED_UNCOMPILED",
     "requires": [
       "FullDigitBounds",
       "MaximalDigitGrowth"
     ],
-    "not_required_for_public_endpoint": true
+    "not_required_for_public_endpoint": true,
+    "target": "Quantitative_Target_Theorem.lean",
+    "target_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_FULL_PARAMETER_ADMISSION.Quantitative_Target_Theorem",
+    "conditions": [],
+    "pairwise_provider": "supplication_06/PairwiseDigitBounds_uncompiled.lean",
+    "pairwise_exports": [
+      "kx01_abs_digit_difference_le_maximal",
+      "kx01_digit_difference_scale",
+      "kx01_difference_tail_summable",
+      "kx01_difference_tail_bound",
+      "kx01_difference_growth"
+    ]
   },
   "preserve_existing_targets": true
 }

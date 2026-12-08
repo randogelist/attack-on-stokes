@@ -27,3 +27,11 @@ Target: Target_Theorem.lean / KX01_native
 Additional mathematical provider arguments: none.
 Quantitative digit growth remains a separate detailed candidate.
 Native work pass: pending.
+
+QUANTITATIVE KX03 HANDOFF — PREPARED UNCOMPILED
+Target: Quantitative_Target_Theorem.lean
+Declaration: KX01_quantitative_native : KX01
+Pairwise digit majorant, shifted absolute-tail summability and bound,
+and uniform late-digit decay are exported without new provider arguments.
+Supplication: supplication_06/PairwiseDigitBounds_uncompiled.lean
+Public KX01 target unchanged; no native evidence promotion.

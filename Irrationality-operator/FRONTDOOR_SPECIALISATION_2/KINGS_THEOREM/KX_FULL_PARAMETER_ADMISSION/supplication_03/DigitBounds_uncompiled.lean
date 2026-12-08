@@ -35,11 +35,8 @@ theorem kx01_digit_bounds_from_frontdoor : FullDigitBounds := by
     exact variableTerm_le_weight_denom b hb 1 (alphabet b 1)
       (kx01_maximal_admissible b hb) j
   · intro b hb j
-    have h := (value_sub_finitePrefix_bounds b hb 1 (by norm_num) le_rfl
+    exact (variableTail_bounds b hb 1 (by norm_num) le_rfl
       (alphabet b 1) (kx01_maximal_admissible b hb) (j + 1)).2
-    rw [value_sub_finitePrefix_eq_variableTail b hb 1 (alphabet b 1)
-      (kx01_maximal_admissible b hb) (j + 1)] at h
-    exact h
   · intro b hb j
     exact cutoff_le_weight b 1 j (cubic_cutoff b hb j)
 

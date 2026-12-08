@@ -22,7 +22,7 @@ theorem kx01_maximal_digit_growth_candidate : MaximalDigitGrowth := by
     norm_num [exponent]
   have hgeo : ∀ᶠ j : ℕ in atTop,
       (N : ℝ)^(2*j) / (denom b j : ℝ) ≤ (1 / 2 : ℝ)^j := by
-    simpa [hExp] using
+    simpa only [hExp, Real.rpow_one] using
       (ax05_denom_geometric_bound b hb (1 / 4) (by norm_num) (by norm_num) N)
   have hlim : Tendsto (fun j : ℕ => (N : ℝ)^2 * (1 / 2 : ℝ)^j)
       atTop (𝓝 0) := by
@@ -31,7 +31,7 @@ theorem kx01_maximal_digit_growth_candidate : MaximalDigitGrowth := by
         (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num : (1 / 2 : ℝ) < 1)).const_mul
           ((N : ℝ)^2)
   have hsmall : ∀ᶠ j : ℕ in atTop, (N : ℝ)^2 * (1 / 2 : ℝ)^j < ε :=
-    hlim.eventually_lt_const hε
+    (tendsto_order.1 hlim).2 ε hε
   obtain ⟨J, hJ⟩ := Filter.eventually_atTop.mp (hgeo.and hsmall)
   refine ⟨J, ?_⟩
   intro j hj
@@ -44,6 +44,7 @@ theorem kx01_maximal_digit_growth_candidate : MaximalDigitGrowth := by
       mul_le_mul_of_nonneg_right hdigit (by positivity)
     _ = (N : ℝ)^2 * ((N : ℝ)^(2*j) / (denom b j : ℝ)) := by
       rw [show 2*(j+1) = 2*j+2 by omega, pow_add]
+      simp only [div_eq_mul_inv, one_mul]
       ring
     _ ≤ (N : ℝ)^2 * (1 / 2 : ℝ)^j :=
       mul_le_mul_of_nonneg_left hgj (by positivity)
