@@ -45,9 +45,14 @@
     "prepared_source_readback": true,
     "work_check_readback": true,
     "lake_target_registered": true,
+    "sorry_token_found": false,
+    "admit_token_found": false,
+    "unsafe_token_found": false,
+    "explicit_axiom_declaration_found": false,
     "assistant_local_lean_executed": false,
     "github_hosted_lean_executed": false,
-    "static_inspection_is_native_verification": false
+    "static_inspection_is_native_verification": false,
+    "limitations": "Static text inspection cannot establish elaboration, transitive axiom freedom, no sorryAx, or native success."
   },
   "submission": {
     "scheduler_repository": "randogelist/test",
