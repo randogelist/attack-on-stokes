@@ -134,7 +134,6 @@ theorem SIGN_CHANGES_EQ_ENCLOSED_COUNT
     (hS : ZeroKernelSummable) (D : HardyLineInterface)
     (P : HardySignChangePacket H D.hardyZ)
     (hH : P.count ≤ H)
-    (hH : P.count ≤ M+1)
     (Q : RectangleQuadrature C.rectangle)
     (hgap : Q.approximateCount+Q.countRadius < (P.count : ℝ)+1) :
     C.enclosedZeroCount = P.count := by
@@ -148,6 +147,7 @@ theorem NUMERICAL_CONTOUR_AND_HARDY_SIGNS_GIVE_COMPLETE_WINDOW
     (hS : ZeroKernelSummable) (M : ℕ) (D : HardyLineInterface)
     (P : HardySignChangePacket (M+1) D.hardyZ)
     (C : FiniteArgumentPrincipleCertificate (M+1))
+    (hH : P.count ≤ M+1)
     (Q : RectangleQuadrature C.rectangle)
     (hgap : Q.approximateCount+Q.countRadius < (P.count : ℝ)+1) :
     CompleteZeroWindow M (P.rootValues D.continuous) := by
