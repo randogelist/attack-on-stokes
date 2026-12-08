@@ -127,40 +127,38 @@ theorem RECTANGLE_ARGUMENT_COUNT_ERROR :
     (Q.bottom.midpointApproximation+Q.right.midpointApproximation+
       Q.top.midpointApproximation+Q.left.midpointApproximation)/
       (2*Real.pi)-
-    (Q.bottom.reparameterizedIntegral+Q.right.reparameterizedIntegral+
-      Q.top.reparameterizedIntegral+Q.left.reparameterizedIntegral)/
+    (Q.bottom.reparameterized_integral+Q.right.reparameterized_integral+
+      Q.top.reparameterized_integral+Q.left.reparameterized_integral)/
       (2*Real.pi) =
-    ((Q.bottom.midpointApproximation-Q.bottom.reparameterizedIntegral)+
-      (Q.right.midpointApproximation-Q.right.reparameterizedIntegral)+
-      (Q.top.midpointApproximation-Q.top.reparameterizedIntegral)+
-      (Q.left.midpointApproximation-Q.left.reparameterizedIntegral))/
+    ((Q.bottom.midpointApproximation-Q.bottom.reparameterized_integral)+
+      (Q.right.midpointApproximation-Q.right.reparameterized_integral)+
+      (Q.top.midpointApproximation-Q.top.reparameterized_integral)+
+      (Q.left.midpointApproximation-Q.left.reparameterized_integral))/
       (2*Real.pi) by ring]
   rw [abs_div,abs_of_pos (by positivity : 0 < 2*Real.pi)]
-  let A := Q.bottom.midpointApproximation-Q.bottom.reparameterizedIntegral
-  let B := Q.right.midpointApproximation-Q.right.reparameterizedIntegral
-  let D := Q.top.midpointApproximation-Q.top.reparameterizedIntegral
-  let E := Q.left.midpointApproximation-Q.left.reparameterizedIntegral
-  have hAB : |A+B| ≤ |A|+|B| := abs_add_le _ _
-  have hABC : |A+B+D| ≤ |A|+|B|+|D| := by
-    calc
-      _ ≤ |A+B|+|D| := abs_add_le _ _
-      _ ≤ _ := add_le_add_right hAB _
-  have hABDE : |A+B+D+E| ≤ |A|+|B|+|D|+|E| := by
-    calc
-      _ ≤ |A+B+D|+|E| := abs_add_le _ _
-      _ ≤ _ := add_le_add_right hABC _
-  have hs : |(Q.bottom.midpointApproximation-Q.bottom.reparameterizedIntegral)+
-      (Q.right.midpointApproximation-Q.right.reparameterizedIntegral)+
-      (Q.top.midpointApproximation-Q.top.reparameterizedIntegral)+
-      (Q.left.midpointApproximation-Q.left.reparameterizedIntegral)| ≤
+  have hs : |(Q.bottom.midpointApproximation-Q.bottom.reparameterized_integral)+
+      (Q.right.midpointApproximation-Q.right.reparameterized_integral)+
+      (Q.top.midpointApproximation-Q.top.reparameterized_integral)+
+      (Q.left.midpointApproximation-Q.left.reparameterized_integral)| ≤
       Q.bottom.certifiedRadius+Q.right.certifiedRadius+
       Q.top.certifiedRadius+Q.left.certifiedRadius := by
     calc
-      _ = |A+B+D+E| := by simp [A,B,D,E]; ring_nf
-      _ ≤ |A|+|B|+|D|+|E| := hABDE
-      _ ≤ _ := by
-        dsimp [A,B,D,E]
-        linarith [hb,hr,ht,hl]
+      _ ≤ |(Q.bottom.midpointApproximation-Q.bottom.reparameterized_integral)+
+          (Q.right.midpointApproximation-Q.right.reparameterized_integral)+
+          (Q.top.midpointApproximation-Q.top.reparameterized_integral)|+
+        |Q.left.midpointApproximation-Q.left.reparameterized_integral| :=
+        abs_add _ _
+      _ ≤ (|(Q.bottom.midpointApproximation-Q.bottom.reparameterized_integral)+
+          (Q.right.midpointApproximation-Q.right.reparameterized_integral)|+
+          |Q.top.midpointApproximation-Q.top.reparameterized_integral|)+
+        |Q.left.midpointApproximation-Q.left.reparameterized_integral| :=
+        add_le_add_right (abs_add _ _) _
+      _ ≤ ((|Q.bottom.midpointApproximation-Q.bottom.reparameterized_integral|+
+          |Q.right.midpointApproximation-Q.right.reparameterized_integral|)+
+          |Q.top.midpointApproximation-Q.top.reparameterized_integral|)+
+        |Q.left.midpointApproximation-Q.left.reparameterized_integral| :=
+        add_le_add_right (add_le_add_right (abs_add _ _) _) _
+      _ ≤ _ := by linarith [hb,hr,ht,hl]
   exact div_le_div_of_nonneg_right hs (by positivity)
 
 theorem TO_RECTANGULAR_COUNT_CERTIFICATE
