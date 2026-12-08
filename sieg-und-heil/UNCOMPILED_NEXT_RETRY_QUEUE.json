@@ -1,0 +1,64 @@
+{
+  "schema": "sieg-uncompiled-next-retry-queue-v1",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "source_repository": "randogelist/attack-on-stokes",
+  "source_branch": "main",
+  "source_commit": "414a490148cd50d106870e61f2ce1e171a05fb86",
+  "authorized_workers": [
+    "leaner-e-01",
+    "leaner-e-02"
+  ],
+  "submission_guard": "Do not publish while current_cycle_02 remains active or lacks terminal request-bound observations.",
+  "stage_1": [
+    {
+      "priority": 1,
+      "file": "MasterPackage/AHVRTwoPointPairBridgeV35_uncompiled.lean",
+      "package": "sieg-und-heil",
+      "target": "+MasterPackage.AHVRTwoPointPairBridgeV35_uncompiled:leanArts",
+      "worker": "leaner-e-01",
+      "reason": "Historical target was not reached; both known blockers now have repairs, but ChebyshevShell remains unverified."
+    },
+    {
+      "priority": 2,
+      "file": "MasterPackage/LiteralPairGramV35_uncompiled.lean",
+      "package": "sieg-und-heil",
+      "target": "+MasterPackage.LiteralPairGramV35_uncompiled:leanArts",
+      "worker": "leaner-e-02",
+      "reason": "Historical target was not reached because AffinePrimePowerNativeBoundV32 failed; that dependency has since been repaired and a downstream V34 target passed."
+    }
+  ],
+  "stage_2": [
+    {
+      "priority": 3,
+      "file": "MasterPackage/LiteralChallengerEdges_uncompiled.lean",
+      "package": "sieg-und-heil",
+      "target": "+MasterPackage.LiteralChallengerEdges_uncompiled:leanArts",
+      "worker": "leaner-e-01",
+      "reason": "Historical target was not reached; UniformApproximationEdges and AHVRPNTSharpCutoffMaster built in the same tree, while only the repaired affine dependency failed."
+    },
+    {
+      "priority": 4,
+      "file": "MasterPackage/AffineNativeProviderV34_uncompiled.lean",
+      "package": "sieg-und-heil",
+      "target": "+MasterPackage.AffineNativeProviderV34_uncompiled:leanArts",
+      "worker": "leaner-e-02",
+      "reason": "Historical target was not reached because the repaired affine dependency failed first."
+    }
+  ],
+  "static_inspection": {
+    "deterministic_target_local_patch_found": false,
+    "files_inspected": [
+      "MasterPackage/AHVRTwoPointPairBridgeV35_uncompiled.lean",
+      "MasterPackage/LiteralPairGramV35_uncompiled.lean",
+      "MasterPackage/LiteralChallengerEdges_uncompiled.lean",
+      "MasterPackage/AffineNativeProviderV34_uncompiled.lean"
+    ],
+    "policy": "Do not change unreached targets speculatively; submit exact builds after active-cycle release and repair only matching diagnostics."
+  },
+  "evidence_boundary": {
+    "prepared_request_is_submitted": false,
+    "prepared_code_is_verified": false,
+    "native_work_pass_is_final_certification": false,
+    "unknown_evidence_is_pass": false
+  }
+}
