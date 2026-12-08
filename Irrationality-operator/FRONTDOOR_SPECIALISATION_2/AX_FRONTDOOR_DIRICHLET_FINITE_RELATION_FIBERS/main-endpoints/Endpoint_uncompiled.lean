@@ -1,23 +1,26 @@
-import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.Receiver_uncompiled
-import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.supplication_05.OptionScalarTransfer_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.NativeMain_uncompiled
 
 /-!
-# AX06: FRONTDOOR finite relation fibers
+# AX06: canonical FRONTDOOR finite relation fibers
 
-The original receiver and its three dependency inputs are preserved.
-The local proof candidate now derives the receiver through the five
-supplications. This is initial source construction, not a native work pass.
+The stable public endpoint selects the isolated zero-local-sub-axiom
+provider route. The original receiver and theorem signature are unchanged.
+The initial five-supplication construction remains available in
+LegacyNativeCandidate_uncompiled under ax06_native_initial_candidate.
+
+A native work pass exists for the exact donor receiver revision recorded
+in WORKER02_SUPPORT_EVIDENCE.json. This public forwarding declaration
+is a separate source integration and needs its own native work check.
 -/
 
 noncomputable section
-open scoped BigOperators
+
 namespace NumberTheory.FrontdoorSpecialisation2
 
-/-- Initial theorem-backed implementation of AX06. No AX06 premise is used. -/
+/-- Stable AX06 bridge. The original AX03 output, AX04, AX05 antecedents
+remain inside the frozen proposition; no local sub-axiom is an argument. -/
 theorem ax06_native (K : Type*) [Field K] [Algebra K ℂ] :
-    AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS K := by
-  intro h03 h04 h05 b σ hb hs ht
-  exact ax06_option_finite_fibers K
-    (ax06_affine_finite_fibers hb hs ht h03 h04 h05)
+    AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS K :=
+  ax06_native_from_isolated_providers K
 
 end NumberTheory.FrontdoorSpecialisation2

@@ -31,3 +31,27 @@ in its module closure. A successful scoped work check would cover both
 the strict local bridge and the original conditional adapter.
 The initial worker-06 subspine request remains unchanged.
 No local Lean/Lake/kernel run, new research axiom or evidence promotion.
+
+## Public facade integration
+
+The original public ax06_native name and type are retained. The stable
+facade SUB_PACKAGE_MAIN now selects the isolated donor route through
+NativeMain_uncompiled and NativeProvider_uncompiled. The earlier full
+analytic implementation remains in main-endpoints/LegacyNativeCandidate_uncompiled
+as ax06_native_initial_candidate; its helpers can be imported explicitly.
+
+The donor receiver work pass recorded in WORKER02_SUPPORT_EVIDENCE.json
+has source revision 42413919c5e8b4e9c0cd1836b7b74b93792ac507,
+worker leaner-e-02, request fdsp2-ax06-receiver-42413919-e02-r2,
+run 48153683214, job 147787343682, attempt 1, exit 0.
+The compiled receiver includes the exact three-sub-axiom adapter.
+The new forwarding declaration is not part of that historical receipt.
+
+Public integration target:
+  +FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.SUB_PACKAGE_MAIN:leanArts
+
+This is the recommended future consumer-facing check. Existing worker-06
+requests retain their exact prior targets and revisions; do not infer
+a public-facade pass from those pending requests. No new request is
+submitted by this source-only integration batch. The central FDSP2
+capstone and other AX packages are not modified.
