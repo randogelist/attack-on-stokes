@@ -1,0 +1,154 @@
+{
+  "schema": "factor-extrema-monster-well-founded-final-certification-candidate-v1",
+  "classification": "FINAL_CERTIFICATION_CANDIDATE_NOT_CERTIFIED",
+  "target": {
+    "declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
+    "direct_root": "FactorExtrema.Monster.MONSTER_THEOREM_DIRECT",
+    "named_certificate": "FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "6a13f36af3d0f5a18ec4ecf802cf45c807999c07",
+    "package": "attack-on-primes",
+    "root_work_check": "+FactorExtremaMonsterConcreteWorkCheck:leanArts",
+    "isolated_work_check": "+FactorExtremaMonsterWellFoundedWorkCheck:leanArts"
+  },
+  "native_requests": {
+    "public_root": {
+      "request_id": "monster-well-founded-6a13f36a-e01-r1",
+      "request_path": "requests/monster-well-founded-6a13f36a-e01-r1.json",
+      "request_publication_commit": "a1a415d50538daa3a353fb72eb567d6d3774f4d8",
+      "assigned_worker": "leaner-e-01",
+      "expected_runner_name": "Leaner"
+    },
+    "isolated_strict_descent": {
+      "request_id": "monster-well-founded-isolated-6a13f36a-e01-r1",
+      "request_path": "requests/monster-well-founded-isolated-6a13f36a-e01-r1.json",
+      "request_publication_commit": "30406c6d7d31f24e88396a3d925b8da20e1abb7f",
+      "assigned_worker": "leaner-e-01",
+      "expected_runner_name": "Leaner"
+    }
+  },
+  "theorem_contract": {
+    "ordinary_parameters": [
+      "n : Nat",
+      "hn : 1 < n"
+    ],
+    "proved_components": [
+      "StructuralFactorPackage n",
+      "LeastPrimePeelStatement n",
+      "GreatestPrimePeelStatement n",
+      "MultiplicativeBVDescentStatement n",
+      "ArithmeticGeometrySpectralStatement n",
+      "ExplicitCollapseStatement n"
+    ],
+    "strict_descent": {
+      "initial_residual": "n",
+      "terminal_residual": "1",
+      "every_residual_divides_n": true,
+      "step_factor_prime": true,
+      "step_next_positive": true,
+      "step_equation": "factor * next = current",
+      "step_strict_decrease": "next < current",
+      "step_rank_decrease": "Omega(next) = Omega(current) - 1",
+      "least_step_count": "Omega n",
+      "greatest_step_count": "Omega n"
+    },
+    "uses_generic_receiver": false,
+    "uses_gate_typeclass_arguments": false,
+    "uses_arbitrary_specification": false,
+    "uses_free_assembly_map": false,
+    "uses_dummy_gate": false,
+    "uses_theorem_equivalent_premise": false
+  },
+  "foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "native_package": "NativeMathlib433",
+    "dependency_audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_WELL_FOUNDED_DEPENDENCY_AUDIT.md"
+  },
+  "required_declaration_readout": [
+    "FactorExtrema.Monster.primeList_prod_pos",
+    "FactorExtrema.Monster.peelSteps_currents_append_one",
+    "FactorExtrema.Monster.peelStep_next_pos_of_prime_factors",
+    "FactorExtrema.Monster.peelStep_next_lt_current_of_prime_factors",
+    "FactorExtrema.Monster.peelStep_rank_drop_of_prime_factors",
+    "FactorExtrema.Monster.WellFoundedPeelPath",
+    "FactorExtrema.Monster.wellFoundedPeelPath",
+    "FactorExtrema.Monster.leastWellFoundedPeelPath",
+    "FactorExtrema.Monster.greatestWellFoundedPeelPath",
+    "FactorExtrema.Monster.WellFoundedMultiplicativeBVDescentWitness",
+    "FactorExtrema.Monster.wellFoundedMultiplicativeBVDescentWitness",
+    "FactorExtrema.Monster.LEAST_PRIME_PEEL_GATE_PROOF",
+    "FactorExtrema.Monster.GREATEST_PRIME_PEEL_GATE_PROOF",
+    "FactorExtrema.Monster.MULTIPLICATIVE_BV_DESCENT_GATE_PROOF",
+    "FactorExtrema.Monster.ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF",
+    "FactorExtrema.Monster.EXPLICIT_COLLAPSE_GATE_PROOF",
+    "FactorExtrema.Monster.MONSTER_THEOREM_DIRECT",
+    "FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE",
+    "FactorExtrema.Monster.MONSTER_THEOREM"
+  ],
+  "axiom_policy": {
+    "exact_observed_readout": null,
+    "review_required": true,
+    "provisional_foundational_examples_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx_allowed": false,
+    "project_research_axiom_allowed": false,
+    "unreviewed_axiom_allowed": false,
+    "accepted": false
+  },
+  "native_observation": {
+    "state": "UNKNOWN",
+    "finished": "UNKNOWN",
+    "exit_code": null,
+    "terminal_phase": null,
+    "run_id": null,
+    "run_attempt": null,
+    "job_id": null,
+    "observed_runner": null,
+    "exact_binding_matched": false,
+    "declaration_readout": null,
+    "axiom_readout": null,
+    "diagnostics_receipt": null
+  },
+  "certification_decision_rule": {
+    "all_required": [
+      "exact public-root request/source/package/target/worker binding matched",
+      "native public-root state FINISHED",
+      "native public-root exit code 0",
+      "all required declarations present",
+      "complete axiom readout present and accepted",
+      "no sorryAx",
+      "no project research axiom",
+      "no theorem-equivalent premise",
+      "strict-descent semantic audit accepted",
+      "dependency audit accepted",
+      "exact passing revision frozen",
+      "separate final-certification authority record present"
+    ],
+    "isolated_request_role": "diagnostic localization only",
+    "missing_or_stale_observation_result": "UNKNOWN",
+    "native_exit_zero_alone_result": "WORK_PASS_NOT_FINAL_CERTIFICATION"
+  },
+  "decision": {
+    "native_work_pass": false,
+    "semantic_audit_accepted": false,
+    "dependency_audit_accepted": false,
+    "exact_passing_revision_frozen": false,
+    "final_certification_authority": null,
+    "final_certification_receipt": null,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promoted": false
+  },
+  "execution_boundary": {
+    "assistant_local_lean_executed": false,
+    "github_hosted_lean_executed": false,
+    "netcup_lean_executed": false,
+    "provider_pin_changed": false,
+    "status_read_starts_or_restarts_build": false
+  }
+}
