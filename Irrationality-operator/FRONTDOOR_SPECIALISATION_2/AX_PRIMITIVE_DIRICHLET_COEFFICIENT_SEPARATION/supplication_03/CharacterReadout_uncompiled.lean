@@ -1,0 +1,30 @@
+import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.«main-endpoints».Endpoint_uncompiled
+
+/-! AX02 initial source construction. Native elaboration pending. -/
+
+noncomputable section
+
+namespace NumberTheory.FrontdoorSpecialisation2
+
+/-- Equal weights permit cancellation at strictly positive naturals. -/
+theorem ax02_character_readout {i j : DirichletLIndex}
+    (h : dirichletCoefficient i = dirichletCoefficient j)
+    (hw : i.weight = j.weight) (n : ℕ) (hn : 0 < n) :
+    i.primitive.character (n : ZMod i.primitive.modulus) =
+      j.primitive.character (n : ZMod j.primitive.modulus) := by
+  let d : ℂ := (n : ℂ) ^ (2 * j.weight + 1)
+  have hd : d ≠ 0 :=
+    pow_ne_zero _ (Nat.cast_ne_zero.mpr (Nat.ne_of_gt hn))
+  have hr : i.primitive.character (n : ZMod i.primitive.modulus) / d =
+      j.primitive.character (n : ZMod j.primitive.modulus) / d := by
+    simpa only [dirichletCoefficient, hw, d] using congrFun h n
+  calc
+    i.primitive.character (n : ZMod i.primitive.modulus) =
+        (i.primitive.character (n : ZMod i.primitive.modulus) / d) * d :=
+          (div_mul_cancel₀ _ hd).symm
+    _ = (j.primitive.character (n : ZMod j.primitive.modulus) / d) * d :=
+          congrArg (fun z : ℂ => z * d) hr
+    _ = j.primitive.character (n : ZMod j.primitive.modulus) :=
+          div_mul_cancel₀ _ hd
+
+end NumberTheory.FrontdoorSpecialisation2
