@@ -100,6 +100,12 @@ name = "FactorExtremaExponentBox"
 name = "FactorExtremaExponentBoxWorkCheck"
 
 [[lean_lib]]
+name = "FactorExtremaLattice"
+
+[[lean_lib]]
+name = "FactorExtremaLatticeWorkCheck"
+
+[[lean_lib]]
 name = "FactorExtremaRank"
 
 [[lean_lib]]
