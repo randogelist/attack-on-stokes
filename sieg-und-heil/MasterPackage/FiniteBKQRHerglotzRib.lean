@@ -34,16 +34,16 @@ structure FiniteBKQRHerglotzRepresentation
   minusCoeff : ℂ → ℕ → ℂ
   profile_eq :
     ∀ sector r z,
-      (∑ m in support z,
+      (∑ m ∈ support z,
           plusCoeff z m * (B.plusMoment sector r m : ℂ)) +
-        (∑ m in support z,
+        (∑ m ∈ support z,
           minusCoeff z m * (B.minusMoment sector r m : ℂ)) =
         H.profile sector r z
   target_eq :
     ∀ sector z,
-      (∑ m in support z,
+      (∑ m ∈ support z,
           plusCoeff z m * (B.plusTarget sector m : ℂ)) +
-        (∑ m in support z,
+        (∑ m ∈ support z,
           minusCoeff z m * (B.minusTarget sector m : ℂ)) =
         H.targetProfile sector z
 
@@ -59,11 +59,11 @@ theorem BKQR_AT_TO_HERGLOTZ_AT_OF_FINITE_REPRESENTATION
   have hplus :
       Tendsto
         (fun r : ℕ =>
-          ∑ m in R.support z,
+          ∑ m ∈ R.support z,
             R.plusCoeff z m * (B.plusMoment sector r m : ℂ))
         atTop
         (𝓝
-          (∑ m in R.support z,
+          (∑ m ∈ R.support z,
             R.plusCoeff z m * (B.plusTarget sector m : ℂ))) := by
     exact tendsto_finset_sum (R.support z) (fun m _hm => by
       have hm :
@@ -71,18 +71,18 @@ theorem BKQR_AT_TO_HERGLOTZ_AT_OF_FINITE_REPRESENTATION
             (fun r : ℕ => (B.plusMoment sector r m : ℂ))
             atTop
             (𝓝 (B.plusTarget sector m : ℂ)) := by
-        simpa only [Function.comp_apply] using
+        simpa only [Function.comp_def] using
           (Complex.continuous_ofReal.tendsto
             (B.plusTarget sector m)).comp (h m).1
       exact tendsto_const_nhds.mul hm)
   have hminus :
       Tendsto
         (fun r : ℕ =>
-          ∑ m in R.support z,
+          ∑ m ∈ R.support z,
             R.minusCoeff z m * (B.minusMoment sector r m : ℂ))
         atTop
         (𝓝
-          (∑ m in R.support z,
+          (∑ m ∈ R.support z,
             R.minusCoeff z m * (B.minusTarget sector m : ℂ))) := by
     exact tendsto_finset_sum (R.support z) (fun m _hm => by
       have hm :
@@ -90,7 +90,7 @@ theorem BKQR_AT_TO_HERGLOTZ_AT_OF_FINITE_REPRESENTATION
             (fun r : ℕ => (B.minusMoment sector r m : ℂ))
             atTop
             (𝓝 (B.minusTarget sector m : ℂ)) := by
-        simpa only [Function.comp_apply] using
+        simpa only [Function.comp_def] using
           (Complex.continuous_ofReal.tendsto
             (B.minusTarget sector m)).comp (h m).2
       exact tendsto_const_nhds.mul hm)
