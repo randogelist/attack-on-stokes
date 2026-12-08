@@ -1,0 +1,111 @@
+{
+  "root": "UNIVERSAL_PRIME_MONSTER_THEOREM",
+  "target": "Target_Theorem.lean",
+  "native_package": {
+    "folder": "NATIVE_PACKAGE",
+    "entrypoint": "SUB_PACKAGE_MAIN.lean",
+    "nodes": [
+      {
+        "id": "CORE",
+        "folder": "CORE",
+        "role": "Prime-field polynomial and circuit definitions",
+        "requires": []
+      },
+      {
+        "id": "AX01",
+        "folder": "AX_PRIME_FIELD_POWER_SUM",
+        "role": "Power-sum cancellation below q-1",
+        "requires": [
+          "CORE"
+        ]
+      },
+      {
+        "id": "AX02",
+        "folder": "AX_POLYNOMIAL_EVALUATION_SUM",
+        "role": "Polynomial evaluation-sum cancellation",
+        "requires": [
+          "AX01"
+        ]
+      },
+      {
+        "id": "AX03",
+        "folder": "AX_FIBRE_INDICATOR",
+        "role": "Indicator of a nonempty proper fibre; nonzero field sum and degree bound",
+        "requires": [
+          "CORE"
+        ]
+      },
+      {
+        "id": "AX04",
+        "folder": "AX_UNIVERSAL_COMPRESSION_BOUND",
+        "role": "(image cardinality - 1) * polynomial natDegree >= q - 1",
+        "requires": [
+          "AX02",
+          "AX03"
+        ]
+      },
+      {
+        "id": "AX05",
+        "folder": "AX_EXPRESSION_CIRCUIT_DEPTH",
+        "role": "Expression-circuit degree growth and compression-depth bound",
+        "requires": [
+          "CORE",
+          "AX04"
+        ]
+      },
+      {
+        "id": "AX06",
+        "folder": "AX_STRAIGHT_LINE_MULTIPLICATION_COUNT",
+        "role": "Shared-register degree growth and multiplication-count bound",
+        "requires": [
+          "CORE",
+          "AX04"
+        ]
+      },
+      {
+        "id": "AX07",
+        "folder": "AX_COMPRESSION_SHARPNESS",
+        "role": "Binary compression sharpness; divisor-case degree sharpness; no general gate-count equality claim",
+        "requires": [
+          "CORE",
+          "AX04",
+          "AX05"
+        ]
+      }
+    ],
+    "bridges": [],
+    "target_requires": [
+      "AX01",
+      "AX02",
+      "AX03",
+      "AX04",
+      "AX05",
+      "AX06",
+      "AX07"
+    ]
+  },
+  "endpoints": {
+    "folder": "endpoints",
+    "index": "B-Tier.txt",
+    "role": "project_theorem_reference_register",
+    "scope": "Prime-field sums, polynomial indicators, degree bounds, generic Monster arithmetic circuits and shared-register programs",
+    "lean_import": false
+  },
+  "planning": {
+    "status": "LAYOUT_PROPOSED_ONLY",
+    "template": "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/organisation.json",
+    "node_convention": {
+      "entrypoint": "SUB_PACKAGE_MAIN.lean",
+      "main_endpoints": "main-endpoints",
+      "supplications": "supplication_0X"
+    },
+    "target_premises": [
+      "q is prime",
+      "image cardinality is at least two"
+    ],
+    "source_implemented": false,
+    "compiler_assigned": false,
+    "work_pass": false,
+    "final_certification": false
+  }
+}
