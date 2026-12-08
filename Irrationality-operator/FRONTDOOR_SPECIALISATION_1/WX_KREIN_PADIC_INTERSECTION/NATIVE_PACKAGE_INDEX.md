@@ -393,3 +393,36 @@ The first actual endpoint implementation is now present:
 The following remain explicit, unproved inputs: source dimension, strict Beukers Gram positivity, eventual residue-row density, and height-controlled basis existence. The source row-density estimate has not yet been constructed from the pole/jet formula.
 
 No compilation or kernel audit was run. All new Lean files remain marked uncompiled.
+
+
+## 10. Stronger constructed-WX01 specialization
+
+The WX01 source package now exposes a rank bound stronger than its padded row count:
+
+\[
+\operatorname{rank}(\mathfrak r_{p,h})\le p.
+\]
+
+Its Kernel_uncompiled.lean module proves the general subspace estimate
+
+\[
+\dim(V\cap\ker\mathfrak r_{p,h})\ge\dim V-p.
+\]
+
+WX02 Derived_uncompiled.lean imports that theorem and specializes it to the literal Krein-constraint subspace. Thus, conditional only on the source dimension input \(\dim V_h\ge h\),
+
+\[
+\dim W_{p,7h}\ge h-p.
+\]
+
+For the constructed WX01 family, choosing \(\delta_p=1/2\) gives the stronger fixed-prime threshold
+
+\[
+h\ge2p
+\quad\Longrightarrow\quad
+\dim W_{p,7h}\ge\frac h2=\frac{K}{14}.
+\]
+
+The same \(\delta_p=1/2\) also satisfies the generic row-count field because the constructed matrix has exactly \(2p^2\) padded rows, so the weaker row-count threshold \(h\ge4p^2\) is available as well. The rank-based theorem is the preferred route for the concrete WX01 construction.
+
+All these declarations are prepared Lean source. Neither WX01 nor WX02 has a matching native work pass yet.
