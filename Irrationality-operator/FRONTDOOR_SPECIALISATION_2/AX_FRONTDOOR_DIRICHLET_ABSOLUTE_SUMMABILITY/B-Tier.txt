@@ -346,3 +346,48 @@ not remove it or claim a native pass. No Lean source change,
 local Lean/Lake/kernel audit, explicit hashing, worker assignment,
 CI dispatch/polling, provider-pin change, project-goal change,
 final certification, database admission or binary publication.
+
+6. CURRENT SOURCE CONSTRUCTION ADDENDUM (2026-12-08)
+--------------------------------------------------
+Sections 1-5 retain the original B-Tier derivation and historical
+preparation record. The previously proposed supplications now exist.
+
+  Contract_uncompiled.lean: frozen three-field AX04 interface.
+  SubAxioms_uncompiled.lean: AX04_CubicMajorant, AX04_InnerComparison,
+    AX04_DigitNorm.
+  Subspine_uncompiled.lean: ax04_of_subaxioms; independent of discharge
+    proof modules. The existing FRONTDOOR variable_series_summable
+    theorem supplies digit convergence without a fourth assumption.
+  supplication_01/Discharge_uncompiled.lean: ax04_cubicMajorant_provided.
+  supplication_02/InnerComparison_uncompiled.lean:
+    ax04_innerComparison_provided.
+  supplication_03/Discharge_uncompiled.lean: ax04_digitNorm_provided.
+  SubaxiomDischarge_uncompiled.lean: three discharge theorem aliases.
+  main-endpoints/Endpoint_uncompiled.lean: ax04_native, assembled by
+    ax04_of_subaxioms from the three discharge candidates; existing
+    supplication_04 readouts retained for compatibility.
+  SUB_PACKAGE_MAIN.lean: public facade.
+
+Static inspection at source 78fe23d32e04a311fffae7b1559cf3ba6f237191:
+14 AX04 modules inspected, no unresolved local import paths, no cycles
+in the inspected import graph, and no explicit sorry/admit/axiom
+declarations found by the line-based source scan. This is not a Lean
+elaboration, kernel audit, or full transitive dependency certification.
+
+Worker assignment: leaner-e-04.
+Earlier immutable compilation requests:
+  fdsp2-ax04-subspine-20261208-e04-r1
+    source a741e0e7a4712270ef754be02f97c56be2cf3c2e
+    module AX04.Subspine_uncompiled
+  fdsp2-ax04-native-20261208-e04-r1
+    source 3e73442f25828e4153f309642675b258423af852
+    module AX04.SUB_PACKAGE_MAIN
+Both publications acknowledged; neither has a request-bound compiler
+result available in this record. Their state beyond SUBMITTED is UNKNOWN.
+Later provider separation and cast corrections are not covered by either
+request. The latest candidate therefore remains UNCOMPILED.
+
+Next work gate: obtain exact native diagnostics; repair any observed
+failure, then submit a fresh request bound to the reviewed source.
+No promotion of closure evidence, provider pin change, additional compile
+request, or change to the parent FDSP2 theorem in this batch.
