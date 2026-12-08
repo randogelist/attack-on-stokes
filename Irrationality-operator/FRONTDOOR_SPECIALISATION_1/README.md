@@ -1,7 +1,7 @@
 # FRONTDOOR_SPECIALISATION_1
 
 **Repository:** randogelist/attack-on-stokes  
-**Package:** Irrationality-operator  
+**Package:** Irrationality-operator/FRONTDOOR_SPECIALISATION_1 (isolated opt-in package)  
 **Working branch:** main  
 **Target:** T3 — FRONTDOOR prime-local resolvent algebraic independence  
 **Classification:** B-Tier research target; unproved and not Lean-verified
@@ -99,6 +99,47 @@ The mandatory spine is WX01–WX08. WX09 is a separate, optional AX identificati
 
 **Spectral normalization checkpoint:** the present unscaled relative-pencil normalization has a collapse obstruction documented in [WX04](WX_PRIME_LOCAL_SPECTRAL_LIMIT/README.md). WX05 must be instantiated using a nondegenerate prime-sensitive construction. The original specialization target is unchanged.
 
+## Prepared conditional Lean assembly
+
+The following source files contain proof bodies and typed research interfaces, but have not been elaborated or compiled by Lean.
+
+- [Core_uncompiled.lean](Core_uncompiled.lean): actual FRONTDOOR digit code, rational Beukers pencil, resolvent family and exact polynomial tests.
+- [Main_uncompiled.lean](Main_uncompiled.lean): eight mandatory dependent WX inputs, scalar nullity, countable exceptional-set union, functional independence and critical Hausdorff transfer.
+- [MainAX_uncompiled.lean](MainAX_uncompiled.lean): optional ninth WX input, using the existing LanglandsAssembly endpoint types for explicit HVR/AHVR/AHVRPNT identification.
+
+Every endpoint directory contains an `Input_uncompiled.lean` file:
+
+- WX01: [WX_PADIC_RESIDUE_MAP/Input_uncompiled.lean](WX_PADIC_RESIDUE_MAP/Input_uncompiled.lean)
+- WX02: [WX_KREIN_PADIC_INTERSECTION/Input_uncompiled.lean](WX_KREIN_PADIC_INTERSECTION/Input_uncompiled.lean)
+- WX03: [WX_FIXED_PRIME_SCALING/Input_uncompiled.lean](WX_FIXED_PRIME_SCALING/Input_uncompiled.lean)
+- WX04: [WX_PRIME_LOCAL_SPECTRAL_LIMIT/Input_uncompiled.lean](WX_PRIME_LOCAL_SPECTRAL_LIMIT/Input_uncompiled.lean)
+- WX05: [WX_PRIME_COVARIANCE_MOMENT_RANK/Input_uncompiled.lean](WX_PRIME_COVARIANCE_MOMENT_RANK/Input_uncompiled.lean)
+- WX06: [WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE/Input_uncompiled.lean](WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE/Input_uncompiled.lean)
+- WX07: [WX_FUNCTION_SPECIALISATION/Input_uncompiled.lean](WX_FUNCTION_SPECIALISATION/Input_uncompiled.lean)
+- WX08: [WX_FRONTDOOR_HAUSDORFF_TRANSFER/Input_uncompiled.lean](WX_FRONTDOOR_HAUSDORFF_TRANSFER/Input_uncompiled.lean)
+- WX09: [WX_AX_PRIME_FAMILY_IDENTIFICATION/Input_uncompiled.lean](WX_AX_PRIME_FAMILY_IDENTIFICATION/Input_uncompiled.lean)
+
+The principal declaration is:
+
+~~~lean
+theorem FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE
+    (W : WXInputs) :
+    T3Target W.primes W.WX04.measure
+~~~
+
+`FRONTDOOR_T3_OF_WX` gives the existential form. `FRONTDOOR_T3_WITH_AX_IDENTIFICATION` gives the all-nine-input extension. Each research assumption is an explicit typed parameter: no global axiom declaration, proof of an inhabitant of the input packet, or unconditional T3 claim is introduced.
+
+The local package defines the targets `FrontdoorSpecialisation1` (core) and `FrontdoorSpecialisation1AX` (optional AX extension), using the existing native foundation and the pinned Lean 4.33.0 toolchain. The parent package, its default targets, and all historical certification evidence remain untouched. No work request has been submitted.
+
+The prepared Lean interface retains the same Beukers pencil but exposes a positive scale \(a_{p,K}\) as open construction data. For generalized eigenvalues \(\lambda_{p,K,i}=\beta_{p,K,i}^{-1}>0\), its compactified nodes are
+\[
+t_{p,K,i}=\frac{1}{1+a_{p,K}\lambda_{p,K,i}}
+=\frac{\beta_{p,K,i}}{\beta_{p,K,i}+a_{p,K}}.
+\]
+The case \(a_{p,K}=1\) is the original obstructed normalization. The existence of a scale and subsequence producing a prime-sensitive family satisfying WX05 is not established.
+
+WX01's residue matrix is a typed open input; its identification with the source-specific principal parts is still required. WX02 records an actual rational coefficient-height budget; no unproved polynomial integer-height bound is imposed. WX04's deformation regularity conditions and WX06's elementary alphabet/grid estimates remain explicit technical hypotheses for later discharge. WX09 does not identify a free determinant or statistic with the source construction automatically.
+
 ## Arithmetic and spectral source
 
 The starting point is the uploaded paper Zetahyperbolic (3) (1) (1).pdf, especially:
@@ -122,6 +163,6 @@ AX_SOLOBOLO_ODD_ZETA_EQUIVALENCE is a separate odd-zeta Gram input; it is not si
 - This specialization is B-Tier derivation only.
 - No algebraic-independence conclusion is currently claimed.
 - The original FRONTDOOR theorem is not modified.
-- No Lean module or Lake target has been added.
+- The isolated conditional source modules and Lake targets are prepared, not compiled.
 - No worker assignment, Lean compilation, kernel audit, final certification, database admission, or publication is claimed.
 - Every WX item remains open until separately proved and evidenced.
