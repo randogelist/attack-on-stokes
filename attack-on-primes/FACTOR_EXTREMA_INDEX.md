@@ -70,7 +70,36 @@ square_root_is_unique_fixed
 COMPLEMENT_ORBIT_STRUCTURE
 ```
 
-### 4. Rank reversal
+### 4. Divisor exponent box
+
+Files:
+
+- [`FactorExtremaExponentBox.lean`](FactorExtremaExponentBox.lean)
+- [`FactorExtremaExponentBoxWorkCheck.lean`](FactorExtremaExponentBoxWorkCheck.lean)
+
+The divisor set is identified with the finite Finsupp interval
+
+```text
+{f : ℕ →₀ ℕ // f ≤ n.factorization}.
+```
+
+This is the exact finite product-of-coordinate-chains model; coordinates
+outside `n.primeFactors` are forced to zero.
+
+Principal endpoints:
+
+```text
+divisorEquivExponentBox
+coordinate_le
+support_subset_primeFactors
+divisor_dvd_iff_coordinate_le
+complement_coordinate
+DIVISOR_CARD_EQ_EXPONENT_BOX_PRODUCT
+ONE_COORDINATE_BOX_IFF_PRIME_POWER
+DIVISOR_EXPONENT_BOX_STRUCTURE
+```
+
+### 5. Rank reversal
 
 Files:
 
@@ -88,7 +117,34 @@ RANK_SLICE_CARD_PALINDROMY
 DIVISOR_RANK_PALINDROMY
 ```
 
-### 5. Divisor Mellin reflection
+### 6. Canonical stripping paths
+
+Files:
+
+- [`FactorExtremaStripping.lean`](FactorExtremaStripping.lean)
+- [`FactorExtremaStrippingWorkCheck.lean`](FactorExtremaStrippingWorkCheck.lean)
+
+The least-prime stripping direction is represented by
+`Nat.primeFactorsList`; reversing that list gives the greatest-prime stripping
+order. Both lists have length `Ω(n)`, multiply to `n`, consist only of primes,
+and recover the same multiset in opposite monotone orders.
+
+Principal endpoints:
+
+```text
+ascendingFactors
+descendingFactors
+ascendingFactors_cons
+ascendingFactors_prod
+descendingFactors_prod
+leastPrime_strip_factorization
+greatestPrime_strip_factorization
+leastPrimeStripStep
+greatestPrimeStripStep
+CANONICAL_STRIPPING_PACKAGE
+```
+
+### 7. Divisor Mellin reflection
 
 Files:
 
@@ -105,7 +161,7 @@ MAX_PROPER_MIN_FACTOR_KERNEL_GAUGE
 MELLIN_EXTREMA_DUALITY
 ```
 
-### 6. Gibbs reflection
+### 8. Gibbs reflection
 
 Files:
 
@@ -123,7 +179,7 @@ LOG_DIVISOR_EXPECTATION_ZERO
 GIBBS_COMPLEMENT_DUALITY
 ```
 
-### 7. Prime-support semilattice
+### 9. Prime-support semilattice
 
 Files:
 
@@ -141,7 +197,7 @@ primeSupportWidth_eq_zero_iff_primePower
 TROPICAL_PRIME_SUPPORT_LAWS
 ```
 
-### 8. Coatom product laws
+### 10. Coatom product laws
 
 Files:
 
@@ -156,12 +212,17 @@ LEAST_PRIME_COATOM_MUL_EQ_SCALED_MIN
 TROPICAL_COATOM_LAWS
 ```
 
-### 9. Consolidated capstone
+### 11. Consolidated capstone
 
 Files:
 
 - [`FactorExtremaStructural.lean`](FactorExtremaStructural.lean)
 - [`FactorExtremaStructuralWorkCheck.lean`](FactorExtremaStructuralWorkCheck.lean)
+
+The pointwise capstone now includes divisor self-duality, square orbit
+structure, exponent-box geometry, rank palindromy, both canonical stripping
+orders, Mellin/Gibbs reflection, four-corner geometry, and the prime-power
+collapse criterion.
 
 Capstones:
 
@@ -197,12 +258,13 @@ The following deeper statements remain B-Tier targets unless separately
 promoted into source and compiled:
 
 ```text
-full product-of-exponent-chains lattice equivalence
+an explicitly bundled order-isomorphism object for the divisor lattice
 odd divisor count iff square
 product of all divisors
 explicit uniform log-divisor variance
 all Gibbs moment and entropy parity identities
 rank-two equality characterization
+fully recursive divisor-valued stripping-chain objects
 successive tropical recovery of the ordered divisor spectrum
 prime-support Mellin reflection rigidity
 ```
