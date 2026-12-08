@@ -15,7 +15,7 @@ module:
 audit:
   MasterPackage.CurrentTopDownAuditV34Stage3A_uncompiled
 
-source commits:
+file-creation commits:
   module: 2bf957f5bb7f59ced3065a89d097ebd2db8345ce
   audit:  3acfbd65d4d41b45c4d419c647ca1b0dd028e049
 ```
@@ -52,7 +52,7 @@ module:
 audit:
   MasterPackage.CurrentTopDownAuditV34Stage3B_uncompiled
 
-source commits:
+file-creation commits:
   module: ef4691876d98a4b1e3aec26a455afa1e9a263012
   audit:  08f2cef5898d0c09e8e8734d3afc08f3bb0a3d36
 ```
@@ -81,7 +81,7 @@ module:
 audit:
   MasterPackage.CurrentTopDownAuditV34Stage3C_uncompiled
 
-source commits:
+file-creation commits:
   module: 35d99b19b9451ba104e0fa204d205d23d37ecc8a
   audit:  7802bbef5e58d4c45c30024194d54e81b6de0a57
 ```
@@ -113,12 +113,22 @@ Prepared target:
 module:
   MasterPackage.AffineNativeProviderStage3V34_uncompiled
 
-source commit:
+facade-introduction commit:
   5a7eb636b1ca5830b2d97155841f54b854949905
 ```
 
 The facade preserves every historical public declaration name and imports the
 three smaller ribs.
+
+A later Stage 2C2 namespace correction is required by the complete transitive
+Stage 3 path. The exact source boundary containing all Stage 3 files and that
+correction is:
+
+```text
+a6e419ee75d72e257a70391c1ab39c73492e8abe
+```
+
+No Stage 3 target has been submitted from this boundary.
 
 ## Intended native order
 
