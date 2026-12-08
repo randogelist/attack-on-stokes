@@ -103,8 +103,7 @@ theorem clearCoefficients_eq (p : RatPolynomial) :
 theorem normalizedMomentCore_eq {h : Nat} (W : RatPolynomial) (poles : Fin h → Nat) :
     toPolynomial (normalizedMomentCore W poles) =
       Zeta7Spine.SeriesIsolation.Moment.normalizedMoment (toPolynomial W) poles := by
-  rw [normalizedMomentCore, positiveNormalizeCore_eq, native_pole_moment_determinant_eq]
-  rfl
+  rw [normalizedMomentCore, positiveNormalizeCore_eq, native_pole_moment_determinant_eq] <;> rfl
 
 theorem fullPencilDenominatorCore_eq {h : Nat} (W : RatPolynomial)
     (poles : Fin h → Nat) :
@@ -116,8 +115,7 @@ theorem fullPencilDenominatorCore_eq {h : Nat} (W : RatPolynomial)
 theorem clearedMomentCore_eq {h : Nat} (W : RatPolynomial) (poles : Fin h → Nat) :
     toIntegerPolynomial (clearedMomentCore W poles) =
       Zeta7Spine.SeriesIsolation.Moment.clearedMoment (toPolynomial W) poles := by
-  rw [clearedMomentCore, clearCoefficients_eq, normalizedMomentCore_eq]
-  rfl
+  rw [clearedMomentCore, clearCoefficients_eq, normalizedMomentCore_eq] <;> rfl
 
 /-- Exact, simultaneous readouts of the three finite objects consumed by
 the original strong conditional closure. No positivity or RE assumption. -/
