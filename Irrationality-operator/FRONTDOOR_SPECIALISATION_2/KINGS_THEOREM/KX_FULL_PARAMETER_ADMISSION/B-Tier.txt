@@ -18,3 +18,12 @@ Endpoint: main-endpoints/Endpoint_uncompiled.lean
 Declaration: kx01_of_growth
 Residual inputs: MaximalDigitGrowth
 See ../CONDITIONAL_SPINE.md. No closure signal or verification implied.
+
+ALIGNED PUBLIC ENDPOINT — SOURCE CANDIDATE
+Contract: KX01Endpoint (admission, summability)
+Provider: main-endpoints/NativeProvider.lean
+Declaration: kx01_native : KX01Endpoint
+Target: Target_Theorem.lean / KX01_native
+Additional mathematical provider arguments: none.
+Quantitative digit growth remains a separate detailed candidate.
+Native work pass: pending.

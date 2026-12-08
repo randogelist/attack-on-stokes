@@ -1,0 +1,34 @@
+{
+  "id": "KX01",
+  "role": "aligned public endpoint provider",
+  "status": "PREPARED_UNCOMPILED",
+  "target": "Target_Theorem.lean",
+  "target_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_FULL_PARAMETER_ADMISSION.Target_Theorem",
+  "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KX01_native",
+  "proposition": "NumberTheory.FrontdoorSpecialisation2.Kings.KX01Endpoint",
+  "conditions": [],
+  "canonical_native_provider": "main-endpoints/NativeProvider.lean",
+  "conditional_provider": "main-endpoints/ConditionalProvider.lean",
+  "donors": [
+    "kx01_admission_from_frontdoor",
+    "kx01_summability_from_ax04",
+    "ax04_worker03_outer_norm_summable"
+  ],
+  "supporting_readout_theorems": [
+    "kx01_fullCode_value",
+    "kx01_fullCode_dirichletLSeries",
+    "kx01_absoluteSummability"
+  ],
+  "quantitative_extension": {
+    "declaration": "kx01_native_candidate",
+    "provider": "main-endpoints/NativeProvider_uncompiled.lean",
+    "contract": "KX01",
+    "status": "EXISTING_SEPARATE_CANDIDATE_NOT_CHECKED",
+    "requires": [
+      "FullDigitBounds",
+      "MaximalDigitGrowth"
+    ],
+    "not_required_for_public_endpoint": true
+  },
+  "preserve_existing_targets": true
+}
