@@ -263,67 +263,70 @@ There are countably many finite lists of character-weight pairs, coefficient tup
 
 ## 5. Explicit proof obligations
 
-**Current route:** [THEOREM_PACKAGE.md](THEOREM_PACKAGE.md) replaces the earlier
-prime-distribution route in this README with multiplicative-character
-independence. [MAIN_ASSEMBLY.md](MAIN_ASSEMBLY.md) records the seven separate
-AX interfaces and the conditional top-level Lean theorem. The frozen target
-is unchanged; the older route below is retained for provenance.
+**Current theorem package:** [THEOREM_PACKAGE.md](THEOREM_PACKAGE.md) records
+the multiplicative-character route, replacing the earlier prime-distribution
+argument. [MAIN_ASSEMBLY.md](MAIN_ASSEMBLY.md) records the six mathematical
+AX inputs and the conditional top-level Lean theorem.
 
-The Lean endpoint reduces the universal theorem to two inputs:
+The top-level assembly has two principal mathematical obligations:
 
-1. **WX_FRONTDOOR_DIRICHLET_L_SERIES_SUMMABILITY** — prove absolute convergence of the outer FRONTDOOR deformation series for every admissible code, primitive character, and odd weight.
-2. **WX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS** — for every nonzero finitely supported coefficient vector over the chosen countable field, prove that the zero fiber of its linear combination with the constant 1 and the deformed L-series is finite.
+1. **WX_FRONTDOOR_DIRICHLET_L_SERIES_SUMMABILITY** — prove absolute convergence of the outer FRONTDOOR deformation series for every admissible code, primitive character, and odd weight. This discharges AX04.
+2. **WX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS** — prove that every nonzero finitely supported relation over the countable coefficient field, including the constant coordinate 1, has a finite zero fiber. This discharges AX06 after AX03 and AX05 are supplied.
 
-The second input is to be derived from the following mathematical sublemmas:
+The second obligation is supported by the following sublemmas:
 
-- **WX_DIRICHLET_PRIME_SUPPORT_NONDEGENERACY** — common-modulus lifting, distinctness of induced primitive characters, Dirichlet primes in arithmetic progressions, and character orthogonality.
-- **WX_DIRICHLET_SHIFT_FIRST_COEFFICIENT** — absolute Dirichlet-series expansion and first nonzero coefficient asymptotic.
-- **WX_FRONTDOOR_DIRICHLET_TAIL_BOUND** — exact maximal-digit tail estimate with the FRONTDOOR one-index/Lean zero-index translation.
-- **WX_FRONTDOOR_DIRICHLET_FINITE_FIBER** — uniform late-digit separation for each fixed coefficient vector, hence finite fibers.
+- **WX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE** — minimal-support proof for distinct unital multiplicative functions.
+- **WX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION** — show that distinct primitive-character/odd-weight indices give distinct coefficient functions.
+- **WX_DIRICHLET_SHIFT_FIRST_COEFFICIENT** — absolute Dirichlet-series expansion and quantitative first-nonzero-coefficient asymptotic.
+- **WX_FRONTDOOR_DIRICHLET_TAIL_BOUND** — exact maximal-digit tail estimate with the FRONTDOOR one-index/zero-index translation.
+- **WX_FRONTDOOR_DIRICHLET_FINITE_FIBER** — uniform late-digit separation, finite affine fibers, and handling of the constant coordinate.
 
-The countable-exclusion argument and final endpoint assembly are already stated and proved conditionally in Endpoint_uncompiled.lean. They are prepared source, not native-verified results.
+The countable-exclusion argument is already a generic proved theorem in
+prepared source: `AX_COUNTABLE_RELATION_EXCLUSION_of_endpoint`. It is derived
+from finite relation fibers and countability; it is not an additional AX
+hypothesis.
 
 ## 6. Lean endpoint
 
-The prepared Lean module is:
+The prepared Lean modules are:
 
-```text
-FRONTDOOR_SPECIALISATION_2/Endpoint_uncompiled.lean
-```
+- `Endpoint_uncompiled.lean` — definitions and frozen target.
+- `Main_uncompiled.lean` — six-input top-level conditional closure.
+- `AX_*/Interface_uncompiled.lean` — six explicit mathematical AX interfaces.
 
-Its public target is:
+The public target is:
 
-```lean
+~~~lean
 FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE_TARGET K
-```
+~~~
 
-The exported conditional assembly theorem is:
+The top-level conditional theorem is:
 
-```lean
-FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE
-  (K : Type*) [Field K] [Algebra K ℂ] [Countable K]
-  (hsummable : ...)
-  (hfinite : ...)
-```
+~~~lean
+theorem FRONTDOOR_SPECIALISATION_2_MAIN
+    (K : Type*) [Field K] [Algebra K ℂ] [Countable K]
+    (AX01 : AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE)
+    (AX02 : AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION)
+    (AX03 : AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT)
+    (AX04 : AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY)
+    (AX05 : AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE)
+    (AX06 : AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS K) :
+    FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE_TARGET K
+~~~
+
+AX07 is not a theorem hypothesis. The countable-exclusion module supplies
+its proof from the finite-fiber output of AX06. The AX06 interface states the
+exact endpoint finite-fiber proposition directly; it no longer contains a
+field that simply assumes the same conclusion.
 
 The target is parametrized by any countable coefficient field embedded in
 `ℂ`; the intended specialization is the countable algebraic closure of the
 field generated by the original primitive Dirichlet L-values. The family
-indexed by `Option DirichletLIndex` includes the constant vector `1`.
+indexed by `Option DirichletLIndex` includes the constant vector 1.
 
-The generic countability lemma is proved in the prepared source. The two
-remaining theorem inputs are explicit:
-
-1. `WX_FRONTDOOR_DIRICHLET_L_SERIES_SUMMABILITY`.
-2. `WX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS`.
-
-The second is the principal mathematical obligation. It must be derived from
-prime-support nondegeneracy, the first-nonzero Dirichlet coefficient
-asymptotic, and the exact FRONTDOOR late-digit tail bound.
-
-The module is named `Endpoint_uncompiled.lean` and is registered as the
-`FrontdoorSpecialisation2` Lake library. It has not been compiled or checked
-by Lean. No worker assignment or CI request has been made.
+The Lake library is `FrontdoorSpecialisation2`. The endpoint, AX interfaces,
+and top-level theorem remain named `_uncompiled`; native compilation and
+kernel verification are outstanding.
 
 ## 7. Scope and evidence boundary
 
