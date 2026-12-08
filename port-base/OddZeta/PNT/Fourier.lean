@@ -28,7 +28,7 @@ section lemmas
 
 @[simp]
 theorem nnnorm_eq_of_mem_circle (z : Circle) : ‖z.val‖₊ = 1 :=
-  NNReal.coe_eq_one.mp (by simp)
+  NNReal.coe_eq_one.mp (by simpa only [NNReal.coe_one] using Circle.norm_coe z)
 
 @[simp]
 theorem nnnorm_circle_smul (z : Circle) (s : ℂ) : ‖z • s‖₊ = ‖s‖₊ := by
