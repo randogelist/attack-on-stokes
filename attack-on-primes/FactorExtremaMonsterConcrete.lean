@@ -24,6 +24,10 @@ computational-compression premise is introduced.  The name “bounded descent”
 is used in the discrete sense recorded above: the ordered stripping paths are
 finite and have exactly `Ω n` steps.
 
+The public declaration `FactorExtrema.Monster.MONSTER_THEOREM` is the
+unconditional concrete package.  The generic typeclass receiver remains
+available as `MONSTER_THEOREM_FROM_GATES`.
+
 Prepared source is not a native work pass or final certification.
 -/
 
@@ -174,11 +178,11 @@ def ConcreteMonsterPackage (n : ℕ) : Prop :=
 /-- The generic receiver specialized to the exact concrete contract. -/
 theorem MONSTER_THEOREM_CONCRETE_RECEIVER {n : ℕ} (hn : 1 < n) :
     MonsterConclusion (concreteSpecification n) :=
-  MONSTER_THEOREM hn (concreteSpecification n)
+  MONSTER_THEOREM_FROM_GATES hn (concreteSpecification n)
 
 /-- Unconditional concrete formal closure of all five factor-extrema Monster
 gates for every nontrivial integer. -/
-theorem MONSTER_THEOREM_CONCRETE {n : ℕ} (hn : 1 < n) :
+theorem MONSTER_THEOREM {n : ℕ} (hn : 1 < n) :
     ConcreteMonsterPackage n := by
   have h := MONSTER_THEOREM_CONCRETE_RECEIVER hn
   exact ⟨h.structural,
@@ -187,6 +191,12 @@ theorem MONSTER_THEOREM_CONCRETE {n : ℕ} (hn : 1 < n) :
     h.spine.multiplicativeBVDescentProof,
     h.spine.arithmeticGeometrySpectralProof,
     h.spine.explicitCollapseProof⟩
+
+/-- Compatibility alias for the explicitly concrete name used during the
+transition from the generic receiver. -/
+theorem MONSTER_THEOREM_CONCRETE {n : ℕ} (hn : 1 < n) :
+    ConcreteMonsterPackage n :=
+  MONSTER_THEOREM hn
 
 end Monster
 end FactorExtrema
