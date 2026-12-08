@@ -53,7 +53,13 @@
     "source_commit": "711ed24f665c40a329ef08790bb125ff7f11dbca",
     "module": "MasterPackage.OnePointSectorGPRib",
     "change": "carry q != 0 through explicit sharp prime and zero statistic wrappers",
-    "status": "SUBMITTED_FOR_NATIVE_WORK_CHECK"
+    "status": "R2_FINISHED_EXIT_1_INSTANCE_OBLIGATION_REMOVED"
+  },
+  "one_point_eta_repair": {
+    "source_commit": "e7d826bd9fc4f39a9dee58f64fdd2038005093dc",
+    "module": "MasterPackage.OnePointSectorGPRib",
+    "change": "eta-expand T.primeStatistic before simplification so the wrapper unfolds at a fully applied argument",
+    "status": "QUEUED_FOR_NATIVE_WORK_CHECK"
   },
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
@@ -88,32 +94,33 @@
       "scope": "V9 conditional native work check"
     },
     "latest_finished_diagnostic": {
-      "generation": "master-v29-r1",
-      "source_commit": "75a203231d04c0243db816a0c4e6652af1ab4377",
-      "request_id": "sieg-master-v29-75a20323-e01-r1",
-      "run_id": 47961257494,
-      "job_id": 147124040032,
-      "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
-      "phase": "build",
-      "exit_code": 1,
-      "first_failure": "OnePointSectorGPRib missing NeZero instances for task and presentation moduli",
-      "effect": "two elaboration holes propagated sorryAx into downstream one-point declarations"
-    },
-    "active_submission": {
       "generation": "master-v29-r2",
       "source_commit": "711ed24f665c40a329ef08790bb125ff7f11dbca",
       "request_id": "sieg-master-v29-711ed24f-e01-r2",
       "scheduler_commit": "f55ea2c96ddc3cbde7fc3c418719df6c0b6901d1",
+      "run_id": 47963372557,
+      "job_id": 147131185113,
+      "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
+      "phase": "build",
+      "exit_code": 1,
+      "first_failure": "PrimitiveSharpTask.reconstruction retained the partial application T.primeStatistic after simplification",
+      "effect": "the reconstruction declaration and downstream one-point closures retained sorryAx"
+    },
+    "active_submission": {
+      "generation": "master-v29-r3",
+      "source_commit": "e7d826bd9fc4f39a9dee58f64fdd2038005093dc",
+      "request_id": "sieg-master-v29-e7d826bd-e01-r3",
+      "scheduler_commit": "359ad2a121dbba241c54e01e2787faa12dd40087",
+      "workflow_run_id": 47964121627,
       "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
       "worker": "leaner-e-01",
-      "state": "SUBMITTED",
-      "immediate_observation": "NO_WORKFLOW_RUN_VISIBLE"
+      "state": "QUEUED_AT_SINGLE_OBSERVATION"
     },
     "current_source_frontier": {
-      "source_commit": "711ed24f665c40a329ef08790bb125ff7f11dbca",
+      "source_commit": "e7d826bd9fc4f39a9dee58f64fdd2038005093dc",
       "target": "+MasterPackage.CurrentTopDownAuditV30:leanArts",
       "native_work_check": "NOT_SUBMITTED",
-      "note": "V30 affine-tail absorption retained; one-point statistic wrappers repaired; V29 retry takes priority"
+      "note": "V30 affine-tail absorption retained; V29 eta-expanded one-point retry takes priority"
     },
     "final_certification": "NONE",
     "database_admission": "NONE",
