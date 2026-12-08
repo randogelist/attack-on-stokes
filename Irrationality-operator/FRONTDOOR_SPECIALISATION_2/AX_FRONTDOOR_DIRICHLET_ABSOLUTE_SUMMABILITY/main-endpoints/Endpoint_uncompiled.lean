@@ -1,7 +1,8 @@
-import FRONTDOOR_SPECIALISATION_2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT.SUB_PACKAGE_MAIN
+import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY.supplication_04.OuterAbsoluteSummability_uncompiled
 
-/-! Prepared AX interface; all research inputs are explicit propositions.
-Native elaboration and proof verification have not been performed. -/
+/-! Initial AX04 construction. The original interface is preserved.
+The proof candidate uses the native FRONTDOOR digit-series endpoint
+and the actual shifted Dirichlet series. Native elaboration pending. -/
 
 noncomputable section
 
@@ -18,5 +19,16 @@ structure AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY : Prop where
       Summable (fun j : ℕ => ‖dirichletLTerm b σ c i j‖)
   summable : ∀ b σ, 2 ≤ b → 0 < σ → σ < 1 →
     DirichletLSeriesSummable b σ
+
+/-- Initial unconditional proof candidate for the existing AX04 interface.
+No other research AX is an argument. -/
+theorem ax04_native : AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY where
+  uniform_bound := ax04_uniform_bound
+  normSummable := by
+    intro b σ hb _ _ c i
+    exact ax04_outer_norm_summable b σ hb c i
+  summable := by
+    intro b σ hb _ _
+    exact ax04_outer_summable b σ hb
 
 end NumberTheory.FrontdoorSpecialisation2
