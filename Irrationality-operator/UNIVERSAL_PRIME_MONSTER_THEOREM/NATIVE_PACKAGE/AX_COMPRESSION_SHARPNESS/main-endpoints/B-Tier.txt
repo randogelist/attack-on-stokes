@@ -19,3 +19,13 @@ This supersedes only the proposed S1 proof route above, not its statement.
 AX07_NATIVE_WORKCHECK.json records exact existing evidence and the new check target.
 No new mathematical premise, no claim of optimal shared multiplication count,
 no import of the public MonsterPackage root, and no new native pass claimed.
+
+AX07 UPSTREAM INTERFACE INTEGRATION
+Static source review: c85d00d9d08c36db256d6c12cf8d17577f7fab1f
+Use AX04's independent NATIVE_SUB_PACKAGE_MAIN facade and ax04_native q.
+AX07 retains ax07_of_polynomial_bound for consumers supplying PolynomialBound.
+AX01/AX02/AX03 discharge assembly now resides in AX04; no duplication here.
+The existing AX05 transfer receives AX04's bound; both sharpness witness proof
+bodies and the binary conclusion are unchanged. Work check: seven applications,
+three transitive axiom readouts. New upstream facade and AX07 assembly are
+unverified at this revision; historical root evidence is not promoted.

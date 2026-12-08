@@ -1,7 +1,7 @@
 {
   "node": "AX07",
   "folder": "AX_COMPRESSION_SHARPNESS",
-  "classification": "INDEPENDENT_NATIVE_ENDPOINT_PREPARED_UNCOMPILED",
+  "classification": "INDEPENDENT_NATIVE_ENDPOINT_UPSTREAM_INTEGRATED_UNCOMPILED",
   "scope": "AX07 only",
   "root": "UniversalPrimeMonsterTheorem.ax07_native",
   "signature": "(q : ℕ) [Fact q.Prime] : AX07SharpnessPackage q",
@@ -39,5 +39,23 @@
   "submitted": false,
   "work_pass": false,
   "final_certification": false,
-  "notes": "Previously compiled providers and existing root are preserved; their evidence does not certify these newly introduced declarations. No inferred physical worker assignment; no dispatch."
+  "notes": "The old mathematical proof bodies and old root evidence are preserved; the new AX04 facade and AX07 endpoint require matching native compilation. No inferred physical worker assignment; no dispatch.",
+  "upstream_native_interface": {
+    "declaration": "UniversalPrimeMonsterTheorem.ax04_native",
+    "signature": "(q : ℕ) [Fact q.Prime] : PolynomialBound q",
+    "module": "UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_UNIVERSAL_COMPRESSION_BOUND.NATIVE_SUB_PACKAGE_MAIN",
+    "source_review_revision": "c85d00d9d08c36db256d6c12cf8d17577f7fab1f",
+    "independent_native_verification": "NOT_OBSERVED",
+    "replaces": "duplicated AX01/AX02/AX03/AX04 assembly in AX07"
+  },
+  "assembly_application_checks": 7,
+  "axiom_readouts": 3,
+  "static_review": {
+    "baseline": "c85d00d9d08c36db256d6c12cf8d17577f7fab1f",
+    "scope": "AX07 and upstream facade/import signatures; no Lean execution",
+    "prior_revision": "2a216a7d3421774919e03413363a73861efc2610",
+    "upstream_change": "AX01 public supplier and AX04 native facade now present; consume AX04 rather than duplicate its proof chain",
+    "old_root_and_closure_records": "UNCHANGED_BY_AX07",
+    "classification": "STATIC_SOURCE_REVIEW_NOT_NATIVE_EVIDENCE"
+  }
 }

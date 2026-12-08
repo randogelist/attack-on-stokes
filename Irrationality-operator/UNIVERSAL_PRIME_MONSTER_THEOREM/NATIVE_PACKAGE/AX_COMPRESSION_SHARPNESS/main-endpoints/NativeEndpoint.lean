@@ -1,8 +1,7 @@
 import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_COMPRESSION_SHARPNESS.«main-endpoints».Endpoint
 import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_COMPRESSION_SHARPNESS.supplication_01.PowerImage_native_uncompiled
 import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_COMPRESSION_SHARPNESS.supplication_03.BalancedPower_native_uncompiled
-import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_PRIME_FIELD_POWER_SUM.supplication_03.NativeProvider_uncompiled
-import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_FIBRE_INDICATOR.supplication_03.NativeProvider_uncompiled
+import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_UNIVERSAL_COMPRESSION_BOUND.NATIVE_SUB_PACKAGE_MAIN
 
 set_option autoImplicit false
 noncomputable section
@@ -48,17 +47,12 @@ theorem ax07_of_polynomial_bound
   exact ⟨hImage, hPower, hDegree, hDepth,
     UNIVERSAL_PRIME_BINARY_SHARP q hDegree hDepth⟩
 
-/-- Unconditional AX07 candidate. Discharges AX04 using the already existing
-AX01/AX02/AX03 providers. No import of Target_Theorem or MonsterPackage.
-The new declaration requires its own native work check. -/
-theorem ax07_native (q : ℕ) [Fact q.Prime] : AX07SharpnessPackage q := by
-  have h01 : PowerSumCancellation q := powerSumCancellation_native_candidate q
-  have h03 : FibreIndicatorWitness q := fibreIndicatorWitness_native_candidate q
-  have h02 : PolynomialCancellation q :=
-    polynomial_eval_sum_zero_of_natDegree_lt q h01
-  have h04 : PolynomialBound q :=
-    UNIVERSAL_PRIME_POLYNOMIAL_COMPRESSION q h02 h03
-  exact ax07_of_polynomial_bound q h04
+/-- Unconditional AX07 candidate. Consumes the public AX04 native facade,
+which supplies AX01–AX03 transitively. No duplicated AX04 assembly and
+no import of Target_Theorem or MonsterPackage. The combined import closure
+and new declaration require their own native work check. -/
+theorem ax07_native (q : ℕ) [Fact q.Prime] : AX07SharpnessPackage q :=
+  ax07_of_polynomial_bound q (ax04_native q)
 
 /-- Direct binary endpoint, without an external compression premise. -/
 theorem ax07_binary_native (q : ℕ) [Fact q.Prime] : AX07BinarySharp q :=

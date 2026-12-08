@@ -5,6 +5,11 @@ noncomputable section
 
 namespace UniversalPrimeMonsterTheorem
 
+-- Exercise AX07's upstream-facing interface independently of its provider.
+example (q : ℕ) [Fact q.Prime] (h04 : PolynomialBound q) :
+    AX07SharpnessPackage q :=
+  ax07_of_polynomial_bound q h04
+
 example (q : ℕ) [Fact q.Prime] : AX07SharpnessPackage q :=
   ax07_native q
 
