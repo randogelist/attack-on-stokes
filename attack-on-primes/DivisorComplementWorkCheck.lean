@@ -1,0 +1,20 @@
+import DivisorComplement
+
+/-! Static audit surface for divisor-complement self-duality. -/
+
+#check FactorExtrema.DivisorComplement.complement
+#check FactorExtrema.DivisorComplement.divisor_mul_complement
+#check FactorExtrema.DivisorComplement.complement_involutive
+#check FactorExtrema.DivisorComplement.complement_dvd_iff
+#check FactorExtrema.DivisorComplement.complement_one
+#check FactorExtrema.DivisorComplement.complement_self
+#check FactorExtrema.DivisorComplement.complement_leastAtom
+#check FactorExtrema.DivisorComplement.complement_greatestAtom
+#check FactorExtrema.DivisorComplement.DIVISOR_COMPLEMENT_SELF_DUALITY
+
+#print axioms FactorExtrema.DivisorComplement.divisor_mul_complement
+#print axioms FactorExtrema.DivisorComplement.complement_involutive
+#print axioms FactorExtrema.DivisorComplement.complement_dvd_iff
+#print axioms FactorExtrema.DivisorComplement.complement_leastAtom
+#print axioms FactorExtrema.DivisorComplement.complement_greatestAtom
+#print axioms FactorExtrema.DivisorComplement.DIVISOR_COMPLEMENT_SELF_DUALITY
