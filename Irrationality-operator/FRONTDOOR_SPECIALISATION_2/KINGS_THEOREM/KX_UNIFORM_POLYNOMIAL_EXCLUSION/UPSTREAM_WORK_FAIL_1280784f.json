@@ -1,0 +1,38 @@
+{
+  "classification": "UPSTREAM_NATIVE_WORK_FAIL_AT_PIN",
+  "source_repo": "randogelist/attack-on-stokes",
+  "source_commit": "1280784f51ddb2f80766584bc9840e5f350e1eba",
+  "package_dir": "Irrationality-operator",
+  "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.UpstreamTarget:leanArts",
+  "worker": "leaner-e-02",
+  "slot": "02",
+  "runner_name": "Leaner-02",
+  "request_id": "kings-kx05-upstream-1280784f-e02-r2",
+  "scheduler_commit": "41a512101fed652818d0c9a5ec1cda5ca03bc659",
+  "github_run_id": "48180474456",
+  "github_run_attempt": "1",
+  "state": "FINISHED",
+  "exit_code": 1,
+  "phase": "build",
+  "finished_utc": "2026-12-08T22:50:32.159532+00:00",
+  "evidence_source": "Operator-provided request-bound native diagnostics with matching record, terminal event and compiler output.",
+  "failed_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.supplication_04.PolynomialQuadraticProvider",
+  "errors": [
+    {
+      "line": 201,
+      "column": 37,
+      "kind": "Type mismatch",
+      "detail": "add_le_add_right (norm_add_le _ _) _ yields fixed addend on the left; goal requires fixed addend on the right."
+    }
+  ],
+  "previous_gradient_and_induction_errors_not_reported": true,
+  "repair": {
+    "old": "add_le_add_right (norm_add_le _ _) _",
+    "new": "add_le_add (norm_add_le _ _) le_rfl",
+    "classification": "PREPARED_UNVERIFIED",
+    "statement_changed": false
+  },
+  "local_KX05_standalone_work_pass_unaffected": true,
+  "upstream_native_work_pass": false,
+  "final_certification": false
+}

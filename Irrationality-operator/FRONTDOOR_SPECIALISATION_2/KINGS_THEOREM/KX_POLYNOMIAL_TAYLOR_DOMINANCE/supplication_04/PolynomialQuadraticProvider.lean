@@ -198,7 +198,7 @@ theorem kx03_polynomial_quadratic_bound {b : ℕ} (c : FullCode b)
       change ‖u*x + y*v + u*v‖ ≤ (A*X + Y*M + A*M)*s
       calc
         _ ≤ ‖u*x + y*v‖ + ‖u*v‖ := norm_add_le _ _
-        _ ≤ ‖u*x‖ + ‖y*v‖ + ‖u*v‖ := add_le_add_right (norm_add_le _ _) _
+        _ ≤ ‖u*x‖ + ‖y*v‖ + ‖u*v‖ := add_le_add (norm_add_le _ _) le_rfl
         _ ≤ A*s*X + Y*(M*s) + (A*M)*s :=
           add_le_add (add_le_add hux hyv) huv'
         _ = _ := by ring

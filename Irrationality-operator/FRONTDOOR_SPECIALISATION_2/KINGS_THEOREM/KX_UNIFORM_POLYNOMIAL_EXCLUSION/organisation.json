@@ -47,7 +47,7 @@
     "final_certification": false
   },
   "upstream_assembly": {
-    "status": "REPAIR_PREPARED_NATIVE_RESULT_UNKNOWN",
+    "status": "UPSTREAM_NATIVE_WORK_FAIL_AT_PIN",
     "source": "UpstreamTarget.lean",
     "introduced_at": "90e23de9972da69a0200c46a9bc3e0b99e04f967",
     "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KX05_upstream_candidate",
@@ -67,7 +67,7 @@
     ],
     "package": "Irrationality-operator",
     "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.UpstreamTarget:leanArts",
-    "native_result": "UNKNOWN",
+    "native_result": "FINISHED",
     "native_work_pass": false,
     "final_certification": false,
     "compiled_binary_published": false,
@@ -86,6 +86,20 @@
       ],
       "statement_changed": false,
       "classification": "PREPARED_UNVERIFIED"
+    },
+    "exit_code": 1,
+    "phase": "build",
+    "finished_utc": "2026-12-08T22:50:32.159532+00:00",
+    "receipt": "UPSTREAM_WORK_FAIL_1280784f.json",
+    "blocking_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.supplication_04.PolynomialQuadraticProvider",
+    "last_observation": {
+      "state": "FINISHED",
+      "phase": "build",
+      "github_run_id": "48180474456",
+      "github_run_attempt": "1",
+      "event_utc": "2026-12-08T22:50:32.159532+00:00",
+      "exit_code": 1,
+      "terminal_result": "FAIL"
     }
   },
   "upstream_assembly_history": [
