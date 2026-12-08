@@ -250,6 +250,12 @@ name = "FactorExtremaMonsterPermutationOrbit_uncompiled"
 name = "FactorExtremaMonsterPermutationOrbitWorkCheck_uncompiled"
 
 [[lean_lib]]
+name = "FactorExtremaMonsterFiniteOrbit_uncompiled"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled"
+
+[[lean_lib]]
 name = "MersenneShortenedHarness"
 
 [[lean_lib]]
