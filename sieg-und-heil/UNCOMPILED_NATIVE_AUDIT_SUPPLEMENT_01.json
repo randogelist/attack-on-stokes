@@ -1,5 +1,5 @@
 {
-  "schema": "sieg-uncompiled-native-audit-supplement-v3",
+  "schema": "sieg-uncompiled-native-audit-supplement-v4",
   "branch": "main",
   "created_from_observations_on": "2026-12-08",
   "worker_scope": [
@@ -44,6 +44,25 @@
           "downstream_run": 47974479307,
           "downstream_job": 147168507590,
           "downstream_status": "NATIVE_WORK_PASS"
+        }
+      },
+      {
+        "file": "MasterPackage/LiteralChallengerEdges_uncompiled.lean",
+        "job": 147160215849,
+        "worker": "leaner-e-01",
+        "classification": "DEPENDENCY_BLOCKED_TARGET_NOT_REACHED",
+        "blocking_dependency": "MasterPackage.AffinePrimePowerNativeBoundV32",
+        "successful_sibling_dependencies_in_same_build": [
+          "MasterPackage.UniformApproximationEdges_uncompiled",
+          "LanglandsAssembly.AHVRPNTSharpCutoffMaster"
+        ],
+        "resolution_evidence": {
+          "repair_commit": "1f2a857b2f22eb69c66d50575f1ce954d965090b",
+          "downstream_target": "MasterPackage.AffineSingularSeriesConvergenceV34_uncompiled",
+          "downstream_run": 47974479307,
+          "downstream_job": 147168507590,
+          "downstream_status": "NATIVE_WORK_PASS",
+          "literal_challenger_status": "TARGET_STILL_NOT_REACHED"
         }
       },
       {
@@ -190,6 +209,11 @@
       "file": "MasterPackage/AHVRTwoPointPairBridgeV35_uncompiled.lean",
       "status": "DEPENDENCY_REPAIRED_TARGET_NOT_YET_REACHED",
       "next_required_check": "build the exact bridge target after a worker slot is released"
+    },
+    {
+      "file": "MasterPackage/LiteralChallengerEdges_uncompiled.lean",
+      "status": "DEPENDENCY_REPAIRED_TARGET_NOT_YET_REACHED",
+      "next_required_check": "build the exact target after a worker slot is released"
     },
     {
       "file": "MasterPackage/IndependentDenseOnePointEdges_uncompiled.lean",
