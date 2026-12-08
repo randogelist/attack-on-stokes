@@ -124,3 +124,14 @@ The unresolved theorem is upstream:
 That requires the actual source-defined positive subspace, the exact rational residue map, a rank/codimension estimate, and the coefficient-height bounds. Neither the generic Mathlib packages nor the existence of the Lean interfaces supplies those facts.
 
 **Prepared bridge:** Derived_uncompiled.lean now proves WX03 from the WX02 rank-lower interface and is included in the opt-in Lake glob. It remains uncompiled until an explicitly assigned native worker is authorized. No source package, CI request, or theorem evidence is promoted by this index.
+
+
+## WX02 stronger input path
+
+The generic WX02 rank_lower theorem derives a linear dimension bound from the eventual row-count margin. For the concrete WX01 constructed residue matrix, WX02 additionally exposes rank_lower_of_constructed: the exact WX01 kernel package proves rank at most p, so
+
+\[
+\dim W_{p,7h}\ge h-p.
+\]
+
+With the selected density margin \(1/2\), this yields \(K/14\) dimension already for \(h\ge2p\), improving the generic padded-row threshold \(h\ge4p^2\). This specialization is available when the WX02 record is built over WX01.constructed P and its rowDensity is constantly \(1/2\). It remains uncompiled.
