@@ -44,6 +44,8 @@ The required independence must be derived from the prime-local construction. It 
 - [PROOF_DESIGN.md](PROOF_DESIGN.md) gives the covariance-measure formulation, pointwise moment-tail proof, exact quantifier gap, and a possible finite-cover route.
 - The upstream WX01–WX03 package map remains in [WX03's native index](../WX_FIXED_PRIME_SCALING/B_TIER_NATIVE_INDEX.md).
 
+A first pure Lean bridge is now prepared in [MomentTailSelection_uncompiled.lean](MomentTailSelection_uncompiled.lean). Given the tail-spanning proposition, it selects d distinct late indices whose moment vectors are linearly independent. This discharges only the finite-dimensional selection step; it does not prove the measure-theoretic tail-spanning premise or fixed-block uniformization.
+
 The design splits the work into two noninterchangeable obligations:
 
 1. **WX05-M — pointwise moment-tail rank:** prime covariance-measure independence plus no atom at zero gives spanning of every late moment tail, then finite-dimensional algebra selects a block for each fixed complement.
