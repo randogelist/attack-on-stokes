@@ -106,6 +106,12 @@ name = "FactorExtremaLattice"
 name = "FactorExtremaLatticeWorkCheck"
 
 [[lean_lib]]
+name = "FactorExtremaDivisorProduct"
+
+[[lean_lib]]
+name = "FactorExtremaDivisorProductWorkCheck"
+
+[[lean_lib]]
 name = "FactorExtremaRank"
 
 [[lean_lib]]
