@@ -23,14 +23,15 @@ open NativeCayleyMinimalAX
 # Genuine reciprocal-tail MASTER_PACKAGE frontier V10
 
 The profile semantics are now part of `GenuineHerglotzData`, and the analytic
-reconstruction tail is reduced to the explicit rate `1 / (N + 1)`.
+reconstruction tail is reduced to the explicit rate `1 / (N + 1)`.  The tail
+packet is actual data, so this frontier lives in `Type`.
 -/
 
 structure MASTER_FRONTIER_V10
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
     (D : GenuineHerglotzData)
-    (AX : MinimalAXInputs) : Prop where
+    (AX : MinimalAXInputs) where
   SECTORS :
     SixSectorObligationsMinimal U AX
   WX_AHVR_IFF_GP :
@@ -64,7 +65,7 @@ theorem MASTER_FRONTIER_V10_CLOSES_V18
 abbrev NATIVE_CAYLEY_MASTER_FRONTIER_V10
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
-    (D : GenuineHerglotzData) : Prop :=
+    (D : GenuineHerglotzData) :=
   MASTER_FRONTIER_V10
     U M D NATIVE_CAYLEY_MINIMAL_AX_INPUTS
 
