@@ -96,17 +96,16 @@ worker:     leaner-e-01
 target:     +MasterPackage.CurrentTopDownAuditV33:leanArts
 ```
 
-At the one request-bound observation, the scheduler run was in progress. No
+At the single request-bound observation, the scheduler run was in progress. No
 second status read was made, so compiler and terminal state remain unknown and
 no native work pass is inferred.
 
 ---
 
-## V34 Stage 1 is now genuinely dependency-isolated
+## V34 Stage 1: dependency-isolated finite arithmetic
 
-The first three `_uncompiled` ribs no longer import V32 or V33. Their future
-native targets will therefore diagnose the finite affine identities directly,
-rather than rebuilding the contamination and singular-product layers first.
+Stages 1A–1C import neither V32 nor V33. Their future native targets diagnose
+only the first finite affine identities.
 
 ### Stage 1A — primitive coefficients and local envelope
 
@@ -120,7 +119,7 @@ module: 927f17333a55a4190bca1792bb4bce62795aeeed
 audit:  a8f8325a31a192e257f2ae18d56940750bfa543c
 ```
 
-This stage contains:
+It contains:
 
 ```text
 positive finite-system envelope
@@ -129,14 +128,6 @@ cross-product equality -> equality of positive primitive forms
 coefficient envelope bounds
 large-prime slope and cross-product bounds
 ```
-
-The envelope is now local to the staged proof:
-
-```lean
-AffinePrimitiveLocalArithmeticV34.affineEnvelopeCoefficientV34
-```
-
-so Stage 1A imports only the literal affine definitions.
 
 ### Stage 1B — large-prime roots
 
@@ -158,9 +149,6 @@ one positive slope has at most one standard residue root
 common root at a sufficiently large prime -> equal forms
 ```
 
-The modular cancellation proof explicitly unfolds `AffineForm.eval`, and the
-`ZMod p` construction carries explicit `Fact p.Prime` and `NeZero p` evidence.
-
 ### Stage 1C — eventual local root count
 
 ```lean
@@ -179,14 +167,7 @@ It proves directly:
 localRootCount(p) = number of forms
 ```
 
-for sufficiently large primes. Both cardinal inequalities are internal:
-
-```text
-roots -> forms uses root uniqueness
-forms -> roots uses common-root rigidity
-```
-
-No V33 `localRootCount_le_card` theorem is inherited.
+for sufficiently large primes, with both cardinal inequalities internal.
 
 ### Aggregate Stage 1 facade
 
@@ -200,39 +181,116 @@ module: ab634b7414742f1af1d40e01efbf1e494a82271f
 audit:  3e81767dc66670dac4f3003edca93d8890e3503b
 ```
 
-The historical namespace is retained as a thin compatibility facade over
-Stages 1A–1C and no longer imports V32 or V33.
+The historical namespace is retained as a compatibility facade.
 
 ---
 
-## V34 Stage 2 begins only after the isolated root count
+## V34 Stage 2: dependency-isolated analytic ladder
+
+The former monolithic Stage 2 has been split into three `_uncompiled` ribs.
+Stages 2A and 2B import neither V32 nor V33. V32 is introduced only at Stage 2C,
+where its contamination theorem is genuinely required.
+
+### Stage 2A — local singular-factor estimates
+
+```lean
+MasterPackage.AffineSingularSeriesLocalFactorStage2AV34_uncompiled
+MasterPackage.CurrentTopDownAuditV34Stage2A_uncompiled
+```
+
+```text
+module: baca95114b77aa189bba7a55d8de1caac1daa7c5
+audit:  21788e00cb5405080d5fbeb18f7f16d15b0bf82c
+```
+
+This stage contains:
+
+```text
+admissibility -> localRootCount(p) < p
+strict positivity of every local singular factor
+Bernoulli lower and quadratic upper denominator bounds
+large-prime singularFactor(p) <= 1
+inverse-square lower defect
+absolute inverse-square factor defect
+```
+
+The lower-defect proof now uses the isolated exact root-count identity instead
+of V33's inherited upper bound.
+
+### Stage 2B — genuine Euler-product convergence
+
+```lean
+MasterPackage.AffineSingularSeriesConvergenceStage2BV34_uncompiled
+MasterPackage.CurrentTopDownAuditV34Stage2B_uncompiled
+```
+
+```text
+module: fd32ca94b531e2e733e6b346ef270ff44722425c
+audit:  65caa11f6de316e120e22ff3b1f32394bf640b6f
+```
+
+Its proposed chain is:
+
+```text
+inverse-square absolute factor defect
+  -> Summable |singularFactor - 1|
+  -> Summable log singularFactor
+  -> explicit HasProd with positive exponential value
+  -> genuine Multipliable singular series
+  -> strictly positive singular series
+```
+
+The product value is obtained from the same `HasProd` witness, rather than from
+Lean's totalized nonmultipliable `tprod` branch.
+
+### Stage 2C — theoremic affine providers
+
+```lean
+MasterPackage.AffineNativeStrippingStage2CV34_uncompiled
+MasterPackage.CurrentTopDownAuditV34Stage2C_uncompiled
+```
+
+```text
+module: 6a615920af20eb42cac5a86db7d257afc86afae6
+audit:  67860ecdbeb8392f2869fb5fb8957a2cb6a6c5e9
+```
+
+This is the first micro-stage that intentionally imports V32. It combines
+Stage 2B positivity with the V32 contamination estimate to construct:
+
+```text
+NATIVE_AFFINE_SINGULAR_SERIES_SECTOR
+NATIVE_AFFINE_STRIPPING_OF_GENUINE_CONVERGENCE
+normalized affine correlation -> affine tail
+Affine Hardy--Littlewood <-> normalized correlation
+normalized correlation -> Dickson
+normalized correlation -> Twin Prime
+```
+
+### Aggregate Stage 2 facade
 
 ```lean
 MasterPackage.AffineSingularSeriesConvergenceStage2V34_uncompiled
+MasterPackage.CurrentTopDownAuditV34Stage2_uncompiled
 ```
 
-Current source boundary:
-
 ```text
-a9458dfecf5a0598377ad649b04a80df0249e486
+module: 82a66a230e26b9e5a854fdd077d4d37201935253
 ```
 
-Stage 2 now imports Stage 1C directly. It brings V32/V33 back only for the
-separate contamination and lower-local-factor estimates. Its proposed chain is:
+The old namespace is now a thin facade over Stages 2A–2C, preserving upper
+source-only imports without duplicating proofs.
+
+The revised future native order is:
 
 ```text
-eventual localRootCount = card
-  -> |singularFactor(p) - 1| <= C_S / p^2
-  -> absolute summability
-  -> genuine Multipliable singular series
-  -> positive singular series
-  -> theoremic affine-series and stripping providers
-```
-
-The intended native order after V33 becomes terminal is:
-
-```text
-Stage 1A -> Stage 1B -> Stage 1C -> Stage 2 -> Stage 3
+Stage 1A
+-> Stage 1B
+-> Stage 1C
+-> Stage 2A
+-> Stage 2B
+-> Stage 2C
+-> Stage 3 provider/front-door audit
 ```
 
 No V34 stage has been submitted or work-checked.
@@ -283,10 +341,10 @@ V33 r3:                      SCHEDULER RUN IN PROGRESS AT ONE OBSERVATION
 V33 r3 terminal result:      UNKNOWN
 
 V34 Stage 1A–1C:             PREPARED / _uncompiled
-V34 Stage 2–3:               PREPARED / _uncompiled
+V34 Stage 2A–2C:             PREPARED / _uncompiled
+V34 Stage 3:                 PREPARED / _uncompiled
 V35–V40:                     PREPARED / _uncompiled
 
 final certification:         NONE
 database admission:          NONE
 theorem-binary publication:  NONE
-```
