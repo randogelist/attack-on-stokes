@@ -37,8 +37,7 @@ theorem row_isolates_positive {p K t : ℕ}
   have hnt : q-1 < t := by omega
   have ha := depth_pos hp.one_lt hK
   have hnd : scale p K ∣ (q-1)+1 := by
-    rw [Nat.sub_add_cancel (show 1 ≤ q by omega)]
-    exact dvd_rfl
+    rw [Nat.sub_add_cancel (show 1 ≤ q by omega)] <;> exact dvd_rfl
   obtain ⟨i, hip, hin, hik⟩ :=
     every_selected_pole_probe hp htK hn hdiv hnd (0 : Fin 2)
   have hkind : i.2.2.val = 0 := congrArg Fin.val hik
@@ -73,8 +72,7 @@ theorem row_isolates_zero {p K : ℕ}
   have hn : q-1 < K := by omega
   have hq0 : q ≠ 0 := Nat.ne_of_gt hq
   have hnd : scale p K ∣ (q-1)+1 := by
-    rw [Nat.sub_add_cancel (show 1 ≤ q by omega)]
-    exact dvd_rfl
+    rw [Nat.sub_add_cancel (show 1 ≤ q by omega)] <;> exact dvd_rfl
   have hgap : gap q 0 = q := by simp [gap]
   have hmem : min q 0 ≤ q-1 ∧ q-1 < max q 0 := by
     simp only [Nat.zero_le, min_eq_right, max_eq_left, true_and]
@@ -82,8 +80,7 @@ theorem row_isolates_zero {p K : ℕ}
   have hc : 0 < depth p K ∧ scale p K ∣ (q-1)+1 ∧
       (q = 0 ∨ scale p K ∣ gap q 0) := by
     refine ⟨ha, hnd, Or.inr ?_⟩
-    rw [hgap]
-    exact dvd_rfl
+    rw [hgap] <;> exact dvd_rfl
   obtain ⟨i, hip, hin, hik⟩ :=
     every_selected_pole_probe hp hqK hn
       (show scale p K ∣ q from dvd_rfl) hnd (1 : Fin 2)
@@ -191,11 +188,12 @@ theorem matrix_rank_eq_selectedColumns {p K : ℕ} (hp : Nat.Prime p)
     change matrix p K (row i) j.val = Matrix.diagonal d i j
     by_cases hij : i = j
     · subst j
-      simp [Matrix.diagonal, d]
+      rw [Matrix.diagonal_apply_eq]
+      rfl
     · have hji : j.val ≠ i.val := fun h => hij (Subtype.ext h.symm)
       have hz : matrix p K (row i) j.val = 0 :=
         (Classical.choose_spec (hIso i)).2 j.val hji
-      simp [Matrix.diagonal, hij, hz]
+      rw [Matrix.diagonal_apply_ne d hij, hz]
   have hdet : D.det ≠ 0 := by
     rw [hD, Matrix.det_diagonal]
     exact Finset.prod_ne_zero_iff.mpr (fun j _ => hdne j)
@@ -222,6 +220,45 @@ theorem matrix_rank_eq_selectedColumns {p K : ℕ} (hp : Nat.Prime p)
         (Matrix.rank_transpose (matrix p K)).symm
       _ ≤ S.card := Matrix.rank_le_card_of_support_subset _ S hs
   exact le_antisymm hhi hlo
+
+/-- The selected column carrier is exactly the finite set of multiples
+0,q,...,floor(K/q)q. The explicit equivalence removes the padded-row count
+from the exact rank formula. -/
+def selectedColumnsEquiv (p K : ℕ) (hp : 0 < p) :
+    (selectedColumns p K : Type) ≃ Fin (K / scale p K + 1) := by
+  let q := scale p K
+  have hq : 0 < q := scale_pos hp
+  refine
+    { toFun := fun j => ⟨j.val.val / q, Nat.lt_succ_of_le
+        (Nat.div_le_div_right (Nat.le_of_lt_succ j.val.isLt))⟩
+      invFun := fun m => ⟨⟨q * m.val, Nat.lt_succ_of_le (by
+        have hm : m.val ≤ K / q := Nat.le_of_lt_succ m.isLt
+        have hmul := (Nat.le_div_iff_mul_le hq).mp hm
+        simpa [Nat.mul_comm] using hmul)⟩, by
+          apply Finset.mem_filter.mpr
+          exact ⟨Finset.mem_univ _, ⟨m.val, rfl⟩⟩⟩
+      left_inv := ?_
+      right_inv := ?_ }
+  · intro j
+    apply Subtype.ext
+    apply Fin.ext
+    change q * (j.val.val / q) = j.val.val
+    have hj : q ∣ j.val.val := (Finset.mem_filter.mp
+      (show j.val ∈ selectedColumns p K from j.property)).2
+    simpa [Nat.mul_comm] using Nat.div_mul_cancel hj
+  · intro m
+    apply Fin.ext
+    change q * m.val / q = m.val
+    exact Nat.mul_div_cancel_left m.val hq
+
+theorem selectedColumns_card (p K : ℕ) (hp : 0 < p) :
+    (selectedColumns p K).card = K / scale p K + 1 := by
+  have hc := Fintype.card_congr (selectedColumnsEquiv p K hp)
+  simpa only [Fintype.card_coe, Fintype.card_fin] using hc
+
+theorem matrix_rank_exact {p K : ℕ} (hp : Nat.Prime p) (hK : p ≤ K) :
+    (matrix p K).rank = K / scale p K + 1 := by
+  rw [matrix_rank_eq_selectedColumns hp hK, selectedColumns_card p K hp.pos]
 
 /-- Compatibility with the original WX01 predicate and carrier. -/
 theorem constructed_kernel_iff_coordinate (P : PrimeFamily)
