@@ -336,13 +336,21 @@ theorem CORRECTED_PREFIX_LOCAL_L1_READOUT
             (mul_le_mul_of_nonneg_right (by linarith) quadratureMass_nonneg))
       · simp only [if_neg hq, Complex.zero_re, abs_zero]
         exact hK
-    exact (abs_sub _ _).trans (add_le_add_left he _)
+    have htriangle : |boundarySum χ (m + 1) t -
+        (if q = 1 then principalDiscrepancy m t else 0).re| ≤
+        |boundarySum χ (m + 1) t| +
+          |(if q = 1 then principalDiscrepancy m t else 0).re| := by
+      simpa only [Real.norm_eq_abs] using
+        (norm_sub_le (boundarySum χ (m + 1) t)
+          ((if q = 1 then principalDiscrepancy m t else 0).re))
+    exact htriangle.trans (add_le_add_left he _)
   have hcont : Continuous (fun t => (boundaryPrefix (correctedCoeff χ) m t).re) := by
     simp_rw [← BOUNDARY_SIGNAL_EQ]
     exact Complex.continuous_re.comp (signal_continuous _ _ _)
   have hbc : Continuous (boundarySum χ (m + 1)) :=
     AHVRPNTFixedTailBoundaryL1.BOUNDARY_SUM_CONTINUOUS χ (m + 1) (by omega)
-  have hbi := hbc.abs.integrableOn_Icc (a := -T) (b := T)
+  have hbi : IntegrableOn (fun t => |boundarySum χ (m + 1) t|)
+      (Icc (-T) T) := hbc.abs.integrableOn_Icc
   have hki : IntegrableOn (fun _ : ℝ => K) (Icc (-T) T) := integrableOn_const
   unfold localL1
   calc
