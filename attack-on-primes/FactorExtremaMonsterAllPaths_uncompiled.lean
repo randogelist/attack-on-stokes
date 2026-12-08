@@ -10,6 +10,10 @@ multiset, its residual chain is forced by that order, its variation and step
 count are exactly `Ω n`, and every transition is prime-labelled, positive,
 strictly decreasing, and lowers `Ω` by one.
 
+The monotone endpoint theorems then identify ascending and descending paths,
+including their well-founded certificates, with the canonical least-first and
+greatest-first objects.
+
 The filename is deliberately marked `_uncompiled`.  Prepared source is not a
 native work pass, final certification, database admission, published binary,
 or A-Tier promotion.
@@ -78,6 +82,48 @@ def peelPathOrbitCertificate {n : ℕ} (path : PeelPath n) :
 theorem MONSTER_THEOREM_ANY_PEEL_PATH {n : ℕ} (path : PeelPath n) :
     PeelPathOrbitCertificate path :=
   peelPathOrbitCertificate path
+
+/-- Every ascending-sorted peel path is the canonical least-prime-first path as
+a complete object. -/
+theorem MONSTER_THEOREM_ASCENDING_PEEL_PATH_UNIQUE {n : ℕ}
+    (hn : 1 < n) (path : PeelPath n)
+    (hsorted : path.factors.SortedLE) :
+    path = leastPeelPath hn := by
+  refine sortedLE_peelPath_unique path (leastPeelPath hn) hsorted ?_
+  change (Stripping.ascendingFactors n).SortedLE
+  exact Stripping.ascendingFactors_sorted n
+
+/-- Every descending-sorted peel path is the canonical greatest-prime-first
+path as a complete object. -/
+theorem MONSTER_THEOREM_DESCENDING_PEEL_PATH_UNIQUE {n : ℕ}
+    (hn : 1 < n) (path : PeelPath n)
+    (hsorted : path.factors.SortedGE) :
+    path = greatestPeelPath hn := by
+  refine sortedGE_peelPath_unique path (greatestPeelPath hn) hsorted ?_
+  change (Stripping.descendingFactors n).SortedGE
+  exact Stripping.descendingFactors_sorted n
+
+/-- Every ascending-sorted well-founded certificate is the canonical
+least-prime-first well-founded certificate. -/
+theorem MONSTER_THEOREM_ASCENDING_WELL_FOUNDED_PATH_UNIQUE {n : ℕ}
+    (hn : 1 < n) (path : WellFoundedPeelPath n)
+    (hsorted : path.path.factors.SortedLE) :
+    path = leastWellFoundedPeelPath hn := by
+  refine sortedLE_wellFoundedPeelPath_unique path
+    (leastWellFoundedPeelPath hn) hsorted ?_
+  change (Stripping.ascendingFactors n).SortedLE
+  exact Stripping.ascendingFactors_sorted n
+
+/-- Every descending-sorted well-founded certificate is the canonical
+greatest-prime-first well-founded certificate. -/
+theorem MONSTER_THEOREM_DESCENDING_WELL_FOUNDED_PATH_UNIQUE {n : ℕ}
+    (hn : 1 < n) (path : WellFoundedPeelPath n)
+    (hsorted : path.path.factors.SortedGE) :
+    path = greatestWellFoundedPeelPath hn := by
+  refine sortedGE_wellFoundedPeelPath_unique path
+    (greatestWellFoundedPeelPath hn) hsorted ?_
+  change (Stripping.descendingFactors n).SortedGE
+  exact Stripping.descendingFactors_sorted n
 
 /-- Universal all-path orbit theory. -/
 def UniversalPeelPathOrbitTheory : Prop :=
