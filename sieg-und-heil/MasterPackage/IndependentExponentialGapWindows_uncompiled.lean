@@ -117,7 +117,7 @@ theorem SCALED_WINDOWS_TO_EXP_GAP_BRACKETS
   have hsR : (d/gapComparison)*expGapScale (X+L)≤((X+L:ℕ):ℝ)+1-(X:ℝ) := by
     have hh := mul_le_mul_of_nonneg_left
       (expGapScale_comparable X (X+L) hX1 hXlog (by omega) (by omega))
-      (show 0≤d/4 by positivity)
+      (show 0≤d/gapComparison from div_nonneg hd.le hC.le)
     have he : (d/gapComparison)*(gapComparison*expGapScale X)=d*expGapScale X := by
       field_simp [hC.ne']
     rw [he] at hh
