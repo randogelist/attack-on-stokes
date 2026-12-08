@@ -129,7 +129,7 @@ theorem FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE
 
 `FRONTDOOR_T3_OF_WX` gives the existential form. `FRONTDOOR_T3_WITH_AX_IDENTIFICATION` gives the all-nine-input extension. Each research assumption is an explicit typed parameter: no global axiom declaration, proof of an inhabitant of the input packet, or unconditional T3 claim is introduced.
 
-The local package defines the targets `FrontdoorSpecialisation1` (core) and `FrontdoorSpecialisation1AX` (optional AX extension), using the existing native foundation and the pinned Lean 4.33.0 toolchain. The parent package, its default targets, and all historical certification evidence remain untouched. No work request has been submitted.
+The core target `FrontdoorSpecialisation1` is registered as an opt-in library in the existing `Irrationality-operator/lakefile.toml`. It reuses the parent package's pinned Lean 4.33.0 toolchain and committed `lake-manifest.json`; the existing default target remains unchanged. The optional `MainAX_uncompiled.lean` remains outside this core build because it additionally imports `LanglandsAssembly`. The parent package's certified targets and historical evidence are untouched.
 
 The prepared Lean interface retains the same Beukers pencil but exposes a positive scale \(a_{p,K}\) as open construction data. For generalized eigenvalues \(\lambda_{p,K,i}=\beta_{p,K,i}^{-1}>0\), its compactified nodes are
 \[
@@ -163,6 +163,6 @@ AX_SOLOBOLO_ODD_ZETA_EQUIVALENCE is a separate odd-zeta Gram input; it is not si
 - This specialization is B-Tier derivation only.
 - No algebraic-independence conclusion is currently claimed.
 - The original FRONTDOOR theorem is not modified.
-- The isolated conditional source modules and Lake targets are prepared, not compiled.
+- The core conditional library target is prepared for an explicitly assigned native E: worker; no compilation result is claimed.
 - No worker assignment, Lean compilation, kernel audit, final certification, database admission, or publication is claimed.
 - Every WX item remains open until separately proved and evidenced.
