@@ -265,10 +265,10 @@ There are countably many finite lists of character-weight pairs, coefficient tup
 
 **Current theorem package:** [THEOREM_PACKAGE.md](THEOREM_PACKAGE.md) records
 the multiplicative-character route, replacing the earlier prime-distribution
-argument. [MAIN_ASSEMBLY.md](MAIN_ASSEMBLY.md) records the six mathematical
+argument. [MAIN_ASSEMBLY.md](MAIN_ASSEMBLY.md) records the five mathematical
 AX inputs and the conditional top-level Lean theorem.
 
-The top-level assembly has two principal mathematical obligations:
+AX01 is now proved from Mathlib's Dedekind theorem. The top-level assembly has two principal mathematical obligations:
 
 1. **WX_FRONTDOOR_DIRICHLET_L_SERIES_SUMMABILITY** — prove absolute convergence of the outer FRONTDOOR deformation series for every admissible code, primitive character, and odd weight. This discharges AX04.
 2. **WX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS** — prove that every nonzero finitely supported relation over the countable coefficient field, including the constant coordinate 1, has a finite zero fiber. This discharges AX06 after AX03 and AX05 are supplied.
@@ -292,7 +292,7 @@ The prepared Lean modules are:
 
 - `Endpoint_uncompiled.lean` — definitions and frozen target.
 - `Main_uncompiled.lean` — six-input top-level conditional closure.
-- `AX_*/Interface_uncompiled.lean` — six explicit mathematical AX interfaces.
+- `AX_*/Interface_uncompiled.lean` — six AX interfaces, of which AX01 is proved and AX02–AX06 remain inputs.
 
 The public target is:
 
@@ -300,12 +300,11 @@ The public target is:
 FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE_TARGET K
 ~~~
 
-The top-level conditional theorem is:
+The top-level conditional theorem takes AX02–AX06; AX01 is derived inside the proof:
 
 ~~~lean
 theorem FRONTDOOR_SPECIALISATION_2_MAIN
     (K : Type*) [Field K] [Algebra K ℂ] [Countable K]
-    (AX01 : AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE)
     (AX02 : AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION)
     (AX03 : AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT)
     (AX04 : AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY)
