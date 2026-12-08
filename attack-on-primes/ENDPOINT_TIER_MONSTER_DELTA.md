@@ -200,6 +200,52 @@ with target:
 +FactorExtremaMonsterCanonicalExactWorkCheck:leanArts
 ```
 
+## Terminal promotion root
+
+```text
+[AN-MONSTER-005]
+FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_ROOT
+  Evidence: PREPARED_UNVERIFIED at
+  5dcba19a096b59ba16b4e6ef3074fab893fc827f.
+  Classification: A-TIER - NOT SURE IF.
+```
+
+The terminal root consolidates the conjunction-valued universal theorem, the
+named-certificate universal theorem, and the exact-canonical universal theorem
+into one zero-input proposition-valued package. It also contains the pointwise
+and universal equivalences between those normal forms.
+
+```lean
+FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_ROOT :
+  FactorExtrema.Monster.MonsterTerminalPackage
+```
+
+The pointwise readout returns all three forms simultaneously:
+
+```lean
+FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_POINTWISE
+    {n : ℕ} (hn : 1 < n) :
+    ConcreteMonsterPackage n ∧
+      ConcreteMonsterCertificate n ∧
+      ExactCanonicalMonsterNormalForm n
+```
+
+The terminal root adds no premise and retains the receiver-free import chain.
+Its exact Worker-1 request is:
+
+```text
+monster-terminal-5dcba19a-e01-r1
+```
+
+with target:
+
+```text
++FactorExtremaMonsterTerminalWorkCheck:leanArts
+```
+
+This is the preferred source-level promotion root. Earlier requests remain
+useful diagnostic subdivisions but do not supersede its exact native check.
+
 ## Source closure of BA-038 through BA-042
 
 The five former B-Tier obligations now have concrete source constructions:
@@ -230,10 +276,9 @@ MONSTER_THEOREM without inhabitants of all five gate classes
 is replaced by:
 
 ```text
-The pointwise, universal, canonical-universal, and exact-canonical Monster roots
-without matching request-bound native FINISHED exit-0 receipts, complete
-accepted axiom readouts, exact passing-revision freezes, and separate final
-certification.
+FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_ROOT without a matching
+request-bound native FINISHED exit-0 receipt, complete accepted axiom readout,
+exact passing-revision freeze, and separate final certification.
 ```
 
 ## Evidence boundary
