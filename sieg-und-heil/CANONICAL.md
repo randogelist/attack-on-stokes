@@ -2,23 +2,23 @@
 
 ## Evidence boundary
 
-### Latest established native work pass: V31
+### Latest established native work pass: V33
 
 ```text
-generation: master-v31-r4
-source:     3fdf587ee8a65f3ad62f6efc7f2237964d1616f8
-request:    sieg-master-v31-3fdf587e-e01-r4
-scheduler:  e071640a4551bf4e272206182bfb9a030757aa03
-run:        47970844122
-job:        147156334696
+generation: master-v33-r3
+source:     1f2a857b2f22eb69c66d50575f1ce954d965090b
+request:    sieg-master-v33-1f2a857b-e01-r3
+scheduler:  94b7832bf5a7f8ae634e17aacda91cdd0a1931da
+run:        47976673219
+job:        147175732259
 worker:     leaner-e-01
-target:     +MasterPackage.CurrentTopDownAuditV31:leanArts
+target:     +MasterPackage.CurrentTopDownAuditV33:leanArts
 phase:      build
 exit:       0
-jobs:       8800
+jobs:       8803
 ```
 
-The audited V31 declarations reported only:
+The audited V33 declarations reported only:
 
 ```text
 propext
@@ -32,14 +32,42 @@ certification, database admission, or theorem-binary publication.
 The passed public boundary is:
 
 ```lean
-MasterPackage.PublicFrontdoorV31.
-  NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V31
+MasterPackage.NativeStrippingFrontdoorV33.
+  NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33
 
-MasterPackage.FrontierV23.
-  NATIVE_CAYLEY_MASTER_FRONTIER_V23_CLOSES_V31
+MasterPackage.NativeStrippingFrontdoorV33.
+  NATIVE_CAYLEY_MASTER_FRONTIER_NATIVE_STRIPPING_V33_CLOSES
 ```
 
-Its retained GP coordinates are:
+The previous package-wide pass was V31 r4.
+
+---
+
+## What V33 now establishes
+
+The native audit covers the full prime-power-stripping route:
+
+```text
+higher-prime-power Mangoldt mass = psi - theta
+unconditional square-root higher-prime-power bound
+affine prime-power contamination = o(X)
+positive normalized affine correlation -> cofinal actual prime patterns
+positive singular series -> V31 stripping provider
+```
+
+It also covers the singular-series and Challenger bridges:
+
+```text
+eligible singular-series positivity, conditional on genuine Multipliable
+actual convergence and positivity of the twin singular series
+fixed-shift Hardy--Littlewood -> Twin Prime
+prime-pair Hardy--Littlewood -> Twin Prime
+affine Hardy--Littlewood -> Dickson
+canonical affine-correlation GP -> Twin Prime
+canonical affine-correlation GP -> canonical twin GP coordinate
+```
+
+The remaining master GP root is still:
 
 ```text
 zeroLine
@@ -47,65 +75,46 @@ affineCorrelation
 goldbachReflection
 ```
 
-with one-point supplied by its explicit endpoint, affine tail supplied by
-correlation plus the explicit stripping provider, and twin supplied by affine
-tail through the eligible system `n, n + 2`.
+but the independent prime-power-stripping field has left the current passed
+frontier. The affine-correlation coordinate now theoremically absorbs affine
+tail and Twin Prime through the V33 arithmetic package.
 
 ---
 
-## Active V33 arithmetic audit
+## Active V34 Stage 1A audit
 
-### r2 terminal diagnostic
-
-```text
-generation: master-v33-r2
-source:     d23050902eac16fc09c0c347e69556afbf166010
-request:    sieg-master-v33-d2305090-e01-r2
-scheduler:  c625c2ad7e23417ab6cc4e4c9171c6ff13187c90
-run:        47972723405
-job:        147162617179
-worker:     leaner-e-01
-target:     +MasterPackage.CurrentTopDownAuditV33:leanArts
-phase:      build
-exit:       1
-```
-
-The compiler reached `MasterPackage.AffinePrimePowerNativeBoundV32`. The finite
-contamination theorem already reported only foundational axioms. The first
-remaining failure was an underdetermined `Finset.single_le_sum` expression in
-`affine_eval_le_envelope`.
-
-The exact repair supplies both the summand and its nonnegativity proof:
-
-```lean
-Finset.single_le_sum
-  (f := fun K : AffineForm => K.slope + K.intercept)
-  (fun K _ => Nat.zero_le (K.slope + K.intercept)) hL
-```
-
-### active r3 request
+The V33 generation has an exact terminal release marker with native exit `0`.
+The bounded cyclic lane has advanced to:
 
 ```text
-generation: master-v33-r3
-previous:   master-v33-r2
-source:     1f2a857b2f22eb69c66d50575f1ce954d965090b
-request:    sieg-master-v33-1f2a857b-e01-r3
-scheduler:  94b7832bf5a7f8ae634e17aacda91cdd0a1931da
-run:        47976673219
+generation: master-v34-stage1a-r1
+previous:   master-v33-r3
+source:     a8f8325a31a192e257f2ae18d56940750bfa543c
+request:    sieg-v34-stage1a-a8f8325a-e01-r1
+scheduler:  38ff68c022599290941c7f7089fd8283e69ca1a6
+run:        47979855568
 worker:     leaner-e-01
-target:     +MasterPackage.CurrentTopDownAuditV33:leanArts
+target:     +MasterPackage.CurrentTopDownAuditV34Stage1A_uncompiled:leanArts
 ```
 
-At the single request-bound observation, the scheduler run was in progress. No
-second status read was made, so compiler and terminal state remain unknown and
-no native work pass is inferred.
+At the single request-bound observation, the scheduler run was in progress.
+Compiler and terminal state remain unknown; no V34 work pass is inferred.
 
 ---
 
-## V34 Stage 1: dependency-isolated finite arithmetic
+## V34 dependency-isolated arithmetic ladder
 
-Stages 1A–1C import neither V32 nor V33. Their future native targets diagnose
-only the first finite affine identities.
+The intended native order is:
+
+```text
+Stage 1A
+-> Stage 1B
+-> Stage 1C
+-> Stage 2A
+-> Stage 2B
+-> Stage 2C
+-> Stage 3 provider/front-door audit
+```
 
 ### Stage 1A — primitive coefficients and local envelope
 
@@ -117,6 +126,7 @@ MasterPackage.CurrentTopDownAuditV34Stage1A_uncompiled
 ```text
 module: 927f17333a55a4190bca1792bb4bce62795aeeed
 audit:  a8f8325a31a192e257f2ae18d56940750bfa543c
+state:  ACTIVE / UNVERIFIED
 ```
 
 It contains:
@@ -129,7 +139,7 @@ coefficient envelope bounds
 large-prime slope and cross-product bounds
 ```
 
-### Stage 1B — large-prime roots
+### Stage 1B — large-prime affine roots
 
 ```lean
 MasterPackage.AffineLargePrimeRootArithmeticV34_uncompiled
@@ -139,9 +149,10 @@ MasterPackage.CurrentTopDownAuditV34Stage1B_uncompiled
 ```text
 module: a5b955a56a94e86eb66a62ef1c7376674fc8fada
 audit:  c59017809240ad5213c967a84160744e56495860
+state:  NOT SUBMITTED
 ```
 
-It contains:
+It isolates:
 
 ```text
 nonzero affine slope -> one root in ZMod p
@@ -159,6 +170,7 @@ MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled
 ```text
 module: df772d7be06198fc0c6d8e660ad444543a959960
 audit:  feaf08fd785eee5d784b748b6281d0cfdfc6fc27
+state:  NOT SUBMITTED
 ```
 
 It proves directly:
@@ -168,28 +180,6 @@ localRootCount(p) = number of forms
 ```
 
 for sufficiently large primes, with both cardinal inequalities internal.
-
-### Aggregate Stage 1 facade
-
-```lean
-MasterPackage.AffineSingularSeriesLocalArithmeticV34_uncompiled
-MasterPackage.CurrentTopDownAuditV34Stage1_uncompiled
-```
-
-```text
-module: ab634b7414742f1af1d40e01efbf1e494a82271f
-audit:  3e81767dc66670dac4f3003edca93d8890e3503b
-```
-
-The historical namespace is retained as a compatibility facade.
-
----
-
-## V34 Stage 2: dependency-isolated analytic ladder
-
-The former monolithic Stage 2 has been split into three `_uncompiled` ribs.
-Stages 2A and 2B import neither V32 nor V33. V32 is introduced only at Stage 2C,
-where its contamination theorem is genuinely required.
 
 ### Stage 2A — local singular-factor estimates
 
@@ -203,19 +193,15 @@ module: baca95114b77aa189bba7a55d8de1caac1daa7c5
 audit:  21788e00cb5405080d5fbeb18f7f16d15b0bf82c
 ```
 
-This stage contains:
+This stage prepares:
 
 ```text
-admissibility -> localRootCount(p) < p
+localRootCount(p) < p for admissible systems
 strict positivity of every local singular factor
 Bernoulli lower and quadratic upper denominator bounds
 large-prime singularFactor(p) <= 1
-inverse-square lower defect
-absolute inverse-square factor defect
+inverse-square absolute factor defect
 ```
-
-The lower-defect proof now uses the isolated exact root-count identity instead
-of V33's inherited upper bound.
 
 ### Stage 2B — genuine Euler-product convergence
 
@@ -229,19 +215,15 @@ module: fd32ca94b531e2e733e6b346ef270ff44722425c
 audit:  65caa11f6de316e120e22ff3b1f32394bf640b6f
 ```
 
-Its proposed chain is:
+Its source chain is:
 
 ```text
-inverse-square absolute factor defect
-  -> Summable |singularFactor - 1|
-  -> Summable log singularFactor
-  -> explicit HasProd with positive exponential value
-  -> genuine Multipliable singular series
-  -> strictly positive singular series
+Summable |singularFactor - 1|
+-> Summable log singularFactor
+-> explicit positive HasProd witness
+-> genuine Multipliable singular series
+-> strictly positive singular series
 ```
-
-The product value is obtained from the same `HasProd` witness, rather than from
-Lean's totalized nonmultipliable `tprod` branch.
 
 ### Stage 2C — theoremic affine providers
 
@@ -255,45 +237,35 @@ module: 6a615920af20eb42cac5a86db7d257afc86afae6
 audit:  67860ecdbeb8392f2869fb5fb8957a2cb6a6c5e9
 ```
 
-This is the first micro-stage that intentionally imports V32. It combines
-Stage 2B positivity with the V32 contamination estimate to construct:
+This is the first V34 micro-stage that intentionally imports V32. It prepares:
 
 ```text
-NATIVE_AFFINE_SINGULAR_SERIES_SECTOR
-NATIVE_AFFINE_STRIPPING_OF_GENUINE_CONVERGENCE
+theoremic affine singular-series provider
+theoremic prime-power-stripping provider
 normalized affine correlation -> affine tail
 Affine Hardy--Littlewood <-> normalized correlation
 normalized correlation -> Dickson
 normalized correlation -> Twin Prime
 ```
 
-### Aggregate Stage 2 facade
+### Stage 3 — reduced provider front door
 
 ```lean
-MasterPackage.AffineSingularSeriesConvergenceStage2V34_uncompiled
-MasterPackage.CurrentTopDownAuditV34Stage2_uncompiled
+MasterPackage.AffineNativeProviderStage3V34_uncompiled
+MasterPackage.CurrentTopDownAuditV34Stage3_uncompiled
 ```
+
+It contracts the provider data to:
 
 ```text
-module: 82a66a230e26b9e5a854fdd077d4d37201935253
+complete zero-line presentation
+explicit one-point realization
 ```
 
-The old namespace is now a thin facade over Stages 2A–2C, preserving upper
-source-only imports without duplicating proofs.
+The affine singular-series and stripping inputs are reconstructed theoremically
+from the staged arithmetic.
 
-The revised future native order is:
-
-```text
-Stage 1A
--> Stage 1B
--> Stage 1C
--> Stage 2A
--> Stage 2B
--> Stage 2C
--> Stage 3 provider/front-door audit
-```
-
-No V34 stage has been submitted or work-checked.
+No V34 declaration is promoted beyond the active Stage 1A request.
 
 ---
 
@@ -306,7 +278,7 @@ MasterPackage.ProviderFreeSingleHerglotzV40.
   MASTER_AHVR_IFF_PROVIDER_FREE_SINGLE_HERGLOTZ
 ```
 
-The V35–V40 source path proposes:
+The prepared route proposes:
 
 ```text
 V35  construct a canonical normalized atomic Herglotz carrier
@@ -335,16 +307,15 @@ No provider pin was changed. No Lean, Lake, or kernel execution was performed
 in the assistant workspace.
 
 ```text
-V31 native work pass:        ESTABLISHED
-V33 r2:                      FINISHED / build exit 1
-V33 r3:                      SCHEDULER RUN IN PROGRESS AT ONE OBSERVATION
-V33 r3 terminal result:      UNKNOWN
+V33 native work pass:        ESTABLISHED
+V34 Stage 1A:                IN PROGRESS AT SINGLE OBSERVATION
+V34 Stage 1A terminal result: UNKNOWN
+V34 Stage 1A native pass:    NOT ESTABLISHED
 
-V34 Stage 1A–1C:             PREPARED / _uncompiled
-V34 Stage 2A–2C:             PREPARED / _uncompiled
-V34 Stage 3:                 PREPARED / _uncompiled
+V34 remaining stages:        PREPARED / _uncompiled
 V35–V40:                     PREPARED / _uncompiled
 
 final certification:         NONE
 database admission:          NONE
 theorem-binary publication:  NONE
+```
