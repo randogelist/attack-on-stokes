@@ -26,7 +26,8 @@ example {α : Type*} [DecidableEq α] (l : List α) :
   toFinset_card_eq_length_iff_nodup l
 
 example {α : Type*} [DecidableEq α] (l : List α) :
-    distinctPermutationCount l = Nat.factorial (l.length) ↔ l.Nodup :=
+    l.permutations.toFinset.card = Nat.factorial (l.length) ↔
+      l.Nodup :=
   distinctPermutationCount_eq_factorial_iff_nodup l
 
 example (n : ℕ) :
