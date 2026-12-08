@@ -113,7 +113,7 @@ theorem TWIN_GP_TAIL_IFF_TWIN_TRACE :
     AttackOnTPC.TPC_IFF_GP_TAIL_FLOOR.symm.trans
       TWIN_PRIME_IFF_TWIN_TRACE
 
-/-- Exact identification of the common Hausdorff tower with the twin-tail trace. -/
+/-- Exact identification of an arbitrary common Hausdorff tower with the twin trace. -/
 structure TwinTailHausdorffIdentification
     (M : HausdorffMomentData) : Prop where
   moment_eq :
@@ -123,7 +123,7 @@ structure TwinTailHausdorffIdentification
     ∀ m,
       M.targetMoment .twinPair m = 1
 
-/-- The explicit twin trace and the canonical GP carrier agree under coordinates. -/
+/-- The explicit twin trace and an identified canonical GP carrier agree. -/
 theorem TWIN_TRACE_IFF_CANONICAL_GP
     (M : HausdorffMomentData)
     (I : TwinTailHausdorffIdentification M) :
@@ -147,6 +147,32 @@ theorem TWIN_TRACE_IFF_CANONICAL_GP
       I.target_eq
     ] using hm
 
+/--
+Replace only the twin coordinate of a common Hausdorff tower by the explicit
+future-twin trace.  All five other sector coordinates are retained verbatim.
+-/
+noncomputable def hausdorffWithTwinTail
+    (M : HausdorffMomentData) : HausdorffMomentData where
+  moment := fun sector r m =>
+    match sector with
+    | .twinPair => twinTailIndicator r
+    | _ => M.moment sector r m
+  targetMoment := fun sector m =>
+    match sector with
+    | .twinPair => 1
+    | _ => M.targetMoment sector m
+
+/-- The overridden common tower has the required twin coordinates definitionally. -/
+def hausdorffWithTwinTailIdentification
+    (M : HausdorffMomentData) :
+    TwinTailHausdorffIdentification (hausdorffWithTwinTail M) where
+  moment_eq := by
+    intro r m
+    rfl
+  target_eq := by
+    intro m
+    rfl
+
 /-- The twin AHVR sector is theoremically the canonical GP twin coordinate. -/
 theorem AHVR_TWIN_IFF_CANONICAL_GP
     (U : LanglandsAssembly.UniversalCompletedLFamily)
@@ -161,9 +187,22 @@ theorem AHVR_TWIN_IFF_CANONICAL_GP
     TWIN_GP_TAIL_IFF_TWIN_TRACE.trans
       (TWIN_TRACE_IFF_CANONICAL_GP M I)
 
+/-- No bridge input remains at the canonical overridden twin coordinate. -/
+theorem AHVR_TWIN_IFF_CANONICAL_GP_WITH_TWIN_TAIL
+    (U : LanglandsAssembly.UniversalCompletedLFamily)
+    (AX : MinimalAXInputs)
+    (M : HausdorffMomentData) :
+    AHVRSectorStatementMinimal U AX .twinPair ↔
+      GPTraceMomentAt
+        (gpTraceDataOfHausdorff (hausdorffWithTwinTail M))
+        .twinPair :=
+  AHVR_TWIN_IFF_CANONICAL_GP
+    U AX (hausdorffWithTwinTail M)
+    (hausdorffWithTwinTailIdentification M)
+
 #print axioms MasterPackage.TwinSectorGPRib.TWIN_PRIME_IFF_TWIN_TRACE
 #print axioms MasterPackage.TwinSectorGPRib.TWIN_GP_TAIL_IFF_TWIN_TRACE
 #print axioms MasterPackage.TwinSectorGPRib.TWIN_TRACE_IFF_CANONICAL_GP
-#print axioms MasterPackage.TwinSectorGPRib.AHVR_TWIN_IFF_CANONICAL_GP
+#print axioms MasterPackage.TwinSectorGPRib.AHVR_TWIN_IFF_CANONICAL_GP_WITH_TWIN_TAIL
 
 end MasterPackage.TwinSectorGPRib
