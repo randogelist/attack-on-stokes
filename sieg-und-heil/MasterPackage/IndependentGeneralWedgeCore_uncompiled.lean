@@ -42,8 +42,12 @@ theorem wedge_im (g : ℂ → ℂ) (hg : DifferentiableOn ℂ g halfPlane)
       (s := uIcc (0 : ℝ) z.im)
       (continuous_mk_const_re z.re).continuousOn
       (fun _ _ => hz')
+  have hhInt : IntervalIntegrable (fun x : ℝ => g (x : ℂ)) volume c z.re :=
+    hh.intervalIntegrable
+  have hvInt : IntervalIntegrable (fun y : ℝ => g (Complex.mk z.re y))
+      volume 0 z.im := hv.intervalIntegrable
   have hi : (∫ x in c..z.re, g (x : ℂ)).im = 0 := by
-    have he := Complex.imCLM.intervalIntegral_comp_comm hh.intervalIntegrable
+    have he := Complex.imCLM.intervalIntegral_comp_comm hhInt
     change (∫ x in c..z.re, (g (x : ℂ)).im) =
       (∫ x in c..z.re, g (x : ℂ)).im at he
     rw [← he]
@@ -53,7 +57,7 @@ theorem wedge_im (g : ℂ → ℂ) (hg : DifferentiableOn ℂ g halfPlane)
         intro x hx
         exact hreal x ((lt_min hc hz').trans_le hx.1)
       _ = 0 := by simp
-  have hr := Complex.reCLM.intervalIntegral_comp_comm hv.intervalIntegrable
+  have hr := Complex.reCLM.intervalIntegral_comp_comm hvInt
   change (∫ y in (0 : ℝ)..z.im, (g (Complex.mk z.re y)).re) =
     (∫ y in (0 : ℝ)..z.im, g (Complex.mk z.re y)).re at hr
   unfold Complex.wedgeIntegral
@@ -153,18 +157,21 @@ theorem disk_bound_of_verticalNorm (g : ℂ → ℂ)
   intro z hz
   have hclosed : closedBall z δ ⊆ ball (c : ℂ) R := by
     intro w hw
+    have hwz : dist w z ≤ δ := mem_closedBall.mp hw
+    have hzc : dist z (c : ℂ) ≤ r := mem_closedBall.mp hz
     have hd : dist w (c : ℂ) ≤ δ + r :=
-      (dist_triangle w z (c : ℂ)).trans (add_le_add hw hz)
+      (dist_triangle w z (c : ℂ)).trans (add_le_add hwz hzc)
     exact hd.trans_lt (by dsimp [δ]; linarith)
   have hzs : z ∈ ball (c : ℂ) R := hclosed (mem_closedBall_self hδ.le)
   have hnorm : ∀ w ∈ sphere z δ, ‖W w‖ ≤ 2 * M * R / δ := by
     intro w hw
     have hwc : w ∈ closedBall z δ := sphere_subset_closedBall hw
     have hwR := hclosed hwc
+    have hwz : dist w z ≤ δ := mem_closedBall.mp hwc
+    have hzc : dist z (c : ℂ) ≤ r := mem_closedBall.mp hz
     have hdist : ‖w - (c : ℂ)‖ ≤ r + δ := by
-      rw [← dist_eq_norm]
-      exact (dist_triangle w z (c : ℂ)).trans
-        (by linarith [show dist w z ≤ δ from hwc])
+      simpa only [dist_eq_norm, add_comm] using
+        (dist_triangle w z (c : ℂ)).trans (add_le_add hwz hzc)
     have hden : δ ≤ R - ‖w - (c : ℂ)‖ := by dsimp [δ] at *; linarith
     have hnum : ‖w - (c : ℂ)‖ ≤ R := by linarith
     calc
