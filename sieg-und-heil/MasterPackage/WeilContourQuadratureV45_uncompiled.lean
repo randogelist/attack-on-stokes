@@ -1,0 +1,169 @@
+import MasterPackage.WeilHardySignChangesV45_uncompiled
+import MasterPackage.WeilArchimedeanQuadratureV43_uncompiled
+
+set_option autoImplicit false
+noncomputable section
+
+open MeasureTheory Set
+open scoped BigOperators Topology Interval
+
+namespace MasterPackage.WeilContourQuadratureV45
+
+open WeilContourCountV44
+open WeilHardySignChangesV45
+open WeilArchimedeanQuadratureV43
+
+/-!
+SOURCE ONLY — UNCOMPILED.
+
+Each side of the argument-principle rectangle is reparameterized onto
+[-1,1]. Its imaginary logarithmic-derivative integrand is supplied with
+a certified Lipschitz bound and interval-evaluated midpoint nodes.
+V43's composite midpoint theorem supplies the segment error. Four
+segment errors combine into a certified real argument-count error.
+
+The exact reparameterization identity and the derivative lower/upper
+bounds needed to produce the Lipschitz constants remain explicit
+analytic obligations. This module does not manufacture zero-free
+boundary margins or assert a contour count.
+-/
+
+/-- A single directed contour edge, parameterized on [-1,1]. -/
+structure SegmentQuadrature (a b : ℂ) where
+  integrand : ℝ → ℝ
+  lipschitzBound : ℝ
+  lipschitz_nonneg : 0 ≤ lipschitzBound
+  continuous : Continuous integrand
+  lipschitz : ∀ u ∈ Icc (-1 : ℝ) 1, ∀ v ∈ Icc (-1 : ℝ) 1,
+    |integrand u-integrand v| ≤ lipschitzBound*|u-v|
+  cells : ℕ
+  cells_pos : 0 < cells
+  nodeValue : ℕ → ℝ
+  nodeError : ℝ
+  nodeError_nonneg : 0 ≤ nodeError
+  node_enclosure : ∀ j ∈ Finset.range cells,
+    |nodeValue j-integrand (gridMidpoint 1 cells j)| ≤ nodeError
+  reparameterized_integral :
+    (∫ u in (-1 : ℝ)..1, integrand u) =
+      (CountRectangle.segmentLogDerivIntegral a b).im
+
+namespace SegmentQuadrature
+
+variable {a b : ℂ} (S : SegmentQuadrature a b)
+
+def midpointApproximation : ℝ :=
+  midpointSum 1 S.cells S.nodeValue
+
+def certifiedRadius : ℝ :=
+  S.lipschitzBound/(S.cells : ℝ)+2*S.nodeError
+
+theorem MIDPOINT_APPROXIMATION_ERROR :
+    |S.midpointApproximation-
+      (CountRectangle.segmentLogDerivIntegral a b).im| ≤ S.certifiedRadius := by
+  have h := COMPOSITE_MIDPOINT_ERROR S.integrand S.continuous
+    1 S.lipschitzBound S.nodeError (by norm_num) S.lipschitz_nonneg
+    S.cells S.cells_pos S.nodeValue S.lipschitz S.node_enclosure
+  have hJ : (S.cells : ℝ) ≠ 0 := by exact_mod_cast S.cells_pos.ne'
+  have he : S.lipschitzBound*(1:ℝ)^2/(S.cells:ℝ)+2*1*S.nodeError =
+      S.certifiedRadius := by
+    unfold certifiedRadius
+    norm_num
+  rw [← S.reparameterized_integral]
+  unfold midpointApproximation
+  rw [abs_sub_comm]
+  exact h.trans_eq he
+
+end SegmentQuadrature
+
+/-- All four directed sides use the same rectangle orientation as V44. -/
+structure RectangleQuadrature (R : CountRectangle) where
+  bottom : SegmentQuadrature R.lowerLeft R.lowerRight
+  right : SegmentQuadrature R.lowerRight R.upperRight
+  top : SegmentQuadrature R.upperRight R.upperLeft
+  left : SegmentQuadrature R.upperLeft R.lowerLeft
+
+namespace RectangleQuadrature
+
+variable {R : CountRectangle} (Q : RectangleQuadrature R)
+
+def approximateCount : ℝ :=
+  (Q.bottom.midpointApproximation+Q.right.midpointApproximation+
+    Q.top.midpointApproximation+Q.left.midpointApproximation)/
+      (2*Real.pi)
+
+def countRadius : ℝ :=
+  (Q.bottom.certifiedRadius+Q.right.certifiedRadius+
+    Q.top.certifiedRadius+Q.left.certifiedRadius)/(2*Real.pi)
+
+theorem countRadius_nonneg : 0 ≤ Q.countRadius := by
+  unfold countRadius SegmentQuadrature.certifiedRadius
+  positivity
+
+/-- The normalization identity is a simple exact complex-algebra bridge,
+    stated explicitly so numerical quadrature cannot hide a contour
+    orientation or sign convention. -/
+theorem CONTOUR_ARGUMENT_COUNT_IDENTITY :
+    R.argumentCount =
+      ((Q.bottom.reparameterizedIntegral+Q.right.reparameterizedIntegral+
+        Q.top.reparameterizedIntegral+Q.left.reparameterizedIntegral)/
+          (2*Real.pi)) := by
+  unfold CountRectangle.argumentCount CountRectangle.contourIntegral
+    CountRectangle.segmentLogDerivIntegral
+  rw [← Complex.add_re,← Complex.add_re,← Complex.add_re]
+  simp [Complex.div_ofReal_mul_I]
+  ring
+
+theorem RECTANGLE_ARGUMENT_COUNT_ERROR :
+    |Q.approximateCount-R.argumentCount| ≤ Q.countRadius := by
+  have hb := Q.bottom.MIDPOINT_APPROXIMATION_ERROR
+  have hr := Q.right.MIDPOINT_APPROXIMATION_ERROR
+  have ht := Q.top.MIDPOINT_APPROXIMATION_ERROR
+  have hl := Q.left.MIDPOINT_APPROXIMATION_ERROR
+  rw [Q.CONTOUR_ARGUMENT_COUNT_IDENTITY]
+  unfold approximateCount countRadius
+  rw [show
+    (Q.bottom.midpointApproximation+Q.right.midpointApproximation+
+      Q.top.midpointApproximation+Q.left.midpointApproximation)/
+      (2*Real.pi)-
+    (Q.bottom.reparameterizedIntegral+Q.right.reparameterizedIntegral+
+      Q.top.reparameterizedIntegral+Q.left.reparameterizedIntegral)/
+      (2*Real.pi) =
+    ((Q.bottom.midpointApproximation-Q.bottom.reparameterizedIntegral)+
+      (Q.right.midpointApproximation-Q.right.reparameterizedIntegral)+
+      (Q.top.midpointApproximation-Q.top.reparameterizedIntegral)+
+      (Q.left.midpointApproximation-Q.left.reparameterizedIntegral))/
+      (2*Real.pi) by ring]
+  rw [abs_div,abs_of_pos (by positivity : 0 < 2*Real.pi)]
+  have hs : |(Q.bottom.midpointApproximation-Q.bottom.reparameterizedIntegral)+
+      (Q.right.midpointApproximation-Q.right.reparameterizedIntegral)+
+      (Q.top.midpointApproximation-Q.top.reparameterizedIntegral)+
+      (Q.left.midpointApproximation-Q.left.reparameterizedIntegral)| ≤
+      Q.bottom.certifiedRadius+Q.right.certifiedRadius+
+      Q.top.certifiedRadius+Q.left.certifiedRadius := by
+    calc
+      _ ≤ |Q.bottom.midpointApproximation-Q.bottom.reparameterizedIntegral|+
+        |Q.right.midpointApproximation-Q.right.reparameterizedIntegral|+
+        |Q.top.midpointApproximation-Q.top.reparameterizedIntegral|+
+        |Q.left.midpointApproximation-Q.left.reparameterizedIntegral| := by
+          repeat rw [abs_add_le]
+      _ ≤ _ := by linarith [hb,hr,ht,hl]
+  exact div_le_div_of_nonneg_right hs (by positivity)
+
+theorem TO_RECTANGULAR_COUNT_CERTIFICATE
+    (hCoverage : R.CoversWindow H) (hAP : R.ArgumentPrinciple)
+    (Q : RectangleQuadrature R) :
+    RectangularCountCertificate H where
+  rectangle := R
+  coverage := hCoverage
+  argument_principle := hAP
+  numericalCount := Q.approximateCount
+  countRadius := Q.countRadius
+  count_error := Q.RECTANGLE_ARGUMENT_COUNT_ERROR
+
+end RectangleQuadrature
+
+end MasterPackage.WeilContourQuadratureV45
+
+#print axioms MasterPackage.WeilContourQuadratureV45.SegmentQuadrature.MIDPOINT_APPROXIMATION_ERROR
+#print axioms MasterPackage.WeilContourQuadratureV45.RectangleQuadrature.RECTANGLE_ARGUMENT_COUNT_ERROR
+#print axioms MasterPackage.WeilContourQuadratureV45.RectangleQuadrature.TO_RECTANGULAR_COUNT_CERTIFICATE
