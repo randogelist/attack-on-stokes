@@ -5,6 +5,7 @@ import MasterPackage.LanglandsCompleteReceipt_uncompiled
 import MasterPackage.LanglandsSpectralMeasure_uncompiled
 import MasterPackage.LanglandsDiagonalOperator_uncompiled
 import MasterPackage.LanglandsResolventArithmetic_uncompiled
+import MasterPackage.LanglandsPositiveTrace_uncompiled
 
 /-!
 # Sieg und Heil: unified parameterized Langlands source surface
