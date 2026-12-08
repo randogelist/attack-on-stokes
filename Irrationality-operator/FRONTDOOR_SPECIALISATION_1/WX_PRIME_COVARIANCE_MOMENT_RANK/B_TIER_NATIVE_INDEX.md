@@ -46,7 +46,7 @@ LeanCutout/NativeMathlib/Mathlib433. Their source availability is established by
 | N05-09 | Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real | Measure.ext_of_integral_eq_on_compactlySupported, integralPositiveLinearMap_inj | Alternative measure-uniqueness route after extending polynomial moment equality to all continuous functions | Regularity and compact-domain instances must be supplied |
 | N05-10 | Mathlib.MeasureTheory.Measure.ResolventTransform | resolventTransform, hasDerivAt_resolventTransform, analyticOn_resolventTransform | Native Stieltjes/resolvent analyticity and derivative infrastructure for later WX07/WX09 transport | Does not prove a prime-indexed measure family or the digit-variation Jacobian |
 | N05-11 | Mathlib.LinearAlgebra.Matrix.Determinant.Basic | Matrix.det and determinant algebra | Convert a selected moment-vector basis into the exact nonzero Jacobian determinant | Matrix entries must first be shown to be the correct covariance moments |
-| N05-12 | Mathlib.LinearAlgebra.LinearIndependent.Basic, Mathlib.LinearAlgebra.FiniteDimensional.Lemmas, Mathlib.LinearAlgebra.Basis.VectorSpace | Linear independence, finite-dimensional basis extension, rank/finrank results | Select d independent late moment vectors from a spanning tail | Cannot establish the moment-tail spanning hypothesis |
+| N05-12 | Mathlib.LinearAlgebra.LinearIndependent.Lemmas, Mathlib.LinearAlgebra.FiniteDimensional.Basic/Lemmas, Mathlib.LinearAlgebra.Basis.VectorSpace | Linear independence, finite-dimensional basis extension, rank/finrank results | Select d independent late moment vectors from a spanning tail | Cannot establish the moment-tail spanning hypothesis; a proof-body candidate is in MomentTailSelection_uncompiled.lean |
 | N05-13 | Mathlib.MeasureTheory.Measure.Prod, Mathlib.MeasureTheory.Integral.Prod, Mathlib.MeasureTheory.Measure.FiniteMeasurePi | Product measures, finite-product integration, independent coordinate laws | Conditional integration over a fixed finite digit block and its complement | The conditioning event must genuinely depend only on the complement |
 | N05-14 | Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass | Null-singleton/no-atom interfaces | Express and propagate the no-atom-at-zero hypothesis | WX04 must actually provide ν_p({0})=0 for the selected limit |
 
@@ -136,7 +136,19 @@ A separate sufficient alternative worth investigating is a **finite-cover block 
 
 This is not yet a replacement for the frozen WX05 contract: WX06 would need the corresponding conditional product-measure estimate, and the finite-cover growth bound must be proved. It is recorded as a possible route, not a closed theorem.
 
-## 6. First work batch for this folder
+## 6. Prepared Lean bridge
+
+[MomentTailSelection_uncompiled.lean](MomentTailSelection_uncompiled.lean) now contains a proof-body candidate for the pure finite-dimensional implication:
+
+\[
+\text{every late moment tail spans }\mathbb R^d
+\Longrightarrow
+\text{there is a distinct }d\text{-index late block with independent moment vectors}.
+\]
+
+It uses the native independent-subfamily/basis-extension route and reindexes the resulting basis by Fin d. The module is registered in the opt-in FrontdoorSpecialisation1 Lake library but is not imported into the top-level receiver. It remains explicitly uncompiled; no Lean elaboration or worker result is claimed.
+
+## 7. First work batch for this folder
 
 1. Preserve the existing WX_PRIME_COVARIANCE_MOMENT_RANK input type.
 2. Formalize the signed covariance measure and the exact derivative/moment identity.
