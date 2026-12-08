@@ -315,3 +315,43 @@ and tail bounds, exact partial-fraction/progression identification, analytic
 nonvanishing and decay, and the sufficiently-large-n parameter selection
 remain uninstantiated. No formal native pass or mathematical promotion is
 claimed.
+
+
+## TRANS_64 — partial-fraction reflection and finite cutoff
+
+The new PoleArithmetic namespace in PearsonPochhammerArithmetic_uncompiled.lean
+formalizes the following source-level steps, using the existing parameter
+record rather than a new abstract moment function.
+
+* rising_reflection, Rn_reflection, sourceQ_reflection:
+  even n, odd s and the shift-set involution theta -> 1-theta give
+  Q(-t-n)=-Q(t) for the concrete symmetrized summand.
+* poleExpansion_reflection, antisymmetrizedCoefficients_reflection:
+  a reflection-compatible array is obtained by replacing a_(r,h) with
+  (a_(r,h)-(-1)^r*a_(r,n-h))/2. On the nonpole domain where the
+  original expansion is exact, it still represents Q. This avoids
+  assuming a separate partial-fraction uniqueness theorem.
+* antisymmetrized_even_poleTotal_zero: all even-order totals cancel.
+* finite_shift_sum, complete_pole_cutoff, odd_pole_cutoff:
+  before taking any limit, the shifted progression cutoff is the
+  sum of the unshifted order totals, a negative finite head, and a
+  moving finite endpoint. No infinite harmonic series is split.
+* scaled_poleExpansion_tendsto, simple_poleTotal_zero_of_decay:
+  the limit of t times a finite pole expansion at t=N+1 is the
+  total simple-pole coefficient. The source degree-to-decay estimate
+  t*Q(t)->0 therefore implies that coefficient is zero.
+* endCorrection_tendsto_zero, shifted_power_summable, odd_pole_tsum:
+  after cancellation, the exact convergent readout is the sum of
+  odd-order Hurwitz power series (r>=3) and the finite head correction.
+
+The coefficient-array existence/readout and the concrete degree-to-decay
+estimate remain to be instantiated for the actual Pochhammer function.
+The coefficient rationality and denominator estimates have not been proved
+by the real-valued pole-array algebra. In particular, proving the individual
+finite corrections integral requires the source-specific arithmetic bounds;
+it is not a consequence of reflection. The final finite dilation
+multiplication formula relating the Hurwitz power series to ordinary zeta
+also remains to be connected to the previous RE receiver.
+
+All new declarations are source-prepared and uncompiled. No new RE is
+declared for the cancellation identities themselves; no evidence promotion.
