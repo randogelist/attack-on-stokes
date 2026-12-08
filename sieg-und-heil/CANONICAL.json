@@ -55,15 +55,15 @@
       "scope": "V9 conditional native work check"
     },
     "latest_finished_diagnostic": {
-      "generation": "master-v22-r5",
-      "source_commit": "1020670e7787decbe37d3736e9fb234e07a4cf49",
-      "request_id": "sieg-master-v22-1020670e-e01-r5",
-      "run_id": 47958227870,
-      "job_id": 147113637543,
+      "generation": "master-v22-r7",
+      "source_commit": "70fe072b2e88bfa0f52f5e0563e94c01eaa47657",
+      "request_id": "sieg-master-v22-70fe072b-e01-r7",
+      "run_id": 47960023155,
+      "job_id": 147119851409,
       "target": "+MasterPackage.CurrentTopDownAuditV22:leanArts",
       "exit_code": 1,
-      "passed_layer": "ScaledReciprocalTailBKQRHerglotzRib",
-      "first_failure": "CoefficientExpansionBKQRHerglotzRib finite-sum parser syntax"
+      "passed_through": "PublicFrontdoorV22, including coefficient, exact-series and interpolating-series ribs",
+      "first_failure": "FrontierV14 missing PublicFrontdoorV21 namespace opening"
     },
     "pre_dispatch_abort": {
       "generation": "master-v22-r6",
@@ -74,17 +74,20 @@
       "reason": "invalid previous release evidence literal; no native request selected"
     },
     "active_submission": {
-      "generation": "master-v22-r7",
-      "source_commit": "70fe072b2e88bfa0f52f5e0563e94c01eaa47657",
-      "request_id": "sieg-master-v22-70fe072b-e01-r7",
+      "generation": "master-v22-r8",
+      "source_commit": "6518c6bfc150db4912df2bb9c89e0b7a780731f6",
+      "request_id": "sieg-master-v22-6518c6bf-e01-r8",
+      "scheduler_commit": "b116e459c32eb470f56acb6581898795bc2c59b8",
+      "run_id": 47960629487,
       "target": "+MasterPackage.CurrentTopDownAuditV22:leanArts",
       "worker": "leaner-e-01",
       "state": "IN_PROGRESS_AT_SINGLE_OBSERVATION"
     },
     "current_source_frontier": {
-      "source_commit": "70fe072b2e88bfa0f52f5e0563e94c01eaa47657",
+      "source_commit": "75a203231d04c0243db816a0c4e6652af1ab4377",
       "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
-      "native_work_check": "NOT_SUBMITTED"
+      "native_work_check": "NOT_SUBMITTED",
+      "note": "V15 through V19 result-type namespace openings repaired in one atomic source commit"
     },
     "final_certification": "NONE",
     "database_admission": "NONE",
