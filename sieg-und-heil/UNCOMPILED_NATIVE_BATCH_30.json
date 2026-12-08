@@ -1,0 +1,211 @@
+{
+  "schema": "sieg-uncompiled-native-batch-v30",
+  "branch": "main",
+  "frozen_source_commit": "0823ae99b3a4f04d65f27a6eae0ee7658fbc3755",
+  "masterpackage_inventory": {
+    "scope": "sieg-und-heil/MasterPackage/*_uncompiled.lean",
+    "exact_frozen_count": 354,
+    "comparison_base": "16784e1decbe2e905675d79f3a2199ce68a304a3",
+    "comparison_status": "ahead",
+    "added_in_scope": [],
+    "removed_in_scope": [],
+    "modified_in_scope": [],
+    "formula": "354 + 0 - 0 = 354"
+  },
+  "odd_zeta_root_inventory": {
+    "directory": "attack-on-zeta-odd",
+    "exact_root_uncompiled_lean_count": 6,
+    "files": [
+      "OddZetaSOLOBOLOAX_uncompiled.lean",
+      "PearsonWindowArithmetic_uncompiled.lean",
+      "OddZetaIrrationalitySpine_uncompiled.lean",
+      "PearsonPublishedFunctional_uncompiled.lean",
+      "OddZetaResearchInputs_uncompiled.lean",
+      "PearsonPochhammerArithmetic_uncompiled.lean"
+    ]
+  },
+  "workflow_contract": {
+    "provider_repository": "randogelist/workflows-paradise",
+    "provider_commit": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false,
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "authorized_workers": [
+      "leaner-e-01",
+      "leaner-e-02"
+    ],
+    "assistant_local_lean_lake_kernel": false,
+    "github_hosted_lean": false,
+    "netcup_lean": false,
+    "fallback": null,
+    "polling": false
+  },
+  "v34": {
+    "stage1c_equality": {
+      "request_id": "sieg-v34-stage1c-equality-5c0edb20-e01-r1",
+      "source_commit": "5c0edb20217a8af0f3b76b58c9242f563faec5a0",
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled:leanArts",
+      "workflow_run": 47990966384,
+      "job": 147222946795,
+      "state": "FINISHED",
+      "exit_code": 0,
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    "stage1d0": {
+      "request_id": "uncompiled-v34-stage1d0-828cfe77-e01-r1-20261208",
+      "source_commit": "828cfe776170132ab3690af1097746585fa164cf",
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV34Stage1D0_uncompiled:leanArts",
+      "workflow_run": 47987549112,
+      "job": 147211669171,
+      "state": "FINISHED",
+      "exit_code": 0,
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    "stage1d1a": {
+      "request_id": "uncompiled-v34-stage1d1a-9fa6f182-e01-r1-20261208",
+      "source_commit": "9fa6f182530e55d00ffe118dba86b63a22bf2967",
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV34Stage1D1A_uncompiled:leanArts",
+      "scheduler_commit": "eae9b1c2bf29790415c177a2d27074e6a275d50c",
+      "workflow_run": 48003286154,
+      "job": 147263414438,
+      "state": "FINISHED",
+      "exit_code": 0,
+      "build_jobs": 8697,
+      "checked_root": "MasterPackage.FiniteLocalObstruction.localRootCount_le_card_of_primitive",
+      "axiom_readout": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    "stage1d1b": {
+      "request_id": "uncompiled-v34-stage1d1b-0823ae99-e01-r1-20261208",
+      "source_commit": "0823ae99b3a4f04d65f27a6eae0ee7658fbc3755",
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV34Stage1D1B_uncompiled:leanArts",
+      "scheduler_commit": "4867fd8b1e8a1f11aab1d5fa6442746b490ce062",
+      "workflow_run": 48006788163,
+      "one_shot_state": "QUEUED",
+      "terminal_result": "UNKNOWN",
+      "downstream_guard": "Do not submit Stage 1D1 aggregate before a matching terminal native work pass for Stage 1D1B."
+    }
+  },
+  "monster": {
+    "sharp_extrema_v2": {
+      "request_id": "uncompiled-monster-sharp-extrema-v2-9fa6f182-e02-r3-20261208",
+      "source_commit": "9fa6f182530e55d00ffe118dba86b63a22bf2967",
+      "worker": "leaner-e-02",
+      "target": "+FactorExtremaMonsterSharpExtremaV2WorkCheck_uncompiled:leanArts",
+      "scheduler_commit": "b882dde20bdeeaaed9b8d0e0fb289d98ce8f025b",
+      "workflow_run": 48002712480,
+      "job": 147261622450,
+      "state": "FINISHED",
+      "exit_code": 0,
+      "build_jobs": 3029,
+      "checked_capstones": [
+        "FactorExtrema.Monster.primeFactorPermutationCount_eq_one_iff_primePower_v2",
+        "FactorExtrema.Monster.all_peelPaths_equal_iff_primePower_v2",
+        "FactorExtrema.Monster.all_wellFoundedPeelPaths_equal_iff_primePower_v2",
+        "FactorExtrema.Monster.MONSTER_THEOREM_SHARP_PATH_COUNT_EXTREMA_ROOT_V2",
+        "FactorExtrema.Monster.MONSTER_THEOREM_SHARP_EXTREMA_TERMINAL_ROOT_V2"
+      ],
+      "axiom_readout": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION"
+    },
+    "prime_intersection": {
+      "request_id": "uncompiled-monster-prime-intersection-0823ae99-e02-r1-20261208",
+      "source_commit": "0823ae99b3a4f04d65f27a6eae0ee7658fbc3755",
+      "worker": "leaner-e-02",
+      "package": "attack-on-primes-prime-intersection",
+      "target": "+FactorExtremaMonsterPrimeIntersectionWorkCheck_uncompiled:leanArts",
+      "scheduler_commit": "7f5adda6d1a9fd9bd2a5cce3ace0d5ca87d718d6",
+      "workflow_run": 48006801301,
+      "one_shot_state": "QUEUED",
+      "terminal_result": "UNKNOWN",
+      "manifest_verified": true,
+      "downstream_guard": "Do not submit RankTwoOrbit before a matching terminal native work pass for PrimeIntersection."
+    }
+  },
+  "odd_zeta": {
+    "resolved_native_passes": [
+      "OddZetaSOLOBOLOAX_uncompiled",
+      "PearsonWindowArithmetic_uncompiled",
+      "OddZetaIrrationalitySpine_uncompiled"
+    ],
+    "published_pearson_r3": {
+      "request_id": "uncompiled-pearson-published-functional-9fa6f182-e02-r3-20261208",
+      "source_commit": "9fa6f182530e55d00ffe118dba86b63a22bf2967",
+      "worker": "leaner-e-02",
+      "target": "+PearsonPublishedFunctional_uncompiled:leanArts",
+      "workflow_run": 48002730724,
+      "job": 147261613196,
+      "state": "FINISHED",
+      "exit_code": 1,
+      "diagnostics": [
+        "A stacked documentation comment produced a declaration-boundary parse failure.",
+        "The final rational reconstruction step did not close by rewriting Rat.num_div_den under multiplication.",
+        "The finite-sum common-scalar transport required an explicit local summand function and sum factorization.",
+        "The inverse-power denominator cancellation required explicit inv_pow and pow_ne_zero normalization."
+      ],
+      "classification": "TARGET_LOCAL_LEAN_FAILURE"
+    },
+    "published_pearson_repair": {
+      "commit": "0823ae99b3a4f04d65f27a6eae0ee7658fbc3755",
+      "source_blob": "b78ca8c00f8670de90bcfda0789ca1de725214a0",
+      "changes": [
+        "Convert the explanatory block before pearsonPowerMatrix from a documentation comment to a regular comment.",
+        "Use congrArg with Rat.num_div_den for rational reconstruction under the common denominator.",
+        "Retain the explicit finite-sum homogeneity proof using a local summand function.",
+        "Normalize inverse powers and provide pow_ne_zero before field_simp."
+      ],
+      "classification": "PREPARED_CODE_NOT_VERIFIED"
+    },
+    "published_pearson_r4": {
+      "request_id": "uncompiled-pearson-published-functional-0823ae99-e02-r4-20261208",
+      "source_commit": "0823ae99b3a4f04d65f27a6eae0ee7658fbc3755",
+      "worker": "leaner-e-02",
+      "target": "+PearsonPublishedFunctional_uncompiled:leanArts",
+      "scheduler_commit": "f67edb43fb93a1989600f673046323daa1756504",
+      "workflow_run": 48006772605,
+      "job": 147274894191,
+      "one_shot_state": "SOURCE_STAGING_IN_PROGRESS",
+      "terminal_result": "UNKNOWN"
+    },
+    "research_inputs": {
+      "target": "+OddZetaResearchInputs_uncompiled:leanArts",
+      "state": "HELD",
+      "guard": "Require a matching terminal native work pass for Published Pearson r4."
+    },
+    "pochhammer_arithmetic": {
+      "target": "+PearsonPochhammerArithmetic_uncompiled:leanArts",
+      "state": "HELD",
+      "guard": "Require a matching native work pass for OddZetaResearchInputs."
+    }
+  },
+  "worker_allocation": {
+    "leaner-e-01": "V34 Stage 1D1B queued at the single observation.",
+    "leaner-e-02": "Published Pearson r4 in source staging; Monster PrimeIntersection queued at their single observations."
+  },
+  "evidence_boundary": {
+    "frozen_count_is_moving_branch_count": false,
+    "filename_presence_is_compilation_evidence": false,
+    "manifest_verification_is_native_work_pass": false,
+    "source_repair_is_native_work_pass": false,
+    "submitted_is_queued_or_running": false,
+    "queued_is_running": false,
+    "running_observation_is_terminal_result": false,
+    "native_exit_zero_is_final_certification": false,
+    "native_work_pass_is_database_admission": false,
+    "native_work_pass_is_published_binary": false,
+    "a_tier_promotion": false,
+    "missing_or_stale_observation": "UNKNOWN"
+  }
+}
