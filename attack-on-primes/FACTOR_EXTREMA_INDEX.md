@@ -70,7 +70,31 @@ square_root_is_unique_fixed
 COMPLEMENT_ORBIT_STRUCTURE
 ```
 
-### 4. Divisor exponent box
+### 4. Divisor-count parity and divisor product
+
+Files:
+
+- [`FactorExtremaDivisorProduct.lean`](FactorExtremaDivisorProduct.lean)
+- [`FactorExtremaDivisorProductWorkCheck.lean`](FactorExtremaDivisorProductWorkCheck.lean)
+
+Complement orbits yield the exact finite arithmetic of the divisor set: the
+cardinality is odd exactly for squares, the product has square
+`n ^ n.divisors.card`, and the usual square/nonsquare product formulas are
+exposed separately.
+
+Principal endpoints:
+
+```text
+odd_card_divisors_iff_support_even
+ODD_CARD_DIVISORS_IFF_SQUARE
+DIVISOR_PRODUCT_SQUARE
+divisorProduct_of_even_card
+DIVISOR_PRODUCT_OF_NONSQUARE
+DIVISOR_PRODUCT_OF_SQUARE_ROOT
+DIVISOR_ORBIT_ARITHMETIC
+```
+
+### 5. Divisor exponent box
 
 Files:
 
@@ -99,7 +123,7 @@ ONE_COORDINATE_BOX_IFF_PRIME_POWER
 DIVISOR_EXPONENT_BOX_STRUCTURE
 ```
 
-### 5. Divisor lattice coordinates
+### 6. Divisor lattice coordinates
 
 Files:
 
@@ -124,7 +148,7 @@ complement_coordinate
 DIVISOR_LATTICE_COORDINATE_STRUCTURE
 ```
 
-### 6. Rank reversal
+### 7. Rank reversal
 
 Files:
 
@@ -142,7 +166,7 @@ RANK_SLICE_CARD_PALINDROMY
 DIVISOR_RANK_PALINDROMY
 ```
 
-### 7. Canonical stripping paths
+### 8. Canonical stripping paths
 
 Files:
 
@@ -169,7 +193,7 @@ greatestPrimeStripStep
 CANONICAL_STRIPPING_PACKAGE
 ```
 
-### 8. Divisor Mellin reflection
+### 9. Divisor Mellin reflection
 
 Files:
 
@@ -186,7 +210,7 @@ MAX_PROPER_MIN_FACTOR_KERNEL_GAUGE
 MELLIN_EXTREMA_DUALITY
 ```
 
-### 9. Gibbs reflection
+### 10. Gibbs reflection
 
 Files:
 
@@ -204,7 +228,7 @@ LOG_DIVISOR_EXPECTATION_ZERO
 GIBBS_COMPLEMENT_DUALITY
 ```
 
-### 10. Prime-support semilattice
+### 11. Prime-support semilattice
 
 Files:
 
@@ -222,7 +246,7 @@ primeSupportWidth_eq_zero_iff_primePower
 TROPICAL_PRIME_SUPPORT_LAWS
 ```
 
-### 11. Coatom product laws
+### 12. Coatom product laws
 
 Files:
 
@@ -237,7 +261,7 @@ LEAST_PRIME_COATOM_MUL_EQ_SCALED_MIN
 TROPICAL_COATOM_LAWS
 ```
 
-### 12. Consolidated capstone
+### 13. Consolidated capstone
 
 Files:
 
@@ -245,9 +269,10 @@ Files:
 - [`FactorExtremaStructuralWorkCheck.lean`](FactorExtremaStructuralWorkCheck.lean)
 
 The pointwise capstone now includes divisor self-duality, square orbit
-structure, exponent-box geometry, divisibility/gcd/lcm coordinates, rank
-palindromy, both canonical stripping orders, Mellin/Gibbs reflection,
-four-corner geometry, and the prime-power collapse criterion.
+structure, divisor-count parity, exact divisor-product formulas, exponent-box
+geometry, divisibility/gcd/lcm coordinates, rank palindromy, both canonical
+stripping orders, Mellin/Gibbs reflection, four-corner geometry, and the
+prime-power collapse criterion.
 
 Capstones:
 
@@ -283,8 +308,6 @@ The following deeper statements remain B-Tier targets unless separately
 promoted into source and compiled:
 
 ```text
-odd divisor count iff square
-product of all divisors
 explicit uniform log-divisor variance
 all Gibbs moment and entropy parity identities
 rank-two equality characterization
