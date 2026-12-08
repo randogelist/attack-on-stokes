@@ -39,14 +39,11 @@ theorem THETA_MOMENT_UNIT_REPARAMETERIZATION
   have hc : 0≤c := by dsimp [c]; linarith
   have he : c+1=T := by dsimp [c]; ring
   have hscale :
-      (∫ u in (0 : ℝ)..1, ((c : ℝ):ℂ) •
-        momentDensity k (1+c*u)) =
-        ((c : ℝ):ℂ) •
-          (∫ u in (0 : ℝ)..1, momentDensity k (1+c*u)) := by
+      (∫ u in (0 : ℝ)..1, c • momentDensity k (1+c*u)) =
+        c • (∫ u in (0 : ℝ)..1, momentDensity k (1+c*u)) := by
     rw [intervalIntegral.integral_smul]
   have hchange :
-      ((c : ℝ):ℂ) •
-        (∫ u in (0 : ℝ)..1, momentDensity k (1+c*u)) =
+      c • (∫ u in (0 : ℝ)..1, momentDensity k (1+c*u)) =
         (∫ t in (0 : ℝ)..c, momentDensity k (1+t)) := by
     rw [show (fun u : ℝ => momentDensity k (1+c*u)) =
       (fun u => momentDensity k (1+(c*u))) by rfl]
