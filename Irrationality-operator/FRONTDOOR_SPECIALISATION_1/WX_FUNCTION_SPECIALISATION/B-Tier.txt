@@ -1,0 +1,150 @@
+WX07 | B-TIER NATIVE PACKAGE INDEX
+===================================
+Project: randogelist/attack-on-stokes
+Branch: main
+Scope: Irrationality-operator/FRONTDOOR_SPECIALISATION_1/WX_FUNCTION_SPECIALISATION
+Subject: Rational function specialization
+Parent target: FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE
+Source inspection: 0ad257c86a99592067c2748d6c5dfe60e1678805
+Foundation: Lean 4.33.0 / vendored NativeMathlib433
+Mathlib source pin: db584cd6d46c92f209a44c0f1c829460d327499d
+Provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78 (unchanged)
+Classification: B-Tier indexed mathematical derivation; uncompiled.
+
+1. FIXED ENDPOINT CONTRACT
+--------------------------
+The frozen WX_FUNCTION_SPECIALISATION proposition says:
+
+  for every d and nonzero Q : QPoly(Option(Fin d)),
+  there are x in Q, x>1, and nonzero q : QPoly(Fin d) such that
+  for every y : Fin d -> C,
+    evalQPoly Q (none -> x, some i -> y_i) = evalQPoly q y.
+
+The variable none represents z; some i represents the i-th response.
+This is the denominator-cleared polynomial specialization contract.
+The existing function_independent_of_scalar_good theorem receives
+this proposition and turns avoidance of all scalar tests into
+FunctionIndependent for the original response family. No new
+spectral or arithmetic measure input is needed for WX07 itself.
+
+2. NATIVE PROJECT PACKAGE INDEX
+-------------------------------
+N00  Core_uncompiled.lean: QPoly, evalQPoly, ScalarTest, scalarEval,
+     FunctionIndependent.
+N01  WX_FUNCTION_SPECIALISATION/Input_uncompiled.lean:
+     frozen proposition and existing scalar-to-function receiver.
+N02  WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE/Input_uncompiled.lean:
+     scalar_bad_null, downstream source of conull scalar avoidance.
+N03  NativeMathlib433 / Mathlib.Algebra.MvPolynomial.Basic,
+     Mathlib.Algebra.MvPolynomial.Eval,
+     Mathlib.Algebra.MvPolynomial.Degrees:
+     polynomial representation and specialization.
+N04  NativeMathlib433 / Mathlib.Algebra.Polynomial.Basic,
+     Mathlib.Algebra.Polynomial.Eval.Defs and polynomial root
+     finiteness infrastructure. Select the precise pinned root API
+     during formalization, not an unverified declaration name.
+N05  NativeMathlib433 / Mathlib.Data.Finsupp and finite-sum
+     infrastructure: split one exponent from a finitely supported
+     exponent vector, regroup finite support and transport evaluation.
+N06  NativeMathlib433 / rational casts, Archimedean and infinite
+     ordered-field infrastructure: choose a rational x>1 outside a
+     finite root set. Natural integers >=2 already suffice.
+N07  NativeMathlib433 / rational-function and fraction-ring
+     infrastructure, optional if a separate public statement over
+     Q(z) is desired rather than the existing denominator-cleared
+     formulation.
+
+3. NUMBERED SUPPLICATIONS (PROPOSED)
+------------------------------------
+WX07.01 supplication_01 / SplitExponent_uncompiled.lean
+  Split an exponent alpha:Option(Fin d)->0 N into its z-exponent k
+  and remaining exponent vector m:Fin d->0 N. Prove that (k,m)
+  determines alpha. Preserve the exact QPoly representation.
+WX07.02 supplication_02 / CoefficientPolynomials_uncompiled.lean
+  Regroup Q into finitely many univariate rational polynomials
+  A_m(z) indexed by remaining monomials. Prove some A_m is nonzero
+  when Q is nonzero; prove the evaluation identity.
+WX07.03 supplication_03 / RationalAvoidance_uncompiled.lean
+  A nonzero univariate polynomial over Q has finitely many roots.
+  Choose x among the integers >=2 avoiding the roots of a selected
+  nonzero A_m. If a separate rational-function formulation is used,
+  simultaneously avoid roots of all finitely many denominators.
+WX07.04 supplication_04 / Specialization_uncompiled.lean
+  Define q by q_m=A_m(x); prove q!=0 and the evaluation identity
+  for every complex y. All constructions are finite.
+WX07.05 main-endpoints / Assembly_uncompiled.lean
+  Construct the exact WX_FUNCTION_SPECIALISATION proposition.
+  Expose the existing functional-independence receiver through the
+  same facade without changing its statement.
+
+4. COMPLETE B-TIER MATHEMATICAL DERIVATION
+-------------------------------------------
+Write Q(z,Y)=sum_(k,m) c_(k,m) z^k Y^m. This sum is finite. Since
+Q!=0 choose a pair (k0,m0) with c_(k0,m0)!=0.
+
+For each remaining monomial m define the univariate polynomial
+A_m(z)=sum_k c_(k,m) z^k. Splitting exponent vectors is injective;
+therefore the coefficient of z^k0 in A_m0 is exactly the original
+nonzero coefficient, and A_m0!=0. A_m0 has finitely many rational
+roots. Choose an integer x>=2 outside that finite set. Put
+
+  q(Y)=sum_m A_m(x)Y^m.
+
+Then q has a nonzero coefficient at m0, and finite distributivity
+gives q(y)=Q(x,y) for every complex y. The argument includes d=0:
+there is a single remaining monomial, the constant monomial.
+
+If Q is originally a nonzero relation with coefficients in Q(z),
+multiply by the product of its finitely many nonzero denominators.
+In the field Q(z), the product is nonzero, so the cleared polynomial
+is nonzero. Avoid the finite roots of that denominator product as
+well as the selected A_m0. This preserves the interpretation at x.
+The existing Lean contract starts after denominator clearing and
+does not require a separate rational-function development.
+
+Thus WX07 follows by elementary polynomial algebra, unconditionally
+as a proposition about the frozen QPoly representation. The
+substantive Lean work is the finite-support regrouping and exact
+evaluation bridge; no research premise is required.
+
+5. PUBLIC SUBPACKAGE STRUCTURE (PROPOSED)
+----------------------------------------
+WX_FUNCTION_SPECIALISATION/
+  SUB_PACKAGE_MAIN.lean
+  Input_uncompiled.lean
+  B-Tier.txt
+  supplication_01/SplitExponent_uncompiled.lean
+  supplication_02/CoefficientPolynomials_uncompiled.lean
+  supplication_03/RationalAvoidance_uncompiled.lean
+  supplication_04/Specialization_uncompiled.lean
+  main-endpoints/Assembly_uncompiled.lean
+
+Preserve the frozen contract. The facade should import the local
+assembly. The existing input theorem may remain in the narrow
+interface module. No source migration is made by this TXT.
+
+6. PUBLIC ENDPOINT REGISTER
+---------------------------
+Existing:
+  WX_FUNCTION_SPECIALISATION
+  function_independent_of_scalar_good
+Proposed:
+  WX07_COEFFICIENT_POLYNOMIAL_NONZERO
+  WX07_RATIONAL_SPECIALIZATION
+  WX07_NATIVE_CONSTRUCTION
+  WX07_FUNCTION_INDEPENDENCE_OF_SCALAR_GOOD
+
+7. RESEARCH AND EVIDENCE BOUNDARY
+---------------------------------
+The mathematical proof above closes the B-Tier derivation of the
+frozen WX07 proposition. There is no independent research
+obligation. The formal producer does not yet exist in the inspected
+source; the existing receiver is conditional on WX07. No Lean
+elaboration or formal verification is asserted. WX07 neither proves
+the scalar-avoidance hypothesis nor the upstream spectral family.
+
+No Lean, Lake, kernel audit, explicit hashing, CI scheduling or worker
+state polling was performed. No worker was assigned for this task.
+No native work pass, final certification, database admission,
+binary publication, provider-pin adoption or project-goal change
+is claimed. This commit adds the TXT index only.
