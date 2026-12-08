@@ -121,7 +121,7 @@ theorem cellMean_centering (f g : ℕ → ℝ) (N : ℕ) :
   simp_rw [he, Finset.sum_add_distrib, Finset.sum_sub_distrib,
     ← Finset.mul_sum]
   simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-  field_simp [hN] <;> ring
+  field_simp [hN]
 
 theorem WHEEL_PRODUCT_CENTERING_IDENTITY (A : ℕ → ℝ) (N : ℕ) :
     wheelProductMean A N =
@@ -197,6 +197,22 @@ theorem twin_start_mod_six {n : ℕ} (ht : AttackOnTPC.TwinAt n) :
       · omega
       · omega
     rw [Nat.dvd_iff_mod_eq_zero] at hn2 hn3 hshift3
+    have hnmod2 : n % 2 = 1 := by
+      have hlt := Nat.mod_lt n (by decide : 0 < 2)
+      omega
+    have hnmod3not1 : n % 3 ≠ 1 := by
+      intro h1
+      apply hshift3
+      rw [Nat.add_mod, h1]
+      decide
+    have hnmod3 : n % 3 = 2 := by
+      have hlt := Nat.mod_lt n (by decide : 0 < 3)
+      omega
+    have hr2 : (n % 6) % 2 = n % 2 :=
+      Nat.mod_mod_of_dvd n (by decide : 2 ∣ 6)
+    have hr3 : (n % 6) % 3 = n % 3 :=
+      Nat.mod_mod_of_dvd n (by decide : 3 ∣ 6)
+    have hrlt := Nat.mod_lt n (by decide : 0 < 6)
     omega
 
 /-- Product of two exact readouts is the literal logarithmic pair summand. -/
@@ -289,7 +305,7 @@ theorem WHEEL_SIX_EXACT_LOG_MASS
           (∑ m ∈ Finset.range M, leftCell A m * rightCell A m) =
         exceptionalTwinMass + (M : ℝ) *
           ((∑ m ∈ Finset.range M, leftCell A m * rightCell A m)/(M : ℝ))
-      field_simp [hden] <;> ring
+      field_simp [hden]
 
 theorem exceptionalTwinMass_nonneg : 0 ≤ exceptionalTwinMass := by
   unfold exceptionalTwinMass
