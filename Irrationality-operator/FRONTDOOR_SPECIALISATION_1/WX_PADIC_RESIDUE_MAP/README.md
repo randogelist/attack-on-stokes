@@ -34,6 +34,63 @@ The paper's local blocks are inputs for this derivation, not a definition of the
 
 Derive the exact residue operator on a specified rational polynomial space. Distinguish rational linear equalities from congruence conditions on a lattice; a congruence kernel is not automatically a Q-linear subspace.
 
+## Exact coordinate-kernel refinement
+
+[CoordinateKernel_uncompiled.lean](CoordinateKernel_uncompiled.lean)
+constructs an isolating row for every selected column. If \(K\ge p\)
+and \(q=p^{\lfloor\log_pK\rfloor}\), then:
+
+* For each positive multiple \(t\le K\) of \(q\), the order-seven
+  row with probe \(t\) and pole \(-q\) has a nonzero entry in column
+  \(t\) and zero entries in all other columns.
+* For \(t=0\), use the order-six row with probe \(q\) and pole \(-q\).
+  The source interval forces any active column to be less than \(q\);
+  the deepest-layer condition forces it to be divisible by \(q\).
+  Hence the only active column is zero, with nonzero entry
+  \(1/(6q^7)\).
+
+Conversely all selected rows vanish outside these columns. Thus the
+literal rational kernel is
+\[
+  C_{p,K}=\{v:\ v_{jq}=0\text{ for }0\le j\le\lfloor K/q\rfloor\}.
+\]
+Taking one isolating row per selected column gives a diagonal
+invertible submatrix. Counting the selected column indices yields
+\[
+  \operatorname{rank}R_{p,K}=1+\lfloor K/q\rfloor,\qquad
+  \dim C_{p,K}=K-\lfloor K/q\rfloor .
+\]
+When the depth is zero, the selected matrix is zero instead; these
+positive-depth rank and nullity formulas are not asserted for \(K<p\).
+
+The strengthened exact intersection estimate is
+\[
+\dim(V\cap C_{p,K})\ge
+  \dim V-1-\lfloor K/q\rfloor.
+\]
+At fixed \(p\) this remains a bounded-codimension restriction. The
+coordinate formula makes the possible collapse of prime distinctions
+under common spectral scaling especially transparent; it does not
+settle WX04 or WX05.
+
+### Single import surface
+
+Downstream modules should import
+`FRONTDOOR_SPECIALISATION_1.WX_PADIC_RESIDUE_MAP.Assembly_uncompiled`
+for this candidate. The existing public signatures remain unchanged;
+the additional public declarations in namespace
+`NumberTheory.FrontdoorSpecialisation1` are:
+
+- `WX01_EXACT_KERNEL`
+- `WX01_EXACT_RANK`
+- `WX01_EXACT_NULLITY`
+- `WX01_INTERSECTION_EXACT_LOWER`
+
+These declarations use the original \(K=7h\) coefficient carrier.
+The proof modules are registered in the opt-in library. Source
+readback and mathematical derivation are not native compilation
+evidence.
+
 ## B-Tier native package index
 
 The dependency and source map is recorded in [B_TIER_NATIVE_INDEX.md](B_TIER_NATIVE_INDEX.md). It distinguishes verified native library APIs from source-level research inputs and leaves the source-to-matrix construction explicitly open.
