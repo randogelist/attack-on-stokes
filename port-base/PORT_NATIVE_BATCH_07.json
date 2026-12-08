@@ -1,0 +1,539 @@
+{
+  "schema": "port-base-native-work-batch-v7",
+  "branch": "main",
+  "previous": "port-base/PORT_NATIVE_BATCH_06.json",
+  "frozen_source": "216682ddd7297884023c558ddb167efc2a8c3e9c",
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "scheduler_commit": "45ab0f0ea89f4611b862ee7c31aafb4ffdafd1bf",
+  "scheduler_observation": {
+    "run": 48016633308,
+    "state": "QUEUED",
+    "terminal_native_results": "UNKNOWN",
+    "targets": [
+      {
+        "worker": "leaner-e-01",
+        "request": "port-base-odd-zeta-analysis-b3201b12-e01-r2-20261208",
+        "target": "+PortBaseAnalysis_uncompiled:leanArts"
+      },
+      {
+        "worker": "leaner-e-02",
+        "request": "port-base-odd-zeta-numerics-b3201b12-e02-r2-20261208",
+        "target": "+PortBaseNumerics_uncompiled:leanArts"
+      }
+    ]
+  },
+  "static_scan": {
+    "scope": "all Lean files under port-base",
+    "tree": "e40729c8fcaf339e11c7c2de6b1336cf4a903a9d",
+    "lean_file_count": 99,
+    "upstream_file_count": 92,
+    "known_unavailable_identifiers": [
+      "ite_eq_left",
+      "ite_eq_right"
+    ],
+    "occurrences": 0,
+    "classification": "STATIC_CHECK_NOT_NATIVE_WORK_PASS",
+    "new_source_repairs": 0
+  },
+  "dependency_graph": {
+    "scope": "explicit source imports among port-base modules only; excludes Mathlib/Batteries/project external imports",
+    "modules": {
+      "OddZeta.Algebra.PartialFractions": [],
+      "OddZeta.Analysis.Contour": [],
+      "OddZeta.Analysis.CotSeries": [],
+      "OddZeta.Analysis.Laplace": [],
+      "OddZeta.Analysis.Stirling": [],
+      "OddZeta.Analysis.VerticalLine": [],
+      "OddZeta.Analytic.DeformAux": [
+        "OddZeta.Analytic.Defs",
+        "OddZeta.Analysis.CotSeries",
+        "OddZeta.Analysis.Contour"
+      ],
+      "OddZeta.Analytic.Defs": [
+        "OddZeta.Setup.Rational",
+        "OddZeta.Analysis.Stirling",
+        "OddZeta.Analytic.GammaAux"
+      ],
+      "OddZeta.Analytic.GammaAux": [
+        "OddZeta.Analysis.Stirling"
+      ],
+      "OddZeta.Analytic.IntegralRep": [
+        "OddZeta.Analytic.Defs",
+        "OddZeta.Analysis.CotSeries",
+        "OddZeta.Analysis.VerticalLine",
+        "OddZeta.Analytic.IntegralRepAux"
+      ],
+      "OddZeta.Analytic.IntegralRepAux": [
+        "OddZeta.Analysis.VerticalLine"
+      ],
+      "OddZeta.Analytic.Saddle": [
+        "OddZeta.Analytic.IntegralRep",
+        "OddZeta.Analysis.Contour",
+        "OddZeta.Analysis.Laplace",
+        "OddZeta.Analytic.DeformAux"
+      ],
+      "OddZeta.Analytic.Saddle2": [
+        "OddZeta.Analytic.Saddle2Aux2"
+      ],
+      "OddZeta.Analytic.Saddle2Aux": [
+        "OddZeta.Analytic.SaddleAsymp"
+      ],
+      "OddZeta.Analytic.Saddle2Aux2": [
+        "OddZeta.Analytic.Saddle2Aux"
+      ],
+      "OddZeta.Analytic.SaddleAsymp": [
+        "OddZeta.Analytic.Saddle",
+        "OddZeta.Analytic.SaddleAux4"
+      ],
+      "OddZeta.Analytic.SaddleAux": [
+        "OddZeta.Analytic.Defs",
+        "OddZeta.Analysis.CotSeries"
+      ],
+      "OddZeta.Analytic.SaddleAux2": [
+        "OddZeta.Analytic.Saddle",
+        "OddZeta.Analytic.SaddleAux"
+      ],
+      "OddZeta.Analytic.SaddleAux3": [
+        "OddZeta.Analytic.SaddleAux2"
+      ],
+      "OddZeta.Analytic.SaddleAux4": [
+        "OddZeta.Analytic.SaddleAux3"
+      ],
+      "OddZeta.Arith.Bricks": [
+        "OddZeta.Arith.Valuation"
+      ],
+      "OddZeta.Arith.Delta": [
+        "OddZeta.Setup.Rational",
+        "OddZeta.Arith.Bricks",
+        "OddZeta.Phi.Defs",
+        "OddZeta.Arith.DeltaAux"
+      ],
+      "OddZeta.Arith.DeltaAux": [
+        "OddZeta.Setup.Rational",
+        "OddZeta.Arith.Bricks",
+        "OddZeta.Phi.Defs"
+      ],
+      "OddZeta.Arith.DeltaGrowth": [
+        "OddZeta.Arith.Delta",
+        "OddZeta.PNT.Main"
+      ],
+      "OddZeta.Arith.Valuation": [],
+      "OddZeta.Basic": [],
+      "OddZeta.Cert.CaseA": [
+        "OddZeta.Cert.SaddleData"
+      ],
+      "OddZeta.Cert.CaseB": [
+        "OddZeta.Cert.SaddleData"
+      ],
+      "OddZeta.Cert.Machinery": [
+        "OddZeta.Cert.SaddleNum"
+      ],
+      "OddZeta.Cert.Saddle": [
+        "OddZeta.Analytic.Saddle",
+        "OddZeta.Cert.CaseA",
+        "OddZeta.Cert.CaseB"
+      ],
+      "OddZeta.Cert.SaddleData": [
+        "OddZeta.Cert.Machinery"
+      ],
+      "OddZeta.Cert.SaddleNum": [
+        "OddZeta.Cert.Tools",
+        "OddZeta.Numerics.IntervalComplex"
+      ],
+      "OddZeta.Cert.Tools": [
+        "OddZeta.Cert.ToolsAux2",
+        "OddZeta.Cert.ToolsAux3",
+        "OddZeta.Cert.ToolsAux4"
+      ],
+      "OddZeta.Cert.ToolsAux1": [
+        "OddZeta.Analytic.Saddle"
+      ],
+      "OddZeta.Cert.ToolsAux2": [
+        "OddZeta.Cert.ToolsAux1"
+      ],
+      "OddZeta.Cert.ToolsAux3": [
+        "OddZeta.Cert.ToolsAux1"
+      ],
+      "OddZeta.Cert.ToolsAux4": [
+        "OddZeta.Cert.ToolsAux1"
+      ],
+      "OddZeta.Family.Arith": [
+        "OddZeta.Family.PhiBase",
+        "OddZeta.Family.Defs",
+        "OddZeta.Arith.DeltaGrowth"
+      ],
+      "OddZeta.Family.Cert": [
+        "OddZeta.Family.CertSmall",
+        "OddZeta.Family.CertLarge"
+      ],
+      "OddZeta.Family.CertDef": [
+        "OddZeta.Analytic.Saddle2",
+        "OddZeta.Family.Phase"
+      ],
+      "OddZeta.Family.CertLarge": [
+        "OddZeta.Family.CertDef",
+        "OddZeta.Family.Regions",
+        "OddZeta.Family.LargePath"
+      ],
+      "OddZeta.Family.CertSmall": [
+        "OddZeta.Family.CertDef",
+        "OddZeta.Family.Regions",
+        "OddZeta.Family.SmallSound",
+        "OddZeta.Family.SmallChk1",
+        "OddZeta.Family.SmallChk2",
+        "OddZeta.Family.SmallChk3",
+        "OddZeta.Family.SmallChk4",
+        "OddZeta.Family.SmallChk5",
+        "OddZeta.Family.SmallChk6",
+        "OddZeta.Family.SmallChk7",
+        "OddZeta.Family.SmallChk8",
+        "OddZeta.Family.SmallChk9",
+        "OddZeta.Family.SmallChk10"
+      ],
+      "OddZeta.Family.Defs": [
+        "OddZeta.Arith.Delta"
+      ],
+      "OddZeta.Family.LargeAux": [
+        "OddZeta.Family.Phase",
+        "OddZeta.Cert.Tools"
+      ],
+      "OddZeta.Family.LargeBounds": [
+        "OddZeta.Family.LargeSaddle"
+      ],
+      "OddZeta.Family.LargeNum": [
+        "OddZeta.Family.LargeAux",
+        "OddZeta.Numerics.Interval"
+      ],
+      "OddZeta.Family.LargePath": [
+        "OddZeta.Family.LargeBounds",
+        "OddZeta.Family.Regions",
+        "OddZeta.Cert.ToolsAux3"
+      ],
+      "OddZeta.Family.LargeSaddle": [
+        "OddZeta.Family.LargeNum"
+      ],
+      "OddZeta.Family.Num": [
+        "OddZeta.Family.Phase",
+        "OddZeta.Cert.SaddleNum"
+      ],
+      "OddZeta.Family.Phase": [
+        "OddZeta.Family.Defs",
+        "OddZeta.Analytic.Saddle"
+      ],
+      "OddZeta.Family.PhiBase": [
+        "OddZeta.Phi.Sum"
+      ],
+      "OddZeta.Family.Regions": [
+        "OddZeta.Family.Phase",
+        "OddZeta.Family.RegionsCert"
+      ],
+      "OddZeta.Family.RegionsCert": [
+        "OddZeta.Family.Num"
+      ],
+      "OddZeta.Family.SmallMach": [
+        "OddZeta.Family.SmallSeg",
+        "OddZeta.Family.CertDef",
+        "OddZeta.Family.Regions"
+      ],
+      "OddZeta.Family.SmallSeg": [
+        "OddZeta.Family.Num",
+        "OddZeta.Cert.Machinery"
+      ],
+      "OddZeta.Family.SmallSound": [
+        "OddZeta.Family.SmallMach"
+      ],
+      "OddZeta.Final.Assembly": [],
+      "OddZeta.Final.Cases": [
+        "OddZeta.Final.Main",
+        "OddZeta.Cert.Saddle",
+        "OddZeta.Phi.Sum"
+      ],
+      "OddZeta.Final.Family": [
+        "OddZeta.Final.Main2",
+        "OddZeta.Family.Arith",
+        "OddZeta.Family.Cert",
+        "OddZeta.Final.Cases"
+      ],
+      "OddZeta.Final.Main": [
+        "OddZeta.Final.Assembly",
+        "OddZeta.Analytic.SaddleAsymp",
+        "OddZeta.Arith.DeltaGrowth"
+      ],
+      "OddZeta.Final.Main2": [
+        "OddZeta.Final.Assembly",
+        "OddZeta.Analytic.Saddle2",
+        "OddZeta.Arith.DeltaGrowth"
+      ],
+      "OddZeta.Numerics.Core": [
+        "OddZeta.Numerics.SeriesBounds"
+      ],
+      "OddZeta.Numerics.Interval": [
+        "OddZeta.Numerics.Tables"
+      ],
+      "OddZeta.Numerics.IntervalComplex": [
+        "OddZeta.Numerics.Interval"
+      ],
+      "OddZeta.Numerics.IntervalTest": [
+        "OddZeta.Numerics.IntervalComplex"
+      ],
+      "OddZeta.Numerics.SeriesBounds": [],
+      "OddZeta.Numerics.Tables": [
+        "OddZeta.Numerics.Core"
+      ],
+      "OddZeta.Phi.Check": [
+        "OddZeta.Phi.Defs"
+      ],
+      "OddZeta.Phi.DataA": [
+        "OddZeta.Phi.Check"
+      ],
+      "OddZeta.Phi.DataB": [
+        "OddZeta.Phi.Check"
+      ],
+      "OddZeta.Phi.Defs": [],
+      "OddZeta.Phi.Sum": [
+        "OddZeta.Phi.DataA",
+        "OddZeta.Phi.DataB"
+      ],
+      "OddZeta.PNT.Fourier": [
+        "OddZeta.PNT.Sobolev"
+      ],
+      "OddZeta.PNT.Main": [
+        "OddZeta.PNT.Wiener"
+      ],
+      "OddZeta.PNT.SmoothExistence": [],
+      "OddZeta.PNT.Sobolev": [],
+      "OddZeta.PNT.Wiener": [
+        "OddZeta.PNT.Fourier",
+        "OddZeta.PNT.SmoothExistence"
+      ],
+      "OddZeta.Setup.Params": [],
+      "OddZeta.Setup.Rational": [
+        "OddZeta.Setup.Params",
+        "OddZeta.Algebra.PartialFractions"
+      ],
+      "OddZeta.Family.SmallChk1": [
+        "OddZeta.Family.SmallMach"
+      ],
+      "OddZeta.Family.SmallChk2": [
+        "OddZeta.Family.SmallMach"
+      ],
+      "OddZeta.Family.SmallChk3": [
+        "OddZeta.Family.SmallMach"
+      ],
+      "OddZeta.Family.SmallChk4": [
+        "OddZeta.Family.SmallMach"
+      ],
+      "OddZeta.Family.SmallChk5": [
+        "OddZeta.Family.SmallMach"
+      ],
+      "OddZeta.Family.SmallChk6": [
+        "OddZeta.Family.SmallMach"
+      ],
+      "OddZeta.Family.SmallChk7": [
+        "OddZeta.Family.SmallMach"
+      ],
+      "OddZeta.Family.SmallChk8": [
+        "OddZeta.Family.SmallMach"
+      ],
+      "OddZeta.Family.SmallChk9": [
+        "OddZeta.Family.SmallMach"
+      ],
+      "OddZeta.Family.SmallChk10": [
+        "OddZeta.Family.SmallMach"
+      ],
+      "OddZeta": [
+        "OddZeta.Basic"
+      ],
+      "Solution": [
+        "OddZeta.Final.Cases"
+      ],
+      "Solution6r": [
+        "OddZeta.Final.Family"
+      ],
+      "PortBaseFoundation_uncompiled": [],
+      "PortBasePNT_uncompiled": [
+        "OddZeta.PNT.Main"
+      ],
+      "PortBaseArithmetic_uncompiled": [
+        "OddZeta.Arith.Delta"
+      ],
+      "PortBaseAnalysis_uncompiled": [
+        "OddZeta.Analysis.Stirling",
+        "OddZeta.Analysis.Contour",
+        "OddZeta.Analysis.CotSeries",
+        "OddZeta.Analysis.Laplace",
+        "OddZeta.Analysis.VerticalLine"
+      ],
+      "PortBaseNumerics_uncompiled": [
+        "OddZeta.Numerics.IntervalComplex"
+      ],
+      "PortBaseCofinal_uncompiled": [
+        "Solution6r"
+      ],
+      "PortBaseProjectAdapter_uncompiled": [
+        "PortBaseCofinal_uncompiled"
+      ]
+    },
+    "project_adapter_external_imports": [
+      "OddZetaIrrationalitySpine_uncompiled"
+    ],
+    "closure_counts": {
+      "Solution6r": 88,
+      "PortBaseCofinal_uncompiled": 89,
+      "PortBaseProjectAdapter_uncompiled": 90,
+      "OddZeta.Family.Arith": 21,
+      "OddZeta.Analytic.Saddle2": 22,
+      "OddZeta.Family.CertSmall": 59,
+      "OddZeta.Family.CertLarge": 50
+    },
+    "solution6r_modules": [
+      "OddZeta.Final.Assembly",
+      "OddZeta.Setup.Params",
+      "OddZeta.Algebra.PartialFractions",
+      "OddZeta.Setup.Rational",
+      "OddZeta.Analysis.Stirling",
+      "OddZeta.Analytic.GammaAux",
+      "OddZeta.Analytic.Defs",
+      "OddZeta.Analysis.CotSeries",
+      "OddZeta.Analysis.VerticalLine",
+      "OddZeta.Analytic.IntegralRepAux",
+      "OddZeta.Analytic.IntegralRep",
+      "OddZeta.Analysis.Contour",
+      "OddZeta.Analysis.Laplace",
+      "OddZeta.Analytic.DeformAux",
+      "OddZeta.Analytic.Saddle",
+      "OddZeta.Analytic.SaddleAux",
+      "OddZeta.Analytic.SaddleAux2",
+      "OddZeta.Analytic.SaddleAux3",
+      "OddZeta.Analytic.SaddleAux4",
+      "OddZeta.Analytic.SaddleAsymp",
+      "OddZeta.Analytic.Saddle2Aux",
+      "OddZeta.Analytic.Saddle2Aux2",
+      "OddZeta.Analytic.Saddle2",
+      "OddZeta.Arith.Valuation",
+      "OddZeta.Arith.Bricks",
+      "OddZeta.Phi.Defs",
+      "OddZeta.Arith.DeltaAux",
+      "OddZeta.Arith.Delta",
+      "OddZeta.PNT.Sobolev",
+      "OddZeta.PNT.Fourier",
+      "OddZeta.PNT.SmoothExistence",
+      "OddZeta.PNT.Wiener",
+      "OddZeta.PNT.Main",
+      "OddZeta.Arith.DeltaGrowth",
+      "OddZeta.Final.Main2",
+      "OddZeta.Phi.Check",
+      "OddZeta.Phi.DataA",
+      "OddZeta.Phi.DataB",
+      "OddZeta.Phi.Sum",
+      "OddZeta.Family.PhiBase",
+      "OddZeta.Family.Defs",
+      "OddZeta.Family.Arith",
+      "OddZeta.Family.Phase",
+      "OddZeta.Family.CertDef",
+      "OddZeta.Cert.ToolsAux1",
+      "OddZeta.Cert.ToolsAux2",
+      "OddZeta.Cert.ToolsAux3",
+      "OddZeta.Cert.ToolsAux4",
+      "OddZeta.Cert.Tools",
+      "OddZeta.Numerics.SeriesBounds",
+      "OddZeta.Numerics.Core",
+      "OddZeta.Numerics.Tables",
+      "OddZeta.Numerics.Interval",
+      "OddZeta.Numerics.IntervalComplex",
+      "OddZeta.Cert.SaddleNum",
+      "OddZeta.Family.Num",
+      "OddZeta.Family.RegionsCert",
+      "OddZeta.Family.Regions",
+      "OddZeta.Cert.Machinery",
+      "OddZeta.Family.SmallSeg",
+      "OddZeta.Family.SmallMach",
+      "OddZeta.Family.SmallSound",
+      "OddZeta.Family.SmallChk1",
+      "OddZeta.Family.SmallChk2",
+      "OddZeta.Family.SmallChk3",
+      "OddZeta.Family.SmallChk4",
+      "OddZeta.Family.SmallChk5",
+      "OddZeta.Family.SmallChk6",
+      "OddZeta.Family.SmallChk7",
+      "OddZeta.Family.SmallChk8",
+      "OddZeta.Family.SmallChk9",
+      "OddZeta.Family.SmallChk10",
+      "OddZeta.Family.CertSmall",
+      "OddZeta.Family.LargeAux",
+      "OddZeta.Family.LargeNum",
+      "OddZeta.Family.LargeSaddle",
+      "OddZeta.Family.LargeBounds",
+      "OddZeta.Family.LargePath",
+      "OddZeta.Family.CertLarge",
+      "OddZeta.Family.Cert",
+      "OddZeta.Final.Main",
+      "OddZeta.Cert.SaddleData",
+      "OddZeta.Cert.CaseA",
+      "OddZeta.Cert.CaseB",
+      "OddZeta.Cert.Saddle",
+      "OddZeta.Final.Cases",
+      "OddZeta.Final.Family",
+      "Solution6r"
+    ],
+    "upstream_modules_outside_solution6r": [
+      "OddZeta",
+      "OddZeta.Basic",
+      "OddZeta.Numerics.IntervalTest",
+      "Solution"
+    ],
+    "native_imported_modules_observed_built": [
+      "OddZeta.PNT.SmoothExistence",
+      "OddZeta.PNT.Sobolev",
+      "OddZeta.PNT.Fourier",
+      "OddZeta.PNT.Wiener",
+      "OddZeta.PNT.Main",
+      "OddZeta.Setup.Params",
+      "OddZeta.Phi.Defs",
+      "OddZeta.Arith.Valuation",
+      "OddZeta.Algebra.PartialFractions",
+      "OddZeta.Setup.Rational",
+      "OddZeta.Arith.Bricks",
+      "OddZeta.Arith.DeltaAux",
+      "OddZeta.Arith.Delta",
+      "OddZeta.Arith.DeltaGrowth",
+      "OddZeta.Final.Assembly"
+    ],
+    "native_built_in_solution6r": 15
+  },
+  "next_release_order": [
+    {
+      "target": "OddZeta.Family.Arith",
+      "guard": "PNT and arithmetic DeltaGrowth passed; authorized worker available"
+    },
+    {
+      "target": "OddZeta.Analytic.Saddle2",
+      "guard": "Analytical foundation passes"
+    },
+    {
+      "target": "OddZeta.Cert.SaddleNum",
+      "guard": "Numerical intervals and analytic Saddle passed or included by exact build"
+    },
+    {
+      "target": "OddZeta.Family.CertSmall / OddZeta.Family.CertLarge",
+      "guard": "Shared analytical and numerical dependencies passed"
+    },
+    {
+      "target": "OddZeta.Final.Family / Solution6r",
+      "guard": "Family.Arith and both certificate regimes plus Final.Cases dependencies passed"
+    },
+    {
+      "target": "PortBaseProjectAdapter_uncompiled",
+      "guard": "Solution6r and cofinal transport passed; project source exact imports checked"
+    }
+  ],
+  "held_workers": {
+    "03": "Private-source authentication enrollment unverified.",
+    "04": "Same."
+  },
+  "initial_front_pass_count": 2,
+  "source_repairs_this_batch": 0,
+  "new_requests_this_batch": 0,
+  "decision": "Do not duplicate queued analysis/numerics requests. Preserve their exact source and await fresh user-directed reconciliation, not polling. Prepared dependency release order only.",
+  "final_certification": "NOT_ESTABLISHED"
+}
