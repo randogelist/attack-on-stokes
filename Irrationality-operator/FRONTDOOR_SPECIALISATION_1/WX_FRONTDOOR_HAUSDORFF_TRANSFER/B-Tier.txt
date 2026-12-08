@@ -1,0 +1,177 @@
+WX08 | B-TIER NATIVE PACKAGE INDEX
+===================================
+Project: randogelist/attack-on-stokes
+Branch: main
+Scope: Irrationality-operator/FRONTDOOR_SPECIALISATION_1/WX_FRONTDOOR_HAUSDORFF_TRANSFER
+Subject: Critical Hausdorff null transfer
+Parent target: FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE
+Source inspection: 0ad257c86a99592067c2748d6c5dfe60e1678805
+Foundation: Lean 4.33.0 / vendored NativeMathlib433
+Mathlib source pin: db584cd6d46c92f209a44c0f1c829460d327499d
+Provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78 (unchanged)
+Classification: B-Tier indexed mathematical derivation; uncompiled.
+
+1. FIXED ENDPOINT CONTRACT
+--------------------------
+Fix b>=2 and 0<s<1. Let C=DigitCode b s with its actual uniform
+product probability mu=codeLaw b hb s. Let phi=codeValue b s.
+The frozen proposition WX_FRONTDOOR_HAUSDORFF_TRANSFER requires
+for EVERY set E subset C, without assuming E measurable,
+
+  mu(E)=0  ->  hausdorffMeasure s (phi '' E)=0.
+
+This is an outer-measure null-set transfer. Use the actual digit
+coding, not an arbitrary measure on H. Injectivity of phi is not
+needed. The exact prefix-cylinder estimates from the parent
+FRONTDOOR package are the direct mathematical inputs.
+
+2. NATIVE PROJECT PACKAGE INDEX
+-------------------------------
+N00  Frontdoor.Definitions: actual denominator, alphabet, H.
+N01  Frontdoor.CodingMeasureEdge: DigitCode, codeDigits, codeValue,
+     continuous_codeValue, measurable_codeValue, codeLaw,
+     codeLaw_isProbabilityMeasure, codeCylinder, codeCylinder_mass.
+     Exact uniform prefix-cylinder probability.
+N02  Frontdoor.FiniteCoverEdge: PrefixDigits, prefixInterval,
+     prefixDigits_card, prefixInterval_ediam.
+N03  Frontdoor.NativeCodingMeasure: codeValue_mem_prefixInterval,
+     codingMeasure_grid_bound, exists_probability_measure_grid.
+     The first is the exact image containment needed here.
+N04  Frontdoor.NativeHausdorffUpper:
+     coverWidth_tendsto_zero, prefixInterval_sum_ediam_rpow,
+     native_hausdorffMeasure_upper, native_hausdorffMeasure_finite.
+     Reuse scale conventions, diameter and cover machinery; total
+     finiteness alone is not the null-transfer conclusion.
+N05  Frontdoor.ConcreteScaleLimit: concrete_scale_product_limit.
+     Actual prefixCount(n)*coverWidth(n)^s tends to a finite positive
+     limit, from the concrete summability proofs.
+N06  Frontdoor.VariableTailEdge, Frontdoor.DenominatorEdge,
+     Frontdoor.CubicGrowthEdge: prefix tails and shrinkage.
+N07  NativeMathlib433 / product topology and measure regularity.
+     Countable product of finite discrete spaces is compact,
+     metrizable and second countable; the Borel probability is
+     outer regular on this space. Obtain a small open cover of
+     every outer-null set, using a measurable null envelope if
+     required by the precise native regularity API.
+N08  NativeMathlib433 / finite prefixes, countable unions and
+     countable additivity; prefix-antichain disjoint cylinder cover.
+     Select the exact pinned modules and declarations in implementation.
+N09  NativeMathlib433 / Hausdorff measure and metric outer measure.
+     Diameter-restricted countable covers, ENNReal sums and
+     passage from all small scales to hausdorffMeasure.
+N10  WX_FRONTDOOR_HAUSDORFF_TRANSFER/Input_uncompiled.lean:
+     frozen null-transfer proposition.
+N11  Main_uncompiled.lean, ConditionalMain_uncompiled.lean:
+     consumers; final exceptional-set assembly uses this proposition.
+
+3. NUMBERED SUPPLICATIONS (PROPOSED)
+------------------------------------
+WX08.01 supplication_01 / CylinderReadout_uncompiled.lean
+  For each prefix v of length n, the exact code cylinder C_v has
+  mu(C_v)=1/N_n, where N_n=prefixCount b s n. Its code image lies
+  in the exact prefixInterval I_v, of diameter D_n=coverWidth b s n.
+  Use the actual parent definitions. N_n>0 and D_n->0.
+WX08.02 supplication_02 / UniformScale_uncompiled.lean
+  From concrete_scale_product_limit choose a finite positive
+  bound B and threshold n0 such that N_n*D_n^s<=B for every n>=n0.
+  Only a finite upper bound is needed; positivity of the limit
+  is not necessary for this implication.
+WX08.03 supplication_03 / OpenNullCover_uncompiled.lean
+  Prove the compact metrizable countable-product probability
+  regularity adapter. For arbitrary E with outer mu(E)=0 and
+  epsilon>0, obtain open O containing E with mu(O)<epsilon/B.
+WX08.04 supplication_04 / PrefixAntichain_uncompiled.lean
+  Given any open O and minimum depth N, select each prefix whose
+  cylinder is contained in O and whose length is the FIRST such
+  depth >=N along that cylinder. This prefix family is countable
+  and pairwise disjoint; its cylinders cover exactly O.
+  Prove the stopping-prefix characterization without assuming
+  uniform cover depth for the open set.
+WX08.05 supplication_05 / HausdorffContent_uncompiled.lean
+  For any requested diameter bound eta>0, take N>=n0 so every
+  n>=N satisfies D_n<=eta. The antichain prefix intervals cover
+  phi(E). Sum their s-diameter costs and bound by B*mu(O).
+WX08.06 main-endpoints / Assembly_uncompiled.lean
+  Prove zero Hausdorff content at every positive diameter scale
+  and hence zero critical Hausdorff measure. Construct the exact
+  WX08 proposition and export the public null transfer.
+
+4. COMPLETE B-TIER MATHEMATICAL DERIVATION
+-------------------------------------------
+For every sufficiently long prefix v of length n we have
+
+  (diam I_v)^s = D_n^s <= B/N_n = B*mu(C_v).
+
+Fix arbitrary eta>0 and epsilon>0. Choose minimum depth N large
+enough that the inequality holds and D_n<=eta for all n>=N.
+By outer regularity choose open O containing the given outer-null
+set E with mu(O)<epsilon/B.
+
+The prefix cylinders form a basis for the product topology.
+For each code c in O, there exists a finite depth n>=N with
+C_(c|n) subset O. Choose the smallest such n. Let A be the
+collection of these first stopping prefixes. The collection is
+countable (finite at each depth). If two distinct selected prefixes
+were comparable, the longer would not be first; therefore they
+are incomparable and their cylinders are disjoint. Their union
+is O, so countable additivity gives
+
+  sum_(v in A) mu(C_v)=mu(O).
+
+Because E subset O, phi(E) is covered by the intervals I_v for
+v in A, and each has diameter at most eta. Consequently
+
+  sum_(v in A) (diam I_v)^s <= B*mu(O) < epsilon.
+
+For every eta and epsilon we have such a countable cover. Thus
+all positive-scale Hausdorff contents vanish and the Hausdorff
+measure is zero. This argument works for arbitrary outer-null E,
+not merely measurable E or Borel images. The parent geometry
+need not be injective. The exact native definition may use ediam
+and ENNReal powers: transport the finite real bounds into that
+representation and preserve the convention of the parent
+NativeHausdorffUpper proof.
+
+This is a complete mathematical B-Tier proof conditional only
+on the existing exact parent cylinder and scale facts and standard
+regularity of the actual product probability. No independent
+arithmetic/spectral premise or extra dimension theorem is needed.
+
+5. PUBLIC SUBPACKAGE STRUCTURE (PROPOSED)
+----------------------------------------
+WX_FRONTDOOR_HAUSDORFF_TRANSFER/
+  SUB_PACKAGE_MAIN.lean
+  Input_uncompiled.lean
+  B-Tier.txt
+  supplication_01/CylinderReadout_uncompiled.lean
+  supplication_02/UniformScale_uncompiled.lean
+  supplication_03/OpenNullCover_uncompiled.lean
+  supplication_04/PrefixAntichain_uncompiled.lean
+  supplication_05/HausdorffContent_uncompiled.lean
+  main-endpoints/Assembly_uncompiled.lean
+
+6. PUBLIC ENDPOINT REGISTER
+---------------------------
+Existing: WX_FRONTDOOR_HAUSDORFF_TRANSFER.
+Proposed:
+  WX08_PREFIX_COST_BOUND
+  WX08_OPEN_NULL_COVER
+  WX08_DISJOINT_PREFIX_ANTICHAIN
+  WX08_HAUSDORFF_CONTENT_NULL
+  WX08_NATIVE_CONSTRUCTION
+
+7. RESEARCH AND EVIDENCE BOUNDARY
+---------------------------------
+The paper-level derivation is supplied. Parent source lemmas were
+located statically; their historical evidence must not be
+automatically attached to the new null-transfer theorem. The
+regularity, countable prefix cover and native Hausdorff adapters
+are not yet written/verified in Lean. Do not equate positivity or
+finiteness of total H^s(H) with the stronger null-transfer property.
+No independent research conjecture is needed by this route.
+
+No Lean, Lake, kernel audit, explicit hashing, CI scheduling or worker
+state polling was performed. No worker was assigned for this task.
+No native work pass, final certification, database admission,
+binary publication, provider-pin adoption or project-goal change
+is claimed. This commit adds the TXT index only.
