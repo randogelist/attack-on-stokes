@@ -1,5 +1,5 @@
 {
-  "schema": "factor-extrema-monster-a-tier-decisive-evidence-v2",
+  "schema": "factor-extrema-monster-a-tier-decisive-evidence-v3",
   "classification": "PROPDATA_REPAIRED_DECISIVE_WORKCHECK_SUBMITTED_UNVERIFIED",
   "target": {
     "public_declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
@@ -105,6 +105,19 @@
     "exact_source_readback": true,
     "lake_target_registered": true,
     "prop_to_type_projection_blocker_removed": true,
+    "coherence_audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_REPAIRED_COHERENCE_AUDIT.md",
+    "downstream_modules_checked": [
+      "FactorExtremaMonsterUniversal.lean",
+      "FactorExtremaMonsterTerminal.lean",
+      "FactorExtremaMonsterTerminalWorkCheck.lean",
+      "FactorExtremaMonsterReceiverCompatibility.lean",
+      "FactorExtremaMonsterReceiverCompatibilityWorkCheck.lean",
+      "FactorExtremaMonsterDirectRootWorkCheck.lean",
+      "FactorExtremaMonsterCanonicalWorkCheck.lean",
+      "FactorExtremaMonsterCanonicalExactWorkCheck.lean",
+      "FactorExtremaMonsterATierWorkCheck.lean"
+    ],
+    "stale_prop_data_projection_found": false,
     "sorry_token_found": false,
     "admit_token_found": false,
     "unsafe_token_found": false,
