@@ -3,6 +3,7 @@ import FactorExtrema
 import FactorExtremaCoatomLaws
 import FactorExtremaGibbs
 import FactorExtremaMellin
+import FactorExtremaOrbit
 import FactorExtremaPrimeSupport
 import FactorExtremaRank
 
@@ -13,15 +14,16 @@ This file assembles the intrinsic arithmetic layers before any numerical
 specialization:
 
 1. divisor-complement self-duality;
-2. least and greatest prime atoms;
-3. their complementary least and greatest prime coatoms;
-4. greatest-proper-divisor characterization;
-5. rank reversal and palindromy of divisor slices;
-6. exact divisor Mellin reflection and kernel gauge;
-7. measure-level Gibbs reflection under complementation;
-8. tropical min/max laws on prime support;
-9. scaled tropical max/min laws on prime coatoms;
-10. prime-power collapse of the two prime endpoints.
+2. square/fixed-point orbit structure;
+3. least and greatest prime atoms;
+4. their complementary least and greatest prime coatoms;
+5. greatest-proper-divisor characterization;
+6. rank reversal and palindromy of divisor slices;
+7. exact divisor Mellin reflection and kernel gauge;
+8. measure-level Gibbs reflection under complementation;
+9. tropical min/max laws on prime support;
+10. scaled tropical max/min laws on prime coatoms;
+11. prime-power collapse of the two prime endpoints.
 
 No computational-compression or selected-number claim is introduced.
 -/
@@ -34,6 +36,7 @@ namespace FactorExtrema
 /-- The complete pointwise structural package for one nontrivial integer. -/
 def StructuralFactorPackage (n : ℕ) : Prop :=
   DivisorComplement.DivisorSelfDuality n ∧
+  DivisorComplement.ComplementOrbitStructure n ∧
   IsLeastPrimeAtom n n.minFac ∧
   IsGreatestPrimeAtom n (maxPrimeFactor n) ∧
   (maxProperFactor n ∈ n.properDivisors ∧
@@ -51,6 +54,7 @@ theorem STRUCTURAL_FACTOR_EXTREMA {n : ℕ} (hn : 1 < n) :
   have hproper := MAX_PROPER_FACTOR_CHARACTERIZATION hn
   have hcoatoms := extremal_prime_coatoms hn
   exact ⟨DivisorComplement.DIVISOR_COMPLEMENT_SELF_DUALITY (by omega),
+    DivisorComplement.COMPLEMENT_ORBIT_STRUCTURE (by omega),
     minFac_isLeastPrimeAtom hn,
     maxPrimeFactor_isGreatestPrimeAtom hn,
     hproper,
