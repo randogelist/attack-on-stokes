@@ -83,3 +83,7 @@ name = "Zeta7L1RNG_uncompiled"
 # Opt-in concrete finite-code L1 RNG registry, separate from the first request.
 [[lean_lib]]
 name = "Zeta7L1RNGRegistry_uncompiled"
+
+# Opt-in proof-template library for the fixed L1 RNG registry.
+[[lean_lib]]
+name = "Zeta7L1RNGTemplates_uncompiled"
