@@ -100,7 +100,7 @@ theorem eval_positiveNormalizeCore_pos (p : RatPolynomial) (x : Rat)
   have hn : leadingCoeffCore p ≠ 0 := by
     intro hz
     rw [evalRat_eq_zero_of_leadingCoeff_zero p hz x] at hpos
-    exact (Rat.lt_irrefl 0) hpos
+    exact Rat.lt_irrefl hpos
   rw [eval_positiveNormalizeCore]
   exact Rat.mul_pos (Rat.inv_pos.mpr (Rat.abs_pos_iff.mpr hn)) hpos
 
@@ -185,6 +185,16 @@ theorem clearedMomentCore_eval {h : Nat} (W : RatPolynomial)
       (fullPencilDenominatorCore W poles : Rat) *
         evalRat (normalizedMomentCore W poles) x :=
   eval_clearCoefficients _ _
+
+/-- Nonzero readout alone is sufficient for the rational lattice floor. -/
+theorem clearedMomentCore_floor_of_ne_zero {h : Nat} (W : RatPolynomial)
+    (poles : Fin h → Nat) (a b : Int) (hb : 0 < b)
+    (hne : evalIntegerRat (clearedMomentCore W poles)
+      ((a : Rat) / (b : Rat)) ≠ 0) :
+    1 ≤ (evalIntegerRat (clearedMomentCore W poles)
+      ((a : Rat) / (b : Rat))).abs * (b : Rat) ^ h :=
+  rational_polynomial_floor_core _ a b h hb
+    (clearedMomentCore_length_le W poles) hne
 
 /-- Native rational lattice obstruction for the SAME finite determinant,
 normalization and canonical denominator. It is not a zeta irrationality
