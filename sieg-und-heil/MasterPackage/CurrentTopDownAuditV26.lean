@@ -1,0 +1,52 @@
+import MasterPackage.FrontierV18
+
+set_option autoImplicit false
+
+/-!
+# Current MASTER_PACKAGE top-down audit V26
+
+This audit follows the explicit-provider source path:
+
+* complete universal-zero task presentation;
+* character-wise sharp AHVRPNT endpoint with complete reconstruction-task
+  presentation;
+* affine singular-series multiplicability;
+* all six AHVR/canonical-GP equivalences generated theoremically;
+* genuine interpolating BKQR/Herglotz series.
+-/
+
+#check MasterPackage.OnePointSectorGPRib.PrimitiveSharpTask.reconstruction
+#check MasterPackage.OnePointSectorGPRib.ONE_POINT_REALIZATION_TO_TRACE
+#check MasterPackage.OnePointSectorGPRib.ONE_POINT_REALIZATION_CLOSES_SECTOR_AND_TRACE
+#check MasterPackage.OnePointSectorGPRib.ONE_POINT_SECTOR_IFF_TRACE_OF_REALIZATION
+#check MasterPackage.OnePointSectorGPRib.ONE_POINT_TRACE_IFF_CANONICAL_GP
+#check MasterPackage.OnePointSectorGPRib.AHVR_ONE_POINT_IFF_ALL_SECTOR_CANONICAL_GP
+
+#check MasterPackage.AllSectorTraceGPRib.AHVR_ZERO_LINE_IFF_ALL_SECTOR_CANONICAL_GP
+#check MasterPackage.AllSectorTraceGPRib.AHVR_AFFINE_CORRELATION_IFF_ALL_SECTOR_CANONICAL_GP
+#check MasterPackage.AllSectorTraceGPRib.AHVR_AFFINE_TAIL_IFF_ALL_SECTOR_CANONICAL_GP
+#check MasterPackage.AllSectorTraceGPRib.AHVR_TWIN_IFF_ALL_SECTOR_CANONICAL_GP
+#check MasterPackage.AllSectorTraceGPRib.AHVR_GOLDBACH_IFF_ALL_SECTOR_CANONICAL_GP
+#check MasterPackage.AllSectorTraceGPRib.ALL_SECTOR_AHVR_IFF_CANONICAL_GP
+
+#check MasterPackage.AHVRCanonicalGPBridgeV26.ExplicitAHVRGPProviders.toPointwise
+
+#check MasterPackage.PublicFrontdoorV26.MASTER_PACKAGE_EXPLICIT_PROVIDER_PUBLIC_CONDITIONAL_CLOSURE_V26
+#check MasterPackage.PublicFrontdoorV26.NATIVE_CAYLEY_MASTER_PACKAGE_EXPLICIT_PROVIDER_PUBLIC_CONDITIONAL_CLOSURE_V26
+
+#check MasterPackage.FrontierV18.MASTER_FRONTIER_V18_CLOSES_V26
+#check MasterPackage.FrontierV18.NATIVE_CAYLEY_MASTER_FRONTIER_V18_CLOSES_V26
+
+#print axioms MasterPackage.OnePointSectorGPRib.PrimitiveSharpTask.reconstruction
+#print axioms MasterPackage.OnePointSectorGPRib.ONE_POINT_REALIZATION_TO_TRACE
+#print axioms MasterPackage.OnePointSectorGPRib.ONE_POINT_SECTOR_IFF_TRACE_OF_REALIZATION
+#print axioms MasterPackage.OnePointSectorGPRib.AHVR_ONE_POINT_IFF_ALL_SECTOR_CANONICAL_GP
+
+#print axioms MasterPackage.AllSectorTraceGPRib.ALL_SECTOR_AHVR_IFF_CANONICAL_GP
+#print axioms MasterPackage.AHVRCanonicalGPBridgeV26.ExplicitAHVRGPProviders.toPointwise
+
+#print axioms MasterPackage.PublicFrontdoorV26.MASTER_PACKAGE_EXPLICIT_PROVIDER_PUBLIC_CONDITIONAL_CLOSURE_V26
+#print axioms MasterPackage.PublicFrontdoorV26.NATIVE_CAYLEY_MASTER_PACKAGE_EXPLICIT_PROVIDER_PUBLIC_CONDITIONAL_CLOSURE_V26
+
+#print axioms MasterPackage.FrontierV18.MASTER_FRONTIER_V18_CLOSES_V26
+#print axioms MasterPackage.FrontierV18.NATIVE_CAYLEY_MASTER_FRONTIER_V18_CLOSES_V26
