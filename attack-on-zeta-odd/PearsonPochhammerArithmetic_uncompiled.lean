@@ -1575,6 +1575,223 @@ theorem source_progression_dilation_readout
         dilated_odd_pole_readout D.s (realPoleArray A.coefficients)
           b hbpos A.simplePoleZero hSum
 
+
+/-- Cast of the exact integer power sum used by the elimination kernel. -/
+theorem integerPowerSum_cast_real (D : PublishedPearsonParameters)
+    (W : EliminatingWeights D) (k : ℕ) :
+    (integerPowerSum D W k : ℝ) =
+      ∑ b : D.PsiB, (integerizedKernelWeight W.weight b : ℝ) *
+        (b.val : ℝ)^(2 * k + 3) := by
+  simp only [integerPowerSum, Int.cast_sum, Int.cast_mul, Int.cast_pow,
+    Int.cast_natCast]
+
+/-- The actual weighted functional is expressed in the integer
+elimination power sums. This is finite linearity after the proven
+progression dilation. -/
+theorem source_functional_dilation_readout
+    (D : PublishedPearsonParameters) (W : EliminatingWeights D)
+    (P : Polynomial ℝ) (hP : NAdmissible D P)
+    (hConv : RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE D W)
+    (A : PearsonRationalPoleCertificate D P) :
+    pearsonFunctional D (fun b => integerizedKernelWeight W.weight b) P =
+      (D.A0 : ℝ) * (
+        (∑ b : D.PsiB, (integerizedKernelWeight W.weight b : ℝ) *
+          (rationalBlockCorrection D.s A.coefficients b.val : ℝ)) +
+        ∑ k ∈ oddIndicesThrough D.s,
+          (integerPowerSum D W k : ℝ) *
+            (rationalPoleTotal A.coefficients (2 * k + 3) : ℝ) *
+            oddZetaValue k) := by
+  classical
+  let w : D.PsiB → ℝ := fun b => (integerizedKernelWeight W.weight b : ℝ)
+  let c : ℕ → ℝ := fun k => (rationalPoleTotal A.coefficients (2 * k + 3) : ℝ)
+  let C : D.PsiB → ℝ := fun b => (rationalBlockCorrection D.s A.coefficients b.val : ℝ)
+  let F : D.PsiB → ℝ := fun b =>
+    ∑ j ∈ Finset.Icc 1 b.val, ∑' ν : ℕ,
+      sourceQ D P ((ν : ℝ) + (j : ℝ) / (b.val : ℝ))
+  have hBlock (b : D.PsiB) :
+      F b = (∑ k ∈ oddIndicesThrough D.s,
+        c k * (b.val : ℝ)^(2 * k + 3) * oddZetaValue k) + C b :=
+    source_progression_dilation_readout D W P hP hConv A b.val b.property
+  have hSwap :
+      (∑ b : D.PsiB, w b *
+        (∑ k ∈ oddIndicesThrough D.s,
+          c k * (b.val : ℝ)^(2 * k + 3) * oddZetaValue k)) =
+        ∑ k ∈ oddIndicesThrough D.s,
+          (integerPowerSum D W k : ℝ) * c k * oddZetaValue k := by
+    simp_rw [Finset.mul_sum]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro k hk
+    rw [integerPowerSum_cast_real]
+    simp only [Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro b hb
+    dsimp only [w]
+    ring
+  change (D.A0 : ℝ) * (∑ b : D.PsiB, w b * F b) =
+    (D.A0 : ℝ) * ((∑ b : D.PsiB, w b * C b) +
+      ∑ k ∈ oddIndicesThrough D.s,
+        (integerPowerSum D W k : ℝ) * c k * oddZetaValue k)
+  apply congrArg ((D.A0 : ℝ) * ·)
+  simp_rw [hBlock, mul_add]
+  rw [Finset.sum_add_distrib, hSwap, add_comm]
+
+/-- The previously independent scaled weighted readout now follows
+from the actual rational pole data and convergence. -/
+theorem source_scaled_dilation_readout
+    (D : PublishedPearsonParameters) (W : EliminatingWeights D)
+    (P : Polynomial ℝ) (hP : NAdmissible D P)
+    (hConv : RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE D W)
+    (A : PearsonRationalPoleCertificate D P) :
+    (sourceLCM D.n : ℝ)^D.s *
+        pearsonFunctional D (fun b => integerizedKernelWeight W.weight b) P =
+      (D.A0 : ℝ) * (∑ b : D.PsiB,
+        (integerizedKernelWeight W.weight b : ℝ) *
+          ((sourceLCM D.n : ℝ)^D.s *
+            (rationalBlockCorrection D.s A.coefficients b.val : ℝ))) +
+      ∑ k ∈ oddIndicesThrough D.s,
+        (integerPowerSum D W k : ℝ) *
+          ((sourceLCM D.n : ℝ)^D.s *
+            (rationalPoleTotal A.coefficients (2 * k + 3) : ℝ)) *
+          ((D.A0 : ℝ) * oddZetaValue k) := by
+  classical
+  let d : ℝ := (sourceLCM D.n : ℝ)^D.s
+  let w : D.PsiB → ℝ := fun b => (integerizedKernelWeight W.weight b : ℝ)
+  let c : ℕ → ℝ := fun k => (rationalPoleTotal A.coefficients (2 * k + 3) : ℝ)
+  let C : D.PsiB → ℝ := fun b => (rationalBlockCorrection D.s A.coefficients b.val : ℝ)
+  let S : ℕ → ℝ := fun k => (integerPowerSum D W k : ℝ)
+  let u : ℝ := ∑ b : D.PsiB, w b * C b
+  let v : ℝ := ∑ k ∈ oddIndicesThrough D.s, S k * c k * oddZetaValue k
+  have h₁ : (D.A0 : ℝ) * (d * u) =
+      (D.A0 : ℝ) * (∑ b : D.PsiB, w b * (d * C b)) := by
+    apply congrArg ((D.A0 : ℝ) * ·)
+    unfold u
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro b hb
+    ring
+  have h₂ : (d * (D.A0 : ℝ)) * v =
+      ∑ k ∈ oddIndicesThrough D.s, S k * (d * c k) *
+        ((D.A0 : ℝ) * oddZetaValue k) := by
+    unfold v
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k hk
+    ring
+  rw [source_functional_dilation_readout D W P hP hConv A]
+  change d * ((D.A0 : ℝ) * (u + v)) = _
+  calc
+    _ = (D.A0 : ℝ) * (d * u) + (d * (D.A0 : ℝ)) * v := by ring
+    _ = _ := congrArg₂ (· + ·) h₁ h₂
+
+/-- Only denominator bounds on the selected rational pole array are
+required here. The symmetrized coefficients are the actual coefficients
+used by the constructed receiver; raw-array integrality is not silently
+assumed to survive division by two. -/
+structure PearsonPoleDenominatorBounds
+    (D : PublishedPearsonParameters) (P : Polynomial ℝ)
+    (A : PearsonRationalPoleCertificate D P) : Prop where
+  correction_integral : ∀ b : D.PsiB,
+    HasIntegerValue ((sourceLCM D.n : ℝ)^D.s *
+      (rationalBlockCorrection D.s A.coefficients b.val : ℝ))
+  coefficient_integral : ∀ k ∈ oddIndicesThrough D.s,
+    HasIntegerValue ((sourceLCM D.n : ℝ)^D.s *
+      (rationalPoleTotal A.coefficients (2 * k + 3) : ℝ))
+
+def PearsonRationalPoleCertificate.toPartialFractionArithmetic
+    {D : PublishedPearsonParameters} {P : Polynomial ℝ}
+    (A : PearsonRationalPoleCertificate D P)
+    (W : EliminatingWeights D) (hP : NAdmissible D P)
+    (hConv : RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE D W)
+    (B : PearsonPoleDenominatorBounds D P A) :
+    PearsonPartialFractionArithmetic D W P where
+  correction := fun b => rationalBlockCorrection D.s A.coefficients b.val
+  coefficient := fun k => rationalPoleTotal A.coefficients (2 * k + 3)
+  correction_integral := B.correction_integral
+  coefficient_integral := B.coefficient_integral
+  scaled_readout := source_scaled_dilation_readout D W P hP hConv A
+
+theorem basis_product_admissible (D : PublishedPearsonParameters)
+    (m : ℕ) (hm : AdmissibleHankelSize D m) (i j : Fin m) :
+    NAdmissible D (sourceBasis D.n i.val * sourceBasis D.n j.val) := by
+  have hd : (sourceBasis D.n i.val * sourceBasis D.n j.val).natDegree ≤
+      i.val + j.val :=
+    (Polynomial.natDegree_mul_le).trans
+      (Nat.add_le_add (sourceBasis_degree_le D.n i.val)
+        (sourceBasis_degree_le D.n j.val))
+  unfold NAdmissible
+  have hi := i.isLt
+  have hj := j.isLt
+  have hbound := hm.2
+  omega
+
+/-- Local exact pole data and denominator bounds for the needed basis
+products. No independent weighted readout or zeta multiplication input. -/
+def RE_PEARSON_RATIONAL_POLE_DATA (D : PublishedPearsonParameters) : Prop :=
+  ∀ m, AdmissibleHankelSize D m → ∀ i j : Fin m,
+    ∃ A : PearsonRationalPoleCertificate D
+      (sourceBasis D.n i.val * sourceBasis D.n j.val),
+      PearsonPoleDenominatorBounds D
+        (sourceBasis D.n i.val * sourceBasis D.n j.val) A
+
+theorem partial_fraction_arithmetic_of_rational_poles
+    (D : PublishedPearsonParameters) (W : EliminatingWeights D)
+    (hConv : RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE D W)
+    (hPole : RE_PEARSON_RATIONAL_POLE_DATA D) :
+    RE_PEARSON_PARTIAL_FRACTION_ARITHMETIC D W := by
+  intro m hm i j
+  obtain ⟨A, B⟩ := hPole m hm i j
+  exact ⟨A.toPartialFractionArithmetic W
+    (basis_product_admissible D m hm i j) hConv B⟩
+
+/-- The localized source receiver has exact pole data, their arithmetic
+bounds, convergence, and the two analytic determinant gates. -/
+structure PearsonDilationResearchInstance (D : PublishedPearsonParameters) where
+  series_convergence : ∀ W : EliminatingWeights D,
+    RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE D W
+  sizes : ∀ W : EliminatingWeights D, PearsonSourceSizeSelection D
+  pole_data : RE_PEARSON_RATIONAL_POLE_DATA D
+  nonvanishing : ∀ W : EliminatingWeights D,
+    RE_PEARSON_NONVANISHING D W (sourceAlignedDeterminantScale D W (sizes W))
+  analytic_smallness : ∀ W : EliminatingWeights D,
+    RE_PEARSON_ANALYTIC_SMALLNESS D W (sourceAlignedDeterminantScale D W (sizes W))
+
+def PearsonDilationResearchInstance.toPochhammerResearchInstance
+    {D : PublishedPearsonParameters} (R : PearsonDilationResearchInstance D) :
+    PearsonPochhammerResearchInstance D where
+  series_convergence := R.series_convergence
+  sizes := R.sizes
+  partial_fraction := fun W =>
+    partial_fraction_arithmetic_of_rational_poles D W
+      (R.series_convergence W) R.pole_data
+  nonvanishing := R.nonvanishing
+  analytic_smallness := R.analytic_smallness
+
+theorem conditional_count_of_rational_poles
+    (D : PublishedPearsonParameters) (R : PearsonDilationResearchInstance D) :
+    D.PsiB.card ≤ D.irrationalIndices.card :=
+  conditional_count_of_pochhammer D R.toPochhammerResearchInstance
+
+/-- The cofinal receiver still requires the source parameter family and
+appropriate instances. It does not assert an individual odd-zeta value
+is irrational. -/
+structure OddZetaDilationResearchProgram where
+  family : PearsonParameterFamily
+  instanceFor : ∀ (s : ℕ) (hs : family.threshold < s) (ho : s % 2 = 1),
+    PearsonDilationResearchInstance (family.parameters s hs ho)
+
+def OddZetaDilationResearchProgram.toPochhammerResearchProgram
+    (R : OddZetaDilationResearchProgram) : OddZetaPochhammerResearchProgram where
+  family := R.family
+  instanceFor := fun s hs ho => (R.instanceFor s hs ho).toPochhammerResearchInstance
+
+theorem ODD_ZETA_DILATION_RE_CONDITIONAL_CLOSURE
+    (R : OddZetaDilationResearchProgram) :
+    ∀ M : ℕ, ∃ s : ℕ, ∃ hs : R.family.threshold < s,
+      ∃ ho : s % 2 = 1,
+        M ≤ (R.family.parameters s hs ho).irrationalIndices.card :=
+  ODD_ZETA_POCHHAMMER_RE_CONDITIONAL_CLOSURE R.toPochhammerResearchProgram
+
 end DilationArithmetic
 
 end ZetaOdd.PearsonPochhammer
