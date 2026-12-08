@@ -14,7 +14,7 @@ identifies their cardinality with the number of distinct factor orderings.
 
 The elementary bound
 
-`1 ≤ pathCount n ≤ (Ω n)!`
+`1 ≤ pathCount n ≤ Nat.factorial (Ω n)`
 
 then follows from the canonical ordering and `List.length_permutations`.
 
@@ -46,6 +46,12 @@ theorem mem_primeFactorPermutationFinset {n : ℕ} {factors : List ℕ} :
 /-- The finite subtype underlying the deduplicated enumeration. -/
 def PrimeFactorPermutationFiniteOrbit (n : ℕ) :=
   ↥(primeFactorPermutationFinset n)
+
+/-- The concrete finite orbit carries the canonical subtype enumeration. -/
+noncomputable instance primeFactorPermutationFiniteOrbitFintype (n : ℕ) :
+    Fintype (PrimeFactorPermutationFiniteOrbit n) := by
+  unfold PrimeFactorPermutationFiniteOrbit
+  infer_instance
 
 /-- The abstract permutation orbit and its concrete finite enumeration are
 exactly equivalent. -/
@@ -189,15 +195,15 @@ theorem primeFactorPermutationCount_pos (n : ℕ) :
 
 /-- Deduplication can only decrease the factorial-sized permutation list. -/
 theorem primeFactorPermutationCount_le_factorial (n : ℕ) :
-    primeFactorPermutationCount n ≤ (Ω n)! := by
+    primeFactorPermutationCount n ≤ Nat.factorial (Ω n) := by
   calc
     primeFactorPermutationCount n =
         ((Stripping.ascendingFactors n).permutations.toFinset).card := rfl
     _ ≤ (Stripping.ascendingFactors n).permutations.length :=
       List.toFinset_card_le _
-    _ = ((Stripping.ascendingFactors n).length)! :=
+    _ = Nat.factorial ((Stripping.ascendingFactors n).length) :=
       List.length_permutations _
-    _ = (Ω n)! := by
+    _ = Nat.factorial (Ω n) := by
       rw [Stripping.ascendingFactors_length]
 
 /-- Universal exact finite enumeration and factorial bound. -/
@@ -210,7 +216,7 @@ def UniversalFinitePathEnumerationTheory : Prop :=
     Nonempty (WellFoundedPeelPath n ≃
       PrimeFactorPermutationFiniteOrbit n) ∧
     0 < primeFactorPermutationCount n ∧
-    primeFactorPermutationCount n ≤ (Ω n)!
+    primeFactorPermutationCount n ≤ Nat.factorial (Ω n)
 
 /-- Zero-input root for finite path enumeration. -/
 theorem MONSTER_THEOREM_FINITE_PATH_ENUMERATION_ROOT :
