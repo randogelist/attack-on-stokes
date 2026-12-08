@@ -41,7 +41,7 @@ structure PearsonDeterminantScale
 def RE_PEARSON_NONVANISHING
     (D : PublishedPearsonParameters) (W : EliminatingWeights D)
     (S : PearsonDeterminantScale D W) : Prop :=
-  ∃ m, S.admissible m ∧ D.pearsonDeterminant W.weight m ≠ 0
+  ∃ m, S.admissible m ∧ D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m ≠ 0
 
 /--
 RE-02: rational normalization clears every admissible Pearson determinant
@@ -53,7 +53,7 @@ def RE_PEARSON_ARITHMETIC_INTEGRALITY
   ∀ m, S.admissible m →
     ∃ z : ℤ,
       (S.normalization m : ℝ) *
-        D.pearsonDeterminant W.weight m = (z : ℝ)
+        D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m = (z : ℝ)
 
 /-- RE-03: the same normalized determinants are analytically smaller than one. -/
 def RE_PEARSON_ANALYTIC_SMALLNESS
@@ -61,7 +61,7 @@ def RE_PEARSON_ANALYTIC_SMALLNESS
     (S : PearsonDeterminantScale D W) : Prop :=
   ∀ m, S.admissible m →
     |(S.normalization m : ℝ) *
-      D.pearsonDeterminant W.weight m| < 1
+      D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m| < 1
 
 /--
 Build the existing determinant-gate record from the three separate research
@@ -91,7 +91,7 @@ the source functional is represented by its intended convergent series.
 -/
 def RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE
     (D : PublishedPearsonParameters) (W : EliminatingWeights D) : Prop :=
-  Nonempty (PearsonSeriesConvergence D W.weight)
+  Nonempty (PearsonSeriesConvergence D (fun b => integerizedKernelWeight W.weight b))
 
 /--
 Finite parameter selections supplied by the Pearson construction. The
