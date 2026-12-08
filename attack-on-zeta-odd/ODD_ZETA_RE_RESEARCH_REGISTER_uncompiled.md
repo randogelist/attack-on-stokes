@@ -232,3 +232,48 @@ remain research inputs.
 
 All affected Lean sources remain `_uncompiled`. This is source-level
 formalization only, not a native work pass or mathematical certification.
+
+
+## TRANS_62 — source Pochhammer arithmetic and partial-fraction receiver
+
+New module: `PearsonPochhammerArithmetic_uncompiled.lean`.
+Source: Fischler–Lai–Sprang–Zudilin, arXiv:2611.16156v1, Lemma 3.1,
+Proposition 3.2 and equations (3.2)--(3.9).
+
+Define d_n=lcm(1,...,n), f_(n,i)=n!^(i/n)*(i mod n)!,
+U_i(t)=(t)_i/f_(n,i). The integer-weight source normalizer is exactly
+
+  N_int(n,m)=d_n^(s*m)/(product_(i<m) f_(n,i))^2.
+
+The polynomial coefficient matrix C is lower triangular with diagonal
+1/f_(n,i). The finite matrix theorem gives
+
+  det(d_n^s * C H_int C^T)=N_int(n,m)*det(H_int).
+
+The integer-entry to integer-determinant step is internal. The source
+readout C H_int C^T = [L_n(U_i U_j)] is explicitly a separate technical
+hypothesis (PearsonPochhammerBasisReadout); it is not silently assumed to
+follow from the definition of the infinite sum.
+
+For the rational comparison determinant, the correct source-aligned scale
+is N_rat(v,m)=D(v)^m*N_int(n,m), where D(v) is the common weight denominator.
+This direction of transport reflects the paper's INTEGER weight convention.
+
+The new local research input RE_PEARSON_PARTIAL_FRACTION_ARITHMETIC asks
+for the actual scaled odd-zeta/finite-tail readout of each U_i U_j and
+integrality of its scaled rational coefficients and finite-tail corrections.
+The internal theorem partial_fraction_moment_integral cancels all irrational
+coordinates using the constructed integer power-kernel and clears the
+remaining rational zeta values with A0. The entrywise moment integrality
+input then follows, and the previous determinant-integrality input is
+received through RE_PEARSON_ARITHMETIC_INTEGRALITY_of_partial_fraction.
+
+Still required: source-specific coefficient and fractional-tail denominator
+estimates, exact partial-fraction/Hurwitz progression readout, finite-basis
+readout (using convergence), and alignment of the source normalizer with
+the nonvanishing/analytic estimates. The actual definitions of Psi_B, Z_B,
+A1, A2 and sufficiently-large-n quantifiers must also be instantiated from
+the paper. This module does not claim that Lemma 3.1 or Proposition 3.2
+has been reconstructed without these remaining inputs.
+
+Status: source prepared; uncompiled. No new global Lean axiom declaration.
