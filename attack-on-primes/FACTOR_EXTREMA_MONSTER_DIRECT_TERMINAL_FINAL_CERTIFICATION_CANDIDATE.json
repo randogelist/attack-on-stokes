@@ -1,0 +1,143 @@
+{
+  "schema": "factor-extrema-monster-direct-terminal-final-certification-candidate-v1",
+  "classification": "FINAL_CERTIFICATION_CANDIDATE_NOT_CERTIFIED",
+  "target": {
+    "declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
+    "direct_root": "FactorExtrema.Monster.MONSTER_THEOREM_DIRECT",
+    "named_certificate": "FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "0a49f9012cc3f597af30bd43f8958bd7fa5785c8",
+    "semantic_source_file": "attack-on-primes/FactorExtremaMonsterSemantics.lean",
+    "root_source_file": "attack-on-primes/FactorExtremaMonsterConcrete.lean",
+    "work_check_file": "attack-on-primes/FactorExtremaMonsterConcreteWorkCheck.lean",
+    "package": "attack-on-primes",
+    "lake_target": "+FactorExtremaMonsterConcreteWorkCheck:leanArts"
+  },
+  "native_request": {
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "request_id": "monster-direct-terminal-0a49f901-e01-r1",
+    "request_path": "requests/monster-direct-terminal-0a49f901-e01-r1.json",
+    "request_publication_commit": "6aecaf80c25dbcf18c01fb3b14546e11a41fc079",
+    "assigned_worker": "leaner-e-01",
+    "expected_runner_name": "Leaner",
+    "expected_source_repository": "randogelist/attack-on-stokes",
+    "expected_source_commit": "0a49f9012cc3f597af30bd43f8958bd7fa5785c8",
+    "expected_package": "attack-on-primes",
+    "expected_target": "+FactorExtremaMonsterConcreteWorkCheck:leanArts"
+  },
+  "theorem_contract": {
+    "ordinary_parameters": [
+      "n : Nat",
+      "hn : 1 < n"
+    ],
+    "proved_components": [
+      "StructuralFactorPackage n",
+      "LeastPrimePeelStatement n",
+      "GreatestPrimePeelStatement n",
+      "MultiplicativeBVDescentStatement n",
+      "ArithmeticGeometrySpectralStatement n",
+      "ExplicitCollapseStatement n"
+    ],
+    "direct_public_route": true,
+    "public_route_uses_typeclass_inference": false,
+    "receiver_cross_check_present": true,
+    "terminal_residual": "1",
+    "exact_step_equation": "factor * next = current",
+    "exact_step_count": "Omega n in both ordered directions",
+    "theorem_equivalent_premise_consumed": false,
+    "free_assembly_map_consumed": false,
+    "dummy_gate_consumed": false
+  },
+  "dependency_review": {
+    "audit_file": "attack-on-primes/FACTOR_EXTREMA_MONSTER_DIRECT_TERMINAL_DEPENDENCY_AUDIT.md",
+    "evidence_file": "attack-on-primes/FACTOR_EXTREMA_MONSTER_DIRECT_TERMINAL_EVIDENCE.json",
+    "static_import_boundary_reviewed": true,
+    "native_transitive_import_evidence": null,
+    "semantic_audit_accepted": false,
+    "dependency_audit_accepted": false
+  },
+  "required_declaration_readout": [
+    "FactorExtrema.Monster.suffixProducts_getLast?_eq_one",
+    "FactorExtrema.Monster.factor_mem_of_mem_peelSteps",
+    "FactorExtrema.Monster.PeelPath.steps_length",
+    "FactorExtrema.Monster.PeelPath.step_factor_prime",
+    "FactorExtrema.Monster.PeelPath.step_equation",
+    "FactorExtrema.Monster.leastPeelPath",
+    "FactorExtrema.Monster.greatestPeelPath",
+    "FactorExtrema.Monster.multiplicativeBVDescentWitness",
+    "FactorExtrema.Monster.LEAST_PRIME_PEEL_GATE_PROOF",
+    "FactorExtrema.Monster.GREATEST_PRIME_PEEL_GATE_PROOF",
+    "FactorExtrema.Monster.MULTIPLICATIVE_BV_DESCENT_GATE_PROOF",
+    "FactorExtrema.Monster.ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF",
+    "FactorExtrema.Monster.EXPLICIT_COLLAPSE_GATE_PROOF",
+    "FactorExtrema.Monster.MONSTER_THEOREM_FROM_CONCRETE_RECEIVER",
+    "FactorExtrema.Monster.MONSTER_THEOREM_DIRECT",
+    "FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE",
+    "FactorExtrema.Monster.MONSTER_THEOREM"
+  ],
+  "axiom_policy": {
+    "exact_observed_readout": null,
+    "review_required": true,
+    "provisional_foundational_examples_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx_allowed": false,
+    "project_research_axiom_allowed": false,
+    "unreviewed_axiom_allowed": false,
+    "accepted": false
+  },
+  "native_observation": {
+    "state": "UNKNOWN",
+    "queued": "UNKNOWN",
+    "running": "UNKNOWN",
+    "finished": "UNKNOWN",
+    "exit_code": null,
+    "terminal_phase": null,
+    "run_id": null,
+    "run_attempt": null,
+    "job_id": null,
+    "observed_runner": null,
+    "diagnostics_receipt": null,
+    "declaration_readout": null,
+    "axiom_readout": null,
+    "exact_binding_matched": false
+  },
+  "certification_decision_rule": {
+    "all_required": [
+      "exact request/source/package/target/worker binding matched",
+      "native state FINISHED",
+      "native exit code 0",
+      "expected declaration readout present",
+      "complete axiom readout present and accepted",
+      "no sorryAx",
+      "no project research axiom",
+      "no theorem-equivalent premise",
+      "semantic audit accepted",
+      "dependency audit accepted",
+      "exact passing revision frozen",
+      "separate final-certification authority record present"
+    ],
+    "missing_or_stale_observation_result": "UNKNOWN",
+    "native_exit_zero_alone_result": "WORK_PASS_NOT_FINAL_CERTIFICATION"
+  },
+  "decision": {
+    "native_work_pass": false,
+    "exact_passing_revision_frozen": false,
+    "final_certification_authority": null,
+    "final_certification_receipt": null,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promoted": false
+  },
+  "execution_boundary": {
+    "assistant_local_lean_executed": false,
+    "github_hosted_lean_executed": false,
+    "netcup_lean_executed": false,
+    "provider_pin_changed": false,
+    "status_read_starts_or_restarts_build": false
+  }
+}
