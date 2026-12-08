@@ -70,9 +70,7 @@ theorem ax03_worker01_sub04_native : AX03_SUBAX_04 := by
   rw [if_neg heq, sub_zero]
   calc
     _ = ‖relationCoefficient g n‖ * ((N : ℝ) / (n : ℝ)) ^ (2 * r) := by
-      simp only [norm_mul, norm_div, norm_pow, Complex.norm_natCast, div_pow,
-        div_eq_mul_inv]
-      ring
+      simp only [norm_mul, norm_div, norm_pow, Complex.norm_natCast, div_pow] <;> ring
     _ ≤ _ := mul_le_mul (hcoeff n)
       (pow_le_pow_left₀ hratio0 hratio (2 * r))
       (pow_nonneg hratio0 _) hM0
