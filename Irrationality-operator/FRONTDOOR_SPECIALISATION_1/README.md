@@ -99,6 +99,10 @@ The mandatory spine is WX01–WX08. WX09 is a separate, optional AX identificati
 
 **Spectral normalization checkpoint:** the present unscaled relative-pencil normalization has a collapse obstruction documented in [WX04](WX_PRIME_LOCAL_SPECTRAL_LIMIT/README.md). WX05 must be instantiated using a nondegenerate prime-sensitive construction. The original specialization target is unchanged.
 
+## Direct conditional formal closure
+
+[CONDITIONAL_CLOSURE.md](CONDITIONAL_CLOSURE.md) indexes the all-eight-WX receiver and its exact module target. WX03 is explicit in the direct receiver; the existing seven-input main remains available separately.
+
 ## Prepared conditional Lean assembly
 
 The following source files contain proof bodies and typed research interfaces, but have not been elaborated or compiled by Lean.
