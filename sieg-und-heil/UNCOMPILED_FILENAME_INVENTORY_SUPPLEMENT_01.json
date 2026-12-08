@@ -1,0 +1,25 @@
+{
+  "schema": "sieg-uncompiled-filename-inventory-supplement-v1",
+  "branch": "main",
+  "base_inventory_file": "sieg-und-heil/UNCOMPILED_FILENAME_INVENTORY.json",
+  "base_inventory_commit": "7d5e587f59a12962dd829d9f2f68a393fa83c43e",
+  "base_count": 231,
+  "head_commit": "7eb5d6560cf4e74f95e93c65324c03904b6fb510",
+  "comparison": {
+    "commits": 8,
+    "too_large": false,
+    "added_in_scope": [
+      "MasterPackage/IndependentMovingWidthArithmetic_uncompiled.lean"
+    ],
+    "removed_in_scope": [],
+    "renamed_out_of_scope": []
+  },
+  "exact_count_at_head": 232,
+  "formula": "231 + 1 = 232",
+  "classification": "filename_inventory_only_not_compilation_evidence",
+  "evidence_boundary": {
+    "filename_presence_is_compilation_evidence": false,
+    "head_commit_is_live_branch_forever": false,
+    "native_work_pass_is_final_certification": false
+  }
+}
