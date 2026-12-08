@@ -24,6 +24,38 @@
       "request": "uncompiled-weil-contour-mesh-ce1461a4-e02-r1-20261208",
       "scheduler_commit": "d1b2d67bbda05d730762c4b1f1710159cc03f6ac",
       "state": "SUBMITTED"
+    },
+    {
+      "file": "MasterPackage/AHVRTwoPointPairBridgeV35_uncompiled.lean",
+      "target": "+MasterPackage.AHVRTwoPointPairBridgeV35_uncompiled:leanArts",
+      "worker": "leaner-e-01",
+      "request": "uncompiled-ahvr-two-point-pair-bridge-ce1461a4-e01-r2-20261208",
+      "scheduler_commit": "98c031e8f04461fe78b6b5e7a0bdadf9592c7e4c",
+      "state": "SUBMITTED"
+    },
+    {
+      "file": "MasterPackage/LiteralPairGramV35_uncompiled.lean",
+      "target": "+MasterPackage.LiteralPairGramV35_uncompiled:leanArts",
+      "worker": "leaner-e-02",
+      "request": "uncompiled-literal-pair-gram-ce1461a4-e02-r2-20261208",
+      "scheduler_commit": "170aa470f9ba4dc68ffdad5dad09083209bacc54",
+      "state": "SUBMITTED"
+    },
+    {
+      "file": "MasterPackage/LiteralChallengerEdges_uncompiled.lean",
+      "target": "+MasterPackage.LiteralChallengerEdges_uncompiled:leanArts",
+      "worker": "leaner-e-01",
+      "request": "uncompiled-literal-challenger-edges-ce1461a4-e01-r2-20261208",
+      "scheduler_commit": "91260fb713b7e246ca9f367b9d5cbf1b40283f11",
+      "state": "SUBMITTED"
+    },
+    {
+      "file": "MasterPackage/AffineNativeProviderV34_uncompiled.lean",
+      "target": "+MasterPackage.AffineNativeProviderV34_uncompiled:leanArts",
+      "worker": "leaner-e-02",
+      "request": "uncompiled-affine-native-provider-ce1461a4-e02-r2-20261208",
+      "scheduler_commit": "f0bb52265ca29024d2a6dfab0499f2b38a33a6a1",
+      "state": "SUBMITTED"
     }
   ],
   "prepared_followup": [
@@ -63,12 +95,17 @@
         "RectangularCountCertificate"
       ],
       "deterministic_patch_found": false
+    },
+    "historical_retries": {
+      "duplicate_check": "Only the historical 69449e71 requests were found before publishing the ce1461a4 retries.",
+      "deterministic_target_local_patch_found": false
     }
   },
   "evidence_boundary": {
     "submitted_is_queued_or_running": false,
     "missing_observation": "UNKNOWN",
     "prepared_code_is_verified": false,
+    "dependency_build_is_target_pass": false,
     "native_work_pass_is_final_certification": false
   }
 }
