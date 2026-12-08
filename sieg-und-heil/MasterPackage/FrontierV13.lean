@@ -24,13 +24,15 @@ open NativeCayleyMinimalAX
 The BKQR/Herglotz sampling packet is no longer an independent obligation.  One
 interpolating series object contains the exact series, summability, scaled tail
 bounds, and Kronecker coefficient laws that generate sampling theoremically.
+Because the packet contains that actual series object, the frontier lives in
+`Type`.
 -/
 
 structure MASTER_FRONTIER_V13
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
     (D : GenuineHerglotzData)
-    (AX : MinimalAXInputs) : Prop where
+    (AX : MinimalAXInputs) where
   SECTORS :
     SixSectorObligationsMinimal U AX
   WX_AHVR_IFF_GP :
@@ -60,7 +62,7 @@ theorem MASTER_FRONTIER_V13_CLOSES_V21
 abbrev NATIVE_CAYLEY_MASTER_FRONTIER_V13
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
-    (D : GenuineHerglotzData) : Prop :=
+    (D : GenuineHerglotzData) :=
   MASTER_FRONTIER_V13
     U M D NATIVE_CAYLEY_MINIMAL_AX_INPUTS
 
