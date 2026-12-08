@@ -168,20 +168,22 @@ The current WX05 contract requires
 \tag{5}
 \]
 
-The moment-tail lemma gives only the pointwise statement
+The moment-tail lemma gives only the code-dependent statement
 
 \[
-\forall n\;\forall^{\text{a.e. complement}}c_{J^c}\;
-\exists J=J(c_{J^c})\;\exists u\;\det M(c_{J^c},u;J)\ne0.
+\forall n\;\forall^{\text{a.e. full code}}c\;
+\exists J=J(c,n)\;\exists u=c|_J\;
+\det M(c|_{J^c},u;J)\ne0.
 \tag{6}
 \]
 
-The difference between (5) and (6) is substantive. The basis selected from a spanning tail can depend on the signed measures, and those measures depend on the frozen complement. Countability of the set of possible blocks does not produce one block that works almost everywhere. Compactness may give a finite cover under additional continuity/compactness hypotheses, but it does not reduce that finite cover to one block.
+The difference between (5) and (6) is substantive. The selected block can depend on its own digits. Conditioning on the complement is therefore not justified by (6), and countability of the set of possible blocks does not repair this dependence.
 
-Therefore WX05 must be split into two separate mathematical obligations:
+The work should be split into three separate obligations:
 
 - **WX05-M:** prime covariance-measure independence and the pointwise moment-tail theorem;
-- **WX05-U:** uniformization to one fixed late block, or a separately proved sufficient replacement.
+- **WX05-L:** a measurable leave-one-block-out selector, where the chosen block is determined by the complementary coordinates and not by its own digits;
+- **WX05-U:** uniformization to one fixed late block, or a finite-cover alternative with the conditional product-measure estimate needed by WX06.
 
 Do not mark WX05 closed after proving WX05-M alone.
 
