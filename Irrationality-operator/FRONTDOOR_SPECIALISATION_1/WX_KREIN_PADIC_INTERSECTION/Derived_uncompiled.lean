@@ -155,13 +155,9 @@ theorem WX_KREIN_PADIC_INTERSECTION.basisRow_positive
     (p : PrimeIndex P) (h : ℕ)
     (i : Fin (W2.dimension p h)) :
     0 < beukersQuadraticEnergy h (W2.basisRow p h i) := by
+  have hi : W2.basisRow p h i ≠ 0 :=
+    LinearIndependent.ne_zero i (W2.independent p h)
   exact W2.positive_gram h (W2.basisRow p h i)
-    (W2.row_mem p h i).1
-    (by
-      intro hz
-      have hlin := W2.independent p h
-      apply hlin.ne_zero
-      exact funext fun j => by
-        simp [hz])
+    (W2.row_mem p h i).1 hi
 
 end NumberTheory.FrontdoorSpecialisation1
