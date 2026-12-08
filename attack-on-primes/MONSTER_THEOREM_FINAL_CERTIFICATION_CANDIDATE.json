@@ -1,0 +1,164 @@
+{
+  "schema": "monster-theorem-final-certification-candidate-v1",
+  "classification": "FINAL_CERTIFICATION_CANDIDATE_NOT_CERTIFIED",
+  "target": {
+    "declaration": "MonsterTheorem.ATier.MONSTER_THEOREM_A_TIER_ROOT",
+    "repository": "randogelist/attack-on-stokes",
+    "branch_at_preparation": "main",
+    "source_commit": "16304b2c9ffc283a89dfb65761df4d5a3c6b3043",
+    "source_file": "attack-on-primes/MonsterTheoremATierRoot.lean",
+    "work_check_file": "attack-on-primes/MonsterTheoremATierRootWorkCheck.lean",
+    "package": "attack-on-primes",
+    "lake_target": "+MonsterTheoremATierRootWorkCheck:leanArts"
+  },
+  "native_request": {
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "request_id": "monster-a-tier-root-16304b2c-e01-r1",
+    "request_path": "requests/monster-a-tier-root-16304b2c-e01-r1.json",
+    "request_publication_commit": "4aaf76ca7c072f1fee6e76a22d82bca9cc7f75c1",
+    "assigned_worker": "leaner-e-01",
+    "expected_runner_name": "Leaner",
+    "expected_source_repository": "randogelist/attack-on-stokes",
+    "expected_source_commit": "16304b2c9ffc283a89dfb65761df4d5a3c6b3043",
+    "expected_package": "attack-on-primes",
+    "expected_target": "+MonsterTheoremATierRootWorkCheck:leanArts"
+  },
+  "foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "fixed_toolchain": true,
+    "path_dependency": {
+      "name": "NativeMathlib433",
+      "path": "../LeanCutout/NativeMathlib/Mathlib433"
+    },
+    "native_cache_required": true,
+    "compiled_outputs_retained_on_e": true,
+    "github_artifact_upload_required": false
+  },
+  "theorem_contract": {
+    "ordinary_parameters": [
+      "p r : Nat",
+      "[Fact (mersenne p).Prime]",
+      "h3 : 3 <= p",
+      "hr : 2 <= r",
+      "hrp : r <= p"
+    ],
+    "proved_components": [
+      "card S_(p-2) = 2^(p-2)",
+      "card S_(r-2) = 2^(r-2)",
+      "minimum universal full-fibre polynomial degree = 2^(p-r)",
+      "minimum expression-circuit multiplication depth = p-r",
+      "minimum shared straight-line multiplication count = p-r"
+    ],
+    "attaining_witnesses": [
+      "traceIter X (p-r)",
+      "Circuit.iterate (p-r)",
+      "StraightLine.traceProgram (ZMod (mersenne p)) (p-r)"
+    ],
+    "all_mersenne_numbers_prime_claimed": false,
+    "generic_factor_extrema_receiver_consumed": false,
+    "free_assembly_map_consumed": false,
+    "selected_seed_only_premise_consumed": false,
+    "target_equivalent_premise_consumed": false
+  },
+  "dependency_review": {
+    "audit_file": "attack-on-primes/MONSTER_THEOREM_DEPENDENCY_AUDIT.md",
+    "project_import_chain": [
+      "MonsterTheoremATierRoot",
+      "MonsterTheoremStraightLine",
+      "MonsterTheoremOptimality",
+      "MonsterTheorem"
+    ],
+    "direct_mathlib_imports": [
+      "Mathlib.NumberTheory.LucasLehmer",
+      "Mathlib.FieldTheory.Finite.Basic",
+      "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+      "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots",
+      "Mathlib.Tactic"
+    ],
+    "static_import_boundary_reviewed": true,
+    "native_transitive_import_evidence": null,
+    "dependency_audit_accepted": false
+  },
+  "static_source_review": {
+    "exact_source_readback": true,
+    "exact_work_check_readback": true,
+    "lake_target_registration_readback": true,
+    "sorry_token_found": false,
+    "admit_token_found": false,
+    "unsafe_token_found": false,
+    "explicit_axiom_declaration_found": false,
+    "static_review_is_native_verification": false
+  },
+  "required_declaration_readout": [
+    "MonsterTheorem.ATier.sourceSeedCardinality_proof",
+    "MonsterTheorem.ATier.targetSeedCardinality_proof",
+    "MonsterTheorem.ATier.polynomialOptimality_proof",
+    "MonsterTheorem.ATier.expressionDepthOptimality_proof",
+    "MonsterTheorem.ATier.straightLineOptimality_proof",
+    "MonsterTheorem.ATier.MONSTER_THEOREM_A_TIER_ROOT"
+  ],
+  "axiom_policy": {
+    "exact_observed_readout": null,
+    "review_required": true,
+    "provisional_foundational_examples_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx_allowed": false,
+    "project_research_axiom_allowed": false,
+    "unreviewed_axiom_allowed": false,
+    "accepted": false
+  },
+  "native_observation": {
+    "state": "UNKNOWN",
+    "queued": "UNKNOWN",
+    "running": "UNKNOWN",
+    "finished": "UNKNOWN",
+    "exit_code": null,
+    "terminal_phase": null,
+    "run_id": null,
+    "run_attempt": null,
+    "job_id": null,
+    "observed_runner": null,
+    "diagnostics_receipt": null,
+    "declaration_readout": null,
+    "axiom_readout": null,
+    "exact_binding_matched": false
+  },
+  "certification_decision_rule": {
+    "all_required": [
+      "exact request/source/package/target/worker binding matched",
+      "native state FINISHED",
+      "native exit code 0",
+      "expected declaration readout present",
+      "complete axiom readout present and accepted",
+      "no sorryAx",
+      "no project research axiom",
+      "no target-equivalent premise",
+      "dependency audit accepted",
+      "exact passing revision frozen",
+      "separate final-certification authority record present"
+    ],
+    "missing_or_stale_observation_result": "UNKNOWN",
+    "native_exit_zero_alone_result": "WORK_PASS_NOT_FINAL_CERTIFICATION"
+  },
+  "decision": {
+    "native_work_pass": false,
+    "exact_passing_revision_frozen": false,
+    "final_certification_authority": null,
+    "final_certification_receipt": null,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promoted": false
+  },
+  "execution_boundary": {
+    "assistant_local_lean_executed": false,
+    "github_hosted_lean_executed": false,
+    "netcup_lean_executed": false,
+    "provider_pin_changed": false,
+    "status_read_starts_or_restarts_build": false
+  }
+}
