@@ -27,5 +27,43 @@
   ],
   "new_supplication": "supplication_03/CanonicalExceptionalSet.lean",
   "upstream_provider_needed": "KX04",
-  "preserve_existing_targets": true
+  "preserve_existing_targets": true,
+  "standalone_request": {
+    "id": "kings-kx05-0bd397ad-e02-r1",
+    "source_commit": "0bd397ad980dab27033cb5ee2bfbeb1aa2fa3d23",
+    "package": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.Target_Theorem:leanArts",
+    "worker": "leaner-e-02",
+    "publication": "SUBMITTED",
+    "native_result": "UNKNOWN",
+    "duplicate_submission": false
+  },
+  "upstream_assembly": {
+    "status": "PREPARED_UNCOMPILED",
+    "source": "UpstreamTarget.lean",
+    "introduced_at": "90e23de9972da69a0200c46a9bc3e0b99e04f967",
+    "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KX05_upstream_candidate",
+    "proposition": "KX05Endpoint K",
+    "explicit_research_arguments": [],
+    "typeclass_assumptions": [
+      "Field K",
+      "Algebra K ℂ",
+      "Countable K"
+    ],
+    "upstream_source_terms": [
+      "kx01_native",
+      "kx02_native",
+      "kx03_native",
+      "kx04_native",
+      "kx05_endpoint_of_fibers"
+    ],
+    "package": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.UpstreamTarget:leanArts",
+    "native_result": "UNKNOWN",
+    "native_work_pass": false,
+    "final_certification": false,
+    "compiled_binary_published": false,
+    "submission": "NOT_SUBMITTED",
+    "notes": "Upstream source terms require verification. This target does not import the optional canonical exceptional-set companion. Preserve the earlier standalone request and KX07 receiver."
+  }
 }
