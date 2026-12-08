@@ -1,0 +1,286 @@
+{
+  "schema": "attack-on-stokes-extended-identity-roots-v11",
+  "version": "11.0.0",
+  "branch": "main",
+  "classification": "STATIC_SOURCE_INDEX_DELTA",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "evidence": {
+    "source_index_only": true,
+    "assistant_local_lean_run": false,
+    "kernel_audit_run": false,
+    "worker_assigned_by_this_index": false,
+    "compile_request_created_by_this_index": false,
+    "native_work_pass_for_current_composite_files": false,
+    "final_certification": false,
+    "database_admission": false,
+    "theorem_binary_publication": false
+  },
+  "status_classes": {
+    "EXACT_PRIORITY_IDENTITY": "Exact finite, modewise, quotient, or pathwise theorem in the current PriorityBase source.",
+    "CONDITIONAL_ACTION_EQUIVALENCE": "Exact action or lifetime equivalence relative to a supplied native maximal front.",
+    "FINITE_BUDGET_CONTINUATION": "Continuation theorem whose load-bearing finite-budget and physical-front hypotheses remain explicit.",
+    "PREPARED_UNVERIFIED_COMPOSITE": "Current composite source is present and registered but has no request-bound native work pass located by this static audit."
+  },
+  "roots": [
+    {
+      "id": "ID-PRIORITY-MAXIMAL-FRONT",
+      "declaration": "MethbokeAddon.WeakFouriermanB.smooth_datum_maximal_classical_front_exists",
+      "kind": "theorem",
+      "class": "EXACT_PRIORITY_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/MaximalClassicalFront.lean",
+      "statement": "Every smooth mean-zero solenoidal periodic datum at positive viscosity has a maximal classical velocity-pressure front.",
+      "inputs": ["positive viscosity", "smooth sigma-zero datum"],
+      "limitation": "The lifetime is not proved infinite."
+    },
+    {
+      "id": "ID-PRIORITY-SAFE-H1-RESTART",
+      "declaration": "MethbokeAddon.QuasiFeffermanA.LerayHopf.exists_safe_h1_restart",
+      "kind": "theorem",
+      "class": "EXACT_PRIORITY_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/SafeH1Restart.lean",
+      "statement": "Every supplied nonzero-data whole-space Leray-Hopf path has a positive-time H1 restart satisfying the calibrated small-product bound.",
+      "inputs": ["positive viscosity", "positive calibration parameter", "nonzero datum", "Leray-Hopf path"],
+      "limitation": "Restart existence alone does not prove finite-window weak-strong comparison or a global tail."
+    },
+    {
+      "id": "ID-PRIORITY-DIMENSIONAL-H1-SECTORS",
+      "declaration": "PriorityIdentities.DimensionalH1Sectors.sum_norm_sector_sq",
+      "kind": "theorem",
+      "class": "EXACT_PRIORITY_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/DimensionalH1Sectors.lean",
+      "statement": "On either Euclidean space or the unit torus, the squared H1 norms of all coordinate-order sectors sum exactly to the squared H1 norm of the original field in every finite dimension.",
+      "inputs": [],
+      "limitation": "The orthogonal norm partition does not select a sector with nonlinear regularity control."
+    },
+    {
+      "id": "ID-PRIORITY-EUCLIDEAN-H1-SECTORS",
+      "declaration": "PriorityIdentities.EuclideanH1Sectors.sum_norm_sector_sq",
+      "kind": "theorem",
+      "class": "EXACT_PRIORITY_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/EuclideanH1Sectors.lean",
+      "statement": "The true L2 Fourier transform, partitioned by coordinate order with fixed tie-breaking, gives an exact physical divergence-free H1 sector decomposition on R^d.",
+      "inputs": [],
+      "limitation": "This is a linear Fourier partition identity."
+    },
+    {
+      "id": "ID-PRIORITY-CANONICAL-ENSTROPHY",
+      "declaration": "MethbokeAddon.EhrenfestObstruction.initial_front_eventual_canonical_enstrophy_bound",
+      "kind": "theorem",
+      "class": "EXACT_PRIORITY_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/CanonicalEnstrophy.lean",
+      "statement": "On every compact interval strictly before a supplied classical-front horizon, sufficiently late canonical Galerkin cutoffs have one uniform enstrophy bound.",
+      "inputs": ["initial classical front", "strictly preterminal interval"],
+      "limitation": "No bound at a finite terminal time is asserted."
+    },
+    {
+      "id": "ID-PRIORITY-PHASE-POWER",
+      "declaration": "PriorityBase.FourierPhasePower.projectedPower",
+      "kind": "theorem",
+      "class": "EXACT_PRIORITY_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FourierPhasePower.lean",
+      "statement": "A unit scalar Fourier phase preserves the squared norm seen by every complex-linear polarization map.",
+      "inputs": [],
+      "limitation": "The theorem is modewise and does not preserve arbitrary nonlinear correlations."
+    },
+    {
+      "id": "ID-PRIORITY-PERIODIC-PHASE-POWER",
+      "declaration": "PriorityBase.FourierPhasePower.periodic_projectedPower",
+      "kind": "theorem",
+      "class": "EXACT_PRIORITY_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FourierPhasePower.lean",
+      "statement": "An arbitrary lattice phase preserves every modewise complex-linear polarization power on the physical torus.",
+      "inputs": [],
+      "limitation": "Reality additionally requires an odd phase."
+    },
+    {
+      "id": "ID-PRIORITY-EUCLIDEAN-PHASE-POWER",
+      "declaration": "PriorityBase.FourierPhasePower.euclidean_projectedPower",
+      "kind": "theorem",
+      "class": "EXACT_PRIORITY_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FourierPhasePower.lean",
+      "statement": "A temperate Fourier phase applied and inverted on a Euclidean Schwartz field preserves every frequencywise polarization power.",
+      "inputs": ["temperate phase multiplier"],
+      "limitation": "No Navier-Stokes invariance under the phase transformation is claimed."
+    },
+    {
+      "id": "ID-PRIORITY-HELICAL-CROSS-SPECTRUM",
+      "declaration": "PriorityBase.PhasePower.helical_crossSpectrum",
+      "kind": "theorem",
+      "class": "EXACT_PRIORITY_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/HelicalCrossSpectrum.lean",
+      "statement": "Applying the same real odd Fourier phase to two Schwartz velocities preserves every mixed pair of helical polarization inner products.",
+      "inputs": ["smooth compactly supported odd phase profile"],
+      "limitation": "The identity is spectral and modewise."
+    },
+    {
+      "id": "ID-PRIORITY-T3-ACTION-BEFORE",
+      "declaration": "AttackOnStokes.XRegular.T3_ACTION_FINITE_IFF_BEFORE",
+      "kind": "theorem",
+      "class": "CONDITIONAL_ACTION_EQUIVALENCE",
+      "source": "PriorityBase/CanonicalIdentities/XRegular.lean",
+      "statement": "For the native periodic maximal front, the spherical Galerkin action at T is finite exactly when T is strictly before the front lifetime.",
+      "inputs": ["native maximal classical front", "T nonnegative"],
+      "limitation": "It does not prove the lifetime is infinite."
+    },
+    {
+      "id": "ID-PRIORITY-T3-ACTION-AFTER",
+      "declaration": "AttackOnStokes.XRegular.T3_ACTION_TOP_IFF_AT_OR_AFTER",
+      "kind": "theorem",
+      "class": "CONDITIONAL_ACTION_EQUIVALENCE",
+      "source": "PriorityBase/CanonicalIdentities/XRegular.lean",
+      "statement": "The periodic action is infinite exactly at or after the native front lifetime, including equality with a finite terminal time.",
+      "inputs": ["native maximal classical front", "T nonnegative"],
+      "limitation": "The theorem detects but does not exclude a finite terminal time."
+    },
+    {
+      "id": "ID-PRIORITY-T3-X-REGULAR",
+      "declaration": "AttackOnStokes.XRegular.T3_X_EQ_REGULAR",
+      "kind": "theorem",
+      "class": "CONDITIONAL_ACTION_EQUIVALENCE",
+      "source": "PriorityBase/CanonicalIdentities/XRegular.lean",
+      "statement": "The cofinal finite-action domain torusX equals ordinary smooth-data global regularity at fixed positive viscosity.",
+      "inputs": ["positive viscosity"],
+      "limitation": "Equality of sets does not prove every datum belongs to them."
+    },
+    {
+      "id": "ID-PRIORITY-T3-QFB-WINDOW",
+      "declaration": "AttackOnStokes.XRegular.T3_QFB_ACTION_IFF_REGULAR",
+      "kind": "theorem",
+      "class": "CONDITIONAL_ACTION_EQUIVALENCE",
+      "source": "PriorityBase/CanonicalIdentities/XRegular.lean",
+      "statement": "Finiteness of the single calibrated QFB-window action is equivalent to periodic global regularity for the same smooth datum.",
+      "inputs": ["positive viscosity", "smooth sigma-zero datum"],
+      "limitation": "The theorem does not prove the QFB action finite universally."
+    },
+    {
+      "id": "ID-FOURIERMAN-LATE-RESTART",
+      "declaration": "Mejor.Fourierman.fourierman_late_restart_slice",
+      "kind": "theorem",
+      "class": "FINITE_BUDGET_CONTINUATION",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanEndpoint.lean",
+      "statement": "A finite squared time budget supplies good slices arbitrarily near the cap whose native restart lasts more than any prescribed multiple of the remaining time.",
+      "inputs": ["finite squared time budget", "almost-everywhere good slices"],
+      "limitation": "The scalar theorem does not identify a physical velocity readout."
+    },
+    {
+      "id": "ID-FOURIERMAN-EUCLIDEAN-RESTART-PAST",
+      "declaration": "Mejor.Fourierman.fourierman_euclidean_restart_past_endpoint",
+      "kind": "theorem",
+      "class": "FINITE_BUDGET_CONTINUATION",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanEndpoint.lean",
+      "statement": "A finite weighted whole-space Fourierman time budget produces a measured mild restart whose interval crosses the old endpoint.",
+      "inputs": ["jointly measurable amplitude", "finite weighted time budget"],
+      "limitation": "Agreement with the supplied physical front requires the matched-subwindow hypotheses."
+    },
+    {
+      "id": "ID-FOURIERMAN-PERIODIC-RESTART-PAST",
+      "declaration": "Mejor.Fourierman.fourierman_periodic_restart_past_endpoint",
+      "kind": "theorem",
+      "class": "FINITE_BUDGET_CONTINUATION",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanEndpoint.lean",
+      "statement": "A finite weighted lattice time budget and zero mode produce a periodic measured mild restart crossing the old endpoint.",
+      "inputs": ["jointly measurable lattice amplitude", "mean-zero mode", "finite weighted time budget"],
+      "limitation": "Physical same-velocity matching remains separate."
+    },
+    {
+      "id": "ID-FOURIERMAN-MATCH-COMPACT-WINDOWS",
+      "declaration": "Mejor.Fourierman.fourierman_match_compact_subwindows",
+      "kind": "theorem",
+      "class": "EXACT_PRIORITY_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanEndpoint.lean",
+      "statement": "Uniqueness of the Fourier fixed point identifies all compact physically matched subwindows with one full restart and extends the physical readout across their union.",
+      "inputs": ["FouriermanRestarts witness", "matched fixed point on every compact subwindow"],
+      "limitation": "The compact matching family is a substantive input."
+    },
+    {
+      "id": "ID-FOURIERMAN-EUCLIDEAN-UNIFORM-TRACE",
+      "declaration": "Mejor.Fourierman.fourierman_euclidean_uniform_trace",
+      "kind": "theorem",
+      "class": "FINITE_BUDGET_CONTINUATION",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanUniformTrace.lean",
+      "statement": "A matched whole-space restart yields a spatial-sup-norm continuous extension and uniform left trace at the former endpoint.",
+      "inputs": ["matched Euclidean restart crossing the cap"],
+      "limitation": "No matched restart is constructed by this theorem."
+    },
+    {
+      "id": "ID-FOURIERMAN-PERIODIC-UNIFORM-TRACE",
+      "declaration": "Mejor.Fourierman.fourierman_periodic_uniform_trace",
+      "kind": "theorem",
+      "class": "FINITE_BUDGET_CONTINUATION",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanUniformTrace.lean",
+      "statement": "A matched lattice restart gives a normally convergent periodic Fourier series continuous in the spatial sup norm across the former endpoint.",
+      "inputs": ["matched periodic restart crossing the cap"],
+      "limitation": "No universal finite budget is supplied."
+    },
+    {
+      "id": "ID-FOURIERMAN-EUCLIDEAN-EVOLUTION",
+      "declaration": "Mejor.Fourierman.fourierman_euclidean_physical_evolution",
+      "kind": "theorem",
+      "class": "FINITE_BUDGET_CONTINUATION",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanPhysicalEvolution.lean",
+      "statement": "The whole-space restart is differentiable in spatial sup norm and its derivative is the synthesis of the conservative momentum amplitude with normalized pressure.",
+      "inputs": ["measured mild fixed-point equation"],
+      "limitation": "Applies to the reconstructed restart orbit."
+    },
+    {
+      "id": "ID-FOURIERMAN-PERIODIC-EVOLUTION",
+      "declaration": "Mejor.Fourierman.fourierman_periodic_physical_evolution",
+      "kind": "theorem",
+      "class": "FINITE_BUDGET_CONTINUATION",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanPhysicalEvolution.lean",
+      "statement": "The periodic restart Fourier series is differentiable in spatial sup norm with the conservative momentum amplitude as rate.",
+      "inputs": ["measured periodic mild fixed-point equation"],
+      "limitation": "Applies to the reconstructed restart orbit."
+    },
+    {
+      "id": "ID-FOURIERMAN-PRESSURE-OVERLAP",
+      "declaration": "Mejor.Fourierman.fourierman_pointwise_pressure_overlap",
+      "kind": "theorem",
+      "class": "EXACT_PRIORITY_IDENTITY",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanPointwiseEndpoint.lean",
+      "statement": "On an open same-velocity overlap, pointwise momentum and the registered zero-mean normalization force the two pressure readouts to agree exactly.",
+      "inputs": ["same velocity on an open interval", "pointwise momentum", "pressure differentiability", "zero-mean normalization"],
+      "limitation": "Without normalization the pressure difference is only spatially constant."
+    },
+    {
+      "id": "ID-FOURIERMAN-EUCLIDEAN-POINTWISE-ENDPOINT",
+      "declaration": "Mejor.Fourierman.fourierman_euclidean_pointwise_endpoint",
+      "kind": "theorem",
+      "class": "FINITE_BUDGET_CONTINUATION",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanPointwiseEndpoint.lean",
+      "statement": "A matched whole-space restart gives a uniform smooth continuation whose origin-normalized pressure and velocity solve pointwise unforced NSE through the former cap.",
+      "inputs": ["matched restart", "solenoidal Fourier amplitude"],
+      "limitation": "The matched restart remains load-bearing."
+    },
+    {
+      "id": "ID-FOURIERMAN-PERIODIC-POINTWISE-ENDPOINT",
+      "declaration": "Mejor.Fourierman.fourierman_periodic_pointwise_endpoint",
+      "kind": "theorem",
+      "class": "FINITE_BUDGET_CONTINUATION",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanPointwiseEndpoint.lean",
+      "statement": "A matched torus restart gives a smooth same-velocity continuation with Haar-mean-zero pressure satisfying pointwise NSE on the real cover through the former cap.",
+      "inputs": ["matched periodic restart", "solenoidal lattice amplitude"],
+      "limitation": "The matched restart remains load-bearing."
+    },
+    {
+      "id": "ID-FOURIERMAN-EUCLIDEAN-FINITE-BUDGET-CAPSTONE",
+      "declaration": "Mejor.Fourierman.fourierman_euclidean_finite_budget_pointwise",
+      "kind": "theorem",
+      "class": "FINITE_BUDGET_CONTINUATION",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanPointwiseEndpoint.lean",
+      "statement": "A supplied whole-space physical front satisfying the resolvent and smooth-front interfaces extends as the same pointwise NSE velocity past the cap whenever its weighted Fourierman time budget is finite.",
+      "inputs": ["physical preterminal front", "resolvent tower", "finite weighted time budget"],
+      "limitation": "The theorem does not prove the time budget finite for every front."
+    },
+    {
+      "id": "ID-FOURIERMAN-PERIODIC-FINITE-BUDGET-CAPSTONE",
+      "declaration": "Mejor.Fourierman.fourierman_periodic_finite_budget_pointwise",
+      "kind": "theorem",
+      "class": "FINITE_BUDGET_CONTINUATION",
+      "source": "PriorityBase/CanonicalIdentities/PriorityIdentities/FouriermanPointwiseEndpoint.lean",
+      "statement": "A supplied periodic physical front satisfying the derivative, pressure, resolvent, zero-mode, and finite-budget interfaces extends as the same pointwise NSE velocity past the cap.",
+      "inputs": ["physical periodic preterminal front", "resolvent tower", "finite lattice time budget"],
+      "limitation": "Universal budget finiteness is not established."
+    }
+  ]
+}
