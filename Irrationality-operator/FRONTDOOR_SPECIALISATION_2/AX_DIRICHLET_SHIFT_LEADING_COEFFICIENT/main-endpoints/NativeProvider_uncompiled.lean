@@ -1,0 +1,23 @@
+import FRONTDOOR_SPECIALISATION_2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT.subspine.ConditionalEndpoint_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT.supplication_01.SubAxiomProvider_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT.supplication_02.SubAxiomProvider_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT.supplication_03.SubAxiomProvider_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT.supplication_04.SubAxiomProvider_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT.supplication_05.SubAxiomProvider_uncompiled
+
+/-! Candidate native AX03 bridge, with theorem terms for all five local sub-axioms. Prepared source only; native verification pending. -/
+
+noncomputable section
+
+namespace NumberTheory.FrontdoorSpecialisation2
+
+theorem AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT_native :
+    AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT :=
+  AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT_of_subaxioms
+    AX03_SUBAX_01_native
+    AX03_SUBAX_02_native
+    AX03_SUBAX_03_native
+    AX03_SUBAX_04_native
+    AX03_SUBAX_05_native
+
+end NumberTheory.FrontdoorSpecialisation2
