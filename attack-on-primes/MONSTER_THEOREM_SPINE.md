@@ -1,12 +1,24 @@
-# FACTOR-EXTREMA MONSTER THEOREM — CONDITIONAL SPINE
+# FACTOR-EXTREMA MONSTER THEOREM — RECEIVER SPINE
 
 Branch: `main`  
 Target: A-Tier  
-Status: `PREPARED_UNVERIFIED_CONDITIONAL_CLOSURE`
+Status: `GENERIC_RECEIVER_RETAINED_CONCRETE_ROOT_SUBMITTED`
 
-This document records the first formal layer of
-`FactorExtrema.Monster.MONSTER_THEOREM`. The layer is a receiver spine, not an
-unconditional theorem.
+This document records the reusable five-gate receiver architecture.  The
+receiver is no longer the public `MONSTER_THEOREM` declaration: the generic
+entry point is now
+
+```lean
+FactorExtrema.Monster.MONSTER_THEOREM_FROM_GATES
+```
+
+while the unconditional concrete specialization is
+
+```lean
+FactorExtrema.Monster.MONSTER_THEOREM
+```
+
+in `FactorExtremaMonsterConcrete.lean`.
 
 ## Dependency shape
 
@@ -43,10 +55,10 @@ five gate instances
 2. the exact five-proof `MonsterSpine spec`.
 
 The `ExplicitCollapseGate` statement is the terminal readout. There is no
-free `assemble` field, no hidden sixth gate, and no separate target-equivalent
-premise in the receiver architecture.
+free `assemble` field, hidden sixth gate, or separate target-equivalent premise
+in the receiver architecture.
 
-## Root declarations
+## Generic declarations
 
 ```lean
 FactorExtrema.Monster.MONSTER_THEOREM_CONDITIONAL_FORMAL_CLOSURE
@@ -55,50 +67,69 @@ FactorExtrema.Monster.MONSTER_THEOREM_CONDITIONAL_FORMAL_CLOSURE
 closes from an explicit `MonsterSpine`.
 
 ```lean
-FactorExtrema.Monster.MONSTER_THEOREM
+FactorExtrema.Monster.MONSTER_THEOREM_FROM_GATES
 ```
 
-is the typeclass-facing root. It packages the five supplied gate instances
-with `MonsterSpine.ofGates` and combines them with the existing structural
-factor-extrema package.
+packages five supplied gate instances with `MonsterSpine.ofGates` and combines
+them with the existing structural factor-extrema package.
 
 ```lean
 FactorExtrema.Monster.MONSTER_CONCLUSION_IFF_SPINE
 ```
 
-records that, for a fixed concrete specification and `1 < n`, the conditional
-conclusion is equivalent to supplying the complete five-gate spine.
+records that, for a fixed specification and `1 < n`, the conditional conclusion
+is equivalent to supplying the complete five-gate spine.
 
-## Source files
+## Concrete promotion
 
-- `FactorExtremaMonsterSpine.lean`
-- `FactorExtremaMonsterSpineWorkCheck.lean`
+The exact concrete contract and unconditional proofs are in:
 
-The work-check contains one explicitly labelled
+```text
+FactorExtremaMonsterConcrete.lean
+FactorExtremaMonsterConcreteWorkCheck.lean
+```
+
+The public theorem
+
+```lean
+FactorExtrema.Monster.MONSTER_THEOREM
+```
+
+returns `ConcreteMonsterPackage n` from the sole hypothesis `1 < n`.
+`MONSTER_THEOREM_CONCRETE` is a compatibility alias.
+
+The concrete contract freezes:
+
+```text
+least-prime factorization/rank peel;
+greatest-prime factorization/rank peel;
+discrete finite multiplicative stripping and tropical laws;
+Mellin/Gibbs/moment-entropy reflection;
+prime-power and rank-two collapse criteria.
+```
+
+## Architecture-only work check
+
+`FactorExtremaMonsterSpineWorkCheck.lean` retains one explicitly labelled
 `DUMMY_ARCHITECTURE_ONLY` specification. All five dummy statements are `True`.
-It tests typeclass and closure wiring only. It is not evidence for any
-mathematical gate.
+It tests only the generic receiver wiring and must never be treated as evidence
+for the concrete theorem.
 
-## A-Tier boundary
+The concrete work check contains no dummy instances and targets the public
+root directly.
 
-This spine does **not** construct:
+## Evidence boundary
 
-- a concrete intended `MonsterSpecification n`;
-- `LeastPrimePeelGate`;
-- `GreatestPrimePeelGate`;
-- `MultiplicativeBVDescentGate`;
-- `ArithmeticGeometrySpectralGate`;
-- `ExplicitCollapseGate`.
+The final public-root native candidate is:
 
-Promotion requires all of the following:
+```text
+source  = 1f50cf86b93379f4e2d80b015c7dd4bf79abf047
+request = monster-public-root-1f50cf86-e01-r1
+worker  = leaner-e-01
+target  = +FactorExtremaMonsterConcreteWorkCheck:leanArts
+```
 
-1. freeze the concrete five-proposition mathematical specification;
-2. verify that `explicitCollapseStatement` is the intended terminal theorem
-   rather than a repackaged assumption;
-3. construct all five gate inhabitants from independent source mathematics;
-4. obtain a request-bound native WSL-Leaner work pass for the exact revision;
-5. inspect the declaration-level axiom and dependency readout;
-6. perform the separate final-certification step.
-
-Prepared source, a dummy wiring pass, or a native work exit code alone is not
-A-Tier certification.
+Source preparation and request publication do not establish native success.
+Promotion still requires the exact request-bound `FINISHED` receipt, exit code
+`0`, declaration and axiom readouts, dependency acceptance, and separate final
+certification.
