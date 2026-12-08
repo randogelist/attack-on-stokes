@@ -1,0 +1,61 @@
+import MasterPackage.ProviderFreeSingleHerglotzV40_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# Current MASTER_PACKAGE top-down audit V40 — UNCOMPILED
+
+This audit follows the strongest prepared top-down normal form:
+
+* a supremal Cayley-defect scalar replaces zero enumeration;
+* a supremal persistent sharp-error scalar replaces one-point provider data;
+* V34 arithmetic reconstructs singular-series convergence and prime-power
+  stripping;
+* affine correlation reconstructs affine tail and twin;
+* the four retained coordinates are packed into one sequence;
+* a positive atomic Cauchy transform converts that sequence into one genuine
+  upper-half-plane Herglotz convergence law.
+
+The V40 frontier has no data fields and exactly one proposition.  This is source
+preparation only; no native work-pass or certification is asserted.
+-/
+
+#check MasterPackage.GlobalOnePointDefectV39.AllPrimitiveSharpTasksConverge
+#check MasterPackage.GlobalOnePointDefectV39.PersistentSharpError
+#check MasterPackage.GlobalOnePointDefectV39.globalSharpDefect
+#check MasterPackage.GlobalOnePointDefectV39.GLOBAL_SHARP_DEFECT_ZERO_IFF_ALL_TASKS
+#check MasterPackage.GlobalOnePointDefectV39.GLOBAL_SHARP_DEFECT_ZERO_IFF_ONE_POINT
+#check MasterPackage.GlobalOnePointDefectV39.providerFreeTower
+#check MasterPackage.GlobalOnePointDefectV39.PROVIDER_FREE_ALL_SECTOR_AHVR_IFF_GP
+
+#check MasterPackage.ProviderFreeAtomicMasterV39.providerFreeAtomicRepresentations
+#check MasterPackage.ProviderFreeAtomicMasterV39.providerFreeAtomicAtlas
+#check MasterPackage.ProviderFreeAtomicMasterV39.PROVIDER_FREE_GP_FOUR
+#check MasterPackage.ProviderFreeAtomicMasterV39.MASTER_AHVR_IFF_PROVIDER_FREE_GP_FOUR
+
+#check MasterPackage.ProviderFreeSingleHerglotzV40.PROVIDER_FREE_PACKED_CONVERGENCE
+#check MasterPackage.ProviderFreeSingleHerglotzV40.PROVIDER_FREE_SINGLE_HERGLOTZ_ROOT
+#check MasterPackage.ProviderFreeSingleHerglotzV40.singleProfile_analytic
+#check MasterPackage.ProviderFreeSingleHerglotzV40.singleTarget_analytic
+#check MasterPackage.ProviderFreeSingleHerglotzV40.PROVIDER_FREE_GP_FOUR_IFF_PACKED
+#check MasterPackage.ProviderFreeSingleHerglotzV40.PROVIDER_FREE_PACKED_IFF_SINGLE_HERGLOTZ
+#check MasterPackage.ProviderFreeSingleHerglotzV40.MASTER_AHVR_IFF_PROVIDER_FREE_SINGLE_HERGLOTZ
+#check MasterPackage.ProviderFreeSingleHerglotzV40.NATIVE_CAYLEY_PROVIDER_FREE_SINGLE_HERGLOTZ_CLOSURE_V40
+#check MasterPackage.ProviderFreeSingleHerglotzV40.NATIVE_PROVIDER_FREE_SINGLE_FRONTIER_V40
+#check MasterPackage.ProviderFreeSingleHerglotzV40.NATIVE_PROVIDER_FREE_SINGLE_FRONTIER_V40_CLOSES
+
+#print axioms MasterPackage.GlobalOnePointDefectV39.LITERAL_AHVRPNT_IFF_ALL_TASKS
+#print axioms MasterPackage.GlobalOnePointDefectV39.persistentSharpError_of_not_tendsto
+#print axioms MasterPackage.GlobalOnePointDefectV39.GLOBAL_SHARP_DEFECT_ZERO_IFF_ALL_TASKS
+#print axioms MasterPackage.GlobalOnePointDefectV39.GLOBAL_SHARP_DEFECT_ZERO_IFF_ONE_POINT
+#print axioms MasterPackage.GlobalOnePointDefectV39.PROVIDER_FREE_ALL_SECTOR_AHVR_IFF_GP
+
+#print axioms MasterPackage.ProviderFreeAtomicMasterV39.providerFreeAtomicAtlas
+#print axioms MasterPackage.ProviderFreeAtomicMasterV39.MASTER_AHVR_IFF_PROVIDER_FREE_GP_FOUR
+#print axioms MasterPackage.ProviderFreeAtomicMasterV39.NATIVE_CAYLEY_PROVIDER_FREE_ATOMIC_CLOSURE_V39
+
+#print axioms MasterPackage.ProviderFreeSingleHerglotzV40.PROVIDER_FREE_GP_FOUR_IFF_PACKED
+#print axioms MasterPackage.ProviderFreeSingleHerglotzV40.PROVIDER_FREE_PACKED_IFF_SINGLE_HERGLOTZ
+#print axioms MasterPackage.ProviderFreeSingleHerglotzV40.MASTER_AHVR_IFF_PROVIDER_FREE_SINGLE_HERGLOTZ
+#print axioms MasterPackage.ProviderFreeSingleHerglotzV40.NATIVE_CAYLEY_PROVIDER_FREE_SINGLE_HERGLOTZ_CLOSURE_V40
+#print axioms MasterPackage.ProviderFreeSingleHerglotzV40.NATIVE_PROVIDER_FREE_SINGLE_FRONTIER_V40_CLOSES
