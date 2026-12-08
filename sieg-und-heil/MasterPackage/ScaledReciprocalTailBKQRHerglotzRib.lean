@@ -71,7 +71,10 @@ def HerglotzScaledReciprocalTailData.toTailMajorantData
     have hnonneg :
         0 ≤ T.constant / ((n : ℝ) + 1) := by
       exact div_nonneg T.constant_nonneg (by positivity)
-    simpa [Real.dist_eq, abs_of_nonneg hnonneg] using hdist
+    rw [Real.dist_eq] at hdist
+    rw [sub_zero] at hdist
+    rw [abs_of_nonneg hnonneg] at hdist
+    exact hdist
   profile_dist_le := T.profile_dist_le
   target_dist_le := T.target_dist_le
 
