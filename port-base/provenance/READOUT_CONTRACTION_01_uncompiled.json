@@ -1,0 +1,24 @@
+{
+  "schema": "port-base-import-contraction-v1",
+  "baseline": "a6e73ff4010f627f67b2c7d181f1feb04184c638",
+  "entry": "Solution6r",
+  "before": 88,
+  "after": 83,
+  "removed": [
+    "OddZeta.Final.Cases",
+    "OddZeta.Final.Main",
+    "OddZeta.Cert.Saddle",
+    "OddZeta.Cert.CaseA",
+    "OddZeta.Cert.SaddleData",
+    "OddZeta.Cert.CaseB"
+  ],
+  "added": [
+    "OddZeta.Final.ZetaReadout"
+  ],
+  "moved_declarations": [
+    "OddZeta.riemannZeta_natCast_eq_zetaR",
+    "OddZeta.riemannZeta_ne_ratCast_of_irrational"
+  ],
+  "method": "Move exact declaration text from Final.Cases into independent Setup.Params receiver; preserve existing Final.Cases consumers via import; replace Final.Family dependency only.",
+  "classification": "STATIC_SOURCE_CANDIDATE_NOT_NATIVE_VERIFIED"
+}

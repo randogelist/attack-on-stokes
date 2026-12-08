@@ -1,0 +1,61 @@
+{
+  "schema": "port-base-scoped-remote-work-v1",
+  "task": "!PORT!",
+  "completion_signal": "!PORTED!",
+  "worker": "leaner-e-07",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_scope": "port-base/",
+  "baseline": "a6e73ff4010f627f67b2c7d181f1feb04184c638",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "foundation": "NativeMathlib433",
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "scheduler": {
+    "repository": "randogelist/test",
+    "branch": "main",
+    "prefixes": [
+      "portmig-static-",
+      "portmig-build-"
+    ],
+    "request_fields": [
+      "repository",
+      "commit",
+      "package",
+      "target",
+      "worker"
+    ],
+    "package": "port-base",
+    "one_scoped_request_per_push": true
+  },
+  "permissions": [
+    "prepare scoped source changes",
+    "static source checks",
+    "dependency contraction",
+    "native compilation on worker 07"
+  ],
+  "forbidden": [
+    "arbitrary remote shell",
+    "assistant-local Lean/Lake/kernel execution",
+    "provider pin change",
+    "service restart",
+    "cache purge",
+    "credential exposure",
+    "explicit hashing",
+    "automatic polling",
+    "new global research axioms",
+    "artifact uploads",
+    "final certification promotion"
+  ],
+  "completion": {
+    "target": "+PortBaseProjectAdapter_uncompiled:leanArts",
+    "declaration": "ZetaOdd.Irrationality.ODD_ZETA_COFINAL_IRRATIONALITY_PORT",
+    "requires": [
+      "exact matching native terminal exit 0",
+      "full Solution6r import closure",
+      "ordinary foundational axioms only",
+      "no added mathematical assumptions"
+    ],
+    "state": "NOT_ESTABLISHED"
+  },
+  "route_status": "SCOPED_SCHEDULER_INTEGRATION_PREPARED_DIRECT_API_NOT_CONNECTED"
+}

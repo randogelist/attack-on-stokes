@@ -10,7 +10,9 @@ The proof sources keep upstream module names, namespace, and source hierarchy.
 Challenge.lean and Challenge6r.lean (statement stubs with sorry) are intentionally excluded; Solution.lean and Solution6r.lean are the actual proof entrypoints. No upstream CI workflow is copied or executed. No new global research axiom is authorized.
 
 Initial native checks: isolated arithmetic, PNT, analytic foundations and rational numerical intervals. Subsequent dependency fronts: DeltaGrowth / Saddle / Saddle2, finite and large family certificates, Final.Family, Solution6r, cofinal index transport, project adapter.
-The native requests use only explicitly assigned workers 01–04, private Test scheduling, persistent E: dependencies, and immutable commit bindings. The original source and port changes are distinguished in provenance. No native result, final certification, database admission or binary publication is claimed merely by vendoring sources.
+The native requests use only explicitly assigned workers 01–04 and separately authorized worker 07, private Test scheduling, persistent E: dependencies, and immutable commit bindings. The original source and port changes are distinguished in provenance. No native result, final certification, database admission or binary publication is claimed merely by vendoring sources.
 
 Endpoint: forall N : Nat, exists k >= N, Irrational (oddZetaSequence k).
 The strict-tail adapter chooses r=2*N+3 (including N=0) and proves N<k<=6*N+7. It deliberately avoids an extra Apéry dependency. No claim is made about irrationality of every individual odd value or a source-faithful Pearson determinant family.
+
+See [REMOTE_INTEGRATION.md](REMOTE_INTEGRATION.md) for the separate !PORT! scope.

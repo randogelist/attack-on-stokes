@@ -1,7 +1,7 @@
 import OddZeta.Final.Main2
 import OddZeta.Family.Arith
 import OddZeta.Family.Cert
-import OddZeta.Final.Cases
+import OddZeta.Final.ZetaReadout
 
 /-!
 # Theorem 8.1: one of `ζ(r+2), …, ζ(6r-1)` is irrational, for every odd `r ≥ 3`
