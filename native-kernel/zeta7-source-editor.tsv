@@ -8,10 +8,9 @@
 # narrowly scoped replacements. Changes apply to copies, never repository originals.
 
 ENTRY	SelfContainedZeta7
-ENTRY	Zeta7Spine
 
 ROOT	SelfContainedZeta7	selfcontained zeta 7
-ROOT	Zeta7Spine	selfcontained zeta 7
+ROOT	Zeta7Spine	selfcontained zeta 7/Zeta7Spine
 ROOT	Mathlib	LeanCutout/NativeMathlib/MMSMFoundation
 ROOT	Aesop	LeanCutout/NativeMathlib/MMSMFoundation
 ROOT	Batteries	LeanCutout/NativeMathlib/MMSMFoundation

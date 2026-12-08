@@ -695,6 +695,8 @@ int main(int argc, char **argv) {
         if (!write_file(dst_path, edited, strlen(edited))) {
             fprintf(stderr, "Cannot write destination: %s\n", dst_path); goto module_fail;
         }
+        /* Print before scan_imports because it may realloc the module queue. */
+        printf("COPIED %s\n", module);
         /* scan_imports may realloc run.modules; never retain a Module pointer across it. */
         {
             char *source_record = join_path(root->path, rel);
@@ -709,7 +711,6 @@ int main(int argc, char **argv) {
             run.modules[cursor].destination = destination_record;
             run.modules[cursor].state = 2;
         }
-        printf("COPIED %s\n", module);
         goto module_cleanup;
 
 module_fail:
