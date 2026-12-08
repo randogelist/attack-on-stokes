@@ -101,9 +101,16 @@ theorem SUP_NORM_TO_LITERAL_PRIME_DISTANCE
     intro t
     change |f.val t-g.val t| ≤ δ
     exact hfg t
-  rw [←ha,←hb,←D.evaluate,←D.evaluate,dist_eq_norm,←map_sub]
+  have hpa : D.functional X a = primeStatistic χ X f.val := by rw [D.evaluate,ha]
+  have hpb : D.functional X b = primeStatistic χ X g.val := by rw [D.evaluate,hb]
+  rw [←hpa,←hpb,dist_eq_norm,←map_sub]
   exact ((D.functional X).le_opNorm (a-b)).trans
     (mul_le_mul_of_nonneg_left hd (norm_nonneg _))
+
+/-- A chosen test for a packaged task, with its stored nonzero modulus. -/
+def taskChosenTest (T : PrimitiveSharpTask) (k j : ℕ) : TestFunction := by
+  letI : NeZero T.modulus := ⟨T.modulus_ne_zero⟩
+  exact chosenTest T.character k j
 
 /-- Uniform local operator control and graph approximation give the
 original eventual statistical approximation contract. The operator bound
@@ -115,9 +122,9 @@ theorem CHART_SHARP_TO_APPROXIMATION
     ∃ k j : ℕ, ∀ X : ℕ,
       dist (T.primeStatistic X)
         (sharpPrimeStatistic T.modulus T.modulus_ne_zero T.character X
-          (chosenTest T.character k j)) < ε ∧
+          (taskChosenTest T k j)) < ε ∧
       dist (sharpZeroStatistic T.modulus T.modulus_ne_zero T.character
-        (chosenTest T.character k j)) T.zeroStatistic < ε := by
+        (taskChosenTest T k j)) T.zeroStatistic < ε := by
   letI : NeZero T.modulus := ⟨T.modulus_ne_zero⟩
   obtain ⟨k,_,f,hf⟩ := ALL_TESTS_ENTER_INTEGER_CHART T.test
   obtain ⟨B,hB,hbound⟩ := BOUNDEDNESS_TEST_CONVERGENCE_TO_OPERATOR_BOUND
@@ -140,8 +147,8 @@ theorem CHART_SHARP_TO_APPROXIMATION
     nlinarith only [he,hd]
   constructor
   · have hh := hp.trans (mul_le_mul_of_nonneg_right (hbound X) hd.le)
-    exact hh.trans_lt hsmall
-  · exact hz.trans_le hdle
+    simpa [taskChosenTest,chosenTest,PrimitiveSharpTask.primeStatistic,sharpPrimeStatistic] using hh.trans_lt hsmall
+  · simpa [taskChosenTest,chosenTest,PrimitiveSharpTask.zeroStatistic,sharpZeroStatistic] using hz.trans_le hdle
 
 /-- One compact graph chart per primitive character, with a countable
 enumeration of its tests. A modulus is positive by construction. -/
@@ -150,7 +157,7 @@ abbrev PrimitiveKey := Σ q : PositiveModulus,
   {χ : DirichletCharacter ℂ q.val // χ.IsPrimitive}
 
 instance primitiveKey_nonempty : Nonempty PrimitiveKey := by
-  refine ⟨⟨⟨1,by norm_num⟩,1,?_⟩⟩
+  refine ⟨⟨⟨1,by norm_num⟩,⟨1,?_⟩⟩⟩
   rw [DirichletCharacter.isPrimitive_def,DirichletCharacter.conductor_one]
 
 instance primitiveKey_countable : Countable PrimitiveKey := by
@@ -212,9 +219,9 @@ def presentationOfLiteralTestConvergence (h : LiteralTestConvergence) :
     refine ⟨n,0,?_,?_⟩
     · intro X _
       simpa [literalTestAt,hn,taskOfKey,K,PrimitiveSharpTask.primeStatistic,
-        sharpPrimeStatistic] using (hkj X).1
+        sharpPrimeStatistic,taskChosenTest] using (hkj X).1
     · simpa [literalTestAt,hn,taskOfKey,K,PrimitiveSharpTask.zeroStatistic,
-        sharpZeroStatistic] using (hkj 0).2
+        sharpZeroStatistic,taskChosenTest] using (hkj 0).2
 
 theorem LITERAL_TEST_CONVERGENCE_IFF_SHARP :
     LiteralTestConvergence ↔ AHVRPNT_UNCONDITIONAL := by
