@@ -1,0 +1,317 @@
+AX02 — B-TIER INDEX AND COMPLETE PAPER DERIVATION
+================================================
+
+Endpoint: AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION
+Parent: FRONTDOOR_SPECIALISATION_2 (FDSP2)
+Branch: main
+Inspected source: 40d0f4088781bbd53e337b589eff11e305b1989f
+Foundation: Lean 4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+Retained provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78
+Classification: B-Tier mathematical derivation; native construction pending.
+
+0. EXACT CONTRACT
+-----------------
+
+The existing local endpoint defines
+
+  f_i(n) := χ_i(n : ZMod m_i) / (n : ℂ)^(2*k_i+1),
+
+where i : DirichletLIndex retains the positive modulus m_i, primitive
+character χ_i of that modulus, and weight k_i >= 1. The underlying
+Lean division is total; at n=0 the denominator is zero.
+
+The existing proposition has four fields, all to be proved:
+
+  zero      : ∀ i, f_i(0) = 0
+  one       : ∀ i, f_i(1) = 1
+  mul       : ∀ i m n, f_i(m*n) = f_i(m)*f_i(n)
+  injective : Function.Injective dirichletCoefficient
+
+The desired eventual public Lean output is an inhabitant of the EXISTING
+proposition, not a weakened replacement:
+
+  theorem ax02_native :
+    AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION := ...
+
+The ellipsis above is a proposed signature, not a Lean source file or a
+proof placeholder in the repository. No use of AX01, AX03, FRONTDOOR
+geometry, prime distribution, RH, or new research axioms is necessary.
+
+1. INDEXED NATIVE PACKAGE REGISTER
+----------------------------------
+
+N01 — Actual primitive-character and weighted-index types
+  PrimitiveDirichletCharacter, DirichletLIndex
+  Source: https://github.com/randogelist/attack-on-stokes/blob/40d0f4088781bbd53e337b589eff11e305b1989f/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Endpoint_uncompiled.lean
+  Role: retain positive modulus, primitive proof, and positive weight.
+  Classification: existing project definitions.
+
+N02 — Exact coefficient and receiver
+  dirichletCoefficient, AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION
+  Source: https://github.com/randogelist/attack-on-stokes/blob/40d0f4088781bbd53e337b589eff11e305b1989f/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION/main-endpoints/Endpoint_uncompiled.lean
+  Role: frozen formula and all four required fields.
+  Classification: existing project definition and proposition, not a proof.
+
+N03 — Multiplicative character laws and extensionality
+  MulCharClass instance, MulChar.map_one, MulChar.ext, MulChar.ext'
+  Source: https://github.com/randogelist/attack-on-stokes/blob/40d0f4088781bbd53e337b589eff11e305b1989f/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/MulChar/Basic.lean#L121
+  Role: multiplicative character evaluates at one, respects products,
+        agrees as a character if its unit evaluations agree (ext) or all
+        evaluations agree (ext').
+  Classification: pinned vendored foundation, proof-bearing declarations.
+
+N04 — Dirichlet characters as multiplicative characters
+  DirichletCharacter (abbreviation for MulChar (ZMod n) R)
+  Source: https://github.com/randogelist/attack-on-stokes/blob/40d0f4088781bbd53e337b589eff11e305b1989f/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/DirichletCharacter/Basic.lean#L40
+  Role: transfer the exact generic multiplicative laws to χ_i.
+  Classification: pinned vendored foundation.
+
+N05 — Modular cast of the modulus
+  ZMod.natCast_self
+  Source: https://github.com/randogelist/attack-on-stokes/blob/40d0f4088781bbd53e337b589eff11e305b1989f/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/ZMod/Basic.lean#L145
+  Role: if m divides Q then Q casts to zero in ZMod m, so Q+1 casts
+        to one. Use the divisibility witness and ordinary cast laws.
+  Classification: pinned vendored foundation.
+
+N06 — Injectivity of fixed-base natural powers
+  Nat.pow_right_injective (ha : 2 ≤ a)
+  Source: https://github.com/randogelist/attack-on-stokes/blob/40d0f4088781bbd53e337b589eff11e305b1989f/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Nat/Basic.lean#L70
+  Role: separate the exponents 2*k_i+1 and 2*k_j+1 by evaluation
+        at the common integer Q+1. First use reciprocal cancellation
+        in ℂ and characteristic-zero cast injectivity.
+  Classification: pinned vendored foundation.
+
+N07 — Natural representatives of modular elements
+  ZMod.natCast_zmod_val, ZMod.natCast_zmod_surjective
+  Source: https://github.com/randogelist/attack-on-stokes/blob/40d0f4088781bbd53e337b589eff11e305b1989f/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/ZMod/Basic.lean#L205
+  Role: represent any residue modulo a positive modulus by a natural.
+        Add the modulus to obtain a strictly positive representative
+        when needed (including modulus 1).
+  Classification: pinned vendored foundation.
+
+N08 — Evaluation of lifted Dirichlet characters
+  DirichletCharacter.changeLevel_eq_cast_of_dvd
+  Source: https://github.com/randogelist/attack-on-stokes/blob/40d0f4088781bbd53e337b589eff11e305b1989f/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/DirichletCharacter/Basic.lean#L104
+  Also: ZMod.cast_natCast
+  Source: https://github.com/randogelist/attack-on-stokes/blob/40d0f4088781bbd53e337b589eff11e305b1989f/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/ZMod/Basic.lean#L355
+  Role: evaluate the two common-level lifts on units using their
+        original character evaluations at the same natural representative.
+  Classification: pinned vendored foundation.
+
+N09 — Primitive conductor identity
+  DirichletCharacter.IsPrimitive, DirichletCharacter.isPrimitive_def
+  Source: https://github.com/randogelist/attack-on-stokes/blob/40d0f4088781bbd53e337b589eff11e305b1989f/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/DirichletCharacter/Basic.lean#L292
+  Role: conductor(χ_i)=m_i, not just conductor divides modulus.
+  Classification: pinned vendored foundation.
+
+N10 — Conductor invariance under level change
+  DirichletCharacter.conductor_changeLevel
+  Source: https://github.com/randogelist/attack-on-stokes/blob/40d0f4088781bbd53e337b589eff11e305b1989f/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/DirichletCharacter/Basic.lean#L364
+  Role: equality of the lifted characters forces equality of the
+        two original positive primitive moduli.
+  Classification: pinned vendored foundation, existing theorem.
+
+N11 — Optional same-level lift injectivity
+  DirichletCharacter.changeLevel_injective
+  Source: https://github.com/randogelist/attack-on-stokes/blob/40d0f4088781bbd53e337b589eff11e305b1989f/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/DirichletCharacter/Basic.lean#L80
+  Role: alternative character-recovery route after transporting both
+        originals to one modulus. Direct positive representatives
+        plus MulChar.ext' suffice and avoid dependent lift transport.
+  Classification: pinned vendored foundation, optional.
+
+N12 — Index recovery and proof irrelevance
+  The existing PrimitiveDirichletCharacter and DirichletLIndex structures
+  in N01. Their Countable instances already give the structural pattern
+  for recovering equality from the modulus/character and weight data.
+  Role: transport the dependent character field along modulus equality;
+        proof fields are propositions and cannot create extra indices.
+  Classification: existing prepared project source; use its pattern,
+        not an assumption of native verification.
+
+Foundation selection:
+  LeanCutout/NativeMathlib/Mathlib433/lakefile.toml selects
+  ../MMSMFoundation for Mathlib. The 4.34rc2 copy is not the selected
+  foundation. Standard arithmetic helpers for casts, division, powers,
+  and natural-number equalities still need their concrete elaborated
+  tactic/import choices checked during the implementation batch.
+
+2. B-TIER DERIVATION
+--------------------
+
+B02.1 — ZERO FIELD (all indices, including modulus 1)
+
+Set s_i=2*k_i+1. Then s_i>0. Therefore
+
+  f_i(0) = χ_i(0)/(0:ℂ)^s_i = χ_i(0)/0 = 0
+
+using total division in ℂ. Do not assume χ_i(0)=0:
+the trivial primitive character modulo 1 need not have this value.
+The proof of f_i(0)=0 comes from the denominator, independently of χ_i.
+
+B02.2 — ONE FIELD
+
+Multiplicativity of the character is unital by N03–N04:
+
+  f_i(1) = χ_i(1)/1^s_i = 1.
+
+B02.3 — MUL FIELD (all naturals, including zero)
+
+For a,b : ℕ, the nat cast respects products in ZMod m_i and ℂ.
+Use N03–N04, the power-of-product identity and commutative field
+division to obtain
+
+  f_i(ab)
+    = χ_i(a)χ_i(b) / ((a:ℂ)^s_i (b:ℂ)^s_i)
+    = f_i(a) f_i(b).
+
+This identity is valid also at zero in a field with total division.
+Alternatively split a=0 or b=0 and use B02.1; on the nonzero branch,
+both denominators are nonzero and ordinary cancellation is available.
+No assumption of coprimality is required.
+
+B02.4 — WEIGHT SEPARATION
+
+Suppose f_i=f_j as functions ℕ → ℂ. Let
+
+  m=m_i>0, t=m_j>0, Q=m*t>0, A=Q+1>=2.
+
+Since both moduli divide Q, N05 and the cast laws give
+
+  (A : ZMod m)=1, (A : ZMod t)=1.
+
+Both characters evaluate to one. The assumed coefficient equality
+evaluated at A therefore gives
+
+  1/(A:ℂ)^(2*k_i+1) = 1/(A:ℂ)^(2*k_j+1).
+
+The denominators are nonzero. Taking reciprocals and using natural
+cast compatibility with powers and characteristic-zero injectivity:
+
+  A^(2*k_i+1) = A^(2*k_j+1)       (equality in ℕ).
+
+N06, since 2≤A, yields 2*k_i+1=2*k_j+1 and hence k_i=k_j.
+This is one explicit integer witness. It uses no primes or limits.
+
+B02.5 — POSITIVE-INTEGER CHARACTER RECOVERY
+
+Now s_i=s_j=s. For every n≥1, the common denominator (n:ℂ)^s
+is nonzero. Multiply the coefficient equality by it to get
+
+  χ_i(n : ZMod m) = χ_j(n : ZMod t).
+
+Do not attempt to cancel the denominator at n=0.
+
+B02.6 — COMMON-LEVEL CHARACTER EQUALITY
+
+Let χ_i^Q=changeLevel(m∣Q,χ_i) and
+    χ_j^Q=changeLevel(t∣Q,χ_j).
+
+Install the local NeZero Q instance using Q>0. For every
+u : (ZMod Q)ˣ, choose the positive integer representative
+
+  n = (u : ZMod Q).val + Q.
+
+N05 and N07 give n≥1 and (n : ZMod Q)=u. By N08,
+
+  χ_i^Q(u) = χ_i(n : ZMod m)
+           = χ_j(n : ZMod t)
+           = χ_j^Q(u).
+
+Apply MulChar.ext (N03) to conclude χ_i^Q=χ_j^Q. Only evaluations
+on units of the common modulus are used here; a lifted character's
+value on nonunits must NOT be identified with the original value
+without a unit/coprimality premise.
+
+B02.7 — PRIMITIVE MODULUS RECOVERY
+
+Using N09–N10 and the equality in B02.6,
+
+  m = conductor(χ_i)
+    = conductor(χ_i^Q)
+    = conductor(χ_j^Q)
+    = conductor(χ_j)
+    = t.
+
+Primitivity is essential for this conductor-based recovery of the
+original index; no unproved assertion about equality of conductors is
+used. Transport the dependent original character to the common modulus.
+
+B02.8 — ORIGINAL CHARACTER AND INDEX RECOVERY
+
+After m=t, every residue x : ZMod m has the positive representative
+n=x.val+m, by N05 and N07. B02.5 therefore gives equality of the
+transported original characters at all residues. Apply MulChar.ext'
+(N03). Equivalently, N11 offers a same-level lift argument.
+
+The positive modulus fields, character fields and weight fields now
+agree. Proof irrelevance identifies modulus_pos, isPrimitive and
+weight_pos. Use N12 to obtain i=j. Thus the exact coefficient map is
+injective, proving the fourth field.
+
+B02.9 — MAIN ENDPOINT
+
+Construct the existing AX02 record with B02.1, B02.2, B02.3, B02.8.
+
+  AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION
+
+All four fields have unconditional paper derivations in the frozen
+semantics. The resulting record supplies AX01's monoid-homomorphism
+construction and injectivity, and the zero-coordinate input needed by
+AX03. It introduces no dependency on either downstream subpackage.
+
+3. PROPOSED LOCAL SUPPLICATION INDEX
+------------------------------------
+
+supplication_01/  CoefficientLaws_uncompiled.lean
+  B02.1–B02.3; N01–N04; zero, one, mul.
+
+supplication_02/  WeightSeparation_uncompiled.lean
+  B02.4; N05–N06; explicit Q+1 argument.
+
+supplication_03/  CharacterReadout_uncompiled.lean
+  B02.5; denominator cancellation only at positive n.
+
+supplication_04/  PrimitiveConductorRecovery_uncompiled.lean
+  B02.6–B02.7; N03, N05, N07–N10.
+
+supplication_05/  IndexRecovery_uncompiled.lean
+  B02.8; N03, N07, N12; dependent transport and proof irrelevance.
+
+main-endpoints/
+  Preserve the existing coefficient definition and receiver proposition.
+  When implementing the supplications, keep them in a separate local
+  definitions module if needed to avoid an import cycle. The final local
+  proof assembly must import the supplications and construct AX02.
+  Do not let the supplications import an assembly that imports them.
+
+SUB_PACKAGE_MAIN.lean
+  Public entry point imports the local main endpoint(s). Existing
+  Interface_uncompiled.lean remains a compatibility import.
+
+The five supplications above are an implementation plan, not newly
+created Lean files. This batch only writes this B-Tier.txt index.
+
+4. DOWNSTREAM CONTRACT
+----------------------
+
+AX02  ->  AX01 concrete coefficient independence
+      ->  finite nonzero relation has a positive-integer witness
+      ->  AX03 least nonzero coefficient and quantitative asymptotic.
+
+No prime-supported witness is asserted. Positive integer support suffices.
+No claims about independence of original L-values are made.
+
+5. EVIDENCE BOUNDARY
+--------------------
+
+B-Tier assessment: all four AX02 fields are mathematically closed by
+the indexed ordinary algebra and existing native Dirichlet-character
+theorems. No remaining research conjecture has been identified in AX02.
+The selected proof-bearing vendored declarations were read statically.
+The AX02 record itself has not yet been constructed or compiled in Lean.
+The main chain still receives AX02 as an explicit premise.
+
+No Lean source change, native work pass, final certification, database
+admission, or binary publication is claimed. No local Lean/Lake/kernel
+audit, explicit hashing, worker assignment, CI dispatch/polling,
+provider-pin change, or project-goal change occurred.
