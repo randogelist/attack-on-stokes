@@ -28,7 +28,7 @@ theorem literalZeroStatistic_nonnegative
 /-- The converse lift is constructed from the literal sharp law, not assumed. -/
 def characterwiseEndpointOfSharp
     (h : AHVRPNT_UNCONDITIONAL) : CharacterwiseSharpAHVRPNTEndpoint where
-  endpoint q χ hχ := {
+  endpoint := fun q _inst χ hχ => {
     primeStatistic := AHVRPNTSharpCutoff.primeStatistic χ
     zeroStatistic := AHVRPNTSharpCutoff.zeroStatistic χ
     reconstruction := h q χ hχ
@@ -88,8 +88,13 @@ theorem DENSE_TASK_GP_TO_ANY_TASK
       dist_triangle _ _ _
     _ ≤ dist (T.primeStatistic X) ((P.task j).primeStatistic X) +
           (dist ((P.task j).primeStatistic X) (P.task j).zeroStatistic +
-            dist (P.task j).zeroStatistic T.zeroStatistic) :=
-      add_le_add_left (dist_triangle _ _ _) _
+            dist (P.task j).zeroStatistic T.zeroStatistic) := by
+      have htri :
+          dist ((P.task j).primeStatistic X) T.zeroStatistic ≤
+            dist ((P.task j).primeStatistic X) (P.task j).zeroStatistic +
+              dist (P.task j).zeroStatistic T.zeroStatistic :=
+        dist_triangle _ _ _
+      linarith
     _ < ε := by linarith
 
 theorem DENSE_TASK_GP_TO_LITERAL_AHVRPNT
@@ -97,10 +102,11 @@ theorem DENSE_TASK_GP_TO_LITERAL_AHVRPNT
     (h : GPTraceMomentAt (approximateOnePointTraceData P) .onePoint) :
     AHVRPNT_UNCONDITIONAL := by
   intro q _ χ hχ f
-  let T : PrimitiveSharpTask := ⟨q, NeZero.ne q, χ, hχ, f⟩
-  have ht := DENSE_TASK_GP_TO_ANY_TASK P h T
-  simpa [T, PrimitiveSharpTask.primeStatistic, PrimitiveSharpTask.zeroStatistic,
-    sharpPrimeStatistic, sharpZeroStatistic] using ht
+  change Tendsto
+    (fun X : ℕ => sharpPrimeStatistic q (NeZero.ne q) χ X f)
+    atTop (𝓝 (sharpZeroStatistic q (NeZero.ne q) χ f))
+  exact DENSE_TASK_GP_TO_ANY_TASK P h
+    ⟨q, NeZero.ne q, χ, hχ, f⟩
 
 theorem LITERAL_AHVRPNT_TO_DENSE_TASK_GP
     (P : ApproximateTaskPresentation) (h : AHVRPNT_UNCONDITIONAL) :
