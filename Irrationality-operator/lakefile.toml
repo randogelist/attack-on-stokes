@@ -197,3 +197,13 @@ globs = [
   "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.NATIVE_PACKAGE.+",
   "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Target_Theorem",
 ]
+
+# Universal Prime Monster: opt-in conditional source; unchanged default target.
+[[lean_lib]]
+name = "UniversalPrimeMonsterTheorem"
+roots = []
+globs = [
+  "UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.+",
+  "UNIVERSAL_PRIME_MONSTER_THEOREM.Target_Theorem",
+  "UNIVERSAL_PRIME_MONSTER_THEOREM.ConditionalWorkCheck",
+]

@@ -1,6 +1,3 @@
-/-!
-B-TIER PLANNING PLACEHOLDER ONLY. No declarations, imports, axioms, proofs or certification.
-CORE: Definitions and interfaces
-Requires none.
-Future endpoints: imageCard, fibre, expression circuit, shared-register program
--/
+import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.CORE.«main-endpoints».Endpoint
+
+/-! Public facade for CORE; conditional work-check candidate. -/

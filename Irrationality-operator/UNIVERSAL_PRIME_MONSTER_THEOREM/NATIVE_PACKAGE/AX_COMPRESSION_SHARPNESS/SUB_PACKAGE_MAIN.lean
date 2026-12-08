@@ -1,6 +1,3 @@
-/-!
-B-TIER PLANNING PLACEHOLDER ONLY. No declarations, imports, axioms, proofs or certification.
-AX07: Degree and depth sharpness
-Requires CORE, AX04, AX05.
-Future endpoints: UNIVERSAL_PRIME_DIVISOR_DEGREE_SHARP, UNIVERSAL_PRIME_DIVISOR_DEPTH_SHARP, UNIVERSAL_PRIME_BINARY_SHARP
--/
+import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_COMPRESSION_SHARPNESS.«main-endpoints».Endpoint
+
+/-! Public facade for AX07; conditional work-check candidate. -/

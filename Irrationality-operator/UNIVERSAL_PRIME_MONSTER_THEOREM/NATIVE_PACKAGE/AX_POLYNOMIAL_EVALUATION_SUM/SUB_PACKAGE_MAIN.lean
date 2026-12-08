@@ -1,6 +1,3 @@
-/-!
-B-TIER PLANNING PLACEHOLDER ONLY. No declarations, imports, axioms, proofs or certification.
-AX02: Polynomial evaluation-sum cancellation
-Requires AX01.
-Future endpoints: polynomial_eval_sum_zero_of_natDegree_lt
--/
+import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_POLYNOMIAL_EVALUATION_SUM.«main-endpoints».Endpoint
+
+/-! Public facade for AX02; conditional work-check candidate. -/

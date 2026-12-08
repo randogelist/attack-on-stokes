@@ -1,6 +1,3 @@
-/-!
-B-TIER PLANNING PLACEHOLDER ONLY. No declarations, imports, axioms, proofs or certification.
-AX06: Shared multiplication count
-Requires CORE, AX04.
-Future endpoints: UNIVERSAL_PRIME_STRAIGHT_LINE_COUNT
--/
+import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_STRAIGHT_LINE_MULTIPLICATION_COUNT.«main-endpoints».Endpoint
+
+/-! Public facade for AX06; conditional work-check candidate. -/

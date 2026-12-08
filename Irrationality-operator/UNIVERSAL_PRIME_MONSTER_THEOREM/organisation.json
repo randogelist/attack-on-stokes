@@ -43,7 +43,7 @@
           "E19",
           "E20"
         ],
-        "status": "B_TIER_PLANNED"
+        "status": "PREPARED_SOURCE_UNVERIFIED"
       },
       {
         "id": "AX01",
@@ -86,7 +86,7 @@
           "E08",
           "C01"
         ],
-        "status": "B_TIER_PLANNED"
+        "status": "EXPLICIT_CONTRACT_UNDISCHARGED"
       },
       {
         "id": "AX02",
@@ -121,7 +121,7 @@
           "E11",
           "C02"
         ],
-        "status": "B_TIER_PLANNED"
+        "status": "PREPARED_SOURCE_UNVERIFIED"
       },
       {
         "id": "AX03",
@@ -165,7 +165,7 @@
           "E21",
           "C03"
         ],
-        "status": "B_TIER_PLANNED"
+        "status": "EXPLICIT_CONTRACT_UNDISCHARGED"
       },
       {
         "id": "AX04",
@@ -198,7 +198,7 @@
         "endpoint_references": [
           "C04"
         ],
-        "status": "B_TIER_PLANNED"
+        "status": "PREPARED_SOURCE_UNVERIFIED"
       },
       {
         "id": "AX05",
@@ -234,7 +234,7 @@
           "E17",
           "C05"
         ],
-        "status": "B_TIER_PLANNED"
+        "status": "PREPARED_SOURCE_UNVERIFIED"
       },
       {
         "id": "AX06",
@@ -270,7 +270,7 @@
           "E20",
           "C06"
         ],
-        "status": "B_TIER_PLANNED"
+        "status": "PREPARED_SOURCE_UNVERIFIED"
       },
       {
         "id": "AX07",
@@ -318,7 +318,7 @@
           "E22",
           "C07"
         ],
-        "status": "B_TIER_PLANNED"
+        "status": "CONDITIONAL_WITNESS_CONTRACTS_AND_SHARPNESS_ASSEMBLY_PREPARED"
       }
     ],
     "bridges": [],
@@ -343,16 +343,16 @@
     "lean_import": false
   },
   "planning": {
-    "status": "B_TIER_HEURISTIC_LAYOUT_SOURCE_INDEXED",
+    "status": "CONDITIONAL_FORMAL_CANDIDATE_PREPARED_UNVERIFIED",
     "template": "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/organisation.json",
     "template_note": "Physical NATIVE_PACKAGE as previously agreed, unlike legacy direct FDSP2 AX paths.",
     "target_premises": [
       "q prime",
       "image cardinality >=2"
     ],
-    "source_implemented": false,
-    "lean_files": "comment-only reserved entrypoints",
-    "compiler_assigned": false,
+    "source_implemented": true,
+    "lean_files": "conditional proof candidate; explicit contracts remain",
+    "compiler_assigned": true,
     "work_pass": false,
     "final_certification": false,
     "foundation": {
@@ -361,6 +361,18 @@
       "mathlib_pin": "db584cd6d46c92f209a44c0f1c829460d327499d",
       "source_directory": "LeanCutout/NativeMathlib/MMSMFoundation"
     },
-    "provider_observed_revision": "286f544daf68c3dbb0aba5f3493f105d92157d78"
+    "provider_observed_revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "worker": "leaner-e-01",
+    "conditional": {
+      "root": "UniversalPrimeMonsterTheorem.UNIVERSAL_PRIME_MONSTER_THEOREM_of_subaxioms",
+      "hypotheses": [
+        "PowerSumCancellation",
+        "FibreIndicatorWitness",
+        "PowerImageWitness",
+        "BalancedPowerWitness"
+      ],
+      "module": "UNIVERSAL_PRIME_MONSTER_THEOREM.ConditionalWorkCheck",
+      "classification": "CONDITIONAL_NOT_UNCONDITIONAL"
+    }
   }
 }

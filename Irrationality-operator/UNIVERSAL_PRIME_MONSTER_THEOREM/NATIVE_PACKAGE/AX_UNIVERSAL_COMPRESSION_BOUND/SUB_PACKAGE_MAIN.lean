@@ -1,6 +1,3 @@
-/-!
-B-TIER PLANNING PLACEHOLDER ONLY. No declarations, imports, axioms, proofs or certification.
-AX04: Universal polynomial degree obstruction
-Requires AX02, AX03.
-Future endpoints: UNIVERSAL_PRIME_POLYNOMIAL_COMPRESSION
--/
+import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_UNIVERSAL_COMPRESSION_BOUND.«main-endpoints».Endpoint
+
+/-! Public facade for AX04; conditional work-check candidate. -/

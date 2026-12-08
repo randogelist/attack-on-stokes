@@ -1,6 +1,3 @@
-/-!
-B-TIER PLANNING PLACEHOLDER ONLY. No declarations, imports, axioms, proofs or certification.
-AX05: Multiplication depth
-Requires CORE, AX04.
-Future endpoints: UNIVERSAL_PRIME_EXPRESSION_DEPTH
--/
+import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_EXPRESSION_CIRCUIT_DEPTH.«main-endpoints».Endpoint
+
+/-! Public facade for AX05; conditional work-check candidate. -/
