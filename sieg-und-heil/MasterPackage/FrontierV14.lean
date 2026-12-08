@@ -22,14 +22,15 @@ open NativeCayleyMinimalAX
 
 The twin and Goldbach AHVR/canonical-GP ribs have been removed from the logical
 frontier.  Their common moment coordinates are fixed to explicit arithmetic
-binary traces, leaving only four sectorwise representation bridges.
+binary traces, leaving only four sectorwise representation bridges.  The
+interpolating-series field is actual data, so this frontier lives in `Type`.
 -/
 
 structure MASTER_FRONTIER_V14
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
     (D : GenuineHerglotzData)
-    (AX : MinimalAXInputs) : Prop where
+    (AX : MinimalAXInputs) where
   SECTORS :
     SixSectorObligationsMinimal U AX
   AHVR_GP_FOUR_SECTOR_BRIDGES :
@@ -62,7 +63,7 @@ theorem MASTER_FRONTIER_V14_CLOSES_V22
 abbrev NATIVE_CAYLEY_MASTER_FRONTIER_V14
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
-    (D : GenuineHerglotzData) : Prop :=
+    (D : GenuineHerglotzData) :=
   MASTER_FRONTIER_V14 U M D NATIVE_CAYLEY_MINIMAL_AX_INPUTS
 
 /-- Native-Cayley V14 frontier closes the current V22 capstone. -/
