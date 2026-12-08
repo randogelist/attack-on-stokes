@@ -64,3 +64,7 @@ Provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78.
 Foundation: Lean v4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d.
 No Lean, Lake, kernel audit, explicit hashing, worker assignment, CI
 submission, state polling, final certification, or project goal change.
+
+## Public subpackage boundary
+
+`Main_uncompiled.lean` imports the seven `AX_*/SUB_PACKAGE_MAIN.lean` entry points. Each imports `main-endpoints/Endpoint_uncompiled.lean` within that AX directory. The old `Interface_uncompiled.lean` files are compatibility imports. Local proof supplications are to be consumed through the local main endpoint, never directly by the capstone. The five-input conditional theorem and its proof body are unchanged. This source reorganization has not been natively compiled.

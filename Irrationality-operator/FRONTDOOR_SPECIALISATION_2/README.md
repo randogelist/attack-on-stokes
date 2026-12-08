@@ -292,7 +292,9 @@ The prepared Lean modules are:
 
 - `Endpoint_uncompiled.lean` — definitions and frozen target.
 - `Main_uncompiled.lean` — five-input top-level conditional closure, including the named endpoint `FRONTDOOR_SPECIALISATION_2_CONDITIONAL_CLOSURE`.
-- `AX_*/Interface_uncompiled.lean` — six AX interfaces, of which AX01 is proved and AX02–AX06 remain inputs.
+- `AX_*/SUB_PACKAGE_MAIN.lean` — the seven public subpackage entry points; each imports its own `main-endpoints/Endpoint_uncompiled.lean`.
+- `AX_*/main-endpoints/Endpoint_uncompiled.lean` — the original local declarations and proof/input contracts; AX01 and AX07 have prepared proofs, while AX02–AX06 remain explicit inputs.
+- `AX_*/Interface_uncompiled.lean` — compatibility imports only; new cross-package callers use `SUB_PACKAGE_MAIN`.
 
 The public target is:
 
@@ -326,6 +328,10 @@ indexed by `Option DirichletLIndex` includes the constant vector 1.
 The Lake library is `FrontdoorSpecialisation2`. The endpoint, AX interfaces,
 and top-level theorem remain named `_uncompiled`; native compilation and
 kernel verification are outstanding.
+
+### Local subpackage import contract
+
+The capstone imports only the seven `SUB_PACKAGE_MAIN` entry points. Cross-AX dependencies likewise use the public entry points. Each subpackage assembles its own local endpoints under `main-endpoints/`; future proof modules under `supplication_0X/` are imported by those local endpoints, not directly by the capstone. Lean imports the hyphenated directory via `«main-endpoints»`; recursive local Lake globs register the modules. No empty proof folders, new hypotheses, theorem-body changes, or closure claims are introduced by this relocation. The old interface paths remain compatibility aliases. This is a static organization change, not a native work pass.
 
 ## 7. Scope and evidence boundary
 
