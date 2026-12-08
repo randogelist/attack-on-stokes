@@ -46,12 +46,6 @@ name = "PrimeRootSieveReductionWorkCheck"
 name = "PrimeRootWorkCheck"
 
 [[lean_lib]]
-name = "Q41Certificate"
-
-[[lean_lib]]
-name = "Q41ResidueIdentity"
-
-[[lean_lib]]
 name = "MinFacGP"
 
 [[lean_lib]]
