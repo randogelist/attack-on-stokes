@@ -173,15 +173,14 @@ theorem matrix_nonzero_of_prime_le {p K : ℕ}
   have hn : q-1 < K := by omega
   have h0q : 0 ≠ q := by omega
   have hnd : scale p K ∣ (q-1)+1 := by
-    rw [Nat.sub_add_cancel (show 1 ≤ q by omega)]
-    exact dvd_rfl
+    rw [Nat.sub_add_cancel (show 1 ≤ q by omega)] <;> exact dvd_rfl
   have hgap : gap 0 q = q := by simp [gap]
   have hmem : min 0 q ≤ q-1 ∧ q-1 < max 0 q := by
     simp only [Nat.zero_le, min_eq_left, max_eq_right, true_and]
     omega
   have hc : 0 < depth p K ∧ scale p K ∣ (q-1)+1 ∧
       (0 = q ∨ scale p K ∣ gap 0 q) :=
-    ⟨ha, hnd, Or.inr (by rw [hgap]; exact dvd_rfl)⟩
+    ⟨ha, hnd, Or.inr (by rw [hgap] <;> exact dvd_rfl)⟩
   have hd : deepTerm p K 0 q (q-1) ≠ 0 := by
     rw [deepTerm, if_pos hc, poleTerm_off 0 q (q-1) h0q hmem, hgap]
     positivity
