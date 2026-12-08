@@ -154,9 +154,11 @@ theorem EXP_NEG_BRACKET
       Real.exp (-x)≤(rationalExpNegUpper P.lower sLower:ℝ) := by
   have hlo := RATIONAL_EXP_NEG_ENCLOSURE P.lower sLower
     P.lower_nonneg hLowerScale
+  have hupperNonneg : 0≤P.upper := by
+    exact_mod_cast (show (0:ℝ)≤(P.upper:ℝ) by
+      linarith [P.lower_nonneg,P.lower_le_x,P.x_le_upper])
   have hhi := RATIONAL_EXP_NEG_ENCLOSURE P.upper sUpper
-    (le_trans P.lower_nonneg (le_of_lt (lt_of_le_of_lt P.lower_le_x
-      (lt_of_le_of_lt (le_of_eq rfl) (by positivity))))) hUpperScale
+    hupperNonneg hUpperScale
   constructor
   · calc
       _ ≤ Real.exp (-(P.upper:ℝ)) := hhi.1
@@ -197,8 +199,9 @@ theorem sound :
 
 theorem width_nonneg : 0≤P.width := by
   unfold width lower upper
-  exact rationalExpNegWidth_nonneg _ _ P.argument.lower_nonneg
-    P.lowerScale_ok
+  have h := P.sound
+  have hreal : (P.lower:ℝ)≤(P.upper:ℝ) := h.1.trans h.2
+  exact_mod_cast hreal
 
 end RationalExpNegCertificate
 
