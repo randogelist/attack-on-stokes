@@ -1,0 +1,138 @@
+{
+  "schema": "monster-theorem-original-final-certification-candidate-v1",
+  "classification": "FINAL_CERTIFICATION_CANDIDATE_NOT_CERTIFIED",
+  "branch": "main",
+  "theorem": {
+    "declaration": "MonsterTheorem.MONSTER_THEOREM",
+    "type": "{p r : Nat} -> [Fact (mersenne p).Prime] -> 3 <= p -> 2 <= r -> r <= p -> (F : Polynomial (ZMod (mersenne p))) -> 0 < F.natDegree -> full_fibre_map F p r -> 2^(p-r) <= F.natDegree",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "6b0a46eca1b6f3baf2270be273f8f852c15ffa80",
+    "source_file": "attack-on-primes/MonsterTheorem.lean",
+    "source_blob": "e45845468ebe8b7bc2bc9b130b0104a977b88647"
+  },
+  "preferred_native_request": {
+    "request_id": "monster-theorem-public-root-6b0a46ec-e01-r1",
+    "scheduler_repository": "randogelist/test",
+    "request_path": "requests/monster-theorem-public-root-6b0a46ec-e01-r1.json",
+    "request_publication_commit": "dd48500c595be938699b7cb004e2891a40c86f9a",
+    "package": "attack-on-primes",
+    "target": "+MonsterTheorem.PublicRootWorkCheck:leanArts",
+    "work_check_file": "attack-on-primes/MonsterTheorem/PublicRootWorkCheck.lean",
+    "worker": "leaner-e-01",
+    "slot": "01",
+    "runner_name": "Leaner",
+    "exact_binding_readback": true
+  },
+  "identity_contract": {
+    "primary_declaration": "MonsterTheorem.MONSTER_THEOREM",
+    "distinct_factor_extrema_declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
+    "evidence_is_interchangeable": false,
+    "audit": "attack-on-primes/MONSTER_THEOREM_IDENTITY_BOUNDARY.md"
+  },
+  "minimal_readout_contract": {
+    "required_declarations": [
+      "MonsterTheorem.MONSTER_THEOREM"
+    ],
+    "required_axiom_readouts": [
+      "MonsterTheorem.MONSTER_THEOREM"
+    ],
+    "arbitrary_application_forced": true,
+    "axiom_readout_is_transitive_over_complete_proof_term": true,
+    "component_level_readouts_required_for_native_public_root_pass": false
+  },
+  "dependency_contract": {
+    "project_chain": [
+      "MonsterTheorem.PublicRootWorkCheck",
+      "MonsterTheorem"
+    ],
+    "direct_imports": [
+      "Mathlib.NumberTheory.LucasLehmer",
+      "Mathlib.FieldTheory.Finite.Basic",
+      "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+      "Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots",
+      "Mathlib.Tactic"
+    ],
+    "project_research_provider_imported": false,
+    "generic_factor_extrema_receiver_required": false,
+    "selected_seed_premise_allowed": false,
+    "root_count_axiom_allowed": false,
+    "circuit_complexity_axiom_allowed": false,
+    "theorem_equivalent_premise_allowed": false
+  },
+  "foundation": {
+    "lean_toolchain": "leanprover/lean4:v4.33.0",
+    "native_package": "NativeMathlib433",
+    "provider_pin_changed": false
+  },
+  "supporting_evidence": {
+    "minimal_submission": "attack-on-primes/MONSTER_THEOREM_ORIGINAL_PUBLIC_ROOT_EVIDENCE.json",
+    "identity_boundary": "attack-on-primes/MONSTER_THEOREM_IDENTITY_BOUNDARY.md",
+    "historical_audit": "attack-on-primes/MONSTER_THEOREM_A_TIER_AUDIT.md",
+    "historical_verbose_request": "monster-theorem-workcheck-59847a1e-e01-r1",
+    "historical_verbose_pass_required": false
+  },
+  "native_reader": {
+    "repository": "randogelist/test",
+    "path": "monster-evidence/ReadOriginalMonsterTheoremNative.ps1",
+    "revision": "b7efdf031dd2f927105921ba70e2ef730861ea7a",
+    "manifest": "monster-evidence/original-monster-theorem-manifest.json",
+    "manifest_publication_commit": "eba70fa40f0b647b6204f1a72bd3e8e750269a6c",
+    "runs_lean_or_lake": false,
+    "polls_github_or_ci": false,
+    "starts_or_restarts_work": false
+  },
+  "axiom_policy": {
+    "allowed_after_explicit_review": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx_allowed": false,
+    "project_research_axiom_allowed": false,
+    "unreviewed_axiom_allowed": false,
+    "accepted": false
+  },
+  "decision_rule": {
+    "accept_only_if": [
+      "The native diagnostics record matches request, source, package, target, slot, and runner exactly.",
+      "The matching state is FINISHED.",
+      "The matching exit code is 0.",
+      "The MonsterTheorem.MONSTER_THEOREM declaration readout is present.",
+      "The theorem's transitive axiom readout is present and accepted.",
+      "No sorryAx or project research axiom appears.",
+      "The exact passing source revision is frozen.",
+      "A separate authorized final-certification record is issued."
+    ],
+    "remain_unknown_if": [
+      "The observation is absent, stale, differently bound, queued, running, inaccessible, or truncated.",
+      "The compiler exits nonzero.",
+      "The declaration or axiom readout is missing.",
+      "An unreviewed axiom or sorryAx appears."
+    ],
+    "native_exit_zero_alone": "WORK_PASS_NOT_FINAL_CERTIFICATION"
+  },
+  "current_state": {
+    "submitted": true,
+    "queued": "UNKNOWN",
+    "running": "UNKNOWN",
+    "finished": "UNKNOWN",
+    "exit_code": null,
+    "exact_binding_matched": false,
+    "declaration_readout": null,
+    "axiom_readout": null,
+    "native_work_pass": false,
+    "exact_passing_revision_frozen": false,
+    "final_certification_authority": null,
+    "final_certification": false,
+    "database_admission": false,
+    "binary_publication": false,
+    "a_tier_promoted": false
+  },
+  "evidence_boundary": {
+    "prepared_source_is_verified_proof": false,
+    "submitted_is_finished": false,
+    "unknown_evidence_is_pass": false,
+    "native_work_pass_is_final_certification": false,
+    "factor_extrema_pass_is_primary_pass": false
+  }
+}
