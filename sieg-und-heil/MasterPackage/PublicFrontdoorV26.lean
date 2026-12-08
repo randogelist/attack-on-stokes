@@ -64,7 +64,7 @@ theorem MASTER_PACKAGE_EXPLICIT_PROVIDER_PUBLIC_CONDITIONAL_CLOSURE_V26
     D
     AX
     SECTORS
-    (PROVIDERS.toPointwise AX M)
+    (ExplicitAHVRGPProviders.toPointwise AX M PROVIDERS)
     BKQR_HERGLOTZ_INTERPOLATING_SERIES
 
 /-- Native-Cayley V26 result type. -/
