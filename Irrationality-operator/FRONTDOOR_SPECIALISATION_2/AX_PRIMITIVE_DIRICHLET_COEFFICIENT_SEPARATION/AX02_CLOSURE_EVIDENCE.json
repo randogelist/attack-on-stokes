@@ -1,0 +1,57 @@
+{
+  "schema": "fdsp2-ax02-local-closure-v1",
+  "status": "AX02_CLOSED",
+  "scope": "LOCAL_UNCONDITIONAL_ROOT_NATIVE_WORK_PASS",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "4832063afad10712d17df3f38d05809f0b6e5b85",
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "lean": "4.33.0",
+  "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "theorem": "NumberTheory.FrontdoorSpecialisation2.ax02_native",
+  "theorem_type": "AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION",
+  "native_discharge_theorems": [
+    "ax02_sub01_native",
+    "ax02_sub02_native",
+    "ax02_sub03_native",
+    "ax02_sub04_native",
+    "ax02_sub05_native"
+  ],
+  "assembly": "ax02_of_subaxioms",
+  "unresolved_mathematical_premises": [],
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "conditional_work_pass": {
+    "source_commit": "b2c44d32c5d21ccd1597c6e1d1bdabf58e93d5b6",
+    "request_id": "fdsp2-ax02-subspine-b2c44d32-e02-r1",
+    "scheduler_commit": "b162f78f192aae480b59dca72f8dec705a889388",
+    "worker": "leaner-e-02",
+    "run_id": 48147813428,
+    "job_id": 147766615392,
+    "attempt": 1,
+    "exit_code": 0,
+    "log_url": "https://github.com/randogelist/test/actions/runs/48147813428/job/147766615392"
+  },
+  "unconditional_work_pass": {
+    "request_id": "fdsp2-ax02-native-4832063a-e02-r1",
+    "scheduler_commit": "d2686ba5c0f95fdeb6866a9947a7984b830d2bd4",
+    "worker": "leaner-e-02",
+    "package": "Irrationality-operator",
+    "target": "+FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.NativeWorkCheck_uncompiled:leanArts",
+    "run_id": 48148608865,
+    "job_id": 147769474093,
+    "attempt": 1,
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T20:01:35.446397+00:00",
+    "build_jobs": 3501,
+    "log_url": "https://github.com/randogelist/test/actions/runs/48148608865/job/147769474093",
+    "nonblocking_warnings": 3
+  },
+  "public_facade_status": "PREPARED_FOR_SEPARATE_WORK_CHECK",
+  "final_certification": false,
+  "database_admission": false,
+  "published_binary": false
+}

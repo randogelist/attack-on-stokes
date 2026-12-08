@@ -7,8 +7,9 @@ User-approved criteria:
 4. The exact unconditional endpoint compiles on assigned worker leaner-e-02.
 5. No proof placeholders or additional research assumptions remain.
 
-Status: PREPARED_NATIVE_ROOT_CANDIDATE. Matching native work-check evidence
-not yet available. No closure signal yet.
+Status: AX02_CLOSED for exact source 4832063afad10712d17df3f38d05809f0b6e5b85.
+All five local closure criteria are satisfied by the matching native compiler
+work-pass and dependency report. See AX02_CLOSURE_EVIDENCE.json.
 
 Exact theorem: NumberTheory.FrontdoorSpecialisation2.ax02_native :
 AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION
@@ -19,9 +20,9 @@ ax02_sub04_native, ax02_sub05_native. The root calls ax02_of_subaxioms.
 The fourth and fifth discharges receive the exact local premise types
 rather than the stronger initial coefficient equality interface.
 All original theorem names are preserved. No change to the frozen
-AX02 proposition or the conditional subspine. The public conditional
-facade is preserved until native success so downstream builds do not
-depend on an unverified unconditional candidate.
+AX02 proposition or the conditional subspine. After the matching native success, the local public facade imports the
+unconditional provider. The facade itself has a separate work-check target;
+the shared FDSP_2 capstone has not been edited.
 
 Native work-check:
 package: Irrationality-operator
@@ -36,3 +37,10 @@ and the matching report must support the five closure criteria before
 AX02_CLOSED. Native work-check is distinct from final certification,
 database admission, and published binary. No project goal or provider-pin
 change, no local Lean/Lake/kernel execution, no explicit hashing.
+
+## Public integration
+
+The existing source theorem is exposed by SUB_PACKAGE_MAIN.lean without
+rewriting any of its five discharge proofs. The exact integration check is
++FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.PublicWorkCheck_uncompiled:leanArts.
+Its result remains unobserved until a matching native receipt exists.
