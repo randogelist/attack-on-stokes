@@ -73,8 +73,8 @@ theorem RATIONAL_MOMENT_COEFFICIENT_EQ
     (hT : 1≤T) (hJ : 0<J) :
     (P.toCertifiedMomentQuadrature hT hJ).toMomentEntry.coefficient =
       (rationalMomentCoefficient P:ℚ) := by
-  have hJr : (J:ℝ)≠0 := by exact_mod_cast (Nat.ne_of_gt hJ).symm
-  have hJq : (J:ℚ)≠0 := by exact_mod_cast (Nat.ne_of_gt hJ).symm
+  have hJr : (J:ℝ)≠0 := by positivity
+  have hJq : (J:ℚ)≠0 := by positivity
   have hterm (j : ℕ) (hj : j<J) :
       (1/(J:ℝ)) • P.midpointValue j hj =
         ((rationalNodeMidpoint P j hj/(J:ℚ):ℚ):ℂ) := by
@@ -120,7 +120,7 @@ theorem RATIONAL_THETA_MOMENT_TABLE_COEFFICIENT
       (rationalMomentCoefficientTable P k hk:ℚ) := by
   have h := RATIONAL_MOMENT_COEFFICIENT_EQ (P.moment k hk) hT hJ
   simpa [rationalMomentCoefficientTable,
-    GaussianThetaNodeIntervalTable.toCertifiedMomentQuadrature,
+    GaussianNodeIntervalTable.toCertifiedMomentQuadrature,
     GaussianThetaNodeIntervalTables.toThetaMomentTable,
     GaussianThetaNodeIntervalTables.toCertifiedThetaMomentTable,
     ThetaMomentTable.coefficient,CertifiedThetaMomentTable.toThetaMomentTable,
