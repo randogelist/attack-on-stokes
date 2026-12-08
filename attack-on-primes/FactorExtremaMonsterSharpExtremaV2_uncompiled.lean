@@ -62,11 +62,27 @@ theorem canonicalFactorLists_eq_of_permutationCount_eq_one_v2 {n : ℕ}
 theorem pairwise_eq_of_sortedLE_sortedGE_v2 {factors : List ℕ}
     (hle : factors.SortedLE) (hge : factors.SortedGE) :
     factors.Pairwise (· = ·) := by
-  have hBoth :
-      factors.Pairwise (fun a b : ℕ => a ≤ b ∧ a ≥ b) :=
-    pairwise_and_iff.2 ⟨hle.pairwise, hge.pairwise⟩
-  exact List.Pairwise.imp
-    (fun h => Nat.le_antisymm h.1 h.2) hBoth
+  have combine :
+      ∀ l : List ℕ,
+        l.Pairwise (· ≤ ·) →
+        l.Pairwise (· ≥ ·) →
+        l.Pairwise (· = ·) := by
+    intro l
+    induction l with
+    | nil =>
+        intro _ _
+        simp
+    | cons head tail ih =>
+        intro hlePair hgePair
+        rcases List.pairwise_cons.mp hlePair with
+          ⟨hHeadLE, hTailLE⟩
+        rcases List.pairwise_cons.mp hgePair with
+          ⟨hHeadGE, hTailGE⟩
+        exact List.pairwise_cons.mpr ⟨
+          (fun b hb => Nat.le_antisymm
+            (hHeadLE b hb) (hHeadGE b hb)),
+          ih hTailLE hTailGE⟩
+  exact combine factors hle.pairwise hge.pairwise
 
 /-- Any two members of a pairwise-equality list are equal. -/
 theorem eq_of_mem_of_mem_of_pairwise_eq_v2 {α : Type*}
