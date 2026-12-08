@@ -54,6 +54,40 @@ The root wrapper identifies `AttackOnCollatz.step` and
 it does not introduce a second Collatz map or hide any capture/certificate
 premise.
 
+## Constructive certificate front door
+
+The default package root also imports
+`AttackOnCollatz.CertificateClosureCheckers`, exposing
+
+    AttackOnCollatz.COLLATZ_A_TIER_CHECKED_RAW_CONSTRUCTIVE_CLOSURE
+
+This is a sound receiving theorem for a checked-raw certificate system. The
+finite basin records ask Lean to recompute primality and the claimed Collatz
+path. The finite prime-defect graph asks Lean to exhaustively check every
+listed strict rank decrease. These executable checks do not replace the two
+global mathematical obligations:
+
+1. construct an effective AHVR/Mazur basin-prime witness for every admissible
+   target;
+2. prove that the finite defect graph captures every unsupported prime and
+   propagates every defect to a listed lower-ranked defect state.
+
+Once those proof-carrying coverage fields are supplied, the existing
+certificate spine converts the raw data into strict smaller-prime descent and
+closes positive Collatz by strong induction. The root import makes this front
+door part of the default `AttackOnCollatz` Lake target; it does not manufacture
+either global input or claim an unconditional Collatz proof.
+
+See:
+
+    A_TIER_CERTIFICATE_SPINE.md
+    A_TIER_CONSTRUCTIVE_CLOSURE.md
+    A_TIER_RAW_CERTIFICATE_FORMAT.md
+    certificate-spine.json
+    certificate-closure.json
+    certificate-raw-format.json
+    AttackOnCollatz/CertificateClosureCheckers.lean
+
 ## Source and input architecture
 
     AttackOnCollatz/Definitions.lean     actual minima and exact finite laws
@@ -61,6 +95,7 @@ premise.
     AttackOnCollatz/ExistingEndpoints.lean  typed project-axiom aliases
     AttackOnCollatz/Transfer.lean        finite comparison and conditional capstone
     AttackOnCollatz/Constructive27.lean  integrated first-return closure wrapper
+    AttackOnCollatz/CertificateClosureCheckers.lean  checked-raw certificate front door
     A_TIER_AXIOMS.md                     source provenance and open obligations
     frontier.json                        primary distribution endpoint register
     constructive-27.json                 auxiliary constructive endpoint register
@@ -122,5 +157,8 @@ finite-residue `ReturnCertificate27` have exact native E-worker work passes,
 recorded in `constructive-27.json`. Those passes remain work-check evidence,
 not final certification. The new root `AttackOnCollatz.Constructive27` wrapper
 and aggregate root target are source-integrated but have not been assigned a
-native work check. No unconditional Collatz proof, final certification,
-database admission, provider-pin change, or evidence promotion is claimed.
+native work check. The checked-raw certificate front door is source-integrated
+into the aggregate root in this branch; any module or root native result must
+be recorded against its exact request binding. No unconditional Collatz proof,
+final certification, database admission, provider-pin change, or evidence
+promotion is claimed.
