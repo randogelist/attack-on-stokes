@@ -226,8 +226,11 @@ theorem thetaPrefactor_derivative_norm_bound
         ‖thetaRemainder t‖*2 := by
           rw [norm_mul,norm_mul,hden]
           simp [Complex.norm_ofReal,Real.norm_eq_abs,abs_of_pos (by norm_num : (0:ℝ)<2)]
-      _ ≤ _ := by
-        gcongr
+      _ ≤ thetaDerivativeMajorant*(2*t)+4*2 := by
+        have htime : 0≤2*t := by positivity
+        have hder := mul_le_mul_of_nonneg_right hR' htime
+        have hrem := mul_le_mul_of_nonneg_right hR (by norm_num : (0:ℝ)≤2)
+        exact add_le_add hder hrem
   unfold thetaPrefactorDerivative thetaPrefactorDerivativeBound
   rw [norm_div]
   have hden2 : ‖(2*(t:ℂ))^2‖=(2*t)^2 := by rw [norm_pow,hden]
