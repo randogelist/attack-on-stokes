@@ -1,0 +1,81 @@
+{
+  "schema": "factor-extrema-monster-native-obstruction-v1",
+  "classification": "EXTERNAL_NATIVE_OBSERVATION_UNAVAILABLE_CANDIDATE_RETAINED",
+  "branch": "main",
+  "target": "A-Tier",
+  "public_theorem": {
+    "declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
+    "source_commit": "5e76ead1b4e692ac7585edc74f349d76ac307ef4",
+    "package": "attack-on-primes",
+    "target": "+FactorExtremaMonsterConcrete.PublicRootWorkCheck:leanArts"
+  },
+  "request": {
+    "request_id": "monster-public-root-minimal-5e76ead1-e01-r1",
+    "scheduler_repository": "randogelist/test",
+    "request_publication_commit": "0176514cae56e4f300db09ee87c2bd85608ed43b",
+    "worker": "leaner-e-01",
+    "slot": "01",
+    "runner_name": "Leaner",
+    "state": "SUBMITTED"
+  },
+  "obstruction": {
+    "assistant_authenticated_native_endpoint_installed": false,
+    "assistant_access_to_user_windows_wsl_host": false,
+    "github_ci_status_polling_allowed": false,
+    "assistant_local_lean_execution_allowed": false,
+    "github_hosted_lean_execution_allowed": false,
+    "netcup_fallback_allowed": false,
+    "alternative_compiler_fallback": null,
+    "missing_observation_classification": "UNKNOWN"
+  },
+  "completed_static_closure": {
+    "source_prepared": true,
+    "receiver_free_dependency_chain_audited": true,
+    "direct_elaboration_risks_audited": true,
+    "minimal_module_target_admissibility_audited": true,
+    "bounded_log_sufficiency_audited": true,
+    "one_shot_reader_audited": true,
+    "exact_request_binding_read_back": true,
+    "source_candidate_retained": true
+  },
+  "evidence_files": {
+    "minimal_submission": "attack-on-primes/FACTOR_EXTREMA_MONSTER_MINIMAL_PUBLIC_ROOT_EVIDENCE.json",
+    "minimal_certification_packet": "attack-on-primes/FACTOR_EXTREMA_MONSTER_MINIMAL_CERTIFICATION_PACKET.json",
+    "target_admissibility_audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_MINIMAL_TARGET_ADMISSIBILITY_AUDIT.md",
+    "log_sufficiency_audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_MINIMAL_LOG_AUDIT.md",
+    "elaboration_risk_audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_DIRECT_ELABORATION_AUDIT.md",
+    "source_invariance_audit": "attack-on-primes/FACTOR_EXTREMA_MONSTER_DIRECT_SOURCE_INVARIANCE_AUDIT.md",
+    "final_certification_candidate": "attack-on-primes/FACTOR_EXTREMA_MONSTER_A_TIER_FINAL_CERTIFICATION_CANDIDATE.json"
+  },
+  "required_next_observation": {
+    "reader_repository": "randogelist/test",
+    "reader_path": "monster-evidence/ReadMonsterMinimalPublicRootNative.ps1",
+    "reader_revision": "be6e9b99795632c4eaeacda3950b987953b7dfed",
+    "must_match_exact_binding": true,
+    "required_state": "FINISHED",
+    "required_exit_code": 0,
+    "required_declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
+    "required_axiom_readout": "FactorExtrema.Monster.MONSTER_THEOREM",
+    "allowed_axioms_after_review": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "current_decision": {
+    "native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "binary_publication": false,
+    "a_tier_promoted": false,
+    "pass_sign_emitted": false
+  },
+  "no_fallback_rule": {
+    "prepared_code_is_verified_proof": false,
+    "submitted_is_finished": false,
+    "unknown_evidence_is_pass": false,
+    "native_exit_zero_is_final_certification": false,
+    "candidate_discarded": false,
+    "duplicate_request_required": false
+  }
+}
