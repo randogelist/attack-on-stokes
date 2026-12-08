@@ -1,0 +1,87 @@
+{
+  "schema": "factor-extrema-structural-native-work-v1",
+  "classification": "NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "scope": "universal structural minFac, maxPrimeFactor, maxProperFactor, divisor-complement, exponent-box, Mellin-Gibbs, rank, stripping, divisor-product, and capstone package",
+  "request": {
+    "id": "factor-extrema-structural-d69f9bb2-e07-r7",
+    "path": "recovery-requests/factor-extrema-structural-d69f9bb2-e07-r7.json",
+    "body": {
+      "repository": "randogelist/attack-on-stokes",
+      "commit": "d69f9bb28ccdd0e62df7b277954553ba48882259",
+      "package": "attack-on-primes",
+      "target": "+FactorExtremaStructuralWorkCheck:leanArts",
+      "worker": "leaner-e-07"
+    }
+  },
+  "request_publication_commit": "50f9ad3c3b8ce46f9fa8a05432bc398222149490",
+  "assigned_worker": "leaner-e-07",
+  "observed_runner": "Leaner-07",
+  "run_id": 47962687994,
+  "run_attempt": 1,
+  "job_id": 147128862439,
+  "terminal_native_result": {
+    "event": "finished",
+    "exit_code": 0,
+    "github_run_attempt": "1",
+    "github_run_id": "47962687994",
+    "package_dir": "attack-on-primes",
+    "phase": "build",
+    "request_id": "factor-extrema-structural-d69f9bb2-e07-r7",
+    "runner_name": "Leaner-07",
+    "slot": "07",
+    "source_commit": "d69f9bb28ccdd0e62df7b277954553ba48882259",
+    "source_repo": "randogelist/attack-on-stokes",
+    "target": "+FactorExtremaStructuralWorkCheck:leanArts",
+    "utc": "2026-12-08T01:28:08.858744+00:00"
+  },
+  "build": {
+    "completed_jobs": 3011,
+    "message": "Build completed successfully (3011 jobs).",
+    "terminal_modules": [
+      "FactorExtremaMoments",
+      "FactorExtremaStructural",
+      "FactorExtremaStructuralWorkCheck"
+    ]
+  },
+  "capstones": [
+    {
+      "declaration": "FactorExtrema.STRUCTURAL_FACTOR_EXTREMA",
+      "type": "{n : ℕ} → 1 < n → FactorExtrema.StructuralFactorPackage n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "FactorExtrema.FACTOR_CORNERS_EXPANDED",
+      "type": "{n : ℕ} → 1 < n → n.minFac * FactorExtrema.maxProperFactor n = n ∧ FactorExtrema.maxPrimeFactor n * FactorExtrema.leastPrimeCoatom n = n ∧ n.minFac ≤ FactorExtrema.maxPrimeFactor n ∧ FactorExtrema.leastPrimeCoatom n ≤ FactorExtrema.maxProperFactor n",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "FactorExtrema.UNIVERSAL_STRUCTURAL_FACTOR_THEORY",
+      "type": "FactorExtrema.UniversalStructuralFactorTheory",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "evidence": {
+    "no_project_axioms_in_reported_capstones": true,
+    "no_sorryAx_in_reported_capstones": true,
+    "assistant_local_lean_executed": false,
+    "github_hosted_lean_executed": false,
+    "native_wsl_worker_executed": true,
+    "provider_pin_changed": false,
+    "macro_goal_changed": false,
+    "final_certification": false,
+    "database_admission": false,
+    "binary_publication": false
+  }
+}
