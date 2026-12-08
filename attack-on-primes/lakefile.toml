@@ -175,4 +175,10 @@ name = "MonsterTheorem"
 name = "MonsterTheoremWorkCheck"
 
 [[lean_lib]]
+name = "MonsterTheoremStrict"
+
+[[lean_lib]]
+name = "MonsterTheoremStrictWorkCheck"
+
+[[lean_lib]]
 name = "MonsterTheoremRigidity"
