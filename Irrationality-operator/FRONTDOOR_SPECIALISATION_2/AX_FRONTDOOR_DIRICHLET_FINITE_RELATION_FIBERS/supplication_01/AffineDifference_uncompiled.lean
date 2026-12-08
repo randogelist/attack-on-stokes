@@ -1,3 +1,4 @@
+import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.Contracts_uncompiled
 import FRONTDOOR_SPECIALISATION_2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT.SUB_PACKAGE_MAIN
 import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY.SUB_PACKAGE_MAIN
 import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE.SUB_PACKAGE_MAIN
@@ -18,22 +19,6 @@ Initial proof-bearing source candidate; not natively elaborated. -/
 noncomputable section
 open scoped BigOperators
 namespace NumberTheory.FrontdoorSpecialisation2
-
-/-- The nonconstant affine combination of the deformed Dirichlet L-series. -/
-noncomputable def dirichletAffineValue
-    (b : ℕ) (σ : ℝ) (g : DirichletLIndex →₀ ℂ)
-    (c : FrontdoorCode b σ) : ℂ :=
-  g.sum (fun i z => z * dirichletLSeries b σ c i)
-
-/-- The intermediate complex affine-fiber contract. -/
-def DirichletAffineFiniteRelationFibers (b : ℕ) (σ : ℝ) : Prop :=
-  ∀ g : DirichletLIndex →₀ ℂ, g ≠ 0 →
-    ∀ β : ℂ,
-      {c : FrontdoorCode b σ | dirichletAffineValue b σ g c = β}.Finite
-
-/-- Subtract after casting: natural truncated subtraction would be wrong. -/
-def ax06SignedDigit {b : ℕ} {σ : ℝ} (c d : FrontdoorCode b σ) (n : ℕ) : ℝ :=
-  (d.1 n : ℝ) - (c.1 n : ℝ)
 
 def ax06DifferenceTerm {b : ℕ} {σ : ℝ} (g : DirichletLIndex →₀ ℂ)
     (c d : FrontdoorCode b σ) (n : ℕ) : ℂ :=

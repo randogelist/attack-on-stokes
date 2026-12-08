@@ -44,3 +44,8 @@ can consume ax06_native once their theorem providers are supplied.
 Static follow-up: narrow the broad tactic umbrella to named tactic imports;
 make the finite-support sum, summable scalar transport, positive denominator
 and cardinality dependencies explicit. All proof bodies remain uncompiled.
+
+Conditional subspine added: see SUBSPINE_CONTRACT.txt. Shared affine,
+signed-digit and coefficient-map definitions now reside in Contracts_uncompiled.
+Native candidates remain intact. The separate conditional receiver has
+three explicit sub-axiom propositions and a dedicated worker target.

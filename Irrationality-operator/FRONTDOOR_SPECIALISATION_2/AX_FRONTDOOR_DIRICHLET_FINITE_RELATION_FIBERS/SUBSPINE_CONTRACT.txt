@@ -1,0 +1,43 @@
+AX06 — CONDITIONAL SUBSPINE WORK-CHECK
+=====================================
+Scope: FDSP2 AX06 only. Worker assignment: leaner-e-06.
+Foundation: Lean 4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d.
+Provider pin unchanged: 286f544daf68c3dbb0aba5f3493f105d92157d78.
+
+Three explicit sub-axiom propositions (no global Lean axioms):
+  SA01 SIGNED_EXPANSION — actual signed difference split; B06.1–B06.3.
+  SA02 LATE_DOMINANCE — one cutoff, strict tail-vs-leading norm;
+                        B06.4–B06.6.
+  SA03 OPTION_SCALAR_IDENTITY — exact Option/coefficient-field equality;
+                                B06.9.
+
+Actual proved assembly in the soft subspine:
+  SA01 + SA02 -> late-digit separation
+  -> injective map of each affine fiber into native Frontdoor.PrefixDigits
+  -> finite complex affine fibers
+  + SA03 -> finite Option-indexed K-relation fibers (constant-only case included).
+No sub-axiom assumes injectivity, finite fibers, AX06, AX07 or FDSP2.
+Countability of K is not required.
+
+Named isolated module target:
+  +FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.SUBSPINE_MAIN:leanArts
+Package: Irrationality-operator
+Exports:
+  ax06_subspine_of_subaxioms
+  ax06_subspine_receiver (generic upstream implication).
+Exact public AX06 adapter: main-endpoints/SoftAdapter_uncompiled.lean,
+  theorem ax06_of_subaxioms.
+The adapter instantiates A03/A04/A05 with the existing AX03 output, AX04,
+AX05; the result is definitionally the frozen AX06 proposition.
+
+The isolated root imports the existing common FDSP2 core plus native
+Frontdoor.FiniteCoverEdge; it does not import uncompiled proof candidates
+of AX03–AX05 or the initial AX06 analytic proof bodies. This avoids
+blocking its work check on parallel construction. The public adapter
+is separate and is not included in the isolated work-check target.
+
+The four shared AX06 definitions are moved verbatim to Contracts_uncompiled
+so both the native candidate and subspine use exactly the same definitions.
+Original ax06_native and main-endpoints/Endpoint_uncompiled are retained.
+No changes outside AX06; no parent capstone changes.
+Work-check status is separate from unconditional closure and certification.

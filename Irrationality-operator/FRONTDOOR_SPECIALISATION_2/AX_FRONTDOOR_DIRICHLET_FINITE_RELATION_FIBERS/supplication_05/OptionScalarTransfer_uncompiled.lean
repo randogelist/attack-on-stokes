@@ -9,10 +9,6 @@ noncomputable section
 open scoped BigOperators
 namespace NumberTheory.FrontdoorSpecialisation2
 
-def ax06ComplexCoefficients (K : Type*) [Field K] [Algebra K ℂ]
-    (h : Option DirichletLIndex →₀ K) : DirichletLIndex →₀ ℂ :=
-  Finsupp.mapRange (algebraMap K ℂ) (map_zero _) h.some
-
 theorem ax06_option_linearCombination_eq {b : ℕ} {σ : ℝ}
     (K : Type*) [Field K] [Algebra K ℂ]
     (h : Option DirichletLIndex →₀ K) (c : FrontdoorCode b σ) :
