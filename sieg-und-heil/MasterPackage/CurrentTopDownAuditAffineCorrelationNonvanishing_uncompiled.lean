@@ -1,0 +1,31 @@
+import MasterPackage.AffineCorrelationNonvanishingDickson_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# Affine correlation non-vanishing top-down audit — UNCOMPILED
+
+This exact target traverses the positive-upper-mass definition, the V32
+prime-power contamination bridge, cofinal prime-only mass extraction, the
+bounded-support contradiction, and the final Dickson implication.
+
+It is a source audit entrypoint only. No native work pass, final certification,
+database admission, or theorem-binary publication is claimed.
+-/
+
+#check MasterPackage.AffineCorrelationNonvanishingDefinitions.PositiveUpperCorrelationMass
+#check MasterPackage.AffineCorrelationNonvanishingDefinitions.AFFINE_CORRELATION_NONVANISHING
+#check MasterPackage.AffineCorrelationNonvanishingDefinitions.positive_limit_implies_positive_upper_mass
+
+#check MasterPackage.AffineCorrelationNonvanishingMassBridge.positive_upper_mass_to_cofinal_prime_mass
+#check MasterPackage.AffineCorrelationNonvanishingMassBridge.AFFINE_CORRELATION_NONVANISHING_TO_COFINAL_PRIME_MASS
+
+#check MasterPackage.AffineCorrelationNonvanishingDickson.primePatternMass_stabilizes_of_no_pattern
+#check MasterPackage.AffineCorrelationNonvanishingDickson.POSITIVE_UPPER_MASS_TO_COFINAL_PATTERN
+#check MasterPackage.AffineCorrelationNonvanishingDickson.NONVANISHING_TO_DICKSON
+
+#print axioms MasterPackage.AffineCorrelationNonvanishingDefinitions.positive_limit_implies_positive_upper_mass
+#print axioms MasterPackage.AffineCorrelationNonvanishingMassBridge.positive_upper_mass_to_cofinal_prime_mass
+#print axioms MasterPackage.AffineCorrelationNonvanishingDickson.primePatternMass_stabilizes_of_no_pattern
+#print axioms MasterPackage.AffineCorrelationNonvanishingDickson.POSITIVE_UPPER_MASS_TO_COFINAL_PATTERN
+#print axioms MasterPackage.AffineCorrelationNonvanishingDickson.NONVANISHING_TO_DICKSON
