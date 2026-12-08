@@ -1,0 +1,76 @@
+{
+  "schema": "lean-backporter-static-tests-v1",
+  "frozenProjectSource": "acd83a28781a645754ddaa546b54556f7037d934",
+  "upstream": "4a9a71ccbd1d7ef229bf149e56f3f8d6c53416eb",
+  "pin": {
+    "source": {
+      "lean": "4.35.0-rc3",
+      "leanCommit": "470d5ce1400764999581fd26d5d72b00d990b0f4",
+      "mathlib": "3cb72cfd416d1b5ec4b930d67648ef036a5df24f"
+    },
+    "target": {
+      "lean": "4.33.0",
+      "leanCommit": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+      "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d"
+    }
+  },
+  "tests": {
+    "tests": 13,
+    "labels": [
+      "conditional rewrite list heads",
+      "nested comments and strings preserved",
+      "declaration and binder protection",
+      "source-reviewed rules require opt in",
+      "qualified and extended identifiers",
+      "nested non-head terms reviewed",
+      "raw strings and quoted identifiers",
+      "quoted name collision",
+      "quotation guard",
+      "scoped Circle recipe",
+      "CRLF unchanged outside edits",
+      "alias discovery is review only",
+      "native diagnostics exact binding"
+    ]
+  },
+  "realChecks": [
+    {
+      "path": "OddZeta/PNT/Fourier.lean",
+      "historicalEdits": 1,
+      "manualReviewHits": 0,
+      "reproducesCurrentExactly": true,
+      "currentEdits": 0,
+      "currentReview": 0,
+      "watchHits": 0
+    },
+    {
+      "path": "OddZeta/Arith/Bricks.lean",
+      "historicalEdits": 4,
+      "manualReviewHits": 0,
+      "reproducesCurrentExactly": true,
+      "currentEdits": 0,
+      "currentReview": 0,
+      "watchHits": 1
+    },
+    {
+      "path": "OddZeta/Arith/DeltaAux.lean",
+      "historicalEdits": 2,
+      "manualReviewHits": 0,
+      "reproducesCurrentExactly": true,
+      "currentEdits": 0,
+      "currentReview": 0,
+      "watchHits": 1
+    },
+    {
+      "path": "OddZeta/Arith/Delta.lean",
+      "historicalEdits": 10,
+      "manualReviewHits": 0,
+      "reproducesCurrentExactly": true,
+      "currentEdits": 0,
+      "currentReview": 0,
+      "watchHits": 0
+    }
+  ],
+  "cliFilesystemIntegration": "NOT_EXECUTED",
+  "leanExecution": false,
+  "finalCertification": false
+}
