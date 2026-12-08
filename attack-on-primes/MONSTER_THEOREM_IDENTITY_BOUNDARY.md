@@ -6,8 +6,6 @@ Classification: `IDENTITY_BOUNDARY_CORRECTED_PREPARED_UNVERIFIED`
 
 ## Primary theorem
 
-The project theorem originally named `MONSTER_THEOREM` is:
-
 ```lean
 MonsterTheorem.MONSTER_THEOREM
     {p r : ℕ} [Fact (mersenne p).Prime]
@@ -20,11 +18,8 @@ MonsterTheorem.MONSTER_THEOREM
     2 ^ (p - r) ≤ F.natDegree
 ```
 
-It is the positive-degree polynomial seed-conversion lower bound. Its proof
-proceeds through exact finite-field seed cardinality and a polynomial root-count
-argument.
-
-The theorem-bearing source is separated into:
+This is the positive-degree polynomial full-fibre seed-conversion lower bound.
+Its theorem-bearing source is separated into:
 
 ```text
 MonsterTheorem.Core.Algebra
@@ -32,35 +27,24 @@ MonsterTheorem.Core.Algebra
       -> MonsterTheorem.Core
 ```
 
-The decisive work-check imports `MonsterTheorem.Core` directly. Later
-expression-circuit, optimality, straight-line, and aggregate A-Tier layers are
-not dependencies of that work-check.
-
-The preferred native request is:
+The preferred decisive readout is:
 
 ```text
-request = monster-theorem-root-6627cd64-e01-r1
-source  = 6627cd641822ba907e3d966da47003647f5da17d
+request = monster-theorem-cert-readout-a46ce068-e01-r1
+source  = a46ce068ab30afec827ae4a4b3b42f4bb8390072
 package = attack-on-primes
-target  = +MonsterTheorem.PublicRootWorkCheck:leanArts
+target  = +MonsterTheorem.PublicRootCertificationWorkCheck:leanArts
 worker  = leaner-e-01
 ```
 
-The work-check contains one arbitrary application of the exact theorem, one
-`#check`, and one complete transitive `#print axioms` command.
+The fresh work-check imports `MonsterTheorem.Core` directly, forces one arbitrary
+application, and emits one declaration readout and one complete transitive axiom
+readout. Its distinct module name prevents an older cached work-check artifact
+from substituting for that transcript.
 
-The separate algebra and torus requests are diagnostics only:
-
-```text
-monster-theorem-algebra-6627cd64-e01-r1
-monster-theorem-torus-6627cd64-e01-r1
-```
-
-They localize a failure but are not additional prerequisites if the exact public
-root itself passes.
-
-Historical requests bound to pre-three-stage source revisions are not
-additional certification prerequisites.
+The algebra, torus, pre-fresh-readout, pre-three-stage, and pre-core-split
+requests are diagnostic or historical. They are not additional prerequisites
+when the exact preferred request itself passes.
 
 ## Distinct factor-extrema theorem
 
@@ -87,18 +71,17 @@ native pass of MonsterTheorem.MONSTER_THEOREM
   does not certify FactorExtrema.Monster.MONSTER_THEOREM
 ```
 
-The two targets may be promoted independently, but evidence must remain bound
-to the exact declaration, source revision, target, worker, declaration output,
-and transitive axiom output.
+Evidence for either target must remain bound to the exact declaration, source
+revision, module target, assigned worker, declaration output, and transitive
+axiom output.
 
 ## Promotion boundary
 
 The primary theorem is not A-Tier until the exact preferred request has a
 matching native `FINISHED` record with exit code `0`, the declaration and
 transitive axiom readouts are present and accepted, no `sorryAx` or project
-research axiom appears, the three-stage dependency audit is accepted, the
-passing revision is frozen, and a separate final-certification record is
-issued.
+research axiom appears, the dependency audit is accepted, the passing revision
+is frozen, and a separate final-certification record is issued.
 
 Prepared source, request publication, static inspection, diagnostic-layer
 passes, or a pass of the factor-extrema theorem cannot substitute for that
