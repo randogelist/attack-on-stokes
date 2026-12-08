@@ -23,17 +23,16 @@ namespace Rank
 
 /-- Divisors of `n` at a prescribed `Ω`-rank. -/
 def rankSlice (n k : ℕ) : Finset ℕ :=
-  n.divisors.filter fun d => ArithmeticFunction.Ω d = k
+  n.divisors.filter fun d => Ω d = k
 
 @[simp] theorem mem_rankSlice {n k d : ℕ} :
-    d ∈ rankSlice n k ↔ d ∈ n.divisors ∧ ArithmeticFunction.Ω d = k := by
+    d ∈ rankSlice n k ↔ d ∈ n.divisors ∧ Ω d = k := by
   simp [rankSlice]
 
 /-- Complementary divisor ranks add to the total rank. -/
 theorem omega_add_omega_complement {n d : ℕ} (hn : 0 < n)
     (hd : d ∈ n.divisors) :
-    ArithmeticFunction.Ω d + ArithmeticFunction.Ω (n / d) =
-      ArithmeticFunction.Ω n := by
+    Ω d + Ω (n / d) = Ω n := by
   have hdvd : d ∣ n := Nat.dvd_of_mem_divisors hd
   have hdpos : 0 < d := Nat.pos_of_mem_divisors hd
   have hqpos : 0 < n / d :=
@@ -46,36 +45,33 @@ theorem omega_add_omega_complement {n d : ℕ} (hn : 0 < n)
 /-- Complementation reverses rank. -/
 theorem omega_complement {n d : ℕ} (hn : 0 < n)
     (hd : d ∈ n.divisors) :
-    ArithmeticFunction.Ω (n / d) =
-      ArithmeticFunction.Ω n - ArithmeticFunction.Ω d := by
+    Ω (n / d) = Ω n - Ω d := by
   have h := omega_add_omega_complement hn hd
   omega
 
 /-- Prime atoms have rank one. -/
 theorem omega_leastAtom {n : ℕ} (hn : 1 < n) :
-    ArithmeticFunction.Ω n.minFac = 1 := by
+    Ω n.minFac = 1 := by
   exact ArithmeticFunction.cardFactors_apply_prime
     (Nat.minFac_prime (by omega))
 
 /-- The greatest prime atom also has rank one. -/
 theorem omega_greatestAtom {n : ℕ} (hn : 1 < n) :
-    ArithmeticFunction.Ω (maxPrimeFactor n) = 1 := by
+    Ω (maxPrimeFactor n) = 1 := by
   exact ArithmeticFunction.cardFactors_apply_prime
     (maxPrimeFactor_prime hn)
 
 /-- The greatest coatom has complementary rank `Ω(n)-1`. -/
 theorem omega_maxProperFactor {n : ℕ} (hn : 1 < n) :
-    ArithmeticFunction.Ω (maxProperFactor n) =
-      ArithmeticFunction.Ω n - 1 := by
-  have hm := omega_complement (by omega : 0 < n)
-    (minFac_mem_primeFactors hn |> Nat.dvd_of_mem_primeFactors |>
-      fun hd => Nat.mem_divisors.mpr ⟨hd, by omega⟩)
+    Ω (maxProperFactor n) = Ω n - 1 := by
+  have hd : n.minFac ∈ n.divisors :=
+    Nat.mem_divisors.mpr ⟨Nat.minFac_dvd n, by omega⟩
+  have hm := omega_complement (by omega : 0 < n) hd
   simpa [maxProperFactor, omega_leastAtom hn] using hm
 
 /-- The least prime coatom also has rank `Ω(n)-1`. -/
 theorem omega_leastPrimeCoatom {n : ℕ} (hn : 1 < n) :
-    ArithmeticFunction.Ω (leastPrimeCoatom n) =
-      ArithmeticFunction.Ω n - 1 := by
+    Ω (leastPrimeCoatom n) = Ω n - 1 := by
   have hd : maxPrimeFactor n ∈ n.divisors :=
     Nat.mem_divisors.mpr ⟨maxPrimeFactor_dvd hn, by omega⟩
   have hm := omega_complement (by omega : 0 < n) hd
@@ -83,9 +79,8 @@ theorem omega_leastPrimeCoatom {n : ℕ} (hn : 1 < n) :
 
 /-- Complementation gives a bijection between opposite rank slices. -/
 theorem RANK_SLICE_CARD_PALINDROMY {n k : ℕ} (hn : 0 < n)
-    (hk : k ≤ ArithmeticFunction.Ω n) :
-    (rankSlice n k).card =
-      (rankSlice n (ArithmeticFunction.Ω n - k)).card := by
+    (hk : k ≤ Ω n) :
+    (rankSlice n k).card = (rankSlice n (Ω n - k)).card := by
   apply Finset.card_bij (fun d _ => n / d)
   · intro d hd
     rcases mem_rankSlice.mp hd with ⟨hddiv, hdrank⟩
@@ -107,14 +102,14 @@ theorem RANK_SLICE_CARD_PALINDROMY {n k : ℕ} (hn : 0 < n)
     · apply mem_rankSlice.mpr
       refine ⟨Nat.mem_divisors.mpr
         ⟨Nat.div_dvd_of_dvd (Nat.dvd_of_mem_divisors heDiv), hn.ne'⟩, ?_⟩
-      rw [omega_complement hn heDiv, heRank, Nat.sub_sub_cancel hk]
+      rw [omega_complement hn heDiv, heRank]
+      omega
     · exact Nat.div_div_self (Nat.dvd_of_mem_divisors heDiv) hn.ne'
 
 /-- The rank-count sequence is palindromic. -/
 def RankPalindromic (n : ℕ) : Prop :=
-  ∀ k ≤ ArithmeticFunction.Ω n,
-    (rankSlice n k).card =
-      (rankSlice n (ArithmeticFunction.Ω n - k)).card
+  ∀ k ≤ Ω n,
+    (rankSlice n k).card = (rankSlice n (Ω n - k)).card
 
 /-- Every positive integer has a palindromic divisor-rank sequence. -/
 theorem DIVISOR_RANK_PALINDROMY {n : ℕ} (hn : 0 < n) :
