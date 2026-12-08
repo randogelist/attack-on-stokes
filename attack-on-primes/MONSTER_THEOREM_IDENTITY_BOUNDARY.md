@@ -20,39 +20,47 @@ MonsterTheorem.MONSTER_THEOREM
     2 ^ (p - r) ≤ F.natDegree
 ```
 
-It is the sharp positive-degree polynomial seed-conversion lower bound. Its
-proof proceeds through exact finite-field seed cardinality and a polynomial
-root-count argument.
+It is the positive-degree polynomial seed-conversion lower bound. Its proof
+proceeds through exact finite-field seed cardinality and a polynomial root-count
+argument.
 
-The theorem-bearing source is isolated in:
+The theorem-bearing source is separated into:
 
 ```text
-attack-on-primes/MonsterTheorem/Core.lean
-module = MonsterTheorem.Core
+MonsterTheorem.Core.Algebra
+  -> MonsterTheorem.Core.Torus
+      -> MonsterTheorem.Core
 ```
 
-The later expression-circuit and sharpness consequences remain in the separate
-root module `MonsterTheorem`, which imports the core. This split preserves the
-public declaration and its namespace while narrowing the exact certification
-surface.
+The decisive work-check imports `MonsterTheorem.Core` directly. Later
+expression-circuit, optimality, straight-line, and aggregate A-Tier layers are
+not dependencies of that work-check.
 
 The preferred native request is:
 
 ```text
-request = monster-theorem-core-root-ff8d259f-e01-r1
-source  = ff8d259fe8b2bda1b374879cb27bf81635b975bb
+request = monster-theorem-root-6627cd64-e01-r1
+source  = 6627cd641822ba907e3d966da47003647f5da17d
 package = attack-on-primes
 target  = +MonsterTheorem.PublicRootWorkCheck:leanArts
 worker  = leaner-e-01
 ```
 
-The work-check imports `MonsterTheorem.Core` directly and contains one arbitrary
-application of the exact theorem, one `#check`, and one transitive
-`#print axioms` command.
+The work-check contains one arbitrary application of the exact theorem, one
+`#check`, and one complete transitive `#print axioms` command.
 
-The earlier request
-`monster-theorem-public-root-6b0a46ec-e01-r1` is a historical pre-split
-candidate and is not an additional prerequisite for the isolated root.
+The separate algebra and torus requests are diagnostics only:
+
+```text
+monster-theorem-algebra-6627cd64-e01-r1
+monster-theorem-torus-6627cd64-e01-r1
+```
+
+They localize a failure but are not additional prerequisites if the exact public
+root itself passes.
+
+Historical requests bound to pre-three-stage source revisions are not
+additional certification prerequisites.
 
 ## Distinct factor-extrema theorem
 
@@ -80,15 +88,18 @@ native pass of MonsterTheorem.MONSTER_THEOREM
 ```
 
 The two targets may be promoted independently, but evidence must remain bound
-to the exact declaration, source revision, target, worker, and axiom readout.
+to the exact declaration, source revision, target, worker, declaration output,
+and transitive axiom output.
 
 ## Promotion boundary
 
 The primary theorem is not A-Tier until the exact preferred request has a
 matching native `FINISHED` record with exit code `0`, the declaration and
 transitive axiom readouts are present and accepted, no `sorryAx` or project
-research axiom appears, the isolated dependency audit is accepted, the passing
-revision is frozen, and a separate final-certification record is issued.
+research axiom appears, the three-stage dependency audit is accepted, the
+passing revision is frozen, and a separate final-certification record is
+issued.
 
-Prepared source, request publication, static inspection, or a pass of the
-factor-extrema theorem cannot substitute for that evidence.
+Prepared source, request publication, static inspection, diagnostic-layer
+passes, or a pass of the factor-extrema theorem cannot substitute for that
+evidence.
