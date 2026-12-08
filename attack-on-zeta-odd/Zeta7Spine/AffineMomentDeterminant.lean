@@ -202,6 +202,7 @@ theorem momentDeterminant_eval₂_map {h : ℕ}
   ext i j
   simp [momentPolynomialMatrix, RingHom.mapMatrix_apply, Matrix.map_apply,
     Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]
+  exact mul_comm _ _
 
 /-- The real evaluation identity needed at the actual real zeta value. -/
 theorem momentDeterminant_eval₂ {h : ℕ}
