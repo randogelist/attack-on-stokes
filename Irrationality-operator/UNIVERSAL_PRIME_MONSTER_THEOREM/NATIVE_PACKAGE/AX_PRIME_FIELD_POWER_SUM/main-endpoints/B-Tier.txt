@@ -1,5 +1,5 @@
 AX01 — Power-sum cancellation
-Status: PUBLIC_NATIVE_ENDPOINT_PREPARED_UNVERIFIED
+Status: AX01_NATIVE_SUBCLOSURE (exact source-bound native work pass)
 Requires: CORE (through existing Contract.lean)
 Public contract: PowerSumCancellation q
 Public exports: ax01_native; prime_field_power_sum_zero
@@ -26,6 +26,12 @@ Previous verified provider:
 New exact work-check module: UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_PRIME_FIELD_POWER_SUM.AX01WorkCheck
 Target: +UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_PRIME_FIELD_POWER_SUM.AX01WorkCheck:leanArts
 Worker: leaner-e-01 (previously explicitly assigned; AX01 scope)
-The new facade and signatures are prepared, not yet verified.
+Standalone native verification: PASS at 4195d8f4227cb302cf4692dfd146ab7f3b87a9be.
+Request: universal-prime-monster-ax01-4195d8f4-e01-r1
+Compiler exit: 0; all three public/compatibility declarations checked.
+Transitive axioms: propext, Classical.choice, Quot.sound.
+Evidence: ../AX01_NATIVE_SUBCLOSURE.json
+Job: https://github.com/randogelist/test/actions/runs/48175650486/job/147864982178
+No unresolved research hypotheses. No full-root pass at this newer revision.
 Previous full-root native pass remains bound to its original revision.
 No final certification or publication of a compiled theorem-binary is claimed.

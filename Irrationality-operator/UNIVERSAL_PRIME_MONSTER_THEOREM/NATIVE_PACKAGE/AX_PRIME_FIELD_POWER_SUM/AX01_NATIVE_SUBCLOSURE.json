@@ -1,0 +1,57 @@
+{
+  "classification": "AX01_NATIVE_SUBCLOSURE",
+  "node": "AX01",
+  "source_commit": "4195d8f4227cb302cf4692dfd146ab7f3b87a9be",
+  "request_id": "universal-prime-monster-ax01-4195d8f4-e01-r1",
+  "scheduler_commit": "180cc9b6bc8c60b3760f6c9cff57d399b9c2f547",
+  "source_repo": "randogelist/attack-on-stokes",
+  "package": "Irrationality-operator",
+  "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_PRIME_FIELD_POWER_SUM.AX01WorkCheck:leanArts",
+  "worker": "leaner-e-01",
+  "runner_name": "Leaner",
+  "slot": "01",
+  "run_id": "48175650486",
+  "run_attempt": "1",
+  "job_id": "147864982178",
+  "job_url": "https://github.com/randogelist/test/actions/runs/48175650486/job/147864982178",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "finished_utc": "2026-12-08T22:27:34.731335+00:00",
+  "observed_via": "request-bound native terminal event and exact declaration and transitive axiom readouts in private CI job logs",
+  "endpoints": [
+    {
+      "declaration": "UniversalPrimeMonsterTheorem.ax01_native",
+      "signature": "(q : ℕ) [Fact (Nat.Prime q)] : PowerSumCancellation q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "UniversalPrimeMonsterTheorem.prime_field_power_sum_zero",
+      "signature": "(q : ℕ) [Fact (Nat.Prime q)] (k : ℕ) (hk : k < q - 1) : ∑ x : ZMod q, x ^ k = 0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "UniversalPrimeMonsterTheorem.powerSumCancellation_native_candidate",
+      "signature": "(q : ℕ) [Fact (Nat.Prime q)] : PowerSumCancellation q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "unresolved_research_hypotheses": [],
+  "native_work_pass": true,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "scope": "AX01 standalone work-check and public endpoint compatibility at exact source; no new full-root pass or promotion to later revisions."
+}
