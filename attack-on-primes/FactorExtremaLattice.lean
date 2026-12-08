@@ -9,7 +9,7 @@ import Mathlib.Tactic
 The divisor/exponent equivalence is strengthened here to an exact relation
 isomorphism: divisibility on divisors corresponds to pointwise order on
 bounded exponent vectors.  GCD and LCM become coordinatewise infimum and
-suprem, while complementation remains reflection from the top factorization
+supremum, while complementation remains reflection from the top factorization
 vector.
 
 This is the bundled finite product-of-chains geometry underlying the factor
@@ -36,7 +36,7 @@ def divisorDvdRelIsoExponentBox {n : ℕ} (hn : n ≠ 0) :
   toEquiv := ExponentBox.divisorEquivExponentBox hn
   map_rel_iff' := by
     intro d e
-    exact ExponentBox.divisor_dvd_iff_coordinate_le hn d e
+    exact (ExponentBox.divisor_dvd_iff_coordinate_le hn d e).symm
 
 /-- GCD as a divisor of the fixed ambient integer. -/
 def gcdDivisor {n : ℕ} (hn : n ≠ 0) (d e : Divisor n) : Divisor n :=
