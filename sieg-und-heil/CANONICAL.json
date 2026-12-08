@@ -1,6 +1,6 @@
 {
   "schema": "sieg-und-heil-canonical-v5",
-  "classification": "B_TIER_V29_NATIVE_WORK_PASS_V30_SUBMITTED_UNVERIFIED",
+  "classification": "B_TIER_V29_NATIVE_WORK_PASS_V30_R2_SUBMITTED_V31_PREPARED_UNVERIFIED",
   "canonical_frontdoor": "MasterPackage.PublicFrontdoorV30.MASTER_PACKAGE_FOUR_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V30",
   "canonical_native_cayley_frontdoor": "MasterPackage.PublicFrontdoorV30.NATIVE_CAYLEY_MASTER_PACKAGE_FOUR_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V30",
   "canonical_frontier": "MasterPackage.FrontierV22.MASTER_FRONTIER_V22",
@@ -8,15 +8,21 @@
   "canonical_gp_master": "MasterPackage.CanonicalAllSectorGPMasterV28.MASTER_FORMULATION_GP_CANONICAL",
   "five_sector_gp_master": "MasterPackage.ReducedCanonicalGPMasterV29.MASTER_FORMULATION_GP_REDUCED",
   "four_sector_gp_master": "MasterPackage.ReducedCanonicalGPMasterV30.MASTER_FORMULATION_GP_FOUR_SECTOR",
+  "prepared_three_sector_gp_master": "MasterPackage.ReducedCanonicalGPMasterV31.MASTER_FORMULATION_GP_THREE_SECTOR",
   "canonical_common_tower": "MasterPackage.CanonicalAllSectorGPMasterV28.canonicalAllSectorHausdorffData",
   "theoremic_gp_coordinates": [
     "onePoint",
     "twinPair from affineTail"
   ],
-  "remaining_gp_sector_limits": [
+  "remaining_v30_gp_sector_limits": [
     "zeroLine",
     "affineCorrelation",
     "affineTail",
+    "goldbachReflection"
+  ],
+  "prepared_v31_gp_sector_limits": [
+    "zeroLine",
+    "affineCorrelation",
     "goldbachReflection"
   ],
   "master_formulations": [
@@ -27,9 +33,15 @@
     "HERGLOTZ"
   ],
   "exact_challenger_specializations": 6,
-  "frontier_inputs": [
+  "v30_frontier_inputs": [
     "explicit AHVR/GP provider packet",
     "four reduced canonical GP sector limits",
+    "one genuine interpolating BKQR/Herglotz series"
+  ],
+  "prepared_v31_frontier_inputs": [
+    "explicit AHVR/GP provider packet",
+    "explicit affine prime-power stripping provider",
+    "three reduced canonical GP sector limits",
     "one genuine interpolating BKQR/Herglotz series"
   ],
   "removed_inputs": [
@@ -47,7 +59,22 @@
     "eligible_system": "n, n + 2",
     "source_theorem": "MasterPackage.AffineTailTwinReductionV30.AFFINE_TAIL_TO_TWIN_PRIME",
     "gp_theorem": "MasterPackage.AffineTailTwinReductionV30.CANONICAL_AFFINE_TAIL_GP_TO_TWIN_GP",
+    "status": "R1_FINISHED_EXIT_1_EVALUATION_UNFOLD_REPAIR_SUBMITTED"
+  },
+  "v30_affine_evaluation_repair": {
+    "source_commit": "ab6eaa8d54bdfaec37c26c463ba0532134a3b1ff",
+    "module": "MasterPackage.AffineTailTwinReductionV30",
+    "change": "replace two brittle change steps by explicit simplification of AffineForm.eval",
     "status": "SUBMITTED_FOR_NATIVE_WORK_CHECK"
+  },
+  "prepared_v31_prime_power_stripping": {
+    "source_commit": "ab6eaa8d54bdfaec37c26c463ba0532134a3b1ff",
+    "provider": "MasterPackage.AffinePrimePowerStrippingV31.AffinePrimePowerStrippingProvider",
+    "source_theorem": "MasterPackage.AffinePrimePowerStrippingV31.AFFINE_CORRELATION_AND_STRIPPING_TO_AFFINE_TAIL",
+    "gp_theorem": "MasterPackage.AffinePrimePowerStrippingV31.CANONICAL_AFFINE_CORRELATION_GP_TO_AFFINE_TAIL_GP",
+    "frontdoor": "MasterPackage.PublicFrontdoorV31.MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V31",
+    "frontier": "MasterPackage.FrontierV23.MASTER_FRONTIER_V23",
+    "status": "SOURCE_PREPARED_UNVERIFIED"
   },
   "one_point_modulus_repair": {
     "source_commit": "711ed24f665c40a329ef08790bb125ff7f11dbca",
@@ -128,21 +155,34 @@
       "exit_code": 0,
       "scope": "V22 four-sector-bridge conditional native work check"
     },
-    "active_submission": {
+    "latest_finished_diagnostic": {
       "generation": "master-v30-r1",
       "source_commit": "8dfa27d7df61e806b3059426927090b23961e9f5",
       "request_id": "sieg-master-v30-8dfa27d7-e01-r1",
       "scheduler_commit": "4195dfbc4c7981d774ac6c7efc3b4d247d704064",
+      "run_id": 47966283266,
+      "job_id": 147140901669,
+      "target": "+MasterPackage.CurrentTopDownAuditV30:leanArts",
+      "phase": "build",
+      "exit_code": 1,
+      "first_failure": "AffineTailTwinReductionV30 used change before unfolding AffineForm.eval in the two twin admissibility residue goals",
+      "effect": "twinPair_admissible and downstream V30 declarations retained sorryAx"
+    },
+    "active_submission": {
+      "generation": "master-v30-r2",
+      "source_commit": "ab6eaa8d54bdfaec37c26c463ba0532134a3b1ff",
+      "request_id": "sieg-master-v30-ab6eaa8d-e01-r2",
+      "scheduler_commit": "8b8573b6165a2341c31dd41379e8611fe3c6f078",
       "target": "+MasterPackage.CurrentTopDownAuditV30:leanArts",
       "worker": "leaner-e-01",
       "state": "SUBMITTED",
       "immediate_observation": "NO_WORKFLOW_RUN_VISIBLE"
     },
     "current_source_frontier": {
-      "source_commit": "8dfa27d7df61e806b3059426927090b23961e9f5",
-      "target": "+MasterPackage.CurrentTopDownAuditV30:leanArts",
-      "native_work_check": "SUBMITTED",
-      "note": "V30 removes the twin GP premise by deriving it from affineTail through the eligible system n, n + 2"
+      "source_commit": "ab6eaa8d54bdfaec37c26c463ba0532134a3b1ff",
+      "target": "+MasterPackage.CurrentTopDownAuditV31:leanArts",
+      "native_work_check": "NOT_SUBMITTED",
+      "note": "V31 retains the repaired V30 twin reduction and isolates affine prime-power stripping as an explicit analytic provider"
     },
     "final_certification": "NONE",
     "database_admission": "NONE",
