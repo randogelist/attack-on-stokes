@@ -1,7 +1,6 @@
 import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_STRAIGHT_LINE_MULTIPLICATION_COUNT.supplication_01.DegreeSupply_uncompiled
 import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_STRAIGHT_LINE_MULTIPLICATION_COUNT.supplication_02.Proof
-import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_PRIME_FIELD_POWER_SUM.supplication_03.NativeProvider_uncompiled
-import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_FIBRE_INDICATOR.supplication_03.NativeProvider_uncompiled
+import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_UNIVERSAL_COMPRESSION_BOUND.NATIVE_SUB_PACKAGE_MAIN
 
 set_option autoImplicit false
 noncomputable section
@@ -10,16 +9,11 @@ open Polynomial
 
 namespace UniversalPrimeMonsterTheorem
 
-/-- Reassemble the existing AX04 compression theorem from the two
-previously checked suppliers. This is a local adapter until AX04 exposes a
-dedicated unconditional facade; it does not depend on the Monster root or
-AX07. -/
+/-- Consume the canonical native AX04 supplier. Retain the local alias to
+preserve the existing AX06 declarations and their dependent binders. -/
 private theorem ax06_polynomial_supply (q : ℕ) [Fact q.Prime] :
     PolynomialBound q :=
-  UNIVERSAL_PRIME_POLYNOMIAL_COMPRESSION q
-    (polynomial_eval_sum_zero_of_natDegree_lt q
-      (powerSumCancellation_native_candidate q))
-    (fibreIndicatorWitness_native_candidate q)
+  ax04_native q
 
 /-- AX06's independent unconditional endpoint. Only primality is assumed;
 nonconstant output is part of the StraightLineBound statement. -/

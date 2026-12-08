@@ -1,5 +1,5 @@
 import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_UNIVERSAL_COMPRESSION_BOUND.supplication_01.Proof
-import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_PRIME_FIELD_POWER_SUM.SUB_PACKAGE_MAIN
+import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_POLYNOMIAL_EVALUATION_SUM.SUB_PACKAGE_MAIN
 import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_FIBRE_INDICATOR.supplication_03.NativeProvider_uncompiled
 
 set_option autoImplicit false
@@ -9,13 +9,12 @@ open Polynomial
 
 namespace UniversalPrimeMonsterTheorem
 
-/-- AX04 native assembly. All cancellation and indicator obligations are
-supplied by the upstream proofs. This module imports no AX05–AX07 or final
-Monster root. Its new declaration awaits a dedicated native work check. -/
+/-- AX04 native assembly using the canonical AX02 supplier (which consumes
+AX01) and the original modular AX03 theorem-backed provider. No dependency
+on AX05–AX07 or the Monster root. The revised path needs its own work check. -/
 theorem UNIVERSAL_PRIME_POLYNOMIAL_COMPRESSION_native
     (q : ℕ) [Fact q.Prime] : PolynomialBound q := by
-  have h01 : PowerSumCancellation q := ax01_native q
-  have h02 := polynomial_eval_sum_zero_of_natDegree_lt q h01
+  have h02 : PolynomialCancellation q := ax02_native q
   have h03 := fibreIndicatorWitness_native_candidate q
   exact UNIVERSAL_PRIME_POLYNOMIAL_COMPRESSION q h02 h03
 
