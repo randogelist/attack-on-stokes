@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-current-identity-index-v2",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "branch": "main",
   "classification": "STATIC_CURRENT_STATE_INDEX",
   "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
@@ -24,12 +24,14 @@
     "machine_masterpackage_sampling_predecessor": "A_TIER/EXTENDED_IDENTITY_ROOTS_V4.json",
     "machine_ggh_current": "A_TIER/EXTENDED_IDENTITY_ROOTS_V5.json",
     "machine_nse_smallness_decomposition": "A_TIER/EXTENDED_IDENTITY_ROOTS_V7.json",
+    "machine_strong_measureman": "A_TIER/EXTENDED_IDENTITY_ROOTS_V8.json",
     "general_human_index": "A_TIER/README.md",
     "general_axiom_inventory": "A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json",
     "general_root_base": "A_TIER/STRONG_IDENTITY_ROOTS.json",
     "strength_matrix": "A_TIER/AXIOM_IDENTITY_STRENGTH_MATRIX.md",
     "analytic_minfac_atlas": "A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md",
     "nse_smallness_decomposition_atlas": "A_TIER/NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md",
+    "strong_measureman_atlas": "A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md",
     "current_dependency_graph": "A_TIER/CURRENT_DEPENDENCY_GRAPH_V16.md",
     "sampling_stage_dependency_graph": "A_TIER/CURRENT_DEPENDENCY_GRAPH_V13.md",
     "historical_broad_dependency_graph": "A_TIER/DEPENDENCY_GRAPH.md"
@@ -102,6 +104,28 @@
         "selected-representation null gap",
         "NativeSpine soundness"
       ]
+    },
+    "StrongMeasureman": {
+      "generic_window_identity": "global selected witness exists iff every window, equivalently any cofinal window family, has a witness with the same datum, under an explicit compatible-family realization",
+      "global_image_identity": "the global trace image equals the intersection of the finite-window admitted trace images",
+      "probability_identity": "under a fixed probability law and measurable windows, global full mass iff every finite-window image has full mass",
+      "gap_identity": "the global regular-to-selected gap is the countable union of finite-window gaps and its measure is their supremum",
+      "finite_section_failure": "admitted-complement mass equals infinite-budget mass plus finite-budget nonadmitted mass",
+      "finite_section_coverage": "almost-sure admission iff admitted finite-budget sections cover arbitrarily close to unit mass",
+      "tightness_identity": "under measurable cutoff budgets and pathwise escape, null infinite supremum budget iff one strictly increasing cutoff subsequence is tight",
+      "atlas_identity": "selected strict-chart exact-readout event is open; if nonempty it has positive mass under an open-positive law",
+      "small_sector": "one horizon-independent critical smallness inequality gives exact selected representatives on every finite T3 window and an open positive-mass sector",
+      "half_line_gluing": "compatible uniformly bounded finite-window forcing or inverse-response coordinates glue uniquely to one half-line coordinate",
+      "T3_fixed_law_provider": "T3_PREFIX_TIGHTNESS; one threshold controls projected-horizon action in probability at arbitrarily late cutoffs",
+      "T3_sufficient_routes": [
+        "T3_RESOLUTION_PASS_MASS",
+        "T3_CERTIFICATE_MASS_EXHAUSTION",
+        "T3_CAPPED_BURST_CONCENTRATION"
+      ],
+      "T3_status": "open; T3-P CoverageRoute remains the load-bearing fixed-law provider",
+      "R3_status": "open",
+      "cross_domain_status": "T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN is an open lateral transfer target, not a prerequisite of direct all-cell MMSM assembly",
+      "quantifier_obstruction": "pointwise finiteness at each fixed cutoff does not produce a self-consistent cutoff/threshold pair because stability chooses N after M while tail finiteness chooses M after n"
     },
     "GGH": {
       "common_tree": "M1-M6",
@@ -188,6 +212,10 @@
     "critical_small_root": "zero datum exact; full nonzero critical-small Lean root conditional on AnalyticEndpoints and corrected audit pending",
     "NSE_DECOMP_SMOOTH_SMALL": "B-Tier mathematical theorem; current complete Lean formal closure not established",
     "NSE_NOH": "goal proposition plus conditional assembly; coefficient split does not establish physical ports",
+    "StrongMeasureman_generic": "generic null/window/finite-section/atlas/gluing sources present; current theorem register classifies current finite-section source as prepared and uncompiled",
+    "T3_STRONG_MEASUREMAN": "open; SM-T08/T3-P fixed-law full-mass provider remains open",
+    "R3_STRONG_MEASUREMAN": "open",
+    "T3_R3_StrongMeasureman_equivalence": "open lateral transfer target",
     "QF_infinitesimal_batch": "twelve exact requests, terminal diagnostics unavailable, therefore UNKNOWN",
     "prime_root": "historical native work pass at exact source; density theorem retains explicit sieve premise",
     "GrandRH": "historical native work passes cover exact older revisions only",
