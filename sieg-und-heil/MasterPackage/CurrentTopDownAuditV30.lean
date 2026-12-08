@@ -1,0 +1,50 @@
+import MasterPackage.FrontierV22
+
+set_option autoImplicit false
+
+/-!
+# Current MASTER_PACKAGE top-down audit V30
+
+This audit follows the four-coordinate canonical GP source path:
+
+* explicit proof that the twin affine system is eligible;
+* affine-tail absorption of cofinal twin primes;
+* canonical affine-tail GP reconstruction of the twin GP coordinate;
+* four-coordinate reduced canonical GP root;
+* V30 public closure and frontier.
+-/
+
+#check MasterPackage.AffineTailTwinReductionV30.twinPair_nonempty
+#check MasterPackage.AffineTailTwinReductionV30.twinPair_admissible
+#check MasterPackage.AffineTailTwinReductionV30.twinPair_eligible
+#check MasterPackage.AffineTailTwinReductionV30.twinAt_of_pairPattern_primePattern
+#check MasterPackage.AffineTailTwinReductionV30.AFFINE_TAIL_TO_TWIN_PRIME
+#check MasterPackage.AffineTailTwinReductionV30.CANONICAL_AFFINE_TAIL_GP_TO_TWIN_GP
+
+#check MasterPackage.ReducedCanonicalGPMasterV30.MASTER_FORMULATION_GP_FOUR_SECTOR
+#check MasterPackage.ReducedCanonicalGPMasterV30.FOUR_SECTOR_GP_OF_REDUCED_GP
+#check MasterPackage.ReducedCanonicalGPMasterV30.REDUCED_GP_OF_FOUR_SECTOR_GP
+#check MasterPackage.ReducedCanonicalGPMasterV30.REDUCED_GP_IFF_FOUR_SECTOR_GP
+#check MasterPackage.ReducedCanonicalGPMasterV30.MASTER_AHVR_IFF_FOUR_SECTOR_GP
+#check MasterPackage.ReducedCanonicalGPMasterV30.FOUR_SECTOR_GP_IFF_SIX_SECTORS
+
+#check MasterPackage.PublicFrontdoorV30.MASTER_PACKAGE_FOUR_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V30
+#check MasterPackage.PublicFrontdoorV30.NATIVE_CAYLEY_MASTER_PACKAGE_FOUR_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V30
+
+#check MasterPackage.FrontierV22.MASTER_FRONTIER_V22_CLOSES_V30
+#check MasterPackage.FrontierV22.NATIVE_CAYLEY_MASTER_FRONTIER_V22_CLOSES_V30
+
+#print axioms MasterPackage.AffineTailTwinReductionV30.twinPair_admissible
+#print axioms MasterPackage.AffineTailTwinReductionV30.AFFINE_TAIL_TO_TWIN_PRIME
+#print axioms MasterPackage.AffineTailTwinReductionV30.CANONICAL_AFFINE_TAIL_GP_TO_TWIN_GP
+
+#print axioms MasterPackage.ReducedCanonicalGPMasterV30.REDUCED_GP_OF_FOUR_SECTOR_GP
+#print axioms MasterPackage.ReducedCanonicalGPMasterV30.REDUCED_GP_IFF_FOUR_SECTOR_GP
+#print axioms MasterPackage.ReducedCanonicalGPMasterV30.MASTER_AHVR_IFF_FOUR_SECTOR_GP
+#print axioms MasterPackage.ReducedCanonicalGPMasterV30.FOUR_SECTOR_GP_IFF_SIX_SECTORS
+
+#print axioms MasterPackage.PublicFrontdoorV30.MASTER_PACKAGE_FOUR_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V30
+#print axioms MasterPackage.PublicFrontdoorV30.NATIVE_CAYLEY_MASTER_PACKAGE_FOUR_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V30
+
+#print axioms MasterPackage.FrontierV22.MASTER_FRONTIER_V22_CLOSES_V30
+#print axioms MasterPackage.FrontierV22.NATIVE_CAYLEY_MASTER_FRONTIER_V22_CLOSES_V30
