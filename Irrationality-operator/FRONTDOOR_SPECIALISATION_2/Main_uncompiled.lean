@@ -33,9 +33,10 @@ theorem FRONTDOOR_SPECIALISATION_2_MAIN
   have hHomInj : Function.Injective (dirichletCoefficientHom AX02) :=
     dirichletCoefficientHom_injective AX02
   have hCoeff : LinearIndependent ℂ dirichletCoefficient := by
-    simpa [dirichletCoefficientHom] using
-      (AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE
-        ℕ DirichletLIndex ℂ (dirichletCoefficientHom AX02) hHomInj)
+    change LinearIndependent ℂ
+      (fun i => (dirichletCoefficientHom AX02 i : ℕ → ℂ))
+    exact AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE
+      ℕ DirichletLIndex ℂ (dirichletCoefficientHom AX02) hHomInj
   have hLeading : DirichletShiftLeadingCoefficient :=
     AX03 hCoeff AX02.zero
   have hFibers := AX06 hLeading AX04 AX05
