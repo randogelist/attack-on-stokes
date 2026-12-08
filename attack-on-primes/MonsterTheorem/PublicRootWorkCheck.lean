@@ -1,11 +1,11 @@
-import MonsterTheorem
+import MonsterTheoremCore
 
 /-!
 # Minimal work check for the original MONSTER_THEOREM
 
 This target checks the sharp positive-degree polynomial seed-conversion lower
-bound in namespace `MonsterTheorem`. It is distinct from the separate
-`FactorExtrema.Monster.MONSTER_THEOREM` package.
+bound in namespace `MonsterTheorem`. It imports only the exact theorem core,
+not the later circuit, straight-line, optimality, or aggregate A-Tier layers.
 
 The module forces one arbitrary application of the exact theorem, then requests
 its declaration and transitive axiom readout. A native exit-zero result remains
