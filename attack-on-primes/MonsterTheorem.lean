@@ -25,6 +25,7 @@ STATUS: static source candidate. No compilation or certification claimed.
 -/
 
 set_option autoImplicit false
+noncomputable section
 
 open Polynomial
 
@@ -183,11 +184,10 @@ private theorem fixed_in_base {q : ℕ} [Fact q.Prime]
 /-- Exact seed cardinality without assuming a root-count axiom. An
 explicit set of primitive-root traces indexed by Fin (2^k) descends to
 the prime field; distinctness follows from the quadratic trace fibre. -/
-theorem seedSet_card_of_torus {q k : ℕ} (hq : q.Prime)
+theorem seedSet_card_of_torus {q k : ℕ} [Fact q.Prime]
     (hq_gt : 2 < q) (hdvd : 2 ^ (k + 2) ∣ q + 1) :
     (seedSet (ZMod q) k).card = 2 ^ k := by
   classical
-  letI : Fact q.Prime := ⟨hq⟩
   let K := AlgebraicClosure (ZMod q)
   let f : ZMod q →+* K := algebraMap _ _
   let B : ℕ := 2 ^ k
@@ -217,7 +217,7 @@ theorem seedSet_card_of_torus {q k : ℕ} (hq : q.Prime)
       exact hsign (hζ.symm.trans (orderOf_dvd_iff_pow_eq_one.mp hd))
     · exact orderOf_dvd_iff_pow_eq_one.mpr hζM
   have hprim : IsPrimitiveRoot ζ M := IsPrimitiveRoot.iff_orderOf.mpr horder
-  have hζq : ζ ^ (q + 1) = 1 := hprim.pow_eq_one_iff_dvd (q + 1) |>.mpr hdvd
+  have hζq : ζ ^ (q + 1) = 1 := (hprim.pow_eq_one_iff_dvd (q + 1)).mpr hdvd
   let a (i : Fin B) : ℕ := 2 * i.val + 1
   let b (i : Fin B) : ℕ := M - a i
   have ha (i : Fin B) : 0 < a i ∧ a i < H := by
@@ -311,7 +311,7 @@ theorem seedSet_card_of_torus {q k : ℕ} (hq : q.Prime)
   exact le_antisymm (seedSet_card_upper k) hlow
 
 /-- Exact finite-field seed count at every admissible Mersenne depth. -/
-theorem mersenne_seedSet_card {p r : ℕ} (hp : (mersenne p).Prime)
+theorem mersenne_seedSet_card {p r : ℕ} [Fact (mersenne p).Prime]
     (h3 : 3 ≤ p) (hr : 2 ≤ r) (hrp : r ≤ p) :
     (seedSet (ZMod (mersenne p)) (r - 2)).card = 2 ^ (r - 2) := by
   have hq_gt : 2 < mersenne p := by
@@ -319,7 +319,7 @@ theorem mersenne_seedSet_card {p r : ℕ} (hp : (mersenne p).Prime)
     have hsmall : mersenne 3 = 7 := by decide
     rw [hsmall] at h
     omega
-  apply seedSet_card_of_torus hp hq_gt
+  apply seedSet_card_of_torus hq_gt
   rw [show r - 2 + 2 = r by omega, succ_mersenne]
   exact ⟨2 ^ (p - r), by rw [← pow_add]; congr 1; omega⟩
 
@@ -337,7 +337,7 @@ theorem degree_lower_of_full_fibre {K : Type*} [Field K]
 
 /-- Division-free single-input polynomial conversion optimality.
 The theorem itself has no assumed root count or circuit complexity premise. -/
-theorem MONSTER_THEOREM {p r : ℕ} (hp : (mersenne p).Prime)
+theorem MONSTER_THEOREM {p r : ℕ} [Fact (mersenne p).Prime]
     (h3 : 3 ≤ p) (hr : 2 ≤ r) (hrp : r ≤ p)
     (F : (ZMod (mersenne p))[X]) (hF : 0 < F.natDegree)
     (hmap : ∀ x : ZMod (mersenne p), traceIter x (p - 2) = 0 →
@@ -345,7 +345,7 @@ theorem MONSTER_THEOREM {p r : ℕ} (hp : (mersenne p).Prime)
     2 ^ (p - r) ≤ F.natDegree := by
   have h := degree_lower_of_full_fibre (K := ZMod (mersenne p))
     (k := p - 2) (n := r - 2) (by omega)
-    (mersenne_seedSet_card hp h3 (by omega : 2 ≤ p) le_rfl) F hF hmap
+    (mersenne_seedSet_card h3 (by omega : 2 ≤ p) le_rfl) F hF hmap
   rwa [show p - 2 - (r - 2) = p - r by omega] at h
 
 /-- The nonconstant iterate attains the exact minimum degree. -/
@@ -430,18 +430,18 @@ theorem iterate_polynomial {K : Type*} [Field K] (k : ℕ) :
 
 end Circuit
 
-theorem MONSTER_THEOREM_CIRCUIT {p r : ℕ} (hp : (mersenne p).Prime)
+theorem MONSTER_THEOREM_CIRCUIT {p r : ℕ} [Fact (mersenne p).Prime]
     (h3 : 3 ≤ p) (hr : 2 ≤ r) (hrp : r ≤ p)
     (c : Circuit (ZMod (mersenne p))) (hF : 0 < c.polynomial.natDegree)
     (hmap : ∀ x : ZMod (mersenne p), traceIter x (p - 2) = 0 →
       traceIter (c.polynomial.eval x) (r - 2) = 0) :
     p - r ≤ c.mulDepth := by
-  have h := (MONSTER_THEOREM hp h3 hr hrp c.polynomial hF hmap).trans c.degree_le
+  have h := (MONSTER_THEOREM h3 hr hrp c.polynomial hF hmap).trans c.degree_le
   by_contra! hlt
   exact (not_le_of_gt (Nat.pow_lt_pow_right (by decide : 1 < 2) hlt)) h
 
 /-- Sharpness and lower bound in one statement, in multiplication depth. -/
-theorem MONSTER_THEOREM_SHARP {p r : ℕ} (hp : (mersenne p).Prime)
+theorem MONSTER_THEOREM_SHARP {p r : ℕ} [Fact (mersenne p).Prime]
     (h3 : 3 ≤ p) (hr : 2 ≤ r) (hrp : r ≤ p) :
     (∀ c : Circuit (ZMod (mersenne p)), 0 < c.polynomial.natDegree →
       (∀ x : ZMod (mersenne p), traceIter x (p - 2) = 0 →
@@ -451,7 +451,7 @@ theorem MONSTER_THEOREM_SHARP {p r : ℕ} (hp : (mersenne p).Prime)
       c.mulDepth = p - r ∧ 0 < c.polynomial.natDegree ∧
       ∀ x : ZMod (mersenne p), traceIter x (p - 2) = 0 →
         traceIter (c.polynomial.eval x) (r - 2) = 0) := by
-  refine ⟨fun c hF hmap => MONSTER_THEOREM_CIRCUIT hp h3 hr hrp c hF hmap, ?_⟩
+  refine ⟨fun c hF hmap => MONSTER_THEOREM_CIRCUIT h3 hr hrp c hF hmap, ?_⟩
   refine ⟨Circuit.iterate (p - r), Circuit.iterate_depth _, ?_, ?_⟩
   · rw [Circuit.iterate_polynomial, degree_seedPolynomial]
     positivity
