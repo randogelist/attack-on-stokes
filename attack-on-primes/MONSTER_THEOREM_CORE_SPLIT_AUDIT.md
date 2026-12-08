@@ -1,56 +1,38 @@
-# MONSTER_THEOREM — isolated public-root audit
+# MONSTER_THEOREM — three-stage isolated public-root audit
 
 Branch: `main`  
 Target: `A-Tier`  
 Declaration: `MonsterTheorem.MONSTER_THEOREM`  
-Exact source candidate: `ff8d259fe8b2bda1b374879cb27bf81635b975bb`  
-Worker request: `monster-theorem-core-root-ff8d259f-e01-r1`  
-Classification: `STATIC_CORE_SPLIT_AUDIT_NOT_NATIVE_VERIFICATION`
+Exact source candidate: `6627cd641822ba907e3d966da47003647f5da17d`  
+Assigned worker: `leaner-e-01`  
+Classification: `STATIC_THREE_STAGE_SPLIT_AUDIT_NOT_NATIVE_VERIFICATION`
 
 ## 1. Purpose
 
-The public polynomial lower bound previously shared one source module with its
-later expression-circuit and sharpness consequences.  The source has been split
-without changing the public declaration or proof statement.
-
-The exact theorem core is now:
+The public polynomial lower bound is now separated into three source stages
+without changing any public declaration name or theorem statement:
 
 ```text
-attack-on-primes/MonsterTheorem/Core.lean
-module = MonsterTheorem.Core
+MonsterTheorem.Core.Algebra
+  -> MonsterTheorem.Core.Torus
+      -> MonsterTheorem.Core
+          -> MonsterTheorem.PublicRootWorkCheck
 ```
 
-The supplementary consequence layer remains:
+This split localizes the highest-risk finite-field construction. The final
+public-root target no longer shares a source file with trace-algebra proofs,
+torus cardinality proofs, expression circuits, straight-line programs,
+optimality wrappers, aggregate A-Tier packages, or the separate
+`FactorExtrema.Monster` theorem.
+
+## 2. Algebra stage
 
 ```text
-attack-on-primes/MonsterTheorem.lean
-module = MonsterTheorem
+attack-on-primes/MonsterTheorem/Core/Algebra.lean
+module = MonsterTheorem.Core.Algebra
 ```
 
-`MonsterTheorem` imports `MonsterTheorem.Core`, so all existing downstream
-imports continue to expose the same declarations.
-
-## 2. Public theorem dependency surface
-
-The minimal public-root target now has the exact project chain:
-
-```text
-MonsterTheorem.PublicRootWorkCheck
-  -> MonsterTheorem.Core
-      -> pinned NativeMathlib433 imports
-```
-
-It no longer elaborates these project layers:
-
-```text
-MonsterTheorem expression-circuit consequences
-MonsterTheoremOptimality
-MonsterTheoremStraightLine
-MonsterTheoremATierRoot
-FactorExtrema.Monster
-```
-
-The theorem-bearing core contains:
+It contains:
 
 ```text
 traceIter
@@ -64,18 +46,80 @@ mem_seedSet
 card_successful_inputs_le
 seedSet_card_upper
 traceIter_pair
+```
+
+Its diagnostic target is:
+
+```text
++MonsterTheorem.Core.AlgebraWorkCheck:leanArts
+```
+
+The work-check forces arbitrary uses of the degree, seed-cardinality-upper-bound,
+and reciprocal-pair statements and requests declaration and transitive axiom
+readouts for the complete public algebra surface.
+
+## 3. Torus stage
+
+```text
+attack-on-primes/MonsterTheorem/Core/Torus.lean
+module = MonsterTheorem.Core.Torus
+```
+
+It imports only the algebra stage and contains the private reciprocal-pair zero
+lemma, private quadratic trace-fibre lemma, private prime-field descent lemma,
+and the public exact cardinality theorems:
+
+```text
 seedSet_card_of_torus
 mersenne_seedSet_card
+```
+
+Its diagnostic target is:
+
+```text
++MonsterTheorem.Core.TorusWorkCheck:leanArts
+```
+
+This stage isolates the algebraic-closure root construction, primitive-order
+argument, Frobenius swap, prime-field descent, injective trace family, and
+Mersenne specialization.
+
+## 4. Final degree stage
+
+```text
+attack-on-primes/MonsterTheorem/Core.lean
+module = MonsterTheorem.Core
+```
+
+It imports the torus stage and contains only:
+
+```text
 degree_lower_of_full_fibre
 MONSTER_THEOREM
 ```
 
-The private reciprocal-pair and prime-field descent lemmas remain in the same
-module as the theorem that consumes them.
+The decisive target remains:
 
-## 3. Declaration preservation
+```text
++MonsterTheorem.PublicRootWorkCheck:leanArts
+```
 
-The namespace and public declaration are unchanged:
+The minimal work-check imports `MonsterTheorem.Core` directly, forces one
+arbitrary application of the exact theorem, and emits only:
+
+```lean
+#check @MonsterTheorem.MONSTER_THEOREM
+#print axioms MonsterTheorem.MONSTER_THEOREM
+```
+
+A successful algebra or torus diagnostic cannot replace a successful exact
+public-root request. Conversely, an exact public-root pass already elaborates
+both imported stages, so the diagnostic requests are not additional promotion
+prerequisites.
+
+## 5. Declaration preservation
+
+The public declaration remains:
 
 ```lean
 MonsterTheorem.MONSTER_THEOREM
@@ -89,74 +133,92 @@ MonsterTheorem.MONSTER_THEOREM
     2 ^ (p - r) ≤ F.natDegree
 ```
 
-Its proof still uses only:
+The split adds no hypothesis, research gate, selected seed, free assembly map,
+root-count axiom, circuit-complexity axiom, target-equivalent premise, or
+project axiom.
+
+`attack-on-primes/MonsterTheorem.lean` still imports `MonsterTheorem.Core` and
+provides the later circuit and sharpness consequences under their original
+names. Existing downstream imports therefore retain the same public API.
+
+## 6. Lake target admissibility
+
+All new modules are submodules of the already registered `MonsterTheorem`
+Lean library. Under the pinned Lake module model, no additional `lean_lib`
+registration is required.
+
+The exact module targets are:
 
 ```text
-mersenne_seedSet_card
-degree_lower_of_full_fibre
-natural-number arithmetic discharged by omega
-```
-
-The source split adds no theorem hypothesis, research gate, selected seed,
-free assembly map, target-equivalent premise, or project axiom.
-
-## 4. Lake target
-
-Both `MonsterTheorem.Core` and `MonsterTheorem.PublicRootWorkCheck` are
-submodules of the already registered `MonsterTheorem` library. No `lakefile`
-change or additional library registration is required.
-
-The preferred target remains:
-
-```text
++MonsterTheorem.Core.AlgebraWorkCheck:leanArts
++MonsterTheorem.Core.TorusWorkCheck:leanArts
 +MonsterTheorem.PublicRootWorkCheck:leanArts
 ```
 
-Its work-check imports `MonsterTheorem.Core` directly and emits only:
+## 7. Exact source identities
 
-```lean
-#check @MonsterTheorem.MONSTER_THEOREM
-#print axioms MonsterTheorem.MONSTER_THEOREM
-```
-
-## 5. Exact source identities
-
-At the submitted revision:
+At source revision `6627cd641822ba907e3d966da47003647f5da17d`:
 
 ```text
-attack-on-primes/MonsterTheorem/Core.lean
-  blob 116da59b602fbf220aea613bcdc3db4747ea1942
+MonsterTheorem/Core/Algebra.lean
+  blob 65b101b075e21e39def46a322ef122610cbc39dc
 
-attack-on-primes/MonsterTheorem.lean
-  blob 0eb4a4d5ca63ed444d8bef225dcbb9919ef3b2a0
+MonsterTheorem/Core/Torus.lean
+  blob 5bb4862ec3d52e7ee9c7a46d5e5f58a70165edfb
 
-attack-on-primes/MonsterTheorem/PublicRootWorkCheck.lean
+MonsterTheorem/Core.lean
+  blob 342c507304e74f322aa96368d28310cc0a9c6f6d
+
+MonsterTheorem/Core/AlgebraWorkCheck.lean
+  blob 298d907dd830c1c867cfcf275a148a8bbe9ba10b
+
+MonsterTheorem/Core/TorusWorkCheck.lean
+  blob 3373b4664c8abbae4c7406251a2128949a3bdbec
+
+MonsterTheorem/PublicRootWorkCheck.lean
   blob 475634702bd8729d7c8429c4914fd44d84792f2d
 ```
 
-The blob identifiers are GitHub readback metadata, not a separately performed
-hash operation.
+These are GitHub readback metadata, not separately computed hashes.
 
-## 6. Worker-1 binding
-
-```text
-repository = randogelist/attack-on-stokes
-commit     = ff8d259fe8b2bda1b374879cb27bf81635b975bb
-package    = attack-on-primes
-target     = +MonsterTheorem.PublicRootWorkCheck:leanArts
-worker     = leaner-e-01
-request    = monster-theorem-core-root-ff8d259f-e01-r1
-```
-
-Scheduler publication:
+## 8. Exact Worker-1 bindings
 
 ```text
-52e10f994f5372d280f42e20ef1103642b88e961
+algebra request = monster-theorem-algebra-6627cd64-e01-r1
+algebra target  = +MonsterTheorem.Core.AlgebraWorkCheck:leanArts
+
+torus request   = monster-theorem-torus-6627cd64-e01-r1
+torus target    = +MonsterTheorem.Core.TorusWorkCheck:leanArts
+
+root request    = monster-theorem-root-6627cd64-e01-r1
+root target     = +MonsterTheorem.PublicRootWorkCheck:leanArts
+
+source          = 6627cd641822ba907e3d966da47003647f5da17d
+package         = attack-on-primes
+worker          = leaner-e-01
+scheduler head  = acf7a0c54b01d991ae8219460eaa736ff795e099
 ```
 
-## 7. Evidence boundary
+All three immutable five-field bindings were read back after publication.
 
-This audit is static source inspection. It does not establish:
+## 9. Native evidence reader
+
+The one-shot local reader is:
+
+```text
+randogelist/test
+monster-evidence/ReadMonsterTheoremThreeStageNative.ps1
+revision 20599acec660ad00e80e2adc301af4eeeff8128f
+```
+
+It evaluates all three exact bindings but treats only the public-root result as
+decisive. It executes no Lean or Lake command, performs no GitHub/CI status
+polling, and starts or restarts no work.
+
+## 10. Evidence boundary
+
+This audit establishes static source separation, declaration preservation,
+target admissibility, and exact request publication only. It does not establish:
 
 ```text
 scheduler pickup
