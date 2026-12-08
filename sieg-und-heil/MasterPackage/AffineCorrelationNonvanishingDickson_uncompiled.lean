@@ -50,8 +50,6 @@ theorem POSITIVE_UPPER_MASS_TO_COFINAL_PATTERN
     (2 * affinePrimePatternMass S 1 R / δ)
   obtain ⟨X, hXN, hXpos, hWeighted⟩ :=
     hMass (max (max N (R + 1)) (M + 1))
-  have hBase : max (max N (R + 1)) (M + 1) ≤
-      max (max N (R + 1)) (M + 1) := le_rfl
   have hNbase : N ≤ max (max N (R + 1)) (M + 1) :=
     le_trans (le_max_left N (R + 1)) (le_max_left _ _)
   have hMbase : M + 1 ≤ max (max N (R + 1)) (M + 1) :=
