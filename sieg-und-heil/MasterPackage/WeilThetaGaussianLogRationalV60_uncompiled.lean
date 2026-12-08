@@ -183,16 +183,20 @@ theorem MOMENT_WEIGHT_RATIONAL_ENCLOSURE
     have htail := logHalfTailRadius_nonneg t ht N
     linarith
   have hupperNonneg := LOG_HALF_UPPER_NONNEG t ht N
+  have hlowNonnegReal : 0≤(logHalfPartial t N:ℝ) := by exact_mod_cast hlowNonneg
+  have hupperNonnegReal : 0≤(logHalfUpper t N:ℝ) := by exact_mod_cast hupperNonneg
+  have hactualNonneg : 0≤Real.log (t:ℝ)/2 :=
+    le_trans hlowNonnegReal hlog.1
   have hfac : 0<(k.factorial:ℝ) := by exact_mod_cast Nat.factorial_pos k
-  have hpowLow := pow_le_pow_left₀ (show 0≤(logHalfPartial t N:ℝ) by exact_mod_cast hlowNonneg) hlog.1 k
-  have hpowHigh := pow_le_pow_left₀ hlog.1 hupperNonneg k
+  have hpowLow := pow_le_pow_left₀ hlowNonnegReal hlog.1 k
+  have hpowHigh := pow_le_pow_left₀ hactualNonneg hlog.2 k
   have hcastLow : ((momentWeightLower t N k:ℚ):ℝ)=
       (logHalfPartial t N:ℝ)^k/(k.factorial:ℝ) := by simp [momentWeightLower]
   have hcastHigh : ((momentWeightUpper t N k:ℚ):ℝ)=
       (logHalfUpper t N:ℝ)^k/(k.factorial:ℝ) := by simp [momentWeightUpper]
   constructor
   · unfold momentWeightLower
-    positivity
+    exact div_nonneg (pow_nonneg hlowNonneg (k)) (by positivity)
   constructor
   · rw [hcastLow]
     exact div_le_div_of_nonneg_right hpowLow hfac.le
