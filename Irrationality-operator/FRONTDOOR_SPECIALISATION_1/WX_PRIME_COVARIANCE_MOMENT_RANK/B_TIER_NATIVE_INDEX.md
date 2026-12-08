@@ -147,7 +147,7 @@ This is not yet a replacement for the frozen WX05 contract: WX06 would need the 
 \text{there is a distinct }d\text{-index late block with independent moment vectors}.
 \]
 
-It uses the native independent-subfamily/basis-extension route and reindexes the resulting basis by Fin d. The module is registered in the opt-in FrontdoorSpecialisation1 Lake library but is not imported into the top-level receiver. It remains explicitly uncompiled; no Lean elaboration or worker result is claimed.
+It uses the native independent-subfamily/basis-extension route, reindexes the resulting basis by Fin d, and proves that independent columns give a nonzero determinant via the native matrix injectivity/determinant equivalence. The module is registered in the opt-in FrontdoorSpecialisation1 Lake library but is not imported into the top-level receiver. It remains explicitly uncompiled; no Lean elaboration or worker result is claimed.
 
 ## 7. First work batch for this folder
 
