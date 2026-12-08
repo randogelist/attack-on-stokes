@@ -1,0 +1,149 @@
+{
+  "schema": "zeta7-native-migration-v1",
+  "package": "selfcontained zeta 7",
+  "roots": [
+    "SelfContainedZeta7",
+    "Zeta7Spine"
+  ],
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "mathlib_pin": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "stages": {
+    "N01": "Finite Int/Rat arithmetic and polynomial denominator clearing",
+    "N02": "Genuine native real completion and embeddings",
+    "N03": "Native log/exp inequalities and tactic replacement",
+    "N04": "Finite affine polynomial matrices and determinants",
+    "N05": "Native Bernoulli and harmonic moments",
+    "N06": "Native zeta-seven series and exact standard identification",
+    "N07": "B11 receiver with unchanged RE boundary"
+  },
+  "import_stages": {
+    "Mathlib.Algebra.GCDMonoid.Finset": [
+      "N01"
+    ],
+    "Mathlib.Algebra.GCDMonoid.Nat": [
+      "N01"
+    ],
+    "Mathlib.Algebra.Polynomial.Div": [
+      "N01",
+      "N04"
+    ],
+    "Mathlib.Algebra.Polynomial.Eval.Coeff": [
+      "N01"
+    ],
+    "Mathlib.Algebra.Polynomial.OfFn": [
+      "N01"
+    ],
+    "Mathlib.Analysis.Complex.ExponentialBounds": [
+      "N02",
+      "N03"
+    ],
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic": [
+      "N02",
+      "N03"
+    ],
+    "Mathlib.Data.Rat.Cast.Order": [
+      "N01",
+      "N02"
+    ],
+    "Mathlib.Data.Rat.Lemmas": [
+      "N01"
+    ],
+    "Mathlib.Data.Real.Basic": [
+      "N02"
+    ],
+    "Mathlib.LinearAlgebra.Matrix.Polynomial": [
+      "N01",
+      "N04"
+    ],
+    "Mathlib.NumberTheory.Bernoulli": [
+      "N01",
+      "N05"
+    ],
+    "Mathlib.NumberTheory.LSeries.RiemannZeta": [
+      "N02",
+      "N06"
+    ],
+    "Mathlib.NumberTheory.Real.Irrational": [
+      "N01",
+      "N02",
+      "N07"
+    ],
+    "Mathlib.RingTheory.Polynomial.ScaleRoots": [
+      "N01"
+    ],
+    "Mathlib.Tactic": [
+      "N03",
+      "N07"
+    ],
+    "Mathlib.Tactic.Linarith": [
+      "N03"
+    ],
+    "Mathlib.Tactic.NormNum": [
+      "N01",
+      "N03"
+    ]
+  },
+  "donors": [
+    {
+      "path": "native-kernel/Zeta7Native/FinitePolynomial_uncompiled.lean",
+      "stages": [
+        "N01"
+      ],
+      "role": "Core Int/Rat list polynomial candidate; scaledEval/Rat correspondence still open.",
+      "status": "CORE_ONLY_IMPORT_CANDIDATE_UNCOMPILED"
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/IntegerForms.lean",
+      "stages": [
+        "N01",
+        "N02",
+        "N07"
+      ],
+      "role": "Positive small integer forms and irrationality receivers; still uses Mathlib real analysis.",
+      "status": "PROJECT_PROOF_DONOR_NOT_CORE_ONLY"
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/IntegerRodrigues.lean",
+      "stages": [
+        "N01",
+        "N04"
+      ],
+      "role": "Integer polynomial, cast and degree proof pattern; still uses Mathlib.",
+      "status": "PROJECT_PROOF_DONOR_NOT_CORE_ONLY"
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/FiniteDenominator.lean",
+      "stages": [
+        "N01"
+      ],
+      "role": "Finite LCM and positivity; Finset implementation remains.",
+      "status": "PROJECT_PROOF_DONOR_NOT_CORE_ONLY"
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/NativeLCMArithmetic.lean",
+      "stages": [
+        "N01",
+        "N03"
+      ],
+      "role": "Denominator power budget adapter; external analytic/tactic imports remain.",
+      "status": "PROJECT_PROOF_DONOR_NOT_CORE_ONLY"
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/ExplicitEnvelope.lean",
+      "stages": [
+        "N02",
+        "N03"
+      ],
+      "role": "Log/exp threshold proof pattern; not a native real implementation.",
+      "status": "PROJECT_PROOF_DONOR_NOT_CORE_ONLY"
+    },
+    {
+      "path": "attack-on-zeta/OddZetaConditional/Zeta3Native/NativeReceiver.lean",
+      "stages": [
+        "N07"
+      ],
+      "role": "Cofinal integer-form receiver; requires a new exact adapter for zeta-seven polynomial lattice.",
+      "status": "PROJECT_PROOF_DONOR_NOT_CORE_ONLY"
+    }
+  ]
+}

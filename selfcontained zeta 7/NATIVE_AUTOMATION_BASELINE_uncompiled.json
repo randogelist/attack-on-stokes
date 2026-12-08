@@ -1,0 +1,157 @@
+{
+  "schema": "zeta7-native-initial-inventory-v1",
+  "classification": "STATIC_CONNECTOR_HEADER_INSPECTION_UNCOMPILED",
+  "source_commit": "0c3c81ff8309847a8141b86be0a7abd1358ebb12",
+  "roots": [
+    "SelfContainedZeta7",
+    "Zeta7Spine"
+  ],
+  "project_modules": 16,
+  "spine_modules": 13,
+  "mathlib_names": 18,
+  "mathlib_sites": 25,
+  "module_imports": {
+    "SelfContainedZeta7": [
+      "SelfContainedZeta7.StrongConditionalClosure"
+    ],
+    "SelfContainedZeta7.StrongConditionalClosure": [
+      "Zeta7Spine.RecoveryClosureBridge"
+    ],
+    "Zeta7Spine": [
+      "Zeta7Spine.RecoveryClosureBridge"
+    ],
+    "Zeta7Spine.AffineMomentDeterminant": [
+      "Mathlib.Algebra.Polynomial.Div",
+      "Mathlib.Data.Real.Basic",
+      "Mathlib.LinearAlgebra.Matrix.Polynomial",
+      "Mathlib.NumberTheory.Bernoulli"
+    ],
+    "Zeta7Spine.CanonicalNormalization": [
+      "Mathlib.Algebra.GCDMonoid.Finset",
+      "Mathlib.Algebra.GCDMonoid.Nat",
+      "Mathlib.Algebra.Polynomial.OfFn",
+      "Mathlib.Algebra.Polynomial.Eval.Coeff",
+      "Mathlib.Data.Rat.Lemmas",
+      "Mathlib.Data.Rat.Cast.Order",
+      "Mathlib.Data.Real.Basic",
+      "Mathlib.Tactic"
+    ],
+    "Zeta7Spine.CofinalLogMargin": [
+      "Zeta7Spine.FactorBudget"
+    ],
+    "Zeta7Spine.FactorBudget": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Tactic.Linarith"
+    ],
+    "Zeta7Spine.NormalizedCofinalBridge": [
+      "Zeta7Spine.CanonicalNormalization",
+      "Zeta7Spine.AffineMomentDeterminant",
+      "Zeta7Spine.ZetaSevenBridge"
+    ],
+    "Zeta7Spine.PolynomialBridge": [
+      "Zeta7Spine.PolynomialLattice",
+      "Zeta7Spine.QuadraticDecay"
+    ],
+    "Zeta7Spine.PolynomialLattice": [
+      "Mathlib.RingTheory.Polynomial.ScaleRoots",
+      "Mathlib.NumberTheory.Real.Irrational",
+      "Mathlib.Tactic"
+    ],
+    "Zeta7Spine.QuadraticDecay": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Tactic"
+    ],
+    "Zeta7Spine.RecoveryClosureBridge": [
+      "Zeta7Spine.CofinalLogMargin",
+      "Zeta7Spine.RecoveryRateBudget",
+      "Zeta7Spine.PolynomialBridge",
+      "Zeta7Spine.NormalizedCofinalBridge"
+    ],
+    "Zeta7Spine.RecoveryRateBudget": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum"
+    ],
+    "Zeta7Spine.SquareBudget": [
+      "Mathlib.Analysis.Complex.ExponentialBounds",
+      "Mathlib.Tactic"
+    ],
+    "Zeta7Spine.SquareBudgetBridge": [
+      "Zeta7Spine.FactorBudget",
+      "Zeta7Spine.SquareBudget"
+    ],
+    "Zeta7Spine.ZetaSevenBridge": [
+      "Zeta7Spine.PolynomialBridge",
+      "Zeta7Spine.SquareBudgetBridge",
+      "Mathlib.NumberTheory.LSeries.RiemannZeta"
+    ]
+  },
+  "external_callers": {
+    "Mathlib.Algebra.Polynomial.Div": [
+      "Zeta7Spine.AffineMomentDeterminant"
+    ],
+    "Mathlib.Data.Real.Basic": [
+      "Zeta7Spine.AffineMomentDeterminant",
+      "Zeta7Spine.CanonicalNormalization"
+    ],
+    "Mathlib.LinearAlgebra.Matrix.Polynomial": [
+      "Zeta7Spine.AffineMomentDeterminant"
+    ],
+    "Mathlib.NumberTheory.Bernoulli": [
+      "Zeta7Spine.AffineMomentDeterminant"
+    ],
+    "Mathlib.Algebra.GCDMonoid.Finset": [
+      "Zeta7Spine.CanonicalNormalization"
+    ],
+    "Mathlib.Algebra.GCDMonoid.Nat": [
+      "Zeta7Spine.CanonicalNormalization"
+    ],
+    "Mathlib.Algebra.Polynomial.OfFn": [
+      "Zeta7Spine.CanonicalNormalization"
+    ],
+    "Mathlib.Algebra.Polynomial.Eval.Coeff": [
+      "Zeta7Spine.CanonicalNormalization"
+    ],
+    "Mathlib.Data.Rat.Lemmas": [
+      "Zeta7Spine.CanonicalNormalization"
+    ],
+    "Mathlib.Data.Rat.Cast.Order": [
+      "Zeta7Spine.CanonicalNormalization"
+    ],
+    "Mathlib.Tactic": [
+      "Zeta7Spine.CanonicalNormalization",
+      "Zeta7Spine.PolynomialLattice",
+      "Zeta7Spine.QuadraticDecay",
+      "Zeta7Spine.SquareBudget"
+    ],
+    "Mathlib.Analysis.SpecialFunctions.Log.Basic": [
+      "Zeta7Spine.FactorBudget",
+      "Zeta7Spine.QuadraticDecay",
+      "Zeta7Spine.RecoveryRateBudget"
+    ],
+    "Mathlib.Tactic.Linarith": [
+      "Zeta7Spine.FactorBudget",
+      "Zeta7Spine.RecoveryRateBudget"
+    ],
+    "Mathlib.RingTheory.Polynomial.ScaleRoots": [
+      "Zeta7Spine.PolynomialLattice"
+    ],
+    "Mathlib.NumberTheory.Real.Irrational": [
+      "Zeta7Spine.PolynomialLattice"
+    ],
+    "Mathlib.Tactic.NormNum": [
+      "Zeta7Spine.RecoveryRateBudget"
+    ],
+    "Mathlib.Analysis.Complex.ExponentialBounds": [
+      "Zeta7Spine.SquareBudget"
+    ],
+    "Mathlib.NumberTheory.LSeries.RiemannZeta": [
+      "Zeta7Spine.ZetaSevenBridge"
+    ]
+  },
+  "unmapped_imports": [],
+  "notes": [
+    "Header scan only; no new Lean evidence.",
+    "All four RE inputs remain open."
+  ]
+}
