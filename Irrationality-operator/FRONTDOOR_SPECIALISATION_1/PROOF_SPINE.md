@@ -240,7 +240,7 @@ For a finite prime tuple \(p_1,\ldots,p_d\) and a block of distinct digit positi
 \tag{Jacobian}
 \]
 
-This formula is the exact bridge from prime-local moment data to FRONTDOOR digit transversality. A sufficient source-side condition is that, for almost every frozen complement and some point of the selected real block box, the \(d\) centered signed covariance measures
+This formula is the exact bridge from prime-local moment data to FRONTDOOR digit transversality. For each lower cutoff \(n\), fix the block \(J_n\) before sampling the complementary digits. A sufficient source-side condition is that, for almost every assignment of those complementary digits, there is a point of the \(J_n\)-block real box at which the \(d\) centered signed covariance measures
 \[
 d\sigma_{p_i,c,z_0}(t)=
 \frac{1}{C_{p_i,c}}
