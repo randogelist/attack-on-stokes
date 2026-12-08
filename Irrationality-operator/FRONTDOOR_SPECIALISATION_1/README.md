@@ -79,6 +79,26 @@ The exact digit-variation formula, finite-block rational dominance argument, sca
 - WX_OBLIGATIONS.md — explicit open research interfaces, with dependency order.
 - SOURCE_AUDIT.md — source-supported results, new constructions, and evidence boundaries.
 
+## Endpoint subfolders
+
+Each spine endpoint has its own directory, with its precise obligation, prerequisites, downstream dependencies, first proof task, and evidence boundary.
+
+| Endpoint | Directory | Obligation |
+|---|---|---|
+| WX01 | [WX_PADIC_RESIDUE_MAP](WX_PADIC_RESIDUE_MAP/README.md) | p-adic residue map and codimension bound |
+| WX02 | [WX_KREIN_PADIC_INTERSECTION](WX_KREIN_PADIC_INTERSECTION/README.md) | Positive Krein subspace intersected with residue kernel |
+| WX03 | [WX_FIXED_PRIME_SCALING](WX_FIXED_PRIME_SCALING/README.md) | Growing truncations at each fixed prime |
+| WX04 | [WX_PRIME_LOCAL_SPECTRAL_LIMIT](WX_PRIME_LOCAL_SPECTRAL_LIMIT/README.md) | Nondegenerate prime-local spectral limits |
+| WX05 | [WX_PRIME_COVARIANCE_MOMENT_RANK](WX_PRIME_COVARIANCE_MOMENT_RANK/README.md) | Fixed-block covariance-moment rank |
+| WX06 | [WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE](WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE/README.md) | Finite-block algebraic dominance |
+| WX07 | [WX_FUNCTION_SPECIALISATION](WX_FUNCTION_SPECIALISATION/README.md) | Rational specialization of functional relations |
+| WX08 | [WX_FRONTDOOR_HAUSDORFF_TRANSFER](WX_FRONTDOOR_HAUSDORFF_TRANSFER/README.md) | Critical Hausdorff null-set transfer |
+| WX09 | [WX_AX_PRIME_FAMILY_IDENTIFICATION](WX_AX_PRIME_FAMILY_IDENTIFICATION/README.md) | Optional registered AX family identification |
+
+The mandatory spine is WX01–WX08. WX09 is a separate, optional AX identification layer. All nine remain open; the folder organization is not evidence of closure.
+
+**Spectral normalization checkpoint:** the present unscaled relative-pencil normalization has a collapse obstruction documented in [WX04](WX_PRIME_LOCAL_SPECTRAL_LIMIT/README.md). WX05 must be instantiated using a nondegenerate prime-sensitive construction. The original specialization target is unchanged.
+
 ## Arithmetic and spectral source
 
 The starting point is the uploaded paper Zetahyperbolic (3) (1) (1).pdf, especially:
