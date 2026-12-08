@@ -24,18 +24,35 @@ It is the sharp positive-degree polynomial seed-conversion lower bound. Its
 proof proceeds through exact finite-field seed cardinality and a polynomial
 root-count argument.
 
-The preferred minimal native request is:
+The theorem-bearing source is isolated in:
 
 ```text
-request = monster-theorem-public-root-6b0a46ec-e01-r1
-source  = 6b0a46eca1b6f3baf2270be273f8f852c15ffa80
+attack-on-primes/MonsterTheorem/Core.lean
+module = MonsterTheorem.Core
+```
+
+The later expression-circuit and sharpness consequences remain in the separate
+root module `MonsterTheorem`, which imports the core. This split preserves the
+public declaration and its namespace while narrowing the exact certification
+surface.
+
+The preferred native request is:
+
+```text
+request = monster-theorem-core-root-ff8d259f-e01-r1
+source  = ff8d259fe8b2bda1b374879cb27bf81635b975bb
 package = attack-on-primes
 target  = +MonsterTheorem.PublicRootWorkCheck:leanArts
 worker  = leaner-e-01
 ```
 
-The work-check contains one arbitrary application of the exact theorem, one
-`#check`, and one transitive `#print axioms` command.
+The work-check imports `MonsterTheorem.Core` directly and contains one arbitrary
+application of the exact theorem, one `#check`, and one transitive
+`#print axioms` command.
+
+The earlier request
+`monster-theorem-public-root-6b0a46ec-e01-r1` is a historical pre-split
+candidate and is not an additional prerequisite for the isolated root.
 
 ## Distinct factor-extrema theorem
 
@@ -70,8 +87,8 @@ to the exact declaration, source revision, target, worker, and axiom readout.
 The primary theorem is not A-Tier until the exact preferred request has a
 matching native `FINISHED` record with exit code `0`, the declaration and
 transitive axiom readouts are present and accepted, no `sorryAx` or project
-research axiom appears, the passing revision is frozen, and a separate final
-certification record is issued.
+research axiom appears, the isolated dependency audit is accepted, the passing
+revision is frozen, and a separate final-certification record is issued.
 
 Prepared source, request publication, static inspection, or a pass of the
 factor-extrema theorem cannot substitute for that evidence.
