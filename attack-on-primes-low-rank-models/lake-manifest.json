@@ -1,0 +1,18 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AttackOnPrimesRankThreeOrbit",
+      "dir": "../attack-on-primes-rank-three-orbit",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "name": "AttackOnPrimesLowRankModels",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}
