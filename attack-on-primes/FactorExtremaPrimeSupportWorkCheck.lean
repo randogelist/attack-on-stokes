@@ -1,0 +1,26 @@
+import FactorExtremaPrimeSupport
+
+/-! Static audit surface for prime-support endpoint structure. -/
+
+#check FactorExtrema.PrimeSupport.supportMin_union
+#check FactorExtrema.PrimeSupport.supportMax_union
+#check FactorExtrema.PrimeSupport.supportMin_primeFactors_eq_minFac
+#check FactorExtrema.PrimeSupport.supportMax_primeFactors_eq_maxPrimeFactor
+#check FactorExtrema.PrimeSupport.MINFAC_MUL_EQ_MIN
+#check FactorExtrema.PrimeSupport.MAX_PRIME_FACTOR_MUL_EQ_MAX
+#check FactorExtrema.PrimeSupport.endpoints_pow
+#check FactorExtrema.PrimeSupport.minFac_eq_maxPrimeFactor_iff_single_support
+#check FactorExtrema.PrimeSupport.single_support_iff_isPrimePow
+#check FactorExtrema.PrimeSupport.MINFAC_EQ_MAX_PRIME_FACTOR_IFF_PRIME_POWER
+#check FactorExtrema.PrimeSupport.primeSupportWidth_nonneg
+#check FactorExtrema.PrimeSupport.primeSupportWidth_eq_zero_iff_primePower
+#check FactorExtrema.PrimeSupport.TROPICAL_PRIME_SUPPORT_LAWS
+
+#print axioms FactorExtrema.PrimeSupport.supportMin_union
+#print axioms FactorExtrema.PrimeSupport.supportMax_union
+#print axioms FactorExtrema.PrimeSupport.MINFAC_MUL_EQ_MIN
+#print axioms FactorExtrema.PrimeSupport.MAX_PRIME_FACTOR_MUL_EQ_MAX
+#print axioms FactorExtrema.PrimeSupport.endpoints_pow
+#print axioms FactorExtrema.PrimeSupport.MINFAC_EQ_MAX_PRIME_FACTOR_IFF_PRIME_POWER
+#print axioms FactorExtrema.PrimeSupport.primeSupportWidth_eq_zero_iff_primePower
+#print axioms FactorExtrema.PrimeSupport.TROPICAL_PRIME_SUPPORT_LAWS
