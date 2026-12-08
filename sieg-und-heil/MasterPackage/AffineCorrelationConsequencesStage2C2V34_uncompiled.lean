@@ -6,6 +6,8 @@ noncomputable section
 namespace MasterPackage.AffineNativeStrippingStage2CV34
 
 open ChallengerDefinitions
+open ArithmeticSpecialisations
+open AffineCorrelationSectorGPRib
 open AffineTailTwinReductionV30
 
 /-!
