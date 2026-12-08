@@ -1,5 +1,9 @@
-AX04.supplication_02: Public interface
-Status: B_TIER_DERIVATION_PLAN
-Quantify over q prime and all F with imageCard>=2. AX02/03 are proved suppliers, not extra assumptions; use Nat inequalities, logs only as corollaries.
-References: C04
-Open: exact Lean signatures, proof implementation and authorized native verification.
+AX04.supplication_02: Native public interface
+Status: SOURCE_PREPARED_UNVERIFIED
+NativeProof.lean supplies PolynomialBound q from the existing AX01 and
+AX03 native providers and the existing AX02 cancellation/AX04 contradiction.
+Only Fact q.Prime remains. The nonconstant-image premise is part of
+PolynomialBound, not an external research assumption.
+References: C04; existing conditional Proof.lean; upstream providers at
+the historical successful root revision 2a216a7d3421774919e03413363a73861efc2610.
+No exact standalone native work pass is claimed.
