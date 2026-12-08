@@ -38,7 +38,11 @@ theorem split_nonnegative (q : ℕ) (α β : ℕ → ℝ)
     (hα : ∀ r, 0 ≤ α r) (hβ : ∀ r, 0 ≤ β r) (m : ℕ) :
     0 ≤ splitLeft q α m ∧ 0 ≤ splitRight q β m := by
   unfold splitLeft splitRight
-  split_ifs <;> constructor <;> positivity
+  by_cases h : (m/q)%2=0
+  · rw [if_pos h,if_pos h]
+    exact ⟨mul_nonneg (by norm_num) (hα _),le_rfl⟩
+  · rw [if_neg h,if_neg h]
+    exact ⟨le_rfl,mul_nonneg (by norm_num) (hβ _)⟩
 
 theorem split_pointwise_disjoint (q : ℕ) (α β : ℕ → ℝ) (m : ℕ) :
     splitLeft q α m*splitRight q β m = 0 := by
@@ -92,7 +96,7 @@ theorem paired_cellMean_tendsto (f : ℕ → ℝ) (c : ℝ)
         push_cast
         have hne : (k : ℝ) ≠ 0 := by
           exact_mod_cast (show k ≠ 0 by omega)
-        field_simp [hne]
+        field_simp [hne] <;> ring
       rw [heq,sub_self,abs_zero]
       positivity
     · have hsize : N+1 = 2*k+1 := by dsimp [k]; omega
