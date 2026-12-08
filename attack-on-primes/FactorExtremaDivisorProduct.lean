@@ -1,5 +1,6 @@
 import FactorExtremaExponentBox
 import Mathlib.Algebra.BigOperators.Group.Finset.Lemmas
+import Mathlib.Algebra.Group.Nat.Even
 import Mathlib.Algebra.Ring.Parity
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 import Mathlib.Tactic
@@ -24,6 +25,7 @@ final certification claim.
 set_option autoImplicit false
 noncomputable section
 
+open Nat Finset List Finsupp
 open scoped BigOperators
 
 namespace FactorExtrema
@@ -71,6 +73,24 @@ theorem all_prime_factorizations_even_iff_support {n : ℕ} :
         Finsupp.notMem_support_iff.mp hnot
       simp [hz]
 
+/-- Square criterion reconstructed inside the pinned 4.33 foundation. -/
+private theorem isSquare_iff_even_factorization_local {n : ℕ} :
+    IsSquare n ↔ ∀ (p : ℕ), p.Prime → Even (n.factorization p) := by
+  by_cases h0 : n = 0
+  · simp [h0]
+  constructor
+  · intro ⟨m, hmn⟩ p hp
+    have hm : m ≠ 0 := mul_self_ne_zero.mp (hmn ▸ h0)
+    simp [hmn, Nat.factorization_mul hm hm]
+  · refine fun h =>
+      ⟨n.factorization.prod (fun a b => a ^ (b / 2)), ?_⟩
+    rw [← pow_two, ← powMonoidHom_apply, map_finsuppProd]
+    nth_rw 1 [← Nat.prod_factorization_pow_eq_self h0]
+    refine Finsupp.prod_congr fun p hp => ?_
+    rw [powMonoidHom_apply, ← pow_mul,
+      Nat.div_two_mul_two_of_even
+        (h p (Nat.prime_of_mem_primeFactors hp))]
+
 /-- The classical parity criterion: the divisor count is odd exactly for a
 square. -/
 theorem ODD_CARD_DIVISORS_IFF_SQUARE {n : ℕ} (hn : n ≠ 0) :
@@ -81,7 +101,7 @@ theorem ODD_CARD_DIVISORS_IFF_SQUARE {n : ℕ} (hn : n ≠ 0) :
       odd_card_divisors_iff_support_even hn
     _ ↔ ∀ p : ℕ, p.Prime → Even (n.factorization p) :=
       all_prime_factorizations_even_iff_support.symm
-    _ ↔ IsSquare n := Nat.isSquare_iff_even_factorization.symm
+    _ ↔ IsSquare n := isSquare_iff_even_factorization_local.symm
 
 /-- Pairing every divisor with its complement gives the universal square
 identity for the divisor product. -/
