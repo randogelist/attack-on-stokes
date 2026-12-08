@@ -7,8 +7,8 @@ This delta supersedes stale Monster-specific entries in
 
 ```text
 [AN-MONSTER-001] MonsterTheorem.MONSTER_THEOREM
-  Evidence: ORIGINAL_MONSTER_THEOREM_MINIMAL_ROOT_SUBMITTED_UNVERIFIED
-  Source: 6b0a46eca1b6f3baf2270be273f8f852c15ffa80
+  Evidence: ISOLATED_PUBLIC_ROOT_SUBMITTED_UNVERIFIED
+  Source: ff8d259fe8b2bda1b374879cb27bf81635b975bb
   Classification: A-TIER - NOT SURE IF
 ```
 
@@ -27,11 +27,21 @@ MonsterTheorem.MONSTER_THEOREM
     2 ^ (p - r) ≤ F.natDegree
 ```
 
+The exact theorem and its finite-field proof now live in:
+
+```text
+attack-on-primes/MonsterTheorem/Core.lean
+module = MonsterTheorem.Core
+```
+
+The public work-check imports that core directly, excluding the later circuit,
+optimality, straight-line, and aggregate A-Tier layers.
+
 Preferred Worker-1 request:
 
 ```text
-request = monster-theorem-public-root-6b0a46ec-e01-r1
-source  = 6b0a46eca1b6f3baf2270be273f8f852c15ffa80
+request = monster-theorem-core-root-ff8d259f-e01-r1
+source  = ff8d259fe8b2bda1b374879cb27bf81635b975bb
 package = attack-on-primes
 target  = +MonsterTheorem.PublicRootWorkCheck:leanArts
 worker  = leaner-e-01
@@ -44,10 +54,15 @@ Supporting records:
 
 ```text
 MONSTER_THEOREM_IDENTITY_BOUNDARY.md
+MONSTER_THEOREM_CORE_SPLIT_AUDIT.md
 MONSTER_THEOREM_ORIGINAL_MINIMAL_AUDIT.md
-MONSTER_THEOREM_ORIGINAL_PUBLIC_ROOT_EVIDENCE.json
-MONSTER_THEOREM_ORIGINAL_FINAL_CERTIFICATION_CANDIDATE.json
+MONSTER_THEOREM_A_TIER_EVIDENCE.json
+MONSTER_THEOREM_FINAL_CERTIFICATION_CANDIDATE.json
 ```
+
+The pre-split request
+`monster-theorem-public-root-6b0a46ec-e01-r1` remains historical and is not an
+additional prerequisite for the isolated candidate.
 
 ## Separate factor-extrema theorem
 
@@ -120,6 +135,7 @@ exact public declaration readout
 complete reviewed transitive axiom readout
 no sorryAx
 no project research axiom
+isolated dependency audit accepted
 exact passing-revision freeze
 separate final-certification authority
 ```
