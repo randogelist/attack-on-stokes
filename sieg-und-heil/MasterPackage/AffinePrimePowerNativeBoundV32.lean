@@ -469,6 +469,7 @@ open GPTraceMomentRib
 open CanonicalGPHVRRib
 open MomentBKQRRib
 open AHVRCanonicalGPBridgeV26
+open GPMasterInputV27
 open CanonicalAllSectorGPMasterV28
 open MasterObligationsV5
 open ReducedCanonicalGPMasterV31
