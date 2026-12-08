@@ -287,7 +287,7 @@ undeformed L-values.
 | AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE | Parent weight clipping + tail | Paper derivation |
 | AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS | Quantitative first-digit domination | Paper derivation |
 | AX_COUNTABLE_RELATION_EXCLUSION | Countable union of finite fibers | Generic proved bridge in prepared Lean source; not an AX input |
-| Root | Assemble AX01–AX06 and the countability bridge | Pending native verification |
+| Root | Assemble AX02–AX06, proved AX01, and the countability bridge | Pending native verification |
 
 Three work blocks: M1 concrete coefficient separation and leading coefficient;
 M2 summability and digit domination; M3 exact finite relation fibers and
