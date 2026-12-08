@@ -53,7 +53,7 @@ tail through the eligible system `n, n + 2`.
 
 ---
 
-## V33 arithmetic audit
+## Active V33 arithmetic audit
 
 ### r2 terminal diagnostic
 
@@ -83,8 +83,6 @@ Finset.single_le_sum
   (fun K _ => Nat.zero_le (K.slope + K.intercept)) hL
 ```
 
-The r2 generation has an exact terminal release marker with native exit `1`.
-
 ### active r3 request
 
 ```text
@@ -93,43 +91,52 @@ previous:   master-v33-r2
 source:     1f2a857b2f22eb69c66d50575f1ce954d965090b
 request:    sieg-master-v33-1f2a857b-e01-r3
 scheduler:  94b7832bf5a7f8ae634e17aacda91cdd0a1931da
+run:        47976673219
 worker:     leaner-e-01
 target:     +MasterPackage.CurrentTopDownAuditV33:leanArts
 ```
 
-At the single immediate scheduler read, no workflow run was yet visible.
-Therefore request publication is acknowledged, while queue, compiler, terminal,
-and native-work-pass state remain unknown. No pass is inferred.
+At the one request-bound observation, the scheduler run was in progress. No
+second status read was made, so compiler and terminal state remain unknown and
+no native work pass is inferred.
 
 ---
 
-## V34 finite local arithmetic split into micro stages
+## V34 Stage 1 is now genuinely dependency-isolated
 
-The former monolithic Stage 1 is retained, but the next native work sequence is
-now divided into three independent `_uncompiled` ribs.
+The first three `_uncompiled` ribs no longer import V32 or V33. Their future
+native targets will therefore diagnose the finite affine identities directly,
+rather than rebuilding the contamination and singular-product layers first.
 
-### Stage 1A — primitive coefficients and envelopes
+### Stage 1A — primitive coefficients and local envelope
 
 ```lean
 MasterPackage.AffinePrimitiveLocalArithmeticV34_uncompiled
 MasterPackage.CurrentTopDownAuditV34Stage1A_uncompiled
 ```
 
-Source boundaries:
-
 ```text
-module: cafaf88f61843de3196cb7d30efded15a08e2d0e
-audit:  76b3a9799281b5fc13faca18b1681f4a04d7380e
+module: 927f17333a55a4190bca1792bb4bce62795aeeed
+audit:  a8f8325a31a192e257f2ae18d56940750bfa543c
 ```
 
-This stage contains only:
+This stage contains:
 
 ```text
+positive finite-system envelope
 admissibility -> coprime coefficients
 cross-product equality -> equality of positive primitive forms
 coefficient envelope bounds
 large-prime slope and cross-product bounds
 ```
+
+The envelope is now local to the staged proof:
+
+```lean
+AffinePrimitiveLocalArithmeticV34.affineEnvelopeCoefficientV34
+```
+
+so Stage 1A imports only the literal affine definitions.
 
 ### Stage 1B — large-prime roots
 
@@ -138,49 +145,97 @@ MasterPackage.AffineLargePrimeRootArithmeticV34_uncompiled
 MasterPackage.CurrentTopDownAuditV34Stage1B_uncompiled
 ```
 
-Source boundaries:
-
 ```text
-module: 2aafebbbcea3c1e32e3c39fdd56305206791b0a4
-audit:  b940129ec5f1704b24261b9075f12ce0598d7b34
+module: a5b955a56a94e86eb66a62ef1c7376674fc8fada
+audit:  c59017809240ad5213c967a84160744e56495860
 ```
 
-This stage contains only:
+It contains:
 
 ```text
-nonzero affine slope -> a root in ZMod p
+nonzero affine slope -> one root in ZMod p
+one positive slope has at most one standard residue root
 common root at a sufficiently large prime -> equal forms
 ```
 
-### Stage 1C — eventual root count
+The modular cancellation proof explicitly unfolds `AffineForm.eval`, and the
+`ZMod p` construction carries explicit `Fact p.Prime` and `NeZero p` evidence.
+
+### Stage 1C — eventual local root count
 
 ```lean
 MasterPackage.AffineRootCountLocalArithmeticV34_uncompiled
 MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled
 ```
 
-Source boundaries:
-
 ```text
-module: f81b2142f3dcd6fa739c1b7bc83f91227f741363
-audit:  2e450822c459a87ddaab9a0e7ade192c5423b9a6
+module: df772d7be06198fc0c6d8e660ad444543a959960
+audit:  feaf08fd785eee5d784b748b6281d0cfdfc6fc27
 ```
 
-This stage contains the single finite injection proving:
+It proves directly:
 
 ```text
 localRootCount(p) = number of forms
 ```
 
-for every sufficiently large prime.
+for sufficiently large primes. Both cardinal inequalities are internal:
 
-The intended native order after the V33 lane is terminal is:
+```text
+roots -> forms uses root uniqueness
+forms -> roots uses common-root rigidity
+```
+
+No V33 `localRootCount_le_card` theorem is inherited.
+
+### Aggregate Stage 1 facade
+
+```lean
+MasterPackage.AffineSingularSeriesLocalArithmeticV34_uncompiled
+MasterPackage.CurrentTopDownAuditV34Stage1_uncompiled
+```
+
+```text
+module: ab634b7414742f1af1d40e01efbf1e494a82271f
+audit:  3e81767dc66670dac4f3003edca93d8890e3503b
+```
+
+The historical namespace is retained as a thin compatibility facade over
+Stages 1A–1C and no longer imports V32 or V33.
+
+---
+
+## V34 Stage 2 begins only after the isolated root count
+
+```lean
+MasterPackage.AffineSingularSeriesConvergenceStage2V34_uncompiled
+```
+
+Current source boundary:
+
+```text
+a9458dfecf5a0598377ad649b04a80df0249e486
+```
+
+Stage 2 now imports Stage 1C directly. It brings V32/V33 back only for the
+separate contamination and lower-local-factor estimates. Its proposed chain is:
+
+```text
+eventual localRootCount = card
+  -> |singularFactor(p) - 1| <= C_S / p^2
+  -> absolute summability
+  -> genuine Multipliable singular series
+  -> positive singular series
+  -> theoremic affine-series and stripping providers
+```
+
+The intended native order after V33 becomes terminal is:
 
 ```text
 Stage 1A -> Stage 1B -> Stage 1C -> Stage 2 -> Stage 3
 ```
 
-None of these V34 stages has been submitted or work-checked.
+No V34 stage has been submitted or work-checked.
 
 ---
 
@@ -193,7 +248,7 @@ MasterPackage.ProviderFreeSingleHerglotzV40.
   MASTER_AHVR_IFF_PROVIDER_FREE_SINGLE_HERGLOTZ
 ```
 
-The V35–V40 source path proposes, in order:
+The V35–V40 source path proposes:
 
 ```text
 V35  construct a canonical normalized atomic Herglotz carrier
@@ -224,8 +279,11 @@ in the assistant workspace.
 ```text
 V31 native work pass:        ESTABLISHED
 V33 r2:                      FINISHED / build exit 1
-V33 r3:                      SUBMITTED / later state UNKNOWN
+V33 r3:                      SCHEDULER RUN IN PROGRESS AT ONE OBSERVATION
+V33 r3 terminal result:      UNKNOWN
+
 V34 Stage 1A–1C:             PREPARED / _uncompiled
+V34 Stage 2–3:               PREPARED / _uncompiled
 V35–V40:                     PREPARED / _uncompiled
 
 final certification:         NONE
