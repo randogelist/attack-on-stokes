@@ -1,29 +1,27 @@
+import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.supplication_05.SubAxiom_uncompiled
 import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.supplication_02.WeightSeparation_uncompiled
 import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.supplication_04.PrimitiveConductorRecovery_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.«main-endpoints».ConditionalProvider_uncompiled
 
-/-! AX02 initial source construction. Native elaboration pending. -/
+/-! AX02 native sub-axiom discharge candidate. Native elaboration pending. -/
 
 noncomputable section
 
 namespace NumberTheory.FrontdoorSpecialisation2
 
-/-- Recover the full dependent primitive-character and weight index. -/
-theorem ax02_coefficient_injective : Function.Injective dirichletCoefficient := by
-  intro i j h
-  have hw := ax02_weight_eq h
-  have hm := ax02_primitive_modulus_eq h hw
-  have hr : ∀ n : ℕ, 0 < n →
-      i.primitive.character (n : ZMod i.primitive.modulus) =
-      j.primitive.character (n : ZMod j.primitive.modulus) :=
-    fun n hn => ax02_character_readout h hw n hn
+/-- Equal weights, equal primitive moduli, and positive character readout
+identify the original dependent index by character extensionality. -/
+theorem ax02_sub05_native : AX02_SUB05_INDEX_RECOVERY := by
+  intro i j hw hm hr
   rcases i with ⟨⟨m, hmpos, χ, hχ⟩, k, hk⟩
   rcases j with ⟨⟨t, htpos, ψ, hψ⟩, l, hl⟩
   change m = t at hm
   change k = l at hw
   subst t
   subst l
+  change ∀ n : ℕ, 0 < n → χ (n : ZMod m) = ψ (n : ZMod m) at hr
   have hchar : χ = ψ := by
-    letI : NeZero m := ⟨Nat.ne_of_gt hmpos⟩
+    letI : NeZero m := ⟨ne_of_gt hmpos⟩
     apply MulChar.ext'
     intro x
     let n : ℕ := x.val + m
@@ -37,5 +35,11 @@ theorem ax02_coefficient_injective : Function.Injective dirichletCoefficient := 
     simpa only [hx] using he
   subst ψ
   rfl
+
+
+/-- Compatibility theorem; it uses the conditional injectivity subspine. -/
+theorem ax02_coefficient_injective : Function.Injective dirichletCoefficient :=
+  ax02_injective_of_subaxioms ax02_sub02_native ax02_sub03_native
+    ax02_sub04_native ax02_sub05_native
 
 end NumberTheory.FrontdoorSpecialisation2

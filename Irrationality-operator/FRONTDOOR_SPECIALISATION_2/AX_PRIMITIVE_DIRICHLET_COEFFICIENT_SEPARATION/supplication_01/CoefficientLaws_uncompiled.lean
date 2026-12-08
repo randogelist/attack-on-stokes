@@ -1,7 +1,7 @@
-import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.«main-endpoints».Endpoint_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.supplication_01.SubAxiom_uncompiled
 import Mathlib.NumberTheory.DirichletCharacter.Basic
 
-/-! AX02 initial source construction. Native elaboration pending. -/
+/-! AX02 native sub-axiom discharge candidate. Native elaboration pending. -/
 
 noncomputable section
 
@@ -21,6 +21,10 @@ theorem ax02_coefficient_mul (i : DirichletLIndex) (m n : ℕ) :
     dirichletCoefficient i (m * n) =
       dirichletCoefficient i m * dirichletCoefficient i n := by
   simp only [dirichletCoefficient, Nat.cast_mul, map_mul, mul_pow,
-    mul_div_mul_comm]
+    div_eq_mul_inv, mul_inv_rev] <;> ac_rfl
+
+/-- The first frozen local obligation is supplied by the actual coefficient laws. -/
+theorem ax02_sub01_native : AX02_SUB01_COEFFICIENT_LAWS :=
+  ⟨ax02_coefficient_zero, ax02_coefficient_one, ax02_coefficient_mul⟩
 
 end NumberTheory.FrontdoorSpecialisation2

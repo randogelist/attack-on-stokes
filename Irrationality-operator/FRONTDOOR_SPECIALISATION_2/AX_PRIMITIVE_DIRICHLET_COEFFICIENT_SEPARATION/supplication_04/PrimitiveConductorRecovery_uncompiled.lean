@@ -1,21 +1,23 @@
+import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.supplication_04.SubAxiom_uncompiled
 import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.supplication_03.CharacterReadout_uncompiled
 import Mathlib.NumberTheory.DirichletCharacter.Basic
 import Mathlib.Data.ZMod.Basic
 
-/-! AX02 initial source construction. Native elaboration pending. -/
+/-! AX02 native sub-axiom discharge candidate. Native elaboration pending. -/
 
 noncomputable section
 
 namespace NumberTheory.FrontdoorSpecialisation2
 
 /-- Compare common-level lifts on units and recover primitive conductors. -/
-theorem ax02_primitive_modulus_eq {i j : DirichletLIndex}
-    (h : dirichletCoefficient i = dirichletCoefficient j)
-    (hw : i.weight = j.weight) :
-    i.primitive.modulus = j.primitive.modulus := by
+theorem ax02_sub04_native : AX02_SUB04_PRIMITIVE_CONDUCTOR_RECOVERY := by
+  intro i j hr
+  change ∀ n : ℕ, 0 < n →
+    i.primitive.character (n : ZMod i.primitive.modulus) =
+      j.primitive.character (n : ZMod j.primitive.modulus) at hr
   let Q : ℕ := i.primitive.modulus * j.primitive.modulus
   have hQ : 0 < Q := Nat.mul_pos i.primitive.modulus_pos j.primitive.modulus_pos
-  letI : NeZero Q := ⟨Nat.ne_of_gt hQ⟩
+  letI : NeZero Q := ⟨ne_of_gt hQ⟩
   have hmi : i.primitive.modulus ∣ Q := ⟨j.primitive.modulus, rfl⟩
   have hmj : j.primitive.modulus ∣ Q := ⟨i.primitive.modulus, Nat.mul_comm _ _⟩
   have hlift : DirichletCharacter.changeLevel hmi i.primitive.character =
@@ -33,7 +35,7 @@ theorem ax02_primitive_modulus_eq {i j : DirichletLIndex}
       DirichletCharacter.changeLevel_eq_cast_of_dvd _ hmj u, ← hu,
       ZMod.cast_natCast (R := ZMod i.primitive.modulus) hmi n,
       ZMod.cast_natCast (R := ZMod j.primitive.modulus) hmj n]
-    exact ax02_character_readout h hw n hn
+    exact hr n hn
   calc
     i.primitive.modulus = i.primitive.character.conductor :=
       ((DirichletCharacter.isPrimitive_def i.primitive.character).mp
@@ -47,5 +49,12 @@ theorem ax02_primitive_modulus_eq {i j : DirichletLIndex}
     _ = j.primitive.modulus :=
       (DirichletCharacter.isPrimitive_def j.primitive.character).mp
         j.primitive.isPrimitive
+
+/-- Compatibility theorem obtained by composing the two native discharges. -/
+theorem ax02_primitive_modulus_eq {i j : DirichletLIndex}
+    (h : dirichletCoefficient i = dirichletCoefficient j)
+    (hw : i.weight = j.weight) :
+    i.primitive.modulus = j.primitive.modulus :=
+  ax02_sub04_native i j (ax02_sub03_native i j h hw)
 
 end NumberTheory.FrontdoorSpecialisation2

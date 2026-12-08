@@ -1,17 +1,21 @@
+import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.«main-endpoints».ConditionalProvider_uncompiled
 import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.supplication_01.CoefficientLaws_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.supplication_02.WeightSeparation_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.supplication_03.CharacterReadout_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.supplication_04.PrimitiveConductorRecovery_uncompiled
 import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.supplication_05.IndexRecovery_uncompiled
 
-/-! AX02 initial source construction. Native elaboration pending. -/
+/-! Unconditional AX02 root candidate through the frozen conditional subspine.
+Native verification is pending. -/
 
 noncomputable section
 
 namespace NumberTheory.FrontdoorSpecialisation2
 
-/-- The existing AX02 proposition, with all four fields assembled. -/
-theorem ax02_native : AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION where
-  zero := ax02_coefficient_zero
-  one := ax02_coefficient_one
-  mul := ax02_coefficient_mul
-  injective := ax02_coefficient_injective
+/-- The exact frozen AX02 proposition, now assembled through all five native
+sub-axiom discharges. No remaining mathematical input argument. -/
+theorem ax02_native : AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION :=
+  ax02_of_subaxioms ax02_sub01_native ax02_sub02_native ax02_sub03_native
+    ax02_sub04_native ax02_sub05_native
 
 end NumberTheory.FrontdoorSpecialisation2

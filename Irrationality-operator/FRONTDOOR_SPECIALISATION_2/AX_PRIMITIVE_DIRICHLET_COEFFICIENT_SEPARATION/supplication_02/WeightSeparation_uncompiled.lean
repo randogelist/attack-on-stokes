@@ -1,8 +1,8 @@
-import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.«main-endpoints».Endpoint_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.supplication_02.SubAxiom_uncompiled
 import Mathlib.Data.Nat.Basic
 import Mathlib.Data.ZMod.Basic
 
-/-! AX02 initial source construction. Native elaboration pending. -/
+/-! AX02 native sub-axiom discharge candidate. Native elaboration pending. -/
 
 noncomputable section
 
@@ -37,5 +37,10 @@ theorem ax02_weight_eq {i j : DirichletLIndex}
     Nat.cast_inj.mp hcast
   have he := (Nat.pow_right_injective ha) hnat
   omega
+
+/-- Weight separation from one common residue-one evaluation. -/
+theorem ax02_sub02_native : AX02_SUB02_WEIGHT_SEPARATION := by
+  intro i j h
+  exact ax02_weight_eq h
 
 end NumberTheory.FrontdoorSpecialisation2
