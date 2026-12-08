@@ -1,0 +1,35 @@
+import MasterPackage.WeilThetaGaussianCanonicalScalesV63_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# Weil theta V63 isolated audit — UNCOMPILED
+
+This audit starts only after the V61 and V62 layers elaborate.  It forces the
+canonical rational dyadic-scale selector, its domination theorem, the automatic
+all-moment interval table, the coefficient enclosure, and exact-height edge
+transport.
+
+No theorem source is repaired here.  No native work-pass, final certification,
+database admission, binary publication, or A-Tier promotion is claimed.
+-/
+
+#check MasterPackage.WeilThetaGaussianCanonicalScalesV63.nat_le_two_pow
+#check MasterPackage.WeilThetaGaussianCanonicalScalesV63.rationalDyadicScale
+#check MasterPackage.WeilThetaGaussianCanonicalScalesV63.rationalDyadicScale_covers
+#check MasterPackage.WeilThetaGaussianCanonicalScalesV63.gaussianLowerScale_covers
+#check MasterPackage.WeilThetaGaussianCanonicalScalesV63.gaussianUpperScale_covers
+#check MasterPackage.WeilThetaGaussianCanonicalScalesV63.autoGaussianThetaNodeIntervalTables
+#check MasterPackage.WeilThetaGaussianCanonicalScalesV63.autoGaussianThetaMomentTable
+#check MasterPackage.WeilThetaGaussianCanonicalScalesV63.AUTO_GAUSSIAN_MOMENT_COEFFICIENT_ENCLOSURE
+#check MasterPackage.WeilThetaGaussianCanonicalScalesV63.autoGaussianThetaMomentTableOnRegion
+#check MasterPackage.WeilThetaGaussianCanonicalScalesV63.autoGaussianThetaMomentEdgePacket
+
+#print axioms MasterPackage.WeilThetaGaussianCanonicalScalesV63.nat_le_two_pow
+#print axioms MasterPackage.WeilThetaGaussianCanonicalScalesV63.rationalDyadicScale_covers
+#print axioms MasterPackage.WeilThetaGaussianCanonicalScalesV63.gaussianLowerScale_covers
+#print axioms MasterPackage.WeilThetaGaussianCanonicalScalesV63.gaussianUpperScale_covers
+#print axioms MasterPackage.WeilThetaGaussianCanonicalScalesV63.autoGaussianThetaNodeIntervalTables
+#print axioms MasterPackage.WeilThetaGaussianCanonicalScalesV63.AUTO_GAUSSIAN_MOMENT_COEFFICIENT_ENCLOSURE
+#print axioms MasterPackage.WeilThetaGaussianCanonicalScalesV63.autoGaussianThetaMomentTableOnRegion
+#print axioms MasterPackage.WeilThetaGaussianCanonicalScalesV63.autoGaussianThetaMomentEdgePacket
