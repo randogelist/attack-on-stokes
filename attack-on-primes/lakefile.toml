@@ -58,10 +58,10 @@ name = "MinFacGP"
 name = "MinFacGPWorkCheck"
 
 [[lean_lib]]
-name = "MinFacGPGibbs"
+name = "MinFacGibbs"
 
 [[lean_lib]]
-name = "MinFacGPGibbsWorkCheck"
+name = "MinFacGibbsWorkCheck"
 
 [[lean_lib]]
 name = "MinFacGPKernel"
@@ -164,6 +164,12 @@ name = "FactorExtremaStructural"
 
 [[lean_lib]]
 name = "FactorExtremaStructuralWorkCheck"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterSpine"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterSpineWorkCheck"
 
 [[lean_lib]]
 name = "MersenneShortenedHarness"
