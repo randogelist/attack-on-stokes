@@ -588,3 +588,31 @@ nonvanishing and analytic-smallness fields. No new global axiom declaration.
 Status: source prepared, uncompiled. This is a fixed-parameter conditional
 receiver, not a reconstruction of the paper's sufficiently-large-n choice
 or its coefficient estimates. No evidence promotion.
+
+
+19. PEARSON PARTIAL-FRACTION REFLECTION — TRANS_64
+
+Module: PearsonPochhammerArithmetic_uncompiled.lean, namespace
+ZetaOdd.PearsonPochhammer.PoleArithmetic.
+
+Source-prepared bridges:
+  rising_reflection
+  Rn_reflection
+  sourceQ_reflection
+  poleExpansion_reflection
+  antisymmetrizedCoefficients_reflection
+  antisymmetrized_even_poleTotal_zero
+  complete_pole_cutoff
+  scaled_poleExpansion_tendsto
+  source_simple_poleTotal_zero_of_decay
+  odd_pole_tsum
+
+These give the exact finite-cutoff cancellation and convergent odd-pole
+progression receiver. The source's actual partial-fraction expansion,
+degree-to-decay estimate, rational coefficient/finite-tail denominator
+bounds and dilation readout remain explicit obligations. The degree-to-decay
+estimate is elementary analysis to be discharged internally, not a new
+number-theoretic conjecture.
+
+Status: source prepared; uncompiled. No new global Lean axiom declaration,
+no unconditional irrationality claim or evidence promotion.
