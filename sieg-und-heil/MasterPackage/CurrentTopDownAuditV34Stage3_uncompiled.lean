@@ -1,0 +1,20 @@
+import MasterPackage.AffineNativeProviderStage3V34_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# V34 stage-3 top-down audit — UNCOMPILED
+
+This audit checks only the provider contraction and public closure after the two
+staged arithmetic modules.  It carries no native work-pass claim.
+-/
+
+#check MasterPackage.AffineNativeProviderStage3V34.NativeAHVRGPProvidersV34
+#check MasterPackage.AffineNativeProviderStage3V34.NativeAHVRGPProvidersV34.toExplicit
+#check MasterPackage.AffineNativeProviderStage3V34.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V34
+#check MasterPackage.AffineNativeProviderStage3V34.NATIVE_MASTER_FRONTIER_STAGE3_V34
+#check MasterPackage.AffineNativeProviderStage3V34.NATIVE_MASTER_FRONTIER_STAGE3_V34_CLOSES
+
+#print axioms MasterPackage.AffineNativeProviderStage3V34.NativeAHVRGPProvidersV34.toExplicit
+#print axioms MasterPackage.AffineNativeProviderStage3V34.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V34
+#print axioms MasterPackage.AffineNativeProviderStage3V34.NATIVE_MASTER_FRONTIER_STAGE3_V34_CLOSES
