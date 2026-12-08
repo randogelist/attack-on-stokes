@@ -1,0 +1,50 @@
+{
+  "schema": "sieg-uncompiled-filename-inventory-supplement-v4",
+  "branch": "main",
+  "base_commit": "40823693ff053cd2202c326b3019d0f88b5eee14",
+  "base_count": 241,
+  "head_commit": "71b4f6b38f2b6bf2b331de81bd8634decd76fa0e",
+  "comparison": {
+    "commits": 9,
+    "too_large": false,
+    "scope": "sieg-und-heil/MasterPackage/*_uncompiled.lean",
+    "added_in_scope": [
+      "MasterPackage/IndependentCountableSharpTests_uncompiled.lean",
+      "MasterPackage/IndependentLiteralTestMaster_uncompiled.lean"
+    ],
+    "modified_in_scope": [
+      "MasterPackage/FiniteLocalObstruction_uncompiled.lean"
+    ],
+    "removed_in_scope": [],
+    "renamed_out_of_scope": []
+  },
+  "exact_count_at_head": 243,
+  "formula": "241 + 2 = 243",
+  "classification": "filename_inventory_only_not_compilation_evidence",
+  "coverage": {
+    "latest_modified_core": {
+      "file": "MasterPackage/FiniteLocalObstruction_uncompiled.lean",
+      "request": "uncompiled-finite-local-obstruction-71b4f6b3-e01-r2-20261208",
+      "worker": "leaner-e-01",
+      "state": "SUBMITTED"
+    },
+    "latest_downstream_audit": {
+      "file": "MasterPackage/CurrentTopDownAuditV34FiniteLocal_uncompiled.lean",
+      "request": "uncompiled-v34-finite-local-audit-71b4f6b3-e02-r2-20261208",
+      "worker": "leaner-e-02",
+      "state": "SUBMITTED"
+    },
+    "new_literal_test_chain": [
+      "MasterPackage/IndependentCountableSharpTests_uncompiled.lean",
+      "MasterPackage/IndependentLiteralTestMaster_uncompiled.lean"
+    ]
+  },
+  "dependency_guard": "Do not submit the literal-test chain before IndependentMovingSharpShortGap, IndependentSubsqrtFullMaster, and IndependentCompactTestGraph have matching request-bound results.",
+  "evidence_boundary": {
+    "frozen_commit_count_is_live_moving_branch_count": false,
+    "filename_presence_is_compilation_evidence": false,
+    "submitted_is_pass": false,
+    "prepared_code_is_verified": false,
+    "native_work_pass_is_final_certification": false
+  }
+}
