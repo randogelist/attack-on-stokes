@@ -15,9 +15,10 @@ statements. The module then separates three layers:
    factor-extrema package with the supplied spine.
 
 No concrete Monster specification and no gate inhabitant is constructed here.
-Consequently this is a conditional formal closure only. It is not an
-unconditional multiplicative theorem, an A-Tier promotion, or final
-certification.
+Consequently this is a conditional formal closure only. The public name
+`MONSTER_THEOREM` is deliberately reserved for the concrete specialization in
+`FactorExtremaMonsterConcrete`; the generic receiver is named
+`MONSTER_THEOREM_FROM_GATES`.
 -/
 
 set_option autoImplicit false
@@ -125,12 +126,11 @@ theorem MONSTER_CONCLUSION_IFF_SPINE {n : ℕ} (hn : 1 < n)
   · intro h
     exact monsterConclusionOfSpine hn spec h
 
-/-- Typeclass-facing root theorem.
+/-- Typeclass-facing generic receiver.
 
-This declaration performs no gate construction. It only packages the five
-supplied instances together with the existing structural factor-extrema
-package. -/
-theorem MONSTER_THEOREM {n : ℕ} (hn : 1 < n)
+This declaration performs no gate construction. It only packages five supplied
+instances together with the existing structural factor-extrema package. -/
+theorem MONSTER_THEOREM_FROM_GATES {n : ℕ} (hn : 1 < n)
     (spec : MonsterSpecification n)
     [LeastPrimePeelGate spec]
     [GreatestPrimePeelGate spec]
