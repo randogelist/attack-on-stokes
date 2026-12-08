@@ -1,0 +1,30 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v26",
+  "classification": "B_TIER_EXPLICIT_PROVIDER_PREPARED_UNVERIFIED",
+  "generic_theorem": "MasterPackage.PublicFrontdoorV26.MASTER_PACKAGE_EXPLICIT_PROVIDER_PUBLIC_CONDITIONAL_CLOSURE_V26",
+  "native_cayley_theorem": "MasterPackage.PublicFrontdoorV26.NATIVE_CAYLEY_MASTER_PACKAGE_EXPLICIT_PROVIDER_PUBLIC_CONDITIONAL_CLOSURE_V26",
+  "ahvr_gp_atlas": {
+    "sectorwise_equivalence_inputs": 0,
+    "zero_line_provider": "complete countable presentation of all universal nontrivial zeros",
+    "one_point_provider": "character-wise sharp AHVRPNT endpoint plus complete reconstruction-task presentation",
+    "affine_product_provider": "eligible singular-series multiplicability",
+    "all_six_sector_equivalences_generated_theoremically": true
+  },
+  "remaining_explicit_frontiers": [
+    "six concrete AHVR sector obligations",
+    "complete universal-zero task presentation",
+    "character-wise sharp AHVRPNT endpoint",
+    "complete one-point reconstruction-task presentation",
+    "eligible affine singular-series multiplicability",
+    "one genuine interpolating BKQR/Herglotz series"
+  ],
+  "evidence": {
+    "source_commit": "b781ceea986da189dd3f62e690db2c135b4d7a7f",
+    "target": "+MasterPackage.CurrentTopDownAuditV26:leanArts",
+    "native_work_check": "NOT_SUBMITTED",
+    "submission_obstruction": "repaired bounded cyclic generation master-v22-r2 is running on leaner-e-01",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
