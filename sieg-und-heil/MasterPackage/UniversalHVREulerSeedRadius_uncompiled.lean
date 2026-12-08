@@ -1,6 +1,8 @@
 import MasterPackage.UniversalHVRExactRadius_uncompiled
 import LanglandsAssembly.GrandRHLaguerreEnvelope
+import LanglandsAssembly.GrandRHPoleRegularization
 import Mathlib.Topology.MetricSpace.Thickening
+import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 
 set_option autoImplicit false
 noncomputable section
@@ -255,12 +257,18 @@ theorem ZERO_FREE_CLOSED_DISK_EXTENDS
     (isCompact_closedBall (0 : ℂ) r).exists_thickening_subset_open hV hK
   rw [thickening_closedBall hε hr] at hsub
   let R : ℝ := min ((r + 1) / 2) (r + ε / 2)
-  have hR : r < R := lt_min (by linarith) (by linarith)
-  have hR1 : R < 1 := (min_le_left _ _).trans_lt (by linarith)
+  have hR : r < R := by
+    dsimp [R]
+    exact lt_min (by linarith) (by linarith)
+  have hR1 : R < 1 := by
+    dsimp [R]
+    exact (min_le_left _ _).trans_lt (by linarith)
   refine ⟨R, hR, hR1, ?_⟩
   intro z hz
-  have hle : R ≤ ε + r := (min_le_right _ _).trans (by linarith)
-  have hz' : z ∈ V := hsub (ball_subset_ball (by linarith : R ≤ ε + r) hz)
+  have hle : R ≤ ε + r := by
+    dsimp [R]
+    exact (min_le_right _ _).trans (by linarith)
+  have hz' : z ∈ V := hsub (ball_subset_ball hle hz)
   exact hz'.2
 
 /-- If the actual pole-regularized function is nonzero also on
@@ -340,9 +348,68 @@ theorem HVR_RADIUS_GE_EXPLICIT_MARGIN
   exact HVR_RADIUS_GE_ZERO_FREE_DISK F c d (marginRadius δ) hr1
     hF (hfree 0 (mem_ball_self hr0)) D hD htail hm hfree
 
+/-- Use the genuine holomorphic continuation, not a literal product
+evaluated at a removed pole. The Euler-region nonvanishing readout is
+a separate premise because the existing continuation contract only
+stores center-germ and open-strip agreement. -/
+theorem REGISTERED_HVR_POLE_AWARE_EULER_SEED
+    (A : AutomorphicData) (a : A.Datum)
+    (I : PrimeLaguerreIdentity A) (P : AbsolutePrimeMomentSummability A)
+    (F : GrandRHPoleRegularization.CayleyHolomorphicContinuation A)
+    (hEuler : ∀ w : ℂ, ‖w‖ < 1 → 1 < (primeCayley w).re →
+      F.regularized a w ≠ 0)
+    (c : ℕ → ℕ → ℂ)
+    (hm : ∀ k, Tendsto (fun n => c n k) atTop (𝓝 (finitePrimeLaguerre A a k))) :
+    (2 / 3 : ℝ) ≤ hvrRadius c := by
+  obtain ⟨D, hD, htail⟩ := boundedDifference_of_exponentialTail A
+    (exponentialTail_of_primeIdentity_and_absoluteMoment A I P) a
+  apply HVR_RADIUS_GE_ZERO_FREE_DISK (F.regularized a) c
+    (finitePrimeLaguerre A a) (2 / 3) (by norm_num)
+    (F.analytic a) (F.centerNonzero a) D hD ?_ hm
+  · intro k
+    rw [GrandRHPoleRegularization.continuation_taylor_eq A F a k]
+    exact htail k
+  · intro w hw
+    have hw' : ‖w‖ < (2 / 3 : ℝ) := by
+      simpa only [mem_ball, dist_zero_right] using hw
+    exact hEuler w (hw'.trans (by norm_num)) (primeCayley_euler_seed w hw')
+
+/-- The nonvanishing premise includes the filled-in value at the
+possible removed pole on the Euler boundary. -/
+theorem REGISTERED_HVR_POLE_AWARE_STRICT_SEED
+    (A : AutomorphicData) (a : A.Datum)
+    (I : PrimeLaguerreIdentity A) (P : AbsolutePrimeMomentSummability A)
+    (F : GrandRHPoleRegularization.CayleyHolomorphicContinuation A)
+    (hEuler : ∀ w : ℂ, ‖w‖ < 1 → 1 ≤ (primeCayley w).re →
+      F.regularized a w ≠ 0)
+    (c : ℕ → ℕ → ℂ)
+    (hm : ∀ k, Tendsto (fun n => c n k) atTop (𝓝 (finitePrimeLaguerre A a k))) :
+    (2 / 3 : ℝ) < hvrRadius c := by
+  have hfree : ∀ w ∈ closedBall (0 : ℂ) (2 / 3 : ℝ),
+      F.regularized a w ≠ 0 := by
+    intro w hw
+    have hw' : ‖w‖ ≤ (2 / 3 : ℝ) := by
+      simpa only [mem_closedBall, dist_zero_right] using hw
+    exact hEuler w (hw'.trans_lt (by norm_num))
+      (primeCayley_closed_euler_seed w hw')
+  obtain ⟨R, hR, hR1, hRfree⟩ :=
+    ZERO_FREE_CLOSED_DISK_EXTENDS (F.regularized a) (2 / 3)
+      (by norm_num) (by norm_num) (F.analytic a) hfree
+  obtain ⟨D, hD, htail⟩ := boundedDifference_of_exponentialTail A
+    (exponentialTail_of_primeIdentity_and_absoluteMoment A I P) a
+  apply hR.trans_le
+  apply HVR_RADIUS_GE_ZERO_FREE_DISK (F.regularized a) c
+    (finitePrimeLaguerre A a) R hR1.le (F.analytic a)
+    (F.centerNonzero a) D hD ?_ hm hRfree
+  intro k
+  rw [GrandRHPoleRegularization.continuation_taylor_eq A F a k]
+  exact htail k
+
 end MasterPackage.UniversalHVREulerSeedRadius
 
 #print axioms MasterPackage.UniversalHVREulerSeedRadius.primeCayley_euler_seed
 #print axioms MasterPackage.UniversalHVREulerSeedRadius.REGISTERED_HVR_EULER_SEED_RADIUS
 #print axioms MasterPackage.UniversalHVREulerSeedRadius.HVR_RADIUS_GT_TWO_THIRDS_OF_CLOSED_EULER_REGION
 #print axioms MasterPackage.UniversalHVREulerSeedRadius.HVR_RADIUS_GE_EXPLICIT_MARGIN
+#print axioms MasterPackage.UniversalHVREulerSeedRadius.REGISTERED_HVR_POLE_AWARE_EULER_SEED
+#print axioms MasterPackage.UniversalHVREulerSeedRadius.REGISTERED_HVR_POLE_AWARE_STRICT_SEED
