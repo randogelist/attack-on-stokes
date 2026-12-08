@@ -1,4 +1,4 @@
-import MasterPackage.AffineSingularSeriesConvergenceStage2V34_uncompiled
+import MasterPackage.AffineFiniteLocalNormalFormV34_uncompiled
 import MasterPackage.FiniteRootCountCertificateV34_uncompiled
 
 set_option autoImplicit false
@@ -45,6 +45,30 @@ def FiniteRootCountNormalizedCorrelationSector : Prop :=
 def FiniteRootCountSingularSeriesSector : Prop :=
   ∀ S : FiniteAffineSystem, FiniteRootCountEligibleCheck S →
     S.SingularSeriesConverges
+
+/-- The two finite correlation normal forms are propositionally identical. -/
+theorem FINITE_LOCAL_CORRELATION_IFF_FINITE_ROOT_COUNT_CORRELATION :
+    AffineFiniteLocalNormalFormV34.FiniteLocalNormalizedCorrelationSector ↔
+      FiniteRootCountNormalizedCorrelationSector := by
+  constructor
+  · intro h S hRootCount
+    exact h S
+      ((FINITE_LOCAL_CHECK_IFF_FINITE_ROOT_COUNT_CHECK S).2 hRootCount)
+  · intro h S hFiniteLocal
+    exact h S
+      ((FINITE_LOCAL_CHECK_IFF_FINITE_ROOT_COUNT_CHECK S).1 hFiniteLocal)
+
+/-- The two finite singular-series normal forms are likewise identical. -/
+theorem FINITE_LOCAL_SINGULAR_SERIES_IFF_FINITE_ROOT_COUNT_SINGULAR_SERIES :
+    AffineFiniteLocalNormalFormV34.FiniteLocalSingularSeriesSector ↔
+      FiniteRootCountSingularSeriesSector := by
+  constructor
+  · intro h S hRootCount
+    exact h S
+      ((FINITE_LOCAL_CHECK_IFF_FINITE_ROOT_COUNT_CHECK S).2 hRootCount)
+  · intro h S hFiniteLocal
+    exact h S
+      ((FINITE_LOCAL_CHECK_IFF_FINITE_ROOT_COUNT_CHECK S).1 hFiniteLocal)
 
 /-- Exact transport between ordinary and finite-root-count correlation laws. -/
 theorem NORMALIZED_CORRELATION_IFF_FINITE_ROOT_COUNT :
@@ -102,6 +126,8 @@ theorem FINITE_ROOT_COUNT_CORRELATION_TO_TPC
   NORMALIZED_AFFINE_CORRELATION_TO_TPC
     (NORMALIZED_CORRELATION_IFF_FINITE_ROOT_COUNT.mpr h)
 
+#print axioms MasterPackage.AffineFiniteRootCountNormalFormV34.FINITE_LOCAL_CORRELATION_IFF_FINITE_ROOT_COUNT_CORRELATION
+#print axioms MasterPackage.AffineFiniteRootCountNormalFormV34.FINITE_LOCAL_SINGULAR_SERIES_IFF_FINITE_ROOT_COUNT_SINGULAR_SERIES
 #print axioms MasterPackage.AffineFiniteRootCountNormalFormV34.NORMALIZED_CORRELATION_IFF_FINITE_ROOT_COUNT
 #print axioms MasterPackage.AffineFiniteRootCountNormalFormV34.SINGULAR_SERIES_IFF_FINITE_ROOT_COUNT
 #print axioms MasterPackage.AffineFiniteRootCountNormalFormV34.NATIVE_FINITE_ROOT_COUNT_SINGULAR_SERIES
