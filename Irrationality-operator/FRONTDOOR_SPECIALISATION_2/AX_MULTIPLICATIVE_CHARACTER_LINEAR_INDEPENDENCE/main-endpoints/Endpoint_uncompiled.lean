@@ -1,43 +1,29 @@
-import FRONTDOOR_SPECIALISATION_2.AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION.SUB_PACKAGE_MAIN
-import Mathlib.LinearAlgebra.LinearIndependent.Basic
+import FRONTDOOR_SPECIALISATION_2.AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE.supplication_01.Dedekind_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE.supplication_02.CoefficientHom_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE.supplication_03.RelationWitness_uncompiled
 
-/-!
-# AX01: Dedekind linear independence of multiplicative characters
-
-This reusable input is discharged by Mathlib's
-`linearIndependent_monoidHom`. It is not a research
-hypothesis in the top-level specialization theorem.
--/
-
+/-! AX01 public endpoint. Original theorem and adapter names preserved.
+Concrete readouts use AX02; no AX03 import. Initial uncompiled source. -/
 noncomputable section
 
 namespace NumberTheory.FrontdoorSpecialisation2
 
-/-- Package the concrete Dirichlet coefficient functions as monoid homomorphisms. -/
-noncomputable def dirichletCoefficientHom
-    (h : AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION) :
-    DirichletLIndex → ℕ →* ℂ :=
-  fun i =>
-    { toFun := dirichletCoefficient i
-      map_one' := h.one i
-      map_mul' := h.mul i }
-
-/-- The homomorphism family is injective because its underlying coefficient
-functions are injective as an indexed family. -/
-theorem dirichletCoefficientHom_injective
-    (h : AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION) :
-    Function.Injective (dirichletCoefficientHom h) := by
-  intro i j hij
-  apply h.injective
-  funext n
-  exact congrArg (fun f : ℕ →* ℂ => f n) hij
-
-/-- Distinct unital multiplicative functions into a field are linearly
-independent. This is the existing Dedekind theorem from Mathlib. -/
 theorem AX_MULTIPLICATIVE_CHARACTER_LINEAR_INDEPENDENCE
     (M I F : Type*) [MulOneClass M] [CommRing F] [IsDomain F]
     (f : I → M →* F) (hf : Function.Injective f) :
-    LinearIndependent F (fun i => (f i : M → F)) := by
-  exact (_root_.linearIndependent_monoidHom M F).comp f hf
+    LinearIndependent F (fun i => (f i : M → F)) :=
+  ax01_dedekind_independence M I F f hf
+
+theorem AX01_DIRICHLET_COEFFICIENT_LINEAR_INDEPENDENCE
+    (h : AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION) :
+    LinearIndependent ℂ dirichletCoefficient :=
+  ax01_concrete_independence h
+
+theorem AX01_POSITIVE_RELATION_WITNESS
+    (h : AX_PRIMITIVE_DIRICHLET_COEFFICIENT_SEPARATION)
+    (g : DirichletLIndex →₀ ℂ) (hg : g ≠ 0) :
+    ∃ n : ℕ, 1 ≤ n ∧
+      g.sum (fun i z => z * dirichletCoefficient i n) ≠ 0 :=
+  ax01_positive_relation_witness h g hg
 
 end NumberTheory.FrontdoorSpecialisation2
