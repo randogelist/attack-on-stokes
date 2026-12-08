@@ -2,14 +2,17 @@
 
 ## Evidence-separated status
 
-### Last native work-passed generation
+### Last established native work pass
 
 ```lean
-MasterPackage.PublicFrontdoorV9.MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V9
-MasterPackage.FrontierV2.MASTER_FRONTIER_V2_CLOSES_V9
+MasterPackage.PublicFrontdoorV9.
+  MASTER_PACKAGE_MINIMAL_PUBLIC_CONDITIONAL_CLOSURE_V9
+
+MasterPackage.FrontierV2.
+  MASTER_FRONTIER_V2_CLOSES_V9
 ```
 
-Exact work evidence:
+Exact scoped work evidence:
 
 ```text
 source:    f3b34346e296d0f7d49d26156defa68cd659364a
@@ -35,113 +38,92 @@ publication.
 
 ### Native diagnostic ladder after V9
 
-The later generations are diagnostic work checks, not promoted passes.
+The later runs are diagnostic work checks. None is promoted to a native pass.
 
-#### V21
+| Generation | Source | Exact first blocker | Exit |
+|---|---|---|---:|
+| V21 r1 | `cdf1e494c8c086a66cb3b4e6a4888ed6ed6d251c` | folded function composition in the sampling rib | 1 |
+| V22 r1 | `628577546348bacf11dbd63e8bb083b27de5c517` | finite-profile sum syntax | 1 |
+| V22 r2 | `52d708ff8c2358f3e5954e34f46f4d9b2c5377e7` | data carrier declared in `Prop`; unresolved metric intermediate | 1 |
+| V22 r3 | `a23b77dc584036cd94a2646435575931f8f7e356` | triangle-inequality summand order | 1 |
+| V22 r4 | `b00383a5594453ce44034e18cf023a5e24e94547` | scaled reciprocal absolute-value normalization | 1 |
+
+The V22 r4 binding was:
 
 ```text
-source:    cdf1e494c8c086a66cb3b4e6a4888ed6ed6d251c
-request:   sieg-master-v21-cdf1e494-e01-r1
-run:       47952244889
-job:       147093150799
+request:   sieg-master-v22-b00383a5-e01-r4
+run:       47957366084
+job:       147110724151
 worker:    leaner-e-01
-target:    +MasterPackage.CurrentTopDownAuditV21:leanArts
+target:    +MasterPackage.CurrentTopDownAuditV22:leanArts
 phase:     build
 exit:      1
 ```
 
-First blocker: function-level composition in the sampling rib remained folded.
-Both sites were repaired by using `Function.comp_def`.
-
-#### V22 r1
+V22 r4 established useful diagnostic progress only:
 
 ```text
-source:    628577546348bacf11dbd63e8bb083b27de5c517
-request:   sieg-master-v22-62857754-e01-r1
-run:       47953154467
-job:       147096338843
-phase:     build
-exit:      1
+TruncatedBKQRHerglotzRib                         built
+PublicFrontdoorV16                               built
+TailMajorantBKQRHerglotzRib                      built
+PublicFrontdoorV17                               built
+ScaledReciprocalTailBKQRHerglotzRib              failed
 ```
 
-The repaired sampling rib, native Cayley carrier, canonical GP/HVR layer, twin
-trace, Goldbach trace, and four-sector bridge elaborated before the build
-reached the finite-profile parser blocker.
-
-#### V22 r2
+The truncation theorem printed only the ordinary logical axioms
+`propext`, `Classical.choice`, and `Quot.sound`; the earlier `sorryAx` signal
+was removed from that layer. The next failure was the conversion
 
 ```text
-source:    52d708ff8c2358f3e5954e34f46f4d9b2c5377e7
-request:   sieg-master-v22-52d708ff-e01-r2
-run:       47954660465
-job:       147101531827
-phase:     build
-exit:      1
+dist (C/(n+1)) 0 < ε
 ```
 
-The finite-profile reconstruction then elaborated. The next blocker was the
-truncation layer: a data-bearing representation had been declared in `Prop`,
-and one metric triangle had an unresolved intermediate type.
+to the signed inequality `C/(n+1) < ε`: simplification normalized the distance
+to `|C|/|n+1|`. The source now rewrites `Real.dist_eq`, `sub_zero`, and the
+proved nonnegativity in three explicit steps.
 
-#### V22 r3
+Repair source:
 
 ```text
-source:    a23b77dc584036cd94a2646435575931f8f7e356
-request:   sieg-master-v22-a23b77dc-e01-r3
-run:       47955941699
-job:       147105901361
-phase:     build
-exit:      1
-```
-
-The data carrier and metric types were repaired. The remaining exact failure was
-one summand-order mismatch:
-
-```lean
-add_le_add_left hSecondTriangle _
-```
-
-had to be:
-
-```lean
-add_le_add_right hSecondTriangle _
-```
-
-This was repaired in source commit:
-
-```text
-e2164be0d8abfadcdd5ca2644176f9cfe9177a5d
+1020670e7787decbe37d3736e9fb234e07a4cf49
 ```
 
 ### Active bounded native generation
 
 ```text
-generation: master-v22-r4
-source:     b00383a5594453ce44034e18cf023a5e24e94547
-request:    sieg-master-v22-b00383a5-e01-r4
+generation: master-v22-r5
+source:     1020670e7787decbe37d3736e9fb234e07a4cf49
+request:    sieg-master-v22-1020670e-e01-r5
 worker:     leaner-e-01
 target:     +MasterPackage.CurrentTopDownAuditV22:leanArts
 ```
 
-The immutable request is published. No scheduler run was visible at the one
-immediate read, so its state is `SUBMITTED`; queue, compiler, and terminal state
-remain unknown.
+The immutable request is published. This establishes only:
 
-### Current source frontier
+```text
+SUBMITTED
+```
+
+No later queue, compiler, or terminal state has been read for r5. Missing later
+observation remains `UNKNOWN`; submission is not a pass.
+
+---
+
+## Current source frontier
 
 ```lean
-MasterPackage.PublicFrontdoorV27.
-  NATIVE_CAYLEY_MASTER_PACKAGE_ONE_GP_MASTER_PUBLIC_CONDITIONAL_CLOSURE_V27
+MasterPackage.PublicFrontdoorV28.
+  NATIVE_CAYLEY_MASTER_PACKAGE_CANONICAL_ALL_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V28
 
-MasterPackage.FrontierV19.
-  NATIVE_CAYLEY_MASTER_FRONTIER_V19_CLOSES_V27
+MasterPackage.FrontierV20.
+  NATIVE_CAYLEY_MASTER_FRONTIER_V20_CLOSES_V28
 ```
 
 Prepared audit binding:
 
 ```text
-source:    b00383a5594453ce44034e18cf023a5e24e94547
-target:    +MasterPackage.CurrentTopDownAuditV27:leanArts
+source:    689bccba79e13a80e09c545568fe2e561b47dfae
+target:    +MasterPackage.CurrentTopDownAuditV28:leanArts
 request:   NOT SUBMITTED
 terminal:  UNKNOWN
 ```
@@ -149,10 +131,34 @@ terminal:  UNKNOWN
 Classification:
 
 ```text
-B_TIER_ONE_GP_MASTER_PREPARED_UNVERIFIED
+B_TIER_CANONICAL_ALL_SECTOR_GP_PREPARED_UNVERIFIED
 ```
 
-V27 is source-prepared, not native-passed.
+V28 is source-prepared. It has not received a native work check.
+
+---
+
+## Workflow and provider boundary
+
+Observed provider revision:
+
+```text
+randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+```
+
+The observed provider main still equals that revision. No provider pin was
+changed. The implemented work-check route remains:
+
+```text
+source repository: randogelist/attack-on-stokes
+scheduler:         private randogelist/test/main
+execution:         native Debian WSL2 Leaner on E:
+fallback:          none
+```
+
+Lean, Lake, and kernel audits are forbidden in the assistant workspace,
+GitHub-hosted runners, Netcup, and Docker. Native work checks remain distinct
+from the provider's proposed production dual-compiler certification protocol.
 
 ---
 
@@ -172,19 +178,113 @@ MasterPackage.NativeCayleyMinimalAX.NATIVE_CAYLEY_MINIMAL_AX_INPUTS
 
 The defect, contraction, energy-saturation, and positive wedge-capture fields
 are constructed directly. The later literature-conditional TR/CM theorem in
-the upstream module is not used to construct this geometric carrier.
+the upstream module is not used to construct this carrier.
 
 ---
 
-## Genuine common moment and Herglotz carriers
+## Explicit AHVR/GP providers
 
-The common GP object is derived from one Hausdorff moment tower:
+The exact provider packet is:
 
 ```lean
-GP := MasterPackage.CanonicalGPHVRRib.gpTraceDataOfHausdorff M
+MasterPackage.AHVRCanonicalGPBridgeV26.ExplicitAHVRGPProviders
 ```
 
-Hence GP/HVR is definitional and HVR/derived-BKQR is theoremic.
+It contains actual data rather than sectorwise logical equivalences:
+
+```text
+ZERO_LINE_PRESENTATION
+ONE_POINT_REALIZATION
+AFFINE_SINGULAR_SERIES
+```
+
+Its theorem `toPointwise` generates all six AHVR/canonical-GP equivalences.
+
+### Zero-line
+
+A complete countable presentation supplies each actual nontrivial universal
+zero. Its GP coordinate is the constant Cayley defect of that zero, with target
+zero. Coordinate convergence is equivalent to universal Cayley zero loss.
+
+### One-point
+
+The realization contains:
+
+```text
+one CharacterwiseSharpAHVRPNTEndpoint
+one complete countable presentation of primitive-character/test tasks
+```
+
+Each GP coordinate is the literal sharp prime statistic, with the literal sharp
+zero statistic as target. The endpoint reconstruction field proves the
+presented coordinate limits.
+
+### Affine correlation
+
+Each task encodes a finite affine system. Its GP coordinate is the actual
+normalized von-Mangoldt correlation and its target is the actual singular
+series. The full affine sector splits into:
+
+```text
+eligible singular-series multiplicability
+AND
+normalized-correlation GP convergence
+```
+
+### Affine tail, twin, and Goldbach
+
+These are explicit finite-window or tail indicators. Their convergence laws
+are theoremically equivalent to the corresponding AHVR sectors.
+
+No sectorwise AHVR/GP equivalence remains as a V28 frontier field.
+
+---
+
+## Canonical all-sector GP master
+
+V27 still accepted an arbitrary background Hausdorff tower `M`. The nested
+provider construction subsequently overrides all six constructors:
+
+```text
+zeroLine
+onePoint
+affineCorrelation
+affineTail
+twinPair
+goldbachReflection
+```
+
+V28 therefore fixes one zero background:
+
+```lean
+MasterPackage.CanonicalAllSectorGPMasterV28.zeroBackgroundHausdorffData
+```
+
+and defines the canonical provider-determined tower:
+
+```lean
+MasterPackage.CanonicalAllSectorGPMasterV28.canonicalAllSectorHausdorffData
+```
+
+The single logical root is:
+
+```lean
+MasterPackage.CanonicalAllSectorGPMasterV28.MASTER_FORMULATION_GP_CANONICAL
+```
+
+with exact source-level normal forms:
+
+```lean
+MASTER_AHVR_IFF_CANONICAL_GP
+CANONICAL_GP_IFF_SIX_SECTORS
+```
+
+Thus the arbitrary background moment parameter is no longer a public input.
+This is a representation reduction, not a proof of the remaining GP law.
+
+---
+
+## Genuine Herglotz and interpolating-series carrier
 
 The Herglotz carrier is:
 
@@ -209,113 +309,35 @@ BKQR/Herglotz formulation equivalence.
 
 ---
 
-## Six explicit AHVR/GP coordinates
+## Current V20 frontier
 
-No sectorwise AHVR/canonical-GP equivalence remains as a V27 input.
-
-### Zero-line
-
-A complete countable presentation supplies every actual nontrivial universal
-zero. The GP task coordinate is the constant Cayley defect of that zero, with
-target zero. Convergence of all coordinates is equivalent to universal Cayley
-zero loss.
-
-### One-point
-
-The provider is not a binary truth trace. It consists of:
-
-```text
-one CharacterwiseSharpAHVRPNTEndpoint
-one complete countable presentation of literal primitive-character/test tasks
-```
-
-Each GP coordinate is the actual sharp prime statistic, with the actual sharp
-zero statistic as target. The endpoint reconstruction theorem proves every
-coordinate limit.
-
-### Affine correlation
-
-Each task encodes a finite affine system. Its GP coordinate is the actual
-normalized von-Mangoldt correlation and its target is the actual singular
-series. The full affine sector splits exactly into:
-
-```text
-eligible singular-series multiplicability
-AND
-normalized-correlation GP convergence
-```
-
-### Affine tail
-
-Each GP task encodes a finite affine system and lower cutoff. Its binary
-coordinate records whether a simultaneous-prime hit has appeared in the finite
-tail window. Convergence to one is equivalent to the affine-tail sector.
-
-### Twin
-
-At cutoff `R`, the coordinate records whether a twin pair occurs at some
-`n >= R`. Convergence to one is equivalent to the project-native twin GP floor.
-
-### Goldbach
-
-At cutoff `R`, the coordinate records whether every eligible even input up to
-`R` has positive weighted count. Convergence to one is equivalent to the
-all-range Goldbach weighted-positivity sector.
-
-The exact provider packet is:
-
-```lean
-MasterPackage.AHVRCanonicalGPBridgeV26.ExplicitAHVRGPProviders
-```
-
-with fields:
-
-```text
-complete universal-zero presentation
-character-wise one-point realization and task presentation
-eligible affine singular-series multiplicability
-```
-
-Its theorem `toPointwise` generates all six AHVR/canonical-GP equivalences.
-
----
-
-## One GP master identity
-
-Under the explicit provider packet, the six AHVR sector laws are equivalent to
-one common GP formulation:
-
-```lean
-MasterPackage.GPMasterInputV27.MASTER_FORMULATION_GP_EXPLICIT
-```
-
-The exact root equivalences are:
-
-```lean
-MASTER_AHVR_IFF_EXPLICIT_GP
-EXPLICIT_GP_IFF_SIX_SECTORS
-```
-
-Thus V27 no longer receives six named sector assumptions. Its public root is:
+The current source frontier has exactly three obligation groups:
 
 ```text
 1. explicit AHVR/GP provider packet
-2. one common GP master formulation
+2. one canonical common GP formulation
 3. one genuine interpolating BKQR/Herglotz series
 ```
 
-The six-sector packet is reconstructed theoremically from the GP master input
-before invoking the V26 closure.
+Removed from the frontier:
+
+```text
+arbitrary background Hausdorff tower
+six separate AHVR sector assumptions
+six sectorwise AHVR<->GP equivalence assumptions
+GP/HVR coordinate-identification packet
+independent marked-coordinate sampling packet
+opaque BKQR/Herglotz reconstruction provider
+abstract scalar tail-convergence proof
+```
 
 ---
 
 ## Data/proof universe correction
 
-All carriers containing actual approximation, series, endpoint, or task data
-are now `Type`-valued rather than `Prop`-valued. This includes the truncation,
-tail-majorant, reciprocal-tail, coefficient/series frontiers, provider packets,
-and current V27 frontier. Purely propositional atlases and theorem-result
-records remain in `Prop`.
+Carriers containing actual approximation, series, endpoint, or task data are
+`Type`-valued. Pure logical atlases and theorem-result records remain in
+`Prop`. This prevents data projection from a proof-irrelevant carrier.
 
 ---
 
@@ -351,10 +373,11 @@ V21 diagnostic:             FINISHED / BUILD EXIT 1
 V22 r1 diagnostic:          FINISHED / BUILD EXIT 1
 V22 r2 diagnostic:          FINISHED / BUILD EXIT 1
 V22 r3 diagnostic:          FINISHED / BUILD EXIT 1
-V22 r4 request:             SUBMITTED; later state UNKNOWN
-V27 source:                 PUBLISHED
-V27 request:                NOT SUBMITTED
-V27 native work pass:       NOT ESTABLISHED
+V22 r4 diagnostic:          FINISHED / BUILD EXIT 1
+V22 r5 request:             SUBMITTED; later state UNKNOWN
+V28 source:                 PUBLISHED
+V28 request:                NOT SUBMITTED
+V28 native work pass:       NOT ESTABLISHED
 final certification:        NONE
 database admission:         NONE
 theorem-binary publication: NONE
