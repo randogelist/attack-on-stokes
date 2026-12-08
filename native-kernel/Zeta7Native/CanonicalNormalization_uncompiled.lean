@@ -136,6 +136,21 @@ theorem eval_clearCoefficients (p : RatPolynomial) (x : Rat) :
       (commonDenominator p : Rat) * evalRat p x := by
   rw [evalIntegerRat, cast_clearCoefficients, eval_scalePoly]
 
+private theorem coefficient_clearWith (p : RatPolynomial) (d i : Nat) :
+    coefficient (p.map (fun r => ((d : Rat) * r).num)) i =
+      ((d : Rat) * ratCoefficient p i).num := by
+  induction p generalizing i with
+  | nil => simp [coefficient, ratCoefficient, Rat.mul_zero]
+  | cons c cs ih =>
+      cases i with
+      | zero => rfl
+      | succ i => exact ih i
+
+theorem coefficient_clearCoefficients (p : RatPolynomial) (i : Nat) :
+    coefficient (clearCoefficients p) i =
+      ((commonDenominator p : Rat) * ratCoefficient p i).num :=
+  coefficient_clearWith p (commonDenominator p) i
+
 def normalizedMomentCore {h : Nat} (W : RatPolynomial) (poles : Fin h → Nat) :
     RatPolynomial :=
   positiveNormalizeCore (momentDeterminantCore W poles)
