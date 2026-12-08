@@ -1,0 +1,17 @@
+import FactorExtremaDivisorProduct
+
+/-! Static audit surface for divisor parity and product identities. -/
+
+#check FactorExtrema.DivisorProduct.odd_card_divisors_iff_support_even
+#check FactorExtrema.DivisorProduct.ODD_CARD_DIVISORS_IFF_SQUARE
+#check FactorExtrema.DivisorProduct.DIVISOR_PRODUCT_SQUARE
+#check FactorExtrema.DivisorProduct.divisorProduct_of_even_card
+#check FactorExtrema.DivisorProduct.DIVISOR_PRODUCT_OF_NONSQUARE
+#check FactorExtrema.DivisorProduct.DIVISOR_PRODUCT_OF_SQUARE_ROOT
+#check FactorExtrema.DivisorProduct.DIVISOR_ORBIT_ARITHMETIC
+
+#print axioms FactorExtrema.DivisorProduct.ODD_CARD_DIVISORS_IFF_SQUARE
+#print axioms FactorExtrema.DivisorProduct.DIVISOR_PRODUCT_SQUARE
+#print axioms FactorExtrema.DivisorProduct.DIVISOR_PRODUCT_OF_NONSQUARE
+#print axioms FactorExtrema.DivisorProduct.DIVISOR_PRODUCT_OF_SQUARE_ROOT
+#print axioms FactorExtrema.DivisorProduct.DIVISOR_ORBIT_ARITHMETIC
