@@ -1,0 +1,75 @@
+{
+  "schema": "factor-extrema-monster-prime-intersection-native-batch-v1",
+  "classification": "PREPARED_UNSUBMITTED_NATIVE_BATCH",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "TO_BE_FROZEN_AT_SUBMISSION",
+  "package": "attack-on-primes-prime-intersection",
+  "foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "parent_package": "../attack-on-primes-sharp-extrema",
+    "compatible_native_cache_required": true
+  },
+  "target": {
+    "name": "prime_intersection",
+    "lake_target": "+FactorExtremaMonsterPrimeIntersectionWorkCheck_uncompiled:leanArts",
+    "source": "attack-on-primes/FactorExtremaMonsterPrimeIntersection_uncompiled.lean",
+    "work_check": "attack-on-primes/FactorExtremaMonsterPrimeIntersectionWorkCheck_uncompiled.lean",
+    "classification_on_exit_zero": "PRIME_INTERSECTION_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+    "required_roots": [
+      "FactorExtrema.Monster.prime_ascendingFactors_eq_singleton",
+      "FactorExtrema.Monster.omega_eq_one_of_prime",
+      "FactorExtrema.Monster.primeFactorPermutationCount_eq_one_of_prime",
+      "FactorExtrema.Monster.prime_attains_both_path_count_extrema",
+      "FactorExtrema.Monster.omega_pos_of_one_lt",
+      "FactorExtrema.Monster.omega_eq_one_of_count_extrema",
+      "FactorExtrema.Monster.prime_of_omega_eq_one",
+      "FactorExtrema.Monster.prime_of_path_count_extrema",
+      "FactorExtrema.Monster.primeFactorPermutationCount_both_extrema_iff_prime",
+      "FactorExtrema.Monster.primePower_and_squarefree_iff_prime",
+      "FactorExtrema.Monster.orderedPrimeFactorization_card_both_extrema_iff_prime",
+      "FactorExtrema.Monster.peelPath_card_both_extrema_iff_prime",
+      "FactorExtrema.Monster.wellFoundedPeelPath_card_both_extrema_iff_prime",
+      "FactorExtrema.Monster.peelPath_unique_and_factorial_card_iff_prime",
+      "FactorExtrema.Monster.wellFoundedPeelPath_unique_and_factorial_card_iff_prime",
+      "FactorExtrema.Monster.MONSTER_THEOREM_PRIME_EXTREMA_INTERSECTION_ROOT",
+      "FactorExtrema.Monster.MONSTER_THEOREM_PRIME_INTERSECTION_TERMINAL_ROOT"
+    ]
+  },
+  "superseded_boundary": {
+    "excluded_source": "attack-on-primes/FactorExtremaMonsterSharpExtrema_uncompiled.lean",
+    "replacement_source": "attack-on-primes/FactorExtremaMonsterSharpExtremaV2_uncompiled.lean",
+    "excluded_from_target_graph": true
+  },
+  "execution_authority": {
+    "worker_assignment_required": true,
+    "assigned_workers": [],
+    "requests_created": false,
+    "requests_submitted": false,
+    "assistant_local_lean_or_lake": false,
+    "github_hosted_lean": false,
+    "fallback": null
+  },
+  "acceptance_policy": {
+    "exact_request_binding_required": true,
+    "native_finished_required": true,
+    "exit_code_zero_required": true,
+    "complete_declaration_readout_required": true,
+    "complete_axiom_readout_required": true,
+    "sorryAx_allowed": false,
+    "project_research_axiom_allowed": false,
+    "unreviewed_axiom_allowed": false,
+    "missing_or_stale_observation": "UNKNOWN"
+  },
+  "evidence_boundary": {
+    "prepared_code_is_verified_proof": false,
+    "lake_registration_is_native_verification": false,
+    "native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promotion": false,
+    "provider_pin_changed": false,
+    "project_goal_changed": false
+  }
+}
