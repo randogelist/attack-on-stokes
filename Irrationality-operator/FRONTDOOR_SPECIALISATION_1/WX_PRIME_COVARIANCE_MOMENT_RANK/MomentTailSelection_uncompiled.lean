@@ -101,4 +101,24 @@ theorem det_ne_zero_of_column_linearIndependent
     exact hnoKernel ⟨v, hv, hv0⟩
   simpa [Matrix.det_transpose] using hdet
 
+/--
+Combined pointwise selection: every tail-spanning moment sequence has a
+late block whose covariance-style moment matrix has nonzero determinant.
+The selected block remains dependent on the input moment sequence.
+-/
+theorem exists_injective_tail_moment_block_det
+    {d : ℕ} (moment : ℕ → Fin d → ℝ)
+    (hspan : TailMomentSpans moment) :
+    ∀ n : ℕ,
+      ∃ J : Fin d → ℕ,
+        Function.Injective J ∧
+        (∀ i, n ≤ J i) ∧
+        (Matrix.det (fun i j => moment (J j) i) ≠ 0) := by
+  intro n
+  obtain ⟨J, hJ, hlate, hli⟩ :=
+    exists_injective_tail_moment_block moment hspan n
+  refine ⟨J, hJ, hlate, ?_⟩
+  exact det_ne_zero_of_column_linearIndependent
+    (fun i j => moment (J j) i) hli
+
 end NumberTheory.FrontdoorSpecialisation1.WX05
