@@ -116,6 +116,7 @@ theorem ONE_COORDINATE_BOX_IFF_PRIME_POWER {n : ℕ} (hn : 1 < n) :
   unfold OneCoordinateBox
   rw [isPrimePow_iff_card_primeFactors_eq_one]
   have hnonempty : n.primeFactors.Nonempty := Nat.nonempty_primeFactors.mpr hn
+  have hcardpos : 0 < n.primeFactors.card := Finset.card_pos.mpr hnonempty
   omega
 
 /-- Bundled exponent-box structure. -/
