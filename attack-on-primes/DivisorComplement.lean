@@ -70,7 +70,7 @@ theorem complement_one {n : ℕ} (hn : n ≠ 0) :
 
 /-- The top divisor is sent to the bottom divisor. -/
 theorem complement_self {n : ℕ} (hn : n ≠ 0) :
-    (complement hn ⟨n, Nat.self_mem_divisors.mpr hn⟩ : ℕ) = 1 := by
+    (complement hn ⟨n, Nat.mem_divisors_self n hn⟩ : ℕ) = 1 := by
   simp [complement_apply, hn]
 
 /-- Least prime atom represented as an element of the divisor type. -/
