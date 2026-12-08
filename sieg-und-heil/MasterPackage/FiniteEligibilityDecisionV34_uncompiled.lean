@@ -72,13 +72,28 @@ def finiteEligibilityDecision (S : FiniteAffineSystem) : Bool :=
 theorem finiteEligibilityDecision_eq_true_iff
     (S : FiniteAffineSystem) :
     finiteEligibilityDecision S = true ↔ S.Eligible := by
-  simp [finiteEligibilityDecision, ELIGIBLE_IFF_FINITE_TABLE]
+  constructor
+  · intro h
+    apply (ELIGIBLE_IFF_FINITE_TABLE S).2
+    exact of_decide_eq_true (by simpa [finiteEligibilityDecision] using h)
+  · intro h
+    apply decide_eq_true
+    exact (ELIGIBLE_IFF_FINITE_TABLE S).1 h
 
 /-- The Boolean decision returns false exactly for ineligible systems. -/
 theorem finiteEligibilityDecision_eq_false_iff
     (S : FiniteAffineSystem) :
     finiteEligibilityDecision S = false ↔ ¬ S.Eligible := by
-  simp [finiteEligibilityDecision, ELIGIBLE_IFF_FINITE_TABLE]
+  constructor
+  · intro h hEligible
+    have htrue : finiteEligibilityDecision S = true :=
+      (finiteEligibilityDecision_eq_true_iff S).2 hEligible
+    rw [h] at htrue
+    contradiction
+  · intro h
+    apply Bool.eq_false_of_not_eq_true
+    intro htrue
+    exact h ((finiteEligibilityDecision_eq_true_iff S).1 htrue)
 
 #print axioms MasterPackage.FiniteEligibilityDecisionV34.ELIGIBLE_IFF_FINITE_TABLE
 #print axioms MasterPackage.FiniteEligibilityDecisionV34.finiteEligibilityDecision_eq_true_iff
