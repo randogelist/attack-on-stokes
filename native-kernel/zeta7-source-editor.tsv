@@ -1,0 +1,34 @@
+# ZETA7 recursive import/source editor map (tab-separated).
+# ENTRY<TAB>module
+# ROOT<TAB>namespace-prefix<TAB>source-root-relative-to-repository
+# COPY<TAB>source-path-relative-to-repository<TAB>bundle-destination
+# EDIT<TAB>exact-module-or-*<TAB>find-text<TAB>replace-text
+#
+# EDIT directives are intentionally absent initially. Add only reviewed,
+# narrowly scoped replacements. Changes apply to copies, never repository originals.
+
+ENTRY	SelfContainedZeta7
+ENTRY	Zeta7Spine
+
+ROOT	SelfContainedZeta7	selfcontained zeta 7
+ROOT	Zeta7Spine	selfcontained zeta 7
+ROOT	Mathlib	LeanCutout/NativeMathlib/MMSMFoundation
+ROOT	Aesop	LeanCutout/NativeMathlib/MMSMFoundation
+ROOT	Batteries	LeanCutout/NativeMathlib/MMSMFoundation
+ROOT	ImportGraph	LeanCutout/NativeMathlib/MMSMFoundation
+ROOT	LeanSearchClient	LeanCutout/NativeMathlib/MMSMFoundation
+ROOT	Plausible	LeanCutout/NativeMathlib/MMSMFoundation
+ROOT	ProofWidgets	LeanCutout/NativeMathlib/MMSMFoundation
+ROOT	Qq	LeanCutout/NativeMathlib/MMSMFoundation
+
+COPY	selfcontained zeta 7/lean-toolchain	lean-toolchain
+COPY	selfcontained zeta 7/README.md	metadata/SELF_CONTAINED_ZETA7_README.md
+COPY	selfcontained zeta 7/STRONG_CONDITIONAL_CLOSURE.md	metadata/STRONG_CONDITIONAL_CLOSURE.md
+COPY	selfcontained zeta 7/lakefile.toml	metadata/original-lakefile.toml
+COPY	selfcontained zeta 7/lake-manifest.json	metadata/original-lake-manifest.json
+COPY	selfcontained zeta 7/native-foundation/lakefile.toml	metadata/native-foundation-lakefile.toml
+COPY	selfcontained zeta 7/native-foundation/lake-manifest.json	metadata/native-foundation-lake-manifest.json
+COPY	LeanCutout/NativeMathlib/Mathlib433/SOURCE_PINS.json	metadata/MATHLIB_SOURCE_PINS.json
+COPY	selfcontained zeta 7/native-foundation/lean-toolchain	metadata/native-foundation-lean-toolchain
+COPY	selfcontained zeta 7/NATIVE_MIGRATION_AUDIT_uncompiled.md	metadata/NATIVE_MIGRATION_AUDIT_uncompiled.md
+COPY	selfcontained zeta 7/NATIVE_IMPORT_REGISTER_uncompiled.json	metadata/NATIVE_IMPORT_REGISTER_uncompiled.json
