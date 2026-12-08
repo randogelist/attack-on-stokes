@@ -1294,7 +1294,11 @@ private theorem dilation_term (b : ℕ) (hb : 0 < b)
     push_cast
     field_simp [hbR] <;> ring
   rw [heq, div_pow]
-  simp only [one_div, inv_div, div_eq_mul_inv]
+  calc
+    1 / ((((b * ν + j : ℕ) : ℝ) + 1)^r / (b : ℝ)^r) =
+        (b : ℝ)^r / (((b * ν + j : ℕ) : ℝ) + 1)^r := by
+      rw [one_div, inv_div]
+    _ = _ := by ring
 
 /-- Finite dilation identity with exactly b*N positive integers. -/
 theorem hurwitz_dilation_cutoff (b : ℕ) (hb : 0 < b) (r N : ℕ) :
@@ -1453,6 +1457,21 @@ def realPoleArray {n : ℕ} (a : RationalPoleArray n) : PoleArray n :=
 def rationalAntisymmetrized {n : ℕ} (a : RationalPoleArray n)
     (r : ℕ) (h : Fin (n + 1)) : ℚ :=
   (a r h - (-1 : ℚ)^r * a r h.rev) / 2
+
+/-- No denominator penalty arises if the source array already satisfies
+the reflection law. This lemma does not infer that law from integrality. -/
+theorem rationalAntisymmetrized_eq_of_reflection {n : ℕ}
+    (a : RationalPoleArray n) (r : ℕ)
+    (hRef : ∀ h : Fin (n + 1), a r h.rev = -((-1 : ℚ)^r) * a r h)
+    (h : Fin (n + 1)) :
+    rationalAntisymmetrized a r h = a r h := by
+  unfold rationalAntisymmetrized
+  rw [hRef h]
+  rcases Nat.even_or_odd r with he | ho
+  · rw [he.neg_one_pow]
+    ring
+  · rw [ho.neg_one_pow]
+    ring
 
 def rationalPoleTotal {n : ℕ} (a : RationalPoleArray n) (r : ℕ) : ℚ :=
   ∑ h : Fin (n + 1), rationalAntisymmetrized a r h
