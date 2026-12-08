@@ -8,7 +8,6 @@ whole.
 
 ```text
 [AN-MONSTER-001] FactorExtrema.Monster.MONSTER_THEOREM
-[AN-MONSTER-002] FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_ROOT
   Evidence: PREPARED_UNVERIFIED at
   eef10a424e2656d351f9c9b9c12aa38f58808783.
   Classification: A-TIER - NOT SURE IF.
@@ -21,14 +20,42 @@ FactorExtrema.Monster.MONSTER_THEOREM
   {n : ℕ} (hn : 1 < n) : ConcreteMonsterPackage n
 ```
 
-The zero-input terminal root is:
+The preferred native request is the smallest work-check that contains the
+actual public theorem and all five direct gate proofs:
+
+```text
+request = monster-direct-propdata-eef10a42-e01-r1
+source  = eef10a424e2656d351f9c9b9c12aa38f58808783
+package = attack-on-primes
+target  = +FactorExtremaMonsterDirectRootWorkCheck:leanArts
+worker  = leaner-e-01
+```
+
+Its exact project dependency chain is:
+
+```text
+FactorExtremaMonsterDirectRootWorkCheck
+  -> FactorExtremaMonsterConcrete
+      -> FactorExtremaMonsterWellFounded
+          -> FactorExtremaMonsterSemantics
+              -> FactorExtremaStructural
+```
+
+This path excludes the generic gate receiver and also excludes the later
+canonical, exact-canonical, and terminal wrapper modules. Those modules may be
+verified independently, but they are not required to certify the public
+`MONSTER_THEOREM` declaration.
+
+## Supplementary stronger package
+
+The zero-input terminal strengthening remains:
 
 ```lean
 FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_ROOT :
   FactorExtrema.Monster.MonsterTerminalPackage
 ```
 
-The exact decisive Worker-1 request is:
+The broader repaired work-check is:
 
 ```text
 request = monster-a-tier-propdata-eef10a42-e01-r1
@@ -38,27 +65,13 @@ target  = +FactorExtremaMonsterATierWorkCheck:leanArts
 worker  = leaner-e-01
 ```
 
-## Receiver-free theorem chain
-
-```text
-FactorExtremaMonsterATierWorkCheck
-  -> FactorExtremaMonsterTerminal
-      -> FactorExtremaMonsterCanonicalExact
-          -> FactorExtremaMonsterCanonical
-              -> FactorExtremaMonsterUniversal
-                  -> FactorExtremaMonsterConcrete
-                      -> FactorExtremaMonsterWellFounded
-                          -> FactorExtremaMonsterSemantics
-                              -> FactorExtremaStructural
-```
-
-The generic five-gate receiver remains isolated in
-`FactorExtremaMonsterSpine` and the separate compatibility module. It is not in
-the public theorem's dependency path.
+It checks canonical and terminal wrappers in addition to the public theorem.
+A failure in those optional wrappers does not by itself refute or invalidate a
+successful exact direct-root work check.
 
 ## Concrete mathematical package
 
-For every `n > 1`, the package proves:
+For every `n > 1`, the public package proves:
 
 ```text
 StructuralFactorPackage n
@@ -82,42 +95,20 @@ satisfies 0 < next < current
 satisfies Omega(next) = Omega(current) - 1
 ```
 
-## Canonical and exact-canonical normal forms
-
-The path-bearing records live in `Type`:
-
-```lean
-CanonicalMonsterNormalFormData n
-ExactCanonicalMonsterNormalFormData n
-```
-
-The public theorem surfaces remain propositions:
-
-```lean
-CanonicalMonsterNormalForm n :=
-  Nonempty (CanonicalMonsterNormalFormData n)
-
-ExactCanonicalMonsterNormalForm n :=
-  Nonempty (ExactCanonicalMonsterNormalFormData n)
-```
-
-This separation repairs the prior invalid attempt to project `Type`-valued
-path fields from a `Prop` structure. It adds no mathematical premise.
-
-The canonical layer proves uniqueness of the ascending and descending prime
-factor lists and residual chains. The exact layer upgrades those data equalities
-to equality of complete `PeelPath` and `WellFoundedPeelPath` objects.
-
-Principal roots:
+The public theorem is assembled directly from:
 
 ```text
-MONSTER_THEOREM_CANONICAL_NORMAL_FORM
-MONSTER_THEOREM_CANONICAL_UNIVERSAL_ROOT
-MONSTER_THEOREM_EXACT_CANONICAL_NORMAL_FORM
-MONSTER_THEOREM_EXACT_CANONICAL_UNIVERSAL_ROOT
-MONSTER_THEOREM_TERMINAL_ROOT
-MONSTER_THEOREM_TERMINAL_POINTWISE
+STRUCTURAL_FACTOR_EXTREMA
+LEAST_PRIME_PEEL_GATE_PROOF
+GREATEST_PRIME_PEEL_GATE_PROOF
+MULTIPLICATIVE_BV_DESCENT_GATE_PROOF
+ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF
+EXPLICIT_COLLAPSE_GATE_PROOF
 ```
+
+No arbitrary `MonsterSpecification`, gate-class premise, selected integer,
+free assembly implication, dummy gate, or theorem-equivalent assumption occurs
+in this proof route.
 
 ## Source closure of BA-038 through BA-042
 
@@ -138,24 +129,40 @@ PREPARED_UNVERIFIED — no longer open paper obligations,
 but not native-verified or finally certified.
 ```
 
+## Source-invariance observation
+
+Static GitHub readback established that the following direct-chain files at the
+pinned request revision remained unchanged through repository revision
+`25719454a67d6b2a87942b4fb079c388e2f84086`:
+
+```text
+FactorExtremaMonsterSemantics.lean
+FactorExtremaMonsterWellFounded.lean
+FactorExtremaMonsterConcrete.lean
+FactorExtremaMonsterDirectRootWorkCheck.lean
+```
+
+This observation does not replace native elaboration. It only establishes that
+later unrelated repository work did not alter the submitted direct theorem
+source.
+
 ## Non-promotion boundary
 
-The obsolete boundary
+The preferred candidate remains unpromoted without all of:
 
 ```text
-MONSTER_THEOREM without inhabitants of all five gate classes
+matching request-bound native FINISHED receipt
+exit code 0
+complete expected declaration readout
+complete reviewed axiom readout
+no sorryAx
+no project research axiom
+exact passing-revision freeze
+separate final-certification authority
 ```
 
-is replaced by:
-
-```text
-The repaired pointwise and terminal Monster roots without a matching
-request-bound native FINISHED exit-0 receipt, complete accepted declaration and
-axiom readouts, an exact passing-revision freeze, and separate final
-certification.
-```
-
-This delta changes source classification only. It does not claim:
+This delta changes source classification and certification routing only. It
+does not claim:
 
 ```text
 native work pass
