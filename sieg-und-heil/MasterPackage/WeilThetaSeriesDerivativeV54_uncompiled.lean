@@ -206,7 +206,9 @@ def thetaPrefactorDerivativeBound : ℝ :=
 theorem thetaPrefactorDerivativeBound_nonneg :
     0≤thetaPrefactorDerivativeBound := by
   unfold thetaPrefactorDerivativeBound
-  positivity
+  exact add_nonneg
+    (div_nonneg thetaDerivativeMajorant_nonneg (by norm_num))
+    (by norm_num)
 
 theorem thetaPrefactor_derivative_norm_bound
     (t : ℝ) (ht : 1≤t) :
