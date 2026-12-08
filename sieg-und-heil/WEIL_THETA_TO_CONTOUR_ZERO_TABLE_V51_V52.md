@@ -168,3 +168,117 @@ New file:
 
 V53 has 142 lines in the read-back version. As with V51–V52, it remains
 uncompiled source.
+
+
+## 7. V54 — derivative of the theta prefactor from the native Fourier series
+
+The native two-variable Jacobi-theta source supplies a Fréchet derivative
+whose (n)-th summand is bounded by
+
+    3*pi*|n|^2*exp(-pi*t*n^2)
+
+on the vertical line (z=0,\ \tau=it). Its sum is dominated, uniformly
+for (t\ge1), by the fixed finite constant
+
+    A_theta = 3*pi * sum_{n in Z} |n|^2*exp(-pi*n^2).
+
+V54 composes this Fréchet derivative with (t\mapsto(0,it)) and restricts
+to the real parameter line. It proves
+
+    ||d/dt thetaRemainder(t)|| <= A_theta.
+
+Together with V50's `||thetaRemainder(t)|| <= 4 exp(-t)`, the quotient
+rule for
+
+    thetaPrefactor(t) = thetaRemainder(t)/(2t)
+
+gives the uniform, deliberately conservative bound
+
+    ||thetaPrefactor'(t)|| <= A_theta/2 + 2,    t >= 1.
+
+This is a fixed summable-series constant, not an unexplained derivative
+hypothesis. V54 does not yet replace the constant by a decimal or rational
+upper enclosure; that optional tightening can be done independently.
+
+New file:
+- `MasterPackage/WeilThetaSeriesDerivativeV54_uncompiled.lean`
+
+## 8. V55 — explicit logarithmic moment-density derivative
+
+Write (L_T=\log(T)/2). The moment weight is
+
+    w_k(t) = (log(t)/2)^k/k!.
+
+The product rule, V54's prefactor derivative bound, and monotonicity on
+(1\le t\le T) give
+
+    ||d/dt momentDensity_k(t)||
+      <= D_k(T)
+      := ((A_theta/2+2)*L_T^k + k*L_T^(k-1))/k!.
+
+For the affine unit-mesh integrand
+
+    f_{T,k}(u) = (T-1)*momentDensity_k(1+(T-1)u),
+
+the derivative bound is therefore
+
+    ||f'_{T,k}(u)|| <= (T-1)^2 * D_k(T),   0<=u<=1.
+
+V55 constructs V53's `MomentUnitDerivativeBound` directly from this
+formula. Hence its mean-value theorem supplies the exact unit-interval
+Lipschitz constant required by V52.
+
+New file:
+- `MasterPackage/WeilThetaMomentDensityV55_uncompiled.lean`
+
+## 9. V56 — finite Gaussian moment nodes
+
+The existing V51 Gaussian-moment module proves
+
+    thetaRemainder(t) = 2*sum_{n>=0} exp(-pi*(n+1)^2*t)
+
+and, for (t\ge1),
+
+    0 <= gaussianSum(t)-finiteGaussian(N,t)
+       <= 2*exp(-(N+1)^2).
+
+It also proves the corresponding pointwise moment-density error. V56
+uses that result to define every V52/V53 mesh-node value as an explicit
+finite Gaussian sum. The node error is no longer an independent field:
+
+    eta_{N,k,T}
+      = (T-1)*2*exp(-(N+1)^2)*(log(T)/2)^k/k!.
+
+Combining this with the V55 derivative constant produces the coefficient
+enclosure
+
+    ||c_k-thetaMoment(T,k)||
+      <= (T-1)^2*D_k(T)/J + eta_{N,k,T}.
+
+Thus the theta-moment side of the V51 contour packet can now be generated
+using only the finite parameters (T,k,J,N) and the separate contour
+node certificate. No abstract moment derivative or coefficient-error
+oracle remains.
+
+The finite Gaussian values are exact Lean expressions involving
+`Real.exp`, not yet rational interval outputs from an external numerical
+evaluator. A machine-readable interval implementation can later replace
+or certify those exact node values. The contour Xi/derivative/quotient
+samples, boundary margin, argument-principle identity, rounded count and
+Hardy sign data also remain separate explicit inputs.
+
+New file:
+- `MasterPackage/WeilThetaGaussianMomentNodesV56_uncompiled.lean`
+
+## 10. Current evidence boundary
+
+V54–V56 are prepared source modules only. There has been no Lean/Lake
+execution. The source-level reductions remove the free moment-density
+derivative and free moment-node-error assumptions, but do not yet provide:
+- rational interval evaluation for the finite Gaussian exponential terms;
+- Xi polynomial and derivative evaluations on the four contour meshes;
+- positive boundary margins and quotient-rounding enclosures;
+- a numerical contour count below the next integer;
+- the Hardy sign-change interval table and its analytic zero correspondence.
+
+All V54–V56 modules retain the `_uncompiled` suffix.
