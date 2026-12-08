@@ -1,6 +1,6 @@
 {
-  "schema": "sieg-und-heil-canonical-v10",
-  "classification": "B_TIER_V31_NATIVE_WORK_PASS_V33_R2_SUBMITTED_V34_PREPARED_UNVERIFIED",
+  "schema": "sieg-und-heil-canonical-v11",
+  "classification": "B_TIER_V31_NATIVE_WORK_PASS_V33_R2_QUEUED_V34_PREPARED_UNVERIFIED",
   "current_source_frontdoor": "MasterPackage.NativeStrippingFrontdoorV33.MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33",
   "current_native_cayley_frontdoor": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33",
   "current_source_frontier": "MasterPackage.NativeStrippingFrontdoorV33.MASTER_FRONTIER_NATIVE_STRIPPING_V33",
@@ -56,7 +56,7 @@
       "use the pinned root-namespace isLittleO_log_rpow_rpow_atTop declaration",
       "name the prime-pattern mass summand before applying Finset.single_le_sum"
     ],
-    "status": "R2_SUBMITTED_UNVERIFIED"
+    "status": "R2_QUEUED_UNVERIFIED"
   },
   "v33_native_stripping": {
     "singular_series_module": "MasterPackage.AffineSingularSeriesPositivityV33",
@@ -67,13 +67,17 @@
     "audit": "MasterPackage.CurrentTopDownAuditV33",
     "audit_source_commit": "d23050902eac16fc09c0c347e69556afbf166010",
     "audit_target": "+MasterPackage.CurrentTopDownAuditV33:leanArts",
-    "status": "R2_SUBMITTED_UNVERIFIED"
+    "status": "R2_QUEUED_UNVERIFIED"
   },
   "v34_provider_reduction": {
     "convergence_module": "MasterPackage.AffineSingularSeriesConvergenceV34_uncompiled",
     "provider_module": "MasterPackage.AffineNativeProviderV34_uncompiled",
     "audit": "MasterPackage.CurrentTopDownAuditV34_uncompiled",
-    "audit_source_commit": "09b2f78f6b0ade6cf9d8251293a82299852166c5",
+    "audit_source_commit": "19e906f20375c747d7af914b6c4e61d3a1256137",
+    "hardening": [
+      "install explicit Fact p.Prime and NeZero p before the common-root ZMod calculation",
+      "retain the _uncompiled filename and no native evidence claim"
+    ],
     "status": "SOURCE_PREPARED_UNCOMPILED"
   },
   "provider_observation": {
@@ -132,10 +136,13 @@
       "source_commit": "d23050902eac16fc09c0c347e69556afbf166010",
       "request_id": "sieg-master-v33-d2305090-e01-r2",
       "scheduler_commit": "c625c2ad7e23417ab6cc4e4c9171c6ff13187c90",
+      "run_id": 47972723405,
+      "job_id": 147162617179,
       "target": "+MasterPackage.CurrentTopDownAuditV33:leanArts",
       "worker": "leaner-e-01",
-      "state": "SUBMITTED",
-      "immediate_observation": "NO_WORKFLOW_RUN_VISIBLE"
+      "state": "QUEUED_AT_SINGLE_OBSERVATION",
+      "preflight": "SUCCESS",
+      "terminal_result": "UNKNOWN"
     },
     "final_certification": "NONE",
     "database_admission": "NONE",
