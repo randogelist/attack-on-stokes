@@ -1,0 +1,102 @@
+{
+  "schema": "port-base-native-work-batch-v8",
+  "branch": "main",
+  "previous": "port-base/PORT_NATIVE_BATCH_07.json",
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "observations": [
+    {
+      "worker": "leaner-e-01",
+      "run": 48016633308,
+      "job": 147307243751,
+      "attempt": 1,
+      "request": "port-base-odd-zeta-analysis-b3201b12-e01-r2-20261208",
+      "source": "b3201b12633f72972bd988cf321d53ef3b019fbc",
+      "target": "+PortBaseAnalysis_uncompiled:leanArts",
+      "phase": "build",
+      "state": "FINISHED",
+      "exit_code": 1,
+      "newly_built": [
+        "OddZeta.Analysis.Contour",
+        "OddZeta.Analysis.CotSeries",
+        "OddZeta.Analysis.Laplace",
+        "OddZeta.Analysis.Stirling"
+      ],
+      "diagnostic": "VerticalLine.lean:88 simp made no progress; 123 convert-generated AddCommGroup instance equality"
+    },
+    {
+      "worker": "leaner-e-02",
+      "run": 48016633308,
+      "job": 147307243813,
+      "attempt": 1,
+      "request": "port-base-odd-zeta-numerics-b3201b12-e02-r2-20261208",
+      "source": "b3201b12633f72972bd988cf321d53ef3b019fbc",
+      "target": "+PortBaseNumerics_uncompiled:leanArts",
+      "phase": "build",
+      "state": "FINISHED",
+      "exit_code": 1,
+      "diagnostic": "SeriesBounds.lean:40 funext failed on convert-generated AddCommMonoid instance equality"
+    }
+  ],
+  "repair": {
+    "source": "ad79fd6dc7a4e194459960e08348fcc5f7564767",
+    "files": [
+      "port-base/OddZeta/Analysis/VerticalLine.lean",
+      "port-base/OddZeta/Numerics/SeriesBounds.lean"
+    ],
+    "changes": [
+      "Use HasDerivAt.congr_deriv for two derivative identities; allow already-simplified Nat subtraction.",
+      "Use HasSum.congr_fun for the artanh series pointwise term identity."
+    ],
+    "classification": "PREPARED_NOT_VERIFIED"
+  },
+  "scheduler_commit": "056d823d24030c981513155de4a82ef8b2683b4c",
+  "requests": [
+    {
+      "request_id": "port-base-odd-zeta-analysis-ad79fd6d-e01-r3-20261208",
+      "repository": "randogelist/attack-on-stokes",
+      "commit": "ad79fd6dc7a4e194459960e08348fcc5f7564767",
+      "package": "port-base",
+      "target": "+PortBaseAnalysis_uncompiled:leanArts",
+      "worker": "leaner-e-01",
+      "verified": true,
+      "state": "SUBMITTED",
+      "compiler_result": "UNKNOWN"
+    },
+    {
+      "request_id": "port-base-odd-zeta-numerics-ad79fd6d-e02-r3-20261208",
+      "repository": "randogelist/attack-on-stokes",
+      "commit": "ad79fd6dc7a4e194459960e08348fcc5f7564767",
+      "package": "port-base",
+      "target": "+PortBaseNumerics_uncompiled:leanArts",
+      "worker": "leaner-e-02",
+      "verified": true,
+      "state": "SUBMITTED",
+      "compiler_result": "UNKNOWN"
+    }
+  ],
+  "initial_front_pass_count": 2,
+  "observed_distinct_imported_modules_built": 19,
+  "solution6r_transitive_port_modules": 88,
+  "milestone": {
+    "requested_signal": "!PORTED!",
+    "required_target": "+PortBaseProjectAdapter_uncompiled:leanArts",
+    "required_declaration": "ZetaOdd.Irrationality.ODD_ZETA_COFINAL_IRRATIONALITY_PORT",
+    "required_evidence": "Exact pinned Lean 4.33 native terminal exit 0 for project adapter importing full Solution6r proof; native axiom readout restricted to ordinary foundational axioms; no new research assumptions, sorryAx, or native_decide trust substitutions.",
+    "signal_emitted": false,
+    "classification": "PORT_WORK_PASS_MILESTONE_NOT_FINAL_CERTIFICATION",
+    "background_polling": false
+  },
+  "held_workers": {
+    "03": "Private-source enrollment unverified.",
+    "04": "Same."
+  },
+  "final_certification": "NOT_ESTABLISHED",
+  "constraints": {
+    "no_polling": true,
+    "no_assistant_local_lean": true,
+    "no_mutation_of_existing_requests": true,
+    "no_provider_pin_change": true,
+    "no_service_or_cache_reset": true,
+    "no_new_research_inputs": true
+  }
+}
