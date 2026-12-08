@@ -1,5 +1,5 @@
 {
-  "schema": "factor-extrema-monster-direct-propdata-evidence-v1",
+  "schema": "factor-extrema-monster-direct-propdata-evidence-v2",
   "classification": "REPAIRED_DIRECT_PUBLIC_ROOT_SUBMITTED_UNVERIFIED",
   "target": {
     "public_declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
@@ -19,6 +19,8 @@
     "request_path": "requests/monster-direct-propdata-eef10a42-e01-r1.json",
     "request_publication_commit": "df274fedcd6b381d99150763b58d401ac80d9892",
     "exact_binding_readback": true,
+    "scheduler_parser_admissibility_checked": true,
+    "ordinary_non_sieg_route": true,
     "state": "SUBMITTED"
   },
   "scope": {
@@ -76,6 +78,31 @@
     "structural_source_files_changed_before_target_source": false,
     "historical_pass_is_current_monster_pass": false
   },
+  "source_invariance": {
+    "audit_file": "attack-on-primes/FACTOR_EXTREMA_MONSTER_DIRECT_SOURCE_INVARIANCE_AUDIT.md",
+    "observed_through_revision": "25719454a67d6b2a87942b4fb079c388e2f84086",
+    "unchanged_direct_chain_files": {
+      "attack-on-primes/FactorExtremaMonsterSemantics.lean": "f24852095b0a646c07e3478bb1393893550de991",
+      "attack-on-primes/FactorExtremaMonsterWellFounded.lean": "0f884630a8c3cbc024ad90b3ee4c5406c5f9e075",
+      "attack-on-primes/FactorExtremaMonsterConcrete.lean": "0a8ee99bd147d6b85813a22da489d60a39fe3bf6",
+      "attack-on-primes/FactorExtremaMonsterDirectRootWorkCheck.lean": "75423e303876faef50e83d97548e411995041e3b"
+    },
+    "invariance_is_native_verification": false
+  },
+  "reader_audit": {
+    "repository": "randogelist/test",
+    "path": "monster-evidence/ReadDirectMonsterNative.ps1",
+    "revision": "2c11999a389d712fadf1db53fee3e2793e3ab254",
+    "exact_binding_checked": true,
+    "finished_required": true,
+    "exit_zero_required": true,
+    "complete_declaration_readout_required": true,
+    "complete_axiom_readout_required": true,
+    "sorryAx_rejected": true,
+    "runs_lean_or_lake": false,
+    "polls_github_or_ci": false,
+    "starts_or_restarts_work": false
+  },
   "static_source_audit": {
     "exact_source_readback": true,
     "lake_target_registered": true,
@@ -125,7 +152,7 @@
     "expected_axiom_readout": false,
     "no_sorryAx": false,
     "no_project_research_axiom": false,
-    "semantic_audit_accepted": false,
+    "strict_descent_audit_accepted": false,
     "dependency_audit_accepted": false,
     "exact_passing_revision_frozen": false,
     "native_work_pass": false,
