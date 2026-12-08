@@ -224,6 +224,6 @@ t_{p,K,i}=\frac{1}{1+a_{p,K}\lambda_{p,K,i}}
 \]
 The case \(a_{p,K}=1\) is the original obstructed normalization. The existence of a scale and subsequence producing a prime-sensitive family satisfying WX05 is not established.
 
-The main theorem consumes WX01, WX02, and WX04–WX08 as one dependent record; WX03 is derived internally from the WX02 rank-lower field by the prepared fixed-prime bridge. The optional all-nine-input theorem consumes WX09 on the very same measure family. The residue-source identification and concrete determinant/statistic readouts still have to be established. Every Lean module is explicitly uncompiled.
+The main theorem consumes WX01, WX02, and WX04–WX08 as one dependent record; WX03 is derived internally from the WX02 rank-lower field by the prepared fixed-prime bridge. The optional WX09 AX-identification extension uses the very same measure family. The residue-source identification and concrete determinant/statistic readouts still have to be established. Every Lean module is explicitly uncompiled.
 
 No obligation is marked proved merely because its interface has been named.
