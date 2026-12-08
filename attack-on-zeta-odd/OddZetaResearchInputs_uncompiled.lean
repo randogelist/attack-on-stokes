@@ -139,8 +139,8 @@ It is ordinary finite-dimensional linear algebra, not an RE input.
 
 /--
 All research-dependent inputs for one selected Pearson parameter instance.
-The finite kernel bridge is included separately because it is elementary
-linear algebra, not an analytic or arithmetic research conjecture.
+The finite rational power-kernel vector is constructed internally by
+rank-nullity in the published Pearson module; it is not an RE input.
 -/
 structure PearsonResearchInstance
     (D : PublishedPearsonParameters) where
