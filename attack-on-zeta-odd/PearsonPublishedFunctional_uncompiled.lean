@@ -105,6 +105,23 @@ structure PearsonSeriesConvergence
             symmetrizedPolynomialValue D P
               ((ν : ℝ) + (j : ℝ) / (b : ℝ))|)
 
+/--
+The same Pearson progression functional evaluated on rational elimination
+weights. This is the comparison functional used to track the common
+denominator introduced by integerization.
+-/
+noncomputable def pearsonFunctionalRat
+    (D : PublishedPearsonParameters) (v : D.PsiB → ℚ)
+    (P : Polynomial ℝ) : ℝ :=
+  (D.A0 : ℝ) *
+    ∑ b : D.PsiB,
+      (v b : ℝ) *
+        ∑ j ∈ Finset.Icc 1 b.1,
+          ∑' ν : ℕ,
+            Rn D ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ)) *
+              symmetrizedPolynomialValue D P
+                ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ))
+
 /-- The weighted arithmetic-progression Pearson functional L_n(P). -/
 noncomputable def pearsonFunctional
     (D : PublishedPearsonParameters) (w : D.PsiB → ℤ)
@@ -118,12 +135,145 @@ noncomputable def pearsonFunctional
               symmetrizedPolynomialValue D P
                 ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ))
 
+/-- The integerized functional is the rational-weight functional scaled by D(v). -/
+theorem pearsonFunctional_integerized_eq_commonDenominator
+    (D : PublishedPearsonParameters) (v : D.PsiB → ℚ)
+    (P : Polynomial ℝ) :
+    pearsonFunctional D (fun b => integerizedKernelWeight v b) P =
+      (kernelWeightDenominator v : ℝ) * pearsonFunctionalRat D v P := by
+  have hweight (b : D.PsiB) :
+      (integerizedKernelWeight v b : ℝ) =
+        (kernelWeightDenominator v : ℝ) * (v b : ℝ) := by
+    exact_mod_cast integerizedKernelWeight_cast v b
+  unfold pearsonFunctional pearsonFunctionalRat
+  calc
+    (D.A0 : ℝ) *
+        ∑ b : D.PsiB,
+          (integerizedKernelWeight v b : ℝ) *
+            ∑ j ∈ Finset.Icc 1 b.1,
+              ∑' ν : ℕ,
+                Rn D ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ)) *
+                  symmetrizedPolynomialValue D P
+                    ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ))
+      =
+      (D.A0 : ℝ) *
+        ∑ b : D.PsiB,
+          ((kernelWeightDenominator v : ℝ) * (v b : ℝ)) *
+            ∑ j ∈ Finset.Icc 1 b.1,
+              ∑' ν : ℕ,
+                Rn D ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ)) *
+                  symmetrizedPolynomialValue D P
+                    ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ)) := by
+        congr 2
+        apply Finset.sum_congr rfl
+        intro b hb
+        rw [hweight b]
+    _ =
+      (D.A0 : ℝ) *
+        ((kernelWeightDenominator v : ℝ) *
+          ∑ b : D.PsiB,
+            (v b : ℝ) *
+              ∑ j ∈ Finset.Icc 1 b.1,
+                ∑' ν : ℕ,
+                  Rn D ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ)) *
+                    symmetrizedPolynomialValue D P
+                      ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ))) := by
+        congr 2
+        rw [Finset.mul_sum]
+    _ = (kernelWeightDenominator v : ℝ) *
+          ((D.A0 : ℝ) *
+            ∑ b : D.PsiB,
+              (v b : ℝ) *
+                ∑ j ∈ Finset.Icc 1 b.1,
+                  ∑' ν : ℕ,
+                    Rn D ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ)) *
+                      symmetrizedPolynomialValue D P
+                        ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ))) := by
+          ring
+
 /-- The Hankel matrix associated with the actual Pearson functional. -/
 noncomputable def pearsonHankel
     (D : PublishedPearsonParameters) (w : D.PsiB → ℤ) (m : ℕ) :
     Matrix (Fin m) (Fin m) ℝ :=
   fun i j =>
     pearsonFunctional D w (Polynomial.X ^ (i.val + j.val))
+
+/-- Hankel matrix associated with rational elimination weights. -/
+noncomputable def pearsonHankelRat
+    (D : PublishedPearsonParameters) (v : D.PsiB → ℚ) (m : ℕ) :
+    Matrix (Fin m) (Fin m) ℝ :=
+  fun i j =>
+    pearsonFunctionalRat D v (Polynomial.X ^ (i.val + j.val))
+
+/-- Determinant associated with the rational-weight Pearson functional. -/
+noncomputable def pearsonDeterminantRat
+    (D : PublishedPearsonParameters) (v : D.PsiB → ℚ) (m : ℕ) : ℝ :=
+  (pearsonHankelRat D v m).det
+
+/-- Integerized and rational-weight Hankel matrices differ by the common scalar. -/
+theorem pearsonHankel_integerized_eq_commonDenominator
+    (D : PublishedPearsonParameters) (v : D.PsiB → ℚ) (m : ℕ) :
+    pearsonHankel D (fun b => integerizedKernelWeight v b) m =
+      (kernelWeightDenominator v : ℝ) • pearsonHankelRat D v m := by
+  ext i j
+  exact pearsonFunctional_integerized_eq_commonDenominator D v
+    (Polynomial.X ^ (i.val + j.val))
+
+/-- The integerized Pearson determinant is D(v)^m times the rational-weight determinant. -/
+theorem pearsonDeterminant_integerized_eq_commonDenominator_pow
+    (D : PublishedPearsonParameters) (v : D.PsiB → ℚ) (m : ℕ) :
+    pearsonDeterminant D (fun b => integerizedKernelWeight v b) m =
+      (kernelWeightDenominator v : ℝ) ^ m * pearsonDeterminantRat D v m := by
+  unfold pearsonDeterminant pearsonDeterminantRat
+  rw [pearsonHankel_integerized_eq_commonDenominator, Matrix.det_smul,
+    Fintype.card_fin]
+
+/-- Rational normalization after integerizing the weights: divide by D(v)^m. -/
+def integerizedPearsonNormalization
+    {D : PublishedPearsonParameters} (v : D.PsiB → ℚ)
+    (normalizationRat : ℕ → ℚ) (m : ℕ) : ℚ :=
+  normalizationRat m / (kernelWeightDenominator v : ℚ) ^ m
+
+/-- The transported normalization remains positive. -/
+theorem integerizedPearsonNormalization_pos
+    {D : PublishedPearsonParameters} (v : D.PsiB → ℚ)
+    (normalizationRat : ℕ → ℚ)
+    (hpos : ∀ m, 0 < normalizationRat m) (m : ℕ) :
+    0 < integerizedPearsonNormalization v normalizationRat m := by
+  unfold integerizedPearsonNormalization
+  have hden : (0 : ℚ) < (kernelWeightDenominator v : ℚ) := by
+    exact_mod_cast kernelWeightDenominator_pos v
+  exact div_pos (hpos m) (pow_pos hden m)
+
+/-- The normalized determinant is invariant under finite denominator clearing. -/
+theorem pearson_normalizedDeterminant_integerization_invariant
+    (D : PublishedPearsonParameters) (v : D.PsiB → ℚ)
+    (normalizationRat : ℕ → ℚ) (m : ℕ) :
+    (integerizedPearsonNormalization v normalizationRat m : ℝ) *
+        pearsonDeterminant D (fun b => integerizedKernelWeight v b) m =
+      (normalizationRat m : ℝ) * pearsonDeterminantRat D v m := by
+  rw [integerizedPearsonNormalization,
+    pearsonDeterminant_integerized_eq_commonDenominator_pow]
+  have hden : ((kernelWeightDenominator v : ℚ) : ℝ) ≠ 0 := by
+    exact_mod_cast (ne_of_gt (kernelWeightDenominator_pos v))
+  push_cast
+  field_simp [hden]
+  ring
+
+/-- A rational integrality certificate transfers unchanged to integerized weights. -/
+theorem integerizedPearson_integrality_of_rat
+    (D : PublishedPearsonParameters) (v : D.PsiB → ℚ)
+    (normalizationRat : ℕ → ℚ) (m : ℕ)
+    (hInt :
+      ∃ z : ℤ,
+        (normalizationRat m : ℝ) * pearsonDeterminantRat D v m = (z : ℝ)) :
+    ∃ z : ℤ,
+      (integerizedPearsonNormalization v normalizationRat m : ℝ) *
+        pearsonDeterminant D (fun b => integerizedKernelWeight v b) m = (z : ℝ) := by
+  obtain ⟨z, hz⟩ := hInt
+  exact ⟨z, by
+    rw [pearson_normalizedDeterminant_integerization_invariant]
+    exact hz⟩
 
 /-- The actual determinant Delta_{n,m}=det(L_n(t^(i+j))). -/
 noncomputable def pearsonDeterminant
