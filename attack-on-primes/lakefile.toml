@@ -88,6 +88,12 @@ name = "DivisorComplement"
 name = "DivisorComplementWorkCheck"
 
 [[lean_lib]]
+name = "FactorExtremaOrbit"
+
+[[lean_lib]]
+name = "FactorExtremaOrbitWorkCheck"
+
+[[lean_lib]]
 name = "FactorExtremaRank"
 
 [[lean_lib]]
