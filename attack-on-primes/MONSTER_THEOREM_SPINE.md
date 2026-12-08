@@ -5,7 +5,7 @@ Target: A-Tier
 Status: `PREPARED_UNVERIFIED_CONDITIONAL_CLOSURE`
 
 This document records the first formal layer of
-`FactorExtrema.Monster.MONSTER_THEOREM`.  The layer is a receiver spine, not an
+`FactorExtrema.Monster.MONSTER_THEOREM`. The layer is a receiver spine, not an
 unconditional theorem.
 
 ## Dependency shape
@@ -21,9 +21,7 @@ MonsterSpecification n
   |-- greatestPrimePeelStatement
   |-- multiplicativeBVDescentStatement
   |-- arithmeticGeometrySpectralStatement
-  |-- explicitCollapseStatement
-  |-- finalConclusion
-  `-- assemble : all five statements -> finalConclusion
+  `-- explicitCollapseStatement
 
 five gate instances
   |-- LeastPrimePeelGate
@@ -36,17 +34,17 @@ five gate instances
                  MonsterSpine
                       |
                       v
-             spec.assemble spine
-                      |
-                      v
               MonsterConclusion
 ```
 
 `MonsterConclusion spec` contains:
 
 1. the existing `StructuralFactorPackage n`;
-2. the exact five-proof `MonsterSpine spec`;
-3. the assembled proof of `spec.finalConclusion`.
+2. the exact five-proof `MonsterSpine spec`.
+
+The `ExplicitCollapseGate` statement is the terminal readout. There is no
+free `assemble` field, no hidden sixth gate, and no separate target-equivalent
+premise in the receiver architecture.
 
 ## Root declarations
 
@@ -60,8 +58,9 @@ closes from an explicit `MonsterSpine`.
 FactorExtrema.Monster.MONSTER_THEOREM
 ```
 
-is the typeclass-facing root.  It packages the five supplied gate instances
-with `MonsterSpine.ofGates` and invokes the explicit closure.
+is the typeclass-facing root. It packages the five supplied gate instances
+with `MonsterSpine.ofGates` and combines them with the existing structural
+factor-extrema package.
 
 ```lean
 FactorExtrema.Monster.MONSTER_CONCLUSION_IFF_SPINE
@@ -76,9 +75,9 @@ conclusion is equivalent to supplying the complete five-gate spine.
 - `FactorExtremaMonsterSpineWorkCheck.lean`
 
 The work-check contains one explicitly labelled
-`DUMMY_ARCHITECTURE_ONLY` specification.  All five dummy statements and its
-final readout are `True`.  It tests typeclass and assembly wiring only.  It is
-not evidence for any mathematical gate.
+`DUMMY_ARCHITECTURE_ONLY` specification. All five dummy statements are `True`.
+It tests typeclass and closure wiring only. It is not evidence for any
+mathematical gate.
 
 ## A-Tier boundary
 
@@ -93,8 +92,9 @@ This spine does **not** construct:
 
 Promotion requires all of the following:
 
-1. freeze the concrete mathematical specification and final theorem statement;
-2. audit `assemble` against target-equivalent or circular premises;
+1. freeze the concrete five-proposition mathematical specification;
+2. verify that `explicitCollapseStatement` is the intended terminal theorem
+   rather than a repackaged assumption;
 3. construct all five gate inhabitants from independent source mathematics;
 4. obtain a request-bound native WSL-Leaner work pass for the exact revision;
 5. inspect the declaration-level axiom and dependency readout;
