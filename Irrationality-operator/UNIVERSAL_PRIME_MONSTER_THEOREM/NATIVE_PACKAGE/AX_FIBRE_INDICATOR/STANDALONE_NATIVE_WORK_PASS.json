@@ -1,0 +1,52 @@
+{
+  "classification": "AX03_STANDALONE_NATIVE_WORK_PASS",
+  "role": "AX03",
+  "declaration": "UniversalPrimeMonsterTheorem.fibreIndicatorWitness_native_candidate",
+  "lean_signature": "∀ (q : ℕ) [inst : Fact (Nat.Prime q)], FibreIndicatorWitness q",
+  "hypotheses": [
+    "Fact q.Prime"
+  ],
+  "unresolved_research_hypotheses": [],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source": "380cc1ff6ac9a3182afb89fb97a1515002e43622",
+  "request": "universal-prime-monster-ax03-standalone-380cc1ff-e03-r1",
+  "scheduler_commit": "f7febfdcbbe0d6c44e210629a1af0e337fa7e489",
+  "package": "Irrationality-operator",
+  "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_FIBRE_INDICATOR.StandaloneWorkCheck:leanArts",
+  "worker": "leaner-e-03",
+  "runner_name": "Leaner-03",
+  "slot": "03",
+  "run": "48177834980",
+  "attempt": "1",
+  "job": "147872644378",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "finished_utc": "2026-12-08T22:36:12.420359+00:00",
+  "observed_via": "request-bound native terminal event and exact declaration and transitive axiom readout in private CI job logs",
+  "job_url": "https://github.com/randogelist/test/actions/runs/48177834980/job/147872644378",
+  "built_modules": [
+    {
+      "name": "UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_FIBRE_INDICATOR.StandaloneSource",
+      "reported_seconds": 28
+    },
+    {
+      "name": "UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_FIBRE_INDICATOR.StandaloneWorkCheck",
+      "reported_seconds": 4.7
+    }
+  ],
+  "project_local_proof_imports": 0,
+  "formal_statement_file": "STANDALONE_SOURCE_PREPARATION.json",
+  "union_lean_file": "StandaloneSource.lean",
+  "native_work_pass": true,
+  "binary_retention": "Native E: build policy; exact compiled artifact readback and packaging not independently established",
+  "compiled_binary_package": null,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "source_binding_note": "Applies only to the exact passing source and target; source readback at 55437da45185b9a4b77c00f03642cb18a1e758f6 matched the prepared standalone files. Does not promote a later source revision or the private exact-degree helper to an independently audited public theorem. The original modular provider is unchanged. The preparation manifest is retained as historical pre-build state. Standalone and original provider declarations must not be imported together."
+}
