@@ -131,7 +131,7 @@ theorem matrix_rank_le_prime {p K : ℕ} (hp : Nat.Prime p) :
       (fun j : Fin (K+1) => j.val / scale p K)
       (by
         intro j hj
-        exact Finset.mem_range.mpr (quotient_lt_prime hp (by omega)))
+        exact Finset.mem_range.mpr (quotient_lt_prime hp (Nat.le_of_lt_succ j.isLt)))
       (by
         intro j hj k hk hEq
         have hjd : scale p K ∣ j.val := (Finset.mem_filter.mp hj).2
