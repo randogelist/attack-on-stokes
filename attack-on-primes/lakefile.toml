@@ -106,6 +106,12 @@ name = "FactorExtremaPrimeSupport"
 name = "FactorExtremaPrimeSupportWorkCheck"
 
 [[lean_lib]]
+name = "FactorExtremaCoatomLaws"
+
+[[lean_lib]]
+name = "FactorExtremaCoatomLawsWorkCheck"
+
+[[lean_lib]]
 name = "FactorExtremaStructural"
 
 [[lean_lib]]
