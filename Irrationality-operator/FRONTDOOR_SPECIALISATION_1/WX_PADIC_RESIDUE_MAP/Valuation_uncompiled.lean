@@ -62,8 +62,7 @@ theorem poleTerm_off_val {p : ℕ} [Fact p.Prime] (hp11 : 11 ≤ p)
     omega
   have h6 : padicValRat p (6 : ℚ) = 0 := by
     change padicValRat p ((6 : ℕ) : ℚ) = 0
-    rw [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hp6]
-    rfl
+    simp only [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hp6, Nat.cast_zero]
   rw [poleTerm_off r t n hrt hn, one_div, padicValRat.inv,
     padicValRat.mul (mul_ne_zero h6ne hdQ) (pow_ne_zero _ hnQ),
     padicValRat.mul h6ne hdQ, padicValRat.pow, h6]
@@ -168,7 +167,7 @@ theorem sum_val_ge_or_zero {ι : Type*} {p : ℕ} [Fact p.Prime]
       · simpa [hz] using hrest
       · rcases hrest with hz | hvs
         · simp [hz, hv]
-        · by_cases hsum : f i + ∑ j ∈ s, f j = 0
+        · by_cases hsum : f i + (∑ j ∈ s, f j) = 0
           · exact Or.inl hsum
           · exact Or.inr ((le_min hv hvs).trans (min_le_padicValRat_add hsum))
 
