@@ -35,10 +35,22 @@
       "candidate_provider": "supplication_02/RelativeLinearProvider.lean"
     },
     {
-      "id": "KX03.03–05",
-      "path": "supplication_03/TaylorSmallEndpoint.lean",
-      "output": "PolynomialTaylorSmall",
-      "status": "OPEN_EXPLICIT_CONDITION"
+      "id": "KX03.03",
+      "path": "supplication_03/CoordinateDisplacementProvider.lean",
+      "output": "kx03_coordinate_displacement",
+      "status": "PROVIDER_PREPARED_UNCOMPILED"
+    },
+    {
+      "id": "KX03.04",
+      "path": "supplication_04/PolynomialQuadraticProvider.lean",
+      "output": "kx03_polynomial_quadratic_bound",
+      "status": "PROVIDER_PREPARED_UNCOMPILED"
+    },
+    {
+      "id": "KX03.05",
+      "path": "supplication_05/TaylorAbsorptionProvider.lean",
+      "output": "kx03_taylor_small_from_growth",
+      "status": "PROVIDER_PREPARED_UNCOMPILED"
     },
     {
       "id": "KX03.06",
@@ -73,6 +85,39 @@
       "LINEAR_SUB_PACKAGE_MAIN.lean"
     ],
     "source_only": true,
+    "native_work_pass": false
+  },
+  "taylor_provider": {
+    "status": "PREPARED_UNCOMPILED",
+    "source": "supplication_05/TaylorAbsorptionProvider.lean",
+    "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.kx03_taylor_small_from_growth",
+    "inputs": [
+      "FullRangeSummability",
+      "MaximalDigitGrowth"
+    ],
+    "modules": [
+      "supplication_03/CoordinateDisplacementProvider.lean",
+      "supplication_04/PolynomialQuadraticProvider.lean",
+      "supplication_05/TaylorAbsorptionProvider.lean"
+    ],
+    "source_only": true,
+    "native_work_pass": false
+  },
+  "native_provider": {
+    "status": "PREPARED_UNCOMPILED",
+    "source": "main-endpoints/NativeProvider.lean",
+    "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.kx03_native",
+    "type": "NumberTheory.FrontdoorSpecialisation2.Kings.KX03IsolationBridge",
+    "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.NATIVE_SUB_PACKAGE_MAIN:leanArts",
+    "upstream_contracts": [
+      "KX01Endpoint",
+      "KX02"
+    ],
+    "upstream_donors": [
+      "ax03_value_uniform_bound",
+      "kx01_maximal_digit_growth_candidate"
+    ],
+    "remaining_local_inputs": [],
     "native_work_pass": false
   }
 }

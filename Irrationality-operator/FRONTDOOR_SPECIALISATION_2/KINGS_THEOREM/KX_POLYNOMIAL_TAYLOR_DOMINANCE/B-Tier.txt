@@ -57,3 +57,27 @@ Aligned receiver: kx03_isolation_bridge_of_taylor
 Only remaining local mathematical condition: PolynomialTaylorSmall.
 Proof source is uncompiled. Do not mark KX03.02 discharged before a matching
 native work pass. The original two-condition work request remains immutable.
+
+KX03.03–05 TAYLOR PROVIDER — PREPARED UNCOMPILED
+
+For S=|d_j-c_j|/q_(j+1), the AX06 signed split and full-family tail
+estimate, applied to each single-coordinate relation, give
+|L_i(d)-L_i(c)| <= 2*dirichletLBound*S. This uses AX03's uniform L bound.
+
+Polynomial induction on C, add, and mul_X proves simultaneous bounds
+|Delta P| <= A*S and |R_P| <= B*S^2 whenever S<=1, with A,B>=0.
+The product remainder is R_(P X_i)=R_P*L_i(c)+Delta P*Delta L_i.
+The frozen finite-support gradient supplies precisely the linear term.
+
+For p=N^(2(j+1)) and a>0, the KX01 maximal digit growth gives eventually
+S*p < min(1,a/(B+1)). Since p>=1 and S>0 at a first difference, this
+implies S<=1 and B*S^2 < a*S/p. Thus PolynomialTaylorSmall is derived.
+
+The native candidate kx03_native has exactly type KX03IsolationBridge.
+It uses kx01_maximal_digit_growth_candidate and the existing AX03 bound
+as source theorem terms; KX01Endpoint and KX02 remain upstream inputs
+inside the public bridge. No local research hypothesis is an argument.
+
+Native work target: +FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.NATIVE_SUB_PACKAGE_MAIN:leanArts
+STATUS: PREPARED_UNCOMPILED. Neither conditional nor unconditional native
+closure is claimed on this revision until a matching native receipt exists.
