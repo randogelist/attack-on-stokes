@@ -94,8 +94,8 @@ theorem FRONTDOOR_T3_CONDITIONAL_OF_ALL_WX
     by_contra hnot
     exact hx.2 (show x ∈ G from ⟨hx.1, hnot⟩)
   have hnull : Measure.hausdorffMeasure s (H b s \ G) = 0 :=
-    le_antisymm ((measure_mono hsub).trans_eq hBadImage) (zero_le _)
-  refine ⟨frontdoor_native b hb, G, Set.diff_subset, hnull, ?_⟩
+    le_antisymm ((measure_mono hsub).trans_eq hBadImage) zero_le
+  refine ⟨frontdoor_native b hb, G, Set.sdiff_subset, hnull, ?_⟩
   intro x hx
   have hxH : x ∈ H b s := hx.1
   refine ⟨conditional_code_exists_of_mem_H b s hxH, ?_⟩
