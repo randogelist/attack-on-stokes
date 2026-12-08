@@ -50,12 +50,15 @@ theorem POSITIVE_UPPER_MASS_TO_COFINAL_PATTERN
     (2 * affinePrimePatternMass S 1 R / δ)
   obtain ⟨X, hXN, hXpos, hWeighted⟩ :=
     hMass (max (max N (R + 1)) (M + 1))
-  have hNX : N ≤ X :=
-    (le_max_of_le_left (le_max_left N (R + 1))).trans hXN
+  have hBase : max (max N (R + 1)) (M + 1) ≤
+      max (max N (R + 1)) (M + 1) := le_rfl
+  have hNbase : N ≤ max (max N (R + 1)) (M + 1) :=
+    le_trans (le_max_left N (R + 1)) (le_max_left _ _)
+  have hMbase : M + 1 ≤ max (max N (R + 1)) (M + 1) :=
+    le_max_right _ _
+  have hNX : N ≤ X := hNbase.trans hXN
   have hRX : R ≤ X := by omega
-  have hMX : M ≤ X := by
-    have : M + 1 ≤ max (max N (R + 1)) (M + 1) := le_max_right _ _
-    omega
+  have hMX : M ≤ X := by omega
   have hContamDist := hN X hNX
   have hContamAbs :
       |affinePrimePowerContamination S 1 X / (X : ℝ)| < δ / 2 := by
@@ -91,6 +94,9 @@ theorem POSITIVE_UPPER_MASS_TO_COFINAL_PATTERN
   rw [hprefix] at hprimeLower
   have hLarge : 2 * affinePrimePatternMass S 1 R / δ < (X : ℝ) := by
     exact hM.trans_le (by exact_mod_cast hMX)
+  have hScaled :
+      2 * affinePrimePatternMass S 1 R < δ * (X : ℝ) :=
+    (div_lt_iff₀ hδ).mp hLarge
   have hUpper :
       affinePrimePatternMass S 1 R / (X : ℝ) < δ / 2 := by
     apply (div_lt_iff₀ hXreal).2
