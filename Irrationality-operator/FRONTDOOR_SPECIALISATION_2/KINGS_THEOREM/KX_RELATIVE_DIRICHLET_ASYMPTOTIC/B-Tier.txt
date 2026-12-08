@@ -28,3 +28,15 @@ Candidate external mathematical hypotheses: none
 Donors: AX01_CLOSURE, ax02_native.zero, AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT_native
 Work target: +FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_RELATIVE_DIRICHLET_ASYMPTOTIC.NATIVE_SUB_PACKAGE_MAIN:leanArts
 Status: PREPARED_UNCOMPILED. No work pass or final certification claimed.
+
+KX02 downstream tail-control adapter (prepared, uncompiled)
+main-endpoints/RelativeTailControl.lean
+  kx02_tail_control_of_band : KX02 -> RelativeShiftTailControl
+main-endpoints/NativeRelativeTailControl.lean
+  kx02_native_tail_control : RelativeShiftTailControl
+One N>=1, a>0 and J control every r>=J and every lag>=0:
+  a/N^(2r) <= |A_g(r)|; 0 < |A_g(r)|;
+  |A_g(r+lag)| <= 3 |A_g(r)| / N^(2lag) <= 3 |A_g(r)|.
+The simpler bound is sufficient to estimate the full maximal-digit tail.
+The original exact KX02 native request is unchanged and remains unobserved.
+No work pass or final certification is claimed for either new adapter.
