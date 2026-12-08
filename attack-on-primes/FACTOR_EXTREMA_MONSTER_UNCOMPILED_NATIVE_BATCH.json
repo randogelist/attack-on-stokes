@@ -1,8 +1,8 @@
 {
-  "schema": "factor-extrema-monster-uncompiled-native-batch-v4",
+  "schema": "factor-extrema-monster-uncompiled-native-batch-v5",
   "classification": "PREPARED_UNSUBMITTED_NATIVE_BATCH",
   "repository": "randogelist/attack-on-stokes",
-  "source_commit": "a74b5e49142bbdcc4e09bfe8fcf410e8593d69e7",
+  "source_commit": "f03c0fd7e5f197a1616dbd269b2e378259393768",
   "package": "attack-on-primes",
   "foundation": {
     "lean": "leanprover/lean4:v4.33.0",
@@ -105,6 +105,22 @@
     },
     {
       "stage": 8,
+      "name": "prime_power_exact_count",
+      "target": "+FactorExtremaMonsterPrimePowerCountWorkCheck_uncompiled:leanArts",
+      "classification_on_exit_zero": "PRIME_POWER_EXACT_COUNT_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+      "required_roots": [
+        "FactorExtrema.Monster.eq_replicate_of_perm_replicate",
+        "FactorExtrema.Monster.primePower_ascendingFactors_eq_replicate",
+        "FactorExtrema.Monster.primePower_primeFactorPermutationFinset_eq_singleton",
+        "FactorExtrema.Monster.primePower_primeFactorPermutationCount_eq_one",
+        "FactorExtrema.Monster.primePower_peelPath_unique",
+        "FactorExtrema.Monster.primePower_wellFoundedPeelPath_unique",
+        "FactorExtrema.Monster.PRIME_POWER_PATH_CARDINALITY_TRIPLE",
+        "FactorExtrema.Monster.MONSTER_THEOREM_EXTREMAL_COUNT_TERMINAL_ROOT"
+      ]
+    },
+    {
+      "stage": 9,
       "name": "multinomial_conditional_boundary",
       "target": "+FactorExtremaMonsterMultinomialWorkCheck_uncompiled:leanArts",
       "classification_on_exit_zero": "MULTINOMIAL_CONDITIONAL_BOUNDARY_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
@@ -122,8 +138,8 @@
   ],
   "dependency_order": {
     "linear_import_chain": true,
-    "preferred_diagnostic_order": [1, 2, 3, 4, 5, 6, 7, 8],
-    "strongest_unconditional_target": "+FactorExtremaMonsterSquarefreeCountWorkCheck_uncompiled:leanArts",
+    "preferred_diagnostic_order": [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "strongest_unconditional_target": "+FactorExtremaMonsterPrimePowerCountWorkCheck_uncompiled:leanArts",
     "strongest_chain_target": "+FactorExtremaMonsterMultinomialWorkCheck_uncompiled:leanArts",
     "strongest_chain_target_is_conditional": true,
     "separate_work_checks_retained_for_fault_localization": true
