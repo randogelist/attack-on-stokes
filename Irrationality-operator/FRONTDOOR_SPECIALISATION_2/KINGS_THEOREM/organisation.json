@@ -227,5 +227,41 @@
       "LinearDominanceFromBounds",
       "TaylorSmallFromGrowth"
     ]
+  },
+  "coarse_conditional": {
+    "target": "Coarse_Target_Theorem.lean",
+    "declaration": "KINGS_THEOREM_COARSE",
+    "target_proposition": "KINGS_THEOREM_TARGET",
+    "status": "PREPARED_UNCOMPILED",
+    "inputs": [
+      "CoarseParentFrontdoor",
+      "CoarseCodeAdmission",
+      "FullRangeSummability",
+      "CoarseFullCodeIndependence K",
+      "TrdegTransfer K"
+    ],
+    "folder": "NATIVE_PACKAGE/COARSE",
+    "entrypoint": "NATIVE_PACKAGE/COARSE/SUB_PACKAGE_MAIN.lean",
+    "node_map": {
+      "KX01": [
+        "CoarseCodeAdmission",
+        "FullRangeSummability"
+      ],
+      "KX02-KX04": [
+        "CoarseFullCodeIndependence"
+      ],
+      "KX05": [
+        "coarse_kx05_uniform"
+      ],
+      "KX06": [
+        "TrdegTransfer"
+      ],
+      "KX07": [
+        "KINGS_THEOREM_coarse_of_uniform",
+        "KINGS_THEOREM_COARSE_CONDITIONAL_CLOSURE"
+      ]
+    },
+    "detailed_target_preserved": true,
+    "preferred_initial_work_check": true
   }
 }

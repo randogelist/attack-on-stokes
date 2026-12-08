@@ -91,3 +91,23 @@ unchanged. This is a new source candidate, not a work pass.
 
 Future native target, separately bound to its published source:
 `+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.NATIVE_PACKAGE.AnalyticReceiver_uncompiled:leanArts`
+
+## Coarse first-pass route
+
+The operator requested a coarse conditional closure before detailed discharge.
+The isolated `NATIVE_PACKAGE/COARSE` subtree now contains the broad conditions,
+the countable real exceptional-set receiver, and final capstone. Its only
+project import outside that subtree is the frozen Core_uncompiled vocabulary.
+The original nine-input target and reduced candidates are retained.
+
+The public theorem `KINGS_THEOREM_COARSE` has five explicit inputs:
+CoarseParentFrontdoor, CoarseCodeAdmission, FullRangeSummability,
+CoarseFullCodeIndependence K, and TrdegTransfer K. No final theorem or
+unconditional algebraic independence is inserted as an axiom.
+The coarse full-code independence input deliberately packages KX02–KX04.
+
+Exact first-pass native target:
+`+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Coarse_Target_Theorem:leanArts`
+
+Classification: PREPARED_CONDITIONAL_SOURCE_UNCOMPILED. Matching native
+work evidence is required before emitting a conditional formal closure sign.

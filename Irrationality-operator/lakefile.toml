@@ -204,6 +204,7 @@ globs = [
   "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_FULL_FRONTDOOR_TRANSFER.+",
   "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Target_Theorem",
   "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Reduced_Target_Theorem",
+  "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Coarse_Target_Theorem",
 ]
 
 # Universal Prime Monster: opt-in conditional source; unchanged default target.

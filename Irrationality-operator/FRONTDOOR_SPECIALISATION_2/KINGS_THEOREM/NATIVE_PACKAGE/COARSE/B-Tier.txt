@@ -1,0 +1,22 @@
+KINGS_THEOREM COARSE CONDITIONAL SPINE
+Goal: first integrated conditional native work check, not unconditionality.
+The frozen KINGS_THEOREM_TARGET in ../Core_uncompiled.lean remains unchanged.
+
+Conditions.lean:
+  KX01: CoarseCodeAdmission and existing FullRangeSummability.
+  KX02-KX04: CoarseFullCodeIndependence K.
+  KX07: CoarseParentFrontdoor.
+Exclusion.lean:
+  KX05: countable image of full-code exceptional set; transport all sigma
+  through unchanged digit sequences; yields UniformAlgebraicIndependence K.
+Receiver.lean:
+  KX06: existing TrdegTransfer K is explicit.
+  KX07: assemble parent, summability, uniform exclusion and trdeg.
+SUB_PACKAGE_MAIN.lean:
+  Five-input coarse closure, no assumed final theorem.
+../../Coarse_Target_Theorem.lean:
+  public conditional capstone KINGS_THEOREM_COARSE.
+
+No detailed KX module is imported. The detailed and reduced receivers remain
+independent candidates. Every condition requires later theorem-backed discharge.
+Prepared source is not a native work pass.
