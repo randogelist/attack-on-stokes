@@ -178,10 +178,11 @@ theorem MOMENT_WEIGHT_RATIONAL_ENCLOSURE
         (momentWeightUpper t N k:ℚ) := by
   have hlog := LOG_HALF_RATIONAL_ENCLOSURE t ht N
   have hlowNonneg : 0≤logHalfPartial t N := by
-    have h := LOG_HALF_UPPER_NONNEG t ht N
-    unfold logHalfUpper at h
-    have htail := logHalfTailRadius_nonneg t ht N
-    linarith
+    unfold logHalfPartial
+    exact Finset.sum_nonneg fun i _hi => by
+      exact div_nonneg
+        (pow_nonneg (logHalfCoordinate_nonneg t ht) _)
+        (by positivity)
   have hupperNonneg := LOG_HALF_UPPER_NONNEG t ht N
   have hlowNonnegReal : 0≤(logHalfPartial t N:ℝ) := by exact_mod_cast hlowNonneg
   have hupperNonnegReal : 0≤(logHalfUpper t N:ℝ) := by exact_mod_cast hupperNonneg
