@@ -220,6 +220,24 @@ name = "FactorExtremaMonsterTerminalWorkCheck"
 name = "FactorExtremaMonsterATierWorkCheck"
 
 [[lean_lib]]
+name = "FactorExtremaMonsterExpanded_uncompiled"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterExpandedWorkCheck_uncompiled"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterAllPaths_uncompiled"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterAllPathsWorkCheck_uncompiled"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterPathIsomorphism_uncompiled"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled"
+
+[[lean_lib]]
 name = "MersenneShortenedHarness"
 
 [[lean_lib]]
