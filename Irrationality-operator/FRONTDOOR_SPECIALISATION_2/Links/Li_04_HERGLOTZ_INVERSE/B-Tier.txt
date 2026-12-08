@@ -1,0 +1,10 @@
+Li_04 | HERGLOTZ_INVERSE
+Package: Links
+Parent: KINGS_THEOREM
+Legacy identity: KH04
+Requires: Li_02
+Statement: Analytic resolvent, moment and fixed-base code recovery.
+Derivation source: ../../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md
+Derivation section: KH04
+Status: B-Tier analytical index, not native-verified.
+Retain donor derivation and hypotheses exactly.

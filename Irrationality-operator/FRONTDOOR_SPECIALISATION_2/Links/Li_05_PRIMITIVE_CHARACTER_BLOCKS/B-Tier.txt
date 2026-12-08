@@ -1,0 +1,10 @@
+Li_05 | PRIMITIVE_CHARACTER_BLOCKS
+Package: Links
+Parent: KINGS_THEOREM
+Legacy identity: KH05
+Requires: Li_01, Li_02, Li_03, Li_04
+Statement: Compatible positive matrix-valued realizations of all primitive-character coordinates.
+Derivation source: ../../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md
+Derivation section: KH05
+Status: B-Tier analytical index, not native-verified.
+Retain donor derivation and hypotheses exactly.

@@ -1,0 +1,10 @@
+Li_08 | COEFFICIENT_SUPPORT_RANK
+Package: Links
+Parent: KINGS_THEOREM
+Legacy identity: KH08
+Requires: Li_07
+Statement: Normalized residue recovery and support-cardinality/Hankel-rank equivalence for weighted measures.
+Derivation source: ../../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md
+Derivation section: KH08
+Status: B-Tier analytical index, not native-verified.
+Retain donor derivation and hypotheses exactly.

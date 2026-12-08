@@ -1,0 +1,10 @@
+Li_01 | DIRICHLET_DEFORMATION
+Package: Links
+Parent: KINGS_THEOREM
+Legacy identity: KH01
+Requires: FDSP_2 definitions
+Statement: Exact deformation of primitive Dirichlet L-series and absolute summability.
+Derivation source: ../../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md
+Derivation section: KH01
+Status: B-Tier analytical index, not native-verified.
+Retain donor derivation and hypotheses exactly.

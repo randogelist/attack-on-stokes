@@ -1,0 +1,10 @@
+Li_11 | SPECTRAL_COUNTING_DUALITY
+Package: Links
+Parent: KINGS_THEOREM
+Legacy identity: KH11
+Requires: Li_08
+Statement: Reversible counting asymptotics and power-saving error transfer under the stated growth bound.
+Derivation source: ../../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md
+Derivation section: KH11
+Status: B-Tier analytical index, not native-verified.
+Retain donor derivation and hypotheses exactly.

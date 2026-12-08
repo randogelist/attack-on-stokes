@@ -1,0 +1,10 @@
+Li_07 | FOURFOLD_ASSEMBLY
+Package: Links
+Parent: KINGS_THEOREM
+Legacy identity: KH07
+Requires: Li_01, Li_02, Li_03, Li_04, Li_05, Li_06
+Statement: Fourfold representation assembly; exact Master arithmetic identification remains separate.
+Derivation source: ../../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md
+Derivation section: KH07
+Status: B-Tier analytical index, not native-verified.
+Retain donor derivation and hypotheses exactly.

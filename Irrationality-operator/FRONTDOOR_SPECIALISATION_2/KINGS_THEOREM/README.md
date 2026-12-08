@@ -76,3 +76,7 @@ optional survivor-geometry companion is not independently verified by this recei
 ## ROYAL_COURT_IDENTITIES
 
 Additive successor: [KINGS_CARDINAL_SPECTRUM_THEOREM](../ROYAL_COURT_IDENTITIES/TARGET.md), with [CS01–CS07](../ROYAL_COURT_IDENTITIES/README.md). B-Tier indexed; separate native and certification gates. This does not alter the original KINGS target or its receipt.
+
+## Links
+
+[Links](../Links/README.md) is the companion identity package, using the canonical names `Li_01`–`Li_12` for the previous KH01–KH12 derivation nodes. The original fourfold representation and spectral arithmetic duality files remain the proof sources. This extension does not alter KX01–KX07, the Royal Court identities, the King theorem, or its source-bound work receipt.

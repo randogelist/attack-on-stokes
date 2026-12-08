@@ -106,6 +106,17 @@
       "status": "B_TIER_INDEXED",
       "parent": "KINGS_THEOREM",
       "native_work_pass": false
+    },
+    {
+      "id": "Links",
+      "folder": "Links",
+      "parent": "KINGS_THEOREM",
+      "identity_prefix": "Li_",
+      "identity_range": "Li_01–Li_12",
+      "target": "Links/B-Tier.txt",
+      "organisation": "Links/organisation.json",
+      "status": "B_TIER_ANALYTICAL_INDEX_NOT_NATIVE_VERIFIED",
+      "native_work_pass": false
     }
   ]
 }

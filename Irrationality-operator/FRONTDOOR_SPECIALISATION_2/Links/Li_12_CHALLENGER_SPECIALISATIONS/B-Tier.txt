@@ -1,0 +1,10 @@
+Li_12 | CHALLENGER_SPECIALISATIONS
+Package: Links
+Parent: KINGS_THEOREM
+Legacy identity: KH12
+Requires: Li_08, Li_11
+Statement: Spectral reformulations of arithmetic Challenger predicates; their truth and exact remaining AHVR/RH bridges are not supplied.
+Derivation source: ../../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md
+Derivation section: KH12
+Status: B-Tier analytical index, not native-verified.
+Retain donor derivation and hypotheses exactly.

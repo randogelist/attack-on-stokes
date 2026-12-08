@@ -1,0 +1,10 @@
+Li_10 | MASTER_V16_MARKED_PROFILE
+Package: Links
+Parent: KINGS_THEOREM
+Legacy identity: KH10
+Requires: Li_09
+Statement: Exact sampling and uniform-truncation adapter for bounded matching moment families; not an entire analytic function.
+Derivation source: ../../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md
+Derivation section: KH10
+Status: B-Tier analytical index, not native-verified.
+Retain donor derivation and hypotheses exactly.

@@ -1,0 +1,10 @@
+Li_02 | GP_HVR
+Package: Links
+Parent: KINGS_THEOREM
+Legacy identity: KH02
+Requires: Li_01
+Statement: Positive trace-class GP/HVR coordinate equality.
+Derivation source: ../../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md
+Derivation section: KH02
+Status: B-Tier analytical index, not native-verified.
+Retain donor derivation and hypotheses exactly.

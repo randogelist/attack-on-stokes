@@ -1,0 +1,206 @@
+{
+  "package": "Links",
+  "parent": "KINGS_THEOREM",
+  "prefix": "Li_",
+  "legacy_prefix": "KH",
+  "source_parent": "3acf350d7eb1161aea25c3b70c36be3092e1f347",
+  "roots": [
+    {
+      "id": "KINGS_GP_HVR_BKQR_HERGLOTZ",
+      "nodes": [
+        "Li_01",
+        "Li_02",
+        "Li_03",
+        "Li_04",
+        "Li_05",
+        "Li_06",
+        "Li_07"
+      ],
+      "source": "KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md",
+      "source_commit": "fc1223db0724a86d41c859822d1225d385921d37"
+    },
+    {
+      "id": "KINGS_SPECTRAL_ARITHMETIC_DUALITY",
+      "nodes": [
+        "Li_08",
+        "Li_09",
+        "Li_10",
+        "Li_11",
+        "Li_12"
+      ],
+      "source": "KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md",
+      "source_commit": "3acf350d7eb1161aea25c3b70c36be3092e1f347"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "Li_01",
+      "legacy_id": "KH01",
+      "title": "DIRICHLET_DEFORMATION",
+      "folder": "Li_01_DIRICHLET_DEFORMATION",
+      "requires": [],
+      "statement": "Exact deformation of primitive Dirichlet L-series and absolute summability.",
+      "source": "../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md",
+      "source_section": "KH01",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_02",
+      "legacy_id": "KH02",
+      "title": "GP_HVR",
+      "folder": "Li_02_GP_HVR",
+      "requires": [
+        "Li_01"
+      ],
+      "statement": "Positive trace-class GP/HVR coordinate equality.",
+      "source": "../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md",
+      "source_section": "KH02",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_03",
+      "legacy_id": "KH03",
+      "title": "BKQR_HANKEL",
+      "folder": "Li_03_BKQR_HANKEL",
+      "requires": [
+        "Li_02"
+      ],
+      "statement": "Complete-monotonicity tower and strict Hankel positivity for the unweighted King measure.",
+      "source": "../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md",
+      "source_section": "KH03",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_04",
+      "legacy_id": "KH04",
+      "title": "HERGLOTZ_INVERSE",
+      "folder": "Li_04_HERGLOTZ_INVERSE",
+      "requires": [
+        "Li_02"
+      ],
+      "statement": "Analytic resolvent, moment and fixed-base code recovery.",
+      "source": "../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md",
+      "source_section": "KH04",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_05",
+      "legacy_id": "KH05",
+      "title": "PRIMITIVE_CHARACTER_BLOCKS",
+      "folder": "Li_05_PRIMITIVE_CHARACTER_BLOCKS",
+      "requires": [
+        "Li_01",
+        "Li_02",
+        "Li_03",
+        "Li_04"
+      ],
+      "statement": "Compatible positive matrix-valued realizations of all primitive-character coordinates.",
+      "source": "../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md",
+      "source_section": "KH05",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_06",
+      "legacy_id": "KH06",
+      "title": "CUTOFF_CONVERGENCE",
+      "folder": "Li_06_CUTOFF_CONVERGENCE",
+      "requires": [
+        "Li_02",
+        "Li_03",
+        "Li_04"
+      ],
+      "statement": "Cutoff bounds and reversible convergence of moments, transforms and measures.",
+      "source": "../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md",
+      "source_section": "KH06",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_07",
+      "legacy_id": "KH07",
+      "title": "FOURFOLD_ASSEMBLY",
+      "folder": "Li_07_FOURFOLD_ASSEMBLY",
+      "requires": [
+        "Li_01",
+        "Li_02",
+        "Li_03",
+        "Li_04",
+        "Li_05",
+        "Li_06"
+      ],
+      "statement": "Fourfold representation assembly; exact Master arithmetic identification remains separate.",
+      "source": "../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md",
+      "source_section": "KH07",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_08",
+      "legacy_id": "KH08",
+      "title": "COEFFICIENT_SUPPORT_RANK",
+      "folder": "Li_08_COEFFICIENT_SUPPORT_RANK",
+      "requires": [
+        "Li_07"
+      ],
+      "statement": "Normalized residue recovery and support-cardinality/Hankel-rank equivalence for weighted measures.",
+      "source": "../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md",
+      "source_section": "KH08",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_09",
+      "legacy_id": "KH09",
+      "title": "FINITE_BKQR_HERGLOTZ",
+      "folder": "Li_09_FINITE_BKQR_HERGLOTZ",
+      "requires": [
+        "Li_03",
+        "Li_04",
+        "Li_08"
+      ],
+      "statement": "Quantitative finite Bernstein reconstruction of the analytic Herglotz transform.",
+      "source": "../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md",
+      "source_section": "KH09",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_10",
+      "legacy_id": "KH10",
+      "title": "MASTER_V16_MARKED_PROFILE",
+      "folder": "Li_10_MASTER_V16_MARKED_PROFILE",
+      "requires": [
+        "Li_09"
+      ],
+      "statement": "Exact sampling and uniform-truncation adapter for bounded matching moment families; not an entire analytic function.",
+      "source": "../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md",
+      "source_section": "KH10",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_11",
+      "legacy_id": "KH11",
+      "title": "SPECTRAL_COUNTING_DUALITY",
+      "folder": "Li_11_SPECTRAL_COUNTING_DUALITY",
+      "requires": [
+        "Li_08"
+      ],
+      "statement": "Reversible counting asymptotics and power-saving error transfer under the stated growth bound.",
+      "source": "../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md",
+      "source_section": "KH11",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_12",
+      "legacy_id": "KH12",
+      "title": "CHALLENGER_SPECIALISATIONS",
+      "folder": "Li_12_CHALLENGER_SPECIALISATIONS",
+      "requires": [
+        "Li_08",
+        "Li_11"
+      ],
+      "statement": "Spectral reformulations of arithmetic Challenger predicates; their truth and exact remaining AHVR/RH bridges are not supplied.",
+      "source": "../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md",
+      "source_section": "KH12",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    }
+  ],
+  "native_work_pass": false,
+  "final_certification": false
+}

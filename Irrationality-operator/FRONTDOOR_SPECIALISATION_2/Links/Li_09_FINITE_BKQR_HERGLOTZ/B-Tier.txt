@@ -1,0 +1,10 @@
+Li_09 | FINITE_BKQR_HERGLOTZ
+Package: Links
+Parent: KINGS_THEOREM
+Legacy identity: KH09
+Requires: Li_03, Li_04, Li_08
+Statement: Quantitative finite Bernstein reconstruction of the analytic Herglotz transform.
+Derivation source: ../../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md
+Derivation section: KH09
+Status: B-Tier analytical index, not native-verified.
+Retain donor derivation and hypotheses exactly.

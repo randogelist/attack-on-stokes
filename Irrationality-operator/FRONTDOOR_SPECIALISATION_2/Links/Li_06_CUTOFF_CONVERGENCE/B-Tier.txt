@@ -1,0 +1,10 @@
+Li_06 | CUTOFF_CONVERGENCE
+Package: Links
+Parent: KINGS_THEOREM
+Legacy identity: KH06
+Requires: Li_02, Li_03, Li_04
+Statement: Cutoff bounds and reversible convergence of moments, transforms and measures.
+Derivation source: ../../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md
+Derivation section: KH06
+Status: B-Tier analytical index, not native-verified.
+Retain donor derivation and hypotheses exactly.

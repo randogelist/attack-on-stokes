@@ -1,0 +1,89 @@
+Links | B-Tier identity construction index
+Parent: KINGS_THEOREM
+Names: Li_01–Li_12. Historical KH nodes are preserved.
+
+Li_01 DIRICHLET_DEFORMATION
+  Legacy: KH01
+  Requires: FDSP_2 definitions
+  Identity: Exact deformation of primitive Dirichlet L-series and absolute summability.
+  Derivation: ../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md (KH01)
+  Status: on-paper derivation; not native-verified.
+
+Li_02 GP_HVR
+  Legacy: KH02
+  Requires: Li_01
+  Identity: Positive trace-class GP/HVR coordinate equality.
+  Derivation: ../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md (KH02)
+  Status: on-paper derivation; not native-verified.
+
+Li_03 BKQR_HANKEL
+  Legacy: KH03
+  Requires: Li_02
+  Identity: Complete-monotonicity tower and strict Hankel positivity for the unweighted King measure.
+  Derivation: ../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md (KH03)
+  Status: on-paper derivation; not native-verified.
+
+Li_04 HERGLOTZ_INVERSE
+  Legacy: KH04
+  Requires: Li_02
+  Identity: Analytic resolvent, moment and fixed-base code recovery.
+  Derivation: ../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md (KH04)
+  Status: on-paper derivation; not native-verified.
+
+Li_05 PRIMITIVE_CHARACTER_BLOCKS
+  Legacy: KH05
+  Requires: Li_01, Li_02, Li_03, Li_04
+  Identity: Compatible positive matrix-valued realizations of all primitive-character coordinates.
+  Derivation: ../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md (KH05)
+  Status: on-paper derivation; not native-verified.
+
+Li_06 CUTOFF_CONVERGENCE
+  Legacy: KH06
+  Requires: Li_02, Li_03, Li_04
+  Identity: Cutoff bounds and reversible convergence of moments, transforms and measures.
+  Derivation: ../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md (KH06)
+  Status: on-paper derivation; not native-verified.
+
+Li_07 FOURFOLD_ASSEMBLY
+  Legacy: KH07
+  Requires: Li_01, Li_02, Li_03, Li_04, Li_05, Li_06
+  Identity: Fourfold representation assembly; exact Master arithmetic identification remains separate.
+  Derivation: ../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/B-Tier.md (KH07)
+  Status: on-paper derivation; not native-verified.
+
+Li_08 COEFFICIENT_SUPPORT_RANK
+  Legacy: KH08
+  Requires: Li_07
+  Identity: Normalized residue recovery and support-cardinality/Hankel-rank equivalence for weighted measures.
+  Derivation: ../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md (KH08)
+  Status: on-paper derivation; not native-verified.
+
+Li_09 FINITE_BKQR_HERGLOTZ
+  Legacy: KH09
+  Requires: Li_03, Li_04, Li_08
+  Identity: Quantitative finite Bernstein reconstruction of the analytic Herglotz transform.
+  Derivation: ../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md (KH09)
+  Status: on-paper derivation; not native-verified.
+
+Li_10 MASTER_V16_MARKED_PROFILE
+  Legacy: KH10
+  Requires: Li_09
+  Identity: Exact sampling and uniform-truncation adapter for bounded matching moment families; not an entire analytic function.
+  Derivation: ../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md (KH10)
+  Status: on-paper derivation; not native-verified.
+
+Li_11 SPECTRAL_COUNTING_DUALITY
+  Legacy: KH11
+  Requires: Li_08
+  Identity: Reversible counting asymptotics and power-saving error transfer under the stated growth bound.
+  Derivation: ../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md (KH11)
+  Status: on-paper derivation; not native-verified.
+
+Li_12 CHALLENGER_SPECIALISATIONS
+  Legacy: KH12
+  Requires: Li_08, Li_11
+  Identity: Spectral reformulations of arithmetic Challenger predicates; their truth and exact remaining AHVR/RH bridges are not supplied.
+  Derivation: ../KINGS_THEOREM/KINGS_GP_HVR_BKQR_HERGLOTZ/SPECTRAL_ARITHMETIC_DUALITY.md (KH12)
+  Status: on-paper derivation; not native-verified.
+
+No Challenger proof or formal evidence is promoted.

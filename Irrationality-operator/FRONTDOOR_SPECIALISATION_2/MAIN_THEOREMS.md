@@ -23,3 +23,7 @@ original source commit; the aligned target remains a separate work check.
 
 [KINGS_CARDINAL_SPECTRUM_THEOREM](ROYAL_COURT_IDENTITIES/TARGET.md) · [CS01–CS07 construction index](ROYAL_COURT_IDENTITIES/README.md).
 B-Tier indexed only. Reuses the KINGS donor at 3fac855b3e2f7ca139fc0705f389ef75644b4432 without modifying the existing KINGS theorem or receipts.
+
+## Links — King representation and arithmetic identities
+
+[Links](Links/README.md) · [Li_01–Li_12](Links/B-Tier.txt). The separate companion package indexes the fourfold representation and spectral arithmetic duality previously recorded as KH01–KH12. The donor proofs and King target are preserved; no Challenger closure or native verification is claimed.
