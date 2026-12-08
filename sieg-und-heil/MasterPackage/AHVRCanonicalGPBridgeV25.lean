@@ -27,7 +27,7 @@ bridge.  Singular-series multiplicability remains a separate arithmetic input.
 structure OnePointZeroPresentationAndSingularSeriesBridges
     (U : UniversalCompletedLFamily)
     (AX : MinimalAXInputs)
-    (M : HausdorffMomentData) : Prop where
+    (M : HausdorffMomentData) where
   ZERO_LINE_PRESENTATION :
     ZeroLineTaskPresentation U
   ONE_POINT :
