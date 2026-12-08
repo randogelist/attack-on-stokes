@@ -169,7 +169,7 @@ theorem sum_val_ge_or_zero {ι : Type*} {p : ℕ} [Fact p.Prime]
         · simp [hz, hv]
         · by_cases hsum : f i + (∑ j ∈ s, f j) = 0
           · exact Or.inl hsum
-          · exact Or.inr ((le_min hv hvs).trans (min_le_padicValRat_add hsum))
+          · exact Or.inr ((le_min hv hvs).trans (padicValRat.min_le_padicValRat_add hsum))
 
 def deepSum (p K r t : ℕ) : ℚ :=
   ∑ n ∈ Finset.range K, deepTerm p K r t n
