@@ -8,9 +8,9 @@ Lemma 3.1 and Proposition 3.2.
 
 The integer-weight normalization is d_n^(s*m)/(prod_i f_(n,i))^2,
 where d_n=lcm(1,...,n) and f_(n,i)=n!^(i/n)*(i%n)!.
-The determinant algebra is internal. The source moment integrality
-and identification of the transformed Hankel entries with the actual
-Pochhammer-product functionals remain explicit, separate obligations.
+The determinant algebra is internal. The transformed-Hankel readout is
+now derived from the existing absolute-convergence input (TRANS_63).
+The source moment integrality remains an explicit arithmetic obligation.
 The integer-weight source estimate transports to the rational-weight
 receiver by multiplication of its normalizer by D(v)^m.
 -/
@@ -202,6 +202,222 @@ def PearsonPochhammerBasisReadout (D : PublishedPearsonParameters)
     transformedHankel D W m i j =
       pearsonFunctional D (fun b => integerizedKernelWeight W.weight b)
         (sourceBasis D.n i.val * sourceBasis D.n j.val)
+
+/-! ## TRANS_63 — finite-basis linearity from absolute convergence -/
+
+/-- Summand of one arithmetic progression, before the outer finite weights. -/
+private def progressionTerm (D : PublishedPearsonParameters)
+    (P : Polynomial ℝ) (b j ν : ℕ) : ℝ :=
+  Rn D ((ν : ℝ) + (j : ℝ) / (b : ℝ)) *
+    symmetrizedPolynomialValue D P ((ν : ℝ) + (j : ℝ) / (b : ℝ))
+
+private def progressionBlock (D : PublishedPearsonParameters)
+    (P : Polynomial ℝ) (b : ℕ) : ℝ :=
+  ∑ j ∈ Finset.Icc 1 b, ∑' ν : ℕ, progressionTerm D P b j ν
+
+/-- Each summand is linear in the polynomial, without a convergence premise. -/
+private theorem progressionTerm_finset_combination {ι : Type*}
+    (D : PublishedPearsonParameters) (s : Finset ι)
+    (c : ι → ℝ) (P : ι → Polynomial ℝ) (b j ν : ℕ) :
+    progressionTerm D (∑ i ∈ s, C (c i) * P i) b j ν =
+      ∑ i ∈ s, c i * progressionTerm D (P i) b j ν := by
+  unfold progressionTerm symmetrizedPolynomialValue
+  simp only [Polynomial.eval_finset_sum, Polynomial.eval_mul, Polynomial.eval_C]
+  rw [← Finset.sum_add_distrib, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
+
+/-- The absolutely convergent monomial series permit finite combinations
+to be interchanged with the infinite progression sum. -/
+private theorem progression_tsum_finset_combination {ι : Type*}
+    (D : PublishedPearsonParameters) (w : D.PsiB → ℤ)
+    (A : PearsonSeriesConvergence D w)
+    (s : Finset ι) (c : ι → ℝ) (P : ι → Polynomial ℝ)
+    (hP : ∀ i ∈ s, NAdmissible D (P i))
+    (b : ℕ) (hb : b ∈ D.PsiB) (j : ℕ) (hj : j ∈ Finset.Icc 1 b) :
+    (∑' ν : ℕ, progressionTerm D (∑ i ∈ s, C (c i) * P i) b j ν) =
+      ∑ i ∈ s, c i * (∑' ν : ℕ, progressionTerm D (P i) b j ν) := by
+  have hs : ∀ i ∈ s, Summable (fun ν : ℕ => progressionTerm D (P i) b j ν) := by
+    intro i hi
+    apply Summable.of_norm
+    simpa only [Real.norm_eq_abs, progressionTerm] using
+      A.summable (P i) (hP i hi) b hb j hj
+  calc
+    _ = ∑' ν : ℕ, ∑ i ∈ s, c i * progressionTerm D (P i) b j ν := by
+      apply tsum_congr
+      intro ν
+      exact progressionTerm_finset_combination D s c P b j ν
+    _ = ∑ i ∈ s, ∑' ν : ℕ, c i * progressionTerm D (P i) b j ν :=
+      Summable.tsum_finsetSum (fun i hi => (hs i hi).mul_left (c i))
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      exact (hs i hi).tsum_mul_left (c i)
+
+private theorem progressionBlock_finset_combination {ι : Type*}
+    (D : PublishedPearsonParameters) (w : D.PsiB → ℤ)
+    (A : PearsonSeriesConvergence D w)
+    (s : Finset ι) (c : ι → ℝ) (P : ι → Polynomial ℝ)
+    (hP : ∀ i ∈ s, NAdmissible D (P i))
+    (b : ℕ) (hb : b ∈ D.PsiB) :
+    progressionBlock D (∑ i ∈ s, C (c i) * P i) b =
+      ∑ i ∈ s, c i * progressionBlock D (P i) b := by
+  unfold progressionBlock
+  calc
+    _ = ∑ j ∈ Finset.Icc 1 b, ∑ i ∈ s,
+          c i * (∑' ν : ℕ, progressionTerm D (P i) b j ν) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      exact progression_tsum_finset_combination D w A s c P hP b hb j hj
+    _ = _ := by
+      rw [Finset.sum_comm]
+      simp only [Finset.mul_sum]
+
+private theorem weighted_finite_sum_swap {α β : Type*}
+    (s : Finset α) (t : Finset β) (w : α → ℝ) (c : β → ℝ)
+    (f : α → β → ℝ) :
+    (∑ a ∈ s, w a * (∑ b ∈ t, c b * f a b)) =
+      ∑ b ∈ t, c b * (∑ a ∈ s, w a * f a b) := by
+  simp_rw [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro b hb
+  apply Finset.sum_congr rfl
+  intro a ha
+  ring
+
+/-- Exact finite linearity of the actual weighted progression functional.
+Only the constituent polynomials need to satisfy the degree condition. -/
+theorem pearsonFunctional_finset_combination {ι : Type*}
+    (D : PublishedPearsonParameters) (w : D.PsiB → ℤ)
+    (A : PearsonSeriesConvergence D w)
+    (s : Finset ι) (c : ι → ℝ) (P : ι → Polynomial ℝ)
+    (hP : ∀ i ∈ s, NAdmissible D (P i)) :
+    pearsonFunctional D w (∑ i ∈ s, C (c i) * P i) =
+      ∑ i ∈ s, c i * pearsonFunctional D w (P i) := by
+  classical
+  change (D.A0 : ℝ) * (∑ b : D.PsiB,
+      (w b : ℝ) * progressionBlock D (∑ i ∈ s, C (c i) * P i) b.val) =
+    ∑ i ∈ s, c i * ((D.A0 : ℝ) * (∑ b : D.PsiB,
+      (w b : ℝ) * progressionBlock D (P i) b.val))
+  calc
+    _ = (D.A0 : ℝ) * (∑ b : D.PsiB, (w b : ℝ) *
+          (∑ i ∈ s, c i * progressionBlock D (P i) b.val)) := by
+      apply congrArg ((D.A0 : ℝ) * ·)
+      apply Finset.sum_congr rfl
+      intro b hb
+      rw [progressionBlock_finset_combination D w A s c P hP b.val b.property]
+    _ = (D.A0 : ℝ) * (∑ i ∈ s, c i *
+          (∑ b : D.PsiB, (w b : ℝ) * progressionBlock D (P i) b.val)) := by
+      apply congrArg ((D.A0 : ℝ) * ·)
+      exact weighted_finite_sum_swap Finset.univ s
+        (fun b : D.PsiB => (w b : ℝ)) c
+        (fun b i => progressionBlock D (P i) b.val)
+    _ = _ := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i hi
+      ring
+
+theorem sourceBasis_degree_le (n i : ℕ) :
+    (sourceBasis n i).natDegree ≤ i := by
+  unfold sourceBasis
+  calc
+    _ ≤ (C (basisLeading n i : ℝ)).natDegree + (risingPoly i).natDegree :=
+      Polynomial.natDegree_mul_le
+    _ = i := by rw [Polynomial.natDegree_C, risingPoly_degree, zero_add]
+
+theorem sourceBasis_expansion (n m : ℕ) (i : Fin m) :
+    sourceBasis n i.val =
+      ∑ a : Fin m, C (sourceBasisChange n m i a) * X ^ a.val := by
+  have hlt : (sourceBasis n i.val).natDegree < m :=
+    lt_of_le_of_lt (sourceBasis_degree_le n i.val) i.isLt
+  calc
+    _ = ∑ a ∈ Finset.range m,
+        C ((sourceBasis n i.val).coeff a) * X ^ a :=
+      (sourceBasis n i.val).as_sum_range_C_mul_X_pow' hlt
+    _ = _ := by
+      exact (Fin.sum_univ_eq_sum_range
+        (fun a : ℕ => C ((sourceBasis n i.val).coeff a) * X ^ a) m).symm
+
+theorem sourceBasis_product_expansion (n m : ℕ) (i j : Fin m) :
+    sourceBasis n i.val * sourceBasis n j.val =
+      ∑ ab : Fin m × Fin m,
+        C (sourceBasisChange n m i ab.1 * sourceBasisChange n m j ab.2) *
+          X ^ (ab.1.val + ab.2.val) := by
+  rw [Fintype.sum_prod_type]
+  calc
+    _ = (∑ a : Fin m, C (sourceBasisChange n m i a) * X ^ a.val) *
+        (∑ b : Fin m, C (sourceBasisChange n m j b) * X ^ b.val) :=
+      congrArg₂ (· * ·) (sourceBasis_expansion n m i) (sourceBasis_expansion n m j)
+    _ = _ := by
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro a ha
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro b hb
+      rw [map_mul, pow_add]
+      ring
+
+/-- The maximal exponent a+b in the m-by-m Hankel matrix is 2m-2. -/
+theorem hankel_monomial_admissible (D : PublishedPearsonParameters)
+    (m : ℕ) (hm : AdmissibleHankelSize D m) (a b : Fin m) :
+    NAdmissible D ((X : Polynomial ℝ) ^ (a.val + b.val)) := by
+  unfold NAdmissible
+  rw [Polynomial.natDegree_X_pow]
+  have ha := a.isLt
+  have hb := b.isLt
+  have hbound := hm.2
+  omega
+
+/-- TRANS_63: the matrix readout is a consequence of the existing
+absolute-convergence input. No independent readout hypothesis is needed. -/
+theorem pearsonPochhammerBasisReadout_of_convergence
+    (D : PublishedPearsonParameters) (W : EliminatingWeights D)
+    (hConv : RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE D W) :
+    PearsonPochhammerBasisReadout D W := by
+  classical
+  obtain ⟨A⟩ := hConv
+  intro m hm i j
+  let w : D.PsiB → ℤ := fun b => integerizedKernelWeight W.weight b
+  have hlin := pearsonFunctional_finset_combination D w A
+    (Finset.univ : Finset (Fin m × Fin m))
+    (fun ab => sourceBasisChange D.n m i ab.1 * sourceBasisChange D.n m j ab.2)
+    (fun ab => (X : Polynomial ℝ) ^ (ab.1.val + ab.2.val))
+    (fun ab _ => hankel_monomial_admissible D m hm ab.1 ab.2)
+  change transformedHankel D W m i j =
+    pearsonFunctional D w (sourceBasis D.n i.val * sourceBasis D.n j.val)
+  rw [sourceBasis_product_expansion, hlin, Fintype.sum_prod_type]
+  unfold transformedHankel
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, pearsonHankel]
+  simp_rw [Finset.sum_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro a ha
+  apply Finset.sum_congr rfl
+  intro b hb
+  dsimp only [w]
+  ring
+
+/-- Actual normalized moment determinant, under the existing series
+convergence input alone. -/
+theorem source_normalized_moment_det_identity
+    (D : PublishedPearsonParameters) (W : EliminatingWeights D)
+    (hConv : RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE D W)
+    (m : ℕ) (hm : AdmissibleHankelSize D m) :
+    (sourceNormalizationInt D m : ℝ) *
+        pearsonDeterminant D (fun b => integerizedKernelWeight W.weight b) m =
+      (fun i j : Fin m => (sourceLCM D.n : ℝ) ^ D.s *
+        pearsonFunctional D (fun b => integerizedKernelWeight W.weight b)
+          (sourceBasis D.n i.val * sourceBasis D.n j.val) :
+            Matrix (Fin m) (Fin m) ℝ).det := by
+  rw [← source_normalization_det_identity]
+  apply congrArg Matrix.det
+  ext i j
+  change (sourceLCM D.n : ℝ) ^ D.s * transformedHankel D W m i j = _
+  rw [pearsonPochhammerBasisReadout_of_convergence D W hConv m hm i j]
 
 /-- Source Lemma 3.1 restricted to the basis products needed by Proposition 3.2.
 Only the entrywise arithmetic lemma remains; no determinant is assumed. -/
