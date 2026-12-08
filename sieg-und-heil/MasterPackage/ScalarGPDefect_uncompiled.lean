@@ -57,10 +57,11 @@ theorem weightedPrefix_tail_le (e : ℕ → ℝ) (he : ∀ m, e m ≤ 1)
   | zero => simp
   | succ j ih =>
     rw [Nat.add_succ, weightedPrefix_succ]
+    have hi := ih (Nat.le_add_right k j)
     have hterm := mul_le_mul_of_nonneg_left (he (k + j))
       (weight_pos (k + j)).le
     rw [mul_one, weight_eq_budget_sub] at hterm
-    linarith
+    linarith [hi, hterm]
 
 def clippedError (x y : ℝ) : ℝ := min 1 (dist x y)
 
@@ -171,7 +172,8 @@ theorem MOVING_DEFECT_ZERO_TO_COORDINATES
   have hm : m < cut r := lt_of_lt_of_le (Nat.lt_succ_self m)
     (hJ r ((le_max_right R J).trans hr))
   have hmul := (weighted_coordinate_le_movingDefect cut f a r m hm).trans_lt hd
-  have hclip := (mul_lt_mul_left hw).mp hmul
+  have hclip : clippedError (f r m) (a m) < δ := by
+    nlinarith
   have hδhalf : δ ≤ (1 : ℝ) / 2 := min_le_left _ _
   have hδε : δ ≤ ε := min_le_right _ _
   unfold clippedError at hclip
@@ -249,6 +251,7 @@ theorem JOINT_SCALAR_ZERO_IFF_GP
   · intro h
     have hs := tendsto_finset_sum S (fun s hs =>
       (GP_SECTOR_IFF_SCALAR_ZERO G s).mp (h s hs))
-    simpa [jointDefect] using hs
+    change Tendsto (fun r => ∑ s ∈ S, sectorDefect G s r) atTop (𝓝 0)
+    exact hs
 
 end MasterPackage.ScalarGPDefect_uncompiled
