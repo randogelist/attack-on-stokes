@@ -1,0 +1,47 @@
+{
+  "classification": "CONDITIONAL_FORMAL_CLOSURE_NATIVE_WORK_PASS",
+  "declaration": "UniversalPrimeMonsterTheorem.UNIVERSAL_PRIME_MONSTER_THEOREM_of_subaxioms",
+  "hypotheses": [
+    "Fact q.Prime",
+    "PowerSumCancellation q",
+    "FibreIndicatorWitness q",
+    "PowerImageWitness q",
+    "BalancedPowerWitness q"
+  ],
+  "conclusion": "MonsterPackage q",
+  "request": "universal-prime-monster-conditional-f67bf175-e01-r4",
+  "source": "f67bf1757cd527a2c8340351960d52f580b9abab",
+  "scheduler_commit": "1670272aafa1bf31b3131832e1d013c2ce439a14",
+  "package": "Irrationality-operator",
+  "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.ConditionalWorkCheck:leanArts",
+  "worker": "leaner-e-01",
+  "run": "48171310443",
+  "attempt": "1",
+  "job": "147849880480",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "finished_utc": "2026-12-08T22:00:03.906005+00:00",
+  "observed_via": "request-bound native LEANER_TEST terminal event and exact declaration/axiom readouts in private CI job logs",
+  "job_url": "https://github.com/randogelist/test/actions/runs/48171310443/job/147849880480",
+  "built_modules": [
+    "UNIVERSAL_PRIME_MONSTER_THEOREM.Target_Theorem",
+    "UNIVERSAL_PRIME_MONSTER_THEOREM.ConditionalWorkCheck"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "binary_sharp_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "conditional_root_pass": true,
+  "conditional_work_pass": true,
+  "unconditional_work_pass": false,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false
+}

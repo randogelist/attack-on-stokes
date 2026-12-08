@@ -43,7 +43,7 @@
           "E19",
           "E20"
         ],
-        "status": "PREPARED_SOURCE_UNVERIFIED"
+        "status": "CONDITIONAL_IMPORT_CLOSURE_WORK_PASS"
       },
       {
         "id": "AX01",
@@ -86,7 +86,7 @@
           "E08",
           "C01"
         ],
-        "status": "EXPLICIT_CONTRACT_UNDISCHARGED"
+        "status": "CONTRACT_COMPILED_UNDISCHARGED"
       },
       {
         "id": "AX02",
@@ -121,7 +121,7 @@
           "E11",
           "C02"
         ],
-        "status": "PREPARED_SOURCE_UNVERIFIED"
+        "status": "CONDITIONAL_IMPORT_CLOSURE_WORK_PASS"
       },
       {
         "id": "AX03",
@@ -165,7 +165,7 @@
           "E21",
           "C03"
         ],
-        "status": "EXPLICIT_CONTRACT_UNDISCHARGED"
+        "status": "CONTRACT_COMPILED_UNDISCHARGED"
       },
       {
         "id": "AX04",
@@ -198,7 +198,7 @@
         "endpoint_references": [
           "C04"
         ],
-        "status": "PREPARED_SOURCE_UNVERIFIED"
+        "status": "CONDITIONAL_IMPORT_CLOSURE_WORK_PASS"
       },
       {
         "id": "AX05",
@@ -234,7 +234,7 @@
           "E17",
           "C05"
         ],
-        "status": "PREPARED_SOURCE_UNVERIFIED"
+        "status": "CONDITIONAL_IMPORT_CLOSURE_WORK_PASS"
       },
       {
         "id": "AX06",
@@ -270,7 +270,7 @@
           "E20",
           "C06"
         ],
-        "status": "PREPARED_SOURCE_UNVERIFIED"
+        "status": "CONDITIONAL_IMPORT_CLOSURE_WORK_PASS"
       },
       {
         "id": "AX07",
@@ -318,7 +318,7 @@
           "E22",
           "C07"
         ],
-        "status": "CONDITIONAL_WITNESS_CONTRACTS_AND_SHARPNESS_ASSEMBLY_PREPARED"
+        "status": "CONDITIONAL_SHARPNESS_COMPILED_WITNESSES_UNDISCHARGED"
       }
     ],
     "bridges": [],
@@ -343,7 +343,7 @@
     "lean_import": false
   },
   "planning": {
-    "status": "CONDITIONAL_FORMAL_CANDIDATE_PREPARED_UNVERIFIED",
+    "status": "CONDITIONAL_FORMAL_CLOSURE",
     "template": "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/organisation.json",
     "template_note": "Physical NATIVE_PACKAGE as previously agreed, unlike legacy direct FDSP2 AX paths.",
     "target_premises": [
@@ -374,34 +374,54 @@
       "module": "UNIVERSAL_PRIME_MONSTER_THEOREM.ConditionalWorkCheck",
       "classification": "CONDITIONAL_NOT_UNCONDITIONAL",
       "previous_work_check": {
-        "request": "universal-prime-monster-conditional-d5a92136-e01-r3",
-        "source": "d5a921366ead2f9b67b3d4091fa3e449fd7dab64",
-        "worker": "leaner-e-01",
-        "run": "48170620084",
-        "attempt": "1",
-        "job": "147847421424",
-        "state": "FINISHED",
-        "exit_code": 1,
-        "finished_utc": "2026-12-08T21:56:35.353539+00:00",
-        "observed_via": "operator supplied native diagnostics and separately requested CI job log read",
-        "passed_modules": [
-          "CORE",
-          "AX01 contract",
-          "AX02 conditional proof",
-          "AX03 contract",
-          "AX04 conditional proof",
-          "AX05",
-          "AX06",
-          "AX07 conditional sharpness",
-          "NATIVE_PACKAGE.SUB_PACKAGE_MAIN"
+        "classification": "CONDITIONAL_FORMAL_CLOSURE_NATIVE_WORK_PASS",
+        "declaration": "UniversalPrimeMonsterTheorem.UNIVERSAL_PRIME_MONSTER_THEOREM_of_subaxioms",
+        "hypotheses": [
+          "Fact q.Prime",
+          "PowerSumCancellation q",
+          "FibreIndicatorWitness q",
+          "PowerImageWitness q",
+          "BalancedPowerWitness q"
         ],
-        "failed_module": "Target_Theorem",
-        "primary_error": "Cannot infer implicit argument n when elaborating have h06",
-        "conditional_root_reached": true,
-        "conditional_root_pass": false
+        "conclusion": "MonsterPackage q",
+        "request": "universal-prime-monster-conditional-f67bf175-e01-r4",
+        "source": "f67bf1757cd527a2c8340351960d52f580b9abab",
+        "scheduler_commit": "1670272aafa1bf31b3131832e1d013c2ce439a14",
+        "package": "Irrationality-operator",
+        "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.ConditionalWorkCheck:leanArts",
+        "worker": "leaner-e-01",
+        "run": "48171310443",
+        "attempt": "1",
+        "job": "147849880480",
+        "state": "FINISHED",
+        "phase": "build",
+        "exit_code": 0,
+        "finished_utc": "2026-12-08T22:00:03.906005+00:00",
+        "observed_via": "request-bound native LEANER_TEST terminal event and exact declaration/axiom readouts in private CI job logs",
+        "job_url": "https://github.com/randogelist/test/actions/runs/48171310443/job/147849880480",
+        "built_modules": [
+          "UNIVERSAL_PRIME_MONSTER_THEOREM.Target_Theorem",
+          "UNIVERSAL_PRIME_MONSTER_THEOREM.ConditionalWorkCheck"
+        ],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "binary_sharp_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "conditional_root_pass": true,
+        "conditional_work_pass": true,
+        "unconditional_work_pass": false,
+        "final_certification": false,
+        "database_admission": false,
+        "binary_publication": false
       },
       "repair": {
-        "status": "SOURCE_REPAIRED_UNVERIFIED",
+        "status": "VERIFIED_BY_R4_CONDITIONAL_WORK_PASS",
         "scope": "Explicit StraightLineBound q type and dependent program-size binder in h06. No theorem signature or mathematical contract changes."
       },
       "work_check_history": [
@@ -460,8 +480,58 @@
           "primary_error": "Cannot infer implicit argument n when elaborating have h06",
           "conditional_root_reached": true,
           "conditional_root_pass": false
+        },
+        {
+          "classification": "CONDITIONAL_FORMAL_CLOSURE_NATIVE_WORK_PASS",
+          "declaration": "UniversalPrimeMonsterTheorem.UNIVERSAL_PRIME_MONSTER_THEOREM_of_subaxioms",
+          "hypotheses": [
+            "Fact q.Prime",
+            "PowerSumCancellation q",
+            "FibreIndicatorWitness q",
+            "PowerImageWitness q",
+            "BalancedPowerWitness q"
+          ],
+          "conclusion": "MonsterPackage q",
+          "request": "universal-prime-monster-conditional-f67bf175-e01-r4",
+          "source": "f67bf1757cd527a2c8340351960d52f580b9abab",
+          "scheduler_commit": "1670272aafa1bf31b3131832e1d013c2ce439a14",
+          "package": "Irrationality-operator",
+          "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.ConditionalWorkCheck:leanArts",
+          "worker": "leaner-e-01",
+          "run": "48171310443",
+          "attempt": "1",
+          "job": "147849880480",
+          "state": "FINISHED",
+          "phase": "build",
+          "exit_code": 0,
+          "finished_utc": "2026-12-08T22:00:03.906005+00:00",
+          "observed_via": "request-bound native LEANER_TEST terminal event and exact declaration/axiom readouts in private CI job logs",
+          "job_url": "https://github.com/randogelist/test/actions/runs/48171310443/job/147849880480",
+          "built_modules": [
+            "UNIVERSAL_PRIME_MONSTER_THEOREM.Target_Theorem",
+            "UNIVERSAL_PRIME_MONSTER_THEOREM.ConditionalWorkCheck"
+          ],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "binary_sharp_axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "conditional_root_pass": true,
+          "conditional_work_pass": true,
+          "unconditional_work_pass": false,
+          "final_certification": false,
+          "database_admission": false,
+          "binary_publication": false
         }
-      ]
+      ],
+      "work_pass": true,
+      "closure_source": "f67bf1757cd527a2c8340351960d52f580b9abab",
+      "evidence_file": "CONDITIONAL_FORMAL_CLOSURE.json"
     },
     "native_candidate": {
       "root": "UniversalPrimeMonsterTheorem.UNIVERSAL_PRIME_MONSTER_THEOREM_native_candidate",
@@ -473,8 +543,8 @@
       "classification": "PREPARED_UNCOMPILED",
       "submitted": false,
       "work_pass": false,
-      "conditional_request": "universal-prime-monster-conditional-b6ca0bb5-e01-r1",
-      "conditional_source": "b6ca0bb57673700a91ad31010bd0844becbf8f6d",
+      "conditional_request": "universal-prime-monster-conditional-f67bf175-e01-r4",
+      "conditional_source": "f67bf1757cd527a2c8340351960d52f580b9abab",
       "separate_import_closure": true
     }
   }
