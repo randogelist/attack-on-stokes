@@ -55,7 +55,11 @@ theorem root_unique_of_primitive
     have hb : p ∣ L.intercept :=
       Nat.dvd_iff_mod_eq_zero.mpr (hConst.symm.trans hr0)
     exact (Nat.Prime.not_coprime_iff_dvd.mpr ⟨p, hp, hdvd, hb⟩) hL
-  have he : Nat.ModEq p (L.eval r) (L.eval s) := hr0.trans hs0.symm
+  have he : Nat.ModEq p (L.eval r) (L.eval s) :=
+    hr0.trans hs0.symm
+  change Nat.ModEq p
+    (L.slope * r + L.intercept)
+    (L.slope * s + L.intercept) at he
   have hMul : Nat.ModEq p (L.slope * r) (L.slope * s) :=
     Nat.ModEq.add_right_cancel' L.intercept he
   have hCoprime : Nat.Coprime p L.slope :=
@@ -82,6 +86,7 @@ theorem localRootCount_le_card_of_primitive
     unfold pick
     rw [dif_pos hr]
     exact Classical.choose_spec (witness r hr)
+  unfold FiniteAffineSystem.localRootCount
   change roots.card ≤ S.forms.card
   apply Finset.card_le_card_of_injOn pick
   · intro r hr
@@ -100,11 +105,19 @@ theorem avoiding_residue_of_card_lt_prime
     ∃ r : ℕ, r < p ∧ ∀ L ∈ S.forms, L.eval r % p ≠ 0 := by
   classical
   by_contra hn
-  push_neg at hn
+  have hkilled :
+      ∀ r : ℕ, r < p → ∃ L ∈ S.forms, L.eval r % p = 0 := by
+    intro r hr
+    by_contra hnone
+    apply hn
+    refine ⟨r, hr, ?_⟩
+    intro L hL hzero
+    exact hnone ⟨L, hL, hzero⟩
   have hsub : Finset.range p ⊆
       (Finset.range p).filter (fun r => ∃ L ∈ S.forms, L.eval r % p = 0) := by
     intro r hr
-    exact Finset.mem_filter.mpr ⟨hr, hn r (Finset.mem_range.mp hr)⟩
+    exact Finset.mem_filter.mpr
+      ⟨hr, hkilled r (Finset.mem_range.mp hr)⟩
   have hcard : p ≤ S.localRootCount p := by
     unfold FiniteAffineSystem.localRootCount
     simpa only [Finset.card_range] using Finset.card_le_card hsub
@@ -130,11 +143,14 @@ theorem ELIGIBLE_IFF_FINITE_LOCAL_CHECK (S : FiniteAffineSystem) :
     obtain ⟨hp, hl⟩ := (ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_PRIMES S).mp ha
     exact ⟨hn, hs, hp, hl⟩
   · rintro ⟨hn, hs, hp, hl⟩
-    exact ⟨hn, hs, (ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_PRIMES S).mpr ⟨hp, hl⟩⟩
+    exact ⟨hn, hs,
+      (ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_PRIMES S).mpr ⟨hp, hl⟩⟩
 
-#print axioms root_unique_of_primitive
-#print axioms localRootCount_le_card_of_primitive
-#print axioms ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_PRIMES
-#print axioms ELIGIBLE_IFF_FINITE_LOCAL_CHECK
+#print axioms MasterPackage.FiniteLocalObstruction.primitiveForms_of_admissible
+#print axioms MasterPackage.FiniteLocalObstruction.root_unique_of_primitive
+#print axioms MasterPackage.FiniteLocalObstruction.localRootCount_le_card_of_primitive
+#print axioms MasterPackage.FiniteLocalObstruction.avoiding_residue_of_card_lt_prime
+#print axioms MasterPackage.FiniteLocalObstruction.ADMISSIBLE_IFF_PRIMITIVE_AND_SMALL_PRIMES
+#print axioms MasterPackage.FiniteLocalObstruction.ELIGIBLE_IFF_FINITE_LOCAL_CHECK
 
 end MasterPackage.FiniteLocalObstruction
