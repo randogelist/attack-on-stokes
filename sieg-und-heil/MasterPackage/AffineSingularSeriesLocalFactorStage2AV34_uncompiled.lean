@@ -62,7 +62,9 @@ theorem singularFactor_pos
       exact (div_lt_iff₀ hp0).2 (by simpa using hroot)
     have hden : 0 < 1 - 1 / (p : ℝ) := by
       apply sub_pos.mpr
-      exact (div_lt_iff₀ hp0).2 (by exact_mod_cast hp.one_lt)
+      exact (div_lt_iff₀ hp0).2 (by
+        simpa only [one_mul] using
+          (show (1 : ℝ) < (p : ℝ) by exact_mod_cast hp.one_lt))
     exact div_pos hnum (pow_pos hden _)
   · simp [hp]
 
@@ -112,7 +114,9 @@ theorem singularFactor_le_one_of_large_prime
   have hp0 : 0 < (p : ℝ) := by exact_mod_cast hp.pos
   have ht0 : 0 ≤ 1 / (p : ℝ) := by positivity
   have ht1 : 1 / (p : ℝ) < 1 :=
-    (div_lt_iff₀ hp0).2 (by exact_mod_cast hp.one_lt)
+    (div_lt_iff₀ hp0).2 (by
+      simpa only [one_mul] using
+        (show (1 : ℝ) < (p : ℝ) by exact_mod_cast hp.one_lt))
   have hb : 0 < (1 - 1 / (p : ℝ)) ^ S.forms.card :=
     pow_pos (sub_pos.mpr ht1) _
   apply (div_le_iff₀ hb).2
