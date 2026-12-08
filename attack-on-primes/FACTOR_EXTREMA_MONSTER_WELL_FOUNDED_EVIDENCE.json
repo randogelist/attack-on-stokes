@@ -1,0 +1,96 @@
+{
+  "schema": "factor-extrema-monster-well-founded-evidence-v1",
+  "classification": "WELL_FOUNDED_PUBLIC_ROOT_SUBMITTED_UNVERIFIED",
+  "target": {
+    "declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "6a13f36af3d0f5a18ec4ecf802cf45c807999c07",
+    "package": "attack-on-primes",
+    "lake_target": "+FactorExtremaMonsterConcreteWorkCheck:leanArts",
+    "worker": "leaner-e-01"
+  },
+  "source_files": {
+    "semantic_base": "attack-on-primes/FactorExtremaMonsterSemantics.lean",
+    "well_founded_layer": "attack-on-primes/FactorExtremaMonsterWellFounded.lean",
+    "public_root": "attack-on-primes/FactorExtremaMonsterConcrete.lean",
+    "well_founded_work_check": "attack-on-primes/FactorExtremaMonsterWellFoundedWorkCheck.lean",
+    "root_work_check": "attack-on-primes/FactorExtremaMonsterConcreteWorkCheck.lean"
+  },
+  "strict_descent_contract": {
+    "residual_alignment": "residuals = map step.current steps ++ [1]",
+    "initial_residual": "n",
+    "terminal_residual": "1",
+    "all_step_factors_prime": true,
+    "all_next_residuals_positive": true,
+    "step_equation": "factor * next = current",
+    "strict_step_descent": "next < current",
+    "exact_rank_descent": "Omega(next) = Omega(current) - 1",
+    "least_step_count": "Omega n",
+    "greatest_step_count": "Omega n",
+    "least_variation": "Omega n",
+    "greatest_variation": "Omega n"
+  },
+  "public_root_boundary": {
+    "ordinary_parameters": [
+      "n : Nat",
+      "hn : 1 < n"
+    ],
+    "uses_generic_receiver": false,
+    "uses_gate_typeclass_arguments": false,
+    "uses_arbitrary_specification": false,
+    "uses_free_assembly_map": false,
+    "uses_dummy_gate": false,
+    "uses_theorem_equivalent_premise": false
+  },
+  "submission": {
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "request_id": "monster-well-founded-6a13f36a-e01-r1",
+    "request_path": "requests/monster-well-founded-6a13f36a-e01-r1.json",
+    "request_publication_commit": "a1a415d50538daa3a353fb72eb567d6d3774f4d8",
+    "exact_binding_readback": true,
+    "state": "SUBMITTED"
+  },
+  "static_source_audit": {
+    "exact_source_readback": true,
+    "lake_targets_registered": true,
+    "sorry_token_found": false,
+    "admit_token_found": false,
+    "unsafe_token_found": false,
+    "explicit_axiom_declaration_found": false,
+    "assistant_local_lean_executed": false,
+    "github_hosted_lean_executed": false,
+    "static_inspection_is_native_verification": false
+  },
+  "native_evidence": {
+    "queued": "UNKNOWN",
+    "running": "UNKNOWN",
+    "finished": "UNKNOWN",
+    "exit_code": null,
+    "run_id": null,
+    "run_attempt": null,
+    "diagnostics_receipt": null,
+    "declaration_readout": null,
+    "axiom_readout": null,
+    "matching_exact_binding_observed": false
+  },
+  "promotion_gates": {
+    "native_finished_exit_zero": false,
+    "expected_declaration_readout": false,
+    "expected_axiom_readout": false,
+    "no_sorryAx": false,
+    "no_project_research_axiom": false,
+    "dependency_audit_accepted": false,
+    "exact_passing_revision_frozen": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promoted": false
+  },
+  "evidence_boundary": {
+    "prepared_code_is_verified_proof": false,
+    "native_exit_zero_is_final_certification": false,
+    "unknown_evidence_is_pass": false,
+    "provider_pin_changed": false
+  }
+}
