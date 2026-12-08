@@ -1,0 +1,41 @@
+import MasterPackage.SeriesFreeAtomicMasterV35_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# Current MASTER_PACKAGE top-down audit V35 — UNCOMPILED
+
+This audit follows the series-free atomic Herglotz route:
+
+* arbitrary real canonical coordinates are squashed into bounded positive
+  dyadic masses;
+* the resulting atomic Cauchy transform is genuinely Herglotz;
+* interior convergence is equivalent to coordinatewise GP convergence;
+* GP/HVR and HVR/BKQR remain theoremic;
+* the old global interpolating-series field is absent;
+* native prime-power stripping leaves a two-group public frontier.
+
+No native work-pass, certification, database admission, or binary publication
+is asserted.
+-/
+
+#check MasterPackage.IndependentNormalizedHerglotzEdges.normalizedHerglotzData
+#check MasterPackage.IndependentNormalizedHerglotzEdges.CANONICAL_GP_IFF_NORMALIZED_HERGLOTZ
+#check MasterPackage.IndependentNormalizedHerglotzEdges.DERIVED_BKQR_IFF_NORMALIZED_HERGLOTZ
+
+#check MasterPackage.SeriesFreeAtomicMasterV35.atomicCanonicalRepresentations
+#check MasterPackage.SeriesFreeAtomicMasterV35.atomicCanonicalAtlas
+#check MasterPackage.SeriesFreeAtomicMasterV35.MASTER_PACKAGE_ATOMIC_SERIES_FREE_CONDITIONAL_CLOSURE_V35
+#check MasterPackage.SeriesFreeAtomicMasterV35.NATIVE_CAYLEY_MASTER_PACKAGE_ATOMIC_SERIES_FREE_CLOSURE_V35
+#check MasterPackage.SeriesFreeAtomicMasterV35.NATIVE_ATOMIC_SERIES_FREE_FRONTIER_V35
+#check MasterPackage.SeriesFreeAtomicMasterV35.NATIVE_ATOMIC_SERIES_FREE_FRONTIER_V35_CLOSES
+
+#print axioms MasterPackage.IndependentNormalizedHerglotzEdges.encodedProfile_analytic
+#print axioms MasterPackage.IndependentNormalizedHerglotzEdges.ENCODED_PROFILE_TO_COORDINATES
+#print axioms MasterPackage.IndependentNormalizedHerglotzEdges.CANONICAL_GP_IFF_NORMALIZED_HERGLOTZ
+#print axioms MasterPackage.IndependentNormalizedHerglotzEdges.DERIVED_BKQR_IFF_NORMALIZED_HERGLOTZ
+
+#print axioms MasterPackage.SeriesFreeAtomicMasterV35.atomicCanonicalAtlas
+#print axioms MasterPackage.SeriesFreeAtomicMasterV35.MASTER_PACKAGE_ATOMIC_SERIES_FREE_CONDITIONAL_CLOSURE_V35
+#print axioms MasterPackage.SeriesFreeAtomicMasterV35.NATIVE_CAYLEY_MASTER_PACKAGE_ATOMIC_SERIES_FREE_CLOSURE_V35
+#print axioms MasterPackage.SeriesFreeAtomicMasterV35.NATIVE_ATOMIC_SERIES_FREE_FRONTIER_V35_CLOSES
