@@ -1,8 +1,8 @@
 {
-  "schema": "factor-extrema-monster-uncompiled-native-batch-v6",
+  "schema": "factor-extrema-monster-uncompiled-native-batch-v7",
   "classification": "PREPARED_UNSUBMITTED_NATIVE_BATCH",
   "repository": "randogelist/attack-on-stokes",
-  "source_commit": "b4060e623969eaf7fd2bb16e159e3770fd946c24",
+  "source_commit": "e75547a46d349b05b798170053d9fa034e6cdbd9",
   "package": "attack-on-primes",
   "foundation": {
     "lean": "leanprover/lean4:v4.33.0",
@@ -80,26 +80,37 @@
       "name": "distinct_permutation_recurrence_reduction",
       "target": "+FactorExtremaMonsterDistinctPermutationRecurrenceWorkCheck_uncompiled:leanArts",
       "classification_on_exit_zero": "DISTINCT_PERMUTATION_RECURRENCE_REDUCTION_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
-      "required_roots": [
-        "FactorExtrema.Monster.DistinctPermutationCountTheorem",
-        "FactorExtrema.Monster.DistinctPermutationFilterRecurrence",
-        "FactorExtrema.Monster.filter_ne_head_length_lt",
-        "FactorExtrema.Monster.distinctPermutationCountTheorem_of_filterRecurrence",
-        "FactorExtrema.Monster.multinomialEnumerationBridge_of_distinctPermutationCountTheorem",
-        "FactorExtrema.Monster.multinomialEnumerationBridge_of_filterRecurrence",
-        "FactorExtrema.Monster.MONSTER_THEOREM_MULTINOMIAL_FROM_FILTER_RECURRENCE",
-        "FactorExtrema.Monster.MONSTER_THEOREM_DISTINCT_PERMUTATION_RECURRENCE_ROOT"
-      ],
       "must_not_contain_recurrence_inhabitant": true,
+      "must_not_promote_conditional_root": true
+    },
+    {
+      "stage": 11,
+      "name": "permutation_mask_reduction",
+      "target": "+FactorExtremaMonsterPermutationMaskWorkCheck_uncompiled:leanArts",
+      "classification_on_exit_zero": "PERMUTATION_MASK_REDUCTION_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+      "required_roots": [
+        "FactorExtrema.Monster.DistinctPermutationOrbit",
+        "FactorExtrema.Monster.PositionMask",
+        "FactorExtrema.Monster.distinctPermutationOrbit_card_eq_count",
+        "FactorExtrema.Monster.positionMask_card_eq_choose",
+        "FactorExtrema.Monster.DistinctPermutationMaskEquivBridge",
+        "FactorExtrema.Monster.distinctPermutationFilterRecurrence_of_maskEquiv",
+        "FactorExtrema.Monster.distinctPermutationCountTheorem_of_maskEquiv",
+        "FactorExtrema.Monster.multinomialEnumerationBridge_of_maskEquiv",
+        "FactorExtrema.Monster.MONSTER_THEOREM_MULTINOMIAL_FROM_MASK_EQUIV",
+        "FactorExtrema.Monster.MONSTER_THEOREM_PERMUTATION_MASK_ROOT"
+      ],
+      "must_not_contain_mask_equiv_inhabitant": true,
       "must_not_promote_conditional_root": true
     }
   ],
   "dependency_order": {
     "linear_import_chain": true,
-    "preferred_diagnostic_order": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    "preferred_diagnostic_order": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
     "strongest_unconditional_target": "+FactorExtremaMonsterPrimePowerCountWorkCheck_uncompiled:leanArts",
     "conditional_arithmetic_target": "+FactorExtremaMonsterMultinomialWorkCheck_uncompiled:leanArts",
-    "smallest_bridge_reduction_target": "+FactorExtremaMonsterDistinctPermutationRecurrenceWorkCheck_uncompiled:leanArts",
+    "recurrence_reduction_target": "+FactorExtremaMonsterDistinctPermutationRecurrenceWorkCheck_uncompiled:leanArts",
+    "smallest_bridge_reduction_target": "+FactorExtremaMonsterPermutationMaskWorkCheck_uncompiled:leanArts",
     "separate_work_checks_retained_for_fault_localization": true
   },
   "acceptance_policy": {
@@ -125,6 +136,7 @@
   "evidence_boundary": {
     "prepared_code_is_verified_proof": false,
     "lake_registration_is_native_verification": false,
+    "conditional_target_exit_zero_proves_mask_equiv": false,
     "conditional_target_exit_zero_proves_recurrence": false,
     "conditional_target_exit_zero_proves_bridge": false,
     "native_exit_zero_is_final_certification": false,
