@@ -1,12 +1,11 @@
 {
-  "schema": "sieg-und-heil-canonical-v22",
-  "classification": "B_TIER_V33_PUBLIC_PASS_V34_STAGE1A_STAGE1B_PASS_STAGE1C_UPPER_QUEUED_LATER_STAGES_PREPARED",
+  "schema": "sieg-und-heil-canonical-v23",
+  "classification": "B_TIER_V33_PUBLIC_PASS_V34_STAGE1A_STAGE1B_STAGE1C_UPPER_PASS_STAGE1C_LOWER_QUEUED_LATER_STAGES_PREPARED",
   "branch": "main",
   "evidence_separation": {
     "last_complete_public_frontier_pass": "master-v33-r3",
-    "last_isolated_arithmetic_pass": "master-v34-stage1b-r1",
-    "active_submitted_generation": "master-v34-stage1c-upper-r1",
-    "current_prepared_generation": "V40",
+    "last_isolated_arithmetic_pass": "master-v34-stage1c-upper-r1",
+    "active_submitted_generation": "master-v34-stage1c-lower-r1",
     "prepared_source_is_verified": false,
     "submitted_request_is_passed": false,
     "final_certification": "NONE",
@@ -31,7 +30,6 @@
       "Quot.sound"
     ],
     "sorryAx_observed": false,
-    "release_record": "randogelist/test/sieg-cycle/releases/master-v33-r3.json",
     "frontdoor": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33",
     "frontier": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_FRONTIER_NATIVE_STRIPPING_V33_CLOSES"
   },
@@ -54,7 +52,6 @@
         "Quot.sound"
       ],
       "sorryAx_observed": false,
-      "release_record": "randogelist/test/sieg-cycle/releases/master-v34-stage1a-r1.json",
       "identities": [
         "affineEnvelopeCoefficientV34_pos",
         "affine_coefficients_coprime",
@@ -66,7 +63,6 @@
     },
     {
       "generation": "master-v34-stage1b-r1",
-      "previous_generation": "master-v34-stage1a-r1",
       "source_commit": "c59017809240ad5213c967a84160744e56495860",
       "request_id": "sieg-v34-stage1b-c5901780-e01-r1",
       "scheduler_commit": "dff16ab7cdf0febfa6b515752a37044a9bad31aa",
@@ -83,182 +79,94 @@
         "Quot.sound"
       ],
       "sorryAx_observed": false,
-      "release_record": "randogelist/test/sieg-cycle/releases/master-v34-stage1b-r1.json",
       "identities": [
         "affine_root_exists",
         "affine_root_unique",
         "affine_eq_of_common_large_prime_root"
       ]
+    },
+    {
+      "generation": "master-v34-stage1c-upper-r1",
+      "source_commit": "782051b33241bb99f5837449ea5be033a9e5d5d2",
+      "request_id": "sieg-v34-stage1c-upper-782051b3-e01-r1",
+      "scheduler_commit": "c4e6034968ad3f75ad09818e566b43b773c79f03",
+      "run_id": 47985437702,
+      "job_id": 147204701442,
+      "worker": "leaner-e-01",
+      "target": "+MasterPackage.CurrentTopDownAuditV34Stage1CUpper_uncompiled:leanArts",
+      "phase": "restored",
+      "exit_code": 0,
+      "lake_jobs": 8697,
+      "fresh_axiom_report_emitted": false,
+      "identity": "localRootCount_le_card_of_large_prime",
+      "release_record": "randogelist/test/sieg-cycle/releases/master-v34-stage1c-upper-r1.json"
     }
   ],
   "active_submission": {
-    "generation": "master-v34-stage1c-upper-r1",
-    "previous_generation": "master-v34-stage1b-r1",
-    "source_commit": "782051b33241bb99f5837449ea5be033a9e5d5d2",
-    "request_id": "sieg-v34-stage1c-upper-782051b3-e01-r1",
-    "scheduler_commit": "c4e6034968ad3f75ad09818e566b43b773c79f03",
-    "scheduler_run_id": 47985437702,
+    "generation": "master-v34-stage1c-lower-r1",
+    "previous_generation": "master-v34-stage1c-upper-r1",
+    "source_commit": "261a98a3f4c93cc3cd89c3cfe2b1c88e263a6da5",
+    "request_id": "sieg-v34-stage1c-lower-261a98a3-e01-r1",
+    "scheduler_commit": "9c09d7f78129c572f1320c50d652ed7bd71d96d5",
+    "scheduler_run_id": 47989287362,
     "worker": "leaner-e-01",
-    "target": "+MasterPackage.CurrentTopDownAuditV34Stage1CUpper_uncompiled:leanArts",
+    "target": "+MasterPackage.CurrentTopDownAuditV34Stage1CLower_uncompiled:leanArts",
     "publication": "ACKNOWLEDGED",
-    "state_at_single_observation": "QUEUED",
-    "queue_state": "OBSERVED",
+    "queue_state_at_latest_observation": "OBSERVED",
     "compiler_state": "NOT_OBSERVED",
     "terminal_result": "UNKNOWN",
     "native_work_pass": "NOT_ESTABLISHED"
   },
-  "v34_arithmetic_ladder": {
-    "status": "PARTIALLY_WORK_CHECKED",
-    "submission_order": [
-      "V34_STAGE_1A_PRIMITIVE_COEFFICIENTS",
-      "V34_STAGE_1B_LARGE_PRIME_ROOTS",
-      "V34_STAGE_1C_UPPER_BOUND",
-      "V34_STAGE_1C_LOWER_BOUND",
-      "V34_STAGE_1C_EQUALITY",
-      "V34_STAGE_1D_FINITE_LOCAL_ADMISSIBILITY",
-      "V34_STAGE_1E_FINITE_ROOT_COUNT_ADMISSIBILITY",
-      "V34_STAGE_1F_FINITE_FACTOR_POSITIVITY",
-      "V34_STAGE_1G_GLOBAL_FACTOR_POSITIVITY",
-      "V34_STAGE_1H_FINITE_ELIGIBILITY_DECISION",
-      "V34_STAGE_1I_BOOLEAN_READOUTS",
-      "V34_STAGE_2A0_EXACT_FACTOR_FORMULA",
-      "V34_STAGE_2A_LOCAL_FACTOR_ESTIMATES",
-      "V34_STAGE_2B_EULER_PRODUCT_CONVERGENCE",
-      "V34_STAGE_2C_THEOREMIC_AFFINE_PROVIDERS",
-      "V34_STAGE_3_REDUCED_PROVIDER_FRONTDOOR",
-      "V34_FINITE_NORMAL_FORMS"
-    ],
-    "stage_1a": {
-      "module": "MasterPackage.AffinePrimitiveLocalArithmeticV34_uncompiled",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1A_uncompiled",
-      "submission_state": "NATIVE_WORK_PASS",
-      "imports_v32_or_v33": false
-    },
-    "stage_1b": {
-      "module": "MasterPackage.AffineLargePrimeRootArithmeticV34_uncompiled",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1B_uncompiled",
-      "submission_state": "NATIVE_WORK_PASS",
-      "imports_v32_or_v33": false
-    },
-    "stage_1c": {
-      "upper_bound": {
-        "module": "MasterPackage.AffineRootCountUpperBoundV34_uncompiled",
-        "source_commit": "bc2bc9a6da65c976b28de00c0f47e69bccefee5f",
-        "audit": "MasterPackage.CurrentTopDownAuditV34Stage1CUpper_uncompiled",
-        "audit_commit": "782051b33241bb99f5837449ea5be033a9e5d5d2",
-        "submission_state": "QUEUED_UNVERIFIED",
-        "identity": "killed residues inject into affine forms"
-      },
-      "lower_bound": {
-        "module": "MasterPackage.AffineRootCountLowerBoundV34_uncompiled",
-        "source_commit": "ea0935f4fb1348f64ea9500bddc80c7bae739359",
-        "audit": "MasterPackage.CurrentTopDownAuditV34Stage1CLower_uncompiled",
-        "audit_commit": "261a98a3f4c93cc3cd89c3cfe2b1c88e263a6da5",
-        "submission_state": "NOT_SUBMITTED",
-        "identity": "affine forms inject into killed residues"
-      },
-      "aggregate": {
-        "module": "MasterPackage.AffineRootCountLocalArithmeticV34_uncompiled",
-        "source_commit": "12bd06d7bf8801d209eee04b35d0b3eecb9ab231",
-        "audit": "MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled",
-        "audit_commit": "5c0edb20217a8af0f3b76b58c9242f563faec5a0",
-        "submission_state": "NOT_SUBMITTED",
-        "identity": "eventual localRootCount equals the number of affine forms by antisymmetry"
-      },
-      "imports_v32_or_v33": false
-    },
-    "stage_1d": {
-      "module": "MasterPackage.FiniteLocalObstruction_uncompiled",
-      "source_commit": "f14bb49498be26fecc078d6a485203659bd25578",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1D_uncompiled",
-      "submission_state": "NOT_SUBMITTED",
-      "normal_form": "admissibility iff primitive coefficients plus finite avoiding-residue checks",
-      "passed_dependency_reused": "AffinePrimitiveLocalArithmeticV34.affine_coefficients_coprime"
-    },
-    "stage_1e": {
-      "module": "MasterPackage.FiniteRootCountCertificateV34_uncompiled",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1E_uncompiled",
-      "submission_state": "NOT_SUBMITTED",
-      "normal_form": "admissibility iff primitive coefficients plus finite localRootCount inequalities"
-    },
-    "stage_1f": {
-      "module": "MasterPackage.FiniteLocalFactorCertificateV34_uncompiled",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1F_uncompiled",
-      "submission_state": "NOT_SUBMITTED",
-      "normal_form": "admissibility iff primitive coefficients plus finitely many positive local factors"
-    },
-    "stage_1g": {
-      "module": "MasterPackage.GlobalLocalFactorCertificateV34_uncompiled",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1G_uncompiled",
-      "submission_state": "NOT_SUBMITTED",
-      "normal_form": "admissibility iff all prime local factors are positive iff all local factors are positive"
-    },
-    "stage_1h": {
-      "module": "MasterPackage.FiniteEligibilityDecisionV34_uncompiled",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1H_uncompiled",
-      "submission_state": "NOT_SUBMITTED",
-      "imports_v32_or_v33": false,
-      "identities": [
-        "eligibility iff an explicitly finite table proposition",
-        "direct non-instance Decidable term for fixed-system eligibility",
-        "Boolean eligibility decision with true and false characterizations"
-      ]
-    },
-    "stage_1i": {
-      "module": "MasterPackage.FiniteEligibilityReadoutV34_uncompiled",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1I_uncompiled",
-      "submission_state": "NOT_SUBMITTED",
-      "identity": "Boolean success transports to all finite admissibility and local-factor certificates"
-    },
-    "stage_2a0": {
-      "module": "MasterPackage.AffineLargePrimeFactorFormulaV34_uncompiled",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage2A0_uncompiled",
-      "submission_state": "NOT_SUBMITTED",
-      "identity": "exact large-prime Euler factor formula and numerator/denominator positivity"
-    },
-    "stage_2a": {
-      "module": "MasterPackage.AffineSingularSeriesLocalFactorStage2AV34_uncompiled",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage2A_uncompiled",
-      "submission_state": "NOT_SUBMITTED",
-      "identity": "inverse-square absolute local-factor defect beyond a finite head"
-    },
-    "stage_2b": {
-      "module": "MasterPackage.AffineSingularSeriesConvergenceStage2BV34_uncompiled",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage2B_uncompiled",
-      "submission_state": "NOT_SUBMITTED",
-      "identity": "absolute defect summability gives a genuine positive Euler product"
-    },
-    "stage_2c": {
-      "module": "MasterPackage.AffineNativeStrippingStage2CV34_uncompiled",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage2C_uncompiled",
-      "submission_state": "NOT_SUBMITTED",
-      "imports_v32": true,
-      "imports_v33": false,
-      "identities": [
-        "theoremic affine singular-series provider",
-        "theoremic prime-power-stripping provider",
-        "normalized affine correlation implies affine tail, Dickson and Twin Prime"
-      ]
-    },
-    "stage_3": {
-      "module": "MasterPackage.AffineNativeProviderStage3V34_uncompiled",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage3_uncompiled",
-      "submission_state": "NOT_SUBMITTED"
-    },
-    "finite_normal_forms": {
-      "modules": [
-        "MasterPackage.AffineFiniteLocalNormalFormV34_uncompiled",
-        "MasterPackage.AffineFiniteRootCountNormalFormV34_uncompiled",
-        "MasterPackage.AffineFiniteFactorNormalFormV34_uncompiled"
-      ],
-      "status": "SOURCE_PREPARED_UNCOMPILED",
-      "normal_forms": [
-        "Affine Hardy-Littlewood iff finite-local normalized correlation",
-        "Affine Hardy-Littlewood iff finite-root-count normalized correlation",
-        "Affine Hardy-Littlewood iff finite-positive-factor normalized correlation"
-      ]
-    }
+  "prepared_stage1c_equality": {
+    "module": "MasterPackage.AffineRootCountLocalArithmeticV34_uncompiled",
+    "audit": "MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled",
+    "source_commit": "5c0edb20217a8af0f3b76b58c9242f563faec5a0",
+    "target": "+MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled:leanArts",
+    "submission_state": "NOT_SUBMITTED",
+    "identity": "localRootCount_eq_card_of_large_prime by antisymmetry"
   },
+  "v34_ladder": {
+    "stage_1a": "NATIVE_WORK_PASS",
+    "stage_1b": "NATIVE_WORK_PASS",
+    "stage_1c_upper": "NATIVE_WORK_PASS_RESTORED",
+    "stage_1c_lower": "QUEUED_UNVERIFIED",
+    "stage_1c_equality": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_1d0": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_1d1": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_1d": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_1e0": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_1e": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_1f0": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_1f": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_1g0": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_1g": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_1h0": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_1h": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_1i0": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_1i": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_2a0": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_2a1": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_2a2": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_2a": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_2b0": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_2b1": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_2c0": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_2c1": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_2c2": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_3a": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_3b": "SOURCE_PREPARED_UNCOMPILED",
+    "stage_3c": "SOURCE_PREPARED_UNCOMPILED",
+    "full_staged_audit": "SOURCE_PREPARED_UNCOMPILED"
+  },
+  "prepared_indices": [
+    "V34_STAGE1C_AND_STAGED_AUDIT.md",
+    "V34_STAGE1D_MICRO_RIBS.md",
+    "V34_STAGE1E1F_MICRO_RIBS.md",
+    "V34_STAGE1G_MICRO_RIBS.md",
+    "V34_STAGE1H1I_MICRO_RIBS.md",
+    "V34_STAGE2_MICRO_RIBS.md",
+    "V34_STAGE3_MICRO_RIBS.md"
+  ],
   "prepared_top_down_reductions": {
     "v35": "canonical normalized atomic Herglotz representation removes the interpolation-series input",
     "v36": "reduced provider packet plus atomic Herglotz",
@@ -267,7 +175,6 @@
     "v39": "global persistent sharp-error scalar removes one-point provider data",
     "v40": "one provider-free interior Herglotz root",
     "current_identity": "MasterPackage.ProviderFreeSingleHerglotzV40.MASTER_AHVR_IFF_PROVIDER_FREE_SINGLE_HERGLOTZ",
-    "current_frontier": "MasterPackage.ProviderFreeSingleHerglotzV40.NATIVE_PROVIDER_FREE_SINGLE_FRONTIER_V40",
     "status": "SOURCE_PREPARED_UNCOMPILED"
   },
   "provider_observation": {
