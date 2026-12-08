@@ -1,0 +1,512 @@
+WX04 | B-TIER NATIVE PACKAGE INDEX
+===================================
+Project: randogelist/attack-on-stokes
+Branch: main
+Scope: Irrationality-operator/FRONTDOOR_SPECIALISATION_1/WX_PRIME_LOCAL_SPECTRAL_LIMIT
+Parent target: FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE
+Source inspection: 35f1aca194271e9222ec9f4e0f39e2f1f8f583ef
+Foundation: Lean 4.33.0 / vendored NativeMathlib433
+Mathlib source pin: db584cd6d46c92f209a44c0f1c829460d327499d
+Provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78 (unchanged)
+Classification: B-Tier indexed spectral construction; uncompiled.
+New static audit: the previously suggested absolute trace lower bound is
+incompatible with the locked high-degree coefficient carrier.
+
+1. FIXED ENDPOINT CONTRACT
+--------------------------
+Use one common dependent chain:
+
+  P  : PrimeFamily
+  W1 : WX_PADIC_RESIDUE_MAP P
+  W2 : WX_KREIN_PADIC_INTERSECTION P W1
+  W3 : WX_FIXED_PRIME_SCALING P W1 W2.
+
+For each fixed p and n let
+
+  h = W3.truncation p n,
+  K = 7h,
+  d = W2.dimension p h > 0,
+  X = coefficientMatrix P W1 W2 p h,
+  T = beukersMatrix h zetaSeven,
+  M = X X^T,  G = X T X^T.
+
+The same h, basis and pencil must be used throughout the construction.
+Do not pass K as the second index of W2.dimension or coefficientMatrix.
+
+Under real positive definiteness of M and G, define
+
+  Y = M^(-1/2) X,       Y Y^T = I_d,
+  D = M^(-1/2) G M^(-1/2) = Y T Y^T,
+  Pi = Y^T Y = X^T M^(-1) X.
+
+Pi is the orthogonal projection onto the real span of the actual
+intersection. The generalized positive eigenvalues lambda_i of (G,M)
+are those of D, with multiplicity:
+
+  det(x M - G) = det(M) * product_i (x-lambda_i).
+
+For a positive scale a_(p,n) put
+
+  t_i = 1/(1+a_(p,n)*lambda_i),
+  nu_(p,n) = (1/d) sum_i Dirac(t_i).
+
+For each prime choose ONE strict subsequence sigma_p and ONE weak limit
+nu_p supported on [0,1]. Preserve them in every downstream definition.
+
+The current WX_PRIME_LOCAL_SPECTRAL_LIMIT record requires the finite
+SpectralReadout, strict subsequence, probability, support, no_zero_atom,
+weak_limit, locally_uniform Stieltjes convergence, deformation_summable,
+mass_integrable, mass_positive, numerator_integrable, and
+holomorphic_response.
+
+IMPORTANT: the literal current record does NOT require non-Dirac
+limiting measures, noncollapse to Dirac(1), or prime separation.
+Therefore constructing that record alone is insufficient for FDSP1.
+The useful route to WX05 must additionally rule out Dirac limits and
+supply an actual prime-sensitive family. Do not equate mere record
+inhabitation with completion of the spectral research task.
+
+2. NATIVE PROJECT PACKAGE INDEX
+-------------------------------
+N00  FRONTDOOR_SPECIALISATION_1/Core_uncompiled.lean.
+     Coeff, PrimeFamily, PrimeIndex, beukersEntry, beukersMatrix,
+     zetaSeven, PositiveKreinRow, digitCoefficients, deformation,
+     mass, responseFamily, covarianceMatrix.
+     Direct exact carriers and analytical readouts.
+
+N01  WX_PADIC_RESIDUE_MAP/{Input,Residue,Kernel,CoordinateKernel,Assembly}_uncompiled.lean.
+     Actual selected rational residue map and bounded codimension.
+     Upstream construction, uncompiled. Does not distinguish spectral
+     limits of different primes.
+
+N02  WX_KREIN_PADIC_INTERSECTION/{Input,Derived}_uncompiled.lean.
+     coefficientMatrix, dimension, basisRow, independent, spans,
+     positive_gram, rank_lower, constructed_intersection_lower_bound.
+     Direct basis and pencil carrier. The full record's inhabitant and
+     real strict Gram positivity are not established. Rational strict
+     positivity must not be substituted for real strict positivity.
+     See WX02/B-Tier.txt under the full WX02 directory name.
+
+N03  WX_FIXED_PRIME_SCALING/main-endpoints/Endpoint_uncompiled.lean
+     and supplication_01 through supplication_04.
+     wxFixedPrimeScaling_of_kreinRank, wxFixedPrimeScaling_rank_lower,
+     wxFixedPrimeScaling_of_constructedResidue,
+     wxFixedPrimeScaling_constructed_degree_bound.
+     Direct fixed-prime index and dimension growth. The concrete
+     constructor gives K<=14d, but only on its own dependent sequence.
+     The generic main-chain constructor is different. See WX03/B-Tier.txt.
+     Neither constructor proves effective rank or spectral separation.
+
+N04  Frontdoor.Definitions, Frontdoor.CodingMeasureEdge,
+     Frontdoor.ConcreteScaleLimit, Frontdoor.ProjectAssembly,
+     Irrationality-operator/NativeImports/Frontdoor.lean.
+     Parent digit bounds, coding law and critical geometry.
+     Reuse the actual digit coefficients and denominator estimates for
+     the uniformly convergent deformation series. Historical parent
+     FRONTDOOR evidence is not WX04 evidence.
+
+N05  NativeMathlib433 / Mathlib.LinearAlgebra.Matrix.PosDef.
+     Matrix.PosDef, Matrix.PosSemidef, Matrix.PosDef.isHermitian,
+     Matrix.PosDef.dotProduct_mulVec_pos, Matrix.PosDef.isUnit,
+     Matrix.PosDef.mul_mul_conjTranspose_same.
+     Source-inspected matrix positivity API; direct route to M>0
+     after rational-to-real row independence and to congruence
+     preservation once real G>0 is provided.
+
+N06  NativeMathlib433 / Mathlib.Analysis.Matrix.Order.
+     CFC square root, inv_sqrt, Matrix.det_sqrt,
+     Matrix.PosSemidef.posDef_iff_isUnit,
+     Matrix.PosSemidef.posDef_iff_det_ne_zero.
+     Source-inspected square-root and matrix-order API.
+     Construct the actual whitening matrix, its inverse and D.
+
+N07  NativeMathlib433 / Mathlib.Analysis.Matrix.Hermitian.
+     Matrix.isSymmetric_toEuclideanLin_iff.
+     Identify symmetric matrix D with a real symmetric finite-dimensional
+     linear map. Direct spectral bridge.
+
+N08  NativeMathlib433 / Mathlib.Analysis.InnerProductSpace.Spectrum.
+     LinearMap.IsSymmetric.diagonalization, eigenvectorBasis, eigenvalues,
+     det_eq_prod_eigenvalues, eigenvalue_pos_of_pos.
+     Source-inspected spectral theorem declarations and source family.
+     Their precise applications to the selected Fin d carrier require
+     formalization; diagonalization does not give a limiting measure.
+
+N09  NativeMathlib433 / Mathlib.LinearAlgebra.Matrix.Determinant.Basic,
+     Mathlib.LinearAlgebra.Dimension.Finrank,
+     Mathlib.LinearAlgebra.FiniteDimensional.Lemmas.
+     Determinants, basis and dimension transport; trace identities,
+     orthogonal projection and Frobenius estimates use the corresponding
+     pinned matrix and finite-sum infrastructure. Select exact further
+     import declarations during implementation rather than assume an
+     untested API.
+
+N10  NativeMathlib433 / Mathlib.MeasureTheory.Measure.ProbabilityMeasure.
+     ProbabilityMeasure.tendsto_iff_forall_integral_tendsto,
+     ProbabilityMeasure.tendsto_iff_forall_integral_rclike_tendsto.
+     Source-inspected weak convergence API. Construct probabilities
+     on the compact subtype Icc 0 1, then push them to R and identify
+     them with the existing empiricalMeasure definition.
+
+N11  NativeMathlib433 / Mathlib.MeasureTheory.Measure.Prokhorov.
+     The existing native package index locates compactness of the
+     probability-measure space on a compact space.
+     For a sequence, also establish the needed sequential compactness
+     or metrizability, and obtain a StrictMono subsequence. Compactness
+     as a topological statement alone is not a sequence theorem in
+     arbitrary spaces.
+
+N12  NativeMathlib433 / Mathlib.MeasureTheory.Measure.Portmanteau.
+     ProbabilityMeasure.limsup_measure_closed_le_of_tendsto,
+     ProbabilityMeasure.le_liminf_measure_open_of_tendsto.
+     Source-inspected open/closed mass-transfer inequalities.
+     No-zero-atom and interior mass conclusions require the respective
+     finite empirical bounds first.
+
+N13  NativeMathlib433 / Mathlib.MeasureTheory.Measure.ResolventTransform.
+     MeasureTheory.resolventTransform, integrable_resolvent,
+     hasDerivAt_resolventTransform, analyticOn_resolventTransform.
+     Source-inspected analyticity/integrability API.
+     Match the exact kernel sign, complex parameter, real measure and
+     support. Weighted responses use a finite measure with density A_c,
+     divided by its strictly positive mass. Pointwise weak convergence
+     does not by itself give uniform convergence on compact sets.
+
+N14  NativeMathlib433 / Mathlib.MeasureTheory.Integral.Bochner.Basic,
+     Mathlib.MeasureTheory.Measure.Dirac and
+     Mathlib.Analysis.Calculus.FDeriv.Basic (existing Core imports).
+     Finite empirical integrals, summability/majorants, probability
+     mass, Cauchy-Schwarz, parameter integration and analytic bridge.
+     Finite Markov and Paley-Zygmund estimates can be derived directly
+     from nonnegative finite sums; no independent stochastic axiom.
+
+N15  WX_PRIME_LOCAL_SPECTRAL_LIMIT/Input_uncompiled.lean,
+     Normalization_uncompiled.lean, EFFECTIVE_RANK_NORMALIZATION.md,
+     NATIVE_PACKAGE_INDEX.md.
+     Actual local contract; finite spectral trace normalization
+     identities already have prepared proof bodies. Research notes
+     are source-level derivations, not Lean proof providers.
+
+N16  langlands-assembly/LanglandsAssembly/NativeEndpoints.lean.
+     HVRPositiveResolvent, HVRBernsteinGrowth, PrincipalAHVR,
+     PrincipalAHVRPNT. Optional WX09 context only. Abstract AX contracts
+     do not construct the prime-local family and are not direct WX04
+     dependencies.
+
+N00-N15 identify the current direct and supporting native source route.
+N16 is optional. No new package, dependency pin, or default target is
+needed. The source existence of a generic API is not a WX04 work pass.
+
+3. NUMBERED SUPPLICATIONS (PROPOSED ORGANIZATION)
+-------------------------------------------------
+WX04.01  supplication_01 / GramPositivity_uncompiled.lean
+  Derive real row independence of X from the exact rational basis.
+  For u != 0, u^T M u = ||X^T u||^2 > 0.
+  For G, consume the stronger real strict positivity provider from
+  WX02 on the actual intersection (or derive it within that exact
+  contract). Do not manufacture positivity from dimension, mere
+  rational strict positivity, or a different positive moment model.
+  Output: slope_pos, gram_pos and symmetric matrices.
+  Dependencies: N00,N02,N03,N05,N09.
+  State: direct finite algebra for M; upstream research gate for G.
+
+WX04.02  supplication_02 / RelativePencil_uncompiled.lean
+  Construct inverse square root, whitening Y, D, projection Pi.
+  Prove Y Y^T=I, Pi^2=Pi=Pi^T, D symmetric positive definite,
+  trace(D)=trace(Pi T) and trace(D^2)=||Pi T Pi||_F^2.
+  Basis-independent relative spectrum is required.
+  Dependencies: WX04.01,N06,N07,N09.
+  State: conditional native-library derivation, not implemented.
+
+WX04.03  supplication_03 / SpectralReadout_uncompiled.lean
+  Apply the symmetric spectral theorem on Fin d. Use determinant
+  congruence xM-G=M^(1/2)(xI-D)M^(1/2).
+  Construct positive eigenvalues with multiplicity and characteristic
+  factorization on the exact selected W3 truncation.
+  Dependencies: WX04.02,N07,N08,N09.
+  State: direct after positivity, not implemented.
+
+WX04.04  supplication_04 / CollapseAndTailAudit_uncompiled.lean
+  Formalize the uniform Frobenius bound and the failure of unscaled
+  compactification. Also prove the stronger tail bound in Section 4
+  of this index using the actual coefficient support r>=2h.
+  This identifies an impossible proposed sufficient trace estimate.
+  Dependencies: N00,N02,N03,WX04.02-03,N09.
+  State: paper-level obstruction and new static derivation; no Lean
+  proof body is asserted for these estimates.
+
+WX04.05  supplication_05 / TraceNormalization_uncompiled.lean
+  Reuse (or locally organize) Normalization_uncompiled.lean unchanged.
+  Set a=d/trace(D), x_i=a*lambda_i. Prove a>0, mean(x)=1, and
+  mean(x^2)=d/effectiveRank(D).
+  Existing namespace NumberTheory.FrontdoorSpecialisation1.WX04Normalization:
+    spectralTrace, spectralSecondMoment, effectiveRank, traceScale,
+    normalizedEigenvalue, spectralTrace_pos, spectralSecondMoment_pos,
+    card_real_pos, traceScale_pos, normalized_sum_eq_card,
+    normalized_mean_eq_one,
+    normalized_second_moment_eq_card_div_effectiveRank,
+    EffectiveRankAtLeast.
+  Dependencies: WX04.03,N15.
+  State: finite-list proof bodies already present, uncompiled.
+  Matrix trace/eigenvalue identification is a separate bridge in .02-.03.
+
+WX04.06  supplication_06 / RelativeEffectiveRank_uncompiled.lean
+  On the actual compressed pencil prove, if available,
+
+      erank(D_(p,n)) >= rho_p*d_(p,n), rho_p>0,
+
+  eventually for each fixed p. Equivalently,
+      trace(D) >= sqrt(rho_p*d)*||D||_F.
+
+  This is relative to the ACTUAL shrinking Frobenius norm. The formerly
+  proposed lower bound trace(D)>=c_p*sqrt(d) with c_p>0 is impossible
+  on the locked carrier; see Section 4. Do not pursue it as a valid
+  target. No proof of the relative effective-rank condition is present.
+  It is a sufficient route against collapse to Dirac(1), not sufficient
+  for non-Dirac measures or prime separation.
+  An alternative scale/two-quantile spread route may be investigated
+  without changing the locked pencil or target; no such provider exists.
+  Dependencies: WX04.02-05,N00,N02.
+  State: OPEN source-dependent normalization/spread obligation.
+
+WX04.07  supplication_07 / EmpiricalProbability_uncompiled.lean
+  Construct t_i in (0,1) and the uniform probability measure on
+  Icc 0 1 from the actual d>0. Show its pushforward is exactly the
+  current empiricalMeasure.
+  Under trace normalization mean(x)=1, obtain Markov:
+      nu_(p,n)([0,delta)) <= delta/(1-delta), 0<delta<1.
+  Under effective rank >=rho*d, obtain via finite Cauchy-Schwarz:
+      nu_(p,n)([0,2/3]) >= rho/4.
+  First-moment Markov needs no effective-rank hypothesis.
+  Dependencies: WX04.03,WX04.05, optional .06 for the interior bound,
+  N10,N14.
+  State: direct conditional finite-sum and measure construction.
+
+WX04.08  supplication_08 / WeakLimit_uncompiled.lean
+  Construct a strictly increasing subsequence and limit probability on
+  the compact interval. Push forward the limit to R, prove support_unit
+  and weak_limit for every continuous f:R->R by restriction to the
+  compact interval. Choose the subsequence once for each prime.
+  From Portmanteau and the Markov estimate, derive no_zero_atom.
+  If .06 is available, transfer the closed-set interior mass bound and
+  obtain nu_p != Dirac(1). This conclusion does not exclude other Dirac
+  limits. If the eventual estimate starts at n0, use the same eventual
+  subsequence/tail throughout.
+  Dependencies: WX04.07,N10,N11,N12.
+  State: direct after finite empirical bounds; not implemented.
+
+WX04.09  supplication_09 / StieltjesLimit_uncompiled.lean
+  For compact S disjoint from [0,1], let eta=dist(S,[0,1])>0.
+  Kernels k_z(t)=1/(z-t) are bounded and continuous, and
+      |k_z(t)-k_w(t)| <= |z-w|/eta^2
+  for z,w in S. Weak convergence gives pointwise convergence; the
+  common Lipschitz bound and a finite net give locally uniform
+  convergence. Use the same subsequence from .08.
+  Dependencies: WX04.08,N10,N13,N14.
+  State: direct analytic bridge, not implemented.
+
+WX04.10  supplication_10 / FrontdoorDeformation_uncompiled.lean
+  Derive a summable uniform majorant for the actual digit coefficient
+  series using N04. For every admissible b,s,c and t in [0,1],
+      A_c(t)=1+sum_j a_j(c)t^(j+1) >= 1.
+  Prove summability, boundedness and integrability of A_c, positive
+  mass, numerator integrability, and holomorphic response off [0,1].
+  Use the actual finite measure with density A_c and check kernel sign.
+  Dependencies: WX04.08,N00,N04,N13,N14.
+  State: direct analytical route; proof modules not yet written.
+
+WX04.11  supplication_11 / PrimeFamilySpread_uncompiled.lean
+  Guard the useful spectral endpoint intended for WX05. Show each
+  selected measure is not a point mass and retain prime-sensitive data
+  from the SAME chosen spectral family. Sufficient candidate:
+  uniformly positive masses in two disjoint closed intervals with a
+  fixed gap for each p, followed by Portmanteau. This alone does not
+  imply independence of the centered covariance measures for distinct
+  primes. That stronger exact RankBlock contract remains WX05.
+  Dependencies: WX04.06-08, N01,N02.
+  State: OPEN; no non-Dirac or prime-separation provider located.
+  This is a downstream usefulness checkpoint, not a new field added
+  to the frozen WX04 record.
+
+4. CRITICAL NORMALIZATION AUDIT (NEW B-TIER DERIVATION)
+------------------------------------------------------
+The existing notes give a global uniform bound ||T_K||_F <= C0, and
+propose trace(D)>=c_p*sqrt(d) as a sufficient effective-rank estimate.
+
+The literal WX02 shape makes this absolute trace lower bound impossible.
+For h>=1 each row of X represents x^(2h)(1-x)^h Q. Thus X, and hence
+Y=M^(-1/2)X, vanish in every coefficient column r<2h.
+
+Let T_tail be the principal submatrix of T indexed by 2h<=r,t<=7h.
+For diagonal r>=2h,
+
+    T_rr = sum_(j>r) j^(-7) <= integral_r^infinity x^(-7)dx
+         = 1/(6*r^6) <= 1/(6*(2h)^6).
+
+For 2h<=r<t<=7h,
+
+    |T_rt| = [sum_(j=r+1)^t j^(-6)]/[6*(t-r)]
+           <= 1/(6*(2h)^6).
+
+There are at most 5h+1 active coefficient indices. Therefore
+
+    ||T_tail||_F <= (5h+1)/(6*(2h)^6) = O(h^(-5)).
+
+The nonzero columns of Y still give Y_tail Y_tail^T=I_d, so compression
+by this partial isometry gives
+
+    ||D||_F <= ||T_tail||_F,
+    0 < trace(D)/sqrt(d) <= ||D||_F
+                         <= (5h+1)/(6*(2h)^6) -> 0.
+
+This applies on the SAME fixed-prime sequence h->infinity, conditional
+on the positive-definite pencil readout. It contradicts every proposed
+eventual positive constant bound trace(D)>=c_p*sqrt(d).
+This is a static mathematical correction to the candidate in
+EFFECTIVE_RANK_NORMALIZATION.md, not a modification of that file or a
+Lean-verified impossibility theorem.
+
+The dimension relation K<=14d does not rescue the bound. More generally
+for any positive a, the mean compactification deficit is at most
+
+    (1/d) sum_i (1-t_i)
+      <= a*trace(D)/d
+      <= a*(5h+1)/(6*(2h)^6*sqrt(d)).
+
+Consequently any a=o(h^5*sqrt(d)) gives collapse to Dirac(1).
+The relative scale a=d/trace(D) is still a valid finite normalization;
+the relative effective rank can be large or small even while trace
+and Frobenius norm both shrink. No effective-rank result follows
+from the tail upper bound alone.
+
+NON-DIRAC CHECK:
+Even erank(D)=d does not ensure a non-Dirac spectral limit.
+For a positive diagonal list with all eigenvalues equal, trace
+normalization makes every x_i=1 and every t_i=1/2. Hence nu=Dirac(1/2)
+has no atom at zero and is not Dirac(1), yet it gives zero covariance
+for every digit variation. More generally for nu=Dirac(t0),
+
+    response_c(z) = 1/(z-t0),
+
+independent of c. The one-prime covariance rank in WX05 already fails.
+The effective-rank/Portmanteau argument only excludes Dirac(1), not
+all point masses. A separate spread/separation proof is essential.
+
+5. PUBLIC SUBPACKAGE STRUCTURE (PROPOSED)
+----------------------------------------
+WX_PRIME_LOCAL_SPECTRAL_LIMIT/
+  SUB_PACKAGE_MAIN.lean
+  Input_uncompiled.lean
+  B-Tier.txt
+  NATIVE_PACKAGE_INDEX.md
+  EFFECTIVE_RANK_NORMALIZATION.md
+  Normalization_uncompiled.lean   (retain compatibility if reorganized)
+  main-endpoints/
+    SpectralReadout_uncompiled.lean
+    NormalizedMeasure_uncompiled.lean
+    LimitAndResponse_uncompiled.lean
+    Assembly_uncompiled.lean
+  supplication_01/GramPositivity_uncompiled.lean
+  supplication_02/RelativePencil_uncompiled.lean
+  supplication_03/SpectralReadout_uncompiled.lean
+  supplication_04/CollapseAndTailAudit_uncompiled.lean
+  supplication_05/TraceNormalization_uncompiled.lean
+  supplication_06/RelativeEffectiveRank_uncompiled.lean
+  supplication_07/EmpiricalProbability_uncompiled.lean
+  supplication_08/WeakLimit_uncompiled.lean
+  supplication_09/StieltjesLimit_uncompiled.lean
+  supplication_10/FrontdoorDeformation_uncompiled.lean
+  supplication_11/PrimeFamilySpread_uncompiled.lean
+
+Import direction:
+  numbered supplications -> local main-endpoints -> SUB_PACKAGE_MAIN
+  -> WX05 / FDSP1 main.
+
+Use the same frozen Input type and existing declaration names. No
+duplicate declarations or import cycles. Preserve the narrow Input
+surface for the direct conditional receiver if needed. The current Lake
+configuration registers Input_uncompiled and Normalization_uncompiled
+explicitly. A later source migration needs consistent opt-in module
+registration, not a change to the default target or dependency pin.
+The proposed facade and all numbered directories are NOT added by
+this TXT-only commit.
+
+6. PUBLIC ENDPOINT REGISTER
+---------------------------
+EXISTING prepared declarations in NumberTheory.FrontdoorSpecialisation1:
+  gramSlope
+  gramValue
+  PositiveQuadratic
+  OffInterval
+  baseStieltjes
+  SpectralReadout
+  compactifiedNode
+  empiricalMeasure
+  WX_PRIME_LOCAL_SPECTRAL_LIMIT.
+
+EXISTING prepared normalization declarations: 13 entries in the
+WX04Normalization namespace, listed in supplication_05 above. These
+are finite-list definitions and conditional algebraic proof bodies,
+not a constructor of the full spectral limit record.
+
+PROPOSED public constructors/readouts (not implemented):
+  WX04_POSITIVE_SLOPE
+  WX04_RELATIVE_PENCIL
+  WX04_SPECTRAL_READOUT_OF_POSITIVITY
+  WX04_HIGH_DEGREE_FROBENIUS_BOUND
+  WX04_ABSOLUTE_TRACE_LOWER_IMPOSSIBLE
+  WX04_UNSCALED_COLLAPSE
+  WX04_TRACE_NORMALIZED_FINITE_MOMENTS
+  WX04_EMPIRICAL_PROBABILITY
+  WX04_NO_ZERO_ATOM_OF_TRACE_NORMALIZATION
+  WX04_WEAK_LIMIT_OF_POSITIVITY
+  WX04_NONDELTA1_OF_EFFECTIVE_RANK
+  WX04_LOCALLY_UNIFORM_STIELTJES
+  WX04_DEFORMATION_ADMISSIBILITY
+  WX04_CONSTRUCTED_OF_REAL_POSITIVITY
+  WX04_NONDIRAC_PRIME_FAMILY (separate unresolved useful endpoint).
+
+The literal-record constructor must consume only genuine remaining
+providers and construct every other field from native mathematical
+bridges, rather than take WX04 itself as a premise. Trace normalization
+and compactness/no-zero-atom do not need the additional effective-rank
+hypothesis; non-Dirac usefulness must be exposed separately.
+If a stronger spectral-family provider is needed for WX05, do not
+declare it already supplied by this constructor.
+
+7. RESEARCH AND EVIDENCE BOUNDARY
+---------------------------------
+Upstream: WX02 strict real Beukers positivity remains open. Positive
+dimension and a finite rational coefficient-height budget are not
+substitutes. The source's determinant bound on XX^T under polynomial
+integer-height hypotheses does not prove a relative spectral estimate.
+
+Local: finite-list normalization proof bodies exist; no native
+elaboration of WX04 is claimed. Most remaining fields have a direct
+conditional native-library route. The proposed absolute trace lower
+bound has a concrete high-degree support obstruction; relative
+effective rank remains open as a candidate, not an established fact.
+Non-Dirac spread/prime sensitivity remains a separate research issue.
+
+Downstream: WX05 must prove the exact fixed-block covariance-moment rank
+on this same measure family. Compactness, no-zero-atom, a positive
+trace, and even non-Dirac limits do not establish that statement.
+The optional AX family identifications remain WX09, not substitutes.
+
+Source alignment: the existing NATIVE_PACKAGE_INDEX.md and
+EFFECTIVE_RANK_NORMALIZATION.md reference the source paper Theorems
+5.1, 5.2, 6.3(2), 6.10(2). This TXT uses that recorded source map and
+the inspected literal Lean formulas; it does not claim a fresh
+independent verification of the uploaded paper.
+
+Suggested work order:
+  .01 -> .02 -> .03 -> .04/.05 -> .07 -> .08 -> .09/.10,
+  pursue the useful normalization/spread research .06/.11 separately,
+  assemble the exact record and export the separate usefulness guard.
+  Do not treat the refuted absolute trace route as an open provider.
+
+No Lean, Lake, kernel audit, explicit hashing, CI scheduling or worker
+state polling was performed. No worker was assigned for this task.
+No proof verification, native work pass, final certification, database
+admission, binary publication, provider-pin adoption or project-goal
+change is claimed. This commit adds the TXT index only.
