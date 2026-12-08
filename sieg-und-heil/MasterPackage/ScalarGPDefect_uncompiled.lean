@@ -61,7 +61,14 @@ theorem weightedPrefix_tail_le (e : ℕ → ℝ) (he : ∀ m, e m ≤ 1)
     have hterm := mul_le_mul_of_nonneg_left (he (k + j))
       (weight_pos (k + j)).le
     rw [mul_one, weight_eq_budget_sub] at hterm
-    linarith [hi, hterm]
+    calc
+      weightedPrefix e (k + j) + weight (k + j) * e (k + j) ≤
+          (weightedPrefix e k + budget k - budget (k + j)) +
+            (budget (k + j) - budget (k + j + 1)) :=
+        add_le_add hi hterm
+      _ = weightedPrefix e k + budget k - budget (Nat.succ (k + j)) := by
+        rw [Nat.succ_eq_add_one]
+        ring
 
 def clippedError (x y : ℝ) : ℝ := min 1 (dist x y)
 
@@ -252,6 +259,6 @@ theorem JOINT_SCALAR_ZERO_IFF_GP
     have hs := tendsto_finset_sum S (fun s hs =>
       (GP_SECTOR_IFF_SCALAR_ZERO G s).mp (h s hs))
     change Tendsto (fun r => ∑ s ∈ S, sectorDefect G s r) atTop (𝓝 0)
-    exact hs
+    simpa using hs
 
 end MasterPackage.ScalarGPDefect_uncompiled
