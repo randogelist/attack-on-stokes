@@ -1,0 +1,3 @@
+import FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS03_MULTIBLOCK_POLYNOMIAL_NOWHERE_DENSE.NATIVE_SUB_PACKAGE_MAIN
+
+/-! Exact CS03 provider target; no new explicit mathematical proof inputs. -/

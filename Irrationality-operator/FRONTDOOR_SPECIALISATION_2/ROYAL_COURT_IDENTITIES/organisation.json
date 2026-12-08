@@ -2,7 +2,7 @@
   "root": "ROYAL_COURT_IDENTITIES",
   "target": "TARGET.md",
   "theorem": "KINGS_CARDINAL_SPECTRUM_THEOREM",
-  "status": "CS02_NATIVE_REQUEST_SUBMITTED",
+  "status": "CS02_REQUEST_SUBMITTED_CS03_PROVIDER_PREPARED",
   "branch": "main",
   "parent": "../KINGS_THEOREM",
   "parent_native_donor": {
@@ -54,11 +54,16 @@
         "CS01"
       ],
       "obligation": "For every nonempty compact perfect Q subset H(b,s), every n >= 1 and nonzero P in K[X_(r,i) : r < n, i in I], its evaluation zero set in Q^n is closed and nowhere dense.",
-      "status": "FORMAL_SOURCE_PREPARED_UNCOMPILED",
+      "status": "SOURCE_PROVIDER_PREPARED_UNCOMPILED",
       "native_work_pass": false,
       "facade": "CS03_MULTIBLOCK_POLYNOMIAL_NOWHERE_DENSE/SUB_PACKAGE_MAIN.lean",
-      "local_residual_inputs": [
-        "CS03EmptyInterior K"
+      "local_residual_inputs": [],
+      "native_facade": "CS03_MULTIBLOCK_POLYNOMIAL_NOWHERE_DENSE/NATIVE_SUB_PACKAGE_MAIN.lean",
+      "candidate_declaration": "NumberTheory.FrontdoorSpecialisation2.RoyalCourt.cs03_emptyInterior_native",
+      "implementation_dependencies": [
+        "CS01",
+        "KINGS.KX05",
+        "CS02_COUNTABLE_ADJOIN_BOUND"
       ]
     },
     {
@@ -132,7 +137,6 @@
       "facade": "CS07_UNIVERSAL_ROOT_ASSEMBLY/SUB_PACKAGE_MAIN.lean",
       "local_residual_inputs": [],
       "upstream_residual_inputs": [
-        "CS03EmptyInterior K",
         "CS04AnalyticCantor",
         "CS04PerfectFusion K"
       ]
@@ -163,7 +167,6 @@
   "conditional_target": "Conditional_Target_Theorem.lean",
   "conditional_declaration": "NumberTheory.FrontdoorSpecialisation2.RoyalCourt.KINGS_CARDINAL_SPECTRUM_THEOREM_of_providers",
   "formal_residual_inputs": [
-    "CS03EmptyInterior K",
     "CS04AnalyticCantor",
     "CS04PerfectFusion K"
   ],
@@ -188,6 +191,18 @@
       "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Conditional_Target_Theorem",
       "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Conditional_Target_Theorem:leanArts",
       "state": "PREPARED_UNSUBMITTED"
+    },
+    {
+      "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS03_Native_Target",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS03_Native_Target:leanArts",
+      "state": "PREPARED_UNSUBMITTED"
+    },
+    {
+      "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Reduced_Target_Theorem",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Reduced_Target_Theorem:leanArts",
+      "state": "PREPARED_UNSUBMITTED"
     }
-  ]
+  ],
+  "reduced_target": "Reduced_Target_Theorem.lean",
+  "reduced_declaration": "NumberTheory.FrontdoorSpecialisation2.RoyalCourt.KINGS_CARDINAL_SPECTRUM_THEOREM_of_perfect_providers"
 }

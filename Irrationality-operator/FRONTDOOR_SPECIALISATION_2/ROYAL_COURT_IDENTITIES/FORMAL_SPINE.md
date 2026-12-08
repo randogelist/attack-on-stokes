@@ -66,3 +66,36 @@ Package Irrationality-operator; opt-in library RoyalCourtIdentities.
 Existing KINGS source and receipts and the default Lake target are unchanged.
 No worker assignment, local Lean/Lake/kernel run, CI polling or new axiom.
 A native work pass is not final certification.
+
+
+## CS03 source-provider reduction
+
+The generic finite-rectangle theorem selects an entire independent block in
+each uncountable rectangle coordinate. Recursively choose the tail tuple,
+adjoin all its readouts to the countable coefficient field, and use the
+existing KX05 uniform exclusion theorem over that countable intermediate
+field to choose the first block. The Mathlib theorem
+AlgebraicIndependent.sumElim_comp joins the blocks. An injective reindexing
+identifies the sum indices with Fin (n+1) × DirichletLIndex. This proves
+joint independence without polynomial coefficient-splitting calculations.
+
+Every nonempty relatively open patch of a perfect real set contains the
+perfect closure of a smaller ball intersection. FRONTDOOR's existing
+cardinality_eq_continuum_of_perfect shows that patch is uncountable.
+A nonempty open subset of the finite product contains a rectangle of such
+patches, which therefore contains a jointly independent tuple. No nonzero
+polynomial can vanish throughout that rectangle.
+
+The endpoint cs03_emptyInterior_native K and the exact local native facade
+are prepared source, NOT a native pass. It adds an implementation dependency
+on the CS02 countable-adjoin bound, without changing the mathematical target.
+The old three-input receiver remains historical. The new
+KINGS_CARDINAL_SPECTRUM_THEOREM_of_perfect_providers has just two explicit
+proof inputs: CS04AnalyticCantor and CS04PerfectFusion K.
+No CH assumption, new axiom, sorry or admission is introduced.
+
+New work-check candidates (not submitted):
+- +FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS03_Native_Target:leanArts
+- +FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Reduced_Target_Theorem:leanArts
+
+Existing CS02 request remains immutable and its native result is UNKNOWN.

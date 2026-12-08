@@ -33,3 +33,5 @@ The KINGS donor root has a native work pass at 3fac855b3e2f7ca139fc0705f389ef756
 ## Formal source batch
 
 See [FORMAL_SPINE.md](FORMAL_SPINE.md) for proof candidates, remaining explicit contracts, and independent work-check targets. All new source is uncompiled.
+
+CS03 reduction: see [FORMAL_SPINE.md](FORMAL_SPINE.md). A new source-level two-provider root is prepared; native evidence is unchanged.

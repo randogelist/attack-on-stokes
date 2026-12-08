@@ -11,3 +11,6 @@ Only finitely many variables occur. Closedness follows from coordinate continuit
 EVIDENCE AND NEXT STEP
 On-paper deduction; formal multivariable block decomposition and topology pending.
 No new Lean axiom or native work pass is claimed.
+
+CS03 SOURCE PROVIDER PREPARED, UNCOMPILED
+Use countable field extensions, KX05, and AlgebraicIndependent.sumElim_comp to obtain jointly independent tuples in uncountable rectangles. Every nonempty relative open patch of a perfect real set is uncountable. Exact provider: cs03_emptyInterior_native. See FORMAL_SPINE.md. No native pass or certification.
