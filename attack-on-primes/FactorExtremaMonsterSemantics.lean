@@ -1,4 +1,4 @@
-import FactorExtremaMonsterSpine
+import FactorExtremaStructural
 
 /-!
 # Concrete semantics for the factor-extrema Monster gates
@@ -16,6 +16,9 @@ individual step carries the exact factor equation `factor * next = current`.
 The spectral bridge is a concrete proposition-valued structure containing the
 Mellin, Gibbs, and moment/entropy reflection packages. The collapse map is the
 explicit coordinate triple `(minFac n, maxPrimeFactor n, Ω n)`.
+
+This semantic layer imports only the unconditional structural factor-extrema
+package. It does not import the generic Monster gate receiver.
 
 Prepared source is not a native work pass or final certification.
 -/
@@ -177,7 +180,7 @@ theorem step_factor_prime {n : ℕ} (path : PeelPath n)
 
 /-- Every transition carries its exact multiplicative quotient identity. -/
 theorem step_equation {n : ℕ} (path : PeelPath n)
-    {step : MultiplicativePeelStep} (hstep : step ∈ path.steps) :
+    {step : MultiplicativePeelStep} (_hstep : step ∈ path.steps) :
     step.factor * step.next = step.current := by
   exact step.factor_mul_next
 
