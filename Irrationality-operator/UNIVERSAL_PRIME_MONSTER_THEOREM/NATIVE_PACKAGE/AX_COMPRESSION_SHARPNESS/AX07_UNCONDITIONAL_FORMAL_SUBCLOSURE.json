@@ -1,0 +1,83 @@
+{
+  "classification": "AX07_UNCONDITIONAL_FORMAL_SUBCLOSURE_NATIVE_WORK_PASS",
+  "node": "AX07",
+  "declaration": "UniversalPrimeMonsterTheorem.ax07_native",
+  "signature": "(q : ℕ) [Fact q.Prime] : AX07SharpnessPackage q",
+  "mathematical_hypotheses": [
+    "Fact q.Prime"
+  ],
+  "unresolved_research_hypotheses": [],
+  "conclusions": [
+    "PowerImageWitness q",
+    "BalancedPowerWitness q",
+    "DivisorDegreeSharp q",
+    "DivisorDepthSharp q",
+    "AX07BinarySharp q"
+  ],
+  "source_repo": "randogelist/attack-on-stokes",
+  "source": "47235053b844d13c40db1f5ed62c284c2a27a9c0",
+  "request": "universal-prime-monster-ax07-47235053-e07-r1",
+  "scheduler_commit": "32005dda577bbee91c9603d5d21b5d4ef3585af6",
+  "package": "Irrationality-operator",
+  "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_COMPRESSION_SHARPNESS.NativeWorkCheck:leanArts",
+  "worker": "leaner-e-07",
+  "runner_name": "Leaner-07",
+  "slot": "07",
+  "run": "48176553723",
+  "attempt": "1",
+  "job": "147868108705",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "finished_utc": "2026-12-08T22:30:07.568585+00:00",
+  "observed_via": "request-bound native LEANER_TEST terminal event and exact declaration/axiom readouts in private CI job logs",
+  "job_url": "https://github.com/randogelist/test/actions/runs/48176553723/job/147868108705",
+  "application_checks": 7,
+  "axiom_readouts": [
+    {
+      "declaration": "UniversalPrimeMonsterTheorem.ax07_of_polynomial_bound",
+      "hypotheses": [
+        "Fact q.Prime",
+        "PolynomialBound q"
+      ],
+      "conclusion": "AX07SharpnessPackage q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "UniversalPrimeMonsterTheorem.ax07_native",
+      "hypotheses": [
+        "Fact q.Prime"
+      ],
+      "conclusion": "AX07SharpnessPackage q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "UniversalPrimeMonsterTheorem.ax07_binary_native",
+      "hypotheses": [
+        "Fact q.Prime"
+      ],
+      "conclusion": "AX07BinarySharp q",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "upstream_AX04_facade_in_import_closure": true,
+  "upstream_AX04_separate_workcheck_claimed": false,
+  "main_root_imported": false,
+  "work_pass": true,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "source_binding_note": "Applies to exact passing source revision; no automatic evidence transfer to later source or another target."
+}

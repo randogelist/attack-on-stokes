@@ -1,7 +1,7 @@
 {
   "node": "AX07",
   "folder": "AX_COMPRESSION_SHARPNESS",
-  "classification": "INDEPENDENT_NATIVE_ENDPOINT_UPSTREAM_INTEGRATED_UNCOMPILED",
+  "classification": "AX07_UNCONDITIONAL_FORMAL_SUBCLOSURE_NATIVE_WORK_PASS",
   "scope": "AX07 only",
   "root": "UniversalPrimeMonsterTheorem.ax07_native",
   "signature": "(q : ℕ) [Fact q.Prime] : AX07SharpnessPackage q",
@@ -35,18 +35,19 @@
   "package": "Irrationality-operator",
   "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_COMPRESSION_SHARPNESS.NativeWorkCheck:leanArts",
   "worker_role": "AX07",
-  "compiler_slot_for_independent_endpoint": null,
-  "submitted": false,
-  "work_pass": false,
+  "compiler_slot_for_independent_endpoint": "leaner-e-07",
+  "submitted": true,
+  "work_pass": true,
   "final_certification": false,
-  "notes": "The old mathematical proof bodies and old root evidence are preserved; the new AX04 facade and AX07 endpoint require matching native compilation. No inferred physical worker assignment; no dispatch.",
+  "notes": "Independent AX07 work-check passed with no unresolved research premises. Evidence is exact-revision bound; historical root evidence remains unchanged. Final certification, database admission and publication are separate.",
   "upstream_native_interface": {
     "declaration": "UniversalPrimeMonsterTheorem.ax04_native",
     "signature": "(q : ℕ) [Fact q.Prime] : PolynomialBound q",
     "module": "UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_UNIVERSAL_COMPRESSION_BOUND.NATIVE_SUB_PACKAGE_MAIN",
     "source_review_revision": "c85d00d9d08c36db256d6c12cf8d17577f7fab1f",
-    "independent_native_verification": "NOT_OBSERVED",
-    "replaces": "duplicated AX01/AX02/AX03/AX04 assembly in AX07"
+    "independent_native_verification": "NOT_CLAIMED_BY_AX07_RECEIPT",
+    "replaces": "duplicated AX01/AX02/AX03/AX04 assembly in AX07",
+    "integration_verification": "PASS_IN_AX07_IMPORT_CLOSURE_AT_EXACT_REVISION"
   },
   "assembly_application_checks": 7,
   "axiom_readouts": 3,
@@ -57,5 +58,16 @@
     "upstream_change": "AX01 public supplier and AX04 native facade now present; consume AX04 rather than duplicate its proof chain",
     "old_root_and_closure_records": "UNCHANGED_BY_AX07",
     "classification": "STATIC_SOURCE_REVIEW_NOT_NATIVE_EVIDENCE"
+  },
+  "closure_source": "47235053b844d13c40db1f5ed62c284c2a27a9c0",
+  "evidence_file": "AX07_UNCONDITIONAL_FORMAL_SUBCLOSURE.json",
+  "previous_work_check": {
+    "source": "47235053b844d13c40db1f5ed62c284c2a27a9c0",
+    "request": "universal-prime-monster-ax07-47235053-e07-r1",
+    "worker": "leaner-e-07",
+    "run": "48176553723",
+    "job": "147868108705",
+    "state": "FINISHED",
+    "exit_code": 0
   }
 }

@@ -29,3 +29,14 @@ The existing AX05 transfer receives AX04's bound; both sharpness witness proof
 bodies and the binary conclusion are unchanged. Work check: seven applications,
 three transitive axiom readouts. New upstream facade and AX07 assembly are
 unverified at this revision; historical root evidence is not promoted.
+
+AX07 UNCONDITIONAL FORMAL SUBCLOSURE — NATIVE WORK PASS
+Exact checked source: 47235053b844d13c40db1f5ed62c284c2a27a9c0
+Request: universal-prime-monster-ax07-47235053-e07-r1
+Worker: leaner-e-07; run 48176553723; job 147868108705; native exit 0.
+All seven application checks and three transitive axiom readouts passed.
+ax07_native and ax07_binary_native require primality only.
+Axioms: propext, Classical.choice, Quot.sound.
+Evidence: ../AX07_UNCONDITIONAL_FORMAL_SUBCLOSURE.json
+AX04 facade built within AX07's import closure; no separate AX04 work-check
+claim. This native work pass is not final certification or database admission.
