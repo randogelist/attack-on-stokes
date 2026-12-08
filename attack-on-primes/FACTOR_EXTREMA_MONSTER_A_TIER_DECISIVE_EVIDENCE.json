@@ -1,24 +1,40 @@
 {
-  "schema": "factor-extrema-monster-a-tier-decisive-evidence-v1",
-  "classification": "DECISIVE_A_TIER_WORKCHECK_SUBMITTED_UNVERIFIED",
+  "schema": "factor-extrema-monster-a-tier-decisive-evidence-v2",
+  "classification": "PROPDATA_REPAIRED_DECISIVE_WORKCHECK_SUBMITTED_UNVERIFIED",
   "target": {
     "public_declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
     "direct_root": "FactorExtrema.Monster.MONSTER_THEOREM_DIRECT",
     "terminal_root": "FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_ROOT",
     "terminal_pointwise": "FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_POINTWISE",
     "repository": "randogelist/attack-on-stokes",
-    "source_commit": "dbe27bcd2eefde086cb62fdb5ed9e8172e84cebf",
+    "source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
     "package": "attack-on-primes",
     "work_check_file": "attack-on-primes/FactorExtremaMonsterATierWorkCheck.lean",
     "lake_target": "+FactorExtremaMonsterATierWorkCheck:leanArts",
     "worker": "leaner-e-01"
   },
+  "prop_data_repair": {
+    "identified_blocker": "A Prop-valued structure cannot expose projections to Type-valued path fields.",
+    "old_invalid_shape": "CanonicalMonsterNormalForm : Prop storing WellFoundedPeelPath values",
+    "repaired_data_types": [
+      "FactorExtrema.Monster.CanonicalMonsterNormalFormData",
+      "FactorExtrema.Monster.ExactCanonicalMonsterNormalFormData"
+    ],
+    "repaired_proposition_wrappers": [
+      "FactorExtrema.Monster.CanonicalMonsterNormalForm = Nonempty CanonicalMonsterNormalFormData",
+      "FactorExtrema.Monster.ExactCanonicalMonsterNormalForm = Nonempty ExactCanonicalMonsterNormalFormData"
+    ],
+    "public_pointwise_and_universal_propositions_preserved": true,
+    "adds_mathematical_premise": false,
+    "previous_decisive_request": "monster-a-tier-decisive-dbe27bcd-e01-r1",
+    "previous_request_superseded_for_current_candidate": true
+  },
   "submission": {
     "scheduler_repository": "randogelist/test",
     "scheduler_branch": "main",
-    "request_id": "monster-a-tier-decisive-dbe27bcd-e01-r1",
-    "request_path": "requests/monster-a-tier-decisive-dbe27bcd-e01-r1.json",
-    "request_publication_commit": "42686c87f812a5f2a86eff4906513218b0a325ce",
+    "request_id": "monster-a-tier-propdata-eef10a42-e01-r1",
+    "request_path": "requests/monster-a-tier-propdata-eef10a42-e01-r1.json",
+    "request_publication_commit": "3595402f1306c5c0f93463092cb27b246633843c",
     "exact_binding_readback": true,
     "state": "SUBMITTED"
   },
@@ -36,6 +52,14 @@
     "FactorExtrema.Monster.MONSTER_THEOREM_DIRECT",
     "FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE",
     "FactorExtrema.Monster.MONSTER_THEOREM",
+    "FactorExtrema.Monster.CanonicalMonsterNormalFormData",
+    "FactorExtrema.Monster.CanonicalMonsterNormalForm",
+    "FactorExtrema.Monster.canonicalMonsterNormalFormData_of_certificate",
+    "FactorExtrema.Monster.MONSTER_THEOREM_CANONICAL_NORMAL_FORM",
+    "FactorExtrema.Monster.ExactCanonicalMonsterNormalFormData",
+    "FactorExtrema.Monster.ExactCanonicalMonsterNormalForm",
+    "FactorExtrema.Monster.exactCanonicalMonsterNormalFormData_of_canonical",
+    "FactorExtrema.Monster.MONSTER_THEOREM_EXACT_CANONICAL_NORMAL_FORM",
     "FactorExtrema.Monster.MONSTER_THEOREM_EXACT_CANONICAL_UNIVERSAL_ROOT",
     "FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_ROOT",
     "FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_POINTWISE"
@@ -54,6 +78,10 @@
     "FactorExtrema.Monster.MONSTER_THEOREM_DIRECT",
     "FactorExtrema.Monster.MONSTER_THEOREM_CERTIFICATE",
     "FactorExtrema.Monster.MONSTER_THEOREM",
+    "FactorExtrema.Monster.canonicalMonsterNormalFormData_of_certificate",
+    "FactorExtrema.Monster.MONSTER_THEOREM_CANONICAL_NORMAL_FORM",
+    "FactorExtrema.Monster.exactCanonicalMonsterNormalFormData_of_canonical",
+    "FactorExtrema.Monster.MONSTER_THEOREM_EXACT_CANONICAL_NORMAL_FORM",
     "FactorExtrema.Monster.MONSTER_THEOREM_EXACT_CANONICAL_UNIVERSAL_ROOT",
     "FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_ROOT",
     "FactorExtrema.Monster.MONSTER_THEOREM_TERMINAL_POINTWISE"
@@ -76,6 +104,7 @@
   "static_source_audit": {
     "exact_source_readback": true,
     "lake_target_registered": true,
+    "prop_to_type_projection_blocker_removed": true,
     "sorry_token_found": false,
     "admit_token_found": false,
     "unsafe_token_found": false,
