@@ -75,10 +75,13 @@ def HerglotzScaledReciprocalTailData.toTailMajorantData
   profile_dist_le := T.profile_dist_le
   target_dist_le := T.target_dist_le
 
-/-- Finite BKQR coordinates together with one scaled reciprocal tail bound. -/
+/--
+Finite BKQR coordinates together with one scaled reciprocal tail bound.
+This carrier lives in `Type` because it contains actual approximation data.
+-/
 structure BKQRHerglotzScaledReciprocalTailRepresentation
     (B : BKQRData)
-    (H : HerglotzData) : Prop where
+    (H : HerglotzData) where
   tailData : HerglotzScaledReciprocalTailData H
   finiteRepresentation :
     ∀ N,
