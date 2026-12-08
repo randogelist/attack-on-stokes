@@ -57,14 +57,10 @@ theorem LITERAL_AHVRPNT_IFF_ALL_TASKS :
   · intro h T
     exact T.reconstruction (endpointOfSharp h)
   · intro h q _ χ hp f
-    let T : PrimitiveSharpTask :=
-      ⟨q, NeZero.ne q, χ, hp, f⟩
-    have ht := h T
-    simpa [T,
-      PrimitiveSharpTask.primeStatistic,
-      PrimitiveSharpTask.zeroStatistic,
-      sharpPrimeStatistic,
-      sharpZeroStatistic] using ht
+    change Tendsto
+      (fun X : ℕ => sharpPrimeStatistic q (NeZero.ne q) χ X f)
+      atTop (𝓝 (sharpZeroStatistic q (NeZero.ne q) χ f))
+    exact h ⟨q, NeZero.ne q, χ, hp, f⟩
 
 /-- A positive error recurring after every cutoff. -/
 def PersistentSharpError
