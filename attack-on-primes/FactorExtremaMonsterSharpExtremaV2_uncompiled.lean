@@ -16,7 +16,7 @@ this equality exactly with `IsPrimePow n`.
 Consequently, for every nontrivial natural:
 
 * path count `= 1` if and only if the number is a prime power;
-* path count `= (Ω n)!` if and only if the number is squarefree;
+* path count `= Nat.factorial (Ω n)` if and only if the number is squarefree;
 * complete ordinary-path uniqueness is equivalent to prime-power structure;
 * complete well-founded-certificate uniqueness is equivalent to prime-power
   structure.
@@ -188,7 +188,7 @@ def UniversalSharpPathCountExtremaTheoryV2 : Prop :=
   (∀ n : ℕ, 1 < n →
     (primeFactorPermutationCount n = 1 ↔ IsPrimePow n)) ∧
   (∀ n : ℕ, n ≠ 0 →
-    (primeFactorPermutationCount n = (Ω n)! ↔ Squarefree n)) ∧
+    (primeFactorPermutationCount n = Nat.factorial (Ω n) ↔ Squarefree n)) ∧
   (∀ n : ℕ, 1 < n →
     ((∀ left right : PeelPath n, left = right) ↔ IsPrimePow n)) ∧
   (∀ n : ℕ, 1 < n →
