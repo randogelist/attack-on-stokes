@@ -1,0 +1,73 @@
+{
+  "classification": "UPSTREAM_NATIVE_WORK_PASS_AT_PIN",
+  "signal": "KX05_UPSTREAM_NATIVE_WORK_PASS",
+  "source_repo": "randogelist/attack-on-stokes",
+  "source_commit": "3fac855b3e2f7ca139fc0705f389ef75644b4432",
+  "package_dir": "Irrationality-operator",
+  "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.UpstreamTarget:leanArts",
+  "worker": "leaner-e-02",
+  "slot": "02",
+  "runner_name": "Leaner-02",
+  "request_id": "kings-kx05-upstream-3fac855b-e02-r3",
+  "scheduler_commit": "b03d4941807cf84ea6cdfd9409c802f891a0e0ab",
+  "github_run_id": "48181121083",
+  "github_run_attempt": "1",
+  "state": "FINISHED",
+  "exit_code": 0,
+  "phase": "build",
+  "finished_utc": "2026-12-08T22:54:36.442421+00:00",
+  "build_jobs": 3647,
+  "build_completed_successfully": true,
+  "evidence_source": "Operator-provided WSL native_diagnostics.py readback, matching immutable request and terminal compiler event.",
+  "built_modules": [
+    {
+      "module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.supplication_04.PolynomialQuadraticProvider",
+      "seconds": 8.3,
+      "warnings": true
+    },
+    {
+      "module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.supplication_05.TaylorAbsorptionProvider",
+      "seconds": 3.2
+    },
+    {
+      "module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.«main-endpoints».NativeProvider",
+      "seconds": 2.2
+    },
+    {
+      "module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.UpstreamTarget",
+      "seconds": 2.5
+    }
+  ],
+  "warnings": "Unused simp arguments and unnecessary tactic sequencing; no terminal proof error.",
+  "cache_probe": "Earlier out-of-date cache misses resolved by actual build.",
+  "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KX05_upstream_candidate",
+  "proposition": "KX05Endpoint K",
+  "explicit_research_arguments": [],
+  "typeclass_assumptions": [
+    "Field K",
+    "Algebra K ℂ",
+    "Countable K"
+  ],
+  "upstream_source_terms": [
+    "kx01_native",
+    "kx02_native",
+    "kx03_native",
+    "kx04_native",
+    "kx05_endpoint_of_fibers"
+  ],
+  "source_readback": {
+    "compared_at": "1b7c1cd4e15200e9a88db3f9089a37cf2ce1a8a9",
+    "files_unchanged": [
+      "UpstreamTarget.lean"
+    ],
+    "complete_transitive_dependency_comparison": false
+  },
+  "kernel_axiom_audit_performed": false,
+  "unconditional_final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "previous_failure_receipts": [
+    "UPSTREAM_WORK_FAIL_43e8efd7.json",
+    "UPSTREAM_WORK_FAIL_1280784f.json"
+  ]
+}

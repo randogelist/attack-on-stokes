@@ -93,3 +93,15 @@ remains UNKNOWN. No new request, polling, or final certification.
 ## Upstream terminal result (supersedes prior RUNNING observation)
 
 The exact upstream request finished at 2026-12-08T22:43:29.831221+00:00 with exit 1 in the build phase. Both errors are in KX03 PolynomialQuadraticProvider (lines 71 and 127). The cache-probe misses are not the terminal cause. The standalone KX05 pass remains unchanged. See [failure receipt](UPSTREAM_WORK_FAIL_43e8efd7.json) and [KX03 repair handoff](support/KX03_UPSTREAM_FAILURE_HANDOFF.md). No sibling source change or new request.
+
+## Upstream native work pass (third attempt)
+
+Signal: `KX05_UPSTREAM_NATIVE_WORK_PASS` (native work-check scope only).
+
+Request `kings-kx05-upstream-3fac855b-e02-r3`, source `3fac855b3e2f7ca139fc0705f389ef75644b4432`, worker `leaner-e-02`, run 48181121083 attempt 1 finished 2026-12-08T22:54:36.442421+00:00 with build exit 0. All 3647 jobs completed, including PolynomialQuadraticProvider, TaylorAbsorptionProvider, KX03 NativeProvider, and KX05 UpstreamTarget. Earlier cache misses were resolved; nonfatal linter warnings remain.
+
+The compiled declaration `KX05_upstream_candidate` has type `KX05Endpoint K` for `[Field K] [Algebra K ℂ] [Countable K]`, with no explicit research proof arguments. The actual KX01–KX04 source terms supply the formerly explicit KX04 condition. The standalone exceptional-set companion retains its own conditional work-pass receipt.
+
+For KX07 integration, the exact source pin and declaration above can be consumed without an explicit KX05 proof premise, subject to matching source and dependency checks. This is not a final KINGS_THEOREM work pass or final certification. No transitive axiom audit, database admission, binary publication, or new compilation is claimed.
+
+See [UPSTREAM_WORK_PASS_3fac855b.json](UPSTREAM_WORK_PASS_3fac855b.json). Prior failure receipts are retained unchanged.

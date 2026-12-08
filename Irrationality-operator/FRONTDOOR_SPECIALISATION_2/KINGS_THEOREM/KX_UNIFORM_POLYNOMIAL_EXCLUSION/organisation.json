@@ -1,7 +1,7 @@
 {
   "id": "KX05",
   "role": "aligned endpoint provider from KX04",
-  "status": "STANDALONE_CONDITIONAL_NATIVE_WORK_PASS_AT_PIN",
+  "status": "UPSTREAM_NATIVE_WORK_PASS_AT_PIN",
   "target": "Target_Theorem.lean",
   "target_module": "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.Target_Theorem",
   "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KX05_native",
@@ -47,7 +47,7 @@
     "final_certification": false
   },
   "upstream_assembly": {
-    "status": "REPAIR_PREPARED_NATIVE_RESULT_UNKNOWN",
+    "status": "UPSTREAM_NATIVE_WORK_PASS_AT_PIN",
     "source": "UpstreamTarget.lean",
     "introduced_at": "90e23de9972da69a0200c46a9bc3e0b99e04f967",
     "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KX05_upstream_candidate",
@@ -67,12 +67,12 @@
     ],
     "package": "Irrationality-operator",
     "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.UpstreamTarget:leanArts",
-    "native_result": "UNKNOWN",
-    "native_work_pass": false,
+    "native_result": "FINISHED",
+    "native_work_pass": true,
     "final_certification": false,
     "compiled_binary_published": false,
     "submission": "SUBMITTED",
-    "notes": "Upstream source terms require verification. This target does not import the optional canonical exceptional-set companion. Preserve the earlier standalone request and KX07 receiver.",
+    "notes": "Zero explicit research proof arguments. Exact upstream assembly passed; no independent transitive axiom audit or final certification. Earlier standalone canonical exceptional-set companion retains its separate conditional receipt.",
     "request_id": "kings-kx05-upstream-3fac855b-e02-r3",
     "source_commit": "3fac855b3e2f7ca139fc0705f389ef75644b4432",
     "scheduler_commit": "b03d4941807cf84ea6cdfd9409c802f891a0e0ab",
@@ -84,7 +84,20 @@
         "Use add_le_add (norm_add_le _ _) le_rfl for right-side fixed addend"
       ],
       "statement_changed": false,
-      "classification": "PREPARED_UNVERIFIED"
+      "classification": "NATIVE_WORK_PASS_AT_PIN"
+    },
+    "exit_code": 0,
+    "phase": "build",
+    "finished_utc": "2026-12-08T22:54:36.442421+00:00",
+    "receipt": "UPSTREAM_WORK_PASS_3fac855b.json",
+    "last_observation": {
+      "state": "FINISHED",
+      "phase": "build",
+      "github_run_id": "48181121083",
+      "github_run_attempt": "1",
+      "event_utc": "2026-12-08T22:54:36.442421+00:00",
+      "exit_code": 0,
+      "terminal_result": "PASS"
     }
   },
   "upstream_assembly_history": [

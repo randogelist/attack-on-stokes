@@ -64,7 +64,10 @@ Proposition: KX05Endpoint K
 Supplies: kx01_native, kx02_native, kx03_native, kx04_native, kx05_endpoint_of_fibers.
 No explicit external mathematical proof argument; imported source candidates
 remain subject to native verification and axiom/evidence gates.
-Status: PREPARED_UNCOMPILED.
+Status: UPSTREAM_NATIVE_WORK_PASS_AT_PIN (3fac855b3e2f7ca139fc0705f389ef75644b4432).
 Target: +FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_UNIFORM_POLYNOMIAL_EXCLUSION.UpstreamTarget:leanArts
 This target does not import the optional canonical exceptional-set companion,
 does not alter the previous Target_Theorem.lean. Request kings-kx05-upstream-43e8efd7-e02-r1 finished exit 1 at the exact source pin; KX03 PolynomialQuadraticProvider failed elaboration. See UPSTREAM_WORK_FAIL_43e8efd7.json and support/KX03_UPSTREAM_FAILURE_HANDOFF.md. KX05 standalone pass remains valid.
+
+--- Upstream terminal work pass ---
+Request kings-kx05-upstream-3fac855b-e02-r3 finished with exit 0; all 3647 jobs completed. See UPSTREAM_WORK_PASS_3fac855b.json. Prior failures remain historical. Zero explicit research proof arguments; final certification and transitive axiom audit remain open.
