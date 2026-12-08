@@ -299,7 +299,7 @@ theorem poleBrick_vge_count_of_not_mem (s : ℤ) (m : ℕ) (h0 : (0 : ℤ) ∉ I
       have := h1 c hc
       omega
     · simp [padicValInt.eq_zero_of_not_dvd hpc]
-  rw [hsum, ite_eq_right h0] at h
+  rw [hsum, if_neg h0] at h
   simpa using h
 
 /-- **Bound 4** (pole brick, very large prime): if no nonzero `c ∈ [s, s+m]` is divisible by `p`,
@@ -335,7 +335,7 @@ theorem poleBrick_vge_neg_mul (L : ℕ) (m : ℕ) (s : ℤ)
     · subst hs; simp [filter_singleton]
     · have hs' : s ≠ 0 := Ne.symm hs
       have hsL := h s (by simp) hs'
-      rw [ite_eq_right hs, filter_singleton, ite_eq_left hs', sum_singleton]
+      rw [if_neg hs, filter_singleton, if_pos hs', sum_singleton]
       linarith
   | succ m ih =>
     rw [poleBrick_succ, map_sub]
@@ -445,7 +445,7 @@ theorem neg_sub_one_ediv {p : ℕ} (hp : 0 < p) (a : ℤ) :
 theorem card_Icc_filter_ne_zero_dvd_of_mem {p : ℕ} (hp : 0 < p) {s : ℤ} {m : ℕ} (hs : s ≤ 0)
     (hsm : 0 ≤ s + m) :
     (#{c ∈ Icc s (s + m) | c ≠ 0 ∧ (p : ℤ) ∣ c} : ℤ) = (-s) / p + (s + m) / p := by
-  rw [card_Icc_filter_ne_zero_dvd hp, ite_eq_left (mem_Icc.2 ⟨hs, hsm⟩),
+  rw [card_Icc_filter_ne_zero_dvd hp, if_pos (mem_Icc.2 ⟨hs, hsm⟩),
     show s - 1 = -(-s) - 1 by ring, neg_sub_one_ediv hp]
   ring
 
