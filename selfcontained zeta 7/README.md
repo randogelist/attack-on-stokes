@@ -28,14 +28,32 @@ There are no global Lean axioms, sorry, or admit declarations in the new
 wrapper. The four RE inputs are explicit theorem parameters, and are not
 proved by this package.
 
-The only external package is the same pinned NativeMathlib433 source
-dependency as the parent package. Lean toolchain is 4.33.0.
+## Native source dependency
+
+The package uses the repository's pinned NativeMathlib433 source package,
+not an unpinned remote Mathlib dependency. Its Lake path is
+../LeanCutout/NativeMathlib/Mathlib433. That package's Mathlib library reads
+Lean sources from ../MMSMFoundation; its lock has no Git package
+dependencies. The required direct Mathlib imports are checked into that
+source tree. A fresh build compiles their import closure from source and
+does not require a pre-existing Mathlib .olean cache.
+
+This is source-native, not Mathlib-free: the theorem still uses Mathlib's
+real analysis, polynomial, Bernoulli, determinant and Riemann-zeta
+definitions. The full attack-on-stokes repository checkout is required;
+copying this folder alone is insufficient because the pinned source tree
+lives at repository level.
+
+See FRESH_COMPILER.md and run ./fresh-build.sh from a clean full-repository
+checkout to enforce the cold-build preconditions.
+
+## Scheduler package path
 
 The requested folder name contains spaces. The CI package-path validator
 does not allow spaces, so the repository provides a root symlink named
 selfcontained-zeta-7 pointing to this exact folder. Use the symlink alias
-as the package field in the scheduler request. The package target is
-+SelfContainedZeta7:leanArts.
+as the package field in an immutable scheduler request. The package target
+is +SelfContainedZeta7:leanArts.
 
 A native work pass verifies source compilation only. It does not prove
 RE-01 through RE-04 or unconditional irrationality of zeta(7).
