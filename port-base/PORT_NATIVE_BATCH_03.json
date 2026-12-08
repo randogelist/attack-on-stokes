@@ -1,0 +1,93 @@
+{
+  "schema": "port-base-native-work-batch-v3",
+  "branch": "main",
+  "previous": "port-base/PORT_NATIVE_BATCH_02.json",
+  "provider_pin": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "observations": [
+    {
+      "worker": "leaner-e-01",
+      "run": 48013685042,
+      "job": 147297544044,
+      "attempt": 1,
+      "request": "port-base-odd-zeta-pnt-822aa558-e01-r2-20261208",
+      "source": "822aa558879d7fb77a73fa42978d269553ce4570",
+      "target": "+PortBasePNT_uncompiled:leanArts",
+      "phase": "build",
+      "state": "FINISHED",
+      "exit_code": 1,
+      "diagnostic": "Fourier.lean:31:27 Circle.norm_coe z has type norm = 1, expected coerced nnnorm = 1 after simplification"
+    },
+    {
+      "worker": "leaner-e-02",
+      "run": 48013025654,
+      "job": 147295380818,
+      "attempt": 1,
+      "request": "port-base-odd-zeta-arithmetic-2e2c47ca-e02-r1-20261208",
+      "source": "2e2c47ca8a5f6513e39a99c86dcf9be5338c98d6",
+      "target": "+PortBaseArithmetic_uncompiled:leanArts",
+      "phase": "build",
+      "state": "FINISHED",
+      "exit_code": 1,
+      "built_before_failure": [
+        "OddZeta.Setup.Params",
+        "OddZeta.Phi.Defs",
+        "OddZeta.Arith.Valuation",
+        "OddZeta.Algebra.PartialFractions",
+        "OddZeta.Setup.Rational"
+      ],
+      "diagnostic": "Bricks.lean:302,338,448: unknown ite_eq_left/right; resulting unsolved goals"
+    }
+  ],
+  "repair": {
+    "source": "b2a63e07de231e96a5eef50da5009d01599a7944",
+    "files": [
+      "port-base/OddZeta/PNT/Fourier.lean",
+      "port-base/OddZeta/Arith/Bricks.lean"
+    ],
+    "changes": [
+      "Use definitional change to real norm before exact Circle.norm_coe z.",
+      "Replace four unavailable ite_eq_left/right invocations at three diagnostics sites with if_pos/if_neg."
+    ],
+    "classification": "PREPARED_NOT_VERIFIED"
+  },
+  "scheduler_commit": "1312c7834b81526c6e6ec5a6e28993651babd11f",
+  "requests": [
+    {
+      "request_id": "port-base-odd-zeta-pnt-b2a63e07-e01-r3-20261208",
+      "repository": "randogelist/attack-on-stokes",
+      "commit": "b2a63e07de231e96a5eef50da5009d01599a7944",
+      "package": "port-base",
+      "target": "+PortBasePNT_uncompiled:leanArts",
+      "worker": "leaner-e-01",
+      "verified": true,
+      "state": "SUBMITTED",
+      "compiler_result": "UNKNOWN"
+    },
+    {
+      "request_id": "port-base-odd-zeta-arithmetic-b2a63e07-e02-r2-20261208",
+      "repository": "randogelist/attack-on-stokes",
+      "commit": "b2a63e07de231e96a5eef50da5009d01599a7944",
+      "package": "port-base",
+      "target": "+PortBaseArithmetic_uncompiled:leanArts",
+      "worker": "leaner-e-02",
+      "verified": true,
+      "state": "SUBMITTED",
+      "compiler_result": "UNKNOWN"
+    }
+  ],
+  "held_workers": {
+    "03": "Private-source checkout previously failed; dedicated secret mapping exists; enrollment and checkout not verified; no retry submitted by assistant.",
+    "04": "Same."
+  },
+  "native_work_pass_count_new": 0,
+  "dependency_modules_observed_built": 7,
+  "final_certification": "NOT_ESTABLISHED",
+  "constraints": {
+    "no_polling": true,
+    "no_assistant_local_lean": true,
+    "no_worker_reassignment": true,
+    "no_provider_pin_change": true,
+    "no_service_or_cache_reset": true,
+    "no_new_research_inputs": true
+  }
+}
