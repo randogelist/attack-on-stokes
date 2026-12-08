@@ -6,6 +6,7 @@ noncomputable section
 namespace MasterPackage.FrontierV21
 
 open LanglandsAssembly
+open SectorIdentityMinimal
 open MomentBKQRRib
 open InterpolatingSeriesBKQRHerglotzRib
 open GenuineHerglotz
