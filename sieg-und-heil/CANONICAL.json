@@ -1,18 +1,18 @@
 {
-  "schema": "sieg-und-heil-canonical-v18",
-  "classification": "B_TIER_V33_NATIVE_WORK_PASS_V34_STAGE1A_QUEUED_V34_TO_V40_PREPARED_UNCOMPILED",
+  "schema": "sieg-und-heil-canonical-v19",
+  "classification": "B_TIER_V33_PUBLIC_PASS_V34_STAGE1A_PASS_STAGE1B_ACTIVE_V34_TO_V40_PREPARED",
   "branch": "main",
   "evidence_separation": {
-    "last_passed_generation": "master-v33-r3",
-    "active_submitted_generation": "master-v34-stage1a-r1",
-    "current_prepared_generation": "V40",
+    "last_complete_public_frontier_pass": "master-v33-r3",
+    "last_isolated_arithmetic_pass": "master-v34-stage1a-r1",
+    "active_submitted_generation": "master-v34-stage1b-r1",
     "prepared_source_is_verified": false,
     "submitted_request_is_passed": false,
     "final_certification": "NONE",
     "database_admission": "NONE",
     "theorem_binary_publication": "NONE"
   },
-  "last_native_work_pass": {
+  "v33_public_frontier_pass": {
     "generation": "master-v33-r3",
     "source_commit": "1f2a857b2f22eb69c66d50575f1ce954d965090b",
     "request_id": "sieg-master-v33-1f2a857b-e01-r3",
@@ -32,168 +32,149 @@
     "sorryAx_observed": false,
     "release_record": "randogelist/test/sieg-cycle/releases/master-v33-r3.json",
     "frontdoor": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33",
-    "frontier": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_FRONTIER_NATIVE_STRIPPING_V33_CLOSES",
-    "scope": [
-      "higher-prime-power mass equals psi minus theta",
-      "unconditional square-root higher-prime-power bound",
-      "affine prime-power contamination is o(X)",
-      "positive normalized affine correlation gives cofinal actual prime patterns",
-      "positive singular series constructs the V31 stripping provider",
-      "eligible singular-series positivity conditional on genuine convergence",
-      "genuine convergence and positivity of the twin singular series",
-      "fixed-shift Hardy-Littlewood implies Twin Prime",
-      "affine Hardy-Littlewood implies Dickson",
-      "canonical affine-correlation GP implies Twin Prime and the twin GP coordinate",
-      "three-sector master closure with native stripping"
-    ]
+    "frontier": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_FRONTIER_NATIVE_STRIPPING_V33_CLOSES"
   },
-  "previous_native_work_pass": {
-    "generation": "master-v31-r4",
-    "source_commit": "3fdf587ee8a65f3ad62f6efc7f2237964d1616f8",
-    "request_id": "sieg-master-v31-3fdf587e-e01-r4",
-    "run_id": 47970844122,
-    "job_id": 147156334696,
-    "exit_code": 0,
-    "lake_jobs": 8800
-  },
-  "v33_r2_terminal_failure": {
-    "generation": "master-v33-r2",
-    "source_commit": "d23050902eac16fc09c0c347e69556afbf166010",
-    "request_id": "sieg-master-v33-d2305090-e01-r2",
-    "run_id": 47972723405,
-    "job_id": 147162617179,
-    "exit_code": 1,
-    "first_failure": "Finset.single_le_sum could not infer the explicit affine-envelope summand in affine_eval_le_envelope"
-  },
-  "active_submission": {
+  "v34_stage1a_pass": {
     "generation": "master-v34-stage1a-r1",
     "previous_generation": "master-v33-r3",
     "source_commit": "a8f8325a31a192e257f2ae18d56940750bfa543c",
     "request_id": "sieg-v34-stage1a-a8f8325a-e01-r1",
     "scheduler_commit": "38ff68c022599290941c7f7089fd8283e69ca1a6",
-    "scheduler_run_id": 47979855568,
+    "run_id": 47979855568,
+    "job_id": 147186322020,
     "worker": "leaner-e-01",
     "target": "+MasterPackage.CurrentTopDownAuditV34Stage1A_uncompiled:leanArts",
+    "phase": "build",
+    "exit_code": 0,
+    "lake_jobs": 8695,
+    "axiom_report": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx_observed": false,
+    "release_record": "randogelist/test/sieg-cycle/releases/master-v34-stage1a-r1.json",
+    "identities": [
+      "affineEnvelopeCoefficientV34_pos",
+      "affine_coefficients_coprime",
+      "affine_eq_of_cross_products",
+      "affine_coefficients_le_envelope",
+      "slope_lt_of_large_prime",
+      "cross_product_lt_of_large_prime"
+    ]
+  },
+  "active_submission": {
+    "generation": "master-v34-stage1b-r1",
+    "previous_generation": "master-v34-stage1a-r1",
+    "source_commit": "c59017809240ad5213c967a84160744e56495860",
+    "request_id": "sieg-v34-stage1b-c5901780-e01-r1",
+    "scheduler_commit": "dff16ab7cdf0febfa6b515752a37044a9bad31aa",
+    "scheduler_run_id": 47982183069,
+    "worker": "leaner-e-01",
+    "target": "+MasterPackage.CurrentTopDownAuditV34Stage1B_uncompiled:leanArts",
     "publication": "ACKNOWLEDGED",
-    "state_at_single_observation": "QUEUED",
-    "compiler_state": "NOT_OBSERVED",
+    "state_at_single_observation": "SCHEDULER_RUN_IN_PROGRESS",
+    "compiler_state": "UNKNOWN",
     "terminal_result": "UNKNOWN",
     "native_work_pass": "NOT_ESTABLISHED"
   },
   "v34_arithmetic_ladder": {
-    "status": "SOURCE_PREPARED_UNCOMPILED",
+    "status": "PARTIALLY_WORK_CHECKED",
     "submission_order": [
       "V34_STAGE_1A_PRIMITIVE_COEFFICIENTS",
       "V34_STAGE_1B_LARGE_PRIME_ROOTS",
       "V34_STAGE_1C_EVENTUAL_ROOT_COUNT",
       "V34_STAGE_1D_FINITE_LOCAL_ADMISSIBILITY",
+      "V34_STAGE_1E_FINITE_ROOT_COUNT_ADMISSIBILITY",
+      "V34_STAGE_1F_FINITE_FACTOR_POSITIVITY",
       "V34_STAGE_2A_LOCAL_FACTOR_ESTIMATES",
       "V34_STAGE_2B_EULER_PRODUCT_CONVERGENCE",
       "V34_STAGE_2C_THEOREMIC_AFFINE_PROVIDERS",
       "V34_STAGE_3_REDUCED_PROVIDER_FRONTDOOR",
-      "V34_FINITE_LOCAL_NORMAL_FORM"
+      "V34_FINITE_NORMAL_FORMS"
     ],
     "stage_1a": {
       "module": "MasterPackage.AffinePrimitiveLocalArithmeticV34_uncompiled",
-      "source_commit": "927f17333a55a4190bca1792bb4bce62795aeeed",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1A_uncompiled",
       "audit_commit": "a8f8325a31a192e257f2ae18d56940750bfa543c",
-      "submission_state": "ACTIVE_UNVERIFIED",
-      "imports_v32_or_v33": false,
-      "identities": [
-        "local finite-system envelope positivity",
-        "admissibility implies primitive coefficients",
-        "primitive positive affine forms are rigid under cross-product equality",
-        "coefficient and cross-product envelope bounds"
-      ]
+      "submission_state": "NATIVE_WORK_PASS",
+      "imports_v32_or_v33": false
     },
     "stage_1b": {
       "module": "MasterPackage.AffineLargePrimeRootArithmeticV34_uncompiled",
-      "source_commit": "a5b955a56a94e86eb66a62ef1c7376674fc8fada",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1B_uncompiled",
       "audit_commit": "c59017809240ad5213c967a84160744e56495860",
-      "submission_state": "NOT_SUBMITTED",
+      "submission_state": "ACTIVE_UNVERIFIED",
       "imports_v32_or_v33": false,
       "identities": [
         "large-prime affine root existence",
-        "uniqueness of one affine root in the standard residue range",
-        "common large-prime root implies equal forms"
+        "uniqueness of the standard residue root",
+        "common sufficiently-large-prime root implies equal forms"
       ]
     },
     "stage_1c": {
       "module": "MasterPackage.AffineRootCountLocalArithmeticV34_uncompiled",
-      "source_commit": "df772d7be06198fc0c6d8e660ad444543a959960",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled",
-      "audit_commit": "feaf08fd785eee5d784b748b6281d0cfdfc6fc27",
       "submission_state": "NOT_SUBMITTED",
-      "imports_v32_or_v33": false,
-      "identity": "eventual localRootCount equals the number of affine forms",
-      "proof_shape": "direct injections in both directions"
+      "identity": "eventual localRootCount equals the number of affine forms"
     },
     "stage_1d": {
       "module": "MasterPackage.FiniteLocalObstruction_uncompiled",
-      "source_commit": "216a5c983e087e883dee1cc543b6b55d81b26f9c",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1D_uncompiled",
-      "audit_commit": "8080ecfd55a167eecc127c5159421b27ebaf281a",
       "submission_state": "NOT_SUBMITTED",
-      "imports_v32_or_v33": false,
-      "identities": [
-        "primitive coefficients imply at most one killed residue per form",
-        "primes larger than the number of forms admit an avoiding residue",
-        "global admissibility iff primitive coefficients plus small-prime checks",
-        "eligibility iff a finite local certificate"
-      ]
+      "normal_form": "admissibility iff primitive coefficients plus finite avoiding-residue checks"
+    },
+    "stage_1e": {
+      "module": "MasterPackage.FiniteRootCountCertificateV34_uncompiled",
+      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1E_uncompiled",
+      "submission_state": "NOT_SUBMITTED",
+      "normal_form": "admissibility iff primitive coefficients plus finite localRootCount inequalities"
+    },
+    "stage_1f": {
+      "module": "MasterPackage.FiniteLocalFactorCertificateV34_uncompiled",
+      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1F_uncompiled",
+      "submission_state": "NOT_SUBMITTED",
+      "normal_form": "admissibility iff primitive coefficients plus finitely many positive local factors"
     },
     "stage_2a": {
       "module": "MasterPackage.AffineSingularSeriesLocalFactorStage2AV34_uncompiled",
-      "source_commit": "baca95114b77aa189bba7a55d8de1caac1daa7c5",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage2A_uncompiled",
-      "audit_commit": "21788e00cb5405080d5fbeb18f7f16d15b0bf82c",
-      "imports_v32_or_v33": false,
-      "identities": [
-        "local-root count is below every admissible prime",
-        "strict positivity of every local singular factor",
-        "Bernoulli and quadratic denominator bounds",
-        "inverse-square absolute local-factor defect beyond a finite head"
-      ]
+      "submission_state": "NOT_SUBMITTED",
+      "identity": "inverse-square absolute local-factor defect beyond a finite head"
     },
     "stage_2b": {
       "module": "MasterPackage.AffineSingularSeriesConvergenceStage2BV34_uncompiled",
-      "source_commit": "fd32ca94b531e2e733e6b346ef270ff44722425c",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage2B_uncompiled",
-      "audit_commit": "65caa11f6de316e120e22ff3b1f32394bf640b6f",
-      "imports_v32_or_v33": false,
-      "identities": [
-        "absolute summability of singularFactor minus one",
-        "genuine Multipliable singular series",
-        "strict positivity from the explicit HasProd witness"
-      ]
+      "submission_state": "NOT_SUBMITTED",
+      "identity": "absolute defect summability gives a genuine positive Euler product"
     },
     "stage_2c": {
       "module": "MasterPackage.AffineNativeStrippingStage2CV34_uncompiled",
-      "source_commit": "6a615920af20eb42cac5a86db7d257afc86afae6",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage2C_uncompiled",
-      "audit_commit": "67860ecdbeb8392f2869fb5fb8957a2cb6a6c5e9",
+      "submission_state": "NOT_SUBMITTED",
       "imports_v32": true,
       "imports_v33": false,
       "identities": [
         "theoremic affine singular-series provider",
-        "theoremic prime-power stripping provider",
+        "theoremic prime-power-stripping provider",
         "normalized affine correlation implies affine tail, Dickson and Twin Prime"
       ]
     },
     "stage_3": {
       "module": "MasterPackage.AffineNativeProviderStage3V34_uncompiled",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage3_uncompiled",
-      "status": "SOURCE_PREPARED_UNCOMPILED"
+      "submission_state": "NOT_SUBMITTED"
     },
-    "finite_local_normal_form": {
-      "module": "MasterPackage.AffineFiniteLocalNormalFormV34_uncompiled",
-      "source_commit": "db4eded4f519da33a93117492e57cc8a2b62b20f",
-      "audit": "MasterPackage.CurrentTopDownAuditV34FiniteLocal_uncompiled",
-      "audit_commit": "40823693ff053cd2202c326b3019d0f88b5eee14",
+    "finite_normal_forms": {
+      "modules": [
+        "MasterPackage.AffineFiniteLocalNormalFormV34_uncompiled",
+        "MasterPackage.AffineFiniteRootCountNormalFormV34_uncompiled"
+      ],
       "status": "SOURCE_PREPARED_UNCOMPILED",
-      "normal_form": "Affine Hardy-Littlewood iff finite-local normalized affine correlation"
+      "normal_forms": [
+        "Affine Hardy-Littlewood iff finite-local normalized correlation",
+        "Affine Hardy-Littlewood iff finite-root-count normalized correlation"
+      ]
     }
   },
   "prepared_top_down_reductions": {
@@ -205,7 +186,6 @@
     "v40": "one provider-free interior Herglotz root",
     "current_identity": "MasterPackage.ProviderFreeSingleHerglotzV40.MASTER_AHVR_IFF_PROVIDER_FREE_SINGLE_HERGLOTZ",
     "current_frontier": "MasterPackage.ProviderFreeSingleHerglotzV40.NATIVE_PROVIDER_FREE_SINGLE_FRONTIER_V40",
-    "current_audit": "MasterPackage.CurrentTopDownAuditV40_uncompiled",
     "status": "SOURCE_PREPARED_UNCOMPILED"
   },
   "provider_observation": {
