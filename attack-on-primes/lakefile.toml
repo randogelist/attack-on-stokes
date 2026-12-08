@@ -280,6 +280,12 @@ name = "FactorExtremaMonsterDistinctPermutationRecurrence_uncompiled"
 name = "FactorExtremaMonsterDistinctPermutationRecurrenceWorkCheck_uncompiled"
 
 [[lean_lib]]
+name = "FactorExtremaMonsterPermutationMask_uncompiled"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterPermutationMaskWorkCheck_uncompiled"
+
+[[lean_lib]]
 name = "MersenneShortenedHarness"
 
 [[lean_lib]]
