@@ -1,0 +1,70 @@
+{
+  "schema": "factor-extrema-monster-rank-two-orbit-native-batch-v1",
+  "classification": "PREPARED_UNSUBMITTED_NATIVE_BATCH",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "TO_BE_FROZEN_AT_SUBMISSION",
+  "package": "attack-on-primes-rank-two-orbit",
+  "foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "parent_package": "../attack-on-primes-prime-intersection",
+    "compatible_native_cache_required": true
+  },
+  "target": {
+    "name": "rank_two_orbit",
+    "lake_target": "+FactorExtremaMonsterRankTwoOrbitWorkCheck_uncompiled:leanArts",
+    "source": "attack-on-primes/FactorExtremaMonsterRankTwoOrbit_uncompiled.lean",
+    "work_check": "attack-on-primes/FactorExtremaMonsterRankTwoOrbitWorkCheck_uncompiled.lean",
+    "classification_on_exit_zero": "RANK_TWO_ORBIT_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+    "required_roots": [
+      "FactorExtrema.Monster.rankTwo_permutationCount_eq_one_or_two",
+      "FactorExtrema.Monster.rankTwo_permutationCount_eq_one_iff_primePower",
+      "FactorExtrema.Monster.rankTwo_permutationCount_eq_two_iff_squarefree",
+      "FactorExtrema.Monster.rankTwo_not_prime",
+      "FactorExtrema.Monster.rankTwo_not_primePower_and_squarefree",
+      "FactorExtrema.Monster.rankTwo_primePower_or_squarefree",
+      "FactorExtrema.Monster.rankTwo_primePower_xor_squarefree",
+      "FactorExtrema.Monster.primePower_of_leastPeelPath_eq_greatest",
+      "FactorExtrema.Monster.rankTwo_squarefree_leastPeelPath_ne_greatest",
+      "FactorExtrema.Monster.rankTwo_squarefree_leastWellFounded_ne_greatest",
+      "FactorExtrema.Monster.rankTwo_orderedPrimeFactorization_card_eq_one_or_two",
+      "FactorExtrema.Monster.rankTwo_peelPath_card_eq_one_or_two",
+      "FactorExtrema.Monster.rankTwo_wellFoundedPeelPath_card_eq_one_or_two",
+      "FactorExtrema.Monster.rankTwo_squarefree_peelPath_card_eq_two",
+      "FactorExtrema.Monster.rankTwo_squarefree_wellFoundedPeelPath_card_eq_two",
+      "FactorExtrema.Monster.MONSTER_THEOREM_RANK_TWO_PATH_ORBIT_ROOT",
+      "FactorExtrema.Monster.MONSTER_THEOREM_RANK_TWO_ORBIT_TERMINAL_ROOT"
+    ]
+  },
+  "execution_authority": {
+    "worker_assignment_required": true,
+    "assigned_workers": [],
+    "requests_created": false,
+    "requests_submitted": false,
+    "assistant_local_lean_or_lake": false,
+    "github_hosted_lean": false,
+    "fallback": null
+  },
+  "acceptance_policy": {
+    "exact_request_binding_required": true,
+    "native_finished_required": true,
+    "exit_code_zero_required": true,
+    "complete_declaration_readout_required": true,
+    "complete_axiom_readout_required": true,
+    "sorryAx_allowed": false,
+    "project_research_axiom_allowed": false,
+    "unreviewed_axiom_allowed": false,
+    "missing_or_stale_observation": "UNKNOWN"
+  },
+  "evidence_boundary": {
+    "prepared_code_is_verified_proof": false,
+    "lake_registration_is_native_verification": false,
+    "native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promotion": false,
+    "provider_pin_changed": false,
+    "project_goal_changed": false
+  }
+}
