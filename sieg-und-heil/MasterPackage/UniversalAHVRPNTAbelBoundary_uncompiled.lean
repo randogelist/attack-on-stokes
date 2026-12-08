@@ -44,9 +44,9 @@ theorem dirichletKernel_eq_cpow (j : ℕ) (s : ℂ) :
   have hx : 0 < ((j + 2 : ℕ) : ℝ) := by positivity
   have hcast : ((((j + 2 : ℕ) : ℝ) : ℂ)) = ((j + 2 : ℕ) : ℂ) := by
     norm_cast
+  unfold dirichletKernel
   rw [← hcast, Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.mpr hx.ne'),
-    ← Complex.ofReal_log hx.le]
-  rfl
+    ← Complex.ofReal_log hx.le] <;> rfl
 
 def dirichletPrefix (c : ℕ → ℂ) (m : ℕ) (s : ℂ) : ℂ :=
   ∑ j ∈ Finset.range m, c (j + 2) * dirichletKernel j s
@@ -245,9 +245,13 @@ theorem COMPACT_DIRICHLET_TAIL_OF_BOUNDARY
   obtain ⟨C, hC, hbound⟩ := h T a hT ha
   let D := (2 : ℝ) ^ a + 2 + (2 : ℝ) ^ a * b1 / (b0 - a)
   have hb1 : 0 < b1 := hb0.trans_le (le_max_right B b0)
+  have hden : 0 < b0 - a := sub_pos.mpr hgap
   have hD : 0 ≤ D := by
     dsimp [D]
-    positivity
+    exact add_nonneg
+      (add_nonneg (Real.rpow_nonneg (by norm_num) _) (by norm_num))
+      (div_nonneg (mul_nonneg (Real.rpow_nonneg (by norm_num) _) hb1.le)
+        hden.le)
   refine ⟨b0, C * D, hb0, mul_nonneg hC hD, ?_⟩
   intro m N s hs
   have hslo : b0 ≤ s.re - 1 / 2 := hl s hs
