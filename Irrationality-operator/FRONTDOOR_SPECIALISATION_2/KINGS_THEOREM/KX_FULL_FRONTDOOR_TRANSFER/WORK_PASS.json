@@ -1,0 +1,42 @@
+{
+  "classification": "NATIVE_WORK_PASS_AT_PIN",
+  "closure": "KX07_LOCAL_CLOSURE",
+  "node": "KX07",
+  "request_id": "kings-kx07-b91ca456-e02-r1",
+  "scheduler_commit": "cd41fe6692d1baf81f03d92c30f4711cce6328ad",
+  "source_repo": "randogelist/attack-on-stokes",
+  "source_commit": "b91ca456c4fc386709cad4af0116d638a3a625af",
+  "package_dir": "Irrationality-operator",
+  "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_FULL_FRONTDOOR_TRANSFER.NATIVE_SUB_PACKAGE_MAIN:leanArts",
+  "worker": "leaner-e-02",
+  "runner_name": "Leaner-02",
+  "slot": "02",
+  "github_run_id": "48175290954",
+  "github_run_attempt": "1",
+  "github_job_id": "147863690178",
+  "state": "FINISHED",
+  "exit_code": 0,
+  "phase": "build",
+  "finished_utc": "2026-12-08T22:21:49.432617+00:00",
+  "build_jobs": 3712,
+  "built_modules": [
+    "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_FULL_FRONTDOOR_TRANSFER.supplication_03.ParentProvider_uncompiled",
+    "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_FULL_FRONTDOOR_TRANSFER.«main-endpoints».NativeProvider_uncompiled",
+    "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_FULL_FRONTDOOR_TRANSFER.NATIVE_SUB_PACKAGE_MAIN"
+  ],
+  "public_declarations": [
+    "NumberTheory.FrontdoorSpecialisation2.Kings.kx07_parent_native",
+    "NumberTheory.FrontdoorSpecialisation2.Kings.kx07_native_of_upstream"
+  ],
+  "local_explicit_research_inputs": [],
+  "upstream_inputs": [
+    "KX01Endpoint",
+    "KX05Endpoint K",
+    "KX06 K"
+  ],
+  "evidence_source": "One-shot request-bound CI compiler log read; terminal native event and actual built modules verified",
+  "final_certification": false,
+  "kernel_axiom_audit_performed": false,
+  "binary_publication": false,
+  "unconditional_global_kings": false
+}

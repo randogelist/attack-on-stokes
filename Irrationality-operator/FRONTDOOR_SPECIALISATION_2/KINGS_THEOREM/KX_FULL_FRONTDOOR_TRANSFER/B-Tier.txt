@@ -30,3 +30,11 @@ Optional SurvivorGeometry is not part of the frozen main target.
 Native facade: NATIVE_SUB_PACKAGE_MAIN.lean
 Exact module work target: +FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_FULL_FRONTDOOR_TRANSFER.NATIVE_SUB_PACKAGE_MAIN:leanArts
 Source prepared; native pass pending. No unconditional KINGS theorem or final certification claimed.
+
+KX07_LOCAL_CLOSURE — NATIVE WORK PASS AT PIN
+Source: b91ca456c4fc386709cad4af0116d638a3a625af
+Request: kings-kx07-b91ca456-e02-r1
+Run: 48175290954, attempt 1; native worker 02; exit 0; phase build.
+The parent provider and receiver both built. No local explicit research
+conditions remain; KX01, KX05 and KX06 remain upstream. See WORK_PASS.json.
+No imported-axiom audit or final certification is claimed.
