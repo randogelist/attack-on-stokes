@@ -1,0 +1,138 @@
+# RE_ RESEARCH-INPUT REGISTER — ODD-ZETA IRRATIONALITY
+
+Status: source prepared; Lean files remain _uncompiled.
+Branch: main
+Package: attack-on-zeta-odd
+Classification: B-Tier conditional-on-research closure
+Source benchmark: Fischler–Lai–Sprang–Zudilin, arXiv:2611.16156, §§2–5.
+No default target or provider pin is changed.
+
+## 1. Accepted AX input (not an RE)
+
+AX_SOLOBOLO_ODD_ZETA_EQUIVALENCE remains the accepted, explicit SOLOBOLO
+input. It supplies the canonical positive Gram representation of
+  zeta(2k+3) - H_n^(2k+3).
+It does NOT identify the signed weighted Pearson Hankel determinant with
+that canonical positive Gram matrix.
+
+The AX gives a parallel geometric conclusion. It is not the source of the
+Pearson arithmetic contradiction and is not required for the count theorem.
+
+## 2. Core research inputs
+
+These RE names are proposition-valued interfaces, passed as data/arguments.
+They are not installed with Lean's global axiom command.
+
+### RE_PEARSON_PARAMETER_FAMILY
+Choose the source parameters (s,n,B,Psi_B,Z_B,A_0,A_1,A_2) for every
+sufficiently large odd s, with all source admissibility/reflection conditions.
+The family also exposes a certified lowerCount(s) <= |Psi_B|.
+
+### RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE
+For every selected elimination-weight vector W and every admissible polynomial
+P, the weighted progression summands are absolutely summable on each
+(b,j)-progression. This validates the series interpretation of L_n(P).
+
+### RE_PEARSON_NONVANISHING
+For each selected elimination-weight vector W, there exists at least one
+admissible Hankel size m with Delta_(n,m)(W) != 0.
+
+### RE_PEARSON_ARITHMETIC_INTEGRALITY
+For every admissible m, the SAME rational normalization applied to
+Delta_(n,m)(W) is an integer, under the elimination-weight cancellation
+hypotheses and the finite clearing of the complementary rational zeta values.
+
+### RE_PEARSON_ANALYTIC_SMALLNESS
+For every admissible m in the same range, the absolute value of that SAME
+normalized determinant is < 1.
+
+The quantifiers deliberately match: nonvanishing is existential; integer
+normalization and analytic smallness cover every admissible m. Therefore the
+nonzero determinant selected by RE_PEARSON_NONVANISHING is also an integer
+of absolute value < 1, contradiction.
+
+### RE_PEARSON_CARDINALITY_ASYMPTOTIC
+The selected dilation/prime set Psi_B has the required quantitative size.
+The formal interface is parameterized by a profile function through
+RE_PEARSON_CARDINALITY_ASYMPTOTIC. The specialized input
+RE_PEARSON_2_78_ASYMPTOTIC_CARDINALITY fixes c=2.78, while leaving the exact
+profile normalization source-aligned. The target benchmark is, for every
+epsilon>0 and sufficiently large odd s,
+
+  (2.78 - epsilon) * sqrt(s*log(log(s))/log(s)) <= |Psi_B|.
+
+The exact normalization of the asymptotic variable/profile must be aligned
+with the cited paper when instantiating the profile. The Lean theorem
+conditional_2_78_profile_bound transfers this size estimate to the count
+of irrational odd zeta values.
+
+## 3. Technical bridges, not research axioms
+
+### PEARSON_FINITE_KERNEL_BRIDGE
+If the number of irrational odd-zeta coordinates is less than |Psi_B|,
+finite-dimensional rank-nullity supplies a nonzero integer weight vector
+annihilating the corresponding power sums. This is ordinary linear algebra
+and should be proved internally.
+
+### PEARSON_COMMON_DENOMINATOR_BRIDGE
+The finite set of complementary rational odd-zeta values admits a common
+positive integer denominator A_0. This is finite rational arithmetic, not
+an analytic research assumption.
+
+### PEARSON_SERIES_CONVERGENCE_BRIDGE
+The summand has the source-prescribed decay after symmetrization. Its absolute
+convergence should be derived from the rational function's degree and pole
+structure where possible; it is exposed as an RE interface only until the
+Lean proof is supplied.
+
+## 4. Optional research adapter to UIG
+
+### RE_UIG_HURWITZ_PEARSON_EXACT_ADAPTER
+An exact finite identity expressing the source Pearson functional L_n(P) as
+a rational linear combination of the actual UIG Hurwitz jets and rational
+correction terms. This is NOT required for the published Pearson irrationality
+count. It is required only to claim that the published signed Pearson
+functional is natively contained in the common UIG generator.
+
+### RE_SOLOBOLO_PEARSON_GRAM_IDENTIFICATION
+A still stronger optional identity would identify the signed Pearson Hankel
+matrix with a SOLOBOLO positive Gram matrix. This is not currently established
+and must not be inferred from equality of canonical Hurwitz moments alone.
+It is not needed for the conditional irrationality count.
+
+## 5. Conditional closure theorem
+
+The source-shaped module already proves the formal implication:
+
+  PEARSON_FINITE_KERNEL_BRIDGE
+  + RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE
+  + RE_PEARSON_NONVANISHING
+  + RE_PEARSON_ARITHMETIC_INTEGRALITY
+  + RE_PEARSON_ANALYTIC_SMALLNESS
+  => |Psi_B| <= number of irrational odd-zeta values up to s.
+
+Adding RE_PEARSON_PARAMETER_FAMILY and
+RE_PEARSON_CARDINALITY_ASYMPTOTIC transfers the quantitative size lower bound
+to the irrationality count. Adding AX_SOLOBOLO_ODD_ZETA_EQUIVALENCE yields
+the parallel canonical Gram-positivity package.
+
+The Lean closure exports are:
+  ODD_ZETA_PEARSON_RE_IRRATIONALITY_CLOSURE
+    (Pearson RE inputs only: cofinal irrationality count),
+  ODD_ZETA_RE_RESEARCH_CONDITIONAL_CLOSURE
+    (the same count plus the accepted SOLOBOLO Gram-positivity output),
+  conditional_2_78_profile_bound
+    (quantitative transfer under RE_PEARSON_2_78_ASYMPTOTIC_CARDINALITY).
+
+The result remains conditional until the RE inputs are instantiated from the
+source proof or proved in Lean. No conclusion that every individual odd
+zeta value is irrational follows.
+
+## 6. Source modules
+
+- OddZetaSOLOBOLOAX_uncompiled.lean
+- PearsonPublishedFunctional_uncompiled.lean
+- OddZetaResearchInputs_uncompiled.lean
+
+The general PearsonWindowArithmetic and OddZetaIrrationalitySpine modules
+remain as a source-agnostic determinant interface.
