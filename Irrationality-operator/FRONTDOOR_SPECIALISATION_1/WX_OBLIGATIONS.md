@@ -69,29 +69,62 @@ Evidence: Derived_uncompiled.lean is prepared and included in the opt-in Lake gl
 
 ## WX04 — WX_PRIME_LOCAL_SPECTRAL_LIMIT
 
-[Endpoint folder](WX_PRIME_LOCAL_SPECTRAL_LIMIT/README.md). [Prepared Lean input](WX_PRIME_LOCAL_SPECTRAL_LIMIT/Input_uncompiled.lean).
+[Endpoint folder](WX_PRIME_LOCAL_SPECTRAL_LIMIT/README.md). [Prepared Lean input](WX_PRIME_LOCAL_SPECTRAL_LIMIT/Input_uncompiled.lean). [B-Tier native-package index](WX_PRIME_LOCAL_SPECTRAL_LIMIT/NATIVE_PACKAGE_INDEX.md). [Effective-rank normalization reduction](WX_PRIME_LOCAL_SPECTRAL_LIMIT/EFFECTIVE_RANK_NORMALIZATION.md).
 
-For each fixed \(p\), restrict the actual Beukers pencil to \(W_{p,K}\), form
+For each fixed prime \(p\), use the WX03 cofinal truncation \(r_p(n)\), with source degree \(K_{p,n}=7r_p(n)\), and let \(d_{p,n}=\dim W_{p,K_{p,n}}\). Restrict the actual Beukers pencil to \(W_{p,K_{p,n}}\), form
 
 \[
-B_{p,K}=G_{p,K}(\zeta(7))^{-1/2}
-M_{p,K}G_{p,K}(\zeta(7))^{-1/2},
+M_{p,n}=X_{p,n}X_{p,n}^{T},\qquad
+G_{p,n}=X_{p,n}T_{K_{p,n}}X_{p,n}^{T},
+\qquad
+D_{p,n}=M_{p,n}^{-1/2}G_{p,n}M_{p,n}^{-1/2}.
 \]
 
-and compactify its positive eigenvalues by \(t=\beta/(1+\beta)\).
+The original unscaled compactification collapses to \(\delta_1\). The new B-Tier normalization candidate is
 
-Prove:
+\[
+a_{p,n}=\frac{d_{p,n}}{\operatorname{tr}(D_{p,n})},
+\qquad
+t_{p,n,i}=\frac1{1+a_{p,n}\lambda_{p,n,i}},
+\]
 
-1. \(G_{p,K}(\zeta(7))\succ0\) and \(M_{p,K}\succ0\);
-2. the empirical measures on \([0,1]\) have a coherently selected weakly convergent subsequence;
-3. the selected subsequence is fixed once and used in every later definition;
-4. the limit \(\nu_p\) has no atom at zero;
-5. the associated Stieltjes transforms converge locally uniformly off \([0,1]\).
+where \(\lambda_{p,n,i}>0\) are the generalized eigenvalues of \((G_{p,n},M_{p,n})\).
 
-Compactness supplies subsequential existence only. It does not supply uniqueness or prime separation.
+The exact new source-side obligation is the fixed-prime effective-rank estimate
 
-The unscaled relative-pencil normalization in the displayed construction also has a spectral-collapse obstruction, recorded in the WX04 endpoint folder. Any replacement must establish a nondegenerate, prime-sensitive limit before WX05 can be instantiated.
+\[
+\boxed{
+\exists\rho_p>0,\ n_p,\quad
+\forall n\ge n_p:\quad
+\frac{\operatorname{tr}(D_{p,n})^2}
+     {\operatorname{tr}(D_{p,n}^2)}
+\ge \rho_p d_{p,n}.
+}
+\tag{ER_p}
+\]
 
+The already derived uniform Frobenius bound \(\operatorname{tr}(D_{p,n}^2)\le C_0^2\) shows that the sufficient trace lower bound
+
+\[
+\operatorname{tr}(D_{p,n})\ge c_p\sqrt{d_{p,n}}
+\]
+
+implies \((ER_p)\). Under \((ER_p)\), the trace-normalized eigenvalue empirical measures have mean one and uniformly bounded second moment. Markov and Paley–Zygmund then give both a uniform upper-tail bound and a positive amount of mass away from zero. After compactification, every weak subsequential limit has no atom at zero and is not \(\delta_1\).
+
+The remaining WX04 tasks are:
+
+1. derive \(M_{p,n}\succ0\) from the WX02 basis independence;
+2. obtain \(G_{p,n}\succ0\) from a valid strict Krein-positivity theorem for the actual WX02 intersection — this is still upstream open;
+3. prove \((ER_p)\), or the sufficient trace lower bound, for the actual p-adic residue/Krein intersection;
+4. derive the finite spectral readout from the native matrix CFC and symmetric spectral theorem;
+5. construct empirical probabilities on the compact subtype \(Icc\ 0\ 1\) and use native Prokhorov compactness for a weak subsequence;
+6. derive no-zero-atom by the normalized tail bound and Portmanteau;
+7. derive local uniform Stieltjes convergence from weak convergence and the compact-set Lipschitz bound, using the native resolvent-transform package for integrability/analyticity.
+
+The uploaded paper's Theorem 6.10(2) controls \(\det(CC^T)\) under an integer polynomial-height hypothesis; it does not prove \((ER_p)\) or the trace lower bound. WX02's current rational height budget does not yet imply that integer-height hypothesis. The uniform Frobenius bound alone also does not imply effective rank, as the positive-definite counterexample in EFFECTIVE_RANK_NORMALIZATION.md shows.
+
+Compactness supplies subsequential existence only. It does not supply uniqueness or prime separation. WX05 must still prove linear independence of the centered covariance measures for the actual resulting family \((\nu_p)\); nontriviality of each individual limit is necessary but not sufficient.
+ 
 ## WX05 — WX_PRIME_COVARIANCE_MOMENT_RANK
 
 [Endpoint folder](WX_PRIME_COVARIANCE_MOMENT_RANK/README.md). [Prepared Lean input](WX_PRIME_COVARIANCE_MOMENT_RANK/Input_uncompiled.lean).
