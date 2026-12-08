@@ -124,20 +124,8 @@ theorem coefficient_error (hT : 1≤T) (k : ℕ) (hk : k<K) :
   simp only [coefficient,error,hk]
   exact (P.entry k hk).COEFFICIENT_ENCLOSURE hT
 
-/-- Direct Lean structure consumed by the V51 Xi polynomial packet. -/
-def toThetaMomentPacket (hT : 1≤T) :
-    ∀ K' : ℕ, K'=K → ThetaEdgeRegion.MomentPacket
-      (show ThetaEdgeRegion _ _ from ?_) := by
-  intro K' hK
-  subst K'
-  exact ⟨P.coefficient,P.error,
-    (fun k hk => P.error_nonneg k hk),
-    (fun k hk => P.coefficient_error hT k hk)⟩
-
-end ThetaMomentTable
-
-/-- A non-dependent adapter: select the same (T,K) table for a concrete
-    contour edge region. -/
+/-- A moment table directly instantiates the V51 moment packet for a
+    particular contour edge region. -/
 def thetaMomentPacketForEdge
     {a b : ℂ} (R : ThetaEdgeRegion a b)
     (M : ThetaMomentTable R.T R.K) (hT : 1≤R.T) :
@@ -146,50 +134,88 @@ def thetaMomentPacketForEdge
     (fun k hk => M.error_nonneg k hk),
     (fun k hk => M.coefficient_error hT k hk)⟩
 
-/-- Instantiating V51's edge receiver now requires only the moment table
-    plus the finite Xi/derivative/quotient node packet. -/
-def thetaEdgeHolomorphicPacket
-    {a b : ℂ} (R : ThetaEdgeRegion a b)
-    (M : ThetaMomentTable R.T R.K) (hT : 1≤R.T)
-    (N : R.EdgeNodePacket (thetaMomentPacketForEdge R M hT)) :
-    EdgeHolomorphicPacket a b :=
-  R.toHolomorphicPacket (thetaMomentPacketForEdge R M hT) N
+/-- All edge-local data required to turn an explicit moment table into
+    one V49 holomorphic contour edge packet. -/
+structure ThetaMomentEdgePacket (a b : ℂ) where
+  region : ThetaEdgeRegion a b
+  moments : ThetaMomentTable region.T region.K
+  hT : 1≤region.T
+  nodes : region.EdgeNodePacket
+    (thetaMomentPacketForEdge region moments hT)
 
-/-- Four independent edge regions share one finite moment table when their
-    T and K parameters agree. The finite node packets remain edge-specific. -/
+namespace ThetaMomentEdgePacket
+
+variable {a b : ℂ} (P : ThetaMomentEdgePacket a b)
+
+def toHolomorphicPacket : EdgeHolomorphicPacket a b :=
+  P.region.toHolomorphicPacket
+    (thetaMomentPacketForEdge P.region P.moments P.hT) P.nodes
+
+end ThetaMomentEdgePacket
+
+/-- Four edge-specific moment quadratures are assembled into the V51
+    rectangle packet. They may use different truncations and meshes. -/
 structure ThetaRectangleMomentPacket (R : CountRectangle) where
-  B : ℕ
-  radius : ℝ
-  T : ℝ
-  K : ℕ
-  hRadius : 0≤radius
-  hT : 1≤T
-  hK : compactExpRadius radius T/((K+1 : ℕ) : ℝ)≤1/2
-  moments : ThetaMomentTable T K
-  bottomRegion : ThetaEdgeRegion R.lowerLeft R.lowerRight
-  bottomMatches : bottomRegion.B=B ∧ bottomRegion.R=radius ∧
-    bottomRegion.T=T ∧ bottomRegion.K=K
-  bottomNodes : bottomRegion.EdgeNodePacket
-    (thetaMomentPacketForEdge bottomRegion
-      ⟨moments.entry⟩ hT)
-  rightRegion : ThetaEdgeRegion R.lowerRight R.upperRight
-  rightMatches : rightRegion.B=B ∧ rightRegion.R=radius ∧
-    rightRegion.T=T ∧ rightRegion.K=K
-  rightNodes : rightRegion.EdgeNodePacket
-    (thetaMomentPacketForEdge rightRegion
-      ⟨moments.entry⟩ hT)
-  topRegion : ThetaEdgeRegion R.upperRight R.upperLeft
-  topMatches : topRegion.B=B ∧ topRegion.R=radius ∧
-    topRegion.T=T ∧ topRegion.K=K
-  topNodes : topRegion.EdgeNodePacket
-    (thetaMomentPacketForEdge topRegion
-      ⟨moments.entry⟩ hT)
-  leftRegion : ThetaEdgeRegion R.upperLeft R.lowerLeft
-  leftMatches : leftRegion.B=B ∧ leftRegion.R=radius ∧
-    leftRegion.T=T ∧ leftRegion.K=K
-  leftNodes : leftRegion.EdgeNodePacket
-    (thetaMomentPacketForEdge leftRegion
-      ⟨moments.entry⟩ hT)
+  bottom : ThetaMomentEdgePacket R.lowerLeft R.lowerRight
+  right : ThetaMomentEdgePacket R.lowerRight R.upperRight
+  top : ThetaMomentEdgePacket R.upperRight R.upperLeft
+  left : ThetaMomentEdgePacket R.upperLeft R.lowerLeft
+
+namespace ThetaRectangleMomentPacket
+
+variable {R : CountRectangle} (P : ThetaRectangleMomentPacket R)
+
+def toThetaRectanglePacket : ThetaRectanglePacket R where
+  bottomRegion := P.bottom.region
+  bottomMoments := thetaMomentPacketForEdge P.bottom.region
+    P.bottom.moments P.bottom.hT
+  bottomNodes := P.bottom.nodes
+  rightRegion := P.right.region
+  rightMoments := thetaMomentPacketForEdge P.right.region
+    P.right.moments P.right.hT
+  rightNodes := P.right.nodes
+  topRegion := P.top.region
+  topMoments := thetaMomentPacketForEdge P.top.region
+    P.top.moments P.top.hT
+  topNodes := P.top.nodes
+  leftRegion := P.left.region
+  leftMoments := thetaMomentPacketForEdge P.left.region
+    P.left.moments P.left.hT
+  leftNodes := P.left.nodes
+
+def toHolomorphicPackets : RectangleHolomorphicPackets R :=
+  P.toThetaRectanglePacket.toHolomorphicPackets
+
+def toRectangleSamples : RectangleSamples R :=
+  P.toHolomorphicPackets.toRectangleSamples
+
+def toRectangularCountCertificate
+    (H : ℕ) (hCover : R.CoversWindow H)
+    (hh : R.left<R.right) (hv : R.bottom<R.top)
+    (hCount : R.BoundaryNonzero →
+      HasSum R.regionOrderWeight R.argumentCount)
+    (v η : ℝ)
+    (hRound : |v-P.toRectangleSamples.countApproximation|≤η) :
+    RectangularCountCertificate H :=
+  P.toRectangleSamples.toEnclosingCertificate H hCover hh hv
+    hCount v η hRound
+
+theorem THETA_MOMENT_CONTOUR_AND_HARDY_SIGNS_GIVE_COMPLETE_WINDOW
+    (hS : ZeroKernelSummable) (M : ℕ) (D : HardyLineInterface)
+    (S : HardySignChangePacket (M+1) D.hardyZ)
+    (hCountBound : S.count≤M+1)
+    (hCover : R.CoversWindow (M+1))
+    (hh : R.left<R.right) (hv : R.bottom<R.top)
+    (hCount : R.BoundaryNonzero →
+      HasSum R.regionOrderWeight R.argumentCount)
+    (v η : ℝ)
+    (hRound : |v-P.toRectangleSamples.countApproximation|≤η)
+    (hGap : v+η+P.toRectangleSamples.countRadius<(S.count:ℝ)+1) :
+    CompleteZeroWindow M (S.rootValues D.continuous) :=
+  P.toThetaRectanglePacket.THETA_POLYNOMIAL_CONTOUR_AND_HARDY_SIGNS_GIVE_COMPLETE_WINDOW
+    hS M D S hCountBound hCover hh hv hCount v η hRound hGap
+
+end ThetaRectangleMomentPacket
 
 /-!
 The final rectangle-level assembly deliberately remains a simple
