@@ -48,19 +48,24 @@ for some \(\kappa_p>0\) and all sufficiently large admissible \(K\). Preserve th
 
 The positive cone \(V_K^+\) must be the actual subspace from the source theorem, not an unspecified positive cone.
 
-## WX03 — WX_FIXED_PRIME_SCALING
+## WX03 — WX_FIXED_PRIME_SCALING (derived from WX02)
 
-[Endpoint folder](WX_FIXED_PRIME_SCALING/README.md). [Prepared Lean input](WX_FIXED_PRIME_SCALING/Input_uncompiled.lean).
+[Endpoint folder](WX_FIXED_PRIME_SCALING/README.md). [Prepared Lean bridge](WX_FIXED_PRIME_SCALING/Derived_uncompiled.lean). [B-Tier native package index](WX_FIXED_PRIME_SCALING/B_TIER_NATIVE_INDEX.md).
 
-Construct a growing sequence of admissible truncations \(K\to\infty\) for each fixed prime \(p\in\mathcal P_0\), with
+The WX02 interface already contains, for every fixed prime \(p\), a positive constant \(\kappa_p\) and a threshold \(h_0(p)\) such that
 
 \[
-\dim W_{p,K}\to\infty.
+\forall h\ge h_0(p):\quad
+7\kappa_p h\le\dim W_{p,7h}.
 \]
 
-This is a separate obligation. The cited outer-range local theorem has \(K/2<p\le K\), and the explicit determinant theorem uses \(K=2p-1\). Neither statement alone gives a fixed-\(p\), \(K\to\infty\) family.
+Set \(h_p(n)=h_0(p)+n+2\) and \(K_p(n)=7h_p(n)\). Then \(K_p(n)\to\infty\) and \(\dim W_{p,K_p(n)}\to\infty\). The folder's four Lean fields are therefore a formal consequence of the WX02 rank-lower field and standard atTop filter lemmas.
 
-The inner-range multi-pole results may help, but their exact hypotheses must be checked before using them for fixed \(p\).
+WX03 is not a separate arithmetic/source theorem once the stated WX02 rank bound is inhabited. The actual unresolved source obligation is the WX02 construction of that rank bound for the literal positive-Krein/residue-kernel intersection, including coefficient-height control.
+
+**Admissibility caveat:** the current WX02 interface quantifies over every sufficiently large \(h\). If the source only gives a cofinal admissible subsequence, that selector must be represented explicitly in the WX02/WX03 interfaces. The prepared bridge does not erase this source-matching requirement.
+
+Evidence: Derived_uncompiled.lean is prepared and included in the opt-in Lake glob, but remains uncompiled and not native-verified.
 
 ## WX04 — WX_PRIME_LOCAL_SPECTRAL_LIMIT
 
