@@ -169,14 +169,22 @@ theorem integral_vert_two_poles {M : ℝ} {p m : ℂ} (hp : p.re < M) (hm : m.re
 
 lemma integral_inv_sq_add_sq {a : ℝ} (ha : a ≠ 0) :
     ∫ y : ℝ, (a ^ 2 + y ^ 2)⁻¹ = Real.pi / |a| := by
-  have h := integral_univ_inv_one_add_mul_sq a⁻¹
+  have hbase : (∫ y : ℝ, (1 + y ^ 2)⁻¹) = Real.pi := by
+    calc
+      _ = Real.pi / 2 - -(Real.pi / 2) :=
+        integral_of_hasDerivAt_of_tendsto Real.hasDerivAt_arctan'
+          integrable_inv_one_add_sq
+          (Real.tendsto_arctan_atBot.mono_right nhdsWithin_le_nhds)
+          (Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds)
+      _ = _ := by ring
   have e : ∀ y : ℝ, (a ^ 2 + y ^ 2)⁻¹ = (a ^ 2)⁻¹ * (1 + (a⁻¹ * y) ^ 2)⁻¹ := by
     intro y
     field_simp
   simp_rw [e]
-  rw [integral_const_mul, h, abs_inv, ← sq_abs a]
-  have : |a| ≠ 0 := abs_ne_zero.2 ha
-  field_simp
+  rw [integral_const_mul, Measure.integral_comp_mul_left
+    (fun y : ℝ => (1 + y ^ 2)⁻¹) a⁻¹, inv_inv, smul_eq_mul, hbase, ← sq_abs a]
+  have habs : |a| ≠ 0 := abs_ne_zero.2 ha
+  field_simp [habs] <;> ring
 
 lemma norm_vert_inv_pow_le {M : ℝ} {m : ℤ} (hMm : 1 / 2 ≤ |M - m|) {r : ℕ} (hr : 3 ≤ r)
     (y : ℝ) :

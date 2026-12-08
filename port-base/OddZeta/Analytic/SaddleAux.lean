@@ -82,8 +82,8 @@ private theorem hasDerivAt_mul_log {c z : ℂ} (hc : c + z ∈ slitPlane) :
   have e1 : HasDerivAt (fun u => c + u) 1 z := (hasDerivAt_id' z).const_add c
   have e2 := e1.clog hc
   have hne : c + z ≠ 0 := slitPlane_ne_zero hc
-  convert e1.mul e2 using 1
-  field_simp
+  refine (e1.mul e2).congr_deriv ?_
+  (try field_simp [hne]) <;> ring
 
 private theorem hasDerivAt_neg_mul_log {z : ℂ} (hz : -z ∈ slitPlane) :
     HasDerivAt (fun u => -u * log (-u)) (-(log (-z) + 1)) z := by
@@ -91,9 +91,8 @@ private theorem hasDerivAt_neg_mul_log {z : ℂ} (hz : -z ∈ slitPlane) :
   have e2 := e1.clog hz
   have hne : z ≠ 0 := by
     intro h; rw [h, neg_zero] at hz; exact slitPlane_ne_zero hz rfl
-  convert e1.mul e2 using 1
-  field_simp
-  ring
+  refine (e1.mul e2).congr_deriv ?_
+  (try field_simp [hne]) <;> ring
 
 theorem hasDerivAt_f {z : ℂ} (hz : P.Good z) : HasDerivAt P.f (P.f' z) z := by
   obtain ⟨h1, h2, h3⟩ := hz
@@ -103,14 +102,13 @@ theorem hasDerivAt_f {z : ℂ} (hz : P.Good z) : HasDerivAt P.f (P.f' z) z := by
     (F' := fun η : ℕ => log ((η : ℂ) + z) - log ((P.eta0 : ℂ) - η + z)) (z := z)
     (fun η hη => by
       have := (hasDerivAt_mul_log (h3 η hη).1).sub (hasDerivAt_mul_log (h3 η hη).2)
-      convert this using 1
+      refine this.congr_deriv ?_
       ring)
   have := (((hasDerivAt_neg_mul_log h1).add (hasDerivAt_mul_log h2)).const_mul
     (P.r : ℂ)).add hl |>.add_const (P.kappa0 : ℂ)
-  convert this using 1
-  · rfl
-  · simp only [Params.f']
-    ring
+  refine this.congr_deriv ?_
+  unfold Params.f'
+  ring
 
 theorem hasDerivAt_f' {z : ℂ} (hz : P.Good z) : HasDerivAt P.f' (P.f'' z) z := by
   obtain ⟨h1, h2, h3⟩ := hz
@@ -129,9 +127,7 @@ theorem hasDerivAt_f' {z : ℂ} (hz : P.Good z) : HasDerivAt P.f' (P.f'' z) z :=
     (F' := fun η : ℕ => ((η : ℂ) + z)⁻¹ - ((P.eta0 : ℂ) - η + z)⁻¹) (z := z)
     (fun η hη => (hlog _ (h3 η hη).1).sub (hlog _ (h3 η hη).2))
   have := (((hlog _ h2).sub hlogneg).const_mul (P.r : ℂ)).add hl
-  convert this using 1
-  · rfl
-  · rfl
+  exact this
 
 theorem differentiableAt_f'' {z : ℂ} (hz : P.Good z) : DifferentiableAt ℂ P.f'' z := by
   obtain ⟨h1, h2, h3⟩ := hz
@@ -385,8 +381,8 @@ theorem norm_sub_taylor2_le {φ φ1 φ2 φ3 : ℝ → ℂ} {M : ℝ}
   have e1 : ∀ t : ℝ, HasDerivAt (fun t : ℝ => (t : ℂ)) 1 t := fun t => by
     simpa using (hasDerivAt_id t).ofReal_comp
   have e2 : ∀ t : ℝ, HasDerivAt (fun t : ℝ => (t : ℂ) ^ 2 / 2) (t : ℂ) t := fun t => by
-    convert ((e1 t).pow 2).div_const 2 using 1
-    push_cast; ring
+    refine (((e1 t).pow 2).div_const 2).congr_deriv ?_
+    norm_num <;> ring
   -- step A
   have hA : ∀ s ∈ Set.Icc (-1 : ℝ) 1, ‖φ2 s - φ2 0‖ ≤ M * |s| := by
     intro s hs
@@ -402,8 +398,7 @@ theorem norm_sub_taylor2_le {φ φ1 φ2 φ3 : ℝ → ℂ} {M : ℝ}
       (f := fun t : ℝ => φ1 t - φ1 0 - φ2 0 * t) (f' := fun t => φ2 t - φ2 0) (C := M * |s|)
       (fun t ht => by
         have := ((h1 t (hsub s hs ht)).sub_const (φ1 0)).sub ((e1 t).const_mul (φ2 0))
-        convert this.hasDerivWithinAt using 1
-        ring)
+        exact (this.congr_deriv (by simp only [mul_one])).hasDerivWithinAt)
       (fun t ht => (hA t (hsub s hs ht)).trans
         (mul_le_mul_of_nonneg_left (habs s t ht) hM)) Set.left_mem_uIcc Set.right_mem_uIcc
     simp only [ofReal_zero, mul_zero, sub_zero, sub_self, Real.norm_eq_abs] at this
@@ -417,8 +412,7 @@ theorem norm_sub_taylor2_le {φ φ1 φ2 φ3 : ℝ → ℂ} {M : ℝ}
     (fun t ht => by
       have := (((h0 t (hsub s hs ht)).sub_const (φ 0)).sub ((e1 t).const_mul (φ1 0))).sub
         ((e2 t).const_mul (φ2 0))
-      convert this.hasDerivWithinAt using 1
-      ring)
+      exact (this.congr_deriv (by simp only [mul_one])).hasDerivWithinAt)
     (fun t ht => (hB t (hsub s hs ht)).trans
       (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (abs_nonneg t) (habs s t ht) 2) hM))
     Set.left_mem_uIcc Set.right_mem_uIcc
