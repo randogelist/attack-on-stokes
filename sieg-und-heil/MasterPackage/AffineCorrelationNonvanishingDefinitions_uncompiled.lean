@@ -4,6 +4,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Filter
+open scoped Topology
 
 namespace MasterPackage.AffineCorrelationNonvanishingDefinitions
 
