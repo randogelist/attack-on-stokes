@@ -1,5 +1,4 @@
 import MasterPackage.IndependentCesaroWindowEdges_uncompiled
-import MasterPackage.IndependentSpectralArithmeticEdges_uncompiled
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
 set_option autoImplicit false
@@ -71,7 +70,9 @@ theorem EVENTUAL_GRAM_THRESHOLD_FOR_RAW_COORDINATE
   change e^2 ≤ 2*packedGramEnergy M cut r at hsq
   have hab : |e| ≤ w*η := by
     by_contra! hbad
-    have hh := mul_self_lt_mul_self (show 0 ≤ w*η by positivity) hbad
+    have hpos : 0 < w*η := mul_pos hw hη
+    have habs : 0 < |e| := hpos.trans hbad
+    have hh := mul_lt_mul hbad hbad.le hpos.le habs
     nlinarith only [hh, sq_abs e, hsq, he]
   have hratio : w*η / dyadicWeight n = η := by
     change w*η/w = η
@@ -236,9 +237,15 @@ theorem NATIVE_CAYLEY_MASTER_IFF_CESARO_GRAM_OF_SLOW_OSCILLATION
     | affineTail => exact ht
     | twinPair => exact AttackOnTPC.TPC_IFF_GP_TAIL_FLOOR.mp (AFFINE_TAIL_TO_TWIN_PRIME ht)
     | goldbachReflection =>
-      intro N h4 he
-      obtain ⟨p,q,hp,hq,hpq⟩ := hRG.2.2.2 N h4 he
-      exact IndependentSpectralArithmeticEdges.weightedCount_pos_of_pair ⟨p,q,hp,hq,hpq⟩
+      have hb := CESARO_ZERO_TO_RELATIVE_GOOD_BRACKETS
+        (packedGramEnergy (globalRepairedTower U AX P) cut)
+        (movingGramEnergy_nonneg cut (packedMoment (globalRepairedTower U AX P))
+          (packedTarget (globalRepairedTower U AX P))) h
+      obtain ⟨φ,hφ,hp⟩ := (COFINAL_GRAM_IFF_COMMON_PACKED_SUBSEQUENCE _ cut hc).mp
+        (RELATIVE_GOOD_BRACKETS_TO_ARBITRARILY_LATE_SMALL _ hb)
+      have hg := hp 3
+      simp only [packed_goldbach_moment U AX P, packed_goldbach_target U AX P] at hg
+      exact CofinalLiteralEdges.GOLDBACH_COFINAL_PREFIX_TO_ALL_RANGE φ hφ hg
 
 theorem NATIVE_CAYLEY_CESARO_GRAM_AND_OSCILLATION_TO_CHALLENGERS
     (U : UniversalCompletedLFamily) (P : ApproximateSharpPresentation)
