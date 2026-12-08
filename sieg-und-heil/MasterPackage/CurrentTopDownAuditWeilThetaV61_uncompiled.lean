@@ -1,0 +1,31 @@
+import MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# Weil theta V61 isolated audit — UNCOMPILED
+
+This audit forces elaboration of the rational nonnegative interval algebra,
+the finite Gaussian and logarithmic-weight assembly, the one-node rational
+interval, and the complete generated node table.
+
+It is intentionally separate from V62 so the first compiler diagnostic remains
+bound to the exact V61 layer.  No native work-pass, final certification,
+database admission, binary publication, or A-Tier promotion is claimed.
+-/
+
+#check MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61.RationalNonnegativeInterval.mul
+#check MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61.finiteGaussianInterval
+#check MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61.momentWeightInterval
+#check MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61.finiteMomentDensityInterval
+#check MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61.gaussianUnitMomentNodeRationalInterval
+#check MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61.generatedNodeWidth_nonneg
+#check MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61.generatedGaussianNodeIntervalTable
+
+#print axioms MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61.RationalNonnegativeInterval.mul
+#print axioms MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61.finiteGaussianInterval
+#print axioms MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61.momentWeightInterval
+#print axioms MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61.finiteMomentDensityInterval
+#print axioms MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61.gaussianUnitMomentNodeRationalInterval
+#print axioms MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61.generatedNodeWidth_nonneg
+#print axioms MasterPackage.WeilThetaGaussianNodeIntervalArithmeticV61.generatedGaussianNodeIntervalTable
