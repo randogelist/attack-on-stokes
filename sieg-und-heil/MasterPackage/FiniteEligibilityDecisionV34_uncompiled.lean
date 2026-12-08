@@ -64,6 +64,10 @@ theorem ELIGIBLE_IFF_FINITE_TABLE (S : FiniteAffineSystem) :
       obtain ⟨r, hAvoid⟩ := hSmall pFin hp
       exact ⟨r.1, r.2, fun L hL => hAvoid ⟨L, hL⟩⟩
 
+/-- A direct decision procedure for eligibility, without installing a global instance. -/
+def eligibleDecidable (S : FiniteAffineSystem) : Decidable S.Eligible :=
+  decidable_of_iff (FiniteEligibilityTable S) (ELIGIBLE_IFF_FINITE_TABLE S)
+
 /-- Executable Boolean attached to the finite table proposition. -/
 def finiteEligibilityDecision (S : FiniteAffineSystem) : Bool :=
   decide (FiniteEligibilityTable S)
@@ -75,8 +79,10 @@ theorem finiteEligibilityDecision_eq_true_iff
   constructor
   · intro h
     apply (ELIGIBLE_IFF_FINITE_TABLE S).2
-    exact of_decide_eq_true (by simpa [finiteEligibilityDecision] using h)
+    exact of_decide_eq_true
+      (by simpa [finiteEligibilityDecision] using h)
   · intro h
+    change decide (FiniteEligibilityTable S) = true
     apply decide_eq_true
     exact (ELIGIBLE_IFF_FINITE_TABLE S).1 h
 
