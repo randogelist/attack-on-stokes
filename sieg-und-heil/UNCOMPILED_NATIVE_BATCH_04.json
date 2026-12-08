@@ -1,0 +1,125 @@
+{
+  "schema": "sieg-uncompiled-native-batch-v4",
+  "branch": "main",
+  "observation_date": "2026-12-08",
+  "authorized_workers": [
+    "leaner-e-01",
+    "leaner-e-02"
+  ],
+  "workflow_contract": {
+    "provider_commit": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false,
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "polling": false,
+    "local_lean_execution": false
+  },
+  "one_shot_observations": [
+    {
+      "file": "MasterPackage/IndependentMovingSharpShortGap_uncompiled.lean",
+      "source_commit": "ce1461a44c1ca4fbed6e8cf445a9de8fe7494049",
+      "scheduler_commit": "b78e5b41ac28920531040dfd12925a94eb27d92c",
+      "request": "uncompiled-moving-sharp-short-gap-ce1461a4-e01-r1-20261208",
+      "worker": "leaner-e-01",
+      "run": 47980112928,
+      "observed_state": "QUEUED"
+    },
+    {
+      "file": "MasterPackage/WeilContourMeshV48_uncompiled.lean",
+      "source_commit": "ce1461a44c1ca4fbed6e8cf445a9de8fe7494049",
+      "scheduler_commit": "d1b2d67bbda05d730762c4b1f1710159cc03f6ac",
+      "request": "uncompiled-weil-contour-mesh-ce1461a4-e02-r1-20261208",
+      "worker": "leaner-e-02",
+      "run": 47980121384,
+      "job": 147187217243,
+      "observed_state": "RUNNING",
+      "observed_step": "Check the native foundation and build the requested target"
+    },
+    {
+      "file": "MasterPackage/AHVRTwoPointPairBridgeV35_uncompiled.lean",
+      "source_commit": "ce1461a44c1ca4fbed6e8cf445a9de8fe7494049",
+      "scheduler_commit": "98c031e8f04461fe78b6b5e7a0bdadf9592c7e4c",
+      "request": "uncompiled-ahvr-two-point-pair-bridge-ce1461a4-e01-r2-20261208",
+      "worker": "leaner-e-01",
+      "run": 47980471835,
+      "observed_state": "QUEUED"
+    },
+    {
+      "file": "MasterPackage/LiteralPairGramV35_uncompiled.lean",
+      "source_commit": "ce1461a44c1ca4fbed6e8cf445a9de8fe7494049",
+      "scheduler_commit": "170aa470f9ba4dc68ffdad5dad09083209bacc54",
+      "request": "uncompiled-literal-pair-gram-ce1461a4-e02-r2-20261208",
+      "worker": "leaner-e-02",
+      "run": 47980486729,
+      "observed_state": "QUEUED"
+    },
+    {
+      "file": "MasterPackage/LiteralChallengerEdges_uncompiled.lean",
+      "source_commit": "ce1461a44c1ca4fbed6e8cf445a9de8fe7494049",
+      "scheduler_commit": "91260fb713b7e246ca9f367b9d5cbf1b40283f11",
+      "request": "uncompiled-literal-challenger-edges-ce1461a4-e01-r2-20261208",
+      "worker": "leaner-e-01",
+      "run": 47980500659,
+      "observed_state": "QUEUED"
+    },
+    {
+      "file": "MasterPackage/AffineNativeProviderV34_uncompiled.lean",
+      "source_commit": "ce1461a44c1ca4fbed6e8cf445a9de8fe7494049",
+      "scheduler_commit": "f0bb52265ca29024d2a6dfab0499f2b38a33a6a1",
+      "request": "uncompiled-affine-native-provider-ce1461a4-e02-r2-20261208",
+      "worker": "leaner-e-02",
+      "run": 47980515801,
+      "observed_state": "QUEUED"
+    }
+  ],
+  "new_submissions": [
+    {
+      "file": "MasterPackage/CurrentTopDownAuditV34Stage1D_uncompiled.lean",
+      "source_commit": "40823693ff053cd2202c326b3019d0f88b5eee14",
+      "target": "+MasterPackage.CurrentTopDownAuditV34Stage1D_uncompiled:leanArts",
+      "worker": "leaner-e-01",
+      "request": "uncompiled-v34-stage1d-audit-40823693-e01-r1-20261208",
+      "scheduler_commit": "f159b38ae30514209d5c680679096d3ecb88e00c",
+      "state": "SUBMITTED"
+    },
+    {
+      "file": "MasterPackage/CurrentTopDownAuditV34FiniteLocal_uncompiled.lean",
+      "source_commit": "40823693ff053cd2202c326b3019d0f88b5eee14",
+      "target": "+MasterPackage.CurrentTopDownAuditV34FiniteLocal_uncompiled:leanArts",
+      "worker": "leaner-e-02",
+      "request": "uncompiled-v34-finite-local-audit-40823693-e02-r1-20261208",
+      "scheduler_commit": "b94d4aec2d3fd636bd5f2f7218ff12cdcf0400d1",
+      "state": "SUBMITTED"
+    }
+  ],
+  "held_dependency_chain": [
+    {
+      "file": "MasterPackage/IndependentSubsqrtFullMaster_uncompiled.lean",
+      "guard": "Wait for a terminal request-bound result for IndependentMovingSharpShortGap."
+    },
+    {
+      "file": "MasterPackage/IndependentCompactTestGraph_uncompiled.lean",
+      "guard": "Wait for IndependentSubsqrtFullMaster to reach and pass its own target."
+    },
+    {
+      "file": "MasterPackage/WeilContourSampleCertificateV48_uncompiled.lean",
+      "guard": "Wait for a terminal request-bound result for WeilContourMeshV48."
+    },
+    {
+      "file": "MasterPackage/WeilCauchyDiskBoundsV49_uncompiled.lean",
+      "guard": "Wait for the V48 sample certificate chain."
+    },
+    {
+      "file": "MasterPackage/WeilHolomorphicContourPacketV49_uncompiled.lean",
+      "guard": "Wait for WeilCauchyDiskBoundsV49 to reach and pass its own target."
+    }
+  ],
+  "evidence_boundary": {
+    "submitted_is_queued": false,
+    "queued_is_running": false,
+    "running_is_finished": false,
+    "dependency_build_is_target_pass": false,
+    "missing_observation": "UNKNOWN",
+    "native_exit_zero_is_final_certification": false
+  }
+}
