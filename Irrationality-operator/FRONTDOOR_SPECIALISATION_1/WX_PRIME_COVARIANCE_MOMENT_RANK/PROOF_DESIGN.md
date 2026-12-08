@@ -142,7 +142,7 @@ This is a theorem about actual finite signed measures. It must not be replaced b
 
 ## 4. Finite-dimensional block selection
 
-The pure finite-dimensional implication now has a prepared source module: [MomentTailSelection_uncompiled.lean](MomentTailSelection_uncompiled.lean). It takes the tail-spanning proposition as input and selects a distinct Fin d block with independent moment vectors. The module is registered in the opt-in Lake library but remains uncompiled.
+The pure finite-dimensional implication now has a prepared source module: [MomentTailSelection_uncompiled.lean](MomentTailSelection_uncompiled.lean). It takes the tail-spanning proposition as input, selects a distinct Fin d block with independent moment vectors, and proves that independent columns give a nonzero determinant. The module is registered in the opt-in Lake library but remains uncompiled.
 
 For a fixed **full code** at which the covariance measures are linearly independent, apply (4) and choose \(d\) distinct indices
 
