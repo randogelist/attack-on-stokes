@@ -171,6 +171,8 @@ retain the `_uncompiled` marker:
    support, derives the contradiction, and assembles
    `NONVANISHING_TO_DICKSON`.
 
+A single entrypoint, `CurrentTopDownAuditAffineCorrelationNonvanishing_uncompiled.lean`, imports the final module and `#check`s / prints the axiom dependencies of the full chain. It is the intended future native work-check target.
+
 These files are source candidates only. Their exact Lean targets have not been
 submitted to a native E worker, and no compilation or kernel evidence is
 claimed.
