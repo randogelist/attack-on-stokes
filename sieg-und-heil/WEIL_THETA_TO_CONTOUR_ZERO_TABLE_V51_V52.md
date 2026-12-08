@@ -133,3 +133,38 @@ V51 has 290 lines and V52 has 230 lines in the read-back versions.
 Static inspection found no explicit `sorry`, `admit`, `axiom`, or
 unfinished question-mark holes in these two files. No native compilation
 was initiated or authorized in this batch.
+
+
+## 6. V53 — derivative certificates for moment meshes
+
+V53 removes the remaining unexplained Lipschitz field from an individual
+V52 moment quadrature. A `MomentUnitDerivativeBound` supplies:
+- a nonnegative constant (L);
+- a derivative function on the unit interval;
+- `HasDerivWithinAt` for the actual scaled theta moment integrand;
+- the pointwise derivative norm bound (\|f'(u)\|\le L).
+
+The native convex mean-value theorem then derives
+
+    ||f(u)-f(v)|| <= L*|u-v|.
+
+A `CertifiedMomentQuadrature` combines this derivative envelope with
+finite node values and their absolute evaluation error. It automatically
+constructs V52's `MomentEntry`, so the coefficient error is derived as
+
+    ||c_k-thetaMoment(T,k)|| <= L_k/J_k + eta_k.
+
+The four-edge V52 assembly can now be supplied from these derivative
+certificates and its edge-specific Xi/derivative/quotient node packets.
+
+V53 does NOT yet prove a uniform derivative envelope for the Jacobi-theta
+moment density. Producing those derivative bounds and the node-value
+intervals is still a numerical/analytic task; the important reduction is
+that these are the precise remaining scalar quantities, rather than a
+free two-point or contour Lipschitz assertion.
+
+New file:
+- `MasterPackage/WeilThetaMomentDerivativeV53_uncompiled.lean`
+
+V53 has 142 lines in the read-back version. As with V51–V52, it remains
+uncompiled source.
