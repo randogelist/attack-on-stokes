@@ -12,7 +12,7 @@ namespace NumberTheory.FrontdoorSpecialisation2
 
 /-- AX03 and AX05 produce a common cutoff, independent of both codes
 and the affine target. The lower bound is retained quantitatively. -/
-theorem ax06_late_digit_separation {b : ℕ} {σ : ℝ}
+theorem ax06_late_digit_bounds {b : ℕ} {σ : ℝ}
     (hb : 2 ≤ b) (hs : 0 < σ) (ht : σ < 1)
     (h03 : DirichletShiftLeadingCoefficient)
     (h04 : AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY)
@@ -20,11 +20,13 @@ theorem ax06_late_digit_separation {b : ℕ} {σ : ℝ}
     (g : DirichletLIndex →₀ ℂ) (hg : g ≠ 0) :
     ∃ N J : ℕ, 1 ≤ N ∧ relationCoefficient g N ≠ 0 ∧
       ∀ (c d : FrontdoorCode b σ) (j : ℕ), J ≤ j →
-        c.1 j ≠ d.1 j → (∀ n : ℕ, n < j → c.1 n = d.1 n) →
-        ‖relationCoefficient g N‖ /
+        c.1 j ≠ d.1 j →
+        (‖relationCoefficient g N‖ /
+          (2 * (NumberTheory.Frontdoor.denom b (j + 1) : ℝ) *
+            (N : ℝ) ^ (2 * (j + 1))) ≤ ‖ax06DifferenceTerm g c d j‖) ∧
+        (‖ax06DifferenceTail g c d j‖ ≤ ‖relationCoefficient g N‖ /
           (4 * (NumberTheory.Frontdoor.denom b (j + 1) : ℝ) *
-            (N : ℝ) ^ (2 * (j + 1))) ≤
-          ‖dirichletAffineValue b σ g d - dirichletAffineValue b σ g c‖ := by
+            (N : ℝ) ^ (2 * (j + 1)))) := by
   classical
   obtain ⟨N, hN, ha, _, _, R, hR⟩ := h03 g hg
   have ha0 : 0 < ‖relationCoefficient g N‖ := norm_pos_iff.mpr ha
@@ -36,7 +38,7 @@ theorem ax06_late_digit_separation {b : ℕ} {σ : ℝ}
   have hev := hlim.eventually_lt_const (show 0 < ‖relationCoefficient g N‖ / 4 by positivity)
   obtain ⟨J0, hJ0⟩ := eventually_atTop.1 hev
   refine ⟨N, max R J0, hN, ha, ?_⟩
-  intro c d j hj hne hpre
+  intro c d j hj hne
   let q : ℝ := (NumberTheory.Frontdoor.denom b (j + 1) : ℝ)
   let w : ℝ := (NumberTheory.Frontdoor.weight b σ (j + 1) : ℝ)
   let p : ℝ := (N : ℝ) ^ (2 * (j + 1))
@@ -76,6 +78,35 @@ theorem ax06_late_digit_separation {b : ℕ} {σ : ℝ}
         hlead (by positivity) (div_nonneg (abs_nonneg _) hq.le)
   have htail : ‖ax06DifferenceTail g c d j‖ ≤ a / (4 * q * p) :=
     (ax06_differenceTail_norm_le hb hs ht h04 h05 g c d j).trans htailbound
+  exact ⟨hfirst, htail⟩
+
+/-- The quantitative separation is recovered from the reusable signed
+leading-term and tail bounds and the exact affine difference identity. -/
+theorem ax06_late_digit_separation {b : ℕ} {σ : ℝ}
+    (hb : 2 ≤ b) (hs : 0 < σ) (ht : σ < 1)
+    (h03 : DirichletShiftLeadingCoefficient)
+    (h04 : AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY)
+    (h05 : AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE)
+    (g : DirichletLIndex →₀ ℂ) (hg : g ≠ 0) :
+    ∃ N J : ℕ, 1 ≤ N ∧ relationCoefficient g N ≠ 0 ∧
+      ∀ (c d : FrontdoorCode b σ) (j : ℕ), J ≤ j →
+        c.1 j ≠ d.1 j → (∀ n : ℕ, n < j → c.1 n = d.1 n) →
+        ‖relationCoefficient g N‖ /
+          (4 * (NumberTheory.Frontdoor.denom b (j + 1) : ℝ) *
+            (N : ℝ) ^ (2 * (j + 1))) ≤
+          ‖dirichletAffineValue b σ g d - dirichletAffineValue b σ g c‖ := by
+  obtain ⟨N, J, hN, ha, hbounds⟩ := ax06_late_digit_bounds hb hs ht h03 h04 h05 g hg
+  refine ⟨N, J, hN, ha, ?_⟩
+  intro c d j hj hne hpre
+  let q : ℝ := (NumberTheory.Frontdoor.denom b (j + 1) : ℝ)
+  let p : ℝ := (N : ℝ) ^ (2 * (j + 1))
+  let a : ℝ := ‖relationCoefficient g N‖
+  have hq : 0 < q := NumberTheory.Frontdoor.denom_cast_positive b (j + 1)
+  have hNp : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
+  have hp : 0 < p := pow_pos hNp _
+  obtain ⟨hfirst, htail⟩ := hbounds c d j hj hne
+  change a / (2 * q * p) ≤ ‖ax06DifferenceTerm g c d j‖ at hfirst
+  change ‖ax06DifferenceTail g c d j‖ ≤ a / (4 * q * p) at htail
   have hrev : ‖ax06DifferenceTerm g c d j‖ - ‖ax06DifferenceTail g c d j‖ ≤
       ‖ax06DifferenceTerm g c d j + ax06DifferenceTail g c d j‖ := by
     simpa only [norm_neg, sub_neg_eq_add] using

@@ -51,3 +51,14 @@ Exact public adapter preparation:
   AX04 currently exposes its contract through the native-candidate endpoint; a
   dedicated contract import remains an upstream dependency-isolation task.
   The initial subspine request remains unchanged; no duplicate request here.
+
+Sub-axiom provider preparation (not part of the frozen conditional target):
+  supplication_03/LateDigitSeparation_uncompiled.lean now exposes
+    ax06_late_digit_bounds — the separate leading lower and tail upper bounds.
+    ax06_late_digit_separation retains its original signature and uses those bounds.
+  main-endpoints/SubaxiomProviders_uncompiled.lean supplies:
+    ax06_sa01_provider, ax06_sa02_provider, ax06_sa03_provider
+    ax06_via_subaxiom_providers.
+  This connects the original analytic candidate to the same three sub-axioms,
+  without assuming any additional research proposition.
+  The conditional target stays ax06_of_subaxioms; providers remain uncompiled.
