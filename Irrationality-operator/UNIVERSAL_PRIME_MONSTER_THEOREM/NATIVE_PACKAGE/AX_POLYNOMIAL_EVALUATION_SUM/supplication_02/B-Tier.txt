@@ -1,5 +1,7 @@
-AX02.supplication_02: Finite sums
-Status: B_TIER_DERIVATION_PLAN
-Swap finite sums and apply AX01 termwise, pulling out each coefficient. Obtain sum_x G.eval x=0.
+AX02.supplication_02: Finite sums and theorem-backed AX01 supply
+Status: UNCONDITIONAL_PROVIDER_SOURCE_PREPARED_UNVERIFIED
+The support expansion and sum interchange proof is preserved in
+supplication_01/Proof.lean. NativeProvider.lean applies it to ax01_native q.
 References: E09 E10 E11 C02
-Open: exact Lean signatures, proof implementation and authorized native verification.
+Remaining check: exact native compilation and transitive axiom readout.
+No additional mathematical premise beyond primality of q.

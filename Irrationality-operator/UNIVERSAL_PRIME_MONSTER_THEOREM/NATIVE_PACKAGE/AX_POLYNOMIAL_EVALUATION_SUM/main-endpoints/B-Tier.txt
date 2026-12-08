@@ -1,7 +1,14 @@
 AX02 — Polynomial evaluation-sum cancellation
-Status: B_TIER_PLANNED
-Requires: AX01
-Proposed public exports: polynomial_eval_sum_zero_of_natDegree_lt
+Status: UNCONDITIONAL_ENDPOINT_SOURCE_PREPARED_UNVERIFIED
+Requires: AX01 theorem-backed supplier ax01_native
+Preserved conditional export: polynomial_eval_sum_zero_of_natDegree_lt
+Native exports: polynomialCancellation_native; ax02_native;
+  polynomial_eval_sum_zero_of_natDegree_lt_native
 References: E09 E10 E11 C02 (package-root endpoints/B-Tier.txt)
-S1 Support expansion: Expand G.eval x as sum_{i in G.support} G.coeff i*x^i. Supported exponents i<=natDegree G<q-1. Zero polynomial allowed.
-S2 Finite sums: Swap finite sums and apply AX01 termwise, pulling out each coefficient. Obtain sum_x G.eval x=0.
+S1 Support expansion: Expand G.eval x as sum_{i in G.support} G.coeff i*x^i.
+  Every supported exponent i<=natDegree G<q-1. Zero polynomial allowed.
+S2 Finite sums: Swap finite sums and apply AX01 termwise, pulling out each coefficient.
+  Obtain sum_x G.eval x=0. The native provider supplies AX01 via ax01_native.
+Work check: +UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_POLYNOMIAL_EVALUATION_SUM.NativeWorkCheck:leanArts
+Worker: leaner-e-02 (explicitly assigned).
+No AX02 standalone work pass or final certification claimed by source preparation.
