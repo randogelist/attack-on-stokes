@@ -72,7 +72,7 @@ theorem FOUR_SECTOR_GP_OF_THREE_SECTOR_GP
       U AX P STRIPPING h.2.1,
     h.2.2⟩
 
-/-- Exact four-/three-coordinate normal form under the stripping provider. -/
+/-- Exact four-to-three-coordinate normal form under the stripping provider. -/
 theorem FOUR_SECTOR_GP_IFF_THREE_SECTOR_GP_OF_STRIPPING
     (U : UniversalCompletedLFamily)
     (AX : MinimalAXInputs)
