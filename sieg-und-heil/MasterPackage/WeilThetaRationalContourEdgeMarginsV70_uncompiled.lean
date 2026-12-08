@@ -86,20 +86,22 @@ structure AutoGaussianEdgeSampleMargins
   margin_pos : 0<margin
   lowerSquared : ∀ j, j≤J → ℚ
   lowerSquared_nonneg : ∀ j hj, 0≤lowerSquared j hj
-  squared_modulus : ∀ j, j≤J,
-    (lowerSquared j ‹j≤J›) ≤
+  squared_modulus : ∀ j, ∀ hj : j≤J,
+    lowerSquared j hj ≤
       ((generatedEdgePolynomialCoordinates R A B T N J p Nlog
-        hT hJ hTR j ‹j≤J›).realPart)^2+
+        hT hJ hTR j hj).realPart)^2+
       ((generatedEdgePolynomialCoordinates R A B T N J p Nlog
-        hT hJ hTR j ‹j≤J›).imagPart)^2
-  margin_squared : ∀ j, ∀ hj : j≤J,
-    margin^2≤lowerSquared j hj
+        hT hJ hTR j hj).imagPart)^2
+  lowerBound : ∀ j, j≤J → ℚ
+  lowerBound_pos : ∀ j hj, 0<lowerBound j hj
+  lowerBound_squared : ∀ j, ∀ hj : j≤J,
+    (lowerBound j hj)^2≤lowerSquared j hj
   budget : ∀ j, ∀ hj : j≤J,
     (margin:ℝ)+xiApproxRadius R.B R.R R.T R.K
       ((autoGaussianThetaMomentTableOnRegion R T N R.K J p Nlog
         hT hJ hTR).error)+
       (‖b-a‖*((1/2+R.R^2*thetaMassConstant R.B)/R.diskRadius))/(J:ℝ)
-        ≤ (margin:ℚ)
+        ≤ (lowerBound j hj:ℝ)
 
 namespace AutoGaussianEdgeSampleMargins
 
@@ -125,9 +127,9 @@ def sampleCertificate (j : ℕ) (hj : j≤J) :
     hT hJ hTR j hj).realPart_exact
   imagPart_exact := (generatedEdgePolynomialCoordinates R A B T N J p Nlog
     hT hJ hTR j hj).imagPart_exact
-  lowerBound := P.margin
-  lowerBound_pos := P.margin_pos
-  lowerBound_sq_le := (P.margin_squared j hj).trans (P.squared_modulus j hj)
+  lowerBound := P.lowerBound j hj
+  lowerBound_pos := P.lowerBound_pos j hj
+  lowerBound_sq_le := (P.lowerBound_squared j hj).trans (P.squared_modulus j hj)
 
 /-- The complete V67 finite rational sample table. -/
 def toRationalPolynomialSampleTable :
@@ -153,7 +155,7 @@ theorem sample_budget :
   intro j hj
   have hnode := (P.toRationalPolynomialSampleTable.sample j hj).lowerBound_le_norm
   have hbudget := P.budget j hj
-  simpa [thetaMomentPacketForEdge] using hbudget.trans hnode
+  exact hbudget.trans (by simpa using hnode)
 
 /-- V66's exact polynomial node packet now needs no arbitrary complex
     norm bounds: it is generated from the rational lower-squared table. -/
@@ -178,9 +180,11 @@ theorem node_errors_zero :
     P.toExactPolynomialNodePacket.η0=0 ∧
       P.toExactPolynomialNodePacket.η1=0 ∧
       P.toExactPolynomialNodePacket.ηRound=0 := by
-  exact P.toRationalPolynomialSampleTable.toExactPolynomialNodePacket
-    hJ P.margin (by exact_mod_cast P.margin_pos) P.sample_budget
-    |> fun _ => by simp [toExactPolynomialNodePacket]
+  exact EXACT_POLYNOMIAL_NODES_HAVE_ZERO_EVALUATION_RADIUS R
+    (thetaMomentPacketForEdge R
+      (autoGaussianThetaMomentTableOnRegion R T N R.K J p Nlog
+        hT hJ hTR) R.hT)
+    J hJ (P.margin:ℝ) (by exact_mod_cast P.margin_pos) P.sample_budget
 
 end AutoGaussianEdgeSampleMargins
 
