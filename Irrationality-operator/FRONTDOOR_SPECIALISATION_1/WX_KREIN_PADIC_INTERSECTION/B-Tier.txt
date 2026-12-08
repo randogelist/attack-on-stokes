@@ -1,0 +1,298 @@
+WX02 | B-TIER NATIVE PACKAGE INDEX
+===================================
+Project: randogelist/attack-on-stokes
+Branch: main
+Scope: Irrationality-operator/FRONTDOOR_SPECIALISATION_1/WX_KREIN_PADIC_INTERSECTION
+Parent target: FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE
+Source inspection: 545e8e06a44d3fe132795134e0cc4bb1e5ae1ee0
+Foundation: Lean 4.33.0 / vendored NativeMathlib433
+Provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78 (unchanged)
+Classification: B-Tier indexed mathematical derivation; uncompiled.
+
+1. FIXED ENDPOINT CONTRACT
+--------------------------
+Let K = 7h, Coeff(h) = Q^(7h+1), and p >= 11 be an admissible prime.
+Write S_h for the rational constraint space represented by PositiveKreinRow.
+(The predicate name does not assert positivity.)
+
+S_h = { P = x^(2h)(1-x)^h Q : deg Q < 4h,
+        L_(m,k)(P) = 0 for 0 <= m < h and 0 <= k < 3 }.
+
+For P(x) = sum_r v_r x^r, the literal rational constraint is
+
+L_(m,k)(P) =
+  sum_(r=0)^K v_r [
+    k!/(r+m+1)^(k+1) - (5-k)!/(r+m+1)^(6-k)
+  ].
+
+Let R_(p,K) be the actual rational residue matrix from WX01.
+Define C_(p,K) = ker R_(p,K) and W_(p,K) = S_h intersect C_(p,K).
+
+WX02 must expose a basis of this exact intersection, its actual finrank,
+an eventual positive linear dimension lower bound, coefficient heights,
+and a strictly positive Beukers quadratic form. The downstream matrices
+must be formed from this same basis and this same pencil:
+
+    X = rational basis rows cast to R
+    M = X X^T
+    G = X B_h(zeta(7)) X^T.
+
+No free dimension, unrelated positive measure, or substitute Gram matrix
+may be used in place of these objects.
+
+2. NATIVE PROJECT PACKAGE INDEX
+-------------------------------
+N00  Irrationality-operator/Frontdoor/ProjectAssembly.lean
+     NumberTheory.Frontdoor.frontdoor_native
+     Parent geometric context only; historical parent evidence is not
+     evidence of WX02.
+
+N01  FRONTDOOR_SPECIALISATION_1/Core_uncompiled.lean
+     Coeff, harmonic, beukersEntry, beukersMatrix, zetaSeven,
+     PositiveKreinRow.
+     Exact carrier and pencil. Direct dependency.
+
+N02  WX_PADIC_RESIDUE_MAP/{Residue,Kernel,CoordinateKernel,Assembly}_uncompiled.lean
+     WX01.constructed, WX01.constructed_rowCount,
+     WX01.constructed_rank_le_prime,
+     WX01.intersection_dim_of_positive_dimension,
+     WX01_EXACT_KERNEL, WX01_EXACT_RANK, WX01_INTERSECTION_EXACT_LOWER.
+     Exact selected-residue construction, prepared/uncompiled.
+     Direct dependency; broader source identification remains separate.
+
+N03  NativeMathlib433 (LeanCutout/NativeMathlib/MMSMFoundation/Mathlib)
+     LinearAlgebra.Matrix.ToLin
+     LinearAlgebra.Matrix.Rank
+     LinearAlgebra.Dimension.RankNullity
+     LinearAlgebra.Dimension.Finrank
+     LinearAlgebra.FiniteDimensional.Lemmas
+     Direct finite-dimensional route. Existing source includes
+     LinearMap.finrank_range_of_inj, LinearMap.finrank_range_add_finrank_ker,
+     Submodule.finrank_map_subtype_eq, Submodule.finrank_sup_add_finrank_inf_eq.
+     Additional polynomial, basis and real matrix positivity APIs to be
+     selected from this same pinned foundation; no unverified import claim.
+
+N04  attack-on-zeta/OddZetaConditional/Zeta7PositiveEuler.lean
+     harmonic_nonneg, positiveEulerPartial_nonneg,
+     zeta7_positiveEuler_bounds.
+     Auxiliary rational positivity pattern; not Beukers positivity.
+
+N05  attack-on-zeta/OddZetaConditional/Zeta7EulerMomentConstruction.lean
+     eulerError_moment_readout, gramEnergy_integral_readout,
+     polynomialValue_nonzero_positive, gramEnergy_pos.
+     Prepared strict-positive integral proof pattern. A different measure:
+     cannot supply the actual WX02 positivity premise by identification
+     without a separate proof.
+
+N06  attack-on-zeta/OddZetaConditional/Zeta7EulerVariationalConstruction.lean
+     errorGram_posDef, pencilDet_cast_formula, pencilSlope_pos,
+     rootError_le_gramEnergy, rootError_attained.
+     Prepared matrix-level pattern after positivity has been supplied.
+
+N07  attack-on-zeta/OddZetaConditional/Zeta7EulerHankel*.lean
+     Conditional determinant/variational receiver architecture.
+     Historical native work pass is scoped to its exact conditional target.
+     Does not supply a WX02 provider or unconditional zeta(7) irrationality.
+
+N08  native-kernel/Zeta7Native/PoleMomentPencil_uncompiled.lean
+     syntheticSplit_eval, quotientByRoots_length, momentDeterminantCore_eval.
+     Auxiliary rational pole/pencil arithmetic, not a Krein positivity proof.
+
+N09  selfcontained zeta 7/Zeta7Spine/PolynomialLattice.lean
+     scaled_eval_is_integer, rational_polynomial_floor.
+     Denominator-clearing pattern, not a uniform integer-basis height bound.
+
+N10  selfcontained zeta 7/Zeta7Spine/QuadraticDecay.lean
+     quadratic_decay_threshold.
+     Auxiliary growth comparison; does not establish a height bound.
+
+N11  langlands-assembly / SoftATierExactPLSISatakeGramEnergy,
+     SoftATierExactPLSIPositiveSatakeGramReduction.
+     Auxiliary Gram identities; no automatic transport to Beukers.
+     The existing native-package index explicitly distinguishes these
+     conditional/uncompiled sources from actual native-work evidence.
+
+N12  WX_KREIN_PADIC_INTERSECTION/{Input,Derived}_uncompiled.lean
+     Literal constraint submodule, residue linear map and intersection;
+     derived rank-nullity, constructed row-density and dimension bounds.
+     Prepared direct implementation.
+
+Only N01, N02, N03, N12 are required for the elementary finite-dimensional
+subspine. N04-N11 are an indexed auxiliary inventory, not mandatory imports.
+No cross-package API is asserted compatible without a typed bridge.
+
+3. NUMBERED SUPPLICATIONS
+-------------------------
+WX02.01  supplication_01 / PolynomialShape_uncompiled.lean
+  Construct the Q-linear coefficient map T_h from Q^(4h) into Coeff(h):
+      T_h(Q) = x^(2h)(1-x)^h Q.
+  Prove injectivity by polynomial multiplication in an integral domain
+  and exact coefficient readout. Handle h=0 (zero-dimensional domain).
+  Output: finrank(range T_h) = 4h.
+  Sources: N01,N03. Status: elementary proof route, not yet implemented.
+
+WX02.02  supplication_02 / NegativeMomentKernel_uncompiled.lean
+  Construct the literal rational moment map L_h into Q^(3h) indexed by
+  Fin h x Fin 3. Prove that S_h = range(T_h) intersect ker(L_h).
+  No positivity claim is made by this equality.
+  Sources: N01,N03,N12. Status: constraint subspace already defined;
+  explicit map identification remains to be prepared.
+
+WX02.03  supplication_03 / KreinDimension_uncompiled.lean
+  Restrict L_h to range(T_h), or use L_h composed with T_h.
+  Rank-nullity:
+      dim S_h >= 4h - 3h = h.
+  Output: the exact positive_dimension field (dimension only).
+  Sources: WX02.01-02, N03. Status: direct B-Tier derivation.
+
+WX02.04  supplication_04 / ResidueIntersection_uncompiled.lean
+  W_(p,K) is the literal S_h intersect ker(R_(p,K)).
+  Generic result: dim W >= h - rowCount.
+  Constructed WX01: rank R <= p, hence dim W >= h - p.
+  For K>=p and q=p^floor(log_p K), sharpen using WX01_EXACT_RANK:
+      dim W >= max(0, h - 1 - floor(K/q)).
+  The latter exact-rank bridge is indexed for implementation, not
+  asserted as an existing WX02 Lean declaration.
+  The padded row count is 2p^2; choose delta_p = 1/2 and h0=4p^2
+  for the generic row-count field.
+  The stronger rank route gives h >= 2p => dim W >= h/2 = K/14.
+  Sources: N02,N03,N12, WX02.03.
+  Status: generic and rank<=p proof bodies present in Derived_uncompiled;
+  they remain conditional on the source dimension.
+
+WX02.05  supplication_05 / RationalBasis_uncompiled.lean
+  Choose a finite Q-basis of the exact intersection indexed by its
+  actual finrank. Cast the rows into Coeff(h) with membership, linear
+  independence, and the coordinate spanning identity.
+  Sources: N03,N12, WX02.02-04.
+  Status: native finite-basis route; endpoint constructor not written.
+
+WX02.06  supplication_06 / CoefficientHeight_uncompiled.lean
+  Define heightBudget(p,h) as a finite maximum of 1 and every numerator
+  absolute value and denominator of the chosen rational basis entries.
+  Prove the existing height_bound field. The empty basis is allowed.
+  Sources: N03,N09, WX02.05.
+  Status: elementary finite maximum route.
+  IMPORTANT: an arbitrary finite budget proves only the current field.
+  A polynomial-growth integer height after denominator clearing is a
+  separate stronger, unproved condition. Do not claim Theorem 6.10(2)
+  applies solely because this heightBudget exists.
+
+WX02.07  supplication_07 / StrictKreinPositivity_uncompiled.lean
+  Construct strict positivity of the actual Beukers form on the real
+  span of S_h (or prove the precise required real positivity on W).
+  The current record asks for positivity on rational nonzero vectors
+  in S_h; supply that field as a consequence of the stronger real result.
+  The negative moment annihilation and dimension count are insufficient.
+  The source uses a difference of positive and negative squares, and
+  the first 3h negative moments vanish; the remaining tail must be
+  controlled uniformly for arbitrary sign-changing Q.
+  Strict positivity on rational vectors alone does not ensure strict
+  positivity on their real span. A real null vector may be irrational.
+  Either prove a coercive bound at fixed h or rule out real null vectors
+  directly. The alternative positive-space construction in source
+  Theorem 5.2(3) does not by itself respect the locked K=7h carrier.
+  Sources: N01,N05,N06, source Theorems 5.2 and 6.3(2).
+  Status: PRINCIPAL OPEN MATHEMATICAL OBLIGATION.
+  Keep any missing analytic provider explicit; no conjectural axiom
+  may be presented as a theorem.
+
+WX02.08  supplication_08 / GramReadout_uncompiled.lean
+  For the exact basis X, prove real row independence via scalar extension.
+  Then M=X X^T is positive definite, and G=X B_h(zeta(7)) X^T is
+  positive definite given WX02.07. Supply exact matrix identities and
+  positive-definite interfaces required by WX04.
+  Sources: N01,N03,N06, WX02.05, WX02.07.
+  Status: conditional finite-dimensional derivation.
+  No effective-rank or prime-separation conclusion follows.
+
+4. PUBLIC SUBPACKAGE STRUCTURE (PROPOSED)
+----------------------------------------
+WX_KREIN_PADIC_INTERSECTION/
+  SUB_PACKAGE_MAIN.lean
+  Input_uncompiled.lean
+  B-Tier.txt
+  main-endpoints/
+    Dimension_uncompiled.lean
+    Basis_uncompiled.lean
+    Positivity_uncompiled.lean
+    Assembly_uncompiled.lean
+  supplication_01/PolynomialShape_uncompiled.lean
+  supplication_02/NegativeMomentKernel_uncompiled.lean
+  supplication_03/KreinDimension_uncompiled.lean
+  supplication_04/ResidueIntersection_uncompiled.lean
+  supplication_05/RationalBasis_uncompiled.lean
+  supplication_06/CoefficientHeight_uncompiled.lean
+  supplication_07/StrictKreinPositivity_uncompiled.lean
+  supplication_08/GramReadout_uncompiled.lean
+
+Import direction:
+  supplications -> local main-endpoints -> SUB_PACKAGE_MAIN
+  -> WX03 / WX04 / FDSP1 main.
+
+SUB_PACKAGE_MAIN is the stable public import surface, not a compiled
+status assertion. Preserve the existing Input contract and exact
+declaration names while organizing the proof modules. Do not introduce
+duplicate declarations or import cycles. Existing Input/Derived paths
+may remain compatibility shims during a separately authorized migration.
+
+5. PUBLIC ENDPOINT REGISTER
+---------------------------
+EXISTING prepared declarations in NumberTheory.FrontdoorSpecialisation1:
+  kreinConstraintSubspace
+  mem_kreinConstraintSubspace_iff
+  residueLinearMap
+  residueKernelSubspace
+  kreinResidueIntersection
+  kreinResidueDimension
+  residueKernel_iff_subspace
+  beukersQuadraticEnergy
+  coefficientMatrix
+  finrank_intersection_ker_lower_bound
+  kreinResidueDimension_lower_bound
+  WX_KREIN_PADIC_INTERSECTION.kappa
+  WX_KREIN_PADIC_INTERSECTION.rank_lower
+  WX_KREIN_PADIC_INTERSECTION.constructed_rowCount_bound
+  WX_KREIN_PADIC_INTERSECTION.constructed_intersection_lower_bound
+  WX_KREIN_PADIC_INTERSECTION.rank_lower_of_constructed
+  WX_KREIN_PADIC_INTERSECTION.basisRow_positive
+
+PROPOSED public constructors/readouts (names not yet implemented):
+  WX02_KREIN_DIMENSION
+  WX02_CONSTRUCTED_EXACT_RANK_INTERSECTION
+  WX02_RATIONAL_BASIS
+  WX02_FINITE_HEIGHT
+  WX02_REAL_STRICT_KREIN_POSITIVITY
+  WX02_GRAM_READOUT
+  WX02_CONSTRUCTED_OF_POSITIVITY
+
+The final proposed constructor should consume only the still-open exact
+positivity provider (and any genuinely required upstream WX01 provider).
+Once the elementary supplications are proved, it should construct the
+unchanged WX_KREIN_PADIC_INTERSECTION record, not take it as a premise.
+For WX04 the stronger real positivity readout must remain available.
+The stronger integer-height asymptotic is not part of this finite-height
+constructor; index it separately if a downstream proof requires it.
+
+6. SOURCE AND EVIDENCE BOUNDARY
+-------------------------------
+Source alignment references: existing NATIVE_PACKAGE_INDEX.md records
+Zetahyperbolic Theorems 5.1, 5.2, 6.3(2), 6.10(2) and the separate
+Section 7 research proposal. This index uses that recorded source map;
+it does not assert a fresh independent verification of the paper.
+
+WX01's selected residue rank bounds are prepared source, not a matching
+native work pass. The positive-dimension theorem is mathematically
+elementary but not yet formally supplied. The strict real Krein-positivity
+gate remains open. A weaker finite rational height budget is accessible
+by finite maximum; stronger asymptotic integer height is not established.
+
+B-Tier work order: WX02.01 -> .02 -> .03 -> .04 -> .05 -> .06;
+in parallel pursue .07; assemble .08 only with the actual positivity
+provider. The primary mathematical research bottleneck is .07.
+
+No Lean, Lake, kernel audit, explicit hashing, CI scheduling or worker
+state polling was performed. No worker was assigned for this task.
+No proof, native work pass, final certification, database admission,
+publication of binaries, provider-pin adoption, or project-goal change
+is claimed. This commit adds the TXT index only.
