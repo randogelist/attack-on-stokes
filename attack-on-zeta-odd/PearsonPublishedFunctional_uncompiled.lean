@@ -26,7 +26,7 @@ open ZetaOdd.SOLOBOLO
 
 /-- Rising factorial (x)_m. -/
 def rising (x : ℝ) (m : ℕ) : ℝ :=
-  ∏ j in Finset.range m, (x + (j : ℝ))
+  ∏ j ∈ Finset.range m, (x + (j : ℝ))
 
 /-- Indices k for odd zeta values ζ(3), ζ(5), ... not exceeding s. -/
 def oddIndicesThrough (s : ℕ) : Finset ℕ :=
@@ -76,7 +76,7 @@ def Rn (D : PublishedPearsonParameters) (t : ℝ) : ℝ :=
   D.A1 ^ D.n *
     D.A2 ^ D.n *
     (Nat.factorial D.n : ℝ) ^ (D.s - D.ZB.card) *
-    (∏ θ in D.ZB, rising (t + (θ : ℝ)) D.n) /
+    (∏ θ ∈ D.ZB, rising (t + (θ : ℝ)) D.n) /
     (rising t (D.n + 1)) ^ D.s
 
 /-- Symmetrized polynomial factor P(t+n/2)+P(-t-n/2). -/
@@ -98,11 +98,11 @@ the symmetrized rational summand is O(t^(-2)).
 structure PearsonSeriesConvergence
     (D : PublishedPearsonParameters) (w : D.PsiB → ℤ) where
   summable :
-    ∀ P : Polynomial ℝ, D.NAdmissible P →
+    ∀ P : Polynomial ℝ, NAdmissible D P →
       ∀ b ∈ D.PsiB, ∀ j ∈ Finset.Icc 1 b,
         Summable (fun ν : ℕ =>
-          |D.Rn ((ν : ℝ) + (j : ℝ) / (b : ℝ)) *
-            D.symmetrizedPolynomialValue P
+          |Rn D ((ν : ℝ) + (j : ℝ) / (b : ℝ)) *
+            symmetrizedPolynomialValue D P
               ((ν : ℝ) + (j : ℝ) / (b : ℝ))|)
 
 /-- The weighted arithmetic-progression Pearson functional L_n(P). -/
@@ -112,10 +112,10 @@ noncomputable def pearsonFunctional
   (D.A0 : ℝ) *
     ∑ b : D.PsiB,
       (w b : ℝ) *
-        ∑ j in Finset.Icc 1 b.1,
+        ∑ j ∈ Finset.Icc 1 b.1,
           ∑' ν : ℕ,
-            D.Rn ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ)) *
-              D.symmetrizedPolynomialValue P
+            Rn D ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ)) *
+              symmetrizedPolynomialValue D P
                 ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ))
 
 /-- The Hankel matrix associated with the actual Pearson functional. -/
@@ -123,12 +123,12 @@ noncomputable def pearsonHankel
     (D : PublishedPearsonParameters) (w : D.PsiB → ℤ) (m : ℕ) :
     Matrix (Fin m) (Fin m) ℝ :=
   fun i j =>
-    D.pearsonFunctional w (Polynomial.X ^ (i.val + j.val))
+    pearsonFunctional D w (Polynomial.X ^ (i.val + j.val))
 
 /-- The actual determinant Delta_{n,m}=det(L_n(t^(i+j))). -/
 noncomputable def pearsonDeterminant
     (D : PublishedPearsonParameters) (w : D.PsiB → ℤ) (m : ℕ) : ℝ :=
-  (D.pearsonHankel w m).det
+  (pearsonHankel D w m).det
 
 /-- Admissible Hankel sizes from 2m <= (n+1)s - n|Z_B|. -/
 def AdmissibleHankelSize
@@ -212,11 +212,26 @@ theorem integerizedKernelWeight_cast
       (v b).den * ((kernelWeightDenominator v / (v b).den : ℕ) : ℚ) =
         (kernelWeightDenominator v : ℚ) := by
     exact_mod_cast hmulNat
-  dsimp [integerizedKernelWeight]
-  push_cast
-  rw [← Rat.num_div_den (v b), ← hmulRat]
-  field_simp [Rat.den_nz]
-  ring
+  have hden : ((v b).den : ℚ) ≠ 0 := by
+    exact_mod_cast (Rat.den_nz (v b))
+  have hquot :
+      ((kernelWeightDenominator v / (v b).den : ℕ) : ℚ) =
+        (kernelWeightDenominator v : ℚ) / ((v b).den : ℚ) := by
+    apply (eq_div_iff hden).2
+    simpa [mul_comm] using hmulRat
+  calc
+    (integerizedKernelWeight v b : ℚ) =
+        ((v b).num : ℚ) *
+          ((kernelWeightDenominator v / (v b).den : ℕ) : ℚ) := by
+      simp [integerizedKernelWeight]
+    _ = ((v b).num : ℚ) *
+          ((kernelWeightDenominator v : ℚ) / ((v b).den : ℚ)) := by
+      rw [hquot]
+    _ = (kernelWeightDenominator v : ℚ) *
+          (((v b).num : ℚ) / ((v b).den : ℚ)) := by
+      ring
+    _ = (kernelWeightDenominator v : ℚ) * v b := by
+      rw [Rat.num_div_den]
 
 /-- A nonzero rational kernel vector integerizes to a nonzero integer vector. -/
 theorem exists_nonzero_integerized_kernel_coordinate
@@ -248,7 +263,7 @@ theorem integerizedKernelWeight_annihilates_rat
               apply Finset.sum_congr rfl
               intro b hb
               rw [integerizedKernelWeight_cast]
-              ring
+              exact mul_assoc _ _ _
     _ = (kernelWeightDenominator W.weight : ℚ) *
           ∑ b : D.PsiB, W.weight b * (b.1 : ℚ) ^ (2 * k.1 + 3) := by
             rw [Finset.mul_sum]
@@ -293,7 +308,7 @@ structure PearsonDeterminantGates
     (D : PublishedPearsonParameters) (W : EliminatingWeights D) where
   admissible : ℕ → Prop
   admissible_subset :
-    ∀ m, admissible m → D.AdmissibleHankelSize m
+    ∀ m, admissible m → AdmissibleHankelSize D m
   analytic_range :
     ∀ m, admissible m →
       2 * (m : ℝ) ≤
@@ -301,14 +316,20 @@ structure PearsonDeterminantGates
   normalization : ℕ → ℚ
   normalization_pos : ∀ m, 0 < normalization m
   nonvanishing_exists :
-    ∃ m, admissible m ∧ D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m ≠ 0
+    ∃ m, admissible m ∧
+      pearsonDeterminant D
+        (fun b => integerizedKernelWeight W.weight b) m ≠ 0
   integer_normalization :
     ∀ m, admissible m →
       ∃ z : ℤ,
-        (normalization m : ℝ) * D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m = (z : ℝ)
+        (normalization m : ℝ) *
+          pearsonDeterminant D
+            (fun b => integerizedKernelWeight W.weight b) m = (z : ℝ)
   analytic_small :
     ∀ m, admissible m →
-      |(normalization m : ℝ) * D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m| < 1
+      |(normalization m : ℝ) *
+        pearsonDeterminant D
+          (fun b => integerizedKernelWeight W.weight b) m| < 1
 
 /-- A nonzero integer has real absolute value at least one. -/
 theorem int_abs_ge_one {z : ℤ} (hz : z ≠ 0) :
@@ -327,13 +348,17 @@ theorem selected_determinant_lower_bound
     (D : PublishedPearsonParameters) (W : EliminatingWeights D)
     (G : PearsonDeterminantGates D W) :
     ∃ m, G.admissible m ∧
-      1 ≤ |(G.normalization m : ℝ) * D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m| := by
+      1 ≤ |(G.normalization m : ℝ) *
+        pearsonDeterminant D
+          (fun b => integerizedKernelWeight W.weight b) m| := by
   obtain ⟨m, hm, hdet⟩ := G.nonvanishing_exists
   obtain ⟨z, hz⟩ := G.integer_normalization m hm
   have hnorm : (G.normalization m : ℝ) ≠ 0 := by
     exact_mod_cast (ne_of_gt (G.normalization_pos m))
   have hval :
-      (G.normalization m : ℝ) * D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m ≠ 0 :=
+      (G.normalization m : ℝ) *
+        pearsonDeterminant D
+          (fun b => integerizedKernelWeight W.weight b) m ≠ 0 :=
     mul_ne_zero hnorm hdet
   have hz0 : z ≠ 0 := by
     intro hz0
@@ -344,7 +369,9 @@ theorem selected_determinant_lower_bound
   calc
     1 ≤ |(z : ℝ)| := int_abs_ge_one hz0
     _ = |(G.normalization m : ℝ) *
-          D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m| := by rw [← hz]
+          pearsonDeterminant D
+            (fun b => integerizedKernelWeight W.weight b) m| := by
+      rw [← hz]
 
 /-- Joint gate contradiction for a fixed elimination-weight vector. -/
 theorem no_simultaneous_gate_closure
