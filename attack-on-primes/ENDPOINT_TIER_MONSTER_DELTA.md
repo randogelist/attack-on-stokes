@@ -13,8 +13,7 @@ whole.
   Classification: A-TIER - NOT SURE IF.
 ```
 
-The public theorem is no longer the five-instance receiver. It is the direct,
-receiver-free source theorem
+The public theorem is the direct, receiver-free source theorem
 
 ```lean
 FactorExtrema.Monster.MONSTER_THEOREM
@@ -136,13 +135,6 @@ FactorExtrema.Monster.MONSTER_THEOREM_CANONICAL_UNIVERSAL_ROOT :
   UniversalCanonicalMonsterTheory
 ```
 
-with:
-
-```lean
-UniversalCanonicalMonsterTheory :=
-  ∀ n : ℕ, 1 < n → CanonicalMonsterNormalForm n
-```
-
 Canonicality adds no new mathematical premise, as recorded by:
 
 ```lean
@@ -160,6 +152,52 @@ with target:
 
 ```text
 +FactorExtremaMonsterCanonicalWorkCheck:leanArts
+```
+
+## Exact canonical path-object root
+
+```text
+[AN-MONSTER-004]
+FactorExtrema.Monster.MONSTER_THEOREM_EXACT_CANONICAL_UNIVERSAL_ROOT
+  Evidence: PREPARED_UNVERIFIED at
+  80f29c51475696e00db7c51cbe6868639db76d0b.
+  Classification: A-TIER - NOT SURE IF.
+```
+
+Proof irrelevance upgrades factor/residual data uniqueness to equality of the
+complete path objects:
+
+```lean
+sortedLE_peelPath_unique
+sortedGE_peelPath_unique
+sortedLE_wellFoundedPeelPath_unique
+sortedGE_wellFoundedPeelPath_unique
+```
+
+The exact zero-input root is:
+
+```lean
+FactorExtrema.Monster.MONSTER_THEOREM_EXACT_CANONICAL_UNIVERSAL_ROOT :
+  UniversalExactCanonicalMonsterTheory
+```
+
+Exact object uniqueness adds no assumption beyond canonical data uniqueness:
+
+```lean
+EXACT_CANONICAL_MONSTER_NORMAL_FORM_IFF_CANONICAL
+UNIVERSAL_EXACT_CANONICAL_MONSTER_IFF_CANONICAL
+```
+
+The exact Worker-1 request is:
+
+```text
+monster-exact-canonical-80f29c51-e01-r1
+```
+
+with target:
+
+```text
++FactorExtremaMonsterCanonicalExactWorkCheck:leanArts
 ```
 
 ## Source closure of BA-038 through BA-042
@@ -192,9 +230,10 @@ MONSTER_THEOREM without inhabitants of all five gate classes
 is replaced by:
 
 ```text
-The pointwise, universal, and canonical-universal Monster roots without
-matching request-bound native FINISHED exit-0 receipts, complete accepted axiom
-readouts, exact passing-revision freezes, and separate final certification.
+The pointwise, universal, canonical-universal, and exact-canonical Monster roots
+without matching request-bound native FINISHED exit-0 receipts, complete
+accepted axiom readouts, exact passing-revision freezes, and separate final
+certification.
 ```
 
 ## Evidence boundary
