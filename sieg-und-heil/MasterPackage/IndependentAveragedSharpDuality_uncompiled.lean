@@ -158,7 +158,7 @@ theorem AVERAGED_RESPONSE_TEST_IDENTITY {q : ℕ}
       (fun t => ((X : ℝ)+1)⁻¹ *
         ∑ r ∈ Finset.range (X+1), f t*approxResponse χ r t) := by
     funext t
-    rw [Finset.mul_sum]
+    rw [← Finset.mul_sum]
     ring
   rw [hfun,integral_const_mul,integral_finset_sum _ (fun r _ => hi r)]
   rw [← Finset.mul_sum]
