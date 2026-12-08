@@ -1,0 +1,135 @@
+{
+  "schema": "sieg-uncompiled-worker-01-02-historical-audit-v1",
+  "branch": "main",
+  "historical_source_commit": "69449e71b7a6e4444f62f7a13211cff35259c539",
+  "historical_scheduler_commit": "e89a8a9531035eb225075ad6efef07272781c6ae",
+  "historical_run": 47972006925,
+  "scope": {
+    "workers": [
+      "leaner-e-01",
+      "leaner-e-02"
+    ],
+    "assigned_targets": 8,
+    "classification_complete": true
+  },
+  "worker_01": [
+    {
+      "file": "MasterPackage/AHVRTwoPointPairBridgeV35_uncompiled.lean",
+      "job": 147160215679,
+      "classification": "DEPENDENCY_BLOCKED_TARGET_NOT_REACHED",
+      "blocking_dependencies": [
+        "AttackOnHardyLittlewood.ChebyshevShell",
+        "MasterPackage.AffinePrimePowerNativeBoundV32"
+      ],
+      "repair_state": {
+        "chebyshev_shell_repair_commit": "c965310914d8203b6770dbe5051524868714159e",
+        "chebyshev_shell_evidence": "PREPARED_CODE_NOT_VERIFIED",
+        "affine_dependency_repair_commit": "1f2a857b2f22eb69c66d50575f1ce954d965090b",
+        "affine_downstream_evidence": "NATIVE_WORK_PASS",
+        "target_evidence": "UNKNOWN"
+      }
+    },
+    {
+      "file": "MasterPackage/FiniteLocalObstruction_uncompiled.lean",
+      "job": 147160215781,
+      "classification": "NATIVE_WORK_PASS",
+      "exit_code": 0,
+      "evidence_scope": "exact historical request binding only"
+    },
+    {
+      "file": "MasterPackage/LiteralChallengerEdges_uncompiled.lean",
+      "job": 147160215849,
+      "classification": "DEPENDENCY_BLOCKED_TARGET_NOT_REACHED",
+      "blocking_dependency": "MasterPackage.AffinePrimePowerNativeBoundV32",
+      "successful_dependency_modules_in_same_build": [
+        "MasterPackage.UniformApproximationEdges_uncompiled",
+        "LanglandsAssembly.AHVRPNTSharpCutoffMaster"
+      ],
+      "repair_state": {
+        "affine_dependency_repair_commit": "1f2a857b2f22eb69c66d50575f1ce954d965090b",
+        "affine_downstream_evidence": "NATIVE_WORK_PASS",
+        "target_evidence": "UNKNOWN"
+      }
+    },
+    {
+      "file": "MasterPackage/SingularSeriesEdges_uncompiled.lean",
+      "job": 147160215946,
+      "classification": "TARGET_LOCAL_LEAN_FAILURE_REPAIRED_AND_RESUBMITTED",
+      "exit_code": 1,
+      "repair_commit": "ea74f8470b7d3f6ad398414a9162f6a6360ad2cd",
+      "active_request": "uncompiled-singular-series-c629e081-e01-r2-20261208",
+      "active_scheduler_commit": "5a0f7638f4b0d981f09bc22243437620b8dbadd7",
+      "active_state": "SUBMITTED"
+    }
+  ],
+  "worker_02": [
+    {
+      "file": "MasterPackage/AffineNativeProviderV34_uncompiled.lean",
+      "job": 147160215711,
+      "classification": "DEPENDENCY_BLOCKED_TARGET_NOT_REACHED",
+      "blocking_dependency": "MasterPackage.AffinePrimePowerNativeBoundV32",
+      "repair_state": {
+        "dependency_repair_commit": "1f2a857b2f22eb69c66d50575f1ce954d965090b",
+        "downstream_target": "MasterPackage.AffineSingularSeriesConvergenceV34_uncompiled",
+        "downstream_run": 47974479307,
+        "downstream_job": 147168507590,
+        "downstream_evidence": "NATIVE_WORK_PASS",
+        "target_evidence": "UNKNOWN"
+      }
+    },
+    {
+      "file": "MasterPackage/HerglotzBoundaryEdges_uncompiled.lean",
+      "job": 147160215813,
+      "classification": "TARGET_LOCAL_LEAN_FAILURE_REPAIRED_AND_RESUBMITTED",
+      "exit_code": 1,
+      "repair_commit": "99f23c648ee9f401b06db7a6f50314a95998b726",
+      "active_request": "uncompiled-herglotz-boundary-99f23c64-e02-r3-20261208",
+      "active_scheduler_commit": "66a97ba7d6155057c8ef1a9ce33c114515c52a9f",
+      "active_run": 47978060592,
+      "active_job": 147180396932,
+      "active_state": "RUNNING_OBSERVED_ONCE"
+    },
+    {
+      "file": "MasterPackage/LiteralPairGramV35_uncompiled.lean",
+      "job": 147160215805,
+      "classification": "DEPENDENCY_BLOCKED_TARGET_NOT_REACHED",
+      "blocking_dependency": "MasterPackage.AffinePrimePowerNativeBoundV32",
+      "repair_state": {
+        "dependency_repair_commit": "1f2a857b2f22eb69c66d50575f1ce954d965090b",
+        "downstream_evidence": "NATIVE_WORK_PASS",
+        "target_evidence": "UNKNOWN"
+      }
+    },
+    {
+      "file": "MasterPackage/SpectralTransportEdges_uncompiled.lean",
+      "job": 147160215901,
+      "classification": "NATIVE_WORK_PASS",
+      "exit_code": 0,
+      "evidence_scope": "exact historical request binding only"
+    }
+  ],
+  "dependency_module_observation": {
+    "file": "MasterPackage/UniformApproximationEdges_uncompiled.lean",
+    "parent_job": 147160215849,
+    "observation": "MODULE_BUILT_INSIDE_FAILED_REQUEST_TREE",
+    "request_level_native_work_pass": false,
+    "axiom_output_observed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "prepared_retry_order_after_active_cycle_release": [
+    "MasterPackage/AHVRTwoPointPairBridgeV35_uncompiled.lean",
+    "MasterPackage/LiteralChallengerEdges_uncompiled.lean",
+    "MasterPackage/LiteralPairGramV35_uncompiled.lean",
+    "MasterPackage/AffineNativeProviderV34_uncompiled.lean"
+  ],
+  "evidence_boundary": {
+    "native_work_pass_is_final_certification": false,
+    "dependency_module_build_is_request_pass": false,
+    "dependency_failure_is_target_failure": false,
+    "target_not_reached": "UNKNOWN",
+    "prepared_code_is_verified": false
+  }
+}
