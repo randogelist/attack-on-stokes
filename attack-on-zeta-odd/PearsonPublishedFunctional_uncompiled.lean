@@ -64,8 +64,9 @@ structure PublishedPearsonParameters where
   A0_pos : 0 < A0
   irrationalIndices : Finset ℕ
   irrationalIndices_spec :
-    ∀ k ∈ oddIndicesThrough s,
-      (k ∈ irrationalIndices ↔ Irrational (oddZetaValue k))
+    ∀ k : ℕ,
+      (k ∈ irrationalIndices ↔
+        k ∈ oddIndicesThrough s ∧ Irrational (oddZetaValue k))
   rational_values_common_denominator :
     ∀ k ∈ oddIndicesThrough s, k ∉ irrationalIndices →
       ∃ z : ℤ, (A0 : ℝ) * oddZetaValue k = (z : ℝ)
