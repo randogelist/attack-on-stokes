@@ -35,3 +35,25 @@ Aligned bridge: kx03_isolation_bridge_of_local_conditions
 Work target: +FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.ANALYTIC_SUB_PACKAGE_MAIN:leanArts
 STATUS: PREPARED_UNCOMPILED; no native pass, no unconditional closure.
 Legacy detailed imports and declaration names are preserved by compatibility facades.
+
+KX03.02 RELATIVE LINEAR PROVIDER — PREPARED UNCOMPILED
+
+The actual signed split is reused from AX06 Worker02SignedExpansion.
+The signed digit norm and magnitude bounds are reused from the isolated
+AX06 Worker02LateDominance donor. The full-range maximal tail comes
+from the parent VariableTailEdge and AX05 maximal-code summability.
+
+Let q=denom b (j+1), p=N^(2(j+1)), S=|d_j-c_j|/q.
+The KX02 band gives a/p <= |A(j+1)| and |A(n+1)| <= 3a/p for n>j.
+The all-parameter parent cutoff gives w_(j+1)>=12 and tail <=1/(6q).
+Thus |R| <= (3a/p)/(6q) <= S(a/p)/2, since S>=1/q.
+The first term has norm >= S(a/p). The reverse triangle inequality
+leaves >= S(a/p)/2, which is exactly RelativeLinearSeparation with a/2.
+The argument covers N=1 and sigma=1 without interior-exponent growth.
+
+Provider: kx03_relative_linear_from_band
+Inputs: FullRangeSummability, RelativeShiftBand (existing upstream contracts)
+Aligned receiver: kx03_isolation_bridge_of_taylor
+Only remaining local mathematical condition: PolynomialTaylorSmall.
+Proof source is uncompiled. Do not mark KX03.02 discharged before a matching
+native work pass. The original two-condition work request remains immutable.

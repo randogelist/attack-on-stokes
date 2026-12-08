@@ -31,7 +31,8 @@
       "id": "KX03.02",
       "path": "supplication_02/RelativeLinearEndpoint.lean",
       "output": "RelativeLinearSeparation",
-      "status": "OPEN_EXPLICIT_CONDITION"
+      "status": "PROVIDER_PREPARED_UNCOMPILED",
+      "candidate_provider": "supplication_02/RelativeLinearProvider.lean"
     },
     {
       "id": "KX03.03–05",
@@ -50,5 +51,28 @@
   "upstream_detailed_imports_in_local_route": false,
   "source_only": true,
   "native_work_pass": false,
-  "unconditional_closure": false
+  "unconditional_closure": false,
+  "linear_provider": {
+    "status": "PREPARED_UNCOMPILED",
+    "source": "supplication_02/RelativeLinearProvider.lean",
+    "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.kx03_relative_linear_from_band",
+    "upstream_inputs": [
+      "FullRangeSummability",
+      "RelativeShiftBand"
+    ],
+    "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.LINEAR_SUB_PACKAGE_MAIN:leanArts",
+    "receiver": "NumberTheory.FrontdoorSpecialisation2.Kings.kx03_isolation_bridge_of_taylor",
+    "remaining_local_inputs": [
+      "PolynomialTaylorSmall"
+    ],
+    "modules": [
+      "supplication_02/SignedDifferenceProvider.lean",
+      "supplication_02/RelativeTailProvider.lean",
+      "supplication_02/RelativeLinearProvider.lean",
+      "main-endpoints/LinearConditionalProvider.lean",
+      "LINEAR_SUB_PACKAGE_MAIN.lean"
+    ],
+    "source_only": true,
+    "native_work_pass": false
+  }
 }
