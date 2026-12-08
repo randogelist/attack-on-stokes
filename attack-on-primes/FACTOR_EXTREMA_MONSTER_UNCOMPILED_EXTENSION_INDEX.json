@@ -1,0 +1,72 @@
+{
+  "schema": "factor-extrema-monster-uncompiled-extension-index-v1",
+  "classification": "PREPARED_UNCOMPILED",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "50e6e1600562101d1f3b5fb0762e5e7c28b56989",
+  "active_verified_candidate_unchanged": {
+    "source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
+    "request_id": "monster-a-tier-propdata-eef10a42-e01-r1",
+    "target": "+FactorExtremaMonsterATierWorkCheck:leanArts",
+    "state": "SUBMITTED_UNVERIFIED"
+  },
+  "prepared_files": [
+    {
+      "path": "attack-on-primes/FactorExtremaMonsterExpanded_uncompiled.lean",
+      "role": "fully expanded receiver-free theorem surface",
+      "principal_declarations": [
+        "FactorExtrema.Monster.ExpandedMonsterPackage",
+        "FactorExtrema.Monster.MONSTER_THEOREM_EXPANDED",
+        "FactorExtrema.Monster.MONSTER_THEOREM_EXPANDED_UNIVERSAL_ROOT",
+        "FactorExtrema.Monster.MONSTER_THEOREM_EXPANDED_TERMINAL_ROOT"
+      ]
+    },
+    {
+      "path": "attack-on-primes/FactorExtremaMonsterExpandedWorkCheck_uncompiled.lean",
+      "role": "expanded-root declaration and axiom readout candidate"
+    },
+    {
+      "path": "attack-on-primes/FactorExtremaMonsterAllPaths_uncompiled.lean",
+      "role": "order-independent classification of every PeelPath",
+      "principal_declarations": [
+        "FactorExtrema.Monster.PeelPathOrbitCertificate",
+        "FactorExtrema.Monster.MONSTER_THEOREM_ANY_PEEL_PATH",
+        "FactorExtrema.Monster.MONSTER_THEOREM_ALL_PEEL_PATHS_UNIVERSAL_ROOT",
+        "FactorExtrema.Monster.MONSTER_THEOREM_ALL_PATHS_TERMINAL_ROOT"
+      ]
+    },
+    {
+      "path": "attack-on-primes/FactorExtremaMonsterAllPathsWorkCheck_uncompiled.lean",
+      "role": "all-path declaration and axiom readout candidate"
+    }
+  ],
+  "mathematical_delta": {
+    "expanded_root_adds_premise": false,
+    "expanded_root_is_definitionally_equivalent_to_concrete_package": true,
+    "all_paths_extension": [
+      "every path factor list is a permutation of both canonical orderings",
+      "every residual chain is the suffix-product normal form of its factor order",
+      "variation and transition count equal Omega(n)",
+      "every transition has a prime factor and exact multiplication equation",
+      "every next residual is positive and strictly smaller",
+      "every transition lowers Omega by exactly one"
+    ]
+  },
+  "execution": {
+    "assistant_local_lean_or_lake": false,
+    "github_hosted_lean": false,
+    "native_worker_assigned_for_these_files": false,
+    "request_submitted_for_these_files": false,
+    "lake_targets_registered": false
+  },
+  "evidence_boundary": {
+    "prepared_code_is_verified_proof": false,
+    "native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promotion": false,
+    "provider_pin_changed": false,
+    "project_goal_changed": false
+  }
+}
