@@ -2,6 +2,7 @@ import Frontdoor.Definitions
 import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
 import Mathlib.NumberTheory.LSeries.Dirichlet
 import Mathlib.LinearAlgebra.LinearIndependent.Defs
+import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Data.Countable.Basic
 import Mathlib.Data.Finsupp.Encodable
 import Mathlib.Data.Set.Countable
