@@ -36,8 +36,9 @@ theorem leastPrimeCoatom_eq_one_iff_prime {n : ℕ} (hn : 1 < n) :
     have hp := maxPrimeFactor_prime hn
     simpa [hprod] using hp
   · intro hp
-    simp [leastPrimeCoatom, maxPrimeFactor_eq_self_of_prime hp,
-      hp.ne_zero]
+    unfold leastPrimeCoatom
+    rw [maxPrimeFactor_eq_self_of_prime hp]
+    exact Nat.div_self hp.pos
 
 /-- For a composite nontrivial integer, the least prime coatom is itself
 nontrivial. -/
@@ -88,8 +89,9 @@ theorem MAX_PROPER_FACTOR_EQ_MAX_PRIME_OF_OMEGA_EQ_TWO {n : ℕ}
     (hn : 1 < n) (hcomp : ¬n.Prime) (hΩ : Ω n = 2) :
     maxProperFactor n = maxPrimeFactor n := by
   have hcoΩ : Ω (maxProperFactor n) = 1 := by
-    rw [Rank.omega_maxProperFactor hn, hΩ]
-    norm_num
+    calc
+      Ω (maxProperFactor n) = Ω n - 1 := Rank.omega_maxProperFactor hn
+      _ = 1 := by omega
   have hcoPrime : (maxProperFactor n).Prime :=
     ArithmeticFunction.cardFactors_eq_one_iff_prime.mp hcoΩ
   have hcoMem : maxProperFactor n ∈ n.primeFactors :=
