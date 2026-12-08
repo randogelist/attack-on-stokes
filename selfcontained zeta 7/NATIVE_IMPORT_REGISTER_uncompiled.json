@@ -1,0 +1,152 @@
+{
+  "schema": "zeta7-native-import-register-v1",
+  "status": "NOT_NATIVE",
+  "source_commit": "c8f81c1abdd1e12ec4df7cf72f10bc8100acbdae",
+  "package": "selfcontained zeta 7",
+  "modules": [
+    {
+      "module": "RecoveryClosureBridge",
+      "mathlib_imports": [],
+      "local_imports": [
+        "Zeta7Spine.CofinalLogMargin",
+        "Zeta7Spine.RecoveryRateBudget",
+        "Zeta7Spine.PolynomialBridge",
+        "Zeta7Spine.NormalizedCofinalBridge"
+      ],
+      "replacement_stage": "N07"
+    },
+    {
+      "module": "CofinalLogMargin",
+      "mathlib_imports": [],
+      "local_imports": [
+        "Zeta7Spine.FactorBudget"
+      ],
+      "replacement_stage": "N07"
+    },
+    {
+      "module": "RecoveryRateBudget",
+      "mathlib_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "local_imports": [],
+      "replacement_stage": "N03"
+    },
+    {
+      "module": "PolynomialBridge",
+      "mathlib_imports": [],
+      "local_imports": [
+        "Zeta7Spine.PolynomialLattice",
+        "Zeta7Spine.QuadraticDecay"
+      ],
+      "replacement_stage": "N07"
+    },
+    {
+      "module": "NormalizedCofinalBridge",
+      "mathlib_imports": [],
+      "local_imports": [
+        "Zeta7Spine.CanonicalNormalization",
+        "Zeta7Spine.AffineMomentDeterminant",
+        "Zeta7Spine.ZetaSevenBridge"
+      ],
+      "replacement_stage": "N04"
+    },
+    {
+      "module": "FactorBudget",
+      "mathlib_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "local_imports": [],
+      "replacement_stage": "N03"
+    },
+    {
+      "module": "PolynomialLattice",
+      "mathlib_imports": [
+        "Mathlib.RingTheory.Polynomial.ScaleRoots",
+        "Mathlib.NumberTheory.Real.Irrational",
+        "Mathlib.Tactic"
+      ],
+      "local_imports": [],
+      "replacement_stage": "N01"
+    },
+    {
+      "module": "QuadraticDecay",
+      "mathlib_imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Tactic"
+      ],
+      "local_imports": [],
+      "replacement_stage": "N03"
+    },
+    {
+      "module": "CanonicalNormalization",
+      "mathlib_imports": [
+        "Mathlib.Algebra.GCDMonoid.Finset",
+        "Mathlib.Algebra.GCDMonoid.Nat",
+        "Mathlib.Algebra.Polynomial.OfFn",
+        "Mathlib.Algebra.Polynomial.Eval.Coeff",
+        "Mathlib.Data.Rat.Lemmas",
+        "Mathlib.Data.Rat.Cast.Order",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic"
+      ],
+      "local_imports": [],
+      "replacement_stage": "N01/N02"
+    },
+    {
+      "module": "AffineMomentDeterminant",
+      "mathlib_imports": [
+        "Mathlib.Algebra.Polynomial.Div",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.LinearAlgebra.Matrix.Polynomial",
+        "Mathlib.NumberTheory.Bernoulli"
+      ],
+      "local_imports": [],
+      "replacement_stage": "N04/N05"
+    },
+    {
+      "module": "ZetaSevenBridge",
+      "mathlib_imports": [
+        "Mathlib.NumberTheory.LSeries.RiemannZeta"
+      ],
+      "local_imports": [],
+      "replacement_stage": "N06"
+    },
+    {
+      "module": "SquareBudgetBridge",
+      "mathlib_imports": [],
+      "local_imports": [
+        "Zeta7Spine.FactorBudget",
+        "Zeta7Spine.SquareBudget"
+      ],
+      "replacement_stage": "N03"
+    },
+    {
+      "module": "SquareBudget",
+      "mathlib_imports": [
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Tactic"
+      ],
+      "local_imports": [],
+      "replacement_stage": "N03"
+    }
+  ],
+  "direct_mathlib_import_count": 18,
+  "core_facts": {
+    "toolchain": "leanprover/lean4:v4.33.0",
+    "int": "Init.Data.Int.Basic exists",
+    "rat": "Init.Data.Rat.Basic exists",
+    "real": "No Init/Data/Real source directory",
+    "consequence": "A genuine real-completion replacement is required."
+  },
+  "gates": [
+    "zero Mathlib imports",
+    "no unresolved Mathlib declaration references",
+    "standard riemannZeta(7) identification proved",
+    "RE01-RE04 explicit and non-circular",
+    "fresh Leaner E-worker build",
+    "exact request-bound FINISHED exit zero"
+  ]
+}
