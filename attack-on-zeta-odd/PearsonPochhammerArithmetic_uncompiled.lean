@@ -1013,6 +1013,206 @@ theorem odd_pole_cutoff {n : ℕ}
   rw [complete_pole_cutoff, main_orders_filter s _ N x hOne
     (fun r he => antisymmetrized_even_poleTotal_zero a r he)]
 
+
+/-! ### First-order asymptotics and the actual convergent readout -/
+
+open Filter Topology
+
+private theorem shifted_nat_tendsto_atTop (c d : ℝ) :
+    Tendsto (fun N : ℕ => (N : ℝ) + c + d) atTop atTop := by
+  apply tendsto_atTop_add_const_right
+  apply tendsto_atTop_add_const_right
+  exact tendsto_natCast_atTop_atTop
+
+/-- At first order only the r=1 pole term has a nonzero limit. -/
+theorem scaled_pole_term_tendsto (a : ℝ) (h r : ℕ) (hr : 0 < r) :
+    Tendsto (fun N : ℕ =>
+      ((N : ℝ) + 1) * (a / ((N : ℝ) + 1 + (h : ℝ)) ^ r))
+      atTop (𝓝 (if r = 1 then a else 0)) := by
+  obtain ⟨k, hk⟩ : ∃ k : ℕ, r = k + 1 := ⟨r - 1, by omega⟩
+  subst r
+  let u : ℕ → ℝ := fun N => (N : ℝ) + 1 + (h : ℝ)
+  let g : ℕ → ℝ := fun N => (u N)⁻¹
+  have hg : Tendsto g atTop (𝓝 (0 : ℝ)) :=
+    (shifted_nat_tendsto_atTop 1 (h : ℝ)).inv_tendsto_atTop
+  have hc : Tendsto (fun _ : ℕ => (h : ℝ)) atTop (𝓝 (h : ℝ)) :=
+    tendsto_const_nhds
+  have hone : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1) :=
+    tendsto_const_nhds
+  have ha : Tendsto (fun _ : ℕ => a) atTop (𝓝 a) :=
+    tendsto_const_nhds
+  have hratio : Tendsto (fun N => 1 - (h : ℝ) * g N) atTop (𝓝 1) := by
+    simpa only [mul_zero, sub_zero] using hone.sub (hc.mul hg)
+  have hfun : (fun N : ℕ =>
+      ((N : ℝ) + 1) * (a / ((N : ℝ) + 1 + (h : ℝ)) ^ (k + 1))) =
+      fun N => a * (1 - (h : ℝ) * g N) * (g N)^k := by
+    funext N
+    have hu : u N ≠ 0 := by dsimp [u]; positivity
+    have hunit : ((N : ℝ) + 1) * g N = 1 - (h : ℝ) * g N := by
+      change ((N : ℝ) + 1) * (u N)⁻¹ = 1 - (h : ℝ) * (u N)⁻¹
+      calc
+        _ = (u N - (h : ℝ)) * (u N)⁻¹ := by
+          congr 1
+          dsimp [u]
+          ring
+        _ = _ := by rw [sub_mul, mul_inv_cancel₀ hu]
+    change ((N : ℝ) + 1) * (a / (u N)^(k+1)) = _
+    calc
+      _ = a * (((N : ℝ) + 1) * g N) * (g N)^k := by
+        dsimp only [g]
+        rw [div_eq_mul_inv, ← inv_pow, pow_succ]
+        ring
+      _ = _ := by rw [hunit]
+  rw [hfun]
+  have hlim := (ha.mul hratio).mul (hg.pow k)
+  cases k with
+  | zero => simpa using hlim
+  | succ k => simpa using hlim
+
+/-- The first-order limit of the complete finite expansion is exactly
+the sum of its simple-pole coefficients. -/
+theorem scaled_poleExpansion_tendsto {n : ℕ} (s : ℕ)
+    (a : PoleArray n) (hs : 1 ≤ s) :
+    Tendsto (fun N : ℕ => ((N : ℝ) + 1) *
+      poleExpansion s a ((N : ℝ) + 1)) atTop (𝓝 (poleTotal a 1)) := by
+  classical
+  have hlim :
+      Tendsto (fun N : ℕ => ∑ r ∈ Finset.Icc 1 s,
+        ∑ h : Fin (n + 1), ((N : ℝ) + 1) *
+          (a r h / ((N : ℝ) + 1 + (h.val : ℝ)) ^ r))
+        atTop (𝓝 (∑ r ∈ Finset.Icc 1 s,
+          ∑ h : Fin (n + 1), if r = 1 then a r h else 0)) := by
+    apply tendsto_finsetSum
+    intro r hr
+    apply tendsto_finsetSum
+    intro h hh
+    exact scaled_pole_term_tendsto (a r h) h.val r (Finset.mem_Icc.mp hr).1
+  have htarget :
+      (∑ r ∈ Finset.Icc 1 s,
+        ∑ h : Fin (n + 1), if r = 1 then a r h else 0) = poleTotal a 1 := by
+    calc
+      _ = ∑ r ∈ Finset.Icc 1 s, if r = 1 then poleTotal a r else 0 := by
+        apply Finset.sum_congr rfl
+        intro r hr
+        by_cases h : r = 1
+        · simp [h, poleTotal]
+        · simp [h]
+      _ = _ := by
+        rw [Finset.sum_eq_single 1]
+        · simp
+        · intro r hr hne
+          simp [hne]
+        · intro hnot
+          exact (hnot (Finset.mem_Icc.mpr ⟨le_rfl, hs⟩)).elim
+  rw [htarget] at hlim
+  simpa only [poleExpansion, Finset.mul_sum] using hlim
+
+theorem simple_poleTotal_zero_of_decay {n : ℕ} (s : ℕ)
+    (a : PoleArray n) (hs : 1 ≤ s)
+    (hDecay : Tendsto (fun N : ℕ => ((N : ℝ) + 1) *
+      poleExpansion s a ((N : ℝ) + 1)) atTop (𝓝 0)) :
+    poleTotal a 1 = 0 :=
+  tendsto_nhds_unique (scaled_poleExpansion_tendsto s a hs) hDecay
+
+/-- The source decay obligation implies the simple-pole cancellation for
+any exact expansion at positive integers. The source degree-to-decay
+estimate is kept explicit until it is proved for the concrete R_n. -/
+theorem source_simple_poleTotal_zero_of_decay
+    (D : PublishedPearsonParameters) (P : Polynomial ℝ)
+    (a : PoleArray D.n)
+    (hPF : ∀ N : ℕ, poleExpansion D.s a ((N : ℝ) + 1) =
+      sourceQ D P ((N : ℝ) + 1))
+    (hDecay : Tendsto (fun N : ℕ => ((N : ℝ) + 1) *
+      sourceQ D P ((N : ℝ) + 1)) atTop (𝓝 0)) :
+    poleTotal a 1 = 0 := by
+  apply simple_poleTotal_zero_of_decay D.s a (by have := D.s_large; omega)
+  simpa only [hPF] using hDecay
+
+/-- All positive-order moving endpoint terms vanish at infinity. -/
+private theorem moving_inverse_power_tendsto (r h : ℕ) (x : ℝ)
+    (hr : 0 < r) :
+    Tendsto (fun N : ℕ => 1 / ((N : ℝ) + (h : ℝ) + x)^r)
+      atTop (𝓝 0) := by
+  have hi : Tendsto (fun N : ℕ => ((N : ℝ) + (h : ℝ) + x)⁻¹)
+      atTop (𝓝 0) :=
+    (shifted_nat_tendsto_atTop (h : ℝ) x).inv_tendsto_atTop
+  simpa only [one_div, ← inv_pow, zero_pow (Nat.ne_of_gt hr)] using hi.pow r
+
+theorem endCorrection_tendsto_zero {n : ℕ} (s : ℕ)
+    (a : PoleArray n) (x : ℝ) :
+    Tendsto (fun N : ℕ => endCorrection s a N x) atTop (𝓝 0) := by
+  have hEnd (r : ℕ) (hr : 0 < r) (h : Fin (n + 1)) :
+      Tendsto (fun N : ℕ => finiteEnd r N h.val x) atTop (𝓝 0) := by
+    have hl := tendsto_finsetSum (Finset.range h.val)
+      (fun l _ => moving_inverse_power_tendsto r l x hr)
+    simpa only [finiteEnd, Finset.sum_const_zero] using hl
+  have hrow (r : ℕ) (hr : 0 < r) :
+      Tendsto (fun N : ℕ => ∑ h : Fin (n + 1), a r h *
+        finiteEnd r N h.val x) atTop (𝓝 0) := by
+    have hl := tendsto_finsetSum (Finset.univ : Finset (Fin (n + 1)))
+      (fun h _ => (tendsto_const_nhds :
+        Tendsto (fun _ : ℕ => a r h) atTop (𝓝 (a r h))).mul (hEnd r hr h))
+    simpa only [mul_zero, Finset.sum_const_zero] using hl
+  have hl := tendsto_finsetSum (Finset.Icc 1 s)
+    (fun r hr => hrow r (Finset.mem_Icc.mp hr).1)
+  simpa only [endCorrection, Finset.sum_const_zero] using hl
+
+/-- Ordinary positive Hurwitz power series converge for order greater
+than one. Comparison is made after shifting away the first term. -/
+theorem shifted_power_summable (r : ℕ) (hr : 1 < r) (x : ℝ) (hx : 0 < x) :
+    Summable (fun ν : ℕ => 1 / ((ν : ℝ) + x)^r) := by
+  have hbase : Summable (fun ν : ℕ => 1 / (ν : ℝ)^r) :=
+    Real.summable_one_div_nat_pow.mpr hr
+  have hbase' := (summable_nat_add_iff 1).2 hbase
+  have htail : Summable (fun ν : ℕ => 1 / (((ν + 1 : ℕ) : ℝ) + x)^r) := by
+    apply hbase'.of_nonneg_of_le
+    · intro ν
+      positivity
+    · intro ν
+      have hle : (((ν + 1 : ℕ) : ℝ))^r ≤
+          (((ν + 1 : ℕ) : ℝ) + x)^r := by
+        gcongr
+        linarith
+      exact one_div_le_one_div_of_le (by positivity) hle
+  exact (summable_nat_add_iff 1).1 htail
+
+/-- Infinite progression readout. The only infinite sums on the right
+have odd order at least 3. No divergent simple-pole series is formed. -/
+theorem odd_pole_tsum {n : ℕ}
+    (s : ℕ) (a : PoleArray n) (x : ℝ) (hx : 0 < x)
+    (hOne : poleTotal (antisymmetrizedCoefficients a) 1 = 0)
+    (hSum : Summable (fun ν : ℕ =>
+      poleExpansion s (antisymmetrizedCoefficients a) ((ν : ℝ) + x))) :
+    (∑' ν : ℕ, poleExpansion s (antisymmetrizedCoefficients a)
+        ((ν : ℝ) + x)) =
+      (∑ r ∈ (Finset.Icc 1 s).filter (fun r => 3 ≤ r ∧ r % 2 = 1),
+        poleTotal (antisymmetrizedCoefficients a) r *
+          (∑' ν : ℕ, 1 / ((ν : ℝ) + x)^r)) +
+        headCorrection s (antisymmetrizedCoefficients a) x := by
+  classical
+  let A := antisymmetrizedCoefficients a
+  let S := (Finset.Icc 1 s).filter (fun r => 3 ≤ r ∧ r % 2 = 1)
+  have hmain : Tendsto (fun N : ℕ => ∑ r ∈ S, poleTotal A r *
+      baseCutoff r N x) atTop (𝓝 (∑ r ∈ S, poleTotal A r *
+        (∑' ν : ℕ, 1 / ((ν : ℝ) + x)^r))) := by
+    apply tendsto_finsetSum
+    intro r hr
+    have hge : 3 ≤ r := (Finset.mem_filter.mp hr).2.1
+    have hlim := (shifted_power_summable r (by omega) x hx).hasSum.tendsto_sum_nat
+    exact (tendsto_const_nhds :
+      Tendsto (fun _ : ℕ => poleTotal A r) atTop (𝓝 (poleTotal A r))).mul hlim
+  have hconst : Tendsto (fun _ : ℕ => headCorrection s A x)
+      atTop (𝓝 (headCorrection s A x)) := tendsto_const_nhds
+  have hright := (hmain.add hconst).add (endCorrection_tendsto_zero s A x)
+  have hfinite : (fun N : ℕ => ∑ ν ∈ Finset.range N,
+      poleExpansion s A ((ν : ℝ) + x)) =
+      fun N => (∑ r ∈ S, poleTotal A r * baseCutoff r N x) +
+        headCorrection s A x + endCorrection s A N x :=
+    funext (fun N => odd_pole_cutoff s a N x hOne)
+  rw [← hfinite] at hright
+  exact tendsto_nhds_unique hSum.hasSum.tendsto_sum_nat
+    (by simpa only [add_zero] using hright)
+
 end PoleArithmetic
 
 end ZetaOdd.PearsonPochhammer
