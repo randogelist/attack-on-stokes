@@ -1,0 +1,15 @@
+name = "AttackOnPrimesPrimeIntersection"
+defaultTargets = ["FactorExtremaMonsterPrimeIntersectionWorkCheck_uncompiled"]
+fixedToolchain = true
+
+[[require]]
+name = "AttackOnPrimesSharpExtrema"
+path = "../attack-on-primes-sharp-extrema"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterPrimeIntersection_uncompiled"
+srcDir = "../attack-on-primes"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterPrimeIntersectionWorkCheck_uncompiled"
+srcDir = "../attack-on-primes"
