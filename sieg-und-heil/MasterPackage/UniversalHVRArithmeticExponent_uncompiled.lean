@@ -268,8 +268,9 @@ theorem ZERO_EXCLUSION_OF_UNTWISTED_EXPONENT
       linarith
     exact ((hcorr _ hs').comp (analyticAt_id.add analyticAt_const)).sub (hG s hs)
   have hderiv (s : ℂ) : deriv Fb s = deriv F (s + (b : ℂ)) := by
-    exact ((hF (s + (b : ℂ))).hasDerivAt.comp s
-      ((hasDerivAt_id s).add_const (b : ℂ))).deriv.trans (mul_one _)
+    simpa only [Fb, mul_one] using
+      ((hF (s + (b : ℂ))).hasDerivAt.comp s
+        ((hasDerivAt_id s).add_const (b : ℂ))).deriv
   have hseed : ∀ s : ℂ, 1 < s.re → J s * Fb s = deriv Fb s := by
     intro s hs
     have hsD : s ∈ rightDomain := by
@@ -298,7 +299,9 @@ theorem ZERO_EXCLUSION_OF_UNTWISTED_EXPONENT
 def exponentRadius (a : ℝ) : ℝ := (5 - 2 * a) / (5 + 2 * a)
 
 theorem exponentRadius_pos (a : ℝ) (ha : 0 ≤ a) (ha1 : a ≤ 1 / 2) :
-    0 < exponentRadius a := by unfold exponentRadius; positivity
+    0 < exponentRadius a := by
+  unfold exponentRadius
+  exact div_pos (by linarith) (by linarith)
 
 theorem exponentRadius_le_one (a : ℝ) (ha : 0 ≤ a) :
     exponentRadius a ≤ 1 := by
@@ -309,7 +312,15 @@ theorem exponentRadius_le_one (a : ℝ) (ha : 0 ≤ a) :
 theorem leftEdge_exponentRadius (a : ℝ) (ha : 0 ≤ a) :
     leftEdge (exponentRadius a) = 1 / 2 + a := by
   have hden : 5 + 2 * a ≠ 0 := by linarith
-  unfold leftEdge exponentRadius
+  have hsum : 1 + exponentRadius a = 10 / (5 + 2 * a) := by
+    unfold exponentRadius
+    field_simp [hden] <;> ring
+  have hsumne : 1 + exponentRadius a ≠ 0 := by
+    rw [hsum]
+    exact div_ne_zero (by norm_num) hden
+  unfold leftEdge
+  apply (div_eq_iff hsumne).2
+  unfold exponentRadius
   field_simp [hden] <;> ring
 
 /-- Quantitative arithmetic-to-radius receiving theorem. All analytic
