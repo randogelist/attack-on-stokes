@@ -95,7 +95,7 @@ theorem POSITIVE_UPPER_MASS_TO_COFINAL_PATTERN
   have hLarge : 2 * affinePrimePatternMass S 1 R / δ < (X : ℝ) := by
     exact hM.trans_le (by exact_mod_cast hMX)
   have hScaled :
-      2 * affinePrimePatternMass S 1 R < δ * (X : ℝ) :=
+      2 * affinePrimePatternMass S 1 R < (X : ℝ) * δ :=
     (div_lt_iff₀ hδ).mp hLarge
   have hUpper :
       affinePrimePatternMass S 1 R / (X : ℝ) < δ / 2 := by
