@@ -1,0 +1,167 @@
+{
+  "schema": "monster-theorem-a-tier-root-evidence-v1",
+  "classification": "FINAL_SOURCE_ROOT_SUBMITTED_UNVERIFIED",
+  "target": {
+    "declaration": "MonsterTheorem.ATier.MONSTER_THEOREM_A_TIER_ROOT",
+    "base_declaration": "MonsterTheorem.MONSTER_THEOREM",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "16304b2c9ffc283a89dfb65761df4d5a3c6b3043",
+    "source_file": "attack-on-primes/MonsterTheoremATierRoot.lean",
+    "work_check_file": "attack-on-primes/MonsterTheoremATierRootWorkCheck.lean",
+    "package": "attack-on-primes",
+    "lake_target": "+MonsterTheoremATierRootWorkCheck:leanArts"
+  },
+  "package_components": {
+    "source_seed_cardinality": "MonsterTheorem.ATier.SourceSeedCardinalityStatement",
+    "target_seed_cardinality": "MonsterTheorem.ATier.TargetSeedCardinalityStatement",
+    "polynomial_optimality": "MonsterTheorem.ATier.PolynomialOptimalityStatement",
+    "expression_depth_optimality": "MonsterTheorem.ATier.ExpressionDepthOptimalityStatement",
+    "straight_line_count_optimality": "MonsterTheorem.ATier.StraightLineOptimalityStatement",
+    "package": "MonsterTheorem.ATier.MonsterATierPackage"
+  },
+  "component_proofs": [
+    "MonsterTheorem.ATier.sourceSeedCardinality_proof",
+    "MonsterTheorem.ATier.targetSeedCardinality_proof",
+    "MonsterTheorem.ATier.polynomialOptimality_proof",
+    "MonsterTheorem.ATier.expressionDepthOptimality_proof",
+    "MonsterTheorem.ATier.straightLineOptimality_proof"
+  ],
+  "direct_dependency_roots": [
+    "MonsterTheorem.mersenne_seedSet_card",
+    "MonsterTheorem.Optimality.MONSTER_THEOREM_POLYNOMIAL_OPTIMALITY",
+    "MonsterTheorem.MONSTER_THEOREM_SHARP",
+    "MonsterTheorem.StraightLine.MONSTER_THEOREM_STRAIGHT_LINE_OPTIMALITY"
+  ],
+  "exact_results": {
+    "source_seed_count": "card S_(p-2) = 2^(p-2)",
+    "target_seed_count": "card S_(r-2) = 2^(r-2)",
+    "minimum_polynomial_degree": "2^(p-r)",
+    "minimum_expression_multiplication_depth": "p-r",
+    "minimum_shared_straight_line_multiplication_count": "p-r",
+    "attaining_polynomial": "traceIter X (p-r)",
+    "attaining_expression_circuit": "Circuit.iterate (p-r)",
+    "attaining_straight_line_program": "StraightLine.traceProgram (ZMod (mersenne p)) (p-r)"
+  },
+  "assumption_boundary": {
+    "prime_mersenne_modulus": "ordinary explicit theorem hypothesis",
+    "depth_lower_bound": "3 <= p",
+    "target_depth_lower_bound": "2 <= r",
+    "target_depth_upper_bound": "r <= p",
+    "converter_positive_degree": true,
+    "converter_correct_on_complete_source_fibre": true,
+    "project_research_gate_consumed": false,
+    "generic_factor_extrema_receiver_consumed": false,
+    "free_assembly_map_consumed": false,
+    "selected_seed_only_premise_consumed": false,
+    "target_equivalent_premise_consumed": false,
+    "all_mersenne_numbers_prime_claimed": false
+  },
+  "scope_boundary": {
+    "covered": [
+      "universal positive-degree polynomial converters",
+      "division-free expression circuits",
+      "register-based shared straight-line programs",
+      "complete source-fibre conversion"
+    ],
+    "excluded": [
+      "arbitrary integer algorithms",
+      "division or rational-function circuits",
+      "branching algorithms",
+      "single selected-seed algorithms",
+      "modulus-specific seed search"
+    ]
+  },
+  "static_source_audit": {
+    "prepared_source_readback": true,
+    "work_check_readback": true,
+    "lake_target_registered": true,
+    "sorry_token_found": false,
+    "admit_token_found": false,
+    "unsafe_token_found": false,
+    "explicit_axiom_declaration_found": false,
+    "axiom_word_occurrence": "explanatory documentation only",
+    "assistant_local_lean_executed": false,
+    "github_hosted_lean_executed": false,
+    "static_inspection_is_native_verification": false,
+    "limitations": "Static text inspection cannot establish elaboration, transitive axiom freedom, absence of sorryAx, or native success."
+  },
+  "work_check": {
+    "requested_declarations": [
+      "MonsterTheorem.ATier.SourceSeedCardinalityStatement",
+      "MonsterTheorem.ATier.TargetSeedCardinalityStatement",
+      "MonsterTheorem.ATier.PolynomialOptimalityStatement",
+      "MonsterTheorem.ATier.ExpressionDepthOptimalityStatement",
+      "MonsterTheorem.ATier.StraightLineOptimalityStatement",
+      "MonsterTheorem.ATier.MonsterATierPackage",
+      "MonsterTheorem.ATier.sourceSeedCardinality_proof",
+      "MonsterTheorem.ATier.targetSeedCardinality_proof",
+      "MonsterTheorem.ATier.polynomialOptimality_proof",
+      "MonsterTheorem.ATier.expressionDepthOptimality_proof",
+      "MonsterTheorem.ATier.straightLineOptimality_proof",
+      "MonsterTheorem.ATier.MONSTER_THEOREM_A_TIER_ROOT"
+    ],
+    "requested_axiom_readouts": [
+      "MonsterTheorem.ATier.sourceSeedCardinality_proof",
+      "MonsterTheorem.ATier.targetSeedCardinality_proof",
+      "MonsterTheorem.ATier.polynomialOptimality_proof",
+      "MonsterTheorem.ATier.expressionDepthOptimality_proof",
+      "MonsterTheorem.ATier.straightLineOptimality_proof",
+      "MonsterTheorem.ATier.MONSTER_THEOREM_A_TIER_ROOT"
+    ]
+  },
+  "submission": {
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "request_id": "monster-a-tier-root-16304b2c-e01-r1",
+    "request_path": "requests/monster-a-tier-root-16304b2c-e01-r1.json",
+    "request_publication_commit": "4aaf76ca7c072f1fee6e76a22d82bca9cc7f75c1",
+    "assigned_worker": "leaner-e-01",
+    "published_binding_readback": true,
+    "state": "SUBMITTED"
+  },
+  "native_evidence": {
+    "queued": "UNKNOWN",
+    "running": "UNKNOWN",
+    "finished": "UNKNOWN",
+    "exit_code": null,
+    "run_id": null,
+    "run_attempt": null,
+    "job_id": null,
+    "observed_runner": null,
+    "diagnostics_receipt": null,
+    "declaration_readout": null,
+    "axiom_readout": null,
+    "matching_exact_binding_observed": false
+  },
+  "promotion_gates": {
+    "exact_request_source_target_worker_binding": true,
+    "native_finished_exit_zero": false,
+    "expected_declaration_readout": false,
+    "expected_axiom_readout": false,
+    "no_sorryAx": false,
+    "no_project_research_axiom": false,
+    "no_target_equivalent_premise": false,
+    "import_dependency_audit_accepted": false,
+    "exact_passing_revision_frozen": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promoted": false
+  },
+  "evidence_boundary": {
+    "prepared_code_is_verified_proof": false,
+    "native_exit_zero_is_final_certification": false,
+    "work_pass_is_database_admission": false,
+    "work_pass_is_binary_publication": false,
+    "unknown_evidence_is_pass": false,
+    "provider_pin_changed": false
+  },
+  "related_layers": {
+    "conditional_receiver": "FactorExtrema.Monster.MONSTER_THEOREM",
+    "base_polynomial_root": "MonsterTheorem.MONSTER_THEOREM",
+    "strict_bundle": "MonsterTheorem.Strict.MONSTER_THEOREM_STRICT_CAPSTONE",
+    "polynomial_and_depth_root": "MonsterTheorem.Optimality.MONSTER_THEOREM_PROMOTION_ROOT",
+    "straight_line_root": "MonsterTheorem.StraightLine.MONSTER_THEOREM_STRAIGHT_LINE_OPTIMALITY",
+    "rigidity_extension_included": false
+  }
+}
