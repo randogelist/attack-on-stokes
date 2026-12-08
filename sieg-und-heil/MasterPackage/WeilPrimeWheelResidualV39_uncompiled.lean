@@ -62,8 +62,7 @@ theorem cellMean_tends_zero_of_eventually_zero
       by_contra hlt
       exact hn (Finset.mem_range.mpr (by omega))
     unfold cellMean
-    rw [← hsum]
-    rfl
+    rw [← hsum] <;> rfl
   have hlim : Tendsto (fun N : ℕ => C/((N+1 : ℕ) : ℝ)) atTop (𝓝 0) := by
     have hh := (tendsto_one_div_add_atTop_nhds_zero_nat :
       Tendsto (fun N : ℕ => 1/((N : ℝ)+1)) atTop (𝓝 0)).const_mul C
@@ -77,7 +76,7 @@ theorem nonreduced_progression_not_prime
   intro hp
   have hn : ¬ Nat.Coprime (W*j+r) W := by
     intro hc
-    exact h ((Nat.coprime_mul_left_add_left W r j).mp hc)
+    exact h ((Nat.coprime_mul_left_add_left r W j).mp hc)
   have hd : W*j+r ∣ W := hp.dvd_iff_not_coprime.mpr hn
   have hle := Nat.le_of_dvd hW hd
   have hmul := Nat.mul_le_mul_left W hj
@@ -351,6 +350,103 @@ theorem GROWING_WHEEL_RESIDUAL_MARGIN_TO_TPC
   exact PRIME_LOG_MARGIN_TO_TPC A hA
     (FULL_PRODUCT_MARGIN_TO_PRIME_LOG_MARGIN A hA hp)
 
+/-- Every diagonal selected above is cofinal in the actual integer cutoff. -/
+theorem growingWheelCutoff_tends_atTop (K : ℕ → ℕ)
+    (hK : ∀ J : ℕ, J ≤ K J) :
+    Tendsto (fun J => fullWheelCutoff (cutoffWheel J) (K J)) atTop atTop := by
+  apply tendsto_atTop.2
+  intro R
+  exact eventually_atTop.2 ⟨R,fun J hJ =>
+    hJ.trans ((hK J).trans
+      (fullWheelCutoff_ge (cutoffWheel J) (K J) (cutoffWheel_pos J)))⟩
+
+/-- Absence of cofinal twin primes forces the limiting negative singular-series
+    boundary on EVERY diagonal with controlled first-moment error. -/
+theorem GROWING_WHEEL_RESIDUAL_TENDS_NEG_SERIES_OF_NOT_TPC
+    (A : ℕ → ℝ) (hA : ExactRatioReadout A) (K : ℕ → ℕ)
+    (hK : ∀ J : ℕ, J ≤ K J ∧
+      |diagonalWheelError A J (K J)| < 1/((J : ℝ)+1))
+    (hn : ¬ AttackOnTPC.TwinPrimeConjecture) :
+    Tendsto (fun J => fullWheelResidual A (cutoffWheel J) (K J))
+      atTop (𝓝 (-pairSingularConstant 2)) := by
+  have hp := (FULL_PRODUCT_MEAN_TENDS_ZERO_OF_NOT_TPC A hA hn).comp
+    (growingWheelCutoff_tends_atTop K (fun J => (hK J).1))
+  have he := diagonalWheelError_tends_zero A K hK
+  have hB := PRIME_WHEEL_BASELINE_TENDS_SINGULAR_SERIES
+  have hh := (hp.sub he).sub hB
+  have heq : (fun J =>
+      fullProductMean A (fullWheelCutoff (cutoffWheel J) (K J)) -
+      diagonalWheelError A J (K J) -
+      primeWheelBaseline (cutoffWheel J)) =
+      (fun J => fullWheelResidual A (cutoffWheel J) (K J)) := by
+    funext J
+    unfold diagonalWheelError
+    ring
+  simpa only [Function.comp_def,heq,sub_self,zero_sub] using hh
+
+/-- No limit identification at the Hardy--Littlewood value is required
+    to exclude the finite-twin boundary. -/
+theorem GROWING_WHEEL_NONBOUNDARY_TO_TPC
+    (A : ℕ → ℝ) (hA : ExactRatioReadout A) (K : ℕ → ℕ)
+    (hK : ∀ J : ℕ, J ≤ K J ∧
+      |diagonalWheelError A J (K J)| < 1/((J : ℝ)+1))
+    (h : ¬ Tendsto (fun J => fullWheelResidual A (cutoffWheel J) (K J))
+      atTop (𝓝 (-pairSingularConstant 2))) :
+    AttackOnTPC.TwinPrimeConjecture := by
+  by_contra hn
+  exact h (GROWING_WHEEL_RESIDUAL_TENDS_NEG_SERIES_OF_NOT_TPC A hA K hK hn)
+
+/-- The literal HL pair law transfers to the inclusive X+1 sample mean. -/
+theorem FULL_PRODUCT_MEAN_TENDS_OF_LITERAL_TWIN_LAW
+    (A : ℕ → ℝ) (hA : ExactRatioReadout A) (h : LiteralPairLaw 2) :
+    Tendsto (fullProductMean A) atTop (𝓝 (pairSingularConstant 2)) := by
+  have hp := (LITERAL_PAIR_WEIGHTED_IFF_PRIME_LOG_LAW 2
+    (by decide) (by decide)).mp h
+  have hr : Tendsto (fun X : ℕ => (X : ℝ)/((X+1 : ℕ) : ℝ)) atTop (𝓝 1) := by
+    have hh := (tendsto_const_nhds :
+      Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1)).sub
+        (tendsto_one_div_add_atTop_nhds_zero_nat :
+          Tendsto (fun X : ℕ => 1/((X : ℝ)+1)) atTop (𝓝 0))
+    have he : (fun X : ℕ => (1 : ℝ)-1/((X : ℝ)+1)) =
+        (fun X : ℕ => (X : ℝ)/((X+1 : ℕ) : ℝ)) := by
+      funext X
+      push_cast
+      field_simp [show (X : ℝ)+1 ≠ 0 by positivity] <;> ring
+    simpa only [he,sub_zero] using hh
+  have hprod := hp.mul hr
+  have hEq : (fun X : ℕ => pairPrimeLogMass 2 X/(X : ℝ) *
+        ((X : ℝ)/((X+1 : ℕ) : ℝ))) =ᶠ[atTop] fullProductMean A := by
+    filter_upwards [eventually_gt_atTop (0 : ℕ)] with X hX
+    rw [FULL_PRODUCT_MEAN_EQ_LITERAL_LOG_MASS A hA X]
+    have hx : (X : ℝ) ≠ 0 := by exact_mod_cast hX.ne'
+    have hxp : ((X+1 : ℕ) : ℝ) ≠ 0 := by positivity
+    field_simp [hx,hxp] <;> ring
+  simpa only [mul_one] using hprod.congr' hEq
+
+/-- The gap-two HL law predicts zero residual on every controlled diagonal.
+    No converse HL asymptotic from a single sparse diagonal is claimed. -/
+theorem GROWING_WHEEL_RESIDUAL_TENDS_ZERO_OF_TWIN_LAW
+    (A : ℕ → ℝ) (hA : ExactRatioReadout A) (K : ℕ → ℕ)
+    (hK : ∀ J : ℕ, J ≤ K J ∧
+      |diagonalWheelError A J (K J)| < 1/((J : ℝ)+1))
+    (h : LiteralPairLaw 2) :
+    Tendsto (fun J => fullWheelResidual A (cutoffWheel J) (K J))
+      atTop (𝓝 0) := by
+  have hp := (FULL_PRODUCT_MEAN_TENDS_OF_LITERAL_TWIN_LAW A hA h).comp
+    (growingWheelCutoff_tends_atTop K (fun J => (hK J).1))
+  have he := diagonalWheelError_tends_zero A K hK
+  have hB := PRIME_WHEEL_BASELINE_TENDS_SINGULAR_SERIES
+  have hh := (hp.sub he).sub hB
+  have heq : (fun J =>
+      fullProductMean A (fullWheelCutoff (cutoffWheel J) (K J)) -
+      diagonalWheelError A J (K J) -
+      primeWheelBaseline (cutoffWheel J)) =
+      (fun J => fullWheelResidual A (cutoffWheel J) (K J)) := by
+    funext J
+    unfold diagonalWheelError
+    ring
+  simpa only [Function.comp_def,heq,sub_zero,sub_self] using hh
+
 end MasterPackage.WeilPrimeWheelResidualV39
 
 #print axioms MasterPackage.WeilPrimeWheelResidualV39.cellMean_tends_zero_of_eventually_zero
@@ -361,3 +457,7 @@ end MasterPackage.WeilPrimeWheelResidualV39
 #print axioms MasterPackage.WeilPrimeWheelResidualV39.PRIME_WHEEL_RESIDUAL_TENDS_NEG_BASELINE_OF_NOT_TPC
 #print axioms MasterPackage.WeilPrimeWheelResidualV39.EXISTS_GROWING_WHEEL_DIAGONAL
 #print axioms MasterPackage.WeilPrimeWheelResidualV39.GROWING_WHEEL_RESIDUAL_MARGIN_TO_TPC
+
+#print axioms MasterPackage.WeilPrimeWheelResidualV39.GROWING_WHEEL_RESIDUAL_TENDS_NEG_SERIES_OF_NOT_TPC
+#print axioms MasterPackage.WeilPrimeWheelResidualV39.GROWING_WHEEL_NONBOUNDARY_TO_TPC
+#print axioms MasterPackage.WeilPrimeWheelResidualV39.GROWING_WHEEL_RESIDUAL_TENDS_ZERO_OF_TWIN_LAW
