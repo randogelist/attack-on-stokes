@@ -149,25 +149,35 @@ This contradicts (4). Therefore a simultaneous-prime point exists beyond every $
 
 Since $S$ was arbitrary, the global implication follows.
 
-## 5. Formalization plan
+## 5. Formalization plan and published source candidates
 
-Keep the proposed bridge independent of V34 and split it into small targets:
+The bridge is being developed independently of V34 in three source modules. All
+retain the `_uncompiled` marker:
 
-1. **Finite partition readout.** Identify the existing V31 decomposition with $W_S=P_S+C_S$, with nonnegativity of both components.
-2. **Cofinal prime-mass extraction.** Combine (PNV) with $C_S(X)/X\to0$ to prove
+1. `AffineCorrelationNonvanishingDefinitions_uncompiled.lean`
+   introduces `PositiveUpperCorrelationMass` and
+   `AFFINE_CORRELATION_NONVANISHING`. It also records that a positive
+   normalized-correlation limit implies this weaker upper-mass condition.
+
+2. `AffineCorrelationNonvanishingMassBridge_uncompiled.lean`
+   combines the V32 contamination limit with (PNV) and proves cofinal
+   positive prime-only mass:
    $$
-   \forall N\;\exists X\ge N:\quad P_S(X)/X\ge\delta_S/2.
+   \\forall N\\;\\exists X\\ge N:\\quad P_S(X)/X\\ge\\delta_S/2.
    $$
-3. **Bounded-support contradiction.** Show that absence of prime-pattern points beyond $R$ makes $P_S(X)$ eventually constant, hence $P_S(X)/X\to0$.
-4. **Dickson assembly.** Quantify over all eligible $S$ and all radii $R$.
 
-Suggested future Lean namespace:
-`MasterPackage.AffineCorrelationNonvanishing`.
+3. `AffineCorrelationNonvanishingDickson_uncompiled.lean`
+   proves stabilization of prime-only mass under a hypothetical bounded
+   support, derives the contradiction, and assembles
+   `NONVANISHING_TO_DICKSON`.
 
-Suggested future declaration:
-`NONVANISHING_TO_DICKSON`.
+These files are source candidates only. Their exact Lean targets have not been
+submitted to a native E worker, and no compilation or kernel evidence is
+claimed.
 
-Do not replace (PNV) by a positive-limit hypothesis: that would simply reuse the stronger existing V32 corollary and lose the point of this reduction.
+Do not replace (PNV) by a positive-limit hypothesis: that would simply reuse
+the stronger existing V32 corollary and lose the point of this reduction.
+
 
 ## 6. Consequences and limits
 
