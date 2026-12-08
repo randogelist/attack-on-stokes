@@ -256,6 +256,18 @@ name = "FactorExtremaMonsterFiniteOrbit_uncompiled"
 name = "FactorExtremaMonsterFiniteOrbitWorkCheck_uncompiled"
 
 [[lean_lib]]
+name = "FactorExtremaMonsterSquarefreeCount_uncompiled"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterSquarefreeCountWorkCheck_uncompiled"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterMultinomial_uncompiled"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterMultinomialWorkCheck_uncompiled"
+
+[[lean_lib]]
 name = "MersenneShortenedHarness"
 
 [[lean_lib]]
