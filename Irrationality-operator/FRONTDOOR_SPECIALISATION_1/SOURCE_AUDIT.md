@@ -80,5 +80,6 @@ AX_SOLOBOLO_ODD_ZETA_EQUIVALENCE is a separate proposition-valued odd-zeta Gram 
 
 - Parent FRONTDOOR: retain its existing A-Tier evidence.
 - This specialization: B-Tier derivation only.
-- WX01–WX09: open unless separately proved and evidenced.
+- WX01–WX02 and WX04–WX09: open unless separately proved and evidenced.
+- WX03: formal consequence of the WX02 rank_lower interface; Derived_uncompiled.lean is prepared and wired into the opt-in package but has no native compilation evidence.
 - No Lean compilation, kernel audit, final certification, database admission, or publication is claimed for this specialization.
