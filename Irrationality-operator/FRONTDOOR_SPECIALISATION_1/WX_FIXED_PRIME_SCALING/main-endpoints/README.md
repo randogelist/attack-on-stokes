@@ -7,9 +7,20 @@ The canonical assembly module is [Endpoint_uncompiled.lean](Endpoint_uncompiled.
 | wxFixedPrimeScaling_of_kreinRank | Constructs WX_FIXED_PRIME_SCALING P W1 W2 from the actual WX01 and WX02 inputs |
 | wxFixedPrimeScaling_rank_lower | Quantitative lower bound on the intersection dimension along the same record's truncation |
 
-The three numbered supplications provide truncation, rank and limit proofs. The facade introduces no new premise and selects no second sequence. The record's truncation field is the h-index; the corresponding paper degree cutoff is K = 7h. WX02's rank_lower is now a derived theorem rather than a stored rank field; its source obligations remain explicit in WX02.
+The first three numbered supplications provide truncation, rank and limit proofs. The facade introduces no new premise and selects no second sequence. The record's truncation field is the h-index; the corresponding paper degree cutoff is K = 7h. WX02's rank_lower is now a derived theorem rather than a stored rank field; its source obligations remain explicit in WX02.
 
 The parent Main_uncompiled.lean imports this facade. The conditional receiver still accepts the WX03 record explicitly. The former Derived_uncompiled.lean remains a compatibility import.
+
+## Concrete WX01 route
+
+| Public declaration | Contract |
+|---|---|
+| wxFixedPrimeScaling_of_constructedResidue | WX03 record on WX01.constructed P using h=2*p+n+2 |
+| wxFixedPrimeScaling_constructed_rank_loss | h-p <= d |
+| wxFixedPrimeScaling_constructed_linear_lower | p+n+2 <= d |
+| wxFixedPrimeScaling_constructed_degree_bound | K=7*h <= 14*d |
+
+These declarations pull supplication_04. They preserve the actual WX01 residue rank bound and require no added research assumption beyond the existing WX02 input. The original generic constructor and main-chain choice remain unchanged. The standalone work-check includes both constructors.
 
 ## Standalone work-check target
 

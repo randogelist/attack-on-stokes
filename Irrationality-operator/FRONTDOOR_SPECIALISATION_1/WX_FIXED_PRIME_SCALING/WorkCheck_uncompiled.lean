@@ -48,4 +48,36 @@ example : W2.kappa p * ((7 * (wxFixedPrimeScaling_of_kreinRank P W1 W2).truncati
   wxFixedPrimeScaling_rank_lower P W1 W2 p n
 
 end
+section
+variable (P : PrimeFamily)
+variable (W2 : WX_KREIN_PADIC_INTERSECTION P (WX01.constructed P))
+variable (p : PrimeIndex P) (n : ℕ)
+
+#check wxFixedPrimeScaling_of_constructedResidue
+#check wxFixedPrimeScaling_constructed_rank_loss
+#check wxFixedPrimeScaling_constructed_linear_lower
+#check wxFixedPrimeScaling_constructed_degree_bound
+
+example : WX_FIXED_PRIME_SCALING P (WX01.constructed P) W2 :=
+  wxFixedPrimeScaling_of_constructedResidue P W2
+
+example : (wxFixedPrimeScaling_of_constructedResidue P W2).truncation p n =
+    2 * p.val + n + 2 := rfl
+
+example :
+    (wxFixedPrimeScaling_of_constructedResidue P W2).truncation p n - p.val ≤
+      W2.dimension p ((wxFixedPrimeScaling_of_constructedResidue P W2).truncation p n) :=
+  wxFixedPrimeScaling_constructed_rank_loss P W2 p n
+
+example : p.val + n + 2 ≤
+    W2.dimension p ((wxFixedPrimeScaling_of_constructedResidue P W2).truncation p n) :=
+  wxFixedPrimeScaling_constructed_linear_lower P W2 p n
+
+example : 7 * (wxFixedPrimeScaling_of_constructedResidue P W2).truncation p n ≤
+    14 * W2.dimension p
+      ((wxFixedPrimeScaling_of_constructedResidue P W2).truncation p n) :=
+  wxFixedPrimeScaling_constructed_degree_bound P W2 p n
+
+end
+
 end NumberTheory.FrontdoorSpecialisation1

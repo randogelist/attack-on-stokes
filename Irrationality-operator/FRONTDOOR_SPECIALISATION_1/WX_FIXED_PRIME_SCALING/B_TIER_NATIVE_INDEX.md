@@ -50,6 +50,10 @@ The canonical public assembly is [main-endpoints/Endpoint_uncompiled.lean](main-
 
 The facade additionally exports wxFixedPrimeScaling_rank_lower, proved by the supplication_02 bound fixedPrimeRankLower_at_truncation. It retains the full degree K = 7h along the exact WX03 record, with no second selector or additional premise. The ASCII-named [WorkCheck_uncompiled.lean](WorkCheck_uncompiled.lean) imports the facade alone and exercises this readout and every record field. See [main-endpoints/README.md](main-endpoints/README.md) for its exact native work-check target. All new code remains uncompiled.
 
+## Concrete WX01 rank-bound reuse
+
+The WX02 Derived_uncompiled.lean declaration WX_KREIN_PADIC_INTERSECTION.constructed_intersection_lower_bound proves h-p <= kreinResidueDimension P (WX01.constructed P) p h from the source dimension bound. WX03 supplication_04 uses it directly to construct h=2*p+n+2, and the facade exports the resulting record plus rank-loss, linear-growth and degree readouts. This avoids the generic choice of threshold and the quadratic padded-row bound, without changing the existing main-chain constructor. The upstream positivity and actual WX02 inhabitant remain open. No native compilation evidence is claimed.
+
 ## 1. Direct package index
 
 | ID | Native/project package | Reusable declarations or content | WX03 role | Evidence / limitation |

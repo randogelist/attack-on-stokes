@@ -49,6 +49,7 @@ The canonical entrypoint is [main-endpoints/Endpoint_uncompiled.lean](main-endpo
 | supplication_01 | [Truncation_uncompiled.lean](supplication_01/Truncation_uncompiled.lean) | fixedPrimeTruncation, fixedPrimeTruncation_pos, fixedPrimeTruncation_tendsto |
 | supplication_02 | [RankLower_uncompiled.lean](supplication_02/RankLower_uncompiled.lean) | fixedPrimeRankLower_at_truncation, fixedPrimeRankLower, fixedPrimeDimension_pos |
 | supplication_03 | [DimensionLimit_uncompiled.lean](supplication_03/DimensionLimit_uncompiled.lean) | fixedPrimeDimension_tendsto |
+| supplication_04 | [ConstructedResidue_uncompiled.lean](supplication_04/ConstructedResidue_uncompiled.lean) | explicit concrete selector, dimension rank loss, positivity and divergence |
 | main-endpoints | [Endpoint_uncompiled.lean](main-endpoints/Endpoint_uncompiled.lean) | wxFixedPrimeScaling_of_kreinRank, wxFixedPrimeScaling_rank_lower |
 
 The main chain imports:
@@ -64,6 +65,14 @@ The older [Derived_uncompiled.lean](Derived_uncompiled.lean) is retained solely 
 The parent Lake library registers only the WX03 subtree via its recursive glob; Lean uses a quoted identifier for the literal hyphenated directory.
 
 [B_TIER_NATIVE_INDEX.md](B_TIER_NATIVE_INDEX.md) records the indexed package reuse plan and the exact native dependency roles.
+
+## Concrete residue route — supplication_04
+
+[ConstructedResidue_uncompiled.lean](supplication_04/ConstructedResidue_uncompiled.lean) consumes the upstream WX02 theorem constructed_intersection_lower_bound for WX01.constructed P. For fixed p, use h = 2*p+n+2 and K=7*h. The actual dimension is at least h-p=p+n+2. In particular K <= 14*d. The bound also gives d/h >= 1-p/h, hence the lower asymptotic ratio is at least one, not an assertion of equality.
+
+The facade exposes wxFixedPrimeScaling_of_constructedResidue and the three corresponding exact quantitative readouts. This is a separate constructor on the concrete WX01 map; it is not definitionally the same selector as the generic wxFixedPrimeScaling_of_kreinRank. The existing main chain keeps the generic selector unchanged. Switching its dependent WX04 input requires explicit selection of this new route throughout that chain. No positive Gram, spectral limit or prime separation conclusion follows from this dimension bound.
+
+All source remains uncompiled. The new route assumes an inhabited WX02 record (in particular its source-dimension premise); it does not construct WX02.
 
 ## Interface caveat
 
