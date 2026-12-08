@@ -14,7 +14,7 @@ The current source contract is [Input_uncompiled.lean](Input_uncompiled.lean):
 
 WX_PRIME_COVARIANCE_MOMENT_RANK P ν
 
-For each finite injective prime tuple (v:\mathrm{Fin}(d)\to\mathcal P_0), rational (x>1), and cutoff (n), it requires one injective block (J:\mathrm{Fin}(d)\to\mathbb N), fixed before the complementary digits are sampled, such that (J_i\ge n) and for product-almost every code there is a real digit-block point (u) at which every denominator mass is positive and the covariance matrix has nonzero determinant.
+Given a finite injective prime tuple \(v:\mathrm{Fin}(d)\to\mathcal P_0\), a rational \(x>1\), and a cutoff \(n\), it requires one injective block \(J:\mathrm{Fin}(d)\to\mathbb N\), fixed before the complementary digits are sampled, such that \(J_i\ge n\) and for product-almost every code there is a real digit-block point \(u\) at which every denominator mass is positive and the covariance matrix has nonzero determinant.
 
 The matrix already defined in [Core_uncompiled.lean](../Core_uncompiled.lean) is
 
@@ -25,7 +25,7 @@ M_{i\ell}(c,u;J)=
 \left(\frac{1}{x-t}-\mathscr R_{p_i,c(u)}(x)\right)d\nu_{p_i}(t).
 \]
 
-The target is not merely pointwise nondegeneracy of a family of measures. Its quantifier requires a **single block (J)** for almost every frozen complement.
+The target is not merely pointwise nondegeneracy of a family of measures. Its quantifier requires a **single block \(J\)** for almost every frozen complement.
 
 ## 1. Native package index
 
@@ -55,7 +55,7 @@ LeanCutout/NativeMathlib/Mathlib433. Their source availability is established by
 The intended native chain is:
 
 1. Decompose a finite signed covariance combination into its Jordan positive and negative measures (N05-03).
-2. Multiply both by (t^{n+1}) using withDensity (N05-04). The no-atom-at-zero condition is what allows equality after this multiplication to recover equality away from zero and then on the whole interval.
+2. Multiply both by \(t^{n+1}\) using withDensity (N05-04). The no-atom-at-zero condition is what allows equality after this multiplication to recover equality away from zero and then on the whole interval.
 3. Vanishing of all tail moments gives equality of the integrals of every polynomial against the two weighted measures.
 4. Polynomial density on [0,1] (N05-05–N05-07), together with finite-measure continuity, gives equality of the measures by N05-08 or N05-09.
 5. The assumed linear independence of the original signed covariance measures forces the coefficient vector to be zero.
@@ -98,7 +98,7 @@ The current WX04 README proves a collapse diagnostic for the unscaled compactifi
 \qquad\text{for every fixed }p.
 \]
 
-For ν_p=δ_1, every positive deformation is still supported at t=1, so
+For \(\nu_p=\delta_1\), every positive deformation is still supported at \(t=1\), so
 
 \[
 R_{p,c}(x)=\frac1{x-1}
@@ -108,7 +108,7 @@ R_{p,c}(x)=\frac1{x-1}
 
 Thus every row of the WX05 covariance matrix is zero. No determinant argument, matrix-rank lemma, or Fubini step can repair this. The present spectral realization is obstructed before WX05.
 
-A positive WX05 instantiation requires WX04 to deliver more than “no atom at zero”: it must provide a **noncollapsed, prime-sensitive** family whose centered covariance measures satisfy the required linear-independence condition. A positive scale a_{p,K} in WX04 is only construction data until its limiting measures and prime separation are proved.
+A positive WX05 instantiation requires WX04 to deliver more than “no atom at zero”: it must provide a **noncollapsed, prime-sensitive** family whose centered covariance measures satisfy the required linear-independence condition. A positive scale \(a_{p,K}\) in WX04 is only construction data until its limiting measures and prime separation are proved.
 
 ## 5. Frozen quantifiers and a safe fallback route
 
