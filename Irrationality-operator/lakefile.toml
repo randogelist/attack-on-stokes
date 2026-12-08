@@ -140,6 +140,11 @@ roots = []
 globs = [
   "FRONTDOOR_SPECIALISATION_1.Core_uncompiled",
   "FRONTDOOR_SPECIALISATION_1.WX_PADIC_RESIDUE_MAP.Input_uncompiled",
+  "FRONTDOOR_SPECIALISATION_1.WX_PADIC_RESIDUE_MAP.Source_uncompiled",
+  "FRONTDOOR_SPECIALISATION_1.WX_PADIC_RESIDUE_MAP.Valuation_uncompiled",
+  "FRONTDOOR_SPECIALISATION_1.WX_PADIC_RESIDUE_MAP.Residue_uncompiled",
+  "FRONTDOOR_SPECIALISATION_1.WX_PADIC_RESIDUE_MAP.Kernel_uncompiled",
+  "FRONTDOOR_SPECIALISATION_1.WX_PADIC_RESIDUE_MAP.Assembly_uncompiled",
   "FRONTDOOR_SPECIALISATION_1.WX_KREIN_PADIC_INTERSECTION.Input_uncompiled",
   # WX03: recursive local glob discovers the hyphenated main-endpoints directory
   # and numbered supplications without parsing an escaped name in TOML.
