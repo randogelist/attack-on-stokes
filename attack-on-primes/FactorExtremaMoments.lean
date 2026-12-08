@@ -211,8 +211,20 @@ theorem GIBBS_ENTROPY_REFLECTION {n : ℕ} (hn : 0 < n)
     gibbsEntropy n (-s) = gibbsEntropy n s := by
   unfold gibbsEntropy
   rw [LOG_DIVISOR_MELLIN_REFLECTION hn s]
-  have h := LOG_DIVISOR_EXPECTATION_REFLECTION hn s
-  nlinarith
+  have hE :
+      Real.log (n : ℝ) - logDivisorExpectation n (-s) =
+        logDivisorExpectation n s := by
+    have h := LOG_DIVISOR_EXPECTATION_REFLECTION hn s
+    linarith
+  calc
+    s * Real.log (n : ℝ) + Real.log (divisorMellin n s) +
+        (-s) * logDivisorExpectation n (-s) =
+      Real.log (divisorMellin n s) +
+        s * (Real.log (n : ℝ) - logDivisorExpectation n (-s)) := by
+      ring
+    _ = Real.log (divisorMellin n s) +
+        s * logDivisorExpectation n s := by
+      rw [hE]
 
 /-- At zero parameter, entropy is the logarithm of the divisor count. -/
 theorem GIBBS_ENTROPY_ZERO (n : ℕ) :
