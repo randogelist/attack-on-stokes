@@ -1,0 +1,7 @@
+name = "Zeta7NativeKernel"
+version = "0.1.0"
+defaultTargets = ["Zeta7Native"]
+fixedToolchain = true
+
+[[lean_lib]]
+name = "Zeta7Native"
