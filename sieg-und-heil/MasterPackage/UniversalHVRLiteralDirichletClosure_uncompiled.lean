@@ -147,8 +147,7 @@ theorem regularizedDirichlet_anchor
     {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q)
     (b : ℝ) (hb : 0 ≤ b) : regularizedDirichlet χ (2 + (b : ℂ)) ≠ 0 := by
   apply regularizedDirichlet_nonzero_euler
-  norm_num [Complex.add_re]
-  linarith
+  norm_num [Complex.add_re] <;> linarith
 
 /-- All prefix limits start at n=2; the n=0 term is zero and
 the n=1 constant contribution is removed explicitly. -/
@@ -225,7 +224,10 @@ theorem LITERAL_CORRECTED_EULER_IDENTITY
     norm_num at hs
   have hL : DirichletCharacter.LFunction χ s ≠ 0 :=
     DirichletCharacter.LFunction_ne_zero_of_one_le_re χ (.inr hs1) hs.le
-  have ht := (tendsto_const_nhds.sub (correctedDirichletPrefix_tendsto χ s hs)).mul
+  have ht := ((tendsto_const_nhds :
+      Tendsto (fun _ : ℕ => actualCorrection q s) atTop
+        (𝓝 (actualCorrection q s))).sub
+      (correctedDirichletPrefix_tendsto χ s hs)).mul
     (tendsto_const_nhds :
       Tendsto (fun _ : ℕ => regularizedDirichlet χ s) atTop
         (𝓝 (regularizedDirichlet χ s)))
