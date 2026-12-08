@@ -1,9 +1,9 @@
 {
-  "schema": "factor-extrema-monster-uncompiled-extension-index-v4",
+  "schema": "factor-extrema-monster-uncompiled-extension-index-v5",
   "classification": "PREPARED_UNCOMPILED",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "source_commit": "ca53b21fcf6483f0e207148a962c1f10ea9b502b",
+  "source_commit": "6b595d47757301151c41e4c90253cea7d9e6bd56",
   "active_verified_candidate_unchanged": {
     "source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
     "request_id": "monster-a-tier-propdata-eef10a42-e01-r1",
@@ -95,12 +95,30 @@
       "PeelPath(n), WellFoundedPeelPath(n), and OrderedPrimeFactorization(n) form an exact equivalence triangle for every n"
     ]
   },
+  "lake_targets": {
+    "registered": true,
+    "source_modules": [
+      "+FactorExtremaMonsterExpanded_uncompiled:leanArts",
+      "+FactorExtremaMonsterAllPaths_uncompiled:leanArts",
+      "+FactorExtremaMonsterPathIsomorphism_uncompiled:leanArts"
+    ],
+    "work_checks": [
+      "+FactorExtremaMonsterExpandedWorkCheck_uncompiled:leanArts",
+      "+FactorExtremaMonsterAllPathsWorkCheck_uncompiled:leanArts",
+      "+FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled:leanArts"
+    ],
+    "preferred_order": [
+      "+FactorExtremaMonsterExpandedWorkCheck_uncompiled:leanArts",
+      "+FactorExtremaMonsterAllPathsWorkCheck_uncompiled:leanArts",
+      "+FactorExtremaMonsterPathIsomorphismWorkCheck_uncompiled:leanArts"
+    ]
+  },
   "execution": {
     "assistant_local_lean_or_lake": false,
     "github_hosted_lean": false,
     "native_worker_assigned_for_these_files": false,
     "request_submitted_for_these_files": false,
-    "lake_targets_registered": false
+    "lake_targets_registered": true
   },
   "evidence_boundary": {
     "prepared_code_is_verified_proof": false,
