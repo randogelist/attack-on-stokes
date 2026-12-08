@@ -111,8 +111,9 @@ theorem QUALITATIVE_WINDOWS_IFF_DICKSON_GOLDBACH :
     have hW := STRONG_GOLDBACH_IFF_ALL_RANGE_WEIGHTED_POSITIVE.mp hG
     exact ⟨X, hkX, (fun N _hNk h4 he => hW N h4 he), hA⟩
 
-def qualitativeWindowDefect (k X : ℕ) : ℝ :=
-  if QualitativeWindowValid k X then 0 else 1
+def qualitativeWindowDefect (k X : ℕ) : ℝ := by
+  classical
+  exact if QualitativeWindowValid k X then 0 else 1
 
 theorem qualitativeWindowDefect_nonneg (k X : ℕ) :
     0 ≤ qualitativeWindowDefect k X := by
