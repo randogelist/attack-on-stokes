@@ -1,44 +1,74 @@
 {
-  "schema": "attack-on-stokes-a-tierable-global-audit-targets-v1",
-  "version": "1.2.0",
+  "schema": "attack-on-stokes-a-tierable-global-audit-targets-v2",
+  "version": "2.0.0",
   "branch": "main",
-  "classification": "PREPARED_SOURCE_ONLY",
+  "classification": "SOURCE_AND_REQUEST_REGISTRY",
   "project_goal_changed": false,
-  "worker_assigned": false,
-  "compile_request_created": false,
+  "new_worker_assigned_by_this_manifest": false,
+  "new_compile_request_created_by_this_manifest": false,
+  "status_poll_performed": false,
   "local_lean_run": false,
   "kernel_audit_run": false,
   "evidence_promotion": false,
   "targets": [
     {
-      "id": "AT-AUDIT-MASTER-V13",
+      "id": "AT-AUDIT-MASTER-V16",
       "package": "sieg-und-heil",
-      "target": "+MasterPackage.CurrentTopDownAuditV13:leanArts",
-      "source": "sieg-und-heil/MasterPackage/CurrentTopDownAuditV13.lean",
-      "classification": "CURRENT_MASTERPACKAGE_DEPENDENCY_AUDIT",
+      "target": "+MasterPackage.CurrentTopDownAuditV16:leanArts",
+      "source": "sieg-und-heil/MasterPackage/CurrentTopDownAuditV16.lean",
+      "classification": "CURRENT_MASTERPACKAGE_UNIFORM_TRUNCATION_AUDIT",
       "scope": [
-        "six-sector minimal AX normal form",
-        "AHVR to GP pointwise equivalence boundary",
-        "exact GP trace to HVR Hausdorff coordinate identification",
+        "native Cayley minimal carrier",
+        "six-sector AHVR normal form",
+        "canonical GP and HVR coordinates from one Hausdorff tower",
         "theoremic HVR to derived BKQR rib",
         "exact BKQR to Herglotz marked-coordinate sampling",
         "theoremic Herglotz to BKQR direction",
-        "one-way BKQR to Herglotz analytic reconstruction frontier",
-        "generic and registered PublicFrontdoorV13 capstones",
-        "FrontierV5 obligation normal form"
+        "finite BKQR coordinate representation for every truncation",
+        "uniform full-profile approximation in the cutoff variable",
+        "target-truncation convergence",
+        "theoremic BKQR to Herglotz passage from controlled truncations",
+        "PublicFrontdoorV16 and FrontierV8 capstones"
       ],
-      "source_status": "prepared",
-      "submission_status": "NOT_SUBMITTED",
+      "source_status": "prepared_and_published",
+      "submission": {
+        "request_id": "master-current-v16-c163131e-e02-r1",
+        "source_commit": "c163131ef1cb6621578e6b57dc4d9b33192631c7",
+        "scheduler_commit": "8c4560babab8742fde257698ceafb1857ab605cb",
+        "worker": "leaner-e-02",
+        "state": "SUBMITTED",
+        "terminal_result": "UNKNOWN"
+      },
       "expected_terminal_state": "FINISHED native work check only",
       "not_claimed": [
         "existence of the six sector packet",
-        "AHVR to GP proof",
-        "GP to HVR native object identification",
-        "BKQR to Herglotz analytic reconstruction",
+        "AHVR to canonical GP proof",
+        "construction of the intended marked-coordinate sampling",
+        "construction of finite truncations with uniform tails",
         "unconditional Challenger proof",
         "final certification",
         "database admission",
         "theorem-binary publication"
+      ]
+    },
+    {
+      "id": "AT-AUDIT-MASTER-V13-HISTORICAL-STAGE",
+      "package": "sieg-und-heil",
+      "target": "+MasterPackage.CurrentTopDownAuditV13:leanArts",
+      "source": "sieg-und-heil/MasterPackage/CurrentTopDownAuditV13.lean",
+      "classification": "SAMPLING_STAGE_PREDECESSOR",
+      "scope": [
+        "six-sector minimal normal form",
+        "marked-coordinate Herglotz to BKQR theorem",
+        "one-way opaque BKQR to Herglotz frontier",
+        "PublicFrontdoorV13 and FrontierV5"
+      ],
+      "source_status": "prepared_historical_stage",
+      "submission_status": "NOT_SUBMITTED_IN_THIS_MANIFEST",
+      "not_claimed": [
+        "current V16 dependency surface",
+        "uniform truncation reconstruction",
+        "native work pass"
       ]
     },
     {
@@ -57,10 +87,36 @@
         "Weil shifted-margin TPC admissions",
         "Goldbach parity-energy identity and receivers"
       ],
+      "not_claimed": [
+        "current minimal V16 dependency surface",
+        "unconditional Challenger proof",
+        "final certification",
+        "database admission",
+        "theorem-binary publication"
+      ]
+    },
+    {
+      "id": "AT-AUDIT-MINFAC-ANALYTIC",
+      "package": "attack-on-primes",
+      "target": "+MinFacGPAnalyticWorkCheck:leanArts",
+      "source": "attack-on-primes/MinFacGPAnalyticWorkCheck.lean",
+      "classification": "UNIVERSAL_ANALYTIC_MINFAC_AUDIT",
+      "scope": [
+        "least factor as divisor-spectrum ground state",
+        "finite-rank divisor covariance kernel",
+        "normalized variance convergence",
+        "free-energy recovery",
+        "Gibbs-mean recovery",
+        "exact logarithmic-slope equals Gibbs-mean identity",
+        "consolidated universal analytic minFac capstone"
+      ],
+      "source_status": "prepared",
+      "submission_status": "NOT_SUBMITTED",
       "expected_terminal_state": "FINISHED native work check only",
       "not_claimed": [
-        "current minimal V13 dependency surface",
-        "unconditional Challenger proof",
+        "computational compression",
+        "finite-parameter ceiling theorem",
+        "record-prime factor value",
         "final certification",
         "database admission",
         "theorem-binary publication"
@@ -78,7 +134,6 @@
         "physical exclusion to selected-GGH bridge",
         "MMSM per-cell and all-cell assembly"
       ],
-      "expected_terminal_state": "FINISHED native work check only",
       "not_claimed": [
         "native action-domain identification",
         "Gaussian zero-defect estimate",
@@ -106,7 +161,6 @@
         "raw normalized HVR moment obstruction"
       ],
       "historical_receipts": "Historical work-checks exist only for exact earlier source revisions; they do not verify current main.",
-      "expected_terminal_state": "FINISHED native work check only",
       "not_claimed": [
         "universal automorphic weighted L2 estimate",
         "all-automorphic exact coverage",
@@ -131,7 +185,6 @@
         "finite prime-Laguerre bound iff PLSI",
         "selected Dedekind-Universal-Grand-PLSI master closure"
       ],
-      "expected_terminal_state": "FINISHED native work check only",
       "not_claimed": [
         "LocalZeroDomination",
         "actual all-automorphic Satake coverage",
@@ -147,9 +200,11 @@
     "MasterPackage V10": "SUBMITTED / UNKNOWN",
     "MasterPackage Frontier V3": "SUBMITTED / UNKNOWN",
     "MasterPackage V12": "NOT_SUBMITTED according to its source register",
-    "MasterPackage V13": "NOT_SUBMITTED in this manifest"
+    "MasterPackage V13": "NOT_SUBMITTED in the predecessor manifest",
+    "MasterPackage V16": "SUBMITTED / UNKNOWN",
+    "analytic minFac": "NOT_SUBMITTED"
   },
-  "future_submission_contract": {
+  "submission_contract": {
     "scheduler_repository": "randogelist/test",
     "scheduler_branch": "main",
     "immutable_request_required": true,
