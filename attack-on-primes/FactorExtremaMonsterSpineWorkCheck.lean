@@ -5,7 +5,7 @@ import FactorExtremaMonsterSpine
 
 The `dummySpecification` below is tagged architecture-only. Every gate
 statement is `True`; it checks only that the five typeclass gates feed the
-explicit spine and root closure. It carries no mathematical evidence for a
+explicit spine and generic receiver. It carries no mathematical evidence for a
 concrete Monster theorem and must never be promoted as a gate construction.
 -/
 
@@ -45,7 +45,7 @@ instance dummyExplicitCollapseGate (n : ℕ) :
 
 example {n : ℕ} (hn : 1 < n) :
     MonsterConclusion (dummySpecification n) :=
-  MONSTER_THEOREM hn (dummySpecification n)
+  MONSTER_THEOREM_FROM_GATES hn (dummySpecification n)
 
 end WorkCheck
 end Monster
@@ -61,7 +61,7 @@ end FactorExtrema
 #check @FactorExtrema.Monster.MonsterConclusion
 #check @FactorExtrema.Monster.MONSTER_THEOREM_CONDITIONAL_FORMAL_CLOSURE
 #check @FactorExtrema.Monster.MONSTER_CONCLUSION_IFF_SPINE
-#check @FactorExtrema.Monster.MONSTER_THEOREM
+#check @FactorExtrema.Monster.MONSTER_THEOREM_FROM_GATES
 
 #print axioms FactorExtrema.Monster.MONSTER_THEOREM_CONDITIONAL_FORMAL_CLOSURE
-#print axioms FactorExtrema.Monster.MONSTER_THEOREM
+#print axioms FactorExtrema.Monster.MONSTER_THEOREM_FROM_GATES
