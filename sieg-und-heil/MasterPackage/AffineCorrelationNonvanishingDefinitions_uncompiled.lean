@@ -1,0 +1,55 @@
+import MasterPackage.AffinePrimePowerNativeBoundV32
+
+set_option autoImplicit false
+noncomputable section
+
+namespace MasterPackage.AffineCorrelationNonvanishingDefinitions
+
+open MasterPackage.ChallengerDefinitions
+
+/--
+Positive upper correlation mass: a fixed positive proportion of the cutoff
+is attained along arbitrarily large cutoffs. The lower bound may depend on S.
+-/
+def PositiveUpperCorrelationMass (S : FiniteAffineSystem) : Prop :=
+  ∃ δ : ℝ, 0 < δ ∧
+    ∀ N : ℕ, ∃ X : ℕ,
+      N ≤ X ∧ 1 ≤ X ∧
+        δ ≤ S.weightedCorrelation X / (X : ℝ)
+
+/--
+The affine non-vanishing input proposed as the intermediate target between
+weighted affine correlations and qualitative simultaneous-prime existence.
+-/
+def AFFINE_CORRELATION_NONVANISHING : Prop :=
+  ∀ S : FiniteAffineSystem, S.Eligible →
+    PositiveUpperCorrelationMass S
+
+/-- The non-vanishing condition is weaker than a prescribed positive limit. -/
+theorem positive_limit_implies_positive_upper_mass
+    (S : FiniteAffineSystem) (σ : ℝ) (hσ : 0 < σ)
+    (hlim : Tendsto
+      (fun X : ℕ => S.weightedCorrelation X / (X : ℝ))
+      atTop (𝓝 σ)) :
+    PositiveUpperCorrelationMass S := by
+  refine ⟨σ / 2, by linarith, ?_⟩
+  intro N
+  obtain ⟨N₀, hN₀⟩ := (Metric.tendsto_atTop.mp hlim)
+    (σ / 2) (by linarith)
+  obtain ⟨X, hX⟩ := exists_nat_ge (max N N₀)
+  have hNX : N ≤ X := (le_max_left N N₀).trans hX
+  have hN₀X : N₀ ≤ X := (le_max_right N N₀).trans hX
+  have hdist := hN₀ X hN₀X
+  have hlow :
+      σ / 2 < S.weightedCorrelation X / (X : ℝ) := by
+    have h' : |S.weightedCorrelation X / (X : ℝ) - σ| < σ / 2 := by
+      simpa [Real.dist_eq] using hdist
+    exact (abs_lt.mp h').1.trans (by linarith)
+  have hXpos : 1 ≤ X := by
+    by_contra h
+    have : X = 0 := by omega
+    subst X
+    simp [FiniteAffineSystem.weightedCorrelation] at hlow
+  exact ⟨X, hNX, hXpos, le_of_lt hlow⟩
+
+end MasterPackage.AffineCorrelationNonvanishingDefinitions
