@@ -1,3 +1,3 @@
-import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_PRIME_FIELD_POWER_SUM.«main-endpoints».Contract
+import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_PRIME_FIELD_POWER_SUM.«main-endpoints».Endpoint
 
-/-! Public facade for AX01; conditional work-check candidate. -/
+/-! AX01 public facade: contract and theorem-backed native supplier. -/

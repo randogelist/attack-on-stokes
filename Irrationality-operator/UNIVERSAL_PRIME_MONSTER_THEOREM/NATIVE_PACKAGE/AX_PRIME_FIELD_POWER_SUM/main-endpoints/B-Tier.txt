@@ -1,8 +1,31 @@
 AX01 — Power-sum cancellation
-Status: B_TIER_PLANNED
-Requires: CORE
-Proposed public exports: prime_field_power_sum_zero
-References: E01 E02 E05 E06 E07 E08 C01 (package-root endpoints/B-Tier.txt)
-S1 Zero exponent: For k=0, sum of 1 over K equals q cast into K, hence zero. Includes 0^0=1.
-S2 Nontrivial multiplier: For 0<k<q-1, X^k-1 is nonzero of degree k. Root counting produces t!=0 with t^k!=1; otherwise at least q-1 roots.
-S3 Reindexing: Multiplication by t permutes K, so S=sum x^k=t^k*S. Cancel 1-t^k to get S=0. No primitive-root theorem required.
+Status: PUBLIC_NATIVE_ENDPOINT_PREPARED_UNVERIFIED
+Requires: CORE (through existing Contract.lean)
+Public contract: PowerSumCancellation q
+Public exports: ax01_native; prime_field_power_sum_zero
+Provider: supplication_03/NativeProvider.lean
+Facade: SUB_PACKAGE_MAIN.lean -> main-endpoints/Endpoint.lean
+Compatibility: supplication_03/NativeProvider_uncompiled.lean retains
+  powerSumCancellation_native_candidate with exactly its previous signature.
+References: E01 E02 E05 E06 E07 E08 C01 E23 (package-root endpoints/B-Tier.txt).
+
+E23: FiniteField.sum_pow_lt_card_sub_one, specialized to ZMod q with
+ZMod.card. This direct supply supersedes the earlier independent S1-S3
+multiplier construction. The original supplication index is retained as
+alternative mathematical derivation, not unresolved hypotheses.
+No research axiom or additional mathematical premise is introduced.
+
+Previous verified provider:
+  UniversalPrimeMonsterTheorem.powerSumCancellation_native_candidate
+  Source: 2a216a7d3421774919e03413363a73861efc2610
+  Evidence: ../../../UNCONDITIONAL_FORMAL_CLOSURE.json
+  Request: universal-prime-monster-native-2a216a7d-e01-r2
+  Axioms: propext, Classical.choice, Quot.sound
+  Job: https://github.com/randogelist/test/actions/runs/48172730363/job/147854791283
+
+New exact work-check module: UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_PRIME_FIELD_POWER_SUM.AX01WorkCheck
+Target: +UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_PRIME_FIELD_POWER_SUM.AX01WorkCheck:leanArts
+Worker: leaner-e-01 (previously explicitly assigned; AX01 scope)
+The new facade and signatures are prepared, not yet verified.
+Previous full-root native pass remains bound to its original revision.
+No final certification or publication of a compiled theorem-binary is claimed.

@@ -3,17 +3,12 @@ import UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_PRIME_FIELD_POWER_SUM.S
 set_option autoImplicit false
 noncomputable section
 
-open Polynomial
-open scoped BigOperators
-
 namespace UniversalPrimeMonsterTheorem
 
-/-- Prepared direct discharge of AX01 using the existing pinned finite-field
-power-sum theorem. No native work result is claimed. -/
+/-- Compatibility declaration for the existing verified-root import path.
+Use ax01_native in new assembly code. The type is unchanged. -/
 theorem powerSumCancellation_native_candidate
-    (q : ℕ) [Fact q.Prime] : PowerSumCancellation q := by
-  intro k hk
-  exact FiniteField.sum_pow_lt_card_sub_one (ZMod q) k
-    (by simpa only [ZMod.card] using hk)
+    (q : ℕ) [Fact q.Prime] : PowerSumCancellation q :=
+  ax01_native q
 
 end UniversalPrimeMonsterTheorem
