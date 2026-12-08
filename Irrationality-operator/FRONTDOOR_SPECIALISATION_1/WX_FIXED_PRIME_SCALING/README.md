@@ -2,32 +2,58 @@
 
 **Spine endpoint:** WX03  
 **Batch:** Prime-local spectral construction  
-**Status:** OPEN — B-Tier research obligation; not Lean-verified.
-
-**Native package index:** [B_TIER_NATIVE_INDEX.md](B_TIER_NATIVE_INDEX.md). This indexes reusable packages and records the WX02 ⇒ WX03 derived route.
+**Status:** DERIVED CONDITIONAL BRIDGE PREPARED — uncompiled; not an independent source-level arithmetic obligation.
 
 ## Exact obligation
 
-Construct a growing sequence of admissible truncations \(K\to\infty\) for each fixed prime \(p\in\mathcal P_0\), with
+The interface asks, for each fixed prime \(p\in\mathcal P_0\), for truncations \(K_p(n)\to\infty\) such that
 
 \[
-\dim W_{p,K}\to\infty.
+\dim W_{p,K_p(n)}\to\infty.
 \]
 
-This is a separate obligation. The cited outer-range local theorem has \(K/2<p\le K\), and the explicit determinant theorem uses \(K=2p-1\). Neither statement alone gives a fixed-\(p\), \(K\to\infty\) family.
+The WX02 interface already supplies
 
-The inner-range multi-pole results may help, but their exact hypotheses must be checked before using them for fixed \(p\).
+\[
+\kappa_p>0,\qquad
+\exists h_0(p)\ \forall h\ge h_0(p):
+\quad
+7\kappa_p h\le\dim W_{p,7h}.
+\]
+
+Choose
+
+\[
+h_p(n)=h_0(p)+n+2,\qquad K_p(n)=7h_p(n).
+\]
+
+Then \(K_p(n)\to\infty\) and
+
+\[
+\dim W_{p,K_p(n)}
+\ge 7\kappa_p h_p(n)
+\longrightarrow\infty.
+\]
+
+Thus WX03 follows from the quantitative rank estimate already required by WX02. No second prime-distribution theorem is needed, and no uniformity of \(h_0(p)\) or \(\kappa_p\) across primes is required.
+
+## Prepared bridge
+
+[Derived_uncompiled.lean](Derived_uncompiled.lean) constructs the WX03 record from WX02 using the explicit truncation above. It introduces no research axiom and is not compiled or native-verified.
+
+[B_TIER_NATIVE_INDEX.md](B_TIER_NATIVE_INDEX.md) records the indexed package reuse plan and the exact native dependency roles.
+
+## Interface caveat
+
+The current WX02 Lean interface states the lower bound for every sufficiently large \(h\). If the source construction only provides a cofinal *admissible* subsequence, WX02 must encode that admissibility and a cofinal selector explicitly. Do not silently strengthen a sparse source result to all \(h\).
 
 ## Dependency contract
 
-- Inputs: WX_PADIC_RESIDUE_MAP; WX_KREIN_PADIC_INTERSECTION.
-- Downstream: WX_PRIME_LOCAL_SPECTRAL_LIMIT
+- Inputs: WX_PADIC_RESIDUE_MAP and WX_KREIN_PADIC_INTERSECTION.
+- Derived endpoint: WX_FIXED_PRIME_SCALING.
+- Downstream: WX_PRIME_LOCAL_SPECTRAL_LIMIT.
 - Parent target: FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE.
-
-## First proof task
-
-Keep p fixed and let K grow; provide a single explicitly specified family. The outer-prime bounds K/2 < p ≤ K and K=2p-1 cannot be replayed as fixed-prime limits.
 
 ## Evidence boundary
 
-This folder reserves one endpoint of the existing spine; it declares no new axiom and claims no proof or compilation. See [WX register](../WX_OBLIGATIONS.md), [proof spine](../PROOF_SPINE.md), and [source audit](../SOURCE_AUDIT.md).
+The implication WX02 ⇒ WX03 is prepared as Lean source but remains uncompiled. The substantive source-side obligation is still the WX02 rank estimate for the actual positive/residue-kernel intersection. No proof, compilation, or A-Tier status is claimed for that estimate.
