@@ -211,6 +211,12 @@ name = "FactorExtremaMonsterCanonicalExact"
 name = "FactorExtremaMonsterCanonicalExactWorkCheck"
 
 [[lean_lib]]
+name = "FactorExtremaMonsterTerminal"
+
+[[lean_lib]]
+name = "FactorExtremaMonsterTerminalWorkCheck"
+
+[[lean_lib]]
 name = "MersenneShortenedHarness"
 
 [[lean_lib]]
