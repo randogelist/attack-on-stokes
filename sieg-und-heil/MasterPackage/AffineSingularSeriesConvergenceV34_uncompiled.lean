@@ -298,6 +298,20 @@ theorem NATIVE_AFFINE_SINGULAR_SERIES_SECTOR :
     AffineSingularSeriesSector :=
   ELIGIBLE_SINGULAR_SERIES_CONVERGES
 
+/-- Use genuine convergence, not totalized tprod, to construct stripping. -/
+theorem NATIVE_AFFINE_STRIPPING_OF_GENUINE_CONVERGENCE :
+    AffinePrimePowerStrippingV31.AffinePrimePowerStrippingProvider :=
+  NATIVE_STRIPPING_OF_POSITIVE_SINGULAR_SERIES
+    (fun S hEligible =>
+      (ELIGIBLE_SINGULAR_SERIES_CONVERGES_AND_POSITIVE S hEligible).2)
+
+/-- The normalized correlation directly reconstructs the affine-tail law. -/
+theorem NORMALIZED_AFFINE_CORRELATION_TO_AFFINE_TAIL
+    (h : AffineNormalizedCorrelationSector) :
+    AffineTailPrimeCountPositiveSector :=
+  AffinePrimePowerStrippingV31.AFFINE_CORRELATION_AND_STRIPPING_TO_AFFINE_TAIL
+    h NATIVE_AFFINE_STRIPPING_OF_GENUINE_CONVERGENCE
+
 /-- The only conjectural part of the full affine law is its correlation. -/
 theorem AFFINE_HARDY_LITTLEWOOD_IFF_NORMALIZED_CORRELATION :
     AffineSector ↔ AffineNormalizedCorrelationSector :=
@@ -309,16 +323,15 @@ theorem AFFINE_HARDY_LITTLEWOOD_IFF_NORMALIZED_CORRELATION :
 theorem NORMALIZED_AFFINE_CORRELATION_TO_DICKSON
     (h : AffineNormalizedCorrelationSector) :
     FiniteAffineSystem.DicksonConjecture :=
-  AFFINE_HARDY_LITTLEWOOD_TO_DICKSON_NATIVE
-    (AFFINE_HARDY_LITTLEWOOD_IFF_NORMALIZED_CORRELATION.mpr h)
+  AFFINE_TAIL_PRIME_COUNT_POSITIVE_TO_DICKSON
+    (NORMALIZED_AFFINE_CORRELATION_TO_AFFINE_TAIL h)
 
 /-- Literal TPC from the normalized affine correlation alone. -/
 theorem NORMALIZED_AFFINE_CORRELATION_TO_TPC
     (h : AffineNormalizedCorrelationSector) :
     AttackOnTPC.TwinPrimeConjecture :=
-  HARDY_LITTLEWOOD_FIXED_SHIFT_TO_TPC
-    (AFFINE_HARDY_LITTLEWOOD_TO_FIXED_SHIFT
-      (AFFINE_HARDY_LITTLEWOOD_IFF_NORMALIZED_CORRELATION.mpr h))
+  AffineTailTwinReductionV30.AFFINE_TAIL_TO_TWIN_PRIME
+    (NORMALIZED_AFFINE_CORRELATION_TO_AFFINE_TAIL h)
 
 open SectorIdentity
 open GPTraceMomentRib
@@ -349,3 +362,6 @@ end MasterPackage.AffineSingularSeriesConvergenceV34
 #print axioms MasterPackage.AffineSingularSeriesConvergenceV34.AFFINE_HARDY_LITTLEWOOD_IFF_LITERAL_GP
 #print axioms MasterPackage.AffineSingularSeriesConvergenceV34.LITERAL_AFFINE_GP_TO_TPC
 #print axioms MasterPackage.AffineSingularSeriesConvergenceV34.LITERAL_AFFINE_GP_TO_DICKSON
+
+#print axioms MasterPackage.AffineSingularSeriesConvergenceV34.NATIVE_AFFINE_STRIPPING_OF_GENUINE_CONVERGENCE
+#print axioms MasterPackage.AffineSingularSeriesConvergenceV34.NORMALIZED_AFFINE_CORRELATION_TO_AFFINE_TAIL
