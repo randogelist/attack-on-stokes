@@ -97,7 +97,7 @@ worker:     leaner-e-01
 target:     +MasterPackage.CurrentTopDownAuditV34Stage1A_uncompiled:leanArts
 ```
 
-At the single request-bound observation, the scheduler run was in progress.
+At the single request-bound observation, the scheduler job was queued.
 Compiler and terminal state remain unknown; no V34 work pass is inferred.
 
 ---
@@ -110,10 +110,12 @@ The intended native order is:
 Stage 1A
 -> Stage 1B
 -> Stage 1C
+-> Stage 1D finite-local obstruction
 -> Stage 2A
 -> Stage 2B
 -> Stage 2C
 -> Stage 3 provider/front-door audit
+-> finite-local affine normal-form audit
 ```
 
 ### Stage 1A — primitive coefficients and local envelope
@@ -180,6 +182,37 @@ localRootCount(p) = number of forms
 ```
 
 for sufficiently large primes, with both cardinal inequalities internal.
+
+### Stage 1D — exact finite local admissibility
+
+```lean
+MasterPackage.FiniteLocalObstruction_uncompiled
+MasterPackage.CurrentTopDownAuditV34Stage1D_uncompiled
+```
+
+```text
+source: SOURCE PREPARED / UNCOMPILED
+audit:  SOURCE PREPARED / UNCOMPILED
+state:  NOT SUBMITTED
+```
+
+It isolates the exact finite criterion:
+
+```text
+Admissible(S)
+  <-> every coefficient pair is primitive
+      and every prime p <= number of forms passes the local test
+```
+
+and therefore:
+
+```text
+Eligible(S) <-> FiniteEligibleCheck(S).
+```
+
+The source explicitly unfolds affine evaluation before modular cancellation and
+avoids brittle `push_neg` normalization in the avoiding-residue construction.
+It imports neither V32 nor V33.
 
 ### Stage 2A — local singular-factor estimates
 
@@ -265,6 +298,24 @@ explicit one-point realization
 The affine singular-series and stripping inputs are reconstructed theoremically
 from the staged arithmetic.
 
+### Finite-local affine normal form
+
+```lean
+MasterPackage.AffineFiniteLocalNormalFormV34_uncompiled
+MasterPackage.CurrentTopDownAuditV34FiniteLocal_uncompiled
+```
+
+This layer is routed through the staged Stage-2 facade and records:
+
+```text
+Affine Hardy--Littlewood
+  <-> finite-local normalized affine correlation
+
+finite-local normalized correlation -> affine tail
+finite-local normalized correlation -> Dickson
+finite-local normalized correlation -> Twin Prime
+```
+
 No V34 declaration is promoted beyond the active Stage 1A request.
 
 ---
@@ -308,7 +359,7 @@ in the assistant workspace.
 
 ```text
 V33 native work pass:        ESTABLISHED
-V34 Stage 1A:                IN PROGRESS AT SINGLE OBSERVATION
+V34 Stage 1A:                QUEUED AT SINGLE OBSERVATION
 V34 Stage 1A terminal result: UNKNOWN
 V34 Stage 1A native pass:    NOT ESTABLISHED
 
