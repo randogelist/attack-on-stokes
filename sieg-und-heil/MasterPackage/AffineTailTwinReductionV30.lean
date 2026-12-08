@@ -37,7 +37,8 @@ theorem twinPair_nonempty :
 theorem twinPair_admissible :
     (pairPattern 2).Admissible := by
   intro p hp
-  refine ⟨p - 1, Nat.sub_lt hp.pos (by norm_num), ?_⟩
+  have hp2 : 2 ≤ p := hp.two_le
+  refine ⟨p - 1, by omega, ?_⟩
   intro L hL
   change L ∈
     ((pairPattern 2).shifts.image
@@ -47,7 +48,7 @@ theorem twinPair_admissible :
     simpa [pairPattern] using hh
   rcases hh' with rfl | rfl
   · change (p - 1) % p ≠ 0
-    rw [Nat.mod_eq_of_lt (Nat.sub_lt hp.pos (by norm_num))]
+    rw [Nat.mod_eq_of_lt (by omega)]
     omega
   · change (p - 1 + 2) % p ≠ 0
     have heq : p - 1 + 2 = p + 1 := by
