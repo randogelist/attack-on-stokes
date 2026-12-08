@@ -65,28 +65,6 @@ def rationalMomentCoefficient
   ∑ j ∈ Finset.range J,
     (if hj : j<J then rationalNodeMidpoint P j hj else 0)/(J:ℚ)
 
-theorem rationalMomentCoefficient_nonneg
-    {T : ℝ} {N k J : ℕ}
-    (P : GaussianNodeIntervalTable T N k J)
-    (hJ : 0<J) (hT : 1≤T) :
-    0≤rationalMomentCoefficient P := by
-  unfold rationalMomentCoefficient
-  apply Finset.sum_nonneg
-  intro j hj
-  by_cases h : j<J
-  · simp [h]
-    unfold rationalNodeMidpoint
-    have hnode := (P.node j h).lower_le_value
-    have hzero : (P.node j h).lower_nonneg := by
-      exact (by
-        have hreal : (0:ℝ)≤((P.node j h).lower:ℚ) :=
-          le_trans (by positivity) hnode
-        exact_mod_cast hreal)
-    have hupper : 0≤(P.node j h).upper :=
-      le_trans hzero (P.node j h).ordered
-    positivity
-  · simp [h]
-
 /-- Every generated unit-quadrature coefficient is the coercion of
     its exact rational midpoint sum. -/
 theorem RATIONAL_MOMENT_COEFFICIENT_EQ
@@ -95,24 +73,33 @@ theorem RATIONAL_MOMENT_COEFFICIENT_EQ
     (hT : 1≤T) (hJ : 0<J) :
     (P.toCertifiedMomentQuadrature hT hJ).toMomentEntry.coefficient =
       (rationalMomentCoefficient P:ℚ) := by
-  have hJr : (J:ℝ)≠0 := by exact_mod_cast (Nat.ne_of_gt hJ)
-  have hJq : (J:ℚ)≠0 := by exact_mod_cast (Nat.ne_of_gt hJ)
+  have hJr : (J:ℝ)≠0 := by exact_mod_cast (Nat.ne_of_gt hJ).symm
+  have hJq : (J:ℚ)≠0 := by exact_mod_cast (Nat.ne_of_gt hJ).symm
+  have hterm (j : ℕ) (hj : j<J) :
+      (1/(J:ℝ)) • P.midpointValue j hj =
+        ((rationalNodeMidpoint P j hj/(J:ℚ):ℚ):ℂ) := by
+    rw [rationalNodeMidpoint_complex]
+    rw [smul_eq_mul]
+    norm_cast
+    field_simp [hJr,hJq]
+    <;> ring
   unfold MomentEntry.coefficient CertifiedMomentQuadrature.toMomentEntry
     GaussianNodeIntervalTable.toCertifiedMomentQuadrature
   change unitQuadrature J
       (fun j => if hj : j<J then P.midpointValue j hj else 0) = _
   unfold unitQuadrature rationalMomentCoefficient
-  rw [Finset.sum_div]
-  apply Finset.sum_congr rfl
-  intro j hj
-  have hj' : j<J := Finset.mem_range.mp hj
-  simp only [dif_pos hj']
-  rw [rationalNodeMidpoint_complex]
-  · simp only [one_div,smul_eq_mul]
-    norm_cast
-    field_simp [hJr,hJq]
-    <;> ring
-  · exact hj'
+  calc
+    _ = ∑ j∈Finset.range J,
+        (if hj : j<J then
+          ((rationalNodeMidpoint P j hj/(J:ℚ):ℚ):ℂ) else 0) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      have hj' : j<J := Finset.mem_range.mp hj
+      simp only [dif_pos hj']
+      exact hterm j hj'
+    _ = ((∑ j∈Finset.range J,
+          if hj : j<J then rationalNodeMidpoint P j hj/(J:ℚ) else 0):ℚ) := by
+      norm_cast
 
 /-- Rational coefficient of every retained moment in a generated
     all-moment interval table. -/
