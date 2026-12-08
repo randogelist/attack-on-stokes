@@ -142,6 +142,8 @@ This is a theorem about actual finite signed measures. It must not be replaced b
 
 ## 4. Finite-dimensional block selection
 
+The pure finite-dimensional implication now has a prepared source module: [MomentTailSelection_uncompiled.lean](MomentTailSelection_uncompiled.lean). It takes the tail-spanning proposition as input and selects a distinct Fin d block with independent moment vectors. The module is registered in the opt-in Lake library but remains uncompiled.
+
 From (4), for each fixed collection \(\sigma_1,\ldots,\sigma_d\) and each cutoff \(n\), choose \(d\) distinct indices
 
 \[
