@@ -88,6 +88,21 @@ theorem graph_domain_dense {ι : Type} (a : ι → ℝ) : Dense (Domain a) := by
   intro i _
   exact graph_single a i (x i) j
 
+/-- Each coordinate graph is closed, hence their full intersection is closed. -/
+theorem graph_closed {ι : Type} (a : ι → ℝ) :
+    IsClosed {p : Hilbert ι × Hilbert ι | Graph a p.1 p.2} := by
+  have he : {p : Hilbert ι × Hilbert ι | Graph a p.1 p.2} =
+      ⋂ i : ι, {p : Hilbert ι × Hilbert ι | p.2 i = (a i : ℂ) * p.1 i} := by
+    ext p
+    simp [Graph]
+  rw [he]
+  apply isClosed_iInter
+  intro i
+  have hc : Continuous (fun x : Hilbert ι => x i) :=
+    (lp.evalCLM ℂ (fun _ : ι => ℂ) 2 i).continuous
+  exact isClosed_eq (hc.comp continuous_snd)
+    (continuous_const.mul (hc.comp continuous_fst))
+
 /-- Exact equality with the adjoint graph. The reverse implication tests
 against every coordinate vector, so it proves maximality, not just symmetry. -/
 theorem graph_iff_adjoint {ι : Type} (a : ι → ℝ) (u v : Hilbert ι) :
@@ -236,6 +251,7 @@ theorem eigenspace_dimension_eq_atom
 analytic divisor and its zero multiplicities remain the input. -/
 structure DiagonalCertificate (D : PoissonLelong.Datum) : Prop where
   dense : Dense (Domain (ordinate D))
+  closed : IsClosed {p : ZeroHilbert D × ZeroHilbert D | Graph (ordinate D) p.1 p.2}
   functional : ∀ x y z, Graph (ordinate D) x y → Graph (ordinate D) x z → y = z
   selfAdjoint : ∀ u v, Graph (ordinate D) u v ↔ AdjointGraph (ordinate D) u v
   exactEigenspaces : ∀ t x,
@@ -247,6 +263,7 @@ theorem diagonalCertificateOfConservation
     (D : PoissonLelong.Datum) (A : PoissonLelong.AnalyticProviders D)
     (h : PoissonLelong.SpectralConservation D) : DiagonalCertificate D where
   dense := graph_domain_dense _
+  closed := graph_closed _
   functional := fun _ _ _ => graph_functional _
   selfAdjoint := graph_iff_adjoint _
   exactEigenspaces := mem_eigenspace_iff_graph D
@@ -297,6 +314,7 @@ theorem ROOT_IFF_CONSEQUENCES_AND_DIAGONAL_CERTIFICATES
 
 end MasterPackage.LanglandsDiagonalOperator
 
+#print axioms MasterPackage.LanglandsDiagonalOperator.graph_closed
 #print axioms MasterPackage.LanglandsDiagonalOperator.graph_domain_dense
 #print axioms MasterPackage.LanglandsDiagonalOperator.graph_iff_adjoint
 #print axioms MasterPackage.LanglandsDiagonalOperator.eigenspace_finrank
