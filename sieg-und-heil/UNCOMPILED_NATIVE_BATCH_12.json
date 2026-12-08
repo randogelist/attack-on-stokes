@@ -50,12 +50,27 @@
       "target": "+MasterPackage.CurrentTopDownAuditV34Stage1CLower_uncompiled:leanArts",
       "observed_scheduler_state": "ACTIVE_GENERATION",
       "compiler_state": "UNKNOWN",
-      "terminal_result": "UNKNOWN"
+      "terminal_result": "UNKNOWN",
+      "source_identity": {
+        "audit_blob_at_request": "988b5e2e8812eb1ecde3fe3e58849752e42311e0",
+        "audit_blob_on_current_main": "988b5e2e8812eb1ecde3fe3e58849752e42311e0",
+        "theorem_blob_at_request": "ee828f514f7827093ebe9e03d6793fc1ae274f54",
+        "theorem_blob_on_current_main": "ee828f514f7827093ebe9e03d6793fc1ae274f54",
+        "drift": false
+      }
     },
     "next_held_target": {
       "target": "+MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled:leanArts",
       "guard": "Publish only after a matching terminal release marker for master-v34-stage1c-lower-r1.",
-      "purpose": "Aggregate the passed upper and lower cardinal bounds and audit their antisymmetry equality."
+      "purpose": "Aggregate the passed upper and lower cardinal bounds and audit their antisymmetry equality.",
+      "source_policy": "Freeze a fresh current source commit after the lower release; do not reuse the lower request commit.",
+      "aggregate_facade_drift": {
+        "file": "MasterPackage/AffineRootCountLocalArithmeticV34_uncompiled.lean",
+        "blob_at_lower_request": "1cdbb5b3fd9a0d66dcdc835eccb95aa47dec825f",
+        "blob_on_current_main": "daabb57d07976342068b2d2a1a1d80dfdd29650e",
+        "change": "The old direct two-injection proof was refactored into an antisymmetry facade importing the separately audited upper and lower ribs.",
+        "covered_by_lower_pass": false
+      }
     }
   },
   "new_theta_sources": {
