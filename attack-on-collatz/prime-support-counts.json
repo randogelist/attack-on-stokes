@@ -1,0 +1,68 @@
+{
+  "schema": "collatz-prime-support-counts-v1",
+  "package": "attack-on-collatz",
+  "native_target": "+AttackOnCollatz.PrimeSupportCounts:leanArts",
+  "root": "AttackOnCollatz.COLLATZ_A_TIER_TWO_FINITE_PRIME_COUNT_CLOSURE",
+  "classification": "SOURCE_CANDIDATE_TWO_FINITE_PRIME_COUNT_CLOSURE_NATIVE_UNVERIFIED",
+  "source_module": "AttackOnCollatz.PrimeSupportCounts",
+  "counts": {
+    "basin": {
+      "definition": "AttackOnCollatz.Certificate.basinPrimeCount",
+      "positivity": "AttackOnCollatz.Certificate.BasinPrimeCountPositivity",
+      "meaning": "number of primes up to a finite cutoff reaching a target within a finite horizon"
+    },
+    "descent": {
+      "definition": "AttackOnCollatz.Certificate.primeDescentCount",
+      "positivity": "AttackOnCollatz.Certificate.PrimeDescentCountPositivity",
+      "meaning": "number of strict smaller primes up to a finite cutoff coalescing with a source prime within a finite horizon"
+    }
+  },
+  "equivalences": [
+    {
+      "statement": "AttackOnCollatz.Certificate.basinPrimeCountPositivity_iff_basinPrimeSupport",
+      "meaning": "finite basin-count positivity iff pointwise basin-prime support"
+    },
+    {
+      "statement": "AttackOnCollatz.Certificate.primeDescentCountPositivity_iff_primeDescentGenerator",
+      "meaning": "finite strict-coalescence-count positivity iff existence of the strict prime-descent generator"
+    }
+  ],
+  "open_adapters": [
+    {
+      "id": "PC1",
+      "name": "AHVRPNT_TO_BASIN_PRIME_COUNT_POSITIVITY",
+      "status": "OPEN",
+      "description": "Derive positive finite Collatz backward-basin prime counts from an AHVRPNT arithmetic reconstruction input."
+    },
+    {
+      "id": "PC2",
+      "name": "AHVRPNT_TO_PRIME_DESCENT_COUNT_POSITIVITY",
+      "status": "OPEN",
+      "description": "Derive positive finite strict smaller-prime coalescence counts from an AHVRPNT arithmetic reconstruction input."
+    }
+  ],
+  "historical_ahvrpnt": {
+    "statement": "AHVR.zeroCountingMeasure_from_primePowers",
+    "kind": "sharp-cutoff prime-power statistic convergence against compactly supported test functions",
+    "direct_pointwise_count_positivity": false
+  },
+  "foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "workflow_provider_observed": "randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false
+  },
+  "evidence": {
+    "source_commit": "fccf5fe57128541a0fcb4fc30842f868af13d519",
+    "request": "collatz-prime-support-counts-fccf5fe-e08-r1-20261207",
+    "worker": "leaner-e-08",
+    "submission": "ACKNOWLEDGED",
+    "scheduler_observation": "UNKNOWN_NO_RUN_RECORD_AT_ONE_SHOT_READ",
+    "native_work": "UNKNOWN",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "binary_publication": "NONE"
+  },
+  "aggregate_root_imported": false,
+  "root_goal_changed": false
+}

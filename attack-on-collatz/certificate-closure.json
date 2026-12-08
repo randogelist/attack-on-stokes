@@ -54,12 +54,12 @@
   ],
   "evidence": {
     "source": "PREPARED",
-    "native_work": "NOT_SUBMITTED_NO_EXPLICIT_WORKER_ASSIGNMENT",
+    "native_work": "NOT_SUBMITTED_FOR_THIS_SOURCE_COMMIT",
     "final_certification": "NONE",
     "database_admission": "NONE",
     "binary_publication": "NONE"
   },
-  "aggregate_frontdoor_imported": false,
+  "aggregate_frontdoor_imported": true,
   "root_goal_changed": false,
   "ci_request_created": false,
   "source_commit": null

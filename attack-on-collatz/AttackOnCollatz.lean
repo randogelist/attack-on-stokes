@@ -15,3 +15,4 @@ import AttackOnCollatz.TwoInputFrontier
 import AttackOnCollatz.Constructive27
 import AttackOnCollatz.DyadicAffine27
 import AttackOnCollatz.OddRunValuation
+import AttackOnCollatz.CertificateClosureCheckers

@@ -21,15 +21,23 @@ structure BasinPrimeWindowCert (a : ℕ) where
   positivePrimeCount :
     0 < (candidates.filter Nat.Prime).card
 
-/-- Positive finite prime mass yields one explicit proof-carrying basin prime. -/
-theorem BasinPrimeWindowCert.toBasinPrimeCert {a : ℕ}
-    (cert : BasinPrimeWindowCert a) : BasinPrimeCert a := by
+/-- Positive finite prime mass proves that the type of proof-carrying basin
+prime certificates is nonempty. The conclusion remains in `Prop`, allowing
+safe elimination of the finite nonemptiness witness. -/
+theorem BasinPrimeWindowCert.basinPrimeCertNonempty {a : ℕ}
+    (cert : BasinPrimeWindowCert a) : Nonempty (BasinPrimeCert a) := by
   have hnonempty : (cert.candidates.filter Nat.Prime).Nonempty :=
     Finset.card_pos.mp cert.positivePrimeCount
   obtain ⟨p, hp⟩ := hnonempty
   have hpdata := Finset.mem_filter.mp hp
   exact
-    ⟨p, hpdata.2, cert.steps p, cert.support p hpdata.1⟩
+    ⟨⟨p, hpdata.2, cert.steps p, cert.support p hpdata.1⟩⟩
+
+/-- Choose one explicit certified basin prime only after its existence has been
+proved. -/
+noncomputable def BasinPrimeWindowCert.toBasinPrimeCert {a : ℕ}
+    (cert : BasinPrimeWindowCert a) : BasinPrimeCert a :=
+  Classical.choice cert.basinPrimeCertNonempty
 
 /-- Constructive target for an effective AHVRPNT basin-prime theorem. The
 output is finite data, not merely a positive-density or liminf assertion. -/
@@ -41,7 +49,7 @@ abbrev EffectiveAHVRPNTBasinPrime : Type :=
   BasinPrimeWindowGenerator
 
 /-- Forget the finite selector window after extracting its certified prime. -/
-def BasinPrimeWindowGenerator.toBasinPrimeGenerator
+noncomputable def BasinPrimeWindowGenerator.toBasinPrimeGenerator
     (generator : BasinPrimeWindowGenerator) : BasinPrimeGenerator :=
   fun a ha hthree =>
     (generator a ha hthree).toBasinPrimeCert
