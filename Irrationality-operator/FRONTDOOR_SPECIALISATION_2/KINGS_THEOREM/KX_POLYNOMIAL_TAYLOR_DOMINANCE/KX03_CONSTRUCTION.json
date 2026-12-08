@@ -1,0 +1,54 @@
+{
+  "node": "KX03",
+  "scope": "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/KINGS_THEOREM/KX_POLYNOMIAL_TAYLOR_DOMINANCE",
+  "public_endpoint": "main-endpoints/Endpoint.lean",
+  "public_proposition": "NumberTheory.FrontdoorSpecialisation2.Kings.KX03",
+  "aligned_bridge": "NumberTheory.FrontdoorSpecialisation2.Kings.KX03IsolationBridge",
+  "conditional": {
+    "entrypoint": "ANALYTIC_SUB_PACKAGE_MAIN.lean",
+    "provider": "main-endpoints/AnalyticConditionalProvider.lean",
+    "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KX03_CONDITIONAL_SUBCLOSURE",
+    "arguments": [
+      "RelativeLinearSeparation",
+      "PolynomialTaylorSmall"
+    ],
+    "bridge_provider": "NumberTheory.FrontdoorSpecialisation2.Kings.kx03_isolation_bridge_of_local_conditions",
+    "status": "PREPARED_UNCOMPILED",
+    "target": "+FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.ANALYTIC_SUB_PACKAGE_MAIN:leanArts"
+  },
+  "supplications": [
+    {
+      "id": "KX03.01",
+      "path": "supplication_01/PolynomialLocalCore.lean",
+      "outputs": [
+        "exists_firstDifference",
+        "polynomialGradient_apply",
+        "polynomialGradient_ne_zero"
+      ],
+      "status": "PREPARED_UNCOMPILED"
+    },
+    {
+      "id": "KX03.02",
+      "path": "supplication_02/RelativeLinearEndpoint.lean",
+      "output": "RelativeLinearSeparation",
+      "status": "OPEN_EXPLICIT_CONDITION"
+    },
+    {
+      "id": "KX03.03–05",
+      "path": "supplication_03/TaylorSmallEndpoint.lean",
+      "output": "PolynomialTaylorSmall",
+      "status": "OPEN_EXPLICIT_CONDITION"
+    },
+    {
+      "id": "KX03.06",
+      "path": "main-endpoints/AnalyticConditionalProvider.lean",
+      "output": "KX03",
+      "status": "PREPARED_UNCOMPILED"
+    }
+  ],
+  "detailed_route": "SUB_PACKAGE_MAIN.lean",
+  "upstream_detailed_imports_in_local_route": false,
+  "source_only": true,
+  "native_work_pass": false,
+  "unconditional_closure": false
+}

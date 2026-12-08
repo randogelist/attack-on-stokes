@@ -18,3 +18,20 @@ Endpoint: main-endpoints/Endpoint_uncompiled.lean
 Declaration: kx03_of_nodes
 Residual inputs: LinearDominanceFromBounds, TaylorSmallFromGrowth
 See ../CONDITIONAL_SPINE.md. No closure signal or verification implied.
+
+KX03 SCOPED CONDITIONAL SUBSPINE
+The stable public KX03 proposition and KX03IsolationBridge are unchanged.
+The independent ANALYTIC_SUB_PACKAGE_MAIN.lean imports only local gradient,
+first-difference, analytic contracts, and isolation proof modules plus the
+aligned public interfaces. Detailed KX01/KX02 native providers are not imported.
+
+KX03.01: local first difference and finitely supported nonzero gradient.
+KX03.02: RelativeLinearSeparation (explicit).
+KX03.03–05: PolynomialTaylorSmall (explicit).
+KX03.06: isolation contradiction by comparing the two norms at the first differing digit.
+
+Public subclosure: KX03_CONDITIONAL_SUBCLOSURE
+Aligned bridge: kx03_isolation_bridge_of_local_conditions
+Work target: +FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.KX_POLYNOMIAL_TAYLOR_DOMINANCE.ANALYTIC_SUB_PACKAGE_MAIN:leanArts
+STATUS: PREPARED_UNCOMPILED; no native pass, no unconditional closure.
+Legacy detailed imports and declaration names are preserved by compatibility facades.
