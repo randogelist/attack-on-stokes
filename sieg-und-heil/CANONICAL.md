@@ -33,61 +33,76 @@ B_TIER_CONDITIONAL_NATIVE_WORK_PASS_NOT_FINAL_CERTIFIED
 This is not final certification, database admission, or theorem-binary
 publication.
 
-### Last submitted unverified generation
+### V21 diagnostic generation
 
-```lean
-MasterPackage.PublicFrontdoorV17.
-  NATIVE_CAYLEY_MASTER_PACKAGE_TAIL_MAJORANT_PUBLIC_CONDITIONAL_CLOSURE_V17
-
-MasterPackage.FrontierV9.
-  NATIVE_CAYLEY_MASTER_FRONTIER_V9_CLOSES_V17
-```
-
-Exact immutable binding:
+The first bounded V21 native audit reached the assigned E worker and performed
+an actual build:
 
 ```text
-source:    27959a9e1ad50f98d8b1034ad76a66fccd953c25
-request:   master-current-v17-27959a9e-e01-r1
-scheduler: f57da1d051970b5b908c68a7b2e6330920cf71f4
+source:    cdf1e494c8c086a66cb3b4e6a4888ed6ed6d251c
+request:   sieg-master-v21-cdf1e494-e01-r1
+run:       47952244889
+job:       147093150799
 worker:    leaner-e-01
-target:    +MasterPackage.CurrentTopDownAuditV17:leanArts
-terminal:  UNKNOWN
+target:    +MasterPackage.CurrentTopDownAuditV21:leanArts
+phase:     build
+exit:      1
 ```
 
-No V17 pass is inferred from source or request publication.
+The first failure was confined to function-level simplification in
+`BKQRHerglotzSamplingRib`: `Complex.re ∘ profile` had not been unfolded to its
+lambda form. Both sites were repaired by using `Function.comp_def` at source
+commit:
+
+```text
+628577546348bacf11dbd63e8bb083b27de5c517
+```
+
+`GenuineHerglotzData` built successfully in the same run. The failed V21 result
+is diagnostic evidence only and is not a work pass.
+
+### Active native generation
+
+```text
+generation: master-v22-r1
+source:     628577546348bacf11dbd63e8bb083b27de5c517
+request:    sieg-master-v22-62857754-e01-r1
+run:        47953154467
+job:        147096338843
+worker:     leaner-e-01
+target:     +MasterPackage.CurrentTopDownAuditV22:leanArts
+```
+
+At the last exact observation, scheduler validation had passed and the assigned
+native job was in progress in the bounded cyclic admission step. No terminal
+result is inferred.
 
 ### Current source frontier
 
 ```lean
-MasterPackage.PublicFrontdoorV21.
-  NATIVE_CAYLEY_MASTER_PACKAGE_GENUINE_HERGLOTZ_INTERPOLATING_SERIES_PUBLIC_CONDITIONAL_CLOSURE_V21
+MasterPackage.PublicFrontdoorV24.
+  NATIVE_CAYLEY_MASTER_PACKAGE_TWO_SECTOR_SINGULAR_SERIES_PUBLIC_CONDITIONAL_CLOSURE_V24
 
-MasterPackage.FrontierV13.
-  NATIVE_CAYLEY_MASTER_FRONTIER_V13_CLOSES_V21
+MasterPackage.FrontierV16.
+  NATIVE_CAYLEY_MASTER_FRONTIER_V16_CLOSES_V24
 ```
 
 Prepared audit binding:
 
 ```text
-source:    5ac33fb07f6f6e867e9e6c30a15a432594380bdb
-target:    +MasterPackage.CurrentTopDownAuditV21:leanArts
+source:    c1d48fa4364905f8d53aa9467154a9abb4af07c0
+target:    +MasterPackage.CurrentTopDownAuditV24:leanArts
 request:   NOT SUBMITTED
 terminal:  UNKNOWN
 ```
 
-The bounded `sieg-` cyclic lane remains occupied by active generation
-`axlink-r5`, and no new exact ordinary-worker assignment was supplied. V21 is
-therefore source-prepared and unverified rather than queued or running.
+V24 is source-prepared and unverified while `master-v22-r1` remains active.
 
 Classification:
 
 ```text
-B_TIER_GENUINE_HERGLOTZ_INTERPOLATING_SERIES_PREPARED_UNVERIFIED
+B_TIER_TWO_SECTOR_SINGULAR_SERIES_PREPARED_UNVERIFIED
 ```
-
-V18–V20 remain preserved intermediate source generations. V21 derives the
-marked-coordinate sampling packet from the coefficient laws of the exact
-series instead of accepting it as an independent input.
 
 ---
 
@@ -135,126 +150,119 @@ upstream module is not used to construct this carrier.
 
 ---
 
-## Canonical moment carrier
+## Canonical moment and Herglotz carriers
 
-The front door derives GP from the Hausdorff moment tower:
+GP is derived from the common Hausdorff tower:
 
 ```lean
 GP := MasterPackage.CanonicalGPHVRRib.gpTraceDataOfHausdorff M
 ```
 
-Thus GP/HVR is definitional and HVR/derived-BKQR remains theoremic. No external
-GP/HVR coordinate-identification packet occurs in the current frontier.
+Thus GP/HVR is definitional and HVR/derived-BKQR is theoremic.
 
----
-
-## Genuine Herglotz semantics
-
-The current front door uses:
+The Herglotz carrier is genuine:
 
 ```lean
 MasterPackage.GenuineHerglotz.GenuineHerglotzData
 ```
 
-which requires, at every sector and cutoff and for every target profile:
-
-```text
-analyticity on {z : ℂ | 0 < z.im}
-nonnegative imaginary part on that upper half-plane
-```
-
-The historical `HerglotzData` carrier is used only as the forgetful convergence
-interface. An arbitrary complex profile with pointwise limits does not satisfy
-the current public theorem type.
+Every profile and target is analytic on the open upper half-plane and has
+nonnegative imaginary part there. The exact interpolating plus/minus BKQR series
+carries summability, literal profile identities, scaled reciprocal tail bounds,
+and Kronecker marked-coordinate laws. It theoremically generates both BKQR to
+Herglotz reconstruction and the reverse sampling implication.
 
 ---
 
-## Interpolating BKQR coordinate series
+## Explicit arithmetic GP traces
 
-The current representation object is:
+Four arithmetic sector laws now have literal GP coordinates in one common
+Hausdorff tower.
 
-```lean
-BKQRHerglotzInterpolatingSeriesExpansion
-```
+### Twin
 
-Its underlying series has coefficient functions:
-
-```text
-plusCoeff  : ℂ -> ℕ -> ℂ
-minusCoeff : ℂ -> ℕ -> ℂ
-```
-
-For every sector, cutoff, and profile point, the plus and minus coordinate
-series are summable and the full genuine Herglotz profile is literally their
-sum. The same holds for the target profile.
-
-The actual series tails satisfy:
+At cutoff `R`:
 
 ```text
-distance(full profile series, first N terms) <= C / (N + 1)
-distance(first N target terms, full target series) <= C / (N + 1)
-0 <= C
+twinTailIndicator R = 1
+  iff a twin pair occurs at some n >= R
 ```
 
-In addition, the coefficients obey exact Kronecker interpolation:
+Convergence to one is equivalent to the project-native `GPTailFloor` and hence
+to the twin sector.
+
+### Goldbach
+
+At cutoff `R`:
 
 ```text
-at plusSample(m):
-  plusCoeff selects m
-  all minusCoeff values vanish
-
-at minusSample(m):
-  minusCoeff selects m
-  all plusCoeff values vanish
+goldbachPrefixIndicator R = 1
+  iff every eligible even N <= R has positive weighted count
 ```
 
-These laws theoremically prove:
+Convergence to one is equivalent to all-range weighted Goldbach positivity.
 
-```lean
-profile(plusSample m)  = plusMoment m
-profile(minusSample m) = minusMoment m
+### Affine tail
+
+A GP moment index encodes one finite affine system and lower cutoff. At window
+cutoff `X`, its binary coordinate is one exactly when a simultaneous-prime hit
+has appeared in `[R,X]`. Convergence of all encoded tasks to one is equivalent
+to `AffineTailPrimeCountPositiveSector`.
+
+### Affine correlation
+
+A GP moment index encodes one finite affine system. Its trace is the actual
+normalized von-Mangoldt correlation
+
+```text
+weightedCorrelation(S,X) / X
 ```
 
-and the corresponding target equalities. Therefore:
+and its target is the actual singular series. This makes the normalized
+correlation part of affine Hardy--Littlewood theoremically equivalent to a GP
+trace law.
 
-```lean
-BKQRHerglotzSamplingIdentification
+The full affine sector splits exactly into:
+
+```text
+eligible singular-series multiplicability
+AND
+normalized affine-correlation GP convergence
 ```
 
-is generated by the series object and is no longer an independent frontier
-field. Combining interpolation with the series-tail theorem gives:
-
-```lean
-BKQR_FORMULATION_IFF_HERGLOTZ_FORMULATION_OF_INTERPOLATING_SERIES
-```
+Only the Euler-product multiplicability part remains outside the arithmetic GP
+trace.
 
 ---
 
-## Current V13 frontier
+## Current V16 frontier
 
 ```text
 1. Six concrete AHVR sector obligations
-2. AHVR <-> canonical GP, sector by sector
-3. One genuine interpolating BKQR/Herglotz series carrying:
-   - summability
-   - exact profile and target series identities
-   - C/(N+1) tail bounds
-   - Kronecker marked-coordinate interpolation
+2. Zero-line AHVR <-> canonical GP
+3. One-point AHVR <-> canonical GP
+4. Multipliability of every eligible affine singular series
+5. One genuine interpolating BKQR/Herglotz series
 ```
 
-The following are no longer frontier fields:
+The following are no longer representation-frontier fields:
 
 ```text
+affine normalized-correlation logical bridge
+affine-tail logical bridge
+twin logical bridge
+Goldbach logical bridge
 GP/HVR coordinate-identification packet
-opaque Herglotz-to-BKQR implication
-opaque BKQR-to-Herglotz reconstruction provider
-abstract scalar tail-convergence proof
-independently supplied finite profile representations
-finite approximants without an exact infinite-series identity
+opaque BKQR/Herglotz reconstruction provider
 independent marked-coordinate sampling packet
-unit-normalized reciprocal constant
-semantically unconstrained Herglotz target
+abstract scalar tail-convergence proof
 ```
+
+The remaining zero-line and one-point bridges cannot be honestly replaced by a
+generic binary proposition trace. Their domains range over abstract universal
+L-objects and complex zeros, and over all primitive characters and test
+functions. A genuine GP realization needs an explicit countable/cofinal task
+presentation for those analytic domains.
 
 ---
 
@@ -265,7 +273,7 @@ The exact specialization faces remain:
 ```text
 zeroLine           <-> Universal RH
 affineTail         <-> Dickson
-fixedShift         <-> Hardy–Littlewood
+fixedShift         <-> Hardy--Littlewood
 twinPair           <-> Twin Prime
 goldbachReflection <-> Strong Goldbach
 sharpAHVRPNT       <-> AHVRPNT
@@ -286,10 +294,11 @@ These equivalences and implications do not inhabit an open Challenger.
 
 ```text
 V9 native work pass:        ESTABLISHED
-V17 request:                SUBMITTED; TERMINAL UNKNOWN
-V21 source:                 PUBLISHED
-V21 request:                NOT SUBMITTED
-V21 native work pass:       NOT ESTABLISHED
+V21 native diagnostic:      FINISHED / BUILD EXIT 1
+V22 native request:         IN PROGRESS AT LAST OBSERVATION
+V24 source:                 PUBLISHED
+V24 request:                NOT SUBMITTED
+V24 native work pass:       NOT ESTABLISHED
 final certification:        NONE
 database admission:         NONE
 theorem-binary publication: NONE
