@@ -1,0 +1,162 @@
+# FRONTDOOR_SPECIALISATION_1 — WX obligation register
+
+Status: B-Tier research inputs; none is currently discharged by the uploaded spectral paper or the parent FRONTDOOR theorem.
+
+The single target is FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE. The obligations below are deliberately separated so that no arithmetic, analytic, or geometric conclusion is inferred from an unrelated endpoint.
+
+## WX01 — WX_PADIC_RESIDUE_MAP
+
+Construct, for each admissible prime \(p\) and truncation \(K\), an exact rational linear map
+
+\[
+\mathfrak r_{p,K}:\mathbb Q[x]_{\le K}\to E_{p,K}
+\]
+
+whose coordinates are the selected leading p-adic principal-part coefficients of the multi-pole Beukers functional.
+
+Required output:
+
+- the explicit pole/residue basis;
+- the exact target \(E_{p,K}\);
+- the matrix entries and their p-adic valuations;
+- a proof that the kernel is a rational subspace compatible with the real polynomial coefficient space;
+- a rank or codimension estimate.
+
+The paper's local blocks are inputs for this derivation, not a definition of the full map.
+
+## WX02 — WX_KREIN_PADIC_INTERSECTION
+
+Define
+
+\[
+C_{p,K}=\ker\mathfrak r_{p,K},
+\qquad
+W_{p,K}=V_K^+\cap C_{p,K}.
+\]
+
+Prove an explicit lower bound
+
+\[
+\dim W_{p,K}\ge \kappa_p K
+\]
+
+for some \(\kappa_p>0\) and all sufficiently large admissible \(K\). Preserve the coefficient-height bounds required by the determinant and spectral estimates.
+
+The positive cone \(V_K^+\) must be the actual subspace from the source theorem, not an unspecified positive cone.
+
+## WX03 — WX_FIXED_PRIME_SCALING
+
+Construct a growing sequence of admissible truncations \(K\to\infty\) for each fixed prime \(p\in\mathcal P_0\), with
+
+\[
+\dim W_{p,K}\to\infty.
+\]
+
+This is a separate obligation. The cited outer-range local theorem has \(K/2<p\le K\), and the explicit determinant theorem uses \(K=2p-1\). Neither statement alone gives a fixed-\(p\), \(K\to\infty\) family.
+
+The inner-range multi-pole results may help, but their exact hypotheses must be checked before using them for fixed \(p\).
+
+## WX04 — WX_PRIME_LOCAL_SPECTRAL_LIMIT
+
+For each fixed \(p\), restrict the actual Beukers pencil to \(W_{p,K}\), form
+
+\[
+B_{p,K}=G_{p,K}(\zeta(7))^{-1/2}
+M_{p,K}G_{p,K}(\zeta(7))^{-1/2},
+\]
+
+and compactify its positive eigenvalues by \(t=\beta/(1+\beta)\).
+
+Prove:
+
+1. \(G_{p,K}(\zeta(7))\succ0\) and \(M_{p,K}\succ0\);
+2. the empirical measures on \([0,1]\) have a coherently selected weakly convergent subsequence;
+3. the selected subsequence is fixed once and used in every later definition;
+4. the limit \(\nu_p\) has no atom at zero;
+5. the associated Stieltjes transforms converge locally uniformly off \([0,1]\).
+
+Compactness supplies subsequential existence only. It does not supply uniqueness or prime separation.
+
+## WX05 — WX_PRIME_COVARIANCE_MOMENT_RANK
+
+This is the principal arithmetic-to-algebraic bridge.
+
+For a finite tuple \(p_1,\ldots,p_d\), rational \(z_0>1\), and a FRONTDOOR code with all but a selected finite block of digits frozen, define the block map
+
+\[
+\Phi_J(u_1,\ldots,u_d)=
+\bigl(\mathscr R_{p_1,c(u)}(z_0),\ldots,
+\mathscr R_{p_d,c(u)}(z_0)\bigr).
+\]
+
+For every lower cutoff \(n\), prove that one can choose a fixed block \(J=(j_1,\ldots,j_d)\), with every \(j_\ell\ge n\), such that for product-almost every assignment of the other digits the rational map \(\Phi_J\) has nonzero Jacobian at some point of its real digit box.
+
+The Jacobian entries are exactly
+
+\[
+\frac{1}{C_{p_i,c}}
+\int t^{j_\ell+1}
+\left(\frac1{z_0-t}-\mathscr R_{p_i,c}(z_0)\right)d\nu_{p_i}(t).
+\]
+
+A sufficient measure formulation is linear independence, for almost every frozen complement, of the centered signed covariance measures
+
+\[
+d\sigma_{p_i,c,z_0}(t)=
+\frac{1}{C_{p_i,c}}
+\left(\frac1{z_0-t}-\mathscr R_{p_i,c}(z_0)\right)d\nu_{p_i}(t),
+\]
+
+together with no atom at zero. The Hausdorff moment uniqueness argument then gives full rank among arbitrarily late moment vectors.
+
+The required independence must be derived from the prime-local construction. It is not supplied by positivity alone.
+
+## WX06 — WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE
+
+Prove the exact finite-block lemma:
+
+- nonzero Jacobian at one point implies algebraic dominance of the rational block map;
+- composition with every nonzero rational polynomial remains a nonzero rational function;
+- after clearing denominators, the numerator is a nonzero polynomial of total degree at most \(d\deg Q\);
+- Schwartz–Zippel bounds the fraction of digit-block assignments satisfying the relation by
+  \[
+  \frac{d\deg Q}{\min_{\ell}M_{j_\ell}(s)}.
+  \]
+
+This is a proof obligation with an elementary algebraic proof once WX05 is available.
+
+## WX07 — WX_FUNCTION_SPECIALISATION
+
+Prove the rational evaluation reduction: every nonzero polynomial over \(\mathbb Q(z)\) has a rational specialization \(z_0>1\) at which it remains a nonzero polynomial over \(\mathbb Q\), avoiding all coefficient poles. This turns scalar generic algebraic independence at rational \(z_0\) into algebraic independence of analytic functions over \(\mathbb Q(z)\).
+
+## WX08 — WX_FRONTDOOR_HAUSDORFF_TRANSFER
+
+Use the already proved FRONTDOOR scale relation
+
+\[
+N_nD_n^s\to L_{b,s}\in(0,\infty)
+\]
+
+to show that every uniform-product-null set of codes has \(\mathcal H^s\)-null image. This is a new transfer lemma for the specialization, but it uses only the exact parent cylinder estimates.
+
+## WX09 — WX_AX_PRIME_FAMILY_IDENTIFICATION
+
+Optional AX transport, required only if the spectral construction is claimed to be an instance of the registered HVR/AHVR/AHVRPNT endpoints:
+
+- identify the actual prime-indexed restricted Beukers pencils with the relevant operator/spectral data;
+- identify their measures with the HVR measure contracts;
+- identify the prime-indexed arithmetic statistics with the principal AHVRPNT reconstruction;
+- prove all family quantifiers and local identifications explicitly.
+
+The existing principal AX endpoints are abstract single-carrier contracts. They do not automatically supply a prime-indexed family of measures.
+
+## Dependency order
+
+\[
+\text{WX01}\to\text{WX02}\to\text{WX03}\to\text{WX04}
+\to\text{WX05}\to\text{WX06}\to\text{WX07},
+\]
+
+with WX08 completing the Hausdorff conclusion. WX09 is an optional identification route, not a substitute for WX01–WX05.
+
+No obligation is marked proved merely because its interface has been named.
