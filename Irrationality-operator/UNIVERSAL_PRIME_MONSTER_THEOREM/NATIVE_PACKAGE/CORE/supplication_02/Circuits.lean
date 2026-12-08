@@ -67,7 +67,9 @@ end Circuit
 
 namespace StraightLine
 
-inductive Program (K : Type*) : ℕ → Type
+universe u
+
+inductive Program (K : Type u) : ℕ → Type u
   | input : Program K 1
   | constant {n : ℕ} (prior : Program K n) (a : K) : Program K (n + 1)
   | add {n : ℕ} (prior : Program K n) (i j : Fin n) : Program K (n + 1)
