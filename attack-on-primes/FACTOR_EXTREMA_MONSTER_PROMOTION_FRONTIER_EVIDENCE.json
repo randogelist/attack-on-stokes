@@ -1,0 +1,145 @@
+{
+  "schema": "factor-extrema-monster-promotion-frontier-evidence-v1",
+  "classification": "CONSOLIDATED_NATIVE_READBACK_PREPARED_NO_EVIDENCE_PROMOTION",
+  "branch": "main",
+  "target": "A-Tier",
+  "public_theorem": {
+    "declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
+    "type": "{n : Nat} -> 1 < n -> FactorExtrema.Monster.ConcreteMonsterPackage n",
+    "preferred_source_commit": "eef10a424e2656d351f9c9b9c12aa38f58808783",
+    "preferred_request_id": "monster-direct-propdata-eef10a42-e01-r1",
+    "preferred_target": "+FactorExtremaMonsterDirectRootWorkCheck:leanArts",
+    "worker": "leaner-e-01"
+  },
+  "consolidated_reader": {
+    "repository": "randogelist/test",
+    "path": "monster-evidence/ReadMonsterPromotionFrontier.ps1",
+    "revision": "e953d77ae91cd7775ec13f1a7d8cceb5ffbb0584",
+    "blob": "99890907fe74c16f35460f257c8395d2fac39462",
+    "manifest_path": "monster-evidence/promotion-frontier-manifest.json",
+    "manifest_publication_commit": "60cb34d0996c3d73dd70794170220bb4c8e1f454",
+    "one_shot_local_read": true,
+    "runs_lean_or_lake": false,
+    "polls_github_or_ci": false,
+    "starts_or_restarts_work": false
+  },
+  "request_frontier": [
+    {
+      "order": 0,
+      "key": "conditional_current",
+      "request_id": "monster-conditional-current-eef10a42-e01-r1",
+      "target": "+FactorExtremaMonsterSpineWorkCheck:leanArts",
+      "role": "conditional architecture closure",
+      "pass_signal": "!!!! conditional formal closure",
+      "required_for_public_root_certification": false
+    },
+    {
+      "order": 1,
+      "key": "semantics",
+      "request_id": "monster-semantics-propdata-eef10a42-e01-r1",
+      "target": "+FactorExtremaMonsterSemanticsWorkCheck:leanArts",
+      "role": "first direct-chain diagnostic layer",
+      "required_for_public_root_certification": false
+    },
+    {
+      "order": 2,
+      "key": "well_founded",
+      "request_id": "monster-well-founded-propdata-eef10a42-e01-r1",
+      "target": "+FactorExtremaMonsterWellFoundedWorkCheck:leanArts",
+      "role": "second direct-chain diagnostic layer",
+      "required_for_public_root_certification": false
+    },
+    {
+      "order": 3,
+      "key": "direct_root",
+      "request_id": "monster-direct-propdata-eef10a42-e01-r1",
+      "target": "+FactorExtremaMonsterDirectRootWorkCheck:leanArts",
+      "role": "decisive public theorem work check",
+      "pass_signal": "MONSTER_DIRECT_PUBLIC_ROOT_NATIVE_WORK_PASS",
+      "required_for_public_root_certification": true
+    },
+    {
+      "order": 4,
+      "key": "universal",
+      "request_id": "monster-direct-universal-eef10a42-e01-r1",
+      "target": "+FactorExtremaMonsterUniversalWorkCheck:leanArts",
+      "role": "supplementary zero-input universal root",
+      "required_for_public_root_certification": false
+    },
+    {
+      "order": 5,
+      "key": "terminal_package",
+      "request_id": "monster-a-tier-propdata-eef10a42-e01-r1",
+      "target": "+FactorExtremaMonsterATierWorkCheck:leanArts",
+      "role": "supplementary canonical and terminal package",
+      "required_for_public_root_certification": false
+    }
+  ],
+  "frontier_logic": {
+    "ordered_direct_chain": [
+      "semantics",
+      "well_founded",
+      "direct_root"
+    ],
+    "reports_first_unresolved_layer": true,
+    "reports_first_failing_layer": true,
+    "isolated_pass_can_replace_direct_root_pass": false,
+    "universal_pass_can_replace_direct_root_pass": false,
+    "terminal_pass_can_replace_direct_root_pass": false
+  },
+  "acceptance_policy": {
+    "exact_request_source_package_target_slot_runner_binding": true,
+    "state_finished": true,
+    "exit_code_zero": true,
+    "complete_declaration_readout": true,
+    "complete_axiom_readout": true,
+    "allowed_axioms_after_review": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx_allowed": false,
+    "project_research_axiom_allowed": false,
+    "unreviewed_axiom_allowed": false,
+    "missing_or_stale_observation": "UNKNOWN"
+  },
+  "provider_and_ci": {
+    "provider_repository": "randogelist/workflows-paradise",
+    "observed_provider_main": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "provider_pin_changed": false,
+    "ci_workflow": "randogelist/test/main/CI_WORKFLOW.md",
+    "native_diagnostics": "/usr/local/lib/leaner-ci/native_diagnostics.py",
+    "github_hosted_lean": false,
+    "assistant_local_lean": false,
+    "netcup_lean": false
+  },
+  "native_evidence": {
+    "conditional_current": "UNKNOWN",
+    "semantics": "UNKNOWN",
+    "well_founded": "UNKNOWN",
+    "direct_root": "UNKNOWN",
+    "universal": "UNKNOWN",
+    "terminal_package": "UNKNOWN",
+    "direct_root_exit_code": null,
+    "direct_root_declaration_readout": null,
+    "direct_root_axiom_readout": null,
+    "exact_direct_binding_observed": false
+  },
+  "promotion_gates": {
+    "native_direct_root_work_pass": false,
+    "exact_passing_revision_frozen": false,
+    "final_certification_authority": null,
+    "final_certification": false,
+    "database_admission": false,
+    "binary_publication": false,
+    "a_tier_promoted": false
+  },
+  "evidence_boundary": {
+    "consolidated_reader_is_native_evidence": false,
+    "submitted_is_finished": false,
+    "unknown_evidence_is_pass": false,
+    "native_work_pass_is_final_certification": false,
+    "final_certification_is_database_admission": false,
+    "database_admission_is_binary_publication": false
+  }
+}
