@@ -1,6 +1,6 @@
 {
-  "schema": "sieg-und-heil-canonical-v19",
-  "classification": "B_TIER_V33_PUBLIC_PASS_V34_STAGE1A_PASS_STAGE1B_ACTIVE_V34_TO_V40_PREPARED",
+  "schema": "sieg-und-heil-canonical-v20",
+  "classification": "B_TIER_V33_PUBLIC_PASS_V34_STAGE1A_PASS_STAGE1B_QUEUED_LATER_STAGES_PREPARED",
   "branch": "main",
   "evidence_separation": {
     "last_complete_public_frontier_pass": "master-v33-r3",
@@ -73,20 +73,25 @@
     "worker": "leaner-e-01",
     "target": "+MasterPackage.CurrentTopDownAuditV34Stage1B_uncompiled:leanArts",
     "publication": "ACKNOWLEDGED",
-    "state_at_single_observation": "SCHEDULER_RUN_IN_PROGRESS",
-    "compiler_state": "UNKNOWN",
+    "state_at_single_observation": "QUEUED",
+    "compiler_state": "NOT_OBSERVED",
     "terminal_result": "UNKNOWN",
-    "native_work_pass": "NOT_ESTABLISHED"
+    "native_work_pass": "NOT_ESTABLISHED",
+    "retained_hardened_source_commit": "a5b955a56a94e86eb66a62ef1c7376674fc8fada"
   },
   "v34_arithmetic_ladder": {
     "status": "PARTIALLY_WORK_CHECKED",
     "submission_order": [
       "V34_STAGE_1A_PRIMITIVE_COEFFICIENTS",
       "V34_STAGE_1B_LARGE_PRIME_ROOTS",
-      "V34_STAGE_1C_EVENTUAL_ROOT_COUNT",
+      "V34_STAGE_1C_UPPER_BOUND",
+      "V34_STAGE_1C_LOWER_BOUND",
+      "V34_STAGE_1C_EQUALITY",
       "V34_STAGE_1D_FINITE_LOCAL_ADMISSIBILITY",
       "V34_STAGE_1E_FINITE_ROOT_COUNT_ADMISSIBILITY",
       "V34_STAGE_1F_FINITE_FACTOR_POSITIVITY",
+      "V34_STAGE_1G_GLOBAL_FACTOR_POSITIVITY",
+      "V34_STAGE_1H_FINITE_ELIGIBILITY_DECISION",
       "V34_STAGE_2A_LOCAL_FACTOR_ESTIMATES",
       "V34_STAGE_2B_EULER_PRODUCT_CONVERGENCE",
       "V34_STAGE_2C_THEOREMIC_AFFINE_PROVIDERS",
@@ -104,7 +109,7 @@
       "module": "MasterPackage.AffineLargePrimeRootArithmeticV34_uncompiled",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1B_uncompiled",
       "audit_commit": "c59017809240ad5213c967a84160744e56495860",
-      "submission_state": "ACTIVE_UNVERIFIED",
+      "submission_state": "QUEUED_UNVERIFIED",
       "imports_v32_or_v33": false,
       "identities": [
         "large-prime affine root existence",
@@ -113,10 +118,29 @@
       ]
     },
     "stage_1c": {
-      "module": "MasterPackage.AffineRootCountLocalArithmeticV34_uncompiled",
-      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled",
+      "upper_bound": {
+        "module": "MasterPackage.AffineRootCountUpperBoundV34_uncompiled",
+        "source_commit": "bc2bc9a6da65c976b28de00c0f47e69bccefee5f",
+        "audit": "MasterPackage.CurrentTopDownAuditV34Stage1CUpper_uncompiled",
+        "audit_commit": "782051b33241bb99f5837449ea5be033a9e5d5d2",
+        "identity": "killed residues inject into affine forms"
+      },
+      "lower_bound": {
+        "module": "MasterPackage.AffineRootCountLowerBoundV34_uncompiled",
+        "source_commit": "ea0935f4fb1348f64ea9500bddc80c7bae739359",
+        "audit": "MasterPackage.CurrentTopDownAuditV34Stage1CLower_uncompiled",
+        "audit_commit": "261a98a3f4c93cc3cd89c3cfe2b1c88e263a6da5",
+        "identity": "affine forms inject into killed residues"
+      },
+      "aggregate": {
+        "module": "MasterPackage.AffineRootCountLocalArithmeticV34_uncompiled",
+        "source_commit": "12bd06d7bf8801d209eee04b35d0b3eecb9ab231",
+        "audit": "MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled",
+        "audit_commit": "5c0edb20217a8af0f3b76b58c9242f563faec5a0",
+        "identity": "eventual localRootCount equals the number of affine forms by antisymmetry"
+      },
       "submission_state": "NOT_SUBMITTED",
-      "identity": "eventual localRootCount equals the number of affine forms"
+      "imports_v32_or_v33": false
     },
     "stage_1d": {
       "module": "MasterPackage.FiniteLocalObstruction_uncompiled",
@@ -135,6 +159,25 @@
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1F_uncompiled",
       "submission_state": "NOT_SUBMITTED",
       "normal_form": "admissibility iff primitive coefficients plus finitely many positive local factors"
+    },
+    "stage_1g": {
+      "module": "MasterPackage.GlobalLocalFactorCertificateV34_uncompiled",
+      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1G_uncompiled",
+      "submission_state": "NOT_SUBMITTED",
+      "normal_form": "admissibility iff all prime local factors are positive iff all local factors are positive"
+    },
+    "stage_1h": {
+      "module": "MasterPackage.FiniteEligibilityDecisionV34_uncompiled",
+      "source_commit": "c8421c9913d0001c7fdd68c8600c58898d2ef27e",
+      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1H_uncompiled",
+      "audit_commit": "66951c35828e0366fb1a6c6ef53f25075ecb844c",
+      "submission_state": "NOT_SUBMITTED",
+      "imports_v32_or_v33": false,
+      "identities": [
+        "eligibility iff an explicitly finite table proposition",
+        "direct non-instance Decidable term for fixed-system eligibility",
+        "Boolean eligibility decision with true and false characterizations"
+      ]
     },
     "stage_2a": {
       "module": "MasterPackage.AffineSingularSeriesLocalFactorStage2AV34_uncompiled",
@@ -168,12 +211,14 @@
     "finite_normal_forms": {
       "modules": [
         "MasterPackage.AffineFiniteLocalNormalFormV34_uncompiled",
-        "MasterPackage.AffineFiniteRootCountNormalFormV34_uncompiled"
+        "MasterPackage.AffineFiniteRootCountNormalFormV34_uncompiled",
+        "MasterPackage.AffineFiniteFactorNormalFormV34_uncompiled"
       ],
       "status": "SOURCE_PREPARED_UNCOMPILED",
       "normal_forms": [
         "Affine Hardy-Littlewood iff finite-local normalized correlation",
-        "Affine Hardy-Littlewood iff finite-root-count normalized correlation"
+        "Affine Hardy-Littlewood iff finite-root-count normalized correlation",
+        "Affine Hardy-Littlewood iff finite-positive-factor normalized correlation"
       ]
     }
   },
