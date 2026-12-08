@@ -19,7 +19,7 @@ This directory separates objects that must not be conflated:
 | File | Role | Evidence boundary |
 |---|---|---|
 | [`../A-TIERABLE-AXIOMS.md`](../A-TIERABLE-AXIOMS.md) | Central historical register for the canonical AX batch, major equivalence atlases, the original MasterPackage architecture, MMSM, QUANTUM_EXCLUSION, and GGH. | Static source register; use the current V16 files below for the active MasterPackage frontier. |
-| [`CURRENT_IDENTITY_INDEX.json`](CURRENT_IDENTITY_INDEX.json) | Compact current-state precedence index across MasterPackage V16, GGH, MMSM/QE, PDE/computability, NSE smallness/decomposition, Grand-RH/PLSI, arithmetic, and Yang–Mills. | Static current-state metadata; no theorem or evidence promotion. |
+| [`CURRENT_IDENTITY_INDEX.json`](CURRENT_IDENTITY_INDEX.json) | Compact current-state precedence index across MasterPackage V16, GGH, MMSM/QE, Strong Measureman, PDE/computability, NSE smallness/decomposition, Grand-RH/PLSI, arithmetic, and Yang–Mills. | Static current-state metadata; no theorem or evidence promotion. |
 | [`AXIOM_IDENTITY_STRENGTH_MATRIX.md`](AXIOM_IDENTITY_STRENGTH_MATRIX.md) | Separates definitional identities, exact theorems, limit passages, equivalences, receivers, visible axioms, target-strength frontiers, and evidence stages. | Classification and anti-circularity register only. |
 | [`MASTERPACKAGE_CURRENT_FRONTIER_V16.md`](MASTERPACKAGE_CURRENT_FRONTIER_V16.md) | Current uniform-truncation MasterPackage frontier: native Cayley carrier, six sectors, canonical moment tower, marked sampling, and controlled finite truncations. | Current static dependency register. The V16 request is `SUBMITTED / UNKNOWN`. |
 | [`MASTERPACKAGE_CURRENT_FRONTIER_V13.md`](MASTERPACKAGE_CURRENT_FRONTIER_V13.md) | Sampling-stage predecessor: removes the opaque Herglotz-to-BKQR direction and leaves one-way BKQR reconstruction. | Superseded by V16 for the reconstruction boundary; retained for provenance. |
@@ -29,6 +29,7 @@ This directory separates objects that must not be conflated:
 | [`GRAND_RH_PLSI_IDENTITIES.md`](GRAND_RH_PLSI_IDENTITIES.md) | Poisson–Lelong, PLSI, prime-Laguerre, Fourier, circle-moment, AAUR, Taylor, and completed Grand-RH identities. | Conditional identity catalogue; no actual all-automorphic provider is supplied. |
 | [`NSE_QFB_COMPUTABILITY_IDENTITIES.md`](NSE_QFB_COMPUTABILITY_IDENTITIES.md) | Periodic action/lifetime, X=REGULAR, QFB, QFA, infinitesimal-QF, bounded Turing core, FRONTKNOB, and finite-depth extinction. | Conditional PDE/computability atlas; no universal regularity or recursive native implementation is supplied. |
 | [`NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md`](NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md) | Exact zero datum, critical H^(1/2) smallness, corrected large-2D3C decomposition, class noninclusions, and the rough coordinate-invariant `NSE_NOH` conditional assembly. | Mixed exact theorem, B-Tier theorem, receiver, historical component, and frozen-target status. |
+| [`STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md`](STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md) | Null-ideal, window quotient, global/intersection, finite-section, tight-subsequence, atlas, small-sector, half-line gluing, and T³ fixed-law identities. | Exact generic theorems are separated from the still-open T³/R³ full-mass providers. |
 | [`GGH_DENSITY_EHRENFEST_IDENTITIES.md`](GGH_DENSITY_EHRENFEST_IDENTITIES.md) | Admitted-domain quotient/readout isomorphism, M4/M5 graph and Lie structures, M6 density/null-frontier identities, quantitative action gauge, DU duality, and Ehrenfest/Osgood laws. | Mixed theorem architecture and B-Tier A-Tierable candidates; terminal GGH_C/GGH_O remain open. |
 | [`ARITHMETIC_COMPUTATIONAL_IDENTITIES.md`](ARITHMETIC_COMPUTATIONAL_IDENTITIES.md) | Discrete minFac first-hit, prime-root decomposition/density, Collatz first-return certificates, and odd-zeta integer/Gram/GGH score identities. | Mixed exact, historical-work-pass, conditional, and B-Tier boundaries. |
 | [`MINFAC_ANALYTIC_GP_IDENTITIES.md`](MINFAC_ANALYTIC_GP_IDENTITIES.md) | Universal divisor-spectrum, covariance-kernel, free-energy, Gibbs-mean, and logarithmic-slope encodings of `Nat.minFac`. | Prepared source only; no native pass or complexity claim. |
@@ -40,6 +41,7 @@ This directory separates objects that must not be conflated:
 | [`EXTENDED_IDENTITY_ROOTS_V5.json`](EXTENDED_IDENTITY_ROOTS_V5.json) | GGH represented-domain, density, null-frontier, quantitative action, DU, Ehrenfest, and terminal-branch roots. | Static source index; proposed B-Tier endpoints remain unverified where indicated. |
 | [`EXTENDED_IDENTITY_ROOTS_V6.json`](EXTENDED_IDENTITY_ROOTS_V6.json) | Current V16/native-Cayley/truncation roots plus the universal analytic minFac package. | Static source index; V16 is `SUBMITTED / UNKNOWN`, analytic minFac has no assigned worker. |
 | [`EXTENDED_IDENTITY_ROOTS_V7.json`](EXTENDED_IDENTITY_ROOTS_V7.json) | Zero-datum, critical-small, decomposition, class-geometry, `NSE_NOH`, and coefficient-split roots. | Static source index; status ranges from exact theorem to B-Tier theorem and frozen target. |
+| [`EXTENDED_IDENTITY_ROOTS_V8.json`](EXTENDED_IDENTITY_ROOTS_V8.json) | Strong Measureman null/window/finite-section/atlas/gluing identities and the open T³/R³ fixed-law frontiers. | Generic theorem sources do not close `SM-T08`, `SM-T09`, or the cross-domain equivalence. |
 | [`A_TIERABLE_AXIOM_IDENTITY_ATLAS.json`](A_TIERABLE_AXIOM_IDENTITY_ATLAS.json) | Visible AX declarations, identity packages, local admissions, open providers, and anti-circularity rules. | Metadata only; not a kernel audit. |
 | [`AXIOM_ELIMINATION_ROADMAP.md`](AXIOM_ELIMINATION_ROADMAP.md) | Proof-recovery order from finite identities through object identification, bridges, MasterPackage, MMSM, and native GGH. | Planning document; no theorem or worker evidence. |
 | [`CURRENT_DEPENDENCY_GRAPH_V16.md`](CURRENT_DEPENDENCY_GRAPH_V16.md) | Current V16 and analytic-minFac dependency diagrams. | Current visualization only; open/provider nodes remain premises. |
@@ -115,6 +117,51 @@ requiring the physical invariant split, planar global flow, passive scalar, and
 exact 3D reconstruction. The coefficient-level N02 split does not establish
 those physical ports.
 
+## Strong Measureman fixed-law identities
+
+The generic Strong Measureman source now has exact theoremic layers for:
+
+```text
+countable conull conjunctions;
+canonical equal-readout window quotients and restrictions;
+global witness iff all or any cofinal family of windows;
+global trace image = intersection of finite-window images;
+global regular-to-selected gap = union of finite-window gaps;
+full global mass iff full mass on every measurable window;
+finite-budget failure decomposition;
+almost-sure admission iff finite-section mass exhaustion;
+null infinite budget iff one cofinal cutoff subsequence is tight;
+open exact-readout atlas events and positive mass;
+uniform small-data admission on every finite T³ window;
+unique gluing of compatible L² forces and inverse responses on the half-line.
+```
+
+The exact failure decomposition is:
+
+```text
+mass(admitted complement)
+  = mass(infinite budget)
+    + mass(finite budget but not admitted).
+```
+
+The open T³ analytical provider is `T3_PREFIX_TIGHTNESS`: one fixed finite
+threshold must control projected-horizon action in probability at arbitrarily
+late cutoffs under the prescribed law. The registered sufficient routes are
+resolution-pass mass, certificate-mass exhaustion, and capped-burst
+concentration. None is currently supplied for the native actions.
+
+Therefore:
+
+```text
+T3_STRONG_MEASUREMAN remains open;
+R3_STRONG_MEASUREMAN remains open;
+T3_STRONG_MEASUREMAN_IFF_R3_STRONG_MEASUREMAN remains an open lateral target.
+```
+
+The cross-domain equivalence is not a prerequisite of direct all-cell MMSM
+assembly. Historical component checks do not certify the current consolidated
+T³ endpoint.
+
 ## Universal analytic `minFac` identity
 
 For every integer `N > 1`, the analytic arithmetic package identifies
@@ -169,12 +216,15 @@ EXTENDED_IDENTITY_ROOTS_V6.json
   = V16/native-Cayley/truncation and analytic-minFac delta;
 
 EXTENDED_IDENTITY_ROOTS_V7.json
-  = NSE zero/smallness/decomposition/2D3C delta.
+  = NSE zero/smallness/decomposition/2D3C delta;
+
+EXTENDED_IDENTITY_ROOTS_V8.json
+  = Strong Measureman fixed-law/window/finite-section delta.
 ```
 
 Read the strength class, inputs, and limitation with every declaration. An
-`iff` theorem does not prove either side; an explicit truncation or analytical
-port structure remains substantive work even after its interface is clarified.
+`iff` theorem does not prove either side; an explicit truncation, realization,
+coherence, tightness, or analytical-port structure remains substantive work.
 
 ## Prepared audit surfaces
 
@@ -199,6 +249,13 @@ package: attack-on-primes
 target: +MinFacGPAnalyticWorkCheck:leanArts
 state: NOT_SUBMITTED.
 ```
+
+### Strong Measureman boundary
+
+The current theorem register classifies the generic finite-section source as
+prepared and uncompiled, `SM-T08` as the open fixed-law action provider, and
+`SM-T09` as the open T³ specialization. Historical T³ component evidence stays
+attached to exact older declarations.
 
 ### Historical or broad audits
 
