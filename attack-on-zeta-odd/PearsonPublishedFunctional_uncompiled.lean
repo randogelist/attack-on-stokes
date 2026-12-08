@@ -135,6 +135,114 @@ noncomputable def pearsonFunctional
               symmetrizedPolynomialValue D P
                 ((ν : ℝ) + (j : ℝ) / (b.1 : ℝ))
 
+/-- The actual determinant Delta_{n,m}=det(L_n(t^(i+j))). -/
+noncomputable def pearsonDeterminant
+    (D : PublishedPearsonParameters) (w : D.PsiB → ℤ) (m : ℕ) : ℝ :=
+  (pearsonHankel D w m).det
+
+/-- Admissible Hankel sizes from 2m <= (n+1)s - n|Z_B|. -/
+def AdmissibleHankelSize
+    (D : PublishedPearsonParameters) (m : ℕ) : Prop :=
+  0 < m ∧ 2 * m ≤ (D.n + 1) * D.s - D.n * D.ZB.card
+
+/--
+The elimination vector is obtained from the finite rational power matrix.
+The source presents integer weights; multiplying the rational kernel vector
+by the product of its finitely many denominators gives those integer weights.
+The Pearson functional and determinant below consume this integerized vector.
+The exact rational-to-integer normalization transport is proved after the
+integerization lemmas.
+-/
+
+/-- The finite rational power matrix: irrational indices by dilation indices. -/
+def pearsonPowerMatrix (D : PublishedPearsonParameters) :
+    Matrix D.irrationalIndices D.PsiB ℚ :=
+  fun k b => (b.1 : ℚ) ^ (2 * k.1 + 3)
+
+/-- Rank-nullity gives a nonzero rational vector annihilating every irrational row. -/
+theorem exists_nonzero_rational_power_kernel
+    (D : PublishedPearsonParameters)
+    (hcard : D.irrationalIndices.card < D.PsiB.card) :
+    ∃ v : D.PsiB → ℚ, v ≠ 0 ∧
+      ∀ k : D.irrationalIndices,
+        ∑ b : D.PsiB,
+          v b * (b.1 : ℚ) ^ (2 * k.1 + 3) = 0 := by
+  let A := pearsonPowerMatrix D
+  have hdim :
+      Module.finrank ℚ (D.irrationalIndices → ℚ) <
+        Module.finrank ℚ (D.PsiB → ℚ) := by
+    simpa only [Module.finrank_pi, Fintype.card_coe] using hcard
+  have hker : LinearMap.ker A.mulVecLin ≠ ⊥ :=
+    LinearMap.ker_ne_bot_of_finrank_lt hdim
+  obtain ⟨v, hv, hvne⟩ := (LinearMap.ker A.mulVecLin).ne_bot_iff.mp hker
+  refine ⟨v, hvne, ?_⟩
+  intro k
+  have hzero : A.mulVecLin v = 0 := LinearMap.mem_ker.mp hv
+  have hk := congrFun hzero k
+  simpa [A, pearsonPowerMatrix, Matrix.mulVec, dotProduct, mul_comm] using hk
+
+/-- Rational elimination weights on the finite dilation set. -/
+structure EliminatingWeights (D : PublishedPearsonParameters) where
+  weight : D.PsiB → ℚ
+  nonzero : ∃ b, weight b ≠ 0
+  annihilates_irrational_indices :
+    ∀ k : D.irrationalIndices,
+      ∑ b : D.PsiB,
+        weight b * (b.1 : ℚ) ^ (2 * k.1 + 3) = 0
+
+/-- Common positive denominator of a finite rational elimination vector. -/
+def kernelWeightDenominator {D : PublishedPearsonParameters}
+    (v : D.PsiB → ℚ) : ℕ :=
+  ∏ b : D.PsiB, (v b).den
+
+/-- Positivity of the common denominator. -/
+theorem kernelWeightDenominator_pos
+    {D : PublishedPearsonParameters} (v : D.PsiB → ℚ) :
+    0 < kernelWeightDenominator v := by
+  unfold kernelWeightDenominator
+  exact Finset.prod_pos fun b hb => Rat.den_pos (v b)
+
+/-- Integer weight obtained by clearing every rational coordinate denominator. -/
+def integerizedKernelWeight {D : PublishedPearsonParameters}
+    (v : D.PsiB → ℚ) (b : D.PsiB) : ℤ :=
+  (v b).num * (kernelWeightDenominator v / (v b).den : ℕ)
+
+/-- Each integerized coordinate is the same common scalar times its rational coordinate. -/
+theorem integerizedKernelWeight_cast
+    {D : PublishedPearsonParameters} (v : D.PsiB → ℚ) (b : D.PsiB) :
+    (integerizedKernelWeight v b : ℚ) =
+      (kernelWeightDenominator v : ℚ) * v b := by
+  have hdiv : (v b).den ∣ kernelWeightDenominator v :=
+    Finset.dvd_prod_of_mem _ (Finset.mem_univ b)
+  have hmulNat :
+      (v b).den * (kernelWeightDenominator v / (v b).den) =
+        kernelWeightDenominator v :=
+    Nat.mul_div_cancel' hdiv
+  have hmulRat :
+      (v b).den * ((kernelWeightDenominator v / (v b).den : ℕ) : ℚ) =
+        (kernelWeightDenominator v : ℚ) := by
+    exact_mod_cast hmulNat
+  have hden : ((v b).den : ℚ) ≠ 0 := by
+    exact_mod_cast (Rat.den_nz (v b))
+  have hquot :
+      ((kernelWeightDenominator v / (v b).den : ℕ) : ℚ) =
+        (kernelWeightDenominator v : ℚ) / ((v b).den : ℚ) := by
+    apply (eq_div_iff hden).2
+    simpa [mul_comm] using hmulRat
+  calc
+    (integerizedKernelWeight v b : ℚ) =
+        ((v b).num : ℚ) *
+          ((kernelWeightDenominator v / (v b).den : ℕ) : ℚ) := by
+      simp [integerizedKernelWeight]
+    _ = ((v b).num : ℚ) *
+          ((kernelWeightDenominator v : ℚ) / ((v b).den : ℚ)) := by
+      rw [hquot]
+    _ = (kernelWeightDenominator v : ℚ) *
+          (((v b).num : ℚ) / ((v b).den : ℚ)) := by
+      ring
+    _ = (kernelWeightDenominator v : ℚ) * v b := by
+      rw [Rat.num_div_den]
+
 /-- The integerized functional is the rational-weight functional scaled by D(v). -/
 theorem pearsonFunctional_integerized_eq_commonDenominator
     (D : PublishedPearsonParameters) (v : D.PsiB → ℚ)
@@ -275,113 +383,6 @@ theorem integerizedPearson_integrality_of_rat
     rw [pearson_normalizedDeterminant_integerization_invariant]
     exact hz⟩
 
-/-- The actual determinant Delta_{n,m}=det(L_n(t^(i+j))). -/
-noncomputable def pearsonDeterminant
-    (D : PublishedPearsonParameters) (w : D.PsiB → ℤ) (m : ℕ) : ℝ :=
-  (pearsonHankel D w m).det
-
-/-- Admissible Hankel sizes from 2m <= (n+1)s - n|Z_B|. -/
-def AdmissibleHankelSize
-    (D : PublishedPearsonParameters) (m : ℕ) : Prop :=
-  0 < m ∧ 2 * m ≤ (D.n + 1) * D.s - D.n * D.ZB.card
-
-/--
-The elimination vector is obtained from the finite rational power matrix.
-The source presents integer weights; multiplying the rational kernel vector
-by the product of its finitely many denominators gives those integer weights.
-The Pearson arithmetic normalization absorbs this common scalar. The current
-functional uses the rational vector directly, with that scalar included in
-the later rational determinant normalization.
--/
-
-/-- The finite rational power matrix: irrational indices by dilation indices. -/
-def pearsonPowerMatrix (D : PublishedPearsonParameters) :
-    Matrix D.irrationalIndices D.PsiB ℚ :=
-  fun k b => (b.1 : ℚ) ^ (2 * k.1 + 3)
-
-/-- Rank-nullity gives a nonzero rational vector annihilating every irrational row. -/
-theorem exists_nonzero_rational_power_kernel
-    (D : PublishedPearsonParameters)
-    (hcard : D.irrationalIndices.card < D.PsiB.card) :
-    ∃ v : D.PsiB → ℚ, v ≠ 0 ∧
-      ∀ k : D.irrationalIndices,
-        ∑ b : D.PsiB,
-          v b * (b.1 : ℚ) ^ (2 * k.1 + 3) = 0 := by
-  let A := pearsonPowerMatrix D
-  have hdim :
-      Module.finrank ℚ (D.irrationalIndices → ℚ) <
-        Module.finrank ℚ (D.PsiB → ℚ) := by
-    simpa only [Module.finrank_pi, Fintype.card_coe] using hcard
-  have hker : LinearMap.ker A.mulVecLin ≠ ⊥ :=
-    LinearMap.ker_ne_bot_of_finrank_lt hdim
-  obtain ⟨v, hv, hvne⟩ := (LinearMap.ker A.mulVecLin).ne_bot_iff.mp hker
-  refine ⟨v, hvne, ?_⟩
-  intro k
-  have hzero : A.mulVecLin v = 0 := LinearMap.mem_ker.mp hv
-  have hk := congrFun hzero k
-  simpa [A, pearsonPowerMatrix, Matrix.mulVec, dotProduct, mul_comm] using hk
-
-/-- Rational elimination weights on the finite dilation set. -/
-structure EliminatingWeights (D : PublishedPearsonParameters) where
-  weight : D.PsiB → ℚ
-  nonzero : ∃ b, weight b ≠ 0
-  annihilates_irrational_indices :
-    ∀ k : D.irrationalIndices,
-      ∑ b : D.PsiB,
-        weight b * (b.1 : ℚ) ^ (2 * k.1 + 3) = 0
-
-/-- Common positive denominator of a finite rational elimination vector. -/
-def kernelWeightDenominator {D : PublishedPearsonParameters}
-    (v : D.PsiB → ℚ) : ℕ :=
-  ∏ b : D.PsiB, (v b).den
-
-/-- Positivity of the common denominator. -/
-theorem kernelWeightDenominator_pos
-    {D : PublishedPearsonParameters} (v : D.PsiB → ℚ) :
-    0 < kernelWeightDenominator v := by
-  unfold kernelWeightDenominator
-  exact Finset.prod_pos fun b hb => Rat.den_pos (v b)
-
-/-- Integer weight obtained by clearing every rational coordinate denominator. -/
-def integerizedKernelWeight {D : PublishedPearsonParameters}
-    (v : D.PsiB → ℚ) (b : D.PsiB) : ℤ :=
-  (v b).num * (kernelWeightDenominator v / (v b).den : ℕ)
-
-/-- Each integerized coordinate is the same common scalar times its rational coordinate. -/
-theorem integerizedKernelWeight_cast
-    {D : PublishedPearsonParameters} (v : D.PsiB → ℚ) (b : D.PsiB) :
-    (integerizedKernelWeight v b : ℚ) =
-      (kernelWeightDenominator v : ℚ) * v b := by
-  have hdiv : (v b).den ∣ kernelWeightDenominator v :=
-    Finset.dvd_prod_of_mem _ (Finset.mem_univ b)
-  have hmulNat :
-      (v b).den * (kernelWeightDenominator v / (v b).den) =
-        kernelWeightDenominator v :=
-    Nat.mul_div_cancel' hdiv
-  have hmulRat :
-      (v b).den * ((kernelWeightDenominator v / (v b).den : ℕ) : ℚ) =
-        (kernelWeightDenominator v : ℚ) := by
-    exact_mod_cast hmulNat
-  have hden : ((v b).den : ℚ) ≠ 0 := by
-    exact_mod_cast (Rat.den_nz (v b))
-  have hquot :
-      ((kernelWeightDenominator v / (v b).den : ℕ) : ℚ) =
-        (kernelWeightDenominator v : ℚ) / ((v b).den : ℚ) := by
-    apply (eq_div_iff hden).2
-    simpa [mul_comm] using hmulRat
-  calc
-    (integerizedKernelWeight v b : ℚ) =
-        ((v b).num : ℚ) *
-          ((kernelWeightDenominator v / (v b).den : ℕ) : ℚ) := by
-      simp [integerizedKernelWeight]
-    _ = ((v b).num : ℚ) *
-          ((kernelWeightDenominator v : ℚ) / ((v b).den : ℚ)) := by
-      rw [hquot]
-    _ = (kernelWeightDenominator v : ℚ) *
-          (((v b).num : ℚ) / ((v b).den : ℚ)) := by
-      ring
-    _ = (kernelWeightDenominator v : ℚ) * v b := by
-      rw [Rat.num_div_den]
 
 /-- A nonzero rational kernel vector integerizes to a nonzero integer vector. -/
 theorem exists_nonzero_integerized_kernel_coordinate
