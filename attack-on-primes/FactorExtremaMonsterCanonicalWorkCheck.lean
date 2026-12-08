@@ -4,8 +4,9 @@ import FactorExtremaMonsterCanonical
 # Work check for the canonical Monster normal form
 
 This target checks uniqueness of sorted prime factorizations, uniqueness of
-sorted peel-path factor/residual data, the pointwise canonical normal form, and
-the zero-input universal canonical root.
+sorted peel-path factor/residual data, the `Type`-valued canonical data record,
+its proposition-valued `Nonempty` wrapper, the pointwise canonical normal form,
+and the zero-input universal canonical root.
 
 Native success is a scoped work pass, not final certification or A-Tier
 promotion.
@@ -47,6 +48,11 @@ example {n : ℕ} (left right : PeelPath n)
   sortedGE_peelPath_data_unique left right hleft hright
 
 example {n : ℕ} (hn : 1 < n) :
+    CanonicalMonsterNormalFormData n :=
+  canonicalMonsterNormalFormData_of_certificate hn
+    (MONSTER_THEOREM_CERTIFICATE hn)
+
+example {n : ℕ} (hn : 1 < n) :
     CanonicalMonsterNormalForm n :=
   MONSTER_THEOREM_CANONICAL_NORMAL_FORM hn
 
@@ -76,7 +82,9 @@ end FactorExtrema
 #check @FactorExtrema.Monster.peelPath_residuals_eq_descending
 #check @FactorExtrema.Monster.sortedLE_peelPath_data_unique
 #check @FactorExtrema.Monster.sortedGE_peelPath_data_unique
+#check @FactorExtrema.Monster.CanonicalMonsterNormalFormData
 #check @FactorExtrema.Monster.CanonicalMonsterNormalForm
+#check @FactorExtrema.Monster.canonicalMonsterNormalFormData_of_certificate
 #check @FactorExtrema.Monster.canonicalMonsterNormalForm_of_certificate
 #check @FactorExtrema.Monster.MONSTER_THEOREM_CANONICAL_NORMAL_FORM
 #check @FactorExtrema.Monster.CANONICAL_MONSTER_NORMAL_FORM_IFF_CERTIFICATE
@@ -94,6 +102,7 @@ end FactorExtrema
 #print axioms FactorExtrema.Monster.peelPath_residuals_eq_descending
 #print axioms FactorExtrema.Monster.sortedLE_peelPath_data_unique
 #print axioms FactorExtrema.Monster.sortedGE_peelPath_data_unique
+#print axioms FactorExtrema.Monster.canonicalMonsterNormalFormData_of_certificate
 #print axioms FactorExtrema.Monster.canonicalMonsterNormalForm_of_certificate
 #print axioms FactorExtrema.Monster.MONSTER_THEOREM_CANONICAL_NORMAL_FORM
 #print axioms FactorExtrema.Monster.CANONICAL_MONSTER_NORMAL_FORM_IFF_CERTIFICATE
