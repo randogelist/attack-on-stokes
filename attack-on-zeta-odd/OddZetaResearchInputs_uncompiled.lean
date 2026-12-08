@@ -29,7 +29,7 @@ structure PearsonDeterminantScale
     (D : PublishedPearsonParameters) (W : EliminatingWeights D) where
   admissible : ℕ → Prop
   admissible_subset :
-    ∀ m, admissible m → D.AdmissibleHankelSize m
+    ∀ m, admissible m → AdmissibleHankelSize D m
   analytic_range :
     ∀ m, admissible m →
       2 * (m : ℝ) ≤
@@ -41,7 +41,8 @@ structure PearsonDeterminantScale
 def RE_PEARSON_NONVANISHING
     (D : PublishedPearsonParameters) (W : EliminatingWeights D)
     (S : PearsonDeterminantScale D W) : Prop :=
-  ∃ m, S.admissible m ∧ D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m ≠ 0
+  ∃ m, S.admissible m ∧
+    pearsonDeterminant D (fun b => integerizedKernelWeight W.weight b) m ≠ 0
 
 /--
 RE-02: rational normalization clears every admissible Pearson determinant
@@ -53,7 +54,8 @@ def RE_PEARSON_ARITHMETIC_INTEGRALITY
   ∀ m, S.admissible m →
     ∃ z : ℤ,
       (S.normalization m : ℝ) *
-        D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m = (z : ℝ)
+        pearsonDeterminant D
+          (fun b => integerizedKernelWeight W.weight b) m = (z : ℝ)
 
 /-- RE-03: the same normalized determinants are analytically smaller than one. -/
 def RE_PEARSON_ANALYTIC_SMALLNESS
@@ -61,7 +63,8 @@ def RE_PEARSON_ANALYTIC_SMALLNESS
     (S : PearsonDeterminantScale D W) : Prop :=
   ∀ m, S.admissible m →
     |(S.normalization m : ℝ) *
-      D.pearsonDeterminant (fun b => integerizedKernelWeight W.weight b) m| < 1
+      pearsonDeterminant D
+        (fun b => integerizedKernelWeight W.weight b) m| < 1
 
 /--
 Build the existing determinant-gate record from the three separate research
@@ -91,7 +94,9 @@ the source functional is represented by its intended convergent series.
 -/
 def RE_PEARSON_SERIES_ABSOLUTE_CONVERGENCE
     (D : PublishedPearsonParameters) (W : EliminatingWeights D) : Prop :=
-  Nonempty (PearsonSeriesConvergence D (fun b => integerizedKernelWeight W.weight b))
+  Nonempty
+    (PearsonSeriesConvergence D
+      (fun b => integerizedKernelWeight W.weight b))
 
 /--
 Finite parameter selections supplied by the Pearson construction. The
@@ -179,7 +184,7 @@ structure OddZetaPearsonResearchProgram where
 theorem conditional_count_at_parameter
     (D : PublishedPearsonParameters) (R : PearsonResearchInstance D) :
     D.PsiB.card ≤ D.irrationalIndices.card := by
-  exact D.irrational_count_lower_bound
+  exact irrational_count_lower_bound D
     (finiteKernelEliminationWeightProvider D)
     (fun W => R.gates W)
 
@@ -230,8 +235,6 @@ theorem conditional_profile_bound
       (R.family.parameters s hs ho) (R.instanceFor s hs ho)
   exact le_trans hPsi (by exact_mod_cast hCount)
 
-
-
 /-- The arithmetic irrationality closure needs the Pearson RE package only. -/
 theorem ODD_ZETA_PEARSON_RE_IRRATIONALITY_CLOSURE
     (R : OddZetaPearsonResearchProgram) :
@@ -260,7 +263,6 @@ theorem ODD_ZETA_RE_RESEARCH_CONDITIONAL_CLOSURE
     exact pearson_gram_quadratic_nonnegative (Classical.choice (AX k)) n c
   · exact conditional_cofinal_irrationality_count R
 
-
 /-- The source-specific 2.78 quantitative cardinality input. -/
 def RE_PEARSON_2_78_ASYMPTOTIC_CARDINALITY
     (F : PearsonParameterFamily) (profile : ℕ → ℝ) : Prop :=
@@ -270,11 +272,11 @@ def RE_PEARSON_2_78_ASYMPTOTIC_CARDINALITY
 theorem PearsonResearchInstance.progression_summable
     {D : PublishedPearsonParameters} (R : PearsonResearchInstance D)
     (W : EliminatingWeights D) (P : Polynomial ℝ)
-    (hP : D.NAdmissible P) (b : ℕ) (hb : b ∈ D.PsiB)
+    (hP : NAdmissible D P) (b : ℕ) (hb : b ∈ D.PsiB)
     (j : ℕ) (hj : j ∈ Finset.Icc 1 b) :
     Summable (fun ν : ℕ =>
-      |D.Rn ((ν : ℝ) + (j : ℝ) / (b : ℝ)) *
-        D.symmetrizedPolynomialValue P
+      |Rn D ((ν : ℝ) + (j : ℝ) / (b : ℝ)) *
+        symmetrizedPolynomialValue D P
           ((ν : ℝ) + (j : ℝ) / (b : ℝ))|) := by
   exact (Classical.choice (R.series_convergence W)).summable P hP b hb j hj
 
