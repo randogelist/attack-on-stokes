@@ -138,7 +138,7 @@ already present.  Consequently every register has degree at most `2^m` after
 theorem polynomial_degree_le {K : Type*} [Field K]
     {n : ℕ} (program : Program K n) (index : Fin n) :
     (polynomial program index).natDegree ≤ 2 ^ mulCount program := by
-  induction program generalizing index with
+  induction program with
   | input =>
       have hindex : index = 0 := Fin.eq_zero index
       subst index

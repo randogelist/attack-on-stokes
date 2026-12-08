@@ -374,24 +374,54 @@
       "module": "UNIVERSAL_PRIME_MONSTER_THEOREM.ConditionalWorkCheck",
       "classification": "CONDITIONAL_NOT_UNCONDITIONAL",
       "previous_work_check": {
-        "request": "universal-prime-monster-conditional-b6ca0bb5-e01-r1",
-        "source": "b6ca0bb57673700a91ad31010bd0844becbf8f6d",
+        "request": "universal-prime-monster-conditional-8ef7fee6-e01-r2",
+        "source": "8ef7fee67448c6ab4771ff6c0196b47f4d76780e",
         "worker": "leaner-e-01",
-        "run": "48167656747",
+        "run": "48170051396",
         "attempt": "1",
         "state": "FINISHED",
         "exit_code": 1,
-        "finished_utc": "2026-12-08T21:40:24.288301+00:00",
+        "finished_utc": "2026-12-08T21:53:11.983308+00:00",
         "observed_via": "operator supplied request-bound native diagnostics",
-        "passed_module": "CORE.supplication_01.Field",
         "failed_module": "CORE.supplication_02.Circuits",
-        "primary_error": "Invalid universe level in StraightLine.Program.constant",
+        "primary_error": "Unnecessary generalizing argument; index is generalized automatically",
         "conditional_root_reached": false
       },
       "repair": {
         "status": "SOURCE_REPAIRED_UNVERIFIED",
-        "scope": "Universe-polymorphic result for StraightLine.Program; no changes to theorem contracts or proof bodies."
-      }
+        "scope": "Remove redundant generalizing index from dependent induction; retain R1 universe repair; no mathematical statement changes."
+      },
+      "work_check_history": [
+        {
+          "request": "universal-prime-monster-conditional-b6ca0bb5-e01-r1",
+          "source": "b6ca0bb57673700a91ad31010bd0844becbf8f6d",
+          "worker": "leaner-e-01",
+          "run": "48167656747",
+          "attempt": "1",
+          "state": "FINISHED",
+          "exit_code": 1,
+          "finished_utc": "2026-12-08T21:40:24.288301+00:00",
+          "observed_via": "operator supplied request-bound native diagnostics",
+          "passed_module": "CORE.supplication_01.Field",
+          "failed_module": "CORE.supplication_02.Circuits",
+          "primary_error": "Invalid universe level in StraightLine.Program.constant",
+          "conditional_root_reached": false
+        },
+        {
+          "request": "universal-prime-monster-conditional-8ef7fee6-e01-r2",
+          "source": "8ef7fee67448c6ab4771ff6c0196b47f4d76780e",
+          "worker": "leaner-e-01",
+          "run": "48170051396",
+          "attempt": "1",
+          "state": "FINISHED",
+          "exit_code": 1,
+          "finished_utc": "2026-12-08T21:53:11.983308+00:00",
+          "observed_via": "operator supplied request-bound native diagnostics",
+          "failed_module": "CORE.supplication_02.Circuits",
+          "primary_error": "Unnecessary generalizing argument; index is generalized automatically",
+          "conditional_root_reached": false
+        }
+      ]
     },
     "native_candidate": {
       "root": "UniversalPrimeMonsterTheorem.UNIVERSAL_PRIME_MONSTER_THEOREM_native_candidate",
