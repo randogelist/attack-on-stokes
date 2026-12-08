@@ -57,7 +57,8 @@ theorem rationalExpNegLower_nonneg
     0≤rationalExpNegLower q s := by
   unfold rationalExpNegLower
   apply pow_nonneg
-  exact sub_nonneg.mpr (div_le_one_of_le₀ hscale (by positivity))
+  apply sub_nonneg.mpr
+  exact (div_le_one (by positivity : 0<(2:ℚ)^s)).2 hscale
 
 theorem rationalExpNegUpper_pos
     (q : ℚ) (s : ℕ) (hq : 0≤q) :
