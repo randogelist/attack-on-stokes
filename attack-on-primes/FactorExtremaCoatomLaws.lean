@@ -85,7 +85,7 @@ theorem LEAST_PRIME_COATOM_MUL_EQ_SCALED_MIN {a b : ℕ}
       exact Nat.mul_div_assoc a (maxPrimeFactor_dvd hb)
     rw [hmain, min_eq_right]
     exact scaled_complement_le
-      (maxPrimeFactor_dvd a) (maxPrimeFactor_dvd b) h
+      (maxPrimeFactor_dvd ha) (maxPrimeFactor_dvd hb) h
       (maxPrimeFactor_prime ha).pos
   · have hba : maxPrimeFactor b ≤ maxPrimeFactor a := Nat.le_of_not_ge h
     have hmax : max (maxPrimeFactor a) (maxPrimeFactor b) =
@@ -97,7 +97,7 @@ theorem LEAST_PRIME_COATOM_MUL_EQ_SCALED_MIN {a b : ℕ}
       exact mul_div_factor_left (maxPrimeFactor_dvd ha)
     rw [hmain, min_eq_left]
     exact scaled_complement_le
-      (maxPrimeFactor_dvd b) (maxPrimeFactor_dvd a) hba
+      (maxPrimeFactor_dvd hb) (maxPrimeFactor_dvd ha) hba
       (maxPrimeFactor_prime hb).pos
 
 /-- Bundled four-corner product laws. -/
