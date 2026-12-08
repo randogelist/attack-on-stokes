@@ -166,7 +166,42 @@ RANK_SLICE_CARD_PALINDROMY
 DIVISOR_RANK_PALINDROMY
 ```
 
-### 8. Canonical stripping paths
+### 8. Rank-two extremal characterization
+
+Files:
+
+- [`FactorExtremaRankTwo.lean`](FactorExtremaRankTwo.lean)
+- [`FactorExtremaRankTwoWorkCheck.lean`](FactorExtremaRankTwoWorkCheck.lean)
+
+For composite `n`, the least and greatest prime factors satisfy
+
+```text
+n.minFac * maxPrimeFactor n ≤ n.
+```
+
+Equality holds exactly at factor rank two:
+
+```text
+n.minFac * maxPrimeFactor n = n ↔ Ω n = 2.
+```
+
+This includes both products of two distinct primes and prime squares.
+
+Principal endpoints:
+
+```text
+leastPrimeCoatom_eq_one_iff_prime
+two_le_leastPrimeCoatom_of_composite
+maxPrimeFactor_lt_of_composite
+MIN_MAX_PRIME_PRODUCT_LE
+MAX_PROPER_FACTOR_EQ_MAX_PRIME_OF_OMEGA_EQ_TWO
+MIN_MAX_PRIME_PRODUCT_EQ_OF_OMEGA_EQ_TWO
+OMEGA_EQ_TWO_OF_MIN_MAX_PRIME_PRODUCT_EQ
+MIN_MAX_PRIME_PRODUCT_EQ_IFF_OMEGA_EQ_TWO
+RANK_TWO_EXTREMA_PACKAGE
+```
+
+### 9. Canonical stripping paths
 
 Files:
 
@@ -193,7 +228,7 @@ greatestPrimeStripStep
 CANONICAL_STRIPPING_PACKAGE
 ```
 
-### 9. Divisor Mellin reflection
+### 10. Divisor Mellin reflection
 
 Files:
 
@@ -210,7 +245,7 @@ MAX_PROPER_MIN_FACTOR_KERNEL_GAUGE
 MELLIN_EXTREMA_DUALITY
 ```
 
-### 10. Gibbs reflection
+### 11. Gibbs reflection
 
 Files:
 
@@ -228,7 +263,7 @@ LOG_DIVISOR_EXPECTATION_ZERO
 GIBBS_COMPLEMENT_DUALITY
 ```
 
-### 11. Centered moments, variance, and entropy
+### 12. Centered moments, variance, and entropy
 
 Files:
 
@@ -258,7 +293,7 @@ GIBBS_ENTROPY_ZERO
 MOMENT_ENTROPY_DUALITY
 ```
 
-### 12. Prime-support semilattice
+### 13. Prime-support semilattice
 
 Files:
 
@@ -276,7 +311,7 @@ primeSupportWidth_eq_zero_iff_primePower
 TROPICAL_PRIME_SUPPORT_LAWS
 ```
 
-### 13. Coatom product laws
+### 14. Coatom product laws
 
 Files:
 
@@ -291,7 +326,7 @@ LEAST_PRIME_COATOM_MUL_EQ_SCALED_MIN
 TROPICAL_COATOM_LAWS
 ```
 
-### 14. Consolidated capstone
+### 15. Consolidated capstone
 
 Files:
 
@@ -300,10 +335,10 @@ Files:
 
 The pointwise capstone now includes divisor self-duality, square orbit
 structure, divisor-count parity, exact divisor-product formulas, exponent-box
-geometry, divisibility/gcd/lcm coordinates, rank palindromy, both canonical
-stripping orders, Mellin/Gibbs reflection, all centered-moment parity,
-variance/entropy reflection, four-corner geometry, and the prime-power collapse
-criterion.
+geometry, divisibility/gcd/lcm coordinates, rank palindromy, the rank-two
+extremal equality criterion, both canonical stripping orders, Mellin/Gibbs
+reflection, all centered-moment parity, variance/entropy reflection,
+four-corner geometry, and the prime-power collapse criterion.
 
 Capstones:
 
@@ -341,7 +376,6 @@ promoted into source and compiled:
 ```text
 prime-factor closed form for uniform log-divisor variance
 higher cumulant factorization over prime coordinates
-rank-two equality characterization
 fully recursive divisor-valued stripping-chain objects
 successive tropical recovery of the ordered divisor spectrum
 prime-support Mellin reflection rigidity
