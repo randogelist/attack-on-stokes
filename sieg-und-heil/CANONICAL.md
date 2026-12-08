@@ -104,8 +104,8 @@ worker:     leaner-e-01
 target:     +MasterPackage.CurrentTopDownAuditV34Stage1B_uncompiled:leanArts
 ```
 
-At the single request-bound observation, the scheduler workflow was in
-progress. Compiler and terminal result remain unknown; no Stage 1B pass is
+At the single request-bound observation, the assigned native job was queued.
+Compiler execution and terminal result remain unknown; no Stage 1B pass is
 inferred.
 
 The target isolates:
@@ -116,9 +116,9 @@ affine_root_unique
 affine_eq_of_common_large_prime_root
 ```
 
-The current default-branch source already explicitly unfolds `AffineForm.eval`
-before modular cancellation in `affine_root_unique`; the immutable r1 request
-uses the earlier audit commit shown above.
+The immutable r1 source predates a later hardening. The retained candidate at
+`a5b955a56a94e86eb66a62ef1c7376674fc8fada` explicitly unfolds
+`AffineForm.eval` before modular additive cancellation.
 
 ---
 
@@ -133,32 +133,53 @@ Stage 1C  eventual exact local-root count                         PREPARED
 Stage 1D  finite avoiding-residue admissibility                   PREPARED
 Stage 1E  finite root-count admissibility                         PREPARED
 Stage 1F  finite positive-local-factor admissibility              PREPARED
+Stage 1G  global local-factor positivity normal form              PREPARED
+Stage 1H  finite eligibility decision table                       PREPARED
 Stage 2A  inverse-square local-factor defects                     PREPARED
 Stage 2B  genuine positive Euler-product convergence              PREPARED
 Stage 2C  theoremic singular-series and stripping providers       PREPARED
 Stage 3   reduced-provider public front door                      PREPARED
-Final     finite-local and finite-root-count normal forms          PREPARED
+Final     finite correlation normal forms                         PREPARED
 ```
 
-### Stage 1C
+### Stage 1C — split cardinal diagnostics
+
+The eventual root-count identity has been divided into two exact finite
+injections:
 
 ```lean
-MasterPackage.AffineRootCountLocalArithmeticV34_uncompiled
-MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled
+MasterPackage.AffineRootCountUpperBoundV34.
+  localRootCount_le_card_of_large_prime
+
+MasterPackage.AffineRootCountLowerBoundV34.
+  card_le_localRootCount_of_large_prime
 ```
 
-Prepared identity:
+with independent audits:
 
 ```text
-for p above the squared coefficient envelope,
-localRootCount(p) = number of affine forms
+MasterPackage.CurrentTopDownAuditV34Stage1CUpper_uncompiled
+MasterPackage.CurrentTopDownAuditV34Stage1CLower_uncompiled
 ```
 
-The proof constructs direct injections in both directions.
+The aggregate theorem is now only antisymmetry:
 
-### Stages 1D–1F
+```lean
+MasterPackage.AffineRootCountLocalArithmeticV34.
+  localRootCount_eq_card_of_large_prime
+```
 
-The exact finite admissibility certificates are prepared as:
+```text
+killed residues -> forms: root uniqueness
+forms -> killed residues: root existence plus common-root rigidity
+```
+
+All three modules import neither V32 nor V33. They remain source-prepared and
+uncompiled.
+
+### Stages 1D–1G — exact finite admissibility certificates
+
+The prepared equivalence chain is:
 
 ```text
 Admissible(S)
@@ -170,6 +191,9 @@ Admissible(S)
 
   <-> primitive coefficient pairs
       + singularFactor(p) > 0 for primes p <= |S|
+
+  <-> singularFactor(p) > 0 for every prime p
+  <-> singularFactor(p) > 0 for every natural p
 ```
 
 Files and audits:
@@ -183,7 +207,39 @@ CurrentTopDownAuditV34Stage1E_uncompiled
 
 FiniteLocalFactorCertificateV34_uncompiled
 CurrentTopDownAuditV34Stage1F_uncompiled
+
+GlobalLocalFactorCertificateV34_uncompiled
+CurrentTopDownAuditV34Stage1G_uncompiled
 ```
+
+### Stage 1H — finite decision table
+
+```text
+MasterPackage.FiniteEligibilityDecisionV34_uncompiled
+MasterPackage.CurrentTopDownAuditV34Stage1H_uncompiled
+```
+
+For one fixed finite affine system, every eligibility quantifier is represented
+over an explicit finite type:
+
+```text
+forms:    subtype of S.forms
+primes:   Fin (S.forms.card + 1)
+residues: Fin p
+```
+
+The prepared source supplies:
+
+```lean
+ELIGIBLE_IFF_FINITE_TABLE
+eligibleDecidable
+finiteEligibilityDecision
+finiteEligibilityDecision_eq_true_iff
+finiteEligibilityDecision_eq_false_iff
+```
+
+Thus eligibility of a fixed finite system has a source-level finite Boolean
+checker. This is not yet a native work pass.
 
 ### Stages 2A–2C
 
@@ -199,21 +255,22 @@ eventual exact local-root count
   -> theoremic prime-power-stripping provider
 ```
 
-The first five finite/local stages import neither V32 nor V33. V32 first
-re-enters at Stage 2C, where the already passed contamination estimate is
-required.
+Stages 1A through 2B import neither V32 nor V33. V32 first re-enters at Stage
+2C, where the already passed contamination estimate is required.
 
 ### Finite numerical normal forms
 
-The prepared affine sector has two equivalent finite indexings:
+The prepared affine sector has three propositionally equivalent finite
+indexings:
 
 ```text
 Affine Hardy--Littlewood
-  <-> finite-local normalized correlation
+  <-> finite avoiding-residue normalized correlation
   <-> finite-root-count normalized correlation
+  <-> finite-positive-factor normalized correlation
 ```
 
-Both imply affine tail, Dickson, and Twin Prime once the staged arithmetic is
+Each implies affine tail, Dickson, and Twin Prime once the staged arithmetic is
 available. These are reformulations, not proofs of the normalized correlation
 law.
 
@@ -259,7 +316,7 @@ in the assistant workspace.
 ```text
 V33 complete public-frontier pass: ESTABLISHED
 V34 Stage 1A isolated pass:        ESTABLISHED
-V34 Stage 1B:                      IN PROGRESS AT ONE OBSERVATION
+V34 Stage 1B:                      QUEUED AT ONE OBSERVATION
 V34 Stage 1B terminal result:      UNKNOWN
 V34 later stages:                  PREPARED / _uncompiled
 V35–V40:                           PREPARED / _uncompiled
