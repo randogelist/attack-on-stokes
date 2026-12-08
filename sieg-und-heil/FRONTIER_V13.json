@@ -1,0 +1,30 @@
+{
+  "schema": "sieg-und-heil-frontier-v13",
+  "classification": "B_TIER_GENUINE_HERGLOTZ_INTERPOLATING_SERIES_PREPARED_UNVERIFIED",
+  "capstone": "MasterPackage.FrontierV13.NATIVE_CAYLEY_MASTER_FRONTIER_V13_CLOSES_V21",
+  "public_frontdoor": "MasterPackage.PublicFrontdoorV21.NATIVE_CAYLEY_MASTER_PACKAGE_GENUINE_HERGLOTZ_INTERPOLATING_SERIES_PUBLIC_CONDITIONAL_CLOSURE_V21",
+  "obligation_groups": [
+    "six concrete AHVR sectors",
+    "AHVR<->canonical GP sectorwise equivalence",
+    "one literal summable plus/minus BKQR series with C/(N+1) tails and Kronecker interpolation laws"
+  ],
+  "removed_from_frontier": [
+    "GP/HVR coordinate-identification packet",
+    "opaque Herglotz-to-BKQR implication",
+    "opaque BKQR-to-Herglotz reconstruction provider",
+    "abstract scalar tail convergence proof",
+    "independently supplied finite profile representations",
+    "finite approximants without an exact infinite-series identity",
+    "independent marked-coordinate sampling packet",
+    "unit-normalized reciprocal constant",
+    "semantically unconstrained Herglotz target"
+  ],
+  "evidence": {
+    "source_commit": "5ac33fb07f6f6e867e9e6c30a15a432594380bdb",
+    "target": "+MasterPackage.CurrentTopDownAuditV21:leanArts",
+    "native_work_check": "NOT_SUBMITTED",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
