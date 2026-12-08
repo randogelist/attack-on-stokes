@@ -1,6 +1,9 @@
 import FRONTDOOR_SPECIALISATION_2.Endpoint_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE.supplication_03.SuperlacunaryGrowth_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE.supplication_04.MaximalSeries_uncompiled
+import FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE.supplication_05.MaximalTail_uncompiled
 
-/-! Prepared AX interface; all research inputs are explicit propositions.
+/-! Frozen AX05 interface plus initial theorem-backed construction.
 Native elaboration and proof verification have not been performed. -/
 
 noncomputable section
@@ -30,5 +33,20 @@ structure AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE : Prop where
       (∑' n : ℕ, maximalDigitTerm b σ (n + (j + 1))) ≤
         2 / ((NumberTheory.Frontdoor.denom b (j + 1) : ℝ) *
           (NumberTheory.Frontdoor.weight b σ (j + 1) : ℝ))
+
+
+/-- Initial unconditional source construction of the frozen AX05 receiver.
+No external research premise is added. Native elaboration remains pending. -/
+theorem ax05_native : AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro b σ hb hs ht N _hN
+    exact ax05_shifted_weight_dominance b hb σ hs ht N
+  · intro b σ hb _hs _ht
+    simpa only [maximalDigitTerm, NumberTheory.Frontdoor.variableTerm] using
+      ax05_maximal_series_summable b hb σ
+  · intro b σ hb hs ht j
+    simpa only [maximalDigitTerm, NumberTheory.Frontdoor.variableTail,
+      NumberTheory.Frontdoor.variableTerm] using
+      ax05_maximal_tail_bound b hb σ hs ht j
 
 end NumberTheory.FrontdoorSpecialisation2
