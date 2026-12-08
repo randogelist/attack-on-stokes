@@ -26,10 +26,13 @@ constructed from the exact mathematical providers:
 * one character-wise sharp AHVRPNT endpoint with complete reconstruction-task
   presentation;
 * Euler-product multiplicability for every eligible affine singular series.
+
+This carrier lives in `Type`, not `Prop`, because the first two fields are
+actual provider data used to define the canonical moment tower.
 -/
 
 structure ExplicitAHVRGPProviders
-    (U : UniversalCompletedLFamily) : Prop where
+    (U : UniversalCompletedLFamily) where
   ZERO_LINE_PRESENTATION :
     ZeroLineTaskPresentation U
   ONE_POINT_REALIZATION :
