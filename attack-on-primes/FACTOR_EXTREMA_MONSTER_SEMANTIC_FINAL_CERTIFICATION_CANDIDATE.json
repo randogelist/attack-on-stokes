@@ -1,0 +1,145 @@
+{
+  "schema": "factor-extrema-monster-semantic-final-certification-candidate-v1",
+  "classification": "FINAL_CERTIFICATION_CANDIDATE_NOT_CERTIFIED",
+  "target": {
+    "declaration": "FactorExtrema.Monster.MONSTER_THEOREM",
+    "repository": "randogelist/attack-on-stokes",
+    "source_commit": "fc795a09c30b05a5c560f8a81a29979d8d9832d7",
+    "semantic_source_file": "attack-on-primes/FactorExtremaMonsterSemantics.lean",
+    "root_source_file": "attack-on-primes/FactorExtremaMonsterConcrete.lean",
+    "work_check_file": "attack-on-primes/FactorExtremaMonsterConcreteWorkCheck.lean",
+    "package": "attack-on-primes",
+    "lake_target": "+FactorExtremaMonsterConcreteWorkCheck:leanArts"
+  },
+  "native_request": {
+    "scheduler_repository": "randogelist/test",
+    "scheduler_branch": "main",
+    "request_id": "monster-bv-semantics-fc795a09-e01-r1",
+    "request_path": "requests/monster-bv-semantics-fc795a09-e01-r1.json",
+    "request_publication_commit": "c4ab103438d0f0cde3f487580f0628bf946d0453",
+    "assigned_worker": "leaner-e-01",
+    "expected_runner_name": "Leaner",
+    "expected_source_repository": "randogelist/attack-on-stokes",
+    "expected_source_commit": "fc795a09c30b05a5c560f8a81a29979d8d9832d7",
+    "expected_package": "attack-on-primes",
+    "expected_target": "+FactorExtremaMonsterConcreteWorkCheck:leanArts"
+  },
+  "theorem_contract": {
+    "ordinary_parameters": [
+      "n : Nat",
+      "hn : 1 < n"
+    ],
+    "proved_components": [
+      "StructuralFactorPackage n",
+      "LeastPrimePeelStatement n",
+      "GreatestPrimePeelStatement n",
+      "MultiplicativeBVDescentStatement n",
+      "ArithmeticGeometrySpectralStatement n",
+      "ExplicitCollapseStatement n"
+    ],
+    "semantic_objects": [
+      "suffixProducts",
+      "IsMultiplicativePeel",
+      "PeelPath",
+      "leastPeelPath",
+      "greatestPeelPath",
+      "MultiplicativeBVDescentWitness",
+      "ArithmeticGeometrySpectralBridge",
+      "CollapseCoordinates"
+    ],
+    "exact_discrete_variation": "Omega n in both ordered peeling directions",
+    "every_residual_divides_source": true,
+    "generic_receiver": "FactorExtrema.Monster.MONSTER_THEOREM_FROM_GATES",
+    "generic_receiver_is_public_root": false,
+    "theorem_equivalent_premise_consumed": false,
+    "free_assembly_map_consumed": false,
+    "dummy_gate_consumed": false
+  },
+  "dependency_review": {
+    "audit_file": "attack-on-primes/FACTOR_EXTREMA_MONSTER_PUBLIC_ROOT_DEPENDENCY_AUDIT.md",
+    "semantic_evidence_file": "attack-on-primes/FACTOR_EXTREMA_MONSTER_SEMANTIC_CLOSURE_EVIDENCE.json",
+    "static_import_boundary_reviewed": true,
+    "native_transitive_import_evidence": null,
+    "semantic_audit_accepted": false,
+    "dependency_audit_accepted": false
+  },
+  "required_declaration_readout": [
+    "FactorExtrema.Monster.mem_suffixProducts_dvd_prod",
+    "FactorExtrema.Monster.suffixProducts_isMultiplicativePeel",
+    "FactorExtrema.Monster.leastPeelPath",
+    "FactorExtrema.Monster.greatestPeelPath",
+    "FactorExtrema.Monster.multiplicativeBVDescentWitness",
+    "FactorExtrema.Monster.LEAST_PRIME_PEEL_GATE_PROOF",
+    "FactorExtrema.Monster.GREATEST_PRIME_PEEL_GATE_PROOF",
+    "FactorExtrema.Monster.MULTIPLICATIVE_BV_DESCENT_GATE_PROOF",
+    "FactorExtrema.Monster.ARITHMETIC_GEOMETRY_SPECTRAL_GATE_PROOF",
+    "FactorExtrema.Monster.EXPLICIT_COLLAPSE_GATE_PROOF",
+    "FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE_RECEIVER",
+    "FactorExtrema.Monster.MONSTER_THEOREM",
+    "FactorExtrema.Monster.MONSTER_THEOREM_CONCRETE"
+  ],
+  "axiom_policy": {
+    "exact_observed_readout": null,
+    "review_required": true,
+    "provisional_foundational_examples_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx_allowed": false,
+    "project_research_axiom_allowed": false,
+    "unreviewed_axiom_allowed": false,
+    "accepted": false
+  },
+  "native_observation": {
+    "state": "UNKNOWN",
+    "queued": "UNKNOWN",
+    "running": "UNKNOWN",
+    "finished": "UNKNOWN",
+    "exit_code": null,
+    "terminal_phase": null,
+    "run_id": null,
+    "run_attempt": null,
+    "job_id": null,
+    "observed_runner": null,
+    "diagnostics_receipt": null,
+    "declaration_readout": null,
+    "axiom_readout": null,
+    "exact_binding_matched": false
+  },
+  "certification_decision_rule": {
+    "all_required": [
+      "exact request/source/package/target/worker binding matched",
+      "native state FINISHED",
+      "native exit code 0",
+      "expected declaration readout present",
+      "complete axiom readout present and accepted",
+      "no sorryAx",
+      "no project research axiom",
+      "no theorem-equivalent premise",
+      "semantic audit accepted",
+      "dependency audit accepted",
+      "exact passing revision frozen",
+      "separate final-certification authority record present"
+    ],
+    "missing_or_stale_observation_result": "UNKNOWN",
+    "native_exit_zero_alone_result": "WORK_PASS_NOT_FINAL_CERTIFICATION"
+  },
+  "decision": {
+    "native_work_pass": false,
+    "exact_passing_revision_frozen": false,
+    "final_certification_authority": null,
+    "final_certification_receipt": null,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promoted": false
+  },
+  "execution_boundary": {
+    "assistant_local_lean_executed": false,
+    "github_hosted_lean_executed": false,
+    "netcup_lean_executed": false,
+    "provider_pin_changed": false,
+    "status_read_starts_or_restarts_build": false
+  }
+}
