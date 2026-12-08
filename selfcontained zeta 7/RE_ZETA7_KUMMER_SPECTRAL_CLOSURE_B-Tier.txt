@@ -1,0 +1,859 @@
+RE-ZETA7 KUMMER–SPECTRAL CLOSURE
+B-TIER DERIVED CHAIN / STRONG CONDITIONAL PROOF ARCHITECTURE
+======================================================================
+
+Package:
+  selfcontained zeta 7/
+
+Canonical identity:
+  RE_ZETA7_KUMMER_SPECTRAL_CLOSURE
+
+Claim:
+  RE-01 + RE-02 + RE-03 + RE-04
+    ==> Irrational ((riemannZeta 7).re).
+
+Classification:
+  B-Tier conditional mathematical derivation.
+  The four research inputs are explicit and remain unproved.
+  The final implication is intended to be unconditional relative to
+  those four inputs.
+  This document is not an unconditional proof of zeta(7) irrationality,
+  not a Lean work-pass receipt, and not final certification.
+
+Source basis inspected:
+  selfcontained zeta 7/SelfContainedZeta7/StrongConditionalClosure.lean
+  selfcontained zeta 7/Zeta7Spine/AffineMomentDeterminant.lean
+  selfcontained zeta 7/Zeta7Spine/CanonicalNormalization.lean
+  selfcontained zeta 7/Zeta7Spine/RecoveryRateBudget.lean
+  selfcontained zeta 7/Zeta7Spine/CofinalLogMargin.lean
+  selfcontained zeta 7/Zeta7Spine/RecoveryClosureBridge.lean
+  selfcontained zeta 7/Zeta7Spine/PolynomialBridge.lean
+  selfcontained zeta 7/Zeta7Spine/PolynomialLattice.lean
+Pinned foundation presently recorded by the package:
+  Lean 4.33.0
+  Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+
+This route is distinct from the mixed AHVRPNT/GP/HVR route in
+attack-on-zeta-odd/B-Tier.txt and from the rational Hankel determinant-root
+construction there. No equivalence between those determinant families is
+assumed. A future merge requires an explicit determinant/sequence
+compatibility theorem.
+
+----------------------------------------------------------------------
+0. PROOF OBJECTIVE AND LOGICAL CONTRACT
+----------------------------------------------------------------------
+
+Write
+  z := (riemannZeta (7 : Complex)).re.
+
+The target is the actual standard real value z, not an abstract real
+parameter and not an independently defined series whose identification
+with standard zeta is left implicit.
+
+The target theorem is
+
+  RE01_WeightedKummerSmith
+  ∧ RE02_FullPencilSmithTransfer
+  ∧ RE03_CofinalAggregateRecovery
+  ∧ RE04_ActualAnalyticEnergy
+  ==> Irrational z.
+
+"Strong conditional" has a precise meaning here:
+  - RE-01 through RE-04 are visible, named research assumptions;
+  - no deduction after those assumptions is conditional on another
+    unstated mathematical premise;
+  - none of the four assumptions may assume z irrational;
+  - none may assume the final cofinal positive-polynomial contraction;
+  - no assumption may be a disguised equivalent of the conclusion.
+
+The proof has two branches which join at B12:
+
+  ARITHMETIC BRANCH:
+    RE-01 -> RE-02 -> RE-03 -> B11 strict cofinal denominator margin.
+
+  ANALYTIC BRANCH:
+    RE-04 -> eventual analytic logarithmic decay.
+
+  JOIN:
+    B11 + RE-04 -> B12 cofinal positive integer-polynomial contraction
+    -> B13 rational-lattice contradiction.
+
+RE-04 need not be derived from the arithmetic branch, but must concern
+exactly the same determinant family, normalization, and large-prime
+denominator factor as RE-01 through RE-03.
+
+----------------------------------------------------------------------
+1. B00 — THE RETAINED WEIGHT-SEVEN AFFINE MOMENT PENCIL
+----------------------------------------------------------------------
+
+For each index k, choose:
+  - a finite dimension h_k with h_k <= k;
+  - a rational numerator W_k in Q[t];
+  - a finite pole map s_k : Fin(h_k) -> N.
+
+The intended pole hypotheses are
+  1 <= s_k(j) for every j,
+  s_k is injective.
+
+These hypotheses matter: the rational partial-fraction formula below
+uses distinct simple poles. The current Lean family type does not itself
+store these pole hypotheses; they must be added to the family contract
+or supplied as an explicit theorem parameter. The determinant definitions
+are total for other inputs, but the stated simple-pole interpretation
+requires positive distinct poles.
+
+Define the seventh-weight monomial moment
+
+  mu_7(n)
+    := (-1)^n * choose(2*n+7,5) * B_(2*n+2) / 6,
+
+where B_m is the standard Bernoulli number. Equivalently,
+
+  mu_7(n)
+    = (-1)^n * (2*n+7)! * B_(2*n+2)
+                    / (720 * (2*n+2)!).
+
+For j >= 1, define the finite seventh harmonic number
+
+  H_j^(7) := sum_(m=1)^j 1/m^7.
+
+The simple-pole moment convention is
+
+  mu_X(1/(t+j^2))
+    = j^6 * (X - H_j^(7)) + 1/(2*j) - 1/6.
+
+Let
+  D_k(t) := product_(j in Fin(h_k)) (t+s_k(j)^2).
+
+For each n, divide the rational function W_k(t)t^n by D_k(t):
+
+  W_k(t)t^n / D_k(t)
+    = quotient_(k,n)(t)
+      + sum_j residue_(k,n,j)/(t+s_k(j)^2).
+
+For pairwise distinct positive poles the residue is the standard
+simple-pole residue
+
+  residue_(k,n,j)
+    = (W_k(t)t^n evaluated at t=-s_k(j)^2)
+      / product_(ell != j)(s_k(ell)^2-s_k(j)^2).
+
+Applying the finite moment functional gives an affine expression
+
+  m_(k,n)(X) = X*S_(k,n) + I_(k,n),
+
+where
+  S_(k,n) = sum_j residue_(k,n,j) * s_k(j)^6,
+
+and
+  I_(k,n) = polynomialMoment(quotient_(k,n))
+    + sum_j residue_(k,n,j) *
+        (-s_k(j)^6 H_(s_k(j))^(7)
+         + 1/(2*s_k(j)) - 1/6).
+
+Form the h_k by h_k Hankel pencil
+  M_k(X)[i,j] := m_(k,i+j)(X).
+
+Equivalently,
+  M_k(X) = X*S_k + I_k,
+
+with rational matrices S_k and I_k. Define the actual determinant
+
+  P_k(X) := det M_k(X) in Q[X].
+
+Finite determinant algebra gives
+  deg P_k <= h_k <= k.
+
+Its coefficient of X^(h_k) is det(S_k). Therefore
+  det(S_k) != 0 ==> deg P_k = h_k.
+
+The existing Lean module proves the finite matrix, determinant,
+evaluation, and degree identities. It does NOT prove, merely from those
+identities:
+  - pairwise pole admissibility for a chosen family;
+  - a nonzero slope determinant for every k;
+  - positivity P_k(z)>0;
+  - an analytic integral representation at z;
+  - any small-prime denominator saving or cofinal energy estimate.
+
+Those are separate construction or research obligations. In particular,
+the module's docstring explicitly does not claim the partial-fraction
+identity or analytic positivity as already proved by that file.
+
+----------------------------------------------------------------------
+2. B01 — CANONICAL POSITIVE NORMALIZATION AND INTEGER CLEARING
+----------------------------------------------------------------------
+
+For a nonzero rational polynomial
+  P(X) = sum_i c_i X^i,
+
+normalize by the absolute leading coefficient:
+
+  P^+(X) := P(X) / |lc(P)|.
+
+This is the same as multiplying by the positive rational
+  |lc(P)|^(-1).
+
+Define the exact canonical coefficient denominator
+
+  D(P^+) := lcm_i den(c_i(P^+)),
+
+where the LCM is over the finite coefficient support and den(r) is
+the positive reduced denominator of r. For the zero polynomial the
+source convention gives denominator one, but the zeta family used in
+the theorem must be nonzero; positivity at z will imply this.
+
+Set
+  D_k := D(P_k^+),
+  Q_k(X) := D_k * P_k^+(X).
+
+Then
+  Q_k in Z[X],
+  deg Q_k <= h_k <= k,
+  Q_k(z) = D_k * P_k^+(z).
+
+The integer polynomial is the exact canonical denominator clearing,
+not an arbitrary multiple, the product of matrix-entry denominators,
+or a replacement based on the raw leading coefficient.
+
+If P_k(z)>0, then P_k is nonzero and
+  P_k^+(z)>0,
+because division by the absolute value of a nonzero leading
+coefficient is multiplication by a positive scalar.
+
+For each prime p define the actual denominator cost
+  c_(k,p) := v_p(D_k).
+
+Only finitely many c_(k,p) are nonzero for each fixed k, and
+
+  D_k = product_p p^(c_(k,p)).
+
+The exact canonical denominator is the arithmetic object to be estimated
+in RE-02 and RE-03. Entrywise denominator bounds are only intermediate
+data and do not replace this object.
+
+----------------------------------------------------------------------
+3. RE-01 — WEIGHTED KUMMER–HANKEL SMITH DIVISIBILITY
+----------------------------------------------------------------------
+
+Status: RESEARCH INPUT; not proved by the receiver.
+
+For r >= 0, h >= 1, n >= 0 define the actual finite difference
+
+  Delta_(r,h) mu_7(n)
+    := sum_(i=0)^r (-1)^(r-i) choose(r,i) mu_7(n+i*h).
+
+The proposed ordinary-class divisibility is:
+
+For every prime p, exponent e, order r and start n satisfying
+  p > 7,
+  e >= 1,
+  r >= 6,
+  (p-1) does not divide (2*n+2),
+  p is coprime to the reduced denominator of Delta_(r,h)mu_7(n),
+
+with
+  h=(p-1)*p^(e-1),
+
+one has
+
+  p^(e*(r-6)) divides
+    numerator(Delta_(r,h)mu_7(n)).
+
+The denominator-unit premise is stated explicitly. The excluded
+Bernoulli residue classes are not silently discarded: every exceptional
+class must be listed and its later denominator contribution must be
+included in RE-03.
+
+The exact finite-difference expression must use the same mu_7 as the
+moment matrix. Replacing it by an unweighted Bernoulli sequence, a
+different factorial weight, or a different sign convention changes the
+research input and does not satisfy this package contract.
+
+RE-01 supplies p-adic divisibility certificates for actual weighted
+moment blocks. It does not yet bound v_p(D_k): the determinant includes
+rational residues, polynomial quotient moments, harmonic pole terms,
+and determinant cancellation. Those effects are the subject of RE-02.
+
+Required content of a proof of RE-01:
+  (a) derive the stated congruence for the exact degree-six-weighted
+      Bernoulli moment;
+  (b) prove uniformity in p,e,r,n under the displayed hypotheses;
+  (c) identify every exceptional Kummer class;
+  (d) record denominator-unit conditions after reduction;
+  (e) preserve the precise p-adic valuation loss r-6;
+  (f) make no use of z irrationality or the final polynomial decay.
+
+The current Lean declaration records the above divisibility shape as
+an explicit field. It is not a literature theorem proved in this package
+merely because it has been given a name.
+
+----------------------------------------------------------------------
+4. RE-02 — TRANSFER TO THE FULL HARMONIC POLE PENCIL
+----------------------------------------------------------------------
+
+Status: RESEARCH INPUT; the critical local transfer is still open.
+
+For the actual normalized determinant define
+
+  c_(k,p) := v_p(D_k).
+
+RE-02 must turn the finite-difference divisibility certificates of RE-01
+into a concrete local upper bound
+
+  c_(k,p) <= B_(k,p),
+
+where B_(k,p) is an explicit computable expression in:
+  - the chosen pole set and its squared-node differences;
+  - the actual residues of W_k(t)t^n / D_k(t);
+  - polynomial quotient moment denominators;
+  - the weighted Kummer certificates from RE-01;
+  - finite harmonic terms H_j^(7);
+  - exceptional residue classes;
+  - all row/column scaling and determinant-content corrections.
+
+The bound must be for the Gauss denominator of the COMPLETE determinant
+after positive leading-coefficient normalization. It is not enough to
+bound each entry separately and multiply those bounds. A determinant may
+have cancellation and common p-content not visible entry-by-entry.
+Likewise, a bound for the raw leading coefficient alone is not a bound
+for the exact coefficient LCM after normalization.
+
+A valid transfer must expose the exact arithmetic steps:
+  1. express every matrix entry in the chosen rational basis;
+  2. record the denominator valuation of every polynomial quotient and
+     harmonic/residue contribution;
+  3. use RE-01 to improve the local divisibility wherever applicable;
+  4. account for collisions of squared poles modulo p;
+  5. perform row/column scaling with explicitly recorded valuations;
+  6. bound the Gauss valuation of the resulting determinant;
+  7. transfer that bound back through the scaling identity;
+  8. prove it bounds c_(k,p) for the canonical normalized polynomial.
+
+The resulting B_(k,p) need not be pointwise sharp. It must, however,
+be valid uniformly on the declared prime/index range and retain all
+exceptional and boundary contributions.
+
+LOGICAL REQUIREMENT:
+RE-02 is not established by placing RE-01 in its structure parameters.
+The proof of c_(k,p)<=B_(k,p) must actually invoke the finite_difference
+divisibility field of RE-01 and derive the relevant local Smith estimates.
+If B_(k,p) is simply another independent assumption, RE-01 is not used.
+
+The current Lean interface has
+  RE02_FullPencilSmithTransfer F kummerInput
+with fields localSmithBound and actual_full_pencil_cost.
+This names the input relationship, but static inspection alone does not
+show that the proof field derives the bound from kummerInput. The
+derivation theorem remains a research/formalization obligation.
+
+----------------------------------------------------------------------
+5. RE-03 — PRIME AGGREGATION AND COFINAL DENOMINATOR RECOVERY
+----------------------------------------------------------------------
+
+Status: CENTRAL RESEARCH INPUT; aggregate bridge not yet derived
+from RE-02 in the current Lean wrapper.
+
+Fix, before estimating, a prime partition
+  S_small(k) disjoint-union S_large(k)
+    = {p prime : c_(k,p)>0}.
+
+Define the exact positive integer factors
+
+  L_small(k) := product_(p in S_small(k)) p^(c_(k,p)),
+  L_large(k) := product_(p in S_large(k)) p^(c_(k,p)).
+
+Then the exact identity is
+
+  D_k = L_large(k)*L_small(k).
+
+Consequently,
+
+  log L_small(k)
+    = sum_(p in S_small(k)) c_(k,p)*log p.
+
+This is an exact finite prime-sum identity, not an asymptotic. It is the
+place where the actual local Smith costs from RE-02 must be aggregated.
+
+Define q(k), eta(k), a(k), and e(k) from that prime-sum analysis:
+  q(k)   = the specified prime selector/product from the construction;
+  eta(k) = the specified normalized Smith/collision saving;
+  a(k)   = the actual main-term multiplier;
+  e(k)   = the normalized remainder of the actual small-prime cost.
+
+Put
+  t(k) := log(q(k))*(1-eta(k)).
+
+Require q(k)>=1. The proof must establish that all these sequences
+come from the fixed pole family, fixed prime partition and local costs;
+they are not free sequences chosen after the target inequality is known.
+
+The exact normalized readout required by B11 is
+
+  log(L_small(k))/k^2 = a(k)*t(k) + e(k)
+
+for all k beyond one fixed threshold.
+
+The error e(k) may be defined as the exact discrepancy after the
+main term is fixed, but that definition alone proves nothing about its
+size. RE-03 must prove the eventual upper-error estimate from the
+actual local prime-cost sum.
+
+Required asymptotic and cofinal statements:
+
+  (A) For every eps>0, eventually
+        a(k) <= 333/400 + eps.
+
+  (B) For every eps>0, eventually
+        e(k) <= eps.
+
+  (C) For every cutoff N, there exists k>=N such that
+        0 <= t(k) <= w,
+
+      for one fixed w with
+        0 <= w < 25493/59940.
+
+The estimates A and B are eventual statements on every sufficiently
+large index. C is only cofinal. The proof of B11 intersects C with the
+eventual tails from A and B by requesting a recovery index beyond the
+maximum of all cutoffs. No uniform bound on t(k) for every k is assumed.
+
+The local-to-global proof must account for:
+  - every p in S_small(k), including primes dividing a growing selector;
+  - full prime-power valuations c_(k,p), not just first powers;
+  - every exceptional Kummer class excluded from RE-01;
+  - moving-prime and boundary windows;
+  - collisions among squared poles;
+  - harmonic denominator costs;
+  - all initial exceptions;
+  - the difference between the local upper bound B_(k,p) and the
+    actual determinant valuation c_(k,p).
+
+A valid derivation starts with c_(k,p)<=B_(k,p), sums B_(k,p)log p
+over the declared small-prime set, and proves the precise main-term
+plus o(k^2) decomposition. Each discarded range needs a displayed
+bound. "The exceptional primes are negligible" is not a proof until
+the corresponding weighted sum is bounded by o(k^2).
+
+LOGICAL REQUIREMENT:
+The current Lean structure RE03_AggregateProvider bundles
+  smith : RE02_FullPencilSmithTransfer F kummerInput
+and
+  data : RE03Data F.
+
+The final receiver consumes data, but the current RE03Data fields do not
+encode a theorem deriving them from smith.localSmithBound or
+smith.actual_full_pencil_cost. Thus the present packaging contains both
+inputs but does not yet formalize the edge RE-02 -> RE-03.
+
+The repaired interface must expose a derivation from the same Smith
+witness to the actual denominator split, weighted prime-cost identity,
+main term, vanishing error and cofinal recovery. For example, it may
+provide an intermediate prime-sum theorem whose hypotheses include
+smith.actual_full_pencil_cost and whose conclusions build RE03Data.
+An independent RE03Data binder is not an acceptable substitute.
+
+----------------------------------------------------------------------
+6. B11 — THE UNCONDITIONAL SCALAR RECOVERY-MARGIN LEMMA
+----------------------------------------------------------------------
+
+Once RE-03 is established, the following step is elementary and
+unconditional.
+
+Set
+  alpha := 333/400,
+  A     := 25493/72000.
+
+The exact threshold identity is
+
+  alpha * (25493/59940) = 25493/72000 = A,
+
+because 59940 = 333*180 and 72000 = 400*180.
+
+Since
+  0 <= w < 25493/59940,
+
+we have
+  alpha*w < A.
+
+Define
+  delta := (A-alpha*w)/2 > 0,
+  eps   := delta/(w+1) > 0.
+
+For sufficiently large k, RE-03(A,B) gives
+
+  a(k) <= alpha+eps,
+  e(k) <= eps.
+
+Choose, cofinally, k with
+  0 <= t(k) <= w.
+
+On those indices use the exact readout:
+
+  log(L_small(k))/k^2
+    = a(k)*t(k)+e(k)
+    <= (alpha+eps)*t(k)+eps
+    <= (alpha+eps)*w+eps
+    = alpha*w+eps*(w+1)
+    = alpha*w+delta
+    = A-delta.
+
+The multiplication by t(k) is order-preserving because t(k)>=0.
+Also alpha+eps>0, so replacing t(k) by its upper bound w is valid.
+
+The chosen recovery index is taken beyond:
+  - the threshold for the exact readout;
+  - the threshold for the multiplier bound;
+  - the threshold for the error bound;
+  - the requested external cutoff N.
+
+Therefore
+
+  for every N there exists k>=N such that
+    log L_small(k) <= (A-delta)*k^2.
+
+This is a COFINAL strict margin, not an eventual bound for every k.
+It is enough because the analytic bound in RE-04 holds eventually and
+the cofinal arithmetic index can be chosen beyond its threshold.
+
+The current RecoveryRateBudget.cofinal_cost_margin implements this
+scalar quantifier pattern. It does not establish that its C(k) is the
+actual canonical denominator cost; RE-03 must provide that connection.
+
+----------------------------------------------------------------------
+7. RE-04 — ACTUAL-ZETA POSITIVITY AND ARBITRARY-SLACK ENERGY
+----------------------------------------------------------------------
+
+Status: RESEARCH INPUT; not derived from the old fixed-loss endpoint.
+
+Define the exact analytic factor
+
+  f(k) := P_k^+(z) * L_large(k).
+
+RE-04 has two parts for the same actual family and the same normalization.
+
+POSITIVITY:
+  for every k in the selected family,
+    P_k(z)>0.
+
+ARBITRARY-SLACK ENERGY:
+  for every eps>0, there exists N_eps such that for every k>=N_eps,
+
+    log(f(k)) <= -(A-eps)*k^2.
+
+Positivity makes the logarithm meaningful; L_large(k)>0 by the
+denominator split. The positive normalization preserves the sign of
+P_k(z).
+
+The analytic estimate must concern:
+  - the same W_k;
+  - the same positive distinct poles;
+  - the same moment determinant P_k;
+  - the same absolute-leading-coefficient normalization P_k^+;
+  - the same large-prime factor L_large(k);
+  - the actual standard value z=(riemannZeta 7).re.
+
+A statement for another determinant, another pole family, or another
+normalization does not instantiate RE-04.
+
+The arbitrary-slack quantifier is essential. The B11 margin delta is
+not fixed in advance of the RE-03 witness w; RE-04 must be available
+for every positive epsilon so that epsilon=delta/2 can be chosen.
+
+The older fixed-loss square-budget endpoint does not imply this stronger
+provider without an additional argument. It remains a separate input.
+
+----------------------------------------------------------------------
+8. B12 — JOIN THE ARITHMETIC AND ANALYTIC BRANCHES
+----------------------------------------------------------------------
+
+By definition of Q_k and the exact denominator factorization,
+
+  Q_k(z)
+    = D_k * P_k^+(z)
+    = L_large(k)*L_small(k)*P_k^+(z)
+    = L_small(k)*f(k).
+
+On sufficiently large k, use RE-04 with epsilon=delta/2:
+
+  log f(k) <= -(A-delta/2)*k^2.
+
+On the cofinal good indices from B11:
+
+  log L_small(k) <= (A-delta)*k^2.
+
+Choose the cofinal recovery index beyond the analytic threshold.
+Adding the two estimates gives
+
+  log Q_k(z)
+    <= -(A-delta/2)*k^2 + (A-delta)*k^2
+    = -(delta/2)*k^2.
+
+Both factors in Q_k(z)=L_small(k)f(k) are positive. Therefore,
+with c:=delta/2>0,
+
+  for every N there exists k>=N such that
+    Q_k in Z[X],
+    deg Q_k <= k,
+    0 < Q_k(z) <= exp(-c*k^2).
+
+This is the first point at which the positive integer-polynomial
+quadratic contraction has been derived. It is not an assumption of
+RE-01, RE-02, RE-03 or RE-04.
+
+----------------------------------------------------------------------
+9. B13 — INTEGER-POLYNOMIAL RATIONAL-LATTICE CONTRADICTION
+----------------------------------------------------------------------
+
+Let Q in Z[X] with degree at most k, and suppose z=a/b with
+a in Z and b in N positive.
+
+Write
+  Q(X)=sum_(j=0)^k u_j X^j,
+with u_j in Z (zero coefficients may be appended). Then
+
+  b^k Q(a/b)
+    = sum_(j=0)^k u_j*a^j*b^(k-j)
+    is an integer.
+
+If Q(a/b)>0, it is a positive integer, so
+
+  b^k Q(a/b) >= 1.
+
+Suppose for contradiction that z=a/b is rational with b>=1.
+The cofinal contraction from B12 allows a good k chosen so large
+that k>=1 and
+  c*k > log b.
+
+At that index,
+
+  0 < b^k Q_k(z)
+      <= b^k * exp(-c*k^2)
+      = exp(k*log b - c*k^2)
+      < 1,
+
+contradicting the positive-integer lower bound.
+
+Hence
+
+  z = (riemannZeta (7 : Complex)).re is irrational.
+
+This final lemma uses only exact integer polynomial evaluation and
+quadratic exponential decay. It needs no additional prime-distribution,
+Kummer, or analytic assumption beyond the contraction already derived.
+
+----------------------------------------------------------------------
+10. COMPLETE B-TIER THEOREM
+----------------------------------------------------------------------
+
+THEOREM — RE-ZETA7 KUMMER–SPECTRAL STRONG CONDITIONAL CLOSURE.
+
+Fix one admissible family (W_k,h_k,s_k) with:
+  h_k<=k;
+  positive pairwise distinct poles;
+  the exact weight-seven Bernoulli moment convention of Section 1;
+  the exact affine moment determinant P_k;
+  nonzero determinant and canonical positive normalization;
+  the exact canonical denominator D_k.
+
+Assume:
+
+  RE-01: the weighted Kummer–Hankel finite-difference divisibility
+         statement of Section 3 for the actual monomial moments;
+
+  RE-02: a proof deriving local upper bounds
+           v_p(D_k)<=B_(k,p)
+         for the complete canonical denominator from the RE-01
+         certificates and the full pole-pencil arithmetic;
+
+  RE-03: a local-to-global prime aggregation proof using those same
+         RE-02 costs, giving the exact split/readout and cofinal
+         recovery bounds of Section 5 with
+           0<=w<25493/59940;
+
+  RE-04: positivity of P_k(z) and the arbitrary-slack analytic bound
+         of Section 7 for the same determinant family.
+
+Then
+  Irrational ((riemannZeta (7 : Complex)).re).
+
+PROOF:
+  RE-03 plus the exact scalar lemma gives the B11 cofinal small-factor
+  logarithmic margin with some delta>0. RE-04 at epsilon=delta/2
+  supplies an eventual analytic logarithmic bound. Their intersection
+  yields the B12 cofinal positive integer-polynomial contraction.
+  B13 contradicts any rational representation of the actual zeta-seven
+  value. QED.
+
+The deductions B11, B12 and B13 are unconditional mathematical
+consequences of their displayed premises. The theorem is therefore
+unconditional relative to RE-01 through RE-04, but not unconditional
+without them.
+
+----------------------------------------------------------------------
+11. NON-CIRCULARITY AND SAME-OBJECT AUDIT
+----------------------------------------------------------------------
+
+Before accepting any instantiation of the theorem, check:
+
+N1. RE-01 uses the actual mu_7 from the determinant, not a surrogate.
+
+N2. RE-02 derives the complete determinant valuation from RE-01.
+    A field merely indexed by an RE-01 witness is not enough.
+
+N3. RE-03 sums the actual c_(k,p)=v_p(D_k) over a fixed declared
+    prime partition. It does not use a separately selected sequence
+    that happens to satisfy the desired scalar bounds.
+
+N4. The error e(k) is the actual discrepancy between the prime-cost
+    sum and the main term. Its o(1) bound is proved from explicit
+    estimates for every exceptional, moving, and boundary range.
+
+N5. The denominator split is exact for every k:
+      D_k=L_large(k)*L_small(k).
+
+N6. RE-04 refers to the same P_k^+, L_large(k), and z as the
+    arithmetic construction. No different determinant or energy
+    functional is substituted.
+
+N7. The analytic estimate is arbitrary-slack and eventual; the
+    arithmetic recovery is cofinal. The proof explicitly intersects
+    those two quantifier patterns.
+
+N8. Neither RE-01, RE-02, RE-03 nor RE-04 assumes z irrational,
+    assumes B12's polynomial contraction, or assumes the B13
+    contradiction.
+
+N9. The final integer polynomial is the exact canonical clearing
+    Q_k=D_k*P_k^+, so deg Q_k<=k and its evaluation factorization
+    is an identity, not an extra estimate.
+
+N10. The argument uses the actual standard zeta value. Any independent
+     native real/series definition must later be identified with it by
+     a proved theorem.
+
+----------------------------------------------------------------------
+12. CURRENT LEAN INTERFACE: EXACT GAP REGISTER
+----------------------------------------------------------------------
+
+Static inspection of the current
+SelfContainedZeta7/StrongConditionalClosure.lean gives the following.
+
+A. The source defines the actual finite difference of the
+   AffineMomentDeterminant.monomialMoment sequence.
+
+B. RE-01 is an explicit structure field with the weighted divisibility
+   statement. It is a research input, not a theorem proved by the package.
+
+C. RE-02 is indexed by the RE-01 structure and contains
+   localSmithBound and actual_full_pencil_cost. The current field is an
+   asserted transfer bound; the proof that RE-01's finite-difference
+   certificates imply that bound remains a research obligation.
+
+D. RE03_AggregateProvider contains both an RE-02 witness and a separate
+   RE03Data object. The current RE03Data object includes:
+     - Lsmall and Llarge;
+     - q, eta, a, e, and w;
+     - exact denominator split;
+     - threshold;
+     - eventual multiplier and error bounds;
+     - exact normalized readout;
+     - cofinal recovery.
+
+   However, those fields are not derived from the included Smith
+   witness. The RE-02 -> RE-03 dependency remains open.
+
+E. The current final theorem passes kummerInput and aggregate into
+   the wrapper, but the downstream RecoveryClosureBridge call consumes
+   aggregate.data and analytic fields. It does not consume
+   aggregate.smith.actual_full_pencil_cost. Thus RE-01 and RE-02
+   currently occur in the input signature but do not contribute to
+   the final proof term.
+
+F. The present Zeta7MomentFamily type has a dimension bound but does
+   not store positive/injective pole hypotheses. These must be added
+   or provided to the determinant interpretation theorem.
+
+G. RE-04 currently assumes raw positivity for every selected k and an
+   arbitrary-slack bound for the normalized determinant times Llarge.
+   The source does not derive these from the older fixed-loss endpoint.
+
+Required formal repair:
+
+  RE01 witness
+    -> proved RE02 derivation theorem producing B_(k,p)
+    -> proved weighted prime-sum / RE03 construction theorem
+    -> RE03Data derived from the RE02 witness
+    -> existing scalar B11 receiver
+    -> RE04 join at B12
+    -> existing integer-polynomial B13 receiver.
+
+The new interface should not merely carry
+  smith : RE02 ...,
+  data : RE03Data ...
+as unrelated fields. It should carry a theorem whose premises include
+the actual localSmithBound/actual_full_pencil_cost witness and whose
+conclusions construct the denominator split, prime sum, main term,
+error estimate, and cofinal recovery.
+
+No Lean compilation is claimed by this document. The C source editor
+and N01 native polynomial kernel are separate artifacts; their successful
+C/kernel checks do not compile or certify this RE-ZETA7 theorem.
+
+----------------------------------------------------------------------
+13. RESEARCH PRIORITY
+----------------------------------------------------------------------
+
+Priority 1 — RE-02 local determinant transfer.
+Prove a usable formula for c_(k,p) on the actual pole-adapted matrix,
+including collisions, harmonic terms, and determinant Gauss content.
+This is the critical bridge from Bernoulli divisibility to the real
+canonical denominator.
+
+Priority 2 — RE-03 actual prime aggregation.
+Use the local bounds to derive the exact small-prime sum. The most
+important estimates are the moving-prime window, exceptional Kummer
+classes, and the total o(k^2) error. Do not select q, eta, a, and e
+independently of these costs.
+
+Priority 3 — RE-04 arbitrary-slack analytic energy.
+Derive or independently establish the full arbitrary-slack energy
+estimate for the exact same normalized determinant. The older fixed-loss
+square-budget result is not sufficient without a strengthening theorem.
+
+Priority 4 — repair the Lean dependency graph.
+Make RE01 and RE02 genuine inputs to RE03, add admissible pole conditions,
+and keep the exact standard zeta target. The current scalar receivers
+can then be reused without changing their mathematical conclusion.
+
+Priority 5 — native migration.
+Only after the same mathematical interfaces are stable should the source
+editor replace Mathlib declarations. The native real completion and
+standard zeta identification must be preserved; a copied source closure
+or abstract replacement target is not a Mathlib-independent proof.
+
+----------------------------------------------------------------------
+14. FINAL STATUS
+----------------------------------------------------------------------
+
+B-Tier status:
+  The conditional derivation from RE-01..RE-04 to irrationality is
+  structurally specified. B11, B12 and B13 are explicit unconditional
+  deductions once the four inputs are instantiated.
+
+Research status:
+  RE-01: open.
+  RE-02: open; actual full-determinant Smith transfer is critical.
+  RE-03: open; aggregate data is not yet derived from RE-02.
+  RE-04: open; arbitrary-slack energy remains a separate input.
+
+Formal status:
+  Preliminary four-input receiver source exists.
+  It does not yet formalize the complete RE01 -> RE02 -> RE03 chain.
+  No native compilation or final certification is claimed here.
+
+Do not label this result an unconditional proof of zeta(7) irrationality.
+Do not merge it with the distinct Hankel-root/AHVRPNT route without
+proving an explicit compatibility theorem.
+
+END OF B-TIER DERIVATION
