@@ -94,13 +94,15 @@ theorem PRIME_POWER_DOMINATION_TO_PATTERN_IN_WINDOW
   have hPrimeMass : 0 < affinePrimePatternMass S R X := by
     linarith
   by_contra hNoPattern
-  push_neg at hNoPattern
   have hzero : affinePrimePatternMass S R X = 0 := by
     unfold affinePrimePatternMass
     apply Finset.sum_eq_zero
     intro n hn
     have hBounds := Finset.mem_Icc.mp hn
-    simp [hNoPattern n hBounds.1 hBounds.2]
+    have hnprime : ¬ S.PrimePatternAt n := by
+      intro hPrime
+      exact hNoPattern ⟨n, hBounds.1, hBounds.2, hPrime⟩
+    simp [hnprime]
   linarith
 
 /-- Domination gives a positive literal finite-window prime-pattern count. -/
