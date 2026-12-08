@@ -1,0 +1,537 @@
+AX06 — B-TIER INDEX AND COMPLETE PAPER DERIVATION
+================================================
+
+Endpoint: AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS
+Parent: FRONTDOOR_SPECIALISATION_2 (FDSP2)
+Branch: main
+Inspected source: 0ad257c86a99592067c2748d6c5dfe60e1678805
+Foundation: Lean 4.33.0 / Mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+Retained provider pin: 286f544daf68c3dbb0aba5f3493f105d92157d78
+Classification: B-Tier mathematical derivation; native construction pending.
+
+0. EXACT LOCAL CONTRACT
+-----------------------
+
+Use the actual existing FDSP2 definitions, with zero-indexed digits.
+
+  D = FrontdoorCode b σ = {c : ℕ → ℕ // Admissible b σ c}
+  q_n = Frontdoor.denom b n
+  w_n = Frontdoor.weight b σ n
+  m_n = Frontdoor.alphabet b σ n
+  M(n) = maximalDigitTerm b σ n = m_n/q_(n+1)
+  V_i(r) = dirichletLValue i r
+  Y_i(c) = dirichletLSeries b σ c i
+         = V_i(0) + ∑_(n>=0) (c_n/q_(n+1))*V_i(n+1)
+  a_g(N) = relationCoefficient g N
+  A_g(r) = relationShift g r = ∑_i g_i V_i(r)
+  Z = dirichletLBound
+  C_g = ∑_i |g_i|
+  B_g = relationBound g = Z*C_g
+  F_g(c) = dirichletAffineValue b σ g c = ∑_i g_i Y_i(c).
+
+All sums over i are finitely supported, g : DirichletLIndex →₀ ℂ.
+The first omitted digit after j has index j+1 and denominator q_(j+2).
+
+The actual existing AX06 proposition is:
+
+  AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS
+    (K : Type*) [Field K] [Algebra K ℂ] :=
+    DirichletShiftLeadingCoefficient →
+    AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY →
+    AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE →
+    ∀ b σ, 2 ≤ b → 0 < σ → σ < 1 →
+      DirichletFiniteRelationFibers b σ K.
+
+The intermediate existing proposition
+DirichletAffineFiniteRelationFibers b σ requires
+
+  ∀ g : DirichletLIndex →₀ ℂ, g ≠ 0 → ∀ β : ℂ,
+    {c : FrontdoorCode b σ | F_g(c)=β}.Finite.
+
+The final receiver DirichletFiniteRelationFibers b σ K requires
+
+  ∀ h : Option DirichletLIndex →₀ K, h ≠ 0 →
+    {c | Finsupp.linearCombination K (dirichletLWithOne b σ c) h
+         = 0}.Finite.
+
+The none index is exactly the constant vector 1. The proof must
+handle it explicitly and must work for every field K with the given
+algebra structure into ℂ; countability of K is NOT an AX06 premise.
+Countability enters only in AX07.
+
+The three hypotheses are precisely AX03's output (not its receiver
+implication), AX04 and AX05. No extra research premise is permitted.
+
+1. INDEXED NATIVE PACKAGE REGISTER
+----------------------------------
+
+N01 — Actual FDSP2 affine family and exact receiver
+  FrontdoorCode, dirichletLTerm, dirichletLSeries, dirichletLWithOne,
+  DirichletFiniteRelationFibers; dirichletAffineValue,
+  DirichletAffineFiniteRelationFibers,
+  AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS.
+  Sources:
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Endpoint_uncompiled.lean
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS/main-endpoints/Endpoint_uncompiled.lean
+  Role: freeze the family, scalar field and zero-fibre proposition.
+  Status: existing project definitions / prepared receiver.
+
+N02 — Quantitative first surviving Dirichlet coefficient (AX03)
+  DirichletShiftLeadingCoefficient, relationCoefficient,
+  relationShift, relationBound.
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT/main-endpoints/Endpoint_uncompiled.lean
+  For each nonzero g, obtain N>=1, a_g(N)≠0 and R with
+    |A_g(r)| >= |a_g(N)|/(2*N^(2*r)) for all r>=R.
+  Role: lower bound for the first differing digit.
+  Status: exact explicit premise of AX06; paper derivation in
+  AX03/B-Tier.txt. Not an asserted current native theorem.
+
+N03 — Uniform L-bound and absolute convergence (AX04)
+  AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY.uniform_bound,
+  normSummable, summable.
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY/main-endpoints/Endpoint_uncompiled.lean
+  Role: |V_i(r)|<=Z, and actual digit-series summability.
+        Finite sums and differences of these series are legitimate.
+  Status: exact explicit premise of AX06; paper derivation in
+  AX04/B-Tier.txt, not an asserted current native theorem.
+
+N04 — Superlacunary domination and maximal tail (AX05)
+  AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE.domination,
+  maximalSummable, tail.
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE/main-endpoints/Endpoint_uncompiled.lean
+  Role: M summable, shifted maximal-tail bound with constant 2,
+        and N^(2*(j+1))/w_(j+1) -> 0 for each fixed N.
+  Status: exact explicit premise of AX06; paper derivation in
+  AX05/B-Tier.txt, not an asserted current native theorem.
+
+N05 — Actual parent admissibility and positive denominators
+  Frontdoor.Admissible, denom_positive, denom_cast_positive,
+  cubic_cutoff, weight_pos_of_cutoff, alphabet_ge_two_of_cutoff.
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/Frontdoor/Definitions.lean
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/Frontdoor/DenominatorEdge.lean#L19
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/Frontdoor/CubicGrowthEdge.lean#L61
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/Frontdoor/AlphabetEdge.lean
+  Role: 1<=c_n<=m_n; q_n>0 and w_n>0. All denominators in
+        the analytic inequalities are strictly positive.
+  Status: proof-bearing parent declarations.
+  Parent historical work checks are indexed in FRONTDOOR_SPINE.json.
+
+N06 — Norm comparison and nonnegative cubic majorant
+  Summable.of_norm_bounded; tsum_of_norm_bounded;
+  norm_tsum_le_tsum_norm.
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/Normed/Group/InfiniteSum.lean#L111
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Analysis/Normed/Group/InfiniteSum.lean#L140
+  tsum_nonneg, generated by to_additive in
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Topology/Algebra/InfiniteSum/Order.lean#L167
+  Role: Z>=0 from its nonnegative terms; B_g>=0; construct
+        convergent difference/residual series with exact real bounds.
+  Status: pinned vendored proof-bearing foundation.
+
+N07 — Finite support sums and scalar transport of tsum
+  Finsupp.linearCombination_apply
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean#L59
+  Summable.mul_left, Summable.tsum_mul_left
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Topology/Algebra/InfiniteSum/Ring.lean#L45
+  Finite-family HasSum addition and finite sums (additive counterparts
+  of HasProd.mul and hasProd_prod):
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Topology/Algebra/InfiniteSum/Basic.lean#L323
+  Role: exchange the finite support sum with convergent digit series;
+        exact affine difference identity and cancellation of V_i(0).
+  Status: pinned vendored proofs; exact finite-support invocation
+        and generated additive API to be checked during implementation.
+
+N08 — First differing natural coordinate
+  Nat.find_spec, Nat.find_min
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Nat/Find.lean#L75
+  Role: for unequal codes, choose the least natural j with c_j≠d_j
+        by subtype extensionality, function extensionality and
+        classical decidability. Prefix agreement forces j>=J.
+  Status: pinned vendored proof-bearing declarations.
+
+N09 — Exact prefix/shifted-tail decomposition
+  Summable.sum_add_tsum_nat_add, summable_nat_add_iff
+  (generated additive counterparts)
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Topology/Algebra/InfiniteSum/NatInt.lean#L221
+  Actual native parent use:
+  Frontdoor.value_sub_finitePrefix_eq_variableTail
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/Frontdoor/VariableTailEdge.lean#L180
+  Role: split the convergent signed difference series at j+1;
+        prefix coordinates below j vanish, the jth term remains.
+        Shift maximalSummable to the tail using the same API.
+  Status: pinned vendored proofs and existing project use.
+  Parent VariableTailEdge recorded direct work pass at
+  1854b7c35367dd3f26e6e0489b4c6628c4c739ca,
+  request frontdoor-edge-variabletail-20261206-r1-e09,
+  run 47695217420, job 146226603494, exit 0.
+  This receipt is source-bound, not an AX06 work pass.
+
+N10 — Exact finite prefix space and cardinality (primary parent reuse)
+  Frontdoor.PrefixDigits b σ J = ∀ j : Fin J, Fin (alphabet b σ j)
+  Frontdoor.prefixDigits_card
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/Frontdoor/FiniteCoverEdge.lean#L26
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/Frontdoor/FiniteCoverEdge.lean#L38
+  Frontdoor.prefixCount
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/Frontdoor/GeometryContracts.lean#L19
+  Role: the finite prefix codomain has exactly
+        ∏_(j<J) m_j elements. Encode a digit c_j by c_j-1.
+        No Hausdorff covering or measure proof is needed.
+  Status: proof-bearing native parent declarations.
+  Historical direct work pass:
+    source a8470321770587dc90a7bfe95f9c3346a870f3bb
+    request frontdoor-edge-finitecover-20261206-r1-e05
+    target +Frontdoor.FiniteCoverEdge:leanArts
+    run 47695878364, job 146228684126, exit 0.
+  Current FiniteCoverEdge.lean text is identical to the historical
+  source in a direct comparison. This does not establish a current
+  transitive dependency pass.
+
+N11 — Finite fibres from injectivity into finite prefix space
+  Set.Finite.of_injOn, Set.Finite.of_finite_image
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Set/Finite/Basic.lean#L579
+  Set.finite_coe_iff, Set.toFinite
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Finite/Defs.lean#L192
+  Fintype.card_le_of_injective
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Fintype/Card.lean#L240
+  Role: inject the fibre subtype into PrefixDigits; obtain Finite
+        (or use the finite image theorem on the actual set).
+        With a Fintype instance induced by finiteness, the exact
+        prefixDigits_card theorem yields the cardinality bound.
+  Status: pinned vendored proof-bearing declarations.
+
+N12 — Option-index splitting (constant coordinate)
+  Finsupp.some, Finsupp.some_apply, Finsupp.optionEquiv,
+  Finsupp.sum_option_index_smul
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Finsupp/Option.lean#L54
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Finsupp/Option.lean#L109
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Finsupp/Option.lean#L209
+  Finsupp.linearCombination_option
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean#L208
+  Exact formula:
+    linearCombination R v h =
+      h none • v none + linearCombination R (v ∘ Option.some) h.some.
+  Role: split the constant coefficient without losing any term.
+  Status: pinned vendored proof-bearing declarations.
+
+N13 — Extension of scalars on finitely supported coefficients
+  Finsupp.mapRange, mapRange_apply, mapRange_eq_zero,
+  support_mapRange_of_injective, mapRange_injective
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Data/Finsupp/Defs.lean#L312
+  Algebra.smul_def
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/Algebra/Algebra/Defs.lean#L276
+  Role: map h.some coefficientwise along e=algebraMap K ℂ,
+        an injective unital field-to-field ring homomorphism.
+        Preserve the exact finite support and express the K-action
+        as complex multiplication by e(h_i).
+  Status: pinned vendored proof-bearing declarations.
+  Ordinary field-hom injectivity, norm and cast lemmas and
+  finite sum congruence will need concrete Lean elaboration.
+
+N14 — Parent historical evidence and sibling index registers
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/FRONTDOOR_SPINE.json
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/FRONTDOOR_ADMISSION.json
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT/B-Tier.txt
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY/B-Tier.txt
+  https://github.com/randogelist/attack-on-stokes/blob/0ad257c86a99592067c2748d6c5dfe60e1678805/Irrationality-operator/FRONTDOOR_SPECIALISATION_2/AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE/B-Tier.txt
+  Role: trace the exact input derivations, distinguish existing
+        native theorem sources from new proposed AX06 bridges.
+  Status: documentary reuse; no additional evidence promotion.
+
+Mathlib references are to the vendored MMSMFoundation source selected
+by NativeMathlib433, not the separate 4.34rc2 copy. Native declarations
+were located by source inspection. Ordinary filter arithmetic,
+complex norms, integer/natural cast cancellation, and finite sums
+remain for formal implementation. No extra mathematical premise
+is required for these steps.
+
+2. B-TIER DERIVATION
+--------------------
+
+B06.1 — UNIFORM FINITE-RELATION BOUND
+
+Fix b>=2, 0<σ<1, g : DirichletLIndex →₀ ℂ, g≠0.
+By nonnegativity of the cubic majorant, Z>=0, so B_g>=0.
+The AX04 uniform bound gives, for every r,
+
+  |A_g(r)|
+   = |∑_i g_i V_i(r)|
+   <= ∑_i |g_i| |V_i(r)|
+   <= Z*∑_i |g_i| = B_g.
+
+This is a finite triangle inequality (N03, N06, N07).
+No lower bound or positivity of B_g beyond B_g>=0 is needed
+for the later cutoff argument.
+
+B06.2 — SIGNED DIGIT DIFFERENCE AND EXACT AFFINE EXPANSION
+
+Take any two admissible codes c,d. Define
+
+  Δ_n = (d_n:ℤ)-(c_n:ℤ),
+  U(n) = (Δ_n:ℂ)/(q_(n+1):ℂ) * A_g(n+1).
+
+The subtraction must take place in ℤ, ℝ or ℂ AFTER casting.
+Natural truncated subtraction is not the signed difference.
+By admissibility, |Δ_n|<=m_n, and if d_n≠c_n then |Δ_n|>=1.
+
+For every n, from B06.1 and q_(n+1)>0,
+
+  |U(n)| <= B_g * M(n).
+
+AX05.maximalSummable implies the majorant is summable; hence
+U and its norm sequence are summable by N06 and scalar transport.
+This establishes convergence even before exchanging sums.
+
+By AX04.summable the individual Y_i(c) and Y_i(d) are actual
+convergent sums. Subtract them, cancel their common V_i(0), and
+commute the finite g-support sum with the convergent tsum (N07):
+
+  F_g(d)-F_g(c)
+    = ∑_i g_i (Y_i(d)-Y_i(c))
+    = ∑_(n>=0) (Δ_n/q_(n+1)) * (∑_i g_i V_i(n+1))
+    = ∑_(n>=0) U(n).
+
+This identity is over ℂ, with the original j+1 shift.
+No rearrangement of two conditionally convergent infinite sums
+is involved: one sum is finite and all outer sums are summable.
+
+B06.3 — LEAST DIFFERING DIGIT AND EXACT TAIL SPLIT
+
+If c≠d as subtypes, their underlying functions differ somewhere.
+By N08 choose
+
+  j = min {n : c_n≠d_n}.
+
+Then Δ_n=0 for n<j and |Δ_j|>=1. Split the convergent series at
+j+1 using N09. The finite prefix sum has only its jth term:
+
+  F_g(d)-F_g(c)
+    = (Δ_j/q_(j+1))*A_g(j+1) + R_j,
+
+where
+
+  R_j = ∑_(k>=0) U(k+(j+1)).
+
+There is no sign restriction on Δ_j. All comparisons below use norms.
+The splitting uses Finset.range (j+1), not Finset.range j.
+
+B06.4 — QUANTITATIVE REMAINDER BOUND
+
+For each k>=0,
+
+  |U(k+(j+1))| <= B_g*M(k+(j+1)).
+
+The real comparison sequence is summable by AX05.maximalSummable,
+shift invariance of summability and N07. Apply N06 to the actual
+shifted series and use AX05.tail:
+
+  |R_j| <= B_g*∑_(k>=0) M(k+(j+1))
+        <= 2*B_g/(q_(j+1)*w_(j+1)).
+
+This bound holds at every j. The all-index tail and constant 2
+are exactly the AX05 outputs. There is no extra factor of 2
+from digit differences: both digits lie in [1,m_n], so the
+absolute difference is <=m_n, not 2*m_n.
+
+B06.5 — ONE CUTOFF FOR THE FIXED RELATION
+
+AX03 supplies N>=1, a_g(N)≠0 and R such that
+
+  |A_g(r)| >= |a_g(N)|/(2*N^(2*r))  for all r>=R.
+
+Write a = |a_g(N)|>0. By AX05.domination,
+
+  2*B_g*N^(2*(j+1))/w_(j+1) -> 0.
+
+Choose J_dom such that for every j>=J_dom this expression is
+<=a/4. Use the limit and positivity of a/4; do not divide by B_g.
+Take J=max(R,J_dom). For j>=J, j+1>=R and
+
+  |A_g(j+1)| >= a/(2*N^(2*(j+1))),
+  2*B_g/(q_(j+1)*w_(j+1))
+       <= a/(4*q_(j+1)*N^(2*(j+1))).
+
+The second inequality uses positive q_(j+1) and N^(2*(j+1)).
+The cutoff depends on b, σ, g and the selected AX03 witness,
+but not on either code or the affine target β.
+
+B06.6 — FIRST-DIFFERING-DIGIT LOWER BOUND
+
+If the first differing digit j satisfies j>=J, B06.3 and B06.5
+give
+
+  |(Δ_j/q_(j+1))*A_g(j+1)|
+    = |Δ_j|/q_(j+1) * |A_g(j+1)|
+    >= a/(2*q_(j+1)*N^(2*(j+1))).
+
+Use the reverse triangle inequality with B06.4 and B06.5:
+
+  |F_g(d)-F_g(c)|
+    >= |(Δ_j/q_(j+1))*A_g(j+1)| - |R_j|
+    >= a/(4*q_(j+1)*N^(2*(j+1)))
+    > 0.
+
+This is the exact quantitative separation in THEOREM_PACKAGE.md.
+Neither an ordering of complex L-values nor a common phase
+is used. The lower bound remains strictly positive for every
+individual j>=J, even though its infimum may be zero.
+
+B06.7 — PREFIX INJECTIVITY ON EACH AFFINE FIBRE
+
+For any β in ℂ, put E={c∈D : F_g(c)=β}.
+Define the finite-prefix map into the existing parent PrefixDigits:
+
+  P_J(c)(k) = Fin.mk (c_(k.val)-1) (proof that c_(k.val)-1<m_(k.val)),
+  k : Fin J.
+
+The proof follows from 1<=c_k<=m_k. Here natural subtraction by
+one is intentional and is undone by adding one.
+
+Suppose c,d∈E and P_J(c)=P_J(d). Evaluation at every k : Fin J
+and the inverse identity (c_k-1)+1=c_k gives agreement at
+every natural n<J. If c≠d, their least differing j is >=J,
+so B06.6 implies F_g(c)≠F_g(d), contradiction. Therefore c=d.
+
+The restriction P_J:E→PrefixDigits b σ J is injective.
+This holds also for J=0: the prefix space is a singleton,
+and the argument then proves at most one element per fibre.
+
+B06.8 — FINITE AFFINE FIBRES AND EXACT CARDINAL BOUND
+
+Use N10–N11 to conclude E.Finite from injectivity into the
+finite dependent product. The cardinality refinement is
+
+  #E <= Fintype.card (PrefixDigits b σ J)
+     = Frontdoor.prefixCount b σ J
+     = ∏_(j=0)^(J-1) m_j.
+
+This is uniform in β for the fixed relation. It is an upper
+bound, not an equality or a claimed uniform bound over g.
+The exact affine-fibre proposition now follows for every nonzero
+complex g and every β:
+
+  DirichletAffineFiniteRelationFibers b σ.
+
+No compactness, measure theory, uncountability or parent
+Hausdorff-dimension theorem is needed for this implication.
+
+B06.9 — CONSTANT COORDINATE AND FIELD EXTENSION
+
+Fix an arbitrary K : Type* with [Field K] [Algebra K ℂ].
+Let h : Option DirichletLIndex →₀ K, h≠0. Define
+
+  λ = h none,
+  u = h.some : DirichletLIndex →₀ K,
+  e = algebraMap K ℂ,
+  g = Finsupp.mapRange e (map_zero e) u.
+
+A unital homomorphism from a field into the nontrivial field ℂ
+is injective. By N13, g=0 iff u=0, and the support of g is
+the support of u. N12 and Algebra.smul_def give exactly
+
+  Finsupp.linearCombination K (dirichletLWithOne b σ c) h
+    = e(λ) + F_g(c).
+
+The equality is by Option splitting and the support-preserving
+coefficient map; it is not an assumption that K=ℂ.
+
+Case 1: u=0. Since h≠0, λ≠0 (use optionEquiv or pointwise
+extensionality). Thus e(λ)≠0 and the displayed expression is the
+same nonzero constant for all codes. Its zero fibre is empty.
+
+Case 2: u≠0. By injectivity g≠0. The zero fibre of h is exactly
+
+  {c∈D : F_g(c)=-e(λ)},
+
+which is finite by B06.8. The argument does not require
+Countable K. Quantifying over h proves DirichletFiniteRelationFibers.
+
+B06.10 — LOCAL MAIN ENDPOINT
+
+Construct the existing implication:
+
+  theorem ax06_native (K : Type*) [Field K] [Algebra K ℂ] :
+    AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS K
+
+by introducing its existing AX03-output, AX04, AX05 and
+parameter binders, applying B06.1–B06.8 for complex affine
+fibres, and B06.9 for the actual Option-index relation.
+
+The proposed name is not a new Lean declaration in this batch.
+All outputs of the frozen receiver are mathematically derived
+from its existing hypotheses. No added research premise, no
+change of coefficient field and no change of theorem type.
+
+3. PROPOSED LOCAL SUPPLICATION INDEX
+------------------------------------
+
+supplication_01/  AffineDifference_uncompiled.lean
+  B06.1–B06.2; N01, N03–N07.
+  Uniform relation bound, signed digit difference, summability,
+  exact affine difference identity.
+
+supplication_02/  FirstDigitTail_uncompiled.lean
+  B06.3–B06.4; N04–N09.
+  Least differing coordinate, actual prefix split, exact remainder
+  majorant and constant 2.
+
+supplication_03/  LateDigitSeparation_uncompiled.lean
+  B06.5–B06.6; N02, N04–N05.
+  Common cutoff independent of codes/β; strict positive complex
+  difference with the exact factor 1/4.
+
+supplication_04/  FinitePrefixFibers_uncompiled.lean
+  B06.7–B06.8; N08, N10–N11.
+  Encode admissible prefix digits and prove finite affine fibres
+  with the sharper exact prefix-cardinality bound.
+
+supplication_05/  OptionScalarTransfer_uncompiled.lean
+  B06.9; N12–N13.
+  Constant-only case and injective coefficient-field transfer.
+
+main-endpoints/
+  Preserve the existing affine definitions and AX06 receiver.
+  Assemble B06.10 by importing locally established endpoints.
+  Extract lower definitions if necessary to avoid circular imports.
+  Retain the three explicit dependency inputs; do not treat an
+  assumed finite-fibre conclusion as a supporting proof.
+
+SUB_PACKAGE_MAIN.lean
+  Public local facade; imports locally assembled endpoints only.
+  Retain Interface_uncompiled.lean as compatibility import.
+
+The five supplications are planned modules, not newly created
+Lean files. This batch writes only B-Tier.txt.
+
+4. DOWNSTREAM CONTRACT
+-----------------------
+
+AX03 output: late shifted relation lower bound
+  + AX04: actual absolute series convergence / uniform bound
+  + AX05: exact weight growth / maximal-tail control
+  -> AX06: finite fibres for every nonzero relation including 1
+  -> AX07: countable union of finite bad fibres
+  -> FDSP2 generic indexed K-linear independence.
+
+The countable-exclusion step belongs to AX07. Do not remove the
+constant coordinate or replace indexed linear independence by
+independence of an unindexed set of distinct values. Distinct
+indices must remain distinct in the final statement.
+
+5. EVIDENCE BOUNDARY
+--------------------
+
+B-Tier assessment: complete on-paper proof of the exact AX06
+implication from AX03's output, AX04 and AX05. The principal
+new bridges are signed series differences, late-digit separation,
+finite-prefix injection and Option/scalar transfer. No remaining
+research conjecture is identified within this implication.
+
+The three upstream inputs have B-Tier derivations in their own
+folders; they are not asserted as newly compiled native theorems.
+The historical native parent receipts are source- and target-bound.
+The FiniteCoverEdge text comparison is not transitive proof evidence.
+
+The global conditional theorem still has its original explicit
+AX06 premise. No Lean source change, native work pass, final
+certification, database admission, binary publication, local
+Lean/Lake/kernel audit, explicit hashing, worker assignment,
+CI dispatch/polling, provider-pin change, or project-goal change.
