@@ -1,0 +1,490 @@
+{
+  "schema": "odd-zeta-upstream-source-port-v1",
+  "upstream": {
+    "repository": "CoolRmal/odd-zeta-irrationality",
+    "commit": "4a9a71ccbd1d7ef229bf149e56f3f8d6c53416eb",
+    "tree": "65ad33cf520605a9d2e8637502df1e4d153d1017",
+    "lean": "leanprover/lean4:v4.35.0-rc3",
+    "mathlib": "3cb72cfd416d1b5ec4b930d67648ef036a5df24f",
+    "license": "Apache-2.0"
+  },
+  "port": {
+    "toolchain": "leanprover/lean4:v4.33.0",
+    "foundation": "NativeMathlib433",
+    "foundationMathlibRevision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "workflowProvider": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+    "sourceOnly": true
+  },
+  "sourceFiles": [
+    {
+      "path": "OddZeta.lean",
+      "upstreamBlob": "1f261afc4af18ffd028ab3963054a6534049f32f",
+      "size": 21
+    },
+    {
+      "path": "OddZeta/Algebra/PartialFractions.lean",
+      "upstreamBlob": "5059c82ff9f419315f1c41e5dafd6c2956ef2cec",
+      "size": 9914
+    },
+    {
+      "path": "OddZeta/Analysis/Contour.lean",
+      "upstreamBlob": "0c6265b543ad03be67b3e97a012c01663d5e51ee",
+      "size": 8349
+    },
+    {
+      "path": "OddZeta/Analysis/CotSeries.lean",
+      "upstreamBlob": "b3ca3774624a9f271d69d3b5fd41596eb37dbf78",
+      "size": 18042
+    },
+    {
+      "path": "OddZeta/Analysis/Laplace.lean",
+      "upstreamBlob": "e09607bdefdb3798d3181789773f70222c2f269f",
+      "size": 10327
+    },
+    {
+      "path": "OddZeta/Analysis/Stirling.lean",
+      "upstreamBlob": "32209c29ef96e3349a1d51933d50f0d20773ebf6",
+      "size": 24103
+    },
+    {
+      "path": "OddZeta/Analysis/VerticalLine.lean",
+      "upstreamBlob": "65eeeb32198c7b4bfcf2c1c773fecf4ee49663fc",
+      "size": 14086
+    },
+    {
+      "path": "OddZeta/Analytic/DeformAux.lean",
+      "upstreamBlob": "9f82bbb941ebd6a57f0ced56aa177391cc361e9f",
+      "size": 21675
+    },
+    {
+      "path": "OddZeta/Analytic/Defs.lean",
+      "upstreamBlob": "ff2cf72ff806a39c6af8ba9b27237e951f3d6abc",
+      "size": 23690
+    },
+    {
+      "path": "OddZeta/Analytic/GammaAux.lean",
+      "upstreamBlob": "f58a4194bd813d4dbe439ad1adbd3c163236e91f",
+      "size": 8185
+    },
+    {
+      "path": "OddZeta/Analytic/IntegralRep.lean",
+      "upstreamBlob": "de01b5a71a01f10f0ca5eb1c5a04d743c9f51d3a",
+      "size": 14310
+    },
+    {
+      "path": "OddZeta/Analytic/IntegralRepAux.lean",
+      "upstreamBlob": "aed31e2dcb0d45e0ca278c5e86a470d51a4d5eca",
+      "size": 10254
+    },
+    {
+      "path": "OddZeta/Analytic/Saddle.lean",
+      "upstreamBlob": "859e179f9cecdd30606c4a1591e3ad89796df751",
+      "size": 11927
+    },
+    {
+      "path": "OddZeta/Analytic/Saddle2.lean",
+      "upstreamBlob": "3f633ed5dee1d7b71b70fc6a3577038895e6de04",
+      "size": 14479
+    },
+    {
+      "path": "OddZeta/Analytic/Saddle2Aux.lean",
+      "upstreamBlob": "d09bfd5b470e6794c942f62c3c341f166a8351f2",
+      "size": 9968
+    },
+    {
+      "path": "OddZeta/Analytic/Saddle2Aux2.lean",
+      "upstreamBlob": "2bd3f8307b2bee56c74f33a241a3d34686a8c5fc",
+      "size": 16858
+    },
+    {
+      "path": "OddZeta/Analytic/SaddleAsymp.lean",
+      "upstreamBlob": "12cc62807292eac7e21eff04e9443217ab59b9f5",
+      "size": 2574
+    },
+    {
+      "path": "OddZeta/Analytic/SaddleAux.lean",
+      "upstreamBlob": "c494ea3c6c09d2a4dea9fcd6572744c4d029efeb",
+      "size": 21938
+    },
+    {
+      "path": "OddZeta/Analytic/SaddleAux2.lean",
+      "upstreamBlob": "85cb248e30e8f024f2df252ab3746b60c30a1aea",
+      "size": 9858
+    },
+    {
+      "path": "OddZeta/Analytic/SaddleAux3.lean",
+      "upstreamBlob": "1116071b224fab37269f4a29642bc7b918aed737",
+      "size": 14868
+    },
+    {
+      "path": "OddZeta/Analytic/SaddleAux4.lean",
+      "upstreamBlob": "50f76e582f21cecad95b7b4e5c2386526bf18124",
+      "size": 17464
+    },
+    {
+      "path": "OddZeta/Arith/Bricks.lean",
+      "upstreamBlob": "8ec21396f3576d63bb10b5126cc7182a873eb991",
+      "size": 21710
+    },
+    {
+      "path": "OddZeta/Arith/Delta.lean",
+      "upstreamBlob": "f0ac02849970fba7c4815e36f7ea0f75e13fd22c",
+      "size": 15205
+    },
+    {
+      "path": "OddZeta/Arith/DeltaAux.lean",
+      "upstreamBlob": "1a05a235f657e77e23f3cca90fd97959b954e96d",
+      "size": 23704
+    },
+    {
+      "path": "OddZeta/Arith/DeltaGrowth.lean",
+      "upstreamBlob": "10f33a75e274c608abb7db43637d81e69a0b9561",
+      "size": 31345
+    },
+    {
+      "path": "OddZeta/Arith/Valuation.lean",
+      "upstreamBlob": "171b44672efbb34940cd81a80cca7f1311bf1fac",
+      "size": 9370
+    },
+    {
+      "path": "OddZeta/Basic.lean",
+      "upstreamBlob": "3e9dd1a4c34afd3313e9b0168a09ef18dafa37d3",
+      "size": 151
+    },
+    {
+      "path": "OddZeta/Cert/CaseA.lean",
+      "upstreamBlob": "1f8946bc637d861d3185c1836430688d05558ffa",
+      "size": 1212
+    },
+    {
+      "path": "OddZeta/Cert/CaseB.lean",
+      "upstreamBlob": "4ffb21798c21db22ae8519189f7dae0a798f1b88",
+      "size": 1214
+    },
+    {
+      "path": "OddZeta/Cert/Machinery.lean",
+      "upstreamBlob": "b1eaccec8d680c542f07763f94a9f96d98b3b99a",
+      "size": 27945
+    },
+    {
+      "path": "OddZeta/Cert/Saddle.lean",
+      "upstreamBlob": "c79e6fe2e5099f79bf70d16e092f7f3aee837c47",
+      "size": 1284
+    },
+    {
+      "path": "OddZeta/Cert/SaddleData.lean",
+      "upstreamBlob": "cf0cb16a5b718bc7c5165fe2236f29f7ea200b88",
+      "size": 2496
+    },
+    {
+      "path": "OddZeta/Cert/SaddleNum.lean",
+      "upstreamBlob": "939e14525cbf978a7f0f7baaba2b510ab91d1c01",
+      "size": 24038
+    },
+    {
+      "path": "OddZeta/Cert/Tools.lean",
+      "upstreamBlob": "3d0774ce404d93e4cc8a6ff5fecde823480e7122",
+      "size": 7351
+    },
+    {
+      "path": "OddZeta/Cert/ToolsAux1.lean",
+      "upstreamBlob": "bf61973e65bf050c20b5ba729f4dfd253e809c8b",
+      "size": 10461
+    },
+    {
+      "path": "OddZeta/Cert/ToolsAux2.lean",
+      "upstreamBlob": "484fb0c3306d70f382f32a0b0abbea9c0f45a578",
+      "size": 12516
+    },
+    {
+      "path": "OddZeta/Cert/ToolsAux3.lean",
+      "upstreamBlob": "efbc173183dfb40cd63650f0e8aa82427c73aa1c",
+      "size": 14782
+    },
+    {
+      "path": "OddZeta/Cert/ToolsAux4.lean",
+      "upstreamBlob": "ba7c5e06c20e7fe962733c8bcdbc74f26a65366f",
+      "size": 8921
+    },
+    {
+      "path": "OddZeta/Family/Arith.lean",
+      "upstreamBlob": "c83e0fffb0f730da990a96f038312780acf9b6c0",
+      "size": 7621
+    },
+    {
+      "path": "OddZeta/Family/Cert.lean",
+      "upstreamBlob": "0359e2a7c93a71010e8f8efda3e063219979c23b",
+      "size": 525
+    },
+    {
+      "path": "OddZeta/Family/CertDef.lean",
+      "upstreamBlob": "44abc974ad61f696d62970e1f0b2128758735062",
+      "size": 580
+    },
+    {
+      "path": "OddZeta/Family/CertLarge.lean",
+      "upstreamBlob": "59b0b92b882c0f847d3ae2edea26d086ab2c1664",
+      "size": 13738
+    },
+    {
+      "path": "OddZeta/Family/CertSmall.lean",
+      "upstreamBlob": "66a1bef8eae2c8660e109a60414d9156a8a6a4fe",
+      "size": 2519
+    },
+    {
+      "path": "OddZeta/Family/Defs.lean",
+      "upstreamBlob": "315636a47790530721a0d8ea2ad5d417a123b750",
+      "size": 3016
+    },
+    {
+      "path": "OddZeta/Family/LargeAux.lean",
+      "upstreamBlob": "9d68ac320369f0e1926ae528c3939c780be34376",
+      "size": 9167
+    },
+    {
+      "path": "OddZeta/Family/LargeBounds.lean",
+      "upstreamBlob": "4eb696a48c4102a49a75fd16e64c7d1931b0d584",
+      "size": 13251
+    },
+    {
+      "path": "OddZeta/Family/LargeNum.lean",
+      "upstreamBlob": "31774bd5d7ebf11855dd771f848289d12271a5a4",
+      "size": 18848
+    },
+    {
+      "path": "OddZeta/Family/LargePath.lean",
+      "upstreamBlob": "d6e91b89d7cb942665d2fc38a05bb9a5ed7585f2",
+      "size": 3800
+    },
+    {
+      "path": "OddZeta/Family/LargeSaddle.lean",
+      "upstreamBlob": "6bb299bde4aee62ef21737aff01c85a386e2ff24",
+      "size": 12430
+    },
+    {
+      "path": "OddZeta/Family/Num.lean",
+      "upstreamBlob": "8df5b22e7756e7760bf14d2944612b370dd5b01c",
+      "size": 52359
+    },
+    {
+      "path": "OddZeta/Family/Phase.lean",
+      "upstreamBlob": "1717ad6ef81dbe58c5d2e98ac905eff29f4acb40",
+      "size": 5430
+    },
+    {
+      "path": "OddZeta/Family/PhiBase.lean",
+      "upstreamBlob": "08af4fa392d4ff883a60756ec2012d1538df7bd0",
+      "size": 20165
+    },
+    {
+      "path": "OddZeta/Family/Regions.lean",
+      "upstreamBlob": "e48527f62cdc5bd61dec715d30b3e6b74c742b65",
+      "size": 2927
+    },
+    {
+      "path": "OddZeta/Family/RegionsCert.lean",
+      "upstreamBlob": "561870999952a0691dc84920aa5b477c57ef79e5",
+      "size": 14846
+    },
+    {
+      "path": "OddZeta/Family/SmallChk1.lean",
+      "upstreamBlob": "ddc721a13d9e0e65c66f6ff9e0bd83e03267f3a3",
+      "size": 14298
+    },
+    {
+      "path": "OddZeta/Family/SmallChk10.lean",
+      "upstreamBlob": "0735242c8ecbb5520384bd859dbb64847f25448c",
+      "size": 13362
+    },
+    {
+      "path": "OddZeta/Family/SmallChk2.lean",
+      "upstreamBlob": "52adc09754cda7d12a302ca9483516b058a6819a",
+      "size": 14210
+    },
+    {
+      "path": "OddZeta/Family/SmallChk3.lean",
+      "upstreamBlob": "898f4f0f7232905d3a95272abc57028d17f50d87",
+      "size": 14193
+    },
+    {
+      "path": "OddZeta/Family/SmallChk4.lean",
+      "upstreamBlob": "cc5fa9411fcaa9e8bd747ef06ece2d6d2be555a2",
+      "size": 14294
+    },
+    {
+      "path": "OddZeta/Family/SmallChk5.lean",
+      "upstreamBlob": "4c73950bd0839e2dcce797c65c8427280245ec1e",
+      "size": 14344
+    },
+    {
+      "path": "OddZeta/Family/SmallChk6.lean",
+      "upstreamBlob": "b1951fffd61ec2757125c912abf30b7dbb0a055d",
+      "size": 14336
+    },
+    {
+      "path": "OddZeta/Family/SmallChk7.lean",
+      "upstreamBlob": "cad3071c5337f2e51353b53be3abaf303688c3b2",
+      "size": 14345
+    },
+    {
+      "path": "OddZeta/Family/SmallChk8.lean",
+      "upstreamBlob": "7548a701147bbad4463fa67ac24707033897b295",
+      "size": 14240
+    },
+    {
+      "path": "OddZeta/Family/SmallChk9.lean",
+      "upstreamBlob": "67ce78f60c49a55b0384a6beeeb6a12f7191744a",
+      "size": 14224
+    },
+    {
+      "path": "OddZeta/Family/SmallMach.lean",
+      "upstreamBlob": "62bec21df767f846347422e34c0586715c50cd1d",
+      "size": 12447
+    },
+    {
+      "path": "OddZeta/Family/SmallSeg.lean",
+      "upstreamBlob": "cd242e29033a4da33aa8739f1f9a9f30b549c039",
+      "size": 18955
+    },
+    {
+      "path": "OddZeta/Family/SmallSound.lean",
+      "upstreamBlob": "024c1f3b1b789906670fefcaca0ec8025a8ed87c",
+      "size": 28203
+    },
+    {
+      "path": "OddZeta/Final/Assembly.lean",
+      "upstreamBlob": "554033690cc7cf1c05bc5464bb4f62b778e21a80",
+      "size": 9389
+    },
+    {
+      "path": "OddZeta/Final/Cases.lean",
+      "upstreamBlob": "40b63de6be6b9452d75faa419ef39b13cff66257",
+      "size": 4681
+    },
+    {
+      "path": "OddZeta/Final/Family.lean",
+      "upstreamBlob": "d98d89db5f7e6774258581cf063d6dec188c055a",
+      "size": 715
+    },
+    {
+      "path": "OddZeta/Final/Main.lean",
+      "upstreamBlob": "fb2393709c73d4a53099a3e52369c376edea09c9",
+      "size": 2947
+    },
+    {
+      "path": "OddZeta/Final/Main2.lean",
+      "upstreamBlob": "04b6561dc268086b600b6c1c72d9eb192698f3cc",
+      "size": 2659
+    },
+    {
+      "path": "OddZeta/Numerics/Core.lean",
+      "upstreamBlob": "65073746de57b71920d0d97c6a8c136b3609b31a",
+      "size": 14315
+    },
+    {
+      "path": "OddZeta/Numerics/Interval.lean",
+      "upstreamBlob": "568746c5bffbad6102a2c2488fd3d2c2d04c97d6",
+      "size": 34942
+    },
+    {
+      "path": "OddZeta/Numerics/IntervalComplex.lean",
+      "upstreamBlob": "72289e379609dc615a339bc2438f58e648597071",
+      "size": 11648
+    },
+    {
+      "path": "OddZeta/Numerics/IntervalTest.lean",
+      "upstreamBlob": "4058f4b2f1bfbfe0f1567bf3dc8983ea2c1e2707",
+      "size": 200788
+    },
+    {
+      "path": "OddZeta/Numerics/SeriesBounds.lean",
+      "upstreamBlob": "fe744a3eb6bdc75431b28773a98ac3d4aeda8553",
+      "size": 3269
+    },
+    {
+      "path": "OddZeta/Numerics/Tables.lean",
+      "upstreamBlob": "8e5212c1983268a8d172b53989015f0139d1e36b",
+      "size": 19705
+    },
+    {
+      "path": "OddZeta/PNT/Fourier.lean",
+      "upstreamBlob": "5724c8f6d5f701e7258e64a644ad00e961d99094",
+      "size": 9331
+    },
+    {
+      "path": "OddZeta/PNT/Main.lean",
+      "upstreamBlob": "951e904adcf16dd4baa89dad34ca8efb73060c80",
+      "size": 4657
+    },
+    {
+      "path": "OddZeta/PNT/SmoothExistence.lean",
+      "upstreamBlob": "02ed5d15fbc2687023084854445c74edfc287f92",
+      "size": 2179
+    },
+    {
+      "path": "OddZeta/PNT/Sobolev.lean",
+      "upstreamBlob": "6a459a42370987050089050bd5acbb44f75150cf",
+      "size": 16469
+    },
+    {
+      "path": "OddZeta/PNT/Wiener.lean",
+      "upstreamBlob": "a62132e7a97662eddcc017a4ebbe0b23ed392b20",
+      "size": 109103
+    },
+    {
+      "path": "OddZeta/Phi/Check.lean",
+      "upstreamBlob": "cb0a305328d760afe26ad03e2e0f1279a5266d49",
+      "size": 40992
+    },
+    {
+      "path": "OddZeta/Phi/DataA.lean",
+      "upstreamBlob": "33ec89479af94f5e03dbe8a41ba41c816b3e6f7d",
+      "size": 54749
+    },
+    {
+      "path": "OddZeta/Phi/DataB.lean",
+      "upstreamBlob": "684e6a1487c4db8ed19ebd5634897449991f6cb4",
+      "size": 36198
+    },
+    {
+      "path": "OddZeta/Phi/Defs.lean",
+      "upstreamBlob": "5557c2251377497609fbdf40672f1f38a57b83b1",
+      "size": 3243
+    },
+    {
+      "path": "OddZeta/Phi/Sum.lean",
+      "upstreamBlob": "9c6a090c7e1bc6d4bbd08508ef82b5151b19c53c",
+      "size": 12313
+    },
+    {
+      "path": "OddZeta/Setup/Params.lean",
+      "upstreamBlob": "f0aa91b524fde56b141a71b4b31a8cf5f589a661",
+      "size": 3414
+    },
+    {
+      "path": "OddZeta/Setup/Rational.lean",
+      "upstreamBlob": "ef0db2a400441d34a10e36a3abfa8e7841c26772",
+      "size": 31131
+    },
+    {
+      "path": "Solution.lean",
+      "upstreamBlob": "6478fe6221c70c0379c64989d0c96a2cb2c10a66",
+      "size": 3020
+    },
+    {
+      "path": "Solution6r.lean",
+      "upstreamBlob": "9cd0888727af20f653339044078d084d622f2ae7",
+      "size": 1644
+    }
+  ],
+  "excluded": [
+    "Challenge.lean",
+    "Challenge6r.lean",
+    "upstream CI workflows",
+    "binary PDFs",
+    "untrusted data-generation scripts"
+  ],
+  "verification": "Matched GitHub-returned blob identities and sizes in the imported tree; no explicit digest operation or Lean/kernel execution.",
+  "evidence": "SOURCE_PREPARED_UNCOMPILED",
+  "goal": "forall N : Nat, exists k >= N, Irrational (ZetaOdd.Irrationality.oddZetaSequence k)"
+}

@@ -1,0 +1,49 @@
+name = "OddZetaPortBase"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["PortBaseFoundation_uncompiled"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "ZetaOddConditional"
+path = "../attack-on-zeta-odd"
+
+[[lean_lib]]
+name = "OddZeta"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Solution6r"
+
+[[lean_lib]]
+name = "PortBaseFoundation_uncompiled"
+
+[[lean_lib]]
+name = "PortBasePNT_uncompiled"
+
+[[lean_lib]]
+name = "PortBaseArithmetic_uncompiled"
+
+[[lean_lib]]
+name = "PortBaseAnalysis_uncompiled"
+
+[[lean_lib]]
+name = "PortBaseNumerics_uncompiled"
+
+[[lean_lib]]
+name = "PortBaseCofinal_uncompiled"
+
+[[lean_lib]]
+name = "PortBaseProjectAdapter_uncompiled"
