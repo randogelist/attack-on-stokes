@@ -1,4 +1,4 @@
-import MasterPackage.IndependentMovingGramRoot_uncompiled
+import MasterPackage.IndependentObservableGramEnergy_uncompiled
 import MasterPackage.IndependentNormalizedMasterClosure_uncompiled
 import MasterPackage.IndependentRawCoordinateStability_uncompiled
 
@@ -217,6 +217,36 @@ theorem COFINAL_GRAM_SMALLNESS_TO_RH_AND_GOLDBACH
     obtain ⟨R, hR⟩ := eventually_atTop.1 hfloor
     obtain ⟨r, hr, hsmall⟩ := h (1/512) (by norm_num) R
     exact (not_lt_of_ge (hR r hr)) hsmall
+
+/-- Full fixed-height probe energy, with no truncation-budget argument. -/
+def ObservableGramMasterRoot (M : HausdorffMomentData) : Prop :=
+  Tendsto (fun r => IndependentObservableGramEnergy.observableEnergy
+    (packedMoment M r) (packedTarget M)) atTop (𝓝 0)
+
+theorem NATIVE_CAYLEY_MASTER_IFF_OBSERVABLE_GRAM_ZERO
+    (U : UniversalCompletedLFamily) (P : ApproximateSharpPresentation) :
+    MASTER_FORMULATION_AHVR_MINIMAL U NATIVE_CAYLEY_MINIMAL_AX_INPUTS ↔
+      ObservableGramMasterRoot
+        (globalRepairedTower U NATIVE_CAYLEY_MINIMAL_AX_INPUTS P) := by
+  let M := globalRepairedTower U NATIVE_CAYLEY_MINIMAL_AX_INPUTS P
+  exact (NATIVE_CAYLEY_MASTER_IFF_GRAM_ZERO U P id tendsto_id).trans
+    (IndependentObservableGramEnergy.OBSERVABLE_ZERO_IFF_MOVING_GRAM_ZERO
+      id tendsto_id (packedMoment M) (packedTarget M)).symm
+
+theorem NATIVE_CAYLEY_OBSERVABLE_GRAM_ZERO_MASTER_AND_CHALLENGERS
+    (U : UniversalCompletedLFamily) (P : ApproximateSharpPresentation)
+    (h : ObservableGramMasterRoot
+      (globalRepairedTower U NATIVE_CAYLEY_MINIMAL_AX_INPUTS P)) :
+    MASTER_PACKAGE_MINIMAL_AX U NATIVE_CAYLEY_MINIMAL_AX_INPUTS
+      (normalizedRepresentations
+        (globalRepairedTower U NATIVE_CAYLEY_MINIMAL_AX_INPUTS P)) ∧ CHALLENGERS U := by
+  let M := globalRepairedTower U NATIVE_CAYLEY_MINIMAL_AX_INPUTS P
+  apply NATIVE_CAYLEY_GRAM_ZERO_MASTER_AND_CHALLENGERS U P id tendsto_id
+  exact (IndependentObservableGramEnergy.OBSERVABLE_ZERO_IFF_MOVING_GRAM_ZERO
+    id tendsto_id (packedMoment M) (packedTarget M)).mp h
+
+#print axioms NATIVE_CAYLEY_MASTER_IFF_OBSERVABLE_GRAM_ZERO
+#print axioms NATIVE_CAYLEY_OBSERVABLE_GRAM_ZERO_MASTER_AND_CHALLENGERS
 
 #print axioms NATIVE_CAYLEY_GRAM_ZERO_MASTER_AND_CHALLENGERS
 #print axioms ZERO_WITNESS_FORCES_GRAM_FLOOR
