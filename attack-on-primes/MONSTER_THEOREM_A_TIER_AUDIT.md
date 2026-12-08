@@ -1,0 +1,164 @@
+# MONSTER_THEOREM A-TIER AUDIT
+
+Branch: `main`  
+Target: `MonsterTheorem.MONSTER_THEOREM`  
+Classification: `A_TIER_CANDIDATE_PREPARED_UNVERIFIED`
+
+## 1. Target identity
+
+The concrete target is the declaration in `MonsterTheorem.lean`:
+
+```lean
+MonsterTheorem.MONSTER_THEOREM
+```
+
+It is distinct from the generic conditional receiver:
+
+```lean
+FactorExtrema.Monster.MONSTER_THEOREM
+```
+
+The generic receiver packages five supplied propositions. Its native pass can
+establish conditional formal closure only. It cannot certify the concrete
+polynomial lower-bound theorem.
+
+## 2. Concrete theorem
+
+For `p,r : Nat`, under
+
+```lean
+[Fact (mersenne p).Prime]
+h3  : 3 <= p
+hr  : 2 <= r
+hrp : r <= p
+```
+
+and for a positive-degree polynomial
+
+```lean
+F : (ZMod (mersenne p))[X]
+```
+
+which maps every full depth-`p` trace seed into the target depth-`r` seed
+fibre, the theorem concludes
+
+```lean
+2 ^ (p - r) <= F.natDegree
+```
+
+The prime-Mersenne condition is an explicit ordinary theorem hypothesis. The
+theorem does not claim that every Mersenne number is prime.
+
+## 3. Direct mathematical spine
+
+```text
+seedSet_card_of_torus
+    -> mersenne_seedSet_card
+    -> degree_lower_of_full_fibre
+    -> MONSTER_THEOREM
+    -> Circuit.degree_le
+    -> MONSTER_THEOREM_CIRCUIT
+    -> MONSTER_THEOREM_SHARP
+```
+
+The final sharpness theorem gives both the universal circuit-depth lower bound
+and a repeated-squaring circuit attaining depth `p-r`.
+
+## 4. Import boundary
+
+`MonsterTheorem.lean` imports only:
+
+```text
+Mathlib.NumberTheory.LucasLehmer
+Mathlib.FieldTheory.Finite.Basic
+Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+Mathlib.Tactic
+```
+
+No project research-provider module is imported into the concrete root.
+
+Static inspection of the concrete source found no `sorry`, `admit`, or
+`unsafe` declaration. The word `axiom` appears only in explanatory prose
+stating that the seed-cardinality theorem does not assume a root-count axiom.
+Static inspection is not a declaration-level axiom readout.
+
+## 5. Direct work check
+
+Prepared source revision:
+
+```text
+59847a1e1697fa0b6e581cb0daa24daf02f15e61
+```
+
+Module:
+
+```text
+attack-on-primes/MonsterTheoremWorkCheck.lean
+```
+
+Lake target:
+
+```text
++MonsterTheoremWorkCheck:leanArts
+```
+
+The module re-exports the polynomial root, circuit lower bound, and sharpness
+statements and requests axiom readouts for the full direct dependency chain.
+
+Immutable worker-1 request:
+
+```text
+monster-theorem-workcheck-59847a1e-e01-r1
+```
+
+Scheduler publication:
+
+```text
+2e242709a6f5c2369145f59c0db998a93b6bb3db
+```
+
+## 6. Conditional receiver request
+
+The separate generic-spine request is:
+
+```text
+monster-spine-1acff7b1-e01-r1
+```
+
+It targets:
+
+```text
++FactorExtremaMonsterSpineWorkCheck:leanArts
+```
+
+Its success would justify the chat signal:
+
+```text
+!!!! conditional formal closure
+```
+
+It would not by itself promote the concrete theorem.
+
+## 7. Promotion gates
+
+The concrete root becomes A-Tier only after all of the following are recorded:
+
+1. exact request/source/target/worker binding;
+2. native E-worker `FINISHED` state;
+3. exit code `0`;
+4. expected declaration and axiom readout;
+5. no `sorryAx`, project research axiom, or target-equivalent premise;
+6. import/dependency audit accepted;
+7. exact passing revision frozen;
+8. separate final-certification record.
+
+A native work pass is not final certification, database admission, or binary
+publication.
+
+## 8. Scope boundary
+
+The theorem covers universal positive-degree polynomial conversion and the
+corresponding division-free single-input arithmetic-circuit model. It does not
+claim a lower bound for arbitrary integer algorithms, rational circuits,
+branching algorithms, a single selected seed, or modulus-specific search.
