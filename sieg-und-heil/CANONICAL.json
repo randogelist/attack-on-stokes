@@ -1,12 +1,23 @@
 {
-  "schema": "sieg-und-heil-canonical-v3",
-  "classification": "B_TIER_CANONICAL_ALL_SECTOR_GP_PREPARED_UNVERIFIED",
-  "canonical_frontdoor": "MasterPackage.PublicFrontdoorV28.MASTER_PACKAGE_CANONICAL_ALL_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V28",
-  "canonical_native_cayley_frontdoor": "MasterPackage.PublicFrontdoorV28.NATIVE_CAYLEY_MASTER_PACKAGE_CANONICAL_ALL_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V28",
-  "canonical_frontier": "MasterPackage.FrontierV20.MASTER_FRONTIER_V20",
-  "frontier_capstone": "MasterPackage.FrontierV20.NATIVE_CAYLEY_MASTER_FRONTIER_V20_CLOSES_V28",
+  "schema": "sieg-und-heil-canonical-v4",
+  "classification": "B_TIER_REDUCED_FIVE_SECTOR_GP_PREPARED_UNVERIFIED",
+  "canonical_frontdoor": "MasterPackage.PublicFrontdoorV29.MASTER_PACKAGE_REDUCED_CANONICAL_GP_PUBLIC_CONDITIONAL_CLOSURE_V29",
+  "canonical_native_cayley_frontdoor": "MasterPackage.PublicFrontdoorV29.NATIVE_CAYLEY_MASTER_PACKAGE_REDUCED_CANONICAL_GP_PUBLIC_CONDITIONAL_CLOSURE_V29",
+  "canonical_frontier": "MasterPackage.FrontierV21.MASTER_FRONTIER_V21",
+  "frontier_capstone": "MasterPackage.FrontierV21.NATIVE_CAYLEY_MASTER_FRONTIER_V21_CLOSES_V29",
   "canonical_gp_master": "MasterPackage.CanonicalAllSectorGPMasterV28.MASTER_FORMULATION_GP_CANONICAL",
+  "reduced_gp_master": "MasterPackage.ReducedCanonicalGPMasterV29.MASTER_FORMULATION_GP_REDUCED",
   "canonical_common_tower": "MasterPackage.CanonicalAllSectorGPMasterV28.canonicalAllSectorHausdorffData",
+  "theoremic_gp_coordinates": [
+    "onePoint"
+  ],
+  "remaining_gp_sector_limits": [
+    "zeroLine",
+    "affineCorrelation",
+    "affineTail",
+    "twinPair",
+    "goldbachReflection"
+  ],
   "master_formulations": [
     "AHVR",
     "GP",
@@ -17,10 +28,11 @@
   "exact_challenger_specializations": 6,
   "frontier_inputs": [
     "explicit AHVR/GP provider packet",
-    "one canonical common GP formulation",
+    "five reduced canonical GP sector limits",
     "one genuine interpolating BKQR/Herglotz series"
   ],
   "removed_inputs": [
+    "one-point GP convergence input",
     "arbitrary background Hausdorff moment tower",
     "six separate AHVR sector assumptions",
     "six sectorwise AHVR<->GP equivalence assumptions",
@@ -61,8 +73,8 @@
       "state": "SUBMITTED"
     },
     "current_source_frontier": {
-      "source_commit": "689bccba79e13a80e09c545568fe2e561b47dfae",
-      "target": "+MasterPackage.CurrentTopDownAuditV28:leanArts",
+      "source_commit": "3ab68350664d47818972fcb303c635ea12211fb2",
+      "target": "+MasterPackage.CurrentTopDownAuditV29:leanArts",
       "native_work_check": "NOT_SUBMITTED"
     },
     "final_certification": "NONE",
