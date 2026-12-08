@@ -1,6 +1,6 @@
 {
-  "schema": "sieg-und-heil-canonical-v9",
-  "classification": "B_TIER_V31_NATIVE_WORK_PASS_V33_SUBMITTED_UNVERIFIED",
+  "schema": "sieg-und-heil-canonical-v10",
+  "classification": "B_TIER_V31_NATIVE_WORK_PASS_V33_R2_SUBMITTED_V34_PREPARED_UNVERIFIED",
   "current_source_frontdoor": "MasterPackage.NativeStrippingFrontdoorV33.MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33",
   "current_native_cayley_frontdoor": "MasterPackage.NativeStrippingFrontdoorV33.NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33",
   "current_source_frontier": "MasterPackage.NativeStrippingFrontdoorV33.MASTER_FRONTIER_NATIVE_STRIPPING_V33",
@@ -50,7 +50,13 @@
     "finite_bound": "MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_AFFINE_CONTAMINATION_FINITE_BOUND",
     "vanishing": "MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_AFFINE_CONTAMINATION_VANISHES",
     "stripping": "MasterPackage.AffinePrimePowerNativeBoundV32.NATIVE_STRIPPING_OF_POSITIVE_SINGULAR_SERIES",
-    "status": "SUBMITTED_INSIDE_V33_AUDIT"
+    "diagnostic_repair_commit": "d23050902eac16fc09c0c347e69556afbf166010",
+    "repairs": [
+      "make the affine envelope inequalities explicit",
+      "use the pinned root-namespace isLittleO_log_rpow_rpow_atTop declaration",
+      "name the prime-pattern mass summand before applying Finset.single_le_sum"
+    ],
+    "status": "R2_SUBMITTED_UNVERIFIED"
   },
   "v33_native_stripping": {
     "singular_series_module": "MasterPackage.AffineSingularSeriesPositivityV33",
@@ -59,9 +65,16 @@
     "twin_product_positivity": "MasterPackage.AffineSingularSeriesPositivityV33.TWIN_SINGULAR_SERIES_POS",
     "direct_tpc": "MasterPackage.AffineSingularSeriesPositivityV33.CANONICAL_AFFINE_CORRELATION_GP_TO_TPC",
     "audit": "MasterPackage.CurrentTopDownAuditV33",
-    "audit_source_commit": "c83883378c2f7fad7ba24dd164d21f1ab9f0bdc0",
+    "audit_source_commit": "d23050902eac16fc09c0c347e69556afbf166010",
     "audit_target": "+MasterPackage.CurrentTopDownAuditV33:leanArts",
-    "status": "SUBMITTED_UNVERIFIED"
+    "status": "R2_SUBMITTED_UNVERIFIED"
+  },
+  "v34_provider_reduction": {
+    "convergence_module": "MasterPackage.AffineSingularSeriesConvergenceV34_uncompiled",
+    "provider_module": "MasterPackage.AffineNativeProviderV34_uncompiled",
+    "audit": "MasterPackage.CurrentTopDownAuditV34_uncompiled",
+    "audit_source_commit": "09b2f78f6b0ade6cf9d8251293a82299852166c5",
+    "status": "SOURCE_PREPARED_UNCOMPILED"
   },
   "provider_observation": {
     "repository": "randogelist/workflows-paradise",
@@ -99,22 +112,26 @@
       "exit_code": 0,
       "scope": "V30 four-coordinate canonical GP conditional native work check"
     },
-    "v31_r3": {
-      "generation": "master-v31-r3",
-      "source_commit": "240735b5e035c8a10ef1ff53c90a653fe3b951cf",
-      "request_id": "sieg-master-v31-240735b5-e01-r3",
-      "scheduler_commit": "9b7cfbb4aa93b0cde7e108f45c1f08c655f1796f",
-      "run_id": 47970259650,
-      "job_id": 147154347545,
-      "exit_code": 1,
-      "progress": "AffinePrimePowerStrippingV31 built with only foundational axioms",
-      "first_failure": "doc-comment token four-/three-coordinate prematurely closed the comment in ReducedCanonicalGPMasterV31"
-    },
-    "active_submission": {
+    "v33_r1": {
       "generation": "master-v33-r1",
       "source_commit": "c83883378c2f7fad7ba24dd164d21f1ab9f0bdc0",
       "request_id": "sieg-master-v33-c8388337-e01-r1",
       "scheduler_commit": "d87435c8925d9133c450d6d9da0edffbfadf7333",
+      "run_id": 47971347975,
+      "job_id": 147158048646,
+      "exit_code": 1,
+      "progress": "NATIVE_AFFINE_CONTAMINATION_FINITE_BOUND elaborated with only foundational axioms",
+      "first_failures": [
+        "parser error in affine_eval_le_envelope",
+        "incorrect Real namespace on isLittleO_log_rpow_rpow_atTop",
+        "unresolved summand function in domination_of_prime_pattern"
+      ]
+    },
+    "active_submission": {
+      "generation": "master-v33-r2",
+      "source_commit": "d23050902eac16fc09c0c347e69556afbf166010",
+      "request_id": "sieg-master-v33-d2305090-e01-r2",
+      "scheduler_commit": "c625c2ad7e23417ab6cc4e4c9171c6ff13187c90",
       "target": "+MasterPackage.CurrentTopDownAuditV33:leanArts",
       "worker": "leaner-e-01",
       "state": "SUBMITTED",
