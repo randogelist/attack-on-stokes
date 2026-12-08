@@ -13,7 +13,7 @@ step is a proved generic bridge, not a seventh research hypothesis.
 | AX05 | [AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE](AX_FRONTDOOR_SUPERLACUNARY_DOMINANCE/Interface_uncompiled.lean) | Actual weight growth and maximal digit-tail bound |
 | AX06 | [AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS](AX_FRONTDOOR_DIRICHLET_FINITE_RELATION_FIBERS/Interface_uncompiled.lean) | Finite fibers for every nontrivial Option-indexed relation, including the constant coordinate |
 
-The top layer is [Main_uncompiled.lean](Main_uncompiled.lean).
+The top layer is [Main_uncompiled.lean](Main_uncompiled.lean). Its named public soft endpoint is `FRONTDOOR_SPECIALISATION_2_CONDITIONAL_CLOSURE`; `FRONTDOOR_SPECIALISATION_2_MAIN` is the underlying assembly theorem.
 
 ~~~lean
 theorem FRONTDOOR_SPECIALISATION_2_MAIN
@@ -49,7 +49,8 @@ field is included in an AX package.
 
 The final intended native root will retain only the ordinary field and
 countability binders once AX02–AX06 are supplied as actual theorems. AX01 is
-already proved from the pinned Mathlib theorem. The
+already proved from the pinned Mathlib theorem. The conditional closure is a
+kernel theorem with explicit AX parameters; it introduces no global axioms. The
 geometric Hausdorff corollary remains separate. No claim is made about
 independence of the undeformed L-values or joint algebraic independence.
 
