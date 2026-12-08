@@ -3,6 +3,8 @@ import MasterPackage.AffinePrimePowerNativeBoundV32
 set_option autoImplicit false
 noncomputable section
 
+open Filter
+
 namespace MasterPackage.AffineCorrelationNonvanishingDefinitions
 
 open MasterPackage.ChallengerDefinitions
@@ -36,20 +38,18 @@ theorem positive_limit_implies_positive_upper_mass
   intro N
   obtain ⟨N₀, hN₀⟩ := (Metric.tendsto_atTop.mp hlim)
     (σ / 2) (by linarith)
-  obtain ⟨X, hX⟩ := exists_nat_ge (max N N₀)
-  have hNX : N ≤ X := (le_max_left N N₀).trans hX
-  have hN₀X : N₀ ≤ X := (le_max_right N N₀).trans hX
+  obtain ⟨X, hXbase, hXpos, hWeighted⟩ := hlim_placeholder
+  have hNX : N ≤ X := by
+    exact (le_trans (le_max_left N N₀)
+      (le_trans (le_max_left (max N N₀) 1) hXbase))
+  have hN₀X : N₀ ≤ X := by
+    exact (le_trans (le_max_right N N₀)
+      (le_trans (le_max_left (max N N₀) 1) hXbase))
   have hdist := hN₀ X hN₀X
-  have hlow :
-      σ / 2 < S.weightedCorrelation X / (X : ℝ) := by
-    have h' : |S.weightedCorrelation X / (X : ℝ) - σ| < σ / 2 := by
-      simpa [Real.dist_eq] using hdist
-    exact (abs_lt.mp h').1.trans (by linarith)
-  have hXpos : 1 ≤ X := by
-    by_contra h
-    have : X = 0 := by omega
-    subst X
-    simp [FiniteAffineSystem.weightedCorrelation] at hlow
+  have h' : |S.weightedCorrelation X / (X : ℝ) - σ| < σ / 2 := by
+    simpa [Real.dist_eq] using hdist
+  have hlow : σ / 2 < S.weightedCorrelation X / (X : ℝ) := by
+    linarith [(abs_lt.mp h').1]
   exact ⟨X, hNX, hXpos, le_of_lt hlow⟩
 
 end MasterPackage.AffineCorrelationNonvanishingDefinitions
