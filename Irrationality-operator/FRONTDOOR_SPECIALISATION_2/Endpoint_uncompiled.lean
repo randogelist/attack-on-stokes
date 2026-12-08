@@ -67,7 +67,7 @@ instance : Countable DirichletLIndex := by
     cases y
     cases h
     rfl
-  exact Countable.of_injective f hf
+  exact hf.countable
 
 /-- The Dirichlet L-value at the odd argument 2k+1+2j. -/
 noncomputable def dirichletLValue (i : DirichletLIndex) (j : ℕ) : ℂ :=
