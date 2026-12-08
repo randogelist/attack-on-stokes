@@ -244,4 +244,130 @@ def determinantGatesOfPochhammerRE
   determinantGatesOfRE D W S hN
     (RE_PEARSON_ARITHMETIC_INTEGRALITY_of_pochhammer D W S hScale hRead hEntry) hA
 
+/-! ## Finite arithmetic at the partial-fraction readout -/
+
+/-- The remaining arithmetic tests concern integer values, not determinants. -/
+def HasIntegerValue (x : ℝ) : Prop := ∃ z : ℤ, x = (z : ℝ)
+
+private theorem hasIntegerValue_int (a : ℤ) : HasIntegerValue (a : ℝ) :=
+  ⟨a, rfl⟩
+
+private theorem hasIntegerValue_add {x y : ℝ}
+    (hx : HasIntegerValue x) (hy : HasIntegerValue y) :
+    HasIntegerValue (x + y) := by
+  obtain ⟨a, rfl⟩ := hx
+  obtain ⟨b, rfl⟩ := hy
+  exact ⟨a + b, by simp⟩
+
+private theorem hasIntegerValue_mul {x y : ℝ}
+    (hx : HasIntegerValue x) (hy : HasIntegerValue y) :
+    HasIntegerValue (x * y) := by
+  obtain ⟨a, rfl⟩ := hx
+  obtain ⟨b, rfl⟩ := hy
+  exact ⟨a * b, by simp⟩
+
+private theorem hasIntegerValue_sum {ι : Type*} (s : Finset ι) (f : ι → ℝ)
+    (h : ∀ i ∈ s, HasIntegerValue (f i)) :
+    HasIntegerValue (∑ i ∈ s, f i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact ⟨0, by simp⟩
+  | @insert a s ha ih =>
+    rw [Finset.sum_insert ha]
+    exact hasIntegerValue_add
+      (h a (Finset.mem_insert_self a s))
+      (ih (fun i hi => h i (Finset.mem_insert_of_mem hi)))
+
+/-- The actual integer-weight elimination power sum. -/
+def integerPowerSum (D : PublishedPearsonParameters)
+    (W : EliminatingWeights D) (k : ℕ) : ℤ :=
+  ∑ b : D.PsiB,
+    integerizedKernelWeight W.weight b * (b.1 : ℤ) ^ (2 * k + 3)
+
+theorem integerPowerSum_zero (D : PublishedPearsonParameters)
+    (W : EliminatingWeights D) (k : ℕ) (hk : k ∈ D.irrationalIndices) :
+    integerPowerSum D W k = 0 := by
+  exact integerizedKernelWeight_annihilates_int W
+    (⟨k, hk⟩ : D.irrationalIndices)
+
+/--
+The arithmetic part of the partial-fraction readout, cf. equations
+(3.2)--(3.9) in the source. correction b is the sum of the finite
+rational Hurwitz-tail corrections on the b-progressions.
+The readout is the scaled identity before eliminating irrational terms.
+The exact partial fractions, coefficient denominator bounds and
+tail-correction denominator bounds are still research inputs.
+-/
+structure PearsonPartialFractionArithmetic (D : PublishedPearsonParameters)
+    (W : EliminatingWeights D) (P : Polynomial ℝ) where
+  correction : D.PsiB → ℚ
+  coefficient : ℕ → ℚ
+  correction_integral : ∀ b : D.PsiB,
+    HasIntegerValue ((sourceLCM D.n : ℝ) ^ D.s * (correction b : ℝ))
+  coefficient_integral : ∀ k ∈ oddIndicesThrough D.s,
+    HasIntegerValue ((sourceLCM D.n : ℝ) ^ D.s * (coefficient k : ℝ))
+  scaled_readout :
+    (sourceLCM D.n : ℝ) ^ D.s *
+        pearsonFunctional D (fun b => integerizedKernelWeight W.weight b) P =
+      (D.A0 : ℝ) * (∑ b : D.PsiB,
+        (integerizedKernelWeight W.weight b : ℝ) *
+          ((sourceLCM D.n : ℝ) ^ D.s * (correction b : ℝ))) +
+      ∑ k ∈ oddIndicesThrough D.s,
+        (integerPowerSum D W k : ℝ) *
+          ((sourceLCM D.n : ℝ) ^ D.s * (coefficient k : ℝ)) *
+          ((D.A0 : ℝ) * oddZetaValue k)
+
+/-- Irrational coordinates vanish by the integer kernel identity. The
+complementary coordinates are cleared by A0. Only the local coefficient,
+tail and readout inputs above are needed to prove moment integrality. -/
+theorem partial_fraction_moment_integral
+    (D : PublishedPearsonParameters) (W : EliminatingWeights D)
+    (P : Polynomial ℝ) (A : PearsonPartialFractionArithmetic D W P) :
+    HasIntegerValue ((sourceLCM D.n : ℝ) ^ D.s *
+        pearsonFunctional D (fun b => integerizedKernelWeight W.weight b) P) := by
+  rw [A.scaled_readout]
+  apply hasIntegerValue_add
+  · apply hasIntegerValue_mul
+    · exact ⟨(D.A0 : ℤ), by simp⟩
+    · apply hasIntegerValue_sum
+      intro b _
+      exact hasIntegerValue_mul
+        (hasIntegerValue_int (integerizedKernelWeight W.weight b))
+        (A.correction_integral b)
+  · apply hasIntegerValue_sum
+    intro k hk
+    by_cases hI : k ∈ D.irrationalIndices
+    · rw [integerPowerSum_zero D W k hI]
+      simp [HasIntegerValue]
+    · exact hasIntegerValue_mul
+        (hasIntegerValue_mul (hasIntegerValue_int (integerPowerSum D W k))
+          (A.coefficient_integral k hk))
+        (D.rational_values_common_denominator k hk hI)
+
+/-- Local partial-fraction data for precisely the basis products needed
+in the source determinant argument. -/
+def RE_PEARSON_PARTIAL_FRACTION_ARITHMETIC
+    (D : PublishedPearsonParameters) (W : EliminatingWeights D) : Prop :=
+  ∀ m, AdmissibleHankelSize D m → ∀ i j : Fin m,
+    Nonempty (PearsonPartialFractionArithmetic D W
+      (sourceBasis D.n i.val * sourceBasis D.n j.val))
+
+theorem pochhammer_moment_integrality_of_partial_fraction
+    (D : PublishedPearsonParameters) (W : EliminatingWeights D)
+    (h : RE_PEARSON_PARTIAL_FRACTION_ARITHMETIC D W) :
+    RE_PEARSON_POCHHAMMER_MOMENT_INTEGRALITY D W := by
+  intro m hm i j
+  obtain ⟨A⟩ := h m hm i j
+  exact partial_fraction_moment_integral D W _ A
+
+theorem RE_PEARSON_ARITHMETIC_INTEGRALITY_of_partial_fraction
+    (D : PublishedPearsonParameters) (W : EliminatingWeights D)
+    (S : PearsonDeterminantScale D W)
+    (hScale : ∀ m, S.normalizationRat m = sourceNormalizationRat D W m)
+    (hRead : PearsonPochhammerBasisReadout D W)
+    (hPF : RE_PEARSON_PARTIAL_FRACTION_ARITHMETIC D W) :
+    RE_PEARSON_ARITHMETIC_INTEGRALITY D W S :=
+  RE_PEARSON_ARITHMETIC_INTEGRALITY_of_pochhammer D W S hScale hRead
+    (pochhammer_moment_integrality_of_partial_fraction D W hPF)
+
 end ZetaOdd.PearsonPochhammer
