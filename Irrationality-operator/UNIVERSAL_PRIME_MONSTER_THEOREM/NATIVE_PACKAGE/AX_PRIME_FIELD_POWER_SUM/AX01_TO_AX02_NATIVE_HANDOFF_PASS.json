@@ -1,0 +1,38 @@
+{
+  "classification": "AX01_TO_AX02_NATIVE_HANDOFF_PASS",
+  "node": "AX01",
+  "consumer": "AX02",
+  "source_commit": "fe71043a7d173f163ef938723a48543ed56048d4",
+  "request_id": "universal-prime-monster-ax01-handoff-fe71043a-e01-r1",
+  "scheduler_commit": "53dabf200f82022882f177aa0bd79dabc46094a0",
+  "source_repo": "randogelist/attack-on-stokes",
+  "package": "Irrationality-operator",
+  "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.AX_PRIME_FIELD_POWER_SUM.AX01HandoffWorkCheck:leanArts",
+  "worker": "leaner-e-01",
+  "runner_name": "Leaner",
+  "slot": "01",
+  "run_id": "48177565447",
+  "run_attempt": "1",
+  "job_id": "147871668254",
+  "job_url": "https://github.com/randogelist/test/actions/runs/48177565447/job/147871668254",
+  "state": "FINISHED",
+  "phase": "build",
+  "exit_code": 0,
+  "finished_utc": "2026-12-08T22:34:17.753845+00:00",
+  "observed_via": "request-bound native terminal event and exact declaration/axiom readout in private CI job logs",
+  "endpoint": {
+    "declaration": "UniversalPrimeMonsterTheorem.AX01Handoff.ax01_supplies_ax02",
+    "signature": "(q : ℕ) [Fact (Nat.Prime q)] : PolynomialCancellation q",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unresolved_research_hypotheses": [],
+  "native_work_pass": true,
+  "final_certification": false,
+  "database_admission": false,
+  "binary_publication": false,
+  "scope": "Exact AX01-to-AX02 supplier compatibility at recorded revision; no full-root verification or proof promotion to later revisions."
+}
