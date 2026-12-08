@@ -24,14 +24,15 @@ open NativeCayleyMinimalAX
 
 The BKQR/Herglotz truncations are now generated definitionally from one visible
 plus/minus coefficient expansion. The only analytic fields on that edge are the
-scaled reciprocal remainder estimates for the profile and target.
+scaled reciprocal remainder estimates for the profile and target.  The
+coefficient expansion is actual data, so this frontier lives in `Type`.
 -/
 
 structure MASTER_FRONTIER_V11
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
     (D : GenuineHerglotzData)
-    (AX : MinimalAXInputs) : Prop where
+    (AX : MinimalAXInputs) where
   SECTORS :
     SixSectorObligationsMinimal U AX
   WX_AHVR_IFF_GP :
@@ -65,7 +66,7 @@ theorem MASTER_FRONTIER_V11_CLOSES_V19
 abbrev NATIVE_CAYLEY_MASTER_FRONTIER_V11
     (U : UniversalCompletedLFamily)
     (M : HausdorffMomentData)
-    (D : GenuineHerglotzData) : Prop :=
+    (D : GenuineHerglotzData) :=
   MASTER_FRONTIER_V11
     U M D NATIVE_CAYLEY_MINIMAL_AX_INPUTS
 
