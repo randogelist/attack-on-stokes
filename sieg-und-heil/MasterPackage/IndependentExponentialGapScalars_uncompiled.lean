@@ -55,7 +55,8 @@ theorem expGapScale_eq_raw (A : ℕ) (hA : 1≤A)
   have ha : 0<(A:ℝ) := by exact_mod_cast (show 0<A by omega)
   have hu : 2≤logRoot A := by
     have hh := Real.sqrt_le_sqrt hLog
-    simpa [logRoot] using hh
+    norm_num at hh
+    exact hh
   have hu2 := logRoot_sq (by linarith : 1≤Real.log (A:ℝ))
   have hsq : logRoot A≤Real.log (A:ℝ)/2 := by
     have hh := mul_le_mul_of_nonneg_right hu (show 0≤logRoot A by linarith)
@@ -122,11 +123,11 @@ theorem expGapScale_comparable (A X : ℕ) (hA : 1≤A)
       _=_ := by unfold gapComparison; ring
   have hC : 0≤gapComparison := by linarith [gapComparison_ge_two]
   by_cases h : (A:ℝ)≤rawExpGap A
-  · rw [expGapScale,min_eq_left h]
+  · rw [show expGapScale A = (A:ℝ) from min_eq_left h]
     have hX : (X:ℝ)≤2*(A:ℝ) := by exact_mod_cast hXA
     exact (expGapScale_le_self X).trans
       (hX.trans (mul_le_mul_of_nonneg_right gapComparison_ge_two ha.le))
-  · rw [expGapScale,min_eq_right (le_of_not_ge h)]
+  · rw [show expGapScale A = rawExpGap A from min_eq_right (le_of_not_ge h)]
     exact (min_le_right (X:ℝ) (rawExpGap X)).trans hraw
 
 theorem eventually_log_ge_sixteen :
@@ -172,7 +173,8 @@ theorem MOVING_CORRECTED_SUM_EXP_GAP_BOUND
   have hl1 : 1≤Real.log (A:ℝ) := by linarith
   have hu4 : 4≤u := by
     have hh := Real.sqrt_le_sqrt hl
-    simpa [u,logRoot] using hh
+    norm_num at hh
+    exact hh
   have hu : 0<u := by linarith
   have hu1 : 1≤u := by linarith
   have hu2 : u^2=Real.log (A:ℝ) := logRoot_sq hl1
