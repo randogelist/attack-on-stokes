@@ -1,6 +1,6 @@
 {
-  "schema": "sieg-und-heil-canonical-v14",
-  "classification": "B_TIER_V31_NATIVE_WORK_PASS_V33_R3_SUBMITTED_V34_TO_V40_PREPARED_UNCOMPILED",
+  "schema": "sieg-und-heil-canonical-v15",
+  "classification": "B_TIER_V31_NATIVE_WORK_PASS_V33_R3_ACTIVE_V34_TO_V40_PREPARED_UNCOMPILED",
   "branch": "main",
   "evidence_separation": {
     "last_passed_generation": "master-v31-r4",
@@ -54,18 +54,19 @@
     "source_commit": "1f2a857b2f22eb69c66d50575f1ce954d965090b",
     "request_id": "sieg-master-v33-1f2a857b-e01-r3",
     "scheduler_commit": "94b7832bf5a7f8ae634e17aacda91cdd0a1931da",
+    "scheduler_run_id": 47976673219,
     "worker": "leaner-e-01",
     "target": "+MasterPackage.CurrentTopDownAuditV33:leanArts",
     "repair": "supply the exact Finset.single_le_sum function and nonnegative summand",
     "publication": "ACKNOWLEDGED",
-    "immediate_scheduler_observation": "NO_WORKFLOW_RUN_VISIBLE",
-    "queue_state": "UNKNOWN",
+    "state_at_single_observation": "SCHEDULER_RUN_IN_PROGRESS",
     "compiler_state": "UNKNOWN",
     "terminal_result": "UNKNOWN",
     "native_work_pass": "NOT_ESTABLISHED"
   },
   "v34_micro_staged_local_arithmetic": {
     "status": "SOURCE_PREPARED_UNCOMPILED",
+    "dependency_boundary": "Stages 1A, 1B and 1C import neither V32 nor V33",
     "submission_order": [
       "V34_STAGE_1A_PRIMITIVE_COEFFICIENTS",
       "V34_STAGE_1B_LARGE_PRIME_ROOTS",
@@ -75,10 +76,11 @@
     ],
     "stage_1a": {
       "module": "MasterPackage.AffinePrimitiveLocalArithmeticV34_uncompiled",
-      "source_commit": "cafaf88f61843de3196cb7d30efded15a08e2d0e",
+      "source_commit": "927f17333a55a4190bca1792bb4bce62795aeeed",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1A_uncompiled",
-      "audit_commit": "76b3a9799281b5fc13faca18b1681f4a04d7380e",
+      "audit_commit": "a8f8325a31a192e257f2ae18d56940750bfa543c",
       "identities": [
+        "local finite-system envelope positivity",
         "admissibility implies primitive coefficients",
         "primitive positive affine forms are rigid under cross-product equality",
         "coefficient and cross-product envelope bounds"
@@ -86,25 +88,36 @@
     },
     "stage_1b": {
       "module": "MasterPackage.AffineLargePrimeRootArithmeticV34_uncompiled",
-      "source_commit": "2aafebbbcea3c1e32e3c39fdd56305206791b0a4",
+      "source_commit": "a5b955a56a94e86eb66a62ef1c7376674fc8fada",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1B_uncompiled",
-      "audit_commit": "b940129ec5f1704b24261b9075f12ce0598d7b34",
+      "audit_commit": "c59017809240ad5213c967a84160744e56495860",
       "identities": [
         "large-prime affine root existence",
+        "uniqueness of one affine root in the standard residue range",
         "common large-prime root implies equal forms"
       ]
     },
     "stage_1c": {
       "module": "MasterPackage.AffineRootCountLocalArithmeticV34_uncompiled",
-      "source_commit": "f81b2142f3dcd6fa739c1b7bc83f91227f741363",
+      "source_commit": "df772d7be06198fc0c6d8e660ad444543a959960",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage1C_uncompiled",
-      "audit_commit": "2e450822c459a87ddaab9a0e7ade192c5423b9a6",
-      "identity": "eventual localRootCount equals the number of affine forms"
+      "audit_commit": "feaf08fd785eee5d784b748b6281d0cfdfc6fc27",
+      "identity": "eventual localRootCount equals the number of affine forms",
+      "proof_shape": "direct injections in both directions; no inherited V33 root-count lemma"
+    },
+    "aggregate_stage_1": {
+      "module": "MasterPackage.AffineSingularSeriesLocalArithmeticV34_uncompiled",
+      "source_commit": "ab634b7414742f1af1d40e01efbf1e494a82271f",
+      "audit": "MasterPackage.CurrentTopDownAuditV34Stage1_uncompiled",
+      "audit_commit": "3e81767dc66670dac4f3003edca93d8890e3503b",
+      "role": "compatibility facade over Stages 1A to 1C"
     },
     "stage_2": {
       "module": "MasterPackage.AffineSingularSeriesConvergenceStage2V34_uncompiled",
+      "source_commit": "a9458dfecf5a0598377ad649b04a80df0249e486",
       "audit": "MasterPackage.CurrentTopDownAuditV34Stage2_uncompiled",
-      "status": "SOURCE_PREPARED_UNCOMPILED"
+      "status": "SOURCE_PREPARED_UNCOMPILED",
+      "dependency": "begins at the isolated Stage 1C theorem and imports V32/V33 only for contamination and lower-defect lemmas"
     },
     "stage_3": {
       "module": "MasterPackage.AffineNativeProviderStage3V34_uncompiled",
