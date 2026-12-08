@@ -5,6 +5,15 @@
 **Parent target:** FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE  
 **Classification:** B-Tier derivation; source index only; WX06 not Lean-verified.
 
+## Canonical implementation
+
+See [ASSEMBLY.md](ASSEMBLY.md) for the numbered supplications and the
+[public facade](main-endpoints/Endpoint_uncompiled.lean). The original
+index below is retained as the native-source and proof-plan record.
+The new implementation uses the sharper existing native inequality
+denom_sq_le_twice_ratio; its two explicitly remaining proof obligations are
+WX06BlockPolynomial and WX06BlockResampling. All new Lean sources are uncompiled.
+
 ## 0. Placement in FRONTDOOR_SPECIALISATION_1
 
 The specialization has three shared root modules:

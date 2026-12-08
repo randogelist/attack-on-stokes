@@ -30,6 +30,15 @@ See [B_TIER_INDEX.md](B_TIER_INDEX.md) for the indexed source map, exact native 
 
 The index distinguishes already-native supporting packages from new WX06 bridges. In particular, it identifies the sharp Schwartz–Zippel supremum-over-monomials route needed to retain the current \(d\deg(Q)/m\) bound, and records the measurability, real/complex response, and product-measure steps that remain to be proved.
 
+## Canonical numbered assembly
+
+See [ASSEMBLY.md](ASSEMBLY.md) and [main-endpoints/Endpoint_uncompiled.lean](main-endpoints/Endpoint_uncompiled.lean).
+The five numbered supplications are pulled together by the facade. Alphabet
+growth, grid decay, the finite-grid bound and probability transfer have
+prepared proof bodies. The exact remaining local inputs are
+WX06BlockPolynomial and WX06BlockResampling; these are open propositions,
+not declared axioms. The original Input_uncompiled.lean is unchanged.
+
 ## First proof task
 
 Formalize the rational-map dominance argument, denominator clearing and the finite-grid Schwartz–Zippel bound. Keep the rank premise explicit.
