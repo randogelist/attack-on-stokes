@@ -34,7 +34,7 @@ d\sigma_{p_i,c,z_0}(t)=
 \left(\frac1{z_0-t}-\mathscr R_{p_i,c}(z_0)\right)d\nu_{p_i}(t),
 \]
 
-are linearly independent and have no atom at zero. The Hausdorff moment uniqueness argument then gives full rank among arbitrarily late moment vectors for that complement.
+are linearly independent and have no atom at zero. The Hausdorff moment uniqueness argument then gives full rank among arbitrarily late moment vectors for that full code. The selected indices may depend on the full code, including the digits at those indices; this is not yet a block that can be fixed before conditioning on the complement.
 
 The required independence must be derived from the prime-local construction. It is not supplied by positivity alone. The selected block must be fixed from the prime tuple, evaluation point, and lower cutoff before the complementary digits are sampled; this fixed-block quantifier is what permits the uniform Fubini/Schwartz–Zippel bound. Pointwise linear independence of covariance measures for each complement only supplies a complement-dependent late block. Uniformizing that choice to a single block valid for almost every complement is a separate part of WX05.
 
@@ -46,12 +46,13 @@ The required independence must be derived from the prime-local construction. It 
 
 A first pure Lean bridge is now prepared in [MomentTailSelection_uncompiled.lean](MomentTailSelection_uncompiled.lean). Given the tail-spanning proposition, it selects d distinct late indices whose moment vectors are linearly independent. This discharges only the finite-dimensional selection step; it does not prove the measure-theoretic tail-spanning premise or fixed-block uniformization.
 
-The design splits the work into two noninterchangeable obligations:
+The design splits the work into three noninterchangeable obligations:
 
-1. **WX05-M — pointwise moment-tail rank:** prime covariance-measure independence plus no atom at zero gives spanning of every late moment tail, then finite-dimensional algebra selects a block for each fixed complement.
-2. **WX05-U — fixed-block uniformization:** select one block independently of the complementary code, or prove the finite-cover alternative with the conditional product-measure estimate needed by WX06.
+1. **WX05-M — pointwise moment-tail rank:** prime covariance-measure independence plus no atom at zero gives spanning of every late moment tail; finite-dimensional algebra then selects a block for each full code.
+2. **WX05-L — leave-one-block-out selection:** prove that a late block can be selected measurably from its complementary coordinates, without using the selected block's own digits.
+3. **WX05-U — fixed-block uniformization:** obtain one block independently of the complementary code, or prove the finite-cover alternative with the conditional product-measure estimate needed by WX06.
 
-WX05-M does not imply WX05-U. The existing Input_uncompiled.lean contract is preserved.
+WX05-M does not imply WX05-L or WX05-U. The existing Input_uncompiled.lean contract is preserved.
 
 ## Dependency contract
 
