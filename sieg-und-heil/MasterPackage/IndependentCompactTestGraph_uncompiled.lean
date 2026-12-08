@@ -91,7 +91,8 @@ theorem GRAPH_DENSE_SIMULTANEOUS_APPROXIMATION
       exact hnorm.trans hh.1.le
     · rw [f.property t ht,(denseSupportedTest χ k j).property t ht,sub_self,abs_zero]
       exact hδ.le
-  · exact (dist_comm _ _).le.trans_lt hh.2
+  · rw [dist_comm]
+    exact hh.2
 
 /-- All literal compact tests enter some integer-height chart. -/
 theorem ALL_TESTS_ENTER_INTEGER_CHART (f : TestFunction) :
