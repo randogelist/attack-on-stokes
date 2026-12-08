@@ -5,24 +5,16 @@ set_option autoImplicit false
 /-!
 # V34 stage-1I audit — UNCOMPILED
 
-This audit follows the finite Boolean eligibility result through every exact
-finite admissibility representation and into positivity of the literal local
-Euler factors. It imports neither V32 nor V33 and carries no native work-pass,
-certification, database-admission, or binary-publication claim.
+Stage 1I0 audits all Boolean-to-certificate equivalences. This audit contains
+only the concrete extraction of global admissibility and pointwise strict
+local-factor positivity from a successful Boolean table check.
+
+It imports neither V32 nor V33. No native work-pass, final-certification,
+database-admission, or theorem-binary-publication claim is attached.
 -/
 
-#check MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_finite_local
-#check MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_finite_root_count
-#check MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_finite_factor
-#check MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_all_prime_factors
-#check MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_all_local_factors
 #check MasterPackage.FiniteEligibilityReadoutV34.singularFactor_pos_of_finiteEligibilityDecision
 #check MasterPackage.FiniteEligibilityReadoutV34.admissible_of_finiteEligibilityDecision
 
-#print axioms MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_finite_local
-#print axioms MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_finite_root_count
-#print axioms MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_finite_factor
-#print axioms MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_all_prime_factors
-#print axioms MasterPackage.FiniteEligibilityReadoutV34.finiteEligibilityDecision_eq_true_iff_all_local_factors
 #print axioms MasterPackage.FiniteEligibilityReadoutV34.singularFactor_pos_of_finiteEligibilityDecision
 #print axioms MasterPackage.FiniteEligibilityReadoutV34.admissible_of_finiteEligibilityDecision
