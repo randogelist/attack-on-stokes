@@ -19,7 +19,7 @@ This directory separates objects that must not be conflated:
 | File | Role | Evidence boundary |
 |---|---|---|
 | [`../A-TIERABLE-AXIOMS.md`](../A-TIERABLE-AXIOMS.md) | Central historical register for the canonical AX batch, major equivalence atlases, the original MasterPackage architecture, MMSM, QUANTUM_EXCLUSION, and GGH. | Static source register; use the current V16 files below for the active MasterPackage frontier. |
-| [`CURRENT_IDENTITY_INDEX.json`](CURRENT_IDENTITY_INDEX.json) | Compact current-state precedence index across MasterPackage V16, GGH, MMSM/QE, PDE/computability, Grand-RH/PLSI, arithmetic, and Yang–Mills. | Static current-state metadata; no theorem or evidence promotion. |
+| [`CURRENT_IDENTITY_INDEX.json`](CURRENT_IDENTITY_INDEX.json) | Compact current-state precedence index across MasterPackage V16, GGH, MMSM/QE, PDE/computability, NSE smallness/decomposition, Grand-RH/PLSI, arithmetic, and Yang–Mills. | Static current-state metadata; no theorem or evidence promotion. |
 | [`AXIOM_IDENTITY_STRENGTH_MATRIX.md`](AXIOM_IDENTITY_STRENGTH_MATRIX.md) | Separates definitional identities, exact theorems, limit passages, equivalences, receivers, visible axioms, target-strength frontiers, and evidence stages. | Classification and anti-circularity register only. |
 | [`MASTERPACKAGE_CURRENT_FRONTIER_V16.md`](MASTERPACKAGE_CURRENT_FRONTIER_V16.md) | Current uniform-truncation MasterPackage frontier: native Cayley carrier, six sectors, canonical moment tower, marked sampling, and controlled finite truncations. | Current static dependency register. The V16 request is `SUBMITTED / UNKNOWN`. |
 | [`MASTERPACKAGE_CURRENT_FRONTIER_V13.md`](MASTERPACKAGE_CURRENT_FRONTIER_V13.md) | Sampling-stage predecessor: removes the opaque Herglotz-to-BKQR direction and leaves one-way BKQR reconstruction. | Superseded by V16 for the reconstruction boundary; retained for provenance. |
@@ -28,6 +28,7 @@ This directory separates objects that must not be conflated:
 | [`UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md`](UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md) | Noncentral target-backed and design-stage axioms, including the selected Universal–Grand–Dedekind six-node chain. | Static dependency register only. |
 | [`GRAND_RH_PLSI_IDENTITIES.md`](GRAND_RH_PLSI_IDENTITIES.md) | Poisson–Lelong, PLSI, prime-Laguerre, Fourier, circle-moment, AAUR, Taylor, and completed Grand-RH identities. | Conditional identity catalogue; no actual all-automorphic provider is supplied. |
 | [`NSE_QFB_COMPUTABILITY_IDENTITIES.md`](NSE_QFB_COMPUTABILITY_IDENTITIES.md) | Periodic action/lifetime, X=REGULAR, QFB, QFA, infinitesimal-QF, bounded Turing core, FRONTKNOB, and finite-depth extinction. | Conditional PDE/computability atlas; no universal regularity or recursive native implementation is supplied. |
+| [`NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md`](NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md) | Exact zero datum, critical H^(1/2) smallness, corrected large-2D3C decomposition, class noninclusions, and the rough coordinate-invariant `NSE_NOH` conditional assembly. | Mixed exact theorem, B-Tier theorem, receiver, historical component, and frozen-target status. |
 | [`GGH_DENSITY_EHRENFEST_IDENTITIES.md`](GGH_DENSITY_EHRENFEST_IDENTITIES.md) | Admitted-domain quotient/readout isomorphism, M4/M5 graph and Lie structures, M6 density/null-frontier identities, quantitative action gauge, DU duality, and Ehrenfest/Osgood laws. | Mixed theorem architecture and B-Tier A-Tierable candidates; terminal GGH_C/GGH_O remain open. |
 | [`ARITHMETIC_COMPUTATIONAL_IDENTITIES.md`](ARITHMETIC_COMPUTATIONAL_IDENTITIES.md) | Discrete minFac first-hit, prime-root decomposition/density, Collatz first-return certificates, and odd-zeta integer/Gram/GGH score identities. | Mixed exact, historical-work-pass, conditional, and B-Tier boundaries. |
 | [`MINFAC_ANALYTIC_GP_IDENTITIES.md`](MINFAC_ANALYTIC_GP_IDENTITIES.md) | Universal divisor-spectrum, covariance-kernel, free-energy, Gibbs-mean, and logarithmic-slope encodings of `Nat.minFac`. | Prepared source only; no native pass or complexity claim. |
@@ -38,12 +39,13 @@ This directory separates objects that must not be conflated:
 | [`EXTENDED_IDENTITY_ROOTS_V4.json`](EXTENDED_IDENTITY_ROOTS_V4.json) | V13 sampled-Herglotz theorem-root delta. | Superseded by V6 for current MasterPackage precedence. |
 | [`EXTENDED_IDENTITY_ROOTS_V5.json`](EXTENDED_IDENTITY_ROOTS_V5.json) | GGH represented-domain, density, null-frontier, quantitative action, DU, Ehrenfest, and terminal-branch roots. | Static source index; proposed B-Tier endpoints remain unverified where indicated. |
 | [`EXTENDED_IDENTITY_ROOTS_V6.json`](EXTENDED_IDENTITY_ROOTS_V6.json) | Current V16/native-Cayley/truncation roots plus the universal analytic minFac package. | Static source index; V16 is `SUBMITTED / UNKNOWN`, analytic minFac has no assigned worker. |
+| [`EXTENDED_IDENTITY_ROOTS_V7.json`](EXTENDED_IDENTITY_ROOTS_V7.json) | Zero-datum, critical-small, decomposition, class-geometry, `NSE_NOH`, and coefficient-split roots. | Static source index; status ranges from exact theorem to B-Tier theorem and frozen target. |
 | [`A_TIERABLE_AXIOM_IDENTITY_ATLAS.json`](A_TIERABLE_AXIOM_IDENTITY_ATLAS.json) | Visible AX declarations, identity packages, local admissions, open providers, and anti-circularity rules. | Metadata only; not a kernel audit. |
 | [`AXIOM_ELIMINATION_ROADMAP.md`](AXIOM_ELIMINATION_ROADMAP.md) | Proof-recovery order from finite identities through object identification, bridges, MasterPackage, MMSM, and native GGH. | Planning document; no theorem or worker evidence. |
 | [`CURRENT_DEPENDENCY_GRAPH_V16.md`](CURRENT_DEPENDENCY_GRAPH_V16.md) | Current V16 and analytic-minFac dependency diagrams. | Current visualization only; open/provider nodes remain premises. |
 | [`CURRENT_DEPENDENCY_GRAPH_V13.md`](CURRENT_DEPENDENCY_GRAPH_V13.md) | Sampling-stage MasterPackage and GGH diagrams. | Historical predecessor for the final representation rib. |
 | [`DEPENDENCY_GRAPH.md`](DEPENDENCY_GRAPH.md) | Broader historical graphs for RH/Grand, PLSI, TPC, Goldbach, PDE, computation, Yang–Mills, MMSM, GGH, and evidence stages. | Its MasterPackage section predates V16. |
-| [`GLOBAL_AUDIT_TARGETS.json`](GLOBAL_AUDIT_TARGETS.json) | Focused dependency-audit targets and immutable submission requirements, including V16. | A manifest creates no new request and does not change an existing request state. |
+| [`GLOBAL_AUDIT_TARGETS.json`](GLOBAL_AUDIT_TARGETS.json) | Focused dependency-audit targets and immutable submission requirements, including V16 and analytic minFac. | A manifest creates no new request and does not change an existing request state. |
 | [`FRONTDOOR.json`](FRONTDOOR.json) | Existing source-bound FRONTDOOR certification/publication record. | Applies only to its exact theorem, source commit, package, certificate, admission, and publication binding. |
 
 ## Current MasterPackage frontier V16
@@ -72,79 +74,55 @@ canonical GP ↔ HVR ↔ derived BKQR ↔ Herglotz
 + Strong Goldbach.
 ```
 
-### Removed selected or opaque dependencies
-
-The current V16/native-Cayley theorem type no longer carries:
-
-```text
-the historical ten-field AxiomEndpointBatch;
-the selected structural-Cayley research endpoint;
-an external GP/HVR coordinate-identification argument;
-an opaque Herglotz-to-BKQR implication;
-an opaque BKQRToHerglotzReconstruction provider.
-```
-
-`NATIVE_CAYLEY_MINIMAL_AX_INPUTS` uses the constructed
-`nativeCayleyIdentityPackage`. One Hausdorff tower definitionally supplies the
-canonical GP and HVR coordinates and theoremically supplies derived BKQR.
-
-Exact sampling proves `Herglotz -> BKQR`. Controlled finite truncations prove
-`BKQR -> Herglotz` through the epsilon/3 diagonal passage.
-
-The remaining frontier is concentrated in four explicit groups:
+The current V16/native-Cayley theorem type no longer carries the historical
+ten-field batch, the selected structural-Cayley endpoint, an external GP/HVR
+identification, or opaque BKQR/Herglotz implications. The remaining frontier is
+concentrated in:
 
 ```text
-1. six AHVR sectors;
-2. AHVR ↔ canonical GP sectorwise;
-3. exact marked-coordinate sampling;
-4. finite truncation representations with uniform profile tails
-   and convergent target truncations.
+six AHVR sectors;
+AHVR ↔ canonical GP sectorwise;
+exact marked-coordinate sampling;
+finite truncation representations with uniform profile tails
+and convergent target truncations.
 ```
 
 Principal AHVRPNT and HVR Bernstein remain optional routes for constructing the
-one-point and twin sectors. They are not capstone dependencies.
+one-point and twin sectors, not capstone dependencies.
 
-### Current roots
+## Smooth smallness and 2D3C decomposition
 
-```lean
-MasterPackage.PublicFrontdoorV16
-  .MASTER_PACKAGE_TRUNCATION_PUBLIC_CONDITIONAL_CLOSURE_V16
+The PDE register separates three mechanisms:
 
-MasterPackage.PublicFrontdoorV16
-  .NATIVE_CAYLEY_MASTER_PACKAGE_TRUNCATION_PUBLIC_CONDITIONAL_CLOSURE_V16
-
-MasterPackage.FrontierV8
-  .NATIVE_CAYLEY_MASTER_FRONTIER_V8_CLOSES_V16
-
-MasterPackage.TruncatedBKQRHerglotzRib
-  .BKQR_AT_TO_HERGLOTZ_AT_OF_TRUNCATION_REPRESENTATION
-
-MasterPackage.TruncatedBKQRHerglotzRib
-  .BKQR_AT_IFF_HERGLOTZ_AT_OF_SAMPLING_AND_TRUNCATION_REPRESENTATION.
+```text
+critical homogeneous H^(1/2) smallness;
+large independent 2D3C base plus small anisotropic remainder;
+exact coordinate-invariant L2 reduction to 2D NSE and a passive scalar.
 ```
+
+The zero datum has an endpoint-independent exact theorem. The general smooth
+critical root is a complete B-Tier derivation but the current Lean theorem
+retains an explicit `AnalyticEndpoints` package.
+
+`NSE_DECOMP_SMOOTH_SMALL` is recorded at B-Tier with the corrected independent
+2D3C base. The base is not `Pi_j u(t)`: the projected average is forced by the
+remainder self-interaction. Explicit examples show that the critical-small and
+decomposition classes are incomparable.
+
+`NSE_NOH.NSE_NOH` remains a frozen target proposition for all divergence-free
+coordinate-invariant L2 data. `from_analytic_ports` is a conditional theorem
+requiring the physical invariant split, planar global flow, passive scalar, and
+exact 3D reconstruction. The coefficient-level N02 split does not establish
+those physical ports.
 
 ## Universal analytic `minFac` identity
 
-For every integer `N > 1`, the new analytic arithmetic package identifies
-`Nat.minFac N` as:
-
-```text
-the unique ground state of the finite nontrivial-divisor spectrum;
-the zero-temperature free-energy limit;
-the Gibbs-mean limit;
-the logarithmic-slope limit.
-```
-
-The exponential divisor kernel is a finite-rank covariance kernel because each
-finite evaluation matrix is a Gram matrix. At every finite parameter:
-
-```text
--1/2 * d/ds log variance = Gibbs mean.
-```
-
-The consolidated source theorem supplies covariance, normalized-variance,
-free-energy, Gibbs, and logarithmic-slope faces simultaneously. This is a
-universal analytical encoding, not an efficient factorization claim.
+For every integer `N > 1`, the analytic arithmetic package identifies
+`Nat.minFac N` as the unique divisor-spectrum ground state, free-energy limit,
+Gibbs-mean limit, and logarithmic-slope limit. The exponential divisor kernel
+is a finite-rank covariance kernel because each finite evaluation matrix is a
+Gram matrix. This is a universal analytical encoding, not an efficient
+factorization claim.
 
 ## GGH structural and terminal layers
 
@@ -164,26 +142,13 @@ GGH_O : accessible radial frontier is nonempty
 M6 proves or targets density relations inside the ambient graph and admitted
 manifold, together with finite-dimensional nullity of the accessible radial
 frontier. Null frontier does not imply empty frontier or null nonadmitted
-remainder.
-
-Under small-data admission and openness:
-
-```text
-GGH_C ↔ not GGH_O.
-```
-
-The EH package gives exact datum-parameter commutator identities and derives
-graph escape, observable degeneration, and divergent oriented Osgood flux from
-an actual finite endpoint. It does not construct an endpoint.
+remainder. Under small-data admission and openness, `GGH_C ↔ not GGH_O`.
 
 ## Machine-readable precedence
 
 ```text
 CURRENT_IDENTITY_INDEX.json
   = compact current-state precedence and frontier summary;
-
-A_TIERABLE_AXIOM_IDENTITY_ATLAS.json
-  = visible AX declarations, packages, local admissions, and open providers;
 
 STRONG_IDENTITY_ROOTS.json
   = initial RH/Grand/PLSI/MMSM/GGH roots;
@@ -192,21 +157,24 @@ EXTENDED_IDENTITY_ROOTS_V2.json
   = PDE/computability/arithmetic/physics extension;
 
 EXTENDED_IDENTITY_ROOTS_V3.json
-  = V12 six-sector dependency delta;
+  = V12 six-sector delta;
 
 EXTENDED_IDENTITY_ROOTS_V4.json
-  = V13 sampled-Herglotz dependency delta;
+  = V13 sampled-Herglotz delta;
 
 EXTENDED_IDENTITY_ROOTS_V5.json
-  = GGH density/action/DU/Ehrenfest dependency delta;
+  = GGH density/action/DU/Ehrenfest delta;
 
 EXTENDED_IDENTITY_ROOTS_V6.json
-  = current V16/native-Cayley/truncation and analytic-minFac delta.
+  = V16/native-Cayley/truncation and analytic-minFac delta;
+
+EXTENDED_IDENTITY_ROOTS_V7.json
+  = NSE zero/smallness/decomposition/2D3C delta.
 ```
 
 Read the strength class, inputs, and limitation with every declaration. An
-`iff` theorem does not prove either side; an explicit truncation structure is
-more informative than an opaque implication but remains a substantive provider.
+`iff` theorem does not prove either side; an explicit truncation or analytical
+port structure remains substantive work even after its interface is clarified.
 
 ## Prepared audit surfaces
 
@@ -221,40 +189,22 @@ state: SUBMITTED
 terminal_result: UNKNOWN.
 ```
 
-The request was already registered by the package. This documentation batch
-does not read status, restart work, reassign the worker, or promote evidence.
+This documentation batch does not read status, restart work, reassign the
+worker, or promote evidence.
 
-### Broad historical MasterPackage audit
+### Analytic minFac audit source
 
 ```text
-package: sieg-und-heil
-target: +MasterPackage.ATierableGlobalAudit:leanArts
+package: attack-on-primes
+target: +MinFacGPAnalyticWorkCheck:leanArts
+state: NOT_SUBMITTED.
 ```
 
-This predates the sharp V12–V16 reductions and remains a broad dependency
-readout rather than the current minimal capstone.
-
-### Analytic minFac audit sources
+### Historical or broad audits
 
 ```text
-MinFacGPWorkCheck.lean
-MinFacGPKernelWorkCheck.lean
-MinFacGPGibbsWorkCheck.lean
-MinFacGPAnalyticWorkCheck.lean
-```
-
-No native worker is assigned to these targets.
-
-### MMSM and QUANTUM_EXCLUSION audit
-
-```text
-package: B-Tier-Lean-Tree-Mirror
-target: +BTierLeanTreeMirror.ATierableGlobalAudit:leanArts
-```
-
-### Grand-RH and PLSI audits
-
-```text
++MasterPackage.ATierableGlobalAudit:leanArts
++BTierLeanTreeMirror.ATierableGlobalAudit:leanArts
 +LanglandsAssembly.GrandRHArithmeticSkeletonAudit:leanArts
 +LanglandsAssembly.PLSIAxiomaticMaster:leanArts
 ```
