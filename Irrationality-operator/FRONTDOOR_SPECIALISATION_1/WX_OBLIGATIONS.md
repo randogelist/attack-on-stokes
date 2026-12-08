@@ -6,7 +6,7 @@ The single target is FRONTDOOR_T3_PRIME_LOCAL_RESOLVENT_ALGEBRAIC_INDEPENDENCE. 
 
 ## WX01 — WX_PADIC_RESIDUE_MAP
 
-[Endpoint folder](WX_PADIC_RESIDUE_MAP/README.md).
+[Endpoint folder](WX_PADIC_RESIDUE_MAP/README.md). [Prepared Lean input](WX_PADIC_RESIDUE_MAP/Input_uncompiled.lean).
 
 Construct, for each admissible prime \(p\) and truncation \(K\), an exact rational linear map
 
@@ -28,7 +28,7 @@ The paper's local blocks are inputs for this derivation, not a definition of the
 
 ## WX02 — WX_KREIN_PADIC_INTERSECTION
 
-[Endpoint folder](WX_KREIN_PADIC_INTERSECTION/README.md).
+[Endpoint folder](WX_KREIN_PADIC_INTERSECTION/README.md). [Prepared Lean input](WX_KREIN_PADIC_INTERSECTION/Input_uncompiled.lean).
 
 Define
 
@@ -50,7 +50,7 @@ The positive cone \(V_K^+\) must be the actual subspace from the source theorem,
 
 ## WX03 — WX_FIXED_PRIME_SCALING
 
-[Endpoint folder](WX_FIXED_PRIME_SCALING/README.md).
+[Endpoint folder](WX_FIXED_PRIME_SCALING/README.md). [Prepared Lean input](WX_FIXED_PRIME_SCALING/Input_uncompiled.lean).
 
 Construct a growing sequence of admissible truncations \(K\to\infty\) for each fixed prime \(p\in\mathcal P_0\), with
 
@@ -64,7 +64,7 @@ The inner-range multi-pole results may help, but their exact hypotheses must be 
 
 ## WX04 — WX_PRIME_LOCAL_SPECTRAL_LIMIT
 
-[Endpoint folder](WX_PRIME_LOCAL_SPECTRAL_LIMIT/README.md).
+[Endpoint folder](WX_PRIME_LOCAL_SPECTRAL_LIMIT/README.md). [Prepared Lean input](WX_PRIME_LOCAL_SPECTRAL_LIMIT/Input_uncompiled.lean).
 
 For each fixed \(p\), restrict the actual Beukers pencil to \(W_{p,K}\), form
 
@@ -89,7 +89,7 @@ The unscaled relative-pencil normalization in the displayed construction also ha
 
 ## WX05 — WX_PRIME_COVARIANCE_MOMENT_RANK
 
-[Endpoint folder](WX_PRIME_COVARIANCE_MOMENT_RANK/README.md).
+[Endpoint folder](WX_PRIME_COVARIANCE_MOMENT_RANK/README.md). [Prepared Lean input](WX_PRIME_COVARIANCE_MOMENT_RANK/Input_uncompiled.lean).
 
 This is the principal arithmetic-to-algebraic bridge.
 
@@ -125,7 +125,7 @@ The required independence must be derived from the prime-local construction. It 
 
 ## WX06 — WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE
 
-[Endpoint folder](WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE/README.md).
+[Endpoint folder](WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE/README.md). [Prepared Lean input](WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE/Input_uncompiled.lean).
 
 Prove the exact finite-block lemma:
 
@@ -141,13 +141,13 @@ This is a proof obligation with an elementary algebraic proof once WX05 is avail
 
 ## WX07 — WX_FUNCTION_SPECIALISATION
 
-[Endpoint folder](WX_FUNCTION_SPECIALISATION/README.md).
+[Endpoint folder](WX_FUNCTION_SPECIALISATION/README.md). [Prepared Lean input](WX_FUNCTION_SPECIALISATION/Input_uncompiled.lean).
 
 Prove the rational evaluation reduction: every nonzero polynomial over \(\mathbb Q(z)\) has a rational specialization \(z_0>1\) at which it remains a nonzero polynomial over \(\mathbb Q\), avoiding all coefficient poles. This turns scalar generic algebraic independence at rational \(z_0\) into algebraic independence of analytic functions over \(\mathbb Q(z)\).
 
 ## WX08 — WX_FRONTDOOR_HAUSDORFF_TRANSFER
 
-[Endpoint folder](WX_FRONTDOOR_HAUSDORFF_TRANSFER/README.md).
+[Endpoint folder](WX_FRONTDOOR_HAUSDORFF_TRANSFER/README.md). [Prepared Lean input](WX_FRONTDOOR_HAUSDORFF_TRANSFER/Input_uncompiled.lean).
 
 Use the already proved FRONTDOOR scale relation
 
@@ -159,7 +159,7 @@ to show that every uniform-product-null set of codes has \(\mathcal H^s\)-null i
 
 ## WX09 — WX_AX_PRIME_FAMILY_IDENTIFICATION
 
-[Endpoint folder](WX_AX_PRIME_FAMILY_IDENTIFICATION/README.md).
+[Endpoint folder](WX_AX_PRIME_FAMILY_IDENTIFICATION/README.md). [Prepared Lean input](WX_AX_PRIME_FAMILY_IDENTIFICATION/Input_uncompiled.lean).
 
 Optional AX transport, required only if the spectral construction is claimed to be an instance of the registered HVR/AHVR/AHVRPNT endpoints:
 
@@ -178,5 +178,14 @@ The existing principal AX endpoints are abstract single-carrier contracts. They 
 \]
 
 with WX08 completing the Hausdorff conclusion. WX09 is an optional identification route, not a substitute for WX01–WX05.
+
+The prepared Lean interface retains the same Beukers pencil but exposes a positive scale \(a_{p,K}\) as open construction data. For generalized eigenvalues \(\lambda_{p,K,i}=\beta_{p,K,i}^{-1}>0\), its compactified nodes are
+\[
+t_{p,K,i}=\frac{1}{1+a_{p,K}\lambda_{p,K,i}}
+=\frac{\beta_{p,K,i}}{\beta_{p,K,i}+a_{p,K}}.
+\]
+The case \(a_{p,K}=1\) is the original obstructed normalization. The existence of a scale and subsequence producing a prime-sensitive family satisfying WX05 is not established.
+
+The main theorem consumes WX01–WX08 as one dependent record. The optional all-nine-input theorem consumes WX09 on the very same measure family. The residue-source identification and concrete determinant/statistic readouts still have to be established. Every Lean module is explicitly uncompiled.
 
 No obligation is marked proved merely because its interface has been named.
