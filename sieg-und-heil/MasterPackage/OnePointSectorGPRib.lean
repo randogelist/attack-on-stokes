@@ -81,6 +81,7 @@ theorem PrimitiveSharpTask.reconstruction
     (T : PrimitiveSharpTask) :
     Tendsto T.primeStatistic atTop (𝓝 T.zeroStatistic) := by
   letI : NeZero T.modulus := ⟨T.modulus_ne_zero⟩
+  change Tendsto (fun X : ℕ => T.primeStatistic X) atTop (𝓝 T.zeroStatistic)
   have h :=
     (E.endpoint T.modulus T.character T.primitive).reconstruction T.test
   simpa only [
