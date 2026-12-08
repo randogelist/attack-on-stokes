@@ -91,19 +91,23 @@ theorem thetaMomentLogWeightDerivative_bound
   have hInv : t⁻¹≤1 := by
     rw [inv_eq_one_div]
     exact (div_le_iff₀ (show 0<t by linarith)).2 (by linarith)
+  have hHalf : t⁻¹/2≤(1:ℝ)/2 :=
+    div_le_div_of_nonneg_right hInv (by norm_num)
   unfold thetaMomentLogWeightDerivative
   have hk : 0≤(k:ℝ) := Nat.cast_nonneg _
   have hp := pow_le_pow_left₀ hL.1 hL.2 (k-1)
-  have hmul := mul_le_mul_of_nonneg_right hp (show 0≤t⁻¹/2 by positivity)
-  have hmul' := mul_le_mul_of_nonneg_left
-    (mul_le_mul_of_nonneg_left (by nlinarith : t⁻¹/2≤(1:ℝ)/2) (by positivity))
-    (mul_nonneg hk (pow_nonneg hL.1 _))
+  have hkp : (k:ℝ)*(Real.log t/2)^(k-1) ≤
+      (k:ℝ)*(Real.log T/2)^(k-1) :=
+    mul_le_mul_of_nonneg_left hp hk
   have hfac : 0<(k.factorial:ℝ) := by exact_mod_cast Nat.factorial_pos k
   apply (div_le_div_of_nonneg_right ?_ hfac.le)
   calc
     (k:ℝ)*(Real.log t/2)^(k-1)*(t⁻¹/2)
-        ≤ (k:ℝ)*(Real.log T/2)^(k-1)*(1/2) := by
-          exact mul_le_mul hmul' (by norm_num) (by positivity) (by positivity)
+        ≤ (k:ℝ)*(Real.log T/2)^(k-1)*(t⁻¹/2) :=
+          mul_le_mul_of_nonneg_right hkp (by positivity)
+    _ ≤ (k:ℝ)*(Real.log T/2)^(k-1)*(1/2) :=
+          mul_le_mul_of_nonneg_left hHalf
+            (mul_nonneg hk (pow_nonneg hL.1 _))
     _ = (k:ℝ)*(Real.log T/2)^(k-1)/2 := by ring
 
 /-- Exact derivative of the theta moment density. -/
@@ -178,7 +182,11 @@ theorem thetaMomentDensityDerivative_norm_bound
       _ ≤ _ := by
         apply add_le_add
         · exact mul_le_mul hpd hw (by positivity) (by positivity)
-        · exact mul_le_mul hp hwd (by positivity) (by positivity)
+        · calc
+            ‖thetaPrefactor t‖*thetaMomentLogWeightDerivative k t ≤
+                2*((k:ℝ)*(Real.log T/2)^(k-1)/(2*(k.factorial:ℝ))) :=
+              mul_le_mul hp hwd (by positivity) (by positivity)
+            _ = (k:ℝ)*(Real.log T/2)^(k-1)/(k.factorial:ℝ) := by ring
   unfold thetaMomentDensityDerivative thetaMomentDensityDerivativeBound
   have hA : thetaPrefactorDerivativeBound*
       (Real.log T/2)^k/(k.factorial:ℝ) =
