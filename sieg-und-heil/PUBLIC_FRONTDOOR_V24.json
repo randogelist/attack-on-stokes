@@ -1,0 +1,29 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v24",
+  "classification": "B_TIER_TWO_SECTOR_SINGULAR_SERIES_PREPARED_UNVERIFIED",
+  "generic_theorem": "MasterPackage.PublicFrontdoorV24.MASTER_PACKAGE_TWO_SECTOR_SINGULAR_SERIES_PUBLIC_CONDITIONAL_CLOSURE_V24",
+  "native_cayley_theorem": "MasterPackage.PublicFrontdoorV24.NATIVE_CAYLEY_MASTER_PACKAGE_TWO_SECTOR_SINGULAR_SERIES_PUBLIC_CONDITIONAL_CLOSURE_V24",
+  "arithmetic_gp_reduction": {
+    "affine_normalized_correlation_is_explicit_gp_trace": true,
+    "affine_tail_is_explicit_gp_trace": true,
+    "twin_tail_is_explicit_gp_trace": true,
+    "goldbach_prefix_is_explicit_gp_trace": true,
+    "remaining_affine_input": "eligible singular-series Euler-product multiplicability"
+  },
+  "remaining_explicit_frontiers": [
+    "six concrete AHVR sector obligations",
+    "zero-line AHVR<->canonical GP bridge",
+    "one-point AHVR<->canonical GP bridge",
+    "eligible affine singular-series multiplicability",
+    "one genuine interpolating BKQR/Herglotz series"
+  ],
+  "evidence": {
+    "source_commit": "c1d48fa4364905f8d53aa9467154a9abb4af07c0",
+    "target": "+MasterPackage.CurrentTopDownAuditV24:leanArts",
+    "native_work_check": "NOT_SUBMITTED",
+    "submission_obstruction": "bounded cyclic generation master-v22-r1 is active on leaner-e-01",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
