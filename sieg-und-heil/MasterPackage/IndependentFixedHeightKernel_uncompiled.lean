@@ -44,7 +44,7 @@ theorem offKernel_nonneg (m n : ℕ) (y : ℝ) : 0 ≤ offKernel m n y := by
 
 theorem poissonKernel_le_left_square {m n : ℕ} (h : n < m) (y : ℝ) :
     poissonKernel m n y ≤ y^2 * inverseSquare (m-n) := by
-  have hd : 0 < (m : ℝ) - (n : ℝ) := by exact_mod_cast h
+  have hd : 0 < (m : ℝ) - (n : ℝ) := sub_pos.mpr (by exact_mod_cast h)
   have hsq : 0 < ((m : ℝ)-(n : ℝ))^2 := sq_pos_of_pos hd
   have hden : 0 < ((n : ℝ)-(m : ℝ))^2 + y^2 := by
     nlinarith [sq_nonneg y]
@@ -55,7 +55,7 @@ theorem poissonKernel_le_left_square {m n : ℕ} (h : n < m) (y : ℝ) :
 
 theorem poissonKernel_le_right_square {m n : ℕ} (h : m < n) (y : ℝ) :
     poissonKernel m n y ≤ y^2 * inverseSquare (n-m) := by
-  have hd : 0 < (n : ℝ) - (m : ℝ) := by exact_mod_cast h
+  have hd : 0 < (n : ℝ) - (m : ℝ) := sub_pos.mpr (by exact_mod_cast h)
   have hsq : 0 < ((n : ℝ)-(m : ℝ))^2 := sq_pos_of_pos hd
   unfold poissonKernel inverseSquare
   rw [Nat.cast_sub h.le, ← div_eq_mul_inv]
