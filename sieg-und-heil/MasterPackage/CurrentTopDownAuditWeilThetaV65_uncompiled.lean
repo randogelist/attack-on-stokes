@@ -1,0 +1,35 @@
+import MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65_uncompiled
+
+set_option autoImplicit false
+
+/-!
+# Weil theta V65 isolated audit — UNCOMPILED
+
+This audit follows the V61–V64 diagnostic ladder and forces elaboration of the
+all-rational derivative, mesh, Gaussian-tail, and combined coefficient-error
+budgets.  It deliberately imports the V65 source as one exact target rather
+than using a later theta capstone, so any first failure remains attributable to
+the rational coefficient-budget layer.
+
+No theorem source is repaired here.  No native work-pass, final certification,
+database admission, binary publication, or A-Tier promotion is claimed.
+-/
+
+#check MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.thetaMomentDensityDerivativeRationalBound
+#check MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.thetaUnitMomentDerivativeRationalBound
+#check MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.thetaUnitMeshErrorRational
+#check MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.gaussianMomentTailErrorRational
+#check MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.gaussianMomentCoefficientErrorRational
+#check MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.thetaMomentDensityDerivativeRationalBound_nonneg
+#check MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.THETA_MOMENT_DERIVATIVE_RATIONAL_BOUND
+#check MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.THETA_UNIT_MESH_RATIONAL_BOUND
+#check MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.gaussianMomentTailErrorRational_nonneg
+#check MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.GAUSSIAN_MOMENT_TAIL_RATIONAL_BOUND
+#check MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.AUTO_GAUSSIAN_COEFFICIENT_ERROR_RATIONAL
+
+#print axioms MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.thetaMomentDensityDerivativeRationalBound_nonneg
+#print axioms MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.THETA_MOMENT_DERIVATIVE_RATIONAL_BOUND
+#print axioms MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.THETA_UNIT_MESH_RATIONAL_BOUND
+#print axioms MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.gaussianMomentTailErrorRational_nonneg
+#print axioms MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.GAUSSIAN_MOMENT_TAIL_RATIONAL_BOUND
+#print axioms MasterPackage.WeilThetaGaussianRationalCoefficientBudgetV65.AUTO_GAUSSIAN_COEFFICIENT_ERROR_RATIONAL
