@@ -1,0 +1,441 @@
+ATTACK-ON-STOKES CURRENT ENDPOINT TIER REGISTER — SUPPLEMENT 02
+VERSION: 1.0
+BRANCH: main
+BASE REGISTER: ENDPOINTS_BY_TIER_CURRENT.txt
+SUPPLEMENT 01: ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_01.txt
+SUPPLEMENT 01 COMMIT: d6e40a8998828b13a1800e0f0ec65469076c3859
+SOURCE SNAPSHOT OBSERVED THROUGH: f8903f73b2e7ebcd912e0d3eae6c54ec31e5d66a
+PROVIDER OBSERVED: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+ACTIVE MASTERPACKAGE SOURCE FRONTIER: V29 / Frontier V21
+LATEST MASTERPACKAGE DIAGNOSTIC LEDGER: V22 r8 in progress at one observation
+PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS
+
+PURPOSE
+=======
+
+This file continues the numbering of the base register and Supplement 01. It
+adds two endpoint families that changed materially after the first supplement:
+
+  - the exact modulo-9/modulo-27 Collatz first-return and least-bad-obstruction
+    architecture integrated into main;
+  - the Goldbach finite weighted-count, exact Fourier-split, quarter-scale,
+    unified spectral, and AHVR-readout architecture.
+
+The four labels retain exactly the meanings fixed by the base register:
+
+  1. A-Tier unconditional
+  2. A-Tier - not sure if
+  3. A-Tier soft
+  4. B-Tier but A-Tierable within our scope
+
+A tier label records mathematical and dependency strength. It does not by
+itself establish a native work pass, final certification, database admission,
+or theorem-binary publication. An equivalence theorem does not inhabit either
+side. A receiver does not manufacture its hypotheses.
+
+EVIDENCE MARKERS
+================
+
+  CERTIFIED_EXACT_REVISION  exact final certification/database record exists.
+  WORK_PASS_EXACT_REVISION  request-bound native work pass at the named source.
+  CURRENT_SOURCE            declaration is visible on current main.
+  PREPARED_UNVERIFIED       source is present without a matching current pass.
+  UNKNOWN_REQUEST_RESULT    a matching request was observed without terminal
+                            request-bound evidence.
+  B_TIER_DERIVATION         paper derivation or isolated open construction.
+
+The Collatz local-first-return front-door record reports routing and worker
+preflight only; its compiler result is UNKNOWN. The Goldbach exact-sector record
+reports native work NOT RUN. The current V29 MasterPackage source target is not
+submitted in the observed ledger. None of those states is promoted here.
+
+
+==========================================================================
+1. A-TIER UNCONDITIONAL — CONTINUED
+==========================================================================
+
+No additional endpoint is promoted into this class in Supplement 02.
+
+The numbering therefore remains AU-001 through AU-042. The new Collatz and
+Goldbach source theorems below are intentionally retained under
+“A-Tier - not sure if” because their current integrated source lacks a matching
+request-bound native pass or consolidated dependency readout.
+
+
+==========================================================================
+2. A-TIER - NOT SURE IF — CONTINUED
+==========================================================================
+
+[AN-040] AttackOnCollatz modulo-9 universal-section package
+  Declarations:
+    step_mod_nine
+    residueStep9_phase_classification
+    residueMeasure9_step_lt
+    wellFoundedAvoidTwoStep9
+    every_positive_hits_twoModNine
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  Every positive shortcut orbit is proved to visit residue 2 modulo 9 through a
+  finite phase/depth lexicographic measure.
+  Boundary: no matching current native pass was located; this theorem does not
+  by itself establish Collatz.
+
+[AN-041] AttackOnCollatz modulo-27 one-excursion package
+  Declarations:
+    excursionMeasure27_step_lt
+    wellFoundedInteriorStep27
+    interior_reachesOne_or_returnsTwentyModTwentySeven
+    twentyModTwentySeven_reachesOne_or_returns
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  Every selected-section excursion either reaches 1 or returns in finite
+  positive time.
+  Boundary: one-excursion termination is not repeated first-return
+  well-foundedness.
+
+[AN-042] AttackOnCollatz explicit first-return-existence package
+  Declarations:
+    interiorStepOrder27_wellFounded
+    interior_reachesOne_or_hits_twentyModTwentySeven
+    section_reachesOne_or_firstReturn27
+    firstReturn27_of_bad_section_without_recapture
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  A bad section point has an actual first positive return without a second use
+  of a global capture hypothesis.
+  Boundary: the integrated local-frontdoor request has result UNKNOWN, not a
+  native work pass.
+
+[AN-043] AttackOnCollatz internally derived bad-orbit capture
+  Declarations:
+    reachesOne_or_hitsTwentyModTwentySeven
+    badOrbitHitsTwentyModTwentySeven_unconditional
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  The modulo-9 hit theorem and modulo-27 excursion theorem derive the selected
+  bad-orbit capture statement inside the source.
+  Boundary: capture reduces the remaining problem to repeated first-return
+  well-foundedness; it does not prove that well-foundedness.
+
+[AN-044] AttackOnCollatz.COLLATZ_IFF_WELLFOUNDED_FIRST_RETURN_27
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  Exact source theorem:
+
+    CollatzConjecture
+      iff WellFounded FrontierSuper.FirstReturn27.
+
+  Boundary: this is an exact normal form, not an inhabitant of either side.
+
+[AN-045] AttackOnCollatz sharp least-bad obstruction equivalence atlas
+  Declarations:
+    wellFoundedFirstReturn27_iff_noSharpLeastBadReturnObstruction
+    COLLATZ_IFF_NO_SHARP_LEAST_BAD_RETURN_OBSTRUCTION_27
+    NOT_COLLATZ_IFF_SHARP_LEAST_BAD_RETURN_OBSTRUCTION_27
+    NOT_WELLFOUNDED_FIRST_RETURN_27_IFF_SHARP_OBSTRUCTION
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  The obstruction packages a least bad section source, its first return, the
+  exact dyadic affine rule, and the contracting-or-expanding residual split.
+  Boundary: neither residual class is excluded by the equivalence theorem.
+
+[AN-046] AttackOnCollatz finite contracting-threshold arithmetic
+  Declarations:
+    source_le_prefixShift_of_contracting_threshold
+    contractingThresholdCandidates27
+    mem_contractingThresholdCandidates27
+    ContractingThresholdClearanceCert27.sound
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  Every contracting least-bad threshold source lies in an explicit finite set
+  bounded by the affine shift, and a proof-carrying finite orbit table clears
+  one such set.
+  Boundary: this does not construct certificates for all prefixes.
+
+[AN-047] GoldbachConjecture.FiniteCore.pair_of_weightedCount_pos
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  Positive logarithmic weighted count implies an actual ordered prime pair.
+
+[AN-048] MasterPackage.GoldbachExact.weightedCount_pos_of_hasPrimePair
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  An actual prime pair contributes a strictly positive logarithmic summand, and
+  all other valid summands are nonnegative.
+
+[AN-049] MasterPackage.GoldbachExact.HAS_PRIME_PAIR_IFF_WEIGHTED_COUNT_POS
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  Pointwise exactness:
+
+    HasPrimePair N iff 0 < weightedCount N.
+
+  Boundary: no assertion that either side holds for every even N.
+
+[AN-050] MasterPackage.GoldbachExact.STRONG_GOLDBACH_IFF_ALL_RANGE_WEIGHTED_POSITIVE
+  Evidence: PREPARED_UNVERIFIED; GOLDBACH_EXACT.json records native work NOT RUN.
+  Literal Strong Goldbach is exactly the all-range positive weighted-count
+  sector.
+  Boundary: this exact Challenger identification does not prove the sector.
+
+[AN-051] GoldbachConjecture.BinaryFourierNativeCandidate exact split package
+  Declarations:
+    binaryIntegrand_eq_cosineSum
+    integer_cosine_orthogonality
+    weightedCount_eq_modeSum
+    integral_binaryIntegrand
+    measurableSet_majorArcs
+    binaryFourierSplit_native
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  The full-period Fourier coefficient is identified with the actual weighted
+  prime-pair count and decomposed exactly into complementary major and minor
+  arcs, without invoking an asymptotic estimate.
+  Boundary: the prepared audit file explicitly records that no native audit
+  output is yet claimed.
+
+[AN-052] Goldbach unified spectral structural atlas
+  Declarations:
+    coveredCoverage
+    coveredRH_iff
+    gram_iff_spectral
+    spectral_iff_coveredRH_and_margin
+    spectral_iff_originalRH_and_margin_of_coverage
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  The canonical covered family supplies literal Dirichlet objects; the square
+  root construction is exactly equivalent to joint spectral positivity; and
+  that positivity is equivalent to covered Universal RH plus the quarter-scale
+  margin.
+  Boundary: the equivalences do not inhabit RH, the margin, or the certificate.
+
+[AN-053] GoldbachConjecture.AHVRSpectralReadout.proxy_iff_coveredRH_and_margin
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  For an arbitrary proxy arithmetic function F, the joint zero-defect proxy
+  certificate is exactly covered Universal RH plus a positive quarter-scale
+  margin for F.
+  Boundary: the concrete AHVR prime readout still requires the separate
+  AHVRReadoutTransfer provider.
+
+
+==========================================================================
+3. A-TIER SOFT — CONTINUED
+==========================================================================
+
+[AS-049] AttackOnCollatz.WELLFOUNDED_FIRST_RETURN_27_IMPLIES_COLLATZ_UNCONDITIONALLY
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  The word “unconditionally” means the former external bad-orbit-capture premise
+  is discharged internally. Well-foundedness of the repeated first-return
+  relation remains the explicit hypothesis.
+
+[AS-050] AttackOnCollatz.section_reachesOne_of_local_wellFoundedFirstReturn27
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  Local excursion recurrence plus abstract first-return well-foundedness closes
+  every point of the selected section.
+
+[AS-051] AttackOnCollatz local/global capture receivers
+  Declarations:
+    BAD_CAPTURE_AND_LOCAL_WELLFOUNDED_RETURN_27_IMPLIES_COLLATZ
+    MONKS_AND_LOCAL_WELLFOUNDED_RETURN_27_IMPLIES_COLLATZ
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  Global capture is used once, after which local recurrence and first-return
+  well-foundedness close the orbit.
+  Boundary: the receiving theorems do not manufacture capture or
+  well-foundedness.
+
+[AS-052] AttackOnCollatz contracting-clearance reduction
+  Declarations:
+    SharpLeastBadReturnObstruction27.expandingResidual_of_contractingCleared
+    hasExpandingLeastBadReturnObstruction27_of_contractingCleared
+    COLLATZ_IFF_NO_EXPANDING_LEAST_BAD_RETURN_OBSTRUCTION_27
+    NOT_COLLATZ_IFF_EXPANDING_LEAST_BAD_RETURN_OBSTRUCTION_27
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  After all finite contracting threshold sets are cleared, failure of Collatz is
+  exactly an expanding first-return obstruction with strict two-adic
+  defect-valuation descent.
+  Boundary: AllContractingThresholdCandidatesCleared27 remains an input, and the
+  expanding obstruction is not excluded.
+
+[AS-053] Goldbach quarter-scale error-to-margin transport
+  Declarations:
+    quarterScaleMargin_of_error
+    totalError_of_majorArc
+    weightedMargin_of_majorArc_and_minorMargin
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  Exact splitting plus a major-arc error and a positive predicted-total margin
+  transfer a positive power margin to the actual weighted count.
+
+[AS-054] Goldbach eventual closure from analytic inputs
+  Declarations:
+    eventualGoldbach_of_weightedMargin
+    EVENTUAL_STRONG_GOLDBACH_OF_MAJOR_ARC_AND_MARGIN
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  A positive weighted-count margin gives eventual prime-pair existence.
+  Boundary: this is eventual Goldbach, not all-range Strong Goldbach.
+
+[AS-055] Covered Universal-RH Goldbach receiver
+  Declarations:
+    primitiveGRH_of_universal
+    EVENTUAL_STRONG_GOLDBACH_OF_UNIVERSAL_RH_AND_INPUTS
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  Literal Dirichlet coverage and Universal RH supply primitive Dirichlet GRH;
+  exact Fourier splitting, the conditional major-arc adapter, and the minor-arc
+  margin then imply eventual Goldbach.
+
+[AS-056] Goldbach one-axiom candidate
+  Declarations:
+    EVENTUAL_STRONG_GOLDBACH_OF_UNIVERSAL_RH_ONE_AXIOM
+    GOLDBACH_WEIGHTED_QUARTER_MARGIN_OF_UNIVERSAL_RH_ONE_AXIOM
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  binaryFourierSplit_native replaces the old Fourier-split axiom. The remaining
+  project axiom is quarterScaleMajorArc_of_primitiveGRH; coverage, Universal RH,
+  and the minor-arc margin remain explicit theorem inputs.
+
+[AS-057] Goldbach unified spectral receiver
+  Declaration:
+    EVENTUAL_STRONG_GOLDBACH_OF_UNIFIED_SPECTRAL_AND_ADAPTERS
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  The joint spectral certificate implies eventual Goldbach only after exact
+  Fourier splitting and the primitive-GRH major-arc adapter are supplied.
+
+[AS-058] Goldbach AHVR spectral receiver
+  Declarations:
+    AHVR_CERTIFICATE_IFF_UNIFIED_SPECTRAL
+    EVENTUAL_STRONG_GOLDBACH_OF_AHVR_CERTIFICATE_AND_ADAPTERS
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  Under positive spectral height and AHVRReadoutTransfer, the finite AHVR proxy
+  certificate is equivalent to the unified spectral certificate and feeds the
+  eventual-Goldbach receiver.
+  Boundary: AHVRReadoutTransfer and the analytic adapters remain inputs.
+
+
+==========================================================================
+4. B-TIER BUT A-TIERABLE WITHIN OUR SCOPE — CONTINUED
+==========================================================================
+
+[BA-057] AllContractingThresholdCandidatesCleared27
+  Evidence: B_TIER_DERIVATION.
+  Construct proof-carrying orbit-to-one certificates for every canonical
+  contracting positive-depth prefix. Each individual candidate set is finite;
+  the global quantification over prefixes remains open.
+
+[BA-058] Expanding least-bad obstruction exclusion
+  Evidence: B_TIER_DERIVATION.
+  After BA-057, exclude HasExpandingLeastBadReturnObstruction27 by exploiting
+  strict two-adic defect-valuation descent and compatibility between successive
+  canonical first-return affine rules.
+  Boundary: this is target-equivalent after the stated finite clearance.
+
+[BA-059] Explicit well-founded rank for FrontierSuper.FirstReturn27
+  Evidence: B_TIER_DERIVATION.
+  Build a global ordinal or natural-tuple rank that strictly decreases under
+  every repeated first return, not merely during one excursion.
+  Boundary: existence of such a rank is equivalent to the remaining Collatz
+  frontier in the exact source normal form.
+
+[BA-060] Strict least-bad first-return descent
+  Evidence: B_TIER_DERIVATION.
+  Prove that the first return of a least bad section source cannot be
+  nondecreasing, either directly or after a finite certified exceptional set.
+  This eliminates the packaged SharpLeastBadReturnObstruction27.
+
+[BA-061] Literal DirichletCoverage for the selected universal family
+  Evidence: B_TIER_DERIVATION.
+  Identify every actual primitive Dirichlet open-strip zero with a selected
+  object and marked zero of the project’s universal completed-L family, with
+  exact normalization and primitive/imprimitive bookkeeping.
+
+[BA-062] quarterScaleMajorArc_of_primitiveGRH
+  Evidence: B_TIER_DERIVATION.
+  Formalize the conditional quarter-scale major-arc estimate from primitive
+  Dirichlet GRH, including singular-series normalization, proper prime-power
+  removal, imprimitive local factors, and a threshold uniform in even N.
+
+[BA-063] GOLDBACH_QUARTER_SCALE_MINOR_ARC_MARGIN
+  Evidence: B_TIER_DERIVATION.
+  Prove a positive power-separated lower margin for predictedTotal on all
+  sufficiently large even integers. This is the active arithmetic certificate
+  in the quarter-scale route and is not supplied by RH alone.
+
+[BA-064] GoldbachConjecture.FiniteCore.ParityEnergyIdentity
+  Evidence: B_TIER_DERIVATION.
+  Prove the exact finite Dirichlet-character parity-energy equality from the
+  literal weighted prime count and diagonal term.
+  Boundary: the identity alone does not prove the required strict parity gap.
+
+[BA-065] Eventual-to-all-range Goldbach completion
+  Evidence: B_TIER_DERIVATION.
+  Combine an explicit eventual threshold with a checked finite certificate for
+  every even integer below that threshold, yielding literal StrongGoldbach from
+  the eventual receiver.
+
+[BA-066] GoldbachConjecture.AHVRSpectralReadout.AHVRReadoutTransfer
+  Evidence: B_TIER_DERIVATION.
+  Formalize exact log-frequency isolation and the quantitative critical-line
+  spectral-tail transfer, proving QuarterScaleError between predictedTotal and
+  spectralPredictedTotal for every positive height exponent.
+
+[BA-067] Native inhabitant of the unified Goldbach spectral/Gram certificate
+  Evidence: B_TIER_DERIVATION.
+  Construct GOLDBACH_UNIFIED_SPECTRAL_CERTIFICATE, or equivalently its common
+  square-root Gram construction, from noncircular arithmetic and spectral data.
+  Boundary: using Universal RH or the desired margin as an assumed inhabitant
+  would only recover the existing equivalence and would not discharge this
+  obligation.
+
+
+==========================================================================
+5. COMBINED REGISTER SUMMARY
+==========================================================================
+
+Base register plus Supplement 01:
+  A-Tier unconditional:                         42
+  A-Tier - not sure if:                         39
+  A-Tier soft:                                  48
+  B-Tier but A-Tierable within our scope:       56
+  Prior combined total:                        185
+
+Supplement 02 additions:
+  A-Tier unconditional:                          0
+  A-Tier - not sure if:                         14
+  A-Tier soft:                                  10
+  B-Tier but A-Tierable within our scope:       11
+  Supplement 02 total:                          35
+
+Combined conceptual register through Supplement 02:
+  A-Tier unconditional:                         42
+  A-Tier - not sure if:                         53
+  A-Tier soft:                                  58
+  B-Tier but A-Tierable within our scope:       67
+  Combined total:                              220
+
+
+==========================================================================
+6. EXPLICIT NON-PROMOTION ADDITIONS
+==========================================================================
+
+This supplement does not promote:
+
+  - Collatz from COLLATZ_IFF_WELLFOUNDED_FIRST_RETURN_27;
+  - well-foundedness of repeated first returns from termination of one section
+    excursion;
+  - absence of the sharp or expanding least-bad obstruction merely because an
+    exact equivalence has been formalized;
+  - a native work pass for the newly integrated Collatz modules; the recorded
+    local-frontdoor request result is UNKNOWN;
+  - Strong Goldbach from the exact weighted-count equivalence;
+  - any positive weighted count from binaryFourierSplit_native alone;
+  - a major-arc estimate, minor-arc margin, Dirichlet coverage, Universal RH,
+    unified spectral certificate, or AHVR readout transfer from their receiving
+    theorems;
+  - eventual Goldbach to all-range Strong Goldbach without a finite base
+    certificate;
+  - the V22 diagnostic ledger into a V29 work pass: V22 r7 exited 1 after
+    reaching PublicFrontdoorV22, V22 r8 was only in progress at one observation,
+    and the current V29 source target was not submitted in the observed ledger;
+  - any native work pass to final certification, database admission, or binary
+    publication.
+
+
+==========================================================================
+7. EXECUTION AND EVIDENCE BOUNDARY
+==========================================================================
+
+This supplement was produced by static repository inspection only.
+
+No assistant-local Lean, Lake, or kernel command was run.
+No explicit hashing was performed.
+No worker was assigned.
+No compile request was created.
+No existing request was polled, restarted, or reclassified.
+No provider pin was changed.
+No project goal was changed.
+No evidence class was promoted by creation of this documentation file.
