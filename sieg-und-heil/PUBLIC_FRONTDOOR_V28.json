@@ -1,0 +1,32 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v28",
+  "classification": "B_TIER_CANONICAL_ALL_SECTOR_GP_PREPARED_UNVERIFIED",
+  "generic_theorem": "MasterPackage.PublicFrontdoorV28.MASTER_PACKAGE_CANONICAL_ALL_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V28",
+  "native_cayley_theorem": "MasterPackage.PublicFrontdoorV28.NATIVE_CAYLEY_MASTER_PACKAGE_CANONICAL_ALL_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V28",
+  "root_reduction": {
+    "arbitrary_background_hausdorff_input_removed": true,
+    "canonical_background": "MasterPackage.CanonicalAllSectorGPMasterV28.zeroBackgroundHausdorffData",
+    "canonical_common_tower": "MasterPackage.CanonicalAllSectorGPMasterV28.canonicalAllSectorHausdorffData",
+    "canonical_gp_master": "MasterPackage.CanonicalAllSectorGPMasterV28.MASTER_FORMULATION_GP_CANONICAL",
+    "sectorwise_equivalence_inputs": 0
+  },
+  "explicit_providers": [
+    "complete countable presentation of all universal nontrivial zeros",
+    "character-wise sharp AHVRPNT endpoint",
+    "complete countable presentation of literal primitive-character/test reconstruction tasks",
+    "eligible affine singular-series multiplicability"
+  ],
+  "remaining_explicit_frontiers": [
+    "one canonical common GP formulation over all six provider-defined coordinates",
+    "one genuine interpolating BKQR/Herglotz series"
+  ],
+  "evidence": {
+    "source_commit": "689bccba79e13a80e09c545568fe2e561b47dfae",
+    "target": "+MasterPackage.CurrentTopDownAuditV28:leanArts",
+    "native_work_check": "NOT_SUBMITTED",
+    "active_native_generation": "master-v22-r5",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
