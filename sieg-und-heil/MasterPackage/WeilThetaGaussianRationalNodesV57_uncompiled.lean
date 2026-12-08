@@ -165,8 +165,9 @@ theorem RATIONAL_GAUSSIAN_COEFFICIENT_ENCLOSURE
     ‖(P.toCertifiedMomentQuadrature hT hJ).toMomentEntry.coefficient-
       thetaMoment T k‖≤
         thetaUnitMomentDerivativeBound T k/(J:ℝ)+
-          gaussianUnitMomentError T N k+P.roundingRadius :=
-  (P.toCertifiedMomentQuadrature hT hJ).COEFFICIENT_ENCLOSURE hT
+          gaussianUnitMomentError T N k+P.roundingRadius := by
+  simpa [totalNodeError, add_assoc] using
+    (P.toCertifiedMomentQuadrature hT hJ).COEFFICIENT_ENCLOSURE hT
 
 end GaussianNodeIntervalTable
 
@@ -196,7 +197,7 @@ theorem COEFFICIENT_ENCLOSURE
           (P.moment k hk).roundingRadius := by
   have h := (P.moment k hk).RATIONAL_GAUSSIAN_COEFFICIENT_ENCLOSURE hT hJ
   simpa [toThetaMomentTable,ThetaMomentTable.coefficient_error,
-    CertifiedThetaMomentTable.toThetaMomentTable] using h
+    CertifiedThetaMomentTable.toThetaMomentTable, add_assoc] using h
 
 end GaussianThetaNodeIntervalTables
 
