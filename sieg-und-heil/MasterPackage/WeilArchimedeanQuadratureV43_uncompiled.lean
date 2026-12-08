@@ -103,7 +103,8 @@ theorem midpoint_cell_error (f : ℝ → ℝ) (hf : Continuous f)
     |(∫ t in a..b, f t)-(b-a)*f ((a+b)/2)| ≤ L*(b-a)^2/4 := by
   let m := (a+b)/2
   have hc : Continuous (fun t : ℝ => L*|t-m|) := by fun_prop
-  have h := intervalIntegral.norm_integral_le_of_norm_le hab
+  have h := intervalIntegral.norm_integral_le_of_norm_le
+    (μ := volume) (f := fun t => f t-f m) (g := fun t => L*|t-m|) hab
     (Eventually.of_forall (fun t (ht : t ∈ Set.Ioc a b) => by
       rw [Real.norm_eq_abs]
       exact hLip t (Set.Ioc_subset_Icc_self ht)))
@@ -255,7 +256,7 @@ theorem FINITE_NODE_ERROR
   rw [abs_mul]
   exact add_le_add hv
     (mul_le_mul (abs_realTest_le_amplitude n hn t) he
-      (abs_nonneg _) (by positivity [radius_pos hn]))
+      (abs_nonneg _) (div_nonneg (radius_pos hn).le Real.pi_pos.le))
 
 /-- Complete explicit integral radius: exterior, midpoint discretization,
     finite digamma series, Euler constant, and local node evaluation. -/

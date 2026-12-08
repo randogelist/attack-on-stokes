@@ -57,9 +57,7 @@ theorem digammaTerm_split (t : ℝ) (k : ℕ) :
   have hk : 0 < (k : ℝ)+1 := by positivity
   have hq : 0 < digammaDenominator k^2+(t/2)^2 := by positivity
   unfold digammaTerm
-  field_simp [hd.ne',hk.ne',hq.ne']
-  unfold digammaDenominator
-  ring
+  field_simp [hd.ne',hk.ne',hq.ne'] <;> unfold digammaDenominator <;> ring
 
 /-- Two bounds on the rational term. The first is summable for fixed t;
     the second is useful for the logarithmic global envelope. -/
@@ -154,7 +152,7 @@ theorem reciprocal_gap_bounds (x : ℝ) (hx : 1 < x) :
     · exact sub_nonneg.mpr hi
   refine ⟨h₁,?_⟩
   calc
-    _ = (1/x^2)*(2/x) := by ring
+    _ = (1/x^2)*(2/x) := by field_simp [hx0.ne'] <;> ring
     _ ≤ _ := hh
     _ = _ := by ring
 
@@ -180,11 +178,14 @@ theorem digamma_finite_tail_bound (t : ℝ) (K : ℕ) (hK : 2 ≤ K)
   | zero => simp
   | succ N ih =>
     rw [Finset.sum_range_succ]
-    have hs := digammaTailBound_step t (N+K) (by omega)
-    rw [Nat.add_comm N K] at hs
-    exact (abs_add_le _ _).trans (by
-      have hh := add_le_add ih hs
-      simpa only [Nat.add_assoc] using hh.trans_eq (by ring))
+    have hs : |digammaTerm t (N+K)| ≤
+        digammaTailBound (K+N) t-digammaTailBound (K+(N+1)) t := by
+      have h := digammaTailBound_step t (N+K) (by omega)
+      have he₁ : N+K=K+N := by omega
+      have he₂ : N+K+1=K+(N+1) := by omega
+      simpa only [he₁,he₂,Nat.add_assoc] using h
+    exact (abs_add_le _ _).trans
+      ((add_le_add ih hs).trans_eq (by ring))
 
 /-- Explicit rational truncation error at every coordinate t. -/
 theorem DIGAMMA_TRUNCATION_ERROR
@@ -214,12 +215,16 @@ theorem reciprocal_square_prefix_bound (J : ℕ) :
   induction J with
   | zero => norm_num
   | succ J ih =>
-    rw [Finset.sum_range_succ,Nat.cast_succ]
+    rw [Finset.sum_range_succ]
+    change (∑ k ∈ Finset.range (J+1), 1/((k : ℝ)+1)^2)+
+      1/(((J+1 : ℕ) : ℝ)+1)^2 ≤ 2-1/(((J+1 : ℕ) : ℝ)+1)
+    push_cast
     have h := (reciprocal_gap_bounds ((J : ℝ)+2) (by positivity)).1
-    have he : (J : ℝ)+1+1 = (J : ℝ)+2 := by ring
+    have he : (J : ℝ)+1+1=(J : ℝ)+2 := by ring
     rw [he]
-    have hh := add_le_add ih h
-    convert hh using 1 <;> ring
+    have he' : (J : ℝ)+2-1=(J : ℝ)+1 := by ring
+    rw [he'] at h
+    linarith only [ih,h]
 
 theorem reciprocal_square_sum_le_two (J : ℕ) :
     (∑ k ∈ Finset.range J, 1/((k : ℝ)+1)^2) ≤ 2 := by
@@ -376,7 +381,7 @@ theorem digamma_cubic_prefix_le_66 (N : ℕ) :
         push_cast
         linarith
       have hs : ((k : ℝ)+1)^2 ≤ ((k : ℝ)+1)^3 := by
-        rw [pow_succ]
+        rw [show ((k : ℝ)+1)^3=((k : ℝ)+1)^2*((k : ℝ)+1) by ring]
         nlinarith only [mul_nonneg (sq_nonneg ((k : ℝ)+1))
           (show 0 ≤ (k : ℝ)+1-1 by linarith)]
       exact div_le_div_of_nonneg_left (by norm_num) (by positivity)

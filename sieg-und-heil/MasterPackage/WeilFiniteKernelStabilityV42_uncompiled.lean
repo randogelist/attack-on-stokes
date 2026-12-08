@@ -32,7 +32,7 @@ theorem sinc_eq_cos_interval (x : ℝ) :
   · subst x
     simp
   · rw [Real.sinc_of_ne_zero hx, intervalIntegral.integral_comp_mul_left
-      Real.cos hx, intervalIntegral.integral_cos]
+      Real.cos hx, integral_cos]
     simp [smul_eq_mul, div_eq_mul_inv, mul_comm]
 
 /-- A global bound, including the removable zero of sinc. -/
