@@ -30,13 +30,16 @@ proved by this package.
 
 ## Native source dependency
 
-The package uses the repository's pinned NativeMathlib433 source package,
-not an unpinned remote Mathlib dependency. Its Lake path is
-../LeanCutout/NativeMathlib/Mathlib433. That package's Mathlib library reads
-Lean sources from ../MMSMFoundation; its lock has no Git package
-dependencies. The required direct Mathlib imports are checked into that
-source tree. A fresh build compiles their import closure from source and
-does not require a pre-existing Mathlib .olean cache.
+The package uses its package-local native-foundation Lake package. That
+package has an empty dependency lock and no artifact-restoration setting.
+Its Mathlib, tactic, and support libraries read source from the repository's
+pinned Lean source tree at LeanCutout/NativeMathlib/MMSMFoundation. The
+upstream Mathlib source revision is recorded in
+LeanCutout/NativeMathlib/Mathlib433/SOURCE_PINS.json.
+
+The required direct Mathlib modules are checked into that source tree. A
+fresh build compiles the imported module closure from source without relying
+on an existing Mathlib .olean cache or downloading a remote Mathlib package.
 
 This is source-native, not Mathlib-free: the theorem still uses Mathlib's
 real analysis, polynomial, Bernoulli, determinant and Riemann-zeta

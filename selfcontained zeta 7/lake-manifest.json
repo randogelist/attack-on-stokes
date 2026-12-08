@@ -5,8 +5,8 @@
     {
       "type": "path",
       "scope": "",
-      "name": "NativeMathlib433",
-      "dir": "../LeanCutout/NativeMathlib/Mathlib433",
+      "name": "Zeta7NativeMathlib433",
+      "dir": "native-foundation",
       "manifestFile": "lake-manifest.json",
       "inherited": false,
       "configFile": "lakefile.toml"

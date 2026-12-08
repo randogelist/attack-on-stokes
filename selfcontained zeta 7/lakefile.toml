@@ -4,8 +4,8 @@ defaultTargets = ["SelfContainedZeta7"]
 fixedToolchain = true
 
 [[require]]
-name = "NativeMathlib433"
-path = "../LeanCutout/NativeMathlib/Mathlib433"
+name = "Zeta7NativeMathlib433"
+path = "native-foundation"
 
 [[lean_lib]]
 name = "Zeta7Spine"

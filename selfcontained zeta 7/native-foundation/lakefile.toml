@@ -1,0 +1,53 @@
+name = "Zeta7NativeMathlib433"
+version = "4.33.0"
+defaultTargets = ["Mathlib"]
+fixedToolchain = true
+platformIndependent = true
+
+[[lean_lib]]
+name = "Mathlib"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+
+[lean_lib.leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = true
+weak.linter.checkInitImports = true
+weak.linter.allScriptsDocumented = true
+weak.linter.pythonStyle = true
+weak.linter.style.longFile = 1500
+
+[[lean_lib]]
+name = "Aesop"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "Batteries"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+leanOptions = { linter.missingDocs = true }
+
+[[lean_lib]]
+name = "ImportGraph"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["ImportGraph.+"]
+
+[[lean_lib]]
+name = "LeanSearchClient"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "Plausible"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+
+[[lean_lib]]
+name = "ProofWidgets"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
+roots = []
+globs = ["ProofWidgets.+"]
+
+[[lean_lib]]
+name = "Qq"
+srcDir = "../../LeanCutout/NativeMathlib/MMSMFoundation"
