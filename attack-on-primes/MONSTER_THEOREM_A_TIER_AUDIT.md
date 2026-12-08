@@ -184,3 +184,66 @@ Until matching native evidence is inserted, `FINISHED`, exit code, diagnostics,
 axiom readout, final certification, database admission, binary publication,
 and A-Tier promotion remain false or `UNKNOWN`. Missing or stale observation
 cannot be interpreted as a pass.
+
+## 10. Strict concrete capstone
+
+The direct theorem family is additionally bundled without new mathematical
+premises in:
+
+```text
+attack-on-primes/MonsterTheoremStrict.lean
+```
+
+Prepared source revision:
+
+```text
+1ad37248d4ab4df7043eb3ff32096e05f9d2e592
+```
+
+Root declaration:
+
+```lean
+MonsterTheorem.Strict.MONSTER_THEOREM_STRICT_CAPSTONE
+```
+
+The package contains direct proofs of:
+
+```text
+SeedCardinalityStatement
+PolynomialLowerBoundStatement
+CircuitLowerBoundStatement
+SharpnessStatement
+```
+
+Every field is discharged by `mersenne_seedSet_card`, `MONSTER_THEOREM`,
+`MONSTER_THEOREM_CIRCUIT`, or `MONSTER_THEOREM_SHARP`. The capstone does not
+consume the generic factor-extrema receiver, a project research gate, a free
+assembly map, a selected-seed premise, or a target-equivalent premise.
+
+Its native target is:
+
+```text
++MonsterTheoremStrictWorkCheck:leanArts
+```
+
+The exact worker-1 request is:
+
+```text
+monster-strict-capstone-1ad37248-e01-r1
+```
+
+Scheduler publication:
+
+```text
+5c7eef7e3ff7ca14bb1725f78d9a0c5ceb506be1
+```
+
+The separate fail-closed ledger is:
+
+```text
+attack-on-primes/MONSTER_THEOREM_STRICT_CAPSTONE_EVIDENCE.json
+```
+
+This strict package is a source-level root assembly. Its submission does not
+establish a native pass, final certification, database admission, publication,
+or A-Tier promotion.
