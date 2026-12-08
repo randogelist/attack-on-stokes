@@ -7,7 +7,12 @@ noncomputable section
 namespace NumberTheory.FrontdoorSpecialisation2
 
 theorem ax04_cubicMajorant_provided : AX04_CubicMajorant := by
-  simpa only [AX04_CubicMajorant, ax04CubicMajorant] using
+  have hfun : ax04CubicMajorant = (fun n : ℕ => 1 / (n : ℝ) ^ 3) := by
+    funext n
+    rfl
+  unfold AX04_CubicMajorant
+  exact Eq.mp
+    (congrArg (fun f : ℕ → ℝ => HasSum f dirichletLBound) hfun)
     ax04_cubicMajorant_hasSum
 
 end NumberTheory.FrontdoorSpecialisation2
