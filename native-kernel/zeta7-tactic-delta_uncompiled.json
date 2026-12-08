@@ -1,0 +1,59 @@
+{
+  "schema": "zeta7-static-header-delta-v1",
+  "baseline_commit": "e412c6d251633853ac174d0298fa29f322cd3af6",
+  "baseline_modules": 3709,
+  "classification": "HEADER_ONLY_UNCOMPILED",
+  "replacements": [
+    {
+      "module": "Zeta7Spine.CanonicalNormalization",
+      "remove": [
+        "Mathlib.Tactic"
+      ],
+      "add": [
+        "Lean.Elab.Tactic.NormCast",
+        "Lean.Elab.Tactic.Omega",
+        "Mathlib.Tactic.Ext",
+        "Mathlib.Tactic.Ring"
+      ],
+      "candidate_path": "native-kernel/candidates/CanonicalNormalization_TacticNarrow_uncompiled.lean"
+    },
+    {
+      "module": "Zeta7Spine.PolynomialLattice",
+      "remove": [
+        "Mathlib.Tactic"
+      ],
+      "add": [
+        "Lean.Elab.Tactic.NormCast",
+        "Mathlib.Tactic.ByContra",
+        "Mathlib.Data.Int.Cast.Field",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ],
+      "candidate_path": "native-kernel/candidates/PolynomialLattice_TacticNarrow_uncompiled.lean"
+    },
+    {
+      "module": "Zeta7Spine.QuadraticDecay",
+      "remove": [
+        "Mathlib.Tactic"
+      ],
+      "add": [
+        "Lean.Elab.Tactic.NormCast",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "candidate_path": "native-kernel/candidates/QuadraticDecay_TacticNarrow_uncompiled.lean"
+    },
+    {
+      "module": "Zeta7Spine.SquareBudget",
+      "remove": [
+        "Mathlib.Tactic"
+      ],
+      "add": [
+        "Lean.Elab.Tactic.NormCast",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity"
+      ],
+      "candidate_path": "native-kernel/candidates/SquareBudget_TacticNarrow_uncompiled.lean"
+    }
+  ]
+}

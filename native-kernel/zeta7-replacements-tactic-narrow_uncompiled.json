@@ -1,0 +1,29 @@
+{
+  "schema": "zeta7-native-replacement-v1",
+  "replacements": [
+    {
+      "module": "Zeta7Spine.CanonicalNormalization",
+      "reviewed_ref": "e412c6d251633853ac174d0298fa29f322cd3af6",
+      "candidate_path": "native-kernel/candidates/CanonicalNormalization_TacticNarrow_uncompiled.lean",
+      "review_note": "Only replace the Mathlib.Tactic umbrella with the explicitly listed tactic and arithmetic support imports. All declarations, theorem statements, proof bodies and comments are byte-identical outside that import stanza. Static candidate; elaboration remains unverified."
+    },
+    {
+      "module": "Zeta7Spine.PolynomialLattice",
+      "reviewed_ref": "e412c6d251633853ac174d0298fa29f322cd3af6",
+      "candidate_path": "native-kernel/candidates/PolynomialLattice_TacticNarrow_uncompiled.lean",
+      "review_note": "Only replace the Mathlib.Tactic umbrella with the explicitly listed tactic and arithmetic support imports. All declarations, theorem statements, proof bodies and comments are byte-identical outside that import stanza. Static candidate; elaboration remains unverified."
+    },
+    {
+      "module": "Zeta7Spine.QuadraticDecay",
+      "reviewed_ref": "e412c6d251633853ac174d0298fa29f322cd3af6",
+      "candidate_path": "native-kernel/candidates/QuadraticDecay_TacticNarrow_uncompiled.lean",
+      "review_note": "Only replace the Mathlib.Tactic umbrella with the explicitly listed tactic and arithmetic support imports. All declarations, theorem statements, proof bodies and comments are byte-identical outside that import stanza. Static candidate; elaboration remains unverified."
+    },
+    {
+      "module": "Zeta7Spine.SquareBudget",
+      "reviewed_ref": "e412c6d251633853ac174d0298fa29f322cd3af6",
+      "candidate_path": "native-kernel/candidates/SquareBudget_TacticNarrow_uncompiled.lean",
+      "review_note": "Only replace the Mathlib.Tactic umbrella with the explicitly listed tactic and arithmetic support imports. All declarations, theorem statements, proof bodies and comments are byte-identical outside that import stanza. Static candidate; elaboration remains unverified."
+    }
+  ]
+}
