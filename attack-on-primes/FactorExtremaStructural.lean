@@ -1,11 +1,13 @@
 import DivisorComplement
 import FactorExtrema
 import FactorExtremaCoatomLaws
+import FactorExtremaExponentBox
 import FactorExtremaGibbs
 import FactorExtremaMellin
 import FactorExtremaOrbit
 import FactorExtremaPrimeSupport
 import FactorExtremaRank
+import FactorExtremaStripping
 
 /-!
 # Structural factor-extrema capstone
@@ -15,15 +17,17 @@ specialization:
 
 1. divisor-complement self-duality;
 2. square/fixed-point orbit structure;
-3. least and greatest prime atoms;
-4. their complementary least and greatest prime coatoms;
-5. greatest-proper-divisor characterization;
-6. rank reversal and palindromy of divisor slices;
-7. exact divisor Mellin reflection and kernel gauge;
-8. measure-level Gibbs reflection under complementation;
-9. tropical min/max laws on prime support;
-10. scaled tropical max/min laws on prime coatoms;
-11. prime-power collapse of the two prime endpoints.
+3. divisor/exponent-box equivalence;
+4. least and greatest prime atoms;
+5. their complementary least and greatest prime coatoms;
+6. greatest-proper-divisor characterization;
+7. rank reversal and palindromy of divisor slices;
+8. canonical ascending and descending prime stripping;
+9. exact divisor Mellin reflection and kernel gauge;
+10. measure-level Gibbs reflection under complementation;
+11. tropical min/max laws on prime support;
+12. scaled tropical max/min laws on prime coatoms;
+13. prime-power collapse of the two prime endpoints.
 
 No computational-compression or selected-number claim is introduced.
 -/
@@ -37,6 +41,7 @@ namespace FactorExtrema
 def StructuralFactorPackage (n : ℕ) : Prop :=
   DivisorComplement.DivisorSelfDuality n ∧
   DivisorComplement.ComplementOrbitStructure n ∧
+  ExponentBox.DivisorExponentBoxStructure n ∧
   IsLeastPrimeAtom n n.minFac ∧
   IsGreatestPrimeAtom n (maxPrimeFactor n) ∧
   (maxProperFactor n ∈ n.properDivisors ∧
@@ -44,6 +49,7 @@ def StructuralFactorPackage (n : ℕ) : Prop :=
   IsPrimeCoatom n (leastPrimeCoatom n) ∧
   IsPrimeCoatom n (maxProperFactor n) ∧
   Rank.RankPalindromic n ∧
+  Stripping.CanonicalStrippingPackage n ∧
   Mellin.MellinExtremaDuality n ∧
   Mellin.GibbsComplementDuality n ∧
   (n.minFac = maxPrimeFactor n ↔ IsPrimePow n)
@@ -55,12 +61,14 @@ theorem STRUCTURAL_FACTOR_EXTREMA {n : ℕ} (hn : 1 < n) :
   have hcoatoms := extremal_prime_coatoms hn
   exact ⟨DivisorComplement.DIVISOR_COMPLEMENT_SELF_DUALITY (by omega),
     DivisorComplement.COMPLEMENT_ORBIT_STRUCTURE (by omega),
+    ExponentBox.DIVISOR_EXPONENT_BOX_STRUCTURE (by omega),
     minFac_isLeastPrimeAtom hn,
     maxPrimeFactor_isGreatestPrimeAtom hn,
     hproper,
     hcoatoms.1,
     hcoatoms.2,
     Rank.DIVISOR_RANK_PALINDROMY (by omega),
+    Stripping.CANONICAL_STRIPPING_PACKAGE hn,
     Mellin.MELLIN_EXTREMA_DUALITY (by omega),
     Mellin.GIBBS_COMPLEMENT_DUALITY (by omega),
     PrimeSupport.MINFAC_EQ_MAX_PRIME_FACTOR_IFF_PRIME_POWER hn⟩
