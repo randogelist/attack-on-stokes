@@ -1,4 +1,4 @@
-import MonsterTheoremCore
+import MonsterTheorem.Core
 
 /-!
 # Minimal work check for the original MONSTER_THEOREM
