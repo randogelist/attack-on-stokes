@@ -1,5 +1,4 @@
 import Zeta7Spine.RecoveryClosureBridge
-import Mathlib.Data.Nat.Factorization.PrimePow
 
 /-!
 # Self-contained ZETA7 Strong Conditional Closure
