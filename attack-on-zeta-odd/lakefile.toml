@@ -71,3 +71,7 @@ name = "PearsonPublishedFunctional_uncompiled"
 
 [[lean_lib]]
 name = "OddZetaResearchInputs_uncompiled"
+
+# Opt-in Pochhammer normalization layer; depends on the research receiver above.
+[[lean_lib]]
+name = "PearsonPochhammerArithmetic_uncompiled"
