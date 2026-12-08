@@ -86,7 +86,7 @@
           "E08",
           "C01"
         ],
-        "status": "CONTRACT_COMPILED_UNDISCHARGED"
+        "status": "NATIVE_PROVIDER_COMPILED_R1_AXIOM_READOUT_PENDING"
       },
       {
         "id": "AX02",
@@ -165,7 +165,7 @@
           "E21",
           "C03"
         ],
-        "status": "CONTRACT_COMPILED_UNDISCHARGED"
+        "status": "NATIVE_PROVIDER_COMPILED_R1_AXIOM_READOUT_PENDING"
       },
       {
         "id": "AX04",
@@ -318,7 +318,7 @@
           "E22",
           "C07"
         ],
-        "status": "CONDITIONAL_SHARPNESS_COMPILED_WITNESSES_UNDISCHARGED"
+        "status": "BALANCED_POWER_PROVIDER_COMPILED_R1_POWER_IMAGE_REPAIRED_UNVERIFIED"
       }
     ],
     "bridges": [],
@@ -540,12 +540,68 @@
       ],
       "module": "UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.NativeCandidateWorkCheck_uncompiled",
       "target": "+UNIVERSAL_PRIME_MONSTER_THEOREM.NATIVE_PACKAGE.NativeCandidateWorkCheck_uncompiled:leanArts",
-      "classification": "PREPARED_UNCOMPILED",
-      "submitted": false,
+      "classification": "R1_FAILED_THREE_PROVIDERS_COMPILED_R2_SOURCE_REPAIRED_UNVERIFIED",
+      "submitted": true,
       "work_pass": false,
       "conditional_request": "universal-prime-monster-conditional-f67bf175-e01-r4",
       "conditional_source": "f67bf1757cd527a2c8340351960d52f580b9abab",
-      "separate_import_closure": true
+      "separate_import_closure": true,
+      "work_check_history": [
+        {
+          "request": "universal-prime-monster-native-ddcb8a3e-e01-r1",
+          "source": "ddcb8a3e5cec4042f1ca701a0ae2af7c0fabd112",
+          "scheduler_commit": "898799d28166bbb058ccd96872d2d4cb815d6cca",
+          "worker": "leaner-e-01",
+          "run": "48172060604",
+          "attempt": "1",
+          "job": "147852502736",
+          "state": "FINISHED",
+          "exit_code": 1,
+          "finished_utc": "2026-12-08T22:05:07.694368+00:00",
+          "observed_via": "request-bound native terminal event and compiler output in private CI job logs",
+          "passed_modules": [
+            "AX_PRIME_FIELD_POWER_SUM.supplication_03.NativeProvider_uncompiled",
+            "AX_FIBRE_INDICATOR.supplication_03.NativeProvider_uncompiled",
+            "AX_COMPRESSION_SHARPNESS.supplication_03.BalancedPower_native_uncompiled"
+          ],
+          "failed_module": "AX_COMPRESSION_SHARPNESS.supplication_01.PowerImage_native_uncompiled",
+          "errors": [
+            "line 33:34: simplification rewrites C 1 to 1 before natDegree_X_pow_sub_C applies",
+            "line 41:35: simpa rewrites membership in the source multiset and target finset differently"
+          ],
+          "unconditional_root_pass": false,
+          "provider_axiom_readouts_available": false
+        }
+      ],
+      "previous_work_check": {
+        "request": "universal-prime-monster-native-ddcb8a3e-e01-r1",
+        "source": "ddcb8a3e5cec4042f1ca701a0ae2af7c0fabd112",
+        "scheduler_commit": "898799d28166bbb058ccd96872d2d4cb815d6cca",
+        "worker": "leaner-e-01",
+        "run": "48172060604",
+        "attempt": "1",
+        "job": "147852502736",
+        "state": "FINISHED",
+        "exit_code": 1,
+        "finished_utc": "2026-12-08T22:05:07.694368+00:00",
+        "observed_via": "request-bound native terminal event and compiler output in private CI job logs",
+        "passed_modules": [
+          "AX_PRIME_FIELD_POWER_SUM.supplication_03.NativeProvider_uncompiled",
+          "AX_FIBRE_INDICATOR.supplication_03.NativeProvider_uncompiled",
+          "AX_COMPRESSION_SHARPNESS.supplication_03.BalancedPower_native_uncompiled"
+        ],
+        "failed_module": "AX_COMPRESSION_SHARPNESS.supplication_01.PowerImage_native_uncompiled",
+        "errors": [
+          "line 33:34: simplification rewrites C 1 to 1 before natDegree_X_pow_sub_C applies",
+          "line 41:35: simpa rewrites membership in the source multiset and target finset differently"
+        ],
+        "unconditional_root_pass": false,
+        "provider_axiom_readouts_available": false
+      },
+      "repair": {
+        "status": "SOURCE_REPAIRED_UNVERIFIED",
+        "scope": "AX07a direct polynomial degree theorem application and Finset.mem_def conversion; preserve all mathematical statements and proof strategy."
+      }
     }
   }
 }

@@ -31,14 +31,15 @@ theorem powerImageWitness_native_candidate
   have hA : 2 ≤ A.card := by omega
   let Q : (ZMod q)[X] := (X : (ZMod q)[X]) ^ m - C 1
   have hQdeg : Q.natDegree = m := by
-    simp [Q, Polynomial.natDegree_X_pow_sub_C]
+    change ((X : (ZMod q)[X]) ^ m - C (1 : ZMod q)).natDegree = m
+    exact Polynomial.natDegree_X_pow_sub_C
   have hQnz : Q ≠ 0 := by
     intro hz
     rw [hz, Polynomial.natDegree_zero] at hQdeg
     omega
   have hsubset : (A.erase 0).val ⊆ Q.roots := by
     intro y hy
-    have hy' : y ∈ A.erase 0 := by simpa using hy
+    have hy' : y ∈ A.erase 0 := Finset.mem_def.mpr hy
     have hyne : y ≠ 0 := (Finset.mem_erase.mp hy').1
     obtain ⟨x, _, hx⟩ := Finset.mem_image.mp (show y ∈
       Finset.univ.image (fun z : ZMod q => P.eval z) from
