@@ -143,6 +143,7 @@ theorem affine_eq_of_common_large_prime_root
     (hrL : L.eval r % p = 0) (hrK : K.eval r % p = 0) :
     L = K := by
   letI : Fact p.Prime := ⟨hp⟩
+  letI : NeZero p := ⟨hp.ne_zero⟩
   have hLz : (L.slope : ZMod p) * (r : ZMod p) +
       (L.intercept : ZMod p) = 0 := by
     have hz := (ZMod.natCast_eq_zero_iff (L.eval r) p).mpr
