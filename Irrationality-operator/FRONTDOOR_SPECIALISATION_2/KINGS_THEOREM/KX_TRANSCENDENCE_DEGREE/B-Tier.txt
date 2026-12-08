@@ -1,0 +1,13 @@
+KX06 | KX_TRANSCENDENCE_DEGREE
+STATUS: OPEN — B-Tier indexed derivation candidate
+DEPENDENCIES: KX05
+
+EXACT MATHEMATICAL OBLIGATION
+Algebraic independence of all L-readouts over K implies trdeg_K K(x,{L_i}) = aleph0.
+
+DERIVATION ROUTE
+DirichletLIndex is countably infinite: use the primitive trivial character of modulus 1 with all positive odd weights for an injection of N; use the existing Countable instance for the reverse bound. The independent family yields a lower bound aleph0 for the generated intermediate field. The generators indexed by Option DirichletLIndex give the upper bound aleph0. No joint algebraic independence of x is needed.
+
+Next step: freeze a Lean endpoint under main-endpoints, split the actual
+construction into theorem-backed supplications, then assemble the endpoint.
+No worker authorization or compilation is implied by this record.

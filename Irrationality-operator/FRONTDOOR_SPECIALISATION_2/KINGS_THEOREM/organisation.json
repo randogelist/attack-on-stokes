@@ -1,0 +1,100 @@
+{
+  "root": "KINGS_THEOREM",
+  "target": "Target_Theorem.lean",
+  "status": "B_TIER_DERIVATION_CANDIDATE_PREPARED_UNCOMPILED",
+  "parent_project": "FRONTDOOR_SPECIALISATION_2",
+  "native_package": {
+    "folder": "NATIVE_PACKAGE",
+    "entrypoint": "SUB_PACKAGE_MAIN.lean",
+    "nodes": [
+      {
+        "id": "KX01",
+        "folder": "KX_FULL_PARAMETER_ADMISSION",
+        "index": "B-Tier.txt",
+        "requires": [
+          "FRONTDOOR.NativeArithmetic",
+          "FDSP_2.AX04"
+        ],
+        "status": "OPEN"
+      },
+      {
+        "id": "KX02",
+        "folder": "KX_RELATIVE_DIRICHLET_ASYMPTOTIC",
+        "index": "B-Tier.txt",
+        "requires": [
+          "FDSP_2.AX01",
+          "FDSP_2.AX02",
+          "FDSP_2.AX03"
+        ],
+        "status": "OPEN"
+      },
+      {
+        "id": "KX03",
+        "folder": "KX_POLYNOMIAL_TAYLOR_DOMINANCE",
+        "index": "B-Tier.txt",
+        "requires": [
+          "KX01",
+          "KX02"
+        ],
+        "status": "OPEN"
+      },
+      {
+        "id": "KX04",
+        "folder": "KX_COUNTABLE_POLYNOMIAL_FIBERS",
+        "index": "B-Tier.txt",
+        "requires": [
+          "KX03"
+        ],
+        "status": "OPEN"
+      },
+      {
+        "id": "KX05",
+        "folder": "KX_UNIFORM_POLYNOMIAL_EXCLUSION",
+        "index": "B-Tier.txt",
+        "requires": [
+          "KX01",
+          "KX04",
+          "FDSP_2.AX07"
+        ],
+        "status": "OPEN"
+      },
+      {
+        "id": "KX06",
+        "folder": "KX_TRANSCENDENCE_DEGREE",
+        "index": "B-Tier.txt",
+        "requires": [
+          "KX05"
+        ],
+        "status": "OPEN"
+      },
+      {
+        "id": "KX07",
+        "folder": "KX_FULL_FRONTDOOR_TRANSFER",
+        "index": "B-Tier.txt",
+        "requires": [
+          "KX01",
+          "KX05",
+          "KX06",
+          "FRONTDOOR.frontdoor_native"
+        ],
+        "status": "OPEN"
+      }
+    ],
+    "target_requires": [
+      "KX01",
+      "KX02",
+      "KX03",
+      "KX04",
+      "KX05",
+      "KX06",
+      "KX07"
+    ]
+  },
+  "shared_endpoints": {
+    "index": "../endpoints/B-Tier.txt",
+    "fdsp2_target": "../Target_Theorem.lean",
+    "source_revision": "ca7b112eddde373a6a7d330acb0c2b506ceec41c"
+  },
+  "lake_library": "KingsTheorem",
+  "original_target_preserved": true
+}

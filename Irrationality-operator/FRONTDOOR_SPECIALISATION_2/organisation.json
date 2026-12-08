@@ -75,5 +75,22 @@
     "lean_import": false,
     "total_entries": 60,
     "latest_collection_source": "de9c335cca478d6b1ec44e132373f27ba01ab718"
-  }
+  },
+  "main_theorems": [
+    {
+      "id": "FDSP_2",
+      "target": "Target_Theorem.lean",
+      "declaration": "NumberTheory.FrontdoorSpecialisation2.FRONTDOOR_DIRICHLET_L_LINEAR_INDEPENDENCE_native",
+      "status": "existing_target_unchanged"
+    },
+    {
+      "id": "KINGS_THEOREM",
+      "target": "KINGS_THEOREM/Target_Theorem.lean",
+      "declaration": "NumberTheory.FrontdoorSpecialisation2.Kings.KINGS_THEOREM",
+      "target_proposition": "NumberTheory.FrontdoorSpecialisation2.Kings.KINGS_THEOREM_TARGET",
+      "organisation": "KINGS_THEOREM/organisation.json",
+      "status": "prepared_conditional_uncompiled"
+    }
+  ],
+  "main_theorems_index": "MAIN_THEOREMS.md"
 }

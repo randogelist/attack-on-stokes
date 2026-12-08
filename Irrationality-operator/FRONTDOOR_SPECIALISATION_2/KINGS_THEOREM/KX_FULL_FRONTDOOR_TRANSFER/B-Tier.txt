@@ -1,0 +1,13 @@
+KX07 | KX_FULL_FRONTDOOR_TRANSFER
+STATUS: OPEN — B-Tier indexed derivation candidate
+DEPENDENCIES: KX01, KX05, KX06, FRONTDOOR.frontdoor_native
+
+EXACT MATHEMATICAL OBLIGATION
+Retain the complete FRONTDOOR Statement b and the exact KINGS_THEOREM conclusion for every sigma in [0,1], with a single countable exceptional set; derive full Hausdorff dimension, continuum cardinality, strict nesting and unchanged interior critical measure for the surviving sets.
+
+DERIVATION ROUTE
+Reuse the original FRONTDOOR Statement b, without claiming new evidence for that endpoint. Countable sets have zero positive-dimensional Hausdorff measure, and removal from a continuum-cardinality set preserves continuum. For sigma>0 use the countable-union dimension formula; for sigma=0 use monotonicity and nonemptiness. For strict nesting of survivors use their distinct dimensions. Compactness, perfection, and the common anchor are retained for the parent sets only, not asserted for the survivors.
+
+Next step: freeze a Lean endpoint under main-endpoints, split the actual
+construction into theorem-backed supplications, then assemble the endpoint.
+No worker authorization or compilation is implied by this record.

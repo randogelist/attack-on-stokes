@@ -188,3 +188,12 @@ globs = [
   "FRONTDOOR_SPECIALISATION_1.ConditionalMain_uncompiled",
   "FRONTDOOR_SPECIALISATION_1.Main_uncompiled",
 ]
+
+# Second FDSP_2 main theorem; opt-in prepared source, no default change.
+[[lean_lib]]
+name = "KingsTheorem"
+roots = []
+globs = [
+  "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.NATIVE_PACKAGE.+",
+  "FRONTDOOR_SPECIALISATION_2.KINGS_THEOREM.Target_Theorem",
+]

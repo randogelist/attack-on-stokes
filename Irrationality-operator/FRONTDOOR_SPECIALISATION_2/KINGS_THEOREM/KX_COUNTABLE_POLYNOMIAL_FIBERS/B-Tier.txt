@@ -1,0 +1,13 @@
+KX04 | KX_COUNTABLE_POLYNOMIAL_FIBERS
+STATUS: OPEN — B-Tier indexed derivation candidate
+DEPENDENCIES: KX03
+
+EXACT MATHEMATICAL OBLIGATION
+For b>=2, the zero set on full codes of every nonzero multivariate polynomial over C in finitely many L-coordinates is countable.
+
+DERIVATION ROUTE
+Induct on total degree. Nonzero constants have no zeros. Regular zeros are isolated in the zero set, hence countable by the countable prefix basis (finite alphabets). Singular zeros lie in the zero set of a fixed nonzero partial derivative of smaller degree, which exists in characteristic zero for each nonconstant polynomial. Countable union closes the step. Use finite variable support or an equivalent MvPolynomial proof.
+
+Next step: freeze a Lean endpoint under main-endpoints, split the actual
+construction into theorem-backed supplications, then assemble the endpoint.
+No worker authorization or compilation is implied by this record.

@@ -1,0 +1,64 @@
+KINGS_THEOREM | B-Tier construction index
+Frozen endpoint: infinite transcendence degree, all sigma in [0,1],
+one countable exceptional real set for each b,K; full FRONTDOOR retained.
+Mode: theorem construction / bridge assembly, then root assembly.
+Status: derivation candidate; no native verification.
+
+KX01 | KX_FULL_PARAMETER_ADMISSION
+  Requires: FRONTDOOR.NativeArithmetic, FDSP_2.AX04
+  Endpoint: For b >= 2 and 0 <= sigma <= 1, every admissible code is also admissible at sigma=1, readouts are unchanged by this transport, and every deformed L-series is summable. Prove the full maximal-digit difference tail bound sum_{n>j} M_n/q_n <= 2/(q_j w_{j+1}), w_j >= (j+2)^2, and M_j/q_j <= 1/(q_{j-1} w_j).
+  Route: Reuse the FRONTDOOR variable-tail and alphabet monotonicity endpoints, and extend AX04 without a strict interior hypothesis. Derive the maximal-digit tail by applying the residual estimate to the maximal code. No new arithmetic conjecture.
+  Status: OPEN / indexed
+
+KX02 | KX_RELATIVE_DIRICHLET_ASYMPTOTIC
+  Requires: FDSP_2.AX01, FDSP_2.AX02, FDSP_2.AX03
+  Endpoint: For every nonzero finitely supported complex vector g on DirichletLIndex, there exist N>=1, a>0, J such that |A_g(j)| >= a N^(-2j) and |A_g(j+h)| <= 3 N^(-2h)|A_g(j)| for all j>=J and h>=0.
+  Route: Use AX03's quantitative convergence N^(2j) A_g(j) -> a_N != 0. Take the eventual interval [|a_N|/2,3|a_N|/2] for the scaled norms. Existing AX01 and AX02 are unchanged: the x coordinate is not needed in the algebraically independent subfamily.
+  Status: OPEN / indexed
+
+KX03 | KX_POLYNOMIAL_TAYLOR_DOMINANCE
+  Requires: KX01, KX02
+  Endpoint: On the full code family, for a finite polynomial P over C and a zero c with nonzero gradient at its L-readout, some finite prefix cylinder of c contains no other zero.
+  Route: For first difference at j, the gradient vector g is fixed at c. The leading linear difference is delta_j A_g(j)/q_j; relative domination bounds its tail by 6|A_g(j)|/(q_j w_{j+1}). Eventually this is less than half the leading term. The readout increment is O(|delta_j|/q_j); the polynomial Taylor error is O((|delta_j|/q_j)^2). Since |delta_j| <= M_j and M_j N^(2j)/q_j <= N^(2j)/(q_{j-1}w_j) -> 0, the Taylor error is smaller than the surviving linear term. Prove the estimates for a finite list of coordinates and all late first differences.
+  Status: OPEN / indexed
+
+KX04 | KX_COUNTABLE_POLYNOMIAL_FIBERS
+  Requires: KX03
+  Endpoint: For b>=2, the zero set on full codes of every nonzero multivariate polynomial over C in finitely many L-coordinates is countable.
+  Route: Induct on total degree. Nonzero constants have no zeros. Regular zeros are isolated in the zero set, hence countable by the countable prefix basis (finite alphabets). Singular zeros lie in the zero set of a fixed nonzero partial derivative of smaller degree, which exists in characteristic zero for each nonconstant polynomial. Countable union closes the step. Use finite variable support or an equivalent MvPolynomial proof.
+  Status: OPEN / indexed
+
+KX05 | KX_UNIFORM_POLYNOMIAL_EXCLUSION
+  Requires: KX01, KX04, FDSP_2.AX07
+  Endpoint: For every countable coefficient field K and b>=2, a single countable real exceptional set E subset H(b,1) excludes every polynomial relation on the L-readout simultaneously in all sigma in [0,1].
+  Route: Countability of MvPolynomial DirichletLIndex K follows from countability of variables and coefficients and finite support. Embed coefficients in C; nonzero polynomials stay nonzero. Union the countable zero fibers on full codes, then take their image under the FRONTDOOR value map. Transport each interior or endpoint code to the full code family. Being outside the real image forces the transported code outside every bad fiber; no injectivity is needed for this implication.
+  Status: OPEN / indexed
+
+KX06 | KX_TRANSCENDENCE_DEGREE
+  Requires: KX05
+  Endpoint: Algebraic independence of all L-readouts over K implies trdeg_K K(x,{L_i}) = aleph0.
+  Route: DirichletLIndex is countably infinite: use the primitive trivial character of modulus 1 with all positive odd weights for an injection of N; use the existing Countable instance for the reverse bound. The independent family yields a lower bound aleph0 for the generated intermediate field. The generators indexed by Option DirichletLIndex give the upper bound aleph0. No joint algebraic independence of x is needed.
+  Status: OPEN / indexed
+
+KX07 | KX_FULL_FRONTDOOR_TRANSFER
+  Requires: KX01, KX05, KX06, FRONTDOOR.frontdoor_native
+  Endpoint: Retain the complete FRONTDOOR Statement b and the exact KINGS_THEOREM conclusion for every sigma in [0,1], with a single countable exceptional set; derive full Hausdorff dimension, continuum cardinality, strict nesting and unchanged interior critical measure for the surviving sets.
+  Route: Reuse the original FRONTDOOR Statement b, without claiming new evidence for that endpoint. Countable sets have zero positive-dimensional Hausdorff measure, and removal from a continuum-cardinality set preserves continuum. For sigma>0 use the countable-union dimension formula; for sigma=0 use monotonicity and nonemptiness. For strict nesting of survivors use their distinct dimensions. Compactness, perfection, and the common anchor are retained for the parent sets only, not asserted for the survivors.
+  Status: OPEN / indexed
+
+Shared project supply: ../endpoints/B-Tier.txt
+Pinned parent source reference: ca7b112eddde373a6a7d330acb0c2b506ceec41c
+Existing AX declaration references:
+- AX01_CLOSURE
+- ax02_native
+- AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT_native
+- ax04_worker03_native
+- ax05_native (historical absolute dominance; not sufficient at sigma=1)
+- ax06_worker02_receiver (linear fibers only)
+- FRONTDOOR_SPECIALISATION_2_of_summable_and_finite_fibers
+- NumberTheory.Frontdoor.frontdoor_native (full parent statement)
+- NumberTheory.Frontdoor.residual_weight_bound_of_variable_tail
+
+Do not infer polynomial independence from FDSP_2's linear independence.
+Existing proofs/evidence are scoped to exact source; no new KX proof is
+admitted by this index.

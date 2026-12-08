@@ -1,0 +1,41 @@
+# KINGS_THEOREM
+
+Branch: main
+Scope: second main theorem inside FRONTDOOR_SPECIALISATION_2
+Status: B-Tier derivation candidate; source prepared, no compilation or proof certification.
+
+For every countable subfield K of C and integer b >= 2, preserve the
+complete FRONTDOOR theorem and construct a single countable exceptional
+set E(b,K) contained in H(b,1), such that for every 0 <= sigma <= 1 and
+every x in H(b,sigma) outside E(b,K),
+
+    trdeg_K K(x, {L_(chi,k)(x) : chi primitive, k >= 1}) = aleph0.
+
+Here the deformed L-series, admissible codes and denominators are exactly
+the existing FDSP_2 definitions. For the proof it suffices to obtain
+algebraic independence of the L-series themselves. The real parameter x
+is included among the generated field's generators, not required to be
+jointly algebraically independent. Summability is explicitly retained.
+
+The target includes the original FRONTDOOR Statement b; this preserves
+the parent geometry without misattributing compactness or the common
+anchor to the exceptional-set complement. On survivors, the geometric
+transfer supplies dimension, continuum cardinality, strict nesting, and
+equal positive finite interior Hausdorff measure.
+
+## Construction
+
+The new spine has seven KX obligations; reuse the existing AX providers
+by exact declaration, rather than copying them or introducing new research
+axioms. See [B-Tier.txt](B-Tier.txt), [organisation.json](organisation.json),
+and [Target_Theorem.lean](Target_Theorem.lean).
+
+The capstone currently has explicit proof-provider arguments for the full
+parent statement, full-range summability, uniform algebraic independence,
+and the transcendence-degree bridge. This is a conditional source skeleton,
+not a completed unconditional proof. KX01–KX07 are indexed obligations;
+no KX closure or A-Tierability is claimed.
+
+The separate opt-in Lake library KingsTheorem shares the existing package
+and toolchain. It does not change FDSP_2 or the existing default target.
+No worker is assigned by this source publication.

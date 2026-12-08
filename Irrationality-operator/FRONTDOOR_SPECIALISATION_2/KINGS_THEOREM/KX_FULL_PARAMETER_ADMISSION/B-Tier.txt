@@ -1,0 +1,13 @@
+KX01 | KX_FULL_PARAMETER_ADMISSION
+STATUS: OPEN — B-Tier indexed derivation candidate
+DEPENDENCIES: FRONTDOOR.NativeArithmetic, FDSP_2.AX04
+
+EXACT MATHEMATICAL OBLIGATION
+For b >= 2 and 0 <= sigma <= 1, every admissible code is also admissible at sigma=1, readouts are unchanged by this transport, and every deformed L-series is summable. Prove the full maximal-digit difference tail bound sum_{n>j} M_n/q_n <= 2/(q_j w_{j+1}), w_j >= (j+2)^2, and M_j/q_j <= 1/(q_{j-1} w_j).
+
+DERIVATION ROUTE
+Reuse the FRONTDOOR variable-tail and alphabet monotonicity endpoints, and extend AX04 without a strict interior hypothesis. Derive the maximal-digit tail by applying the residual estimate to the maximal code. No new arithmetic conjecture.
+
+Next step: freeze a Lean endpoint under main-endpoints, split the actual
+construction into theorem-backed supplications, then assemble the endpoint.
+No worker authorization or compilation is implied by this record.

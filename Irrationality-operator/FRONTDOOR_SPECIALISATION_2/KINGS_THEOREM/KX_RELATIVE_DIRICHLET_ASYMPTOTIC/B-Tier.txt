@@ -1,0 +1,13 @@
+KX02 | KX_RELATIVE_DIRICHLET_ASYMPTOTIC
+STATUS: OPEN — B-Tier indexed derivation candidate
+DEPENDENCIES: FDSP_2.AX01, FDSP_2.AX02, FDSP_2.AX03
+
+EXACT MATHEMATICAL OBLIGATION
+For every nonzero finitely supported complex vector g on DirichletLIndex, there exist N>=1, a>0, J such that |A_g(j)| >= a N^(-2j) and |A_g(j+h)| <= 3 N^(-2h)|A_g(j)| for all j>=J and h>=0.
+
+DERIVATION ROUTE
+Use AX03's quantitative convergence N^(2j) A_g(j) -> a_N != 0. Take the eventual interval [|a_N|/2,3|a_N|/2] for the scaled norms. Existing AX01 and AX02 are unchanged: the x coordinate is not needed in the algebraically independent subfamily.
+
+Next step: freeze a Lean endpoint under main-endpoints, split the actual
+construction into theorem-backed supplications, then assemble the endpoint.
+No worker authorization or compilation is implied by this record.

@@ -1,0 +1,13 @@
+KX05 | KX_UNIFORM_POLYNOMIAL_EXCLUSION
+STATUS: OPEN — B-Tier indexed derivation candidate
+DEPENDENCIES: KX01, KX04, FDSP_2.AX07
+
+EXACT MATHEMATICAL OBLIGATION
+For every countable coefficient field K and b>=2, a single countable real exceptional set E subset H(b,1) excludes every polynomial relation on the L-readout simultaneously in all sigma in [0,1].
+
+DERIVATION ROUTE
+Countability of MvPolynomial DirichletLIndex K follows from countability of variables and coefficients and finite support. Embed coefficients in C; nonzero polynomials stay nonzero. Union the countable zero fibers on full codes, then take their image under the FRONTDOOR value map. Transport each interior or endpoint code to the full code family. Being outside the real image forces the transported code outside every bad fiber; no injectivity is needed for this implication.
+
+Next step: freeze a Lean endpoint under main-endpoints, split the actual
+construction into theorem-backed supplications, then assemble the endpoint.
+No worker authorization or compilation is implied by this record.

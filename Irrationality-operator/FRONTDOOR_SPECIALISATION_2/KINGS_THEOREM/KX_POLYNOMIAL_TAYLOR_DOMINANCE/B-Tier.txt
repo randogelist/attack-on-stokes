@@ -1,0 +1,13 @@
+KX03 | KX_POLYNOMIAL_TAYLOR_DOMINANCE
+STATUS: OPEN — B-Tier indexed derivation candidate
+DEPENDENCIES: KX01, KX02
+
+EXACT MATHEMATICAL OBLIGATION
+On the full code family, for a finite polynomial P over C and a zero c with nonzero gradient at its L-readout, some finite prefix cylinder of c contains no other zero.
+
+DERIVATION ROUTE
+For first difference at j, the gradient vector g is fixed at c. The leading linear difference is delta_j A_g(j)/q_j; relative domination bounds its tail by 6|A_g(j)|/(q_j w_{j+1}). Eventually this is less than half the leading term. The readout increment is O(|delta_j|/q_j); the polynomial Taylor error is O((|delta_j|/q_j)^2). Since |delta_j| <= M_j and M_j N^(2j)/q_j <= N^(2j)/(q_{j-1}w_j) -> 0, the Taylor error is smaller than the surviving linear term. Prove the estimates for a finite list of coordinates and all late first differences.
+
+Next step: freeze a Lean endpoint under main-endpoints, split the actual
+construction into theorem-backed supplications, then assemble the endpoint.
+No worker authorization or compilation is implied by this record.
