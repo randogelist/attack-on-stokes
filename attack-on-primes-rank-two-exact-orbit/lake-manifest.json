@@ -10,6 +10,42 @@
       "manifestFile": "lake-manifest.json",
       "inherited": false,
       "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AttackOnPrimesPrimeIntersection",
+      "dir": "../attack-on-primes-prime-intersection",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AttackOnPrimesSharpExtrema",
+      "dir": "../attack-on-primes-sharp-extrema",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "AttackOnPrimes",
+      "dir": "../attack-on-primes",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "NativeMathlib433",
+      "dir": "../LeanCutout/NativeMathlib/Mathlib433",
+      "manifestFile": "lake-manifest.json",
+      "inherited": true,
+      "configFile": "lakefile.toml"
     }
   ],
   "name": "AttackOnPrimesRankTwoExactOrbit",
