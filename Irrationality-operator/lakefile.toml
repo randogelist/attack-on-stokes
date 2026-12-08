@@ -105,6 +105,15 @@ globs = [
   "Frontdoor.WorkCheck",
 ]
 
+# FRONTDOOR_SPECIALISATION_2: prepared Dirichlet L-series endpoint.
+# The module remains explicitly uncompiled until an authorized native work check.
+[[lean_lib]]
+name = "FrontdoorSpecialisation2"
+roots = []
+globs = [
+  "FRONTDOOR_SPECIALISATION_2.Endpoint_uncompiled",
+]
+
 # Stable Lean-level links to native project endpoints.
 [[lean_lib]]
 name = "NativeImports"
