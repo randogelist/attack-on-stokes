@@ -1,0 +1,101 @@
+{
+  "schema": "sieg-uncompiled-native-audit-supplement-v1",
+  "branch": "main",
+  "created_from_observations_on": "2026-12-08",
+  "worker_scope": [
+    "leaner-e-01",
+    "leaner-e-02"
+  ],
+  "evidence_boundary": {
+    "native_exit_zero": "scoped_native_work_pass_only",
+    "native_work_pass_is_final_certification": false,
+    "dependency_failure_is_target_failure": false,
+    "submitted_or_queued_is_pass": false,
+    "missing_observation": "UNKNOWN"
+  },
+  "historical_batch": {
+    "source_commit": "69449e71b7a6e4444f62f7a13211cff35259c539",
+    "scheduler_commit": "e89a8a9531035eb225075ad6efef07272781c6ae",
+    "run": 47972006925,
+    "classifications": [
+      {
+        "file": "MasterPackage/AffineNativeProviderV34_uncompiled.lean",
+        "job": 147160215711,
+        "worker": "leaner-e-02",
+        "classification": "DEPENDENCY_BLOCKED_TARGET_NOT_REACHED",
+        "blocking_dependency": "MasterPackage.AffinePrimePowerNativeBoundV32",
+        "resolution_evidence": {
+          "repair_commit": "1f2a857b2f22eb69c66d50575f1ce954d965090b",
+          "downstream_target": "MasterPackage.AffineSingularSeriesConvergenceV34_uncompiled",
+          "downstream_run": 47974479307,
+          "downstream_job": 147168507590,
+          "downstream_status": "NATIVE_WORK_PASS"
+        }
+      },
+      {
+        "file": "MasterPackage/LiteralPairGramV35_uncompiled.lean",
+        "job": 147160215805,
+        "worker": "leaner-e-02",
+        "classification": "DEPENDENCY_BLOCKED_TARGET_NOT_REACHED",
+        "blocking_dependency": "MasterPackage.AffinePrimePowerNativeBoundV32",
+        "resolution_evidence": {
+          "repair_commit": "1f2a857b2f22eb69c66d50575f1ce954d965090b",
+          "downstream_target": "MasterPackage.AffineSingularSeriesConvergenceV34_uncompiled",
+          "downstream_run": 47974479307,
+          "downstream_job": 147168507590,
+          "downstream_status": "NATIVE_WORK_PASS"
+        }
+      },
+      {
+        "file": "MasterPackage/SingularSeriesEdges_uncompiled.lean",
+        "job": 147160215946,
+        "worker": "leaner-e-01",
+        "classification": "TARGET_LOCAL_LEAN_FAILURE_REPAIRED_NOT_SUBMITTED",
+        "diagnostic": "Strict positivity for the two squared denominators was not inferred by positivity at historical line 188.",
+        "repair_commit": "ea74f8470b7d3f6ad398414a9162f6a6360ad2cd",
+        "repair": [
+          "derive 0 < (p : Real) explicitly",
+          "derive 0 < (p : Real) - 1 explicitly",
+          "derive both squared-denominator facts with sq_pos_of_pos"
+        ],
+        "submission_status": "NOT_SUBMITTED_ACTIVE_CYCLE_FULL"
+      }
+    ]
+  },
+  "current_cycle": [
+    {
+      "file": "MasterPackage/ScalarGPDefect_uncompiled.lean",
+      "worker": "leaner-e-01",
+      "request": "uncompiled-scalar-gp-defect-7bd895b1-e01-r3-20261208",
+      "status": "SUBMITTED"
+    },
+    {
+      "file": "MasterPackage/WeightedGPBridge_uncompiled.lean",
+      "worker": "leaner-e-01",
+      "request": "uncompiled-weighted-gp-0025e9d8-e01-r1-20261208",
+      "status": "RUNNING_OBSERVED_ONCE"
+    },
+    {
+      "file": "MasterPackage/OnePointDenseEdges_uncompiled.lean",
+      "worker": "leaner-e-02",
+      "request": "uncompiled-one-point-dense-7bd895b1-e02-r1-20261208",
+      "status": "SUBMITTED"
+    },
+    {
+      "file": "MasterPackage/HerglotzBoundaryEdges_uncompiled.lean",
+      "worker": "leaner-e-02",
+      "request": "uncompiled-herglotz-boundary-52ce555a-e02-r2-20261208",
+      "status": "SUBMITTED"
+    }
+  ],
+  "filename_census": {
+    "status": "EXACT_CURRENT_COUNT_NOT_ESTABLISHED",
+    "reason": [
+      "main advanced repeatedly during inspection",
+      "the exact directory response exceeded the connector display window",
+      "GitHub code search lagged behind committed source additions"
+    ],
+    "policy": "Do not promote the historical 143-file registry or an indexed search count to an exact current census.",
+    "next_safe_action": "Freeze one source commit and enumerate its MasterPackage Git tree through an untruncated authenticated tree reader before replacing the registry count."
+  }
+}
