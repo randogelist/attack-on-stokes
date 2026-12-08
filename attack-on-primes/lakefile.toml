@@ -136,6 +136,12 @@ name = "FactorExtremaGibbs"
 name = "FactorExtremaGibbsWorkCheck"
 
 [[lean_lib]]
+name = "FactorExtremaMoments"
+
+[[lean_lib]]
+name = "FactorExtremaMomentsWorkCheck"
+
+[[lean_lib]]
 name = "FactorExtremaPrimeSupport"
 
 [[lean_lib]]
