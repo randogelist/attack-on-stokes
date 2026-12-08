@@ -86,7 +86,7 @@ theorem descendingFactors_sorted (n : ℕ) :
 
 /-- The two ordered lists differ only by permutation. -/
 theorem descendingFactors_perm_ascending (n : ℕ) :
-    descendingFactors n ~ ascendingFactors n := by
+    List.Perm (descendingFactors n) (ascendingFactors n) := by
   exact List.reverse_perm _
 
 /-- Both stripping directions have exactly `Ω(n)` entries. -/
@@ -191,7 +191,7 @@ def CanonicalStrippingPackage (n : ℕ) : Prop :=
   (descendingFactors n).prod = n ∧
   (ascendingFactors n).SortedLE ∧
   (descendingFactors n).SortedGE ∧
-  descendingFactors n ~ ascendingFactors n ∧
+  List.Perm (descendingFactors n) (ascendingFactors n) ∧
   n.minFac ∈ ascendingFactors n ∧
   maxPrimeFactor n ∈ descendingFactors n ∧
   (ascendingFactors n).length = Ω n ∧
