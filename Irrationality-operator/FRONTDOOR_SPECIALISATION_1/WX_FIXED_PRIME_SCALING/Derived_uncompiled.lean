@@ -70,8 +70,8 @@ theorem fixedPrimeRankLower
     apply mul_le_mul_of_nonneg_left
     · exact_mod_cast Nat.mul_le_mul_left 7 hnle
     · exact le_of_lt (W2.kappa_pos p)
-  exact hscale.trans
-    (Classical.choose_spec (W2.rank_lower p) _ h0le)
+  have hrankAll := Classical.choose_spec (W2.rank_lower p)
+  exact hscale.trans (hrankAll _ h0le)
 
 /-- The dimensions are positive along the selected truncation. -/
 theorem fixedPrimeDimension_pos
@@ -114,8 +114,15 @@ theorem fixedPrimeDimension_tendsto
       have hscale :
           (7 * W2.kappa p) * (n : ℝ) ≤
             W2.kappa p * ((7 * (n + 1) : ℕ) : ℝ) := by
-        push_cast
-        nlinarith [W2.kappa_pos p, hsucc]
+        calc
+          (7 * W2.kappa p) * (n : ℝ) =
+              W2.kappa p * ((7 * n : ℕ) : ℝ) := by
+                push_cast
+                ring
+          _ ≤ W2.kappa p * ((7 * (n + 1) : ℕ) : ℝ) := by
+            apply mul_le_mul_of_nonneg_left
+            · exact_mod_cast Nat.mul_le_mul_left 7 (Nat.le_succ n)
+            · exact (W2.kappa_pos p).le
       exact hscale.trans (fixedPrimeRankLower P W1 W2 p n)
     · exact hlinear
   refine Filter.tendsto_atTop.2 ?_
