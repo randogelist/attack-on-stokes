@@ -59,31 +59,34 @@ No V17 pass is inferred from source or request publication.
 ### Current source frontier
 
 ```lean
-MasterPackage.PublicFrontdoorV18.
-  NATIVE_CAYLEY_MASTER_PACKAGE_GENUINE_HERGLOTZ_RECIPROCAL_TAIL_PUBLIC_CONDITIONAL_CLOSURE_V18
+MasterPackage.PublicFrontdoorV19.
+  NATIVE_CAYLEY_MASTER_PACKAGE_GENUINE_HERGLOTZ_COEFFICIENT_EXPANSION_PUBLIC_CONDITIONAL_CLOSURE_V19
 
-MasterPackage.FrontierV10.
-  NATIVE_CAYLEY_MASTER_FRONTIER_V10_CLOSES_V18
+MasterPackage.FrontierV11.
+  NATIVE_CAYLEY_MASTER_FRONTIER_V11_CLOSES_V19
 ```
 
 Prepared audit binding:
 
 ```text
-source:    065401917c9751e36f682789cab593082c77017b
-target:    +MasterPackage.CurrentTopDownAuditV18:leanArts
+source:    d3c9dac4d83e7cd094829a0f20f473ab8d2112bd
+target:    +MasterPackage.CurrentTopDownAuditV19:leanArts
 request:   NOT SUBMITTED
 terminal:  UNKNOWN
 ```
 
-The bounded `sieg-` cyclic lane is still occupied by active generation
-`axlink-r5`, and no new exact ordinary-worker assignment was supplied. V18 is
+The bounded `sieg-` cyclic lane remains occupied by active generation
+`axlink-r5`, and no new exact ordinary-worker assignment was supplied. V19 is
 therefore source-prepared and unverified rather than queued or running.
 
 Classification:
 
 ```text
-B_TIER_GENUINE_HERGLOTZ_RECIPROCAL_TAIL_PREPARED_UNVERIFIED
+B_TIER_GENUINE_HERGLOTZ_COEFFICIENT_EXPANSION_PREPARED_UNVERIFIED
 ```
+
+V18 remains a preserved intermediate source generation. V19 supersedes its
+unit-normalized reciprocal tail and independently supplied finite truncations.
 
 ---
 
@@ -146,8 +149,7 @@ GP/HVR coordinate-identification packet occurs in the current frontier.
 
 ## Genuine Herglotz semantics
 
-The historical `HerglotzData` object stores arbitrary complex profiles and a
-pointwise target but does not state the analytic Herglotz conditions. V18 uses:
+The current front door uses:
 
 ```lean
 MasterPackage.GenuineHerglotz.GenuineHerglotzData
@@ -160,13 +162,13 @@ analyticity on {z : ℂ | 0 < z.im}
 nonnegative imaginary part on that upper half-plane
 ```
 
-The old carrier is now used only as a forgetful convergence interface. Hence a
-formal profile cannot enter the current front door merely by being a complex
-function with pointwise limits.
+The historical `HerglotzData` carrier is used only as the forgetful convergence
+interface. An arbitrary complex profile with pointwise limits does not satisfy
+the current public theorem type.
 
 ---
 
-## Reciprocal BKQR/Herglotz tails
+## Explicit BKQR coefficient expansion
 
 Exact marked-coordinate sampling proves:
 
@@ -174,41 +176,58 @@ Exact marked-coordinate sampling proves:
 HerglotzAt -> BKQRAt
 ```
 
-The reverse direction is reconstructed from finite BKQR-coordinate profiles.
-V17 required an abstract scalar majorant with an explicit epsilon-form limit.
-V18 replaces that convergence field by the concrete rate:
+The reverse direction is reconstructed from one visible expansion:
+
+```lean
+BKQRHerglotzCoefficientExpansion
+```
+
+with coefficient functions:
 
 ```text
-profile error <= 1 / (N + 1), uniformly in the cutoff
-target error  <= 1 / (N + 1)
+plusCoeff  : ℂ -> ℕ -> ℂ
+minusCoeff : ℂ -> ℕ -> ℂ
 ```
 
-The theorem:
+The `N`th profile and target approximations are definitionally:
+
+```text
+sum over m < N of plusCoeff(z,m)  * plusMoment(m)
++
+sum over m < N of minusCoeff(z,m) * minusMoment(m)
+```
+
+Therefore every fixed truncation is automatically a
+`FiniteBKQRHerglotzRepresentation`; no separate finite-representation packet is
+a frontier field.
+
+The remaining analytic estimate is:
+
+```text
+profile remainder <= C / (N + 1), uniformly in the cutoff
+target remainder  <= C / (N + 1)
+0 <= C
+```
+
+The standard reciprocal limit proves this rate tends to zero and supplies the
+V17 scalar-majorant and V16 uniform-truncation interfaces. Consequently:
 
 ```lean
-HerglotzReciprocalTailData.toTailMajorantData
+BKQR_AT_TO_HERGLOTZ_AT_OF_COEFFICIENT_EXPANSION
 ```
 
-uses `tendsto_one_div_add_atTop_nhds_zero_nat` to derive the complete V17
-majorant object. Consequently:
-
-```lean
-BKQR_AT_TO_HERGLOTZ_AT_OF_RECIPROCAL_TAIL
-```
-
-is theoremic once each finite truncation has an exact finite BKQR-coordinate
-representation.
+is theoremic from those displayed remainder estimates.
 
 ---
 
-## Current V10 frontier
+## Current V11 frontier
 
 ```text
 1. Six concrete AHVR sector obligations
 2. AHVR <-> canonical GP, sector by sector
 3. Exact BKQR/Herglotz marked-coordinate sampling
-4. Finite profile and target truncations satisfying the explicit
-   reciprocal rate 1 / (N + 1)
+4. One explicit plus/minus coefficient expansion with
+   C/(N+1) profile and target remainder estimates
 ```
 
 The following are no longer frontier fields:
@@ -218,6 +237,8 @@ GP/HVR coordinate-identification packet
 opaque Herglotz-to-BKQR implication
 opaque BKQR-to-Herglotz reconstruction provider
 abstract scalar tail-convergence proof
+independently supplied finite profile representations
+unit-normalized reciprocal constant
 semantically unconstrained Herglotz target
 ```
 
@@ -252,9 +273,9 @@ These equivalences and implications do not inhabit an open Challenger.
 ```text
 V9 native work pass:        ESTABLISHED
 V17 request:                SUBMITTED; TERMINAL UNKNOWN
-V18 source:                 PUBLISHED
-V18 request:                NOT SUBMITTED
-V18 native work pass:       NOT ESTABLISHED
+V19 source:                 PUBLISHED
+V19 request:                NOT SUBMITTED
+V19 native work pass:       NOT ESTABLISHED
 final certification:        NONE
 database admission:         NONE
 theorem-binary publication: NONE
