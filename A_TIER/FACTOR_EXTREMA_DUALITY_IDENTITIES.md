@@ -13,6 +13,7 @@ Primary sources:
 attack-on-primes/FactorExtrema.lean
 attack-on-primes/DivisorComplement.lean
 attack-on-primes/FactorExtremaMellin.lean
+attack-on-primes/FactorExtremaGibbs.lean
 attack-on-primes/FactorExtremaPrimeSupport.lean
 attack-on-primes/FactorExtremaStructural.lean
 ```
@@ -269,7 +270,63 @@ MELLIN_EXTREMA_DUALITY.
 
 ---
 
-## 7. Tropical prime-support laws
+## 7. Gibbs reflection under complementation
+
+Normalize the divisor Mellin weights to a probability mass:
+
+```text
+p_{n,s}(d)
+  = d^(-s) / D_n(s).
+```
+
+For every positive `n`, the masses are nonnegative and sum to one:
+
+```lean
+gibbsMass_nonneg;
+gibbsMass_sum_one.
+```
+
+Divisor complementation transports the `s`-law to the `-s`-law exactly:
+
+```lean
+GIBBS_MASS_COMPLEMENT:
+  p_{n,s}(n/d) = p_{n,-s}(d).
+```
+
+Let
+
+```text
+E_n(s) = sum_{d|n} p_{n,s}(d) log d.
+```
+
+Then the expectation is reflected around `1/2 log n`:
+
+```lean
+LOG_DIVISOR_EXPECTATION_REFLECTION:
+  E_n(s) + E_n(-s) = log n.
+```
+
+At the unbiased point:
+
+```lean
+LOG_DIVISOR_EXPECTATION_ZERO:
+  E_n(0) = (log n)/2.
+```
+
+The bundled universal theorem is:
+
+```lean
+GIBBS_COMPLEMENT_DUALITY:
+  0 < n -> GibbsComplementDuality n.
+```
+
+This is the measure-level form of the divisor Mellin functional equation. It
+states exact transport of the normalized law, not merely equality of partition
+functions.
+
+---
+
+## 8. Tropical prime-support laws
 
 Prime support converts multiplication into finite-set union. Its least and
 greatest endpoints therefore convert multiplication into `min` and `max`.
@@ -297,7 +354,7 @@ support endpoint.
 
 ---
 
-## 8. Power invariance and prime-power collapse
+## 9. Power invariance and prime-power collapse
 
 Positive powers do not change prime support:
 
@@ -340,7 +397,7 @@ The width is an exact structural diagnostic of collapse of prime support.
 
 ---
 
-## 9. Universal structural capstone
+## 10. Universal structural capstone
 
 For every `n > 1`, `STRUCTURAL_FACTOR_EXTREMA` assembles:
 
@@ -351,6 +408,7 @@ greatest prime atom;
 greatest proper divisor;
 least and greatest prime coatoms;
 Mellin reflection and kernel gauge;
+Gibbs complement duality;
 prime-power collapse criterion.
 ```
 
@@ -363,11 +421,12 @@ UNIVERSAL_STRUCTURAL_FACTOR_THEORY
 adds the tropical multiplication laws for all nontrivial factors.
 
 This package is universal and example-free. It contains no Mersenne-specific,
-record-prime, progression, probabilistic, or asymptotic assumption.
+record-prime, progression, probabilistic-conjecture, or asymptotic assumption.
+The Gibbs object is an exact finite probability law on divisors.
 
 ---
 
-## 10. Relation to the analytic `minFac` GP package
+## 11. Relation to the analytic `minFac` GP package
 
 The factor-extrema and analytic-GP packages expose complementary structures:
 
@@ -376,6 +435,7 @@ factor-extrema package:
   divisor lattice order reversal;
   atom/coatom geometry;
   Mellin reflection;
+  Gibbs reflection;
   tropical multiplication laws;
   prime-power support width;
 
@@ -387,13 +447,14 @@ analytic minFac package:
   logarithmic slope.
 ```
 
-The Mellin minimum kernel and the analytic divisor partition function are both
-finite sums over nontrivial divisors, but the current source packages do not
-claim a new computational-compression theorem from their combination.
+The factor-extrema Gibbs law ranges over all positive divisors and is reflected
+by `s ↦ -s`; the analytic minFac Gibbs law concentrates on nontrivial divisors
+as the inverse temperature tends to infinity. The current source packages do
+not claim a computational-compression theorem from combining them.
 
 ---
 
-## 11. Strength classification
+## 12. Strength classification
 
 | Identity | Class | Boundary |
 |---|---|---|
@@ -403,25 +464,18 @@ claim a new computational-compression theorem from their combination.
 | greatest-prime / least-coatom duality | exact universal theorem | No selected integer. |
 | Mellin reflection | exact finite functional equation | No analytic continuation. |
 | kernel gauge | exact positive diagonal equivalence | Does not establish computational equivalence. |
+| Gibbs mass complement | exact finite probability transport | No sampling-complexity claim. |
+| logarithmic expectation reflection | exact measure identity | No limiting or asymptotic premise. |
 | tropical product laws | exact universal theorem | Inputs nontrivial. |
 | prime-power endpoint collapse | exact reversible criterion | Structural classification only. |
 | structural capstone | exact universal source theorem | Prepared source, not a native pass. |
 
 ---
 
-## 12. Evidence boundary
+## 13. Evidence boundary
 
-The current branch registers separate Lake libraries:
-
-```text
-DivisorComplement;
-DivisorComplementWorkCheck;
-FactorExtrema;
-FactorExtremaMellin;
-FactorExtremaPrimeSupport;
-FactorExtremaStructural.
-```
-
-Registration in the Lake file is source preparation. No assistant-local Lean,
-Lake, kernel audit, hashing, worker assignment, status polling, or evidence
-promotion was performed for this atlas.
+The current branch registers separate Lake libraries for divisor complement,
+factor extrema, Mellin, Gibbs, prime support, and the structural capstone.
+Registration in the Lake file and inclusion in the source capstone are source
+preparation. No assistant-local Lean, Lake, kernel audit, hashing, worker
+assignment, status polling, or evidence promotion was performed for this atlas.
