@@ -1,4 +1,4 @@
-import FactorExtremaMonsterSquarefreeCount_uncompiled
+import FactorExtremaMonsterPrimePowerCount_uncompiled
 import Mathlib.Data.Nat.Choose.Multinomial
 import Mathlib.NumberTheory.ArithmeticFunction.Misc
 
@@ -18,7 +18,8 @@ proposition `MultinomialEnumerationBridge`, asserting that the deduplicated
 No inhabitant of the bridge is postulated or manufactured here.  All exact
 path-cardinality consequences consume it as an explicit hypothesis.  Thus this
 module is a conditional formal closure of the general multinomial count, while
-the squarefree factorial specialization remains unconditional.
+the squarefree factorial and prime-power singleton sectors remain
+unconditional.
 
 The filename is deliberately marked `_uncompiled`.  Prepared source is not a
 native work pass, final certification, database admission, published binary,
@@ -173,11 +174,11 @@ theorem MONSTER_THEOREM_MULTINOMIAL_COUNT_FROM_BRIDGE
     UniversalMultinomialPermutationCountTheory :=
   MULTINOMIAL_ENUMERATION_BRIDGE_IFF_EXPLICIT.mp bridge
 
-/-- Conditional capstone.  It records the already unconditional squarefree
-count and finite orbit together with the one general enumeration bridge and its
+/-- Conditional capstone.  It records the already unconditional squarefree and
+prime-power sectors together with the one general enumeration bridge and its
 universal consequence. -/
 structure MonsterMultinomialConditionalPackage : Prop where
-  squarefreeTerminal : MonsterSquarefreeCountTerminalPackage
+  extremalCountTerminal : MonsterExtremalCountTerminalPackage
   enumerationBridge : MultinomialEnumerationBridge
   universalMultinomialCount : UniversalMultinomialPermutationCountTheory
 
@@ -186,7 +187,7 @@ bridge. -/
 theorem MONSTER_THEOREM_MULTINOMIAL_CONDITIONAL_ROOT
     (bridge : MultinomialEnumerationBridge) :
     MonsterMultinomialConditionalPackage where
-  squarefreeTerminal := MONSTER_THEOREM_SQUAREFREE_COUNT_TERMINAL_ROOT
+  extremalCountTerminal := MONSTER_THEOREM_EXTREMAL_COUNT_TERMINAL_ROOT
   enumerationBridge := bridge
   universalMultinomialCount :=
     MONSTER_THEOREM_MULTINOMIAL_COUNT_FROM_BRIDGE bridge
