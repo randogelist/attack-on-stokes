@@ -16,6 +16,7 @@ open ZeroLineSectorGPRib
 open ZeroLineArithmeticGPRib
 open AHVRCanonicalGPBridgeV25
 open MasterObligationsV5
+open PublicFrontdoorV21
 open PublicFrontdoorV25
 open NativeCayleyMinimalAX
 
