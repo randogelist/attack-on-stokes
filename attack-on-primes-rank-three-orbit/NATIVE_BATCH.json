@@ -1,0 +1,72 @@
+{
+  "schema": "factor-extrema-monster-rank-three-orbit-native-batch-v1",
+  "classification": "PREPARED_UNSUBMITTED_NATIVE_BATCH",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "source_commit": "TO_BE_FROZEN_AT_SUBMISSION",
+  "package": "attack-on-primes-rank-three-orbit",
+  "foundation": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "parent_package": "../attack-on-primes-rank-two-exact-orbit",
+    "compatible_native_cache_required": true
+  },
+  "target": {
+    "name": "rank_three_orbit",
+    "lake_target": "+FactorExtremaMonsterRankThreeOrbitWorkCheck_uncompiled:leanArts",
+    "source": "attack-on-primes/FactorExtremaMonsterRankThreeOrbit_uncompiled.lean",
+    "work_check": "attack-on-primes/FactorExtremaMonsterRankThreeOrbitWorkCheck_uncompiled.lean",
+    "classification_on_exit_zero": "RANK_THREE_ORBIT_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+    "required_roots": [
+      "FactorExtrema.Monster.distinctPermutationCount_three_all_equal",
+      "FactorExtrema.Monster.distinctPermutationCount_three_two_one",
+      "FactorExtrema.Monster.distinctPermutationCount_three_one_two",
+      "FactorExtrema.Monster.distinctPermutationCount_three_two_tail",
+      "FactorExtrema.Monster.distinctPermutationCount_three_pairwise_distinct",
+      "FactorExtrema.Monster.distinctPermutationCount_three_trichotomy",
+      "FactorExtrema.Monster.rankThree_permutationCount_trichotomy",
+      "FactorExtrema.Monster.rankThree_permutationCount_eq_one_iff_primePower",
+      "FactorExtrema.Monster.rankThree_permutationCount_eq_three_iff_mixed",
+      "FactorExtrema.Monster.rankThree_permutationCount_eq_six_iff_squarefree",
+      "FactorExtrema.Monster.rankThree_not_prime",
+      "FactorExtrema.Monster.rankThree_structural_trichotomy",
+      "FactorExtrema.Monster.rankThree_orderedPrimeFactorization_card_trichotomy",
+      "FactorExtrema.Monster.rankThree_peelPath_card_trichotomy",
+      "FactorExtrema.Monster.rankThree_wellFoundedPeelPath_card_trichotomy",
+      "FactorExtrema.Monster.rankThree_mixed_peelPath_card_eq_three",
+      "FactorExtrema.Monster.rankThree_squarefree_peelPath_card_eq_six",
+      "FactorExtrema.Monster.MONSTER_THEOREM_RANK_THREE_PATH_ORBIT_ROOT",
+      "FactorExtrema.Monster.MONSTER_THEOREM_RANK_THREE_ORBIT_TERMINAL_ROOT"
+    ]
+  },
+  "execution_authority": {
+    "worker_assignment_required": true,
+    "assigned_workers": [],
+    "requests_created": false,
+    "requests_submitted": false,
+    "assistant_local_lean_or_lake": false,
+    "github_hosted_lean": false,
+    "fallback": null
+  },
+  "acceptance_policy": {
+    "exact_request_binding_required": true,
+    "native_finished_required": true,
+    "exit_code_zero_required": true,
+    "complete_declaration_readout_required": true,
+    "complete_axiom_readout_required": true,
+    "sorryAx_allowed": false,
+    "project_research_axiom_allowed": false,
+    "unreviewed_axiom_allowed": false,
+    "missing_or_stale_observation": "UNKNOWN"
+  },
+  "evidence_boundary": {
+    "prepared_code_is_verified_proof": false,
+    "lake_registration_is_native_verification": false,
+    "native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "published_binary": false,
+    "a_tier_promotion": false,
+    "provider_pin_changed": false,
+    "project_goal_changed": false
+  }
+}
