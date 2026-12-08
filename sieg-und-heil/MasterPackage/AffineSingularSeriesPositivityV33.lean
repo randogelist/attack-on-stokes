@@ -300,7 +300,12 @@ theorem NATIVE_AFFINE_PRIME_POWER_STRIPPING :
 /-- Literal twin system with two distinct forms. -/
 theorem twin_forms_card :
     (pairPattern 2).toAffineSystem.forms.card = 2 := by
-  decide
+  change (({0, 2} : Finset ℕ).image
+    (fun a => (⟨1, a⟩ : AffineForm))).card = 2
+  rw [Finset.card_image_of_injective]
+  · exact Finset.card_pair (by omega : (0 : ℕ) ≠ 2)
+  · intro a b hab
+    exact congrArg AffineForm.intercept hab
 
 /-- Zero is killed by the first form of the twin pattern. -/
 theorem twin_zero_is_root (p : ℕ) (hp : p.Prime) :
@@ -357,7 +362,8 @@ theorem twin_root_count_odd_prime (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
     · exact twin_second_root p hp3
   have hc := Finset.card_le_card hsub
   have hne : (0 : ℕ) ≠ p - 2 := by omega
-  simpa [hne] using hc
+  rw [Finset.card_pair hne] at hc
+  exact hc
 
 /-- Exact factor at the exceptional prime 2. -/
 theorem twin_factor_two :
