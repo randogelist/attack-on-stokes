@@ -1,0 +1,57 @@
+import MasterPackage.FrontierV14
+
+set_option autoImplicit false
+
+/-!
+# Current MASTER_PACKAGE top-down audit V22
+
+This audit follows the current four-sector-bridge source path:
+
+* explicit future-twin GP trace;
+* explicit Goldbach prefix-validity GP trace;
+* canonical common moment tower overriding exactly those two sectors;
+* four remaining AHVR/canonical-GP bridges;
+* native Cayley structural carrier;
+* canonical GP/HVR and theoremic HVR/BKQR ribs;
+* genuine interpolating Herglotz series.
+-/
+
+#check MasterPackage.TwinSectorGPRib.TWIN_PRIME_IFF_TWIN_TRACE
+#check MasterPackage.TwinSectorGPRib.TWIN_GP_TAIL_IFF_TWIN_TRACE
+#check MasterPackage.TwinSectorGPRib.AHVR_TWIN_IFF_CANONICAL_GP_WITH_TWIN_TAIL
+
+#check MasterPackage.GoldbachSectorGPRib.GOLDBACH_SECTOR_IFF_PREFIX_TRACE
+#check MasterPackage.GoldbachSectorGPRib.GOLDBACH_TRACE_IFF_CANONICAL_GP
+#check MasterPackage.GoldbachSectorGPRib.AHVR_TWIN_IFF_COMBINED_CANONICAL_GP
+#check MasterPackage.GoldbachSectorGPRib.AHVR_GOLDBACH_IFF_COMBINED_CANONICAL_GP
+
+#check MasterPackage.AHVRCanonicalGPBridgeV22.FourSectorAHVRCanonicalGPBridges.toPointwise
+#check MasterPackage.AHVRCanonicalGPBridgeV22.TWIN_AND_GOLDBACH_ARE_THEOREMIC
+
+#check MasterPackage.CanonicalGPHVRRib.CANONICAL_GP_TRACE_MOMENT_IFF_HVR_MOMENT
+#check MasterPackage.MomentBKQRRib.HVR_MOMENT_IFF_DERIVED_BKQR
+#check MasterPackage.InterpolatingSeriesBKQRHerglotzRib.BKQR_FORMULATION_IFF_HERGLOTZ_FORMULATION_OF_INTERPOLATING_SERIES
+
+#check MasterPackage.PublicFrontdoorV22.MASTER_PACKAGE_FOUR_SECTOR_BRIDGE_PUBLIC_CONDITIONAL_CLOSURE_V22
+#check MasterPackage.PublicFrontdoorV22.NATIVE_CAYLEY_MASTER_PACKAGE_FOUR_SECTOR_BRIDGE_PUBLIC_CONDITIONAL_CLOSURE_V22
+
+#check MasterPackage.FrontierV14.MASTER_FRONTIER_V14_CLOSES_V22
+#check MasterPackage.FrontierV14.NATIVE_CAYLEY_MASTER_FRONTIER_V14_CLOSES_V22
+
+#print axioms MasterPackage.TwinSectorGPRib.TWIN_PRIME_IFF_TWIN_TRACE
+#print axioms MasterPackage.TwinSectorGPRib.TWIN_GP_TAIL_IFF_TWIN_TRACE
+#print axioms MasterPackage.TwinSectorGPRib.AHVR_TWIN_IFF_CANONICAL_GP_WITH_TWIN_TAIL
+
+#print axioms MasterPackage.GoldbachSectorGPRib.GOLDBACH_SECTOR_IFF_PREFIX_TRACE
+#print axioms MasterPackage.GoldbachSectorGPRib.GOLDBACH_TRACE_IFF_CANONICAL_GP
+#print axioms MasterPackage.GoldbachSectorGPRib.AHVR_TWIN_IFF_COMBINED_CANONICAL_GP
+#print axioms MasterPackage.GoldbachSectorGPRib.AHVR_GOLDBACH_IFF_COMBINED_CANONICAL_GP
+
+#print axioms MasterPackage.AHVRCanonicalGPBridgeV22.FourSectorAHVRCanonicalGPBridges.toPointwise
+#print axioms MasterPackage.AHVRCanonicalGPBridgeV22.TWIN_AND_GOLDBACH_ARE_THEOREMIC
+
+#print axioms MasterPackage.PublicFrontdoorV22.MASTER_PACKAGE_FOUR_SECTOR_BRIDGE_PUBLIC_CONDITIONAL_CLOSURE_V22
+#print axioms MasterPackage.PublicFrontdoorV22.NATIVE_CAYLEY_MASTER_PACKAGE_FOUR_SECTOR_BRIDGE_PUBLIC_CONDITIONAL_CLOSURE_V22
+
+#print axioms MasterPackage.FrontierV14.MASTER_FRONTIER_V14_CLOSES_V22
+#print axioms MasterPackage.FrontierV14.NATIVE_CAYLEY_MASTER_FRONTIER_V14_CLOSES_V22
