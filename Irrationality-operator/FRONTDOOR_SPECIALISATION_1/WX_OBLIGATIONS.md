@@ -149,17 +149,23 @@ The Jacobian entries are exactly
 \left(\frac1{z_0-t}-\mathscr R_{p_i,c}(z_0)\right)d\nu_{p_i}(t).
 \]
 
-A sufficient measure formulation is: for almost every frozen complement, there is a point in the selected real digit block box at which the centered signed covariance measures
+A useful intermediate measure condition for WX05-M is: for almost every full code, the centered signed covariance measures
 
 \[
 d\sigma_{p_i,c,z_0}(t)=
 \frac{1}{C_{p_i,c}}
-\left(\frac1{z_0-t}-\mathscr R_{p_i,c}(z_0)\right)d\nu_{p_i}(t),
+\left(\frac1{z_0-t}-\mathscr R_{p_i,c}(z_0)\right)d\nu_{p_i}(t)
 \]
 
-are linearly independent as signed measures, with no atom at zero. The Hausdorff moment uniqueness argument then gives full rank among arbitrarily late moment vectors.
+are linearly independent as signed measures and have no atom at zero. The Hausdorff moment uniqueness argument then gives spanning of every late moment tail for that full code. Finite-dimensional selection produces a code-dependent block \(J(c,n)\) with nonzero determinant at the code's own digit values.
 
-The required independence must be derived from the prime-local construction. It is not supplied by positivity alone. The selected block must be fixed from the prime tuple, evaluation point, and lower cutoff before the complementary digits are sampled; this fixed-block quantifier is what permits the uniform Fubini/Schwartz–Zippel bound. Pointwise linear independence of covariance measures for each complement only supplies a complement-dependent late block. Uniformizing that choice to a single block valid for almost every complement is a separate part of WX05.
+This does not establish the fixed-block RankBlock contract. The selected block may depend on its own digits, so conditioning on its complement is not justified. WX05 is therefore split into three obligations:
+
+- **WX05-M:** prime covariance-measure independence and pointwise-code moment-tail spanning;
+- **WX05-L:** a measurable leave-one-block-out selector determined by the complementary digits;
+- **WX05-U:** one fixed late block for almost every complement, or a finite-cover alternative with the conditional product-measure estimate needed by WX06.
+
+The exact native package index and proof design are in [B_TIER_NATIVE_INDEX.md](WX_PRIME_COVARIANCE_MOMENT_RANK/B_TIER_NATIVE_INDEX.md) and [PROOF_DESIGN.md](WX_PRIME_COVARIANCE_MOMENT_RANK/PROOF_DESIGN.md). The pointwise finite-dimensional selection source is [MomentTailSelection_uncompiled.lean](WX_PRIME_COVARIANCE_MOMENT_RANK/MomentTailSelection_uncompiled.lean). It is registered but uncompiled.
 
 ## WX06 — WX_FRONTDOOR_FINITE_BLOCK_DOMINANCE
 
