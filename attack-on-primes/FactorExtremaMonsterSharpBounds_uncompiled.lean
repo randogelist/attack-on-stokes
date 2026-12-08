@@ -6,7 +6,7 @@ import Mathlib.Data.Multiset.Dedup
 
 The finite-orbit layer gives
 
-`1 ≤ primeFactorPermutationCount n ≤ (Ω n)!`.
+`1 ≤ primeFactorPermutationCount n ≤ Nat.factorial (Ω n)`.
 
 This module identifies the upper equality case exactly.  Deduplication preserves
 the full length of a list precisely when that list is noduplicated;
@@ -44,9 +44,9 @@ theorem toFinset_card_eq_length_iff_nodup
 when the source list has no repeated entries. -/
 theorem distinctPermutationCount_eq_factorial_iff_nodup
     {α : Type*} [DecidableEq α] (l : List α) :
-    distinctPermutationCount l = l.length! ↔ l.Nodup := by
+    distinctPermutationCount l = Nat.factorial (l.length) ↔ l.Nodup := by
   calc
-    distinctPermutationCount l = l.length! ↔
+    distinctPermutationCount l = Nat.factorial (l.length) ↔
         l.permutations.toFinset.card = l.permutations.length := by
       rw [distinctPermutationCount, List.length_permutations]
     _ ↔ l.permutations.Nodup :=
@@ -56,7 +56,7 @@ theorem distinctPermutationCount_eq_factorial_iff_nodup
 /-- Universal positive lower bound and factorial upper bound. -/
 theorem primeFactorPermutationCount_bounds (n : ℕ) :
     1 ≤ primeFactorPermutationCount n ∧
-      primeFactorPermutationCount n ≤ (Ω n)! := by
+      primeFactorPermutationCount n ≤ Nat.factorial (Ω n) := by
   exact ⟨primeFactorPermutationCount_pos n,
     primeFactorPermutationCount_le_factorial n⟩
 
@@ -64,13 +64,14 @@ theorem primeFactorPermutationCount_bounds (n : ℕ) :
 squarefree sector. -/
 theorem primeFactorPermutationCount_eq_factorial_iff_squarefree
     {n : ℕ} (hn : n ≠ 0) :
-    primeFactorPermutationCount n = (Ω n)! ↔ Squarefree n := by
+    primeFactorPermutationCount n = Nat.factorial (Ω n) ↔
+      Squarefree n := by
   have hcount :=
     distinctPermutationCount_eq_factorial_iff_nodup
       (Stripping.ascendingFactors n)
   rw [Stripping.ascendingFactors_length] at hcount
   calc
-    primeFactorPermutationCount n = (Ω n)! ↔
+    primeFactorPermutationCount n = Nat.factorial (Ω n) ↔
         (Stripping.ascendingFactors n).Nodup := by
       simpa [primeFactorPermutationCount,
         distinctPermutationCount] using hcount
@@ -81,7 +82,7 @@ theorem primeFactorPermutationCount_eq_factorial_iff_squarefree
 /-- Outside the squarefree sector the factorial upper bound is strict. -/
 theorem primeFactorPermutationCount_lt_factorial_of_not_squarefree
     {n : ℕ} (hn : n ≠ 0) (hnot : ¬Squarefree n) :
-    primeFactorPermutationCount n < (Ω n)! := by
+    primeFactorPermutationCount n < Nat.factorial (Ω n) := by
   apply lt_of_le_of_ne (primeFactorPermutationCount_le_factorial n)
   intro heq
   exact hnot
@@ -91,7 +92,7 @@ theorem primeFactorPermutationCount_lt_factorial_of_not_squarefree
 squarefree nonzero naturals. -/
 theorem orderedPrimeFactorization_card_eq_factorial_iff_squarefree
     (n : ℕ) [NeZero n] :
-    Fintype.card (OrderedPrimeFactorization n) = (Ω n)! ↔
+    Fintype.card (OrderedPrimeFactorization n) = Nat.factorial (Ω n) ↔
       Squarefree n := by
   rw [orderedPrimeFactorization_card_eq_count]
   exact primeFactorPermutationCount_eq_factorial_iff_squarefree
@@ -101,7 +102,7 @@ theorem orderedPrimeFactorization_card_eq_factorial_iff_squarefree
 nonzero naturals. -/
 theorem peelPath_card_eq_factorial_iff_squarefree
     (n : ℕ) [NeZero n] :
-    Fintype.card (PeelPath n) = (Ω n)! ↔ Squarefree n := by
+    Fintype.card (PeelPath n) = Nat.factorial (Ω n) ↔ Squarefree n := by
   rw [peelPath_card_eq_count]
   exact primeFactorPermutationCount_eq_factorial_iff_squarefree
     (NeZero.ne n)
@@ -110,7 +111,7 @@ theorem peelPath_card_eq_factorial_iff_squarefree
 squarefree nonzero naturals. -/
 theorem wellFoundedPeelPath_card_eq_factorial_iff_squarefree
     (n : ℕ) [NeZero n] :
-    Fintype.card (WellFoundedPeelPath n) = (Ω n)! ↔
+    Fintype.card (WellFoundedPeelPath n) = Nat.factorial (Ω n) ↔
       Squarefree n := by
   rw [wellFoundedPeelPath_card_eq_count]
   exact primeFactorPermutationCount_eq_factorial_iff_squarefree
@@ -126,9 +127,10 @@ theorem primePower_attains_lower_path_bound
 def UniversalSharpPathCountBoundsTheory : Prop :=
   (∀ n : ℕ,
     1 ≤ primeFactorPermutationCount n ∧
-      primeFactorPermutationCount n ≤ (Ω n)!) ∧
+      primeFactorPermutationCount n ≤ Nat.factorial (Ω n)) ∧
   (∀ n : ℕ, n ≠ 0 →
-    (primeFactorPermutationCount n = (Ω n)! ↔ Squarefree n)) ∧
+    (primeFactorPermutationCount n = Nat.factorial (Ω n) ↔
+      Squarefree n)) ∧
   (∀ n : ℕ, IsPrimePow n →
     primeFactorPermutationCount n = 1)
 
