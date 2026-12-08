@@ -7,6 +7,7 @@ noncomputable section
 namespace MasterPackage.PublicFrontdoorV28
 
 open LanglandsAssembly
+open SectorIdentityMinimal
 open MomentBKQRRib
 open InterpolatingSeriesBKQRHerglotzRib
 open GenuineHerglotz
