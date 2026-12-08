@@ -1,0 +1,31 @@
+{
+  "schema": "sieg-und-heil-public-frontdoor-v27",
+  "classification": "B_TIER_ONE_GP_MASTER_PREPARED_UNVERIFIED",
+  "generic_theorem": "MasterPackage.PublicFrontdoorV27.MASTER_PACKAGE_ONE_GP_MASTER_PUBLIC_CONDITIONAL_CLOSURE_V27",
+  "native_cayley_theorem": "MasterPackage.PublicFrontdoorV27.NATIVE_CAYLEY_MASTER_PACKAGE_ONE_GP_MASTER_PUBLIC_CONDITIONAL_CLOSURE_V27",
+  "root_reduction": {
+    "six_named_sector_inputs_removed": true,
+    "replacement": "one common explicit GP formulation",
+    "gp_iff_six_ahvr_sectors": "MasterPackage.GPMasterInputV27.EXPLICIT_GP_IFF_SIX_SECTORS",
+    "sectorwise_equivalence_inputs": 0
+  },
+  "explicit_providers": [
+    "complete countable presentation of all universal nontrivial zeros",
+    "character-wise sharp AHVRPNT endpoint",
+    "complete countable presentation of literal primitive-character/test reconstruction tasks",
+    "eligible affine singular-series multiplicability"
+  ],
+  "remaining_explicit_frontiers": [
+    "one common GP master formulation over all six provider-defined coordinates",
+    "one genuine interpolating BKQR/Herglotz series"
+  ],
+  "evidence": {
+    "source_commit": "b00383a5594453ce44034e18cf023a5e24e94547",
+    "target": "+MasterPackage.CurrentTopDownAuditV27:leanArts",
+    "native_work_check": "NOT_SUBMITTED",
+    "submission_obstruction": "bounded cyclic generation master-v22-r4 is active; its immutable request was published but no scheduler run was visible at the immediate read",
+    "final_certification": "NONE",
+    "database_admission": "NONE",
+    "theorem_binary_publication": "NONE"
+  }
+}
