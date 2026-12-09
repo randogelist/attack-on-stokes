@@ -1,0 +1,403 @@
+THE_END_OF_RH
+RH-FAMILY-TREE / DOWNWARDS_CHAIN_PACKAGE
+Version: 1.0 | Date: 2026-12-09
+Branch: main | Tier: B-Tier (conditional analytical derivation)
+Mathematical source baseline: ca1812017981fdd3480d12334c32c5f656a43b8d
+Workflow observation: workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78 (NOTE-0051).
+No consumer pin adoption. Existing macro goal MMSM_ALL_DIMENSIONS_BOTH_DOMAINS unchanged.
+Scope: forward implications only, with the Master-conjecture as the standing hypothesis.
+Evidence: B-Tier text and static source inspection only. No Lean/Lake/kernel run, new
+axiom admission, native work pass, final certification, database admission or binary publication.
+
+0. FROZEN TARGET AND LOGICAL CONTRACT
+
+THE_END_OF_RH_DOWNWARDS_CHAIN
+
+For a fixed UniversalCompletedLFamily U, assume the actual Master-conjecture
+on that SAME U. Use its intrinsic zero-line coordinate to derive Universal RH
+Plus. Restrict the resulting theorem to exactly represented mathematical families.
+Then derive the arithmetic descendants by classical factorization and restriction.
+
+Primary root (V40, strongest prepared source normal form):
+  MasterPackage.ProviderFreeSingleHerglotzV40.PROVIDER_FREE_SINGLE_HERGLOTZ_ROOT
+    U NATIVE_CAYLEY_MINIMAL_AX_INPUTS.
+
+Alternative semantic root (six-sector form, no equivalence atlas required):
+  MasterPackage.SectorIdentityMinimal.MASTER_FORMULATION_AHVR_MINIMAL
+    U NATIVE_CAYLEY_MINIMAL_AX_INPUTS.
+
+The five-formulation MASTER_PACKAGE_MINIMAL_AX implies the latter by projection.
+The source-only V40 equivalence identifies these roots, but the proof below
+extracts the Universal RH consequence directly and does not require the other
+sector equivalences to pass in Lean. V40 is uncompiled. The canonical register
+records a separate V33 native work pass; its exact historical scope is not
+transferred to V40 or this new package.
+
+The conclusion UNIVERSAL_RH_PLUS U is NOT a premise. Neither is RH, GRH,
+Dedekind RH, Grand RH, any target-backed axiom, or premise-free AHVRPNT.
+No upward implication or converse from a descendant to Master is sought.
+Classical theorems and zero-preserving coverage maps are not substitute RH axioms.
+
+1. INDEX (AX = A-Tierable mathematical rib, not newly admitted axiom;
+WA = analytical/formal attachment work expected to be A-Tierable;
+WX = genuinely outstanding input or unresolved exact coverage).
+All new AX/WA nodes are on paper, not native certified.
+
+WX00  MASTER_CONJECTURE_V40                         ASSUMED for this conditional project
+AX01  NATIVE_CAYLEY_ZERO_DETECTION                  Existing source identity
+AX02  PACKED_ZERO_LINE_COORDINATE                   Literal V39/V40 definition readout
+AX03  Herglotz atom leakage bound                   New elementary on-paper derivation
+AX04  MASTER_TO_UNIVERSAL_RH                        On-paper conditional closure
+AX05  UNIVERSAL_REAL_LOCUS_COUNIT                   On-paper categorical specialization
+AX06  ZERO_PRESERVING_DOWNWARD_RESTRICTION          Generic theorem
+AX07  UNIVERSAL_TO_GRAND                           Existing generic receiver
+AX08  GRAND_TO_DEDEKIND                            Existing generic receiver
+WA01  EXACT_ALL_FIELD_AUTOMORPHIC_GL1_COVERAGE       Literal family adapters
+AX09  GENERAL_HECKE_TO_DEDEKIND_AND_FINITE_HECKE     Classical restriction
+AX10  DEDEKIND_TO_GALOIS_AND_ABELIAN                 Restriction
+AX11  DEDEKIND_TO_FINITE_HECKE                      Class field theory + factorization
+AX12  FINITE_HECKE_TO_FINITE_ARTIN                   Brauer induction, signed orders
+AX13  ABELIAN_DEDEKIND_TO_DIRICHLET_GRH              Cyclotomic factorization
+AX14  DIRICHLET_GRH_TO_RH                           Trivial character
+WA02  LITERAL_MATHLIB_RH_AND_GRH_IDENTIFICATION      Native adapter work
+WA03  GRH_TO_CANONICAL_AHVR                        Hadamard/Poisson construction
+AX15  MASTER_TO_SHARP_AHVRPNT                       Direct one-point atom readout
+WA04  DEDEKIND_RH_TO_NUMBER_FIELD_AHVRPNT            Forward analytic extension
+WA05  RH_TO_RH_HILBERT_LIMIT                        Recover exact historical witness interface
+WX01  COVERAGE_OF_FIXED_U                           If U is abstract, explicit coverage required
+WX02  ALL_MOTIVIC_COMPLETED_L_COVERAGE               Scope/analytic realization, no general reciprocity claim
+WA06  THE_END_OF_RH_DOWNWARDS_CHAIN                 Native theorem assembly, not submitted
+
+2. AX01--AX04: MASTER TO UNIVERSAL RH, DIRECT PROOF
+
+Let A be the identity package in NATIVE_CAYLEY_MINIMAL_AX_INPUTS.
+Its actual Cayley defect d(sigma) is nonnegative, bounded by 1, and
+d(sigma)=0 iff sigma=1/2. Define
+  Delta = globalZeroDefect A U
+        = sup({0} union {min(1, |d(Re rho)|) : U.nontrivialZero L rho}).
+This is an intrinsic bounded real scalar, not a measured finite cutoff error.
+Since 0 <= d <= 1, Delta is also the native un-clipped Cayley supremum.
+For every marked zero, d(Re rho) <= Delta.
+
+AX02. The actual V39 providerFreeSpectralBackground gives the same
+Delta at every cutoff r and moment index m in the zeroLine sector, with
+target 0. The arithmetic overrides leave that sector unchanged. V40
+interleaves zeroLine, onePoint, affineCorrelation, goldbachReflection
+by n mod 4, with moment index n div 4. In particular:
+  packedMoment U AX r 0 = Delta,
+  packedTarget U AX 0 = 0.
+No RH hypothesis enters this definitional readout.
+
+AX03. Use the actual V40 encoding
+  squash(x) = x/(1+|x|),
+  w_n = 2^(-n),
+  a_(r,n) = w_n * (1+squash(packedMoment U AX r n)),
+  b_n = w_n * (1+squash(packedTarget U AX n)),
+  H_r(z) = sum_(n>=0) a_(r,n)/(n-z),
+  H_*(z) = sum_(n>=0) b_n/(n-z)      (Im z>0).
+Each mass lies between 0 and 2*w_n, hence their difference has
+absolute value at most 2*w_n. Both series converge absolutely
+on the upper half-plane and locally uniformly there.
+
+For y>0, evaluating at z=iy gives
+  y Im(H_r(iy)-H_*(iy))
+    = Delta/(1+Delta) +
+      sum_(n>=1) (a_(r,n)-b_n)*y^2/(n^2+y^2).
+Thus, uniformly in r,
+  |y Im(H_r(iy)-H_*(iy)) - Delta/(1+Delta)| <= 2*y^2.
+The bound uses n^2>=1 and sum_(n>=1) 2^(-n)=1.
+
+AX04. The assumed V40 root asserts H_r(z)->H_*(z) for each fixed
+upper-half-plane point z. First let r->infinity at fixed y:
+  0 <= Delta/(1+Delta) <= 2*y^2.
+Then let y->0+. This forces Delta=0. No moving-test convergence
+or uniform convergence in y is needed. Consequently every actual
+marked zero has d(Re rho)=0 and Re rho=1/2.
+
+  PROVIDER_FREE_SINGLE_HERGLOTZ_ROOT(U, nativeAX)
+    -> globalZeroDefect(nativeA,U)=0
+    -> UNIVERSAL_RH_PLUS(U).
+
+Even convergence just at z=i/k, for all positive integers k, is
+sufficient for this particular projection. Quantitatively,
+Delta/(1+Delta) <= y*|H_r(iy)-H_*(iy)| + 2*y^2.
+This bound is not a finite certificate for Delta=0.
+
+Alternative route from the assumed six-sector AHVR master:
+  h .zeroLine
+  -> UniversalCayleyZeroLoss A U
+  -> UNIVERSAL_RH_PLUS U
+by ZERO_LINE_TO_UNIVERSAL_RH. No other sectors or equivalence
+atlas are required for that route.
+
+The direct readout exposes, rather than solves, the Master zero-line
+condition: the constant coordinate Delta is noncomputable in general.
+Herglotz positivity alone holds even for failed Master data and gives
+no RH conclusion. The assumed convergence law is indispensable.
+
+3. AX05--AX08: CATEGORICAL AND DOWNWARD FAMILY TRANSPORT
+
+Define I_U = {(L,rho) : U.nontrivialZero L rho}, with coordinate
+lambda(L,rho)=-i*(rho-1/2). Multiplicity tags may be added when
+actual analytic orders are supplied, but are not needed for this theorem.
+Take Set/R -> Set/C by inclusion, with right adjoint real-locus pullback.
+The counit from the real-locus subobject to I_U is an isomorphism whenever
+all marked zeros are on the critical line. AX04 therefore supplies the
+categorical endpoint without positing a spectral operator.
+
+General restriction lemma: if F and U have object types and marked
+zero predicates, and e:F.Object -> U.Object satisfies
+  F.nontrivialZero(D,rho) -> U.nontrivialZero(e(D),rho),
+then UNIVERSAL_RH_PLUS U -> RH(F).
+Proof: specialize the universal assertion at e(D),rho.
+Only zero preservation in this direction is needed; no surjectivity,
+reverse embedding, positive upward domination or divisor equality.
+
+Use the existing project types:
+  GrandSubfamilyEmbedding F U
+  DedekindSubfamilyEmbedding K F
+and exact receivers:
+  UNIVERSAL_RH_PLUS_TO_GRAND_RH_PLUS
+  GRAND_RH_PLUS_TO_DEDEKIND_RH.
+Their composition derives DEDEKIND_RH K for the represented K.
+
+Important coverage boundary:
+U in the actual Lean source is only (Object : Type, nontrivialZero).
+F and K are abstract too. It is not automatically the family of every
+genuine number field, representation or motive. Empty U satisfies its
+abstract RH assertion vacuously. Therefore freeze the intended U before
+assuming Master, and supply exact zero-preserving coverage for each
+named literal family. One may construct a tagged disjoint union U_tree
+of all specified literal normalized zero families and then assume
+Master(U_tree); this does NOT transport Master(U_old) to Master(U_tree).
+For arbitrary U, coverage is an explicit additional structural premise.
+No new independent assertion of RH is used as a coverage map.
+
+4. RH-FAMILY-TREE: FORWARD EDGES ONLY
+
+MASTER_CONJECTURE(U)
+  -> UNIVERSAL_RH_PLUS(U)
+     -> GRAND_RH_PLUS(F), with Grand coverage
+        -> general unitary Hecke GRH (GL_1 over all number fields),
+           if F contains these genuine GL_1 objects
+           -> Dedekind RH for every number field (trivial character)
+              -> Dedekind RH for finite Galois extensions of Q
+                 -> Dedekind RH for finite abelian extensions of Q
+                    -> Dirichlet GRH -> classical RH
+              -> finite-order Hecke GRH over every number field
+                 -> finite-image Artin zero/pole exclusion in the open
+                    critical strip
+           -> finite-order Hecke GRH (direct restriction)
+              -> Dirichlet GRH -> RH
+     -> motivic RH for precisely normalized and covered motivic objects
+        (separate branch; do not infer general automorphy)
+     -> Dirichlet GRH directly, if literal Dirichlet coverage is supplied
+        -> RH
+        -> canonical AHVR (WA03)
+     -> represented Dedekind RH directly, if literal coverage is supplied
+        -> number-field AHVRPNT (WA04)
+
+Separate consequence of the same Master premise:
+  MASTER_CONJECTURE(U) -> literal sharp AHVRPNT (AX15).
+
+The upper Grand/Hecke branch requires actual unitary GL_1 coverage over
+ALL number fields, not just automorphic forms over Q. Standard cuspidal
+GL_n functions are in the intended Grand family; local Euler factors,
+arbitrary shifted functions, arbitrary meromorphic functions and
+unrealized motives are not automatically admitted. Use correct
+unitary/weight normalization and pole clearing. If coverage is only
+selected-family, retain the corresponding selected-family conclusions.
+The project may choose to stop at the Universal theorem for the abstract U.
+
+5. AX09--AX14: CLASSICAL ARITHMETIC DESCENT
+
+Use the open critical strip S={s:0<Re s<1}. For ordinary primitive
+Dirichlet, Dedekind and finite-order Hecke functions their nontrivial
+zero sets have the usual normalization; the classical boundary
+zero-free theorem and functional equation give the standard RH
+interpretation. Distinguish literal Lean identification (WA02).
+No all-field conclusion from Dirichlet GRH is used.
+
+AX09. Dedekind zeta is the Hecke L-function of the trivial character.
+Finite-order characters are unitary. General unitary Hecke GRH
+therefore implies both Dedekind RH and finite-order Hecke GRH.
+AX10. Restriction from all fields to Galois fields, and then to
+abelian fields over Q, is immediate. No Aramata--Brauer converse
+is needed in this downward-only project.
+
+AX11. For any primitive finite-order Hecke character chi over K,
+class field theory realizes chi as a character of a finite abelian
+extension E/K. Artin factorization gives
+  zeta_E(s)=product_(psi in Gal(E/K)^hat) L_K(s,psi).
+The Hecke factors are holomorphic in S (the possible trivial pole
+at 1 is outside S). Orders at each point of S are nonnegative.
+A zero of the chi factor is a zero of zeta_E, so all-field
+Dedekind RH gives RH for chi.
+
+AX12. Given any finite-image Artin representation rho over K,
+choose a finite Galois splitting extension M/K. Brauer induction
+writes its character as an integer linear combination of characters
+induced from one-dimensional characters of subgroups H_j of Gal(M/K).
+Artin induction and class field theory identify the meromorphic function
+  L_K(s,rho)=product_j L_(M^H_j)(s,chi_j)^(n_j),  n_j in Z.
+For every s in S off the critical line, all Hecke factors on the
+right are holomorphic and nonzero by AX11. Hence the Artin function
+has neither zero nor pole there. Equivalently, its signed divisor
+restricted to S off the line is zero. This argument does NOT require
+Artin holomorphy or prove it: poles ON the critical line are not excluded.
+For a zero-only Artin RH formulation, the stated consequence is stronger.
+
+AX13. For each primitive Dirichlet character modulo q, the cyclotomic
+extension Q(zeta_q)/Q supplies the abelian factorization containing
+the corresponding primitive L-function. Use the actual primitive factors,
+including the ramified local factors as prescribed by Artin formalism.
+Since all factors are holomorphic in S, a zero of the character L-function
+is a zero of this Dedekind zeta. Thus abelian-over-Q Dedekind RH gives
+Dirichlet GRH. Alternatively use the K=Q specialization of AX11.
+AX14. The conductor-one primitive trivial character has L-function zeta.
+Thus Dirichlet GRH implies ordinary RH. Imprimitive extra Euler factors
+do not create zeros in S. No RH-to-GRH converse is used.
+
+6. WA03: DIRICHLET GRH TO CANONICAL AHVR
+
+For each primitive character, let F_chi be its genuinely normalized
+entire completed L-function, using s(s-1) to remove the principal poles.
+It has order at most one; its nontrivial zeros with multiplicity are
+on the critical line by the derived GRH. In the centered variable
+z=s-1/2 it has a genus-one Hadamard product with zero set i*gamma.
+The reflection F_chi(1/2+z)=epsilon*conj(F_chi(1/2-conj(z)))
+forces the real part of the linear exponential factor to vanish:
+the canonical zero product has the same reflection symmetry up to
+the sign of the central zero factor. Taking the real part of its
+logarithmic derivative gives, for a>0,
+  Re(F'_chi/F_chi)(1/2+a+it)
+     = sum_gamma m_gamma*a/(a^2+(t-gamma)^2).
+Convergence follows from sum_gamma m_gamma/(1+gamma^2)<infinity,
+a consequence of the classical zero count O_chi(T log(2+T)).
+Construct the occurrence Hilbert space l^2(I_chi) and the self-adjoint
+maximal multiplication by gamma. The historical AHVR constructor
+characterWitness_of_poisson supplies the determinant and ODE fields
+from this Poisson identity. This is a forward on-paper attachment;
+literal source compatibility and native transitive dependencies must
+still be checked. Do not use any imported RH/GRH axiom to prove the
+new implication.
+
+7. AX15: SHARP AHVRPNT AS AN INDEPENDENT MASTER PROJECTION
+
+The actual V39 globalSharpDefect is a clipped supremum of all positive
+persistent reconstruction errors over all literal primitive sharp tasks.
+Call this D_1; it lies in [0,1] and D_1=0 means every such task converges.
+Proof: failure to converge gives epsilon>0 and arbitrarily large cutoffs
+with error >=epsilon, hence D_1>=min(1,epsilon)>0.
+
+The V40 coordinate n=1 has packedMoment=D_1, packedTarget=0.
+For z=1+iy, the same atom extraction gives
+  | y Im(H_r(1+iy)-H_*(1+iy)) - (1/2)*D_1/(1+D_1) |
+      <= 4*y^2.
+Here all other integer atoms have distance >=1 from 1, and
+sum 2*w_n=4. Let r->infinity then y->0; conclude D_1=0.
+Use the literal task identification to obtain the actual statement
+AHVRPNTSharpCutoff.AHVRPNT_UNCONDITIONAL as a CONCLUSION of Master.
+Despite its name, we do not use the separately admitted inhabitant
+ahvrpntUnconditional. In the six-sector root use h .onePoint and
+ONE_POINT_TO_SHARP_AHVRPNT instead.
+This proof avoids deriving sharp reconstruction from an arbitrary
+abstract U lacking Dirichlet coverage.
+
+8. WA04: NUMBER-FIELD AHVRPNT FORWARD DERIVATION
+
+For a fixed number field K under the already derived Dedekind RH, put
+  psi_K(x)=sum_(Np^m<=x) log Np,  E_K(x)=psi_K(x)-x.
+The classical GRH prime ideal estimate gives
+  E_K(x)=O_K(sqrt(x)*(1+log x)^2).
+Define a_X=1/sqrt(log X), s_X(t)=1/2+a_X+it, and
+  P_(K,X)(s)=sum_(Np^m<=X) log Np/(Np^m)^s - int_1^X u^(-s) du,
+  G_K(s)=-zeta'_K(s)/zeta_K(s)-1/(s-1).
+Abel summation and analytic continuation yield
+  G_K(s)-P_(K,X)(s)
+      = -E_K(X)*X^(-s) + s*int_X^infty E_K(u)u^(-s-1) du.
+For a=Re(s)-1/2 in (0,1], T=log X and t in a fixed compact interval,
+the absolute tail is
+  O_K,compact( exp(-a*T)*[(1+T)^2+(1+T)^2/a
+                              +2*(1+T)/a^2+2/a^3] ).
+At a=a_X this is O_K,compact(exp(-sqrt(T))*T^(5/2)) -> 0.
+
+Write the entire completion as
+  F_K(s)=s(s-1) C_K(s) zeta_K(s),
+  C_K(s)=|disc(K)|^(s/2) Gamma_R(s)^r1 Gamma_C(s)^r2,
+with Gamma_R(s)=pi^(-s/2)Gamma(s/2),
+Gamma_C(s)=2*(2*pi)^(-s)Gamma(s).
+The correction is B_K(s)=1/s+C'_K(s)/C_K(s), so
+F'_K/F_K=B_K-G_K. The Hadamard reflection argument of WA03 gives
+the positive Poisson sum under Dedekind RH. Integrating against
+any real continuous compactly supported f and using the Poisson
+approximate identity yields
+  lim_(X->infty) (1/pi)*int f(t) Re(B_K(s_X(t))-P_(K,X)(s_X(t))) dt
+      = sum_gamma m_gamma f(gamma).
+For the infinite sum use the summable (1+gamma^2)^(-1) tail:
+outside a fixed enlarged compact support, the kernel integral
+is O_f(a/(1+gamma^2)). This supplies the fixed-field sharp
+AHVRPNT_K forward theorem. There is no uniformity across K assumed,
+no reverse AHVRPNT_K->Dedekind RH in this package, and no new native pass.
+
+9. FINAL CONDITIONAL CAPSTONE
+
+For the fixed U and exact named family coverage C, let TreeResults(U,C)
+be the conjunction of Universal RH Plus, its covered Grand/Hecke,
+Dedekind, Galois, abelian, finite Hecke, finite Artin and motivic
+specializations, Dirichlet GRH and RH wherever their stated coverage
+applies, and the categorical zero-loss endpoint. In the full-coverage
+version the conjunction contains all these literal results. Attach sharp
+AHVRPNT separately via AX15, and the historical AHVR, number-field
+AHVRPNT and RH_HILBERT_LIMIT receivers at their precise interfaces.
+
+The derived theorem is:
+  for all U and C with the exact downward family coverage,
+  Master_V40(U) -> TreeResults(U,C) AND SharpAHVRPNT.
+For the semantic six-sector root the same conditional theorem follows
+by its zeroLine and onePoint projections. The WA03/WA04 mathematical
+attachments are proved on paper using stated classical inputs; the
+historical RH_HILBERT_LIMIT endpoint still needs exact source recovery.
+All of the downward arrows are either explicit elementary projections,
+classical theorem applications, or exact interface obligations. No
+reverse arrows, upward transfers, or conclusion-backed axioms are required.
+No claim that elementary axioms prove Master or any RH assertion.
+Remaining mathematical assumption: Master_V40(U) itself. Remaining
+structural requirement: exact coverage of the same U (especially for
+all automorphic and motivic objects). Native assembly remains uncompiled.
+
+10. SOURCE AND LITERATURE REGISTER
+
+Project files at ca1812017981fdd3480d12334c32c5f656a43b8d:
+  sieg-und-heil/CANONICAL.md
+  sieg-und-heil/MasterPackage/SectorIdentityMinimal.lean
+  sieg-und-heil/MasterPackage/NativeCayleyMinimalAX.lean
+  sieg-und-heil/MasterPackage/ProviderFreeSingleHerglotzV40_uncompiled.lean
+  sieg-und-heil/MasterPackage/ProviderFreeAtomicMasterV39_uncompiled.lean
+  sieg-und-heil/MasterPackage/GlobalOnePointDefectV39_uncompiled.lean
+  sieg-und-heil/MasterPackage/IndependentGlobalZeroDefectEdges_uncompiled.lean
+  sieg-und-heil/MasterPackage/IndependentNormalizedHerglotzEdges_uncompiled.lean
+  sieg-und-heil/MasterPackage/UniversalCayleyDefectSupremum.lean
+  sieg-und-heil/MasterPackage/SpectralSpecialisations.lean
+  langlands-assembly/LanglandsAssembly/UniversalGrandRHBridge.lean
+  langlands-assembly/LanglandsAssembly/DedekindGrandRHBridge.lean
+  Goldbach_conjecture/GoldbachConjecture/UnifiedSpectralCertificate.lean
+  A_TIER/UNIVERSAL_GRAND_DEDEKIND_AXIOMS.md
+
+Historical AHVR: AHVRBuild.lean in retained Library/AHVR-4330-v6 cutout
+and randogelist/AHVRPNT@03d04eadf1a3f54943ee2020a54492f552deaab7.
+The historical AHVRPNT root has an explicit AHVR premise.
+
+Classical references:
+  Matthew Emerton, Langlands Reciprocity: L-functions, automorphic forms,
+  and Diophantine equations, section 5.1, equation (42) and theorem 5.1.3.
+  https://math.uchicago.edu/~emerton/pdffiles/reciprocity.pdf
+  L. Grenie and G. Molteni, Explicit versions of the prime ideal theorem
+  for Dedekind zeta functions under GRH, Math. Comp. 85 (2016), 889-906,
+  doi:10.1090/mcom3031 (fixed-field estimate, introduction and Theorem 1.1).
+  Standard Hadamard factorization, functional equation and zero count for
+  entire primitive completed L-functions; class field theory and Artin formalism.
+  Literature inputs are classical theorems used mathematically; their exact
+  formal library coverage remains to be established.
+
+END. PREPARED_B_TIER_CONDITIONAL_DOWNWARD_DERIVATION
