@@ -63,5 +63,11 @@
   "worker": null,
   "request": null,
   "nativeWorkPass": false,
-  "finalCertification": false
+  "finalCertification": false,
+  "workCheck": {
+    "target": "+RamanujansPackage.Spine.Axiomatic.WorkCheck:leanArts",
+    "manifest": "WORK_CHECK.json",
+    "status": "PREPARED_NOT_NATIVE_VERIFIED"
+  },
+  "wx01Limitation": "Under AHVRPNT, original finite-test domination is equivalent to RSWeakTestBound; m=0 gives the reverse. No actual transport is established."
 }

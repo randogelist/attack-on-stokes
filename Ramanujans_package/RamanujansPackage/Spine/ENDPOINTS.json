@@ -71,6 +71,16 @@
     "target": "+RamanujansPackage.Spine.Axiomatic.Main:leanArts",
     "register": "Axiomatic/ENDPOINTS.json",
     "newAxiomDeclarations": 5,
-    "strictScopeUnchanged": true
+    "strictScopeUnchanged": true,
+    "workCheckTarget": "+RamanujansPackage.Spine.Axiomatic.WorkCheck:leanArts"
+  },
+  "wx01NormalForm": {
+    "module": "WX01_TransportNormalForm",
+    "roots": [
+      "RS_TRANSPORT_OF_WEAK_TEST_BOUND",
+      "WX01_TRANSPORT_IFF_WEAK_TEST_BOUND"
+    ],
+    "status": "PREPARED_UNVERIFIED",
+    "note": "m=0 gives reverse direction; forward uses AHVRPNT. The existing provider is a sufficient reformulation, not an independently constructed bridge."
   }
 }

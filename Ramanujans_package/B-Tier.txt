@@ -32,8 +32,7 @@ of actual primitive Dirichlet characters and fixed compact tests, and an
 X-independent bounded residual E, such that
 |RS_stat(pi,X,f)| <= E + sum_i |Dirichlet_stat(chi_i,X,f_i)|.
 All choices may depend on pi and f, not on X. Scalar multipliers can be
-absorbed into the tests. This is a sufficient candidate, not claimed
-necessary or known. Ordinary scalar/character AHVRPNT does not identify
+absorbed into the tests. This is a sufficient candidate, not known. Ordinary scalar/character AHVRPNT does not identify
 the nonabelian RS coefficients by itself. A more general bounded-operator
 or summable-channel transport could be investigated if finite domination
 fails.
@@ -121,3 +120,21 @@ RamanujansPackage.RAMANUJAN_AX_WA_WX_CONDITIONAL_CLOSURE
 
 No final theorem proof, native work pass, certificate, database admission,
 or published binary is claimed. No user worker assignment was supplied.
+
+7. WX01 NORMAL FORM (STATIC REFINEMENT)
+The original definition permits m=0. If weak RS test boundedness is already
+known, take m=0 and the weak-test bound as E. Thus
+  RSWeakTestBound F => DirichletRSTestTransport F
+without AHVRPNT. Conversely, AHVRPNT plus finite-test transport implies weak
+RS test boundedness by the existing finite-sum receiver. Consequently
+  AHVRPNT => (DirichletRSTestTransport F <=> RSWeakTestBound F).
+The original WX01 contract does not by itself establish an independent
+arithmetic mechanism. A constructive transport must explain the residual
+bound independently of the desired RS boundedness (for example via
+actual coefficient identities and a controlled remainder). Merely setting
+m>0 does not fix this issue; a zero test would still permit a tautological
+bound. No strengthened transport is assumed or proved in this addendum.
+
+The independent axiom-assisted WorkCheck target only checks the frozen
+conditional spine and its exact expected axiom dependencies. It neither
+proves WX01 nor manufactures an actual RS family. No native result is known.

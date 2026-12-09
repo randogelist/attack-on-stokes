@@ -49,3 +49,16 @@ Source basis: 19f849b93f2c3b62a32e5d7e12856b836df3f5d4.
 Observed provider: 286f544daf68c3dbb0aba5f3493f105d92157d78.
 No Lean, Lake, kernel audit, hashing, compiler dispatch or proof-evidence
 promotion has been performed. No worker has been assigned.
+
+## Focused work-check
+
+The original Main target is unchanged. For a single native work-check with
+explicit endpoint signatures and printed axiom dependencies, use
+`+RamanujansPackage.Spine.Axiomatic.WorkCheck:leanArts`.
+See [WORK_CHECK.json](WORK_CHECK.json) for the expected axiom inventory.
+These expectations are not a kernel-audit result. No worker has been assigned.
+
+The WX01 normal-form observation in ../WX01_TransportNormalForm.lean is a
+separate strict proof candidate; it is deliberately not imported by this
+diagnostic module. It reveals that the finite-domination contract by itself
+is a reformulation under AHVRPNT, rather than a construction of transport.

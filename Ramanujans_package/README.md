@@ -71,3 +71,16 @@ downstream quarter-power law. The unresolved family-specific bridge premises
 remain explicit. This is a work-check scaffold, not an unconditional proof,
 not a native pass, and not a replacement for the strict default import.
 Shared bridge definitions are now in Spine/Contracts.lean.
+
+## Next work-check and WX01 normal form
+
+The exact diagnostic module is
+`+RamanujansPackage.Spine.Axiomatic.WorkCheck:leanArts`.
+It imports the unchanged axiom-assisted capstone and checks the primary
+and full signatures with expected axiom dependencies documented separately.
+See [work-check manifest](RamanujansPackage/Spine/Axiomatic/WORK_CHECK.json).
+
+The original WX01 contract permits the empty test family. Under AHVRPNT
+it is equivalent to weak RS test boundedness. The separate
+`WX01_TransportNormalForm` strict proof candidate records this; it does not
+enter the axiom-assisted target. Actual non-circular transport remains open.

@@ -1,0 +1,37 @@
+{
+  "schema": "ramanujans-axiomatic-work-check-v1",
+  "classification": "PREPARED_SOURCE_ONLY",
+  "sourceBasis": "325206533004e7900fd4302b99035028d879c46a",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "package": "Ramanujans_package",
+  "spineTarget": "+RamanujansPackage.Spine.Axiomatic.Main:leanArts",
+  "diagnosticTarget": "+RamanujansPackage.Spine.Axiomatic.WorkCheck:leanArts",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "worker": null,
+  "request": null,
+  "compilerResult": "UNKNOWN",
+  "expectedPrimaryCustomAxioms": [
+    "RamanujansPackage.Axiomatic.WX01_AHVRPNT_TO_WEAK_TEST_BOUND",
+    "RamanujansPackage.Axiomatic.WA01_WEAK_TEST_BOUND_TO_LOCAL_L1"
+  ],
+  "expectedFullCustomAxioms": [
+    "RamanujansPackage.Axiomatic.WX01_AHVRPNT_TO_WEAK_TEST_BOUND",
+    "RamanujansPackage.Axiomatic.WA01_WEAK_TEST_BOUND_TO_LOCAL_L1",
+    "RamanujansPackage.Axiomatic.WA02_LOCAL_L1_TO_COEFFICIENT_BOUND",
+    "RamanujansPackage.Axiomatic.WA03A_COEFFICIENT_BOUND_TO_RADIAL_GROWTH",
+    "RamanujansPackage.Axiomatic.WA03B_RADIAL_GROWTH_TO_QUARTER"
+  ],
+  "expectedNotInvoked": [
+    "LanglandsAssembly.AHVRPNTSharpCutoff.ahvrpntUnconditional"
+  ],
+  "expectedNotDirectlyAxiomatized": [
+    "AHVRPNT_RS_SPECIALISATION",
+    "RAMANUJAN_1_4"
+  ],
+  "expectationsAreNotObservedKernelResults": true,
+  "strictAnalyticBodiesInDiagnosticImportGraph": false,
+  "wx01NormalForm": "separate unverified strict candidate; not imported by the diagnostic target",
+  "nativeWorkPass": false,
+  "finalCertification": false
+}
