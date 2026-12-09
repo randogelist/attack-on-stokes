@@ -1,0 +1,6 @@
+Li_25 | PRIME_KERNEL_SUBEXPONENTIAL
+Package: Links
+Requires: Li_22, Li_23, Li_24
+Statement: Exact primitive Dirichlet prime polynomial coefficient criterion with explicit finite tail estimates; subexponential bound open.
+Derivation: ../UNIVERSAL_RH.md (Li_25)
+Status: B-Tier analytical criterion; no native verification.

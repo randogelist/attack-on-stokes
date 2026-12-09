@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_21. Historical KH nodes are preserved.
+Names: Li_01–Li_26. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -143,3 +143,34 @@ Li_21 SAME_FIELD_OBSTRUCTION
   Identity: Finite-edit generated-field equality; generic King orbit obstruction and precise open asymptotic field-invariance bridge.
   Derivation: DIGIT_OBSTRUCTION.md (Li_21)
   Status: on-paper derivation; not native-verified.
+
+Universal RH root: KINGS_LINKS_UNIVERSAL_RH
+Li_22 EXACT_L_SERIES_UNDEFORMATION
+  Requires: Li_01, Li_04, Li_21
+  Identity: Single-digit and one-code Neumann inversion, with exact Dirichlet coefficient reconstruction.
+  Derivation: UNIVERSAL_RH.md (Li_22)
+  Status: on-paper criterion; not native-verified.
+
+Li_23 CAYLEY_GROWTH_ZERO_DEFECT
+  Requires: Li_22
+  Identity: Actual completed-L Cayley-germ coefficient growth recovers the horizontal zero defect; exact analytic realization required.
+  Derivation: UNIVERSAL_RH.md (Li_23)
+  Status: on-paper criterion; not native-verified.
+
+Li_24 LOG_DERIVATIVE_TOEPLITZ_CRITERION
+  Requires: Li_23
+  Identity: Order-one reflected completion: RH equivalent to sharp Taylor coefficient bounds or all Toeplitz PSD tests.
+  Derivation: UNIVERSAL_RH.md (Li_24)
+  Status: on-paper criterion; not native-verified.
+
+Li_25 PRIME_KERNEL_SUBEXPONENTIAL
+  Requires: Li_22, Li_23, Li_24
+  Identity: Exact primitive Dirichlet prime polynomial coefficient criterion with explicit finite tail estimates; subexponential bound open.
+  Derivation: UNIVERSAL_RH.md (Li_25)
+  Status: on-paper criterion; not native-verified.
+
+Li_26 UNIVERSAL_RH_ANALYTIC_FRONTIER
+  Requires: Li_19, Li_23, Li_24, Li_25
+  Identity: Positive moment obstruction example and exact remaining zero-sensitive analytic/universal coverage obligations.
+  Derivation: UNIVERSAL_RH.md (Li_26)
+  Status: on-paper criterion; not native-verified.

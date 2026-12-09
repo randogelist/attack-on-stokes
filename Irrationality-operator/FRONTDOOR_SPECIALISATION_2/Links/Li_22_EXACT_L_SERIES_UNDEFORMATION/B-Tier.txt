@@ -1,0 +1,6 @@
+Li_22 | EXACT_L_SERIES_UNDEFORMATION
+Package: Links
+Requires: Li_01, Li_04, Li_21
+Statement: Single-digit and one-code Neumann inversion, with exact Dirichlet coefficient reconstruction.
+Derivation: ../UNIVERSAL_RH.md (Li_22)
+Status: B-Tier analytical criterion; no native verification.

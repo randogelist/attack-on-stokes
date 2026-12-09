@@ -1,0 +1,6 @@
+Li_23 | CAYLEY_GROWTH_ZERO_DEFECT
+Package: Links
+Requires: Li_22
+Statement: Actual completed-L Cayley-germ coefficient growth recovers the horizontal zero defect; exact analytic realization required.
+Derivation: ../UNIVERSAL_RH.md (Li_23)
+Status: B-Tier analytical criterion; no native verification.

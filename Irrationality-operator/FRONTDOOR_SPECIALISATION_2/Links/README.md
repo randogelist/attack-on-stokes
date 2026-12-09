@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_21`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_26`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -53,3 +53,15 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_19](Li_19_PERSISTENT_SECTOR_FLOORS/B-Tier.txt) | PERSISTENT_SECTOR_FLOORS | Li_15, Li_16 |
 | [Li_20](Li_20_COMPACT_DEFECT_SPECTRUM/B-Tier.txt) | COMPACT_DEFECT_SPECTRUM | Li_18, Li_04 |
 | [Li_21](Li_21_SAME_FIELD_OBSTRUCTION/B-Tier.txt) | SAME_FIELD_OBSTRUCTION | Li_18, Li_20 |
+
+## Universal RH: Li_22–Li_26
+
+[Actual completed-L Cayley criterion](UNIVERSAL_RH.md) recovers the undeformed Dirichlet coefficients, identifies the exact horizontal zero defect and supplies explicit prime-kernel Taylor coefficients. The subexponential-growth bound and universal analytic coverage remain open. No Universal RH proof is asserted.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_22](Li_22_EXACT_L_SERIES_UNDEFORMATION/B-Tier.txt) | EXACT_L_SERIES_UNDEFORMATION | Li_01, Li_04, Li_21 |
+| [Li_23](Li_23_CAYLEY_GROWTH_ZERO_DEFECT/B-Tier.txt) | CAYLEY_GROWTH_ZERO_DEFECT | Li_22 |
+| [Li_24](Li_24_LOG_DERIVATIVE_TOEPLITZ_CRITERION/B-Tier.txt) | LOG_DERIVATIVE_TOEPLITZ_CRITERION | Li_23 |
+| [Li_25](Li_25_PRIME_KERNEL_SUBEXPONENTIAL/B-Tier.txt) | PRIME_KERNEL_SUBEXPONENTIAL | Li_22, Li_23, Li_24 |
+| [Li_26](Li_26_UNIVERSAL_RH_ANALYTIC_FRONTIER/B-Tier.txt) | UNIVERSAL_RH_ANALYTIC_FRONTIER | Li_19, Li_23, Li_24, Li_25 |

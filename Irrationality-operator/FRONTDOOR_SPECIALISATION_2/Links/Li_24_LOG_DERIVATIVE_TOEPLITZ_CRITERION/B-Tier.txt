@@ -1,0 +1,6 @@
+Li_24 | LOG_DERIVATIVE_TOEPLITZ_CRITERION
+Package: Links
+Requires: Li_23
+Statement: Order-one reflected completion: RH equivalent to sharp Taylor coefficient bounds or all Toeplitz PSD tests.
+Derivation: ../UNIVERSAL_RH.md (Li_24)
+Status: B-Tier analytical criterion; no native verification.

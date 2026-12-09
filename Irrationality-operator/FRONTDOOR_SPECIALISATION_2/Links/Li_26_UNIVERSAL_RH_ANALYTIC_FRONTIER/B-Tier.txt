@@ -1,0 +1,6 @@
+Li_26 | UNIVERSAL_RH_ANALYTIC_FRONTIER
+Package: Links
+Requires: Li_19, Li_23, Li_24, Li_25
+Statement: Positive moment obstruction example and exact remaining zero-sensitive analytic/universal coverage obligations.
+Derivation: ../UNIVERSAL_RH.md (Li_26)
+Status: B-Tier analytical criterion; no native verification.

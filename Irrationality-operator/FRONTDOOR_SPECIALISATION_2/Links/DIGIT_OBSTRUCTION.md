@@ -219,3 +219,7 @@ the digit-gap vanishing, is still open. No new research axiom,
 Lean execution, worker assignment, compilation, polling,
 certification, or database/binary claim. The original donor
 source and all existing evidence remain unchanged.
+
+## Successor zero-line work
+
+[Li_22–Li_26](UNIVERSAL_RH.md) uses the actual completed-L logarithmic derivative, not an encoded pre-existing defect. The explicit prime-kernel growth estimate and full universal analytic coverage are open.
