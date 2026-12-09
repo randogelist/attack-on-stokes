@@ -1,6 +1,6 @@
 name = "TheEndOfRH"
 version = "0.1.0"
-defaultTargets = ["TheEndOfRH"]
+defaultTargets = ["RHFamilyTree"]
 fixedToolchain = true
 
 [[require]]
@@ -30,49 +30,116 @@ path = "../sieg-und-heil"
 [[lean_lib]]
 name = "TheEndOfRH"
 
-# Physical endpoint folders are real source owners, not copies.
-# Exact module globs preserve the existing public library/default target.
+# RH-only public entry; the older TheEndOfRH library and Main targets remain.
+[[lean_lib]]
+name = "RHFamilyTree"
+
+# One source owner per module, preserving all existing import names.
+
 [[lean_lib]]
 name = "TheEndOfRHEndpointSources"
+roots = []
+globs = [
+  "UniversalRH.CanonicalFamily",
+  "UniversalRH.Statement",
+]
+
+[[lean_lib]]
+name = "TheEndOfRHAttachmentSources"
+srcDir = "Attachments"
 roots = []
 globs = [
   "AHVRPNT.FromMasterSemantic",
   "AHVRPNT.FromMasterV40",
   "AHVRPNT.Statement",
-  "AbelianDedekindRH.FromGalois",
-  "AbelianDedekindRH.Statement",
-  "ArtinRH.FromFiniteHecke",
-  "ArtinRH.NativeMeromorphicDescent",
-  "ArtinRH.Statement",
   "CategoricalEndpoint.FromUniversal",
   "CategoricalEndpoint.Statement",
   "CategoricalEndpoint.Transport",
-  "CharacterRH.FromDirichlet",
-  "CharacterRH.Statement",
+  "Master.Statement",
+  "Master.V40",
+  "UniversalRH.CanonicalSpectralTransport",
+  "UniversalRH.FromMasterSemantic",
+  "UniversalRH.FromMasterV40",
+]
+
+[[lean_lib]]
+name = "RHBranchSources03"
+srcDir = "UniversalRH"
+roots = []
+globs = [
+  "GrandRH.FromUniversal",
+  "GrandRH.Statement",
+  "MotivicRH.FromUniversal",
+  "MotivicRH.Statement",
+]
+
+[[lean_lib]]
+name = "RHBranchSources04"
+srcDir = "UniversalRH/GrandRH"
+roots = []
+globs = [
+  "GeneralHeckeGRH.FromGrand",
+  "GeneralHeckeGRH.Statement",
+]
+
+[[lean_lib]]
+name = "RHBranchSources05"
+srcDir = "UniversalRH/GrandRH/GeneralHeckeGRH"
+roots = []
+globs = [
   "DedekindRH.FromGrandAndHecke",
   "DedekindRH.LiteralCoverage",
   "DedekindRH.Statement",
-  "DirichletGRH.FromAbelianDedekind",
-  "DirichletGRH.FromUniversal",
-  "DirichletGRH.Statement",
+]
+
+[[lean_lib]]
+name = "RHBranchSources06"
+srcDir = "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH"
+roots = []
+globs = [
   "FiniteHeckeGRH.FromDedekind",
   "FiniteHeckeGRH.FromRepresentedDedekind",
   "FiniteHeckeGRH.Statement",
   "GaloisDedekindRH.FromAllFields",
   "GaloisDedekindRH.Statement",
-  "GeneralHeckeGRH.FromGrand",
-  "GeneralHeckeGRH.Statement",
-  "GrandRH.FromUniversal",
-  "GrandRH.Statement",
-  "Master.Statement",
-  "Master.V40",
-  "MotivicRH.FromUniversal",
-  "MotivicRH.Statement",
+]
+
+[[lean_lib]]
+name = "RHBranchSources07"
+srcDir = "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH"
+roots = []
+globs = [
+  "ArtinRH.FromFiniteHecke",
+  "ArtinRH.NativeMeromorphicDescent",
+  "ArtinRH.Statement",
+]
+
+[[lean_lib]]
+name = "RHBranchSources08"
+srcDir = "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH"
+roots = []
+globs = [
+  "AbelianDedekindRH.FromGalois",
+  "AbelianDedekindRH.Statement",
+]
+
+[[lean_lib]]
+name = "RHBranchSources09"
+srcDir = "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH"
+roots = []
+globs = [
+  "DirichletGRH.FromAbelianDedekind",
+  "DirichletGRH.FromUniversal",
+  "DirichletGRH.Statement",
+]
+
+[[lean_lib]]
+name = "RHBranchSources10"
+srcDir = "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH"
+roots = []
+globs = [
+  "CharacterRH.FromDirichlet",
+  "CharacterRH.Statement",
   "RiemannHypothesis.FromDirichlet",
   "RiemannHypothesis.Statement",
-  "UniversalRH.CanonicalFamily",
-  "UniversalRH.CanonicalSpectralTransport",
-  "UniversalRH.FromMasterSemantic",
-  "UniversalRH.FromMasterV40",
-  "UniversalRH.Statement",
 ]

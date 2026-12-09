@@ -13,7 +13,7 @@ theorem RH_DOWNWARDS_CHAIN (U : UniversalCompletedLFamily)
     (hu : UNIVERSAL_RH U) : RHOnlyResults U F
 ```
 
-The existing endpoint folders remain the source owners.
+The nested [RH-family tree](RH_FAMILY_TREE.md) contains the actual endpoint source owners. [RHFamilyTree.lean](RHFamilyTree.lean) is the default RH-only entry. Non-RH material is retained under [Attachments/](Attachments/).
 
 ```text
 Universal RH

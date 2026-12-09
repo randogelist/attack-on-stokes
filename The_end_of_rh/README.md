@@ -1,65 +1,56 @@
-# The_end_of_rh — downward Master-to-RH assembly
+# The_end_of_rh — RH-family tree
 
-Branch: main. B-Tier source organization. The historical six native work passes
-are recorded in [CYCLE_03.md](CYCLE_03.md), bound to their original source
-commits. This reorganized revision has not been compiled. No provider-pin
-or project-goal change.
+Branch: main. RH-only downward chain is the primary entry.
+Source-only reorganization; existing historical native work passes remain
+bound to their original source revisions. No provider-pin or project-goal
+change.
 
-## RH-family folders
+## Physical RH-family hierarchy
 
-Each endpoint has its own **top-level** folder containing its actual
-`Statement.lean` and its available incoming implication proofs.
-The former `TheEndOfRH/Endpoints/` paths and grouped implication modules
-are compatibility imports only, not duplicate definitions.
+```text
+UniversalRH/
+├── GrandRH/
+│   └── GeneralHeckeGRH/
+│       └── DedekindRH/
+│           ├── GaloisDedekindRH/
+│           │   └── AbelianDedekindRH/
+│           │       └── DirichletGRH/
+│           │           ├── RiemannHypothesis/
+│           │           └── CharacterRH/
+│           └── FiniteHeckeGRH/
+│               └── ArtinRH/
+└── MotivicRH/
+```
 
-- [AHVRPNT/](AHVRPNT/) — Literal sharp prime-power reconstruction certificate and Master projections.
-- [AbelianDedekindRH/](AbelianDedekindRH/) — Dedekind RH restricted to finite abelian extensions of Q.
-- [ArtinRH/](ArtinRH/) — Finite-image Artin signed-order endpoint and native meromorphic descent.
-- [CategoricalEndpoint/](CategoricalEndpoint/) — Real-locus counit endpoint, spectral morphisms and universal property.
-- [CharacterRH/](CharacterRH/) — Character-specific critical-line proposition and restriction from Dirichlet GRH.
-- [DedekindRH/](DedekindRH/) — Represented and literal all-number-field Dedekind RH, analytic continuation and coverage.
-- [DirichletGRH/](DirichletGRH/) — Literal primitive Dirichlet GRH; direct Universal and abelian Dedekind routes.
-- [FiniteHeckeGRH/](FiniteHeckeGRH/) — Finite-order Hecke GRH and literal/represented Dedekind factorization routes.
-- [GaloisDedekindRH/](GaloisDedekindRH/) — Dedekind RH restricted to finite Galois number fields.
-- [GeneralHeckeGRH/](GeneralHeckeGRH/) — General represented unitary Hecke GRH and descent from Grand RH.
-- [GrandRH/](GrandRH/) — Grand automorphic-family RH and downward specialization from Universal RH.
-- [Master/](Master/) — Exact existing Master-conjecture entry points (semantic and V40).
-- [MotivicRH/](MotivicRH/) — Represented normalized motivic RH; exact coverage remains a separate requirement.
-- [RiemannHypothesis/](RiemannHypothesis/) — Literal Mathlib RiemannHypothesis and the conductor-one specialization.
-- [UniversalRH/](UniversalRH/) — Universal RH, Master-to-Universal proofs, tagged family and spectral transport.
+[Browse the complete RH-family tree](RH_FAMILY_TREE.md). Each node owns its
+`Statement.lean` and incoming proofs. Master, AHVRPNT, categorical proofs
+and historical certificate attachments are kept separately in
+[Attachments/](Attachments/).
 
-## RH-only focus
+## Main theorem
 
-[RH_ONLY_CHAIN.md](RH_ONLY_CHAIN.md) and [RHOnly.lean](TheEndOfRH/RHOnly.lean)
-are the dedicated RH-family descent, starting from Universal RH. Master,
-AHVRPNT and categorical certificates are separate from this target. The
-new focused module is prepared source, not yet native verified.
+[RHFamilyTree.lean](RHFamilyTree.lean) is the default entry and imports
+[TheEndOfRH/RHOnly.lean](TheEndOfRH/RHOnly.lean).
 
-## Main theorem assembly
+```lean
+theorem RH_DOWNWARDS_CHAIN (U : UniversalCompletedLFamily)
+    (F : RHFamilyData) (C : ExactFamilyCoverage U F)
+    (hu : UNIVERSAL_RH U) : RHOnlyResults U F
+```
 
-The public entry is [TheEndOfRH.lean](TheEndOfRH.lean). The shared Lean
-assembly stays in `TheEndOfRH/`; providers and core family geometry
-are separate from the endpoint owners.
-
-| Entry | Source |
-|---|---|
-| Original V40 downward chain | [Main.lean](TheEndOfRH/Main.lean) |
-| Semantic downward chain | [CoreMain.lean](TheEndOfRH/CoreMain.lean) |
-| Reduced V40 chain | [MainReduced.lean](TheEndOfRH/MainReduced.lean) |
-| Canonical tagged-family V40 chain | [MainCanonical.lean](TheEndOfRH/MainCanonical.lean) |
-| Canonical semantic chain | [CoreMainCanonical.lean](TheEndOfRH/CoreMainCanonical.lean) |
-
-`THE_END_OF_RH_DOWNWARDS_CHAIN` and the other capstones retain their existing
-statements and proof bodies. All mathematical arrows run downward.
-The canonical tagged family is fixed **before** the Master hypothesis.
+The theorem uses only the Universal RH hypothesis and exact non-RH coverage
+and realization inputs. All original Master and certificate capstones remain
+in `TheEndOfRH/` for explicit use; see [Attachments](Attachments/README.md).
+The prior `TheEndOfRH.lean` entry remains unchanged for compatibility.
 
 ## Index and evidence
 
-- [B-Tier.txt](B-Tier.txt) — original indexed analytical derivation.
+- [RH_ONLY_CHAIN.md](RH_ONLY_CHAIN.md) — exact focused statement and scope.
 - [ENDPOINT_INDEX.txt](ENDPOINT_INDEX.txt) — current source owners.
-- [REORGANIZATION.json](REORGANIZATION.json) — exact old-to-new path mapping.
-- [CYCLE_01.md](CYCLE_01.md), [CYCLE_02.md](CYCLE_02.md), [CYCLE_03.md](CYCLE_03.md) — historical source and request-bound evidence.
-- [Certificates/](Certificates/) — unresolved AHVR, number-field AHVRPNT and RH_HILBERT_LIMIT attachments.
+- [RH_FAMILY_LAYOUT.json](RH_FAMILY_LAYOUT.json) — physical paths and preserved import names.
+- [B-Tier.txt](B-Tier.txt) — historical analytical derivation.
+- [REORGANIZATION.json](REORGANIZATION.json) — prior flat-layout relocation, historical only.
+- [CYCLE_01.md](CYCLE_01.md), [CYCLE_02.md](CYCLE_02.md), [CYCLE_03.md](CYCLE_03.md) — exact historical work and evidence.
 
 ## Logical boundary and outstanding work
 
@@ -96,11 +87,10 @@ the aggregate.
 
 ## Native configuration
 
-Package: The_end_of_rh. Lean 4.33.0 and all existing dependency pins retained.
-The new Lake library `TheEndOfRHEndpointSources` owns the explicit top-level
-module globs; the existing `TheEndOfRH` library, public target and default
-target remain. Old named module targets use compatibility imports.
-Example new isolated target: `+DirichletGRH.FromUniversal:leanArts`.
-The Lake configuration and revised import graph need a new native work check;
-no build, kernel audit, CI submission or evidence promotion was performed
-as part of the reorganization.
+Package: The_end_of_rh. Lean 4.33.0 and all dependency pins are unchanged.
+The new default target is `RHFamilyTree`. The named focused module
+`+TheEndOfRH.RHOnly:leanArts` and all prior explicit module targets remain
+configured with the same import names. Physical nested ownership uses
+explicit Lake source directories and exact module globs. No local or remote
+compile, kernel audit, CI submission or evidence promotion was performed
+as part of this source-only layout change.

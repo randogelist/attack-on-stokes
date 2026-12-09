@@ -1,18 +1,19 @@
-# UniversalRH
+# Universal RH
 
-Universal RH, Master-to-Universal proofs, tagged family and spectral transport.
+Root of the RH-family tree.
 
-## Lean source
+The fixed universal family is the only RH-level hypothesis of the focused capstone. The canonical tagged-family construction remains here; Master and categorical projections are attachments.
 
-- [CanonicalFamily.lean ](CanonicalFamily.lean)
-- [CanonicalSpectralTransport.lean ](CanonicalSpectralTransport.lean)
-- [FromMasterSemantic.lean ](FromMasterSemantic.lean)
-- [FromMasterV40.lean ](FromMasterV40.lean)
-- [Statement.lean ](Statement.lean)
+## Local declarations and proof ribs
 
-This directory owns the declarations and incoming proof ribs. Shared family
-data and provider contracts remain in `TheEndOfRH/Core` and
-`TheEndOfRH/Providers`. Older nested module paths remain import-only facades.
-The current reorganization is source-only; historical native work passes
-remain bound to the exact source revisions in [CYCLE_03.md](../CYCLE_03.md).
-No new RH-level premise or native certification is introduced.
+- [CanonicalFamily.lean](CanonicalFamily.lean)
+- [Statement.lean](Statement.lean)
+
+## Downward branches
+
+- [Grand RH](GrandRH/)
+- [Represented motivic RH](MotivicRH/)
+
+[RH-only capstone](../TheEndOfRH/RHOnly.lean) · [Family tree](../RH_FAMILY_TREE.md)
+
+Source organization only. Conditional coverage and realization inputs remain explicit. Native evidence stays bound to its original revision; see [historical record](../CYCLE_03.md).
