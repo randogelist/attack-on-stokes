@@ -42,6 +42,13 @@ noncomputable instance zetaCriticalZeroUpToHeight_fintype (T : ℝ) :
   (zetaCriticalZerosUpToHeightSet_finite T).fintype
 
 
+/-- Canonical finite reindexing used by every prepared WA07 packet. -/
+noncomputable def criticalZeroEquivFin (T : ℝ) :
+    ZetaCriticalZeroUpToHeight T ≃
+      Fin (Fintype.card (ZetaCriticalZeroUpToHeight T)) :=
+  Fintype.equivFin _
+
+
 /-- Distinct critical-line zeros have distinct ordinates. -/
 theorem zetaCriticalZero_ordinate_injective (T : ℝ) :
     Function.Injective (fun s : ZetaCriticalZeroUpToHeight T => s.1.im) := by
@@ -71,7 +78,7 @@ coordinates.
 -/
 noncomputable def zetaSinePacketUpToHeight
     (T : ℝ) (sineCoeff : ℝ → ℝ) : FinitePhasePacket := by
-  let e := Fintype.equivFin (ZetaCriticalZeroUpToHeight T)
+  let e := criticalZeroEquivFin T
   exact
     { n := Fintype.card (ZetaCriticalZeroUpToHeight T)
       frequency := fun i => (e.symm i).1.im
@@ -155,7 +162,7 @@ explicitly. Each distinct zero coordinate satisfies 0 < gamma <= T.
 -/
 noncomputable def positiveFaceWeightedPacket (H : ℕ) : WeightedPhasePacket := by
   let T := faceHeight H
-  let e := Fintype.equivFin (ZetaCriticalZeroUpToHeight T)
+  let e := criticalZeroEquivFin T
   refine
     { n := Fintype.card (ZetaCriticalZeroUpToHeight T)
       frequency := fun i => (e.symm i).1.im
