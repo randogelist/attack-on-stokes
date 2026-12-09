@@ -1,20 +1,20 @@
 import MontgomeryTheoremPackage.Spine.Core
 
-/-! Frozen AHVRPNT AX interface for the Montgomery receiver. -/
+/-! AX02: frozen RH interface for the Montgomery receiver. -/
 
 namespace MontgomeryTheoremPackage
 namespace Spine
-namespace AX_AHVRPNT
+namespace AX02_RH
 
-/-- The folder-level wrapper for the accepted AHVRPNT proposition. -/
+/-- The folder-level wrapper for the accepted RH proposition. -/
 abbrev Holds (statement : Prop) : Prop := statement
 
-/-- Package a supplied AHVRPNT proof into the AX interface. -/
+/-- Package a supplied RH proof into the AX02 interface. -/
 theorem of_proof {statement : Prop} (h : statement) : Holds statement := h
 
-/-- Read the underlying AHVRPNT proof from the AX interface. -/
+/-- Read the underlying RH proof from the AX02 interface. -/
 theorem to_proof {statement : Prop} (h : Holds statement) : statement := h
 
-end AX_AHVRPNT
+end AX02_RH
 end Spine
 end MontgomeryTheoremPackage

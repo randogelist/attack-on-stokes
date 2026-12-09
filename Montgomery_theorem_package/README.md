@@ -9,21 +9,27 @@ This standalone package contains the conditional Lean declaration for the
 ordinary sharp Montgomery maximal-PNT law used by the repository's AM128
 program.
 
-## Spine layout
+## Enumerated Spine layout
 
 The public root imports [`MontgomeryTheoremPackage/Spine/Main.lean`](MontgomeryTheoremPackage/Spine/Main.lean).
 The detailed dependency map is in
 [`MontgomeryTheoremPackage/Spine/README.md`](MontgomeryTheoremPackage/Spine/README.md).
 
-Frozen inputs are organized in AX folders:
-
 ```text
-MontgomeryTheoremPackage/Spine/AX_AHVRPNT/
-MontgomeryTheoremPackage/Spine/AX_RH/
+AX01  AX01_AHVRPNT
+AX02  AX02_RH
+WA01  WA01_MONTGOMERY_UNIFORM_BOUNDARY
+WA02  WA02_MONTGOMERY_POSITIVE_RECURRENCE
+WA03  WA03_MONTGOMERY_NEGATIVE_RECURRENCE
 ```
 
-The exact but unproved A-Tierable frontier remains separately organized in WA
-folders, preserving the project's AX/WA distinction.
+The public assumption names remain semantic and unchanged:
+
+```text
+WA_MONTGOMERY_UNIFORM_BOUNDARY
+WA_MONTGOMERY_POSITIVE_RECURRENCE
+WA_MONTGOMERY_NEGATIVE_RECURRENCE
+```
 
 ## Public declaration
 
@@ -34,11 +40,11 @@ MontgomeryTheoremPackage.MONTGOMERY_MAXIMAL_PNT
 Dependency signature:
 
 ```text
-AX_AHVRPNT
-+ AX_RH
-+ WA_MONTGOMERY_UNIFORM_BOUNDARY
-+ WA_MONTGOMERY_POSITIVE_RECURRENCE
-+ WA_MONTGOMERY_NEGATIVE_RECURRENCE
+AX01: AX_AHVRPNT
++ AX02: AX_RH
++ WA01: WA_MONTGOMERY_UNIFORM_BOUNDARY
++ WA02: WA_MONTGOMERY_POSITIVE_RECURRENCE
++ WA03: WA_MONTGOMERY_NEGATIVE_RECURRENCE
 ------------------------------------------------
 MontgomeryMaximalPNT psi
 ```
