@@ -77,14 +77,20 @@ theorem zetaPositiveZerosUpToHeightSet_finite (T : ℝ) :
   refine ⟨?_, hs.1⟩
   rw [mem_closedBall, dist_zero_right]
   have him : |s.im| = s.im := abs_of_pos hs.2.1
-  have hstrip :
-      s.re ≤ 1 := by
-    exact riemannZeta_zero_re_le_one hs.1
-  have hreLower :
-      0 ≤ s.re := by
-    have hnontriv := positiveZetaZero_nontrivial hs.1 hs.2.1
-    exact riemannZeta_zero_re_nonneg_of_nontrivial hs.1 hnontriv.1
-  have hre : |s.re| = s.re := abs_of_nonneg hreLower
+  have hre_pos : 0 < s.re := by
+    by_contra h
+    have hre_nonpos : s.re ≤ 0 := le_of_not_gt h
+    have htriv :=
+      (riemannZeta_eq_zero_iff_of_re_nonpos hre_nonpos).mp hs.1
+    obtain ⟨n, hn⟩ := htriv
+    have him0 := congrArg Complex.im hn
+    simp at him0
+    linarith
+  have hre_lt_one : s.re < 1 := by
+    by_contra h
+    have hone : 1 ≤ s.re := le_of_not_gt h
+    exact (riemannZeta_ne_zero_of_one_le_re hone) hs.1
+  have hre : |s.re| = s.re := abs_of_pos hre_pos
   calc
     ‖s‖ ≤ |s.re| + |s.im| := Complex.norm_le_abs_re_add_abs_im s
     _ = s.re + s.im := by rw [hre, him]
