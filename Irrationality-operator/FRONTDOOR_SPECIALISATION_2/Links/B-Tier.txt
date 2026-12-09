@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_109. Historical KH nodes are preserved.
+Names: Li_01–Li_115. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -688,3 +688,40 @@ Li_109 MONTGOMERY_QUALITATIVE_LI_LIMITATION
   Identity: Artificial rationally independent spectrum with correct counting and persistent aligned wavelet spikes; proves counting plus qualitative LI cannot supply the moment provider alone.
   Derivation: MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md (Li_109)
   Status: on-paper derivation; open providers remain; not native-verified.
+
+Montgomery strong ELI diagnostic root: KINGS_MONTGOMERY_STRONG_ELI_OBSTRUCTION
+Li_110 MONTGOMERY_PHASE_ALIGNED_MICROPERTURBATIONS
+  Requires: Li_105, Li_109
+  Identity: Independent polynomial-density microscopic perturbations preserve zero counting and force alternating phase alignment at polynomial-height times.
+  Derivation: MONTGOMERY_STRONG_ELI_OBSTRUCTION.md (Li_110)
+  Status: on-paper abstract diagnostic; not native-verified; no actual conjecture closure.
+
+Li_111 MONTGOMERY_STRONG_ELI_SMALL_DIVISOR_OBSTRUCTION
+  Requires: Li_110
+  Identity: Almost-sure near-counting-scale separation of all bounded integer forms, satisfying Lamzouri's stronger equation (1.3) in the model.
+  Derivation: MONTGOMERY_STRONG_ELI_OBSTRUCTION.md (Li_111)
+  Status: on-paper abstract diagnostic; not native-verified; no actual conjecture closure.
+
+Li_112 MONTGOMERY_MICROSCOPIC_CORRELATION_TRANSPORT
+  Requires: Li_110, Li_111
+  Identity: All fixed-order compact Lipschitz microscopic correlation statistics of the reference are preserved up to o(1); inherits reference limits when present.
+  Derivation: MONTGOMERY_STRONG_ELI_OBSTRUCTION.md (Li_112)
+  Status: on-paper abstract diagnostic; not native-verified; no actual conjecture closure.
+
+Li_113 MONTGOMERY_STRONG_ELI_EXTREMAL_COUNTERMODEL
+  Requires: Li_105, Li_106, Li_107, Li_110, Li_111, Li_112
+  Identity: Infinite signed normalized essential extrema and failure of local moment saving on the actual receiver grid despite stronger ELI and preserved microscopic statistics.
+  Derivation: MONTGOMERY_STRONG_ELI_OBSTRUCTION.md (Li_113)
+  Status: on-paper abstract diagnostic; not native-verified; no actual conjecture closure.
+
+Li_114 MONTGOMERY_LIMITING_TAIL_EXTREMAL_SEPARATION
+  Requires: Li_111, Li_113
+  Identity: Independent-phase limiting distribution with sharp double-exponential logarithmic tail constant coexists with divergent normalized extremal excursions.
+  Derivation: MONTGOMERY_STRONG_ELI_OBSTRUCTION.md (Li_114)
+  Status: on-paper abstract diagnostic; not native-verified; no actual conjecture closure.
+
+Li_115 MONTGOMERY_POSITIVE_COMPLETION_ARITHMETIC_BOUNDARY
+  Requires: Li_24, Li_83, Li_111, Li_112, Li_113, Li_114
+  Identity: Order-one critical-line real reflected completion with positive-real response; exact zeta Euler-product identification is absent. Abstract obstruction only; actual Montgomery conjecture remains open.
+  Derivation: MONTGOMERY_STRONG_ELI_OBSTRUCTION.md (Li_115)
+  Status: on-paper abstract diagnostic; not native-verified; no actual conjecture closure.

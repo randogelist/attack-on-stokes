@@ -1,0 +1,6 @@
+Li_112 | MONTGOMERY_MICROSCOPIC_CORRELATION_TRANSPORT
+Package: Links
+Requires: Li_110, Li_111
+Statement: All fixed-order compact Lipschitz microscopic correlation statistics of the reference are preserved up to o(1); inherits reference limits when present.
+Derivation: ../MONTGOMERY_STRONG_ELI_OBSTRUCTION.md (Li_112)
+Status: B-Tier analytical diagnostic; no native verification or actual Montgomery proof.

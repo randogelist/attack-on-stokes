@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_109`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_115`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -260,3 +260,16 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_107](Li_107_MONTGOMERY_UNIFORM_LOCAL_EXPONENTIAL_TAIL/B-Tier.txt) | MONTGOMERY_UNIFORM_LOCAL_EXPONENTIAL_TAIL | Li_105, Li_80, Li_85 |
 | [Li_108](Li_108_MONTGOMERY_GEVREY_FRACTIONAL_ARITHMETIC_TRANSPORT/B-Tier.txt) | MONTGOMERY_GEVREY_FRACTIONAL_ARITHMETIC_TRANSPORT | Li_106, Li_53, Li_56, Li_90, Li_102 |
 | [Li_109](Li_109_MONTGOMERY_QUALITATIVE_LI_LIMITATION/B-Tier.txt) | MONTGOMERY_QUALITATIVE_LI_LIMITATION | Li_105, Li_106, Li_107, Li_108, Li_104 |
+
+## Montgomery strong ELI obstruction: Li_110–Li_115
+
+[Strong ELI abstract spectral obstruction](MONTGOMERY_STRONG_ELI_OBSTRUCTION.md) constructs arbitrarily small phase-aligned perturbations satisfying Lamzouri's stronger separation condition, preserving fixed-order microscopic correlations, but exhibiting divergent normalized extrema despite the correct limiting tail and positive critical-line completion. This is a countermodel to an abstract implication, not a counterexample to Montgomery for actual zeta. All actual arithmetic providers remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_110](Li_110_MONTGOMERY_PHASE_ALIGNED_MICROPERTURBATIONS/B-Tier.txt) | MONTGOMERY_PHASE_ALIGNED_MICROPERTURBATIONS | Li_105, Li_109 |
+| [Li_111](Li_111_MONTGOMERY_STRONG_ELI_SMALL_DIVISOR_OBSTRUCTION/B-Tier.txt) | MONTGOMERY_STRONG_ELI_SMALL_DIVISOR_OBSTRUCTION | Li_110 |
+| [Li_112](Li_112_MONTGOMERY_MICROSCOPIC_CORRELATION_TRANSPORT/B-Tier.txt) | MONTGOMERY_MICROSCOPIC_CORRELATION_TRANSPORT | Li_110, Li_111 |
+| [Li_113](Li_113_MONTGOMERY_STRONG_ELI_EXTREMAL_COUNTERMODEL/B-Tier.txt) | MONTGOMERY_STRONG_ELI_EXTREMAL_COUNTERMODEL | Li_105, Li_106, Li_107, Li_110, Li_111, Li_112 |
+| [Li_114](Li_114_MONTGOMERY_LIMITING_TAIL_EXTREMAL_SEPARATION/B-Tier.txt) | MONTGOMERY_LIMITING_TAIL_EXTREMAL_SEPARATION | Li_111, Li_113 |
+| [Li_115](Li_115_MONTGOMERY_POSITIVE_COMPLETION_ARITHMETIC_BOUNDARY/B-Tier.txt) | MONTGOMERY_POSITIVE_COMPLETION_ARITHMETIC_BOUNDARY | Li_24, Li_83, Li_111, Li_112, Li_113, Li_114 |

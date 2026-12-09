@@ -1,0 +1,6 @@
+Li_113 | MONTGOMERY_STRONG_ELI_EXTREMAL_COUNTERMODEL
+Package: Links
+Requires: Li_105, Li_106, Li_107, Li_110, Li_111, Li_112
+Statement: Infinite signed normalized essential extrema and failure of local moment saving on the actual receiver grid despite stronger ELI and preserved microscopic statistics.
+Derivation: ../MONTGOMERY_STRONG_ELI_OBSTRUCTION.md (Li_113)
+Status: B-Tier analytical diagnostic; no native verification or actual Montgomery proof.

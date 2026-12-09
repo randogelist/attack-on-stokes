@@ -447,3 +447,7 @@ is a scope-limited construction signal, not proof closure.
 No Lean source, compiler assignment, local Lean/Lake/kernel
 audit, request submission, polling, native pass, final
 certification, database admission or theorem-binary publication.
+
+## Successor strong ELI obstruction
+
+[Li_110–Li_115](MONTGOMERY_STRONG_ELI_OBSTRUCTION.md) strengthens Li_109 to a probabilistic existence construction satisfying even Lamzouri's stronger separation heuristic, preserving fixed-order reference spacing statistics and the correct limiting-distribution tail, with divergent normalized extrema. The model has a positive reflected entire completion but no actual zeta Euler-product identification. All original Montgomery providers remain open; no actual conjecture counterexample is asserted.

@@ -1,0 +1,6 @@
+Li_114 | MONTGOMERY_LIMITING_TAIL_EXTREMAL_SEPARATION
+Package: Links
+Requires: Li_111, Li_113
+Statement: Independent-phase limiting distribution with sharp double-exponential logarithmic tail constant coexists with divergent normalized extremal excursions.
+Derivation: ../MONTGOMERY_STRONG_ELI_OBSTRUCTION.md (Li_114)
+Status: B-Tier analytical diagnostic; no native verification or actual Montgomery proof.

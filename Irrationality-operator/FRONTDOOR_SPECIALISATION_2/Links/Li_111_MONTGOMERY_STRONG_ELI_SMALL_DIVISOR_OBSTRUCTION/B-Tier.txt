@@ -1,0 +1,6 @@
+Li_111 | MONTGOMERY_STRONG_ELI_SMALL_DIVISOR_OBSTRUCTION
+Package: Links
+Requires: Li_110
+Statement: Almost-sure near-counting-scale separation of all bounded integer forms, satisfying Lamzouri's stronger equation (1.3) in the model.
+Derivation: ../MONTGOMERY_STRONG_ELI_OBSTRUCTION.md (Li_111)
+Status: B-Tier analytical diagnostic; no native verification or actual Montgomery proof.
