@@ -1,0 +1,6 @@
+Li_39 | COMPACT_BSPLINE_ZERO_EXCLUSION
+Package: Links
+Requires: Li_27, Li_32, Li_38
+Statement: One compact arithmetic B-spline test with pole-faithful Laplace multiplier; exact fixed-object RH criterion.
+Derivation: ../URH_LOCAL_PRIME_WINDOW.md (Li_39)
+Status: B-Tier analytical derivation; no native verification.

@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_36`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_41`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -89,3 +89,15 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_34](Li_34_CRITICAL_PRIME_GRAM_KERNEL/B-Tier.txt) | CRITICAL_PRIME_GRAM_KERNEL | Li_28, Li_33 |
 | [Li_35](Li_35_DIRICHLET_DIAGONAL_CANCELLATION/B-Tier.txt) | DIRICHLET_DIAGONAL_CANCELLATION | Li_33, Li_34 |
 | [Li_36](Li_36_FIXED_MODULUS_CRITICAL_VARIANCE/B-Tier.txt) | FIXED_MODULUS_CRITICAL_VARIANCE | Li_33, Li_34, Li_35 |
+
+## URH compact prime-window strengthening: Li_37–Li_41
+
+[Local prime-window chain](URH_LOCAL_PRIME_WINDOW.md) gives the rational Fourier Gram multiplier, localized Sobolev criterion, exact single B-spline test, prime-square correction, and unconditional large-sieve conductor average. The fixed-character window bound and universal coverage remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_37](Li_37_LOGARITHMIC_FOURIER_GRAM/B-Tier.txt) | LOGARITHMIC_FOURIER_GRAM | Li_34 |
+| [Li_38](Li_38_LOCAL_NEGATIVE_SOBOLEV_CRITERION/B-Tier.txt) | LOCAL_NEGATIVE_SOBOLEV_CRITERION | Li_33, Li_37 |
+| [Li_39](Li_39_COMPACT_BSPLINE_ZERO_EXCLUSION/B-Tier.txt) | COMPACT_BSPLINE_ZERO_EXCLUSION | Li_27, Li_32, Li_38 |
+| [Li_40](Li_40_PRIME_ONLY_WINDOW_REDUCTION/B-Tier.txt) | PRIME_ONLY_WINDOW_REDUCTION | Li_39 |
+| [Li_41](Li_41_LARGE_SIEVE_LOCAL_VARIANCE/B-Tier.txt) | LARGE_SIEVE_LOCAL_VARIANCE | Li_36, Li_39, Li_40 |

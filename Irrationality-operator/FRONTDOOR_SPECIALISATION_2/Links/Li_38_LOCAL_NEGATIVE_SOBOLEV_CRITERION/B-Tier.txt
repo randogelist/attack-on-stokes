@@ -1,0 +1,6 @@
+Li_38 | LOCAL_NEGATIVE_SOBOLEV_CRITERION
+Package: Links
+Requires: Li_33, Li_37
+Statement: Causal third-order differential identity, localized H^-3 equivalence and unconditional high-frequency tail.
+Derivation: ../URH_LOCAL_PRIME_WINDOW.md (Li_38)
+Status: B-Tier analytical derivation; no native verification.

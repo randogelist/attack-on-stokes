@@ -345,3 +345,7 @@ scope-limited construction signal, not proof closure.
 No Lean source, compiler assignment, local Lean/Lake/kernel
 audit, request submission, polling, native pass, final
 certification, database admission or binary publication.
+
+## Successor compact prime-window chain
+
+[Li_37–Li_41](URH_LOCAL_PRIME_WINDOW.md) localizes the arithmetic obstruction to one compact prime-only B-spline test per fixed character. It also derives an unconditional larger conductor average. The fixed-character estimate and universal analytic coverage remain open.

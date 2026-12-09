@@ -99,6 +99,20 @@
       "donor_source_commit": "b1ca9bbf1a5a90d9449ac0cd79e2ad8338688770",
       "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_FIXED_MODULUS_PROVIDER",
       "universal_rh_proved": false
+    },
+    {
+      "id": "KINGS_LINKS_URH_LOCAL_PRIME_WINDOW",
+      "nodes": [
+        "Li_37",
+        "Li_38",
+        "Li_39",
+        "Li_40",
+        "Li_41"
+      ],
+      "source": "URH_LOCAL_PRIME_WINDOW.md",
+      "donor_source_commit": "3b3c0766d28f284b5d87ca26a98fedd379c300a4",
+      "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_FIXED_CHARACTER_WINDOW",
+      "universal_rh_proved": false
     }
   ],
   "nodes": [
@@ -591,6 +605,71 @@
       "source": "URH_CRITICAL_GRAM.md",
       "source_section": "Li_36",
       "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_37",
+      "title": "LOGARITHMIC_FOURIER_GRAM",
+      "requires": [
+        "Li_34"
+      ],
+      "statement": "Exact rational Fourier multiplier and finite-cutoff rank-three boundary correction.",
+      "folder": "Li_37_LOGARITHMIC_FOURIER_GRAM",
+      "source": "URH_LOCAL_PRIME_WINDOW.md",
+      "source_section": "Li_37",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_38",
+      "title": "LOCAL_NEGATIVE_SOBOLEV_CRITERION",
+      "requires": [
+        "Li_33",
+        "Li_37"
+      ],
+      "statement": "Causal third-order differential identity, localized H^-3 equivalence and unconditional high-frequency tail.",
+      "folder": "Li_38_LOCAL_NEGATIVE_SOBOLEV_CRITERION",
+      "source": "URH_LOCAL_PRIME_WINDOW.md",
+      "source_section": "Li_38",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_39",
+      "title": "COMPACT_BSPLINE_ZERO_EXCLUSION",
+      "requires": [
+        "Li_27",
+        "Li_32",
+        "Li_38"
+      ],
+      "statement": "One compact arithmetic B-spline test with pole-faithful Laplace multiplier; exact fixed-object RH criterion.",
+      "folder": "Li_39_COMPACT_BSPLINE_ZERO_EXCLUSION",
+      "source": "URH_LOCAL_PRIME_WINDOW.md",
+      "source_section": "Li_39",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_40",
+      "title": "PRIME_ONLY_WINDOW_REDUCTION",
+      "requires": [
+        "Li_39"
+      ],
+      "statement": "Unconditional prime-square constant and negligible higher-power and King perturbations in the local window.",
+      "folder": "Li_40_PRIME_ONLY_WINDOW_REDUCTION",
+      "source": "URH_LOCAL_PRIME_WINDOW.md",
+      "source_section": "Li_40",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_41",
+      "title": "LARGE_SIEVE_LOCAL_VARIANCE",
+      "requires": [
+        "Li_36",
+        "Li_39",
+        "Li_40"
+      ],
+      "statement": "Unconditional aggregate conductor bound to the square-root range and exact open fixed-modulus compact-window criterion.",
+      "folder": "Li_41_LARGE_SIEVE_LOCAL_VARIANCE",
+      "source": "URH_LOCAL_PRIME_WINDOW.md",
+      "source_section": "Li_41",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -611,6 +690,9 @@
     "signal": "KINGS_URH_CHAIN_STRENGTHENED_B_TIER",
     "critical_gram_chain": "URH_CRITICAL_GRAM.md",
     "dirichlet_open_provider": "KINGS_URH_FIXED_MODULUS_CRITICAL_GRAM",
-    "critical_gram_signal": "KINGS_URH_CRITICAL_GRAM_CHAIN_PREPARED_B_TIER"
+    "critical_gram_signal": "KINGS_URH_CRITICAL_GRAM_CHAIN_PREPARED_B_TIER",
+    "local_prime_window_chain": "URH_LOCAL_PRIME_WINDOW.md",
+    "local_dirichlet_open_provider": "KINGS_URH_FIXED_COMPACT_PRIME_WINDOW",
+    "local_prime_window_signal": "KINGS_URH_LOCAL_PRIME_WINDOW_CHAIN_PREPARED_B_TIER"
   }
 }

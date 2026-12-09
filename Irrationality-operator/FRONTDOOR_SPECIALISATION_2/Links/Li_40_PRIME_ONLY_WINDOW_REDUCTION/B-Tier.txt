@@ -1,0 +1,6 @@
+Li_40 | PRIME_ONLY_WINDOW_REDUCTION
+Package: Links
+Requires: Li_39
+Statement: Unconditional prime-square constant and negligible higher-power and King perturbations in the local window.
+Derivation: ../URH_LOCAL_PRIME_WINDOW.md (Li_40)
+Status: B-Tier analytical derivation; no native verification.
