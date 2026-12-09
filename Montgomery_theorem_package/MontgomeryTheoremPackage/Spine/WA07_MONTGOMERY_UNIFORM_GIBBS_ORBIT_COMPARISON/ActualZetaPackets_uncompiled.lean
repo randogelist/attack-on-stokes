@@ -58,6 +58,45 @@ theorem zetaCriticalZero_ordinate_injective (T : ℝ) :
   · rw [s.property.2.1, t.property.2.1]
   · exact hIm
 
+
+/-- Every actual critical-line zero has positive analytic multiplicity. -/
+theorem zetaCriticalZero_multiplicity_pos
+    {T : ℝ} (s : ZetaCriticalZeroUpToHeight T) :
+    0 < analyticOrderNatAt riemannZeta s.1 := by
+  have hs_ne_one : s.1 ≠ (1 : ℂ) := by
+    intro hs
+    have him := congrArg Complex.im hs
+    simp at him
+    linarith [s.property.2.2.1]
+  have hs_mem : s.1 ∈ ({1}ᶜ : Set ℂ) := by
+    simpa [Set.mem_compl_iff, Set.mem_singleton_iff]
+  have h2_mem : (2 : ℂ) ∈ ({1}ᶜ : Set ℂ) := by simp
+  have h2_an := analyticOn_riemannZeta (2 : ℂ) h2_mem
+  have h2_ne : riemannZeta (2 : ℂ) ≠ 0 :=
+    riemannZeta_ne_zero_of_one_le_re (by norm_num)
+  have h2_order_zero :
+      analyticOrderAt riemannZeta (2 : ℂ) = 0 :=
+    h2_an.analyticOrderAt_eq_zero.mpr h2_ne
+  have hfinite :
+      analyticOrderAt riemannZeta s.1 ≠ ⊤ := by
+    apply analyticOrderAt_ne_top_of_isPreconnected
+      analyticOn_riemannZeta
+      (isConnected_compl_singleton_of_one_lt_rank (by simp) (1 : ℂ)).isPreconnected
+      h2_mem hs_mem
+    rw [h2_order_zero]
+    simp
+  have hs_an := analyticOn_riemannZeta s.1 hs_mem
+  have hnonzero :
+      analyticOrderAt riemannZeta s.1 ≠ 0 :=
+    hs_an.analyticOrderAt_ne_zero.mpr s.property.1
+  have hcast := Nat.cast_analyticOrderNatAt hfinite
+  have hnat_ne : analyticOrderNatAt riemannZeta s.1 ≠ 0 := by
+    intro hzero
+    rw [hzero] at hcast
+    simp at hcast
+    exact hnonzero hcast.symm
+  exact Nat.pos_of_ne_zero hnat_ne
+
 noncomputable def ZetaCriticalOccurrenceUpToHeight (T : ℝ) : Type :=
   Sigma fun s : ZetaCriticalZeroUpToHeight T =>
     Fin (analyticOrderNatAt riemannZeta s.1)
