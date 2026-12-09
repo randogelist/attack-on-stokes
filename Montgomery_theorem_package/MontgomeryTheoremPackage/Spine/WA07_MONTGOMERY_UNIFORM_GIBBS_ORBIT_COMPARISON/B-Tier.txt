@@ -121,18 +121,30 @@ retaining the full leading mass
 
   A(H) = (log H)^2/(2*pi) + O(log H).
 
-Choose a saturating tilt, for example
+Choose the critical thermodynamic tilt
 
-  lambda_H = H log H.
+  lambda_H ~ H/log H.
 
-Then lambda_H * w_gamma tends uniformly to infinity on the active packet.
-The large-z Bessel asymptotic/bound gives
+The coordinates with gamma below a fixed fraction of lambda_H are already in
+the large-Bessel regime, while
+
+  log(lambda_H) = log H - log log H + O(1).
+
+Hence those lower zeros alone carry
+
+  (1-o(1)) * (log H)^2/(2*pi)
+
+of the reciprocal-zero mass.  Using I0(z)>=1 on the remaining coordinates
+and the large-z Bessel lower bound on the lower block gives
 
   P_torus
-    = lambda_H * A(H)
-      - o(lambda_H * A(H)).
+    = lambda_H * A(H) * (1-o(1)).
 
-WA07 needs only P_torus - P_block = o(lambda_H*A(H)) on these requests.
+This is the critical scale lambda_H * A(H) ~ H log H, comparable to the active
+zero dimension, rather than the unnecessarily stronger H log H tilt used in
+the first draft.
+
+WA07 needs only P_torus - P_block = o(lambda_H * A(H)) on these requests.
 Therefore
 
   P_block >= (1-o(1)) lambda_H A(H).
