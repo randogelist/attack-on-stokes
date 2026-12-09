@@ -1,0 +1,6 @@
+Li_88 | MONTGOMERY_SIGNED_BLOCK_MOMENT_FRONTIER
+Package: Links
+Requires: Li_86, Li_87, Li_81, Li_83
+Statement: Alternative upper-extremum provider requiring genuine signed block cancellation; ordinary RH and lower-extremum providers remain open.
+Derivation: ../MONTGOMERY_MULTISCALE_MOMENTS.md (Li_88)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

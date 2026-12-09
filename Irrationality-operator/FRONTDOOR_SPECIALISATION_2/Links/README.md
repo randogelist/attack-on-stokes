@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_83`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_88`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -199,3 +199,15 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_81](Li_81_MONTGOMERY_WEIGHTED_PHASE_RECEIVER/B-Tier.txt) | MONTGOMERY_WEIGHTED_PHASE_RECEIVER | Li_79, Li_80, Li_24 |
 | [Li_82](Li_82_MONTGOMERY_UNIFORM_EXCURSION_FRONTIER/B-Tier.txt) | MONTGOMERY_UNIFORM_EXCURSION_FRONTIER | Li_79, Li_80, Li_81 |
 | [Li_83](Li_83_MONTGOMERY_KING_AHVR_RECEIVER/B-Tier.txt) | MONTGOMERY_KING_AHVR_RECEIVER | Li_22, Li_24, Li_27, Li_75, Li_79, Li_80, Li_81, Li_82 |
+
+## Montgomery multiscale moments: Li_84–Li_88
+
+[Multiscale upper-envelope receiver](MONTGOMERY_MULTISCALE_MOMENTS.md) gives one-sided smoothing, a shorter zero cutoff, a higher-moment density gain under RH, and an alternative signed block-moment provider. An absolute near-resonance count obstructs the naive absolute-value approach. RH, signed block cancellation and the lower-extremum provider remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_84](Li_84_MONTGOMERY_ONE_SIDED_SHORT_ZERO_CUTOFF/B-Tier.txt) | MONTGOMERY_ONE_SIDED_SHORT_ZERO_CUTOFF | Li_79, Li_82 |
+| [Li_85](Li_85_MONTGOMERY_HIGH_MOMENT_DENSITY_GAIN/B-Tier.txt) | MONTGOMERY_HIGH_MOMENT_DENSITY_GAIN | Li_84, Li_80 |
+| [Li_86](Li_86_MONTGOMERY_MULTISCALE_SUPREMUM_RECEIVER/B-Tier.txt) | MONTGOMERY_MULTISCALE_SUPREMUM_RECEIVER | Li_84, Li_85, Li_82 |
+| [Li_87](Li_87_MONTGOMERY_SIGNED_TUPLE_CROWDING/B-Tier.txt) | MONTGOMERY_SIGNED_TUPLE_CROWDING | Li_85, Li_86 |
+| [Li_88](Li_88_MONTGOMERY_SIGNED_BLOCK_MOMENT_FRONTIER/B-Tier.txt) | MONTGOMERY_SIGNED_BLOCK_MOMENT_FRONTIER | Li_86, Li_87, Li_81, Li_83 |

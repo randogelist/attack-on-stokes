@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_83. Historical KH nodes are preserved.
+Names: Li_01–Li_88. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -526,4 +526,35 @@ Li_83 MONTGOMERY_KING_AHVR_RECEIVER
   Requires: Li_22, Li_24, Li_27, Li_75, Li_79, Li_80, Li_81, Li_82
   Identity: King-invariant extrema, principal RH-to-sharp-AHVRPNT convergence and exact proof obligations; no conjecture closure.
   Derivation: MONTGOMERY_MAXIMAL_PNT.md (Li_83)
+  Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Montgomery multiscale moments root: KINGS_MONTGOMERY_MULTISCALE_MOMENTS
+Li_84 MONTGOMERY_ONE_SIDED_SHORT_ZERO_CUTOFF
+  Requires: Li_79, Li_82
+  Identity: Positive one-sided smoothing respects prime jumps and reduces the zero cutoff to exp(Y)Y^4 for the sharp upper receiver under RH.
+  Derivation: MONTGOMERY_MULTISCALE_MOMENTS.md (Li_84)
+  Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Li_85 MONTGOMERY_HIGH_MOMENT_DENSITY_GAIN
+  Requires: Li_84, Li_80
+  Identity: Spacing-free high-moment estimate by grouped-frequency convolution and improved log-power exceptional-set density under RH.
+  Derivation: MONTGOMERY_MULTISCALE_MOMENTS.md (Li_85)
+  Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Li_86 MONTGOMERY_MULTISCALE_SUPREMUM_RECEIVER
+  Requires: Li_84, Li_85, Li_82
+  Identity: Sufficient uniform block moments of logarithmic order imply the sharp upper envelope with O(log log t) remainder; the bound is open.
+  Derivation: MONTGOMERY_MULTISCALE_MOMENTS.md (Li_86)
+  Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Li_87 MONTGOMERY_SIGNED_TUPLE_CROWDING
+  Requires: Li_85, Li_86
+  Identity: Exact signed tuple expansion, matched-multiset bound, and rigorous obstruction to absolute-value control of near-resonances.
+  Derivation: MONTGOMERY_MULTISCALE_MOMENTS.md (Li_87)
+  Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Li_88 MONTGOMERY_SIGNED_BLOCK_MOMENT_FRONTIER
+  Requires: Li_86, Li_87, Li_81, Li_83
+  Identity: Alternative upper-extremum provider requiring genuine signed block cancellation; ordinary RH and lower-extremum providers remain open.
+  Derivation: MONTGOMERY_MULTISCALE_MOMENTS.md (Li_88)
   Status: on-paper receiving theorem; missing providers open; not native-verified.

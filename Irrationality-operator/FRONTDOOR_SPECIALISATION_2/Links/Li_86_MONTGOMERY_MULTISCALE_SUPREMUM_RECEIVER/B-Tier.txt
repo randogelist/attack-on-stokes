@@ -1,0 +1,6 @@
+Li_86 | MONTGOMERY_MULTISCALE_SUPREMUM_RECEIVER
+Package: Links
+Requires: Li_84, Li_85, Li_82
+Statement: Sufficient uniform block moments of logarithmic order imply the sharp upper envelope with O(log log t) remainder; the bound is open.
+Derivation: ../MONTGOMERY_MULTISCALE_MOMENTS.md (Li_86)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

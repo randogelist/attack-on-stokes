@@ -227,6 +227,20 @@
       "donor_source_commit": "92b32dc7d06217e4b87e3752ff31a49236d8165d",
       "status": "B_TIER_CONDITIONAL_RECEIVERS_OPEN_RH_PHASE_AND_UPPER_BOUND",
       "proved": false
+    },
+    {
+      "id": "KINGS_MONTGOMERY_MULTISCALE_MOMENTS",
+      "nodes": [
+        "Li_84",
+        "Li_85",
+        "Li_86",
+        "Li_87",
+        "Li_88"
+      ],
+      "source": "MONTGOMERY_MULTISCALE_MOMENTS.md",
+      "donor_source_commit": "ab6ac18bdce49109b2b2639fa199ccda2ca26a93",
+      "status": "B_TIER_CONDITIONAL_RECEIVERS_OPEN_SIGNED_MOMENTS",
+      "proved": false
     }
   ],
   "nodes": [
@@ -1378,6 +1392,74 @@
       "source": "MONTGOMERY_MAXIMAL_PNT.md",
       "source_section": "Li_83",
       "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_84",
+      "title": "MONTGOMERY_ONE_SIDED_SHORT_ZERO_CUTOFF",
+      "requires": [
+        "Li_79",
+        "Li_82"
+      ],
+      "statement": "Positive one-sided smoothing respects prime jumps and reduces the zero cutoff to exp(Y)Y^4 for the sharp upper receiver under RH.",
+      "folder": "Li_84_MONTGOMERY_ONE_SIDED_SHORT_ZERO_CUTOFF",
+      "source": "MONTGOMERY_MULTISCALE_MOMENTS.md",
+      "source_section": "Li_84",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_85",
+      "title": "MONTGOMERY_HIGH_MOMENT_DENSITY_GAIN",
+      "requires": [
+        "Li_84",
+        "Li_80"
+      ],
+      "statement": "Spacing-free high-moment estimate by grouped-frequency convolution and improved log-power exceptional-set density under RH.",
+      "folder": "Li_85_MONTGOMERY_HIGH_MOMENT_DENSITY_GAIN",
+      "source": "MONTGOMERY_MULTISCALE_MOMENTS.md",
+      "source_section": "Li_85",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_86",
+      "title": "MONTGOMERY_MULTISCALE_SUPREMUM_RECEIVER",
+      "requires": [
+        "Li_84",
+        "Li_85",
+        "Li_82"
+      ],
+      "statement": "Sufficient uniform block moments of logarithmic order imply the sharp upper envelope with O(log log t) remainder; the bound is open.",
+      "folder": "Li_86_MONTGOMERY_MULTISCALE_SUPREMUM_RECEIVER",
+      "source": "MONTGOMERY_MULTISCALE_MOMENTS.md",
+      "source_section": "Li_86",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_87",
+      "title": "MONTGOMERY_SIGNED_TUPLE_CROWDING",
+      "requires": [
+        "Li_85",
+        "Li_86"
+      ],
+      "statement": "Exact signed tuple expansion, matched-multiset bound, and rigorous obstruction to absolute-value control of near-resonances.",
+      "folder": "Li_87_MONTGOMERY_SIGNED_TUPLE_CROWDING",
+      "source": "MONTGOMERY_MULTISCALE_MOMENTS.md",
+      "source_section": "Li_87",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_88",
+      "title": "MONTGOMERY_SIGNED_BLOCK_MOMENT_FRONTIER",
+      "requires": [
+        "Li_86",
+        "Li_87",
+        "Li_81",
+        "Li_83"
+      ],
+      "statement": "Alternative upper-extremum provider requiring genuine signed block cancellation; ordinary RH and lower-extremum providers remain open.",
+      "folder": "Li_88_MONTGOMERY_SIGNED_BLOCK_MOMENT_FRONTIER",
+      "source": "MONTGOMERY_MULTISCALE_MOMENTS.md",
+      "source_section": "Li_88",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -1433,6 +1515,9 @@
       "KINGS_MONTGOMERY_UNIFORM_HIGH_ZERO_CANCELLATION_OR_UPPER_EXCURSION_CONTROL"
     ],
     "proved": false,
-    "signal": "KINGS_MONTGOMERY_RECEIVER_PREPARED_B_TIER"
+    "signal": "KINGS_MONTGOMERY_RECEIVER_PREPARED_B_TIER",
+    "multiscale_chain": "MONTGOMERY_MULTISCALE_MOMENTS.md",
+    "alternative_upper_provider": "KINGS_MONTGOMERY_SIGNED_BLOCK_MOMENTS",
+    "multiscale_signal": "KINGS_MONTGOMERY_MULTISCALE_RECEIVER_STRENGTHENED_B_TIER"
   }
 }

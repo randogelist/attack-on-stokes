@@ -1,0 +1,6 @@
+Li_87 | MONTGOMERY_SIGNED_TUPLE_CROWDING
+Package: Links
+Requires: Li_85, Li_86
+Statement: Exact signed tuple expansion, matched-multiset bound, and rigorous obstruction to absolute-value control of near-resonances.
+Derivation: ../MONTGOMERY_MULTISCALE_MOMENTS.md (Li_87)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

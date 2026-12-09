@@ -1,0 +1,6 @@
+Li_85 | MONTGOMERY_HIGH_MOMENT_DENSITY_GAIN
+Package: Links
+Requires: Li_84, Li_80
+Statement: Spacing-free high-moment estimate by grouped-frequency convolution and improved log-power exceptional-set density under RH.
+Derivation: ../MONTGOMERY_MULTISCALE_MOMENTS.md (Li_85)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

@@ -112,7 +112,7 @@
       "folder": "Links",
       "parent": "KINGS_THEOREM",
       "identity_prefix": "Li_",
-      "identity_range": "Li_01–Li_83",
+      "identity_range": "Li_01–Li_88",
       "target": "Links/B-Tier.txt",
       "organisation": "Links/organisation.json",
       "status": "B_TIER_ANALYTICAL_INDEX_NOT_NATIVE_VERIFIED",
@@ -133,7 +133,8 @@
       "universal_rh_mobius_hardy_gram": "Links/URH_MOBIUS_HARDY_GRAM.md",
       "universal_rh_local_mobius_gram": "Links/URH_LOCAL_MOBIUS_GRAM.md",
       "universal_rh_direct_mertens_energy": "Links/URH_DIRECT_MERTENS_ENERGY.md",
-      "montgomery_maximal_pnt": "Links/MONTGOMERY_MAXIMAL_PNT.md"
+      "montgomery_maximal_pnt": "Links/MONTGOMERY_MAXIMAL_PNT.md",
+      "montgomery_multiscale_moments": "Links/MONTGOMERY_MULTISCALE_MOMENTS.md"
     }
   ]
 }

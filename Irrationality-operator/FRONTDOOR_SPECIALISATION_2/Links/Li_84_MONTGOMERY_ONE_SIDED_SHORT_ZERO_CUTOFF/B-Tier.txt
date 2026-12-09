@@ -1,0 +1,6 @@
+Li_84 | MONTGOMERY_ONE_SIDED_SHORT_ZERO_CUTOFF
+Package: Links
+Requires: Li_79, Li_82
+Statement: Positive one-sided smoothing respects prime jumps and reduces the zero cutoff to exp(Y)Y^4 for the sharp upper receiver under RH.
+Derivation: ../MONTGOMERY_MULTISCALE_MOMENTS.md (Li_84)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

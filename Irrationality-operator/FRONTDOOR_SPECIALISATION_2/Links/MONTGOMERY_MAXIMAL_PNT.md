@@ -318,3 +318,7 @@ audit, native pass, final certification, database admission
 or theorem-binary publication. The additive scope-limited
 construction signal is KINGS_MONTGOMERY_RECEIVER_PREPARED_B_TIER,
 not proof closure.
+
+## Successor multiscale upper-envelope receiver
+
+[Li_84–Li_88](MONTGOMERY_MULTISCALE_MOMENTS.md) strengthens the density estimate under RH and gives a sufficient logarithmic-order block-moment criterion for the upper envelope. The signed near-resonance bound, RH and lower-extremum provider remain open. No Montgomery closure is claimed.
