@@ -1,0 +1,6 @@
+Li_46 | FIXED_BAND_ARITHMETIC_FRONTIER
+Package: Links
+Requires: Li_43, Li_44, Li_45
+Statement: Diagnostic weight perturbations preserve classical and averaged estimates yet permit power growth; actual fixed-character band estimate remains open.
+Derivation: ../URH_FIXED_BAND.md (Li_46)
+Status: B-Tier analytical derivation; no native verification.

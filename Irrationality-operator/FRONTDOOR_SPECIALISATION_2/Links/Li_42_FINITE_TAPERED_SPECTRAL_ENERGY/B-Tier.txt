@@ -1,0 +1,6 @@
+Li_42 | FINITE_TAPERED_SPECTRAL_ENERGY
+Package: Links
+Requires: Li_33, Li_37, Li_38
+Statement: Finite centered Mellin polynomial and exact energy comparison preserving the sharp logarithmic constant.
+Derivation: ../URH_FIXED_BAND.md (Li_42)
+Status: B-Tier analytical derivation; no native verification.

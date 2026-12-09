@@ -1,0 +1,6 @@
+Li_45 | DYADIC_CONDUCTOR_LARGE_SIEVE_HORIZON
+Package: Links
+Requires: Li_35, Li_41, Li_42
+Statement: Unconditional dyadic conductor average at log-squared scale up to M^2 log(2M), including density-one simultaneous finite-horizon control.
+Derivation: ../URH_FIXED_BAND.md (Li_45)
+Status: B-Tier analytical derivation; no native verification.

@@ -113,6 +113,20 @@
       "donor_source_commit": "3b3c0766d28f284b5d87ca26a98fedd379c300a4",
       "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_FIXED_CHARACTER_WINDOW",
       "universal_rh_proved": false
+    },
+    {
+      "id": "KINGS_LINKS_URH_FIXED_BAND",
+      "nodes": [
+        "Li_42",
+        "Li_43",
+        "Li_44",
+        "Li_45",
+        "Li_46"
+      ],
+      "source": "URH_FIXED_BAND.md",
+      "donor_source_commit": "400af47a07b533baaf7e35712ca40517ca33a30c",
+      "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_FIXED_CHARACTER_BAND",
+      "universal_rh_proved": false
     }
   ],
   "nodes": [
@@ -670,6 +684,76 @@
       "source": "URH_LOCAL_PRIME_WINDOW.md",
       "source_section": "Li_41",
       "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_42",
+      "title": "FINITE_TAPERED_SPECTRAL_ENERGY",
+      "requires": [
+        "Li_33",
+        "Li_37",
+        "Li_38"
+      ],
+      "statement": "Finite centered Mellin polynomial and exact energy comparison preserving the sharp logarithmic constant.",
+      "folder": "Li_42_FINITE_TAPERED_SPECTRAL_ENERGY",
+      "source": "URH_FIXED_BAND.md",
+      "source_section": "Li_42",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_43",
+      "title": "FIXED_BAND_ZERO_ABSCISSA",
+      "requires": [
+        "Li_28",
+        "Li_32",
+        "Li_42"
+      ],
+      "statement": "Any bounded nonempty frequency interval detects the exact horizontal zero-defect exponent by a holomorphic cutoff-Laplace argument.",
+      "folder": "Li_43_FIXED_BAND_ZERO_ABSCISSA",
+      "source": "URH_FIXED_BAND.md",
+      "source_section": "Li_43",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_44",
+      "title": "DIRICHLET_PREFIX_HIGH_FREQUENCY_TAIL",
+      "requires": [
+        "Li_37",
+        "Li_38",
+        "Li_42"
+      ],
+      "statement": "Unconditional O(log X) tapered full-prefix spectral tail above X^(1/6) via the classical weighted mean-value theorem.",
+      "folder": "Li_44_DIRICHLET_PREFIX_HIGH_FREQUENCY_TAIL",
+      "source": "URH_FIXED_BAND.md",
+      "source_section": "Li_44",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_45",
+      "title": "DYADIC_CONDUCTOR_LARGE_SIEVE_HORIZON",
+      "requires": [
+        "Li_35",
+        "Li_41",
+        "Li_42"
+      ],
+      "statement": "Unconditional dyadic conductor average at log-squared scale up to M^2 log(2M), including density-one simultaneous finite-horizon control.",
+      "folder": "Li_45_DYADIC_CONDUCTOR_LARGE_SIEVE_HORIZON",
+      "source": "URH_FIXED_BAND.md",
+      "source_section": "Li_45",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_46",
+      "title": "FIXED_BAND_ARITHMETIC_FRONTIER",
+      "requires": [
+        "Li_43",
+        "Li_44",
+        "Li_45"
+      ],
+      "statement": "Diagnostic weight perturbations preserve classical and averaged estimates yet permit power growth; actual fixed-character band estimate remains open.",
+      "folder": "Li_46_FIXED_BAND_ARITHMETIC_FRONTIER",
+      "source": "URH_FIXED_BAND.md",
+      "source_section": "Li_46",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -693,6 +777,9 @@
     "critical_gram_signal": "KINGS_URH_CRITICAL_GRAM_CHAIN_PREPARED_B_TIER",
     "local_prime_window_chain": "URH_LOCAL_PRIME_WINDOW.md",
     "local_dirichlet_open_provider": "KINGS_URH_FIXED_COMPACT_PRIME_WINDOW",
-    "local_prime_window_signal": "KINGS_URH_LOCAL_PRIME_WINDOW_CHAIN_PREPARED_B_TIER"
+    "local_prime_window_signal": "KINGS_URH_LOCAL_PRIME_WINDOW_CHAIN_PREPARED_B_TIER",
+    "fixed_band_chain": "URH_FIXED_BAND.md",
+    "fixed_band_open_provider": "KINGS_URH_FIXED_BAND_CRITICAL_ENERGY",
+    "fixed_band_signal": "KINGS_URH_FIXED_BAND_CHAIN_STRENGTHENED_B_TIER"
   }
 }

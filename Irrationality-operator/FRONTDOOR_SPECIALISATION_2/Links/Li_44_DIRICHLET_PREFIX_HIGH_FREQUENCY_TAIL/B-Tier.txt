@@ -1,0 +1,6 @@
+Li_44 | DIRICHLET_PREFIX_HIGH_FREQUENCY_TAIL
+Package: Links
+Requires: Li_37, Li_38, Li_42
+Statement: Unconditional O(log X) tapered full-prefix spectral tail above X^(1/6) via the classical weighted mean-value theorem.
+Derivation: ../URH_FIXED_BAND.md (Li_44)
+Status: B-Tier analytical derivation; no native verification.

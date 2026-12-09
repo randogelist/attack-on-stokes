@@ -312,3 +312,7 @@ for non-Dirichlet objects and their window bounds remain open.
 No Lean source, compiler assignment, local Lean/Lake/kernel
 audit, request submission, polling, native pass, final
 certification, database admission or binary publication.
+
+## Successor fixed-band chain
+
+[Li_42–Li_46](URH_FIXED_BAND.md) uses the shared Fourier kernel and derives tapered spectral transport, a fixed-frequency-band zero-abscissa criterion, unconditional high-frequency and conductor-horizon estimates, and the remaining fixed-character arithmetic frontier. Universal RH is not proved.

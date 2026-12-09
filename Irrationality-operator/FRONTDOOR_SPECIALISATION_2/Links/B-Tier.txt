@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_41. Historical KH nodes are preserved.
+Names: Li_01–Li_46. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -266,4 +266,35 @@ Li_41 LARGE_SIEVE_LOCAL_VARIANCE
   Requires: Li_36, Li_39, Li_40
   Identity: Unconditional aggregate conductor bound to the square-root range and exact open fixed-modulus compact-window criterion.
   Derivation: URH_LOCAL_PRIME_WINDOW.md (Li_41)
+  Status: on-paper derivation; not native-verified.
+
+URH fixed-band root: KINGS_LINKS_URH_FIXED_BAND
+Li_42 FINITE_TAPERED_SPECTRAL_ENERGY
+  Requires: Li_33, Li_37, Li_38
+  Identity: Finite centered Mellin polynomial and exact energy comparison preserving the sharp logarithmic constant.
+  Derivation: URH_FIXED_BAND.md (Li_42)
+  Status: on-paper derivation; not native-verified.
+
+Li_43 FIXED_BAND_ZERO_ABSCISSA
+  Requires: Li_28, Li_32, Li_42
+  Identity: Any bounded nonempty frequency interval detects the exact horizontal zero-defect exponent by a holomorphic cutoff-Laplace argument.
+  Derivation: URH_FIXED_BAND.md (Li_43)
+  Status: on-paper derivation; not native-verified.
+
+Li_44 DIRICHLET_PREFIX_HIGH_FREQUENCY_TAIL
+  Requires: Li_37, Li_38, Li_42
+  Identity: Unconditional O(log X) tapered full-prefix spectral tail above X^(1/6) via the classical weighted mean-value theorem.
+  Derivation: URH_FIXED_BAND.md (Li_44)
+  Status: on-paper derivation; not native-verified.
+
+Li_45 DYADIC_CONDUCTOR_LARGE_SIEVE_HORIZON
+  Requires: Li_35, Li_41, Li_42
+  Identity: Unconditional dyadic conductor average at log-squared scale up to M^2 log(2M), including density-one simultaneous finite-horizon control.
+  Derivation: URH_FIXED_BAND.md (Li_45)
+  Status: on-paper derivation; not native-verified.
+
+Li_46 FIXED_BAND_ARITHMETIC_FRONTIER
+  Requires: Li_43, Li_44, Li_45
+  Identity: Diagnostic weight perturbations preserve classical and averaged estimates yet permit power growth; actual fixed-character band estimate remains open.
+  Derivation: URH_FIXED_BAND.md (Li_46)
   Status: on-paper derivation; not native-verified.

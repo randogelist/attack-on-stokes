@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_41`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_46`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -101,3 +101,15 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_39](Li_39_COMPACT_BSPLINE_ZERO_EXCLUSION/B-Tier.txt) | COMPACT_BSPLINE_ZERO_EXCLUSION | Li_27, Li_32, Li_38 |
 | [Li_40](Li_40_PRIME_ONLY_WINDOW_REDUCTION/B-Tier.txt) | PRIME_ONLY_WINDOW_REDUCTION | Li_39 |
 | [Li_41](Li_41_LARGE_SIEVE_LOCAL_VARIANCE/B-Tier.txt) | LARGE_SIEVE_LOCAL_VARIANCE | Li_36, Li_39, Li_40 |
+
+## URH fixed-band strengthening: Li_42–Li_46
+
+[Fixed-band spectral chain](URH_FIXED_BAND.md) reuses the shared Li_37–Li_41 local-window donor and derives the tapered finite spectral energy, exact zero-defect exponent in any bounded frequency interval, unconditional prefix-tail and finite-horizon estimates, and the open fixed-character bound.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_42](Li_42_FINITE_TAPERED_SPECTRAL_ENERGY/B-Tier.txt) | FINITE_TAPERED_SPECTRAL_ENERGY | Li_33, Li_37, Li_38 |
+| [Li_43](Li_43_FIXED_BAND_ZERO_ABSCISSA/B-Tier.txt) | FIXED_BAND_ZERO_ABSCISSA | Li_28, Li_32, Li_42 |
+| [Li_44](Li_44_DIRICHLET_PREFIX_HIGH_FREQUENCY_TAIL/B-Tier.txt) | DIRICHLET_PREFIX_HIGH_FREQUENCY_TAIL | Li_37, Li_38, Li_42 |
+| [Li_45](Li_45_DYADIC_CONDUCTOR_LARGE_SIEVE_HORIZON/B-Tier.txt) | DYADIC_CONDUCTOR_LARGE_SIEVE_HORIZON | Li_35, Li_41, Li_42 |
+| [Li_46](Li_46_FIXED_BAND_ARITHMETIC_FRONTIER/B-Tier.txt) | FIXED_BAND_ARITHMETIC_FRONTIER | Li_43, Li_44, Li_45 |

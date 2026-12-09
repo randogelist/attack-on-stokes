@@ -1,0 +1,6 @@
+Li_43 | FIXED_BAND_ZERO_ABSCISSA
+Package: Links
+Requires: Li_28, Li_32, Li_42
+Statement: Any bounded nonempty frequency interval detects the exact horizontal zero-defect exponent by a holomorphic cutoff-Laplace argument.
+Derivation: ../URH_FIXED_BAND.md (Li_43)
+Status: B-Tier analytical derivation; no native verification.
