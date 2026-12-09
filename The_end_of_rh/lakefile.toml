@@ -29,3 +29,50 @@ path = "../sieg-und-heil"
 
 [[lean_lib]]
 name = "TheEndOfRH"
+
+# Physical endpoint folders are real source owners, not copies.
+# Exact module globs preserve the existing public library/default target.
+[[lean_lib]]
+name = "TheEndOfRHEndpointSources"
+roots = []
+globs = [
+  "AHVRPNT.FromMasterSemantic",
+  "AHVRPNT.FromMasterV40",
+  "AHVRPNT.Statement",
+  "AbelianDedekindRH.FromGalois",
+  "AbelianDedekindRH.Statement",
+  "ArtinRH.FromFiniteHecke",
+  "ArtinRH.NativeMeromorphicDescent",
+  "ArtinRH.Statement",
+  "CategoricalEndpoint.FromUniversal",
+  "CategoricalEndpoint.Statement",
+  "CategoricalEndpoint.Transport",
+  "CharacterRH.FromDirichlet",
+  "CharacterRH.Statement",
+  "DedekindRH.FromGrandAndHecke",
+  "DedekindRH.LiteralCoverage",
+  "DedekindRH.Statement",
+  "DirichletGRH.FromAbelianDedekind",
+  "DirichletGRH.FromUniversal",
+  "DirichletGRH.Statement",
+  "FiniteHeckeGRH.FromDedekind",
+  "FiniteHeckeGRH.FromRepresentedDedekind",
+  "FiniteHeckeGRH.Statement",
+  "GaloisDedekindRH.FromAllFields",
+  "GaloisDedekindRH.Statement",
+  "GeneralHeckeGRH.FromGrand",
+  "GeneralHeckeGRH.Statement",
+  "GrandRH.FromUniversal",
+  "GrandRH.Statement",
+  "Master.Statement",
+  "Master.V40",
+  "MotivicRH.FromUniversal",
+  "MotivicRH.Statement",
+  "RiemannHypothesis.FromDirichlet",
+  "RiemannHypothesis.Statement",
+  "UniversalRH.CanonicalFamily",
+  "UniversalRH.CanonicalSpectralTransport",
+  "UniversalRH.FromMasterSemantic",
+  "UniversalRH.FromMasterV40",
+  "UniversalRH.Statement",
+]

@@ -1,0 +1,287 @@
+{
+  "schema": "rh-family-folder-reorganization-v1",
+  "baseline": "27eef97f3dd162f46fdb1daa91bdb946e2f63935",
+  "classification": "SOURCE_ONLY_REORGANIZATION_UNCOMPILED",
+  "proof_bodies_changed": false,
+  "old_modules": "compatibility imports",
+  "top_level_folders": [
+    "AHVRPNT",
+    "AbelianDedekindRH",
+    "ArtinRH",
+    "CategoricalEndpoint",
+    "CharacterRH",
+    "DedekindRH",
+    "DirichletGRH",
+    "FiniteHeckeGRH",
+    "GaloisDedekindRH",
+    "GeneralHeckeGRH",
+    "GrandRH",
+    "Master",
+    "MotivicRH",
+    "RiemannHypothesis",
+    "UniversalRH"
+  ],
+  "source_modules": [
+    "AHVRPNT.FromMasterSemantic",
+    "AHVRPNT.FromMasterV40",
+    "AHVRPNT.Statement",
+    "AbelianDedekindRH.FromGalois",
+    "AbelianDedekindRH.Statement",
+    "ArtinRH.FromFiniteHecke",
+    "ArtinRH.NativeMeromorphicDescent",
+    "ArtinRH.Statement",
+    "CategoricalEndpoint.FromUniversal",
+    "CategoricalEndpoint.Statement",
+    "CategoricalEndpoint.Transport",
+    "CharacterRH.FromDirichlet",
+    "CharacterRH.Statement",
+    "DedekindRH.FromGrandAndHecke",
+    "DedekindRH.LiteralCoverage",
+    "DedekindRH.Statement",
+    "DirichletGRH.FromAbelianDedekind",
+    "DirichletGRH.FromUniversal",
+    "DirichletGRH.Statement",
+    "FiniteHeckeGRH.FromDedekind",
+    "FiniteHeckeGRH.FromRepresentedDedekind",
+    "FiniteHeckeGRH.Statement",
+    "GaloisDedekindRH.FromAllFields",
+    "GaloisDedekindRH.Statement",
+    "GeneralHeckeGRH.FromGrand",
+    "GeneralHeckeGRH.Statement",
+    "GrandRH.FromUniversal",
+    "GrandRH.Statement",
+    "Master.Statement",
+    "Master.V40",
+    "MotivicRH.FromUniversal",
+    "MotivicRH.Statement",
+    "RiemannHypothesis.FromDirichlet",
+    "RiemannHypothesis.Statement",
+    "UniversalRH.CanonicalFamily",
+    "UniversalRH.CanonicalSpectralTransport",
+    "UniversalRH.FromMasterSemantic",
+    "UniversalRH.FromMasterV40",
+    "UniversalRH.Statement"
+  ],
+  "relocations": [
+    {
+      "from": "TheEndOfRH/Endpoints/AHVRPNT/Statement.lean",
+      "to": "AHVRPNT/Statement.lean",
+      "source": "0067d83cc6b09b1233fa39858fe7bf7e616467fc",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/AbelianDedekindRH/Statement.lean",
+      "to": "AbelianDedekindRH/Statement.lean",
+      "source": "b5a3fb9141b5bedbeedd0ecb5a3dbf3c25b5f25a",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/ArtinRH/NativeMeromorphicDescent.lean",
+      "to": "ArtinRH/NativeMeromorphicDescent.lean",
+      "source": "ba70314ffb390e6645e3f82b09ea5ba8a88da310",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/ArtinRH/Statement.lean",
+      "to": "ArtinRH/Statement.lean",
+      "source": "0081f57057586f687f0002de0e669bf54d26bfe0",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/CategoricalEndpoint/Statement.lean",
+      "to": "CategoricalEndpoint/Statement.lean",
+      "source": "4d81a94dd1d6eb1d8fd81643979fe51bf339f8dd",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/CategoricalEndpoint/Transport.lean",
+      "to": "CategoricalEndpoint/Transport.lean",
+      "source": "78fbcc59560cd2e8249462cd192e0a0583eb77de",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/CharacterRH/Statement.lean",
+      "to": "CharacterRH/Statement.lean",
+      "source": "cda191cf967a1d4dc6d52f0ffbfa04e6b216725b",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/DedekindRH/LiteralCoverage.lean",
+      "to": "DedekindRH/LiteralCoverage.lean",
+      "source": "9ec68f6a60a3ae3f3162e4d96d9ffac84a8ef57f",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/DedekindRH/Statement.lean",
+      "to": "DedekindRH/Statement.lean",
+      "source": "e9702c701e625a087c7701bf0494142adf7a962e",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/DirichletGRH/FromUniversal.lean",
+      "to": "DirichletGRH/FromUniversal.lean",
+      "source": "9140ef9c3b81c2136a7dfe44c21abd51045e4b0d",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/DirichletGRH/Statement.lean",
+      "to": "DirichletGRH/Statement.lean",
+      "source": "f21d179023cf52d6bfa7057d1decf666e6a50b09",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/FiniteHeckeGRH/FromDedekind.lean",
+      "to": "FiniteHeckeGRH/FromDedekind.lean",
+      "source": "6433419a8fe5c4b15c0aa2b642bf3b5194dc2fa4",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/FiniteHeckeGRH/Statement.lean",
+      "to": "FiniteHeckeGRH/Statement.lean",
+      "source": "1cd774ac8812ad6e5f324fa6e8d8711d06097b21",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/GaloisDedekindRH/Statement.lean",
+      "to": "GaloisDedekindRH/Statement.lean",
+      "source": "c8dd9139425848db9e35703992afcbfa655e3f19",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/GeneralHeckeGRH/Statement.lean",
+      "to": "GeneralHeckeGRH/Statement.lean",
+      "source": "7eb2ad79e3c832f2122447ed125476b4017f8953",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/GrandRH/Statement.lean",
+      "to": "GrandRH/Statement.lean",
+      "source": "79475236a4bd27b5914841d27df3643dee8cebfa",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/Master/Statement.lean",
+      "to": "Master/Statement.lean",
+      "source": "64f2e937e1745a01a5ba701c1d11986a3733ed3e",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/Master/V40.lean",
+      "to": "Master/V40.lean",
+      "source": "406f98330a70b2327afb6c210e4e957b7305090a",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/MotivicRH/Statement.lean",
+      "to": "MotivicRH/Statement.lean",
+      "source": "e1b7b27eb6363a6b00fa5d4ec6c2c0857bce509d",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/RiemannHypothesis/FromDirichlet.lean",
+      "to": "RiemannHypothesis/FromDirichlet.lean",
+      "source": "bb19549521ef57546bf3e6d7a76eec9812a05655",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/RiemannHypothesis/Statement.lean",
+      "to": "RiemannHypothesis/Statement.lean",
+      "source": "33b9a924047765169a33b31f09b9f05b4b23c366",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/UniversalRH/CanonicalFamily.lean",
+      "to": "UniversalRH/CanonicalFamily.lean",
+      "source": "6c6cc443b5429289ae9311409fed7ad7eae5283c",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/UniversalRH/CanonicalSpectralTransport.lean",
+      "to": "UniversalRH/CanonicalSpectralTransport.lean",
+      "source": "e7154a49d571861d45d09a9a32f29d8cd9ae0259",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Endpoints/UniversalRH/Statement.lean",
+      "to": "UniversalRH/Statement.lean",
+      "source": "243e3f11a53ce1ecec6d65ad390673d513edfbae",
+      "kind": "byte-identical relocation"
+    },
+    {
+      "from": "TheEndOfRH/Implications/FamilyDescent.lean",
+      "to": "CategoricalEndpoint/FromUniversal.lean",
+      "kind": "unchanged theorem body; shared prelude copied"
+    },
+    {
+      "from": "TheEndOfRH/Implications/FamilyDescent.lean",
+      "to": "GrandRH/FromUniversal.lean",
+      "kind": "unchanged theorem body; shared prelude copied"
+    },
+    {
+      "from": "TheEndOfRH/Implications/FamilyDescent.lean",
+      "to": "GeneralHeckeGRH/FromGrand.lean",
+      "kind": "unchanged theorem body; shared prelude copied"
+    },
+    {
+      "from": "TheEndOfRH/Implications/FamilyDescent.lean",
+      "to": "DedekindRH/FromGrandAndHecke.lean",
+      "kind": "unchanged theorem body; shared prelude copied"
+    },
+    {
+      "from": "TheEndOfRH/Implications/FamilyDescent.lean",
+      "to": "GaloisDedekindRH/FromAllFields.lean",
+      "kind": "unchanged theorem body; shared prelude copied"
+    },
+    {
+      "from": "TheEndOfRH/Implications/FamilyDescent.lean",
+      "to": "AbelianDedekindRH/FromGalois.lean",
+      "kind": "unchanged theorem body; shared prelude copied"
+    },
+    {
+      "from": "TheEndOfRH/Implications/FamilyDescent.lean",
+      "to": "MotivicRH/FromUniversal.lean",
+      "kind": "unchanged theorem body; shared prelude copied"
+    },
+    {
+      "from": "TheEndOfRH/Implications/ArithmeticDescent.lean",
+      "to": "FiniteHeckeGRH/FromRepresentedDedekind.lean",
+      "kind": "unchanged theorem body; shared prelude copied"
+    },
+    {
+      "from": "TheEndOfRH/Implications/ArithmeticDescent.lean",
+      "to": "ArtinRH/FromFiniteHecke.lean",
+      "kind": "unchanged theorem body; shared prelude copied"
+    },
+    {
+      "from": "TheEndOfRH/Implications/ArithmeticDescent.lean",
+      "to": "DirichletGRH/FromAbelianDedekind.lean",
+      "kind": "unchanged theorem body; shared prelude copied"
+    },
+    {
+      "from": "TheEndOfRH/Implications/ArithmeticDescent.lean",
+      "to": "CharacterRH/FromDirichlet.lean",
+      "kind": "unchanged theorem body; shared prelude copied"
+    },
+    {
+      "from": "TheEndOfRH/Implications/MasterSemantic.lean",
+      "to": "UniversalRH/FromMasterSemantic.lean",
+      "kind": "unchanged theorem body; shared prelude copied"
+    },
+    {
+      "from": "TheEndOfRH/Implications/MasterSemantic.lean",
+      "to": "AHVRPNT/FromMasterSemantic.lean",
+      "kind": "unchanged theorem body; shared prelude copied"
+    },
+    {
+      "from": "TheEndOfRH/Implications/MasterV40.lean",
+      "to": "UniversalRH/FromMasterV40.lean",
+      "kind": "unchanged theorem body; shared prelude copied"
+    },
+    {
+      "from": "TheEndOfRH/Implications/MasterV40.lean",
+      "to": "AHVRPNT/FromMasterV40.lean",
+      "kind": "unchanged theorem body; shared prelude copied"
+    }
+  ],
+  "historical_evidence": "CYCLE_03.md; exact prior commits only"
+}

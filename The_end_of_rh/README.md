@@ -1,62 +1,58 @@
 # The_end_of_rh — downward Master-to-RH assembly
 
-Branch: main. B-Tier prepared source; all Lean files introduced here are
-uncompiled. Mathematical baseline: 310cd699e9e9f4a9ab641cbbf308b4ae3f2f27c8. Workflow observation:
-workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78, NOTE-0051.
-Existing project goal and provider policy/pin unchanged.
+Branch: main. B-Tier source organization. The historical six native work passes
+are recorded in [CYCLE_03.md](CYCLE_03.md), bound to their original source
+commits. This reorganized revision has not been compiled. No provider-pin
+or project-goal change.
 
-The prior [B-Tier derivation](B-Tier.txt) is retained unchanged.
+## RH-family folders
 
-## Public theorem
+Each endpoint has its own **top-level** folder containing its actual
+`Statement.lean` and its available incoming implication proofs.
+The former `TheEndOfRH/Endpoints/` paths and grouped implication modules
+are compatibility imports only, not duplicate definitions.
 
-`TheEndOfRH.THE_END_OF_RH_DOWNWARDS_CHAIN` in
-[TheEndOfRH/Main.lean](TheEndOfRH/Main.lean):
+- [AHVRPNT/](AHVRPNT/) — Literal sharp prime-power reconstruction certificate and Master projections.
+- [AbelianDedekindRH/](AbelianDedekindRH/) — Dedekind RH restricted to finite abelian extensions of Q.
+- [ArtinRH/](ArtinRH/) — Finite-image Artin signed-order endpoint and native meromorphic descent.
+- [CategoricalEndpoint/](CategoricalEndpoint/) — Real-locus counit endpoint, spectral morphisms and universal property.
+- [CharacterRH/](CharacterRH/) — Character-specific critical-line proposition and restriction from Dirichlet GRH.
+- [DedekindRH/](DedekindRH/) — Represented and literal all-number-field Dedekind RH, analytic continuation and coverage.
+- [DirichletGRH/](DirichletGRH/) — Literal primitive Dirichlet GRH; direct Universal and abelian Dedekind routes.
+- [FiniteHeckeGRH/](FiniteHeckeGRH/) — Finite-order Hecke GRH and literal/represented Dedekind factorization routes.
+- [GaloisDedekindRH/](GaloisDedekindRH/) — Dedekind RH restricted to finite Galois number fields.
+- [GeneralHeckeGRH/](GeneralHeckeGRH/) — General represented unitary Hecke GRH and descent from Grand RH.
+- [GrandRH/](GrandRH/) — Grand automorphic-family RH and downward specialization from Universal RH.
+- [Master/](Master/) — Exact existing Master-conjecture entry points (semantic and V40).
+- [MotivicRH/](MotivicRH/) — Represented normalized motivic RH; exact coverage remains a separate requirement.
+- [RiemannHypothesis/](RiemannHypothesis/) — Literal Mathlib RiemannHypothesis and the conductor-one specialization.
+- [UniversalRH/](UniversalRH/) — Universal RH, Master-to-Universal proofs, tagged family and spectral transport.
 
-```lean
-theorem THE_END_OF_RH_DOWNWARDS_CHAIN (U : UniversalCompletedLFamily)
-    (F : RHFamilyData) (C : ExactFamilyCoverage U F)
-    (h : MASTER_CONJECTURE U) : RHFamilyTreeResults U F
-```
+## Main theorem assembly
 
-The root is the literal V40 single-Herglotz predicate. Its constant coordinates
-0 and 1 supply Universal RH and sharp AHVRPNT via the donor's packed readout;
-there is no separate target assumption, no call to the admitted
-ahvrpntUnconditional, and no reconstruction of all six sectors in this proof.
-V40 and its transitive imports remain source-only in this submission.
+The public entry is [TheEndOfRH.lean](TheEndOfRH.lean). The shared Lean
+assembly stays in `TheEndOfRH/`; providers and core family geometry
+are separate from the endpoint owners.
 
-The alternative `THE_END_OF_RH_FROM_SEMANTIC_MASTER` in
-[CoreMain.lean](TheEndOfRH/CoreMain.lean) isolates the six-sector root without
-importing the V39/V40 experimental chain. Neither root is a new axiom.
+| Entry | Source |
+|---|---|
+| Original V40 downward chain | [Main.lean](TheEndOfRH/Main.lean) |
+| Semantic downward chain | [CoreMain.lean](TheEndOfRH/CoreMain.lean) |
+| Reduced V40 chain | [MainReduced.lean](TheEndOfRH/MainReduced.lean) |
+| Canonical tagged-family V40 chain | [MainCanonical.lean](TheEndOfRH/MainCanonical.lean) |
+| Canonical semantic chain | [CoreMainCanonical.lean](TheEndOfRH/CoreMainCanonical.lean) |
 
-## Layout
+`THE_END_OF_RH_DOWNWARDS_CHAIN` and the other capstones retain their existing
+statements and proof bodies. All mathematical arrows run downward.
+The canonical tagged family is fixed **before** the Master hypothesis.
 
-Each endpoint has its own folder and Statement.lean. Endpoint propositions
-are declared before using them in the provider and implication modules.
+## Index and evidence
 
-- [Endpoints/Master](TheEndOfRH/Endpoints/Master/Statement.lean)
-- [Endpoints/UniversalRH](TheEndOfRH/Endpoints/UniversalRH/Statement.lean)
-- [Endpoints/GrandRH](TheEndOfRH/Endpoints/GrandRH/Statement.lean)
-- [Endpoints/GeneralHeckeGRH](TheEndOfRH/Endpoints/GeneralHeckeGRH/Statement.lean)
-- [Endpoints/DedekindRH](TheEndOfRH/Endpoints/DedekindRH/Statement.lean)
-- [Endpoints/GaloisDedekindRH](TheEndOfRH/Endpoints/GaloisDedekindRH/Statement.lean)
-- [Endpoints/AbelianDedekindRH](TheEndOfRH/Endpoints/AbelianDedekindRH/Statement.lean)
-- [Endpoints/FiniteHeckeGRH](TheEndOfRH/Endpoints/FiniteHeckeGRH/Statement.lean)
-- [Endpoints/ArtinRH](TheEndOfRH/Endpoints/ArtinRH/Statement.lean)
-- [Endpoints/DirichletGRH](TheEndOfRH/Endpoints/DirichletGRH/Statement.lean)
-- [Endpoints/CharacterRH](TheEndOfRH/Endpoints/CharacterRH/Statement.lean)
-- [Endpoints/RiemannHypothesis](TheEndOfRH/Endpoints/RiemannHypothesis/Statement.lean)
-- [Endpoints/MotivicRH](TheEndOfRH/Endpoints/MotivicRH/Statement.lean)
-- [Endpoints/AHVRPNT](TheEndOfRH/Endpoints/AHVRPNT/Statement.lean)
-- [Endpoints/CategoricalEndpoint](TheEndOfRH/Endpoints/CategoricalEndpoint/Statement.lean)
-- [Master V40 declaration](TheEndOfRH/Endpoints/Master/V40.lean)
-- [Statement import aggregate](TheEndOfRH/Endpoints.lean)
-- [Arithmetic provider contracts](TheEndOfRH/Providers/Arithmetic.lean)
-- [Exact downward coverage](TheEndOfRH/Providers/Coverage.lean)
-- [Family implications](TheEndOfRH/Implications/FamilyDescent.lean)
-- [Arithmetic implications](TheEndOfRH/Implications/ArithmeticDescent.lean)
-- [Literal RH specialization](TheEndOfRH/Implications/Riemann.lean)
-- [Semantic Master projections](TheEndOfRH/Implications/MasterSemantic.lean)
-- [V40 Master projections](TheEndOfRH/Implications/MasterV40.lean)
+- [B-Tier.txt](B-Tier.txt) — original indexed analytical derivation.
+- [ENDPOINT_INDEX.txt](ENDPOINT_INDEX.txt) — current source owners.
+- [REORGANIZATION.json](REORGANIZATION.json) — exact old-to-new path mapping.
+- [CYCLE_01.md](CYCLE_01.md), [CYCLE_02.md](CYCLE_02.md), [CYCLE_03.md](CYCLE_03.md) — historical source and request-bound evidence.
+- [Certificates/](Certificates/) — unresolved AHVR, number-field AHVRPNT and RH_HILBERT_LIMIT attachments.
 
 ## Logical boundary and outstanding work
 
@@ -91,15 +87,13 @@ certificate attachments, not additional asserted RH-family propositions.
 Their exact receiving interfaces must be recovered before adding them to
 the aggregate.
 
-## Native target (not submitted)
+## Native configuration
 
-Package: The_end_of_rh
-Toolchain: Lean 4.33.0, same local dependency roots as sieg-und-heil.
-Isolated semantic target: +TheEndOfRH.CoreMain:leanArts
-Primary full target: +TheEndOfRH.Main:leanArts
-
-Lake config and manifest are prepared from the inspected local dependency
-configuration, not checked by Lake. No explicit worker assigned for this
-task. No compilation, kernel audit, CI submission or polling, new axiom,
-sorry term, final certification, database admission or binary publication.
-Any transitive dependency claims require a matching native audit.
+Package: The_end_of_rh. Lean 4.33.0 and all existing dependency pins retained.
+The new Lake library `TheEndOfRHEndpointSources` owns the explicit top-level
+module globs; the existing `TheEndOfRH` library, public target and default
+target remain. Old named module targets use compatibility imports.
+Example new isolated target: `+DirichletGRH.FromUniversal:leanArts`.
+The Lake configuration and revised import graph need a new native work check;
+no build, kernel audit, CI submission or evidence promotion was performed
+as part of the reorganization.

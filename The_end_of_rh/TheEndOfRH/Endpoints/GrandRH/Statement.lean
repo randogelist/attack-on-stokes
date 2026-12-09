@@ -1,13 +1,3 @@
-import LanglandsAssembly.LanglandsCompletion
+import GrandRH.Statement
 
-set_option autoImplicit false
-noncomputable section
-
-namespace TheEndOfRH
-
-open LanglandsAssembly
-
-/-- Exact existing Grand RH-plus endpoint for the represented Langlands family. -/
-abbrev GRAND_RH (F : LanglandsFamily) : Prop := GRAND_RH_PLUS F
-
-end TheEndOfRH
+/-! Compatibility import. The actual source is in its top-level endpoint folder. -/
