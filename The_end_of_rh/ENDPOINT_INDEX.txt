@@ -1,0 +1,54 @@
+THE_END_OF_RH — ENDPOINT / SPINE INDEX
+Source status: PREPARED_UNCOMPILED
+All statements in TheEndOfRH.Endpoints.*, proofs in TheEndOfRH.Implications.*.
+
+WX00  MASTER_CONJECTURE                          Endpoints/Master/V40.lean
+WX00a MASTER_CONJECTURE_SEMANTIC                 Endpoints/Master/Statement.lean
+RHF07 UNIVERSAL_RH                              Endpoints/UniversalRH/Statement.lean
+RHF06 GRAND_RH                                  Endpoints/GrandRH/Statement.lean
+RHF05 GENERAL_HECKE_GRH                         Endpoints/GeneralHeckeGRH/Statement.lean
+RHF04 REPRESENTED_DEDEKIND_RH                  Endpoints/DedekindRH/Statement.lean
+RHF04 ALL_FIELD_DEDEKIND_RH                    Endpoints/DedekindRH/Statement.lean
+RHF04 GALOIS_DEDEKIND_RH                       Endpoints/GaloisDedekindRH/Statement.lean
+RHF03 ABELIAN_DEDEKIND_RH                      Endpoints/AbelianDedekindRH/Statement.lean
+RHF04 FINITE_HECKE_GRH                          Endpoints/FiniteHeckeGRH/Statement.lean
+RHF04 FINITE_IMAGE_ARTIN_RH                    Endpoints/ArtinRH/Statement.lean
+RHF03 DIRICHLET_GRH                             Endpoints/DirichletGRH/Statement.lean
+RHF02 CHARACTER_RH                              Endpoints/CharacterRH/Statement.lean
+RHF01 CLASSICAL_RH                              Endpoints/RiemannHypothesis/Statement.lean
+RHF08 MOTIVIC_RH                                Endpoints/MotivicRH/Statement.lean
+AX05  UNIVERSAL_CATEGORICAL_ENDPOINT            Endpoints/CategoricalEndpoint/Statement.lean
+AX15  SHARP_AHVRPNT                             Endpoints/AHVRPNT/Statement.lean
+
+AX01-04 MASTER_V40_TO_UNIVERSAL_RH              Implications/MasterV40.lean
+AX04    MASTER_SEMANTIC_TO_UNIVERSAL_RH         Implications/MasterSemantic.lean
+AX05    UNIVERSAL_TO_CATEGORICAL                Implications/FamilyDescent.lean
+AX06    restrictRH                              Core/Family.lean
+AX07    UNIVERSAL_TO_GRAND                      Implications/FamilyDescent.lean
+AX08    GRAND_TO_REPRESENTED_DEDEKIND           Implications/FamilyDescent.lean
+AX09    GRAND_TO_GENERAL_HECKE                  Implications/FamilyDescent.lean
+AX09    GENERAL_HECKE_TO_REPRESENTED_DEDEKIND    Implications/FamilyDescent.lean
+WA01    REPRESENTED_TO_ALL_FIELD_DEDEKIND        Implications/FamilyDescent.lean
+AX10    ALL_FIELD_TO_GALOIS                     Implications/FamilyDescent.lean
+AX10    GALOIS_TO_ABELIAN                       Implications/FamilyDescent.lean
+AX11    DEDEKIND_TO_FINITE_HECKE                Implications/ArithmeticDescent.lean
+AX12    FINITE_HECKE_TO_ARTIN                    Implications/ArithmeticDescent.lean
+AX13    ABELIAN_TO_DIRICHLET                    Implications/ArithmeticDescent.lean
+AX14    DIRICHLET_TO_CHARACTER                  Implications/ArithmeticDescent.lean
+AX14    DIRICHLET_TO_RIEMANN                    Implications/Riemann.lean
+AX15    MASTER_V40_TO_SHARP_AHVRPNT             Implications/MasterV40.lean
+AX15    MASTER_SEMANTIC_TO_SHARP_AHVRPNT        Implications/MasterSemantic.lean
+AX06    UNIVERSAL_TO_MOTIVIC                    Implications/FamilyDescent.lean
+WX01/02 ExactFamilyCoverage                     Providers/Coverage.lean
+WA01    DedekindAllFieldCoverage                Providers/Arithmetic.lean
+WA01    FiniteHeckeDedekindProduct              Providers/Arithmetic.lean
+WA01    BrauerOrderSupply                       Providers/Arithmetic.lean
+WA01    CyclotomicFactorizationSupply           Providers/Arithmetic.lean
+WA06    RHFamilyTreeResults                     CoreMain.lean
+WA06    assembleDownwards                       CoreMain.lean
+WA06    THE_END_OF_RH_FROM_SEMANTIC_MASTER       CoreMain.lean
+WA06    THE_END_OF_RH_DOWNWARDS_CHAIN             Main.lean
+
+AX labels are proposed mathematical ribs, not new axioms or native admission.
+WA03 AHVR, WA04 number-field AHVRPNT and WA05 RH_HILBERT_LIMIT are historical
+or further analytic certificate attachments; see Certificates/ for boundaries.

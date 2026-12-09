@@ -1,0 +1,31 @@
+name = "TheEndOfRH"
+version = "0.1.0"
+defaultTargets = ["TheEndOfRH"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "LanglandsAssembly"
+path = "../langlands-assembly"
+
+[[require]]
+name = "AttackOnTPC"
+path = "../attack-on-tpc"
+
+[[require]]
+name = "GoldbachConjecture"
+path = "../Goldbach_conjecture"
+
+[[require]]
+name = "AttackOnHardyLittlewood"
+path = "../attack-on-hardy-littlewood"
+
+[[require]]
+name = "SiegUndHeilConditional"
+path = "../sieg-und-heil"
+
+[[lean_lib]]
+name = "TheEndOfRH"

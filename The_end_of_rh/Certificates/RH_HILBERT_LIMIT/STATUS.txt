@@ -1,0 +1,2 @@
+WA05 — recover the actual historical cancellation-budget/analytic equivalence from the retained October source. No exact native declaration or source binding for this receiver has yet been established in this package. Do not substitute an arbitrary proposition equivalent to RH.
+Status: not included in RHFamilyTreeResults; no theorem assertion or new axiom.

@@ -1,0 +1,2 @@
+WA03 — exact historical CharacterWitness / Poisson constructor from AHVR-4330-v6. The current package does not import the historical full AHVR provider with its old dependency graph. Recover the exact type and prove the GRH-to-witness attachment without any admitted RH/GRH inhabitant. Do not equate the abstract principal AHVR endpoint with the full all-character witness.
+Status: not included in RHFamilyTreeResults; no theorem assertion or new axiom.

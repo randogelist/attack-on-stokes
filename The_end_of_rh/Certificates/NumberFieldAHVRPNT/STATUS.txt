@@ -1,0 +1,2 @@
+WA04 — fixed-field prime-ideal sharp reconstruction. The B-Tier text derives the forward implication from Dedekind RH using the prime-ideal estimate, Abel tail and Poisson boundary limit. Native norm, prime-ideal coefficient, completion and multiplicity interfaces must be declared and matched before admitting a Lean endpoint.
+Status: not included in RHFamilyTreeResults; no theorem assertion or new axiom.
