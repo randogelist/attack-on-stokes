@@ -137,13 +137,21 @@ def criticalReciprocalMass (T : ℝ) : ℝ :=
   2 * ∑ s : ZetaCriticalZeroUpToHeight T,
     (analyticOrderNatAt riemannZeta s.1 : ℝ) / s.1.im
 
+
+/-- Multiplicity-weighted critical-line shell count in (A,B]. -/
+def criticalZeroShellCount (A B : ℝ) : ℕ :=
+  ∑ s : ZetaCriticalZeroUpToHeight B,
+    if A < s.1.im then analyticOrderNatAt riemannZeta s.1 else 0
+
 /--
 RH transport target for the classical support quantities.  This is a finite
 reindexing theorem, not an analytical assumption.
 -/
 def RHZeroCarrierTransport (hRH : RiemannHypothesis) : Prop :=
   (∀ T : ℝ, positiveZeroCount T = criticalZeroCount T) ∧
-  (∀ T : ℝ, positiveReciprocalMass T = criticalReciprocalMass T)
+  (∀ T : ℝ, positiveReciprocalMass T = criticalReciprocalMass T) ∧
+  (∀ A B : ℝ,
+    positiveZeroShellCount A B = criticalZeroShellCount A B)
 
 
 /-- The RH carrier transport is theoremic finite reindexing. -/
@@ -159,16 +167,26 @@ theorem rhZeroCarrierTransport (hRH : RiemannHypothesis) :
       (fun s : ZetaCriticalZeroUpToHeight T =>
         analyticOrderNatAt riemannZeta s.1)
       (fun s => rfl)
-  · intro T
-    unfold positiveReciprocalMass criticalReciprocalMass
-    congr 1
-    exact Fintype.sum_equiv
-      (zetaPositiveEquivCritical hRH T)
-      (fun s : ZetaPositiveZeroUpToHeight T =>
-        (analyticOrderNatAt riemannZeta s.1 : ℝ) / s.1.im)
-      (fun s : ZetaCriticalZeroUpToHeight T =>
-        (analyticOrderNatAt riemannZeta s.1 : ℝ) / s.1.im)
-      (fun s => rfl)
+  · constructor
+    · intro T
+      unfold positiveReciprocalMass criticalReciprocalMass
+      congr 1
+      exact Fintype.sum_equiv
+        (zetaPositiveEquivCritical hRH T)
+        (fun s : ZetaPositiveZeroUpToHeight T =>
+          (analyticOrderNatAt riemannZeta s.1 : ℝ) / s.1.im)
+        (fun s : ZetaCriticalZeroUpToHeight T =>
+          (analyticOrderNatAt riemannZeta s.1 : ℝ) / s.1.im)
+        (fun s => rfl)
+    · intro A B
+      unfold positiveZeroShellCount criticalZeroShellCount
+      exact Fintype.sum_equiv
+        (zetaPositiveEquivCritical hRH B)
+        (fun s : ZetaPositiveZeroUpToHeight B =>
+          if A < s.1.im then analyticOrderNatAt riemannZeta s.1 else 0)
+        (fun s : ZetaCriticalZeroUpToHeight B =>
+          if A < s.1.im then analyticOrderNatAt riemannZeta s.1 else 0)
+        (fun s => rfl)
 
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
