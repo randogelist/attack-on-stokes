@@ -39,6 +39,59 @@ structure ClassicalZeroCountPort : Type where
         Cmass * (1 + |Real.log T|)
 
 /--
+Critical-line version of the classical support packet.  This structure is not
+an additional assumption: it is theoremically obtained from
+`ClassicalZeroCountPort` plus literal Mathlib RH.
+-/
+structure CriticalZeroCountSupport : Type where
+  Ccount : ℝ
+  Cunit : ℝ
+  Cmass : ℝ
+  Ccount_nonneg : 0 ≤ Ccount
+  Cunit_nonneg : 0 ≤ Cunit
+  Cmass_nonneg : 0 ≤ Cmass
+  threshold : ℕ
+  count_upper :
+    ∀ T : ℝ, (threshold : ℝ) ≤ T →
+      (criticalZeroCount T : ℝ) ≤
+        Ccount * T * (1 + |Real.log T|)
+  unit_shell_upper :
+    ∀ T : ℝ, (threshold : ℝ) ≤ T →
+      (criticalZeroShellCount T (T + 1) : ℝ) ≤
+        Cunit * (1 + |Real.log T|)
+  reciprocal_mass_error :
+    ∀ T : ℝ, (threshold : ℝ) ≤ T →
+      |criticalReciprocalMass T -
+          (Real.log T) ^ 2 / (2 * Real.pi)| ≤
+        Cmass * (1 + |Real.log T|)
+
+/-- Literal RH transports the unconditional classical port to the critical carrier. -/
+noncomputable def ClassicalZeroCountPort.toCritical
+    (H : ClassicalZeroCountPort) (hRH : RiemannHypothesis) :
+    CriticalZeroCountSupport := by
+  let hTransport := rhZeroCarrierTransport hRH
+  refine
+    { Ccount := H.Ccount
+      Cunit := H.Cunit
+      Cmass := H.Cmass
+      Ccount_nonneg := H.Ccount_nonneg
+      Cunit_nonneg := H.Cunit_nonneg
+      Cmass_nonneg := H.Cmass_nonneg
+      threshold := H.threshold
+      count_upper := ?_
+      unit_shell_upper := ?_
+      reciprocal_mass_error := ?_ }
+  · intro T hT
+    rw [← hTransport.1 T]
+    exact H.count_upper T hT
+  · intro T hT
+    rw [← hTransport.2.2 T (T + 1)]
+    exact H.unit_shell_upper T hT
+  · intro T hT
+    rw [← hTransport.2.1 T]
+    exact H.reciprocal_mass_error T hT
+
+/--
 The classical port implies the weak relative reciprocal-mass asymptotic needed
 for every fixed epsilon.
 -/
