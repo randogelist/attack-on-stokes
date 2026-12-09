@@ -1,0 +1,6 @@
+Li_21 | SAME_FIELD_OBSTRUCTION
+Package: Links
+Requires: Li_18, Li_20
+Statement: Finite-edit generated-field equality; generic King orbit obstruction and precise open asymptotic field-invariance bridge.
+Derivation: ../DIGIT_OBSTRUCTION.md (Li_21)
+Status: B-Tier analytical derivation; no native verification.

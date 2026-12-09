@@ -44,6 +44,19 @@
       "donor_source_commit": "2329e45373d6bd93722f5973b34852517619c9fd",
       "formal_candidate": "../../../sieg-und-heil/MasterPackage/KingsLinksMasterMerge_uncompiled.lean",
       "status": "B_TIER_ANALYTICAL_WITH_UNCOMPILED_RECEIVER"
+    },
+    {
+      "id": "KINGS_LINKS_MASTER_DIGIT_OBSTRUCTION",
+      "nodes": [
+        "Li_18",
+        "Li_19",
+        "Li_20",
+        "Li_21"
+      ],
+      "source": "DIGIT_OBSTRUCTION.md",
+      "donor_source_commit": "ad03a3462bd405353a2e24ffab389062d7d6f752",
+      "status": "B_TIER_ANALYTICAL_OBSTRUCTION_DICHOTOMY",
+      "master_proved": false
     }
   ],
   "nodes": [
@@ -281,6 +294,59 @@
       "source": "MASTER_MERGE.md",
       "source_section": "Li_17",
       "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_18",
+      "title": "SINGLE_DIGIT_GAP",
+      "requires": [
+        "Li_01",
+        "Li_16",
+        "Li_17"
+      ],
+      "statement": "Exact nonnegative digit-gap identity; quantitative lower bound and vanishing equivalence.",
+      "folder": "Li_18_SINGLE_DIGIT_GAP",
+      "source": "DIGIT_OBSTRUCTION.md",
+      "source_section": "Li_18",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_19",
+      "title": "PERSISTENT_SECTOR_FLOORS",
+      "requires": [
+        "Li_15",
+        "Li_16"
+      ],
+      "statement": "Three literal fixed-sector lower bounds and exact liminf/subsequential affine decomposition.",
+      "folder": "Li_19_PERSISTENT_SECTOR_FLOORS",
+      "source": "DIGIT_OBSTRUCTION.md",
+      "source_section": "Li_19",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_20",
+      "title": "COMPACT_DEFECT_SPECTRUM",
+      "requires": [
+        "Li_18",
+        "Li_04"
+      ],
+      "statement": "Common cofinal cluster profile, digit tomography, and zero-dimensional continuum response dichotomy.",
+      "folder": "Li_20_COMPACT_DEFECT_SPECTRUM",
+      "source": "DIGIT_OBSTRUCTION.md",
+      "source_section": "Li_20",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_21",
+      "title": "SAME_FIELD_OBSTRUCTION",
+      "requires": [
+        "Li_18",
+        "Li_20"
+      ],
+      "statement": "Finite-edit generated-field equality; generic King orbit obstruction and precise open asymptotic field-invariance bridge.",
+      "folder": "Li_21_SAME_FIELD_OBSTRUCTION",
+      "source": "DIGIT_OBSTRUCTION.md",
+      "source_section": "Li_21",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -288,6 +354,7 @@
   "master_merge": {
     "source": "MASTER_MERGE.md",
     "donor": "MasterPackage.ProviderFreeSingleHerglotzV40",
-    "master_conjecture_proved": false
+    "master_conjecture_proved": false,
+    "digit_obstruction": "DIGIT_OBSTRUCTION.md"
   }
 }

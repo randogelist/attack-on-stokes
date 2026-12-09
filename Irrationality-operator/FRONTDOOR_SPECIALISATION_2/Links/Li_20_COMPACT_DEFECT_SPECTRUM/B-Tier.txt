@@ -1,0 +1,6 @@
+Li_20 | COMPACT_DEFECT_SPECTRUM
+Package: Links
+Requires: Li_18, Li_04
+Statement: Common cofinal cluster profile, digit tomography, and zero-dimensional continuum response dichotomy.
+Derivation: ../DIGIT_OBSTRUCTION.md (Li_20)
+Status: B-Tier analytical derivation; no native verification.

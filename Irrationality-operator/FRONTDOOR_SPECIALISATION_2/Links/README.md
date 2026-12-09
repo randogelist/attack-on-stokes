@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_17`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_21`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -42,3 +42,14 @@ The original theorem has a source-bound work receipt; it does not certify Links.
 | [Li_17](Li_17_KINGS_LINKS_MASTER_ASSEMBLY/B-Tier.txt) | KINGS_LINKS_MASTER_ASSEMBLY | Li_07, Li_09, Li_10, Li_15, Li_16 |
 
 The merge uses literal V39/V40 coordinates. It provides exact representation equivalences, not the truth of the Master law. The formal receiver and exact King instantiation are not native-verified.
+
+## King–Master obstruction: Li_18–Li_21
+
+[Digit-gap and same-field obstruction](DIGIT_OBSTRUCTION.md). Exact scalar lower bounds, cluster tomography, and field-preserving finite digit edits. No Master or Challenger proof is asserted.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_18](Li_18_SINGLE_DIGIT_GAP/B-Tier.txt) | SINGLE_DIGIT_GAP | Li_01, Li_16, Li_17 |
+| [Li_19](Li_19_PERSISTENT_SECTOR_FLOORS/B-Tier.txt) | PERSISTENT_SECTOR_FLOORS | Li_15, Li_16 |
+| [Li_20](Li_20_COMPACT_DEFECT_SPECTRUM/B-Tier.txt) | COMPACT_DEFECT_SPECTRUM | Li_18, Li_04 |
+| [Li_21](Li_21_SAME_FIELD_OBSTRUCTION/B-Tier.txt) | SAME_FIELD_OBSTRUCTION | Li_18, Li_20 |

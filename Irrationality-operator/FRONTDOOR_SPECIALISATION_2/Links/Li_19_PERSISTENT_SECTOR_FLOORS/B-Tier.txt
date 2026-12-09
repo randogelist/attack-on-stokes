@@ -1,0 +1,6 @@
+Li_19 | PERSISTENT_SECTOR_FLOORS
+Package: Links
+Requires: Li_15, Li_16
+Statement: Three literal fixed-sector lower bounds and exact liminf/subsequential affine decomposition.
+Derivation: ../DIGIT_OBSTRUCTION.md (Li_19)
+Status: B-Tier analytical derivation; no native verification.

@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_17. Historical KH nodes are preserved.
+Names: Li_01–Li_21. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -117,4 +117,29 @@ Li_17 KINGS_LINKS_MASTER_ASSEMBLY
   Requires: Li_07, Li_09, Li_10, Li_15, Li_16
   Identity: Common positive moment atlas, packed scalar equivalence and V39/V40 closure receiver. Master law itself remains open.
   Derivation: MASTER_MERGE.md (Li_17)
+  Status: on-paper derivation; not native-verified.
+
+Obstruction root: KINGS_LINKS_MASTER_DIGIT_OBSTRUCTION
+Li_18 SINGLE_DIGIT_GAP
+  Requires: Li_01, Li_16, Li_17
+  Identity: Exact nonnegative digit-gap identity; quantitative lower bound and vanishing equivalence.
+  Derivation: DIGIT_OBSTRUCTION.md (Li_18)
+  Status: on-paper derivation; not native-verified.
+
+Li_19 PERSISTENT_SECTOR_FLOORS
+  Requires: Li_15, Li_16
+  Identity: Three literal fixed-sector lower bounds and exact liminf/subsequential affine decomposition.
+  Derivation: DIGIT_OBSTRUCTION.md (Li_19)
+  Status: on-paper derivation; not native-verified.
+
+Li_20 COMPACT_DEFECT_SPECTRUM
+  Requires: Li_18, Li_04
+  Identity: Common cofinal cluster profile, digit tomography, and zero-dimensional continuum response dichotomy.
+  Derivation: DIGIT_OBSTRUCTION.md (Li_20)
+  Status: on-paper derivation; not native-verified.
+
+Li_21 SAME_FIELD_OBSTRUCTION
+  Requires: Li_18, Li_20
+  Identity: Finite-edit generated-field equality; generic King orbit obstruction and precise open asymptotic field-invariance bridge.
+  Derivation: DIGIT_OBSTRUCTION.md (Li_21)
   Status: on-paper derivation; not native-verified.

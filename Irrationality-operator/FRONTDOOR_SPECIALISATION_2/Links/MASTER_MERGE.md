@@ -147,3 +147,7 @@ candidate; no Challenger closure, no native pass, final
 certification, database admission or published binary. Original
 theorem statements and previous evidence unchanged. No worker
 assignment, request, polling, or provider pin change.
+
+## Successor obstruction layer
+
+[Li_18–Li_21](DIGIT_OBSTRUCTION.md) derives the exact single-digit gap, fixed-sector floors and same-field orbit obstruction. The scalar convergence law is still unproved.

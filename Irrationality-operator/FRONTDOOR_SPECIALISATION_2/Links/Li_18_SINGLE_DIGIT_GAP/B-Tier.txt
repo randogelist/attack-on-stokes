@@ -1,0 +1,6 @@
+Li_18 | SINGLE_DIGIT_GAP
+Package: Links
+Requires: Li_01, Li_16, Li_17
+Statement: Exact nonnegative digit-gap identity; quantitative lower bound and vanishing equivalence.
+Derivation: ../DIGIT_OBSTRUCTION.md (Li_18)
+Status: B-Tier analytical derivation; no native verification.
