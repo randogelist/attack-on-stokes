@@ -126,6 +126,17 @@ def positiveReciprocalMass (T : ℝ) : ℝ :=
   2 * ∑ s : ZetaPositiveZeroUpToHeight T,
     (analyticOrderNatAt riemannZeta s.1 : ℝ) / s.1.im
 
+
+/-- Multiplicity-weighted count on the actual critical-line carrier. -/
+def criticalZeroCount (T : ℝ) : ℕ :=
+  ∑ s : ZetaCriticalZeroUpToHeight T,
+    analyticOrderNatAt riemannZeta s.1
+
+/-- Twice the reciprocal-ordinate mass on the actual critical-line carrier. -/
+def criticalReciprocalMass (T : ℝ) : ℝ :=
+  2 * ∑ s : ZetaCriticalZeroUpToHeight T,
+    (analyticOrderNatAt riemannZeta s.1 : ℝ) / s.1.im
+
 /--
 RH transport target for the classical support quantities.  This is a finite
 reindexing theorem, not an analytical assumption.
