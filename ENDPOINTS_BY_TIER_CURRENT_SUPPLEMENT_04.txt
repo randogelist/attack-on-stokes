@@ -1,0 +1,138 @@
+ATTACK-ON-STOKES CURRENT ENDPOINT TIER REGISTER — SUPPLEMENT 04
+VERSION: 1.0
+BRANCH: main
+BASE REGISTER: ENDPOINTS_BY_TIER_CURRENT.txt
+SUPPLEMENTS: 01, 02, 03
+PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS
+
+PURPOSE
+=======
+
+This append-only delta corrects and supersedes the Montgomery-specific rows
+BA-071 through BA-076 of Supplement 03. It does not alter the other Supplement
+03 classifications.
+
+The canonical package path is case-sensitive and lowercase:
+
+  montgomery/
+
+The case-only duplicate path `Montgomery/` is retired because it is unsafe for
+Windows and WSL worktrees. Current package authority is:
+
+  montgomery/README.md
+  montgomery/ENDPOINTS.json
+  montgomery/B-Tier.txt
+
+The existing Li_79--Li_120 sources under
+`Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/` remain historical
+derivation and diagnostic sources.
+
+No entry below establishes a Montgomery proof, Lean work pass, final
+certification, database admission, theorem-binary publication, or AX promotion.
+
+
+==========================================================================
+4. B-TIER BUT A-TIERABLE WITHIN OUR SCOPE — MONTGOMERY CORRECTION
+==========================================================================
+
+[BA-079] Montgomery canonical package and path consolidation
+  Canonical registers:
+    montgomery/README.md
+    montgomery/ENDPOINTS.json
+    montgomery/B-Tier.txt
+  Evidence: CURRENT_SOURCE / B_TIER_DERIVATION.
+  The package separates current endpoint semantics from the Li_79--Li_120
+  derivation archive and removes the case-only duplicate package path.
+  Boundary: indexing and path consolidation establish no analytical provider.
+
+[BA-080] Ordinary Montgomery two-root conditional closure
+  Fixed hypothesis:
+    RH
+  Open semantic roots:
+    AX_MONTGOMERY_UNIFORM_BOUNDARY
+    AX_ORDINARY_ONE_FACE_RECURRENCE
+  Theoremic bridges:
+    MONTGOMERY_ZERO_MASS_CONSTANT
+    ORDINARY_CUBIC_SIGN_TRANSFER
+  Conclusion:
+    MONTGOMERY_MAXIMAL_PNT
+  Evidence: B_TIER_DERIVATION.
+  Boundary: neither open root is supplied by the capstone implication.
+
+[BA-081] AM128 universal graded three-root architecture
+  Fixed hypotheses:
+    AHVRPNT
+    RH
+  Open graded roots:
+    AX_AHVR_GRADE_LATTICE_IDENTIFICATION
+    AX_UNIFORM_EXPLICIT_FORMULA_TAIL
+    AX_BLOCK_EXTREMAL_RECURRENCE
+  Conclusion:
+    for every registered grade c, the normalized extrema are
+    plus and minus |M0(c)|/(2*pi).
+  Evidence: B_TIER_DERIVATION.
+  Boundary: complex M0(c) requires an explicit real observable and
+  phase-covariant recurrence at the required grade faces.
+
+[BA-082] Montgomery theoremic bridge package
+  Components:
+    MONTGOMERY_ZERO_MASS_CONSTANT
+    BESSEL_LOCALIZER_EXPANSION
+    ORDINARY_CUBIC_SIGN_TRANSFER
+    ZERO_AMPLITUDE_BRANCH
+  Evidence: B_TIER_DERIVATION / theoremic bridge classification.
+  Boundary: the generic Bessel identity is theoremic only after the actual
+  graded lattice and weights are identified; it does not supply
+  AX_AHVR_GRADE_LATTICE_IDENTIFICATION.
+
+[BA-083] Montgomery upper donor separation
+  Spectral donor:
+    GRADED_HIGH_ZERO_TAIL
+      -> AX_UNIFORM_EXPLICIT_FORMULA_TAIL
+  Ordinary arithmetic donor:
+    MASTER_AFFINE_DIAGONAL_MODULUS
+      -> AX_MONTGOMERY_AFFINE_KTAIL
+      -> AX_MONTGOMERY_UNIFORM_BOUNDARY
+  Evidence: B_TIER_DERIVATION.
+  Boundary: fixed-system Hardy--Littlewood convergence is not the moving
+  quantitative diagonal modulus, and the ordinary arithmetic donor does not
+  automatically control every complex phase-rotated grade.
+
+[BA-084] Montgomery lower donor separation
+  Donor alternatives:
+    ELI -> AX_BLOCK_EXTREMAL_RECURRENCE
+    phase-twisted FACE_RR -> AX_BLOCK_EXTREMAL_RECURRENCE
+  Internal donor mechanisms include Fejer inverse-gap sums, centered heat
+  kernels, Bessel return probabilities, Skellam coefficient clouds, and
+  reduced resolvents.
+  Evidence: B_TIER_DERIVATION.
+  Boundary: these are donor mechanisms, not extra semantic roots, and no
+  recurrence theorem is established here.
+
+[BA-085] Montgomery diagnostic archive
+  Sources:
+    MONTGOMERY_STRONG_ELI_OBSTRUCTION.md
+    MONTGOMERY_ARITHMETIC_RIGIDITY.md
+    MONTGOMERY_CENTERED_HL_AGGREGATE.md
+  Evidence: B_TIER_DERIVATION.
+  Role: reject invalid shortcuts from qualitative LI, approximate
+  Landau--Gonek information, fixed-order local statistics, or tuplewise
+  absolute Hardy--Littlewood errors.
+  Boundary: diagnostic countermodels and comparison principles are not forward
+  prerequisites of the capstone.
+
+
+SUPERSESSION
+============
+
+For Montgomery only, this supplement supersedes BA-071 through BA-076 of
+Supplement 03. In particular:
+
+  - the active graded root is lattice identification, not the generic Bessel
+    expansion itself;
+  - the ordinary target has two open semantic roots;
+  - the universal graded target has three open semantic roots;
+  - donor mechanisms and diagnostics are not promoted to top-level roots;
+  - the canonical package directory is `montgomery/`.
+
+All non-Montgomery rows of Supplements 01--03 remain unchanged.
