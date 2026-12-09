@@ -1,0 +1,170 @@
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.Definitions_uncompiled
+import Mathlib.NumberTheory.LSeries.ZetaZeros
+
+set_option autoImplicit false
+noncomputable section
+
+open Metric Set
+
+namespace MontgomeryTheoremPackage
+namespace Spine
+namespace WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+
+def zetaCriticalZerosUpToHeightSet (T : ℝ) : Set ℂ :=
+  {s | s ∈ riemannZetaZeros ∧ s.re = (1 / 2 : ℝ) ∧ 0 < s.im ∧ s.im ≤ T}
+
+theorem zetaCriticalZerosUpToHeightSet_finite (T : ℝ) :
+    (zetaCriticalZerosUpToHeightSet T).Finite := by
+  have hcompact :
+      IsCompact (closedBall (0 : ℂ) (1 + |T|)) :=
+    ProperSpace.isCompact_closedBall (0 : ℂ) (1 + |T|)
+  apply hcompact.inter_riemannZetaZeros_finite.subset
+  intro s hs
+  refine ⟨?_, hs.1⟩
+  rw [mem_closedBall, dist_zero_right]
+  have hre : |s.re| = (1 / 2 : ℝ) := by
+    rw [hs.2.1]
+    norm_num
+  have him : |s.im| = s.im := abs_of_pos hs.2.2.1
+  calc
+    ‖s‖ ≤ |s.re| + |s.im| := Complex.norm_le_abs_re_add_abs_im s
+    _ = (1 / 2 : ℝ) + s.im := by rw [hre, him]
+    _ ≤ 1 + |T| := by
+      have hle : s.im ≤ |T| := hs.2.2.2.trans (le_abs_self T)
+      linarith
+
+def ZetaCriticalZeroUpToHeight (T : ℝ) : Type :=
+  {s : ℂ // s ∈ zetaCriticalZerosUpToHeightSet T}
+
+noncomputable instance zetaCriticalZeroUpToHeight_fintype (T : ℝ) :
+    Fintype (ZetaCriticalZeroUpToHeight T) :=
+  (zetaCriticalZerosUpToHeightSet_finite T).fintype
+
+noncomputable def ZetaCriticalOccurrenceUpToHeight (T : ℝ) : Type :=
+  Sigma fun s : ZetaCriticalZeroUpToHeight T =>
+    Fin (analyticOrderNatAt riemannZeta s.1)
+
+noncomputable instance zetaCriticalOccurrenceUpToHeight_fintype (T : ℝ) :
+    Fintype (ZetaCriticalOccurrenceUpToHeight T) :=
+  inferInstance
+
+def occurrenceOrdinate {T : ℝ}
+    (o : ZetaCriticalOccurrenceUpToHeight T) : ℝ :=
+  o.1.1.im
+
+noncomputable def zetaSinePacketUpToHeight
+    (T : ℝ) (sineCoeff : ℝ → ℝ) : FinitePhasePacket := by
+  let e := Fintype.equivFin (ZetaCriticalOccurrenceUpToHeight T)
+  exact
+    { n := Fintype.card (ZetaCriticalOccurrenceUpToHeight T)
+      frequency := fun i => occurrenceOrdinate (e.symm i)
+      coefficient := fun i =>
+        { cosine := 0
+          sine := sineCoeff (occurrenceOrdinate (e.symm i)) } }
+
+def signFlip (negative : Bool) (x : ℝ) : ℝ :=
+  match negative with
+  | false => x
+  | true => -x
+
+def upperBlockY (Y : ℕ) : ℝ := (Y : ℝ) + 2
+
+def upperShellHeight (Y shell : ℕ) : ℝ :=
+  (2 : ℝ) ^ shell * Real.log (upperBlockY Y)
+
+def upperVarianceProxy (Y shell : ℕ) : ℝ :=
+  (1 + |Real.log (2 + upperShellHeight Y shell)|) ^ 2 /
+    (1 + upperShellHeight Y shell)
+
+def upperPressureScale (Y shell : ℕ) : ℝ :=
+  1 + |Real.log
+    (2 + upperBlockY Y * (1 + upperShellHeight Y shell))|
+
+def upperTilt (Y shell : ℕ) : ℝ :=
+  Real.sqrt (upperPressureScale Y shell / upperVarianceProxy Y shell)
+
+noncomputable def upperShellPacket
+    (Y shell : ℕ) (negative : Bool) : FinitePhasePacket :=
+  let h := upperShellHeight Y shell
+  zetaSinePacketUpToHeight (2 * h) fun γ =>
+    if h < γ then signFlip negative (-2 / γ) else 0
+
+noncomputable def upperShellRequest
+    (Y shell : ℕ) (negative : Bool) : GibbsRequest := by
+  let B := upperBlockY Y
+  refine
+    { packet := upperShellPacket Y shell negative
+      left := B - 1
+      right := 2 * B + 1
+      tilt := upperTilt Y shell
+      scale := upperPressureScale Y shell
+      left_lt_right := ?_
+      tilt_nonneg := Real.sqrt_nonneg _
+      scale_pos := ?_ }
+  · have hB : 0 < B := by
+      dsimp [B, upperBlockY]
+      positivity
+    linarith
+  · dsimp [upperPressureScale]
+    positivity
+
+def faceHeight (H : ℕ) : ℝ := (H : ℝ) + 2
+
+noncomputable def positiveFacePacket (H : ℕ) : FinitePhasePacket :=
+  let T := faceHeight H
+  zetaSinePacketUpToHeight T fun γ =>
+    -2 * (1 - γ / T) / γ
+
+def faceTilt (H : ℕ) : ℝ :=
+  faceHeight H * (1 + |Real.log (faceHeight H)|)
+
+def facePressureScale (H : ℕ) : ℝ :=
+  faceTilt H * (1 + |Real.log (faceHeight H)|) ^ 2
+
+noncomputable def positiveFaceRequest (H : ℕ) : GibbsRequest := by
+  let T := faceHeight H
+  let Y := Real.exp T
+  refine
+    { packet := positiveFacePacket H
+      left := Y - 1
+      right := 2 * Y + 1
+      tilt := faceTilt H
+      scale := facePressureScale H
+      left_lt_right := ?_
+      tilt_nonneg := ?_
+      scale_pos := ?_ }
+  · have hY : 0 < Y := Real.exp_pos T
+    linarith
+  · dsimp [faceTilt, faceHeight]
+    positivity
+  · dsimp [facePressureScale, faceTilt, faceHeight]
+    positivity
+
+def upperShellActive (Y shell : ℕ) : Prop :=
+  upperShellHeight Y shell < Real.exp (4 * upperBlockY Y)
+
+def positiveFaceActive (H : ℕ) : Prop := 2 ≤ H
+
+noncomputable def canonicalRequest : CriticalIndex → GibbsRequest
+  | .upperShell Y shell negative => upperShellRequest Y shell negative
+  | .positiveFace H => positiveFaceRequest H
+
+def canonicalActive : CriticalIndex → Prop
+  | .upperShell Y shell _ => upperShellActive Y shell
+  | .positiveFace H => positiveFaceActive H
+
+def canonicalComplexity : CriticalIndex → ℕ
+  | .upperShell Y _ _ => Y
+  | .positiveFace H => H
+
+noncomputable def canonicalMontgomeryCriticalFamily : MontgomeryCriticalFamily where
+  request := canonicalRequest
+  active := canonicalActive
+  complexity := canonicalComplexity
+
+abbrev CanonicalWA07 : Prop :=
+  UniformGibbsOrbitComparison canonicalMontgomeryCriticalFamily
+
+end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+end Spine
+end MontgomeryTheoremPackage
