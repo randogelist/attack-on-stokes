@@ -149,9 +149,17 @@ def faceTilt (H : ℕ) : ℝ :=
 def facePressureScale (H : ℕ) : ℝ :=
   faceTilt H * (1 + |Real.log (faceHeight H)|) ^ 2
 
-noncomputable def positiveFaceRequest (H : ℕ) : GibbsRequest := by
+/-- Critical-time exponent 1 + 1/(slack+1), decreasing to one. -/
+def faceTimeExponent (slack : ℕ) : ℝ :=
+  1 + 1 / ((slack : ℝ) + 1)
+
+/-- Time-block scale exp(T^(1+1/(slack+1))). -/
+def faceBlockY (slack H : ℕ) : ℝ :=
+  Real.exp ((faceHeight H) ^ (faceTimeExponent slack))
+
+noncomputable def positiveFaceRequest (slack H : ℕ) : GibbsRequest := by
   let T := faceHeight H
-  let Y := Real.exp T
+  let Y := faceBlockY slack H
   refine
     { packet := positiveFacePacket H
       left := Y - 1
@@ -175,15 +183,15 @@ def positiveFaceActive (H : ℕ) : Prop := 2 ≤ H
 
 noncomputable def canonicalRequest : CriticalIndex → GibbsRequest
   | .upperShell Y shell negative => upperShellRequest Y shell negative
-  | .positiveFace H => positiveFaceRequest H
+  | .positiveFace slack H => positiveFaceRequest slack H
 
 def canonicalActive : CriticalIndex → Prop
   | .upperShell Y shell _ => upperShellActive Y shell
-  | .positiveFace H => positiveFaceActive H
+  | .positiveFace _ H => positiveFaceActive H
 
 def canonicalComplexity : CriticalIndex → ℕ
   | .upperShell Y _ _ => Y
-  | .positiveFace H => H
+  | .positiveFace _ H => H
 
 noncomputable def canonicalMontgomeryCriticalFamily : MontgomeryCriticalFamily where
   request := canonicalRequest
