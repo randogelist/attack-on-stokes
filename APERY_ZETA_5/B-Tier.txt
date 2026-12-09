@@ -1,0 +1,220 @@
+APERY_ZETA_5 | B-TIER DERIVATION
+Frozen local goal: Irrational (riemannZeta (5 : ℂ)).re
+Construction: Apéry-only linear forms; no Mo/Galois determinant.
+Source status: prepared, uncompiled; all formal providers below explicit.
+Research source baseline: 4d7a3a550b3d4105fbbb17368561595da8c723a8
+Workflow observation: workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78.
+No provider-pin adoption, project-goal change, native work or evidence promotion.
+
+AZ01 — KERNEL TRANSLATION
+
+For n >= 1 let R3_n(z) = prod_{j=1}^n(z-j)^2 / prod_{j=0}^n(z+j)^2.
+Define
+
+ T_n(R)(z) = choose(2n,n)^2
+            prod_{j=1}^n(z-j)^2 / prod_{j=n+1}^{2n}(z+j)^2 * R(z).
+
+Then
+
+ R5_n(z) = T_n(R3_n)(z)
+         = choose(2n,n)^2 prod_{j=1}^n(z-j)^4
+           / prod_{j=0}^{2n}(z+j)^2.
+
+R5 has order-four zeros at j=1,...,n, double poles at 0,-1,...,-2n,
+and decays as O_n(|z|^-2) at infinity. Derivatives of orders 0,1,2,3
+vanish at those n positive integers.
+
+This is a construction from the full Apéry rational kernel, not an
+implication from the isolated proposition that zeta(3) is irrational.
+
+AZ02 — EXACT PARTIAL FRACTIONS
+
+Write H_m^(s) = sum_{v=1}^m v^-s, H_m = H_m^(1), H_0^(s)=0.
+The double-pole coefficient at -j, j=0,...,2n, is
+
+ a_{n,j} = choose(2n,j)^2 choose(n+j,n)^4.
+
+Indeed, evaluate (z+j)^2 R5_n(z) at z=-j. The numerator becomes
+[(n+j)!/j!]^4, and the denominator becomes [j!(2n-j)!]^2.
+Multiplying by choose(2n,n)^2 yields the displayed integer.
+
+Differentiate (z+j)^2 R5_n at -j. The logarithmic derivative is
+-4 sum_{v=1}^n 1/(j+v) - 2 sum_{k=0,k!=j}^{2n} 1/(k-j).
+Hence
+
+ b_{n,j} = a_{n,j}(6 H_j - 4 H_{n+j} - 2 H_{2n-j}).
+
+No polynomial part remains. Thus
+ R5_n(z) = sum_j [a_{n,j}/(z+j)^2 + b_{n,j}/(z+j)].
+The coefficient of z^-1 is zero, so sum_j b_{n,j}=0.
+
+AZ03 — PURE ZETA-FIVE LINEAR FORM
+
+Define L_n = -(1/24) sum_{l>=1} R5_n'''(l).
+For fixed n the sum converges absolutely: the rational third derivative
+is O_n(l^-5). Termwise differentiation of the finite partial fractions
+and summation yield
+
+ L_n = A_n zeta(5) - B_n,
+ A_n = sum_{j=0}^{2n} a_{n,j} > 0,
+ B_n = sum_{j=0}^{2n} [a_{n,j} H_j^(5)
+                       + b_{n,j} H_j^(4)/4].
+
+The zeta(4) coefficient is (1/4) sum_j b_{n,j}=0. No other zeta
+value occurs. Mathlib root uses the real part of riemannZeta(5).
+The classical series identification applies since Re(5)>1.
+
+AZ04 — INDEPENDENT ANALYTICAL DECAY
+
+Let c=n+1/2 and K(z)=pi cot(pi z). Since the first n third derivatives
+vanish, only l>n enter the sum. At an integer l, K''' has principal part
+-6/(z-l)^4, so the residue of R5(z)K'''(z) equals -R5'''(l).
+Integrate over the rectangle to the right of Re z=c, taking its right
+edge at M+1/2 and heights ±M. There are no poles of R5 in this region.
+For fixed n, the rational factor is O_n(|z|^-2) at infinity; K''' decays
+exponentially with |Im z| uniformly on the horizontal edges, and on the
+right vertical edge is bounded by 6 pi^4 sech^2(pi y). Let M -> infinity.
+Taking absolute values in the residue identity gives
+
+ |L_n| <= (1/(48 pi)) int_R |R5(c+iy) K'''(c+iy)| dy.
+
+On the line Re z=c, the ratio of moduli of the numerator factors is
+prod_{j=1}^n (1+y^2/(c-j)^2)^2 <= cosh(pi y)^2 by the standard product
+for cosh. Retaining only the denominator factor at j=0 gives
+
+ |R5(c+iy)| <= R5(c) cosh(pi y)^2 / (1+y^2/c^2).
+
+Direct differentiation yields
+ |K'''(c+iy)| <= 6 pi^4 sech^2(pi y).
+The product therefore integrates to the explicit bound
+
+ |L_n| <= (pi^4 c/8) R5(c).
+
+The gamma-product evaluation is
+
+ R5(c) = choose(2n,n)^2 Gamma(n+1/2)^6
+         / [Gamma(1/2)^4 Gamma(3n+3/2)^2].
+
+Stirling gives log R5(c) = -(6 log 3 - 4 log 2)n + O(log n).
+Define gamma = 6 log 3 - 4 log 2 = 3.819085... > 0.
+For every epsilon>0 and all sufficiently large n,
+
+ |L_n| <= exp(-(gamma-epsilon)n).
+
+This is a paper estimate for this exact kernel. No donor normalization or
+analytic estimate is used. The proof of the residue identity and Stirling
+estimate still needs formal implementation; they are explicit Lean inputs.
+
+AZ05 — PRIME-INDEXED NONVANISHING WITHOUT IRRATIONALITY INPUT
+
+Take p>97 prime and n=(p+1)/2. Then 2n=p+1 and 3n<2p.
+By Lucas, choose(2n,j) is nonzero modulo p only for j=0,1,p,p+1.
+For these four indices, respectively,
+ choose(n+j,n) == 1, 3/2, 1, 3/2 (mod p).
+Hence a residues are 1,81/16,1,81/16. In particular
+
+ A_n == 97/8 (mod p).
+
+For 0<=m<=3n, all harmonic denominators have v_p at least -s and
+ p^s H_m^(s) == 1_{m>=p} (mod p).
+Every p*b_{n,j} is p-integral, and its residue for the four indices is
+ -2a, -2a, 2a, 2a. For every other index, a vanishes modulo p, and
+ p*b also vanishes modulo p, as follows from the poleB formula.
+
+Consequently
+ p^5 B_n == (3/2)(1+81/16) = 291/32 (mod p).
+
+As p>97, both residues are nonzero. Thus v_p(A_n)=0, v_p(B_n)=-5,
+and the reduced denominator of B_n/A_n is divisible by p^5.
+
+Euclid's theorem supplies cofinally many such indices. If L_n=0 then
+zeta(5)=B_n/A_n. If the target is rational q, its denominator is fixed,
+and p cannot divide it for all p larger than that denominator. If the target
+is not rational, no equality to B_n/A_n is possible. This case distinction
+establishes eventual nonvanishing along the prime subsequence without
+assuming either case. The Lean receiver uses just p | den(B_n/A_n).
+
+AZ06 — INTEGER NORMALIZATION
+
+Let d=den(B_n)>0 and b=num(B_n), with gcd(|b|,d)=1.
+Set g=gcd(d*A_n,|b|)>0, and define the primitive scale M_n=d/g.
+Then a=d*A_n/g and b'=b/g are integers; their gcd is 1. The exact
+normalized form is
+
+ a X-b' = M_n(A_n X-B_n).
+
+This is the smallest positive rational scaling making the rational linear
+form integral, since every integral scalar multiple of a primitive pair
+is an integer multiple. M_n is a rational number and may be <1.
+The Lean construction registers the exact gcd-based formula and explicit
+normalization identities; the formal elementary gcd proof remains a node.
+
+Crude denominator bound: let D=lcm(1,...,2n).
+Each D*b_{n,j} is integral. For an extra possible prime power p^k in
+(2n,n+j] subset (2n,3n], p^(k-1)<=2n. Because n,j<p^k<=n+j,
+Legendre's factorial formula gives v_p(choose(n+j,n))>=1 (carry at p^k).
+The factor a_{n,j} therefore covers the one extra p in the harmonic
+denominator. All other denominators already divide D. It follows that
+4 D^5 (A_n X-B_n) is integral.
+
+The prime number theorem gives log(4D^5)=10n+o(n). This standard
+normalization is too expensive for the proved contour upper bound.
+This does not prove that the primitive form fails.
+
+AZ07 — SINGLE OPEN QUANTITATIVE RESEARCH CONDITION
+
+Prove that for some eta>0 and every sufficiently large prime index n,
+
+ log M_n <= (gamma-eta)n,
+
+equivalently M_n <= exp((gamma-eta)n).
+A weaker permitted route uses any positive rational normalizer whose
+integer coefficients and the same bound are explicitly witnessed.
+A cofinal sparse subsequence satisfying the same bound would also suffice
+mathematically; the initial formal root freezes the stronger eventual
+prime-index version for a clear assembly interface.
+
+With d and g defined above, the exact prime-adic accounting is
+ log M_n = sum_p [v_p(d)-v_p(g)] log p.
+Negative local contributions are retained. The unresolved savings relative
+to crude normalization at the available analytical rate are approximately
+(10-gamma)n = 6.180915... n. This is a sufficient budget based on the
+proved upper bound, not an exact necessary threshold for the true error.
+
+No asymptotic savings claim follows from a finite rational regression.
+No Mo/Fauzan theorem, normalizer, or irrationality input is allowed.
+
+AZ08 — CONDITIONAL ROOT
+
+Assume AZ02-AZ06, the above decay, and AZ07. Use epsilon=eta/2.
+For every sufficiently large admitted n,
+
+ 0 < |a_n zeta(5)-b_n'| = M_n |L_n| <= exp(-eta n/2).
+
+If zeta(5)=u/v rational, v>0 integer, then the nonzero integer
+a_n*u-b_n'*v has absolute value >=1. But its absolute value is at most
+v exp(-eta n/2), eventually <1. Contradiction.
+
+Exact conditional theorem:
+ AperyZeta5.APERY_ZETA_5
+   (H : AnalyticProviders) (E : PrimeExposure)
+   (A : ArithmeticAdmission) :
+   Irrational (riemannZeta (5 : ℂ)).re
+
+Primitive route:
+ AperyZeta5.APERY_ZETA_5_of_primitive
+   (H : AnalyticProviders) (E : PrimeExposure)
+   (N : PrimitiveNormalization) (S : PrimitiveSavings) :
+   Irrational (riemannZeta (5 : ℂ)).re
+
+FORMAL STATUS
+
+All Lean files prepared, uncompiled. Proof bodies for the finite algebra
+and conditional receivers are candidates. Analytic identification, contour,
+Stirling, prime exposure, primitive normalization and arithmetic savings
+remain visible formal interfaces, not asserted facts. No hidden axiom or
+placeholder proof body is supplied. The paper derivations of AZ01-AZ06
+are separated from AZ07, which is an open mathematical condition.
+
+The package is isolated and does not edit the existing odd-zeta or project
+goal files. No native compiler assignment or request has been made.

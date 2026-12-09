@@ -1,0 +1,11 @@
+name = "AperyZeta5"
+version = "0.1.0"
+defaultTargets = ["AperyZeta5"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[lean_lib]]
+name = "AperyZeta5"

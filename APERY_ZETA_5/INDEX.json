@@ -1,0 +1,141 @@
+{
+  "schema": "apery-zeta5-spine-v1",
+  "goal": "Irrational (riemannZeta (5 : ℂ)).re",
+  "branch": "main",
+  "source_status": "PREPARED_UNCOMPILED",
+  "mathematical_status": "CONDITIONAL_OPEN_ARITHMETIC_ADMISSION",
+  "construction": "APERY_ONLY_QUARTIC_ZERO_DOUBLE_POLE_LINEAR_FORM",
+  "source_baseline": "4d7a3a550b3d4105fbbb17368561595da8c723a8",
+  "provider_observed_revision": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "provider_pin_changed": false,
+  "package": "APERY_ZETA_5",
+  "library": "AperyZeta5",
+  "target": "+AperyZeta5:leanArts",
+  "lean": "leanprover/lean4:v4.33.0",
+  "dependency_path": "../LeanCutout/NativeMathlib/Mathlib433",
+  "nodes": [
+    {
+      "id": "AZ01",
+      "name": "KERNEL_SHIFT",
+      "file": "AperyZeta5/Kernel_uncompiled.lean",
+      "endpoint": "AperyZeta5.kernel_shift",
+      "depends_on": [],
+      "paper": "DERIVED",
+      "formal": "PREPARED_UNCOMPILED"
+    },
+    {
+      "id": "AZ02",
+      "name": "PARTIAL_FRACTIONS_AND_POLE_CANCELLATION",
+      "file": "AperyZeta5/Coefficients_uncompiled.lean",
+      "contracts": [
+        "PartialFractions",
+        "PoleCancellation"
+      ],
+      "depends_on": [
+        "AZ01"
+      ],
+      "paper": "DERIVED",
+      "formal": "EXPLICIT_PROVIDER"
+    },
+    {
+      "id": "AZ03",
+      "name": "ACTUAL_ZETA5_SERIES_BINDING",
+      "file": "AperyZeta5/Coefficients_uncompiled.lean",
+      "contracts": [
+        "SeriesSummable",
+        "SeriesIdentification"
+      ],
+      "depends_on": [
+        "AZ02"
+      ],
+      "paper": "DERIVED",
+      "formal": "EXPLICIT_PROVIDER"
+    },
+    {
+      "id": "AZ04",
+      "name": "CONTOUR_AND_STIRLING_DECAY",
+      "file": "AperyZeta5/Analytic_uncompiled.lean",
+      "contracts": [
+        "ContourEstimate",
+        "StirlingEstimate"
+      ],
+      "endpoint": "AperyZeta5.decay_of_estimates",
+      "depends_on": [
+        "AZ01",
+        "AZ03"
+      ],
+      "paper": "DERIVED",
+      "formal": "CONDITIONAL_RECEIVER_PREPARED"
+    },
+    {
+      "id": "AZ05",
+      "name": "PRIME_DENOMINATOR_EXPOSURE_NONVANISHING",
+      "file": "AperyZeta5/Arithmetic_uncompiled.lean",
+      "contract": "PrimeExposure",
+      "endpoints": [
+        "AperyZeta5.primeIndex_cofinal",
+        "AperyZeta5.nonvanishing_of_exposure"
+      ],
+      "depends_on": [
+        "AZ02",
+        "AZ03"
+      ],
+      "paper": "DERIVED",
+      "formal": "CONDITIONAL_RECEIVER_PREPARED"
+    },
+    {
+      "id": "AZ06",
+      "name": "PRIMITIVE_INTEGER_NORMALIZATION",
+      "file": "AperyZeta5/Arithmetic_uncompiled.lean",
+      "contract": "PrimitiveNormalization",
+      "depends_on": [
+        "AZ02"
+      ],
+      "paper": "DERIVED",
+      "formal": "EXPLICIT_PROVIDER"
+    },
+    {
+      "id": "AZ07",
+      "name": "PRIMITIVE_SAVINGS_OR_ARITHMETIC_ADMISSION",
+      "file": "AperyZeta5/Arithmetic_uncompiled.lean",
+      "contracts": [
+        "PrimitiveSavings",
+        "ArithmeticAdmission"
+      ],
+      "depends_on": [
+        "AZ04",
+        "AZ05",
+        "AZ06"
+      ],
+      "paper": "OPEN",
+      "formal": "EXPLICIT_RESEARCH_INPUT"
+    },
+    {
+      "id": "AZ08",
+      "name": "APERY_ZETA_5",
+      "file": "AperyZeta5/Receiver_uncompiled.lean",
+      "endpoints": [
+        "AperyZeta5.APERY_ZETA_5",
+        "AperyZeta5.APERY_ZETA_5_of_primitive"
+      ],
+      "depends_on": [
+        "AZ03",
+        "AZ04",
+        "AZ05",
+        "AZ07"
+      ],
+      "paper": "CONDITIONAL",
+      "formal": "PREPARED_UNCOMPILED"
+    }
+  ],
+  "evidence": {
+    "worker": null,
+    "request": null,
+    "native_work_pass": null,
+    "final_certification": null,
+    "database_admission": null,
+    "binary_publication": null
+  },
+  "no_mo_dependency": true,
+  "project_goal_changed": false
+}
