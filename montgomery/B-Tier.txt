@@ -569,3 +569,125 @@ the opposite sign.
 
 B-TIER CONDITIONAL ARCHITECTURE PREPARED.
 ACTUAL MONTGOMERY CONJECTURE REMAINS OPEN.
+
+
+
+======================================================================
+14. WA07 SINGULAR-ROOT REFINEMENT
+======================================================================
+
+The strongest ordinary architecture remains
+
+  RH
+  + WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+  -------------------------------------------------
+  MONTGOMERY_MAXIMAL_PNT.
+
+WA07 is now specialized to the actual Mathlib critical-line zeta zeros,
+grouped by DISTINCT ordinate with analytic multiplicity absorbed into the
+coefficient of that coordinate.
+
+The proof work splits theoremically into two sectors of the same root.
+
+WA07-F | POSITIVE FACE
+Status: CONDITIONAL DONOR IDENTIFIED
+
+For each fixed slack r>=0 use the time scale
+
+  log X = H^(1 + 1/(r+1))
+
+and critical thermodynamic tilt
+
+  lambda_H ~ H/log H.
+
+Lamzouri's effective-LI moment-generating-function comparison applies on this
+fixed-slack scale after choosing a fixed smaller ELI epsilon. It compares the
+actual low-zero MGF to the independent product of I0 factors and therefore
+supplies the conditional positive-face pressure law. ELI remains unproved.
+Cubic sign transfer supplies the opposite ordinary face.
+
+WA07-H | CRITICAL HIGH-SHELL OFF-DIAGONAL SIGNED LOSS
+Status: OPEN RESEARCH LEAF
+
+Use the Li_84 one-sided Fejer smoothing
+
+  r_Y = exp(-Y)Y^(-2),
+  T_Y = exp(Y)Y^4,
+
+implemented in the prepared WA07 source by the explicit triangular-kernel
+multiplier
+
+  Khat(v) = sinc(v/2)^2.
+
+For H=log Y and h=2^j H<T_Y define the smoothed shell
+
+  Z_(Y,h)(t)
+    = sum_(h<gamma<=min(2h,T_Y))
+        Khat(r_Y gamma) exp(i gamma t)/gamma,
+
+with analytic multiplicities included in the coefficients.
+
+At
+
+  k_h = ceil(4 log(2Yh)),
+  V_h ~ log^2(h)/h,
+
+the sufficient upper target is
+
+  average_(I_Y) |Z_(Y,h)|^(2k_h)
+    <= [C(k_h V_h + Y^(-4))]^(k_h).
+
+Expanding the moment into ordered tuple pairs separates:
+
+  matched multisets:
+    theoremic Gaussian contribution
+      <= k_h! (sum a_gamma^2)^k_h
+      <= (C k_h V_h)^k_h;
+
+  nonmatching tuples:
+    a real signed Fourier-kernel sum over exact and near additive relations.
+
+The narrow open target is only an upper bound for this second contribution:
+
+  WA07-H_CRITICAL_HIGH_SHELL_OFF_DIAGONAL_SIGNED_LOSS.
+
+Absolute near-relation counting cannot prove it; Li_87 gives the corresponding
+crowding obstruction. Cancellation of the signed relation cloud is essential.
+
+Recent fixed-order Gowers uniformity of primes in short intervals is relevant
+but does not currently supply this moving-order law: on the highest active
+shells k_h=O(Y)=O(log x) when x=exp Y.
+
+The prepared formal/indexed source for this refinement is under
+
+  Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/
+    WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/
+
+and remains source-only / uncompiled unless separately assigned to a native
+worker.
+
+======================================================================
+15. WA07 DONOR NORMAL FORMS
+======================================================================
+
+Spectral donor normal form:
+
+  WA07_BESSEL_GRAM_FREE_ENERGY_ZERO_LOSS.
+
+Upper-sector equivalent internal target:
+
+  CriticalHighShellOffDiagonalLaw.
+
+Arithmetic donor normal form:
+
+  MASTER_CRITICAL_MOVING_WICK_CORRELATION,
+
+a centered 2k-point prime-correlation/Wick remainder estimate uniform to
+k=O(log x) for the literal systems arising from the WA07 shell expansion.
+
+The current MasterPackage fixed-system and fixed-complexity uniformity
+interfaces do not supply this moving-order rate. They remain useful receiving
+infrastructure rather than proof of WA07-H.
+
+These donor names are INTERNAL proof routes. WA07 remains the sole open
+ordinary semantic root in the capstone architecture.
