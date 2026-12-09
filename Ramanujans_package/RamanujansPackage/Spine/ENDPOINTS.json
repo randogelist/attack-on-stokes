@@ -1,0 +1,69 @@
+{
+  "schema": "ramanujans-package-spine-v1",
+  "classification": "PREPARED_CONDITIONAL_NOT_NATIVE_VERIFIED",
+  "sourceBasis": "894c02aa66263c56e8b026d5817722eb41d6e699",
+  "localGoal": "RamanujansPackage.AHVRPNT_RS_SPECIALISATION",
+  "broaderGoalUnchanged": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "scope": "parameterized RSFamily, intended actual unitary cuspidal GL_n over Q, n>=2, unramified finite places",
+  "package": "Ramanujans_package",
+  "target": "+RamanujansPackage:leanArts",
+  "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "endpoints": [
+    {
+      "id": "AX01",
+      "module": "AX01_AHVRPNT_RS_Data",
+      "role": "literal AHVRPNT hypothesis and exact target definitions",
+      "status": "PREPARED"
+    },
+    {
+      "id": "AX02",
+      "module": "AX02_RS_QuadraticReadout",
+      "role": "exact unramified Euler coefficient and absolute convergence identification",
+      "status": "EXPLICIT_PROVIDER"
+    },
+    {
+      "id": "WX01",
+      "module": "WX01_DirichletRSTestTransport",
+      "role": "finite fixed test domination",
+      "status": "OPEN",
+      "receiver": "RS_WEAK_TEST_BOUND_OF_TRANSPORT"
+    },
+    {
+      "id": "WA01",
+      "module": "WA01_CompactDuality",
+      "role": "compact-test CLM realization; actual Banach-Steinhaus receiver",
+      "status": "OPEN_CONSTRUCTION_PREPARED_RECEIVER",
+      "receiver": "AHVRPNT_RS_SPECIALISATION_OF_TRANSPORT"
+    },
+    {
+      "id": "WA02",
+      "module": "WA02_JumpLocalization",
+      "role": "uniform literal residual bound, cosine lower bound, integrability",
+      "status": "OPEN_CONSTRUCTION_PREPARED_RECEIVER",
+      "receiver": "RS_COEFFICIENT_BOUND_OF_LOCAL_L1"
+    },
+    {
+      "id": "WA03",
+      "module": "WA03_SatakeRecovery",
+      "role": "Vandermonde block recovery and prime power scale",
+      "status": "OPEN_CONSTRUCTION_PREPARED_RECEIVER",
+      "receiver": "RAMANUJAN_1_4_OF_RS_LOCAL_L1"
+    },
+    {
+      "id": "WX02",
+      "role": "actual automorphic family and unramified coverage/identification",
+      "status": "OPEN"
+    }
+  ],
+  "roots": [
+    "AHVRPNT_RS_SPECIALISATION",
+    "AHVRPNT_RS_SPECIALISATION_OF_TRANSPORT",
+    "AHVRPNT_RS_SPECIALISATION_CONDITIONAL",
+    "RAMANUJAN_AX_WA_WX_CONDITIONAL_CLOSURE"
+  ],
+  "nativeWorkPass": false,
+  "finalCertification": false,
+  "newAxiomDeclarations": false,
+  "explicitHistoricalAxiomInvocations": false,
+  "compilerRequest": null
+}

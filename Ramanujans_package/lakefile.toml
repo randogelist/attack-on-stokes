@@ -1,0 +1,15 @@
+name = "RamanujansPackage"
+version = "0.1.0"
+defaultTargets = ["RamanujansPackage"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "LanglandsAssembly"
+path = "../langlands-assembly"
+
+[[lean_lib]]
+name = "RamanujansPackage"

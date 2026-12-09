@@ -1,0 +1,123 @@
+RAMANUJANS_PACKAGE | B-TIER
+LOCAL TARGET: AHVRPNT_RS_SPECIALISATION
+STATUS: PREPARED CONDITIONAL SPINE; NATIVE EVIDENCE UNKNOWN
+SOURCE BASIS: 894c02aa66263c56e8b026d5817722eb41d6e699
+ROOT PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS (UNCHANGED)
+
+1. FREEZE
+For each actual unitary cuspidal pi of GL_n over Q, n>=2, let
+L_RS(s)=L(s,pi x pi^vee). Let b_pi(m) be the real logarithmic derivative
+coefficients of -L_RS'/L_RS. At every unramified p,
+b_pi(p^k)=log(p)*|sum_j alpha_j(p)^k|^2, k>=1.
+
+Use the same width as the literal project AHVRPNT:
+sigma_X = 1/2 + 1/sqrt(log X), X>=2.
+s_X = sigma_X + it.
+F_X(t) = Re[G_pi(s_X) + integral_1^X u^(-s_X) du
+                         - sum_{2<=m<=X} b_pi(m)m^(-s_X)].
+G_pi is the gamma_R/conductor correction and 1/s from simple-pole
+regularization; the pole at one is handled by the finite integral.
+Admissible I is positive-length compact with a continuity neighborhood for
+the completion correction over the closed moving strip.
+
+GOAL: literal primitive-character AHVRPNT =>
+for every represented pi and admissible I, sup_{X>=2} ||F_X||_{L1(I)} < infinity.
+
+The model is parameterized by RSFamily. Actual-universe coverage remains
+open. The historical selected axiom is not invoked.
+
+2. WX01: FINITE-TEST TRANSPORT CANDIDATE
+For each fixed pi and compact continuous test f, find a finite family
+of actual primitive Dirichlet characters and fixed compact tests, and an
+X-independent bounded residual E, such that
+|RS_stat(pi,X,f)| <= E + sum_i |Dirichlet_stat(chi_i,X,f_i)|.
+All choices may depend on pi and f, not on X. Scalar multipliers can be
+absorbed into the tests. This is a sufficient candidate, not claimed
+necessary or known. Ordinary scalar/character AHVRPNT does not identify
+the nonabelian RS coefficients by itself. A more general bounded-operator
+or summable-channel transport could be investigated if finite domination
+fails.
+
+AHVRPNT implies boundedness of every fixed literal test sequence by
+convergence. A finite sum is bounded, so the proposed transport gives
+bounded RS weak test sequences.
+
+3. WA01: COMPACT DUALITY
+For each safe interval, build an actual bounded-continuous-function CLM
+by a compact cutoff equal to one on the interval and a continuous
+extension of the response on its padded neighborhood. Identify every
+functional evaluation with an RS test statistic. Bound the L1 norm by
+pi times the functional norm via the regularized sign test
+r/(|r|+epsilon). The project already has the generic compactWeightedCLM
+and COMPACT_TEST_L1_LE_OPERATOR_NORM construction for centered intervals.
+Translation/rescaling and local extension must be completed here.
+Banach-Steinhaus proves the required uniform L1 bound from weak boundedness.
+
+4. DOWNSTREAM: WA02 CONSECUTIVE CUTOFFS
+For X>=3, a_X=b_pi(X)/(sqrt(X)*exp(sqrt(log X))).
+Define E_X=F_X-F_{X-1}+a_X cos(t log X).
+Then F_X-F_{X-1}=-a_X cos(t log X)+E_X exactly.
+The candidate defines E_X as this literal residual, not an arbitrary sequence.
+
+For a proof of bounded residual (indeed o(1)), use
+|sigma_X-sigma_{X-1}|=O(1/(X (log X)^(3/2))).
+Assuming the standard RS absolute convergence of sum |b_pi(n)|n^(-1-eta),
+0<eta<1/2, the old finite prime sum's abscissa change is
+O(X^(-1/2+eta)/sqrt(log X)): apply the mean value bound
+to n^(-sigma) with sigma>=1/2, and bound
+sum_{n<X} |b_pi(n)|n^(-1/2)log n by the convergent weighted sum
+times X^(1/2+eta) log X.
+The pole-correction endpoint cell is O(X^(-1/2)), its width change
+is controlled by |delta sigma| integral_1^X u^(-1/2)log u du,
+and uniform continuity on the compact strip controls G_pi.
+These estimates are paper-level providers, not Lean-verified here.
+Continuity on I gives integrability. Also
+integral_I |cos(t log X)| dt -> 2|I|/pi>0;
+each finite initial X>=3 has a positive integral.
+Thus obtain c>0 and E>=0 uniformly for all X>=3.
+
+The L1 triangle inequality gives
+|a_X| c <= ||F_X||_1 + ||F_{X-1}||_1 + ||E_X||_1 <= 2B+E.
+Hence |b_pi(X)| <= (2B+E)/c * sqrt(X)*exp(sqrt(log X)).
+No RH or zero-exclusion step is needed.
+
+5. DOWNSTREAM: AX02 AND WA03
+Exact RS coefficient identification:
+b_pi(p^k)=log(p)*|sum_j alpha_j^k|^2.
+Group equal parameters alpha_j into distinct beta_l with multiplicities
+m_l>=1. For a block of d distinct parameters,
+S(k+r)=sum_l beta_l^r m_l beta_l^k, 0<=r<d.
+The Vandermonde matrix (beta_l^r) is invertible. Therefore for a constant A
+depending only on the fixed local packet, for every k and j some r<d has
+|alpha_j|^(2k) <= A*|S(k+r)|^2.
+An arbitrary cofinal sequence of individual traces need not suffice.
+
+For every epsilon>0 and fixed finite d,
+scale(p^(k+r)) <= B exp(k*(log(p)/2+epsilon)) for k>=2, r<d.
+This follows by bounding p^(r/2) uniformly and absorbing
+sqrt((k+r)log p) into epsilon*k plus a fixed constant.
+The resulting radial growth bound implies
+2 log|alpha_j| <= log(p)/2 + epsilon by arbitrarily large k.
+Let epsilon decrease to zero; then |alpha_j| <= p^(1/4).
+
+6. STATUS
+AX01: definitions and literal hypothesis, not a proof of AHVRPNT.
+AX02: exact actual-Euler coefficient identity, explicit provider.
+WX01: open Dirichlet-to-RS finite-test domination.
+WA01: compact duality construction; Banach-Steinhaus receiver prepared.
+WA02: residual/oscillation/integrability; elementary triangle receiver prepared.
+WA03: Vandermonde and scale envelope; logarithmic receiving proof prepared.
+WX02: actual all-representation / all-unramified-place coverage and realization.
+Do not infer any reverse global implication from the local bound.
+
+Primary target:
+RamanujansPackage.AHVRPNT_RS_SPECIALISATION
+Conditional receiver:
+RamanujansPackage.AHVRPNT_RS_SPECIALISATION_OF_TRANSPORT
+Explicit-input theorem:
+RamanujansPackage.AHVRPNT_RS_SPECIALISATION_CONDITIONAL
+Downstream:
+RamanujansPackage.RAMANUJAN_AX_WA_WX_CONDITIONAL_CLOSURE
+
+No final theorem proof, native work pass, certificate, database admission,
+or published binary is claimed. No user worker assignment was supplied.
