@@ -1,0 +1,215 @@
+# Project-wide endpoint index
+
+**Repository:** `randogelist/attack-on-stokes`  
+**Branch:** `main`  
+**Indexed source snapshot:** `47dbaee54c7a58937c6d5751ff34b73298c07def`  
+**Frozen project goal:** `MMSM_ALL_DIMENSIONS_BOTH_DOMAINS`  
+**Role:** canonical navigation and precedence index  
+**Machine companion:** [`PROJECT_WIDE_ENDPOINT_INDEX.json`](PROJECT_WIDE_ENDPOINT_INDEX.json)
+
+This directory is the project-wide entry point for endpoint discovery. It does
+not duplicate every theorem row. Detailed declarations, dependencies, and
+evidence remain in the family registers listed below.
+
+Creating or updating this index does not establish a native work pass, final
+certification, database admission, or theorem-binary publication. It does not
+change the frozen project goal, provider pin, worker assignment, or package
+status.
+
+## Precedence
+
+When endpoint records disagree, use this order:
+
+1. `PROJECT_GOAL.txt` for the frozen project goal.
+2. Current source declarations and package-local live endpoint manifests.
+3. Current machine-readable family registers.
+4. Current human-readable family registers.
+5. The global tier register and its supplements.
+6. Historical source-bound evidence and publication mirrors.
+
+An exact historical work pass remains valid only for its recorded source,
+package, target, request, worker, run, and attempt. A newer source file does not
+inherit that evidence automatically.
+
+## Global registers
+
+| Register | Role |
+|---|---|
+| [`../PROJECT_GOAL.txt`](../PROJECT_GOAL.txt) | Frozen goal and evidence boundary. |
+| [`../README.md`](../README.md) | Current repository overview and package anchors. |
+| [`ROOT_INPUT.md`](ROOT_INPUT.md) | Reduced routine-input contract for the main MMSM package. |
+| [`../ENDPOINTS_BY_TIER_CURRENT.txt`](../ENDPOINTS_BY_TIER_CURRENT.txt) | Principal current endpoint classification by tier. |
+| [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_01.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_01.txt) | Irrationality, Hardy–Littlewood, Collatz, Q41, and Yang–Mills continuation. |
+| [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt) | Collatz first-return and Goldbach continuation. |
+| [`../A_TIER/README.md`](../A_TIER/README.md) | Human navigation for A-Tier, soft-A, AX/WX, and identity atlases. |
+| [`../A_TIER/CURRENT_IDENTITY_INDEX.json`](../A_TIER/CURRENT_IDENTITY_INDEX.json) | Compact machine-readable current identity index. |
+| [`../A_TIER/ENDPOINT_TIER_REGISTER.txt`](../A_TIER/ENDPOINT_TIER_REGISTER.txt) | Detailed tier and endpoint register. |
+| [`../A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json`](../A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json) | AX, identity, provider, and anti-circularity metadata. |
+| [`../A_TIER/GLOBAL_AUDIT_TARGETS.json`](../A_TIER/GLOBAL_AUDIT_TARGETS.json) | Static audit-target manifest; it creates no execution request. |
+
+## Endpoint families
+
+### 1. MMSM, QUANTUM_EXCLUSION, Strong Measureman, and GGH
+
+| Surface | Canonical register |
+|---|---|
+| All-dimensional MMSM | [`MMSM_ENDPOINTS.json`](MMSM_ENDPOINTS.json) |
+| QUANTUM_EXCLUSION | [`QUANTUM_EXCLUSION.json`](QUANTUM_EXCLUSION.json) · [`QUANTUM_EXCLUSION.md`](QUANTUM_EXCLUSION.md) · [`../docs/QUANTUM_EXCLUSION.md`](../docs/QUANTUM_EXCLUSION.md) |
+| GGH main frontier | [`MAIN_FRONTIER.json`](MAIN_FRONTIER.json) |
+| GGH endpoint summary | [`GGH_ENDPOINT.txt`](GGH_ENDPOINT.txt) |
+| Strong Measureman theorem register | [`STRONG_MEASUREMAN_THEOREMS.json`](STRONG_MEASUREMAN_THEOREMS.json) |
+| Main Lean package | [`../B-Tier-Lean-Tree-Mirror/README.md`](../B-Tier-Lean-Tree-Mirror/README.md) |
+
+The main goal remains MMSM. GGH is its deterministic representation spine;
+QUANTUM_EXCLUSION is the physical zero-defect interface. Neither representation
+nor a structural equivalence supplies the open full-mass analytical provider.
+
+### 2. GGH bridge construction and native-interface dossiers
+
+| Register family | Human | Machine |
+|---|---|---|
+| Bridge register | [`BRIDGE_REGISTER.txt`](BRIDGE_REGISTER.txt) | — |
+| Construction order | [`BRIDGE_CONSTRUCTION_INDEX.md`](BRIDGE_CONSTRUCTION_INDEX.md) | [`BRIDGE_CONSTRUCTION_INDEX.json`](BRIDGE_CONSTRUCTION_INDEX.json) |
+| Detailed bridge dossiers | [`BRIDGE_DETAIL_INDEX.md`](BRIDGE_DETAIL_INDEX.md) | [`BRIDGE_DETAIL_INDEX.json`](BRIDGE_DETAIL_INDEX.json) |
+| Interface inventory | [`BRIDGE_INTERFACE_INDEX.md`](BRIDGE_INTERFACE_INDEX.md) | [`BRIDGE_INTERFACE_INDEX.json`](BRIDGE_INTERFACE_INDEX.json) |
+| Imported derivations | [`BRIDGE_IMPORT_DERIVATIONS.md`](BRIDGE_IMPORT_DERIVATIONS.md) | [`BRIDGE_IMPORT_DERIVATIONS.json`](BRIDGE_IMPORT_DERIVATIONS.json) |
+| Native-source refinements | [`BRIDGE_NATIVE_SOURCE_REFINEMENTS.md`](BRIDGE_NATIVE_SOURCE_REFINEMENTS.md) | [`BRIDGE_NATIVE_SOURCE_REFINEMENTS.json`](BRIDGE_NATIVE_SOURCE_REFINEMENTS.json) |
+
+These indexes describe construction targets and interfaces. They do not promote
+open native adapters or paper derivations into verified theorems.
+
+### 3. MasterPackage, Universal RH, PLSI, and arithmetic challengers
+
+| Surface | Canonical register |
+|---|---|
+| MasterPackage source package | [`../master-package/README.md`](../master-package/README.md) |
+| Published source mirror | [`../sieg-und-heil/README.md`](../sieg-und-heil/README.md) |
+| Current cross-family identity index | [`../A_TIER/CURRENT_IDENTITY_INDEX.json`](../A_TIER/CURRENT_IDENTITY_INDEX.json) |
+| Grand RH / PLSI atlas | [`../A_TIER/GRAND_RH_PLSI_IDENTITIES.md`](../A_TIER/GRAND_RH_PLSI_IDENTITIES.md) |
+| Current dependency graph | [`../A_TIER/CURRENT_DEPENDENCY_GRAPH_V16.md`](../A_TIER/CURRENT_DEPENDENCY_GRAPH_V16.md) |
+
+`master-package` is canonical source. `sieg-und-heil` is a publication mirror
+and must not override newer package-local source.
+
+### 4. Hardy–Littlewood, Montgomery, and Goldbach
+
+| Surface | Canonical register |
+|---|---|
+| Hardy–Littlewood AX/WX package | [`../attack-on-hardy-littlewood/README.md`](../attack-on-hardy-littlewood/README.md) |
+| Montgomery / AM128 B-Tier root | [`../montgomery/B-Tier.txt`](../montgomery/B-Tier.txt) |
+| Strong Goldbach investigation | [`../Goldbach_conjecture/README.md`](../Goldbach_conjecture/README.md) |
+| Global tier continuation | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt) |
+
+The qualitative fixed-system Hardy–Littlewood sector, the quantitative moving
+Montgomery providers, and Goldbach reflection are distinct endpoint families.
+Do not infer one from another without the registered quantitative bridge.
+
+### 5. Collatz
+
+| Surface | Canonical register |
+|---|---|
+| Package overview | [`../attack-on-collatz/README.md`](../attack-on-collatz/README.md) |
+| Distribution frontier | [`../attack-on-collatz/frontier.json`](../attack-on-collatz/frontier.json) |
+| Modulo-27 constructive route | [`../attack-on-collatz/constructive-27.json`](../attack-on-collatz/constructive-27.json) |
+| Certificate spine | [`../attack-on-collatz/certificate-spine.json`](../attack-on-collatz/certificate-spine.json) |
+| Certificate closure | [`../attack-on-collatz/certificate-closure.json`](../attack-on-collatz/certificate-closure.json) |
+
+First-return equivalences, finite certificate checkers, and the global Collatz
+conclusion are separate evidence levels.
+
+### 6. Prime roots, minFac, Q41, factor extrema, and the Monster package
+
+| Surface | Canonical register |
+|---|---|
+| Prime package overview | [`../attack-on-primes/README.md`](../attack-on-primes/README.md) |
+| Factor-extrema index | [`../attack-on-primes/FACTOR_EXTREMA_INDEX.md`](../attack-on-primes/FACTOR_EXTREMA_INDEX.md) |
+| Arithmetic identity atlas | [`../A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md`](../A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md) |
+| minFac analytic atlas | [`../A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md`](../A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md) |
+| Factor-extrema atlas | [`../A_TIER/FACTOR_EXTREMA_DUALITY_IDENTITIES.md`](../A_TIER/FACTOR_EXTREMA_DUALITY_IDENTITIES.md) |
+| Universal Prime Monster organization | [`../Irrationality-operator/UNIVERSAL_PRIME_MONSTER_THEOREM/organisation.json`](../Irrationality-operator/UNIVERSAL_PRIME_MONSTER_THEOREM/organisation.json) |
+
+Symbolic primality implications, fixed arithmetic certificates, numerical
+residue production, and record-prime publication remain distinct endpoints.
+
+### 7. Odd zeta and Apéry-style packages
+
+| Surface | Canonical register |
+|---|---|
+| General odd-zeta conditional package | [`../attack-on-zeta-odd/B-Tier.txt`](../attack-on-zeta-odd/B-Tier.txt) |
+| Self-contained zeta(7) package | [`../selfcontained zeta 7/README.md`](../selfcontained%20zeta%207/README.md) |
+| Apéry zeta(5) package | [`../APERY_ZETA_5/README.md`](../APERY_ZETA_5/README.md) · [`../APERY_ZETA_5/INDEX.json`](../APERY_ZETA_5/INDEX.json) |
+| Zeta calibration material | [`../attack-on-zeta/calibration/`](../attack-on-zeta/calibration/) |
+
+Conditional linear-form, Hankel/Gram, HVR, spectral, and computational
+certificate routes are indexed separately and must not be conflated with an
+unconditional irrationality theorem.
+
+### 8. FRONTDOOR, King, Royal Court, Links, and transcendence packages
+
+| Surface | Canonical register |
+|---|---|
+| FRONTDOOR Specialisation 2 root | [`../Irrationality-operator/FRONTDOOR_SPECIALISATION_2/README.md`](../Irrationality-operator/FRONTDOOR_SPECIALISATION_2/README.md) |
+| Endpoint list | [`../Irrationality-operator/FRONTDOOR_SPECIALISATION_2/endpoints/B-Tier.txt`](../Irrationality-operator/FRONTDOOR_SPECIALISATION_2/endpoints/B-Tier.txt) |
+| Machine organization | [`../Irrationality-operator/FRONTDOOR_SPECIALISATION_2/organisation.json`](../Irrationality-operator/FRONTDOOR_SPECIALISATION_2/organisation.json) |
+| King theorem | [`../Irrationality-operator/FRONTDOOR_SPECIALISATION_2/KINGS_THEOREM/B-Tier.txt`](../Irrationality-operator/FRONTDOOR_SPECIALISATION_2/KINGS_THEOREM/B-Tier.txt) |
+| Royal Court identities | [`../Irrationality-operator/FRONTDOOR_SPECIALISATION_2/ROYAL_COURT_IDENTITIES/B-Tier.txt`](../Irrationality-operator/FRONTDOOR_SPECIALISATION_2/ROYAL_COURT_IDENTITIES/B-Tier.txt) |
+| Links index | [`../Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/README.md`](../Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/README.md) |
+
+Nested AX/WX folders and native-package subindexes are leaf registers beneath
+these package-level roots.
+
+### 9. Yang–Mills transfer
+
+| Surface | Canonical register |
+|---|---|
+| Package overview | [`../attack-on-ym/README.md`](../attack-on-ym/README.md) |
+| Endpoint manifest | [`../attack-on-ym/endpoints.json`](../attack-on-ym/endpoints.json) |
+| A-Tier identity atlas | [`../A_TIER/YANG_MILLS_TRANSFER_IDENTITIES.md`](../A_TIER/YANG_MILLS_TRANSFER_IDENTITIES.md) |
+
+The physical continuum identification and vacuum-transfer estimates remain
+separate from the formal scalar receivers.
+
+### 10. NSE, QFB/QFA, Fourierman, computability, and domain assembly
+
+Use the current A-Tier atlases as the canonical family indexes:
+
+- [`NSE_QFB_COMPUTABILITY_IDENTITIES.md`](../A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md)
+- [`NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md`](../A_TIER/NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md)
+- [`QNSED_QFA_CLOSURE_IDENTITIES.md`](../A_TIER/QNSED_QFA_CLOSURE_IDENTITIES.md)
+- [`PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md`](../A_TIER/PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md)
+- [`FOURIERMAN_ANALYTIC_PRIMITIVES_IDENTITIES.md`](../A_TIER/FOURIERMAN_ANALYTIC_PRIMITIVES_IDENTITIES.md)
+- [`STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md`](../A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md)
+- [`DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md`](../A_TIER/DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md)
+- [`GGH_DENSITY_EHRENFEST_IDENTITIES.md`](../A_TIER/GGH_DENSITY_EHRENFEST_IDENTITIES.md)
+
+## Evidence vocabulary
+
+| Marker | Meaning |
+|---|---|
+| `CERTIFIED_EXACT_REVISION` | Exact final certification/database record exists for the named binding. |
+| `WORK_PASS_EXACT_REVISION` | Request-bound native work pass exists only at the named source binding. |
+| `CURRENT_SOURCE` | Declaration is visible on current `main`; no compile claim follows. |
+| `PREPARED_UNVERIFIED` | Source exists without a matching current native pass. |
+| `UNKNOWN_REQUEST_RESULT` | A request exists without terminal request-bound evidence. |
+| `B_TIER_DERIVATION` | Paper derivation or isolated formal architecture only. |
+
+## Indexing rules
+
+- A package-local live manifest owns its leaf declarations.
+- The global tier register classifies principal endpoints but does not replace
+  package-local dependency detail.
+- Mirrors and historical receipts never override canonical current source.
+- Equivalence theorems do not inhabit either side.
+- Receiver theorems do not manufacture their AX/WX providers.
+- A source update does not inherit old work-pass or certification evidence.
+- No endpoint count is asserted here because leaf indexes evolve independently;
+  the machine companion indexes canonical register surfaces, not every theorem.
+
+## Refresh contract
+
+Update this index when a new endpoint family is introduced, when a family
+changes its canonical root register, or when a source/mirror precedence changes.
+Routine theorem additions remain local to the owning family register.
+
+No local Lean/Lake/kernel execution, hashing, worker assignment, or CI polling
+is part of this indexing operation.
