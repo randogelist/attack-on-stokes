@@ -68,7 +68,10 @@ and
 The request family contains:
 
   upperShell(Y,j,+/-)
-  positiveFace(H).
+  positiveFace(r,H),
+
+where r is a fixed critical-time slack parameter. The eventual threshold may
+depend on r.
 
 Thus one law, not a conjunction, covers both applications.
 
@@ -299,8 +302,13 @@ Two literal canonical packet families are constructed:
     T=H+2.
 
 The upper request uses a logarithmic Chernoff pressure scale and a
-sqrt(k/V)-type real tilt. The face request uses block size exp(T) and a
-saturating tilt T(1+|log T|).
+sqrt(k/V)-type real tilt. The face request uses
+
+  block size exp(T^(1+1/(r+1)))
+
+for each fixed slack r and the critical thermodynamic tilt
+
+  T/(1+|log T|) ~ T/log T.
 
 The resulting concrete proposition is
 
@@ -435,3 +443,93 @@ ActualZetaPackets_uncompiled.lean now:
 
 Therefore the WA07 relation lattice now reflects genuine arithmetic relations
 between distinct zeta ordinates rather than tautological multiplicity copies.
+
+
+18. HIGH-SHELL OFF-DIAGONAL NORMAL FORM
+---------------------------------------
+HighShellTupleFrontier_uncompiled.lean now expands the upper work into ordered
+k-tuples of the actual DISTINCT shell ordinates.
+
+For k=upperMomentOrder(Y,j), define
+
+  Lambda_G = sum_r gamma_(G_r),
+  a_G      = product_r a_(G_r).
+
+The block kernel is
+
+  K_Y(omega) = average_I exp(i omega t).
+
+The complex 2k-th moment is decomposed into:
+
+  MATCHED:
+    pairs (G,H) with the same coordinate multiplicities;
+
+  OFF-DIAGONAL:
+    every non-matching pair, with its SIGNED real Fourier kernel.
+
+The matched contribution has the finite Gaussian target
+
+  <= k! * (sum_i a_i^2)^k.
+
+The shell square mass satisfies, by the classical unit zero-count estimate,
+
+  sum_i a_i^2 << log^2(h)/h = V_h.
+
+Thus the matched contribution is
+
+  <= (C k V_h)^k.
+
+This is theoremic/combinatorial plus a classical zero-count port.
+
+The remaining research target is only
+
+  CriticalHighShellOffDiagonalLaw:
+
+  OffDiag(Y,h,k_h)
+    <= [C(k_h V_h + Y^(-4))]^(k_h)
+
+uniformly over active shells.
+
+Combined with the exact finite moment expansion, this yields
+CriticalHighShellMomentLaw and therefore the Li_86 multiscale supremum
+receiver.
+
+Accordingly the narrowest active upper research leaf is now
+
+  WA07-H_CRITICAL_HIGH_SHELL_OFF_DIAGONAL_SIGNED_LOSS.
+
+19. CURRENT EXTERNAL CALIBRATION
+--------------------------------
+The 2026 quantitative Gowers theorem for primes in short intervals gives, for
+each fixed integer k>=2, a quantitative U^k bound in intervals of length at
+least X^(5/8+epsilon); the constants and exponent depend on k.
+
+The newer 2026 all-interval higher-order uniformity result improves the interval
+length to X^(3/5+epsilon), again in the usual fixed-order regime.
+
+WA07-H instead requires
+
+  k_h ~ log(Yh),
+
+growing with the shell/block. Hence these results are strong partial donors but
+do not currently supply the critical moving-order signed tuple bound.
+
+20. ACTIVE PROOF PRIORITY
+-------------------------
+The single-root architecture remains
+
+  AX02_RH + WA07 -> MONTGOMERY_MAXIMAL_PNT.
+
+For proof work, however:
+
+  FACE:
+    fixed-slack ELI MGF donor identified;
+    deterministic Bessel saturation and phase receiver remain theorem-port
+    work.
+
+  UPPER:
+    WA07-H_CRITICAL_HIGH_SHELL_OFF_DIAGONAL_SIGNED_LOSS is the genuine open
+    research leaf.
+
+Do not replace WA07 by two capstone assumptions. This is only an internal proof
+decomposition of the same canonical orbit-pressure root.
