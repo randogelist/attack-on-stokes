@@ -1,0 +1,72 @@
+Links | restructured Montgomery B-Tier index
+Parent: KINGS_THEOREM
+Prepared base: attack-on-stokes@03524d23b6b689c37dbae4706f6e4b9577c9e9bc
+Range: Li_121–Li_130
+Status: static B-Tier preparation; no native verification.
+
+Earlier uninstalled draft ranges Li_121–Li_150 are superseded by this package.
+
+
+
+Montgomery restructured root: KINGS_MONTGOMERY_NATIVE_DEFECT
+Li_121 MONTGOMERY_NATIVE_DEFECT_DATUM
+  Requires: Li_79, Li_81, Li_103, Li_105, Li_106
+  Identity: Synchronized actual-zeta upper and lower defects are packed into one bounded nonnegative native defect delta(H).
+  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_121)
+  Status: B_TIER_DEFINITION_OPEN_PROVIDER; no native verification.
+
+Li_122 MONTGOMERY_NATIVE_DEFECT_RECEIVER
+  Requires: Li_121, Li_79, Li_81, Li_105, Li_106
+  Identity: Under ordinary RH, liminf delta(H)=0 gives the exact two-sided Montgomery maximal PNT.
+  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_122)
+  Status: B_TIER_CONDITIONAL_RECEIVER; no native verification.
+
+Li_123 MONTGOMERY_CANONICAL_CELL_DEFECT
+  Requires: Li_121
+  Identity: Canonical unit-cell infima remove the existential scale schedule and preserve the continuous liminf.
+  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_123)
+  Status: B_TIER_EXACT_REDUCTION; no native verification.
+
+Li_124 MONTGOMERY_TAIL_GROUND_STATE_EQUIVALENCE
+  Requires: Li_123
+  Identity: The native defect vanishes cofinally iff every canonical tail ground state is zero.
+  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_124)
+  Status: B_TIER_EXACT_EQUIVALENCE; no native verification.
+
+Montgomery tail ground-state root: KINGS_MONTGOMERY_TAIL_GROUND_STATE
+Li_125 MONTGOMERY_KING_WEIGHTED_TAIL_MEASURE
+  Requires: Li_01, Li_13, Li_124
+  Identity: Strictly positive King weights produce tail probability measures whose support ground state is code-independent.
+  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_125)
+  Status: B_TIER_EXACT_POSITIVE_MEASURE; no native verification.
+
+Li_126 MONTGOMERY_TAIL_POSITIVE_ATLAS
+  Requires: Li_02, Li_03, Li_04, Li_125
+  Identity: GP kernel, free energy, Gibbs mean, logarithmic slope, Hausdorff radius, BKQR and Herglotz faces recover the same tail ground state.
+  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_126)
+  Status: B_TIER_EXACT_LIMIT_ATLAS; no native verification.
+
+Li_127 MONTGOMERY_UIG_OSGOOD_EQUIVALENCE
+  Requires: Li_124
+  Identity: Native defect zero is equivalent to zero universal generator and to finiteness of the harmonic scale-Osgood action.
+  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_127)
+  Status: B_TIER_EXACT_EQUIVALENCE; no native verification.
+
+Li_128 MONTGOMERY_NOETHER_DISSIPATION_RECEIVER
+  Requires: Li_127
+  Identity: A bounded-below Noether potential whose scale dissipation dominates g_N/N forces the native defect to vanish.
+  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_128)
+  Status: B_TIER_OPEN_RECEIVER; no native verification.
+
+Montgomery final restructured root: KINGS_MASTER_MONTGOMERY_RESTRUCTURED_CLOSURE
+Li_129 MONTGOMERY_PROVIDER_RIGIDITY_ATLAS
+  Requires: Li_95, Li_103, Li_106, Li_108, Li_111, Li_117, Li_118, Li_119, Li_121
+  Identity: Separates upper and lower provider routes, representation layers, and the actual-zeta versus abstract-spectral rigidity branches.
+  Derivation: MONTGOMERY_RESTRUCTURED_PROVIDER_MAP.md (Li_129)
+  Status: B_TIER_FRAMEWORK_BOUNDARY; no native verification.
+
+Li_130 KINGS_MASTER_MONTGOMERY_RESTRUCTURED_CLOSURE
+  Requires: Li_122, Li_124, Li_126, Li_127, Li_128, Li_129
+  Identity: Master zero-line plus native defect zero, tail ground-state zero, UIG zero, finite scale action, or Noether dissipation closes the selected Montgomery maximal PNT.
+  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_130)
+  Status: B_TIER_CONDITIONAL_CLOSURE; no native verification.
