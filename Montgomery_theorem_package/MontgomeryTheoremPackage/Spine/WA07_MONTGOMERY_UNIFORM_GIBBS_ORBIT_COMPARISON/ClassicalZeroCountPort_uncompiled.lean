@@ -1,4 +1,4 @@
-import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.ActualZetaPackets_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.ActualRHBridge_uncompiled
 
 set_option autoImplicit false
 noncomputable section
@@ -9,22 +9,13 @@ namespace MontgomeryTheoremPackage
 namespace Spine
 namespace WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 
-/-- Multiplicity-weighted critical-line zero count in the prepared actual carrier. -/
-def criticalZeroCount (T : ℝ) : ℕ :=
-  ∑ s : ZetaCriticalZeroUpToHeight T,
-    analyticOrderNatAt riemannZeta s.1
-
-/-- Twice the multiplicity-weighted reciprocal-ordinate mass. -/
-def criticalReciprocalMass (T : ℝ) : ℝ :=
-  2 * ∑ s : ZetaCriticalZeroUpToHeight T,
-    (analyticOrderNatAt riemannZeta s.1 : ℝ) / s.1.im
-
 /--
-Multiplicity-weighted count in the half-open ordinate shell (A,B].
-This definition is finite by subtraction of the cumulative actual carrier.
+Multiplicity-weighted count in the half-open ordinate shell (A,B] for ALL
+positive zeta zeros. This is the unconditional carrier for classical
+Riemann-von Mangoldt.
 -/
-def criticalZeroShellCount (A B : ℝ) : ℕ :=
-  ∑ s : ZetaCriticalZeroUpToHeight B,
+def positiveZeroShellCount (A B : ℝ) : ℕ :=
+  ∑ s : ZetaPositiveZeroUpToHeight B,
     if A < s.1.im then analyticOrderNatAt riemannZeta s.1 else 0
 
 /--
@@ -44,15 +35,15 @@ structure ClassicalZeroCountPort : Type where
   threshold : ℕ
   count_upper :
     ∀ T : ℝ, (threshold : ℝ) ≤ T →
-      (criticalZeroCount T : ℝ) ≤
+      (positiveZeroCount T : ℝ) ≤
         Ccount * T * (1 + |Real.log T|)
   unit_shell_upper :
     ∀ T : ℝ, (threshold : ℝ) ≤ T →
-      (criticalZeroShellCount T (T + 1) : ℝ) ≤
+      (positiveZeroShellCount T (T + 1) : ℝ) ≤
         Cunit * (1 + |Real.log T|)
   reciprocal_mass_error :
     ∀ T : ℝ, (threshold : ℝ) ≤ T →
-      |criticalReciprocalMass T -
+      |positiveReciprocalMass T -
           (Real.log T) ^ 2 / (2 * Real.pi)| ≤
         Cmass * (1 + |Real.log T|)
 
@@ -60,11 +51,11 @@ structure ClassicalZeroCountPort : Type where
 The classical port implies the weak relative reciprocal-mass asymptotic needed
 for every fixed epsilon.
 -/
-def ClassicalReciprocalMassRelativeAsymptotic
+def ClassicalPositiveReciprocalMassRelativeAsymptotic
     (H : ClassicalZeroCountPort) : Prop :=
   ∀ ε : ℝ, 0 < ε →
     ∃ N : ℕ, ∀ T : ℝ, (N : ℝ) ≤ T →
-      |criticalReciprocalMass T -
+      |positiveReciprocalMass T -
           (Real.log T) ^ 2 / (2 * Real.pi)| ≤
         ε * (1 + |Real.log T|) ^ 2
 
