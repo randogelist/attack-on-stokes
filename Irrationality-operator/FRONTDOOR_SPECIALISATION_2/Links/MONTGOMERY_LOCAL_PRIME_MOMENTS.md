@@ -397,3 +397,7 @@ is a scope-limited construction signal, not proof closure.
 No Lean source, compiler assignment, local Lean/Lake/kernel
 audit, request submission, polling, native work pass,
 final certification, database admission or theorem-binary publication.
+
+## Successor centered Hardy–Littlewood aggregate
+
+[Li_95–Li_99](MONTGOMERY_CENTERED_HL_AGGREGATE.md) controls every repeated centered index under RH and the weighted distinct singular-series model unconditionally. The exact signed aggregate error is equivalent to FAR under RH. The Master fixed-system limit does not give the requisite moving-system rate; all open providers remain explicit.

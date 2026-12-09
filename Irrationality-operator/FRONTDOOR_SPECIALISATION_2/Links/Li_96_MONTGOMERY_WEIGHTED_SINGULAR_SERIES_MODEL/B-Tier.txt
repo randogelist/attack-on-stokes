@@ -1,0 +1,6 @@
+Li_96 | MONTGOMERY_WEIGHTED_SINGULAR_SERIES_MODEL
+Package: Links
+Requires: Li_95, Li_93
+Statement: Unconditional fixed-order reduced-residue fourth-moment bound for the smooth weighted centered distinct singular-series model.
+Derivation: ../MONTGOMERY_CENTERED_HL_AGGREGATE.md (Li_96)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

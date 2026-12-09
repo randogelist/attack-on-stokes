@@ -1,0 +1,6 @@
+Li_98 | MONTGOMERY_HL_ABSOLUTE_ERROR_BUDGET
+Package: Links
+Requires: Li_96, Li_97
+Statement: Explicit partial-summation error budget quantifying why direct absolute summation of even hypothetical square-root per-pattern errors is insufficient across the full FAR range.
+Derivation: ../MONTGOMERY_CENTERED_HL_AGGREGATE.md (Li_98)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

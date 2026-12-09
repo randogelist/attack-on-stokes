@@ -1,0 +1,6 @@
+Li_99 | MONTGOMERY_MASTER_UNIFORMITY_FRONTIER
+Package: Links
+Requires: Li_97, Li_98, Li_94, Li_83
+Statement: Literal fixed-system Master affine-sector junction and exact open signed aggregate, distinct from fixed-pattern convergence.
+Derivation: ../MONTGOMERY_CENTERED_HL_AGGREGATE.md (Li_99)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

@@ -1,0 +1,6 @@
+Li_95 | MONTGOMERY_CENTERED_NEWTON_REPEATED_REMOVAL
+Package: Links
+Requires: Li_89, Li_90, Li_91, Li_93
+Statement: Integer centering and exact Newton expansion; all repeated-index contributions are negligible at the FAR scale under RH.
+Derivation: ../MONTGOMERY_CENTERED_HL_AGGREGATE.md (Li_95)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

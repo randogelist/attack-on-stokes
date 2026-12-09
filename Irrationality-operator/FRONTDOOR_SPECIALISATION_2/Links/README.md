@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_94`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_99`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -224,3 +224,15 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_92](Li_92_MONTGOMERY_REDUCED_ORDER_MOMENT_RECEIVER/B-Tier.txt) | MONTGOMERY_REDUCED_ORDER_MOMENT_RECEIVER | Li_89, Li_90, Li_91, Li_86 |
 | [Li_93](Li_93_MONTGOMERY_CENTERED_FOUR_PRIME_CORRELATION/B-Tier.txt) | MONTGOMERY_CENTERED_FOUR_PRIME_CORRELATION | Li_89, Li_92, Li_87 |
 | [Li_94](Li_94_MONTGOMERY_LOCAL_PRIME_MOMENT_FRONTIER/B-Tier.txt) | MONTGOMERY_LOCAL_PRIME_MOMENT_FRONTIER | Li_90, Li_91, Li_92, Li_93, Li_81, Li_83, Li_88 |
+
+## Montgomery centered Hardy–Littlewood aggregate: Li_95–Li_99
+
+[Centered four-point error receiver](MONTGOMERY_CENTERED_HL_AGGREGATE.md) removes all repeated indices under RH, controls the weighted singular-series model unconditionally and identifies the exact signed moving correlation error equivalent to FAR. Master supplies fixed-pattern convergence only; the aggregate, NEAR moments, RH and lower-extremum providers remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_95](Li_95_MONTGOMERY_CENTERED_NEWTON_REPEATED_REMOVAL/B-Tier.txt) | MONTGOMERY_CENTERED_NEWTON_REPEATED_REMOVAL | Li_89, Li_90, Li_91, Li_93 |
+| [Li_96](Li_96_MONTGOMERY_WEIGHTED_SINGULAR_SERIES_MODEL/B-Tier.txt) | MONTGOMERY_WEIGHTED_SINGULAR_SERIES_MODEL | Li_95, Li_93 |
+| [Li_97](Li_97_MONTGOMERY_SIGNED_CENTERED_HL_AGGREGATE/B-Tier.txt) | MONTGOMERY_SIGNED_CENTERED_HL_AGGREGATE | Li_95, Li_96, Li_92 |
+| [Li_98](Li_98_MONTGOMERY_HL_ABSOLUTE_ERROR_BUDGET/B-Tier.txt) | MONTGOMERY_HL_ABSOLUTE_ERROR_BUDGET | Li_96, Li_97 |
+| [Li_99](Li_99_MONTGOMERY_MASTER_UNIFORMITY_FRONTIER/B-Tier.txt) | MONTGOMERY_MASTER_UNIFORMITY_FRONTIER | Li_97, Li_98, Li_94, Li_83 |

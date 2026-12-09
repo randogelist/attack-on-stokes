@@ -1,0 +1,6 @@
+Li_97 | MONTGOMERY_SIGNED_CENTERED_HL_AGGREGATE
+Package: Links
+Requires: Li_95, Li_96, Li_92
+Statement: Exact signed moving four-distinct-pattern error receiver equivalent to FAR under RH; model, repeated terms and small windows controlled.
+Derivation: ../MONTGOMERY_CENTERED_HL_AGGREGATE.md (Li_97)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

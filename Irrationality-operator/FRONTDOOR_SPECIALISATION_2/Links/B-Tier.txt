@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_94. Historical KH nodes are preserved.
+Names: Li_01–Li_99. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -594,4 +594,35 @@ Li_94 MONTGOMERY_LOCAL_PRIME_MOMENT_FRONTIER
   Requires: Li_90, Li_91, Li_92, Li_93, Li_81, Li_83, Li_88
   Identity: Explicit near/far prime-wavelet moment provider, centered short-interval receiver and King-code invariance; no conjecture closure.
   Derivation: MONTGOMERY_LOCAL_PRIME_MOMENTS.md (Li_94)
+  Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Montgomery centered HL aggregate root: KINGS_MONTGOMERY_CENTERED_HL_AGGREGATE
+Li_95 MONTGOMERY_CENTERED_NEWTON_REPEATED_REMOVAL
+  Requires: Li_89, Li_90, Li_91, Li_93
+  Identity: Integer centering and exact Newton expansion; all repeated-index contributions are negligible at the FAR scale under RH.
+  Derivation: MONTGOMERY_CENTERED_HL_AGGREGATE.md (Li_95)
+  Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Li_96 MONTGOMERY_WEIGHTED_SINGULAR_SERIES_MODEL
+  Requires: Li_95, Li_93
+  Identity: Unconditional fixed-order reduced-residue fourth-moment bound for the smooth weighted centered distinct singular-series model.
+  Derivation: MONTGOMERY_CENTERED_HL_AGGREGATE.md (Li_96)
+  Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Li_97 MONTGOMERY_SIGNED_CENTERED_HL_AGGREGATE
+  Requires: Li_95, Li_96, Li_92
+  Identity: Exact signed moving four-distinct-pattern error receiver equivalent to FAR under RH; model, repeated terms and small windows controlled.
+  Derivation: MONTGOMERY_CENTERED_HL_AGGREGATE.md (Li_97)
+  Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Li_98 MONTGOMERY_HL_ABSOLUTE_ERROR_BUDGET
+  Requires: Li_96, Li_97
+  Identity: Explicit partial-summation error budget quantifying why direct absolute summation of even hypothetical square-root per-pattern errors is insufficient across the full FAR range.
+  Derivation: MONTGOMERY_CENTERED_HL_AGGREGATE.md (Li_98)
+  Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Li_99 MONTGOMERY_MASTER_UNIFORMITY_FRONTIER
+  Requires: Li_97, Li_98, Li_94, Li_83
+  Identity: Literal fixed-system Master affine-sector junction and exact open signed aggregate, distinct from fixed-pattern convergence.
+  Derivation: MONTGOMERY_CENTERED_HL_AGGREGATE.md (Li_99)
   Status: on-paper receiving theorem; missing providers open; not native-verified.

@@ -256,6 +256,20 @@
       "donor_source_commit": "c6aae679a12c21fdbbb52119dc12921ba719650f",
       "status": "B_TIER_CONDITIONAL_RECEIVERS_OPEN_LOCAL_PRIME_MOMENTS",
       "proved": false
+    },
+    {
+      "id": "KINGS_MONTGOMERY_CENTERED_HL_AGGREGATE",
+      "nodes": [
+        "Li_95",
+        "Li_96",
+        "Li_97",
+        "Li_98",
+        "Li_99"
+      ],
+      "source": "MONTGOMERY_CENTERED_HL_AGGREGATE.md",
+      "donor_source_commit": "f4db94938905c8ef1176d78e3f169c7b99325df9",
+      "status": "B_TIER_CONDITIONAL_RECEIVERS_OPEN_SIGNED_CENTERED_HL_AGGREGATE",
+      "proved": false
     }
   ],
   "nodes": [
@@ -1566,6 +1580,76 @@
       "source": "MONTGOMERY_LOCAL_PRIME_MOMENTS.md",
       "source_section": "Li_94",
       "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_95",
+      "title": "MONTGOMERY_CENTERED_NEWTON_REPEATED_REMOVAL",
+      "requires": [
+        "Li_89",
+        "Li_90",
+        "Li_91",
+        "Li_93"
+      ],
+      "statement": "Integer centering and exact Newton expansion; all repeated-index contributions are negligible at the FAR scale under RH.",
+      "folder": "Li_95_MONTGOMERY_CENTERED_NEWTON_REPEATED_REMOVAL",
+      "source": "MONTGOMERY_CENTERED_HL_AGGREGATE.md",
+      "source_section": "Li_95",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_96",
+      "title": "MONTGOMERY_WEIGHTED_SINGULAR_SERIES_MODEL",
+      "requires": [
+        "Li_95",
+        "Li_93"
+      ],
+      "statement": "Unconditional fixed-order reduced-residue fourth-moment bound for the smooth weighted centered distinct singular-series model.",
+      "folder": "Li_96_MONTGOMERY_WEIGHTED_SINGULAR_SERIES_MODEL",
+      "source": "MONTGOMERY_CENTERED_HL_AGGREGATE.md",
+      "source_section": "Li_96",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_97",
+      "title": "MONTGOMERY_SIGNED_CENTERED_HL_AGGREGATE",
+      "requires": [
+        "Li_95",
+        "Li_96",
+        "Li_92"
+      ],
+      "statement": "Exact signed moving four-distinct-pattern error receiver equivalent to FAR under RH; model, repeated terms and small windows controlled.",
+      "folder": "Li_97_MONTGOMERY_SIGNED_CENTERED_HL_AGGREGATE",
+      "source": "MONTGOMERY_CENTERED_HL_AGGREGATE.md",
+      "source_section": "Li_97",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_98",
+      "title": "MONTGOMERY_HL_ABSOLUTE_ERROR_BUDGET",
+      "requires": [
+        "Li_96",
+        "Li_97"
+      ],
+      "statement": "Explicit partial-summation error budget quantifying why direct absolute summation of even hypothetical square-root per-pattern errors is insufficient across the full FAR range.",
+      "folder": "Li_98_MONTGOMERY_HL_ABSOLUTE_ERROR_BUDGET",
+      "source": "MONTGOMERY_CENTERED_HL_AGGREGATE.md",
+      "source_section": "Li_98",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_99",
+      "title": "MONTGOMERY_MASTER_UNIFORMITY_FRONTIER",
+      "requires": [
+        "Li_97",
+        "Li_98",
+        "Li_94",
+        "Li_83"
+      ],
+      "statement": "Literal fixed-system Master affine-sector junction and exact open signed aggregate, distinct from fixed-pattern convergence.",
+      "folder": "Li_99_MONTGOMERY_MASTER_UNIFORMITY_FRONTIER",
+      "source": "MONTGOMERY_CENTERED_HL_AGGREGATE.md",
+      "source_section": "Li_99",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -1627,6 +1711,9 @@
     "multiscale_signal": "KINGS_MONTGOMERY_MULTISCALE_RECEIVER_STRENGTHENED_B_TIER",
     "local_prime_moment_chain": "MONTGOMERY_LOCAL_PRIME_MOMENTS.md",
     "local_prime_moment_upper_provider": "KINGS_MONTGOMERY_LOCAL_PRIME_MOMENTS",
-    "local_prime_moment_signal": "KINGS_MONTGOMERY_LOCAL_PRIME_RECEIVER_STRENGTHENED_B_TIER"
+    "local_prime_moment_signal": "KINGS_MONTGOMERY_LOCAL_PRIME_RECEIVER_STRENGTHENED_B_TIER",
+    "centered_hl_aggregate_chain": "MONTGOMERY_CENTERED_HL_AGGREGATE.md",
+    "far_signed_aggregate_provider": "KINGS_MONTGOMERY_SIGNED_CENTERED_HL_AGGREGATE",
+    "centered_hl_signal": "KINGS_MONTGOMERY_CENTERED_HL_RECEIVER_STRENGTHENED_B_TIER"
   }
 }
