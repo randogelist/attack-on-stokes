@@ -48,7 +48,7 @@ theorem cs02_trdeg_eq_cardinal_of_uncountable (K : Type u) [Field K] [Countable 
   rw [← hB.cardinalMk_eq_trdeg]
   apply le_antisymm (Cardinal.mk_subtype_le _)
   rcases le_total (Cardinal.mk B) Cardinal.aleph0 with h | h
-  · exact (hL.not_le (hcard.trans (sup_le le_rfl h))).elim
+  · exact ((not_le_of_gt hL) (hcard.trans (sup_le le_rfl h))).elim
   · simpa only [sup_eq_right.mpr h] using hcard
 
 theorem cs02_trdeg_adjoin_of_uncountable (K : Type u) [Field K]

@@ -20,7 +20,7 @@ theorem cs01_fullCode_injective (b : ℕ) (σ : ℝ) (hb : 2 ≤ b)
     Function.Injective (kx01_fullCode b σ hb hs ht) := by
   intro c d h
   apply Subtype.ext
-  exact congrArg Subtype.val h
+  exact congrArg (fun z : FrontdoorCode b 1 => z.val) h
 
 theorem cs01_code_polynomial_fiber (b : ℕ) (σ : ℝ) (hb : 2 ≤ b)
     (hs : 0 ≤ σ) (ht : σ ≤ 1) (P : ComplexPolynomial) (hP : P ≠ 0) :

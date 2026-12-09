@@ -30,7 +30,7 @@ theorem cs02_mk_range_eq_of_countable_fibers {α β : Type}
     hbound.trans (Cardinal.mul_le_max_of_aleph0_le_right le_rfl)
   apply le_antisymm Cardinal.mk_range_le
   rcases le_total (Cardinal.mk (Set.range f)) Cardinal.aleph0 with h | h
-  · exact (hα.not_le (hle.trans (max_le h le_rfl))).elim
+  · exact ((not_le_of_gt hα) (hle.trans (max_le h le_rfl))).elim
   · simpa only [max_eq_left h] using hle
 
 end NumberTheory.FrontdoorSpecialisation2.RoyalCourt
