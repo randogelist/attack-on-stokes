@@ -1,0 +1,110 @@
+WA07-F | FIXED-SLACK POSITIVE-FACE GIBBS SATURATION
+====================================================
+Parent root: WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+Status: OPEN CONDITIONAL SECTOR; ELI DONOR IDENTIFIED
+Classification: B-Tier indexed derivation; not a separate capstone input
+
+1. CANONICAL FACE PACKET
+------------------------
+For T=H+2 use the Fejer-weighted distinct-zero packet
+
+  w_T(gamma)
+    = 2 m_gamma (1-gamma/T)/gamma,
+    0<gamma<=T,
+
+with nonnegative weights and total mass asymptotic
+
+  A_T = (log T)^2/(2*pi) + O(log T).
+
+The sine signal is exactly
+
+  X_T(t) = A_T - D_T^+(t).
+
+2. CRITICAL THERMODYNAMIC TILT
+------------------------------
+Use
+
+  lambda_T = T/(1+log T) ~ T/log T.
+
+This is the PNT coefficient scale in Lamzouri's MGF theorem (A=2).
+The full-torus Bessel pressure satisfies
+
+  P_tor = lambda_T A_T (1-o(1)),
+
+after separating the lower coordinates already in the large-I0 regime.
+
+The natural pressure scale is
+
+  lambda_T (log T)^2 ~ T log T,
+
+comparable to the active zero dimension.
+
+3. FIXED CRITICAL-TIME SLACK
+----------------------------
+For a fixed integer r>=0 put
+
+  delta_r = 1/(r+1),
+  log X = T^(1+delta_r).
+
+The WA07 block is of size exp(T^(1+delta_r)). The eventual threshold may
+depend on r.
+
+As r->infinity, 1+delta_r->1. Thus the normalization loss
+(1+delta_r)^(-2) tends to one and the sharp lower constant is recovered.
+
+4. CONDITIONAL ELI DONOR
+------------------------
+Lamzouri Proposition 3.1 gives, under Effective Linear Independence, a
+moment-generating-function comparison with the independent Bessel model for
+
+  T <= (log X)^(1-epsilon)
+
+and, for PNT coefficients, tilt of order T/log T.
+
+For each fixed r choose
+
+  0<epsilon_r<delta_r/(1+delta_r).
+
+Then
+
+  T < (log X)^(1-epsilon_r),
+
+so the canonical fixed-slack face request lies inside the ELI MGF range.
+
+Therefore a literal ELI adapter supplies the WA07-F pressure comparison.
+ELI itself remains open.
+
+5. DETERMINISTIC RECEIVER
+-------------------------
+`PressureReceivers_uncompiled.lean` uses the interval-average mean-value
+theorem to show that block Gibbs pressure is attained at an actual point:
+
+  P_block = lambda_T X_T(t_*).
+
+Together with torus saturation and the WA07-F lower pressure comparison this
+gives
+
+  D_T^+(t_*) = o((log T)^2).
+
+`PhaseDefects_uncompiled.lean` then gives
+
+  D_T^-(3t_*) <= 9 D_T^+(t_*),
+
+so no independent negative recurrence provider is needed.
+
+6. FORMAL SOURCE MAP
+--------------------
+  ActualZetaPackets_uncompiled.lean
+  CriticalScale_uncompiled.lean
+  BesselBounds_uncompiled.lean
+  FaceSaturation_uncompiled.lean
+  PressureReceivers_uncompiled.lean
+  PhaseDefects_uncompiled.lean
+  ELI_FACE_DONOR.md
+
+7. FRONTIER
+-----------
+WA07-F has a precise known conditional donor. The genuinely new unresolved
+ordinary upper research work is WA07-H, not another lower-face conjecture.
+
+No Lean worker was assigned to these prepared files.
