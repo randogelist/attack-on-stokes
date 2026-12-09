@@ -2,7 +2,7 @@
   "root": "ROYAL_COURT_IDENTITIES",
   "target": "TARGET.md",
   "theorem": "KINGS_CARDINAL_SPECTRUM_THEOREM",
-  "status": "CYCLE_01_RELEASED_CYCLE_02_REPAIR_PREPARED",
+  "status": "TWO_GOAL_CYCLE_02_SUBMITTED_NATIVE_RESULTS_UNKNOWN",
   "branch": "main",
   "parent": "../KINGS_THEOREM",
   "parent_native_donor": {
@@ -222,6 +222,30 @@
       "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Reduced_Target_Theorem",
       "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Reduced_Target_Theorem:leanArts",
       "state": "PREPARED_UNSUBMITTED"
+    },
+    {
+      "goal": "CS02",
+      "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS02_Native_Target",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS02_Native_Target:leanArts",
+      "request_id": "royal-court-cs02-41689a08-e01-r2",
+      "source_commit": "41689a086d780db466e5105fde8ce4052a490219",
+      "worker": "leaner-e-01",
+      "scheduler_commit": "76819db23793bd17bd97f68d93b4af2f2156cf70",
+      "state": "SUBMITTED",
+      "native_result": "UNKNOWN",
+      "final_certification": false
+    },
+    {
+      "goal": "CS03",
+      "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS03_Native_Target",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS03_Native_Target:leanArts",
+      "request_id": "royal-court-cs03-41689a08-e02-r2",
+      "source_commit": "41689a086d780db466e5105fde8ce4052a490219",
+      "worker": "leaner-e-02",
+      "scheduler_commit": "76819db23793bd17bd97f68d93b4af2f2156cf70",
+      "state": "SUBMITTED",
+      "native_result": "UNKNOWN",
+      "final_certification": false
     }
   ],
   "reduced_target": "Reduced_Target_Theorem.lean",
@@ -234,67 +258,42 @@
       "leaner-e-02"
     ],
     "max_new_goals_per_cycle": 2,
-    "active_cycle": 1,
+    "active_cycle": 2,
     "active_bindings": [
       {
         "goal": "CS02",
-        "request_id": "royal-court-cs02-52ac2d13-e01-r1",
-        "source_commit": "52ac2d138f4c0fa067c5d99f140c13e7f19c3683",
-        "worker": "leaner-e-01",
-        "slot": "01",
-        "runner_name": "Leaner",
-        "github_run_id": "48190848534",
-        "github_run_attempt": "1",
-        "finished_utc": "2026-12-08T23:53:45.377195+00:00",
-        "diagnostics": [
-          "FiberDonor.lean:23:29: subtype equality transport type mismatch",
-          "CountableFiberCardinality.lean:33:14: Invalid field not_le",
-          "FieldCardinality.lean:51:14: Invalid field not_le"
-        ],
-        "source_repo": "randogelist/attack-on-stokes",
-        "package_dir": "Irrationality-operator",
+        "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS02_Native_Target",
         "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS02_Native_Target:leanArts",
-        "state": "FINISHED",
-        "exit_code": 1,
-        "phase": "build",
-        "native_work_pass": false,
-        "final_certification": false,
-        "evidence": "USER_SUPPLIED_OS_AUTHENTICATED_NATIVE_DIAGNOSTICS_READBACK"
+        "request_id": "royal-court-cs02-41689a08-e01-r2",
+        "source_commit": "41689a086d780db466e5105fde8ce4052a490219",
+        "worker": "leaner-e-01",
+        "scheduler_commit": "76819db23793bd17bd97f68d93b4af2f2156cf70",
+        "state": "SUBMITTED",
+        "native_result": "UNKNOWN",
+        "final_certification": false
       },
       {
         "goal": "CS03",
-        "request_id": "royal-court-cs03-87645645-e02-r1",
-        "source_commit": "87645645881eeddd30ea3951b59fef1b6647e087",
-        "worker": "leaner-e-02",
-        "slot": "02",
-        "runner_name": "Leaner-02",
-        "github_run_id": "48192494598",
-        "github_run_attempt": "1",
-        "finished_utc": "2026-12-09T00:04:33.880869+00:00",
-        "diagnostics": [
-          "FiberDonor.lean:23:29: subtype equality transport type mismatch",
-          "FieldCardinality.lean:51:14: Invalid field not_le"
-        ],
-        "source_repo": "randogelist/attack-on-stokes",
-        "package_dir": "Irrationality-operator",
+        "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS03_Native_Target",
         "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS03_Native_Target:leanArts",
-        "state": "FINISHED",
-        "exit_code": 1,
-        "phase": "build",
-        "native_work_pass": false,
-        "final_certification": false,
-        "evidence": "USER_SUPPLIED_OS_AUTHENTICATED_NATIVE_DIAGNOSTICS_READBACK"
+        "request_id": "royal-court-cs03-41689a08-e02-r2",
+        "source_commit": "41689a086d780db466e5105fde8ce4052a490219",
+        "worker": "leaner-e-02",
+        "scheduler_commit": "76819db23793bd17bd97f68d93b4af2f2156cf70",
+        "state": "SUBMITTED",
+        "native_result": "UNKNOWN",
+        "final_certification": false
       }
     ],
     "release_rule": "Both exact request-bound native FINISHED results required before another cycle; exit zero alone does not establish certification. Failures carry diagnostics into a new immutable request; never replay or overwrite a request.",
     "next_goals": [
-      "CS02",
-      "CS03"
+      "CS04AnalyticCantor",
+      "CS04PerfectFusion K"
     ],
     "polling": false,
     "automatic_retry": false,
     "final_certification": false,
-    "active_cycle_state": "RELEASED_TERMINAL_FAILURES",
+    "active_cycle_state": "SUBMITTED",
     "history": [
       {
         "cycle": 1,
@@ -353,21 +352,7 @@
         "native_passes": 0,
         "final_certification": false
       }
-    ],
-    "pending_repair": {
-      "cycle": 2,
-      "goals": [
-        "CS02",
-        "CS03"
-      ],
-      "state": "PREPARED_UNSUBMITTED",
-      "files": [
-        "CS01_KX04_POLYNOMIAL_FIBERS/supplication_01/FiberDonor.lean",
-        "CS02_UNCOUNTABLE_CARDINALITY_DETECTION/supplication_02/CountableFiberCardinality.lean",
-        "CS02_UNCOUNTABLE_CARDINALITY_DETECTION/supplication_01/FieldCardinality.lean"
-      ],
-      "reason": "Correct all three source errors before further CS04 admission"
-    }
+    ]
   },
   "cs04_shared_adapter": {
     "path": "CS04_PERFECT_ALGEBRAIC_INDEPENDENCE/supplication_01/CantorImage.lean",
