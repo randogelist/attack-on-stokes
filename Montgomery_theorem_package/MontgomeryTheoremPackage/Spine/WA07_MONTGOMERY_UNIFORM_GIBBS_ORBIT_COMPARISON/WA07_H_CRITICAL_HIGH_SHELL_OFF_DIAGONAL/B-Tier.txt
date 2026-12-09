@@ -1,0 +1,132 @@
+WA07-H | CRITICAL HIGH-SHELL OFF-DIAGONAL SIGNED LOSS
+======================================================
+Parent root: WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+Status: OPEN INTERNAL RESEARCH LEAF
+Classification: B-Tier indexed derivation; not a separate capstone input
+
+1. LITERAL SHELL
+----------------
+For log-time block Y use
+
+  H_Y = log Y,
+  r_Y = exp(-Y)Y^(-2),
+  T_Y = exp(Y)Y^4,
+
+and the explicit Fejer multiplier
+
+  Khat(v) = sinc(v/2)^2.
+
+For an active dyadic h=2^j H_Y<T_Y,
+
+  Z_(Y,h)(t)
+    = sum_(h<gamma<=min(2h,T_Y))
+        m_gamma Khat(r_Y gamma) exp(i gamma t)/gamma,
+
+with each distinct ordinate appearing once and m_gamma its analytic multiplicity.
+
+2. CRITICAL MOMENT
+------------------
+Put
+
+  k_h = ceil(4 log(2Yh)),
+  V_h = (log(2h))^2/h.
+
+The sufficient high-shell law is
+
+  average_(I_Y) |Z_(Y,h)|^(2k_h)
+    <= [C(k_h V_h + Y^(-4))]^k_h.
+
+By the deterministic derivative/persistence receiver this yields
+
+  sup_(I_Y)|Z_(Y,h)|
+    << sqrt(k_h V_h) + Y^(-2).
+
+Summing active shells gives the uniform high-zero remainder O(log log Y),
+hence WA04.
+
+3. TUPLE EXPANSION
+------------------
+For ordered k-tuples G,H define
+
+  a_G      = product_r a_(G_r),
+  Lambda_G = sum_r gamma_(G_r),
+  K_Y(omega)=average_(I_Y) exp(i omega t).
+
+Then
+
+  average |Z|^(2k)
+    = sum_(G,H) a_G a_H Re K_Y(Lambda_G-Lambda_H).
+
+Split into:
+
+  MATCHED: G,H have the same coordinate multiplicities;
+  OFF:     all other pairs.
+
+4. MATCHED PART — THEOREMIC
+---------------------------
+Matched tuples have Lambda_G=Lambda_H and kernel one. Finite permutation
+counting gives
+
+  MATCHED <= k! (sum_gamma a_gamma^2)^k.
+
+The classical unit zero-count estimate, with multiplicities grouped into the
+single coefficient m_gamma/gamma, gives
+
+  sum_gamma a_gamma^2 << V_h.
+
+Indeed on each unit ordinate bin, sum m_gamma^2 <= (sum m_gamma)^2
+and the multiplicity count of the bin is O(log h).
+
+Hence
+
+  MATCHED <= (C k V_h)^k.
+
+This is finite combinatorics plus a classical Riemann-von-Mangoldt/Turing
+zero-count port, not the research conjecture.
+
+5. ONLY OPEN TERM
+-----------------
+The internal research target is
+
+  OFF(Y,h,k_h)
+    <= [C(k_h V_h + Y^(-4))]^k_h.
+
+This is exactly `CriticalHighShellOffDiagonalLaw` in
+`HighShellTupleFrontier_uncompiled.lean`.
+
+Negative OFF is favorable. No absolute-value estimate is requested.
+
+6. WHY ABSOLUTE COUNTING CANNOT WORK
+------------------------------------
+The Li_87 crowding argument produces much too much absolute near-equality mass
+among k_h-tuple frequencies. Thus a proof must exploit cancellation in the
+real Fourier kernel / connected correlation remainder.
+
+7. ARITHMETIC NORMAL FORM
+-------------------------
+After explicit-formula transport, OFF is the non-Wick connected part of a
+centered 2k_h-point von-Mangoldt correlation.
+
+A single sufficient arithmetic donor is
+
+  MASTER_CRITICAL_MOVING_WICK_CORRELATION,
+
+uniform for the literal WA07 systems through order
+
+  2k_h = O(log x),   x=exp Y.
+
+Current MasterPackage uniform-complexity theorems keep the number of forms
+fixed. The 2026 Gowers theorems likewise give each fixed order, with constants
+depending on that order. They do not yet provide this logarithmically growing
+order.
+
+8. FORMAL SOURCE MAP
+--------------------
+  UpperSmoothing_uncompiled.lean
+  HighShellMoment_uncompiled.lean
+  HighShellTupleFrontier_uncompiled.lean
+  UpperPersistence_uncompiled.lean
+  CRITICAL_MOVING_WICK_DONOR.md
+  EXACT_RELATION_MIXING_SPLIT.md
+
+All are prepared/uncompiled. No native evidence promotion.
