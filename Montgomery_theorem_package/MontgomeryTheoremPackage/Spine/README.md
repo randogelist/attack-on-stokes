@@ -59,3 +59,22 @@ The mathematical upper-bound frontier has therefore moved from an opaque WX
 node to the exact A-Tierable WA04 statement.  WA04 itself is not derived from
 the current generic AX carriers; doing that requires a concrete explicit-formula
 or affine-tail theorem rather than a proposition wrapper.
+
+## B-Tier indexed derivations
+
+Canonical package index: [`../../B-Tier.txt`](../../B-Tier.txt).
+
+The current open endpoint dossiers are:
+
+```text
+MB01  WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL/B-Tier.txt
+MB02  WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVIDER/B-Tier.txt
+MB03  WA02_MONTGOMERY_POSITIVE_RECURRENCE/B-Tier.txt
+MB04  WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER/B-Tier.txt
+MB05  WA03_MONTGOMERY_NEGATIVE_RECURRENCE/B-Tier.txt
+```
+
+The B-Tier reduction identifies two substantive ordinary frontiers: the sharp
+uniform high-zero tail (WA04) and one retained positive weighted phase-recurrence
+witness (proposed WA05). The negative ordinary face is then a theoremic cubic
+sign-transfer target rather than an independent recurrence conjecture.

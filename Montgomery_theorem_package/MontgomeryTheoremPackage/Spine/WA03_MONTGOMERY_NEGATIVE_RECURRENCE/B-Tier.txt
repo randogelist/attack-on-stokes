@@ -1,0 +1,82 @@
+MB05 | WA03_MONTGOMERY_NEGATIVE_RECURRENCE
+====================================================
+Status: OPEN — B-Tier indexed derivation candidate
+Classification: exact A-Tierable work assumption
+Preferred donor: WA05 + ordinary cubic sign transfer
+Alternative donor: direct negative weighted phase recurrence
+
+1. FIXED ENDPOINT CONTRACT
+--------------------------
+WA03 is
+
+  for every epsilon>0 and every X,
+  there exists x>=X such that
+
+    normalizedPrimeError(psi,x)
+      <= -1/(2*pi) + epsilon.
+
+2. NEGATIVE WEIGHTED RECEIVER
+-----------------------------
+The Li_81 smoothed negative field satisfies
+
+  -E_H(t)
+    = A_K(H) - D_H^-(t) + O(1),
+
+where
+
+  D_H^-(t)
+    = sum_(0<gamma<=H)
+        w_H(gamma)*(1-sin(gamma*t)),
+
+and A_K(H) has the same 1/(2*pi) mass asymptotic.
+
+Thus a cofinal sequence with D_H^-(t)=o((log H)^2) at critical time cost
+implies WA03 by the same positive-kernel averaging and scale conversion used
+for MB03.
+
+3. PREFERRED ORDINARY ROUTE
+---------------------------
+Do not introduce a second independent recurrence conjecture. From WA05,
+
+  D_H^+(t) = o((log H)^2).
+
+The cubic bridge gives
+
+  D_H^-(3t) <= 9 D_H^+(t)
+             = o((log H)^2).
+
+Since triple time preserves the critical normalization, this provides the
+negative witness required by Section 2. Consequently the ordinary B-Tier chain
+is
+
+  WA05
+    -> positive phase witness
+    -> MB03 / WA02
+
+and simultaneously
+
+  WA05
+    -> ORDINARY_CUBIC_SIGN_TRANSFER
+    -> negative phase witness
+    -> MB05 / WA03.
+
+4. INDEXED FORMALIZATION ROUTE
+------------------------------
+MB05.01  Define D_H^- with the same nonnegative weights as MB03.
+MB05.02  Prove the negative smoothed explicit-formula identity.
+MB05.03  Import MB04 cubic weighted sign transfer.
+MB05.04  Obtain cofinal negative smoothed excursions.
+MB05.05  Remove smoothing by positivity of K_H.
+MB05.06  Convert the critical scale and package WA03.
+
+5. ALTERNATIVE DIRECT ROUTE
+---------------------------
+A direct ELI or phase-uniform Gibbs theorem may provide D_H^- recurrence
+independently. This is valid but unnecessarily duplicates the ordinary
+recurrence frontier if the cubic bridge is retained.
+
+6. PROMOTION CRITERION
+----------------------
+WA03 is theoremically discharged when the positive phase witness is retained
+through the cubic bridge and the negative smoothing receiver is formalized.
+This does not follow from the abstract WA02 proposition alone.

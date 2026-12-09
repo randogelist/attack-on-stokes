@@ -1,0 +1,109 @@
+MB02 | WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVIDER
+=============================================================
+Status: OPEN — B-Tier indexed derivation candidate
+Classification: research mechanism / current opaque WX compatibility layer
+Supplies: WA02_MONTGOMERY_POSITIVE_RECURRENCE
+
+1. CURRENT FORMAL PROBLEM
+-------------------------
+The current Lean source is axiom-shaped:
+
+  structure Holds (psi) where
+    supply : WA_MONTGOMERY_POSITIVE_RECURRENCE psi.
+
+Therefore WX02 does not yet expose an independent mathematical mechanism.
+The B-Tier objective is to replace this wrapper by a precise phase-recurrence
+statement whose implication to WA02 is proved theoremically.
+
+2. CANONICAL WEIGHTED PHASE MODEL
+---------------------------------
+Use the Li_81 nonnegative bandlimited kernel K and define
+
+  w_H(gamma) = 2*Khat(gamma/H)/gamma,
+  A_K(H)     = sum_(0<gamma<=H) w_H(gamma),
+
+and positive-face defect
+
+  D_H^+(t)
+    = sum_(0<gamma<=H) w_H(gamma) * (1 + sin(gamma*t)).
+
+Every summand is nonnegative. Moreover
+
+  A_K(H) = (log H)^2/(2*pi) + O(log H).
+
+Small D_H^+(t) means that almost all weighted zero mass is aligned with the
+positive Montgomery face.
+
+3. PROPOSED EXACT REPLACEMENT
+-----------------------------
+Define the future exact WA endpoint
+
+  WA05_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE
+
+by:
+
+  for every epsilon>0 and every H0,
+  there exist H>=H0 and t such that
+
+    H <= t <= exp(H^(1+epsilon)),
+    D_H^+(t) <= epsilon*(log H)^2.
+
+All objects and quantifiers are explicit once the kernel and actual zeta-zero
+multiset are fixed. Thus this statement is A-Tierable; it should be WA, not WX.
+
+4. PROVIDER ROUTE A — EFFECTIVE LINEAR INDEPENDENCE
+---------------------------------------------------
+A sufficiently strong effective LI theorem for integer linear combinations of
+the active zero ordinates can give a quantitative simultaneous approximation
+to the target phase. The required output is not qualitative Kronecker density:
+the hitting time must satisfy the critical upper cost
+
+  log log t <= (1+o(1))*log H,
+
+equivalently t <= exp(H^(1+o(1))).
+
+The B-Tier chain is
+
+  EFFECTIVE_LI
+    -> critical finite-dimensional phase hitting
+    -> small weighted defect D_H^+
+    -> WA05.
+
+The unresolved leaf is the quantitative hitting estimate at the required
+growing dimension/weight profile.
+
+5. PROVIDER ROUTE B — GIBBS / FACE-RR
+-------------------------------------
+For lambda>0 form a positive phase localizer whose zero mode is the independent
+Bessel product. A face-twisted reduced resolvent or Gibbs pressure estimate may
+prove that nonzero relation modes lose only o(lambda*A_K(H)) free energy.
+At the critical Laplace scale lambda*A_K(H) comparable to the active zero
+dimension, zero-loss forces a near-maximal phase point, hence small D_H^+.
+
+The B-Tier chain is
+
+  FACE_RR / BESSEL_NONCANCELLATION
+    -> signed Gibbs zero loss
+    -> critical block phase alignment
+    -> WA05.
+
+The missing statement is the quantitative noncancellation/return estimate, not
+the scalar Bessel identity itself.
+
+6. INDEXED FORMALIZATION ROUTE
+------------------------------
+MB02.01  Fix the actual finite zeta-zero multiset and positive weights.
+MB02.02  Define D_H^+ and prove nonnegativity and amplitude identity.
+MB02.03  State WA05 with exact critical hitting-time quantifiers.
+MB02.04  Choose one donor route:
+          (a) effective LI, or
+          (b) face-RR/Gibbs noncancellation.
+MB02.05  Prove the selected donor -> WA05. [OPEN RESEARCH LEAF]
+MB02.06  Replace WX02.Holds by WA05 compatibility alias after MB03 receiver
+          is formalized.
+
+7. PROMOTION CRITERION
+----------------------
+WX02 ceases to be a WX node once the provider is expressed as WA05 and the
+transport WA05 -> WA02 is formal. Proving WA05 itself is a separate analytical
+step. The current "supply : WA02" structure must not be interpreted as closure.

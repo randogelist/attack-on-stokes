@@ -1,0 +1,88 @@
+MB04 | WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER
+=============================================================
+Status: OPEN IN CURRENT LEAN; B-Tier REDUNDANT CANDIDATE
+Classification: current opaque WX compatibility layer
+Supplies: WA03_MONTGOMERY_NEGATIVE_RECURRENCE
+
+1. CURRENT FORMAL PROBLEM
+-------------------------
+The current source is axiom-shaped:
+
+  structure Holds (psi) where
+    supply : WA_MONTGOMERY_NEGATIVE_RECURRENCE psi.
+
+For the ordinary Montgomery theorem this should not be treated as an
+independent analytical frontier.
+
+2. CUBIC SIGN-TRANSFER IDENTITY
+-------------------------------
+For every real theta,
+
+  1 - sin(3*theta)
+    = (1 + sin(theta)) * (1 - 2*sin(theta))^2
+    <= 9 * (1 + sin(theta)).
+
+Multiply by the nonnegative Li_81 weights and sum over zeros. If
+
+  D_H^+(t)
+    = sum w_H(gamma)*(1+sin(gamma*t)),
+
+and
+
+  D_H^-(u)
+    = sum w_H(gamma)*(1-sin(gamma*u)),
+
+then
+
+  D_H^-(3t) <= 9*D_H^+(t).
+
+Thus every sufficiently accurate positive-face phase witness gives a negative
+phase witness at triple time.
+
+3. CRITICAL SCALE IS PRESERVED
+------------------------------
+Replacing t by 3t changes the normalization only by
+
+  log log(3t) = log log t + o(1).
+
+The hitting-time condition also remains critical:
+
+  t <= exp(H^(1+epsilon))
+    -> 3t <= exp(H^(1+epsilon+o(1))).
+
+Therefore WA05 positive phase recurrence produces the corresponding negative
+weighted phase recurrence without a second Diophantine theorem.
+
+4. WHY BARE WA02 IS NOT ENOUGH
+------------------------------
+Current WA02 remembers only the existence of positive prime-error excursions.
+It forgets the zero-phase witness D_H^+(t). The cubic identity acts on that
+phase witness, not on an arbitrary function satisfying WA02.
+
+Therefore the correct formal order is
+
+  WA05 positive phase witness
+      -> WA02,
+      -> cubic sign transfer
+      -> negative phase witness
+      -> WA03.
+
+Trying to prove WA03 directly from the present generic WA02 proposition would
+be invalid.
+
+5. INDEXED FORMALIZATION ROUTE
+------------------------------
+MB04.01  Reuse WA05 before collapsing it to WA02.
+MB04.02  Formalize the scalar cubic identity.
+MB04.03  Sum with nonnegative zero weights to obtain
+          D_H^-(3t) <= 9 D_H^+(t).
+MB04.04  Prove preservation of the critical time scale.
+MB04.05  Feed the negative witness into the MB05 receiver.
+MB04.06  Retire WX03 from the active ordinary frontier.
+
+6. PROMOTION / RETIREMENT CRITERION
+-----------------------------------
+After MB04.01--MB04.05 are formalized, WX03 should cease to be an input of the
+ordinary capstone. A separate negative provider remains useful only for a
+graded complex-phase theorem where the cubic ordinary-face symmetry no longer
+covers arbitrary target phases.

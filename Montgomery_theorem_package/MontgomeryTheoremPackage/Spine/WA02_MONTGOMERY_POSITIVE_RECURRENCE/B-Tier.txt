@@ -1,0 +1,90 @@
+MB03 | WA02_MONTGOMERY_POSITIVE_RECURRENCE
+====================================================
+Status: OPEN — B-Tier indexed derivation candidate
+Classification: exact A-Tierable work assumption
+Receives from: proposed WA05 weighted positive phase recurrence
+Supplies: positive half of MontgomeryMaximalPNT
+
+1. FIXED ENDPOINT CONTRACT
+--------------------------
+WA02 is
+
+  for every epsilon>0 and every X,
+  there exists x>=X such that
+
+    normalizedPrimeError(psi,x)
+      >= 1/(2*pi) - epsilon.
+
+It is intentionally an endpoint statement, not a phase-space provider.
+
+2. SMOOTHED POSITIVE RECEIVER
+-----------------------------
+Under RH use the Li_81 positive kernel K_H and smoothed error E_H(t). The
+finite explicit formula gives
+
+  E_H(t)
+    = A_K(H) - D_H^+(t) + O(1),
+
+with
+
+  A_K(H)
+    = (log H)^2/(2*pi) + O(log H).
+
+If WA05 gives a sequence with
+
+  D_H^+(t) <= epsilon*(log H)^2
+
+and
+
+  H <= t <= exp(H^(1+epsilon)),
+
+then
+
+  E_H(t)
+    >= (1/(2*pi)-o_epsilon(1))*(log H)^2.
+
+3. REMOVE THE SMOOTHING
+-----------------------
+K_H is nonnegative and has integral one. Therefore a large positive average
+forces a nearby point r with E(r) at least the same lower level up to the
+negligible smoothing tails. The construction can keep
+
+  r in [t/2, 3t/2]
+
+for all sufficiently large t.
+
+Hence r tends to infinity and
+
+  log log r <= (1+epsilon)*log H + o(1).
+
+Therefore
+
+  E(r)/(log log r)^2
+    >= (1/(2*pi)-o_epsilon(1))/(1+epsilon)^2.
+
+Let epsilon tend to zero along a cofinal sequence. This is exactly WA02 after
+returning to x=exp(r).
+
+4. INDEXED FORMALIZATION ROUTE
+------------------------------
+MB03.01  Formalize the nonnegative bandlimited kernel.
+MB03.02  Prove the smoothed explicit-formula identity.
+MB03.03  Prove A_K(H)=(log H)^2/(2*pi)+O(log H).
+MB03.04  Consume WA05 and obtain a large positive smoothed value.
+MB03.05  Use positivity of K_H to select a nearby unsmoothed point.
+MB03.06  Prove the critical scale conversion.
+MB03.07  Package the cofinal points into WA02.
+
+5. RESEARCH BOUNDARY
+--------------------
+MB03.01--MB03.07 are receiving mathematics once WA05 is supplied. The genuine
+research input is MB02/WA05. Qualitative phase density without the critical
+hitting-time estimate is insufficient.
+
+Lamzouri's effective-LI route may be used as an alternative donor directly for
+the lower positive-extremum inequality; it does not supply the upper frontier.
+
+6. PROMOTION CRITERION
+----------------------
+Once the actual zeta-zero weighted phase recurrence WA05 is formalized and the
+smoothing receiver above is compiled, WA02 becomes theoremically discharged.

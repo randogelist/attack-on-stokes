@@ -1,22 +1,69 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v2",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "classification": "STATIC_AX_WA_WX_CONDITIONAL_SPINE",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
-    {"id":"AX01","name":"AX01_AHVRPNT","status":"frozen_accepted_hypothesis"},
-    {"id":"AX02","name":"AX02_RH","status":"frozen_accepted_hypothesis"}
+    {
+      "id": "AX01",
+      "name": "AX01_AHVRPNT",
+      "status": "frozen_accepted_hypothesis"
+    },
+    {
+      "id": "AX02",
+      "name": "AX02_RH",
+      "status": "frozen_accepted_hypothesis"
+    }
   ],
   "work_assumptions": [
-    {"id":"WA01","name":"WA_MONTGOMERY_UNIFORM_BOUNDARY","status":"derived_from_WA04"},
-    {"id":"WA02","name":"WA_MONTGOMERY_POSITIVE_RECURRENCE","status":"exact_a_tierable_open_obligation"},
-    {"id":"WA03","name":"WA_MONTGOMERY_NEGATIVE_RECURRENCE","status":"exact_a_tierable_open_obligation"},
-    {"id":"WA04","name":"WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL","status":"exact_a_tierable_open_obligation","supplies":"WA01"}
+    {
+      "id": "WA01",
+      "name": "WA_MONTGOMERY_UNIFORM_BOUNDARY",
+      "status": "derived_from_WA04"
+    },
+    {
+      "id": "WA02",
+      "name": "WA_MONTGOMERY_POSITIVE_RECURRENCE",
+      "status": "exact_a_tierable_open_obligation",
+      "b_tier_derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA02_MONTGOMERY_POSITIVE_RECURRENCE/B-Tier.txt"
+    },
+    {
+      "id": "WA03",
+      "name": "WA_MONTGOMERY_NEGATIVE_RECURRENCE",
+      "status": "exact_a_tierable_open_obligation",
+      "b_tier_derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA03_MONTGOMERY_NEGATIVE_RECURRENCE/B-Tier.txt"
+    },
+    {
+      "id": "WA04",
+      "name": "WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL",
+      "status": "exact_a_tierable_open_obligation",
+      "supplies": "WA01",
+      "b_tier_derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL/B-Tier.txt"
+    }
   ],
   "work_external_providers": [
-    {"id":"WX01","name":"WX01_MONTGOMERY_UNIFORM_BOUNDARY_PROVIDER","status":"closed_compatibility_bridge","implemented_by":"WA04","supplies":"WA01"},
-    {"id":"WX02","name":"WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVIDER","supplies":"WA02","status":"opaque_non_a_tierable_provider_contract"},
-    {"id":"WX03","name":"WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER","supplies":"WA03","status":"opaque_non_a_tierable_provider_contract"}
+    {
+      "id": "WX01",
+      "name": "WX01_MONTGOMERY_UNIFORM_BOUNDARY_PROVIDER",
+      "status": "closed_compatibility_bridge",
+      "implemented_by": "WA04",
+      "supplies": "WA01"
+    },
+    {
+      "id": "WX02",
+      "name": "WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVIDER",
+      "supplies": "WA02",
+      "status": "opaque_non_a_tierable_provider_contract",
+      "b_tier_derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVIDER/B-Tier.txt"
+    },
+    {
+      "id": "WX03",
+      "name": "WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER",
+      "supplies": "WA03",
+      "status": "opaque_non_a_tierable_provider_contract",
+      "b_tier_derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER/B-Tier.txt",
+      "b_tier_note": "B-Tier redundant candidate for the ordinary theorem via cubic sign transfer from a retained positive phase witness."
+    }
   ],
   "chain": [
     "WA04 -> WA01",
@@ -30,5 +77,17 @@
     "WX02 and WX03 remain unresolved.",
     "Closing opaque WX01 does not prove the Montgomery upper boundary unconditionally.",
     "The capstone remains conditional."
-  ]
+  ],
+  "b_tier_index": "Montgomery_theorem_package/B-Tier.txt",
+  "proposed_minimal_frontier": {
+    "status": "b_tier_reduction_not_yet_current_lean_signature",
+    "proposed_exact_input": "WA05_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE",
+    "chain": [
+      "AX01 + AX02 + WA04 + WA05",
+      "WA04 -> WA01",
+      "WA05 -> WA02",
+      "WA05 + ORDINARY_CUBIC_SIGN_TRANSFER -> WA03",
+      "WA01 + WA02 + WA03 -> MONTGOMERY_MAXIMAL_PNT"
+    ]
+  }
 }

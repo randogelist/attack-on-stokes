@@ -1,0 +1,131 @@
+MB01 | WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL
+======================================================
+Status: OPEN — B-Tier indexed derivation candidate
+Classification: exact A-Tierable work assumption
+Consumes: ordinary zeta explicit formula under RH; zero-mass asymptotic
+Supplies: WA01_MONTGOMERY_UNIFORM_BOUNDARY
+
+1. FIXED ENDPOINT CONTRACT
+--------------------------
+The current Lean endpoint asks for a real low-zero model block(x), an amplitude
+envelope amplitude(x), pointwise bounds
+
+  -amplitude(x) <= block(x) <= amplitude(x),
+
+the eventual sharp amplitude bound
+
+  amplitude(x) <= 1/(2*pi) + epsilon,
+
+and uniform asymptotic closeness
+
+  normalizedPrimeError(psi,x) = block(x) + o(1)
+
+at infinity. The theorem
+WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL.to_WA01 already proves that these data
+supply both sides of WA01.
+
+2. LOG-VARIABLE NORMALIZATION
+-----------------------------
+Put
+
+  x = exp(t),
+  E(t) = exp(-t/2) * (psi(exp(t)) - exp(t)),
+  L(t) = log log t.
+
+Then normalizedPrimeError(psi,exp(t)) = E(t)/L(t)^2 for large t. Choose the
+critical low-zero height
+
+  H(t) = log t.
+
+Thus log H(t) = log log t = L(t), matching the Montgomery normalization.
+
+3. LOW-ZERO AMPLITUDE — THEOREMIC B-TIER LEG
+--------------------------------------------
+Under RH use the ordinary low-zero phase block
+
+  S_H(t) = -2 * sum_(0<gamma<=H) sin(gamma*t)/gamma.
+
+Pointwise,
+
+  |S_H(t)| <= A(H),
+  A(H) = 2 * sum_(0<gamma<=H) 1/gamma.
+
+Riemann-von Mangoldt plus partial summation gives
+
+  A(H) = (log H)^2/(2*pi) + O(log H).
+
+At H=log t,
+
+  A(H)/L(t)^2 -> 1/(2*pi).
+
+Hence the normalized low-zero block has exactly the amplitude field required
+by WA04, up to a vanishing deterministic error.
+
+4. EXPLICIT-FORMULA SPLIT
+-------------------------
+For a dyadic log-time block Y<=t<=2Y, set
+
+  H_Y = log Y,
+  T_Y = exp(4Y).
+
+The RH truncated explicit formula gives
+
+  E(t) = S_(H_Y)(t) + R_(H_Y,T_Y)(t) + O(1),
+
+where
+
+  R_(H,T)(t)
+    = -2 * sum_(H<gamma<=T) sin(gamma*t)/gamma
+
+after the standard bounded coefficient correction. Since L(t)^2 tends to
+infinity, the O(1) term is negligible after normalization.
+
+5. THE SINGLE OPEN ANALYTICAL LEAF
+----------------------------------
+A sufficient sharp tail theorem is
+
+  sup_(Y<=t<=2Y) |R_(log Y, exp(4Y))(t)|
+      = o((log log Y)^2).
+
+Call this the CRITICAL_UNIFORM_HIGH_ZERO_TAIL.
+
+It immediately yields uniform normalized closeness between E and the low-zero
+block. Together with Section 3, define for x=exp(t)
+
+  block(x)     = S_(H(t))(t) / L(t)^2,
+  amplitude(x) = A(H(t)) / L(t)^2,
+
+with arbitrary harmless definitions below a fixed large threshold. These fields
+satisfy WA04.
+
+6. EXISTING PARTIAL RESULT AND GAP
+----------------------------------
+The spacing-free Li_80 mean-square estimate gives only
+
+  (1/Y) integral_Y^(2Y) |R_(H,T)(t)|^2 dt
+      << log^2(2H)/H.
+
+With H=log Y this gives a density-one upper envelope. It does not exclude
+exceptional spikes and therefore does not imply the uniform tail in Section 5.
+The gap is maximal/uniform, not zero counting or the low-zero constant.
+
+A sufficient alternative is an upper-exceptional-set estimate at a scale small
+enough to exclude persistent prime-error spikes; the existing logarithmic
+density estimate is much too weak.
+
+7. INDEXED FORMALIZATION ROUTE
+------------------------------
+MB01.01  Define the log-variable normalization and H(t)=log t.
+MB01.02  Import/prove the zero-mass asymptotic A(H).
+MB01.03  Define the finite low-zero block and prove |S_H|<=A(H).
+MB01.04  Formalize the RH truncated explicit-formula split.
+MB01.05  Prove CRITICAL_UNIFORM_HIGH_ZERO_TAIL. [OPEN RESEARCH LEAF]
+MB01.06  Construct WA04.Holds from MB01.01--MB01.05.
+MB01.07  Reuse the compiled theorem WA04.to_WA01.
+
+8. PROMOTION CRITERION
+----------------------
+MB01 becomes a theoremic provider exactly when MB01.05 is proved for the
+actual zeta zero sequence and the literal project normalization. Until then,
+WA04 is the correct A-Tierable frontier; replacing it by another opaque
+"supply : WA01" record would be circular.
