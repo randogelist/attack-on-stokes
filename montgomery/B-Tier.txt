@@ -1,72 +1,539 @@
-Links | restructured Montgomery B-Tier index
-Parent: KINGS_THEOREM
-Prepared base: attack-on-stokes@03524d23b6b689c37dbae4706f6e4b9577c9e9bc
-Range: Li_121–Li_130
-Status: static B-Tier preparation; no native verification.
+MONTGOMERY | CANONICAL B-TIER INDEX
 
-Earlier uninstalled draft ranges Li_121–Li_150 are superseded by this package.
+Repository: randogelist/attack-on-stokes
+Branch: main
+Target tier: B-Tier
+Prepared from source base: 03524d23b6b689c37dbae4706f6e4b9577c9e9bc
+Status: static analytical restructuring; no native verification, final certification,
+database admission, or theorem-binary publication.
+
+This file replaces the earlier top-level Li_121--Li_130 restructuring draft.
+The existing Li_79--Li_120 sources remain unchanged as historical derivations,
+receivers, and diagnostics. Proposed Li_121+ statements are internal lemmas of
+the canonical packages below, not independent active project roots.
+
+The frozen MMSM project goal is unchanged. This Montgomery package is a scoped
+number-theory B-Tier package and does not change the main project goal.
 
 
+======================================================================
+1. TARGETS
+======================================================================
 
-Montgomery restructured root: KINGS_MONTGOMERY_NATIVE_DEFECT
-Li_121 MONTGOMERY_NATIVE_DEFECT_DATUM
-  Requires: Li_79, Li_81, Li_103, Li_105, Li_106
-  Identity: Synchronized actual-zeta upper and lower defects are packed into one bounded nonnegative native defect delta(H).
-  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_121)
-  Status: B_TIER_DEFINITION_OPEN_PROVIDER; no native verification.
+BASE TARGET | MONTGOMERY_MAXIMAL_PNT
 
-Li_122 MONTGOMERY_NATIVE_DEFECT_RECEIVER
-  Requires: Li_121, Li_79, Li_81, Li_105, Li_106
-  Identity: Under ordinary RH, liminf delta(H)=0 gives the exact two-sided Montgomery maximal PNT.
-  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_122)
-  Status: B_TIER_CONDITIONAL_RECEIVER; no native verification.
+Let
 
-Li_123 MONTGOMERY_CANONICAL_CELL_DEFECT
-  Requires: Li_121
-  Identity: Canonical unit-cell infima remove the existential scale schedule and preserve the continuous liminf.
-  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_123)
-  Status: B_TIER_EXACT_REDUCTION; no native verification.
+  E(t) := exp(-t/2) * (psi(exp t) - exp t),
+  L(t) := log log t,
+  c0   := 1/(2*pi).
 
-Li_124 MONTGOMERY_TAIL_GROUND_STATE_EQUIVALENCE
-  Requires: Li_123
-  Identity: The native defect vanishes cofinally iff every canonical tail ground state is zero.
-  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_124)
-  Status: B_TIER_EXACT_EQUIVALENCE; no native verification.
+Target:
 
-Montgomery tail ground-state root: KINGS_MONTGOMERY_TAIL_GROUND_STATE
-Li_125 MONTGOMERY_KING_WEIGHTED_TAIL_MEASURE
-  Requires: Li_01, Li_13, Li_124
-  Identity: Strictly positive King weights produce tail probability measures whose support ground state is code-independent.
-  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_125)
-  Status: B_TIER_EXACT_POSITIVE_MEASURE; no native verification.
+  limsup_(t->infinity) E(t)/L(t)^2 =  c0,
+  liminf_(t->infinity) E(t)/L(t)^2 = -c0.
 
-Li_126 MONTGOMERY_TAIL_POSITIVE_ATLAS
-  Requires: Li_02, Li_03, Li_04, Li_125
-  Identity: GP kernel, free energy, Gibbs mean, logarithmic slope, Hausdorff radius, BKQR and Herglotz faces recover the same tail ground state.
-  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_126)
-  Status: B_TIER_EXACT_LIMIT_ATLAS; no native verification.
+Equivalently,
 
-Li_127 MONTGOMERY_UIG_OSGOOD_EQUIVALENCE
-  Requires: Li_124
-  Identity: Native defect zero is equivalent to zero universal generator and to finiteness of the harmonic scale-Osgood action.
-  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_127)
-  Status: B_TIER_EXACT_EQUIVALENCE; no native verification.
+  limsup_(x->infinity)
+    (psi(x)-x)/(sqrt(x)*(log log log x)^2) =  1/(2*pi),
 
-Li_128 MONTGOMERY_NOETHER_DISSIPATION_RECEIVER
-  Requires: Li_127
-  Identity: A bounded-below Noether potential whose scale dissipation dominates g_N/N forces the native defect to vanish.
-  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_128)
-  Status: B_TIER_OPEN_RECEIVER; no native verification.
+  liminf_(x->infinity)
+    (psi(x)-x)/(sqrt(x)*(log log log x)^2) = -1/(2*pi).
 
-Montgomery final restructured root: KINGS_MASTER_MONTGOMERY_RESTRUCTURED_CLOSURE
-Li_129 MONTGOMERY_PROVIDER_RIGIDITY_ATLAS
-  Requires: Li_95, Li_103, Li_106, Li_108, Li_111, Li_117, Li_118, Li_119, Li_121
-  Identity: Separates upper and lower provider routes, representation layers, and the actual-zeta versus abstract-spectral rigidity branches.
-  Derivation: MONTGOMERY_RESTRUCTURED_PROVIDER_MAP.md (Li_129)
-  Status: B_TIER_FRAMEWORK_BOUNDARY; no native verification.
 
-Li_130 KINGS_MASTER_MONTGOMERY_RESTRUCTURED_CLOSURE
-  Requires: Li_122, Li_124, Li_126, Li_127, Li_128, Li_129
-  Identity: Master zero-line plus native defect zero, tail ground-state zero, UIG zero, finite scale action, or Noether dissipation closes the selected Montgomery maximal PNT.
-  Derivation: MONTGOMERY_RESTRUCTURED_ARCHITECTURE.md (Li_130)
-  Status: B_TIER_CONDITIONAL_CLOSURE; no native verification.
+GRADED TARGET | UNIVERSAL_GRADED_MONTGOMERY
+
+For each grade c, let E_c(t) be the registered real graded prime-error
+observable and let M0(c) be its leading zero-mode multiplier.
+
+Target:
+
+  limsup E_c(t)/L(t)^2 =  |M0(c)|/(2*pi),
+  liminf E_c(t)/L(t)^2 = -|M0(c)|/(2*pi).
+
+The graded statement requires an exact real-observable convention when M0(c)
+is complex. The phase of M0(c) determines the extremal phase face.
+
+
+======================================================================
+2. FIXED HYPOTHESES FOR AM128
+======================================================================
+
+AM128 treats the following as fixed hypotheses, not goals to re-prove:
+
+  AHVRPNT
+  RH
+
+The active work is to derive or supply the three graded roots below.
+
+
+======================================================================
+3. THREE ACTIVE GRADED ROOTS
+======================================================================
+
+AM128-G | AX_AHVR_GRADE_LATTICE_IDENTIFICATION
+Status: OPEN ANALYTICAL ROOT
+
+Required content:
+
+  1. a common finite low-zero block
+
+       Z_H(t) := sum_(0<gamma<=H) w_H(gamma) * exp(i*gamma*t),
+
+     with nonnegative reciprocal-zero weights w_H(gamma);
+
+  2. for every grade c, an exact leading decomposition
+
+       E_c(t)
+         = Re(i * M0(c) * Z_H(t))
+           + R_(c,H)(t);
+
+  3. identification of M0(c) as the leading rank-one grade multiplier;
+
+  4. identification of the required grade phases;
+
+  5. a common zero-frequency lattice on which the localizer expansion is
+     performed.
+
+Write
+
+  M0(c) = |M0(c)| * exp(i*phi_c).
+
+Then the positive and negative target phases are
+
+  theta_c^+ := -pi/2 - phi_c,
+  theta_c^- :=  pi/2 - phi_c = theta_c^+ + pi.
+
+Historical compatibility name:
+
+  AHVR_BESSEL_LATTICE_FACTORISATION
+
+is now split into:
+
+  AX_AHVR_GRADE_LATTICE_IDENTIFICATION   [open]
+  BESSEL_LOCALIZER_EXPANSION             [theoremic]
+
+The scalar Fourier--Bessel identity itself is not an AX provider.
+
+
+AM128-U | AX_UNIFORM_EXPLICIT_FORMULA_TAIL
+Status: OPEN ANALYTICAL ROOT
+
+For H_Y := log Y, require grade-wise uniform control
+
+  for every fixed c,
+
+  sup_(Y<=t<=2Y) |R_(c,H_Y)(t)|
+    = o_c((log log Y)^2).
+
+Together with
+
+  A_H := sum_(0<gamma<=H) w_H(gamma)
+       = (log H)^2/(2*pi) + O(log H),
+
+this gives the graded upper envelope
+
+  limsup_(t->infinity) |E_c(t)|/L(t)^2
+    <= |M0(c)|/(2*pi).
+
+If M0(c)=0, AM128-G plus AM128-U already gives
+
+  E_c(t) = o_c(L(t)^2),
+
+so both normalized extrema are zero and no recurrence input is needed for that
+grade.
+
+
+AM128-R | AX_BLOCK_EXTREMAL_RECURRENCE
+Status: OPEN ANALYTICAL ROOT
+
+For a target phase theta define
+
+  phaseDefect(H,theta,t)
+    := sum_(0<gamma<=H)
+         w_H(gamma) * (1 - cos(gamma*t - theta)).
+
+Let RequiredGradePhase(theta) mean that theta is theta_c^+ or theta_c^- for
+some c with M0(c) != 0.
+
+Require:
+
+  for every RequiredGradePhase(theta),
+  there exist H_n -> infinity and t_n -> infinity such that
+
+    log log(t_n) / log(H_n) -> 1,
+
+    phaseDefect(H_n,theta,t_n) / A_(H_n) -> 0.
+
+This is the minimal phase-covariant graded recurrence statement.
+
+For the ordinary grade M0=1, theta^+=-pi/2 and theta^-=pi/2. In that special
+case one face suffices because the cubic sign-transfer bridge produces the
+opposite face at triple time.
+
+For arbitrary complex grade phase, the ordinary cubic shortcut is not by
+itself phase-covariant. The graded root must cover both required phases or be
+supplied by a donor theorem uniform over the required phase set.
+
+
+======================================================================
+4. ORDINARY SPECIALISATION: TWO OPEN ROOTS
+======================================================================
+
+For the ordinary grade c_ord with M0(c_ord)=1, the lattice identification is
+the ordinary explicit formula and is not an additional Montgomery conjectural
+root.
+
+The ordinary theorem has exactly two open semantic roots:
+
+  ORD-U | AX_MONTGOMERY_UNIFORM_BOUNDARY
+
+    limsup_(t->infinity) |E(t)|/L(t)^2 <= 1/(2*pi).
+
+  ORD-R | AX_ORDINARY_ONE_FACE_RECURRENCE
+
+    there exist H_n,t_n with
+
+      log log(t_n)/log(H_n) -> 1,
+      phaseDefect(H_n,-pi/2,t_n)/A_(H_n) -> 0.
+
+Capstone:
+
+  RH
+  + AX_MONTGOMERY_UNIFORM_BOUNDARY
+  + AX_ORDINARY_ONE_FACE_RECURRENCE
+  -------------------------------------------------
+  MONTGOMERY_MAXIMAL_PNT.
+
+The opposite lower extremum is theoremic from cubic sign transfer.
+
+
+======================================================================
+5. THEOREMIC BRIDGES
+======================================================================
+
+AM128-Z | MONTGOMERY_ZERO_MASS_CONSTANT
+Status: THEOREMIC B-TIER BRIDGE
+
+  A_H = (log H)^2/(2*pi) + O(log H).
+
+This identifies the sharp constant 1/(2*pi).
+
+
+AM128-B | BESSEL_LOCALIZER_EXPANSION
+Status: THEOREMIC ALGEBRAIC BRIDGE
+
+For the registered positive phase localizer, use the exact expansion
+
+  exp(z*cos(theta))
+    = sum_(m in Z) I_m(z) * exp(i*m*theta),
+
+and its finite-product or absolutely convergent lattice form.
+
+This is an identity after the graded lattice has been identified. It is not a
+separate conjectural provider.
+
+
+AM128-C | ORDINARY_CUBIC_SIGN_TRANSFER
+Status: THEOREMIC BRIDGE
+
+For every real theta,
+
+  1 - sin(3*theta)
+    = (1 + sin(theta)) * (1 - 2*sin(theta))^2
+    <= 9 * (1 + sin(theta)).
+
+Hence ordinary alignment at the positive face gives alignment at the negative
+face at triple time. The Montgomery normalization is unchanged because
+
+  log log(3*t) = log log(t) + o(1).
+
+This bridge applies directly to the ordinary grade and to real grades whose
+only required phases are +/-pi/2 after sign exchange. It is not a universal
+complex-phase recurrence theorem.
+
+
+AM128-0 | ZERO_AMPLITUDE_BRANCH
+Status: THEOREMIC FROM AM128-G + AM128-U
+
+  M0(c)=0
+  -------------------------------------------------
+  limsup E_c/L^2 = liminf E_c/L^2 = 0.
+
+
+AM128-BASE-CAP | BASE_CONDITIONAL_CLOSURE
+Status: B-TIER CONDITIONAL CLOSURE
+
+  RH
+  + ORD-U
+  + ORD-R
+  -------------------------------------------------
+  MONTGOMERY_MAXIMAL_PNT.
+
+
+AM128-GRADED-CAP | UNIVERSAL_GRADED_CONDITIONAL_CLOSURE
+Status: B-TIER CONDITIONAL CLOSURE
+
+  AHVRPNT
+  + RH
+  + AM128-G
+  + AM128-U
+  + AM128-R
+  -------------------------------------------------
+  for every grade c,
+
+    limsup E_c(t)/L(t)^2 =  |M0(c)|/(2*pi),
+    liminf E_c(t)/L(t)^2 = -|M0(c)|/(2*pi).
+
+
+======================================================================
+6. UPPER DONOR ROUTES
+======================================================================
+
+UPPER-SPECTRAL | GRADED_HIGH_ZERO_TAIL
+Status: OPEN DONOR ROUTE
+
+A phase-uniform or grade-by-grade high-zero cancellation theorem may prove
+AM128-U directly.
+
+  AX_GRADED_HIGH_ZERO_TAIL
+  -------------------------------------------------
+  AX_UNIFORM_EXPLICIT_FORMULA_TAIL.
+
+The existing bandlimited terminal comparison and explicit-formula transport
+belong to the theoremic receiving layer; the sharp all-time high-zero
+cancellation remains open.
+
+
+UPPER-ARITHMETIC | ORDINARY_AFFINE_KTAIL
+Status: OPEN ORDINARY DONOR ROUTE
+
+The Hardy--Littlewood/Master route is
+
+  MASTER_AFFINE_DIAGONAL_MODULUS
+  -> CONNECTED_FOURTH_CORRELATION
+  -> LOCAL_REPRODUCTION / TRUNCATED_VARIANCE
+  -> AX_MONTGOMERY_AFFINE_KTAIL
+  -> AX_MONTGOMERY_UNIFORM_BOUNDARY.
+
+This route controls the ordinary real prime error. It does not automatically
+prove AM128-U for every complex phase-rotated grade. A separate graded
+transport theorem would be needed.
+
+The current qualitative Master affine sector is fixed-system convergence. It
+must not be identified with the moving quantitative diagonal modulus required
+here.
+
+
+UPPER DONOR JOIN
+
+  AX_UNIFORM_EXPLICIT_FORMULA_TAIL
+  OR
+  AX_MONTGOMERY_AFFINE_KTAIL [ordinary only]
+  -------------------------------------------------
+  corresponding uniform boundary root.
+
+No implication between the spectral and arithmetic donors is asserted.
+
+
+======================================================================
+7. LOWER DONOR ROUTES
+======================================================================
+
+LOWER-ELI | ELI_TO_PHASE_RECURRENCE
+Status: OPEN DONOR ROUTE
+
+A sufficiently uniform effective-linear-independence theorem for the relevant
+zero ordinates implies phase recurrence for every compatible required phase.
+
+  ELI
+  -------------------------------------------------
+  AX_BLOCK_EXTREMAL_RECURRENCE.
+
+
+LOWER-RR | FACE_TWISTED_RR_TO_PHASE_RECURRENCE
+Status: OPEN DONOR ROUTE
+
+For each required phase theta, form a theta-twisted positive localizer, its
+zero-frequency residue, and its reduced inverse-gap/resolvent contribution.
+A pole-dominance estimate gives recurrence at theta.
+
+  for every theta in RequiredGradePhase,
+  AX_FACE_RR(theta)
+  -------------------------------------------------
+  AX_BLOCK_EXTREMAL_RECURRENCE.
+
+Fejer inverse-gap sums, Bessel return probabilities, centered heat kernels,
+Skellam coefficient clouds, and anisotropic ELI are internal donor mechanisms,
+not separate semantic roots.
+
+
+LOWER DONOR JOIN
+
+  ELI
+  OR
+  phase-uniform FACE_RR
+  -------------------------------------------------
+  AX_BLOCK_EXTREMAL_RECURRENCE.
+
+
+======================================================================
+8. MASTER / HARDY--LITTLEWOOD SPECIALISATION
+======================================================================
+
+MASTER_ZERO_LINE
+  -------------------------------------------------
+  RH.
+
+MASTER_AFFINE_DIAGONAL_MODULUS
+  -------------------------------------------------
+  AX_MONTGOMERY_AFFINE_KTAIL.
+
+Therefore the ordinary Master route is
+
+  MASTER_ZERO_LINE
+  + MASTER_AFFINE_DIAGONAL_MODULUS
+  + AX_ORDINARY_ONE_FACE_RECURRENCE
+  -------------------------------------------------
+  MONTGOMERY_MAXIMAL_PNT.
+
+Goldbach, Twin Prime, and the Master one-point sector are not required in this
+Montgomery specialisation.
+
+The qualitative provider-free V40 single-Herglotz identity is a representation
+layer. It does not supply the quantitative rates in the uniform-boundary or
+block-recurrence roots.
+
+
+======================================================================
+9. DIAGNOSTIC MATERIAL: NOT FORWARD PROOF NODES
+======================================================================
+
+The following remain valuable diagnostics but are removed from the capstone
+Requires-chain:
+
+  KINGS_MONTGOMERY_STRONG_ELI_OBSTRUCTION
+  KINGS_MONTGOMERY_ARITHMETIC_RIGIDITY
+  MONTGOMERY_HL_ABSOLUTE_ERROR_BUDGET
+  qualitative-LI countermodels
+  approximate Landau--Gonek countermodels
+  negative-variation stability comparisons.
+
+Their role is to reject invalid shortcuts, including:
+
+  zero counting + qualitative LI
+    does not imply the uniform Montgomery upper envelope;
+
+  approximate Landau--Gonek information
+    does not imply critical recurrence or upper cancellation;
+
+  fixed-system Hardy--Littlewood convergence
+    does not imply the moving diagonal modulus.
+
+
+======================================================================
+10. CONSEQUENCE ROUTES
+======================================================================
+
+ODD ZETA SUBSTITUTION
+
+Where a later Pearson package assumes MONTGOMERY_PNT as an input, substitute
+
+  RH
+  + AX_MONTGOMERY_UNIFORM_BOUNDARY
+  + AX_ORDINARY_ONE_FACE_RECURRENCE.
+
+This removes Montgomery as an independent primitive assumption but does not
+close the Pearson/Hankel/Smith-layer obligations.
+
+
+MERTENS ENERGY FEEDBACK
+
+MONTGOMERY_MAXIMAL_PNT implies RH and therefore the ordinary zero-abscissa
+Mertens-energy exponent is zero. This is a consequence, not a proof donor for
+Montgomery.
+
+
+======================================================================
+11. LEGACY MAP
+======================================================================
+
+Existing sources remain authoritative for their exact derivations:
+
+  Li_79--Li_83
+    target, zero mass, weighted lower receiver, upper frontier,
+    King/AHVR receiving theorem;
+
+  Li_84--Li_94
+    spectral upper donors and local prime moments;
+
+  Li_95--Li_99
+    centered Newton expansion, singular-series model,
+    moving Hardy--Littlewood aggregate;
+
+  Li_100--Li_108
+    local fourth/fractional moments, connected cumulant,
+    local reproduction, arithmetic transports;
+
+  Li_109--Li_115
+    qualitative-LI and strong-ELI diagnostics;
+
+  Li_116--Li_120
+    arithmetic rigidity and near-monotonicity diagnostics.
+
+The former montgomery/B-Tier.txt Li_121--Li_130 native-defect draft is
+superseded by this canonical index. Its concepts may be reused only as internal
+lemmas after being matched to one of the roots or donors above.
+
+
+======================================================================
+12. STATUS REGISTRY
+======================================================================
+
+ID           NAME                                      STATUS
+
+AM128-G      AX_AHVR_GRADE_LATTICE_IDENTIFICATION      OPEN GRADED ROOT
+AM128-U      AX_UNIFORM_EXPLICIT_FORMULA_TAIL           OPEN GRADED ROOT
+AM128-R      AX_BLOCK_EXTREMAL_RECURRENCE               OPEN GRADED ROOT
+
+ORD-U        AX_MONTGOMERY_UNIFORM_BOUNDARY             OPEN ORDINARY ROOT
+ORD-R        AX_ORDINARY_ONE_FACE_RECURRENCE            OPEN ORDINARY ROOT
+
+AM128-Z      MONTGOMERY_ZERO_MASS_CONSTANT              THEOREMIC BRIDGE
+AM128-B      BESSEL_LOCALIZER_EXPANSION                 THEOREMIC BRIDGE
+AM128-C      ORDINARY_CUBIC_SIGN_TRANSFER               THEOREMIC BRIDGE
+AM128-0      ZERO_AMPLITUDE_BRANCH                      THEOREMIC BRIDGE
+
+AM128-BASE   BASE_CONDITIONAL_CLOSURE                   B-TIER CONDITIONAL
+AM128-CAP    UNIVERSAL_GRADED_CONDITIONAL_CLOSURE       B-TIER CONDITIONAL
+
+UPPER-S      GRADED_HIGH_ZERO_TAIL                      OPEN DONOR
+UPPER-A      ORDINARY_AFFINE_KTAIL                      OPEN DONOR
+LOWER-E      ELI_TO_PHASE_RECURRENCE                    OPEN DONOR
+LOWER-R      FACE_TWISTED_RR_TO_PHASE_RECURRENCE        OPEN DONOR
+
+No item in this file has a current native work-pass claim unless separately
+bound to an exact historical source, target, request, worker, run, and terminal
+receipt.
+
+
+======================================================================
+13. CANONICAL SIGN
+======================================================================
+
+AM128 has exactly three active graded roots:
+
+  graded lattice identification
+  + grade-uniform explicit-formula tail
+  + phase-covariant block recurrence.
+
+The ordinary Montgomery theorem is the two-root specialization:
+
+  uniform boundary
+  + one-face recurrence,
+
+under RH, with the opposite sign supplied theoremically by cubic transfer.
+
+B-TIER CONDITIONAL ARCHITECTURE PREPARED.
+ACTUAL MONTGOMERY CONJECTURE REMAINS OPEN.
