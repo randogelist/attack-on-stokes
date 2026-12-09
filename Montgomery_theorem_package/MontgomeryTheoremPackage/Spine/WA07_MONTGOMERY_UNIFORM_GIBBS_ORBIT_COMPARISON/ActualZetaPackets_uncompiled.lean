@@ -197,8 +197,8 @@ noncomputable def positiveFaceRequest (slack H : ℕ) : GibbsRequest := by
       tilt_nonneg := ?_
       scale_pos := ?_ }
   · have hY : 0 < Y := by
-    dsimp [Y, faceBlockY]
-    exact Real.exp_pos _
+      dsimp [Y, faceBlockY]
+      exact Real.exp_pos _
     linarith
   · dsimp [faceTilt, faceHeight]
     positivity
