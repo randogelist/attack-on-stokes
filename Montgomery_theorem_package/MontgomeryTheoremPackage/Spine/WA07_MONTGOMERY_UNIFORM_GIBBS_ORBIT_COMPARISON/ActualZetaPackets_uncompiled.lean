@@ -130,7 +130,7 @@ def faceHeight (H : ℕ) : ℝ := (H : ℝ) + 2
 
 /--
 Actual Fejer positive-face packet with the nonnegative weights retained
-explicitly.  Each occurrence satisfies 0 < gamma <= T.
+explicitly. Each distinct zero coordinate satisfies 0 < gamma <= T.
 -/
 noncomputable def positiveFaceWeightedPacket (H : ℕ) : WeightedPhasePacket := by
   let T := faceHeight H
@@ -192,7 +192,9 @@ noncomputable def positiveFaceRequest (slack H : ℕ) : GibbsRequest := by
       left_lt_right := ?_
       tilt_nonneg := ?_
       scale_pos := ?_ }
-  · have hY : 0 < Y := Real.exp_pos T
+  · have hY : 0 < Y := by
+    dsimp [Y, faceBlockY]
+    exact Real.exp_pos _
     linarith
   · dsimp [faceTilt, faceHeight]
     positivity
