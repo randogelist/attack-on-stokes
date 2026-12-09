@@ -1,24 +1,25 @@
 import MontgomeryTheoremPackage.Spine.Receiver
+import MontgomeryTheoremPackage.Spine.WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL.SUB_PACKAGE_MAIN
 import MontgomeryTheoremPackage.Spine.WX01_MONTGOMERY_UNIFORM_BOUNDARY_PROVIDER.SUB_PACKAGE_MAIN
 import MontgomeryTheoremPackage.Spine.WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVIDER.SUB_PACKAGE_MAIN
 import MontgomeryTheoremPackage.Spine.WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER.SUB_PACKAGE_MAIN
 
 /-!
-# AX/WX conditional Montgomery closure
+# Conditional Montgomery closure
 
-The formal chain is
+WX01 is closed as an opaque node: its compatibility namespace is theoremically
+implemented by WA04.  The active frontier is therefore
 
-`AX01 + AX02 + WX01 + WX02 + WX03`
+`AX01 + AX02 + WA04 + WX02 + WX03`
 `  -> WA01 + WA02 + WA03`
 `  -> MONTGOMERY_MAXIMAL_PNT`.
 
-The WX structures are explicit opaque provider contracts.  This file proves the
-conditional assembly only; it does not prove any provider mechanism.
+WX02 and WX03 remain unresolved provider contracts.
 -/
 
 namespace MontgomeryTheoremPackage
 
-/-- All frozen AX and unresolved WX inputs needed by the formal closure. -/
+/-- Historical input bundle retained for compatibility. WX01 is now WA04 in disguise. -/
 structure MontgomeryAXWXInputs
     (AHVRPNT RH : Prop) (ψ : PrimeCountingProfile) : Prop where
   ax01 : Spine.AX01_AHVRPNT.Holds AHVRPNT
@@ -27,7 +28,16 @@ structure MontgomeryAXWXInputs
   wx02 : Spine.WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVIDER.Holds ψ
   wx03 : Spine.WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER.Holds ψ
 
-/-- The theoremic middle leg: the three WX endpoints discharge WA01--WA03. -/
+/-- New frontier bundle after closing opaque WX01. -/
+structure MontgomeryWX01ClosedInputs
+    (AHVRPNT RH : Prop) (ψ : PrimeCountingProfile) : Prop where
+  ax01 : Spine.AX01_AHVRPNT.Holds AHVRPNT
+  ax02 : Spine.AX02_RH.Holds RH
+  wa04 : Spine.WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL.Holds ψ
+  wx02 : Spine.WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVIDER.Holds ψ
+  wx03 : Spine.WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER.Holds ψ
+
+/-- Historical theoremic middle leg. -/
 theorem montgomery_wx_to_wa_chain
     {ψ : PrimeCountingProfile}
     (hBoundary : Spine.WX01_MONTGOMERY_UNIFORM_BOUNDARY_PROVIDER.Holds ψ)
@@ -40,7 +50,20 @@ theorem montgomery_wx_to_wa_chain
     ⟨Spine.WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVIDER.to_WA hPositive,
       Spine.WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER.to_WA hNegative⟩⟩
 
-/-- The complete formal AX/WX -> WA -> Montgomery chain. -/
+/-- The active middle leg after closing opaque WX01. -/
+theorem montgomery_wx01_closed_to_wa_chain
+    {ψ : PrimeCountingProfile}
+    (hBoundary : Spine.WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL.Holds ψ)
+    (hPositive : Spine.WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVIDER.Holds ψ)
+    (hNegative : Spine.WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER.Holds ψ) :
+    WA_MONTGOMERY_UNIFORM_BOUNDARY ψ ∧
+      WA_MONTGOMERY_POSITIVE_RECURRENCE ψ ∧
+        WA_MONTGOMERY_NEGATIVE_RECURRENCE ψ :=
+  ⟨Spine.WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL.to_WA01 hBoundary,
+    ⟨Spine.WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVIDER.to_WA hPositive,
+      Spine.WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER.to_WA hNegative⟩⟩
+
+/-- Historical AX/WX conditional chain, retained for compatibility. -/
 theorem montgomery_ax_wx_chain
     {AHVRPNT RH : Prop}
     {ψ : PrimeCountingProfile}
@@ -54,12 +77,21 @@ theorem montgomery_ax_wx_chain
     MONTGOMERY_MAXIMAL_PNT h.ax01 h.ax02 hWA.1 hWA.2.1 hWA.2.2
   exact ⟨hWA, hTarget⟩
 
-/-- Public capstone: the enumerated AX and WX endpoints conditionally close. -/
+/-- Historical public capstone. -/
 theorem MONTGOMERY_AX_WX_CONDITIONAL_CLOSURE
     {AHVRPNT RH : Prop}
     {ψ : PrimeCountingProfile}
     (h : MontgomeryAXWXInputs AHVRPNT RH ψ) :
     MontgomeryMaximalPNT ψ :=
   (montgomery_ax_wx_chain h).2
+
+/-- Public capstone with WX01 removed from the unresolved frontier. -/
+theorem MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE
+    {AHVRPNT RH : Prop}
+    {ψ : PrimeCountingProfile}
+    (h : MontgomeryWX01ClosedInputs AHVRPNT RH ψ) :
+    MontgomeryMaximalPNT ψ := by
+  have hWA := montgomery_wx01_closed_to_wa_chain h.wa04 h.wx02 h.wx03
+  exact MONTGOMERY_MAXIMAL_PNT h.ax01 h.ax02 hWA.1 hWA.2.1 hWA.2.2
 
 end MontgomeryTheoremPackage
