@@ -2,7 +2,7 @@
   "root": "ROYAL_COURT_IDENTITIES",
   "target": "TARGET.md",
   "theorem": "KINGS_CARDINAL_SPECTRUM_THEOREM",
-  "status": "TWO_GOAL_CYCLE_02_SUBMITTED_NATIVE_RESULTS_UNKNOWN",
+  "status": "CYCLE_02_SUBMITTED_UNCONDITIONAL_SIGNATURE_CANDIDATE_PREPARED",
   "branch": "main",
   "parent": "../KINGS_THEOREM",
   "parent_native_donor": {
@@ -246,6 +246,21 @@
       "state": "SUBMITTED",
       "native_result": "UNKNOWN",
       "final_certification": false
+    },
+    {
+      "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS04_PERFECT_ALGEBRAIC_INDEPENDENCE.supplication_02.AnalyticExtraction",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS04_PERFECT_ALGEBRAIC_INDEPENDENCE.supplication_02.AnalyticExtraction:leanArts",
+      "state": "PREPARED_UNSUBMITTED"
+    },
+    {
+      "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS04_PERFECT_ALGEBRAIC_INDEPENDENCE.supplication_06.PerfectFusion",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS04_PERFECT_ALGEBRAIC_INDEPENDENCE.supplication_06.PerfectFusion:leanArts",
+      "state": "PREPARED_UNSUBMITTED"
+    },
+    {
+      "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Unconditional_Target_Theorem",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Unconditional_Target_Theorem:leanArts",
+      "state": "PREPARED_UNSUBMITTED"
     }
   ],
   "reduced_target": "Reduced_Target_Theorem.lean",
@@ -382,16 +397,27 @@
       "admission": "NOT_SUBMITTED"
     },
     "fusion": {
-      "path": "CS04_PERFECT_ALGEBRAIC_INDEPENDENCE/supplication_03/FiniteRectangleFusion.lean",
-      "declaration": "cs04_refine_finite",
-      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS04_PERFECT_ALGEBRAIC_INDEPENDENCE.supplication_03.FiniteRectangleFusion:leanArts",
+      "path": "CS04_PERFECT_ALGEBRAIC_INDEPENDENCE/supplication_06/PerfectFusion.lean",
+      "declaration": "cs04_perfectFusion_native",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS04_PERFECT_ALGEBRAIC_INDEPENDENCE.supplication_06.PerfectFusion:leanArts",
       "remaining": [
-        "countable scheduling of all nonzero finite-block polynomials",
-        "nested disjoint compact Cantor level recursion",
-        "distinct-branch finite-support reindexing into polynomial block constraints"
+        "Native elaboration, correction and exact provider work-check"
       ],
       "native_result": "UNKNOWN",
-      "admission": "NOT_SUBMITTED"
+      "admission": "NOT_SUBMITTED",
+      "state": "PROVIDER_CANDIDATE_PREPARED_UNCOMPILED",
+      "source_commit": "27ad44db470ba43d6adfe0fc0062ee364091c4d9",
+      "explicit_research_inputs": [],
+      "supplications": [
+        {
+          "path": "CS04_PERFECT_ALGEBRAIC_INDEPENDENCE/supplication_04/CountableLevelSchedule.lean",
+          "source_commit": "9c3753d82dc264aff6ac27472f71a3aca0e95bf5"
+        },
+        {
+          "path": "CS04_PERFECT_ALGEBRAIC_INDEPENDENCE/supplication_05/PolynomialSchedule.lean",
+          "source_commit": "9c3753d82dc264aff6ac27472f71a3aca0e95bf5"
+        }
+      ]
     },
     "root_candidate": {
       "declaration": "KINGS_CARDINAL_SPECTRUM_THEOREM_of_fusion_provider",
@@ -400,6 +426,17 @@
       ],
       "state": "PREPARED_UNCOMPILED",
       "admission": "NOT_SUBMITTED"
+    },
+    "unconditional_root_candidate": {
+      "declaration": "NumberTheory.FrontdoorSpecialisation2.RoyalCourt.KINGS_CARDINAL_SPECTRUM_THEOREM_unconditional_candidate",
+      "source_commit": "27ad44db470ba43d6adfe0fc0062ee364091c4d9",
+      "path": "Unconditional_Target_Theorem.lean",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Unconditional_Target_Theorem:leanArts",
+      "explicit_research_inputs": [],
+      "state": "PREPARED_UNCOMPILED",
+      "admission": "NOT_SUBMITTED",
+      "native_work_pass": false,
+      "final_certification": false
     }
   }
 }
