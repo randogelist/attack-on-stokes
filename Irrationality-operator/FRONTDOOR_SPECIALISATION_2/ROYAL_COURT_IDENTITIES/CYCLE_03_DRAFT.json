@@ -1,0 +1,35 @@
+{
+  "project": "ROYAL_COURT_IDENTITIES",
+  "cycle": 3,
+  "status": "PREPARED_BLOCKED_BY_CYCLE_02_TERMINAL_RESULTS",
+  "source_candidate": "70f10941b45801b94301bf967cf3cb1c2360e622",
+  "release_prerequisite": {
+    "cycle": 2,
+    "required": "Both exact request-bound results are FINISHED",
+    "native_pass_required_for_promotion": true,
+    "failure_policy": "Retain diagnostics and issue fresh immutable repair requests before admitting CS04"
+  },
+  "pair": [
+    {
+      "goal": "CS04_ANALYTIC_CANTOR",
+      "worker": "leaner-e-01",
+      "package": "Irrationality-operator",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS04_PERFECT_ALGEBRAIC_INDEPENDENCE.supplication_02.AnalyticExtraction:leanArts",
+      "request_id": null,
+      "state": "PREPARED_UNSUBMITTED"
+    },
+    {
+      "goal": "CS04_PERFECT_FUSION",
+      "worker": "leaner-e-02",
+      "package": "Irrationality-operator",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS04_PERFECT_ALGEBRAIC_INDEPENDENCE.supplication_06.PerfectFusion:leanArts",
+      "request_id": null,
+      "state": "PREPARED_UNSUBMITTED"
+    }
+  ],
+  "followup_target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Unconditional_Target_Theorem:leanArts",
+  "polling": false,
+  "automatic_retry": false,
+  "native_work_pass": false,
+  "final_certification": false
+}
