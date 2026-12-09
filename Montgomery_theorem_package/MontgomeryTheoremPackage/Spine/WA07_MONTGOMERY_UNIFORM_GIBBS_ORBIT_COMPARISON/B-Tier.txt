@@ -1,79 +1,232 @@
 WA07 | WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 ===========================================================
 Status: OPEN — ACTIVE SINGULAR ORDINARY ROOT
-Classification: exact B-Tier analytical root; proposed A-Tierable interface
+Classification: exact B-Tier analytical root; source-only Lean interface prepared
 Fixed hypothesis: AX02_RH
 Target: MONTGOMERY_MAXIMAL_PNT
+Lean status of new WA07 source: PREPARED_UNCOMPILED
 
-1. PURPOSE
-----------
-WA07 is the single critical junction of the strongest ordinary Montgomery
-architecture. It is not defined as WA04 AND WA05 and does not directly state
-the final limsup/liminf theorem.
+0. CRITICAL REASSESSMENT
+------------------------
+WA07 is not the final extremal theorem in disguise.  It is one uniform
+comparison law between:
 
-Instead it asserts one uniform orbit-pressure comparison law for the actual
-finite zeta-zero phase flow. The same law is evaluated on different canonical
-packet regimes to derive the upper boundary and the one-face recurrence.
+  (a) the actual one-parameter zeta-zero orbit pressure; and
+  (b) the independent/full-torus Bessel pressure.
 
-2. CANONICAL PRESSURES
-----------------------
-For a finite packet a=(a_gamma), put
+The same comparison is evaluated on two canonical request regimes.  Upper and
+lower behavior are consequences of those applications, not fields of WA07.
 
-  X_a(t) = Re sum_gamma a_gamma exp(i gamma t).
+1. FORMAL SOURCE OBJECTS
+------------------------
+Definitions_uncompiled.lean defines:
 
-For the block I_Y=[Y-1,2Y+1], define
+  HarmonicCoefficient
+  FinitePhasePacket
+  FinitePhasePacket.signal
+  modifiedBesselI0
+  GibbsRequest
+  GibbsRequest.blockMoment
+  GibbsRequest.blockPressure
+  GibbsRequest.torusPressure
+  GibbsRequest.pressureError
+  CriticalIndex
+  MontgomeryCriticalFamily
+  UniformGibbsOrbitComparison
 
-  P_Y(a,lambda)
-    = log( |I_Y|^(-1) integral_(I_Y) exp(lambda X_a(t)) dt ).
+Endpoint_uncompiled.lean defines
 
-The independent/full-torus pressure is
+  WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.Holds
 
-  P_tor(a,lambda)
-    = sum_gamma log I_0(lambda |a_gamma|).
+as a definitional alias of UniformGibbsOrbitComparison.  There is no field of
+the form `supply : WA04`, `supply : WA05`, or `supply : Montgomery`.
 
-WA07 requires zero-loss comparison
+2. SINGLE UNIFORM LAW
+---------------------
+For every active canonical request q with complexity tending to infinity,
 
-  P_Y(a,lambda)
-    = P_tor(a,lambda) + o(S_Y(a,lambda))
+  |P_block(q) - P_torus(q)| <= epsilon * scale(q)
 
-uniformly for the registered canonical packet class and critical tilt ranges,
-where S_Y is the natural pressure scale of the selected packet.
+eventually for every epsilon>0.
 
-3. UPPER-SECTOR CONSEQUENCE
----------------------------
-Use the dyadic high-zero shell packets from Li_85--Li_87. At logarithmic
-moment order k_h~log(Yh), the torus/Bessel pressure has the Gaussian upper
-scale V_h~log^2(h)/h. WA07 transfers that pressure bound to the actual orbit.
-Chernoff plus local reproduction gives the Li_86 block supremum estimate.
+Here
+
+  P_block
+    = log average_I exp(lambda * X_a(t)),
+
+and
+
+  P_torus
+    = sum_gamma log I0(lambda * |a_gamma|).
+
+The request family contains:
+
+  upperShell(Y,j,+/-)
+  positiveFace(H).
+
+Thus one law, not a conjunction, covers both applications.
+
+3. UPPER-SHELL REGIME
+---------------------
+Use H=log Y and dyadic high-zero shells h=2^j H.  Let
+
+  V_h ~ log^2(h)/h,
+  k_h ~ 4 log(2Yh).
+
+Choose the shell tilt at the Chernoff/moment scale
+
+  lambda_h ~ sqrt(k_h / V_h).
+
+For the independent torus, the elementary Bessel bound
+
+  log I0(z) <= z^2/4
+
+gives
+
+  P_torus <= C k_h.
+
+WA07 must have pressure-error scale o(k_h) on these requests.  Hence the
+actual orbit has the same sub-Gaussian pressure scale.  Chernoff plus the
+existing deterministic local-reproduction/derivative argument yields
+
+  sup_(I_Y) |Z_(Y,h)| <= C sqrt(k_h) log(2h)/sqrt(h) + negligible.
+
 Summing shells gives
 
-  sup |R_Y| = O(log log Y) = o((log log Y)^2),
+  sup |R_Y| = O(log log Y)
+            = o((log log Y)^2),
 
-hence WA04 and then WA01.
+which supplies WA04 and then the already-formal WA04 -> WA01 bridge.
 
-4. RECURRENCE-SECTOR CONSEQUENCE
---------------------------------
-Use the low-zero positive-face packet with nonnegative reciprocal-zero weights.
-At a saturating Gibbs tilt, the full-torus pressure approaches the maximal
-amplitude mass
+Indexed upper chain:
+
+  WA07.01  finite packet/pressure definitions.                [PREPARED]
+  WA07.02  Bessel I0 quadratic upper bound.                   [THEOREMIC LEAF]
+  WA07.03  actual high-shell packet identification under RH.  [BRIDGE]
+  WA07.04  pressure comparison -> shell Chernoff bound.        [THEOREMIC]
+  WA07.05  local reproduction + dyadic summation -> WA04.      [THEOREMIC]
+  WA07.06  WA04 -> WA01.                                      [LEAN THEOREM]
+
+4. POSITIVE-FACE REGIME
+-----------------------
+For the low-zero face use active ordinates up to a fixed fraction of H, with
+weights comparable to 2/gamma.  This avoids a vanishing edge weight while
+retaining the full leading mass
 
   A(H) = (log H)^2/(2*pi) + O(log H).
 
-WA07 transfers this saturation to the actual block orbit. Hence an actual time
-reaches phaseDefect(H,-pi/2,t)=o((log H)^2) at critical time cost. This is
-WA05 / ORD-R.
+Choose a saturating tilt, for example
 
-5. ACTIVE ORDINARY CHAIN
--------------------------
-  AX02_RH + WA07
-    -> WA04 -> WA01,
-    -> WA05 -> WA02,
-    -> WA05 + ORDINARY_CUBIC_SIGN_TRANSFER -> WA03,
-    -> MONTGOMERY_MAXIMAL_PNT.
+  lambda_H = H log H.
 
-6. EVIDENCE BOUNDARY
+Then lambda_H * w_gamma tends uniformly to infinity on the active packet.
+The large-z Bessel asymptotic/bound gives
+
+  P_torus
+    = lambda_H * A(H)
+      - o(lambda_H * A(H)).
+
+WA07 must have pressure-error scale o(lambda_H*A(H)) on these requests.
+Therefore
+
+  P_block >= (1-o(1)) lambda_H A(H).
+
+Since P_block <= lambda_H * sup X_a,
+
+  sup X_a >= (1-o(1)) A(H).
+
+Equivalently there is an actual block time with
+
+  phaseDefect(H,-pi/2,t) = o((log H)^2).
+
+With H=log Y this has the critical time cost
+
+  log log t / log H -> 1,
+
+which is WA05 / ORD-R.
+
+Indexed recurrence chain:
+
+  WA07.07  positive-face packet and mass identity.             [BRIDGE]
+  WA07.08  large-z I0 saturation estimate.                     [THEOREMIC LEAF]
+  WA07.09  WA07 pressure lower bound -> phase hit.             [THEOREMIC]
+  WA07.10  critical scale conversion -> WA05.                  [THEOREMIC]
+  WA07.11  WA05 -> WA02.                                      [RECEIVER]
+  WA07.12  cubic sign transfer -> WA03.                        [THEOREMIC]
+
+5. THE TRUE OPEN LEAF: SIGNED NONZERO-MODE ZERO LOSS
+----------------------------------------------------
+The Bessel expansion of the block exponential moment has the schematic form
+
+  average_I exp(lambda X_a(t))
+    = product_gamma I0(lambda |a_gamma|)
+      + signed sum over nonzero integer mode vectors m.
+
+The torus pressure keeps only the zero mode.  Therefore WA07 is reduced to a
+uniform signed bound on the nonzero-mode contribution at the critical packet
+and tilt ranges.
+
+This is the correct critical leaf:
+
+  CRITICAL_BESSEL_RELATION_ZERO_LOSS
+
+not:
+
+  qualitative LI,
+  absence of exact additive relations,
+  fixed-order pair correlation,
+  fixed-system Hardy--Littlewood convergence,
+  absolute counting of near-relations.
+
+The existing Li_87 crowding calculation shows why absolute values cannot work:
+near-resonant tuple mass is far too large.  The needed estimate must exploit
+signed cancellation of the Fourier/Bessel relation cloud.
+
+6. MASTER / HARDY--LITTLEWOOD JUNCTION
+--------------------------------------
+The existing MovingAffineGapMaster gives a cofinal SlowUniform budget
+equivalent to fixed-system affine Hardy--Littlewood.  This is not enough for
+WA07 because the budget may grow arbitrarily slowly.
+
+WA07 requires a prescribed critical budget supporting:
+
+  upper shells at moment order k_h ~ log(Yh), and
+  low-face packets with about N(H) ~ H log H active zero coordinates,
+  where H ~ log Y.
+
+The existing PrescribedPolynomialBudget theorem shows the right generic
+principle: a quantitative power rate with controlled task-index dependence
+upgrades pointwise convergence to a prescribed growing budget.  What remains
+is a literal Montgomery correlation/packet encoding and a rate strong enough
+for the critical WA07 budget.
+
+Thus the strongest arithmetic donor target is not the current
+MASTER_AFFINE_DIAGONAL_MODULUS alone, but a critical-rate all-order signed
+correlation theorem whose expansion matches the WA07 Bessel relation cloud.
+
+7. EXTERNAL LITERATURE CALIBRATION
+----------------------------------
+Lamzouri's effective LI route supplies the conjectural lower Omega behavior but
+does not provide the matching uniform upper envelope.  Ng's 2025 survey likewise
+treats the upper side as a separate unresolved issue.  This matches the project
+diagnostics: LI-type separation alone cannot supply WA07.
+
+8. NEXT FORMAL BATCH
 --------------------
-WA07 is not proved. No current Lean theorem proves WA07 -> WA04 or
-WA07 -> WA05. Those transports remain B-Tier derivations pending formalization.
-No native work pass, final certification, database admission, theorem
+The most productive next Lean batch is finite/theoremic:
+
+  F1  elaborate Definitions_uncompiled.lean and Endpoint_uncompiled.lean;
+  F2  prove basic continuity/positivity of blockMoment and I0;
+  F3  prove log I0(z) <= z^2/4;
+  F4  prove a usable large-z lower bound for log I0;
+  F5  define exact upper-shell and positive-face request constructors.
+
+Only after F1--F5 should the actual open comparison be stated for the literal
+zeta packet family and connected to WA04/WA05.
+
+9. EVIDENCE BOUNDARY
+--------------------
+WA07 is not proved.  The new Lean files are source-only and have not been
+submitted to a native worker.  No Lean/Lake/kernel execution was performed
+locally.  No native pass, final certification, database admission, theorem
 publication, or AX promotion is claimed.
