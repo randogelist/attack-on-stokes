@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_73`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_78`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -175,3 +175,15 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_71](Li_71_LOCAL_HARDY_ZERO_JETS/B-Tier.txt) | LOCAL_HARDY_ZERO_JETS | Li_68, Li_69, Li_70, Li_63, Li_64 |
 | [Li_72](Li_72_FINITE_LOCAL_GRAM_LOG_HEIGHT/B-Tier.txt) | FINITE_LOCAL_GRAM_LOG_HEIGHT | Li_69, Li_70, Li_71, Li_65 |
 | [Li_73](Li_73_LOCAL_MOBIUS_OFFDIAGONAL_FRONTIER/B-Tier.txt) | LOCAL_MOBIUS_OFFDIAGONAL_FRONTIER | Li_68, Li_71, Li_72, Li_67 |
+
+## URH direct Mertens energy: Li_74–Li_78
+
+[Direct Mertens energy chain](URH_DIRECT_MERTENS_ENERGY.md) replaces the divisor-residual Gram by a cumulative Möbius energy, preserving exact all-cutoff zero-jet obstructions. It derives the finite prefix formula, squarefree diagonal, coprime-core and fixed-modulus variance identities, and unconditional conductor average. The cofinal fixed-character subpower bound and universal coverage remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_74](Li_74_UNNORMALIZED_RECIPROCAL_HARDY_RECEIVER/B-Tier.txt) | UNNORMALIZED_RECIPROCAL_HARDY_RECEIVER | Li_63, Li_64, Li_71 |
+| [Li_75](Li_75_DIRECT_MERTENS_ENERGY_GROWTH_LIMIT/B-Tier.txt) | DIRECT_MERTENS_ENERGY_GROWTH_LIMIT | Li_74, Li_64, Li_67 |
+| [Li_76](Li_76_PREFIX_GRAM_COPRIME_CORE_REDUCTION/B-Tier.txt) | PREFIX_GRAM_COPRIME_CORE_REDUCTION | Li_75, Li_73 |
+| [Li_77](Li_77_FIXED_MODULUS_MERTENS_VARIANCE/B-Tier.txt) | FIXED_MODULUS_MERTENS_VARIANCE | Li_75, Li_76, Li_36 |
+| [Li_78](Li_78_DIRECT_MERTENS_COFINAL_FRONTIER/B-Tier.txt) | DIRECT_MERTENS_COFINAL_FRONTIER | Li_75, Li_76, Li_77, Li_45 |

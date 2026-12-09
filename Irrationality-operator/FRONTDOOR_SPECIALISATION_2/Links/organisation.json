@@ -199,6 +199,20 @@
       "donor_source_commit": "9c0f33b5f60d8ee18765f2c058c6be54903a05f5",
       "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_LOCAL_OFFDIAGONAL",
       "universal_rh_proved": false
+    },
+    {
+      "id": "KINGS_LINKS_URH_DIRECT_MERTENS_ENERGY",
+      "nodes": [
+        "Li_74",
+        "Li_75",
+        "Li_76",
+        "Li_77",
+        "Li_78"
+      ],
+      "source": "URH_DIRECT_MERTENS_ENERGY.md",
+      "donor_source_commit": "a6eb2a0a470cd109058e2bbcae2f50a4142c7e04",
+      "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_COFINAL_DIRECT_MERTENS",
+      "universal_rh_proved": false
     }
   ],
   "nodes": [
@@ -1208,6 +1222,76 @@
       "source": "URH_LOCAL_MOBIUS_GRAM.md",
       "source_section": "Li_73",
       "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_74",
+      "title": "UNNORMALIZED_RECIPROCAL_HARDY_RECEIVER",
+      "requires": [
+        "Li_63",
+        "Li_64",
+        "Li_71"
+      ],
+      "statement": "Unadjusted finite Mobius polynomial with rational principal-pole removal; all-cutoff Hardy zero-jet obstruction.",
+      "folder": "Li_74_UNNORMALIZED_RECIPROCAL_HARDY_RECEIVER",
+      "source": "URH_DIRECT_MERTENS_ENERGY.md",
+      "source_section": "Li_74",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_75",
+      "title": "DIRECT_MERTENS_ENERGY_GROWTH_LIMIT",
+      "requires": [
+        "Li_74",
+        "Li_64",
+        "Li_67"
+      ],
+      "statement": "Direct cumulative Mertens L2 energy controls the Hardy receiver, preserving every fixed off-line zero lower bound and exact ordinary growth exponent.",
+      "folder": "Li_75_DIRECT_MERTENS_ENERGY_GROWTH_LIMIT",
+      "source": "URH_DIRECT_MERTENS_ENERGY.md",
+      "source_section": "Li_75",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_76",
+      "title": "PREFIX_GRAM_COPRIME_CORE_REDUCTION",
+      "requires": [
+        "Li_75",
+        "Li_73"
+      ],
+      "statement": "Linear-update finite prefix-energy formula, squarefree diagonal asymptotic, exact gcd decomposition and subpower small-shift/small-core deletions.",
+      "folder": "Li_76_PREFIX_GRAM_COPRIME_CORE_REDUCTION",
+      "source": "URH_DIRECT_MERTENS_ENERGY.md",
+      "source_section": "Li_76",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_77",
+      "title": "FIXED_MODULUS_MERTENS_VARIANCE",
+      "requires": [
+        "Li_75",
+        "Li_76",
+        "Li_36"
+      ],
+      "statement": "Exact reduced-residue Mertens variance and norm comparability for induced characters, preserving the maximal fixed-family horizontal defect.",
+      "folder": "Li_77_FIXED_MODULUS_MERTENS_VARIANCE",
+      "source": "URH_DIRECT_MERTENS_ENERGY.md",
+      "source_section": "Li_77",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_78",
+      "title": "DIRECT_MERTENS_COFINAL_FRONTIER",
+      "requires": [
+        "Li_75",
+        "Li_76",
+        "Li_77",
+        "Li_45"
+      ],
+      "statement": "Unconditional conductor-averaged direct Mertens energy at logarithmic finite-horizon scale; fixed-character cofinal subpower provider remains open.",
+      "folder": "Li_78_DIRECT_MERTENS_COFINAL_FRONTIER",
+      "source": "URH_DIRECT_MERTENS_ENERGY.md",
+      "source_section": "Li_78",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -1249,6 +1333,9 @@
     "mobius_hardy_gram_signal": "KINGS_URH_MOBIUS_HARDY_GRAM_CHAIN_PREPARED_B_TIER",
     "local_mobius_gram_chain": "URH_LOCAL_MOBIUS_GRAM.md",
     "local_mobius_gram_open_provider": "KINGS_URH_LOCAL_MOBIUS_OFFDIAGONAL_CANCELLATION",
-    "local_mobius_gram_signal": "KINGS_URH_LOCAL_MOBIUS_GRAM_STRENGTHENED_B_TIER"
+    "local_mobius_gram_signal": "KINGS_URH_LOCAL_MOBIUS_GRAM_STRENGTHENED_B_TIER",
+    "direct_mertens_energy_chain": "URH_DIRECT_MERTENS_ENERGY.md",
+    "direct_mertens_energy_open_provider": "KINGS_URH_COFINAL_DIRECT_MERTENS_ENERGY",
+    "direct_mertens_energy_signal": "KINGS_URH_DIRECT_MERTENS_ENERGY_STRENGTHENED_B_TIER"
   }
 }

@@ -389,3 +389,7 @@ scope-limited construction signal, not proof closure.
 No Lean source, compiler assignment, local Lean/Lake/kernel
 audit, request submission, polling, native work pass, final
 certification, database admission or binary publication.
+
+## Successor direct Mertens energy chain
+
+[Li_74–Li_78](URH_DIRECT_MERTENS_ENERGY.md) removes moment normalization and spline Gram evaluation from the cofinal receiver, retains the all-cutoff zero-jet obstruction, and isolates direct cumulative Mobius correlations. The fixed-character subpower bound and universal coverage remain open; URH is not proved.

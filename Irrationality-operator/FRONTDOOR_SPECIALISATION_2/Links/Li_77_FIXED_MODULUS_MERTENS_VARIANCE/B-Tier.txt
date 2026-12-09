@@ -1,0 +1,6 @@
+Li_77 | FIXED_MODULUS_MERTENS_VARIANCE
+Package: Links
+Requires: Li_75, Li_76, Li_36
+Statement: Exact reduced-residue Mertens variance and norm comparability for induced characters, preserving the maximal fixed-family horizontal defect.
+Derivation: ../URH_DIRECT_MERTENS_ENERGY.md (Li_77)
+Status: B-Tier analytical derivation; no native verification.

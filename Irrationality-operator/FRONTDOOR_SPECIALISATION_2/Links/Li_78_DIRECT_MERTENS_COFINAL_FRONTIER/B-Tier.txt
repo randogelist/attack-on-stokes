@@ -1,0 +1,6 @@
+Li_78 | DIRECT_MERTENS_COFINAL_FRONTIER
+Package: Links
+Requires: Li_75, Li_76, Li_77, Li_45
+Statement: Unconditional conductor-averaged direct Mertens energy at logarithmic finite-horizon scale; fixed-character cofinal subpower provider remains open.
+Derivation: ../URH_DIRECT_MERTENS_ENERGY.md (Li_78)
+Status: B-Tier analytical derivation; no native verification.

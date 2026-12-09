@@ -1,0 +1,6 @@
+Li_74 | UNNORMALIZED_RECIPROCAL_HARDY_RECEIVER
+Package: Links
+Requires: Li_63, Li_64, Li_71
+Statement: Unadjusted finite Mobius polynomial with rational principal-pole removal; all-cutoff Hardy zero-jet obstruction.
+Derivation: ../URH_DIRECT_MERTENS_ENERGY.md (Li_74)
+Status: B-Tier analytical derivation; no native verification.

@@ -1,0 +1,6 @@
+Li_75 | DIRECT_MERTENS_ENERGY_GROWTH_LIMIT
+Package: Links
+Requires: Li_74, Li_64, Li_67
+Statement: Direct cumulative Mertens L2 energy controls the Hardy receiver, preserving every fixed off-line zero lower bound and exact ordinary growth exponent.
+Derivation: ../URH_DIRECT_MERTENS_ENERGY.md (Li_75)
+Status: B-Tier analytical derivation; no native verification.

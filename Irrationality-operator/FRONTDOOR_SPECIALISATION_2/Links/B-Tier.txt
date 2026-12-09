@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_73. Historical KH nodes are preserved.
+Names: Li_01–Li_78. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -464,4 +464,35 @@ Li_73 LOCAL_MOBIUS_OFFDIAGONAL_FRONTIER
   Requires: Li_68, Li_71, Li_72, Li_67
   Identity: Unconditional polylogarithmic diagonal, exact off-diagonal growth criterion and conditional finite-region obstruction; cancellation remains open.
   Derivation: URH_LOCAL_MOBIUS_GRAM.md (Li_73)
+  Status: on-paper derivation; not native-verified.
+
+URH direct Mertens energy root: KINGS_LINKS_URH_DIRECT_MERTENS_ENERGY
+Li_74 UNNORMALIZED_RECIPROCAL_HARDY_RECEIVER
+  Requires: Li_63, Li_64, Li_71
+  Identity: Unadjusted finite Mobius polynomial with rational principal-pole removal; all-cutoff Hardy zero-jet obstruction.
+  Derivation: URH_DIRECT_MERTENS_ENERGY.md (Li_74)
+  Status: on-paper derivation; not native-verified.
+
+Li_75 DIRECT_MERTENS_ENERGY_GROWTH_LIMIT
+  Requires: Li_74, Li_64, Li_67
+  Identity: Direct cumulative Mertens L2 energy controls the Hardy receiver, preserving every fixed off-line zero lower bound and exact ordinary growth exponent.
+  Derivation: URH_DIRECT_MERTENS_ENERGY.md (Li_75)
+  Status: on-paper derivation; not native-verified.
+
+Li_76 PREFIX_GRAM_COPRIME_CORE_REDUCTION
+  Requires: Li_75, Li_73
+  Identity: Linear-update finite prefix-energy formula, squarefree diagonal asymptotic, exact gcd decomposition and subpower small-shift/small-core deletions.
+  Derivation: URH_DIRECT_MERTENS_ENERGY.md (Li_76)
+  Status: on-paper derivation; not native-verified.
+
+Li_77 FIXED_MODULUS_MERTENS_VARIANCE
+  Requires: Li_75, Li_76, Li_36
+  Identity: Exact reduced-residue Mertens variance and norm comparability for induced characters, preserving the maximal fixed-family horizontal defect.
+  Derivation: URH_DIRECT_MERTENS_ENERGY.md (Li_77)
+  Status: on-paper derivation; not native-verified.
+
+Li_78 DIRECT_MERTENS_COFINAL_FRONTIER
+  Requires: Li_75, Li_76, Li_77, Li_45
+  Identity: Unconditional conductor-averaged direct Mertens energy at logarithmic finite-horizon scale; fixed-character cofinal subpower provider remains open.
+  Derivation: URH_DIRECT_MERTENS_ENERGY.md (Li_78)
   Status: on-paper derivation; not native-verified.

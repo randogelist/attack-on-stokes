@@ -1,0 +1,6 @@
+Li_76 | PREFIX_GRAM_COPRIME_CORE_REDUCTION
+Package: Links
+Requires: Li_75, Li_73
+Statement: Linear-update finite prefix-energy formula, squarefree diagonal asymptotic, exact gcd decomposition and subpower small-shift/small-core deletions.
+Derivation: ../URH_DIRECT_MERTENS_ENERGY.md (Li_76)
+Status: B-Tier analytical derivation; no native verification.
