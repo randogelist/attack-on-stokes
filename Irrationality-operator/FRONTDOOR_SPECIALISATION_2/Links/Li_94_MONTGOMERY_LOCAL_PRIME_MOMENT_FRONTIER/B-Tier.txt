@@ -1,0 +1,6 @@
+Li_94 | MONTGOMERY_LOCAL_PRIME_MOMENT_FRONTIER
+Package: Links
+Requires: Li_90, Li_91, Li_92, Li_93, Li_81, Li_83, Li_88
+Statement: Explicit near/far prime-wavelet moment provider, centered short-interval receiver and King-code invariance; no conjecture closure.
+Derivation: ../MONTGOMERY_LOCAL_PRIME_MOMENTS.md (Li_94)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

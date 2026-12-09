@@ -1,0 +1,6 @@
+Li_93 | MONTGOMERY_CENTERED_FOUR_PRIME_CORRELATION
+Package: Links
+Requires: Li_89, Li_92, Li_87
+Statement: Exact local signed fourth-moment arithmetic expansion and unconditional control of all atomic terms with at most two distinct primes.
+Derivation: ../MONTGOMERY_LOCAL_PRIME_MOMENTS.md (Li_93)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

@@ -1,0 +1,6 @@
+Li_92 | MONTGOMERY_REDUCED_ORDER_MOMENT_RECEIVER
+Package: Links
+Requires: Li_89, Li_90, Li_91, Li_86
+Statement: Alternative conditional upper receiver with O(log Y/log log Y) near moment order and fixed fourth moments above Y^10; the moment hypotheses remain open.
+Derivation: ../MONTGOMERY_LOCAL_PRIME_MOMENTS.md (Li_92)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

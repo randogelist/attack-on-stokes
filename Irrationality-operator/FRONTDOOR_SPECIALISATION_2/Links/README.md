@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_88`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_94`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -211,3 +211,16 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_86](Li_86_MONTGOMERY_MULTISCALE_SUPREMUM_RECEIVER/B-Tier.txt) | MONTGOMERY_MULTISCALE_SUPREMUM_RECEIVER | Li_84, Li_85, Li_82 |
 | [Li_87](Li_87_MONTGOMERY_SIGNED_TUPLE_CROWDING/B-Tier.txt) | MONTGOMERY_SIGNED_TUPLE_CROWDING | Li_85, Li_86 |
 | [Li_88](Li_88_MONTGOMERY_SIGNED_BLOCK_MOMENT_FRONTIER/B-Tier.txt) | MONTGOMERY_SIGNED_BLOCK_MOMENT_FRONTIER | Li_86, Li_87, Li_81, Li_83 |
+
+## Montgomery local prime moments: Li_89–Li_94
+
+[Local prime-wavelet upper receiver](MONTGOMERY_LOCAL_PRIME_MOMENTS.md) gives exact centered prime windows, vanishing prime-power removal, RH-conditional spectral and mean-square bounds, reduced near moment orders and a fixed fourth-moment far criterion. Repeated atomic prime terms are controlled unconditionally. Genuine signed prime moments, RH and the lower-extremum provider remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_89](Li_89_MONTGOMERY_COMPACT_PRIME_WAVELET/B-Tier.txt) | MONTGOMERY_COMPACT_PRIME_WAVELET | Li_79, Li_82, Li_84 |
+| [Li_90](Li_90_MONTGOMERY_PRIME_POWER_TELESCOPING_REMOVAL/B-Tier.txt) | MONTGOMERY_PRIME_POWER_TELESCOPING_REMOVAL | Li_89, Li_40, Li_60 |
+| [Li_91](Li_91_MONTGOMERY_LOCAL_WAVELET_SPECTRAL_BOUNDS/B-Tier.txt) | MONTGOMERY_LOCAL_WAVELET_SPECTRAL_BOUNDS | Li_89, Li_90, Li_79, Li_80, Li_85 |
+| [Li_92](Li_92_MONTGOMERY_REDUCED_ORDER_MOMENT_RECEIVER/B-Tier.txt) | MONTGOMERY_REDUCED_ORDER_MOMENT_RECEIVER | Li_89, Li_90, Li_91, Li_86 |
+| [Li_93](Li_93_MONTGOMERY_CENTERED_FOUR_PRIME_CORRELATION/B-Tier.txt) | MONTGOMERY_CENTERED_FOUR_PRIME_CORRELATION | Li_89, Li_92, Li_87 |
+| [Li_94](Li_94_MONTGOMERY_LOCAL_PRIME_MOMENT_FRONTIER/B-Tier.txt) | MONTGOMERY_LOCAL_PRIME_MOMENT_FRONTIER | Li_90, Li_91, Li_92, Li_93, Li_81, Li_83, Li_88 |

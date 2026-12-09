@@ -303,3 +303,7 @@ scope-limited construction signal, not proof closure.
 No Lean source, compiler assignment, local Lean/Lake/kernel
 audit, request submission, polling, native pass, final
 certification, database admission or binary publication.
+
+## Successor local prime-wavelet receiver
+
+[Li_89–Li_94](MONTGOMERY_LOCAL_PRIME_MOMENTS.md) translates the signed moment task to compact centered prime windows, removes prime powers, and reduces the moment orders in an alternative upper receiver. The near moments, far signed fourth moment, RH and lower-extremum obligations remain open. No Montgomery closure is claimed.

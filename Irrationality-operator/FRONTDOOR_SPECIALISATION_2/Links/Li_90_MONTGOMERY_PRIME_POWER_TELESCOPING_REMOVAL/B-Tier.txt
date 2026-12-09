@@ -1,0 +1,6 @@
+Li_90 | MONTGOMERY_PRIME_POWER_TELESCOPING_REMOVAL
+Package: Links
+Requires: Li_89, Li_40, Li_60
+Statement: Unconditional prime-power removal with vanishing total error across the entire dyadic grid, plus direct high-band error bound.
+Derivation: ../MONTGOMERY_LOCAL_PRIME_MOMENTS.md (Li_90)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

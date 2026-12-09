@@ -241,6 +241,21 @@
       "donor_source_commit": "ab6ac18bdce49109b2b2639fa199ccda2ca26a93",
       "status": "B_TIER_CONDITIONAL_RECEIVERS_OPEN_SIGNED_MOMENTS",
       "proved": false
+    },
+    {
+      "id": "KINGS_MONTGOMERY_LOCAL_PRIME_MOMENTS",
+      "nodes": [
+        "Li_89",
+        "Li_90",
+        "Li_91",
+        "Li_92",
+        "Li_93",
+        "Li_94"
+      ],
+      "source": "MONTGOMERY_LOCAL_PRIME_MOMENTS.md",
+      "donor_source_commit": "c6aae679a12c21fdbbb52119dc12921ba719650f",
+      "status": "B_TIER_CONDITIONAL_RECEIVERS_OPEN_LOCAL_PRIME_MOMENTS",
+      "proved": false
     }
   ],
   "nodes": [
@@ -1460,6 +1475,97 @@
       "source": "MONTGOMERY_MULTISCALE_MOMENTS.md",
       "source_section": "Li_88",
       "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_89",
+      "title": "MONTGOMERY_COMPACT_PRIME_WAVELET",
+      "requires": [
+        "Li_79",
+        "Li_82",
+        "Li_84"
+      ],
+      "statement": "Exact centered compact prime-window smoothing difference and one-sided finite dyadic telescoping receiver.",
+      "folder": "Li_89_MONTGOMERY_COMPACT_PRIME_WAVELET",
+      "source": "MONTGOMERY_LOCAL_PRIME_MOMENTS.md",
+      "source_section": "Li_89",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_90",
+      "title": "MONTGOMERY_PRIME_POWER_TELESCOPING_REMOVAL",
+      "requires": [
+        "Li_89",
+        "Li_40",
+        "Li_60"
+      ],
+      "statement": "Unconditional prime-power removal with vanishing total error across the entire dyadic grid, plus direct high-band error bound.",
+      "folder": "Li_90_MONTGOMERY_PRIME_POWER_TELESCOPING_REMOVAL",
+      "source": "MONTGOMERY_LOCAL_PRIME_MOMENTS.md",
+      "source_section": "Li_90",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_91",
+      "title": "MONTGOMERY_LOCAL_WAVELET_SPECTRAL_BOUNDS",
+      "requires": [
+        "Li_89",
+        "Li_90",
+        "Li_79",
+        "Li_80",
+        "Li_85"
+      ],
+      "statement": "Under RH, exact smoothed zero spectrum, low-amplitude bound, derivative estimates and far-band mean-square saving.",
+      "folder": "Li_91_MONTGOMERY_LOCAL_WAVELET_SPECTRAL_BOUNDS",
+      "source": "MONTGOMERY_LOCAL_PRIME_MOMENTS.md",
+      "source_section": "Li_91",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_92",
+      "title": "MONTGOMERY_REDUCED_ORDER_MOMENT_RECEIVER",
+      "requires": [
+        "Li_89",
+        "Li_90",
+        "Li_91",
+        "Li_86"
+      ],
+      "statement": "Alternative conditional upper receiver with O(log Y/log log Y) near moment order and fixed fourth moments above Y^10; the moment hypotheses remain open.",
+      "folder": "Li_92_MONTGOMERY_REDUCED_ORDER_MOMENT_RECEIVER",
+      "source": "MONTGOMERY_LOCAL_PRIME_MOMENTS.md",
+      "source_section": "Li_92",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_93",
+      "title": "MONTGOMERY_CENTERED_FOUR_PRIME_CORRELATION",
+      "requires": [
+        "Li_89",
+        "Li_92",
+        "Li_87"
+      ],
+      "statement": "Exact local signed fourth-moment arithmetic expansion and unconditional control of all atomic terms with at most two distinct primes.",
+      "folder": "Li_93_MONTGOMERY_CENTERED_FOUR_PRIME_CORRELATION",
+      "source": "MONTGOMERY_LOCAL_PRIME_MOMENTS.md",
+      "source_section": "Li_93",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_94",
+      "title": "MONTGOMERY_LOCAL_PRIME_MOMENT_FRONTIER",
+      "requires": [
+        "Li_90",
+        "Li_91",
+        "Li_92",
+        "Li_93",
+        "Li_81",
+        "Li_83",
+        "Li_88"
+      ],
+      "statement": "Explicit near/far prime-wavelet moment provider, centered short-interval receiver and King-code invariance; no conjecture closure.",
+      "folder": "Li_94_MONTGOMERY_LOCAL_PRIME_MOMENT_FRONTIER",
+      "source": "MONTGOMERY_LOCAL_PRIME_MOMENTS.md",
+      "source_section": "Li_94",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -1518,6 +1624,9 @@
     "signal": "KINGS_MONTGOMERY_RECEIVER_PREPARED_B_TIER",
     "multiscale_chain": "MONTGOMERY_MULTISCALE_MOMENTS.md",
     "alternative_upper_provider": "KINGS_MONTGOMERY_SIGNED_BLOCK_MOMENTS",
-    "multiscale_signal": "KINGS_MONTGOMERY_MULTISCALE_RECEIVER_STRENGTHENED_B_TIER"
+    "multiscale_signal": "KINGS_MONTGOMERY_MULTISCALE_RECEIVER_STRENGTHENED_B_TIER",
+    "local_prime_moment_chain": "MONTGOMERY_LOCAL_PRIME_MOMENTS.md",
+    "local_prime_moment_upper_provider": "KINGS_MONTGOMERY_LOCAL_PRIME_MOMENTS",
+    "local_prime_moment_signal": "KINGS_MONTGOMERY_LOCAL_PRIME_RECEIVER_STRENGTHENED_B_TIER"
   }
 }

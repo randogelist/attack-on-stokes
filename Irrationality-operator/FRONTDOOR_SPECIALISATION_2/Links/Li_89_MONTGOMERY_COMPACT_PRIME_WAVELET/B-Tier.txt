@@ -1,0 +1,6 @@
+Li_89 | MONTGOMERY_COMPACT_PRIME_WAVELET
+Package: Links
+Requires: Li_79, Li_82, Li_84
+Statement: Exact centered compact prime-window smoothing difference and one-sided finite dyadic telescoping receiver.
+Derivation: ../MONTGOMERY_LOCAL_PRIME_MOMENTS.md (Li_89)
+Status: B-Tier analytical receiver; missing providers open; no native verification.
