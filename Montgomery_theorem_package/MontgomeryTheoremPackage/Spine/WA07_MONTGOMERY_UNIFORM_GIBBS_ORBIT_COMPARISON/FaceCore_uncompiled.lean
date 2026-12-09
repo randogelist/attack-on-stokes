@@ -1,5 +1,5 @@
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceSaturation_uncompiled
-import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.BesselBounds_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.BesselLowerSmallArc_uncompiled
 
 set_option autoImplicit false
 noncomputable section
@@ -56,6 +56,11 @@ average of exp(z cos theta) is at least one.
 -/
 def BesselI0AtLeastOne : Prop :=
   ∀ z : ℝ, 1 ≤ modifiedBesselI0 z
+
+
+/-- The finite Bessel positivity target is theoremic. -/
+theorem besselI0AtLeastOne : BesselI0AtLeastOne :=
+  modifiedBesselI0_ge_one
 
 /--
 Core-restricted Bessel lower bound. Coordinates outside the core are discarded
@@ -130,16 +135,19 @@ theorem faceCoreBesselLower_of_bessel
   rw [hleft, hright] at hsum
   exact hsum
 
+
+/-- The face-core Bessel pressure lower bound has no remaining scalar input. -/
+theorem faceCoreBesselLower :
+    FaceCoreBesselLower :=
+  faceCoreBesselLower_of_bessel besselI0AtLeastOne linearBesselLower
+
 /--
 The theoremic face-saturation route after the core split.
 This proposition names the exact finite/classical obligations and does not add
 another research root.
 -/
 def FaceSaturationSupport : Prop :=
-  BesselI0AtLeastOne ∧
-  LinearBesselLower ∧
-  FaceCoreAsymptotics ∧
-  FaceCoreBesselLower
+  FaceCoreAsymptotics
 
 
 /-- Core mass and entropy asymptotics plus the core Bessel lower bound imply
