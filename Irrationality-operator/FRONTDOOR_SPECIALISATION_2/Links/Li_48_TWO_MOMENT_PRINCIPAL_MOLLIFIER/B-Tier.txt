@@ -1,0 +1,6 @@
+Li_48 | TWO_MOMENT_PRINCIPAL_MOLLIFIER
+Package: Links
+Requires: Li_47
+Statement: Explicit finite two-coefficient normalization matching Mobius on the initial divisors, with zero harmonic moment and prescribed logarithmic moment.
+Derivation: ../URH_CENTERED_VAUGHAN.md (Li_48)
+Status: B-Tier analytical derivation; no native verification.

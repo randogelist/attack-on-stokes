@@ -235,3 +235,7 @@ KINGS_URH_FIXED_BAND_CHAIN_STRENGTHENED_B_TIER is the limited
 paper-construction signal. No Lean compilation, local kernel
 audit, compiler assignment, request, polling, final certification,
 database admission or binary publication.
+
+## Successor actual-arithmetic chain
+
+[Li_47–Li_52](URH_CENTERED_VAUGHAN.md) uses the genuine Mobius–Mangoldt convolution and a two-moment finite normalization to remove Type I and higher prime powers, including exact principal centering. The fixed-character long-prime bilinear bound remains open. Universal RH is not proved.

@@ -1,0 +1,6 @@
+Li_47 | GENUINE_VAUGHAN_TYPE_I_REMOVAL
+Package: Links
+Requires: Li_39, Li_40, Li_46
+Statement: Actual Dirichlet convolution identity and unconditional short-factor estimates for nonprincipal primitive characters.
+Derivation: ../URH_CENTERED_VAUGHAN.md (Li_47)
+Status: B-Tier analytical derivation; no native verification.

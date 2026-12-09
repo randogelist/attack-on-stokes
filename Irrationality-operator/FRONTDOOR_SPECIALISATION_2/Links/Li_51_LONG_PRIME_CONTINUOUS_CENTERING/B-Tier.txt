@@ -1,0 +1,6 @@
+Li_51 | LONG_PRIME_CONTINUOUS_CENTERING
+Package: Links
+Requires: Li_48, Li_49, Li_50
+Statement: Zero harmonic sum of the normalized residual and bounded-cost continuous centering of the remaining prime-only expression.
+Derivation: ../URH_CENTERED_VAUGHAN.md (Li_51)
+Status: B-Tier analytical derivation; no native verification.

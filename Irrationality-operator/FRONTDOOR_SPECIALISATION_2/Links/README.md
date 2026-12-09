@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_46`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_52`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -113,3 +113,16 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_44](Li_44_DIRICHLET_PREFIX_HIGH_FREQUENCY_TAIL/B-Tier.txt) | DIRICHLET_PREFIX_HIGH_FREQUENCY_TAIL | Li_37, Li_38, Li_42 |
 | [Li_45](Li_45_DYADIC_CONDUCTOR_LARGE_SIEVE_HORIZON/B-Tier.txt) | DYADIC_CONDUCTOR_LARGE_SIEVE_HORIZON | Li_35, Li_41, Li_42 |
 | [Li_46](Li_46_FIXED_BAND_ARITHMETIC_FRONTIER/B-Tier.txt) | FIXED_BAND_ARITHMETIC_FRONTIER | Li_43, Li_44, Li_45 |
+
+## URH centered Vaughan strengthening: Li_47–Li_52
+
+[Centered long-prime chain](URH_CENTERED_VAUGHAN.md) uses the actual Mobius–Mangoldt convolution, exact two-moment principal centering, unconditional short-divisor and higher-prime-power removal, and a prime-only long-factor zero-defect criterion. The genuine fixed-character bilinear cancellation and universal analytic coverage remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_47](Li_47_GENUINE_VAUGHAN_TYPE_I_REMOVAL/B-Tier.txt) | GENUINE_VAUGHAN_TYPE_I_REMOVAL | Li_39, Li_40, Li_46 |
+| [Li_48](Li_48_TWO_MOMENT_PRINCIPAL_MOLLIFIER/B-Tier.txt) | TWO_MOMENT_PRINCIPAL_MOLLIFIER | Li_47 |
+| [Li_49](Li_49_EXACT_PRINCIPAL_CENTERED_TYPE_I/B-Tier.txt) | EXACT_PRINCIPAL_CENTERED_TYPE_I | Li_47, Li_48 |
+| [Li_50](Li_50_LONG_PRIME_ONLY_BILINEAR_REDUCTION/B-Tier.txt) | LONG_PRIME_ONLY_BILINEAR_REDUCTION | Li_39, Li_40, Li_49 |
+| [Li_51](Li_51_LONG_PRIME_CONTINUOUS_CENTERING/B-Tier.txt) | LONG_PRIME_CONTINUOUS_CENTERING | Li_48, Li_49, Li_50 |
+| [Li_52](Li_52_COFINAL_LONG_FACTOR_ZERO_DEFECT/B-Tier.txt) | COFINAL_LONG_FACTOR_ZERO_DEFECT | Li_32, Li_39, Li_50, Li_51 |

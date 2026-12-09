@@ -1,0 +1,6 @@
+Li_52 | COFINAL_LONG_FACTOR_ZERO_DEFECT
+Package: Links
+Requires: Li_32, Li_39, Li_50, Li_51
+Statement: Exact transfer of horizontal defect to the long-prime statistic, with cofinal positive-power factor thresholds and explicit open cancellation target.
+Derivation: ../URH_CENTERED_VAUGHAN.md (Li_52)
+Status: B-Tier analytical derivation; no native verification.

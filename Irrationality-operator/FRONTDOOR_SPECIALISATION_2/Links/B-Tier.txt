@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_46. Historical KH nodes are preserved.
+Names: Li_01–Li_52. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -297,4 +297,41 @@ Li_46 FIXED_BAND_ARITHMETIC_FRONTIER
   Requires: Li_43, Li_44, Li_45
   Identity: Diagnostic weight perturbations preserve classical and averaged estimates yet permit power growth; actual fixed-character band estimate remains open.
   Derivation: URH_FIXED_BAND.md (Li_46)
+  Status: on-paper derivation; not native-verified.
+
+URH centered Vaughan root: KINGS_LINKS_URH_CENTERED_VAUGHAN
+Li_47 GENUINE_VAUGHAN_TYPE_I_REMOVAL
+  Requires: Li_39, Li_40, Li_46
+  Identity: Actual Dirichlet convolution identity and unconditional short-factor estimates for nonprincipal primitive characters.
+  Derivation: URH_CENTERED_VAUGHAN.md (Li_47)
+  Status: on-paper derivation; not native-verified.
+
+Li_48 TWO_MOMENT_PRINCIPAL_MOLLIFIER
+  Requires: Li_47
+  Identity: Explicit finite two-coefficient normalization matching Mobius on the initial divisors, with zero harmonic moment and prescribed logarithmic moment.
+  Derivation: URH_CENTERED_VAUGHAN.md (Li_48)
+  Status: on-paper derivation; not native-verified.
+
+Li_49 EXACT_PRINCIPAL_CENTERED_TYPE_I
+  Requires: Li_47, Li_48
+  Identity: Exact principal main-term centering, short-factor error bound, and size/derivative estimates for the actual Type II inner kernel.
+  Derivation: URH_CENTERED_VAUGHAN.md (Li_49)
+  Status: on-paper derivation; not native-verified.
+
+Li_50 LONG_PRIME_ONLY_BILINEAR_REDUCTION
+  Requires: Li_39, Li_40, Li_49
+  Identity: Unconditional removal of higher prime powers at polylogarithmic cost; long-prime bilinear equivalence for every fixed primitive Dirichlet character.
+  Derivation: URH_CENTERED_VAUGHAN.md (Li_50)
+  Status: on-paper derivation; not native-verified.
+
+Li_51 LONG_PRIME_CONTINUOUS_CENTERING
+  Requires: Li_48, Li_49, Li_50
+  Identity: Zero harmonic sum of the normalized residual and bounded-cost continuous centering of the remaining prime-only expression.
+  Derivation: URH_CENTERED_VAUGHAN.md (Li_51)
+  Status: on-paper derivation; not native-verified.
+
+Li_52 COFINAL_LONG_FACTOR_ZERO_DEFECT
+  Requires: Li_32, Li_39, Li_50, Li_51
+  Identity: Exact transfer of horizontal defect to the long-prime statistic, with cofinal positive-power factor thresholds and explicit open cancellation target.
+  Derivation: URH_CENTERED_VAUGHAN.md (Li_52)
   Status: on-paper derivation; not native-verified.

@@ -1,0 +1,6 @@
+Li_50 | LONG_PRIME_ONLY_BILINEAR_REDUCTION
+Package: Links
+Requires: Li_39, Li_40, Li_49
+Statement: Unconditional removal of higher prime powers at polylogarithmic cost; long-prime bilinear equivalence for every fixed primitive Dirichlet character.
+Derivation: ../URH_CENTERED_VAUGHAN.md (Li_50)
+Status: B-Tier analytical derivation; no native verification.

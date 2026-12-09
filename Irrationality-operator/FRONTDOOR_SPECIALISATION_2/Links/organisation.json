@@ -127,6 +127,21 @@
       "donor_source_commit": "400af47a07b533baaf7e35712ca40517ca33a30c",
       "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_FIXED_CHARACTER_BAND",
       "universal_rh_proved": false
+    },
+    {
+      "id": "KINGS_LINKS_URH_CENTERED_VAUGHAN",
+      "nodes": [
+        "Li_47",
+        "Li_48",
+        "Li_49",
+        "Li_50",
+        "Li_51",
+        "Li_52"
+      ],
+      "source": "URH_CENTERED_VAUGHAN.md",
+      "donor_source_commit": "7c3a8da6db0a7e6ca6560fd928a92c51beb28ed6",
+      "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_LONG_PRIME_CANCELLATION",
+      "universal_rh_proved": false
     }
   ],
   "nodes": [
@@ -754,6 +769,88 @@
       "source": "URH_FIXED_BAND.md",
       "source_section": "Li_46",
       "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_47",
+      "title": "GENUINE_VAUGHAN_TYPE_I_REMOVAL",
+      "requires": [
+        "Li_39",
+        "Li_40",
+        "Li_46"
+      ],
+      "statement": "Actual Dirichlet convolution identity and unconditional short-factor estimates for nonprincipal primitive characters.",
+      "folder": "Li_47_GENUINE_VAUGHAN_TYPE_I_REMOVAL",
+      "source": "URH_CENTERED_VAUGHAN.md",
+      "source_section": "Li_47",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_48",
+      "title": "TWO_MOMENT_PRINCIPAL_MOLLIFIER",
+      "requires": [
+        "Li_47"
+      ],
+      "statement": "Explicit finite two-coefficient normalization matching Mobius on the initial divisors, with zero harmonic moment and prescribed logarithmic moment.",
+      "folder": "Li_48_TWO_MOMENT_PRINCIPAL_MOLLIFIER",
+      "source": "URH_CENTERED_VAUGHAN.md",
+      "source_section": "Li_48",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_49",
+      "title": "EXACT_PRINCIPAL_CENTERED_TYPE_I",
+      "requires": [
+        "Li_47",
+        "Li_48"
+      ],
+      "statement": "Exact principal main-term centering, short-factor error bound, and size/derivative estimates for the actual Type II inner kernel.",
+      "folder": "Li_49_EXACT_PRINCIPAL_CENTERED_TYPE_I",
+      "source": "URH_CENTERED_VAUGHAN.md",
+      "source_section": "Li_49",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_50",
+      "title": "LONG_PRIME_ONLY_BILINEAR_REDUCTION",
+      "requires": [
+        "Li_39",
+        "Li_40",
+        "Li_49"
+      ],
+      "statement": "Unconditional removal of higher prime powers at polylogarithmic cost; long-prime bilinear equivalence for every fixed primitive Dirichlet character.",
+      "folder": "Li_50_LONG_PRIME_ONLY_BILINEAR_REDUCTION",
+      "source": "URH_CENTERED_VAUGHAN.md",
+      "source_section": "Li_50",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_51",
+      "title": "LONG_PRIME_CONTINUOUS_CENTERING",
+      "requires": [
+        "Li_48",
+        "Li_49",
+        "Li_50"
+      ],
+      "statement": "Zero harmonic sum of the normalized residual and bounded-cost continuous centering of the remaining prime-only expression.",
+      "folder": "Li_51_LONG_PRIME_CONTINUOUS_CENTERING",
+      "source": "URH_CENTERED_VAUGHAN.md",
+      "source_section": "Li_51",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_52",
+      "title": "COFINAL_LONG_FACTOR_ZERO_DEFECT",
+      "requires": [
+        "Li_32",
+        "Li_39",
+        "Li_50",
+        "Li_51"
+      ],
+      "statement": "Exact transfer of horizontal defect to the long-prime statistic, with cofinal positive-power factor thresholds and explicit open cancellation target.",
+      "folder": "Li_52_COFINAL_LONG_FACTOR_ZERO_DEFECT",
+      "source": "URH_CENTERED_VAUGHAN.md",
+      "source_section": "Li_52",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -780,6 +877,9 @@
     "local_prime_window_signal": "KINGS_URH_LOCAL_PRIME_WINDOW_CHAIN_PREPARED_B_TIER",
     "fixed_band_chain": "URH_FIXED_BAND.md",
     "fixed_band_open_provider": "KINGS_URH_FIXED_BAND_CRITICAL_ENERGY",
-    "fixed_band_signal": "KINGS_URH_FIXED_BAND_CHAIN_STRENGTHENED_B_TIER"
+    "fixed_band_signal": "KINGS_URH_FIXED_BAND_CHAIN_STRENGTHENED_B_TIER",
+    "centered_vaughan_chain": "URH_CENTERED_VAUGHAN.md",
+    "centered_vaughan_open_provider": "KINGS_URH_CENTERED_LONG_PRIME_BILINEAR",
+    "centered_vaughan_signal": "KINGS_URH_CENTERED_VAUGHAN_CHAIN_STRENGTHENED_B_TIER"
   }
 }

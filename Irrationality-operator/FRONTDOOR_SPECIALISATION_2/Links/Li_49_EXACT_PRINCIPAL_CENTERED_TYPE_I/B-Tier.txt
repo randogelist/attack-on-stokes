@@ -1,0 +1,6 @@
+Li_49 | EXACT_PRINCIPAL_CENTERED_TYPE_I
+Package: Links
+Requires: Li_47, Li_48
+Statement: Exact principal main-term centering, short-factor error bound, and size/derivative estimates for the actual Type II inner kernel.
+Derivation: ../URH_CENTERED_VAUGHAN.md (Li_49)
+Status: B-Tier analytical derivation; no native verification.

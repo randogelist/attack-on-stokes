@@ -112,7 +112,7 @@
       "folder": "Links",
       "parent": "KINGS_THEOREM",
       "identity_prefix": "Li_",
-      "identity_range": "Li_01–Li_46",
+      "identity_range": "Li_01–Li_52",
       "target": "Links/B-Tier.txt",
       "organisation": "Links/organisation.json",
       "status": "B_TIER_ANALYTICAL_INDEX_NOT_NATIVE_VERIFIED",
@@ -126,7 +126,8 @@
       "universal_rh_strengthening": "Links/URH_RIESZ_LAGUERRE.md",
       "universal_rh_critical_gram": "Links/URH_CRITICAL_GRAM.md",
       "universal_rh_local_prime_window": "Links/URH_LOCAL_PRIME_WINDOW.md",
-      "universal_rh_fixed_band": "Links/URH_FIXED_BAND.md"
+      "universal_rh_fixed_band": "Links/URH_FIXED_BAND.md",
+      "universal_rh_centered_vaughan": "Links/URH_CENTERED_VAUGHAN.md"
     }
   ]
 }
