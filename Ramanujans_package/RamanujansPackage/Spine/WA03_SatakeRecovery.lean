@@ -7,34 +7,6 @@ open LanglandsAssembly.PoissonLelongTopLevel
 
 namespace RamanujansPackage
 
-/-- WA03a: finite consecutive power-trace block recovery. Group repeated
-parameters, invert the Vandermonde matrix on distinct nonzero parameters,
-then replace the block sum by its maximum times the block length.
-This construction remains to be formalized. -/
-def SatakeBlockRecovery (F : RSFamily) : Prop :=
-  ∀ (π : F.Representation) (v : F.Place π),
-    ∃ (d : ℕ) (A : ℝ), 0 < d ∧ 0 < A ∧
-      ∀ (k : ℕ) (j : Fin (F.satake π v).rank),
-        ∃ r : ℕ, r < d ∧
-          ‖(F.satake π v).alpha j‖ ^ (2 * k) ≤
-            A * traceEnergy (F.satake π v) (k + r)
-
-/-- WA03b: elementary square-root/subexponential cutoff-scale estimate.
-It includes the prime-power index domain for the cutoff receiver. -/
-def PrimePowerScaleEnvelope : Prop :=
-  ∀ (p : ℕ), p.Prime → ∀ (d : ℕ) (ε : ℝ), 0 < ε →
-    ∃ B : ℝ, 0 < B ∧ ∀ k : ℕ, 2 ≤ k →
-      ∀ r : ℕ, r < d →
-        3 ≤ p ^ (k + r) ∧
-        cutoffScale (p ^ (k + r)) ≤
-          B * Real.exp ((k : ℝ) * (Real.log (p : ℝ) / 2 + ε))
-
-def SatakeQuarterGrowth (S : SatakeDatum) : Prop :=
-  ∀ (j : Fin S.rank) (ε : ℝ), 0 < ε →
-    ∃ C : ℝ, 0 < C ∧ ∀ k : ℕ, 2 ≤ k →
-      ‖S.alpha j‖ ^ (2 * k) ≤
-        C * Real.exp ((k : ℝ) * (Real.log S.q / 2 + ε))
-
 /-- Recover the exponent by testing arbitrarily large integral powers.
 There is no power-trace cancellation hypothesis here. -/
 theorem AX_QUARTER_BOUND_OF_RADIAL_GROWTH
@@ -118,7 +90,7 @@ theorem RS_RADIAL_GROWTH_OF_COEFFICIENT_BOUND
         A * traceEnergy (F.satake π v) (k + r) := hrad
     _ ≤ A * ((C + 1) *
         (B * Real.exp ((k : ℝ) * (Real.log (F.prime π v : ℝ) / 2 + ε))) /
-          Real.log (F.prime π v : ℝ) := by
+          Real.log (F.prime π v : ℝ)) := by
       simpa only [mul_div_assoc] using mul_le_mul_of_nonneg_left ht' hA.le
     _ = _ := by ring
 

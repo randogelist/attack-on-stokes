@@ -1,0 +1,67 @@
+{
+  "schema": "ramanujans-axiomatic-spine-v1",
+  "classification": "USER_AUTHORIZED_AXIOMATIC_WIRING_NOT_THEOREM_PROOF",
+  "sourceBasis": "19f849b93f2c3b62a32e5d7e12856b836df3f5d4",
+  "package": "Ramanujans_package",
+  "target": "+RamanujansPackage.Spine.Axiomatic.Main:leanArts",
+  "strictTarget": "+RamanujansPackage:leanArts",
+  "goal": "RamanujansPackage.AHVRPNT_RS_SPECIALISATION",
+  "axioms": [
+    {
+      "name": "WX01_AHVRPNT_TO_WEAK_TEST_BOUND",
+      "from": [
+        "AHVRPNT",
+        "DirichletRSTestTransport F"
+      ],
+      "to": "RSWeakTestBound F"
+    },
+    {
+      "name": "WA01_WEAK_TEST_BOUND_TO_LOCAL_L1",
+      "from": [
+        "RSWeakTestBound F",
+        "RSCompactDuality per safe interval"
+      ],
+      "to": "RSLocalL1Bound F"
+    },
+    {
+      "name": "WA02_LOCAL_L1_TO_COEFFICIENT_BOUND",
+      "from": [
+        "RSLocalL1At D I",
+        "JumpAnalysis D I"
+      ],
+      "to": "RSCoefficientBound D"
+    },
+    {
+      "name": "WA03A_COEFFICIENT_BOUND_TO_RADIAL_GROWTH",
+      "from": [
+        "family coefficient bound",
+        "RSQuadraticReadout F",
+        "SatakeBlockRecovery F",
+        "PrimePowerScaleEnvelope"
+      ],
+      "to": "family SatakeQuarterGrowth"
+    },
+    {
+      "name": "WA03B_RADIAL_GROWTH_TO_QUARTER",
+      "from": [
+        "SatakeQuarterGrowth S"
+      ],
+      "to": "local quarter-power Satake bound"
+    }
+  ],
+  "roots": [
+    "AHVRPNT_RS_SPECIALISATION_EDGE_CLOSURE",
+    "AXIOMATIC_SPINE_NODES",
+    "RAMANUJAN_AX_WA_WX_AXIOMATIC_CLOSURE"
+  ],
+  "actualFamilyCoverage": "OPEN",
+  "providerPremises": "EXPLICIT_NOT_ASSERTED",
+  "targetDeclaredAxiom": false,
+  "ahvrpntDeclaredAxiom": false,
+  "selectedFamilyDeclaredAxiom": false,
+  "strictReceiversPreserved": true,
+  "worker": null,
+  "request": null,
+  "nativeWorkPass": false,
+  "finalCertification": false
+}

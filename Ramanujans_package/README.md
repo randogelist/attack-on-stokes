@@ -46,7 +46,7 @@ See [B-Tier.txt](B-Tier.txt) and
 
 ## Evidence and scope
 
-No new axioms or sorry placeholders are declared in these candidate sources.
+No new axioms or sorry placeholders are declared in the original strict receiver sources.
 The ordinary theorem parameters are unresolved where indicated. Importing
 historical source does not establish that the receiver is free of transitive
 custom axioms; a matching native dependency audit would be needed. No Lean,
@@ -61,3 +61,13 @@ not a theorem of Dirichlet AHVRPNT and not claimed necessary.
 
 Source basis: 894c02aa66263c56e8b026d5817722eb41d6e699.
 Observed workflow provider: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78.
+
+## User-authorized axiom-assisted spine
+
+See [Spine/Axiomatic/README.md](RamanujansPackage/Spine/Axiomatic/README.md).
+The separate target `+RamanujansPackage.Spine.Axiomatic.Main:leanArts`
+uses five named conditional edge axioms to assemble the frozen endpoint and
+downstream quarter-power law. The unresolved family-specific bridge premises
+remain explicit. This is a work-check scaffold, not an unconditional proof,
+not a native pass, and not a replacement for the strict default import.
+Shared bridge definitions are now in Spine/Contracts.lean.

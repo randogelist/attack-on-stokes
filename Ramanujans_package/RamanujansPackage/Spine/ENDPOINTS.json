@@ -65,5 +65,12 @@
   "finalCertification": false,
   "newAxiomDeclarations": false,
   "explicitHistoricalAxiomInvocations": false,
-  "compilerRequest": null
+  "compilerRequest": null,
+  "axiomAssistedSpine": {
+    "status": "PREPARED_NOT_NATIVE_VERIFIED",
+    "target": "+RamanujansPackage.Spine.Axiomatic.Main:leanArts",
+    "register": "Axiomatic/ENDPOINTS.json",
+    "newAxiomDeclarations": 5,
+    "strictScopeUnchanged": true
+  }
 }
