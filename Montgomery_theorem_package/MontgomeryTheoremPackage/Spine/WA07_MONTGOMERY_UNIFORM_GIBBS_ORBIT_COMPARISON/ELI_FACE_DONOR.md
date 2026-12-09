@@ -41,6 +41,24 @@ Therefore each fixed WA07 face-slack regime lies inside Lamzouri's effective-LI 
 
 This is exactly why the WA07 threshold is allowed to depend on the fixed slack r.
 
+## 2A. Tilt-range match
+
+For the PNT reciprocal-zero sequence Lamzouri has A=2, so Proposition 3.1
+allows
+
+  |s| <= c0 * T/log T.
+
+The canonical WA07 face tilt is now
+
+  lambda_T = T/(1+log T),
+
+which lies on exactly this scale (up to the fixed constant c0; a harmless
+fixed factor can be included in the canonical tilt when making the literal
+donor adapter).
+
+This corrects the earlier draft tilt T log T, which was unnecessarily strong
+and outside the ELI MGF theorem's range.
+
 ## 3. Coefficient match
 
 The canonical WA07 positive face uses Fejer weights
