@@ -1,0 +1,400 @@
+ATTACK-ON-STOKES CURRENT ENDPOINT TIER REGISTER — SUPPLEMENT 03
+VERSION: 1.0
+BRANCH: main
+BASE REGISTER: ENDPOINTS_BY_TIER_CURRENT.txt
+SUPPLEMENT 01: ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_01.txt
+SUPPLEMENT 02: ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt
+SOURCE SNAPSHOT OBSERVED THROUGH: 47dbaee54c7a58937c6d5751ff34b73298c07def
+PROJECT-WIDE INDEX OBSERVED THROUGH: f78ea0944d9321f3c5bfa811402a0fa5a7670695
+PROVIDER OBSERVED: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+ACTIVE MASTERPACKAGE: V33 checked conditional frontier / V40 source-only candidate
+PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS
+
+PURPOSE
+=======
+
+This file continues the numbering of the base register and Supplements 01–02.
+It records principal endpoint roots introduced or materially restructured after
+Supplement 02:
+
+  - MasterPackage V33–V40;
+  - the moving-test and quarter-gap Twin Prime routes;
+  - the strengthened Hardy–Littlewood Type-II/Gram/resonance spine;
+  - Montgomery / AM128;
+  - the Apéry zeta(5) certificate spine;
+  - the Universal Prime Monster package;
+  - Montgomery strong-ELI obstruction and arithmetic-rigidity links.
+
+This is an append-only principal-endpoint delta, not an exhaustive theorem
+census. The canonical project-wide navigation layer is:
+
+  endpoints/README.md
+  endpoints/PROJECT_WIDE_ENDPOINT_INDEX.json
+
+Package-local current source and live manifests own leaf declarations. The
+four tier labels retain exactly the meanings fixed by the base register:
+
+  1. A-Tier unconditional
+  2. A-Tier - not sure if
+  3. A-Tier soft
+  4. B-Tier but A-Tierable within our scope
+
+A tier label is a mathematical/dependency classification. It does not by itself
+establish a native work pass, final certification, database admission, or
+published theorem binary. An equivalence does not inhabit either side. A
+receiver does not manufacture its AX, WA, WX, uniformity, recurrence, or
+compactness inputs.
+
+EVIDENCE MARKERS
+================
+
+  CERTIFIED_EXACT_REVISION  exact final certification/database record exists.
+  WORK_PASS_EXACT_REVISION  request-bound native work pass at the named source.
+  CURRENT_SOURCE            declaration is visible on current main.
+  PREPARED_UNVERIFIED       source is present without a matching current pass.
+  UNKNOWN_REQUEST_RESULT    a request exists without terminal request-bound
+                            evidence.
+  B_TIER_DERIVATION         paper derivation or isolated formal architecture.
+
+
+==========================================================================
+1. A-TIER UNCONDITIONAL — CONTINUED
+==========================================================================
+
+No additional endpoint is promoted into this class in Supplement 03.
+
+The numbering therefore remains AU-001 through AU-042. Several finite
+identities and source-level reductions below may be unconditional internally,
+but their displayed package conclusions either lack consolidated current
+verification or remain conditional receivers. They are classified accordingly.
+
+
+==========================================================================
+2. A-TIER - NOT SURE IF — CONTINUED
+==========================================================================
+
+[AN-054] AttackOnTPC finite logarithmic-dual construction
+  Principal declarations:
+    AttackOnTPC.FiniteDual.exists_cosine_dual
+    AttackOnTPC.FiniteDual.exists_logarithmic_test_family
+    AttackOnTPC.LOGARITHMIC_FINITE_DUAL_INVERSION
+  Source:
+    attack-on-tpc/AttackOnTPC.lean
+    attack-on-tpc/TRANSLATION_DUAL_FRONTIER.md
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  A prime-independent compact test family is constructed by finite translation
+  annihilators and exactly isolates the finite logarithmic frequency registry.
+  Boundary: exact finite inversion supplies neither moving-test convergence nor
+  a cofinal positive shifted-pair margin.
+
+[AN-055] AttackOnTPC exact quarter-gap prime detector
+  Principal declarations:
+    AttackOnTPC.QuarterGap.spectralRatio_sub_defect
+    AttackOnTPC.QuarterGap.coordinateScore_pos_iff
+    AttackOnTPC.QuarterGap.TPC_OF_COFINAL_QUARTER_GAP
+    AttackOnTPC.QuarterGap.TPC_IFF_COFINAL_QUARTER_GAP_OF_ACCURACY
+  Source:
+    attack-on-tpc/AttackOnTPC/QuarterFrontier.lean
+    attack-on-tpc/QUARTER_GAP_CONDITIONED_GRAM_FRONTIER.md
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  The literal von Mangoldt ratio has an exact prime/nonprime quarter gap, and a
+  cofinal positive pair score implies Twin Primes.
+  Boundary: fixed-test AHVRPNT, exact inversion, and uniform coordinate
+  accuracy do not by themselves establish cofinal pair-score positivity.
+
+[AN-056] MasterPackage provider-free single-Herglotz normal form V40
+  Principal declaration:
+    MasterPackage.ProviderFreeSingleHerglotzV40.
+      MASTER_AHVR_IFF_PROVIDER_FREE_SINGLE_HERGLOTZ
+  Source:
+    sieg-und-heil/MasterPackage/ProviderFreeSingleHerglotzV40_uncompiled.lean
+    sieg-und-heil/MasterPackage/CurrentTopDownAuditV40_uncompiled.lean
+    sieg-und-heil/CANONICAL.md
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  Four retained intrinsic master coordinates are packed into one positive
+  interior Herglotz root without an external enumeration or interpolation
+  series provider.
+  Boundary: the file is deliberately source-only/uncompiled, and the root
+  encodes the retained arithmetic laws rather than proving them independently.
+
+
+==========================================================================
+3. A-TIER SOFT — CONTINUED
+==========================================================================
+
+[AS-059] MasterPackage V33 native-stripping conditional closure
+  Principal declarations:
+    MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33
+    NATIVE_CAYLEY_MASTER_PACKAGE_THREE_SECTOR_GP_PUBLIC_CONDITIONAL_CLOSURE_V33
+    NATIVE_CAYLEY_MASTER_FRONTIER_NATIVE_STRIPPING_V33_CLOSES
+  Source:
+    sieg-und-heil/MasterPackage/NativeStrippingFrontdoorV33.lean
+    sieg-und-heil/MasterPackage/CurrentTopDownAuditV33.lean
+    sieg-und-heil/CANONICAL.json
+  Evidence: CURRENT_SOURCE; exact source-bound work evidence, where present, is
+  owned by the package-local canonical ledger.
+  The six-sector package is reconstructed from the reduced zero-line,
+  affine-correlation, and Goldbach GP root together with the visible
+  representation data; affine-tail and twin coordinates are reconstructed by
+  the prime-power-stripping chain.
+  Boundary: the theorem does not inhabit the three retained root sectors.
+
+[AS-060] AHVRPNT sharp-cutoff master receiver
+  Principal declarations:
+    LanglandsAssembly.AHVRPNTSharpCutoff.
+      AHVRPNT_SHARP_CUTOFF_MASTER_CLOSURE
+    LanglandsAssembly.AHVRPNTSharpCutoff.
+      REGISTERED_AHVRPNT_SHARP_CUTOFF_MASTER_CLOSURE
+    LanglandsAssembly.AHVRPNTSharpCutoff.
+      AHVRPNT_NATIVE_DUALITY_MASTER_CLOSURE
+  Source:
+    langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffMaster.lean
+    langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean
+  Evidence: CURRENT_SOURCE.
+  The standing literal sharp-reconstruction hypothesis feeds primitive GRH,
+  the registered Dedekind/Grand/Universal RH chain, PLSI conservation, and the
+  Ramanujan receiver when all explicit adapters and family bridges are supplied.
+  Boundary: AHVRPNT_UNCONDITIONAL is a visible standing axiom in the current
+  source; the receiver does not prove that input or the remaining adapters.
+
+[AS-061] Twin Prime moving-coordinate and quarter-gap receivers
+  Principal declarations:
+    AttackOnTPC.AHVRPNT_GP_SHIFTED_SPECTRAL_MARGIN_2
+    AttackOnTPC.AHVRPNT_GP_GGH_TPC_COORDINATE_FRONTIER
+    AttackOnTPC.QuarterGap.AHVRPNT_GP_GGH_TPC_QUARTER_FRONTIER
+  Source:
+    attack-on-tpc/AttackOnTPC.lean
+    attack-on-tpc/AttackOnTPC/QuarterFrontier.lean
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED.
+  Exact finite dual inversion plus the literal AHVRPNT hypothesis yields Twin
+  Primes once a moving cofinal shifted margin, coordinate margin, or quarter-gap
+  provider is supplied.
+  Boundary: fixed-test reconstruction does not manufacture any moving provider.
+
+[AS-062] Strengthened Hardy–Littlewood reduction chain
+  Principal sources:
+    StrengthenedTypeIIFrontier.lean
+    StrengthenedBilinearOperatorFrontier.lean
+    StrengthenedGramMatrixFrontier.lean
+    StrengthenedGramEntryFrontier.lean
+    StrengthenedOscillatoryCellFrontier.lean
+    StrengthenedDifferencedCellFrontier.lean
+    StrengthenedPhaseIncrementFrontier.lean
+    StrengthenedResidueMultiplicityFrontier.lean
+    StrengthenedCongruenceFiberFrontier.lean
+  Package:
+    attack-on-hardy-littlewood/AttackOnHardyLittlewood
+  Evidence: CURRENT_SOURCE / PREPARED_UNVERIFIED for the consolidated chain.
+  The pair Hardy–Littlewood receiver is lowered through Vaughan decomposition,
+  Type-II dispersion, bilinear and Gram control, oscillatory cells,
+  differencing, phase resonance, residue multiplicity, and affine congruence
+  fibers.
+  Boundary: every conversion theorem preserves explicit WX work packets; the
+  chain does not supply the analytic decay, phase count, or global margin.
+
+
+==========================================================================
+4. B-TIER BUT A-TIERABLE WITHIN OUR SCOPE — CONTINUED
+==========================================================================
+
+[BA-068] MasterPackage V34 affine singular-series and normalized-correlation reduction
+  Source:
+    sieg-und-heil/MasterPackage/AffineSingularSeriesConvergenceV34_uncompiled.lean
+    sieg-und-heil/MasterPackage/AffineNativeProviderV34_uncompiled.lean
+  Evidence: B_TIER_DERIVATION / PREPARED_UNVERIFIED.
+  Complete the large-prime root count, Euler-factor O(p^-2) estimate, absolute
+  product convergence, positivity, and prime-power stripping so that full
+  affine Hardy–Littlewood is reduced to the normalized affine correlation
+  limit.
+  Boundary: initial finite arithmetic stages do not establish the final
+  convergence provider or the correlation limit.
+
+[BA-069] Twin Prime critical moving-test margin
+  Neutral target forms:
+    AttackOnTPC.MovingMarginProvider
+    AttackOnTPC.CoordinateMarginProvider
+    AttackOnTPC.QuarterGap.QuarterGapProvider
+  Evidence: B_TIER_DERIVATION.
+  Prove the required cofinal moving-window spectral positivity for the exact
+  logarithmic dual family, with quantitative norm and frequency control.
+  Boundary: this is the essential arithmetic correlation content; fixed-test
+  AHVRPNT convergence and finite dual inversion are insufficient.
+
+[BA-070] Hardy–Littlewood Type-II / resonance / congruence-fiber estimates
+  Open inputs include:
+    WX_BLOCK_TYPE_II_DISPERSION
+    WX_BLOCK_BILINEAR_OPERATOR_DECAY
+    WX_BLOCK_OFFDIAGONAL_GRAM_DECAY
+    WX_CELL_OSCILLATORY_CANCELLATION
+    WX_SHIFTED_CELL_CORRELATION_DECAY
+    WX_RESONANT_PHASE_INCREMENT_COUNT
+    WX_PHASE_RESIDUE_MULTIPLICITY
+    WX_PHASE_AFFINE_CONGRUENCE
+    and their global decay margins.
+  Evidence: B_TIER_DERIVATION.
+  Supply the quantitative estimates required by the existing theoremic
+  reduction chain for every admitted affine pair.
+  Boundary: interface closure or a compiled prebuild does not inhabit these
+  analytic and arithmetic providers.
+
+[BA-071] Montgomery / AM128 three-WX conditional architecture
+  Canonical register:
+    Montgomery/B-Tier.txt
+  Target:
+    universal graded sharp Montgomery PNT extremal law with constant
+    |M0(c)|/(2*pi).
+  Frozen hypotheses:
+    AX_AHVRPNT
+    AX_RH
+  Canonical WX obligations:
+    WX_AHVR_BESSEL_LATTICE_FACTORISATION(c)
+    WX_UNIFORM_EXPLICIT_FORMULA_TAIL(c)
+    WX_BLOCK_EXTREMAL_RECURRENCE(c)
+  Evidence: B_TIER_DERIVATION.
+  Boundary: the file is a non-circular conditional specification only; it
+  contains no Lean proof, native pass, or AX/WX promotion.
+
+[BA-072] WX_AHVR_BESSEL_LATTICE_FACTORISATION(c)
+  Evidence: B_TIER_DERIVATION.
+  Construct a local moving-window Bessel-lattice factorization for the full
+  terminal spectral profile, uniform in the critical Laplace range, both signs,
+  and all cross-scale interactions, strong enough to give the sharp upper
+  envelope.
+  Boundary: a coordinatewise Bessel expansion or long-time limiting
+  distribution is insufficient for the maximal law.
+
+[BA-073] WX_UNIFORM_EXPLICIT_FORMULA_TAIL(c)
+  Evidence: B_TIER_DERIVATION.
+  Prove uniform local-sup equivalence between the normalized prime error and
+  the terminal spectral profile, including truncation, positive smoothing,
+  jump-stable unsmoothing, prime-power transfer, archimedean terms, and the
+  complete terminal tail.
+  Boundary: pointwise or averaged explicit-formula control does not provide the
+  required every-cell uniformity.
+
+[BA-074] WX_BLOCK_EXTREMAL_RECURRENCE(c)
+  Evidence: B_TIER_DERIVATION.
+  Establish positive and negative weighted phase recurrence within the horizon
+  H <= t <= exp(H^(1+epsilon)), with defect o((log H)^2) and the exact weighted
+  mass |M0(c)|(log H)^2/(2*pi).
+  Boundary: qualitative independence, uneffective Kronecker recurrence, or a
+  limiting phase distribution does not supply the required horizon.
+
+[BA-075] Montgomery local-moment and connected-correlation donor ladder
+  Principal sources:
+    Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/
+      MONTGOMERY_LOCAL_FOURTH_MOMENT.md
+    Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/
+      MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md
+    Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/
+      MONTGOMERY_CENTERED_HL_AGGREGATE.md
+  Evidence: B_TIER_DERIVATION.
+  Local fourth/fractional moments, connected fourth cumulants, moving
+  Hardy–Littlewood aggregates, Wick defects, and large-value energy are
+  alternative upper-side donors beneath BA-072.
+  Boundary: these donor normal forms are not additional top-level AX/WX inputs
+  and are not proved by fixed-pattern Hardy–Littlewood convergence.
+
+[BA-076] Montgomery strong-ELI obstruction and arithmetic-rigidity comparison
+  Principal sources:
+    Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/
+      MONTGOMERY_STRONG_ELI_OBSTRUCTION.md
+    Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/
+      MONTGOMERY_ARITHMETIC_RIGIDITY.md
+  Evidence: B_TIER_DERIVATION.
+  The abstract countermodel separates strong ELI/fixed-order local statistics
+  from the sharp upper envelope. Exact atomic, monotonicity, and quantitative
+  near-monotonicity results isolate an alternative comparison/stability route.
+  Boundary: no sharp comparison spectrum or quantitative arithmetic
+  monotonicity provider is supplied.
+
+[BA-077] APERY_ZETA_5 independent linear-form certificate spine
+  Canonical registers:
+    APERY_ZETA_5/README.md
+    APERY_ZETA_5/B-Tier.txt
+    APERY_ZETA_5/INDEX.json
+  Evidence: B_TIER_DERIVATION / PREPARED_UNVERIFIED.
+  Assemble the zeta(5) linear-form, denominator, approximation, and finite
+  certificate interfaces into an explicit independent package.
+  Boundary: assembly readiness, denominator exclusion over a finite range, and
+  conditional certificate receivers do not establish irrationality of zeta(5).
+
+[BA-078] Universal Prime Monster theorem package
+  Canonical register:
+    Irrationality-operator/UNIVERSAL_PRIME_MONSTER_THEOREM/organisation.json
+  Evidence: B_TIER_DERIVATION / PREPARED_UNVERIFIED.
+  Assemble the universal prime-fibre, density, recurrence, and Lucas–Lehmer
+  optimality architecture across its indexed native subpackages.
+  Boundary: successful submodule builds, flattened dependency counts, or AX
+  interface checks do not certify the full Monster capstone or its literature
+  optimality claim.
+
+
+==========================================================================
+5. COMBINED REGISTER SUMMARY
+==========================================================================
+
+Combined conceptual register through Supplement 02:
+  A-Tier unconditional:                         42
+  A-Tier - not sure if:                         53
+  A-Tier soft:                                  58
+  B-Tier but A-Tierable within our scope:       67
+  Prior combined total:                        220
+
+Supplement 03 additions:
+  A-Tier unconditional:                          0
+  A-Tier - not sure if:                          3
+  A-Tier soft:                                   4
+  B-Tier but A-Tierable within our scope:       11
+  Supplement 03 total:                          18
+
+Combined conceptual register through Supplement 03:
+  A-Tier unconditional:                         42
+  A-Tier - not sure if:                         56
+  A-Tier soft:                                  62
+  B-Tier but A-Tierable within our scope:       78
+  Combined total:                              238
+
+These are curated principal-endpoint records, not an exhaustive count of all
+Lean declarations, paper identities, or nested package files.
+
+
+==========================================================================
+6. EXPLICIT NON-PROMOTION ADDITIONS
+==========================================================================
+
+This supplement does not promote:
+
+  - V40 source-only Herglotz equivalence into a compiled theorem or an
+    inhabitant of the master root;
+  - the V33 conditional closure into a proof of its retained zero-line,
+    affine-correlation, or Goldbach sectors;
+  - fixed-test AHVRPNT into moving-test uniformity;
+  - finite logarithmic dual inversion, coordinate accuracy, or a quarter-gap
+    detector into cofinal Twin Prime positivity;
+  - the strengthened Hardy–Littlewood interfaces into their Type-II, Gram,
+    oscillatory, phase-resonance, residue, congruence, or global-margin inputs;
+  - the Montgomery selector/Wick/moment normal forms into a proof of any of the
+    three canonical Montgomery WX obligations;
+  - Strong ELI into the sharp Montgomery upper envelope;
+  - the Montgomery B-Tier architecture into Lean source, a native work pass,
+    final certification, database admission, or theorem publication;
+  - the Apéry zeta(5) certificate architecture into irrationality of zeta(5);
+  - Universal Prime Monster submodule results into the full capstone;
+  - any historical or source-bound native pass to a newer source revision.
+
+
+==========================================================================
+7. EXECUTION AND EVIDENCE BOUNDARY
+==========================================================================
+
+This supplement was produced by static repository inspection only.
+
+No assistant-local Lean, Lake, or kernel command was run.
+No explicit hashing was performed.
+No worker was assigned.
+No compile request was created.
+No existing request was polled, restarted, or reclassified.
+No provider pin was changed.
+No project goal was changed.
+No evidence class was promoted by creation of this documentation file.
