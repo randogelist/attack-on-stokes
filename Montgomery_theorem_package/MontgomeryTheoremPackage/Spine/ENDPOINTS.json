@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -118,7 +118,11 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellTupleFrontier_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceSaturation_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/EXACT_RELATION_MIXING_SPLIT.md",
-      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ELI_FACE_DONOR.md"
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ELI_FACE_DONOR.md",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/UpperSmoothing_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/CRITICAL_MOVING_WICK_DONOR.md",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_F_POSITIVE_FACE/B-Tier.txt",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H_CRITICAL_HIGH_SHELL_OFF_DIAGONAL/B-Tier.txt"
     ],
     "open_leaf": "WA07-H_CRITICAL_HIGH_SHELL_OFF_DIAGONAL_SIGNED_LOSS",
     "source_status": "prepared_uncompiled",
@@ -152,7 +156,24 @@
         "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ELI_FACE_DONOR.md",
         "note": "ELI is unproved; this does not discharge WA07 unconditionally."
       }
-    }
+    },
+    "internal_subspines": [
+      {
+        "id": "WA07-F",
+        "name": "FIXED_SLACK_POSITIVE_FACE_GIBBS_SATURATION",
+        "status": "conditional_donor_identified",
+        "path": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_F_POSITIVE_FACE/B-Tier.txt",
+        "donor": "Lamzouri effective linear independence MGF comparison",
+        "capstone_input": false
+      },
+      {
+        "id": "WA07-H",
+        "name": "CRITICAL_HIGH_SHELL_OFF_DIAGONAL_SIGNED_LOSS",
+        "status": "open_research_leaf",
+        "path": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H_CRITICAL_HIGH_SHELL_OFF_DIAGONAL/B-Tier.txt",
+        "capstone_input": false
+      }
+    ]
   },
   "active_chain": [
     "AX02_RH + WA07",
