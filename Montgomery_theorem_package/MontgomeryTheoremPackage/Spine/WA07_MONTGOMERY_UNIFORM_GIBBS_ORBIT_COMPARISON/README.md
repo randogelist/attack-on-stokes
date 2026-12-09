@@ -50,3 +50,31 @@ CRITICAL_DIRECTIONAL_BESSEL_RELATION_ZERO_LOSS
 ```
 
 All other listed WA07 subgoals are finite/theorem-port or receiver work.
+
+
+## Refined proof frontier
+
+Additional prepared sources:
+
+- `CriticalScale_uncompiled.lean` — fixed-slack critical time exponents and double-log conversion.
+- `RelationLattice_uncompiled.lean` — exact integer relations and quarter-phase compatibility.
+- `SectorProjections_uncompiled.lean` — exact decomposition of canonical WA07 into upper and fixed-slack face laws.
+- `HighShellMoment_uncompiled.lean` — critical growing even-moment target.
+- `HighShellTupleFrontier_uncompiled.lean` — matched-multiset / signed off-diagonal tuple decomposition.
+- `FaceSaturation_uncompiled.lean` — deterministic torus-saturation target and face receiver.
+- `EXACT_RELATION_MIXING_SPLIT.md` — exact-relation versus near-relation/mixing decomposition.
+- `ELI_FACE_DONOR.md` — fixed-slack Lamzouri ELI MGF donor calibration.
+
+The current narrowest research leaf is:
+
+```text
+WA07-H_CRITICAL_HIGH_SHELL_OFF_DIAGONAL_SIGNED_LOSS
+```
+
+The positive-face sector has a known conditional ELI donor at tilt
+`H/log H` and block scale `exp(H^(1+1/(r+1)))` for each fixed slack
+`r`. This does not make WA07 unconditional because ELI is itself open.
+
+The high-shell leaf requires growing moment/order
+`k_h ~ log(Y h)`. Current fixed-order prime-uniformity results do not supply
+this moving-order estimate.
