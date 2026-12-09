@@ -2,18 +2,38 @@
 
 ## Project-wide endpoint navigation
 
-Use the canonical navigation layer before traversing specialized endpoint
+Use the canonical authority layer before traversing specialized endpoint
 families:
 
 ```text
 endpoints/README.md
 endpoints/PROJECT_WIDE_ENDPOINT_INDEX.json
+endpoints/PROJECT_WIDE_ROOT_ENDPOINTS.json
+endpoints/PROJECT_WIDE_ENDPOINT_INDEX.schema.json
 ```
 
 The human index records precedence, package ownership and evidence boundaries.
-The machine companion indexes canonical register surfaces rather than copying
-every leaf theorem. Package-local live manifests remain authoritative for their
-own declarations.
+The authority index maps every current package family to its canonical status,
+register and source surfaces. The principal-root inventory gives at least one
+explicit top-level endpoint for every authority family while leaving detailed
+leaf declarations in package-local manifests. The JSON schema fixes the static
+shape of both machine indexes.
+
+For a repository-local static consistency check, use:
+
+```text
+python3 -I -B endpoints/validate_project_wide_endpoint_index.py
+```
+
+The validator reads repository files only. It checks paths, family/root IDs,
+status vocabulary, root coverage, dependency references and cycles, and the
+single frozen project-goal root. It does not run Lean, Lake, a kernel audit,
+hashing, Git, network access, worker operations, compilation, certification,
+or publication.
+
+Package-local current source and live manifests remain authoritative for their
+own declarations. The project-wide indexes route discovery and detect registry
+drift; they do not replace the leaf registers.
 
 ## Routine reparse
 
@@ -24,6 +44,7 @@ README.md
 PROJECT_GOAL.txt
 endpoints/README.md
 endpoints/PROJECT_WIDE_ENDPOINT_INDEX.json
+endpoints/PROJECT_WIDE_ROOT_ENDPOINTS.json
 B-Tier-Lean-Tree-Mirror/README.md
 B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean
 endpoints/MMSM_ENDPOINTS.json
