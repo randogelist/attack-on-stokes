@@ -1,0 +1,52 @@
+{
+  "schema": "attack-on-stokes-endpoint-tier-register-navigation-v1",
+  "version": "1.0.0",
+  "branch": "main",
+  "classification": "STATIC_MACHINE_NAVIGATION_COMPANION",
+  "human_register": "A_TIER/ENDPOINT_TIER_REGISTER.txt",
+  "current_global_register": "ENDPOINTS_BY_TIER_CURRENT.txt",
+  "supplements": [
+    "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_01.txt",
+    "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt",
+    "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt",
+    "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt"
+  ],
+  "primary_classes": [
+    "A-Tier unconditional",
+    "A-Tier - not sure if",
+    "A-Tier soft",
+    "B-Tier but A-Tierable within our scope"
+  ],
+  "overlay_statuses": [
+    "AX-LIVE",
+    "AX-PACKAGE",
+    "WA-OPEN",
+    "WX-OPEN",
+    "ID-CLOSED",
+    "ID-ADAPTER",
+    "NATIVE-OPEN",
+    "TARGET",
+    "HISTORICAL",
+    "CERTIFIED"
+  ],
+  "evidence_markers": [
+    "CERTIFIED_EXACT_REVISION",
+    "WORK_PASS_EXACT_REVISION",
+    "CURRENT_SOURCE",
+    "PREPARED_UNVERIFIED",
+    "UNKNOWN_REQUEST_RESULT",
+    "B_TIER_DERIVATION"
+  ],
+  "precedence": [
+    "current source and package-local live manifests",
+    "current machine-readable family registers",
+    "current human-readable family registers",
+    "current global tier register and supplements",
+    "historical exact-source evidence"
+  ],
+  "nonclaims": [
+    "This navigation companion does not duplicate every endpoint row.",
+    "This file establishes no Lean work pass, final certification, database admission, or publication.",
+    "An equivalence does not inhabit either side and a receiver does not manufacture its providers."
+  ]
+}
