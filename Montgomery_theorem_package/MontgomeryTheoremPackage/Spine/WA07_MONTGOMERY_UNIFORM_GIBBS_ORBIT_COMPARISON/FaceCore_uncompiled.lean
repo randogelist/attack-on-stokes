@@ -11,12 +11,20 @@ namespace Spine
 namespace WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 
 /--
-Core coordinates for the face pressure: ordinates below the critical tilt.
-On this subset lambda*w_gamma is at least order one away from the Fejer edge.
+A thinner Bessel core.  The cutoff
+
+  U_T = T/(1+|log T|)^3
+
+still has log U_T / log T -> 1, so it retains the full leading reciprocal
+mass, while its zero count is only O(T/log^2 T).  This makes the accumulated
+Bessel entropy visibly lower order at the critical tilt lambda_T~T/log T.
 -/
+def faceCoreHeight (H : ℕ) : ℝ :=
+  faceHeight H / (faceLogScale H) ^ 3
+
 def faceCoreIndex
     (H : ℕ) (i : Fin (positiveFaceWeightedPacket H).n) : Prop :=
-  (positiveFaceWeightedPacket H).frequency i ≤ faceTilt H
+  (positiveFaceWeightedPacket H).frequency i ≤ faceCoreHeight H
 
 /-- Reciprocal-zero mass carried by the face core. -/
 def faceCoreMass (H : ℕ) : ℝ :=
@@ -36,7 +44,7 @@ def faceCoreEntropy (H : ℕ) : ℝ :=
 /--
 Classical zero-count/mass target for the critical face core.
 
-The first line says zeros below T/log T retain the full leading reciprocal
+The first line says zeros below T/(log T)^3 retain the full leading reciprocal
 mass. The second says the accumulated Bessel entropy correction is lower
 order than lambda*(log T)^2.
 -/
