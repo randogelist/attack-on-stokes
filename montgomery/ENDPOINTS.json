@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-montgomery-endpoints-v1",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
@@ -321,15 +321,23 @@
     "formal_source": [
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/Definitions_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/Endpoint_uncompiled.lean",
-      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualZetaPackets_uncompiled.lean"
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualZetaPackets_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/BesselBounds_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PhaseDefects_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PressureReceivers_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/UpperPersistence_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/RELATION_ZERO_LOSS.md",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/BESSEL_GRAM_NORMAL_FORM.md"
     ],
-    "open_leaf": "CRITICAL_DIRECTIONAL_BESSEL_RELATION_ZERO_LOSS",
+    "open_leaf": "WA07_BESSEL_GRAM_FREE_ENERGY_ZERO_LOSS",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
       "positive_face": "blockPressure >= torusPressure - o(scale)"
     },
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
-    "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity"
+    "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
+    "equivalent_open_leaf": "CRITICAL_DIRECTIONAL_BESSEL_RELATION_ZERO_LOSS",
+    "normal_form": "directional logarithmic zero loss of the canonical Bessel Gibbs vector Rayleigh quotient"
   }
 }
