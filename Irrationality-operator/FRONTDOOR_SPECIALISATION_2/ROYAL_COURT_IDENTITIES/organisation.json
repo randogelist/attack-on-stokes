@@ -263,5 +263,37 @@
     ],
     "native_work_pass": false,
     "final_certification": false
+  },
+  "cs04_candidate_batch": {
+    "source_commit": "96f19960c882984de9562563163c7eb8b839cba1",
+    "state": "PREPARED_UNCOMPILED",
+    "analytic": {
+      "path": "CS04_PERFECT_ALGEBRAIC_INDEPENDENCE/supplication_02/AnalyticExtraction.lean",
+      "declaration": "cs04_analyticCantor_native",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS04_PERFECT_ALGEBRAIC_INDEPENDENCE.supplication_02.AnalyticExtraction:leanArts",
+      "explicit_research_inputs": [],
+      "native_result": "UNKNOWN",
+      "admission": "NOT_SUBMITTED"
+    },
+    "fusion": {
+      "path": "CS04_PERFECT_ALGEBRAIC_INDEPENDENCE/supplication_03/FiniteRectangleFusion.lean",
+      "declaration": "cs04_refine_finite",
+      "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS04_PERFECT_ALGEBRAIC_INDEPENDENCE.supplication_03.FiniteRectangleFusion:leanArts",
+      "remaining": [
+        "countable scheduling of all nonzero finite-block polynomials",
+        "nested disjoint compact Cantor level recursion",
+        "distinct-branch finite-support reindexing into polynomial block constraints"
+      ],
+      "native_result": "UNKNOWN",
+      "admission": "NOT_SUBMITTED"
+    },
+    "root_candidate": {
+      "declaration": "KINGS_CARDINAL_SPECTRUM_THEOREM_of_fusion_provider",
+      "explicit_research_inputs": [
+        "CS04PerfectFusion K"
+      ],
+      "state": "PREPARED_UNCOMPILED",
+      "admission": "NOT_SUBMITTED"
+    }
   }
 }
