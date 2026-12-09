@@ -9,6 +9,9 @@ Prepared source:
   and the single uniform comparison proposition.
 - `Endpoint_uncompiled.lean` — exact WA07 facade with no opaque target-supply
   field.
+- `ActualZetaPackets_uncompiled.lean` — actual Mathlib critical-line zeta zeros,
+  analytic-multiplicity occurrences, signed high-shell packets, Fejér
+  positive-face packets, and the concrete canonical WA07 family.
 - `B-Tier.txt` — indexed upper, recurrence, Bessel-relation, and Master donor
   derivations.
 
