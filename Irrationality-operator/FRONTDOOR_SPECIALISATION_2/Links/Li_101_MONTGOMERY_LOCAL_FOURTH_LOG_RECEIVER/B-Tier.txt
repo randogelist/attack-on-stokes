@@ -1,0 +1,6 @@
+Li_101 | MONTGOMERY_LOCAL_FOURTH_LOG_RECEIVER
+Package: Links
+Requires: Li_100, Li_82, Li_91, Li_92
+Statement: Fixed local fourth-moment persistence inequality and sufficient logarithmic-saving upper-envelope criterion, still open.
+Derivation: ../MONTGOMERY_LOCAL_FOURTH_MOMENT.md (Li_101)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

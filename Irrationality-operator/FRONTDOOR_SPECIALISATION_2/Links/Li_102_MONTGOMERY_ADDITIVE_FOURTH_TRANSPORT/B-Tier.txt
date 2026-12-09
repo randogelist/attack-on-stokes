@@ -1,0 +1,6 @@
+Li_102 | MONTGOMERY_ADDITIVE_FOURTH_TRANSPORT
+Package: Links
+Requires: Li_100, Li_101, Li_89, Li_95
+Statement: Direct smooth-weight Abel transport from a uniform additive fourth-moment upper bound, weaker in size than the Gaussian scale.
+Derivation: ../MONTGOMERY_LOCAL_FOURTH_MOMENT.md (Li_102)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

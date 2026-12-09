@@ -270,6 +270,20 @@
       "donor_source_commit": "f4db94938905c8ef1176d78e3f169c7b99325df9",
       "status": "B_TIER_CONDITIONAL_RECEIVERS_OPEN_SIGNED_CENTERED_HL_AGGREGATE",
       "proved": false
+    },
+    {
+      "id": "KINGS_MONTGOMERY_LOCAL_FOURTH_MOMENT",
+      "nodes": [
+        "Li_100",
+        "Li_101",
+        "Li_102",
+        "Li_103",
+        "Li_104"
+      ],
+      "source": "MONTGOMERY_LOCAL_FOURTH_MOMENT.md",
+      "donor_source_commit": "406028af85c6eeecb40fc57bdc9d84d5ea8629ca",
+      "status": "B_TIER_CONDITIONAL_RECEIVERS_OPEN_LOCAL_FOURTH_LOG_SAVING",
+      "proved": false
     }
   ],
   "nodes": [
@@ -1650,6 +1664,82 @@
       "source": "MONTGOMERY_CENTERED_HL_AGGREGATE.md",
       "source_section": "Li_99",
       "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_100",
+      "title": "MONTGOMERY_ADAPTIVE_TERMINAL_CUTOFF",
+      "requires": [
+        "Li_89",
+        "Li_90",
+        "Li_91",
+        "Li_97"
+      ],
+      "statement": "Unconditional one-sided local square-root cutoff and RH-conditional interpolation control of the old very-short-window FAR range.",
+      "folder": "Li_100_MONTGOMERY_ADAPTIVE_TERMINAL_CUTOFF",
+      "source": "MONTGOMERY_LOCAL_FOURTH_MOMENT.md",
+      "source_section": "Li_100",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_101",
+      "title": "MONTGOMERY_LOCAL_FOURTH_LOG_RECEIVER",
+      "requires": [
+        "Li_100",
+        "Li_82",
+        "Li_91",
+        "Li_92"
+      ],
+      "statement": "Fixed local fourth-moment persistence inequality and sufficient logarithmic-saving upper-envelope criterion, still open.",
+      "folder": "Li_101_MONTGOMERY_LOCAL_FOURTH_LOG_RECEIVER",
+      "source": "MONTGOMERY_LOCAL_FOURTH_MOMENT.md",
+      "source_section": "Li_101",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_102",
+      "title": "MONTGOMERY_ADDITIVE_FOURTH_TRANSPORT",
+      "requires": [
+        "Li_100",
+        "Li_101",
+        "Li_89",
+        "Li_95"
+      ],
+      "statement": "Direct smooth-weight Abel transport from a uniform additive fourth-moment upper bound, weaker in size than the Gaussian scale.",
+      "folder": "Li_102_MONTGOMERY_ADDITIVE_FOURTH_TRANSPORT",
+      "source": "MONTGOMERY_LOCAL_FOURTH_MOMENT.md",
+      "source_section": "Li_102",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_103",
+      "title": "MONTGOMERY_CONNECTED_FOURTH_CORRELATION",
+      "requires": [
+        "Li_102",
+        "Li_80",
+        "Li_91",
+        "Li_97"
+      ],
+      "statement": "RH additive mean-square estimate and exact connected fourth-cumulant receiver with controlled mean and pair contributions.",
+      "folder": "Li_103_MONTGOMERY_CONNECTED_FOURTH_CORRELATION",
+      "source": "MONTGOMERY_LOCAL_FOURTH_MOMENT.md",
+      "source_section": "Li_103",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_104",
+      "title": "MONTGOMERY_TRANSITION_RANGE_FRONTIER",
+      "requires": [
+        "Li_101",
+        "Li_102",
+        "Li_103",
+        "Li_99",
+        "Li_81"
+      ],
+      "statement": "Conditional fixed-power frequency control from classical Montgomery-Soundararajan fourth moments; local logarithmic-saving transition provider remains open.",
+      "folder": "Li_104_MONTGOMERY_TRANSITION_RANGE_FRONTIER",
+      "source": "MONTGOMERY_LOCAL_FOURTH_MOMENT.md",
+      "source_section": "Li_104",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -1714,6 +1804,9 @@
     "local_prime_moment_signal": "KINGS_MONTGOMERY_LOCAL_PRIME_RECEIVER_STRENGTHENED_B_TIER",
     "centered_hl_aggregate_chain": "MONTGOMERY_CENTERED_HL_AGGREGATE.md",
     "far_signed_aggregate_provider": "KINGS_MONTGOMERY_SIGNED_CENTERED_HL_AGGREGATE",
-    "centered_hl_signal": "KINGS_MONTGOMERY_CENTERED_HL_RECEIVER_STRENGTHENED_B_TIER"
+    "centered_hl_signal": "KINGS_MONTGOMERY_CENTERED_HL_RECEIVER_STRENGTHENED_B_TIER",
+    "local_fourth_moment_chain": "MONTGOMERY_LOCAL_FOURTH_MOMENT.md",
+    "local_fourth_log_saving_provider": "KINGS_MONTGOMERY_LOCAL_FOURTH_LOG_SAVING",
+    "local_fourth_moment_signal": "KINGS_MONTGOMERY_LOCAL_FOURTH_RECEIVER_STRENGTHENED_B_TIER"
   }
 }

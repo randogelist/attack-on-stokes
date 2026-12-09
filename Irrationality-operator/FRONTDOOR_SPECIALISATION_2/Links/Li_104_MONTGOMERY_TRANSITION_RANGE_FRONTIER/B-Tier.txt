@@ -1,0 +1,6 @@
+Li_104 | MONTGOMERY_TRANSITION_RANGE_FRONTIER
+Package: Links
+Requires: Li_101, Li_102, Li_103, Li_99, Li_81
+Statement: Conditional fixed-power frequency control from classical Montgomery-Soundararajan fourth moments; local logarithmic-saving transition provider remains open.
+Derivation: ../MONTGOMERY_LOCAL_FOURTH_MOMENT.md (Li_104)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

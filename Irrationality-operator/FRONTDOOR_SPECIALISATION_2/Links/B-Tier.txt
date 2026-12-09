@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_99. Historical KH nodes are preserved.
+Names: Li_01–Li_104. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -625,4 +625,35 @@ Li_99 MONTGOMERY_MASTER_UNIFORMITY_FRONTIER
   Requires: Li_97, Li_98, Li_94, Li_83
   Identity: Literal fixed-system Master affine-sector junction and exact open signed aggregate, distinct from fixed-pattern convergence.
   Derivation: MONTGOMERY_CENTERED_HL_AGGREGATE.md (Li_99)
+  Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Montgomery local fourth-moment root: KINGS_MONTGOMERY_LOCAL_FOURTH_MOMENT
+Li_100 MONTGOMERY_ADAPTIVE_TERMINAL_CUTOFF
+  Requires: Li_89, Li_90, Li_91, Li_97
+  Identity: Unconditional one-sided local square-root cutoff and RH-conditional interpolation control of the old very-short-window FAR range.
+  Derivation: MONTGOMERY_LOCAL_FOURTH_MOMENT.md (Li_100)
+  Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Li_101 MONTGOMERY_LOCAL_FOURTH_LOG_RECEIVER
+  Requires: Li_100, Li_82, Li_91, Li_92
+  Identity: Fixed local fourth-moment persistence inequality and sufficient logarithmic-saving upper-envelope criterion, still open.
+  Derivation: MONTGOMERY_LOCAL_FOURTH_MOMENT.md (Li_101)
+  Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Li_102 MONTGOMERY_ADDITIVE_FOURTH_TRANSPORT
+  Requires: Li_100, Li_101, Li_89, Li_95
+  Identity: Direct smooth-weight Abel transport from a uniform additive fourth-moment upper bound, weaker in size than the Gaussian scale.
+  Derivation: MONTGOMERY_LOCAL_FOURTH_MOMENT.md (Li_102)
+  Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Li_103 MONTGOMERY_CONNECTED_FOURTH_CORRELATION
+  Requires: Li_102, Li_80, Li_91, Li_97
+  Identity: RH additive mean-square estimate and exact connected fourth-cumulant receiver with controlled mean and pair contributions.
+  Derivation: MONTGOMERY_LOCAL_FOURTH_MOMENT.md (Li_103)
+  Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Li_104 MONTGOMERY_TRANSITION_RANGE_FRONTIER
+  Requires: Li_101, Li_102, Li_103, Li_99, Li_81
+  Identity: Conditional fixed-power frequency control from classical Montgomery-Soundararajan fourth moments; local logarithmic-saving transition provider remains open.
+  Derivation: MONTGOMERY_LOCAL_FOURTH_MOMENT.md (Li_104)
   Status: on-paper receiving theorem; missing providers open; not native-verified.

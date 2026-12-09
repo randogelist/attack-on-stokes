@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_99`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_104`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -236,3 +236,15 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_97](Li_97_MONTGOMERY_SIGNED_CENTERED_HL_AGGREGATE/B-Tier.txt) | MONTGOMERY_SIGNED_CENTERED_HL_AGGREGATE | Li_95, Li_96, Li_92 |
 | [Li_98](Li_98_MONTGOMERY_HL_ABSOLUTE_ERROR_BUDGET/B-Tier.txt) | MONTGOMERY_HL_ABSOLUTE_ERROR_BUDGET | Li_96, Li_97 |
 | [Li_99](Li_99_MONTGOMERY_MASTER_UNIFORMITY_FRONTIER/B-Tier.txt) | MONTGOMERY_MASTER_UNIFORMITY_FRONTIER | Li_97, Li_98, Li_94, Li_83 |
+
+## Montgomery local fourth-moment receiver: Li_100–Li_104
+
+[Local fourth-moment logarithmic-saving chain](MONTGOMERY_LOCAL_FOURTH_MOMENT.md) gives an adaptive terminal cutoff, RH-conditional interpolation and additive variance bounds, a fixed-order local receiver, smooth-weight additive transport and an exact connected fourth-cumulant target. Classical Montgomery–Soundararajan fourth moments would control fixed positive-power frequencies, but the transition region, RH and lower-extremum provider remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_100](Li_100_MONTGOMERY_ADAPTIVE_TERMINAL_CUTOFF/B-Tier.txt) | MONTGOMERY_ADAPTIVE_TERMINAL_CUTOFF | Li_89, Li_90, Li_91, Li_97 |
+| [Li_101](Li_101_MONTGOMERY_LOCAL_FOURTH_LOG_RECEIVER/B-Tier.txt) | MONTGOMERY_LOCAL_FOURTH_LOG_RECEIVER | Li_100, Li_82, Li_91, Li_92 |
+| [Li_102](Li_102_MONTGOMERY_ADDITIVE_FOURTH_TRANSPORT/B-Tier.txt) | MONTGOMERY_ADDITIVE_FOURTH_TRANSPORT | Li_100, Li_101, Li_89, Li_95 |
+| [Li_103](Li_103_MONTGOMERY_CONNECTED_FOURTH_CORRELATION/B-Tier.txt) | MONTGOMERY_CONNECTED_FOURTH_CORRELATION | Li_102, Li_80, Li_91, Li_97 |
+| [Li_104](Li_104_MONTGOMERY_TRANSITION_RANGE_FRONTIER/B-Tier.txt) | MONTGOMERY_TRANSITION_RANGE_FRONTIER | Li_101, Li_102, Li_103, Li_99, Li_81 |

@@ -1,0 +1,6 @@
+Li_103 | MONTGOMERY_CONNECTED_FOURTH_CORRELATION
+Package: Links
+Requires: Li_102, Li_80, Li_91, Li_97
+Statement: RH additive mean-square estimate and exact connected fourth-cumulant receiver with controlled mean and pair contributions.
+Derivation: ../MONTGOMERY_LOCAL_FOURTH_MOMENT.md (Li_103)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

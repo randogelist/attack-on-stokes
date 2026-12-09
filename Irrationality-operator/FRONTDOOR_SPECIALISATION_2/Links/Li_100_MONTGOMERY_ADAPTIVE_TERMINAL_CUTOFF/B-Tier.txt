@@ -1,0 +1,6 @@
+Li_100 | MONTGOMERY_ADAPTIVE_TERMINAL_CUTOFF
+Package: Links
+Requires: Li_89, Li_90, Li_91, Li_97
+Statement: Unconditional one-sided local square-root cutoff and RH-conditional interpolation control of the old very-short-window FAR range.
+Derivation: ../MONTGOMERY_LOCAL_FOURTH_MOMENT.md (Li_100)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

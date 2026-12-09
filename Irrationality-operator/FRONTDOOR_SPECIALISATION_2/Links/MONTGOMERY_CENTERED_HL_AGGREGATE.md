@@ -339,3 +339,7 @@ scope-limited construction signal, not proof closure.
 No Lean source, compiler assignment, local Lean/Lake/kernel
 audit, request submission, polling, native work pass,
 final certification, database admission or theorem-binary publication.
+
+## Successor local fourth-moment receiver
+
+[Li_100–Li_104](MONTGOMERY_LOCAL_FOURTH_MOMENT.md) stops the smoothing at the local square-root scale and gives a fixed-order fourth-moment receiver with stronger locality and weaker moment-size requirements. It identifies an additive connected-cumulant sufficient input and separates the open transition range. All missing conjectural providers remain explicit.
