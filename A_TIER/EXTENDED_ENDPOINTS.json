@@ -1,0 +1,42 @@
+{
+  "schema": "attack-on-stokes-extended-endpoint-navigation-v1",
+  "version": "1.0.0",
+  "branch": "main",
+  "classification": "STATIC_MACHINE_NAVIGATION_COMPANION",
+  "current_identity_index": "A_TIER/CURRENT_IDENTITY_INDEX.json",
+  "root_deltas": [
+    "A_TIER/EXTENDED_IDENTITY_ROOTS_V2.json",
+    "A_TIER/EXTENDED_IDENTITY_ROOTS_V3.json",
+    "A_TIER/EXTENDED_IDENTITY_ROOTS_V4.json",
+    "A_TIER/EXTENDED_IDENTITY_ROOTS_V5.json",
+    "A_TIER/EXTENDED_IDENTITY_ROOTS_V6.json",
+    "A_TIER/EXTENDED_IDENTITY_ROOTS_V7.json",
+    "A_TIER/EXTENDED_IDENTITY_ROOTS_V8.json",
+    "A_TIER/EXTENDED_IDENTITY_ROOTS_V9.json",
+    "A_TIER/EXTENDED_IDENTITY_ROOTS_V10.json",
+    "A_TIER/EXTENDED_IDENTITY_ROOTS_V11.json",
+    "A_TIER/EXTENDED_IDENTITY_ROOTS_V12.json",
+    "A_TIER/EXTENDED_IDENTITY_ROOTS_V13.json"
+  ],
+  "family_atlases": [
+    "A_TIER/GRAND_RH_PLSI_IDENTITIES.md",
+    "A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md",
+    "A_TIER/NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md",
+    "A_TIER/PRIORITY_FOURIER_GEOMETRY_IDENTITIES.md",
+    "A_TIER/FOURIERMAN_ANALYTIC_PRIMITIVES_IDENTITIES.md",
+    "A_TIER/QNSED_QFA_CLOSURE_IDENTITIES.md",
+    "A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md",
+    "A_TIER/DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md",
+    "A_TIER/GGH_DENSITY_EHRENFEST_IDENTITIES.md",
+    "A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md",
+    "A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md",
+    "A_TIER/FACTOR_EXTREMA_DUALITY_IDENTITIES.md",
+    "A_TIER/YANG_MILLS_TRANSFER_IDENTITIES.md"
+  ],
+  "precedence_rule": "CURRENT_IDENTITY_INDEX.json and current package-local source override historical delta metadata for the same endpoint.",
+  "nonclaims": [
+    "This file is an index of endpoint indexes, not a theorem catalogue generated from a kernel audit.",
+    "Root-delta inclusion does not promote source, provider, or evidence status.",
+    "Historical exact-revision evidence remains bound to its recorded source and target."
+  ]
+}
