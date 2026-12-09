@@ -178,7 +178,7 @@ def faceTimeExponent (slack : ℕ) : ℝ :=
 
 /-- Time-block scale exp(T^(1+1/(slack+1))). -/
 def faceBlockY (slack H : ℕ) : ℝ :=
-  Real.exp ((faceHeight H) ^ (faceTimeExponent slack))
+  Real.exp (Real.rpow (faceHeight H) (faceTimeExponent slack))
 
 noncomputable def positiveFaceRequest (slack H : ℕ) : GibbsRequest := by
   let T := faceHeight H
