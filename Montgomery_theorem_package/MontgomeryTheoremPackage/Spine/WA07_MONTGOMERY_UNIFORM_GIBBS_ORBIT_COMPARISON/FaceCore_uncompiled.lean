@@ -78,6 +78,82 @@ def FaceSaturationSupport : Prop :=
   FaceCoreAsymptotics ∧
   FaceCoreBesselLower
 
+
+/-- Core mass and entropy asymptotics plus the core Bessel lower bound imply
+the full deterministic torus saturation statement. -/
+theorem faceTorusSaturation_of_core
+    (hAsym : FaceCoreAsymptotics)
+    (hCore : FaceCoreBesselLower) :
+    FaceTorusSaturation := by
+  obtain ⟨C, hC, hCoreBound⟩ := hCore
+  intro ε hε
+  have hhalf : 0 < ε / 2 := by linarith
+  let δ : ℝ := ε / (2 * (C + 1))
+  have hC1 : 0 < C + 1 := by linarith
+  have hδ : 0 < δ := by
+    dsimp [δ]
+    positivity
+  obtain ⟨Nm, hNm⟩ := hAsym.1 (ε / 2) hhalf
+  obtain ⟨Ne, hNe⟩ := hAsym.2 δ hδ
+  refine ⟨max Nm Ne, ?_⟩
+  intro H hH
+  have hm := hNm H ((le_max_left Nm Ne).trans hH)
+  have he := hNe H ((le_max_right Nm Ne).trans hH)
+  have htilt : 0 ≤ faceTilt H := by
+    unfold faceTilt
+    positivity
+  have hmass :
+      faceTilt H *
+          ((positiveFaceWeightedPacket H).mass -
+            ε / 2 * (faceLogScale H) ^ 2) ≤
+        faceTilt H * faceCoreMass H := by
+    apply mul_le_mul_of_nonneg_left _ htilt
+    linarith
+  have hent :
+      C * faceCoreEntropy H ≤
+        faceTilt H * (ε / 2 * (faceLogScale H) ^ 2) := by
+    have hCe :
+        C * faceCoreEntropy H ≤
+          C * (δ * faceTilt H * (faceLogScale H) ^ 2) :=
+      mul_le_mul_of_nonneg_left he hC
+    have hratio : C * δ ≤ ε / 2 := by
+      dsimp [δ]
+      rw [div_eq_mul_inv]
+      have hfrac : C / (C + 1) ≤ 1 := by
+        exact (div_le_one hC1).2 (by linarith)
+      calc
+        C * (ε * (2 * (C + 1))⁻¹)
+            = (ε / 2) * (C / (C + 1)) := by
+                field_simp [hC1.ne']
+                ring
+        _ ≤ (ε / 2) * 1 :=
+          mul_le_mul_of_nonneg_left hfrac hhalf.le
+        _ = ε / 2 := by ring
+    calc
+      C * faceCoreEntropy H
+        ≤ C * (δ * faceTilt H * (faceLogScale H) ^ 2) := hCe
+      _ = (C * δ) * (faceTilt H * (faceLogScale H) ^ 2) := by ring
+      _ ≤ (ε / 2) * (faceTilt H * (faceLogScale H) ^ 2) := by
+        apply mul_le_mul_of_nonneg_right hratio
+        positivity
+      _ = faceTilt H * (ε / 2 * (faceLogScale H) ^ 2) := by ring
+  have hcore := hCoreBound H
+  calc
+    faceTilt H *
+        ((positiveFaceWeightedPacket H).mass -
+          ε * (faceLogScale H) ^ 2)
+      =
+        faceTilt H *
+          ((positiveFaceWeightedPacket H).mass -
+            ε / 2 * (faceLogScale H) ^ 2) -
+        faceTilt H * (ε / 2 * (faceLogScale H) ^ 2) := by ring
+    _ ≤ faceTilt H * faceCoreMass H -
+        faceTilt H * (ε / 2 * (faceLogScale H) ^ 2) := by
+          linarith
+    _ ≤ faceTilt H * faceCoreMass H - C * faceCoreEntropy H := by
+          linarith
+    _ ≤ (positiveFaceRequest 0 H).torusPressure := hcore
+
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
 end MontgomeryTheoremPackage
