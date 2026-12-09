@@ -84,3 +84,17 @@ The original WX01 contract permits the empty test family. Under AHVRPNT
 it is equivalent to weak RS test boundedness. The separate
 `WX01_TransportNormalForm` strict proof candidate records this; it does not
 enter the axiom-assisted target. Actual non-circular transport remains open.
+
+## Literature-input extension
+
+See [Literature](RamanujansPackage/Spine/Literature/README.md).
+The new receiver constructs the existing BridgeInputs from exact actual
+Rankin–Selberg literature readouts, five separately named LIT_DERIVED
+formal inputs, and the explicit open WX01 provider. It does not introduce
+GRH, Ramanujan, or WX01 as a literature theorem. The old five receiver
+axioms remain; the new layer is prepared, not native-verified.
+
+The operator supplied a matching successful terminal receipt and axiom
+inventory for the earlier Axiomatic.WorkCheck at 7b8b5d44 (worker 02,
+run 48427024099, attempt 1). The historical pass remains source-bound,
+and is not evidence for the new literature receiver.

@@ -72,7 +72,21 @@
     "register": "Axiomatic/ENDPOINTS.json",
     "newAxiomDeclarations": 5,
     "strictScopeUnchanged": true,
-    "workCheckTarget": "+RamanujansPackage.Spine.Axiomatic.WorkCheck:leanArts"
+    "workCheckTarget": "+RamanujansPackage.Spine.Axiomatic.WorkCheck:leanArts",
+    "historicalNativeWorkPass": {
+      "classification": "OPERATOR_SUPPLIED_NATIVE_WORK_PASS",
+      "sourceCommit": "7b8b5d44e45d2d61b92e095019ce01dd746d5f8a",
+      "worker": "leaner-e-02",
+      "request": "ramanujan-conditional-spine-7b8b5d44-e02-r1",
+      "run": "48427024099",
+      "attempt": 1,
+      "target": "+RamanujansPackage.Spine.Axiomatic.WorkCheck:leanArts",
+      "finishedUtc": "2026-12-09T23:14:36.487184+00:00",
+      "exitCode": 0,
+      "expectedAxiomInventoryMatched": true,
+      "newLiteratureModulesCovered": false,
+      "finalCertification": false
+    }
   },
   "wx01NormalForm": {
     "module": "WX01_TransportNormalForm",
@@ -82,5 +96,13 @@
     ],
     "status": "PREPARED_UNVERIFIED",
     "note": "m=0 gives reverse direction; forward uses AHVRPNT. The existing provider is a sufficient reformulation, not an independently constructed bridge."
+  },
+  "literatureInputs": {
+    "status": "PREPARED_NOT_NATIVE_VERIFIED",
+    "register": "Literature/ENDPOINTS.json",
+    "target": "+RamanujansPackage.Spine.Literature.WorkCheck:leanArts",
+    "existingReceiverAxiomsRetained": 5,
+    "newDerivedInputAxioms": 5,
+    "openWX01NotLiterature": true
   }
 }

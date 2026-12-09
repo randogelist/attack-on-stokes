@@ -1,0 +1,104 @@
+{
+  "schema": "ramanujans-literature-inputs-v1",
+  "classification": "PREPARED_LITERATURE_INPUT_CONDITIONAL_NOT_NATIVE_VERIFIED",
+  "sourceBasis": "99f8890d6b3e4b0aa64d37b7b9c1ef886028e107",
+  "goal": "AHVRPNT_RS_SPECIALISATION",
+  "package": "Ramanujans_package",
+  "target": "+RamanujansPackage.Spine.Literature.WorkCheck:leanArts",
+  "literatureFacts": [
+    {
+      "id": "LIT01",
+      "formal": "RSClassicalInputs.LIT_AX02_quadratic",
+      "source": "Soundararajan-Thorner, Lemma 2.2 discussion; JPSS 1983",
+      "url": "https://arxiv.org/abs/1804.03654",
+      "classification": "ESTABLISHED_LITERATURE_EXPLICIT_ACTUAL_DATA_INPUT"
+    },
+    {
+      "id": "LIT02",
+      "formal": [
+        "RSClassicalInputs.LIT_RS_absoluteConvergence",
+        "RSClassicalInputs.LIT_RS_logDerivative"
+      ],
+      "source": "Soundararajan-Thorner, (1.3), Lemmas 2.2-2.3, (2.14), Appendix A",
+      "url": "https://arxiv.org/abs/1804.03654",
+      "classification": "ESTABLISHED_LITERATURE_EXPLICIT_ACTUAL_DATA_INPUT"
+    },
+    {
+      "id": "LIT03",
+      "source": "Rudin Functional Analysis, theorem 2.5",
+      "url": "https://mathworld.wolfram.com/Banach-SteinhausTheorem.html",
+      "classification": "ESTABLISHED_LITERATURE"
+    },
+    {
+      "id": "LIT04",
+      "source": "DLMF 1.3.13",
+      "url": "https://dlmf.nist.gov/1.3.E13",
+      "classification": "ESTABLISHED_LITERATURE"
+    }
+  ],
+  "derivedAxioms": [
+    {
+      "name": "LIT_DERIVED_SAFE_INTERVAL",
+      "classification": "LITERATURE_DERIVED_PAPER_ARGUMENT_ADMITTED_FORMAL_INPUT",
+      "nativeProof": false
+    },
+    {
+      "name": "LIT_DERIVED_WA01_COMPACT_DUALITY",
+      "classification": "LITERATURE_DERIVED_PAPER_ARGUMENT_ADMITTED_FORMAL_INPUT",
+      "nativeProof": false
+    },
+    {
+      "name": "LIT_DERIVED_WA02_JUMP_ANALYSIS",
+      "classification": "LITERATURE_DERIVED_PAPER_ARGUMENT_ADMITTED_FORMAL_INPUT",
+      "nativeProof": false
+    },
+    {
+      "name": "LIT_DERIVED_WA03_BLOCK_RECOVERY",
+      "classification": "LITERATURE_DERIVED_PAPER_ARGUMENT_ADMITTED_FORMAL_INPUT",
+      "nativeProof": false
+    },
+    {
+      "name": "LIT_DERIVED_WA03_SCALE_ENVELOPE",
+      "classification": "LITERATURE_DERIVED_PAPER_ARGUMENT_ADMITTED_FORMAL_INPUT",
+      "nativeProof": false
+    }
+  ],
+  "existingReceiverAxiomsRetained": 5,
+  "expectedFullCustomAxiomCount": 10,
+  "expectedPrimaryCustomAxiomCount": 3,
+  "axiomCountsAreExpectationsNotAuditResults": true,
+  "open": [
+    {
+      "id": "WX01",
+      "formal": "OpenWX01 F",
+      "classification": "OPEN_RESEARCH_NOT_LITERATURE"
+    },
+    {
+      "id": "WX02",
+      "formal": "actual automorphic family realization and exact coverage",
+      "classification": "OPEN_FORMAL_IDENTIFICATION"
+    }
+  ],
+  "roots": [
+    "AHVRPNT_RS_SPECIALISATION_LITERATURE_CONDITIONAL",
+    "RAMANUJAN_1_4_LITERATURE_CONDITIONAL"
+  ],
+  "historicalNativeWorkPass": {
+    "classification": "OPERATOR_SUPPLIED_NATIVE_WORK_PASS",
+    "sourceCommit": "7b8b5d44e45d2d61b92e095019ce01dd746d5f8a",
+    "worker": "leaner-e-02",
+    "request": "ramanujan-conditional-spine-7b8b5d44-e02-r1",
+    "run": "48427024099",
+    "attempt": 1,
+    "target": "+RamanujansPackage.Spine.Axiomatic.WorkCheck:leanArts",
+    "finishedUtc": "2026-12-09T23:14:36.487184+00:00",
+    "exitCode": 0,
+    "expectedAxiomInventoryMatched": true,
+    "newLiteratureModulesCovered": false,
+    "finalCertification": false
+  },
+  "nativeWorkPass": false,
+  "finalCertification": false,
+  "worker": null,
+  "request": null
+}

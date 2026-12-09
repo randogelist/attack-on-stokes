@@ -138,3 +138,18 @@ bound. No strengthened transport is assumed or proved in this addendum.
 The independent axiom-assisted WorkCheck target only checks the frozen
 conditional spine and its exact expected axiom dependencies. It neither
 proves WX01 nor manufactures an actual RS family. No native result is known.
+
+8. LITERATURE INPUT EXTENSION
+See RamanujansPackage/Spine/Literature/LITERATURE.md.
+Classical Rankin--Selberg local readout and absolute convergence:
+Soundararajan--Thorner (2019), Lemmas 2.2--2.3 and Brumley appendix.
+Compact duality/UBP and finite Vandermonde recovery use established
+functional analysis and finite-dimensional algebra. The exact safe
+interval, compact duality, jump analysis, block recovery and cutoff
+envelope inputs are admitted as LIT_DERIVED with explicit derivations.
+Their native proof status is not promoted. Actual RS realization and
+the open WX01 provider remain explicit. The new literature receiver
+feeds the same five-edge conditional capstone.
+Historical native work pass: 7b8b5d44e45d2d61b92e095019ce01dd746d5f8a,
+worker 02, run 48427024099, attempt 1, exit 0 (operator supplied).
+The new Literature target remains unverified.
