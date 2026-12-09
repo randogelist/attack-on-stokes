@@ -2,6 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "PROJECT_WIDE_ENDPOINT_INDEX.schema.json",
   "title": "Attack-on-Stokes project-wide endpoint indexes",
+  "description": "Static schema for the project-wide authority map and principal-root inventory. Validation establishes indexing consistency only.",
   "oneOf": [
     {
       "$ref": "#/$defs/authorityIndex"
@@ -11,116 +12,197 @@
     }
   ],
   "$defs": {
-    "stringArray": {
+    "nonemptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uniqueStringArray": {
       "type": "array",
       "items": {
-        "type": "string"
+        "$ref": "#/$defs/nonemptyString"
       },
       "uniqueItems": true
     },
-    "globalRegister": {
+    "pathRole": {
       "type": "object",
-      "additionalProperties": false,
       "required": [
-        "id",
         "path",
-        "role",
-        "required",
-        "kind"
+        "role"
       ],
       "properties": {
-        "id": {
-          "type": "string",
-          "minLength": 1
-        },
         "path": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/nonemptyString"
         },
         "role": {
-          "type": "string",
-          "minLength": 1
-        },
-        "required": {
-          "type": "boolean"
-        },
-        "kind": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/nonemptyString"
         }
-      }
+      },
+      "additionalProperties": true
+    },
+    "precedenceRow": {
+      "type": "object",
+      "required": [
+        "rank",
+        "surface",
+        "role"
+      ],
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "surface": {
+          "$ref": "#/$defs/nonemptyString"
+        },
+        "role": {
+          "$ref": "#/$defs/nonemptyString"
+        }
+      },
+      "additionalProperties": false
     },
     "family": {
       "type": "object",
-      "additionalProperties": false,
       "required": [
         "id",
-        "title",
-        "scope",
-        "owner_paths",
-        "machine_registers",
-        "human_registers",
+        "name",
+        "status_surface",
+        "canonical_registers",
         "source_roots",
-        "mirrors",
-        "main_goal_family",
-        "default_source_visibility",
-        "default_tier",
-        "default_evidence",
-        "default_provider_state",
-        "leaf_policy"
+        "anti_inference"
       ],
       "properties": {
         "id": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/nonemptyString"
         },
-        "title": {
-          "type": "string",
-          "minLength": 1
+        "name": {
+          "$ref": "#/$defs/nonemptyString"
         },
-        "scope": {
-          "type": "string",
-          "minLength": 1
+        "status_surface": {
+          "$ref": "#/$defs/uniqueStringArray"
         },
-        "owner_paths": {
-          "$ref": "#/$defs/stringArray"
-        },
-        "machine_registers": {
-          "$ref": "#/$defs/stringArray"
-        },
-        "human_registers": {
-          "$ref": "#/$defs/stringArray"
+        "canonical_registers": {
+          "$ref": "#/$defs/uniqueStringArray"
         },
         "source_roots": {
-          "$ref": "#/$defs/stringArray"
+          "$ref": "#/$defs/uniqueStringArray"
         },
-        "mirrors": {
-          "$ref": "#/$defs/stringArray"
+        "semantic_roots": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/uniqueStringArray"
+          }
         },
-        "main_goal_family": {
-          "type": "boolean"
-        },
-        "default_tier": {
-          "type": "string"
-        },
-        "default_evidence": {
-          "type": "string"
-        },
-        "default_provider_state": {
-          "type": "string"
-        },
-        "leaf_policy": {
-          "type": "string",
-          "minLength": 1
-        },
-        "default_source_visibility": {
-          "type": "string"
+        "anti_inference": {
+          "$ref": "#/$defs/nonemptyString"
         }
-      }
+      },
+      "additionalProperties": true
+    },
+    "authorityIndex": {
+      "type": "object",
+      "required": [
+        "schema",
+        "version",
+        "classification",
+        "repository",
+        "branch",
+        "indexed_source_snapshot",
+        "project_goal",
+        "human_index",
+        "coverage",
+        "authority_precedence",
+        "status_vocabulary",
+        "evidence_vocabulary",
+        "evidence_boundary",
+        "global_registers",
+        "families",
+        "indexing_policy",
+        "refresh_contract",
+        "non_promotion"
+      ],
+      "properties": {
+        "schema": {
+          "const": "attack-on-stokes-project-wide-endpoint-index-v2"
+        },
+        "version": {
+          "$ref": "#/$defs/nonemptyString"
+        },
+        "classification": {
+          "$ref": "#/$defs/nonemptyString"
+        },
+        "repository": {
+          "const": "randogelist/attack-on-stokes"
+        },
+        "branch": {
+          "const": "main"
+        },
+        "indexed_source_snapshot": {
+          "$ref": "#/$defs/nonemptyString"
+        },
+        "project_goal": {
+          "const": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS"
+        },
+        "human_index": {
+          "$ref": "#/$defs/nonemptyString"
+        },
+        "tier_deltas": {
+          "$ref": "#/$defs/uniqueStringArray"
+        },
+        "authority_precedence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/precedenceRow"
+          },
+          "minItems": 1
+        },
+        "status_vocabulary": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/nonemptyString"
+          }
+        },
+        "evidence_vocabulary": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/nonemptyString"
+          }
+        },
+        "global_registers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pathRole"
+          },
+          "minItems": 1
+        },
+        "families": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/family"
+          },
+          "minItems": 1
+        },
+        "operational_surfaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pathRole"
+          }
+        },
+        "historical_surfaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pathRole"
+          }
+        },
+        "non_promotion": {
+          "$ref": "#/$defs/uniqueStringArray"
+        }
+      },
+      "additionalProperties": true
     },
     "rootEndpoint": {
       "type": "object",
-      "additionalProperties": false,
       "required": [
         "id",
         "title",
@@ -129,37 +211,33 @@
         "canonical_path",
         "declaration",
         "declaration_binding",
-        "source_visibility",
-        "mathematical_tier",
+        "status_surface",
         "evidence_stage",
+        "source_visibility",
         "provider_state",
         "request_state",
         "main_project_goal",
         "summary",
-        "dependencies",
+        "depends_on_roots",
+        "open_conditions",
         "aliases",
         "notes"
       ],
       "properties": {
         "id": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/nonemptyString"
         },
         "title": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/nonemptyString"
         },
         "family": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/nonemptyString"
         },
         "kind": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/nonemptyString"
         },
         "canonical_path": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/nonemptyString"
         },
         "declaration": {
           "type": [
@@ -173,111 +251,59 @@
             "register_summary"
           ]
         },
-        "mathematical_tier": {
-          "type": "string"
+        "status_surface": {
+          "$ref": "#/$defs/uniqueStringArray"
         },
         "evidence_stage": {
-          "type": "string"
+          "$ref": "#/$defs/nonemptyString"
+        },
+        "source_visibility": {
+          "enum": [
+            "CURRENT",
+            "PREPARED",
+            "PAPER_ONLY",
+            "HISTORICAL",
+            "MIXED"
+          ]
         },
         "provider_state": {
-          "type": "string"
+          "enum": [
+            "CLOSED",
+            "OPEN",
+            "MIXED",
+            "NOT_APPLICABLE"
+          ]
         },
         "request_state": {
-          "type": "string"
+          "enum": [
+            "NONE",
+            "SUBMITTED",
+            "QUEUED",
+            "RUNNING",
+            "FINISHED",
+            "UNKNOWN"
+          ]
         },
         "main_project_goal": {
           "type": "boolean"
         },
         "summary": {
-          "type": "string",
-          "minLength": 1
+          "$ref": "#/$defs/nonemptyString"
         },
-        "dependencies": {
-          "$ref": "#/$defs/stringArray"
+        "depends_on_roots": {
+          "$ref": "#/$defs/uniqueStringArray"
+        },
+        "open_conditions": {
+          "$ref": "#/$defs/uniqueStringArray"
         },
         "aliases": {
-          "$ref": "#/$defs/stringArray"
+          "$ref": "#/$defs/uniqueStringArray"
         },
         "notes": {
-          "$ref": "#/$defs/stringArray"
-        },
-        "source_visibility": {
-          "type": "string"
-        }
-      }
-    },
-    "authorityIndex": {
-      "type": "object",
-      "required": [
-        "$schema",
-        "schema",
-        "version",
-        "branch",
-        "indexed_source_commit",
-        "project_goal",
-        "classification",
-        "human_index",
-        "root_endpoint_index",
-        "schema_path",
-        "validator",
-        "evidence",
-        "authority_model",
-        "status_taxonomy",
-        "global_registers",
-        "families",
-        "cross_family_edges",
-        "supersession_map",
-        "evidence_vocabulary",
-        "validation",
-        "refresh_contract"
-      ],
-      "properties": {
-        "schema": {
-          "const": "attack-on-stokes-project-wide-endpoint-index-v2"
-        },
-        "version": {
-          "type": "string"
-        },
-        "branch": {
-          "type": "string"
-        },
-        "indexed_source_commit": {
-          "type": "string"
-        },
-        "project_goal": {
-          "type": "string"
-        },
-        "classification": {
-          "type": "string"
-        },
-        "human_index": {
-          "type": "string"
-        },
-        "root_endpoint_index": {
-          "type": "string"
-        },
-        "schema_path": {
-          "type": "string"
-        },
-        "validator": {
-          "type": "string"
-        },
-        "global_registers": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/globalRegister"
-          },
-          "minItems": 1
-        },
-        "families": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/family"
-          },
-          "minItems": 1
+          "$ref": "#/$defs/uniqueStringArray"
         }
       },
-      "additionalProperties": true
+      "additionalProperties": false
     },
     "rootInventory": {
       "type": "object",
@@ -285,34 +311,41 @@
         "$schema",
         "schema",
         "version",
+        "repository",
         "branch",
-        "indexed_source_commit",
+        "indexed_source_snapshot",
         "project_goal",
         "classification",
         "authority_index",
         "roots"
       ],
       "properties": {
+        "$schema": {
+          "const": "PROJECT_WIDE_ENDPOINT_INDEX.schema.json"
+        },
         "schema": {
-          "const": "attack-on-stokes-project-wide-root-endpoints-v1"
+          "const": "attack-on-stokes-project-wide-root-endpoints-v2"
         },
         "version": {
-          "type": "string"
+          "$ref": "#/$defs/nonemptyString"
+        },
+        "repository": {
+          "const": "randogelist/attack-on-stokes"
         },
         "branch": {
-          "type": "string"
+          "const": "main"
         },
-        "indexed_source_commit": {
-          "type": "string"
+        "indexed_source_snapshot": {
+          "$ref": "#/$defs/nonemptyString"
         },
         "project_goal": {
-          "type": "string"
+          "const": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS"
         },
         "classification": {
-          "type": "string"
+          "$ref": "#/$defs/nonemptyString"
         },
         "authority_index": {
-          "type": "string"
+          "$ref": "#/$defs/nonemptyString"
         },
         "roots": {
           "type": "array",
