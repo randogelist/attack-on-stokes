@@ -27,15 +27,31 @@ limsup (psi(x)-x)/(sqrt(x)*(log log log x)^2) =  1/(2*pi)
 liminf (psi(x)-x)/(sqrt(x)*(log log log x)^2) = -1/(2*pi).
 ```
 
-The ordinary specialization has exactly two open semantic roots:
+The strongest ordinary specialization has one singular open semantic root:
 
 ```text
-ORD-U  AX_MONTGOMERY_UNIFORM_BOUNDARY
-ORD-R  AX_ORDINARY_ONE_FACE_RECURRENCE
+ORD-G  WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 ```
 
-Under RH these roots imply the selected Montgomery law. The opposite lower
-face is obtained theoremically from the cubic sign-transfer identity.
+Under RH, the same Gibbs/orbit pressure comparison is evaluated on two
+canonical packet regimes:
+
+```text
+high-zero dyadic shells
+  -> ORD-U  AX_MONTGOMERY_UNIFORM_BOUNDARY
+
+low-zero positive-face packet
+  -> ORD-R  AX_ORDINARY_ONE_FACE_RECURRENCE
+  -> ORDINARY_CUBIC_SIGN_TRANSFER
+  -> opposite face
+```
+
+Thus `ORD-U` and `ORD-R` are retained as derived receiver interfaces, not
+independent primitive roots, and
+
+```text
+RH + ORD-G -> MONTGOMERY_MAXIMAL_PNT.
+```
 
 ### Universal graded target
 

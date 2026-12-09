@@ -185,28 +185,50 @@ For the ordinary grade c_ord with M0(c_ord)=1, the lattice identification is
 the ordinary explicit formula and is not an additional Montgomery conjectural
 root.
 
-The ordinary theorem has exactly two open semantic roots:
+The ordinary theorem is now organized around one singular open semantic root:
+
+  ORD-G | WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+
+For every canonical finite zeta-zero packet a and every registered critical
+tilt lambda, compare the actual block-orbit pressure
+
+  P_Y(a,lambda)
+    := log( |I_Y|^(-1) * integral_(I_Y) exp(lambda*X_a(t)) dt )
+
+with the independent/full-torus pressure
+
+  P_tor(a,lambda)
+    := sum_gamma log I_0(lambda*|a_gamma|).
+
+WA07 requires uniform zero-loss comparison on one canonical packet class in
+the two critical regimes used by Montgomery:
+
+  (U) dyadic high-zero shell packets at logarithmic Chernoff/moment scale;
+  (R) the low-zero positive-face packet at the saturating Gibbs scale.
+
+This is one comparison law evaluated on different packets, not a conjunction
+of the upper and lower conclusions.
+
+Derived ordinary interfaces:
 
   ORD-U | AX_MONTGOMERY_UNIFORM_BOUNDARY
-
-    limsup_(t->infinity) |E(t)|/L(t)^2 <= 1/(2*pi).
+    derived from the high-zero-shell sector of WA07;
 
   ORD-R | AX_ORDINARY_ONE_FACE_RECURRENCE
+    derived from the low-zero-face sector of WA07.
 
-    there exist H_n,t_n with
+The opposite lower extremum is theoremic from ORDINARY_CUBIC_SIGN_TRANSFER.
 
-      log log(t_n)/log(H_n) -> 1,
-      phaseDefect(H_n,-pi/2,t_n)/A_(H_n) -> 0.
-
-Capstone:
+Canonical ordinary capstone:
 
   RH
-  + AX_MONTGOMERY_UNIFORM_BOUNDARY
-  + AX_ORDINARY_ONE_FACE_RECURRENCE
+  + WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
   -------------------------------------------------
   MONTGOMERY_MAXIMAL_PNT.
 
-The opposite lower extremum is theoremic from cubic sign transfer.
+ORD-U and ORD-R remain useful receiver interfaces and compatibility nodes, but
+they are no longer independent primitive roots of the strongest ordinary
+architecture.
 
 
 ======================================================================
@@ -265,11 +287,19 @@ Status: THEOREMIC FROM AM128-G + AM128-U
 AM128-BASE-CAP | BASE_CONDITIONAL_CLOSURE
 Status: B-TIER CONDITIONAL CLOSURE
 
+Strongest singular-root form:
+
   RH
-  + ORD-U
-  + ORD-R
+  + WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
   -------------------------------------------------
   MONTGOMERY_MAXIMAL_PNT.
+
+Expanded receiver form:
+
+  WA07 -> ORD-U,
+  WA07 -> ORD-R,
+  ORD-R + ORDINARY_CUBIC_SIGN_TRANSFER -> opposite face,
+  RH + ORD-U + ORD-R -> MONTGOMERY_MAXIMAL_PNT.
 
 
 AM128-GRADED-CAP | UNIVERSAL_GRADED_CONDITIONAL_CLOSURE
@@ -497,8 +527,9 @@ AM128-G      AX_AHVR_GRADE_LATTICE_IDENTIFICATION      OPEN GRADED ROOT
 AM128-U      AX_UNIFORM_EXPLICIT_FORMULA_TAIL           OPEN GRADED ROOT
 AM128-R      AX_BLOCK_EXTREMAL_RECURRENCE               OPEN GRADED ROOT
 
-ORD-U        AX_MONTGOMERY_UNIFORM_BOUNDARY             OPEN ORDINARY ROOT
-ORD-R        AX_ORDINARY_ONE_FACE_RECURRENCE            OPEN ORDINARY ROOT
+ORD-G        WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON  OPEN SINGULAR ORDINARY ROOT
+ORD-U        AX_MONTGOMERY_UNIFORM_BOUNDARY             DERIVED ORDINARY INTERFACE
+ORD-R        AX_ORDINARY_ONE_FACE_RECURRENCE            DERIVED ORDINARY INTERFACE
 
 AM128-Z      MONTGOMERY_ZERO_MASS_CONSTANT              THEOREMIC BRIDGE
 AM128-B      BESSEL_LOCALIZER_EXPANSION                 THEOREMIC BRIDGE
@@ -528,12 +559,13 @@ AM128 has exactly three active graded roots:
   + grade-uniform explicit-formula tail
   + phase-covariant block recurrence.
 
-The ordinary Montgomery theorem is the two-root specialization:
+The strongest ordinary Montgomery specialization is the one-root architecture:
 
-  uniform boundary
-  + one-face recurrence,
+  WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON,
 
-under RH, with the opposite sign supplied theoremically by cubic transfer.
+under RH. Its high-zero-shell sector supplies the uniform boundary, its
+low-zero-face sector supplies one-face recurrence, and cubic transfer supplies
+the opposite sign.
 
 B-TIER CONDITIONAL ARCHITECTURE PREPARED.
 ACTUAL MONTGOMERY CONJECTURE REMAINS OPEN.

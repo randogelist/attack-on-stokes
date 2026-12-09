@@ -1,0 +1,18 @@
+WA05 | WA05_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE
+===================================================================
+Status: DERIVED INTERFACE TARGET under the WA07 architecture
+Classification: exact A-Tierable receiver; not a primitive root
+Derived from: WA07 low-zero Gibbs saturation sector
+Supplies: WA02 and, via cubic sign transfer, WA03
+
+WA05 preserves the positive phase witness before it is collapsed to the
+coarser prime-error recurrence statement WA02. This retained phase data is
+exactly what ORDINARY_CUBIC_SIGN_TRANSFER needs to produce the negative face.
+
+Active chain:
+
+  WA07 -> WA05 -> WA02,
+  WA07 -> WA05 -> cubic sign transfer -> WA03.
+
+WA05 is therefore an intermediate theorem target, not an independent open
+capstone input.

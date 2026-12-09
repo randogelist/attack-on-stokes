@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-montgomery-endpoints-v1",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
@@ -91,16 +91,18 @@
       "id": "ORD-U",
       "name": "AX_MONTGOMERY_UNIFORM_BOUNDARY",
       "kind": "semantic_root",
-      "status": "open_ordinary_root",
-      "statement": "limsup |E(t)|/(log log t)^2 <= 1/(2*pi)"
+      "status": "derived_ordinary_interface",
+      "statement": "limsup |E(t)|/(log log t)^2 <= 1/(2*pi)",
+      "derived_from": "ORD-G"
     },
     {
       "id": "ORD-R",
       "name": "AX_ORDINARY_ONE_FACE_RECURRENCE",
       "kind": "semantic_root",
-      "status": "open_ordinary_root",
+      "status": "derived_ordinary_interface",
       "statement": "The ordinary positive phase face is reached with vanishing normalized defect at critical time cost.",
-      "opposite_face": "supplied theoremically by ORDINARY_CUBIC_SIGN_TRANSFER"
+      "opposite_face": "supplied theoremically by ORDINARY_CUBIC_SIGN_TRANSFER",
+      "derived_from": "ORD-G"
     }
   ],
   "theoremic_bridges": [
@@ -137,10 +139,15 @@
       "status": "b_tier_conditional_closure",
       "requires": [
         "RH",
-        "ORD-U",
-        "ORD-R"
+        "ORD-G"
       ],
-      "conclusion": "MONTGOMERY_MAXIMAL_PNT"
+      "conclusion": "MONTGOMERY_MAXIMAL_PNT",
+      "expanded_receiver_chain": [
+        "ORD-G -> ORD-U",
+        "ORD-G -> ORD-R",
+        "ORD-R + ORDINARY_CUBIC_SIGN_TRANSFER -> opposite face",
+        "RH + ORD-U + ORD-R -> MONTGOMERY_MAXIMAL_PNT"
+      ]
     },
     {
       "id": "AM128-GRADED-CAP",
@@ -295,5 +302,21 @@
     "No graded AHVR lattice identification is established.",
     "No current native Lean work pass is claimed.",
     "No final certification, database admission or theorem-binary publication is claimed."
-  ]
+  ],
+  "ordinary_singular_root": {
+    "id": "ORD-G",
+    "name": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON",
+    "kind": "singular_semantic_root",
+    "status": "open_analytical_root",
+    "statement": "Uniform zero-loss comparison between actual block-orbit Gibbs pressure and independent/full-torus Bessel pressure for the canonical Montgomery packet class in both critical regimes.",
+    "packet_regimes": [
+      "dyadic high-zero shell packets at logarithmic Chernoff/moment scale",
+      "low-zero positive-face packet at saturating Gibbs scale"
+    ],
+    "supplies": [
+      "ORD-U",
+      "ORD-R"
+    ],
+    "boundary": "One comparison law over one canonical packet class; not a conjunction of upper and lower target propositions."
+  }
 }

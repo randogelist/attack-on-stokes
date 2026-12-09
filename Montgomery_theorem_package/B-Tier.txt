@@ -4,120 +4,44 @@ Project: randogelist/attack-on-stokes
 Branch: main
 Scope: Montgomery_theorem_package
 Parent theorem: MontgomeryTheoremPackage.MONTGOMERY_MAXIMAL_PNT
-Current formal capstone: MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE
 Classification: B-Tier indexed mathematical derivations.
-Lean execution in this documentation change: none.
 
-0. CURRENT OPEN ENDPOINT INDEX
-------------------------------
-MB01 | WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL
-  File:
-    MontgomeryTheoremPackage/Spine/WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL/B-Tier.txt
-  Role:
-    Exact upper-envelope/tail obligation replacing opaque WX01.
-  Current status:
-    OPEN EXACT WA.
-  Principal missing leaf:
-    Uniform critical high-zero cancellation at H=log Y.
+0. ACTIVE ORDINARY ROOT
+-----------------------
+MB07 | WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+  Status: OPEN SINGULAR ROOT.
+  Fixed hypothesis: AX02_RH.
+  Supplies by B-Tier derivation:
+    WA04 / WA01 through high-zero shell pressure control;
+    WA05 / WA02 through low-zero Gibbs saturation;
+    WA03 through WA05 plus cubic sign transfer.
 
-MB02 | WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVIDER
-  File:
-    MontgomeryTheoremPackage/Spine/WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVIDER/B-Tier.txt
-  Role:
-    Research mechanism for positive critical phase recurrence.
-  Current status:
-    OPEN WX; current Lean source is still axiom-shaped.
-  Proposed exact replacement:
-    WA05_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE.
+Strongest ordinary architecture:
 
-MB03 | WA02_MONTGOMERY_POSITIVE_RECURRENCE
-  File:
-    MontgomeryTheoremPackage/Spine/WA02_MONTGOMERY_POSITIVE_RECURRENCE/B-Tier.txt
-  Role:
-    Exact cofinal positive-extremum receiver.
-  Current status:
-    OPEN EXACT WA.
-  B-Tier donor:
-    weighted positive phase recurrence, or a sufficiently strong ELI theorem.
-
-MB04 | WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER
-  File:
-    MontgomeryTheoremPackage/Spine/WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER/B-Tier.txt
-  Role:
-    Current negative recurrence provider wrapper.
-  Current status:
-    OPEN WX in Lean, but B-Tier REDUNDANT CANDIDATE for the ordinary theorem.
-  Reduction:
-    positive weighted phase witness + ORDINARY_CUBIC_SIGN_TRANSFER -> negative phase witness.
-
-MB05 | WA03_MONTGOMERY_NEGATIVE_RECURRENCE
-  File:
-    MontgomeryTheoremPackage/Spine/WA03_MONTGOMERY_NEGATIVE_RECURRENCE/B-Tier.txt
-  Role:
-    Exact cofinal negative-extremum receiver.
-  Current status:
-    OPEN EXACT WA.
-  B-Tier donor:
-    direct negative phase recurrence, or theoremically from the retained positive phase witness.
-
-1. EXISTING CLOSED / FROZEN NODES
----------------------------------
-AX01  AHVRPNT: frozen accepted project hypothesis.
-AX02  RH: frozen accepted project hypothesis.
-WA01  MONTGOMERY_UNIFORM_BOUNDARY:
-      theoremically supplied by WA04 in the current package.
-WX01  historical compatibility namespace only; opaque WX01 is closed.
-
-2. B-TIER FRONTIER REDUCTION
-----------------------------
-The five current open source endpoints do not represent five independent
-mathematical difficulties.
-
-Upper frontier:
-  MB01 / WA04
-    <- sharp truncated explicit formula
-    <- zero-mass asymptotic [theoremic]
-    <- uniform critical high-zero cancellation [OPEN].
-
-Lower frontier:
-  MB02 -> MB03
-    weighted positive phase recurrence
-    -> positive cofinal extremum.
-
-Ordinary sign transfer:
-  MB02 positive phase witness
-    -> ORDINARY_CUBIC_SIGN_TRANSFER
-    -> negative phase witness
-    -> MB05 / WA03.
-
-Therefore MB04 / WX03 can be removed after the positive provider is upgraded
-from an opaque WA02 wrapper to an exact phase-witness interface.
-
-3. PROPOSED MINIMAL NEXT NORMAL FORM
-------------------------------------
-Introduce the exact A-Tierable phase-witness endpoint
-
-  WA05_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE
-
-with the Li_81 weighted defect and critical hitting-time quantifiers.
-
-Then the intended theoremic assembly is
-
-  AX01 + AX02
-  + WA04
-  + WA05
-  -------------------------------------------------
-  WA01 + WA02 + WA03
+  AX02_RH + WA07
   -------------------------------------------------
   MONTGOMERY_MAXIMAL_PNT.
 
-This is a proposed B-Tier reduction, not yet the current Lean signature.
-The current Lean source still contains WX02 and WX03 as compatibility/provider
-wrappers until those transports are formalized.
+1. DERIVED / COMPATIBILITY NODES
+--------------------------------
+WA04: derived upper interface target from WA07.
+WA05: derived positive phase interface target from WA07.
+WA01: derived from WA04.
+WA02: derived from WA05.
+WA03: derived from WA05 plus cubic sign transfer.
+WX01: historical compatibility namespace; already closed into WA04.
+WX02: compatibility wrapper superseded by WA07 -> WA05 -> WA02.
+WX03: compatibility wrapper superseded by WA07 -> WA05 -> cubic -> WA03.
+AX01_AHVRPNT: retained for graded AM128; not a primitive ordinary root.
 
-4. EVIDENCE BOUNDARY
+2. FORMALIZATION STATUS
+-----------------------
+The currently compiled AX/WX receiver is retained as historical compatibility
+source. No fake Lean theorem or opaque supply wrapper is introduced for WA07.
+The real Gibbs packet model and the transports WA07 -> WA04 and WA07 -> WA05
+must be formalized before a new compiled singular-root capstone replaces the
+compatibility receiver.
+
+3. EVIDENCE BOUNDARY
 --------------------
-These dossiers are mathematical derivation indexes. They do not prove the
-uniform high-zero cancellation estimate, ELI, the weighted phase recurrence,
-RH, AHVRPNT, or Montgomery. They do not promote a B-Tier derivation to A-Tier,
-native work pass, final certification, database admission, or publication.
+Architecture/index update only. WA07 remains open.

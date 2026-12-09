@@ -1,0 +1,79 @@
+WA07 | WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+===========================================================
+Status: OPEN — ACTIVE SINGULAR ORDINARY ROOT
+Classification: exact B-Tier analytical root; proposed A-Tierable interface
+Fixed hypothesis: AX02_RH
+Target: MONTGOMERY_MAXIMAL_PNT
+
+1. PURPOSE
+----------
+WA07 is the single critical junction of the strongest ordinary Montgomery
+architecture. It is not defined as WA04 AND WA05 and does not directly state
+the final limsup/liminf theorem.
+
+Instead it asserts one uniform orbit-pressure comparison law for the actual
+finite zeta-zero phase flow. The same law is evaluated on different canonical
+packet regimes to derive the upper boundary and the one-face recurrence.
+
+2. CANONICAL PRESSURES
+----------------------
+For a finite packet a=(a_gamma), put
+
+  X_a(t) = Re sum_gamma a_gamma exp(i gamma t).
+
+For the block I_Y=[Y-1,2Y+1], define
+
+  P_Y(a,lambda)
+    = log( |I_Y|^(-1) integral_(I_Y) exp(lambda X_a(t)) dt ).
+
+The independent/full-torus pressure is
+
+  P_tor(a,lambda)
+    = sum_gamma log I_0(lambda |a_gamma|).
+
+WA07 requires zero-loss comparison
+
+  P_Y(a,lambda)
+    = P_tor(a,lambda) + o(S_Y(a,lambda))
+
+uniformly for the registered canonical packet class and critical tilt ranges,
+where S_Y is the natural pressure scale of the selected packet.
+
+3. UPPER-SECTOR CONSEQUENCE
+---------------------------
+Use the dyadic high-zero shell packets from Li_85--Li_87. At logarithmic
+moment order k_h~log(Yh), the torus/Bessel pressure has the Gaussian upper
+scale V_h~log^2(h)/h. WA07 transfers that pressure bound to the actual orbit.
+Chernoff plus local reproduction gives the Li_86 block supremum estimate.
+Summing shells gives
+
+  sup |R_Y| = O(log log Y) = o((log log Y)^2),
+
+hence WA04 and then WA01.
+
+4. RECURRENCE-SECTOR CONSEQUENCE
+--------------------------------
+Use the low-zero positive-face packet with nonnegative reciprocal-zero weights.
+At a saturating Gibbs tilt, the full-torus pressure approaches the maximal
+amplitude mass
+
+  A(H) = (log H)^2/(2*pi) + O(log H).
+
+WA07 transfers this saturation to the actual block orbit. Hence an actual time
+reaches phaseDefect(H,-pi/2,t)=o((log H)^2) at critical time cost. This is
+WA05 / ORD-R.
+
+5. ACTIVE ORDINARY CHAIN
+-------------------------
+  AX02_RH + WA07
+    -> WA04 -> WA01,
+    -> WA05 -> WA02,
+    -> WA05 + ORDINARY_CUBIC_SIGN_TRANSFER -> WA03,
+    -> MONTGOMERY_MAXIMAL_PNT.
+
+6. EVIDENCE BOUNDARY
+--------------------
+WA07 is not proved. No current Lean theorem proves WA07 -> WA04 or
+WA07 -> WA05. Those transports remain B-Tier derivations pending formalization.
+No native work pass, final certification, database admission, theorem
+publication, or AX promotion is claimed.

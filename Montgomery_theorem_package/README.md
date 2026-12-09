@@ -66,3 +66,19 @@ source-revision-bound and is not final certification, database admission, or
 theorem-binary publication.
 
 The canonical paper-level architecture remains in `../montgomery/`.
+
+## Active singular-root architecture
+
+The strongest ordinary B-Tier architecture is now:
+
+```text
+AX02_RH
++ WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+-------------------------------------------------
+MONTGOMERY_MAXIMAL_PNT
+```
+
+WA04, proposed WA05, WA01--WA03, and WX01--WX03 are retained as derived
+or compatibility interfaces. The currently compiled AX/WX receiver remains
+historical compatibility source until the real Gibbs packet model and the
+transports WA07 -> WA04 and WA07 -> WA05 are formalized.

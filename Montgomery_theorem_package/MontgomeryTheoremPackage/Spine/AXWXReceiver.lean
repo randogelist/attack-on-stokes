@@ -5,16 +5,22 @@ import MontgomeryTheoremPackage.Spine.WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVID
 import MontgomeryTheoremPackage.Spine.WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER.SUB_PACKAGE_MAIN
 
 /-!
-# Conditional Montgomery closure
+# Historical compiled Montgomery compatibility closure
 
-WX01 is closed as an opaque node: its compatibility namespace is theoremically
-implemented by WA04.  The active frontier is therefore
+This module retains the previously compiled AX/WX receiver and its public
+names for source compatibility and source-bound work-pass history.
 
-`AX01 + AX02 + WA04 + WX02 + WX03`
+The active B-Tier ordinary architecture is now the singular-root route
+
+`AX02_RH + WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON`
+`  -> WA04 + WA05`
 `  -> WA01 + WA02 + WA03`
 `  -> MONTGOMERY_MAXIMAL_PNT`.
 
-WX02 and WX03 remain unresolved provider contracts.
+WA07 is intentionally not faked here as an opaque `supply : target` wrapper.
+The real Gibbs packet model and its transports to WA04/WA05 remain to be
+formalized. Thus the declarations below are compatibility receivers, not the
+current semantic frontier.
 -/
 
 namespace MontgomeryTheoremPackage
