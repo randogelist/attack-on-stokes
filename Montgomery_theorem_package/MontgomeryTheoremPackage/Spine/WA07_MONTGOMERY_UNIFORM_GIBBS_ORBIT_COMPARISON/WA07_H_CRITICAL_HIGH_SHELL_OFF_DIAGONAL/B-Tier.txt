@@ -130,3 +130,26 @@ order.
   EXACT_RELATION_MIXING_SPLIT.md
 
 All are prepared/uncompiled. No native evidence promotion.
+
+9. WEIL-THETA ALL-MOMENTS ANTI-INFERENCE
+-----------------------------------------
+The MasterPackage source
+
+  WeilThetaGaussianAllMomentsV62_uncompiled.lean
+
+does NOT currently supply WA07-H.
+
+Its all-moments statement means all theta/Gaussian contour moment indices
+k<K for one finite chosen cutoff K, with rational node/truncation
+certificates. The parameter K is an input to a finite table. Those moments
+belong to the theta-density/contour integrand used by the Weil certificate
+chain.
+
+WA07-H instead requires k_h ~ log(Yh), moving with the arithmetic block,
+and the 2k_h-th moment is that of the actual smoothed high-zero exponential
+packet, equivalently a moving centered 2k_h-point prime correlation.
+
+No exact identification between these two moment families is present.
+Therefore V62/V63 is useful finite-certificate infrastructure but not a
+donor of CriticalHighShellOffDiagonalLaw without a new explicit
+cross-family transport theorem.
