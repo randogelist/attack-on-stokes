@@ -33,12 +33,14 @@ def FinitePhasePacket.signal (P : FinitePhasePacket) (t : ℝ) : ℝ :=
       (P.coefficient i).sine * Real.sin (P.frequency i * t)
 
 /--
-The normalized modified-Bessel I0 integral.  This definition is used instead
-of assuming a library special function:
-  I0(z) = average_{theta in [-pi,pi]} exp(z cos theta).
+The normalized modified-Bessel I0 integral, in its symmetric cosh form:
+  I0(z) = average_{theta in [-pi,pi]} cosh(z cos theta).
+By half-period symmetry this equals the usual average of exp(z cos theta).
+The symmetric representation makes positivity and the subgaussian upper bound
+definitionally convenient.
 -/
 def modifiedBesselI0 (z : ℝ) : ℝ :=
-  ⨍ θ in (-Real.pi)..Real.pi, Real.exp (z * Real.cos θ)
+  ⨍ θ in (-Real.pi)..Real.pi, Real.cosh (z * Real.cos θ)
 
 /-- One finite Gibbs-pressure request. -/
 structure GibbsRequest where
