@@ -1,0 +1,299 @@
+{
+  "schema": "attack-on-stokes-montgomery-endpoints-v1",
+  "version": "1.0.0",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
+  "tier": "B-Tier",
+  "classification": "STATIC_MONTGOMERY_ENDPOINT_MANIFEST",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "project_goal_changed": false,
+  "canonical_human_overview": "montgomery/README.md",
+  "canonical_mathematical_register": "montgomery/B-Tier.txt",
+  "project_wide_index": "endpoints/PROJECT_WIDE_ENDPOINT_INDEX.json",
+  "fixed_hypotheses": [
+    "AHVRPNT",
+    "RH"
+  ],
+  "evidence": {
+    "source_index_only": true,
+    "assistant_local_lean_run": false,
+    "assistant_local_lake_run": false,
+    "kernel_audit_run": false,
+    "worker_assigned": false,
+    "compile_request_created": false,
+    "native_work_pass": false,
+    "final_certification": false,
+    "database_admission": false,
+    "theorem_binary_publication": false,
+    "historical_receipts_promoted": false,
+    "provider_pin_changed": false
+  },
+  "targets": [
+    {
+      "id": "MONT-BASE",
+      "name": "MONTGOMERY_MAXIMAL_PNT",
+      "scope": "ordinary zeta",
+      "statement": "limsup and liminf of (psi(x)-x)/(sqrt(x)*(log log log x)^2) are respectively plus and minus 1/(2*pi)",
+      "status": "open_target"
+    },
+    {
+      "id": "MONT-GRADED",
+      "name": "UNIVERSAL_GRADED_MONTGOMERY",
+      "scope": "registered AHVR grades",
+      "statement": "for every grade c, the normalized graded prime-error extrema are plus and minus |M0(c)|/(2*pi)",
+      "status": "open_target",
+      "phase_note": "When M0(c) is complex, the real-observable convention and grade-dependent extremal phases must be explicit."
+    }
+  ],
+  "graded_roots": [
+    {
+      "id": "AM128-G",
+      "name": "AX_AHVR_GRADE_LATTICE_IDENTIFICATION",
+      "kind": "semantic_root",
+      "status": "open_analytical_root",
+      "consumes": [
+        "registered graded prime-error observable",
+        "common finite low-zero block"
+      ],
+      "supplies": [
+        "E_c(t) = Re(i*M0(c)*Z_H(t)) + R_(c,H)(t)",
+        "leading multiplier M0(c)",
+        "grade-dependent positive and negative phase faces",
+        "common zero-frequency lattice"
+      ],
+      "historical_compatibility_name": "AHVR_BESSEL_LATTICE_FACTORISATION",
+      "boundary": "The generic scalar Fourier-Bessel identity is theoremic; identification of the actual graded observable is open."
+    },
+    {
+      "id": "AM128-U",
+      "name": "AX_UNIFORM_EXPLICIT_FORMULA_TAIL",
+      "kind": "semantic_root",
+      "status": "open_analytical_root",
+      "statement": "For H_Y = log Y and every fixed grade c, sup on Y <= t <= 2Y of |R_(c,H_Y)(t)| is o_c((log log Y)^2).",
+      "supplies": [
+        "graded upper envelope |M0(c)|/(2*pi)",
+        "zero-amplitude branch when M0(c)=0"
+      ]
+    },
+    {
+      "id": "AM128-R",
+      "name": "AX_BLOCK_EXTREMAL_RECURRENCE",
+      "kind": "semantic_root",
+      "status": "open_analytical_root",
+      "statement": "For every grade-required extremal phase, a cofinal low-zero block reaches that phase with vanishing normalized defect at critical time cost log log t / log H -> 1.",
+      "phase_covariant": true,
+      "boundary": "For arbitrary complex grade phase, both extremal faces or a phase-uniform donor are required."
+    }
+  ],
+  "ordinary_roots": [
+    {
+      "id": "ORD-U",
+      "name": "AX_MONTGOMERY_UNIFORM_BOUNDARY",
+      "kind": "semantic_root",
+      "status": "open_ordinary_root",
+      "statement": "limsup |E(t)|/(log log t)^2 <= 1/(2*pi)"
+    },
+    {
+      "id": "ORD-R",
+      "name": "AX_ORDINARY_ONE_FACE_RECURRENCE",
+      "kind": "semantic_root",
+      "status": "open_ordinary_root",
+      "statement": "The ordinary positive phase face is reached with vanishing normalized defect at critical time cost.",
+      "opposite_face": "supplied theoremically by ORDINARY_CUBIC_SIGN_TRANSFER"
+    }
+  ],
+  "theoremic_bridges": [
+    {
+      "id": "AM128-Z",
+      "name": "MONTGOMERY_ZERO_MASS_CONSTANT",
+      "status": "theoremic_b_tier_bridge",
+      "statement": "A_H = (log H)^2/(2*pi) + O(log H)"
+    },
+    {
+      "id": "AM128-B",
+      "name": "BESSEL_LOCALIZER_EXPANSION",
+      "status": "theoremic_algebraic_bridge",
+      "boundary": "Applies after the actual grade lattice and weights are identified."
+    },
+    {
+      "id": "AM128-C",
+      "name": "ORDINARY_CUBIC_SIGN_TRANSFER",
+      "status": "theoremic_bridge",
+      "statement": "1 - sin(3*theta) <= 9*(1 + sin(theta))",
+      "scope": "ordinary and real-grade optimization; not a universal complex-phase theorem"
+    },
+    {
+      "id": "AM128-0",
+      "name": "ZERO_AMPLITUDE_BRANCH",
+      "status": "theoremic_from_AM128_G_and_AM128_U",
+      "statement": "M0(c)=0 implies both normalized graded extrema are zero."
+    }
+  ],
+  "capstones": [
+    {
+      "id": "AM128-BASE-CAP",
+      "name": "BASE_CONDITIONAL_CLOSURE",
+      "status": "b_tier_conditional_closure",
+      "requires": [
+        "RH",
+        "ORD-U",
+        "ORD-R"
+      ],
+      "conclusion": "MONTGOMERY_MAXIMAL_PNT"
+    },
+    {
+      "id": "AM128-GRADED-CAP",
+      "name": "UNIVERSAL_GRADED_CONDITIONAL_CLOSURE",
+      "status": "b_tier_conditional_closure",
+      "requires": [
+        "AHVRPNT",
+        "RH",
+        "AM128-G",
+        "AM128-U",
+        "AM128-R"
+      ],
+      "conclusion": "UNIVERSAL_GRADED_MONTGOMERY"
+    }
+  ],
+  "upper_donors": [
+    {
+      "id": "UPPER-S",
+      "name": "GRADED_HIGH_ZERO_TAIL",
+      "status": "open_donor",
+      "supplies": "AM128-U",
+      "scope": "phase-uniform or grade-by-grade spectral cancellation"
+    },
+    {
+      "id": "UPPER-A",
+      "name": "ORDINARY_AFFINE_KTAIL",
+      "status": "open_donor",
+      "chain": [
+        "MASTER_AFFINE_DIAGONAL_MODULUS",
+        "CONNECTED_FOURTH_CORRELATION",
+        "LOCAL_REPRODUCTION_OR_TRUNCATED_VARIANCE",
+        "AX_MONTGOMERY_AFFINE_KTAIL",
+        "ORD-U"
+      ],
+      "scope": "ordinary real prime error",
+      "boundary": "Does not automatically supply the graded complex-phase tail."
+    }
+  ],
+  "lower_donors": [
+    {
+      "id": "LOWER-E",
+      "name": "ELI_TO_PHASE_RECURRENCE",
+      "status": "open_donor",
+      "supplies": "AM128-R"
+    },
+    {
+      "id": "LOWER-R",
+      "name": "FACE_TWISTED_RR_TO_PHASE_RECURRENCE",
+      "status": "open_donor",
+      "supplies": "AM128-R",
+      "internal_mechanisms": [
+        "Fejer inverse-gap sums",
+        "Bessel return probabilities",
+        "centered heat kernels",
+        "Skellam coefficient clouds",
+        "reduced Stieltjes or Herglotz resolvents",
+        "anisotropic effective linear independence"
+      ]
+    }
+  ],
+  "master_specialization": {
+    "status": "conditional_route",
+    "requires": [
+      "MASTER_ZERO_LINE",
+      "MASTER_AFFINE_DIAGONAL_MODULUS",
+      "ORD-R"
+    ],
+    "transports": [
+      "MASTER_ZERO_LINE -> RH",
+      "MASTER_AFFINE_DIAGONAL_MODULUS -> AX_MONTGOMERY_AFFINE_KTAIL -> ORD-U"
+    ],
+    "conclusion": "MONTGOMERY_MAXIMAL_PNT",
+    "not_required": [
+      "Master one-point sector",
+      "Twin Prime",
+      "Goldbach reflection"
+    ],
+    "anti_circularity": "The qualitative fixed-system Hardy-Littlewood sector is not the moving quantitative diagonal modulus."
+  },
+  "diagnostics": [
+    {
+      "name": "KINGS_MONTGOMERY_STRONG_ELI_OBSTRUCTION",
+      "role": "reject qualitative-LI and fixed-order spectral shortcuts",
+      "forward_prerequisite": false
+    },
+    {
+      "name": "KINGS_MONTGOMERY_ARITHMETIC_RIGIDITY",
+      "role": "separate actual-zeta arithmetic rigidity from abstract spectral models",
+      "forward_prerequisite": false
+    },
+    {
+      "name": "MONTGOMERY_HL_ABSOLUTE_ERROR_BUDGET",
+      "role": "show why tuplewise absolute Hardy-Littlewood errors are insufficient",
+      "forward_prerequisite": false
+    }
+  ],
+  "consequence_routes": [
+    {
+      "id": "MONT-ODD-ZETA",
+      "statement": "Pearson and odd-zeta packages may replace primitive MONTGOMERY_PNT by RH + ORD-U + ORD-R.",
+      "boundary": "Independent Hankel, denominator, Smith-layer and rank obligations remain."
+    },
+    {
+      "id": "MONT-MERTENS",
+      "statement": "Montgomery implies RH and the ordinary zero-abscissa Mertens-energy exponent zero.",
+      "direction": "consequence_only"
+    }
+  ],
+  "legacy_sources": [
+    {
+      "range": "Li_79-Li_83",
+      "role": "target, zero mass, weighted phase receiver, upper frontier and King/AHVR receiver",
+      "primary": "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MONTGOMERY_MAXIMAL_PNT.md"
+    },
+    {
+      "range": "Li_84-Li_94",
+      "role": "spectral upper donors and local prime moments",
+      "primary": "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MONTGOMERY_MULTISCALE_MOMENTS.md"
+    },
+    {
+      "range": "Li_95-Li_99",
+      "role": "centered Hardy-Littlewood expansion and moving aggregate",
+      "primary": "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MONTGOMERY_CENTERED_HL_AGGREGATE.md"
+    },
+    {
+      "range": "Li_100-Li_108",
+      "role": "local fourth and fractional moments, connected cumulant, reproduction and arithmetic transports",
+      "primary": "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MONTGOMERY_LOCAL_FOURTH_MOMENT.md"
+    },
+    {
+      "range": "Li_109-Li_115",
+      "role": "qualitative-LI and strong-ELI diagnostics",
+      "primary": "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MONTGOMERY_STRONG_ELI_OBSTRUCTION.md"
+    },
+    {
+      "range": "Li_116-Li_120",
+      "role": "arithmetic-rigidity and near-monotonicity diagnostics",
+      "primary": "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MONTGOMERY_ARITHMETIC_RIGIDITY.md"
+    }
+  ],
+  "precedence": [
+    "Current package source and montgomery/ENDPOINTS.json",
+    "montgomery/B-Tier.txt",
+    "historical Li_79-Li_120 derivation files",
+    "global tier registers and supplements",
+    "exact source-bound historical evidence"
+  ],
+  "nonclaims": [
+    "No ordinary Montgomery proof is established.",
+    "No universal graded Montgomery proof is established.",
+    "No moving affine diagonal modulus is established.",
+    "No graded AHVR lattice identification is established.",
+    "No current native Lean work pass is claimed.",
+    "No final certification, database admission or theorem-binary publication is claimed."
+  ]
+}
