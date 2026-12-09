@@ -28,3 +28,25 @@ AX02_RH + WA07
 The current open analytical leaf is the directional signed nonzero-mode Bessel
 relation zero-loss estimate at the critical packet/tilt ranges.  The source in this
 folder is prepared but uncompiled.
+
+
+## Current narrowest research leaf
+
+Supporting source/documents now include:
+
+- `BesselBounds_uncompiled.lean` — positivity plus exact finite I0 theorem targets and pressure consequences.
+- `PhaseDefects_uncompiled.lean` — nonnegative weighted defects and cubic sign transfer.
+- `PressureReceivers_uncompiled.lean` — exact block-pressure attainment and Gibbs-to-phase-hit receiver.
+- `UpperPersistence_uncompiled.lean` — deterministic packet Lipschitz/persistence estimates.
+- `RELATION_ZERO_LOSS.md` — signed integer-relation cloud normal form.
+- `BESSEL_GRAM_NORMAL_FORM.md` — canonical Bessel-vector Rayleigh/free-energy normal form.
+
+The active research leaf is equivalently:
+
+```text
+WA07_BESSEL_GRAM_FREE_ENERGY_ZERO_LOSS
+=
+CRITICAL_DIRECTIONAL_BESSEL_RELATION_ZERO_LOSS
+```
+
+All other listed WA07 subgoals are finite/theorem-port or receiver work.
