@@ -195,3 +195,34 @@ No statement in this directory establishes:
 Package-local source and [`ENDPOINTS.json`](ENDPOINTS.json) own the current
 Montgomery endpoint classification. Global tier registers provide broader
 classification but do not replace this dependency detail.
+
+
+### WA07 proof frontier
+
+The one-root ordinary architecture has now been sharpened internally:
+
+```text
+WA07-F  positive-face sector
+        fixed-slack ELI MGF donor identified
+        tilt ~ H/log H
+        time <= exp(H^(1+1/(r+1)))
+
+WA07-H  high-shell sector
+        OPEN:
+        growing-order signed off-diagonal tuple cancellation
+        k_h ~ log(Y h)
+```
+
+The upper packets use the Li_84 short smoothing scale
+`r_Y=exp(-Y)Y^-2`, terminal height `T_Y=exp(Y)Y^4`, and an explicit
+Fejér multiplier `sinc(r_Y gamma/2)^2`.
+
+Matched tuple multisets give the Gaussian/Wick contribution theoremically.
+The remaining research target is the signed nonmatching tuple cloud:
+
+```text
+WA07-H_CRITICAL_HIGH_SHELL_OFF_DIAGONAL_SIGNED_LOSS
+```
+
+This is an internal proof decomposition; it does not add another semantic
+root to the ordinary capstone.
