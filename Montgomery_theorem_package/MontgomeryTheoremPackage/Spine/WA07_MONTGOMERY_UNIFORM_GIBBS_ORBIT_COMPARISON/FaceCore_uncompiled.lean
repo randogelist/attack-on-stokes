@@ -67,6 +67,69 @@ def FaceCoreBesselLower : Prop :=
       faceTilt H * faceCoreMass H - C * faceCoreEntropy H ≤
         (positiveFaceRequest 0 H).torusPressure
 
+
+/-- The two scalar Bessel inequalities imply the core-restricted torus lower
+bound. Coordinates outside the core contribute nonnegatively and are discarded. -/
+theorem faceCoreBesselLower_of_bessel
+    (hOne : BesselI0AtLeastOne)
+    (hLin : LinearBesselLower) :
+    FaceCoreBesselLower := by
+  obtain ⟨C, hC, hLinC⟩ := hLin
+  refine ⟨C, hC, ?_⟩
+  intro H
+  let P := positiveFaceWeightedPacket H
+  let q := positiveFaceRequest 0 H
+  have hw (i : Fin P.n) : 0 ≤ P.weight i := P.weight_nonneg i
+  have hz (i : Fin P.n) : 0 ≤ faceTilt H * P.weight i := by
+    exact mul_nonneg (by unfold faceTilt; positivity) (hw i)
+  have hterm (i : Fin P.n) :
+      (if faceCoreIndex H i then
+          faceTilt H * P.weight i -
+            C * (1 + Real.log (1 + faceTilt H * P.weight i))
+        else 0)
+        ≤ Real.log
+            (modifiedBesselI0
+              (faceTilt H * P.weight i)) := by
+    by_cases hi : faceCoreIndex H i
+    · simp only [hi, if_true]
+      exact hLinC _ (hz i)
+    · simp only [hi, if_false]
+      exact Real.log_nonneg (hOne _)
+  have hsum :
+      ∑ i : Fin P.n,
+          (if faceCoreIndex H i then
+              faceTilt H * P.weight i -
+                C * (1 + Real.log (1 + faceTilt H * P.weight i))
+            else 0)
+        ≤
+      ∑ i : Fin P.n,
+        Real.log (modifiedBesselI0 (faceTilt H * P.weight i)) :=
+    Finset.sum_le_sum fun i _ => hterm i
+  have hright :
+      (∑ i : Fin P.n,
+        Real.log (modifiedBesselI0 (faceTilt H * P.weight i))) =
+        q.torusPressure := by
+    unfold q GibbsRequest.torusPressure positiveFaceRequest
+    dsimp
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [WeightedPhasePacket.radius_toPositiveSinePacket]
+  have hleft :
+      (∑ i : Fin P.n,
+          (if faceCoreIndex H i then
+              faceTilt H * P.weight i -
+                C * (1 + Real.log (1 + faceTilt H * P.weight i))
+            else 0))
+        =
+      faceTilt H * faceCoreMass H - C * faceCoreEntropy H := by
+    unfold faceCoreMass faceCoreEntropy
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    by_cases hi : faceCoreIndex H i <;> simp [hi]
+  rw [hleft, hright] at hsum
+  exact hsum
+
 /--
 The theoremic face-saturation route after the core split.
 This proposition names the exact finite/classical obligations and does not add
