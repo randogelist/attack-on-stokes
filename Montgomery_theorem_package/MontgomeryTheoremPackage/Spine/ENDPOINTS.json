@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -104,9 +104,15 @@
     "formal_source": [
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/Definitions_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/Endpoint_uncompiled.lean",
-      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualZetaPackets_uncompiled.lean"
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualZetaPackets_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/BesselBounds_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PhaseDefects_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PressureReceivers_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/UpperPersistence_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/RELATION_ZERO_LOSS.md",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/BESSEL_GRAM_NORMAL_FORM.md"
     ],
-    "open_leaf": "CRITICAL_DIRECTIONAL_BESSEL_RELATION_ZERO_LOSS",
+    "open_leaf": "WA07_BESSEL_GRAM_FREE_ENERGY_ZERO_LOSS",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -114,7 +120,9 @@
     },
     "note": "Directional comparison only; unused reverse pressure bounds are not assumed.",
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
-    "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity"
+    "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
+    "equivalent_open_leaf": "CRITICAL_DIRECTIONAL_BESSEL_RELATION_ZERO_LOSS",
+    "normal_form": "canonical Bessel-vector Rayleigh quotient has directional o(scale) logarithmic loss on every active request"
   },
   "active_chain": [
     "AX02_RH + WA07",
@@ -130,6 +138,11 @@
     "compatibility_receiver": "compiled_historical_source_retained",
     "wa07_core_objects": "finite packet, interval-average pressure, Bessel-I0 pressure, critical request family prepared",
     "wa07_open_leaf": "directional signed nonzero-mode critical Bessel relation zero loss",
-    "wa07_actual_zeta_packets": "prepared_source_only_uncompiled"
+    "wa07_actual_zeta_packets": "prepared_source_only_uncompiled",
+    "wa07_finite_bessel_calculus": "prepared_source_only_uncompiled",
+    "wa07_phase_defect_cubic": "prepared_source_only_uncompiled",
+    "wa07_pressure_to_face_hit": "prepared_source_only_uncompiled",
+    "wa07_upper_persistence": "prepared_source_only_uncompiled",
+    "wa07_gram_normal_form": "b_tier_derived_documented"
   }
 }
