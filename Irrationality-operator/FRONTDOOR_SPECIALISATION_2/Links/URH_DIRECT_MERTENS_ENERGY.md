@@ -344,3 +344,7 @@ scope-limited construction signal, not proof closure.
 No Lean source, compiler assignment, local Lean/Lake/kernel
 audit, request submission, polling, native work pass,
 final certification, database admission or binary publication.
+
+## Additive stronger extremal PNT target
+
+[Li_79–Li_83](MONTGOMERY_MAXIMAL_PNT.md) records the selected Montgomery conjecture for ordinary zeta, whose upper envelope implies the ordinary RH case of this direct Mertens receiver. The two extremal proof directions and RH are not established.

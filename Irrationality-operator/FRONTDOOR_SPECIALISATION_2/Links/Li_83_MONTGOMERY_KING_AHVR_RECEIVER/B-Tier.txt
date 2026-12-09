@@ -1,0 +1,6 @@
+Li_83 | MONTGOMERY_KING_AHVR_RECEIVER
+Package: Links
+Requires: Li_22, Li_24, Li_27, Li_75, Li_79, Li_80, Li_81, Li_82
+Statement: King-invariant extrema, principal RH-to-sharp-AHVRPNT convergence and exact proof obligations; no conjecture closure.
+Derivation: ../MONTGOMERY_MAXIMAL_PNT.md (Li_83)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

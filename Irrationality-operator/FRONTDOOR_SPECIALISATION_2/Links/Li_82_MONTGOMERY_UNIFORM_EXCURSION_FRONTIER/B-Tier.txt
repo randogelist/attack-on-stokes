@@ -1,0 +1,6 @@
+Li_82 | MONTGOMERY_UNIFORM_EXCURSION_FRONTIER
+Package: Links
+Requires: Li_79, Li_80, Li_81
+Statement: Sufficient uniform high-zero cancellation and explicit persistence of prime-error spikes; the uniform upper estimate remains open.
+Derivation: ../MONTGOMERY_MAXIMAL_PNT.md (Li_82)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

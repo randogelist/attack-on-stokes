@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_78`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_83`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -187,3 +187,15 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_76](Li_76_PREFIX_GRAM_COPRIME_CORE_REDUCTION/B-Tier.txt) | PREFIX_GRAM_COPRIME_CORE_REDUCTION | Li_75, Li_73 |
 | [Li_77](Li_77_FIXED_MODULUS_MERTENS_VARIANCE/B-Tier.txt) | FIXED_MODULUS_MERTENS_VARIANCE | Li_75, Li_76, Li_36 |
 | [Li_78](Li_78_DIRECT_MERTENS_COFINAL_FRONTIER/B-Tier.txt) | DIRECT_MERTENS_COFINAL_FRONTIER | Li_75, Li_76, Li_77, Li_45 |
+
+## Montgomery maximal PNT (ordinary zeta): Li_79–Li_83
+
+[Selected exact-extrema conjecture and analytical receivers](MONTGOMERY_MAXIMAL_PNT.md) derives the amplitude constant, a conditional density-one upper estimate, weighted phase-recurrence lower receiver, explicit uniform-excursion gap and principal AHVRPNT transport. RH, phase recurrence (or ELI), and the sharp upper envelope remain open. No conjecture proof is asserted.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_79](Li_79_MONTGOMERY_ZERO_MASS_CONSTANT/B-Tier.txt) | MONTGOMERY_ZERO_MASS_CONSTANT | Li_23, Li_27 |
+| [Li_80](Li_80_MONTGOMERY_HIGH_ZERO_MEAN_SQUARE/B-Tier.txt) | MONTGOMERY_HIGH_ZERO_MEAN_SQUARE | Li_79 |
+| [Li_81](Li_81_MONTGOMERY_WEIGHTED_PHASE_RECEIVER/B-Tier.txt) | MONTGOMERY_WEIGHTED_PHASE_RECEIVER | Li_79, Li_80, Li_24 |
+| [Li_82](Li_82_MONTGOMERY_UNIFORM_EXCURSION_FRONTIER/B-Tier.txt) | MONTGOMERY_UNIFORM_EXCURSION_FRONTIER | Li_79, Li_80, Li_81 |
+| [Li_83](Li_83_MONTGOMERY_KING_AHVR_RECEIVER/B-Tier.txt) | MONTGOMERY_KING_AHVR_RECEIVER | Li_22, Li_24, Li_27, Li_75, Li_79, Li_80, Li_81, Li_82 |

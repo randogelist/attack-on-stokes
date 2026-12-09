@@ -1,0 +1,6 @@
+Li_79 | MONTGOMERY_ZERO_MASS_CONSTANT
+Package: Links
+Requires: Li_23, Li_27
+Statement: Exact unconditional zero-amplitude mass asymptotic; the selected upper envelope implies RH.
+Derivation: ../MONTGOMERY_MAXIMAL_PNT.md (Li_79)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

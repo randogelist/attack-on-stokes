@@ -1,0 +1,6 @@
+Li_81 | MONTGOMERY_WEIGHTED_PHASE_RECEIVER
+Package: Links
+Requires: Li_79, Li_80, Li_24
+Statement: Positive bandlimited smoothing and conditional weighted phase-recurrence receiver for both sharp lower extrema; recurrence remains open.
+Derivation: ../MONTGOMERY_MAXIMAL_PNT.md (Li_81)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

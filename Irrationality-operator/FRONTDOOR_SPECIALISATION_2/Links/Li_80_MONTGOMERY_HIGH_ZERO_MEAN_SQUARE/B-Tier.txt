@@ -1,0 +1,6 @@
+Li_80 | MONTGOMERY_HIGH_ZERO_MEAN_SQUARE
+Package: Links
+Requires: Li_79
+Statement: Spacing-free high-zero mean-square estimate and density-one sharp-scale upper envelope conditional on RH.
+Derivation: ../MONTGOMERY_MAXIMAL_PNT.md (Li_80)
+Status: B-Tier analytical receiver; missing providers open; no native verification.

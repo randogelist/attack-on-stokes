@@ -213,6 +213,20 @@
       "donor_source_commit": "a6eb2a0a470cd109058e2bbcae2f50a4142c7e04",
       "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_COFINAL_DIRECT_MERTENS",
       "universal_rh_proved": false
+    },
+    {
+      "id": "KINGS_MONTGOMERY_MAXIMAL_PNT",
+      "nodes": [
+        "Li_79",
+        "Li_80",
+        "Li_81",
+        "Li_82",
+        "Li_83"
+      ],
+      "source": "MONTGOMERY_MAXIMAL_PNT.md",
+      "donor_source_commit": "92b32dc7d06217e4b87e3752ff31a49236d8165d",
+      "status": "B_TIER_CONDITIONAL_RECEIVERS_OPEN_RH_PHASE_AND_UPPER_BOUND",
+      "proved": false
     }
   ],
   "nodes": [
@@ -1292,6 +1306,78 @@
       "source": "URH_DIRECT_MERTENS_ENERGY.md",
       "source_section": "Li_78",
       "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_79",
+      "title": "MONTGOMERY_ZERO_MASS_CONSTANT",
+      "requires": [
+        "Li_23",
+        "Li_27"
+      ],
+      "statement": "Exact unconditional zero-amplitude mass asymptotic; the selected upper envelope implies RH.",
+      "folder": "Li_79_MONTGOMERY_ZERO_MASS_CONSTANT",
+      "source": "MONTGOMERY_MAXIMAL_PNT.md",
+      "source_section": "Li_79",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_80",
+      "title": "MONTGOMERY_HIGH_ZERO_MEAN_SQUARE",
+      "requires": [
+        "Li_79"
+      ],
+      "statement": "Spacing-free high-zero mean-square estimate and density-one sharp-scale upper envelope conditional on RH.",
+      "folder": "Li_80_MONTGOMERY_HIGH_ZERO_MEAN_SQUARE",
+      "source": "MONTGOMERY_MAXIMAL_PNT.md",
+      "source_section": "Li_80",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_81",
+      "title": "MONTGOMERY_WEIGHTED_PHASE_RECEIVER",
+      "requires": [
+        "Li_79",
+        "Li_80",
+        "Li_24"
+      ],
+      "statement": "Positive bandlimited smoothing and conditional weighted phase-recurrence receiver for both sharp lower extrema; recurrence remains open.",
+      "folder": "Li_81_MONTGOMERY_WEIGHTED_PHASE_RECEIVER",
+      "source": "MONTGOMERY_MAXIMAL_PNT.md",
+      "source_section": "Li_81",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_82",
+      "title": "MONTGOMERY_UNIFORM_EXCURSION_FRONTIER",
+      "requires": [
+        "Li_79",
+        "Li_80",
+        "Li_81"
+      ],
+      "statement": "Sufficient uniform high-zero cancellation and explicit persistence of prime-error spikes; the uniform upper estimate remains open.",
+      "folder": "Li_82_MONTGOMERY_UNIFORM_EXCURSION_FRONTIER",
+      "source": "MONTGOMERY_MAXIMAL_PNT.md",
+      "source_section": "Li_82",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_83",
+      "title": "MONTGOMERY_KING_AHVR_RECEIVER",
+      "requires": [
+        "Li_22",
+        "Li_24",
+        "Li_27",
+        "Li_75",
+        "Li_79",
+        "Li_80",
+        "Li_81",
+        "Li_82"
+      ],
+      "statement": "King-invariant extrema, principal RH-to-sharp-AHVRPNT convergence and exact proof obligations; no conjecture closure.",
+      "folder": "Li_83_MONTGOMERY_KING_AHVR_RECEIVER",
+      "source": "MONTGOMERY_MAXIMAL_PNT.md",
+      "source_section": "Li_83",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -1337,5 +1423,16 @@
     "direct_mertens_energy_chain": "URH_DIRECT_MERTENS_ENERGY.md",
     "direct_mertens_energy_open_provider": "KINGS_URH_COFINAL_DIRECT_MERTENS_ENERGY",
     "direct_mertens_energy_signal": "KINGS_URH_DIRECT_MERTENS_ENERGY_STRENGTHENED_B_TIER"
+  },
+  "montgomery_maximal_pnt": {
+    "source": "MONTGOMERY_MAXIMAL_PNT.md",
+    "scope": "ORDINARY_ZETA_ONLY",
+    "open_providers": [
+      "ORDINARY_RH",
+      "KINGS_MONTGOMERY_WEIGHTED_PHASE_RECURRENCE_OR_ELI_LOWER",
+      "KINGS_MONTGOMERY_UNIFORM_HIGH_ZERO_CANCELLATION_OR_UPPER_EXCURSION_CONTROL"
+    ],
+    "proved": false,
+    "signal": "KINGS_MONTGOMERY_RECEIVER_PREPARED_B_TIER"
   }
 }
