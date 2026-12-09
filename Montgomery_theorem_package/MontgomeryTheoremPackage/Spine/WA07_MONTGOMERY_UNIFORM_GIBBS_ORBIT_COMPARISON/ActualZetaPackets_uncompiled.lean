@@ -40,6 +40,16 @@ noncomputable instance zetaCriticalZeroUpToHeight_fintype (T : ℝ) :
     Fintype (ZetaCriticalZeroUpToHeight T) :=
   (zetaCriticalZerosUpToHeightSet_finite T).fintype
 
+
+/-- Distinct critical-line zeros have distinct ordinates. -/
+theorem zetaCriticalZero_ordinate_injective (T : ℝ) :
+    Function.Injective (fun s : ZetaCriticalZeroUpToHeight T => s.1.im) := by
+  intro s t hIm
+  apply Subtype.ext
+  apply Complex.ext
+  · rw [s.property.2.1, t.property.2.1]
+  · exact hIm
+
 noncomputable def ZetaCriticalOccurrenceUpToHeight (T : ℝ) : Type :=
   Sigma fun s : ZetaCriticalZeroUpToHeight T =>
     Fin (analyticOrderNatAt riemannZeta s.1)
