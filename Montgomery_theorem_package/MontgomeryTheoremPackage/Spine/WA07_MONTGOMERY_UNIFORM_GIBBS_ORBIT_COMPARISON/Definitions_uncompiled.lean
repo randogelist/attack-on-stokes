@@ -95,18 +95,30 @@ structure MontgomeryCriticalFamily where
   complexity : CriticalIndex → ℕ
 
 /--
-Uniform zero-loss orbit/tori pressure comparison on the canonical critical
-request family.
+Directional pressure loss. The upper-shell regime needs only
+P_block <= P_torus + o(scale), while the positive-face regime needs only
+P_block >= P_torus - o(scale).
+-/
+def MontgomeryCriticalFamily.directionalPressureLoss
+    (F : MontgomeryCriticalFamily) (i : CriticalIndex) : ℝ :=
+  match i with
+  | .upperShell Y shell negative =>
+      let q := F.request (.upperShell Y shell negative)
+      q.blockPressure - q.torusPressure
+  | .positiveFace H =>
+      let q := F.request (.positiveFace H)
+      q.torusPressure - q.blockPressure
 
-This is the singular WA07 law.  It is one quantified comparison statement;
-the upper-shell and positive-face applications are instances of the same law.
+/--
+Uniform directional zero-loss orbit/torus pressure comparison on the canonical
+critical request family. This is the singular WA07 law.
 -/
 def UniformGibbsOrbitComparison (F : MontgomeryCriticalFamily) : Prop :=
   ∀ ε : ℝ, 0 < ε →
     ∃ N : ℕ, ∀ i : CriticalIndex,
       F.active i →
       N ≤ F.complexity i →
-      (F.request i).pressureError ≤ ε * (F.request i).scale
+      F.directionalPressureLoss i ≤ ε * (F.request i).scale
 
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine

@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -105,8 +105,13 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/Definitions_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/Endpoint_uncompiled.lean"
     ],
-    "open_leaf": "CRITICAL_BESSEL_RELATION_ZERO_LOSS",
-    "source_status": "prepared_uncompiled"
+    "open_leaf": "CRITICAL_DIRECTIONAL_BESSEL_RELATION_ZERO_LOSS",
+    "source_status": "prepared_uncompiled",
+    "comparison_direction": {
+      "upper_shell": "blockPressure <= torusPressure + o(scale)",
+      "positive_face": "blockPressure >= torusPressure - o(scale)"
+    },
+    "note": "Directional comparison only; unused reverse pressure bounds are not assumed."
   },
   "active_chain": [
     "AX02_RH + WA07",
@@ -121,6 +126,6 @@
     "wa07_to_wa05": "b_tier_derived_not_yet_formalized",
     "compatibility_receiver": "compiled_historical_source_retained",
     "wa07_core_objects": "finite packet, interval-average pressure, Bessel-I0 pressure, critical request family prepared",
-    "wa07_open_leaf": "signed nonzero-mode critical Bessel relation zero loss"
+    "wa07_open_leaf": "directional signed nonzero-mode critical Bessel relation zero loss"
   }
 }

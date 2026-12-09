@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-montgomery-endpoints-v1",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
@@ -317,12 +317,16 @@
       "ORD-U",
       "ORD-R"
     ],
-    "boundary": "One comparison law over one canonical packet class; not a conjunction of upper and lower target propositions.",
+    "boundary": "One directional comparison law over one canonical packet class; unused reverse pressure bounds are not imposed.",
     "formal_source": [
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/Definitions_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/Endpoint_uncompiled.lean"
     ],
-    "open_leaf": "CRITICAL_BESSEL_RELATION_ZERO_LOSS",
-    "source_status": "prepared_uncompiled"
+    "open_leaf": "CRITICAL_DIRECTIONAL_BESSEL_RELATION_ZERO_LOSS",
+    "source_status": "prepared_uncompiled",
+    "comparison_direction": {
+      "upper_shell": "blockPressure <= torusPressure + o(scale)",
+      "positive_face": "blockPressure >= torusPressure - o(scale)"
+    }
   }
 }

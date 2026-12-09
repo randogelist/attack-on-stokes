@@ -44,10 +44,16 @@ the form `supply : WA04`, `supply : WA05`, or `supply : Montgomery`.
 2. SINGLE UNIFORM LAW
 ---------------------
 For every active canonical request q with complexity tending to infinity,
+WA07 imposes only the pressure direction consumed by that regime:
 
-  |P_block(q) - P_torus(q)| <= epsilon * scale(q)
+  upperShell:
+    P_block(q) - P_torus(q) <= epsilon * scale(q);
 
-eventually for every epsilon>0.
+  positiveFace:
+    P_torus(q) - P_block(q) <= epsilon * scale(q).
+
+Thus WA07 is weaker than two-sided pressure equality while retaining the same
+Montgomery consequences.
 
 Here
 
@@ -85,8 +91,8 @@ gives
 
   P_torus <= C k_h.
 
-WA07 must have pressure-error scale o(k_h) on these requests.  Hence the
-actual orbit has the same sub-Gaussian pressure scale.  Chernoff plus the
+WA07 needs only P_block - P_torus = o(k_h) on these requests. Hence the
+actual orbit has the same sub-Gaussian upper pressure scale.  Chernoff plus the
 existing deterministic local-reproduction/derivative argument yields
 
   sup_(I_Y) |Z_(Y,h)| <= C sqrt(k_h) log(2h)/sqrt(h) + negligible.
@@ -126,7 +132,7 @@ The large-z Bessel asymptotic/bound gives
     = lambda_H * A(H)
       - o(lambda_H * A(H)).
 
-WA07 must have pressure-error scale o(lambda_H*A(H)) on these requests.
+WA07 needs only P_torus - P_block = o(lambda_H*A(H)) on these requests.
 Therefore
 
   P_block >= (1-o(1)) lambda_H A(H).
@@ -168,7 +174,7 @@ and tilt ranges.
 
 This is the correct critical leaf:
 
-  CRITICAL_BESSEL_RELATION_ZERO_LOSS
+  CRITICAL_DIRECTIONAL_BESSEL_RELATION_ZERO_LOSS
 
 not:
 
@@ -230,3 +236,25 @@ WA07 is not proved.  The new Lean files are source-only and have not been
 submitted to a native worker.  No Lean/Lake/kernel execution was performed
 locally.  No native pass, final certification, database admission, theorem
 publication, or AX promotion is claimed.
+
+
+10. LITERATURE CALIBRATION
+--------------------------
+Lamzouri (arXiv:2311.04860, Proposition 3.1) proves under ELI that, for
+T <= (log X)^(1-epsilon), the moment generating function of the low-zero
+trigonometric sum is close to its independent random model over a substantial
+tilt range; the random-model MGF is a product of I0 factors. This is a
+subcritical literature-backed analogue of the WA07 positive-face sector.
+
+Ng (arXiv:2505.11295, Section 8) explicitly asks whether the corresponding
+Montgomery upper bound follows from ELI. This matches the present diagnosis:
+the hard new part is the high-shell directional pressure upper bound.
+
+11. OPTIMIZED OPEN LEAF
+-----------------------
+The singular leaf is now
+
+  CRITICAL_DIRECTIONAL_BESSEL_RELATION_ZERO_LOSS,
+
+namely signed nonzero-mode cancellation from above on high-shell requests and
+from below on positive-face requests, at the exact critical moving budgets.

@@ -22,6 +22,6 @@ AX02_RH + WA07
   -> MONTGOMERY_MAXIMAL_PNT
 ```
 
-The current open analytical leaf is the signed nonzero-mode Bessel relation
-zero-loss estimate at the critical packet/tilt ranges.  The source in this
+The current open analytical leaf is the directional signed nonzero-mode Bessel
+relation zero-loss estimate at the critical packet/tilt ranges.  The source in this
 folder is prepared but uncompiled.
