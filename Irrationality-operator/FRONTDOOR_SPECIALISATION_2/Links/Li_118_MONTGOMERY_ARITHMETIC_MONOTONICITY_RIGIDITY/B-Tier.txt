@@ -1,0 +1,6 @@
+Li_118 | MONTGOMERY_ARITHMETIC_MONOTONICITY_RIGIDITY
+Package: Links
+Requires: Li_105, Li_115, Li_117
+Statement: Exact prime-jump preservation and continuous drift equation; spectral gap and monotonicity force the original spectrum.
+Derivation: ../MONTGOMERY_ARITHMETIC_RIGIDITY.md (Li_118)
+Status: B-Tier analytical derivation; no native verification or actual Montgomery proof.

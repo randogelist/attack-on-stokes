@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_115. Historical KH nodes are preserved.
+Names: Li_01–Li_120. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -725,3 +725,34 @@ Li_115 MONTGOMERY_POSITIVE_COMPLETION_ARITHMETIC_BOUNDARY
   Identity: Order-one critical-line real reflected completion with positive-real response; exact zeta Euler-product identification is absent. Abstract obstruction only; actual Montgomery conjecture remains open.
   Derivation: MONTGOMERY_STRONG_ELI_OBSTRUCTION.md (Li_115)
   Status: on-paper abstract diagnostic; not native-verified; no actual conjecture closure.
+
+Montgomery arithmetic rigidity root: KINGS_MONTGOMERY_ARITHMETIC_RIGIDITY
+Li_116 MONTGOMERY_LANDAU_GONEK_TRANSPORT
+  Requires: Li_110, Li_111, Li_113
+  Identity: Under RH for the actual reference, the strong ELI countermodel preserves the classical uniform Landau--Gonek estimate with genuine Mangoldt main term.
+  Derivation: MONTGOMERY_ARITHMETIC_RIGIDITY.md (Li_116)
+  Status: on-paper derivation; RH conditional where stated; no native verification or conjecture closure.
+
+Li_117 MONTGOMERY_ATOMIC_LAPLACE_RIGIDITY
+  Requires: Li_115, Li_116
+  Identity: Summable spectral displacement gives a continuous Laplace response; any exact Dirichlet-series logarithmic derivative with the same completion forces identical coefficients and zeros.
+  Derivation: MONTGOMERY_ARITHMETIC_RIGIDITY.md (Li_117)
+  Status: on-paper derivation; RH conditional where stated; no native verification or conjecture closure.
+
+Li_118 MONTGOMERY_ARITHMETIC_MONOTONICITY_RIGIDITY
+  Requires: Li_105, Li_115, Li_117
+  Identity: Exact prime-jump preservation and continuous drift equation; spectral gap and monotonicity force the original spectrum.
+  Derivation: MONTGOMERY_ARITHMETIC_RIGIDITY.md (Li_118)
+  Status: on-paper derivation; RH conditional where stated; no native verification or conjecture closure.
+
+Li_119 MONTGOMERY_NEGATIVE_VARIATION_STABILITY
+  Requires: Li_117, Li_118
+  Identity: Quantitative local normalized negative-variation control implies stability of both Montgomery-scale extrema via the spectral gap and causal drift equation.
+  Derivation: MONTGOMERY_ARITHMETIC_RIGIDITY.md (Li_119)
+  Status: on-paper derivation; RH conditional where stated; no native verification or conjecture closure.
+
+Li_120 MONTGOMERY_ARITHMETIC_COMPARISON_FRONTIER
+  Requires: Li_110, Li_113, Li_114, Li_116, Li_119
+  Identity: Opposite-phase countermodels preserve the classical approximate arithmetic estimate but cannot both satisfy near-monotonicity; sharp comparison and quantitative negative variation remain open.
+  Derivation: MONTGOMERY_ARITHMETIC_RIGIDITY.md (Li_120)
+  Status: on-paper derivation; RH conditional where stated; no native verification or conjecture closure.

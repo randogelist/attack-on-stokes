@@ -1,0 +1,6 @@
+Li_116 | MONTGOMERY_LANDAU_GONEK_TRANSPORT
+Package: Links
+Requires: Li_110, Li_111, Li_113
+Statement: Under RH for the actual reference, the strong ELI countermodel preserves the classical uniform Landau--Gonek estimate with genuine Mangoldt main term.
+Derivation: ../MONTGOMERY_ARITHMETIC_RIGIDITY.md (Li_116)
+Status: B-Tier analytical derivation; no native verification or actual Montgomery proof.

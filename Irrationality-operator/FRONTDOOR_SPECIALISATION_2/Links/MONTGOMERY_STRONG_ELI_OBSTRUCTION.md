@@ -454,3 +454,7 @@ sampled or certified. No Lean source, compiler assignment,
 local Lean/Lake/kernel audit, request submission, polling,
 native pass, final certification, database admission or
 theorem-binary publication.
+
+## Successor arithmetic rigidity chain
+
+[Li_116–Li_120](MONTGOMERY_ARITHMETIC_RIGIDITY.md) preserves the genuine-reference classical Landau–Gonek estimate in the countermodel under RH, identifies its continuous arithmetic drift, and proves exact and quantitative monotonicity rigidity/stability. The comparison-spectrum and negative-variation providers remain open. No actual Montgomery proof or counterexample is asserted.

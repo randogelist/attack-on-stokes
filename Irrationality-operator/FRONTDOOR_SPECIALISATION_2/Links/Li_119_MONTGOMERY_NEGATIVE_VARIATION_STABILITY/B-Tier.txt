@@ -1,0 +1,6 @@
+Li_119 | MONTGOMERY_NEGATIVE_VARIATION_STABILITY
+Package: Links
+Requires: Li_117, Li_118
+Statement: Quantitative local normalized negative-variation control implies stability of both Montgomery-scale extrema via the spectral gap and causal drift equation.
+Derivation: ../MONTGOMERY_ARITHMETIC_RIGIDITY.md (Li_119)
+Status: B-Tier analytical derivation; no native verification or actual Montgomery proof.

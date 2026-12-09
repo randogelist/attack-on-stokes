@@ -1,0 +1,6 @@
+Li_120 | MONTGOMERY_ARITHMETIC_COMPARISON_FRONTIER
+Package: Links
+Requires: Li_110, Li_113, Li_114, Li_116, Li_119
+Statement: Opposite-phase countermodels preserve the classical approximate arithmetic estimate but cannot both satisfy near-monotonicity; sharp comparison and quantitative negative variation remain open.
+Derivation: ../MONTGOMERY_ARITHMETIC_RIGIDITY.md (Li_120)
+Status: B-Tier analytical derivation; no native verification or actual Montgomery proof.

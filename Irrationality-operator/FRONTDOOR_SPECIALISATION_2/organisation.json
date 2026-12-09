@@ -112,7 +112,7 @@
       "folder": "Links",
       "parent": "KINGS_THEOREM",
       "identity_prefix": "Li_",
-      "identity_range": "Li_01–Li_115",
+      "identity_range": "Li_01–Li_120",
       "target": "Links/B-Tier.txt",
       "organisation": "Links/organisation.json",
       "status": "B_TIER_ANALYTICAL_INDEX_NOT_NATIVE_VERIFIED",
@@ -139,7 +139,8 @@
       "montgomery_centered_hl_aggregate": "Links/MONTGOMERY_CENTERED_HL_AGGREGATE.md",
       "montgomery_local_fourth_moment": "Links/MONTGOMERY_LOCAL_FOURTH_MOMENT.md",
       "montgomery_local_fractional_moments": "Links/MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md",
-      "montgomery_strong_eli_obstruction": "Links/MONTGOMERY_STRONG_ELI_OBSTRUCTION.md"
+      "montgomery_strong_eli_obstruction": "Links/MONTGOMERY_STRONG_ELI_OBSTRUCTION.md",
+      "montgomery_arithmetic_rigidity": "Links/MONTGOMERY_ARITHMETIC_RIGIDITY.md"
     }
   ]
 }

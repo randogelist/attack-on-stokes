@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_115`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_120`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -273,3 +273,15 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_113](Li_113_MONTGOMERY_STRONG_ELI_EXTREMAL_COUNTERMODEL/B-Tier.txt) | MONTGOMERY_STRONG_ELI_EXTREMAL_COUNTERMODEL | Li_105, Li_106, Li_107, Li_110, Li_111, Li_112 |
 | [Li_114](Li_114_MONTGOMERY_LIMITING_TAIL_EXTREMAL_SEPARATION/B-Tier.txt) | MONTGOMERY_LIMITING_TAIL_EXTREMAL_SEPARATION | Li_111, Li_113 |
 | [Li_115](Li_115_MONTGOMERY_POSITIVE_COMPLETION_ARITHMETIC_BOUNDARY/B-Tier.txt) | MONTGOMERY_POSITIVE_COMPLETION_ARITHMETIC_BOUNDARY | Li_24, Li_83, Li_111, Li_112, Li_113, Li_114 |
+
+## Montgomery arithmetic rigidity: Li_116–Li_120
+
+[Arithmetic rigidity and stability](MONTGOMERY_ARITHMETIC_RIGIDITY.md) transports the actual-reference Landau–Gonek estimate to the countermodel under RH, establishes exact atomic and monotonicity rigidity, and gives a quantitative normalized negative-variation stability criterion. Both comparison providers and all actual Montgomery obligations remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_116](Li_116_MONTGOMERY_LANDAU_GONEK_TRANSPORT/B-Tier.txt) | MONTGOMERY_LANDAU_GONEK_TRANSPORT | Li_110, Li_111, Li_113 |
+| [Li_117](Li_117_MONTGOMERY_ATOMIC_LAPLACE_RIGIDITY/B-Tier.txt) | MONTGOMERY_ATOMIC_LAPLACE_RIGIDITY | Li_115, Li_116 |
+| [Li_118](Li_118_MONTGOMERY_ARITHMETIC_MONOTONICITY_RIGIDITY/B-Tier.txt) | MONTGOMERY_ARITHMETIC_MONOTONICITY_RIGIDITY | Li_105, Li_115, Li_117 |
+| [Li_119](Li_119_MONTGOMERY_NEGATIVE_VARIATION_STABILITY/B-Tier.txt) | MONTGOMERY_NEGATIVE_VARIATION_STABILITY | Li_117, Li_118 |
+| [Li_120](Li_120_MONTGOMERY_ARITHMETIC_COMPARISON_FRONTIER/B-Tier.txt) | MONTGOMERY_ARITHMETIC_COMPARISON_FRONTIER | Li_110, Li_113, Li_114, Li_116, Li_119 |

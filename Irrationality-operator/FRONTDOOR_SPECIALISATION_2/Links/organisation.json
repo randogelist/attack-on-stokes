@@ -314,6 +314,20 @@
       "status": "B_TIER_ABSTRACT_SPECTRAL_OBSTRUCTION_ESTABLISHED_NOT_NATIVE_VERIFIED",
       "diagnostic_proved_on_paper": true,
       "montgomery_proved": false
+    },
+    {
+      "id": "KINGS_MONTGOMERY_ARITHMETIC_RIGIDITY",
+      "nodes": [
+        "Li_116",
+        "Li_117",
+        "Li_118",
+        "Li_119",
+        "Li_120"
+      ],
+      "source": "MONTGOMERY_ARITHMETIC_RIGIDITY.md",
+      "donor_source_commit": "79a7a96ba730f13bde8e8e50780e37216faab094",
+      "status": "B_TIER_RH_CONDITIONAL_RIGIDITY_OPEN_COMPARISON_PROVIDERS",
+      "montgomery_proved": false
     }
   ],
   "nodes": [
@@ -1929,6 +1943,76 @@
       "source": "MONTGOMERY_STRONG_ELI_OBSTRUCTION.md",
       "source_section": "Li_115",
       "status": "B_TIER_ANALYTICAL_DIAGNOSTIC_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_116",
+      "title": "MONTGOMERY_LANDAU_GONEK_TRANSPORT",
+      "requires": [
+        "Li_110",
+        "Li_111",
+        "Li_113"
+      ],
+      "statement": "Under RH for the actual reference, the strong ELI countermodel preserves the classical uniform Landau--Gonek estimate with genuine Mangoldt main term.",
+      "folder": "Li_116_MONTGOMERY_LANDAU_GONEK_TRANSPORT",
+      "source": "MONTGOMERY_ARITHMETIC_RIGIDITY.md",
+      "source_section": "Li_116",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_117",
+      "title": "MONTGOMERY_ATOMIC_LAPLACE_RIGIDITY",
+      "requires": [
+        "Li_115",
+        "Li_116"
+      ],
+      "statement": "Summable spectral displacement gives a continuous Laplace response; any exact Dirichlet-series logarithmic derivative with the same completion forces identical coefficients and zeros.",
+      "folder": "Li_117_MONTGOMERY_ATOMIC_LAPLACE_RIGIDITY",
+      "source": "MONTGOMERY_ARITHMETIC_RIGIDITY.md",
+      "source_section": "Li_117",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_118",
+      "title": "MONTGOMERY_ARITHMETIC_MONOTONICITY_RIGIDITY",
+      "requires": [
+        "Li_105",
+        "Li_115",
+        "Li_117"
+      ],
+      "statement": "Exact prime-jump preservation and continuous drift equation; spectral gap and monotonicity force the original spectrum.",
+      "folder": "Li_118_MONTGOMERY_ARITHMETIC_MONOTONICITY_RIGIDITY",
+      "source": "MONTGOMERY_ARITHMETIC_RIGIDITY.md",
+      "source_section": "Li_118",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_119",
+      "title": "MONTGOMERY_NEGATIVE_VARIATION_STABILITY",
+      "requires": [
+        "Li_117",
+        "Li_118"
+      ],
+      "statement": "Quantitative local normalized negative-variation control implies stability of both Montgomery-scale extrema via the spectral gap and causal drift equation.",
+      "folder": "Li_119_MONTGOMERY_NEGATIVE_VARIATION_STABILITY",
+      "source": "MONTGOMERY_ARITHMETIC_RIGIDITY.md",
+      "source_section": "Li_119",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_120",
+      "title": "MONTGOMERY_ARITHMETIC_COMPARISON_FRONTIER",
+      "requires": [
+        "Li_110",
+        "Li_113",
+        "Li_114",
+        "Li_116",
+        "Li_119"
+      ],
+      "statement": "Opposite-phase countermodels preserve the classical approximate arithmetic estimate but cannot both satisfy near-monotonicity; sharp comparison and quantitative negative variation remain open.",
+      "folder": "Li_120_MONTGOMERY_ARITHMETIC_COMPARISON_FRONTIER",
+      "source": "MONTGOMERY_ARITHMETIC_RIGIDITY.md",
+      "source_section": "Li_120",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -2002,6 +2086,12 @@
     "local_fractional_moment_signal": "KINGS_MONTGOMERY_LOCAL_FRACTIONAL_RECEIVER_STRENGTHENED_B_TIER",
     "strong_eli_obstruction_chain": "MONTGOMERY_STRONG_ELI_OBSTRUCTION.md",
     "strong_eli_obstruction_signal": "KINGS_MONTGOMERY_STRONG_ELI_OBSTRUCTION_ESTABLISHED_B_TIER",
-    "strong_eli_obstruction_scope": "ABSTRACT_SPECTRAL_MODEL_ONLY_NO_ACTUAL_ZETA_CONJECTURE_CLOSURE"
+    "strong_eli_obstruction_scope": "ABSTRACT_SPECTRAL_MODEL_ONLY_NO_ACTUAL_ZETA_CONJECTURE_CLOSURE",
+    "arithmetic_rigidity_chain": "MONTGOMERY_ARITHMETIC_RIGIDITY.md",
+    "arithmetic_comparison_open_providers": [
+      "KINGS_MONTGOMERY_SHARP_COMPARISON_SPECTRUM",
+      "KINGS_MONTGOMERY_QUANTITATIVE_ARITHMETIC_MONOTONICITY"
+    ],
+    "arithmetic_rigidity_signal": "KINGS_MONTGOMERY_ARITHMETIC_RIGIDITY_ESTABLISHED_B_TIER"
   }
 }

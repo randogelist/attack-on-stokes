@@ -1,0 +1,6 @@
+Li_117 | MONTGOMERY_ATOMIC_LAPLACE_RIGIDITY
+Package: Links
+Requires: Li_115, Li_116
+Statement: Summable spectral displacement gives a continuous Laplace response; any exact Dirichlet-series logarithmic derivative with the same completion forces identical coefficients and zeros.
+Derivation: ../MONTGOMERY_ARITHMETIC_RIGIDITY.md (Li_117)
+Status: B-Tier analytical derivation; no native verification or actual Montgomery proof.
