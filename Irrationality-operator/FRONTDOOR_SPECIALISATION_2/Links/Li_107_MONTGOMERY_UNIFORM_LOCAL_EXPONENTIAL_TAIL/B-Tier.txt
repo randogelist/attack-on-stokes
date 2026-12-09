@@ -1,0 +1,6 @@
+Li_107 | MONTGOMERY_UNIFORM_LOCAL_EXPONENTIAL_TAIL
+Package: Links
+Requires: Li_105, Li_80, Li_85
+Statement: RH-conditional uniform local tail O(exp(-sqrt(2 pi V))) and corresponding Gamma moment/exponential-integrability bounds; not uniform pointwise control.
+Derivation: ../MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md (Li_107)
+Status: B-Tier analytical receiver; open providers; no native verification.

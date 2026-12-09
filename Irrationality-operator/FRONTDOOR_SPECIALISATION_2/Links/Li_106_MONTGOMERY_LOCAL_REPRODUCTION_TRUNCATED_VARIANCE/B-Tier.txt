@@ -1,0 +1,6 @@
+Li_106 | MONTGOMERY_LOCAL_REPRODUCTION_TRUNCATED_VARIANCE
+Package: Links
+Requires: Li_105, Li_101
+Statement: Local Fourier reproduction removes derivative loss; sufficient absolute p>2 moments or truncated variance for the sharp upper envelope remain open.
+Derivation: ../MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md (Li_106)
+Status: B-Tier analytical receiver; open providers; no native verification.

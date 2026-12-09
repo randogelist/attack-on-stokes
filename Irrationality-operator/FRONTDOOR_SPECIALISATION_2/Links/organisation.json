@@ -284,6 +284,20 @@
       "donor_source_commit": "406028af85c6eeecb40fc57bdc9d84d5ea8629ca",
       "status": "B_TIER_CONDITIONAL_RECEIVERS_OPEN_LOCAL_FOURTH_LOG_SAVING",
       "proved": false
+    },
+    {
+      "id": "KINGS_MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS",
+      "nodes": [
+        "Li_105",
+        "Li_106",
+        "Li_107",
+        "Li_108",
+        "Li_109"
+      ],
+      "source": "MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md",
+      "donor_source_commit": "23037ace331f00e35e37ddfa69f584214f666964",
+      "status": "B_TIER_CONDITIONAL_RECEIVERS_OPEN_LOCAL_FRACTIONAL_MOMENT",
+      "proved": false
     }
   ],
   "nodes": [
@@ -1740,6 +1754,80 @@
       "source": "MONTGOMERY_LOCAL_FOURTH_MOMENT.md",
       "source_section": "Li_104",
       "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_105",
+      "title": "MONTGOMERY_BANDLIMITED_TERMINAL_RECEIVER",
+      "requires": [
+        "Li_79",
+        "Li_81",
+        "Li_91",
+        "Li_100"
+      ],
+      "statement": "Positive bandlimited normalized smoothing, exact finite zero spectrum and one-sided terminal comparison with controlled noncompact tails under RH.",
+      "folder": "Li_105_MONTGOMERY_BANDLIMITED_TERMINAL_RECEIVER",
+      "source": "MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md",
+      "source_section": "Li_105",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_106",
+      "title": "MONTGOMERY_LOCAL_REPRODUCTION_TRUNCATED_VARIANCE",
+      "requires": [
+        "Li_105",
+        "Li_101"
+      ],
+      "statement": "Local Fourier reproduction removes derivative loss; sufficient absolute p>2 moments or truncated variance for the sharp upper envelope remain open.",
+      "folder": "Li_106_MONTGOMERY_LOCAL_REPRODUCTION_TRUNCATED_VARIANCE",
+      "source": "MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md",
+      "source_section": "Li_106",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_107",
+      "title": "MONTGOMERY_UNIFORM_LOCAL_EXPONENTIAL_TAIL",
+      "requires": [
+        "Li_105",
+        "Li_80",
+        "Li_85"
+      ],
+      "statement": "RH-conditional uniform local tail O(exp(-sqrt(2 pi V))) and corresponding Gamma moment/exponential-integrability bounds; not uniform pointwise control.",
+      "folder": "Li_107_MONTGOMERY_UNIFORM_LOCAL_EXPONENTIAL_TAIL",
+      "source": "MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md",
+      "source_section": "Li_107",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_108",
+      "title": "MONTGOMERY_GEVREY_FRACTIONAL_ARITHMETIC_TRANSPORT",
+      "requires": [
+        "Li_106",
+        "Li_53",
+        "Li_56",
+        "Li_90",
+        "Li_102"
+      ],
+      "statement": "Compact Gevrey spectral truncation and local reproduction give a weaker logarithmic-loss absolute p>2 arithmetic receiver, including prime-only and King-weight transport.",
+      "folder": "Li_108_MONTGOMERY_GEVREY_FRACTIONAL_ARITHMETIC_TRANSPORT",
+      "source": "MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md",
+      "source_section": "Li_108",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_109",
+      "title": "MONTGOMERY_QUALITATIVE_LI_LIMITATION",
+      "requires": [
+        "Li_105",
+        "Li_106",
+        "Li_107",
+        "Li_108",
+        "Li_104"
+      ],
+      "statement": "Artificial rationally independent spectrum with correct counting and persistent aligned wavelet spikes; proves counting plus qualitative LI cannot supply the moment provider alone.",
+      "folder": "Li_109_MONTGOMERY_QUALITATIVE_LI_LIMITATION",
+      "source": "MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md",
+      "source_section": "Li_109",
+      "status": "B_TIER_ANALYTICAL_RECEIVER_OPEN_PROVIDERS_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -1807,6 +1895,9 @@
     "centered_hl_signal": "KINGS_MONTGOMERY_CENTERED_HL_RECEIVER_STRENGTHENED_B_TIER",
     "local_fourth_moment_chain": "MONTGOMERY_LOCAL_FOURTH_MOMENT.md",
     "local_fourth_log_saving_provider": "KINGS_MONTGOMERY_LOCAL_FOURTH_LOG_SAVING",
-    "local_fourth_moment_signal": "KINGS_MONTGOMERY_LOCAL_FOURTH_RECEIVER_STRENGTHENED_B_TIER"
+    "local_fourth_moment_signal": "KINGS_MONTGOMERY_LOCAL_FOURTH_RECEIVER_STRENGTHENED_B_TIER",
+    "local_fractional_moment_chain": "MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md",
+    "local_fractional_moment_upper_provider": "KINGS_MONTGOMERY_LOCAL_FRACTIONAL_MOMENT",
+    "local_fractional_moment_signal": "KINGS_MONTGOMERY_LOCAL_FRACTIONAL_RECEIVER_STRENGTHENED_B_TIER"
   }
 }

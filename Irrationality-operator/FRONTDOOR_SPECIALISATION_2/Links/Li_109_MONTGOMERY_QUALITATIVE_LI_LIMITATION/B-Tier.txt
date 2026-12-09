@@ -1,0 +1,6 @@
+Li_109 | MONTGOMERY_QUALITATIVE_LI_LIMITATION
+Package: Links
+Requires: Li_105, Li_106, Li_107, Li_108, Li_104
+Statement: Artificial rationally independent spectrum with correct counting and persistent aligned wavelet spikes; proves counting plus qualitative LI cannot supply the moment provider alone.
+Derivation: ../MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md (Li_109)
+Status: B-Tier analytical receiver; open providers; no native verification.

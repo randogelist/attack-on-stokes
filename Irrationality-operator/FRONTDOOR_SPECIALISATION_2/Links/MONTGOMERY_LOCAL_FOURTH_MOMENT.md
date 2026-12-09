@@ -381,3 +381,7 @@ recurrence or ELI remain outstanding.
 No Lean source, compiler assignment, local Lean/Lake/kernel
 audit, request submission, polling, native work pass,
 final certification, database admission or theorem-binary publication.
+
+## Successor local fractional-moment receiver
+
+[Li_105–Li_109](MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md) removes the derivative-based logarithmic loss using local Fourier reproduction, supplies an RH-conditional local tail estimate and a compact Gevrey absolute-moment transport. The genuine moment saving, RH and lower-extremum providers remain open. No Montgomery closure is claimed.

@@ -1,0 +1,6 @@
+Li_105 | MONTGOMERY_BANDLIMITED_TERMINAL_RECEIVER
+Package: Links
+Requires: Li_79, Li_81, Li_91, Li_100
+Statement: Positive bandlimited normalized smoothing, exact finite zero spectrum and one-sided terminal comparison with controlled noncompact tails under RH.
+Derivation: ../MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md (Li_105)
+Status: B-Tier analytical receiver; open providers; no native verification.

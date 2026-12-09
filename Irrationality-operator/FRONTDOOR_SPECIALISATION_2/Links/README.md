@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_104`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_109`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -248,3 +248,15 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_102](Li_102_MONTGOMERY_ADDITIVE_FOURTH_TRANSPORT/B-Tier.txt) | MONTGOMERY_ADDITIVE_FOURTH_TRANSPORT | Li_100, Li_101, Li_89, Li_95 |
 | [Li_103](Li_103_MONTGOMERY_CONNECTED_FOURTH_CORRELATION/B-Tier.txt) | MONTGOMERY_CONNECTED_FOURTH_CORRELATION | Li_102, Li_80, Li_91, Li_97 |
 | [Li_104](Li_104_MONTGOMERY_TRANSITION_RANGE_FRONTIER/B-Tier.txt) | MONTGOMERY_TRANSITION_RANGE_FRONTIER | Li_101, Li_102, Li_103, Li_99, Li_81 |
+
+## Montgomery local fractional moments: Li_105–Li_109
+
+[Local Fourier reproduction and fractional-moment chain](MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md) gives a positive bandlimited terminal receiver, improved local moment and truncated-variance sufficient conditions, an RH-conditional uniform single-exponential local tail theorem, compact Gevrey arithmetic transport, and an artificial-spectrum limitation of counting plus qualitative LI. The actual moment saving, RH and lower-extremum provider remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_105](Li_105_MONTGOMERY_BANDLIMITED_TERMINAL_RECEIVER/B-Tier.txt) | MONTGOMERY_BANDLIMITED_TERMINAL_RECEIVER | Li_79, Li_81, Li_91, Li_100 |
+| [Li_106](Li_106_MONTGOMERY_LOCAL_REPRODUCTION_TRUNCATED_VARIANCE/B-Tier.txt) | MONTGOMERY_LOCAL_REPRODUCTION_TRUNCATED_VARIANCE | Li_105, Li_101 |
+| [Li_107](Li_107_MONTGOMERY_UNIFORM_LOCAL_EXPONENTIAL_TAIL/B-Tier.txt) | MONTGOMERY_UNIFORM_LOCAL_EXPONENTIAL_TAIL | Li_105, Li_80, Li_85 |
+| [Li_108](Li_108_MONTGOMERY_GEVREY_FRACTIONAL_ARITHMETIC_TRANSPORT/B-Tier.txt) | MONTGOMERY_GEVREY_FRACTIONAL_ARITHMETIC_TRANSPORT | Li_106, Li_53, Li_56, Li_90, Li_102 |
+| [Li_109](Li_109_MONTGOMERY_QUALITATIVE_LI_LIMITATION/B-Tier.txt) | MONTGOMERY_QUALITATIVE_LI_LIMITATION | Li_105, Li_106, Li_107, Li_108, Li_104 |

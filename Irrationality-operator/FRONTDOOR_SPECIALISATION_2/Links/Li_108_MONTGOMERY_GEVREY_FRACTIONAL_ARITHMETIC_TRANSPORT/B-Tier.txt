@@ -1,0 +1,6 @@
+Li_108 | MONTGOMERY_GEVREY_FRACTIONAL_ARITHMETIC_TRANSPORT
+Package: Links
+Requires: Li_106, Li_53, Li_56, Li_90, Li_102
+Statement: Compact Gevrey spectral truncation and local reproduction give a weaker logarithmic-loss absolute p>2 arithmetic receiver, including prime-only and King-weight transport.
+Derivation: ../MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md (Li_108)
+Status: B-Tier analytical receiver; open providers; no native verification.

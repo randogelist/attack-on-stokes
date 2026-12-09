@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_104. Historical KH nodes are preserved.
+Names: Li_01–Li_109. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -657,3 +657,34 @@ Li_104 MONTGOMERY_TRANSITION_RANGE_FRONTIER
   Identity: Conditional fixed-power frequency control from classical Montgomery-Soundararajan fourth moments; local logarithmic-saving transition provider remains open.
   Derivation: MONTGOMERY_LOCAL_FOURTH_MOMENT.md (Li_104)
   Status: on-paper receiving theorem; missing providers open; not native-verified.
+
+Montgomery local fractional moments root: KINGS_MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS
+Li_105 MONTGOMERY_BANDLIMITED_TERMINAL_RECEIVER
+  Requires: Li_79, Li_81, Li_91, Li_100
+  Identity: Positive bandlimited normalized smoothing, exact finite zero spectrum and one-sided terminal comparison with controlled noncompact tails under RH.
+  Derivation: MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md (Li_105)
+  Status: on-paper derivation; open providers remain; not native-verified.
+
+Li_106 MONTGOMERY_LOCAL_REPRODUCTION_TRUNCATED_VARIANCE
+  Requires: Li_105, Li_101
+  Identity: Local Fourier reproduction removes derivative loss; sufficient absolute p>2 moments or truncated variance for the sharp upper envelope remain open.
+  Derivation: MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md (Li_106)
+  Status: on-paper derivation; open providers remain; not native-verified.
+
+Li_107 MONTGOMERY_UNIFORM_LOCAL_EXPONENTIAL_TAIL
+  Requires: Li_105, Li_80, Li_85
+  Identity: RH-conditional uniform local tail O(exp(-sqrt(2 pi V))) and corresponding Gamma moment/exponential-integrability bounds; not uniform pointwise control.
+  Derivation: MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md (Li_107)
+  Status: on-paper derivation; open providers remain; not native-verified.
+
+Li_108 MONTGOMERY_GEVREY_FRACTIONAL_ARITHMETIC_TRANSPORT
+  Requires: Li_106, Li_53, Li_56, Li_90, Li_102
+  Identity: Compact Gevrey spectral truncation and local reproduction give a weaker logarithmic-loss absolute p>2 arithmetic receiver, including prime-only and King-weight transport.
+  Derivation: MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md (Li_108)
+  Status: on-paper derivation; open providers remain; not native-verified.
+
+Li_109 MONTGOMERY_QUALITATIVE_LI_LIMITATION
+  Requires: Li_105, Li_106, Li_107, Li_108, Li_104
+  Identity: Artificial rationally independent spectrum with correct counting and persistent aligned wavelet spikes; proves counting plus qualitative LI cannot supply the moment provider alone.
+  Derivation: MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md (Li_109)
+  Status: on-paper derivation; open providers remain; not native-verified.
