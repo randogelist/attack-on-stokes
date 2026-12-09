@@ -3,17 +3,22 @@
 **Branch:** `main`  
 **Lean:** `4.33.0`  
 **Lake target:** `+MontgomeryTheoremPackage:leanArts`  
-**Native worker used for work checks:** `leaner-e-01`
+**Native worker previously used for source-bound work checks:** `leaner-e-01`
 
-This standalone package contains the conditional Lean declaration for the
-ordinary sharp Montgomery maximal-PNT law used by the repository's AM128
-program.
+This standalone package contains conditional Lean declarations for the ordinary
+sharp Montgomery maximal-PNT law used by the repository's AM128 program.
 
-## Enumerated Spine layout
+## Enumerated Spine
 
 The public root imports [`MontgomeryTheoremPackage/Spine/Main.lean`](MontgomeryTheoremPackage/Spine/Main.lean).
-The detailed dependency map is in
-[`MontgomeryTheoremPackage/Spine/README.md`](MontgomeryTheoremPackage/Spine/README.md).
+The detailed map and machine index are:
+
+```text
+MontgomeryTheoremPackage/Spine/README.md
+MontgomeryTheoremPackage/Spine/ENDPOINTS.json
+```
+
+Dependency classes:
 
 ```text
 AX01  AX01_AHVRPNT
@@ -21,36 +26,43 @@ AX02  AX02_RH
 WA01  WA01_MONTGOMERY_UNIFORM_BOUNDARY
 WA02  WA02_MONTGOMERY_POSITIVE_RECURRENCE
 WA03  WA03_MONTGOMERY_NEGATIVE_RECURRENCE
+WX01  WX01_MONTGOMERY_UNIFORM_BOUNDARY_PROVIDER
+WX02  WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVIDER
+WX03  WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER
 ```
 
-The public assumption names remain semantic and unchanged:
+## Conditional chains
+
+The exact AX/WA receiver is:
 
 ```text
-WA_MONTGOMERY_UNIFORM_BOUNDARY
-WA_MONTGOMERY_POSITIVE_RECURRENCE
-WA_MONTGOMERY_NEGATIVE_RECURRENCE
-```
-
-## Public declaration
-
-```text
-MontgomeryTheoremPackage.MONTGOMERY_MAXIMAL_PNT
-```
-
-Dependency signature:
-
-```text
-AX01: AX_AHVRPNT
-+ AX02: AX_RH
-+ WA01: WA_MONTGOMERY_UNIFORM_BOUNDARY
-+ WA02: WA_MONTGOMERY_POSITIVE_RECURRENCE
-+ WA03: WA_MONTGOMERY_NEGATIVE_RECURRENCE
-------------------------------------------------
+AX01 + AX02 + WA01 + WA02 + WA03
+--------------------------------
 MontgomeryMaximalPNT psi
 ```
 
-The package does not prove the frozen hypotheses, the analytic WA providers, or
-the Montgomery conjecture. A native work pass remains source-revision-bound and
-is not final certification, database admission, or theorem-binary publication.
+The provider-level AX/WX receiver is:
+
+```text
+AX01 + AX02 + WX01 + WX02 + WX03
+  -> WA01 + WA02 + WA03
+  -> MontgomeryMaximalPNT psi
+```
+
+Public declarations:
+
+```text
+MontgomeryTheoremPackage.MONTGOMERY_MAXIMAL_PNT
+MontgomeryTheoremPackage.MONTGOMERY_AX_WX_CONDITIONAL_CLOSURE
+```
+
+`AX_` denotes frozen accepted hypotheses. `WA_` denotes exact A-Tierable open
+obligations. `WX_` denotes unresolved provider routes whose internal mechanism
+is not formalized as an A-Tierable theorem here.
+
+The package does not prove the frozen hypotheses, the analytic WA obligations,
+any WX provider mechanism, or the Montgomery conjecture. A native work pass is
+source-revision-bound and is not final certification, database admission, or
+theorem-binary publication.
 
 The canonical paper-level architecture remains in `../montgomery/`.

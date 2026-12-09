@@ -1,0 +1,67 @@
+{
+  "schema": "montgomery-theorem-package-spine-endpoints-v1",
+  "version": "1.0.0",
+  "classification": "STATIC_AX_WA_WX_CONDITIONAL_SPINE",
+  "public_target": "MontgomeryTheoremPackage.MONTGOMERY_AX_WX_CONDITIONAL_CLOSURE",
+  "axioms": [
+    {
+      "id": "AX01",
+      "name": "AX01_AHVRPNT",
+      "status": "frozen_accepted_hypothesis"
+    },
+    {
+      "id": "AX02",
+      "name": "AX02_RH",
+      "status": "frozen_accepted_hypothesis"
+    }
+  ],
+  "work_assumptions": [
+    {
+      "id": "WA01",
+      "name": "WA_MONTGOMERY_UNIFORM_BOUNDARY",
+      "status": "exact_a_tierable_open_obligation"
+    },
+    {
+      "id": "WA02",
+      "name": "WA_MONTGOMERY_POSITIVE_RECURRENCE",
+      "status": "exact_a_tierable_open_obligation"
+    },
+    {
+      "id": "WA03",
+      "name": "WA_MONTGOMERY_NEGATIVE_RECURRENCE",
+      "status": "exact_a_tierable_open_obligation"
+    }
+  ],
+  "work_external_providers": [
+    {
+      "id": "WX01",
+      "name": "WX01_MONTGOMERY_UNIFORM_BOUNDARY_PROVIDER",
+      "supplies": "WA01",
+      "status": "opaque_non_a_tierable_provider_contract"
+    },
+    {
+      "id": "WX02",
+      "name": "WX02_MONTGOMERY_POSITIVE_RECURRENCE_PROVIDER",
+      "supplies": "WA02",
+      "status": "opaque_non_a_tierable_provider_contract"
+    },
+    {
+      "id": "WX03",
+      "name": "WX03_MONTGOMERY_NEGATIVE_RECURRENCE_PROVIDER",
+      "supplies": "WA03",
+      "status": "opaque_non_a_tierable_provider_contract"
+    }
+  ],
+  "chain": [
+    "AX01 + AX02 + WX01 + WX02 + WX03",
+    "WX01 -> WA01; WX02 -> WA02; WX03 -> WA03",
+    "AX01 + AX02 + WA01 + WA02 + WA03 -> MONTGOMERY_MAXIMAL_PNT",
+    "MONTGOMERY_AX_WX_CONDITIONAL_CLOSURE"
+  ],
+  "nonclaims": [
+    "No AX proposition is proved here.",
+    "No WX provider mechanism is formalized here.",
+    "No WA analytic obligation is discharged without its matching WX input.",
+    "The conditional receiver is not an unconditional proof of Montgomery."
+  ]
+}
