@@ -52,15 +52,23 @@ def occurrenceOrdinate {T : ℝ}
     (o : ZetaCriticalOccurrenceUpToHeight T) : ℝ :=
   o.1.1.im
 
+/--
+Build a finite sine packet from the DISTINCT actual critical-line zeros.
+Analytic multiplicity is absorbed into the coefficient of that one phase
+coordinate.  This is essential: multiplicity copies are not independent torus
+coordinates.
+-/
 noncomputable def zetaSinePacketUpToHeight
     (T : ℝ) (sineCoeff : ℝ → ℝ) : FinitePhasePacket := by
-  let e := Fintype.equivFin (ZetaCriticalOccurrenceUpToHeight T)
+  let e := Fintype.equivFin (ZetaCriticalZeroUpToHeight T)
   exact
-    { n := Fintype.card (ZetaCriticalOccurrenceUpToHeight T)
-      frequency := fun i => occurrenceOrdinate (e.symm i)
+    { n := Fintype.card (ZetaCriticalZeroUpToHeight T)
+      frequency := fun i => (e.symm i).1.im
       coefficient := fun i =>
+        let s := e.symm i
+        let m : ℝ := analyticOrderNatAt riemannZeta s.1
         { cosine := 0
-          sine := sineCoeff (occurrenceOrdinate (e.symm i)) } }
+          sine := m * sineCoeff s.1.im } }
 
 def signFlip (negative : Bool) (x : ℝ) : ℝ :=
   match negative with
@@ -116,28 +124,33 @@ explicitly.  Each occurrence satisfies 0 < gamma <= T.
 -/
 noncomputable def positiveFaceWeightedPacket (H : ℕ) : WeightedPhasePacket := by
   let T := faceHeight H
-  let e := Fintype.equivFin (ZetaCriticalOccurrenceUpToHeight T)
+  let e := Fintype.equivFin (ZetaCriticalZeroUpToHeight T)
   refine
-    { n := Fintype.card (ZetaCriticalOccurrenceUpToHeight T)
-      frequency := fun i => occurrenceOrdinate (e.symm i)
+    { n := Fintype.card (ZetaCriticalZeroUpToHeight T)
+      frequency := fun i => (e.symm i).1.im
       weight := fun i =>
-        let γ := occurrenceOrdinate (e.symm i)
-        2 * (1 - γ / T) / γ
+        let s := e.symm i
+        let γ := s.1.im
+        let m : ℝ := analyticOrderNatAt riemannZeta s.1
+        m * (2 * (1 - γ / T) / γ)
       weight_nonneg := ?_ }
   intro i
-  let o := e.symm i
-  let γ := occurrenceOrdinate o
-  have hγpos : 0 < γ := by
-    exact o.1.property.2.2.1
-  have hγT : γ ≤ T := by
-    exact o.1.property.2.2.2
+  let s := e.symm i
+  let γ := s.1.im
+  let m : ℝ := analyticOrderNatAt riemannZeta s.1
+  have hγpos : 0 < γ := s.property.2.2.1
+  have hγT : γ ≤ T := s.property.2.2.2
   have hT : 0 < T := by
     dsimp [T, faceHeight]
     positivity
   have hratio : γ / T ≤ 1 := (div_le_one hT).2 hγT
-  exact div_nonneg
-    (mul_nonneg (by norm_num) (sub_nonneg.mpr hratio))
-    hγpos.le
+  have hm : 0 ≤ m := by
+    dsimp [m]
+    positivity
+  exact mul_nonneg hm
+    (div_nonneg
+      (mul_nonneg (by norm_num) (sub_nonneg.mpr hratio))
+      hγpos.le)
 
 /-- The actual positive-face sine packet is exactly the weighted defect packet. -/
 noncomputable def positiveFacePacket (H : ℕ) : FinitePhasePacket :=
