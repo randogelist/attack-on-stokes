@@ -79,10 +79,24 @@ The upper-shell constructor includes the sign because both signed shell
 pressures must be controlled; the lower side needs only the positive face,
 since the opposite face is obtained by cubic sign transfer.
 -/
+/--
+Critical regimes.  The positive-face regime carries an integer slack parameter
+r, interpreted by the canonical family as time exponent 1 + 1/(r+1).
+Thresholds in WA07 are allowed to depend on this fixed slack.
+-/
+inductive CriticalRegime
+  | upper
+  | positiveFace (slack : ℕ)
+  deriving DecidableEq, Repr
+
 inductive CriticalIndex
   | upperShell (Y shell : ℕ) (negative : Bool)
-  | positiveFace (H : ℕ)
+  | positiveFace (slack H : ℕ)
   deriving DecidableEq, Repr
+
+def CriticalIndex.regime : CriticalIndex → CriticalRegime
+  | .upperShell _ _ _ => .upper
+  | .positiveFace slack _ => .positiveFace slack
 
 /--
 A concrete family of canonical critical Gibbs requests.  The family carries
@@ -105,8 +119,8 @@ def MontgomeryCriticalFamily.directionalPressureLoss
   | .upperShell Y shell negative =>
       let q := F.request (.upperShell Y shell negative)
       q.blockPressure - q.torusPressure
-  | .positiveFace H =>
-      let q := F.request (.positiveFace H)
+  | .positiveFace slack H =>
+      let q := F.request (.positiveFace slack H)
       q.torusPressure - q.blockPressure
 
 /--
@@ -115,10 +129,12 @@ critical request family. This is the singular WA07 law.
 -/
 def UniformGibbsOrbitComparison (F : MontgomeryCriticalFamily) : Prop :=
   ∀ ε : ℝ, 0 < ε →
-    ∃ N : ℕ, ∀ i : CriticalIndex,
-      F.active i →
-      N ≤ F.complexity i →
-      F.directionalPressureLoss i ≤ ε * (F.request i).scale
+    ∀ regime : CriticalRegime,
+      ∃ N : ℕ, ∀ i : CriticalIndex,
+        i.regime = regime →
+        F.active i →
+        N ≤ F.complexity i →
+        F.directionalPressureLoss i ≤ ε * (F.request i).scale
 
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
