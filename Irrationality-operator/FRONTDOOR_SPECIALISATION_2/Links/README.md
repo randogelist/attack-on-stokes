@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_62`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_67`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -150,3 +150,15 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_60](Li_60_EXACT_PRIME_SQUARE_CENTRAL_CORRECTION/B-Tier.txt) | EXACT_PRIME_SQUARE_CENTRAL_CORRECTION | Li_59, Li_40 |
 | [Li_61](Li_61_CENTRAL_ADAPTED_THREE_MOMENT_MOLLIFIER/B-Tier.txt) | CENTRAL_ADAPTED_THREE_MOMENT_MOLLIFIER | Li_48, Li_59, Li_60 |
 | [Li_62](Li_62_DILATION_MODE_RETENTION_FRONTIER/B-Tier.txt) | DILATION_MODE_RETENTION_FRONTIER | Li_53, Li_57, Li_59, Li_61 |
+
+## URH Möbius–Hardy Gram strengthening: Li_63–Li_67
+
+[Finite Möbius–Hardy Gram chain](URH_MOBIUS_HARDY_GRAM.md) gives an all-cutoff zero obstruction, sharp ordinary energy-growth limit, explicit finite divisor Gram form and unconditional boundary contraction. It uses a character-specific companion mollifier for the single-character converse. The cofinal subpower arithmetic estimate and universal analytic coverage remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_63](Li_63_HARDY_ALL_CUTOFF_ZERO_OBSTRUCTION/B-Tier.txt) | HARDY_ALL_CUTOFF_ZERO_OBSTRUCTION | Li_59, Li_62 |
+| [Li_64](Li_64_EXACT_MOBIUS_HARDY_GROWTH_LIMIT/B-Tier.txt) | EXACT_MOBIUS_HARDY_GROWTH_LIMIT | Li_22, Li_63 |
+| [Li_65](Li_65_FINITE_MOBIUS_RESIDUAL_GRAM/B-Tier.txt) | FINITE_MOBIUS_RESIDUAL_GRAM | Li_63, Li_64 |
+| [Li_66](Li_66_UNCONDITIONAL_MOBIUS_BOUNDARY_CONTRACTION/B-Tier.txt) | UNCONDITIONAL_MOBIUS_BOUNDARY_CONTRACTION | Li_59, Li_63, Li_64 |
+| [Li_67](Li_67_COFINAL_MOBIUS_HARDY_GRAM_FRONTIER/B-Tier.txt) | COFINAL_MOBIUS_HARDY_GRAM_FRONTIER | Li_53, Li_62, Li_63, Li_64, Li_65, Li_66 |

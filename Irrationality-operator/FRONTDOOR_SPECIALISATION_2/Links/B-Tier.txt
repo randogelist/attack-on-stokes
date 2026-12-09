@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_62. Historical KH nodes are preserved.
+Names: Li_01–Li_67. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -396,4 +396,35 @@ Li_62 DILATION_MODE_RETENTION_FRONTIER
   Requires: Li_53, Li_57, Li_59, Li_61
   Identity: Moving short-divisor symbols retain every genuine fixed zero mode; precise unproved normality and actual prime dilation cancellation tests.
   Derivation: URH_DILATION_FILTER.md (Li_62)
+  Status: on-paper derivation; not native-verified.
+
+URH Möbius–Hardy Gram root: KINGS_LINKS_URH_MOBIUS_HARDY_GRAM
+Li_63 HARDY_ALL_CUTOFF_ZERO_OBSTRUCTION
+  Requires: Li_59, Li_62
+  Identity: Positive finite Hardy energy with explicit all-large-U lower bound from every fixed off-line zero.
+  Derivation: URH_MOBIUS_HARDY_GRAM.md (Li_63)
+  Status: on-paper derivation; not native-verified.
+
+Li_64 EXACT_MOBIUS_HARDY_GROWTH_LIMIT
+  Requires: Li_22, Li_63
+  Identity: Actual rightmost-abscissa reciprocal-L estimate and sharp ordinary growth limit, yielding a cofinal subsequence criterion with character-specific mollifiers.
+  Derivation: URH_MOBIUS_HARDY_GRAM.md (Li_64)
+  Status: on-paper derivation; not native-verified.
+
+Li_65 FINITE_MOBIUS_RESIDUAL_GRAM
+  Requires: Li_63, Li_64
+  Identity: Explicit positive finite quadratic form, negligible bounded-height truncation error and quantitative conditional finite-region zero-exclusion test.
+  Derivation: URH_MOBIUS_HARDY_GRAM.md (Li_65)
+  Status: on-paper derivation; not native-verified.
+
+Li_66 UNCONDITIONAL_MOBIUS_BOUNDARY_CONTRACTION
+  Requires: Li_59, Li_63, Li_64
+  Identity: Classical fixed-character strong Mertens input supplies subexponential gain over the trivial energy envelope and local uniform contraction through Re s=1.
+  Derivation: URH_MOBIUS_HARDY_GRAM.md (Li_66)
+  Status: on-paper derivation; not native-verified.
+
+Li_67 COFINAL_MOBIUS_HARDY_GRAM_FRONTIER
+  Requires: Li_53, Li_62, Li_63, Li_64, Li_65, Li_66
+  Identity: Exact cofinal finite divisor-Gram receiving theorem for GRH, with the actual arithmetic upper bound and universal coverage explicitly open.
+  Derivation: URH_MOBIUS_HARDY_GRAM.md (Li_67)
   Status: on-paper derivation; not native-verified.

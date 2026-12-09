@@ -1,0 +1,6 @@
+Li_63 | HARDY_ALL_CUTOFF_ZERO_OBSTRUCTION
+Package: Links
+Requires: Li_59, Li_62
+Statement: Positive finite Hardy energy with explicit all-large-U lower bound from every fixed off-line zero.
+Derivation: ../URH_MOBIUS_HARDY_GRAM.md (Li_63)
+Status: B-Tier analytical derivation; no native verification.

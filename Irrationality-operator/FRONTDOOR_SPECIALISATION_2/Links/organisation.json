@@ -170,6 +170,20 @@
       "donor_source_commit": "53c8c89cbc983c2b2045da3261127b1566a3ca80",
       "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_DILATION_PRIME_CANCELLATION",
       "universal_rh_proved": false
+    },
+    {
+      "id": "KINGS_LINKS_URH_MOBIUS_HARDY_GRAM",
+      "nodes": [
+        "Li_63",
+        "Li_64",
+        "Li_65",
+        "Li_66",
+        "Li_67"
+      ],
+      "source": "URH_MOBIUS_HARDY_GRAM.md",
+      "donor_source_commit": "b52b95f2ab22e80505954a1b853acf5c987c50ad",
+      "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_COFINAL_MOBIUS_ENERGY",
+      "universal_rh_proved": false
     }
   ],
   "nodes": [
@@ -1021,6 +1035,76 @@
       "source": "URH_DILATION_FILTER.md",
       "source_section": "Li_62",
       "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_63",
+      "title": "HARDY_ALL_CUTOFF_ZERO_OBSTRUCTION",
+      "requires": [
+        "Li_59",
+        "Li_62"
+      ],
+      "statement": "Positive finite Hardy energy with explicit all-large-U lower bound from every fixed off-line zero.",
+      "folder": "Li_63_HARDY_ALL_CUTOFF_ZERO_OBSTRUCTION",
+      "source": "URH_MOBIUS_HARDY_GRAM.md",
+      "source_section": "Li_63",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_64",
+      "title": "EXACT_MOBIUS_HARDY_GROWTH_LIMIT",
+      "requires": [
+        "Li_22",
+        "Li_63"
+      ],
+      "statement": "Actual rightmost-abscissa reciprocal-L estimate and sharp ordinary growth limit, yielding a cofinal subsequence criterion with character-specific mollifiers.",
+      "folder": "Li_64_EXACT_MOBIUS_HARDY_GROWTH_LIMIT",
+      "source": "URH_MOBIUS_HARDY_GRAM.md",
+      "source_section": "Li_64",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_65",
+      "title": "FINITE_MOBIUS_RESIDUAL_GRAM",
+      "requires": [
+        "Li_63",
+        "Li_64"
+      ],
+      "statement": "Explicit positive finite quadratic form, negligible bounded-height truncation error and quantitative conditional finite-region zero-exclusion test.",
+      "folder": "Li_65_FINITE_MOBIUS_RESIDUAL_GRAM",
+      "source": "URH_MOBIUS_HARDY_GRAM.md",
+      "source_section": "Li_65",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_66",
+      "title": "UNCONDITIONAL_MOBIUS_BOUNDARY_CONTRACTION",
+      "requires": [
+        "Li_59",
+        "Li_63",
+        "Li_64"
+      ],
+      "statement": "Classical fixed-character strong Mertens input supplies subexponential gain over the trivial energy envelope and local uniform contraction through Re s=1.",
+      "folder": "Li_66_UNCONDITIONAL_MOBIUS_BOUNDARY_CONTRACTION",
+      "source": "URH_MOBIUS_HARDY_GRAM.md",
+      "source_section": "Li_66",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_67",
+      "title": "COFINAL_MOBIUS_HARDY_GRAM_FRONTIER",
+      "requires": [
+        "Li_53",
+        "Li_62",
+        "Li_63",
+        "Li_64",
+        "Li_65",
+        "Li_66"
+      ],
+      "statement": "Exact cofinal finite divisor-Gram receiving theorem for GRH, with the actual arithmetic upper bound and universal coverage explicitly open.",
+      "folder": "Li_67_COFINAL_MOBIUS_HARDY_GRAM_FRONTIER",
+      "source": "URH_MOBIUS_HARDY_GRAM.md",
+      "source_section": "Li_67",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -1056,6 +1140,9 @@
     "gevrey_localization_signal": "KINGS_URH_GEVREY_LOCALIZATION_STRENGTHENED_B_TIER",
     "dilation_filter_chain": "URH_DILATION_FILTER.md",
     "dilation_filter_open_provider": "KINGS_URH_DILATION_PRIME_CANCELLATION",
-    "dilation_filter_signal": "KINGS_URH_DILATION_FILTER_STRENGTHENED_B_TIER"
+    "dilation_filter_signal": "KINGS_URH_DILATION_FILTER_STRENGTHENED_B_TIER",
+    "mobius_hardy_gram_chain": "URH_MOBIUS_HARDY_GRAM.md",
+    "mobius_hardy_gram_open_provider": "KINGS_URH_COFINAL_MOBIUS_HARDY_GRAM",
+    "mobius_hardy_gram_signal": "KINGS_URH_MOBIUS_HARDY_GRAM_CHAIN_PREPARED_B_TIER"
   }
 }

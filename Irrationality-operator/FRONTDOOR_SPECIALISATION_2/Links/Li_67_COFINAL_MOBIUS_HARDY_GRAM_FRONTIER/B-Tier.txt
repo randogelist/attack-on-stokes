@@ -1,0 +1,6 @@
+Li_67 | COFINAL_MOBIUS_HARDY_GRAM_FRONTIER
+Package: Links
+Requires: Li_53, Li_62, Li_63, Li_64, Li_65, Li_66
+Statement: Exact cofinal finite divisor-Gram receiving theorem for GRH, with the actual arithmetic upper bound and universal coverage explicitly open.
+Derivation: ../URH_MOBIUS_HARDY_GRAM.md (Li_67)
+Status: B-Tier analytical derivation; no native verification.

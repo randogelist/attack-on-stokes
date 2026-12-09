@@ -344,3 +344,7 @@ scope-limited construction signal, not proof closure.
 No Lean source, compiler assignment, local Lean/Lake/kernel
 audit, request submission, polling, native work pass,
 final certification, database admission or binary publication.
+
+## Successor Möbius–Hardy Gram chain
+
+[Li_63–Li_67](URH_MOBIUS_HARDY_GRAM.md) derives an all-cutoff Hardy lower bound from zero-mode retention, an exact finite divisor-Gram exponent and a cofinal subsequence receiving test. The character-specific companion does not alter the original Li_48 or Li_61 mollifiers. The critical arithmetic upper estimate and universal coverage remain open.

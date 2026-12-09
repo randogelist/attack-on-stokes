@@ -1,0 +1,6 @@
+Li_65 | FINITE_MOBIUS_RESIDUAL_GRAM
+Package: Links
+Requires: Li_63, Li_64
+Statement: Explicit positive finite quadratic form, negligible bounded-height truncation error and quantitative conditional finite-region zero-exclusion test.
+Derivation: ../URH_MOBIUS_HARDY_GRAM.md (Li_65)
+Status: B-Tier analytical derivation; no native verification.

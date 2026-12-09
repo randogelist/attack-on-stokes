@@ -1,0 +1,6 @@
+Li_66 | UNCONDITIONAL_MOBIUS_BOUNDARY_CONTRACTION
+Package: Links
+Requires: Li_59, Li_63, Li_64
+Statement: Classical fixed-character strong Mertens input supplies subexponential gain over the trivial energy envelope and local uniform contraction through Re s=1.
+Derivation: ../URH_MOBIUS_HARDY_GRAM.md (Li_66)
+Status: B-Tier analytical derivation; no native verification.

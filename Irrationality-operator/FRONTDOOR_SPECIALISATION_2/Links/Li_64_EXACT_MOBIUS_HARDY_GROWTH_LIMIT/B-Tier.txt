@@ -1,0 +1,6 @@
+Li_64 | EXACT_MOBIUS_HARDY_GROWTH_LIMIT
+Package: Links
+Requires: Li_22, Li_63
+Statement: Actual rightmost-abscissa reciprocal-L estimate and sharp ordinary growth limit, yielding a cofinal subsequence criterion with character-specific mollifiers.
+Derivation: ../URH_MOBIUS_HARDY_GRAM.md (Li_64)
+Status: B-Tier analytical derivation; no native verification.
