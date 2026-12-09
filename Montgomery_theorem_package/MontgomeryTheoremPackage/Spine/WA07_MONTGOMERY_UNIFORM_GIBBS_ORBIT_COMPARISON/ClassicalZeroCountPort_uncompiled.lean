@@ -59,6 +59,47 @@ def ClassicalPositiveReciprocalMassRelativeAsymptotic
           (Real.log T) ^ 2 / (2 * Real.pi)| ≤
         ε * (1 + |Real.log T|) ^ 2
 
+
+/-- The O(log T) classical remainder implies the relative epsilon-form mass
+asymptotic used by the WA07 receivers. -/
+theorem classicalPositiveReciprocalMassRelativeAsymptotic
+    (H : ClassicalZeroCountPort) :
+    ClassicalPositiveReciprocalMassRelativeAsymptotic H := by
+  intro ε hε
+  have hlog :
+      ∀ᶠ T : ℝ in Filter.atTop,
+        H.Cmass / ε ≤ Real.log T :=
+    (Filter.tendsto_atTop.1 Real.tendsto_log_atTop) (H.Cmass / ε)
+  obtain ⟨R, hR⟩ := Filter.eventually_atTop.1 hlog
+  obtain ⟨N0, hN0⟩ := exists_nat_ge (max R (H.threshold : ℝ))
+  let N := max N0 1
+  refine ⟨N, ?_⟩
+  intro T hNT
+  have hN0T : (N0 : ℝ) ≤ T := by
+    exact (by exact_mod_cast (le_max_left N0 1) : (N0 : ℝ) ≤ (N : ℕ)).trans hNT
+  have hRT : R ≤ T := (le_max_left R (H.threshold : ℝ)).trans hN0 |>.trans hN0T
+  have hthresholdT : (H.threshold : ℝ) ≤ T :=
+    (le_max_right R (H.threshold : ℝ)).trans hN0 |>.trans hN0T
+  have hlogT := hR T hRT
+  have hT1 : (1 : ℝ) ≤ T := by
+    have h1N : (1 : ℝ) ≤ (N : ℕ) := by exact_mod_cast le_max_right N0 1
+    exact h1N.trans hNT
+  have habslog : 0 ≤ |Real.log T| := abs_nonneg _
+  have hscale : 0 ≤ 1 + |Real.log T| := by linarith
+  have hCeps : H.Cmass ≤ ε * (1 + |Real.log T|) := by
+    have := (div_le_iff₀ hε).mp hlogT
+    have hlog_nonneg : 0 ≤ Real.log T := Real.log_nonneg hT1
+    rw [abs_of_nonneg hlog_nonneg]
+    linarith
+  have hmul :
+      H.Cmass * (1 + |Real.log T|) ≤
+        ε * (1 + |Real.log T|) ^ 2 := by
+    calc
+      _ ≤ (ε * (1 + |Real.log T|)) * (1 + |Real.log T|) :=
+        mul_le_mul_of_nonneg_right hCeps hscale
+      _ = _ := by ring
+  exact (H.reciprocal_mass_error T hthresholdT).trans hmul
+
 /--
 The classical port is also the support for the coefficient-square estimate in
 WA07-H and for the face-core entropy estimate in WA07-F.
