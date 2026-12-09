@@ -1,4 +1,4 @@
-import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.Definitions_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.PhaseDefects_uncompiled
 import Mathlib.NumberTheory.LSeries.ZetaZeros
 
 set_option autoImplicit false
@@ -110,10 +110,38 @@ noncomputable def upperShellRequest
 
 def faceHeight (H : ℕ) : ℝ := (H : ℝ) + 2
 
-noncomputable def positiveFacePacket (H : ℕ) : FinitePhasePacket :=
+/--
+Actual Fejer positive-face packet with the nonnegative weights retained
+explicitly.  Each occurrence satisfies 0 < gamma <= T.
+-/
+noncomputable def positiveFaceWeightedPacket (H : ℕ) : WeightedPhasePacket := by
   let T := faceHeight H
-  zetaSinePacketUpToHeight T fun γ =>
-    -2 * (1 - γ / T) / γ
+  let e := Fintype.equivFin (ZetaCriticalOccurrenceUpToHeight T)
+  refine
+    { n := Fintype.card (ZetaCriticalOccurrenceUpToHeight T)
+      frequency := fun i => occurrenceOrdinate (e.symm i)
+      weight := fun i =>
+        let γ := occurrenceOrdinate (e.symm i)
+        2 * (1 - γ / T) / γ
+      weight_nonneg := ?_ }
+  intro i
+  let o := e.symm i
+  let γ := occurrenceOrdinate o
+  have hγpos : 0 < γ := by
+    exact o.1.property.2.2.1
+  have hγT : γ ≤ T := by
+    exact o.1.property.2.2.2
+  have hT : 0 < T := by
+    dsimp [T, faceHeight]
+    positivity
+  have hratio : γ / T ≤ 1 := (div_le_one hT).2 hγT
+  exact div_nonneg
+    (mul_nonneg (by norm_num) (sub_nonneg.mpr hratio))
+    hγpos.le
+
+/-- The actual positive-face sine packet is exactly the weighted defect packet. -/
+noncomputable def positiveFacePacket (H : ℕ) : FinitePhasePacket :=
+  (positiveFaceWeightedPacket H).toPositiveSinePacket
 
 def faceTilt (H : ℕ) : ℝ :=
   faceHeight H * (1 + |Real.log (faceHeight H)|)
