@@ -10,15 +10,6 @@ namespace Spine
 namespace WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 
 /--
-Multiplicity-weighted count in the half-open ordinate shell (A,B] for ALL
-positive zeta zeros. This is the unconditional carrier for classical
-Riemann-von Mangoldt.
--/
-def positiveZeroShellCount (A B : ℝ) : ℕ :=
-  ∑ s : ZetaPositiveZeroUpToHeight B,
-    if A < s.1.im then analyticOrderNatAt riemannZeta s.1 else 0
-
-/--
 Classical Riemann-von Mangoldt / Turing support needed by the WA07 receivers.
 
 This is a theorem-port interface, not an open Montgomery semantic root.
