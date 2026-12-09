@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_67. Historical KH nodes are preserved.
+Names: Li_01–Li_73. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -427,4 +427,41 @@ Li_67 COFINAL_MOBIUS_HARDY_GRAM_FRONTIER
   Requires: Li_53, Li_62, Li_63, Li_64, Li_65, Li_66
   Identity: Exact cofinal finite divisor-Gram receiving theorem for GRH, with the actual arithmetic upper bound and universal coverage explicitly open.
   Derivation: URH_MOBIUS_HARDY_GRAM.md (Li_67)
+  Status: on-paper derivation; not native-verified.
+
+URH local Möbius Gram root: KINGS_LINKS_URH_LOCAL_MOBIUS_GRAM
+Li_68 DISTRIBUTED_MOBIUS_NORMALIZATION
+  Requires: Li_48, Li_64, Li_66
+  Identity: Exact principal moment normalization on two finite divisor blocks; bounded individual coefficients and divisor-function residual control.
+  Derivation: URH_LOCAL_MOBIUS_GRAM.md (Li_68)
+  Status: on-paper derivation; not native-verified.
+
+Li_69 GROWING_ORDER_POLE_FAITHFUL_SPLINE
+  Requires: Li_53, Li_63
+  Identity: Logarithmically growing finite convolution with explicit polynomial density, Laplace nonvanishing and quantitative derivatives.
+  Derivation: URH_LOCAL_MOBIUS_GRAM.md (Li_69)
+  Status: on-paper derivation; not native-verified.
+
+Li_70 NEAR_LINEAR_DIVISOR_LOCALIZATION
+  Requires: Li_68, Li_69, Li_54, Li_58
+  Identity: Unconditional Poisson tail estimate reducing the divisor length to O_q(U log U), with arbitrarily small fixed-power omitted energy.
+  Derivation: URH_LOCAL_MOBIUS_GRAM.md (Li_70)
+  Status: on-paper derivation; not native-verified.
+
+Li_71 LOCAL_HARDY_ZERO_JETS
+  Requires: Li_68, Li_69, Li_70, Li_63, Li_64
+  Identity: Exact untruncated Laplace residual, height-independent fixed-zero asymptotic lower constant, multiplicity refinement and ordinary zero-defect limit.
+  Derivation: URH_LOCAL_MOBIUS_GRAM.md (Li_71)
+  Status: on-paper derivation; not native-verified.
+
+Li_72 FINITE_LOCAL_GRAM_LOG_HEIGHT
+  Requires: Li_69, Li_70, Li_71, Li_65
+  Identity: Explicit multiplicatively local finite spline Gram and companion tapered spectral truncation at height O(log U).
+  Derivation: URH_LOCAL_MOBIUS_GRAM.md (Li_72)
+  Status: on-paper derivation; not native-verified.
+
+Li_73 LOCAL_MOBIUS_OFFDIAGONAL_FRONTIER
+  Requires: Li_68, Li_71, Li_72, Li_67
+  Identity: Unconditional polylogarithmic diagonal, exact off-diagonal growth criterion and conditional finite-region obstruction; cancellation remains open.
+  Derivation: URH_LOCAL_MOBIUS_GRAM.md (Li_73)
   Status: on-paper derivation; not native-verified.

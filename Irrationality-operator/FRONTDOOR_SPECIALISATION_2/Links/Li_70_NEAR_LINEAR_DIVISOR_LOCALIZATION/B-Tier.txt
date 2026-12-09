@@ -1,0 +1,6 @@
+Li_70 | NEAR_LINEAR_DIVISOR_LOCALIZATION
+Package: Links
+Requires: Li_68, Li_69, Li_54, Li_58
+Statement: Unconditional Poisson tail estimate reducing the divisor length to O_q(U log U), with arbitrarily small fixed-power omitted energy.
+Derivation: ../URH_LOCAL_MOBIUS_GRAM.md (Li_70)
+Status: B-Tier analytical derivation; no native verification.

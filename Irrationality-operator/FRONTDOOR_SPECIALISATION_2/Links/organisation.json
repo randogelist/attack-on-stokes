@@ -184,6 +184,21 @@
       "donor_source_commit": "b52b95f2ab22e80505954a1b853acf5c987c50ad",
       "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_COFINAL_MOBIUS_ENERGY",
       "universal_rh_proved": false
+    },
+    {
+      "id": "KINGS_LINKS_URH_LOCAL_MOBIUS_GRAM",
+      "nodes": [
+        "Li_68",
+        "Li_69",
+        "Li_70",
+        "Li_71",
+        "Li_72",
+        "Li_73"
+      ],
+      "source": "URH_LOCAL_MOBIUS_GRAM.md",
+      "donor_source_commit": "9c0f33b5f60d8ee18765f2c058c6be54903a05f5",
+      "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_LOCAL_OFFDIAGONAL",
+      "universal_rh_proved": false
     }
   ],
   "nodes": [
@@ -1105,6 +1120,94 @@
       "source": "URH_MOBIUS_HARDY_GRAM.md",
       "source_section": "Li_67",
       "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_68",
+      "title": "DISTRIBUTED_MOBIUS_NORMALIZATION",
+      "requires": [
+        "Li_48",
+        "Li_64",
+        "Li_66"
+      ],
+      "statement": "Exact principal moment normalization on two finite divisor blocks; bounded individual coefficients and divisor-function residual control.",
+      "folder": "Li_68_DISTRIBUTED_MOBIUS_NORMALIZATION",
+      "source": "URH_LOCAL_MOBIUS_GRAM.md",
+      "source_section": "Li_68",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_69",
+      "title": "GROWING_ORDER_POLE_FAITHFUL_SPLINE",
+      "requires": [
+        "Li_53",
+        "Li_63"
+      ],
+      "statement": "Logarithmically growing finite convolution with explicit polynomial density, Laplace nonvanishing and quantitative derivatives.",
+      "folder": "Li_69_GROWING_ORDER_POLE_FAITHFUL_SPLINE",
+      "source": "URH_LOCAL_MOBIUS_GRAM.md",
+      "source_section": "Li_69",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_70",
+      "title": "NEAR_LINEAR_DIVISOR_LOCALIZATION",
+      "requires": [
+        "Li_68",
+        "Li_69",
+        "Li_54",
+        "Li_58"
+      ],
+      "statement": "Unconditional Poisson tail estimate reducing the divisor length to O_q(U log U), with arbitrarily small fixed-power omitted energy.",
+      "folder": "Li_70_NEAR_LINEAR_DIVISOR_LOCALIZATION",
+      "source": "URH_LOCAL_MOBIUS_GRAM.md",
+      "source_section": "Li_70",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_71",
+      "title": "LOCAL_HARDY_ZERO_JETS",
+      "requires": [
+        "Li_68",
+        "Li_69",
+        "Li_70",
+        "Li_63",
+        "Li_64"
+      ],
+      "statement": "Exact untruncated Laplace residual, height-independent fixed-zero asymptotic lower constant, multiplicity refinement and ordinary zero-defect limit.",
+      "folder": "Li_71_LOCAL_HARDY_ZERO_JETS",
+      "source": "URH_LOCAL_MOBIUS_GRAM.md",
+      "source_section": "Li_71",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_72",
+      "title": "FINITE_LOCAL_GRAM_LOG_HEIGHT",
+      "requires": [
+        "Li_69",
+        "Li_70",
+        "Li_71",
+        "Li_65"
+      ],
+      "statement": "Explicit multiplicatively local finite spline Gram and companion tapered spectral truncation at height O(log U).",
+      "folder": "Li_72_FINITE_LOCAL_GRAM_LOG_HEIGHT",
+      "source": "URH_LOCAL_MOBIUS_GRAM.md",
+      "source_section": "Li_72",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_73",
+      "title": "LOCAL_MOBIUS_OFFDIAGONAL_FRONTIER",
+      "requires": [
+        "Li_68",
+        "Li_71",
+        "Li_72",
+        "Li_67"
+      ],
+      "statement": "Unconditional polylogarithmic diagonal, exact off-diagonal growth criterion and conditional finite-region obstruction; cancellation remains open.",
+      "folder": "Li_73_LOCAL_MOBIUS_OFFDIAGONAL_FRONTIER",
+      "source": "URH_LOCAL_MOBIUS_GRAM.md",
+      "source_section": "Li_73",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -1143,6 +1246,9 @@
     "dilation_filter_signal": "KINGS_URH_DILATION_FILTER_STRENGTHENED_B_TIER",
     "mobius_hardy_gram_chain": "URH_MOBIUS_HARDY_GRAM.md",
     "mobius_hardy_gram_open_provider": "KINGS_URH_COFINAL_MOBIUS_HARDY_GRAM",
-    "mobius_hardy_gram_signal": "KINGS_URH_MOBIUS_HARDY_GRAM_CHAIN_PREPARED_B_TIER"
+    "mobius_hardy_gram_signal": "KINGS_URH_MOBIUS_HARDY_GRAM_CHAIN_PREPARED_B_TIER",
+    "local_mobius_gram_chain": "URH_LOCAL_MOBIUS_GRAM.md",
+    "local_mobius_gram_open_provider": "KINGS_URH_LOCAL_MOBIUS_OFFDIAGONAL_CANCELLATION",
+    "local_mobius_gram_signal": "KINGS_URH_LOCAL_MOBIUS_GRAM_STRENGTHENED_B_TIER"
   }
 }

@@ -1,0 +1,6 @@
+Li_73 | LOCAL_MOBIUS_OFFDIAGONAL_FRONTIER
+Package: Links
+Requires: Li_68, Li_71, Li_72, Li_67
+Statement: Unconditional polylogarithmic diagonal, exact off-diagonal growth criterion and conditional finite-region obstruction; cancellation remains open.
+Derivation: ../URH_LOCAL_MOBIUS_GRAM.md (Li_73)
+Status: B-Tier analytical derivation; no native verification.

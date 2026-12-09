@@ -375,3 +375,7 @@ scope-limited construction signal, not proof closure.
 No Lean source, compiler assignment, local Lean/Lake/kernel
 audit, request submission, polling, native work pass,
 final certification, database admission or binary publication.
+
+## Successor local Möbius Gram chain
+
+[Li_68–Li_73](URH_LOCAL_MOBIUS_GRAM.md) replaces isolated principal corrections with bounded block coefficients, shortens the finite divisor and height cutoffs, preserves exact zero-jet lower bounds, and isolates the remaining off-diagonal arithmetic estimate. Universal RH is not proved.

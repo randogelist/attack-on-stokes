@@ -1,0 +1,6 @@
+Li_71 | LOCAL_HARDY_ZERO_JETS
+Package: Links
+Requires: Li_68, Li_69, Li_70, Li_63, Li_64
+Statement: Exact untruncated Laplace residual, height-independent fixed-zero asymptotic lower constant, multiplicity refinement and ordinary zero-defect limit.
+Derivation: ../URH_LOCAL_MOBIUS_GRAM.md (Li_71)
+Status: B-Tier analytical derivation; no native verification.

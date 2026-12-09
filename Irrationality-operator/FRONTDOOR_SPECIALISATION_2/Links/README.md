@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_67`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_73`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -162,3 +162,16 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_65](Li_65_FINITE_MOBIUS_RESIDUAL_GRAM/B-Tier.txt) | FINITE_MOBIUS_RESIDUAL_GRAM | Li_63, Li_64 |
 | [Li_66](Li_66_UNCONDITIONAL_MOBIUS_BOUNDARY_CONTRACTION/B-Tier.txt) | UNCONDITIONAL_MOBIUS_BOUNDARY_CONTRACTION | Li_59, Li_63, Li_64 |
 | [Li_67](Li_67_COFINAL_MOBIUS_HARDY_GRAM_FRONTIER/B-Tier.txt) | COFINAL_MOBIUS_HARDY_GRAM_FRONTIER | Li_53, Li_62, Li_63, Li_64, Li_65, Li_66 |
+
+## URH local Möbius Gram strengthening: Li_68–Li_73
+
+[Local finite Möbius Gram](URH_LOCAL_MOBIUS_GRAM.md) gives distributed principal normalization, a growing-order compact spline, nearly linear divisor localization, exact zero-jet obstructions, logarithmic height cutoff and a polylogarithmic diagonal. Genuine off-diagonal cancellation and universal analytic coverage remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_68](Li_68_DISTRIBUTED_MOBIUS_NORMALIZATION/B-Tier.txt) | DISTRIBUTED_MOBIUS_NORMALIZATION | Li_48, Li_64, Li_66 |
+| [Li_69](Li_69_GROWING_ORDER_POLE_FAITHFUL_SPLINE/B-Tier.txt) | GROWING_ORDER_POLE_FAITHFUL_SPLINE | Li_53, Li_63 |
+| [Li_70](Li_70_NEAR_LINEAR_DIVISOR_LOCALIZATION/B-Tier.txt) | NEAR_LINEAR_DIVISOR_LOCALIZATION | Li_68, Li_69, Li_54, Li_58 |
+| [Li_71](Li_71_LOCAL_HARDY_ZERO_JETS/B-Tier.txt) | LOCAL_HARDY_ZERO_JETS | Li_68, Li_69, Li_70, Li_63, Li_64 |
+| [Li_72](Li_72_FINITE_LOCAL_GRAM_LOG_HEIGHT/B-Tier.txt) | FINITE_LOCAL_GRAM_LOG_HEIGHT | Li_69, Li_70, Li_71, Li_65 |
+| [Li_73](Li_73_LOCAL_MOBIUS_OFFDIAGONAL_FRONTIER/B-Tier.txt) | LOCAL_MOBIUS_OFFDIAGONAL_FRONTIER | Li_68, Li_71, Li_72, Li_67 |

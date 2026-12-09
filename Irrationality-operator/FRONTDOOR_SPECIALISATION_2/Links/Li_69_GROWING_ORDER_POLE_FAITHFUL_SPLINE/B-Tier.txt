@@ -1,0 +1,6 @@
+Li_69 | GROWING_ORDER_POLE_FAITHFUL_SPLINE
+Package: Links
+Requires: Li_53, Li_63
+Statement: Logarithmically growing finite convolution with explicit polynomial density, Laplace nonvanishing and quantitative derivatives.
+Derivation: ../URH_LOCAL_MOBIUS_GRAM.md (Li_69)
+Status: B-Tier analytical derivation; no native verification.

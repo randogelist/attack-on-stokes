@@ -1,0 +1,6 @@
+Li_72 | FINITE_LOCAL_GRAM_LOG_HEIGHT
+Package: Links
+Requires: Li_69, Li_70, Li_71, Li_65
+Statement: Explicit multiplicatively local finite spline Gram and companion tapered spectral truncation at height O(log U).
+Derivation: ../URH_LOCAL_MOBIUS_GRAM.md (Li_72)
+Status: B-Tier analytical derivation; no native verification.

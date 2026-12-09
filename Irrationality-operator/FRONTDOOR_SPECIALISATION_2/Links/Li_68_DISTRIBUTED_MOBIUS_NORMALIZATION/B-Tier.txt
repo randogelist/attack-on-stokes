@@ -1,0 +1,6 @@
+Li_68 | DISTRIBUTED_MOBIUS_NORMALIZATION
+Package: Links
+Requires: Li_48, Li_64, Li_66
+Statement: Exact principal moment normalization on two finite divisor blocks; bounded individual coefficients and divisor-function residual control.
+Derivation: ../URH_LOCAL_MOBIUS_GRAM.md (Li_68)
+Status: B-Tier analytical derivation; no native verification.
