@@ -64,6 +64,16 @@ def WeightedPhasePacket.toPositiveSinePacket
     { cosine := 0
       sine := -P.weight i }
 
+
+/-- The coefficient radius of the positive-face sine packet is exactly its
+nonnegative phase weight. -/
+theorem WeightedPhasePacket.radius_toPositiveSinePacket
+    (P : WeightedPhasePacket) (i : Fin P.n) :
+    (P.toPositiveSinePacket.coefficient i).radius = P.weight i := by
+  unfold WeightedPhasePacket.toPositiveSinePacket HarmonicCoefficient.radius
+  simp only [zero_pow, zero_add, neg_sq]
+  rw [Real.sqrt_sq_eq_abs, abs_of_nonneg (P.weight_nonneg i)]
+
 /--
 Exact amplitude-defect identity:
 the positive-face sine signal equals total mass minus positive defect.
