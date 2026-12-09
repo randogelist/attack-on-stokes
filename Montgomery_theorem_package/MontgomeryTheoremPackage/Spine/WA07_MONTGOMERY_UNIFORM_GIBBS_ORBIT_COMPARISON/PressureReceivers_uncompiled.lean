@@ -56,15 +56,16 @@ A block-pressure lower bound at the natural tilted amplitude level gives an
 actual positive-face point with the prescribed defect bound.
 -/
 theorem positiveFace_exists_defect_le
-    (H : ℕ) {δ : ℝ}
+    (slack H : ℕ) {δ : ℝ}
     (hpressure :
       faceTilt H *
           ((positiveFaceWeightedPacket H).mass - δ) ≤
-        (positiveFaceRequest H).blockPressure) :
-    ∃ t ∈ uIoo (positiveFaceRequest H).left (positiveFaceRequest H).right,
+        (positiveFaceRequest slack H).blockPressure) :
+    ∃ t ∈ uIoo (positiveFaceRequest slack H).left
+        (positiveFaceRequest slack H).right,
       (positiveFaceWeightedPacket H).positiveDefect t ≤ δ := by
   obtain ⟨t, ht, hsignal⟩ :=
-    (positiveFaceRequest H).exists_signal_ge_of_le_blockPressure hpressure
+    (positiveFaceRequest slack H).exists_signal_ge_of_le_blockPressure hpressure
   refine ⟨t, ht, ?_⟩
   rw [positiveFace_signal_eq_mass_sub_defect] at hsignal
   have htilt : 0 < faceTilt H := by
