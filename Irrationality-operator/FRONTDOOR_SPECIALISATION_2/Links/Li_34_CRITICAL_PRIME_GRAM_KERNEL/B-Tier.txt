@@ -1,0 +1,6 @@
+Li_34 | CRITICAL_PRIME_GRAM_KERNEL
+Package: Links
+Requires: Li_28, Li_33
+Statement: Explicit positive finite Gram kernel and exact diagonal/off-diagonal decomposition with principal correction.
+Derivation: ../URH_CRITICAL_GRAM.md (Li_34)
+Status: B-Tier analytical derivation; no native verification.

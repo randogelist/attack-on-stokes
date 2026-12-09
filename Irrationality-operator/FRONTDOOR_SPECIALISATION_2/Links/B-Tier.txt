@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_31. Historical KH nodes are preserved.
+Names: Li_01–Li_36. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -204,4 +204,35 @@ Li_31 URH_UNCONDITIONAL_START_AND_FRONTIER
   Requires: Li_23, Li_27, Li_28, Li_29, Li_30
   Identity: Classical fixed-character PNT gives finite sigma=1 energy; finite-height/local Cayley growth improvements and exact remaining critical-energy target.
   Derivation: URH_RIESZ_LAGUERRE.md (Li_31)
+  Status: on-paper derivation; not native-verified.
+
+URH critical Gram root: KINGS_LINKS_URH_CRITICAL_GRAM
+Li_32 SMOOTHED_ZERO_EXPANSION
+  Requires: Li_27, Li_28
+  Identity: Absolutely convergent smoothed zero expansion with integrable remainder and exact rightmost-abscissa endpoint under enlarged completion analyticity.
+  Derivation: URH_CRITICAL_GRAM.md (Li_32)
+  Status: on-paper derivation; not native-verified.
+
+Li_33 SHARP_CRITICAL_ENERGY
+  Requires: Li_28, Li_29, Li_30, Li_32
+  Identity: Boundary mean-square and Abel constants, sharp logarithmic critical energy criterion and bounded King perturbation.
+  Derivation: URH_CRITICAL_GRAM.md (Li_33)
+  Status: on-paper derivation; not native-verified.
+
+Li_34 CRITICAL_PRIME_GRAM_KERNEL
+  Requires: Li_28, Li_33
+  Identity: Explicit positive finite Gram kernel and exact diagonal/off-diagonal decomposition with principal correction.
+  Derivation: URH_CRITICAL_GRAM.md (Li_34)
+  Status: on-paper derivation; not native-verified.
+
+Li_35 DIRICHLET_DIAGONAL_CANCELLATION
+  Requires: Li_33, Li_34
+  Identity: Unconditional one-tenth log-squared diagonal asymptotic; exact fixed-character centered cancellation criterion, still open.
+  Derivation: URH_CRITICAL_GRAM.md (Li_35)
+  Status: on-paper derivation; not native-verified.
+
+Li_36 FIXED_MODULUS_CRITICAL_VARIANCE
+  Requires: Li_33, Li_34, Li_35
+  Identity: Unconditional varying-conductor averaged critical energy bound, exact fixed-modulus variance identity and open fixed-modulus GRH provider.
+  Derivation: URH_CRITICAL_GRAM.md (Li_36)
   Status: on-paper derivation; not native-verified.

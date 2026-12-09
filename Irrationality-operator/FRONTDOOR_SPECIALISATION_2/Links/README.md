@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_31`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_36`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -77,3 +77,15 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_29](Li_29_POSITIVE_BLOCK_ENERGY_DEFECT/B-Tier.txt) | POSITIVE_BLOCK_ENERGY_DEFECT | Li_28 |
 | [Li_30](Li_30_LAGUERRE_HILBERT_ENERGY/B-Tier.txt) | LAGUERRE_HILBERT_ENERGY | Li_28, Li_29 |
 | [Li_31](Li_31_URH_UNCONDITIONAL_START_AND_FRONTIER/B-Tier.txt) | URH_UNCONDITIONAL_START_AND_FRONTIER | Li_23, Li_27, Li_28, Li_29, Li_30 |
+
+## URH critical Gram strengthening: Li_32–Li_36
+
+[Critical Gram chain](URH_CRITICAL_GRAM.md) establishes the smoothed zero expansion, exact boundary energy, explicit prime Gram kernel and unconditional diagonal asymptotic. The varying-conductor average is unconditional; fixed-modulus cancellation and universal analytic coverage remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_32](Li_32_SMOOTHED_ZERO_EXPANSION/B-Tier.txt) | SMOOTHED_ZERO_EXPANSION | Li_27, Li_28 |
+| [Li_33](Li_33_SHARP_CRITICAL_ENERGY/B-Tier.txt) | SHARP_CRITICAL_ENERGY | Li_28, Li_29, Li_30, Li_32 |
+| [Li_34](Li_34_CRITICAL_PRIME_GRAM_KERNEL/B-Tier.txt) | CRITICAL_PRIME_GRAM_KERNEL | Li_28, Li_33 |
+| [Li_35](Li_35_DIRICHLET_DIAGONAL_CANCELLATION/B-Tier.txt) | DIRICHLET_DIAGONAL_CANCELLATION | Li_33, Li_34 |
+| [Li_36](Li_36_FIXED_MODULUS_CRITICAL_VARIANCE/B-Tier.txt) | FIXED_MODULUS_CRITICAL_VARIANCE | Li_33, Li_34, Li_35 |

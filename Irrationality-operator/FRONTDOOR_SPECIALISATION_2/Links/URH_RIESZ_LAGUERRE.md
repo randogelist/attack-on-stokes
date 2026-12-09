@@ -317,3 +317,7 @@ for this paper derivation, not an A-Tier or proof-closure signal.
 No Lean source, local Lean/Lake/kernel audit, native compiler
 assignment, request, polling, work pass, final certification,
 database admission or binary publication.
+
+## Successor critical Gram chain
+
+[Li_32–Li_36](URH_CRITICAL_GRAM.md) gives an absolutely convergent smoothed zero expansion under an enlarged analytic completion scope, the sharp critical energy criterion and explicit centered prime Gram kernel. It proves an unconditional varying-conductor average and isolates the open fixed-modulus arithmetic variance bound. Universal RH is not proved.

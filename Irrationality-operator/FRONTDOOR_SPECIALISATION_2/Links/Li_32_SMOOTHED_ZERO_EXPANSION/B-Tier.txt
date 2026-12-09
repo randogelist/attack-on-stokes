@@ -1,0 +1,6 @@
+Li_32 | SMOOTHED_ZERO_EXPANSION
+Package: Links
+Requires: Li_27, Li_28
+Statement: Absolutely convergent smoothed zero expansion with integrable remainder and exact rightmost-abscissa endpoint under enlarged completion analyticity.
+Derivation: ../URH_CRITICAL_GRAM.md (Li_32)
+Status: B-Tier analytical derivation; no native verification.

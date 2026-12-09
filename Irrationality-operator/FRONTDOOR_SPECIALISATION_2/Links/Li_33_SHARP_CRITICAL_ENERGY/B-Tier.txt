@@ -1,0 +1,6 @@
+Li_33 | SHARP_CRITICAL_ENERGY
+Package: Links
+Requires: Li_28, Li_29, Li_30, Li_32
+Statement: Boundary mean-square and Abel constants, sharp logarithmic critical energy criterion and bounded King perturbation.
+Derivation: ../URH_CRITICAL_GRAM.md (Li_33)
+Status: B-Tier analytical derivation; no native verification.

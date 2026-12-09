@@ -1,0 +1,6 @@
+Li_35 | DIRICHLET_DIAGONAL_CANCELLATION
+Package: Links
+Requires: Li_33, Li_34
+Statement: Unconditional one-tenth log-squared diagonal asymptotic; exact fixed-character centered cancellation criterion, still open.
+Derivation: ../URH_CRITICAL_GRAM.md (Li_35)
+Status: B-Tier analytical derivation; no native verification.

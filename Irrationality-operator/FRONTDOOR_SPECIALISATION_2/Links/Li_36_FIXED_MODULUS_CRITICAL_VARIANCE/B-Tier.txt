@@ -1,0 +1,6 @@
+Li_36 | FIXED_MODULUS_CRITICAL_VARIANCE
+Package: Links
+Requires: Li_33, Li_34, Li_35
+Statement: Unconditional varying-conductor averaged critical energy bound, exact fixed-modulus variance identity and open fixed-modulus GRH provider.
+Derivation: ../URH_CRITICAL_GRAM.md (Li_36)
+Status: B-Tier analytical derivation; no native verification.

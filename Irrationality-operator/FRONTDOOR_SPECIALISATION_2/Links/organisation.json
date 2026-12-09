@@ -85,6 +85,20 @@
       "donor_source_commit": "ff2729f8729218ae23cb0937af8db79297edeaed",
       "status": "B_TIER_CHAIN_STRENGTHENED_OPEN_CRITICAL_ENERGY",
       "universal_rh_proved": false
+    },
+    {
+      "id": "KINGS_LINKS_URH_CRITICAL_GRAM",
+      "nodes": [
+        "Li_32",
+        "Li_33",
+        "Li_34",
+        "Li_35",
+        "Li_36"
+      ],
+      "source": "URH_CRITICAL_GRAM.md",
+      "donor_source_commit": "b1ca9bbf1a5a90d9449ac0cd79e2ad8338688770",
+      "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_FIXED_MODULUS_PROVIDER",
+      "universal_rh_proved": false
     }
   ],
   "nodes": [
@@ -509,6 +523,74 @@
       "source": "URH_RIESZ_LAGUERRE.md",
       "source_section": "Li_31",
       "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_32",
+      "title": "SMOOTHED_ZERO_EXPANSION",
+      "requires": [
+        "Li_27",
+        "Li_28"
+      ],
+      "statement": "Absolutely convergent smoothed zero expansion with integrable remainder and exact rightmost-abscissa endpoint under enlarged completion analyticity.",
+      "folder": "Li_32_SMOOTHED_ZERO_EXPANSION",
+      "source": "URH_CRITICAL_GRAM.md",
+      "source_section": "Li_32",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_33",
+      "title": "SHARP_CRITICAL_ENERGY",
+      "requires": [
+        "Li_28",
+        "Li_29",
+        "Li_30",
+        "Li_32"
+      ],
+      "statement": "Boundary mean-square and Abel constants, sharp logarithmic critical energy criterion and bounded King perturbation.",
+      "folder": "Li_33_SHARP_CRITICAL_ENERGY",
+      "source": "URH_CRITICAL_GRAM.md",
+      "source_section": "Li_33",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_34",
+      "title": "CRITICAL_PRIME_GRAM_KERNEL",
+      "requires": [
+        "Li_28",
+        "Li_33"
+      ],
+      "statement": "Explicit positive finite Gram kernel and exact diagonal/off-diagonal decomposition with principal correction.",
+      "folder": "Li_34_CRITICAL_PRIME_GRAM_KERNEL",
+      "source": "URH_CRITICAL_GRAM.md",
+      "source_section": "Li_34",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_35",
+      "title": "DIRICHLET_DIAGONAL_CANCELLATION",
+      "requires": [
+        "Li_33",
+        "Li_34"
+      ],
+      "statement": "Unconditional one-tenth log-squared diagonal asymptotic; exact fixed-character centered cancellation criterion, still open.",
+      "folder": "Li_35_DIRICHLET_DIAGONAL_CANCELLATION",
+      "source": "URH_CRITICAL_GRAM.md",
+      "source_section": "Li_35",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_36",
+      "title": "FIXED_MODULUS_CRITICAL_VARIANCE",
+      "requires": [
+        "Li_33",
+        "Li_34",
+        "Li_35"
+      ],
+      "statement": "Unconditional varying-conductor averaged critical energy bound, exact fixed-modulus variance identity and open fixed-modulus GRH provider.",
+      "folder": "Li_36_FIXED_MODULUS_CRITICAL_VARIANCE",
+      "source": "URH_CRITICAL_GRAM.md",
+      "source_section": "Li_36",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -526,6 +608,9 @@
     "proved": false,
     "strengthened_chain": "URH_RIESZ_LAGUERRE.md",
     "equivalent_open_provider": "KINGS_URH_CRITICAL_ENERGY_FINITE",
-    "signal": "KINGS_URH_CHAIN_STRENGTHENED_B_TIER"
+    "signal": "KINGS_URH_CHAIN_STRENGTHENED_B_TIER",
+    "critical_gram_chain": "URH_CRITICAL_GRAM.md",
+    "dirichlet_open_provider": "KINGS_URH_FIXED_MODULUS_CRITICAL_GRAM",
+    "critical_gram_signal": "KINGS_URH_CRITICAL_GRAM_CHAIN_PREPARED_B_TIER"
   }
 }
