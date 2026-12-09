@@ -1,14 +1,17 @@
 {
   "schema": "attack-on-stokes-project-wide-endpoint-index-v2",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "classification": "STATIC_PROJECT_WIDE_NAVIGATION_INDEX",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
-  "indexed_source_snapshot": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
+  "indexed_source_snapshot": "81732359aa3fa2d75a0754c2a2c375c19faef03f",
   "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
   "workflow_provider_observed": "randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78",
   "human_index": "endpoints/README.md",
-  "tier_delta": "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt",
+  "tier_deltas": [
+    "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt",
+    "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt"
+  ],
   "coverage": {
     "model": "registry_of_registries",
     "current_authority_map": true,
@@ -107,7 +110,11 @@
     },
     {
       "path": "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt",
-      "role": "MasterPackage V33-V40, TPC moving tests, strengthened Hardy-Littlewood, Montgomery, Apéry zeta(5), and Monster continuation."
+      "role": "MasterPackage V33-V40, TPC moving tests, strengthened Hardy-Littlewood, initial Montgomery indexing, Apéry zeta(5), and Monster continuation."
+    },
+    {
+      "path": "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt",
+      "role": "Montgomery path consolidation and corrected ordinary/graded root classification; supersedes Supplement 03 Montgomery rows BA-071 through BA-076."
     },
     {
       "path": "ENDPOINTS_BY_TIER.txt",
@@ -230,20 +237,32 @@
     {
       "id": "MONTGOMERY",
       "name": "Montgomery maximal-PNT / AM128 quantitative extension",
-      "status_surface": ["AX-LIVE", "WA-OPEN", "B_TIER_DERIVATION", "TARGET"],
+      "status_surface": ["WA-OPEN", "B_TIER_DERIVATION", "TARGET"],
       "canonical_registers": [
-        "Montgomery/README.md",
-        "Montgomery/B-Tier.txt",
+        "montgomery/README.md",
+        "montgomery/ENDPOINTS.json",
+        "montgomery/B-Tier.txt",
         "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/README.md",
         "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/organisation.json",
-        "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt"
+        "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt"
       ],
       "source_roots": [
         "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MONTGOMERY_MAXIMAL_PNT.md",
         "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md",
         "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MONTGOMERY_ARITHMETIC_RIGIDITY.md"
       ],
-      "anti_inference": "The B-Tier root isolates three WA obligations; it supplies no Montgomery proof, native pass, or AX promotion."
+      "semantic_roots": {
+        "ordinary": [
+          "AX_MONTGOMERY_UNIFORM_BOUNDARY",
+          "AX_ORDINARY_ONE_FACE_RECURRENCE"
+        ],
+        "graded": [
+          "AX_AHVR_GRADE_LATTICE_IDENTIFICATION",
+          "AX_UNIFORM_EXPLICIT_FORMULA_TAIL",
+          "AX_BLOCK_EXTREMAL_RECURRENCE"
+        ]
+      },
+      "anti_inference": "The package isolates two ordinary and three graded open roots. Theoremic Bessel and cubic bridges, donor mechanisms, and diagnostic countermodels supply no Montgomery proof, native pass, or AX promotion."
     },
     {
       "id": "GOLDBACH",
