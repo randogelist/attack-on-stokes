@@ -102,6 +102,20 @@ noncomputable instance zetaPositiveZeroUpToHeight_fintype (T : ℝ) :
     Fintype (ZetaPositiveZeroUpToHeight T) :=
   (zetaPositiveZerosUpToHeightSet_finite T).fintype
 
+/-- Exact subtype equivalence between all positive zeros and the critical carrier under RH. -/
+noncomputable def zetaPositiveEquivCritical
+    (hRH : RiemannHypothesis) (T : ℝ) :
+    ZetaPositiveZeroUpToHeight T ≃
+      ZetaCriticalZeroUpToHeight T where
+  toFun s := ⟨s.1, by
+    rw [← zetaPositiveZerosUpToHeightSet_eq_critical hRH T]
+    exact s.2⟩
+  invFun s := ⟨s.1, by
+    rw [zetaPositiveZerosUpToHeightSet_eq_critical hRH T]
+    exact s.2⟩
+  left_inv s := Subtype.ext rfl
+  right_inv s := Subtype.ext rfl
+
 /-- Multiplicity-weighted unconditional positive-height count. -/
 def positiveZeroCount (T : ℝ) : ℕ :=
   ∑ s : ZetaPositiveZeroUpToHeight T,
@@ -119,6 +133,31 @@ reindexing theorem, not an analytical assumption.
 def RHZeroCarrierTransport (hRH : RiemannHypothesis) : Prop :=
   (∀ T : ℝ, positiveZeroCount T = criticalZeroCount T) ∧
   (∀ T : ℝ, positiveReciprocalMass T = criticalReciprocalMass T)
+
+
+/-- The RH carrier transport is theoremic finite reindexing. -/
+theorem rhZeroCarrierTransport (hRH : RiemannHypothesis) :
+    RHZeroCarrierTransport hRH := by
+  constructor
+  · intro T
+    unfold positiveZeroCount criticalZeroCount
+    exact Fintype.sum_equiv
+      (zetaPositiveEquivCritical hRH T)
+      (fun s : ZetaPositiveZeroUpToHeight T =>
+        analyticOrderNatAt riemannZeta s.1)
+      (fun s : ZetaCriticalZeroUpToHeight T =>
+        analyticOrderNatAt riemannZeta s.1)
+      (fun s => rfl)
+  · intro T
+    unfold positiveReciprocalMass criticalReciprocalMass
+    congr 1
+    exact Fintype.sum_equiv
+      (zetaPositiveEquivCritical hRH T)
+      (fun s : ZetaPositiveZeroUpToHeight T =>
+        (analyticOrderNatAt riemannZeta s.1 : ℝ) / s.1.im)
+      (fun s : ZetaCriticalZeroUpToHeight T =>
+        (analyticOrderNatAt riemannZeta s.1 : ℝ) / s.1.im)
+      (fun s => rfl)
 
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
