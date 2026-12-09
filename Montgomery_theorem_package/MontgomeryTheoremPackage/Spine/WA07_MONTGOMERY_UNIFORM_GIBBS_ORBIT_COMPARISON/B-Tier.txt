@@ -317,3 +317,59 @@ not to postulate another zero list.
   WA07.09 critical directional relation zero loss            OPEN RESEARCH LEAF
   WA07.10 upper receiver WA07 -> WA04                        B-TIER DERIVED
   WA07.11 face receiver WA07 -> WA05                         B-TIER DERIVED
+
+
+14. BESSEL GRAM FREE-ENERGY NORMAL FORM
+---------------------------------------
+BESSEL_GRAM_NORMAL_FORM.md rewrites the block exponential moment as
+
+  <c_lambda, G_I c_lambda>
+
+for the canonical half-Gibbs Bessel coefficient vector c_lambda and the
+finite-block frequency Gram operator G_I. The full-torus moment is
+
+  ||c_lambda||_2^2.
+
+Hence
+
+  P_block - P_torus
+    = log( <c_lambda,G_I c_lambda> / ||c_lambda||_2^2 ).
+
+WA07 therefore asks only for directional o(scale) logarithmic loss of this
+single Rayleigh quotient on the canonical moving request family.
+
+This is weaker than an operator-norm estimate on G_I-I and narrower than
+uniform near-isometry for arbitrary vectors.
+
+The research leaf can be named equivalently
+
+  WA07_BESSEL_GRAM_FREE_ENERGY_ZERO_LOSS
+
+or
+
+  CRITICAL_DIRECTIONAL_BESSEL_RELATION_ZERO_LOSS.
+
+15. FINITE RECEIVER LAYER NOW PREPARED
+--------------------------------------
+Prepared source-only modules:
+
+  BesselBounds_uncompiled.lean
+    positivity of I0/block moments;
+    exact QuadraticBesselUpper and LinearBesselLower theorem targets;
+    generic torus-pressure consequences.
+
+  PhaseDefects_uncompiled.lean
+    positive/negative weighted defects;
+    exact amplitude-defect identity;
+    weighted cubic sign transfer.
+
+  PressureReceivers_uncompiled.lean
+    exact attainment of block pressure by a point of the finite packet;
+    positive-face pressure lower bound -> actual small-defect witness.
+
+  UpperPersistence_uncompiled.lean
+    exact deterministic Lipschitz budget for any finite phase packet;
+    pointwise spike persistence.
+
+These files isolate the nonresearch receiver calculus from the one remaining
+signed Gram/relation estimate. They are prepared but uncompiled.
