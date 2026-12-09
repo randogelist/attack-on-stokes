@@ -233,6 +233,30 @@ noncomputable def positiveFaceWeightedPacket (H : ℕ) : WeightedPhasePacket := 
 noncomputable def positiveFacePacket (H : ℕ) : FinitePhasePacket :=
   (positiveFaceWeightedPacket H).toPositiveSinePacket
 
+
+/-- Exact finite equivalence between face packet indices and distinct zeta zeros. -/
+noncomputable def positiveFaceIndexEquivZero (H : ℕ) :
+    Fin (positiveFaceWeightedPacket H).n ≃
+      ZetaCriticalZeroUpToHeight (faceHeight H) := by
+  simpa [positiveFaceWeightedPacket] using
+    (criticalZeroEquivFin (faceHeight H)).symm
+
+@[simp] theorem positiveFace_frequency_eq_zero_im
+    (H : ℕ) (i : Fin (positiveFaceWeightedPacket H).n) :
+    (positiveFaceWeightedPacket H).frequency i =
+      (positiveFaceIndexEquivZero H i).1.im := by
+  simp [positiveFaceWeightedPacket, positiveFaceIndexEquivZero]
+
+@[simp] theorem positiveFace_weight_eq_zero_formula
+    (H : ℕ) (i : Fin (positiveFaceWeightedPacket H).n) :
+    (positiveFaceWeightedPacket H).weight i =
+      (analyticOrderNatAt riemannZeta
+        (positiveFaceIndexEquivZero H i).1 : ℝ) *
+      (2 * (1 -
+        (positiveFaceIndexEquivZero H i).1.im / faceHeight H) /
+        (positiveFaceIndexEquivZero H i).1.im) := by
+  simp [positiveFaceWeightedPacket, positiveFaceIndexEquivZero]
+
 /--
 Critical thermodynamic face tilt.  For reciprocal-zero weights this is the
 Lamzouri/independent-model scale T/log T up to the harmless +1 regularization.
