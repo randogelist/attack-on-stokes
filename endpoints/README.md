@@ -2,7 +2,7 @@
 
 **Repository:** `randogelist/attack-on-stokes`  
 **Branch:** `main`  
-**Indexed source snapshot:** `1c08550841a412bc309425ab4e37915463c58f6b`  
+**Indexed source snapshot:** `cc314b7849a75f2b063ebeb6dbb240c52ba80dd5`  
 **Frozen project goal:** `MMSM_ALL_DIMENSIONS_BOTH_DOMAINS`  
 **Role:** canonical project-wide navigation and precedence index  
 **Machine companion:** [`PROJECT_WIDE_ENDPOINT_INDEX.json`](PROJECT_WIDE_ENDPOINT_INDEX.json)
@@ -46,16 +46,37 @@ classification, use
 [`../ENDPOINTS_BY_TIER_CURRENT.txt`](../ENDPOINTS_BY_TIER_CURRENT.txt) and its
 supplements. Neither overrides a newer package-local live manifest.
 
+## AX / WA / WX classification overlay
+
+The literal names in source are preserved. The project-wide index may add a
+classification overlay without silently renaming declarations:
+
+| Marker | Meaning |
+|---|---|
+| `AX-LIVE` | Visible Lean axiom or external theorem stub. |
+| `AX-PACKAGE` | A structure inhabited by an existing visible axiom. |
+| `WA-OPEN` | Open work assessed A-Tierable within the current project scope. |
+| `WX-OPEN` | Open work not currently assessed A-Tierable within scope, or requiring an external, target-equivalent, or presently unsupported breakthrough. |
+| `ID-CLOSED` | An identity or implication proved from its stated inputs; the inputs may remain uninhabited. |
+| `ID-ADAPTER` | A projection, copy, or re-expression of another identity package. |
+| `NATIVE-OPEN` | A native analytic, arithmetic, spectral, PDE, or object-identification provider remains open. |
+| `TARGET` | Terminal conjecture or project goal; never inserted into AX merely to close itself. |
+
+A literal source field named `WX_*` remains named `WX_*`; the overlay may mark
+it `WA-OPEN` when the current assessment is that it is A-Tierable. Compilation,
+packaging, or an equivalence theorem does not promote WA/WX to AX.
+
 ## Global registers
 
 | Register | Role |
 |---|---|
 | [`../PROJECT_GOAL.txt`](../PROJECT_GOAL.txt) | Frozen goal and evidence boundary. |
 | [`../README.md`](../README.md) | Repository overview and current package anchors. |
-| [`ROOT_INPUT.md`](ROOT_INPUT.md) | Reduced routine-input contract for the main MMSM package. |
+| [`ROOT_INPUT.md`](ROOT_INPUT.md) | Reduced routine-input contract and project-wide index entrypoint. |
 | [`../ENDPOINTS_BY_TIER_CURRENT.txt`](../ENDPOINTS_BY_TIER_CURRENT.txt) | Principal current endpoint classification by tier. |
 | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_01.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_01.txt) | Irrationality, Hardy–Littlewood, Collatz, Q41, and Yang–Mills continuation. |
 | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt) | Collatz first-return and Goldbach continuation. |
+| [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt) | MasterPackage V33–V40, TPC moving tests, strengthened Hardy–Littlewood, Montgomery, Apéry zeta(5), and Monster continuation. |
 | [`../ENDPOINTS_BY_TIER.txt`](../ENDPOINTS_BY_TIER.txt) | Historical full-source endpoint inventory; not current precedence authority. |
 | [`../A-TIERABLE-AXIOMS.md`](../A-TIERABLE-AXIOMS.md) | Historical central AX/identity register. |
 | [`../A_TIER/README.md`](../A_TIER/README.md) | A-Tier, soft-A, AX/WA/WX, and identity-atlas navigation. |
@@ -114,23 +135,31 @@ open native adapters or paper derivations into verified theorems.
 |---|---|
 | MasterPackage source package | [`../master-package/README.md`](../master-package/README.md) |
 | Publication mirror | [`../sieg-und-heil/README.md`](../sieg-und-heil/README.md) |
+| Current canonical ledger | [`../sieg-und-heil/CANONICAL.json`](../sieg-und-heil/CANONICAL.json) · [`../sieg-und-heil/CANONICAL.md`](../sieg-und-heil/CANONICAL.md) |
 | Current cross-family identity index | [`../A_TIER/CURRENT_IDENTITY_INDEX.json`](../A_TIER/CURRENT_IDENTITY_INDEX.json) |
 | Grand RH / PLSI atlas | [`../A_TIER/GRAND_RH_PLSI_IDENTITIES.md`](../A_TIER/GRAND_RH_PLSI_IDENTITIES.md) |
 | Current dependency graph | [`../A_TIER/CURRENT_DEPENDENCY_GRAPH_V16.md`](../A_TIER/CURRENT_DEPENDENCY_GRAPH_V16.md) |
 
-`master-package` is canonical source. `sieg-und-heil` is a publication mirror.
+`master-package` is canonical source. `sieg-und-heil` is a publication mirror,
+although its package-local canonical ledger owns exact mirror/source evidence.
 
-### 4. Hardy–Littlewood, Montgomery, and Goldbach
+### 4. Hardy–Littlewood, Twin Prime, Montgomery, and Goldbach
 
 | Surface | Canonical register |
 |---|---|
-| Hardy–Littlewood AX/WX package | [`../attack-on-hardy-littlewood/README.md`](../attack-on-hardy-littlewood/README.md) |
-| Montgomery / AM128 B-Tier root | [`../montgomery/B-Tier.txt`](../montgomery/B-Tier.txt) |
+| Hardy–Littlewood AX/WA/WX package | [`../attack-on-hardy-littlewood/README.md`](../attack-on-hardy-littlewood/README.md) |
+| Twin Prime package | [`../attack-on-tpc/README.md`](../attack-on-tpc/README.md) |
+| Twin Prime moving-test frontier | [`../attack-on-tpc/TRANSLATION_DUAL_FRONTIER.md`](../attack-on-tpc/TRANSLATION_DUAL_FRONTIER.md) |
+| Twin Prime quarter-gap frontier | [`../attack-on-tpc/QUARTER_GAP_CONDITIONED_GRAM_FRONTIER.md`](../attack-on-tpc/QUARTER_GAP_CONDITIONED_GRAM_FRONTIER.md) |
+| Montgomery / AM128 B-Tier root | [`../Montgomery/B-Tier.txt`](../Montgomery/B-Tier.txt) |
+| Montgomery project root | [`../Montgomery/README.md`](../Montgomery/README.md) |
 | Strong Goldbach investigation | [`../Goldbach_conjecture/README.md`](../Goldbach_conjecture/README.md) |
-| Global tier continuation | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt) |
+| Current global continuation | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt) |
 
-The qualitative fixed-system Hardy–Littlewood sector, quantitative moving
-Montgomery providers, and Goldbach reflection are distinct endpoint families.
+The qualitative fixed-system Hardy–Littlewood sector, TPC moving-coordinate
+margins, quantitative Montgomery providers, and Goldbach reflection are
+distinct endpoint families. No one is inferred from another without its
+registered quantitative bridge.
 
 ### 5. Collatz
 
@@ -251,6 +280,7 @@ imports, or evidence handling is in scope. Reading them does not start work.
 - Machine registers precede human summaries for the same current source.
 - The global tier register classifies principal endpoints but does not replace
   package-local dependency detail.
+- Literal source prefixes are preserved; WA/WX is an assessment overlay.
 - Mirrors and historical receipts never override canonical current source.
 - Equivalence theorems do not inhabit either side.
 - Receiver theorems do not manufacture their AX/WA/WX providers.
@@ -260,8 +290,9 @@ imports, or evidence handling is in scope. Reading them does not start work.
 ## Refresh contract
 
 Update this index when a new endpoint family is introduced, when a family
-changes its canonical root register, or when source/mirror precedence changes.
-Routine theorem additions remain local to the owning family register.
+changes its canonical root register, when source/mirror precedence changes, or
+when a new global tier supplement is added. Routine theorem additions remain
+local to the owning family register.
 
 No local Lean/Lake/kernel execution, hashing, worker assignment, compile
 submission, or CI polling is part of this indexing operation.
