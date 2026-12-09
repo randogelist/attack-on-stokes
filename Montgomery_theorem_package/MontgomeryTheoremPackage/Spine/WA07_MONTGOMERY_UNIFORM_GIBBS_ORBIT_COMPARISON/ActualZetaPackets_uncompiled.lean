@@ -166,8 +166,12 @@ noncomputable def positiveFaceWeightedPacket (H : ℕ) : WeightedPhasePacket := 
 noncomputable def positiveFacePacket (H : ℕ) : FinitePhasePacket :=
   (positiveFaceWeightedPacket H).toPositiveSinePacket
 
+/--
+Critical thermodynamic face tilt.  For reciprocal-zero weights this is the
+Lamzouri/independent-model scale T/log T up to the harmless +1 regularization.
+-/
 def faceTilt (H : ℕ) : ℝ :=
-  faceHeight H * (1 + |Real.log (faceHeight H)|)
+  faceHeight H / (1 + |Real.log (faceHeight H)|)
 
 def facePressureScale (H : ℕ) : ℝ :=
   faceTilt H * (1 + |Real.log (faceHeight H)|) ^ 2
