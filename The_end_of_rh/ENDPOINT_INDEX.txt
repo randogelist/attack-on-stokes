@@ -97,3 +97,8 @@ UniversalRH.Statement  UniversalRH/Statement.lean
 Cycle 01–03 additions and historical native evidence: CYCLE_01.md, CYCLE_02.md,
 CYCLE_03.md. Those immutable source/target bindings are not transferred.
 Relocation map: REORGANIZATION.json.
+
+RH-ONLY ACTIVE FOCUS
+RHOnlyResults / RH_DOWNWARDS_CHAIN    TheEndOfRH/RHOnly.lean
+RH statement aggregate                 TheEndOfRH/RHOnlyStatements.lean
+RH-only dependency and evidence boundary: RH_ONLY_CHAIN.md.

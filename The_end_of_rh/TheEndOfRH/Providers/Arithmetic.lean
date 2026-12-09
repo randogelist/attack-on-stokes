@@ -1,4 +1,4 @@
-import TheEndOfRH.Endpoints
+import TheEndOfRH.RHOnlyStatements
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 
 set_option autoImplicit false

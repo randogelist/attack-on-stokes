@@ -28,6 +28,13 @@ are compatibility imports only, not duplicate definitions.
 - [RiemannHypothesis/](RiemannHypothesis/) — Literal Mathlib RiemannHypothesis and the conductor-one specialization.
 - [UniversalRH/](UniversalRH/) — Universal RH, Master-to-Universal proofs, tagged family and spectral transport.
 
+## RH-only focus
+
+[RH_ONLY_CHAIN.md](RH_ONLY_CHAIN.md) and [RHOnly.lean](TheEndOfRH/RHOnly.lean)
+are the dedicated RH-family descent, starting from Universal RH. Master,
+AHVRPNT and categorical certificates are separate from this target. The
+new focused module is prepared source, not yet native verified.
+
 ## Main theorem assembly
 
 The public entry is [TheEndOfRH.lean](TheEndOfRH.lean). The shared Lean
