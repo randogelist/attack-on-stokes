@@ -302,3 +302,7 @@ assignment, request, polling, local Lean/Lake/kernel audit,
 native work pass, final certification, database admission or
 theorem-binary publication. All prior King, Links, Master and
 Royal Court targets and evidence remain preserved.
+
+## Successor Riesz–Laguerre chain
+
+[Li_27–Li_31](URH_RIESZ_LAGUERRE.md) preserves the actual zero obstruction under King weighting, identifies the exact smoothed arithmetic energy threshold and gives a Laguerre Hilbert-space readout. The critical-energy provider and universal analytic coverage remain open.

@@ -1,0 +1,6 @@
+Li_27 | KING_LOG_DERIVATIVE_POLE_INVARIANCE
+Package: Links
+Requires: Li_22, Li_23, Li_25
+Statement: Actual log-derivative coefficient recovery and holomorphic King perturbation preserving the critical right-half-plane poles and clipped Cayley growth.
+Derivation: ../URH_RIESZ_LAGUERRE.md (Li_27)
+Status: B-Tier analytical derivation; no native verification.

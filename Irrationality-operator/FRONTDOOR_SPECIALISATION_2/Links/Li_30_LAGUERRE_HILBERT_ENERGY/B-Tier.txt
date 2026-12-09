@@ -1,0 +1,6 @@
+Li_30 | LAGUERRE_HILBERT_ENERGY
+Package: Links
+Requires: Li_28, Li_29
+Statement: Exact orthogonal Laguerre coefficient identity, including the converse square-summability implication.
+Derivation: ../URH_RIESZ_LAGUERRE.md (Li_30)
+Status: B-Tier analytical derivation; no native verification.

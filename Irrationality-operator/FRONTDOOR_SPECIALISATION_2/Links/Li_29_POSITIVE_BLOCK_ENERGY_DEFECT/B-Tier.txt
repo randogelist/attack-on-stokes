@@ -1,0 +1,6 @@
+Li_29 | POSITIVE_BLOCK_ENERGY_DEFECT
+Package: Links
+Requires: Li_28
+Statement: Exact horizontal zero defect from logarithmic growth of positive arithmetic block energies.
+Derivation: ../URH_RIESZ_LAGUERRE.md (Li_29)
+Status: B-Tier analytical derivation; no native verification.

@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_26`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_31`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -65,3 +65,15 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_24](Li_24_LOG_DERIVATIVE_TOEPLITZ_CRITERION/B-Tier.txt) | LOG_DERIVATIVE_TOEPLITZ_CRITERION | Li_23 |
 | [Li_25](Li_25_PRIME_KERNEL_SUBEXPONENTIAL/B-Tier.txt) | PRIME_KERNEL_SUBEXPONENTIAL | Li_22, Li_23, Li_24 |
 | [Li_26](Li_26_UNIVERSAL_RH_ANALYTIC_FRONTIER/B-Tier.txt) | UNIVERSAL_RH_ANALYTIC_FRONTIER | Li_19, Li_23, Li_24, Li_25 |
+
+## URH Riesz–Laguerre strengthening: Li_27–Li_31
+
+[King-weighted Riesz and Laguerre energy chain](URH_RIESZ_LAGUERRE.md). Exact pole invariance, zero-abscissa energy threshold, positive block energy and Hilbert-space readout. The fixed-character starting energy at sigma=1 is unconditional using classical PNT; the critical-energy provider and universal coverage remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_27](Li_27_KING_LOG_DERIVATIVE_POLE_INVARIANCE/B-Tier.txt) | KING_LOG_DERIVATIVE_POLE_INVARIANCE | Li_22, Li_23, Li_25 |
+| [Li_28](Li_28_RIESZ_ZERO_ABSCISSA_THRESHOLD/B-Tier.txt) | RIESZ_ZERO_ABSCISSA_THRESHOLD | Li_27 |
+| [Li_29](Li_29_POSITIVE_BLOCK_ENERGY_DEFECT/B-Tier.txt) | POSITIVE_BLOCK_ENERGY_DEFECT | Li_28 |
+| [Li_30](Li_30_LAGUERRE_HILBERT_ENERGY/B-Tier.txt) | LAGUERRE_HILBERT_ENERGY | Li_28, Li_29 |
+| [Li_31](Li_31_URH_UNCONDITIONAL_START_AND_FRONTIER/B-Tier.txt) | URH_UNCONDITIONAL_START_AND_FRONTIER | Li_23, Li_27, Li_28, Li_29, Li_30 |

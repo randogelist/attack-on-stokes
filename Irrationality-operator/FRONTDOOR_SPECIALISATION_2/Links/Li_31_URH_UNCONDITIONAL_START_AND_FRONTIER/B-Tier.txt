@@ -1,0 +1,6 @@
+Li_31 | URH_UNCONDITIONAL_START_AND_FRONTIER
+Package: Links
+Requires: Li_23, Li_27, Li_28, Li_29, Li_30
+Statement: Classical fixed-character PNT gives finite sigma=1 energy; finite-height/local Cayley growth improvements and exact remaining critical-energy target.
+Derivation: ../URH_RIESZ_LAGUERRE.md (Li_31)
+Status: B-Tier analytical derivation; no native verification.

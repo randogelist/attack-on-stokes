@@ -1,0 +1,6 @@
+Li_28 | RIESZ_ZERO_ABSCISSA_THRESHOLD
+Package: Links
+Requires: Li_27
+Statement: Exact twice-smoothed Mellin transform and pointwise/weighted-L2 zero-abscissa thresholds under the stated analytic realization.
+Derivation: ../URH_RIESZ_LAGUERRE.md (Li_28)
+Status: B-Tier analytical derivation; no native verification.
