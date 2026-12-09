@@ -1,10 +1,13 @@
 {
-  "schema": "rh-family-nested-layout-v1",
-  "baseline": "2b6d79026fcdfd1bd601f5eb7486097bfb8bb087",
+  "schema": "rh-family-flat-layout-v2",
+  "baseline": "17a416525355475e0084bfba55304c6123127b6e",
   "status": "SOURCE_ONLY_PREPARED_UNCOMPILED",
-  "root": "UniversalRH",
+  "physical_layout": "all RH nodes are direct children of The_end_of_rh",
+  "logical_root": "UniversalRH",
   "default_target": "RHFamilyTree",
+  "opt_in_target": "RHFamilyTreeAxiomatic",
   "focused_theorem": "TheEndOfRH.RH_DOWNWARDS_CHAIN",
+  "axiomatic_theorem": "TheEndOfRH.RHAxioms.RH_DOWNWARDS_CHAIN_OF_AXIOMS",
   "nodes": [
     {
       "name": "UniversalRH",
@@ -13,57 +16,57 @@
     },
     {
       "name": "GrandRH",
-      "path": "UniversalRH/GrandRH",
+      "path": "GrandRH",
       "parent": "UniversalRH"
     },
     {
       "name": "GeneralHeckeGRH",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH",
+      "path": "GeneralHeckeGRH",
       "parent": "GrandRH"
     },
     {
       "name": "DedekindRH",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH",
+      "path": "DedekindRH",
       "parent": "GeneralHeckeGRH"
     },
     {
       "name": "GaloisDedekindRH",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH",
+      "path": "GaloisDedekindRH",
       "parent": "DedekindRH"
     },
     {
       "name": "AbelianDedekindRH",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH",
+      "path": "AbelianDedekindRH",
       "parent": "GaloisDedekindRH"
     },
     {
       "name": "DirichletGRH",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH",
+      "path": "DirichletGRH",
       "parent": "AbelianDedekindRH"
     },
     {
       "name": "RiemannHypothesis",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/RiemannHypothesis",
+      "path": "RiemannHypothesis",
       "parent": "DirichletGRH"
     },
     {
       "name": "CharacterRH",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/CharacterRH",
+      "path": "CharacterRH",
       "parent": "DirichletGRH"
     },
     {
       "name": "FiniteHeckeGRH",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH",
+      "path": "FiniteHeckeGRH",
       "parent": "DedekindRH"
     },
     {
       "name": "ArtinRH",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/ArtinRH",
+      "path": "ArtinRH",
       "parent": "FiniteHeckeGRH"
     },
     {
       "name": "MotivicRH",
-      "path": "UniversalRH/MotivicRH",
+      "path": "MotivicRH",
       "parent": "UniversalRH"
     }
   ],
@@ -89,32 +92,32 @@
     },
     {
       "module": "AbelianDedekindRH.FromGalois",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/FromGalois.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH",
+      "path": "AbelianDedekindRH/FromGalois.lean",
+      "srcDir": ".",
       "old_blob": "fb0493134fa025c2bdb879c1fb9eb14ec59d23be"
     },
     {
       "module": "AbelianDedekindRH.Statement",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/Statement.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH",
+      "path": "AbelianDedekindRH/Statement.lean",
+      "srcDir": ".",
       "old_blob": "b5a3fb9141b5bedbeedd0ecb5a3dbf3c25b5f25a"
     },
     {
       "module": "ArtinRH.FromFiniteHecke",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/ArtinRH/FromFiniteHecke.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH",
+      "path": "ArtinRH/FromFiniteHecke.lean",
+      "srcDir": ".",
       "old_blob": "b03bfb597b3222a2d9114131a8de165cca11d088"
     },
     {
       "module": "ArtinRH.NativeMeromorphicDescent",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/ArtinRH/NativeMeromorphicDescent.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH",
+      "path": "ArtinRH/NativeMeromorphicDescent.lean",
+      "srcDir": ".",
       "old_blob": "ba70314ffb390e6645e3f82b09ea5ba8a88da310"
     },
     {
       "module": "ArtinRH.Statement",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/ArtinRH/Statement.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH",
+      "path": "ArtinRH/Statement.lean",
+      "srcDir": ".",
       "old_blob": "0081f57057586f687f0002de0e669bf54d26bfe0"
     },
     {
@@ -137,104 +140,104 @@
     },
     {
       "module": "CharacterRH.FromDirichlet",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/CharacterRH/FromDirichlet.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH",
+      "path": "CharacterRH/FromDirichlet.lean",
+      "srcDir": ".",
       "old_blob": "1d34caf789489d30359e4455b328bb8378dc6e2f"
     },
     {
       "module": "CharacterRH.Statement",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/CharacterRH/Statement.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH",
+      "path": "CharacterRH/Statement.lean",
+      "srcDir": ".",
       "old_blob": "cda191cf967a1d4dc6d52f0ffbfa04e6b216725b"
     },
     {
       "module": "DedekindRH.FromGrandAndHecke",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FromGrandAndHecke.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH",
+      "path": "DedekindRH/FromGrandAndHecke.lean",
+      "srcDir": ".",
       "old_blob": "96e667320cb1568288875a45822afc623b5d9b28"
     },
     {
       "module": "DedekindRH.LiteralCoverage",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/LiteralCoverage.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH",
+      "path": "DedekindRH/LiteralCoverage.lean",
+      "srcDir": ".",
       "old_blob": "9ec68f6a60a3ae3f3162e4d96d9ffac84a8ef57f"
     },
     {
       "module": "DedekindRH.Statement",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/Statement.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH",
+      "path": "DedekindRH/Statement.lean",
+      "srcDir": ".",
       "old_blob": "e9702c701e625a087c7701bf0494142adf7a962e"
     },
     {
       "module": "DirichletGRH.FromAbelianDedekind",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/FromAbelianDedekind.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH",
+      "path": "DirichletGRH/FromAbelianDedekind.lean",
+      "srcDir": ".",
       "old_blob": "25bc460f66aa44c6fdd246abdffe59cf1de23f48"
     },
     {
       "module": "DirichletGRH.FromUniversal",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/FromUniversal.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH",
+      "path": "DirichletGRH/FromUniversal.lean",
+      "srcDir": ".",
       "old_blob": "9140ef9c3b81c2136a7dfe44c21abd51045e4b0d"
     },
     {
       "module": "DirichletGRH.Statement",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/Statement.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH",
+      "path": "DirichletGRH/Statement.lean",
+      "srcDir": ".",
       "old_blob": "f21d179023cf52d6bfa7057d1decf666e6a50b09"
     },
     {
       "module": "FiniteHeckeGRH.FromDedekind",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/FromDedekind.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH",
+      "path": "FiniteHeckeGRH/FromDedekind.lean",
+      "srcDir": ".",
       "old_blob": "6433419a8fe5c4b15c0aa2b642bf3b5194dc2fa4"
     },
     {
       "module": "FiniteHeckeGRH.FromRepresentedDedekind",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/FromRepresentedDedekind.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH",
+      "path": "FiniteHeckeGRH/FromRepresentedDedekind.lean",
+      "srcDir": ".",
       "old_blob": "d705115bc0b7c9fd1c1c492463f5f931f77ade74"
     },
     {
       "module": "FiniteHeckeGRH.Statement",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/Statement.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH",
+      "path": "FiniteHeckeGRH/Statement.lean",
+      "srcDir": ".",
       "old_blob": "1cd774ac8812ad6e5f324fa6e8d8711d06097b21"
     },
     {
       "module": "GaloisDedekindRH.FromAllFields",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/FromAllFields.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH",
+      "path": "GaloisDedekindRH/FromAllFields.lean",
+      "srcDir": ".",
       "old_blob": "fb06afd4673bf2a09e9a30cade011415962c7b76"
     },
     {
       "module": "GaloisDedekindRH.Statement",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/Statement.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH",
+      "path": "GaloisDedekindRH/Statement.lean",
+      "srcDir": ".",
       "old_blob": "c8dd9139425848db9e35703992afcbfa655e3f19"
     },
     {
       "module": "GeneralHeckeGRH.FromGrand",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/FromGrand.lean",
-      "srcDir": "UniversalRH/GrandRH",
+      "path": "GeneralHeckeGRH/FromGrand.lean",
+      "srcDir": ".",
       "old_blob": "562c7772f0f8e45d69ba2edbef7d841e45b8f1a4"
     },
     {
       "module": "GeneralHeckeGRH.Statement",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/Statement.lean",
-      "srcDir": "UniversalRH/GrandRH",
+      "path": "GeneralHeckeGRH/Statement.lean",
+      "srcDir": ".",
       "old_blob": "7eb2ad79e3c832f2122447ed125476b4017f8953"
     },
     {
       "module": "GrandRH.FromUniversal",
-      "path": "UniversalRH/GrandRH/FromUniversal.lean",
-      "srcDir": "UniversalRH",
+      "path": "GrandRH/FromUniversal.lean",
+      "srcDir": ".",
       "old_blob": "1dcdf6522f82e9523196c7b7b23b6bc3ea9887bb"
     },
     {
       "module": "GrandRH.Statement",
-      "path": "UniversalRH/GrandRH/Statement.lean",
-      "srcDir": "UniversalRH",
+      "path": "GrandRH/Statement.lean",
+      "srcDir": ".",
       "old_blob": "79475236a4bd27b5914841d27df3643dee8cebfa"
     },
     {
@@ -251,26 +254,26 @@
     },
     {
       "module": "MotivicRH.FromUniversal",
-      "path": "UniversalRH/MotivicRH/FromUniversal.lean",
-      "srcDir": "UniversalRH",
+      "path": "MotivicRH/FromUniversal.lean",
+      "srcDir": ".",
       "old_blob": "398300da7b5e9bc8e5812b579d61a2d9a2ad658e"
     },
     {
       "module": "MotivicRH.Statement",
-      "path": "UniversalRH/MotivicRH/Statement.lean",
-      "srcDir": "UniversalRH",
+      "path": "MotivicRH/Statement.lean",
+      "srcDir": ".",
       "old_blob": "e1b7b27eb6363a6b00fa5d4ec6c2c0857bce509d"
     },
     {
       "module": "RiemannHypothesis.FromDirichlet",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/RiemannHypothesis/FromDirichlet.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH",
+      "path": "RiemannHypothesis/FromDirichlet.lean",
+      "srcDir": ".",
       "old_blob": "bb19549521ef57546bf3e6d7a76eec9812a05655"
     },
     {
       "module": "RiemannHypothesis.Statement",
-      "path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/RiemannHypothesis/Statement.lean",
-      "srcDir": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH",
+      "path": "RiemannHypothesis/Statement.lean",
+      "srcDir": ".",
       "old_blob": "33b9a924047765169a33b31f09b9f05b4b23c366"
     },
     {
@@ -302,281 +305,232 @@
       "path": "UniversalRH/Statement.lean",
       "srcDir": ".",
       "old_blob": "243e3f11a53ce1ecec6d65ad390673d513edfbae"
+    },
+    {
+      "module": "UniversalRH.AxiomaticContext",
+      "path": "UniversalRH/AxiomaticContext.lean",
+      "srcDir": ".",
+      "kind": "opt-in axiom module"
+    },
+    {
+      "module": "GeneralHeckeGRH.Axioms",
+      "path": "GeneralHeckeGRH/Axioms.lean",
+      "srcDir": ".",
+      "kind": "opt-in axiom module"
+    },
+    {
+      "module": "DedekindRH.Axioms",
+      "path": "DedekindRH/Axioms.lean",
+      "srcDir": ".",
+      "kind": "opt-in axiom module"
+    },
+    {
+      "module": "FiniteHeckeGRH.Axioms",
+      "path": "FiniteHeckeGRH/Axioms.lean",
+      "srcDir": ".",
+      "kind": "opt-in axiom module"
+    },
+    {
+      "module": "ArtinRH.Axioms",
+      "path": "ArtinRH/Axioms.lean",
+      "srcDir": ".",
+      "kind": "opt-in axiom module"
+    },
+    {
+      "module": "DirichletGRH.Axioms",
+      "path": "DirichletGRH/Axioms.lean",
+      "srcDir": ".",
+      "kind": "opt-in axiom module"
     }
   ],
   "moves": [
     {
-      "old_path": "AHVRPNT/FromMasterSemantic.lean",
-      "new_path": "Attachments/AHVRPNT/FromMasterSemantic.lean",
-      "old_blob": "c8963148ca8e7ff55be8681247e5fc9b8b8d2616"
-    },
-    {
-      "old_path": "AHVRPNT/FromMasterV40.lean",
-      "new_path": "Attachments/AHVRPNT/FromMasterV40.lean",
-      "old_blob": "bf18b566b29b7225174fdffde4590fdff72db579"
-    },
-    {
-      "old_path": "AHVRPNT/README.md",
-      "new_path": "Attachments/AHVRPNT/README.md",
-      "old_blob": "773ff5563bced7351199016912884d9748e3e746"
-    },
-    {
-      "old_path": "AHVRPNT/Statement.lean",
-      "new_path": "Attachments/AHVRPNT/Statement.lean",
-      "old_blob": "0067d83cc6b09b1233fa39858fe7bf7e616467fc"
-    },
-    {
-      "old_path": "AbelianDedekindRH/FromGalois.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/FromGalois.lean",
-      "old_blob": "fb0493134fa025c2bdb879c1fb9eb14ec59d23be"
-    },
-    {
-      "old_path": "AbelianDedekindRH/README.md",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/README.md",
-      "old_blob": "009d5a30f64a3c6ea250e47112941a3868e167b2"
-    },
-    {
-      "old_path": "AbelianDedekindRH/Statement.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/Statement.lean",
-      "old_blob": "b5a3fb9141b5bedbeedd0ecb5a3dbf3c25b5f25a"
-    },
-    {
-      "old_path": "ArtinRH/FromFiniteHecke.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/ArtinRH/FromFiniteHecke.lean",
-      "old_blob": "b03bfb597b3222a2d9114131a8de165cca11d088"
-    },
-    {
-      "old_path": "ArtinRH/NativeMeromorphicDescent.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/ArtinRH/NativeMeromorphicDescent.lean",
-      "old_blob": "ba70314ffb390e6645e3f82b09ea5ba8a88da310"
-    },
-    {
-      "old_path": "ArtinRH/README.md",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/ArtinRH/README.md",
-      "old_blob": "58a101846f8277ed123fb8e4fe27ea1214756347"
-    },
-    {
-      "old_path": "ArtinRH/Statement.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/ArtinRH/Statement.lean",
-      "old_blob": "0081f57057586f687f0002de0e669bf54d26bfe0"
-    },
-    {
-      "old_path": "CategoricalEndpoint/FromUniversal.lean",
-      "new_path": "Attachments/CategoricalEndpoint/FromUniversal.lean",
-      "old_blob": "6d9da047663ffc4a8a9e634926dbbb4e8e870ae0"
-    },
-    {
-      "old_path": "CategoricalEndpoint/README.md",
-      "new_path": "Attachments/CategoricalEndpoint/README.md",
-      "old_blob": "d7466542b0246056c9287e360eb00baebadf3d83"
-    },
-    {
-      "old_path": "CategoricalEndpoint/Statement.lean",
-      "new_path": "Attachments/CategoricalEndpoint/Statement.lean",
-      "old_blob": "4d81a94dd1d6eb1d8fd81643979fe51bf339f8dd"
-    },
-    {
-      "old_path": "CategoricalEndpoint/Transport.lean",
-      "new_path": "Attachments/CategoricalEndpoint/Transport.lean",
-      "old_blob": "78fbcc59560cd2e8249462cd192e0a0583eb77de"
-    },
-    {
-      "old_path": "Certificates/AHVR/STATUS.txt",
-      "new_path": "Attachments/Certificates/AHVR/STATUS.txt",
-      "old_blob": "a7886e8c81b637f87e7c20ea9cfc8410ca716e85"
-    },
-    {
-      "old_path": "Certificates/NumberFieldAHVRPNT/STATUS.txt",
-      "new_path": "Attachments/Certificates/NumberFieldAHVRPNT/STATUS.txt",
-      "old_blob": "486bb6b3476084ae3d4ab63c6ed2e72419834f2a"
-    },
-    {
-      "old_path": "Certificates/RH_HILBERT_LIMIT/STATUS.txt",
-      "new_path": "Attachments/Certificates/RH_HILBERT_LIMIT/STATUS.txt",
-      "old_blob": "8f1f0c6d0bea927ef47a98fee302b5cc070173bd"
-    },
-    {
-      "old_path": "CharacterRH/FromDirichlet.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/CharacterRH/FromDirichlet.lean",
-      "old_blob": "1d34caf789489d30359e4455b328bb8378dc6e2f"
-    },
-    {
-      "old_path": "CharacterRH/README.md",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/CharacterRH/README.md",
-      "old_blob": "98f1863e68a578b7254ec632067cb8ac5f24cf1d"
-    },
-    {
-      "old_path": "CharacterRH/Statement.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/CharacterRH/Statement.lean",
-      "old_blob": "cda191cf967a1d4dc6d52f0ffbfa04e6b216725b"
-    },
-    {
-      "old_path": "DedekindRH/FromGrandAndHecke.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FromGrandAndHecke.lean",
-      "old_blob": "96e667320cb1568288875a45822afc623b5d9b28"
-    },
-    {
-      "old_path": "DedekindRH/LiteralCoverage.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/LiteralCoverage.lean",
-      "old_blob": "9ec68f6a60a3ae3f3162e4d96d9ffac84a8ef57f"
-    },
-    {
-      "old_path": "DedekindRH/README.md",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/README.md",
-      "old_blob": "3cd746e388b2cb2bdc26536d5bd84ea674b3e336"
-    },
-    {
-      "old_path": "DedekindRH/Statement.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/Statement.lean",
-      "old_blob": "e9702c701e625a087c7701bf0494142adf7a962e"
-    },
-    {
-      "old_path": "DirichletGRH/FromAbelianDedekind.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/FromAbelianDedekind.lean",
-      "old_blob": "25bc460f66aa44c6fdd246abdffe59cf1de23f48"
-    },
-    {
-      "old_path": "DirichletGRH/FromUniversal.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/FromUniversal.lean",
-      "old_blob": "9140ef9c3b81c2136a7dfe44c21abd51045e4b0d"
-    },
-    {
-      "old_path": "DirichletGRH/README.md",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/README.md",
-      "old_blob": "c5eb547da439e3efe5ee6e2acb014f884304898d"
-    },
-    {
-      "old_path": "DirichletGRH/Statement.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/Statement.lean",
-      "old_blob": "f21d179023cf52d6bfa7057d1decf666e6a50b09"
-    },
-    {
-      "old_path": "FiniteHeckeGRH/FromDedekind.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/FromDedekind.lean",
-      "old_blob": "6433419a8fe5c4b15c0aa2b642bf3b5194dc2fa4"
-    },
-    {
-      "old_path": "FiniteHeckeGRH/FromRepresentedDedekind.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/FromRepresentedDedekind.lean",
-      "old_blob": "d705115bc0b7c9fd1c1c492463f5f931f77ade74"
-    },
-    {
-      "old_path": "FiniteHeckeGRH/README.md",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/README.md",
-      "old_blob": "bc94aa4624ef1cd7451d1af7230c98258c81999e"
-    },
-    {
-      "old_path": "FiniteHeckeGRH/Statement.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/Statement.lean",
-      "old_blob": "1cd774ac8812ad6e5f324fa6e8d8711d06097b21"
-    },
-    {
-      "old_path": "GaloisDedekindRH/FromAllFields.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/FromAllFields.lean",
-      "old_blob": "fb06afd4673bf2a09e9a30cade011415962c7b76"
-    },
-    {
-      "old_path": "GaloisDedekindRH/README.md",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/README.md",
-      "old_blob": "41696c81e0a4b5dc571ac80991249fce080823d4"
-    },
-    {
-      "old_path": "GaloisDedekindRH/Statement.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/Statement.lean",
-      "old_blob": "c8dd9139425848db9e35703992afcbfa655e3f19"
-    },
-    {
-      "old_path": "GeneralHeckeGRH/FromGrand.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/FromGrand.lean",
-      "old_blob": "562c7772f0f8e45d69ba2edbef7d841e45b8f1a4"
-    },
-    {
-      "old_path": "GeneralHeckeGRH/README.md",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/README.md",
-      "old_blob": "9eec488224d7033a9c981ae9146c9a4109afc2a6"
-    },
-    {
-      "old_path": "GeneralHeckeGRH/Statement.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/Statement.lean",
-      "old_blob": "7eb2ad79e3c832f2122447ed125476b4017f8953"
-    },
-    {
-      "old_path": "GrandRH/FromUniversal.lean",
-      "new_path": "UniversalRH/GrandRH/FromUniversal.lean",
+      "old_path": "UniversalRH/GrandRH/FromUniversal.lean",
+      "new_path": "GrandRH/FromUniversal.lean",
       "old_blob": "1dcdf6522f82e9523196c7b7b23b6bc3ea9887bb"
     },
     {
-      "old_path": "GrandRH/README.md",
-      "new_path": "UniversalRH/GrandRH/README.md",
-      "old_blob": "13d6f12502c7d886b159abb9de3383f78482ec20"
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/ArtinRH/FromFiniteHecke.lean",
+      "new_path": "ArtinRH/FromFiniteHecke.lean",
+      "old_blob": "b03bfb597b3222a2d9114131a8de165cca11d088"
     },
     {
-      "old_path": "GrandRH/Statement.lean",
-      "new_path": "UniversalRH/GrandRH/Statement.lean",
-      "old_blob": "79475236a4bd27b5914841d27df3643dee8cebfa"
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/ArtinRH/NativeMeromorphicDescent.lean",
+      "new_path": "ArtinRH/NativeMeromorphicDescent.lean",
+      "old_blob": "ba70314ffb390e6645e3f82b09ea5ba8a88da310"
     },
     {
-      "old_path": "Master/README.md",
-      "new_path": "Attachments/Master/README.md",
-      "old_blob": "ecf2bfbf55d093453a9c00b6cc3a0b33510755b7"
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/ArtinRH/README.md",
+      "new_path": "ArtinRH/README.md",
+      "old_blob": "d63ef980f6ef7ae7e670832c7c47bb987eee2365"
     },
     {
-      "old_path": "Master/Statement.lean",
-      "new_path": "Attachments/Master/Statement.lean",
-      "old_blob": "64f2e937e1745a01a5ba701c1d11986a3733ed3e"
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/ArtinRH/Statement.lean",
+      "new_path": "ArtinRH/Statement.lean",
+      "old_blob": "0081f57057586f687f0002de0e669bf54d26bfe0"
     },
     {
-      "old_path": "Master/V40.lean",
-      "new_path": "Attachments/Master/V40.lean",
-      "old_blob": "406f98330a70b2327afb6c210e4e957b7305090a"
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/FromDedekind.lean",
+      "new_path": "FiniteHeckeGRH/FromDedekind.lean",
+      "old_blob": "6433419a8fe5c4b15c0aa2b642bf3b5194dc2fa4"
     },
     {
-      "old_path": "MotivicRH/FromUniversal.lean",
-      "new_path": "UniversalRH/MotivicRH/FromUniversal.lean",
-      "old_blob": "398300da7b5e9bc8e5812b579d61a2d9a2ad658e"
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/FromRepresentedDedekind.lean",
+      "new_path": "FiniteHeckeGRH/FromRepresentedDedekind.lean",
+      "old_blob": "d705115bc0b7c9fd1c1c492463f5f931f77ade74"
     },
     {
-      "old_path": "MotivicRH/README.md",
-      "new_path": "UniversalRH/MotivicRH/README.md",
-      "old_blob": "9af73956b12d0512ae82e06cd1a710ea99b1a253"
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/README.md",
+      "new_path": "FiniteHeckeGRH/README.md",
+      "old_blob": "1f237bbe60ba1db5dce355dbd0123e3cd50d82ee"
     },
     {
-      "old_path": "MotivicRH/Statement.lean",
-      "new_path": "UniversalRH/MotivicRH/Statement.lean",
-      "old_blob": "e1b7b27eb6363a6b00fa5d4ec6c2c0857bce509d"
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/Statement.lean",
+      "new_path": "FiniteHeckeGRH/Statement.lean",
+      "old_blob": "1cd774ac8812ad6e5f324fa6e8d8711d06097b21"
     },
     {
-      "old_path": "RiemannHypothesis/FromDirichlet.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/RiemannHypothesis/FromDirichlet.lean",
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FromGrandAndHecke.lean",
+      "new_path": "DedekindRH/FromGrandAndHecke.lean",
+      "old_blob": "96e667320cb1568288875a45822afc623b5d9b28"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/CharacterRH/FromDirichlet.lean",
+      "new_path": "CharacterRH/FromDirichlet.lean",
+      "old_blob": "1d34caf789489d30359e4455b328bb8378dc6e2f"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/CharacterRH/README.md",
+      "new_path": "CharacterRH/README.md",
+      "old_blob": "759ab64151f072d54cb71c2189bb33b9c40c0d9e"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/CharacterRH/Statement.lean",
+      "new_path": "CharacterRH/Statement.lean",
+      "old_blob": "cda191cf967a1d4dc6d52f0ffbfa04e6b216725b"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/FromAbelianDedekind.lean",
+      "new_path": "DirichletGRH/FromAbelianDedekind.lean",
+      "old_blob": "25bc460f66aa44c6fdd246abdffe59cf1de23f48"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/FromUniversal.lean",
+      "new_path": "DirichletGRH/FromUniversal.lean",
+      "old_blob": "9140ef9c3b81c2136a7dfe44c21abd51045e4b0d"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/README.md",
+      "new_path": "DirichletGRH/README.md",
+      "old_blob": "e7e7a8abf52c80d3fa86fe836c020ded29b80d00"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/RiemannHypothesis/FromDirichlet.lean",
+      "new_path": "RiemannHypothesis/FromDirichlet.lean",
       "old_blob": "bb19549521ef57546bf3e6d7a76eec9812a05655"
     },
     {
-      "old_path": "RiemannHypothesis/README.md",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/RiemannHypothesis/README.md",
-      "old_blob": "ea400ec6a823910af8c8efc35d2605b2b9cf4281"
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/RiemannHypothesis/README.md",
+      "new_path": "RiemannHypothesis/README.md",
+      "old_blob": "45ca84cab83c2efe69f8c614f23b6eea9516773b"
     },
     {
-      "old_path": "RiemannHypothesis/Statement.lean",
-      "new_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/RiemannHypothesis/Statement.lean",
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/RiemannHypothesis/Statement.lean",
+      "new_path": "RiemannHypothesis/Statement.lean",
       "old_blob": "33b9a924047765169a33b31f09b9f05b4b23c366"
     },
     {
-      "old_path": "UniversalRH/CanonicalSpectralTransport.lean",
-      "new_path": "Attachments/UniversalRH/CanonicalSpectralTransport.lean",
-      "old_blob": "e7154a49d571861d45d09a9a32f29d8cd9ae0259"
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/Statement.lean",
+      "new_path": "DirichletGRH/Statement.lean",
+      "old_blob": "f21d179023cf52d6bfa7057d1decf666e6a50b09"
     },
     {
-      "old_path": "UniversalRH/FromMasterSemantic.lean",
-      "new_path": "Attachments/UniversalRH/FromMasterSemantic.lean",
-      "old_blob": "28b31992794cb13e8c08d3732072e6eda77cfde1"
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/FromGalois.lean",
+      "new_path": "AbelianDedekindRH/FromGalois.lean",
+      "old_blob": "fb0493134fa025c2bdb879c1fb9eb14ec59d23be"
     },
     {
-      "old_path": "UniversalRH/FromMasterV40.lean",
-      "new_path": "Attachments/UniversalRH/FromMasterV40.lean",
-      "old_blob": "13de2a9f547945adee1eb29c2976c11cbd7622bc"
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/README.md",
+      "new_path": "AbelianDedekindRH/README.md",
+      "old_blob": "02698f8627b2655ffc7d5045e87b9830829368ea"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/Statement.lean",
+      "new_path": "AbelianDedekindRH/Statement.lean",
+      "old_blob": "b5a3fb9141b5bedbeedd0ecb5a3dbf3c25b5f25a"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/FromAllFields.lean",
+      "new_path": "GaloisDedekindRH/FromAllFields.lean",
+      "old_blob": "fb06afd4673bf2a09e9a30cade011415962c7b76"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/README.md",
+      "new_path": "GaloisDedekindRH/README.md",
+      "old_blob": "f99317d59ed83ae2a22b9573b99091c4b552abb5"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/Statement.lean",
+      "new_path": "GaloisDedekindRH/Statement.lean",
+      "old_blob": "c8dd9139425848db9e35703992afcbfa655e3f19"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/LiteralCoverage.lean",
+      "new_path": "DedekindRH/LiteralCoverage.lean",
+      "old_blob": "9ec68f6a60a3ae3f3162e4d96d9ffac84a8ef57f"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/README.md",
+      "new_path": "DedekindRH/README.md",
+      "old_blob": "6f556e42200d28e532619ae3579aceddb61b6878"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/Statement.lean",
+      "new_path": "DedekindRH/Statement.lean",
+      "old_blob": "e9702c701e625a087c7701bf0494142adf7a962e"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/FromGrand.lean",
+      "new_path": "GeneralHeckeGRH/FromGrand.lean",
+      "old_blob": "562c7772f0f8e45d69ba2edbef7d841e45b8f1a4"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/README.md",
+      "new_path": "GeneralHeckeGRH/README.md",
+      "old_blob": "27a660afe721388e3b868322c82a7c3705100e6e"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/GeneralHeckeGRH/Statement.lean",
+      "new_path": "GeneralHeckeGRH/Statement.lean",
+      "old_blob": "7eb2ad79e3c832f2122447ed125476b4017f8953"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/README.md",
+      "new_path": "GrandRH/README.md",
+      "old_blob": "a8f36062df1664f7f332a8f7894c84eba9a6851a"
+    },
+    {
+      "old_path": "UniversalRH/GrandRH/Statement.lean",
+      "new_path": "GrandRH/Statement.lean",
+      "old_blob": "79475236a4bd27b5914841d27df3643dee8cebfa"
+    },
+    {
+      "old_path": "UniversalRH/MotivicRH/FromUniversal.lean",
+      "new_path": "MotivicRH/FromUniversal.lean",
+      "old_blob": "398300da7b5e9bc8e5812b579d61a2d9a2ad658e"
+    },
+    {
+      "old_path": "UniversalRH/MotivicRH/README.md",
+      "new_path": "MotivicRH/README.md",
+      "old_blob": "580c109f7fb840003f1424209481403e0148d608"
+    },
+    {
+      "old_path": "UniversalRH/MotivicRH/Statement.lean",
+      "new_path": "MotivicRH/Statement.lean",
+      "old_blob": "e1b7b27eb6363a6b00fa5d4ec6c2c0857bce509d"
     }
   ],
-  "proof_bodies_changed": false,
+  "existing_proof_bodies_changed": false,
   "legacy_modules_preserved": true,
   "historical_evidence": "CYCLE_03.md; exact prior revision only"
 }

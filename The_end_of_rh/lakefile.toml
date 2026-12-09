@@ -34,12 +34,38 @@ name = "TheEndOfRH"
 [[lean_lib]]
 name = "RHFamilyTree"
 
-# One source owner per module, preserving all existing import names.
+# Flat RH endpoint sources. Existing import names are preserved.
 
 [[lean_lib]]
 name = "TheEndOfRHEndpointSources"
 roots = []
 globs = [
+  "AbelianDedekindRH.FromGalois",
+  "AbelianDedekindRH.Statement",
+  "ArtinRH.FromFiniteHecke",
+  "ArtinRH.NativeMeromorphicDescent",
+  "ArtinRH.Statement",
+  "CharacterRH.FromDirichlet",
+  "CharacterRH.Statement",
+  "DedekindRH.FromGrandAndHecke",
+  "DedekindRH.LiteralCoverage",
+  "DedekindRH.Statement",
+  "DirichletGRH.FromAbelianDedekind",
+  "DirichletGRH.FromUniversal",
+  "DirichletGRH.Statement",
+  "FiniteHeckeGRH.FromDedekind",
+  "FiniteHeckeGRH.FromRepresentedDedekind",
+  "FiniteHeckeGRH.Statement",
+  "GaloisDedekindRH.FromAllFields",
+  "GaloisDedekindRH.Statement",
+  "GeneralHeckeGRH.FromGrand",
+  "GeneralHeckeGRH.Statement",
+  "GrandRH.FromUniversal",
+  "GrandRH.Statement",
+  "MotivicRH.FromUniversal",
+  "MotivicRH.Statement",
+  "RiemannHypothesis.FromDirichlet",
+  "RiemannHypothesis.Statement",
   "UniversalRH.CanonicalFamily",
   "UniversalRH.Statement",
 ]
@@ -63,83 +89,17 @@ globs = [
 ]
 
 [[lean_lib]]
-name = "RHBranchSources03"
-srcDir = "UniversalRH"
+name = "RHAxiomSources"
 roots = []
 globs = [
-  "GrandRH.FromUniversal",
-  "GrandRH.Statement",
-  "MotivicRH.FromUniversal",
-  "MotivicRH.Statement",
+  "ArtinRH.Axioms",
+  "DedekindRH.Axioms",
+  "DirichletGRH.Axioms",
+  "FiniteHeckeGRH.Axioms",
+  "GeneralHeckeGRH.Axioms",
+  "UniversalRH.AxiomaticContext",
 ]
 
+# Opt-in conditional axiomatic capstone, separate from the default target.
 [[lean_lib]]
-name = "RHBranchSources04"
-srcDir = "UniversalRH/GrandRH"
-roots = []
-globs = [
-  "GeneralHeckeGRH.FromGrand",
-  "GeneralHeckeGRH.Statement",
-]
-
-[[lean_lib]]
-name = "RHBranchSources05"
-srcDir = "UniversalRH/GrandRH/GeneralHeckeGRH"
-roots = []
-globs = [
-  "DedekindRH.FromGrandAndHecke",
-  "DedekindRH.LiteralCoverage",
-  "DedekindRH.Statement",
-]
-
-[[lean_lib]]
-name = "RHBranchSources06"
-srcDir = "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH"
-roots = []
-globs = [
-  "FiniteHeckeGRH.FromDedekind",
-  "FiniteHeckeGRH.FromRepresentedDedekind",
-  "FiniteHeckeGRH.Statement",
-  "GaloisDedekindRH.FromAllFields",
-  "GaloisDedekindRH.Statement",
-]
-
-[[lean_lib]]
-name = "RHBranchSources07"
-srcDir = "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH"
-roots = []
-globs = [
-  "ArtinRH.FromFiniteHecke",
-  "ArtinRH.NativeMeromorphicDescent",
-  "ArtinRH.Statement",
-]
-
-[[lean_lib]]
-name = "RHBranchSources08"
-srcDir = "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH"
-roots = []
-globs = [
-  "AbelianDedekindRH.FromGalois",
-  "AbelianDedekindRH.Statement",
-]
-
-[[lean_lib]]
-name = "RHBranchSources09"
-srcDir = "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH"
-roots = []
-globs = [
-  "DirichletGRH.FromAbelianDedekind",
-  "DirichletGRH.FromUniversal",
-  "DirichletGRH.Statement",
-]
-
-[[lean_lib]]
-name = "RHBranchSources10"
-srcDir = "UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH"
-roots = []
-globs = [
-  "CharacterRH.FromDirichlet",
-  "CharacterRH.Statement",
-  "RiemannHypothesis.FromDirichlet",
-  "RiemannHypothesis.Statement",
-]
+name = "RHFamilyTreeAxiomatic"

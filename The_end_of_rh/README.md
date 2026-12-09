@@ -1,56 +1,60 @@
 # The_end_of_rh — RH-family tree
 
-Branch: main. RH-only downward chain is the primary entry.
-Source-only reorganization; existing historical native work passes remain
-bound to their original source revisions. No provider-pin or project-goal
-change.
-
-## Physical RH-family hierarchy
+Branch: main. RH-only downward chain is the primary focus.
+All RH-family endpoint folders are **one layer**, directly beneath this
+package; the hierarchy is logical only. Source-only reorganization and
+opt-in axiomatic assembly, pending native work check.
 
 ```text
-UniversalRH/
+The_end_of_rh/
+├── UniversalRH/
 ├── GrandRH/
-│   └── GeneralHeckeGRH/
-│       └── DedekindRH/
-│           ├── GaloisDedekindRH/
-│           │   └── AbelianDedekindRH/
-│           │       └── DirichletGRH/
-│           │           ├── RiemannHypothesis/
-│           │           └── CharacterRH/
-│           └── FiniteHeckeGRH/
-│               └── ArtinRH/
-└── MotivicRH/
+├── GeneralHeckeGRH/
+├── DedekindRH/
+├── GaloisDedekindRH/
+├── AbelianDedekindRH/
+├── DirichletGRH/
+├── RiemannHypothesis/
+├── CharacterRH/
+├── FiniteHeckeGRH/
+├── ArtinRH/
+├── MotivicRH/
+├── Attachments/
+├── TheEndOfRH/
+├── RHFamilyTree.lean
+├── RHFamilyTreeAxiomatic.lean
+└── RH_AXIOMS.md
 ```
 
-[Browse the complete RH-family tree](RH_FAMILY_TREE.md). Each node owns its
-`Statement.lean` and incoming proofs. Master, AHVRPNT, categorical proofs
-and historical certificate attachments are kept separately in
-[Attachments/](Attachments/).
+Each RH folder contains its actual Statement.lean, available incoming
+proofs, and any local axiom inputs. Master and certificates are separate
+in [Attachments/](Attachments/).
 
-## Main theorem
+## Main theorem entries
 
-[RHFamilyTree.lean](RHFamilyTree.lean) is the default entry and imports
-[TheEndOfRH/RHOnly.lean](TheEndOfRH/RHOnly.lean).
+- [RHFamilyTree.lean](RHFamilyTree.lean): original default, with explicit provider arguments.
+- [RHFamilyTreeAxiomatic.lean](RHFamilyTreeAxiomatic.lean): opt-in conditional axiom closure on one fixed family.
 
 ```lean
-theorem RH_DOWNWARDS_CHAIN (U : UniversalCompletedLFamily)
-    (F : RHFamilyData) (C : ExactFamilyCoverage U F)
-    (hu : UNIVERSAL_RH U) : RHOnlyResults U F
+theorem RH_DOWNWARDS_CHAIN_OF_AXIOMS
+    (h : UNIVERSAL_RH selectedUniversal) :
+    RHOnlyResults selectedUniversal selectedFamilies
 ```
 
-The theorem uses only the Universal RH hypothesis and exact non-RH coverage
-and realization inputs. All original Master and certificate capstones remain
-in `TheEndOfRH/` for explicit use; see [Attachments](Attachments/README.md).
-The prior `TheEndOfRH.lean` entry remains unchanged for compatibility.
+The latter uses six provider axioms and one fixed family-data declaration.
+No RH-level conclusion is axiomatized. All previous capstones and
+module names are retained; the original Master assemblies remain explicit
+nondefault targets. The seven new declarations are indexed in
+[RH_AXIOMS.md](RH_AXIOMS.md).
 
 ## Index and evidence
 
-- [RH_ONLY_CHAIN.md](RH_ONLY_CHAIN.md) — exact focused statement and scope.
-- [ENDPOINT_INDEX.txt](ENDPOINT_INDEX.txt) — current source owners.
-- [RH_FAMILY_LAYOUT.json](RH_FAMILY_LAYOUT.json) — physical paths and preserved import names.
-- [B-Tier.txt](B-Tier.txt) — historical analytical derivation.
-- [REORGANIZATION.json](REORGANIZATION.json) — prior flat-layout relocation, historical only.
-- [CYCLE_01.md](CYCLE_01.md), [CYCLE_02.md](CYCLE_02.md), [CYCLE_03.md](CYCLE_03.md) — exact historical work and evidence.
+- [RH_FAMILY_TREE.md](RH_FAMILY_TREE.md): logical hierarchy.
+- [RH_ONLY_CHAIN.md](RH_ONLY_CHAIN.md): original conditional statement.
+- [ENDPOINT_INDEX.txt](ENDPOINT_INDEX.txt): current source owners.
+- [RH_FAMILY_LAYOUT.json](RH_FAMILY_LAYOUT.json): flat physical paths.
+- [B-Tier.txt](B-Tier.txt): historical analytical derivation.
+- [CYCLE_01.md](CYCLE_01.md), [CYCLE_02.md](CYCLE_02.md), [CYCLE_03.md](CYCLE_03.md): historical source and native evidence.
 
 ## Logical boundary and outstanding work
 
@@ -87,10 +91,9 @@ the aggregate.
 
 ## Native configuration
 
-Package: The_end_of_rh. Lean 4.33.0 and all dependency pins are unchanged.
-The new default target is `RHFamilyTree`. The named focused module
-`+TheEndOfRH.RHOnly:leanArts` and all prior explicit module targets remain
-configured with the same import names. Physical nested ownership uses
-explicit Lake source directories and exact module globs. No local or remote
-compile, kernel audit, CI submission or evidence promotion was performed
-as part of this source-only layout change.
+Lean 4.33.0 and dependency pins unchanged. Existing explicit module
+targets are retained with the flat RH endpoint source library and
+separate attachment sources. Default target: RHFamilyTree.
+Opt-in target: +RHFamilyTreeAxiomatic:leanArts. No previous work-pass
+evidence is transferred to this new revision. Project goal and provider
+pin remain unchanged.

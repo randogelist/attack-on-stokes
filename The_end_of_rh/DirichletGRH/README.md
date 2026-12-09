@@ -1,0 +1,25 @@
+# Dirichlet GRH
+
+Logical parent: [Abelian Dedekind RH](../AbelianDedekindRH/). All RH-family source folders are siblings at the package root.
+
+## Local declarations and proof ribs
+
+- [Axioms.lean](Axioms.lean)
+- [FromAbelianDedekind.lean](FromAbelianDedekind.lean)
+- [FromUniversal.lean](FromUniversal.lean)
+- [Statement.lean](Statement.lean)
+
+## Opt-in axioms
+
+- `RHAX06_CYCLOTOMIC_FACTORIZATION`: Literal cyclotomic Dedekind factorization.
+
+Only the isolated axiomatic target imports these new axioms.
+## Logical downward branches
+
+- [Classical RH](../RiemannHypothesis/)
+- [Character-specific RH](../CharacterRH/)
+
+[RH-only capstone](../TheEndOfRH/RHOnly.lean) · [Family tree](../RH_FAMILY_TREE.md) · [Axiom register](../RH_AXIOMS.md)
+
+Coverage and arithmetic realization remain explicit. Native evidence stays
+bound to its original revision; see [historical record](../CYCLE_03.md).

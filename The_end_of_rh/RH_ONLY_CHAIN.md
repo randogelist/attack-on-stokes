@@ -13,7 +13,7 @@ theorem RH_DOWNWARDS_CHAIN (U : UniversalCompletedLFamily)
     (hu : UNIVERSAL_RH U) : RHOnlyResults U F
 ```
 
-The nested [RH-family tree](RH_FAMILY_TREE.md) contains the actual endpoint source owners. [RHFamilyTree.lean](RHFamilyTree.lean) is the default RH-only entry. Non-RH material is retained under [Attachments/](Attachments/).
+The flat [RH-family tree](RH_FAMILY_TREE.md) contains the actual endpoint source owners. [RHFamilyTree.lean](RHFamilyTree.lean) is the default RH-only entry. Non-RH material is retained under [Attachments/](Attachments/).
 
 ```text
 Universal RH
@@ -50,3 +50,5 @@ no claim of transitive axiom audit is made.
 
 Status: PREPARED_UNCOMPILED. Native target +TheEndOfRH.RHOnly:leanArts.
 Original Master assemblies and historical evidence records retained.
+
+The opt-in [axiomatic downstream closure](RH_AXIOMS.md) specializes the original theorem to a fixed covered family and uses named provider axioms. The default entry retains its original parameterized theorem.

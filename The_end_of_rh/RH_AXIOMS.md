@@ -1,0 +1,54 @@
+# RH-only downstream conditional formal closure
+
+Target: `TheEndOfRH.RHAxioms.RH_DOWNWARDS_CHAIN_OF_AXIOMS`.
+Opt-in root: [RHFamilyTreeAxiomatic.lean](RHFamilyTreeAxiomatic.lean).
+Capstone: [RHOnlyAxiomatic.lean](TheEndOfRH/RHOnlyAxiomatic.lean).
+Source baseline: 17a416525355475e0084bfba55304c6123127b6e. Source state: PREPARED_UNCOMPILED.
+
+```lean
+theorem RH_DOWNWARDS_CHAIN_OF_AXIOMS
+    (h : UNIVERSAL_RH selectedUniversal) :
+    RHOnlyResults selectedUniversal selectedFamilies
+```
+
+Universal RH is an explicit hypothesis, not a global axiom. The represented
+family is selected before the root premise, and the Dedekind carrier is fixed
+to genuine analytic continuations. The fixed Universal family includes the
+literal Dirichlet and Dedekind sectors and the represented families.
+No transport of a prior Master or Universal RH proof to this family is asserted.
+
+## Seven explicit declarations
+
+| Axiom | Owner | Content |
+|---|---|---|
+| `RHAX00_FAMILY_DATA` | [UniversalRH.AxiomaticContext](UniversalRH/AxiomaticContext.lean) | One fixed represented family-data context. |
+| `RHAX01_GRAND_HECKE_COVER` | [GeneralHeckeGRH.Axioms](GeneralHeckeGRH/Axioms.lean) | Grand covers the selected unitary Hecke family. |
+| `RHAX02_HECKE_DEDEKIND_COVER` | [DedekindRH.Axioms](DedekindRH/Axioms.lean) | Hecke covers the literal Dedekind zeros. |
+| `RHAX03_DEDEKIND_CONTINUATION` | [DedekindRH.Axioms](DedekindRH/Axioms.lean) | Genuine continuation existence over all number fields. |
+| `RHAX04_CLASS_FIELD_PRODUCT` | [FiniteHeckeGRH.Axioms](FiniteHeckeGRH/Axioms.lean) | Class-field product realization of finite-order Hecke factors. |
+| `RHAX05_BRAUER_ORDERS` | [ArtinRH.Axioms](ArtinRH/Axioms.lean) | Signed local-order realization of Brauer induction. |
+| `RHAX06_CYCLOTOMIC_FACTORIZATION` | [DirichletGRH.Axioms](DirichletGRH/Axioms.lean) | Literal cyclotomic Dedekind factorization. |
+
+RHAX00 is a data declaration; RHAX01–06 are six unproved provider axioms.
+These are real Lean axioms, not already verified arithmetic providers.
+No RH conclusion, direct RH-to-RH implication, Master, converse direction
+or certificate endpoint is admitted. The axioms refer only to the selected
+families, not arbitrary families which might fail the coverage conditions.
+The consistency and full literal realization of these selected data have not
+been independently verified.
+
+## Constructed interfaces
+
+The Grand embedding and motivic zero cover follow from the tagged family.
+The literal Dedekind zero readout is constructed; its continuation existence
+is RHAX03. selectedCoverage is assembled from these constructions and the
+six provider axioms. The original RH_DOWNWARDS_CHAIN derives the downstream
+endpoints, including the abelian-to-Dirichlet and finite-Hecke-to-Artin
+branches. No new descendant conjecture is used as a proof shortcut.
+
+The default [RHFamilyTree](RHFamilyTree.lean) retains its explicit provider
+arguments and does not import the new axiom modules. Only the opt-in target
+`+RHFamilyTreeAxiomatic:leanArts` imports the seven declarations.
+All old theorem statements and proof bodies remain unchanged. Historical
+native work passes are source-bound; this new target needs a native check
+and a later separate transitive axiom audit before any certification claim.

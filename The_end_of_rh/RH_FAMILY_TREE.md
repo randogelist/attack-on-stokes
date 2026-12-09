@@ -1,39 +1,48 @@
-# RH-family tree — physical source hierarchy
+# RH-family tree — flat physical layout
 
-The directories now follow the downward implications themselves. Every node has its own `Statement.lean` and available incoming proof modules. The represented and literal Dedekind endpoints share the Dedekind folder. Artin and character-specific RH remain subordinate leaves, rather than being discarded.
+Every RH family owns exactly one direct child folder of The_end_of_rh.
+There is no physical nesting of RH-family folders. The following tree
+is the **logical implication graph**, not the filesystem layout.
 
 ```text
-UniversalRH/
-├── GrandRH/
-│   └── GeneralHeckeGRH/
-│       └── DedekindRH/
-│           ├── GaloisDedekindRH/
-│           │   └── AbelianDedekindRH/
-│           │       └── DirichletGRH/
-│           │           ├── RiemannHypothesis/
-│           │           └── CharacterRH/
-│           └── FiniteHeckeGRH/
-│               └── ArtinRH/
-└── MotivicRH/
+Universal RH
+├── Grand RH
+│   └── General Hecke GRH
+│       └── Dedekind RH
+│           ├── Galois Dedekind RH
+│           │   └── Abelian Dedekind RH
+│           │       └── Dirichlet GRH
+│           │           ├── Classical RH
+│           │           └── Character-specific RH
+│           └── Finite-order Hecke GRH
+│               └── Finite-image Artin RH
+└── Represented motivic RH
 ```
 
 - [Universal RH](UniversalRH/)
-- [Grand RH](UniversalRH/GrandRH/)
-- [General Hecke GRH](UniversalRH/GrandRH/GeneralHeckeGRH/)
-- [Dedekind RH — all number fields (with represented-family endpoint)](UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/)
-- [Galois Dedekind RH](UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/)
-- [Abelian Dedekind RH](UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/)
-- [Dirichlet GRH](UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/)
-- [Classical RH](UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/RiemannHypothesis/)
-- [Character-specific RH](UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/GaloisDedekindRH/AbelianDedekindRH/DirichletGRH/CharacterRH/)
-- [Finite-order Hecke GRH](UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/)
-- [Finite-image Artin RH](UniversalRH/GrandRH/GeneralHeckeGRH/DedekindRH/FiniteHeckeGRH/ArtinRH/)
-- [Represented motivic RH](UniversalRH/MotivicRH/)
+- [Grand RH](GrandRH/)
+- [General Hecke GRH](GeneralHeckeGRH/)
+- [All-field and represented Dedekind RH](DedekindRH/)
+- [Galois Dedekind RH](GaloisDedekindRH/)
+- [Abelian Dedekind RH](AbelianDedekindRH/)
+- [Dirichlet GRH](DirichletGRH/)
+- [Classical RH](RiemannHypothesis/)
+- [Character-specific RH](CharacterRH/)
+- [Finite-order Hecke GRH](FiniteHeckeGRH/)
+- [Finite-image Artin RH](ArtinRH/)
+- [Represented motivic RH](MotivicRH/)
 
-## Focused theorem
+The original focused capstone is [RHOnly.lean](TheEndOfRH/RHOnly.lean).
+The new isolated conditional axiomatic capstone is
+[RHOnlyAxiomatic.lean](TheEndOfRH/RHOnlyAxiomatic.lean); its exact admissions
+are indexed in [RH_AXIOMS.md](RH_AXIOMS.md).
 
-[RHFamilyTree.lean](RHFamilyTree.lean) imports [RHOnly.lean](TheEndOfRH/RHOnly.lean), which contains the existing `RH_DOWNWARDS_CHAIN` theorem. Its `ExactFamilyCoverage` input includes all-field continuation, zero coverage, class-field product, Brauer order and cyclotomic factorization data. All arrows are downward under those inputs. The represented Dedekind-to-Hecke branch does not assert an extra implication from the Galois or abelian descendants. Motivic RH is a direct covered specialization, not a consequence of general Hecke GRH.
+The logical arrows use the stated family coverage, genuine continuation,
+class-field product, Brauer order and cyclotomic factorization inputs.
+Represented Grand/Hecke/Artin/motivic families are not automatically literal
+complete families. The motivic branch is a direct covered specialization.
 
-[Attachments](Attachments/) contain the Master and certificate material. They are outside the RH-only public entry. The existing module names and named targets are preserved through explicit Lake `srcDir` and module globs, not duplicate Lean definitions. `RHFamilyTree` is the new default library target; `TheEndOfRH` and its older targets remain available explicitly.
-
-No theorem statements or proof bodies were changed. No claim that all represented families have been realized. This layout is source-only and needs a new native compilation check. [Layout map](RH_FAMILY_LAYOUT.json) records the source owners.
+[Attachments/](Attachments/) contains non-RH material.
+Internal compatibility imports in TheEndOfRH/Endpoints are retained, not
+duplicate source owners. All previous Lean sources and module names are
+preserved. The current flat layout and axiomatic target are uncompiled.
