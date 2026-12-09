@@ -127,6 +127,12 @@ def positiveReciprocalMass (T : ℝ) : ℝ :=
     (analyticOrderNatAt riemannZeta s.1 : ℝ) / s.1.im
 
 
+/-- Multiplicity-weighted unconditional positive-height shell count in (A,B]. -/
+def positiveZeroShellCount (A B : ℝ) : ℕ :=
+  ∑ s : ZetaPositiveZeroUpToHeight B,
+    if A < s.1.im then analyticOrderNatAt riemannZeta s.1 else 0
+
+
 /-- Multiplicity-weighted count on the actual critical-line carrier. -/
 def criticalZeroCount (T : ℝ) : ℕ :=
   ∑ s : ZetaCriticalZeroUpToHeight T,
