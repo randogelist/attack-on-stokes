@@ -1,0 +1,6 @@
+Li_55 | THIN_LONG_PRIME_LOCALIZATION
+Package: Links
+Requires: Li_50, Li_51, Li_54
+Statement: Unconditional removal of broad Type II range; polylogarithmic divisor factors, large prime factors and exact bounded-cost principal centering.
+Derivation: ../URH_GEVREY_PRIME_LOCALIZATION.md (Li_55)
+Status: B-Tier analytical derivation; no native verification.

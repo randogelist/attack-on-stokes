@@ -1,0 +1,6 @@
+Li_57 | FINITE_MOLLIFIER_POLE_RETENTION
+Package: Links
+Requires: Li_27, Li_48, Li_55, Li_56
+Statement: Exact prime-only Euler-germ convolution and preservation of genuine off-line zero poles under any fixed finite normalized mollifier; thin prime cancellation remains open.
+Derivation: ../URH_GEVREY_PRIME_LOCALIZATION.md (Li_57)
+Status: B-Tier analytical derivation; no native verification.

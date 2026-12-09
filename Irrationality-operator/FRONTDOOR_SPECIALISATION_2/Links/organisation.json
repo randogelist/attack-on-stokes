@@ -142,6 +142,20 @@
       "donor_source_commit": "7c3a8da6db0a7e6ca6560fd928a92c51beb28ed6",
       "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_LONG_PRIME_CANCELLATION",
       "universal_rh_proved": false
+    },
+    {
+      "id": "KINGS_LINKS_URH_GEVREY_PRIME_LOCALIZATION",
+      "nodes": [
+        "Li_53",
+        "Li_54",
+        "Li_55",
+        "Li_56",
+        "Li_57"
+      ],
+      "source": "URH_GEVREY_PRIME_LOCALIZATION.md",
+      "donor_source_commit": "35c8d883ede65e19bbb68ada971d6e5079742d48",
+      "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_THIN_PRIME_CANCELLATION",
+      "universal_rh_proved": false
     }
   ],
   "nodes": [
@@ -851,6 +865,77 @@
       "source": "URH_CENTERED_VAUGHAN.md",
       "source_section": "Li_52",
       "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_53",
+      "title": "POLE_FAITHFUL_GEVREY_WINDOW",
+      "requires": [
+        "Li_32",
+        "Li_39",
+        "Li_52"
+      ],
+      "statement": "Explicit compact smooth probability window with zero-free right-half-plane Laplace product, Gevrey bounds and exact zero-defect criterion.",
+      "folder": "Li_53_POLE_FAITHFUL_GEVREY_WINDOW",
+      "source": "URH_GEVREY_PRIME_LOCALIZATION.md",
+      "source_section": "Li_53",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_54",
+      "title": "EXPONENTIAL_PERIODIC_QUADRATURE",
+      "requires": [
+        "Li_48",
+        "Li_49",
+        "Li_53"
+      ],
+      "statement": "Genuine periodic character Poisson summation with exponential decay in the long divisor sampling ratio.",
+      "folder": "Li_54_EXPONENTIAL_PERIODIC_QUADRATURE",
+      "source": "URH_GEVREY_PRIME_LOCALIZATION.md",
+      "source_section": "Li_54",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_55",
+      "title": "THIN_LONG_PRIME_LOCALIZATION",
+      "requires": [
+        "Li_50",
+        "Li_51",
+        "Li_54"
+      ],
+      "statement": "Unconditional removal of broad Type II range; polylogarithmic divisor factors, large prime factors and exact bounded-cost principal centering.",
+      "folder": "Li_55_THIN_LONG_PRIME_LOCALIZATION",
+      "source": "URH_GEVREY_PRIME_LOCALIZATION.md",
+      "source_section": "Li_55",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_56",
+      "title": "COFINAL_THIN_FACTOR_DEFECT",
+      "requires": [
+        "Li_52",
+        "Li_53",
+        "Li_55"
+      ],
+      "statement": "Cofinal exact zero-defect exponent for logarithmically thin positive-power factor ranges, with adjustable Gevrey order.",
+      "folder": "Li_56_COFINAL_THIN_FACTOR_DEFECT",
+      "source": "URH_GEVREY_PRIME_LOCALIZATION.md",
+      "source_section": "Li_56",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_57",
+      "title": "FINITE_MOLLIFIER_POLE_RETENTION",
+      "requires": [
+        "Li_27",
+        "Li_48",
+        "Li_55",
+        "Li_56"
+      ],
+      "statement": "Exact prime-only Euler-germ convolution and preservation of genuine off-line zero poles under any fixed finite normalized mollifier; thin prime cancellation remains open.",
+      "folder": "Li_57_FINITE_MOLLIFIER_POLE_RETENTION",
+      "source": "URH_GEVREY_PRIME_LOCALIZATION.md",
+      "source_section": "Li_57",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -880,6 +965,9 @@
     "fixed_band_signal": "KINGS_URH_FIXED_BAND_CHAIN_STRENGTHENED_B_TIER",
     "centered_vaughan_chain": "URH_CENTERED_VAUGHAN.md",
     "centered_vaughan_open_provider": "KINGS_URH_CENTERED_LONG_PRIME_BILINEAR",
-    "centered_vaughan_signal": "KINGS_URH_CENTERED_VAUGHAN_CHAIN_STRENGTHENED_B_TIER"
+    "centered_vaughan_signal": "KINGS_URH_CENTERED_VAUGHAN_CHAIN_STRENGTHENED_B_TIER",
+    "gevrey_localization_chain": "URH_GEVREY_PRIME_LOCALIZATION.md",
+    "gevrey_localization_open_provider": "KINGS_URH_THIN_LONG_PRIME_CANCELLATION",
+    "gevrey_localization_signal": "KINGS_URH_GEVREY_LOCALIZATION_STRENGTHENED_B_TIER"
   }
 }

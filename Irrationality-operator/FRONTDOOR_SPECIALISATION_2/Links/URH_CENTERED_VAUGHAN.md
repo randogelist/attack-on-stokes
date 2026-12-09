@@ -327,3 +327,7 @@ scope-limited construction signal, not proof closure.
 No Lean source, compiler assignment, local Lean/Lake/kernel
 audit, request submission, polling, native work pass, final
 certification, database admission or theorem-binary publication.
+
+## Successor Gevrey localization chain
+
+[Li_53–Li_57](URH_GEVREY_PRIME_LOCALIZATION.md) replaces the quadratic spline by a pole-faithful smooth window, derives exponential periodic-summation accuracy and localizes the remaining genuine centered Type II expression to thin factor ranges. The actual residual prime cancellation remains open. Universal RH is not proved.

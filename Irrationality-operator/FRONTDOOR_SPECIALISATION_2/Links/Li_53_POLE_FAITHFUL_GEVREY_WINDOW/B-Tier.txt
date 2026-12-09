@@ -1,0 +1,6 @@
+Li_53 | POLE_FAITHFUL_GEVREY_WINDOW
+Package: Links
+Requires: Li_32, Li_39, Li_52
+Statement: Explicit compact smooth probability window with zero-free right-half-plane Laplace product, Gevrey bounds and exact zero-defect criterion.
+Derivation: ../URH_GEVREY_PRIME_LOCALIZATION.md (Li_53)
+Status: B-Tier analytical derivation; no native verification.

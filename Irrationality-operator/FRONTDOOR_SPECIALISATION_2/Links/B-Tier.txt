@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_52. Historical KH nodes are preserved.
+Names: Li_01–Li_57. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -334,4 +334,35 @@ Li_52 COFINAL_LONG_FACTOR_ZERO_DEFECT
   Requires: Li_32, Li_39, Li_50, Li_51
   Identity: Exact transfer of horizontal defect to the long-prime statistic, with cofinal positive-power factor thresholds and explicit open cancellation target.
   Derivation: URH_CENTERED_VAUGHAN.md (Li_52)
+  Status: on-paper derivation; not native-verified.
+
+URH Gevrey localization root: KINGS_LINKS_URH_GEVREY_PRIME_LOCALIZATION
+Li_53 POLE_FAITHFUL_GEVREY_WINDOW
+  Requires: Li_32, Li_39, Li_52
+  Identity: Explicit compact smooth probability window with zero-free right-half-plane Laplace product, Gevrey bounds and exact zero-defect criterion.
+  Derivation: URH_GEVREY_PRIME_LOCALIZATION.md (Li_53)
+  Status: on-paper derivation; not native-verified.
+
+Li_54 EXPONENTIAL_PERIODIC_QUADRATURE
+  Requires: Li_48, Li_49, Li_53
+  Identity: Genuine periodic character Poisson summation with exponential decay in the long divisor sampling ratio.
+  Derivation: URH_GEVREY_PRIME_LOCALIZATION.md (Li_54)
+  Status: on-paper derivation; not native-verified.
+
+Li_55 THIN_LONG_PRIME_LOCALIZATION
+  Requires: Li_50, Li_51, Li_54
+  Identity: Unconditional removal of broad Type II range; polylogarithmic divisor factors, large prime factors and exact bounded-cost principal centering.
+  Derivation: URH_GEVREY_PRIME_LOCALIZATION.md (Li_55)
+  Status: on-paper derivation; not native-verified.
+
+Li_56 COFINAL_THIN_FACTOR_DEFECT
+  Requires: Li_52, Li_53, Li_55
+  Identity: Cofinal exact zero-defect exponent for logarithmically thin positive-power factor ranges, with adjustable Gevrey order.
+  Derivation: URH_GEVREY_PRIME_LOCALIZATION.md (Li_56)
+  Status: on-paper derivation; not native-verified.
+
+Li_57 FINITE_MOLLIFIER_POLE_RETENTION
+  Requires: Li_27, Li_48, Li_55, Li_56
+  Identity: Exact prime-only Euler-germ convolution and preservation of genuine off-line zero poles under any fixed finite normalized mollifier; thin prime cancellation remains open.
+  Derivation: URH_GEVREY_PRIME_LOCALIZATION.md (Li_57)
   Status: on-paper derivation; not native-verified.

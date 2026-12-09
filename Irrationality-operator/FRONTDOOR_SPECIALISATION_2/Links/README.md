@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_52`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_57`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -126,3 +126,15 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_50](Li_50_LONG_PRIME_ONLY_BILINEAR_REDUCTION/B-Tier.txt) | LONG_PRIME_ONLY_BILINEAR_REDUCTION | Li_39, Li_40, Li_49 |
 | [Li_51](Li_51_LONG_PRIME_CONTINUOUS_CENTERING/B-Tier.txt) | LONG_PRIME_CONTINUOUS_CENTERING | Li_48, Li_49, Li_50 |
 | [Li_52](Li_52_COFINAL_LONG_FACTOR_ZERO_DEFECT/B-Tier.txt) | COFINAL_LONG_FACTOR_ZERO_DEFECT | Li_32, Li_39, Li_50, Li_51 |
+
+## URH Gevrey prime localization: Li_53–Li_57
+
+[Thin long-prime chain](URH_GEVREY_PRIME_LOCALIZATION.md) derives a pole-faithful compact Gevrey window, exponentially accurate periodic summation, unconditional restriction to thin factor ranges and exact fixed-mollifier pole retention. The actual residual prime cancellation and universal analytic coverage remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_53](Li_53_POLE_FAITHFUL_GEVREY_WINDOW/B-Tier.txt) | POLE_FAITHFUL_GEVREY_WINDOW | Li_32, Li_39, Li_52 |
+| [Li_54](Li_54_EXPONENTIAL_PERIODIC_QUADRATURE/B-Tier.txt) | EXPONENTIAL_PERIODIC_QUADRATURE | Li_48, Li_49, Li_53 |
+| [Li_55](Li_55_THIN_LONG_PRIME_LOCALIZATION/B-Tier.txt) | THIN_LONG_PRIME_LOCALIZATION | Li_50, Li_51, Li_54 |
+| [Li_56](Li_56_COFINAL_THIN_FACTOR_DEFECT/B-Tier.txt) | COFINAL_THIN_FACTOR_DEFECT | Li_52, Li_53, Li_55 |
+| [Li_57](Li_57_FINITE_MOLLIFIER_POLE_RETENTION/B-Tier.txt) | FINITE_MOLLIFIER_POLE_RETENTION | Li_27, Li_48, Li_55, Li_56 |

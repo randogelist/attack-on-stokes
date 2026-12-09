@@ -1,0 +1,6 @@
+Li_54 | EXPONENTIAL_PERIODIC_QUADRATURE
+Package: Links
+Requires: Li_48, Li_49, Li_53
+Statement: Genuine periodic character Poisson summation with exponential decay in the long divisor sampling ratio.
+Derivation: ../URH_GEVREY_PRIME_LOCALIZATION.md (Li_54)
+Status: B-Tier analytical derivation; no native verification.
