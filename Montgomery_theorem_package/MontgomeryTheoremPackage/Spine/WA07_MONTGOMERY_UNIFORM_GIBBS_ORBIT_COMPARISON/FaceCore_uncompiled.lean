@@ -225,6 +225,14 @@ theorem faceTorusSaturation_of_core
           linarith
     _ ≤ (positiveFaceRequest 0 H).torusPressure := hcore
 
+
+/-- Once the classical core mass/entropy asymptotics are supplied, torus
+saturation is completely theoremic. -/
+theorem faceTorusSaturation_of_asymptotics
+    (hAsym : FaceCoreAsymptotics) :
+    FaceTorusSaturation :=
+  faceTorusSaturation_of_core hAsym faceCoreBesselLower
+
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
 end MontgomeryTheoremPackage
