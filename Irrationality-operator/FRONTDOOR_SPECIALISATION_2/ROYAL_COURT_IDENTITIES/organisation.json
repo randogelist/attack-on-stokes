@@ -2,7 +2,7 @@
   "root": "ROYAL_COURT_IDENTITIES",
   "target": "TARGET.md",
   "theorem": "KINGS_CARDINAL_SPECTRUM_THEOREM",
-  "status": "CS02_REQUEST_SUBMITTED_CS03_PROVIDER_PREPARED",
+  "status": "TWO_GOAL_CYCLE_01_SUBMITTED_NATIVE_RESULTS_UNKNOWN",
   "branch": "main",
   "parent": "../KINGS_THEOREM",
   "parent_native_donor": {
@@ -157,7 +157,10 @@
     "modified_continuum_values_conditional_only": true,
     "analytic_arbitrary_spectra_distinct": true,
     "lean_source_prepared": true,
-    "compiler_assignment": "leaner-e-01",
+    "compiler_assignment": [
+      "leaner-e-01",
+      "leaner-e-02"
+    ],
     "native_work_pass": false,
     "final_certification": false
   },
@@ -195,7 +198,13 @@
     {
       "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS03_Native_Target",
       "target": "+FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.CS03_Native_Target:leanArts",
-      "state": "PREPARED_UNSUBMITTED"
+      "state": "SUBMITTED",
+      "native_result": "UNKNOWN",
+      "request_id": "royal-court-cs03-87645645-e02-r1",
+      "source_commit": "87645645881eeddd30ea3951b59fef1b6647e087",
+      "worker": "leaner-e-02",
+      "scheduler_commit": "7abc661e2674633dec2938f0f9fe3451bbb0d253",
+      "final_certification": false
     },
     {
       "module": "FRONTDOOR_SPECIALISATION_2.ROYAL_COURT_IDENTITIES.Reduced_Target_Theorem",
@@ -204,5 +213,55 @@
     }
   ],
   "reduced_target": "Reduced_Target_Theorem.lean",
-  "reduced_declaration": "NumberTheory.FrontdoorSpecialisation2.RoyalCourt.KINGS_CARDINAL_SPECTRUM_THEOREM_of_perfect_providers"
+  "reduced_declaration": "NumberTheory.FrontdoorSpecialisation2.RoyalCourt.KINGS_CARDINAL_SPECTRUM_THEOREM_of_perfect_providers",
+  "cyclic_admission": {
+    "mode": "MANUALLY_RECEIPT_GATED_ORDINARY_NATIVE_REQUESTS",
+    "scheduler_bounded_sieg_route_used": false,
+    "workers": [
+      "leaner-e-01",
+      "leaner-e-02"
+    ],
+    "max_new_goals_per_cycle": 2,
+    "active_cycle": 1,
+    "active_bindings": [
+      {
+        "goal": "CS02",
+        "worker": "leaner-e-01",
+        "request_id": "royal-court-cs02-52ac2d13-e01-r1",
+        "state": "SUBMITTED",
+        "native_result": "UNKNOWN"
+      },
+      {
+        "goal": "CS03",
+        "worker": "leaner-e-02",
+        "request_id": "royal-court-cs03-87645645-e02-r1",
+        "state": "SUBMITTED",
+        "native_result": "UNKNOWN"
+      }
+    ],
+    "release_rule": "Both exact request-bound native FINISHED results required before another cycle; exit zero alone does not establish certification. Failures carry diagnostics into a new immutable request; never replay or overwrite a request.",
+    "next_goals": [
+      "CS04AnalyticCantor",
+      "CS04PerfectFusion K"
+    ],
+    "polling": false,
+    "automatic_retry": false,
+    "final_certification": false
+  },
+  "cs04_shared_adapter": {
+    "path": "CS04_PERFECT_ALGEBRAIC_INDEPENDENCE/supplication_01/CantorImage.lean",
+    "source_commit": "d8a95e7f1ffcbf7fd764185e0d0310c29b18778c",
+    "state": "PREPARED_UNCOMPILED",
+    "declarations": [
+      "cs04_cantorCopy_range",
+      "cs04_cantorCopy_of_scheme",
+      "cs04_analyticCantor_of_injectiveLift"
+    ],
+    "residual_inputs": [
+      "CS04AnalyticInjectiveLift",
+      "CS04PerfectFusion K"
+    ],
+    "native_work_pass": false,
+    "final_certification": false
+  }
 }
