@@ -54,6 +54,33 @@ theorem WeightedPhasePacket.negativeDefect_nonneg
   exact mul_nonneg (P.weight_nonneg i)
     (by linarith [Real.sin_le_one (P.frequency i * t)])
 
+
+/-- Convert a nonnegative weighted phase packet into the positive-face sine packet. -/
+def WeightedPhasePacket.toPositiveSinePacket
+    (P : WeightedPhasePacket) : FinitePhasePacket where
+  n := P.n
+  frequency := P.frequency
+  coefficient := fun i =>
+    { cosine := 0
+      sine := -P.weight i }
+
+/--
+Exact amplitude-defect identity:
+the positive-face sine signal equals total mass minus positive defect.
+-/
+theorem WeightedPhasePacket.signal_toPositiveSinePacket
+    (P : WeightedPhasePacket) (t : ℝ) :
+    P.toPositiveSinePacket.signal t =
+      P.mass - P.positiveDefect t := by
+  unfold WeightedPhasePacket.toPositiveSinePacket
+    FinitePhasePacket.signal WeightedPhasePacket.mass
+    WeightedPhasePacket.positiveDefect
+  simp only [zero_mul, zero_add]
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
 /-- Exact scalar cubic sign-transfer identity. -/
 theorem cubic_sign_transfer_identity (θ : ℝ) :
     1 - Real.sin (3 * θ) =
