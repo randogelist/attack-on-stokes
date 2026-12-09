@@ -1,20 +1,75 @@
 {
-  "schema": "attack-on-stokes-project-wide-endpoint-index-v1",
-  "version": "1.1.0",
-  "branch": "main",
-  "indexed_source_commit": "1c08550841a412bc309425ab4e37915463c58f6b",
-  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "schema": "attack-on-stokes-project-wide-endpoint-index-v2",
+  "version": "2.0.0",
   "classification": "STATIC_PROJECT_WIDE_NAVIGATION_INDEX",
+  "repository": "randogelist/attack-on-stokes",
+  "branch": "main",
+  "indexed_source_snapshot": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
+  "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "workflow_provider_observed": "randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78",
   "human_index": "endpoints/README.md",
+  "tier_delta": "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt",
   "coverage": {
     "model": "registry_of_registries",
     "current_authority_map": true,
     "exhaustive_leaf_enumeration": false,
+    "leaf_owner": "current source or package-local live manifest",
     "current_curated_tier_register": "ENDPOINTS_BY_TIER_CURRENT.txt",
-    "historical_full_source_inventory": "ENDPOINTS_BY_TIER.txt",
-    "leaf_owner": "current source or package-local live manifest"
+    "historical_full_source_inventory": "ENDPOINTS_BY_TIER.txt"
   },
-  "evidence": {
+  "authority_precedence": [
+    {
+      "rank": 1,
+      "surface": "PROJECT_GOAL.txt",
+      "role": "Frozen project goal and goal-change boundary."
+    },
+    {
+      "rank": 2,
+      "surface": "current source declarations and package-local live manifests",
+      "role": "Exact declaration and dependency authority."
+    },
+    {
+      "rank": 3,
+      "surface": "current machine-readable family registers",
+      "role": "Canonical package-local indexing."
+    },
+    {
+      "rank": 4,
+      "surface": "current human-readable family registers",
+      "role": "Navigation and explanatory status."
+    },
+    {
+      "rank": 5,
+      "surface": "ENDPOINTS_BY_TIER_CURRENT.txt and supplements",
+      "role": "Global principal-endpoint classification."
+    },
+    {
+      "rank": 6,
+      "surface": "historical receipts, archived state, and publication mirrors",
+      "role": "Exact-source historical evidence only."
+    }
+  ],
+  "status_vocabulary": {
+    "AX-LIVE": "Visible Lean axiom or external theorem stub in the current source tree.",
+    "AX-PACKAGE": "A structure inhabited by an existing visible axiom.",
+    "WA-OPEN": "Unresolved work assessed A-Tierable within the current project scope. This is a classification overlay; literal source names beginning WX_ are not silently renamed.",
+    "WX-OPEN": "Unresolved work not currently assessed A-Tierable within scope, or requiring an external, target-equivalent, or presently unsupported breakthrough.",
+    "ID-CLOSED": "Identity or implication proved from its stated inputs; input inhabitation is separate.",
+    "ID-ADAPTER": "Projection, copy, or re-expression of another identity package.",
+    "NATIVE-OPEN": "Native analytic, arithmetic, spectral, PDE, or object-identification provider still required.",
+    "TARGET": "Terminal conjecture or project goal; never inserted into AX merely to close itself.",
+    "HISTORICAL": "Evidence scoped to another exact source revision.",
+    "CERTIFIED": "Reserved for matching final certification, database admission, and authorized publication evidence."
+  },
+  "evidence_vocabulary": {
+    "CERTIFIED_EXACT_REVISION": "Exact final certification/database record exists for the named binding.",
+    "WORK_PASS_EXACT_REVISION": "Request-bound native work pass exists only for the named source binding.",
+    "CURRENT_SOURCE": "Declaration is visible on current main; no compile claim follows.",
+    "PREPARED_UNVERIFIED": "Source exists without a matching current native pass.",
+    "UNKNOWN_REQUEST_RESULT": "A request exists without terminal request-bound evidence.",
+    "B_TIER_DERIVATION": "Paper derivation or isolated formal architecture only."
+  },
+  "evidence_boundary": {
     "source_index_only": true,
     "assistant_local_lean_run": false,
     "assistant_local_lake_run": false,
@@ -29,262 +84,274 @@
     "provider_pin_changed": false,
     "project_goal_changed": false
   },
-  "precedence": [
-    {
-      "rank": 1,
-      "kind": "frozen_goal",
-      "paths": [
-        "PROJECT_GOAL.txt"
-      ]
-    },
-    {
-      "rank": 2,
-      "kind": "current_source_and_live_family_manifests",
-      "rule": "Current package source and its live endpoint manifest own leaf declarations."
-    },
-    {
-      "rank": 3,
-      "kind": "current_machine_family_registers",
-      "rule": "Machine-readable package registers precede human summaries for the same current source."
-    },
-    {
-      "rank": 4,
-      "kind": "current_human_family_registers"
-    },
-    {
-      "rank": 5,
-      "kind": "global_tier_registers_and_supplements"
-    },
-    {
-      "rank": 6,
-      "kind": "historical_evidence_archived_receipts_and_publication_mirrors",
-      "rule": "Historical evidence remains exact-source-bound and cannot verify later source."
-    }
-  ],
   "global_registers": [
     {
-      "id": "GLOBAL-GOAL",
       "path": "PROJECT_GOAL.txt",
-      "role": "Frozen project goal and evidence boundary"
+      "role": "Frozen goal and evidence boundary."
     },
     {
-      "id": "GLOBAL-README",
-      "path": "README.md",
-      "role": "Repository overview and package anchors"
-    },
-    {
-      "id": "GLOBAL-ROOT-INPUT",
       "path": "endpoints/ROOT_INPUT.md",
-      "role": "Reduced routine input and project-wide index entrypoint"
+      "role": "Reduced routine input and project-wide index entrypoint."
     },
     {
-      "id": "GLOBAL-TIER-CURRENT",
       "path": "ENDPOINTS_BY_TIER_CURRENT.txt",
-      "role": "Principal current endpoint tier register"
+      "role": "Principal current endpoint tier register."
     },
     {
-      "id": "GLOBAL-TIER-SUPPLEMENT-01",
       "path": "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_01.txt",
-      "role": "Irrationality, Hardy-Littlewood, Collatz, Q41 and Yang-Mills continuation"
+      "role": "Irrationality, Hardy-Littlewood, Collatz, Q41, and Yang-Mills continuation."
     },
     {
-      "id": "GLOBAL-TIER-SUPPLEMENT-02",
       "path": "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt",
-      "role": "Collatz first-return and Goldbach continuation"
+      "role": "Collatz first-return and Goldbach continuation."
     },
     {
-      "id": "GLOBAL-TIER-HISTORICAL-FULL",
+      "path": "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt",
+      "role": "MasterPackage V33-V40, TPC moving tests, strengthened Hardy-Littlewood, Montgomery, Apéry zeta(5), and Monster continuation."
+    },
+    {
       "path": "ENDPOINTS_BY_TIER.txt",
-      "role": "Historical exhaustive source inventory; not current precedence authority"
+      "role": "Historical exhaustive source inventory; not current precedence authority."
     },
     {
-      "id": "GLOBAL-AX-HISTORICAL",
       "path": "A-TIERABLE-AXIOMS.md",
-      "role": "Historical central AX and identity register"
+      "role": "Historical central AX and identity register."
     },
     {
-      "id": "GLOBAL-A-TIER-HUMAN",
       "path": "A_TIER/README.md",
-      "role": "A-Tier and identity-atlas navigation"
+      "role": "A-Tier, soft-A, AX/WA/WX, and identity-atlas navigation."
     },
     {
-      "id": "GLOBAL-A-TIER-MACHINE",
       "path": "A_TIER/CURRENT_IDENTITY_INDEX.json",
-      "role": "Compact current identity index"
+      "role": "Compact current identity index."
     },
     {
-      "id": "GLOBAL-ENDPOINT-TIER-HUMAN",
       "path": "A_TIER/ENDPOINT_TIER_REGISTER.txt",
-      "role": "Detailed human endpoint tier register"
+      "role": "Detailed human endpoint tier register."
     },
     {
-      "id": "GLOBAL-ENDPOINT-TIER-MACHINE",
       "path": "A_TIER/ENDPOINT_TIER_REGISTER.json",
-      "role": "Machine companion for the detailed endpoint tier register"
+      "role": "Machine companion for the detailed endpoint tier register."
     },
     {
-      "id": "GLOBAL-EXTENDED-ENDPOINTS",
       "path": "A_TIER/EXTENDED_ENDPOINTS.json",
-      "role": "Extended machine endpoint inventory"
+      "role": "Extended machine endpoint inventory."
     },
     {
-      "id": "GLOBAL-AXIOM-IDENTITY-ATLAS",
       "path": "A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json",
-      "role": "AX, identity, provider and anti-circularity metadata"
-    },
-    {
-      "id": "GLOBAL-AUDIT-TARGETS",
-      "path": "A_TIER/GLOBAL_AUDIT_TARGETS.json",
-      "role": "Static audit-target manifest"
-    }
-  ],
-  "source_roots": [
-    {
-      "id": "SOURCE-MMSM-AGGREGATE",
-      "path": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean",
-      "role": "Current MMSM and QUANTUM_EXCLUSION aggregate source"
-    },
-    {
-      "id": "SOURCE-MMSM-PACKAGE",
-      "path": "B-Tier-Lean-Tree-Mirror/README.md",
-      "role": "Main package contract and capstone navigation"
-    },
-    {
-      "id": "SOURCE-STRONG-MEASUREMAN",
-      "path": "B-Tier-Major-Major/StrongMeasuremanAtlas.lean",
-      "role": "Generic Strong Measureman source atlas"
-    },
-    {
-      "id": "SOURCE-GGH-RESEARCH-ARCHITECTURE",
-      "path": "B-Tier.txt",
-      "role": "Scoped GGH triple-closure research architecture"
-    },
-    {
-      "id": "EVIDENCE-FRONTDOOR",
-      "path": "A_TIER/FRONTDOOR.json",
-      "role": "Exact source-bound FRONTDOOR certification and publication record"
+      "role": "AX, identity, provider, and anti-circularity atlas."
     }
   ],
   "families": [
     {
-      "id": "MMSM-QE-GGH",
-      "title": "MMSM, QUANTUM_EXCLUSION, Strong Measureman and GGH",
-      "canonical_paths": [
+      "id": "MMSM_GGH_QUANTUM_EXCLUSION",
+      "name": "MMSM, GGH, QUANTUM_EXCLUSION, and Strong Measureman",
+      "status_surface": ["TARGET", "ID-CLOSED", "WA-OPEN", "NATIVE-OPEN"],
+      "canonical_registers": [
         "endpoints/MMSM_ENDPOINTS.json",
         "endpoints/MMSM_ENDPOINTS.md",
-        "endpoints/QUANTUM_EXCLUSION.json",
-        "endpoints/QUANTUM_EXCLUSION.md",
-        "docs/QUANTUM_EXCLUSION.md",
         "endpoints/MAIN_FRONTIER.json",
         "endpoints/GGH_ENDPOINT.txt",
-        "endpoints/STRONG_MEASUREMAN_THEOREMS.json",
-        "B-Tier-Lean-Tree-Mirror/README.md",
+        "endpoints/QUANTUM_EXCLUSION.json",
+        "endpoints/QUANTUM_EXCLUSION.md",
+        "endpoints/STRONG_MEASUREMAN_THEOREMS.json"
+      ],
+      "source_roots": [
         "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean",
+        "B-Tier-Lean-Tree-Mirror/README.md",
         "B-Tier-Major-Major/StrongMeasuremanAtlas.lean"
       ],
-      "main_goal_family": true
+      "anti_inference": "Representation, structural equivalence, or zero-defect interfaces do not supply the open full-mass analytical provider."
     },
     {
-      "id": "GGH-BRIDGES",
-      "title": "GGH bridge construction and native-interface dossiers",
-      "canonical_paths": [
-        "endpoints/BRIDGE_REGISTER.txt",
-        "endpoints/BRIDGE_CONSTRUCTION_INDEX.md",
-        "endpoints/BRIDGE_CONSTRUCTION_INDEX.json",
-        "endpoints/BRIDGE_DETAIL_INDEX.md",
-        "endpoints/BRIDGE_DETAIL_INDEX.json",
-        "endpoints/BRIDGE_INTERFACE_INDEX.md",
-        "endpoints/BRIDGE_INTERFACE_INDEX.json",
-        "endpoints/BRIDGE_IMPORT_DERIVATIONS.md",
-        "endpoints/BRIDGE_IMPORT_DERIVATIONS.json",
-        "endpoints/BRIDGE_NATIVE_SOURCE_REFINEMENTS.md",
-        "endpoints/BRIDGE_NATIVE_SOURCE_REFINEMENTS.json"
-      ]
-    },
-    {
-      "id": "MASTER-RH-PLSI",
-      "title": "MasterPackage, Universal RH, PLSI and arithmetic challengers",
-      "canonical_paths": [
+      "id": "MASTERPACKAGE_URH_PLSI",
+      "name": "MasterPackage, Universal RH, PLSI, and arithmetic challengers",
+      "status_surface": ["AX-PACKAGE", "ID-CLOSED", "ID-ADAPTER", "WA-OPEN", "TARGET"],
+      "canonical_registers": [
         "master-package/README.md",
+        "sieg-und-heil/CANONICAL.md",
+        "sieg-und-heil/CANONICAL.json",
         "A_TIER/CURRENT_IDENTITY_INDEX.json",
-        "A_TIER/GRAND_RH_PLSI_IDENTITIES.md",
-        "A_TIER/CURRENT_DEPENDENCY_GRAPH_V16.md"
+        "A_TIER/GRAND_RH_PLSI_IDENTITIES.md"
       ],
-      "mirrors": [
-        "sieg-und-heil/README.md"
+      "source_roots": [
+        "master-package/MasterPackage.lean",
+        "sieg-und-heil/MasterPackage/NativeStrippingFrontdoorV33.lean",
+        "sieg-und-heil/MasterPackage/ProviderFreeSingleHerglotzV40_uncompiled.lean"
       ],
-      "precedence_note": "master-package is canonical; sieg-und-heil is a publication mirror"
+      "anti_inference": "V33 conditional closure and V40 source-only equivalence do not inhabit the retained root sectors."
     },
     {
-      "id": "HL-MONTGOMERY-GOLDBACH",
-      "title": "Hardy-Littlewood, Montgomery and Goldbach",
-      "canonical_paths": [
+      "id": "LANGANDS_AHVRPNT",
+      "name": "Langlands assembly and sharp AHVRPNT",
+      "status_surface": ["AX-LIVE", "AX-PACKAGE", "ID-CLOSED", "WA-OPEN"],
+      "canonical_registers": [
+        "A-TIERABLE-AXIOMS.md",
+        "A_TIER/A_TIERABLE_AXIOM_IDENTITY_ATLAS.json"
+      ],
+      "source_roots": [
+        "langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffClosure.lean",
+        "langlands-assembly/LanglandsAssembly/AHVRPNTSharpCutoffMaster.lean"
+      ],
+      "anti_inference": "Fixed compact-test reconstruction is not moving-test, family-uniform, or mixed additive-phase control."
+    },
+    {
+      "id": "HARDY_LITTLEWOOD",
+      "name": "Affine and fixed-pair Hardy-Littlewood",
+      "status_surface": ["ID-CLOSED", "WA-OPEN", "NATIVE-OPEN", "TARGET"],
+      "canonical_registers": [
         "attack-on-hardy-littlewood/README.md",
-        "montgomery/B-Tier.txt",
+        "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_01.txt",
+        "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt"
+      ],
+      "source_roots": [
+        "attack-on-hardy-littlewood/AttackOnHardyLittlewood/StrengthenedEndpoint.lean",
+        "attack-on-hardy-littlewood/AttackOnHardyLittlewood/StrengthenedTypeIIFrontier.lean",
+        "attack-on-hardy-littlewood/AttackOnHardyLittlewood/StrengthenedCongruenceFiberFrontier.lean"
+      ],
+      "anti_inference": "Finite curvature identities and conditional receiver chains do not prove the affine correlation limit."
+    },
+    {
+      "id": "TWIN_PRIME",
+      "name": "Twin Prime Conjecture moving-test and quarter-gap routes",
+      "status_surface": ["ID-CLOSED", "WA-OPEN", "TARGET"],
+      "canonical_registers": [
+        "attack-on-tpc/README.md",
+        "attack-on-tpc/TRANSLATION_DUAL_FRONTIER.md",
+        "attack-on-tpc/QUARTER_GAP_CONDITIONED_GRAM_FRONTIER.md",
+        "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt"
+      ],
+      "source_roots": [
+        "attack-on-tpc/AttackOnTPC.lean",
+        "attack-on-tpc/AttackOnTPC/QuarterFrontier.lean"
+      ],
+      "anti_inference": "Exact finite dual inversion and coordinate detection do not supply cofinal moving-test positivity."
+    },
+    {
+      "id": "MONTGOMERY",
+      "name": "Montgomery maximal-PNT / AM128 quantitative extension",
+      "status_surface": ["AX-LIVE", "WA-OPEN", "B_TIER_DERIVATION", "TARGET"],
+      "canonical_registers": [
+        "Montgomery/README.md",
+        "Montgomery/B-Tier.txt",
+        "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/README.md",
+        "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/organisation.json",
+        "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt"
+      ],
+      "source_roots": [
+        "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MONTGOMERY_MAXIMAL_PNT.md",
+        "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MONTGOMERY_LOCAL_FRACTIONAL_MOMENTS.md",
+        "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/MONTGOMERY_ARITHMETIC_RIGIDITY.md"
+      ],
+      "anti_inference": "The B-Tier root isolates three WA obligations; it supplies no Montgomery proof, native pass, or AX promotion."
+    },
+    {
+      "id": "GOLDBACH",
+      "name": "Strong Goldbach and quarter-scale spectral routes",
+      "status_surface": ["ID-CLOSED", "WA-OPEN", "TARGET"],
+      "canonical_registers": [
         "Goldbach_conjecture/README.md",
         "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt"
-      ]
+      ],
+      "source_roots": ["Goldbach_conjecture", "sieg-und-heil/MasterPackage"],
+      "anti_inference": "Exact weighted-count and Fourier-split identities do not supply major-arc, minor-arc, coverage, or all-range positivity."
     },
     {
       "id": "COLLATZ",
-      "title": "Collatz distribution, first-return and certificate routes",
-      "canonical_paths": [
+      "name": "Collatz first-return and certificate routes",
+      "status_surface": ["ID-CLOSED", "WA-OPEN", "TARGET"],
+      "canonical_registers": [
         "attack-on-collatz/README.md",
         "attack-on-collatz/frontier.json",
         "attack-on-collatz/constructive-27.json",
         "attack-on-collatz/certificate-spine.json",
         "attack-on-collatz/certificate-closure.json"
-      ]
+      ],
+      "source_roots": ["attack-on-collatz/AttackOnCollatz"],
+      "anti_inference": "One-excursion termination and exact obstruction equivalences do not establish repeated first-return well-foundedness."
     },
     {
-      "id": "PRIME-ARITHMETIC",
-      "title": "Prime roots, minFac, Q41, factor extrema and Monster",
-      "canonical_paths": [
+      "id": "PRIME_ROOTS_FACTOR_EXTREMA_Q41",
+      "name": "Prime roots, minFac, Q41, and factor extrema",
+      "status_surface": ["ID-CLOSED", "WA-OPEN", "NATIVE-OPEN", "TARGET"],
+      "canonical_registers": [
         "attack-on-primes/README.md",
         "attack-on-primes/FACTOR_EXTREMA_INDEX.md",
         "A_TIER/ARITHMETIC_COMPUTATIONAL_IDENTITIES.md",
         "A_TIER/MINFAC_ANALYTIC_GP_IDENTITIES.md",
-        "A_TIER/FACTOR_EXTREMA_DUALITY_IDENTITIES.md",
-        "Irrationality-operator/UNIVERSAL_PRIME_MONSTER_THEOREM/organisation.json"
-      ]
+        "A_TIER/FACTOR_EXTREMA_DUALITY_IDENTITIES.md"
+      ],
+      "source_roots": ["attack-on-primes"],
+      "anti_inference": "Symbolic implications, numerical residue production, primality certification, and record publication are separate evidence stages."
     },
     {
-      "id": "ODD-ZETA",
-      "title": "Odd zeta and Apery-style packages",
-      "canonical_paths": [
+      "id": "UNIVERSAL_PRIME_MONSTER",
+      "name": "Universal Prime Monster theorem",
+      "status_surface": ["ID-CLOSED", "WA-OPEN", "PREPARED_UNVERIFIED"],
+      "canonical_registers": [
+        "Irrationality-operator/UNIVERSAL_PRIME_MONSTER_THEOREM/organisation.json",
+        "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt"
+      ],
+      "source_roots": ["Irrationality-operator/UNIVERSAL_PRIME_MONSTER_THEOREM"],
+      "anti_inference": "Compiled submodules or flattened dependencies do not certify the full capstone or its optimality claim."
+    },
+    {
+      "id": "ODD_ZETA",
+      "name": "Odd-zeta irrationality and zeta(7) conditional packages",
+      "status_surface": ["ID-CLOSED", "WA-OPEN", "B_TIER_DERIVATION", "TARGET"],
+      "canonical_registers": [
         "attack-on-zeta-odd/B-Tier.txt",
         "selfcontained zeta 7/README.md",
+        "attack-on-zeta/calibration"
+      ],
+      "source_roots": ["attack-on-zeta-odd", "attack-on-zeta"],
+      "anti_inference": "Conditional linear-form, Hankel, spectral, and certificate receivers do not establish universal odd-zeta irrationality."
+    },
+    {
+      "id": "APERY_ZETA_5",
+      "name": "Apéry-style zeta(5) certificate spine",
+      "status_surface": ["B_TIER_DERIVATION", "WA-OPEN", "TARGET"],
+      "canonical_registers": [
         "APERY_ZETA_5/README.md",
         "APERY_ZETA_5/B-Tier.txt",
         "APERY_ZETA_5/INDEX.json",
-        "attack-on-zeta/calibration"
-      ]
+        "ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt"
+      ],
+      "source_roots": ["APERY_ZETA_5"],
+      "anti_inference": "Assembly-ready linear-form and certificate architecture is not an irrationality proof until its quantitative certificate obligations are discharged."
     },
     {
-      "id": "FRONTDOOR-KING-ROYAL",
-      "title": "FRONTDOOR, King, Royal Court, Links and transcendence packages",
-      "canonical_paths": [
+      "id": "FRONTDOOR_KING_ROYAL_LINKS",
+      "name": "FRONTDOOR, King, Royal Court, Links, and transcendence packages",
+      "status_surface": ["ID-CLOSED", "ID-ADAPTER", "WA-OPEN", "B_TIER_DERIVATION"],
+      "canonical_registers": [
         "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/README.md",
         "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/endpoints/B-Tier.txt",
         "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/organisation.json",
         "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/KINGS_THEOREM/B-Tier.txt",
         "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/ROYAL_COURT_IDENTITIES/B-Tier.txt",
         "Irrationality-operator/FRONTDOOR_SPECIALISATION_2/Links/README.md"
-      ]
+      ],
+      "source_roots": ["Irrationality-operator/FRONTDOOR_SPECIALISATION_2"],
+      "anti_inference": "Identity atlases, abstract countermodels, and conditional links do not inhabit their arithmetic or PDE targets."
     },
     {
-      "id": "YANG-MILLS",
-      "title": "Yang-Mills transfer",
-      "canonical_paths": [
+      "id": "YANG_MILLS",
+      "name": "Yang-Mills transfer",
+      "status_surface": ["ID-CLOSED", "WA-OPEN", "NATIVE-OPEN", "TARGET"],
+      "canonical_registers": [
         "attack-on-ym/README.md",
         "attack-on-ym/endpoints.json",
         "A_TIER/YANG_MILLS_TRANSFER_IDENTITIES.md"
-      ]
+      ],
+      "source_roots": ["attack-on-ym"],
+      "anti_inference": "Formal scalar receivers do not supply physical continuum identification or vacuum-transfer estimates."
     },
     {
-      "id": "NSE-QFA-FOURIERMAN",
-      "title": "NSE, QFB/QFA, Fourierman, computability and domain assembly",
-      "canonical_paths": [
+      "id": "NSE_QFB_QFA_DOMAIN",
+      "name": "NSE, QFB/QFA, Fourierman, computability, and domain assembly",
+      "status_surface": ["ID-CLOSED", "WA-OPEN", "NATIVE-OPEN", "TARGET"],
+      "canonical_registers": [
         "A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md",
         "A_TIER/NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md",
         "A_TIER/QNSED_QFA_CLOSURE_IDENTITIES.md",
@@ -293,57 +360,66 @@
         "A_TIER/STRONG_MEASUREMAN_FIXED_LAW_IDENTITIES.md",
         "A_TIER/DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md",
         "A_TIER/GGH_DENSITY_EHRENFEST_IDENTITIES.md"
-      ]
+      ],
+      "source_roots": ["PriorityBase", "B-Tier-Lean-Tree-Mirror"],
+      "anti_inference": "Local existence, smallness, decomposition, dimensional transport, or computability endpoints do not establish global MMSM."
+    },
+    {
+      "id": "MISC_CHALLENGERS",
+      "name": "Other challenger packages and historical endpoint families",
+      "status_surface": ["ID-CLOSED", "WA-OPEN", "WX-OPEN", "TARGET", "HISTORICAL"],
+      "canonical_registers": [
+        "ENDPOINTS_BY_TIER_CURRENT.txt",
+        "A_TIER/ENDPOINT_TIER_REGISTER.txt"
+      ],
+      "source_roots": [
+        "attack-on-kepler",
+        "attack-on-four-color",
+        "attack-on-birch-swinnerton-dyer"
+      ],
+      "anti_inference": "Use exact current source and family registers before relying on historical global rows."
     }
   ],
   "operational_surfaces": [
     {
       "path": "endpoints/native-imports/README.md",
-      "role": "Native-import navigation and exact-source integration boundary"
+      "role": "Native-import navigation and exact-source integration boundary."
     },
     {
       "path": "CI_WORKFLOW.md",
-      "role": "Compilation, worker-state and evidence contract"
+      "role": "Compilation, worker-state, and evidence contract."
     },
     {
       "path": "ci/workflow.json",
-      "role": "Machine-readable operational authority"
+      "role": "Machine-readable operational authority."
     },
     {
       "path": "native-kernel",
-      "role": "Native package sources and recipes; source presence is not a work pass"
+      "role": "Native package sources and recipes; source presence is not a work pass."
     },
     {
       "path": "endpoints/STATE.json",
-      "role": "Current endpoint and workflow state record"
+      "role": "Current endpoint/workflow state record."
     }
   ],
   "historical_surfaces": [
     {
       "path": "ENDPOINTS_BY_TIER.txt",
-      "role": "Historical exhaustive source inventory"
+      "role": "Historical exhaustive source inventory."
     },
     {
       "path": "B-Tier.txt",
-      "role": "Scoped GGH research architecture"
+      "role": "Scoped GGH research architecture."
     },
     {
       "path": "endpoints/STATE_done.json",
-      "role": "Historical completed-state record"
+      "role": "Historical completed-state record."
     },
     {
       "path": "endpoints/netcup",
-      "role": "Historical or retired operational receipts; no current execution authority"
+      "role": "Historical or retired operational receipts; no current execution authority."
     }
   ],
-  "evidence_vocabulary": {
-    "CERTIFIED_EXACT_REVISION": "Exact final certification/database record exists for the named binding.",
-    "WORK_PASS_EXACT_REVISION": "Request-bound native work pass exists only at the named source binding.",
-    "CURRENT_SOURCE": "Declaration is visible on current main; no compile claim follows.",
-    "PREPARED_UNVERIFIED": "Source exists without a matching current native pass.",
-    "UNKNOWN_REQUEST_RESULT": "A request exists without terminal request-bound evidence.",
-    "B_TIER_DERIVATION": "Paper derivation or isolated formal architecture only."
-  },
   "indexing_policy": {
     "granularity": "canonical register surfaces",
     "leaf_declarations_duplicated": false,
@@ -352,23 +428,31 @@
     "equivalence_inhabits_sides": false,
     "receiver_manufactures_providers": false,
     "new_source_inherits_historical_evidence": false,
+    "literal_source_prefixes_preserved": true,
+    "classification_overlay_may_distinguish_WA_from_WX": true,
     "endpoint_count_asserted": false
   },
-  "known_precedence_notes": [
-    "Version labels in global cross-family summaries may lag package-local current source; use exact package source and exact source-bound evidence.",
-    "Publication mirrors do not override canonical package source.",
-    "The frozen MMSM project goal is unchanged by auxiliary number-theory and physics packages.",
-    "The root B-Tier.txt is a scoped GGH research architecture, not the current project-goal register."
-  ],
   "refresh_contract": {
-    "update_on_new_family": true,
-    "update_on_canonical_root_change": true,
-    "update_on_source_mirror_precedence_change": true,
-    "routine_leaf_additions_remain_local": true,
+    "refresh_when": [
+      "a new endpoint family is introduced",
+      "a family changes its canonical root register",
+      "source-versus-mirror precedence changes",
+      "the global tier register gains a new supplement"
+    ],
+    "do_not_refresh_for": [
+      "routine leaf theorem additions owned by an existing family register"
+    ],
     "requires_lean_execution": false,
     "requires_hashing": false,
     "requires_worker_assignment": false,
     "requires_compile_submission": false,
     "requires_ci_polling": false
-  }
+  },
+  "non_promotion": [
+    "This index creates no Lean execution request.",
+    "This index establishes no native work pass.",
+    "This index establishes no final certification or database admission.",
+    "This index does not promote WA or WX to AX or a target face to an inhabited theorem.",
+    "Historical evidence remains bound to its exact recorded source and target."
+  ]
 }
