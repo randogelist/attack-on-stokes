@@ -3,7 +3,9 @@
 Target: `TheEndOfRH.RHAxioms.RH_DOWNWARDS_CHAIN_OF_AXIOMS`.
 Opt-in root: [RHFamilyTreeAxiomatic.lean](RHFamilyTreeAxiomatic.lean).
 Capstone: [RHOnlyAxiomatic.lean](TheEndOfRH/RHOnlyAxiomatic.lean).
-Source baseline: 17a416525355475e0084bfba55304c6123127b6e. Source state: PREPARED_UNCOMPILED.
+Source baseline: 17a416525355475e0084bfba55304c6123127b6e. 
+Compiled source: d18363bb0ed1db4c636470e0aac3782fc15563fd.
+Source state: CONDITIONAL_NATIVE_WORK_PASS — [exact evidence](RH_AXIOMATIC_NATIVE_WORK_PASS.md).
 
 ```lean
 theorem RH_DOWNWARDS_CHAIN_OF_AXIOMS
@@ -50,5 +52,6 @@ The default [RHFamilyTree](RHFamilyTree.lean) retains its explicit provider
 arguments and does not import the new axiom modules. Only the opt-in target
 `+RHFamilyTreeAxiomatic:leanArts` imports the seven declarations.
 All old theorem statements and proof bodies remain unchanged. Historical
-native work passes are source-bound; this new target needs a native check
-and a later separate transitive axiom audit before any certification claim.
+native work passes are source-bound. The opt-in target has a matching exit-zero
+native result. A separate transitive axiom audit and all remaining realization
+and certification requirements remain outstanding.

@@ -48,7 +48,10 @@ capstone or imported directly by its RH-only statement aggregate.
 Imported Langlands donor modules may have shared transitive dependencies;
 no claim of transitive axiom audit is made.
 
-Status: PREPARED_UNCOMPILED. Native target +TheEndOfRH.RHOnly:leanArts.
+The focused module TheEndOfRH.RHOnly compiled as part of the successful
+opt-in axiomatic build at d18363bb0ed1db4c636470e0aac3782fc15563fd. Its independent
+standalone target +TheEndOfRH.RHOnly:leanArts has not been separately submitted
+at that revision. See [exact native work evidence](RH_AXIOMATIC_NATIVE_WORK_PASS.md).
 Original Master assemblies and historical evidence records retained.
 
 The opt-in [axiomatic downstream closure](RH_AXIOMS.md) specializes the original theorem to a fixed covered family and uses named provider axioms. The default entry retains its original parameterized theorem.

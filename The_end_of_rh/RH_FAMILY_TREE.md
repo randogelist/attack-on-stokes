@@ -45,4 +45,5 @@ complete families. The motivic branch is a direct covered specialization.
 [Attachments/](Attachments/) contains non-RH material.
 Internal compatibility imports in TheEndOfRH/Endpoints are retained, not
 duplicate source owners. All previous Lean sources and module names are
-preserved. The current flat layout and axiomatic target are uncompiled.
+preserved. The flat layout and axiomatic target passed native compilation at
+d18363bb0ed1db4c636470e0aac3782fc15563fd. See [exact native work evidence](RH_AXIOMATIC_NATIVE_WORK_PASS.md).

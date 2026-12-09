@@ -1,5 +1,6 @@
 THE_END_OF_RH — ENDPOINT / SPINE INDEX
-Source status: FLAT_RH_TREE_AXIOMATIC_PREPARED_UNCOMPILED
+Source status: CONDITIONAL_NATIVE_WORK_PASS at d18363bb0ed1db4c636470e0aac3782fc15563fd
+Evidence: RH_AXIOMATIC_NATIVE_WORK_PASS.md (not final certification)
 Canonical sources: flat sibling RH folders; external attachments separate; original module names retained.
 
 WX00  MASTER_CONJECTURE                          Attachments/Master/V40.lean

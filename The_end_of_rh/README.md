@@ -2,8 +2,8 @@
 
 Branch: main. RH-only downward chain is the primary focus.
 All RH-family endpoint folders are **one layer**, directly beneath this
-package; the hierarchy is logical only. Source-only reorganization and
-opt-in axiomatic assembly, pending native work check.
+package; the hierarchy is logical only. The opt-in axiomatic assembly has a matching conditional native work pass
+at source d18363bb0ed1db4c636470e0aac3782fc15563fd. See [native evidence](RH_AXIOMATIC_NATIVE_WORK_PASS.md).
 
 ```text
 The_end_of_rh/
@@ -94,6 +94,7 @@ the aggregate.
 Lean 4.33.0 and dependency pins unchanged. Existing explicit module
 targets are retained with the flat RH endpoint source library and
 separate attachment sources. Default target: RHFamilyTree.
-Opt-in target: +RHFamilyTreeAxiomatic:leanArts. No previous work-pass
-evidence is transferred to this new revision. Project goal and provider
+Opt-in target: +RHFamilyTreeAxiomatic:leanArts. Its matching source-bound
+native result is recorded in RH_AXIOMATIC_NATIVE_WORK_PASS.md; no other
+revision or stronger evidence stage is certified. Project goal and provider
 pin remain unchanged.
