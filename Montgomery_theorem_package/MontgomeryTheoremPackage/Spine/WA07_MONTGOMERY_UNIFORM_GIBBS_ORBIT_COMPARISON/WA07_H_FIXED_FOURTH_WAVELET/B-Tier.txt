@@ -1,0 +1,160 @@
+WA07-H4 | FIXED FOURTH-MOMENT WAVELET UPPER LEAF
+==================================================
+Parent root: WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+Status: OPEN INTERNAL RESEARCH LEAF
+Classification: B-Tier optimized upper-sector derivation
+Supersedes as active upper leaf:
+  WA07-H_CRITICAL_HIGH_SHELL_OFF_DIAGONAL_SIGNED_LOSS
+The old moving-order tuple law remains a stronger alternative donor.
+
+1. WHY THE MOVING-ORDER LEAF IS NOT MINIMAL
+-------------------------------------------
+The earlier multiscale receiver used sharp dyadic shells and moment order
+
+  k_h ~ log(Yh),
+
+which at the highest shells becomes O(log x).  That forced an all-order moving
+correlation donor.
+
+Li_105--Li_106 gives a sharper deterministic receiver: use the exactly
+bandlimited smooth wavelet
+
+  D_h = Z_(2h) - Z_h,
+
+where the multiplier is
+
+  w(v)=Khat(v/2)-Khat(v),
+
+supported in [-2,2] and satisfying w(v)=O(v^2) at the origin.
+
+Local Fourier reproduction gives, on the fixed log-time cell,
+
+  sup_(J_X)|D_h|
+    <= C_p [h * integral_(I_X)|D_h|^p]^(1/p) + O_N(h^-N).
+
+Therefore fixed p>2 suffices.
+
+2. FIX p=4
+-----------
+Take p=4.  A sufficient open provider is
+
+  integral_(I_X)|D_h(t)|^4 dt
+    <= C / [h * log^(4+eps)(2h)]
+
+uniformly for the canonical dyadic grid
+
+  H=log log X <= h < sqrt(X) (log X)^2.
+
+Then
+
+  sup_(J_X)|D_h|
+    <= C h^(1/4)
+       [C/(h log^(4+eps)(2h))]^(1/4)
+       + O_N(h^-N)
+
+    << log^(-1-eps/4)(2h) + O_N(h^-N).
+
+Summing h=2^j H gives
+
+  sum_j sup |D_(h_j)|
+    = o(1).
+
+Together with the low-zero mass and terminal one-sided smoothing receiver,
+
+  |E(t)| <= (log log t)^2/(2*pi) + O(log log t),
+
+uniformly at large t.  Hence WA04 follows.
+
+3. EXACT ACTIVE UPPER LEAF
+--------------------------
+Define
+
+  WA07_H_FIXED_FOURTH_WAVELET_LAW
+
+to mean:
+
+  exists eps>0,C,N such that for every sufficiently large X and every active
+  canonical h=2^j log log X below the terminal cutoff,
+
+    integral_(log X-2)^(log X+2) |D_h(t)|^4 dt
+      <= C/[h log^(4+eps)(2h)].
+
+This is now the preferred high-shell/upper research leaf.
+
+4. ARITHMETIC NORMAL FORM
+-------------------------
+The fourth power expansion contains only a centered four-point correlation.
+After the already-derived prime-window transport, a sufficient conventional
+arithmetic statement is the Li_108 p=4 specialization:
+
+  A_4(X,ell)
+    <= C X * ell / log^(5+a+eps)(2X/ell),
+
+for any fixed a>1, uniformly in the registered moving length range
+
+  X^(1/10) <= ell <= C0 X/log log X.
+
+Equivalently, one may target the connected fourth-cumulant receiver already
+isolated in Li_103, with the additional logarithmic saving needed in the
+transition range.
+
+Thus the moving-order O(log X) Master correlation problem is not required by
+the strongest current upper route.
+
+5. MASTER JUNCTION
+------------------
+This aligns much better with the current Master package:
+
+  fixed order: 4
+  moving window/coefficients: still quantitative
+  required saving: logarithmic transition saving.
+
+The remaining Master-side issue is now a moving-window rate at fixed order,
+not uniformity for correlation order k~log X.
+
+Relevant prepared project nodes:
+
+  MONTGOMERY_CONNECTED_FOURTH_CORRELATION
+  MONTGOMERY_LOCAL_FOURTH_LOG_RECEIVER
+  MONTGOMERY_LOCAL_FRACTIONAL_MOMENT
+  UniformComplexityPrefixRate  [fixed complexity]
+  AffinePowerRateWindows       [quantitative fixed-system rate]
+
+6. RELATION TO WA07
+-------------------
+The semantic WA07 root remains one critical orbit-comparison endpoint.  Its
+upper application should now use the fixed fourth-power wavelet observable,
+while its positive-face application continues to use the Gibbs exponential
+observable.
+
+Accordingly the mathematically minimal common root is better described as a
+UNIFORM CRITICAL ORBIT FUNCTIONAL COMPARISON over a canonical observable class,
+with two constructors:
+
+  upperWaveletFourth
+  positiveFaceGibbs.
+
+The historical name WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON may remain
+as a compatibility name, but "Gibbs" is no longer the minimal semantic
+description of the upper sector.
+
+7. SUPERSESSION
+---------------
+Active upper leaf:
+
+  WA07_H_FIXED_FOURTH_WAVELET_LAW.
+
+Stronger alternate donor retained:
+
+  CriticalHighShellOffDiagonalLaw
+    -> CriticalHighShellMomentLaw
+    -> WA07_H_FIXED_FOURTH_WAVELET_LAW
+    -> WA04.
+
+No implication in the reverse direction is claimed.
+
+8. EVIDENCE BOUNDARY
+--------------------
+This is a B-Tier derivation.  The fixed fourth-moment saving is not proved.
+No native work pass, final certification, database admission, theorem-binary
+publication, or unconditional Montgomery claim follows.
