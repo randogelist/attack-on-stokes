@@ -467,12 +467,12 @@ def main() -> int:
         "warnings": warnings,
         "errors": errors,
         "execution": {
-            "lean": false,
-            "lake": false,
-            "kernel_audit": false,
-            "hashing": false,
-            "git": false,
-            "network": false
+            "lean": False,
+            "lake": False,
+            "kernel_audit": False,
+            "hashing": False,
+            "git": False,
+            "network": False
         }
     }
 
