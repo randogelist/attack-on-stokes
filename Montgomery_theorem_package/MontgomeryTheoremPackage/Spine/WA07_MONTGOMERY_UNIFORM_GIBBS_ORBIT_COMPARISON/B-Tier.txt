@@ -373,3 +373,53 @@ Prepared source-only modules:
 
 These files isolate the nonresearch receiver calculus from the one remaining
 signed Gram/relation estimate. They are prepared but uncompiled.
+
+
+16. CRITICAL-TIME SLACK CORRECTION
+----------------------------------
+The original prepared face request used a block of size exp(H), which was
+stronger than the recurrence actually needed.
+
+The canonical index now carries a fixed integer slack r.  Its face block has
+
+  log Y = H^(1 + 1/(r+1)).
+
+For each fixed r, the WA07 threshold may depend on r.  This matches the
+quantifier structure of effective-LI arguments: first fix a positive exponent
+slack, then take H sufficiently large.
+
+As r -> infinity,
+
+  1 + 1/(r+1) -> 1,
+
+so the resulting lower extremum loses a factor
+(1+1/(r+1))^(-2), which tends to one.  Thus the exact 1/(2*pi) lower constant
+is recovered after taking the cofinal family of fixed-slack regimes.
+
+This is strictly weaker and more natural than demanding recurrence by exp(H).
+
+17. MULTIPLICITY GROUPING CORRECTION
+------------------------------------
+The torus coordinates must be the DISTINCT zeta ordinates, not one coordinate
+for each analytic-multiplicity occurrence.
+
+If a zero rho=1/2+i gamma has multiplicity m, the actual explicit-formula
+phase contribution is
+
+  m * a(gamma) * exp(i gamma t),
+
+one phase coordinate with coefficient multiplied by m.
+
+Treating the m occurrences as independent torus coordinates would incorrectly
+replace I0(lambda*m*|a|) by I0(lambda*|a|)^m and would introduce artificial
+exact relations e_j-e_k.
+
+ActualZetaPackets_uncompiled.lean now:
+
+  * keeps the occurrence type only as an auxiliary multiplicity carrier;
+  * constructs Gibbs packets over distinct critical-line zeros;
+  * multiplies each coefficient/Fejer weight by analyticOrderNatAt riemannZeta;
+  * proves that distinct critical-line zeros have distinct ordinates.
+
+Therefore the WA07 relation lattice now reflects genuine arithmetic relations
+between distinct zeta ordinates rather than tautological multiplicity copies.
