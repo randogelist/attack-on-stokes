@@ -258,3 +258,62 @@ The singular leaf is now
 
 namely signed nonzero-mode cancellation from above on high-shell requests and
 from below on positive-face requests, at the exact critical moving budgets.
+
+
+12. ACTUAL ZETA PACKET SPECIALIZATION
+-------------------------------------
+ActualZetaPackets_uncompiled.lean removes the abstract-family gap.
+
+Using Mathlib.NumberTheory.LSeries.ZetaZeros it defines the finite set
+
+  riemannZeta(s)=0,
+  Re(s)=1/2,
+  0<Im(s)<=T,
+
+proves finiteness from Mathlib's discrete-zeta-zero theorem, expands every
+zero by analytic multiplicity, and converts the occurrence type to a finite
+phase packet.
+
+Two literal canonical packet families are constructed:
+
+  upperShell(Y,j,+/-):
+    sharp dyadic reciprocal-zero packets
+    h < gamma <= 2h,
+    h = 2^j log(Y+2);
+
+  positiveFace(H):
+    Fejer packet
+    -2(1-gamma/T) sin(gamma t)/gamma,
+    T=H+2.
+
+The upper request uses a logarithmic Chernoff pressure scale and a
+sqrt(k/V)-type real tilt. The face request uses block size exp(T) and a
+saturating tilt T(1+|log T|).
+
+The resulting concrete proposition is
+
+  CanonicalWA07
+    := UniformGibbsOrbitComparison canonicalMontgomeryCriticalFamily.
+
+Therefore WA07 no longer depends on an arbitrary externally supplied packet
+family at the mathematical-source level.
+
+Under RH, the critical-line occurrence set is the actual positive nontrivial
+zeta spectrum needed by the explicit formula. The remaining formal bridge is
+to connect this Mathlib carrier to the project's RH/explicit-formula receiver,
+not to postulate another zero list.
+
+13. UPDATED MICROGOAL STATUS
+----------------------------
+  WA07.01 finite packet/pressure definitions                 PREPARED SOURCE
+  WA07.02 actual critical-line zero occurrence carrier       PREPARED SOURCE
+  WA07.03 canonical signed high-shell packets                PREPARED SOURCE
+  WA07.04 canonical Fejer positive-face packet               PREPARED SOURCE
+  WA07.05 directional pressure law on canonical family       PREPARED SOURCE
+
+  WA07.06 Bessel quadratic upper calculus                    THEOREMIC TO FORMALIZE
+  WA07.07 Bessel large-z saturation calculus                 THEOREMIC TO FORMALIZE
+  WA07.08 RH explicit-formula packet identification          BRIDGE TO FORMALIZE
+  WA07.09 critical directional relation zero loss            OPEN RESEARCH LEAF
+  WA07.10 upper receiver WA07 -> WA04                        B-TIER DERIVED
+  WA07.11 face receiver WA07 -> WA05                         B-TIER DERIVED
