@@ -156,6 +156,20 @@
       "donor_source_commit": "35c8d883ede65e19bbb68ada971d6e5079742d48",
       "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_THIN_PRIME_CANCELLATION",
       "universal_rh_proved": false
+    },
+    {
+      "id": "KINGS_LINKS_URH_DILATION_FILTER",
+      "nodes": [
+        "Li_58",
+        "Li_59",
+        "Li_60",
+        "Li_61",
+        "Li_62"
+      ],
+      "source": "URH_DILATION_FILTER.md",
+      "donor_source_commit": "53c8c89cbc983c2b2045da3261127b1566a3ca80",
+      "status": "B_TIER_ANALYTICAL_CHAIN_OPEN_DILATION_PRIME_CANCELLATION",
+      "universal_rh_proved": false
     }
   ],
   "nodes": [
@@ -936,6 +950,77 @@
       "source": "URH_GEVREY_PRIME_LOCALIZATION.md",
       "source_section": "Li_57",
       "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_58",
+      "title": "SMOOTH_SHORT_DIVISOR_PROJECTION",
+      "requires": [
+        "Li_48",
+        "Li_53",
+        "Li_54",
+        "Li_55"
+      ],
+      "statement": "Gevrey taper on divisor side, exact principal Type I removal and negligible discarded tail without a sharp prime cutoff.",
+      "folder": "Li_58_SMOOTH_SHORT_DIVISOR_PROJECTION",
+      "source": "URH_DILATION_FILTER.md",
+      "source_section": "Li_58",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_59",
+      "title": "FINITE_DILATION_STABLE_SYMBOL",
+      "requires": [
+        "Li_58",
+        "Li_51",
+        "Li_57"
+      ],
+      "statement": "Exact centered finite dilation receiver with vanishing error and uniform-on-compacts residual-symbol approximation.",
+      "folder": "Li_59_FINITE_DILATION_STABLE_SYMBOL",
+      "source": "URH_DILATION_FILTER.md",
+      "source_section": "Li_59",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_60",
+      "title": "EXACT_PRIME_SQUARE_CENTRAL_CORRECTION",
+      "requires": [
+        "Li_59",
+        "Li_40"
+      ],
+      "statement": "Explicit central L-value expression for the square contribution; all remaining prime-power errors tend to zero.",
+      "folder": "Li_60_EXACT_PRIME_SQUARE_CENTRAL_CORRECTION",
+      "source": "URH_DILATION_FILTER.md",
+      "source_section": "Li_60",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_61",
+      "title": "CENTRAL_ADAPTED_THREE_MOMENT_MOLLIFIER",
+      "requires": [
+        "Li_48",
+        "Li_59",
+        "Li_60"
+      ],
+      "statement": "Optional finite three-location normalization removing the square shift at nonzero real central values and retaining an exact half-shift at central zeros.",
+      "folder": "Li_61_CENTRAL_ADAPTED_THREE_MOMENT_MOLLIFIER",
+      "source": "URH_DILATION_FILTER.md",
+      "source_section": "Li_61",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
+    },
+    {
+      "id": "Li_62",
+      "title": "DILATION_MODE_RETENTION_FRONTIER",
+      "requires": [
+        "Li_53",
+        "Li_57",
+        "Li_59",
+        "Li_61"
+      ],
+      "statement": "Moving short-divisor symbols retain every genuine fixed zero mode; precise unproved normality and actual prime dilation cancellation tests.",
+      "folder": "Li_62_DILATION_MODE_RETENTION_FRONTIER",
+      "source": "URH_DILATION_FILTER.md",
+      "source_section": "Li_62",
+      "status": "B_TIER_ANALYTICAL_DERIVATION_NOT_NATIVE_VERIFIED"
     }
   ],
   "native_work_pass": false,
@@ -968,6 +1053,9 @@
     "centered_vaughan_signal": "KINGS_URH_CENTERED_VAUGHAN_CHAIN_STRENGTHENED_B_TIER",
     "gevrey_localization_chain": "URH_GEVREY_PRIME_LOCALIZATION.md",
     "gevrey_localization_open_provider": "KINGS_URH_THIN_LONG_PRIME_CANCELLATION",
-    "gevrey_localization_signal": "KINGS_URH_GEVREY_LOCALIZATION_STRENGTHENED_B_TIER"
+    "gevrey_localization_signal": "KINGS_URH_GEVREY_LOCALIZATION_STRENGTHENED_B_TIER",
+    "dilation_filter_chain": "URH_DILATION_FILTER.md",
+    "dilation_filter_open_provider": "KINGS_URH_DILATION_PRIME_CANCELLATION",
+    "dilation_filter_signal": "KINGS_URH_DILATION_FILTER_STRENGTHENED_B_TIER"
   }
 }

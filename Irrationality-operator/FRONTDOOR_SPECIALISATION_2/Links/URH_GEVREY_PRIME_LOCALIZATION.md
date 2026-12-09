@@ -285,3 +285,7 @@ scope-limited construction signal, not proof closure.
 No Lean source, compiler assignment, local Lean/Lake/kernel
 audit, request submission, polling, native pass, final
 certification, database admission or binary publication.
+
+## Successor finite dilation chain
+
+[Li_58–Li_62](URH_DILATION_FILTER.md) replaces the sharp lower prime cutoff by a smooth short-divisor projection, evaluates the square contribution through the central L-value and records exact moving-symbol zero-mode retention. The genuine residual prime cancellation remains open; Universal RH is not proved.

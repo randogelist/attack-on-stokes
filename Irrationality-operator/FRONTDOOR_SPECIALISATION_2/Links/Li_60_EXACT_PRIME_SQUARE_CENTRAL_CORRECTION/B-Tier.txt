@@ -1,0 +1,6 @@
+Li_60 | EXACT_PRIME_SQUARE_CENTRAL_CORRECTION
+Package: Links
+Requires: Li_59, Li_40
+Statement: Explicit central L-value expression for the square contribution; all remaining prime-power errors tend to zero.
+Derivation: ../URH_DILATION_FILTER.md (Li_60)
+Status: B-Tier analytical derivation; no native verification.

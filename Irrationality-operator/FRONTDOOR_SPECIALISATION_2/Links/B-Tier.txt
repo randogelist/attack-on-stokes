@@ -1,6 +1,6 @@
 Links | B-Tier identity construction index
 Parent: KINGS_THEOREM
-Names: Li_01–Li_57. Historical KH nodes are preserved.
+Names: Li_01–Li_62. Historical KH nodes are preserved.
 
 Li_01 DIRICHLET_DEFORMATION
   Legacy: KH01
@@ -365,4 +365,35 @@ Li_57 FINITE_MOLLIFIER_POLE_RETENTION
   Requires: Li_27, Li_48, Li_55, Li_56
   Identity: Exact prime-only Euler-germ convolution and preservation of genuine off-line zero poles under any fixed finite normalized mollifier; thin prime cancellation remains open.
   Derivation: URH_GEVREY_PRIME_LOCALIZATION.md (Li_57)
+  Status: on-paper derivation; not native-verified.
+
+URH dilation filter root: KINGS_LINKS_URH_DILATION_FILTER
+Li_58 SMOOTH_SHORT_DIVISOR_PROJECTION
+  Requires: Li_48, Li_53, Li_54, Li_55
+  Identity: Gevrey taper on divisor side, exact principal Type I removal and negligible discarded tail without a sharp prime cutoff.
+  Derivation: URH_DILATION_FILTER.md (Li_58)
+  Status: on-paper derivation; not native-verified.
+
+Li_59 FINITE_DILATION_STABLE_SYMBOL
+  Requires: Li_58, Li_51, Li_57
+  Identity: Exact centered finite dilation receiver with vanishing error and uniform-on-compacts residual-symbol approximation.
+  Derivation: URH_DILATION_FILTER.md (Li_59)
+  Status: on-paper derivation; not native-verified.
+
+Li_60 EXACT_PRIME_SQUARE_CENTRAL_CORRECTION
+  Requires: Li_59, Li_40
+  Identity: Explicit central L-value expression for the square contribution; all remaining prime-power errors tend to zero.
+  Derivation: URH_DILATION_FILTER.md (Li_60)
+  Status: on-paper derivation; not native-verified.
+
+Li_61 CENTRAL_ADAPTED_THREE_MOMENT_MOLLIFIER
+  Requires: Li_48, Li_59, Li_60
+  Identity: Optional finite three-location normalization removing the square shift at nonzero real central values and retaining an exact half-shift at central zeros.
+  Derivation: URH_DILATION_FILTER.md (Li_61)
+  Status: on-paper derivation; not native-verified.
+
+Li_62 DILATION_MODE_RETENTION_FRONTIER
+  Requires: Li_53, Li_57, Li_59, Li_61
+  Identity: Moving short-divisor symbols retain every genuine fixed zero mode; precise unproved normality and actual prime dilation cancellation tests.
+  Derivation: URH_DILATION_FILTER.md (Li_62)
   Status: on-paper derivation; not native-verified.

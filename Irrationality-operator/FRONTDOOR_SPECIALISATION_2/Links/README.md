@@ -2,7 +2,7 @@
 
 **Branch:** main  
 **Parent:** KINGS_THEOREM  
-**Identity namespace:** `Li_01`, `Li_02`, …, `Li_57`  
+**Identity namespace:** `Li_01`, `Li_02`, …, `Li_62`  
 **Status:** B-Tier analytical index; no native verification.
 
 Links is the user-named companion package for King's GP/HVR/BKQR/Herglotz representation and spectral arithmetic duality. The Li identifiers are canonical package index labels; KH identifiers remain provenance aliases in the unchanged donor proofs. This is separate from the KX spine and ROYAL_COURT_IDENTITIES.
@@ -138,3 +138,15 @@ The merge uses literal V39/V40 coordinates. It provides exact representation equ
 | [Li_55](Li_55_THIN_LONG_PRIME_LOCALIZATION/B-Tier.txt) | THIN_LONG_PRIME_LOCALIZATION | Li_50, Li_51, Li_54 |
 | [Li_56](Li_56_COFINAL_THIN_FACTOR_DEFECT/B-Tier.txt) | COFINAL_THIN_FACTOR_DEFECT | Li_52, Li_53, Li_55 |
 | [Li_57](Li_57_FINITE_MOLLIFIER_POLE_RETENTION/B-Tier.txt) | FINITE_MOLLIFIER_POLE_RETENTION | Li_27, Li_48, Li_55, Li_56 |
+
+## URH dilation filter strengthening: Li_58–Li_62
+
+[Finite dilation chain](URH_DILATION_FILTER.md) gives a smooth short-divisor projection with vanishing error, exact central prime-square correction, optional three-moment normalization and moving-symbol zero-mode retention. Genuine prime cancellation and universal analytic coverage remain open.
+
+| Identity | Name | Requires |
+| --- | --- | --- |
+| [Li_58](Li_58_SMOOTH_SHORT_DIVISOR_PROJECTION/B-Tier.txt) | SMOOTH_SHORT_DIVISOR_PROJECTION | Li_48, Li_53, Li_54, Li_55 |
+| [Li_59](Li_59_FINITE_DILATION_STABLE_SYMBOL/B-Tier.txt) | FINITE_DILATION_STABLE_SYMBOL | Li_58, Li_51, Li_57 |
+| [Li_60](Li_60_EXACT_PRIME_SQUARE_CENTRAL_CORRECTION/B-Tier.txt) | EXACT_PRIME_SQUARE_CENTRAL_CORRECTION | Li_59, Li_40 |
+| [Li_61](Li_61_CENTRAL_ADAPTED_THREE_MOMENT_MOLLIFIER/B-Tier.txt) | CENTRAL_ADAPTED_THREE_MOMENT_MOLLIFIER | Li_48, Li_59, Li_60 |
+| [Li_62](Li_62_DILATION_MODE_RETENTION_FRONTIER/B-Tier.txt) | DILATION_MODE_RETENTION_FRONTIER | Li_53, Li_57, Li_59, Li_61 |

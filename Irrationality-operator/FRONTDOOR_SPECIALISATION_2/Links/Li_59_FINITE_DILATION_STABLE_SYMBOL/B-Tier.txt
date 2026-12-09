@@ -1,0 +1,6 @@
+Li_59 | FINITE_DILATION_STABLE_SYMBOL
+Package: Links
+Requires: Li_58, Li_51, Li_57
+Statement: Exact centered finite dilation receiver with vanishing error and uniform-on-compacts residual-symbol approximation.
+Derivation: ../URH_DILATION_FILTER.md (Li_59)
+Status: B-Tier analytical derivation; no native verification.

@@ -1,0 +1,6 @@
+Li_58 | SMOOTH_SHORT_DIVISOR_PROJECTION
+Package: Links
+Requires: Li_48, Li_53, Li_54, Li_55
+Statement: Gevrey taper on divisor side, exact principal Type I removal and negligible discarded tail without a sharp prime cutoff.
+Derivation: ../URH_DILATION_FILTER.md (Li_58)
+Status: B-Tier analytical derivation; no native verification.

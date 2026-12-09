@@ -1,0 +1,6 @@
+Li_61 | CENTRAL_ADAPTED_THREE_MOMENT_MOLLIFIER
+Package: Links
+Requires: Li_48, Li_59, Li_60
+Statement: Optional finite three-location normalization removing the square shift at nonzero real central values and retaining an exact half-shift at central zeros.
+Derivation: ../URH_DILATION_FILTER.md (Li_61)
+Status: B-Tier analytical derivation; no native verification.

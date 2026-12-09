@@ -1,0 +1,6 @@
+Li_62 | DILATION_MODE_RETENTION_FRONTIER
+Package: Links
+Requires: Li_53, Li_57, Li_59, Li_61
+Statement: Moving short-divisor symbols retain every genuine fixed zero mode; precise unproved normality and actual prime dilation cancellation tests.
+Derivation: ../URH_DILATION_FILTER.md (Li_62)
+Status: B-Tier analytical derivation; no native verification.
