@@ -1,11 +1,19 @@
 {
   "schema": "attack-on-stokes-project-wide-endpoint-index-v1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "branch": "main",
-  "indexed_source_commit": "47dbaee54c7a58937c6d5751ff34b73298c07def",
+  "indexed_source_commit": "1c08550841a412bc309425ab4e37915463c58f6b",
   "project_goal": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
   "classification": "STATIC_PROJECT_WIDE_NAVIGATION_INDEX",
   "human_index": "endpoints/README.md",
+  "coverage": {
+    "model": "registry_of_registries",
+    "current_authority_map": true,
+    "exhaustive_leaf_enumeration": false,
+    "current_curated_tier_register": "ENDPOINTS_BY_TIER_CURRENT.txt",
+    "historical_full_source_inventory": "ENDPOINTS_BY_TIER.txt",
+    "leaf_owner": "current source or package-local live manifest"
+  },
   "evidence": {
     "source_index_only": true,
     "assistant_local_lean_run": false,
@@ -37,7 +45,7 @@
     {
       "rank": 3,
       "kind": "current_machine_family_registers",
-      "rule": "Machine-readable package registers precede human summaries when both describe the same current source."
+      "rule": "Machine-readable package registers precede human summaries for the same current source."
     },
     {
       "rank": 4,
@@ -49,7 +57,7 @@
     },
     {
       "rank": 6,
-      "kind": "historical_evidence_and_publication_mirrors",
+      "kind": "historical_evidence_archived_receipts_and_publication_mirrors",
       "rule": "Historical evidence remains exact-source-bound and cannot verify later source."
     }
   ],
@@ -67,10 +75,10 @@
     {
       "id": "GLOBAL-ROOT-INPUT",
       "path": "endpoints/ROOT_INPUT.md",
-      "role": "Reduced routine input for the main package"
+      "role": "Reduced routine input and project-wide index entrypoint"
     },
     {
-      "id": "GLOBAL-TIER-BASE",
+      "id": "GLOBAL-TIER-CURRENT",
       "path": "ENDPOINTS_BY_TIER_CURRENT.txt",
       "role": "Principal current endpoint tier register"
     },
@@ -85,6 +93,16 @@
       "role": "Collatz first-return and Goldbach continuation"
     },
     {
+      "id": "GLOBAL-TIER-HISTORICAL-FULL",
+      "path": "ENDPOINTS_BY_TIER.txt",
+      "role": "Historical exhaustive source inventory; not current precedence authority"
+    },
+    {
+      "id": "GLOBAL-AX-HISTORICAL",
+      "path": "A-TIERABLE-AXIOMS.md",
+      "role": "Historical central AX and identity register"
+    },
+    {
       "id": "GLOBAL-A-TIER-HUMAN",
       "path": "A_TIER/README.md",
       "role": "A-Tier and identity-atlas navigation"
@@ -95,9 +113,19 @@
       "role": "Compact current identity index"
     },
     {
-      "id": "GLOBAL-ENDPOINT-TIER-REGISTER",
+      "id": "GLOBAL-ENDPOINT-TIER-HUMAN",
       "path": "A_TIER/ENDPOINT_TIER_REGISTER.txt",
-      "role": "Detailed endpoint tier register"
+      "role": "Detailed human endpoint tier register"
+    },
+    {
+      "id": "GLOBAL-ENDPOINT-TIER-MACHINE",
+      "path": "A_TIER/ENDPOINT_TIER_REGISTER.json",
+      "role": "Machine companion for the detailed endpoint tier register"
+    },
+    {
+      "id": "GLOBAL-EXTENDED-ENDPOINTS",
+      "path": "A_TIER/EXTENDED_ENDPOINTS.json",
+      "role": "Extended machine endpoint inventory"
     },
     {
       "id": "GLOBAL-AXIOM-IDENTITY-ATLAS",
@@ -110,19 +138,49 @@
       "role": "Static audit-target manifest"
     }
   ],
+  "source_roots": [
+    {
+      "id": "SOURCE-MMSM-AGGREGATE",
+      "path": "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean",
+      "role": "Current MMSM and QUANTUM_EXCLUSION aggregate source"
+    },
+    {
+      "id": "SOURCE-MMSM-PACKAGE",
+      "path": "B-Tier-Lean-Tree-Mirror/README.md",
+      "role": "Main package contract and capstone navigation"
+    },
+    {
+      "id": "SOURCE-STRONG-MEASUREMAN",
+      "path": "B-Tier-Major-Major/StrongMeasuremanAtlas.lean",
+      "role": "Generic Strong Measureman source atlas"
+    },
+    {
+      "id": "SOURCE-GGH-RESEARCH-ARCHITECTURE",
+      "path": "B-Tier.txt",
+      "role": "Scoped GGH triple-closure research architecture"
+    },
+    {
+      "id": "EVIDENCE-FRONTDOOR",
+      "path": "A_TIER/FRONTDOOR.json",
+      "role": "Exact source-bound FRONTDOOR certification and publication record"
+    }
+  ],
   "families": [
     {
       "id": "MMSM-QE-GGH",
       "title": "MMSM, QUANTUM_EXCLUSION, Strong Measureman and GGH",
       "canonical_paths": [
         "endpoints/MMSM_ENDPOINTS.json",
+        "endpoints/MMSM_ENDPOINTS.md",
         "endpoints/QUANTUM_EXCLUSION.json",
         "endpoints/QUANTUM_EXCLUSION.md",
         "docs/QUANTUM_EXCLUSION.md",
         "endpoints/MAIN_FRONTIER.json",
         "endpoints/GGH_ENDPOINT.txt",
         "endpoints/STRONG_MEASUREMAN_THEOREMS.json",
-        "B-Tier-Lean-Tree-Mirror/README.md"
+        "B-Tier-Lean-Tree-Mirror/README.md",
+        "B-Tier-Lean-Tree-Mirror/BTierLeanTreeMirror.lean",
+        "B-Tier-Major-Major/StrongMeasuremanAtlas.lean"
       ],
       "main_goal_family": true
     },
@@ -197,6 +255,7 @@
         "attack-on-zeta-odd/B-Tier.txt",
         "selfcontained zeta 7/README.md",
         "APERY_ZETA_5/README.md",
+        "APERY_ZETA_5/B-Tier.txt",
         "APERY_ZETA_5/INDEX.json",
         "attack-on-zeta/calibration"
       ]
@@ -237,6 +296,46 @@
       ]
     }
   ],
+  "operational_surfaces": [
+    {
+      "path": "endpoints/native-imports/README.md",
+      "role": "Native-import navigation and exact-source integration boundary"
+    },
+    {
+      "path": "CI_WORKFLOW.md",
+      "role": "Compilation, worker-state and evidence contract"
+    },
+    {
+      "path": "ci/workflow.json",
+      "role": "Machine-readable operational authority"
+    },
+    {
+      "path": "native-kernel",
+      "role": "Native package sources and recipes; source presence is not a work pass"
+    },
+    {
+      "path": "endpoints/STATE.json",
+      "role": "Current endpoint and workflow state record"
+    }
+  ],
+  "historical_surfaces": [
+    {
+      "path": "ENDPOINTS_BY_TIER.txt",
+      "role": "Historical exhaustive source inventory"
+    },
+    {
+      "path": "B-Tier.txt",
+      "role": "Scoped GGH research architecture"
+    },
+    {
+      "path": "endpoints/STATE_done.json",
+      "role": "Historical completed-state record"
+    },
+    {
+      "path": "endpoints/netcup",
+      "role": "Historical or retired operational receipts; no current execution authority"
+    }
+  ],
   "evidence_vocabulary": {
     "CERTIFIED_EXACT_REVISION": "Exact final certification/database record exists for the named binding.",
     "WORK_PASS_EXACT_REVISION": "Request-bound native work pass exists only at the named source binding.",
@@ -248,16 +347,18 @@
   "indexing_policy": {
     "granularity": "canonical register surfaces",
     "leaf_declarations_duplicated": false,
-    "leaf_owner": "package-local live manifest or package-local canonical index",
+    "leaf_owner": "package-local live manifest or current source",
+    "machine_precedes_human_for_same_source": true,
     "equivalence_inhabits_sides": false,
     "receiver_manufactures_providers": false,
     "new_source_inherits_historical_evidence": false,
     "endpoint_count_asserted": false
   },
   "known_precedence_notes": [
-    "Version labels in global cross-family summaries may lag package-local current source; use the exact package source and exact source-bound evidence.",
+    "Version labels in global cross-family summaries may lag package-local current source; use exact package source and exact source-bound evidence.",
     "Publication mirrors do not override canonical package source.",
-    "The frozen MMSM project goal is unchanged by auxiliary number-theory and physics packages."
+    "The frozen MMSM project goal is unchanged by auxiliary number-theory and physics packages.",
+    "The root B-Tier.txt is a scoped GGH research architecture, not the current project-goal register."
   ],
   "refresh_contract": {
     "update_on_new_family": true,
@@ -267,6 +368,7 @@
     "requires_lean_execution": false,
     "requires_hashing": false,
     "requires_worker_assignment": false,
+    "requires_compile_submission": false,
     "requires_ci_polling": false
   }
 }
