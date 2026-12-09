@@ -2,7 +2,7 @@
 
 **Repository:** `randogelist/attack-on-stokes`  
 **Branch:** `main`  
-**Indexed source snapshot:** `cc314b7849a75f2b063ebeb6dbb240c52ba80dd5`  
+**Indexed source snapshot:** `c26c2c52d7a382d2c22e40923c2e75bfb886d8d0`  
 **Frozen project goal:** `MMSM_ALL_DIMENSIONS_BOTH_DOMAINS`  
 **Role:** canonical project-wide navigation and precedence index  
 **Machine companion:** [`PROJECT_WIDE_ENDPOINT_INDEX.json`](PROJECT_WIDE_ENDPOINT_INDEX.json)
@@ -76,7 +76,8 @@ packaging, or an equivalence theorem does not promote WA/WX to AX.
 | [`../ENDPOINTS_BY_TIER_CURRENT.txt`](../ENDPOINTS_BY_TIER_CURRENT.txt) | Principal current endpoint classification by tier. |
 | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_01.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_01.txt) | Irrationality, Hardy–Littlewood, Collatz, Q41, and Yang–Mills continuation. |
 | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_02.txt) | Collatz first-return and Goldbach continuation. |
-| [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt) | MasterPackage V33–V40, TPC moving tests, strengthened Hardy–Littlewood, Montgomery, Apéry zeta(5), and Monster continuation. |
+| [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt) | MasterPackage V33–V40, TPC moving tests, strengthened Hardy–Littlewood, initial Montgomery indexing, Apéry zeta(5), and Monster continuation. |
+| [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt) | Montgomery path consolidation and corrected ordinary/graded root classification. |
 | [`../ENDPOINTS_BY_TIER.txt`](../ENDPOINTS_BY_TIER.txt) | Historical full-source endpoint inventory; not current precedence authority. |
 | [`../A-TIERABLE-AXIOMS.md`](../A-TIERABLE-AXIOMS.md) | Historical central AX/identity register. |
 | [`../A_TIER/README.md`](../A_TIER/README.md) | A-Tier, soft-A, AX/WA/WX, and identity-atlas navigation. |
@@ -151,15 +152,18 @@ although its package-local canonical ledger owns exact mirror/source evidence.
 | Twin Prime package | [`../attack-on-tpc/README.md`](../attack-on-tpc/README.md) |
 | Twin Prime moving-test frontier | [`../attack-on-tpc/TRANSLATION_DUAL_FRONTIER.md`](../attack-on-tpc/TRANSLATION_DUAL_FRONTIER.md) |
 | Twin Prime quarter-gap frontier | [`../attack-on-tpc/QUARTER_GAP_CONDITIONED_GRAM_FRONTIER.md`](../attack-on-tpc/QUARTER_GAP_CONDITIONED_GRAM_FRONTIER.md) |
-| Montgomery / AM128 B-Tier root | [`../Montgomery/B-Tier.txt`](../Montgomery/B-Tier.txt) |
-| Montgomery project root | [`../Montgomery/README.md`](../Montgomery/README.md) |
+| Montgomery package overview | [`../montgomery/README.md`](../montgomery/README.md) |
+| Montgomery machine manifest | [`../montgomery/ENDPOINTS.json`](../montgomery/ENDPOINTS.json) |
+| Montgomery / AM128 mathematical root | [`../montgomery/B-Tier.txt`](../montgomery/B-Tier.txt) |
 | Strong Goldbach investigation | [`../Goldbach_conjecture/README.md`](../Goldbach_conjecture/README.md) |
-| Current global continuation | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt) |
+| Current global continuation | [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_03.txt) · [`../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt`](../ENDPOINTS_BY_TIER_CURRENT_SUPPLEMENT_04.txt) |
 
 The qualitative fixed-system Hardy–Littlewood sector, TPC moving-coordinate
 margins, quantitative Montgomery providers, and Goldbach reflection are
 distinct endpoint families. No one is inferred from another without its
-registered quantitative bridge.
+registered quantitative bridge. The canonical Montgomery path is lowercase
+`montgomery/`; the case-only `Montgomery/` duplicate is retired for Windows/WSL
+compatibility.
 
 ### 5. Collatz
 
