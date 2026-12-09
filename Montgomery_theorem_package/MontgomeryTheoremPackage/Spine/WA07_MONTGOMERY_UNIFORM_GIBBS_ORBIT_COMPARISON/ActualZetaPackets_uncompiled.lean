@@ -1,5 +1,6 @@
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.PhaseDefects_uncompiled
 import Mathlib.NumberTheory.LSeries.ZetaZeros
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 
 set_option autoImplicit false
 noncomputable section
@@ -101,11 +102,31 @@ def upperPressureScale (Y shell : ℕ) : ℝ :=
 def upperTilt (Y shell : ℕ) : ℝ :=
   Real.sqrt (upperPressureScale Y shell / upperVarianceProxy Y shell)
 
+/-- Li_84 one-sided smoothing radius r_Y = exp(-Y) Y^(-2), with Y shifted away from zero. -/
+def upperSmoothingRadius (Y : ℕ) : ℝ :=
+  Real.exp (-(upperBlockY Y)) * (upperBlockY Y)⁻²
+
+/-- Explicit Fejer/triangular-kernel Fourier multiplier sinc(r_Y gamma/2)^2. -/
+def upperFejerWeight (Y : ℕ) (γ : ℝ) : ℝ :=
+  (Real.sinc (upperSmoothingRadius Y * γ / 2)) ^ 2
+
+/-- Li_84 shortened terminal zero height T_Y = exp(Y) Y^4. -/
+def upperTerminalHeight (Y : ℕ) : ℝ :=
+  Real.exp (upperBlockY Y) * (upperBlockY Y) ^ 4
+
+/--
+Actual smoothed dyadic reciprocal-zero packet. The last shell is truncated at
+T_Y; the explicit sinc^2 multiplier is nonnegative and corresponds to the
+triangular Fejer kernel.
+-/
 noncomputable def upperShellPacket
     (Y shell : ℕ) (negative : Bool) : FinitePhasePacket :=
   let h := upperShellHeight Y shell
-  zetaSinePacketUpToHeight (2 * h) fun γ =>
-    if h < γ then signFlip negative (-2 / γ) else 0
+  let T := upperTerminalHeight Y
+  zetaSinePacketUpToHeight (min (2 * h) T) fun γ =>
+    if h < γ then
+      signFlip negative (-2 * upperFejerWeight Y γ / γ)
+    else 0
 
 noncomputable def upperShellRequest
     (Y shell : ℕ) (negative : Bool) : GibbsRequest := by
@@ -206,7 +227,7 @@ noncomputable def positiveFaceRequest (slack H : ℕ) : GibbsRequest := by
     positivity
 
 def upperShellActive (Y shell : ℕ) : Prop :=
-  upperShellHeight Y shell < Real.exp (4 * upperBlockY Y)
+  upperShellHeight Y shell < upperTerminalHeight Y
 
 def positiveFaceActive (H : ℕ) : Prop := 2 ≤ H
 
