@@ -3115,3 +3115,91 @@ trigonometric arguments and the weighted observable. It is support, not a new
 Montgomery arithmetic root.
 
 No native work pass is claimed for the new source.
+
+
+======================================================================
+19. WA07 WITNESSED SINGLE-SCALAR ENDPOINT
+======================================================================
+
+The mathematical D_WA07 limsup/liminf packaging has now been replaced by an
+equivalent elementary quantifier-level source endpoint.
+
+Define a witness carrying one scalar sequence
+
+  d : N -> R_{≥0},
+  d(n) -> 0.
+
+The same d(n) must control both sectors.
+
+UPPER
+
+For every n choose one threshold Y_n such that
+
+  Y >= Y_n
+  -> upperCanonicalDiniRatio(Y) <= d(n).
+
+FACE
+
+For every n choose
+
+  slack_n >= n,
+  H_n >= n,
+
+with H_n active and one admissible HYBRID sparse witness at normalized cost
+
+  <= d(n) * (faceLogScale(H_n))^2.
+
+The face witness may choose independently at each n between:
+
+  * sparse bounded-independence Gonek--Montgomery localization; or
+  * sparse compatible-dependency Chen localization.
+
+This proposition is
+
+  WA07WitnessedSingleScalarLaw.
+
+Prepared source proves the exact equivalence
+
+  WA07WitnessedSingleScalarLaw
+  <->
+  CriticalHighShellCanonicalDiniRatioLaw
+  AND
+  CanonicalFaceCoreSparseHybridScalarLaw.
+
+The forward direction uses d(n)->0 to recover the eventual upper Dini law and
+the cofinal face law.
+
+The reverse direction uses the canonical diagonal precision
+
+  d(n)=1/(n+1)
+
+and classical finite choice of the corresponding upper threshold, face slack,
+height and hybrid sparse witness.
+
+Thus this is not a stronger sufficient condition and not merely a heuristic
+score: it is an exact quantifier-level repackaging of the current sharp WA07
+research content.
+
+The actual-zeta capstone is now available in source as
+
+  ACTUAL_MONTGOMERY_FROM_WITNESSED_SINGLE_SCALAR_LAW:
+
+    RH
+    + theorem-port support
+    + WA07WitnessedSingleScalarLaw
+    --------------------------------
+    MONTGOMERY_MAXIMAL_PNT.
+
+Source:
+
+  Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/
+    WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/
+      WitnessedSingleScalarDefect_uncompiled.lean
+      ActualMontgomeryWitnessedScalarCapstone_uncompiled.lean
+
+This is the preferred formal single-root normal form because it avoids
+extended-real supremum/infimum/liminf infrastructure while preserving exact
+equivalence with the optimized upper-Dini plus hybrid-face architecture.
+
+Evidence boundary: prepared source only; no new native work pass or final
+certification is claimed.
