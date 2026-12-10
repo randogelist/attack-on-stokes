@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-montgomery-endpoints-v1",
-  "version": "2.10.0",
+  "version": "2.11.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
@@ -308,7 +308,7 @@
     "name": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON",
     "kind": "singular_semantic_root",
     "status": "open_analytical_root",
-    "statement": "Uniform zero-loss comparison between actual block-orbit Gibbs pressure and independent/full-torus Bessel pressure for the canonical Montgomery packet class in both critical regimes.",
+    "statement": "Uniform critical orbit-functional control on the actual zeta-zero flow; optimized research manifestation is exact pair-Dini upper control plus cofinal compatible entropy-gap face control.",
     "packet_regimes": [
       "dyadic high-zero shell packets at logarithmic Chernoff/moment scale",
       "low-zero positive-face packet at saturating Gibbs scale"
@@ -351,7 +351,7 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PRIME_CONNECTED_FOURTH_TRANSPORT.md",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_EXPONENT_THRESHOLD.md"
     ],
-    "open_leaf": "WA07_DINI_PAIR_SUM_PLUS_DIAGONAL_COFINAL_CHEN_FACE",
+    "open_leaf": "WA07_EXACT_PAIR_DINI_PLUS_COFINAL_ENTROPY_GAP",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -359,33 +359,46 @@
     },
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumDiniLaw + CanonicalFaceCoreDiagonalCofinalSmallDivisor",
-    "normal_form": "Exact upper Dini threshold plus joint cofinal slack-and-budget quarter-compatible thin-core small-divisor law.",
+    "equivalent_open_leaf": "CriticalHighShellExactPairDiniLaw + CanonicalFaceCoreCofinalEntropyGap",
+    "normal_form": "Upper: dyadic sum of fourth roots of positive centered-pair energy is o((log H)^2). Face: joint cofinal slack/budget/height with compatible exact relations and M^N/(Y*Delta)->0 along selected heights.",
     "proof_frontier": {
       "upper_sector": {
-        "id": "WA07-H4",
-        "status": "open_nonzero_frequency_mixing_leaf_under_shared_face_LI",
-        "name": "TRANSITION_SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE",
-        "exact_target": "CriticalHighShellNonzeroPairMixingFlexibleLaw",
-        "fixed_five_specialization": "CriticalHighShellCenteredPairSumLaw",
-        "prime_donor": "PrimeConnectedFourthFlexibleLogSaving",
-        "prime_normal_form": "exists delta>0: positive centered fourth cumulant <= X*l/log^(4+delta)(2X/l)",
-        "transport": "higher-order positive sinc/B-spline bandlimited transport",
-        "reason": "local reproduction requires any fourth-moment log exponent >4; exponent 4 is insufficient",
-        "fallback": "compact-Gevrey 5+delta donor",
-        "full_target": "CriticalHighShellCenteredPairSumFlexibleLaw",
-        "published_long_range_port": "QuantitativeGowersLongRangePort",
-        "transition_zero_frequency_range": "X^(3/8-o(1)) < h < X^(1/2+o(1))",
-        "transition_prime_window_range": "X^(1/2-o(1)) < ell < X^(5/8+o(1))",
-        "shared_face_input": "CanonicalFaceKroneckerLogarithmicLI",
-        "exact_collision_status": "theoremic_prepared: pairSumRigidExactCollisionBound",
-        "square_mass_status": "theoremic_prepared from CriticalZeroCountSupport"
+        "id": "WA07-H-EXACT",
+        "status": "open_exact_research_leaf",
+        "exact_target": "CriticalHighShellExactPairDiniLaw",
+        "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellExactDiniFunctional_uncompiled.lean",
+        "statement": "sum_active sqrt(sqrt(max(0,(1+h)*centeredPairEnergy))) = o((log H)^2)",
+        "equivalent_envelope": "CriticalHighShellCenteredPairSumDiniLaw",
+        "semantic_receiver_threshold": "CriticalHighShellTruncatedVarianceDiniLaw",
+        "semantic_boundary_doc": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/TRUNCATED_VARIANCE_SEMANTIC_BOUNDARY.md",
+        "stronger_donors": [
+          "CriticalHighShellCenteredPairSumDoubleLogLaw",
+          "CriticalHighShellCenteredPairSumFlexibleLaw",
+          "CriticalHighShellOffDiagonalLaw",
+          "PrimeConnectedFourthFlexibleLogSaving",
+          "MASTER_SIGNED_CONNECTED_FOURTH_AGGREGATE"
+        ]
       },
       "face_sector": {
-        "status": "conditional_donor_identified",
-        "donor": "Lamzouri ELI MGF comparison",
-        "schedule": "fixed slack r: log X = H^(1+1/(r+1)), tilt ~ H/log H",
-        "note": "ELI remains unproved"
+        "id": "WA07-F-EXACT",
+        "status": "open_exact_research_leaf",
+        "exact_target": "CanonicalFaceCoreCofinalEntropyGap",
+        "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreCofinalEntropyGap_uncompiled.lean",
+        "statement": "for every lower slack/budget threshold choose larger slack and finite budget; then arbitrarily far out in height find quarter-compatible exact relations, positive bounded-form gap Delta, and M^N/(Y*Delta) arbitrarily small",
+        "recurrence_target": "CofinalHeightPositiveFaceRecurrence",
+        "actual_receivers": [
+          "cofinalHeightRecurrence_to_actual_WA02",
+          "cofinalHeightRecurrence_to_actual_WA03"
+        ],
+        "stronger_donors": [
+          "CanonicalFaceCoreDiagonalEntropyGap",
+          "CanonicalFaceCoreDiagonalCofinalSmallDivisor",
+          "CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor",
+          "CanonicalFaceCoreKroneckerLogarithmicLI",
+          "CanonicalFaceCofinalAIHRoot",
+          "CanonicalEffectiveLI"
+        ],
+        "exact_relation_rule": "bounded exact relations may remain when quarter-phase compatible"
       },
       "stronger_alternate_upper_donor": {
         "name": "CriticalHighShellOffDiagonalLaw",
@@ -421,14 +434,23 @@
     ],
     "upper_clean_sufficient_leaf": "CriticalHighShellCenteredPairSumDoubleLogLaw",
     "upper_abstract_threshold": "dyadic fourth-root shell budget=o((log H)^2)",
-    "sharp_reduced_capstone": "ACTUAL_MONTGOMERY_FROM_DINI_DIAGONAL_WA07",
-    "upper_exact_threshold": "dyadic fourth-root shell budget=o((log H)^2)",
-    "sharp_reduced_capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryDiniDiagonalCapstone_uncompiled.lean",
+    "sharp_reduced_capstone": "ACTUAL_MONTGOMERY_FROM_EXACT_DINI_COFINAL_ENTROPY_WA07",
+    "upper_exact_threshold": "positive-part centered-pair dyadic fourth-root Dini budget=o((log H)^2)",
+    "sharp_reduced_capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryExactDiniCofinalEntropyCapstone_uncompiled.lean",
     "theoremic_reductions": [
+      "exactPairDini_iff_envelopeDini",
+      "diagonalSmallDivisor_to_entropyGap",
+      "diagonalEntropyGap_to_cofinalEntropyGap",
+      "chenCofinalEntropyGap_to_positiveFaceRecurrence",
+      "cofinalHeightRecurrence_to_actual_WA02",
+      "cofinalHeightRecurrence_to_actual_WA03",
       "upperFourthTerminalIndexExists",
       "faceLowerCriticalScaleCalibrationCofinal",
       "faceNegativeTripleCriticalScaleCalibrationCofinal",
       "chenFixedBudgetErrorAntitone"
-    ]
+    ],
+    "compatibility_name": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON",
+    "optimized_semantic_name": "WA07_MONTGOMERY_UNIFORM_CRITICAL_ORBIT_FUNCTIONAL_COMPARISON",
+    "face_exact_threshold": "joint cofinal compatible entropy-gap ratio M^N/(Y*Delta)->0"
   }
 }
