@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-montgomery-endpoints-v1",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
@@ -359,8 +359,8 @@
     },
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumFlexibleLaw + CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor",
-    "normal_form": "One fixed-fourth signed connected upper law plus a cofinal fixed-budget target-compatible thin-core face small-divisor law.",
+    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumDoubleLogLaw + CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor",
+    "normal_form": "One Dini-small fixed-fourth signed upper law plus a cofinal finite-budget target-compatible thin-core face small-divisor law.",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H4",
@@ -417,6 +417,9 @@
       "CanonicalFaceCoreCompatibleKroneckerLaw",
       "CanonicalFaceCoreKroneckerLogarithmicLI",
       "CanonicalEffectiveLI"
-    ]
+    ],
+    "upper_clean_sufficient_leaf": "CriticalHighShellCenteredPairSumDoubleLogLaw",
+    "upper_abstract_threshold": "dyadic fourth-root shell budget=o((log H)^2)",
+    "sharp_reduced_capstone": "ACTUAL_MONTGOMERY_FROM_SHARP_REDUCED_WA07"
   }
 }
