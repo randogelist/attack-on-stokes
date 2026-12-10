@@ -71,6 +71,42 @@ Lamzouri's proof handles general coefficient sequences under Assumption 1 and th
 
 The literature theorem is therefore a donor route, not a definitionally identical Lean theorem.
 
+## 3A. Coefficient budget is genuinely growing
+
+Lamzouri explicitly notes after Theorem 1.2 that his proof uses ELI with
+integer coefficients up to the full zero count N(T).  Restricting the
+coefficients to a fixed bounded set would only control bounded moments and is
+not enough for his method to reach the sharp Montgomery lower constant.
+
+Therefore the active literal donor is not a bounded-coefficient weakening.
+The exact source endpoint is
+
+  CanonicalEffectiveLI
+
+in FaceEffectiveLI_uncompiled.lean, with
+
+  |k_gamma| <= criticalZeroCoordinateCount(T).
+
+The stronger Lang--Waldschmidt-scale variant is recorded separately and is not
+silently substituted.
+
+FaceSlackArithmetic_uncompiled.lean fixes the slack-dependent Lamzouri
+epsilon exactly as
+
+  epsilon_r = 1/[2(r+2)]
+
+and proves
+
+  faceTimeExponent(r)*(1-epsilon_r) > 1.
+
+The remaining literature-port obligation is
+
+  EffectiveLIToFaceMGF:
+    CanonicalEffectiveLI
+      -> forall r, FaceMGFComparisonAt(r).
+
+This is internal bridge work, not an additional Montgomery root.
+
 ## 4. Consequence for WA07 work
 
 Conditional on a literal ELI adapter, the positive-face sector is no longer the main new research difficulty:

@@ -1,7 +1,7 @@
 WA07-F | FIXED-SLACK POSITIVE-FACE GIBBS SATURATION
 ====================================================
 Parent root: WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
-Status: OPEN CONDITIONAL SECTOR; ELI DONOR IDENTIFIED
+Status: OPEN CONDITIONAL SECTOR; EXACT ELI DONOR + PORT TARGET IDENTIFIED
 Classification: B-Tier indexed derivation; not a separate capstone input
 
 1. CANONICAL FACE PACKET
@@ -108,3 +108,50 @@ WA07-F has a precise known conditional donor. The genuinely new unresolved
 ordinary upper research work is WA07-H, not another lower-face conjecture.
 
 No Lean worker was assigned to these prepared files.
+
+
+8. EXACT FACE DONOR NORMAL FORM
+--------------------------------
+The literal donor now lives in source:
+
+  FaceEffectiveLI_uncompiled.lean
+    CanonicalEffectiveLI
+
+with the exact Lamzouri coefficient budget
+
+  |k_gamma| <= N(T),
+
+where N(T) is the number of distinct critical-line zero coordinates up to T.
+Under the fixed RH carrier this is the relevant positive zero set.
+
+A fixed bounded coefficient set is NOT enough for Lamzouri's sharp lower
+method: his paper explicitly states that bounded coefficients only control
+bounded moments.
+
+The fixed-slack arithmetic is theoremic source:
+
+  FaceSlackArithmetic_uncompiled.lean
+    faceELIEpsilon(r)=1/[2(r+2)]
+    faceTimeExponent(r)*(1-faceELIEpsilon(r))>1.
+
+The only literature-port bridge left in this sector is
+
+  FaceEffectiveLITransport_uncompiled.lean
+    EffectiveLIToFaceMGF
+
+namely
+
+  CanonicalEffectiveLI
+    -> forall fixed slack r,
+       FaceMGFComparisonAt(r).
+
+After that:
+
+  FaceMGFComparisonAt(all r)
+    -> CanonicalPositiveFacePressureLaw
+    -> FaceTorusSaturation + PressureReceivers
+    -> WA05
+    -> WA02 and cubic -> WA03.
+
+Full ELI remains conjectural; this identifies its exact use rather than
+weakening or strengthening it.
