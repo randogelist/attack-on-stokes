@@ -1,0 +1,140 @@
+{
+  "schema": "ramanujanse-native-work-evidence-v1",
+  "classification": "OPERATOR_SUPPLIED_REQUEST_BOUND_NATIVE_WORK_PASS_NOT_FINAL_CERTIFICATION",
+  "sourceRepository": "randogelist/attack-on-stokes",
+  "sourceCommit": "f4e80061e1a3fdb23b97425b4910ec9c7d034803",
+  "requestId": "ramanujanse-toeplitz-f4e80061-e01-r9",
+  "requestCommit": "facd1056b01ab4bb20ec12f81d2f3e9ef3d5cb00",
+  "worker": "leaner-e-01",
+  "package": "Ramanujanse",
+  "target": "+Ramanujanse.ToeplitzJunctionWorkCheck:leanArts",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "state": "FINISHED",
+  "exitCode": 0,
+  "observedBuildSummary": "Build completed successfully (9011 jobs).",
+  "diagnosticReadCompletion": "DIAGNOSTICS_READ_COMPLETE",
+  "binding": "Operator command checked source_commit, request_id, slot 01 and target before printing diagnostics; scheduler request independently read back. Run and attempt numbers not printed in R9 output.",
+  "newBuilds": [
+    {
+      "module": "Ramanujanse.Spine.TJTerminalClock",
+      "seconds": 38
+    },
+    {
+      "module": "Ramanujanse.ToeplitzJunctionWorkCheck",
+      "seconds": 5.1
+    }
+  ],
+  "checks": [
+    {
+      "name": "Ramanujanse.TJ_GEOMETRIC_CLOSED_DISK_LOWER",
+      "type": "∀ (w : ℂ), ‖w‖ ≤ 1 → ∀ (m : ℕ) (a : ℕ → ℂ), (1 - ‖w‖) / (1 + ‖w‖) * tjEnergy m a ≤ tjGeometricForm w m a",
+      "axiomInventoryPrinted": true,
+      "reportedAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Ramanujanse.TJ_RADIAL_CONCAVE",
+      "type": "ConcaveOn ℝ (Set.Ici 0) tjRadialGap",
+      "axiomInventoryPrinted": true,
+      "reportedAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Ramanujanse.TJ_PAIR_POWER_TRACE",
+      "type": "∀ (S : SatakeDatum) (k : ℕ), ∑ i, ∑ j, tjPair S i j ^ k = (∑ i, tjBeta S i ^ k) * (starRingEnd ℂ) (∑ j, tjBeta S j ^ k)",
+      "axiomInventoryPrinted": false
+    },
+    {
+      "name": "Ramanujanse.TJ_ARITHMETIC_PRIME_GAP",
+      "type": "∀ (S : SatakeDatum), tjQuarterUpper S → tjQuarterDual S → tjUnitCentral S → ∀ (m : ℕ) (a : ℕ → ℂ), (S.q - 1) / (2 * (S.q + 1)) * tjEnergy m a ≤ tjArithmeticForm S 1 m a",
+      "axiomInventoryPrinted": true,
+      "reportedAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Ramanujanse.TJ_ARITHMETIC_UNIFORM_GAP",
+      "type": "∀ (S : SatakeDatum), 2 ≤ S.q → tjQuarterUpper S → tjQuarterDual S → tjUnitCentral S → ∀ (m : ℕ) (a : ℕ → ℂ), 1 / 6 * tjEnergy m a ≤ tjArithmeticForm S 1 m a",
+      "axiomInventoryPrinted": false
+    },
+    {
+      "name": "Ramanujanse.TJ_FAMILY_UNIFORM_GAP",
+      "type": "∀ (F : RSFamily), (∀ (pi : F.Representation) (v : F.Place pi), tjQuarterDual (F.satake pi v)) → (∀ (pi : F.Representation) (v : F.Place pi), tjUnitCentral (F.satake pi v)) → RAMANUJAN_1_4 F → ∀ (pi : F.Representation) (v : F.Place pi) (m : ℕ) (a : ℕ → ℂ), 1 / 6 * tjEnergy m a ≤ tjArithmeticForm (F.satake pi v) 1 m a",
+      "axiomInventoryPrinted": true,
+      "reportedAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Ramanujanse.TJ_ARITHMETIC_HALF_SMOOTHED_BOUNDS",
+      "type": "∀ (S : SatakeDatum), tjQuarterUpper S → tjQuarterDual S → ∀ (m : ℕ) (a : ℕ → ℂ), 1 / 3 * tjEnergy m a ≤ tjArithmeticForm S (1 / 2) m a ∧ tjArithmeticForm S (1 / 2) m a ≤ 3 * tjEnergy m a",
+      "axiomInventoryPrinted": true,
+      "reportedAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Ramanujanse.TJ_TERMINAL_CLOCK_BOUND",
+      "type": "∀ (a : SmoothDatum) (u : SingularClosure.Velocity) (p : SingularClosure.Pressure) (T : ℝ), 0 < T → MethbokeAddon.WeakFouriermanB.MaximalClassicalFront 1 (↑a) u p (ENNReal.ofReal T) → ∃ K, 0 < K ∧ ∀ t ∈ Set.Ioo 0 T, tjClock u t ^ 2 ≤ K * (T - t)",
+      "axiomInventoryPrinted": true,
+      "reportedAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Ramanujanse.TJ_TERMINAL_RATE_IFF_SECANT",
+      "type": "∀ (delta : ℝ), TerminalLowerRate delta ↔ TerminalSecantGap delta",
+      "axiomInventoryPrinted": false
+    },
+    {
+      "name": "Ramanujanse.TJ_UNIT_STOPPED_IFF_POSITIVE_SECANT",
+      "type": "StoppedCommutatorBound 1 ↔ ∃ delta, TerminalSecantGap delta",
+      "axiomInventoryPrinted": true,
+      "reportedAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "Ramanujanse.TJ_MIXED_HALF_FORM_GAP",
+      "type": "∀ (S : SatakeDatum), tjQuarterUpper S → tjQuarterDual S → ∀ (eta : ℝ), 0 < eta → ∀ (Q : ℕ → (ℕ → ℂ) → ℝ), (∀ (m : ℕ) (a : ℕ → ℂ), eta * tjArithmeticForm S (1 / 2) m a ≤ Q m a) → ∀ (m : ℕ) (a : ℕ → ℂ), eta / 3 * tjEnergy m a ≤ Q m a",
+      "axiomInventoryPrinted": true,
+      "reportedAxioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "nativeWorkPass": true,
+  "inventoryScope": "Exactly eight printed inventories; three further endpoints are type-checked only in the supplied report.",
+  "warnings": "Nonfatal unused or unnecessary tactic linter warnings in TJTerminalClock.",
+  "unresolved": [
+    "actual universal automorphic-family readout and dual closure",
+    "TJ03 Vandermonde converse",
+    "TJ04 terminal energy-integrability and limsup flux",
+    "TJ05-TJ08 physical Toeplitz C1 localization and asymmetry",
+    "TX01 actual arithmetic-to-physical comparison and finite-front existence"
+  ],
+  "primaryRootClosed": false,
+  "independentFinalAudit": false,
+  "finalCertification": false,
+  "databaseAdmission": false,
+  "binaryPublication": false
+}

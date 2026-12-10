@@ -1,6 +1,6 @@
 {
   "schema": "ramanujanse-toeplitz-native-work-check-v1",
-  "status": "DIAGNOSTIC_BOUND_REPAIR_PREPARED_UNVERIFIED",
+  "status": "NATIVE_WORK_PASS_OPERATOR_DIAGNOSTICS_R9",
   "sourceBasis": "911145d1ad3fdda9b1d1c88741bb12c77944a86c",
   "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
   "worker": "leaner-e-01",
@@ -30,9 +30,9 @@
     "Classical.choice",
     "Quot.sound"
   ],
-  "inventoryVerified": false,
+  "inventoryVerified": true,
   "primaryRootClosed": false,
-  "nativeWorkPass": false,
+  "nativeWorkPass": true,
   "finalCertification": false,
   "repair": {
     "previousSource": "560c56fc6f2bba0398e9c78e12b1e007d56f9e50",
@@ -391,5 +391,33 @@
       "otherModulesUnchanged": true,
       "statementChanges": false
     }
-  ]
+  ],
+  "nativeWorkPassSource": "f4e80061e1a3fdb23b97425b4910ec9c7d034803",
+  "inventoryVerificationScope": {
+    "origin": "OPERATOR_SUPPLIED_NATIVE_PRINT_AXIOMS",
+    "source": "f4e80061e1a3fdb23b97425b4910ec9c7d034803",
+    "checkedDeclarations": [
+      "Ramanujanse.TJ_GEOMETRIC_CLOSED_DISK_LOWER",
+      "Ramanujanse.TJ_RADIAL_CONCAVE",
+      "Ramanujanse.TJ_ARITHMETIC_PRIME_GAP",
+      "Ramanujanse.TJ_FAMILY_UNIFORM_GAP",
+      "Ramanujanse.TJ_ARITHMETIC_HALF_SMOOTHED_BOUNDS",
+      "Ramanujanse.TJ_TERMINAL_CLOCK_BOUND",
+      "Ramanujanse.TJ_UNIT_STOPPED_IFF_POSITIVE_SECANT",
+      "Ramanujanse.TJ_MIXED_HALF_FORM_GAP"
+    ],
+    "notIndividuallyPrinted": [
+      "Ramanujanse.TJ_PAIR_POWER_TRACE",
+      "Ramanujanse.TJ_ARITHMETIC_UNIFORM_GAP",
+      "Ramanujanse.TJ_TERMINAL_RATE_IFF_SECANT"
+    ]
+  },
+  "workEvidence": {
+    "path": "Ramanujanse/Spine/Analytical/WX01_AN_ANALYTICAL_EXCLUSION/ToeplitzJunction/R9_NATIVE_WORK_PASS.json",
+    "requestId": "ramanujanse-toeplitz-f4e80061-e01-r9",
+    "requestCommit": "facd1056b01ab4bb20ec12f81d2f3e9ef3d5cb00",
+    "exitCode": 0,
+    "sourceCommit": "f4e80061e1a3fdb23b97425b4910ec9c7d034803",
+    "worker": "leaner-e-01"
+  }
 }

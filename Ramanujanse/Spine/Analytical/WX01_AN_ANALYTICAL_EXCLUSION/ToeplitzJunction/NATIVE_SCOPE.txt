@@ -36,3 +36,15 @@ physical Toeplitz form and unbounded imaginary-component derivations
 remain at paper level. TX01 itself is still open, not assumed as an
 axiom or claimed proved. No proof placeholders, new custom axioms,
 goal change, local compilation, or final certification.
+
+R9 NATIVE WORK EVIDENCE
+-----------------------
+Source: f4e80061e1a3fdb23b97425b4910ec9c7d034803
+Request: ramanujanse-toeplitz-f4e80061-e01-r9
+Native work-check completed with exit 0 (9011 jobs), per operator's
+request-bound diagnostic output. Eight printed axiom inventories contain
+only propext, Classical.choice, Quot.sound. Three additional endpoints
+were type-checked without separate printed inventories. See
+R9_NATIVE_WORK_PASS.json for the exact normalized readout.
+This evidence is restricted to that source and work-check, not final
+certification, database admission or binary publication. TX01 remains open.

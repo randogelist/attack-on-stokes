@@ -114,9 +114,53 @@
   "newPhysicalResult": "For every actual finite maximal front and positive-time tail, inf_m lambda_min(H_m)=inf_tail normalizedPhysicalProduction; imaginary Hermitian part has unbounded norm",
   "strictRemaining": "TX01; actual-family realization and native formalization also outstanding",
   "noConjecturalExtraHypotheses": true,
-  "leanSourceCreated": false,
-  "nativeCompilationRequested": false,
-  "nativeWorkPass": false,
+  "leanSourceCreated": true,
+  "nativeCompilationRequested": true,
+  "nativeWorkPass": true,
   "rootClosed": false,
-  "finalCertification": false
+  "finalCertification": false,
+  "nativeWorkPassScope": "Strict intermediate native endpoints only; not all TJ01–TJ10 paper claims.",
+  "nativeWorkPassSource": "f4e80061e1a3fdb23b97425b4910ec9c7d034803",
+  "nativeWorkEvidence": "Ramanujanse/Spine/Analytical/WX01_AN_ANALYTICAL_EXCLUSION/ToeplitzJunction/R9_NATIVE_WORK_PASS.json",
+  "nativeCoverage": [
+    {
+      "id": "TJ02",
+      "status": "NATIVE_WORK_PASS_PARAMETERIZED",
+      "declarations": [
+        "TJ_GEOMETRIC_CLOSED_DISK_LOWER",
+        "TJ_RADIAL_CONCAVE",
+        "TJ_ARITHMETIC_PRIME_GAP",
+        "TJ_ARITHMETIC_UNIFORM_GAP",
+        "TJ_FAMILY_UNIFORM_GAP",
+        "TJ_PAIR_POWER_TRACE"
+      ],
+      "qualification": "Explicit local quarter upper/dual bounds and unit central-character identity. No actual-family realization."
+    },
+    {
+      "id": "TJ04",
+      "status": "PARTIAL_NATIVE_WORK_PASS",
+      "declarations": [
+        "TJ_TERMINAL_CLOCK_BOUND"
+      ],
+      "qualification": "Square-root upper bound on reciprocal enstrophy for actual finite maximal fronts. Whole-tail limit and unbounded flux proof remain separately indexed."
+    },
+    {
+      "id": "TJ06",
+      "status": "NATIVE_WORK_PASS_SECANT_RECEIVER_ONLY",
+      "declarations": [
+        "TJ_TERMINAL_RATE_IFF_SECANT",
+        "TJ_UNIT_STOPPED_IFF_POSITIVE_SECANT"
+      ],
+      "qualification": "Real-time secant equivalence, not complex Toeplitz localization."
+    },
+    {
+      "id": "TJ09",
+      "status": "PARTIAL_NATIVE_WORK_PASS",
+      "declarations": [
+        "TJ_ARITHMETIC_HALF_SMOOTHED_BOUNDS",
+        "TJ_MIXED_HALF_FORM_GAP"
+      ],
+      "qualification": "Arithmetic form bounds and abstract receiver; not physical realization."
+    }
+  ]
 }
