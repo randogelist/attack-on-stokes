@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.32.0",
+  "version": "3.33.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -526,12 +526,14 @@
     },
     "single_sequence_endpoint": {
       "name": "WA07WitnessedSingleScalarLaw",
-      "status": "exact_quantifier_level_repackaging",
+      "status": "exact_quantifier_level_repackaging_prepared_uncompiled",
       "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WitnessedSingleScalarDefect_uncompiled.lean",
       "equivalence": "WA07WitnessedSingleScalarLaw <-> CriticalHighShellCanonicalDiniRatioLaw ∧ CanonicalFaceCoreSparseHybridScalarLaw",
+      "face_quantifier_shape": "for each precision index n: one fixed slack >= n and a cofinal family of heights H(n,H0)>=H0, all controlled by the same defect d(n)",
       "actual_capstone": "ACTUAL_MONTGOMERY_FROM_WITNESSED_SINGLE_SCALAR_LAW",
       "capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryWitnessedScalarCapstone_uncompiled.lean",
-      "note": "Uses elementary sequences and finite witnesses only; no EReal sup/inf/liminf packaging."
+      "correction": "Earlier one-height-per-index draft was insufficient because face slack must be fixed while height is cofinal; corrected in source.",
+      "evidence": "prepared source only; no native pass"
     }
   },
   "active_chain": [
@@ -661,7 +663,7 @@
     "wa07_chen_scale_fundamental_interval": "prepared_source_only_uncompiled",
     "wa07_sparse_cost_split": "prepared_source_only_uncompiled",
     "wa07_single_scalar_hybrid_face": "documented_exact_analytical_repackaging",
-    "wa07_witnessed_single_scalar": "prepared_source_exact_equivalence_uncompiled",
+    "wa07_witnessed_single_scalar": "corrected_exact_quantifier_source_prepared_uncompiled",
     "wa07_witnessed_single_scalar_capstone": "prepared_source_theorem_body_uncompiled"
   }
 }
