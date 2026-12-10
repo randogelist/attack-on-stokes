@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.38.0",
+  "version": "3.39.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -591,6 +591,18 @@
       "package_root": "Montgomery_theorem_package/MontgomeryTheoremPackageCanonical_uncompiled.lean",
       "status": "prepared_uncompiled",
       "note": "Historical MontgomeryTheoremPackage.lean remains unchanged until explicit native validation."
+    },
+    "focused_work_check": {
+      "module": "MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07WorkCheck_uncompiled",
+      "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/CanonicalWA07WorkCheck_uncompiled.lean",
+      "status": "prepared_uncompiled",
+      "compile_assignment": "none",
+      "intended_scope": [
+        "canonical diagonal endpoint and actual capstone",
+        "mass-carrying GM face donor bridge",
+        "exact-collision/nonzero-mixing Dini decomposition",
+        "qualitative zero pair-sum rigidity donor"
+      ]
     }
   },
   "active_chain": [
@@ -727,6 +739,7 @@
     "wa07_face_mass_carrying_gm_factorization": "prepared_source_theorem_bodies_uncompiled",
     "wa07_upper_exact_mixing_dini_split": "prepared_source_theorem_bodies_uncompiled",
     "wa07_upper_pair_sum_rigidity_donor": "prepared_source_theorem_bodies_uncompiled",
-    "wa07_canonical_source_root": "prepared_source_only_uncompiled"
+    "wa07_canonical_source_root": "prepared_source_only_uncompiled",
+    "wa07_canonical_focused_work_check": "prepared_source_only_no_worker_assigned"
   }
 }
