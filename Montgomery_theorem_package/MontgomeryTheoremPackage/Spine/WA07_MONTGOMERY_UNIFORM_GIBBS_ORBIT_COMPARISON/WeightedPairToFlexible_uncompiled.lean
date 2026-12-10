@@ -26,13 +26,15 @@ theorem weightedPairComplexityRHLogSaving_to_flexiblePairSum
   intro Y shell hY hActive
   have hY₁ : N₁ ≤ Y := (le_max_left N₁ N₂).trans hY
   have hY₂ : N₂ ≤ Y := (le_max_right N₁ N₂).trans hY
-  obtain ⟨W, hW⟩ := hPair Y shell hY₁ hActive
+  have hFactor := hPair Y shell hY₁ hActive
   have hcenter := centeredPairEnergy_le_weightedPairComplexity Y shell
-  have hfactor := hW.2
+  have hfactor := hFactor.2
   rw [upperFourthPairWeightSquareTotal_eq] at hfactor
   have hE :
       upperFourthCenteredPairSumEnergy Y shell ≤
-        W.value * (upperFourthPairCoefficientSquareMass Y shell) ^ 2 :=
+        (C₁ * (1 + upperShellHeight Y shell) /
+            Real.rpow (upperFourthLogWeight Y shell) (6 + η)) *
+          (upperFourthPairCoefficientSquareMass Y shell) ^ 2 :=
     hcenter.trans hfactor
   have hV := hSq Y shell hY₂ hActive
   have hV0 : 0 ≤ upperFourthPairCoefficientSquareMass Y shell := by
@@ -53,8 +55,8 @@ theorem weightedPairComplexityRHLogSaving_to_flexiblePairSum
             Real.rpow (upperFourthLogWeight Y shell) (6 + η)) *
           (C₂ * upperFourthLogWeight Y shell /
             (1 + upperShellHeight Y shell)) ^ 2 := by
-    exact hE.trans (mul_le_mul hW.2 hV2
-      (sq_nonneg _) hK0)
+    exact hE.trans
+      (mul_le_mul_of_nonneg_left hV2 hK0)
   let L := upperFourthLogWeight Y shell
   let d := 1 + upperShellHeight Y shell
   have hL : 0 < L := by
