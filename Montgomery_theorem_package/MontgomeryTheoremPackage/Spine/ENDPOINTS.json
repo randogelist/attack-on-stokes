@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.28.0",
+  "version": "3.29.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -153,7 +153,7 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/UpperOrbitFunctional_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreKronecker_uncompiled.lean"
     ],
-    "open_leaf": "WA07_CANONICAL_UPPER_DINI_RATIO_PLUS_SPARSE_FACE_SCALAR_COST",
+    "open_leaf": "D_WA07(n) -> 0",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -489,6 +489,18 @@
         "CanonicalFaceCoreCofinalEntropyGap",
         "CanonicalEffectiveLI"
       ]
+    },
+    "single_scalar_defect": {
+      "name": "D_WA07",
+      "status": "canonical_mathematical_single_scalar_normal_form",
+      "upper_component": "U(n)=sup_{Y>=n} min(1,upperCanonicalDiniRatio(Y))",
+      "face_component": "F(n)=inf_{slack>=n} liminf_{H->infinity} min(1,c_sparse(slack,H))",
+      "face_cost": "c_sparse is the infimum normalized sparse Chen total cost over admissible sparse budgets and compatible nonzero-form gaps; +infinity if infeasible",
+      "law": "D_WA07(n)=U(n)+F(n) -> 0",
+      "equivalent_quantifier_source": "ActualWA07SparseScalarResearchContent",
+      "compilation_capstone": "ACTUAL_MONTGOMERY_FROM_SPARSE_SCALAR_WA07",
+      "document": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_SINGLE_SCALAR_DEFECT.md",
+      "note": "Mathematical EReal/liminf packaging only; elementary quantifier-level Lean source remains the preferred formal compilation interface."
     }
   },
   "active_chain": [
@@ -610,6 +622,7 @@
     "wa07_weighted_chen_port": "theorem_port_proof_reconstruction_target; weighted+dependent+localized combination not treated as a new arithmetic WA",
     "wa07_face_sparse_scalar": "prepared_source_only_uncompiled",
     "wa07_sparse_scalar_capstone": "prepared_source_only_uncompiled",
-    "wa07_sparse_chen_port": "theorem_port_reconstruction_target; apply weighted/dependent Chen only on retained coordinates and pay omitted coordinates deterministically"
+    "wa07_sparse_chen_port": "theorem_port_reconstruction_target; apply weighted/dependent Chen only on retained coordinates and pay omitted coordinates deterministically",
+    "wa07_single_scalar_defect": "b_tier_exact_repackaging_documented_not_literal_ereal_lean"
   }
 }
