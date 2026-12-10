@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.31.0",
+  "version": "3.32.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -153,7 +153,7 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/UpperOrbitFunctional_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreKronecker_uncompiled.lean"
     ],
-    "open_leaf": "WA07_CANONICAL_UPPER_DINI_RATIO_PLUS_HYBRID_SPARSE_FACE",
+    "open_leaf": "WA07_WITNESSED_SINGLE_SCALAR_DEFECT",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -162,8 +162,8 @@
     "note": "Directional comparison only; unused reverse pressure bounds are not assumed.",
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellCanonicalDiniRatioLaw + CanonicalFaceCoreSparseHybridScalarLaw",
-    "normal_form": "Upper: canonical normalized positive-part pair Dini ratio tends to zero. Face: cofinally, sparse retained coordinates may use either bounded-independent Gonek-Montgomery localization or compatible-dependency Chen localization, whichever gives smaller normalized cost.",
+    "equivalent_open_leaf": "WA07WitnessedSingleScalarLaw",
+    "normal_form": "Exists one nonnegative scalar defect sequence d(n)->0 that eventually majorizes the canonical upper Dini tail and, at cofinally selected slack/height pairs, bounds one admissible hybrid sparse face cost.",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H4",
@@ -523,6 +523,15 @@
       "capstone": "ACTUAL_MONTGOMERY_FROM_HYBRID_SCALAR_WA07",
       "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryHybridScalarCapstone_uncompiled.lean",
       "literature_note": "Gonek-Montgomery Theorem 5.1 has localization term (1/(2 T delta))*sum w_n with no M^N factor when delta>0."
+    },
+    "single_sequence_endpoint": {
+      "name": "WA07WitnessedSingleScalarLaw",
+      "status": "exact_quantifier_level_repackaging",
+      "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WitnessedSingleScalarDefect_uncompiled.lean",
+      "equivalence": "WA07WitnessedSingleScalarLaw <-> CriticalHighShellCanonicalDiniRatioLaw ∧ CanonicalFaceCoreSparseHybridScalarLaw",
+      "actual_capstone": "ACTUAL_MONTGOMERY_FROM_WITNESSED_SINGLE_SCALAR_LAW",
+      "capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryWitnessedScalarCapstone_uncompiled.lean",
+      "note": "Uses elementary sequences and finite witnesses only; no EReal sup/inf/liminf packaging."
     }
   },
   "active_chain": [
@@ -651,6 +660,8 @@
     "wa07_hybrid_scalar_capstone": "prepared_source_only_uncompiled",
     "wa07_chen_scale_fundamental_interval": "prepared_source_only_uncompiled",
     "wa07_sparse_cost_split": "prepared_source_only_uncompiled",
-    "wa07_single_scalar_hybrid_face": "documented_exact_analytical_repackaging"
+    "wa07_single_scalar_hybrid_face": "documented_exact_analytical_repackaging",
+    "wa07_witnessed_single_scalar": "prepared_source_exact_equivalence_uncompiled",
+    "wa07_witnessed_single_scalar_capstone": "prepared_source_theorem_body_uncompiled"
   }
 }
