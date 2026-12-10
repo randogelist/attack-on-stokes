@@ -17,6 +17,20 @@ theorem faceTimeExponent_gt_one (slack : ℕ) :
     positivity
   linarith
 
+/-- Larger slack weakens the critical-time exponent monotonically. -/
+theorem faceTimeExponent_antitone :
+    Antitone faceTimeExponent := by
+  intro a b hab
+  unfold faceTimeExponent
+  have ha : 0 < (a : ℝ) + 1 := by positivity
+  have habr : (a : ℝ) + 1 ≤ (b : ℝ) + 1 := by
+    exact_mod_cast Nat.add_le_add_right hab 1
+  have hinv :
+      (1 : ℝ) / ((b : ℝ) + 1) ≤
+        1 / ((a : ℝ) + 1) :=
+    one_div_le_one_div_of_le ha habr
+  linarith
+
 theorem faceTimeExponent_tendsto_one :
     Tendsto (fun slack : ℕ => faceTimeExponent slack)
       atTop (𝓝 (1 : ℝ)) := by
