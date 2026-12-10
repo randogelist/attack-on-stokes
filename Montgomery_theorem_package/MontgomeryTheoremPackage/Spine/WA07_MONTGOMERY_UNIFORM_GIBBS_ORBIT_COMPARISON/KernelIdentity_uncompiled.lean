@@ -227,3 +227,22 @@ theorem highShellPairSumExpansionIdentity :
         intro Q
         rw [show B = upperBlockY Y by rfl]
         rw [upperFourthCellAverage_cos_eq_kernel_re]
+
+/-- The actual real fourth wavelet is theoremically dominated by pair energy. -/
+theorem highShellPairSumDominatesRealFourth :
+    HighShellPairSumDominatesRealFourth :=
+  pairSumExpansion_to_dominatesRealFourth
+    highShellPairSumExpansionIdentity
+
+/--
+Once the classical square-mass estimate and elementary Wick absorption are
+available, the only research input needed for the real connected fourth leaf
+is the signed centered pair-sum law.
+-/
+theorem centeredPairSumLaw_to_fourthConnected
+    (hPair : CriticalHighShellCenteredPairSumLaw)
+    (hSq : CriticalHighShellSquareMassLaw)
+    (hAbs : CriticalHighShellPairWickAbsorption) :
+    CriticalHighShellFourthConnectedLaw :=
+  centeredPairSum_to_fourthConnected
+    highShellPairSumDominatesRealFourth hPair hSq hAbs
