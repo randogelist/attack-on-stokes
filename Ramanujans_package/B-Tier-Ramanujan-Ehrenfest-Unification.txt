@@ -1,0 +1,521 @@
+RAMANUJAN — EMPEROR — EHRENFEST — QUANTUM EXCLUSION
+B-TIER INDEXED DERIVATION | 2026-12-10
+Branch: main
+Local target: RAMANUJAN_GL2_EHRENFEST_QUANTUM_EXCLUSION_EQUIVALENCE
+Historical milestone name: RAMANUJAN_EHRENFEST_UNIFICATION
+Status: PAPER-LEVEL DERIVATION; NOT LEAN-VERIFIED.
+Observed project source: 125e19758a2e68decb9604194be9828beb873dbd.
+Observed provider: randogelist/workflows-paradise at
+286f544daf68c3dbb0aba5f3493f105d92157d78 (unchanged; no pin adoption).
+Global goal MMSM_ALL_DIMENSIONS_BOTH_DOMAINS remains unchanged.
+This is a lateral theorem, not a proof of the global project goal.
+
+======================================================================
+00. MILESTONE, EXACT ROOT, AND INDEX
+======================================================================
+
+Project milestone, 10 December 2026:
+The radial defect of a normalized GL(2) Satake packet is represented
+by the same fourth-power enstrophy action and normalized observable
+algebra used in the NSE analytical obstruction program. In an exact
+shear-flow sector the arithmetic admission criterion is computable
+from the heat semigroup; no unresolved NSE continuation problem is
+needed for this equivalence. A single fixed Gaussian law distinguishes
+tempered and non-tempered packets by a zero-one action law.
+
+The author's motivating historical interpretation is that Ramanujan's
+arithmetic ideas may be closer to a unified mathematical account of
+physics than traditionally recognized. The comparative claim about
+Ramanujan and physicists, and the theory-of-everything interpretation,
+are philosophical motivation, not established historical or physical
+conclusions. This document proves the precise mathematical connection
+below, not unification of fundamental physical interactions.
+
+ROOT REU:
+Let S=(alpha_1,alpha_2) be any pair of nonzero complex numbers with
+|alpha_1 alpha_2|=1. Put r=max_j log|alpha_j|>=0 and
+E(S)=sum_j (|alpha_j|-|alpha_j|^(-1))^2.
+Let nu,T>0. There is one centered full-support Gaussian law mu_0 on
+the real smooth mean-zero T^3 shear space, specified independently
+of S, nu and T. With the arithmetic multiplier, actual shear heat
+flow, cutoff action B_N, survival q_N and admission event A defined
+in RN01--RN07, the following are equivalent:
+
+  (1) |alpha_1|=|alpha_2|=1 (local Ramanujan);
+  (2) E(S)=0;
+  (3) the multiplier is a continuous automorphism of the entire
+      real smooth shear space (and a unitary map on its L2 space);
+  (4) every L2 shear input has a finite-energy transformed initial
+      trace; equivalently every such trajectory has finite total
+      ordinary viscous dissipation;
+  (5) for every smooth shear input, sup_N B_N(a,T)<infinity;
+  (6) for every smooth shear input, inf_N q_N(a,T)>0;
+  (7) mu_0(A)=1; equivalently its exceptional measure is zero.
+
+In fact mu_0(A)=1 if r=0 and 0 if r>0. The conditions hold for
+one fixed positive nu,T iff they hold for every such nu,T.
+For actual unitary cuspidal GL(2) representations, the standard
+unramified normalized Satake packet has the stated product modulus.
+Universally quantify REU over actual representations and their
+unramified finite places to obtain the equivalent unramified
+Ramanujan conjecture. This does not assert that the conjecture holds.
+
+Quantitative faces, with mu_s as in RN07, s>=0:
+  mu_s(A) = 1_{r<=s};
+  lim_{t downarrow 0} t log ||T_S(t)||_{L2->L2}
+       = r^2/(16 pi^2 nu);
+  lim_{t downarrow 0} t log ||u_S(t)||_2
+       = (r-s)_+^2/(16 pi^2 nu), mu_s-a.s.;
+  lim_{N->infty} log(1+B_N)/(4N) = (r-s)_+, mu_s-a.s.;
+  E(S)=8 sinh^2(r).
+An additional exact reciprocal-record charge, defined along
+arithmetic activation rather than physical time, has asymptotic
+J_N/(2N)=(r-s)_+, mu_s-a.s.
+
+INDEX (RN labels are local to this file)
+RN01  DERIVED   Exact real shear/Emperor realization
+RN02  DERIVED   Radial Gram and smooth multiplier equivalence
+RN03  DERIVED   Trace and total L2 dissipation equivalence
+RN04  DERIVED   Exact fourth-power action and cutoff escape
+RN05  DERIVED   Auxiliary two-state normalized Ehrenfest lift
+RN06  DERIVED   Operator and trajectory amplification rates
+RN07  DERIVED   Fixed full-support Gaussian and zero-one threshold
+RN08  DERIVED   Almost-sure action growth and exact radial recovery
+RN09  DERIVED   Arithmetic activation: reciprocal record and EH01/02
+RN10  DERIVED   Exceptional measure and universal root assembly
+RN11  BOUNDARY  Physical stopped clock; native GGH and coverage gap
+REU   DERIVED   Main equivalence above, paper level
+
+Dependency graph:
+  RN01 -> RN02,RN03,RN04
+  RN04 -> RN05
+  RN01,RN02 -> RN06
+  RN01,RN03,RN04 -> RN07 -> RN08
+  RN01,RN02,RN07 -> RN09
+  RN02--RN09 -> RN10 -> REU
+  RN11 delimits, rather than adds premises to, REU.
+
+======================================================================
+01. RN01 — EXACT SHEAR AND EMPEROR REPRESENTATION
+======================================================================
+
+Use the unit T^3=R^3/Z^3 with normalized Haar volume. Let X be the
+real smooth fields (0,f(x_1),h(x_1)) with zero mean; H is their L2
+completion. Let b_n in C^2, n>=1, be normalized positive-frequency
+coordinates, so the two transverse components are
+
+  sqrt(2) Re sum_{n>=1} b_n exp(2 pi i n x_1).
+
+The actual positive Fourier coefficient is b_n/sqrt(2), with
+conjugate coefficient at negative frequency. Parseval gives
+  ||a||_2^2 = sum_n ||b_n||^2,
+  ||grad a||_2^2 = sum_n lambda_n ||b_n||^2,
+  lambda_n=4 pi^2 n^2.
+This normalization is used throughout. With raw positive Fourier
+coefficients the corresponding factors of two must be restored.
+
+Smoothness is equivalent to rapid decay of b_n, or to all weighted
+absolute Fourier moments being finite. This follows by integration
+by parts in the forward direction and uniform convergence of the
+differentiated series in the reverse direction. It is the restriction
+of Emperor's arithmetic Fourier representation to g=2^n and 2^(-n),
+where the other prime valuations vanish, and the two transverse
+components are the solenoidal channels.
+
+Put M_n=diag(alpha_1^n,alpha_2^n). On positive frequencies define
+M by b_n -> M_n b_n; on negative frequencies use conjugation, not
+alpha_j^(-n). This preserves the real structure. It preserves the
+solenoidal and mean-zero conditions. For t>0 define
+
+  c_n(t)=exp(-nu lambda_n t) M_n b_n,
+  u_S(t)=the real shear synthesis of c_n(t).
+
+For H inputs the exponential in n from M is dominated by the
+Gaussian in n from the heat multiplier. On any t>=epsilon>0
+all spatial and time derivatives converge absolutely and uniformly
+on compact slabs. The vector field is real, smooth and solenoidal.
+Its convection (u dot grad)u is zero; thus it solves the actual
+unforced NSE with constant pressure for every positive time.
+For the cutoff N retain 1<=n<=N; u_{S,N} is the exact finite-mode
+heat solution with initial coefficients M_n b_n, and converges
+smoothly to u_S away from t=0.
+
+These are transformed initial data. In general they are NOT the
+canonical cutoff solutions with initial projection P_N a.
+The multiplier does not preserve the original trace a.
+
+======================================================================
+02. RN02 — RADIAL GRAM ENERGY AND GLOBALIZATION
+======================================================================
+
+Write rho_j=log|alpha_j|. The unit product gives rho_1+rho_2=0,
+so {rho_1,rho_2}={r,-r}. In particular
+  E(S)=sum_j (exp(rho_j)-exp(-rho_j))^2=8 sinh(r)^2.
+This matches satakeBalancedEnergy for rank two in the existing
+Langlands Gram-energy root. It vanishes exactly for r=0.
+
+When r=0, M preserves the norm of every positive-frequency channel,
+every Sobolev norm and every vector-valued absolute moment; its inverse
+has the same property. Hence it is a continuous real-linear
+automorphism of X and extends to a real Hilbert unitary on H.
+
+When r>0 choose j with rho_j=r, and use the smooth input
+  b_{n,j}=exp(-sqrt(n)),  b_{n,other}=0.
+The transformed initial coefficients grow as exp(r n-sqrt(n)).
+They are not polynomially bounded, and therefore are not even the
+Fourier coefficients of a distribution on the torus. Thus M does
+not map all of X into X. This proves the claimed exact equivalence.
+For finite Fourier polynomials M is always defined; globalization to
+the entire smooth space is the substantive restriction.
+
+======================================================================
+03. RN03 — INITIAL TRACE AND TOTAL DISSIPATION
+======================================================================
+
+For each a in H and fixed S, monotone convergence gives
+  sup_{t>0} ||u_S(t)||_2^2 = sum_n ||M_n b_n||^2 in [0,infinity].
+If this sum is finite, dominated convergence gives the strong L2
+initial trace with coefficients M_n b_n. Conversely, an L2 trace
+forces those coefficients and hence the sum is finite. A distribution
+trace, if any, likewise has precisely those Fourier coefficients.
+
+Integrating the gradient square and using Tonelli yields the exact
+extended-valued identity
+  integral_0^infty ||grad u_S(t)||_2^2 dt
+      = (1/(2 nu)) sum_n ||M_n b_n||^2.
+The same finiteness equivalence holds on [0,T] for every T>0, since
+1-exp(-2 nu lambda_n T) is bounded below by a positive constant.
+For all H data these sums are finite iff r=0, by RN02's witness.
+Ordinary shear regularity for the UNTRANSFORMED input always holds
+and gives no restriction on an externally specified packet S.
+
+======================================================================
+04. RN04 — EXACT FOURTH-POWER ACTION
+======================================================================
+
+Let a_n=||M_n b_n||^2. For the finite shear evolution put
+  D_N(t)=||grad u_{S,N}(t)||_2^2
+        =sum_{n<=N} lambda_n a_n exp(-2 nu lambda_n t),
+  B_N(a,T)=nu^(-3) integral_0^T D_N(t)^2 dt.
+This is the d=3 action used by QUANTUM_EXCLUSION, with the
+arithmetic transformed shear family in place of the ordinary family.
+
+Direct integration gives
+  B_N(a,T) = (1/(2 nu^4)) sum_{n,m<=N}
+    [lambda_n lambda_m/(lambda_n+lambda_m)] a_n a_m
+    [1-exp(-2 nu (lambda_n+lambda_m) T)].                 (RN04.1)
+All summands are nonnegative. B_N increases with N and T.
+The diagonal mode contribution gives, for n<=N,
+  B_N >= lambda_n/(4 nu^4) * |alpha_j^n b_{n,j}|^4
+              * (1-exp(-4 nu lambda_n T)).                (RN04.2)
+The factor 1/4 is for the normalized b_n of RN01. Expressed with
+raw positive Fourier coefficients it becomes the factor 1.
+
+If r=0 and a is smooth, B_N <= T nu^(-3)||grad a||_2^4
+uniformly in N. If r>0, RN02's single expanding-channel input
+makes RN04.2 diverge by taking n=N. Thus universal smooth-data
+bounded action is equivalent to Ramanujan, for every fixed nu,T>0.
+
+Sharper individual-data calibration: define A_k=sum a_n over
+2^k<=n<2^(k+1), k>=0. For fixed nu,T, the kernel of RN04.1 is
+comparable above and below to min(n,m)^2, with positive constants.
+Thus sup_N B_N<infinity iff sum_k 2^(2k) A_k^2<infinity.
+Indeed within a block the contribution is comparable to
+2^(2k)A_k^2; for different blocks k,l the upper bound is a constant
+times (2^k A_k)(2^l A_l) 2^(-|k-l|). Summing and using
+2xy<=x^2+y^2 and the summable geometric kernel proves the converse.
+In particular finite action implies finite initial L2 energy by
+Cauchy--Schwarz with sum 2^(-2k)<infinity.
+Do NOT assert that finite L2 trace for an individual arbitrary H input
+implies finite fourth-power action. REU uses universal H trace and
+universal X action, or the specific Gaussian law below.
+
+======================================================================
+05. RN05 — EXACT TWO-STATE EHRENFEST LIFT
+======================================================================
+
+Let B_N(t) be the preceding action with upper endpoint t, and put
+  q_N(t)=exp(-B_N(t)).
+Then 0<q_N<=1 and -q_N'/q_N=B_N'=nu^(-3)D_N(t)^2.
+Define a unit vector psi_N=(cos theta,sin theta) in C^2 by
+  theta=arccos(sqrt(q_N)),   W=diag(1,0).
+On t>0, for a nonzero truncated input, theta is differentiable and
+  K_N=theta' [[0,-1],[1,0]],    K_N^*=-K_N,
+  H_N=i K_N,                   H_N^*=H_N,
+  psi_N'=K_N psi_N=-i H_N psi_N.
+For the zero truncated input take K_N=H_N=0. At t=0 use continuous
+extension and integrate on proper positive-time intervals; the
+derivative of theta may be singular there.
+
+With commutator [A,B]=AB-BA, the exact identity is
+  q_N=<psi_N,W psi_N>,
+  q_N'= <psi_N,[W,K_N] psi_N>
+       = i <psi_N,[H_N,W] psi_N>,
+  -i <psi_N,[H_N,W] psi_N>/q_N
+       = nu^(-3)||grad u_{S,N}(t)||_2^4.                  (RN05.1)
+The sign uses i psi'=H psi, not its opposite convention.
+Integrated normalized commutator charge on (0,T] equals B_N(T),
+since q_N(0)=1 and B_N is continuous at zero at finite N.
+
+Since exp is strictly monotone and positive,
+  inf_N q_N(T)>0 iff sup_N B_N(T)<infinity.
+In failure, monotonicity in N gives q_N(T)->0 for the RN02 witness.
+This is a rigorous auxiliary two-state representation of the
+action, not a Hamiltonian quantization of NSE or a quantum force.
+The actual arithmetic spectrum is used in RN04 and the independent
+normalized-vector lift in RN09, not inferred from the two-state lift.
+
+======================================================================
+06. RN06 — SHORT-TIME HEAT AMPLIFICATION
+======================================================================
+
+For t>0 the real linear transformed heat map T_S(t) on H satisfies
+  ||T_S(t)|| = sup_{n>=1} exp(r n - 4 pi^2 nu t n^2).
+The lower bound uses one Fourier channel, the upper uses Parseval.
+If r>0, the continuous optimum is n*=r/(8 pi^2 nu t).
+Completing the square and taking the nearest positive integer shows
+  log||T_S(t)|| = r^2/(16 pi^2 nu t) + O(t), t downarrow 0.
+If r=0, log||T_S(t)||=-4 pi^2 nu t, which gives the same limit.
+Therefore C_op=lim t log||T_S(t)||=r^2/(16 pi^2 nu), and
+  E(S)=8 sinh^2(4 pi sqrt(nu C_op)).
+This is a norm of a transformed heat operator, not a new semigroup
+law for T_S(t)=exp(-nu t A) M.
+
+======================================================================
+07. RN07 — A FIXED GAUSSIAN LAW AND THE SHARP THRESHOLD
+======================================================================
+
+For s>=0 define b_{n,j}=exp(-s n-sqrt(n)) Z_{n,j}, with mutually
+independent standard complex Gaussians (real and imaginary parts
+independent centered real Gaussians of variance 1/2). The law mu_s
+on X is fixed independently of S, nu and T.
+
+All weighted absolute moments have finite expectation by summing
+n^m exp(-sqrt(n)) E|Z|. Simultaneously for all natural m this
+constructs X-valued random data. The partial Fourier sums are
+measurable and converge in the Frechet topology; the limiting
+random element is Gaussian, by convergence of each continuous real
+linear functional and the closure of centered Gaussian laws under
+weak convergence. More explicitly its variances converge since
+each such functional is bounded by a constant times one weighted
+moment and the coefficients are square summable with every weight.
+Full support: finite Fourier polynomials are dense; every finite
+set of coordinates has a positive density. In any finitely specified
+moment neighborhood choose a large prefix approximating the target
+and making the expected weighted tail small. Markov's inequality
+gives positive probability for a sufficiently small tail; the finite
+prefix has positive probability of lying in the required neighborhood,
+independently of the tail. This proves full support on X (not on
+the entire unrestricted C^infty solenoidal space).
+
+Gaussian tails and the small-ball estimate P(|Z|<epsilon)<=C epsilon^2
+give, by Borel--Cantelli, on one probability-one event for all j,
+  lim_n n^(-1) log|Z_{n,j}|=0,
+  |Z_{n,j}|<=exp(sqrt(n)/2) eventually.
+Use countably many positive rational error tolerances for the limit.
+The event depends only on the Gaussian coordinates, not on S,s,nu,T.
+
+Consequently on that event:
+  if r<=s, M_n b_n decays at least as exp(-sqrt(n)/2) eventually,
+  so it defines smooth transformed initial data and finite action;
+  if r>s, the expanding channel has exponential rate r-s>0,
+  so it has no distributional initial trace and its action diverges.
+
+Define A_{S,nu,T}={a in X: sup_N B_N(a,T)<infinity}.
+Every B_N is continuous in the finite Fourier readouts; the event
+is Borel by countable unions/intersections of sublevel sets.
+The finite-energy trace event is Borel by RN03 and finite sums.
+For mu_s both events have the same measure 1_{r<=s}, and on the
+common probability-one set they are identical. In particular with
+the fixed mu_0, the measure is 1 iff Ramanujan, and 0 otherwise.
+This proves the zero-one law even simultaneously for arbitrary
+packet choices on the stated common Gaussian event.
+
+For r>0 the action admission event is dense (contains all Fourier
+polynomials) and meager. In fact each sublevel set B_N bounded
+uniformly over N is closed with empty interior: add an arbitrarily
+small high-frequency coefficient in the expanding channel, in
+a prescribed finite set of seminorms, making RN04.2 arbitrarily
+large. Taking the countable union proves the assertion. Thus full
+support alone cannot imply zero exceptional measure; mu_0 and
+mu_r have full support but assign opposite measures to this event.
+
+======================================================================
+08. RN08 — ALMOST-SURE AMPLIFICATION AND ACTION RATE
+======================================================================
+
+On the good event of RN07, the maximum channel coefficient has
+exponential rate d=r-s. If d>0, the single mode n nearest
+d/(8 pi^2 nu t) gives
+  liminf_{t downarrow 0} t log ||u_S(t)||_2
+      >= d^2/(16 pi^2 nu).
+For the upper bound, for each epsilon>0 all coefficients are bounded
+by C_epsilon exp((d+epsilon)n). Complete the square in the sum of
+squared coefficients times exp(-8 pi^2 nu t n^2). The Gaussian sum
+is O(1+t^(-1/2)) after extending to all integer offsets around the
+real optimum; its logarithm times t tends to zero. This yields
+limsup <= (d+epsilon)_+^2/(16 pi^2 nu). For a nonpositive d a
+nonzero fixed mode supplies liminf>=0; alternatively RN07 gives
+convergence in X to nonzero initial data. Let epsilon decrease to 0.
+Thus the trajectory formula in Section 00 is exact.
+
+For d>0, use RN04.2 with n=N and the expanding channel to get
+  liminf_N log(1+B_N)/(4N)>=d.
+For any epsilon>0 use a_n<=C exp(2(d+epsilon)n) and
+  B_N <= T nu^(-3)(sum_{n<=N} lambda_n a_n)^2.
+The polynomial factors in N do not affect the logarithmic rate;
+the upper bound is max(0,d+epsilon). For d<=0 finite action
+already follows from RN07 and the logarithmic rate is zero.
+We have proved the exact action formula for every nu,T>0.
+In particular for mu_0 almost surely
+  r = lim_N log(1+B_N)/(4N)
+    = 4 pi sqrt(nu lim_{t downarrow 0} t log||u_S(t)||_2).
+Equivalently the usual local exponent r/log(p) is recovered by
+dividing by log(p). This is an identification, not an independent
+estimate that forces the exponent to be zero.
+
+======================================================================
+09. RN09 — RECIPROCAL RECORD CHARGE ON ARITHMETIC ACTIVATION
+======================================================================
+
+This gives the more direct junction to the actual historical
+reciprocal enstrophy observable and GGH normalized generator.
+
+Fix a cutoff N, e_*>0, and a real activation parameter tau in [0,1].
+Choose any complex logarithm L_j of alpha_j, so Re L_j=rho_j.
+Define the shear initial family with coefficients
+  c_{n,j}(tau)=exp(tau n L_j)b_{n,j}.
+The endpoints are the untransformed and transformed cutoffs.
+Each is a smooth shear initial field. Set
+  e_N(tau)=1/2 sum_{n<=N,j} lambda_n |b_{n,j}|^2 exp(2 tau n rho_j),
+  R_N(tau)=1/(1+e_N(tau)/e_*).
+Here tau is arithmetic activation, not physical evolution time.
+
+Introduce the complex vector
+  v_N(tau)=(sqrt(e_*), (sqrt(lambda_n/2)c_{n,j}(tau))_{n,j}),
+  G_N=diag(0,(n L_j)_{n,j}),
+  psi_N=v_N/||v_N||, P_N=psi_N psi_N^*, W=diag(1,0,...,0).
+Since v_N'=G_N v_N, put S_N=(G_N+G_N^*)/2,
+A_N=(G_N-G_N^*)/2 and K_N=A_N+[S_N,P_N].
+Differentiating the normalized vector gives
+  psi_N'=(G_N-<psi_N,S_N psi_N>I)psi_N=K_N psi_N,
+  K_N^*=-K_N,
+  R_N=<psi_N,W psi_N>,
+  R_N'=<psi_N,[W,K_N]psi_N>.
+This is exactly the normalized-vector algebra of EH01/EH02,
+on an explicit arithmetic activation state, not the native
+nonlinear GGH graph ray. In particular
+  -R_N'/R_N=e_N'/(e_*+e_N).
+
+Let m_N(tau)=max_{0<=z<=tau} e_N(z). The running maximum of
+a smooth scalar on a compact interval is absolutely continuous;
+a.e. its derivative is 1_{e_N=m_N}[e_N']_+.
+Thus the record charge from CJ02 has the exact counterpart
+  J_N = integral_0^1 1_{e_N=m_N} [-R_N']_+/R_N d tau
+      = log[(e_*+m_N(1))/(e_*+e_N(0))].                  (RN09.1)
+Here e_N is convex, since its second derivative is a sum of
+nonnegative terms. Its maximum is at an endpoint, so
+  m_N(1)=max(e_N(0),e_N(1)).
+The original smooth input has uniformly bounded e_N(0).
+Under Ramanujan e_N is constant, and J_N=0 exactly for all N.
+If r>0 the RN02 input has e_N(1)->infinity, giving J_N->infinity.
+
+Under mu_s, if d=r-s>0, the single highest expanding mode and
+the upper polynomial-times-exponential bound give
+  lim_N log(e_*+e_N(1))/N=2d.
+If d<=0 both endpoint enstrophies are bounded on the good event.
+Since e_N(0) is uniformly bounded in all cases, RN09.1 yields
+  lim_N J_N/(2N)=(r-s)_+ almost surely.
+Thus the normalized reciprocal-record charge and the integrated
+action have matching radial readouts, with different normalizations.
+
+======================================================================
+10. RN10 — QUANTUM EXCLUSION AND MAIN ASSEMBLY
+======================================================================
+
+Let the failure set E_{S,nu,T}=X minus A_{S,nu,T}.
+Define beta(E)=mu_0(E intersect E_{S,nu,T}) and delta=beta(X).
+By RN07 the exact mass is
+  delta = 1_{r>0}.
+In particular beta=0 iff delta=0 iff mu_0(A)=1 iff r=0.
+For all finite horizons use the countable cofinal sequence T=k+1;
+the common good event gives the identical zero-one conclusion.
+
+Consequently the root REU is established:
+  local Ramanujan
+    iff Satake Gram zero
+    iff full smooth arithmetic shear globalization
+    iff universal finite-energy transformed trace
+    iff universal cutoff action bound
+    iff uniform positive survival
+    iff zero fixed-law exceptional measure.
+Also equivalently, universal bounded arithmetic activation record
+charge, or its almost-sure boundedness under mu_0.
+
+This supplies an explicit lateral P43-style arithmetic-to-analytical
+obstruction example. A general native GGH adapter is not constructed.
+The conditional AHVRPNT-to-RS transport WX01 and actual-family
+coverage WX02 from the existing Ramanujans_package remain as they
+were. This equivalence does not prove a stronger Satake bound from
+AHVRPNT or provide the missing transport.
+
+======================================================================
+11. RN11 — EXACT BOUNDARIES AND PRIORITY
+======================================================================
+
+The historical physical Ehrenfest obstruction is the stopped
+negative reciprocal drift condition at canonical projected data
+P_N a. For the transformed shear heat solution the physical
+half-enstrophy satisfies e_N'(t)=-nu sum lambda_n^2 a_n
+exp(-2 nu lambda_n t)<=0, hence the physical reciprocal is
+NONDECREASING. Its physical record charge CJ02 is zero. It does
+NOT witness the historical stopped negative drift.
+The obstruction here is an initial-trace obstruction caused by
+the arithmetic multiplier. The activation parameter of RN09
+reuses the exact reciprocal record algebra in a different family.
+The exponential survival of RN05 is yet another observable.
+None is silently identified with the historical physical clock
+or the native GGH log-amplitude graph observable.
+This separation is essential to the mathematical validity of REU.
+
+No proof of general NSE regularity, NSE blowup, Ramanujan itself,
+RH, large-cardinal independence, or a theory of everything is
+claimed. The King's field multiplicity/cardinal symmetry work is
+motivation for the analytical-globalization viewpoint; it is not
+a logical prerequisite of the shear theorem. Earlier paired Cantor
+fusion and higher symmetry assertions are not needed.
+No claim of literature priority. The arithmetic multiplier is
+defined directly from the Satake packet; recovering that packet
+from an independently fixed physical dynamics would be a different
+and substantial problem.
+
+Source interfaces (all paths relative to attack-on-stokes, inspected
+at the observed project commit recorded above):
+  LeanCutout/Library/Modified-NSE-4330-v2.25/src/AnalyticalEmporerIdentity.lean
+    Emperor.ANALYTICAL_EMPORER_IDENTITY
+  langlands-assembly/LanglandsAssembly/SoftATierExactPLSISatakeGramEnergy.lean
+    SATAKE_BALANCED_ENERGY_EQ_ZERO_IFF_RAMANUJAN
+  endpoints/CONJECTURAL_CLOSURE_JUNCTION.md
+    CJ01 fourth-power action; CJ02 reciprocal record charge
+  endpoints/EHRENFEST_T3_PHYSICAL_INDEX.md
+    historical stopped commutator theorem and scope
+  endpoints/subspines/EH01.md, EH02.md, EH04.md
+    normalized generator, expectation and integrated flux
+  docs/QUANTUM_EXCLUSION.md
+    QE action, exceptional measure, zero-defect identity
+  Ramanujans_package/B-Tier.txt
+    separate AHVRPNT/RS and quarter-power spine
+  PROJECT_GOAL.txt
+    frozen MMSM goal.
+
+Formalization plan: first RN01--RN04 in a finite Fourier shear
+subspace with explicit normalization; then RN05 and RN09 by
+finite-dimensional operator algebra; then RN07/08 with product
+Gaussian law, Borel measurability and limits. Connect the exact
+Satake and Emperor source signatures using compatible imports only.
+No compatible native dependency audit or exact compiled target
+has yet been supplied; no A-TIERABLE signal is asserted.
+No local Lean/Lake/kernel audit, explicit hashing, new worker
+assignment, CI submission, provider-pin change, native work pass,
+final certification, database admission or theorem-binary publication.
+This is B-Tier text source publication only.
