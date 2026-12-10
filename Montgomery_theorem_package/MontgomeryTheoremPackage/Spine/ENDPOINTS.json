@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.36.0",
+  "version": "3.37.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -278,6 +278,18 @@
           "theorem": "faceLI_and_nonzeroMixingDini_to_exactPairDini",
           "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellExactMixingDini_uncompiled.lean",
           "note": "This route is sharper than the old fixed-log-reserve nonzero-mixing law, but its face input is stronger than the canonical sparse hybrid face endpoint."
+        },
+        "structured_exact_relation_donor": {
+          "name": "PairSumRigidNonzeroMixingDiniDonor",
+          "status": "structured_sufficient_upper_donor_open",
+          "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ZeroPairSumRigidity_uncompiled.lean",
+          "components": [
+            "CanonicalCriticalZeroPairSumRigid",
+            "CriticalHighShellNonzeroMixingDiniLaw"
+          ],
+          "theorem": "pairSumRigidNonzeroMixingDiniDonor_to_upper",
+          "interpretation": "Only exact pair-sum/Sidon rigidity is needed for collisions; all quantitative upper difficulty is then in nonzero-frequency mixing at the exact Dini scale.",
+          "strength_note": "CanonicalCriticalZeroPairSumRigid is qualitative and much weaker than any quantitative LI donor."
         }
       },
       "face_sector": {
@@ -707,6 +719,7 @@
     "wa07_canonical_diagonal": "prepared_source_exact_equivalence_uncompiled",
     "wa07_canonical_diagonal_capstone": "prepared_source_theorem_body_uncompiled",
     "wa07_face_mass_carrying_gm_factorization": "prepared_source_theorem_bodies_uncompiled",
-    "wa07_upper_exact_mixing_dini_split": "prepared_source_theorem_bodies_uncompiled"
+    "wa07_upper_exact_mixing_dini_split": "prepared_source_theorem_bodies_uncompiled",
+    "wa07_upper_pair_sum_rigidity_donor": "prepared_source_theorem_bodies_uncompiled"
   }
 }
