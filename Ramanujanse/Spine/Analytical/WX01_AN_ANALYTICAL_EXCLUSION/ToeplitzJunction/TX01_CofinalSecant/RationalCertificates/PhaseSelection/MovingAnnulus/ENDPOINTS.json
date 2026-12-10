@@ -1,0 +1,111 @@
+{
+  "schema": "ramanujanse-tx01-moving-annulus-b-tier-v1",
+  "branch": "main",
+  "sourceBasis": "bd5cfa82f90ed955a9a7002720becea81a8ac87a",
+  "publicationBase": "3b3378339af2feed041a4815fbee3c7fd5d82ceb",
+  "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "providerPinAdopted": false,
+  "localGoal": "RAMANUJAN_TO_STRONG_COMMUTATOR_BOUND",
+  "classification": "B_TIER_LOCAL_CONSTRUCTION_AND_CRITICAL_OBSTRUCTION_ROOT_OPEN",
+  "compiledDonorSource": "f4e80061e1a3fdb23b97425b4910ec9c7d034803",
+  "compiledDonorReceipt": "../../../../R9_NATIVE_WORK_PASS.json",
+  "mainDerivedEndpoint": "TXC30",
+  "mainStatement": "At a positive terminal production state, a moving annulus satisfies W(P_annulus u)>=Z(u)/2+gamma*(1+e)^2.",
+  "localConstruction": "Genuine real solenoidal annular fields with E=O(lambda^-1), e comparable to lambda, W-Z>=c lambda^3, actual local growth over tau0/lambda^2; arithmetic-oriented perturbation law preserves its uncentered Gram second moment.",
+  "criticalObstruction": "By ESS local regularity, every finite maximal periodic front has limsup E*e=infinity. A bounded rescaled profile iteration cannot close TX01.",
+  "strongerAnnulus": "On a hypothetical SSCB terminal front there are disjoint moving annuli with positive signed production and critical Sobolev norm tending to infinity.",
+  "literature": [
+    {
+      "authors": "Escauriaza, Seregin, Sverak",
+      "title": "L3,infinity-solutions of the Navier-Stokes equations and backward uniqueness",
+      "year": 2003,
+      "doi": "10.1070/RM2003v058n02ABEH000609",
+      "theorem": "1.4 (local criterion)",
+      "evidenceScope": "Primary text inspected; PDF screenshot request redirected. Paper-level local periodic adapter only."
+    }
+  ],
+  "remainingResearchEdge": "TXC24",
+  "alternateIndex": "TXC36",
+  "rootATierabilityAssessment": "NOT_YET_A_TIERABLE",
+  "intermediateCandidates": [
+    "TXC30"
+  ],
+  "endpoints": [
+    {
+      "id": "TXC30",
+      "title": "Moving annulus signed production and critical mass lower bound",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "WA02",
+        "TXC18 cubic gradient identity",
+        "Sobolev and Parseval inequalities"
+      ]
+    },
+    {
+      "id": "TXC31",
+      "title": "Existence of annular high-scale initial fields with positive net production",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "SA02",
+        "compactly supported vector potential localization",
+        "Fourier annular approximation and Riemann sums"
+      ]
+    },
+    {
+      "id": "TXC32",
+      "title": "True short-time local Galerkin growth blocks and arithmetic Gram-oriented perturbations",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC31",
+        "TXC13",
+        "R9 TJ_ARITHMETIC_HALF_SMOOTHED_BOUNDS",
+        "uniform expanding-torus local H2 mild theory"
+      ]
+    },
+    {
+      "id": "TXC33",
+      "title": "Periodic finite maximal front implies unbounded critical norm and energy-enstrophy product",
+      "status": "DERIVED_ON_PAPER_LITERATURE_DEPENDENT",
+      "dependencies": [
+        "ESS 2003 Theorem 1.4",
+        "periodic pressure estimate",
+        "H1 continuation"
+      ]
+    },
+    {
+      "id": "TXC34",
+      "title": "Simultaneous positive annular production and divergent critical mass along disjoint-band sequence",
+      "status": "DERIVED_ON_PAPER_LITERATURE_DEPENDENT",
+      "dependencies": [
+        "TXC30",
+        "TXC33",
+        "R9 TJ_TERMINAL_CLOCK_BOUND"
+      ]
+    },
+    {
+      "id": "TXC35",
+      "title": "Cofinal bounded-profile and bounded-metric-transfer obstruction",
+      "status": "DERIVED_ON_PAPER_LITERATURE_DEPENDENT",
+      "dependencies": [
+        "TXC02-TXC04",
+        "TXC32",
+        "TXC33",
+        "R9 arithmetic form bounds"
+      ]
+    },
+    {
+      "id": "TXC36",
+      "title": "Actual arithmetic supplies sustained multiscale physical growth",
+      "status": "OPEN_RESEARCH_EDGE",
+      "dependencies": [
+        "TXC24"
+      ]
+    }
+  ],
+  "newCustomAxioms": 0,
+  "newLeanSource": false,
+  "newNativeWorkPass": false,
+  "checkerImplementationCreated": false,
+  "rootClosed": false,
+  "finalCertification": false
+}

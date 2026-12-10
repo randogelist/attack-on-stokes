@@ -109,6 +109,16 @@
       "remaining": "TXC24",
       "qualification": "Finite matrix rigidity and positive bounded approximate-intertwining gap exclude universal linear conjugacy; not the trajectory-specific arithmetic transfer.",
       "rootClosed": false
+    },
+    {
+      "id": "TXC30",
+      "path": "MovingAnnulus/B-Tier.txt",
+      "index": "MovingAnnulus/ENDPOINTS.json",
+      "status": "DERIVED_ON_PAPER_LOCAL_CONSTRUCTION_AND_RESTRICTIONS",
+      "statement": "At a positive terminal production state, a moving annulus satisfies W(P_annulus u)>=Z(u)/2+gamma*(1+e)^2.",
+      "remaining": "TXC24",
+      "qualification": "Local growth blocks and oriented Gram perturbations exist, but bounded critical profiles cannot close the terminal obstruction; ESS adapter is paper-level.",
+      "rootClosed": false
     }
   ]
 }

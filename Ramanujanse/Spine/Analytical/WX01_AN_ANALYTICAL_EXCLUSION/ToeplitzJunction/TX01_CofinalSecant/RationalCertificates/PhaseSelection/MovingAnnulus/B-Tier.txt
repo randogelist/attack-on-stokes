@@ -1,0 +1,424 @@
+RAMANUJANSE | TX01 — MOVING ANNULUS PRODUCTION AND LOCAL GROWTH BLOCKS
+Branch main | B-Tier
+Inspected source bd5cfa82f90ed955a9a7002720becea81a8ac87a
+Publication base 3b3378339af2feed041a4815fbee3c7fd5d82ceb
+Provider observed 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Frozen local root: R14 -> exists nu>0, StoppedCommutatorBound(nu).
+Downstream: not NSE_B_T3. The global MMSM goal is unchanged.
+
+Classification: derived annular production estimates, genuine local
+growth blocks, and a critical-norm obstruction to bounded-profile
+iteration. The last obstruction invokes a proved literature theorem,
+not a new conjectural premise. Original TX01 remains open.
+No Lean execution, checker run, new native pass or certification.
+
+INDEX
+TXC30  Moving-annulus lower bound for signed physical production.
+TXC31  Nonempty annular growth-profile class at arbitrarily large scales.
+TXC32  True local Galerkin growth blocks and oriented Gram perturbations.
+TXC33  Periodic finite-front critical-norm obstruction (ESS literature).
+TXC34  Simultaneous annular production and divergent critical mass.
+TXC35  No cofinal bounded-profile iteration; bounded Gram transfer limit.
+TXC36  OPEN: actual arithmetic supplies sustained multiscale growth.
+
+======================================================================
+TXC30 — MOVING-ANNULUS PRODUCTION
+======================================================================
+
+Use the angular torus (R/(2*pi Z))^3, unit viscosity, normalized Haar
+measure, and the exact native Euclidean Fourier cutoff after the
+TXC13 rescaling. All fields are real solenoidal and mean zero.
+Let A=-Delta, E=||u||_2^2, e=||grad u||_2^2/2, Z=||Au||_2^2 and
+W=-<Au,P_sigma((u dot grad)u)>. Along actual unforced solutions
+and actual finite Galerkin solutions, E'=-4e and e'=W-Z.
+Suppose at a smooth state
+  W-Z >= gamma(1+e)^2, gamma>0.                        (30.1)
+Then E,e,Z are strictly positive. By Cauchy-Schwarz, Z>=4 e^2/E.
+
+The trilinear form
+  T(a,b,c)=-sum_(i,j,k) integral
+        (partial_i a_j)(partial_i b_k)(partial_k c_j)
+satisfies W(u)=T(u,u,u) by integration by parts. Its integrand in
+absolute value is bounded by the product of the three Frobenius
+gradient norms. For any L>=1, put l=P_(|k|<=L)u and h=u-l.
+Expanding the difference of the two cubic values by telescoping
+gives three terms, each with a gradient of l and two factors
+whose L2 gradient norms are <=sqrt(2e). Thus
+  |W(u)-W(h)| <= 6e ||grad l||_infinity
+                <= C1 L^(5/2) sqrt(E) e.                (30.2)
+The last estimate is elementary Fourier Cauchy-Schwarz:
+the number of integer modes of magnitude <=L is <=27 L^3,
+and each squared derivative multiplier is <=L^2.
+
+For U>L let b=P_(L<|k|<=U)u and r=h-b. The mean-zero
+Sobolev inequality and Holder interpolation give
+  ||grad r||_3 <= C ||grad r||_2^(1/2)||Ar||_2^(1/2)
+                 <= C U^(-1/2) Z^(1/2).
+For h or b, ||grad h||_3,||grad b||_3
+  <= C (2e)^(1/4) Z^(1/4).
+Another cubic telescoping expansion gives
+  |W(h)-W(b)| <= C2 sqrt(e/U) Z.                        (30.3)
+Both bounds hold uniformly in the Galerkin cutoff; the
+signed cubic pairing at any retained state is the same
+whether convection is first projected or not.
+
+Also the usual critical Sobolev pairing gives
+  |W(u)| <= ||Au||_2 ||u||_3 ||grad u||_6
+          <= C_* ||u||_(dot H^(1/2)) Z.
+Consequently (30.1) implies ||u||_(dot H^(1/2))>=1/C_*.
+Parseval Cauchy-Schwarz gives
+  ||u||_(dot H^(1/2))^2 <= sqrt(2 E e),
+hence E e >= 1/(2 C_*^4).
+
+Choose
+  L=c1 (e/E^(3/2))^(2/5), U=c2 e,
+with c1>0 sufficiently small and c2>0 sufficiently large.
+The preceding product lower bound ensures L<U after choosing
+c2 larger than c1*(2 C_*^4)^(3/5). For large e on an
+energy-bounded family, L>=1. Choose c1^(5/2) C1<=1 and
+c2>=16 C2^2; then (30.2),(30.3) are each <=Z/4.
+More generally any smaller L>=1 or larger U works.
+It follows that
+  W(b) >= Z/2+gamma(1+e)^2,                            (30.4)
+  ||b||_(dot H^(1/2)) >= 1/(2 C_*).                    (30.5)
+For (30.5) use the critical pairing bound on b and Z(b)<=Z(u).
+The statement concerns production by the restricted field b,
+not an assertion that the full evolution closes on the annulus.
+In the original unit torus frequency constants change by 2*pi;
+TXC13 gives the exact coordinate correspondence.
+No use of R14 is needed for this necessary physical estimate.
+
+======================================================================
+TXC31 — GENUINE HIGH-SCALE ANNULAR INITIAL STATES
+======================================================================
+
+We show that local positive signed production on high annuli
+is attainable, with small kinetic energy. This is an existence
+theorem for instantaneous states and short actual finite flows,
+not a singularity construction.
+
+First construct a real divergence-free Schwartz field f on R^3
+whose Fourier transform is smooth and supported in
+  0<a<=|xi|<=b<infinity,
+and with W_R(f)-Z_R(f)>0. Here R subscripts mean ordinary
+Lebesgue integrals, not normalized torus integrals.
+Use the explicit angular periodic seed of SA02, with A=B=C=1:
+  u0(x,y,z)=(sin y,0,cos x+sin x sin y).
+Its periodic mean of W is 1/4>0. Because its Fourier support
+is finite, nonzero and solenoidal it has a bounded smooth
+periodic vector potential Psi with curl Psi=u0; on each
+nonzero mode take Psi_k=i k cross (u0)_k/|k|^2.
+
+Choose a smooth cutoff chi_R equal to one on the cube
+[-2*pi*R,2*pi*R]^3 for positive integer R, supported within
+a fixed-width enlargement, with derivatives of orders <=2
+uniformly bounded in R. Put f_R=curl(chi_R Psi).
+It is real, compactly supported, smooth and solenoidal.
+On the inner cube its W integrand is exactly that of u0,
+with total positive contribution (4*pi*R)^3/4. The boundary
+shell has volume O(R^2) and the gradients of f_R are uniformly
+bounded. Therefore W_R(f_R)>0 for sufficiently large R.
+
+Fix one such f_R. Apply a smooth even Fourier cutoff supported
+away from zero and infinity, tending pointwise to one away
+from zero as its annulus expands. The resulting Schwartz
+fields converge to f_R in H^2(R^3) by dominated convergence.
+W_R is continuous in H^2 by the L-infinity and L2 derivative
+pairing. Thus one such annular field g has W_R(g)>0.
+Multiply by a fixed positive amplitude K>Z_R(g)/W_R(g);
+f=K g has the required positive margin.
+
+For lambda>=1 define the actual angular-torus Fourier polynomial
+  a_lambda(x)=lambda sum_(m in Z^3) f(lambda(x+2*pi*m)).
+The sum converges smoothly by Schwartz decay. With the convention
+hat f(xi)=integral_R^3 f(y) exp(-i xi dot y) dy,
+its Fourier coefficients are
+  (a_lambda)_k=(2*pi)^(-3) lambda^(-2) hat f(k/lambda).
+The support lies in a lambda<=|k|<=b lambda. It has no zero
+mode, has reality symmetry, and is exactly solenoidal.
+Let c=(2*pi)^3. Fourier Riemann sums give
+  lambda E(a_lambda) -> E_R(f)/c,
+  e(a_lambda)/lambda -> e_R(f)/c,
+  Z(a_lambda)/lambda^3 -> Z_R(f)/c,
+  W(a_lambda)/lambda^3 -> W_R(f)/c.                    (31.1)
+For the cubic limit use the gradient trilinear form:
+the sum is over k,l,m with k+l+m=0, and after the
+derivative and coefficient scaling it is a Riemann sum
+on the six-dimensional (k/lambda,l/lambda) lattice.
+The summand is continuous with compact support; its
+Lebesgue integral is the Fourier representation of W_R.
+The normalization ratio is 1/c, just as in the quadratic
+limits. No approximation to an evolution is used here.
+
+In particular for all sufficiently large lambda there are
+fixed positive constants c_e,C_e,c_D,C_E such that
+  E(a_lambda)<=C_E/lambda,
+  c_e lambda<=e(a_lambda)<=C_e lambda,
+  W(a_lambda)-Z(a_lambda)>=c_D lambda^3.
+The normalized initial production is at least c0 lambda.
+These are real fields in the literal finite Galerkin space
+whenever the physical cutoff N>=b lambda. They saturate
+the scale order U=O(e) of the preceding necessary bound.
+Their initial H1 norms grow with lambda, so selecting these
+states independently as TXC04 initial data would violate
+the uniform initial H1 budget.
+
+======================================================================
+TXC32 — TRUE LOCAL BLOCKS, INCLUDING ORIENTED GRAM PERTURBATIONS
+======================================================================
+
+Use the rescaled torus T_lambda=(R/(2*pi*lambda Z))^3 with
+unnormalized Lebesgue measure. For a state u on the angular
+torus define
+  ||u||_(lambda,s)^2 =
+       c lambda sum_k (1+|k|^2/lambda^2)^s |u_k|^2.
+This is exactly the H^s norm squared of the rescaled field
+w(y)=lambda^(-1)u(y/lambda) on T_lambda.
+The actual rescaled time is tau=lambda^2 t. For its physical
+observables with unnormalized volume,
+  E_w=c lambda E_u,
+  e_w=c e_u/lambda,
+  Z_w=c Z_u/lambda^3, W_w=c W_u/lambda^3.               (32.1)
+The unforced equation remains viscosity-one NSE, or the same
+projected Galerkin equation with frequency k/lambda.
+
+The seeds of TXC31 have uniformly bounded rescaled H^3 norms
+by their finite Fourier support and (31.1). They have
+e_w>=b0>0 and W_w-Z_w>=d0>0 uniformly for sufficiently large
+lambda. More generally consider the class of initial states
+with those bounds and ||u||_(lambda,3)<=R, for fixed R,b0,d0.
+The class may include Fourier tails, not merely one template.
+
+Uniform local theory: H^2(T_lambda) is a Banach algebra with
+constant independent of lambda>=1. One proof uses the Fourier
+coefficient l1 estimate and
+  (2*pi*lambda)^(-3) sum_k (1+|k|^2/lambda^2)^(-2) <= C.
+The sum bound follows by comparison of lattice shells with
+the integrable weight on R^3. Weighted convolution and
+(1+|xi+eta|^2)<=2[(1+|xi|^2)+(1+|eta|^2)] then give the
+algebra bound; the same l1 estimate gives H^2 -> L-infinity.
+The heat--Leray divergence multiplier has H^2 operator bound
+C tau^(-1/2), independently of lambda and N. The orthogonal
+Fourier projection has norm <=1 in these spaces.
+
+Thus the mild map on a uniform H^2 ball is contractive on
+a sufficiently short common interval [0,tau0], for actual
+finite projected flows and for the ordinary local PDE.
+Initial H^3 bounds imply the uniform heat-continuity estimate
+  ||(exp(-tau A)-I)w0||_H2 <= sqrt(tau) ||w0||_H3,
+and the nonlinear Duhamel term has H^2 norm <=C_R sqrt(tau).
+Here use |1-exp(-x)|<=sqrt(x).
+The maps W,Z,e are uniformly continuous on bounded H^2
+balls, using the L-infinity embedding and L2 pairing.
+Choose tau0 small enough, depending only on R,b0,d0, so that
+the true reference solution satisfies
+  ||w||_H2<=R', e_w>=b0/2, W_w-Z_w>=d0/2
+throughout this interval. Finite ODE uniqueness identifies
+the reference path with the actual Galerkin solution.
+
+The same contraction proof gives uniform H^2 Lipschitz
+dependence with factor <=2 on a possibly smaller common interval
+for data in a fixed small H^2 neighborhood. By decreasing
+that neighborhood radius eta>0, all perturbed solutions have
+e_w>=b0/4, W_w-Z_w>=d0/4, and ||w||_H2<=R''.
+In physical angular coordinates this gives, throughout
+the actual interval [0,tau0/lambda^2],
+  e_u>=c' lambda,
+  (W_u-Z_u)/(1+e_u)^2>=gamma0 lambda                  (32.2)
+for constants c',gamma0>0 independent of lambda and cutoff.
+This proves an actual local growth block, not only initial signs.
+In particular its enstrophy increases by at least a constant
+times lambda over that interval.
+
+A finite arithmetic-weighted orientation is possible at each
+such scale. Fix a real L2-orthonormal coordinate basis of the
+annular state space of TXC31, dimension D, and any actual local
+Satake packet under R14. The R9 half-smoothed matrix G of
+size D has spectrum in [1/3,3]. Let Y be uniform on the real
+unit ball of dimension D, let eps be an independent random
+sign, and choose
+  X=eps a_lambda + sigma_lambda G^(1/2)Y,
+  sigma_lambda=kappa/sqrt(lambda)
+with sufficiently small fixed kappa>0. This specifies actual
+real solenoidal finite fields in the chosen coordinates.
+The perturbation has rescaled H^3 norm bounded by
+sqrt(c)*(1+b^2)^(3/2)*sqrt(3)*kappa, by the annular support.
+Choose kappa so that every plus perturbation lies in the
+uniform positive local-block neighborhood, and every minus
+perturbation in its sign reversal. W is odd, and on the
+positive neighborhood is strictly positive.
+Define X^+=sign(W(X))*X (use any convention at zero).
+Then X^+ lies in the positive neighborhood almost surely.
+All even observables are preserved, in particular the exact
+uncentered second moment
+  E[X^+ (X^+)^T]=a_lambda a_lambda^T
+                    +sigma_lambda^2 G/(D+2).           (32.3)
+This follows from E[Y]=0 and E[YY^T]=I/(D+2).
+The oriented law has positive cubic production and every
+sample supplies a true local growth block as above.
+
+The orientation is imposed using the physical cubic W.
+The arithmetic Gram controls the perturbation metric; it
+does not determine the sign or the deterministic evolution.
+The construction is valid with any uniformly bounded PSD
+Gram in place of G. It shows local phase feasibility but
+does not establish the full R14-specific transfer.
+
+======================================================================
+TXC33 — LITERATURE CALIBRATION: FINITE FRONTS REQUIRE UNBOUNDED
+         CRITICAL NORM AND ENERGY-ENSTROPHY PRODUCT
+======================================================================
+
+Use the proved local regularity theorem of L. Escauriaza,
+G. Seregin and V. Sverak, Russian Mathematical Surveys 58:2
+(2003), 211-250, Theorem 1.4, DOI
+https://doi.org/10.1070/RM2003v058n02ABEH000609 .
+Primary theorem text inspected; a requested PDF screenshot
+redirected to the publisher portal. This is a literature
+input, not a new conjectural assumption or a native import.
+
+In the local theorem, finite local energy, pressure in
+L^(3/2), the distributional NSE and velocity bounded in
+L^infinity_t L^3_x on a space-time cylinder imply bounded
+Holder velocity on a smaller cylinder up to its top time.
+It applies to the periodic problem by local lifting, not
+by pretending a periodic extension has finite global
+R^3 energy.
+
+Indeed take any hypothetical finite maximal smooth periodic
+front with lifetime T. If sup_(s<t<T)||u(t)||_3<infinity
+for some positive s, the local energy bounds follow from the
+periodic energy identity. The mean-zero pressure is determined
+by -Delta p=partial_i partial_j(u_i u_j). The periodic
+Calderon-Zygmund bound gives
+  ||p(t)||_(3/2)<=C||u(t)||_3^2,
+so local pressure integrability holds. Apply the local ESS
+theorem on finitely many spatial cylinders ending at T,
+chosen within the smooth positive-time tail, to bound
+||u(t)||_infinity near T. The elementary pairing
+|W|<=||Au||_2 ||u||_infinity ||grad u||_2 and Young then
+give a Gronwall H1 bound, contradicting maximality and the
+ordinary H1 continuation theorem.
+
+Consequently any finite maximal front obeys
+  limsup_(t->T-) ||u(t)||_3=infinity,
+  limsup_(t->T-) ||u(t)||_(dot H^(1/2))=infinity.
+Since ||u||_(dot H^(1/2))^2<=sqrt(2Ee), we obtain
+  limsup_(t->T-) E(t)e(t)=infinity.                     (33.1)
+Only the upper-limit form is needed. No assertion about a
+limit of the product is made. This is a derived corollary
+of the cited established criterion and elementary Sobolev
+estimates, not a claimed new proof of ESS or a native theorem.
+
+======================================================================
+TXC34 — SIMULTANEOUS SIGNED ANNULUS AND UNBOUNDED CRITICAL MASS
+======================================================================
+
+For a hypothetical finite front satisfying the positive
+terminal production margin (30.1), e(t)->infinity by the
+terminal clock bound of TJ_TERMINAL_CLOCK_BOUND (and the
+angular rescaling). Put Q(t)=||u(t)||_(dot H^(1/2))^2.
+By TXC33 there is a sequence t_j->T with Q(t_j)->infinity.
+On that sequence choose
+  L_j=min(c1 (e(t_j)/E(t_j)^(3/2))^(2/5),
+                Q(t_j)/(4 E(t_j))),
+  U_j=c2 e(t_j).
+For large j both entries of the minimum tend to infinity,
+because E(t_j)<=E0 and e,Q tend to infinity. In particular
+L_j>=1, and TXC30 ensures L_j<U_j. Use
+b_j=P_(L_j<|k|<=U_j)u(t_j). The preceding signed production
+lower bound continues to hold since the lower cutoff is
+only decreased. Moreover the low critical mass squared is
+<=L_j E(t_j)<=Q(t_j)/4 and the high mass squared is
+<=2e(t_j)/U_j=2/c2. Orthogonality yields
+  ||b_j||_(dot H^(1/2))^2 >= 3Q(t_j)/4-2/c2 -> infinity,
+  W(b_j) >= Z(u(t_j))/2+gamma(1+e(t_j))^2.              (34.1)
+After a further subsequence the annuli can be made disjoint
+by choosing L_j greater than the preceding upper cutoff.
+Thus the necessary dynamics cannot be supplied by a
+sequence of annular profiles all having bounded critical mass.
+This combines the physical sign margin with actual divergence
+of the critical norm, not merely a positive lower bound.
+
+======================================================================
+TXC35 — LIMITATION OF LOCAL BLOCK ITERATION AND ARITHMETIC METRICS
+======================================================================
+
+A chain of the uniformly bounded rescaled profiles of TXC32
+cannot provide the desired terminal singular front. In fact
+if an actual candidate solution stays within the bounded
+rescaled H^2 class throughout all its successive blocks, then
+by (32.1) E_u e_u=E_w e_w/c^2 is uniformly bounded,
+contradicting (33.1) at a finite maximal endpoint. Equivalently
+the critical L^3 norm is scale invariant and uniformly bounded.
+This is why existence of individual growth blocks does not
+establish a realizable infinite cascade. No claim is made
+that arbitrary joins of those blocks solve the physical ODE.
+
+There is also a cofinal finite-trial version. Fix B,gamma,K>0.
+Consider only true finite Galerkin trials of TXC01 with initial
+H1 norm <=B and E_n(t)e_n(t)<=K until the first hit of level j
+(or horizon 1/gamma if no hit). If the costs tend to zero
+cofinally, TXC02-TXC04 yield an H1 mild solution and its finite
+maximal lifespan. On every compact preterminal slab the
+preceding maximum is bounded, so the first-hit restriction
+is eventually inactive there. The convergence in TXC03 gives
+E(t)e(t)<=K for every positive preterminal t. This contradicts
+TXC33. Hence the restricted trial class has a positive
+cofinal defect gap. There is no computed numerical gap.
+The uniform bound must apply to the entire pre-hit trajectory,
+not just its initial or final snapshots.
+
+Under R14 the half-smoothed G has uniformly bounded norm
+and inverse norm, each at most 3. If one uses G^(1/2) or
+G^(-1/2) as an operator in a chosen isometric realization of
+physical critical Sobolev coordinates, it changes the critical
+norm by at most sqrt(3). A bounded number of such operations
+on uniformly bounded critical inputs therefore cannot
+produce the divergent annular mass (34.1).
+This is an elementary metric limitation, not a canonical
+arithmetic identification of those physical coordinates.
+It does not exclude increasing numbers of operations,
+unbounded input profiles, nonlinear transforms, or genuinely
+trajectory-dependent selection.
+
+======================================================================
+TXC36 — REMAINING ARITHMETIC WORK
+======================================================================
+
+R14 still has to supply one actual cofinal family of physical
+trials with a fixed initial H1 budget and the sustained positive
+secant margin. TXC31-TXC32 show that individual high-scale
+positive local blocks, including oriented Gram perturbations,
+exist. TXC33-TXC35 prove that the bounded-critical-profile
+version cannot simply be repeated to close the target.
+A valid route must account for unbounded critical mass and
+the true inter-scale evolution, not only local phase feasibility.
+
+No arithmetic estimate deriving the actual trajectory-specific
+transition between growth regimes has been found. The previous
+TXC24 and frozen TX01 remain open. No new axiom is added.
+
+Source anchors (exact inspected revision):
+  ../B-Tier.txt: TXC18-TXC24, cubic representation and phase filter.
+  ../MatrixRigidity/B-Tier.txt: TXC25-TXC29.
+  ../../B-Tier.txt: TXC13-TXC16, angular rescaling and actual finite ODE.
+  ../../../B-Tier.txt: TXC01-TXC04, cofinal compactness receiver.
+  ../../../../R9_NATIVE_WORK_PASS.json:
+    exact donor source f4e80061e1a3fdb23b97425b4910ec9c7d034803,
+    TJ_ARITHMETIC_HALF_SMOOTHED_BOUNDS and terminal receiver.
+  Ramanujanse/Spine/SA02_TRANSFER_NO_GO/B-Tier.txt:
+    explicit angular 2D3C positive-production seed.
+  Ramanujanse/Spine/WA02_CANONICAL_COMMUTATOR/B-Tier.txt:
+    actual projected convection and energy/enstrophy law.
+  ESS, Russian Math. Surveys 58:2 (2003), Theorem 1.4, p.214:
+    https://doi.org/10.1070/RM2003v058n02ABEH000609
+    Local regularity criterion; periodic application as in TXC33.
+
+TXC30 is an independent elementary A-Tierability candidate.
+TXC31-TXC32 are derived paper-level construction lemmas;
+TXC33-TXC35 additionally require a compatible native ESS
+local theorem and periodic adapter for full formalization.
+The primary root remains NOT YET A-TIERABLE.
+No new Lean source, compilation, native evidence, checker,
+final certification, database admission, goal or pin change.
