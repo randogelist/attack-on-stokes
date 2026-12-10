@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.31.0",
+  "version": "3.32.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -404,7 +404,6 @@
         "DiniPairSumToActualWA04Port",
         "CriticalZeroSupportToFaceCoreLimits",
         "QuantitativeChenFaceCoreCompatiblePort",
-        "ChenLocalizationFitsFaceBlock",
         "Li81SplineTwoFaceReceiver"
       ],
       "theoremic_now": [
@@ -412,7 +411,8 @@
         "FaceLowerCriticalScaleCalibrationCofinal via faceLowerCriticalScaleCalibrationCofinal",
         "FaceNegativeTripleCriticalScaleCalibrationCofinal via faceNegativeTripleCriticalScaleCalibrationCofinal",
         "ChenFixedBudgetErrorAntitone via chenFixedBudgetErrorAntitone",
-        "ChenFixedBudgetChoice via chenFixedBudgetChoice"
+        "ChenFixedBudgetChoice via chenFixedBudgetChoice",
+        "ChenLocalizationFitsFaceBlock from FaceCoreAsymptotics via faceCoreAsymptotics_to_chenLocalizationFits"
       ],
       "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryDiniDiagonalCapstone_uncompiled.lean"
     }
@@ -504,7 +504,9 @@
     "wa07_upper_terminal_index": "prepared_theorem_body_uncompiled",
     "wa07_positive_cofinal_scale": "prepared_theorem_body_uncompiled",
     "wa07_negative_cofinal_scale": "prepared_theorem_body_uncompiled",
-    "wa07_dini_diagonal_support_external_fields": 7,
-    "wa07_chen_budget_choice": "prepared_theorem_body_uncompiled"
+    "wa07_dini_diagonal_support_external_fields": 6,
+    "wa07_chen_budget_choice": "prepared_theorem_body_uncompiled",
+    "wa07_chen_localization_from_core_asymptotics": "prepared_theorem_body_uncompiled",
+    "wa07_face_core_dimension_bound": "prepared_theorem_body_uncompiled"
   }
 }
