@@ -15,6 +15,7 @@ namespace WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 /-- Theorem-port support for the fixed-budget Chen reduced route. -/
 structure ActualWA07ChenSupport (hRH : RiemannHypothesis) : Type where
   zeroCountPort : ClassicalZeroCountPort
+  squareMassPort : CriticalZeroSupportToHighShellSquareMass
   coreLimits : CriticalZeroSupportToFaceCoreLimits
   reproduction : FlexibleFourthLocalReproductionPort
   terminal : FlexibleFourthSupToActualTailPort hRH
@@ -43,7 +44,7 @@ theorem actualWA07_chen_upper_to_WA01
   let Z : CriticalZeroCountSupport :=
     criticalZeroCountSupport_of_classicalPort S.zeroCountPort hRH
   have hSq : CriticalHighShellSquareMassLaw :=
-    criticalZeroSupport_to_highShellSquareMass Z
+    criticalZeroSupport_to_highShellSquareMass S.squareMassPort Z
   have hWA04 :=
     pairSumFlexible_to_actual_WA04
       hRH Z hSq S.reproduction S.terminal hUpper
