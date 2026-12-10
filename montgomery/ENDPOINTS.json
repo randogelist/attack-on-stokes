@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-montgomery-endpoints-v1",
-  "version": "2.12.0",
+  "version": "2.13.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
@@ -351,7 +351,7 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PRIME_CONNECTED_FOURTH_TRANSPORT.md",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_EXPONENT_THRESHOLD.md"
     ],
-    "open_leaf": "WA07_WITNESSED_SINGLE_SCALAR_DEFECT",
+    "open_leaf": "WA07_CANONICAL_DIAGONAL_LAW",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -359,8 +359,8 @@
     },
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "WA07WitnessedSingleScalarLaw",
-    "normal_form": "Exists one nonnegative defect sequence d(n)->0. For each n, d(n) eventually majorizes the canonical upper Dini ratio and controls one fixed face slack with a cofinal family of hybrid sparse GM-or-Chen witnesses.",
+    "equivalent_open_leaf": "WA07CanonicalDiagonalLaw",
+    "normal_form": "Canonical tolerance 1/(n+1): one eventual upper-Dini threshold and, for one fixed slack, a cofinal hybrid sparse face family at each precision index.",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H-EXACT",
@@ -460,6 +460,14 @@
       "fixed_slack_cofinal_height_note": "At each precision index n the face slack is fixed while the witness supplies a cofinal family of heights; this matches the exact face quantifiers.",
       "actual_capstone": "ACTUAL_MONTGOMERY_FROM_WITNESSED_SINGLE_SCALAR_LAW",
       "capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryWitnessedScalarCapstone_uncompiled.lean"
+    },
+    "canonical_diagonal_endpoint": {
+      "name": "WA07CanonicalDiagonalLaw",
+      "status": "preferred_exact_quantifier_level_endpoint_prepared_uncompiled",
+      "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/CanonicalDiagonalWA07_uncompiled.lean",
+      "equivalent_to": "WA07WitnessedSingleScalarLaw and to CriticalHighShellCanonicalDiniRatioLaw ∧ CanonicalFaceCoreSparseHybridScalarLaw",
+      "actual_capstone": "ACTUAL_MONTGOMERY_FROM_CANONICAL_DIAGONAL_LAW",
+      "capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryCanonicalDiagonalCapstone_uncompiled.lean"
     }
   }
 }
