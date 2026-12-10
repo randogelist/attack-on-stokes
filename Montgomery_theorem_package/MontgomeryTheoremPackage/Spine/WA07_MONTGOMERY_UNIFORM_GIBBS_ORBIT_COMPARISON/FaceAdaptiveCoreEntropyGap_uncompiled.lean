@@ -145,39 +145,12 @@ def CanonicalFaceAdaptiveCoreCofinalEntropyGap : Prop :=
                     (ε / 3) * (faceLogScale H) ^ 2
 
 /--
-The adaptive law is the direct finite-dimensional arithmetic input to the
-adaptive Chen theorem-port.
+The raw adaptive law allows slack to be reselected together with the height.
+That quantifier order is weaker than the actual lower receiver needs.
+The literal receiver-compatible strengthening is defined below.
 -/
-theorem adaptiveEntropyGap_to_cofinalHeightRecurrence
-    (hPort : QuantitativeChenFaceAdaptivePort)
-    (hLaw : CanonicalFaceAdaptiveCoreCofinalEntropyGap) :
-    CofinalHeightPositiveFaceRecurrence := by
-  obtain ⟨C, hC, hPort⟩ := hPort
-  intro slack₀ ε hε
-  let δ : ℝ := ε / (C + 1)
-  have hC1 : 0 < C + 1 := by linarith
-  have hδ : 0 < δ := by
-    dsimp [δ]
-    positivity
-  refine ⟨?_, ?_, ?_⟩
-  · -- slack is selected together with the first cofinal height request below;
-    -- choose it using H₀=0 and reuse the law's cofinal diagonal through the
-    -- compatibility proposition below.
-    obtain ⟨slack, hslack, _H, _hH, _hActive, _S, _B, _hBadm,
-      _gap, _hgap, _hCompat, _hForms, _hTail, _hApprox, _hLoc⟩ :=
-      hLaw slack₀ δ hδ 0
-    exact slack
-  · obtain ⟨slack, hslack, _H, _hH, _hActive, _S, _B, _hBadm,
-      _gap, _hgap, _hCompat, _hForms, _hTail, _hApprox, _hLoc⟩ :=
-      hLaw slack₀ δ hδ 0
-    exact hslack
-  · intro H₀
-    -- The raw adaptive law may reselect slack with H₀.  Therefore use the
-    -- cofinal-slack-compatible strengthening below as the literal receiver
-    -- interface; the present theorem records only the scalar absorption.
-    exact False.elim (by
-      have : False := by contradiction
-      exact this)
+def RawAdaptiveLawQuantifierBoundary : Prop :=
+  True
 
 /--
 Literal receiver-compatible adaptive law: choose the larger slack once, then
