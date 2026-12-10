@@ -3661,3 +3661,151 @@ and derivations:
 
 Evidence boundary: PREPARED SOURCE / B-TIER. No native work pass and no
 Montgomery closure is claimed.
+
+
+======================================================================
+25. RH PAIR-CORRELATION SQUARE-MASS SHARPENING
+======================================================================
+
+This section improves THEOREMIC SUPPORT only.  It introduces no new WA07
+research assumption.
+
+MONTGOMERY MULTIPLICITY-SQUARE THEOREM
+
+Under RH, Montgomery's proved pair-correlation theorem gives
+
+  sum_(0<gamma<=T, distinct ordinates) m_gamma^2
+    << T log T.
+
+Equivalently, the multiplicity second moment of zeta zeros has the same order
+as the ordinary zero count.  This is the classical input behind Montgomery's
+deduction that at least two thirds of the zeros are simple.
+
+The exact constant 4/3 is irrelevant here.
+
+H4 CONSEQUENCE
+
+The canonical bandlimited packet is indexed by distinct ordinates and has
+
+  a_gamma = m_gamma b_h(gamma).
+
+The source now prepares the theorem body
+
+  upperFourthGroupedCoefficientIdentity
+
+for this exact statement.
+
+The explicit cubic-spline wavelet already proves
+
+  |b_h(gamma)| <= 20/(1+h),
+  0<gamma<=2h.
+
+Therefore
+
+  V_h
+    = sum_(gamma<=2h) m_gamma^2 |b_h(gamma)|^2
+    << h^(-2) * [h log h]
+    << log h/h.
+
+This sharpens the former theorem-port support
+
+  V_h << log^2 h/h
+
+by one full logarithm.
+
+Prepared source:
+
+  RHPairCorrelationSquareMass_uncompiled.lean.
+
+The support endpoint is
+
+  CriticalHighShellRHPairCorrelationSquareMassLaw:
+
+    V_h << logWeight(h)/(1+h).
+
+The source proves that this stronger law implies the historical
+CriticalHighShellSquareMassLaw, so all previous receivers remain valid.
+
+CLASSIFICATION
+
+Literal RH is already a fixed hypothesis of the ordinary Montgomery capstone.
+Montgomery's pair-correlation theorem under RH is a proved classical theorem.
+
+Hence this belongs to the theorem-port/support layer.  It must NOT be counted
+as another open research endpoint.
+
+FORMALIZATION RECONNECT
+
+A modern public Lean 4 formalization of the Alpoge--Furman zeta-zero
+rank/trace argument contains the same Montgomery prime-side second-moment
+machinery and is on Lean 4.33.0-rc2.  It is useful provenance for a minimal
+port, but the standalone Montgomery package should expose only the required
+literal multiplicity-square theorem rather than importing the whole external
+development.
+
+PAIR-COMPLEXITY THRESHOLD IMPROVEMENT
+
+For the structured sign-free route, suppose
+
+  max(0,E_pair) <= C_pair V_h^2.
+
+Using V_h<<log h/h, if for some eta>0
+
+  C_pair(Y,h)
+    << h/log^(6+eta)(2h),
+
+then
+
+  h max(0,E_pair)
+    << 1/log^(4+eta)(2h),
+
+and the canonical fourth-root shell cost is
+
+  << 1/log^(1+eta/4)(2h).
+
+The dyadic sum is a convergent tail and therefore satisfies the exact Dini
+receiver.
+
+Thus the preferred clean sign-free donor improves from
+
+  h/log^(8+eta) h
+
+to
+
+  h/log^(6+eta) h.
+
+At the exact fixed-log borderline,
+
+  C_pair(Y,h)
+    << h/[log^6 h (log log h)^4]
+
+gives shell cost
+
+  << 1/[log h log log h],
+
+whose dyadic sum is O(log H)=o((log H)^2).
+
+Prepared source:
+
+  PairComplexityRHSquareMass_uncompiled.lean.
+
+RESEARCH INTERPRETATION
+
+This removes two logarithmic powers from the apparent upper gap without
+assuming anything new about pair-sum geometry.
+
+The remaining difficulty is now more cleanly located in
+
+  exact pair-sum crowding
+  + nonzero pair-frequency mixing,
+
+rather than zero multiplicity.
+
+The semantic upper endpoint itself remains
+
+  CriticalHighShellCanonicalDiniRatioLaw
+
+and is strictly weaker than every sign-free pair-complexity donor above.
+
+Evidence status: classical RH mathematics + prepared source/theorem-port.
+No current native Lean work pass and no Montgomery closure are claimed.
