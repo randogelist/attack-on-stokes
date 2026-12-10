@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.21.0",
+  "version": "3.19.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -247,7 +247,7 @@
         }
       },
       "face_sector": {
-        "status": "open_logarithmic_kronecker_face_donor_identified",
+        "status": "open_kronecker_logarithmic_face_donor_identified",
         "donor": "CanonicalFaceKroneckerLogarithmicLI",
         "schedule": "epsilon_r=1/[2(r+2)]; log X=T^(1+1/(r+1)); tilt ~ T/log T",
         "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ELI_FACE_DONOR.md",
@@ -256,7 +256,7 @@
         "transport_target": "KroneckerLogarithmicLIToPositiveFaceRecurrence",
         "transport_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceKroneckerTransport_uncompiled.lean",
         "slack_arithmetic_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceSlackArithmetic_uncompiled.lean",
-        "coefficient_budget": "ceil(eta^(-1)*log((N(T)+2)/eta)) = O_eta(log N(T))",
+        "coefficient_budget": "ceil(eta^-1 * log((N(T)+2)/eta)) for each fixed eta in (0,1/2)",
         "bounded_coefficient_note": "Fixed bounded coefficients are insufficient for Lamzouri's sharp lower method.",
         "transport_note": "Direct quantitative Kronecker/torus-box bridge; only an unbounded coefficient cutoff with negligible Fourier entropy is required.",
         "stronger_donor": "CanonicalEffectiveLI",
@@ -264,7 +264,6 @@
         "exponent_schedule": "1 + faceELIEpsilon(slack), strictly below faceTimeExponent(slack)",
         "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/GONEK_MONTGOMERY_KRONECKER_FACE_PORT.md",
         "stronger_donors": [
-          "CanonicalFaceEntropyLimitedLI",
           "CanonicalFaceSlackFiniteScaleLI",
           "CanonicalFaceFiniteScaleLI",
           "CanonicalEffectiveLI"
@@ -272,7 +271,10 @@
         "stronger_chain": "CanonicalEffectiveLI -> CanonicalFaceFiniteScaleLI -> CanonicalFaceSlackFiniteScaleLI + SquareRootFaceScheduleFacts -> CanonicalFaceEntropyLimitedLI",
         "minimal_entropy_condition": "N(H)*log(2Q(H)+1)=o(T^(faceTimeExponent(slack))) for some Q(H)->infinity",
         "literature_port": "QuantitativeKroneckerFacePort",
-        "interval_cost": "8*pi/gap for unscaled zero-ordinate gap"
+        "interval_cost": "8*pi/gap for unscaled zero-ordinate gap",
+        "retired_overweak_diagnostic": "CanonicalFaceEntropyLimitedLI",
+        "retirement_reason": "An arbitrary unbounded cutoff need not dominate the quantitative Kronecker obstruction range eta^-1 log(N/eta).",
+        "minimality_correction": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FACE_KRONECKER_MINIMALITY_CORRECTION.md"
       },
       "stronger_alternate_upper_donor": {
         "name": "CriticalHighShellOffDiagonalLaw",
@@ -372,7 +374,7 @@
     "wa07_h4_connected_aggregate_identity": "prepared_source_only_uncompiled",
     "wa07_h4_literal_prime_aggregate": "prepared_source_only_uncompiled",
     "wa07_h4_distinct_repeated_split": "prepared_source_only_uncompiled",
-    "wa07_face_entropy_limited_li": "prepared_source_only_uncompiled",
+    "wa07_face_entropy_limited_li": "diagnostic_not_active_donor",
     "wa07_face_entropy_kronecker_transport": "b_tier_bridge_target_open",
     "wa07_face_logarithmic_kronecker_li": "prepared_source_only_uncompiled",
     "wa07_face_phase_geometry": "prepared_source_only_uncompiled",
@@ -383,6 +385,7 @@
     "wa07_h4_exact_collision_wick_bound": "prepared_source_theorem_body_uncompiled",
     "wa07_h4_nonzero_pair_mixing": "active_research_normal_form",
     "wa07_h4_square_mass_from_zero_count": "prepared_source_theorem_bodies_uncompiled",
-    "wa07_reduced_actual_capstone": "prepared_source_only_uncompiled"
+    "wa07_reduced_actual_capstone": "prepared_source_only_uncompiled",
+    "wa07_face_kronecker_logarithmic_li": "prepared_source_only_uncompiled"
   }
 }
