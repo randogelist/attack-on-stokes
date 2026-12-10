@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.34.0",
+  "version": "3.35.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -302,7 +302,20 @@
           "Li81SplineTwoFaceReceiver",
           "cofinal scale calibration",
           "prime cofinality"
-        ]
+        ],
+        "structured_sufficient_donor": {
+          "name": "MASS_CARRYING_BOUNDED_INDEPENDENCE",
+          "status": "structured_sufficient_donor_open",
+          "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreMassCarryingIndependent_uncompiled.lean",
+          "exact_cost_identity": "GM cost = 2*omittedMass + (pi^4/8)*retainedMass/M^2 + 2*pi^3*retainedMass/(faceBlockY*gap)",
+          "arithmetic_content": [
+            "choose a sparse retained subset carrying asymptotically all reciprocal face mass",
+            "one common finite coefficient budget M on retained coordinates",
+            "bounded independence of retained coordinates at budget M",
+            "nonzero-form gap Delta with faceBlockY*Delta large"
+          ],
+          "theoremic_support": "PositiveFaceMassUpper and FaceCoreAsymptotics control retained/full mass; GM theorem-port supplies the phase hit."
+        }
       },
       "stronger_alternate_upper_donor": {
         "name": "CriticalHighShellOffDiagonalLaw",
@@ -679,6 +692,7 @@
     "wa07_witnessed_single_scalar": "corrected_exact_quantifier_source_prepared_uncompiled",
     "wa07_witnessed_single_scalar_capstone": "prepared_source_theorem_body_uncompiled",
     "wa07_canonical_diagonal": "prepared_source_exact_equivalence_uncompiled",
-    "wa07_canonical_diagonal_capstone": "prepared_source_theorem_body_uncompiled"
+    "wa07_canonical_diagonal_capstone": "prepared_source_theorem_body_uncompiled",
+    "wa07_face_mass_carrying_gm_factorization": "prepared_source_theorem_bodies_uncompiled"
   }
 }
