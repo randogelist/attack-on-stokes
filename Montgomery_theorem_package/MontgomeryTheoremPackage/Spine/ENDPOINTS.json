@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.15.0",
+  "version": "3.16.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -199,17 +199,22 @@
         }
       },
       "face_sector": {
-        "status": "conditional_donor_identified",
-        "donor": "CanonicalEffectiveLI",
+        "status": "open_weakened_face_donor_identified",
+        "donor": "CanonicalFaceSlackFiniteScaleLI",
         "schedule": "epsilon_r=1/[2(r+2)]; log X=T^(1+1/(r+1)); tilt ~ T/log T",
         "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ELI_FACE_DONOR.md",
         "note": "ELI is unproved; this does not discharge WA07 unconditionally.",
-        "donor_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceEffectiveLI_uncompiled.lean",
-        "transport_target": "EffectiveLIToFaceMGF",
+        "donor_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceFiniteScaleLI_uncompiled.lean",
+        "transport_target": "SlackFiniteScaleLIToPositiveFaceRecurrence",
         "transport_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceEffectiveLITransport_uncompiled.lean",
         "slack_arithmetic_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceSlackArithmetic_uncompiled.lean",
-        "coefficient_budget": "|k_gamma| <= criticalZeroCoordinateCount(T), matching Lamzouri ELI",
-        "bounded_coefficient_note": "Fixed bounded coefficients are insufficient for Lamzouri's sharp lower method."
+        "coefficient_budget": "sqrt(criticalZeroCoordinateCount(T))",
+        "bounded_coefficient_note": "Fixed bounded coefficients are insufficient for Lamzouri's sharp lower method.",
+        "transport_note": "Quantitative Kronecker/torus-box bridge; full MGF comparison not required.",
+        "stronger_donor": "CanonicalEffectiveLI",
+        "stronger_donor_implication": "CanonicalEffectiveLI -> CanonicalFaceFiniteScaleLI -> CanonicalFaceSlackFiniteScaleLI",
+        "exponent_schedule": "1 + faceELIEpsilon(slack), strictly below faceTimeExponent(slack)",
+        "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FACE_FINITE_SCALE_KRONECKER.md"
       },
       "stronger_alternate_upper_donor": {
         "name": "CriticalHighShellOffDiagonalLaw",
@@ -278,6 +283,8 @@
     "wa07_h4_quantitative_gowers_long_range": "literature_port_target_open",
     "wa07_h4_transition_only": "prepared_source_only_uncompiled",
     "wa07_face_core_scalar_limits": "prepared_source_only_uncompiled",
-    "wa07_h4_gowers_port": "open_transport_target_scale_gap_documented"
+    "wa07_h4_gowers_port": "open_transport_target_scale_gap_documented",
+    "wa07_face_finite_scale_li": "prepared_source_only_uncompiled",
+    "wa07_face_quantitative_kronecker": "b_tier_bridge_target_open"
   }
 }
