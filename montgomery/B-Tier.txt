@@ -3334,3 +3334,84 @@ precision, and a gap only large enough to beat the available critical block.
 
 The Best--Trudgian finite M-independence computations calibrate this donor but
 do not establish its cofinal mass/gap requirements.
+
+======================================================================
+22. WA07 UPPER EXACT-COLLISION / MIXING Dini SPLIT
+======================================================================
+
+The exact upper positive-part Dini cost has now been split before any fixed
+logarithmic reserve is imposed.
+
+For each active shell define
+
+  ExactExcess(Y,h)
+    = exact pair-collision energy - safe Wick model,
+
+and retain the nonzero-frequency mixing energy
+
+  Mixing(Y,h).
+
+The canonical centered pair energy is exactly
+
+  CenteredPair = ExactExcess + Mixing.
+
+Define fourth-root positive-part shell costs
+
+  c_exact
+    = [max(0,(1+h) ExactExcess)]^(1/4),
+
+  c_mix
+    = [max(0,(1+h) Mixing)]^(1/4).
+
+Finite square-root subadditivity gives
+
+  upperCenteredPairDiniCost <= c_exact + c_mix.
+
+Hence the exact upper Dini research law follows from the two scalar Dini
+conditions
+
+  sum_active c_exact = o((log H)^2),
+
+  sum_active c_mix   = o((log H)^2).
+
+Prepared source names these
+
+  CriticalHighShellExactCollisionDiniLaw
+  CriticalHighShellNonzeroMixingDiniLaw.
+
+QUALITATIVE SIDON DONOR
+
+The exact-collision part needs no quantitative LI if one assumes only
+
+  CanonicalCriticalZeroPairSumRigid:
+
+    gamma_i+gamma_j=gamma_k+gamma_l
+      -> {i,j}={k,l} with multiplicity/order.
+
+This is a qualitative Sidon/pair-sum rigidity statement for the positive
+critical-line ordinates. It is materially weaker than any effective LI law.
+
+Under this donor, source proves
+
+  c_exact = 0
+
+on every canonical H4 packet. Therefore the upper research content reduces to
+
+  CriticalHighShellNonzeroMixingDiniLaw.
+
+This is the sharpest prepared structured upper donor:
+
+  qualitative pair-sum rigidity
+  + exact nonzero-frequency mixing Dini
+  -> CriticalHighShellExactPairDiniLaw
+  -> WA04
+  -> ORD-U.
+
+The canonical WA07 root does NOT assume pair-sum rigidity: exact collision
+excess may instead be small in aggregate without vanishing. Thus the Sidon
+law is a structured sufficient donor, not the semantic minimum.
+
+Source:
+
+  HighShellExactMixingDini_uncompiled.lean
+  ZeroPairSumRigidity_uncompiled.lean.
