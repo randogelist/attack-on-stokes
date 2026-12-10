@@ -158,3 +158,58 @@ in this route is CanonicalFaceCoreLogarithmicLI.
 No small-divisor theorem for actual zeta zeros is proved here. No WA05 or
 Montgomery closure is claimed. The reduction only narrows the exact face
 research input.
+
+
+## 9. Safety correction: active donor versus exploratory weakening
+
+The stretched-log CORE TRUNCATION is retained.
+
+However, the earlier proposal to reduce the integer coefficient budget all
+the way to O(log T) is not yet a proved sufficient condition for the required
+extreme phase hit.
+
+A direct phase-box proof has a high-dimensional localization cost. Without an
+explicit quantitative theorem showing that this cost is controlled by the
+logarithmic coefficient range, one must not promote
+
+  CanonicalFaceCoreLogarithmicLI
+
+or
+
+  CanonicalFaceEntropyLimitedLI
+
+to an active donor.
+
+The safe literature-backed core donor is instead
+
+  CanonicalFaceCoreEffectiveLI:
+
+  for U=T exp(-sqrt(log T)),
+  for the one slack-specific epsilon_r,
+  retain Lamzouri's full coefficient budget N(U), but only on the core zeros
+  gamma<=U.
+
+This remains substantially weaker than full CanonicalEffectiveLI because:
+
+  * only the cofinal stretched-log core heights U are used;
+  * U/T=exp(-sqrt(log T))->0;
+  * only one epsilon_r is needed for each fixed slack, rather than all
+    epsilon>0.
+
+The source proves
+
+  CanonicalEffectiveLI
+  + FaceCoreHeightEventuallyTwo
+    -> CanonicalFaceCoreEffectiveLI.
+
+The intended safe literature transport is
+
+  CanonicalFaceCoreEffectiveLI
+    -> [Lamzouri MGF argument at height U]
+    -> core phase hit
+    -> theoremic core/tail receiver
+    -> WA05.
+
+The logarithmic and entropy-limited coefficient laws remain useful exploratory
+targets for a future direct quantitative-Kronecker theorem, but are not used in
+the current B-Tier closure chain.
