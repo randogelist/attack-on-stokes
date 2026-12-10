@@ -292,24 +292,6 @@ theorem collisionDini_and_mixingDini_to_exactMixingDini
   rw [Finset.sum_add_distrib]
   linarith
 
-/-- Pair-sum rigidity theoremically supplies the exact-collision Dini law. -/
-theorem pairSumRigid_to_exactCollisionDini
-    (hRig : CanonicalCriticalZeroPairSumRigid) :
-    CriticalHighShellExactCollisionDiniLaw := by
-  intro ε hε
-  refine ⟨0, ?_⟩
-  intro Y J _hY _hActive _hTerminal
-  calc
-    (∑ shell ∈ Finset.range J,
-      upperExactCollisionDiniCost Y shell) = 0 := by
-        apply Finset.sum_eq_zero
-        intro shell hs
-        exact criticalZeroPairSumRigid_exactCollisionDini_zero hRig Y shell
-    _ ≤ ε * upperDiniNormalization Y := by
-      have hnorm : 0 ≤ upperDiniNormalization Y := by
-        unfold upperDiniNormalization
-        positivity
-      exact mul_nonneg hε.le hnorm
 
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
