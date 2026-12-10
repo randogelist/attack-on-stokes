@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.20.0",
+  "version": "3.21.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -296,7 +296,19 @@
           "reason": "(+1,+1,-1,-1) pair-relation vectors have coordinate sum zero and are therefore automatically quarter-compatible",
           "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreCompatibleKronecker_uncompiled.lean",
           "implication": "retain exact-collision Dini term in the semantic upper leaf"
-        }
+        },
+        "structured_exact_collision_donors": [
+          {
+            "name": "CriticalHighShellCollisionMultiplicityPowerSaving",
+            "status": "structured_sufficient_donor_open",
+            "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairCollisionMultiplicity_uncompiled.lean",
+            "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PAIR_COLLISION_MULTIPLICITY_DONOR.md",
+            "finite_theorem": "upperFourthExactPairCollisionEnergy_le_multiplicity_mul",
+            "statement": "max ordered pair-sum fibre multiplicity <= C h^(1-delta) for some delta>0 on active shells",
+            "consequence": "with classical square mass V_h << log^2(h)/h, exact-collision Dini is theoremically summable",
+            "strength": "strictly weaker than pair-sum rigidity; permits growing exact collision classes"
+          }
+        ]
       },
       "face_sector": {
         "id": "WA07-F-EXACT",
@@ -790,6 +802,7 @@
     "wa07_canonical_focused_work_check": "prepared_source_only_no_worker_assigned",
     "wa07_face_power_core_mass_carrying": "prepared_source_theorem_bodies_uncompiled",
     "wa07_face_power_core_omitted_bridge": "prepared_source_theorem_bodies_uncompiled",
-    "wa07_face_power_core_tail_reindex": "prepared_source_theorem_bodies_uncompiled"
+    "wa07_face_power_core_tail_reindex": "prepared_source_theorem_bodies_uncompiled",
+    "wa07_h4_collision_multiplicity": "finite_energy_bound_prepared_source_uncompiled; dyadic_power_to_Dini_bridge_pending"
   }
 }
