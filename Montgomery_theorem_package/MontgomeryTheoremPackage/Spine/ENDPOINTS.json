@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.28.0",
+  "version": "3.29.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -149,7 +149,7 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumRigidityFromFaceLI_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryReducedCapstone_uncompiled.lean"
     ],
-    "open_leaf": "WA07-H4_NONZERO_PAIR_MIXING_PLUS_FACE_LOG_KRONECKER",
+    "open_leaf": "WA07_DINI_PAIR_SUM_PLUS_DIAGONAL_COFINAL_CHEN_FACE",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -158,18 +158,18 @@
     "note": "Directional comparison only; unused reverse pressure bounds are not assumed.",
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumDoubleLogLaw + CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor",
-    "normal_form": "Upper: centered pair-sum fourth law at the double-log/Dini threshold. Face: cofinally many fixed-budget quarter-compatible thin-core small-divisor laws.",
+    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumDiniLaw + CanonicalFaceCoreDiagonalCofinalSmallDivisor",
+    "normal_form": "Upper exact receiver threshold: dyadic fourth-root centered pair-sum envelope is o((log H)^2). Face: for every lower slack/budget thresholds, some larger slack and finite budget satisfy quarter-compatible thin-core small-divisor control.",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H4",
-        "status": "open_double_log_dini_scale_pair_sum_leaf",
+        "status": "open_exact_dini_pair_sum_leaf",
         "name": "TRANSITION_SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE",
-        "exact_target": "CriticalHighShellCenteredPairSumDoubleLogLaw",
+        "exact_target": "CriticalHighShellCenteredPairSumDiniLaw",
         "real_connected_target": "CriticalHighShellFourthConnectedLaw",
         "carrier": "upperFourthWaveletPacket",
         "active_range": "upperFourthActive: h < exp(Y/2)*Y^2",
-        "zero_side_normal_form": "centered pair-sum energy <= C/[h log^4(h) (log log h)^4] on the active fourth-wavelet grid",
+        "zero_side_normal_form": "exists nonnegative shell envelope b: centered pair energy <= b^4/(1+h) and every active dyadic partial sum of b up to the terminal shell is o((log H)^2)",
         "prime_side_normal_form": "max(0,C4(X,l)) << X*l/log^(5+delta)(2X/l)",
         "theoremic_support": [
           "bandlimited cubic-spline profile facts",
@@ -250,21 +250,23 @@
           "derivation": "unit-shell multiplicity count O(log u) -> sum m_gamma^2 <= O(log^2 u) per unit bin -> square mass O(log^2 h/h)",
           "correction": "Retires invalid distinct-coordinate count times multiplicity-free coefficient bound."
         },
-        "threshold_note": "This is a clean explicit sufficient law; the abstract receiver only needs dyadic fourth-root Dini sum o((log H)^2).",
+        "threshold_note": "Positive fixed log reserve is not required; the exact receiver only needs Dini-small fourth-root dyadic mass relative to (log H)^2.",
         "stronger_donors": [
           "CriticalHighShellCenteredPairSumFlexibleLaw",
           "CriticalHighShellCenteredPairSumLaw",
           "CriticalHighShellOffDiagonalLaw"
-        ]
+        ],
+        "clean_explicit_sufficient_leaf": "CriticalHighShellCenteredPairSumDoubleLogLaw",
+        "clean_explicit_bound": "C/[h log^4(h) (log log h)^4]"
       },
       "face_sector": {
-        "status": "open_cofinal_fixed_budget_compatible_small_divisor",
-        "donor": "CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor",
+        "status": "open_joint_cofinal_slack_and_budget_compatible_small_divisor",
+        "donor": "CanonicalFaceCoreDiagonalCofinalSmallDivisor",
         "schedule": "epsilon_r=1/[2(r+2)]; log X=T^(1+1/(r+1)); tilt ~ T/log T",
         "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ELI_FACE_DONOR.md",
         "note": "Full MGF comparison is no longer needed in the narrowest face route.",
-        "donor_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreChenCofinalLI_uncompiled.lean",
-        "transport_target": "chenCofinalBoundedCompatible_to_positiveFaceRecurrence",
+        "donor_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreChenDiagonalCofinal_uncompiled.lean",
+        "transport_target": "chenDiagonalCofinal_to_positiveFaceCofinalRecurrence",
         "transport_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceKroneckerTransport_uncompiled.lean",
         "slack_arithmetic_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceSlackArithmetic_uncompiled.lean",
         "coefficient_budget": "every fixed M separately; M is chosen from requested normalized phase defect, independent of N(U)",
@@ -275,6 +277,7 @@
         "exponent_schedule": "1 + faceELIEpsilon(slack), strictly below faceTimeExponent(slack)",
         "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/GONEK_MONTGOMERY_KRONECKER_FACE_PORT.md",
         "stronger_donors": [
+          "CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor",
           "CanonicalFaceCoreBoundedCompatibleSmallDivisor",
           "CanonicalFaceCoreCompatibleKroneckerLaw",
           "CanonicalFaceCoreKroneckerLogarithmicLI",
@@ -307,9 +310,10 @@
           "CanonicalFaceCoreKroneckerLogarithmicLI"
         ],
         "exact_relations": "allowed when quarter-phase compatible",
-        "semantic_minimum": "For each slack, the admissible fixed coefficient budgets need only be cofinal in N; exact bounded relations may remain when quarter-phase compatible.",
+        "semantic_minimum": "For every lower thresholds slack0 and M0, some slack>=slack0 and finite M>=M0 eventually satisfy quarter-compatible exact relations and exponential gaps for nonzero bounded forms.",
         "reduced_capstone": "ACTUAL_MONTGOMERY_FROM_SHARP_REDUCED_WA07",
-        "reduced_capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryChenCofinalReducedCapstone_uncompiled.lean"
+        "reduced_capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryChenCofinalReducedCapstone_uncompiled.lean",
+        "recurrence_target": "CofinalSlackPositiveFaceRecurrence"
       },
       "stronger_alternate_upper_donor": {
         "name": "CriticalHighShellOffDiagonalLaw",
@@ -385,9 +389,30 @@
       "note": "Support fields are theorem-port/reconnect obligations, not Montgomery research roots.",
       "multiplicity_note": "H4 wavelet coordinates are distinct ordinates with analytic multiplicity absorbed into coefficients; grouped square mass requires unit-shell multiplicity-square control, not distinct-coordinate count times O(1/h)^2."
     },
-    "sharp_reduced_capstone": "ACTUAL_MONTGOMERY_FROM_SHARP_REDUCED_WA07",
-    "sharp_reduced_capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomerySharpReducedCapstone_uncompiled.lean",
-    "upper_exact_threshold_doc": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/UPPER_DINI_THRESHOLD.md"
+    "sharp_reduced_capstone": "ACTUAL_MONTGOMERY_FROM_DINI_DIAGONAL_WA07",
+    "sharp_reduced_capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryDiniDiagonalCapstone_uncompiled.lean",
+    "upper_exact_threshold_doc": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/UPPER_DINI_THRESHOLD.md",
+    "dini_diagonal_reduced_capstone": {
+      "theorem": "ACTUAL_MONTGOMERY_FROM_DINI_DIAGONAL_WA07",
+      "research": [
+        "CriticalHighShellCenteredPairSumDiniLaw",
+        "CanonicalFaceCoreDiagonalCofinalSmallDivisor"
+      ],
+      "support": [
+        "ClassicalZeroCountPort",
+        "CriticalZeroSupportToHighShellSquareMass",
+        "DiniPairSumToActualWA04Port",
+        "UpperFourthTerminalIndexExists",
+        "CriticalZeroSupportToFaceCoreLimits",
+        "QuantitativeChenFaceCoreCompatiblePort",
+        "ChenFixedBudgetChoice",
+        "ChenLocalizationFitsFaceBlock",
+        "FaceLowerCriticalScaleCalibrationCofinal",
+        "FaceNegativeTripleCriticalScaleCalibrationCofinal",
+        "Li81SplineTwoFaceReceiver"
+      ],
+      "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryDiniDiagonalCapstone_uncompiled.lean"
+    }
   },
   "active_chain": [
     "AX02_RH + WA07",
@@ -468,6 +493,10 @@
     "wa07_h4_double_log_pair_sum": "prepared_source_only_uncompiled",
     "wa07_h4_dini_threshold": "b_tier_derived_documented",
     "wa07_sharp_reduced_capstone": "prepared_source_theorem_body_uncompiled",
-    "wa07_chen_error_antitone": "prepared_theorem_body_uncompiled"
+    "wa07_chen_error_antitone": "prepared_theorem_body_uncompiled",
+    "wa07_h4_dini_pair_sum": "prepared_source_only_uncompiled",
+    "wa07_face_diagonal_cofinal": "prepared_source_only_uncompiled",
+    "wa07_cofinal_slack_prime_receivers": "prepared_source_theorem_bodies_uncompiled",
+    "wa07_dini_diagonal_capstone": "prepared_source_theorem_body_uncompiled"
   }
 }
