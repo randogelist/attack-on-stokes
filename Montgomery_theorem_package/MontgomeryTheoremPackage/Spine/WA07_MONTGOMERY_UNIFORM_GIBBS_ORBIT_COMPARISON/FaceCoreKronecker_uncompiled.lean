@@ -32,22 +32,86 @@ zero set.  This is much weaker than the full N(T) coefficient budget in ELI.
 def faceCoreCoefficientBudget (H : ℕ) : ℕ :=
   Nat.ceil (1 + |Real.log (faceHeight H)|)
 
-/-- Weighted positive-face mass contributed by zeros in the core range. -/
+/-- Whether one canonical face coordinate belongs to the stretched-log core. -/
+def positiveFaceCoreIndex
+    (H : ℕ) (i : Fin (positiveFaceWeightedPacket H).n) : Prop :=
+  (positiveFaceWeightedPacket H).frequency i ≤ faceCoreHeight H
+
+/-- Weighted positive-face mass carried by the core coordinates. -/
 noncomputable def positiveFaceCoreMass (H : ℕ) : ℝ :=
-  ∑ s : ZetaCriticalZeroUpToHeight (faceCoreHeight H),
-    (analyticOrderNatAt riemannZeta s.1 : ℝ) *
-      (2 * (1 - s.1.im / faceHeight H) / s.1.im)
+  ∑ i : Fin (positiveFaceWeightedPacket H).n,
+    if positiveFaceCoreIndex H i then
+      (positiveFaceWeightedPacket H).weight i
+    else 0
 
-/-- The omitted positive-face reciprocal mass. -/
+/-- Weighted positive-face mass carried by the discarded tail. -/
 noncomputable def positiveFaceTailMass (H : ℕ) : ℝ :=
-  (positiveFaceWeightedPacket H).mass - positiveFaceCoreMass H
+  ∑ i : Fin (positiveFaceWeightedPacket H).n,
+    if positiveFaceCoreIndex H i then
+      0
+    else (positiveFaceWeightedPacket H).weight i
 
-/-- Positive-face defect restricted to the core zero set. -/
+/-- Positive-face defect restricted to the core coordinates. -/
 noncomputable def positiveFaceCoreDefect (H : ℕ) (t : ℝ) : ℝ :=
-  ∑ s : ZetaCriticalZeroUpToHeight (faceCoreHeight H),
-    ((analyticOrderNatAt riemannZeta s.1 : ℝ) *
-      (2 * (1 - s.1.im / faceHeight H) / s.1.im)) *
-      (1 + Real.sin (s.1.im * t))
+  ∑ i : Fin (positiveFaceWeightedPacket H).n,
+    if positiveFaceCoreIndex H i then
+      (positiveFaceWeightedPacket H).weight i *
+        (1 + Real.sin ((positiveFaceWeightedPacket H).frequency i * t))
+    else 0
+
+/-- Positive-face defect of the discarded tail coordinates. -/
+noncomputable def positiveFaceTailDefect (H : ℕ) (t : ℝ) : ℝ :=
+  ∑ i : Fin (positiveFaceWeightedPacket H).n,
+    if positiveFaceCoreIndex H i then
+      0
+    else
+      (positiveFaceWeightedPacket H).weight i *
+        (1 + Real.sin ((positiveFaceWeightedPacket H).frequency i * t))
+
+/-- Exact mass partition into core and tail. -/
+theorem positiveFace_mass_eq_core_add_tail (H : ℕ) :
+    (positiveFaceWeightedPacket H).mass =
+      positiveFaceCoreMass H + positiveFaceTailMass H := by
+  unfold WeightedPhasePacket.mass positiveFaceCoreMass positiveFaceTailMass
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases hi : positiveFaceCoreIndex H i <;> simp [hi]
+
+/-- Exact defect partition into core and tail. -/
+theorem positiveFace_defect_eq_core_add_tail
+    (H : ℕ) (t : ℝ) :
+    (positiveFaceWeightedPacket H).positiveDefect t =
+      positiveFaceCoreDefect H t + positiveFaceTailDefect H t := by
+  unfold WeightedPhasePacket.positiveDefect
+    positiveFaceCoreDefect positiveFaceTailDefect
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  by_cases hi : positiveFaceCoreIndex H i <;> simp [hi]
+
+/-- Every discarded coordinate contributes at most twice its weight. -/
+theorem positiveFaceTailDefect_le_two_mass
+    (H : ℕ) (t : ℝ) :
+    positiveFaceTailDefect H t ≤ 2 * positiveFaceTailMass H := by
+  unfold positiveFaceTailDefect positiveFaceTailMass
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i _
+  by_cases hi : positiveFaceCoreIndex H i
+  · simp [hi]
+  · simp only [hi, ↓reduceIte]
+    have hw := (positiveFaceWeightedPacket H).weight_nonneg i
+    have hs := Real.sin_le_one ((positiveFaceWeightedPacket H).frequency i * t)
+    nlinarith
+
+/-- The full defect is bounded by the core defect plus twice the omitted mass. -/
+theorem faceCoreToFullDefectBridge
+    (H : ℕ) (t : ℝ) :
+    (positiveFaceWeightedPacket H).positiveDefect t ≤
+      positiveFaceCoreDefect H t + 2 * positiveFaceTailMass H := by
+  rw [positiveFace_defect_eq_core_add_tail]
+  exact add_le_add_left (positiveFaceTailDefect_le_two_mass H t) _
 
 /--
 Classical reciprocal-zero tail estimate required by the core truncation.
@@ -60,17 +124,6 @@ def FaceCoreTailMassNegligible : Prop :=
     ∃ N : ℕ, ∀ H : ℕ, N ≤ H →
       positiveFaceTailMass H ≤
         ε * (faceLogScale H) ^ 2
-
-/--
-Exact finite inclusion/defect bridge target.
-
-Every full positive-face term outside the core contributes at most twice its
-weight because 0 <= 1+sin(theta) <= 2.
--/
-def FaceCoreToFullDefectBridge : Prop :=
-  ∀ H : ℕ, ∀ t : ℝ,
-    (positiveFaceWeightedPacket H).positiveDefect t ≤
-      positiveFaceCoreDefect H t + 2 * positiveFaceTailMass H
 
 /--
 Core small-divisor law tailored to one fixed critical-time slack.
@@ -153,7 +206,6 @@ Core phase hit plus negligible tail gives the full positive-face recurrence.
 -/
 def CorePhaseHitToPositiveFaceRecurrence : Prop :=
   FaceCoreTailMassNegligible →
-  FaceCoreToFullDefectBridge →
   (∀ slack : ℕ,
       ∀ ε : ℝ, 0 < ε →
         ∃ N : ℕ, ∀ H : ℕ,
