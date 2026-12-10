@@ -1,0 +1,530 @@
+THE END OF NUMBERTHEORY — ASCENTION TO TRANSCENTION
+B-TIER INDEXED DERIVATION
+Date: 2026-12-10
+Branch: main
+Local target: KINGS_SELF_POWER_LOCAL_RIGIDITY
+Classification: B-TIER / DERIVED ON PAPER / NOT LEAN-VERIFIED
+Construction: root theorem with indexed supporting bridges and corollaries.
+The repository-wide goal MMSM_ALL_DIMENSIONS_BOTH_DOMAINS is unchanged.
+Observed project source: 7ca2697eaa8cf59d6744d17e86f4b5e88afc8e06.
+Observed workflow provider: randogelist/workflows-paradise at
+286f544daf68c3dbb0aba5f3493f105d92157d78 (no pin adoption).
+
+======================================================================
+00. FROZEN LOCAL ROOT
+======================================================================
+
+Let K = algebraic closure of Q inside C.
+Let K_+ = K intersect R_{>0}.
+For x > 0, define the self-power dilation readout
+
+    S_x(r) = (r*x)^(r*x) = exp(r*x*log(r*x)),   r > 0.
+
+Real powers always use the real logarithm of the positive base.
+
+Define the exceptional algebraic-dilation set
+
+    D_x = { r in K_+ : S_x(r) belongs to K }.
+
+MAIN: KINGS_SELF_POWER_LOCAL_RIGIDITY
+
+    For each x in {e, pi}, either D_x is empty, or there exist
+    r_0 in K_+ and g in K_+, g >= 1, such that
+
+        D_x subset { r_0*g^m : m in Z }.
+
+    In particular, for every 0 < a <= b < infinity,
+    D_x intersect [a,b] is finite.
+
+The case g=1 permits a singleton exception set.
+
+EXPLICIT SEQUENCE COROLLARY: KINGS_SELF_POWER_EVENTUAL_TRANSCENDENCE
+
+    There exists N in N, N >= 1, such that for every n >= N,
+
+        (e + e/n)^(e + e/n) is transcendental,
+        (pi + pi/n)^(pi + pi/n) is transcendental.
+
+No Schanuel conjecture, four exponentials conjecture, RH, AHVRPNT,
+or unresolved special-value irrationality theorem is an input.
+
+This is an unconditional mathematical assertion derived using established
+literature. It is not a claim that the exact endpoint is already published,
+formally certified, or proved in Lean. In particular, the theorem does
+not settle e^e or pi^pi themselves.
+
+======================================================================
+01. ENDPOINT INDEX
+======================================================================
+
+ID        CLASSIFICATION          EXACT ROLE
+AX01      DEFINITION              Positive real self-power and D_x
+RE01      LITERATURE              Baker, including the constant term 1
+RE02      LITERATURE              Roy, Strong Six Exponentials Theorem
+RE03      LITERATURE              Hermite–Lindemann: e and pi transcendental
+RE04      LITERATURE              Weil height laws and Northcott finiteness
+WA01      DERIVED                 Normalized logarithmic dilation identity
+WA02      DERIVED                 Multiplication-intersection rank <= 2
+WA03      DERIVED                 Universal exceptional affine log rank <= 2
+WA04      DERIVED                 Anchored rank <= 1 for e and pi
+WA05      DERIVED                 Confinement to a number field
+WA06      DERIVED                 Discrete rational-power coordinates
+WA07      DERIVED                 Geometric confinement and local finiteness
+WA08      DERIVED                 Rational-scale coset / shorter receiver
+WA09      DERIVED                 Eventual transcendence of the two sequences
+WA10      DERIVED                 Prime-dilation exception count <= 2
+MAIN      DERIVED                 KINGS_SELF_POWER_LOCAL_RIGIDITY
+
+Dependency graph:
+
+  AX01 + RE01 + RE02 -> WA01 + WA02 + WA03
+  WA03 + RE01 + RE03 -> WA04
+  WA03 + RE01        -> WA05
+  WA03 + WA05 + RE04 -> WA06
+  WA04 + WA06        -> WA07 -> MAIN -> WA09
+
+Shorter rational-only route to WA09:
+
+  WA01 + WA04 -> WA08 -> WA09
+                      -> WA10
+
+The full MAIN concerns all positive algebraic scales.
+The shorter route is sufficient for the two specified rational-scale
+sequences and avoids number-field heights.
+
+======================================================================
+02. LITERATURE INPUTS (EXACT INTERFACES)
+======================================================================
+
+AX01. Put
+
+    L = {z in C : exp(z) is nonzero algebraic},
+    W = span_K({1} union L).
+
+L is a Q-vector space: addition is multiplication after exponentiation;
+rational powers of nonzero algebraic numbers remain algebraic on any
+consistent logarithmic branch. W is a K-vector subspace of C.
+In particular 1 belongs to W and pi belongs to W because
+exp(i*pi) = -1 and pi = -i*(i*pi).
+Only L, not W, is the set of actual algebraic-output logarithms.
+
+RE01. BAKER_LINEAR_INDEPENDENCE_WITH_CONSTANT [LITERATURE].
+If l_1,...,l_m are Q-linearly independent members of L, then
+1,l_1,...,l_m are K-linearly independent.
+
+Consequences needed:
+(a) Q-independent logarithms remain K-independent;
+(b) 1 does not belong to span_K(L);
+(c) for any finite-dimensional Q-subspace V contained in L,
+
+        L intersect span_K(V) = V.
+
+For (c), a member of L outside V would extend a Q-basis of V to
+a Q-independent family, contradicting (a).
+
+Reference:
+A. Baker, Linear forms in the logarithms of algebraic numbers, I–IV,
+Mathematika 13–15 (1966–1968); qualitative theorem, also
+A. Baker, Transcendental Number Theory, Cambridge University Press
+(1975), Theorem 2.1.
+Verified reference exposition:
+https://doi.org/10.1112/blms.12553
+
+RE02. ROY_STRONG_SIX_EXPONENTIALS [LITERATURE].
+For K-linearly independent a_1,a_2 and K-linearly independent
+b_1,b_2,b_3 in C, at least one product a_i*b_j does not belong to W.
+
+Equivalent matrix version: a 2-by-3 matrix over W with rows and columns
+separately linearly independent over K has complex rank 2.
+
+D. Roy, Matrices whose coefficients are linear forms in logarithms,
+Journal of Number Theory 41 (1992), 22–47, Section 4, Corollary 2, p. 38.
+https://doi.org/10.1016/0022-314X(92)90081-Y
+
+Exact statement checked in:
+M. Waldschmidt, Further Variations on the Six Exponentials Theorem,
+Hardy-Ramanujan Journal 28 (2005), 1–9, Theorem 1.1.
+https://doi.org/10.46298/hrj.2005.86
+https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/HRJ28-2005.pdf
+The definition of W and Theorem 1.1 were inspected on printed pages 1–2.
+
+Important: the base field for the independence assumptions is K, not Q.
+The stronger four-exponentials conjecture is neither used nor assumed.
+
+RE03. CLASSICAL_TRANSCENDENCE [LITERATURE].
+e and pi are positive transcendental real numbers (Hermite–Lindemann).
+Alternatively, these two facts follow from RE01: if 1 or i*pi,
+respectively, were a nonzero algebraic logarithm of an algebraic number,
+the asserted independence with 1 would fail; use exp(1)=e and
+exp(i*pi)=-1. More directly for e, e algebraic would imply 1 in L,
+contrary to RE01.
+
+RE04. HEIGHT_NORTHCOTT [LITERATURE].
+For the absolute logarithmic Weil height h of nonzero algebraic numbers,
+
+    h(ab) <= h(a)+h(b),
+    h(a^m) = |m| h(a),  m in Z.
+
+For positive real algebraic a and rational q, this implies
+h(a^q)=|q|h(a), by taking an integer power that clears the denominator.
+In any fixed number field, a set of bounded height is finite.
+Reference: E. Bombieri and W. Gubler, Heights in Diophantine Geometry,
+Cambridge University Press (2006), Theorem 1.6.8 (Northcott).
+
+======================================================================
+03. WA01 — NORMALIZED LOGARITHMIC DILATION
+======================================================================
+
+For x,r > 0 define
+
+    A_x(r) = S_x(r),
+    B_x(r) = log(A_x(r))/r = x*(log x + log r).
+
+Then for all r,s > 0,
+
+    B_x(r)-B_x(s) = x*log(r/s).                     (WA01.1)
+
+Equivalently,
+
+    S_x(r)^(1/r) / S_x(s)^(1/s) = (r/s)^x.           (WA01.2)
+
+If r,s are in D_x, then log(r/s) is in L and B_x(r), B_x(s)
+are in W (because 1/r and 1/s are algebraic). Thus
+
+    log(r/s) in W  and  x*log(r/s) in W.            (WA01.3)
+
+Do not infer that S_x(r)^(1/r) is algebraic at an arbitrary algebraic
+scale: this inference is valid for rational r, not in general.
+
+======================================================================
+04. WA02 — ROY MULTIPLICATION INTERSECTION
+======================================================================
+
+For any transcendental x in C, set
+
+    W_x = W intersect {z in C : x*z in W}.
+
+Claim: dim_K W_x <= 2.
+
+Otherwise choose three K-linearly independent z_1,z_2,z_3 in W_x.
+Since x is transcendental, 1,x are K-linearly independent.
+All entries of the matrix
+
+       [ z_1    z_2    z_3   ]
+       [ x*z_1  x*z_2  x*z_3 ]
+
+belong to W. Its rows are K-independent (a nontrivial K-linear
+relation would give a+b*x=0). Its columns are K-independent by their
+first coordinates. But its complex rank is one, contradicting RE02.
+This establishes the bound.
+
+======================================================================
+05. WA03 — UNIVERSAL EXCEPTIONAL AFFINE LOG RANK
+======================================================================
+
+Fix a positive transcendental x and suppose D_x is nonempty.
+Fix r_0 in D_x. Define
+
+    U_x = span_Q {log(r/r_0) : r in D_x}.
+
+By WA01, U_x is a Q-subspace of L contained in W_x.
+By RE01(a), any Q-independent family from U_x is K-independent.
+Consequently WA02 implies
+
+    dim_Q U_x <= 2.                                (WA03.1)
+
+This holds for every positive transcendental x.
+It bounds the affine logarithmic rank of the exceptional set, not
+necessarily the cardinality of that set.
+
+======================================================================
+06. WA04 — ANCHOR THE REMAINING DIRECTION FOR e AND pi
+======================================================================
+
+Case x = pi:
+The element 1 belongs to W_pi, since 1,pi belong to W.
+By RE01(b), 1 is independent over K of any independent logarithms
+selected from U_pi. Thus
+
+    1 + dim_Q U_pi <= dim_K W_pi <= 2.
+
+Case x = e:
+Fix r_0 in D_e and define z_0 = 1 + log(r_0).
+We have z_0 in W and
+
+    e*z_0 = log(S_e(r_0))/r_0 in W.
+
+So z_0 is in W_e.
+If z_0 were in the K-span of U_e, then subtracting log(r_0) would
+place 1 in span_K(L), contrary to RE01(b).
+Thus z_0 supplies an independent direction, and again
+
+    1 + dim_Q U_e <= dim_K W_e <= 2.
+
+Together with RE03 and WA03, this proves
+
+    for x in {e,pi}, D_x nonempty => dim_Q U_x <= 1.    (WA04.1)
+
+No assumed algebraicity of the undilated values S_e(1) or S_pi(1)
+is needed. The anchor for e can be taken at any existing exception.
+
+======================================================================
+07. WA05 — NUMBER-FIELD CONFINEMENT
+======================================================================
+
+This is needed to pass from rational logarithmic rank to a discrete
+set of algebraic scales. Rank alone does not imply local finiteness.
+
+Let x > 0 be transcendental, D_x nonempty, and k=dim_Q U_x <= 2.
+If k=0, D_x={r_0}. Otherwise select r_1,...,r_k in D_x such that
+
+    log(g_i),  g_i=r_i/r_0,  1<=i<=k,
+
+form a Q-basis of U_x. In particular the g_i are multiplicatively
+independent in the positive real numbers.
+
+For any r in D_x there is a unique q=(q_1,...,q_k) in Q^k with
+
+    r = r_0 * product_i g_i^q_i.                   (WA05.1)
+
+Write A_i=S_x(r_i) and A_r=S_x(r). All are positive algebraic.
+Moreover A_r is not 1: since x is transcendental and r is nonzero
+algebraic, r*x is transcendental and cannot equal 1, the unique
+positive solution of y^y=1.
+
+Equation WA01 gives
+
+    log(A_r)/r =
+      (1-sum_i q_i)*log(A_0)/r_0
+        + sum_i q_i*log(A_i)/r_i.                  (WA05.2)
+
+Let V=span_Q{log(A_0),...,log(A_k)} and let l_1,...,l_s
+be a Q-basis. Since log(A_r) belongs to L, RE01(c) applied to
+(WA05.2) implies log(A_r) belongs to V.
+
+Write
+
+    log(A_i)=sum_j a_ij*l_j,   a_ij in Q,
+    log(A_r)=sum_j b_j*l_j,    b_j in Q.
+
+Comparing coefficients over K using RE01(a),
+
+    b_j = r*((1-sum_i q_i)*a_0j/r_0
+                   +sum_i q_i*a_ij/r_i).           (WA05.3)
+
+There exists j with b_j nonzero because A_r is not 1.
+For that j the parenthesized expression is nonzero and belongs to
+
+    F=Q(r_0,...,r_k).
+
+Solving (WA05.3) yields r in F. Therefore
+
+    D_x subset Q(r_0,...,r_k),  k <= 2.              (WA05.4)
+
+This proof uses the actual logarithms of the algebraic outputs,
+not a conjecture about algebraic independence of logarithms.
+
+======================================================================
+08. WA06 — DISCRETE RATIONAL-POWER COORDINATES
+======================================================================
+
+Retain WA05. For r in D_x let q_i be its coordinates in (WA05.1).
+Write q_i=m_i+f_i with m_i=floor(q_i) in Z and 0<=f_i<1 rational.
+The fractional-part product
+
+    u = product_i g_i^f_i
+      = (r/r_0)*product_i g_i^(-m_i)
+
+belongs to F. Its height satisfies
+
+    h(u) <= sum_i f_i*h(g_i) <= sum_i h(g_i).
+
+Northcott (RE04) shows that there are only finitely many possible u.
+Multiplicative independence of the g_i makes the map
+(f_1,...,f_k) -> product_i g_i^f_i injective. Hence only finitely many
+fractional coordinate tuples occur.
+
+Choose a common positive integer denominator M of all these tuples.
+Every coordinate q_i then lies in (1/M)Z. Thus with
+
+    h_i = g_i^(1/M) > 0,
+
+we obtain the lattice confinement
+
+    D_x subset {r_0 * product_i h_i^n_i : n_i in Z}. (WA06.1)
+
+All h_i are algebraic. They need not belong to F, and the inclusion
+need not be equality. The argument bounds fractional coordinate
+tuples through their combined product; it does not presume that
+each separate factor g_i^f_i belongs to F.
+
+For arbitrary x the rank bound k<=2 alone does not guarantee local
+finiteness in the real topology. Two independent logarithms can
+generate a dense additive subgroup.
+
+======================================================================
+09. WA07 — MAIN: KINGS_SELF_POWER_LOCAL_RIGIDITY
+======================================================================
+
+Specialize WA06 using WA04. For x=e or x=pi, k<=1.
+If D_x is nonempty and k=0, it is the singleton {r_0}; choose g=1.
+If k=1, replace h_1 by its inverse if necessary so that g>1.
+
+Then
+
+    D_x subset r_0*g^Z.                             (WA07.1)
+
+For any compact interval [a,b] with 0<a<=b, an exponent n with
+a<=r_0*g^n<=b must satisfy
+
+    (log a-log r_0)/log g <= n
+                          <= (log b-log r_0)/log g.
+
+Only finitely many integers lie in this bounded interval.
+Thus D_x intersect [a,b] is finite. The empty and singleton cases
+are immediate. This proves the frozen MAIN.
+
+Corollary: there exists delta>0 such that for every algebraic
+positive r with 0<|r-1|<delta, both S_e(r) and S_pi(r) are
+transcendental. Choose delta from the finite union of the exceptions
+on [1/2,2], ignoring the possible exception at 1 itself.
+
+======================================================================
+10. WA08 — SHORT RATIONAL-SCALE ROUTE
+======================================================================
+
+Define
+
+    D_x^Q = D_x intersect Q_{>0},
+    G_x^Q = {u in Q_{>0} : u^x is algebraic}.
+
+G_x^Q is a multiplicative subgroup of Q_{>0}.
+If r_0 belongs to D_x^Q, (WA01.2) and closure of algebraic numbers
+under rational powers give the exact equivalence
+
+    r in D_x^Q  iff  r/r_0 in G_x^Q.
+
+Hence D_x^Q = r_0 G_x^Q.
+For x=e or pi, WA04 implies that the rational rank of
+log(G_x^Q) is at most one.
+
+To prove cyclicity without any appeal to heights, identify Q_{>0}
+with the direct sum of Z over all primes via prime valuations.
+A nonzero rank-one subgroup lies in the Q-line spanned by one
+nonzero finitely supported integer vector v. Write v=d*v_prim,
+where v_prim is primitive. Its intersection with the ambient
+integer lattice is Z*v_prim: Bezout for the coordinates of v_prim
+makes the scalar of any integer multiple integral.
+Every subgroup of Z is cyclic.
+
+Thus D_x^Q is empty, a singleton, or exactly r_0*g^Z for a
+positive rational g>1. In every case it is locally finite.
+This supplies the sequence corollary without WA05, WA06 or RE04.
+
+======================================================================
+11. WA09 — EVENTUAL TRANSCENDENCE OF EXPLICIT SEQUENCES
+======================================================================
+
+For n>=1 set r_n=1+1/n. The r_n are distinct positive rational
+numbers in [1,2], and r_n tends to 1.
+
+By MAIN (or the shorter WA08), the set
+
+    J = {n>=1 : r_n belongs to D_e union D_pi}
+
+is finite: the map n -> r_n is injective and the exceptional
+dilation set in [1,2] is finite.
+
+Choose N=1 if J is empty, and N=1+max(J) otherwise.
+For every n>=N both constants
+
+    (e+e/n)^(e+e/n),   (pi+pi/n)^(pi+pi/n)
+
+are transcendental.
+
+By continuity their limits are e^e and pi^pi, respectively.
+Transcendence is not a closed property, so this gives no conclusion
+about the arithmetic nature of either limit.
+The argument proves existence of N, not an effective value for N.
+
+======================================================================
+12. WA10 — DISCRETE PRIME-DILATION COROLLARY
+======================================================================
+
+For each x in {e,pi}, among the scales {1} union {p : p prime}
+at most two can belong to D_x.
+
+Proof: by WA08, the prime valuation vectors of D_x^Q are confined
+to one affine line over Q (or the set is empty). The vectors for
+the displayed scales are the origin and distinct standard basis
+vectors. Every three distinct such points are affinely independent.
+Therefore no three such scales can be exceptions.
+
+In particular, at least one member of each triple
+
+    e^e,       (2e)^(2e),       (3e)^(3e);
+    pi^pi,     (2pi)^(2pi),     (3pi)^(3pi)
+
+is transcendental; each whole prime-dilated family has at most
+two exceptional indices, even when the undilated scale is included.
+
+This is a statement about explicit arithmetic indices and is not
+a consequence of a Lebesgue measure-one result alone.
+
+======================================================================
+13. LITERATURE BOUNDARY AND FORMAL ASSEMBLY
+======================================================================
+
+Classical background:
+- Gelfond–Schneider distinguishes rational noninteger self-powers
+  from algebraic irrational self-powers; see J. Sondow and
+  D. Marques, Algebraic and Transcendental Solutions of Some
+  Exponential Equations, https://arxiv.org/abs/1108.6096.
+- Generic exponential-power algebraic independence is treated by
+  M. Bays, J. Kirby, A. J. Wilkie, A Schanuel Property for
+  Exponentially Transcendental Powers, Bulletin of the London
+  Mathematical Society 42 (2010), DOI 10.1112/blms/bdq054.
+- Generic transcendence of real self-powers follows from elementary
+  countability of fibers of a nonconstant real-analytic function.
+  This generic fact does not prove a statement on an explicit
+  countable sequence of rational dilations.
+
+The project-specific statements WA03–WA10 and MAIN are classified
+DERIVED, not as quoted literature theorems. Exact publication priority
+has not been established. No claim of independent publication novelty.
+
+Formalization plan:
+1. Introduce exact definitions of K,L,W,S_x,D_x and RE01/RE02 as
+   explicitly typed external established-literature premises until
+   compatible proof implementations have been identified.
+2. Prove WA01–WA04 and the shorter rational WA08–WA09 receiver.
+   This is the minimal conditional formal closure of the sequence claim.
+3. For the full algebraic-scale MAIN, construct WA05–WA07 with
+   explicit height/Northcott interfaces, subsequently replace every
+   external premise by its verified compatible native proof.
+4. Only after matching native evidence and the required certification
+   steps consider unconditional formal admission.
+
+Known donor lead for RE01:
+https://github.com/carlok/baker-linear-forms-lean/tree/8b890437adc97506b57bc3a221251dd6a25a57bc
+The README and lean-toolchain were read in the preceding assessment.
+The donor reports Lean 4.36.0, unlike the project's 4.33.0 foundation.
+No kernel verification or port has been performed.
+RE02: an externally reported formalization source revision could not be
+retrieved in the preceding assessment; no verified compatible donor
+is assumed here. This remains a formal integration obstruction.
+
+Status:
+  Mathematical route: unconditional paper-level derivation from RE01–04.
+  B-Tier indexed: yes.
+  New Lean code: none.
+  Compatible native literature proof integration: outstanding.
+  Native work pass: none for this theorem.
+  Final certification / database admission: none.
+  Explicit threshold N: unknown.
+  Specific unperturbed e^e and pi^pi irrationality: not established.
+  Publication novelty: unverified.
+
+No worker assignment, compilation, local Lean/Lake/kernel audit,
+explicit hashing, CI dispatch, provider pin change, or project goal
+change is made by this B-Tier source record.
