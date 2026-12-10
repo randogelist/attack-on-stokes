@@ -1,0 +1,98 @@
+RAMANUJANSE | ANALYTICAL ALTERNATIVE TO WX01
+Branch main | Source basis 8120f3dc29e167b0cf8a5423d979d1fbb5bd2b43
+Provider observed 286f544daf68c3dbb0aba5f3493f105d92157d78.
+Status: PAPER DERIVATION AND PREPARED CONDITIONAL LEAN SOURCE.
+Original weighted-barrier route and global project goal remain unchanged.
+Primary goal remains R14 -> exists nu>0, SSCB(nu).
+
+AX01: same actual-family rank-independent quarter-power Ramanujan.
+Native formal hypothesis is RAMANUJAN_1_4 F for the existing RSFamily;
+actual family encoding/coverage remains external.
+
+AN01 — Physical normalized rate.
+Let v be a physical slice, e=physicalDissipation(v)/2,
+r=physicalEnstrophyRate(1,v)/2.
+For b>0 define C_b(v)=b*r/(b+e)^2, C=C_1.
+On actual smooth fronts e'=r, so C_b= -d[b/(b+e)]/dt.
+
+AN02 — General smooth-slab calibration (explicit ordinary PDE input).
+For any actual initial classical front (u,p) on [0,T), any S<T,
+any b>0 and eps>0, eventually uniformly on [0,S]:
+  |e_n(t)-e(u(t))|<eps;
+  |canonicalDrift(n,b,t)+C_b(u(t))|<eps.
+SmoothSlabCalibration asserts no singular datum or arithmetic transfer.
+Native enstrophy boundedness is already available but does not alone
+give pointwise drift convergence. The remaining formal proof should
+derive uniform high-Sobolev convergence of the actual canonical family
+on compact smooth slabs and pass the signed enstrophy production and
+viscous loss to the limit. No new custom axiom.
+
+AN03 — Terminal rate of a finite maximal classical front.
+TerminalLowerRate(delta) means delta>0 and an actual finite maximal
+front u at nu=1 has C(u(t))>=delta for all t in a tail [s,T).
+There is no Galerkin witness in the definition. Finite maximal lifetime
+forces unbounded enstrophy in every terminal tail: the earlier slab
+is bounded by continuity; a bounded tail and mean-zero Poincare give
+a uniform H1 bound, contradicting native continuation.
+
+AN04 — Terminal rate -> stopped bound, conditional on AN02.
+Translate the front at s using the native time-translation theorem.
+For every fixed integer m choose r<T with e(u(r))>m+1.
+Uniform slab convergence at [s,r] makes the canonical cutoff exceed
+m+1 by translated time r-s. The all-earlier-times pre-hit guard
+rules out later test times. At earlier test times the calibrated
+positive terminal rate gives -q_n'>=delta/2.
+Apply WA03's diagonal selection with the fixed translated datum and
+gamma=delta/2 to recover the literal stopped predicate. This is an
+analytical existence receiver, not a prescribed Fourier cascade.
+
+AN05 — Stopped bound -> terminal rate, conditional on AN02.
+Use imported local existence and maximal-front construction at the
+stopped datum. The historical stopped-forbids-initial-front theorem
+forces T<=1/gamma. On any smaller smooth slab, eventual canonical
+enstrophy boundedness and divergence of R_n guarantee the original
+guard. Calibrated drift convergence gives C_b(u(t))>=gamma.
+With c=min(b,1)>0 and e>=0, c(1+e)<=b+e, hence
+  C_1(u(t)) >= gamma*c^2/b > 0.
+Together AN04/AN05 give
+  (exists delta, TerminalLowerRate(delta)) iff SSCB(1),
+under the explicit calibration. No proof of the WA03 viscosity
+normalization is needed for this conditional root.
+
+AN06 — Arithmetic defect.
+Use extended nonnegative reals (empty or unbounded suprema defined).
+  D(F)=sup_(pi,p,j) ofReal(log|alpha|/log q - 1/4).
+Here ofReal truncates negative values to zero. Since q>1 and
+alpha!=0, D(F)=0 iff RAMANUJAN_1_4 F by elementary log inequalities.
+
+AN07 — Physical terminal production index.
+  C*=sup{ofReal(delta): TerminalLowerRate(delta)}.
+This is the positive terminal-liminf supremum in eventual-lower-bound
+normal form, with empty supremum zero. C*>0 iff there exists a positive
+terminal lower rate. Under AN02, C*>0 iff SSCB(1).
+
+WX01-AN — Open analytical exclusion:
+  AnalyticalExclusion(F) := D(F)+C*>0.
+No proof of this arithmetic/physical relation is asserted.
+
+AN08 — Conditional closure:
+  SmoothSlabCalibration ->
+  AnalyticalExclusion(F) ->
+  RAMANUJAN_1_4 F -> StoppedCommutatorBound(1).
+The existential positive-viscosity target and historical NSE corollary
+follow. Conversely, under calibration, AnalyticalExclusion(F) is EXACTLY
+equivalent to (RAMANUJAN_1_4 F -> StoppedCommutatorBound(1)).
+The reformulation is not an independent proof or a strict weakening.
+It gives an analytical, rather than prescribed-witness, research link.
+
+Native source:
+  Ramanujanse.Spine.AnalyticalTerminal
+  Ramanujanse.Spine.AnalyticalExclusion
+  +Ramanujanse.AnalyticalWorkCheck:leanArts
+
+Open: AN02 native convergence derivation; WX01-AN actual analytical
+exclusion; actual-family representation/coverage. AN02 is explicit,
+not disguised as an existing proved Lean endpoint. No historical
+AX_NSE_B_T3_OBSTRUCTION, sorry, admit, or custom axiom is introduced.
+No native success/certification claimed at source publication.
+No change to the global MMSM goal or provider pin.

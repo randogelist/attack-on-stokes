@@ -1,0 +1,38 @@
+{
+  "schema": "ramanujanse-analytical-conditional-work-check-v1",
+  "status": "PREPARED_UNVERIFIED",
+  "sourceBasis": "8120f3dc29e167b0cf8a5423d979d1fbb5bd2b43",
+  "worker": "leaner-e-01",
+  "package": "Ramanujanse",
+  "target": "+Ramanujanse.AnalyticalWorkCheck:leanArts",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "root": "Ramanujanse.RAMANUJAN_TO_STRONG_COMMUTATOR_BOUND_ANALYTICAL_CONDITIONAL",
+  "explicitOpenInputs": [
+    "Ramanujanse.SmoothSlabCalibration",
+    "Ramanujanse.AnalyticalExclusion F"
+  ],
+  "arithmeticScope": "Existing RamanujansPackage.RSFamily; actual family coverage unproved",
+  "newCustomAxioms": 0,
+  "expectedAxiomInventory": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "inventoryVerified": false,
+  "primaryRootClosed": false,
+  "formalization": [
+    "AN01 native rate",
+    "AN03 terminal unboundedness",
+    "AN04/AN05 conditional terminal-stopped equivalence",
+    "AN06 arithmetic defect",
+    "AN07 terminal index",
+    "AN08 conditional exclusion equivalence and receiver"
+  ],
+  "notDerived": [
+    "AN02 smooth-slab calibration",
+    "WX01-AN analytical exclusion",
+    "actual-family coverage"
+  ],
+  "nativeWorkPass": false,
+  "finalCertification": false
+}
