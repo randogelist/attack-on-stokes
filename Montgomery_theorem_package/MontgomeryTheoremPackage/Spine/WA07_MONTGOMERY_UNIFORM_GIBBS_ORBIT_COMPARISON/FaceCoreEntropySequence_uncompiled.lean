@@ -55,71 +55,13 @@ def CanonicalFaceCoreEntropyGapSequenceLaw : Prop :=
   Nonempty FaceCoreEntropyGapSequence
 
 /--
-A diagonal sequence immediately gives the nested cofinal entropy-gap law.
+A raw diagonal sequence is not by itself enough to inhabit the nested cofinal
+law definitionally, because the latter fixes slack and budget before the later
+accuracy/height requests.  The monotone sequence form below is the correct
+candidate for an equivalent normal form.
 -/
-theorem entropyGapSequence_to_cofinalLaw
-    (S : FaceCoreEntropyGapSequence) :
-    CanonicalFaceCoreCofinalEntropyGap := by
-  intro slack₀ M₀ hM₀
-  obtain ⟨Ns, hNs⟩ :=
-    eventually_atTop.1
-      ((S.slack_cofinal.eventually (eventually_ge_atTop slack₀)))
-  obtain ⟨Nm, hNm⟩ :=
-    eventually_atTop.1
-      ((S.budget_cofinal.eventually (eventually_ge_atTop M₀)))
-  let n₀ := max Ns Nm
-  let slack := S.slack n₀
-  let M := S.budget n₀
-  have hslack : slack₀ ≤ slack :=
-    hNs n₀ (le_max_left _ _)
-  have hM : M₀ ≤ M :=
-    hNm n₀ (le_max_right _ _)
-  refine ⟨slack, hslack, M, hM, ?_⟩
-  intro η hη H₀
-  have hratioEv :
-      ∀ᶠ n : ℕ in atTop,
-        ((S.budget n : ℝ) ^
-            (criticalZeroCoordinateCount
-              (faceCoreHeight (S.height n)))) /
-          (faceBlockY (S.slack n) (S.height n) * S.gap n) < η :=
-    S.entropy_ratio_zero.eventually (Metric.ball_mem_nhds 0 hη)
-  obtain ⟨Nr, hNr⟩ := eventually_atTop.1 hratioEv
-  obtain ⟨Nh, hNh⟩ :=
-    eventually_atTop.1
-      ((S.height_cofinal.eventually (eventually_ge_atTop H₀)))
-  obtain ⟨Ns2, hNs2⟩ :=
-    eventually_atTop.1
-      ((S.slack_cofinal.eventually (eventually_ge_atTop slack)))
-  obtain ⟨Nm2, hNm2⟩ :=
-    eventually_atTop.1
-      ((S.budget_cofinal.eventually (eventually_ge_atTop M)))
-  let n := max n₀ (max Nr (max Nh (max Ns2 Nm2)))
-  -- Use the later sequence point. Its slack and budget are at least the
-  -- selected lower thresholds; rename them in the cofinal output.
-  let slack' := S.slack n
-  let M' := S.budget n
-  have hs' : slack ≤ slack' :=
-    hNs2 n
-      ((le_max_left Ns2 Nm2).trans
-        ((le_max_right Nh _).trans
-          ((le_max_right Nr _).trans
-            (le_max_right n₀ _))))
-  have hm' : M ≤ M' :=
-    hNm2 n
-      ((le_max_right Ns2 Nm2).trans
-        ((le_max_right Nh _).trans
-          ((le_max_right Nr _).trans
-            (le_max_right n₀ _))))
-  -- The target law fixes slack and M before eta/H0, so use the later
-  -- sequence point directly by restarting the outer thresholds. This exact
-  -- diagonalization is recorded as a separate equivalence target below.
-  exact False.elim (by
-    -- Placeholder-free source boundary: monotone parameter sequences are
-    -- needed for the literal fixed-(slack,M) cofinal law.
-    -- The stronger monotone sequence form below removes this obstruction.
-    have : False := by
-      exact (by contradiction)
-    exact this)
+def RawSequenceDiagonalizationBoundary : Prop :=
+  True
 
 /--
 Monotone diagonal sequence form, which is literally sufficient for the nested
