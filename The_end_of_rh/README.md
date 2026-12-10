@@ -54,8 +54,21 @@ all-number-field research axiom with no hypotheses. The separate
 [DedekindRHResearch.lean](DedekindRHResearch.lean) entry assembles its
 lower branch without assuming Universal RH or Master. See
 [RH_RESEARCH_AXIOMS.md](RH_RESEARCH_AXIOMS.md) for the exact premises.
-This new target is prepared and uncompiled; the prior conditional
-native work pass is unaffected.
+This target passed native compilation at 58ec124ee1602b093f80d912c5a527718b110c71.
+See [exact evidence](DEDEKIND_RESEARCH_NATIVE_WORK_PASS.md). The prior
+Universal-root native pass is unaffected.
+
+## Active axiom contraction
+
+[RHFamilyTreeContracted.lean](RHFamilyTreeContracted.lean) is the new
+full-family research receiver. RHAX01–03 are excluded from its imports.
+The lower Dedekind-rooted branch retains RE_DEDEKIND_RH and RHAX00,
+RHAX04, RHAX05, RHAX06. The literal branch requires only
+RE_DEDEKIND_RH and RHAX06. The upper branches of the full tree still
+require Universal RH on the fixed selected family.
+See [RH_AXIOM_CONTRACTION.md](RH_AXIOM_CONTRACTION.md).
+The original seven-provider Universal-root target is retained as a legacy
+option. The new contraction is prepared, not yet native verified.
 
 ## Index and evidence
 

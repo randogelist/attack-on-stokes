@@ -4,15 +4,14 @@ Logical parent: [Grand RH](../GrandRH/). All RH-family source folders are siblin
 
 ## Local declarations and proof ribs
 
-- [Axioms.lean](Axioms.lean)
 - [FromGrand.lean](FromGrand.lean)
 - [Statement.lean](Statement.lean)
 
-## Opt-in axioms
+## Historical coverage axiom
 
 - `RHAX01_GRAND_HECKE_COVER`: Grand covers the selected unitary Hecke family.
 
-Only the isolated axiomatic target imports these new axioms.
+The old axiom is [legacy-only](../Attachments/LegacyUniversalAxioms/GeneralHeckeGRH/Axioms.lean). The contracted full-tree receiver instead uses direct tagged-family coverage from Universal RH.
 ## Logical downward branches
 
 - [All-field and represented Dedekind RH](../DedekindRH/)

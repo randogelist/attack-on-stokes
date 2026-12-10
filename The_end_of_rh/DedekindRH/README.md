@@ -4,17 +4,16 @@ Logical parent: [General Hecke GRH](../GeneralHeckeGRH/). All RH-family source f
 
 ## Local declarations and proof ribs
 
-- [Axioms.lean](Axioms.lean)
 - [FromGrandAndHecke.lean](FromGrandAndHecke.lean)
 - [LiteralCoverage.lean](LiteralCoverage.lean)
 - [Statement.lean](Statement.lean)
 
-## Opt-in axioms
+## Historical coverage axioms
 
 - `RHAX02_HECKE_DEDEKIND_COVER`: Hecke covers the literal Dedekind zeros.
 - `RHAX03_DEDEKIND_CONTINUATION`: Genuine continuation existence over all number fields.
 
-Only the isolated axiomatic target imports these new axioms.
+The old [axiom module](../Attachments/LegacyUniversalAxioms/DedekindRH/Axioms.lean) is legacy-only. RHAX02 is bypassed; RHAX03 is derived as RE_DEDEKIND_CONTINUATIONS from the admitted Dedekind root.
 ## Logical downward branches
 
 - [Galois Dedekind RH](../GaloisDedekindRH/)
@@ -31,4 +30,8 @@ bound to its original revision; see [historical record](../CYCLE_03.md).
 - [DownwardsFromRoot.lean](DownwardsFromRoot.lean): parameterized lower chain.
 - [ResearchDownwards.lean](ResearchDownwards.lean): selected lower capstone.
 
-[Exact research register](../RH_RESEARCH_AXIOMS.md). No prior evidence is promoted; new source is uncompiled.
+[Exact research register](../RH_RESEARCH_AXIOMS.md). The original lower target has a matching [native work pass](../DEDEKIND_RESEARCH_NATIVE_WORK_PASS.md). New contraction sources remain uncompiled.
+
+## Contracted literal branch
+
+[ResearchLiteral.lean](ResearchLiteral.lean) derives all literal number-field and Dirichlet descendants using the Dedekind research axiom and RHAX06 only, without selecting represented families.

@@ -1,6 +1,7 @@
 # RH research axioms — Dedekind root
 
-Status: ADMITTED_RESEARCH_AXIOM / PREPARED_UNCOMPILED.
+Status: ADMITTED_RESEARCH_AXIOM / NATIVE_WORK_PASS at 58ec124ee1602b093f80d912c5a527718b110c71.
+See [exact native result](DEDEKIND_RESEARCH_NATIVE_WORK_PASS.md).
 Scope: opt-in DedekindRHResearch, one flat RH endpoint directory per family.
 User-authorized research assumption. Not unconditional proof, final
 certification, database admission, or a claim that the conjecture is solved.
@@ -56,4 +57,8 @@ d18363bb0ed1db4c636470e0aac3782fc15563fd is unchanged and remains
 independent of this research axiom.
 
 Native work-check target (opt-in): +DedekindRHResearch:leanArts.
-New declarations and source need a separate native check.
+The original Dedekind research target has a matching native result; the new contraction needs its own check.
+
+## Axiom contraction
+
+See [RH_AXIOM_CONTRACTION.md](RH_AXIOM_CONTRACTION.md) for the active five-declaration inventory and isolated two-declaration literal branch. RHAX01–03 are now legacy-only source modules, not active research imports. The new full-tree receiver remains conditional on Universal RH; the independent lower closure does not.

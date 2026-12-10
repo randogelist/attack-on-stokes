@@ -109,9 +109,9 @@ LOGICAL TREE: RH_FAMILY_TREE.md
 
 OPT-IN AXIOMATIC CLOSURE (actual Lean axiom declarations)
 RHAX00_FAMILY_DATA  UniversalRH/AxiomaticContext.lean
-RHAX01_GRAND_HECKE_COVER  GeneralHeckeGRH/Axioms.lean
-RHAX02_HECKE_DEDEKIND_COVER  DedekindRH/Axioms.lean
-RHAX03_DEDEKIND_CONTINUATION  DedekindRH/Axioms.lean
+RHAX01_GRAND_HECKE_COVER  Attachments/LegacyUniversalAxioms/GeneralHeckeGRH/Axioms.lean  LEGACY_ONLY
+RHAX02_HECKE_DEDEKIND_COVER  Attachments/LegacyUniversalAxioms/DedekindRH/Axioms.lean  LEGACY_ONLY
+RHAX03_DEDEKIND_CONTINUATION  Attachments/LegacyUniversalAxioms/DedekindRH/Axioms.lean  LEGACY_ONLY
 RHAX04_CLASS_FIELD_PRODUCT  FiniteHeckeGRH/Axioms.lean
 RHAX05_BRAUER_ORDERS  ArtinRH/Axioms.lean
 RHAX06_CYCLOTOMIC_FACTORIZATION  DirichletGRH/Axioms.lean
@@ -120,7 +120,7 @@ RHFamilyTreeAxiomatic.lean  opt-in root
 RH_AXIOMS.md  exact premise register
 
 
-DEDEKIND RESEARCH ROOT (OPT-IN; ADMITTED; PREPARED_UNCOMPILED)
+DEDEKIND RESEARCH ROOT (OPT-IN; ADMITTED; NATIVE_WORK_PASS at 58ec124ee1602b093f80d912c5a527718b110c71)
 RE_DEDEKIND_RH  DedekindRH/ResearchAxiom.lean
 ALL_FIELD_DEDEKIND_TO_LITERAL_FAMILY  DedekindRH/DownwardsFromRoot.lean
 DEDEKIND_DOWNWARDS_CHAIN  DedekindRH/DownwardsFromRoot.lean
@@ -128,3 +128,11 @@ RE_DEDEKIND_RH_DOWNWARDS_CLOSURE  DedekindRH/ResearchDownwards.lean
 RE_DEDEKIND_RH_TO_CLASSICAL_RH  DedekindRH/ResearchDownwards.lean
 DedekindRHResearch.lean  opt-in research root
 RH_RESEARCH_AXIOMS.md  exact premise register
+
+
+ACTIVE AXIOM CONTRACTION (PREPARED_UNCOMPILED)
+RH_DOWNWARDS_CHAIN_CONTRACTED  TheEndOfRH/RHOnlyContracted.lean
+RE_DEDEKIND_LITERAL_CLOSURE  DedekindRH/ResearchLiteral.lean
+RHFamilyTreeContracted.lean  opt-in full-tree research root
+RH_AXIOM_CONTRACTION.md  active and retired premise register
+DEDEKIND_RESEARCH_NATIVE_WORK_PASS.md  exact prior native evidence

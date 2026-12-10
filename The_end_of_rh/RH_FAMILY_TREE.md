@@ -55,3 +55,7 @@ d18363bb0ed1db4c636470e0aac3782fc15563fd. See [exact native work evidence](RH_AX
 in the opt-in theory. Only the Dedekind and lower descendants are derived
 from this root. See [RH_RESEARCH_AXIOMS.md](RH_RESEARCH_AXIOMS.md). The
 upper branches and earlier conditional work pass are unchanged.
+
+## Active contracted receiver
+
+The full-tree research receiver uses direct selected-Universal coverage for the upper represented families and the admitted Dedekind root for the lower branch. No upward RH implication is introduced. See [the contraction register](RH_AXIOM_CONTRACTION.md). The flat layout is unchanged.

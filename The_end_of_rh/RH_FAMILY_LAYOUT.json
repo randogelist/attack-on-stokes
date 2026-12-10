@@ -314,15 +314,15 @@
     },
     {
       "module": "GeneralHeckeGRH.Axioms",
-      "path": "GeneralHeckeGRH/Axioms.lean",
-      "srcDir": ".",
-      "kind": "opt-in axiom module"
+      "path": "Attachments/LegacyUniversalAxioms/GeneralHeckeGRH/Axioms.lean",
+      "srcDir": "Attachments/LegacyUniversalAxioms",
+      "kind": "legacy-only axiom module"
     },
     {
       "module": "DedekindRH.Axioms",
-      "path": "DedekindRH/Axioms.lean",
-      "srcDir": ".",
-      "kind": "opt-in axiom module"
+      "path": "Attachments/LegacyUniversalAxioms/DedekindRH/Axioms.lean",
+      "srcDir": "Attachments/LegacyUniversalAxioms",
+      "kind": "legacy-only axiom module"
     },
     {
       "module": "FiniteHeckeGRH.Axioms",
@@ -359,6 +359,12 @@
       "path": "DedekindRH/ResearchDownwards.lean",
       "srcDir": ".",
       "kind": "opt-in research capstone"
+    },
+    {
+      "module": "DedekindRH.ResearchLiteral",
+      "path": "DedekindRH/ResearchLiteral.lean",
+      "srcDir": ".",
+      "kind": "contracted literal research branch"
     }
   ],
   "moves": [
@@ -555,6 +561,28 @@
     "target": "DedekindRHResearch",
     "root": "TheEndOfRH.ResearchAxioms.RE_DEDEKIND_RH",
     "capstone": "TheEndOfRH.ResearchAxioms.RE_DEDEKIND_RH_DOWNWARDS_CLOSURE",
-    "status": "PREPARED_UNCOMPILED"
+    "status": "NATIVE_WORK_PASS_AT_58ec124ee1602b093f80d912c5a527718b110c71"
+  },
+  "contraction": {
+    "target": "RHFamilyTreeContracted",
+    "capstone": "TheEndOfRH.ResearchAxioms.RH_DOWNWARDS_CHAIN_CONTRACTED",
+    "status": "PREPARED_UNCOMPILED",
+    "active_project_declarations": [
+      "RE_DEDEKIND_RH",
+      "RHAX00_FAMILY_DATA",
+      "RHAX04_CLASS_FIELD_PRODUCT",
+      "RHAX05_BRAUER_ORDERS",
+      "RHAX06_CYCLOTOMIC_FACTORIZATION"
+    ],
+    "literal_project_declarations": [
+      "RE_DEDEKIND_RH",
+      "RHAX06_CYCLOTOMIC_FACTORIZATION"
+    ],
+    "legacy_only": [
+      "RHAX01_GRAND_HECKE_COVER",
+      "RHAX02_HECKE_DEDEKIND_COVER",
+      "RHAX03_DEDEKIND_CONTINUATION"
+    ],
+    "transitive_axiom_audit": "NOT_PERFORMED"
   }
 }

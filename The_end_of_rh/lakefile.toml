@@ -94,10 +94,8 @@ name = "RHAxiomSources"
 roots = []
 globs = [
   "ArtinRH.Axioms",
-  "DedekindRH.Axioms",
   "DirichletGRH.Axioms",
   "FiniteHeckeGRH.Axioms",
-  "GeneralHeckeGRH.Axioms",
   "UniversalRH.AxiomaticContext",
 ]
 
@@ -112,7 +110,21 @@ roots = []
 globs = [
   "DedekindRH.ResearchAxiom",
   "DedekindRH.ResearchDownwards",
+  "DedekindRH.ResearchLiteral",
 ]
 
 [[lean_lib]]
 name = "DedekindRHResearch"
+
+# Historical edge-based axioms, excluded from the active research roots.
+[[lean_lib]]
+name = "LegacyUniversalAxiomSources"
+srcDir = "Attachments/LegacyUniversalAxioms"
+roots = []
+globs = [
+  "DedekindRH.Axioms",
+  "GeneralHeckeGRH.Axioms",
+]
+
+[[lean_lib]]
+name = "RHFamilyTreeContracted"

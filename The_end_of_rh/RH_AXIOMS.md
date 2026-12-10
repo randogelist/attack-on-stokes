@@ -19,14 +19,14 @@ to genuine analytic continuations. The fixed Universal family includes the
 literal Dirichlet and Dedekind sectors and the represented families.
 No transport of a prior Master or Universal RH proof to this family is asserted.
 
-## Seven explicit declarations
+## Seven declarations in the original Universal-root theory
 
 | Axiom | Owner | Content |
 |---|---|---|
 | `RHAX00_FAMILY_DATA` | [UniversalRH.AxiomaticContext](UniversalRH/AxiomaticContext.lean) | One fixed represented family-data context. |
-| `RHAX01_GRAND_HECKE_COVER` | [GeneralHeckeGRH.Axioms](GeneralHeckeGRH/Axioms.lean) | Grand covers the selected unitary Hecke family. |
-| `RHAX02_HECKE_DEDEKIND_COVER` | [DedekindRH.Axioms](DedekindRH/Axioms.lean) | Hecke covers the literal Dedekind zeros. |
-| `RHAX03_DEDEKIND_CONTINUATION` | [DedekindRH.Axioms](DedekindRH/Axioms.lean) | Genuine continuation existence over all number fields. |
+| `RHAX01_GRAND_HECKE_COVER` | [GeneralHeckeGRH.Axioms](Attachments/LegacyUniversalAxioms/GeneralHeckeGRH/Axioms.lean) | Grand covers the selected unitary Hecke family. |
+| `RHAX02_HECKE_DEDEKIND_COVER` | [DedekindRH.Axioms](Attachments/LegacyUniversalAxioms/DedekindRH/Axioms.lean) | Hecke covers the literal Dedekind zeros. |
+| `RHAX03_DEDEKIND_CONTINUATION` | [DedekindRH.Axioms](Attachments/LegacyUniversalAxioms/DedekindRH/Axioms.lean) | Genuine continuation existence over all number fields. |
 | `RHAX04_CLASS_FIELD_PRODUCT` | [FiniteHeckeGRH.Axioms](FiniteHeckeGRH/Axioms.lean) | Class-field product realization of finite-order Hecke factors. |
 | `RHAX05_BRAUER_ORDERS` | [ArtinRH.Axioms](ArtinRH/Axioms.lean) | Signed local-order realization of Brauer induction. |
 | `RHAX06_CYCLOTOMIC_FACTORIZATION` | [DirichletGRH.Axioms](DirichletGRH/Axioms.lean) | Literal cyclotomic Dedekind factorization. |
@@ -62,3 +62,7 @@ and certification requirements remain outstanding.
 The new [Dedekind research axiom](RH_RESEARCH_AXIOMS.md) is not imported
 by the original Universal-root capstone. The seven RHAX declarations and
 its historical work pass are unchanged.
+
+## Active research contraction
+
+RHAX01–03 have been retired from the active research roots and relocated to the legacy source library, preserving their original import names and declarations. The current [contracted axiom inventory](RH_AXIOM_CONTRACTION.md) distinguishes the five-input full lower branch and the two-input literal subbranch. The original Universal-root capstone remains available independently.
