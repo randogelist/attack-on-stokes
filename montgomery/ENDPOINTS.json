@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-montgomery-endpoints-v1",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
@@ -351,7 +351,7 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PRIME_CONNECTED_FOURTH_TRANSPORT.md",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_EXPONENT_THRESHOLD.md"
     ],
-    "open_leaf": "WA07-H4_NONZERO_PAIR_MIXING_PLUS_FACE_LOG_KRONECKER",
+    "open_leaf": "WA07_DINI_PAIR_SUM_PLUS_DIAGONAL_COFINAL_CHEN_FACE",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -359,8 +359,8 @@
     },
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumDoubleLogLaw + CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor",
-    "normal_form": "One Dini-small fixed-fourth signed upper law plus a cofinal finite-budget target-compatible thin-core face small-divisor law.",
+    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumDiniLaw + CanonicalFaceCoreDiagonalCofinalSmallDivisor",
+    "normal_form": "One Dini-small fixed-fourth signed upper law plus a joint cofinal slack-and-budget quarter-compatible thin-core face small-divisor law.",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H4",
@@ -411,8 +411,9 @@
       ],
       "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryReducedCapstone_uncompiled.lean"
     },
-    "face_minimal_donor": "CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor",
+    "face_minimal_donor": "CanonicalFaceCoreDiagonalCofinalSmallDivisor",
     "face_stronger_donors": [
+      "CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor",
       "CanonicalFaceCoreBoundedCompatibleSmallDivisor",
       "CanonicalFaceCoreCompatibleKroneckerLaw",
       "CanonicalFaceCoreKroneckerLogarithmicLI",
@@ -420,6 +421,8 @@
     ],
     "upper_clean_sufficient_leaf": "CriticalHighShellCenteredPairSumDoubleLogLaw",
     "upper_abstract_threshold": "dyadic fourth-root shell budget=o((log H)^2)",
-    "sharp_reduced_capstone": "ACTUAL_MONTGOMERY_FROM_SHARP_REDUCED_WA07"
+    "sharp_reduced_capstone": "ACTUAL_MONTGOMERY_FROM_DINI_DIAGONAL_WA07",
+    "upper_exact_threshold": "dyadic fourth-root shell budget=o((log H)^2)",
+    "sharp_reduced_capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryDiniDiagonalCapstone_uncompiled.lean"
   }
 }
