@@ -1,0 +1,30 @@
+{
+  "schema": "ramanujanse-wx01-an-scope-work-check-v1",
+  "status": "PREPARED_UNVERIFIED_STRICT_INTERMEDIATE",
+  "requestedRoot": "WX01-AN AnalyticalExclusion for the actual universal automorphic family",
+  "rootClosed": false,
+  "intermediateRoot": "Ramanujanse.WX01_AN_CLASS_SCOPE_IFF",
+  "diagnosticRoot": "Ramanujanse.WX01_AN_UNIVERSAL_IFF_UNIT_STOPPED",
+  "sourceBasis": "f1dbf490ea1151cbae43e98db4f1ddb0a0a2654f",
+  "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "worker": "leaner-e-01",
+  "package": "Ramanujanse",
+  "target": "+Ramanujanse.WX01AnalyticalScopeWorkCheck:leanArts",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "newCustomAxioms": 0,
+  "expectedAxiomInventory": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "inventoryVerified": false,
+  "explicitConjecturalHypotheses": [],
+  "scopeNote": "Unrestricted RSFamily quantifier implies unconditional SSCB. Nonempty synthetic diagnostic only, never actual-family supply.",
+  "remaining": [
+    "actual automorphic-family realization",
+    "independent analytical exclusion proof for the actual full family"
+  ],
+  "nativeWorkPass": false,
+  "finalCertification": false,
+  "globalGoalUnchanged": true
+}

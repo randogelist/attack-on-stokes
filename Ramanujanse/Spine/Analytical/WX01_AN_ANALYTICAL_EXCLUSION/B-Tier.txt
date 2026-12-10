@@ -1,0 +1,91 @@
+RAMANUJANSE | WX01-AN — ANALYTICAL EXCLUSION
+Branch main; source basis f1dbf490ea1151cbae43e98db4f1ddb0a0a2654f
+Provider observed 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin change
+Classification: STRICT SCOPE REDUCTION; ORIGINAL ROOT OPEN.
+Assigned worker: leaner-e-01.
+No claim of a proof of analytical exclusion, SSCB, or NSE nonregularity.
+
+WX01-AN (literal):
+  AnalyticalExclusion F := 0 < arithmeticDefect F + terminalProductionIndex.
+
+Previous AN02 calibration work-check pass operator-reported:
+  ramanujanse-an02-f1dbf490-e01-r1
+  source f1dbf490ea1151cbae43e98db4f1ddb0a0a2654f.
+The proof candidate imports AN02Calibration, not an assumed calibration.
+Exact dependency and axiom checks remain necessary on this new source.
+
+WXAN01 — Exact disjunctive normal form
+For every represented F, existing calibrated equivalences imply
+  AnalyticalExclusion F <-> (not RAMANUJAN_1_4 F or SSCB(1)).
+Proof: use the calibrated implication equivalence and classical excluded
+middle. This is a reduction, not an exclusion proof.
+
+WXAN02 — Scope theorem for any class A of represented families
+  (forall F, A(F) -> AnalyticalExclusion F)
+  <-> ((exists F, A(F) and R14(F)) -> SSCB(1)).
+Forward: choose the supplied F and apply the calibrated receiver.
+Reverse: fix F in A. If R14(F), the same F provides the existential
+input. Otherwise exclusion holds through its arithmetic alternative.
+Hence whenever A already contains a known quarter-power family,
+the universal exclusion over A is equivalent to unconditional SSCB(1).
+The class may be a singleton, including the intended actual full-family
+realization if that realization is eventually supplied.
+
+WXAN03 — Literal unrestricted representation diagnostic
+RSFamily is a dependent data record of a representation index,
+places, primes, RSData and SatakeDatum, with prime and residue facts.
+It has no condition asserting actual L-function identification or
+coverage of all unitary cuspidal automorphic representations.
+Construct a strictly nonempty rank-two diagnostic record:
+  Representation = Unit; Place = Unit; prime = 2;
+  conductor = 1; L = 1; coeff = 0; gammaRank = 0;
+  q = 2; alpha_1 = alpha_2 = 1.
+The local Satake fields satisfy rank_pos, q_gt_one, alpha_ne_zero;
+prime_isPrime and residue_eq are immediate. R14 holds because
+  norm(1) = 1 <= exp(log(2)/4).
+Consequently arithmeticDefect of this diagnostic family is zero.
+The fixture is NOT claimed to be an actual automorphic family.
+It tests the strength of the current Lean record quantifier only;
+the original AXIOMS.txt prohibition on replacing the actual family
+by arbitrary Satake data remains in full force.
+
+WXAN04 — Universal scope collapse
+  (forall F : RSFamily, AnalyticalExclusion F) <-> SSCB(1).
+Forward: specialize at WXAN03, apply its proved quarter bound and
+the calibrated receiver. Reverse: SSCB(1) makes the physical index
+positive and therefore forces exclusion for every F.
+This equivalence shows that adding nonemptiness and a positive rank
+requirement alone cannot resolve the representation issue.
+It is not a disproof of the universal statement: SSCB(1) is open.
+
+WXAN05 — Regularity alternative
+Under NSE_B(1), the established EHRENFEST_OBSTRUCTION excludes
+SSCB(1). Therefore, for every F,
+  AnalyticalExclusion F <-> not R14(F)     [under NSE_B(1)].
+In particular unrestricted exclusion implies not NSE_B(1).
+No historical selected NSE obstruction axiom is imported or used
+as a premise of this argument.
+
+WXAN06 — Genuine remaining analytical obligation
+Retain the frozen actual universal automorphic hypothesis R14, and
+the desired implication R14 -> exists nu>0, SSCB(nu).
+Proving exclusion for the unrestricted record F would be at least
+as hard as unconditional SSCB, and would prove nonregularity of
+the native periodic smooth NSE proposition. It cannot be obtained
+merely by rearranging the established normalization identities.
+A proof for a specific genuinely realized full automorphic family
+still needs an independent signed arithmetic-to-physical analytical
+argument. The full-family realization and transport are not derived here.
+Do not declare or admit an axiom for WX01-AN, import an obstruction
+axiom, use a synthetic family as actual R14 supply, or publish a
+conditional/exclusion-equivalence pass as closure of the open root.
+
+Prepared strict intermediate native work-check:
+  Ramanujanse.Spine.WX01AnalyticalScope
+  +Ramanujanse.WX01AnalyticalScopeWorkCheck:leanArts
+Exact main intermediate theorem:
+  Ramanujanse.WX01_AN_CLASS_SCOPE_IFF
+Exact representation-level diagnostic:
+  Ramanujanse.WX01_AN_UNIVERSAL_IFF_UNIT_STOPPED
+Status: source prepared; native pass and final certification unknown.
+Original local goal and global MMSM goal unchanged.
