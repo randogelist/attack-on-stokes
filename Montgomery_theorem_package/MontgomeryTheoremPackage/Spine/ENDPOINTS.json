@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.25.0",
+  "version": "3.26.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -438,6 +438,16 @@
       "status": "weakest_prepared_receiver_threshold",
       "note": "Almost receiver-equivalent; not preferred as upstream arithmetic research donor.",
       "classification_doc": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/TRUNCATED_VARIANCE_SEMANTIC_BOUNDARY.md"
+    },
+    "scalar_normal_form": {
+      "status": "exactly_equivalent_prepared_source",
+      "upper_observable": "upperCanonicalDiniRatio(Y)",
+      "upper_law": "CriticalHighShellCanonicalDiniRatioLaw: upperCanonicalDiniRatio(Y) -> 0",
+      "face_observable": "FaceCoreChenGainAt(slack,M,H,A)",
+      "face_law": "CanonicalFaceCoreCofinalChenGain: after choosing larger slack and finite budget, Chen gain is unbounded cofinally in height",
+      "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryScalarWA07Capstone_uncompiled.lean",
+      "equivalence": "ActualWA07ScalarResearchContent <-> ActualWA07ExactDiniCofinalEntropyResearchContent",
+      "capstone": "ACTUAL_MONTGOMERY_FROM_SCALAR_WA07"
     }
   },
   "active_chain": [
@@ -550,6 +560,9 @@
     "wa07_face_height_cofinal_entropy_gap": "prepared_theorem_receiver_uncompiled",
     "wa07_exact_dini_cofinal_entropy_capstone": "prepared_source_theorem_body_uncompiled",
     "wa07_face_registry": "cleaned_to_cofinal_entropy_gap",
-    "wa07_upper_registry": "cleaned_to_exact_positive_part_dini"
+    "wa07_upper_registry": "cleaned_to_exact_positive_part_dini",
+    "wa07_upper_canonical_scalar_ratio": "prepared_source_only_uncompiled",
+    "wa07_face_scalar_chen_gain": "prepared_source_only_uncompiled",
+    "wa07_scalar_capstone": "prepared_source_only_uncompiled"
   }
 }
