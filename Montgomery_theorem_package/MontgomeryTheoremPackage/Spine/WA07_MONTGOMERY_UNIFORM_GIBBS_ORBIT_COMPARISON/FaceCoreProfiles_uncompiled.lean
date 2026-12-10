@@ -86,6 +86,57 @@ def CanonicalFaceProfileEffectiveLI (P : FaceCoreProfile) : Prop :=
                 (k s : ℝ) * s.1.im|
 
 /--
+Cofinal profile Effective-LI.
+
+For each fixed slack there is one uniform positive gap constant, but the
+estimate is required only on arbitrarily large selected profile heights.
+This is the natural arithmetic donor for the cofinal WA05 interface.
+-/
+def CanonicalFaceProfileCofinalEffectiveLI (P : FaceCoreProfile) : Prop :=
+  ∀ slack : ℕ,
+    ∃ C : ℝ, 0 < C ∧
+      ∀ H₀ : ℕ,
+        ∃ H : ℕ, H₀ ≤ H ∧ 2 ≤ P.height H ∧
+          ∀ k : ZetaCriticalZeroUpToHeight (P.height H) → ℤ,
+            (∀ s, Int.natAbs (k s) ≤
+              criticalZeroCoordinateCount (P.height H)) →
+            (∃ s, k s ≠ 0) →
+            C * Real.exp
+                (-(Real.rpow (P.height H)
+                    (1 + faceELIEpsilon slack))) ≤
+              |∑ s : ZetaCriticalZeroUpToHeight (P.height H),
+                  (k s : ℝ) * s.1.im|
+
+/-- Eventual profile ELI immediately implies its cofinal version. -/
+theorem profileEffectiveLI_to_cofinal
+    (P : FaceCoreProfile)
+    (h : CanonicalFaceProfileEffectiveLI P)
+    (hHeight : FaceCoreProfileEventuallyTwo P) :
+    CanonicalFaceProfileCofinalEffectiveLI P := by
+  intro slack
+  obtain ⟨C, hC, N, hN⟩ := h slack
+  obtain ⟨Nh, hNh⟩ := hHeight
+  refine ⟨C, hC, ?_⟩
+  intro H₀
+  let H := max H₀ (max N Nh)
+  have hN' : N ≤ H := by
+    exact (le_max_left N Nh).trans (le_max_right H₀ (max N Nh))
+  have hNh' : Nh ≤ H := by
+    exact (le_max_right N Nh).trans (le_max_right H₀ (max N Nh))
+  refine ⟨H, le_max_left _ _, hNh H hNh', ?_⟩
+  exact hN H hN'
+
+/-- Full ELI therefore supplies the cofinal donor on every admissible profile. -/
+theorem effectiveLI_to_profileCofinal
+    (hELI : CanonicalEffectiveLI)
+    (P : FaceCoreProfile)
+    (hHeight : FaceCoreProfileEventuallyTwo P) :
+    CanonicalFaceProfileCofinalEffectiveLI P :=
+  profileEffectiveLI_to_cofinal P
+    (effectiveLI_to_profileEffectiveLI hELI P hHeight)
+    hHeight
+
+/--
 Minimal profile-form face arithmetic donor: there exists an admissible
 log-full/height-negligible core on which the required slack-specific ELI holds.
 -/
