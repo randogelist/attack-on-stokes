@@ -53,11 +53,13 @@ A convenient sufficient donor is:
 
       satisfies
 
-      |S_T| log M + log(1/Delta_T)
-        = o(log Y_face).
+      Y_face(T) * Delta_T -> infinity
+
+along the selected heights.
 
 For fixed M, condition (b) makes Delta_T positive automatically for each
-finite selected set; condition (c) is the quantitative localization cost.
+finite selected set. Gonek--Montgomery Theorem 5.1 then localizes with loss
+proportional to 1/[Y_face Delta_T], with no M^|S_T| entropy factor.
 
 ## 4. Consequence
 
@@ -66,11 +68,11 @@ Under (a)--(c),
   approximation loss:
     omitted mass + O(M^(-2)) retained mass;
 
-  entropy:
-    M^|S_T|;
+  retained Fourier approximation:
+    O(M^(-2)) times retained mass;
 
   localization:
-    M^|S_T|/[Y_face Delta_T].
+    O(1/[Y_face Delta_T]) times retained mass.
 
 Choosing M sufficiently large for the requested defect gives
 
@@ -102,7 +104,10 @@ The present donor asks only for:
   * one selected finite subset at each chosen height;
   * one finite coefficient budget depending on requested accuracy;
   * enough selected reciprocal-zero mass;
-  * a gap only large enough for the available face block.
+  * a gap only large enough that Y_face Delta_T tends to infinity.
+
+For this bounded-independent donor there is no exponential-in-cardinality
+localization penalty.
 
 It is therefore much closer to the Anderson--Stark / Best--Trudgian finite
 independence framework than to the full Linear Independence Conjecture.
