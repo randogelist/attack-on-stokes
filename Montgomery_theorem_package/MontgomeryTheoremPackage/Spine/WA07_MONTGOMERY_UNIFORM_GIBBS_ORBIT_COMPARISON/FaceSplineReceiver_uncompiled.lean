@@ -87,6 +87,22 @@ noncomputable def splineFaceIndexEquivZero (H : ℕ) :
   simpa [splineFaceWeightedPacket] using
     (criticalZeroEquivFin (faceHeight H)).symm
 
+@[simp] theorem splineFace_frequency_eq_zero_im
+    (H : ℕ) (i : Fin (splineFaceWeightedPacket H).n) :
+    (splineFaceWeightedPacket H).frequency i =
+      (splineFaceIndexEquivZero H i).1.im := by
+  simp [splineFaceWeightedPacket, splineFaceIndexEquivZero]
+
+@[simp] theorem splineFace_weight_eq_zero_formula
+    (H : ℕ) (i : Fin (splineFaceWeightedPacket H).n) :
+    (splineFaceWeightedPacket H).weight i =
+      (analyticOrderNatAt riemannZeta
+        (splineFaceIndexEquivZero H i).1 : ℝ) *
+      (2 * upperBandlimitedMultiplier
+        ((splineFaceIndexEquivZero H i).1.im / faceHeight H) /
+        (splineFaceIndexEquivZero H i).1.im) := by
+  simp [splineFaceWeightedPacket, splineFaceIndexEquivZero]
+
 /-- Spline weights are at most twice the canonical Fejer face weights. -/
 theorem splineFace_weight_le_two_fejer
     (H : ℕ) (i : Fin (splineFaceWeightedPacket H).n) :
