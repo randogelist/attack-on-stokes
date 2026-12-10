@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -122,9 +122,10 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/UpperSmoothing_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/CRITICAL_MOVING_WICK_DONOR.md",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_F_POSITIVE_FACE/B-Tier.txt",
-      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H_CRITICAL_HIGH_SHELL_OFF_DIAGONAL/B-Tier.txt"
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H_CRITICAL_HIGH_SHELL_OFF_DIAGONAL/B-Tier.txt",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthMoment_uncompiled.lean"
     ],
-    "open_leaf": "WA07-H_CRITICAL_HIGH_SHELL_OFF_DIAGONAL_SIGNED_LOSS",
+    "open_leaf": "WA07-H4_FIXED_FOURTH_MOMENT_LOG_SAVING",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -133,21 +134,19 @@
     "note": "Directional comparison only; unused reverse pressure bounds are not assumed.",
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellOffDiagonalLaw",
+    "equivalent_open_leaf": "CriticalHighShellFourthMomentLaw",
     "normal_form": "canonical Bessel-vector Rayleigh quotient has directional o(scale) logarithmic loss on every active request",
     "proof_frontier": {
       "upper_sector": {
-        "id": "WA07-H",
+        "id": "WA07-H4",
         "status": "open_research_leaf",
-        "name": "CRITICAL_HIGH_SHELL_OFF_DIAGONAL_SIGNED_LOSS",
-        "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellTupleFrontier_uncompiled.lean",
-        "equivalent_targets": [
-          "CriticalHighShellOffDiagonalLaw",
-          "CriticalHighShellMomentLaw",
-          "high-shell Bessel-Gram upper free-energy zero loss"
-        ],
-        "moving_order": "k_h ~ log(Y h)",
-        "note": "Matched multisets, coefficient square-mass bounds, finite expansion and persistence are theoremic/classical-port layers; only the signed non-matching growing tuple cloud is the research leaf."
+        "name": "FIXED_FOURTH_MOMENT_LOG_SAVING",
+        "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthMoment_uncompiled.lean",
+        "b_tier_derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H_FIXED_FOURTH_WAVELET/B-Tier.txt",
+        "exact_target": "CriticalHighShellFourthMomentLaw",
+        "fixed_order": 4,
+        "log_saving": "power 5 in the current canonical source",
+        "note": "Local Fourier reproduction converts this fixed fourth-moment saving into summable dyadic suprema. The previous k_h~log(Yh) off-diagonal law is stronger and retained only as an alternate donor."
       },
       "face_sector": {
         "status": "conditional_donor_identified",
@@ -155,6 +154,11 @@
         "schedule": "fixed slack r: log X = H^(1+1/(r+1)), tilt ~ H/log H",
         "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ELI_FACE_DONOR.md",
         "note": "ELI is unproved; this does not discharge WA07 unconditionally."
+      },
+      "stronger_alternate_upper_donor": {
+        "name": "CriticalHighShellOffDiagonalLaw",
+        "status": "stronger_alternate_donor",
+        "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellTupleFrontier_uncompiled.lean"
       }
     },
     "internal_subspines": [
@@ -167,10 +171,10 @@
         "capstone_input": false
       },
       {
-        "id": "WA07-H",
-        "name": "CRITICAL_HIGH_SHELL_OFF_DIAGONAL_SIGNED_LOSS",
+        "id": "WA07-H4",
+        "name": "FIXED_FOURTH_MOMENT_LOG_SAVING",
         "status": "open_research_leaf",
-        "path": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H_CRITICAL_HIGH_SHELL_OFF_DIAGONAL/B-Tier.txt",
+        "path": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H_FIXED_FOURTH_WAVELET/B-Tier.txt",
         "capstone_input": false
       }
     ]
@@ -195,9 +199,10 @@
     "wa07_pressure_to_face_hit": "prepared_source_only_uncompiled",
     "wa07_upper_persistence": "prepared_source_only_uncompiled",
     "wa07_gram_normal_form": "b_tier_derived_documented",
-    "wa07_high_shell_tuple_frontier": "prepared_source_only_uncompiled",
+    "wa07_high_shell_tuple_frontier": "stronger_alternate_donor",
     "wa07_face_fixed_slack": "prepared_source_only_uncompiled",
     "wa07_face_eli_donor": "b_tier_conditional_literature_route",
-    "wa07_multiplicity_grouping": "corrected_to_distinct_zero_coordinates"
+    "wa07_multiplicity_grouping": "corrected_to_distinct_zero_coordinates",
+    "wa07_high_shell_fourth_moment": "prepared_source_only_uncompiled"
   }
 }
