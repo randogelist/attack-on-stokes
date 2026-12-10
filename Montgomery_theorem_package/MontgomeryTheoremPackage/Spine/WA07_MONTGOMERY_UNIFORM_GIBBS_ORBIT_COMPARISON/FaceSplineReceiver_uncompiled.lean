@@ -175,3 +175,26 @@ theorem splineFace_positiveDefect_le_two_fejer
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
 end MontgomeryTheoremPackage
+
+
+/--
+The same WA05 positive Fejer witness supplies the smoother negative-face
+witness at triple time.  The constant is 2 from spline/Fejer domination
+times 9 from the cubic sign-transfer identity.
+-/
+theorem splineFace_negativeDefect_triple_le_eighteen_fejer
+    (H : ℕ) (t : ℝ) :
+    (splineFaceWeightedPacket H).negativeDefect (3 * t) ≤
+      18 * (positiveFaceWeightedPacket H).positiveDefect t := by
+  calc
+    (splineFaceWeightedPacket H).negativeDefect (3 * t)
+      ≤ 9 * (splineFaceWeightedPacket H).positiveDefect t :=
+        WeightedPhasePacket.negativeDefect_triple_le
+          (splineFaceWeightedPacket H) t
+    _ ≤ 9 * (2 *
+        (positiveFaceWeightedPacket H).positiveDefect t) := by
+          exact mul_le_mul_of_nonneg_left
+            (splineFace_positiveDefect_le_two_fejer H t)
+            (by norm_num)
+    _ = 18 * (positiveFaceWeightedPacket H).positiveDefect t := by
+          ring
