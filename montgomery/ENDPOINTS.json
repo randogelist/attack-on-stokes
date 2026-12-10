@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-montgomery-endpoints-v1",
-  "version": "2.13.0",
+  "version": "2.7.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
@@ -468,6 +468,9 @@
       "equivalent_to": "WA07WitnessedSingleScalarLaw and to CriticalHighShellCanonicalDiniRatioLaw ∧ CanonicalFaceCoreSparseHybridScalarLaw",
       "actual_capstone": "ACTUAL_MONTGOMERY_FROM_CANONICAL_DIAGONAL_LAW",
       "capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryCanonicalDiagonalCapstone_uncompiled.lean"
-    }
+    },
+    "current_frontier": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/CURRENT_WA07_FRONTIER.md",
+    "current_formal_endpoint": "MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_CANONICAL_DIAGONAL.Holds",
+    "precedence_note": "Current frontier and current Spine ENDPOINTS machine fields supersede historical donor descriptions when inconsistent."
   }
 }
