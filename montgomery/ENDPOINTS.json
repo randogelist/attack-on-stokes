@@ -351,7 +351,7 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PRIME_CONNECTED_FOURTH_TRANSPORT.md",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_EXPONENT_THRESHOLD.md"
     ],
-    "open_leaf": "WA07-H4_TRANSITION_SIGNED_CENTERED_PAIR_SUM",
+    "open_leaf": "WA07-H4_NONZERO_PAIR_MIXING_PLUS_FACE_LOG_KRONECKER",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -359,14 +359,14 @@
     },
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumTransitionLaw",
-    "normal_form": "exists eta>0: canonical signed centered pair-sum energy has directional O(1/[h log^(4+eta)(2h)]) loss on the active fourth-wavelet grid",
+    "equivalent_open_leaf": "CriticalHighShellNonzeroPairMixingFlexibleLaw + CanonicalFaceKroneckerLogarithmicLI",
+    "normal_form": "Shared logarithmic face LI rules out non-Wick exact pair-sum collisions; the upper leaf is the nonzero-frequency pair-mixing log reserve.",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H4",
-        "status": "open_research_leaf",
+        "status": "open_nonzero_frequency_mixing_leaf_under_shared_face_LI",
         "name": "TRANSITION_SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE",
-        "exact_target": "CriticalHighShellCenteredPairSumTransitionLaw",
+        "exact_target": "CriticalHighShellNonzeroPairMixingFlexibleLaw",
         "fixed_five_specialization": "CriticalHighShellCenteredPairSumLaw",
         "prime_donor": "PrimeConnectedFourthFlexibleLogSaving",
         "prime_normal_form": "exists delta>0: positive centered fourth cumulant <= X*l/log^(4+delta)(2X/l)",
@@ -376,7 +376,10 @@
         "full_target": "CriticalHighShellCenteredPairSumFlexibleLaw",
         "published_long_range_port": "QuantitativeGowersLongRangePort",
         "transition_zero_frequency_range": "X^(3/8-o(1)) < h < X^(1/2+o(1))",
-        "transition_prime_window_range": "X^(1/2-o(1)) < ell < X^(5/8+o(1))"
+        "transition_prime_window_range": "X^(1/2-o(1)) < ell < X^(5/8+o(1))",
+        "shared_face_input": "CanonicalFaceKroneckerLogarithmicLI",
+        "exact_collision_status": "theoremic_prepared: pairSumRigidExactCollisionBound",
+        "square_mass_status": "theoremic_prepared from CriticalZeroCountSupport"
       },
       "face_sector": {
         "status": "conditional_donor_identified",
@@ -391,6 +394,22 @@
       }
     },
     "upper_sector_note": "Active upper research leaf is signed centered pair-sum/connected-fourth log saving on the bandlimited local terminal. Coarse zero count and pair normalization are theoremic/reconnect support.",
-    "semantic_description": "uniform critical orbit-functional comparison; Gibbs name retained as compatibility label"
+    "semantic_description": "uniform critical orbit-functional comparison; Gibbs name retained as compatibility label",
+    "reduced_actual_capstone": {
+      "theorem": "ACTUAL_MONTGOMERY_FROM_REDUCED_WA07",
+      "profile": "Chebyshev.psi",
+      "research": [
+        "CriticalHighShellNonzeroPairMixingFlexibleLaw",
+        "CanonicalFaceKroneckerLogarithmicLI"
+      ],
+      "support": [
+        "ClassicalZeroCountPort",
+        "FlexibleFourthLocalReproductionPort",
+        "FlexibleFourthSupToActualTailPort",
+        "QuantitativeKroneckerFacePort",
+        "Li81SplineTwoFaceReceiver"
+      ],
+      "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryReducedCapstone_uncompiled.lean"
+    }
   }
 }
