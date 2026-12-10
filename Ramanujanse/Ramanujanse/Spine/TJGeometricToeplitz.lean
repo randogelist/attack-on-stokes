@@ -69,7 +69,11 @@ theorem TJ_HOL_DIFFERENTIABLE (m : ℕ) (a : ℕ → ℂ) :
   intro i hi
   apply Differentiable.fun_sum
   intro j hj
-  fun_prop
+  by_cases hij : i ≤ j
+  · simp only [if_pos hij]
+    fun_prop
+  · simp only [if_neg hij]
+    fun_prop
 
 theorem TJ_GEOMETRIC_CONTINUOUS (m : ℕ) (a : ℕ → ℂ) :
     Continuous (fun w : ℂ => tjGeometricForm w m a) := by
@@ -98,12 +102,10 @@ theorem TJ_GEOMETRIC_ZERO (m : ℕ) (a : ℕ → ℂ) :
   intro i hi
   calc
     _ = ((starRingEnd ℂ) (a i) * a i * tjEntry 0 i i).re := by
-      apply Finset.sum_eq_single i
-      · intro j hj hji
-        have hij : i ≠ j := Ne.symm hji
-        simp [TJ_ENTRY_ZERO, hij]
-      · intro hnot
-        exact (hnot hi).elim
+      apply Finset.sum_eq_single_of_mem i hi
+      intro j hj hji
+      have hij : i ≠ j := Ne.symm hji
+      simp [TJ_ENTRY_ZERO, hij]
     _ = _ := by
       simp only [TJ_ENTRY_ZERO, if_pos rfl, mul_one]
       rw [Complex.conj_mul'] <;> simp
@@ -116,17 +118,15 @@ theorem TJ_UNIT_ENTRY (w : ℂ) (hw : ‖w‖ = 1) (i j : ℕ) :
     rw [map_pow, ← mul_pow, hu, one_pow]
   by_cases hij : i ≤ j
   · have hh : w ^ j = w ^ i * w ^ (j-i) := by
-      rw [← pow_add]
-      congr 1
-      omega
+      have hidx : i + (j-i) = j := by omega
+      rw [← pow_add, hidx]
     calc
       tjEntry w i j = w ^ (j-i) := by simp [tjEntry, hij]
       _ = ((starRingEnd ℂ) (w ^ i) * w ^ i) * w ^ (j-i) := by rw [hp, one_mul]
       _ = _ := by rw [mul_assoc, ← hh]
   · have hh : w ^ i = w ^ (i-j) * w ^ j := by
-      rw [← pow_add]
-      congr 1
-      omega
+      have hidx : (i-j) + j = i := by omega
+      rw [← pow_add, hidx]
     calc
       tjEntry w i j = (starRingEnd ℂ) (w ^ (i-j)) := by simp [tjEntry, hij]
       _ = (starRingEnd ℂ) (w ^ (i-j)) * ((starRingEnd ℂ) (w ^ j) * w ^ j) := by
@@ -161,9 +161,10 @@ theorem TJ_GEOMETRIC_CIRCLE_AVERAGE (m : ℕ) (a : ℕ → ℂ) :
   have hd := TJ_HOL_DIFFERENTIABLE m a
   have hI : CircleIntegrable (tjHolForm m a) 0 1 :=
     hd.continuous.continuousOn.circleIntegrable'
+  have hdc : DiffContOnCl ℂ (tjHolForm m a) (Metric.ball 0 |(1 : ℝ)|) :=
+    hd.diffContOnCl
   have hmean : Real.circleAverage (tjHolForm m a) 0 1 = tjHolForm m a 0 :=
-    (hd.differentiableOn.diffContOnCl :
-      DiffContOnCl ℂ (tjHolForm m a) (Metric.ball 0 |(1 : ℝ)|)).circleAverage
+    hdc.circleAverage
   calc
     _ = Real.circleAverage (Complex.reCLM ∘ tjHolForm m a) 0 1 := by
       have hfun : (fun z : ℂ => tjGeometricForm z m a) =
@@ -190,8 +191,9 @@ theorem TJ_GEOMETRIC_POISSON (w : ℂ) (hw : ‖w‖ < 1) (m : ℕ) (a : ℕ →
   have hd := TJ_HOL_DIFFERENTIABLE m a
   have hI : CircleIntegrable (poissonKernel 0 w • tjHolForm m a) 0 1 :=
     ((TJ_POISSON_CONTINUOUS_ON_CIRCLE w hw).smul hd.continuous.continuousOn).circleIntegrable'
-  have hm := (hd.differentiableOn.diffContOnCl :
-    DiffContOnCl ℂ (tjHolForm m a) (Metric.ball 0 1)).circleAverage_poissonKernel_smul hb
+  have hdc : DiffContOnCl ℂ (tjHolForm m a) (Metric.ball 0 1) :=
+    hd.diffContOnCl
+  have hm := hdc.circleAverage_poissonKernel_smul hb
   calc
     _ = Real.circleAverage (Complex.reCLM ∘ (poissonKernel 0 w • tjHolForm m a)) 0 1 := by
       have hfun : (fun z : ℂ => poissonKernel 0 w z * tjGeometricForm z m a) =

@@ -53,8 +53,10 @@ theorem TJ_CLOCK_DERIV
   have hd : 1 + physicalHalfEnstrophy (u t) ≠ 0 :=
     (add_pos_of_pos_of_nonneg zero_lt_one (physicalHalfEnstrophy_nonneg _)).ne'
   have hi := h.inv hd
-  unfold tjClock tjFlux normalizedPhysicalProduction scaledPhysicalProduction
-  simpa only [one_mul, neg_div] using hi
+  change HasDerivAt (fun r : ℝ => (1 + physicalHalfEnstrophy (u r))⁻¹) _ t
+  refine hi.congr_deriv ?_
+  unfold tjFlux normalizedPhysicalProduction scaledPhysicalProduction
+  simp only [one_mul, neg_div]
 
 theorem TJ_CLOCK_SQUARE_DERIV
     (a : SmoothDatum) (u : Velocity) (p : Pressure) (T : ℝ)
@@ -66,9 +68,9 @@ theorem TJ_CLOCK_SQUARE_DERIV
   have hd : 1 + physicalHalfEnstrophy (u t) ≠ 0 :=
     (add_pos_of_pos_of_nonneg zero_lt_one (physicalHalfEnstrophy_nonneg _)).ne'
   have h := (TJ_CLOCK_DERIV a u p T H t ht).pow 2
-  convert h using 1 <;>
-    simp only [tjClock, tjFlux, normalizedPhysicalProduction, scaledPhysicalProduction,
-      one_mul, pow_one] <;>
+  change HasDerivAt (fun r : ℝ => tjClock u r ^ 2) _ t
+  refine h.congr_deriv ?_
+  norm_num [tjClock, tjFlux, normalizedPhysicalProduction, scaledPhysicalProduction] <;>
     field_simp [hd] <;> ring
 
 /-- All positive-time slices of an actual finite maximal front obey the

@@ -32,8 +32,10 @@ theorem TJ_RADIAL_HAS_DERIV (x : ℝ) :
       (Real.hasDerivAt_exp (-x)).comp x ((hasDerivAt_id x).neg)
   have hd : (1 + Real.exp (-x)) ≠ 0 := by positivity
   have h := (he.const_sub 1).fun_div (he.const_add 1) hd
-  unfold tjRadialGap
-  convert h using 1 <;> ring
+  change HasDerivAt (fun y : ℝ => (1 - Real.exp (-y)) /
+    (1 + Real.exp (-y))) _ x
+  refine h.congr_deriv ?_
+  simp only [neg_neg] <;> ring
 
 theorem TJ_RADIAL_CONCAVE : ConcaveOn ℝ (Ici (0 : ℝ)) tjRadialGap := by
   have hf : Differentiable ℝ tjRadialGap := fun x => (TJ_RADIAL_HAS_DERIV x).differentiableAt
@@ -119,8 +121,10 @@ theorem TJ_DEPTH_SUM (S : SatakeDatum) (hc : tjUnitCentral S) :
   have hlog := Real.log_prod hn
   have hprod : (∏ i : Fin S.rank, ‖S.alpha i‖) = 1 := hc
   rw [hprod, Real.log_one] at hlog
+  have hlogzero : (∑ i : Fin S.rank, Real.log ‖S.alpha i‖) = 0 :=
+    hlog.symm
   unfold tjDepth
-  rw [Finset.sum_sub_distrib, ← hlog]
+  rw [Finset.sum_sub_distrib, hlogzero]
   simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, Fintype.card_fin, sub_zero] <;> ring
 
 theorem TJ_PAIR_DEPTH_SUM (S : SatakeDatum) (hc : tjUnitCentral S) :
@@ -136,7 +140,12 @@ theorem TJ_PAIR_DEPTH_SUM (S : SatakeDatum) (hc : tjUnitCentral S) :
         Finset.card_univ, Fintype.card_fin]
     _ = (S.rank : ℝ) * (∑ i : Fin S.rank, tjDepth S i) +
         (S.rank : ℝ) * (∑ j : Fin S.rank, tjDepth S j) := by
-      rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+      rw [Finset.sum_add_distrib]
+      have hfirst :
+          (∑ i : Fin S.rank, (S.rank : ℝ) * tjDepth S i) =
+            (S.rank : ℝ) * (∑ i : Fin S.rank, tjDepth S i) := by
+        simp only [Finset.mul_sum]
+      rw [hfirst]
       simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, Fintype.card_fin]
     _ = _ := by rw [TJ_DEPTH_SUM S hc] <;> ring
 
@@ -145,8 +154,8 @@ theorem TJ_BETA_NORM (S : SatakeDatum) (i : Fin S.rank) :
   have hi : 0 < ‖S.alpha i‖ := norm_pos_iff.mpr (S.alpha_ne_zero i)
   calc
     ‖tjBeta S i‖ = Real.exp (-(Real.log S.q/4)) * ‖S.alpha i‖ := by
-      simp [tjBeta, norm_mul, Complex.norm_real, Real.norm_eq_abs,
-        abs_of_pos (Real.exp_pos _)]
+      unfold tjBeta
+      rw [norm_mul, Complex.norm_of_nonneg (Real.exp_pos _).le]
     _ = Real.exp (-(Real.log S.q/4)) * Real.exp (Real.log ‖S.alpha i‖) := by
       rw [Real.exp_log hi]
     _ = _ := by rw [← Real.exp_add]; congr 1; unfold tjDepth; ring
@@ -281,10 +290,14 @@ theorem TJ_ARITHMETIC_HALF_SMOOTHED_BOUNDS (S : SatakeDatum)
       linarith only [hw]
     exact ⟨(mul_le_mul_of_nonneg_right hl hE).trans hb.1,
       hb.2.trans (mul_le_mul_of_nonneg_right hr hE)⟩
-  have hl := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin S.rank))) (fun i _ =>
-    Finset.sum_le_sum (s := (Finset.univ : Finset (Fin S.rank))) (fun j _ => (hpair i j).1))
-  have hr := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin S.rank))) (fun i _ =>
-    Finset.sum_le_sum (s := (Finset.univ : Finset (Fin S.rank))) (fun j _ => (hpair i j).2))
+  have hl : (∑ i : Fin S.rank, ∑ j : Fin S.rank, (1/3 : ℝ)*tjEnergy m a) ≤
+      ∑ i : Fin S.rank, ∑ j : Fin S.rank,
+        tjGeometricForm (((1/2 : ℝ) : ℂ)*tjPair S i j) m a := by
+    exact Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => (hpair i j).1))
+  have hr : (∑ i : Fin S.rank, ∑ j : Fin S.rank,
+        tjGeometricForm (((1/2 : ℝ) : ℂ)*tjPair S i j) m a) ≤
+      ∑ i : Fin S.rank, ∑ j : Fin S.rank, 3*tjEnergy m a := by
+    exact Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => (hpair i j).2))
   simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, Fintype.card_fin] at hl hr
   unfold tjArithmeticForm
   constructor

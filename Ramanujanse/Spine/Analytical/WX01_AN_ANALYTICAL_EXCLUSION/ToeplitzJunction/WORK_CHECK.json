@@ -35,40 +35,36 @@
   "nativeWorkPass": false,
   "finalCertification": false,
   "repair": {
-    "previousSource": "0655f9fad696c2ebbfd6da19b3bc855eb82d755e",
-    "previousRequest": "ramanujanse-toeplitz-0655f9fa-e01-r1",
-    "classification": "Static proof elaboration repair; current compiler diagnostics unavailable",
+    "previousSource": "83cbdf724a0c66fb901a9bc509425a647f5371ec",
+    "previousRequest": "ramanujanse-toeplitz-83cbdf72-e01-r2",
+    "classification": "Pinned-signature static elaboration hardening, no native failure log available",
     "worker": "leaner-e-01",
     "previousNativeExitStatus": "UNKNOWN",
     "compilerFailureLinesAvailable": false,
     "changes": [
       {
         "module": "TJGeometricToeplitz.lean",
-        "change": "by_cases hij : i ≤ j"
+        "change": "apply Differentiable.fun_sum"
       },
       {
         "module": "TJGeometricToeplitz.lean",
-        "change": "_ = _ := by simp"
+        "change": "apply Finset.sum_eq_single i"
       },
       {
         "module": "TJGeometricToeplitz.lean",
-        "change": "have hu : (starRingEnd ℂ) w * w = 1 := by"
+        "change": "have hh : w ^ j = w ^ i * w ^ (j-i) := by"
       },
       {
         "module": "TJGeometricToeplitz.lean",
-        "change": "_ = ((starRingEnd ℂ) P * P).re := by"
+        "change": "have hh : w ^ i = w ^ (i-j) * w ^ j := by"
       },
       {
         "module": "TJGeometricToeplitz.lean",
-        "change": "_ = Real.circleAverage (Complex.reCLM ∘ tjHolForm m a) 0 1 := by"
+        "change": "have hmean : Real.circleAverage (tjHolForm m a) 0 1 = tjHolForm m a 0 :="
       },
       {
         "module": "TJGeometricToeplitz.lean",
-        "change": "_ = Real.circleAverage (Complex.reCLM ∘ (poissonKernel 0 w • tjHolForm m a)) 0 1 := by"
-      },
-      {
-        "module": "TJGeometricToeplitz.lean",
-        "change": "· rw [h, sub_self, zero_div, zero_mul, TJ_UNIT_FORM w h]"
+        "change": "have hm := (hd.differentiableOn.diffContOnCl :"
       },
       {
         "module": "TJArithmeticGap.lean",
@@ -76,73 +72,142 @@
       },
       {
         "module": "TJArithmeticGap.lean",
-        "change": "apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr"
-      },
-      {
-        "module": "TJArithmeticGap.lean",
-        "change": "rw [hx', h0, smul_zero, zero_add, smul_eq_mul] at hh"
-      },
-      {
-        "module": "TJArithmeticGap.lean",
         "change": "rw [hprod, Real.log_one] at hlog"
       },
       {
         "module": "TJArithmeticGap.lean",
-        "change": "rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,"
+        "change": "rw [Finset.sum_add_distrib, ← Finset.mul_sum]"
       },
       {
         "module": "TJArithmeticGap.lean",
-        "change": "rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,"
+        "change": "simp [tjBeta, norm_mul, Complex.norm_real, Real.norm_eq_abs,"
       },
       {
         "module": "TJArithmeticGap.lean",
-        "change": "rw [norm_mul, Complex.norm_conj, TJ_BETA_NORM, TJ_BETA_NORM, ← Real.exp_add]"
+        "change": "have hl := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin S.rank))) (fun i _ =>"
       },
       {
-        "module": "TJArithmeticGap.lean",
-        "change": "simp_rw [← Finset.sum_mul] at hsum"
-      },
-      {
-        "module": "TJArithmeticGap.lean",
-        "change": "have hl : (1/3 : ℝ) ≤ (1-‖w‖)/(1+‖w‖) := by"
+        "module": "TJTerminalClock.lean",
+        "change": "have hi := h.inv hd"
       },
       {
         "module": "TJTerminalClock.lean",
         "change": "have h := (TJ_CLOCK_DERIV a u p T H t ht).pow 2"
-      },
-      {
-        "module": "TJTerminalClock.lean",
-        "change": "have hraw : physicalEnstrophyRate 1 (u t) ≤ C * physicalDissipation (u t)^3 := by"
-      },
-      {
-        "module": "TJTerminalClock.lean",
-        "change": "have hpow : e^3 ≤ (1+e)^3 :="
-      },
-      {
-        "module": "TJTerminalClock.lean",
-        "change": "linarith only [hh]"
-      },
-      {
-        "module": "TJTerminalClock.lean",
-        "change": "exact (div_lt_iff₀ hp).mpr (by nlinarith only [hm, hgap])"
-      },
-      {
-        "module": "TJTerminalClock.lean",
-        "change": "linarith only [h, hcompare, hq2]"
-      },
-      {
-        "module": "TJTerminalClock.lean",
-        "change": "· intro h"
-      },
-      {
-        "module": "TJTerminalClock.lean",
-        "change": "linarith only [hh]"
-      },
-      {
-        "module": "TJTerminalClock.lean",
-        "change": "linarith only [hh]"
       }
     ],
     "statementChanges": false
-  }
+  },
+  "repairHistory": [
+    {
+      "previousSource": "0655f9fad696c2ebbfd6da19b3bc855eb82d755e",
+      "previousRequest": "ramanujanse-toeplitz-0655f9fa-e01-r1",
+      "classification": "Static proof elaboration repair; current compiler diagnostics unavailable",
+      "worker": "leaner-e-01",
+      "previousNativeExitStatus": "UNKNOWN",
+      "compilerFailureLinesAvailable": false,
+      "changes": [
+        {
+          "module": "TJGeometricToeplitz.lean",
+          "change": "by_cases hij : i ≤ j"
+        },
+        {
+          "module": "TJGeometricToeplitz.lean",
+          "change": "_ = _ := by simp"
+        },
+        {
+          "module": "TJGeometricToeplitz.lean",
+          "change": "have hu : (starRingEnd ℂ) w * w = 1 := by"
+        },
+        {
+          "module": "TJGeometricToeplitz.lean",
+          "change": "_ = ((starRingEnd ℂ) P * P).re := by"
+        },
+        {
+          "module": "TJGeometricToeplitz.lean",
+          "change": "_ = Real.circleAverage (Complex.reCLM ∘ tjHolForm m a) 0 1 := by"
+        },
+        {
+          "module": "TJGeometricToeplitz.lean",
+          "change": "_ = Real.circleAverage (Complex.reCLM ∘ (poissonKernel 0 w • tjHolForm m a)) 0 1 := by"
+        },
+        {
+          "module": "TJGeometricToeplitz.lean",
+          "change": "· rw [h, sub_self, zero_div, zero_mul, TJ_UNIT_FORM w h]"
+        },
+        {
+          "module": "TJArithmeticGap.lean",
+          "change": "unfold tjRadialGap"
+        },
+        {
+          "module": "TJArithmeticGap.lean",
+          "change": "apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr"
+        },
+        {
+          "module": "TJArithmeticGap.lean",
+          "change": "rw [hx', h0, smul_zero, zero_add, smul_eq_mul] at hh"
+        },
+        {
+          "module": "TJArithmeticGap.lean",
+          "change": "rw [hprod, Real.log_one] at hlog"
+        },
+        {
+          "module": "TJArithmeticGap.lean",
+          "change": "rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,"
+        },
+        {
+          "module": "TJArithmeticGap.lean",
+          "change": "rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,"
+        },
+        {
+          "module": "TJArithmeticGap.lean",
+          "change": "rw [norm_mul, Complex.norm_conj, TJ_BETA_NORM, TJ_BETA_NORM, ← Real.exp_add]"
+        },
+        {
+          "module": "TJArithmeticGap.lean",
+          "change": "simp_rw [← Finset.sum_mul] at hsum"
+        },
+        {
+          "module": "TJArithmeticGap.lean",
+          "change": "have hl : (1/3 : ℝ) ≤ (1-‖w‖)/(1+‖w‖) := by"
+        },
+        {
+          "module": "TJTerminalClock.lean",
+          "change": "have h := (TJ_CLOCK_DERIV a u p T H t ht).pow 2"
+        },
+        {
+          "module": "TJTerminalClock.lean",
+          "change": "have hraw : physicalEnstrophyRate 1 (u t) ≤ C * physicalDissipation (u t)^3 := by"
+        },
+        {
+          "module": "TJTerminalClock.lean",
+          "change": "have hpow : e^3 ≤ (1+e)^3 :="
+        },
+        {
+          "module": "TJTerminalClock.lean",
+          "change": "linarith only [hh]"
+        },
+        {
+          "module": "TJTerminalClock.lean",
+          "change": "exact (div_lt_iff₀ hp).mpr (by nlinarith only [hm, hgap])"
+        },
+        {
+          "module": "TJTerminalClock.lean",
+          "change": "linarith only [h, hcompare, hq2]"
+        },
+        {
+          "module": "TJTerminalClock.lean",
+          "change": "· intro h"
+        },
+        {
+          "module": "TJTerminalClock.lean",
+          "change": "linarith only [hh]"
+        },
+        {
+          "module": "TJTerminalClock.lean",
+          "change": "linarith only [hh]"
+        }
+      ],
+      "statementChanges": false
+    }
+  ]
 }
