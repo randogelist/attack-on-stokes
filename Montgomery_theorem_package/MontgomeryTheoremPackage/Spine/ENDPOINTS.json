@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.19.0",
+  "version": "3.20.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -210,6 +210,20 @@
           "status": "prospective_narrowing_not_yet_promoted",
           "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/DistinctConnectedFourthAggregate_uncompiled.lean",
           "blocking_bridge": "RepeatedConnectedFourthNegligible on the full optimized H4 moving range"
+        },
+        "combined_route_with_face_donor": {
+          "status": "prospective_sharper_combined_leaf",
+          "shared_face_input": "CanonicalFaceKroneckerLogarithmicLI",
+          "theoremic_bridges": [
+            "KroneckerFaceLIToUpperPairSumRigidity",
+            "PairSumRigidExactCollisionBound",
+            "PairEnergyExactMixingSplit"
+          ],
+          "resulting_upper_leaf": "CriticalHighShellNonzeroPairMixingFlexibleLaw",
+          "statement": "exists eta>0: nonzero pair-sum mixing energy <= C/[h log^(4+eta)(2h)]",
+          "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumRigidity_uncompiled.lean",
+          "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/UPPER_NONZERO_MIXING_REDUCTION.md",
+          "caveat": "Not promoted to unconditional upper leaf until the carrier-embedding and exact-collision bridge targets are formalized/native-checked."
         }
       },
       "face_sector": {
@@ -318,6 +332,10 @@
     "wa07_face_logarithmic_kronecker_li": "prepared_source_only_uncompiled",
     "wa07_face_phase_geometry": "prepared_source_only_uncompiled",
     "wa07_face_mass_upper": "prepared_source_only_uncompiled",
-    "wa07_face_kronecker_transport": "prepared_source_assembly_uncompiled"
+    "wa07_face_kronecker_transport": "prepared_source_assembly_uncompiled",
+    "wa07_h4_pair_energy_split": "prepared_source_theorem_uncompiled",
+    "wa07_h4_faceLI_to_pair_rigidity": "b_tier_bridge_target_open",
+    "wa07_h4_exact_collision_wick_bound": "b_tier_finite_bridge_target_open",
+    "wa07_h4_nonzero_pair_mixing": "prepared_source_research_normal_form"
   }
 }
