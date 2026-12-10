@@ -31,18 +31,19 @@ localization term fits into one full face-block length.
 -/
 def ChenLocalizationFitsFaceBlock : Prop :=
   ∀ Z : CriticalZeroCountSupport,
-    ∀ slack M : ℕ, 1 ≤ M →
-      ∀ Cgap : ℝ, 0 < Cgap →
-        ∀ ε : ℝ, 0 < ε →
-          ∃ N : ℕ, ∀ H : ℕ, N ≤ H →
-            (Real.pi ^ 3 / 2) * Z.Cmass.max 1 *
-                ((M : ℝ) ^
-                  (criticalZeroCoordinateCount (faceCoreHeight H))) /
-                (faceBlockY slack H *
-                  (Cgap * Real.exp
-                    (-(Real.rpow (faceHeight H)
-                      (1 + faceELIEpsilon slack)))))
-              ≤ ε / 4
+    ∀ Cmass : ℝ, 0 ≤ Cmass →
+      ∀ slack M : ℕ, 1 ≤ M →
+        ∀ Cgap : ℝ, 0 < Cgap →
+          ∀ ε : ℝ, 0 < ε →
+            ∃ N : ℕ, ∀ H : ℕ, N ≤ H →
+              (Real.pi ^ 3 / 2) * Cmass *
+                  ((M : ℝ) ^
+                    (criticalZeroCoordinateCount (faceCoreHeight H))) /
+                  (faceBlockY slack H *
+                    (Cgap * Real.exp
+                      (-(Real.rpow (faceHeight H)
+                        (1 + faceELIEpsilon slack)))))
+                ≤ ε / 4
 
 /--
 Collapsed fixed-budget Chen receiver.
@@ -73,7 +74,8 @@ theorem chenBoundedCompatible_to_positiveFaceRecurrence
   obtain ⟨M, hM, hMerr⟩ :=
     hBudgetChoice Cmass ε hCmass hε
   obtain ⟨Cgap, hCgap, Ng, hLawH⟩ := hLaw slack M hM
-  obtain ⟨Nloc, hLoc⟩ := hFits Z slack M hM Cgap hCgap ε hε
+  obtain ⟨Nloc, hLoc⟩ :=
+    hFits Z Cmass hCmass slack M hM Cgap hCgap ε hε
   obtain ⟨Ntail, hTail⟩ := hAsym.1 (ε / 4) (by linarith)
   refine ⟨max Nm (max Ng (max Nloc Ntail)), ?_⟩
   intro H hH hActive
@@ -120,20 +122,13 @@ theorem chenBoundedCompatible_to_positiveFaceRecurrence
       faceCoreMass H ≤ Cmass * (faceLogScale H) ^ 2 :=
     (faceCoreMass_le_fullMass H).trans hfullMass
   have hloc := hLoc H hl
-  have hCmax : Cmass ≤ max Cmass 1 := le_max_left _ _
   have hloc' :
       (Real.pi ^ 3 / 2) * Cmass *
           ((M : ℝ) ^
             (criticalZeroCoordinateCount (faceCoreHeight H))) /
           (faceBlockY slack H * gap) ≤ ε / 4 := by
-    have hnon :
-        0 ≤ (Real.pi ^ 3 / 2) *
-          ((M : ℝ) ^
-            (criticalZeroCoordinateCount (faceCoreHeight H))) /
-          (faceBlockY slack H * gap) := by positivity
-    have hscale := mul_le_mul_of_nonneg_right hCmax hnon
-    dsimp [gap] at hloc ⊢
-    nlinarith
+    dsimp [gap]
+    exact hLoc H hl
   have hcoreDef :
       faceCorePositiveDefect H t ≤
         (ε / 2) * (faceLogScale H) ^ 2 := by
@@ -155,7 +150,7 @@ theorem chenBoundedCompatible_to_positiveFaceRecurrence
           gcongr
       _ ≤ (ε / 4) * (faceLogScale H) ^ 2 +
           (ε / 4) * (faceLogScale H) ^ 2 := by
-        constructor
+        apply add_le_add
         · exact mul_le_mul_of_nonneg_right hMerr (sq_nonneg _)
         · dsimp [L]
           calc
