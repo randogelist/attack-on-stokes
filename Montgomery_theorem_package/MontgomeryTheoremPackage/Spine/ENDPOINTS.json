@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.30.0",
+  "version": "3.31.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -494,11 +494,11 @@
       "name": "D_WA07",
       "status": "canonical_mathematical_single_scalar_normal_form",
       "upper_component": "U(n)=sup_{Y>=n} min(1,upperCanonicalDiniRatio(Y))",
-      "face_component": "F(n)=inf_{slack>=n} liminf_{H->infinity} min(1,c_sparse(slack,H))",
-      "face_cost": "c_sparse is the infimum normalized sparse Chen total cost over admissible sparse budgets and compatible nonzero-form gaps; +infinity if infeasible",
+      "face_component": "F(n)=inf_{slack>=n} liminf_{H->infinity} min(1,c_hybrid(slack,H))",
+      "face_cost": "c_hybrid is the infimum over the union of (i) sparse bounded-independent Gonek-Montgomery witnesses with dimension-free localization and (ii) sparse quarter-compatible Chen witnesses with dependency-tolerant localization.",
       "law": "D_WA07(n)=U(n)+F(n) -> 0",
-      "equivalent_quantifier_source": "ActualWA07SparseScalarResearchContent",
-      "compilation_capstone": "ACTUAL_MONTGOMERY_FROM_SPARSE_SCALAR_WA07",
+      "equivalent_quantifier_source": "ActualWA07HybridScalarResearchContent",
+      "compilation_capstone": "ACTUAL_MONTGOMERY_FROM_HYBRID_SCALAR_WA07",
       "document": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_SINGLE_SCALAR_DEFECT.md",
       "note": "Mathematical EReal/liminf packaging only; elementary quantifier-level Lean source remains the preferred formal compilation interface."
     },
@@ -650,6 +650,7 @@
     "wa07_face_hybrid_sparse": "prepared_source_only_uncompiled",
     "wa07_hybrid_scalar_capstone": "prepared_source_only_uncompiled",
     "wa07_chen_scale_fundamental_interval": "prepared_source_only_uncompiled",
-    "wa07_sparse_cost_split": "prepared_source_only_uncompiled"
+    "wa07_sparse_cost_split": "prepared_source_only_uncompiled",
+    "wa07_single_scalar_hybrid_face": "documented_exact_analytical_repackaging"
   }
 }
