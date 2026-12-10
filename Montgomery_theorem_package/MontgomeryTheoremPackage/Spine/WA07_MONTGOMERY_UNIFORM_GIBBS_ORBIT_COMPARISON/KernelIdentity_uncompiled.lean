@@ -10,6 +10,26 @@ namespace MontgomeryTheoremPackage
 namespace Spine
 namespace WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 
+theorem intervalAverage_const_mul_real
+    (a b c : ℝ) (f : ℝ → ℝ) :
+    (⨍ t in a..b, c * f t) =
+      c * (⨍ t in a..b, f t) := by
+  simp [interval_average_eq_div, intervalIntegral.integral_const_mul]
+  ring
+
+theorem intervalAverage_fintypeSum_real
+    {ι : Type*} [Fintype ι]
+    (a b : ℝ) (f : ι → ℝ → ℝ)
+    (hf : ∀ i, Continuous (f i)) :
+    (⨍ t in a..b, ∑ i, f i t) =
+      ∑ i, (⨍ t in a..b, f i t) := by
+  rw [interval_average_eq_div]
+  rw [intervalIntegral.integral_finsetSum]
+  · simp_rw [interval_average_eq_div]
+    rw [Finset.sum_div]
+  · intro i _
+    exact (hf i).intervalIntegrable _ _
+
 /--
 The centered length-four Fourier average is exactly sinc(2 omega).
 -/
@@ -112,6 +132,30 @@ theorem upperFourthCellKernel_eq
   rw [centeredFourthCellAverage]
   rfl
 
+/-- The averaged cosine is exactly the real part of the complex cell kernel. -/
+theorem upperFourthCellAverage_cos_eq_kernel_re
+    (Y : ℕ) (ω : ℝ) :
+    (⨍ t in (upperBlockY Y - 2)..(upperBlockY Y + 2),
+      Real.cos (ω * t))
+      =
+    (upperFourthCellKernel Y ω).re := by
+  unfold upperFourthCellKernel
+  rw [interval_average_eq, interval_average_eq]
+  have hint :
+      IntervalIntegrable
+        (fun t : ℝ => Complex.exp (Complex.I * (ω * t)))
+        volume (upperBlockY Y - 2) (upperBlockY Y + 2) := by
+    exact Continuous.intervalIntegrable (by fun_prop) _ _
+  rw [← intervalIntegral_re hint]
+  simp only [Complex.real_smul]
+  congr 1
+  apply intervalIntegral.integral_congr
+  intro t _
+  have harg :
+      Complex.I * (((ω * t : ℝ) : ℂ)) =
+        (((ω * t : ℝ) : ℂ)) * Complex.I := by ring
+  rw [harg, Complex.exp_ofReal_mul_I_re]
+
 /-- Real part of the exact kernel: the arithmetic center phase times sinc. -/
 theorem upperFourthCellKernel_re_eq
     (Y : ℕ) (ω : ℝ) :
@@ -124,3 +168,62 @@ theorem upperFourthCellKernel_re_eq
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
 end MontgomeryTheoremPackage
+
+/--
+The finite fourth-pair expansion is exact for every canonical bandlimited
+wavelet packet.
+-/
+theorem highShellPairSumExpansionIdentity :
+    HighShellPairSumExpansionIdentity := by
+  intro Y shell
+  let B := upperBlockY Y
+  calc
+    (⨍ t in (B - 2)..(B + 2),
+        ‖upperFourthComplexSignal Y shell t‖ ^ 4)
+      =
+      (⨍ t in (B - 2)..(B + 2),
+        ‖upperFourthPairSignal Y shell t‖ ^ 2) := by
+          apply intervalAverage_congr_codiscreteWithin
+          exact Filter.EventuallyEq.of_forall fun t => by
+            exact upperFourthComplexNormFourth_eq_pairNormSq Y shell t
+    _ =
+      (⨍ t in (B - 2)..(B + 2),
+        ∑ P : UpperFourthPair Y shell,
+          ∑ Q : UpperFourthPair Y shell,
+            upperFourthPairWeight Y shell P *
+              upperFourthPairWeight Y shell Q *
+              Real.cos
+                ((upperFourthPairFrequency Y shell P -
+                    upperFourthPairFrequency Y shell Q) * t)) := by
+          apply intervalAverage_congr_codiscreteWithin
+          exact Filter.EventuallyEq.of_forall fun t => by
+            exact upperFourthPairNormSq_eq_cosineSum Y shell t
+    _ =
+      ∑ P : UpperFourthPair Y shell,
+        ∑ Q : UpperFourthPair Y shell,
+          upperFourthPairWeight Y shell P *
+            upperFourthPairWeight Y shell Q *
+            (⨍ t in (B - 2)..(B + 2),
+              Real.cos
+                ((upperFourthPairFrequency Y shell P -
+                    upperFourthPairFrequency Y shell Q) * t)) := by
+          rw [intervalAverage_fintypeSum_real]
+          · apply Fintype.sum_congr
+            intro P
+            rw [intervalAverage_fintypeSum_real]
+            · apply Fintype.sum_congr
+              intro Q
+              rw [intervalAverage_const_mul_real]
+            · intro Q
+              fun_prop
+          · intro P
+            fun_prop
+    _ =
+      upperFourthPairSumGramEnergy Y shell := by
+        unfold upperFourthPairSumGramEnergy
+        apply Fintype.sum_congr
+        intro P
+        apply Fintype.sum_congr
+        intro Q
+        rw [show B = upperBlockY Y by rfl]
+        rw [upperFourthCellAverage_cos_eq_kernel_re]
