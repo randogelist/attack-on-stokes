@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.24.0",
+  "version": "3.25.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -261,79 +261,48 @@
           "CriticalHighShellOffDiagonalLaw"
         ],
         "clean_explicit_sufficient_leaf": "CriticalHighShellCenteredPairSumDoubleLogLaw",
-        "clean_explicit_bound": "C/[h log^4(h) (log log h)^4]"
+        "clean_explicit_bound": "C/[h log^4(h) (log log h)^4]",
+        "exact_research_target": "CriticalHighShellExactPairDiniLaw",
+        "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellExactDiniFunctional_uncompiled.lean",
+        "semantic_receiver_threshold": "CriticalHighShellTruncatedVarianceDiniLaw",
+        "threshold_classification": "exact pair-Dini is preferred non-circular research donor; truncated-variance Dini is weaker receiver-level threshold"
       },
       "face_sector": {
-        "status": "open_tolerance_adapted_power_core_aih",
-        "donor": "CanonicalFaceTolerancePowerCoreAIH",
-        "schedule": "epsilon_r=1/[2(r+2)]; log X=T^(1+1/(r+1)); tilt ~ T/log T",
-        "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ELI_FACE_DONOR.md",
-        "note": "The core may depend on requested defect tolerance. This is weaker than requiring one log-full profile to work uniformly for all tolerances.",
-        "donor_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceTolerancePowerCore_uncompiled.lean",
-        "transport_target": "TolerancePowerAIHToWA05",
-        "transport_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceKroneckerTransport_uncompiled.lean",
-        "slack_arithmetic_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceSlackArithmetic_uncompiled.lean",
-        "coefficient_budget": "criticalZeroCoordinateCount(U), with U=core height",
-        "bounded_coefficient_note": "Fixed bounded coefficients are insufficient for Lamzouri's sharp lower method.",
-        "transport_note": "Direct quantitative Kronecker/torus-box bridge; only an unbounded coefficient cutoff with negligible Fourier entropy is required.",
-        "stronger_donor": "CanonicalEffectiveLI",
-        "stronger_donor_implication": "CanonicalEffectiveLI -> CanonicalFaceFiniteScaleLI -> CanonicalFaceSlackFiniteScaleLI",
-        "exponent_schedule": "1 + faceELIEpsilon(slack) on the core height U",
-        "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FACE_CORE_KRONECKER.md",
-        "stronger_donors": [
-          "CanonicalFaceCofinalAIHRoot",
-          "CanonicalFaceCofinalProfileEffectiveLIRoot",
-          "CanonicalFaceCoreEffectiveLI",
+        "id": "WA07-F-EXACT",
+        "status": "open_exact_research_leaf",
+        "name": "COFINAL_COMPATIBLE_ENTROPY_GAP",
+        "exact_target": "CanonicalFaceCoreCofinalEntropyGap",
+        "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreCofinalEntropyGap_uncompiled.lean",
+        "normal_form": "for every lower slack/budget thresholds, choose larger fixed slack and finite budget; then arbitrarily far out in height find quarter-compatible exact relations, positive bounded-form gap Delta, and M^N/(Y*Delta) arbitrarily small",
+        "receiver": "chenCofinalEntropyGap_to_positiveFaceRecurrence",
+        "actual_prime_receivers": [
+          "cofinalHeightRecurrence_to_actual_WA02",
+          "cofinalHeightRecurrence_to_actual_WA03"
+        ],
+        "stronger_prepared_donors": [
+          "CanonicalFaceCoreDiagonalEntropyGap",
+          "CanonicalFaceCoreDiagonalCofinalSmallDivisor",
+          "CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor",
+          "CanonicalFaceCoreBoundedCompatibleSmallDivisor",
+          "CanonicalFaceCoreKroneckerLogarithmicLI",
           "CanonicalEffectiveLI"
         ],
-        "stronger_chain": "full ELI -> cofinal profile ELI -> character AIH -> sharp face hit -> cofinal WA05",
-        "minimal_entropy_condition": "N(H)*log(2Q(H)+1)=o(T^(faceTimeExponent(slack))) for some Q(H)->infinity",
-        "literature_port": "QuantitativeKroneckerFacePort",
-        "interval_cost": "8*pi/gap for unscaled zero-ordinate gap",
-        "retired_overweak_diagnostic": "CanonicalFaceEntropyLimitedLI",
-        "retirement_reason": "An arbitrary unbounded cutoff need not dominate the quantitative Kronecker obstruction range eta^-1 log(N/eta).",
-        "minimality_correction": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FACE_KRONECKER_MINIMALITY_CORRECTION.md",
-        "carrier": "ZetaCriticalZeroUpToHeight(faceCoreHeight(H)) with faceCoreHeight=T/(1+log T)^3",
-        "gap_scale": "C_r * exp(-T^(1+faceELIEpsilon(r))) using full face height T, not core height U",
-        "tail_payment": "FaceCoreAsymptotics: discarded Fejer mass is o((log T)^2)",
-        "receiver_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreKroneckerReceiver_uncompiled.lean",
-        "receiver_status": "prepared_source_theorem_body_uncompiled",
-        "receiver_chain": [
-          "CriticalZeroCountSupport -> PositiveFaceMassUpper",
-          "FaceCoreAsymptotics -> discarded tail o(log^2 T)",
-          "FaceToleranceChoice",
-          "KroneckerGapFitsFaceBlock_strong",
-          "QuantitativeKroneckerFaceCorePort + CanonicalFaceCoreKroneckerLogarithmicLI -> core box hit",
-          "core box hit + tail absorption -> positive-face defect",
-          "positive-face defect -> WA05"
-        ],
-        "remaining_face_inputs": [
-          "classical zero-count/core asymptotic theorem ports",
-          "QuantitativeKroneckerFaceCorePort",
-          "CanonicalFaceCoreKroneckerLogarithmicLI"
-        ],
-        "exact_relations": "allowed when quarter-phase compatible",
-        "semantic_minimum": "For every lower thresholds slack0 and M0, some slack>=slack0 and finite M>=M0 eventually satisfy quarter-compatible exact relations and exponential gaps for nonzero bounded forms.",
-        "reduced_capstone": "ACTUAL_MONTGOMERY_FROM_SHARP_REDUCED_WA07",
-        "reduced_capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryChenCofinalReducedCapstone_uncompiled.lean",
-        "recurrence_target": "CofinalSlackPositiveFaceRecurrence",
-        "core_height": "U=T^(1-delta_epsilon), with delta_epsilon selected after requested defect epsilon",
-        "small_divisor_scale": "exp(-U^(1+faceELIEpsilon(slack))) on core zeros gamma<=U",
-        "tail_support": "FaceCoreTailMassNegligible + theoremic faceCoreToFullDefectBridge",
-        "exploratory_weakenings": [
-          "CanonicalFaceCoreLogarithmicLI",
-          "CanonicalFaceEntropyLimitedLI",
-          "CanonicalFaceSlackFiniteScaleLI"
-        ],
-        "exploratory_note": "These smaller coefficient-budget laws are not active donors until a quantitative phase-box/Kronecker theorem is proved with the required dimension and cutoff dependence.",
-        "receiver": "cofinalAIHRoot_to_WA05",
-        "semantic_description": "cofinal finite-character approximate independence on one log-full/height-negligible core profile",
-        "eli_to_aih_reduction": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FACE_ELI_TO_AIH_REDUCTION.md",
-        "core_tail": "theoremic B-Tier from MONTGOMERY_ZERO_MASS_CONSTANT; finite core/full defect bridge source-prepared",
-        "tail_fraction": "1-(1-delta)^2=2delta-delta^2; choose delta_epsilon so tail defect is O(epsilon log^2 T)",
-        "direct_character_order": "k <= criticalZeroCoordinateCount(U)",
-        "safe_arithmetic_provider": "CanonicalFaceTolerancePowerCoreELI",
-        "safe_provider_chain": "CanonicalEffectiveLI + FacePowerCoreEventuallyTwo -> CanonicalFaceTolerancePowerCoreELI -> [TolerancePowerELIToAIH] -> CanonicalFaceTolerancePowerCoreAIH"
+        "direct_character_alternate": "CanonicalFaceCofinalAIHRoot",
+        "literature_calibration": "Lamzouri Effective LI remains a stronger sufficient provider; it is not the semantic minimum",
+        "exact_relation_rule": "bounded exact relations are allowed iff quarter-phase compatible",
+        "quantitative_content": "only Chen entropy/localization ratio tends to zero; no prescribed exponential gap profile",
+        "height_quantifier": "cofinal, not eventual-all-heights",
+        "slack_budget_quantifier": "joint cofinal diagonal",
+        "core_carrier": "current prepared thin core faceCoreHeight=T/(1+|log T|)^3",
+        "theoremic_support": [
+          "CriticalZeroCountSupport",
+          "FaceCoreAsymptotics",
+          "QuantitativeChenFaceCoreCompatiblePort",
+          "ChenFixedBudgetChoice",
+          "Li81SplineTwoFaceReceiver",
+          "cofinal scale calibration",
+          "prime cofinality"
+        ]
       },
       "stronger_alternate_upper_donor": {
         "name": "CriticalHighShellOffDiagonalLaw",
@@ -579,6 +548,8 @@
     "wa07_upper_exact_dini_functional": "prepared_theorem_bodies_uncompiled",
     "wa07_face_exact_entropy_gap": "prepared_theorem_receiver_uncompiled",
     "wa07_face_height_cofinal_entropy_gap": "prepared_theorem_receiver_uncompiled",
-    "wa07_exact_dini_cofinal_entropy_capstone": "prepared_source_theorem_body_uncompiled"
+    "wa07_exact_dini_cofinal_entropy_capstone": "prepared_source_theorem_body_uncompiled",
+    "wa07_face_registry": "cleaned_to_cofinal_entropy_gap",
+    "wa07_upper_registry": "cleaned_to_exact_positive_part_dini"
   }
 }
