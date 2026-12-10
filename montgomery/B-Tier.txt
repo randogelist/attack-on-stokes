@@ -1055,3 +1055,124 @@ The remaining face bridge is
 a quantitative Kronecker theorem-port/normalization task.
 
 The ordinary capstone is unchanged: WA07 remains the sole open semantic root.
+
+
+======================================================================
+19. WA07 LOGARITHMIC KRONECKER FACE CLOSURE
+======================================================================
+
+The positive-face donor can be weakened substantially beyond the
+entropy-limited form of Section 18.
+
+QUANTITATIVE KRONECKER INPUT
+
+For a fixed phase tolerance eta in (0,1/2), the quantitative
+Gonek--Montgomery Kronecker theorem uses coefficient cutoff
+
+  M(T,eta)
+    =
+  ceil[
+    eta^(-1)
+    log((N(T)+2)/eta)
+  ].
+
+For fixed eta this is only
+
+  O_eta(log N(T)).
+
+If every nonzero integer combination with coefficients bounded by M(T,eta)
+has zero-ordinate gap at least G, the theorem gives the desired simultaneous
+phase hit in every interval of length at most
+
+  8*pi/G
+
+after the normalization lambda_gamma=gamma/(2*pi).
+
+The target phase is 3/4 mod 1, corresponding exactly to
+
+  gamma t = -pi/2 mod 2*pi,
+
+the positive Montgomery sine face.
+
+MINIMAL FACE SMALL-DIVISOR LAW
+
+For each fixed critical-time slack r and fixed eta in (0,1/2), require only
+
+  |sum k_gamma gamma|
+    >= C_(r,eta) exp(-T^(1+epsilon_r))
+
+for
+
+  |k_gamma| <= M(T,eta),
+
+where
+
+  epsilon_r=1/[2(r+2)].
+
+This is
+
+  CanonicalFaceKroneckerLogarithmicLI.
+
+Since
+
+  1+epsilon_r < 1+1/(r+1),
+
+the Kronecker interval cost
+
+  O(exp(T^(1+epsilon_r)))
+
+is eventually smaller than the literal critical WA07 block length
+
+  exp(T^(1+1/(r+1))).
+
+PHASE DEFECT RECEIVER
+
+The prepared finite geometry proves that if every phase is within angular
+distance delta of -pi/2 modulo 2*pi, then
+
+  D_T^+(t)
+    <= (delta^2/2) A_T.
+
+The classical reciprocal-zero mass port gives
+
+  A_T << (1+|log T|)^2.
+
+Thus for each requested recurrence error epsilon choose one fixed phase
+tolerance eta small enough that
+
+  ((2*pi*eta)^2/2) C_mass <= epsilon.
+
+The quantitative Kronecker hit then gives exactly
+
+  D_T^+(t)
+    <= epsilon (1+|log T|)^2,
+
+which is the WA05 retained phase witness.
+
+PREFERRED FACE CHAIN
+
+  CanonicalFaceKroneckerLogarithmicLI
+    + quantitative Gonek--Montgomery Kronecker theorem
+    + classical reciprocal-zero mass
+    -> WA05
+    -> WA02
+    -> ORDINARY_CUBIC_SIGN_TRANSFER
+    -> WA03.
+
+No Gibbs-pressure or independent-Bessel MGF comparison is logically needed in
+this narrowest route.
+
+DONOR STRENGTH HIERARCHY
+
+  CanonicalEffectiveLI                         strongest
+    -> CanonicalFaceFiniteScaleLI
+    -> CanonicalFaceSlackFiniteScaleLI
+    -> CanonicalFaceEntropyLimitedLI
+    -> CanonicalFaceKroneckerLogarithmicLI     narrowest current donor.
+
+Lamzouri ELI therefore remains a valid stronger conditional donor but is no
+longer the preferred semantic face input.
+
+The ordinary capstone remains unchanged:
+
+  RH + WA07 -> MONTGOMERY_MAXIMAL_PNT.
