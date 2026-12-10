@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-montgomery-endpoints-v1",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
@@ -336,9 +336,10 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceSaturation_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/EXACT_RELATION_MIXING_SPLIT.md",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ELI_FACE_DONOR.md",
-      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthMoment_uncompiled.lean"
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthMoment_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthCorrelation_uncompiled.lean"
     ],
-    "open_leaf": "WA07-H4_FIXED_FOURTH_MOMENT_LOG_SAVING",
+    "open_leaf": "WA07-H4_CONNECTED_FOURTH_LOG_SAVING",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -346,7 +347,7 @@
     },
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellFourthMomentLaw",
+    "equivalent_open_leaf": "CriticalHighShellFourthConnectedLaw",
     "normal_form": "directional logarithmic zero loss of the canonical Bessel Gibbs vector Rayleigh quotient",
     "proof_frontier": {
       "upper_sector": "open growing-order signed tuple cancellation at k_h ~ log(Yh)",
@@ -354,6 +355,6 @@
       "face_tilt": "H/log H",
       "face_time": "exp(H^(1+1/(r+1))) for each fixed slack r"
     },
-    "upper_sector_note": "Active upper leaf is fixed fourth moment plus logarithmic saving; the previous moving-order tuple law is stronger than necessary."
+    "upper_sector_note": "Active upper research leaf is fixed connected fourth correlation with logarithmic saving; square-mass/Wick layers are theoremic or classical-port work."
   }
 }
