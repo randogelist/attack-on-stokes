@@ -1,6 +1,6 @@
 {
   "schema": "ramanujanse-analytical-conditional-work-check-v1",
-  "status": "PREPARED_UNVERIFIED",
+  "status": "STATIC_REPAIR_PREPARED_UNVERIFIED",
   "sourceBasis": "8120f3dc29e167b0cf8a5423d979d1fbb5bd2b43",
   "worker": "leaner-e-01",
   "package": "Ramanujanse",
@@ -34,5 +34,19 @@
     "actual-family coverage"
   ],
   "nativeWorkPass": false,
-  "finalCertification": false
+  "finalCertification": false,
+  "repair": {
+    "previousSource": "fdb92646a2de7e01caed2510fe0857f9f30900b2",
+    "previousRequest": "ramanujanse-analytical-fdb92646-e01-r1",
+    "classification": "Static proof elaboration hardening, no native diagnostics available",
+    "changes": [
+      "Explicit imports and bounded larger heartbeat budget",
+      "Explicit unfolding of native hypotheses, Set membership and existential packets",
+      "Direct positive-order arguments and local scalar arithmetic",
+      "Proof-irrelevant native drift alignment",
+      "No theorem signature, premise or mathematical goal changed"
+    ],
+    "priorNativeExitStatus": "UNKNOWN",
+    "compilerFailureLinesAvailable": false
+  }
 }

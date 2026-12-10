@@ -4,6 +4,10 @@ import MethbokeAddon.WeakFouriermanB.StrongContinuation
 import MethbokeAddon.WeakFouriermanB.LocalTimeTranslation
 import MethbokeAddon.WeakFouriermanB.HomogeneousBudget
 import MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution
+import Mathlib.Data.ENNReal.Real
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 Analytical route through actual maximal classical fronts, not a prescribed
@@ -13,6 +17,7 @@ predicate use the existing project source.
 -/
 
 set_option autoImplicit false
+set_option maxHeartbeats 1000000
 
 open Set Filter MeasureTheory SingularClosure
 open MethbokeAddon.EhrenfestObstruction MethbokeAddon.WeakFouriermanB
@@ -33,9 +38,10 @@ def normalizedPhysicalProduction (v : Field) : ℝ :=
 
 theorem physicalHalfEnstrophy_nonneg (v : Field) :
     0 ≤ physicalHalfEnstrophy v := by
+  have hv : 0 ≤ physicalDissipation v :=
+    MeasureTheory.integral_nonneg (gradientSquareDensity_nonneg v)
   unfold physicalHalfEnstrophy
-  exact div_nonneg
-    (integral_nonneg (gradientSquareDensity_nonneg v)) (by norm_num)
+  exact div_nonneg hv (by norm_num)
 
 theorem PHYSICAL_HALF_ENSTROPHY_HAS_DERIV
     (a : SmoothDatum) (T : ℝ) (u : Velocity) (p : Pressure)
@@ -43,8 +49,9 @@ theorem PHYSICAL_HALF_ENSTROPHY_HAS_DERIV
     (t : ℝ) (ht : t ∈ Ioo (0 : ℝ) T) :
     HasDerivAt (fun r => physicalHalfEnstrophy (u r))
       (physicalEnstrophyRate 1 (u t) / 2) t := by
+  unfold physicalHalfEnstrophy
   exact (initial_front_physicalEnstrophy_hasDerivAt
-    1 T a.val u p H t ht).div_const 2
+    1 T a.val u p H t ht).div_const (2 : ℝ)
 
 /-- General convergence on every compact smooth slab of the literal
 canonical paths. No singularity or arithmetic-dependent witness is assumed.
@@ -77,13 +84,17 @@ theorem FINITE_MAXIMAL_TAIL_ENSTROPHY_UNBOUNDED
     (H : MaximalClassicalFront 1 a.val u p (ENNReal.ofReal T))
     (s : ℝ) (hs : s ∈ Ico (0 : ℝ) T) (M : ℝ) :
     ∃ t ∈ Ico s T, M < physicalHalfEnstrophy (u t) := by
+  classical
   by_contra hn
   have htail : ∀ t ∈ Ico s T, physicalHalfEnstrophy (u t) ≤ M := by
     intro t ht
-    exact le_of_not_gt (fun h => hn ⟨t, ht, h⟩)
+    apply le_of_not_gt
+    intro hlarge
+    exact hn ⟨t, ht, hlarge⟩
   let S : ℝ := (s + T) / 2
-  have hsS : s < S := by dsimp [S]; linarith [hs.2]
-  have hST : S < T := by dsimp [S]; linarith [hs.2]
+  have hsT : s < T := hs.2
+  have hsS : s < S := by dsimp only [S]; linarith only [hsT]
+  have hST : S < T := by dsimp only [S]; linarith only [hsT]
   have hS : 0 < S := hs.1.trans_lt hsS
   have HF := H.finite_front S hS
     ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hS.le).mpr hST)
@@ -98,8 +109,8 @@ theorem FINITE_MAXIMAL_TAIL_ENSTROPHY_UNBOUNDED
     have htT : t < T :=
       (ENNReal.ofReal_lt_ofReal_iff_of_nonneg ht).mp htmax
     let V : ℝ := (t + T) / 2
-    have htV : t < V := by dsimp [V]; linarith
-    have hVT : V < T := by dsimp [V]; linarith
+    have htV : t < V := by dsimp only [V]; linarith only [htT]
+    have hVT : V < T := by dsimp only [V]; linarith only [htT]
     have hV : 0 < V := ht.trans_lt htV
     have HV := H.finite_front V hV
       ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hV.le).mpr hVT)
@@ -113,13 +124,13 @@ theorem FINITE_MAXIMAL_TAIL_ENSTROPHY_UNBOUNDED
         have hDt := (le_abs_self _).trans hCt
         have hhalf : physicalHalfEnstrophy (u t) ≤ C / 2 := by
           unfold physicalHalfEnstrophy
-          linarith
-        exact hhalf.trans (le_max_left _ _)
+          linarith only [hDt]
+        exact hhalf.trans (show C / 2 ≤ B from le_max_left _ _)
       · exact (htail t ⟨(lt_of_not_ge hts).le, htT⟩).trans
-          (le_max_right _ _)
-    unfold physicalHalfEnstrophy at hd
-    unfold physicalH1Square
-    linarith
+          (show M ≤ B from le_max_right _ _)
+    change physicalDissipation (u t) / 2 ≤ B at hd
+    change physicalEnergy (u t) + physicalDissipation (u t) ≤ 4 * B
+    linarith only [he, hd]
   exact ENNReal.ofReal_ne_top htop
 
 /-- A positive rate at any reciprocal scale implies a uniformly positive
@@ -133,8 +144,8 @@ theorem PHYSICAL_RATE_TO_UNIT
   let c : ℝ := min b 1
   have he : 0 ≤ e := physicalHalfEnstrophy_nonneg v
   have hc : 0 < c := lt_min hb zero_lt_one
-  have h1e : 0 < 1 + e := by linarith
-  have hbe : 0 < b + e := by linarith
+  have h1e : 0 < 1 + e := add_pos_of_pos_of_nonneg zero_lt_one he
+  have hbe : 0 < b + e := add_pos_of_pos_of_nonneg hb he
   have hcomp : c * (1 + e) ≤ b + e := by
     calc
       c * (1 + e) = c + c * e := by ring
@@ -155,7 +166,7 @@ theorem PHYSICAL_RATE_TO_UNIT
       _ ≤ b * r := hle
       _ = r * b := by ring
   change gamma * c ^ 2 / b ≤ 1 * r / (1 + e) ^ 2
-  rw [one_mul]
+  simp only [one_mul]
   apply (le_div_iff₀ (pow_pos h1e 2)).mpr
   calc
     gamma * c ^ 2 / b * (1 + e) ^ 2 =
@@ -167,10 +178,13 @@ at each fixed level, then apply the native diagonal receiver. -/
 theorem UNIT_STOPPED_OF_TERMINAL_RATE
     (cal : SmoothSlabCalibration) (delta : ℝ)
     (h : TerminalLowerRate delta) : StoppedCommutatorBound 1 := by
+  classical
+  unfold TerminalLowerRate at h
   rcases h with ⟨hd, a, u, p, T, hT, H, s, hs, hrate⟩
+  have hsT : s < T := hs.2
   let V : ℝ := (s + T) / 2
-  have hsV : s < V := by dsimp [V]; linarith [hs.2]
-  have hVT : V < T := by dsimp [V]; linarith [hs.2]
+  have hsV : s < V := by dsimp only [V]; linarith only [hsT]
+  have hVT : V < T := by dsimp only [V]; linarith only [hsT]
   have hV : 0 < V := hs.1.trans_lt hsV
   have HV := H.finite_front V hV
     ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hV.le).mpr hVT)
@@ -179,13 +193,16 @@ theorem UNIT_STOPPED_OF_TERMINAL_RATE
   let gamma : ℝ := delta / 2
   have hg : 0 < gamma := div_pos hd (by norm_num)
   apply UNIT_STOPPED_OF_FIXED_LEVELS a' gamma hg
+  unfold FixedLevelBound
   intro m
   obtain ⟨r, hr, hbig⟩ := FINITE_MAXIMAL_TAIL_ENSTROPHY_UNBOUNDED
     a u p T H s hs ((m : ℝ) + 1)
+  have hrT : r < T := hr.2
+  have hsrle : s ≤ r := hr.1
   let S : ℝ := (r + T) / 2
-  have hrS : r < S := by dsimp [S]; linarith [hr.2]
-  have hST : S < T := by dsimp [S]; linarith [hr.2]
-  have hS : 0 < S := (hs.1.trans hr.1).trans_lt hrS
+  have hrS : r < S := by dsimp only [S]; linarith only [hrT]
+  have hST : S < T := by dsimp only [S]; linarith only [hrT]
+  have hS : 0 < S := (hs.1.trans hsrle).trans_lt hrS
   have HF := H.finite_front S hS
     ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hS.le).mpr hST)
   have Hshift : InitialClassicalFront 1 (S - s) a'.val
@@ -196,39 +213,50 @@ theorem UNIT_STOPPED_OF_TERMINAL_RATE
   have heps : 0 < eps := lt_min hg (sub_pos.mpr hbig)
   obtain ⟨n₀, hn₀⟩ := cal a' (S - s)
     (fun t => u (s + t)) (fun t => p (s + t)) Hshift
-    (r - s) hslab (by linarith) 1 eps zero_lt_one heps
+    (r - s) hslab (sub_lt_sub_right hrS s) 1 eps zero_lt_one heps
   refine ⟨n₀, ?_⟩
   intro n hn t ht
   have hx := (hn₀ n hn (r - s) ⟨hslab, le_rfl⟩).1
   have hsr : s + (r - s) = r := by ring
-  simp only [hsr] at hx
+  change |canonicalEnstrophy 1 unitViscosity_pos a' n (r - s) -
+    physicalHalfEnstrophy (u (s + (r - s)))| < eps at hx
+  rw [hsr] at hx
   have hleft := (abs_lt.mp hx).1
   have hlarge : (m : ℝ) + 1 <
       canonicalEnstrophy 1 unitViscosity_pos a' n (r - s) := by
     have hepsle : eps ≤ physicalHalfEnstrophy (u r) - ((m : ℝ) + 1) :=
       min_le_right _ _
-    linarith
+    linarith only [hepsle, hleft]
   have htle : t ≤ r - s := by
-    by_contra hnot
+    apply le_of_not_gt
+    intro hlate
     exact (not_lt_of_ge hlarge.le)
-      (ht.2.2 (r - s) hslab (lt_of_not_ge hnot).le)
-  have hclose := (hn₀ n hn t ⟨ht.1, htle⟩).2
+      (ht.2.2 (r - s) hslab hlate.le)
+  have ht0 : 0 ≤ t := ht.1
+  have hclose := (hn₀ n hn t ⟨ht0, htle⟩).2
+  change |canonicalDrift 1 unitViscosity_pos a' 1 n t +
+    scaledPhysicalProduction 1 (u (s + t))| < eps at hclose
   have hupper := (abs_lt.mp hclose).2
   have hst : s + t ∈ Ico s T := by
-    constructor <;> linarith [ht.1, htle, hr.2]
+    change s ≤ s + t ∧ s + t < T
+    exact ⟨by linarith only [ht0], by linarith only [htle, hrT]⟩
   have hp := hrate (s + t) hst
   change delta ≤ scaledPhysicalProduction 1 (u (s + t)) at hp
   have hepsle : eps ≤ gamma := min_le_left _ _
-  dsimp only [gamma] at *
-  linarith
+  have hgamma_eq : gamma = delta / 2 := rfl
+  change canonicalDrift 1 unitViscosity_pos a' 1 n t ≤ -gamma
+  linarith only [hupper, hp, hepsle, hgamma_eq]
 
 /-- A native stopped bound implies a finite maximal lifetime and a
 positive physical terminal rate, conditional on the general calibration. -/
 theorem TERMINAL_RATE_OF_UNIT_STOPPED
     (cal : SmoothSlabCalibration) (h : StoppedCommutatorBound 1) :
     ∃ delta : ℝ, TerminalLowerRate delta := by
+  classical
+  unfold StoppedCommutatorBound at h
   rcases h with ⟨hν, a, b, gamma, R, hStopped⟩
   have hparts := hStopped
+  unfold StoppedForDatum at hparts
   rcases hparts with ⟨hb, hg, _hRpos, hlim, n₀, hstop⟩
   let B : ℝ := max 0 (physicalH1Square a.val)
   obtain ⟨L, hL, hLocal⟩ := uniform_H1_local_initial_classical_front_exists
@@ -238,9 +266,9 @@ theorem TERMINAL_RATE_OF_UNIT_STOPPED
     1 L a.val v q unitViscosity_pos hL HF
   have hclock : 0 < (1 : ℝ) / gamma := div_pos zero_lt_one hg
   have htaubound : tau ≤ ENNReal.ofReal (1 / gamma) := by
-    by_contra hnot
-    obtain ⟨S, _, hS1, hS2⟩ := ENNReal.lt_iff_exists_real_btwn.mp
-      (lt_of_not_ge hnot)
+    apply le_of_not_gt
+    intro hnot
+    obtain ⟨S, _, hS1, hS2⟩ := ENNReal.lt_iff_exists_real_btwn.mp hnot
     have hclockS : 1 / gamma < S :=
       (ENNReal.ofReal_lt_ofReal_iff_of_nonneg hclock.le).mp hS1
     have hS : 0 < S := hclock.trans hclockS
@@ -257,22 +285,28 @@ theorem TERMINAL_RATE_OF_UNIT_STOPPED
   let delta : ℝ := gamma * (min b 1) ^ 2 / b
   have hd : 0 < delta :=
     div_pos (mul_pos hg (pow_pos (lt_min hb zero_lt_one) 2)) hb
-  refine ⟨delta, hd, a, u, p, T, hT, HM, 0, ⟨le_rfl, hT⟩, ?_⟩
+  refine ⟨delta, ?_⟩
+  unfold TerminalLowerRate
+  refine ⟨hd, a, u, p, T, hT, HM, 0, ⟨le_rfl, hT⟩, ?_⟩
   intro t ht
+  have ht0 : 0 ≤ t := ht.1
+  have htT : t < T := ht.2
+  change gamma * (min b 1) ^ 2 / b ≤ normalizedPhysicalProduction (u t)
   apply PHYSICAL_RATE_TO_UNIT (u t) b gamma hb hg
-  by_contra hn
+  apply le_of_not_gt
+  intro hn
   have hgap : 0 < gamma - scaledPhysicalProduction b (u t) :=
-    sub_pos.mpr (lt_of_not_ge hn)
+    sub_pos.mpr hn
   have htau : ENNReal.ofReal t < tau := by
     rw [← hTeq]
-    exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg ht.1).mpr ht.2
+    exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg ht0).mpr htT
   have htclock : t < 1 / gamma :=
-    (ENNReal.ofReal_lt_ofReal_iff_of_nonneg ht.1).mp
+    (ENNReal.ofReal_lt_ofReal_iff_of_nonneg ht0).mp
       (htau.trans_le htaubound)
   let S : ℝ := (t + T) / 2
-  have htS : t < S := by dsimp [S]; linarith [ht.2]
-  have hST : S < T := by dsimp [S]; linarith [ht.2]
-  have hS : 0 < S := ht.1.trans_lt htS
+  have htS : t < S := by dsimp only [S]; linarith only [htT]
+  have hST : S < T := by dsimp only [S]; linarith only [htT]
+  have hS : 0 < S := ht0.trans_lt htS
   have HF := HM.finite_front S hS
     ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hS.le).mpr hST)
   obtain ⟨nC, hC⟩ := cal a S u p HF t ht.1 htS b
@@ -294,11 +328,14 @@ theorem TERMINAL_RATE_OF_UNIT_STOPPED
     intro x hx hxt
     have hbx := hnB n hB x ⟨hx, hxt⟩
     have hrn := hnR n hR
-    linarith
+    exact hbx.trans_lt (lt_of_lt_of_le (by linarith : C < C + 1) hrn)
   have hneg := hstop n h0 t hguard
-  have hclose := (hC n hCn t ⟨ht.1, le_rfl⟩).2
+  have hclose := (hC n hCn t ⟨ht0, le_rfl⟩).2
+  change |canonicalDrift 1 hν a b n t +
+    scaledPhysicalProduction b (u t)| <
+    gamma - scaledPhysicalProduction b (u t) at hclose
   have hleft := (abs_lt.mp hclose).1
-  linarith
+  linarith only [hneg, hleft]
 
 theorem TERMINAL_RATE_IFF_UNIT_STOPPED (cal : SmoothSlabCalibration) :
     (∃ delta : ℝ, TerminalLowerRate delta) ↔
