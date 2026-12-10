@@ -1,0 +1,137 @@
+WA07-H4C | CONNECTED FOURTH TRANSITION LEAF
+============================================
+Parent: WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+Status: OPEN INTERNAL RESEARCH LEAF
+Classification: B-Tier optimized normal form
+
+1. ZERO-SIDE TARGET
+-------------------
+The active source target is
+
+  CriticalHighShellFourthConnectedLaw.
+
+For each active smoothed dyadic zero shell, let M4 be the local fourth
+moment and W4 the independent/Wick fourth model.  The open requirement is
+
+  M4 - W4
+    <= C / [h * log^5(2h)]
+
+up to the harmless regularizations present in the Lean source.
+
+Only the positive connected remainder matters. Negative connected
+correlation is favorable.
+
+2. THEOREMIC / CLASSICAL-PORT LAYERS
+------------------------------------
+Separate from the research leaf:
+
+  CriticalHighShellSquareMassLaw
+    sum |a_gamma|^2 << log^2(h)/h;
+
+  CriticalHighShellWickAbsorption
+    W4 << log^4(h)/h^2
+       = o(1/[h log^5 h]);
+
+  fourthConnected_to_fourthMoment
+    connected law + square mass + absorption
+      -> CriticalHighShellFourthMomentLaw.
+
+Thus the independent Gaussian/Wick part is not conjectural.
+
+3. PRIME-SIDE NORMAL FORM
+-------------------------
+For
+
+  Delta_l(x)=psi(x+l)-psi(x)-l,
+
+let mu be the x-average on [X,2X], V the centered variance, and
+
+  C4(X,l)
+    = E[(Delta_l-mu)^4] - 3 V^2.
+
+Under RH the mean and pair-disconnected terms are controlled at a scale
+negligible relative to the required fourth-moment budget.  Therefore the
+prime-side research donor is exactly a positive connected-fourth bound.
+
+The existing Li_103 derivation identifies the sufficient arithmetic target
+
+  max(0,C4(X,l))
+    << X*l / log^(6+eps)(2X/l)
+
+on the moving length range consumed by the compact-wavelet transport.
+
+This arithmetic donor is stronger than the zero-side log^5 shell statement
+because the existing compact transport pays an additional logarithmic
+margin.  No reverse equivalence at the exact log^5 exponent is claimed.
+
+4. WHY CURRENT MASTER FIXED-PATTERN LAWS DO NOT CLOSE IT
+--------------------------------------------------------
+A uniform pointwise bound for every individual four-shift Hardy--Littlewood
+system is not enough if one takes absolute values over all shifts.  The
+connected fourth cumulant is a signed aggregate.
+
+The exact desired Master-style endpoint is therefore not
+
+  every fixed 4-form correlation converges,
+
+but
+
+  the weighted moving CONNECTED FOURTH AGGREGATE
+  has a logarithmic saving.
+
+This preserves the cancellation that Li_98 showed is destroyed by
+tuplewise absolute error summation.
+
+5. CURRENT LITERATURE COVERAGE
+------------------------------
+The 2026 all-interval Gowers theorem gives quantitative fixed-order
+von-Mangoldt uniformity on intervals of length at least X^(3/5+eps).
+
+The 2024/2026 almost-all-interval theorem gives fixed-order Gowers
+uniformity for Lambda minus its model in intervals of length at least
+X^(1/3+eps), and establishes Hardy--Littlewood correlations with a short
+average over one variable.
+
+These results strongly overlap the scales appearing in the WA07-H4 prime
+transport.  However an exact theorem turning their stated Gowers/model
+bounds into the weighted connected cumulant above, with the required
+logarithmic saving and the exact WA07 compact-wavelet normalization, is not
+present in the repository and is not asserted here.
+
+Thus the remaining task may be substantially narrower than a new prime
+k-tuple conjecture:
+
+  CURRENT_SHORT_INTERVAL_GOWERS
+    + EXACT_WEIGHTED_CONNECTED_FOURTH_TRANSPORT
+      -> WA07-H4C.
+
+6. OPTIMIZED RESEARCH QUESTION
+------------------------------
+Can one prove the literal weighted connected-fourth transport from the
+available fixed-order short-interval Gowers estimates, preserving enough
+logarithmic saving to obtain
+
+  C4-budget -> local wavelet fourth moment
+            -> dyadic sup summability
+            -> WA04?
+
+If yes, the upper sector of WA07 becomes literature-derived rather than a
+new conjectural root.
+
+7. SUPERSEDED STRONGER ROUTE
+----------------------------
+The former moving-order target
+
+  CriticalHighShellOffDiagonalLaw,
+  k_h ~ log(Yh),
+
+is retained as a stronger alternative donor only.
+
+It is not the active WA07-H research leaf.
+
+8. EVIDENCE BOUNDARY
+--------------------
+No current theorem in this package establishes the connected-fourth log
+saving.  No claim is made that the cited Gowers theorems already imply it
+without the missing weighted transport argument.  No native pass or evidence
+promotion follows from this B-Tier reduction.
