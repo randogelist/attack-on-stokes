@@ -100,6 +100,78 @@ def CanonicalFaceTolerancePowerCoreELI : Prop :=
                         (facePowerCoreHeight δ H),
                       (k s : ℝ) * s.1.im|
 
+/-- Concrete power-core loss chosen from the requested final defect tolerance. -/
+def facePowerCoreDelta (ε : ℝ) : ℝ :=
+  min (1 / 4 : ℝ) (ε * Real.pi / 32)
+
+theorem facePowerCoreDelta_slack
+    {ε : ℝ} (hε : 0 < ε) :
+    FacePowerCoreSlack (facePowerCoreDelta ε) := by
+  unfold facePowerCoreDelta FacePowerCoreSlack
+  have hp : 0 < Real.pi := Real.pi_pos
+  constructor
+  · exact lt_min (by norm_num) (by positivity)
+  · exact (min_le_left _ _).trans_lt (by norm_num)
+
+theorem facePowerCoreDelta_tail_fraction
+    {ε : ℝ} (hε : 0 < ε) :
+    (2 * facePowerCoreDelta ε - (facePowerCoreDelta ε) ^ 2) /
+        Real.pi < ε / 4 := by
+  let δ := facePowerCoreDelta ε
+  have hδ := facePowerCoreDelta_slack hε
+  have hδ0 : 0 < δ := hδ.1
+  have hδpi : δ ≤ ε * Real.pi / 32 := by
+    dsimp [δ, facePowerCoreDelta]
+    exact min_le_right _ _
+  have hsquare : 0 ≤ δ ^ 2 := sq_nonneg δ
+  have hnum : 2 * δ - δ ^ 2 ≤ 2 * δ := by linarith
+  have hp : 0 < Real.pi := Real.pi_pos
+  have hdiv :
+      (2 * δ - δ ^ 2) / Real.pi ≤
+        (2 * δ) / Real.pi :=
+    (div_le_div_iff₀ hp hp).2 (by simpa using hnum)
+  have hsmall :
+      (2 * δ) / Real.pi ≤ ε / 16 := by
+    rw [div_le_iff₀ hp]
+    nlinarith
+  exact hdiv.trans_lt (hsmall.trans_lt (by linarith))
+
+/-- Eventual admissibility of every fixed positive power core. -/
+def FacePowerCoreEventuallyTwo : Prop :=
+  ∀ δ : ℝ, FacePowerCoreSlack δ →
+    ∃ N : ℕ, ∀ H : ℕ, N ≤ H →
+      2 ≤ facePowerCoreHeight δ H
+
+/--
+Full Effective LI restricts to the tolerance-adapted power-core donor once the
+elementary eventual-height fact is supplied.
+-/
+theorem effectiveLI_to_tolerancePowerCoreELI
+    (hELI : CanonicalEffectiveLI)
+    (hHeight : FacePowerCoreEventuallyTwo) :
+    CanonicalFaceTolerancePowerCoreELI := by
+  intro slack ε hε
+  let δ := facePowerCoreDelta ε
+  have hδ : FacePowerCoreSlack δ := by
+    dsimp [δ]
+    exact facePowerCoreDelta_slack hε
+  have htail :
+      (2 * δ - δ ^ 2) / Real.pi < ε / 4 := by
+    dsimp [δ]
+    exact facePowerCoreDelta_tail_fraction hε
+  obtain ⟨C, hC, hGap⟩ :=
+    hELI (faceELIEpsilon slack) (faceELIEpsilon_pos slack)
+  obtain ⟨N, hN⟩ := hHeight δ hδ
+  refine ⟨δ, hδ, htail, C, hC, ?_⟩
+  intro H₀
+  let H := max H₀ N
+  have hH₀ : H₀ ≤ H := le_max_left _ _
+  have hHN : N ≤ H := le_max_right _ _
+  have hU : 2 ≤ facePowerCoreHeight δ H := hN H hHN
+  refine ⟨H, hH₀, hU, ?_⟩
+  intro k hk hknz
+  exact hGap (facePowerCoreHeight δ H) hU k hk hknz
+
 /--
 Tolerance-power ELI to tolerance-power AIH is the same finite character
 reduction as in the profile route, now on a fixed-power core selected after
