@@ -1,0 +1,122 @@
+{
+  "schema": "ramanujanse-wxan06-toeplitz-junction-v1",
+  "branch": "main",
+  "sourceBasis": "31fcb63c6e6550943b84b96221b251bca46a09f3",
+  "publicationBase": "31fcb63c6e6550943b84b96221b251bca46a09f3",
+  "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "requestedRoot": "WX01-AN actual universal automorphic-family exclusion",
+  "primaryGoalUnchanged": "RAMANUJAN_TO_STRONG_COMMUTATOR_BOUND",
+  "classification": "B_TIER_PAPER_REDUCTIONS_ROOT_OPEN",
+  "endpoints": [
+    {
+      "id": "TJ01",
+      "title": "Actual packet normalization and contragredient closure",
+      "status": "STANDARD_STRUCTURE_NOT_NATIVE_REALIZED",
+      "dependencies": []
+    },
+    {
+      "id": "TJ02",
+      "title": "Uniform rank-independent arithmetic Toeplitz gap",
+      "status": "PAPER_DERIVED",
+      "dependencies": [
+        "TJ01"
+      ]
+    },
+    {
+      "id": "TJ03",
+      "title": "Vandermonde converse and arithmetic gap equivalence",
+      "status": "PAPER_DERIVED",
+      "dependencies": [
+        "TJ02",
+        "WA01"
+      ]
+    },
+    {
+      "id": "TJ04",
+      "title": "Physical terminal clock limit and unbounded production",
+      "status": "PAPER_DERIVED",
+      "dependencies": [
+        "AN01",
+        "AN03",
+        "native cubic inequality",
+        "native energy identity"
+      ]
+    },
+    {
+      "id": "TJ05",
+      "title": "Derivative-free physical Toeplitz form",
+      "status": "PAPER_DERIVED",
+      "dependencies": [
+        "TJ04"
+      ]
+    },
+    {
+      "id": "TJ06",
+      "title": "Physical spectral coercivity equivalence",
+      "status": "PAPER_DERIVED",
+      "dependencies": [
+        "TJ05",
+        "AN02",
+        "AN04",
+        "AN05"
+      ]
+    },
+    {
+      "id": "TJ07",
+      "title": "Unbounded imaginary physical Toeplitz component",
+      "status": "PAPER_DERIVED",
+      "dependencies": [
+        "TJ04",
+        "TJ05"
+      ]
+    },
+    {
+      "id": "TJ08",
+      "title": "Real-even exact-transfer and bounded norm-transfer obstruction",
+      "status": "PAPER_DERIVED",
+      "dependencies": [
+        "TJ07"
+      ]
+    },
+    {
+      "id": "TJ09",
+      "title": "Smoothed arithmetic minorant and receiving criterion",
+      "status": "PAPER_DERIVED",
+      "dependencies": [
+        "TJ02",
+        "TJ06"
+      ]
+    },
+    {
+      "id": "TX01",
+      "title": "Actual-family R14 implies mixed spectral domination and actual finite front",
+      "status": "OPEN_RESEARCH_EDGE",
+      "dependencies": [
+        "TJ02",
+        "TJ06",
+        "TJ08",
+        "TJ09"
+      ]
+    },
+    {
+      "id": "TJ10",
+      "title": "Exact calibrated root assembly",
+      "status": "CONDITIONAL_ON_TX01",
+      "dependencies": [
+        "TX01",
+        "TJ09",
+        "AN02"
+      ]
+    }
+  ],
+  "newArithmeticResult": "R14 iff all normalized actual local Toeplitz matrices have gap >= 1/6, using actual central-character and dual normalization",
+  "sharperGap": "(sqrt(p)-1)/(2*(sqrt(p)+1))+(p-1)/(4*(p+1))",
+  "newPhysicalResult": "For every actual finite maximal front and positive-time tail, inf_m lambda_min(H_m)=inf_tail normalizedPhysicalProduction; imaginary Hermitian part has unbounded norm",
+  "strictRemaining": "TX01; actual-family realization and native formalization also outstanding",
+  "noConjecturalExtraHypotheses": true,
+  "leanSourceCreated": false,
+  "nativeCompilationRequested": false,
+  "nativeWorkPass": false,
+  "rootClosed": false,
+  "finalCertification": false
+}

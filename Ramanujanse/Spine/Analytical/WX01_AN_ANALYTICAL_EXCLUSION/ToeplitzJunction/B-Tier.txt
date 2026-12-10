@@ -1,0 +1,424 @@
+RAMANUJANSE | WXAN06 — TOEPLITZ SPECTRAL JUNCTION
+Date: 2026-12-10 | branch main
+Source inspected: 31fcb63c6e6550943b84b96221b251bca46a09f3
+Publication base: 31fcb63c6e6550943b84b96221b251bca46a09f3
+Provider observed: 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin change
+Classification: B-Tier paper derivations and exact spectral reduction.
+The intended actual universal automorphic-family exclusion remains OPEN.
+
+00. Frozen scope
+The selected research hypothesis R14 is the rank-independent quarter-power
+bound for all actual unitary cuspidal GL_n/A_Q, n>=2, at all unramified primes.
+The root remains R14 -> exists nu>0, StoppedCommutatorBound(nu).
+Use the calibrated unit-viscosity equivalent target, not a freely specified
+RSFamily. No prescribed singular datum or cascade is introduced.
+The previous AN02 and WX01 scope work-checks are operator-reported passes;
+their exact terminal logs and final axiom inventories are not established
+by this new paper derivation. No Lean compilation is performed here.
+
+INDEX
+TJ01 Actual arithmetic packet normalization and dual closure.
+TJ02 Rank-independent strict arithmetic Toeplitz coercivity.
+TJ03 Converse via Vandermonde; exact arithmetic spectral-gap equivalence.
+TJ04 Physical finite-terminal clock: q(T)=0 and energy-integrable inverse.
+TJ05 Derivative-free Hermitian physical Toeplitz moments.
+TJ06 Exact terminal spectral-bottom characterization.
+TJ07 Mandatory terminal asymmetry; unbounded imaginary matrix component.
+TJ08 No exact transfer by real-even moments or bounded norm perturbations.
+TJ09 Smoothed positive arithmetic minorant and exact receiving criterion.
+TX01 OPEN: derive the mixed spectral domination from actual R14.
+TJ10 Calibrated conditional assembly and remaining evidence.
+
+======================================================================
+TJ01 — ACTUAL ARITHMETIC NORMALIZATION
+======================================================================
+
+Let pi be an actual unitary cuspidal representation of GL_n, p a good
+unramified prime, and A=diag(alpha_1,...,alpha_n) its normalized Satake
+parameters. All alpha_i are nonzero. The central character is unitary,
+so |det A|=1. The unramified principal-series realization supplies the
+standard identities: its normalized inducing characters evaluated at a
+uniformizer are the Satake parameters; on the central scalar, their
+product is the central character. The contragredient has the inverse
+multiset of parameters (the order is immaterial). The full actual family
+is closed under taking the contragredient, still unitary and cuspidal,
+and the unramified primes are preserved.
+
+Thus under the original full-family R14, apply the same bound to pi
+and its contragredient:
+  p^(-1/4) <= |alpha_i| <= p^(1/4),
+  product_i |alpha_i| = 1.                       (TJ01.1)
+
+These are standard structural properties of actual automorphic
+representations, not extra conjectural hypotheses. They are NOT
+automatically supplied by an arbitrary native RSFamily record.
+A future strict native realization must establish the actual-family
+readout, central-character identity and dual closure.
+
+Set L=log p, beta_i=p^(-1/4)*alpha_i, lambda_ij=beta_i*conj(beta_j).
+Then p^(-1/2)<=|beta_i|<=1, and
+  p^(-1)<=|lambda_ij|<=1.
+Define x_i=-log |beta_i| in [0,L/2], so
+  (1/n) sum_i x_i = L/4.
+In particular the mean of x_i+x_j over ordered pairs is L/2.
+
+======================================================================
+TJ02 — STRICT RANK-INDEPENDENT ARITHMETIC TOEPLITZ GAP
+======================================================================
+
+For k>=0 define the normalized moments
+  g(k)= (1/n^2) sum_(i,j) lambda_ij^k
+      = p^(-k/2) |tr(A^k)|^2 / n^2.
+Use g(-k)=conj(g(k))=g(k). g(0)=1.
+For each m>=0 let G_m=(g(j-i))_(0<=i,j<=m).
+The distinction from the unnormalized WA01 moments is the factor n^-2.
+
+Write dm=dtheta/(2*pi) on the circle. For |lambda|<1 let mu_lambda be
+the probability measure with Poisson density
+  P_lambda(theta)=(1-|lambda|^2)/|exp(i theta)-lambda|^2.
+For |lambda|=1 let mu_lambda be the point mass at lambda on the circle.
+In either case integral exp(i*k*theta) dmu_lambda = lambda^k (k>=0).
+Therefore
+  mu_pi,p = (1/n^2) sum_(i,j) mu_lambda_ij
+has Fourier moments g. The elementary pointwise lower bound is
+  P_lambda(theta) >= (1-|lambda|)/(1+|lambda|).
+For boundary |lambda|=1 interpret the lower bound as zero; the measure
+inequality mu_lambda >= 0*dm remains valid, including atoms.
+For r=exp(-x) this lower bound equals f(x)=tanh(x/2).
+
+The function f is concave and nonnegative on x>=0: f(0)=0 and
+f''(x)=-(1/2) sech(x/2)^2 tanh(x/2)<=0.
+For 0<=x<=L, f(x)>=(x/L)*f(L).
+Using TJ01.1,
+  mu_pi,p >= (1/n^2) sum_(i,j) f(x_i+x_j) dm
+           >= (1/2)*tanh(L/2) dm
+            = (p-1)/(2*(p+1)) dm
+           >= (1/6) dm.                           (TJ02.1)
+
+For any vector z in C^(m+1), define
+  P_z(theta)=sum_(j=0)^m z_j exp(i*j*theta).
+Then
+  z* G_m z = integral |P_z|^2 dmu_pi,p
+           >= (p-1)/(2*(p+1)) sum_j |z_j|^2.
+Hence R14 implies all actual normalized local Toeplitz matrices
+satisfy G_m >= ((p-1)/(2*(p+1))) I >= (1/6) I.
+The constant is independent of rank, prime, and m.
+
+Optional sharper local bound under the same radial data:
+Apply concavity on the two variables x,y separately on [0,L/2]:
+  f(x+y) >= (1-x/h)(1-y/h) f(0)
+           +[(x/h)(1-y/h)+(1-x/h)(y/h)] f(h)
+           +(x/h)(y/h) f(2h),  h=L/2.
+Because x_i and x_j average independently to h/2, summing gives
+  c_sharp(p) = (1/2) tanh(L/4) + (1/4) tanh(L/2)
+             = (sqrt(p)-1)/(2*(sqrt(p)+1)) + (p-1)/(4*(p+1)).
+Thus G_m >= c_sharp(p) I. This is sharp as a lower measure-density
+bound in the abstract even-rank radial class: take half of the alpha_i
+equal to p^(1/4), the other half p^(-1/4), all positive. The resulting
+measure has masses 1/4 on the boundary point, 1/2 Poisson at p^(-1/2),
+and 1/4 Poisson at p^(-1). At theta=pi its continuous density attains
+c_sharp(p). This is a sharpness example for radial inequalities ONLY,
+not a claim that the packet is realized by a cuspidal representation.
+For the universal theorem retain the convenient 1/6 gap.
+
+======================================================================
+TJ03 — CONVERSE: POSITIVITY ALREADY FORCES R14
+======================================================================
+
+Suppose G_m is positive semidefinite for every m at an actual packet.
+Its principal 2x2 submatrix indexed by 0,k has diagonal 1 and
+off-diagonal g(k)>=0. Positivity gives g(k)<=1, so
+  |tr(A^k)| <= n p^(k/4) for all k>=0.
+
+Let gamma_1,...,gamma_d be the distinct alpha values with multiplicities
+r_l>=1. For each k use d consecutive traces
+  S_(k+j) = sum_l r_l gamma_l^k gamma_l^j, 0<=j<d.
+The fixed Vandermonde matrix V_(j,l)=gamma_l^j is invertible. Therefore
+  |r_l gamma_l^k| <= C_l p^(k/4)
+where C_l depends on the fixed packet and V^-1, but not k.
+Take kth roots and let k->infty: |gamma_l|<=p^(1/4).
+This proves the WA01 converse and gives the stronger exact equivalence
+on the actual full family:
+  R14 <-> all actual G_m are PSD
+      <-> all actual G_m >= (1/6) I.
+The last reverse is immediate from positivity; forward is TJ02.
+No family with arbitrary synthetic Satake values is used as actual supply.
+
+======================================================================
+TJ04 — PHYSICAL CLOCK AT ANY FINITE MAXIMAL ENDPOINT
+======================================================================
+
+Let u be any actual finite maximal classical front at viscosity 1,
+with smooth mean-zero solenoidal datum and maximal lifetime 0<T<infty.
+This is a universally quantified statement ABOUT hypothetical finite
+fronts, not an assertion that any such front exists.
+Put
+  e(t) = physicalDissipation(u(t))/2,
+  q(t) = 1/(1+e(t)), C(t)=e'(t)/(1+e(t))^2 = -q'(t).
+C(t) is exactly normalizedPhysicalProduction(u(t)) in AnalyticalTerminal.
+Work on tails starting at 0<s<T, so all local differentiation takes
+place in the actual smooth interval.
+
+The native FINITE_MAXIMAL_TAIL_ENSTROPHY_UNBOUNDED theorem gives
+unbounded e on every terminal tail. The existing
+INITIAL_FRONT_PHYSICAL_ENSTROPHY_CUBIC supplies a uniform C0>0
+with D'=physicalEnstrophyRate <= C0 D^3 at viscosity 1 (discard
+nonnegative Laplacian loss). Hence e'<=K e^3 with K=4 C0.
+Consequently
+  (q^2)' = -2 e'/(1+e)^3 >= -2 K.
+For any t<r<T in the positive-time interval integrate:
+  q(t)^2 <= q(r)^2 + 2K(r-t).
+Choose r_j->T with e(r_j)->infty from terminal unboundedness.
+Then q(t)^2 <= 2K(T-t). In particular
+  q(t)->0 as t->T from the left.                  (TJ04.1)
+This derivation does not assume monotone blowup or SSCB.
+
+The local energy identity at viscosity 1 gives
+  E(r)+4 integral_s^r e(t) dt=E(s),
+where E is nonnegative kinetic energy norm squared. Apply this
+on every interior slab and let r increase to T. It follows that
+  integral_s^T 1/q(t) dt
+      = (T-s)+ integral_s^T e(t) dt
+      <= (T-s)+E(s)/4 <infty.                     (TJ04.2)
+
+A crucial consequence, stronger than initial sign information:
+  limsup_(t->T-) C(t) = +infty.                   (TJ04.3)
+Indeed if C(t)<=M eventually for finite M>0, integrate q'=-C
+from t to r and take r->T to get q(t)<=M(T-t). This contradicts
+integrability of 1/q. Thus C has arbitrarily large positive spikes
+in every terminal tail, regardless of whether a positive lower bound
+holds. In particular failure of SSCB is not equivalent to absence of
+such spikes. Under calibrated not-SSCB, every finite maximal front
+has liminf C<=0 and limsup C=+infty.
+No finite endpoint is asserted to exist by these arguments.
+
+Source anchors:
+  Ramanujanse.Spine.AnalyticalTerminal:
+    PHYSICAL_HALF_ENSTROPHY_HAS_DERIV
+    FINITE_MAXIMAL_TAIL_ENSTROPHY_UNBOUNDED
+    TERMINAL_RATE_IFF_UNIT_STOPPED
+  Ramanujanse.Spine.AN02Calibration:
+    SMOOTH_SLAB_CALIBRATION
+  MethbokeAddon.WeakFouriermanB.PhysicalEnstrophyEvolution:
+    INITIAL_FRONT_PHYSICAL_ENSTROPHY_CUBIC
+  MethbokeAddon.WeakFouriermanB.LocalFront:
+    local_nse_energy_identity
+  PriorityBase/CanonicalIdentities/XRegular/Terminal.lean:
+    terminal_action (separate squared-dissipation divergence).
+These are source reuse anchors, not new certified proof evidence.
+
+======================================================================
+TJ05 — PHYSICAL TOEPLITZ MATRIX WITHOUT TERMINAL DERIVATIVE INTEGRABILITY
+======================================================================
+
+Fix an actual finite maximal front and 0<s<T. Write ell=T-s>0,
+theta(t)=2*pi*(t-s)/ell. Extend q continuously to T by q(T)=0.
+For any complex C^1 periodic test function f on the circle define
+  L_s(f) = q(s) f(0) + integral_s^T q(t) (d/dt) f(theta(t)) dt.
+The integral is absolutely convergent since 0<q<=1 and f' bounded.
+By ordinary integration by parts on [s,r] and TJ04.1,
+  L_s(f) = lim_(r->T-) integral_s^r C(t) f(theta(t)) dt.
+The limit exists for these tests; we DO NOT assume that |C| is
+integrable in the absence of a terminal lower bound.
+This derivative-free definition prevents a false totalized signed
+integral when the terminal flux oscillates.
+
+Let
+  b_k=(1/ell)*L_s(exp(i*k*theta))
+     = q(s)/ell + (2*pi*i*k/ell^2) *
+                     integral_s^T q(t) exp(i*k*theta(t)) dt,
+  H_m=(b_(j-i))_(0<=i,j<=m).
+b_-k=conj(b_k), so H_m is Hermitian; b_0=q(s)/ell.
+These are the literal physical-time moments. No arbitrary time
+reparametrization or new velocity family is used.
+For P_z as in TJ02,
+  z* H_m z = L_s(|P_z|^2)/ell.                  (TJ05.1)
+The boundary term q(s) f(0) is essential. Omitting it would
+include a spurious periodic seam term and change the theorem.
+
+======================================================================
+TJ06 — EXACT PHYSICAL SPECTRAL-BOTTOM CHARACTERIZATION
+======================================================================
+
+For every real delta the following are equivalent:
+  (i) C(t)>=delta for all s<=t<T;
+  (ii) H_m>=delta I for all m>=0.
+
+(i)->(ii):
+For r<T, integrate C|P_z|^2>=delta |P_z|^2 over [s,r].
+Let r->T, using the derivative-free integration-by-parts identity.
+Use orthogonality in normalized circle measure:
+  (1/ell) integral_s^T |P_z(theta(t))|^2 dt=sum_j |z_j|^2.
+This gives z*H_m z>=delta ||z||^2. The argument works even for
+negative delta and does not assume absolute integrability beforehand.
+
+(ii)->(i):
+Suppose an interior point t0 has C(t0)<delta. Continuity of C gives
+an open interval compactly contained in (s,T) on which C<delta.
+Choose a nonzero real smooth bump psi supported in that interval.
+Via theta, view it as a smooth periodic function on the circle.
+Its trigonometric Fourier polynomials converge in C^1 (e.g. use
+Fejer means applied to psi and its derivative, or absolute convergence
+of smooth Fourier series). Let Q_l be such polynomials.
+If Q_l has negative frequencies, multiply it by exp(i*M_l*theta)
+to get an analytic polynomial P_l with identical |P_l|^2 and
+identical derivative of that square. Assumption (ii) applies to P_l.
+The products |Q_l|^2 converge to |psi|^2 in C^1; L_s is continuous
+on C^1 by its definition and 0<q<=1. Taking the limit yields
+  L_s(|psi|^2)/ell >= delta integral |psi|^2 dm.
+But the support is strictly interior, so the left side is
+  integral_s^T C(t)|psi(theta(t))|^2 dt/ell,
+which is strictly smaller than the right side. Contradiction.
+Continuity of C at s extends the conclusion to s itself.
+
+In particular in extended reals,
+  inf_m lambda_min(H_m) = inf_(s<=t<T) C(t).      (TJ06.1)
+The equality follows by comparing all finite real lower bounds;
+the infimum can be -infty. This is an exact characterization, not
+an assumption that the multiplication operator is bounded.
+Restricting to s>0 causes no loss for positive terminal lower rates:
+if a lower rate is supplied starting at zero, move the start into
+the positive-time interval.
+
+Using AN02 and the terminal-rate equivalence, the exact spectral
+criterion for unit SSCB is:
+  exists actual finite maximal front (u,T), 0<s<T, delta>0,
+     forall m, H_m(u,s,T) >= delta I.            (TJ06.2)
+The terminal production index is the supremum of the positive
+spectral bottoms over those actual tails, with empty positive
+supremum zero. A finite list of PSD tests is not enough; the
+all-m quantifier is essential.
+
+======================================================================
+TJ07 — TERMINAL ASYMMETRY IS NECESSARY AND UNBOUNDED
+======================================================================
+
+Arithmetic g(k) is real and even. The physical clock has a
+mandatory non-real moment, a consequence of energy alone.
+
+Let J(t)=s+T-t be reflection about the midpoint of the physical tail.
+For a trigonometric test f, the reflected functional is L_s(f(-theta)).
+Its moments are b_-k. Thus the Hermitian matrix
+  A_m=(H_m-conj(H_m))/2
+represents half the difference of the original and reflected forms.
+For a smooth test psi compactly supported in the interior, both
+it and its reflection avoid the seam and the representation gives
+  (L_s(|psi|^2)-L_s(|psi|^2 reflected))/(2 ell)
+    = (1/(2 ell)) integral_s^T
+           [C(t)-C(J(t))] |psi(theta(t))|^2 dt.
+This formula uses ordinary interior integrals only.
+
+By TJ04.3, C(t) has arbitrarily large positive values as t->T,
+while C(J(t)) is bounded near t=T by smoothness at the positive
+starting time s. Hence the difference has arbitrarily large positive
+values. For any M>0 choose an interior interval where
+  [C(t)-C(J(t))]/2 > M
+and a smooth nonzero real bump supported there, normalized in L2(dm).
+Approximate the bump in C^1 by trigonometric polynomials, as in TJ06,
+and shift each by a unimodular monomial to eliminate negative modes.
+For a sufficiently good approximation the Rayleigh quotient of A_m
+is >M. Every A_m is the top-left principal submatrix of A_(m+1),
+so lambda_max(A_m) is nondecreasing. Therefore
+  lim_(m->infty) ||(H_m-conj(H_m))/2||_op = +infty. (TJ07.1)
+
+In particular not every b_k is real. This excludes real-even physical
+moment kernels for ANY actual finite maximal front, independently
+of R14 or the terminal positive lower rate. The obstruction is not
+a mere finite-dimensional sign parity observation: it arises from
+unbounded terminal speed forced by the energy identity.
+
+======================================================================
+TJ08 — NO EXACT IDENTIFICATION OR BOUNDED NORM TRANSFER
+======================================================================
+
+Every normalized arithmetic G_m is real symmetric, even without R14
+(the PSD assertion needs R14). Any real linear combination and any
+entrywise limit of such real matrices also remains real.
+For a fixed actual finite front and fixed tail, equality of all
+physical H_m to a corresponding real-even arithmetic kernel, even
+with fixed real normalization constants, contradicts TJ07.
+
+More generally for any sequence of real symmetric matrices R_m of
+the same sizes,
+  ||(H_m-conj(H_m))/2|| <= ||H_m-R_m||
+because A_m=((H_m-R_m)-conj(H_m-R_m))/2 and conjugation preserves
+the operator norm. Thus
+  ||H_m-R_m||_op -> +infty.                      (TJ08.1)
+No cutoff-uniform bounded additive perturbation in full operator
+norm can produce the required physical matrices from real arithmetic
+matrices. This does not exclude other analytic phase-sensitive
+transforms, asymmetric kernels, nonuniform rescalings, or a one-sided
+positive-form comparison. It specifically rules out the stated
+literal equality and bounded norm perturbation in fixed physical time.
+
+======================================================================
+TJ09 — SMOOTHED ARITHMETIC MINORANT AND EXACT RECEIVING CRITERION
+======================================================================
+
+For 0<rho<1 define the radial-smoothed arithmetic moments
+  g_rho(k)=rho^|k| g(k).
+Under R14 their representing probability measure is
+  mu_rho=(1/n^2) sum_(i,j) mu_(rho lambda_ij),
+with no boundary atoms. Equivalently convolve mu_pi,p with the
+Poisson probability kernel of radius rho. The lower measure bound
+TJ02 is preserved by convolution with a probability measure:
+  (1/6) dm <= mu_rho.
+Also every |rho lambda_ij|<=rho, so
+  mu_rho <= ((1+rho)/(1-rho)) dm.
+Thus for all m, all actual packets, and all rho in (0,1),
+  (1/6) I <= G_(rho,m) <= ((1+rho)/(1-rho)) I.
+For rho=1/2 the upper bound is 3 I.
+
+The correct one-sided spectral receiver is:
+  For one actual packet of the full family, one actual finite
+  maximal front, a positive-time tail, and eta>0,
+      H_m >= eta G_(1/2,m) for EVERY m.           (TJ09.1)
+Equivalently the mixed quadratic-form inequality is
+  L_s(|P|^2)/ell >= eta integral |P|^2 dmu_(1/2)
+for all complex analytic trigonometric polynomials P.
+
+Under R14, (TJ09.1) immediately gives H_m>=eta/6 I, and by
+TJ06 plus AN02 implies unit SSCB. No equality of arithmetic and
+physical kernels is needed. Conversely, if unit SSCB holds and
+R14 holds, its positive terminal lower rate delta gives
+H_m>=delta I, hence (TJ09.1) for any actual packet with eta=delta/3.
+Thus this is an EXACT receiving reformulation under R14, not a
+weaker condition already proved from arithmetic. Its analytic value
+is to identify the precise mixed inequality with compatible matrix
+sizes and uniform constants, while forbidding the invalid exact
+real-even transfer.
+
+TX01 — THE GENUINE OPEN JUNCTION:
+  Prove R14 => existence of an actual finite maximal front and
+  tail satisfying the mixed inequality TJ09.1, or prove an
+  independent analytical implication giving TJ06.2.
+The finite-front existence is part of the output of this implication,
+not an allowed input hypothesis. Merely having both sets of matrices,
+arithmetic uniform positivity, physical positive spikes, a formal
+identification of indices, or a bounded scalar clock cannot establish
+the mixed inequality. No such arithmetic-to-PDE transfer has been
+derived here.
+
+======================================================================
+TJ10 — STATUS AND NATIVE PLAN
+======================================================================
+
+Derived paper endpoints TJ01-TJ09:
+  arithmetic uniform gap (and sharper constant);
+  physical endpoint limit and unavoidable unbounded flux;
+  derivative-free physical Toeplitz representation;
+  exact coercivity characterization;
+  real-even obstruction and unbounded imaginary part;
+  compatible one-sided minorant receiver.
+The original WX01-AN root and TX01 remain open.
+
+Possible independent native work:
+  M1: finite arithmetic normalized Poisson-gap theorem for nonzero
+      Satake packets with literal central character and dual readouts;
+      actual universal-family realization is separate.
+  M2: physical terminal q limit and flux-unboundedness from the
+      existing cubic/energy lemmas, including signed improper tails.
+  M3: Toeplitz C^1 localization and one-sided comparison receiver.
+No final theorem has been manufactured by assuming TX01.
+No new Lean axiom, sorry, proof certificate, or compilation request.
+No change to the original project goal, assumptions, or provider pin.
