@@ -116,6 +116,51 @@ theorem upperFourthWaveletFourth_le_pairNormSq
     pow_le_pow_left₀ (abs_nonneg _) h 4
   exact hpow.trans_eq (upperFourthComplexNormFourth_eq_pairNormSq Y shell t)
 
+/--
+Pointwise Gram expansion of the ordered-pair polynomial.
+-/
+theorem upperFourthPairNormSq_eq_cosineSum
+    (Y shell : ℕ) (t : ℝ) :
+    ‖upperFourthPairSignal Y shell t‖ ^ 2 =
+      ∑ P : UpperFourthPair Y shell,
+        ∑ Q : UpperFourthPair Y shell,
+          upperFourthPairWeight Y shell P *
+            upperFourthPairWeight Y shell Q *
+            Real.cos
+              ((upperFourthPairFrequency Y shell P -
+                  upperFourthPairFrequency Y shell Q) * t) := by
+  let S := upperFourthPairSignal Y shell t
+  have hnorm :
+      ‖S‖ ^ 2 = (Complex.conj S * S).re := by
+    have h := RCLike.conj_mul S
+    have hre := congrArg Complex.re h
+    simpa using hre.symm
+  rw [hnorm]
+  unfold S upperFourthPairSignal
+  simp only [map_sum, map_mul, Complex.conj_ofReal, Complex.conj_exp,
+    Complex.conj_I, Complex.conj_ofReal, Fintype.sum_mul_sum,
+    Complex.sum_re]
+  apply Fintype.sum_congr
+  intro P
+  apply Fintype.sum_congr
+  intro Q
+  rw [← Complex.exp_add]
+  have harg :
+      -Complex.I *
+            (((upperFourthPairFrequency Y shell P * t : ℝ) : ℂ)) +
+          Complex.I *
+            (((upperFourthPairFrequency Y shell Q * t : ℝ) : ℂ))
+        =
+      (((upperFourthPairFrequency Y shell Q -
+            upperFourthPairFrequency Y shell P) * t : ℝ) : ℂ) *
+        Complex.I := by
+    push_cast
+    ring
+  rw [harg, Complex.exp_ofReal_mul_I_re]
+  rw [Real.cos_neg]
+  congr 1
+  ring
+
 /-- Fourier kernel on the fixed local fourth-moment cell. -/
 def upperFourthCellKernel (Y : ℕ) (ω : ℝ) : ℂ :=
   let B := upperBlockY Y
