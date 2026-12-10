@@ -104,43 +104,33 @@ theorem upperFourthWavelet_frequency_le_two_mul
   dsimp
   exact zetaSinePacket_frequency_le _ _ i
 
-theorem upperFourthWavelet_coefficient_sine
-    (Y shell : ℕ)
-    (i : Fin (upperFourthWaveletPacket Y shell).n) :
-    ((upperFourthWaveletPacket Y shell).coefficient i).sine =
-      -2 *
-        upperBandlimitedWaveletMultiplier
-          ((upperFourthWaveletPacket Y shell).frequency i /
-            upperShellHeight Y shell) /
-        (upperFourthWaveletPacket Y shell).frequency i := by
-  unfold upperFourthWaveletPacket zetaSinePacketUpToHeight
-  dsimp
-  rfl
+/--
+Ungrouped reciprocal-wavelet factor before analytic multiplicity is absorbed
+into the actual distinct-zero coordinate.
+-/
+def upperFourthWaveletBaseCoefficient
+    (Y shell : ℕ) (γ : ℝ) : ℝ :=
+  -2 * upperBandlimitedWaveletMultiplier
+      (γ / upperShellHeight Y shell) / γ
 
-/-- Concrete O(1/h) bound for every fixed-fourth wavelet coefficient. -/
-theorem upperFourthWavelet_coefficient_abs_le
+/--
+The O(1/h) estimate applies to the BASE factor, not to the grouped actual
+coefficient.  The latter equals analytic multiplicity times this factor.
+-/
+theorem upperFourthWaveletBaseCoefficient_abs_le
     (Y shell : ℕ) (hY : 1 ≤ Y)
-    (i : Fin (upperFourthWaveletPacket Y shell).n) :
-    |((upperFourthWaveletPacket Y shell).coefficient i).sine| ≤
+    {γ : ℝ} (hγ : 0 < γ)
+    (hγ2 : γ ≤ 2 * upperShellHeight Y shell) :
+    |upperFourthWaveletBaseCoefficient Y shell γ| ≤
       20 / (1 + upperShellHeight Y shell) := by
   let h := upperShellHeight Y shell
-  let γ := (upperFourthWaveletPacket Y shell).frequency i
   have hh : 1 < h := by
     dsimp [h]
     exact upperShellHeight_one_lt Y shell hY
   have hh0 : 0 < h := lt_trans zero_lt_one hh
-  have hγ : 0 < γ := by
-    dsimp [γ]
-    exact upperFourthWavelet_frequency_pos Y shell i
-  have hγ2 : γ ≤ 2 * h := by
-    dsimp [γ, h]
-    exact upperFourthWavelet_frequency_le_two_mul Y shell i
-  have hcoef :
-      ((upperFourthWaveletPacket Y shell).coefficient i).sine =
-        -2 * upperBandlimitedWaveletMultiplier (γ / h) / γ := by
-    dsimp [γ, h]
-    exact upperFourthWavelet_coefficient_sine Y shell i
-  rw [hcoef, abs_div, abs_mul, abs_of_pos hγ, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+  unfold upperFourthWaveletBaseCoefficient
+  rw [abs_div, abs_mul, abs_of_pos hγ,
+    abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
   by_cases hlow : γ ≤ h
   · have hv0 : 0 ≤ γ / h := div_nonneg hγ.le hh0.le
     have hv1 : |γ / h| ≤ 1 := by
@@ -159,13 +149,11 @@ theorem upperFourthWavelet_coefficient_abs_le
           field_simp [hγ.ne', hh0.ne']
           ring
         _ ≤ 10 / h := by
-          rw [div_eq_mul_inv, div_eq_mul_inv]
-          have := mul_le_mul_of_nonneg_left hlow (by norm_num : (0 : ℝ) ≤ 10)
-          field_simp [hh0.ne'] at this ⊢
+          have hx := mul_le_mul_of_nonneg_left hlow
+            (by norm_num : (0 : ℝ) ≤ 10)
+          field_simp [hh0.ne'] at hx ⊢
           nlinarith
     exact hfirst.trans (by
-      have hone : 1 + h ≤ 2 * h := by linarith
-      have hpos : 0 < h * (1 + h) := mul_pos hh0 (by linarith)
       rw [div_le_div_iff₀ hh0 (by linarith : 0 < 1 + h)]
       nlinarith)
   · have hhigh : h < γ := lt_of_not_ge hlow
@@ -176,7 +164,9 @@ theorem upperFourthWavelet_coefficient_abs_le
     have hw :
         |upperBandlimitedWaveletMultiplier (γ / h)| ≤ 1 := by
       unfold upperBandlimitedWaveletMultiplier
-      have hhalf : (γ / h) / 2 = γ / (2 * h) := by field_simp [hh0.ne']; ring
+      have hhalf : (γ / h) / 2 = γ / (2 * h) := by
+        field_simp [hh0.ne']
+        ring
       rw [hhalf, abs_le]
       constructor <;> linarith
     have hfirst :
@@ -191,6 +181,20 @@ theorem upperFourthWavelet_coefficient_abs_le
     exact hfirst.trans (by
       rw [div_le_div_iff₀ hh0 (by linarith : 0 < 1 + h)]
       nlinarith)
+
+/--
+Multiplicity-aware coefficient identity retained as a formalization target.
+The actual packet constructor in ActualZetaPackets multiplies the base factor
+by analyticOrderNatAt riemannZeta at the corresponding distinct zero.
+-/
+def UpperFourthGroupedCoefficientIdentity : Prop :=
+  ∀ Y shell : ℕ,
+    ∀ i : Fin (upperFourthWaveletPacket Y shell).n,
+      ∃ s : ZetaCriticalZeroUpToHeight (2 * upperShellHeight Y shell),
+        s.1.im = (upperFourthWaveletPacket Y shell).frequency i ∧
+        ((upperFourthWaveletPacket Y shell).coefficient i).sine =
+          (analyticOrderNatAt riemannZeta s.1 : ℝ) *
+            upperFourthWaveletBaseCoefficient Y shell s.1.im
 
 /-- Squared coefficient mass of the canonical fixed-fourth wavelet packet. -/
 def upperFourthCoefficientSquareMass (Y shell : ℕ) : ℝ :=
