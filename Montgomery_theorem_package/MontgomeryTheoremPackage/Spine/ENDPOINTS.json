@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.21.0",
+  "version": "3.22.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -231,7 +231,7 @@
         },
         "full_centered_pair_target": "CriticalHighShellCenteredPairSumFlexibleLaw",
         "shared_face_reduction": {
-          "face_donor": "CanonicalFaceKroneckerLogarithmicLI",
+          "face_donor": "CanonicalFaceCoreKroneckerLogarithmicLI",
           "exact_pair_relation_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumCarrierEmbedding_uncompiled.lean",
           "exact_collision_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumExactCollision_uncompiled.lean",
           "finite_multiset_combinatorics": "prepared theorem body",
@@ -239,9 +239,9 @@
           "remaining_bridge": "prepared theorem body: PairSumKroneckerBridge_uncompiled.lean",
           "resulting_upper_leaf": "CriticalHighShellNonzeroPairMixingFlexibleLaw",
           "statement": "exists eta>0: nonzero-frequency pair mixing <= C/[h log^(4+eta)(2h)]",
-          "carrier_bridge_status": "prepared_source_theorem_body_uncompiled",
+          "carrier_bridge_status": "prepared source theorem body via CorePairSumKroneckerBridge_uncompiled.lean",
           "exact_collision_status": "prepared_source_theorem_body_uncompiled",
-          "research_boundary": "Only nonzero-frequency mixing remains; exact collisions are theoremically Wick-bounded once face Kronecker LI is assumed."
+          "research_boundary": "Thin-core face LI removes exact pair collisions; only nonzero-frequency mixing remains."
         },
         "square_mass": {
           "status": "theoremically_derived_from_existing_zero_count_support",
@@ -250,16 +250,16 @@
         }
       },
       "face_sector": {
-        "status": "open_kronecker_logarithmic_face_donor_identified",
-        "donor": "CanonicalFaceKroneckerLogarithmicLI",
+        "status": "open_thin_core_kronecker_face_donor_identified",
+        "donor": "CanonicalFaceCoreKroneckerLogarithmicLI",
         "schedule": "epsilon_r=1/[2(r+2)]; log X=T^(1+1/(r+1)); tilt ~ T/log T",
         "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ELI_FACE_DONOR.md",
         "note": "Full MGF comparison is no longer needed in the narrowest face route.",
-        "donor_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceKroneckerLogarithmicLI_uncompiled.lean",
-        "transport_target": "KroneckerLogarithmicLIToPositiveFaceRecurrence",
+        "donor_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreKroneckerLI_uncompiled.lean",
+        "transport_target": "CoreKroneckerLIToPositiveFaceRecurrence",
         "transport_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceKroneckerTransport_uncompiled.lean",
         "slack_arithmetic_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceSlackArithmetic_uncompiled.lean",
-        "coefficient_budget": "ceil(eta^-1 * log((N(T)+2)/eta)) for each fixed eta in (0,1/2)",
+        "coefficient_budget": "ceil(eta^-1 * log((N(U)+2)/eta)) for each fixed eta in (0,1/2)",
         "bounded_coefficient_note": "Fixed bounded coefficients are insufficient for Lamzouri's sharp lower method.",
         "transport_note": "Direct quantitative Kronecker/torus-box bridge; only an unbounded coefficient cutoff with negligible Fourier entropy is required.",
         "stronger_donor": "CanonicalEffectiveLI",
@@ -267,6 +267,7 @@
         "exponent_schedule": "1 + faceELIEpsilon(slack), strictly below faceTimeExponent(slack)",
         "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/GONEK_MONTGOMERY_KRONECKER_FACE_PORT.md",
         "stronger_donors": [
+          "CanonicalFaceKroneckerLogarithmicLI",
           "CanonicalFaceSlackFiniteScaleLI",
           "CanonicalFaceFiniteScaleLI",
           "CanonicalEffectiveLI"
@@ -277,7 +278,10 @@
         "interval_cost": "8*pi/gap for unscaled zero-ordinate gap",
         "retired_overweak_diagnostic": "CanonicalFaceEntropyLimitedLI",
         "retirement_reason": "An arbitrary unbounded cutoff need not dominate the quantitative Kronecker obstruction range eta^-1 log(N/eta).",
-        "minimality_correction": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FACE_KRONECKER_MINIMALITY_CORRECTION.md"
+        "minimality_correction": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FACE_KRONECKER_MINIMALITY_CORRECTION.md",
+        "carrier": "ZetaCriticalZeroUpToHeight(faceCoreHeight(H)) with faceCoreHeight=T/(1+log T)^3",
+        "gap_scale": "C_r * exp(-T^(1+faceELIEpsilon(r))) using full face height T, not core height U",
+        "tail_payment": "FaceCoreAsymptotics: discarded Fejer mass is o((log T)^2)"
       },
       "stronger_alternate_upper_donor": {
         "name": "CriticalHighShellOffDiagonalLaw",
@@ -394,6 +398,8 @@
     "wa07_pair_rigid_exact_collision_bound": "prepared_source_theorem_body_uncompiled",
     "wa07_pair_carrier_embedding": "prepared_source_partial_bridge_uncompiled",
     "wa07_faceLI_to_upper_pair_rigidity": "prepared_source_theorem_body_uncompiled",
-    "wa07_rigid_exact_collision": "prepared_source_theorem_body_uncompiled"
+    "wa07_rigid_exact_collision": "prepared_source_theorem_body_uncompiled",
+    "wa07_face_core_kronecker_li": "prepared_source_only_uncompiled",
+    "wa07_core_face_to_upper_pair_rigidity": "prepared_source_theorem_body_uncompiled"
   }
 }
