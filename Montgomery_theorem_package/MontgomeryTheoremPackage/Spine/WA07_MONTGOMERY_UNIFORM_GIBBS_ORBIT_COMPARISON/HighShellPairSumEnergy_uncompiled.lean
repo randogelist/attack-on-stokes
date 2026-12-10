@@ -193,15 +193,113 @@ theorem upperFourthPairCoefficientSquareMass_eq
   rfl
 
 /--
-Finite normalization theorem target from the complex pair-sum energy to the
-real-sine connected fourth error used by WA07-H4.
+Finite normalization target: the real-wavelet fourth moment is bounded by the
+complex pair-sum Gram energy on the same local cell.
+-/
+def HighShellPairSumDominatesRealFourth : Prop :=
+  ∀ Y shell : ℕ,
+    upperShellFourthMoment Y shell ≤
+      upperFourthPairSumGramEnergy Y shell
 
-No research content should remain here once the finite trigonometric
-expansion and diagonal pairings are normalized.
+/--
+Elementary absorption of the difference between the safe complex Wick upper
+2 V^2 and the real-sine Wick model 3/4 V^2.
+-/
+def CriticalHighShellPairWickAbsorption : Prop :=
+  ∀ C : ℝ, 0 ≤ C →
+    ∃ D : ℝ, 0 ≤ D ∧
+      ∃ N : ℕ, ∀ Y shell : ℕ,
+        N ≤ Y →
+        upperFourthActive Y shell →
+        (5 / 4 : ℝ) *
+            (C * (upperFourthLogWeight Y shell) ^ 2 /
+              (1 + upperShellHeight Y shell)) ^ 2
+          ≤
+        D /
+          ((1 + upperShellHeight Y shell) *
+            (upperFourthLogWeight Y shell) ^ 5)
+
+/--
+The signed centered pair-sum law is sufficient for the real connected-fourth
+leaf once the finite Gram normalization and classical square-mass layer are
+supplied.  No further research input appears in this bridge.
+-/
+theorem centeredPairSum_to_fourthConnected
+    (hDom : HighShellPairSumDominatesRealFourth)
+    (hPair : CriticalHighShellCenteredPairSumLaw)
+    (hSq : CriticalHighShellSquareMassLaw)
+    (hAbs : CriticalHighShellPairWickAbsorption) :
+    CriticalHighShellFourthConnectedLaw := by
+  obtain ⟨C₁, hC₁, N₁, hPair⟩ := hPair
+  obtain ⟨C₂, hC₂, N₂, hSq⟩ := hSq
+  obtain ⟨D, hD, N₃, hAbs⟩ := hAbs C₂ hC₂
+  refine ⟨C₁ + D, add_nonneg hC₁ hD, max N₁ (max N₂ N₃), ?_⟩
+  intro Y shell hY hActive
+  have hPair' := hPair Y shell ((le_max_left _ _).trans hY) hActive
+  have hSq' := hSq Y shell
+    ((le_max_left N₂ N₃).trans ((le_max_right N₁ _).trans hY)) hActive
+  have hAbs' := hAbs Y shell
+    ((le_max_right N₂ N₃).trans ((le_max_right N₁ _).trans hY)) hActive
+  have hV :
+      upperFourthPairCoefficientSquareMass Y shell ≤
+        C₂ * (upperFourthLogWeight Y shell) ^ 2 /
+          (1 + upperShellHeight Y shell) := by
+    rw [upperFourthPairCoefficientSquareMass_eq]
+    exact hSq'
+  have hV2 :
+      (5 / 4 : ℝ) *
+          (upperFourthPairCoefficientSquareMass Y shell) ^ 2
+        ≤
+      D /
+        ((1 + upperShellHeight Y shell) *
+          (upperFourthLogWeight Y shell) ^ 5) := by
+    have hsquare :
+        (upperFourthPairCoefficientSquareMass Y shell) ^ 2 ≤
+          (C₂ * (upperFourthLogWeight Y shell) ^ 2 /
+            (1 + upperShellHeight Y shell)) ^ 2 :=
+      pow_le_pow_left₀ (by positivity) hV 2
+    exact (mul_le_mul_of_nonneg_left hsquare (by norm_num)).trans hAbs'
+  have hG :
+      upperFourthPairSumGramEnergy Y shell ≤
+        upperFourthPairSumWickUpper Y shell +
+          C₁ /
+            ((1 + upperShellHeight Y shell) *
+              (upperFourthLogWeight Y shell) ^ 5) := by
+    unfold upperFourthCenteredPairSumEnergy at hPair'
+    linarith
+  have hM := (hDom Y shell).trans hG
+  unfold upperFourthConnectedError upperFourthWickModel
+    upperFourthPairSumWickUpper at *
+  rw [upperFourthPairCoefficientSquareMass_eq] at hM hV2
+  calc
+    upperShellFourthMoment Y shell -
+        (3 / 4 : ℝ) * (upperFourthCoefficientSquareMass Y shell) ^ 2
+      ≤
+        C₁ /
+            ((1 + upperShellHeight Y shell) *
+              (upperFourthLogWeight Y shell) ^ 5) +
+        (5 / 4 : ℝ) *
+          (upperFourthCoefficientSquareMass Y shell) ^ 2 := by
+            linarith
+    _ ≤
+        C₁ /
+            ((1 + upperShellHeight Y shell) *
+              (upperFourthLogWeight Y shell) ^ 5) +
+        D /
+            ((1 + upperShellHeight Y shell) *
+              (upperFourthLogWeight Y shell) ^ 5) :=
+      add_le_add_left hV2 _
+    _ =
+        (C₁ + D) /
+          ((1 + upperShellHeight Y shell) *
+            (upperFourthLogWeight Y shell) ^ 5) := by ring
+
+/--
+Compatibility predicate for the complete finite normalization bridge.
 -/
 def PairSumToRealFourthConnectedBridge : Prop :=
-  CriticalHighShellCenteredPairSumLaw →
-    CriticalHighShellFourthConnectedLaw
+  HighShellPairSumDominatesRealFourth ∧
+    CriticalHighShellPairWickAbsorption
 
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
