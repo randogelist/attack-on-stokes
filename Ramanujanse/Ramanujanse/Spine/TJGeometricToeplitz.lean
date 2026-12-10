@@ -107,8 +107,9 @@ theorem TJ_GEOMETRIC_ZERO (m : ℕ) (a : ℕ → ℂ) :
       have hij : i ≠ j := Ne.symm hji
       simp [TJ_ENTRY_ZERO, hij]
     _ = _ := by
-      simp only [TJ_ENTRY_ZERO, if_pos rfl, mul_one]
-      simp only [Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
+      have hdiag : tjEntry (0 : ℂ) i i = 1 := by
+        simp [tjEntry]
+      rw [hdiag, mul_one, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
 
 theorem TJ_UNIT_ENTRY (w : ℂ) (hw : ‖w‖ = 1) (i j : ℕ) :
     tjEntry w i j = (starRingEnd ℂ) (w ^ i) * w ^ j := by

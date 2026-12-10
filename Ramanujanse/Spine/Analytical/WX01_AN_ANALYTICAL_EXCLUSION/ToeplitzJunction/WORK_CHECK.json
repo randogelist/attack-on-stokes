@@ -1,6 +1,6 @@
 {
   "schema": "ramanujanse-toeplitz-native-work-check-v1",
-  "status": "PINNED_CAST_REPAIR_PREPARED_UNVERIFIED",
+  "status": "DIAGNOSTIC_BOUND_REPAIR_PREPARED_UNVERIFIED",
   "sourceBasis": "911145d1ad3fdda9b1d1c88741bb12c77944a86c",
   "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
   "worker": "leaner-e-01",
@@ -35,25 +35,27 @@
   "nativeWorkPass": false,
   "finalCertification": false,
   "repair": {
-    "previousSource": "c4929a2bef4b983904952deb15e9848191b8079c",
-    "previousRequest": "ramanujanse-toeplitz-c4929a2b-e01-r4",
+    "previousSource": "d9db2a3a0231015718bba04f628b074e0fc0e23b",
+    "previousRequest": "ramanujanse-toeplitz-d9db2a3a-e01-r5",
     "worker": "leaner-e-01",
-    "previousState": "UNKNOWN",
-    "previousNativeExitStatus": "UNKNOWN",
-    "compilerFailureLinesAvailable": false,
-    "evidenceOrigin": "STATIC_INSPECTION_OF_IDENTICAL_CAST_PATTERN_TO_R3_REPORTED_ERRORS",
-    "classification": "Source-supported downstream cast correction; no R4 failure diagnosis claimed",
-    "module": "Ramanujanse.Spine.TJArithmeticGap",
-    "theorem": "TJ_PAIR_MOMENT_REAL",
+    "previousState": "FINISHED",
+    "previousNativeExitStatus": 1,
+    "evidenceOrigin": "OPERATOR_SUPPLIED_REQUEST_BOUND_NATIVE_DIAGNOSTICS",
+    "compilerFailureLinesAvailable": true,
+    "module": "Ramanujanse.Spine.TJGeometricToeplitz",
+    "theorem": "TJ_GEOMETRIC_ZERO",
+    "errorLines": [
+      109
+    ],
     "changes": [
       {
-        "line": 189,
-        "previous": "  rw [TJ_PAIR_POWER_TRACE, Complex.mul_conj'] <;> simp",
-        "replacement": "  rw [TJ_PAIR_POWER_TRACE, Complex.mul_conj', ← Complex.ofReal_pow, Complex.ofReal_re]",
-        "reason": "The prior rw produces the same real part of a complex power of a real cast as the two reported R3 errors. Explicit reverse ofReal_pow followed by ofReal_re."
+        "line": 110,
+        "previous": "      simp only [TJ_ENTRY_ZERO, if_pos rfl, mul_one]\n      simp only [Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]",
+        "replacement": "      have hdiag : tjEntry (0 : ℂ) i i = 1 := by\n        simp [tjEntry]\n      rw [hdiag, mul_one, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]",
+        "reason": "Prove the diagonal entry directly from tjEntry before reducing the product; avoids the residual if True then 1 else 0."
       }
     ],
-    "geometricAndTerminalModulesUnchanged": true,
+    "otherModulesUnchanged": true,
     "statementChanges": false
   },
   "repairHistory": [
@@ -261,6 +263,28 @@
         }
       ],
       "downstreamModulesUnchanged": true,
+      "statementChanges": false
+    },
+    {
+      "previousSource": "c4929a2bef4b983904952deb15e9848191b8079c",
+      "previousRequest": "ramanujanse-toeplitz-c4929a2b-e01-r4",
+      "worker": "leaner-e-01",
+      "previousState": "UNKNOWN",
+      "previousNativeExitStatus": "UNKNOWN",
+      "compilerFailureLinesAvailable": false,
+      "evidenceOrigin": "STATIC_INSPECTION_OF_IDENTICAL_CAST_PATTERN_TO_R3_REPORTED_ERRORS",
+      "classification": "Source-supported downstream cast correction; no R4 failure diagnosis claimed",
+      "module": "Ramanujanse.Spine.TJArithmeticGap",
+      "theorem": "TJ_PAIR_MOMENT_REAL",
+      "changes": [
+        {
+          "line": 189,
+          "previous": "  rw [TJ_PAIR_POWER_TRACE, Complex.mul_conj'] <;> simp",
+          "replacement": "  rw [TJ_PAIR_POWER_TRACE, Complex.mul_conj', ← Complex.ofReal_pow, Complex.ofReal_re]",
+          "reason": "The prior rw produces the same real part of a complex power of a real cast as the two reported R3 errors. Explicit reverse ofReal_pow followed by ofReal_re."
+        }
+      ],
+      "geometricAndTerminalModulesUnchanged": true,
       "statementChanges": false
     }
   ]
