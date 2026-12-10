@@ -13,12 +13,17 @@ namespace WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 /--
 Core height for the direct positive-face Kronecker route.
 
-The denominator is asymptotic to log(T)^2, so the discarded reciprocal-zero
-mass between U and T is only O(log T log log T)=o(log^2 T).
+Use U=T*exp(-sqrt(log T)). Then
+
+  log U = log T - sqrt(log T),
+
+so the discarded reciprocal-zero mass is only O((log T)^(3/2))=o(log^2 T),
+while the number of core coordinates is smaller by the stretched-log factor
+exp(-sqrt(log T)).
 -/
 def faceCoreHeight (H : ℕ) : ℝ :=
   faceHeight H /
-    (1 + |Real.log (faceHeight H)|) ^ 2
+    Real.exp (Real.sqrt (Real.log (faceHeight H)))
 
 /--
 Only logarithmically growing integer coefficients are requested on the core
@@ -70,7 +75,8 @@ def FaceCoreToFullDefectBridge : Prop :=
 /--
 Core small-divisor law tailored to one fixed critical-time slack.
 
-Only zeros up to U=T/log^2(T) and coefficients of size O(log T) occur.
+Only zeros up to U=T*exp(-sqrt(log T)) and coefficients of size O(log T)
+occur.
 The gap exponent is evaluated at the smaller core height U.
 -/
 def CanonicalFaceCoreLogarithmicLI : Prop :=
