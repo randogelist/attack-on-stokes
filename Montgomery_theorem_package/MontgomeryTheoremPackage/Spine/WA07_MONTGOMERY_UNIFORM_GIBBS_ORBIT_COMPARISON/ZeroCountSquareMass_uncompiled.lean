@@ -103,9 +103,6 @@ theorem packetCount_coefficientBound_to_squareMass
           field_simp [hh.ne']
           nlinarith [hL]
 
-end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
-end Spine
-end MontgomeryTheoremPackage
 
 /--
 Consequently the only classical input needed for square mass is the coarse
@@ -116,3 +113,7 @@ theorem packetCount_to_squareMass
     CriticalHighShellSquareMassLaw :=
   packetCount_coefficientBound_to_squareMass
     hCount criticalHighShellCoefficientBound
+
+end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+end Spine
+end MontgomeryTheoremPackage
