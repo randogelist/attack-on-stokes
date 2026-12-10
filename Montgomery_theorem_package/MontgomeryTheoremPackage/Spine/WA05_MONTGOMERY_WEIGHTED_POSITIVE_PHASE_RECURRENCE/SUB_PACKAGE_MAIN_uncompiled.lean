@@ -31,6 +31,30 @@ def Holds : Prop :=
           (positiveFaceWeightedPacket H).positiveDefect t ≤
             ε * (faceLogScale H) ^ 2
 
+/--
+Wider, optimized WA05 witness interface.
+
+The lower endpoint sqrt(Y) is enough to force the same critical logarithmic
+time exponent, while the upper endpoint 2Y+1 contains both the historical
+translated-block witness and the central-prefix witnesses produced by the
+Lamzouri large-deviation argument.
+-/
+def OptimizedHolds : Prop :=
+  ∀ slack : ℕ,
+    ∀ ε : ℝ, 0 < ε →
+      ∃ N : ℕ, ∀ H : ℕ,
+        N ≤ H →
+        positiveFaceActive H →
+        ∃ t : ℝ,
+          Real.sqrt (faceBlockY slack H) < t ∧
+          t < 2 * faceBlockY slack H + 1 ∧
+          (positiveFaceWeightedPacket H).positiveDefect t ≤
+            ε * (faceLogScale H) ^ 2
+
+/-- Optimized public semantic name; the historical `Holds` remains source-compatible. -/
+abbrev WA_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE_OPTIMIZED : Prop :=
+  OptimizedHolds
+
 /-- Compatibility name for the exact WA05 interface. -/
 abbrev WA_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE : Prop :=
   Holds
