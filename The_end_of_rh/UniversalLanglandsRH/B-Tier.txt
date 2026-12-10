@@ -75,7 +75,8 @@ the realization is cuspidal on GL_dim. This is the strong Artin
 component. The trivial representation realizes the relevant zeta.
 For irreducible pure motives include the corresponding normalized
 reciprocity statement; reducible objects use the prescribed sums.
-R4. All relevant constituent nontrivial zeros are covered in U.
+R4. All nontrivial zeros of the genuine standard family G, including
+all relevant constituents of the realizations, are covered in U.
 For an endpoint using uncompleted strip zeros, give the exact
 completion/zero readout, including any exceptional gamma cancellation.
 No pole is hidden by a change of zero predicate.
@@ -146,7 +147,7 @@ functions are holomorphic on S by UL-CL01, so orders add without negative
 contributions there. R4 transports that zero to U; Z gives Re(ρ)=1/2.
 Use the prescribed completion readout for finite-part endpoints.
 
-UL-AX03 (GRAND_HE​​CKE_DESCENT). Exact coverage of the genuine standard
+UL-AX03 (GRAND_HECKE_DESCENT). Exact coverage of the genuine standard
 automorphic family gives Grand RH. A unitary Hecke character is a GL_1
 automorphic representation, hence the covered general Hecke GRH follows.
 No Dedekind-to-general-Hecke implication is asserted: finite-order and
@@ -244,8 +245,8 @@ Ramanujan alone => URH is asserted.
 6. COMPLETE DOWNWARD GRAPH (LOGICAL, NOT PHYSICAL FOLDERS)
 ---------------------------------------------------------
 ULRH
-  |-- Z + R -> Universal RH
-  |             |-- Grand RH -> general Hecke GRH -> Dedekind RH
+  |-- Z -> Universal RH
+  |    + R      |-- Grand RH -> general Hecke GRH -> Dedekind RH
   |             |                                   |-- Galois
   |             |                                   |   -> abelian
   |             |                                   |   -> Dirichlet GRH
@@ -255,8 +256,9 @@ ULRH
   |             |                                       -> Artin RH (orders)
   |             |-- covered motivic RH
   |-- R3 -> strong Artin realization -> Artin holomorphy
-  |-- F + CL04 -> unramified Ramanujan
-                  -> spherical archimedean rib (separate local input)
+  |-- F + CL04 -> unramified finite-place Ramanujan
+  |-- F + CL04 + CL05 (archimedean compatibility)
+                  -> spherical archimedean Ramanujan
                   -> Selberg 1/4 (covered congruence cusp spectrum)
 
 There are direct covered specializations as well as the displayed
