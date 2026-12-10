@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.29.0",
+  "version": "3.30.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -402,14 +402,17 @@
         "ClassicalZeroCountPort",
         "CriticalZeroSupportToHighShellSquareMass",
         "DiniPairSumToActualWA04Port",
-        "UpperFourthTerminalIndexExists",
         "CriticalZeroSupportToFaceCoreLimits",
         "QuantitativeChenFaceCoreCompatiblePort",
         "ChenFixedBudgetChoice",
         "ChenLocalizationFitsFaceBlock",
-        "FaceLowerCriticalScaleCalibrationCofinal",
-        "FaceNegativeTripleCriticalScaleCalibrationCofinal",
         "Li81SplineTwoFaceReceiver"
+      ],
+      "theoremic_now": [
+        "UpperFourthTerminalIndexExists via upperFourthTerminalIndexExists",
+        "FaceLowerCriticalScaleCalibrationCofinal via faceLowerCriticalScaleCalibrationCofinal",
+        "FaceNegativeTripleCriticalScaleCalibrationCofinal via faceNegativeTripleCriticalScaleCalibrationCofinal",
+        "ChenFixedBudgetErrorAntitone via chenFixedBudgetErrorAntitone"
       ],
       "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryDiniDiagonalCapstone_uncompiled.lean"
     }
@@ -497,6 +500,10 @@
     "wa07_h4_dini_pair_sum": "prepared_source_only_uncompiled",
     "wa07_face_diagonal_cofinal": "prepared_source_only_uncompiled",
     "wa07_cofinal_slack_prime_receivers": "prepared_source_theorem_bodies_uncompiled",
-    "wa07_dini_diagonal_capstone": "prepared_source_theorem_body_uncompiled"
+    "wa07_dini_diagonal_capstone": "prepared_source_theorem_body_uncompiled",
+    "wa07_upper_terminal_index": "prepared_theorem_body_uncompiled",
+    "wa07_positive_cofinal_scale": "prepared_theorem_body_uncompiled",
+    "wa07_negative_cofinal_scale": "prepared_theorem_body_uncompiled",
+    "wa07_dini_diagonal_support_external_fields": 8
   }
 }
