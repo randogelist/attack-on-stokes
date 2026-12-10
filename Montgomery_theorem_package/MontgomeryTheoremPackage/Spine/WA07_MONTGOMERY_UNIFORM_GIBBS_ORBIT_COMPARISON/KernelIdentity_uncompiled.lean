@@ -165,9 +165,6 @@ theorem upperFourthCellKernel_re_eq
   simp [Complex.exp_ofReal_mul_I_re]
   ring
 
-end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
-end Spine
-end MontgomeryTheoremPackage
 
 /--
 The finite fourth-pair expansion is exact for every canonical bandlimited
@@ -246,3 +243,7 @@ theorem centeredPairSumLaw_to_fourthConnected
     CriticalHighShellFourthConnectedLaw :=
   centeredPairSum_to_fourthConnected
     highShellPairSumDominatesRealFourth hPair hSq hAbs
+
+end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+end Spine
+end MontgomeryTheoremPackage
