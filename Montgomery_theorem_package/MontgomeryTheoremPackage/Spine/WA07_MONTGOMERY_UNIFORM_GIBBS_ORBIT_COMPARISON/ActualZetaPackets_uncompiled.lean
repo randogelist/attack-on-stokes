@@ -133,9 +133,8 @@ theorem zetaSinePacket_frequency_pos
     0 < (zetaSinePacketUpToHeight T sineCoeff).frequency i := by
   unfold zetaSinePacketUpToHeight
   dsimp
-  let e := Fintype.equivFin (ZetaCriticalOccurrenceUpToHeight T)
-  change 0 < occurrenceOrdinate (e.symm i)
-  exact (e.symm i).1.property.2.2.1
+  let e := criticalZeroEquivFin T
+  exact (e.symm i).property.2.2.1
 
 theorem zetaSinePacket_frequency_le
     (T : ℝ) (sineCoeff : ℝ → ℝ)
@@ -143,9 +142,8 @@ theorem zetaSinePacket_frequency_le
     (zetaSinePacketUpToHeight T sineCoeff).frequency i ≤ T := by
   unfold zetaSinePacketUpToHeight
   dsimp
-  let e := Fintype.equivFin (ZetaCriticalOccurrenceUpToHeight T)
-  change occurrenceOrdinate (e.symm i) ≤ T
-  exact (e.symm i).1.property.2.2.2
+  let e := criticalZeroEquivFin T
+  exact (e.symm i).property.2.2.2
 
 def signFlip (negative : Bool) (x : ℝ) : ℝ :=
   match negative with
