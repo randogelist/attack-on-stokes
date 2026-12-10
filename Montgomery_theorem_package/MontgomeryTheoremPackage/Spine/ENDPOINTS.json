@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.18.0",
+  "version": "3.19.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -213,29 +213,32 @@
         }
       },
       "face_sector": {
-        "status": "open_entropy_limited_face_donor_identified",
-        "donor": "CanonicalFaceEntropyLimitedLI",
+        "status": "open_logarithmic_kronecker_face_donor_identified",
+        "donor": "CanonicalFaceKroneckerLogarithmicLI",
         "schedule": "epsilon_r=1/[2(r+2)]; log X=T^(1+1/(r+1)); tilt ~ T/log T",
         "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ELI_FACE_DONOR.md",
-        "note": "ELI is unproved; this does not discharge WA07 unconditionally.",
-        "donor_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceEntropyLimitedLI_uncompiled.lean",
-        "transport_target": "EntropyLimitedLIToPositiveFaceRecurrence",
-        "transport_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceEffectiveLITransport_uncompiled.lean",
+        "note": "Full MGF comparison is no longer needed in the narrowest face route.",
+        "donor_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceKroneckerLogarithmicLI_uncompiled.lean",
+        "transport_target": "KroneckerLogarithmicLIToPositiveFaceRecurrence",
+        "transport_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceKroneckerTransport_uncompiled.lean",
         "slack_arithmetic_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceSlackArithmetic_uncompiled.lean",
-        "coefficient_budget": "sqrt(criticalZeroCoordinateCount(T))",
+        "coefficient_budget": "ceil(eta^(-1)*log((N(T)+2)/eta)) = O_eta(log N(T))",
         "bounded_coefficient_note": "Fixed bounded coefficients are insufficient for Lamzouri's sharp lower method.",
         "transport_note": "Direct quantitative Kronecker/torus-box bridge; only an unbounded coefficient cutoff with negligible Fourier entropy is required.",
         "stronger_donor": "CanonicalEffectiveLI",
         "stronger_donor_implication": "CanonicalEffectiveLI -> CanonicalFaceFiniteScaleLI -> CanonicalFaceSlackFiniteScaleLI",
         "exponent_schedule": "1 + faceELIEpsilon(slack), strictly below faceTimeExponent(slack)",
-        "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FACE_FINITE_SCALE_KRONECKER.md",
+        "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/GONEK_MONTGOMERY_KRONECKER_FACE_PORT.md",
         "stronger_donors": [
+          "CanonicalFaceEntropyLimitedLI",
           "CanonicalFaceSlackFiniteScaleLI",
           "CanonicalFaceFiniteScaleLI",
           "CanonicalEffectiveLI"
         ],
         "stronger_chain": "CanonicalEffectiveLI -> CanonicalFaceFiniteScaleLI -> CanonicalFaceSlackFiniteScaleLI + SquareRootFaceScheduleFacts -> CanonicalFaceEntropyLimitedLI",
-        "minimal_entropy_condition": "N(H)*log(2Q(H)+1)=o(T^(faceTimeExponent(slack))) for some Q(H)->infinity"
+        "minimal_entropy_condition": "N(H)*log(2Q(H)+1)=o(T^(faceTimeExponent(slack))) for some Q(H)->infinity",
+        "literature_port": "QuantitativeKroneckerFacePort",
+        "interval_cost": "8*pi/gap for unscaled zero-ordinate gap"
       },
       "stronger_alternate_upper_donor": {
         "name": "CriticalHighShellOffDiagonalLaw",
@@ -311,6 +314,10 @@
     "wa07_h4_literal_prime_aggregate": "prepared_source_only_uncompiled",
     "wa07_h4_distinct_repeated_split": "prepared_source_only_uncompiled",
     "wa07_face_entropy_limited_li": "prepared_source_only_uncompiled",
-    "wa07_face_entropy_kronecker_transport": "b_tier_bridge_target_open"
+    "wa07_face_entropy_kronecker_transport": "b_tier_bridge_target_open",
+    "wa07_face_logarithmic_kronecker_li": "prepared_source_only_uncompiled",
+    "wa07_face_phase_geometry": "prepared_source_only_uncompiled",
+    "wa07_face_mass_upper": "prepared_source_only_uncompiled",
+    "wa07_face_kronecker_transport": "prepared_source_assembly_uncompiled"
   }
 }
