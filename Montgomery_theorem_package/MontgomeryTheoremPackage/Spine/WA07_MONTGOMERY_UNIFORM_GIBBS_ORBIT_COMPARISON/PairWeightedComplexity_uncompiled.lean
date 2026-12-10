@@ -264,6 +264,33 @@ def WeightedNonzeroMixingBound : Prop :=
 def WeightedPairComplexityControlsCenteredEnergy : Prop :=
   WeightedCollisionEnergyBound ∧ WeightedNonzeroMixingBound
 
+/-- The weighted pair complexity directly controls the centered pair energy. -/
+theorem centeredPairEnergy_le_weightedPairComplexity
+    (Y shell : ℕ) :
+    upperFourthCenteredPairSumEnergy Y shell ≤
+      upperFourthWeightedPairComplexity Y shell := by
+  have hExact := weightedCollisionEnergyBound Y shell
+  have hMixAbs := weightedNonzeroMixingBound Y shell
+  have hMix :
+      upperFourthNonzeroPairMixingEnergy Y shell ≤
+        upperFourthWeightedSchurComplexity Y shell :=
+    (le_abs_self _).trans hMixAbs
+  have hWick : 0 ≤ upperFourthPairSumWickUpper Y shell := by
+    unfold upperFourthPairSumWickUpper
+    positivity
+  rw [upperFourthCenteredPairSumEnergy_eq_excess_add_mixing]
+  unfold upperFourthExactCollisionExcess upperFourthWeightedPairComplexity
+  calc
+    upperFourthExactPairCollisionEnergy Y shell -
+          upperFourthPairSumWickUpper Y shell +
+        upperFourthNonzeroPairMixingEnergy Y shell
+      ≤ upperFourthExactPairCollisionEnergy Y shell +
+          upperFourthNonzeroPairMixingEnergy Y shell := by
+            linarith
+    _ ≤ upperFourthWeightedCollisionComplexity Y shell +
+          upperFourthWeightedSchurComplexity Y shell :=
+      add_le_add hExact hMix
+
 /--
 Normalized weighted-complexity factor at one shell.
 
