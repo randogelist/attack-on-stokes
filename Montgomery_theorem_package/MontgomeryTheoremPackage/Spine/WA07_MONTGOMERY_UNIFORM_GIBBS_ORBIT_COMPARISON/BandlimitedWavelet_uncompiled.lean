@@ -196,6 +196,21 @@ def UpperFourthGroupedCoefficientIdentity : Prop :=
           (analyticOrderNatAt riemannZeta s.1 : ℝ) *
             upperFourthWaveletBaseCoefficient Y shell s.1.im
 
+/-- The actual packet constructor supplies the grouped coefficient identity. -/
+theorem upperFourthGroupedCoefficientIdentity :
+    UpperFourthGroupedCoefficientIdentity := by
+  intro Y shell i
+  let h := upperShellHeight Y shell
+  let T := 2 * h
+  let e := criticalZeroEquivFin T
+  let s : ZetaCriticalZeroUpToHeight T := e.symm i
+  refine ⟨s, ?_, ?_⟩
+  · unfold upperFourthWaveletPacket zetaSinePacketUpToHeight
+    dsimp [h, T, e, s]
+  · unfold upperFourthWaveletPacket zetaSinePacketUpToHeight
+      upperFourthWaveletBaseCoefficient
+    dsimp [h, T, e, s]
+
 /-- Squared coefficient mass of the canonical fixed-fourth wavelet packet. -/
 def upperFourthCoefficientSquareMass (Y shell : ℕ) : ℝ :=
   ∑ i : Fin (upperFourthWaveletPacket Y shell).n,
