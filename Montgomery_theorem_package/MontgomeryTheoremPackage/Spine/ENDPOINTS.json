@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -123,9 +123,10 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/CRITICAL_MOVING_WICK_DONOR.md",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_F_POSITIVE_FACE/B-Tier.txt",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H_CRITICAL_HIGH_SHELL_OFF_DIAGONAL/B-Tier.txt",
-      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthMoment_uncompiled.lean"
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthMoment_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthCorrelation_uncompiled.lean"
     ],
-    "open_leaf": "WA07-H4_FIXED_FOURTH_MOMENT_LOG_SAVING",
+    "open_leaf": "WA07-H4_CONNECTED_FOURTH_LOG_SAVING",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -134,19 +135,24 @@
     "note": "Directional comparison only; unused reverse pressure bounds are not assumed.",
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellFourthMomentLaw",
+    "equivalent_open_leaf": "CriticalHighShellFourthConnectedLaw",
     "normal_form": "canonical Bessel-vector Rayleigh quotient has directional o(scale) logarithmic loss on every active request",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H4",
         "status": "open_research_leaf",
-        "name": "FIXED_FOURTH_MOMENT_LOG_SAVING",
-        "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthMoment_uncompiled.lean",
-        "b_tier_derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H_FIXED_FOURTH_WAVELET/B-Tier.txt",
-        "exact_target": "CriticalHighShellFourthMomentLaw",
+        "name": "CONNECTED_FOURTH_LOG_SAVING",
+        "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthCorrelation_uncompiled.lean",
+        "exact_target": "CriticalHighShellFourthConnectedLaw",
         "fixed_order": 4,
-        "log_saving": "power 5 in the current canonical source",
-        "note": "Local Fourier reproduction converts this fixed fourth-moment saving into summable dyadic suprema. The previous k_h~log(Yh) off-diagonal law is stronger and retained only as an alternate donor."
+        "downstream": [
+          "CriticalHighShellSquareMassLaw [classical zero-count port]",
+          "CriticalHighShellWickAbsorption [elementary theoremic]",
+          "CriticalHighShellFourthMomentLaw",
+          "local reproduction",
+          "WA04"
+        ],
+        "note": "The only research term is the signed connected fourth discrepancy. Matched/Wick mass and coefficient square-mass are separated from the research leaf."
       },
       "face_sector": {
         "status": "conditional_donor_identified",
@@ -203,6 +209,7 @@
     "wa07_face_fixed_slack": "prepared_source_only_uncompiled",
     "wa07_face_eli_donor": "b_tier_conditional_literature_route",
     "wa07_multiplicity_grouping": "corrected_to_distinct_zero_coordinates",
-    "wa07_high_shell_fourth_moment": "prepared_source_only_uncompiled"
+    "wa07_high_shell_fourth_moment": "prepared_source_only_uncompiled",
+    "wa07_high_shell_connected_fourth": "prepared_source_only_uncompiled"
   }
 }
