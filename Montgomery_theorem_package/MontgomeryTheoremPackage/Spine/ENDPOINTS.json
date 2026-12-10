@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.21.0",
+  "version": "3.22.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -264,13 +264,13 @@
         "clean_explicit_bound": "C/[h log^4(h) (log log h)^4]"
       },
       "face_sector": {
-        "status": "conditional_core_effective_li_donor_identified",
-        "donor": "CanonicalFaceCoreEffectiveLI",
+        "status": "open_cofinal_character_aih_donor_identified",
+        "donor": "CanonicalFaceCofinalAIHRoot",
         "schedule": "epsilon_r=1/[2(r+2)]; log X=T^(1+1/(r+1)); tilt ~ T/log T",
         "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ELI_FACE_DONOR.md",
         "note": "Full MGF comparison is no longer needed in the narrowest face route.",
-        "donor_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreKronecker_uncompiled.lean",
-        "transport_target": "CoreEffectiveLIToCorePhaseHit",
+        "donor_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreAIH_uncompiled.lean",
+        "transport_target": "ProfileCofinalAIHToSharpFaceHit",
         "transport_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceKroneckerTransport_uncompiled.lean",
         "slack_arithmetic_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceSlackArithmetic_uncompiled.lean",
         "coefficient_budget": "criticalZeroCoordinateCount(U), with U=core height",
@@ -281,12 +281,11 @@
         "exponent_schedule": "1 + faceELIEpsilon(slack) on the core height U",
         "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FACE_CORE_KRONECKER.md",
         "stronger_donors": [
-          "CanonicalFaceEntropyLimitedLI",
-          "CanonicalFaceSlackFiniteScaleLI",
-          "CanonicalFaceFiniteScaleLI",
+          "CanonicalFaceCofinalProfileEffectiveLIRoot",
+          "CanonicalFaceCoreEffectiveLI",
           "CanonicalEffectiveLI"
         ],
-        "stronger_chain": "CanonicalEffectiveLI + FaceCoreHeightEventuallyTwo -> CanonicalFaceCoreEffectiveLI",
+        "stronger_chain": "full ELI -> cofinal profile ELI -> character AIH -> sharp face hit -> cofinal WA05",
         "minimal_entropy_condition": "N(H)*log(2Q(H)+1)=o(T^(faceTimeExponent(slack))) for some Q(H)->infinity",
         "literature_port": "QuantitativeKroneckerFacePort",
         "interval_cost": "8*pi/gap for unscaled zero-ordinate gap",
@@ -325,7 +324,11 @@
           "CanonicalFaceEntropyLimitedLI",
           "CanonicalFaceSlackFiniteScaleLI"
         ],
-        "exploratory_note": "These smaller coefficient-budget laws are not active donors until a quantitative phase-box/Kronecker theorem is proved with the required dimension and cutoff dependence."
+        "exploratory_note": "These smaller coefficient-budget laws are not active donors until a quantitative phase-box/Kronecker theorem is proved with the required dimension and cutoff dependence.",
+        "receiver": "cofinalAIHRoot_to_WA05",
+        "semantic_description": "cofinal finite-character approximate independence on one log-full/height-negligible core profile",
+        "eli_to_aih_reduction": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FACE_ELI_TO_AIH_REDUCTION.md",
+        "core_tail": "theoremic B-Tier from MONTGOMERY_ZERO_MASS_CONSTANT; finite core/full defect bridge source-prepared"
       },
       "stronger_alternate_upper_donor": {
         "name": "CriticalHighShellOffDiagonalLaw",
@@ -537,6 +540,9 @@
     "wa07_upper_orbit_functional_specialization": "prepared_source_only_uncompiled",
     "wa07_face_core_tail_bridge": "theoremic_source_prepared",
     "wa07_face_core_effective_li": "prepared_source_only_uncompiled",
-    "wa07_face_logarithmic_li": "exploratory_not_proven_sufficient"
+    "wa07_face_logarithmic_li": "exploratory_not_proven_sufficient",
+    "wa07_face_character_aih": "prepared_source_only_uncompiled",
+    "wa07_face_aih_to_wa05": "source_theorem_receiver_prepared",
+    "wa07_orbit_functional_family_index": "corrected_to_arbitrary_asymptotic_index_type"
   }
 }
