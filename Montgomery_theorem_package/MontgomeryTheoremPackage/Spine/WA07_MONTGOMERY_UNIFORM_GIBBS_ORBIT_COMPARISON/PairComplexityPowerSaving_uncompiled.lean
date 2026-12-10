@@ -7,30 +7,46 @@ namespace MontgomeryTheoremPackage
 namespace Spine
 namespace WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 
-/-- Combined exact-collision and off-diagonal Schur complexity. -/
-noncomputable def upperFourthPairComplexity (Y shell : ℕ) : ℝ :=
-  (upperFourthCollisionMultiplicity Y shell : ℝ) +
-    upperFourthNonzeroSchurRow Y shell
+/--
+One explicit pair-complexity witness: exact collision multiplicity plus an
+absolute off-diagonal Schur-row bound.
+-/
+structure PairComplexityWitness (Y shell : ℕ) where
+  schur : ℝ
+  schurBound : NonzeroSchurRowBoundAt Y shell schur
 
-/-- Finite algebra target: combined pair complexity controls centered energy. -/
-def PairComplexityControlsCenteredEnergy : Prop :=
-  NonzeroMixingSchurBound ∧
-  ∀ Y shell : ℕ,
-    upperFourthCenteredPairSumEnergy Y shell ≤
-      upperFourthPairComplexity Y shell *
-        (upperFourthPairCoefficientSquareMass Y shell) ^ 2
+noncomputable def PairComplexityWitness.value
+    {Y shell : ℕ} (W : PairComplexityWitness Y shell) : ℝ :=
+  (upperFourthCollisionMultiplicity Y shell : ℝ) + W.schur
+
+theorem PairComplexityWitness.value_nonneg
+    {Y shell : ℕ} (W : PairComplexityWitness Y shell) :
+    0 ≤ W.value := by
+  unfold PairComplexityWitness.value
+  exact add_nonneg (by positivity) W.schurBound.1
 
 /--
-Single sign-free structured upper donor: any fixed power saving over linear
-growth of the combined pair complexity.
+Finite algebra target: combined pair complexity controls centered energy.
+-/
+def PairComplexityControlsCenteredEnergy : Prop :=
+  NonzeroMixingSchurBound ∧
+  ∀ Y shell : ℕ, ∀ W : PairComplexityWitness Y shell,
+    upperFourthCenteredPairSumEnergy Y shell ≤
+      W.value * (upperFourthPairCoefficientSquareMass Y shell) ^ 2
+
+/--
+Single sign-free structured upper donor. For every active shell, choose one
+Schur-row witness so that collision multiplicity plus Schur mass has a fixed
+power saving over linear growth.
 -/
 def CriticalHighShellPairComplexityPowerSaving : Prop :=
   ∃ δ C : ℝ, 0 < δ ∧ 0 ≤ C ∧
     ∃ N : ℕ, ∀ Y shell : ℕ,
       N ≤ Y →
       upperFourthActive Y shell →
-      upperFourthPairComplexity Y shell ≤
-        C * Real.rpow (1 + upperShellHeight Y shell) (1 - δ)
+      ∃ W : PairComplexityWitness Y shell,
+        W.value ≤
+          C * Real.rpow (1 + upperShellHeight Y shell) (1 - δ)
 
 /-- Theoremic asymptotic bridge target. -/
 def PairComplexityPowerSavingToExactPairDini : Prop :=
