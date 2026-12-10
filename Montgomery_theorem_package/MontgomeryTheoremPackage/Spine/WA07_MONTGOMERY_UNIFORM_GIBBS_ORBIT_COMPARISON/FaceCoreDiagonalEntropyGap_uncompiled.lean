@@ -206,6 +206,68 @@ theorem chenEntropyGap_to_positiveFaceCofinalRecurrence
   rw [positiveDefect_eq_core_add_tail]
   linarith
 
+/--
+The stronger exponential diagonal law supplies the exact entropy-gap law once
+the classical localization asymptotic is available.
+-/
+theorem diagonalSmallDivisor_to_entropyGap
+    (Z : CriticalZeroCountSupport)
+    (hFits : ChenLocalizationFitsFaceBlock)
+    (hDiag : CanonicalFaceCoreDiagonalCofinalSmallDivisor) :
+    CanonicalFaceCoreDiagonalEntropyGap := by
+  intro slack₀ M₀ hM₀
+  obtain ⟨slack, hslack, M, hM, C, hC, N₀, hDiagH⟩ :=
+    hDiag slack₀ M₀ hM₀
+  let gap : ℕ → ℝ := fun H =>
+    C * Real.exp
+      (-(Real.rpow (faceHeight H)
+        (1 + faceELIEpsilon slack)))
+  refine ⟨slack, hslack, M, hM, gap, ?_, ?_⟩
+  · refine ⟨N₀, ?_⟩
+    intro H hH
+    obtain ⟨hCompat, hGap⟩ := hDiagH H hH
+    refine ⟨?_, hCompat, ?_⟩
+    · dsimp [gap]
+      positivity
+    · intro k hk hnonzero
+      dsimp [gap]
+      exact hGap k hk hnonzero
+  · intro ε hε
+    let cLoc : ℝ := Real.pi ^ 3 / 2
+    have hcLoc : 0 < cLoc := by
+      dsimp [cLoc]
+      positivity
+    have hMone : 1 ≤ M := hM₀.trans hM
+    obtain ⟨N, hN⟩ :=
+      hFits Z 1 (by norm_num) slack M hMone C hC
+        (4 * cLoc * ε) (by positivity)
+    refine ⟨N, ?_⟩
+    intro H hH
+    have hh := hN H hH
+    dsimp [cLoc, gap] at hh ⊢
+    have hc : 0 < Real.pi ^ 3 / 2 := by positivity
+    have hnon :
+        0 ≤
+          ((M : ℝ) ^
+            (criticalZeroCoordinateCount (faceCoreHeight H))) /
+          (faceBlockY slack H *
+            (C * Real.exp
+              (-(Real.rpow (faceHeight H)
+                (1 + faceELIEpsilon slack))))) := by
+      positivity
+    have hscaled :
+        (Real.pi ^ 3 / 2) *
+          (((M : ℝ) ^
+            (criticalZeroCoordinateCount (faceCoreHeight H))) /
+          (faceBlockY slack H *
+            (C * Real.exp
+              (-(Real.rpow (faceHeight H)
+                (1 + faceELIEpsilon slack)))))) ≤
+          (Real.pi ^ 3 / 2) * ε := by
+      simpa [mul_assoc, mul_left_comm, mul_comm] using hh
+    exact (mul_le_mul_left hc).mp hscaled
+
+
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
 end MontgomeryTheoremPackage
