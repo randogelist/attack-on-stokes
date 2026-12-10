@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.9.0",
+  "version": "3.10.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -124,7 +124,11 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_F_POSITIVE_FACE/B-Tier.txt",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H_CRITICAL_HIGH_SHELL_OFF_DIAGONAL/B-Tier.txt",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthMoment_uncompiled.lean",
-      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthCorrelation_uncompiled.lean"
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthCorrelation_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/BandlimitedWavelet_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellPairSumEnergy_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_CONNECTED_FOURTH/B-Tier.txt",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_ZERO_ENERGY_LOG_GAP.md"
     ],
     "open_leaf": "WA07-H4_CONNECTED_FOURTH_LOG_SAVING",
     "source_status": "prepared_uncompiled",
@@ -141,20 +145,15 @@
       "upper_sector": {
         "id": "WA07-H4",
         "status": "open_research_leaf",
-        "name": "CONNECTED_FOURTH_LOG_SAVING",
+        "name": "BANDLIMITED_CONNECTED_FOURTH_LOG_SAVING",
         "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthCorrelation_uncompiled.lean",
         "exact_target": "CriticalHighShellFourthConnectedLaw",
-        "fixed_order": 4,
-        "downstream": [
-          "CriticalHighShellSquareMassLaw [classical zero-count port]",
-          "CriticalHighShellWickAbsorption [elementary theoremic]",
-          "CriticalHighShellFourthMomentLaw",
-          "local reproduction",
-          "WA04"
-        ],
-        "note": "The only research term is the signed connected fourth discrepancy. Matched/Wick mass and coefficient square-mass are separated from the research leaf.",
-        "b_tier_derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_CONNECTED_FOURTH/B-Tier.txt",
-        "current_literature_bridge": "fixed-order short-interval Gowers + exact weighted connected-fourth transport"
+        "carrier": "upperFourthWaveletPacket",
+        "active_range": "upperFourthActive: h < exp(Y/2)*Y^2",
+        "pair_sum_donor": "CriticalHighShellCenteredPairSumLaw",
+        "prime_side_donor": "max(0,C4(X,l)) << X*l/log^(5+delta)(2X/l)",
+        "literature_calibration": "Gafni-Tao under RH reaches correct polynomial scale X*l but unsigned zero-energy loses logarithmic powers",
+        "b_tier_derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_CONNECTED_FOURTH/B-Tier.txt"
       },
       "face_sector": {
         "status": "conditional_donor_identified",
@@ -165,7 +164,8 @@
       },
       "stronger_alternate_upper_donor": {
         "name": "CriticalHighShellOffDiagonalLaw",
-        "status": "stronger_alternate_donor",
+        "status": "stronger_alternate_donor_only",
+        "reason": "requires k_h~log(Yh), substantially stronger than fixed-fourth local reproduction",
         "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellTupleFrontier_uncompiled.lean"
       }
     },
@@ -185,7 +185,8 @@
         "path": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H_FIXED_FOURTH_WAVELET/B-Tier.txt",
         "capstone_input": false
       }
-    ]
+    ],
+    "semantic_description": "uniform critical orbit-functional comparison; historical Gibbs name retained for compatibility"
   },
   "active_chain": [
     "AX02_RH + WA07",
@@ -212,6 +213,9 @@
     "wa07_face_eli_donor": "b_tier_conditional_literature_route",
     "wa07_multiplicity_grouping": "corrected_to_distinct_zero_coordinates",
     "wa07_high_shell_fourth_moment": "prepared_source_only_uncompiled",
-    "wa07_high_shell_connected_fourth": "prepared_source_only_uncompiled"
+    "wa07_high_shell_connected_fourth": "prepared_source_only_uncompiled",
+    "wa07_bandlimited_wavelet": "prepared_source_only_uncompiled",
+    "wa07_pair_sum_energy": "prepared_source_only_uncompiled",
+    "wa07_h4_local_terminal": "corrected_to_exp_Y_over_2_times_Y_sq"
   }
 }
