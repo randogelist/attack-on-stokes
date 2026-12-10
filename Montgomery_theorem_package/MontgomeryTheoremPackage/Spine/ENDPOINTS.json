@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.35.0",
+  "version": "3.36.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -265,7 +265,20 @@
         "exact_research_target": "CriticalHighShellExactPairDiniLaw",
         "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellExactDiniFunctional_uncompiled.lean",
         "semantic_receiver_threshold": "CriticalHighShellTruncatedVarianceDiniLaw",
-        "threshold_classification": "exact pair-Dini is preferred non-circular research donor; truncated-variance Dini is weaker receiver-level threshold"
+        "threshold_classification": "exact pair-Dini is preferred non-circular research donor; truncated-variance Dini is weaker receiver-level threshold",
+        "shared_face_dini_route": {
+          "status": "sharper_alternative_shared_donor_route",
+          "face_input": "CanonicalFaceKroneckerLogarithmicLI",
+          "upper_input": "CriticalHighShellNonzeroMixingDiniLaw",
+          "exact_collision_reduction": [
+            "KroneckerFaceLIToUpperPairSumRigidity",
+            "PairSumRigidExactCollisionBound",
+            "exactCollisionDiniCost_eq_zero_of_rigid"
+          ],
+          "theorem": "faceLI_and_nonzeroMixingDini_to_exactPairDini",
+          "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellExactMixingDini_uncompiled.lean",
+          "note": "This route is sharper than the old fixed-log-reserve nonzero-mixing law, but its face input is stronger than the canonical sparse hybrid face endpoint."
+        }
       },
       "face_sector": {
         "id": "WA07-F-EXACT",
@@ -693,6 +706,7 @@
     "wa07_witnessed_single_scalar_capstone": "prepared_source_theorem_body_uncompiled",
     "wa07_canonical_diagonal": "prepared_source_exact_equivalence_uncompiled",
     "wa07_canonical_diagonal_capstone": "prepared_source_theorem_body_uncompiled",
-    "wa07_face_mass_carrying_gm_factorization": "prepared_source_theorem_bodies_uncompiled"
+    "wa07_face_mass_carrying_gm_factorization": "prepared_source_theorem_bodies_uncompiled",
+    "wa07_upper_exact_mixing_dini_split": "prepared_source_theorem_bodies_uncompiled"
   }
 }
