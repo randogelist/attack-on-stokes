@@ -260,6 +260,57 @@ theorem faceLI_and_nonzeroMixingDini_to_exactPairDini
     (kroneckerFaceLI_to_upperPairSumRigidity hFace)
     hMix
 
+/-- Dini law for the positive exact-collision excess alone. -/
+def CriticalHighShellExactCollisionDiniLaw : Prop :=
+  ∀ ε : ℝ, 0 < ε →
+    ∃ N : ℕ, ∀ Y J : ℕ,
+      N ≤ Y →
+      (∀ shell : ℕ, shell < J → upperFourthActive Y shell) →
+      ¬ upperFourthActive Y J →
+      (∑ shell ∈ Finset.range J,
+        upperExactCollisionDiniCost Y shell) ≤
+          ε * upperDiniNormalization Y
+
+/--
+Separate exact-collision and nonzero-mixing Dini laws imply the joint
+exact/mixing Dini law.
+-/
+theorem collisionDini_and_mixingDini_to_exactMixingDini
+    (hCollision : CriticalHighShellExactCollisionDiniLaw)
+    (hMix : CriticalHighShellNonzeroMixingDiniLaw) :
+    CriticalHighShellExactMixingDiniLaw := by
+  intro ε hε
+  have hhalf : 0 < ε / 2 := by linarith
+  obtain ⟨Nc, hC⟩ := hCollision (ε / 2) hhalf
+  obtain ⟨Nm, hM⟩ := hMix (ε / 2) hhalf
+  refine ⟨max Nc Nm, ?_⟩
+  intro Y J hY hActive hTerminal
+  have hYc : Nc ≤ Y := (le_max_left Nc Nm).trans hY
+  have hYm : Nm ≤ Y := (le_max_right Nc Nm).trans hY
+  have hc := hC Y J hYc hActive hTerminal
+  have hm := hM Y J hYm hActive hTerminal
+  rw [Finset.sum_add_distrib]
+  linarith
+
+/-- Pair-sum rigidity theoremically supplies the exact-collision Dini law. -/
+theorem pairSumRigid_to_exactCollisionDini
+    (hRig : CanonicalCriticalZeroPairSumRigid) :
+    CriticalHighShellExactCollisionDiniLaw := by
+  intro ε hε
+  refine ⟨0, ?_⟩
+  intro Y J _hY _hActive _hTerminal
+  calc
+    (∑ shell ∈ Finset.range J,
+      upperExactCollisionDiniCost Y shell) = 0 := by
+        apply Finset.sum_eq_zero
+        intro shell hs
+        exact criticalZeroPairSumRigid_exactCollisionDini_zero hRig Y shell
+    _ ≤ ε * upperDiniNormalization Y := by
+      have hnorm : 0 ≤ upperDiniNormalization Y := by
+        unfold upperDiniNormalization
+        positivity
+      exact mul_nonneg hε.le hnorm
+
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
 end MontgomeryTheoremPackage
