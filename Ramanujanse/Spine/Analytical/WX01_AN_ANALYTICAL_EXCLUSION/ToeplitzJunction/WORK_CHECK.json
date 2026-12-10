@@ -35,47 +35,24 @@
   "nativeWorkPass": false,
   "finalCertification": false,
   "repair": {
-    "previousSource": "a8b57889a3b09e9fa07ceba37808121aee9b706f",
-    "previousRequest": "ramanujanse-toeplitz-a8b57889-e01-r6",
+    "previousSource": "d1dfd96924d1c2d670b942e46f80ab557a1b9c8a",
+    "previousRequest": "ramanujanse-toeplitz-d1dfd969-e01-r7",
     "worker": "leaner-e-01",
     "previousState": "FINISHED",
     "previousNativeExitStatus": 1,
     "evidenceOrigin": "OPERATOR_SUPPLIED_REQUEST_BOUND_NATIVE_DIAGNOSTICS",
     "compilerFailureLinesAvailable": true,
     "module": "Ramanujanse.Spine.TJArithmeticGap",
+    "theorem": "TJ_RADIAL_HAS_DERIV",
     "errorLines": [
-      31,
-      79,
-      182
+      31
     ],
     "changes": [
       {
         "line": 31,
-        "previous": "    simpa only [Function.comp_apply, mul_neg, mul_one] using\n      (Real.hasDerivAt_exp (-x)).comp x ((hasDerivAt_id x).neg)",
-        "replacement": "    have hn : HasDerivAt (fun y : ℝ => -y) (-1) x := hasDerivAt_neg'\n    simpa only [mul_neg, mul_one] using hn.exp",
-        "reason": "Use the pinned HasDerivAt.exp theorem, which returns the literal lambda, instead of an unapplied function composition."
-      },
-      {
-        "line": 79,
-        "previous": "  simpa only [smul_zero, zero_add, smul_eq_mul] using hh",
-        "replacement": "  simpa only [smul_zero, smul_eq_mul, mul_zero, zero_add] using hh",
-        "reason": "Reduce the real product by zero created by smul_eq_mul."
-      },
-      {
-        "line": 183,
-        "previous": "  unfold tjPair\n  simp only [mul_pow, map_pow, map_sum, Finset.sum_mul, Finset.mul_sum]",
-        "replacement": "  calc\n    (∑ i : Fin S.rank, ∑ j : Fin S.rank, (tjPair S i j)^k) =\n        ∑ i : Fin S.rank, ∑ j : Fin S.rank,\n          (tjBeta S i)^k * (starRingEnd ℂ) ((tjBeta S j)^k) := by\n      simp only [tjPair, mul_pow, map_pow]\n    _ = _ := by\n      rw [map_sum, Finset.sum_mul]\n      apply Finset.sum_congr rfl\n      intro i hi\n      rw [Finset.mul_sum]",
-        "reason": "Expand the outer product using sum_mul first, then mul_sum inside the fixed i row. Keep the order i,j instead of simultaneous rewrite transposition."
-      }
-    ],
-    "previousBuiltModules": [
-      {
-        "module": "Ramanujanse.Spine.TJGeometricToeplitz",
-        "source": "a8b57889a3b09e9fa07ceba37808121aee9b706f",
-        "state": "BUILT",
-        "seconds": 12,
-        "evidenceOrigin": "OPERATOR_SUPPLIED_NATIVE_DIAGNOSTICS",
-        "finalCertification": false
+        "previous": "    have hn : HasDerivAt (fun y : ℝ => -y) (-1) x := hasDerivAt_neg'",
+        "replacement": "    have hn : HasDerivAt (fun y : ℝ => -y) (-1) x := hasDerivAt_neg' x",
+        "reason": "Compiler reports hasDerivAt_neg' has an explicit universally quantified evaluation point. Apply it to x."
       }
     ],
     "otherModulesUnchanged": true,
@@ -329,6 +306,53 @@
           "previous": "      simp only [TJ_ENTRY_ZERO, if_pos rfl, mul_one]\n      simp only [Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]",
           "replacement": "      have hdiag : tjEntry (0 : ℂ) i i = 1 := by\n        simp [tjEntry]\n      rw [hdiag, mul_one, Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]",
           "reason": "Prove the diagonal entry directly from tjEntry before reducing the product; avoids the residual if True then 1 else 0."
+        }
+      ],
+      "otherModulesUnchanged": true,
+      "statementChanges": false
+    },
+    {
+      "previousSource": "a8b57889a3b09e9fa07ceba37808121aee9b706f",
+      "previousRequest": "ramanujanse-toeplitz-a8b57889-e01-r6",
+      "worker": "leaner-e-01",
+      "previousState": "FINISHED",
+      "previousNativeExitStatus": 1,
+      "evidenceOrigin": "OPERATOR_SUPPLIED_REQUEST_BOUND_NATIVE_DIAGNOSTICS",
+      "compilerFailureLinesAvailable": true,
+      "module": "Ramanujanse.Spine.TJArithmeticGap",
+      "errorLines": [
+        31,
+        79,
+        182
+      ],
+      "changes": [
+        {
+          "line": 31,
+          "previous": "    simpa only [Function.comp_apply, mul_neg, mul_one] using\n      (Real.hasDerivAt_exp (-x)).comp x ((hasDerivAt_id x).neg)",
+          "replacement": "    have hn : HasDerivAt (fun y : ℝ => -y) (-1) x := hasDerivAt_neg'\n    simpa only [mul_neg, mul_one] using hn.exp",
+          "reason": "Use the pinned HasDerivAt.exp theorem, which returns the literal lambda, instead of an unapplied function composition."
+        },
+        {
+          "line": 79,
+          "previous": "  simpa only [smul_zero, zero_add, smul_eq_mul] using hh",
+          "replacement": "  simpa only [smul_zero, smul_eq_mul, mul_zero, zero_add] using hh",
+          "reason": "Reduce the real product by zero created by smul_eq_mul."
+        },
+        {
+          "line": 183,
+          "previous": "  unfold tjPair\n  simp only [mul_pow, map_pow, map_sum, Finset.sum_mul, Finset.mul_sum]",
+          "replacement": "  calc\n    (∑ i : Fin S.rank, ∑ j : Fin S.rank, (tjPair S i j)^k) =\n        ∑ i : Fin S.rank, ∑ j : Fin S.rank,\n          (tjBeta S i)^k * (starRingEnd ℂ) ((tjBeta S j)^k) := by\n      simp only [tjPair, mul_pow, map_pow]\n    _ = _ := by\n      rw [map_sum, Finset.sum_mul]\n      apply Finset.sum_congr rfl\n      intro i hi\n      rw [Finset.mul_sum]",
+          "reason": "Expand the outer product using sum_mul first, then mul_sum inside the fixed i row. Keep the order i,j instead of simultaneous rewrite transposition."
+        }
+      ],
+      "previousBuiltModules": [
+        {
+          "module": "Ramanujanse.Spine.TJGeometricToeplitz",
+          "source": "a8b57889a3b09e9fa07ceba37808121aee9b706f",
+          "state": "BUILT",
+          "seconds": 12,
+          "evidenceOrigin": "OPERATOR_SUPPLIED_NATIVE_DIAGNOSTICS",
+          "finalCertification": false
         }
       ],
       "otherModulesUnchanged": true,

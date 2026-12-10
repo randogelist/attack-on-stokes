@@ -28,7 +28,7 @@ def tjRadialGap (x : ℝ) : ℝ := (1 - Real.exp (-x)) / (1 + Real.exp (-x))
 theorem TJ_RADIAL_HAS_DERIV (x : ℝ) :
     HasDerivAt tjRadialGap (2 * Real.exp (-x) / (1 + Real.exp (-x)) ^ 2) x := by
   have he : HasDerivAt (fun y : ℝ => Real.exp (-y)) (-Real.exp (-x)) x := by
-    have hn : HasDerivAt (fun y : ℝ => -y) (-1) x := hasDerivAt_neg'
+    have hn : HasDerivAt (fun y : ℝ => -y) (-1) x := hasDerivAt_neg' x
     simpa only [mul_neg, mul_one] using hn.exp
   have hd : (1 + Real.exp (-x)) ≠ 0 := by positivity
   have h := (he.const_sub 1).fun_div (he.const_add 1) hd
