@@ -982,3 +982,76 @@ the one WA07 root:
 
 These are not promoted to separate capstone roots. WA07 remains the one open
 ordinary semantic endpoint.
+
+
+======================================================================
+18. WA07 ENTROPY-LIMITED FACE NORMAL FORM
+======================================================================
+
+Section 17's square-root coefficient budget is a convenient sufficient
+specialization, not the narrowest face donor.
+
+For each fixed face slack r, choose any integer cutoff schedule Q_r(H) such
+that
+
+  Q_r(H) -> infinity
+
+and its Fourier entropy satisfies
+
+  N(H) log(2 Q_r(H)+1)
+    = o(H^(1+1/(r+1))),
+
+where N(H) is the distinct critical-zero coordinate count.
+
+Assume the small-divisor bound only for integer vectors with
+
+  |k_gamma| <= Q_r(H):
+
+  |sum k_gamma gamma|
+    >= C_r exp(-H^(1+epsilon_r)),
+
+with
+
+  epsilon_r=1/[2(r+2)] < 1/(r+1).
+
+This is
+
+  CanonicalFaceEntropyLimitedLI.
+
+A direct quantitative-Kronecker/torus-box construction should then place the
+actual zero orbit inside a phase box of diameter tending to zero within the
+critical block
+
+  log X = H^(1+1/(r+1)),
+
+because both costs fit inside the available logarithmic time horizon:
+
+  Fourier mode entropy:
+    N(H) log(2Q_r(H)+1);
+
+  reciprocal small-divisor loss:
+    H^(1+epsilon_r).
+
+No independent-model MGF comparison is logically required for this direct
+route.
+
+Prepared stronger donor chain:
+
+  CanonicalEffectiveLI
+    -> CanonicalFaceFiniteScaleLI
+    -> CanonicalFaceSlackFiniteScaleLI
+    + classical square-root schedule facts
+    -> CanonicalFaceEntropyLimitedLI.
+
+Thus Lamzouri ELI remains an important conditional literature donor, but the
+minimal WA07 face requirement identified by the project is now the
+entropy-limited small-divisor law, not full ELI and not the square-root cutoff
+itself.
+
+The remaining face bridge is
+
+  EntropyLimitedLIToPositiveFaceRecurrence,
+
+a quantitative Kronecker theorem-port/normalization task.
+
+The ordinary capstone is unchanged: WA07 remains the sole open semantic root.
