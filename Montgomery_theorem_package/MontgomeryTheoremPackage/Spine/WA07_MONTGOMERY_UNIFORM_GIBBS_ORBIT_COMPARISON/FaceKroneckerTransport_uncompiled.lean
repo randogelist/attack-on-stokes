@@ -1,6 +1,7 @@
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceKroneckerLogarithmicLI_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FacePhaseGeometry_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceMassUpper_uncompiled
+import MontgomeryTheoremPackage.Spine.WA05_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE.SUB_PACKAGE_MAIN_uncompiled
 
 set_option autoImplicit false
 noncomputable section
@@ -182,3 +183,12 @@ theorem kroneckerFaceClosure_from_classicalSupport
     faceToleranceChoice
     (criticalZeroSupport_to_positiveFaceMassUpper Z)
     hLI
+
+
+/-- The collapsed logarithmic-Kronecker route supplies the exact WA05 node. -/
+theorem kroneckerFaceClosure_to_WA05
+    (hPort : QuantitativeKroneckerFacePort)
+    (Z : CriticalZeroCountSupport)
+    (hLI : CanonicalFaceKroneckerLogarithmicLI) :
+    WA05_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE.Holds := by
+  exact kroneckerFaceClosure_from_classicalSupport hPort Z hLI
