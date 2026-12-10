@@ -47,6 +47,16 @@ module names are retained; the original Master assemblies remain explicit
 nondefault targets. The seven new declarations are indexed in
 [RH_AXIOMS.md](RH_AXIOMS.md).
 
+## Dedekind research root (opt-in)
+
+[RE_DEDEKIND_RH](DedekindRH/ResearchAxiom.lean) is the admitted literal
+all-number-field research axiom with no hypotheses. The separate
+[DedekindRHResearch.lean](DedekindRHResearch.lean) entry assembles its
+lower branch without assuming Universal RH or Master. See
+[RH_RESEARCH_AXIOMS.md](RH_RESEARCH_AXIOMS.md) for the exact premises.
+This new target is prepared and uncompiled; the prior conditional
+native work pass is unaffected.
+
 ## Index and evidence
 
 - [RH_FAMILY_TREE.md](RH_FAMILY_TREE.md): logical hierarchy.

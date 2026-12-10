@@ -24,3 +24,11 @@ Only the isolated axiomatic target imports these new axioms.
 
 Coverage and arithmetic realization remain explicit. Native evidence stays
 bound to its original revision; see [historical record](../CYCLE_03.md).
+
+## Research axiom (opt-in)
+
+- [ResearchAxiom.lean](ResearchAxiom.lean): `RE_DEDEKIND_RH`, admitted literal all-field Dedekind RH.
+- [DownwardsFromRoot.lean](DownwardsFromRoot.lean): parameterized lower chain.
+- [ResearchDownwards.lean](ResearchDownwards.lean): selected lower capstone.
+
+[Exact research register](../RH_RESEARCH_AXIOMS.md). No prior evidence is promoted; new source is uncompiled.

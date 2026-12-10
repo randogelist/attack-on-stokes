@@ -47,6 +47,7 @@ globs = [
   "ArtinRH.Statement",
   "CharacterRH.FromDirichlet",
   "CharacterRH.Statement",
+  "DedekindRH.DownwardsFromRoot",
   "DedekindRH.FromGrandAndHecke",
   "DedekindRH.LiteralCoverage",
   "DedekindRH.Statement",
@@ -103,3 +104,15 @@ globs = [
 # Opt-in conditional axiomatic capstone, separate from the default target.
 [[lean_lib]]
 name = "RHFamilyTreeAxiomatic"
+
+# Opt-in Dedekind-root research theory, not imported by the default target.
+[[lean_lib]]
+name = "DedekindRHResearchSources"
+roots = []
+globs = [
+  "DedekindRH.ResearchAxiom",
+  "DedekindRH.ResearchDownwards",
+]
+
+[[lean_lib]]
+name = "DedekindRHResearch"

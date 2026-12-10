@@ -118,3 +118,13 @@ RHAX06_CYCLOTOMIC_FACTORIZATION  DirichletGRH/Axioms.lean
 RH_DOWNWARDS_CHAIN_OF_AXIOMS  TheEndOfRH/RHOnlyAxiomatic.lean
 RHFamilyTreeAxiomatic.lean  opt-in root
 RH_AXIOMS.md  exact premise register
+
+
+DEDEKIND RESEARCH ROOT (OPT-IN; ADMITTED; PREPARED_UNCOMPILED)
+RE_DEDEKIND_RH  DedekindRH/ResearchAxiom.lean
+ALL_FIELD_DEDEKIND_TO_LITERAL_FAMILY  DedekindRH/DownwardsFromRoot.lean
+DEDEKIND_DOWNWARDS_CHAIN  DedekindRH/DownwardsFromRoot.lean
+RE_DEDEKIND_RH_DOWNWARDS_CLOSURE  DedekindRH/ResearchDownwards.lean
+RE_DEDEKIND_RH_TO_CLASSICAL_RH  DedekindRH/ResearchDownwards.lean
+DedekindRHResearch.lean  opt-in research root
+RH_RESEARCH_AXIOMS.md  exact premise register

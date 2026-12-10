@@ -47,3 +47,11 @@ Internal compatibility imports in TheEndOfRH/Endpoints are retained, not
 duplicate source owners. All previous Lean sources and module names are
 preserved. The flat layout and axiomatic target passed native compilation at
 d18363bb0ed1db4c636470e0aac3782fc15563fd. See [exact native work evidence](RH_AXIOMATIC_NATIVE_WORK_PASS.md).
+
+
+## Optional Dedekind research root
+
+[RE_DEDEKIND_RH](DedekindRH/ResearchAxiom.lean) is admitted with no hypotheses
+in the opt-in theory. Only the Dedekind and lower descendants are derived
+from this root. See [RH_RESEARCH_AXIOMS.md](RH_RESEARCH_AXIOMS.md). The
+upper branches and earlier conditional work pass are unchanged.

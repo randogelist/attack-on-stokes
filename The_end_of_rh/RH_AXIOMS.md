@@ -55,3 +55,10 @@ All old theorem statements and proof bodies remain unchanged. Historical
 native work passes are source-bound. The opt-in target has a matching exit-zero
 native result. A separate transitive axiom audit and all remaining realization
 and certification requirements remain outstanding.
+
+
+## Separate research root
+
+The new [Dedekind research axiom](RH_RESEARCH_AXIOMS.md) is not imported
+by the original Universal-root capstone. The seven RHAX declarations and
+its historical work pass are unchanged.
