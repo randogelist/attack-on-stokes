@@ -19,6 +19,7 @@ No Montgomery research conclusion is stored in this structure.
 -/
 structure ActualWA07Support (hRH : RiemannHypothesis) : Type where
   zeroCountPort : ClassicalZeroCountPort
+  squareMassPort : CriticalZeroSupportToHighShellSquareMass
   reproduction : FlexibleFourthLocalReproductionPort
   terminal : FlexibleFourthSupToActualTailPort hRH
   kronecker : QuantitativeKroneckerFacePort
@@ -43,7 +44,7 @@ theorem actualWA07_upper_to_WA01
   let Z : CriticalZeroCountSupport :=
     criticalZeroCountSupport_of_classicalPort S.zeroCountPort hRH
   have hSq : CriticalHighShellSquareMassLaw :=
-    criticalZeroSupport_to_highShellSquareMass Z
+    criticalZeroSupport_to_highShellSquareMass S.squareMassPort Z
   have hPair : CriticalHighShellCenteredPairSumFlexibleLaw :=
     faceLI_and_nonzeroMixingFlexible_to_centeredPairSumFlexible
       hFace hUpper
