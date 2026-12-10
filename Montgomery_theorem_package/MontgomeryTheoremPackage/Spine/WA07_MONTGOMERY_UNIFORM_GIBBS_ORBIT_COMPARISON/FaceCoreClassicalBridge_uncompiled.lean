@@ -80,6 +80,14 @@ theorem faceCoreCard_eq_fintypeCard (H : ℕ) :
   unfold faceCoreCard FaceCoreIndexType
   simpa using Fintype.card_subtype_iff.mpr (by rfl)
 
+/-- The retained core coordinate count is exactly the distinct-zero coordinate count at U_H. -/
+theorem faceCoreCard_eq_criticalZeroCoordinateCount (H : ℕ) :
+    faceCoreCard H =
+      criticalZeroCoordinateCount (faceCoreHeight H) := by
+  rw [faceCoreCard_eq_fintypeCard]
+  rw [Fintype.card_congr (faceCoreIndexEquivZero H)]
+  rfl
+
 /-- Distinct core coordinates are bounded by the multiplicity-weighted count. -/
 theorem faceCoreCard_le_criticalZeroCount (H : ℕ) :
     faceCoreCard H ≤ criticalZeroCount (faceCoreHeight H) := by
