@@ -73,6 +73,125 @@ noncomputable def upperFourthWaveletPacket
   zetaSinePacketUpToHeight (2 * h) fun γ =>
     -2 * upperBandlimitedWaveletMultiplier (γ / h) / γ
 
+theorem upperShellHeight_one_lt
+    (Y shell : ℕ) (hY : 1 ≤ Y) :
+    1 < upperShellHeight Y shell := by
+  have hB : (3 : ℝ) ≤ upperBlockY Y := by
+    dsimp [upperBlockY]
+    exact_mod_cast (show 3 ≤ Y + 2 by omega)
+  have hlog : 1 < Real.log (upperBlockY Y) := by
+    rw [Real.lt_log_iff_exp_lt (by positivity)]
+    exact Real.exp_one_lt_three.trans_le hB
+  have hp : (1 : ℝ) ≤ (2 : ℝ) ^ shell := by
+    exact one_le_pow₀ (by norm_num)
+  unfold upperShellHeight
+  nlinarith [mul_pos (by positivity : 0 < (2 : ℝ) ^ shell) hlog]
+
+theorem upperFourthWavelet_frequency_pos
+    (Y shell : ℕ)
+    (i : Fin (upperFourthWaveletPacket Y shell).n) :
+    0 < (upperFourthWaveletPacket Y shell).frequency i := by
+  unfold upperFourthWaveletPacket
+  dsimp
+  exact zetaSinePacket_frequency_pos _ _ i
+
+theorem upperFourthWavelet_frequency_le_two_mul
+    (Y shell : ℕ)
+    (i : Fin (upperFourthWaveletPacket Y shell).n) :
+    (upperFourthWaveletPacket Y shell).frequency i ≤
+      2 * upperShellHeight Y shell := by
+  unfold upperFourthWaveletPacket
+  dsimp
+  exact zetaSinePacket_frequency_le _ _ i
+
+theorem upperFourthWavelet_coefficient_sine
+    (Y shell : ℕ)
+    (i : Fin (upperFourthWaveletPacket Y shell).n) :
+    ((upperFourthWaveletPacket Y shell).coefficient i).sine =
+      -2 *
+        upperBandlimitedWaveletMultiplier
+          ((upperFourthWaveletPacket Y shell).frequency i /
+            upperShellHeight Y shell) /
+        (upperFourthWaveletPacket Y shell).frequency i := by
+  unfold upperFourthWaveletPacket zetaSinePacketUpToHeight
+  dsimp
+  rfl
+
+/-- Concrete O(1/h) bound for every fixed-fourth wavelet coefficient. -/
+theorem upperFourthWavelet_coefficient_abs_le
+    (Y shell : ℕ) (hY : 1 ≤ Y)
+    (i : Fin (upperFourthWaveletPacket Y shell).n) :
+    |((upperFourthWaveletPacket Y shell).coefficient i).sine| ≤
+      20 / (1 + upperShellHeight Y shell) := by
+  let h := upperShellHeight Y shell
+  let γ := (upperFourthWaveletPacket Y shell).frequency i
+  have hh : 1 < h := by
+    dsimp [h]
+    exact upperShellHeight_one_lt Y shell hY
+  have hh0 : 0 < h := lt_trans zero_lt_one hh
+  have hγ : 0 < γ := by
+    dsimp [γ]
+    exact upperFourthWavelet_frequency_pos Y shell i
+  have hγ2 : γ ≤ 2 * h := by
+    dsimp [γ, h]
+    exact upperFourthWavelet_frequency_le_two_mul Y shell i
+  have hcoef :
+      ((upperFourthWaveletPacket Y shell).coefficient i).sine =
+        -2 * upperBandlimitedWaveletMultiplier (γ / h) / γ := by
+    dsimp [γ, h]
+    exact upperFourthWavelet_coefficient_sine Y shell i
+  rw [hcoef, abs_div, abs_mul, abs_of_pos hγ, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+  by_cases hlow : γ ≤ h
+  · have hv0 : 0 ≤ γ / h := div_nonneg hγ.le hh0.le
+    have hv1 : |γ / h| ≤ 1 := by
+      rw [abs_of_nonneg hv0]
+      exact (div_le_one hh0).2 hlow
+    have hw := upperBandlimitedWaveletMultiplier_quadratic hv1
+    have hfirst :
+        2 * |upperBandlimitedWaveletMultiplier (γ / h)| / γ ≤
+          10 / h := by
+      calc
+        2 * |upperBandlimitedWaveletMultiplier (γ / h)| / γ
+          ≤ 2 * (5 * (γ / h) ^ 2) / γ := by
+            exact div_le_div_of_nonneg_right
+              (mul_le_mul_of_nonneg_left hw (by norm_num)) hγ.le
+        _ = 10 * γ / h ^ 2 := by
+          field_simp [hγ.ne', hh0.ne']
+          ring
+        _ ≤ 10 / h := by
+          rw [div_eq_mul_inv, div_eq_mul_inv]
+          have := mul_le_mul_of_nonneg_left hlow (by norm_num : (0 : ℝ) ≤ 10)
+          field_simp [hh0.ne'] at this ⊢
+          nlinarith
+    exact hfirst.trans (by
+      have hone : 1 + h ≤ 2 * h := by linarith
+      have hpos : 0 < h * (1 + h) := mul_pos hh0 (by linarith)
+      rw [div_le_div_iff₀ hh0 (by linarith : 0 < 1 + h)]
+      nlinarith)
+  · have hhigh : h < γ := lt_of_not_ge hlow
+    have hm0a := upperBandlimitedMultiplier_nonneg (γ / (2 * h))
+    have hm0b := upperBandlimitedMultiplier_le_one (γ / (2 * h))
+    have hm1a := upperBandlimitedMultiplier_nonneg (γ / h)
+    have hm1b := upperBandlimitedMultiplier_le_one (γ / h)
+    have hw :
+        |upperBandlimitedWaveletMultiplier (γ / h)| ≤ 1 := by
+      unfold upperBandlimitedWaveletMultiplier
+      have hhalf : (γ / h) / 2 = γ / (2 * h) := by field_simp [hh0.ne']; ring
+      rw [hhalf, abs_le]
+      constructor <;> linarith
+    have hfirst :
+        2 * |upperBandlimitedWaveletMultiplier (γ / h)| / γ ≤
+          2 / h := by
+      calc
+        _ ≤ 2 * 1 / γ := by
+          exact div_le_div_of_nonneg_right
+            (mul_le_mul_of_nonneg_left hw (by norm_num)) hγ.le
+        _ ≤ 2 / h := by
+          exact div_le_div_of_nonneg_left (by norm_num) hh0 hhigh.le
+    exact hfirst.trans (by
+      rw [div_le_div_iff₀ hh0 (by linarith : 0 < 1 + h)]
+      nlinarith)
+
 /-- Squared coefficient mass of the canonical fixed-fourth wavelet packet. -/
 def upperFourthCoefficientSquareMass (Y shell : ℕ) : ℝ :=
   ∑ i : Fin (upperFourthWaveletPacket Y shell).n,
