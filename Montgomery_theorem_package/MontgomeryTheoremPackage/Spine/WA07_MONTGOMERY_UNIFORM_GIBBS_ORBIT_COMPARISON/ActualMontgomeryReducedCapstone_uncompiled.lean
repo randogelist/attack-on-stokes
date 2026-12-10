@@ -18,7 +18,7 @@ Classical/theoremic support still to be ported or natively checked.
 No Montgomery research conclusion is stored in this structure.
 -/
 structure ActualWA07Support (hRH : RiemannHypothesis) : Type where
-  zeroCount : CriticalZeroCountSupport
+  zeroCountPort : ClassicalZeroCountPort
   reproduction : FlexibleFourthLocalReproductionPort
   terminal : FlexibleFourthSupToActualTailPort hRH
   kronecker : QuantitativeKroneckerFacePort
@@ -40,14 +40,16 @@ theorem actualWA07_upper_to_WA01
     (hFace : CanonicalFaceKroneckerLogarithmicLI)
     (hUpper : CriticalHighShellNonzeroPairMixingFlexibleLaw) :
     WA_MONTGOMERY_UNIFORM_BOUNDARY actualPrimeCountingProfile := by
+  let Z : CriticalZeroCountSupport :=
+    criticalZeroCountSupport_of_classicalPort S.zeroCountPort hRH
   have hSq : CriticalHighShellSquareMassLaw :=
-    criticalZeroSupport_to_highShellSquareMass S.zeroCount
+    criticalZeroSupport_to_highShellSquareMass Z
   have hPair : CriticalHighShellCenteredPairSumFlexibleLaw :=
     faceLI_and_nonzeroMixingFlexible_to_centeredPairSumFlexible
       hFace hUpper
   have hWA04 :=
     pairSumFlexible_to_actual_WA04
-      hRH S.zeroCount hSq
+      hRH Z hSq
       S.reproduction S.terminal hPair
   exact WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL.to_WA01 hWA04
 
@@ -58,8 +60,10 @@ theorem actualWA07_face_to_WA02_WA03
     (hFace : CanonicalFaceKroneckerLogarithmicLI) :
     WA02_MONTGOMERY_POSITIVE_RECURRENCE.Holds actualPrimeCountingProfile ∧
       WA03_MONTGOMERY_NEGATIVE_RECURRENCE.Holds actualPrimeCountingProfile :=
+  let Z : CriticalZeroCountSupport :=
+    criticalZeroCountSupport_of_classicalPort S.zeroCountPort hRH
   kroneckerLogarithmicLI_to_actual_WA02_WA03
-    hRH S.kronecker S.zeroCount S.li81 hFace
+    hRH S.kronecker Z S.li81 hFace
 
 /--
 Current strongest reduced actual-zeta Montgomery capstone.
