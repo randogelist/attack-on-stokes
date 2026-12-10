@@ -3415,3 +3415,113 @@ Source:
 
   HighShellExactMixingDini_uncompiled.lean
   ZeroPairSumRigidity_uncompiled.lean.
+
+
+======================================================================
+23. WA07 FACE-COMPATIBILITY / UPPER-COLLISION SEPARATION
+======================================================================
+
+This section supersedes the older shared-donor claim that the sharp face law
+automatically removes all exact H4 pair collisions.
+
+The CURRENT sharp face endpoint permits exact bounded relations whenever they
+are compatible with the quarter-phase target.
+
+For a face-core integer relation k,
+
+  FaceCoreQuarterCompatible(k)
+
+means:
+
+  faceCoreLinearForm(k)=0
+  ->
+  sum_gamma k_gamma is divisible by 4.
+
+ZERO-SUM RELATIONS ARE AUTOMATICALLY COMPATIBLE
+
+Prepared source now proves
+
+  faceCoreQuarterCompatible_of_coordinateSum_zero.
+
+Therefore every exact relation with
+
+  sum_gamma k_gamma = 0
+
+is automatically permitted by the sharp face law.
+
+In particular, an exact upper pair collision
+
+  gamma_i + gamma_j = gamma_k + gamma_l
+
+has coefficient pattern
+
+  (+1,+1,-1,-1)
+
+after grouping repeated coordinates. Its total coefficient sum is zero.
+Consequently such a collision is quarter-compatible and is NOT excluded by
+
+  CanonicalFaceCoreCofinalEntropyGap,
+  CanonicalFaceCoreSparseHybridScalarLaw,
+  or WA07CanonicalDiagonalLaw's face component.
+
+WHY THE OLDER SHARED-DONOR ROUTE WORKED
+
+The earlier donor
+
+  CanonicalFaceCoreKroneckerLogarithmicLI
+
+was an exact-relation-free small-divisor law. Since it forbids every nonzero
+bounded exact relation, it did remove nontrivial pair collisions.
+
+But that donor is strictly stronger than the current compatible/hybrid face
+endpoint and cannot be silently reused when claiming the sharp canonical
+diagonal architecture.
+
+CURRENT CORRECT UPPER SPLIT
+
+The upper exact Dini functional must therefore retain both pieces:
+
+  exact-collision Dini cost;
+  nonzero-frequency mixing Dini cost.
+
+Prepared source:
+
+  CriticalHighShellExactCollisionDiniLaw;
+  CriticalHighShellNonzeroMixingDiniLaw;
+
+with
+
+  exact-collision Dini
+  + nonzero-mixing Dini
+    -> CriticalHighShellExactPairDiniLaw.
+
+A qualitative Sidon donor
+
+  CanonicalCriticalZeroPairSumRigid
+
+is one sufficient way to set the exact-collision cost identically to zero,
+but it is NOT implied by the sharp face law.
+
+CANONICAL-DIAGONAL CONSEQUENCE
+
+This confirms that
+
+  WA07CanonicalDiagonalLaw
+
+is not merely an artificial conjunction that can presently be reduced by
+feeding its face witness into the upper collision term.
+
+Its one-input packaging is exact at the quantifier level, while its internal
+upper and face observables retain genuinely different arithmetic content:
+
+  upper:
+    signed pair collisions + nonzero mixing;
+
+  face:
+    target-compatible sparse recurrence.
+
+The historical stronger shared-LI route remains a valid alternate sufficient
+route, not the current semantic minimum.
+
+Evidence status: exact finite compatibility observation plus B-Tier
+dependency correction. No Montgomery closure or native evidence promotion.
