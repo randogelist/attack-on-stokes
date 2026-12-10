@@ -13,23 +13,26 @@ namespace WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 /--
 Concrete phase residuals on the retained face core.
 
-The equation is written in radians around the target phase -pi/2.
-No nearest-integer function is needed in the downstream WA07 conversion.
+Residual coordinates are carried on the original finite packet index.  The
+phase equation is required only on indices belonging to the thin core.
 -/
 structure FaceCoreResidualWitness (H : ℕ) (t : ℝ) where
-  turn : FaceCoreIndexType H → ℤ
-  error : FaceCoreIndexType H → ℝ
+  turn : Fin (positiveFaceWeightedPacket H).n → ℤ
+  error : Fin (positiveFaceWeightedPacket H).n → ℝ
   phase_eq :
-    ∀ i : FaceCoreIndexType H,
-      (positiveFaceWeightedPacket H).frequency i.1 * t =
+    ∀ i : Fin (positiveFaceWeightedPacket H).n,
+      faceCoreIndex H i →
+      (positiveFaceWeightedPacket H).frequency i * t =
         (error i - Real.pi / 2) +
           (turn i : ℝ) * (2 * Real.pi)
 
-/-- Weighted squared phase-residual energy. -/
+/-- Weighted squared phase-residual energy, restricted to the thin core. -/
 noncomputable def FaceCoreResidualWitness.energy
     {H : ℕ} {t : ℝ} (W : FaceCoreResidualWitness H t) : ℝ :=
-  ∑ i : FaceCoreIndexType H,
-    (positiveFaceWeightedPacket H).weight i.1 * (W.error i) ^ 2
+  ∑ i : Fin (positiveFaceWeightedPacket H).n,
+    if faceCoreIndex H i then
+      (positiveFaceWeightedPacket H).weight i * (W.error i) ^ 2
+    else 0
 
 /-- Residual energy is nonnegative. -/
 theorem FaceCoreResidualWitness.energy_nonneg
@@ -38,9 +41,9 @@ theorem FaceCoreResidualWitness.energy_nonneg
   unfold FaceCoreResidualWitness.energy
   apply Finset.sum_nonneg
   intro i _
-  exact mul_nonneg
-    ((positiveFaceWeightedPacket H).weight_nonneg i.1)
-    (sq_nonneg _)
+  by_cases hi : faceCoreIndex H i
+  · simp [hi, (positiveFaceWeightedPacket H).weight_nonneg i]
+  · simp [hi]
 
 /--
 The actual core positive-face defect is at most one half of the weighted
@@ -50,75 +53,47 @@ theorem faceCorePositiveDefect_le_half_residualEnergy
     {H : ℕ} {t : ℝ} (W : FaceCoreResidualWitness H t) :
     faceCorePositiveDefect H t ≤ (1 / 2 : ℝ) * W.energy := by
   unfold faceCorePositiveDefect FaceCoreResidualWitness.energy
-  let e := faceCoreIndexEquivZero H
-  have hsum :
-      (∑ i : Fin (positiveFaceWeightedPacket H).n,
-        if faceCoreIndex H i then
-          (positiveFaceWeightedPacket H).weight i *
-            (1 + Real.sin
-              ((positiveFaceWeightedPacket H).frequency i * t))
-        else 0)
-      ≤
-      ∑ i : FaceCoreIndexType H,
-        (1 / 2 : ℝ) *
-          ((positiveFaceWeightedPacket H).weight i.1 *
-            (W.error i) ^ 2) := by
-    rw [← Finset.sum_subtype (p := fun i =>
-      faceCoreIndex H i)
-      (f := fun i =>
-        (positiveFaceWeightedPacket H).weight i *
-          (1 + Real.sin
-            ((positiveFaceWeightedPacket H).frequency i * t)))]
-    apply Finset.sum_le_sum
-    intro i _
-    have hphase := W.phase_eq i
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i _
+  by_cases hi : faceCoreIndex H i
+  · simp only [hi, if_true]
+    have hphase := W.phase_eq i hi
     have hsin :
-        Real.sin
-            ((positiveFaceWeightedPacket H).frequency i.1 * t) =
+        Real.sin ((positiveFaceWeightedPacket H).frequency i * t) =
           Real.sin (W.error i - Real.pi / 2) := by
       rw [hphase]
       simpa using
         Real.sin_add_int_mul_two_pi
           (W.error i - Real.pi / 2) (W.turn i)
     have hscalar :
-        1 + Real.sin
-            ((positiveFaceWeightedPacket H).frequency i.1 * t)
+        1 + Real.sin ((positiveFaceWeightedPacket H).frequency i * t)
           ≤ (W.error i) ^ 2 / 2 := by
       rw [hsin]
       exact one_add_sin_face_error_le
     have hw :
-        0 ≤ (positiveFaceWeightedPacket H).weight i.1 :=
-      (positiveFaceWeightedPacket H).weight_nonneg i.1
+        0 ≤ (positiveFaceWeightedPacket H).weight i :=
+      (positiveFaceWeightedPacket H).weight_nonneg i
     calc
-      (positiveFaceWeightedPacket H).weight i.1 *
+      (positiveFaceWeightedPacket H).weight i *
           (1 + Real.sin
-            ((positiveFaceWeightedPacket H).frequency i.1 * t))
+            ((positiveFaceWeightedPacket H).frequency i * t))
         ≤
-      (positiveFaceWeightedPacket H).weight i.1 *
+      (positiveFaceWeightedPacket H).weight i *
           ((W.error i) ^ 2 / 2) :=
         mul_le_mul_of_nonneg_left hscalar hw
       _ =
         (1 / 2 : ℝ) *
-          ((positiveFaceWeightedPacket H).weight i.1 *
+          ((positiveFaceWeightedPacket H).weight i *
             (W.error i) ^ 2) := by ring
-  calc
-    faceCorePositiveDefect H t
-      ≤ ∑ i : FaceCoreIndexType H,
-          (1 / 2 : ℝ) *
-            ((positiveFaceWeightedPacket H).weight i.1 *
-              (W.error i) ^ 2) := hsum
-    _ = (1 / 2 : ℝ) *
-        ∑ i : FaceCoreIndexType H,
-          (positiveFaceWeightedPacket H).weight i.1 *
-            (W.error i) ^ 2 := by
-      rw [Finset.mul_sum]
+  · simp [hi]
 
 /--
 Analytic Chen theorem-port in its natural squared-distance form.
 
-The theorem port is now separated from the trigonometric WA07 observable.
-All arithmetic compatibility and nonzero-form gap assumptions are identical
-to the existing weighted-budget port.
+The theorem port is separated from the trigonometric WA07 observable.  All
+arithmetic compatibility and nonzero-form gap assumptions are identical to the
+existing weighted-budget port.
 -/
 def QuantitativeChenFaceCoreWeightedResidualPort : Prop :=
   ∃ C₁ C₂ : ℝ, 0 < C₁ ∧ 0 < C₂ ∧
