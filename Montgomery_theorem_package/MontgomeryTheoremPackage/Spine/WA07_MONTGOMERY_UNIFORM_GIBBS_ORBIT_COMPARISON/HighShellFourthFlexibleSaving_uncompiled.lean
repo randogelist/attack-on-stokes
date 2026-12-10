@@ -49,18 +49,32 @@ def CriticalHighShellCenteredPairSumFlexibleLaw : Prop :=
 
 /--
 The historical log^5 connected law is the eta=1 specialization of the
-flexible law.  This is a theoremic normalization target.
+flexible law.
 -/
-def FixedFiveImpliesFlexibleConnected : Prop :=
-  CriticalHighShellFourthConnectedLaw →
-    CriticalHighShellFourthConnectedFlexibleLaw
+theorem fixedFive_implies_flexibleConnected
+    (h : CriticalHighShellFourthConnectedLaw) :
+    CriticalHighShellFourthConnectedFlexibleLaw := by
+  refine ⟨1, ?_⟩
+  refine ⟨by norm_num, ?_⟩
+  obtain ⟨C, hC, N, hN⟩ := h
+  refine ⟨C, hC, N, ?_⟩
+  intro Y shell hY hActive
+  have hh := hN Y shell hY hActive
+  simpa [Real.rpow_natCast] using hh
 
 /--
 The historical log^5 pair-sum law is likewise the eta=1 specialization.
 -/
-def FixedFiveImpliesFlexiblePairSum : Prop :=
-  CriticalHighShellCenteredPairSumLaw →
-    CriticalHighShellCenteredPairSumFlexibleLaw
+theorem fixedFive_implies_flexiblePairSum
+    (h : CriticalHighShellCenteredPairSumLaw) :
+    CriticalHighShellCenteredPairSumFlexibleLaw := by
+  refine ⟨1, ?_⟩
+  refine ⟨by norm_num, ?_⟩
+  obtain ⟨C, hC, N, hN⟩ := h
+  refine ⟨C, hC, N, ?_⟩
+  intro Y shell hY hActive
+  have hh := hN Y shell hY hActive
+  simpa [Real.rpow_natCast] using hh
 
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
