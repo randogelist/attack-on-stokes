@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.37.0",
+  "version": "3.38.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -585,6 +585,12 @@
       "actual_capstone": "ACTUAL_MONTGOMERY_FROM_CANONICAL_DIAGONAL_LAW",
       "capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryCanonicalDiagonalCapstone_uncompiled.lean",
       "note": "Arbitrary defect sequence removed by exact diagonalization; only thresholds and finite arithmetic witnesses remain."
+    },
+    "canonical_source_root": {
+      "spine": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/CanonicalMain_uncompiled.lean",
+      "package_root": "Montgomery_theorem_package/MontgomeryTheoremPackageCanonical_uncompiled.lean",
+      "status": "prepared_uncompiled",
+      "note": "Historical MontgomeryTheoremPackage.lean remains unchanged until explicit native validation."
     }
   },
   "active_chain": [
@@ -720,6 +726,7 @@
     "wa07_canonical_diagonal_capstone": "prepared_source_theorem_body_uncompiled",
     "wa07_face_mass_carrying_gm_factorization": "prepared_source_theorem_bodies_uncompiled",
     "wa07_upper_exact_mixing_dini_split": "prepared_source_theorem_bodies_uncompiled",
-    "wa07_upper_pair_sum_rigidity_donor": "prepared_source_theorem_bodies_uncompiled"
+    "wa07_upper_pair_sum_rigidity_donor": "prepared_source_theorem_bodies_uncompiled",
+    "wa07_canonical_source_root": "prepared_source_only_uncompiled"
   }
 }
