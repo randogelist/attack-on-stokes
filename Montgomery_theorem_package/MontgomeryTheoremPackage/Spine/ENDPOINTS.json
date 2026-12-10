@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.27.0",
+  "version": "3.28.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -153,7 +153,7 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/UpperOrbitFunctional_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreKronecker_uncompiled.lean"
     ],
-    "open_leaf": "WA07_CANONICAL_UPPER_DINI_RATIO_PLUS_WEIGHTED_FACE_SCALAR_COST",
+    "open_leaf": "WA07_CANONICAL_UPPER_DINI_RATIO_PLUS_SPARSE_FACE_SCALAR_COST",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -162,8 +162,8 @@
     "note": "Directional comparison only; unused reverse pressure bounds are not assumed.",
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellCanonicalDiniRatioLaw + CanonicalFaceCoreWeightedScalarCostLaw",
-    "normal_form": "Upper: canonical normalized positive-part pair Dini ratio tends to zero. Face: after choosing a larger slack, the total coordinatewise weighted Chen approximation+localization cost is o((log T)^2) at arbitrarily large heights.",
+    "equivalent_open_leaf": "CriticalHighShellCanonicalDiniRatioLaw + CanonicalFaceCoreSparseScalarCostLaw",
+    "normal_form": "Upper: canonical normalized positive-part pair Dini ratio tends to zero. Face: after choosing a larger slack, one may sparsely retain only selected core zero coordinates; deterministic omitted-weight cost plus Chen approximation/localization cost is o((log T)^2) cofinally.",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H4",
@@ -468,6 +468,27 @@
         "CanonicalFaceCoreBoundedCompatibleSmallDivisor",
         "CanonicalEffectiveLI"
       ]
+    },
+    "sparse_scalar_normal_form": {
+      "status": "sharpest_prepared_face_form",
+      "upper": "CriticalHighShellCanonicalDiniRatioLaw",
+      "face": "CanonicalFaceCoreSparseScalarCostLaw",
+      "sparse_budget": "B_gamma in Nat; B_gamma=0 removes coordinate gamma from every bounded relation and pays 2*w_gamma deterministic defect",
+      "approximation_cost": "sum_{B_gamma=0} 2 w_gamma + sum_{B_gamma>0} faceChenFixedBudgetError(B_gamma) w_gamma",
+      "entropy_factor": "product_{B_gamma>0} B_gamma",
+      "exact_relations": "quarter compatibility required only for modes supported on retained coordinates and bounded by B",
+      "nonzero_relations": "one positive gap lower-bounds every such nonzero form",
+      "receiver": "sparseScalarCost_to_cofinalHeightRecurrence",
+      "theorem_port": "QuantitativeChenFaceCoreSparseBudgetPort",
+      "capstone": "ACTUAL_MONTGOMERY_FROM_SPARSE_SCALAR_WA07",
+      "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomerySparseScalarCapstone_uncompiled.lean",
+      "stronger_face_forms": [
+        "CanonicalFaceCoreWeightedScalarCostLaw",
+        "CanonicalFaceCoreWeightedBudgetSlackCofinalEntropyGap",
+        "CanonicalFaceCoreCofinalChenGain",
+        "CanonicalFaceCoreCofinalEntropyGap",
+        "CanonicalEffectiveLI"
+      ]
     }
   },
   "active_chain": [
@@ -586,6 +607,9 @@
     "wa07_scalar_capstone": "prepared_source_only_uncompiled",
     "wa07_face_weighted_scalar": "prepared_source_only_uncompiled",
     "wa07_weighted_scalar_capstone": "prepared_source_only_uncompiled",
-    "wa07_weighted_chen_port": "theorem_port_proof_reconstruction_target; weighted+dependent+localized combination not treated as a new arithmetic WA"
+    "wa07_weighted_chen_port": "theorem_port_proof_reconstruction_target; weighted+dependent+localized combination not treated as a new arithmetic WA",
+    "wa07_face_sparse_scalar": "prepared_source_only_uncompiled",
+    "wa07_sparse_scalar_capstone": "prepared_source_only_uncompiled",
+    "wa07_sparse_chen_port": "theorem_port_reconstruction_target; apply weighted/dependent Chen only on retained coordinates and pay omitted coordinates deterministically"
   }
 }
