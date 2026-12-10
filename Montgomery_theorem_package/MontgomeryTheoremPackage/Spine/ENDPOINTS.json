@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.10.0",
+  "version": "3.11.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -128,9 +128,13 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/BandlimitedWavelet_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellPairSumEnergy_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_CONNECTED_FOURTH/B-Tier.txt",
-      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_ZERO_ENERGY_LOG_GAP.md"
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_ZERO_ENERGY_LOG_GAP.md",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/KernelIdentity_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ZeroCountSquareMass_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_COARSE_ZERO_COUNT_RECONNECT.md",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/SIGNED_PAIR_SUM_COSINE_NORMAL_FORM.md"
     ],
-    "open_leaf": "WA07-H4_CONNECTED_FOURTH_LOG_SAVING",
+    "open_leaf": "WA07-H4_SIGNED_CENTERED_PAIR_SUM_LOG_SAVING",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -139,20 +143,30 @@
     "note": "Directional comparison only; unused reverse pressure bounds are not assumed.",
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellFourthConnectedLaw",
+    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumLaw",
     "normal_form": "canonical Bessel-vector Rayleigh quotient has directional o(scale) logarithmic loss on every active request",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H4",
         "status": "open_research_leaf",
-        "name": "BANDLIMITED_CONNECTED_FOURTH_LOG_SAVING",
-        "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthCorrelation_uncompiled.lean",
-        "exact_target": "CriticalHighShellFourthConnectedLaw",
+        "name": "SIGNED_CENTERED_PAIR_SUM_LOG_SAVING",
+        "exact_target": "CriticalHighShellCenteredPairSumLaw",
+        "real_connected_target": "CriticalHighShellFourthConnectedLaw",
         "carrier": "upperFourthWaveletPacket",
         "active_range": "upperFourthActive: h < exp(Y/2)*Y^2",
-        "pair_sum_donor": "CriticalHighShellCenteredPairSumLaw",
-        "prime_side_donor": "max(0,C4(X,l)) << X*l/log^(5+delta)(2X/l)",
-        "literature_calibration": "Gafni-Tao under RH reaches correct polynomial scale X*l but unsigned zero-energy loses logarithmic powers",
+        "zero_side_normal_form": "signed pair-sum cosine-sinc sum minus Wick <= C/[h log^5(2h)]",
+        "prime_side_normal_form": "max(0,C4(X,l)) << X*l/log^(5+delta)(2X/l)",
+        "theoremic_support": [
+          "bandlimited cubic-spline profile facts",
+          "exact local fourth-cell kernel",
+          "pair polynomial square identity",
+          "real wavelet fourth <= complex pair energy",
+          "pair-sum expansion -> real fourth domination",
+          "coefficient O(1/h)"
+        ],
+        "reconnect_support": [
+          "unconditional xi/theta/Jensen cumulative O(T log T) zero count -> packet count -> square mass"
+        ],
         "b_tier_derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_CONNECTED_FOURTH/B-Tier.txt"
       },
       "face_sector": {
@@ -216,6 +230,8 @@
     "wa07_high_shell_connected_fourth": "prepared_source_only_uncompiled",
     "wa07_bandlimited_wavelet": "prepared_source_only_uncompiled",
     "wa07_pair_sum_energy": "prepared_source_only_uncompiled",
-    "wa07_h4_local_terminal": "corrected_to_exp_Y_over_2_times_Y_sq"
+    "wa07_h4_local_terminal": "corrected_to_exp_Y_over_2_times_Y_sq",
+    "wa07_h4_pair_sum_kernel": "prepared_source_only_uncompiled",
+    "wa07_h4_coarse_zero_count": "existing_unconditional_donor_reconnect_open"
   }
 }
