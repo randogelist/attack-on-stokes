@@ -3,6 +3,7 @@ import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPAR
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.ActualPrimeTwoFaceAssembly_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceKroneckerContracts_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.SquareMassFromCriticalSupport_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.PairSumRigidityFromFaceLI_uncompiled
 
 set_option autoImplicit false
 noncomputable section
@@ -29,21 +30,25 @@ root. They are kept explicit to avoid claiming that either follows from the
 other.
 -/
 structure ActualWA07ResearchContent : Prop where
-  upper : CriticalHighShellCenteredPairSumFlexibleLaw
+  upper : CriticalHighShellNonzeroPairMixingFlexibleLaw
   face : CanonicalFaceKroneckerLogarithmicLI
 
 /-- Upper research content plus theoremic support supplies actual WA01. -/
 theorem actualWA07_upper_to_WA01
     (hRH : RiemannHypothesis)
     (S : ActualWA07Support hRH)
-    (hUpper : CriticalHighShellCenteredPairSumFlexibleLaw) :
+    (hFace : CanonicalFaceKroneckerLogarithmicLI)
+    (hUpper : CriticalHighShellNonzeroPairMixingFlexibleLaw) :
     WA_MONTGOMERY_UNIFORM_BOUNDARY actualPrimeCountingProfile := by
   have hSq : CriticalHighShellSquareMassLaw :=
     criticalZeroSupport_to_highShellSquareMass S.zeroCount
+  have hPair : CriticalHighShellCenteredPairSumFlexibleLaw :=
+    faceLI_and_nonzeroMixingFlexible_to_centeredPairSumFlexible
+      hFace hUpper
   have hWA04 :=
     pairSumFlexible_to_actual_WA04
       hRH S.zeroCount hSq
-      S.reproduction S.terminal hUpper
+      S.reproduction S.terminal hPair
   exact WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL.to_WA01 hWA04
 
 /-- Face research content plus theoremic support supplies both lower faces. -/
@@ -68,7 +73,7 @@ theorem ACTUAL_MONTGOMERY_FROM_REDUCED_WA07
     (S : ActualWA07Support hRH)
     (W : ActualWA07ResearchContent) :
     MontgomeryMaximalPNT actualPrimeCountingProfile := by
-  have hUpper := actualWA07_upper_to_WA01 hRH S W.upper
+  have hUpper := actualWA07_upper_to_WA01 hRH S W.face W.upper
   have hLower := actualWA07_face_to_WA02_WA03 hRH S W.face
   exact
     (MontgomeryTheoremPackage.montgomery_ax_wa_normal_form
