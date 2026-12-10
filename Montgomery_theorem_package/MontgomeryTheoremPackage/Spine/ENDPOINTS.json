@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.16.0",
+  "version": "3.17.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -196,6 +196,20 @@
           "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellTransitionFrontier_uncompiled.lean",
           "anti_inference": "Published fixed-order Gowers savings operate above the mean/uniformity scale; by themselves they do not supply the centered fourth fluctuation-scale bound X*l/log^(4+delta).",
           "correction_note": "GOWERS_FLUCTUATION_SCALE_GAP.md"
+        },
+        "arithmetic_coordinate": {
+          "name": "MASTER_SIGNED_CONNECTED_FOURTH_AGGREGATE",
+          "status": "open_arithmetic_research_coordinate",
+          "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PrimeConnectedAggregate_uncompiled.lean",
+          "exact_identity": "discretePrimeConnectedFourthAggregate = X^2 * discretePrimeFourthCumulant for X>0",
+          "target_scale": "X^3*l/log^(4+delta)(2X/l) in denominator-cleared form",
+          "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/MASTER_CONNECTED_FOURTH_COORDINATE.md"
+        },
+        "distinct_coordinate": {
+          "name": "DiscretePrimeDistinctConnectedFourthFlexibleLogSaving",
+          "status": "prospective_narrowing_not_yet_promoted",
+          "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/DistinctConnectedFourthAggregate_uncompiled.lean",
+          "blocking_bridge": "RepeatedConnectedFourthNegligible on the full optimized H4 moving range"
         }
       },
       "face_sector": {
@@ -285,6 +299,9 @@
     "wa07_face_core_scalar_limits": "prepared_source_only_uncompiled",
     "wa07_h4_gowers_port": "open_transport_target_scale_gap_documented",
     "wa07_face_finite_scale_li": "prepared_source_only_uncompiled",
-    "wa07_face_quantitative_kronecker": "b_tier_bridge_target_open"
+    "wa07_face_quantitative_kronecker": "b_tier_bridge_target_open",
+    "wa07_h4_connected_aggregate_identity": "prepared_source_only_uncompiled",
+    "wa07_h4_literal_prime_aggregate": "prepared_source_only_uncompiled",
+    "wa07_h4_distinct_repeated_split": "prepared_source_only_uncompiled"
   }
 }
