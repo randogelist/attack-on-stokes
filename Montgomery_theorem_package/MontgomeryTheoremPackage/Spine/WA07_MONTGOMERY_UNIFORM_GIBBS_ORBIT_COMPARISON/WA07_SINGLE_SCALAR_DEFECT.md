@@ -165,3 +165,53 @@ compatible-dependency Chen fallback at other heights.
 
 This hybridized c(r,H) is the face component used by the sharpest current
 single-scalar defect D_WA07.
+
+
+## 10. Literal witnessed scalar source
+
+The abstract clipped-sup/liminf presentation above now has an exact
+quantifier-level source replacement:
+
+  WA07WitnessedSingleScalarLaw.
+
+A witness carries one nonnegative scalar sequence d(n) with d(n)->0.
+
+For each n:
+
+  UPPER:
+    one threshold Y_n such that every Y>=Y_n satisfies
+      upperCanonicalDiniRatio(Y) <= d(n);
+
+  FACE:
+    one fixed slack r_n>=n and a cofinal height family
+      H_n(H0)>=H0
+    such that at every selected height the hybrid sparse face mechanism
+    (GM-independent or Chen-compatible) has normalized cost <= d(n).
+
+The cofinal height family is essential.  A previous one-height-per-index draft
+would not recover the face quantifier because the slack must remain fixed while
+H0 varies; that draft has been corrected.
+
+Prepared source proves
+
+  WA07WitnessedSingleScalarLaw
+  <->
+  CriticalHighShellCanonicalDiniRatioLaw
+  AND
+  CanonicalFaceCoreSparseHybridScalarLaw.
+
+The reverse implication uses the explicit diagonal precision
+
+  d(n)=1/(n+1),
+
+choosing one upper threshold and, for the face side, one fixed slack together
+with a cofinal family of hybrid witnesses.
+
+The actual-zeta conditional capstone is
+
+  ACTUAL_MONTGOMERY_FROM_WITNESSED_SINGLE_SCALAR_LAW.
+
+Hence the single-scalar normal form is now available without EReal supremum,
+infimum or liminf infrastructure.
+
+Evidence status remains PREPARED_SOURCE_ONLY / UNCOMPILED.
