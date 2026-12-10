@@ -1,0 +1,34 @@
+{
+  "schema": "ramanujanse-an02-native-work-check-v1",
+  "status": "PREPARED_UNVERIFIED",
+  "sourceBasis": "48916c8fe5fa159a2d10910689ee2eda2a36f204",
+  "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "worker": "leaner-e-01",
+  "package": "Ramanujanse",
+  "target": "+Ramanujanse.AN02WorkCheck:leanArts",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "root": "Ramanujanse.SMOOTH_SLAB_CALIBRATION",
+  "strictRootType": "Ramanujanse.SmoothSlabCalibration",
+  "explicitConjecturalHypotheses": [],
+  "newCustomAxioms": 0,
+  "expectedAxiomInventory": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "inventoryVerified": false,
+  "route": "Strengthen AC02--AC06 to H5 reference, N^-8 squared H1 error, H4 uniform error; finite-dimensional physical jet polynomials and compact scalar normalization.",
+  "modules": [
+    "AN02Tail",
+    "AN02Error",
+    "AN02Physical",
+    "AN02Calibration",
+    "AN02WorkCheck"
+  ],
+  "priorProofEvidence": "Existing conditional receiver only, not AN02",
+  "conditionalCorollary": "Ramanujanse.RAMANUJAN_TO_STRONG_COMMUTATOR_BOUND_ANALYTICAL_CALIBRATED",
+  "remainingConjecturalJunction": "AnalyticalExclusion F",
+  "actualAutomorphicCoverageProved": false,
+  "nativeWorkPass": false,
+  "finalCertification": false
+}
