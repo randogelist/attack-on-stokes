@@ -2,6 +2,7 @@ import MontgomeryTheoremPackage.Spine.Receiver
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.UpperFlexibleReceiver_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.ActualPrimeTwoFaceAssembly_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceKroneckerContracts_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.SquareMassFromCriticalSupport_uncompiled
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +18,6 @@ No Montgomery research conclusion is stored in this structure.
 -/
 structure ActualWA07Support (hRH : RiemannHypothesis) : Type where
   zeroCount : CriticalZeroCountSupport
-  squareMass : CriticalHighShellSquareMassLaw
   reproduction : FlexibleFourthLocalReproductionPort
   terminal : FlexibleFourthSupToActualTailPort hRH
   kronecker : QuantitativeKroneckerFacePort
@@ -38,9 +38,11 @@ theorem actualWA07_upper_to_WA01
     (S : ActualWA07Support hRH)
     (hUpper : CriticalHighShellCenteredPairSumFlexibleLaw) :
     WA_MONTGOMERY_UNIFORM_BOUNDARY actualPrimeCountingProfile := by
+  have hSq : CriticalHighShellSquareMassLaw :=
+    criticalZeroSupport_to_highShellSquareMass S.zeroCount
   have hWA04 :=
     pairSumFlexible_to_actual_WA04
-      hRH S.zeroCount S.squareMass
+      hRH S.zeroCount hSq
       S.reproduction S.terminal hUpper
   exact WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL.to_WA01 hWA04
 
