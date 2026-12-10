@@ -89,12 +89,26 @@ theorem banksPairSumPoissonLawAt_iff_flexiblePairSumAt (η : ℝ) :
       mul_pos (pow_pos hL 3) hR
     change d * max 0 E / L ^ 3 ≤
       C / (L ^ 3 * Real.rpow L (4 + η)) at hb
+    have hL3 : 0 < L ^ 3 := pow_pos hL 3
+    have hb1 :
+        d * max 0 E ≤ C / Real.rpow L (4 + η) := by
+      rw [div_le_iff₀ hL3] at hb
+      calc
+        d * max 0 E
+          ≤ (C / (L ^ 3 * Real.rpow L (4 + η))) * L ^ 3 := hb
+        _ = C / Real.rpow L (4 + η) := by
+          field_simp [hL3.ne', hR.ne']
+          ring
     have hmax :
         max 0 E ≤ C / (d * Real.rpow L (4 + η)) := by
       rw [div_le_iff₀ (mul_pos hd hR)]
-      rw [div_le_iff₀ hden] at hb
-      have hL3 : 0 < L ^ 3 := pow_pos hL 3
-      nlinarith
+      have hm := mul_le_mul_of_nonneg_right hb1 hR.le
+      calc
+        max 0 E * (d * Real.rpow L (4 + η))
+          = (d * max 0 E) * Real.rpow L (4 + η) := by ring
+        _ ≤ (C / Real.rpow L (4 + η)) *
+            Real.rpow L (4 + η) := hm
+        _ = C := by field_simp [hR.ne']
     have hE : E ≤ max 0 E := le_max_right _ _
     dsimp [E, d, L] at hE hmax ⊢
     exact hE.trans hmax
@@ -120,13 +134,22 @@ theorem banksPairSumPoissonLawAt_iff_flexiblePairSumAt (η : ℝ) :
     change d * max 0 E / L ^ 3 ≤
       C / (L ^ 3 * Real.rpow L (4 + η))
     have hL3 : 0 < L ^ 3 := pow_pos hL 3
-    rw [div_le_iff₀ hL3]
-    rw [div_mul_eq_div_mul_one_div, div_le_iff₀ hR]
     have hraw :
         d * max 0 E ≤ C / Real.rpow L (4 + η) := by
-      rw [← div_le_iff₀ hd]
-      simpa [div_eq_mul_inv, mul_assoc, mul_comm, mul_left_comm] using hmax
-    nlinarith
+      have hm := mul_le_mul_of_nonneg_left hmax hd.le
+      calc
+        d * max 0 E
+          ≤ d * (C / (d * Real.rpow L (4 + η))) := hm
+        _ = C / Real.rpow L (4 + η) := by
+          field_simp [hd.ne', hR.ne']
+          ring
+    calc
+      d * max 0 E / L ^ 3
+        ≤ (C / Real.rpow L (4 + η)) / L ^ 3 :=
+          div_le_div_of_nonneg_right hraw hL3.le
+      _ = C / (L ^ 3 * Real.rpow L (4 + η)) := by
+        field_simp [hL3.ne', hR.ne']
+        ring
 
 /-- Existential seven-log Banks normal form equals the flexible pair-sum law. -/
 theorem banksPairSumPoissonLogSaving_iff_flexiblePairSum :
