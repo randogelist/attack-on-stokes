@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.40.0",
+  "version": "3.41.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -357,7 +357,13 @@
           "classical_support": [
             "PositiveFaceMassUpper",
             "FacePowerCoreTailLaw"
-          ]
+          ],
+          "classical_omitted_mass_closure": {
+            "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FacePowerCoreOmittedBridge_uncompiled.lean",
+            "theorem": "powerCoreTailLaw_to_sparseOmittedMassPort",
+            "composed_theorem": "powerCoreArithmetic_to_hybrid",
+            "note": "Finite injection/reindexing reduces sparse omitted mass to the existing FacePowerCoreTailLaw; no new analytical tail hypothesis."
+          }
         }
       },
       "stronger_alternate_upper_donor": {
@@ -760,6 +766,7 @@
     "wa07_canonical_source_root": "prepared_source_only_uncompiled",
     "wa07_canonical_focused_work_check": "prepared_source_only_no_worker_assigned",
     "wa07_face_power_core_mass_carrying": "prepared_source_theorem_bodies_uncompiled",
-    "wa07_face_power_core_omitted_bridge": "prepared_source_theorem_bodies_uncompiled"
+    "wa07_face_power_core_omitted_bridge": "prepared_source_theorem_bodies_uncompiled",
+    "wa07_face_power_core_tail_reindex": "prepared_source_theorem_bodies_uncompiled"
   }
 }
