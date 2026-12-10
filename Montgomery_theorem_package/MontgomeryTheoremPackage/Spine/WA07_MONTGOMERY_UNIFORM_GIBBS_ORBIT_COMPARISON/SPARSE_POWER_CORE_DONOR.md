@@ -64,17 +64,13 @@ The number of retained coordinates is
 
   N(T^a)=O(T^a log T).
 
-For fixed M, the Chen entropy satisfies
+For the bounded-independent specialization, Gonek--Montgomery Theorem 5.1
+does not charge a Cartesian Fourier entropy factor at all. The retained
+dimension may therefore be large without producing M^(N(T^a)) localization
+loss.
 
-  log Ent = N(T^a) log M
-          = O_epsilon(T^a log T).
-
-For every fixed critical-time slack r,
-
-  T^a log T = o(T^(1+1/(r+1))).
-
-Hence the Fourier entropy is automatically negligible relative to the
-logarithm of the WA07 face block.
+The only finite-Fourier cost is the weighted quadratic approximation
+O(M^(-2)) times retained mass.
 
 ## 5. Remaining arithmetic requirement
 
@@ -84,25 +80,25 @@ A sufficient bounded-compatible gap law is:
 
   for the selected a,M,r and cofinally large T,
 
-  * every exact relation with |k_gamma|<=M, gamma<=T^a, is quarter-compatible;
-  * every nonzero such relation has gap Delta(T)>0;
+  * there is no nonzero exact relation with |k_gamma|<=M among
+    gamma<=T^a;
+  * every nonzero such form has gap Delta(T)>0;
   *
 
-      -log Delta(T) = o(T^(1+1/(r+1))).
+      Y_face(r,T) * Delta(T) -> infinity.
 
-Then
+Then the dimension-free Gonek--Montgomery receiver closes the retained
+positive face.
 
-  M^(N(T^a)) / [Y_face(r,T) Delta(T)] -> 0,
-
-and the sparse Chen receiver closes the positive face.
-
-One may replace the little-o condition by any explicit bound
+A convenient sufficient quantitative form remains
 
   Delta(T) >= exp(-T^q)
 
 with
 
-  q < 1 + 1/(r+1).
+  q < 1 + 1/(r+1),
+
+because the face block has logarithm T^(1+1/(r+1)).
 
 ## 6. Strength comparison
 
