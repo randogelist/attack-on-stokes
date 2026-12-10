@@ -137,6 +137,22 @@ theorem effectiveLI_to_profileCofinal
     hHeight
 
 /--
+Minimal cofinal profile-form face arithmetic root.
+
+Only one admissible core profile and cofinally many heights are required.
+-/
+def CanonicalFaceCofinalProfileEffectiveLIRoot : Prop :=
+  ∃ P : FaceCoreProfile, CanonicalFaceProfileCofinalEffectiveLI P
+
+/-- Full ELI supplies the cofinal profile root through any admissible profile. -/
+theorem effectiveLI_to_cofinalProfileRoot
+    (hELI : CanonicalEffectiveLI)
+    (P : FaceCoreProfile)
+    (hHeight : FaceCoreProfileEventuallyTwo P) :
+    CanonicalFaceCofinalProfileEffectiveLIRoot :=
+  ⟨P, effectiveLI_to_profileCofinal hELI P hHeight⟩
+
+/--
 Minimal profile-form face arithmetic donor: there exists an admissible
 log-full/height-negligible core on which the required slack-specific ELI holds.
 -/
