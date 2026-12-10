@@ -36,6 +36,24 @@ def FaceCoreQuarterCompatible
   faceCoreLinearForm H k = 0 →
     ∃ q : ℤ, faceCoreCoordinateSum k = 4 * q
 
+/--
+Any exact relation whose total coordinate sum is zero is automatically
+compatible with the quarter-phase target.
+
+In particular, the relation vector attached to an additive pair collision
+gamma_1 + gamma_2 = gamma_3 + gamma_4 has coefficient pattern
+(+1,+1,-1,-1) and total sum zero.  Hence the face compatibility law cannot
+by itself exclude the exact pair collisions appearing in the upper H4 sector.
+-/
+theorem faceCoreQuarterCompatible_of_coordinateSum_zero
+    {H : ℕ}
+    (k : ZetaCriticalZeroUpToHeight (faceCoreHeight H) → ℤ)
+    (hsum : faceCoreCoordinateSum k = 0) :
+    FaceCoreQuarterCompatible k := by
+  intro _hzero
+  refine ⟨0, ?_⟩
+  simpa [hsum]
+
 /-- Coefficient-budget predicate for the quantitative core Kronecker localizer. -/
 def FaceCoreModeWithinBudget
     (η : ℝ) {H : ℕ}
