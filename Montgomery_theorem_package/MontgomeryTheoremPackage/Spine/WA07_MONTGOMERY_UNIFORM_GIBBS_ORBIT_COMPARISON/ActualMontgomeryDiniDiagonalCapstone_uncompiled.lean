@@ -1,5 +1,6 @@
 import MontgomeryTheoremPackage.Spine.Receiver
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.HighShellFourthDini_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.UpperTerminalIndex_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceCoreChenDiagonalCofinal_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CofinalSlackPrimeReceivers_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceCoreAsymptoticsPort_uncompiled
@@ -20,7 +21,6 @@ structure ActualWA07DiniDiagonalSupport (hRH : RiemannHypothesis) : Type where
   zeroCountPort : ClassicalZeroCountPort
   squareMassPort : CriticalZeroSupportToHighShellSquareMass
   diniUpper : DiniPairSumToActualWA04Port hRH
-  terminalIndex : UpperFourthTerminalIndexExists
   coreLimits : CriticalZeroSupportToFaceCoreLimits
   chen : QuantitativeChenFaceCoreCompatiblePort
   chenBudgetChoice : ChenFixedBudgetChoice
@@ -53,7 +53,7 @@ theorem actualWA07_diniDiagonal_upper_to_WA01
   have hSq : CriticalHighShellSquareMassLaw :=
     criticalZeroSupport_to_highShellSquareMass S.squareMassPort Z
   have hWA04 :=
-    S.diniUpper Z hSq S.terminalIndex hUpper
+    S.diniUpper Z hSq upperFourthTerminalIndexExists hUpper
   exact WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL.to_WA01 hWA04
 
 /-- Joint cofinal Chen law supplies the cofinal-slack phase recurrence. -/
