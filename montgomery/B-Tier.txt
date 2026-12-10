@@ -1594,3 +1594,163 @@ CURRENT SHARED-DONOR FRONTIER
 
 Thus the face arithmetic input is now simultaneously thinner in carrier and
 shared across both WA07 sectors.
+
+
+======================================================================
+21. WA07 FIXED-BUDGET CHEN FACE REDUCTION
+======================================================================
+
+The thin-core face arithmetic input can be weakened again by using Chen's
+weighted l2 quantitative Kronecker theorem rather than a uniform sup-norm
+phase box theorem.
+
+WEIGHTED DEFECT MATCH
+
+Normalize one core phase by
+
+  d_gamma(t)
+    = || gamma t/(2*pi) - 3/4 ||.
+
+Then
+
+  1 + sin(gamma t)
+    = 1 - cos(2*pi*d_gamma(t))
+    <= 2*pi^2 d_gamma(t)^2.
+
+Hence the actual weighted positive-face defect is bounded directly by the
+weighted l2 approximation error
+
+  2*pi^2 sum_gamma w_gamma d_gamma(t)^2.
+
+Chen's theorem is therefore matched to the WA07 objective without first
+forcing a uniform phase tolerance on every coordinate.
+
+FIXED COEFFICIENT BUDGET
+
+For any requested normalized defect epsilon, choose one integer M=M(epsilon)
+large enough that
+
+  (pi^2/2)
+  sin^2(pi/[2(M+1)])
+  * M_core(T)
+
+is at most an epsilon-fraction of (log T)^2.
+
+Because M_core(T)<< (log T)^2, M depends on epsilon but NOT on the number of
+zero coordinates.
+
+The arithmetic donor therefore becomes
+
+  CanonicalFaceCoreBoundedCompatibleSmallDivisor:
+
+for every fixed face slack r and every fixed integer M>=1, exact bounded
+relations are allowed when they respect the quarter-phase target, while every
+genuinely nonzero bounded linear form satisfies
+
+  |sum k_gamma gamma|
+    >= C_(r,M) exp(-T^(1+epsilon_r))
+
+for
+
+  gamma <= U_T=T/(1+log T)^3,
+  |k_gamma|<=M,
+  epsilon_r=1/[2(r+2)].
+
+This is strictly weaker than every previous prepared donor:
+
+  full ELI
+  -> full-carrier logarithmic Kronecker
+  -> thin-core logarithmic Kronecker
+  -> thin-core compatible logarithmic Kronecker
+  -> FIXED-M compatible thin-core small divisors.
+
+RESCALING TO CHEN'S MOD-ONE THEOREM
+
+Set
+
+  sigma
+    ~ [M N(U_T) U_T]^(-1),
+
+and use Chen frequencies
+
+  lambda_gamma = sigma gamma/(2*pi).
+
+For every bounded coefficient vector,
+
+  |sum k_gamma lambda_gamma| < 1/2,
+
+so distance to the nearest integer equals the absolute scaled zero-linear
+form unless the form is exactly zero. Exact zero relations are handled by the
+quarter-phase compatibility condition.
+
+If Chen searches an integer parameter s and the original face time is
+
+  t=sigma s,
+
+then a search interval of original length L corresponds to length L/sigma in
+s, while the scaled dual gap is sigma*gap/(2*pi). Their product is
+
+  (L/sigma) * (sigma*gap/(2*pi))
+    = L*gap/(2*pi).
+
+Thus sigma cancels from the localization cost.
+
+CHEN LOCALIZATION ENTROPY
+
+The extended weighted theorem contributes a localization factor M^D, where D
+is the number of thin-core coordinates. For fixed M,
+
+  log M^D = D log M.
+
+Classical zero counting on
+
+  U_T=T/(log T)^3
+
+gives
+
+  D=O(T/log^2 T).
+
+Therefore
+
+  D log M = O_M(T/log^2 T).
+
+The small-divisor reciprocal contributes exponent
+
+  T^(1+epsilon_r),
+
+whereas the available critical face block has logarithmic size
+
+  T^(1+1/(r+1)),
+
+and
+
+  epsilon_r < 1/(r+1).
+
+Consequently
+
+  M^D exp(T^(1+epsilon_r))
+    = o(exp(T^(1+1/(r+1)))).
+
+So the Chen localization fits inside the critical WA07 face block.
+
+STRONGEST PREPARED ACTUAL CAPSTONE
+
+The source theorem
+
+  ACTUAL_MONTGOMERY_FROM_CHEN_REDUCED_WA07
+
+has research content exactly
+
+  FACE:
+    CanonicalFaceCoreBoundedCompatibleSmallDivisor;
+
+  UPPER:
+    CriticalHighShellCenteredPairSumFlexibleLaw.
+
+All remaining inputs are theorem-port/reconnect support:
+classical zero counting, thin-core asymptotics, Chen's quantitative weighted
+Kronecker theorem, the elementary fixed-M choice/localization comparison,
+Li_81 smoothing, local reproduction and terminal explicit-formula transport.
+
+This is the weakest actual-zeta research package presently prepared in the
+project.
