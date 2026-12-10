@@ -818,3 +818,167 @@ saving remains the research donor.
 
 The positive-face sector remains the fixed-slack Lamzouri ELI MGF route as a
 conditional donor. WA07 remains the sole ordinary semantic root.
+
+
+======================================================================
+17. WA07 CURRENT SHARP FRONTIER
+======================================================================
+
+This section supersedes the donor-strength descriptions in Sections 14--16
+without changing the singular-root capstone.
+
+ORDINARY CAPSTONE
+
+  RH
+  + WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+  -------------------------------------------------
+  MONTGOMERY_MAXIMAL_PNT.
+
+WA07-F | WEAKENED POSITIVE-FACE DONOR
+
+Full Lamzouri Effective LI remains a sufficient donor, but is no longer the
+narrowest identified face input.
+
+Let N(T) be the number of distinct actual critical-line zero coordinates up to
+height T and set
+
+  Q(T)=floor(sqrt(N(T))).
+
+For each fixed face slack r, it is enough to assume a small-divisor bound
+
+  |sum k_gamma gamma|
+    >= C_r exp(-T^(1+epsilon_r))
+
+only for nonzero integer vectors with
+
+  |k_gamma| <= Q(T),
+
+where
+
+  epsilon_r = 1/[2(r+2)]
+
+lies strictly below the available critical-time exponent
+
+  1 + 1/(r+1).
+
+This is
+
+  CanonicalFaceSlackFiniteScaleLI.
+
+The intended direct quantitative-Kronecker bridge uses only a slowly shrinking
+phase box, not a full independent-model MGF comparison. Its entropy cost is
+
+  O(N(T) log N(T)) = O(T (log T)^2),
+
+which is o(T^(1+1/(r+1))) for every fixed slack r by classical zero counting.
+Thus the critical face time scale has room for both the Fourier entropy and
+the finite-scale small-divisor loss.
+
+Source chain:
+
+  CanonicalEffectiveLI
+    -> CanonicalFaceFiniteScaleLI
+    -> CanonicalFaceSlackFiniteScaleLI
+    -> [quantitative Kronecker bridge]
+    -> WA05
+    -> WA02
+    -> cubic sign transfer
+    -> WA03.
+
+Therefore ELI is retained as a stronger literature-calibrated donor, not as the
+minimal semantic face requirement.
+
+WA07-H4 | OPTIMIZED UPPER DONOR
+
+The zero-side research leaf remains fixed fourth order:
+
+  CriticalHighShellCenteredPairSumFlexibleLaw
+
+with one arbitrary positive logarithmic reserve eta:
+
+  signed centered pair-sum energy
+    <= C/[h log^(4+eta)(2h)].
+
+The correct actual-prime normal form is the connected fourth cumulant with the
+same minimal positive reserve:
+
+  PrimeConnectedFourthFlexibleLogSaving:
+
+    exists delta>0:
+      max(0,C4(X,ell))
+        <= C X ell/log^(4+delta)(2X/ell)
+
+uniformly in the registered moving range.
+
+The earlier log^(5+delta) donor remains a stronger convenient specialization,
+not the active threshold.
+
+LITERAL MASTER COORDINATE
+
+Prepared finite source now exposes the exact denominator-cleared arithmetic
+coordinate. For integer X>0 and window ell,
+
+  discretePrimeConnectedFourthAggregate(X,ell)
+    = X^2 * discretePrimeFourthCumulant(X,ell).
+
+Hence the optimized donor is exactly one signed moving Master coordinate at
+scale
+
+  X^3 ell/log^(4+delta)(2X/ell).
+
+This coordinate is named conceptually
+
+  MASTER_SIGNED_CONNECTED_FOURTH_AGGREGATE.
+
+It must be estimated as one signed aggregate. Summing absolute errors over the
+ell^4 individual four-shift systems is scale-incompatible and does not supply
+WA07-H4.
+
+DISTINCT / REPEATED SPLIT
+
+The finite source also proves
+
+  full connected aggregate
+    = pairwise-distinct aggregate
+      + repeated-shift aggregate.
+
+The pairwise-distinct coordinate is the prospective narrowest Hardy--Littlewood
+research term. It is NOT yet promoted to the active donor because
+RepeatedConnectedFourthNegligible has not been proved on the complete optimized
+H4 moving range. The full connected aggregate remains the active arithmetic
+normal form until that bridge is closed.
+
+GOWERS CALIBRATION
+
+Recent quantitative Gowers theorems have important interval-length reach but
+do not by themselves imply the WA07-H4 fluctuation-scale bound. At
+ell~sqrt(X), an H/log^A X discrepancy produces a fourth-power scale of order
+
+  X^2/log^(4A) X,
+
+whereas WA07 permits only
+
+  X^(3/2)/log^(4+delta) X.
+
+No fixed logarithmic saving absorbs the missing polynomial factor sqrt(X).
+A valid Gowers route would therefore require exact model/Wick subtraction and
+signed multi-shift aggregation before paying the configuration-volume cost.
+
+Accordingly QuantitativeGowersLongRangePort is classified as an OPEN TRANSPORT
+TARGET, not a completed literature reconnect.
+
+CURRENT RESEARCH SIGNAL
+
+The ordinary problem is now concentrated into two internal manifestations of
+the one WA07 root:
+
+  upper:
+    MASTER_SIGNED_CONNECTED_FOURTH_AGGREGATE
+    / CriticalHighShellCenteredPairSumFlexibleLaw;
+
+  face:
+    CanonicalFaceSlackFiniteScaleLI
+    plus a quantitative-Kronecker transport.
+
+These are not promoted to separate capstone roots. WA07 remains the one open
+ordinary semantic endpoint.
