@@ -3,6 +3,7 @@ import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPAR
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.UpperTerminalIndex_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceCoreChenDiagonalCofinal_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.ChenBudgetChoice_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.ChenLocalizationProof_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CofinalSlackPrimeReceivers_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CofinalScaleCalibrationProofs_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceCoreAsymptoticsPort_uncompiled
@@ -25,7 +26,6 @@ structure ActualWA07DiniDiagonalSupport (hRH : RiemannHypothesis) : Type where
   diniUpper : DiniPairSumToActualWA04Port hRH
   coreLimits : CriticalZeroSupportToFaceCoreLimits
   chen : QuantitativeChenFaceCoreCompatiblePort
-  chenLocalization : ChenLocalizationFitsFaceBlock
   li81 : Li81SplineTwoFaceReceiver hRH
 
 /--
@@ -66,7 +66,8 @@ theorem actualWA07_diniDiagonal_face_to_cofinalRecurrence
   have hAsym : FaceCoreAsymptotics :=
     criticalZeroSupport_to_faceCoreAsymptotics S.coreLimits Z
   exact chenDiagonalCofinal_to_positiveFaceCofinalRecurrence
-    Z hAsym S.chen chenFixedBudgetChoice S.chenLocalization hFace
+    Z hAsym S.chen chenFixedBudgetChoice
+      (faceCoreAsymptotics_to_chenLocalizationFits hAsym) hFace
 
 /-- Joint cofinal Chen law supplies both actual lower recurrence interfaces. -/
 theorem actualWA07_diniDiagonal_face_to_WA02_WA03
