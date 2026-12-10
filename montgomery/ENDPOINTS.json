@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-montgomery-endpoints-v1",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
@@ -337,7 +337,11 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/EXACT_RELATION_MIXING_SPLIT.md",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ELI_FACE_DONOR.md",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthMoment_uncompiled.lean",
-      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthCorrelation_uncompiled.lean"
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthCorrelation_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/BandlimitedWavelet_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellPairSumEnergy_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_CONNECTED_FOURTH/B-Tier.txt",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_ZERO_ENERGY_LOG_GAP.md"
     ],
     "open_leaf": "WA07-H4_CONNECTED_FOURTH_LOG_SAVING",
     "source_status": "prepared_uncompiled",
@@ -355,6 +359,7 @@
       "face_tilt": "H/log H",
       "face_time": "exp(H^(1+1/(r+1))) for each fixed slack r"
     },
-    "upper_sector_note": "Active upper research leaf is fixed connected fourth correlation with logarithmic saving; square-mass/Wick layers are theoremic or classical-port work."
+    "upper_sector_note": "Bandlimited fixed-fourth wavelet on local terminal h<exp(Y/2)Y^2; centered pair-sum log saving is the closest zero-side donor.",
+    "semantic_description": "uniform critical orbit-functional comparison; Gibbs name retained as compatibility label"
   }
 }
