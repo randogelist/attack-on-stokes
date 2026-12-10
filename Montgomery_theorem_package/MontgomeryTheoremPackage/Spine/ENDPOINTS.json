@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.19.0",
+  "version": "3.20.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -290,6 +290,12 @@
           "theorem": "pairSumRigidNonzeroMixingDiniDonor_to_upper",
           "interpretation": "Only exact pair-sum/Sidon rigidity is needed for collisions; all quantitative upper difficulty is then in nonzero-frequency mixing at the exact Dini scale.",
           "strength_note": "CanonicalCriticalZeroPairSumRigid is qualitative and much weaker than any quantitative LI donor."
+        },
+        "face_compatibility_correction": {
+          "status": "sharp_face_does_not_remove_exact_pair_collisions",
+          "reason": "(+1,+1,-1,-1) pair-relation vectors have coordinate sum zero and are therefore automatically quarter-compatible",
+          "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreCompatibleKronecker_uncompiled.lean",
+          "implication": "retain exact-collision Dini term in the semantic upper leaf"
         }
       },
       "face_sector": {
@@ -638,6 +644,12 @@
         "exact-collision/nonzero-mixing Dini decomposition",
         "qualitative zero pair-sum rigidity donor"
       ]
+    },
+    "internal_independence_note": {
+      "statement": "Sharp face quarter-compatibility does not exclude upper pair-sum collisions.",
+      "theorem": "faceCoreQuarterCompatible_of_coordinateSum_zero",
+      "consequence": "Upper exact-collision Dini remains independent internal content unless a stronger exact-relation-free donor such as CanonicalFaceCoreKroneckerLogarithmicLI or CanonicalCriticalZeroPairSumRigid is assumed.",
+      "canonical_root_effect": "WA07CanonicalDiagonalLaw remains the preferred exact one-input packaging; no further face-to-upper collapse is currently justified."
     }
   },
   "active_chain": [
