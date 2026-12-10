@@ -1754,3 +1754,59 @@ Li_81 smoothing, local reproduction and terminal explicit-formula transport.
 
 This is the weakest actual-zeta research package presently prepared in the
 project.
+
+======================================================================
+22. H4 MULTIPLICITY CORRECTION
+======================================================================
+
+The actual WA07 zero carrier has one coordinate for each DISTINCT ordinate.
+Analytic multiplicity m_gamma is absorbed into the coefficient of that
+coordinate.
+
+Therefore the fixed-fourth wavelet coefficient is
+
+  a_gamma = m_gamma b_h(gamma),
+
+not merely b_h(gamma).
+
+The previously prepared source statement asserting a uniform O(1/h) bound on
+the grouped coefficient was incorrect after this distinct-coordinate
+normalization. It has been retired.
+
+The corrected base-factor estimate is
+
+  |b_h(gamma)| << gamma/h^2,   gamma<=h,
+  |b_h(gamma)| << 1/h,         h<gamma<=2h.
+
+The actual square mass is
+
+  V_h=sum_gamma m_gamma^2 |b_h(gamma)|^2.
+
+Use the classical multiplicity-weighted unit-shell count
+
+  sum_{u<gamma<=u+1} m_gamma << 1+log u.
+
+Then
+
+  sum_{u<gamma<=u+1} m_gamma^2
+    <= (sum m_gamma)^2
+    << (1+log u)^2.
+
+Summing the low and high frequency bins gives
+
+  V_h << log^2(2h)/h.
+
+Thus CriticalHighShellSquareMassLaw remains classical/theorem-port support,
+but it is NOT derived from distinct-zero cardinality times a multiplicity-free
+coefficient bound.
+
+All active reduced capstones now expose the corrected support interface
+
+  CriticalZeroSupportToHighShellSquareMass.
+
+The exact binning derivation is recorded in
+
+  MULTIPLICITY_SQUARE_MASS_DERIVATION.md.
+
+This correction does not change the WA07 research frontier. It only removes
+an invalid hidden normalization from the theoremic support layer.
