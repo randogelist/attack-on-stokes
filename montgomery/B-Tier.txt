@@ -1883,3 +1883,117 @@ Conditional on RH and the registered theorem-port support, these feed
 This remains a B-Tier conditional reduction.  The cofinal bounded small-divisor
 law is unproved for actual zeta-zero ordinates, the Chen theorem still needs a
 literal native theorem-port, and the signed upper pair-sum law remains open.
+
+
+======================================================================
+20. WA07 SHARP DINI / COFINAL FRONTIER
+======================================================================
+
+The current clean source-level sufficient frontier is strictly weaker on both
+WA07 sectors than the earlier positive-log / every-budget formulations.
+
+UPPER: DOUBLE-LOG / DINI-SCALE FIXED FOURTH
+
+The positive-log reserve
+
+  1/[h log^(4+eta) h]
+
+is stronger than necessary because it makes the dyadic high-zero tail o(1).
+
+WA04 only needs the raw high tail to be
+
+  o((log H)^2),
+
+where H=log Y is the low-zero cutoff.
+
+A clean weaker explicit fourth-moment law is
+
+  M4(Y,h)
+    << 1/[h log^4 h (log log h)^4].
+
+Local p=4 reproduction gives
+
+  sup |D_h|
+    << 1/[log h log log h].
+
+On the dyadic grid h_j=2^j H up to the local square-root terminal,
+
+  sum_j 1/[log h_j log log h_j]
+    = O(log H)
+    = o((log H)^2).
+
+Thus the active clean upper input is now
+
+  CriticalHighShellCenteredPairSumDoubleLogLaw.
+
+The true abstract threshold is even weaker: if
+
+  b(Y,h) = [h M4(Y,h)]^(1/4),
+
+then it is enough that
+
+  sum_(active dyadic h) b(Y,h)
+    = o((log H)^2).
+
+This is the Dini-type threshold recorded in UPPER_DINI_THRESHOLD.md.
+The double-log law is the clean explicit source-level representative, not the
+absolute semantic minimum.
+
+FACE: COFINAL FIXED-BUDGET CHEN LAW
+
+For the target-compatible thin-core Chen route, the small-divisor law need not
+hold for every fixed coefficient budget M.
+
+For each fixed face slack r it is enough that the set of admissible finite
+budgets is cofinal:
+
+  for every M0,
+    exists M>=M0
+
+such that eventually:
+
+  * every exact relation with |k_gamma|<=M is quarter-phase compatible;
+  * every nonzero linear form with |k_gamma|<=M has
+      |sum k_gamma gamma|
+        >= C_(r,M) exp(-T^(1+epsilon_r)).
+
+Constants and thresholds may depend arbitrarily on r and M.
+
+This is
+
+  CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor.
+
+For a requested defect epsilon, Chen's theorem only needs one sufficiently
+large finite M.  Move from the theoremic approximation threshold M0(epsilon)
+to the next admissible M.  The explicit Chen approximation error is antitone
+in M, so the error remains acceptable.  The localization entropy remains
+fixed-M and therefore negligible on the thin core.
+
+The elementary antitonicity of
+
+  (pi^2/2) sin^2(pi/[2(M+1)])
+
+has now been isolated as theoremic source rather than research support.
+
+SHARPEST CURRENT PREPARED CAPSTONE
+
+Prepared source:
+
+  HighShellFourthDoubleLog_uncompiled.lean
+  FaceCoreChenCofinalLI_uncompiled.lean
+  ChenErrorAntitone_uncompiled.lean
+  ActualMontgomerySharpReducedCapstone_uncompiled.lean.
+
+Conditional on RH and the registered theorem-port support:
+
+  CriticalHighShellCenteredPairSumDoubleLogLaw
+  + CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor
+  -------------------------------------------------------
+  MONTGOMERY_MAXIMAL_PNT.
+
+The public theorem name of the prepared reduction is
+
+  ACTUAL_MONTGOMERY_FROM_SHARP_REDUCED_WA07.
+
+This remains B-Tier/source-only.  Neither research input is proved and no
+native evidence promotion is claimed.
