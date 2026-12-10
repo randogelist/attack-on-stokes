@@ -2450,3 +2450,162 @@ sufficiently large height.
 
 This section supersedes earlier descriptions of the face donor as full ELI,
 core ELI, or an all-large-height recurrence law.
+
+
+======================================================================
+22. WA07 EXACT DINI / COFINAL ENTROPY-GAP CAPSTONE
+======================================================================
+
+The current sharpest PREPARED NON-CIRCULAR research architecture is
+
+  RH
+  + CriticalHighShellExactPairDiniLaw
+  + CanonicalFaceCoreCofinalEntropyGap
+  + theoremic/classical support
+  -------------------------------------------------
+  MONTGOMERY_MAXIMAL_PNT.
+
+Prepared capstone:
+
+  ACTUAL_MONTGOMERY_FROM_EXACT_DINI_COFINAL_ENTROPY_WA07.
+
+UPPER — EXACT POSITIVE-PART DINI FUNCTIONAL
+
+For one active dyadic shell define
+
+  E(Y,j)
+    = upperFourthCenteredPairSumEnergy(Y,j),
+
+and the canonical cost
+
+  b_*(Y,j)
+    =
+  [ max(0,(1+h_j)E(Y,j)) ]^(1/4).
+
+In source the fourth root is represented by two nested square roots, so
+
+  b_*^4
+    =
+  max(0,(1+h_j)E(Y,j))
+
+exactly.
+
+The upper research law is simply
+
+  sum_(active dyadic j) b_*(Y,j)
+    =
+  o((log H)^2),
+
+with H=log Y.
+
+This is
+
+  CriticalHighShellExactPairDiniLaw.
+
+The source proves its exact equivalence with the earlier existential-envelope
+form
+
+  CriticalHighShellCenteredPairSumDiniLaw.
+
+Therefore no arbitrary shell envelope, fixed log exponent, double-log model,
+or positive logarithmic reserve is part of the semantic research input.
+
+Negative connected pair energy is automatically free.
+
+FACE — EXACT ENTROPY/GAP THRESHOLD
+
+Fix a finite Chen Fourier budget M and one selected critical-time slack r.
+At a face height H let
+
+  Delta(H)
+
+be any positive lower bound for all genuinely nonzero bounded zero-linear
+forms; exact bounded relations are permitted when they are compatible with
+the quarter-phase target.
+
+The Chen localization term depends on arithmetic only through
+
+  M^(N(U))
+  ------------------- ,
+  Y_r(H) Delta(H)
+
+where U is the thin core height and Y_r is the critical face horizon.
+
+Hence the exact face requirement does NOT need a prescribed lower bound such
+as
+
+  Delta(H) >= C exp(-T^(1+epsilon_r)).
+
+The exact requirement is only that the entropy/gap ratio can be made
+arbitrarily small.
+
+The sharpest prepared cofinal law is
+
+  CanonicalFaceCoreCofinalEntropyGap:
+
+  for every lower slack threshold r0 and lower finite budget M0,
+  choose r>=r0 and M>=M0 such that, for every localization accuracy eta>0 and
+  every starting height H0, some H>=H0 admits
+
+    * quarter-compatible exact bounded relations;
+    * a positive gap Delta for every nonzero bounded form;
+    * M^(N(U))/(Y_r(H) Delta) <= eta.
+
+Thus neither r, M, nor H is required to work uniformly beyond a threshold.
+Only a joint cofinal diagonal is needed.
+
+The stronger chain is theoremically reduced as
+
+  CanonicalFaceCoreDiagonalCofinalSmallDivisor
+    + localization asymptotics
+    -> CanonicalFaceCoreDiagonalEntropyGap
+    -> CanonicalFaceCoreCofinalEntropyGap.
+
+ACTUAL LOWER RECEIVER
+
+A new height-cofinal recurrence interface requires:
+
+  for each lower slack threshold and requested defect,
+  choose one larger slack at which phase witnesses occur at arbitrarily large
+  heights.
+
+Prepared actual-prime receivers show this is sufficient for both WA02 and WA03:
+all scale, mass, Li81, and requested prime-size thresholds are collected first,
+then one sufficiently large recurrence height is selected.
+
+So eventual-in-height recurrence is not a Montgomery requirement.
+
+SEMANTIC VERSUS RESEARCH THRESHOLD
+
+There is an even weaker upper receiver-level condition:
+
+  CriticalHighShellTruncatedVarianceDiniLaw.
+
+It charges only large-value local L2 energy and is essentially an exact
+pointwise-reproduction threshold. Choosing lambda at the shell supremum makes
+the charged energy zero, leaving a Dini condition on the suprema themselves.
+
+Therefore:
+
+  weakest prepared SEMANTIC upper threshold:
+    truncated-variance Dini;
+
+  preferred non-circular UPSTREAM research donor:
+    exact positive-part centered-pair Dini.
+
+The distinction prevents a receiver-level reformulation from being mistaken
+for a new arithmetic reduction.
+
+CURRENT SHARPEST RESEARCH PAIR
+
+  UPPER:
+    CriticalHighShellExactPairDiniLaw.
+
+  FACE:
+    CanonicalFaceCoreCofinalEntropyGap.
+
+These remain two internal manifestations of the one semantic WA07 critical
+orbit-functional root; they are not promoted to separate ordinary capstone
+roots.
+
+Evidence status: PREPARED SOURCE / B-TIER. No native work pass is claimed.
