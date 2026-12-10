@@ -69,16 +69,54 @@ The canonical paper-level architecture remains in `../montgomery/`.
 
 ## Active singular-root architecture
 
-The strongest ordinary B-Tier architecture is now:
+The historical compatibility name is
+
+```text
+WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+```
+
+but the optimized semantic root is a uniform critical orbit-functional law.
+The preferred exact source facade is now
+
+```text
+MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_CANONICAL_DIAGONAL.Holds
+```
+
+with canonical tolerance `1/(n+1)`.
+
+For each precision index, the witness carries:
+
+- an eventual threshold for the canonical upper positive-part Dini ratio;
+- one fixed positive-face slack;
+- a cofinal family of face heights;
+- at each selected height, either a sparse bounded-independence
+  Gonek--Montgomery witness or a compatible sparse Chen witness.
+
+Prepared source proves this canonical diagonal law is exactly equivalent to
+
+```text
+CriticalHighShellCanonicalDiniRatioLaw
+AND
+CanonicalFaceCoreSparseHybridScalarLaw.
+```
+
+The actual-zeta conditional source capstone is
 
 ```text
 AX02_RH
-+ WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
++ explicit theorem-port support
++ WA07_MONTGOMERY_CANONICAL_DIAGONAL.Holds
 -------------------------------------------------
 MONTGOMERY_MAXIMAL_PNT
 ```
 
-WA04, proposed WA05, WA01--WA03, and WX01--WX03 are retained as derived
-or compatibility interfaces. The currently compiled AX/WX receiver remains
-historical compatibility source until the real Gibbs packet model and the
-transports WA07 -> WA04 and WA07 -> WA05 are formalized.
+via
+
+```text
+WA07_MONTGOMERY_CANONICAL_DIAGONAL.ACTUAL_MONTGOMERY_MAXIMAL_PNT
+```
+
+All optimized WA07 modules remain prepared/uncompiled unless a separately
+authorized native WSL-Leaner request establishes an exact source-bound pass.
+The earlier AX/WX compiled receiver is retained only for compatibility and
+historical work-pass evidence.
