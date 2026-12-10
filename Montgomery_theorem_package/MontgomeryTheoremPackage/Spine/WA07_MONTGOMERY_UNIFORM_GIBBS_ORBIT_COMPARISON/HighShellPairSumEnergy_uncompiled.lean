@@ -25,6 +25,38 @@ def upperFourthComplexSignal (Y shell : ℕ) (t : ℝ) : ℂ :=
         (Complex.I *
           ((upperFourthWaveletPacket Y shell).frequency i * t))
 
+/--
+The real fixed-fourth wavelet is exactly the imaginary part of the signed
+positive-frequency complex polynomial.
+-/
+theorem upperFourthComplexSignal_im_eq
+    (Y shell : ℕ) (t : ℝ) :
+    (upperFourthComplexSignal Y shell t).im =
+      (upperFourthWaveletPacket Y shell).signal t := by
+  unfold upperFourthComplexSignal upperFourthComplexCoefficient
+    FinitePhasePacket.signal
+  simp only [Complex.im_sum, Complex.mul_im, Complex.ofReal_re,
+    Complex.ofReal_im, zero_mul, add_zero]
+  apply Finset.sum_congr rfl
+  intro i _
+  have harg :
+      Complex.I *
+          (((upperFourthWaveletPacket Y shell).frequency i * t : ℝ) : ℂ)
+        =
+      (((upperFourthWaveletPacket Y shell).frequency i * t : ℝ) : ℂ) *
+        Complex.I := by
+    ring
+  rw [harg, Complex.exp_ofReal_mul_I_im]
+  simp
+
+/-- Pointwise real-wavelet domination by the complex pair-sum polynomial. -/
+theorem upperFourthWavelet_abs_le_complexNorm
+    (Y shell : ℕ) (t : ℝ) :
+    |(upperFourthWaveletPacket Y shell).signal t| ≤
+      ‖upperFourthComplexSignal Y shell t‖ := by
+  rw [← upperFourthComplexSignal_im_eq]
+  exact Complex.abs_im_le_norm _
+
 /-- Ordered pairs of fixed-fourth wavelet coordinates. -/
 abbrev UpperFourthPair (Y shell : ℕ) :=
   Fin 2 → Fin (upperFourthWaveletPacket Y shell).n
