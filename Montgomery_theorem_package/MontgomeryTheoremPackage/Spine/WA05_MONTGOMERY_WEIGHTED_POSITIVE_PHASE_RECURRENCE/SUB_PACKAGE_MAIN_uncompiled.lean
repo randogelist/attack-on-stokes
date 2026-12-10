@@ -51,6 +51,44 @@ def OptimizedHolds : Prop :=
           (positiveFaceWeightedPacket H).positiveDefect t ≤
             ε * (faceLogScale H) ^ 2
 
+/--
+Minimal cofinal WA05 interface.
+
+The downstream Montgomery recurrence needs only arbitrarily large face heights,
+not a witness at every sufficiently large height.
+-/
+def CofinalHolds : Prop :=
+  ∀ slack : ℕ,
+    ∀ ε : ℝ, 0 < ε →
+      ∀ H₀ : ℕ,
+        ∃ H : ℕ, H₀ ≤ H ∧ positiveFaceActive H ∧
+          ∃ t : ℝ,
+            Real.sqrt (faceBlockY slack H) < t ∧
+            t < 2 * faceBlockY slack H + 1 ∧
+            (positiveFaceWeightedPacket H).positiveDefect t ≤
+              ε * (faceLogScale H) ^ 2
+
+/-- Every all-large-height optimized witness law supplies the cofinal law. -/
+theorem optimizedHolds_to_cofinal
+    (h : OptimizedHolds) :
+    CofinalHolds := by
+  intro slack ε hε H₀
+  obtain ⟨N, hN⟩ := h slack ε hε
+  let H := max N H₀
+  have hHN : N ≤ H := le_max_left _ _
+  have hH₀ : H₀ ≤ H := le_max_right _ _
+  have hActive : positiveFaceActive (max H 2) := by
+    unfold positiveFaceActive
+    omega
+  obtain ⟨t, htlo, hthi, hdef⟩ :=
+    hN (max H 2) (hHN.trans (le_max_left _ _)) hActive
+  refine ⟨max H 2, hH₀.trans (le_max_left _ _), hActive, t,
+    htlo, hthi, hdef⟩
+
+/-- Active semantic WA05 name. -/
+abbrev WA_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE_COFINAL : Prop :=
+  CofinalHolds
+
 /-- Optimized public semantic name; the historical `Holds` remains source-compatible. -/
 abbrev WA_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE_OPTIMIZED : Prop :=
   OptimizedHolds
