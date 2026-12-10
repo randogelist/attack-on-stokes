@@ -15,17 +15,35 @@ Canonical fourth-root positive-part cost of one centered pair-sum shell.
 Negative connected energy is favorable and costs zero.
 -/
 def upperCenteredPairDiniCost (Y shell : ℕ) : ℝ :=
-  Real.rpow
-    (max 0
-      ((1 + upperShellHeight Y shell) *
-        upperFourthCenteredPairSumEnergy Y shell))
-    (1 / 4 : ℝ)
+  Real.sqrt
+    (Real.sqrt
+      (max 0
+        ((1 + upperShellHeight Y shell) *
+          upperFourthCenteredPairSumEnergy Y shell)))
 
 /-- The canonical Dini cost is nonnegative. -/
 theorem upperCenteredPairDiniCost_nonneg (Y shell : ℕ) :
     0 ≤ upperCenteredPairDiniCost Y shell := by
   unfold upperCenteredPairDiniCost
   positivity
+
+/-- Fourth power of the canonical cost recovers the positive pair energy. -/
+theorem upperCenteredPairDiniCost_pow_four (Y shell : ℕ) :
+    (upperCenteredPairDiniCost Y shell) ^ 4 =
+      max 0
+        ((1 + upperShellHeight Y shell) *
+          upperFourthCenteredPairSumEnergy Y shell) := by
+  let x :=
+    max 0
+      ((1 + upperShellHeight Y shell) *
+        upperFourthCenteredPairSumEnergy Y shell)
+  have hx : 0 ≤ x := by dsimp [x]; exact le_max_left _ _
+  have hsx : 0 ≤ Real.sqrt x := Real.sqrt_nonneg _
+  unfold upperCenteredPairDiniCost
+  change (Real.sqrt (Real.sqrt x)) ^ 4 = x
+  rw [show (Real.sqrt (Real.sqrt x)) ^ 4 =
+      ((Real.sqrt (Real.sqrt x)) ^ 2) ^ 2 by ring]
+  rw [Real.sq_sqrt hsx, Real.sq_sqrt hx]
 
 /--
 Exact envelope-free upper research law.
