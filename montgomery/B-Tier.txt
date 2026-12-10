@@ -1810,3 +1810,76 @@ The exact binning derivation is recorded in
 
 This correction does not change the WA07 research frontier. It only removes
 an invalid hidden normalization from the theoremic support layer.
+
+
+======================================================================
+19. WA07 COFINAL CHEN FACE REDUCTION
+======================================================================
+
+The target-compatible Chen route admits one further weakening.
+
+For each fixed face slack r, it is not necessary to assume the bounded
+small-divisor law for every fixed coefficient budget M.
+
+It is enough that admissible finite budgets are cofinal:
+
+  for every M0>=1,
+    there exists M>=M0
+
+such that, eventually in H,
+
+  * every exact core relation with |k_gamma|<=M is quarter-phase compatible;
+  * every genuinely nonzero core linear form with |k_gamma|<=M satisfies
+
+      |sum k_gamma gamma|
+        >= C_(r,M) exp(-T^(1+epsilon_r)).
+
+This is
+
+  CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor.
+
+Why cofinality is sufficient:
+
+  1. a requested normalized face defect epsilon determines one finite Chen
+     approximation budget M0(epsilon);
+
+  2. move to any admissible M>=M0 supplied by the research law;
+
+  3. Chen's explicit approximation error decreases with M;
+
+  4. the localization entropy M^N still has fixed-M logarithm
+       N log M = O_M(T/log^2 T)
+     on the thin core, hence is negligible relative to the critical
+     T^(1+1/(r+1)) log-time horizon.
+
+Thus no uniform arithmetic control as M->infinity is required.  Constants and
+thresholds may depend arbitrarily on the chosen finite M and on the fixed
+slack r.
+
+Prepared source:
+
+  FaceCoreChenCofinalLI_uncompiled.lean
+  ActualMontgomeryChenCofinalReducedCapstone_uncompiled.lean.
+
+The stronger chain is
+
+  CanonicalEffectiveLI
+    -> full/logarithmic core LI
+    -> fixed-budget compatible law for every M
+    -> cofinal fixed-budget compatible law.
+
+The current weakest prepared actual-zeta research payload is therefore:
+
+  FACE:
+    CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor;
+
+  UPPER:
+    CriticalHighShellCenteredPairSumFlexibleLaw.
+
+Conditional on RH and the registered theorem-port support, these feed
+
+  ACTUAL_MONTGOMERY_FROM_CHEN_COFINAL_REDUCED_WA07.
+
+This remains a B-Tier conditional reduction.  The cofinal bounded small-divisor
+law is unproved for actual zeta-zero ordinates, the Chen theorem still needs a
+literal native theorem-port, and the signed upper pair-sum law remains open.
