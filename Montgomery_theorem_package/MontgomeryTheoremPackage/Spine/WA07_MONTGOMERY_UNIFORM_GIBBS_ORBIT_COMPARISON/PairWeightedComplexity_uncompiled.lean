@@ -2,6 +2,7 @@ import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPAR
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.RHPairCorrelationSquareMass_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.PairComplexityRHSquareMass_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.KernelIdentity_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FiniteSymmetricSchur_uncompiled
 
 set_option autoImplicit false
 noncomputable section
@@ -77,6 +78,165 @@ theorem upperFourthCellKernel_re_abs_comm
         -(upperFourthPairFrequency Y shell P -
           upperFourthPairFrequency Y shell Q) := by ring
   rw [hneg, Real.cos_neg, Real.sinc_neg]
+
+/-- Exact collision energy is bounded by the coefficient-weighted fibre count. -/
+theorem weightedCollisionEnergyBound :
+    WeightedCollisionEnergyBound := by
+  intro Y shell
+  let b : UpperFourthPair Y shell → ℝ :=
+    fun P => upperFourthPairWeight Y shell P
+  let K : UpperFourthPair Y shell → UpperFourthPair Y shell → ℝ :=
+    fun P Q =>
+      if upperFourthPairFrequency Y shell P =
+          upperFourthPairFrequency Y shell Q then 1 else 0
+  have hK0 : ∀ P Q, 0 ≤ K P Q := by
+    intro P Q
+    dsimp [K]
+    split <;> norm_num
+  have hKsym : ∀ P Q, K P Q = K Q P := by
+    intro P Q
+    dsimp [K]
+    by_cases h :
+        upperFourthPairFrequency Y shell P =
+          upperFourthPairFrequency Y shell Q
+    · simp [h, h.symm]
+    · simp [h, Ne.symm h]
+  have h :=
+    finite_symmetric_kernel_quadratic_le b K hK0 hKsym
+  have hleft :
+      (∑ P : UpperFourthPair Y shell,
+        ∑ Q : UpperFourthPair Y shell, b P * b Q * K P Q)
+        =
+      upperFourthExactPairCollisionEnergy Y shell := by
+    unfold upperFourthExactPairCollisionEnergy
+    dsimp [b, K]
+    apply Finset.sum_congr rfl
+    intro P _
+    apply Finset.sum_congr rfl
+    intro Q _
+    by_cases hf :
+        upperFourthPairFrequency Y shell P =
+          upperFourthPairFrequency Y shell Q
+    · simp [hf]
+    · simp [hf]
+  have hright :
+      (∑ P : UpperFourthPair Y shell,
+        (b P) ^ 2 * ∑ Q : UpperFourthPair Y shell, K P Q)
+        =
+      upperFourthWeightedCollisionComplexity Y shell := by
+    unfold upperFourthWeightedCollisionComplexity
+    dsimp [b, K]
+    apply Finset.sum_congr rfl
+    intro P _
+    congr 1
+    unfold upperFourthPairCollisionFiber
+    rw [Finset.sum_filter]
+    simp [eq_comm]
+  rw [hleft, hright] at h
+  exact h
+
+/-- Absolute nonzero mixing is bounded by the coefficient-weighted Schur rows. -/
+theorem weightedNonzeroMixingBound :
+    WeightedNonzeroMixingBound := by
+  intro Y shell
+  let b : UpperFourthPair Y shell → ℝ :=
+    fun P => |upperFourthPairWeight Y shell P|
+  let K : UpperFourthPair Y shell → UpperFourthPair Y shell → ℝ :=
+    fun P Q =>
+      if upperFourthPairFrequency Y shell P =
+          upperFourthPairFrequency Y shell Q then 0
+      else
+        |(upperFourthCellKernel Y
+          (upperFourthPairFrequency Y shell P -
+            upperFourthPairFrequency Y shell Q)).re|
+  have hK0 : ∀ P Q, 0 ≤ K P Q := by
+    intro P Q
+    dsimp [K]
+    split <;> positivity
+  have hKsym : ∀ P Q, K P Q = K Q P := by
+    intro P Q
+    dsimp [K]
+    by_cases hf :
+        upperFourthPairFrequency Y shell P =
+          upperFourthPairFrequency Y shell Q
+    · simp [hf, hf.symm]
+    · simp [hf, Ne.symm hf, upperFourthCellKernel_re_abs_comm Y shell P Q]
+  have hquad :=
+    finite_symmetric_kernel_quadratic_le b K hK0 hKsym
+  have habs :
+      |upperFourthNonzeroPairMixingEnergy Y shell| ≤
+        ∑ P : UpperFourthPair Y shell,
+          ∑ Q : UpperFourthPair Y shell, b P * b Q * K P Q := by
+    unfold upperFourthNonzeroPairMixingEnergy
+    calc
+      |∑ P : UpperFourthPair Y shell,
+          ∑ Q : UpperFourthPair Y shell,
+            (if upperFourthPairFrequency Y shell P =
+                upperFourthPairFrequency Y shell Q then
+              0
+            else
+              upperFourthPairWeight Y shell P *
+                upperFourthPairWeight Y shell Q *
+                (upperFourthCellKernel Y
+                  (upperFourthPairFrequency Y shell P -
+                    upperFourthPairFrequency Y shell Q)).re)|
+        ≤
+        ∑ P : UpperFourthPair Y shell,
+          |∑ Q : UpperFourthPair Y shell,
+            (if upperFourthPairFrequency Y shell P =
+                upperFourthPairFrequency Y shell Q then
+              0
+            else
+              upperFourthPairWeight Y shell P *
+                upperFourthPairWeight Y shell Q *
+                (upperFourthCellKernel Y
+                  (upperFourthPairFrequency Y shell P -
+                    upperFourthPairFrequency Y shell Q)).re)| :=
+          Finset.abs_sum_le_sum_abs _ _
+      _ ≤
+        ∑ P : UpperFourthPair Y shell,
+          ∑ Q : UpperFourthPair Y shell,
+            |if upperFourthPairFrequency Y shell P =
+                upperFourthPairFrequency Y shell Q then
+              0
+            else
+              upperFourthPairWeight Y shell P *
+                upperFourthPairWeight Y shell Q *
+                (upperFourthCellKernel Y
+                  (upperFourthPairFrequency Y shell P -
+                    upperFourthPairFrequency Y shell Q)).re| := by
+          apply Finset.sum_le_sum
+          intro P _
+          exact Finset.abs_sum_le_sum_abs _ _
+      _ =
+        ∑ P : UpperFourthPair Y shell,
+          ∑ Q : UpperFourthPair Y shell, b P * b Q * K P Q := by
+          apply Finset.sum_congr rfl
+          intro P _
+          apply Finset.sum_congr rfl
+          intro Q _
+          dsimp [b, K]
+          by_cases hf :
+              upperFourthPairFrequency Y shell P =
+                upperFourthPairFrequency Y shell Q
+          · simp [hf]
+          · simp [hf, abs_mul]
+  have hright :
+      (∑ P : UpperFourthPair Y shell,
+        (b P) ^ 2 * ∑ Q : UpperFourthPair Y shell, K P Q)
+        =
+      upperFourthWeightedSchurComplexity Y shell := by
+    unfold upperFourthWeightedSchurComplexity
+      upperFourthNonzeroKernelRowMass
+    dsimp [b, K]
+    apply Finset.sum_congr rfl
+    intro P _
+    rw [sq_abs]
+  exact habs.trans (hquad.trans_eq hright)
+
+theorem weightedPairComplexityControlsCenteredEnergy :
+    WeightedPairComplexityControlsCenteredEnergy :=
+  ⟨weightedCollisionEnergyBound, weightedNonzeroMixingBound⟩
 
 /--
 Finite weighted collision inequality target.
