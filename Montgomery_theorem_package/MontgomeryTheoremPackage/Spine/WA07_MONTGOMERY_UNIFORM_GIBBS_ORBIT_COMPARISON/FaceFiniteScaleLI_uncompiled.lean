@@ -50,6 +50,56 @@ theorem effectiveLI_implies_faceFiniteScaleLI
     exact (hk s).trans (Nat.sqrt_le_self _)
   · exact hknz
 
+
+/--
+One slack-specific small-divisor condition.  The exponent is fixed strictly
+below the available face-time exponent and the coefficient budget is only
+sqrt(N(T)).
+-/
+def CanonicalFaceSlackFiniteScaleLI : Prop :=
+  ∀ slack : ℕ,
+    ∃ C : ℝ, 0 < C ∧
+      ∀ T : ℝ, 2 ≤ T →
+        ∀ k : ZetaCriticalZeroUpToHeight T → ℤ,
+          (∀ s, Int.natAbs (k s) ≤ faceFiniteScaleCoefficientBudget T) →
+          (∃ s, k s ≠ 0) →
+          C * Real.exp (-(T ^ (1 + faceELIEpsilon slack))) ≤
+            |∑ s : ZetaCriticalZeroUpToHeight T,
+                (k s : ℝ) * s.1.im|
+
+/-- The all-epsilon finite-scale condition implies the weaker slack law. -/
+theorem faceFiniteScaleLI_implies_slackFiniteScaleLI
+    (h : CanonicalFaceFiniteScaleLI) :
+    CanonicalFaceSlackFiniteScaleLI := by
+  intro slack
+  exact h (faceELIEpsilon slack) (faceELIEpsilon_pos slack)
+
+/-- Full Lamzouri ELI therefore also implies the slack-indexed donor. -/
+theorem effectiveLI_implies_faceSlackFiniteScaleLI
+    (h : CanonicalEffectiveLI) :
+    CanonicalFaceSlackFiniteScaleLI :=
+  faceFiniteScaleLI_implies_slackFiniteScaleLI
+    (effectiveLI_implies_faceFiniteScaleLI h)
+
+/--
+Direct quantitative-Kronecker transport target from the weaker slack law.
+
+This bypasses a full independent-model MGF comparison and asks only for the
+actual small-defect witness consumed by WA05.
+-/
+def SlackFiniteScaleLIToPositiveFaceRecurrence : Prop :=
+  CanonicalFaceSlackFiniteScaleLI →
+    ∀ slack : ℕ,
+      ∀ ε : ℝ, 0 < ε →
+        ∃ N : ℕ, ∀ H : ℕ,
+          N ≤ H →
+          positiveFaceActive H →
+          ∃ t ∈ uIoo
+              (positiveFaceRequest slack H).left
+              (positiveFaceRequest slack H).right,
+            (positiveFaceWeightedPacket H).positiveDefect t ≤
+              ε * (faceLogScale H) ^ 2
+
 /--
 A direct quantitative-Kronecker transport is the intended replacement for the
 stronger MGF/ELI route.
