@@ -1,4 +1,5 @@
-import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceKroneckerLogarithmicLI_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceKroneckerContracts_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceKroneckerElementary_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FacePhaseGeometry_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceMassUpper_uncompiled
 import MontgomeryTheoremPackage.Spine.WA05_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE.SUB_PACKAGE_MAIN_uncompiled
@@ -11,60 +12,6 @@ open scoped BigOperators
 namespace MontgomeryTheoremPackage
 namespace Spine
 namespace WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
-
-/--
-Literal theorem-port interface for the quantitative Gonek--Montgomery
-Kronecker theorem, specialized to the actual WA07 face carrier.
-
-The small-divisor gap is stated for the unscaled ordinates gamma.  After
-lambda=gamma/(2*pi), the theorem's interval length 4/delta becomes
-8*pi/gap.
--/
-def QuantitativeKroneckerFacePort : Prop :=
-  ∀ H : ℕ,
-    ∀ η gap start : ℝ,
-      0 < η →
-      η < (1 / 2 : ℝ) →
-      0 < gap →
-      (∀ k : ZetaCriticalZeroUpToHeight (faceHeight H) → ℤ,
-        (∀ s,
-          Int.natAbs (k s) ≤
-            faceKroneckerCoefficientBudget η (faceHeight H)) →
-        (∃ s, k s ≠ 0) →
-        gap ≤
-          |∑ s : ZetaCriticalZeroUpToHeight (faceHeight H),
-              (k s : ℝ) * s.1.im|) →
-      ∃ t : ℝ,
-        start ≤ t ∧
-        t ≤ start + 8 * Real.pi / gap ∧
-        (positiveFaceWeightedPacket H).PositiveFaceBoxHit
-          t (2 * Real.pi * η)
-
-/--
-Elementary critical-time comparison.
-
-Because
-  1 + faceELIEpsilon(slack) < faceTimeExponent(slack),
-the quantitative-Kronecker interval exp(T^(1+epsilon_r)) is eventually
-shorter than the WA07 critical face block exp(T^faceTimeExponent(r)).
--/
-def KroneckerGapFitsFaceBlock : Prop :=
-  ∀ slack : ℕ,
-    ∀ C : ℝ, 0 < C →
-      ∃ N : ℕ, ∀ H : ℕ, N ≤ H →
-        8 * Real.pi /
-            (C * Real.exp
-              (-(Real.rpow (faceHeight H)
-                (1 + faceELIEpsilon slack)))) <
-          faceBlockY slack H + 2
-
-/-- Elementary phase-tolerance choice from a quadratic face defect bound. -/
-def FaceToleranceChoice : Prop :=
-  ∀ C ε : ℝ, 0 ≤ C → 0 < ε →
-    ∃ η : ℝ,
-      0 < η ∧
-      η < (1 / 2 : ℝ) ∧
-      ((2 * Real.pi * η) ^ 2 / 2) * C ≤ ε
 
 /--
 Direct assembly of the logarithmic Kronecker donor into the actual
