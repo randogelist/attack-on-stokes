@@ -1,4 +1,4 @@
-import MontgomeryTheoremPackage.Spine.Core
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceCoreSparseWeightedBudget_uncompiled
 
 set_option autoImplicit false
 noncomputable section
