@@ -2703,3 +2703,117 @@ frontier.
 
 All source remains prepared/uncompiled unless separately assigned to a native
 worker.
+
+
+======================================================================
+20. WA07 WEIGHTED SCALAR FACE NORMAL FORM
+======================================================================
+
+The common-budget Chen gain is not the narrowest prepared face formulation.
+
+For one selected face height H, allow a coordinatewise finite Fourier budget
+
+  B_gamma >= 1
+
+on each retained core zero.
+
+Define
+
+  approximation(B)
+    =
+      sum_gamma
+        faceChenFixedBudgetError(B_gamma) * w_gamma,
+
+and
+
+  entropy(B)
+    =
+      product_gamma B_gamma.
+
+For a compatible nonzero-form gap Delta, define the total weighted Chen cost
+
+  Cost(r,H,B,Delta)
+    =
+      approximation(B)
+      + M_core(H) * entropy(B) /
+          [Y_face(r,H) * Delta].
+
+The active weighted scalar face law is
+
+  CanonicalFaceCoreWeightedScalarCostLaw:
+
+    for every lower slack r0 and every epsilon>0,
+    choose one r>=r0 such that, arbitrarily far out in H,
+    there exist an admissible coordinatewise budget B and Delta>0 with
+
+      * every B-bounded exact relation quarter-phase compatible;
+      * every B-bounded nonzero zero-linear form at least Delta;
+      * Cost(r,H,B,Delta)
+          <= epsilon * (log T)^2.
+
+This is exactly equivalent to the receiver-compatible weighted two-budget law
+
+  CanonicalFaceCoreWeightedBudgetSlackCofinalEntropyGap,
+
+because both terms in Cost are nonnegative.
+
+The corresponding prepared conditional capstone is
+
+  ACTUAL_MONTGOMERY_FROM_WEIGHTED_SCALAR_WA07.
+
+Its research content is
+
+  upper:
+    CriticalHighShellCanonicalDiniRatioLaw;
+
+  face:
+    CanonicalFaceCoreWeightedScalarCostLaw.
+
+The theorem-port support carries
+
+  QuantitativeChenFaceCoreWeightedBudgetPort,
+
+rather than treating Chen localization as a new arithmetic WA.
+
+WHY COORDINATEWISE BUDGETS ARE STRICTLY BETTER
+
+A common cutoff M spends the same Fourier budget on every zero, regardless of
+its face weight.  The weighted form may spend larger B_gamma on heavy
+coordinates and smaller B_gamma on light coordinates.  Its approximation loss
+is additive in the weights while its localization entropy is the product of
+the chosen budgets.
+
+Hence the common-M entropy-gap law is a sufficient specialization of the
+weighted law, not the semantic minimum.
+
+CHEN PORT PROVENANCE
+
+The exact project port combines three ingredients:
+
+  * Chen's extended quantitative Kronecker theorem with target-compatible
+    linear dependencies and localization;
+  * the weighted l2 observable appearing in the Gonek--Montgomery
+    presentation;
+  * elementary WA07 quarter-phase and rescaling identities.
+
+The combined weighted + dependent + localized statement is classified as a
+
+  THEOREM-PORT / PROOF-RECONSTRUCTION TARGET,
+
+not as a new number-theoretic research hypothesis and not as a verbatim single
+displayed theorem from the Gonek--Montgomery paper.
+
+CURRENT SHARPEST SCALAR WA07 FORM
+
+  U(Y) -> 0,
+
+where U is the canonical upper signed-pair Dini ratio, together with
+
+  weighted Chen Cost -> 0 cofinally in face height
+  after one admissible critical-time slack is selected for each precision.
+
+This is the sharpest prepared non-circular scalar presentation of the ordinary
+WA07 root currently in the repository.
+
+No Lean worker has been assigned to these new source modules; they remain
+prepared/uncompiled.
