@@ -1,6 +1,7 @@
 import MontgomeryTheoremPackage.Spine.Receiver
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.HighShellFourthDoubleLog_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceCoreChenCofinalLI_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.ChenErrorAntitone_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceCoreAsymptoticsPort_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.SquareMassFromCriticalSupport_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.ActualPrimeTwoFaceAssembly_uncompiled
@@ -26,7 +27,6 @@ structure ActualWA07SharpSupport (hRH : RiemannHypothesis) : Type where
   doubleLogTerminal : DoubleLogFourthSupToActualTailPort hRH
   chen : QuantitativeChenFaceCoreCompatiblePort
   chenBudgetChoice : ChenFixedBudgetChoice
-  chenErrorAntitone : ChenFixedBudgetErrorAntitone
   chenLocalization : ChenLocalizationFitsFaceBlock
   li81 : Li81SplineTwoFaceReceiver hRH
 
@@ -70,7 +70,7 @@ theorem actualWA07_sharp_face_to_WA05
   have hAsym : FaceCoreAsymptotics :=
     criticalZeroSupport_to_faceCoreAsymptotics S.coreLimits Z
   exact chenCofinalBoundedCompatible_to_WA05
-    Z hAsym S.chen S.chenBudgetChoice S.chenErrorAntitone
+    Z hAsym S.chen S.chenBudgetChoice chenFixedBudgetErrorAntitone
       S.chenLocalization hFace
 
 /-- Cofinal Chen face research law supplies both recurrence endpoints. -/
