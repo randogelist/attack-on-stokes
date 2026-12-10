@@ -186,7 +186,7 @@ theorem TJ_PAIR_POWER_TRACE (S : SatakeDatum) (k : ℕ) :
 theorem TJ_PAIR_MOMENT_REAL (S : SatakeDatum) (k : ℕ) :
     ((∑ i : Fin S.rank, ∑ j : Fin S.rank, (tjPair S i j)^k).re) =
       ‖∑ i : Fin S.rank, (tjBeta S i)^k‖^2 := by
-  rw [TJ_PAIR_POWER_TRACE, Complex.mul_conj'] <;> simp
+  rw [TJ_PAIR_POWER_TRACE, Complex.mul_conj', ← Complex.ofReal_pow, Complex.ofReal_re]
 
 /-- The full prime-dependent lower gap from the two-sided quarter bound
 and the actual unit central-character identity. -/

@@ -1,6 +1,6 @@
 {
   "schema": "ramanujanse-toeplitz-native-work-check-v1",
-  "status": "DIAGNOSTIC_BOUND_REPAIR_PREPARED_UNVERIFIED",
+  "status": "PINNED_CAST_REPAIR_PREPARED_UNVERIFIED",
   "sourceBasis": "911145d1ad3fdda9b1d1c88741bb12c77944a86c",
   "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
   "worker": "leaner-e-01",
@@ -35,35 +35,25 @@
   "nativeWorkPass": false,
   "finalCertification": false,
   "repair": {
-    "previousSource": "8eef600346041e23e9f1d8921be4fb0e32ade53b",
-    "previousRequest": "ramanujanse-toeplitz-8eef6003-e01-r3",
+    "previousSource": "c4929a2bef4b983904952deb15e9848191b8079c",
+    "previousRequest": "ramanujanse-toeplitz-c4929a2b-e01-r4",
     "worker": "leaner-e-01",
-    "githubRunId": "48503277731",
-    "githubRunAttempt": "1",
-    "previousState": "FINISHED",
-    "previousNativeExitStatus": 1,
-    "evidenceOrigin": "OPERATOR_SUPPLIED_REQUEST_BOUND_NATIVE_DIAGNOSTICS",
-    "compilerFailureLinesAvailable": true,
-    "module": "Ramanujanse.Spine.TJGeometricToeplitz",
-    "errorLines": [
-      109,
-      157
-    ],
+    "previousState": "UNKNOWN",
+    "previousNativeExitStatus": "UNKNOWN",
+    "compilerFailureLinesAvailable": false,
+    "evidenceOrigin": "STATIC_INSPECTION_OF_IDENTICAL_CAST_PATTERN_TO_R3_REPORTED_ERRORS",
+    "classification": "Source-supported downstream cast correction; no R4 failure diagnosis claimed",
+    "module": "Ramanujanse.Spine.TJArithmeticGap",
+    "theorem": "TJ_PAIR_MOMENT_REAL",
     "changes": [
       {
-        "line": 111,
-        "previous": "      rw [Complex.conj_mul'] <;> simp",
-        "replacement": "      simp only [Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]",
-        "reason": "Convert complex power of real cast back to real cast of power via ← Complex.ofReal_pow, then Complex.ofReal_re."
-      },
-      {
-        "line": 157,
-        "previous": "    _ = _ := by rw [Complex.conj_mul'] <;> simp [P]",
-        "replacement": "    _ = _ := by\n      simp only [Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re, P]",
-        "reason": "Convert complex power of real cast back to real cast of power via ← Complex.ofReal_pow, then Complex.ofReal_re."
+        "line": 189,
+        "previous": "  rw [TJ_PAIR_POWER_TRACE, Complex.mul_conj'] <;> simp",
+        "replacement": "  rw [TJ_PAIR_POWER_TRACE, Complex.mul_conj', ← Complex.ofReal_pow, Complex.ofReal_re]",
+        "reason": "The prior rw produces the same real part of a complex power of a real cast as the two reported R3 errors. Explicit reverse ofReal_pow followed by ofReal_re."
       }
     ],
-    "downstreamModulesUnchanged": true,
+    "geometricAndTerminalModulesUnchanged": true,
     "statementChanges": false
   },
   "repairHistory": [
@@ -239,6 +229,38 @@
           "change": "have h := (TJ_CLOCK_DERIV a u p T H t ht).pow 2"
         }
       ],
+      "statementChanges": false
+    },
+    {
+      "previousSource": "8eef600346041e23e9f1d8921be4fb0e32ade53b",
+      "previousRequest": "ramanujanse-toeplitz-8eef6003-e01-r3",
+      "worker": "leaner-e-01",
+      "githubRunId": "48503277731",
+      "githubRunAttempt": "1",
+      "previousState": "FINISHED",
+      "previousNativeExitStatus": 1,
+      "evidenceOrigin": "OPERATOR_SUPPLIED_REQUEST_BOUND_NATIVE_DIAGNOSTICS",
+      "compilerFailureLinesAvailable": true,
+      "module": "Ramanujanse.Spine.TJGeometricToeplitz",
+      "errorLines": [
+        109,
+        157
+      ],
+      "changes": [
+        {
+          "line": 111,
+          "previous": "      rw [Complex.conj_mul'] <;> simp",
+          "replacement": "      simp only [Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]",
+          "reason": "Convert complex power of real cast back to real cast of power via ← Complex.ofReal_pow, then Complex.ofReal_re."
+        },
+        {
+          "line": 157,
+          "previous": "    _ = _ := by rw [Complex.conj_mul'] <;> simp [P]",
+          "replacement": "    _ = _ := by\n      simp only [Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re, P]",
+          "reason": "Convert complex power of real cast back to real cast of power via ← Complex.ofReal_pow, then Complex.ofReal_re."
+        }
+      ],
+      "downstreamModulesUnchanged": true,
       "statementChanges": false
     }
   ]
