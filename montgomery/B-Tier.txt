@@ -1997,3 +1997,133 @@ The public theorem name of the prepared reduction is
 
 This remains B-Tier/source-only.  Neither research input is proved and no
 native evidence promotion is claimed.
+
+
+======================================================================
+21. WA07 EXACT DINI / DIAGONAL FRONTIER
+======================================================================
+
+The current thinnest prepared ordinary reduction is now
+
+  RH
+  + CriticalHighShellCenteredPairSumDiniLaw
+  + CanonicalFaceCoreDiagonalCofinalSmallDivisor
+  + theoremic/classical support
+  -------------------------------------------------
+  MONTGOMERY_MAXIMAL_PNT.
+
+Prepared capstone:
+
+  ACTUAL_MONTGOMERY_FROM_DINI_DIAGONAL_WA07.
+
+UPPER — EXACT RECEIVER THRESHOLD
+
+The clean double-log law from Section 20 is only a sufficient explicit model.
+The actual fixed-fourth receiver needs a much weaker Dini condition.
+
+Let b(Y,j)>=0 be a fourth-root envelope on the active dyadic shell
+
+  h_j = 2^j H,
+  H ~ log Y,
+
+such that
+
+  centeredPairEnergy(Y,j)
+    <= b(Y,j)^4/(1+h_j).
+
+It is enough that, up to the first inactive shell J(Y),
+
+  sum_(j<J(Y)) b(Y,j)
+    = o((log H)^2).
+
+This is
+
+  CriticalHighShellCenteredPairSumDiniLaw.
+
+The first inactive shell exists theoremically because
+
+  2^j log(Y+2) -> infinity
+
+while the local fourth terminal height is finite for fixed Y.  The source
+theorem is
+
+  upperFourthTerminalIndexExists.
+
+Hence terminal-shell existence is no longer an external support field.
+
+FACE — JOINT DIAGONAL COFINALITY
+
+The fixed-budget Chen law can be weakened simultaneously in the critical-time
+slack and the finite dual coefficient budget.
+
+For every lower thresholds
+
+  r0  [face slack],
+  M0  [finite coefficient budget],
+
+it is enough that there exist
+
+  r >= r0,
+  M >= M0
+
+such that eventually on the thin zero core:
+
+  * every exact relation with |k_gamma|<=M is quarter-phase compatible;
+  * every genuinely nonzero bounded linear form satisfies
+
+      |sum k_gamma gamma|
+        >= C_(r,M) exp(-T^(1+epsilon_r)).
+
+This is
+
+  CanonicalFaceCoreDiagonalCofinalSmallDivisor.
+
+No statement uniform in r or M is required.  The final Montgomery accuracy
+chooses a sufficiently large slack and a sufficiently large Chen cutoff, and
+the arithmetic law is allowed to move farther along both cofinal directions.
+
+The direct Chen receiver gives
+
+  CanonicalFaceCoreDiagonalCofinalSmallDivisor
+    -> CofinalSlackPositiveFaceRecurrence.
+
+The final positive and negative prime-error receivers only need this cofinal
+slack recurrence.  They do not need WA05's stronger "every slack" interface.
+
+THEOREMIC SUPPORT REMOVED IN THIS REDUCTION
+
+The following former support predicates now have prepared theorem bodies:
+
+  UpperFourthTerminalIndexExists
+    -> upperFourthTerminalIndexExists;
+
+  FaceLowerCriticalScaleCalibrationCofinal
+    -> faceLowerCriticalScaleCalibrationCofinal;
+
+  FaceNegativeTripleCriticalScaleCalibrationCofinal
+    -> faceNegativeTripleCriticalScaleCalibrationCofinal;
+
+  ChenFixedBudgetErrorAntitone
+    -> chenFixedBudgetErrorAntitone.
+
+The two cofinal scale calibrations use only
+
+  faceTimeExponent(r) = 1 + 1/(r+1)
+
+and its antitone convergence to one.  Thus they are real-asymptotic receiver
+work, not number-theoretic research inputs.
+
+CURRENT RESEARCH CONTENT
+
+After the above reductions, the current exact research payload is only:
+
+  UPPER:
+    CriticalHighShellCenteredPairSumDiniLaw;
+
+  FACE:
+    CanonicalFaceCoreDiagonalCofinalSmallDivisor.
+
+These are two internal manifestations of the one semantic WA07 root.  They are
+not promoted to separate ordinary capstone roots.
+
+No native Lean pass or Montgomery proof is claimed.
