@@ -155,3 +155,30 @@ theorem kroneckerLogarithmicLI_to_positiveFaceRecurrence
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
 end MontgomeryTheoremPackage
+
+
+/--
+Collapsed face closure: only the logarithmic zero small-divisor law remains
+conjectural.  The mass bound and critical-time fit are theoremic from the
+classical zero-count support and elementary asymptotics.
+-/
+theorem kroneckerFaceClosure_from_classicalSupport
+    (hPort : QuantitativeKroneckerFacePort)
+    (Z : CriticalZeroCountSupport)
+    (hLI : CanonicalFaceKroneckerLogarithmicLI) :
+    ∀ slack : ℕ,
+      ∀ ε : ℝ, 0 < ε →
+        ∃ N : ℕ, ∀ H : ℕ,
+          N ≤ H →
+          positiveFaceActive H →
+          ∃ t ∈ uIoo
+              (positiveFaceRequest slack H).left
+              (positiveFaceRequest slack H).right,
+            (positiveFaceWeightedPacket H).positiveDefect t ≤
+              ε * (faceLogScale H) ^ 2 := by
+  exact kroneckerLogarithmicLI_to_positiveFaceRecurrence
+    hPort
+    kroneckerGapFitsFaceBlock
+    faceToleranceChoice
+    (criticalZeroSupport_to_positiveFaceMassUpper Z)
+    hLI
