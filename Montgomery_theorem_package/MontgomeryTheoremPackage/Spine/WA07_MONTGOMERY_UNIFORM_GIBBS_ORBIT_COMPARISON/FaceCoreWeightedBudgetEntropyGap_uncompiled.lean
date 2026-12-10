@@ -31,21 +31,19 @@ def FaceCoreModeWithinWeightedBudget
   ∀ s, Int.natAbs (k s) ≤ B s
 
 /--
-Weighted finite-Fourier approximation cost.
-
-The exact Chen sine-polynomial error is comparable to this inverse-square
-quantity; using B+1 avoids a zero denominator.
+Exact weighted finite-Fourier approximation cost in the normalization already
+used by the common-budget Chen receiver.
 -/
 noncomputable def faceWeightedBudgetApproximationCost
     {H : ℕ} (B : FaceCoreBudget H) : ℝ :=
   ∑ s : ZetaCriticalZeroUpToHeight (faceCoreHeight H),
-    faceCoreWeightAtZero H s / ((B s : ℝ) + 1) ^ 2
+    faceChenFixedBudgetError (B s) * faceCoreWeightAtZero H s
 
-/-- Number of dual Fourier modes in the coordinatewise box, up to harmless constants. -/
+/-- Exact dual-box entropy factor: common budget B_s=M gives M^N. -/
 noncomputable def faceWeightedBudgetEntropyFactor
     {H : ℕ} (B : FaceCoreBudget H) : ℝ :=
   ∏ s : ZetaCriticalZeroUpToHeight (faceCoreHeight H),
-    ((B s : ℝ) + 1)
+    (B s : ℝ)
 
 /--
 Variable-budget quantitative Chen theorem-port.
@@ -114,11 +112,13 @@ def CanonicalFaceCoreWeightedBudgetCofinalEntropyGap : Prop :=
 
 /--
 Common-budget cofinal entropy-gap is a stronger special case of the weighted
-law after choosing B_s=M.  The finite approximation-cost estimate is classical
-and intentionally exposed as a support target rather than hidden in arithmetic.
+law after choosing B_s=M. The existing ChenFixedBudgetChoice supplies the
+approximation-cost choice theoremically.
 -/
 def CommonBudgetEntropyGapToWeighted : Prop :=
+  CriticalZeroCountSupport →
   FaceCoreAsymptotics →
+  ChenFixedBudgetChoice →
   CanonicalFaceCoreCofinalEntropyGap →
     CanonicalFaceCoreWeightedBudgetCofinalEntropyGap
 
