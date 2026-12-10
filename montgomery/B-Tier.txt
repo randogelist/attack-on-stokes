@@ -2304,3 +2304,65 @@ The strongest ordinary architecture therefore remains
   MONTGOMERY_MAXIMAL_PNT,
 
 with the historical Gibbs name retained as the source compatibility label.
+
+
+======================================================================
+20. WA07 FACE DONOR SAFETY CORRECTION
+======================================================================
+
+The stretched-log core truncation from Section 19 remains valid:
+
+  U(T)=T exp(-sqrt(log T)),
+
+and the existing zero-mass asymptotic makes the omitted Fejer mass
+o(log^2 T).
+
+However, the proposed reduction of the integer coefficient budget to O(log T)
+is not yet justified as sufficient for the required extreme phase hit.
+
+The active SAFE face donor is
+
+  CanonicalFaceCoreEffectiveLI.
+
+For each fixed slack r it asks for the Lamzouri-style coefficient budget
+
+  |k_gamma| <= N(U)
+
+only on the much smaller core zero set
+
+  gamma <= U(T),
+
+and only at the one exponent
+
+  epsilon_r=1/[2(r+2)].
+
+Thus it is still strictly weaker than full CanonicalEffectiveLI, while matching
+the available literature MGF method.
+
+Prepared source proves the restriction
+
+  CanonicalEffectiveLI
+  + FaceCoreHeightEventuallyTwo
+    -> CanonicalFaceCoreEffectiveLI.
+
+The current safe face chain is
+
+  CanonicalFaceCoreEffectiveLI
+    -> [Lamzouri MGF transport at core height U]
+    -> core small-defect witness
+    -> theoremic core/tail receiver
+    -> WA05
+    -> WA02
+    -> cubic sign transfer
+    -> WA03.
+
+The following remain EXPLORATORY weaker candidates only:
+
+  CanonicalFaceCoreLogarithmicLI;
+  CanonicalFaceEntropyLimitedLI;
+  CanonicalFaceSlackFiniteScaleLI.
+
+They may become active only after a quantitative phase-box/Kronecker theorem
+with sufficient dimension/cutoff dependence is proved.
+
+This correction does not change the WA07 singular-root capstone.
