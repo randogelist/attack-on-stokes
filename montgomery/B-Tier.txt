@@ -2609,3 +2609,97 @@ orbit-functional root; they are not promoted to separate ordinary capstone
 roots.
 
 Evidence status: PREPARED SOURCE / B-TIER. No native work pass is claimed.
+
+
+======================================================================
+19. WA07 SCALAR NORMAL FORM
+======================================================================
+
+The current sharp WA07 payload has an exactly equivalent scalar presentation.
+
+UPPER SCALAR
+
+Let J(Y) be the canonical first inactive fourth-wavelet shell and define
+
+  U(Y)
+    =
+      [sum_(j<J(Y))
+        sqrt(sqrt(max(0,(1+h_j) C4_pair(Y,j))))] /
+      upperDiniNormalization(Y).
+
+Then
+
+  CriticalHighShellCanonicalDiniRatioLaw
+
+is simply
+
+  U(Y) -> 0.
+
+The source proves this is equivalent to the exact pair-Dini law with the
+quantified terminal shell.
+
+FACE SCALAR
+
+For fixed slack r, finite budget M, height H and gain A>0 define
+
+  FaceCoreChenGainAt(r,M,H,A)
+
+to mean that there exists a positive compatible bounded-mode gap Delta with
+
+  A * M^(N_core(H))
+    <= faceBlockY(r,H) * Delta.
+
+Equivalently the Chen localization loss satisfies
+
+  M^(N_core(H)) / [faceBlockY(r,H) Delta]
+    <= 1/A.
+
+The scalar face law
+
+  CanonicalFaceCoreCofinalChenGain
+
+says:
+
+  for every lower slack and finite-budget threshold,
+  choose one larger slack and one larger finite budget,
+  after which the Chen gain is arbitrarily large at arbitrarily large heights.
+
+The source proves
+
+  CanonicalFaceCoreCofinalChenGain
+    <->
+  CanonicalFaceCoreCofinalEntropyGap.
+
+SCALAR RESEARCH CONTENT
+
+The exact equivalent research package is therefore
+
+  ActualWA07ScalarResearchContent:
+
+    upper:
+      upperCanonicalDiniRatio(Y) -> 0;
+
+    face:
+      cofinal Chen gain -> infinity.
+
+This is definitionally upstream of the prepared capstone
+
+  ACTUAL_MONTGOMERY_FROM_SCALAR_WA07.
+
+No new assumption has been introduced: this is an exact repackaging of the
+current sharp pair-Dini / cofinal-entropy-gap payload.
+
+INTERPRETATION
+
+The one WA07 root now has two scalar observables:
+
+  U(Y)  : upper signed-pair defect ratio, which must vanish;
+
+  G(r,M,H) : face Chen recurrence gain, which must become arbitrarily large
+             cofinally after choosing an admissible slack/budget pair.
+
+This is the cleanest current analytical normal form of the ordinary Montgomery
+frontier.
+
+All source remains prepared/uncompiled unless separately assigned to a native
+worker.
