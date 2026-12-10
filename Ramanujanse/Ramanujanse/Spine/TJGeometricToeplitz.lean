@@ -4,7 +4,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Omega
+import Mathlib.Tactic.Positivity
 
 /-!
 TJ02: actual finite geometric Toeplitz quadratic forms.
@@ -105,8 +105,7 @@ theorem TJ_GEOMETRIC_ZERO (m : ℕ) (a : ℕ → ℂ) :
         exact (hnot hi).elim
     _ = _ := by
       simp only [TJ_ENTRY_ZERO, if_pos rfl, mul_one]
-      rw [Complex.conj_mul']
-      simp
+      rw [Complex.conj_mul'] <;> simp
 
 theorem TJ_UNIT_ENTRY (w : ℂ) (hw : ‖w‖ = 1) (i j : ℕ) :
     tjEntry w i j = (starRingEnd ℂ) (w ^ i) * w ^ j := by
@@ -155,7 +154,7 @@ theorem TJ_UNIT_FORM (w : ℂ) (hw : ‖w‖ = 1) (m : ℕ) (a : ℕ → ℂ) :
       apply Finset.sum_congr rfl
       intro i hi
       rw [Finset.mul_sum]
-    _ = _ := by rw [Complex.conj_mul']; simp [P]
+    _ = _ := by rw [Complex.conj_mul'] <;> simp [P]
 
 theorem TJ_GEOMETRIC_CIRCLE_AVERAGE (m : ℕ) (a : ℕ → ℂ) :
     Real.circleAverage (fun z => tjGeometricForm z m a) 0 1 = tjEnergy m a := by

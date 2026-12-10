@@ -29,7 +29,7 @@ theorem TJ_RADIAL_HAS_DERIV (x : ℝ) :
     HasDerivAt tjRadialGap (2 * Real.exp (-x) / (1 + Real.exp (-x)) ^ 2) x := by
   have he : HasDerivAt (fun y : ℝ => Real.exp (-y)) (-Real.exp (-x)) x := by
     simpa only [Function.comp_apply, mul_neg, mul_one] using
-      (Real.hasDerivAt_exp (-x)).comp x (hasDerivAt_neg x)
+      (Real.hasDerivAt_exp (-x)).comp x ((hasDerivAt_id x).neg)
   have hd : (1 + Real.exp (-x)) ≠ 0 := by positivity
   have h := (he.const_sub 1).fun_div (he.const_add 1) hd
   unfold tjRadialGap
@@ -121,12 +121,19 @@ theorem TJ_DEPTH_SUM (S : SatakeDatum) (hc : tjUnitCentral S) :
 theorem TJ_PAIR_DEPTH_SUM (S : SatakeDatum) (hc : tjUnitCentral S) :
     (∑ i : Fin S.rank, ∑ j : Fin S.rank, (tjDepth S i + tjDepth S j)) =
       (S.rank : ℝ)^2 * Real.log S.q / 2 := by
-  simp_rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,
-    Finset.card_univ, Fintype.card_fin]
-  rw [← Finset.mul_sum]
-  simp only [TJ_DEPTH_SUM S hc, Finset.sum_const, nsmul_eq_mul, Finset.card_univ,
-    Fintype.card_fin]
-  ring
+  calc
+    (∑ i : Fin S.rank, ∑ j : Fin S.rank, (tjDepth S i + tjDepth S j)) =
+        ∑ i : Fin S.rank, ((S.rank : ℝ) * tjDepth S i +
+          ∑ j : Fin S.rank, tjDepth S j) := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,
+        Finset.card_univ, Fintype.card_fin]
+    _ = (S.rank : ℝ) * (∑ i : Fin S.rank, tjDepth S i) +
+        (S.rank : ℝ) * (∑ j : Fin S.rank, tjDepth S j) := by
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+        nsmul_eq_mul, Finset.card_univ, Fintype.card_fin]
+    _ = _ := by rw [TJ_DEPTH_SUM S hc] <;> ring
 
 theorem TJ_BETA_NORM (S : SatakeDatum) (i : Fin S.rank) :
     ‖tjBeta S i‖ = Real.exp (-(tjDepth S i)) := by
@@ -166,8 +173,7 @@ theorem TJ_PAIR_POWER_TRACE (S : SatakeDatum) (k : ℕ) :
 theorem TJ_PAIR_MOMENT_REAL (S : SatakeDatum) (k : ℕ) :
     ((∑ i : Fin S.rank, ∑ j : Fin S.rank, (tjPair S i j)^k).re) =
       ‖∑ i : Fin S.rank, (tjBeta S i)^k‖^2 := by
-  rw [TJ_PAIR_POWER_TRACE, Complex.mul_conj']
-  simp
+  rw [TJ_PAIR_POWER_TRACE, Complex.mul_conj'] <;> simp
 
 /-- The full prime-dependent lower gap from the two-sided quarter bound
 and the actual unit central-character identity. -/
@@ -229,7 +235,8 @@ theorem TJ_ARITHMETIC_UNIFORM_GAP (S : SatakeDatum) (hq : 2 ≤ S.q)
     (m : ℕ) (a : ℕ → ℂ) :
     (1/6 : ℝ) * tjEnergy m a ≤ tjArithmeticForm S 1 m a := by
   have h : (1/6 : ℝ) ≤ (S.q-1)/(2*(S.q+1)) := by
-    apply (le_div_iff₀ (by positivity : 0 < 2*(S.q+1))).mpr
+    have hden : 0 < 2*(S.q+1) := by linarith only [hq]
+    apply (le_div_iff₀ hden).mpr
     linarith only [hq]
   exact (mul_le_mul_of_nonneg_right h (TJ_ENERGY_NONNEG m a)).trans
     (TJ_ARITHMETIC_PRIME_GAP S hu hd hc m a)

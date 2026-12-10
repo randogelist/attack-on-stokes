@@ -1,0 +1,38 @@
+TOEPLITZ JUNCTION | STRICT INTERMEDIATE WORK CANDIDATE
+Source basis 911145d1ad3fdda9b1d1c88741bb12c77944a86c; provider observed 286f544daf68c3dbb0aba5f3493f105d92157d78.
+This batch formalizes the finite local arithmetic gap and supplies the
+physical square-root terminal bound plus an exact derivative-free real-time
+secant criterion, not the full complex Toeplitz localization theorem.
+
+The single-pair proof uses the pinned Mathlib complex Poisson formula
+on an explicitly defined holomorphic polynomial with the same real part
+as the geometric Toeplitz form. Its boundary readout is the squared norm
+of the analytic trigonometric polynomial. The average at zero is the
+exact coefficient energy. At modulus one the lower gap is zero and
+the boundary evaluation supplies nonnegativity. The radial concavity
+lemma and central-character log sum yield the prime-specific gap.
+
+Half-radius smoothing actually gives 1/3 <= spectral bottom and
+spectral top <= 3 under the quarter bounds. This is stronger than the
+previous 1/6 lower estimate for smoothed matrices. The unsmoothed
+prime-specific and uniform 1/6 gaps are unchanged.
+
+TJ_FAMILY_UNIFORM_GAP receives the literal parameterized RSFamily
+quarter bound plus its explicit dual and central-character readouts.
+Those readouts are structural properties of the actual family but
+are not fields of RSFamily. No actual-family realization is supplied.
+
+The physical secant theorem is an independent equivalent receiver:
+a finite maximal front with all terminal secants
+  delta*(y-x) <= q(x)-q(y), delta>0,
+exists iff unit SSCB. It uses actual calibration; it does not assert
+that such a front exists. The native square-root terminal clock
+bound needs only finite maximality and the cubic estimate.
+The pure mixed-form lemma yields a positive bottom from a supplied
+one-sided comparison, without asserting a physical form realization.
+
+The remaining native C1 trigonometric approximation, derivative-free
+physical Toeplitz form and unbounded imaginary-component derivations
+remain at paper level. TX01 itself is still open, not assumed as an
+axiom or claimed proved. No proof placeholders, new custom axioms,
+goal change, local compilation, or final certification.

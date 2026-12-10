@@ -1,0 +1,37 @@
+{
+  "schema": "ramanujanse-toeplitz-native-work-check-v1",
+  "status": "PREPARED_UNVERIFIED_STRICT_INTERMEDIATES",
+  "sourceBasis": "911145d1ad3fdda9b1d1c88741bb12c77944a86c",
+  "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "worker": "leaner-e-01",
+  "package": "Ramanujanse",
+  "target": "+Ramanujanse.ToeplitzJunctionWorkCheck:leanArts",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "root": "Ramanujanse.TJ_ARITHMETIC_UNIFORM_GAP",
+  "otherEndpoints": [
+    "Ramanujanse.TJ_ARITHMETIC_PRIME_GAP",
+    "Ramanujanse.TJ_FAMILY_UNIFORM_GAP",
+    "Ramanujanse.TJ_ARITHMETIC_HALF_SMOOTHED_BOUNDS",
+    "Ramanujanse.TJ_TERMINAL_CLOCK_BOUND",
+    "Ramanujanse.TJ_UNIT_STOPPED_IFF_POSITIVE_SECANT",
+    "Ramanujanse.TJ_MIXED_HALF_FORM_GAP"
+  ],
+  "nativeScope": "finite Satake packet coercivity with explicit upper/dual quarter bounds and central-character product; exact normalized average of finite geometric quadratic forms; terminal square-root bound and real-time secant receiver",
+  "notDerived": [
+    "actual universal automorphic-family readout and dual closure",
+    "TJ03 Vandermonde converse",
+    "TJ04 terminal energy-integrability and limsup flux",
+    "TJ05-TJ08 physical Toeplitz C1 localization and asymmetry",
+    "TX01 actual arithmetic-to-physical comparison and finite-front existence"
+  ],
+  "newCustomAxioms": 0,
+  "expectedAxiomInventory": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "inventoryVerified": false,
+  "primaryRootClosed": false,
+  "nativeWorkPass": false,
+  "finalCertification": false
+}
