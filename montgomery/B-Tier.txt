@@ -1176,3 +1176,227 @@ longer the preferred semantic face input.
 The ordinary capstone remains unchanged:
 
   RH + WA07 -> MONTGOMERY_MAXIMAL_PNT.
+
+
+======================================================================
+20. WA07 SHARED-DONOR NONZERO-MIXING REDUCTION
+======================================================================
+
+The strongest current actual-zeta proof decomposition is now narrower than the
+full centered pair-sum formulation of Sections 17--19.
+
+The SAME logarithmic face small-divisor law used for the lower extremum also
+removes the exact-collision part of the H4 upper problem.
+
+FACE INPUT
+
+  CanonicalFaceKroneckerLogarithmicLI:
+
+  for fixed slack r and fixed phase tolerance eta in (0,1/2), require the
+  small-divisor lower bound only for integer relations with
+
+    |k_gamma|
+      <= ceil[
+           eta^(-1)
+           log((N(T)+2)/eta)
+         ].
+
+For fixed eta this is O_eta(log N(T)).
+
+EXACT H4 COLLISIONS
+
+For an ordered zero pair P=(i,j), let
+
+  Lambda_P = gamma_i+gamma_j.
+
+If
+
+  Lambda_(i,j)=Lambda_(k,l)
+
+and the unordered pairs differ, then there is a nonzero integer zero relation
+
+  gamma_i+gamma_j-gamma_k-gamma_l=0
+
+with coefficients in {-2,-1,0,1,2}.
+
+The logarithmic Kronecker cutoff already contains coefficient two. Therefore
+CanonicalFaceKroneckerLogarithmicLI implies, theoremically, eventual
+pair-sum rigidity:
+
+  Lambda_P=Lambda_Q
+    => Q=P or Q=swap(P).
+
+Prepared source:
+
+  PairSumRigidityFromFaceLI_uncompiled.lean
+    kroneckerFaceLI_to_upperPairSumRigidity.
+
+Under pair-sum rigidity, the exact collision energy is bounded by
+
+  2 (sum_i a_i^2)^2,
+
+the safe complex Wick model. Prepared finite source:
+
+  PairSumRigidityFinite_uncompiled.lean
+    pairSumRigidExactCollisionBound.
+
+Thus after subtracting the Wick upper model, every exact-frequency collision
+is favorable.
+
+ACTIVE UPPER RESEARCH LEAF
+
+The remaining upper research quantity is only the NONZERO pair-sum mixing
+
+  Mixing(Y,h)
+    =
+      sum_(Lambda_P != Lambda_Q)
+        b_P b_Q
+        cos(B(Lambda_P-Lambda_Q))
+        sinc(2(Lambda_P-Lambda_Q)).
+
+The current narrow upper law is
+
+  CriticalHighShellNonzeroPairMixingFlexibleLaw:
+
+    exists eta>0:
+      Mixing(Y,h)
+        <= C/[h log^(4+eta)(2h)]
+
+uniformly on the active fixed-fourth wavelet grid.
+
+The prepared theorem
+
+  faceLI_and_nonzeroMixingFlexible_to_centeredPairSumFlexible
+
+shows
+
+  CanonicalFaceKroneckerLogarithmicLI
+  + CriticalHighShellNonzeroPairMixingFlexibleLaw
+    -> CriticalHighShellCenteredPairSumFlexibleLaw.
+
+Hence the full centered pair-sum law is no longer an independent research
+field in the reduced actual capstone.
+
+SQUARE-MASS SUPPORT ALSO REMOVED
+
+The same CriticalZeroCountSupport already used by the actual zero package now
+theoremically gives
+
+  CriticalHighShellPacketCountLaw
+    -> CriticalHighShellSquareMassLaw.
+
+Prepared source:
+
+  SquareMassFromCriticalSupport_uncompiled.lean
+    criticalZeroSupport_to_highShellSquareMass.
+
+So square mass is no longer a field of the reduced support structure.
+
+REDUCED ACTUAL RESEARCH CONTENT
+
+The current actual-zeta research structure is exactly
+
+  upper:
+    CriticalHighShellNonzeroPairMixingFlexibleLaw;
+
+  face:
+    CanonicalFaceKroneckerLogarithmicLI.
+
+The two fields remain logically independent research manifestations of the one
+semantic WA07 root, but the face field is reused theoremically on the upper
+side to remove exact collisions.
+
+The ordinary capstone remains
+
+  RH + WA07 -> MONTGOMERY_MAXIMAL_PNT.
+
+No claim is made that either remaining research law is proved.
+
+======================================================================
+21. WA07 REDUCED ACTUAL CAPSTONE
+======================================================================
+
+Prepared source:
+
+  ActualMontgomeryReducedCapstone_uncompiled.lean.
+
+The actual profile is literal Mathlib
+
+  Chebyshev.psi.
+
+The current theoremic support structure carries only:
+
+  ClassicalZeroCountPort;
+  FlexibleFourthLocalReproductionPort;
+  FlexibleFourthSupToActualTailPort;
+  QuantitativeKroneckerFacePort;
+  Li81SplineTwoFaceReceiver.
+
+Literal RH is supplied separately to the capstone.
+
+The zero-count support is derived theoremically:
+
+  ClassicalZeroCountPort + RH
+    -> CriticalZeroCountSupport.
+
+Then
+
+  CriticalZeroCountSupport
+    -> sharp reciprocal-zero mass;
+    -> H4 packet count;
+    -> H4 square mass;
+    -> actual WA04 amplitude.
+
+LOWER SIDE
+
+  CanonicalFaceKroneckerLogarithmicLI
+    + quantitative Gonek--Montgomery Kronecker port
+    -> WA05 retained positive phase witness.
+
+The same WA05 witness gives
+
+  WA02
+
+through the positive cubic-spline Li_81 smoothing receiver, and
+
+  WA03
+
+through
+
+  Fejer positive defect
+    -> spline positive defect
+    -> cubic triple-time negative defect
+    -> negative spline Li_81 smoothing receiver.
+
+No separate negative Diophantine input remains.
+
+UPPER SIDE
+
+  CanonicalFaceKroneckerLogarithmicLI
+    -> exact pair-sum rigidity
+    -> exact collision <= Wick.
+
+Together with
+
+  CriticalHighShellNonzeroPairMixingFlexibleLaw
+
+this gives the full flexible centered pair-sum law. The theoremic receiver then
+has the shape
+
+  nonzero mixing + face LI
+    -> centered pair-sum
+    -> connected fourth
+    -> full fourth moment
+    -> local reproduction
+    -> dyadic summation / terminal comparison
+    -> ActualLowZeroTailClose
+    -> literal actual WA04
+    -> WA01.
+
+Finally
+
+  WA01 + WA02 + WA03
+    -> MONTGOMERY_MAXIMAL_PNT(Chebyshev.psi).
+
+The remaining non-research implementation ports are explicit and are not
+promoted to WA/WX research endpoints.
