@@ -150,6 +150,69 @@ theorem sharpUntaperedHit_to_coreHit
   have hsqrt : 0 ≤ Real.sqrt (faceBlockY slack H) := Real.sqrt_nonneg _
   linarith
 
+/--
+Sharp core large deviations plus the theoremic stretched-log tail supply the
+optimized retained WA05 phase witness.
+-/
+theorem coreSharpHit_to_WA05Optimized
+    (hTail : FaceCoreTailMassNegligible)
+    (hSharp :
+      ∀ slack : ℕ,
+        ∀ ε : ℝ, 0 < ε →
+          ∃ N : ℕ, ∀ H : ℕ,
+            N ≤ H →
+            positiveFaceActive H →
+            ∃ t : ℝ,
+              Real.sqrt (faceBlockY slack H) < t ∧
+              t < faceBlockY slack H -
+                Real.sqrt (faceBlockY slack H) ∧
+              positiveFaceCoreUntaperedDefect H t ≤
+                ε * (faceLogScale H) ^ 2) :
+    WA05_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE.OptimizedHolds := by
+  intro slack ε hε
+  obtain ⟨Nt, hNt⟩ := hTail (ε / 4) (by linarith)
+  obtain ⟨Nc, hNc⟩ := hSharp slack (ε / 2) (by linarith)
+  refine ⟨max Nt Nc, ?_⟩
+  intro H hH hActive
+  have htail := hNt H ((le_max_left Nt Nc).trans hH)
+  obtain ⟨t, htlo, hthi, hcoreUntapered⟩ :=
+    hNc H ((le_max_right Nt Nc).trans hH) hActive
+  have hcore :
+      positiveFaceCoreDefect H t ≤
+        (ε / 2) * (faceLogScale H) ^ 2 :=
+    (positiveFaceCoreDefect_le_untapered H t).trans hcoreUntapered
+  have hfull := faceCoreToFullDefectBridge H t
+  have hdef :
+      (positiveFaceWeightedPacket H).positiveDefect t ≤
+        ε * (faceLogScale H) ^ 2 := by
+    calc
+      _ ≤ positiveFaceCoreDefect H t + 2 * positiveFaceTailMass H := hfull
+      _ ≤
+          (ε / 2) * (faceLogScale H) ^ 2 +
+            2 * ((ε / 4) * (faceLogScale H) ^ 2) := by
+              exact add_le_add hcore
+                (mul_le_mul_of_nonneg_left htail (by norm_num))
+      _ = _ := by ring
+  refine ⟨t, htlo, ?_, hdef⟩
+  have hY : 0 < faceBlockY slack H := by
+    unfold faceBlockY
+    positivity
+  have hsqrt : 0 ≤ Real.sqrt (faceBlockY slack H) := Real.sqrt_nonneg _
+  linarith
+
+/--
+Complete conditional face chain from the safe core ELI donor and its literal
+Lamzouri transport target.
+-/
+theorem coreEffectiveLITransport_to_WA05Optimized
+    (hTransport : CoreEffectiveLIToSharpUntaperedHit)
+    (hCoreELI : CanonicalFaceCoreEffectiveLI)
+    (hTail : FaceCoreTailMassNegligible) :
+    WA05_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE.OptimizedHolds := by
+  apply coreSharpHit_to_WA05Optimized hTail
+  exact hTransport hCoreELI
+
+
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
 end MontgomeryTheoremPackage
