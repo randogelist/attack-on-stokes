@@ -27,7 +27,8 @@ theorem AN02_SCALAR_PRODUCTION_CONTINUOUS_ON (b : ℝ) (hb : 0 < b) :
   · exact (continuous_const.mul continuous_snd).continuousOn
   · exact ((continuous_const.add continuous_fst).pow 2).continuousOn
   · intro z hz
-    exact pow_ne_zero 2 (ne_of_gt (add_pos_of_pos_of_nonneg hb hz))
+    have hz0 : 0 ≤ z.1 := hz
+    exact pow_ne_zero 2 (ne_of_gt (add_pos_of_pos_of_nonneg hb hz0))
 
 theorem AN02_CANONICAL_DRIFT_IDENTITY
     (a : SmoothDatum) (n : ℕ) (t b : ℝ) (ht : 0 ≤ t) (hb : 0 < b) :

@@ -1,7 +1,13 @@
 import Ramanujanse.Spine.AnalyticalTerminal
 import MethbokeAddon.EhrenfestObstruction.PhysicalReferenceTail
 import SingularClosure.FourierSobolevOperators
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FunProp
 
 /-!
 AN02 AC02: exact high-pass Sobolev multiplier, with arbitrary integer
@@ -68,17 +74,14 @@ theorem AN02_TAIL_COEFF (s d N : ℕ) (hN : 0 < N)
   change an02HighPass N k * c.val k i = c.val k i - cutoffCoeff N c.val k i
   by_cases hk : k ∈ cutoffModes N
   · have hm : k ∈ sobolevCutoffModes N := Finset.mem_insert_of_mem hk
-    rw [an02HighPass, if_pos hm, cutoffCoeff_apply_of_mem _ hk i]
-    ring
+    rw [an02HighPass, if_pos hm, cutoffCoeff_apply_of_mem _ hk i] <;> ring
   · by_cases hzero : k = 0
     · subst k
-      rw [hz i, cutoffCoeff_apply_of_not_mem _ hk i]
-      ring
+      rw [hz i, cutoffCoeff_apply_of_not_mem _ hk i] <;> ring
     · have hm : k ∉ sobolevCutoffModes N := by
         simp only [sobolevCutoffModes, Finset.mem_insert, not_or]
         exact ⟨hzero, hk⟩
-      rw [an02HighPass, if_neg hm, cutoffCoeff_apply_of_not_mem _ hk i]
-      ring
+      rw [an02HighPass, if_neg hm, cutoffCoeff_apply_of_not_mem _ hk i] <;> ring
 
 theorem AN02_REFERENCE_H1_TAIL_H5
     (ν S : ℝ) (a : Field) (u : Velocity) (p : Pressure)

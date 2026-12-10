@@ -48,9 +48,10 @@ theorem AN02_SMOOTH_COMPONENT_H2
   have hst : Summable (fun k : Frequency => ‖fourierCharacter k x * c.val k i‖) :=
     hs.congr (fun k => (hterm k).symm)
   have heq : v x i = (∑' k : Frequency, fourierCharacter k x * c.val k i).re := by
-    rw [← hc]
-    rw [← smoothFourierSynthesis_datum_eq v hv hp]
-    rfl
+    calc
+      v x i = smoothFourierSynthesis (datumFourierCoeff v) x i := by
+        rw [smoothFourierSynthesis_datum_eq v hv hp]
+      _ = _ := by rw [← hc] <;> rfl
   rw [heq]
   calc
     _ ≤ ‖∑' k : Frequency, fourierCharacter k x * c.val k i‖ :=
@@ -99,8 +100,7 @@ theorem AN02_JET_NORM_H4
     let d : TorusSobolev 2 := torusSobolevLaplacian 2 c
     have hd : d.val = datumFourierCoeff (laplacian v) := by
       change (torusSobolevLaplacian 2 c).val = _
-      rw [torusSobolevLaplacian_coeff, hc, datumFourierCoeff_laplacian v hv hp]
-      rfl
+      rw [torusSobolevLaplacian_coeff, hc, datumFourierCoeff_laplacian v hv hp] <;> rfl
     have hn : ‖d‖ ≤ ‖c‖ := by
       change ‖torusSobolevMultiplierLinear 2 4 (fun k => -(laplacianFrequency k : ℂ))
         1 zero_le_one (torusSobolev_laplacian_multiplier_bound 2) c‖ ≤ _
@@ -143,12 +143,10 @@ theorem AN02_JET_SUB (v w : Field)
     · funext j i
       change coordinateDerivative (v - w) j x i =
         coordinateDerivative v j x i - coordinateDerivative w j x i
-      rw [coordinateDerivative_sub_smooth hv hw j]
-      rfl
+      rw [coordinateDerivative_sub_smooth hv hw j] <;> rfl
     · funext i
       change laplacian (v - w) x i = laplacian v x i - laplacian w x i
-      rw [AN02_LAPLACIAN_SUB v w hv hw x]
-      rfl
+      rw [AN02_LAPLACIAN_SUB v w hv hw x] <;> rfl
 
 theorem AN02_JET_CONTINUOUS (v : Field) (hv : ContDiff ℝ ∞ v) :
     Continuous (an02Jet v) := by
@@ -202,7 +200,12 @@ theorem AN02_PRODUCTION_INTEGRAL (v : Field) (hv : ContDiff ℝ ∞ v) :
       inner ℝ (convection v x) (laplacian v x) - ‖laplacian v x‖ ^ 2 := by
     unfold an02JetProduction an02Jet
     rw [EuclideanSpace.real_norm_sq_eq, EuclideanSpace.inner_eq_star_dotProduct]
-    simp only [star_trivial, dotProduct, convection_component_eq_sum]
+    simp only [star_trivial, dotProduct]
+    change (∑ i : Fin 3, (∑ j : Fin 3, v x j * coordinateDerivative v j x i) *
+      laplacian v x i) - (∑ i : Fin 3, (laplacian v x i)^2) =
+        (∑ i : Fin 3, laplacian v x i * convection v x i) -
+          (∑ i : Fin 3, (laplacian v x i)^2)
+    simp_rw [convection_component_eq_sum]
     congr 1 <;> apply Finset.sum_congr rfl <;> intro i hi <;> ring
   simp only [hpoint]
   rw [integral_sub hi hz]
@@ -229,7 +232,7 @@ theorem AN02_JET_INTEGRAL_UNIFORM
   have hηbound : volume.real unitCube * η < eps := by
     dsimp [η]
     have hd : 0 < 2 * (volume.real unitCube + 1) := by positivity
-    rw [mul_div_assoc]
+    rw [← mul_div_assoc]
     apply (div_lt_iff₀ hd).mpr
     nlinarith only [hm, heps, mul_nonneg hm heps.le]
   let ball : Set AN02Jet := Metric.closedBall 0 B
@@ -253,6 +256,7 @@ theorem AN02_JET_INTEGRAL_UNIFORM
     rw [hgp x j, hu.periodic x j]
   obtain ⟨c, hc, hcn⟩ := hn t ht
   have hδclose : an02EmbeddingConstant * ‖c‖ < min 1 δ := by
+    change ‖c‖ < min 1 δ / an02EmbeddingConstant at hcn
     have h := (lt_div_iff₀ an02EmbeddingConstant_pos).mp hcn
     simpa only [mul_comm] using h
   have hnorm (x : Vec) : ‖an02Jet g x - an02Jet (u t) x‖ < min 1 δ := by
@@ -346,7 +350,8 @@ theorem AN02_OBSERVABLES_UNIFORM
     finiteSynthesis_contDiff (n + 1) ((canonicalFamily 1 unitViscosity_pos a n).coeff t)
   constructor
   · rw [AN02_CANONICAL_PHYSICAL_ENSTROPHY a n t ht.1,
-      AN02_ENSTROPHY_INTEGRAL, AN02_ENSTROPHY_INTEGRAL]
+      AN02_ENSTROPHY_INTEGRAL ((canonicalFamily 1 unitViscosity_pos a n).velocity t),
+      AN02_ENSTROPHY_INTEGRAL (u t)]
     exact hn t ht
   · rw [AN02_PRODUCTION_INTEGRAL _ hg, AN02_PRODUCTION_INTEGRAL _ hu.smooth]
     exact hr t ht

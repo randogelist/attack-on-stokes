@@ -174,15 +174,19 @@ theorem AN02_FINITE_H4_INVERSE (n : ℕ) (c : FourierCoeff) :
         (((n + 1 : ℕ) : ℝ) ^ 6) * coefficientDissipation (n + 1) c := by
   let N : ℕ := n + 1
   let L : ℝ := (1 + (2 * Real.pi) ^ 2) * (N : ℝ) ^ 2
-  have hN : 1 ≤ (N : ℝ) := by dsimp [N]; exact_mod_cast Nat.succ_pos n
-  have hN2 : (1 : ℝ) ≤ (N : ℝ) ^ 2 := by nlinarith
+  have hN : 1 ≤ (N : ℝ) := by
+    have h : 1 ≤ N := Nat.succ_le_succ (Nat.zero_le n)
+    exact_mod_cast h
+  have hN2 : (1 : ℝ) ≤ (N : ℝ) ^ 2 := by
+    simpa only [one_pow] using (pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 1) hN 2)
   have hL : 0 ≤ L := by dsimp [L]; positivity
   have hw (k : Frequency) (hk : k ∈ cutoffModes N) :
       0 ≤ 1 + (2 * Real.pi) ^ 2 * (galerkinFreqSq k : ℝ) ∧
         1 + (2 * Real.pi) ^ 2 * (galerkinFreqSq k : ℝ) ≤ L := by
     have hfreq : 0 ≤ (galerkinFreqSq k : ℝ) := by exact_mod_cast galerkinFreqSq_nonneg k
     have hfreq' : (galerkinFreqSq k : ℝ) ≤ (N : ℝ) ^ 2 := by
-      exact_mod_cast (mem_cutoffModes_iff N k).mp hk |>.2.2
+      have h := ((mem_cutoffModes_iff N k).mp hk).2.2
+      exact_mod_cast h
     have hmul := mul_le_mul_of_nonneg_left hfreq' (sq_nonneg (2 * Real.pi))
     refine ⟨by positivity, ?_⟩
     dsimp [L]
@@ -246,7 +250,9 @@ theorem AN02_FINITE_ERROR_H4_SMALL
         dsimp [C]
         field_simp [hN.ne'] <;> ring
       _ < eps ^ 2 := hs
-  exact (sq_lt_sq₀ (norm_nonneg _) heps.le).mp hsq
+  apply lt_of_not_ge
+  intro hbad
+  exact (not_le_of_gt hsq) (pow_le_pow_left₀ heps.le hbad 2)
 
 /-- Literal coefficient error of the actual finite velocity minus the
 actual smooth physical slice. No alternative limit solution is selected. -/
@@ -306,7 +312,8 @@ theorem AN02_FRONT_H4_COEFFICIENT_ERROR
       (datumFourierCoeff (u t) - cutoffCoeff (n + 1) (datumFourierCoeff (u t))) =
         g.coeff t - datumFourierCoeff (u t)
     abel
-  · exact (norm_sub_le w r).trans_lt (by linarith only [hn t ht, hr])
+  · have hw : ‖w‖ < eps / 2 := hn t ht
+    exact (norm_sub_le w r).trans_lt (by linarith only [hw, hr])
 
 end
 end Ramanujanse
