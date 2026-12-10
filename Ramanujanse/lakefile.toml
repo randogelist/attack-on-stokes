@@ -1,0 +1,23 @@
+name = "Ramanujanse"
+version = "0.1.0"
+defaultTargets = ["Ramanujanse"]
+fixedToolchain = true
+
+[[require]]
+name = "NativeMathlib433"
+path = "../LeanCutout/NativeMathlib/Mathlib433"
+
+[[require]]
+name = "PriorityBaseCanonicalIdentities"
+path = "../PriorityBase/CanonicalIdentities"
+
+[[require]]
+name = "LanglandsAssembly"
+path = "../langlands-assembly"
+
+[[require]]
+name = "RamanujansPackage"
+path = "../Ramanujans_package"
+
+[[lean_lib]]
+name = "Ramanujanse"

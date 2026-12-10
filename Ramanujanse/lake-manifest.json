@@ -1,0 +1,45 @@
+{
+  "version": "1.2.0",
+  "packagesDir": ".lake/packages",
+  "packages": [
+    {
+      "type": "path",
+      "scope": "",
+      "name": "NativeMathlib433",
+      "dir": "../LeanCutout/NativeMathlib/Mathlib433",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "PriorityBaseCanonicalIdentities",
+      "dir": "../PriorityBase/CanonicalIdentities",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "LanglandsAssembly",
+      "dir": "../langlands-assembly",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    },
+    {
+      "type": "path",
+      "scope": "",
+      "name": "RamanujansPackage",
+      "dir": "../Ramanujans_package",
+      "manifestFile": "lake-manifest.json",
+      "inherited": false,
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "name": "Ramanujanse",
+  "lakeDir": ".lake",
+  "fixedToolchain": true
+}

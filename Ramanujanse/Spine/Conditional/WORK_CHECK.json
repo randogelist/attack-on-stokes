@@ -1,0 +1,34 @@
+{
+  "schema": "ramanujanse-conditional-work-check-v1",
+  "status": "PREPARED_UNVERIFIED",
+  "sourceBasis": "eca5c67de6e6b77969a14b8739ff61f17a691d31",
+  "worker": "leaner-e-01",
+  "package": "Ramanujanse",
+  "target": "+Ramanujanse.WorkCheck:leanArts",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "root": "Ramanujanse.RAMANUJAN_TO_STRONG_COMMUTATOR_BOUND_CONDITIONAL",
+  "explicitOpenInput": "Ramanujanse.NativeBarrierProvider F",
+  "arithmeticScope": "Existing RamanujansPackage.RSFamily; actual family coverage unproved",
+  "newCustomAxioms": 0,
+  "expectedAxiomInventory": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "inventoryVerified": false,
+  "primaryRootClosed": false,
+  "formalized": [
+    "WA03 fixed-level selection",
+    "WA04 weighted polynomial barrier receiver",
+    "WA05 conditional root receiver",
+    "WA06 downstream historical corollary"
+  ],
+  "notFormalized": [
+    "WA03 scale-normalization equivalences",
+    "actual-family coverage",
+    "WX01 construction",
+    "WA01 arithmetic Gram theorem"
+  ],
+  "nativeWorkPass": false,
+  "finalCertification": false
+}
