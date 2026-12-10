@@ -63,22 +63,81 @@ def CriticalHighShellExactPairDiniLaw : Prop :=
           ε * upperDiniNormalization Y
 
 /--
-The existential-envelope law and the exact positive-part law are intended to
-be equivalent.
-
-Forward:
-  energy <= b^4/(1+h) with b>=0
-  implies canonicalCost <= b.
-
-Reverse:
-  choose b=canonicalCost;
-  negative energy is free and positive energy is reproduced exactly.
-
-This is finite real-order algebra and introduces no analytical input.
+The existential-envelope law and the exact positive-part law are equivalent.
 -/
+theorem exactPairDini_iff_envelopeDini :
+    CriticalHighShellExactPairDiniLaw ↔
+      CriticalHighShellCenteredPairSumDiniLaw := by
+  constructor
+  · intro hExact
+    refine ⟨upperCenteredPairDiniCost,
+      upperCenteredPairDiniCost_nonneg, ?_, ?_⟩
+    · intro Y shell hActive
+      let d := 1 + upperShellHeight Y shell
+      have hd : 0 < d := by dsimp [d]; positivity
+      have hpow := upperCenteredPairDiniCost_pow_four Y shell
+      have hraw :
+          d * upperFourthCenteredPairSumEnergy Y shell ≤
+            (upperCenteredPairDiniCost Y shell) ^ 4 := by
+        rw [hpow]
+        exact le_max_right _ _
+      exact (le_div_iff₀ hd).2 (by
+        dsimp [d] at hraw ⊢
+        simpa [mul_comm] using hraw)
+    · exact hExact
+  · rintro ⟨b, hb0, hbEnergy, hbDini⟩
+    intro ε hε
+    obtain ⟨N, hN⟩ := hbDini ε hε
+    refine ⟨N, ?_⟩
+    intro Y J hY hActive hTerminal
+    have hterm :
+        ∀ shell ∈ Finset.range J,
+          upperCenteredPairDiniCost Y shell ≤ b Y shell := by
+      intro shell hs
+      have hsJ : shell < J := Finset.mem_range.mp hs
+      have hact := hActive shell hsJ
+      have hE := hbEnergy Y shell hact
+      let d := 1 + upperShellHeight Y shell
+      have hd : 0 < d := by dsimp [d]; positivity
+      have hmul :
+          d * upperFourthCenteredPairSumEnergy Y shell ≤
+            (b Y shell) ^ 4 := by
+        exact (le_div_iff₀ hd).1 (by
+          dsimp [d] at hE ⊢
+          simpa using hE)
+      have hmax :
+          max 0
+              (d * upperFourthCenteredPairSumEnergy Y shell)
+            ≤ (b Y shell) ^ 4 := by
+        apply max_le
+        · positivity
+        · exact hmul
+      have hcostPow := upperCenteredPairDiniCost_pow_four Y shell
+      have hpow :
+          (upperCenteredPairDiniCost Y shell) ^ 4 ≤
+            (b Y shell) ^ 4 := by
+        rw [hcostPow]
+        simpa [d] using hmax
+      exact
+        (pow_le_pow_iff_left₀
+          (upperCenteredPairDiniCost_nonneg Y shell)
+          (hb0 Y shell) (by norm_num : (4 : ℕ) ≠ 0)).mp hpow
+    calc
+      (∑ shell ∈ Finset.range J,
+          upperCenteredPairDiniCost Y shell)
+        ≤ ∑ shell ∈ Finset.range J, b Y shell := by
+            exact Finset.sum_le_sum hterm
+      _ ≤ ε * upperDiniNormalization Y :=
+        hN Y J hY hActive hTerminal
+
+/-- Compatibility proposition name for the proved equivalence. -/
 def ExactPairDiniIffEnvelopeDini : Prop :=
   CriticalHighShellExactPairDiniLaw ↔
     CriticalHighShellCenteredPairSumDiniLaw
+
+theorem exactPairDiniIffEnvelopeDini :
+    ExactPairDiniIffEnvelopeDini :=
+  exactPairDini_iff_envelopeDini
 
 /--
 Research-level semantic name for the upper WA07 manifestation.
