@@ -1,6 +1,6 @@
 {
   "schema": "ramanujanse-analytical-conditional-work-check-v1",
-  "status": "STATIC_REPAIR_PREPARED_UNVERIFIED",
+  "status": "DIAGNOSTIC_BOUND_REPAIR_PREPARED_UNVERIFIED",
   "sourceBasis": "8120f3dc29e167b0cf8a5423d979d1fbb5bd2b43",
   "worker": "leaner-e-01",
   "package": "Ramanujanse",
@@ -36,17 +36,55 @@
   "nativeWorkPass": false,
   "finalCertification": false,
   "repair": {
-    "previousSource": "fdb92646a2de7e01caed2510fe0857f9f30900b2",
-    "previousRequest": "ramanujanse-analytical-fdb92646-e01-r1",
-    "classification": "Static proof elaboration hardening, no native diagnostics available",
+    "previousSource": "05c72ab1d5bc783172ec0b27006047f791c56a6f",
+    "previousRequest": "ramanujanse-analytical-05c72ab1-e01-r2",
+    "worker": "leaner-e-01",
+    "githubRunId": "48489998783",
+    "githubRunAttempt": "1",
+    "previousTerminalUTC": "2026-12-10T06:47:21.752094+00:00",
+    "previousState": "FINISHED",
+    "priorNativeExitStatus": 1,
+    "phase": "build",
+    "evidenceOrigin": "OPERATOR_SUPPLIED_REQUEST_BOUND_NATIVE_DIAGNOSTICS",
+    "previousAnalyticalTerminal": "BUILT_SUCCESSFULLY (8.1s) at previous source only",
+    "previousAnalyticalExclusion": "FAILED",
+    "compilerFailureLinesAvailable": true,
     "changes": [
-      "Explicit imports and bounded larger heartbeat budget",
-      "Explicit unfolding of native hypotheses, Set membership and existential packets",
-      "Direct positive-order arguments and local scalar arithmetic",
-      "Proof-irrelevant native drift alignment",
-      "No theorem signature, premise or mathematical goal changed"
+      {
+        "line": 58,
+        "previous": "      (le_antisymm hx (zero_le _))",
+        "replacement": "      (le_antisymm hx zero_le)",
+        "reason": "ENNReal zero_le has implicit operand in pinned native foundation"
+      },
+      {
+        "line": 91,
+        "previous": "    · exact zero_le _",
+        "replacement": "    · exact zero_le",
+        "reason": "ENNReal zero_le has implicit operand in pinned native foundation"
+      },
+      {
+        "line": 159,
+        "previous": "            add_le_add_left (zero_le terminalProductionIndex) _",
+        "replacement": "            add_le_add_left (show 0 ≤ terminalProductionIndex from zero_le) _",
+        "reason": "ENNReal zero_le has implicit operand in pinned native foundation"
+      }
     ],
-    "priorNativeExitStatus": "UNKNOWN",
-    "compilerFailureLinesAvailable": false
-  }
+    "mathematicalStatementChanged": false
+  },
+  "repairHistory": [
+    {
+      "previousSource": "fdb92646a2de7e01caed2510fe0857f9f30900b2",
+      "previousRequest": "ramanujanse-analytical-fdb92646-e01-r1",
+      "classification": "Static proof elaboration hardening, no native diagnostics available",
+      "changes": [
+        "Explicit imports and bounded larger heartbeat budget",
+        "Explicit unfolding of native hypotheses, Set membership and existential packets",
+        "Direct positive-order arguments and local scalar arithmetic",
+        "Proof-irrelevant native drift alignment",
+        "No theorem signature, premise or mathematical goal changed"
+      ],
+      "priorNativeExitStatus": "UNKNOWN",
+      "compilerFailureLinesAvailable": false
+    }
+  ]
 }

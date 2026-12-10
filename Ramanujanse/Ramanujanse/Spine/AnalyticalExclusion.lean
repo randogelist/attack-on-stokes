@@ -55,7 +55,7 @@ theorem ARITHMETIC_DEFECT_ZERO_IFF_RAMANUJAN (F : RSFamily) :
       le_sSup hxmem
     rw [hzero] at hx
     have hx0 : x ≤ 0 := ENNReal.ofReal_eq_zero.mp
-      (le_antisymm hx (zero_le _))
+      (le_antisymm hx zero_le)
     have hratio : Real.log ‖(F.satake pi v).alpha j‖ /
         Real.log (F.satake pi v).q ≤ 1 / 4 := by
       dsimp only [x] at hx0
@@ -88,7 +88,7 @@ theorem ARITHMETIC_DEFECT_ZERO_IFF_RAMANUJAN (F : RSFamily) :
           Real.log (F.satake pi v).q ≤ 1 / 4 :=
         (div_le_iff₀ hq).mpr (by linarith only [hlog])
       exact le_of_eq (ENNReal.ofReal_eq_zero.mpr (sub_nonpos.mpr hratio))
-    · exact zero_le _
+    · exact zero_le
 
 theorem TERMINAL_INDEX_POS_IFF_RATE :
     0 < terminalProductionIndex ↔ ∃ delta : ℝ, TerminalLowerRate delta := by
@@ -156,7 +156,7 @@ theorem ANALYTICAL_EXCLUSION_IFF_RAMANUJAN_TO_SSCB
         calc
           arithmeticDefect F = arithmeticDefect F + 0 := (add_zero _).symm
           _ ≤ arithmeticDefect F + terminalProductionIndex :=
-            add_le_add_left (zero_le terminalProductionIndex) _
+            add_le_add_left (show 0 ≤ terminalProductionIndex from zero_le) _
       exact hp.trans_le hsum
 
 theorem RAMANUJAN_TO_STRONG_COMMUTATOR_BOUND_ANALYTICAL_CONDITIONAL
