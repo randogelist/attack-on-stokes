@@ -70,8 +70,11 @@ long translated interval contains a core phase point whose weighted positive
 defect is bounded by the fixed-M approximation error plus the localization
 term.
 
-The localization cost is written after undoing the frequency rescaling; the
-scale factor cancels from the product (interval length)*(dual gap).
+The localization cost is written after undoing the frequency rescaling:
+with lambda_gamma=sigma*gamma/(2*pi), a search interval of original length L
+has scaled length L/sigma and dual gap sigma*gap/(2*pi), hence their product
+is L*gap/(2*pi).  Multiplying Chen's weighted squared-distance bound by the
+phase-defect factor 2*pi^2 gives the explicit pi^3/2 coefficient below.
 -/
 def QuantitativeChenFaceCoreCompatiblePort : Prop :=
   ∀ H M : ℕ,
@@ -90,7 +93,7 @@ def QuantitativeChenFaceCoreCompatiblePort : Prop :=
         start ≤ t ∧ t ≤ start + L ∧
         faceCorePositiveDefect H t ≤
           faceChenFixedBudgetError M * faceCoreMass H +
-          (Real.pi ^ 2 / 4) * faceCoreMass H *
+          (Real.pi ^ 3 / 2) * faceCoreMass H *
             ((M : ℝ) ^
               (criticalZeroCoordinateCount (faceCoreHeight H))) /
             (L * gap)
