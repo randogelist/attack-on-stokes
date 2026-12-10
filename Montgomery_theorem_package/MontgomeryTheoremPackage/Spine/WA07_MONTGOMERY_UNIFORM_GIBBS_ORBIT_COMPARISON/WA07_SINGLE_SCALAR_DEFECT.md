@@ -18,16 +18,30 @@ Equivalently, after clipping at one,
 
 ## 2. Face optimized sparse cost
 
-For one slack r and height H define c(r,H) as the infimum of
+For one slack r and height H define c(r,H) as the infimum of TWO admissible
+sparse mechanisms, normalized by (faceLogScale H)^2.
 
-  faceSparseChenTotalCost(r,B,Delta)/(faceLogScale(H))^2
+GM branch:
 
-over all sparse budgets B and gaps Delta>0 satisfying:
+  faceGMSparseTotalCost(r,B,Delta),
 
-  * every B-supported exact relation is quarter-compatible;
-  * every B-supported nonzero zero-linear form has absolute value >= Delta.
+over sparse budgets with
 
-If no admissible pair (B,Delta) exists, put c(r,H)=+infinity.
+  * no nonzero B-supported exact relation;
+  * every nonzero B-supported linear form has absolute value >= Delta;
+  * 2*pi <= Y_face(r,H)*Delta.
+
+Compatible-Chen branch:
+
+  faceSparseChenTotalCost(r,B,Delta),
+
+over sparse budgets with
+
+  * every B-supported exact relation quarter-compatible;
+  * every B-supported nonzero form has absolute value >= Delta.
+
+Thus c(r,H) is the infimum over the union of both witness classes.  Put
+c(r,H)=+infinity only if neither mechanism has admissible data.
 
 Only the clipped value
 
@@ -85,12 +99,12 @@ relative to the theorem-port support already isolated in the package.
 The upper term u(Y) is computed from the signed centered pair-sum fourth-order
 zero statistic BEFORE the pointwise prime-error upper conclusion.
 
-The face term c(r,H) is computed from:
+The face term c(r,H) is computed from finite zero weights and finite
+linear-form data, optimizing between:
 
-  * finite zero weights;
-  * sparse bounded relation compatibility;
-  * nonzero linear-form gaps;
-  * Chen Fourier approximation and localization entropy.
+  * bounded independence with the dimension-free localized weighted
+    Gonek--Montgomery cost; and
+  * target-compatible exact dependencies with the Chen reconstruction cost.
 
 It does not contain WA02, WA03, a phase-hit witness, or the final prime-error
 extremum.
@@ -108,6 +122,7 @@ The chain of exact/stronger presentations is now:
     -> upper canonical ratio + common Chen gain
     -> upper canonical ratio + coordinatewise weighted cost
     -> upper canonical ratio + sparse weighted cost
+    -> upper canonical ratio + hybrid sparse cost
     -> D_WA07(n) -> 0                                [single scalar form].
 
 The arrows before the last line include genuine weakenings on the face side;
@@ -130,3 +145,23 @@ the quantifier-level Lean source remains preferable for compilation.
 
 No estimate proving D_WA07(n)->0 is claimed. This is an exact organization of
 the remaining research content, not evidence promotion.
+
+
+## 9. Dimension-free independent branch
+
+Gonek--Montgomery Theorem 5.1 gives, whenever the selected bounded mode box has
+positive nonzero-form gap delta,
+
+  sum w_n ||lambda_n t-alpha_n||^2
+    <= (pi^2/16) sum w_n/M_n^2
+       + (1/(2 T delta)) sum w_n
+
+inside any interval of length T>=1/delta.
+
+Hence exact bounded independence of a retained sparse subset removes the
+Cartesian entropy factor completely.  The hybrid definition of c(r,H) makes
+this published route available whenever it is cheaper, while retaining the
+compatible-dependency Chen fallback at other heights.
+
+This hybridized c(r,H) is the face component used by the sharpest current
+single-scalar defect D_WA07.
