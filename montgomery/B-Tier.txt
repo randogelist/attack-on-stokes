@@ -2817,3 +2817,101 @@ WA07 root currently in the repository.
 
 No Lean worker has been assigned to these new source modules; they remain
 prepared/uncompiled.
+
+
+======================================================================
+21. WA07 SPARSE FACE SCALAR NORMAL FORM
+======================================================================
+
+The all-coordinate weighted face law can be weakened further.
+
+For each retained core zero gamma choose
+
+  B_gamma in N.
+
+Interpret
+
+  B_gamma = 0
+
+as DROPPING that coordinate from the Chen/Kronecker localization problem.
+
+A sparse integer mode satisfies
+
+  |k_gamma| <= B_gamma.
+
+Hence B_gamma=0 forces k_gamma=0: omitted zeros impose no exact-relation
+compatibility requirement and no nonzero-form gap requirement.
+
+Their contribution is paid deterministically using
+
+  0 <= 1+sin(theta) <= 2.
+
+Define the sparse approximation cost
+
+  Approx_sparse(B)
+    =
+      sum_(B_gamma=0) 2 w_gamma
+      +
+      sum_(B_gamma>0)
+        faceChenFixedBudgetError(B_gamma) w_gamma,
+
+and sparse entropy
+
+  Ent_sparse(B)
+    =
+      product_(B_gamma>0) B_gamma.
+
+The total sparse Chen cost is
+
+  Cost_sparse(r,H,B,Delta)
+    =
+      Approx_sparse(B)
+      +
+      M_core(H) Ent_sparse(B) /
+        [Y_face(r,H) Delta].
+
+The current sharpest prepared face law is
+
+  CanonicalFaceCoreSparseScalarCostLaw:
+
+    for every lower slack r0 and epsilon>0,
+    choose one r>=r0 such that, arbitrarily far out in H,
+    there are B and Delta>0 satisfying
+
+      * every B-supported exact relation is quarter-compatible;
+      * every B-supported nonzero zero-linear form is at least Delta;
+      * Cost_sparse <= epsilon (log T)^2.
+
+This is strictly weaker than the previous coordinatewise positive-budget law,
+because all omitted coordinates disappear from the Diophantine relation box.
+
+The prepared capstone is
+
+  ACTUAL_MONTGOMERY_FROM_SPARSE_SCALAR_WA07.
+
+Its research content is
+
+  upper:
+    CriticalHighShellCanonicalDiniRatioLaw;
+
+  face:
+    CanonicalFaceCoreSparseScalarCostLaw.
+
+The sparse Chen theorem-port is support:
+
+  QuantitativeChenFaceCoreSparseBudgetPort.
+
+It is obtained conceptually by applying the weighted compatible Chen theorem
+only to the retained coordinate subtype and charging omitted coordinates by
+the deterministic factor 2 w_gamma.
+
+Thus the current ordinary WA07 research frontier is:
+
+  upper scalar Dini decay
+  +
+  sparse weighted Chen cost decay.
+
+The historical common-M, all-coordinate weighted, entropy-gap, bounded-LI and
+full ELI formulations remain progressively stronger donor routes.
+
+No native work pass is claimed for these new source modules.
