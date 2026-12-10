@@ -152,12 +152,8 @@ theorem ANALYTICAL_EXCLUSION_IFF_RAMANUJAN_TO_SSCB
       exact hp
     · have hp : 0 < arithmeticDefect F :=
         pos_iff_ne_zero.mpr hz
-      have hsum : arithmeticDefect F ≤ arithmeticDefect F + terminalProductionIndex := by
-        calc
-          arithmeticDefect F = arithmeticDefect F + 0 := (add_zero _).symm
-          _ ≤ arithmeticDefect F + terminalProductionIndex :=
-            add_le_add_left (show 0 ≤ terminalProductionIndex from zero_le) _
-      exact hp.trans_le hsum
+      exact hp.trans_le
+        (le_self_add : arithmeticDefect F ≤ arithmeticDefect F + terminalProductionIndex)
 
 theorem RAMANUJAN_TO_STRONG_COMMUTATOR_BOUND_ANALYTICAL_CONDITIONAL
     (F : RSFamily) (cal : SmoothSlabCalibration)

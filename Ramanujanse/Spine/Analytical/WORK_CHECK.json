@@ -1,6 +1,6 @@
 {
   "schema": "ramanujanse-analytical-conditional-work-check-v1",
-  "status": "DIAGNOSTIC_BOUND_REPAIR_PREPARED_UNVERIFIED",
+  "status": "PINNED_LEMMA_REPAIR_PREPARED_UNVERIFIED",
   "sourceBasis": "8120f3dc29e167b0cf8a5423d979d1fbb5bd2b43",
   "worker": "leaner-e-01",
   "package": "Ramanujanse",
@@ -36,40 +36,18 @@
   "nativeWorkPass": false,
   "finalCertification": false,
   "repair": {
-    "previousSource": "05c72ab1d5bc783172ec0b27006047f791c56a6f",
-    "previousRequest": "ramanujanse-analytical-05c72ab1-e01-r2",
+    "previousSource": "5d7f6dac319dade0a94c9cc1f880a1e11bc75e4f",
+    "previousRequest": "ramanujanse-analytical-5d7f6dac-e01-r3",
     "worker": "leaner-e-01",
-    "githubRunId": "48489998783",
-    "githubRunAttempt": "1",
-    "previousTerminalUTC": "2026-12-10T06:47:21.752094+00:00",
-    "previousState": "FINISHED",
-    "priorNativeExitStatus": 1,
-    "phase": "build",
-    "evidenceOrigin": "OPERATOR_SUPPLIED_REQUEST_BOUND_NATIVE_DIAGNOSTICS",
-    "previousAnalyticalTerminal": "BUILT_SUCCESSFULLY (8.1s) at previous source only",
-    "previousAnalyticalExclusion": "FAILED",
-    "compilerFailureLinesAvailable": true,
+    "previousState": "UNKNOWN",
+    "priorNativeExitStatus": "UNKNOWN",
+    "compilerFailureLinesAvailable": false,
+    "classification": "Pinned-source lemma correction; no new native diagnostic claim",
     "changes": [
-      {
-        "line": 58,
-        "previous": "      (le_antisymm hx (zero_le _))",
-        "replacement": "      (le_antisymm hx zero_le)",
-        "reason": "ENNReal zero_le has implicit operand in pinned native foundation"
-      },
-      {
-        "line": 91,
-        "previous": "    · exact zero_le _",
-        "replacement": "    · exact zero_le",
-        "reason": "ENNReal zero_le has implicit operand in pinned native foundation"
-      },
-      {
-        "line": 159,
-        "previous": "            add_le_add_left (zero_le terminalProductionIndex) _",
-        "replacement": "            add_le_add_left (show 0 ≤ terminalProductionIndex from zero_le) _",
-        "reason": "ENNReal zero_le has implicit operand in pinned native foundation"
-      }
+      "Replace final addition-monotonicity calculation with le_self_add, which is used directly in the pinned Mathlib.Data.ENNReal.Basic implementation. The prior add_le_add_left lemma adds on the right, whereas the required comparison has the fixed summand on the left."
     ],
-    "mathematicalStatementChanged": false
+    "mathematicalStatementChanged": false,
+    "terminalModuleChanged": false
   },
   "repairHistory": [
     {
@@ -85,6 +63,42 @@
       ],
       "priorNativeExitStatus": "UNKNOWN",
       "compilerFailureLinesAvailable": false
+    },
+    {
+      "previousSource": "05c72ab1d5bc783172ec0b27006047f791c56a6f",
+      "previousRequest": "ramanujanse-analytical-05c72ab1-e01-r2",
+      "worker": "leaner-e-01",
+      "githubRunId": "48489998783",
+      "githubRunAttempt": "1",
+      "previousTerminalUTC": "2026-12-10T06:47:21.752094+00:00",
+      "previousState": "FINISHED",
+      "priorNativeExitStatus": 1,
+      "phase": "build",
+      "evidenceOrigin": "OPERATOR_SUPPLIED_REQUEST_BOUND_NATIVE_DIAGNOSTICS",
+      "previousAnalyticalTerminal": "BUILT_SUCCESSFULLY (8.1s) at previous source only",
+      "previousAnalyticalExclusion": "FAILED",
+      "compilerFailureLinesAvailable": true,
+      "changes": [
+        {
+          "line": 58,
+          "previous": "      (le_antisymm hx (zero_le _))",
+          "replacement": "      (le_antisymm hx zero_le)",
+          "reason": "ENNReal zero_le has implicit operand in pinned native foundation"
+        },
+        {
+          "line": 91,
+          "previous": "    · exact zero_le _",
+          "replacement": "    · exact zero_le",
+          "reason": "ENNReal zero_le has implicit operand in pinned native foundation"
+        },
+        {
+          "line": 159,
+          "previous": "            add_le_add_left (zero_le terminalProductionIndex) _",
+          "replacement": "            add_le_add_left (show 0 ≤ terminalProductionIndex from zero_le) _",
+          "reason": "ENNReal zero_le has implicit operand in pinned native foundation"
+        }
+      ],
+      "mathematicalStatementChanged": false
     }
   ]
 }
