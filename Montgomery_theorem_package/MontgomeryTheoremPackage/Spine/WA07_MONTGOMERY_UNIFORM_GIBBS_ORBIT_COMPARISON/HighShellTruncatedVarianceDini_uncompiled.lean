@@ -89,6 +89,7 @@ The remaining inputs are deterministic/classical:
 -/
 def TruncatedVarianceDiniToActualWA04Port
     (hRH : RiemannHypothesis) : Prop :=
+  CriticalZeroCountSupport →
   TruncatedVarianceLocalReproductionPort →
   UpperFourthTerminalIndexExists →
   CriticalHighShellTruncatedVarianceDiniLaw →
