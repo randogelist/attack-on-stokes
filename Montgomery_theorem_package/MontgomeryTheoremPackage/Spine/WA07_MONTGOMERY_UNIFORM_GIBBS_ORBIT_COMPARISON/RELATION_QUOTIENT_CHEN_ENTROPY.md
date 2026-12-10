@@ -1,6 +1,24 @@
 # WA07-F — relation-quotient Chen entropy
 
-Status: B-Tier analytical/theorem-port refinement.
+Status: B-Tier exploratory refinement; NOT the active face cost after the dimension-free Gonek--Montgomery check.
+
+## 0. Superseding calibration
+
+Gonek--Montgomery Theorem 5.1 gives the weighted localized l2 estimate
+
+  sum w_n ||lambda_n t-alpha_n||^2
+    <= (pi^2/16) sum w_n/M_n^2
+       + (1/(2 T delta)) sum w_n
+
+whenever the bounded mode box has positive gap delta.
+
+Thus for bounded-independent retained coordinates there is NO Cartesian
+entropy factor at all. The active WA07 face architecture now uses this
+dimension-free route whenever possible and retains the compatible-dependency
+Chen route only as a fallback.
+
+Accordingly the quotient-cardinality model below is exploratory for the
+dependency case; it is not the sharp active localization cost.
 
 ## 1. Why product entropy is not intrinsic
 
