@@ -76,6 +76,113 @@ theorem faceCoreMass_exact (H : ℕ) :
           ring
     _ = _ := by ring
 
+/-- Reindex the full positive-face mass by the literal critical zero carrier. -/
+theorem positiveFaceMass_eq_zero_sum (H : ℕ) :
+    (positiveFaceWeightedPacket H).mass =
+      ∑ s : ZetaCriticalZeroUpToHeight (faceHeight H),
+        2 * (analyticOrderNatAt riemannZeta s.1 : ℝ) *
+          (1 - s.1.im / faceHeight H) / s.1.im := by
+  unfold WeightedPhasePacket.mass
+  exact Fintype.sum_equiv
+    (positiveFaceIndexEquivZero H)
+    (fun i : Fin (positiveFaceWeightedPacket H).n =>
+      (positiveFaceWeightedPacket H).weight i)
+    (fun s : ZetaCriticalZeroUpToHeight (faceHeight H) =>
+      2 * (analyticOrderNatAt riemannZeta s.1 : ℝ) *
+        (1 - s.1.im / faceHeight H) / s.1.im)
+    (fun i => by
+      rw [positiveFace_weight_eq_zero_formula])
+
+/-- Exact full Fejer mass identity. -/
+theorem positiveFaceMass_exact (H : ℕ) :
+    (positiveFaceWeightedPacket H).mass =
+      criticalReciprocalMass (faceHeight H) -
+        2 * (criticalZeroCount (faceHeight H) : ℝ) / faceHeight H := by
+  rw [positiveFaceMass_eq_zero_sum]
+  unfold criticalReciprocalMass criticalZeroCount
+  rw [Nat.cast_sum]
+  calc
+    ∑ s : ZetaCriticalZeroUpToHeight (faceHeight H),
+        2 * (analyticOrderNatAt riemannZeta s.1 : ℝ) *
+          (1 - s.1.im / faceHeight H) / s.1.im
+      =
+        ∑ s : ZetaCriticalZeroUpToHeight (faceHeight H),
+          (2 * (analyticOrderNatAt riemannZeta s.1 : ℝ) / s.1.im -
+            2 * (analyticOrderNatAt riemannZeta s.1 : ℝ) / faceHeight H) := by
+          apply Finset.sum_congr rfl
+          intro s _
+          have him : s.1.im ≠ 0 := ne_of_gt s.property.2.2.1
+          have hT : faceHeight H ≠ 0 := ne_of_gt (faceHeight_pos H)
+          field_simp [him, hT]
+          ring
+    _ =
+        (2 * ∑ s : ZetaCriticalZeroUpToHeight (faceHeight H),
+          (analyticOrderNatAt riemannZeta s.1 : ℝ) / s.1.im) -
+        2 * (∑ s : ZetaCriticalZeroUpToHeight (faceHeight H),
+          (analyticOrderNatAt riemannZeta s.1 : ℝ)) / faceHeight H := by
+          rw [Finset.sum_sub_distrib, Finset.mul_sum]
+          congr 1
+          rw [← Finset.sum_div]
+          apply Finset.sum_congr rfl
+          intro s _
+          ring
+    _ = _ := by ring
+
+/--
+Exact difference between the full Fejer mass and the thin core mass.
+The count correction has the favorable sign.
+-/
+theorem positiveFaceMass_sub_core_exact (H : ℕ) :
+    (positiveFaceWeightedPacket H).mass - faceCoreMass H =
+      (criticalReciprocalMass (faceHeight H) -
+        criticalReciprocalMass (faceCoreHeight H)) -
+      2 * ((criticalZeroCount (faceHeight H) : ℝ) -
+        (criticalZeroCount (faceCoreHeight H) : ℝ)) / faceHeight H := by
+  rw [positiveFaceMass_exact, faceCoreMass_exact]
+  ring
+
+/--
+Consequently the full-minus-core mass loss is bounded solely by the
+reciprocal-mass increment; the zero-count taper correction only decreases it.
+-/
+theorem positiveFaceMass_sub_core_le_reciprocal_increment (H : ℕ) :
+    (positiveFaceWeightedPacket H).mass - faceCoreMass H ≤
+      criticalReciprocalMass (faceHeight H) -
+        criticalReciprocalMass (faceCoreHeight H) := by
+  rw [positiveFaceMass_sub_core_exact]
+  have hcount :
+      criticalZeroCount (faceCoreHeight H) ≤
+        criticalZeroCount (faceHeight H) := by
+    unfold criticalZeroCount
+    -- The bounded-zero carrier at U embeds into the carrier at T.
+    let e : ZetaCriticalZeroUpToHeight (faceCoreHeight H) ↪
+        ZetaCriticalZeroUpToHeight (faceHeight H) :=
+      { toFun := fun s => ⟨s.1, ⟨s.property.1, s.property.2.1,
+          s.property.2.2.1,
+          s.property.2.2.2.trans (faceCoreHeight_le_faceHeight H)⟩⟩
+        inj' := fun a b hab => Subtype.ext (congrArg Subtype.val hab) }
+    have hsum :
+        (∑ s : ZetaCriticalZeroUpToHeight (faceCoreHeight H),
+            analyticOrderNatAt riemannZeta s.1)
+          ≤
+        ∑ s : ZetaCriticalZeroUpToHeight (faceHeight H),
+            analyticOrderNatAt riemannZeta s.1 := by
+      exact Fintype.sum_le_sum_of_injective e e.injective
+        (fun _ => by positivity)
+        (fun s => rfl)
+    exact hsum
+  have hcast :
+      (criticalZeroCount (faceCoreHeight H) : ℝ) ≤
+        criticalZeroCount (faceHeight H) := by
+    exact_mod_cast hcount
+  have hT : 0 < faceHeight H := faceHeight_pos H
+  have hcorr :
+      0 ≤
+        2 * ((criticalZeroCount (faceHeight H) : ℝ) -
+          (criticalZeroCount (faceCoreHeight H) : ℝ)) / faceHeight H := by
+    positivity
+  linarith
+
 /-- The upper finite-mass bridge is theoremic from the exact identity. -/
 theorem faceCoreMassUpperBridge :
     FaceCoreMassUpperBridge := by
