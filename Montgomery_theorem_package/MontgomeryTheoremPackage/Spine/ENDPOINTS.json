@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.33.0",
+  "version": "3.34.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -153,7 +153,7 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/UpperOrbitFunctional_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreKronecker_uncompiled.lean"
     ],
-    "open_leaf": "WA07_WITNESSED_SINGLE_SCALAR_DEFECT",
+    "open_leaf": "WA07_CANONICAL_DIAGONAL_LAW",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -162,8 +162,8 @@
     "note": "Directional comparison only; unused reverse pressure bounds are not assumed.",
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "WA07WitnessedSingleScalarLaw",
-    "normal_form": "Exists one nonnegative scalar defect sequence d(n)->0 that eventually majorizes the canonical upper Dini tail and, at cofinally selected slack/height pairs, bounds one admissible hybrid sparse face cost.",
+    "equivalent_open_leaf": "WA07CanonicalDiagonalLaw",
+    "normal_form": "Canonical tolerance 1/(n+1): for each n, one upper threshold plus one fixed face slack >= n carrying a cofinal family of hybrid sparse GM-or-Chen witnesses, all at the same tolerance.",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H4",
@@ -534,6 +534,19 @@
       "capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryWitnessedScalarCapstone_uncompiled.lean",
       "correction": "Earlier one-height-per-index draft was insufficient because face slack must be fixed while height is cofinal; corrected in source.",
       "evidence": "prepared source only; no native pass"
+    },
+    "canonical_diagonal_endpoint": {
+      "name": "WA07CanonicalDiagonalLaw",
+      "status": "preferred_exact_quantifier_level_endpoint_prepared_uncompiled",
+      "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/CanonicalDiagonalWA07_uncompiled.lean",
+      "equivalences": [
+        "WA07CanonicalDiagonalLaw <-> CriticalHighShellCanonicalDiniRatioLaw ∧ CanonicalFaceCoreSparseHybridScalarLaw",
+        "WA07CanonicalDiagonalLaw <-> WA07WitnessedSingleScalarLaw"
+      ],
+      "precision": "wa07DiagonalPrecision(n)=1/(n+1)",
+      "actual_capstone": "ACTUAL_MONTGOMERY_FROM_CANONICAL_DIAGONAL_LAW",
+      "capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryCanonicalDiagonalCapstone_uncompiled.lean",
+      "note": "Arbitrary defect sequence removed by exact diagonalization; only thresholds and finite arithmetic witnesses remain."
     }
   },
   "active_chain": [
@@ -664,6 +677,8 @@
     "wa07_sparse_cost_split": "prepared_source_only_uncompiled",
     "wa07_single_scalar_hybrid_face": "documented_exact_analytical_repackaging",
     "wa07_witnessed_single_scalar": "corrected_exact_quantifier_source_prepared_uncompiled",
-    "wa07_witnessed_single_scalar_capstone": "prepared_source_theorem_body_uncompiled"
+    "wa07_witnessed_single_scalar_capstone": "prepared_source_theorem_body_uncompiled",
+    "wa07_canonical_diagonal": "prepared_source_exact_equivalence_uncompiled",
+    "wa07_canonical_diagonal_capstone": "prepared_source_theorem_body_uncompiled"
   }
 }
