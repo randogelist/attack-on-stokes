@@ -43,7 +43,13 @@ theorem faceWeightedChenTotalCost_nonneg
     (hgap : 0 < gap) :
     0 ≤ faceWeightedChenTotalCost slack B gap := by
   unfold faceWeightedChenTotalCost
-  have hm : 0 ≤ faceCoreMass H := faceCoreMass_nonneg H
+  have hm : 0 ≤ faceCoreMass H := by
+    unfold faceCoreMass
+    apply Finset.sum_nonneg
+    intro i _
+    by_cases hi : faceCoreIndex H i
+    · simp [hi, (positiveFaceWeightedPacket H).weight_nonneg i]
+    · simp [hi]
   have he := faceWeightedBudgetEntropyFactor_nonneg B
   have hden : 0 < faceBlockY slack H * gap := by positivity
   exact add_nonneg
@@ -108,7 +114,13 @@ theorem scalarCost_to_weightedSlackEntropyGap
   · have hloc :
         0 ≤ faceCoreMass H * faceWeightedBudgetEntropyFactor B /
           (faceBlockY slack H * gap) := by
-      have hm : 0 ≤ faceCoreMass H := faceCoreMass_nonneg H
+      have hm : 0 ≤ faceCoreMass H := by
+        unfold faceCoreMass
+        apply Finset.sum_nonneg
+        intro i _
+        by_cases hi : faceCoreIndex H i
+        · simp [hi, (positiveFaceWeightedPacket H).weight_nonneg i]
+        · simp [hi]
       have he := faceWeightedBudgetEntropyFactor_nonneg B
       positivity
     unfold faceWeightedChenTotalCost at hTotal
