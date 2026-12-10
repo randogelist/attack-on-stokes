@@ -1,0 +1,328 @@
+RAMANUJANSE | TX01 — NECESSARY FINITE PHASE SELECTION
+Branch main | B-Tier
+Inspected source 9aedd6260ef7a1d176ddb2c7503cc20fb2070bb0
+Publication base 9aedd6260ef7a1d176ddb2c7503cc20fb2070bb0
+Provider observed 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Frozen local root: R14 -> exists nu>0, StoppedCommutatorBound(nu).
+Downstream: not NSE_B_T3. The global MMSM goal is unchanged.
+
+Classification: derived unconditional necessary constraints and a restricted
+certificate receiver. Not a proof of R14 -> SSCB. No new axiom, Lean source,
+compiler submission, native work pass, final certification or binary.
+
+INDEX
+TXC18  Feasible H1 limit has an H2 initial trace and signed cubic margin.
+TXC19  Uniform initial energy/rate constraints.
+TXC20  Fixed finite-mode cubic separator for all cofinally good trials.
+TXC21  Positive gap for zero-cubic-moment and sign-symmetric ensembles.
+TXC22  Necessary asymptotic orientation and third-order moment bias.
+TXC23  Phase-filtered rational certificate equivalence.
+TXC24  OPEN: actual R14 supplies sustained phase-selected certificates.
+
+======================================================================
+TXC18 — FEASIBILITY FORCES AN H2 INITIAL TRACE
+======================================================================
+
+Use TXC01-TXC04 and TXC14-TXC16 from the parent derivations. Work first
+on the unit T^3, viscosity 1, normalized Haar volume. Write A=-Delta,
+E=||u||_2^2, e=||grad u||_2^2/2, Z=||Au||_2^2,
+W=-<Au,P_sigma((u dot grad)u)>, q=1/(1+e).
+The nonlinear pairing is the literal NSE production, not a prescribed
+arithmetic clock. For positive smooth times,
+  E'=-4e, e'=W-Z.
+The usual Sobolev/Young estimate, retaining half the viscous term, is
+  e' + (1/2)Z <= K e^3                                (18.1)
+for a finite K>0 independent of the solution. Indeed
+|W|<=C||grad u||_2^(3/2)||Au||_2^(3/2), and Young absorbs
+(1/2)||Au||_2^2. The physical cubic estimate in the existing native
+PhysicalEnstrophyEvolution module is a smooth-front source anchor.
+The argument below uses ordinary H1 local mild theory and positive-time
+smoothing already justified on paper in TXC02-TXC03.
+
+Fix B>0,gamma>0. Suppose there is a cofinal sequence j_l,n_l>=j_l
+of actual canonical trials with initial ||a_l||_H1<=B and
+  D_(j_l,n_l)(a_l):=sum_(i<=j_l)d_(j_l,n_l,i)(a_l)^2 ->0.
+The same reasoning applies to a cofinal sequence of accepted TXC15
+rational certificates in the angular coordinates specified there.
+Pass to a subsequence in the TXC02-TXC03 compactness proof:
+a_l->a strongly in L2, weakly in H1. The actual H1 mild solution
+u has positive lifetime T and u(0)=a. It is smooth at every
+positive time before T. The fixed rational secants are recovered on
+each interior slab by the uniformly bounded preceding maxima and
+eventually active guards. Thus
+  q(s)-q(t)>=gamma(t-s), 0<=s<t<min(T,1/gamma).          (18.2)
+The s=0 inequality follows by H1 continuity. Positivity of q at
+interior times proves T<=1/gamma as before. In particular e is
+nondecreasing on the interval, and for positive times
+  e'(t)>=gamma(1+e(t))^2.
+
+Put e0=e(a). For 0<s<t<T integrate (18.1) and let s decrease to 0.
+The H1 continuity gives e(s)->e0, and monotone convergence applies
+to the nonnegative Z integral. Since e(t)>=e0,
+  (1/2) integral_0^t Z(u(r)) dr
+    <= K integral_0^t e(r)^3 dr - (e(t)-e0)
+    <= K t e(t)^3.                                     (18.3)
+No differentiability at zero has been assumed.
+
+For a fixed finite Fourier projection P_M, A P_M is bounded on L2,
+so Z(P_M u(r))->Z(P_M a) as r decreases to zero. Moreover
+Z(P_M u(r))<=Z(u(r)). Divide (18.3) by t and take t down to zero:
+  Z(P_M a)<=2K e0^3.
+Let M tend to infinity and use the Fourier definition of the H2 norm.
+Since the zero mode is absent, this proves
+  a in H2_sigma,0, Z(a)<=2K e0^3.                       (18.4)
+It is not a claim that the initial trial H2 norms are uniformly
+bounded. The forced H2 regularity is a property of the extracted
+limit; high-frequency tails of individual trials may have large H2.
+
+For H2 initial data, the same local Duhamel argument is valid in
+C([0,tau],H2). H2 is a Sobolev algebra in dimension three,
+the projected divergence of the product is in H1, and heat gains
+one derivative with integrable t^(-1/2) kernel. Contraction and H1
+uniqueness identify this local solution with the previous one.
+In particular u(t)->a in H2. W and Z are continuous on H2; this
+follows from H2 embedding into L-infinity and the L2 pairing.
+Integrate e'=W-Z on [s,t], pass s down to zero, and use continuity
+at zero. The right derivative of e at zero is W(a)-Z(a).
+The positive-time rate bound therefore extends to the right endpoint:
+  W(a)-Z(a)>=gamma(1+e0)^2.                            (18.5)
+Equations (18.4),(18.5) are necessary consequences of feasibility,
+not assumptions used to construct a finite maximal front.
+
+======================================================================
+TXC19 — INITIAL BUDGET AND RATE EXCLUSION
+======================================================================
+
+Let lambda_1=(2*pi)^2 be the first positive Stokes eigenvalue on
+the unit torus. Then Z(a)>=2 lambda_1 e0 by Parseval. The
+positive-time dissipative inequality (18.1), by H2 continuity,
+also holds at the right initial derivative. Hence
+  K e0^3 >= gamma(1+e0)^2+(1/2)Z(a)
+          >= gamma(1+e0)^2+lambda_1 e0.                 (19.1)
+In particular e0>0 and e0^2>lambda_1/K.
+Since e0<=B^2/2, every feasible B,gamma must satisfy
+  B^2/2>sqrt(lambda_1/K),
+  gamma<= K (B^2/2)^3 / (1+B^2/2)^2.
+For the second inequality use monotonicity of x^3/(1+x)^2 for x>=0
+(its derivative is x^2(3+x)/(1+x)^3).
+These are necessary restrictions, not a sufficiency claim or a
+numerical small-data threshold. K may be any valid constant in
+(18.1). On the angular torus replace lambda_1 by 1 and use the
+corresponding Sobolev constant K.
+
+======================================================================
+TXC20 — ONE FIXED FINITE-MODE SIGN SEPARATOR
+======================================================================
+
+For real solenoidal H2 fields integration by parts gives
+  W(a)=-sum_(i,j,k) integral
+             (partial_i a_j)(partial_i a_k)(partial_k a_j).
+Indeed the remaining term with a_k partial_k |partial_i a_j|^2
+vanishes by divergence freedom and periodicity. The Leray projection
+can be omitted in this pairing with Aa. Approximation by smooth
+Fourier truncations extends the identity to H2.
+
+The cubic functional on the right is continuous even in H^(3/2),
+since each derivative is in H^(1/2) embedded in L3. Telescoping
+the cubic product and Holder give, for a,b with H^(3/2) norm <=R,
+  |W(a)-W(b)| <= C_W R^2 ||a-b||_(H^(3/2)).
+Choose C_W to absorb dimension and Sobolev constants.
+
+By (18.4), with H^s norm defined via weights (1+lambda_k)^s,
+all feasible limits in the same H1 ball satisfy
+  ||a||_H2 <= R_B :=
+    (1+lambda_1^(-1))*sqrt(2K)*(B^2/2)^(3/2).
+Thus the high-frequency tail obeys
+  ||a-P_M a||_(H^(3/2))
+      <= (1+4*pi^2 M^2)^(-1/4) R_B
+for the actual Euclidean cutoff |k|<=M. Taking M large enough gives
+  |W(a)-W(P_M a)| <= C_W R_B^3 (1+4*pi^2 M^2)^(-1/4)
+                    <= gamma/4.
+This M depends only on B,gamma and the universal constants, not
+on a trial, arithmetic packet, law or the extracted subsequence.
+Equations (18.5) and Z>=0 now imply
+  W(P_M a)>=3 gamma/4.                                (20.1)
+For the angular reference use (1+M^2)^(-1/4).
+
+Define W_M(a)=W(P_M a) for any finite trial state. This is a continuous
+odd cubic polynomial of finitely many real Fourier coordinates.
+There is an integer J>=max(1,M) such that, for every n>=J and
+every a in V_n with ||a||_H1<=B and W_M(a)<=gamma/2,
+  exists i<=J, d_(J,n,i)(a)>=1/J.                       (20.2)
+
+Proof by contradiction: if no such J exists, choose for each
+j>=max(1,M) a trial n_j>=j, a_j in the ball with
+W_M(a_j)<=gamma/2 and each of the first j deficits <1/j.
+The total squared deficit is <1/j. TXC02-TXC04 extract a feasible
+limit a to which TXC18 applies. Finite-coordinate convergence gives
+W_M(a)<=gamma/2, contrary to (20.1).
+
+For j>=J and n>=j, the first J rational tests and their grid
+upper guards are unchanged except for increasing the clipping
+threshold. Thus d_(j,n,i)>=d_(J,n,i) for i<=J, and
+  W_M(a)<=gamma/2 -> D_(j,n)(a)>=epsilon, epsilon=J^(-2).
+This is a fixed finite sign-separation gap uniform in all sufficiently
+large cutoffs and all initial states in the H1 ball. It exists even
+if SSCB happens to be false; in that case feasibility never occurs.
+No effective numerical J is extracted here.
+
+======================================================================
+TXC21 — ZERO-CUBIC-MOMENT ENSEMBLES CANNOT SUPPLY THE ROOT
+======================================================================
+
+Let mu be any probability law on the actual finite H1 ball, with
+n>=j>=J. Use TXC10's unconditional cone inequality for the
+nonnegative deficit vector, with arbitrary actual Satake packet S
+and nonnegative smoothing radius rho:
+  V(a)=d(a)^T G_(rho,j-1) d(a) >= D_(j,n)(a).
+By (20.2) and its consequence,
+  E_mu[V] >= epsilon * mu{W_M<=gamma/2}.                 (21.1)
+
+A uniform absolute bound |W_M(a)|<=M_B exists on the ball,
+independently of n>=M. For example choose M_B>=gamma and
+  M_B>=sqrt(lambda_M d_M) B^3,
+where lambda_M is the maximal retained Stokes eigenvalue and d_M
+the number of nonzero retained Fourier modes. Indeed
+||A P_M a||_2<=sqrt(lambda_M)B,
+||P_M a||_infty<=sqrt(d_M)B and ||grad P_M a||_2<=B.
+The product bound follows directly from the actual cubic pairing.
+
+If E_mu[W_M]<=0, let b=mu{W_M<=gamma/2}. Then
+  0>=E_mu[W_M] >= (gamma/2)(1-b)-M_B b.
+Hence
+  b>=gamma/(2M_B+gamma),
+  E_mu[V]>=epsilon gamma/(2M_B+gamma)>0.                 (21.2)
+
+In particular this excludes all ensembles with vanishing third-order
+coordinate moments, including any sign-symmetric law. For a
+sign-symmetric law the simpler sharper bound follows from oddness:
+mu{W_M>gamma/2}=mu{W_M<-gamma/2}<=1/2, so
+  E_mu[V]>=epsilon/2.                                   (21.3)
+
+The exclusions are unconditional, even without R14. A centered
+Gaussian with Satake Gram covariance remains sign-symmetric.
+Linear deterministic Fourier multipliers, conditioning on a symmetric
+H1 budget or any other even statistic, and mixtures of symmetric
+laws all preserve that symmetry. More generally an odd map of a
+sign-invariant auxiliary distribution preserves it. None can
+directly produce the vanishing expected-defect law of TXC05.
+This does not exclude arbitrary arithmetic constructions with genuine
+phase bias, and it does not refute the frozen existential implication.
+
+======================================================================
+TXC22 — NECESSARY ASYMPTOTIC ORIENTATION AND THIRD MOMENTS
+======================================================================
+
+Suppose mu_j are finite trial laws with fixed B,gamma, n_j>=j,
+and E_mu_j[V_j]->0 along a cofinal sequence. Then (21.1) gives
+  mu_j{W_M>gamma/2}->1.
+The uniform bound M_B and the previous expectation inequality give
+  liminf_j E_mu_j[W_M]>=gamma/2.                         (22.1)
+
+Let mu_j^- denote the pushforward under a -> -a and define total
+variation as sup_A |mu_j(A)-mu_j^-(A)|. The set
+A_M={W_M>gamma/2} and its reflection are disjoint. Therefore
+  ||mu_j-mu_j^-||_TV >= 2 mu_j(A_M)-1 ->1.
+Since this convention gives maximum possible distance 1,
+  lim_j ||mu_j-mu_j^-||_TV=1.                           (22.2)
+Thus the required ensemble must asymptotically separate from its
+own sign reversal, not merely have a nonzero covariance adjustment.
+
+In real coordinates c=(c_1,...,c_D) for V_M, expand the literal
+finite cubic polynomial as W_M(c)=sum_(abc) T_(abc)c_a c_b c_c.
+Here T is fixed by the actual Leray/Stokes/triad geometry. Then
+  E W_M = sum_(abc) T_(abc) E[c_a c_b c_c].
+In particular (22.1) is a positive lower bound on a signed contraction
+of the third-moment tensor. A second-moment covariance alone does
+not fix this contraction: any law and its reflection have identical
+even moments and opposite cubic contractions. The arithmetic Gram
+form is quadratic and cannot alone furnish this necessary orientation.
+
+One can also write W_M as the finite sum of real signed Fourier
+triad contributions using WA02/SC11. For each trial with W_M>gamma/2
+at least one such term is >gamma/(2L), where L is the number of terms.
+An unbounded sequence of phase-selected trials admits a subsequence
+with the same term positive by the finite pigeonhole principle.
+This is an initial finite triad constraint only, not a sustained
+energy cascade or a sufficient condition for SSCB. SA02's 2D3C
+example remains a counterexample to such a sufficiency claim.
+
+======================================================================
+TXC23 — PHASE-FILTERED RATIONAL CERTIFICATE EQUIVALENCE
+======================================================================
+
+Apply the preceding derivations in the angular torus reference
+of TXC13-TXC16. All arguments remain valid there with its Stokes
+eigenvalues and Sobolev constants. Fix integer B>=1 and rational
+gamma>0. For the finite rational certificate C(B,gamma,j,w)
+let a(w) denote its initial rational state. Append the finite test
+  W(P_M a(w))>gamma/2.                                  (23.1)
+This is a rational polynomial inequality in the angular Fourier
+coordinates. It can be checked with the same rational Leray and
+triad formula as the finite ODE. No evaluation of pi, Satake
+parameters, infinite flow, or unproved phase law is required
+by this added test.
+
+If there were arbitrarily large accepted j violating (23.1),
+TXC14-TXC16's rational error bound and guard activation would
+extract a limiting H1 datum with the positive secants (18.2).
+TXC18 and TXC20 give W_M(a)>=3gamma/4, while finite-coordinate
+convergence gives W_M(a)<=gamma/2, a contradiction. Thus for
+each fixed B,gamma one suitable M and a finite J exist, such that
+every accepted certificate j>=J satisfies the phase filter.
+
+Combining with TXC16 proves the exact restricted equivalence
+  SSCB(1) iff exists B>=1 integer, gamma>0 rational,
+    M,J>=1 integers, forall j>=J exists w:
+      C(B,gamma,j,w) and W(P_M a(w))>gamma/2.            (23.2)
+Forward uses the normalized smooth stopped witness to produce
+cofinal rational certificates; the fixed-M filter is then automatic
+for all sufficiently large j. Reverse simply uses TXC16 and the
+cofinal accepted certificates. The initial rational data may still
+vary between trials. This is a mathematically proved necessary
+restriction of the search space, not a proof of certificate existence.
+No implementation or native verification of the augmented checker
+is claimed.
+
+======================================================================
+TXC24 — REMAINING ARITHMETIC WORK
+======================================================================
+
+The actual R14 hypothesis, with its unsmoothed signed two-point
+detector from TXC11, must now supply the cofinal rational physical
+certificates of TXC23, or an independent analytical implication
+giving the literal terminal secant witness. The new necessary
+finite-mode cubic selection excludes phase-blind covariance and
+sign-symmetric ensemble shortcuts. A positive signed third moment
+is necessary for the vanishing expected-cost route but is not
+sufficient to sustain the entire dynamical certificate.
+
+A concrete research direction is to seek an actual automorphic
+phase-sensitive map into the finite triad coordinates whose
+third-order moments satisfy (22.1), followed by an independent
+uniform-in-j estimate for the guarded defects. The signed Satake
+two-point inequalities alone have not been related to these
+third-order physical contractions or their evolution. Neither
+a phase-selection law nor the uniform cofinal estimate is
+derived from R14 in this batch.
+
+Scope and source reuse:
+  ../B-Tier.txt: TXC10-TXC17; especially rational certificate soundness
+    and completeness, and unconditional nonnegative-cone bound.
+  ../../B-Tier.txt: TXC01-TXC04 varying-datum compactness receiver.
+  ../../../R9_NATIVE_WORK_PASS.json:
+    source-bound terminal secant/SSCB receiver and arithmetic gap.
+  Ramanujanse/Spine/WA02_CANONICAL_COMMUTATOR/B-Tier.txt:
+    literal production and signed Fourier triads.
+  Ramanujanse/Spine/SA02_TRANSFER_NO_GO/B-Tier.txt:
+    previous pointwise parity restriction and regular positive-initial-
+    production example.
+  LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/
+    Material/MethbokeAddon/WeakFouriermanB/PhysicalEnstrophyEvolution.lean:
+    physicalEnstrophyRate and smooth physical enstrophy identity.
+  Same snapshot PhysicalNonlinear.lean: physicalLaplacianSquare.
+The H1-to-H2 initial trace upgrade, finite-mode compactness separator,
+ensemble gap and phase-filtered certificate equivalence are paper
+derivations, not new native theorem evidence. They retain the
+previous native-formalization obligation for TXC02-TXC03.
+Primary root NOT YET A-TIERABLE. No new conjectural premise admitted.

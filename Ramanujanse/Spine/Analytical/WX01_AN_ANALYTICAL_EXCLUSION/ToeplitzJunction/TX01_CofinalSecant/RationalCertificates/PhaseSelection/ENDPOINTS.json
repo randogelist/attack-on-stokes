@@ -1,0 +1,102 @@
+{
+  "schema": "ramanujanse-tx01-phase-selection-b-tier-v1",
+  "branch": "main",
+  "sourceBasis": "9aedd6260ef7a1d176ddb2c7503cc20fb2070bb0",
+  "publicationBase": "9aedd6260ef7a1d176ddb2c7503cc20fb2070bb0",
+  "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "providerPinAdopted": false,
+  "localGoal": "RAMANUJAN_TO_STRONG_COMMUTATOR_BOUND",
+  "classification": "B_TIER_DERIVED_NECESSARY_CONSTRAINTS_ROOT_OPEN",
+  "compiledDonorSource": "f4e80061e1a3fdb23b97425b4910ec9c7d034803",
+  "compiledDonorReceipt": "../../../R9_NATIVE_WORK_PASS.json",
+  "mainDerivedEndpoint": "TXC20",
+  "mainStatement": "For each fixed H1 budget B and rate gamma>0 there exist M,J>=1 such that every n>=J trial with W(P_M a)<=gamma/2 has a tested guarded secant defect >=1/J",
+  "ensembleConsequence": "Zero or negative low-mode cubic expectation forces a uniform positive expected Gram defect; cofinal vanishing forces liminf E W(P_M a)>=gamma/2 and total variation from sign reversal ->1.",
+  "rationalEquivalence": "SSCB(1) iff exists integer B>=1, rational gamma>0, integer M,J>=1, forall j>=J exists w, C(B,gamma,j,w) and W(P_M a(w))>gamma/2 (angular coordinates).",
+  "remainingResearchEdge": "TXC24",
+  "nativeFormalizationOutstanding": [
+    "TXC02-TXC03 varying-datum H1 compactness and stability",
+    "H2 initial trace upgrade",
+    "finite signed Fourier projection separator and probability inequality",
+    "rational checker and actual automorphic-family readout"
+  ],
+  "rootATierabilityAssessment": "NOT_YET_A_TIERABLE",
+  "endpoints": [
+    {
+      "id": "TXC18",
+      "title": "Feasible H1 limits have H2 initial trace and strictly positive signed cubic margin",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC02",
+        "TXC03",
+        "TXC04",
+        "TXC16",
+        "dissipative enstrophy inequality",
+        "ordinary H2 mild local theory"
+      ]
+    },
+    {
+      "id": "TXC19",
+      "title": "Necessary initial budget and rate exclusion",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC18",
+        "Parseval"
+      ]
+    },
+    {
+      "id": "TXC20",
+      "title": "Uniform fixed finite-mode cubic separator",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC18",
+        "TXC01",
+        "TXC03",
+        "Sobolev H^(1/2) to L3"
+      ]
+    },
+    {
+      "id": "TXC21",
+      "title": "Uniform positive defect gap for zero cubic moment and sign-symmetric laws",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC20",
+        "TXC10"
+      ]
+    },
+    {
+      "id": "TXC22",
+      "title": "Necessary positive third moment and maximal sign-reversal TV separation",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC21",
+        "WA02"
+      ]
+    },
+    {
+      "id": "TXC23",
+      "title": "Exact phase-filtered rational certificate equivalence",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC16",
+        "TXC18",
+        "TXC20"
+      ]
+    },
+    {
+      "id": "TXC24",
+      "title": "R14 supplies cofinal phase-selected physical certificates",
+      "status": "OPEN_RESEARCH_EDGE",
+      "dependencies": [
+        "R14",
+        "TXC23"
+      ]
+    }
+  ],
+  "newCustomAxioms": 0,
+  "newLeanSource": false,
+  "newNativeWorkPass": false,
+  "checkerImplementationCreated": false,
+  "rootClosed": false,
+  "finalCertification": false
+}

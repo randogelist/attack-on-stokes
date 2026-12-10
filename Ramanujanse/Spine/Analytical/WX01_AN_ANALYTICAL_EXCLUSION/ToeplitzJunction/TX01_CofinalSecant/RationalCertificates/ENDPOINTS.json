@@ -108,5 +108,17 @@
   "newLeanSource": false,
   "newNativeWorkPass": false,
   "rootClosed": false,
-  "finalCertification": false
+  "finalCertification": false,
+  "additionalResearchReductions": [
+    {
+      "id": "TXC20",
+      "path": "PhaseSelection/B-Tier.txt",
+      "index": "PhaseSelection/ENDPOINTS.json",
+      "status": "DERIVED_ON_PAPER_NECESSARY_CONSTRAINTS",
+      "statement": "For each fixed H1 budget B and rate gamma>0 there exist M,J>=1 such that every n>=J trial with W(P_M a)<=gamma/2 has a tested guarded secant defect >=1/J",
+      "remaining": "TXC24",
+      "qualification": "Finite sign separator and ensemble gap; does not establish cofinal physical certificate existence.",
+      "rootClosed": false
+    }
+  ]
 }
