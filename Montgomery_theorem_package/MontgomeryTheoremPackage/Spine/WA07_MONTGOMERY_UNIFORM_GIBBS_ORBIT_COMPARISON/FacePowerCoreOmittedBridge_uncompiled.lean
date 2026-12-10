@@ -131,6 +131,21 @@ theorem powerCoreTailLaw_to_sparseOmittedMassPort
   exact (facePowerCoreSparseOmittedMass_le_tail (δ := δ) (H := H) hM).trans
     (hN H hH)
 
+/--
+Fully composed deterministic power-core face route.
+
+The only arithmetic research input is `CanonicalFacePowerCoreMIndependenceGapLaw`;
+the face-mass upper bound and power-core reciprocal tail are classical support.
+-/
+theorem powerCoreArithmetic_to_hybrid
+    (hMass : PositiveFaceMassUpper)
+    (hTail : FacePowerCoreTailLaw)
+    (hArithmetic : CanonicalFacePowerCoreMIndependenceGapLaw) :
+    CanonicalFaceCoreSparseHybridScalarLaw :=
+  powerCoreMIndependence_to_hybrid hMass
+    (powerCoreTailLaw_to_sparseOmittedMassPort hTail)
+    hArithmetic
+
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
 end MontgomeryTheoremPackage
