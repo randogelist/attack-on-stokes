@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.24.0",
+  "version": "3.25.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -250,16 +250,16 @@
         }
       },
       "face_sector": {
-        "status": "open_thin_core_kronecker_face_donor_identified",
-        "donor": "CanonicalFaceCoreKroneckerLogarithmicLI",
+        "status": "open_fixed_budget_compatible_face_donor_identified",
+        "donor": "CanonicalFaceCoreBoundedCompatibleSmallDivisor",
         "schedule": "epsilon_r=1/[2(r+2)]; log X=T^(1+1/(r+1)); tilt ~ T/log T",
         "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ELI_FACE_DONOR.md",
         "note": "Full MGF comparison is no longer needed in the narrowest face route.",
-        "donor_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreKroneckerLI_uncompiled.lean",
-        "transport_target": "CoreKroneckerLIToPositiveFaceRecurrence",
+        "donor_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreChenBoundedLI_uncompiled.lean",
+        "transport_target": "QuantitativeChenFaceCoreCompatiblePort + FaceCoreChenReceiver",
         "transport_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceKroneckerTransport_uncompiled.lean",
         "slack_arithmetic_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceSlackArithmetic_uncompiled.lean",
-        "coefficient_budget": "ceil(eta^-1 * log((N(U)+2)/eta)) for each fixed eta in (0,1/2)",
+        "coefficient_budget": "every fixed M separately; M is chosen from requested normalized phase defect, independent of N(U)",
         "bounded_coefficient_note": "Fixed bounded coefficients are insufficient for Lamzouri's sharp lower method.",
         "transport_note": "Direct quantitative Kronecker/torus-box bridge; only an unbounded coefficient cutoff with negligible Fourier entropy is required.",
         "stronger_donor": "CanonicalEffectiveLI",
@@ -267,9 +267,8 @@
         "exponent_schedule": "1 + faceELIEpsilon(slack), strictly below faceTimeExponent(slack)",
         "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/GONEK_MONTGOMERY_KRONECKER_FACE_PORT.md",
         "stronger_donors": [
-          "CanonicalFaceKroneckerLogarithmicLI",
-          "CanonicalFaceSlackFiniteScaleLI",
-          "CanonicalFaceFiniteScaleLI",
+          "CanonicalFaceCoreCompatibleKroneckerLaw",
+          "CanonicalFaceCoreKroneckerLogarithmicLI",
           "CanonicalEffectiveLI"
         ],
         "stronger_chain": "CanonicalEffectiveLI -> CanonicalFaceFiniteScaleLI -> CanonicalFaceSlackFiniteScaleLI + SquareRootFaceScheduleFacts -> CanonicalFaceEntropyLimitedLI",
@@ -297,7 +296,8 @@
           "classical zero-count/core asymptotic theorem ports",
           "QuantitativeKroneckerFaceCorePort",
           "CanonicalFaceCoreKroneckerLogarithmicLI"
-        ]
+        ],
+        "exact_relations": "allowed when quarter-phase compatible"
       },
       "stronger_alternate_upper_donor": {
         "name": "CriticalHighShellOffDiagonalLaw",
@@ -350,22 +350,25 @@
       ]
     },
     "actual_reduced_capstone": {
-      "theorem": "ACTUAL_MONTGOMERY_FROM_CORE_REDUCED_WA07",
-      "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryCoreReducedCapstone_uncompiled.lean",
+      "theorem": "ACTUAL_MONTGOMERY_FROM_CHEN_REDUCED_WA07",
+      "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryChenReducedCapstone_uncompiled.lean",
       "status": "prepared_source_theorem_body_uncompiled",
       "fixed_hypothesis": "RiemannHypothesis",
       "research_content": [
-        "CanonicalFaceCoreKroneckerLogarithmicLI",
-        "CriticalHighShellNonzeroPairMixingFlexibleLaw"
+        "CanonicalFaceCoreBoundedCompatibleSmallDivisor",
+        "CriticalHighShellCenteredPairSumFlexibleLaw"
       ],
       "support_content": [
         "ClassicalZeroCountPort",
         "CriticalZeroSupportToFaceCoreLimits",
         "FlexibleFourthLocalReproductionPort",
         "FlexibleFourthSupToActualTailPort",
-        "QuantitativeKroneckerFaceCorePort",
+        "QuantitativeChenFaceCoreCompatiblePort",
+        "ChenFixedBudgetChoice",
+        "ChenLocalizationFitsFaceBlock",
         "Li81SplineTwoFaceReceiver"
       ],
+      "face_strength": "fixed coefficient budget M chosen only from requested defect epsilon; no N(T)-growing dual cutoff",
       "note": "Support fields are theorem-port/reconnect obligations, not Montgomery research roots."
     }
   },
@@ -437,6 +440,9 @@
     "wa07_face_core_kronecker_li": "prepared_source_only_uncompiled",
     "wa07_core_face_to_upper_pair_rigidity": "prepared_source_theorem_body_uncompiled",
     "wa07_face_core_receiver": "prepared_source_theorem_body_uncompiled",
-    "wa07_actual_core_reduced_capstone": "prepared_source_theorem_body_uncompiled"
+    "wa07_actual_core_reduced_capstone": "prepared_source_theorem_body_uncompiled",
+    "wa07_face_chen_bounded_law": "prepared_source_only_uncompiled",
+    "wa07_face_chen_receiver": "prepared_source_theorem_body_uncompiled",
+    "wa07_actual_chen_reduced_capstone": "prepared_source_theorem_body_uncompiled"
   }
 }
