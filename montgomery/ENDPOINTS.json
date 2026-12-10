@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-montgomery-endpoints-v1",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
@@ -341,9 +341,13 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/BandlimitedWavelet_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellPairSumEnergy_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_CONNECTED_FOURTH/B-Tier.txt",
-      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_ZERO_ENERGY_LOG_GAP.md"
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_ZERO_ENERGY_LOG_GAP.md",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/KernelIdentity_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ZeroCountSquareMass_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_COARSE_ZERO_COUNT_RECONNECT.md",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/SIGNED_PAIR_SUM_COSINE_NORMAL_FORM.md"
     ],
-    "open_leaf": "WA07-H4_CONNECTED_FOURTH_LOG_SAVING",
+    "open_leaf": "WA07-H4_SIGNED_CENTERED_PAIR_SUM_LOG_SAVING",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -351,7 +355,7 @@
     },
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellFourthConnectedLaw",
+    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumLaw",
     "normal_form": "directional logarithmic zero loss of the canonical Bessel Gibbs vector Rayleigh quotient",
     "proof_frontier": {
       "upper_sector": "open growing-order signed tuple cancellation at k_h ~ log(Yh)",
@@ -359,7 +363,7 @@
       "face_tilt": "H/log H",
       "face_time": "exp(H^(1+1/(r+1))) for each fixed slack r"
     },
-    "upper_sector_note": "Bandlimited fixed-fourth wavelet on local terminal h<exp(Y/2)Y^2; centered pair-sum log saving is the closest zero-side donor.",
+    "upper_sector_note": "Active upper research leaf is signed centered pair-sum/connected-fourth log saving on the bandlimited local terminal. Coarse zero count and pair normalization are theoremic/reconnect support.",
     "semantic_description": "uniform critical orbit-functional comparison; Gibbs name retained as compatibility label"
   }
 }
