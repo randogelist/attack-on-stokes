@@ -1,0 +1,43 @@
+UNIFIED LANGLANDS–ARITHMETIC HYPOTHESIS (ULAH)
+============================================
+Status: USER-FROZEN NAME AND CONJECTURAL DEFINITION
+Date: 2026-12-10
+Canonical identifier: UNIFIED_LANGLANDS_ARITHMETIC_HYPOTHESIS
+
+ULAH(U,A,G) := MASTER_CONJECTURE(U) AND ULRH(U,A,G).
+
+Both constituents use the same fixed universal family U. The realization
+and transfer registries A,G must satisfy the scope fixed in the ULRH
+B-Tier proposal. No transport of an existing Master hypothesis to a
+larger family is implicit.
+
+Constituent definitions:
+- The_end_of_rh/Attachments/Master/V40.lean
+  MASTER_CONJECTURE is the V40 single-Herglotz root.
+- The_end_of_rh/UniversalLanglandsRH/B-Tier.txt
+  ULRH := URH AND universal automorphic realization AND universal functoriality.
+Source baseline: 3731ffd2500621d906d3b126e03f9ab7d0c66804.
+
+Proposed six-sector normal form, conditional on the Master V40
+equivalence and the existing arithmetic sector reductions:
+  ULAH01: Universal RH
+  ULAH02: Sharp AHVRPNT
+  ULAH03: Universal affine Hardy–Littlewood
+  ULAH04: All-range Goldbach weighted positivity
+  ULAH05: Universal automorphic realization and reciprocity
+  ULAH06: Universal functoriality
+
+Immediate logical consequences of the definition:
+  ULAH => MASTER_CONJECTURE
+  ULAH => ULRH
+
+Research direction: a common intrinsic Herglotz representation of all
+six sectors, with meaningful realization and transfer coordinates.
+This equivalence is open; encoding truth values alone does not provide
+a mathematical realization or functoriality theorem.
+
+The merged conjecture is not asserted true or admitted as an axiom.
+Neither constituent is discarded. Existing research axioms, native
+work-pass records, provider pins and formalization boundaries remain
+unchanged. This is a local number-theoretic definition freeze, not
+a Change command for the repository's existing frozen project goal.
