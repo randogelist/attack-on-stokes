@@ -1,5 +1,7 @@
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.PairMixingSchur_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.RHPairCorrelationSquareMass_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.PairComplexityRHSquareMass_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.KernelIdentity_uncompiled
 
 set_option autoImplicit false
 noncomputable section
@@ -57,6 +59,24 @@ theorem upperFourthWeightedPairComplexity_nonneg
     upperFourthWeightedCollisionComplexity
     upperFourthWeightedSchurComplexity
   positivity
+
+/-- Absolute real cell kernel is symmetric under exchanging pair frequencies. -/
+theorem upperFourthCellKernel_re_abs_comm
+    (Y shell : ℕ) (P Q : UpperFourthPair Y shell) :
+    |(upperFourthCellKernel Y
+        (upperFourthPairFrequency Y shell P -
+          upperFourthPairFrequency Y shell Q)).re|
+      =
+    |(upperFourthCellKernel Y
+        (upperFourthPairFrequency Y shell Q -
+          upperFourthPairFrequency Y shell P)).re| := by
+  rw [upperFourthCellKernel_re_eq, upperFourthCellKernel_re_eq]
+  have hneg :
+      upperFourthPairFrequency Y shell Q -
+          upperFourthPairFrequency Y shell P =
+        -(upperFourthPairFrequency Y shell P -
+          upperFourthPairFrequency Y shell Q) := by ring
+  rw [hneg, Real.cos_neg, Real.sinc_neg]
 
 /--
 Finite weighted collision inequality target.
