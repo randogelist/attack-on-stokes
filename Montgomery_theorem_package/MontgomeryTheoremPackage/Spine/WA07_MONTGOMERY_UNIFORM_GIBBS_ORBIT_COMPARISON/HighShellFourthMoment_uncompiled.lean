@@ -73,7 +73,7 @@ def CriticalHighShellFourthSupLaw : Prop :=
         upperBlockY Y - 1 ≤ t →
         t ≤ upperBlockY Y + 1 →
         |(upperMomentPacket Y shell).signal t| ≤
-          C / (upperFourthLogWeight Y shell) ^ (5 / 4 : ℝ)
+          C / Real.rpow (upperFourthLogWeight Y shell) (5 / 4 : ℝ)
 
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
