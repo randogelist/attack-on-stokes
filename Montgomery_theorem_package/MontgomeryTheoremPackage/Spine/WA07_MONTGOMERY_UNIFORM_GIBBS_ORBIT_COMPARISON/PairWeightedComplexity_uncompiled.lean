@@ -79,6 +79,32 @@ theorem upperFourthCellKernel_re_abs_comm
           upperFourthPairFrequency Y shell Q) := by ring
   rw [hneg, Real.cos_neg, Real.sinc_neg]
 
+/--
+Finite weighted collision inequality target.
+
+By 2ab <= a^2+b^2 and symmetry of the exact-collision relation, the exact
+collision energy is bounded by the coefficient-weighted fibre cardinality.
+-/
+def WeightedCollisionEnergyBound : Prop :=
+  ∀ Y shell : ℕ,
+    upperFourthExactPairCollisionEnergy Y shell ≤
+      upperFourthWeightedCollisionComplexity Y shell
+
+/--
+Finite weighted Schur inequality target.
+
+The same symmetric 2ab argument bounds the absolute nonzero mixing quadratic
+form by the coefficient-weighted absolute kernel row mass.
+-/
+def WeightedNonzeroMixingBound : Prop :=
+  ∀ Y shell : ℕ,
+    |upperFourthNonzeroPairMixingEnergy Y shell| ≤
+      upperFourthWeightedSchurComplexity Y shell
+
+/-- Combined finite weighted-complexity control of centered pair energy. -/
+def WeightedPairComplexityControlsCenteredEnergy : Prop :=
+  WeightedCollisionEnergyBound ∧ WeightedNonzeroMixingBound
+
 /-- Exact collision energy is bounded by the coefficient-weighted fibre count. -/
 theorem weightedCollisionEnergyBound :
     WeightedCollisionEnergyBound := by
@@ -237,32 +263,6 @@ theorem weightedNonzeroMixingBound :
 theorem weightedPairComplexityControlsCenteredEnergy :
     WeightedPairComplexityControlsCenteredEnergy :=
   ⟨weightedCollisionEnergyBound, weightedNonzeroMixingBound⟩
-
-/--
-Finite weighted collision inequality target.
-
-By 2ab <= a^2+b^2 and symmetry of the exact-collision relation, the exact
-collision energy is bounded by the coefficient-weighted fibre cardinality.
--/
-def WeightedCollisionEnergyBound : Prop :=
-  ∀ Y shell : ℕ,
-    upperFourthExactPairCollisionEnergy Y shell ≤
-      upperFourthWeightedCollisionComplexity Y shell
-
-/--
-Finite weighted Schur inequality target.
-
-The same symmetric 2ab argument bounds the absolute nonzero mixing quadratic
-form by the coefficient-weighted absolute kernel row mass.
--/
-def WeightedNonzeroMixingBound : Prop :=
-  ∀ Y shell : ℕ,
-    |upperFourthNonzeroPairMixingEnergy Y shell| ≤
-      upperFourthWeightedSchurComplexity Y shell
-
-/-- Combined finite weighted-complexity control of centered pair energy. -/
-def WeightedPairComplexityControlsCenteredEnergy : Prop :=
-  WeightedCollisionEnergyBound ∧ WeightedNonzeroMixingBound
 
 /-- The weighted pair complexity directly controls the centered pair energy. -/
 theorem centeredPairEnergy_le_weightedPairComplexity
