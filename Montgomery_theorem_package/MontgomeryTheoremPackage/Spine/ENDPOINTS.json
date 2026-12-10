@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.20.0",
+  "version": "3.21.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -143,9 +143,13 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceEffectiveLITransport_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellTransitionFrontier_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/QUANTITATIVE_GOWERS_LONG_RANGE.md",
-      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreClassicalScalarLimits_uncompiled.lean"
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreClassicalScalarLimits_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/SquareMassFromCriticalSupport_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumRigidityFinite_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumRigidityFromFaceLI_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryReducedCapstone_uncompiled.lean"
     ],
-    "open_leaf": "WA07-H4_TRANSITION_SIGNED_CENTERED_PAIR_SUM",
+    "open_leaf": "WA07-H4_NONZERO_PAIR_MIXING_PLUS_FACE_LOG_KRONECKER",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -154,14 +158,14 @@
     "note": "Directional comparison only; unused reverse pressure bounds are not assumed.",
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumTransitionLaw",
-    "normal_form": "canonical Bessel-vector Rayleigh quotient has directional o(scale) logarithmic loss on every active request",
+    "equivalent_open_leaf": "CriticalHighShellNonzeroPairMixingFlexibleLaw + CanonicalFaceKroneckerLogarithmicLI",
+    "normal_form": "Shared logarithmic face LI removes exact non-Wick pair collisions; remaining upper research is only nonzero-frequency pair mixing with some positive log reserve.",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H4",
-        "status": "open_research_leaf",
+        "status": "open_nonzero_frequency_mixing_leaf_under_shared_face_LI",
         "name": "TRANSITION_SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE",
-        "exact_target": "CriticalHighShellCenteredPairSumTransitionLaw",
+        "exact_target": "CriticalHighShellNonzeroPairMixingFlexibleLaw",
         "real_connected_target": "CriticalHighShellFourthConnectedLaw",
         "carrier": "upperFourthWaveletPacket",
         "active_range": "upperFourthActive: h < exp(Y/2)*Y^2",
@@ -224,6 +228,22 @@
           "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumRigidity_uncompiled.lean",
           "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/UPPER_NONZERO_MIXING_REDUCTION.md",
           "caveat": "Not promoted to unconditional upper leaf until the carrier-embedding and exact-collision bridge targets are formalized/native-checked."
+        },
+        "full_centered_pair_target": "CriticalHighShellCenteredPairSumFlexibleLaw",
+        "shared_face_reduction": {
+          "face_input": "CanonicalFaceKroneckerLogarithmicLI",
+          "rigidity_theorem": "kroneckerFaceLI_to_upperPairSumRigidity",
+          "exact_collision_theorem": "pairSumRigidExactCollisionBound",
+          "assembly_theorem": "faceLI_and_nonzeroMixingFlexible_to_centeredPairSumFlexible",
+          "sources": [
+            "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumRigidityFinite_uncompiled.lean",
+            "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumRigidityFromFaceLI_uncompiled.lean"
+          ]
+        },
+        "square_mass": {
+          "status": "theoremically_derived_from_existing_zero_count_support",
+          "theorem": "criticalZeroSupport_to_highShellSquareMass",
+          "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/SquareMassFromCriticalSupport_uncompiled.lean"
         }
       },
       "face_sector": {
@@ -278,7 +298,32 @@
         "capstone_input": false
       }
     ],
-    "semantic_description": "uniform critical orbit-functional comparison; historical Gibbs name retained for compatibility"
+    "semantic_description": "uniform critical orbit-functional comparison; historical Gibbs name retained for compatibility",
+    "reduced_actual_capstone": {
+      "theorem": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.ACTUAL_MONTGOMERY_FROM_REDUCED_WA07",
+      "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryReducedCapstone_uncompiled.lean",
+      "actual_profile": "Chebyshev.psi",
+      "fixed_hypothesis": "literal Mathlib RiemannHypothesis",
+      "research_content": [
+        "CriticalHighShellNonzeroPairMixingFlexibleLaw",
+        "CanonicalFaceKroneckerLogarithmicLI"
+      ],
+      "support_content": [
+        "ClassicalZeroCountPort",
+        "FlexibleFourthLocalReproductionPort",
+        "FlexibleFourthSupToActualTailPort",
+        "QuantitativeKroneckerFacePort",
+        "Li81SplineTwoFaceReceiver"
+      ],
+      "theoremic_reductions": [
+        "ClassicalZeroCountPort + RH -> CriticalZeroCountSupport",
+        "CriticalZeroCountSupport -> CriticalHighShellSquareMassLaw",
+        "face logarithmic LI -> H4 pair-sum rigidity",
+        "pair-sum rigidity -> exact collision <= Wick",
+        "nonzero pair mixing + face LI -> full centered pair-sum law",
+        "WA05 positive witness -> WA02 and cubic triple-time -> WA03"
+      ]
+    }
   },
   "active_chain": [
     "AX02_RH + WA07",
@@ -334,8 +379,10 @@
     "wa07_face_mass_upper": "prepared_source_only_uncompiled",
     "wa07_face_kronecker_transport": "prepared_source_assembly_uncompiled",
     "wa07_h4_pair_energy_split": "prepared_source_theorem_uncompiled",
-    "wa07_h4_faceLI_to_pair_rigidity": "b_tier_bridge_target_open",
-    "wa07_h4_exact_collision_wick_bound": "b_tier_finite_bridge_target_open",
-    "wa07_h4_nonzero_pair_mixing": "prepared_source_research_normal_form"
+    "wa07_h4_faceLI_to_pair_rigidity": "prepared_source_theorem_body_uncompiled",
+    "wa07_h4_exact_collision_wick_bound": "prepared_source_theorem_body_uncompiled",
+    "wa07_h4_nonzero_pair_mixing": "active_research_normal_form",
+    "wa07_h4_square_mass_from_zero_count": "prepared_source_theorem_bodies_uncompiled",
+    "wa07_reduced_actual_capstone": "prepared_source_only_uncompiled"
   }
 }
