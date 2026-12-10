@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.23.0",
+  "version": "3.24.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -348,6 +348,25 @@
         "nonzero pair mixing + face LI -> full centered pair-sum law",
         "WA05 positive witness -> WA02 and cubic triple-time -> WA03"
       ]
+    },
+    "actual_reduced_capstone": {
+      "theorem": "ACTUAL_MONTGOMERY_FROM_CORE_REDUCED_WA07",
+      "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryCoreReducedCapstone_uncompiled.lean",
+      "status": "prepared_source_theorem_body_uncompiled",
+      "fixed_hypothesis": "RiemannHypothesis",
+      "research_content": [
+        "CanonicalFaceCoreKroneckerLogarithmicLI",
+        "CriticalHighShellNonzeroPairMixingFlexibleLaw"
+      ],
+      "support_content": [
+        "ClassicalZeroCountPort",
+        "CriticalZeroSupportToFaceCoreLimits",
+        "FlexibleFourthLocalReproductionPort",
+        "FlexibleFourthSupToActualTailPort",
+        "QuantitativeKroneckerFaceCorePort",
+        "Li81SplineTwoFaceReceiver"
+      ],
+      "note": "Support fields are theorem-port/reconnect obligations, not Montgomery research roots."
     }
   },
   "active_chain": [
@@ -417,6 +436,7 @@
     "wa07_rigid_exact_collision": "prepared_source_theorem_body_uncompiled",
     "wa07_face_core_kronecker_li": "prepared_source_only_uncompiled",
     "wa07_core_face_to_upper_pair_rigidity": "prepared_source_theorem_body_uncompiled",
-    "wa07_face_core_receiver": "prepared_source_theorem_body_uncompiled"
+    "wa07_face_core_receiver": "prepared_source_theorem_body_uncompiled",
+    "wa07_actual_core_reduced_capstone": "prepared_source_theorem_body_uncompiled"
   }
 }
