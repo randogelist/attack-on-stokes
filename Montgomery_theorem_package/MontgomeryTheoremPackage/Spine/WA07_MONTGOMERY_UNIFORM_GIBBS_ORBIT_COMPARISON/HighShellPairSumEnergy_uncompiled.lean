@@ -12,15 +12,15 @@ namespace MontgomeryTheoremPackage
 namespace Spine
 namespace WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 
-/-- Positive amplitude attached to one coordinate of the fixed fourth wavelet. -/
-def upperFourthExponentialWeight
+/-- Signed coefficient attached to one coordinate of the fixed fourth wavelet. -/
+def upperFourthComplexCoefficient
     (Y shell : ℕ) (i : Fin (upperFourthWaveletPacket Y shell).n) : ℝ :=
-  |((upperFourthWaveletPacket Y shell).coefficient i).sine|
+  ((upperFourthWaveletPacket Y shell).coefficient i).sine
 
-/-- Positive-frequency complex polynomial for the fixed fourth wavelet. -/
+/-- Positive-frequency complex polynomial for the signed fixed fourth wavelet. -/
 def upperFourthComplexSignal (Y shell : ℕ) (t : ℝ) : ℂ :=
   ∑ i : Fin (upperFourthWaveletPacket Y shell).n,
-    (upperFourthExponentialWeight Y shell i : ℂ) *
+    (upperFourthComplexCoefficient Y shell i : ℂ) *
       Complex.exp
         (Complex.I *
           ((upperFourthWaveletPacket Y shell).frequency i * t))
@@ -32,7 +32,7 @@ abbrev UpperFourthPair (Y shell : ℕ) :=
 /-- Product coefficient of one ordered pair. -/
 def upperFourthPairWeight
     (Y shell : ℕ) (P : UpperFourthPair Y shell) : ℝ :=
-  ∏ r : Fin 2, upperFourthExponentialWeight Y shell (P r)
+  ∏ r : Fin 2, upperFourthComplexCoefficient Y shell (P r)
 
 /-- Pair-sum ordinate of one ordered pair. -/
 def upperFourthPairFrequency
@@ -58,10 +58,10 @@ def upperFourthPairSumGramEnergy (Y shell : ℕ) : ℝ :=
           (upperFourthPairFrequency Y shell P -
             upperFourthPairFrequency Y shell Q)).re
 
-/-- Squared l2 mass of the same fixed-fourth complex coefficients. -/
+/-- Squared l2 mass of the same signed fixed-fourth complex coefficients. -/
 def upperFourthPairCoefficientSquareMass (Y shell : ℕ) : ℝ :=
   ∑ i : Fin (upperFourthWaveletPacket Y shell).n,
-    (upperFourthExponentialWeight Y shell i) ^ 2
+    (upperFourthComplexCoefficient Y shell i) ^ 2
 
 /--
 Safe complex Wick upper model.  Ordered pair permutations contribute the
@@ -112,10 +112,8 @@ theorem upperFourthPairCoefficientSquareMass_eq
     upperFourthPairCoefficientSquareMass Y shell =
       upperFourthCoefficientSquareMass Y shell := by
   unfold upperFourthPairCoefficientSquareMass
-    upperFourthCoefficientSquareMass upperFourthExponentialWeight
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [sq_abs]
+    upperFourthCoefficientSquareMass upperFourthComplexCoefficient
+  rfl
 
 /--
 Finite normalization theorem target from the complex pair-sum energy to the
