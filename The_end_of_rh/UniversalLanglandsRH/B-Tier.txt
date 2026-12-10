@@ -1,0 +1,353 @@
+UNIVERSAL LANGLANDS–RIEMANN HYPOTHESIS (ULRH)
+============================================
+B-Tier proposal and conditional derivation register
+Version: 1.0 | Branch: main | Date: 2026-12-10
+Target: UNIVERSAL_LANGLANDS_RH
+Status: PROPOSED_HYPOTHESIS / ON_PAPER_CONDITIONAL_DERIVATIONS
+No new research axiom, Lean build, certification or project-goal change.
+
+0. PURPOSE AND SCOPE
+--------------------
+Extend the existing Universal RH by exact Langlands realization and
+functoriality. The aim is one root proposition with a coherent downward
+specialization tree, not a purported proof of the root.
+
+The existing Dedekind research axiom RE_DEDEKIND_RH is an independent,
+opt-in research assumption. ULRH must not depend on it. The new route
+should derive Dedekind RH from the root, without silently importing any
+of RHAX00–06 as proved theorems.
+
+Scope: all number fields K (fixed Lean universe for native realization),
+all ranks n >= 1, all unitary cuspidal GL_n objects, their unitary
+isobaric sums, all finite-image Artin representations, and a specified
+class of pure motives with defined local realizations. No claim about
+arbitrary mixed motives, arbitrary reductive-group automorphic spectra,
+or nonunitary normalization is implicit.
+
+1. DEFINITIONS AND FIXED CARRIERS
+---------------------------------
+UL-D01. Fix arithmetic and automorphic registries A and G independently
+of every RH assumption. G must actually contain the intended objects;
+A must include every intended primitive Dirichlet character, unitary
+Hecke character, number-field zeta, finite-image Artin representation,
+and each motive in the specified class. An empty or arbitrarily pruned
+registry is not the intended universal hypothesis.
+
+UL-D02. For each object X, use its actual local factors L_v(s,X) and
+normalized completed function Λ_X(s), with functional equation relating
+s to 1-s (and the dual). For a pure motive of weight w with arithmetic
+center (w+1)/2, use L^u(s,M)=L(s+w/2,M). At finite unramified v,
+L_v(s,π)=det(I-q_v^(-s) A_v(π))^(-1), where q_v is the residue-field
+cardinality and A_v is the normalized Satake conjugacy class.
+
+Use S={s in C : 0<Re(s)<1}. Mark precisely the intended nontrivial
+zeros, not trivial zeros caused by gamma poles. For a nonzero
+meromorphic germ use ord_ρ: positive for zeros, negative for poles.
+Finite-part and completed-function zeros must not be conflated.
+
+UL-D03. Fix a genuine UniversalCompletedLFamily U with exact occurrence
+maps for the registries. Its existing project predicate is
+    URH(U) := forall X in U, forall ρ marked for X, Re(ρ)=1/2.
+A zero cover preserves ρ, not merely the existence of some zero.
+The existing tagged-family construction provides formal inclusions once
+the registries have been realized. It does not show that an old U already
+covers a new family, nor extend an existing URH or Master proof to it.
+
+2. PROPOSED ROOT: THREE HYPOTHESIS BLOCKS
+---------------------------------------
+UL-WX01 (Z): UNIVERSAL_ZERO_LINE
+    Z(U) := UNIVERSAL_RH U.
+This is the zero-location block, on the fixed family of UL-D03.
+
+UL-WX02 (R): UNIVERSAL_AUTOMORPHIC_REALIZATION
+For every X in A, supply an actual automorphic realization Π_X on a
+GL_N over the same base field, or an exact specified induction/restriction
+of base field, with unitary normalization.
+
+R1. Supply the intended complete registry and literal arithmetic
+readouts, including provenance of every arithmetic local factor.
+R2. Π_X is a finite isobaric sum of unitary cuspidal constituents.
+The normalized finite and archimedean factors agree at ALL places,
+with the compatible conductor and shift. The resulting L-function is
+the genuine arithmetic continuation (not an unrelated assigned value).
+R3. For each nontrivial irreducible finite-image Artin representation,
+the realization is cuspidal on GL_dim. This is the strong Artin
+component. The trivial representation realizes the relevant zeta.
+For irreducible pure motives include the corresponding normalized
+reciprocity statement; reducible objects use the prescribed sums.
+R4. All relevant constituent nontrivial zeros are covered in U.
+For an endpoint using uncompleted strip zeros, give the exact
+completion/zero readout, including any exceptional gamma cancellation.
+No pole is hidden by a change of zero predicate.
+
+R is conjectural in its full scope. Classical GL_1 and Artin-formalism
+specializations are available in mathematics but may lack native
+implementation. Equality outside finitely many places alone is not
+an adequate receiver for an exact all-place zero or pole assertion.
+
+UL-WX03 (F): UNIVERSAL_FUNCTORIALITY
+For every registered admissible transfer of unitary cuspidal GL_n
+inputs, supply the genuine output isobaric representation with unitary
+cuspidal constituents, and compatibility of its local parameters.
+The required transfer registry contains symmetric powers of all
+positive degrees, tensor products and registered base change/automorphic
+induction operations. Compatibility includes ramified and infinite
+places when the corresponding conclusion needs them.
+
+For the Ramanujan receiver the precise minimum is:
+at each fixed finite unramified v, an unbounded set of integers m
+with unitary-isobaric Sym^m lifts, unramified at v, whose Satake class
+is Sym^m(A_v(π)). For the Selberg receiver require in addition
+spherical archimedean compatibility for the GL_2 lifts.
+Weak functoriality at almost all places is insufficient for a bound
+at an individually prescribed place.
+
+UL-WX00 (ROOT):
+    ULRH(U,A,G) := Z(U) AND R(U,A,G) AND F(G).
+
+This is a proposed composite extension, not a recognized new classical
+conjecture with this exact name. It implies URH by projection. Strict
+logical separation from URH is not established.
+
+3. CLASSICAL EXTERNAL INPUTS (NOT NEW RESEARCH AXIOMS)
+-----------------------------------------------------
+UL-CL01: standard analytic theory of genuine unitary GL_n cuspidal
+L-functions, including their continuation and pole classification.
+Finite unitary-isobaric products are holomorphic in S; norm-twisted
+trivial GL_1 factors can have boundary poles. [R1,R5]
+UL-CL02: Hecke analytic continuation, class field theory, Artin
+inductivity/additivity, abelian Dedekind factorization, and cyclotomic
+factorization into the associated primitive Dirichlet factors. [R2,R3]
+UL-CL03: Brauer induction for finite-image representations and
+meromorphic order arithmetic. [R2]
+UL-CL04: the Luo–Rudnick–Sarnak local estimates for unitary cuspidal
+GL_N at unramified finite and spherical archimedean places; in
+particular, the rank-independent bound 1/2 on the absolute normalized
+real exponent. It passes to the constituents of unitary-isobaric
+sums. [R4]
+UL-CL05: the ordinary zeta functional equation and exclusion of
+nontrivial zeros outside S, and the GL_2 Laplace/archimedean parameter
+relation for weight-zero congruence cuspidal eigenfunctions.
+
+These are literature-level theorem inputs. The project still needs
+exact Lean ports where unavailable. Calling an input classical does
+not certify its native implementation.
+
+4. INDEXED DOWNWARD DERIVATIONS
+-------------------------------
+UL-AX01 (ROOT_PROJECTION). ULRH => URH and the two realization/transfer
+blocks, by conjunction elimination.
+
+UL-AX02 (EXACT_ZERO_TRANSPORT). If the genuine normalized function of
+X agrees meromorphically with a finite product of the admitted
+constituent L-functions and a holomorphic nonvanishing multiplier on S,
+then any zero of X in S is a zero of a constituent. The constituent
+functions are holomorphic on S by UL-CL01, so orders add without negative
+contributions there. R4 transports that zero to U; Z gives Re(ρ)=1/2.
+Use the prescribed completion readout for finite-part endpoints.
+
+UL-AX03 (GRAND_HE​​CKE_DESCENT). Exact coverage of the genuine standard
+automorphic family gives Grand RH. A unitary Hecke character is a GL_1
+automorphic representation, hence the covered general Hecke GRH follows.
+No Dedekind-to-general-Hecke implication is asserted: finite-order and
+infinite-order Hecke characters are distinct cases.
+
+UL-AX04 (LITERAL_DEDEKIND). For every K, ζ_K is the L-function of the
+trivial character of K. UL-CL01/02 give its continuation, agreeing with
+the ideal-counting series on Re(s)>1. By R and Z its strip zeros have
+real part 1/2. Identity-theorem uniqueness identifies every genuine
+continuation away from s=1. Hence the exact ALL_FIELD_DEDEKIND_RH holds.
+This entails the analytic-continuation existence component. No use of
+RE_DEDEKIND_RH is needed.
+
+UL-AX05 (FIELD_RESTRICTION). Restrict AX04 first to Galois number fields
+over Q, then to abelian number fields over Q. Both are restrictions of
+the universal field quantifier, not new conjectures.
+
+UL-AX06 (CYCLOTOMIC_DESCENT). For primitive χ modulo q take
+K=Q(ζ_q). Class-field theory gives
+    ζ_K(s) = product_(η modulo q) L(s,η_primitive).
+The product uses primitive inducing characters, including the trivial
+character with conductor one. Every factor is holomorphic on S.
+A zero of L(s,χ) forces a zero of ζ_K; AX05 gives its critical line.
+Thus primitive Dirichlet GRH, each character RH and conductor-one
+classical RH follow. The direct GL_1 cover is an alternative path.
+
+UL-AX07 (FINITE_HECKE_DESCENT). For a finite-order Hecke character χ of
+K, choose its finite abelian class-field extension E/K with χ among
+the characters of Gal(E/K). Then
+    ζ_E(s) = product_(η in Gal(E/K)^) L(s,η).
+All factors are holomorphic on S; a zero of χ's L-function forces a
+Dedekind zero. AX04 gives finite-order Hecke GRH. The factorization
+includes ramified Euler factors, not only an unramified identity.
+
+UL-AX08 (BRAUER_SIGNED_ORDER_DESCENT). For a finite-image Artin
+representation V over K, Brauer gives
+    [V] = sum_j n_j [Ind_(H_j)^G χ_j], n_j in Z.
+Artin formalism and reciprocity give a meromorphic germ identity
+    L(s,V) = product_j L(s,χ_j over K_j)^(n_j).
+At each off-line ρ in S, AX07 and Hecke holomorphy give each local
+order zero. Therefore ord_ρ L(s,V)=sum_j n_j ord_ρ L(s,χ_j)=0.
+This excludes zeros AND poles off the line, but does not exclude
+poles on the line. It is not the Artin holomorphy conjecture.
+
+UL-AX09 (STRONG_ARTIN_AND_HOLOMORPHY). R3 supplies the strong Artin
+realization. For each nontrivial irreducible V, its exact finite L
+matches the standard L of a cuspidal unitary GL_dim representation;
+UL-CL01 gives entire continuation (for dim=1 the nontrivial
+finite-order character is entire). Direct sums preserve this property
+except for allowed trivial-character factors. Thus Artin holomorphy for
+nontrivial irreducibles and the corresponding RH follow from R+Z.
+This removes the on-line pole ambiguity of AX08. AX09 needs R3;
+AX08 does not.
+
+UL-AX10 (MOTIVIC_DESCENT). For each motive in the registered pure class,
+apply its R2/R3 automorphic realization, unitary shift and exact
+completion readout. AX02 yields the motivic critical-line law in
+unitary coordinates, equivalently Re(s_arithmetic)=(w+1)/2.
+This is conditional on the specified genuine motivic realization,
+not a blanket theorem for all mixed motives.
+
+5. THE RAMANUJAN AND SELBERG RIBS
+--------------------------------
+UL-AX11 (RAMANUJAN_POWER_AMPLIFICATION).
+Fix π unitary cuspidal GL_n and an unramified finite place v. Write
+the normalized Satake eigenvalues α_1,...,α_n. For every m supplied
+by F, the eigenvalues of Sym^m(A_v) contain α_j^m for every j.
+UL-CL04 gives |α_j|^m <= q_v^(1/2); hence
+    log |α_j| <= (log q_v)/(2m).
+As the available m are unbounded, |α_j| <= 1. The unitary central
+character gives product_j |α_j|=1, so each |α_j|=1.
+
+Consequently GRC holds at every covered unramified finite place.
+The same proof can use a bound q_v^C with any fixed C independent
+of transfer rank and m. The rank-uniform bound is essential.
+Ramified temperedness needs the corresponding local classification,
+full transfer compatibility and bounded-exponent receiver; it is
+not inferred from a spherical Satake statement alone.
+
+UL-AX12 (SELBERG_1_4). For a weight-zero GL_2 congruence cuspidal
+eigenfunction at infinity, let the spherical parameters be ±t,
+with λ=1/4-t^2. An exceptional eigenvalue 0<λ<1/4 has real t>0.
+Sym^m has a spherical parameter mt. The local archimedean bound
+from UL-CL04 gives |mt|<=1/2 for arbitrarily large m, a contradiction.
+Thus λ>=1/4 for the covered cuspidal spectrum. The constant
+eigenfunction and residual spectrum are not part of this statement.
+This is the archimedean Ramanujan/Selberg consequence of F, not a
+deduction from finite-prime Ramanujan alone.
+
+UL-AX13 (INDEPENDENCE OF THE TWO RIBS). AX11 and AX12 consume F
+and the known local bounds; they do not consume Z. The zero-line
+branch consumes Z and R. Neither URH alone => Ramanujan nor
+Ramanujan alone => URH is asserted.
+
+6. COMPLETE DOWNWARD GRAPH (LOGICAL, NOT PHYSICAL FOLDERS)
+---------------------------------------------------------
+ULRH
+  |-- Z + R -> Universal RH
+  |             |-- Grand RH -> general Hecke GRH -> Dedekind RH
+  |             |                                   |-- Galois
+  |             |                                   |   -> abelian
+  |             |                                   |   -> Dirichlet GRH
+  |             |                                   |      -> character RH
+  |             |                                   |      -> classical RH
+  |             |                                   |-- finite Hecke GRH
+  |             |                                       -> Artin RH (orders)
+  |             |-- covered motivic RH
+  |-- R3 -> strong Artin realization -> Artin holomorphy
+  |-- F + CL04 -> unramified Ramanujan
+                  -> spherical archimedean rib (separate local input)
+                  -> Selberg 1/4 (covered congruence cusp spectrum)
+
+There are direct covered specializations as well as the displayed
+classical factorization chain. No upward arrow is required.
+
+7. AXIOM CONTRACTION AND NATIVE RECEIVERS
+----------------------------------------
+Existing source baseline:
+randogelist/attack-on-stokes@1cf4fc5a9698fa0e42aa29526e405877b63223d5
+The_end_of_rh/RH_AXIOM_CONTRACTION.md and TheEndOfRH/RHOnlyContracted.lean.
+
+UL-WA01: RHAX00 (family data) -> actual R1 registry construction.
+UL-WA02: RHAX01/02 (old zero covers) -> exact R2/R4 readouts or
+          direct tagged inclusions of the realized genuine families.
+UL-WA03: RHAX03 (continuation) -> analytic continuation from CL01/02
+          and R, not RE_DEDEKIND_RH.
+UL-WA04: RHAX04 -> construct finite class-field product witness:
+          actual E, genuine continuation, finite factors, contains χ,
+          equality on S and literal Dedekind zero readout.
+UL-WA05: RHAX05 -> construct signed order witness from Brauer germ
+          identity; use native meromorphicOrderAt transport.
+          Strong Artin route can bypass this provider for its own
+          conclusion, but does not prove the old witness automatically.
+UL-WA06: RHAX06 -> actual cyclotomic field, primitive-factor list,
+          membership proof, and exact product equality.
+UL-WA07: remove dependence on RE_DEDEKIND_RH by AX04 in the new
+          ULRH receiver. Retain the old opt-in research theory.
+UL-WA08: literal universal, Grand, Hecke, Artin and motivic family
+          realization and all-place transfer carrier; no vacuity.
+UL-WA09: port the rank-uniform local bound, Sym^m eigenvalue readout,
+          limit argument and archimedean spectral relation.
+UL-WA10: assemble the extended result record and later perform exact
+          native work check and separate transitive axiom audit.
+
+Reuse TheEndOfRH.RH_DOWNWARDS_CHAIN with a newly constructed
+ExactFamilyCoverage packet, or a separately proved direct-cover
+assembler. Preserve RHOnlyResults and the flat RH endpoint layout.
+The original native passes are source-bound: the Universal-root
+axiomatic assembly at d18363bb0ed1db4c636470e0aac3782fc15563fd;
+the Dedekind research assembly at
+58ec124ee1602b093f80d912c5a527718b110c71.
+Neither verifies the proposed ULRH realization, transfer or capstone.
+
+8. PROPOSED CAPSTONE (MATHEMATICAL, NOT LEAN-VERIFIED)
+----------------------------------------------------
+UL-AX14 / UL-WA10:
+    ULRH + classical theorem interfaces
+      => RHOnlyResults on the genuine fixed realized family
+         AND native finite-image Artin RH
+         AND strong Artin realization
+         AND nontrivial irreducible Artin holomorphy
+         AND covered pure-motivic RH
+         AND unramified GL_n Ramanujan
+         AND covered Selberg_1_4.
+
+On paper AX01–13 give the stated consequences under their exact
+hypotheses and classical theorem inputs. The capstone in Lean still
+requires WA01–10. Strong Artin is a projection/readout of R3, not an
+independent discovery. The other root components also remain conjectural.
+
+AHVRPNT's sharp moving cutoff, the Montgomery extremal constant,
+Hardy–Littlewood and prime-tuple laws are not consequences asserted here.
+No proof of ULRH, its consistency beyond ordinary mathematics, or
+strict separation of conjectural strengths is claimed.
+
+9. REFERENCES AND PROJECT PROVENANCE
+------------------------------------
+[R1] J. Newton, Modularity of Galois Representations and Langlands
+     Functoriality, J. Indian Inst. Sci. 102 (2022), 861–884.
+     https://doi.org/10.1007/s41745-022-00305-0
+     Background for reciprocity and symmetric-power functoriality.
+[R2] M. Harris, Galois Representations, Automorphic Forms, and the
+     Sato-Tate Conjecture, sections 6.2.3–6.2.4 and Theorem 6.3.
+     https://webusers.imj-prg.fr/~michael.harris/Clay.pdf
+     Artin induction, Hecke factors and signed Brauer decomposition.
+[R3] E. Kowalski, Automorphic forms, L-functions and number theory,
+     Three Introductory Lectures, section 1.5.
+     https://people.math.ethz.ch/~kowalski/lectures.pdf
+     Abelian Dedekind factorization and class field theory.
+[R4] P. Sarnak, Notes on the Generalized Ramanujan Conjectures,
+     Clay Mathematics Proceedings 4 (2005), 659–685, p. 665.
+     https://web.math.princeton.edu/sarnak/FieldNotesCurrent.pdf
+     Luo–Rudnick–Sarnak local bounds (14),(15).
+[R5] P. D. Nelson, Bounds for standard L-functions, section 1.
+     https://ultronozm.github.io/math/standard.html
+     Standard GL_n analytic normalization and analytic continuation.
+     See also Godement–Jacquet, Zeta Functions of Simple Algebras,
+     Lecture Notes in Mathematics 260 (1972).
+
+Project-specific definition ULRH, node IDs, selected scope, combined
+output record and contraction plan are this proposal, not attributed
+to any cited author. Classical implications are not claimed as new.
+
+END OF B-TIER PROPOSAL
