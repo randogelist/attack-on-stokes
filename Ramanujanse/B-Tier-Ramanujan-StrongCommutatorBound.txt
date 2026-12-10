@@ -1,0 +1,547 @@
+RAMANUJAN -> STRONG COMMUTATOR BOUND -> NSE OBSTRUCTION
+B-TIER INDEXED DERIVATION | 2026-12-10
+Working branch: main
+Local target: RAMANUJAN_TO_STRONG_COMMUTATOR_BOUND
+Status: OPEN ROOT; DERIVED RECEIVERS AND NECESSARY CONDITIONS.
+Observed project: randogelist/attack-on-stokes
+Source revision: 4f476a6c30f9fc90dfd5be28820e86bac376134e
+Observed provider: randogelist/workflows-paradise
+Provider revision: 286f544daf68c3dbb0aba5f3493f105d92157d78
+No provider-pin adoption. Frozen MMSM project goal unchanged.
+This standalone TXT contracts the current research route to the native
+stopped commutator witness. Earlier RNO drafts remain unchanged.
+
+======================================================================
+00. EXACT TARGET, AXIOM POLICY, AND INDEX
+======================================================================
+
+R14 denotes the following statement for the ACTUAL automorphic family:
+  For every n>=2, every unitary cuspidal GL_n representation over Q,
+  every unramified finite p, and every normalized Satake parameter
+  alpha_(pi,p,j), |alpha_(pi,p,j)| <= p^(1/4).
+
+AX01 (proposed research assumption only): R14.
+No Lean axiom declaration is introduced by this document.
+
+NSE_B_T3 := forall nu>0, NSE_B(nu), where NSE_B(nu) asserts global
+smooth unforced incompressible periodic velocity/pressure existence
+for every actual real smooth solenoidal mean-zero datum on the unit T^3.
+
+SSCB(nu) is the working name in this document for the precise strong
+stopped commutator estimate of Section 02. Its intended native receiver
+is MethbokeAddon.EhrenfestObstruction.StoppedCommutatorBound nu.
+The literal StoppedCommutatorBound definition was recovered. No separate
+native declaration with the name StrongCommutatorBound is asserted.
+
+FROZEN LATERAL ROOT:
+  RAMANUJAN_TO_STRONG_COMMUTATOR_BOUND:
+    R14 -> exists nu>0, SSCB(nu).
+
+DESIRED COROLLARY:
+  RAMANUJAN_IMPLIES_NSE_OBSTRUCTION:
+    R14 -> not NSE_B_T3.
+
+The historical NSE obstruction axiom AX_NSE_B_T3_OBSTRUCTION is
+PROHIBITED as a dependency. Neither an actual singular datum nor the
+SSCB existence statement may be assumed in a proof of the frozen root.
+The axiom is Ramanujan at exponent 1/4, NOT full Ramanujan, RH, GRH,
+AHVRPNT, or a further conjectural arithmetic-to-physical adapter.
+The target concerns arbitrary rank; the established GL2 quarter-power
+bound alone is not the proposed rank-independent input.
+
+INDEX (SC labels are local to this file)
+SC01  DERIVED   Canonical physical commutator identity
+SC02  EXACT     Source-identical stopped predicate and receiver
+SC03  DERIVED   Uniform threshold hitting and explicit deadline
+SC04  DERIVED   Energy budget forces unbounded normalized flux
+SC05  DERIVED   Dyadic reciprocal-flux budget
+SC06  DERIVED   Necessary terminal scaling bounds
+SC07  DERIVED   Energy-compatible scalar square-root clock
+SC08  DERIVED   Ramanujan Gram positivity and inverse-channel readout
+SC09  DERIVED   Direct shear and phase-blind transfer limitations
+SC10  DERIVED   Explicit positive initial commutator on regular data
+SC11  DERIVED   Emperor arithmetic convolution expression
+SC12  DERIVED   Invariant-barrier receiver for a sustained margin
+SC13  OPEN      Ramanujan-dependent native barrier provider
+SC14  DERIVED   Conditional assembly using the historical root
+SC15  BOUNDARY  Evidence, scope and noncircularity
+ROOT  OPEN      R14 -> exists nu>0, SSCB(nu)
+
+DEPENDENCIES
+SC01 -> SC02 -> SC03 -> SC04 -> SC05.
+SC01 + physical energy and cubic enstrophy estimate -> SC06.
+SC07 supplies an illustrative scalar calibration, not SC13.
+R14 -> SC08; SC01 + SC08 -> SC09/SC11 (identifications and limits).
+SC10 proves that an initial positive margin is insufficient.
+SC01 + SC02 -> SC12 (barrier receiver).
+R14 -> SC13 is the open substantive bridge.
+SC13 + SC12 -> SSCB; SC02 + SSCB -> not NSE_B_T3 (SC14).
+All arrows except the stated SC13 provider have the derivations below
+or the exact historical receiving theorem. No inference from SC08 to
+SC13 has been established.
+
+======================================================================
+01. SC01 — ACTUAL GALERKIN COMMUTATOR
+======================================================================
+
+Use normalized Haar measure on T^3. Let H_N be the real finite-dimensional
+solenoidal mean-zero Fourier space for the actual canonical cutoff.
+Write P_N for its orthogonal projection (including Leray projection),
+A_N=-Delta restricted to H_N, and
+  C_N(u)v=P_N((u dot grad)v),   u,v in H_N.
+For divergence-free periodic u, integration by parts gives
+  C_N(u)^*=-C_N(u).
+In the real L2 pairing the actual Galerkin evolution is
+  u_N'=-nu A_N u_N-C_N(u_N)u_N,
+  u_N(0)=P_N a.
+The datum a is ONE fixed actual smooth field, not cutoff-dependent.
+The logical source index n represents physical cutoff N=n+1.
+
+Define
+  E_N=||u_N||_2^2,
+  e_N=(1/2)<u_N,A_N u_N>=(1/2)||grad u_N||_2^2,
+  Z_N=||A_N u_N||_2^2,
+  W_N(u)=-<A_N u,C_N(u)u>.
+With [A,C]=AC-CA, self-adjointness of A and skew-adjointness of C give
+  W_N(u)=-(1/2)<u,[A_N,C_N(u)]u>.
+The commutator [A_N,C_N(u)] is self-adjoint on H_N.
+Consequently
+  E_N'=-4 nu e_N,
+  e_N'=W_N(u_N)-nu Z_N.
+These are exact identities of the native unforced dynamics.
+The source's signed nonlinear power P is -W_N; thus the source law
+D'=-2 nu Z-2 P agrees with D=2e_N.
+
+Fix e_*>0. For the reciprocal observable
+  q_N=e_*/(e_*+e_N) in (0,1],
+we obtain
+  -q_N'=e_* (W_N(u_N)-nu Z_N)/(e_*+e_N)^2.      (SC01.1)
+This is the actual physical-time normalized commutator flux. It is not
+the auxiliary two-state exponential action observable exp(-B_N), nor
+the GGH graph observable parameterized by log amplitude.
+
+======================================================================
+02. SC02 — LITERAL SSCB / STOPPED CONTRACT
+======================================================================
+
+The recovered native definition is StoppedForDatum, with
+  PreHit(e,R,T,t) := 0<=t<T and forall s in [0,t], e(s)<R.
+The guard includes every earlier time, not just the current time.
+
+SSCB(nu) means that there exist a fixed actual a in C^infty_(sigma,0),
+fixed e_*>0 and gamma>0, and a sequence R_N>0 with R_N->+infinity,
+such that for all sufficiently large canonical cutoffs N and all t:
+  PreHit(e_N,R_N,1/gamma,t) implies
+    W_N(u_N(t))-nu Z_N(t)
+         >= (gamma/e_*) (e_*+e_N(t))^2.          (SC02.1)
+Equivalently, on exactly this guard,
+  q_N'(t) <= -gamma.
+Here gamma, e_*, nu, a and the deadline are independent of N.
+The thresholds may depend on N. The inequality is not a universal
+operator inequality for all states; it is along the one canonical
+family. Nor is it an inequality required after a first threshold hit.
+
+By SC01 and the native scalar drift readout, this matches the exact
+StoppedCommutatorBound nu premise. The historical receiving root is
+  EHRENFEST_OBSTRUCTION:
+    forall nu>0, StoppedCommutatorBound nu -> not NSE_B(nu).
+Its proof uses smooth-front stability of the same canonical Galerkin
+family and the stopped reciprocal barrier. A native quantum operator
+realization is not an extra premise of that receiving theorem.
+See the precise source anchors in Section 15.
+
+======================================================================
+03. SC03 — THRESHOLD HITTING
+======================================================================
+
+Assume SSCB(nu) and use only large N, so R_N>e_N(0). This follows from
+R_N->infinity and uniform initial H1 bounds from the fixed smooth datum.
+Put q_N^R=e_*/(e_*+R_N). If no threshold has been hit, (SC02.1) gives
+  q_N(t) <= q_N(0)-gamma t.
+By continuity and positivity, a first hit must occur no later than
+  t_N <= (q_N(0)-q_N^R)/gamma < 1/gamma.          (SC03.1)
+Indeed if no hit occurred up to the right-hand time, the bound would
+already imply e_N>=R_N there, a contradiction to the no-hit guard.
+The actual finite-dimensional solution remains regular at the hit.
+Only the sequence of cutoff enstrophy levels escapes.
+
+The same argument permits an independently chosen time horizon T_0
+and a drift bound -q_N'>=gamma up to T_0, provided q_N(0)/gamma<T_0
+uniformly eventually. This is a useful sufficient finite-slab receiver,
+not a change to the frozen literal SSCB horizon. To invoke that literal
+contract, retain its stated 1/gamma guard.
+
+======================================================================
+04. SC04 — NECESSARY UNBOUNDED NORMALIZED COMMUTATOR FLUX
+======================================================================
+
+At all cutoffs and all T>=0, the energy law gives
+  integral_0^T e_N(t) dt <= ||a||_2^2/(4 nu) = E0/(4 nu).
+If SSCB holds then a is nonzero (the zero solution has no negative
+reciprocal drift). Hence E0>0.
+
+On [0,t_N) the reciprocal is strictly decreasing. Put
+  L_N=sup_{0<=t<t_N}(-q_N'(t)) >= gamma.
+The change of variable q=q_N(t) yields the exact lower bound
+  integral_0^(t_N) e_N(t) dt
+    >= (e_*/L_N) integral_(q_N^R)^(q_N(0)) (1/q-1) dq
+    = (e_*/L_N)[log(q_N(0)/q_N^R)-q_N(0)+q_N^R].
+If L_N is infinite the resulting lower bound for L_N is automatic.
+Otherwise combining this inequality with the energy law proves
+  L_N >= (4 nu e_*/E0)
+          [log(q_N(0)/q_N^R)-q_N(0)+q_N^R].      (SC04.1)
+Since q_N(0) stays uniformly positive, for fixed e_* and a this is
+  L_N >= (4 nu e_*/E0) log(1+R_N/e_*) - O(1).
+In particular L_N->infinity.
+
+This is a necessary restriction on a TRUE physical SSCB witness:
+  uniform negative drift bounded away from zero is required,
+  but an upper bound on the magnitude of that drift, uniform in N,
+  is impossible before the divergent thresholds.
+The one-sided SSCB bound itself is consistent with divergent speed.
+Do not confuse it with an equality q_N'=-gamma.
+
+======================================================================
+05. SC05 — STRONGER DYADIC FLUX BUDGET
+======================================================================
+
+Fix E_b>=e_* above all initial e_N(0), and consider the enstrophy
+bands [2^j E_b,2^(j+1) E_b] crossed before t_N. Write L_(N,j) for the
+supremum of -q_N' during traversal of the jth complete band.
+The reciprocal interval is [q_hi,q_lo] with
+  q_lo=e_*/(e_*+2^j E_b),
+  q_hi=e_*/(e_*+2^(j+1) E_b).
+The corresponding energy cost is at least
+  (e_*/L_(N,j))[log(q_lo/q_hi)-(q_lo-q_hi)].
+For E=2^j E_b>=e_*, q_lo/q_hi=(e_*+2E)/(e_*+E)>=3/2,
+and q_lo-q_hi=e_* E/((e_*+E)(e_*+2E))<=1/2.
+A sharper direct estimate avoids any negative constant: since q<=1/2
+on the interval, 1/q-1>=1/(2q), so the bracket is >=(1/2)log(3/2).
+Summing the disjoint complete band costs gives
+  sum_(j: 2^(j+1) E_b<=R_N) 1/L_(N,j)
+      <= E0/[2 nu e_* log(3/2)].                 (SC05.1)
+Infinite suprema contribute zero by convention.
+
+If a cutoff-independent profile L_j bounds each corresponding L_(N,j),
+then taking arbitrarily large R_N forces sum_j 1/L_j<infinity.
+Thus a bounded profile or an O(j+1) profile cannot upper-bound the
+normalized production on every crossed band. This gives a stronger
+necessary budget than the single maximum bound SC04.
+It is not a sufficient cascade condition.
+
+======================================================================
+06. SC06 — ENERGY-COMPATIBLE TERMINAL SCALING
+======================================================================
+
+The standard three-dimensional cubic enstrophy upper estimate for
+actual smooth or canonical Galerkin dynamics is
+  e_N' <= C nu^(-3) e_N^3.
+For clarity: nonlinear enstrophy production is bounded by a constant
+ times ||grad u_N||_2^(3/2)||A_N u_N||_2^(3/2) via Holder and the
+mean-zero torus Gagliardo--Nirenberg/Sobolev estimate for grad u_N.
+Young's inequality absorbs a portion of nu||A_N u_N||_2^2, leaving
+C nu^(-3)e_N^3, with C independent of N. This is an upper estimate,
+not the positive lower estimate needed by SSCB.
+Using SC01 gives
+  -q_N' <= C nu^(-3)e_*^2/q_N.                    (SC06.1)
+
+For an actual hypothetical finite-time increasing enstrophy escape
+at T, put q=e_*/(e_*+e), q(t)->0. Integrating (q^2)' >= -2K, with
+K=C nu^(-3)e_*^2, up to T gives
+  q(t)^2 <= 2K(T-t).
+Meanwhile the energy law forces
+  integral^(T) (1/q(t)-1) dt < infinity.
+Suppose q(t) is comparable, above and below, to (T-t)^alpha.
+These two necessary conditions imply
+  1/2 <= alpha < 1.                               (SC06.2)
+The lower bound comes from the cubic enstrophy upper estimate and
+the upper bound from integrability. This power-law statement does NOT
+assume that every possible singularity follows a power law.
+
+A linear terminal clock alpha=1 has nonintegrable enstrophy. Thus the
+simple-pole arithmetic reciprocal-clock profile from the local Satake
+power tower cannot be transferred with an unchanged physical-time
+parameter to such an energy-compatible NSE singularity.
+A square-root clock has divergent speed but integrable enstrophy.
+It is not a faster decrease at every time than a linear clock; its
+terminal derivative, rather than its value, has greater magnitude.
+
+======================================================================
+07. SC07 — EXPLICIT SCALAR CALIBRATION (NOT A PDE WITNESS)
+======================================================================
+
+Choose e_0,e_*,T>0 and put q_0=e_*/(e_*+e_0). The scalar functions
+  q(t)=q_0 sqrt(1-t/T),
+  e(t)=e_*[1/q(t)-1],    0<=t<T,
+obey
+  -q'(t)=q_0/[2T sqrt(1-t/T)] >= q_0/(2T),
+  integral_0^T e(t) dt=e_* T(2/q_0-1)<infinity,
+  e'(t)=[e_*/(2 q_0 T)](1-t/T)^(-3/2).
+They have the energy-compatible exponent alpha=1/2 and e'=O(e^3)
+near T. A scalar kinetic energy
+  E(t)=E_init-4 nu integral_0^t e(s) ds
+stays nonnegative when E_init>=4 nu e_* T(2/q_0-1).
+The squared-enstrophy action integral_0^T e(t)^2 dt is infinite.
+This shows compatibility with these scalar constraints only. It does
+not produce an actual spatial field, the Leray equation, a native
+Galerkin solution or the literal SSCB witness. The q_0/(2T) lower drift
+on [0,T) alone does not assert a 1/gamma guard beyond that interval.
+
+======================================================================
+08. SC08 — RAMANUJAN POSITIVITY AND INVERSE EXPANSION
+======================================================================
+
+For an actual unramified packet of rank n, put C_p=p^(-1/4) A_p in
+its diagonal Satake coordinate representation. R14 gives ||C_p||<=1.
+The unitary central-character normalization gives
+  product_j |alpha_j|=1,
+  |det C_p|=p^(-n/4).
+Thus d_j=(log p)/4-log|alpha_j| obeys
+  d_j>=0, sum_j d_j=(n/4)log p, max_j d_j>=(log p)/4.
+Inverting C_p provides an expanding channel. The last lower bound
+on max_j d_j already follows from the unitary central character;
+only the simultaneous nonnegativity uses R14.
+
+For k>=1, set c_(p,k)=p^(-k/2)|tr(A_p^k)|^2, c_(p,0)=n^2.
+The actual RS logarithmic derivative coefficient is
+  b_pi(p^k)=(log p)|tr(A_p^k)|^2.
+The renormalized Satake products lambda_ij=p^(-1/2)alpha_i conjugate(alpha_j)
+lie in the closed unit disk under R14. Their Poisson measures give
+positive Toeplitz matrices G_(p,N)=(c_(p,|i-j|)) for every N.
+For a complex lambda, the individual positive Toeplitz sequence is
+lambda^k for k>=0 and conjugate(lambda)^(-k) for k<0. The sum is real
+and even because the Satake products occur in conjugate pairs.
+Conversely, 2x2 principal minors give c_(p,k)<=n^2; finite Vandermonde
+recovery of the distinct alpha_j from consecutive power traces forces
+|alpha_j|<=p^(1/4). Thus local Gram positivity is exactly the quarter
+bound. It is not a strict weakening and is not a new unconditional
+positivity statement for actual packets.
+
+The arithmetic data supply bounded positive moments and contractivity.
+They do not yet provide a physical signed cubic production term.
+
+======================================================================
+09. SC09 — TWO NO-GO RESTRICTIONS ON DIRECT TRANSFER
+======================================================================
+
+(a) Direct arithmetic shear transfer is not an SSCB provider.
+For u=(0,f(t,x_1),h(t,x_1)) the convection vanishes. Whether its
+initial Fourier coefficients are arithmetically multiplied or not,
+physical half-enstrophy is nonincreasing under heat evolution:
+  W_N=0, e_N'=-nu Z_N<=0, q_N'>=0.
+The previously published REU initial-trace obstruction and the
+arithmetic activation reciprocal clock are not native stopped drift.
+Also a multiplier with an unbounded transformed initial trace does
+not provide a fixed admissible original smooth datum.
+
+(b) A phase-blind Gram estimate cannot alone furnish the signed drift
+for an arbitrary physical state. Under u -> -u, the quadratic
+quantities e_N,Z_N,E_N and absolute Fourier coefficient magnitudes
+are unchanged; C_N(-u)=-C_N(u), so W_N(-u)=-W_N(u).
+A universal positive lower production bound based only on those
+quadratic quantities would have to hold for both signs, impossible
+when the required lower bound is positive. This does not exclude
+an arithmetic construction selecting special phases or special data.
+It proves that such phase information or a dynamical selector is
+indispensable for that class of proposed transfers.
+
+======================================================================
+10. SC10 — EXPLICIT INITIAL POSITIVITY IS NOT THE OBSTRUCTION
+======================================================================
+
+The following real smooth 2D3C datum on the unit T^3 provides a
+concrete calibration. Put X=2pi x_1, Y=2pi x_2, and take
+  a=(A sin Y, 0, B cos X+C sin X sin Y),
+where A,B,C>0. It is solenoidal and has mean zero.
+Its convection is (0,0,U d_x w), with U=A sin Y and
+w=B cos X+C sin X sin Y. It is already solenoidal.
+Integration by parts gives
+  W(a)=-integral (d_y w) (d_y U) (d_x w)
+      =(2pi)^3 A B C/4.
+Indeed the B contribution integrates sin^2 X cos^2 Y to 1/4;
+the other contribution integrates to zero. Also
+  Z(a)=(2pi)^4(A^2/2+B^2/2+C^2),
+  e(a)=(2pi)^2(A^2+B^2+C^2)/4.
+For A=B=C=L, W-nu Z>0 whenever L>8(2pi)nu.
+All sufficiently large Galerkin cutoffs contain the datum, so at t=0
+these pairings agree exactly with their canonical readouts. Choosing
+small enough gamma>0 then gives the desired strict initial margin.
+
+Nevertheless this datum generates an actual globally smooth solution:
+the horizontal shear U evolves by the one-dimensional heat equation,
+and the third component w solves the linear advection-diffusion equation
+  w_t + U(t,y) w_x = nu(w_xx+w_yy).
+This linear uniformly parabolic equation with smooth coefficients is
+globally smooth on every finite slab; the pressure may be constant.
+Thus positive physical commutator at the initial time, even at every
+sufficiently large cutoff with the same datum, does not imply SSCB.
+The missing part is the sustained pre-hit barrier, not initial signs.
+
+======================================================================
+11. SC11 — EXACT EMPEROR TRIAD READOUT
+======================================================================
+
+Emperor's native Fourier equivalence for smooth solenoidal data
+encodes k=(k_1,k_2,k_3) by g=2^k_1 3^k_2 5^k_3. Addition of
+frequencies becomes multiplication of arithmetic indices:
+  g(k+l)=g(k)g(l).
+Write lambda_k=4 pi^2 |k|^2, and L_k for the orthogonal projection
+onto k-perpendicular vectors (nonzero k). For a real solenoidal
+Galerkin field u, write its ordinary complex Fourier coefficients
+b_k, with b_(-k)=conjugate(b_k). The genuine convection has coefficients
+  B_N(u)_k=2pi i L_k sum_(l+m=k, l,m in cutoff) (b_l dot m) b_m,
+for retained nonzero k. Thus
+  W_N(u)=-Re sum_(retained k) lambda_k conjugate(b_k) dot B_N(u)_k.
+Equivalently replace the additive triad by the prime-index product
+with exact valuation-vector weights. No multiplicative Satake
+factor has been identified with these actual complex Fourier phases.
+The real part and the signed triad contractions must be preserved.
+
+This is a concrete interface for combining any future Ramanujan
+information with the actual nonlinear production, rather than
+freely modifying the NSE vector field. A scalar Fourier multiplier
+or a freely chosen skew feedback is not an identified native triad
+transport merely because its energy law matches NSE.
+
+======================================================================
+12. SC12 — INVARIANT-BARRIER RECEIVER
+======================================================================
+
+This contracts the problem to a finite-dimensional polynomial barrier
+at each canonical cutoff, with uniform constants and one fixed datum.
+Fix nu,e_*,gamma>0 and set
+  F_N(u)=W_N(u)-nu Z_N(u)
+         -(gamma/e_*) (e_*+e_N(u))^2.
+This is a real polynomial on the finite-dimensional Galerkin space
+of degree at most four. The Galerkin vector field
+  V_N(u)=-nu A_N u-C_N(u)u
+is polynomial of degree at most two. Hence the Lie derivative
+  L_(V_N) F_N(u)=dF_N(u)[V_N(u)]
+is also explicitly polynomial. For example,
+  dW_N(u)[v]= -<A_N v,C_N(u)u>
+             -<A_N u,C_N(v)u+C_N(u)v>,
+  dZ_N(u)[v]=2<A_N u,A_N v>,
+  de_N(u)[v]=<A_N u,v>.
+These formulas determine the Lie derivative without an assumed
+continuation, hypothetical singularity, or invented dynamics.
+
+A sufficient barrier packet at each sufficiently large cutoff is:
+  (i) F_N(P_N a)>0;
+  (ii) at every point reachable before the pre-hit deadline with
+       F_N(u)=0, e_N(u)<R_N, and E_N(u)<=E0,
+       one has L_(V_N) F_N(u)>0.
+The term "reachable" here refers to actual trajectories, not the
+trial cascade. An independently proved invariant semialgebraic
+region containing the projected datum can replace this reachable
+condition by a pointwise inequality on its boundary. To use such a
+region, its forward invariance until threshold/deadline must itself
+be proved, not simply assumed from its initial membership.
+
+Proof of receiver: if F_N first reaches zero at t inside the pre-hit
+interval, its derivative there is nonpositive by differentiability
+and positivity before t. But condition (ii) makes the derivative
+strictly positive. This contradiction proves F_N>0 throughout the
+pre-hit interval. Condition (SC02.1) follows. With one fixed a and
+uniform nu,e_*,gamma,R_N as in SC02, the full SSCB witness follows.
+The strict barrier condition is sufficient, not necessary. No claim
+that SSCB implies this particular strict barrier packet is made.
+
+The exact polynomial interface permits finite algebraic checking of
+proposed regions, provided the uniform-in-cutoff proof is supplied.
+A pointwise finite-cutoff check, even for many N, cannot replace that
+proof. No such certificate is currently known.
+
+======================================================================
+13. SC13 — SINGLE OPEN RAMANUJAN-DEPENDENT PROVIDER
+======================================================================
+
+Proposed endpoint name:
+  RAMANUJAN_QUARTER_NATIVE_COMMUTATOR_BARRIER_PROVIDER.
+
+Under R14 alone, construct
+  one actual fixed smooth solenoidal mean-zero a on T^3,
+  one nu>0, one e_*>0, one gamma>0,
+  R_N>0 tending to infinity,
+  an eventual cutoff index N0,
+and prove the sustained barrier hypotheses of SC12 for all N>=N0,
+using the literal Galerkin vector field and the Emperor triad readout.
+Alternatively, a direct proof of (SC02.1) with these exact quantifiers
+supplies the same desired root without the strict barrier packet.
+
+This is a sufficient analytical construction target. It is not
+currently derived, and is not an axiom added to the package. Merely
+renaming SSCB as a provider or assuming the forward invariance of a
+region defined by the desired inequality does not prove it.
+
+The required independent arithmetic link is a genuinely phase-sensitive
+lower bound on the native W_N which dominates nu Z_N and the quadratic
+enstrophy threshold. It must arise from actual automorphic information
+under R14, and persist along actual unforced trajectories. A positive
+Toeplitz kernel controls an arithmetic quadratic form, not this signed
+nonlinear cubic expression. The inverse radial expansion exists already
+from unitary central-character data and cannot by itself be the missing
+Ramanujan-dependent step.
+
+======================================================================
+14. SC14 — RECEIVING ASSEMBLY
+======================================================================
+
+Assume R14, together with an INDEPENDENT DERIVATION of SC13 from R14.
+Apply SC12 to construct the literal stopped witness for the selected nu.
+Apply the exact historical EHRENFEST_OBSTRUCTION theorem to obtain
+  not NSE_B(nu).
+If NSE_B_T3 were true, specialization to that nu would give NSE_B(nu),
+a contradiction. Therefore
+  R14 AND a proved R14->SC13 provider -> not NSE_B_T3.
+
+In purely propositional terms, the currently established receiver is
+  (R14 -> exists nu>0, SSCB(nu))
+       -> (R14 -> not NSE_B_T3).
+It is not a proof of the antecedent. The desired stronger root remains
+OPEN. The global MMSM goal is a measure-one assertion and may coexist
+logically with a nonempty measure-zero exceptional set; no negation of
+MMSM follows from this proposed pointwise obstruction alone.
+
+======================================================================
+15. SC15 — EXACT SOURCE ANCHORS AND EVIDENCE BOUNDARY
+======================================================================
+
+Project revision read for this batch:
+https://github.com/randogelist/attack-on-stokes/tree/4f476a6c30f9fc90dfd5be28820e86bac376134e
+
+Historical stopped predicate and receiving root (relative paths):
+  LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/
+    MethbokeAddon/EhrenfestObstruction/Definitions.lean
+    MethbokeAddon/EhrenfestObstruction/DynamicalRoot.lean
+    MethbokeAddon/EhrenfestObstruction/Root.lean
+  Native declarations: StoppedForDatum, StoppedCommutatorBound,
+    canonicalEnstrophy, canonicalReciprocal, canonicalDrift,
+    stopped_forbids_global_smooth, EHRENFEST_OBSTRUCTION.
+  endpoints/EHRENFEST_T3_PHYSICAL_INDEX.md (historical evidence index)
+  attack-on-ym/AttackOnYM/NSEObstruction.lean (literal NSE_B_T3).
+  attack-on-ym/AttackOnYM/Axioms.lean (excluded obstruction axiom).
+
+Other project interfaces (reuse, not evidence promotion):
+  Ramanujans_package/B-Tier.txt
+  Ramanujans_package/B-Tier-Ramanujan-Ehrenfest-Unification.txt
+  LeanCutout/Library/Modified-NSE-4330-v2.25/src/AnalyticalEmporerIdentity.lean
+  endpoints/CONJECTURAL_CLOSURE_JUNCTION.md
+  docs/QUANTUM_EXCLUSION.md
+  PROJECT_GOAL.txt
+Earlier local drafts: B-Tier-Ramanujan-Implies-NSE-Obstruction.txt and
+B-Tier-Ramanujan-Implies-NSE-Obstruction-Strengthened.txt. The present
+route is an alternative sufficient receiver; it does not claim that
+SSCB follows from every prior escape model or conversely.
+
+Formalization sequence, when separately authorized:
+  M1: match SC01-SC02 to the canonical physical coefficient types.
+  M2: prove SC04-SC06 and SC12 as independent exact receiver lemmas.
+  M3: construct and verify the SC13 provider from R14 only.
+The compatible native dependency plan and the actual SC13 construction
+remain unresolved; no A-TIERABLE signal for the frozen root.
+
+No local Lean/Lake/kernel audit, explicit hashing, worker assignment,
+CI submission, provider-pin change, native work pass, final certification,
+database admission or theorem-binary publication. No repository write.
+This is an indexed local B-Tier research TXT, not a closed B-Tier proof
+of the proposed Ramanujan-to-NSE implication.
