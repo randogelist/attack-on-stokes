@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.27.0",
+  "version": "3.28.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -158,18 +158,18 @@
     "note": "Directional comparison only; unused reverse pressure bounds are not assumed.",
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumFlexibleLaw + CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor",
-    "normal_form": "Fixed-fourth signed centered pair mixing plus cofinally many fixed-budget target-compatible thin-core small-divisor laws.",
+    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumDoubleLogLaw + CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor",
+    "normal_form": "Upper: centered pair-sum fourth law at the double-log/Dini threshold. Face: cofinally many fixed-budget quarter-compatible thin-core small-divisor laws.",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H4",
-        "status": "open_nonzero_frequency_mixing_leaf_under_shared_face_LI",
+        "status": "open_double_log_dini_scale_pair_sum_leaf",
         "name": "TRANSITION_SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE",
-        "exact_target": "CriticalHighShellNonzeroPairMixingFlexibleLaw",
+        "exact_target": "CriticalHighShellCenteredPairSumDoubleLogLaw",
         "real_connected_target": "CriticalHighShellFourthConnectedLaw",
         "carrier": "upperFourthWaveletPacket",
         "active_range": "upperFourthActive: h < exp(Y/2)*Y^2",
-        "zero_side_normal_form": "exists eta>0: signed pair-sum centered energy <= C/[h log^(4+eta)(2h)]",
+        "zero_side_normal_form": "centered pair-sum energy <= C/[h log^4(h) (log log h)^4] on the active fourth-wavelet grid",
         "prime_side_normal_form": "max(0,C4(X,l)) << X*l/log^(5+delta)(2X/l)",
         "theoremic_support": [
           "bandlimited cubic-spline profile facts",
@@ -249,7 +249,13 @@
           "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ZeroCountSquareMass_uncompiled.lean",
           "derivation": "unit-shell multiplicity count O(log u) -> sum m_gamma^2 <= O(log^2 u) per unit bin -> square mass O(log^2 h/h)",
           "correction": "Retires invalid distinct-coordinate count times multiplicity-free coefficient bound."
-        }
+        },
+        "threshold_note": "This is a clean explicit sufficient law; the abstract receiver only needs dyadic fourth-root Dini sum o((log H)^2).",
+        "stronger_donors": [
+          "CriticalHighShellCenteredPairSumFlexibleLaw",
+          "CriticalHighShellCenteredPairSumLaw",
+          "CriticalHighShellOffDiagonalLaw"
+        ]
       },
       "face_sector": {
         "status": "open_cofinal_fixed_budget_compatible_small_divisor",
@@ -302,7 +308,7 @@
         ],
         "exact_relations": "allowed when quarter-phase compatible",
         "semantic_minimum": "For each slack, the admissible fixed coefficient budgets need only be cofinal in N; exact bounded relations may remain when quarter-phase compatible.",
-        "reduced_capstone": "ACTUAL_MONTGOMERY_FROM_CHEN_COFINAL_REDUCED_WA07",
+        "reduced_capstone": "ACTUAL_MONTGOMERY_FROM_SHARP_REDUCED_WA07",
         "reduced_capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryChenCofinalReducedCapstone_uncompiled.lean"
       },
       "stronger_alternate_upper_donor": {
@@ -378,7 +384,10 @@
       "face_strength": "fixed coefficient budget M chosen only from requested defect epsilon; no N(T)-growing dual cutoff",
       "note": "Support fields are theorem-port/reconnect obligations, not Montgomery research roots.",
       "multiplicity_note": "H4 wavelet coordinates are distinct ordinates with analytic multiplicity absorbed into coefficients; grouped square mass requires unit-shell multiplicity-square control, not distinct-coordinate count times O(1/h)^2."
-    }
+    },
+    "sharp_reduced_capstone": "ACTUAL_MONTGOMERY_FROM_SHARP_REDUCED_WA07",
+    "sharp_reduced_capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomerySharpReducedCapstone_uncompiled.lean",
+    "upper_exact_threshold_doc": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/UPPER_DINI_THRESHOLD.md"
   },
   "active_chain": [
     "AX02_RH + WA07",
@@ -455,6 +464,10 @@
     "wa07_h4_square_mass": "multiplicity_aware_classical_port_explicit",
     "wa07_h4_old_distinct_count_square_mass": "retired_invalid_after_multiplicity_grouping",
     "wa07_face_chen_cofinal_law": "prepared_source_only_uncompiled",
-    "wa07_actual_chen_cofinal_capstone": "prepared_source_theorem_body_uncompiled"
+    "wa07_actual_chen_cofinal_capstone": "prepared_source_theorem_body_uncompiled",
+    "wa07_h4_double_log_pair_sum": "prepared_source_only_uncompiled",
+    "wa07_h4_dini_threshold": "b_tier_derived_documented",
+    "wa07_sharp_reduced_capstone": "prepared_source_theorem_body_uncompiled",
+    "wa07_chen_error_antitone": "prepared_theorem_body_uncompiled"
   }
 }
