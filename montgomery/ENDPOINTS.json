@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-montgomery-endpoints-v1",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
@@ -351,7 +351,7 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PRIME_CONNECTED_FOURTH_TRANSPORT.md",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_EXPONENT_THRESHOLD.md"
     ],
-    "open_leaf": "WA07-H4_SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE",
+    "open_leaf": "WA07-H4_TRANSITION_SIGNED_CENTERED_PAIR_SUM",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -359,20 +359,24 @@
     },
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumFlexibleLaw",
+    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumTransitionLaw",
     "normal_form": "exists eta>0: canonical signed centered pair-sum energy has directional O(1/[h log^(4+eta)(2h)]) loss on the active fourth-wavelet grid",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H4",
         "status": "open_research_leaf",
-        "name": "SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE",
-        "exact_target": "CriticalHighShellCenteredPairSumFlexibleLaw",
+        "name": "TRANSITION_SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE",
+        "exact_target": "CriticalHighShellCenteredPairSumTransitionLaw",
         "fixed_five_specialization": "CriticalHighShellCenteredPairSumLaw",
         "prime_donor": "PrimeConnectedFourthFlexibleLogSaving",
         "prime_normal_form": "exists delta>0: positive centered fourth cumulant <= X*l/log^(4+delta)(2X/l)",
         "transport": "higher-order positive sinc/B-spline bandlimited transport",
         "reason": "local reproduction requires any fourth-moment log exponent >4; exponent 4 is insufficient",
-        "fallback": "compact-Gevrey 5+delta donor"
+        "fallback": "compact-Gevrey 5+delta donor",
+        "full_target": "CriticalHighShellCenteredPairSumFlexibleLaw",
+        "published_long_range_port": "QuantitativeGowersLongRangePort",
+        "transition_zero_frequency_range": "X^(3/8-o(1)) < h < X^(1/2+o(1))",
+        "transition_prime_window_range": "X^(1/2-o(1)) < ell < X^(5/8+o(1))"
       },
       "face_sector": {
         "status": "conditional_donor_identified",

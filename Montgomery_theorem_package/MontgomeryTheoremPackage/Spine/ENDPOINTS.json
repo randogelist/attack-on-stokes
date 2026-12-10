@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.14.0",
+  "version": "3.15.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -140,9 +140,12 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthFlexibleBridge_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceEffectiveLI_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceSlackArithmetic_uncompiled.lean",
-      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceEffectiveLITransport_uncompiled.lean"
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceEffectiveLITransport_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellTransitionFrontier_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/QUANTITATIVE_GOWERS_LONG_RANGE.md",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreClassicalScalarLimits_uncompiled.lean"
     ],
-    "open_leaf": "WA07-H4_SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE",
+    "open_leaf": "WA07-H4_TRANSITION_SIGNED_CENTERED_PAIR_SUM",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -151,14 +154,14 @@
     "note": "Directional comparison only; unused reverse pressure bounds are not assumed.",
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumFlexibleLaw",
+    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumTransitionLaw",
     "normal_form": "canonical Bessel-vector Rayleigh quotient has directional o(scale) logarithmic loss on every active request",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H4",
         "status": "open_research_leaf",
-        "name": "SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE",
-        "exact_target": "CriticalHighShellCenteredPairSumFlexibleLaw",
+        "name": "TRANSITION_SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE",
+        "exact_target": "CriticalHighShellCenteredPairSumTransitionLaw",
         "real_connected_target": "CriticalHighShellFourthConnectedLaw",
         "carrier": "upperFourthWaveletPacket",
         "active_range": "upperFourthActive: h < exp(Y/2)*Y^2",
@@ -177,12 +180,17 @@
         ],
         "b_tier_derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_CONNECTED_FOURTH/B-Tier.txt",
         "fixed_five_specialization": "CriticalHighShellCenteredPairSumLaw",
-        "note": "The historical log^5 law is the eta=1 sufficient specialization; local reproduction only needs exponent strictly above 4.",
+        "note": "After the quantitative-Gowers theorem port, only the transition band remains a new upper research input.",
         "prime_donor": "PrimeConnectedFourthFlexibleLogSaving",
         "prime_normal_form": "exists delta>0: max(0,C4(X,l)) << X*l/log^(4+delta)(2X/l)",
         "prime_transport": "HIGH_ORDER_BANDLIMITED_PRIME_TRANSPORT: choose fixed sinc^(2m) kernel and alpha=delta/4",
         "compact_gevrey_fallback": "PrimeConnectedFourthLogSaving with exponent 5+delta",
-        "transport_reserve": "delta -> zero-side eta=3delta/4 in the paper parameter choice"
+        "transport_reserve": "delta -> zero-side eta=3delta/4 in the paper parameter choice",
+        "full_target": "CriticalHighShellCenteredPairSumFlexibleLaw",
+        "published_long_range_port": "QuantitativeGowersLongRangePort",
+        "published_long_range": "Teravainen 2026 quantitative U^4 for prime intervals ell >= X^(5/8+epsilon)",
+        "transition_zero_frequency_range": "X^(3/8-o(1)) < h < X^(1/2+o(1))",
+        "transition_prime_window_range": "X^(1/2-o(1)) < ell < X^(5/8+o(1))"
       },
       "face_sector": {
         "status": "conditional_donor_identified",
@@ -260,6 +268,9 @@
     "wa07_h4_flexible_wick_absorption": "prepared_source_theorem_body_uncompiled",
     "wa07_face_exact_eli_donor": "prepared_source_only_uncompiled",
     "wa07_face_slack_arithmetic": "prepared_source_theorem_bodies_uncompiled",
-    "wa07_face_eli_to_mgf": "literature_port_target_open"
+    "wa07_face_eli_to_mgf": "literature_port_target_open",
+    "wa07_h4_quantitative_gowers_long_range": "literature_port_target_open",
+    "wa07_h4_transition_only": "prepared_source_only_uncompiled",
+    "wa07_face_core_scalar_limits": "prepared_source_only_uncompiled"
   }
 }
