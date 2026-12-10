@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.23.0",
+  "version": "3.24.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -310,14 +310,22 @@
           }
         ],
         "structured_sign_free_donor": {
-          "name": "CriticalHighShellPairComplexityPowerSaving",
+          "name": "CriticalHighShellPairComplexityRHLogSaving",
           "status": "structured_sufficient_donor_open",
-          "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairComplexityPowerSaving_uncompiled.lean",
-          "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PAIR_COMPLEXITY_POWER_SAVING.md",
-          "complexity": "collision multiplicity + absolute off-diagonal Schur row",
-          "target": "C_pair(Y,h) <= C h^(1-delta) for some delta>0",
-          "consequence": "with classical square mass, theoremically implies CriticalHighShellExactPairDiniLaw",
-          "literature_boundary": "not supplied by current global zero additive-energy or ordinary zero-count estimates"
+          "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairComplexityRHSquareMass_uncompiled.lean",
+          "clean_target": "C_pair(Y,h) << h/log^(6+eta)(h) for some eta>0",
+          "borderline_target": "C_pair(Y,h) << h/[log^6(h)(log log h)^4]",
+          "support": "RH pair-correlation square mass V_h << log(h)/h",
+          "consequence": "theoremically implies CriticalHighShellExactPairDiniLaw after finite Schur and dyadic bridges",
+          "strength": "stronger than semantic signed Dini; weaker than the previous h/log^(8+eta) and power-saving structured donors"
+        },
+        "rh_pair_correlation_square_mass": {
+          "status": "classical_theorem_port_under_fixed_RH",
+          "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/RHPairCorrelationSquareMass_uncompiled.lean",
+          "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/RH_PAIR_CORRELATION_SQUARE_MASS.md",
+          "literature_statement": "sum distinct critical ordinates m_gamma^2 << T log T under RH",
+          "consequence": "CriticalHighShellRHPairCorrelationSquareMassLaw: V_h << log(h)/h",
+          "classification": "support_not_research"
         }
       },
       "face_sector": {
@@ -816,6 +824,9 @@
     "wa07_face_power_core_omitted_bridge": "prepared_source_theorem_bodies_uncompiled",
     "wa07_face_power_core_tail_reindex": "prepared_source_theorem_bodies_uncompiled",
     "wa07_h4_collision_multiplicity": "finite_energy_bound_prepared_source_uncompiled; dyadic_power_to_Dini_bridge_pending",
-    "wa07_h4_pair_complexity": "source_interface_prepared_uncompiled; finite Schur theorem and dyadic bridge pending"
+    "wa07_h4_pair_complexity": "source_interface_prepared_uncompiled; finite Schur theorem and dyadic bridge pending",
+    "wa07_h4_rh_pair_correlation_square_mass": "theorem_port_interface_prepared_uncompiled",
+    "wa07_h4_grouped_coefficient_identity": "prepared_theorem_body_uncompiled",
+    "wa07_h4_pair_complexity_rh_threshold": "source_interface_prepared_uncompiled"
   }
 }
