@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.25.0",
+  "version": "3.26.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -244,9 +244,11 @@
           "research_boundary": "Thin-core face LI removes exact pair collisions; only nonzero-frequency mixing remains."
         },
         "square_mass": {
-          "status": "theoremically_derived_from_existing_zero_count_support",
-          "theorem": "criticalZeroSupport_to_highShellSquareMass",
-          "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/SquareMassFromCriticalSupport_uncompiled.lean"
+          "status": "classical_multiplicity_aware_theorem_port_open",
+          "interface": "CriticalZeroSupportToHighShellSquareMass",
+          "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ZeroCountSquareMass_uncompiled.lean",
+          "derivation": "unit-shell multiplicity count O(log u) -> sum m_gamma^2 <= O(log^2 u) per unit bin -> square mass O(log^2 h/h)",
+          "correction": "Retires invalid distinct-coordinate count times multiplicity-free coefficient bound."
         }
       },
       "face_sector": {
@@ -360,6 +362,7 @@
       ],
       "support_content": [
         "ClassicalZeroCountPort",
+        "CriticalZeroSupportToHighShellSquareMass",
         "CriticalZeroSupportToFaceCoreLimits",
         "FlexibleFourthLocalReproductionPort",
         "FlexibleFourthSupToActualTailPort",
@@ -369,7 +372,8 @@
         "Li81SplineTwoFaceReceiver"
       ],
       "face_strength": "fixed coefficient budget M chosen only from requested defect epsilon; no N(T)-growing dual cutoff",
-      "note": "Support fields are theorem-port/reconnect obligations, not Montgomery research roots."
+      "note": "Support fields are theorem-port/reconnect obligations, not Montgomery research roots.",
+      "multiplicity_note": "H4 wavelet coordinates are distinct ordinates with analytic multiplicity absorbed into coefficients; grouped square mass requires unit-shell multiplicity-square control, not distinct-coordinate count times O(1/h)^2."
     }
   },
   "active_chain": [
@@ -443,6 +447,8 @@
     "wa07_actual_core_reduced_capstone": "prepared_source_theorem_body_uncompiled",
     "wa07_face_chen_bounded_law": "prepared_source_only_uncompiled",
     "wa07_face_chen_receiver": "prepared_source_theorem_body_uncompiled",
-    "wa07_actual_chen_reduced_capstone": "prepared_source_theorem_body_uncompiled"
+    "wa07_actual_chen_reduced_capstone": "prepared_source_theorem_body_uncompiled",
+    "wa07_h4_square_mass": "multiplicity_aware_classical_port_explicit",
+    "wa07_h4_old_distinct_count_square_mass": "retired_invalid_after_multiplicity_grouping"
   }
 }
