@@ -41,6 +41,13 @@ def CriticalHighShellCoefficientBound : Prop :=
         |((upperFourthWaveletPacket Y shell).coefficient i).sine| ≤
           C / (1 + upperShellHeight Y shell)
 
+/-- The explicit cubic-spline wavelet supplies the coefficient bound. -/
+theorem criticalHighShellCoefficientBound :
+    CriticalHighShellCoefficientBound := by
+  refine ⟨20, by norm_num, 1, ?_⟩
+  intro Y shell hY _hActive i
+  exact upperFourthWavelet_coefficient_abs_le Y shell hY i
+
 /--
 The coarse packet count and O(1/h) coefficient bound imply the square-mass
 law required by the connected-fourth receiver.
@@ -99,3 +106,13 @@ theorem packetCount_coefficientBound_to_squareMass
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
 end MontgomeryTheoremPackage
+
+/--
+Consequently the only classical input needed for square mass is the coarse
+packet-count law.
+-/
+theorem packetCount_to_squareMass
+    (hCount : CriticalHighShellPacketCountLaw) :
+    CriticalHighShellSquareMassLaw :=
+  packetCount_coefficientBound_to_squareMass
+    hCount criticalHighShellCoefficientBound
