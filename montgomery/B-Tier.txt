@@ -2998,3 +2998,120 @@ rather than introducing unnecessary extended-real liminf/supremum machinery.
 
 Canonical derivation:
   WA07_SINGLE_SCALAR_DEFECT.md.
+
+
+======================================================================
+23. WA07 HYBRID SPARSE FACE FRONTIER
+======================================================================
+
+A literature recheck sharpens the sparse face route materially.
+
+Gonek--Montgomery, Kronecker's approximation theorem, Theorem 5.1, gives for
+positive weights w_n and coordinate budgets M_n, provided the bounded-mode
+frequency gap delta is positive,
+
+  sum_n w_n ||lambda_n t-alpha_n||^2
+    <=
+      (pi^2/16) sum_n w_n/M_n^2
+      +
+      (1/(2 T delta)) sum_n w_n
+
+inside every interval of length T>=1/delta.
+
+The localization term is DIMENSION-FREE: there is no M^N multiplier.
+
+After lambda_gamma=gamma/(2pi) and the elementary quarter-face defect
+conversion, a conservative WA07 form is
+
+  core defect
+    <=
+      2*omittedMass
+      +
+      (pi^4/8) sum_retained w_gamma/B_gamma^2
+      +
+      2*pi^3 * retainedMass/(Y_face*Delta).
+
+This motivates the bounded-independent sparse branch
+
+  FaceCoreSparseGMWitness
+
+and the cofinal law
+
+  CanonicalFaceCoreSparseIndependentGMScalarLaw.
+
+Its arithmetic price is that the retained coordinates have NO exact nonzero
+relation inside the selected finite budget box:
+
+  every nonzero B-supported integer mode has
+    |sum k_gamma gamma| >= Delta > 0.
+
+No quarter-compatibility clause is needed in this branch.
+
+COMPATIBLE-DEPENDENCY FALLBACK
+
+The Chen branch remains useful when the retained coordinate set contains exact
+bounded relations. Those relations are permitted provided
+
+  sum k_gamma is divisible by four,
+
+so the target quarter phase respects the relation.
+
+The current project reconstruction of that branch uses the compatible sparse
+cost with its localization entropy factor. It should be viewed as the
+DEPENDENCY-TOLERANT FALLBACK, not as the intrinsic cost of Kronecker
+localization.
+
+HYBRID LAW
+
+The sharpest prepared face statement is now
+
+  CanonicalFaceCoreSparseHybridScalarLaw.
+
+For every requested tolerance, after choosing one critical-time slack, at
+arbitrarily large heights the proof may choose EITHER:
+
+  GM branch:
+    sparse bounded-independent retained set
+    + dimension-free localized weighted theorem;
+
+OR
+
+  Chen branch:
+    sparse retained set with compatible exact relations
+    + dependent theorem reconstruction.
+
+The branch may vary from one selected height to another.
+
+Both pure mechanisms theoremically imply the hybrid law, so the hybrid law is
+strictly no stronger than either one globally.
+
+The prepared receiver is
+
+  sparseHybrid_to_cofinalHeightRecurrence,
+
+and the corresponding actual-zeta capstone is
+
+  ACTUAL_MONTGOMERY_FROM_HYBRID_SCALAR_WA07.
+
+Thus the current sharp research content is
+
+  upper:
+    CriticalHighShellCanonicalDiniRatioLaw;
+
+  face:
+    CanonicalFaceCoreSparseHybridScalarLaw.
+
+This supersedes the product-entropy sparse face formulation as the preferred
+prepared face frontier.
+
+THEOREM-PORT BOUNDARY
+
+The Gonek--Montgomery independent/bounded-gap branch is directly calibrated by
+their published Theorem 5.1.
+
+The weighted + dependent + localized Chen branch remains a proof-reconstruction
+target assembled from Chen's extended dependency theorem, localized
+trigonometric arguments and the weighted observable. It is support, not a new
+Montgomery arithmetic root.
+
+No native work pass is claimed for the new source.
