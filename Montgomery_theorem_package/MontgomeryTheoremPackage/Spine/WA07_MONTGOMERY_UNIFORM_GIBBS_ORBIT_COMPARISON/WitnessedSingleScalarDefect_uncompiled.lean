@@ -118,6 +118,84 @@ theorem wa07DiagonalPrecision_tendsto_zero :
   simpa [wa07DiagonalPrecision] using
     (tendsto_one_div_add_atTop_nhds_zero_nat (k := 1))
 
+
+/-- One selected face witness for the canonical diagonal precision. -/
+structure WA07FaceDiagonalWitness
+    (n : ℕ) where
+  slack : ℕ
+  slack_ge : n ≤ slack
+  height : ℕ
+  height_ge : n ≤ height
+  active : positiveFaceActive height
+  witness :
+    FaceCoreSparseGMWitness slack height (wa07DiagonalPrecision n) ∨
+      FaceCoreSparseChenWitness slack height (wa07DiagonalPrecision n)
+
+/-- Choose one face witness at diagonal precision 1/(n+1). -/
+noncomputable def faceDiagonalWitnessOf
+    (hFace : CanonicalFaceCoreSparseHybridScalarLaw)
+    (n : ℕ) :
+    WA07FaceDiagonalWitness n := by
+  obtain ⟨slack, hslack, hH⟩ :=
+    hFace n (wa07DiagonalPrecision n) (wa07DiagonalPrecision_pos n)
+  obtain ⟨H, hHn, hActive, hWitness⟩ := hH n
+  exact
+    { slack := slack
+      slack_ge := hslack
+      height := H
+      height_ge := hHn
+      active := hActive
+      witness := hWitness }
+
+/-- Choose one upper threshold at diagonal precision 1/(n+1). -/
+noncomputable def upperDiagonalThresholdOf
+    (hUpper : CriticalHighShellCanonicalDiniRatioLaw)
+    (n : ℕ) : ℕ :=
+  Classical.choose
+    (hUpper (wa07DiagonalPrecision n) (wa07DiagonalPrecision_pos n))
+
+theorem upperDiagonalThresholdOf_spec
+    (hUpper : CriticalHighShellCanonicalDiniRatioLaw)
+    (n Y : ℕ)
+    (hY : upperDiagonalThresholdOf hUpper n ≤ Y) :
+    upperCanonicalDiniRatio Y ≤ wa07DiagonalPrecision n := by
+  exact
+    (Classical.choose_spec
+      (hUpper (wa07DiagonalPrecision n) (wa07DiagonalPrecision_pos n)))
+      Y hY
+
+/--
+The current sharp upper + hybrid face laws can be diagonalized into one
+witnessed vanishing scalar defect sequence.
+-/
+noncomputable def witnessedSingleScalarOfSectorLaws
+    (hUpper : CriticalHighShellCanonicalDiniRatioLaw)
+    (hFace : CanonicalFaceCoreSparseHybridScalarLaw) :
+    WA07WitnessedSingleScalarDefect where
+  defect := wa07DiagonalPrecision
+  defect_nonneg := fun n => (wa07DiagonalPrecision_pos n).le
+  defect_tendsto_zero := wa07DiagonalPrecision_tendsto_zero
+  upperThreshold := upperDiagonalThresholdOf hUpper
+  upper_tail := fun n Y hY =>
+    upperDiagonalThresholdOf_spec hUpper n Y hY
+  faceSlack := fun n => (faceDiagonalWitnessOf hFace n).slack
+  faceSlack_ge := fun n => (faceDiagonalWitnessOf hFace n).slack_ge
+  faceHeight := fun n => (faceDiagonalWitnessOf hFace n).height
+  faceHeight_ge := fun n => (faceDiagonalWitnessOf hFace n).height_ge
+  faceActive := fun n => (faceDiagonalWitnessOf hFace n).active
+  faceWitness := fun n => (faceDiagonalWitnessOf hFace n).witness
+
+/-- Exact quantifier-level equivalence with the current sharp two-sector form. -/
+theorem witnessedSingleScalarLaw_iff_sectorLaws :
+    WA07WitnessedSingleScalarLaw ↔
+      CriticalHighShellCanonicalDiniRatioLaw ∧
+        CanonicalFaceCoreSparseHybridScalarLaw := by
+  constructor
+  · rintro ⟨W⟩
+    exact witnessedSingleScalar_to_researchContent W
+  · rintro ⟨hUpper, hFace⟩
+    exact ⟨witnessedSingleScalarOfSectorLaws hUpper hFace⟩
+
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
 end MontgomeryTheoremPackage
