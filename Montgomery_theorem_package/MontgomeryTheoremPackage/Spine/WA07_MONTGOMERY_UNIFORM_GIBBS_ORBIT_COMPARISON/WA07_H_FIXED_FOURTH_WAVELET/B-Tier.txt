@@ -45,6 +45,15 @@ uniformly for the canonical dyadic grid
 
   H=log log X <= h < sqrt(X) (log X)^2.
 
+The live source now encodes this as
+
+  upperFourthActive Y shell :
+    h < exp(Y/2) Y^2,
+
+with the harmless shifted block variable Y=upperBlockY.  This is the Li_105
+local terminal.  The older Li_84 terminal h<exp(Y)Y^4 is not an H4
+research requirement.
+
 Then
 
   sup_(J_X)|D_h|
@@ -84,19 +93,23 @@ This is now the preferred high-shell/upper research leaf.
 4. ARITHMETIC NORMAL FORM
 -------------------------
 The fourth power expansion contains only a centered four-point correlation.
-After the already-derived prime-window transport, a sufficient conventional
-arithmetic statement is the Li_108 p=4 specialization:
+After the already-derived prime-window transport, the sharper Li_108 p=4
+specialization gives the sufficient conventional arithmetic statement
 
   A_4(X,ell)
-    <= C X * ell / log^(5+a+eps)(2X/ell),
+    <= C X * ell / log^(4+a+eps)(2X/ell),
 
 for any fixed a>1, uniformly in the registered moving length range
 
   X^(1/10) <= ell <= C0 X/log log X.
 
-Equivalently, one may target the connected fourth-cumulant receiver already
-isolated in Li_103, with the additional logarithmic saving needed in the
-transition range.
+Since a can be chosen arbitrarily close to one, it is enough to target the
+positive connected fourth cumulant at
+
+  max(0,C4(X,ell))
+    << X*ell / log^(5+delta)(2X/ell)
+
+for one fixed delta>0.  This is the current prime-side normal form.
 
 Thus the moving-order O(log X) Master correlation problem is not required by
 the strongest current upper route.
@@ -158,3 +171,39 @@ No implication in the reverse direction is claimed.
 This is a B-Tier derivation.  The fixed fourth-moment saving is not proved.
 No native work pass, final certification, database admission, theorem-binary
 publication, or unconditional Montgomery claim follows.
+
+
+9. LIVE SOURCE CARRIER
+----------------------
+The active source carrier is no longer the old sharp shell.
+
+  BandlimitedWavelet_uncompiled.lean
+    upperBandlimitedMultiplier
+    upperBandlimitedWaveletMultiplier
+    upperFourthTerminalHeight
+    upperFourthActive
+    upperFourthWaveletPacket.
+
+The explicit multiplier is a normalized centered cubic B-spline in frequency;
+the wavelet multiplier is m(v/2)-m(v).  Its theoremic profile obligations are
+compact support, nonnegativity/boundedness of m, and quadratic vanishing of the
+wavelet at the origin.
+
+HighShellFourthMoment_uncompiled.lean and
+HighShellFourthCorrelation_uncompiled.lean now consume this carrier.
+
+10. CURRENT RESEARCH NORMAL FORM
+--------------------------------
+The active zero-side leaf is
+
+  CriticalHighShellFourthConnectedLaw,
+
+and the closer pair-sum donor is
+
+  CriticalHighShellCenteredPairSumLaw.
+
+The older
+
+  CriticalHighShellOffDiagonalLaw
+
+with k_h~log(Yh) is retained only as a stronger historical donor.
