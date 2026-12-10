@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-montgomery-endpoints-v1",
-  "version": "2.9.0",
+  "version": "2.10.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
@@ -360,7 +360,7 @@
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
     "equivalent_open_leaf": "CriticalHighShellCenteredPairSumDiniLaw + CanonicalFaceCoreDiagonalCofinalSmallDivisor",
-    "normal_form": "One Dini-small fixed-fourth signed upper law plus a joint cofinal slack-and-budget quarter-compatible thin-core face small-divisor law.",
+    "normal_form": "Exact upper Dini threshold plus joint cofinal slack-and-budget quarter-compatible thin-core small-divisor law.",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H4",
@@ -423,6 +423,12 @@
     "upper_abstract_threshold": "dyadic fourth-root shell budget=o((log H)^2)",
     "sharp_reduced_capstone": "ACTUAL_MONTGOMERY_FROM_DINI_DIAGONAL_WA07",
     "upper_exact_threshold": "dyadic fourth-root shell budget=o((log H)^2)",
-    "sharp_reduced_capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryDiniDiagonalCapstone_uncompiled.lean"
+    "sharp_reduced_capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryDiniDiagonalCapstone_uncompiled.lean",
+    "theoremic_reductions": [
+      "upperFourthTerminalIndexExists",
+      "faceLowerCriticalScaleCalibrationCofinal",
+      "faceNegativeTripleCriticalScaleCalibrationCofinal",
+      "chenFixedBudgetErrorAntitone"
+    ]
   }
 }
