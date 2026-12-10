@@ -1,0 +1,466 @@
+UNIFIED LANGLANDS–ARITHMETIC HYPOTHESIS (ULAH)
+================================================
+Indexed B-Tier assembly proposal and Herglotz witness normal form
+Version: 1.0 | Branch: main | Date: 2026-12-10
+Target: UNIFIED_LANGLANDS_ARITHMETIC_HYPOTHESIS
+Status: CONDITIONAL_ON_PAPER_DERIVATION / NATIVE_FORMALIZATION_OPEN
+
+0. FROZEN SCOPE AND SOURCE BINDINGS
+-----------------------------------
+The frozen definition in FROZEN_DEFINITION.txt is unchanged:
+
+    ULAH(U,A,G) := MASTER_CONJECTURE(U) ∧ ULRH(U,A,G).
+
+Here ULRH(U,A,G) := Z(U) ∧ R(U,A,G) ∧ F(G), where Z is Universal RH,
+R is universal automorphic realization and F is universal functoriality,
+with the exact scope of ../UniversalLanglandsRH/B-Tier.txt.
+
+U, the arithmetic registry A, the genuine automorphic registry G, and the
+admissible transfer tasks are fixed before any conjectural hypothesis.
+An old Master or URH hypothesis on a smaller family is not lifted to U.
+
+Source baseline: randogelist/attack-on-stokes@
+120e16027559ac1da91ce768b49190cca8cca1f6.
+Master is the exact V40 single-Herglotz proposition, not an altered
+conjecture. The independent RE_DEDEKIND_RH research theory is not an
+input to this proposal. Its native evidence remains unchanged.
+No new axiom, new project goal, provider pin, or Lean execution.
+
+1. EXISTING MASTER COORDINATES
+-------------------------------
+ULAH-D01 / ULAH-AX01 (RETAINED STREAMS).
+
+Let AX be the fixed NATIVE_CAYLEY_MINIMAL_AX_INPUTS.
+Use the actual existing real sequences
+
+    p(r,k) = packedMoment U AX r k,
+    b(k)   = packedTarget U AX k
+
+from ProviderFreeSingleHerglotzV40_uncompiled.lean.
+For k=4m+j, j=0,1,2,3, the streams are:
+
+    0  universal zero-line defect
+    1  sharp one-point reconstruction defect
+    2  quantitative affine correlations
+    3  all-range Goldbach weighted positivity.
+
+The source V39 reduction reconstructs affine-tail positivity and the
+twin-prime sector from the affine correlation sector using the native
+singular-series and prime-power stripping receivers. Its full equivalence
+remains subject to a matching native work check. This proposal preserves
+the literal p,b sequences instead of replacing their arithmetic content.
+
+With q(x)=x/(1+|x|), w_k=2^(-k), the existing Master V40 profile is
+
+    H_M(r,z) = sum_(k>=0) w_k(1+q(p(r,k)))/(k-z),
+    H_M(*,z) = sum_(k>=0) w_k(1+q(b(k)))/(k-z).
+
+Its root is convergence for every Im(z)>0. Sections 4–5 below give the
+general elementary proof that this is equivalent to coordinatewise
+convergence. Thus no full six-sector semantic reduction is required to
+establish the new packing theorem at the literal V40 level.
+
+ULAH-AX02 (SHARED ZERO-LINE PROJECTION).
+
+The existing source definitions give p(r,0)=Delta_Z(U) and b(0)=0,
+where Delta_Z is the bounded supremum of clipped Cayley defects of
+the actual marked zeros. Therefore Master convergence forces
+Delta_Z(U)=0. The native Cayley structural identity and the definition
+of Delta_Z give Delta_Z(U)=0 iff Z(U).
+
+This is the on-paper source-level derivation of Master => URH on the
+same U; the corresponding V40 Lean receiver remains uncompiled.
+It justifies deleting the duplicated Z conjunct in the proposed
+normal form, not assuming any new spectral or arithmetic theorem.
+
+2. REALIZATION AND TRANSFER WITNESSES
+-------------------------------------
+ULAH-D02 (FIXED GLOBAL CANDIDATE SPACE).
+
+A candidate W consists of a realization component W_R and a transfer
+component W_F, selected once, before the limiting cutoff r.
+
+For realization, the data must refer to genuine arithmetic objects
+and genuine automorphic representations. For every intended arithmetic
+object, choose a candidate automorphic realization with the required
+base field, rank, unitary normalization and isobaric/cuspidal type,
+including the strong Artin and specified pure-motivic cases. Include
+the candidate occurrence and zero-readout maps into the same U.
+The domain must not be restricted to objects for which realization
+has already been proved.
+
+For functoriality, for every intended transfer task tau and every
+admissible input, choose an actual candidate output representation
+of the appropriate rank and structural type. Include symmetric powers,
+tensor products and the registered base-change/automorphic-induction
+tasks. All required local compatibilities must be tested. The
+candidates are not required to satisfy those compatibilities by
+definition; these are the discrepancies to be measured.
+
+The space of candidates may be empty. It is not asserted inhabited
+by a new axiom. Any structural readout that is part of the ULRH
+requirements must either be supplied as part of W, with its precise
+validity tests, or be derived by a separate theorem. Selecting a
+candidate is not proving that it works.
+
+ULAH-D03 (FAITHFUL EQUATION PRESENTATION).
+
+Fix two test systems T_R, T_F. Every test t has a finite level ell(t)
+in N and a nonnegative discrepancy e_t(W) in [0,1]. Allow arbitrary
+cardinality for either test system. The level is a means of exhaustion,
+not an assertion that the registries are countable.
+
+The exact fidelity requirement is
+
+    R(U,A,G) iff there exists W_R with all R-tests zero,
+    F(G)     iff there exists W_F with all F-tests zero.
+
+For a coupled presentation, replace these two lines by
+    R ∧ F iff there exists one W with all R- and F-tests zero.
+
+Use precisely the compatibility required in the frozen ULRH scope.
+Do not add a stronger naturality or coherence axiom under the same name.
+If an intended definition requires compatibility of choices across
+tasks, include these relations as additional tests rather than making
+independent per-task selections.
+
+Fidelity must be established through genuine arithmetic definitions.
+The abstract encoding theorem below is unconditional for test systems
+of this form. Its application to the entire ULAH conjecture remains
+conditional on this explicit fidelity obligation. In particular,
+the proposal does not construct the full genuine automorphic or motivic
+registry simply by naming a type.
+
+ULAH-AX03 (EXPLICIT LOCAL POLYNOMIAL TESTS).
+
+At an unramified finite place v, let q_v be its residue cardinality and
+A_v the unitary-normalized Satake class. A realization equality can be
+tested by coefficients of the polynomial
+
+    P_v(T)=det(I-T A_v).
+
+For actual candidates and actual arithmetic local polynomials, use
+coefficient errors min(1, |c_j - c'_j|), and test equality of the
+degrees and the normalization separately. This vanishes exactly when
+the polynomials agree, including multiplicities. It is a test of
+specific local data, not a truth-value encoding of the whole conjecture.
+
+For a symmetric power transfer of degree m, the expected local polynomial
+is that of Sym^m(A_v); for a tensor product transfer it is that of the
+tensor product of the input classes. At unramified places these are
+exact finite algebraic comparisons.
+
+For ramified or infinite places use the full required local parameter
+identification, including any monodromy and discrete data. Equality
+of standard Euler polynomials alone is not generally a faithful test
+of the full local parameter. Exact discrete structural equalities
+can be tested by 0 for equality and 1 for inequality; they are not
+substitutes for construction of the genuine representation.
+
+R must also supply conductor/shift agreement, the required analytic
+continuation and completion readouts, and genuine registry completeness.
+Under the analytic inputs in the ULRH proposal, equality of all local
+factors in a common right half-plane of absolute convergence and
+uniqueness of meromorphic continuation give the corresponding global
+equality. Verify all places, not only almost all places. Gamma
+cancellation and pole conventions require their own exact readouts.
+
+The unramified polynomial receiver is concrete. A complete faithful
+realization of the R/F test systems over the entire frozen scope is
+an open arithmetic construction, recorded in WA01–04 below.
+
+3. SUPREMAL DISCREPANCY STREAMS
+--------------------------------
+ULAH-D04. For X in {R,F} set
+
+    D_X(r,W) = sup({0} union
+                   { e_t(W) : t in T_X and ell(t) <= r }).
+
+These suprema exist in [0,1]. Including zero handles an empty stage.
+For every W they are nondecreasing in r. Every actual test appears at
+some finite level; the tests at each level need not be finite.
+
+ULAH-AX04 (EXACT DEFECT CLOSURE).
+For a FIXED W,
+
+    D_X(r,W) -> 0 as r -> infinity
+       iff for every t in T_X, e_t(W)=0.
+
+Proof. If e_t(W)>0, then D_X(r,W)>=e_t(W) for every r>=ell(t), which
+precludes convergence to zero. Conversely, if all tests vanish, every
+supremum is zero. No compactness, countable enumeration of all arithmetic
+objects, or uniform tail approximation of witnesses is needed.
+
+This argument is deliberately global. The supremum over all tasks may
+not be computable. It is not advertised as a finite arithmetic algorithm.
+
+4. SIX-SECTOR PACKING
+----------------------
+ULAH-D05 / ULAH-AX05 (MERGED COORDINATES).
+
+Define the sequences a(r,n;W) and c(n) for n=6m+j:
+
+    j=0,1,2,3:
+      a(r,6m+j;W) := p(r,4m+j)
+      c(6m+j)     := b(4m+j)
+
+    j=4:
+      a(r,6m+4;W) := D_R(r+m,W)
+      c(6m+4)     := 0
+
+    j=5:
+      a(r,6m+5;W) := D_F(r+m,W)
+      c(6m+5)     := 0.
+
+The first four streams are literally the existing Master streams.
+The last two add the actual realization and transfer comparison
+defects. The same W is used for all r,m and all tests.
+
+For fixed W, coordinatewise a(r,n;W)->c(n) is equivalent to
+coordinatewise Master convergence AND vanishing of every R/F test.
+The forward implication reads the old coordinates and the two
+coordinates n=4,5; AX04 then gives every comparison. The reverse
+implication is immediate. The target sequence does not depend on W.
+
+5. THE EXACT ANALYTIC PACKING THEOREM
+-------------------------------------
+ULAH-D06. Set
+    q(x)=x/(1+|x|), w_n=2^(-n),
+    M(r,n;W)=w_n(1+q(a(r,n;W))),
+    M_*(n)=w_n(1+q(c(n))).
+
+For Im(z)>0 define
+
+    H_r(z;W) = sum_(n>=0) M(r,n;W)/(n-z),
+    H_*(z)   = sum_(n>=0) M_*(n)/(n-z).
+
+ULAH-AX06 (GENUINE HERGLOTZ PROFILES).
+For every real coordinate x, |q(x)|<1, so 0<M(r,n;W)<2w_n
+and the same bound holds for M_*. Their total masses are at most 4.
+For Im(z)>=delta>0, the nth summand has norm at most
+2w_n/delta. Hence the sums converge absolutely and locally uniformly;
+the profiles are holomorphic in the upper half-plane and have
+positive imaginary part because each atom is positive and
+Im(1/(n-z))=Im(z)/|n-z|^2>0.
+
+ULAH-AX07 (COORDINATE CONVERGENCE TO PROFILE CONVERGENCE).
+Suppose all a(r,n;W) converge to c(n). Continuity of q gives mass
+convergence for each n. The mass bound gives a common summable
+dominating sequence 2w_n for the absolute differences. Thus
+
+    sum_n |M(r,n;W)-M_*(n)| -> 0.
+
+On every compact subset K of the upper half-plane, with
+delta=min_(z in K) Im(z)>0,
+
+    sup_(z in K) |H_r(z;W)-H_*(z)|
+      <= delta^(-1) sum_n |M(r,n;W)-M_*(n)| -> 0.
+
+This proves locally uniform convergence, stronger than the original
+pointwise interior law.
+
+ULAH-AX08 (POISSON ATOM READOUT).
+For k in N and y>0,
+
+    y Im H_r(k+iy;W)
+     = M(r,k;W)
+       + sum_(n≠k) M(r,n;W) y^2/((n-k)^2+y^2).
+
+Since distinct integer atoms have distance at least 1, the second
+term is between 0 and 4y^2. The same holds for the target. Subtraction
+therefore gives the sharper leakage estimate
+
+    |M(r,k;W)-M_*(k)|
+      <= y |H_r(k+iy;W)-H_*(k+iy)| + 4y^2.           (1)
+
+The error is 4y^2, not 8y^2, because both leakage terms lie in the same
+interval [0,4y^2].
+
+ULAH-AX09 (COUNTABLE INTERIOR SAMPLING EQUIVALENCE).
+Suppose H_r(k+i/j;W)->H_*(k+i/j) for every k>=0 and integer j>=1.
+For fixed k,j, apply (1) with y=1/j and let r->infinity, giving
+
+    limsup_r |M(r,k;W)-M_*(k)| <= 4/j^2.
+
+Let j->infinity. This proves convergence of each mass. Divide by the
+positive w_k and use the inverse q^(-1)(u)=u/(1-|u|) on (-1,1);
+it is continuous at q(c(k)). Every original coordinate converges.
+Combining AX07–09 proves the equivalence of:
+  (i) all real-coordinate limits;
+  (ii) the profile limit at the countable set {k+i/j};
+  (iii) the profile limit throughout the upper half-plane;
+  (iv) locally uniform convergence in the upper half-plane.
+
+This is an elementary on-paper theorem for arbitrary real sequences.
+It does not use ULAH, RH, an admitted realization theorem, or the
+semantic Master normal form. It extends the existing normalized
+Herglotz and Poisson readout construction in the literal V40 source.
+
+ULAH-AX10 (QUANTITATIVE REALIZATION RECEIVER).
+At k=4 or 5 the target coordinate is zero. The actual discrepancy
+D lies in [0,1], where q(D)>=D/2. From (1),
+
+    D_R(r,W) <= 32 (y|H_r(4+iy;W)-H_*(4+iy)| + 4y^2),
+    D_F(r,W) <= 64 (y|H_r(5+iy;W)-H_*(5+iy)| + 4y^2).
+
+These estimates control every corresponding test through level r.
+They exhibit a quantitative arithmetic readout, not just an abstract
+truth encoding. They do not make the suprema or profiles computable.
+
+6. SINGLE HERGLOTZ WITNESS NORMAL FORM
+---------------------------------------
+ULAH-AX11 (WITNESS NORMAL FORM, MAIN PROPOSED THEOREM).
+
+For a faithful equation presentation of the fixed ULRH registries,
+and the exact existing V40 Master zero-line coordinate identity,
+
+    ULAH(U,A,G)
+      iff exists ONE W such that
+          for every z with Im(z)>0,
+              H_r(z;W) -> H_*(z).
+
+Equivalently, the profile law need only be imposed on {k+i/j}.
+One can also replace it by locally uniform convergence.
+
+Proof, forward: ULAH gives the literal Master root, Z, R and F.
+Fidelity supplies a fixed W satisfying all comparisons (classical
+choice where necessary). AX04 and AX05 give all packed coordinate
+limits; AX06–09 yield the profile law.
+
+Proof, reverse: AX08–09 recover every packed coordinate limit.
+AX05 recovers the literal Master root and both exact test systems.
+AX04 and fidelity yield R and F. AX02 gives Z on the same U.
+Therefore Master ∧ (Z ∧ R ∧ F), exactly the frozen ULAH, follows.
+
+The generic encoding equivalence is derived here on paper. The
+arithmetic test-system fidelity and native verification remain open.
+This is a fixed-witness single analytic normal form, not yet a
+provider-free single Herglotz law with no existential witness data.
+
+7. THE REMAINING GLOBALIZATION OBSTRUCTION
+-------------------------------------------
+ULAH-AX12 (WHY LOCAL APPROXIMATION IS NOT GLOBAL REALIZATION).
+
+Let W=N, let tests be indexed by k>=1, and set e_k(w)=1 if w<k,
+otherwise 0, with ell(k)=k. Then D(r,w)=0 whenever w>=r. Hence
+
+    lim_r inf_w D(r,w)=0,
+
+although no one finite w makes every test zero. Allowing w=w_r to
+change with r destroys the reverse implication of AX11.
+
+There is also a nonattainment obstruction even without exhaustion:
+D(w)=1/(w+1) has infimum zero but no zero in W=N.
+Neither an infimum-zero law nor local solvability proves existence
+of a genuine globally compatible automorphic representation.
+
+ULAH-AX13 (COMPACTNESS SUFFICIENT FOR WITNESS ELIMINATION).
+
+This is an abstract conditional theorem, not an assumed property of
+the genuine arithmetic candidate spaces. Suppose W is nonempty
+compact, the test indices and levels are fixed, and each
+e_t: W->[0,1] is lower semicontinuous. Put
+    D(r,w)=max(D_R(r,w),D_F(r,w)).
+It is lower semicontinuous as a supremum of lower semicontinuous
+functions, and nondecreasing in r.
+
+If lim_r inf_(w in W) D(r,w)=0, then each infimum equals zero.
+Compactness gives an attained minimum at each level. The sets
+C_r={w : D(r,w)=0} are nonempty closed and nested, hence have
+a common point. That point passes every test. Conversely, a common
+zero makes all the infima zero.
+
+Thus compactness and closed exact local/global compatibility
+would permit elimination of the moving-candidate obstruction.
+No such compactness of the genuine automorphic realization space
+is claimed. Compactness of a space of local parameters alone is not
+enough: the limiting object must remain a genuine global candidate.
+An alternative attainment or positive-separation theorem may supply
+the same missing global step.
+
+8. DOWNWARD ASSEMBLY AND AXIOM INDEPENDENCE
+-------------------------------------------
+ULAH-AX14. Projection of the frozen conjunction yields Master and
+ULRH separately. With their exact receiving interfaces, the first
+provides the spectral and prime-arithmetic consequences; the second
+provides the RH family, reciprocity and functoriality consequences.
+Retain the arithmetic hypotheses of the existing ULRH B-Tier
+derivations, including classical analytic and factorization inputs.
+
+The downstream target includes:
+ - the full literal/represented RH-family record with genuine coverage;
+ - sharp AHVRPNT, affine Hardy–Littlewood, Dickson, twin primes,
+   and all-range Strong Goldbach;
+ - strong Artin and Artin holomorphy for nontrivial irreducibles;
+ - the specified normalized pure-motivic RH;
+ - generalized Ramanujan at covered unramified finite places;
+ - the separate spherical archimedean receiver and Selberg 1/4.
+
+No implication from finite-place Ramanujan alone to Selberg 1/4,
+nor from URH alone to prime correlations, is asserted. The
+Montgomery sharp extremal constant and general mixed-motivic
+statements are not added as implied endpoints.
+
+The independent RE_DEDEKIND_RH and RHAX00–06 research declarations
+must not be used to manufacture the new ULAH root or its native
+receivers. Existing axiomatic theorems retain their original scope.
+The new ULRH arithmetic interfaces must derive the literal Dedekind
+endpoint and discharge the needed providers independently.
+
+9. EXACT FORMALIZATION FRONTIER
+--------------------------------
+ULAH-WA01: genuine full arithmetic and automorphic registries; fixed U
+           and exact occurrence, normalization and analytic readouts.
+ULAH-WA02: realization candidate types and faithful all-place tests;
+           strong Artin and the specified pure-motivic restrictions.
+ULAH-WA03: genuine transfer candidate types; symmetric-power, tensor,
+           base-change and automorphic-induction compatibility tests.
+ULAH-WA04: prove R/F fidelity in both directions, including exact
+           global realization, no missing tasks and no spurious zeros.
+ULAH-WA05: formalize bounded supremal defects and fixed-witness
+           convergence lemma AX04, allowing uncountable test types.
+ULAH-WA06: instantiate the existing encodedProfile receiver and six-way
+           packing, preserving the literal p,b source coordinates.
+ULAH-WA07: formalize countable interior sampling, local-uniform
+           convergence and quantitative realization readout AX09–10.
+ULAH-WA08: verify literal Master V40 zero-line projection and its
+           semantic/arithmetic receivers at the exact source.
+ULAH-WA09: assemble AX11 and independent downstream outputs; do not
+           import the admitted Dedekind research root as proof.
+ULAH-WA10: optional witness-free refinement; prove a genuine global
+           attainment theorem or the compactness hypotheses of AX13.
+           No promotion of local approximation to global existence.
+
+Proposed formal capstones:
+    SIX_STREAM_PROFILE_IFF_COORDINATES
+    FIXED_WITNESS_DEFECT_ZERO_IFF_ALL_TESTS
+    ULAH_IFF_SINGLE_HERGLOTZ_WITH_WITNESS
+    ULAH_GLOBALIZATION_OF_COMPACT_CANDIDATES
+    ULAH_DOWNSTREAM_ASSEMBLY
+
+Do not replace an open arithmetic interface with an axiom without
+explicit authorization. These are proposed declaration names, not
+claims that native Lean files or proofs already exist.
+
+10. SOURCE REFERENCES AND EVIDENCE BOUNDARY
+--------------------------------------------
+The_end_of_rh/UnifiedLanglandsArithmeticHypothesis/FROZEN_DEFINITION.txt
+The_end_of_rh/UniversalLanglandsRH/B-Tier.txt
+The_end_of_rh/Attachments/Master/V40.lean
+The_end_of_rh/Attachments/UniversalRH/FromMasterV40.lean
+sieg-und-heil/MasterPackage/ProviderFreeSingleHerglotzV40_uncompiled.lean
+sieg-und-heil/MasterPackage/ProviderFreeAtomicMasterV39_uncompiled.lean
+sieg-und-heil/MasterPackage/GlobalOnePointDefectV39_uncompiled.lean
+sieg-und-heil/MasterPackage/IndependentGlobalZeroDefectEdges_uncompiled.lean
+sieg-und-heil/MasterPackage/IndependentNormalizedHerglotzEdges_uncompiled.lean
+
+All above inspected at the source baseline in section 0. Existing
+V40 files explicitly remain uncompiled in the inspected source.
+Their prepared theorems are not independent native evidence.
+The present text adds on-paper packing, quantitative readout and
+globalization results; it proves neither the frozen ULAH conjecture
+nor the existence of genuine universal arithmetic witnesses.
+No external compilation or transitive axiom audit was performed.
+The provider revision and project macro goal remain unchanged.
+
+END OF B-TIER PROPOSAL
