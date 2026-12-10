@@ -220,6 +220,48 @@ def CriticalHighShellPairWickAbsorption : Prop :=
             (upperFourthLogWeight Y shell) ^ 5)
 
 /--
+The finite pair-sum expansion implies domination of the actual real fourth
+wavelet moment by the pair-sum Gram energy.
+-/
+theorem pairSumExpansion_to_dominatesRealFourth
+    (hExp : HighShellPairSumExpansionIdentity) :
+    HighShellPairSumDominatesRealFourth := by
+  intro Y shell
+  let B := upperBlockY Y
+  have hleft : B - 2 ≤ B + 2 := by linarith
+  have hRealCont :
+      Continuous (fun t : ℝ =>
+        |(upperFourthWaveletPacket Y shell).signal t| ^ 4) := by
+    fun_prop [FinitePhasePacket.signal]
+  have hComplexCont :
+      Continuous (fun t : ℝ =>
+        ‖upperFourthComplexSignal Y shell t‖ ^ 4) := by
+    unfold upperFourthComplexSignal
+    fun_prop
+  have hInt :
+      (∫ t in (B - 2)..(B + 2),
+          |(upperFourthWaveletPacket Y shell).signal t| ^ 4)
+        ≤
+      ∫ t in (B - 2)..(B + 2),
+          ‖upperFourthComplexSignal Y shell t‖ ^ 4 := by
+    apply intervalIntegral.integral_mono_on hleft
+      (hRealCont.intervalIntegrable _ _)
+      (hComplexCont.intervalIntegrable _ _)
+    intro t _
+    exact upperFourthWaveletFourth_le_pairNormSq Y shell t
+  have hAvg :
+      (⨍ t in (B - 2)..(B + 2),
+          |(upperFourthWaveletPacket Y shell).signal t| ^ 4)
+        ≤
+      ⨍ t in (B - 2)..(B + 2),
+          ‖upperFourthComplexSignal Y shell t‖ ^ 4 := by
+    rw [interval_average_eq_div, interval_average_eq_div]
+    exact div_le_div_of_nonneg_right hInt (by positivity)
+  unfold upperShellFourthMoment
+  dsimp [B] at hAvg ⊢
+  exact hAvg.trans_eq (hExp Y shell)
+
+/--
 The signed centered pair-sum law is sufficient for the real connected-fourth
 leaf once the finite Gram normalization and classical square-mass layer are
 supplied.  No further research input appears in this bridge.
