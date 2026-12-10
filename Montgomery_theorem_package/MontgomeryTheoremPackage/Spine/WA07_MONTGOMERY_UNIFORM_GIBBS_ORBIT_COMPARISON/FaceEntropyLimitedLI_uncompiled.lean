@@ -20,6 +20,18 @@ Fourier modes in an N(H)-dimensional product trigonometric localizer.
 structure FaceKroneckerSchedule (slack : ℕ) where
   cutoff : ℕ → ℕ
   cutoff_cofinal : Tendsto cutoff atTop atTop
+  /--
+  Effective localized Kronecker theorems require the relation cutoff to
+  dominate the phase-accuracy parameter times a logarithmic dimension factor.
+  Requiring Q/log(2+N) -> infinity leaves room to choose accuracy -> infinity.
+  -/
+  cutoff_over_log_dimension_atTop :
+    Tendsto
+      (fun H : ℕ =>
+        (cutoff H : ℝ) /
+          Real.log
+            (2 + (criticalZeroCoordinateCount (faceHeight H) : ℝ)))
+      atTop atTop
   entropy_ratio_zero :
     Tendsto
       (fun H : ℕ =>
@@ -31,9 +43,17 @@ structure FaceKroneckerSchedule (slack : ℕ) where
 /--
 Minimal finite-scale small-divisor law suggested by the direct Kronecker route.
 
-For each fixed slack, one may choose ANY unbounded coefficient cutoff whose
-Fourier entropy is negligible compared with the available log-time horizon.
-Only those integer relations need a quantitative lower bound.
+For each fixed slack, choose a coefficient cutoff Q(H) satisfying three
+conditions:
+
+  Q(H) -> infinity,
+  Q(H)/log(2+N(H)) -> infinity,
+  N(H) log(2Q(H)+1) = o(T^(faceTimeExponent slack)).
+
+The second condition is the effective-Kronecker accuracy requirement:
+localized quantitative Kronecker theorems need small-divisor control through
+coefficients of size roughly omega*log(N*omega) to reach phase accuracy
+1/omega.  Merely assuming an arbitrary unbounded Q(H) is not sufficient.
 -/
 def CanonicalFaceEntropyLimitedLI : Prop :=
   ∀ slack : ℕ,
@@ -66,6 +86,12 @@ def SquareRootFaceScheduleFacts : Prop :=
     Tendsto squareRootFaceCutoff atTop atTop ∧
     Tendsto
       (fun H : ℕ =>
+        (squareRootFaceCutoff H : ℝ) /
+          Real.log
+            (2 + (criticalZeroCoordinateCount (faceHeight H) : ℝ)))
+      atTop atTop ∧
+    Tendsto
+      (fun H : ℕ =>
         ((criticalZeroCoordinateCount (faceHeight H) : ℝ) *
             Real.log (2 * (squareRootFaceCutoff H : ℝ) + 1)) /
           Real.rpow (faceHeight H) (faceTimeExponent slack))
@@ -80,10 +106,11 @@ theorem slackFiniteScaleLI_to_entropyLimited
     (hSched : SquareRootFaceScheduleFacts) :
     CanonicalFaceEntropyLimitedLI := by
   intro slack
-  obtain ⟨hcofinal, hentropy⟩ := hSched slack
+  obtain ⟨hcofinal, haccuracy, hentropy⟩ := hSched slack
   let S : FaceKroneckerSchedule slack :=
     { cutoff := squareRootFaceCutoff
       cutoff_cofinal := hcofinal
+      cutoff_over_log_dimension_atTop := haccuracy
       entropy_ratio_zero := hentropy }
   obtain ⟨C, hC, hgap⟩ := hLI slack
   refine ⟨S, C, hC, 0, ?_⟩
