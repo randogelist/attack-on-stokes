@@ -3203,3 +3203,134 @@ equivalence with the optimized upper-Dini plus hybrid-face architecture.
 
 Evidence boundary: prepared source only; no new native work pass or final
 certification is claimed.
+
+======================================================================
+20. WA07 CANONICAL DIAGONAL ENDPOINT
+======================================================================
+
+The arbitrary vanishing scalar defect sequence from Section 19 is itself
+nonessential. Exact diagonalization fixes the tolerance once and for all:
+
+  delta_n := 1/(n+1).
+
+The preferred formal WA07 research endpoint is now
+
+  WA07CanonicalDiagonalLaw.
+
+A witness carries only finite thresholds and arithmetic witnesses.
+
+For each n:
+
+  UPPER
+    choose Y_n such that every Y>=Y_n satisfies
+
+      upperCanonicalDiniRatio(Y) <= 1/(n+1).
+
+  FACE
+    choose one fixed slack r_n>=n;
+    for every lower height H0 choose H>=H0 and one sparse hybrid witness
+    (dimension-free GM-independent or compatible Chen) with normalized cost
+
+      <= (1/(n+1)) * (faceLogScale H)^2.
+
+Prepared source proves the exact equivalences
+
+  WA07CanonicalDiagonalLaw
+  <->
+  WA07WitnessedSingleScalarLaw
+
+and
+
+  WA07CanonicalDiagonalLaw
+  <->
+  CriticalHighShellCanonicalDiniRatioLaw
+  AND
+  CanonicalFaceCoreSparseHybridScalarLaw.
+
+Thus the fixed precision sequence is not an extra assumption. It removes one
+inessential functional degree of freedom from the root.
+
+The actual-zeta capstone is
+
+  RH
+  + theorem-port support
+  + WA07CanonicalDiagonalLaw
+  -------------------------------------------------
+  MONTGOMERY_MAXIMAL_PNT,
+
+with source theorem
+
+  ACTUAL_MONTGOMERY_FROM_CANONICAL_DIAGONAL_LAW.
+
+The clean public source facade is
+
+  MontgomeryTheoremPackage.Spine.
+    WA07_MONTGOMERY_CANONICAL_DIAGONAL.Holds
+
+and its capstone
+
+  WA07_MONTGOMERY_CANONICAL_DIAGONAL.ACTUAL_MONTGOMERY_MAXIMAL_PNT.
+
+Historical WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON remains a
+compatibility namespace. The optimized semantic description is
+
+  WA07_MONTGOMERY_UNIFORM_CRITICAL_ORBIT_FUNCTIONAL_COMPARISON.
+
+Evidence status: exact source-level quantifier repackaging, PREPARED/UNCOMPILED.
+
+
+======================================================================
+21. MASS-CARRYING BOUNDED-INDEPENDENCE FACE DONOR
+======================================================================
+
+The dimension-free Gonek--Montgomery branch admits a transparent structured
+sufficient donor.
+
+Choose a sparse retained core and one common finite coefficient budget M.
+Let
+
+  m_omit = omitted reciprocal face mass,
+  m_ret  = retained reciprocal face mass,
+  Delta  = minimum nonzero bounded linear-form gap,
+  Y_face = critical face block length.
+
+For a common retained budget, prepared source proves the exact identity
+
+  GM_cost
+    =
+      2 m_omit
+      + (pi^4/(8 M^2)) m_ret
+      + (2 pi^3/(Y_face Delta)) m_ret.
+
+Hence the research content of this structured donor is only:
+
+  1. m_omit = o((log T)^2);
+
+  2. M can be chosen arbitrarily large but finite, so M^(-2) is as small as
+     required;
+
+  3. the retained coordinates are M-independent;
+
+  4. cofinally,
+
+       (Y_face Delta)^(-1) -> 0.
+
+The classical face-mass upper bound
+
+  m_ret <= C (log T)^2
+
+then converts these scalar losses directly into the hybrid sparse face law.
+
+Source definitions/theorem:
+
+  FaceMassCarryingIndependentWitness
+  CanonicalFaceMassCarryingIndependenceLaw
+  massCarryingIndependence_to_hybrid.
+
+This is a structured sufficient donor, not the semantic minimum. It is much
+weaker than full Linear Independence because it asks only for one selected
+mass-carrying finite subset, one finite coefficient budget at each requested
+precision, and a gap only large enough to beat the available critical block.
+
+The Best--Trudgian finite M-independence computations calibrate this donor but
+do not establish its cofinal mass/gap requirements.
