@@ -1,5 +1,6 @@
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceCoreProfiles_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.OrbitFunctionalCore_uncompiled
+import MontgomeryTheoremPackage.Spine.WA05_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE.SUB_PACKAGE_MAIN_uncompiled
 
 set_option autoImplicit false
 noncomputable section
@@ -104,6 +105,45 @@ def ProfileCofinalAIHToSharpFaceHit : Prop :=
                 t < 2 * faceBlockY slack H + 1 ∧
                 (positiveFaceWeightedPacket H).positiveDefect t ≤
                   ε * (faceLogScale H) ^ 2
+
+/--
+The sharp-hit literature port has exactly the quantifier structure of the
+minimal cofinal WA05 interface.
+-/
+theorem cofinalAIHSharpHit_to_WA05
+    (hTransport : ProfileCofinalAIHToSharpFaceHit)
+    {P : FaceCoreProfile}
+    (hAIH : CanonicalFaceProfileCofinalAIH P) :
+    WA05_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE.CofinalHolds := by
+  intro slack ε hε H₀
+  obtain ⟨H, hH₀, hActive, t, htlo, hthi, hdef⟩ :=
+    hTransport P hAIH slack ε hε H₀
+  exact ⟨H, hH₀, hActive, t, htlo, hthi, hdef⟩
+
+/--
+Existential-root form: one admissible core profile with cofinal approximate
+independence is sufficient for the retained phase recurrence.
+-/
+theorem cofinalAIHRoot_to_WA05
+    (hTransport : ProfileCofinalAIHToSharpFaceHit)
+    (hRoot : CanonicalFaceCofinalAIHRoot) :
+    WA05_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE.CofinalHolds := by
+  rcases hRoot with ⟨P, hP⟩
+  exact cofinalAIHSharpHit_to_WA05 hTransport hP
+
+/--
+Safe stronger-provider chain: profile ELI -> AIH -> cofinal WA05.
+The two transport statements are kept explicit and are not hidden in the
+arithmetic donor.
+-/
+theorem profileELI_to_WA05
+    (hELItoAIH : ProfileCofinalELIToAIH)
+    (hAIHtoHit : ProfileCofinalAIHToSharpFaceHit)
+    {P : FaceCoreProfile}
+    (hELI : CanonicalFaceProfileCofinalEffectiveLI P) :
+    WA05_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE.CofinalHolds :=
+  cofinalAIHSharpHit_to_WA05 hAIHtoHit (hELItoAIH P hELI)
+
 
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
