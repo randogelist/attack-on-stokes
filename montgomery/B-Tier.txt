@@ -3525,3 +3525,139 @@ route, not the current semantic minimum.
 
 Evidence status: exact finite compatibility observation plus B-Tier
 dependency correction. No Montgomery closure or native evidence promotion.
+
+
+======================================================================
+24. WA07 PAIR-COMPLEXITY STRUCTURED UPPER DONOR
+======================================================================
+
+The sharp upper semantic leaf remains
+
+  CriticalHighShellCanonicalDiniRatioLaw
+
+equivalently
+
+  CriticalHighShellExactPairDiniLaw.
+
+A new structured sufficient route weakens global pair-sum rigidity while also
+offering a sign-free alternative for nonzero mixing.
+
+EXACT COLLISION MULTIPLICITY
+
+For one shell define
+
+  M_collision(Y,h)
+
+as the largest number of ordered zero pairs with one exact pair-sum frequency.
+
+Prepared finite source proves
+
+  ExactCollisionEnergy
+    <= M_collision(Y,h) * V_h^2,
+
+where V_h is the actual multiplicity-aware coefficient square mass.
+
+Thus Sidon rigidity, which gives M_collision<=2, is much stronger than needed.
+
+NONZERO SCHUR ROW
+
+For one pair P define the absolute off-diagonal row mass
+
+  L_P
+    =
+  sum_(Q:Lambda_Q!=Lambda_P)
+    |Re K_Y(Lambda_P-Lambda_Q)|.
+
+A shell may carry any explicit nonnegative row bound L_Schur satisfying
+
+  L_P <= L_Schur
+
+for every P.
+
+The finite Schur target is
+
+  |Mixing(Y,h)|
+    <= L_Schur * V_h^2.
+
+This discards center-phase signs and is therefore stronger than the semantic
+signed mixing law, but is a clean geometric sufficient condition.
+
+COMBINED PAIR COMPLEXITY
+
+Define a witness value
+
+  C_pair(Y,h)
+    =
+  M_collision(Y,h)+L_Schur(Y,h).
+
+Then, conditionally on the finite Schur inequality,
+
+  CenteredPairEnergy
+    <= C_pair(Y,h) V_h^2.
+
+The classical multiplicity-aware square-mass estimate gives
+
+  V_h << log^2(2h)/h.
+
+Therefore any fixed power saving
+
+  C_pair(Y,h) << h^(1-delta),
+  delta>0,
+
+implies shell Dini cost
+
+  << log(2h) h^(-delta/4).
+
+The active dyadic sum is geometrically convergent and in fact
+
+  O_delta(H^(-delta/4) log H)
+    = o((log H)^2).
+
+Hence the structured donor
+
+  CriticalHighShellPairComplexityPowerSaving
+
+is sufficient for the entire exact upper Dini leaf once the finite Schur
+algebra and dyadic asymptotic bridge are formalized.
+
+STRENGTH COMPARISON
+
+  pair-sum rigidity
+    -> bounded collision multiplicity;
+
+but pair-complexity power saving allows collision fibres to grow almost
+linearly in h.
+
+On the mixing side, pair-complexity power saving is stronger than signed Dini
+cancellation because it takes absolute kernel rows.
+
+So this is not the semantic minimum. Its value is that it converts WA07-H into
+one local additive-geometric statement about the pair-sum spectrum.
+
+LITERATURE BOUNDARY
+
+Ordinary zero counting gives only schematic local pair-sum row bounds of size
+
+  h * polylog h,
+
+not a fixed power saving below h.
+
+Global zero additive energy such as N*(1/2,T) controls the total quadruple
+count and does not bound the maximum exact fibre or maximum Schur row.
+
+Therefore current additive-energy technology does not close this donor.
+
+Prepared source:
+
+  PairCollisionMultiplicity_uncompiled.lean
+  PairMixingSchur_uncompiled.lean
+  PairComplexityPowerSaving_uncompiled.lean
+
+and derivations:
+
+  PAIR_COLLISION_MULTIPLICITY_DONOR.md
+  PAIR_MIXING_SCHUR_DONOR.md
+  PAIR_COMPLEXITY_POWER_SAVING.md.
+
+Evidence boundary: PREPARED SOURCE / B-TIER. No native work pass and no
+Montgomery closure is claimed.
