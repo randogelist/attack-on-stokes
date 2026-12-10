@@ -53,8 +53,14 @@ theorem TJ_RADIAL_CONCAVE : ConcaveOn ℝ (Ici (0 : ℝ)) tjRadialGap := by
   have hrs : r * s ≤ 1 := by
     simpa only [one_mul] using mul_le_mul hr1 hs1 hs.le zero_le_one
   change 2*s/(1+s)^2 ≤ 2*r/(1+r)^2
-  apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
-  nlinarith only [mul_nonneg (sub_nonneg.mpr hsr) (sub_nonneg.mpr hrs)]
+  have hds : 0 < (1+s)^2 := pow_pos (add_pos zero_lt_one hs) 2
+  have hdr : 0 < (1+r)^2 := pow_pos (add_pos zero_lt_one hr) 2
+  apply (div_le_div_iff₀ hds hdr).mpr
+  apply sub_nonneg.mp
+  calc
+    2*r*(1+s)^2 - 2*s*(1+r)^2 = 2*(r-s)*(1-r*s) := by ring
+    _ ≥ 0 := mul_nonneg (mul_nonneg (by norm_num) (sub_nonneg.mpr hsr))
+      (sub_nonneg.mpr hrs)
 
 theorem TJ_RADIAL_CHORD (L x : ℝ) (hL : 0 < L) (hx : 0 ≤ x) (hxL : x ≤ L) :
     (x/L) * tjRadialGap L ≤ tjRadialGap x := by
@@ -67,8 +73,8 @@ theorem TJ_RADIAL_CHORD (L x : ℝ) (hL : 0 < L) (hx : 0 ≤ x) (hxL : x ≤ L) 
   have hx' : (1-x/L) • (0:ℝ) + (x/L) • L = x := by
     simp only [smul_eq_mul, mul_zero, zero_add]
     field_simp [hL.ne'] <;> ring
-  rw [hx', h0, smul_zero, zero_add, smul_eq_mul] at hh
-  exact hh
+  rw [hx', h0] at hh
+  simpa only [smul_zero, zero_add, smul_eq_mul] using hh
 
 theorem TJ_RADIAL_LOG (p : ℝ) (hp : 0 < p) :
     tjRadialGap (Real.log p) = (p-1)/(p+1) := by
@@ -114,9 +120,8 @@ theorem TJ_DEPTH_SUM (S : SatakeDatum) (hc : tjUnitCentral S) :
   have hprod : (∏ i : Fin S.rank, ‖S.alpha i‖) = 1 := hc
   rw [hprod, Real.log_one] at hlog
   unfold tjDepth
-  rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul, ← hlog]
-  simp only [Finset.card_univ, Fintype.card_fin, sub_zero]
-  ring
+  rw [Finset.sum_sub_distrib, ← hlog]
+  simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, Fintype.card_fin, sub_zero] <;> ring
 
 theorem TJ_PAIR_DEPTH_SUM (S : SatakeDatum) (hc : tjUnitCentral S) :
     (∑ i : Fin S.rank, ∑ j : Fin S.rank, (tjDepth S i + tjDepth S j)) =
@@ -127,12 +132,12 @@ theorem TJ_PAIR_DEPTH_SUM (S : SatakeDatum) (hc : tjUnitCentral S) :
           ∑ j : Fin S.rank, tjDepth S j) := by
       apply Finset.sum_congr rfl
       intro i hi
-      rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,
+      simp only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,
         Finset.card_univ, Fintype.card_fin]
     _ = (S.rank : ℝ) * (∑ i : Fin S.rank, tjDepth S i) +
         (S.rank : ℝ) * (∑ j : Fin S.rank, tjDepth S j) := by
-      rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
-        nsmul_eq_mul, Finset.card_univ, Fintype.card_fin]
+      rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+      simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, Fintype.card_fin]
     _ = _ := by rw [TJ_DEPTH_SUM S hc] <;> ring
 
 theorem TJ_BETA_NORM (S : SatakeDatum) (i : Fin S.rank) :
@@ -150,8 +155,7 @@ theorem TJ_PAIR_NORM (S : SatakeDatum) (i j : Fin S.rank) :
     ‖tjPair S i j‖ = Real.exp (-(tjDepth S i + tjDepth S j)) := by
   unfold tjPair
   rw [norm_mul, Complex.norm_conj, TJ_BETA_NORM, TJ_BETA_NORM, ← Real.exp_add]
-  congr 1
-  ring
+  congr 1 <;> ring
 
 /-- Average of the literal pair-kernel quadratic forms, with normalization
 by the square of the packet rank. It is the quadratic form of the
@@ -213,8 +217,11 @@ theorem TJ_ARITHMETIC_PRIME_GAP (S : SatakeDatum)
       (tjDepth S i + tjDepth S j)*B) ≤
       ∑ i : Fin S.rank, ∑ j : Fin S.rank, tjGeometricForm (tjPair S i j) m a :=
     Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => hpair i j))
-  simp_rw [← Finset.sum_mul] at hsum
-  rw [TJ_PAIR_DEPTH_SUM S hc] at hsum
+  have hfactor :
+      (∑ i : Fin S.rank, ∑ j : Fin S.rank, (tjDepth S i + tjDepth S j)*B) =
+        (∑ i : Fin S.rank, ∑ j : Fin S.rank, (tjDepth S i + tjDepth S j))*B := by
+    simp only [Finset.sum_mul]
+  rw [hfactor, TJ_PAIR_DEPTH_SUM S hc] at hsum
   have hform : tjArithmeticForm S 1 m a =
       (∑ i : Fin S.rank, ∑ j : Fin S.rank, tjGeometricForm (tjPair S i j) m a) /
         (S.rank : ℝ)^2 := by simp [tjArithmeticForm]
@@ -266,7 +273,8 @@ theorem TJ_ARITHMETIC_HALF_SMOOTHED_BOUNDS (S : SatakeDatum)
       linarith only [hnorm]
     have hb := TJ_GEOMETRIC_INTERIOR_BOUNDS w (hw.trans_lt (by norm_num)) m a
     have hl : (1/3 : ℝ) ≤ (1-‖w‖)/(1+‖w‖) := by
-      apply (le_div_iff₀ (by positivity)).mpr
+      have hden : 0 < 1+‖w‖ := add_pos_of_pos_of_nonneg zero_lt_one (norm_nonneg _)
+      apply (le_div_iff₀ hden).mpr
       linarith only [hw]
     have hr : (1+‖w‖)/(1-‖w‖) ≤ 3 := by
       apply (div_le_iff₀ (by linarith only [hw] : 0 < 1-‖w‖)).mpr

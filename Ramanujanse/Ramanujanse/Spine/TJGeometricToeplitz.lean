@@ -51,15 +51,16 @@ theorem TJ_HOL_FORM_RE (w : ℂ) (m : ℕ) (a : ℕ → ℂ) :
   apply Finset.sum_congr rfl
   intro j hj
   by_cases hij : i ≤ j
-  · simp only [hij, if_pos, tjEntry]
-  · simp only [hij, if_neg, tjEntry]
+  · simp only [tjEntry, if_pos hij]
+  · simp only [tjEntry, if_neg hij]
     let c : ℂ := (starRingEnd ℂ) (a i) * a j
     change ((starRingEnd ℂ) c * w ^ (i-j)).re =
       (c * (starRingEnd ℂ) (w ^ (i-j))).re
     calc
       _ = ((starRingEnd ℂ) ((starRingEnd ℂ) c * w ^ (i-j))).re :=
         (Complex.conj_re _).symm
-      _ = _ := by simp
+      _ = _ := by
+        simp
 
 theorem TJ_HOL_DIFFERENTIABLE (m : ℕ) (a : ℕ → ℂ) :
     Differentiable ℂ (tjHolForm m a) := by
@@ -110,8 +111,7 @@ theorem TJ_GEOMETRIC_ZERO (m : ℕ) (a : ℕ → ℂ) :
 theorem TJ_UNIT_ENTRY (w : ℂ) (hw : ‖w‖ = 1) (i j : ℕ) :
     tjEntry w i j = (starRingEnd ℂ) (w ^ i) * w ^ j := by
   have hu : (starRingEnd ℂ) w * w = 1 := by
-    rw [Complex.conj_mul', hw]
-    norm_num
+    rw [Complex.conj_mul', hw] <;> norm_num
   have hp (k : ℕ) : (starRingEnd ℂ) (w ^ k) * w ^ k = 1 := by
     rw [map_pow, ← mul_pow, hu, one_pow]
   by_cases hij : i ≤ j
@@ -148,9 +148,9 @@ theorem TJ_UNIT_FORM (w : ℂ) (hw : ‖w‖ = 1) (m : ℕ) (a : ℕ → ℂ) :
           unfold tjGeometricForm
           simp only [hpair, Complex.re_sum]
     _ = ((starRingEnd ℂ) P * P).re := by
+      apply congrArg Complex.re
       dsimp only [P]
       rw [map_sum, Finset.sum_mul]
-      congr 1
       apply Finset.sum_congr rfl
       intro i hi
       rw [Finset.mul_sum]
@@ -166,9 +166,12 @@ theorem TJ_GEOMETRIC_CIRCLE_AVERAGE (m : ℕ) (a : ℕ → ℂ) :
       DiffContOnCl ℂ (tjHolForm m a) (Metric.ball 0 |(1 : ℝ)|)).circleAverage
   calc
     _ = Real.circleAverage (Complex.reCLM ∘ tjHolForm m a) 0 1 := by
-      congr 1
-      funext z
-      exact (TJ_HOL_FORM_RE z m a).symm
+      have hfun : (fun z : ℂ => tjGeometricForm z m a) =
+          Complex.reCLM ∘ tjHolForm m a := by
+        funext z
+        change tjGeometricForm z m a = (tjHolForm m a z).re
+        exact (TJ_HOL_FORM_RE z m a).symm
+      rw [hfun]
     _ = _ := by
       rw [Complex.reCLM.circleAverage_comp_comm hI, hmean]
       change (tjHolForm m a 0).re = _
@@ -191,10 +194,15 @@ theorem TJ_GEOMETRIC_POISSON (w : ℂ) (hw : ‖w‖ < 1) (m : ℕ) (a : ℕ →
     DiffContOnCl ℂ (tjHolForm m a) (Metric.ball 0 1)).circleAverage_poissonKernel_smul hb
   calc
     _ = Real.circleAverage (Complex.reCLM ∘ (poissonKernel 0 w • tjHolForm m a)) 0 1 := by
-      congr 1
-      funext z
-      rw [← TJ_HOL_FORM_RE z m a]
-      simp [Function.comp_def, Pi.smul_apply, Complex.real_smul, Complex.mul_re]
+      have hfun : (fun z : ℂ => poissonKernel 0 w z * tjGeometricForm z m a) =
+          Complex.reCLM ∘ (poissonKernel 0 w • tjHolForm m a) := by
+        funext z
+        change poissonKernel 0 w z * tjGeometricForm z m a =
+          ((poissonKernel 0 w z) • tjHolForm m a z).re
+        rw [← TJ_HOL_FORM_RE z m a]
+        simp only [Complex.real_smul, Complex.mul_re, Complex.ofReal_re,
+          Complex.ofReal_im, zero_mul, sub_zero]
+      rw [hfun]
     _ = _ := by
       rw [Complex.reCLM.circleAverage_comp_comm hI, hm]
       exact TJ_HOL_FORM_RE w m a
@@ -259,8 +267,7 @@ theorem TJ_GEOMETRIC_CLOSED_DISK_LOWER (w : ℂ) (hw : ‖w‖ ≤ 1)
     (1 - ‖w‖) / (1 + ‖w‖) * tjEnergy m a ≤ tjGeometricForm w m a := by
   rcases lt_or_eq_of_le hw with h | h
   · exact (TJ_GEOMETRIC_INTERIOR_BOUNDS w h m a).1
-  · rw [h, sub_self, zero_div, zero_mul, TJ_UNIT_FORM w h]
-    positivity
+  · rw [h, sub_self, zero_div, zero_mul, TJ_UNIT_FORM w h] <;> positivity
 
 end
 end Ramanujanse

@@ -66,9 +66,10 @@ theorem TJ_CLOCK_SQUARE_DERIV
   have hd : 1 + physicalHalfEnstrophy (u t) ≠ 0 :=
     (add_pos_of_pos_of_nonneg zero_lt_one (physicalHalfEnstrophy_nonneg _)).ne'
   have h := (TJ_CLOCK_DERIV a u p T H t ht).pow 2
-  convert h using 1
-  unfold tjClock tjFlux normalizedPhysicalProduction scaledPhysicalProduction
-  norm_num <;> field_simp [hd] <;> ring
+  convert h using 1 <;>
+    simp only [tjClock, tjFlux, normalizedPhysicalProduction, scaledPhysicalProduction,
+      one_mul, pow_one] <;>
+    field_simp [hd] <;> ring
 
 /-- All positive-time slices of an actual finite maximal front obey the
 square-root upper reciprocal clock estimate, without assuming SSCB. -/
@@ -92,7 +93,7 @@ theorem TJ_TERMINAL_CLOCK_BOUND
     simp only [one_pow, div_one, one_mul] at hc'
     have hZ := physicalLaplacianSquare_nonneg (u t)
     have hraw : physicalEnstrophyRate 1 (u t) ≤ C * physicalDissipation (u t)^3 := by
-      linarith only [hc', hZ]
+      nlinarith only [hc', hZ]
     let e := physicalHalfEnstrophy (u t)
     have he : 0 ≤ e := physicalHalfEnstrophy_nonneg _
     have hden : 0 < 1+e := add_pos_of_pos_of_nonneg zero_lt_one he
@@ -102,8 +103,9 @@ theorem TJ_TERMINAL_CLOCK_BOUND
     rw [hD] at hraw
     have hraw' : physicalEnstrophyRate 1 (u t) / 2 ≤ 4*C*e^3 := by
       nlinarith only [hraw]
+    have hplus : e ≤ 1+e := by linarith
     have hpow : e^3 ≤ (1+e)^3 :=
-      pow_le_pow_left₀ he (by linarith) 3
+      pow_le_pow_left₀ he hplus 3
     have hmax := hraw'.trans (mul_le_mul_of_nonneg_left hpow (by positivity : 0 ≤ 4*C))
     change -(8*C) ≤ -2 * (physicalEnstrophyRate 1 (u t)/2)/(1+e)^3
     apply (le_div_iff₀ (pow_pos hden 3)).mpr
@@ -119,7 +121,7 @@ theorem TJ_TERMINAL_CLOCK_BOUND
     have h := hrate s ⟨ht.trans hs.1, hs.2.trans hr⟩
     rw [hEq] at h
     have hh := (le_div_iff₀ (sub_pos.mpr htr)).mp h
-    linarith only [hh]
+    nlinarith only [hh]
   refine ⟨K, hK, ?_⟩
   intro t ht
   apply le_of_not_gt
@@ -138,7 +140,10 @@ theorem TJ_TERMINAL_CLOCK_BOUND
     have hm := (div_lt_iff₀ hgap).mp hlarge
     unfold tjClock
     rw [← one_div]
-    exact (div_lt_iff₀ hp).mpr (by nlinarith only [hm, hgap])
+    apply (div_lt_iff₀ hp).mpr
+    calc
+      1 < physicalHalfEnstrophy (u r) * gap := hm
+      _ ≤ gap * (1+physicalHalfEnstrophy (u r)) := by nlinarith only [hgap]
   have hq2 : tjClock u r^2 < gap := by
     have hh := mul_le_mul_of_nonneg_right (TJ_CLOCK_LE_ONE u r) (TJ_CLOCK_POS u r).le
     have hsquare : tjClock u r^2 ≤ tjClock u r := by nlinarith only [hh]
@@ -146,7 +151,7 @@ theorem TJ_TERMINAL_CLOCK_BOUND
   have h := hsec t r ht.1 htr hr.2
   have hcompare := mul_le_mul_of_nonneg_left (sub_le_sub_right hr.2.le t) hK.le
   dsimp only [gap] at hq2
-  linarith only [h, hcompare, hq2]
+  nlinarith only [h, hcompare, hq2]
 
 /-- A derivative-free positive lower slope on a terminal tail of an actual
 finite maximal front. This formulation involves no canonical witness. -/
@@ -161,7 +166,9 @@ theorem TJ_TERMINAL_RATE_IFF_SECANT (delta : ℝ) :
     TerminalLowerRate delta ↔ TerminalSecantGap delta := by
   constructor
   · intro h
+    unfold TerminalLowerRate at h
     rcases h with ⟨hd, a, u, p, T, hT, H, s, hs, hflux⟩
+    unfold TerminalSecantGap
     have HF := maximal_classical_front_restrict_le 1 T a.val u p (ENNReal.ofReal T) H hT le_rfl
     let s' : ℝ := (s+T)/2
     have hs' : s < s' := by dsimp only [s']; linarith [hs.2]
@@ -182,9 +189,11 @@ theorem TJ_TERMINAL_RATE_IFF_SECANT (delta : ℝ) :
     have hneg : -tjFlux u t ≤ -delta := neg_le_neg hδ
     rw [he] at hneg
     have hh := (div_le_iff₀ (sub_pos.mpr hxy)).mp hneg
-    linarith only [hh]
+    nlinarith only [hh]
   · intro h
+    unfold TerminalSecantGap at h
     rcases h with ⟨hd, a, u, p, T, hT, H, s, hs, hsec⟩
+    unfold TerminalLowerRate
     have HF := maximal_classical_front_restrict_le 1 T a.val u p (ENNReal.ofReal T) H hT le_rfl
     let f : ℝ → ℝ := fun t => tjClock u t + delta*t
     have ha : AntitoneOn f (Ioo s T) := by
@@ -193,7 +202,7 @@ theorem TJ_TERMINAL_RATE_IFF_SECANT (delta : ℝ) :
       · rw [he]
       · have hh := hsec x ⟨hx.1.le, hx.2⟩ y ⟨hy.1.le, hy.2⟩ hlt
         dsimp only [f]
-        linarith only [hh]
+        nlinarith only [hh]
     let s' : ℝ := (s+T)/2
     have hs' : s < s' := by dsimp only [s']; linarith [hs.2]
     have hs'T : s' < T := by dsimp only [s']; linarith [hs.2]
