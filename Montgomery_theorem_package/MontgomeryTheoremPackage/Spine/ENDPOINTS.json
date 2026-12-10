@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.19.0",
+  "version": "3.20.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -147,7 +147,11 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/SquareMassFromCriticalSupport_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumRigidityFinite_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumRigidityFromFaceLI_uncompiled.lean",
-      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryReducedCapstone_uncompiled.lean"
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryReducedCapstone_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/OrbitFunctionalCore_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/OrbitFunctionalKernel_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/UpperOrbitFunctional_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreKronecker_uncompiled.lean"
     ],
     "open_leaf": "WA07_DINI_PAIR_SUM_PLUS_DIAGONAL_COFINAL_CHEN_FACE",
     "source_status": "prepared_uncompiled",
@@ -341,7 +345,7 @@
         "capstone_input": false
       }
     ],
-    "semantic_description": "uniform critical orbit-functional comparison; historical Gibbs name retained for compatibility",
+    "semantic_description": "uniform directional discrepancy between the actual zeta-zero block orbit and the full product-torus constant-mode reference over the canonical critical finite Fourier test class",
     "reduced_actual_capstone": {
       "theorem": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.ACTUAL_MONTGOMERY_FROM_REDUCED_WA07",
       "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryReducedCapstone_uncompiled.lean",
@@ -417,6 +421,16 @@
         "ChenLocalizationFitsFaceBlock from FaceCoreAsymptotics via faceCoreAsymptotics_to_chenLocalizationFits"
       ],
       "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryDiniDiagonalCapstone_uncompiled.lean"
+    },
+    "compatibility_name": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON",
+    "optimized_semantic_name": "WA07_MONTGOMERY_UNIFORM_CRITICAL_ORBIT_FUNCTIONAL_COMPARISON",
+    "common_core": {
+      "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/OrbitFunctionalCore_uncompiled.lean",
+      "kernel_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/OrbitFunctionalKernel_uncompiled.lean",
+      "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/COMMON_ORBIT_FUNCTIONAL_NORMAL_FORM.md",
+      "upper_test": "upperFourthWavelet finite pair-difference Fourier polynomial",
+      "face_test": "stretched-log positive-face finite phase-box localizer",
+      "formula": "sum c_m [K_I(m·gamma)-1_(m=0)]"
     }
   },
   "active_chain": [
@@ -512,6 +526,9 @@
     "wa07_face_core_dimension_bound": "prepared_theorem_body_uncompiled",
     "wa07_face_core_kronecker": "prepared_source_only_uncompiled",
     "wa07_face_core_tail": "classical_partial_summation_port_open",
-    "wa07_face_core_quantitative_kronecker": "bridge_target_open"
+    "wa07_face_core_quantitative_kronecker": "bridge_target_open",
+    "wa07_common_orbit_functional_core": "prepared_source_only_uncompiled",
+    "wa07_upper_orbit_functional_specialization": "prepared_source_only_uncompiled",
+    "wa07_face_core_tail_bridge": "theoremic_source_prepared"
   }
 }
