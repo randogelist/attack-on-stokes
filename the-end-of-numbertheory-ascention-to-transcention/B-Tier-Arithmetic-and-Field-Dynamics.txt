@@ -1,0 +1,633 @@
+THE END OF NUMBERTHEORY — ASCENTION TO TRANSCENTION
+B-TIER EXTENSION: ARITHMETIC RIGIDITY AND FIELD DYNAMICS
+Date: 2026-12-10
+Branch: main
+Local research scope: four separate self-power roots and their common
+construction; no change to MMSM_ALL_DIMENSIONS_BOTH_DOMAINS.
+Classification: DERIVED ON PAPER / PREPARED B-TIER / NOT LEAN-VERIFIED.
+Parent index: B-Tier.txt (WA01–WA10).
+Source observed: 165912afde29634a14c71e9879cac0218a19d4d0.
+Workflow provider observed at 286f544daf68c3dbb0aba5f3493f105d92157d78;
+no new pin adoption or execution assignment.
+
+======================================================================
+00. FOUR ROOTS AND ENDPOINT INDEX
+======================================================================
+
+Write Kc = algebraic closure of Q inside C, K = Kc intersect R,
+K_+ = positive elements of K, and c = 2^aleph0.
+All powers of positive reals use the real logarithm.
+S(y)=y^y for y>0. S_x(r)=S(rx).
+A transcendental number is assigned infinite degree over Q.
+
+ROOT AR1 / KSP85 / KINGS_SELF_POWER_GLOBAL_RIGIDITY:
+For x=e or pi put D_x={r in K_+ : S_x(r) in K}.
+Either |D_e|<=2, respectively |D_pi|<=5, or D_x is exactly
+r_0*g^Z with r_0 in K_+ and rational g>1.
+
+ROOT AR2 / KSP86 / KINGS_SELF_POWER_DEGREE_COUNTING:
+For transcendental x>0 and coprime integers u>v>=2, let g=u/v,
+Y_n=S(g^n*x) for n in Z. Define N_x,g(D) as the number of indices
+whose output has degree <=D over Q.
+Either at most one Y_n is algebraic, or all are algebraic and
+  N_x,g(D)=(1/log u+1/log v)*log D+O_x,g(1).
+The synchronized e and pi count has either a uniform bound of two
+or the same logarithmic asymptotic, never twice the coefficient.
+
+ROOT FD1 / KSP87 / KINGS_PRESCRIBED_SELF_POWER_DYNAMICAL_FIELD:
+For every function psi:N_{>=2}->[2,infinity) with psi(q)->infinity,
+and every a>1, there exist a Cantor set P in (a,S(a)), a field F
+between K and R, and a field automorphism sigma fixing K such that
+  trdeg_K F = c,
+  F minus K is contained in L_psi,
+  Fix(sigma)=K,
+  sigma(H_n(t))=H_{n+1}(t), for all t in P and n in Z,
+  |centralizer of sigma in Aut_K(F)|=2^c.
+Here H_n=S^n is the two-sided iterate on (1,infinity);
+L_psi is defined in Section 05. F carries the exact channel
+relation spectrum, not merely a set of independent individual values.
+The statement concerns an abstract field automorphism on generators.
+It does NOT assert sigma(y)=y^y for arbitrary y in F.
+
+ROOT FD2 / KSP88 / KINGS_PRESCRIBED_REAL_CLOSED_FIELD_MULTIPLICITY:
+The construction of FD1 can be chosen so that its relative real
+algebraic closure R_F also satisfies R_F minus K subset L_psi.
+In fact, for any countable collection of fixed nonconstant
+real-analytic maps h defined on real open intervals, it can also
+be arranged that h(y) lies in L_psi for every y in R_F minus K
+in the domain of h. The maps are specified before the construction.
+There are 2^c such real closed subfields of R of transcendence
+degree c over K, pairwise nonhomeomorphic and nonisomorphic as fields.
+Each can be realized as the relative real closure of an FD1 field.
+The dynamical fields can simultaneously be chosen pairwise
+nonhomeomorphic. The shift cannot extend to their real closures.
+
+In particular, choose the countable analytic family to include
+  h_r(y)=S(r*y), y>0, for every r in K_+,
+  H_n(y), y>1, for every n in Z.
+Every applicable readout of every nonalgebraic element of the
+resulting real closed field is then in L_psi.
+No assertion is made that such readouts themselves lie in that field.
+
+INDEX
+RE01   LITERATURE   Baker logarithmic linear independence with 1
+RE02   LITERATURE   Roy Strong Six Exponentials
+RE03   LITERATURE   Transcendence of e and pi
+RE04   LITERATURE   Northcott and height laws
+RE05   LITERATURE   Mycielski theorem / countable Cantor fusion
+RE06   LITERATURE   Baire category and analytic implicit function theorem
+AR01   DERIVED      Parent WA01–WA04 logarithmic affine rank
+AR02   DERIVED      Two-point exact interpolation
+AR03   DERIVED      Rational-ratio complete progression
+AR04   DERIVED      Irrational-ratio finite exceptional bound
+AR1    DERIVED      Global e/pi classification
+AR05   DERIVED      Universal rational-orbit dichotomy
+AR06   DERIVED      Rational-power saturation lattice and norm formula
+AR07   DERIVED      Exact forward/reverse denominator spectrum
+AR08   DERIVED      Degree counting and synchronized Roy exclusion
+AR2    DERIVED      Degree-counting root
+FD01   DERIVED      Iteration channel separation and exact profiles
+FD02   DERIVED      Independent parameter blocks / group algebra
+FD03   DERIVED      Prescribed-approximation dense G_delta
+FD04   DERIVED      Rational and algebraic branch pullbacks
+FD05   DERIVED      Single perfect set and relative real closure
+FD06   DERIVED      Shift, fixed field, commuting permutations
+FD1    DERIVED      Dynamical field root
+FD07   DERIVED      2^c distinct paired fields
+FD08   DERIVED      Homeomorphism counting and real-closure rigidity
+FD2    DERIVED      Real closed multiplicity root
+
+DEPENDENCIES
+Parent WA01–WA04 + RE01,RE02,RE03 -> AR01–AR04 -> AR1.
+AR02 + RE04 -> AR05–AR07; RE01,RE02,RE03 -> AR08 -> AR2.
+FD01–FD03 + RE05,RE06 -> FD04–FD05 -> FD06 -> FD1.
+FD05 + FD1 -> FD07–FD08 -> FD2.
+RE01 also gives the algebraic matrix readout of logarithmic profiles.
+AR1 and AR2 remain the universal arithmetic restrictions in the
+combined package. FD1 and FD2 are separate constructive strengths,
+not proofs of arithmetic exclusion at the distinguished scale 1.
+The original FRONTDOOR/KX theorem is not a necessary premise of AR1
+or AR2. FD02/FD05 implement the Royal Court multiblock method in
+the new operator, rather than silently invoking a theorem about a
+different parameter family.
+
+======================================================================
+01. LITERATURE INTERFACES AND CALIBRATION
+======================================================================
+
+RE01–RE04 retain their exact definitions in B-Tier.txt.
+Let L={z in C: exp(z) is nonzero algebraic} and
+W=span_Kc({1} union L). L is a Q-vector space.
+Baker: Q-independent members of L are independent over Kc even
+after adjoining the constant 1. In particular for any finite Q-space
+V contained in L, L intersect span_Kc(V)=V.
+Reference: A. Baker, Transcendental Number Theory (1975), Theorem 2.1;
+see the theorem in https://doi.org/10.1112/blms.12553.
+
+Roy: a 2-by-3 matrix over W with its two rows and its three columns
+separately independent over Kc has complex rank 2.
+D. Roy, Matrices whose coefficients are linear forms in logarithms,
+J. Number Theory 41 (1992), 22–47, Section 4, Corollary 2.
+https://doi.org/10.1016/0022-314X(92)90081-Y
+Exact statement verified against M. Waldschmidt, Further Variations
+on the Six Exponentials Theorem, Hardy-Ramanujan J. 28 (2005), 1–9,
+Theorem 1.1, printed p.2.
+https://doi.org/10.46298/hrj.2005.86
+https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/HRJ28-2005.pdf
+Do not replace W by L without proof; do not assume the Strong Four
+Exponentials Conjecture.
+
+RE04 uses absolute logarithmic Weil height:
+h(ab)<=h(a)+h(b); h(a^q)=|q|h(a) for positive algebraic a, rational q.
+A fixed number field has finitely many elements of bounded height.
+E. Bombieri and W. Gubler, Heights in Diophantine Geometry (2006),
+Chapter 1, Theorem 1.6.8 (Northcott).
+
+RE05. Mycielski theorem: for a perfect Polish space X and meager
+relations M_k subset X^k for each k>=1, there is a Cantor subset
+whose tuples of pairwise distinct points avoid all the M_k.
+Use the theorem on a closed nondegenerate interval inside (a,S(a)).
+J. Mycielski, Independent sets in topological algebras,
+Fundamenta Mathematicae 55 (1964), 139–147.
+https://doi.org/10.4064/fm-55-2-139-147
+Equivalently one can use finite splitting, shrinking, and countable
+fusion of open dense requirements.
+
+RE06. Classical Baire theorem, real analytic identity theorem and
+analytic implicit function theorem for simple roots.
+For a continuous nowhere locally constant real-valued map on an
+open subset of R^k, the preimage of a dense G_delta in R is
+comeager. Indeed the image of any sufficiently small connected open
+ball contains a nondegenerate interval. The preimages of the dense
+open factors are therefore open and dense in the domain.
+
+Related literature, not a claim of publication priority:
+K. Senthil Kumar, R. Thangadurai, M. Waldschmidt,
+Liouville numbers, Liouville sets and Liouville fields,
+Proc. AMS 143 (2015), 3215–3229, DOI 10.1090/proc/12408.
+Diego Marques, Liouville points on rational affine varieties,
+DOI 10.1007/s00013-026-02255-w.
+D. Marques, Maximal Liouville Vector Spaces of Prescribed
+Approximation Type, published online 2026-12-01, abstract inspected:
+https://www.cambridge.org/core/journals/bulletin-of-the-australian-mathematical-society/article/abs/maximal-liouville-vector-spaces-of-prescribed-approximation-type/DB03F8C59DCD5B1DBF28099D0F393C3C
+That theorem concerns maximal Q-vector spaces, not the exact
+self-power group-algebra shift or the real-closed fields below.
+S. A. Morris and collaborators, Topological Transcendental Fields,
+Axioms 11 (2022), 118, https://doi.org/10.3390/axioms11030118.
+There are important precedents for Liouville fields and topological
+multiplicity. No novelty or maximality assertion is made for FD1/FD2.
+
+======================================================================
+02. AR1 — GLOBAL BAKER–ROY EXCEPTION GEOMETRY
+======================================================================
+
+AR01. Reuse parent WA01–WA04. For transcendental x,
+dim_Kc(W intersect x^{-1}W)<=2 by applying Roy to the matrix with
+rows (z_1,z_2,z_3), (xz_1,xz_2,xz_3).
+For any r_0 in D_x, normalized log differences give
+  U_x=span_Q{log(r/r_0): r in D_x}
+contained in L intersect x^{-1}W.
+Baker turns its Q-rank into Kc-independence. Thus dim_Q U_x<=2.
+For pi, the additional independent vector 1 belongs to the
+intersection because pi belongs to W. For e, use
+z_0=1+log r_0 and e*z_0=log S_e(r_0)/r_0 in W; Baker supplies
+independence of z_0 from the pure logarithm directions.
+Consequently dim_Q U_e,dim_Q U_pi <=1.
+
+AR02. Assume two distinct exceptions r_0,r_1 with r_1>r_0.
+Put g=r_1/r_0>1, A=S_x(r_0), B=S_x(r_1).
+Each is positive algebraic and differs from 1 because r_i*x
+is transcendental and y^y=1 for positive y only when y=1.
+By AR01 for x=e,pi, every exception has form r_0*g^q, q in Q.
+For every rational q (indeed every real q analytically),
+  S_x(r_0*g^q)=A^((1-q)g^q)*B^(q*g^(q-1)).       (AR02)
+Proof: log S_x(r)/r=x(log x+log r) is affine in log r.
+
+AR03. If g is rational, then log A and log B are Q-independent.
+Otherwise log B=k log A for rational k, implying
+  (k-g)log(r_0*x)=g log g.
+k=g is impossible. Otherwise r_0*x is a rational power of g
+and hence algebraic, contradiction. This independence lemma holds
+for every positive transcendental x, not only e and pi.
+For rational q the two exponents in AR02 are algebraic. Baker
+therefore implies that the output is algebraic iff both exponents
+are rational. For g rational this is equivalent to g^q rational:
+q=0 gives 1 as the ratio; for q!=0 use the second coefficient.
+If g=prod_p p^a_p, let d=gcd of the nonzero integer a_p in absolute
+value. Then g^q rational iff q*d in Z, by the prime valuations and
+Bezout. Consequently D_x=r_0*h^Z with h=g^(1/d)>1 rational
+for x=e,pi. Both inclusion directions have been proved.
+
+AR04. Suppose g is algebraic irrational.
+If log A and log B are Q-independent, Baker again requires
+both coefficients in AR02 to be rational. For q not 0 or 1 their
+ratio is ((1-q)/q)*g, forcing g rational. Thus exactly the two
+chosen exceptions occur.
+
+For x=e the logarithms are always Q-independent at distinct scales:
+log B=k log A would imply
+  (g-k)*(1+log r_0)+g*log g=0.
+Baker with constant 1 forces g=k and then log g=0, contradiction.
+
+For x=pi, consider the remaining case log B=k log A with
+k rational and nonzero. By Baker, algebraicity at r_0*g^q is
+equivalent to
+  g^q*(1-q+k*q/g) in Q.                          (AR04.1)
+Choose one embedding of Kc into C fixing Q sending g to a distinct
+conjugate g'. For rational q, the image of g^q has absolute value
+|g'|^q (raise to the positive denominator of q).
+Applying the embedding to (AR04.1) and taking squared magnitudes:
+  g^(2q)*(1-q+k*q/g)^2
+    = |g'|^(2q)*|1-q+k*q/g'|^2.                 (AR04.2)
+If |g'|=g, subtraction reduces the condition to a nonzero constant
+times q*(1-q)=0. Indeed Re(1/g') differs from 1/g as g'!=g.
+Hence only q=0,1 occur.
+If |g'|!=g, divide by |g'|^(2q) to obtain the real function
+  e^(b*q)*P(q)-Q(q)=0,
+where b=2 log(g/|g'|) != 0, P and Q have degree <=2, and P != 0.
+Its third derivative equals e^(b*q)*(D+b)^3 P(q), with D
+ordinary differentiation. The polynomial is nonzero of degree
+<=2 because b!=0. By Rolle, the function has at most five
+distinct real zeros, and hence at most five rational zeros.
+There is no uniform bound on the sizes of those q asserted here.
+
+AR1 follows by splitting D_x into empty/singleton, a rational-ratio
+pair, or an irrational-ratio pair. The stated bounds refer to scale
+indices; this avoids any injectivity assumption about S on (0,1).
+Local finiteness and the two eventual-transcendence sequences in
+the parent index follow immediately. No effective threshold follows
+without further information on the exceptional points.
+
+======================================================================
+03. AR2 — EXACT DEGREE SPECTRUM AND COUNTING LAW
+======================================================================
+
+AR05. Fix positive transcendental x and rational g=u/v>1.
+For Y_n=S(g^n*x), n in Z, if any two Y_i,Y_j (i!=j) are
+algebraic, normalized logarithmic interpolation in n expresses every
+Y_n as a rational-power product of Y_i,Y_j. Thus either at most
+one Y_n is algebraic or all are algebraic.
+
+In the latter case set A=Y_0,B=Y_1,F0=Q(A,B). By AR03, A,B
+are multiplicatively independent. Exact reconstruction:
+  Y_n=A^((1-n)*g^n)*B^(n*g^(n-1)).
+Let c_n=((1-n)*g^n,n*g^(n-1)) in Q^2.
+Define Lambda={ (a,b) in Q^2 : A^a*B^b belongs to F0 }.
+
+AR06. Lambda is a subgroup containing Z^2. Its quotient by Z^2
+is finite: take coordinate fractional parts in [0,1); the product
+A^a B^b stays in F0 and its height is at most h(A)+h(B).
+Northcott gives only finitely many such products; multiplicative
+independence makes the coordinate readout injective. Let M>=1
+be an exponent of this finite quotient.
+
+For y=Y_n and d=[F0(y):F0], some positive power of y lies in F0.
+Every F0-conjugate is y times a root of unity. The field norm is
+in the real field F0, hence equals plus or minus y^d. Therefore
+y^d belongs to F0. Conversely the least positive m with y^m in F0
+supplies a polynomial of degree m. This gives
+  d=min{m>=1:m*c_n in Lambda}.
+Equivalently d is the order of c_n in Q^2/Lambda.
+If D_n is the least common denominator of c_n,
+  D_n/gcd(D_n,M) divides d, and d divides D_n.  (AR06)
+The lower divisibility follows from M*d*c_n in Z^2.
+
+AR07. Exact denominators, with coprime u,v:
+  D_0=1,
+  D_n=v^n/gcd(v,n-1), n>=1,
+  D_{-n}=u^(n+1)/gcd(u,n), n>=1.
+For each prime dividing v (respectively u), use the coprimality of
+n and n-1 (respectively n and n+1) to take the larger of the two
+denominator valuations. This gives the displayed least common
+denominators including the case n=1 (gcd(v,0)=v).
+For n>=1, v^(n-1)<=D_n<=v^n; and
+u^n<=D_{-n}<=u^(n+1).
+The absolute degree delta_n=[Q(Y_n):Q] satisfies
+  d<=delta_n<=[F0:Q]*d
+by the compositum degree inequalities. Consequently
+  log delta_n=n log v+O(1),
+  log delta_{-n}=n log u+O(1).
+The constants depend only on the fixed orbit, not on n.
+
+AR08. For u>v>=2 the bounded-degree count in the all-algebraic
+case is obtained by sandwiching the positive and negative indices
+between linear inequalities in log D. It is
+  N_x,g(D)=(1/log u+1/log v)*log D+O(1).
+The other case has count at most one. For an integer g (v=1)
+the forward degrees need not escape, so the two-sided logarithmic
+counting theorem explicitly excludes that case.
+
+For x=e and x=pi, both entire g-orbits cannot be algebraic:
+in that event e=log(e^e) belongs to L, pi belongs to W, and the
+normalized ratios yield e log g, pi log g in L.
+The rank-one matrix
+       [ 1       e           pi          ]
+       [ log g   e log g     pi log g    ]
+has entries in W. Its rows are Kc-independent (log g is a nonzero
+transcendental logarithm by Baker). Its columns are Kc-independent
+because 1,e,i*pi are independent by Baker (e and i*pi are
+Q-independent logarithms of algebraic numbers under the assumption).
+Roy contradicts its rank one. Thus at most one entire orbit is
+algebraic. In particular at most one index can have both e- and
+pi-orbit values algebraic. The combined count is at most two
+uniformly in D or has the same logarithmic coefficient.
+For g=3/2 this coefficient is about 2.352934.
+In every case both orbits eventually escape every fixed finite
+degree class in each direction, and at least one of the two
+outputs is transcendental at all but at most one common index.
+
+======================================================================
+04. FD01–FD02 — EXACT CHANNEL GROUP ALGEBRA
+======================================================================
+
+S is an increasing real analytic bijection of (1,infinity) to
+itself, with analytic inverse (derivative never zero there).
+Define H_n=S^n for all integer n. Then H_n(t) tends to infinity
+as t tends to infinity for every fixed n and
+  log H_{n+1}=H_n log H_n.
+For n>m, H_m log H_m=o(H_n) as t tends to infinity.
+This follows first for m=n-1 from the exponential identity,
+then for earlier levels by monotonicity of the iterates.
+
+For r in K_+ define
+  Z_{n,r}(t)=S(r*H_n(t)).
+Its logarithm is H_n(t)*(r log H_n(t)+r log r).
+Let Gamma be the additive subgroup of R^2 generated over Z
+by all profiles gamma(r)=(r,r log r), r in K_+.
+It is countable and torsion-free. A formal monomial can be
+specified by a finitely supported array of Gamma-profiles over
+n in Z, with arbitrary integer exponents allowed (all Z positive).
+Two monomials with the same profile have identical evaluations.
+For two distinct profiles their log ratio has the form
+  sum_n H_n*(A_n log H_n+B_n).
+At the largest level with a nonzero coefficient pair, the sign
+is eventually the sign of A_n if A_n!=0, and otherwise of B_n.
+Its magnitude tends to infinity and dominates all earlier levels.
+This defines an asymptotic total ordering of distinct profiles
+and proves independence of every finite collection of distinct
+profile monomial functions over the real or complex constants:
+divide a putative relation by the largest monomial and take the
+limit. Its nonzero coefficient could not vanish.
+
+The same independence holds on every nonempty open subinterval
+of (1,infinity), by real analytic identity. For k independent
+variables t_1,...,t_k, tensor products of distinct profile functions
+are independent over the constants, by fixing all but one variable
+and inducting on k. The full formal group for k variables is
+  Gamma_k=direct sum over {1,...,k} x Z of Gamma.
+Evaluation of the group algebra K[Gamma_k] into real analytic
+functions is injective. Products of monomials add profiles;
+finite Laurent polynomials have no unforced functional identities.
+The fraction field is the countable formal function field E_k.
+Only the rational expressions at nonsingular parameter tuples
+are evaluated. For every finite tuple of pairwise distinct
+chosen parameters we will require the evaluation to be injective
+on the whole group algebra (avoid every nonzero Laurent
+polynomial's zero locus).
+
+A finite profile basis independent over Q produces algebraically
+independent monomials. The profiles gamma(1)=(1,0) and
+gamma(p)=(p,p log p) for primes p are Q-independent by rational
+prime valuations. At each parameter the generators also include
+H_n(t)=Z_{n-1,1}(t). Hence a continuum-sized independent
+parameter set yields transcendence degree c.
+
+Baker adds a concrete matrix readout at any fixed level:
+write log r_j=sum_l v_lj lambda_l using Q-independent logarithms
+of algebraic numbers and rational v_lj. Then the profile of c
+is zero iff
+   sum_j c_j*r_j=0 and
+   sum_j c_j*r_j*v_lj=0 for all l.
+This uses Baker for independence over Kc and is valid for rational
+coefficients c. It is not necessary for the analytic ordering
+argument itself.
+
+======================================================================
+05. FD03–FD05 — PRESCRIBED APPROXIMATION AND ALGEBRAIC ROOTS
+======================================================================
+
+Fix psi:N_{>=2}->[2,infinity), psi(q)->infinity.
+Define L_psi by infinitely many reduced p/q, q>=2, with
+  0<|y-p/q|<q^(-psi(q)).
+Equivalently, for every N there is a reduced fraction with q>=N
+satisfying the strict inequalities. For every N the union of
+these punctured intervals is open dense in R: every open
+interval contains a reduced rational with arbitrarily large
+denominator, and a sufficiently close distinct point in that interval.
+Thus L_psi is dense G_delta. Its elements are Liouville and
+transcendental. Do not equate category with Lebesgue measure.
+
+Fix k>=1 and work on J^k where J is an open interval inside
+(1,infinity). The formal field E_k above is countable.
+Every nonzero member of K[Gamma_k] has a closed nowhere dense zero
+set, by analytic identity. Their countable union is forbidden.
+
+For each nonconstant rational expression in E_k, its real evaluation
+is analytic outside its denominator-zero set. It is nowhere locally
+constant: if a quotient f/g equals a real constant C on an open set,
+then f-Cg is a functional identity. Comparing profile coefficients
+shows C in K and that the expression is already constant in E_k.
+RE06 therefore yields the comeager condition that all genuinely
+nonconstant rational readouts belong to L_psi.
+
+IMPORTANT ADDITION: enforce all real algebraic readouts, rather
+than assuming Liouville numbers are closed under algebraic functions.
+
+For each monic irreducible polynomial Q(T) over E_k, choose its
+rational-function coefficient expressions. Its discriminant is
+nonzero in E_k by characteristic zero separability (the linear case
+is immediate). Exclude its denominator and discriminant zeros.
+After this exclusion every real root is simple. On a sufficiently
+small real open box around the tuple each real root has a locally
+analytic branch, by the implicit function theorem. Use a countable
+cover of such boxes, with finitely many real root branches per box.
+Existence of a countable cover follows from second countability;
+local neighborhoods can be shrunk to keep the discriminant nonzero.
+A nonreal root cannot become real on such a small neighborhood
+without meeting its conjugate, so this covers every real root.
+
+A branch constant on an open set with real value C gives a functional
+identity Q(C)=0 after clearing denominators. Write this identity as
+sum_gamma P_gamma(C)*monomial_gamma(t)=0, with P_gamma in K[T].
+At least one P_gamma is a nonzero polynomial. Profile independence
+forces all coefficients P_gamma(C)=0, so C is algebraic over K.
+As K is the field of real algebraic numbers, C belongs to K.
+Moreover if Q is irreducible, such a constant root means Q=T-C.
+Thus except for the allowed constant algebraic roots, all root
+branches are nowhere locally constant.
+
+For every nonconstant real root branch f, impose f(t) in L_psi.
+By RE06 the forbidden set is meager in its open box, hence meager
+in J^k. For any preassigned countable family of nonconstant
+real analytic functions h on real open intervals, further impose
+h(f(t)) in L_psi wherever f(t) is in the domain of h.
+This domain is open. On it h composed with f cannot be locally
+constant, since the image of any sufficiently small connected
+open ball under f contains a nondegenerate interval, and h is
+nonconstant analytic. These additional forbidden sets are meager.
+The same reasoning applies to rational readouts, or regard them
+as the roots of monic linear polynomials over E_k.
+
+There are only countably many Q for each k, countably many boxes
+and finitely many branches on each. Taking all of these conditions
+for each k gives a meager relation M_k subset J^k. Include all
+nonzero group-algebra polynomial zero sets and their translates
+needed for evaluation. This construction is simultaneous across
+different parameters; it is not sufficient to impose single-orbit
+conditions separately.
+
+Apply RE05 to the relations on a closed nondegenerate interval
+inside (a,S(a)); the restrictions are meager there, by taking the
+interval to be the closure of its interior, and discarding endpoints
+if needed. Obtain a Cantor set P in (a,S(a)) such that all ordered
+tuples of pairwise distinct parameters satisfy every requirement.
+
+For any A subset P define
+  F_A=K(Z_{n,r}(t):t in A, n in Z, r in K_+),
+  R_A={y in R:y algebraic over F_A}.
+All field expressions and algebraic equations use finitely many
+distinct parameter blocks. At such tuples the group algebra
+evaluation is injective and extends to the fraction field. Thus
+every nonalgebraic y in F_A belongs to L_psi.
+For y in R_A take its algebraic equation with coefficients
+depending on finitely many parameters. Via injective evaluation
+factor the equation over the corresponding E_k. Its value y
+is a root of at least one irreducible factor. At the selected
+tuple the corresponding discriminant and denominators are nonzero.
+The root-branch conditions just proved therefore give
+  R_A minus K subset L_psi.
+This also gives h(y) in L_psi for all stipulated analytic h on
+their domains. The relative real algebraic closure is real closed:
+positive elements have their real square roots there, and odd-degree
+polynomials have a real root algebraic over F_A, by transitivity.
+Every R_A is a subfield of R, and contains K.
+
+======================================================================
+06. FD06 — THE EXACT SHIFT AND ITS CENTRALIZER
+======================================================================
+
+For any A subset P, finite-tuple injectivity identifies F_A with
+the fraction field of the group algebra
+  K[ direct sum over A x Z of Gamma ].
+Define sigma by shifting every profile level n to n+1.
+It preserves the exact channel relations, is invertible, and fixes K.
+Thus it is a field automorphism. In particular
+  sigma(Z_{n,r}(t))=Z_{n+1,r}(t),
+  sigma(H_n(t))=S(H_n(t)).
+This is NOT a continuous automorphism of the ordered real subfield
+and is not equal to S on all field elements.
+
+Fixed field: any element f of F_A is represented by finite sums
+and quotients supported on finitely many levels. For sufficiently
+large integer k, its support and that of sigma^k(f) lie in
+disjoint level sets. The fraction fields on disjoint profile
+coordinates intersect in K. To prove this intersection claim,
+write a common element as f_1/g_1=f_2/g_2, with numerator and
+denominator in the two disjoint group algebras. Independence
+of product profiles gives the tensor equality
+  f_1 tensor g_2 = g_1 tensor f_2.
+If f_1,g_1 are K-linearly independent, a linear functional
+annihilating g_1 but not f_1 contradicts g_2!=0. Hence the common
+element is in K. Any element fixed by sigma is fixed by sigma^k
+and so lies in K. Conversely K is fixed by construction.
+Therefore Fix(sigma)=K.
+
+If |A|=c, trdeg_K F_A=c: use the independent H_0(t) profile
+for each t in A, and the cardinality upper bound of a subfield of R.
+The relative real closure is algebraic over F_A and has the
+same transcendence degree. Every permutation of A induces a
+distinct group-algebra automorphism, fixing K and commuting with
+sigma. There are 2^c such permutations (choose independent
+swaps on c disjoint pairs, with the reverse upper bound c^c).
+The full automorphism group of F_A has size at most c^c=2^c.
+Thus the centralizer of sigma has size exactly 2^c.
+This is the FRONTKNOB-style maximum cardinality for automorphisms
+which commute with the designated self-power shift.
+
+======================================================================
+07. FD07–FD08 — FIELD MULTIPLICITY AND REAL-CLOSURE OBSTRUCTION
+======================================================================
+
+There are 2^c subsets A of P of cardinality c: fix one
+continuum-sized part of P and vary a subset of a disjoint
+continuum-sized part. For distinct A,B choose t in A minus B,
+interchanging A,B if necessary. Then H_0(t)=t lies in F_A.
+The group-algebra profile independence across parameter blocks
+implies t is transcendental over F_B: any polynomial relation
+would, after clearing denominators, give an unforced relation
+between a nonzero profile at t and the blocks in B.
+Thus t does not belong to R_B. This distinguishes both the
+dynamical fields and their relative real closures.
+
+For any one of these fields F, as a subspace of R, Q is a
+countable dense subset. Any continuous map from F into R is
+determined by its values on Q (target is Hausdorff).
+Hence there are at most c^aleph0=c distinct subspaces of R
+homeomorphic to F. This argument works for each R_A as well.
+Among 2^c pairs (F_A,R_A), recursively select a subfamily of
+size 2^c so that neither coordinate is homeomorphic to that
+of a previously selected pair. At a stage alpha<2^c, at most
+2*c*|alpha| pairs are excluded by the two homeomorphism classes
+per previous choice, a cardinal strictly below 2^c.
+This does not require the continuum hypothesis or any regularity
+of 2^c. We obtain both multiplicity assertions simultaneously.
+
+Distinct real closed subfields of R cannot be isomorphic as
+abstract fields: the positive cone of a real closed field is
+the set of its nonzero squares, so every field isomorphism
+preserves the ordering. It fixes Q and therefore preserves
+every rational cut. Since these are actual subfields of R,
+the isomorphism is the identity on the common numerical values
+and forces the two fields to coincide.
+In particular Aut(R_A) is trivial.
+
+This also gives the exact obstruction to extending sigma from
+F_A to R_A. If A is nonempty, choose t in A and rational q
+with t<q<S(t). The positive element q-t has a square root in
+R_A, but sigma(q-t)=q-S(t)<0. A field extension of sigma into
+the real field would send a square to a negative number.
+Thus the automorphism cannot extend. Prescribed approximation
+survives the real closure; the nontrivial shift does not.
+
+======================================================================
+08. ASSEMBLY BOUNDARY AND PRIORITY
+======================================================================
+
+AR1 and AR2 are unconditional paper-level consequences of the
+classical literature RE01–04. FD1 and FD2 use countable fusion
+and the exact analytic profiles. The additional algebraic-root
+and composed-readout conditions in FD04 are essential to FD2;
+one must not infer the real-closure property merely from
+rational-function closure or from generic transcendence alone.
+
+The four roots are distinct formalization targets. This extension
+does not assert that every historical KSP endpoint has been
+independently audited. It records checked arguments for the four
+selected roots and the additional centralizer and field-wide
+analytic readout consequences. The affine/rank and field spines
+remain separate; Roy is not a logical prerequisite of the
+generic perfect-set construction and is retained for AR1/AR2.
+No unresolved transcendence conjecture is used.
+The known literature provides general precedents. Exact
+publication novelty of these combined formulations is unverified.
+Neither e^e nor pi^pi individually is proved irrational or
+transcendental. No effective identification of a particular
+exceptional progression, index threshold, or selected Cantor
+parameter is supplied.
+
+Formal route: lock one exact root at a time. AR1 is the smallest
+initial strict target if compatible RE01/RE02 proofs can be
+integrated; otherwise keep their exact statements as external
+established-literature hypotheses in a separate conditional
+receiver. AR2 additionally requires RE04 and field-degree/norm
+interfaces. FD1 and FD2 require separate analytic/fusion and
+cardinal/field libraries; their on-paper closure is not evidence
+of native integration. No final A-Tierability signal is asserted
+before the compatible dependency plan and exact interfaces are
+established. Earlier donor compatibility obstructions remain.
+
+Status: B-TIER indexed source only. No Lean declarations, worker
+assignment, CI submission, local Lean/Lake/kernel audit, explicit
+hashing, native work pass, final certification, database admission
+or theorem-binary publication. Existing parent index and project
+goal preserved. No new provider pin adopted.
