@@ -159,6 +159,18 @@ theorem flexiblePairSumLaw_to_connectedLaw
   exact ⟨connectedReserveFromPair η,
     flexiblePairSum_to_connected hPairη hSq (hAbs η)⟩
 
+/--
+Final theoremic flexible bridge: once the classical square-mass law is
+available, the flexible signed pair-sum law is the only analytical research
+input needed for the real connected-fourth law.
+-/
+theorem flexiblePairSumLaw_to_connectedLaw_theoremic
+    (hPair : CriticalHighShellCenteredPairSumFlexibleLaw)
+    (hSq : CriticalHighShellSquareMassLaw) :
+    CriticalHighShellFourthConnectedFlexibleLaw :=
+  flexiblePairSumLaw_to_connectedLaw hPair hSq
+    flexibleWickGrowthAbsorption
+
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
 end MontgomeryTheoremPackage
