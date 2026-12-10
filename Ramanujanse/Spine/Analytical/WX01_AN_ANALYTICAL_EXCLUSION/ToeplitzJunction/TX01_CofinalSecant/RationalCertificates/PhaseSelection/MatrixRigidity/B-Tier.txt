@@ -1,0 +1,369 @@
+RAMANUJANSE | TX01 — FULL POLARIZATION INTERTWINER RIGIDITY
+Branch main | B-Tier
+Inspected source 843cb6d0bf6cd02f791c1b87c4e5235ce6e45561
+Publication base 843cb6d0bf6cd02f791c1b87c4e5235ce6e45561
+Provider observed 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Frozen local root: R14 -> exists nu>0, StoppedCommutatorBound(nu).
+Downstream: not NSE_B_T3. The global MMSM goal is unchanged.
+
+Classification: derived unconditional rigidity and finite obstruction
+for one proposed arithmetic transfer class. Original TX01 remains open.
+No new axiom, Lean source, compilation, native evidence, or certification.
+
+INDEX
+TXC25   Classification of all exact complex-linear mode-preserving
+        real-compatible nonlinear NSE intertwiners, including singular maps.
+TXC26   Finite polarization tests force a unitary anchor determinant.
+TXC27   Positive rationally detectable approximate-intertwining gap
+        for normalized rank-two Satake operators.
+TXC28   Local compactness of bounded approximately intertwining families.
+TXC29   OPEN: actual phase-selected dynamical transfer, not universal conjugacy.
+
+======================================================================
+TXC25 — FULL POLARIZATION CLASSIFICATION
+======================================================================
+
+Use the unit T^3, viscosity 1, normalized Haar volume. At each
+nonzero k in Z^3 put E_k={a in C^3: k dot a=0}, with the ordinary
+Hermitian norm, and let P_k be orthogonal Leray projection. The dot
+in the Fourier convolution is the bilinear extension of the real dot
+product; it is not the Hermitian pairing.
+The real mean-zero solenoidal trigonometric polynomials have finite
+support with coefficients a_k in E_k and a_(-k)=conj(a_k).
+
+Let M_k:E_k -> E_k be arbitrary complex-linear maps with
+  M_(-k)=conj(M_k).
+No invertibility, positivity, contraction, uniform norm or smooth
+extension is initially assumed. M acts mode by mode on these
+polynomials, so it automatically commutes with the Laplacian.
+
+Define the symmetric triad map, omitting the common nonzero factor
+2*pi*i of the Fourier convection:
+  T_(k,l)(a,b)=P_(k+l)[(a dot l)b+(b dot k)a].
+Here k,l are nonparallel nonzero integer vectors and j=k+l!=0.
+The exact nonlinear intertwining identity
+  M B(u,u)=B(Mu,Mu)                                   (25.1)
+for every real solenoidal trigonometric polynomial implies
+  M_j T_(k,l)(a,b)=T_(k,l)(M_k a,M_l b)                (25.2)
+for all a in E_k,b in E_l. Indeed use precisely the four Fourier
+modes +/-k,+/-l with coefficients a,b and their conjugates.
+At j the cross terms are exactly 2*pi*i times T_(k,l), with
+no other terms at j because k and l are nonparallel. Complex
+linearity lets us cancel this common factor. Conversely (25.2)
+for all such pairs gives (25.1): collinear interactions vanish
+by solenoidality, including the zero output mode.
+
+Triad geometry.
+Let n be the real unit normal parallel to k cross l, and put
+Delta=n dot (k cross l)>0. Write
+  a=A(n cross k)+C n,
+  b=B(n cross l)+D n,
+with complex scalars A,B,C,D. Then
+  a dot l=Delta A, b dot k=-Delta B.
+The in-plane projection of n cross (l-k) to E_j equals
+  ((|l|^2-|k|^2)/|j|^2) (n cross j).
+Consequently
+  T_(k,l)(a,b)
+    =Delta [ A B h (n cross j)+(A D-B C)n ],
+  h=(|l|^2-|k|^2)/|j|^2.                             (25.3)
+For unequal lengths h!=0. Two consequences:
+  (i) If a dot l!=0, then b -> T_(k,l)(a,b) is an isomorphism
+      E_l -> E_j. In the displayed coordinates its matrix is
+      Delta * [[A h,0],[-C,A]], with nonzero determinant.
+      In particular the bilinear values span E_j.
+  (ii) For a,b both nonzero, T_(k,l)(a,b)=0 iff a,b are both
+       in the common normal line C n.
+       Proof: the in-plane component gives A B=0. If A=0 then
+       C!=0, the normal component gives B=0; if B=0 similarly
+       A=0. The converse follows directly.
+For equal lengths the full isomorphism claim is not used.
+The triad is nevertheless nonzero, e.g. A=D=1, B=C=0.
+
+Step 1. Nonzero implies every mode map is invertible.
+If all M_j=0, we have the zero map. Otherwise choose j0 with
+M_(j0)!=0.
+
+Whenever j is nonparallel to j0 and |j|!=|j0-j|, the decomposition
+j0=j+(j0-j) has nonparallel unequal-length inputs. By (25.3)(i),
+if M_j=0, (25.2) would imply M_(j0)=0. Thus M_j!=0 for
+every such j.
+
+Fix any nonzero k and suppose some nonzero a in E_k lies in
+ker M_k. Choose an integer vector j satisfying:
+  j not parallel to j0, j not parallel to k;
+  |j|!=|j0-j|, |k|!=|j-k|;
+  a dot j!=0.
+Existence: choose an integer direction v outside the finite union
+of the proper real linear subspaces defined by parallelism to
+j0 or k and a dot v=0. The last condition is proper even for
+complex a, since a!=0. Rational directions are dense and a
+nonempty open complement exists. Clear denominators. Take
+j=L v with large positive integer L. The first length equality
+would be 2L j0 dot v=|j0|^2, which excludes at most one L;
+the second equality is impossible for all sufficiently large L.
+The dot condition and nonparallelism persist.
+
+Put l=j-k. The above observation gives M_j!=0.
+But a dot l=a dot j!=0 since a dot k=0. The pair (k,l) satisfies
+(25.3)(i), so its T(a,.) is onto E_j. From M_k a=0 and (25.2),
+M_j annihilates this entire range. Contradiction.
+Every M_k is injective, hence invertible on the two-dimensional E_k.
+No assumption of invertibility was needed.
+
+Step 2. Every invertible mode map is scalar.
+For any nonparallel unequal-length pair (k,l), put a=b=n,
+the common normal. Since T(n,n)=0, (25.2) gives
+  T_(k,l)(M_k n,M_l n)=0.
+Both transformed vectors are nonzero by Step 1. By (25.3)(ii),
+M_k and M_l each preserve C n.
+For each fixed k choose three integer l whose cross-normal lines
+C(k cross l) are pairwise distinct and whose lengths differ
+from |k|. To construct them, take l1,l2 with independent
+projections to the real k-perpendicular plane; take l3=l1+l2;
+then use sufficiently large positive integer multiples.
+The three real normal lines are distinct also as complex lines.
+A complex-linear operator on a two-dimensional space preserving
+three distinct lines is scalar: the first two give an eigenbasis,
+and the third has two nonzero coordinates, forcing the eigenvalues
+to coincide. Therefore
+  M_k=m(k) I, m(k)!=0.
+
+Step 3. Scalar multiplicativity and reality.
+Every nonparallel triad has some nonzero T value, so (25.2) gives
+  m(k+l)=m(k)m(l)
+for every nonparallel k,l. For collinear k,l with k+l!=0,
+take r nonparallel to k; expand m(k+l+r) first using (k+l,r)
+and then using (k,l+r),(l,r). Cancel m(r)!=0.
+For opposite frequencies, compare
+  m(r)=m(k)m(r-k)=m(k)m(-k)m(r)
+using a nonparallel r. Thus m(-k)m(k)=1. With m(0)=1 this
+is a character of Z^3. The reality condition m(-k)=conj(m(k))
+forces |m(k)|=1. Choose x0 in T^3 with
+m(e_i)=exp(2*pi*i*x0_i), i=1,2,3. Multiplicativity then gives
+m(k)=exp(2*pi*i*k dot x0) for every nonzero k.
+The resulting operator is exactly translation u(x)->u(x+x0).
+
+THEOREM:
+  M B(u,u)=B(Mu,Mu) for all real solenoidal Fourier polynomials
+  iff M is zero or one spatial translation.             (25.4)
+Translations and zero satisfy the identity directly.
+This strengthens TXC07: singular and non-scalar complex-linear
+polarization maps are now included. A spatial translation preserves
+the actual energy, enstrophy, production, all physical secants and
+regularity. It cannot change a regular trajectory into a singular
+one. The zero map supplies no positive production.
+
+======================================================================
+TXC26 — FINITE ALGEBRAIC ANCHOR TESTS
+======================================================================
+
+Fix an anchor k0!=0. We construct a finite set of triad pairs
+P(k0), independent of any arithmetic packet, with the following
+exact implication for an assignment of mode maps on the involved
+finite set:
+  reality + (25.2) for P(k0) + M_(k0)!=0
+    -> |det M_(k0)|=1.                                 (26.1)
+Determinants are of complex-linear endomorphisms of E_(k0).
+The assignment need not extend to an infinite intertwiner.
+
+Finite injectivity gadget for any specified mode k.
+For j0=k0 choose two integer vectors j1,j2 with independent
+projections onto the real E_k plane. Choose them so neither is
+parallel to k or j0, and so
+  |j_i|!=|j0-j_i|, |k|!=|j_i-k|, i=1,2.
+Construct independent projected integer directions by avoiding
+the finitely many proper linear subspaces as in Step 1, and
+take large multiples to satisfy the length inequalities.
+Include the four tests
+  (j_i,j0-j_i), (k,j_i-k), i=1,2.
+The first pair of each type forces M_(j_i)!=0, since M_(j0)!=0
+and T spans E_(j0). If M_k has nonzero kernel vector a,
+independence of the two projections forces at least one
+a dot j_i!=0, including for complex a. The second test and
+(25.3)(i) then force M_(j_i)=0, contradiction.
+Thus these four tests guarantee invertibility of M_k.
+
+Finite scalarity gadget for any specified k.
+Choose the three l_1,l_2,l_3 with distinct cross-normal lines
+as in Step 2. Include the injectivity gadgets for k and all
+three l_i, together with the three tests (k,l_i).
+They imply scalarity of M_k by the three-line argument.
+
+Anchor determinant gadget.
+Choose r not parallel to k0, for example a coordinate vector
+not parallel to it. Include the scalarity gadgets for the
+four modes k0,-k0,r,r-k0, and the two tests
+  (k0,r-k0), (-k0,r).
+All relevant scalars are nonzero. The last two tests give
+  m(r)=m(k0)m(r-k0), m(r-k0)=m(-k0)m(r).
+Cancel m(r), apply reality, obtain |m(k0)|=1. Thus
+|det M_(k0)|=|m(k0)^2|=1. This proves (26.1).
+Include the negative of every involved mode for the finite
+reality constraints. Every chosen mode and pair can be obtained
+by integer enumeration subject to finite polynomial conditions.
+The construction terminates by the existence arguments above.
+No infinite-mode compactness or actual flow verification is
+needed for this finite algebraic theorem.
+
+======================================================================
+TXC27 — POSITIVE FINITE RIGIDITY GAP FOR SATAKE NORMALIZATION
+======================================================================
+
+Fix rational p>1 (in the actual arithmetic application p is a
+prime). Let P(k0) be the finite tests from TXC26, and K the finite
+set of input/output modes and their negatives. For each k in K
+choose a rational real basis of the plane k-perpendicular, the
+same basis for k and -k. For example solve k dot a=0 for one
+coordinate with nonzero integer coefficient, leaving the other
+two free. These bases complexify to E_k.
+Their Hermitian norm matrices H_k have rational entries.
+
+For a finite assignment M=(M_k) in these bases define
+  D(M)=sum_(k,l in P(k0)) sum_(a,b in their two basis vectors)
+       || M_(k+l) T_(k,l)(a,b)
+          - T_(k,l)(M_k a,M_l b)||^2.
+The outer notation denotes the sum over ordered pairs in P(k0);
+there are four basis-pair terms per triad.
+Every Leray projection has rational coefficients in Cartesian
+coordinates. Hence D is a real polynomial with rational
+coefficients in the real and imaginary parts of the matrix
+entries. The bilinear residual identity holds on all
+polarizations iff D=0.
+
+Consider assignments with
+  M_(-k)=conj(M_k), ||M_k||_op<=1 for all k in K,
+  |det M_(k0)|^2=1/p.                                  (27.1)
+These are compact conditions in finitely many real coordinates.
+In rational bases contractivity is equivalently
+  H_k-M_k^* H_k M_k is PSD;
+the 2-by-2 Hermitian PSD criterion uses its diagonal and determinant.
+Thus all constraints are polynomial equalities and inequalities
+over Q. The set is nonempty: assign M_(k0)=p^(-1/4) I,
+its conjugate at -k0 and zero at other modes.
+By the finite determinant gadget, D=0 would force
+|det M_(k0)|^2=1, contradicting (27.1). Consequently
+  min_(M satisfying 27.1) D(M)>0.                      (27.2)
+The existence of a positive minimum is an ordinary finite
+compactness theorem. It also provides a rational certificate
+target: by decidability of real closed fields one may enumerate
+h=1,2,... and decide whether the finite system (27.1) together
+with D<2^(-h) has any solution. For sufficiently large h there
+is none. That h yields the exact rational lower bound
+  D(M)>=2^(-h) for all assignments satisfying (27.1).
+This is an in-principle finite algebraic procedure, not a
+computed value or an implemented verifier. No complexity
+or practical runtime claim is made.
+
+Application to actual normalized rank-two Satake actions.
+Take a fixed actual unramified GL(2) packet alpha_1,alpha_2,
+with |alpha_1 alpha_2|=1. Under R14 put
+beta_i=p^(-1/4) alpha_i, so |beta_i|<=1. If its normalized
+diagonal operator is realized on E_(k0) in an orthonormal
+basis, it satisfies
+  ||M_(k0)||<=1, |det M_(k0)|^2=p^(-1).
+This determinant is strictly between zero and one.
+Any proposed contractive extension of this action to all
+physical polarization spaces must therefore violate at least
+one of the fixed finite tests with positive residual size:
+  max_(basis-pair tests) ||residual||
+      >= sqrt(2^(-h)/(4 card P(k0))).
+It cannot be an arbitrarily accurate universal nonlinear
+intertwiner on a sequence of increasing Galerkin cutoffs.
+All the involved finite modes eventually lie within each
+large enough actual cutoff. The relevant output interaction
+then agrees exactly with the untruncated T.
+
+The same compactness argument works if the maps have any fixed
+finite uniform norm bound R>=1 instead of contraction.
+The explicit application concerns a fixed prime and the
+literal two-dimensional physical polarization space, not an
+arbitrary higher-rank auxiliary internal state. R14 alone does
+not supply such an extension; (27.2) obstructs a proposed class
+of extensions. If the determinant is permitted to tend to zero
+and every fixed map tends to zero, the anchor obstruction need
+not hold. Similarly state-dependent approximate identities
+along one trajectory are not universal basis-pair tests.
+
+======================================================================
+TXC28 — LOCAL LIMITS OF APPROXIMATE INTERTWINERS
+======================================================================
+
+Suppose M^(r) is a sequence of real-compatible complex-linear
+mode maps, uniformly bounded at every fixed mode k, and the
+residual of (25.2) tends to zero for every fixed nonparallel
+pair and its basis polarizations. The maps may be defined only
+on cutoffs tending to infinity: each fixed finite set is
+eventually included.
+
+By finite-dimensional compactness and diagonal extraction on
+the countable nonzero lattice, every subsequence has a further
+subsequence converging pointwise in its mode matrices. The
+polynomial triad identities are continuous and pass to the
+limit. TXC25 then shows each limiting family is zero or a
+single spatial translation.
+
+If some fixed anchor k0 satisfies ||M_(k0)^(r)||>=delta>0
+eventually, the zero limit is excluded. It follows that
+  |det M_k^(r)| -> 1 for every fixed k,
+and for each finite K0 of modes,
+  inf_(x in T^3) max_(k in K0)
+    ||M_k^(r)-exp(2*pi*i*k dot x)I|| ->0.
+Indeed a subsequence violating either conclusion would admit
+a further pointwise convergent subsequence to a translation,
+contradicting the violation on that fixed finite set.
+No convergence in a global Sobolev operator norm is asserted.
+
+This gives a qualitative rigidity diagnostic complementary to
+the fixed finite algebraic gap TXC27. An anchored nonunitary
+radial Satake multiplier cannot survive the approximate exact-
+conjugacy limit. A sequence of different translations is allowed.
+No global regularity result for general NSE follows from this
+classification.
+
+======================================================================
+TXC29 — ASSESSMENT AND REMAINING TRANSFER
+======================================================================
+
+The previous root R14 -> SSCB is still open. TXC25-TXC28 close
+a specific proposed transfer mechanism negatively: a universal
+mode-preserving linear conjugacy of the actual nonlinearity,
+even with full complex polarization maps and without initial
+invertibility, cannot realize a nontrivial Satake radial action.
+For fixed normalized rank-two packets its approximate variant
+has a strictly positive finite algebraic defect.
+
+This is not a disproof of the frozen implication. A viable
+arithmetic construction would need a trajectory-specific
+phase-sensitive estimate, a nonlinear selector, or a mechanism
+outside the mode-preserving linear intertwiner class. In
+particular, the finite residual bounds of TXC14 for actual
+individual polynomial paths cannot be inferred merely from
+the Satake operator norm. A nonzero universal residual also
+does not show that the residual on every individual state is
+bounded away from zero.
+
+TXC24 remains the genuine unresolved endpoint:
+  R14 -> existence of uniform-budget cofinal phase-selected
+         rational physical certificates (TXC23).
+No extra assumption is added. No such certificate construction
+has been found in this batch.
+
+Source anchors, exact inspected revision:
+  ../../../B-Tier.txt: TXC07 scalar intertwiner rigidity.
+  ../B-Tier.txt: TXC18-TXC24 phase selection.
+  ../../B-Tier.txt: TXC14-TXC17 rational certificates.
+  Ramanujanse/Spine/WA02_CANONICAL_COMMUTATOR/B-Tier.txt:
+    literal Fourier triad convection (SC11).
+  Ramanujanse/Spine/WA01_ARITHMETIC_GRAM/B-Tier.txt:
+    normalized Satake parameters and unit central character.
+  Ramanujanse/Ramanujanse/Spine/TJArithmeticGap.lean:
+    tjBeta and tjQuarterUpper.
+  ../../../../R9_NATIVE_WORK_PASS.json:
+    previous native intermediate evidence only.
+
+TXC25-TXC27 have complete finite-algebraic paper arguments
+and are candidates for independent formalization. Their
+compilation would not close TXC24. The primary root is
+NOT YET A-TIERABLE; the root signal is withheld.
+No goal change, pin adoption, Lean execution, checker
+implementation, new native pass or final certification.

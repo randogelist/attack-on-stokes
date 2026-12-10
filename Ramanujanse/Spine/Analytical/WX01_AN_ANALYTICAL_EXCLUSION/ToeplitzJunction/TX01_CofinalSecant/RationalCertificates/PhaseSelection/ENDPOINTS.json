@@ -98,5 +98,17 @@
   "newNativeWorkPass": false,
   "checkerImplementationCreated": false,
   "rootClosed": false,
-  "finalCertification": false
+  "finalCertification": false,
+  "additionalResearchReductions": [
+    {
+      "id": "TXC25",
+      "path": "MatrixRigidity/B-Tier.txt",
+      "index": "MatrixRigidity/ENDPOINTS.json",
+      "status": "DERIVED_ON_PAPER_RIGIDITY",
+      "statement": "For complex-linear real-compatible mode-preserving maps E_k -> E_k on the three-torus, exact intertwining of B(u,u) for every real solenoidal Fourier polynomial holds iff the map is zero or a spatial translation.",
+      "remaining": "TXC24",
+      "qualification": "Finite matrix rigidity and positive bounded approximate-intertwining gap exclude universal linear conjugacy; not the trajectory-specific arithmetic transfer.",
+      "rootClosed": false
+    }
+  ]
 }

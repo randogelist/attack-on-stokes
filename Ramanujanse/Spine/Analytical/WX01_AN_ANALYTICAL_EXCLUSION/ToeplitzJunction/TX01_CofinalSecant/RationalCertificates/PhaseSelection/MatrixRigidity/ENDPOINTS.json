@@ -1,0 +1,83 @@
+{
+  "schema": "ramanujanse-tx01-matrix-rigidity-b-tier-v1",
+  "branch": "main",
+  "sourceBasis": "843cb6d0bf6cd02f791c1b87c4e5235ce6e45561",
+  "publicationBase": "843cb6d0bf6cd02f791c1b87c4e5235ce6e45561",
+  "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "providerPinAdopted": false,
+  "localGoal": "RAMANUJAN_TO_STRONG_COMMUTATOR_BOUND",
+  "classification": "B_TIER_DERIVED_RIGIDITY_ROOT_OPEN",
+  "compiledDonorSource": "f4e80061e1a3fdb23b97425b4910ec9c7d034803",
+  "compiledDonorReceipt": "../../../../R9_NATIVE_WORK_PASS.json",
+  "mainDerivedEndpoint": "TXC25",
+  "mainStatement": "For complex-linear real-compatible mode-preserving maps E_k -> E_k on the three-torus, exact intertwining of B(u,u) for every real solenoidal Fourier polynomial holds iff the map is zero or a spatial translation.",
+  "finiteGap": "Fixed rational p>1 and normalized rank-two determinant |det M_anchor|^2=1/p with bounded mode maps force a positive finite universal triad-residual gap.",
+  "qualifications": [
+    "No actual transfer or singular solution constructed.",
+    "Universal basis-pair tests, not residuals along individual trajectories.",
+    "No computed rational gap or implemented quantifier elimination.",
+    "Rank-two physical polarization space; not arbitrary higher-rank internal variables."
+  ],
+  "remainingResearchEdge": "TXC24",
+  "alternateIndex": "TXC29",
+  "rootATierabilityAssessment": "NOT_YET_A_TIERABLE",
+  "intermediateCandidates": [
+    "TXC25",
+    "TXC26",
+    "TXC27"
+  ],
+  "endpoints": [
+    {
+      "id": "TXC25",
+      "title": "Exact modewise complex-linear NSE intertwiner is zero or a spatial translation",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "WA02 SC11",
+        "TXC07"
+      ]
+    },
+    {
+      "id": "TXC26",
+      "title": "Finite triad and polarization tests force a unitary anchor determinant",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC25 triad formula and injectivity argument"
+      ]
+    },
+    {
+      "id": "TXC27",
+      "title": "Strict finite algebraic approximate-intertwining gap at a normalized rank-two Satake anchor",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC26",
+        "actual rank-two unit central character",
+        "R14 upper bound for contractive normalization",
+        "finite compactness",
+        "real closed field decidability"
+      ]
+    },
+    {
+      "id": "TXC28",
+      "title": "Pointwise compactness rigidity for bounded approximate intertwiner families",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC25",
+        "diagonal compactness"
+      ]
+    },
+    {
+      "id": "TXC29",
+      "title": "Trajectory-specific arithmetic transfer to cofinal phase-selected certificates",
+      "status": "OPEN_RESEARCH_EDGE",
+      "dependencies": [
+        "TXC24"
+      ]
+    }
+  ],
+  "newCustomAxioms": 0,
+  "newLeanSource": false,
+  "newNativeWorkPass": false,
+  "checkerImplementationCreated": false,
+  "rootClosed": false,
+  "finalCertification": false
+}
