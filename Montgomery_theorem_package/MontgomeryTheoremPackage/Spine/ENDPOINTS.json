@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.39.0",
+  "version": "3.40.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -340,6 +340,24 @@
             "nonzero-form gap Delta with faceBlockY*Delta large"
           ],
           "theoremic_support": "PositiveFaceMassUpper and FaceCoreAsymptotics control retained/full mass; GM theorem-port supplies the phase hit."
+        },
+        "deterministic_power_core_donor": {
+          "name": "CanonicalFacePowerCoreMIndependenceGapLaw",
+          "status": "structured_sufficient_arithmetic_donor_open",
+          "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FacePowerCoreMassCarrying_uncompiled.lean",
+          "omitted_mass_bridge": "powerCoreTailLaw_to_sparseOmittedMassPort",
+          "bridge_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FacePowerCoreOmittedBridge_uncompiled.lean",
+          "composed_theorem": "powerCoreArithmetic_to_hybrid",
+          "research_content": [
+            "choose fixed delta>0 after requested tolerance",
+            "choose arbitrarily large but finite common coefficient budget M",
+            "bounded M-independence on the deterministic retained core gamma<=T^(1-delta)",
+            "positive gap Delta with 1/(faceBlockY*Delta) small cofinally"
+          ],
+          "classical_support": [
+            "PositiveFaceMassUpper",
+            "FacePowerCoreTailLaw"
+          ]
         }
       },
       "stronger_alternate_upper_donor": {
@@ -740,6 +758,8 @@
     "wa07_upper_exact_mixing_dini_split": "prepared_source_theorem_bodies_uncompiled",
     "wa07_upper_pair_sum_rigidity_donor": "prepared_source_theorem_bodies_uncompiled",
     "wa07_canonical_source_root": "prepared_source_only_uncompiled",
-    "wa07_canonical_focused_work_check": "prepared_source_only_no_worker_assigned"
+    "wa07_canonical_focused_work_check": "prepared_source_only_no_worker_assigned",
+    "wa07_face_power_core_mass_carrying": "prepared_source_theorem_bodies_uncompiled",
+    "wa07_face_power_core_omitted_bridge": "prepared_source_theorem_bodies_uncompiled"
   }
 }
