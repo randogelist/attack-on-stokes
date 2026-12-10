@@ -92,6 +92,62 @@ def FourZeroCoefficientZeroIffPairMatch : Prop :=
       (∀ s, fourZeroRelationCoefficient a b c d s = 0) ↔
         PairMatch a b c d
 
+/-- The finite coefficient-vector criterion is exact. -/
+theorem fourZeroCoefficientZero_iff_pairMatch :
+    FourZeroCoefficientZeroIffPairMatch := by
+  intro T a b c d
+  constructor
+  · intro h
+    by_cases hac : a = c
+    · left
+      refine ⟨hac, ?_⟩
+      subst c
+      by_contra hbd
+      have hb := h b
+      unfold fourZeroRelationCoefficient at hb
+      by_cases hba : b = a <;> simp [hba, hbd] at hb
+    · have had : a = d := by
+        by_contra had
+        have ha := h a
+        unfold fourZeroRelationCoefficient at ha
+        by_cases hab : a = b <;> simp [hab, hac, had] at ha
+      right
+      refine ⟨had, ?_⟩
+      subst d
+      by_contra hbc
+      have hb := h b
+      unfold fourZeroRelationCoefficient at hb
+      by_cases hba : b = a <;> simp [hba, hbc] at hb
+  · intro h
+    intro s
+    rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
+      simp [fourZeroRelationCoefficient]
+
+/-- The upper-packet relation vector is nonzero whenever the two pairs do not match. -/
+theorem upperPairRelationCoefficientBridge :
+    UpperPairRelationCoefficientBridge := by
+  intro Y shell i j k l hnot
+  let a := upperFourthIndexEquivZero Y shell i
+  let b := upperFourthIndexEquivZero Y shell j
+  let c := upperFourthIndexEquivZero Y shell k
+  let d := upperFourthIndexEquivZero Y shell l
+  by_contra hnone
+  push_neg at hnone
+  have hmatch : PairMatch a b c d :=
+    (fourZeroCoefficientZero_iff_pairMatch
+      (T := 2 * upperShellHeight Y shell) a b c d).mp hnone
+  rcases hmatch with ⟨hac, hbd⟩ | ⟨had, hbc⟩
+  · apply hnot
+    left
+    constructor
+    · exact (upperFourthIndexEquivZero Y shell).injective hac
+    · exact (upperFourthIndexEquivZero Y shell).injective hbd
+  · apply hnot
+    right
+    constructor
+    · exact (upperFourthIndexEquivZero Y shell).injective had
+    · exact (upperFourthIndexEquivZero Y shell).injective hbc
+
 /--
 Literal upper-packet version of the same finite combinatorics.
 -/
