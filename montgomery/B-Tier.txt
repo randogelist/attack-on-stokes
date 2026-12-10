@@ -626,17 +626,18 @@ The prepared WA07 source uses an explicit normalized cubic B-spline frequency
 profile, so compact support, boundedness and quadratic vanishing are finite
 theoremic properties rather than analytical inputs.
 
-A sufficient fixed-order target is
+The minimal fixed-order target is: for some fixed eta>0,
 
   average_(local cell) |D_h(t)|^4
-    <= C/[h log^5(2h)].
+    <= C/[h log^(4+eta)(2h)].
 
 Local Fourier reproduction then gives
 
   sup |D_h|
-    << log^(-5/4)(2h),
+    << log^(-1-eta/4)(2h),
 
-and the dyadic sum is o(1). Together with the low-zero mass and terminal
+and the dyadic sum is o(1). The old log^5 target is the convenient
+specialization eta=1, not the semantic minimum. Together with the low-zero mass and terminal
 one-sided explicit-formula receiver this supplies ORD-U / WA04.
 
 The fourth moment is split into:
@@ -649,7 +650,10 @@ The fourth moment is split into:
 
 The active zero-side research root is therefore
 
-  CriticalHighShellFourthConnectedLaw.
+  CriticalHighShellFourthConnectedFlexibleLaw
+
+for some positive logarithmic reserve eta. The historical
+CriticalHighShellFourthConnectedLaw is its eta=1 sufficient specialization.
 
 An even closer spectral normal form uses the signed ordered pair-sum energy.
 For pair sums Lambda_P=gamma_1+gamma_2 and signed coefficients b_P,
@@ -664,11 +668,13 @@ For pair sums Lambda_P=gamma_1+gamma_2 and signed coefficients b_P,
 
 The active donor target is
 
-  CriticalHighShellCenteredPairSumLaw:
+  CriticalHighShellCenteredPairSumFlexibleLaw:
 
-    C4_zero(B,h) <= C/[h log^5(2h)]
+    exists eta>0:
+      C4_zero(B,h) <= C/[h log^(4+eta)(2h)]
 
-uniformly on the active wavelet grid.
+uniformly on the active wavelet grid. The fixed log^5
+CriticalHighShellCenteredPairSumLaw is the eta=1 specialization.
 
 Since B~log x,
 
@@ -717,9 +723,9 @@ worker.
 
 Active upper spectral donor normal form:
 
-  WA07_H4_SIGNED_CENTERED_PAIR_SUM_LOG_SAVING
+  WA07_H4_SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE
   =
-  CriticalHighShellCenteredPairSumLaw.
+  CriticalHighShellCenteredPairSumFlexibleLaw.
 
 Active upper arithmetic donor normal form:
 
@@ -730,9 +736,9 @@ Active upper arithmetic donor normal form:
 
 The finite/theoremic receiving chain is
 
-  signed centered pair-sum law
-    -> real connected fourth law
-    -> fixed fourth moment
+  flexible signed centered pair-sum law
+    -> flexible real connected fourth law
+    -> fixed fourth moment with exponent 4+eta
     -> local reproduction
     -> WA04
     -> ORD-U.
@@ -749,3 +755,66 @@ described in WA07-F.
 
 These donor names are INTERNAL proof routes. WA07 remains the sole open
 ordinary semantic root in the capstone architecture.
+
+
+======================================================================
+16. WA07-H4 MINIMAL LOG-RESERVE AND ACTUAL-PRIME DONOR
+======================================================================
+
+The fixed-fourth local-reproduction threshold is sharp at exponent four.
+
+If
+
+  M4(Y,h) << 1/[h log^q(2h)],
+
+then the reproduction estimate gives
+
+  sup |D_h| << log^(-q/4)(2h).
+
+For dyadic h_j=2^j H with H=log Y, the shell sum behaves like
+
+  sum_j (log H + j log 2)^(-q/4).
+
+At q=4 this is harmonic and grows like log Y on the active range, far too
+large. Every q=4+eta with eta>0 gives a convergent tail
+
+  O((log H)^(-eta/4))=o(1).
+
+Hence the narrowest fixed-fourth zero-side research leaf is
+
+  CriticalHighShellCenteredPairSumFlexibleLaw
+
+rather than a prescribed log-five law.
+
+The preferred actual-prime donor is now source-level and literal:
+
+  PrimeConnectedFourthLogSaving.
+
+With
+
+  Delta_l(x)=Chebyshev.psi(x+l)-Chebyshev.psi(x)-l,
+
+let C4(X,l) be the centered fourth cumulant. The donor asks for one fixed
+delta>0 such that, uniformly on the registered moving range,
+
+  max(0,C4(X,l))
+    << X*l/log^(5+delta)(2X/l).
+
+The extra logarithmic reserve pays for the compact/Gevrey Abel transport into
+the zero-side 4+eta law.
+
+Preferred arithmetic chain:
+
+  PrimeConnectedFourthLogSaving
+    -> explicit PT01--PT06 prime/zero transport
+    -> CriticalHighShellCenteredPairSumFlexibleLaw
+    -> CriticalHighShellFourthConnectedFlexibleLaw
+    -> fixed-fourth local reproduction
+    -> WA04
+    -> ORD-U.
+
+The transport is theoremic/A-Tierable work; the actual prime connected-fourth
+saving remains the research donor.
+
+The positive-face sector remains the fixed-slack Lamzouri ELI MGF route as a
+conditional donor. WA07 remains the sole ordinary semantic root.

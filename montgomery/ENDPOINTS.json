@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-montgomery-endpoints-v1",
-  "version": "2.9.0",
+  "version": "2.5.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
@@ -345,9 +345,13 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/KernelIdentity_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ZeroCountSquareMass_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_COARSE_ZERO_COUNT_RECONNECT.md",
-      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/SIGNED_PAIR_SUM_COSINE_NORMAL_FORM.md"
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/SIGNED_PAIR_SUM_COSINE_NORMAL_FORM.md",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthFlexibleSaving_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PrimeConnectedFourthDonor_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PRIME_CONNECTED_FOURTH_TRANSPORT.md",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_EXPONENT_THRESHOLD.md"
     ],
-    "open_leaf": "WA07-H4_SIGNED_CENTERED_PAIR_SUM_LOG_SAVING",
+    "open_leaf": "WA07-H4_SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE",
     "source_status": "prepared_uncompiled",
     "comparison_direction": {
       "upper_shell": "blockPressure <= torusPressure + o(scale)",
@@ -355,13 +359,31 @@
     },
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumLaw",
-    "normal_form": "directional logarithmic zero loss of the canonical Bessel Gibbs vector Rayleigh quotient",
+    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumFlexibleLaw",
+    "normal_form": "exists eta>0: canonical signed centered pair-sum energy has directional O(1/[h log^(4+eta)(2h)]) loss on the active fourth-wavelet grid",
     "proof_frontier": {
-      "upper_sector": "open growing-order signed tuple cancellation at k_h ~ log(Yh)",
-      "face_sector": "conditional ELI MGF donor identified at fixed critical-time slack",
-      "face_tilt": "H/log H",
-      "face_time": "exp(H^(1+1/(r+1))) for each fixed slack r"
+      "upper_sector": {
+        "id": "WA07-H4",
+        "status": "open_research_leaf",
+        "name": "SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE",
+        "exact_target": "CriticalHighShellCenteredPairSumFlexibleLaw",
+        "fixed_five_specialization": "CriticalHighShellCenteredPairSumLaw",
+        "prime_donor": "PrimeConnectedFourthLogSaving",
+        "prime_normal_form": "max(0,C4(X,l)) << X*l/log^(5+delta)(2X/l) for some delta>0",
+        "transport": "PT01--PT06 prime connected-fourth to zero pair-sum transport",
+        "reason": "local reproduction requires any fourth-moment log exponent >4; exponent 4 is insufficient"
+      },
+      "face_sector": {
+        "status": "conditional_donor_identified",
+        "donor": "Lamzouri ELI MGF comparison",
+        "schedule": "fixed slack r: log X = H^(1+1/(r+1)), tilt ~ H/log H",
+        "note": "ELI remains unproved"
+      },
+      "stronger_alternate_upper_donor": {
+        "name": "CriticalHighShellOffDiagonalLaw",
+        "status": "stronger_alternate_donor_only",
+        "reason": "requires logarithmically growing moment order"
+      }
     },
     "upper_sector_note": "Active upper research leaf is signed centered pair-sum/connected-fourth log saving on the bandlimited local terminal. Coarse zero count and pair normalization are theoremic/reconnect support.",
     "semantic_description": "uniform critical orbit-functional comparison; Gibbs name retained as compatibility label"
