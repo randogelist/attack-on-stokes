@@ -1,0 +1,489 @@
+RAMANUJANSE | AN02 — SMOOTH-SLAB CALIBRATION
+B-TIER INDEXED DERIVATION
+Date: 2026-12-10
+Branch: main
+Inspected source: 511c84215ef992ac4c2483be9421e6884958293a
+Publication base: 0742bcbb3793b205c69946c1b936d234c45758aa
+Observed provider: 286f544daf68c3dbb0aba5f3493f105d92157d78 (no pin adoption)
+Root: SMOOTH_SLAB_CALIBRATION
+Status: COMPLETE PAPER ARGUMENT; NATIVE FORMALIZATION NOT YET PREPARED OR CHECKED.
+
+The local Ramanujan-to-SSCB target and repository-wide MMSM goal are
+unchanged. This is an ordinary PDE subtheorem, independent of R14.
+The earlier AnalyticalWorkCheck R4 pass is operator-reported only and
+does not verify this new derivation. No new axiom, Lean build or
+certification is asserted.
+
+======================================================================
+00. EXACT TARGET AND INDEX
+======================================================================
+
+Target is the literal proposition Ramanujanse.SmoothSlabCalibration in
+Ramanujanse/Ramanujanse/Spine/AnalyticalTerminal.lean:
+For every a : SmoothDatum, every actual initial classical front (u,p)
+at viscosity 1 on [0,T), every 0 <= S < T, every b>0 and eps>0,
+there exists n0 such that all n>=n0 and t in [0,S] satisfy
+
+  |canonicalEnstrophy 1 h1 a n t - physicalHalfEnstrophy(u(t))| < eps,
+  |canonicalDrift 1 h1 a b n t + scaledPhysicalProduction(b,u(t))| < eps.
+
+The cutoff is the original N=n+1; no new approximation family.
+All time and space quantities are literal physical quantities.
+Here h1=unitViscosity_pos, e=physicalDissipation/2 and
+r=physicalEnstrophyRate(1,u)/2.
+
+No use of existence of a singular trajectory, stopped bound, Ramanujan,
+arithmetic exclusion, or a conjectural transfer. Constants can depend
+on the given front, compact slab, b and indicated Sobolev order, but
+not on N or on time within the slab.
+
+INDEX
+AC01  SOURCE_REUSED_PAPER_DERIVED
+  Exact canonical error and smooth slab
+  Requires: actual initial classical front and ordinary analysis
+  Donors: AnalyticalTerminal.SmoothSlabCalibration; Definitions.canonicalFamily; ErrorState.canonicalErrorCoeff; ErrorState.canonical_error_initial_dissipation
+
+AC02  PAPER_DERIVED_NEW
+  Two-extra-derivative tail contraction
+  Requires: AC01
+  Donors: SmoothReference.initial_front_uniform_sobolev_norm; TorusSobolev.torusSobolev_norm_sq; FourierTail.referenceH1Tail_coeff
+
+AC03  PAPER_DERIVED_NEW
+  Quartic inverse-cutoff residual
+  Requires: AC02
+  Donors: ReferenceC1Norm.initial_front_uniform_C1_norms; CrossTransport.physicalReferenceResidual_l2_le
+
+AC04  PAPER_DERIVED_NEW
+  Refined native cubic error inequality
+  Requires: AC01, AC03
+  Donors: ErrorEquation.initial_front_galerkin_error_hasDerivAt; CrossTransport.FINITE_ERROR_CROSS_ENSTROPHY_INEQUALITY; CanonicalErrorInequality.initial_front_canonical_error_differential_inequality
+
+AC05  PAPER_DERIVED_DONOR_REUSED
+  Quantitative small-forcing bootstrap
+  Requires: AC04
+  Donors: EventualEnstrophyBound.canonical_error_dissipation_continuousOn_Icc; SmallForcingBootstrap.guarded_cubic_small_forcing_bound_interior
+
+AC06  PAPER_DERIVED_NEW
+  Finite-cutoff H2 inverse lifting
+  Requires: AC02, AC05
+  Donors: TorusGalerkinSobolev.finiteSobolev_H2_norm_sq; PeriodicPoincare.COEFFICIENT_POINCARE
+
+AC07  PAPER_DERIVED_NEW
+  Physical enstrophy and signed power convergence
+  Requires: AC06
+  Donors: PhysicalBilinear.coefficientEnstrophyNonlinearPower_eq_physical; PhysicalEnergy.GalerkinSolution.physicalDissipation_eq; TorusGalerkinSobolev.finiteSobolev_H2_physical_norm_sq
+
+AC08  PAPER_DERIVED_NEW
+  Reciprocal drift calibration
+  Requires: AC07
+  Donors: Definitions.reciprocalDrift; AnalyticalTerminal.scaledPhysicalProduction
+
+AC09  PAPER_DERIVED_NOT_NATIVE_VERIFIED
+  Literal AN02 assembly
+  Requires: AC01, AC08
+  Donors: AnalyticalTerminal.SmoothSlabCalibration
+
+AC01 -> AC02 -> AC03 -> AC04 -> AC05 -> AC06 -> AC07 -> AC08 -> AC09.
+This uses the existing cubic error differential inequality architecture
+rather than a fresh global H^s stability proof.
+
+======================================================================
+01. AC01 — FIX THE LITERAL FRONT AND ERROR
+======================================================================
+
+Fix an arbitrary actual smooth initial front (u,p) on [0,T) at
+viscosity 1 with datum a. Fix 0<=S<T. For a zero-length slab one may
+first prove the estimates on a slightly longer positive slab strictly
+inside T, so assume S>0.
+
+Work on the unit torus with normalized measure and define
+  lambda_k=(2*pi)^2 |k|^2,  k in Z^3,
+  ||f||_Hs^2=sum_k (1+lambda_k)^s |fhat(k)|^2,
+with the vector norm summed over the three components.
+
+The native cutoffModes N is precisely the set 0<|k|<=N.
+On a solenoidal mean-zero field write P_N for this Fourier projection.
+The Leray projection L acts separately on vector Fourier coefficients;
+it commutes with P_N and Delta. All native reference fields have
+zero mean, so deletion of k=0 has no effect on a.
+
+Let
+  g_N(t)=velocity of canonicalFamily 1 h1 a n, N=n+1,
+  v_N(t)=P_N u(t),
+  w_N(t)=g_N(t)-v_N(t),
+  rho_N(t)=u(t)-v_N(t),
+  D_N(t)=||grad w_N(t)||_2^2.
+
+w_N is the physical finite synthesis of the existing
+canonicalErrorCoeff, has the literal spectral support, reality and
+solenoidality, and has w_N(0)=0. Thus D_N(0)=0, D_N>=0, and D_N is
+continuous on [0,S] and differentiable on (0,S) by the existing
+canonical error coefficient and evolution lemmas. These statements
+include the actual initial boundary. No pointwise limiting solution
+has been selected.
+
+======================================================================
+02. AC02 — TWO EXTRA DERIVATIVES GIVE N^(-2) TAIL
+======================================================================
+
+SmoothReference.initial_front_uniform_sobolev_norm applies at every
+fixed integer Sobolev order. In particular there is K>=1 such that
+  sup_[0,S] ||u(t)||_H3 <= K.
+
+For clarity, the ordinary Fourier norm here is exactly the source
+torusSobolevWeight norm: the square of the weight is 1+lambda_k.
+The donor theorem takes the Fourier transform of the actual smooth
+slice, not an arbitrary abstract Sobolev state.
+
+For any s=1,2 and k outside the cutoff with k!=0,
+  (1+lambda_k)^s
+      <= N^(-2*(3-s)) (1+lambda_k)^3,
+because 1+lambda_k >= N^2 there and N>=1.
+The omitted zero coefficient is zero. Sum this termwise bound to get
+  ||rho_N||_H1 <= K/N^2,
+  ||rho_N||_H2 <= K/N.                       (AC02.1)
+
+In particular, by physical Fourier Parseval,
+  integral |rho_N|^2 + physicalDissipation(rho_N)
+      = ||rho_N||_H1^2 <= K^2/N^4.
+For a native proof one may retain the donor's looser physical norm
+constant 12:
+  integral |rho_N|^2 + physicalDissipation(rho_N)
+      <= 12 K^2/N^4.                        (AC02.2)
+
+The squared estimate is obtained by the weighted coefficient sum,
+or by two nested Sobolev inclusions with the same cutoff and
+commuting coefficient readouts. Merely applying the existing
+one-extra-derivative tail estimate to an H2 state yields only
+N^(-2) after squaring, which is not sufficient for the inverse
+H2 lift below.
+
+Native obligations:
+  generalized two-step H3->H1 cutoff-tail lemma;
+  H3->H2 one-step tail;
+  mean-zero cutoff readout and physical H1 bound.
+
+======================================================================
+03. AC03 — N^(-4) RESIDUAL ESTIMATE
+======================================================================
+
+Reuse initial_front_uniform_C1_norms to choose M>=1 such that
+on the whole slab and physical cube
+  |v_N(x)|, ||D v_N(x)||, ||D u(x)|| <= M
+for all N. These bounds are on the smooth reference and its projection,
+not on the unknown canonical approximation.
+
+Let B(f,g)=(f dot grad)g. The exact reference truncation residual is
+  R_N = B(u,u)-B(v_N,v_N)
+      = B(rho_N,u)+B(v_N,rho_N).
+This is precisely physicalReferenceResidual u v_N rho_N.
+The triangle inequality and Cauchy--Schwarz give the direct estimate
+  ||R_N||_2^2
+     <= 2 M^2 (||rho_N||_2^2+||grad rho_N||_2^2).
+The source physicalReferenceResidual_l2_le provides a compatible
+looser bound, with 6 M^2 instead of 2 M^2.
+
+Using that source constant and AC02.2,
+  ||R_N||_2^2 <= 72 M^2 K^2/N^4.             (AC03.1)
+Continuity of R_N follows from smoothness of the reference fields.
+No estimate on the actual Galerkin solution's higher norms is used.
+
+======================================================================
+04. AC04 — REFINE THE EXISTING ERROR INEQUALITY
+======================================================================
+
+The exact projected equation for w_N is
+  partial_t w_N - Delta w_N + P_N L B(w_N,w_N)
+    = P_N L [R_N - B(v_N,w_N) - B(w_N,v_N)].
+Indeed the Galerkin equation and projected physical NSE equation
+have the same viscosity, support and projection, and their
+difference is exactly ErrorEquation.initial_front_galerkin_error_hasDerivAt.
+
+Apply FINITE_ERROR_CROSS_ENSTROPHY_INEQUALITY at viscosity 1 with
+the actual v_N,R_N and canonicalErrorCoeff. Its conclusion is
+  D_N' <= C0 D_N^3 + 24 M^2 D_N + 6 ||R_N||_2^2.
+Every hypothesis is supplied by AC01/AC03: support, reality,
+solenoidality, smooth reference, residual continuity, bounded
+reference velocity and derivative, exact forced coefficient equation.
+
+Consequently take
+  C=C0+24 M^2+1>0,  A=432 M^2 K^2>0,
+and obtain the stronger estimate
+  D_N' <= C(D_N+D_N^3)+A/N^4,   0<t<S.       (AC04.1)
+
+The current source CanonicalErrorInequality ends with A/N^2 because
+it invokes initial_front_uniform_physical_H1_tail with reference H2.
+Only the tail input changes; the native cross and error equation
+remain unchanged. The new statement should be a separate theorem,
+not a mutation of the historical compiled source.
+
+Independent paper justification of the inequality if needed:
+Pair the error equation with -Delta w_N, use solenoidal projections
+and the 3D inequality
+  ||w||_6 ||grad w||_3 ||Delta w||_2
+     <= C ||grad w||_2^(3/2)||Delta w||_2^(3/2).
+Young absorbs the self term in the viscous square and leaves C D_N^3.
+Bound each cross term by M ||grad w_N||_2 or M ||w_N||_2, use mean-zero
+Poincare, and absorb the residual through Young. This gives
+cutoff-independent constants and precisely the same structural
+estimate. No extra regularity assertion about the limit is needed.
+
+======================================================================
+05. AC05 — QUANTITATIVE SMALL-FORCING BOOTSTRAP
+======================================================================
+
+Let eps_N=A/N^4. It tends to zero and is positive. For all sufficiently
+large N choose the condition
+  2 eps_N exp((2C+1)S) <= 1.
+The existing guarded_cubic_small_forcing_bound_interior gives
+  D_N(t)<=2 eps_N exp((2C+1)t) and D_N(t)<=1 on [0,S].
+Use the actual error's continuity on the closed slab, initial zero
+and actual differentiability on its interior. In Lean, use deriv(D_N)
+as rate, deriving its equality to the supplied HasDerivAt rate.
+
+For an independent elementary proof, on the initial region D_N<=1
+we have D_N^3<=D_N, hence D_N'<=2C D_N+eps_N. Integrate after
+multiplication by exp(-2Ct) to get
+  D_N(t)<=eps_N (exp(2Ct)-1)/(2C).
+For large N this upper bound is strictly <1 on the whole slab.
+A first-hit contradiction then makes the bound valid up to S.
+Continuity handles t=0 and S. This argument proves the same
+uniform rate without assuming the unit-error guard globally.
+
+Using the native fence constant, define
+  L=(2 A exp((2C+1)S))^(1/2).
+For all sufficiently large N,
+  sup_[0,S] ||grad w_N||_2 <= L/N^2.         (AC05.1)
+This is a norm bound N^(-2), not merely convergence of the squared
+energy. It is the key additional quantitative supply beyond
+initial_front_eventual_canonical_enstrophy_bound.
+
+======================================================================
+06. AC06 — FINITE-CUTOFF H2 INVERSE LIFT
+======================================================================
+
+For each retained k, lambda_k>=4*pi^2 and lambda_k<=4*pi^2*N^2.
+By finite Fourier Parseval and the mean-zero support,
+  ||w_N||_2^2 <= D_N/(4*pi^2),
+  ||Delta w_N||_2^2 <= 4*pi^2*N^2 D_N.
+Consequently
+  ||w_N||_H1^2 <= (1+1/(4*pi^2)) D_N,
+  ||w_N||_H2^2 =
+     ||w_N||_2^2 + 2 D_N + ||Delta w_N||_2^2
+     <= (1/(4*pi^2)+2+4*pi^2) N^2 D_N.
+Set C1=(1+1/(4*pi^2))^(1/2),
+C2=(1/(4*pi^2)+2+4*pi^2)^(1/2).
+
+Combining with AC02 and AC05,
+  ||g_N-u||_H1 <= (C1 L+K)/N^2,
+  ||g_N-u||_H2 <= (C2 L+K)/N,              (AC06.1)
+uniformly on the closed slab.
+
+The inverse factor N is why the previous D_N=O(N^(-2)) rate
+would only yield an H2 boundedness estimate. The refined rate
+makes the H2 difference tend to zero.
+
+Native donor identities:
+  finiteSobolev_H1_norm_sq;
+  finiteSobolev_H2_norm_sq;
+  COEFFICIENT_POINCARE;
+  literal cutoff frequency inequality;
+  finiteSobolev_H2_physical_norm_sq.
+For native realization it is enough to prove the finite Laplacian
+square bound term by term and combine these identities.
+
+======================================================================
+07. AC07 — PASS SIGNED PHYSICAL PRODUCTION TO THE LIMIT
+======================================================================
+
+Set C_H1=C1 L+K, C_H2=C2 L+K.
+All subsequent estimates hold on the same closed slab for all
+sufficiently large N.
+
+H2 embeds into L-infinity on T^3, with an elementary Fourier proof:
+  sum_k |fhat(k)|
+    <= [sum_k (1+lambda_k)^(-2)]^(1/2) ||f||_H2.
+The scalar sum is finite because a lattice shell of radius j and
+unit width has O((j+1)^2) points (cover by disjoint unit cubes in
+an annulus of uniformly enlarged width) and the weights are
+O(j^(-4)). The vector norm version follows by triangle inequality.
+For smooth fields Fourier inversion identifies the uniformly
+convergent series with the field; finite fields need no limit.
+Thus there is a fixed B_Sob such that ||f||_infty<=B_Sob||f||_H2.
+
+The reference H2 norm is <=K; (AC06.1) gives a common bound
+K2=K+C_H2 for both g_N and u. Their H1 and Laplacian norms
+are also <=K2, and their sup norms <=B_Sob K2.
+
+Write
+  e(f)=||grad f||_2^2/2,
+  Z(f)=||Delta f||_2^2,
+  W(f)=integral <B(f,f),Delta f>,
+  r(f)=W(f)-Z(f) = physicalEnstrophyRate(1,f)/2.
+
+By difference of squares,
+  |e(g_N)-e(u)|
+    <= (||grad g_N||_2+||grad u||_2)
+         ||grad(g_N-u)||_2/2
+    <= K2 C_H1/N^2.                         (AC07.1)
+
+Likewise,
+  |Z(g_N)-Z(u)| <= 2 K2 C_H2/N.             (AC07.2)
+
+Use the exact convection difference
+  B(g_N,g_N)-B(u,u)
+    = B(g_N,g_N-u)+B(g_N-u,u).
+By Holder,
+  ||B(g_N,g_N)-B(u,u)||_2
+    <= ||g_N||_infty ||grad(g_N-u)||_2
+        + ||g_N-u||_infty ||grad u||_2
+    <= 2 B_Sob K2 C_H2/N.
+Furthermore ||B(u,u)||_2<=B_Sob K2^2.
+Then the signed nonlinear pairing obeys
+  |W(g_N)-W(u)|
+    <= ||B(g_N,g_N)-B(u,u)||_2 ||Delta g_N||_2
+         + ||B(u,u)||_2 ||Delta(g_N-u)||_2
+    <= 3 B_Sob K2^2 C_H2/N.                 (AC07.3)
+
+In particular
+  |r(g_N)-r(u)| <= (2 K2+3 B_Sob K2^2) C_H2/N.
+Call the last numerator C_r. Also |r(u)|<=B_Sob K2^3+K2^2=:R.
+
+The nonlinear sign must not be discarded. The exact source
+coefficientEnstrophyNonlinearPower_eq_physical identifies the native
+coefficient power P_N with -W(g_N), not W(g_N).
+The native Laplacian square equals Z(g_N) by finite Parseval.
+The native half-enstrophy equals e(g_N) by
+GalerkinSolution.physicalDissipation_eq.
+Therefore all three estimates are on precisely the existing canonical
+coefficient observables. No derivative convergence has been inferred
+from uniform convergence of scalar functions; the signed rate
+convergence is proved through the H2 norm and the actual cubic pairing.
+
+======================================================================
+08. AC08 — EXACT NORMALIZED DRIFT STABILITY
+======================================================================
+
+For b>0 define, as in the actual Lean source,
+  C_b(f)=b*r(f)/(b+e(f))^2.
+The literal native drift is
+  (Z(g_N)+P_N)/(b*(1+e(g_N)/b)^2)
+    = -b*r(g_N)/(b+e(g_N))^2 = -C_b(g_N).
+
+This uses exact readouts and the positivity of b. For x,y>=0
+the identity
+  |(b+x)^(-2)-(b+y)^(-2)|
+      = |x-y| * [(b+x)+(b+y)]/[(b+x)^2(b+y)^2]
+      <= 2 |x-y|/b^3
+follows by writing the last factor as the sum of two terms,
+each bounded by b^(-3). In particular there is no denominator
+problem even at zero enstrophy.
+
+Hence
+  |canonicalDrift(n,b,t)+C_b(u(t))|
+     <= (1/b)|r(g_N)-r(u)|
+         +(2R/b^2)|e(g_N)-e(u)|
+     <= C_r/(b N)+2 R K2 C_H1/(b^2 N^2).    (AC08.1)
+
+The bound is uniform in time on the slab. It is intentionally not
+uniform as b approaches zero; the target quantifies b before the
+eventual cutoff. The same b is held fixed across the cutoffs.
+
+======================================================================
+09. AC09 — ASSEMBLE THE LITERAL CALIBRATION
+======================================================================
+
+For the given front, S, b>0 and eps>0, choose the cutoff large
+enough for AC05, and large enough that
+  K2 C_H1/N^2 < eps,
+  C_r/(b N)+2 R K2 C_H1/(b^2 N^2) < eps.
+Such a common threshold follows from the elementary convergence
+of N^(-1), N^(-2) to zero. Since N=n+1, convert it to n0.
+The two simultaneous uniform estimates are exactly
+Ramanujanse.SmoothSlabCalibration, including t=0 and S.
+
+Thus the paper-level theorem is:
+  SMOOTH_SLAB_CALIBRATION : SmoothSlabCalibration.
+No conjectural hypothesis. No explicit singular datum.
+The conditional analytical receiver then gives, on paper,
+  AnalyticalExclusion(F) ->
+    RAMANUJAN_1_4 F -> StoppedCommutatorBound(1).
+The arithmetic exclusion remains open. Actual automorphic-family
+coverage still needs a native representation. This is not a proof of
+Ramanujan-to-SSCB alone.
+
+======================================================================
+10. OPTIONAL STRONGER SMOOTH-SLAB RATE
+======================================================================
+
+The same argument is not limited to H3. For every integer l>=1,
+use a uniform H^(l+1) norm of the smooth reference. Its H1 tail
+is O(N^(-l)), its squared residual is O(N^(-2l)), and the same
+H1 error bootstrap gives ||w_N||_H1=O(N^(-l)).
+For an integer s>=1, finite-frequency inversion costs at most
+C_s N^(s-1) in the H^s norm, while the reference H^s tail is
+O(N^(-(l+1-s))) when l+1>=s.
+Consequently for any fixed s>=1 and r>=1, choosing l>=s-1+r gives
+  sup_[0,S] ||g_N-u||_Hs = O(N^(-r)).
+The constants depend on the indicated orders and the given smooth
+slab. This is a separate stronger paper corollary; the shortest
+formal path to AN02 needs only AC02--AC09 with l=2 and s=2.
+No assertion beyond the maximal smooth interval is made.
+
+======================================================================
+11. NATIVE SOURCE MAP AND FORMALIZATION PLAN
+======================================================================
+
+Exact prior source revision: 511c84215ef992ac4c2483be9421e6884958293a.
+Native proof donors are existing source interfaces, not promoted
+certified theorem-binaries. Reuse the current Ramanujanse Lake
+package and the existing PriorityBaseCanonicalIdentities /
+NativeMathlib433 dependencies, without modifying their registrations.
+
+Historical Ehrenfest modules at:
+  LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/
+    Definitions.lean
+    ErrorState.lean
+    ErrorEquation.lean
+    SmoothReference.lean
+    FourierTail.lean
+    PhysicalReferenceTail.lean
+    ReferenceC1Norm.lean
+    CrossTransport.lean
+    CanonicalErrorInequality.lean
+    EventualEnstrophyBound.lean
+    SmallForcingBootstrap.lean
+
+Native vendor modules at:
+  LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/_vendor/SingularClosure/
+    Galerkin.lean
+    TorusSobolev.lean
+    TorusGalerkinSobolev.lean
+    PeriodicPoincare.lean
+    PhysicalEnergy.lean
+    PhysicalBilinear.lean
+
+Physical production donor:
+  LeanCutout/Methboke/fb78468d9a9e3b6586b06b3461d485a4127a37e3/Material/
+    MethbokeAddon/WeakFouriermanB/PhysicalEnstrophyEvolution.lean
+
+Target:
+  Ramanujanse/Ramanujanse/Spine/AnalyticalTerminal.lean
+    Ramanujanse.SmoothSlabCalibration
+  Ramanujanse/Ramanujanse/Spine/AnalyticalExclusion.lean
+    Ramanujanse.RAMANUJAN_ANALYTICAL_EXCLUSION_TO_SSCB
+
+Three native work components, once separately requested:
+M1: AC02--AC04; general weighted cutoff-tail estimate and refined
+    literal canonical error differential inequality.
+M2: AC05--AC07; rate bootstrap, inverse spectral estimates, physical
+    H2/L-infinity readout and signed cubic pairing convergence.
+M3: AC08--AC09; reciprocal rational stability and exact uniform
+    eventual quantifiers; assemble actual AN02 and the existing
+    conditional arithmetic-exclusion receiver.
+
+Native status: PAPER_DERIVED_NOT_NATIVE_VERIFIED.
+Unformalized steps are explicit; no Lean axioms, sorry placeholders,
+or unproved native theorem identifiers have been introduced.
+Neither new native compilation, final certification nor publication
+of a theorem-binary was requested or performed.

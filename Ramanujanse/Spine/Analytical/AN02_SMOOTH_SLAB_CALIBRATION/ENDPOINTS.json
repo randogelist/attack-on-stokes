@@ -1,0 +1,161 @@
+{
+  "schema": "ramanujanse-an02-b-tier-index-v1",
+  "branch": "main",
+  "parentEndpoint": "AN02",
+  "goal": "Ramanujanse.SmoothSlabCalibration",
+  "sourceBasis": "511c84215ef992ac4c2483be9421e6884958293a",
+  "publicationBase": "0742bcbb3793b205c69946c1b936d234c45758aa",
+  "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "classification": "PAPER_DERIVED_NOT_NATIVE_VERIFIED",
+  "hypotheses": [
+    "actual smooth initial classical front at unit viscosity",
+    "compact subslab strictly before front horizon",
+    "positive reciprocal scale and tolerance"
+  ],
+  "conjecturalHypotheses": [],
+  "endpoints": [
+    {
+      "id": "AC01",
+      "title": "Exact canonical error and smooth slab",
+      "status": "SOURCE_REUSED_PAPER_DERIVED",
+      "dependencies": [],
+      "donors": [
+        "AnalyticalTerminal.SmoothSlabCalibration",
+        "Definitions.canonicalFamily",
+        "ErrorState.canonicalErrorCoeff",
+        "ErrorState.canonical_error_initial_dissipation"
+      ]
+    },
+    {
+      "id": "AC02",
+      "title": "Two-extra-derivative tail contraction",
+      "status": "PAPER_DERIVED_NEW",
+      "dependencies": [
+        "AC01"
+      ],
+      "donors": [
+        "SmoothReference.initial_front_uniform_sobolev_norm",
+        "TorusSobolev.torusSobolev_norm_sq",
+        "FourierTail.referenceH1Tail_coeff"
+      ]
+    },
+    {
+      "id": "AC03",
+      "title": "Quartic inverse-cutoff residual",
+      "status": "PAPER_DERIVED_NEW",
+      "dependencies": [
+        "AC02"
+      ],
+      "donors": [
+        "ReferenceC1Norm.initial_front_uniform_C1_norms",
+        "CrossTransport.physicalReferenceResidual_l2_le"
+      ]
+    },
+    {
+      "id": "AC04",
+      "title": "Refined native cubic error inequality",
+      "status": "PAPER_DERIVED_NEW",
+      "dependencies": [
+        "AC01",
+        "AC03"
+      ],
+      "donors": [
+        "ErrorEquation.initial_front_galerkin_error_hasDerivAt",
+        "CrossTransport.FINITE_ERROR_CROSS_ENSTROPHY_INEQUALITY",
+        "CanonicalErrorInequality.initial_front_canonical_error_differential_inequality"
+      ]
+    },
+    {
+      "id": "AC05",
+      "title": "Quantitative small-forcing bootstrap",
+      "status": "PAPER_DERIVED_DONOR_REUSED",
+      "dependencies": [
+        "AC04"
+      ],
+      "donors": [
+        "EventualEnstrophyBound.canonical_error_dissipation_continuousOn_Icc",
+        "SmallForcingBootstrap.guarded_cubic_small_forcing_bound_interior"
+      ]
+    },
+    {
+      "id": "AC06",
+      "title": "Finite-cutoff H2 inverse lifting",
+      "status": "PAPER_DERIVED_NEW",
+      "dependencies": [
+        "AC02",
+        "AC05"
+      ],
+      "donors": [
+        "TorusGalerkinSobolev.finiteSobolev_H2_norm_sq",
+        "PeriodicPoincare.COEFFICIENT_POINCARE"
+      ]
+    },
+    {
+      "id": "AC07",
+      "title": "Physical enstrophy and signed power convergence",
+      "status": "PAPER_DERIVED_NEW",
+      "dependencies": [
+        "AC06"
+      ],
+      "donors": [
+        "PhysicalBilinear.coefficientEnstrophyNonlinearPower_eq_physical",
+        "PhysicalEnergy.GalerkinSolution.physicalDissipation_eq",
+        "TorusGalerkinSobolev.finiteSobolev_H2_physical_norm_sq"
+      ]
+    },
+    {
+      "id": "AC08",
+      "title": "Reciprocal drift calibration",
+      "status": "PAPER_DERIVED_NEW",
+      "dependencies": [
+        "AC07"
+      ],
+      "donors": [
+        "Definitions.reciprocalDrift",
+        "AnalyticalTerminal.scaledPhysicalProduction"
+      ]
+    },
+    {
+      "id": "AC09",
+      "title": "Literal AN02 assembly",
+      "status": "PAPER_DERIVED_NOT_NATIVE_VERIFIED",
+      "dependencies": [
+        "AC01",
+        "AC08"
+      ],
+      "donors": [
+        "AnalyticalTerminal.SmoothSlabCalibration"
+      ]
+    }
+  ],
+  "keyRate": {
+    "oldSquaredH1Forcing": "O(N^-2)",
+    "refinedSquaredH1Forcing": "O(N^-4)",
+    "squaredH1Error": "O(N^-4)",
+    "H1Error": "O(N^-2)",
+    "H2Error": "O(N^-1)",
+    "signedRateError": "O(N^-1)"
+  },
+  "rootAssembly": "AC09",
+  "remainingNativeObligations": [
+    "AC02 weighted two-derivative tail",
+    "AC04 refined native forced inequality",
+    "AC05 rate bootstrap",
+    "AC06 inverse norm and exact physical readouts",
+    "AC07 H2-to-L-infinity and signed pairing continuity",
+    "AC08 reciprocal stability",
+    "AC09 literal eventual quantifiers"
+  ],
+  "remainingConjecturalJunction": "WX01-AN AnalyticalExclusion",
+  "actualAutomorphicCoverageProved": false,
+  "previousAnalyticalPass": {
+    "classification": "OPERATOR_REPORTED_PLUS",
+    "sourceCommit": "740a9600b9a38ae5aa03dca4504c171838728a60",
+    "request": "ramanujanse-analytical-740a9600-e01-r4",
+    "notEvidenceForAN02": true
+  },
+  "leanSourceCreated": false,
+  "nativeWorkPass": false,
+  "finalCertification": false,
+  "globalGoalUnchanged": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS"
+}
