@@ -19,7 +19,7 @@ threshold are charged.
 -/
 noncomputable def upperShellLargeValueEnergy
     (Y shell : ℕ) (λ : ℝ) : ℝ :=
-  ∫ t in Set.Icc (upperBlockY Y - 2) (upperBlockY Y + 2),
+  ⨍ t in (upperBlockY Y - 2)..(upperBlockY Y + 2),
     if λ < |(upperFourthWaveletPacket Y shell).signal t| then
       |(upperFourthWaveletPacket Y shell).signal t| ^ 2
     else 0
@@ -95,6 +95,55 @@ def TruncatedVarianceDiniToActualWA04Port
   CriticalHighShellTruncatedVarianceDiniLaw →
     WA04_MONTGOMERY_LOW_ZERO_ENVELOPE_TAIL.Holds
       actualPrimeCountingProfile
+
+/--
+Full fourth-moment Dini law on the same canonical wavelet grid.
+This is stronger than the truncated-variance law.
+-/
+def CriticalHighShellFourthMomentDiniLaw : Prop :=
+  ∃ b : ℕ → ℕ → ℝ,
+    (∀ Y shell, 0 ≤ b Y shell) ∧
+    (∀ Y shell,
+      upperFourthActive Y shell →
+      upperShellFourthMoment Y shell ≤
+        (b Y shell) ^ 4 / (1 + upperShellHeight Y shell)) ∧
+    (∀ ε : ℝ, 0 < ε →
+      ∃ N : ℕ, ∀ Y J : ℕ,
+        N ≤ Y →
+        (∀ shell : ℕ, shell < J → upperFourthActive Y shell) →
+        ¬ upperFourthActive Y J →
+        (∑ shell ∈ Finset.range J, b Y shell) ≤
+          ε * upperDiniNormalization Y)
+
+/--
+Pointwise large-value inequality used to pass from fourth moments to truncated
+variance.
+-/
+theorem largeValueSquare_le_fourth_div
+    {x λ : ℝ} (hλ : 0 < λ) :
+    (if λ < |x| then |x| ^ 2 else 0) ≤
+      |x| ^ 4 / λ ^ 2 := by
+  by_cases hx : λ < |x|
+  · rw [if_pos hx]
+    have hλ2 : 0 < λ ^ 2 := sq_pos_of_pos hλ
+    apply (le_div_iff₀ hλ2).2
+    have hs : λ ^ 2 ≤ |x| ^ 2 :=
+      pow_le_pow_left₀ hλ.le hx.le 2
+    nlinarith [sq_nonneg |x|]
+  · rw [if_neg hx]
+    positivity
+
+/--
+A fourth-moment Dini envelope theoremically supplies a truncated-variance
+Dini envelope.
+
+Use λ=b+h^(-2), e=b.  The positive floor makes λ nonzero; λ≥b makes the
+large-value L2 energy at most b^2/h.  The h^(-2) dyadic floor is absolutely
+summable and negligible relative to the WA04 normalization.
+-/
+def FourthMomentDiniImpliesTruncatedVarianceDini : Prop :=
+  CriticalHighShellFourthMomentDiniLaw →
+    CriticalHighShellTruncatedVarianceDiniLaw
 
 /--
 Fourth-moment Dini control is a stronger donor for the truncated-variance law.
