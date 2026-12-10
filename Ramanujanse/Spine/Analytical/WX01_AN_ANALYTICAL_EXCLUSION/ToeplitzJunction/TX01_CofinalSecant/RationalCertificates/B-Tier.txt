@@ -1,0 +1,427 @@
+RAMANUJANSE | TX01 — SIGNED ARITHMETIC AND RATIONAL FINITE CERTIFICATES
+Branch main | B-Tier
+Inspected source 00e40dae0bb37e8354656a8d3313259c6c377f87
+Publication base 00e40dae0bb37e8354656a8d3313259c6c377f87
+Provider observed 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Frozen local root: R14 -> exists nu>0, StoppedCommutatorBound(nu).
+Global MMSM goal unchanged. Downstream: not NSE_B_T3.
+
+STATUS: derived intermediate paper theorems; full TX01 remains open.
+The previous TXC04 compactness receiver is reused, not assumed as a
+new conjecture. This batch identifies loss of Ramanujan specificity in
+the positive-defect Gram objective, then constructs a rational finite
+certificate normal form. It does NOT derive certificate existence from
+R14. No Lean compilation, new native pass, new axiom or final certification.
+
+INDEX
+TXC10   Unconditional nonnegative-cone Gram bound; sharp constant 1.
+TXC11   Signed two-point detection of the exact Satake exponent.
+TXC12   Fixed finite nonfeasibility witness under not SSCB.
+TXC13   Exact rational angular-torus canonical ODE.
+TXC14   Rational Bernstein residual enclosure for the true cutoff path.
+TXC15   Finite rational guarded-secant certificate predicate.
+TXC16   Exact certificate equivalence with unit SSCB.
+TXC17   OPEN: R14 -> cofinal rational physical certificates.
+
+======================================================================
+TXC10 — UNCONDITIONAL NONNEGATIVE-CONE COERCIVITY
+======================================================================
+
+Let S be any nonempty finite Satake packet, of rank r, at p>1.
+For nonnegative rho set beta_l=p^(-1/4) alpha_l and
+  g_rho(k)=rho^|k| * |sum_l beta_l^|k||^2/r^2,
+  G_(rho,m)=(g_rho(j-i))_(0<=i,j<=m).
+Use rho^0=1. No modulus bound on the alpha_l is needed for this
+finite matrix. The pair-power identity of the compiled R9 module
+TJArithmeticGap shows that these are exactly the real-even moments
+of the average of the finite geometric kernels. In particular
+g_rho(0)=1 and every entry is real and nonnegative.
+
+For every real coordinatewise nonnegative vector d,
+  d^T G_(rho,m) d
+    = sum_i d_i^2 + 2 sum_(i<j) g_rho(j-i) d_i d_j
+    >= ||d||_2^2.                                      (TXC10.1)
+The lower constant 1 is sharp by any one-sparse nonzero d.
+This is cone coercivity, not a PSD assertion on all signed or
+complex vectors. For rho=1/2 and the R14 upper/dual bounds, R9 also
+gives the upper bound 3 ||d||_2^2.
+
+Apply this to TXC01's nonnegative clipped secant deficit vectors.
+Let V_j be its Gram-weighted infimum and F_j the unweighted one.
+Then V_j>=F_j without R14, even for an arbitrary varying sequence
+of actual packets S_j and nonnegative smoothing radii rho_j.
+For the existential criterion over fixed B0,gamma>0,
+  SSCB(1) iff exists B0,gamma>0, liminf_j V_j=0          (TXC10.2)
+holds independently of R14. Reverse: V_j>=F_j and TXC04.
+Forward: the normalized stopped witness supplies for every j
+an actual trial with every guarded deficit exactly zero. Hence the
+Gram energy is zero for that trial regardless of the packet.
+This does not assert that every sequence of small unweighted
+defects has small weighted cost without an upper bound on G.
+
+For any probability law on an admissible finite H1 ball, the
+uncentered moment matrix Sigma=integral d d^T dmu is PSD and has
+entrywise nonnegative entries. Therefore
+  tr(G Sigma) >= tr(Sigma)
+without R14. The cofinal expected-cost version with existential
+laws is likewise equivalent to SSCB, using Dirac laws at the
+zero-cost trials in the forward direction.
+
+Consequently the arithmetic weighting in TXC05 is not an
+independent use of R14 to supply the desired physical dynamics.
+It is a valid receiving norm; the genuine arithmetic information
+must affect the admissible trial construction or a signed
+arithmetic-to-physical comparison. This result is not a disproof
+of R14 -> SSCB.
+
+======================================================================
+TXC11 — EXACT SIGNED TWO-POINT DETECTOR
+======================================================================
+
+For k>=1, use z=e_0-e_k in the matrix of size k+1:
+  z^T G_(rho,k) z = 2(1-g_rho(k)).
+Thus the nonnegative-cone lower bound is automatic, whereas the
+signed two-point tests contain actual arithmetic information.
+
+For rho>0 define lambda_l=sqrt(rho)*beta_l. Then
+g_rho(k)=r^(-2)|sum_l lambda_l^k|^2. We have the exact equivalence
+  forall k>=1, (e_0-e_k)^T G_(rho,k) (e_0-e_k)>=0
+  iff max_l |alpha_l| <= p^(1/4)/sqrt(rho).               (TXC11.1)
+
+Forward: the two-point tests give |sum lambda_l^k|<=r for every
+k>=1 (also k=0). Group distinct values lambda into xi_1,...,xi_D
+with positive integer multiplicities m_l. For each k>=1 the D
+consecutive power sums are V times the vector (m_l xi_l^k), with
+V_(a,l)=xi_l^a for 0<=a<D. Vandermonde invertibility gives
+  m_l |xi_l|^k <= r sum_a |(V^-1)_(l,a)|.
+The right side is independent of k. Taking kth roots proves
+|xi_l|<=1. Reverse follows directly by the triangle inequality.
+If |xi_l|>1, any k with the reverse strict inequality in this last
+display forces one of the D consecutive moment tests to fail.
+This gives a finite signed witness to any local bound failure.
+
+At rho=1 these signed two-sparse tests over the actual full family
+are equivalent to R14. At rho=1/2 their threshold is instead
+sqrt(2)*p^(1/4). Do not infer the original quarter bound from
+the half-smoothed two-point tests alone. This is the exact
+signed/unsigned distinction within the same arithmetic kernel.
+The contrapositive of the frozen target is now:
+  not SSCB(1) -> exists actual pi,p,k>=1 with g_1(k)>1.
+It is an equivalent open implication, not a deduction from the
+cone bound. A useful genuine bridge must connect the actual
+physical obstruction to such signed arithmetic information.
+
+======================================================================
+TXC12 — FINITE NONFEASIBILITY WITNESS WITH FIXED TESTS
+======================================================================
+
+Use TXC01's B0,gamma, rational pair enumeration, Mhat and d_(j,n,i).
+If not SSCB(1), then for every B0,gamma>0 there exists an integer
+J>=1 such that
+  forall n>=J, forall a in V_n with ||a||_H1<=B0,
+    exists i<=J, d_(J,n,i)(a)>=1/J.                    (TXC12.1)
+
+Proof by contradiction. If this fails for fixed B0,gamma, choose
+for every j>=1 one n_j>=j and a_j in the ball such that each of
+the first j deficits is <1/j. Their total squared deficit is
+<1/j. TXC04 gives SSCB(1), contradiction.
+Conversely if (TXC12.1) holds for all B0,gamma then SSCB is
+impossible: its normalized witness makes all tested defects zero
+for every j by selecting a sufficiently large n.
+
+For the supplied index i, d=g*[secant deficit]_+, g<=1 and the
+unclipped positive deficit is <=2. Hence the physical secant
+deficit is at least 1/J and g>=1/(2J). The preceding maximum
+upper guard satisfies Mhat<=J-1/(2J). Thus the violation is
+inside a genuine pre-hit interval with a definite margin.
+This finite fixed list of tests works for all sufficiently large
+cutoffs and every datum in the same H1 ball.
+It is stronger as a diagnostic than a lower bound involving only
+an increasing list of tests. It does not give a known numerical J
+or prove that a suitable J can be obtained from arithmetic.
+
+======================================================================
+TXC13 — EXACT RATIONAL COORDINATES, SAME ACTUAL NSE
+======================================================================
+
+Use the angular torus (R/(2*pi Z))^3 with normalized Haar volume.
+Set c=2*pi and
+  u(t,x)=c v(c^2 t,c x).
+The unit-torus viscosity-one NSE is exactly this rescaling of the
+angular-torus viscosity-one NSE; the time derivative, Laplacian
+and convection all carry the factor c^3. Pressure rescales by c^2.
+The corresponding finite Fourier coefficient paths scale in exactly
+the same way, with unchanged frequency indices and cutoff.
+This is the convention used in FRONTKNOB_RATIONAL_CERTIFICATE_MACHINE.
+
+For the logical n let N=n+1 and use the exact native mode set
+  K_N={k in Z^3: 0<|k|^2<=N^2}, d_N=card K_N.
+A coefficient state b is in the real linear solenoidal subspace:
+  b_0=0, b_k=0 outside K_N,
+  b_(-k)=conj(b_k), k dot b_k=0.
+The complex coordinates are real/imaginary pairs. All constraints
+are rational linear equations. The actual angular Galerkin equation
+is b'=F_N(b), where
+  (F_N(b))_k=-|k|^2 b_k
+    - i P_k sum_(l+m=k, l,m in K_N) (b_l dot m)b_m,
+  P_k=I-kk^T/|k|^2.
+It is a real polynomial ODE of degree <=2 with rational coefficients.
+It preserves the real solenoidal state subspace. This is not a
+model cascade or an approximate PDE substituted for NSE.
+
+In angular coordinates let E(b)=sum |b_k|^2,
+e(b)=(1/2)sum |k|^2 |b_k|^2, q(b)=1/(1+e(b)).
+The exact finite flow obeys E'=-4e<=0. The ordinary H1 norm squared
+is E+2e, rational on rational states. With physical e_unit=c^4 e_ang,
+the scale-b clock of the unit torus equals the scale-(b/c^4) clock
+of the angular torus at time c^2 t. The positive rate and threshold
+scale accordingly. WA03's reciprocal-scale equivalence then
+identifies existence of an angular stopped witness at scale one
+with native SSCB(1).
+
+The cofinal compactness and stability proof TXC02-TXC04 applies
+to the angular torus with the same argument (Sobolev and heat
+constants can change). The exact native H1-initial-data adapter
+remains unformalized. We use the paper proof, not a purported
+compiled theorem for varying data.
+
+======================================================================
+TXC14 — RATIONAL RESIDUAL ENCLOSURE OF THE TRUE FINITE ODE
+======================================================================
+
+Fix an integer B>=1, a positive rational gamma, H=1/gamma.
+For the angular reference use a computable enumeration of all
+rational pairs 0<s_i<r_i<H, e.g. by increasing rational height
+then lexicographic order, omitting duplicates.
+Choose j>=1, n>=j. Set R=B+1,
+  L=N^2+2 N d_N R,
+  eta_j=1/(8j),
+  M=ceil(2 L H),
+  rho=eta_j / [(1+H)(1+N^2 R) 2^M].
+All these are rational or integer.
+
+Let a be a rational solenoidal state with ||a||_H1<=B.
+Let v be the true canonical angular Galerkin solution of a.
+Energy yields ||v(t)||_2<=B for every t>=0.
+The finite inverse estimates and orthogonal projection yield
+  ||B_N(b,d)||_2 <= N sqrt(d_N) ||b||_2 ||d||_2
+                 <= N d_N ||b||_2 ||d||_2.
+Hence F_N is L-Lipschitz on the L2 ball of radius R.
+
+A candidate z is a continuous piecewise-affine rational Fourier
+path in the SAME state subspace on [0,H], with z(0)=a.
+Every knot state has L2 norm squared <=R^2. Convexity of the norm
+gives the same bound at interior times. The residual
+  r_z(t)=z'(t)-F_N(z(t))
+on each affine segment is a polynomial of degree at most two in
+the normalized segment variable theta in [0,1].
+Use the FRONTKNOB Bernstein control:
+  r0=r_z(0), r2=r_z(1), rm=r_z(1/2),
+  r1=2 rm-(r0+r2)/2.
+Here the local argument 0,1 refers to that segment, with its own
+physical time derivative. Matching three values proves
+  r_z(theta)=(1-theta)^2 r0+2 theta(1-theta)r1+theta^2 r2.
+Checking each ||r_i||_2^2<=rho^2 guarantees the residual norm
+<=rho almost everywhere on the whole path. This checker uses
+the exact projected finite ODE F_N, including every retained
+interaction. In contrast to the FRONTKNOB full PDE certificate,
+no out-of-band residual is needed here, since the soundness
+claim is only about the true finite Galerkin solution. Passage to
+the PDE uses TXC02-TXC04, not a false full PDE residual claim.
+
+The error satisfies
+  ||z(t)-v(t)||_2
+    <= integral_0^t [rho+L||z(s)-v(s)||_2] ds.
+Both trajectories remain in the radius-R ball, so no uncertain
+numerical stability assumption is used. Integral Gronwall gives
+  sup_[0,H] ||z-v||_2 <= rho H exp(LH)
+                      <= rho H 2^M
+                      <= eta_j/(1+N^2 R).
+The middle inequality follows from log 2>=1/2 and M>=2LH.
+The positive quadratic enstrophy has Lipschitz bound
+  |e(z)-e(v)| <= (N^2/2)(||z||_2+||v||_2)||z-v||_2
+                 <= N^2 R ||z-v||_2.
+Therefore both |e(z)-e(v)| and |q(z)-q(v)| are <=eta_j uniformly.
+For the latter use |1/(1+x)-1/(1+y)|<=|x-y| for x,y>=0.
+All error tolerances in the checker are rational; the exponential
+is used only in the mathematical soundness proof.
+
+======================================================================
+TXC15 — THE FINITE RATIONAL CERTIFICATE
+======================================================================
+
+Given B,gamma,j, a certificate consists of n>=j and finitely many
+strictly ordered rational knots with rational solenoidal states,
+starting at 0 and ending at H. It contains all first j pairs'
+endpoints s_i,r_i. Require:
+  (1) initial squared H1 norm <=B^2;
+  (2) all knot squared L2 norms <=R^2;
+  (3) every segment passes the three Bernstein residual tests
+      in TXC14;
+  (4) for each i<=j, put
+        Mhat_i=max_{knots t<=r_i} e(z(t))+eta_j.
+      Accept this test iff
+        Mhat_i>=j
+        OR q(z(s_i))-q(z(r_i))>=gamma(r_i-s_i)-1/j.
+
+The residual uses exact rational complex arithmetic and rational
+Leray projection. The enstrophy is convex on each affine
+segment, so the maximum of e(z) on the prefix is its knot maximum.
+Consequently the preceding maximum of the TRUE Galerkin path
+satisfies
+  M_i(v)<=Mhat_i<=M_i(v)+2eta_j.
+If Mhat_i<j, acceptance proves a true secant lower bound with
+error 1/j+2eta_j=5/(4j). If Mhat_i>=j the test imposes no
+secant condition. This is legitimate: for each fixed interval
+that remains smooth in the eventual limit, TXC03 guarantees
+bounded preceding maxima, so the inactive branch eventually
+becomes unavailable. The all-earlier-times guard is essential.
+
+Encode the finite rational list by a natural-number code w using
+any standard effective integer/rational list encoding. Call the
+predicate C(B,gamma,j,w). For fixed rational inputs and finite
+w, this is a decidable arithmetic predicate: check the finite
+mode constraints, all the displayed rational equalities and
+inequalities, and the finite time ordering. No evaluation of
+real flow maps or Satake parameters is part of the checker.
+No implementation or executable test receipt is claimed here.
+Resource exhaustion would be UNKNOWN, not a rejection proof.
+
+======================================================================
+TXC16 — EXACT RATIONAL CERTIFICATE EQUIVALENCE
+======================================================================
+
+THEOREM (B-Tier):
+  SSCB(1) iff exists integer B>=1, rational gamma>0,
+                    forall j>=1, exists w, C(B,gamma,j,w). (TXC16.1)
+It is equivalent to require certificates at unbounded j.
+
+Forward. Normalize the angular stopped witness to reciprocal
+scale one. Reduce the positive rate to a positive rational
+gamma if necessary. The enlarged horizon introduces no new
+pre-hit times after the first threshold hit, by WA03 and positivity
+of the reciprocal clock. Choose integer B strictly above the
+H1 norm of its one smooth angular datum.
+For a given j choose n>=j sufficiently large for the original
+stopped inequality and with threshold R_n>=j+1. Let a*=P_n a_smooth
+and let v* be its actual finite trajectory on [0,H].
+The rational points of V_n are dense: approximate the real and
+imaginary half-lattice coordinates by rationals and apply the
+rational Leray projector, then restore conjugate symmetry.
+Choose a rational a close enough to a* that ||a||_H1<=B, and
+its true path v satisfies |e(v)-e(v*)|<=eta_j and
+|q(v)-q(v*)|<=eta_j on [0,H]. This follows from ordinary continuous
+dependence of the fixed finite polynomial ODE, or the same
+Lipschitz/Gronwall bound on the bounded-energy ball.
+
+Construct a rational polygonal z approximating v. Include all
+specified s_i,r_i in a rational partition with mesh tending to
+zero. First interpolate exact values of the smooth finite path;
+the chord derivative on each segment differs from v' there by
+at most the modulus of continuity of v' on that segment. Round
+the endpoint states inside V_n by rational projection with
+errors smaller than o(the minimum segment length), and keep
+z(0)=a exactly. Then z and its piecewise derivative converge
+uniformly to v and v' respectively away from knots, including
+the one-sided evaluations on each segment. Thus the residual
+converges uniformly to zero on the closed individual segments.
+Choose the mesh and rounding so that residual norm <=rho/3
+at all segment points and knot norms <=R. Its middle Bernstein
+coefficient then has norm <=3*(rho/3)=rho; the endpoints also
+pass. TXC14 proves the stated eta_j clock and enstrophy errors.
+
+If the certificate test has Mhat_i<j, the true v maximum is <j
+and v* maximum is <j+eta_j<=j+1<=R_n. Its stopped inequality
+holds across the whole interval [s_i,r_i]. Hence
+  q(v*(s_i))-q(v*(r_i))>=gamma(r_i-s_i).
+The polygon clock differs from q(v*) by at most 2eta_j at each
+endpoint, giving the required inequality with slack 4eta_j
+=1/(2j)<1/j. Tests with Mhat_i>=j are automatically accepted.
+This constructs a certificate for every j with fixed B,gamma.
+
+Reverse. Choose a cofinal sequence of accepted certificates.
+Their rational initial data have the fixed angular H1 budget B.
+The certified true finite paths have cutoffs tending to infinity.
+Apply the compactness and stability argument TXC02-TXC03 in
+angular coordinates. After extraction obtain an H1 mild solution
+u with maximal lifetime T>0, strong H1 convergence on every
+compact positive-time slab inside T, and bounded preceding
+enstrophy maxima on every [0,r] with r<T.
+Fix one enumerated pair with 0<s_i<r_i<min(T,H).
+For sufficiently large trials it is tested, and
+Mhat_i<=M_i(v)+2eta_j remains bounded. Thus Mhat_i<j eventually.
+TXC14-TXC15 prove the true secant bound with error 5/(4j).
+Passing to the limit and using continuity/density gives
+q(s)-q(r)>=gamma(r-s) on all interior pairs, including s=0
+by H1 continuity. Positivity at every interior time forces
+T<=H, exactly as TXC04. Shift to a positive smooth time,
+rescale to the unit torus, and normalize the reciprocal scale.
+The positive terminal derivative bound remains positive:
+if e_ang=e, the factor converting the angular scale-one rate to
+the unit-torus scale-one rate is
+  c^2*c^4*(1+e)^2/(1+c^4 e)^2,
+bounded below by c^2*min(c^4,c^(-4))>0.
+The literal smooth maximal front therefore satisfies a terminal
+positive rate and hence the compiled R9 terminal secant receiver.
+This gives native SSCB(1) at the level of the paper proof.
+No claim of a native work pass for this new receiver is made.
+
+This is an exact finite rational certificate characterization
+of SSCB, not of all possible mechanisms of NSE nonregularity.
+It uses one fixed budget and rate; dropping either uniformity
+condition would invalidate the extraction. No finite collection
+of accepting certificates suffices by itself. All j or an unbounded
+sequence is essential. The theorem supplies a concrete arithmetic
+target, not a proof of certificate existence.
+
+======================================================================
+TXC17 — REMAINING GENUINE RAMANUJAN IMPLICATION
+======================================================================
+
+The frozen root now admits the following precise sufficient and
+necessary proof target:
+  R14 -> exists integer B>=1, rational gamma>0,
+                       forall j>=1, exists w, C(B,gamma,j,w).
+All the finite verifier conditions in C are rational. This is a
+new receiving formulation of TXC08, not a newly added premise.
+Any genuine proof must use actual full-family Ramanujan information
+to establish these cofinal certificates with uniform B,gamma,
+or otherwise prove the original TX01.
+
+The arithmetic Gram weighting of nonnegative defects alone is
+now proved to be independent of R14 (TXC10). The signed two-point
+tests at rho=1 retain precisely R14 (TXC11). A promising scope
+for further work is a phase-sensitive transport using these
+signed arithmetic constraints to supply finite polynomial trials.
+No such transport, uniform certificate construction, or
+contradiction between the finite physical nonfeasibility witness
+TXC12 and the actual arithmetic constraints has been established.
+Do not declare the remaining implication as an axiom or replace
+the actual automorphic family by arbitrary packet records.
+
+Source anchors (exact inspected revision):
+  ../B-Tier.txt: TXC01-TXC09.
+  ../ENDPOINTS.json.
+  ../../R9_NATIVE_WORK_PASS.json (native donor f4e80061...).
+  Ramanujanse/Ramanujanse/Spine/TJArithmeticGap.lean:
+    TJ_PAIR_POWER_TRACE, TJ_PAIR_MOMENT_REAL,
+    TJ_ARITHMETIC_HALF_SMOOTHED_BOUNDS.
+  Ramanujanse/Ramanujanse/Spine/TJTerminalClock.lean:
+    TJ_UNIT_STOPPED_IFF_POSITIVE_SECANT.
+  Ramanujanse/Spine/WA02_CANONICAL_COMMUTATOR/B-Tier.txt.
+  Ramanujanse/Spine/WA03_STOPPED_NORMAL_FORM/B-Tier.txt.
+  docs/FRONTKNOB_RATIONAL_CERTIFICATE_MACHINE.txt:
+    angular coordinate rescaling and Bernstein residual construction.
+  computational-construction/frontknob_rational_t3.py:
+    exact-rational reference encoding and segment residual logic;
+    existing full-PDE checker is not a new stopped-certificate checker.
+  LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/
+    Material/_vendor/SingularClosure/Galerkin.lean:
+    cutoffModes, coefficientLeray, coefficientTransport, galerkinRhs.
+
+Assessment: TXC10 and TXC11 are independently formalizable finite
+algebraic intermediate theorems. TXC14-TXC16 have a paper proof;
+native varying-datum compactness/stability and rational checker
+formalization are still outstanding. The primary R14 -> SSCB
+target is NOT assessed A-Tierable yet. The root A-Tierability sign
+is withheld. No proof evidence, compilation or goal/pin change.

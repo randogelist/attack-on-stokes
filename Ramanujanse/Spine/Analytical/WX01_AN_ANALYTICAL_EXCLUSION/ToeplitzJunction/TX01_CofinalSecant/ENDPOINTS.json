@@ -114,5 +114,17 @@
   "newLeanSource": false,
   "newNativeWorkPass": false,
   "rootClosed": false,
-  "finalCertification": false
+  "finalCertification": false,
+  "additionalResearchReductions": [
+    {
+      "id": "TXC16",
+      "path": "RationalCertificates/B-Tier.txt",
+      "index": "RationalCertificates/ENDPOINTS.json",
+      "status": "DERIVED_ON_PAPER_RECEIVER_ONLY",
+      "statement": "SSCB(1) iff exists B>=1 integer, gamma>0 rational, forall j>=1, exists natural code w, C(B,gamma,j,w)",
+      "remaining": "TXC17",
+      "qualification": "TXC10 removes R14 from nonnegative Gram weighting; the root remains open.",
+      "rootClosed": false
+    }
+  ]
 }

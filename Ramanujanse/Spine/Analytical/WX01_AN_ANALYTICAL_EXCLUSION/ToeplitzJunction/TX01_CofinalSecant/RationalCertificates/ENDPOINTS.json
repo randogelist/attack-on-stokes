@@ -1,0 +1,112 @@
+{
+  "schema": "ramanujanse-tx01-rational-certificate-b-tier-v1",
+  "branch": "main",
+  "sourceBasis": "00e40dae0bb37e8354656a8d3313259c6c377f87",
+  "publicationBase": "00e40dae0bb37e8354656a8d3313259c6c377f87",
+  "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "providerPinAdopted": false,
+  "localGoal": "RAMANUJAN_TO_STRONG_COMMUTATOR_BOUND",
+  "classification": "B_TIER_DERIVED_RECEIVERS_ROOT_OPEN",
+  "compiledDonorSource": "f4e80061e1a3fdb23b97425b4910ec9c7d034803",
+  "compiledDonorReceipt": "../../R9_NATIVE_WORK_PASS.json",
+  "mainDerivedEndpoint": "TXC16",
+  "statement": "SSCB(1) iff exists B>=1 integer, gamma>0 rational, forall j>=1, exists natural code w, C(B,gamma,j,w)",
+  "genuineRemainingEdge": "TXC17",
+  "remainingStatement": "R14 implies uniform-budget cofinal rational physical certificates",
+  "arithmeticScopeCorrection": "TXC10 proves unconditional lower constant 1 on nonnegative deficits; existential Gram-weighted feasibility does not itself use R14. TXC11's unsmoothed signed two-point criterion retains R14.",
+  "nativeFormalizationOutstanding": [
+    "TXC02-TXC03 varying-data H1 local mild compactness and stability",
+    "exact rational/angular cutoff adapter and certificate soundness/completeness",
+    "actual automorphic-family readout"
+  ],
+  "endpoints": [
+    {
+      "id": "TXC10",
+      "title": "Unconditional sharp nonnegative-cone coercivity and weighting independence",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TJ_PAIR_POWER_TRACE",
+        "TJ_PAIR_MOMENT_REAL",
+        "TXC04"
+      ]
+    },
+    {
+      "id": "TXC11",
+      "title": "Exact signed two-point Satake exponent detector",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TJ03",
+        "TJ_PAIR_POWER_TRACE"
+      ]
+    },
+    {
+      "id": "TXC12",
+      "title": "Fixed finite nonfeasibility witness for every budget/rate under not SSCB",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC04"
+      ]
+    },
+    {
+      "id": "TXC13",
+      "title": "Exact rational angular canonical Galerkin coordinates",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "WA02",
+        "WA03",
+        "FRONTKNOB_RATIONAL_CERTIFICATE_MACHINE"
+      ]
+    },
+    {
+      "id": "TXC14",
+      "title": "Rational Bernstein residual enclosure for the true finite flow",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC13",
+        "FRONTKNOB Bernstein residual method",
+        "ordinary finite ODE Gronwall"
+      ]
+    },
+    {
+      "id": "TXC15",
+      "title": "Decidable finite rational guarded secant predicate",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC14",
+        "TXC01"
+      ]
+    },
+    {
+      "id": "TXC16",
+      "title": "SSCB(1) iff uniform-budget cofinal rational certificates",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC02",
+        "TXC03",
+        "TXC15",
+        "WA03",
+        "R9 TJ_UNIT_STOPPED_IFF_POSITIVE_SECANT"
+      ]
+    },
+    {
+      "id": "TXC17",
+      "title": "RAMANUJAN_COFINAL_RATIONAL_PHYSICAL_CERTIFICATES",
+      "status": "OPEN_RESEARCH_EDGE",
+      "dependencies": [
+        "R14",
+        "TXC16"
+      ]
+    }
+  ],
+  "rootATierabilityAssessment": "NOT_YET_A_TIERABLE",
+  "intermediateCandidates": [
+    "TXC10",
+    "TXC11"
+  ],
+  "newCustomAxioms": 0,
+  "checkerImplementationCreated": false,
+  "newLeanSource": false,
+  "newNativeWorkPass": false,
+  "rootClosed": false,
+  "finalCertification": false
+}
