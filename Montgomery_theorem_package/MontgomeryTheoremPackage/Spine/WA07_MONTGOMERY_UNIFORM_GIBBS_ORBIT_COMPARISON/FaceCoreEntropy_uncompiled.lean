@@ -39,6 +39,28 @@ theorem log_one_add_le_two_sqrt {x : ℝ} (hx : 0 ≤ x) :
   rw [hp] at hlog
   exact hlog.trans (by linarith)
 
+/-- Every retained core coordinate contributes at least one unit of entropy. -/
+theorem faceCoreCard_le_entropy (H : ℕ) :
+    (faceCoreCard H : ℝ) ≤ faceCoreEntropy H := by
+  unfold faceCoreCard faceCoreEntropy
+  push_cast
+  apply Finset.sum_le_sum
+  intro i _
+  by_cases hi : faceCoreIndex H i
+  · simp only [hi, if_true]
+    have htilt : 0 ≤ faceTilt H := by
+      unfold faceTilt
+      positivity
+    have hw : 0 ≤ (positiveFaceWeightedPacket H).weight i :=
+      (positiveFaceWeightedPacket H).weight_nonneg i
+    have hlog :
+        0 ≤ Real.log
+          (1 + faceTilt H * (positiveFaceWeightedPacket H).weight i) := by
+      exact Real.log_nonneg (by
+        nlinarith [mul_nonneg htilt hw])
+    linarith
+  · simp [hi]
+
 /-- Core entropy is controlled by a square-root moment of the core weights. -/
 theorem faceCoreEntropy_le_sqrt_sum (H : ℕ) :
     faceCoreEntropy H ≤
