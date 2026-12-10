@@ -178,9 +178,13 @@ theorem weightedScalarCost_to_sparseScalarCost
     hCompat, hForms, hCost⟩ := hLaw H₀
   refine ⟨H, hH, hActive, B, gap, hgap, ?_, ?_, ?_⟩
   · intro k hk
-    exact hCompat k hk
+    exact hCompat k (by
+      intro s
+      exact hk s)
   · intro k hk hnonzero
-    exact hForms k hk hnonzero
+    exact hForms k (by
+      intro s
+      exact hk s) hnonzero
   · unfold faceSparseChenTotalCost faceWeightedChenTotalCost
     rw [sparseApproximation_eq_weighted_of_admissible B hBadm,
       sparseEntropy_eq_weighted_of_admissible B hBadm]
