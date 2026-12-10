@@ -153,24 +153,32 @@ theorem positiveFaceMass_sub_core_le_reciprocal_increment (H : ℕ) :
   have hcount :
       criticalZeroCount (faceCoreHeight H) ≤
         criticalZeroCount (faceHeight H) := by
-    unfold criticalZeroCount
-    -- The bounded-zero carrier at U embeds into the carrier at T.
-    let e : ZetaCriticalZeroUpToHeight (faceCoreHeight H) ↪
+    let eZero : ZetaCriticalZeroUpToHeight (faceCoreHeight H) ↪
         ZetaCriticalZeroUpToHeight (faceHeight H) :=
       { toFun := fun s => ⟨s.1, ⟨s.property.1, s.property.2.1,
           s.property.2.2.1,
           s.property.2.2.2.trans (faceCoreHeight_le_faceHeight H)⟩⟩
         inj' := fun a b hab => Subtype.ext (congrArg Subtype.val hab) }
-    have hsum :
-        (∑ s : ZetaCriticalZeroUpToHeight (faceCoreHeight H),
-            analyticOrderNatAt riemannZeta s.1)
-          ≤
-        ∑ s : ZetaCriticalZeroUpToHeight (faceHeight H),
-            analyticOrderNatAt riemannZeta s.1 := by
-      exact Fintype.sum_le_sum_of_injective e e.injective
-        (fun _ => by positivity)
-        (fun s => rfl)
-    exact hsum
+    let eOcc : ZetaCriticalOccurrenceUpToHeight (faceCoreHeight H) ↪
+        ZetaCriticalOccurrenceUpToHeight (faceHeight H) :=
+      { toFun := fun o => ⟨eZero o.1, o.2⟩
+        inj' := by
+          intro a b hab
+          apply Sigma.ext
+          · exact eZero.injective (congrArg Sigma.fst hab)
+          · simpa using congrArg Sigma.snd hab }
+    have hcard :
+        Fintype.card (ZetaCriticalOccurrenceUpToHeight (faceCoreHeight H)) ≤
+          Fintype.card (ZetaCriticalOccurrenceUpToHeight (faceHeight H)) :=
+      Fintype.card_le_of_injective eOcc eOcc.injective
+    have hcard_eq (T : ℝ) :
+        Fintype.card (ZetaCriticalOccurrenceUpToHeight T) =
+          criticalZeroCount T := by
+      unfold ZetaCriticalOccurrenceUpToHeight criticalZeroCount
+      rw [Fintype.card_sigma]
+      simp
+    rw [hcard_eq (faceCoreHeight H), hcard_eq (faceHeight H)] at hcard
+    exact hcard
   have hcast :
       (criticalZeroCount (faceCoreHeight H) : ℝ) ≤
         criticalZeroCount (faceHeight H) := by
