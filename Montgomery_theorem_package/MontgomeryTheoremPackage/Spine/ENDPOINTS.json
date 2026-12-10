@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.19.0",
+  "version": "3.20.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -231,14 +231,14 @@
         },
         "full_centered_pair_target": "CriticalHighShellCenteredPairSumFlexibleLaw",
         "shared_face_reduction": {
-          "face_input": "CanonicalFaceKroneckerLogarithmicLI",
-          "rigidity_theorem": "kroneckerFaceLI_to_upperPairSumRigidity",
-          "exact_collision_theorem": "pairSumRigidExactCollisionBound",
-          "assembly_theorem": "faceLI_and_nonzeroMixingFlexible_to_centeredPairSumFlexible",
-          "sources": [
-            "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumRigidityFinite_uncompiled.lean",
-            "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumRigidityFromFaceLI_uncompiled.lean"
-          ]
+          "face_donor": "CanonicalFaceKroneckerLogarithmicLI",
+          "exact_pair_relation_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumCarrierEmbedding_uncompiled.lean",
+          "exact_collision_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumExactCollision_uncompiled.lean",
+          "finite_multiset_combinatorics": "prepared theorem body",
+          "rigid_collision_bound": "prepared theorem body",
+          "remaining_bridge": "upper-shell zero carrier -> sufficiently high face carrier + application of Kronecker logarithmic LI",
+          "resulting_upper_leaf": "CriticalHighShellNonzeroPairMixingFlexibleLaw",
+          "statement": "exists eta>0: nonzero-frequency pair mixing <= C/[h log^(4+eta)(2h)]"
         },
         "square_mass": {
           "status": "theoremically_derived_from_existing_zero_count_support",
@@ -386,6 +386,9 @@
     "wa07_h4_nonzero_pair_mixing": "active_research_normal_form",
     "wa07_h4_square_mass_from_zero_count": "prepared_source_theorem_bodies_uncompiled",
     "wa07_reduced_actual_capstone": "prepared_source_only_uncompiled",
-    "wa07_face_kronecker_logarithmic_li": "prepared_source_only_uncompiled"
+    "wa07_face_kronecker_logarithmic_li": "prepared_source_only_uncompiled",
+    "wa07_pair_multiset_combinatorics": "prepared_source_theorem_body_uncompiled",
+    "wa07_pair_rigid_exact_collision_bound": "prepared_source_theorem_body_uncompiled",
+    "wa07_pair_carrier_embedding": "prepared_source_partial_bridge_uncompiled"
   }
 }
