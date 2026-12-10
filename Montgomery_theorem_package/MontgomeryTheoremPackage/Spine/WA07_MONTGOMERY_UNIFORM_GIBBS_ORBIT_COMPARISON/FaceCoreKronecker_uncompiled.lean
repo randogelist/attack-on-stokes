@@ -93,6 +93,43 @@ def CanonicalFaceCoreLogarithmicLI : Prop :=
                 (k s : ℝ) * s.1.im|
 
 /--
+Classical admission facts needed to restrict a stronger ELI theorem to the
+stretched-log core.
+
+Both clauses are standard zero-count consequences:
+  * U(H) eventually exceeds two;
+  * the logarithmic coefficient cutoff is eventually below the number of
+    distinct critical-zero coordinates up to U(H).
+
+This is theorem-port support, not a Montgomery research assumption.
+-/
+def FaceCoreClassicalAdmission : Prop :=
+  ∃ N : ℕ, ∀ H : ℕ, N ≤ H →
+    2 ≤ faceCoreHeight H ∧
+      faceCoreCoefficientBudget H ≤
+        criticalZeroCoordinateCount (faceCoreHeight H)
+
+/--
+Full Lamzouri ELI implies the stretched-log core law once the classical
+admission facts are supplied.
+-/
+theorem effectiveLI_to_faceCoreLogarithmicLI
+    (hELI : CanonicalEffectiveLI)
+    (hAdm : FaceCoreClassicalAdmission) :
+    CanonicalFaceCoreLogarithmicLI := by
+  intro slack
+  obtain ⟨C, hC, hGap⟩ :=
+    hELI (faceELIEpsilon slack) (faceELIEpsilon_pos slack)
+  obtain ⟨N, hN⟩ := hAdm
+  refine ⟨C, hC, N, ?_⟩
+  intro H hH k hk hknz
+  have hA := hN H hH
+  apply hGap (faceCoreHeight H) hA.1 k
+  · intro s
+    exact (hk s).trans hA.2
+  · exact hknz
+
+/--
 Direct core Kronecker phase-hit target.
 
 This is the only nontrivial transport needed after the core small-divisor law;
