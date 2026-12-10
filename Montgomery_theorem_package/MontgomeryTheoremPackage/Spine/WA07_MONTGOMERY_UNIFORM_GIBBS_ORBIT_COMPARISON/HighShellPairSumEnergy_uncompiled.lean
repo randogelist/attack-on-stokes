@@ -59,17 +59,42 @@ theorem upperFourthWavelet_abs_le_complexNorm
 
 /-- Ordered pairs of fixed-fourth wavelet coordinates. -/
 abbrev UpperFourthPair (Y shell : ℕ) :=
-  Fin 2 → Fin (upperFourthWaveletPacket Y shell).n
+  Fin (upperFourthWaveletPacket Y shell).n ×
+    Fin (upperFourthWaveletPacket Y shell).n
 
 /-- Product coefficient of one ordered pair. -/
 def upperFourthPairWeight
     (Y shell : ℕ) (P : UpperFourthPair Y shell) : ℝ :=
-  ∏ r : Fin 2, upperFourthComplexCoefficient Y shell (P r)
+  upperFourthComplexCoefficient Y shell P.1 *
+    upperFourthComplexCoefficient Y shell P.2
 
 /-- Pair-sum ordinate of one ordered pair. -/
 def upperFourthPairFrequency
     (Y shell : ℕ) (P : UpperFourthPair Y shell) : ℝ :=
-  ∑ r : Fin 2, (upperFourthWaveletPacket Y shell).frequency (P r)
+  (upperFourthWaveletPacket Y shell).frequency P.1 +
+    (upperFourthWaveletPacket Y shell).frequency P.2
+
+/-- Complex pair polynomial attached to the fixed-fourth wavelet. -/
+def upperFourthPairSignal (Y shell : ℕ) (t : ℝ) : ℂ :=
+  ∑ P : UpperFourthPair Y shell,
+    (upperFourthPairWeight Y shell P : ℂ) *
+      Complex.exp
+        (Complex.I * (upperFourthPairFrequency Y shell P * t))
+
+/-- The ordered-pair polynomial is exactly the square of the complex wavelet. -/
+theorem upperFourthPairSignal_eq_sq
+    (Y shell : ℕ) (t : ℝ) :
+    upperFourthPairSignal Y shell t =
+      (upperFourthComplexSignal Y shell t) ^ 2 := by
+  unfold upperFourthPairSignal upperFourthPairWeight
+    upperFourthPairFrequency upperFourthComplexSignal
+  rw [pow_two, Fintype.sum_mul_sum, ← Fintype.sum_prod_type]
+  apply Fintype.sum_congr
+  intro P
+  rw [← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
 
 /-- Fourier kernel on the fixed local fourth-moment cell. -/
 def upperFourthCellKernel (Y : ℕ) (ω : ℝ) : ℂ :=
