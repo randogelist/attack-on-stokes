@@ -1,0 +1,425 @@
+TRANSCENDENT-CANDIDATES | B-TIER INDEXED DERIVATIONS
+Version: 1.0.0
+Date: 2026-12-10
+Branch: main
+Scope: ten standalone direct transcendence candidates; later independent assembly.
+Research source baseline: b127cef63fc0398bd3c9e4f3f41515b36a6a404c
+Workflow observation: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78 (NOTE-0051).
+No consumer pin adoption; no change to MMSM_ALL_DIMENSIONS_BOTH_DOMAINS.
+Classification: B-Tier on-paper derivations; strict A-Tierability candidates,
+not native-verified, not final-certified, not database-admitted.
+All ten are unconditional mathematical statements; formal dependency
+compatibility and exact native proof terms remain unresolved engineering tasks.
+Do not replace an unavailable classical theorem with an axiom.
+
+=======================================================================
+00 | CONTRACT AND PRIORITY INDEX
+=======================================================================
+
+Tr_R(x) := x in R is transcendental over Q.
+Tr_C(z) := z in C is transcendental over Q.
+Use the exact pinned Lean predicate Transcendental ℚ and real/complex
+coercions at later assembly; signatures below are mathematical, not
+claims of existing Lean declarations. Q and Z formulations must be
+connected by an actual theorem if an imported result uses Z.
+
+Z(s) := zeta(s) = sum_{n>=1} n^(-s), for real s>1.
+For the complex inputs, embed real values into C canonically.
+All powers of positive reals use exp(exponent * log(base)).
+Complex logarithm in CT10 is fixed to the real logarithm of its
+positive base, with no unspecified branch.
+
+Rank is the user's requested ordering of potential exact-specialization
+novelty, not an absolute novelty claim or order of compilation.
+
+RANK | ID   | PROPOSED ROOT DECLARATION                | PRIMARY PROVIDER
+  01 | CT03 | CT03_SPECTRAL_READOUT_TRANSCENDENTAL    | LW
+  02 | CT06 | CT06_INVERSE_SELF_POWER_TRANSCENDENTAL  | GS
+  03 | CT04 | CT04_TWIN_PRIME_ENCODING_TRANSCENDENTAL| LIO
+  04 | CT09 | CT09_ZETA_HANKEL_GRAPH_TRANSCENDENTAL  | HL + GP_POS
+  05 | CT05 | CT05_EXP_MOMENT_DET_TRANSCENDENTAL     | EXP1
+  06 | CT10 | CT10_ZETA_RATIO_SPIRAL_TRANSCENDENTAL  | GS
+  07 | CT07 | CT07_ZETA5_LOG_GRAPH_TRANSCENDENTAL    | HL
+  08 | CT08 | CT08_ZETA7_EXP_GRAPH_TRANSCENDENTAL    | HL
+  09 | CT02 | CT02_EVEN_ZETA_DET_TRANSCENDENTAL      | PI
+  10 | CT01 | CT01_LOG_RATIO_TRANSCENDENTAL          | GS
+
+Every root requires independent exact statement/source/evidence binding.
+Ranking does not authorize a compiler job or a change to the project goal.
+
+=======================================================================
+01 | SHARED PROVIDER INDEX
+=======================================================================
+
+P01 ALG_FIELD:
+  Algebraic numbers over Q form a field in R and C; complex conjugation
+  preserves algebraicity over Q, so real and imaginary parts of an
+  algebraic complex number are algebraic. Real/complex algebraicity
+  transport respects the canonical embedding. A nonzero rational
+  polynomial evaluated at a transcendental element cannot be zero.
+  Consequently any nonconstant Q-polynomial of a transcendental
+  element is transcendental (by algebraic extension transitivity, or
+  composition with an annihilating polynomial and degree comparison).
+
+P02 HL (Hermite-Lindemann):
+  If alpha is algebraic over Q and alpha != 0, exp(alpha) is
+  transcendental over Q. Use real or complex formulation with transport.
+
+P03 LW (Lindemann-Weierstrass):
+  For pairwise distinct algebraic complex numbers alpha_j, the values
+  exp(alpha_j) are linearly independent over the algebraic numbers.
+  Include alpha=0 when excluding an algebraic constant readout.
+
+P04 GS (Gelfond-Schneider):
+  For algebraic alpha != 0,1 and algebraic irrational beta,
+  every value of alpha^beta is transcendental. Obtain the actual
+  fixed-branch complex or positive-real theorem required below.
+
+P05 LIO (Liouville):
+  A real number with, for every positive integer m, rational p/q,
+  q>=2 and 0<|x-p/q|<q^(-m), is transcendental.
+  Reconcile the exact denominator/quantifier convention in Mathlib.
+
+P06 EXP1 / PI:
+  e=exp(1) and pi are transcendental.
+  EXP1 follows from P02. PI follows from P02 and exp(i*pi)=-1,
+  since i*pi would be algebraic and nonzero if pi were algebraic.
+
+P07 ZETA_REAL:
+  For s>1, zeta(s) equals the absolutely convergent real Dirichlet
+  series. Z(s)>1 (first two terms), and Z(s)>Z(t)>0 for 1<s<t
+  by termwise comparison, strict at n=2. Prove convergence and
+  identify this readout with the chosen native Riemann zeta function.
+
+P08 GRAPH_EXP:
+  For every real x != 0, Tr_C(x+i*exp(x)).
+  Proof: algebraicity of the complex value yields algebraic real and
+  imaginary parts x and exp(x) via P01, contradicting P02.
+
+P09 GRAPH_LOG:
+  For every real x>0 with x!=1, Tr_C(x+i*log(x)).
+  Proof: algebraicity gives algebraic x and log(x). The latter is
+  nonzero and exp(log(x))=x contradicts P02.
+
+P10 SPIRAL:
+  For every positive real a!=1, Tr_C(exp((1+i)*log(a))).
+  Proof: if z is algebraic, z*conj(z)=a^2 is algebraic; hence a is
+  algebraic (transitivity), using a>0. Apply P04 with beta=1+i,
+  algebraic and not rational, and alpha=a, on the stated branch.
+
+P11 GP_POS:
+  D := Z(3)*Z(7)-Z(5)^2.
+  Set w_n=n^(-3), v_n=n^(-2), n>=1. Absolute convergence gives
+  D = (1/2) sum_{n,m>=1} w_n*w_m*(v_n-v_m)^2 > 0.
+  Nonnegativity termwise; the (1,2) term is strictly positive.
+  Alternatively use strict Cauchy-Schwarz, with linear independence
+  of n^(-3/2) and n^(-7/2) certified at n=1,2.
+  This proves positivity, not transcendence of D.
+
+=======================================================================
+02 | RANK 01 | CT03 | SPECTRAL READOUT
+=======================================================================
+TARGET:
+  J = [[1,1,0],[1,2,sqrt(2)],[0,sqrt(2),3]] in M_3(R).
+  Tr_R((exp_matrix J)_{0,0}).
+
+CT03.01  Algebraic entries; J symmetric; leading principal minors
+         1,1,1 => J positive definite (Sylvester).
+CT03.02  det(XI-J)=X^3-6X^2+8X-1; the eigenvalues are algebraic
+         and positive. Spectral theorem over R.
+CT03.03  For the distinct eigenvalues lambda_j use the projectors
+         E_j=product_{k!=j}(J-lambda_k I)/(lambda_j-lambda_k).
+         Their entries are algebraic, sum_j E_j=I.
+         Matrix exponential readout equals sum_j a_j exp(lambda_j),
+         where a_j=(E_j)_{00}, sum_j a_j=1.
+CT03.04  If the readout r were algebraic, append exponent zero to
+         obtain sum_j a_j exp(lambda_j)-r exp(0)=0.
+         All exponents distinct algebraic; at least one a_j nonzero.
+         P03 contradicts this algebraic linear relation.
+
+DEPENDENCIES: P01,P03; finite-dimensional spectral calculus; matrix exp.
+PROJECT CROSS-INFERENCE: GP finite Jacobi model / Poisson readout.
+OPTIONAL REUSABLE BRIDGE (not a registered root):
+  For a positive-definite real symmetric algebraic matrix A and any
+  standard diagonal coordinate j, (exp_matrix A)_{j,j} is transcendental
+  by the same argument. The concrete J remains the frozen CT03 target.
+
+LITERATURE: L04. Closely related spectral-exponential LW method is
+established; exact J specialization not established to be unpublished.
+
+=======================================================================
+03 | RANK 02 | CT06 | INVERSE SELF-POWER
+=======================================================================
+TARGET:
+  There exists exactly one x in R with x>1 and x^x=sqrt(2)+sqrt(3);
+  every such x satisfies Tr_R(x).
+
+CT06.01  A=sqrt(2)+sqrt(3)>1; A algebraic. Function x^x=exp(x log x)
+         continuous, strictly increasing on [1,infinity), value 1 at 1
+         and unbounded (e.g. x^x>=x). IVT and monotonicity give existence
+         and uniqueness; this avoids vacuity of the implication.
+CT06.02  The Q-automorphism of Q(sqrt(2),sqrt(3)) fixing sqrt(2)
+         and negating sqrt(3) sends A to B=sqrt(2)-sqrt(3).
+         Show the biquadratic field has degree 4 / sign automorphism.
+         0<|B|<A; hence A^q is not rational for any integer q>=1.
+CT06.03  If x=p/q is positive rational in lowest terms, q>=1,
+         then A^q=x^p is rational, contradicting CT06.02.
+CT06.04  If x is algebraic but not rational, apply P04 to
+         alpha=beta=x>1. Then x^x is transcendental, contradicting
+         A algebraic. Thus the unique solution is transcendental.
+
+DEPENDENCIES: P01,P04; elementary real analysis; biquadratic fields.
+PROJECT CROSS-INFERENCE: KINGS inverse self-power operator.
+LITERATURE: L05, in particular the established x^x=y framework.
+No claim of a novel general inverse self-power theorem.
+
+=======================================================================
+04 | RANK 03 | CT04 | TWIN-PRIME FACTORIAL ENCODING
+=======================================================================
+TARGET:
+  b_n=1+1_Prime(n)*1_Prime(n+2) in {1,2}, n>=2.
+  L_TP=sum_{n>=2} b_n*10^(-n!).
+  Tr_R(L_TP).
+
+CT04.01  Summable by comparison with geometric series, since n!>=n.
+CT04.02  For N>=2 let q_N=10^(N!), and
+         p_N=sum_{n=2}^N b_n*10^(N!-n!) in Z.
+         Then p_N/q_N equals the N-th truncation.
+CT04.03  Strict positive tail: all b_n>=1.
+         Since factorials are strictly increasing for n>=2,
+         0<L_TP-p_N/q_N <= (20/9)*10^(-(N+1)!).
+CT04.04  Given m>=1, take N>=max(2,m).
+         (20/9)*10^(-(N+1)!) < 10^(-m*N!)=q_N^(-m).
+         Thus P05 applies.
+
+DEPENDENCIES: P05; factorials, primality predicate, rational truncations.
+PROJECT CROSS-INFERENCE: FRONTDOOR / TPC factorial endpoint.
+REUSE LEAD: attack-on-tpc/AttackOnTPC/ConjecturalFactorialAnalytic.lean
+            attack-on-tpc/AttackOnTPC/ATierFactorialClosure.lean
+These are source leads, not proof supply. Existing selected series
+depends on TPC; the new +1 digits and base 10 deliberately differ.
+Do not import AX_TWIN_PRIME_FACTORIAL_ANALYTIC_MODEL or assume TPC.
+
+OPTIONAL EXACT ENCODING BRIDGE (separate candidate):
+  In the canonical non-eventually-9 decimal expansion, digit at n!
+  equals b_n for n>=2; all other positive positions are zero.
+  Prove decimal readout and uniqueness, no carrying. TPC iff infinitely
+  many factorial-position digits are 2. This does not decide TPC.
+LITERATURE: L01. Liouville mechanism classical, exact prime-dependent
+encoding a project-specific specialization; publication priority unknown.
+
+=======================================================================
+05 | RANK 04 | CT09 | ODD-ZETA HANKEL GRAPH
+=======================================================================
+TARGET:
+  D=det([[Z(3),Z(5)],[Z(5),Z(7)]]).
+  Tr_C(D+i*exp(D)).
+
+CT09.01  Expand determinant; identify real Z(s) via P07.
+CT09.02  Establish D>0 by P11; hence D!=0.
+CT09.03  Apply P08 at x=D.
+
+DEPENDENCIES: P01,P02,P07,P08,P11.
+PROJECT CROSS-INFERENCE: GP positivity + BKQR Hankel + KINGS graph.
+LITERATURE: L06 plus classical HL. No inference that D itself,
+Z(5), Z(7), or any individual odd-zeta value is transcendental.
+
+=======================================================================
+06 | RANK 05 | CT05 | EXPONENTIAL MOMENT DETERMINANT
+=======================================================================
+TARGET:
+  M_{ij}=integral_0^1 t^(i+j)*exp(t) dt, i,j in {0,1,2}.
+  Tr_R(det M).
+
+CT05.01  All five moments exist (continuous functions).
+CT05.02  Let m_k=integral_0^1 t^k*exp(t) dt.
+         m_0=e-1; m_k=e-k*m_(k-1) for k>=1, by parts.
+         m_1=1; m_2=e-2; m_3=6-2e; m_4=9e-24.
+CT05.03  Expand the 3x3 determinant exactly:
+         det M = 4e^3-21e^2+29e-4.
+CT05.04  Nonconstant Q-polynomial of e; P01 and P06.
+
+DEPENDENCIES: P01,P06; interval integrals, integration by parts,
+finite matrix determinant.
+PROJECT CROSS-INFERENCE: GP moments + BKQR determinant.
+LITERATURE: L07 (general perturbed Jacobi Hankel framework).
+Exact specialization priority not established.
+
+=======================================================================
+07 | RANK 06 | CT10 | COMPLEX ZETA-RATIO SPIRAL
+=======================================================================
+TARGET:
+  a=Z(7)/Z(5).
+  Tr_C(exp((1+i)*log(a))) = the transcendence assertion for
+  a^(1+i) on the real-log branch.
+
+CT10.01  By P07, 0<Z(7)<Z(5), so 0<a<1.
+CT10.02  Invoke P10 with the fixed branch.
+CT10.03  If expressed with Complex.cpow, prove equality to the
+         specified exponential; no branch ambiguity or base zero.
+
+DEPENDENCIES: P01,P04,P07,P10.
+PROJECT CROSS-INFERENCE: KINGS complex potentiation + TRANS.
+No claim about transcendence of a itself.
+LITERATURE: L03; direct consequence of Gelfond-Schneider.
+
+=======================================================================
+08 | RANK 07 | CT07 | ZETA5 LOG GRAPH
+=======================================================================
+TARGET:
+  Tr_C(Z(5)+i*log(Z(5))).
+CT07.01  Z(5)>1 by P07.
+CT07.02  Apply P09 at x=Z(5).
+DEPENDENCIES: P01,P02,P07,P09.
+PROJECT CROSS-INFERENCE: KINGS + TRANS.
+LITERATURE: L02. Does not determine arithmetic nature of Z(5).
+
+=======================================================================
+09 | RANK 08 | CT08 | ZETA7 EXP GRAPH
+=======================================================================
+TARGET:
+  Tr_C(Z(7)+i*exp(Z(7))).
+CT08.01  Z(7)>1 by P07, in particular Z(7)!=0.
+CT08.02  Apply P08 at x=Z(7).
+DEPENDENCIES: P01,P02,P07,P08.
+PROJECT CROSS-INFERENCE: KINGS + TRANS.
+LITERATURE: L02. Does not determine arithmetic nature of Z(7).
+
+=======================================================================
+10 | RANK 09 | CT02 | EVEN-ZETA DETERMINANT
+=======================================================================
+TARGET:
+  Tr_R(Z(2)*Z(6)-Z(4)^2).
+CT02.01  Euler: Z(2)=pi^2/6; Z(4)=pi^4/90; Z(6)=pi^6/945.
+CT02.02  Hence Z(2)*Z(6)-Z(4)^2
+            = pi^8*(1/5670-1/8100)=pi^8/18900.
+CT02.03  Nonconstant Q-polynomial of pi; P01 and P06.
+DEPENDENCIES: P01,P06; Euler even-zeta evaluations.
+PROJECT CROSS-INFERENCE: GP/BKQR even-moment control.
+LITERATURE: Euler and Lindemann (L02). Classical corollary.
+
+=======================================================================
+11 | RANK 10 | CT01 | LOGARITHMIC RATIO
+=======================================================================
+TARGET:
+  Tr_R(log(7)/log(5)).
+CT01.01  log(5)>0; b=log(7)/log(5)>0; 5^b=7.
+CT01.02  If b=p/q rational positive, p,q positive integers,
+         raising to q yields 5^p=7^q, impossible by prime factorization.
+CT01.03  If b algebraic irrational, P04 applied to base 5
+         makes 5^b transcendental, contradicting 7 rational.
+DEPENDENCIES: P01,P04; real log/exp; arithmetic.
+PROJECT CROSS-INFERENCE: TRANS odd-zeta trace identity.
+OPTIONAL PRESENTATION BRIDGE:
+  For odd integer q>=3, m=(q-1)/2,
+  T_q=sum_{k>=1} Z(2k+1)*sum_{j=1}^m (j/q)^(2k)
+     =(q/2)*(log(q)-H_m).
+  Prove using absolute convergence and harmonic regrouping.
+  Then log(7)/log(5)=(5/7)*(T_7+77/12)/(T_5+15/4).
+  Not a dependency of CT01 and not an additional root in this register.
+LITERATURE: L03. Classical logarithm quotient corollary.
+
+=======================================================================
+12 | ASSEMBLY ORDER AND GATES
+=======================================================================
+
+Priority rank above is for literature review. Suggested dependency order
+for source work (not a change to rank):
+  Stage A: P01, P05, P07, P06; CT04, CT02, CT05.
+  Stage B: P02, P08, P09, P11; CT07, CT08, CT09.
+  Stage C: P03 and spectral finite matrix interfaces; CT03.
+  Stage D: P04, P10 and real/complex power adapters; CT01, CT06, CT10.
+
+One provider may be reused across multiple exact roots after verified
+compatible attachment. Reuse order: certified exact root, compatible
+certified root/bridge, pinned mathbook or project source, new proof.
+Prefer small independent modules with named mathematical lemmas over a
+large opaque assumption package. Suggested future layout (not created):
+  Providers/
+  CT03/ ... CT01/ with main-endpoints and theorem-backed supplications
+  SUB_PACKAGE_MAIN.lean as a facade only after exact imports are available.
+A combined theorem may be assembled after all ten roots are individually
+discharged; it must not silently replace any original statement.
+
+Native dependency obligations:
+  F01 resolve exact Lean + Mathlib/package lock for selected root;
+  F02 locate actual theorem names, domains, imports and axiom status for
+      P01--P07, including whether GS and full LW exist in the chosen lock;
+  F03 if absent, plan compatible reviewed proof import or native derivation;
+      no conjectures, external axioms, sorry, sorryAx, or skipped checks;
+  F04 identify zeta real/complex readouts, matrix exponential, integrals,
+      Liouville predicate and algebraic coercions precisely;
+  F05 freeze exact Lean types and declaration names for one selected root;
+  F06 only after explicit worker authorization, use native E WSL-Leaner
+      with exact package, source, target and worker binding;
+  F07 separate native work check from final certification, database
+      admission, theorem-binary packaging and authorized publication.
+
+Source inspection leads:
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/NumberTheory/Transcendental/
+  attack-on-tpc/AttackOnTPC/ConjecturalFactorialAnalytic.lean
+  attack-on-tpc/AttackOnTPC/ATierFactorialClosure.lean
+  Irrationality-operator/FRONTDOOR_SPECIALISATION_2/KINGS_THEOREM/
+These are not a verified import manifest. A separate 2026 GS
+formalization exists in the literature (L08); compatibility is unknown.
+Root lean-toolchain observed: leanprover/lean4:v4.33.0.
+No exact candidate-specific foundation has been selected.
+
+=======================================================================
+13 | LITERATURE REGISTER AND CLAIM BOUNDARIES
+=======================================================================
+
+L01 J. Liouville, classical theorem on rational approximations and
+    Liouville numbers (1840s-1850s).
+L02 C. Hermite (1873), F. Lindemann (1882), K. Weierstrass (1885):
+    classical exponential transcendence and linear independence.
+L03 A. Gelfond and T. Schneider (1934), Hilbert's seventh problem.
+L04 F. Ballini and N. Deniskin, Vertex distinction with subgraph
+    centrality: A proof of Estrada's conjecture and some generalizations,
+    Linear Algebra Appl. 612 (2021), 334-344.
+    DOI: 10.1016/j.laa.2020.11.006
+    https://arxiv.org/abs/2007.08956
+L05 J. Sondow and D. Marques, Algebraic and transcendental solutions of
+    some exponential equations, Ann. Math. Inform. 37 (2010), 151-164.
+    https://arxiv.org/abs/1108.6096
+L06 A. Haynes and W. Zudilin, Hankel Determinants of Zeta Values,
+    SIGMA 11 (2015), 101. DOI: 10.3842/SIGMA.2015.101
+    https://arxiv.org/abs/1510.01901
+L07 E. Basor and Y. Chen, Perturbed Hankel determinants,
+    J. Phys. A 38 (2005), 10101-10106.
+    DOI: 10.1088/0305-4470/38/47/004
+    https://arxiv.org/abs/math-ph/0509043
+    Related general weight framework, not a match for the exact CT05.
+L08 M. Karatarakis and F. Wiedijk, A formalization of the
+    Gelfond-Schneider theorem (2026).
+    https://arxiv.org/abs/2603.24823
+
+Literature rank is preserved from the preceding discussion, not asserted
+as objective or exhaustive. These are classical consequences with
+project-specific constructions; the exact published/unpublished status
+of each element is UNKNOWN. Do not claim ten new mathematical
+transcendence theorems, algebraic independence of the ten values,
+odd-zeta irrationality/transcendence, or resolution of TPC.
+L04 corrects the earlier discussion's author attribution. L07 is a
+verified related reference rather than the earlier unconfirmed citation.
+
+=======================================================================
+14 | EVIDENCE AND SCOPE
+=======================================================================
+
+On-paper derivation inventory: 10.
+Candidate native Lean declarations: 0 created in this batch.
+Compiler worker assigned: none.
+Native request: NOT_SUBMITTED.
+Native work pass: UNKNOWN / no matching evidence.
+Final certification: NOT_PERFORMED.
+Theorem-binary / database admission: NONE.
+Publication novelty: UNKNOWN.
+Research mode: B-Tier source preparation only.
+
+No local Lean/Lake/kernel execution, explicit hashing, CI dispatch or
+polling. Do not infer proof closure from publication of this text.
+Existing services, caches, branches, provider pin and project goal
+remain unchanged. Future strict registration must select one exact
+theorem and verify its dependencies and environment independently.
+END OF REGISTER
