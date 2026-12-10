@@ -59,7 +59,7 @@ This is a reconnect/port obligation, not a new research conjecture.
 -/
 def QuantitativeGowersLongRangePort : Prop :=
   ∀ ε : ℝ, QuantitativeGowersSlack ε →
-    ∃ η : ℝ, 0 < η ∧
+    ∀ η : ℝ, 0 < η →
       CriticalHighShellCenteredPairSumLongRangeLawAt ε η
 
 /-- Restrict a flexible law to a smaller logarithmic reserve. -/
@@ -112,6 +112,21 @@ theorem longRange_and_transition_sameReserve_to_full
         Real.rpow (upperFourthLogWeight Y shell) (4 + η) := by
       positivity
     exact hb.trans (div_le_div_of_nonneg_right (by linarith) hden.le)
+
+/--
+With the literature port available at every positive reserve, one transition
+law is the only remaining upper research input.
+-/
+theorem quantitativeGowersPort_and_transition_to_full
+    (hPort : QuantitativeGowersLongRangePort)
+    {ε η : ℝ}
+    (hTrans : CriticalHighShellCenteredPairSumTransitionLawAt ε η) :
+    CriticalHighShellCenteredPairSumFlexibleLaw := by
+  rcases hTrans with ⟨hε, hη, C, hC, N, hT⟩
+  have hLong := hPort ε hε η hη
+  refine ⟨η, ?_⟩
+  exact longRange_and_transition_sameReserve_to_full hLong
+    ⟨hε, hη, C, hC, N, hT⟩
 
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
