@@ -359,8 +359,8 @@
     },
     "concrete_proposition": "WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CanonicalWA07",
     "packet_carrier": "actual Mathlib riemannZeta critical-line zeros with analytic multiplicity",
-    "equivalent_open_leaf": "CriticalHighShellNonzeroPairMixingFlexibleLaw + CanonicalFaceKroneckerLogarithmicLI",
-    "normal_form": "Shared logarithmic face LI rules out non-Wick exact pair-sum collisions; the upper leaf is the nonzero-frequency pair-mixing log reserve.",
+    "equivalent_open_leaf": "CriticalHighShellCenteredPairSumFlexibleLaw + CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor",
+    "normal_form": "One fixed-fourth signed connected upper law plus a cofinal fixed-budget target-compatible thin-core face small-divisor law.",
     "proof_frontier": {
       "upper_sector": {
         "id": "WA07-H4",
@@ -410,6 +410,13 @@
         "Li81SplineTwoFaceReceiver"
       ],
       "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryReducedCapstone_uncompiled.lean"
-    }
+    },
+    "face_minimal_donor": "CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor",
+    "face_stronger_donors": [
+      "CanonicalFaceCoreBoundedCompatibleSmallDivisor",
+      "CanonicalFaceCoreCompatibleKroneckerLaw",
+      "CanonicalFaceCoreKroneckerLogarithmicLI",
+      "CanonicalEffectiveLI"
+    ]
   }
 }
