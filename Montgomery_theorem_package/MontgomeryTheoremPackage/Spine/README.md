@@ -131,3 +131,16 @@ frontier.
 All canonical-diagonal and optimized WA07 files in this layer are currently
 prepared source unless a separate native worker request establishes a
 source-bound work pass. No final certification or publication is implied.
+
+
+## Current WA07 authority
+
+For ordinary Montgomery WA07 work, use:
+
+`WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/CURRENT_WA07_FRONTIER.md`
+
+together with `ENDPOINTS.json.active_ordinary_root`.
+
+These current surfaces supersede older donor-strength descriptions when a
+historical section conflicts with the canonical diagonal / exact-Dini /
+sparse-hybrid architecture.
