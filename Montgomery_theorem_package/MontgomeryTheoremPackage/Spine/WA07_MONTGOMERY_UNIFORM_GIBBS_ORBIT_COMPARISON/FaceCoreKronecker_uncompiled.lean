@@ -227,6 +227,59 @@ def CorePhaseHitToPositiveFaceRecurrence : Prop :=
           (positiveFaceWeightedPacket H).positiveDefect t ≤
             ε * (faceLogScale H) ^ 2
 
+/--
+The core/full receiver is theoremic: split epsilon equally between the core
+defect and twice the discarded tail mass.
+-/
+theorem corePhaseHit_to_positiveFaceRecurrence
+    (hTail : FaceCoreTailMassNegligible)
+    (hCore :
+      ∀ slack : ℕ,
+        ∀ ε : ℝ, 0 < ε →
+          ∃ N : ℕ, ∀ H : ℕ,
+            N ≤ H →
+            positiveFaceActive H →
+            ∃ t ∈ uIoo
+                (positiveFaceRequest slack H).left
+                (positiveFaceRequest slack H).right,
+              positiveFaceCoreDefect H t ≤
+                ε * (faceLogScale H) ^ 2) :
+    ∀ slack : ℕ,
+      ∀ ε : ℝ, 0 < ε →
+        ∃ N : ℕ, ∀ H : ℕ,
+          N ≤ H →
+          positiveFaceActive H →
+          ∃ t ∈ uIoo
+              (positiveFaceRequest slack H).left
+              (positiveFaceRequest slack H).right,
+            (positiveFaceWeightedPacket H).positiveDefect t ≤
+              ε * (faceLogScale H) ^ 2 := by
+  intro slack ε hε
+  obtain ⟨Nt, hNt⟩ := hTail (ε / 4) (by linarith)
+  obtain ⟨Nc, hNc⟩ := hCore slack (ε / 2) (by linarith)
+  refine ⟨max Nt Nc, ?_⟩
+  intro H hH hActive
+  have ht := hNt H ((le_max_left Nt Nc).trans hH)
+  obtain ⟨t, htmem, hc⟩ :=
+    hNc H ((le_max_right Nt Nc).trans hH) hActive
+  refine ⟨t, htmem, ?_⟩
+  have hb := faceCoreToFullDefectBridge H t
+  calc
+    (positiveFaceWeightedPacket H).positiveDefect t
+      ≤ positiveFaceCoreDefect H t + 2 * positiveFaceTailMass H := hb
+    _ ≤
+        (ε / 2) * (faceLogScale H) ^ 2 +
+          2 * ((ε / 4) * (faceLogScale H) ^ 2) := by
+            exact add_le_add hc (mul_le_mul_of_nonneg_left ht (by norm_num))
+    _ = ε * (faceLogScale H) ^ 2 := by ring
+
+/-- The proposition facade above is inhabited by the theoremic receiver. -/
+theorem corePhaseHitToPositiveFaceRecurrence :
+    CorePhaseHitToPositiveFaceRecurrence := by
+  intro hTail hCore
+  exact corePhaseHit_to_positiveFaceRecurrence hTail hCore
+
+
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
 end MontgomeryTheoremPackage
