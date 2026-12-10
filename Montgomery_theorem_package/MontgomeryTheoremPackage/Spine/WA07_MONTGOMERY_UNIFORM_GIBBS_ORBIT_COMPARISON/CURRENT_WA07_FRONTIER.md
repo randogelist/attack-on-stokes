@@ -162,8 +162,52 @@ Source/doc:
   PairComplexityPowerSaving_uncompiled.lean
   PAIR_COMPLEXITY_POWER_SAVING.md.
 
-This is the weakest sign-free structured upper route currently identified.
-It is stronger than the semantic signed Dini law.
+This is a sign-free structured upper route.  Under only the coarse
+multiplicity-aware square mass it admits the clean threshold
+C_pair << h/log^(8+eta) h.
+
+Because literal RH is already fixed in the ordinary capstone, Montgomery's
+proved RH pair-correlation second-multiplicity theorem sharpens the square
+mass to
+
+  V_h << log h/h.
+
+With this theorem-port support the preferred clean sign-free threshold is now
+
+  C_pair << h/log^(6+eta) h,
+
+and the exact fixed-log borderline representative is
+
+  C_pair << h/[log^6 h (log log h)^4].
+
+This is still stronger than the semantic signed Dini law.
+
+### 4D. RH pair-correlation square-mass sharpening
+
+Montgomery's proved pair-correlation theorem under RH gives
+
+  sum_(0<gamma<=T) m_gamma^2 << T log T.
+
+The canonical grouped wavelet coefficient is now closed source-level as
+
+  a_gamma = m_gamma b_h(gamma),
+
+and the explicit bandlimited spline already gives
+
+  |b_h(gamma)| <= 20/(1+h),  0<gamma<=2h.
+
+Therefore
+
+  V_h << log h/h.
+
+Prepared source/support:
+
+  RHPairCorrelationSquareMass_uncompiled.lean
+  RH_PAIR_CORRELATION_SQUARE_MASS.md
+  PairComplexityRHSquareMass_uncompiled.lean.
+
+This is theorem-port support under the already-fixed RH hypothesis, not a new
+WA07 research leaf.
 
 ## 5. Sharp face semantic observable
 
