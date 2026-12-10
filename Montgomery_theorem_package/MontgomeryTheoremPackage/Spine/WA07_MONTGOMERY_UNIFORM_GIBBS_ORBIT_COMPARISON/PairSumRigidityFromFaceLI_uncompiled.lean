@@ -226,3 +226,21 @@ theorem kroneckerFaceLI_to_upperPairSumRigidity :
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
 end MontgomeryTheoremPackage
+
+
+/--
+With the shared logarithmic face donor available, the flexible upper research
+leaf can be narrowed from the whole centered pair-sum energy to only the
+nonzero-frequency mixing energy.
+-/
+theorem faceLI_and_nonzeroMixingFlexible_to_centeredPairSumFlexible
+    (hFace : CanonicalFaceKroneckerLogarithmicLI)
+    (hMix : CriticalHighShellNonzeroPairMixingFlexibleLaw) :
+    CriticalHighShellCenteredPairSumFlexibleLaw := by
+  rcases hMix with ⟨η, hMixη⟩
+  refine ⟨η, ?_⟩
+  exact
+    faceLI_and_nonzeroMixing_to_centeredPairSum
+      kroneckerFaceLI_to_upperPairSumRigidity
+      pairSumRigidExactCollisionBound
+      hFace hMixη
