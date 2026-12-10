@@ -1400,3 +1400,100 @@ Finally
 
 The remaining non-research implementation ports are explicit and are not
 promoted to WA/WX research endpoints.
+
+
+======================================================================
+19. WA07 SHARED-DONOR NONZERO-MIXING FRONTIER
+======================================================================
+
+This section supersedes Section 18's entropy-limited face donor.
+
+QUANTITATIVE KRONECKER CORRECTION
+
+The localized Turan/Gonek--Montgomery quantitative Kronecker theorem tests
+integer relations with coefficient range
+
+  M(N,eta) ~ eta^(-1) log(N/eta).
+
+Therefore an arbitrary unbounded coefficient cutoff is not enough.  The
+minimal prepared face donor is
+
+  CanonicalFaceKroneckerLogarithmicLI:
+
+for every fixed face slack r and fixed eta in (0,1/2), require the relevant
+small-divisor lower bound only for
+
+  |k_gamma|
+    <= ceil(eta^(-1) log((N(T)+2)/eta)).
+
+For fixed eta this is only logarithmic in the number of zero coordinates.
+
+The valid sufficient hierarchy is
+
+  CanonicalEffectiveLI
+    -> CanonicalFaceFiniteScaleLI
+    -> CanonicalFaceSlackFiniteScaleLI
+    -> CanonicalFaceKroneckerLogarithmicLI,
+
+after the classical budget comparison log N << sqrt N.
+
+The earlier CanonicalFaceEntropyLimitedLI is retained only as a diagnostic
+abstraction; without a proof that its cutoff dominates the quantitative
+Kronecker obstruction range, it is not an active donor.
+
+SHARED USE IN THE UPPER SECTOR
+
+The same logarithmic face donor eventually includes coefficients 2. Therefore
+it excludes every nontrivial exact four-zero relation
+
+  gamma_i + gamma_j - gamma_k - gamma_l = 0
+
+arising from the upper fixed-fourth packet.
+
+Consequently exact pair-sum collisions are eventually permutation matches only.
+
+For coefficients a_i, the exact-collision contribution is then
+
+  2 (sum_i a_i^2)^2 - sum_i a_i^4
+
+and in particular is bounded above by the safe complex Wick model
+
+  2 (sum_i a_i^2)^2.
+
+After Wick subtraction, exact collisions are nonpositive/favorable.
+
+Thus the upper research term narrows from the full centered pair-sum energy to
+the NONZERO-FREQUENCY mixing energy:
+
+  CriticalHighShellNonzeroPairMixingFlexibleLaw:
+
+    exists eta>0:
+      Mixing_nonzero(Y,h)
+        <= C/[h log^(4+eta)(2h)]
+
+on the active bandlimited fourth-wavelet grid.
+
+CURRENT COMBINED FRONTIER
+
+The strongest shared-donor WA07 decomposition is therefore
+
+  WA07-F:
+    CanonicalFaceKroneckerLogarithmicLI
+      -> positive-face phase recurrence;
+
+  WA07-H4:
+    CanonicalFaceKroneckerLogarithmicLI
+      -> pair-sum rigidity
+      -> exact collisions <= Wick,
+
+    plus only
+
+    CriticalHighShellNonzeroPairMixingFlexibleLaw.
+
+The face donor does NOT control the nonzero near-relation cloud: its permitted
+small-divisor gap is exponentially tiny, while the local sinc kernel remains
+near one for such frequencies.  Nonzero signed mixing therefore remains the
+genuine upper research problem.
+
+This is strictly narrower than the earlier full centered-pair-sum leaf while
+preserving one singular WA07 capstone root.
