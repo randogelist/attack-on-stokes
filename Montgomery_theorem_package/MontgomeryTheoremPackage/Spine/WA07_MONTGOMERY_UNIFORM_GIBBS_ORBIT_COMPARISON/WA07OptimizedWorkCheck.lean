@@ -1,3 +1,8 @@
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.ActualMontgomeryExactDiniCofinalEntropyCapstone_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CofinalHeightPrimeReceivers_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceCoreCofinalEntropyGap_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceCoreDiagonalEntropyGap_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.HighShellExactDiniFunctional_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.WA07Check
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.H4TheoremicWorkCheckV2
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.OrbitFunctionalCore_uncompiled
@@ -36,4 +41,22 @@ Retained phase receiver:
 No inhabitant is supplied for any open arithmetic/spectral research endpoint.
 This file is only a single elaboration surface for a future explicitly assigned
 native work check.
+-/
+
+
+/-!
+Exact current research frontier:
+
+  CriticalHighShellExactPairDiniLaw
+  + CanonicalFaceCoreCofinalEntropyGap
+
+with reduced actual-zeta capstone
+
+  ACTUAL_MONTGOMERY_FROM_EXACT_DINI_COFINAL_ENTROPY_WA07.
+
+The weaker CriticalHighShellTruncatedVarianceDiniLaw is classified as a
+receiver-level semantic threshold, not the preferred upstream arithmetic
+research donor.
+
+No inhabitant is supplied for either exact research law.
 -/
