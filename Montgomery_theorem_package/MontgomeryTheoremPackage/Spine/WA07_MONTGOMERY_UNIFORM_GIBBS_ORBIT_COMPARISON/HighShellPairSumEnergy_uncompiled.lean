@@ -96,6 +96,26 @@ theorem upperFourthPairSignal_eq_sq
   push_cast
   ring
 
+/-- The complex fourth wavelet fourth power equals the pair-polynomial norm square. -/
+theorem upperFourthComplexNormFourth_eq_pairNormSq
+    (Y shell : ℕ) (t : ℝ) :
+    ‖upperFourthComplexSignal Y shell t‖ ^ 4 =
+      ‖upperFourthPairSignal Y shell t‖ ^ 2 := by
+  rw [upperFourthPairSignal_eq_sq, norm_pow]
+  ring
+
+/-- The real WA07 wavelet fourth power is pointwise dominated by pair energy. -/
+theorem upperFourthWaveletFourth_le_pairNormSq
+    (Y shell : ℕ) (t : ℝ) :
+    |(upperFourthWaveletPacket Y shell).signal t| ^ 4 ≤
+      ‖upperFourthPairSignal Y shell t‖ ^ 2 := by
+  have h := upperFourthWavelet_abs_le_complexNorm Y shell t
+  have hpow :
+      |(upperFourthWaveletPacket Y shell).signal t| ^ 4 ≤
+        ‖upperFourthComplexSignal Y shell t‖ ^ 4 :=
+    pow_le_pow_left₀ (abs_nonneg _) h 4
+  exact hpow.trans_eq (upperFourthComplexNormFourth_eq_pairNormSq Y shell t)
+
 /-- Fourier kernel on the fixed local fourth-moment cell. -/
 def upperFourthCellKernel (Y : ℕ) (ω : ℝ) : ℂ :=
   let B := upperBlockY Y
