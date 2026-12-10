@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.23.0",
+  "version": "3.24.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -445,6 +445,30 @@
       "upper_test": "upperFourthWavelet finite pair-difference Fourier polynomial",
       "face_test": "stretched-log positive-face finite phase-box localizer",
       "formula": "sum c_m [K_I(m·gamma)-1_(m=0)]"
+    },
+    "exact_research_capstone": {
+      "theorem": "ACTUAL_MONTGOMERY_FROM_EXACT_DINI_COFINAL_ENTROPY_WA07",
+      "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryExactDiniCofinalEntropyCapstone_uncompiled.lean",
+      "status": "prepared_source_theorem_body_uncompiled",
+      "fixed_hypothesis": "literal Mathlib RiemannHypothesis",
+      "research": [
+        "CriticalHighShellExactPairDiniLaw",
+        "CanonicalFaceCoreCofinalEntropyGap"
+      ],
+      "upper_normal_form": "sum active dyadic sqrt(sqrt(max(0,(1+h)*centeredPairEnergy))) = o((log H)^2)",
+      "face_normal_form": "joint cofinal slack/budget/height; compatible exact relations; positive bounded-form gap Delta with M^N/(Y*Delta) arbitrarily small",
+      "support_reused_from": "ActualWA07DiniDiagonalSupport",
+      "reductions": [
+        "CriticalHighShellExactPairDiniLaw <-> CriticalHighShellCenteredPairSumDiniLaw",
+        "CanonicalFaceCoreDiagonalEntropyGap -> CanonicalFaceCoreCofinalEntropyGap",
+        "CanonicalFaceCoreDiagonalCofinalSmallDivisor + localization asymptotics -> CanonicalFaceCoreDiagonalEntropyGap"
+      ]
+    },
+    "semantic_upper_threshold": {
+      "name": "CriticalHighShellTruncatedVarianceDiniLaw",
+      "status": "weakest_prepared_receiver_threshold",
+      "note": "Almost receiver-equivalent; not preferred as upstream arithmetic research donor.",
+      "classification_doc": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/TRUNCATED_VARIANCE_SEMANTIC_BOUNDARY.md"
     }
   },
   "active_chain": [
@@ -551,6 +575,10 @@
     "wa07_orbit_functional_family_index": "corrected_to_arbitrary_asymptotic_index_type",
     "wa07_face_tolerance_power_core": "prepared_source_only_uncompiled",
     "wa07_face_tolerance_eli_to_aih": "theorem_port_target_open",
-    "wa07_face_tolerance_aih_to_wa05": "large_deviation_transport_target_open"
+    "wa07_face_tolerance_aih_to_wa05": "large_deviation_transport_target_open",
+    "wa07_upper_exact_dini_functional": "prepared_theorem_bodies_uncompiled",
+    "wa07_face_exact_entropy_gap": "prepared_theorem_receiver_uncompiled",
+    "wa07_face_height_cofinal_entropy_gap": "prepared_theorem_receiver_uncompiled",
+    "wa07_exact_dini_cofinal_entropy_capstone": "prepared_source_theorem_body_uncompiled"
   }
 }
