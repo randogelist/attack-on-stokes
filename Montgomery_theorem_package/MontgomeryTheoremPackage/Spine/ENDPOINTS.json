@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.20.0",
+  "version": "3.21.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -236,9 +236,12 @@
           "exact_collision_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairSumExactCollision_uncompiled.lean",
           "finite_multiset_combinatorics": "prepared theorem body",
           "rigid_collision_bound": "prepared theorem body",
-          "remaining_bridge": "upper-shell zero carrier -> sufficiently high face carrier + application of Kronecker logarithmic LI",
+          "remaining_bridge": "prepared theorem body: PairSumKroneckerBridge_uncompiled.lean",
           "resulting_upper_leaf": "CriticalHighShellNonzeroPairMixingFlexibleLaw",
-          "statement": "exists eta>0: nonzero-frequency pair mixing <= C/[h log^(4+eta)(2h)]"
+          "statement": "exists eta>0: nonzero-frequency pair mixing <= C/[h log^(4+eta)(2h)]",
+          "carrier_bridge_status": "prepared_source_theorem_body_uncompiled",
+          "exact_collision_status": "prepared_source_theorem_body_uncompiled",
+          "research_boundary": "Only nonzero-frequency mixing remains; exact collisions are theoremically Wick-bounded once face Kronecker LI is assumed."
         },
         "square_mass": {
           "status": "theoremically_derived_from_existing_zero_count_support",
@@ -389,6 +392,8 @@
     "wa07_face_kronecker_logarithmic_li": "prepared_source_only_uncompiled",
     "wa07_pair_multiset_combinatorics": "prepared_source_theorem_body_uncompiled",
     "wa07_pair_rigid_exact_collision_bound": "prepared_source_theorem_body_uncompiled",
-    "wa07_pair_carrier_embedding": "prepared_source_partial_bridge_uncompiled"
+    "wa07_pair_carrier_embedding": "prepared_source_partial_bridge_uncompiled",
+    "wa07_faceLI_to_upper_pair_rigidity": "prepared_source_theorem_body_uncompiled",
+    "wa07_rigid_exact_collision": "prepared_source_theorem_body_uncompiled"
   }
 }
