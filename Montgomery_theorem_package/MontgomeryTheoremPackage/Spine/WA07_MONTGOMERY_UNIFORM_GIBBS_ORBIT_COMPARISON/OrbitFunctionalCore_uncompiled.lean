@@ -94,15 +94,17 @@ def OrbitFunctionalRequest.loss (q : OrbitFunctionalRequest) : ℝ :=
     (q.test.discrepancy q.left q.right)
 
 /--
-A family of canonical finite Fourier tests.  Regimes may use completely
-different test polynomials while sharing the same orbit-discrepancy law.
+An asymptotic family of canonical finite Fourier tests.
+
+Each individual test is finite, but the request index type may be infinite.
+This is necessary for the moving WA07 shell/height grids.
 -/
 structure CriticalOrbitFunctionalFamily where
-  requestCount : ℕ
-  request : Fin requestCount → OrbitFunctionalRequest
-  active : Fin requestCount → Prop
-  complexity : Fin requestCount → ℕ
-  regime : Fin requestCount → CriticalRegime
+  Index : Type
+  request : Index → OrbitFunctionalRequest
+  active : Index → Prop
+  complexity : Index → ℕ
+  regime : Index → CriticalRegime
 
 /--
 Uniform critical orbit-functional zero loss.
@@ -115,7 +117,7 @@ def UniformCriticalOrbitFunctionalComparison
     (F : CriticalOrbitFunctionalFamily) : Prop :=
   ∀ ε : ℝ, 0 < ε →
     ∀ regime : CriticalRegime,
-      ∃ N : ℕ, ∀ j : Fin F.requestCount,
+      ∃ N : ℕ, ∀ j : F.Index,
         F.regime j = regime →
         F.active j →
         N ≤ F.complexity j →
