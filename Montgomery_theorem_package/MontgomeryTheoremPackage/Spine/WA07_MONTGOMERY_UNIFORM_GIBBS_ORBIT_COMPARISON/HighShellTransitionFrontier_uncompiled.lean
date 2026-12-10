@@ -54,8 +54,12 @@ def CriticalHighShellCenteredPairSumTransitionLaw : Prop :=
     CriticalHighShellCenteredPairSumTransitionLawAt ε η
 
 /--
-Literature-port target for Teräväinen's quantitative U^4 theorem.
-This is a reconnect/port obligation, not a new research conjecture.
+Open transport target suggested by quantitative Gowers uniformity.
+
+The published quantitative Gowers theorems do not directly imply this
+fluctuation-scale connected pair-sum estimate: an additional exact
+model/Wick subtraction and signed multi-shift aggregation bridge is required.
+Thus this is NOT classified as a completed literature reconnect.
 -/
 def QuantitativeGowersLongRangePort : Prop :=
   ∀ ε : ℝ, QuantitativeGowersSlack ε →
