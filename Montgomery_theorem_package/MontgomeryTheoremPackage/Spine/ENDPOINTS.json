@@ -190,7 +190,13 @@
         "published_long_range_port": "QuantitativeGowersLongRangePort",
         "published_long_range": "Teravainen 2026 quantitative U^4 for prime intervals ell >= X^(5/8+epsilon)",
         "transition_zero_frequency_range": "X^(3/8-o(1)) < h < X^(1/2+o(1))",
-        "transition_prime_window_range": "X^(1/2-o(1)) < ell < X^(5/8+o(1))"
+        "transition_prime_window_range": "X^(1/2-o(1)) < ell < X^(5/8+o(1))",
+        "gowers_long_range": {
+          "status": "open_transport_target_not_completed_literature_reconnect",
+          "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellTransitionFrontier_uncompiled.lean",
+          "anti_inference": "Published fixed-order Gowers savings operate above the mean/uniformity scale; by themselves they do not supply the centered fourth fluctuation-scale bound X*l/log^(4+delta).",
+          "correction_note": "GOWERS_FLUCTUATION_SCALE_GAP.md"
+        }
       },
       "face_sector": {
         "status": "conditional_donor_identified",
@@ -271,6 +277,7 @@
     "wa07_face_eli_to_mgf": "literature_port_target_open",
     "wa07_h4_quantitative_gowers_long_range": "literature_port_target_open",
     "wa07_h4_transition_only": "prepared_source_only_uncompiled",
-    "wa07_face_core_scalar_limits": "prepared_source_only_uncompiled"
+    "wa07_face_core_scalar_limits": "prepared_source_only_uncompiled",
+    "wa07_h4_gowers_port": "open_transport_target_scale_gap_documented"
   }
 }
