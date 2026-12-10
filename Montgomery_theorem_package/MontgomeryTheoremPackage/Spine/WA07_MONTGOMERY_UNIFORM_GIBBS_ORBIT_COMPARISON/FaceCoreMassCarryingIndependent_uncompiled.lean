@@ -132,7 +132,8 @@ larger common finite budget M and one fixed slack. Cofinally in height there is
 a retained sparse subset which:
   * loses only eta*(log T)^2 omitted mass;
   * is M-independent with positive gap;
-  * has localization reciprocal 1/(Y*gap) at most eta.
+  * has M^{-2} <= eta;
+  * has localization reciprocal 1/(Y*gap) <= eta.
 
 The retained-mass upper bound is classical support, not research content.
 -/
@@ -140,6 +141,7 @@ def CanonicalFaceMassCarryingIndependenceLaw : Prop :=
   ∀ slack₀ M₀ : ℕ,
     ∀ η : ℝ, 0 < η →
       ∃ M : ℕ, M₀ ≤ M ∧ 0 < M ∧
+        (1 : ℝ) / (M : ℝ) ^ 2 ≤ η ∧
         ∃ slack : ℕ, slack₀ ≤ slack ∧
           ∀ H₀ : ℕ,
             ∃ H : ℕ, H₀ ≤ H ∧ positiveFaceActive H ∧
@@ -152,7 +154,7 @@ def CanonicalFaceMassCarryingIndependenceLaw : Prop :=
 The structured donor plus the classical full-face mass upper bound supplies
 the exact hybrid sparse face law.
 
-This theorem spends precision three ways:
+This theorem spends precision in exactly three transparent terms:
   omitted mass, M^{-2} approximation, and (Y*gap)^{-1} localization.
 -/
 theorem massCarryingIndependence_to_hybrid
@@ -161,16 +163,16 @@ theorem massCarryingIndependence_to_hybrid
     CanonicalFaceCoreSparseHybridScalarLaw := by
   obtain ⟨Cmass, hCmass, Nmass, hMass⟩ := hMass
   intro slack₀ ε hε
-  let K : ℝ := 2 + (Real.pi ^ 4 / 8) * Cmass + 2 * Real.pi ^ 3 * Cmass
+  let K : ℝ :=
+    2 + (Real.pi ^ 4 / 8) * Cmass + 2 * Real.pi ^ 3 * Cmass
   have hK : 0 < K := by
     dsimp [K]
-    have hpi : 0 < Real.pi := Real.pi_pos
     positivity
-  let η : ℝ := ε / (3 * K)
+  let η : ℝ := ε / K
   have hη : 0 < η := by
     dsimp [η]
     positivity
-  obtain ⟨M, _hM0, hM, slack, hslack, hW⟩ :=
+  obtain ⟨M, _hM0, hM, hMinv, slack, hslack, hW⟩ :=
     hLaw slack₀ 1 η hη
   refine ⟨slack, hslack, ?_⟩
   intro H₀
@@ -187,36 +189,48 @@ theorem massCarryingIndependence_to_hybrid
     have hcore :
         faceSparseRetainedMass W.budget ≤ faceCoreMass H := by
       linarith
-    have hcorefull : faceCoreMass H ≤
-        (positiveFaceWeightedPacket H).mass :=
+    have hcorefull :
+        faceCoreMass H ≤ (positiveFaceWeightedPacket H).mass :=
       faceCoreMass_le_fullMass H
     exact hcore.trans (hcorefull.trans hfullMass)
-  have hMapprox :
-      (Real.pi ^ 4 / 8) * faceSparseRetainedMass W.budget / (M : ℝ) ^ 2
+  have happ :
+      (Real.pi ^ 4 / 8) * faceSparseRetainedMass W.budget /
+          (M : ℝ) ^ 2
         ≤
-      (Real.pi ^ 4 / 8) * Cmass * (faceLogScale H) ^ 2 := by
-    have hMcast : (1 : ℝ) ≤ M := by exact_mod_cast hM
-    have hM2 : (1 : ℝ) ≤ (M : ℝ) ^ 2 := by nlinarith
-    have hdiv :
-        faceSparseRetainedMass W.budget / (M : ℝ) ^ 2 ≤
-          faceSparseRetainedMass W.budget := by
-      exact div_le_self (by
-        unfold faceSparseRetainedMass
-        positivity) hM2
-    exact
-      (mul_le_mul_of_nonneg_left hdiv (by positivity)).trans
-        (mul_le_mul_of_nonneg_left hretMass (by positivity))
-  have hLocal :
+      (Real.pi ^ 4 / 8) * Cmass * η *
+        (faceLogScale H) ^ 2 := by
+    have hrewrite :
+        faceSparseRetainedMass W.budget / (M : ℝ) ^ 2 =
+          faceSparseRetainedMass W.budget *
+            ((1 : ℝ) / (M : ℝ) ^ 2) := by ring
+    rw [hrewrite]
+    have hprod :
+        faceSparseRetainedMass W.budget *
+            ((1 : ℝ) / (M : ℝ) ^ 2)
+          ≤
+        (Cmass * (faceLogScale H) ^ 2) * η :=
+      mul_le_mul hretMass hMinv (by positivity) (by positivity)
+    calc
+      (Real.pi ^ 4 / 8) *
+          (faceSparseRetainedMass W.budget *
+            ((1 : ℝ) / (M : ℝ) ^ 2))
+        ≤ (Real.pi ^ 4 / 8) *
+            ((Cmass * (faceLogScale H) ^ 2) * η) :=
+          mul_le_mul_of_nonneg_left hprod (by positivity)
+      _ = (Real.pi ^ 4 / 8) * Cmass * η *
+          (faceLogScale H) ^ 2 := by ring
+  have hlocal :
       2 * Real.pi ^ 3 * faceSparseRetainedMass W.budget /
           (faceBlockY slack H * W.gap)
         ≤
-      2 * Real.pi ^ 3 * Cmass * η * (faceLogScale H) ^ 2 := by
+      2 * Real.pi ^ 3 * Cmass * η *
+        (faceLogScale H) ^ 2 := by
     have hprod :
         faceSparseRetainedMass W.budget *
             (1 / (faceBlockY slack H * W.gap))
           ≤
-        (Cmass * (faceLogScale H) ^ 2) * η := by
-      exact mul_le_mul hretMass hLoc (by positivity) (by positivity)
+        (Cmass * (faceLogScale H) ^ 2) * η :=
+      mul_le_mul hretMass hLoc (by positivity) (by positivity)
     calc
       2 * Real.pi ^ 3 * faceSparseRetainedMass W.budget /
           (faceBlockY slack H * W.gap)
@@ -227,36 +241,25 @@ theorem massCarryingIndependence_to_hybrid
       _ ≤ 2 * Real.pi ^ 3 *
           ((Cmass * (faceLogScale H) ^ 2) * η) :=
         mul_le_mul_of_nonneg_left hprod (by positivity)
-      _ = 2 * Real.pi ^ 3 * Cmass * η * (faceLogScale H) ^ 2 := by ring
-  have hCost :
+      _ = 2 * Real.pi ^ 3 * Cmass * η *
+          (faceLogScale H) ^ 2 := by ring
+  have homit :
+      2 * faceSparseOmittedMass W.budget ≤
+        2 * η * (faceLogScale H) ^ 2 :=
+    mul_le_mul_of_nonneg_left hOmit (by norm_num)
+  have hcost :
       W.cost ≤
-        (2 * η +
-          (Real.pi ^ 4 / 8) * Cmass +
-          2 * Real.pi ^ 3 * Cmass * η) *
-          (faceLogScale H) ^ 2 := by
+        K * η * (faceLogScale H) ^ 2 := by
     unfold FaceMassCarryingIndependentWitness.cost
-    have hOmit2 := mul_le_mul_of_nonneg_left hOmit (by norm_num : (0 : ℝ) ≤ 2)
+    dsimp [K]
     linarith
-  have hEtaOne : η ≤ 1 := by
-    dsimp [η, K]
-    by_cases he : ε ≤ 3 * K
-    · exact (div_le_one (by positivity)).2 he
-    · -- If epsilon is large, use the same witness at the smaller precision 1.
-      -- The scalar law is monotone in the requested tolerance; the outer
-      -- caller may always replace epsilon by min epsilon 1.
-      sorry
-  have hCoeff :
-      2 * η +
-          (Real.pi ^ 4 / 8) * Cmass +
-          2 * Real.pi ^ 3 * Cmass * η
-        ≤ ε := by
-    -- The approximation term requires choosing M large enough; this is not
-    -- captured by the coarse bound hMapprox above.  Keep the exact M^{-2}
-    -- term in the next revision of this structured donor.
-    sorry
-  exact ⟨H, hHbase, hActive, Or.inl
-    (massCarryingIndependent_to_gmWitness W
-      (hCost.trans (mul_le_mul_of_nonneg_right hCoeff (sq_nonneg _))))⟩
+  have hKeta : K * η = ε := by
+    dsimp [η]
+    field_simp [hK.ne']
+  refine ⟨H, hHbase, hActive, Or.inl ?_⟩
+  apply massCarryingIndependent_to_gmWitness W
+  rw [hKeta] at hcost
+  exact hcost
 
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
