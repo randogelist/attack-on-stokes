@@ -1,0 +1,481 @@
+RAMANUJANSE | TX01 — COFINAL FINITE SECANT FEASIBILITY
+Branch main | B-Tier
+Inspected source 22c49f7b1e9061e4a24e1fd47db3ae278a82196c
+Publication base 89e2af6012f8aae4957de495af7e8df72d31c708
+Provider observed 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Frozen local root: R14 -> exists nu>0, StoppedCommutatorBound(nu).
+Downstream: not NSE_B_T3. The global MMSM goal is unchanged.
+Classification: NEW PAPER-LEVEL COMPACTNESS RECEIVER; ARITHMETIC FEASIBILITY
+STILL OPEN. No new conjectural premise, Lean axiom or native compilation.
+
+00. Exact result and endpoint index
+-----------------------------------
+The complete obstruction is not derived from R14 in this document.
+We derive an exact finite-trial normal form for SSCB(1). Unlike the
+fixed-level WA03 criterion, it requires neither one predetermined
+smooth datum nor a fixed schedule of eventual all-cutoff inequalities.
+There is one uniform H1 budget and one positive rate. At each cofinal
+trial, only one actual finite Galerkin trajectory and finitely many
+rational secants are tested. Initial data may vary between trials.
+
+TXC01   DERIVED_ON_PAPER    Finite canonical trial and Lipschitz guard.
+TXC02   DERIVED_ON_PAPER    Compactness from a uniform H1 initial budget.
+TXC03   DERIVED_ON_PAPER    H1 limit on compact positive-time intervals.
+TXC04   DERIVED_ON_PAPER    Finite secant feasibility iff unit SSCB.
+TXC05   DERIVED_ON_PAPER    Exact Gram-weighted and expectation criteria.
+TXC06   DERIVED_ON_PAPER    Positive cofinal obstruction gap.
+TXC07   DERIVED_ON_PAPER    Scalar Fourier multiplier intertwining rigidity.
+TXC08   OPEN_RESEARCH_EDGE R14 implies vanishing finite physical defect.
+TXC09   CONDITIONAL_RECEIVER Root assembly via R9 and EHRENFEST_OBSTRUCTION.
+
+Use R9_NATIVE_WORK_PASS.json in the parent directory. Its exact source is
+f4e80061e1a3fdb23b97425b4910ec9c7d034803, native request
+ramanujanse-toeplitz-f4e80061-e01-r9. R9 proves the arithmetic finite-form
+bounds and terminal secant receiver, not the new compactness theorem.
+Do not promote this paper-level derivation to a native pass.
+
+======================================================================
+TXC01 — ACTUAL FINITE TRIALS AND FINITE TIME-GRID GUARD
+======================================================================
+
+Use the unit T^3, normalized Haar volume, viscosity 1 and reciprocal
+scale 1. Write V_n for the actual real mean-zero solenoidal Galerkin
+space with logical index n (physical cutoff n+1), P_n for its Fourier
+projection, A=-Delta, and B(v,w)=P_sigma((v dot grad)w).
+Use the literal finite NSE
+  v'=-A v-P_n B(v,v), v(0)=a in V_n.
+Denote its trajectory by v_n^a. It is global: the finite polynomial
+ODE has local uniqueness, and its energy is nonincreasing, bounding
+its state in the finite-dimensional space on every finite interval.
+No alternate forced or feedback dynamics are admitted.
+
+For every trial use the physical quantities
+  E_n=||v_n||_2^2,
+  e_n=||grad v_n||_2^2/2,
+  q_n=1/(1+e_n),
+  W_n=-<A v_n,B(v_n,v_n)>,
+  Z_n=||A v_n||_2^2.
+Then E_n'=-4 e_n, e_n'=W_n-Z_n and q_n'=canonicalDrift
+at nu=eStar=1. These are WA02's actual identities.
+
+Fix B0>0 and gamma>0, and let H=1/gamma.
+Use the inhomogeneous H1 norm squared E+2e. Enumerate once all rational
+pairs (s_i,r_i) with 0<s_i<r_i<H, i=1,2,... . The enumeration is fixed
+for gamma, not selected after observing a trial.
+
+For integer j>=1 and n>=j choose a in V_n, ||a||_H1<=B0.
+The continuous maximum M_(n,i)(a)=max_{0<=t<=r_i} e_n^a(t)
+is the exact all-earlier-times guard. It cannot be replaced by e_n(r_i).
+
+Here is a finite point-evaluation upper guard. Let d_n be the number of
+retained nonzero Fourier modes and Lambda_n their largest Laplacian
+eigenvalue. Energy gives ||v_n||_2<=B0. The finite inverse bounds are
+  ||v_n||_infty <= sqrt(d_n) B0,
+  ||grad v_n||_2 <= sqrt(Lambda_n) B0,
+  ||A v_n||_2 <= Lambda_n B0.
+Hence, on every time interval,
+  |e_n'| <= L_n :=
+    Lambda_n^2 B0^2 + Lambda_n^(3/2) sqrt(d_n) B0^3.
+Indeed |W_n|<=||A v_n||_2 ||v_n||_infty ||grad v_n||_2
+and Z_n<=Lambda_n^2 B0^2. The bound is allowed to grow with n.
+
+For each i<=j choose J_(n,i)=max(1,ceil(r_i(1+L_n))) and h=r_i/J_(n,i).
+Define
+  Mhat_(n,i)(a) =
+    max_{0<=k<=J_(n,i)} e_n^a(k h) + L_n h.
+Lipschitz continuity gives
+  M_(n,i) <= Mhat_(n,i) <= M_(n,i)+1.
+The grid has finitely many rational points and includes both endpoints.
+
+Write [x]_+=max(x,0). Define the clipped guard and secant defect
+  g_(j,n,i)(a)=min(1,[j-Mhat_(n,i)(a)]_+),
+  d_(j,n,i)(a)=g_(j,n,i)(a) *
+    [gamma(r_i-s_i) - (q_n^a(s_i)-q_n^a(r_i))]_+.
+Then d_(j,n,i)>=0 and d_(j,n,i)<=2. The latter follows from
+gamma(r_i-s_i)<1 and 0<q_n<=1. If the upper guard is active,
+the literal PreHit guard at level j holds up to r_i.
+If preceding enstrophy stays bounded independently of j and n along
+a sequence, the clipped guard becomes exactly 1 for every fixed i.
+The finite grid therefore cannot create a spurious feasible limit.
+
+Define the nonnegative finite-trial objective
+  F_j(B0,gamma) =
+    inf_{n>=j} min_{a in V_n, ||a||_H1<=B0} sum_{i=1}^j d_(j,n,i)(a)^2.
+For each fixed n and j this is a continuous objective on a compact
+finite-dimensional ball, since the finite NSE flow is continuous in
+initial data. Its inner minimum exists. The outer cutoff infimum need
+not be attained. This is not a claim of effective decision of the
+infinite cutoff infimum: each trial uses finitely many point evaluations
+of an actual polynomial ODE, and cofinal feasibility remains a genuine
+quantified mathematical obligation.
+
+======================================================================
+TXC02 — UNIFORM H1 INITIAL BUDGET, LOCAL THEORY AND LIMIT DATUM
+======================================================================
+
+Suppose n_l->infinity and a_l in V_(n_l) satisfy ||a_l||_H1<=B0.
+Fourier compactness gives, after passing to a subsequence,
+  a_l -> a strongly in L2, a_l -> a weakly in H1,
+  a in H1_sigma,0, ||a||_H1<=B0.
+For example, the L2 tail beyond frequency R is bounded uniformly by
+B0^2/(1+4 pi^2 R^2); extract finite coordinate limits diagonally.
+The real, solenoidal and mean-zero conditions pass to the limit.
+The limit need NOT be smooth at time zero.
+
+Recall the ordinary local H1 mild theory on T^3. We give its paper
+justification to avoid assuming a conjectural global theorem.
+By H1 embedding into L6 and H^(1/2) into L3, Holder duality yields
+  ||B(v,w)||_(H^(-1/2)) <= C ||v||_H1 ||w||_H1.
+Indeed (v dot grad)w is in L^(3/2), the dual of L3, and Leray projection
+is bounded on all Sobolev spaces. The heat estimate from H^(-1/2)
+to H1 is bounded by C t^(-3/4) on 0<t<=1. Its time kernel is integrable.
+Thus Duhamel's bilinear map is bounded on C([0,tau],H1) by
+C tau^(1/4) times the product of the two norms. The contraction mapping
+argument on a ball about the heat evolution gives a unique H1 mild
+solution for sufficiently small tau>0. Restarting on overlaps gives
+its unique maximal H1 lifespan T in (0,infinity].
+
+The same estimate gains 1/4 of a derivative on compact positive-time
+intervals, since the kernel from H^(-1/2) to H^(5/4) is t^(-7/8).
+In H^(5/4), the embeddings into L12 and of its gradient into L^(12/5)
+give B(u,u) in L2. Heat smoothing then gives H^(7/4) on shorter
+positive-time slabs. For s>3/2, H^s is an algebra, so writing
+B(u,u)=P_sigma div(u tensor u) gives B in H^(s-1). The heat integral
+gains any number of derivatives strictly less than 2 from that space.
+Iterating the net gain of, for example, 1/2 on nested positive-time
+slabs proves all-order spatial smoothness. The equation and the
+mean-zero periodic pressure Poisson equation give time smoothness.
+The heat and Duhamel estimates also give continuity in each gained
+Sobolev order on the smaller positive-time intervals by dominated
+convergence. This is ordinary local parabolic theory, not NSE global
+regularity. The exact native realization of this H1-initial-data
+argument is a separate formalization obligation.
+
+Let u be this actual solution with u(0)=a, T its maximal H1 lifetime.
+For every positive-time compact slab, u is a classical NSE solution.
+A later smooth shift a'=u(s0), s0>0, belongs to the native SmoothDatum
+space. If T is finite, the shifted maximal classical lifetime equals
+T-s0: a longer smooth solution would agree by H1 mild uniqueness
+and extend the original H1 solution. Conversely the given trajectory
+supplies all smaller classical horizons. Normalize pressure to
+mean zero; uniqueness and the exact native maximal-front contract
+then hold. This realizes an actual finite maximal front only if
+finiteness has first been proved, not assumed.
+
+======================================================================
+TXC03 — CONVERGENCE OF VARYING-DATUM GALERKIN TRIALS
+======================================================================
+
+The fixed-datum AN02 calibration by itself does not justify this
+new varying-data limit. We derive the requisite stability independently.
+
+1. Common short-time bound. The standard finite enstrophy estimate
+is uniform in n:
+  e_n'<=K e_n^3.
+One proof uses ||v||_6<=C||grad v||_2 and
+||grad v||_3<=C||grad v||_2^(1/2)||A v||_2^(1/2),
+then Young's inequality to absorb a fraction of Z_n in W_n.
+These are the same mean-zero torus estimates underlying SA01/AN02.
+Put b=max(1,B0^2/2). Initially e_n<=b. On e_n<=2b its derivative
+is at most 8K b^3. Taking tau_B=1/(16 K b^2) gives, by a first-exit
+argument, e_n(t)<=2b on [0,tau_B], for every trial.
+Thus the initial interval is uniformly controlled without convergence
+in H1 at time zero.
+
+2. L2 convergence and time-integrated H1 convergence on a local slab.
+Fix 0<S0<min(T,tau_B). Let b_l=P_(n_l)u and w_l=v_(n_l)^(a_l)-b_l.
+Since u is continuous into H1 on [0,S0], P_(n_l)u converges uniformly
+there in H1 (uniform convergence of bounded projections on compact
+sets). The exact projected difference equation is
+  w_l'+A w_l+P_(n_l)[B(b_l,w_l)+B(w_l,b_l)+B(w_l,w_l)]=R_l,
+  R_l=P_(n_l)[B(u,u)-B(b_l,b_l)].
+The projection of the H1 mild equation is a differentiable
+finite-mode equation, so this energy pairing is legitimate.
+Using B(v,w)=P_sigma div(v tensor w) for solenoidal v, H1 embedding
+into L4 and the H1 tail, sup_[0,S0] ||R_l||_(H^(-1))->0.
+
+Pair with w_l in L2. The two advective terms B(b_l,w_l) and
+B(w_l,w_l) cancel by divergence-free integration by parts.
+The remaining term has the bound
+  |<w_l,B(w_l,b_l)>|
+    <= ||grad b_l||_2 ||w_l||_4^2
+    <= C ||grad b_l||_2 ||w_l||_2^(1/2)||grad w_l||_2^(3/2)
+    <= (1/4)||grad w_l||_2^2
+       +C' ||grad b_l||_2^4 ||w_l||_2^2.
+Here Poincare is available for mean-zero fields. Pair R_l by H^-1/H1
+duality, absorbing another 1/4 of the gradient-square term.
+Gronwall, uniform reference H1 bound and
+||a_l-P_(n_l)a||_2->0 give
+  sup_[0,S0] ||w_l||_2^2 + integral_0^S0 ||grad w_l||_2^2 -> 0.
+The reference tails also converge uniformly in H1. Consequently
+  integral_0^S0 ||v_(n_l)^(a_l)(t)-u(t)||_H1^2 dt -> 0.
+Extract one further subsequence with H1 convergence at almost every
+t in (0,S0). The good set has full measure, hence meets every
+nonempty open subinterval of (0,S0).
+
+3. H1 convergence away from zero. For any 0<delta<S<T choose a
+good s0 in (0,min(delta,S0)). On [s0,S], the reference u is smooth,
+b_l is uniformly W^(1,infty)-bounded, and R_l tends to zero
+uniformly in L2. For the same projected error equation pair with
+A w_l. Set D_l=||grad w_l||_2^2. The cross terms with b_l have
+bounds of the form C ||w_l||_H1 ||A w_l||_2, since b_l and its
+gradient are uniformly bounded. The self term is controlled by
+the cubic enstrophy estimate above. Absorb the residual by Young.
+It follows, with constants independent of l on this slab, that
+  D_l' <= C(D_l+D_l^3)+epsilon_l, epsilon_l->0.
+The initial H1 error D_l(s0) tends to zero by the good-time choice.
+On the guard D_l<=1 use the linear Gronwall inequality; its bound
+tends uniformly to zero. A first-exit argument closes the guard.
+Poincare and the uniform reference H1 tail give
+  sup_[delta,S] ||v_(n_l)^(a_l)(t)-u(t)||_H1 -> 0.       (TXC03.1)
+The extracted subsequence works for every fixed positive compact
+slab, since a good s0 can be chosen arbitrarily close to zero.
+
+4. In particular, for every r<T the sequence of preceding maxima
+  max_[0,r] e_(n_l)^(a_l)
+is bounded eventually. On [0,min(r,tau_B)] use the common short-time
+bound; on the remaining compact positive slab use (TXC03.1).
+At every fixed positive t<T the reciprocal values converge to
+  q(t)=1/(1+||grad u(t)||_2^2/2).
+Thus the all-earlier-times guard is controlled even though there
+need not be strong H1 convergence of a_l at time zero.
+
+======================================================================
+TXC04 — EXACT COFINAL FINITE-TRIAL CHARACTERIZATION OF SSCB
+======================================================================
+
+THEOREM (B-Tier):
+  SSCB(1) iff there exist B0>0, gamma>0 such that
+             liminf_{j->infinity} F_j(B0,gamma)=0.      (TXC04.1)
+Equivalently there is a cofinal sequence j_l->infinity, n_l>=j_l,
+a_l in V_(n_l), ||a_l||_H1<=B0, with
+  sum_{i=1}^{j_l} d_(j_l,n_l,i)(a_l)^2 -> 0.
+A direct guarded finite-secant test with errors tending to zero
+suffices as well; the sum-of-squares criterion is the form used here.
+
+Forward. From SSCB(1), the established terminal-rate equivalence,
+unit reciprocal-scale normalization, and UNIT_STOPPED_OF_TERMINAL_RATE
+provide one smooth datum a*, rate gamma>0 and divergent thresholds
+R_n for the literal stopped bound at scale 1. Choose B0>=||a*||_H1
+positive. For each j choose n>=j sufficiently large that R_n>=j and
+the stopped bound applies. Set a=P_n a*. It has norm at most B0 and
+generates the same canonical cutoff path by finite ODE uniqueness.
+If Mhat_(n,i)>=j the clipped guard is zero. Otherwise the exact
+preceding maximum is <j<=R_n. Hence the stopped inequality q_n'<=-gamma
+holds throughout [s_i,r_i]; integrate to get d_(j,n,i)=0.
+Every F_j is zero. This also proves forward for arbitrarily many
+finite tests; no change of a* or of gamma is needed.
+
+Reverse. Choose a cofinal sequence attaining cost tending to zero
+up to an error tending to zero in the cutoff infimum. Apply TXC02
+and TXC03 to the varying data. Let T be the resulting actual maximal
+H1 lifespan. Fix a rational pair 0<s_i<r_i<min(T,1/gamma).
+For large l, i<=j_l. TXC03 gives a uniform bound for the true maximum
+up to r_i; Mhat is within one of that maximum. Hence for large l
+the clipped guard equals 1. Since the total squared defect tends
+to zero, the i-th secant deficit tends to zero. Pass by (TXC03.1):
+  q(s_i)-q(r_i)>=gamma(r_i-s_i).
+Density and continuity give the same inequality for all
+0<=s<r<min(T,1/gamma), including s=0 because u is continuous
+into H1 at zero.
+
+In particular q(r)<=q(0)-gamma*r. If T>1/gamma, continuity at that
+interior time would give q(1/gamma)<=q(0)-1<=0, impossible.
+Therefore 0<T<=1/gamma. For all 0<s<r<T the same secant lower gap
+holds. Choose a positive smooth shift before T, use TXC02's maximal
+classical-front identification, and restrict to any positive-time
+tail of the shift. It satisfies literal TerminalSecantGap(gamma).
+The R9 compiled TJ_UNIT_STOPPED_IFF_POSITIVE_SECANT yields SSCB(1).
+The historical EHRENFEST_OBSTRUCTION then yields not NSE_B(1).
+This proves (TXC04.1).
+
+No pre-existing singular trajectory was a premise of the reverse
+direction. B0 and gamma are independent of trials, but no fixed datum,
+fixed cutoff schedule, all-time tests per trial or C-infinity compact
+envelope is required. The H1 budget and positivity of the clock are
+essential; arbitrarily large initial enstrophy could otherwise disable
+every finite guard. A single finite trial or finite collection alone
+does not establish the cofinal criterion.
+
+======================================================================
+TXC05 — EXACT ARITHMETIC GRAM-WEIGHTED VARIATIONAL FORM
+======================================================================
+
+Use any actual local Satake packet S. Under the full actual R14,
+the contragredient also lies in the same class. Therefore its
+normalized parameters satisfy the upper and dual quarter bounds.
+The compiled R9 theorem TJ_ARITHMETIC_HALF_SMOOTHED_BOUNDS gives
+for every finite vector z of length j:
+  (1/3)||z||^2 <= A_(S,j)(z) <= 3||z||^2,
+where A_(S,j)=tjArithmeticForm S (1/2) (j-1), with z extended by zero
+to a natural-indexed complex sequence. This is the literal average
+of geometric Toeplitz forms, or the quadratic form of G^(1/2).
+We can use the native finite form directly, without assuming the
+complex physical Toeplitz localization theorem.
+
+Write d_(j,n)(a)=(d_(j,n,1),...,d_(j,n,j)), a real vector embedded in
+the complex coefficient space. Define
+  V_j(B0,gamma;S)=
+    inf_{n>=j} min_{a in V_n, ||a||_H1<=B0} A_(S,j)(d_(j,n)(a)).
+Then under R14
+  (1/3) F_j <= V_j <= 3 F_j.                            (TXC05.1)
+Taking liminf and using TXC04.1 gives the exact equivalence under R14:
+  SSCB(1) iff exists B0,gamma>0, liminf_j V_j=0.          (TXC05.2)
+The estimates are uniform over S, so even a varying choice S_j of
+actual packets works in the same equivalence. There is no need to
+identify arithmetic frequencies with physical time frequencies.
+
+Expectation version, allowing a purely analytical construction:
+for each trial choose any probability law mu_j supported on the
+finite-dimensional H1 ball of V_(n_j), with n_j>=j. Put
+  Sigma_j = integral d_(j,n_j)(a) d_(j,n_j)(a)^* d mu_j(a).
+This is a finite PSD covariance-type second-moment matrix (not a
+centered covariance). The expectation of the Gram cost is
+  integral d^* G^(1/2) d dmu_j = tr(G^(1/2) Sigma_j).
+Finite summation justifies this identity. Under R14
+  (1/3)tr(Sigma_j) <= tr(G^(1/2) Sigma_j) <= 3tr(Sigma_j).
+Thus cofinally vanishing expected Gram cost supplies TXC04.1,
+by choosing a state with cost no greater than the expectation plus
+a vanishing error. Conversely the stopped witness supplies Dirac
+laws with zero cost. No positive-probability singularity, Gaussian
+exceptional measure or random global solution is inferred.
+
+The Gram weighting is a valid receiving transformation of the actual
+defects. It is not itself a derived arithmetic-to-PDE transport.
+
+======================================================================
+TXC06 — EXACT POSITIVE COFINAL NONFEASIBILITY GAP
+======================================================================
+
+Negating TXC04.1, since F_j>=0, gives
+  not SSCB(1) iff for every B0,gamma>0 there exist eps>0,J0
+    such that for every j>=J0 and n>=j, every a in the H1 ball,
+      sum_i d_(j,n,i)(a)^2 >= eps.
+Under R14 the corresponding Gram cost is at least eps/3, by TXC05.
+This is a uniform finite-trial obstruction, not just failure to find
+a proof or a specific trajectory. In particular NSE_B(1) implies
+this nonfeasibility statement via EHRENFEST_OBSTRUCTION.
+
+The arithmetic positivity does not contradict the positive gap.
+It provides a lower bound if the defects are nonzero and does not
+supply any near-minimizers whose costs vanish. For example, on the
+zero datum alone, q_n is identically 1; each positive-length secant
+has a strictly positive defect whenever the guard is active, regardless
+of the arithmetic packet. This does not refute the existential TX01,
+but rules out an inference that Gram coercivity by itself forces
+arbitrary physical data to satisfy the desired secants.
+
+======================================================================
+TXC07 — RIGIDITY OF DIRECT SCALAR FOURIER INTERTWINERS
+======================================================================
+
+There is a further restriction on the tempting Emperor/Satake
+multiplicative route. Consider an invertible scalar Fourier multiplier
+M on trigonometric polynomials, with symbol m(k)!=0 on nonzero
+k in Z^3 and m(-k)=conj(m(k)) (reality). Suppose it preserves the
+unforced projected nonlinear term exactly:
+  M B(v,v) = B(Mv,Mv)
+for all real mean-zero solenoidal trigonometric polynomials.
+
+For nonparallel nonzero k,l choose real polarizations A perpendicular
+to k in span(k,l) with A dot l !=0, and D perpendicular to that plane.
+Use v with Fourier support {+/-k,+/-l} and coefficients A,D and
+their real conjugates. At frequency k+l, the cross convection is a
+nonzero multiple of i(A dot l) D. The other cross term vanishes
+because D dot k=0, and D is perpendicular to k+l, so Leray projection
+does not remove it. Exact intertwining forces
+  m(k+l)=m(k)m(l)
+for every nonparallel pair. If k,l are collinear with k+l!=0, choose
+r nonparallel to k; evaluate m(k+l+r) using (k+l,r) and (k,l+r).
+Cancel m(r)!=0 to obtain multiplicativity for the collinear pair.
+For l=-k, choose r nonparallel to k and compare
+  m(r)=m(k)m(r-k)=m(k)m(-k)m(r).
+Thus m(k)m(-k)=1. With m(0)=1 this is a character of Z^3.
+Reality forces |m(k)|=1, so m(k)=exp(2 pi i k dot x0) for some
+x0 in T^3. M is spatial translation, which commutes with the Laplacian
+and preserves regularity and enstrophy. It cannot turn a regular
+trajectory into a singular one.
+
+A quantitative version does not require intertwining. Define the
+logarithmic scalar triad defect
+  L(k,l)=log|m(k+l)|-log|m(k)|-log|m(l)|
+for nonparallel pairs. With r nonparallel to k the exact identity is
+  L(k,r-k)+L(-k,r)=-2 log|m(k)|.
+Consequently max(|L(k,r-k)|,|L(-k,r)|)>=|log|m(k)||.
+If along the axis k=N e_1 the real-compatible multiplier is a
+normalized Satake power m(N e_1)=beta^N or beta^(-N) with |beta|<1,
+one of those two genuine convection triads has logarithmic
+multiplicativity defect at least N |log|beta||. By central-character
+normalization there is a beta with |beta|<=p^(-1/4) in every normalized
+packet; R14 ensures all beta lie in the closed disk. Hence the
+expanding/contracting scalar-power channel cannot be an exact or
+uniformly small-log-defect intertwiner of the real NSE nonlinearity.
+
+This rigidity is scoped to invertible scalar multipliers and exact
+or uniformly small logarithmic multiplicativity defects. It is not
+a no-go theorem for arbitrary nonlinear arithmetic constructions,
+matrix-valued transformations or phase-sensitive variational methods.
+It reinforces why the finite physical defects cannot be eliminated
+by an unproved identification of the Emperor prime indices alone.
+
+======================================================================
+TXC08 — THE GENUINE REMAINING ARITHMETIC ESTIMATE
+======================================================================
+
+Retain the original actual full-family hypothesis R14 only.
+The proposed new route is to derive
+  R14 -> exists B0,gamma>0, liminf_{j->infinity} V_j(B0,gamma;S)=0
+for an actual packet S, or the expectation version TXC05 with
+a phase-sensitive arithmetic construction of trial laws.
+Call this open target RAMANUJAN_COFINAL_PHYSICAL_DEFECT_VANISHING.
+
+A permissible derivation must exploit actual automorphic arithmetic
+to make these finite physical defect costs small for cofinally many
+trials with the same H1 budget and same positive gamma. It may vary
+both the cutoff and the finite initial data; it need not give a single
+smooth datum or a physical complex Toeplitz comparison. The actual
+unforced Galerkin ODE, realness, solenoidality and all-earlier-time
+guard remain mandatory. No finite-horizon approximation with
+unbounded initial H1 norms, arbitrary forcing, modified convection,
+or artificially prescribed reciprocal clock can supply this target.
+
+The new paper equivalence is a useful exact receiving reduction and
+turns the required existence into a cofinal finite-dimensional
+variational problem. R14 does not by itself establish the variational
+estimate in the present derivation. No actual Satake-to-trial law
+with the required small trace has been found. The statement above
+is the unresolved implication, not an axiom added to the package.
+In particular the argument does not assume that arbitrarily good
+finite certificates already exist.
+
+======================================================================
+TXC09 — ASSEMBLY AND EVIDENCE SCOPE
+======================================================================
+
+If TXC08 is independently derived from R14, then TXC05, TXC04 and R9
+give the original root, at unit viscosity, and WA06 gives not NSE_B_T3.
+The earlier complex Toeplitz localization TJ05-TJ08 can be bypassed.
+The source-level actual automorphic-family readout and the new local
+H1 compactness/stability adapter remain native formalization tasks.
+
+Source anchors (read at the source basis above):
+  Ramanujanse/Spine/WA02_CANONICAL_COMMUTATOR/B-Tier.txt
+  Ramanujanse/Spine/WA03_STOPPED_NORMAL_FORM/B-Tier.txt
+  Ramanujanse/Spine/SA01_ENERGY_AND_FLUX_RESTRICTIONS/B-Tier.txt
+  Ramanujanse/Ramanujanse/Spine/AnalyticalTerminal.lean
+    UNIT_STOPPED_OF_TERMINAL_RATE
+    TERMINAL_RATE_IFF_UNIT_STOPPED
+  Ramanujanse/Ramanujanse/Spine/AN02Error.lean
+    AN02_CANONICAL_ERROR_DIFFERENTIAL_INEQUALITY (fixed-data donor)
+  Ramanujanse/Ramanujanse/Spine/TJArithmeticGap.lean
+    TJ_ARITHMETIC_HALF_SMOOTHED_BOUNDS
+  Ramanujanse/Ramanujanse/Spine/TJTerminalClock.lean
+    TJ_UNIT_STOPPED_IFF_POSITIVE_SECANT
+  Parent R9_NATIVE_WORK_PASS.json
+  endpoints/EHRENFEST_T3_PHYSICAL_INDEX.md
+
+TX01 remains OPEN. This batch proves a new B-Tier receiving theorem,
+finite grid version, compactness reduction, quantitative dual gap
+and direct-multiplier rigidity. It does NOT prove R14 -> SSCB or
+R14 -> not NSE. No Lean compilation, new native pass, final certification,
+database admission, theorem binary or goal/pin change.

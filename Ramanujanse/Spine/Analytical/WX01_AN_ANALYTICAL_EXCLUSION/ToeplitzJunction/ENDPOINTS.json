@@ -162,5 +162,16 @@
       ],
       "qualification": "Arithmetic form bounds and abstract receiver; not physical realization."
     }
+  ],
+  "additionalResearchReductions": [
+    {
+      "id": "TXC04",
+      "path": "TX01_CofinalSecant/B-Tier.txt",
+      "index": "TX01_CofinalSecant/ENDPOINTS.json",
+      "status": "DERIVED_ON_PAPER_RECEIVER_ONLY",
+      "statement": "SSCB(1) iff cofinal finite secant feasibility with uniform H1 budget and fixed gamma",
+      "remaining": "TXC08 R14 -> vanishing Gram-weighted finite physical defect",
+      "rootClosed": false
+    }
   ]
 }

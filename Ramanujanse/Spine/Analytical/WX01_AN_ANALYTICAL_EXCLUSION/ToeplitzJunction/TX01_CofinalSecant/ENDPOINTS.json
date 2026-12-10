@@ -1,0 +1,118 @@
+{
+  "schema": "ramanujanse-tx01-cofinal-secant-b-tier-v1",
+  "branch": "main",
+  "sourceBasis": "22c49f7b1e9061e4a24e1fd47db3ae278a82196c",
+  "publicationBase": "89e2af6012f8aae4957de495af7e8df72d31c708",
+  "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "providerPinAdopted": false,
+  "localGoal": "RAMANUJAN_TO_STRONG_COMMUTATOR_BOUND",
+  "downstream": "R14 -> not NSE_B_T3",
+  "classification": "B_TIER_DERIVED_RECEIVER_ROOT_OPEN",
+  "compiledDonorSource": "f4e80061e1a3fdb23b97425b4910ec9c7d034803",
+  "compiledDonorReceipt": "Ramanujanse/Spine/Analytical/WX01_AN_ANALYTICAL_EXCLUSION/ToeplitzJunction/R9_NATIVE_WORK_PASS.json",
+  "mainDerivedEndpoint": "TXC04",
+  "exactDerivedStatement": "SSCB(1) iff exists B0,gamma>0, liminf_j F_j(B0,gamma)=0",
+  "remainingResearchEdge": "TXC08",
+  "remainingStatement": "R14 -> exists B0,gamma>0, liminf_j V_j(B0,gamma;S)=0 for an actual packet S",
+  "scope": "Actual unit viscosity canonical Galerkin ODE, one uniform H1 budget, one positive gamma, cofinal cutoffs, finite rational secants with rigorous finite grid prehit guard. Varying data allowed.",
+  "nativeFormalizationOutstanding": [
+    "H1-initial-data local mild solution and positive-time smoothing",
+    "varying-datum L2/H1 compact slab stability",
+    "finite time-grid and cofinal extraction receiver",
+    "actual automorphic-family realization"
+  ],
+  "endpoints": [
+    {
+      "id": "TXC01",
+      "title": "Actual finite trial and finite time-grid guard",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "WA02",
+        "SA01"
+      ]
+    },
+    {
+      "id": "TXC02",
+      "title": "Uniform H1 compactness and local H1 mild solution",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "ordinary Fourier compactness and local parabolic theory"
+      ]
+    },
+    {
+      "id": "TXC03",
+      "title": "Varying-datum Galerkin convergence on compact positive-time slabs",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC02",
+        "WA02",
+        "SA01"
+      ]
+    },
+    {
+      "id": "TXC04",
+      "title": "Unit SSCB iff cofinal finite secant feasibility in a uniform H1 ball",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC01",
+        "TXC02",
+        "TXC03",
+        "R9 TJ_UNIT_STOPPED_IFF_POSITIVE_SECANT",
+        "UNIT_STOPPED_OF_TERMINAL_RATE"
+      ]
+    },
+    {
+      "id": "TXC05",
+      "title": "Gram-weighted variational and expectation equivalences under R14",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC04",
+        "R9 TJ_ARITHMETIC_HALF_SMOOTHED_BOUNDS",
+        "TJ01 structural readout"
+      ]
+    },
+    {
+      "id": "TXC06",
+      "title": "Uniform positive cofinal nonfeasibility gap",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "TXC04",
+        "TXC05"
+      ]
+    },
+    {
+      "id": "TXC07",
+      "title": "Exact scalar nonlinear Fourier multiplier rigidity and logarithmic defect bound",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "WA02 SC11"
+      ]
+    },
+    {
+      "id": "TXC08",
+      "title": "RAMANUJAN_COFINAL_PHYSICAL_DEFECT_VANISHING",
+      "status": "OPEN_RESEARCH_EDGE",
+      "dependencies": [
+        "R14",
+        "TXC01",
+        "TXC05"
+      ]
+    },
+    {
+      "id": "TXC09",
+      "title": "Original root via finite-trial receiver",
+      "status": "CONDITIONAL_ON_TXC08",
+      "dependencies": [
+        "TXC04",
+        "TXC05",
+        "TXC08",
+        "WA06"
+      ]
+    }
+  ],
+  "newCustomAxioms": 0,
+  "newLeanSource": false,
+  "newNativeWorkPass": false,
+  "rootClosed": false,
+  "finalCertification": false
+}
