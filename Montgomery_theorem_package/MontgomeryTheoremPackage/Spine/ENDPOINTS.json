@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.32.0",
+  "version": "3.19.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -260,30 +260,29 @@
         "clean_explicit_bound": "C/[h log^4(h) (log log h)^4]"
       },
       "face_sector": {
-        "status": "open_joint_cofinal_slack_and_budget_compatible_small_divisor",
-        "donor": "CanonicalFaceCoreDiagonalCofinalSmallDivisor",
+        "status": "open_stretched_log_core_donor_identified",
+        "donor": "CanonicalFaceCoreLogarithmicLI",
         "schedule": "epsilon_r=1/[2(r+2)]; log X=T^(1+1/(r+1)); tilt ~ T/log T",
         "exact_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ELI_FACE_DONOR.md",
         "note": "Full MGF comparison is no longer needed in the narrowest face route.",
-        "donor_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreChenDiagonalCofinal_uncompiled.lean",
-        "transport_target": "chenDiagonalCofinal_to_positiveFaceCofinalRecurrence",
+        "donor_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreKronecker_uncompiled.lean",
+        "transport_target": "CoreLogarithmicLIToCorePhaseHit + CorePhaseHitToPositiveFaceRecurrence",
         "transport_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceKroneckerTransport_uncompiled.lean",
         "slack_arithmetic_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceSlackArithmetic_uncompiled.lean",
-        "coefficient_budget": "every fixed M separately; M is chosen from requested normalized phase defect, independent of N(U)",
+        "coefficient_budget": "ceil(1+log T)",
         "bounded_coefficient_note": "Fixed bounded coefficients are insufficient for Lamzouri's sharp lower method.",
         "transport_note": "Direct quantitative Kronecker/torus-box bridge; only an unbounded coefficient cutoff with negligible Fourier entropy is required.",
         "stronger_donor": "CanonicalEffectiveLI",
         "stronger_donor_implication": "CanonicalEffectiveLI -> CanonicalFaceFiniteScaleLI -> CanonicalFaceSlackFiniteScaleLI",
         "exponent_schedule": "1 + faceELIEpsilon(slack), strictly below faceTimeExponent(slack)",
-        "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/GONEK_MONTGOMERY_KRONECKER_FACE_PORT.md",
+        "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FACE_CORE_KRONECKER.md",
         "stronger_donors": [
-          "CanonicalFaceCoreCofinalBoundedCompatibleSmallDivisor",
-          "CanonicalFaceCoreBoundedCompatibleSmallDivisor",
-          "CanonicalFaceCoreCompatibleKroneckerLaw",
-          "CanonicalFaceCoreKroneckerLogarithmicLI",
+          "CanonicalFaceEntropyLimitedLI",
+          "CanonicalFaceSlackFiniteScaleLI",
+          "CanonicalFaceFiniteScaleLI",
           "CanonicalEffectiveLI"
         ],
-        "stronger_chain": "CanonicalEffectiveLI -> CanonicalFaceFiniteScaleLI -> CanonicalFaceSlackFiniteScaleLI + SquareRootFaceScheduleFacts -> CanonicalFaceEntropyLimitedLI",
+        "stronger_chain": "CanonicalEffectiveLI + FaceCoreClassicalAdmission -> CanonicalFaceCoreLogarithmicLI",
         "minimal_entropy_condition": "N(H)*log(2Q(H)+1)=o(T^(faceTimeExponent(slack))) for some Q(H)->infinity",
         "literature_port": "QuantitativeKroneckerFacePort",
         "interval_cost": "8*pi/gap for unscaled zero-ordinate gap",
@@ -313,7 +312,10 @@
         "semantic_minimum": "For every lower thresholds slack0 and M0, some slack>=slack0 and finite M>=M0 eventually satisfy quarter-compatible exact relations and exponential gaps for nonzero bounded forms.",
         "reduced_capstone": "ACTUAL_MONTGOMERY_FROM_SHARP_REDUCED_WA07",
         "reduced_capstone_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ActualMontgomeryChenCofinalReducedCapstone_uncompiled.lean",
-        "recurrence_target": "CofinalSlackPositiveFaceRecurrence"
+        "recurrence_target": "CofinalSlackPositiveFaceRecurrence",
+        "core_height": "T*exp(-sqrt(log T))",
+        "small_divisor_scale": "exp(-U^(1+faceELIEpsilon(slack))) on core zeros gamma<=U",
+        "tail_support": "FaceCoreTailMassNegligible + FaceCoreToFullDefectBridge"
       },
       "stronger_alternate_upper_donor": {
         "name": "CriticalHighShellOffDiagonalLaw",
@@ -507,6 +509,9 @@
     "wa07_dini_diagonal_support_external_fields": 6,
     "wa07_chen_budget_choice": "prepared_theorem_body_uncompiled",
     "wa07_chen_localization_from_core_asymptotics": "prepared_theorem_body_uncompiled",
-    "wa07_face_core_dimension_bound": "prepared_theorem_body_uncompiled"
+    "wa07_face_core_dimension_bound": "prepared_theorem_body_uncompiled",
+    "wa07_face_core_kronecker": "prepared_source_only_uncompiled",
+    "wa07_face_core_tail": "classical_partial_summation_port_open",
+    "wa07_face_core_quantitative_kronecker": "bridge_target_open"
   }
 }
