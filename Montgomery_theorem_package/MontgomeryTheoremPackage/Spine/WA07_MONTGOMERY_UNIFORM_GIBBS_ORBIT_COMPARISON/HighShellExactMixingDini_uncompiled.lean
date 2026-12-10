@@ -187,6 +187,79 @@ theorem exactCollisionDiniCost_eq_zero_of_rigid
   rw [max_eq_left hnonpos]
   simp
 
+
+/--
+Exact Dini law for only the nonzero-frequency mixing component.
+-/
+def CriticalHighShellNonzeroMixingDiniLaw : Prop :=
+  ∀ ε : ℝ, 0 < ε →
+    ∃ N : ℕ, ∀ Y J : ℕ,
+      N ≤ Y →
+      (∀ shell : ℕ, shell < J → upperFourthActive Y shell) →
+      ¬ upperFourthActive Y J →
+      (∑ shell ∈ Finset.range J,
+        upperNonzeroMixingDiniCost Y shell) ≤
+          ε * upperDiniNormalization Y
+
+/--
+Eventual pair-sum rigidity plus nonzero-mixing Dini control supplies the exact
+canonical pair-Dini law.
+-/
+theorem rigidity_and_nonzeroMixingDini_to_exactPairDini
+    (hExact : PairSumRigidExactCollisionBound)
+    (hRig :
+      ∃ N : ℕ, ∀ Y shell : ℕ,
+        N ≤ Y →
+        upperFourthActive Y shell →
+        (upperFourthWaveletPacket Y shell).PairSumRigid)
+    (hMix : CriticalHighShellNonzeroMixingDiniLaw) :
+    CriticalHighShellExactPairDiniLaw := by
+  rcases hRig with ⟨Nr, hRig⟩
+  intro ε hε
+  obtain ⟨Nm, hMix⟩ := hMix ε hε
+  refine ⟨max Nr Nm, ?_⟩
+  intro Y J hY hActive hTerminal
+  have hYr : Nr ≤ Y := (le_max_left Nr Nm).trans hY
+  have hYm : Nm ≤ Y := (le_max_right Nr Nm).trans hY
+  have hzero :
+      ∀ shell ∈ Finset.range J,
+        upperExactCollisionDiniCost Y shell = 0 := by
+    intro shell hs
+    have hsJ := Finset.mem_range.mp hs
+    have hact := hActive shell hsJ
+    exact exactCollisionDiniCost_eq_zero_of_rigid
+      (hRig Y shell hYr hact) hExact
+  have hcost :
+      ∀ shell ∈ Finset.range J,
+        upperCenteredPairDiniCost Y shell ≤
+          upperNonzeroMixingDiniCost Y shell := by
+    intro shell hs
+    have hle :=
+      upperCenteredPairDiniCost_le_exact_add_mixing Y shell
+    rw [hzero shell hs, zero_add] at hle
+    exact hle
+  calc
+    (∑ shell ∈ Finset.range J, upperCenteredPairDiniCost Y shell)
+      ≤
+    ∑ shell ∈ Finset.range J,
+      upperNonzeroMixingDiniCost Y shell := by
+        exact Finset.sum_le_sum hcost
+    _ ≤ ε * upperDiniNormalization Y :=
+      hMix Y J hYm hActive hTerminal
+
+/--
+A logarithmic face-LI donor plus the exact Dini nonzero-mixing law is enough
+for the sharp upper research law.
+-/
+theorem faceLI_and_nonzeroMixingDini_to_exactPairDini
+    (hFace : CanonicalFaceKroneckerLogarithmicLI)
+    (hMix : CriticalHighShellNonzeroMixingDiniLaw) :
+    CriticalHighShellExactPairDiniLaw := by
+  exact rigidity_and_nonzeroMixingDini_to_exactPairDini
+    pairSumRigidExactCollisionBound
+    (kroneckerFaceLI_to_upperPairSumRigidity hFace)
+    hMix
+
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
 end MontgomeryTheoremPackage
