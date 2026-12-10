@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.22.0",
+  "version": "3.23.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -672,7 +672,9 @@
       "theorem": "faceCoreQuarterCompatible_of_coordinateSum_zero",
       "consequence": "Upper exact-collision Dini remains independent internal content unless a stronger exact-relation-free donor such as CanonicalFaceCoreKroneckerLogarithmicLI or CanonicalCriticalZeroPairSumRigid is assumed.",
       "canonical_root_effect": "WA07CanonicalDiagonalLaw remains the preferred exact one-input packaging; no further face-to-upper collapse is currently justified."
-    }
+    },
+    "current_frontier": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/CURRENT_WA07_FRONTIER.md",
+    "precedence_note": "CURRENT_WA07_FRONTIER.md + active_ordinary_root machine fields supersede historical donor descriptions when they conflict."
   },
   "active_chain": [
     "AX02_RH + WA07",
