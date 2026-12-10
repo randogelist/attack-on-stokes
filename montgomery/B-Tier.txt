@@ -1497,3 +1497,100 @@ genuine upper research problem.
 
 This is strictly narrower than the earlier full centered-pair-sum leaf while
 preserving one singular WA07 capstone root.
+
+
+======================================================================
+20. WA07 THIN-CORE SHARED DONOR
+======================================================================
+
+The positive-face Kronecker donor can be weakened from the full zero carrier
+gamma<=T to the thin Fejer core
+
+  U_T = T/(1+log T)^3.
+
+The existing face-core derivation proves that this core retains the full
+leading reciprocal mass:
+
+  M_full(T)-M_core(T)=o((log T)^2),
+
+while the discarded tail contributes at most twice its mass to the positive
+phase defect.
+
+Therefore only the core phases need to be aligned.
+
+ACTIVE FACE DONOR
+
+  CanonicalFaceCoreKroneckerLogarithmicLI.
+
+For each fixed slack r and fixed phase tolerance eta in (0,1/2), require the
+small-divisor estimate only for integer relations among actual critical zeros
+
+  gamma <= U_T,
+
+with coefficient range
+
+  |k_gamma|
+    <= ceil(eta^(-1) log((N(U_T)+2)/eta)),
+
+and with the permissive lower-bound scale measured using the FULL face height:
+
+  |sum k_gamma gamma|
+    >= C_(r,eta) exp(-T^(1+epsilon_r)),
+
+  epsilon_r=1/[2(r+2)].
+
+This is strictly weaker than applying the same logarithmic LI law to every
+zero gamma<=T, and much weaker than full Lamzouri ELI.
+
+The intended face chain is
+
+  CriticalZeroCountSupport
+  + FaceCoreAsymptotics
+  + QuantitativeKroneckerFaceCorePort
+  + CanonicalFaceCoreKroneckerLogarithmicLI
+    -> core phase-box hit
+    -> full positive-face defect o((log T)^2)
+    -> WA05
+    -> WA02
+    -> cubic sign transfer
+    -> WA03.
+
+SHARED UPPER BENEFIT
+
+Because U_T->infinity, every finite upper fourth-wavelet packet can be embedded
+into a sufficiently high face CORE. The same core-only LI donor therefore
+excludes every non-Wick exact relation
+
+  gamma_i+gamma_j=gamma_k+gamma_l.
+
+Prepared finite source proves:
+
+  zero coefficient vector
+    <-> unordered pairs match;
+
+  pair-sum rigidity
+    -> exact collision energy <= 2(sum a_i^2)^2
+    = safe complex Wick upper model.
+
+Hence exact collisions are theoremically favorable after Wick subtraction.
+
+The only remaining upper analytical leaf is
+
+  CriticalHighShellNonzeroPairMixingFlexibleLaw:
+
+    exists eta>0:
+      nonzero pair-sum mixing
+        <= C/[h log^(4+eta)(2h)].
+
+CURRENT SHARED-DONOR FRONTIER
+
+  FACE:
+    CanonicalFaceCoreKroneckerLogarithmicLI;
+
+  UPPER:
+    the same face donor removes exact collisions,
+    plus CriticalHighShellNonzeroPairMixingFlexibleLaw for genuinely nonzero
+    pair-frequency differences.
+
+Thus the face arithmetic input is now simultaneously thinner in carrier and
+shared across both WA07 sectors.
