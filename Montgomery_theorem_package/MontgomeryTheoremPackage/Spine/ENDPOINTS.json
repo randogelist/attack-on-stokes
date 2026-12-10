@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.21.0",
+  "version": "3.22.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -308,7 +308,17 @@
             "consequence": "with classical square mass V_h << log^2(h)/h, exact-collision Dini is theoremically summable",
             "strength": "strictly weaker than pair-sum rigidity; permits growing exact collision classes"
           }
-        ]
+        ],
+        "structured_sign_free_donor": {
+          "name": "CriticalHighShellPairComplexityPowerSaving",
+          "status": "structured_sufficient_donor_open",
+          "source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PairComplexityPowerSaving_uncompiled.lean",
+          "derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PAIR_COMPLEXITY_POWER_SAVING.md",
+          "complexity": "collision multiplicity + absolute off-diagonal Schur row",
+          "target": "C_pair(Y,h) <= C h^(1-delta) for some delta>0",
+          "consequence": "with classical square mass, theoremically implies CriticalHighShellExactPairDiniLaw",
+          "literature_boundary": "not supplied by current global zero additive-energy or ordinary zero-count estimates"
+        }
       },
       "face_sector": {
         "id": "WA07-F-EXACT",
@@ -803,6 +813,7 @@
     "wa07_face_power_core_mass_carrying": "prepared_source_theorem_bodies_uncompiled",
     "wa07_face_power_core_omitted_bridge": "prepared_source_theorem_bodies_uncompiled",
     "wa07_face_power_core_tail_reindex": "prepared_source_theorem_bodies_uncompiled",
-    "wa07_h4_collision_multiplicity": "finite_energy_bound_prepared_source_uncompiled; dyadic_power_to_Dini_bridge_pending"
+    "wa07_h4_collision_multiplicity": "finite_energy_bound_prepared_source_uncompiled; dyadic_power_to_Dini_bridge_pending",
+    "wa07_h4_pair_complexity": "source_interface_prepared_uncompiled; finite Schur theorem and dyadic bridge pending"
   }
 }
