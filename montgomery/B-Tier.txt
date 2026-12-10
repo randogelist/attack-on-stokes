@@ -2366,3 +2366,87 @@ They may become active only after a quantitative phase-box/Kronecker theorem
 with sufficient dimension/cutoff dependence is proved.
 
 This correction does not change the WA07 singular-root capstone.
+
+
+======================================================================
+21. WA07 DIRECT FACE AIH DONOR
+======================================================================
+
+The face arithmetic input can be placed closer to the actual large-deviation
+argument than Effective LI.
+
+For one admissible core profile P with
+
+  P(H)/T(H) -> 0,
+  log P(H)/log T(H) -> 1,
+
+define the signed-tuple character frequency
+
+  omega = sum_j sigma_j gamma_j,
+
+with sigma_j in {+1,-1}.  After grouping repeated zero coordinates, a tuple is
+BALANCED exactly when every resulting integer coefficient is zero.
+
+The direct approximate-independence condition is:
+
+  CanonicalFaceProfileCofinalAIH(P):
+
+  for every fixed face slack and every starting height H0,
+  there exists H>=H0 such that, for every signed tuple of core zeros of order
+  k<=N(P(H)) which is not coordinatewise balanced,
+
+    | average_(1<=t<=Y)
+        exp(i t sum_j sigma_j gamma_j) |
+      <= Y^(-2/3),
+
+  where Y is the critical face horizon.
+
+The existential profile root is
+
+  CanonicalFaceCofinalAIHRoot
+    := exists P, CanonicalFaceProfileCofinalAIH(P).
+
+This is the DIRECT face donor consumed by the Granville--Lamzouri/Lamzouri
+moment and large-deviation argument.
+
+The safe donor hierarchy is now
+
+  CanonicalEffectiveLI
+    -> CanonicalFaceCofinalProfileEffectiveLIRoot
+    -> CanonicalFaceCofinalAIHRoot
+    -> sharp reciprocal-zero large deviation
+    -> WA05_COFINAL
+    -> WA02
+    -> cubic sign transfer
+    -> WA03.
+
+The ELI -> AIH reduction is theoremic in structure:
+
+  group repeated tuple coordinates;
+  |k_gamma|<=k<=N(U);
+  use the ELI lower bound for the resulting nonzero linear form;
+  apply
+
+    |K_[1,Y](omega)| <= 2/[(Y-1)|omega|];
+
+  use the strict exponent slack between the core ELI scale and the critical
+  time horizon.
+
+The direct source receiver
+
+  cofinalAIHRoot_to_WA05
+
+already matches the cofinal WA05 quantifier structure.
+
+Therefore Effective LI is no longer the semantic face donor. It is one
+stronger arithmetic provider of the character-AIH endpoint.
+
+WA05 itself has also been weakened to its actual downstream need:
+
+  CofinalHolds,
+
+requiring phase witnesses at arbitrarily large heights rather than at every
+sufficiently large height.
+
+This section supersedes earlier descriptions of the face donor as full ELI,
+core ELI, or an all-large-height recurrence law.
