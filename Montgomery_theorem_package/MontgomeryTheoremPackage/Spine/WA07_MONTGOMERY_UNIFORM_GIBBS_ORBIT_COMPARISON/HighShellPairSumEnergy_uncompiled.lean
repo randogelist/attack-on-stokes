@@ -1,6 +1,6 @@
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.HighShellFourthCorrelation_uncompiled
-import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.HighShellTupleFrontier_uncompiled
 import Mathlib.MeasureTheory.Integral.IntervalAverage
+import Mathlib.Analysis.Complex.Exponential
 
 set_option autoImplicit false
 noncomputable section
@@ -12,16 +12,32 @@ namespace MontgomeryTheoremPackage
 namespace Spine
 namespace WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 
-/-- Ordered pairs of actual high-shell zero coordinates. -/
-abbrev UpperPair (Y shell : ℕ) := UpperTuple Y shell 2
+/-- Positive amplitude attached to one coordinate of the fixed fourth wavelet. -/
+def upperFourthExponentialWeight
+    (Y shell : ℕ) (i : Fin (upperFourthWaveletPacket Y shell).n) : ℝ :=
+  |((upperFourthWaveletPacket Y shell).coefficient i).sine|
 
-/-- Positive pair coefficient. -/
-def upperPairWeight (Y shell : ℕ) (P : UpperPair Y shell) : ℝ :=
-  upperTupleWeight Y shell 2 P
+/-- Positive-frequency complex polynomial for the fixed fourth wavelet. -/
+def upperFourthComplexSignal (Y shell : ℕ) (t : ℝ) : ℂ :=
+  ∑ i : Fin (upperFourthWaveletPacket Y shell).n,
+    (upperFourthExponentialWeight Y shell i : ℂ) *
+      Complex.exp
+        (Complex.I *
+          ((upperFourthWaveletPacket Y shell).frequency i * t))
 
-/-- Pair-sum ordinate. -/
-def upperPairFrequency (Y shell : ℕ) (P : UpperPair Y shell) : ℝ :=
-  upperTupleFrequency Y shell 2 P
+/-- Ordered pairs of fixed-fourth wavelet coordinates. -/
+abbrev UpperFourthPair (Y shell : ℕ) :=
+  Fin 2 → Fin (upperFourthWaveletPacket Y shell).n
+
+/-- Product coefficient of one ordered pair. -/
+def upperFourthPairWeight
+    (Y shell : ℕ) (P : UpperFourthPair Y shell) : ℝ :=
+  ∏ r : Fin 2, upperFourthExponentialWeight Y shell (P r)
+
+/-- Pair-sum ordinate of one ordered pair. -/
+def upperFourthPairFrequency
+    (Y shell : ℕ) (P : UpperFourthPair Y shell) : ℝ :=
+  ∑ r : Fin 2, (upperFourthWaveletPacket Y shell).frequency (P r)
 
 /-- Fourier kernel on the fixed local fourth-moment cell. -/
 def upperFourthCellKernel (Y : ℕ) (ω : ℝ) : ℂ :=
@@ -30,59 +46,76 @@ def upperFourthCellKernel (Y : ℕ) (ω : ℝ) : ℂ :=
     Complex.exp (Complex.I * (ω * t))
 
 /--
-Literal signed pair-sum Gram energy.  This retains the block-center phase and
-therefore does not replace the kernel by its absolute value.
+Literal signed pair-sum Gram energy for the fixed-fourth wavelet.
+The translated Fourier phase is retained; no absolute-value majorant is used.
 -/
-def upperPairSumGramEnergy (Y shell : ℕ) : ℝ :=
-  ∑ P : UpperPair Y shell,
-    ∑ Q : UpperPair Y shell,
-      upperPairWeight Y shell P *
-        upperPairWeight Y shell Q *
+def upperFourthPairSumGramEnergy (Y shell : ℕ) : ℝ :=
+  ∑ P : UpperFourthPair Y shell,
+    ∑ Q : UpperFourthPair Y shell,
+      upperFourthPairWeight Y shell P *
+        upperFourthPairWeight Y shell Q *
         (upperFourthCellKernel Y
-          (upperPairFrequency Y shell P -
-            upperPairFrequency Y shell Q)).re
+          (upperFourthPairFrequency Y shell P -
+            upperFourthPairFrequency Y shell Q)).re
+
+/-- Squared l2 mass of the same fixed-fourth complex coefficients. -/
+def upperFourthPairCoefficientSquareMass (Y shell : ℕ) : ℝ :=
+  ∑ i : Fin (upperFourthWaveletPacket Y shell).n,
+    (upperFourthExponentialWeight Y shell i) ^ 2
 
 /--
-A safe complex-Wick upper model for the pair-sum packet.  The factor two is
-the ordered-pair permutation bound; the real sine fourth model used downstream
-is sharper and is kept separate.
+Safe complex Wick upper model.  Ordered pair permutations contribute the
+factor two.  The downstream real-sine Wick model is sharper and is kept
+separate.
 -/
-def upperPairSumWickUpper (Y shell : ℕ) : ℝ :=
-  2 * (upperCoefficientSquareMass Y shell) ^ 2
+def upperFourthPairSumWickUpper (Y shell : ℕ) : ℝ :=
+  2 * (upperFourthPairCoefficientSquareMass Y shell) ^ 2
 
 /-- Signed centered pair-sum energy. Negative values are favorable. -/
-def upperCenteredPairSumEnergy (Y shell : ℕ) : ℝ :=
-  upperPairSumGramEnergy Y shell - upperPairSumWickUpper Y shell
+def upperFourthCenteredPairSumEnergy (Y shell : ℕ) : ℝ :=
+  upperFourthPairSumGramEnergy Y shell -
+    upperFourthPairSumWickUpper Y shell
 
 /--
-Zero-side signed pair-sum logarithmic saving.
-
-This is a candidate donor normal form for the active connected-fourth leaf.
-The exact bridge to the real sine fourth cumulant is deliberately separated
-below as a finite normalization theorem target.
+Zero-side signed pair-sum logarithmic saving on exactly the local-reproduction
+transition band.
 -/
 def CriticalHighShellCenteredPairSumLaw : Prop :=
   ∃ C : ℝ, 0 ≤ C ∧
     ∃ N : ℕ, ∀ Y shell : ℕ,
       N ≤ Y →
-      upperShellActive Y shell →
-      upperCenteredPairSumEnergy Y shell ≤
+      upperFourthActive Y shell →
+      upperFourthCenteredPairSumEnergy Y shell ≤
         C /
           ((1 + upperShellHeight Y shell) *
             (upperFourthLogWeight Y shell) ^ 5)
 
 /--
 Finite expansion theorem target:
-the fourth moment of the positive-frequency complex shell polynomial is the
-pair-sum Gram energy on the same local cell.
+the fourth moment of the positive-frequency complex wavelet polynomial is
+exactly its pair-sum Gram energy on the same local cell.
 -/
 def HighShellPairSumExpansionIdentity : Prop :=
   ∀ Y shell : ℕ,
     let B := upperBlockY Y
     (⨍ t in (B - 2)..(B + 2),
-      ‖upperComplexShellSignal Y shell t‖ ^ 4)
+      ‖upperFourthComplexSignal Y shell t‖ ^ 4)
       =
-    upperPairSumGramEnergy Y shell
+    upperFourthPairSumGramEnergy Y shell
+
+/--
+Finite coefficient identification: absolute sine coefficients and their
+square mass agree with the carrier used by the connected-fourth module.
+-/
+theorem upperFourthPairCoefficientSquareMass_eq
+    (Y shell : ℕ) :
+    upperFourthPairCoefficientSquareMass Y shell =
+      upperFourthCoefficientSquareMass Y shell := by
+  unfold upperFourthPairCoefficientSquareMass
+    upperFourthCoefficientSquareMass upperFourthExponentialWeight
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [sq_abs]
 
 /--
 Finite normalization theorem target from the complex pair-sum energy to the
