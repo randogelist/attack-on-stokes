@@ -82,9 +82,13 @@ theorem facePowerCoreSparseOmittedMass_le_tail
   have hsubset :
       (∑ s : ZetaCriticalZeroUpToHeight (faceCoreHeight H), f (e s)) ≤
         ∑ s : ZetaCriticalZeroUpToHeight (faceHeight H), f s := by
-    rw [← Finset.sum_map (Finset.univ) e]
-    exact Finset.sum_le_sum_of_subset_of_nonneg
-      (by simp) (by intro s _ _; exact hf s)
+    calc
+      (∑ s : ZetaCriticalZeroUpToHeight (faceCoreHeight H), f (e s))
+          = ∑ s ∈ (Finset.univ.map e), f s := by
+              rw [Finset.sum_map]
+      _ ≤ ∑ s : ZetaCriticalZeroUpToHeight (faceHeight H), f s :=
+        Finset.sum_le_sum_of_subset_of_nonneg
+          (by simp) (by intro s _ _; exact hf s)
   calc
     faceSparseOmittedMass (facePowerCoreSparseBudget δ H M)
       ≤ ∑ s : ZetaCriticalZeroUpToHeight (faceCoreHeight H), f (e s) := hcore
