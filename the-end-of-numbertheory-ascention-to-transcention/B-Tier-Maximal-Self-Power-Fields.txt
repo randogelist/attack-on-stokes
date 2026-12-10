@@ -1,0 +1,392 @@
+THE END OF NUMBERTHEORY — ASCENTION TO TRANSCENTION
+B-TIER EXTENSION: MAXIMAL SELF-POWER FIELDS AND ARITHMETIC CHOICE
+Date: 2026-12-10
+Branch: main
+Local target: KINGS_MAXIMAL_SELF_POWER_FIELDS
+Status: PAPER-LEVEL DERIVATION / NOT LEAN-VERIFIED
+Parent: B-Tier-Arithmetic-and-Field-Dynamics.txt, FD01–FD08, FD1–FD2.
+Observed source: 30b1116575f0359ef4da2e848638e5f32c9e50fc.
+Observed provider: randogelist/workflows-paradise at
+286f544daf68c3dbb0aba5f3493f105d92157d78 (unchanged).
+Global MMSM project goal unchanged. No execution authorization inferred.
+
+======================================================================
+00. ROOT AND INDEX
+======================================================================
+
+Let K be the real algebraic numbers, c=2^aleph0, and let
+psi:N_{>=2}->[2,infinity) with psi(q)->infinity be prescribed.
+Let L_psi consist of real numbers y satisfying
+  0<|y-p/q|<q^(-psi(q))
+for infinitely many reduced fractions p/q with unbounded q.
+These numbers are Liouville and hence transcendental.
+Set S(y)=y^y for y>0, using the real logarithm, and H_n=S^n
+for every integer n on (1,infinity).
+
+Allow a preassigned countable family H of nonconstant real analytic
+functions, each with a connected open interval as its domain.
+Call a field E between K and R admissible if
+  E minus K is contained in L_psi,
+  h(y) belongs to L_psi for all y in E minus K and h in H
+  whenever y belongs to the domain of h.
+When H is empty this is just the prescribed approximation property.
+For any subfield F of R containing K, let rc(F) denote the
+relative real algebraic closure of F in R.
+Call F closure-admissible if rc(F) is admissible.
+
+MAIN (MF1 + MF2, separately indexable theorem roots).
+For every such psi and H, there exist 2^c pairs (F_f,R_f) of
+real subfields containing K with the following properties:
+  (a) F_f is closure-admissible, trdeg_K F_f=c.
+  (b) There is an automorphism sigma_f of F_f fixing K, with
+      Fix(sigma_f^n)=K for each nonzero integer n.
+      It implements S on the distinguished two-sided orbit generators.
+  (c) The centralizer of sigma_f in Aut_K(F_f) has cardinal 2^c.
+      F_f carries a faithful action of Z x Sym(P) extending the
+      initial shift and permutations of the common Cantor set P.
+  (d) F_f, with its designated action, is maximal among
+      closure-admissible action extensions having fixed field K
+      for the designated shift. This is equivariant maximality.
+  (e) R_f contains rc(F_f), is real closed and admissible,
+      and is maximal among admissible real closed subfields of R.
+      trdeg_K R_f=c. No extension of sigma_f to R_f is possible.
+  (f) For distinct f,g, e belongs to the field compositum F_f F_g.
+      Thus no admissible field can contain both. The same holds
+      for R_f R_g. This gives arithmetic incompatibility.
+  (g) There is a subfamily still of cardinal 2^c in which the
+      F_f are pairwise nonhomeomorphic and the R_f are pairwise
+      nonhomeomorphic. The distinct R_f are also nonisomorphic
+      as abstract fields.
+
+The upper bound 2^c on the number of such distinct real fields is
+optimal, because it is the number of all subsets of R.
+
+Scope of maximality:
+If H is empty, (e) is maximality in the full class of real closed
+fields with the prescribed approximation property. For nonempty H
+it is maximality in the stronger class specified by H. Do not claim
+that these two maximality conditions are attained by the same
+field. (d) does not assert unrestricted maximality of F_f as a field
+or maximality after forgetting the designated group action.
+The construction is existential and uses choice.
+
+INDEX
+RE07     LITERATURE / CLASSICAL   e transcendental, irrationality exponent 2
+RE08     LITERATURE              Mycielski / countable Cantor fusion (parent)
+RE09     FOUNDATIONAL            Zorn's lemma
+MX01     DERIVED / KSP89         Forbidden anchor and coset exclusion
+MX02     DERIVED / KSP90         Simultaneous shifted-label seed construction
+MX03     DERIVED / KSP92         Incompatible choice fields and composita
+MX04     DERIVED / KSP93         Maximal equivariant dynamical extension
+MX05     DERIVED                 Maximal real closed extension (KSP91)
+MX06     DERIVED                 Fixed fields of nonzero shift powers
+MX07     DERIVED / KSP94         Finite-trajectory density
+MX08     DERIVED                 Cardinal/topological multiplicity
+MX09     DERIVED / KSP95         Finite obstruction to any proper real extension
+MF1      DERIVED                 Maximal equivariant self-power fields
+MF2      DERIVED                 Maximal prescribed-rate real closed fields
+
+Dependencies:
+Parent FD01–FD05 + RE07,RE08 -> MX01–MX03.
+Parent FD06 + MX02–MX03 + RE09 -> MX04 -> MX06 -> MF1.
+MX04 + RE09 -> MX05 -> MF2.
+MX03–MX05 + parent FD07–FD08 -> MX08.
+MX07,MX09 are consequences, not extra assumptions.
+The Baker–Roy arithmetic roots AR1/AR2 of the parent package
+are retained separately; neither is an unstated premise of MF1/MF2.
+No conjectural transcendence input is used.
+
+======================================================================
+01. MX01 — THE FORBIDDEN ANCHOR
+======================================================================
+
+We use the classical transcendence of e and its finite irrationality
+exponent. For completeness the standard continued fraction
+  e=[2;1,2,1,1,4,1,1,6,1,1,...]
+gives irrationality exponent exactly 2. Indeed the partial
+quotients a_{k+1} grow at most linearly in k, whereas the convergent
+denominators q_k grow at least at Fibonacci rate. The standard
+continued fraction lower bound on convergent errors is
+  |e-p_k/q_k| > 1/((a_{k+1}+2)*q_k^2).
+Thus for every epsilon>0 all sufficiently late convergents have
+error greater than q_k^(-2-epsilon). By Legendre's criterion,
+any reduced rational with sufficiently large denominator and
+error less than q^(-2-epsilon) must be a convergent. Hence the
+irrationality exponent is at most 2, and the general lower bound
+is 2. In particular e is not Liouville and is not in L_psi.
+
+Classical continued fraction reference:
+https://beyondstep.keithmcnulty.org/ch02/e-approximations.html
+For the transcendence input see RE03 in B-Tier.txt.
+
+If E is admissible, e does not belong to E because e is
+transcendental and e notin L_psi. Hence for all t in R,
+  | E intersect (t+Q*e) | <= 1.
+Indeed the difference of any two distinct elements of this coset
+is a nonzero rational multiple of e. This conclusion requires
+only the approximation property, not the analytic readouts.
+
+======================================================================
+02. MX02 — A SINGLE PERFECT SET FOR ALL CHOICE FUNCTIONS
+======================================================================
+
+Fix a>1 and I=(a,S(a)). Choose a nondegenerate open interval U
+whose closure is compactly contained in I. Choose a positive
+rational eta so small that for every t in closure(U) and
+q in J=Q intersect [-eta,eta], we have t+q*e in I.
+J is countably infinite and contains 0.
+
+For each k>=1 and each fixed ordered label tuple
+(q_1,...,q_k) in J^k, use the shifted variables
+  s_i=t_i+q_i*e.
+For each block use all parent FD01 profile functions
+  Z_{n,r}(s_i)=S(r*H_n(s_i)), n in Z, r in K positive.
+Parent FD01–FD02 prove that distinct profile monomials in k
+independent variables are linearly independent over the constants.
+This applies on the product of the shifted open intervals:
+the change from t_i to s_i is an independent translation
+in each variable, and analytic identity applies on each interval.
+The exact formal group algebra and its rational expression
+field are therefore unchanged by the labels.
+
+Repeat the parent FD03–FD05 countable requirements on U^k:
+  - injectivity of evaluation of every nonzero Laurent polynomial
+    in the formal profile group algebra;
+  - every nonconstant rational expression lies in L_psi;
+  - every nonconstant real algebraic root branch of an irreducible
+    polynomial over the countable formal expression field lies
+    in L_psi;
+  - for the prescribed h in H, every applicable composition with
+    a nonconstant readout/root branch lies in L_psi.
+The parent argument uses separability, exclusion of denominator
+and discriminant zeros, countably many analytic-root charts,
+and the pullback of a dense G_delta by a continuous nowhere
+locally constant function. A constant branch is algebraic,
+by profile independence over the real constants. The shifted
+labels do not change any of these facts.
+
+For each k, take the union of forbidden meager relations over
+all countably many label tuples in J^k. Apply the Mycielski
+perfect-set theorem (or countable Cantor fusion) simultaneously
+for all k, on a nondegenerate compact subinterval of U.
+We obtain one Cantor set P subset U such that every tuple of
+pairwise distinct members of P satisfies the requirements for
+every finite tuple of labels. The countability of finite label
+tuples is essential; there is no union of 2^c meager sets here.
+
+For EVERY choice function f:P->J, define s_f(t)=t+f(t)*e and
+  F_f^0=K(Z_{n,r}(s_f(t)):t in P,n in Z,r in K positive).
+Every rational expression or algebraic equation involves only
+finitely many distinct t, with one label per t. Thus the
+simultaneous finite-tuple requirements give:
+  rc(F_f^0) admissible,
+  trdeg_K F_f^0=c,
+  exact profile relations and the parent group algebra model.
+The distinguished generator s_f(t)=Z_{-1,1}(s_f(t)) belongs
+to F_f^0. In particular the field with all labels 0 contains P,
+so by MX01 no two distinct t in P belong to the same coset
+modulo Q*e. All shifted seeds remain in the fundamental interval I.
+
+RE08: J. Mycielski, Independent sets in topological algebras,
+Fundamenta Mathematicae 55 (1964), 139–147,
+https://doi.org/10.4064/fm-55-2-139-147.
+Use the exact multiblock and root-branch interfaces from parent FD02–05.
+This is a new labeled specialization of the parent construction.
+
+======================================================================
+03. MX03 — ARITHMETIC CHOICE AND COMPOSITUM OBSTRUCTION
+======================================================================
+
+Let E be any admissible extension of F_f^0. MX01 and membership
+of the distinguished generator give the exact identity
+  E intersect (t+Q*e) = {t+f(t)*e}, for every t in P.
+If f!=g, choose t with f(t)!=g(t).
+Any compositum containing F_f^0 and F_g^0 contains the number
+  ((t+f(t)*e)-(t+g(t)*e))/(f(t)-g(t))=e.
+Thus it is not admissible. In particular the fields and all their
+admissible extensions remain pairwise distinct and incompatible.
+
+Since |P|=c and J is countable with at least two elements,
+  |J^P|=aleph0^c=2^c.
+This proves the maximal possible number of incompatible choices.
+It is an arithmetic antichain, not just a cardinality argument
+distinguishing different generated fields before extension.
+
+======================================================================
+04. MX04 — MAXIMAL EQUIVARIANT DYNAMICAL FIELDS
+======================================================================
+
+Fix f. By parent FD06 the seed field F_f^0 has the exact group
+algebra fraction-field model on the direct sum of profiles
+indexed by P x Z. Let G=Z x Sym(P).
+The first factor shifts the level n; the second permutes the
+parameter blocks t. They commute, act faithfully as K-field
+automorphisms, and the unit shift has fixed field K by FD06.
+
+Consider pairs (F,rho) where:
+  F_f^0 subset F subset R, F is closure-admissible;
+  rho:G->Aut_K(F) is a group action extending the seed action;
+  Fix(rho(1,id))=K.
+Order these pairs by inclusion of fields and agreement of all
+action maps on the smaller field.
+The seed is a member. Every nonempty chain has an upper bound
+obtained by taking the union field and the union action.
+For closure-admissibility, if y is algebraic over the union field,
+its finite defining equation has coefficients in one chain
+member. Thus y is in that member's relative real closure, which
+has the requisite approximation and analytic-readout properties.
+Each action map is a well-defined automorphism on the union;
+the inverse is the union map for the inverse group element.
+The fixed field of the union shift is K because each fixed
+element belongs to a member on which it is fixed.
+Consequently Zorn's lemma provides a maximal pair (F_f,rho_f).
+
+Write sigma_f=rho_f(1,id). The action is still faithful because
+it extends the faithful seed action. The image of Sym(P) is
+contained in the centralizer of sigma_f. Its cardinal is 2^c,
+and no group of permutations of a set of cardinal <=c can
+have larger cardinal. Therefore the centralizer has exactly 2^c
+elements. The transcendence degree stays c, by inclusion of
+the seed field and the cardinality upper bound of R.
+The shift still agrees with self-power on the distinguished
+generators and remains nontrivial.
+
+Maximality is under all the stated requirements. In particular
+we do not assume that an arbitrary automorphism of the seed,
+or its designated shift alone, extends to every admissible
+field extension. The group-action condition is part of the order.
+
+======================================================================
+05. MX05 — MAXIMAL REAL CLOSED EXTENSION
+======================================================================
+
+Start with rc(F_f), which is admissible by MX04.
+Consider admissible real closed subfields of R containing it,
+ordered by inclusion. The union of any chain is a field and
+retains the approximation/readout properties. It is real closed:
+a positive element and its square-root equation occur in one
+member, as do the coefficients of any odd-degree polynomial
+and a real root in that member. These characterize real closed
+ordered fields. Thus Zorn supplies an inclusion-maximal member R_f.
+It is maximal in the entire specified admissible real closed
+class because any proper extension of R_f would still contain
+the original seed. It has transcendence degree c.
+
+No sigma_f extension to R_f exists: for a distinguished seed
+s=s_f(t)>1 choose rational a with s<a<S(s).
+Then a-s is a positive square in R_f, but sigma_f(a-s)=a-S(s)<0.
+An extension as a field automorphism, or even a field embedding
+R_f into R agreeing with sigma_f, would send a square to a
+negative number. This is impossible.
+The real closed maximal extension and the equivariant maximal
+extension are different closure problems.
+
+For nonempty H, maximality is for the class including H.
+Taking H empty proves maximality with only the approximation
+requirement. Adding H to the construction does not prove that
+a field maximal for the strengthened requirements is maximal
+for the weaker requirements.
+
+======================================================================
+06. MX06–MX07 — SHIFT POWERS AND DENSE FINITE TRAJECTORIES
+======================================================================
+
+MX06. Fix(sigma_f^m)=K for every integer m!=0.
+It suffices to take m>0. If sigma_f^m(y)=y, the polynomial
+  product_{j=0}^{m-1}(T-sigma_f^j(y))
+has coefficients fixed by sigma_f, hence in K. Thus y is
+algebraic over K. As y is real and K is real closed/algebraically
+closed relative to R, y belongs to K. The converse is immediate.
+There are no nonalgebraic periodic elements of the shift.
+
+MX07. For every finite list of pairwise distinct automorphisms
+tau_1,...,tau_m of F_f fixing K,
+  closure{ (tau_1(y),...,tau_m(y)) : y in F_f minus K }=R^m.
+For m>=2, the kernels of tau_i-tau_j for i!=j are proper
+Q-linear subspaces of F_f. A finite union of proper subspaces
+over an infinite field does not cover the vector space.
+Choose w outside their union; its automorphism images are
+pairwise distinct, and w notin K. For m=1 choose any w outside K.
+At the m distinct real points tau_i(w), real polynomial
+interpolation realizes any prescribed vector. Approximate
+the coefficients by rational coefficients, choosing the
+approximating polynomial nonconstant (allow an extra small
+linear term if needed). Then y=R(w) is transcendental, so y
+is in F_f minus K, and tau_i(y)=R(tau_i(w)) approximate the
+prescribed vector arbitrarily well. This proves density.
+The proof applies to any real subfield with such automorphisms;
+it is included here as a structural corollary, not a novelty claim.
+In particular it applies to finite distinct elements of the
+faithful action G, and to successive nonzero powers of the shift.
+No nonidentity automorphism of a real subfield containing Q
+can be continuous in the usual subspace topology.
+
+======================================================================
+07. MX08 — MAXIMAL CARDINAL AND TOPOLOGICAL MULTIPLICITY
+======================================================================
+
+By MX03, the chosen fields F_f and R_f are distinct for all
+2^c labels, even after maximal extension.
+Every subfield of R containing Q has Q as a countable dense
+subset. A continuous map from such a field to R is determined
+by its values on Q. Hence at most c^aleph0=c subspaces of R
+are homeomorphic to any fixed one of the fields.
+Recursively choose 2^c pairs (F_f,R_f), excluding at each stage
+both coordinate homeomorphism classes of the prior choices.
+At stage alpha<2^c at most 2*c*|alpha| (and finitely many if
+alpha=0) are excluded, strictly fewer than 2^c. No regularity
+of 2^c and no continuum hypothesis are used.
+Thus both coordinate families can be pairwise nonhomeomorphic.
+
+Distinct real closed subfields of R are nonisomorphic as fields:
+any field isomorphism preserves the positive cone (nonzero
+squares) and hence order, fixes Q, and preserves rational cuts.
+It must fix each real value, so the two fields would coincide.
+Their automorphism groups are trivial. The dynamical fields
+are not asserted to be pairwise nonisomorphic, only distinct,
+incompatible and, after selection, pairwise nonhomeomorphic.
+
+======================================================================
+08. MX09 — FINITE OBSTRUCTION TO ADDING ANY MISSING REAL
+======================================================================
+
+For each maximal admissible real closed field R_f and any
+z in R minus R_f, the relative real closure E_z of R_f(z)
+is a proper real closed extension. By maximality it is not
+admissible. Hence there exists y in E_z minus K with either
+  y notin L_psi,
+or for some h in H with y in its domain,
+  h(y) notin L_psi.
+Such a witness y cannot lie in R_f. It is algebraic over R_f(z),
+so after clearing coefficient denominators it satisfies some
+  P(z,y)=0, P in R_f[X,Y], P(z,Y) not the zero polynomial.
+For H empty, the first failure always occurs.
+This is a finite algebraic-expression witness to the obstruction
+to adjoining z. It is existential, not an effective algorithm
+for identifying y or deciding the infinitely-often property.
+
+In particular, for distinct choice fields the explicit element e
+is already such a forbidden element of their compositum.
+Maximality does not force any particular previously unresolved
+number to be admitted, nor imply that every missing number fails
+the prescribed approximation class by itself.
+
+======================================================================
+09. STATUS AND FORMALIZATION BOUNDARY
+======================================================================
+
+This is a paper-level extension of FD1/FD2 retaining the original
+Baker–Roy arithmetic roots AR1/AR2 separately. The new core
+ingredients are simultaneous countable labeled Cantor fusion,
+the forbidden anchor e, and Zorn extension of compatible actions
+or real closed fields. The parent analytic profile proof and
+algebraic-root pullback proof are essential; the approximation
+property is not presumed closed under arbitrary arithmetic.
+Maximality is not a constructive enumeration of the fields.
+Exact literature priority and a compatible Lean dependency plan
+remain unverified. No new proof of e^e or pi^pi irrationality.
+The operator action is on distinguished generators, not a claim
+that self-power is a field homomorphism on all elements.
+No Lean code, compiler execution, worker assignment, CI
+submission, explicit hashing, provider pin change, or evidence
+promotion. Existing parent files and global project goal retained.
