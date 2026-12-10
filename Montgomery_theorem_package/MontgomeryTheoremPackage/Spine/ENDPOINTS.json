@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.41.0",
+  "version": "3.19.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -364,6 +364,17 @@
             "composed_theorem": "powerCoreArithmetic_to_hybrid",
             "note": "Finite injection/reindexing reduces sparse omitted mass to the existing FacePowerCoreTailLaw; no new analytical tail hypothesis."
           }
+        },
+        "minimal_entropy_condition": [
+          "Q(H)->infinity",
+          "Q(H)/log(2+N(H))->infinity",
+          "N(H)*log(2Q(H)+1)=o(T^(faceTimeExponent(slack)))"
+        ],
+        "kronecker_calibration": {
+          "reference": "Michel Weber, On Localization in Kronecker's Diophantine Theorem, Uniform Distribution Theory 4 (2009)",
+          "coefficient_range": "|u_j| <= 6 omega log(N omega/C0)",
+          "hitting_time_log_cost": "-log Xi + O(N log(omega sqrt(log(N omega))))",
+          "consequence": "arbitrary unbounded cutoff is insufficient; cutoff must dominate logarithmic dimension enough to permit omega->infinity"
         }
       },
       "stronger_alternate_upper_donor": {
@@ -676,7 +687,7 @@
     "wa07_h4_connected_aggregate_identity": "prepared_source_only_uncompiled",
     "wa07_h4_literal_prime_aggregate": "prepared_source_only_uncompiled",
     "wa07_h4_distinct_repeated_split": "prepared_source_only_uncompiled",
-    "wa07_face_entropy_limited_li": "exploratory_not_proven_sufficient",
+    "wa07_face_entropy_limited_li": "prepared_source_only_uncompiled_corrected_cutoff",
     "wa07_face_entropy_kronecker_transport": "b_tier_bridge_target_open",
     "wa07_face_logarithmic_kronecker_li": "prepared_source_only_uncompiled",
     "wa07_face_phase_geometry": "prepared_source_only_uncompiled",
