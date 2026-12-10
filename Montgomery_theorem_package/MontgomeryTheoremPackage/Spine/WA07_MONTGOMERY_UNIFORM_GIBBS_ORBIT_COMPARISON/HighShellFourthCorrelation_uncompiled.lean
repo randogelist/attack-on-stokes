@@ -15,7 +15,7 @@ the WA07 receiver and avoids carrying an unnecessary negative diagonal
 correction.
 -/
 def upperFourthWickModel (Y shell : ℕ) : ℝ :=
-  (3 / 4 : ℝ) * (upperCoefficientSquareMass Y shell) ^ 2
+  (3 / 4 : ℝ) * (upperFourthCoefficientSquareMass Y shell) ^ 2
 
 /-- Connected fourth discrepancy between the actual block and Wick model. -/
 def upperFourthConnectedError (Y shell : ℕ) : ℝ :=
@@ -32,7 +32,7 @@ def CriticalHighShellFourthConnectedLaw : Prop :=
   ∃ C : ℝ, 0 ≤ C ∧
     ∃ N : ℕ, ∀ Y shell : ℕ,
       N ≤ Y →
-      upperShellActive Y shell →
+      upperFourthActive Y shell →
       upperFourthConnectedError Y shell ≤
         C /
           ((1 + upperShellHeight Y shell) *
@@ -47,8 +47,8 @@ def CriticalHighShellSquareMassLaw : Prop :=
   ∃ C : ℝ, 0 ≤ C ∧
     ∃ N : ℕ, ∀ Y shell : ℕ,
       N ≤ Y →
-      upperShellActive Y shell →
-      upperCoefficientSquareMass Y shell ≤
+      upperFourthActive Y shell →
+      upperFourthCoefficientSquareMass Y shell ≤
         C * (upperFourthLogWeight Y shell) ^ 2 /
           (1 + upperShellHeight Y shell)
 
@@ -61,7 +61,7 @@ def CriticalHighShellWickAbsorption : Prop :=
     ∃ D : ℝ, 0 ≤ D ∧
       ∃ N : ℕ, ∀ Y shell : ℕ,
         N ≤ Y →
-        upperShellActive Y shell →
+        upperFourthActive Y shell →
         (3 / 4 : ℝ) *
             (C * (upperFourthLogWeight Y shell) ^ 2 /
               (1 + upperShellHeight Y shell)) ^ 2
@@ -97,7 +97,7 @@ theorem fourthConnected_to_fourthMoment
             (upperFourthLogWeight Y shell) ^ 5) := by
     unfold upperFourthWickModel
     have hsquare :
-        (upperCoefficientSquareMass Y shell) ^ 2 ≤
+        (upperFourthCoefficientSquareMass Y shell) ^ 2 ≤
           (C₂ * (upperFourthLogWeight Y shell) ^ 2 /
             (1 + upperShellHeight Y shell)) ^ 2 := by
       exact pow_le_pow_left₀ (by positivity) h2 2
