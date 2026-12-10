@@ -1,0 +1,40 @@
+RAMANUJANSE | WA01 | Rankin--Selberg Gram and inverse-channel readout
+B-Tier | DERIVED_ON_PAPER
+Branch: main
+Source basis: a0cdc576f89907595fe1073f81c7543942264951
+Provider observed: 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Requires: AX01
+
+08. SC08 — RAMANUJAN POSITIVITY AND INVERSE EXPANSION
+======================================================================
+
+For an actual unramified packet of rank n, put C_p=p^(-1/4) A_p in
+its diagonal Satake coordinate representation. R14 gives ||C_p||<=1.
+The unitary central-character normalization gives
+  product_j |alpha_j|=1,
+  |det C_p|=p^(-n/4).
+Thus d_j=(log p)/4-log|alpha_j| obeys
+  d_j>=0, sum_j d_j=(n/4)log p, max_j d_j>=(log p)/4.
+Inverting C_p provides an expanding channel. The last lower bound
+on max_j d_j already follows from the unitary central character;
+only the simultaneous nonnegativity uses R14.
+
+For k>=1, set c_(p,k)=p^(-k/2)|tr(A_p^k)|^2, c_(p,0)=n^2.
+The actual RS logarithmic derivative coefficient is
+  b_pi(p^k)=(log p)|tr(A_p^k)|^2.
+The renormalized Satake products lambda_ij=p^(-1/2)alpha_i conjugate(alpha_j)
+lie in the closed unit disk under R14. Their Poisson measures give
+positive Toeplitz matrices G_(p,N)=(c_(p,|i-j|)) for every N.
+For a complex lambda, the individual positive Toeplitz sequence is
+lambda^k for k>=0 and conjugate(lambda)^(-k) for k<0. The sum is real
+and even because the Satake products occur in conjugate pairs.
+Conversely, 2x2 principal minors give c_(p,k)<=n^2; finite Vandermonde
+recovery of the distinct alpha_j from consecutive power traces forces
+|alpha_j|<=p^(1/4). Thus local Gram positivity is exactly the quarter
+bound. It is not a strict weakening and is not a new unconditional
+positivity statement for actual packets.
+
+The arithmetic data supply bounded positive moments and contractivity.
+They do not yet provide a physical signed cubic production term.
+
+No new native proof evidence or Lean axiom declaration.

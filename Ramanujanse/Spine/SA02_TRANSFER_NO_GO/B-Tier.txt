@@ -1,0 +1,65 @@
+RAMANUJANSE | SA02 | Shear, phase-blind and initial-margin limitations
+B-Tier | DERIVED_ON_PAPER
+Branch: main
+Source basis: a0cdc576f89907595fe1073f81c7543942264951
+Provider observed: 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Requires: WA01, WA02
+
+09. SC09 — TWO NO-GO RESTRICTIONS ON DIRECT TRANSFER
+======================================================================
+
+(a) Direct arithmetic shear transfer is not an SSCB provider.
+For u=(0,f(t,x_1),h(t,x_1)) the convection vanishes. Whether its
+initial Fourier coefficients are arithmetically multiplied or not,
+physical half-enstrophy is nonincreasing under heat evolution:
+  W_N=0, e_N'=-nu Z_N<=0, q_N'>=0.
+The previously published REU initial-trace obstruction and the
+arithmetic activation reciprocal clock are not native stopped drift.
+Also a multiplier with an unbounded transformed initial trace does
+not provide a fixed admissible original smooth datum.
+
+(b) A phase-blind Gram estimate cannot alone furnish the signed drift
+for an arbitrary physical state. Under u -> -u, the quadratic
+quantities e_N,Z_N,E_N and absolute Fourier coefficient magnitudes
+are unchanged; C_N(-u)=-C_N(u), so W_N(-u)=-W_N(u).
+A universal positive lower production bound based only on those
+quadratic quantities would have to hold for both signs, impossible
+when the required lower bound is positive. This does not exclude
+an arithmetic construction selecting special phases or special data.
+It proves that such phase information or a dynamical selector is
+indispensable for that class of proposed transfers.
+
+======================================================================
+
+10. SC10 — EXPLICIT INITIAL POSITIVITY IS NOT THE OBSTRUCTION
+======================================================================
+
+The following real smooth 2D3C datum on the unit T^3 provides a
+concrete calibration. Put X=2pi x_1, Y=2pi x_2, and take
+  a=(A sin Y, 0, B cos X+C sin X sin Y),
+where A,B,C>0. It is solenoidal and has mean zero.
+Its convection is (0,0,U d_x w), with U=A sin Y and
+w=B cos X+C sin X sin Y. It is already solenoidal.
+Integration by parts gives
+  W(a)=-integral (d_y w) (d_y U) (d_x w)
+      =(2pi)^3 A B C/4.
+Indeed the B contribution integrates sin^2 X cos^2 Y to 1/4;
+the other contribution integrates to zero. Also
+  Z(a)=(2pi)^4(A^2/2+B^2/2+C^2),
+  e(a)=(2pi)^2(A^2+B^2+C^2)/4.
+For A=B=C=L, W-nu Z>0 whenever L>8(2pi)nu.
+All sufficiently large Galerkin cutoffs contain the datum, so at t=0
+these pairings agree exactly with their canonical readouts. Choosing
+small enough gamma>0 then gives the desired strict initial margin.
+
+Nevertheless this datum generates an actual globally smooth solution:
+the horizontal shear U evolves by the one-dimensional heat equation,
+and the third component w solves the linear advection-diffusion equation
+  w_t + U(t,y) w_x = nu(w_xx+w_yy).
+This linear uniformly parabolic equation with smooth coefficients is
+globally smooth on every finite slab; the pressure may be constant.
+Thus positive physical commutator at the initial time, even at every
+sufficiently large cutoff with the same datum, does not imply SSCB.
+The missing part is the sustained pre-hit barrier, not initial signs.
+
+No new native proof evidence or Lean axiom declaration.

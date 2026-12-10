@@ -1,0 +1,105 @@
+RAMANUJANSE | WA02 | Native canonical Galerkin commutator
+B-Tier | DERIVED_ON_PAPER_SOURCE_IDENTIFIED
+Branch: main
+Source basis: a0cdc576f89907595fe1073f81c7543942264951
+Provider observed: 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Requires: ordinary mathematics / exact native source identities
+
+01. SC01 — ACTUAL GALERKIN COMMUTATOR
+======================================================================
+
+Use normalized Haar measure on T^3. Let H_N be the real finite-dimensional
+solenoidal mean-zero Fourier space for the actual canonical cutoff.
+Write P_N for its orthogonal projection (including Leray projection),
+A_N=-Delta restricted to H_N, and
+  C_N(u)v=P_N((u dot grad)v),   u,v in H_N.
+For divergence-free periodic u, integration by parts gives
+  C_N(u)^*=-C_N(u).
+In the real L2 pairing the actual Galerkin evolution is
+  u_N'=-nu A_N u_N-C_N(u_N)u_N,
+  u_N(0)=P_N a.
+The datum a is ONE fixed actual smooth field, not cutoff-dependent.
+The logical source index n represents physical cutoff N=n+1.
+
+Define
+  E_N=||u_N||_2^2,
+  e_N=(1/2)<u_N,A_N u_N>=(1/2)||grad u_N||_2^2,
+  Z_N=||A_N u_N||_2^2,
+  W_N(u)=-<A_N u,C_N(u)u>.
+With [A,C]=AC-CA, self-adjointness of A and skew-adjointness of C give
+  W_N(u)=-(1/2)<u,[A_N,C_N(u)]u>.
+The commutator [A_N,C_N(u)] is self-adjoint on H_N.
+Consequently
+  E_N'=-4 nu e_N,
+  e_N'=W_N(u_N)-nu Z_N.
+These are exact identities of the native unforced dynamics.
+The source's signed nonlinear power P is -W_N; thus the source law
+D'=-2 nu Z-2 P agrees with D=2e_N.
+
+Fix e_*>0. For the reciprocal observable
+  q_N=e_*/(e_*+e_N) in (0,1],
+we obtain
+  -q_N'=e_* (W_N(u_N)-nu Z_N)/(e_*+e_N)^2.      (SC01.1)
+This is the actual physical-time normalized commutator flux. It is not
+the auxiliary two-state exponential action observable exp(-B_N), nor
+the GGH graph observable parameterized by log amplitude.
+
+======================================================================
+
+02. SC02 — LITERAL SSCB / STOPPED CONTRACT
+======================================================================
+
+The recovered native definition is StoppedForDatum, with
+  PreHit(e,R,T,t) := 0<=t<T and forall s in [0,t], e(s)<R.
+The guard includes every earlier time, not just the current time.
+
+SSCB(nu) means that there exist a fixed actual a in C^infty_(sigma,0),
+fixed e_*>0 and gamma>0, and a sequence R_N>0 with R_N->+infinity,
+such that for all sufficiently large canonical cutoffs N and all t:
+  PreHit(e_N,R_N,1/gamma,t) implies
+    W_N(u_N(t))-nu Z_N(t)
+         >= (gamma/e_*) (e_*+e_N(t))^2.          (SC02.1)
+Equivalently, on exactly this guard,
+  q_N'(t) <= -gamma.
+Here gamma, e_*, nu, a and the deadline are independent of N.
+The thresholds may depend on N. The inequality is not a universal
+operator inequality for all states; it is along the one canonical
+family. Nor is it an inequality required after a first threshold hit.
+
+By SC01 and the native scalar drift readout, this matches the exact
+StoppedCommutatorBound nu premise. The historical receiving root is
+  EHRENFEST_OBSTRUCTION:
+    forall nu>0, StoppedCommutatorBound nu -> not NSE_B(nu).
+Its proof uses smooth-front stability of the same canonical Galerkin
+family and the stopped reciprocal barrier. A native quantum operator
+realization is not an extra premise of that receiving theorem.
+See the precise source anchors in Section 15.
+
+======================================================================
+
+11. SC11 — EXACT EMPEROR TRIAD READOUT
+======================================================================
+
+Emperor's native Fourier equivalence for smooth solenoidal data
+encodes k=(k_1,k_2,k_3) by g=2^k_1 3^k_2 5^k_3. Addition of
+frequencies becomes multiplication of arithmetic indices:
+  g(k+l)=g(k)g(l).
+Write lambda_k=4 pi^2 |k|^2, and L_k for the orthogonal projection
+onto k-perpendicular vectors (nonzero k). For a real solenoidal
+Galerkin field u, write its ordinary complex Fourier coefficients
+b_k, with b_(-k)=conjugate(b_k). The genuine convection has coefficients
+  B_N(u)_k=2pi i L_k sum_(l+m=k, l,m in cutoff) (b_l dot m) b_m,
+for retained nonzero k. Thus
+  W_N(u)=-Re sum_(retained k) lambda_k conjugate(b_k) dot B_N(u)_k.
+Equivalently replace the additive triad by the prime-index product
+with exact valuation-vector weights. No multiplicative Satake
+factor has been identified with these actual complex Fourier phases.
+The real part and the signed triad contractions must be preserved.
+
+This is a concrete interface for combining any future Ramanujan
+information with the actual nonlinear production, rather than
+freely modifying the NSE vector field. A scalar Fourier multiplier
+or a freely chosen skew feedback is not an identified native triad
+transport merely because its energy law matches NSE.
+
+No new native proof evidence or Lean axiom declaration.

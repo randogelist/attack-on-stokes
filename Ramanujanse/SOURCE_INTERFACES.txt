@@ -1,0 +1,24 @@
+RAMANUJANSE | SOURCE INTERFACE REGISTER
+Branch: main
+Source basis: a0cdc576f89907595fe1073f81c7543942264951
+Provider observed: 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Source reuse is not promotion of proof evidence.
+
+Arithmetic:
+  ../Ramanujans_package/B-Tier.txt
+  ../Ramanujans_package/B-Tier-Ramanujan-Ehrenfest-Unification.txt
+  ../langlands-assembly/LanglandsAssembly/SoftATierExactPLSISatakeGramEnergy.lean
+Emperor:
+  ../LeanCutout/Library/Modified-NSE-4330-v2.25/src/AnalyticalEmporerIdentity.lean
+Physical:
+  ../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Definitions.lean
+  ../LeanCutout/Methboke/b730e52ca1e4a661a83a09110378db542455097b/Material/MethbokeAddon/EhrenfestObstruction/Root.lean
+  ../endpoints/EHRENFEST_T3_PHYSICAL_INDEX.md
+  ../endpoints/CONJECTURAL_CLOSURE_JUNCTION.md
+  ../attack-on-ym/AttackOnYM/NSEObstruction.lean
+Excluded:
+  ../attack-on-ym/AttackOnYM/Axioms.lean
+
+The exact physical receiver uses actual canonical cutoff n+1 and
+all-earlier-times PreHit. A separate compatible dependency plan
+and actual-family representation are needed for native preparation.

@@ -1,0 +1,98 @@
+RAMANUJANSE | B-TIER MASTER CHAIN
+Branch: main
+Source basis: a0cdc576f89907595fe1073f81c7543942264951
+Provider observed: 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Status: OPEN ROOT; DERIVED RECEIVERS AND OPEN CONSTRUCTION.
+
+PRIMARY THEOREM TO PROVE
+  R14 -> exists nu>0, MethbokeAddon.EhrenfestObstruction.StoppedCommutatorBound(nu).
+R14 (AX01): for all actual unitary cuspidal GL_n representations over Q,
+n>=2, all unramified finite p and all their normalized Satake parameters,
+|alpha_(pi,p,j)| <= p^(1/4).
+
+AX01 -> WA01 (arithmetic Gram positivity).
+WA02 -> WA03 (exact normalized stopped-witness equivalence).
+WA02 + WA03 -> WA04 (sufficient invariant-barrier receiver).
+AX01 + WA01 + WA02 + WA03 + WA04 -> WX01 [OPEN RESEARCH EDGE].
+WX01 + WA03 + WA04 -> WA05 [conditional root assembly].
+WA06 is the downstream historical implication to not NSE_B_T3.
+SA01 and SA02 are supporting restrictions, not extra assumptions.
+
+NEW NORMAL FORM (WA03)
+At unit viscosity and unit reciprocal scale, write q_n=1/(1+e_n)
+for the actual canonical cutoff n+1 of one smooth datum a.
+Q(a,gamma,m0):
+  forall integers m>=m0, exists n_m, forall n>=n_m, forall t,
+    [0<=t<1/gamma and forall s in [0,t], e_n(s)<m]
+       -> q_n'(t)<=-gamma.
+Here gamma>0 and m0>=1. The datum and gamma cannot depend on m or n.
+There exists nu>0 with the native stopped bound iff there exists
+a,gamma,m0 satisfying Q at nu=eStar=1. Hence the primary target
+is exactly equivalent to R14 -> StoppedCommutatorBound(1).
+
+INDEX
+AX01  SELECTED_RESEARCH_HYPOTHESIS
+  Literal Ramanujan quarter-power hypothesis
+  Requires: ordinary mathematics / source definitions
+  File: Spine/AX01_RAMANUJAN_QUARTER/B-Tier.txt
+  Historical sections: new derivation/specification
+
+WA01  DERIVED_ON_PAPER
+  Rankin--Selberg Gram and inverse-channel readout
+  Requires: AX01
+  File: Spine/WA01_ARITHMETIC_GRAM/B-Tier.txt
+  Historical sections: SC08
+
+WA02  DERIVED_ON_PAPER_SOURCE_IDENTIFIED
+  Native canonical Galerkin commutator
+  Requires: ordinary mathematics / source definitions
+  File: Spine/WA02_CANONICAL_COMMUTATOR/B-Tier.txt
+  Historical sections: SC01, SC02, SC11
+
+WA03  DERIVED_ON_PAPER
+  Fixed viscosity, reciprocal scale and fixed-level normal form
+  Requires: WA02
+  File: Spine/WA03_STOPPED_NORMAL_FORM/B-Tier.txt
+  Historical sections: new derivation/specification
+
+WA04  DERIVED_ON_PAPER
+  Signed polynomial barrier receiver
+  Requires: WA02, WA03
+  File: Spine/WA04_INVARIANT_BARRIER_RECEIVER/B-Tier.txt
+  Historical sections: SC12
+
+WX01  OPEN_CONSTRUCTION
+  Ramanujan-dependent native signed barrier
+  Requires: AX01, WA01, WA02, WA03, WA04
+  File: Spine/WX01_RAMANUJAN_NATIVE_BARRIER/B-Tier.txt
+  Historical sections: SC13
+
+WA05  CONDITIONAL_RECEIVER_DERIVED_ON_PAPER
+  Literal StrongCommutatorBound assembly
+  Requires: WX01, WA03, WA04
+  File: Spine/WA05_STRONG_COMMUTATOR_ASSEMBLY/B-Tier.txt
+  Historical sections: new derivation/specification
+
+WA06  HISTORICAL_RECEIVER_SOURCE_IDENTIFIED
+  Historical NSE obstruction receiver
+  Requires: WA05
+  File: Spine/WA06_NSE_OBSTRUCTION_COROLLARY/B-Tier.txt
+  Historical sections: SC14
+
+SA01  DERIVED_ON_PAPER_NECESSARY_ONLY
+  Energy budget, divergent flux and terminal scaling
+  Requires: WA02
+  File: Spine/SA01_ENERGY_AND_FLUX_RESTRICTIONS/B-Tier.txt
+  Historical sections: SC03, SC04, SC05, SC06, SC07
+
+SA02  DERIVED_ON_PAPER
+  Shear, phase-blind and initial-margin limitations
+  Requires: WA01, WA02
+  File: Spine/SA02_TRANSFER_NO_GO/B-Tier.txt
+  Historical sections: SC09, SC10
+
+ROOT STATUS: OPEN. WX01 must construct the actual signed native
+barrier from AX01. No extra axiom or assumed singular solution.
+The fixed-level barrier is sufficient, not asserted necessary.
+The historical 547-line text remains unchanged; its source anchors
+and the SA01/SA02 restrictions are retained.

@@ -1,0 +1,37 @@
+RAMANUJANSE | WA06 | Historical NSE obstruction receiver
+B-Tier | HISTORICAL_RECEIVER_SOURCE_IDENTIFIED
+Branch: main
+Source basis: a0cdc576f89907595fe1073f81c7543942264951
+Provider observed: 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Requires: WA05
+
+Exact historical receiver:
+  MethbokeAddon.EhrenfestObstruction.EHRENFEST_OBSTRUCTION:
+    forall nu>0, StoppedCommutatorBound(nu) -> not NSE_B(nu).
+At a viscosity supplied by WA05 it refutes NSE_B_T3.
+The separate AX_NSE_B_T3_OBSTRUCTION is excluded.
+This is a downstream corollary, not the current primary root.
+Original SC14 follows.
+
+======================================================================
+
+14. SC14 — RECEIVING ASSEMBLY
+======================================================================
+
+Assume R14, together with an INDEPENDENT DERIVATION of SC13 from R14.
+Apply SC12 to construct the literal stopped witness for the selected nu.
+Apply the exact historical EHRENFEST_OBSTRUCTION theorem to obtain
+  not NSE_B(nu).
+If NSE_B_T3 were true, specialization to that nu would give NSE_B(nu),
+a contradiction. Therefore
+  R14 AND a proved R14->SC13 provider -> not NSE_B_T3.
+
+In purely propositional terms, the currently established receiver is
+  (R14 -> exists nu>0, SSCB(nu))
+       -> (R14 -> not NSE_B_T3).
+It is not a proof of the antecedent. The desired stronger root remains
+OPEN. The global MMSM goal is a measure-one assertion and may coexist
+logically with a nonempty measure-zero exceptional set; no negation of
+MMSM follows from this proposed pointwise obstruction alone.
+
+No new native proof evidence or Lean axiom declaration.

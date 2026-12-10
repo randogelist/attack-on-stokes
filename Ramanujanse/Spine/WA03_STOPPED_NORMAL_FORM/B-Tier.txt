@@ -1,0 +1,69 @@
+RAMANUJANSE | WA03 | Fixed viscosity, reciprocal scale and fixed-level normal form
+B-Tier | DERIVED_ON_PAPER
+Branch: main
+Source basis: a0cdc576f89907595fe1073f81c7543942264951
+Provider observed: 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Requires: WA02
+
+THEOREM: exact normalization of the native stopped contract.
+
+A. Viscosity. If v_n is the canonical unit-viscosity Galerkin
+trajectory of a, set u_n(t)=nu v_n(nu t). Linearity of Stokes,
+quadratic homogeneity of convection and finite-dimensional uniqueness
+give the canonical viscosity-nu trajectory of nu*a. Inverse scaling
+is v_n(t)=u_n(t/nu)/nu. Half-enstrophy scales by nu^2. Choose
+  eStar_nu=nu^2 eStar_1, gamma_nu=nu gamma_1, R_n^nu=nu^2 R_n^1.
+Then q_n^nu(t)=q_n^1(nu t) and PreHit, deadlines, derivative bounds
+and divergent thresholds correspond. In particular
+  (exists nu>0, StoppedCommutatorBound(nu))
+     iff StoppedCommutatorBound(1).
+
+B. Reciprocal-scale normalization. At fixed viscosity, let the old
+clock use aStar>0 and the new clock use bStar>0. For every e>=0,
+  q'_bStar = f(e) q'_aStar,
+  f(e)=(bStar/aStar)*((aStar+e)/(bStar+e))^2.
+The factor lies between c=min(aStar/bStar,bStar/aStar)>0 and 1/c.
+If the old drift is <=-gamma, the new drift is <=-c gamma.
+Take gammaNew=c gamma. Its horizon 1/gammaNew may be larger,
+but each sufficiently large cutoff of the old witness hits R_n
+strictly before 1/gamma by integration of the negative drift and
+positivity of q_n (SC03). After the first hit the all-earlier-times
+PreHit guard fails permanently. Thus no new unchecked time segment
+is introduced by the enlarged horizon. This is why the literal
+historical guard is essential. Taking bStar=1 after A fixes both
+viscosity and reciprocal scale.
+
+C. Countable fixed-level normal form.
+At unit viscosity and unit reciprocal scale, write q_n=1/(1+e_n)
+for the actual canonical cutoff n+1 of one smooth datum a.
+Q(a,gamma,m0):
+  forall integers m>=m0, exists n_m, forall n>=n_m, forall t,
+    [0<=t<1/gamma and forall s in [0,t], e_n(s)<m]
+       -> q_n'(t)<=-gamma.
+Here gamma>0 and m0>=1. The datum and gamma cannot depend on m or n.
+
+Forward: a literal stopped witness with R_n->infinity eventually
+has R_n>=m for each fixed m. PreHit at m implies PreHit at R_n;
+therefore the same a and gamma satisfy Q.
+
+Reverse: choose n_m from Q; enlarge them to strictly increasing
+integers N_m>=n_m with N_m>=m. For n>=N_m0 put
+  R_n=max{m>=m0 : N_m<=n}.
+For earlier n choose R_n=m0. The defining finite set is nonempty
+for n>=N_m0. The positive integer thresholds tend to infinity.
+By construction n>=N_R_n>=n_R_n, so Q gives the literal bound
+at R_n. Increasing m0 if desired makes all thresholds larger
+than the uniform initial half-enstrophy bound.
+
+D. Conclusion.
+  (exists nu>0, StoppedCommutatorBound(nu))
+    iff StoppedCommutatorBound(1)
+    iff exists a,gamma>0,m0>=1 satisfying Q.
+
+This is an exact equivalence, not an existence proof. It permits
+one fixed finite enstrophy level at a time; the cutoff threshold
+n_m need not be controlled uniformly in m. The datum, drift
+constant, viscosity and clock scale must be fixed. A family of
+different data indexed by m cannot supply Q.
+
+No new native proof evidence or Lean axiom declaration.

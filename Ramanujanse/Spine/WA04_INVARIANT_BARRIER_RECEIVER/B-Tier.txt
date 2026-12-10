@@ -1,0 +1,84 @@
+RAMANUJANSE | WA04 | Signed polynomial barrier receiver
+B-Tier | DERIVED_ON_PAPER
+Branch: main
+Source basis: a0cdc576f89907595fe1073f81c7543942264951
+Provider observed: 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Requires: WA02, WA03
+
+FIXED-LEVEL BARRIER RECEIVER (sufficient, not necessary).
+At nu=eStar=1 define
+  F_n(u)=W_n(u)-Z_n(u)-gamma(1+e_n(u))^2,
+  V_n(u)=-A_n u-C_n(u)u.
+For one a,gamma, and each integer m sufficiently large, establish
+an n_m so that for all n>=n_m:
+  (i) F_n(P_n a)>0;
+  (ii) at every first accessible zero F_n(u_n(t))=0 on the actual
+       pre-hit interval at threshold m and horizon 1/gamma,
+       dF_n(u_n(t))[V_n(u_n(t))]>0.
+A first zero of a differentiable function positive before that
+zero must have nonpositive derivative. Hence (ii) rules it out.
+This proves F_n>0 on the pre-hit interval and supplies Q of WA03.
+A proved invariant region can be used to verify (ii); its invariance
+must not be assumed merely from its initial membership.
+
+Alternative sufficient integrating-factor criterion:
+For f_n(t)=F_n(u_n(t)), prove on the pre-hit interval
+  f_n'(t)>=-h_n(t) f_n(t),  f_n(0)>=0,
+where h_n is integrable on each compact pre-hit segment. Multiplying
+by exp(integral_0^t h_n) and integrating gives f_n(t)>=0.
+No uniform bound on h_n over m,n is needed for this implication.
+This must be independently proved; defining h_n by division
+through f_n at potential zeros is not a justified construction.
+
+The original general-scale polynomial barrier derivation follows.
+
+======================================================================
+
+12. SC12 — INVARIANT-BARRIER RECEIVER
+======================================================================
+
+This contracts the problem to a finite-dimensional polynomial barrier
+at each canonical cutoff, with uniform constants and one fixed datum.
+Fix nu,e_*,gamma>0 and set
+  F_N(u)=W_N(u)-nu Z_N(u)
+         -(gamma/e_*) (e_*+e_N(u))^2.
+This is a real polynomial on the finite-dimensional Galerkin space
+of degree at most four. The Galerkin vector field
+  V_N(u)=-nu A_N u-C_N(u)u
+is polynomial of degree at most two. Hence the Lie derivative
+  L_(V_N) F_N(u)=dF_N(u)[V_N(u)]
+is also explicitly polynomial. For example,
+  dW_N(u)[v]= -<A_N v,C_N(u)u>
+             -<A_N u,C_N(v)u+C_N(u)v>,
+  dZ_N(u)[v]=2<A_N u,A_N v>,
+  de_N(u)[v]=<A_N u,v>.
+These formulas determine the Lie derivative without an assumed
+continuation, hypothetical singularity, or invented dynamics.
+
+A sufficient barrier packet at each sufficiently large cutoff is:
+  (i) F_N(P_N a)>0;
+  (ii) at every point reachable before the pre-hit deadline with
+       F_N(u)=0, e_N(u)<R_N, and E_N(u)<=E0,
+       one has L_(V_N) F_N(u)>0.
+The term "reachable" here refers to actual trajectories, not the
+trial cascade. An independently proved invariant semialgebraic
+region containing the projected datum can replace this reachable
+condition by a pointwise inequality on its boundary. To use such a
+region, its forward invariance until threshold/deadline must itself
+be proved, not simply assumed from its initial membership.
+
+Proof of receiver: if F_N first reaches zero at t inside the pre-hit
+interval, its derivative there is nonpositive by differentiability
+and positivity before t. But condition (ii) makes the derivative
+strictly positive. This contradiction proves F_N>0 throughout the
+pre-hit interval. Condition (SC02.1) follows. With one fixed a and
+uniform nu,e_*,gamma,R_N as in SC02, the full SSCB witness follows.
+The strict barrier condition is sufficient, not necessary. No claim
+that SSCB implies this particular strict barrier packet is made.
+
+The exact polynomial interface permits finite algebraic checking of
+proposed regions, provided the uniform-in-cutoff proof is supplied.
+A pointwise finite-cutoff check, even for many N, cannot replace that
+proof. No such certificate is currently known.
+
+No new native proof evidence or Lean axiom declaration.

@@ -1,0 +1,20 @@
+RAMANUJANSE | AXIOM REGISTER
+Branch: main
+Source basis: a0cdc576f89907595fe1073f81c7543942264951
+Provider observed: 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+
+AX01 / AX_RAMANUJAN_1_4
+R14 (AX01): for all actual unitary cuspidal GL_n representations over Q,
+n>=2, all unramified finite p and all their normalized Satake parameters,
+|alpha_(pi,p,j)| <= p^(1/4).
+Status: selected mathematical research hypothesis, not a proof.
+The future theorem should accept this exact hypothesis as a binder.
+No Lean axiom is declared by this B-Tier package.
+
+WX01 is OPEN CONSTRUCTION, not an axiom.
+SSCB is the conclusion, not an axiom.
+AX_NSE_B_T3_OBSTRUCTION is excluded.
+RH, GRH, AHVRPNT, full Ramanujan, symmetric-power functoriality and
+unproved arithmetic-to-physical adapters are not added as premises.
+The actual family must not be replaced by a vacuous or freely chosen
+Satake family. Native coverage is a separate formalization obligation.

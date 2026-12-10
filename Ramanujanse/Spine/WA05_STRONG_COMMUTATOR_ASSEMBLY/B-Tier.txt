@@ -1,0 +1,26 @@
+RAMANUJANSE | WA05 | Literal StrongCommutatorBound assembly
+B-Tier | CONDITIONAL_RECEIVER_DERIVED_ON_PAPER
+Branch: main
+Source basis: a0cdc576f89907595fe1073f81c7543942264951
+Provider observed: 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Requires: WX01, WA03, WA04
+
+RECEIVER — CONDITIONAL ASSEMBLY.
+
+Given a proof of WX01 from R14 alone, apply WA04 to obtain Q of WA03,
+or consume the independently established direct proof of Q. Select
+the diagonal thresholds of WA03. At viscosity and reciprocal scale
+one, the exact canonical paths of the single datum then satisfy
+StoppedForDatum with fixed positive gamma and R_n->infinity.
+Existential introduction yields StoppedCommutatorBound(1), hence
+exists nu>0, StoppedCommutatorBound(nu).
+
+Current proved logical receiver:
+  (R14 -> WX01) -> (R14 -> StoppedCommutatorBound(1)).
+The analogous receiver holds for a direct proof of Q.
+Neither proves its antecedent.
+Frozen root:
+  R14 -> exists nu>0, MethbokeAddon.EhrenfestObstruction.StoppedCommutatorBound(nu).
+Status: OPEN. No additional research axiom or assumed singular datum.
+
+No new native proof evidence or Lean axiom declaration.

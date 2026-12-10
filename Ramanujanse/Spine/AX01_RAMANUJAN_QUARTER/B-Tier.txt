@@ -1,0 +1,21 @@
+RAMANUJANSE | AX01 | Literal Ramanujan quarter-power hypothesis
+B-Tier | SELECTED_RESEARCH_HYPOTHESIS
+Branch: main
+Source basis: a0cdc576f89907595fe1073f81c7543942264951
+Provider observed: 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Requires: ordinary mathematics / exact native source identities
+
+R14 (AX01): for all actual unitary cuspidal GL_n representations over Q,
+n>=2, all unramified finite p and all their normalized Satake parameters,
+|alpha_(pi,p,j)| <= p^(1/4).
+
+For actual unramified packets the eigenvalues are nonzero and the
+unitary central-character normalization gives product_j |alpha_j|=1.
+The Rankin--Selberg log derivative readout is
+  b_pi(p^k)=(log p)|sum_j alpha_j^k|^2.
+These are the ordinary exact local data identities used in WA01.
+The older AHVRPNT-to-RS transport route is separate; R14 is assumed
+here, not derived from it. Formal coverage of the actual family must
+be supplied before native integration. No Lean axiom is declared.
+
+No new native proof evidence or Lean axiom declaration.

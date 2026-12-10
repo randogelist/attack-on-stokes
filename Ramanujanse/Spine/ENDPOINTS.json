@@ -1,0 +1,163 @@
+{
+  "schema": "ramanujanse-b-tier-spine-v1",
+  "branch": "main",
+  "sourceBasis": "a0cdc576f89907595fe1073f81c7543942264951",
+  "providerObserved": "286f544daf68c3dbb0aba5f3493f105d92157d78",
+  "providerPinAdopted": false,
+  "globalGoalUnchanged": "MMSM_ALL_DIMENSIONS_BOTH_DOMAINS",
+  "localGoal": "RAMANUJAN_TO_STRONG_COMMUTATOR_BOUND",
+  "statement": "R14 -> exists nu>0, MethbokeAddon.EhrenfestObstruction.StoppedCommutatorBound(nu).",
+  "normalizedStatement": "R14 -> StoppedCommutatorBound(1)",
+  "status": "OPEN_ROOT_INDEXED_B_TIER",
+  "construction": "BRIDGE_THEN_ROOT",
+  "axiomPolicy": {
+    "selectedMathematicalHypotheses": [
+      "AX01:R14"
+    ],
+    "newLeanAxiomDeclarations": 0,
+    "excluded": [
+      "AX_NSE_B_T3_OBSTRUCTION",
+      "RH",
+      "GRH",
+      "AHVRPNT",
+      "assumed SSCB",
+      "assumed native barrier"
+    ]
+  },
+  "endpoints": [
+    {
+      "id": "AX01",
+      "title": "Literal Ramanujan quarter-power hypothesis",
+      "status": "SELECTED_RESEARCH_HYPOTHESIS",
+      "dependencies": [],
+      "historicalSections": [],
+      "path": "AX01_RAMANUJAN_QUARTER/B-Tier.txt"
+    },
+    {
+      "id": "WA01",
+      "title": "Rankin--Selberg Gram and inverse-channel readout",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "AX01"
+      ],
+      "historicalSections": [
+        "SC08"
+      ],
+      "path": "WA01_ARITHMETIC_GRAM/B-Tier.txt"
+    },
+    {
+      "id": "WA02",
+      "title": "Native canonical Galerkin commutator",
+      "status": "DERIVED_ON_PAPER_SOURCE_IDENTIFIED",
+      "dependencies": [],
+      "historicalSections": [
+        "SC01",
+        "SC02",
+        "SC11"
+      ],
+      "path": "WA02_CANONICAL_COMMUTATOR/B-Tier.txt"
+    },
+    {
+      "id": "WA03",
+      "title": "Fixed viscosity, reciprocal scale and fixed-level normal form",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "WA02"
+      ],
+      "historicalSections": [],
+      "path": "WA03_STOPPED_NORMAL_FORM/B-Tier.txt"
+    },
+    {
+      "id": "WA04",
+      "title": "Signed polynomial barrier receiver",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "WA02",
+        "WA03"
+      ],
+      "historicalSections": [
+        "SC12"
+      ],
+      "path": "WA04_INVARIANT_BARRIER_RECEIVER/B-Tier.txt"
+    },
+    {
+      "id": "WX01",
+      "title": "Ramanujan-dependent native signed barrier",
+      "status": "OPEN_CONSTRUCTION",
+      "dependencies": [
+        "AX01",
+        "WA01",
+        "WA02",
+        "WA03",
+        "WA04"
+      ],
+      "historicalSections": [
+        "SC13"
+      ],
+      "path": "WX01_RAMANUJAN_NATIVE_BARRIER/B-Tier.txt"
+    },
+    {
+      "id": "WA05",
+      "title": "Literal StrongCommutatorBound assembly",
+      "status": "CONDITIONAL_RECEIVER_DERIVED_ON_PAPER",
+      "dependencies": [
+        "WX01",
+        "WA03",
+        "WA04"
+      ],
+      "historicalSections": [],
+      "path": "WA05_STRONG_COMMUTATOR_ASSEMBLY/B-Tier.txt"
+    },
+    {
+      "id": "WA06",
+      "title": "Historical NSE obstruction receiver",
+      "status": "HISTORICAL_RECEIVER_SOURCE_IDENTIFIED",
+      "dependencies": [
+        "WA05"
+      ],
+      "historicalSections": [
+        "SC14"
+      ],
+      "path": "WA06_NSE_OBSTRUCTION_COROLLARY/B-Tier.txt"
+    },
+    {
+      "id": "SA01",
+      "title": "Energy budget, divergent flux and terminal scaling",
+      "status": "DERIVED_ON_PAPER_NECESSARY_ONLY",
+      "dependencies": [
+        "WA02"
+      ],
+      "historicalSections": [
+        "SC03",
+        "SC04",
+        "SC05",
+        "SC06",
+        "SC07"
+      ],
+      "path": "SA01_ENERGY_AND_FLUX_RESTRICTIONS/B-Tier.txt"
+    },
+    {
+      "id": "SA02",
+      "title": "Shear, phase-blind and initial-margin limitations",
+      "status": "DERIVED_ON_PAPER",
+      "dependencies": [
+        "WA01",
+        "WA02"
+      ],
+      "historicalSections": [
+        "SC09",
+        "SC10"
+      ],
+      "path": "SA02_TRANSFER_NO_GO/B-Tier.txt"
+    }
+  ],
+  "openConstruction": [
+    "WX01"
+  ],
+  "rootAssembly": "Main/B-Tier.txt",
+  "historicalDraft": "../B-Tier-Ramanujan-StrongCommutatorBound.txt",
+  "nativeWorkPass": false,
+  "finalCertification": false,
+  "compilerRequest": null,
+  "leanSourceCreated": false
+}

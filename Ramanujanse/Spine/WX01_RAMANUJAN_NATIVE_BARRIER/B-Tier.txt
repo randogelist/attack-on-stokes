@@ -1,0 +1,77 @@
+RAMANUJANSE | WX01 | Ramanujan-dependent native signed barrier
+B-Tier | OPEN_CONSTRUCTION
+Branch: main
+Source basis: a0cdc576f89907595fe1073f81c7543942264951
+Provider observed: 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Requires: AX01, WA01, WA02, WA03, WA04
+
+OPEN — DO NOT AXIOMATIZE THIS PROVIDER.
+
+Name: RAMANUJAN_QUARTER_NATIVE_FIXED_LEVEL_BARRIER.
+
+Assuming AX01 alone, construct ONE actual smooth real solenoidal
+mean-zero datum a on the unit T^3, gamma>0 and integer m0>=1.
+For every integer m>=m0 find n_m and prove the WA04 barrier packet
+for every actual canonical n>=n_m at nu=eStar=1. Alternatively
+derive Q of WA03 directly by independent analysis of the signed
+canonical dynamics. Simply postulating Q is not a derivation.
+
+Three work components:
+M1: construct the fixed native Fourier datum from actual arithmetic
+    information; explain exactly how R14 enters beyond unitary
+    central-character normalization and abstract contraction.
+M2: prove a phase-sensitive signed production lower bound on
+    the literal Galerkin vector field. Establish the appropriate
+    invariant region/first-zero condition or independent integral
+    comparison with the same fixed gamma.
+M3: prove the eventual cutoff estimates for each fixed m, with
+    a and gamma independent of both cutoff and level. Retain the
+    all-earlier-times guard. Use WA03's diagonal selection.
+
+A possible concrete interface is a polynomial region in the actual
+real finite Fourier coefficients. Its cubic signed contractions
+must be the exact projected convection triads of WA02. Its boundary
+tests must be proved at every sufficiently large cutoff for each m.
+An arithmetic PSD Gram form does not itself control the physical
+signed production (SA02). Respect the energy restrictions (SA01).
+No prescribed trial cascade, free feedback or arithmetic activation
+clock substitutes for native physical-time dynamics.
+
+Status: no such arithmetic-dependent datum, invariant region or
+uniform signed barrier is currently known. This is the single
+substantive open bridge in the proposed B-Tier mathematical chain,
+not a new axiom. Original SC13 is retained below.
+
+======================================================================
+
+13. SC13 — SINGLE OPEN RAMANUJAN-DEPENDENT PROVIDER
+======================================================================
+
+Proposed endpoint name:
+  RAMANUJAN_QUARTER_NATIVE_COMMUTATOR_BARRIER_PROVIDER.
+
+Under R14 alone, construct
+  one actual fixed smooth solenoidal mean-zero a on T^3,
+  one nu>0, one e_*>0, one gamma>0,
+  R_N>0 tending to infinity,
+  an eventual cutoff index N0,
+and prove the sustained barrier hypotheses of SC12 for all N>=N0,
+using the literal Galerkin vector field and the Emperor triad readout.
+Alternatively, a direct proof of (SC02.1) with these exact quantifiers
+supplies the same desired root without the strict barrier packet.
+
+This is a sufficient analytical construction target. It is not
+currently derived, and is not an axiom added to the package. Merely
+renaming SSCB as a provider or assuming the forward invariance of a
+region defined by the desired inequality does not prove it.
+
+The required independent arithmetic link is a genuinely phase-sensitive
+lower bound on the native W_N which dominates nu Z_N and the quadratic
+enstrophy threshold. It must arise from actual automorphic information
+under R14, and persist along actual unforced trajectories. A positive
+Toeplitz kernel controls an arithmetic quadratic form, not this signed
+nonlinear cubic expression. The inverse radial expansion exists already
+from unitary central-character data and cannot by itself be the missing
+Ramanujan-dependent step.
+
+No new native proof evidence or Lean axiom declaration.

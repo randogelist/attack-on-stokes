@@ -1,0 +1,148 @@
+RAMANUJANSE | SA01 | Energy budget, divergent flux and terminal scaling
+B-Tier | DERIVED_ON_PAPER_NECESSARY_ONLY
+Branch: main
+Source basis: a0cdc576f89907595fe1073f81c7543942264951
+Provider observed: 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Requires: WA02
+
+03. SC03 — THRESHOLD HITTING
+======================================================================
+
+Assume SSCB(nu) and use only large N, so R_N>e_N(0). This follows from
+R_N->infinity and uniform initial H1 bounds from the fixed smooth datum.
+Put q_N^R=e_*/(e_*+R_N). If no threshold has been hit, (SC02.1) gives
+  q_N(t) <= q_N(0)-gamma t.
+By continuity and positivity, a first hit must occur no later than
+  t_N <= (q_N(0)-q_N^R)/gamma < 1/gamma.          (SC03.1)
+Indeed if no hit occurred up to the right-hand time, the bound would
+already imply e_N>=R_N there, a contradiction to the no-hit guard.
+The actual finite-dimensional solution remains regular at the hit.
+Only the sequence of cutoff enstrophy levels escapes.
+
+The same argument permits an independently chosen time horizon T_0
+and a drift bound -q_N'>=gamma up to T_0, provided q_N(0)/gamma<T_0
+uniformly eventually. This is a useful sufficient finite-slab receiver,
+not a change to the frozen literal SSCB horizon. To invoke that literal
+contract, retain its stated 1/gamma guard.
+
+======================================================================
+
+04. SC04 — NECESSARY UNBOUNDED NORMALIZED COMMUTATOR FLUX
+======================================================================
+
+At all cutoffs and all T>=0, the energy law gives
+  integral_0^T e_N(t) dt <= ||a||_2^2/(4 nu) = E0/(4 nu).
+If SSCB holds then a is nonzero (the zero solution has no negative
+reciprocal drift). Hence E0>0.
+
+On [0,t_N) the reciprocal is strictly decreasing. Put
+  L_N=sup_{0<=t<t_N}(-q_N'(t)) >= gamma.
+The change of variable q=q_N(t) yields the exact lower bound
+  integral_0^(t_N) e_N(t) dt
+    >= (e_*/L_N) integral_(q_N^R)^(q_N(0)) (1/q-1) dq
+    = (e_*/L_N)[log(q_N(0)/q_N^R)-q_N(0)+q_N^R].
+If L_N is infinite the resulting lower bound for L_N is automatic.
+Otherwise combining this inequality with the energy law proves
+  L_N >= (4 nu e_*/E0)
+          [log(q_N(0)/q_N^R)-q_N(0)+q_N^R].      (SC04.1)
+Since q_N(0) stays uniformly positive, for fixed e_* and a this is
+  L_N >= (4 nu e_*/E0) log(1+R_N/e_*) - O(1).
+In particular L_N->infinity.
+
+This is a necessary restriction on a TRUE physical SSCB witness:
+  uniform negative drift bounded away from zero is required,
+  but an upper bound on the magnitude of that drift, uniform in N,
+  is impossible before the divergent thresholds.
+The one-sided SSCB bound itself is consistent with divergent speed.
+Do not confuse it with an equality q_N'=-gamma.
+
+======================================================================
+
+05. SC05 — STRONGER DYADIC FLUX BUDGET
+======================================================================
+
+Fix E_b>=e_* above all initial e_N(0), and consider the enstrophy
+bands [2^j E_b,2^(j+1) E_b] crossed before t_N. Write L_(N,j) for the
+supremum of -q_N' during traversal of the jth complete band.
+The reciprocal interval is [q_hi,q_lo] with
+  q_lo=e_*/(e_*+2^j E_b),
+  q_hi=e_*/(e_*+2^(j+1) E_b).
+The corresponding energy cost is at least
+  (e_*/L_(N,j))[log(q_lo/q_hi)-(q_lo-q_hi)].
+For E=2^j E_b>=e_*, q_lo/q_hi=(e_*+2E)/(e_*+E)>=3/2,
+and q_lo-q_hi=e_* E/((e_*+E)(e_*+2E))<=1/2.
+A sharper direct estimate avoids any negative constant: since q<=1/2
+on the interval, 1/q-1>=1/(2q), so the bracket is >=(1/2)log(3/2).
+Summing the disjoint complete band costs gives
+  sum_(j: 2^(j+1) E_b<=R_N) 1/L_(N,j)
+      <= E0/[2 nu e_* log(3/2)].                 (SC05.1)
+Infinite suprema contribute zero by convention.
+
+If a cutoff-independent profile L_j bounds each corresponding L_(N,j),
+then taking arbitrarily large R_N forces sum_j 1/L_j<infinity.
+Thus a bounded profile or an O(j+1) profile cannot upper-bound the
+normalized production on every crossed band. This gives a stronger
+necessary budget than the single maximum bound SC04.
+It is not a sufficient cascade condition.
+
+======================================================================
+
+06. SC06 — ENERGY-COMPATIBLE TERMINAL SCALING
+======================================================================
+
+The standard three-dimensional cubic enstrophy upper estimate for
+actual smooth or canonical Galerkin dynamics is
+  e_N' <= C nu^(-3) e_N^3.
+For clarity: nonlinear enstrophy production is bounded by a constant
+ times ||grad u_N||_2^(3/2)||A_N u_N||_2^(3/2) via Holder and the
+mean-zero torus Gagliardo--Nirenberg/Sobolev estimate for grad u_N.
+Young's inequality absorbs a portion of nu||A_N u_N||_2^2, leaving
+C nu^(-3)e_N^3, with C independent of N. This is an upper estimate,
+not the positive lower estimate needed by SSCB.
+Using SC01 gives
+  -q_N' <= C nu^(-3)e_*^2/q_N.                    (SC06.1)
+
+For an actual hypothetical finite-time increasing enstrophy escape
+at T, put q=e_*/(e_*+e), q(t)->0. Integrating (q^2)' >= -2K, with
+K=C nu^(-3)e_*^2, up to T gives
+  q(t)^2 <= 2K(T-t).
+Meanwhile the energy law forces
+  integral^(T) (1/q(t)-1) dt < infinity.
+Suppose q(t) is comparable, above and below, to (T-t)^alpha.
+These two necessary conditions imply
+  1/2 <= alpha < 1.                               (SC06.2)
+The lower bound comes from the cubic enstrophy upper estimate and
+the upper bound from integrability. This power-law statement does NOT
+assume that every possible singularity follows a power law.
+
+A linear terminal clock alpha=1 has nonintegrable enstrophy. Thus the
+simple-pole arithmetic reciprocal-clock profile from the local Satake
+power tower cannot be transferred with an unchanged physical-time
+parameter to such an energy-compatible NSE singularity.
+A square-root clock has divergent speed but integrable enstrophy.
+It is not a faster decrease at every time than a linear clock; its
+terminal derivative, rather than its value, has greater magnitude.
+
+======================================================================
+
+07. SC07 — EXPLICIT SCALAR CALIBRATION (NOT A PDE WITNESS)
+======================================================================
+
+Choose e_0,e_*,T>0 and put q_0=e_*/(e_*+e_0). The scalar functions
+  q(t)=q_0 sqrt(1-t/T),
+  e(t)=e_*[1/q(t)-1],    0<=t<T,
+obey
+  -q'(t)=q_0/[2T sqrt(1-t/T)] >= q_0/(2T),
+  integral_0^T e(t) dt=e_* T(2/q_0-1)<infinity,
+  e'(t)=[e_*/(2 q_0 T)](1-t/T)^(-3/2).
+They have the energy-compatible exponent alpha=1/2 and e'=O(e^3)
+near T. A scalar kinetic energy
+  E(t)=E_init-4 nu integral_0^t e(s) ds
+stays nonnegative when E_init>=4 nu e_* T(2/q_0-1).
+The squared-enstrophy action integral_0^T e(t)^2 dt is infinite.
+This shows compatibility with these scalar constraints only. It does
+not produce an actual spatial field, the Leray equation, a native
+Galerkin solution or the literal SSCB witness. The q_0/(2T) lower drift
+on [0,T) alone does not assert a 1/gamma guard beyond that interval.
+
+No new native proof evidence or Lean axiom declaration.

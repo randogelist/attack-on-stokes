@@ -1,0 +1,22 @@
+RAMANUJANSE | MAIN ASSEMBLY
+Branch: main
+Source basis: a0cdc576f89907595fe1073f81c7543942264951
+Provider observed: 286f544daf68c3dbb0aba5f3493f105d92157d78; no pin adoption.
+Status: OPEN ROOT, prepared paper-level chain.
+Primary statement: R14 -> exists nu>0, MethbokeAddon.EhrenfestObstruction.StoppedCommutatorBound(nu).
+
+AX01 -> WA01 (arithmetic Gram positivity).
+WA02 -> WA03 (exact normalized stopped-witness equivalence).
+WA02 + WA03 -> WA04 (sufficient invariant-barrier receiver).
+AX01 + WA01 + WA02 + WA03 + WA04 -> WX01 [OPEN RESEARCH EDGE].
+WX01 + WA03 + WA04 -> WA05 [conditional root assembly].
+WA06 is the downstream historical implication to not NSE_B_T3.
+SA01 and SA02 are supporting restrictions, not extra assumptions.
+
+WA03 proves exact equivalence with R14 -> StoppedCommutatorBound(1).
+WA05 consumes a derived WX01 packet; do not treat WX01 as an axiom.
+Before native work: match the literal source types, formalize WA03
+and WA04, establish actual automorphic-family encoding, and derive
+WX01. Worker authorization and dependency compatibility are separate.
+No Lean skeleton with an opaque proof of WX01 is introduced.
+No native evidence is known for this new package.
