@@ -2915,3 +2915,86 @@ The historical common-M, all-coordinate weighted, entropy-gap, bounded-LI and
 full ELI formulations remain progressively stronger donor routes.
 
 No native work pass is claimed for these new source modules.
+
+
+======================================================================
+22. WA07 SINGLE-SCALAR DEFECT
+======================================================================
+
+The current sparse-scalar research payload admits a genuine ONE-SCALAR
+mathematical normal form.
+
+UPPER TAIL SCORE
+
+Let
+
+  u(Y)=upperCanonicalDiniRatio(Y),
+
+and
+
+  U(n)=sup_(Y>=n) min(1,u(Y)).
+
+Then
+
+  U(n)->0
+
+is exactly the canonical upper Dini-ratio law.
+
+FACE OPTIMIZED SCORE
+
+For slack r and height H, let c(r,H) be the infimum of
+
+  faceSparseChenTotalCost(r,B,Delta)/(faceLogScale H)^2
+
+over all sparse budgets B and positive gaps Delta satisfying the sparse
+quarter-compatibility and nonzero-form gap conditions. Set c=+infinity if no
+admissible data exist, and put c1=min(1,c).
+
+Define
+
+  F(n)=inf_(r>=n) liminf_(H->infinity) c1(r,H).
+
+Then
+
+  F(n)->0
+
+is exactly the cofinal sparse scalar face law.
+
+CANONICAL DEFECT
+
+Define
+
+  D_WA07(n)=U(n)+F(n).
+
+Then
+
+  D_WA07(n)->0
+
+is equivalent to the current sharp sparse-scalar WA07 research content.
+
+Hence the ordinary theorem has the single-input mathematical form
+
+  RH
+  + [D_WA07(n)->0]
+  -------------------------------------------------
+  MONTGOMERY_MAXIMAL_PNT,
+
+relative only to the theorem-port support already isolated in the package.
+
+This is not a relabeling of Montgomery:
+
+  * U is built from the signed centered pair-sum fourth-order zero statistic;
+  * F is built from sparse zero weights, compatible finite relations, nonzero
+    linear-form gaps and Chen localization entropy.
+
+Neither component contains the final prime-error extrema.
+
+The literal Lean compilation interface remains the elementary quantified
+version
+
+  ACTUAL_MONTGOMERY_FROM_SPARSE_SCALAR_WA07,
+
+rather than introducing unnecessary extended-real liminf/supremum machinery.
+
+Canonical derivation:
+  WA07_SINGLE_SCALAR_DEFECT.md.
