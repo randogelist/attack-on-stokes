@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.22.0",
+  "version": "3.23.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -281,7 +281,23 @@
         "minimality_correction": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FACE_KRONECKER_MINIMALITY_CORRECTION.md",
         "carrier": "ZetaCriticalZeroUpToHeight(faceCoreHeight(H)) with faceCoreHeight=T/(1+log T)^3",
         "gap_scale": "C_r * exp(-T^(1+faceELIEpsilon(r))) using full face height T, not core height U",
-        "tail_payment": "FaceCoreAsymptotics: discarded Fejer mass is o((log T)^2)"
+        "tail_payment": "FaceCoreAsymptotics: discarded Fejer mass is o((log T)^2)",
+        "receiver_source": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FaceCoreKroneckerReceiver_uncompiled.lean",
+        "receiver_status": "prepared_source_theorem_body_uncompiled",
+        "receiver_chain": [
+          "CriticalZeroCountSupport -> PositiveFaceMassUpper",
+          "FaceCoreAsymptotics -> discarded tail o(log^2 T)",
+          "FaceToleranceChoice",
+          "KroneckerGapFitsFaceBlock_strong",
+          "QuantitativeKroneckerFaceCorePort + CanonicalFaceCoreKroneckerLogarithmicLI -> core box hit",
+          "core box hit + tail absorption -> positive-face defect",
+          "positive-face defect -> WA05"
+        ],
+        "remaining_face_inputs": [
+          "classical zero-count/core asymptotic theorem ports",
+          "QuantitativeKroneckerFaceCorePort",
+          "CanonicalFaceCoreKroneckerLogarithmicLI"
+        ]
       },
       "stronger_alternate_upper_donor": {
         "name": "CriticalHighShellOffDiagonalLaw",
@@ -400,6 +416,7 @@
     "wa07_faceLI_to_upper_pair_rigidity": "prepared_source_theorem_body_uncompiled",
     "wa07_rigid_exact_collision": "prepared_source_theorem_body_uncompiled",
     "wa07_face_core_kronecker_li": "prepared_source_only_uncompiled",
-    "wa07_core_face_to_upper_pair_rigidity": "prepared_source_theorem_body_uncompiled"
+    "wa07_core_face_to_upper_pair_rigidity": "prepared_source_theorem_body_uncompiled",
+    "wa07_face_core_receiver": "prepared_source_theorem_body_uncompiled"
   }
 }
