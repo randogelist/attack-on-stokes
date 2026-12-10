@@ -2127,3 +2127,180 @@ These are two internal manifestations of the one semantic WA07 root.  They are
 not promoted to separate ordinary capstone roots.
 
 No native Lean pass or Montgomery proof is claimed.
+
+
+======================================================================
+19. WA07 COMMON ORBIT-FUNCTIONAL CORE
+======================================================================
+
+The historical compatibility name remains
+
+  WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.
+
+The optimized semantic name is
+
+  WA07_MONTGOMERY_UNIFORM_CRITICAL_ORBIT_FUNCTIONAL_COMPARISON.
+
+This is a refinement of description, not a second capstone root.
+
+COMMON FOURIER FORM
+
+For a finite actual-zero packet with frequencies gamma_i and a finite torus
+Fourier test
+
+  F(theta)=sum_m c_m exp(i m dot theta),
+
+the actual block average is
+
+  A_I(F)=sum_m c_m K_I(m dot gamma),
+
+where
+
+  K_[a,b](omega)
+    = exp(i omega(a+b)/2) sinc(omega(b-a)/2).
+
+The full product-torus reference is
+
+  A_tor(F)=sum_(m=0) c_m.
+
+Hence the exact discrepancy is
+
+  A_I(F)-A_tor(F)
+    =
+  sum_m c_m [K_I(m dot gamma)-1_(m=0)].
+
+This one formula simultaneously contains:
+
+  exact nonzero integer relations:
+    m dot gamma=0, m!=0, so K_I=1;
+
+  near relations / finite-time mixing:
+    m dot gamma approximately zero, controlled by sinc;
+
+  ordinary nonresonant modes:
+    oscillatory decay from the same kernel.
+
+Thus exact-relation loss and finite-block mixing loss are not independent
+semantic roots. They are terms of one orbit-functional discrepancy.
+
+UPPER H4 TEST
+
+The canonical fixed-fourth wavelet gives the finite mode family
+
+  m=e_i+e_j-e_k-e_l
+
+with coefficients
+
+  a_i a_j a_k a_l.
+
+Its actual block average is the complex pair-sum Gram fourth energy. Its
+full-torus average is the exact independent-phase fourth moment.
+
+Therefore the active upper leaf is equivalently a directional bound for this
+single orbit-functional discrepancy:
+
+  Re[A_I(F_H4)-A_tor(F_H4)]
+    <= C/[h log^(4+eta)(2h)]
+
+for some eta>0.
+
+Prepared source:
+
+  OrbitFunctionalCore_uncompiled.lean
+  OrbitFunctionalKernel_uncompiled.lean
+  UpperOrbitFunctional_uncompiled.lean.
+
+POSITIVE-FACE CORE TEST
+
+The face no longer needs all zeros up to T.
+
+Use the stretched-log core
+
+  U(T)=T exp(-sqrt(log T)).
+
+Since
+
+  log U=log T-sqrt(log T),
+
+the existing zero-mass asymptotic gives
+
+  A(T)-A(U)=O((log T)^(3/2))=o(log^2 T).
+
+Thus the omitted Fejer mass is theoremically negligible.
+
+On the core, use only logarithmic integer coefficients
+
+  |k_gamma| <= ceil(1+log T)
+
+and the slack-specific gap
+
+  |sum_(gamma<=U) k_gamma gamma|
+    >= C_r exp(-U^(1+epsilon_r)),
+  epsilon_r=1/[2(r+2)].
+
+This is
+
+  CanonicalFaceCoreLogarithmicLI.
+
+The core dimension satisfies schematically
+
+  N(U)
+    ~ T exp(-sqrt(log T)) log T,
+
+so a logarithmic Fourier phase-box cutoff has entropy
+
+  N(U) log log T=o(T),
+
+far below the available critical log-time horizon
+
+  T^(1+1/(r+1)).
+
+A quantitative Kronecker / torus-box theorem therefore has enough scale room
+to produce the core phase hit. The exact finite source already proves
+
+  D_full(t)
+    <= D_core(t)+2 M_tail,
+
+and the zero-mass asymptotic makes M_tail=o(log^2 T).
+
+Thus the face route is now
+
+  CanonicalFaceCoreLogarithmicLI
+    -> quantitative Kronecker core hit
+    -> WA05
+    -> WA02
+    -> cubic sign transfer
+    -> WA03.
+
+Full Lamzouri ELI is a stronger sufficient donor and theoremically restricts
+to the core law once the classical zero-count admission facts are ported.
+
+SINGLE-ROOT INTERPRETATION
+
+The optimized WA07 root is one statement about the discrepancy of the actual
+zero orbit from the full-torus reference over a canonical class of finite
+tests.
+
+Its two constructors are:
+
+  upperFourthWavelet;
+  positiveFaceCoreBox.
+
+The internal arithmetic donor mechanisms remain different:
+
+  MASTER_SIGNED_CONNECTED_FOURTH_AGGREGATE
+    for the upper test;
+
+  CanonicalFaceCoreLogarithmicLI
+    for the face test.
+
+They are not promoted to separate ordinary capstone inputs.
+
+The strongest ordinary architecture therefore remains
+
+  RH
+  + WA07_MONTGOMERY_UNIFORM_CRITICAL_ORBIT_FUNCTIONAL_COMPARISON
+  -------------------------------------------------
+  MONTGOMERY_MAXIMAL_PNT,
+
+with the historical Gibbs name retained as the source compatibility label.
