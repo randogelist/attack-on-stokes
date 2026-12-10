@@ -3,6 +3,7 @@ import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPAR
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.UpperTerminalIndex_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceCoreChenDiagonalCofinal_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CofinalSlackPrimeReceivers_uncompiled
+import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.CofinalScaleCalibrationProofs_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.FaceCoreAsymptoticsPort_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.SquareMassFromCriticalSupport_uncompiled
 import MontgomeryTheoremPackage.Spine.WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON.ActualPrimeTwoFaceAssembly_uncompiled
@@ -25,8 +26,6 @@ structure ActualWA07DiniDiagonalSupport (hRH : RiemannHypothesis) : Type where
   chen : QuantitativeChenFaceCoreCompatiblePort
   chenBudgetChoice : ChenFixedBudgetChoice
   chenLocalization : ChenLocalizationFitsFaceBlock
-  lowerScaleCofinal : FaceLowerCriticalScaleCalibrationCofinal
-  negativeScaleCofinal : FaceNegativeTripleCriticalScaleCalibrationCofinal
   li81 : Li81SplineTwoFaceReceiver hRH
 
 /--
@@ -83,10 +82,10 @@ theorem actualWA07_diniDiagonal_face_to_WA02_WA03
   have hMass := criticalZeroSupport_to_splineFaceMassSharpLower Z
   exact
     ⟨cofinalSlackRecurrence_to_actual_WA02
-        hRH hMass S.li81.1 S.lowerScaleCofinal
+        hRH hMass S.li81.1 faceLowerCriticalScaleCalibrationCofinal
         faceBlockPrimeCofinality faceBlockTimeLower hRec,
       cofinalSlackRecurrence_to_actual_WA03
-        hRH hMass S.li81.2 S.negativeScaleCofinal
+        hRH hMass S.li81.2 faceNegativeTripleCriticalScaleCalibrationCofinal
         faceTripleBlockPrimeCofinality faceBlockTimeLower hRec⟩
 
 /--
