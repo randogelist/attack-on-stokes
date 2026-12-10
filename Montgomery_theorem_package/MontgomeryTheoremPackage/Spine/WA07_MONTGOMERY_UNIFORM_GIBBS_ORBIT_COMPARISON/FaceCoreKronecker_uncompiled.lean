@@ -126,6 +126,63 @@ def FaceCoreTailMassNegligible : Prop :=
         ε * (faceLogScale H) ^ 2
 
 /--
+Safe core Effective-LI donor.
+
+This keeps Lamzouri's full coefficient budget, but only on the stretched-log
+core height U(H), and only at the one slack-specific exponent needed by WA07.
+It is substantially weaker than CanonicalEffectiveLI while matching the
+published MGF method without an unsupported coefficient-budget reduction.
+-/
+def CanonicalFaceCoreEffectiveLI : Prop :=
+  ∀ slack : ℕ,
+    ∃ C : ℝ, 0 < C ∧
+      ∃ N : ℕ, ∀ H : ℕ, N ≤ H →
+        2 ≤ faceCoreHeight H →
+        ∀ k : ZetaCriticalZeroUpToHeight (faceCoreHeight H) → ℤ,
+          (∀ s, Int.natAbs (k s) ≤
+            criticalZeroCoordinateCount (faceCoreHeight H)) →
+          (∃ s, k s ≠ 0) →
+          C * Real.exp
+              (-(Real.rpow (faceCoreHeight H)
+                  (1 + faceELIEpsilon slack))) ≤
+            |∑ s : ZetaCriticalZeroUpToHeight (faceCoreHeight H),
+                (k s : ℝ) * s.1.im|
+
+/-- Eventual admissibility of the stretched-log core height. -/
+def FaceCoreHeightEventuallyTwo : Prop :=
+  ∃ N : ℕ, ∀ H : ℕ, N ≤ H → 2 ≤ faceCoreHeight H
+
+/-- Full ELI restricts theoremically to the safe stretched-log core donor. -/
+theorem effectiveLI_to_faceCoreEffectiveLI
+    (hELI : CanonicalEffectiveLI)
+    (hHeight : FaceCoreHeightEventuallyTwo) :
+    CanonicalFaceCoreEffectiveLI := by
+  intro slack
+  obtain ⟨C, hC, hGap⟩ :=
+    hELI (faceELIEpsilon slack) (faceELIEpsilon_pos slack)
+  obtain ⟨N, hN⟩ := hHeight
+  refine ⟨C, hC, N, ?_⟩
+  intro H hH hU k hk hknz
+  exact hGap (faceCoreHeight H) hU k hk hknz
+
+/--
+Safe literature-port target: Lamzouri's ELI MGF argument, applied only to the
+stretched-log core, yields a core positive-face phase hit.
+-/
+def CoreEffectiveLIToCorePhaseHit : Prop :=
+  CanonicalFaceCoreEffectiveLI →
+    ∀ slack : ℕ,
+      ∀ ε : ℝ, 0 < ε →
+        ∃ N : ℕ, ∀ H : ℕ,
+          N ≤ H →
+          positiveFaceActive H →
+          ∃ t ∈ uIoo
+              (positiveFaceRequest slack H).left
+              (positiveFaceRequest slack H).right,
+            positiveFaceCoreDefect H t ≤
+              ε * (faceLogScale H) ^ 2
+
+/--
 Core small-divisor law tailored to one fixed critical-time slack.
 
 Only zeros up to U=T*exp(-sqrt(log T)) and coefficients of size O(log T)
