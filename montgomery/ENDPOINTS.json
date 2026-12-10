@@ -1,6 +1,6 @@
 {
   "schema": "attack-on-stokes-montgomery-endpoints-v1",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "repository": "randogelist/attack-on-stokes",
   "branch": "main",
   "indexed_source_base": "77d6cb7c3f2a2b5090303e7a258e0b1220c1b725",
@@ -368,10 +368,11 @@
         "name": "SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE",
         "exact_target": "CriticalHighShellCenteredPairSumFlexibleLaw",
         "fixed_five_specialization": "CriticalHighShellCenteredPairSumLaw",
-        "prime_donor": "PrimeConnectedFourthLogSaving",
-        "prime_normal_form": "max(0,C4(X,l)) << X*l/log^(5+delta)(2X/l) for some delta>0",
-        "transport": "PT01--PT06 prime connected-fourth to zero pair-sum transport",
-        "reason": "local reproduction requires any fourth-moment log exponent >4; exponent 4 is insufficient"
+        "prime_donor": "PrimeConnectedFourthFlexibleLogSaving",
+        "prime_normal_form": "exists delta>0: positive centered fourth cumulant <= X*l/log^(4+delta)(2X/l)",
+        "transport": "higher-order positive sinc/B-spline bandlimited transport",
+        "reason": "local reproduction requires any fourth-moment log exponent >4; exponent 4 is insufficient",
+        "fallback": "compact-Gevrey 5+delta donor"
       },
       "face_sector": {
         "status": "conditional_donor_identified",

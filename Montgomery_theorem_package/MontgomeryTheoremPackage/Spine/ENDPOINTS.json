@@ -1,6 +1,6 @@
 {
   "schema": "montgomery-theorem-package-spine-endpoints-v3",
-  "version": "3.12.0",
+  "version": "3.13.0",
   "classification": "SINGULAR_WA07_ORDINARY_SPINE_WITH_COMPILED_COMPATIBILITY_RECEIVER",
   "public_target": "MontgomeryTheoremPackage.MONTGOMERY_WX01_CLOSED_CONDITIONAL_CLOSURE",
   "axioms": [
@@ -133,7 +133,11 @@
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/ZeroCountSquareMass_uncompiled.lean",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_COARSE_ZERO_COUNT_RECONNECT.md",
       "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/SIGNED_PAIR_SUM_COSINE_NORMAL_FORM.md",
-      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthFlexibleSaving_uncompiled.lean"
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthFlexibleSaving_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/PrimeConnectedFourthFlexibleDonor_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HIGH_ORDER_BANDLIMITED_PRIME_TRANSPORT.md",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/FlexibleWickAbsorption_uncompiled.lean",
+      "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/HighShellFourthFlexibleBridge_uncompiled.lean"
     ],
     "open_leaf": "WA07-H4_SIGNED_CENTERED_PAIR_SUM_POSITIVE_LOG_RESERVE",
     "source_status": "prepared_uncompiled",
@@ -170,7 +174,12 @@
         ],
         "b_tier_derivation": "Montgomery_theorem_package/MontgomeryTheoremPackage/Spine/WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON/WA07_H4_CONNECTED_FOURTH/B-Tier.txt",
         "fixed_five_specialization": "CriticalHighShellCenteredPairSumLaw",
-        "note": "The historical log^5 law is the eta=1 sufficient specialization; local reproduction only needs exponent strictly above 4."
+        "note": "The historical log^5 law is the eta=1 sufficient specialization; local reproduction only needs exponent strictly above 4.",
+        "prime_donor": "PrimeConnectedFourthFlexibleLogSaving",
+        "prime_normal_form": "exists delta>0: max(0,C4(X,l)) << X*l/log^(4+delta)(2X/l)",
+        "prime_transport": "HIGH_ORDER_BANDLIMITED_PRIME_TRANSPORT: choose fixed sinc^(2m) kernel and alpha=delta/4",
+        "compact_gevrey_fallback": "PrimeConnectedFourthLogSaving with exponent 5+delta",
+        "transport_reserve": "delta -> zero-side eta=3delta/4 in the paper parameter choice"
       },
       "face_sector": {
         "status": "conditional_donor_identified",
@@ -236,6 +245,9 @@
     "wa07_h4_local_terminal": "corrected_to_exp_Y_over_2_times_Y_sq",
     "wa07_h4_pair_sum_kernel": "prepared_source_only_uncompiled",
     "wa07_h4_coarse_zero_count": "existing_unconditional_donor_reconnect_open",
-    "wa07_h4_flexible_log_reserve": "prepared_source_only_uncompiled"
+    "wa07_h4_flexible_log_reserve": "prepared_source_only_uncompiled",
+    "wa07_h4_prime_flexible_donor": "prepared_source_only_uncompiled",
+    "wa07_h4_high_order_bandlimited_transport": "b_tier_derived_not_yet_formalized",
+    "wa07_h4_flexible_wick_absorption": "prepared_source_theorem_body_uncompiled"
   }
 }
