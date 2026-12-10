@@ -79,7 +79,83 @@ theorem upperFourthCellKernel_re_abs_comm
           upperFourthPairFrequency Y shell Q) := by ring
   rw [hneg, Real.cos_neg, Real.sinc_neg]
 
+/-- The weighted pair complexity directly controls the centered pair energy. -/
+theorem centeredPairEnergy_le_weightedPairComplexity
+    (Y shell : ℕ) :
+    upperFourthCenteredPairSumEnergy Y shell ≤
+      upperFourthWeightedPairComplexity Y shell := by
+  have hExact := weightedCollisionEnergyBound Y shell
+  have hMixAbs := weightedNonzeroMixingBound Y shell
+  have hMix :
+      upperFourthNonzeroPairMixingEnergy Y shell ≤
+        upperFourthWeightedSchurComplexity Y shell :=
+    (le_abs_self _).trans hMixAbs
+  have hWick : 0 ≤ upperFourthPairSumWickUpper Y shell := by
+    unfold upperFourthPairSumWickUpper
+    positivity
+  rw [upperFourthCenteredPairSumEnergy_eq_excess_add_mixing]
+  unfold upperFourthExactCollisionExcess upperFourthWeightedPairComplexity
+  calc
+    upperFourthExactPairCollisionEnergy Y shell -
+          upperFourthPairSumWickUpper Y shell +
+        upperFourthNonzeroPairMixingEnergy Y shell
+      ≤ upperFourthExactPairCollisionEnergy Y shell +
+          upperFourthNonzeroPairMixingEnergy Y shell := by
+            linarith
+    _ ≤ upperFourthWeightedCollisionComplexity Y shell +
+          upperFourthWeightedSchurComplexity Y shell :=
+      add_le_add hExact hMix
+
 /--
+Normalized weighted-complexity factor at one shell.
+
+Since pairWeightSquareTotal=V_h^2, K is the coefficient-weighted average
+collision/Schur complexity seen by the actual wavelet.
+-/
+def WeightedPairComplexityFactorAt
+    (Y shell : ℕ) (K : ℝ) : Prop :=
+  0 ≤ K ∧
+    upperFourthWeightedPairComplexity Y shell ≤
+      K * upperFourthPairWeightSquareTotal Y shell
+
+/--
+RH-optimized weighted pair-complexity donor.
+
+This is strictly weaker than a uniform maximum row/fibre bound of the same
+size because only the actual coefficient-weighted average is constrained.
+-/
+def CriticalHighShellWeightedPairComplexityRHLogSaving : Prop :=
+  ∃ η C : ℝ, 0 < η ∧ 0 ≤ C ∧
+    ∃ N : ℕ, ∀ Y shell : ℕ,
+      N ≤ Y →
+      upperFourthActive Y shell →
+      WeightedPairComplexityFactorAt Y shell
+        (C * (1 + upperShellHeight Y shell) /
+          Real.rpow (upperFourthLogWeight Y shell) (6 + η))
+
+/--
+Exact fixed-log borderline weighted donor under the RH square-mass support.
+-/
+def CriticalHighShellWeightedPairComplexityRHBorderline : Prop :=
+  ∃ C : ℝ, 0 ≤ C ∧
+    ∃ N : ℕ, ∀ Y shell : ℕ,
+      N ≤ Y →
+      upperFourthActive Y shell →
+      WeightedPairComplexityFactorAt Y shell
+        (C * (1 + upperShellHeight Y shell) /
+          ((upperFourthLogWeight Y shell) ^ 6 *
+            (upperFourthLogLogWeight Y shell) ^ 4))
+
+/-- Theoremic bridge target from weighted complexity to exact pair Dini. -/
+def WeightedPairComplexityRHLogSavingToExactPairDini : Prop :=
+  WeightedPairComplexityControlsCenteredEnergy →
+  CriticalHighShellRHPairCorrelationSquareMassLaw →
+  CriticalHighShellWeightedPairComplexityRHLogSaving →
+    CriticalHighShellExactPairDiniLaw
+
+end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
+end Spine
+end MontgomeryTheoremPackage/--
 Finite weighted collision inequality target.
 
 By 2ab <= a^2+b^2 and symmetry of the exact-collision relation, the exact
@@ -264,80 +340,4 @@ theorem weightedPairComplexityControlsCenteredEnergy :
     WeightedPairComplexityControlsCenteredEnergy :=
   ⟨weightedCollisionEnergyBound, weightedNonzeroMixingBound⟩
 
-/-- The weighted pair complexity directly controls the centered pair energy. -/
-theorem centeredPairEnergy_le_weightedPairComplexity
-    (Y shell : ℕ) :
-    upperFourthCenteredPairSumEnergy Y shell ≤
-      upperFourthWeightedPairComplexity Y shell := by
-  have hExact := weightedCollisionEnergyBound Y shell
-  have hMixAbs := weightedNonzeroMixingBound Y shell
-  have hMix :
-      upperFourthNonzeroPairMixingEnergy Y shell ≤
-        upperFourthWeightedSchurComplexity Y shell :=
-    (le_abs_self _).trans hMixAbs
-  have hWick : 0 ≤ upperFourthPairSumWickUpper Y shell := by
-    unfold upperFourthPairSumWickUpper
-    positivity
-  rw [upperFourthCenteredPairSumEnergy_eq_excess_add_mixing]
-  unfold upperFourthExactCollisionExcess upperFourthWeightedPairComplexity
-  calc
-    upperFourthExactPairCollisionEnergy Y shell -
-          upperFourthPairSumWickUpper Y shell +
-        upperFourthNonzeroPairMixingEnergy Y shell
-      ≤ upperFourthExactPairCollisionEnergy Y shell +
-          upperFourthNonzeroPairMixingEnergy Y shell := by
-            linarith
-    _ ≤ upperFourthWeightedCollisionComplexity Y shell +
-          upperFourthWeightedSchurComplexity Y shell :=
-      add_le_add hExact hMix
 
-/--
-Normalized weighted-complexity factor at one shell.
-
-Since pairWeightSquareTotal=V_h^2, K is the coefficient-weighted average
-collision/Schur complexity seen by the actual wavelet.
--/
-def WeightedPairComplexityFactorAt
-    (Y shell : ℕ) (K : ℝ) : Prop :=
-  0 ≤ K ∧
-    upperFourthWeightedPairComplexity Y shell ≤
-      K * upperFourthPairWeightSquareTotal Y shell
-
-/--
-RH-optimized weighted pair-complexity donor.
-
-This is strictly weaker than a uniform maximum row/fibre bound of the same
-size because only the actual coefficient-weighted average is constrained.
--/
-def CriticalHighShellWeightedPairComplexityRHLogSaving : Prop :=
-  ∃ η C : ℝ, 0 < η ∧ 0 ≤ C ∧
-    ∃ N : ℕ, ∀ Y shell : ℕ,
-      N ≤ Y →
-      upperFourthActive Y shell →
-      WeightedPairComplexityFactorAt Y shell
-        (C * (1 + upperShellHeight Y shell) /
-          Real.rpow (upperFourthLogWeight Y shell) (6 + η))
-
-/--
-Exact fixed-log borderline weighted donor under the RH square-mass support.
--/
-def CriticalHighShellWeightedPairComplexityRHBorderline : Prop :=
-  ∃ C : ℝ, 0 ≤ C ∧
-    ∃ N : ℕ, ∀ Y shell : ℕ,
-      N ≤ Y →
-      upperFourthActive Y shell →
-      WeightedPairComplexityFactorAt Y shell
-        (C * (1 + upperShellHeight Y shell) /
-          ((upperFourthLogWeight Y shell) ^ 6 *
-            (upperFourthLogLogWeight Y shell) ^ 4))
-
-/-- Theoremic bridge target from weighted complexity to exact pair Dini. -/
-def WeightedPairComplexityRHLogSavingToExactPairDini : Prop :=
-  WeightedPairComplexityControlsCenteredEnergy →
-  CriticalHighShellRHPairCorrelationSquareMassLaw →
-  CriticalHighShellWeightedPairComplexityRHLogSaving →
-    CriticalHighShellExactPairDiniLaw
-
-end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
-end Spine
-end MontgomeryTheoremPackage
