@@ -213,7 +213,7 @@ theorem TJ_TERMINAL_RATE_IFF_SECANT (delta : ℝ) :
     have ht' : t ∈ Ioo s T := ⟨hs'.trans_le ht.1, ht.2⟩
     have ht0 : 0 < t := hs.1.trans ht'.1
     have hd' : HasDerivAt f (-tjFlux u t + delta) t := by
-      have hh := (TJ_CLOCK_DERIV a u p T HF t ⟨ht0, ht.2⟩).add
+      have hh := (TJ_CLOCK_DERIV a u p T HF t ⟨ht0, ht.2⟩).fun_add
         ((hasDerivAt_id t).const_mul delta)
       simpa only [f, id_eq, mul_one] using hh
     have hnon := ha.derivWithin_nonpos (x := t)

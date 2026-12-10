@@ -35,24 +35,33 @@
   "nativeWorkPass": false,
   "finalCertification": false,
   "repair": {
-    "previousSource": "d1dfd96924d1c2d670b942e46f80ab557a1b9c8a",
-    "previousRequest": "ramanujanse-toeplitz-d1dfd969-e01-r7",
+    "previousSource": "560c56fc6f2bba0398e9c78e12b1e007d56f9e50",
+    "previousRequest": "ramanujanse-toeplitz-560c56fc-e01-r8",
     "worker": "leaner-e-01",
     "previousState": "FINISHED",
     "previousNativeExitStatus": 1,
     "evidenceOrigin": "OPERATOR_SUPPLIED_REQUEST_BOUND_NATIVE_DIAGNOSTICS",
     "compilerFailureLinesAvailable": true,
-    "module": "Ramanujanse.Spine.TJArithmeticGap",
-    "theorem": "TJ_RADIAL_HAS_DERIV",
+    "module": "Ramanujanse.Spine.TJTerminalClock",
     "errorLines": [
-      31
+      218
     ],
     "changes": [
       {
-        "line": 31,
-        "previous": "    have hn : HasDerivAt (fun y : ℝ => -y) (-1) x := hasDerivAt_neg'",
-        "replacement": "    have hn : HasDerivAt (fun y : ℝ => -y) (-1) x := hasDerivAt_neg' x",
-        "reason": "Compiler reports hasDerivAt_neg' has an explicit universally quantified evaluation point. Apply it to x."
+        "line": 216,
+        "previous": "      have hh := (TJ_CLOCK_DERIV a u p T HF t ⟨ht0, ht.2⟩).add\n        ((hasDerivAt_id t).const_mul delta)\n      simpa only [f, id_eq, mul_one] using hh",
+        "replacement": "      have hh := (TJ_CLOCK_DERIV a u p T HF t ⟨ht0, ht.2⟩).fun_add\n        ((hasDerivAt_id t).const_mul delta)\n      simpa only [f, id_eq, mul_one] using hh",
+        "reason": "Use HasDerivAt.fun_add (the pinned @[to_fun] pointwise version of add) so the conclusion contains a literal lambda rather than Pi addition."
+      }
+    ],
+    "previousBuiltModules": [
+      {
+        "module": "Ramanujanse.Spine.TJArithmeticGap",
+        "source": "560c56fc6f2bba0398e9c78e12b1e007d56f9e50",
+        "state": "BUILT",
+        "seconds": 10,
+        "evidenceOrigin": "OPERATOR_SUPPLIED_NATIVE_DIAGNOSTICS",
+        "finalCertification": false
       }
     ],
     "otherModulesUnchanged": true,
@@ -353,6 +362,30 @@
           "seconds": 12,
           "evidenceOrigin": "OPERATOR_SUPPLIED_NATIVE_DIAGNOSTICS",
           "finalCertification": false
+        }
+      ],
+      "otherModulesUnchanged": true,
+      "statementChanges": false
+    },
+    {
+      "previousSource": "d1dfd96924d1c2d670b942e46f80ab557a1b9c8a",
+      "previousRequest": "ramanujanse-toeplitz-d1dfd969-e01-r7",
+      "worker": "leaner-e-01",
+      "previousState": "FINISHED",
+      "previousNativeExitStatus": 1,
+      "evidenceOrigin": "OPERATOR_SUPPLIED_REQUEST_BOUND_NATIVE_DIAGNOSTICS",
+      "compilerFailureLinesAvailable": true,
+      "module": "Ramanujanse.Spine.TJArithmeticGap",
+      "theorem": "TJ_RADIAL_HAS_DERIV",
+      "errorLines": [
+        31
+      ],
+      "changes": [
+        {
+          "line": 31,
+          "previous": "    have hn : HasDerivAt (fun y : ℝ => -y) (-1) x := hasDerivAt_neg'",
+          "replacement": "    have hn : HasDerivAt (fun y : ℝ => -y) (-1) x := hasDerivAt_neg' x",
+          "reason": "Compiler reports hasDerivAt_neg' has an explicit universally quantified evaluation point. Apply it to x."
         }
       ],
       "otherModulesUnchanged": true,
