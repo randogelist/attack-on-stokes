@@ -62,9 +62,7 @@ def Li81SplinePrimeExcursionReceiver
   ∀ ε : ℝ, 0 < ε →
     ∃ N : ℕ, ∀ H : ℕ, N ≤ H →
       ∀ t : ℝ,
-        t ∈ uIoo
-          (positiveFaceRequest 0 H).left
-          (positiveFaceRequest 0 H).right →
+        1 ≤ t →
         (splineFaceWeightedPacket H).positiveDefect t ≤
           ε * (faceLogScale H) ^ 2 →
         ∃ r : ℝ,
@@ -73,6 +71,15 @@ def Li81SplinePrimeExcursionReceiver
               (splineFaceWeightedPacket H).positiveDefect t -
               ε * (faceLogScale H) ^ 2
             ≤ actualLogPrimeError r
+
+/-- Every active critical face block lies in large positive log-time. -/
+def FaceBlockTimeLower : Prop :=
+  ∀ slack H : ℕ, ∀ t : ℝ,
+    positiveFaceActive H →
+    t ∈ uIoo
+      (positiveFaceRequest slack H).left
+      (positiveFaceRequest slack H).right →
+    1 ≤ t
 
 /--
 Pure critical-scale calibration.
@@ -121,6 +128,7 @@ theorem WA05_to_actual_WA02
     (hLi81 : Li81SplinePrimeExcursionReceiver hRH)
     (hScale : FaceLowerCriticalScaleCalibration)
     (hCofinal : FaceBlockPrimeCofinality)
+    (hTime : FaceBlockTimeLower)
     (hWA05 :
       WA05_MONTGOMERY_WEIGHTED_POSITIVE_PHASE_RECURRENCE.Holds) :
     WA02_MONTGOMERY_POSITIVE_RECURRENCE.Holds
@@ -165,17 +173,10 @@ theorem WA05_to_actual_WA02
       _ ≤ 2 * ((η / 2) * (faceLogScale H) ^ 2) :=
         mul_le_mul_of_nonneg_left hDefFejer (by norm_num)
       _ = η * (faceLogScale H) ^ 2 := by ring
-  -- Li_81 is stated for slack zero only in the first source adapter.
-  -- Reuse the same actual time with the chosen slack through a dedicated
-  -- transport theorem in the next source layer.
-  have hSlackTransport :
-      t ∈ uIoo
-          (positiveFaceRequest 0 H).left
-          (positiveFaceRequest 0 H).right := by
-    -- theoremic fixed-slack block embedding target
-    sorry
+  have htLarge : 1 ≤ t :=
+    hTime slack H t hH2 ht
   obtain ⟨r, hrlo, hrhi, hErr⟩ :=
-    hLiH t hSlackTransport hDefSpline
+    hLiH t htLarge hDefSpline
   have hErrLower :
       (montgomeryConstant - 3 * η) *
           (faceLogScale H) ^ 2 ≤ actualLogPrimeError r := by
