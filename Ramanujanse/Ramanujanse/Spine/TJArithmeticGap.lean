@@ -28,8 +28,8 @@ def tjRadialGap (x : ℝ) : ℝ := (1 - Real.exp (-x)) / (1 + Real.exp (-x))
 theorem TJ_RADIAL_HAS_DERIV (x : ℝ) :
     HasDerivAt tjRadialGap (2 * Real.exp (-x) / (1 + Real.exp (-x)) ^ 2) x := by
   have he : HasDerivAt (fun y : ℝ => Real.exp (-y)) (-Real.exp (-x)) x := by
-    simpa only [Function.comp_apply, mul_neg, mul_one] using
-      (Real.hasDerivAt_exp (-x)).comp x ((hasDerivAt_id x).neg)
+    have hn : HasDerivAt (fun y : ℝ => -y) (-1) x := hasDerivAt_neg'
+    simpa only [mul_neg, mul_one] using hn.exp
   have hd : (1 + Real.exp (-x)) ≠ 0 := by positivity
   have h := (he.const_sub 1).fun_div (he.const_add 1) hd
   change HasDerivAt (fun y : ℝ => (1 - Real.exp (-y)) /
@@ -76,7 +76,7 @@ theorem TJ_RADIAL_CHORD (L x : ℝ) (hL : 0 < L) (hx : 0 ≤ x) (hxL : x ≤ L) 
     simp only [smul_eq_mul, mul_zero, zero_add]
     field_simp [hL.ne'] <;> ring
   rw [hx', h0] at hh
-  simpa only [smul_zero, zero_add, smul_eq_mul] using hh
+  simpa only [smul_zero, smul_eq_mul, mul_zero, zero_add] using hh
 
 theorem TJ_RADIAL_LOG (p : ℝ) (hp : 0 < p) :
     tjRadialGap (Real.log p) = (p-1)/(p+1) := by
@@ -180,8 +180,16 @@ theorem TJ_PAIR_POWER_TRACE (S : SatakeDatum) (k : ℕ) :
     (∑ i : Fin S.rank, ∑ j : Fin S.rank, (tjPair S i j)^k) =
       ((∑ i : Fin S.rank, (tjBeta S i)^k) *
         (starRingEnd ℂ) (∑ j : Fin S.rank, (tjBeta S j)^k)) := by
-  unfold tjPair
-  simp only [mul_pow, map_pow, map_sum, Finset.sum_mul, Finset.mul_sum]
+  calc
+    (∑ i : Fin S.rank, ∑ j : Fin S.rank, (tjPair S i j)^k) =
+        ∑ i : Fin S.rank, ∑ j : Fin S.rank,
+          (tjBeta S i)^k * (starRingEnd ℂ) ((tjBeta S j)^k) := by
+      simp only [tjPair, mul_pow, map_pow]
+    _ = _ := by
+      rw [map_sum, Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [Finset.mul_sum]
 
 theorem TJ_PAIR_MOMENT_REAL (S : SatakeDatum) (k : ℕ) :
     ((∑ i : Fin S.rank, ∑ j : Fin S.rank, (tjPair S i j)^k).re) =
