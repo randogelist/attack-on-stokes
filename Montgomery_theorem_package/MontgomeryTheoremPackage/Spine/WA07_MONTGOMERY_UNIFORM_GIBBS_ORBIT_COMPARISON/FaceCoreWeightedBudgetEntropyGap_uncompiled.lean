@@ -111,6 +111,34 @@ def CanonicalFaceCoreWeightedBudgetCofinalEntropyGap : Prop :=
                   ε * (faceLogScale H) ^ 2
 
 /--
+Receiver-compatible weighted-budget law.
+
+Choose the larger critical-time slack once, then weighted budget/gap data exist
+at arbitrarily large heights for every requested normalized cost.
+-/
+def CanonicalFaceCoreWeightedBudgetSlackCofinalEntropyGap : Prop :=
+  ∀ slack₀ : ℕ,
+    ∀ ε : ℝ, 0 < ε →
+      ∃ slack : ℕ, slack₀ ≤ slack ∧
+        ∀ H₀ : ℕ,
+          ∃ H : ℕ, H₀ ≤ H ∧ positiveFaceActive H ∧
+            ∃ B : FaceCoreBudget H, B.Admissible ∧
+              ∃ gap : ℝ, 0 < gap ∧
+                (∀ k : ZetaCriticalZeroUpToHeight (faceCoreHeight H) → ℤ,
+                  FaceCoreModeWithinWeightedBudget B k →
+                  FaceCoreQuarterCompatible k) ∧
+                (∀ k : ZetaCriticalZeroUpToHeight (faceCoreHeight H) → ℤ,
+                  FaceCoreModeWithinWeightedBudget B k →
+                  faceCoreLinearForm H k ≠ 0 →
+                  gap ≤ |faceCoreLinearForm H k|) ∧
+                faceWeightedBudgetApproximationCost B ≤
+                  ε * (faceLogScale H) ^ 2 ∧
+                faceCoreMass H *
+                    faceWeightedBudgetEntropyFactor B /
+                    (faceBlockY slack H * gap) ≤
+                  ε * (faceLogScale H) ^ 2
+
+/--
 Common-budget cofinal entropy-gap is a stronger special case of the weighted
 law after choosing B_s=M. The existing ChenFixedBudgetChoice supplies the
 approximation-cost choice theoremically.
