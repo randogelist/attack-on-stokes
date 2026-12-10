@@ -95,11 +95,35 @@ theorem ACTUAL_MONTGOMERY_FROM_EXACT_DINI_ENTROPY_WA07
 The stronger Dini/exponential-diagonal payload maps theoremically to the exact
 threshold payload.
 -/
+theorem diniDiagonal_to_exactDiniEntropy
+    (hRH : RiemannHypothesis)
+    (S : ActualWA07DiniDiagonalSupport hRH)
+    (W : ActualWA07DiniDiagonalResearchContent) :
+    ActualWA07ExactDiniEntropyResearchContent := by
+  let Z : CriticalZeroCountSupport :=
+    criticalZeroCountSupport_of_classicalPort S.zeroCountPort hRH
+  have hAsym : FaceCoreAsymptotics :=
+    criticalZeroSupport_to_faceCoreAsymptotics S.coreLimits Z
+  refine
+    { upper := ?_
+      face := ?_ }
+  · exact exactPairDini_iff_envelopeDini.mpr W.upper
+  · exact diagonalSmallDivisor_to_entropyGap
+      Z (faceCoreAsymptotics_to_chenLocalizationFits hAsym) W.face
+
+/-- Compatibility proposition name for the proved payload reduction. -/
 def DiniDiagonalToExactDiniEntropy
     (hRH : RiemannHypothesis)
     (S : ActualWA07DiniDiagonalSupport hRH) : Prop :=
   ActualWA07DiniDiagonalResearchContent →
     ActualWA07ExactDiniEntropyResearchContent
+
+theorem diniDiagonalToExactDiniEntropy
+    (hRH : RiemannHypothesis)
+    (S : ActualWA07DiniDiagonalSupport hRH) :
+    DiniDiagonalToExactDiniEntropy hRH S := by
+  intro W
+  exact diniDiagonal_to_exactDiniEntropy hRH S W
 
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
