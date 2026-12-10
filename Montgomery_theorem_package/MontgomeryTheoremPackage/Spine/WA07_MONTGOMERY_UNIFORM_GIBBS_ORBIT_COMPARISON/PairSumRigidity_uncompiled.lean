@@ -51,6 +51,33 @@ def PairEnergyExactMixingSplit : Prop :=
       upperFourthExactPairCollisionEnergy Y shell +
         upperFourthNonzeroPairMixingEnergy Y shell
 
+/-- The exact/mixing decomposition is finite algebra. -/
+theorem pairEnergyExactMixingSplit :
+    PairEnergyExactMixingSplit := by
+  intro Y shell
+  unfold upperFourthPairSumGramEnergy
+    upperFourthExactPairCollisionEnergy
+    upperFourthNonzeroPairMixingEnergy
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro P _
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro Q _
+  by_cases h :
+      upperFourthPairFrequency Y shell P =
+        upperFourthPairFrequency Y shell Q
+  · simp [h]
+    have hk :
+        upperFourthCellKernel Y
+          (upperFourthPairFrequency Y shell P -
+            upperFourthPairFrequency Y shell Q) = 1 := by
+      rw [h]
+      simp [upperFourthCellKernel]
+    rw [hk]
+    norm_num
+  · simp [h]
+
 /--
 Finite combinatorial target: under pair-sum rigidity, exact collisions are
 bounded by the safe complex Wick model 2 V^2.
@@ -104,6 +131,46 @@ def CriticalHighShellNonzeroPairMixingLawAt (η : ℝ) : Prop :=
 
 def CriticalHighShellNonzeroPairMixingFlexibleLaw : Prop :=
   ∃ η : ℝ, CriticalHighShellNonzeroPairMixingLawAt η
+
+/--
+Once exact collisions are rigid/Wick-bounded, only the nonzero-frequency
+mixing law is needed for the original centered pair-sum law.
+-/
+theorem nonzeroMixing_to_centeredPairSum
+    (hExact : PairSumRigidExactCollisionBound)
+    (hRig :
+      ∃ N : ℕ, ∀ Y shell : ℕ,
+        N ≤ Y →
+        upperFourthActive Y shell →
+        (upperFourthWaveletPacket Y shell).PairSumRigid)
+    {η : ℝ}
+    (hMix : CriticalHighShellNonzeroPairMixingLawAt η) :
+    CriticalHighShellCenteredPairSumLawAt η := by
+  rcases hMix with ⟨hη, C, hC, Nm, hMix⟩
+  rcases hRig with ⟨Nr, hRig⟩
+  refine ⟨hη, C, hC, max Nm Nr, ?_⟩
+  intro Y shell hY hActive
+  have hm := hMix Y shell ((le_max_left Nm Nr).trans hY) hActive
+  have hr := hRig Y shell ((le_max_right Nm Nr).trans hY) hActive
+  have he := hExact Y shell hr
+  have hs := pairEnergyExactMixingSplit Y shell
+  unfold upperFourthCenteredPairSumEnergy
+  rw [hs]
+  linarith
+
+/--
+Cross-sector consequence: if the logarithmic face small-divisor law supplies
+pair-sum rigidity, then the active upper research input may be reduced to the
+nonzero-frequency mixing law.
+-/
+theorem faceLI_and_nonzeroMixing_to_centeredPairSum
+    (hBridge : KroneckerFaceLIToUpperPairSumRigidity)
+    (hExact : PairSumRigidExactCollisionBound)
+    (hFace : CanonicalFaceKroneckerLogarithmicLI)
+    {η : ℝ}
+    (hMix : CriticalHighShellNonzeroPairMixingLawAt η) :
+    CriticalHighShellCenteredPairSumLawAt η :=
+  nonzeroMixing_to_centeredPairSum hExact (hBridge hFace) hMix
 
 end WA07_MONTGOMERY_UNIFORM_GIBBS_ORBIT_COMPARISON
 end Spine
