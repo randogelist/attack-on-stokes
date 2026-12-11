@@ -242,3 +242,12 @@ Ordinary individual-character GRH bounds do not close this estimate.
 A useful sufficient subtarget couples a q_m^(1/8+o(1)) energy bound
 with near-minimal primitive denominator recovery. BX-07 records the
 optimized geometric obstruction; WX-02 and WX-03 remain open.
+
+10. WX-01 / BX-08 packet status
+
+The abstract mixed-character direct-sum packet now has an exact
+Fourier/Parseval readout of the same regularized prime resolvent.
+Its algebraic readout requirement is closed on paper and classified
+as BX-08, awaiting Lean verification. This is a newly constructed
+packet, not a claim that an unrelated historical HVR packet has the
+same cell. Its growth estimate remains WX-02 and is open.
