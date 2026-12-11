@@ -1482,10 +1482,16 @@ A sufficient Montgomery-style route must control the actual
 Gauss-weighted cross-character pair kernel, equivalently the
 quadratic form b_j^*G_j(U)b_j.
 
-Activation policy:
-  CX-GDMRH is recorded as a candidate only. Do not silently add
-  it to the standing input package or remove WX-01B until the
-  user explicitly selects this conjectural admission.
+Selection / activation status:
+  The user has selected CX-GDMRH as the planned new conditional
+  input. It is included in the planned theorem assumption package,
+  but it remains an unproved conjecture, not a derived theorem.
+
+  For the direct conditional Strong-KGRH theorem, admitting
+  CX-GDMRH bypasses WX-01B.
+  For the stronger objective of deriving CX-GDMRH from the
+  pre-existing RH/AHVR/OZI inputs, WX-01B remains active.
+  Do not promote the assumption to an unconditional result.
 
 10.11. FINAL CX PACKAGE FOR THE SELECTED GDMRH ROUTE
 
