@@ -10,11 +10,18 @@ Observed branch head before this update: 93db894410ed3e9eac00d4af3b0d4ef19adc1c3
 0. TARGET AND EVIDENCE CONTRACT
 ======================================================================
 
-Primary target:
+Umbrella generalization:
 
   KGRH_STRONG_ALL:
     for every k>=1 and every L>=2, the KINGS prime Euler function
     has a holomorphic zero-free continuation to Omega={s:Re(s)>1/2}.
+
+ACTIVE TARGET:
+
+  ZETA7_IRRATIONALITY:
+    derive Irrational(zeta(7)) using only the k=3 factorial-cofinal
+    Strong-KGRH slice. The all-weight/all-modulus theorem is not
+    required for this target. See §10.12 for the merged LAX/CX chain.
 
 Frozen definitions:
 
