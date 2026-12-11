@@ -1027,43 +1027,56 @@ AX02  AHVRPNT_CHARACTERWISE_ADAPTER
 WX — MORE WORK, CREDIBLE PROJECT ROUTE
 --------------------------------------
 
-WX01  AHVR_QQRH_GP_TO_TWISTED_KINGS_TRANSFER
+WX01  AHVR_QQRH_GP_TO_PHASE_GRAM_NONCOLLAPSE
 
   Goal:
-    Derive a quantitative prime-phase correlation or Mellin trace
-    estimate from the existing AHVR/QQRH/GP machinery that is strong
-    enough to imply KGRH_STRONG on an unbounded factorial subfamily,
-    or supplies another independent sufficient phase-rigidity input.
+    Derive an independent quantitative lower bound for the normalized
+    KINGS phase-Gram determinant, strong enough to force
+      |S_{k,L,j}(X)| / pi_L(X) -> 0
+    on a cofinal factorial family, or to imply the strong KGRH continuation.
+
+  Required arithmetic phase:
+    exp(2*pi*i*zeta(2k+1)*Q_j(p)),
+    Q_j(p)=p^(3j-1)(p-1).
 
   Why WX:
-    The project already has characterwise prime estimates, Mellin
-    continuation interfaces, positive Gram structures, and resolvent
-    identities. The missing work is their alignment with
-      exp(2*pi*i*zeta(2k+1)*Q_k(p)).
-    This is a plausible project route, but no such transfer theorem is
-    currently established.
+    AHVRPNT supplies characterwise prime estimates and Mellin
+    continuation; QQRH/HVR supplies positive resolvent structure; GP
+    supplies the positive Mellin Gram carrier. The missing theorem is
+    their mixed additive-phase estimate. The existing project register
+    explicitly warns that characterwise estimates alone do not provide
+    this mixed bound. No target-equivalent irrationality statement may
+    be used as an input.
 
-WX02  GP_UPSF_SECOND_ORDER_INTERTWINER
-
-  Goal:
-    Construct an explicit isometric/intertwining identification between
-    the GP Mellin prime receiver and the existing OZI_UPSF_MASTER_ISOMETRY
-    second-order receiver block.
-
-  Boundary:
-    This is structural integration. It is not needed for the
-    factorial-modulus denominator contradiction.
-
-WX03  COFINAL_FACTORIAL_STRONG_TRANSFER
+WX02  GP_UPSF_SECOND_ORDER_GRAM_MATCH
 
   Goal:
-    Reduce a prospective RH/GRH/AHVR analytic estimate to an unbounded
-    set of factorial moduli for each fixed k, rather than all moduli
-    or a uniform-in-L theorem.
+    Identify the exact GP prime-frame Gram kernel
+      Phi_k(2*pi*zeta(2k+1)*(Q_j(p)-Q_j(q)))
+    with the Gram kernel of the existing OZI_UPSF_MASTER_ISOMETRY
+    second-order receiver, or prove a source-faithful asymptotic
+    intertwining identity.
+
+  The abstract Gram reconstruction lemma is now BX12. The remaining
+  WX content is the concrete kernel identity in the frozen project
+  source spaces; matching ranks or positivity alone is insufficient.
+
+WX03  KINGS_NEG_FDSP2_PHASE_PACKET_LOCALIZATION
+
+  Goal:
+    Construct the exact source-space map that places the adjacent-degree
+    FDSP2 phase packet
+      D_{3j,k}(p;0)-D_{3j-1,k}(p;0)=Q_j(p)Z_k
+    into the OZI_UPSF analysis operator with the canonical prime weights
+    and progression projections.
+
+  The finite 2x2 phase-Gram determinant identity and the abstract
+  master-isometry cross-term lemma are BX14 and BX15. The concrete
+  source-space embedding and its exact normalization remain open.
 
   Boundary:
-    Cofinality is the required output. No uniform PNT-AP estimate in L
-    is needed for the rationality contradiction.
+    The frozen OZI_UPSF_MASTER_ISOMETRY is not redefined. Its schematic
+    graded form does not by itself establish this localization.
 
 CX — EXPLICITLY PERMITTED CONJECTURAL INPUTS
 --------------------------------------------
@@ -1280,4 +1293,224 @@ permitted in a future Lean realization. All CX inputs must remain
 explicit theorem arguments or explicitly approved project assumptions.
 
 END OF CLASSIFICATION REGISTER
+======================================================================
+
+
+======================================================================
+17. WX WORK BATCH 1 — COMPLETED PAPER REDUCTIONS
+======================================================================
+
+This batch closes exact reduction lemmas. It does NOT claim that the
+remaining AHVR/QQRH/GP phase estimate or the concrete UPSF source-space
+identification has been established.
+
+BX11  COFINAL_FACTORIAL_DIVISIBILITY_SELECTION
+----------------------------------------------
+
+Let J be an unbounded subset of {2,3,...}. Then
+
+  forall q >= 1, exists j in J, q | j!.
+
+Proof:
+  Since J is unbounded, choose j in J with j >= max(2,q).
+  Since q is one of the factors in j!, q | j!.
+
+Consequently, if for each fixed k the weak or strong KGRH endpoint
+holds on any unbounded set J_k of factorial indices, then every
+possible rational denominator q is detected by some admissible
+factorial modulus. No estimate uniform in L is required: after q and
+j are selected, the prime number theorem in arithmetic progressions
+is used only for that one fixed modulus L=j!.
+
+This closes the cofinal-selection part previously listed as WX03.
+The analytic problem of producing the unbounded set J_k is not closed;
+it is part of WX01.
+
+BX12  GRAM_EQUALITY_GIVES_UNIQUE_ISOMETRIC_INTERTWINER
+-----------------------------------------------------
+
+Let I be an index set, H_1,H_2 Hilbert spaces, and let
+(u_i)_{i in I} subset H_1, (v_i)_{i in I} subset H_2 satisfy
+
+  <u_i,u_j>_{H_1} = <v_i,v_j>_{H_2}
+  for every i,j in I.
+
+Then there is a unique surjective linear isometry
+
+  U : closure(span{u_i}) -> closure(span{v_i})
+
+such that U(u_i)=v_i for every i.
+
+Proof:
+  On finite linear combinations define
+    U(sum_i c_i u_i) := sum_i c_i v_i.
+  Equality of Gram kernels gives equality of the squared norms of
+  corresponding finite sums. In particular, a zero representation
+  on the left maps to zero on the right, so U is well-defined.
+  The same identity proves that U preserves norms and inner products.
+  It extends uniquely by continuity to the closed span. Its range
+  contains the dense span of the v_i and is closed because U is an
+  isometry from a complete space; hence it is onto.
+
+Application to the GP prime frame:
+  u_p(x)=x^(2*pi*i*zeta(2k+1)*Q_j(p)) in L^2(mu_k), with
+  Gram kernel
+    Phi_k(2*pi*zeta(2k+1)*(Q_j(p)-Q_j(q))).
+
+  If the OZI_UPSF second-order source supplies vectors v_p with
+  exactly this kernel, BX12 constructs the unique intertwiner.
+  BX12 does not assert that the concrete v_p already exist; that
+  identification is WX02/WX03.
+
+BX13  PROGRESSION_PHASE_LOCALIZATION_TO_KGRH_WEAK
+-------------------------------------------------
+
+Fix k,j,L and b>=1. Put
+
+  a_p := exp(2*pi*i*b*zeta(2k+1)*Q_j(p)),
+  S(X) := sum_{p<=X, p=1 (mod L)} a_p,
+  A(X) := sum_{p<=X, p=1 (mod L)} (log p) a_p.
+
+Assume the progression localization
+
+  S(X) = o(pi(X;L,1)).
+
+By the fixed-modulus PNT-AP,
+
+  pi(X;L,1) ~ X/(phi(L)*log X),
+
+so S(X)=o(X/log X). Summation by parts gives
+
+  A(X) = S(X)*log X - integral_2^X S(t)/t dt + O(1) = o(X).
+
+For sigma>1, the corresponding weighted Dirichlet series satisfies
+
+  sum_{p=1 (mod L)} (log p) a_p p^(-sigma)
+    = sigma * integral_2^infinity A(t)t^(-sigma-1)dt.
+
+Since A(t)=o(t), split the integral at a fixed T. The finite initial
+part vanishes after multiplication by sigma-1. On the tail, for any
+epsilon>0 choose T with |A(t)|<=epsilon*t; hence
+
+  limsup_{sigma downarrow 1}
+    (sigma-1) * |
+      sum_{p=1 (mod L)} (log p) a_p p^(-sigma)
+    | <= epsilon.
+
+Letting epsilon down to zero proves
+
+  lim_{sigma downarrow 1}
+    (sigma-1)*phi(L)*
+    sum_{p=1 (mod L)} (log p) a_p p^(-sigma) = 0.
+
+For b=1 and j=k this is KGRH_WEAK(k,L). Thus a prime-phase
+localization estimate is a sufficient route to the weak KGRH endpoint.
+
+The estimate S(X)=o(pi(X;L,1)) is itself target-equivalent on an
+unbounded factorial family: irrationality implies it by the
+Rhin/Vinogradov prime-polynomial theorem, while rationality forces
+S(X)/pi(X;L,1)=1 whenever the denominator divides L. Therefore
+BX13 is a transfer lemma, not a proof of the localization estimate.
+
+BX14  ADJACENT-DEGREE KINGS PHASE-GRAM IDENTITY
+------------------------------------------------
+
+Put Z_k=zeta(2k+1), D_{r,k}(p;0)=p^r Z_k (mod 1), and
+
+  Q_j(p)=p^(3j)-p^(3j-1)=p^(3j-1)(p-1).
+
+Then the exact adjacent-degree identity is
+
+  D_{3j,k}(p;0)-D_{3j-1,k}(p;0)=Q_j(p)Z_k (mod 1).
+
+For any finite prime set P and nonnegative weights w_p, define
+
+  W := sum_{p in P} w_p,
+  S := sum_{p in P} w_p exp(2*pi*i*Q_j(p)Z_k),
+
+  u_p := sqrt(w_p) exp(2*pi*i*D_{3j-1,k}(p;0)),
+  v_p := sqrt(w_p) exp(2*pi*i*D_{3j,k}(p;0)).
+
+The two-vector Gram matrix is
+
+  G = [[W, conjugate(S)], [S, W]],
+
+so
+
+  det(G)/W^2 = 1 - |S/W|^2
+  whenever W>0.
+
+Therefore
+
+  det(G)/W^2 -> 1
+  iff
+  S/W -> 0.
+
+For P={p<=X : p=1 mod L} and w_p=1, S/W is exactly the
+normalized KINGS progression phase average in BX13.
+
+The identity is exact and does not provide the lower bound
+det(G)/W^2 -> 1. Positivity only gives det(G)>=0, equivalently
+|S/W|<=1. An independent noncollapse/lower-bound estimate is WX01.
+
+BX15  MASTER-ISOMETRY CROSS-GRAM LOCALIZATION
+---------------------------------------------
+
+Let K=C e_0 orthogonally direct-summed with a Hilbert space H_1.
+For each scale X let A_X:K->G_X be bounded, and suppose
+
+  A_X^* A_X -> I_K strongly as X tends to infinity.
+
+For any fixed unit vector h in H_1,
+
+  <A_X e_0, A_X h>
+    = <e_0, A_X^*A_X h>
+    -> <e_0,h> = 0.
+
+If a separately established exact coefficient identity identifies
+this cross-Gram entry with a normalized prime-phase average, then
+that average tends to zero. For a countable family of such unit
+vectors h_m and positive summable weights lambda_m, the bound
+|<A_X e_0,A_X h_m>|<=1 and dominated convergence give the
+corresponding weighted OZI limit.
+
+This is the exact abstract compression mechanism. It does not assert
+that the KINGS phase vectors have already been identified with
+vectors in the frozen OZI_UPSF source space. That concrete
+identification remains WX03.
+
+======================================================================
+18. UPDATED WX / BX FRONTIER AFTER WORK BATCH 1
+======================================================================
+
+PROMOTED TO BX:
+  * WX03 cofinal-selection subproblem -> BX11;
+  * abstract GP/UPSF Gram reconstruction -> BX12;
+  * progression phase localization -> weak KGRH transfer -> BX13;
+  * exact adjacent-degree KINGS phase-Gram identity -> BX14;
+  * strong master-isometry cross-Gram consequence -> BX15.
+
+STILL WX:
+  WX01:
+    Derive the independent phase-Gram noncollapse estimate from
+    AHVR/QQRH/GP or another project-native source, without assuming
+    odd-zeta irrationality or the target-equivalent weak KGRH condition.
+
+  WX02:
+    Prove exact Gram-kernel equality or an admissible asymptotic
+    intertwining between the GP Mellin prime frame and the actual
+    OZI_UPSF second-order receiver.
+
+  WX03:
+    Construct the concrete KINGS NEG/FDSP2 phase-packet embedding
+    into the frozen OZI_UPSF master analysis operator, with exact
+    source-space coordinates, progression projections, and weights.
+
+The previous generic cofinal-factorial reduction is no longer an
+independent WX. Its exact mathematical content is BX11. Producing the
+analytic estimates on an unbounded factorial family remains WX01.
+
+No endpoint in this batch has a Lean declaration, native work pass,
+final certification, database admission, or publication claim.
+
 ======================================================================
