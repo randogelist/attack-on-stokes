@@ -1250,3 +1250,221 @@ the stronger explicit AX_UNIVERSAL_DEDEKIND_RH admission, the
 characterwise continuation is available, but WX-02 remains open.
 No Lean execution, worker assignment, or native evidence promotion
 is claimed by this supplement.
+
+11. CX EXTENSION: FLAT-CHARACTER HVR CANCELLATION AND DENOMINATOR COMPRESSION
+
+Purpose:
+  Add an explicit conjectural closure package for WX-02/WX-03.
+  The conjectures are uniform analytic/arithmetic estimates on the
+  actual mixed prime-resolvent family. They do not assume zeta(7)
+  irrationality and do not state the final conclusion.
+
+11.1 Exact family and mixed energy
+
+For coprime integers (a,q)=1, q>=2, define
+
+  e_q(a n)=exp(2 pi i a n/q),
+  c_q(a)=mu(q)/phi(q),
+
+and the regularized prime-power Dirichlet series
+
+  R_(q,a)(s)
+    = sum_(ell>=1) Lambda(ell)e_q(a ell)ell^(-s)
+      - c_q(a)/(s-1),
+
+initially for Re(s)>1.
+
+Let Gamma_R={s: |s-1|=R}, R=1/4, with normalized angular
+measure. For each Dirichlet character chi mod q, define the
+regularized character resolvent
+
+  Z_(q,chi)(s)
+    = -L'(s,chi)/L(s,chi)
+      - 1_(chi principal)/(s-1),
+
+with the exact imprimitive Euler correction U_(q,a)(s) retained.
+Let
+
+  g_(q,a)(chi)
+    = phi(q)^(-1) sum_(u in (Z/qZ)^* )
+         e_q(a u) conjugate(chi(u)).
+
+Then the finite Fourier decomposition is
+
+  R_(q,a)
+    = sum_(chi mod q) g_(q,a)(chi) Z_(q,chi) + U_(q,a).
+
+Parseval gives
+
+  sum_chi |g_(q,a)(chi)|^2=1.
+
+Define the direct-sum synthesis operator
+
+  T_(q): C^(characters mod q) x C -> L^2(Gamma_R),
+
+  T_(q)(c,d)=sum_chi c_chi Z_(q,chi)|Gamma_R
+               + d U_(q,a)|Gamma_R,
+
+and v_(q,a)=((g_(q,a)(chi))_chi,1). The exact mixed energy is
+
+  E_(q,a)=||T_(q)v_(q,a)||_2^2
+         =<T_(q)^*T_(q)v_(q,a),v_(q,a)>
+         =||R_(q,a)||_(L^2(Gamma_R))^2.
+
+This is the actual quadratic form. It must not be replaced by the
+trace of T^*T or by the unweighted sum of all individual character
+norms.
+
+11.2 CX-05: FLAT-CHARACTER MIXED HVR ENERGY CONJECTURE
+
+For every epsilon>0 there exists C_epsilon such that for every
+sufficiently large q and every a coprime to q, the exact mixed
+resolvent above, under the explicitly admitted Dirichlet GRH
+continuation, satisfies
+
+  BOX:
+  E_(q,a) <= C_epsilon q^(1/8+epsilon).
+
+Equivalently, for the actual rational determinant sequence
+(q_m,a_m),
+
+  E_m <= q_m^(1/8+o(1)).
+
+This is a flat-Fourier-vector second-moment conjecture. Its content is
+cancellation in the specific character combination selected by the
+additive phase e_q(a u). It is stronger than individual-character
+GRH bounds and is not implied by Parseval alone.
+
+The uniform-in-a,q formulation is deliberately stronger than the
+single sequence required for zeta(7). It prevents the conjecture
+from being tailored to the unknown irrationality conclusion.
+
+11.3 CX-06: NEAR-MINIMAL PRIMITIVE DENOMINATOR COMPRESSION
+
+For the existing determinant approximants r_(2^m), put
+
+  delta_m = h_m(r_(2^m)-zeta(7)),
+
+  h_m=floor(sqrt(m))!,
+  delta_m != 0,
+
+and write the exact rational phase
+
+  h_m r_(2^m)=a_m/q_m
+
+in lowest terms.
+
+For some fixed kappa<4/x_*, where x_*>1 solves
+log(x_*)=1+1/x_*, conjecture that
+
+  BOX:
+  log q_m
+    <= kappa log(1/|delta_m|)
+       + o(log(1/|delta_m|)).
+
+This is a primitive denominator/content conjecture for the actual
+rational determinant sequence. It is not a bound for an arbitrary
+clearing denominator. It requires the reduced denominator q_m,
+after all common content has been removed.
+
+11.4 CX-07: OPTIONAL DIRECT COUPLED ENERGY-DENOMINATOR FORM
+
+A single weaker-to-state but more directly targeted alternative is
+to admit, for the actual sequence,
+
+  limsup_m log(1+E_m)/log(1/|delta_m|)
+      < 1/(2x_*).
+
+This is exactly the subcritical mixed-energy estimate needed by the
+optimized three-circle obstruction. It can replace CX-05 and CX-06
+as one combined conjectural input, but it hides the two separate
+mechanisms (flat-character cancellation and primitive denominator
+compression).
+
+CX-07 must be treated as a direct analytic conjecture, not as a
+theorem derived from GRH. CX-05 + CX-06 are preferable when the
+project wants the arithmetic and analytic mechanisms separately
+auditable.
+
+11.5 CONDITIONAL CLOSURE THEOREM
+
+Let x_*>1 solve log(x_*)=1+1/x_*. Assume:
+
+  (i) CX-01: Dirichlet GRH for all characters modulo q_m, supplying
+      the required holomorphic continuation of the exact R_m;
+
+  (ii) CX-05: E_m <= q_m^(1/8+o(1));
+
+  (iii) CX-06: log q_m <= kappa log(1/|delta_m|)+o(log(1/|delta_m|))
+        for some kappa<4/x_*.
+
+Then
+
+  log(1+E_m)
+    <= (1/8+o(1)) log q_m
+    <= (kappa/8+o(1)) log(1/|delta_m|).
+
+Since kappa/8 < 1/(2x_*), this contradicts the optimized
+three-circle rationality obstruction
+
+  zeta(7) rational
+    ==> liminf_m log(1+E_m)/log(1/|delta_m|)
+          >= 1/(2x_*).
+
+Therefore
+
+  BOX:
+  CX-01 AND CX-05 AND CX-06
+    ==> Irrational(zeta(7)).
+
+Alternatively,
+
+  CX-01 AND CX-07
+    ==> Irrational(zeta(7)).
+
+These are explicit conditional theorems. Neither CX-05 nor CX-06
+is proved here. The assumptions are not equivalent to the conclusion:
+they concern a uniform mixed-resolvent energy and the primitive
+denominator of a pre-existing rational approximant sequence.
+
+11.6 WHY ORDINARY GRH DOES NOT CLOSE CX-05
+
+The standard individual-character estimate on the fixed compact
+circle gives, at best by the direct Parseval/Cauchy argument,
+
+  E_(q,a) <= C q log^2(q+2),
+
+up to harmless changes in the logarithmic exponent and the
+imprimitive correction. This is far above q^(1/8+o(1)).
+
+A direct additive-twist estimate may improve the exponent, but the
+required 1/8 energy exponent is a genuinely stronger flat-vector
+mean-square statement. It must be proved using cancellation among
+the character resolvents with the exact Fourier coefficients
+g_(q,a), not by bounding each coordinate separately.
+
+Likewise the standard lower bound q_m >= |delta_m|^(-1)/B follows
+from rationality of zeta(7), but it gives no upper bound for q_m.
+CX-06 is therefore a real arithmetic compression assumption.
+
+11.7 CLASSIFICATION EFFECT
+
+  WX-02 remains the research task of proving the mixed energy bound.
+  WX-03 remains the research task of proving primitive denominator
+  compression.
+
+  CX-05 and CX-06 are optional explicit conjectural admissions that
+  jointly replace those two work obligations in a conditional proof.
+  CX-07 is a one-line combined alternative.
+
+  CX-01 remains the Dirichlet GRH input. The project's stronger
+  AX_UNIVERSAL_DEDEKIND_RH admission can supply its zero-location
+  component, but it does not supply CX-05 or CX-06.
+
+  BX-07 is the optimized geometric obstruction.
+  BX-08 is the exact mixed-character packet readout.
+  Neither is promoted to native Lean verification by these conjectures.
+
+The active WX count is unchanged: WX-02 through WX-06 remain five
+open research endpoints. CX-05/CX-06/CX-07 are alternate assumptions,
+not proofs and not reclassifications of the WX tasks.
