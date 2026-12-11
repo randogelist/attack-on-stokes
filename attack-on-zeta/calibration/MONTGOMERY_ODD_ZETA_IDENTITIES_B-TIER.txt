@@ -19,6 +19,7 @@ MZ-06    BX         Montgomery critical comparison for the GP Hermite–Mellin f
 MZ-07    AX         Adjacent Euler–Hankel and prime-carry arithmetic tests
 MZ-08    BX         Single-scale Pearson denominator and constant minor
 MZ-09    BX         Quarter-grid residual-denominator interval (conditional on its donor)
+MZ-10    BX         Cofinal strong KGRH excludes every odd-zeta denominator (CX03)
 
 1. The same zeta value in three coordinates (MZ-01)
 
@@ -431,6 +432,56 @@ Quarter-grid construction, Sections 6-9
 https://chatgpt.com/library?file_id=libfile_8128fd61fecc8191866d0e06ee4d8724&account_id=personal
 Montgomery critical LCM, Li_35 through Li_42
 https://chatgpt.com/library?file_id=libfile_2f5de80a7aa48191bdaaf4cf7dc75ab5&account_id=personal
+
+9. Cofinal strong KGRH implies irrationality (MZ-10)
+
+Set z_k=ζ(2k+1), e(t)=exp(2πit) and Q_k(n)=n^(3k−1)(n−1).
+For Re(s)>1 define
+  K_(k,L)(s) = exp(φ(L) Σ_{p prime, p≡1 mod L} e(z_k Q_k(p)) p^(−s)),
+  D_(k,L)(s) = −K'_(k,L)(s)/K_(k,L)(s).
+The frozen CX03 of ODD_ZETA_SERIOUS_CANDIDATE asserts that for every
+k≥1 and J≥2 there exists j≥J for which K_(k,j!) continues holomorphically
+and without zeros to Re(s)>1/2. For ζ(7), k=3 and Q_3(p)=p^8(p−1).
+
+Suppose z_k=a/q. Choose such a j≥max(q,2) and then fix L=j!.
+Every prime p≡1 mod L has q|Q_k(p), so every phase equals 1.
+The fixed-modulus PNT in the progression 1 mod L gives
+  lim_{σ↓1}(σ−1)D_(k,L)(σ)=1.
+CX03 makes −K'/K holomorphic at 1, giving limit 0 for the very same L.
+This proves the implication. It uses no estimate uniform in L.
+
+A direct pole identity gives a weaker sufficient hypothesis. On the
+rational-denominator progression, Euler products and character
+orthogonality give exactly, initially on Re(s)>1,
+  K_(k,L)(s) = exp(−H_L(s)) ∏_{χ mod L} L(s,χ),
+  H_L(s) = Σ_{χ mod L} Σ_{p∤L} Σ_{m≥2} χ(p)^m/(m p^(ms)).
+For fixed L the correction converges absolutely and locally uniformly on
+Re(s)>1/2. At 1 the principal L-function has a simple pole, and each
+nonprincipal L-function is nonzero by the classical Dirichlet theorem.
+Hence K itself has a simple pole with positive residue (it is positive
+for real σ>1). Even boundedness along one real sequence σ↓1 for each
+L in a family covering every denominator by divisibility suffices for
+exclusion. This weakens what is needed for the proof without changing
+the frozen definition of strong KGRH.
+
+The weak endpoint is lim_(σ↓1)(σ−1)D_(k,L)(σ)=0. For irrational z_k,
+Rhin's prime-polynomial equidistribution applied after the finite Fourier
+projection to the progression gives this endpoint for every fixed L
+by partial summation. Thus the weak cofinal criterion is equivalent
+to irrationality; the converse to strong KGRH is not obtained.
+One fixed modulus such as 8 covers q|8 in the divisibility step.
+For example α=1/16 gives phases +1 and −1 on the two classes 1 and
+9 mod 16 inside 1 mod 8, for every k. Their equal prime densities
+give weak residue 0 at L=8 even though α is rational.
+
+Conditional proof chain: CX03 -> BX10 -> BX01 in the frozen dossier.
+For this implication with CX03 admitted, there are 0 open paper steps.
+Deriving CX03 from the Weil finite-field RH plus universal Dedekind RH
+remains open. The latter asserts critical-line zeros for the Dedekind
+zeta function of every number field. Neither is used in the proof above.
+No native verification is asserted for MZ-10.
+Source: attack-on-zeta-odd/ODD_ZETA_SERIOUS_CANDIDATE/B-Tier.txt,
+§§1–2.4 and §16.
 
 Evidence and register scope
 The GP and Euler identities have their own repository source records.

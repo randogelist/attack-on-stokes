@@ -683,8 +683,11 @@ analytic admission for that twisted object. It is not needed for the
 mixed HVR Route H and does not follow merely from Dedekind RH for
 Q(zeta_8).
 
-Do not add CX-04 to the minimal ζ(7) closure package unless the
-KINGS route is actually used.
+The all-modulus alternative is CX03 of ODD_ZETA_SERIOUS_CANDIDATE.
+At k=3, cofinal strong KGRH on factorial moduli implies ζ(7) irrational
+directly by the contradiction at s=1. See MZ-10 in the Montgomery and
+odd-zeta identity register. This uses a different modulus quantifier
+from CX-04 and is independent of the mixed HVR route.
 
 
 CX-05. OPTIONAL EQUALITY INPUTS FOR TWO-SHELL ROUTE P
