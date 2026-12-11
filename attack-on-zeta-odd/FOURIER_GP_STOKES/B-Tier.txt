@@ -1888,8 +1888,8 @@ WX:
   for k>=2; leading-saddle cancellation or a different family is needed.
   The preferred route is WX07: target isolation through the
   degree-complete 26-direction polynomial multiplier family. Exact
-  modular full-row-rank certificates hold for odd r=3,...,47; uniform
-  rank remains open. The sharp denominator budget and leading saddle
+  modular full-row-rank certificates hold at n=1 for odd r=3,...,47;
+  general-n rank along an unbounded sequence remains open. The sharp denominator budget and leading saddle
   comparison leave a candidate margin above 5.9r, subject to the
   remaining complex contour certificates. Cofactor height, target
   p-adic nonvanishing, the GP/Jordan Smith intertwiner and Hilbert-
