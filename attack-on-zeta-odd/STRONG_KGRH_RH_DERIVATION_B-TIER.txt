@@ -892,15 +892,16 @@ normalization R_X(d,b')=(M_X N)^(-1/2) times the same sum,
 the right side is sqrt(M_X) times the corresponding shell
 contraction.
 
-For prime q, the constant additive shell is the principal
-multiplicative coefficient
+For prime q, the constant additive coefficient and the
+principal multiplicative coefficient are related by
 
-  r_(k,q)(a)=phi(q)^(-1)sum_(u in G_q)e_q(aQ_k(u)),
+  fhat_(q,a)(0)=q^(-1)sum_(u in G_q)e_q(aQ_k(u)),
+  r_(k,q)(a)=(q/phi(q))fhat_(q,a)(0).
 
-which is O_k(q^(-1/2)) by the finite-field Weil bound when
-q>3k and a not zero mod q. For composite q, the nonunit
-frequencies are not discarded: they are retained in their
-proper divisor shells.
+The principal coefficient is O_k(q^(-1/2)) by the
+finite-field Weil bound when q>3k and a not zero mod q.
+For composite q, the nonunit frequencies are not discarded:
+they are retained in their proper divisor shells.
 
 This closes the finite-dimensional source-coordinate change:
 OZI additive Fourier shells <-> the exact AHVRPNT multiplicative
