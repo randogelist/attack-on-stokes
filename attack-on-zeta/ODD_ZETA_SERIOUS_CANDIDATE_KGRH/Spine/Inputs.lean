@@ -122,9 +122,10 @@ theorem progressionPrimePartialSums_tendsto_atTop
       (fun N : ℕ => ∑ n ∈ Finset.range N,
         progressionPrimeWeight L n / (n : ℝ))
       atTop atTop := by
-  apply (not_summable_iff_tendsto_nat_atTop_of_nonneg ?_).mp
-  · exact progressionPrimeWeights_notSummable L hL
-  · intro n
-    exact div_nonneg (progressionPrimeWeight_nonneg L n) (Nat.cast_nonneg n)
+  exact
+    (not_summable_iff_tendsto_nat_atTop_of_nonneg
+      (fun n => div_nonneg (progressionPrimeWeight_nonneg L n)
+        (Nat.cast_nonneg n))).mp
+      (progressionPrimeWeights_notSummable L hL)
 
 end AttackOnZetaSeriousCandidateKGRH
