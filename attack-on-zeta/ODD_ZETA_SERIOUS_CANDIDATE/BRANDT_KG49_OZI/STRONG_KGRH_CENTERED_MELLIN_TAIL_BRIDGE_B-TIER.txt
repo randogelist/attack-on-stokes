@@ -237,6 +237,51 @@ source record. Do not invent them or silently identify the
 dyadic shells with the frozen Ramanujan shells.
 
 ======================================================================
+4A. FROZEN OZI SOURCE MODEL AND CONDUCTOR FIREWALL
+======================================================================
+
+The recovered OZI second-order shell model is
+
+  U_S(n)=sum_(q in S) mu(q)c_q(n)/phi(q),
+  W_(S,H)(n)=sum_(h=1)^H U_S(n+h),
+  Y_H(n)=sum_(h=1)^H (Lambda(n+h)-1),
+  F_L(n)=L/phi(L)1_(gcd(n,L)=1)-1
+        =sum_(q|L,q>1)mu(q)c_q(n)/phi(q).
+
+The frozen source record also states explicitly that the formulas
+for S_X, W_(X,H), and R_(X,H,T), and the prime-to-Ramanujan
+coefficient map, are not recovered. It does not identify the
+NEG/FDSP2 phase dispersion with W_(S,H), Y_H, or the actual
+second-order receiver. Therefore the candidate dyadic map from
+Section 2 cannot yet be identified with the frozen H_2 map.
+
+Conductor firewall:
+  The rational conductors q_j are chosen prime with q_j not
+  dividing L. Then p==1 mod L does not force p==1 mod q_j;
+  CRT/PNT-AP leaves the q_j unit residues available.
+  If q_j divided L, the progression would collapse to the
+  identity residue modulo q_j and the Gauss-vector source
+  would degenerate. The coprimality condition is essential.
+
+The exact finite mixed receiver BX-OS18-AC is
+
+  C_(X,H,L;k,j)=<z_(X,L),y_(X,H)>
+    =N_(X,L)^(-1/2)
+      sum_(h=1)^H sum_(p in P_(X,L))
+        (chi_p-m_(X,L))Lambda(p+h).
+
+For fixed H,L, BX-OS18-AD proves
+
+  |C_(X,H,L;k,j)|/||y_(X,H)||_2=O_(H,L)(1/log X).
+
+This is a genuine unconditional decorrelation statement, but it
+is not the centered KGRH discrepancy
+  A_(q,a,L)(X)-r_(q,a)X.
+The shifted von Mangoldt window Lambda(p+h) and the rational
+Mellin cross-measure Lambda(n)f_(q,a,L)(n)n^(-3) are distinct
+objects. Their source-faithful intertwiner is still required.
+
+======================================================================
 5. REFINED WX-01B CONTRACT
 ======================================================================
 
