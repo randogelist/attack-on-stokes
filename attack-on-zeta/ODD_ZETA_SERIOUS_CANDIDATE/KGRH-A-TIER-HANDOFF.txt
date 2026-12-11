@@ -13,11 +13,19 @@ explicit Complex tsum, complex continuity and finite-sum continuity imports. Lat
 Current immutable request kgrh-odd-zeta-20261211-05 was published to
 randogelist/test/main; publication state is SUBMITTED only.
 Request 05 later states are UNKNOWN; no polling performed.
-Classification: one-CX conditional source candidate; A-Tierability ready
-on paper. The BX10 logarithmic-derivative bridge is proved internally
-in LogDerivative.lean from Mathlib's LSeries derivative theorem.
-No external BX10 provider argument remains in the public theorem types.
-Native compilation and kernel verification of the latest source remain pending.
+Classification: downstream KGRH-cofinal arithmetic receiver; its
+paper implication is A-Tierability ready. The BX10 logarithmic-derivative
+bridge is proved internally in LogDerivative.lean from Mathlib's LSeries
+derivative theorem. No external BX10 provider argument remains in the
+public theorem types. Native compilation and kernel verification of the
+latest source remain pending.
+
+The active B-Tier target is now zeta(7) under the merged
+LAX-RH01 + LAX-GDMRH-7-COFINAL + CX-AHVR01 + CX-AHVRPNT01 package.
+This handoff's existing public theorem still assumes
+KGRHStrongCofinalSeven directly; the upstream GDMRH-to-KGRH wrapper
+is specified in the appended merged-route section but is not yet
+encoded in Lean source.
 
 WORKING BRANCH: main
 PACKAGE ROOT: attack-on-zeta
