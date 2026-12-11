@@ -417,6 +417,11 @@ Using the character identity,
       exp(2 pi i Q_k(p) zeta(2k+1))
       [1 + chi_{-4}(p) + chi_8(p) + chi_{-8}(p)].
 
+For the exponential twist Z_(k,8), termwise differentiation on
+Re(s)>1 gives the exact logarithmic-derivative relation
+
+  D_(k,8)(s) = -Z'_(k,8)(s)/Z_(k,8)(s).
+
 Thus the exact prime progression in the KINGS L=8 branch is the
 completely split Frobenius fibre of Q(zeta_8).
 
@@ -433,13 +438,18 @@ prime fibre and its character resolution.
 
 5.1 KGRH boundary
 
-The project's KGRH is the selected strong zero-free continuation
-condition for the KINGS prime-twist object, with the canonical
-holomorphic zero-free region Re(s)>1/2.
+The project's KGRH is the selected strong condition that the canonical
+KINGS twist Z_(k,L)(s) admits a holomorphic zero-free continuation to
+Re(s)>1/2. Its logarithmic derivative
 
-KGRH for D_(k,8) is not a consequence of the ordinary Dedekind
-factorization or of zero-location for the untwisted Dirichlet L-factors.
-The additive phase is additional analytic content.
+  D_(k,L)(s) = -Z'_(k,L)(s)/Z_(k,L)(s)
+
+is the corresponding derivative object wherever this continuation
+is defined.
+
+KGRH for the canonical L=8 twist Z_(k,8) is not a consequence of the
+ordinary Dedekind factorization or of zero-location for the untwisted
+Dirichlet L-factors. The additive phase is additional analytic content.
 
 The standing universal Dedekind-RH admission may be used for the
 untwisted factors, with its exact scope stated. It must not be used to
@@ -1230,22 +1240,22 @@ Relevant existing project material:
   ../../README.md
     KINGS theorem scope, source status, and existing work receipt.
 
-  ../../../../Links/Li_02_GP_HVR/B-Tier.txt
+  ../../Links/Li_02_GP_HVR/B-Tier.txt
     GP/HVR companion identity package.
 
-  ../../../../../../attack-on-zeta-odd/B-Tier.txt
+  ../../../../attack-on-zeta-odd/B-Tier.txt
     Existing zeta(7) conditional AHVRPNT/GP/HVR circle. Its mixed
     HVR readout remains an explicit open input.
 
-  ../../../../../../sieg-und-heil/GP_HVR_RIB.json
+  ../../../../sieg-und-heil/GP_HVR_RIB.json
     Existing GP-HVR moment-rib classification; prepared/unverified.
 
-  ../../../../../../attack-on-zeta/calibration/ZETA3_AHVR_HVR_GP_ARITHMETIC_CROSS_INFERENCE.md
+  ../../../../attack-on-zeta/calibration/ZETA3_AHVR_HVR_GP_ARITHMETIC_CROSS_INFERENCE.md
     Existing AHVR/HVR/GP arithmetic cross-inference and its denominator
     and lattice-content obstruction.
 
-  ../../../../../../CI_WORKFLOW.md
-  ../../../../../../ci/workflow.json
+  ../../../../CI_WORKFLOW.md
+  ../../../../ci/workflow.json
     Current native E work-check contract. No work was submitted here.
 
 The new dossier is additive. It does not change:
