@@ -13,32 +13,29 @@ namespace AttackOnZetaSeriousCandidateKGRH
 theorem primeTerm_continuous (L n : ℕ) :
     Continuous (fun sigma : ℝ => primeTerm L n sigma) := by
   by_cases hn : n = 0
-  · simp [primeTerm, hn]
+  · subst n
+    simp [primeTerm, progressionPrimeWeight]
   · have hnpos : 0 < (n : ℝ) := by
       exact_mod_cast Nat.pos_of_ne_zero hn
     have hpow : Continuous (fun sigma : ℝ => (n : ℝ) ^ sigma) :=
       continuous_iff_continuousAt.mpr fun sigma =>
         Real.continuousAt_const_rpow hnpos.ne'
-    simp only [primeTerm, if_neg hn]
+    change Continuous (fun sigma : ℝ =>
+      progressionPrimeWeight L n / (n : ℝ) ^ sigma)
     exact continuous_const.div hpow
       (fun sigma => (Real.rpow_pos_of_pos hnpos sigma).ne')
 
 /-- The real prime Dirichlet term is nonnegative. -/
 theorem primeTerm_nonneg (L n : ℕ) (sigma : ℝ) :
     0 ≤ primeTerm L n sigma := by
-  by_cases hn : n = 0
-  · simp [primeTerm, hn]
-  · simp only [primeTerm, if_neg hn]
-    exact div_nonneg (progressionPrimeWeight_nonneg L n)
-      (Real.rpow_nonneg (Nat.cast_nonneg n) sigma)
+  exact div_nonneg (progressionPrimeWeight_nonneg L n)
+    (Real.rpow_nonneg (Nat.cast_nonneg n) sigma)
 
 /-- At exponent one, the finite Dirichlet terms are the prime harmonic weights. -/
 theorem primeTerm_one (L n : ℕ) :
     primeTerm L n 1 =
       progressionPrimeWeight L n / (n : ℝ) := by
-  by_cases hn : n = 0
-  · simp [primeTerm, hn, progressionPrimeWeight]
-  · simp [primeTerm, hn, Real.rpow_one]
+  simp [primeTerm, Real.rpow_one]
 
 /-- A zero-free holomorphic KGRH continuation has an analytic logarithmic derivative. -/
 theorem logDerivative_analyticAt {k L : ℕ}
