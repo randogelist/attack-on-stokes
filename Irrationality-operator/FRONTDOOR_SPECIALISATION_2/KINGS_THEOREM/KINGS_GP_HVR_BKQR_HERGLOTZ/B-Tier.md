@@ -216,3 +216,7 @@ No compiler assignment, local Lean/Lake/kernel audit, request submission,
 or polling. Formal work should first reuse the pinned FDSP2 definitions,
 then implement KH01–KH06 in an opt-in companion module; KH07 remains an
 interface construction and must preserve the separate AHVR obligations.
+
+## GP quaternionic cyclotomic companion
+
+The extensive B-Tier cross-inference is recorded in [GP_QUATERNIONIC_CYCLOTOMIC_B_TIER.txt](GP_QUATERNIONIC_CYCLOTOMIC_B_TIER.txt). It connects the three sech-GP endpoint channels to the quadratic characters of Q(zeta_8), the Dedekind zeta factorization, the KINGS L=8 split-prime fibre, the split-prime OZI criterion, and the prime-ideal heat operator. It keeps the continuous sech-GP measure distinct from the existing discrete FDSP_2/KINGS measure, and separates exact identities from the conditional Dedekind-RH consequence and open KGRH/arithmetic transfers. Source-only B-Tier; no native verification or evidence promotion is claimed.
