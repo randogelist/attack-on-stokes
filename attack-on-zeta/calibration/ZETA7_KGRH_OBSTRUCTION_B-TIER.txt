@@ -1,0 +1,188 @@
+ZETA(7). OBSTRUCTIONS TO STRONG KGRH ON THE SIX-POWER TOWER
+B-Tier | attack-on-stokes/main | 11 December 2026
+
+Scope. Let Q(x)=x^8(x−1), e(u)=exp(2πiu), and α=ζ(7) modulo one.
+For fixed L≥2 define in Re s>1
+ K_L(s;α)=exp(φ(L) Σ_{p≡1 (mod L)} e(αQ(p))p^(−s)),
+ D_L(s;α)=−K'_L/K_L=φ(L) Σ_{p≡1 (mod L)} log(p)e(αQ(p))p^(−s).
+Sums over p here are over primes. Strong KGRH for the slice means
+holomorphic nonvanishing continuation of K_L to Re s>1/2. It implies
+holomorphy of D_L there and boundedness of D_L on a real interval at 1.
+The project uses the slices L=6^t at unbounded t as one provider
+for the irrationality consequence. The full factorial-cofinal and
+all-modulus formulations have different quantifiers.
+
+Register
+ AX. MZ-10 to MZ-12: the prime logarithmic derivative, pole obstruction,
+     vertical-compactness construction, and complete local sums.
+ BX. Arithmetic necessary condition: on Dirichlet GRH, a strong slice
+     at L=6^t precludes restricted approximation exponent >18 at 5.
+ BX. Unconditional boundary obstruction on a dense Gδ set of irrational
+     phases, compatible with the project's almost-everywhere upper bound.
+ CX. In section 2 only, Dirichlet GRH for primitive characters with
+     conductors dividing L·5^h for h≥2. The statement assumes their
+     nontrivial zeros have real part 1/2. This is supplied by the
+     standing universal Dedekind RH via cyclotomic factorization.
+ WX. At the specific coefficient ζ(7), the phase-matched local
+     boundedness required by MZ-11 remains open. None of the
+     obstruction tests is known here to fire at that coefficient.
+
+1. Existing project criterion and its scope
+
+If α=a/b is rational, then for every sufficiently large j, b|j! and
+all the phases on p≡1 mod j! equal one. The normalized real-axis
+residue lim_{u↓0}u D_{j!}(1+u;α) equals 1 by the ordinary PNT in a
+fixed progression. MZ-12 further proves that for all large t the
+normalized residue is nonzero even on L=6^t. The proof uses CRT
+and the complete sums for Q at good prime powers. In contrast, for
+irrational α, prime-polynomial equidistribution in a fixed progression
+and partial summation give lim_{u↓0}u D_L(1+u;α)=0. Thus the vanishing
+residue on an unbounded six-power tower detects irrationality exactly.
+Analytic continuation across 1 demands more.
+
+In particular, for the actual α, the sufficient obstruction to an
+individual strong slice is
+                     limsup_{u↓0}|D_L(1+u;α)|=∞ .
+To obstruct the unbounded six-power provider this way, such failure
+must hold on every sufficiently large t. One failed level alone does
+not settle the cofinal claim. This real-axis test is one-sided: a
+bounded ray does not prove analytic continuation in a half-plane.
+
+2. A restricted Diophantine obstruction (conditional on Dirichlet GRH)
+
+Fix L=6^t, t≥1. Suppose D_L(s;α) continues holomorphically to Re s>1/2.
+Then for every η>0 there are only finitely many reduced fractions
+a/q, q=5^h, h≥2, with
+                   0<|α−a/q| ≤ q^(−18−η).
+Equivalently, infinitely many such fractions for one η>0 contradict
+the continuation for EVERY fixed L=6^t under the stated GRH. A strong
+KGRH slice would therefore give this restricted irrationality-measure
+bound. No unrestricted irrationality exponent is asserted.
+
+Proof. Write β=a/q, d=9. For p in the progression let the prime weight
+include φ(L) log p. Put P_β(x)=φ(L)Σ_{p≤x,p≡1 mod L} log p e(βQ(p)).
+Its normalized mean r over the reduced classes mod Lq has magnitude
+      |r|=sqrt(q)/φ(q)=(5/4)q^(−1/2).
+Indeed CRT removes the fixed L progression. Modulo 5, Q' has exactly
+one critical unit 8/9, with Q'' a unit there. For even h=2m, summing
+the inner translations by 5^m leaves the unique critical residue mod
+5^m and gives magnitude 5^m. For odd h=2m+1, the inner translations
+by 5^(m+1) leave that critical residue mod 5^m; the remaining quadratic
+Gauss sum has magnitude sqrt(5), giving 5^(m+1/2). See MZ-12.
+
+GRH is used for the uniform rational-phase estimate
+          P_β(x)=r x+O_L(sqrt(qx) log²(2Lqx)),    x≥2.          (1)
+Expand the weight φ(L)1_{u≡1 mod L}e(βQ(u)) on the reduced classes
+mod Lq in Dirichlet characters with normalized counting measure.
+Its coefficient at the principal character is r. By Parseval the
+sum of squares of the coefficients is φ(L), and their absolute sum
+is O_L(sqrt q). Apply the usual GRH explicit formula in the form
+ψ(x,χ)=1_{principal}x+O(sqrt(x)log²(2Lqx)) for each character.
+Removing higher prime powers and the finitely many omitted primes
+preserves (1). By partial summation (s−1)D_L(s;β) is holomorphic on
+Re s>1/2, takes value r at 1, and is O_{L,C}(sqrt q log²(2q)) on
+every fixed compact C there. This follows directly by integrating the
+error in (1) against s x^(−s−1); the main term has residue r.
+
+Suppose that |δ|=|α−β|≤q^(−μ) infinitely often, with μ>2d. Take
+A>2 sufficiently close to 2 that Ad<μ and A(d+1/2)<μ+1. Put N=q^A.
+In a fixed rectangle γ≤Re s≤1+a, |Im s|≤T, where 1/2<γ<1 and a>0,
+let H_N(s) be the partial sum through N of D_L(s;α)−D_L(s;β).
+For f_s(x)=(e(δQ(x))−1)x^(−s), the bounds on [1,N] are
+ |f_s(x)|≪|δ|x^(d−γ),   |f'_s(x)|≪_C|δ|x^(d−γ−1).
+Writing H_N as a Stieltjes integral against P_β and applying (1)
+by partial summation gives
+ |H_N| ≪_C |δ| ( |r|N^(d+1−γ) +sqrt(q)N^(d+1/2−γ)log²(2LqN) ).
+The first summand is O(sqrt q) by A(d+1/2)<μ+1. The second is
+O(sqrt(q)log²(2q)) by Ad<μ. All constants are uniform on the chosen
+rectangle, which is held fixed as q→∞.
+
+Set G=(s−1)(D_L(s;α)−D_L(s;β)−H_N(s)). It is holomorphic throughout
+the rectangle, G(1)=−r, and its modulus there is O_C(sqrt(q)log²(2q)).
+On the right edge, Re s=1+a, it is the tail of an absolutely convergent
+difference times s−1, hence |G|≪_C N^(−a) by Chebyshev and partial
+summation. Denote by w_T the harmonic measure of this edge at 1.
+The two-constants inequality applied to log|G| yields
+          |r| ≪_C q^((1−w_T)/2−A a w_T) log²(2q).
+As T→∞, w_T tends to (1−γ)/(1+a−γ), the harmonic measure in the
+infinite strip (the strip Dirichlet solution is linear in Re s).
+Choose γ close enough to 1/2 and then a large enough that
+A>1/(1−γ)+1/(2a). The limiting exponent is then strictly below
+−1/2. Choose T large and FIX it; the same strict inequality persists.
+This contradicts |r|=(5/4)q^(−1/2) for arbitrarily large q.
+No vertical growth assumption on D_L(s;α) was used. The result uses
+the full half-plane continuation and does not follow from a bound on
+the real ray alone by this argument.
+
+For example, the irrational number α*=Σ_{j≥2}5^(−j!) has reduced
+partial sums of denominator q_j=5^(j!) and errors at most
+2 q_j^(−(j+1)). Under the same Dirichlet GRH, no strong six-power
+slice can hold at α*. This verifies the arithmetic test on a specified
+phase. The threshold 18 is a necessary bound obtained here; optimality
+and the equality case are unresolved.
+
+3. Unconditional obstruction even for irrational phases
+
+For any fixed L and prime ℓ coprime to L, the normalized residue at
+a reduced rational β=a/ℓ is
+ (1/(ℓ−1)) Σ_{v in (Z/ℓZ)^×} e(aQ(v)/ℓ).
+It never vanishes: otherwise the integer polynomial counting these
+ℓ−1 roots would vanish at a primitive ℓth root, and divisibility by
+the cyclotomic polynomial would force ℓ to divide its value ℓ−1 at 1.
+Such fractions are dense as ℓ varies. For each fixed u>0 the series
+D_L(1+u;α) is continuous in the real coefficient α by absolute uniform
+convergence. For every integer n≥1 the set
+   union_{0<u<1/n} {α : |D_L(1+u;α)|>n}
+is open and dense, since each rational just exhibited belongs to it.
+By Baire, intersecting over n and all integers L≥2 and then removing
+the rationals gives a dense Gδ set of irrational α. Every such α has
+unbounded D_L along the ray at 1 for every L, while its normalized
+residue vanishes for every fixed L by section 1. In particular there
+are such phases in every neighborhood of ζ(7).
+
+For these irrational phases even phase-matched vertical compactness
+itself fails, without invoking RH. A locally bounded phase-matched
+sequence would, by Montel and its Euler-product limit on Re s>1,
+give K_L a holomorphic continuation near 1 after division by the
+holomorphic nonvanishing higher-prime-power correction (MZ-11).
+A zero of order m there would give lim u D_L(1+u)=−m; the limit is
+zero, hence K_L would be nonzero at 1 and D_L locally bounded.
+This contradicts the exhibited divergence. This assertion for a
+dense family gives no membership decision for ζ(7).
+
+The metric statement points in a different direction. The frequencies
+Q(p) are distinct. Integrating |P_α(x)|² over α mod 1 thus gives
+O_L(x log x) by orthogonality. For almost every α this implies the
+finite integrated energy in MZ-11 for every positive rational margin,
+by Tonelli. The Mellin integral and exponentiation give strong
+continuation for almost every α. Neither the almost-everywhere result
+nor the dense exceptional set identifies the prescribed coefficient.
+
+4. Target-specific status
+
+The determinant-selected residues in GRH-Exceptional-Phase-B-Tier.txt
+give a separate test for irrationality alone. Rationality forces the
+selected a_m into E(q_m,X_m) eventually, whereas GRH controls its
+relative size by O((m+1)/512^m). Membership of a deterministic a_m is
+a separate statement. Even proving cofinal escape there would not
+by itself prove strong KGRH. The fixed Bernoulli–Hankel denominator
+obstruction likewise applies to its own integer polynomials.
+
+The selected strong-KGRH construction uses the same phase-matching
+heights on every compact of Re s>1/2. MZ-11 and ζ(7) WX-10 give
+one-sided RR and conditioned Dedekind area-moment estimates as two
+possible providers. No such input is admitted to derive the boundary
+counterexamples. None of the results here disproves strong KGRH for
+the actual ζ(7) phase. These are B-Tier deductions without a native
+Lean verification.
+
+Sources
+  MONTGOMERY_ODD_ZETA_IDENTITIES_B-TIER.txt, MZ-10 through MZ-12.
+  attack-on-zeta-odd/Zeta7Spine/ZETA7_ANALYTICAL_AX_WX_CX_BX_B_TIER.txt, §§15–16.
+  attack-on-zeta-odd/GRH-Exceptional-Phase-B-Tier.txt, §§4–6.
+  ODD_ZETA_SERIOUS_CANDIDATE_WX04_KINGS_VERTICAL_COMPACTNESS.txt,
+  §§1–7, 18–21, 36–37.
+
+Active scope: deriving the strong weight-seven slices from cyclotomic
+RH by phase-matched compactness. WX-10 is the single open parent here.
+Remaining WX endpoints: 1

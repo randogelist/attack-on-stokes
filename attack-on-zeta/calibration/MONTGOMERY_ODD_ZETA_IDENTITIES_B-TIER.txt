@@ -33,6 +33,7 @@ MZ-20    AX         Earlier weight-seven determinant identities and exact finite
 MZ-21    BX         Weight-seven Farey exclusion through 10^5017, with exact replay
 MZ-22    BX         Exact quadratic decay of the original weight-seven Gram determinant
 MZ-23    BX         Primitive denominator growth rules out this weight-seven smallness criterion
+MZ-24    BX         Strong KGRH obstruction from good prime-power approximations at weight seven
 
 1. The same zeta value in three coordinates (MZ-01)
 
@@ -962,6 +963,24 @@ Dossier: ZETA7_BERNOULLI_HANKEL_MONTGOMERY_B-TIER.txt
 Arithmetic proof: release_o_primitive_denominator_lower_bound.txt
 Block certificates: release_o_local_blocks.py
 Finite checks: release_o_bernoulli_hankel.py and release_o_wilson_scan.cpp.
+
+17. Testing the strength of the weight-seven continuation (MZ-24)
+
+For Q(x)=x^8(x−1) and L=6^t fixed, assume Dirichlet GRH at conductors
+dividing L·5^h for h≥2. Holomorphic continuation of the actual D_L(s;α)
+throughout Re(s)>1/2 implies that for each η>0 there are only finitely
+many reduced a/q, q=5^h, satisfying 0<|α−a/q|<=q^(−18−η).
+The proof uses the MZ-12 rational residue of absolute size (5/4)/sqrt(q),
+a GRH rational-phase estimate, and a finite-rectangle comparison after
+subtracting the initial prime sum. Constants may depend on fixed L.
+An infinite sequence of such approximations to ζ(7) would obstruct
+every six-power slice. Its existence for the actual value is open.
+
+Unconditionally, a dense Gδ set of irrational phases has zero normalized
+Abel residue but unbounded D_L(1+u;α) as u decreases to zero on every
+fixed progression. The boundary test can therefore distinguish strong
+KGRH from mere irrationality. The chosen value still requires an
+individual estimate. See ZETA7_KGRH_OBSTRUCTION_B-TIER.txt.
 
 Evidence and register scope
 The GP and Euler identities have their own repository source records.

@@ -2022,6 +2022,18 @@ CX-09R and CX-09P are alternative sufficient moment admissions.
 No equivalence between them is asserted. Neither follows from
 Dedekind RH alone in the inspected derivations.
 
+15.5a. Necessary arithmetic test for WX-10 (MZ-24)
+
+On Dirichlet GRH for conductors dividing 6^t·5^h (h>=2), a strong
+weight-seven slice at L=6^t would rule out infinitely many reduced
+approximations 0<|zeta(7)−a/q|<=q^(−18−eta) with q=5^h for any eta>0.
+Thus one such infinite sequence would obstruct every fixed six-power
+slice and, under the cyclotomic RH input, its phase-matched compactness
+provider. The occurrence of such a sequence at zeta(7) is unresolved.
+A dense G-delta of irrational phases already fails real-axis boundedness
+of D at 1 unconditionally. These are one-sided obstructions.
+Proof: attack-on-zeta/calibration/ZETA7_KGRH_OBSTRUCTION_B-TIER.txt.
+
 15.6. What the existing RH-based project inputs do and do not supply
 
   AX_UNIVERSAL_DEDEKIND_RH:
