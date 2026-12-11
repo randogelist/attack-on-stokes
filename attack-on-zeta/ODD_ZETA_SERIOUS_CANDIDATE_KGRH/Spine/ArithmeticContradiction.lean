@@ -5,6 +5,8 @@ import Mathlib.Data.Nat.Factorial.Basic
 set_option autoImplicit false
 noncomputable section
 
+open Set Filter Topology
+
 namespace AttackOnZetaSeriousCandidateKGRH
 
 /-- Continuity of each fixed finite prime sum at the exponent-one boundary. -/
