@@ -6,6 +6,8 @@
 
 ## Files
 
+- `ARITHMETIC_RESULTS.txt` — arithmetic-only extraction: exact modular certificate, Brandt lattice and Gram bounds, KG49/KG50 identities, denominator contradictions, and explicitly conditional KGRH consequences.
+
 - `ODD_ZETA_FOURIER_OZI_KGRH_AX_WX_CX_BX_B_TIER_v1.29.txt` — consolidated B-Tier dossier, including the earlier v1.27 body and the current Brandt/KG49 continuation.
 - `HANDOUT.txt` — concise mathematical handout.
 - `PREINDEX_DELTA.txt` — endpoint names, dependencies, and proof-status classification.
