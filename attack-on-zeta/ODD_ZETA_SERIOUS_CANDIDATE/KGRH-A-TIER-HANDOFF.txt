@@ -146,9 +146,10 @@ Lake registration:
 
 Public theorems:
   AttackOnZetaSeriousCandidateKGRH.ODD_ZETA_SERIOUS_CANDIDATE_PUBLIC
-    (all odd weights; global cofinal KGRH plus global BX10 provider);
+    (all odd weights; the sole conjectural argument is KGRHStrongCofinal);
   AttackOnZetaSeriousCandidateKGRH.ZETA7_KGRH_CONDITIONAL_PUBLIC
-    (zeta(7) only; k=3 cofinal KGRH slice plus k=3 BX10 provider).
+    (zeta(7) only; the sole conjectural argument is KGRHStrongCofinalSeven).
+Neither theorem has an external BX10 provider argument.
 
 The zeta(7)-only declaration uses the weaker exact assumption
 KGRHStrongCofinalSeven, not the global all-k KGRH package. The global
@@ -166,13 +167,19 @@ EVIDENCE / WORKER BINDING
 -------------------------
 
   KGRH-specific Lean source: PREPARED; static readback only.
-  Latest source commit: 9fa3df296574727297ebc7efb1c3acc732b91865.
+  Latest KGRH source edit: 722fdd24c40083ae9ce4b498b343b701f244ca65.
+  Repository main HEAD observed during this A-Tier attempt: d448446b31beaa01c05121eaad6d1d6bacd2518d.
   Added the zeta(7)-only theorem with the minimal k=3 KGRH slice.
   Current zeta(7) public argument:
     KGRHStrongCofinalSeven only.
   BX10 is proved internally in LogDerivative.lean; no BX10 binder
   remains in the public theorem.
-  A-Tierability ready on paper; A-Tier execution not yet started.
+  A-Tierability ready on paper; source has not passed native compilation.
+  Provider runtime status at pin 286f544daf68c3dbb0aba5f3493f105d92157d78:
+    production runtime = NOT_IMPLEMENTED_OR_VERIFIED;
+    actual_registered_workers = null;
+    direct_remote_assistant_connected = false.
+  No authenticated KGRH worker assignment or request exists.
   KGRH-specific compile request: NONE.
   Worker assignment for this new target: NONE.
   Native compilation/kernel audit: NOT RUN.
