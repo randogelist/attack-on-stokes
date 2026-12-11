@@ -173,9 +173,8 @@ theorem rational_value_contradicts_strong_slice
   linarith
 
 /--
-The zeta(7)-only specialization. It uses only the k=3 cofinal KGRH slice
-and the corresponding k=3 BX10 provider family, rather than the stronger
-all-weight packages.
+The zeta(7)-only specialization. It uses only the k=3 cofinal KGRH
+slice; the logarithmic-derivative bridge is proved internally.
 -/ 
 theorem zeta7_irrational_of_KGRHStrongCofinalSeven
     (CX03 : KGRHStrongCofinalSeven) :
