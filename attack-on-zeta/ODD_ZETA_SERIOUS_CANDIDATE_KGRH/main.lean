@@ -26,10 +26,9 @@ theorem ODD_ZETA_SERIOUS_CANDIDATE_PUBLIC
 
 /-- The selected zeta(7) theorem with only the k=3 cofinal KGRH slice. -/
 theorem ZETA7_KGRH_CONDITIONAL_PUBLIC
-    (CX03_7 : KGRHStrongCofinalSeven)
-    (BX10_7 : BX10SevenFamily) :
+    (CX03_7 : KGRHStrongCofinalSeven) :
     Irrational (AttackOnZeta.oddZeta 3) :=
-  zeta7_irrational_of_KGRHStrongCofinalSeven CX03_7 BX10_7
+  zeta7_irrational_of_KGRHStrongCofinalSeven CX03_7
 
 #check ZETA7_KGRH_CONDITIONAL_PUBLIC
 #print axioms ZETA7_KGRH_CONDITIONAL_PUBLIC
