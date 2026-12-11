@@ -3555,3 +3555,73 @@ Evidence status: source prepared and statically read back; no Lean/Lake
 or kernel execution is claimed. Native verification remains pending.
 
 ======================================================================
+
+======================================================================
+35. RH-DERIVATION OF STRONG KGRH — ACTIVE SEPARATE TARGET
+======================================================================
+
+A separate target-specific dossier has been created:
+
+  attack-on-zeta-odd/STRONG_KGRH_RH_DERIVATION_B-TIER.txt
+
+Its target is the full frozen KGRH_STRONG family:
+  for every k>=1 and every L>=2,
+  K_(k,L) has a holomorphic zero-free continuation to Re(s)>1/2.
+
+Selected strategy:
+  derive Strong KGRH from the existing Universal Dedekind RH,
+  FULL_AHVR/AHVRPNT, QQRH, RR/Herglotz and GP/UPSF interfaces.
+  Do not assume KGRH_STRONG, KGRH_WEAK, odd-zeta irrationality,
+  or a target-equivalent endpoint.
+
+Paper-closed components:
+  AX-01 Universal Dedekind RH -> fixed-modulus primitive Dirichlet GRH.
+  AX-02 Kronecker prime-phase realization.
+  AX-03 Cyclotomic Euler-factor limit and zero-free correction.
+  AX-04 Dedekind RH + KINGS vertical compactness -> Strong KGRH.
+  AX-05 Strong KGRH iff holomorphic logarithmic derivative.
+  AX-06 Square-root prime discrepancy -> Strong KGRH.
+  AX-07 Uniform centered archimedean/imprimitive corrections.
+
+Critical remaining endpoint:
+  WX-01 KGRH_RH_MIXED_DIRECTIONAL_COMPACTNESS.
+
+For rational approximants a_j/q_j -> zeta(2k+1), the exact
+selected centered zero-resolvent is
+
+  R_j(s)=sum_(eta mod L)sum_(psi mod q_j)
+          b_(a_j,psi) R_(eta psi)(s),
+
+and its directional Gram energy is
+
+  b_j^* G_j(U) b_j
+    = integral_U |R_j(s)|^2 dA(s).
+
+The required estimate is
+  sup_j b_j^*G_j(U)b_j <= C_(k,L,U)
+for every relatively compact U in Re(s)>1/2.
+
+The existing characterwise AHVRPNT estimates have constants that
+may depend on the character. Universal Dedekind RH gives zero
+location but not this mixed direction bound. QQRH is an ordinary
+zeta zero-location package. GP positivity gives no upper bound in
+the selected direction. The OZI_UPSF master isometry has not yet
+been identified with the KINGS second-order receiver.
+
+The fixed-field phase-conditioned moment route is an alternative
+formulation; its PC-RH-MOMENT input is not currently derived from
+the existing admissions.
+
+A-Tierability for full RH-derived Strong KGRH:
+  NOT READY — WX-01 remains active.
+
+The direct one-CX theorem
+  KGRHStrongCofinalSeven -> Irrational(zeta(7))
+remains a separate conditional consequence. It is not evidence
+that Strong KGRH has been derived from RH.
+
+No Lean execution, native worker assignment, kernel verification,
+or evidence promotion is claimed for this new target.
+
+======================================================================
+
