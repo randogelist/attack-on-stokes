@@ -1,0 +1,467 @@
+NSE_AXIOMATIC_MULTIVERSE
+B-TIER DERIVATION AND ENDPOINT REGISTER
+2026-12-11 | main | prepared on-paper mathematics; not Lean-certified
+
+MASTER THEOREM: NAM19 — ARITHMETIC_EXHAUSTION_THEOREM
+Scope: unforced incompressible, mean-free, periodic NSE in every finite
+dimension n >= 2, positive viscosity. Unit viscosity and the 2*pi-periodic
+torus are used in the verifier. No unconditional global regularity, singularity,
+independence, Euclidean transfer, fixed-law MMSM closure, or compiled evidence
+is claimed. This is a separate deterministic B-Tier result, not a Change to
+the frozen MMSM_ALL_DIMENSIONS_BOTH_DOMAINS goal.
+
+0. STATEMENT AND PROJECT INTERFACES
+
+There is a single primitive recursive predicate V(n,m,c) with values 0 or 1
+such that for n >= 2 and m >= 1,
+
+  R(n,m) <=> exists c in N, V(n,m,c)=1,                       (A)
+  R(n)   <=> forall m>=1, exists c in N, V(n,m,c)=1,           (B)
+
+where s=n+2, K(n,m) is the closed radius-m ball of mean-free solenoidal
+H^(s+1)(T^n) regarded as a compact subset of H^s, R(n,m) means every datum
+in K(n,m) has a unique strong H^s solution on an interval extending strictly
+past m, and R(n) is global smooth-data regularity. All data and solutions
+in this theorem are real. This is an upper arithmetical classification
+(Sigma^0_1 for R(n,m), Pi^0_2 for R(n)), not a hardness result.
+
+Prior project interface:
+A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md, section on finite certificate
+machines, records a proposition-level CertificateContract and explicitly
+leaves recursive machine semantics and the verifier to be supplied.
+The present derivation supplies a concrete periodic Fourier-polynomial
+verifier on paper, without claiming that the existing Lean interface
+has been discharged in the kernel.
+A_TIER/DIMENSION_DOMAIN_ASSEMBLY_IDENTITIES.md, section 12, treats the
+ordinary domain equivalence as conditional on both obstruction transfers.
+Those transfers are not assumed or proved here.
+README.md and PROJECT_GOAL.txt distinguish pointwise regularity, physical
+zero defect under a fixed law, and selected GGH full measure. Preserve all
+three distinctions.
+
+External mathematical precedents (not novelty claims):
+T. Tao, A quantitative formulation of the global regularity problem for the
+periodic Navier-Stokes equation, Dynamics of PDE 4 (2007), 293–302,
+https://arxiv.org/abs/0710.1604 .
+C. Morosi and L. Pizzocchero, On approximate solutions of the incompressible
+Euler and Navier-Stokes equations, Nonlinear Analysis 75 (2012), 2209–2235,
+https://arxiv.org/abs/1104.3832 , DOI 10.1016/j.na.2011.10.020.
+The first establishes qualitative/quantitative periodic equivalence in
+dimension three; the second develops Sobolev a posteriori control of
+approximate solutions on tori. The explicit verifier below is derived
+independently from elementary Sobolev bounds and standard local theory.
+
+1. NAM09 — EMPORER PRIME-COORDINATE FOUNDATION
+
+Let p_j be the j-th prime, G_n=<p_1,...,p_n> in Q_{>0}^times, with
+v(prod_j p_j^k_j)=k in Z^n. Unique factorization makes v a group isomorphism.
+Use normalized Haar measure on (R/2*pi Z)^n and Fourier coefficients u_k.
+Define <k>=(1+|k|^2)^(1/2). The H^r norm is
+  ||u||_r^2 = sum_k <k>^(2r) |u_k|^2 .
+For real solenoidal mean-free fields:
+  u_0=0, u_-k=conj(u_k), k dot u_k=0.
+Relabel u_{v(g)} as a_g. The same conditions, every Fourier Sobolev norm,
+rapid decay, and the convolution product transfer exactly. The topology
+uses v(g), not the ordinary real absolute value of g.
+
+With viscosity 1 and P_k=I-kk^T/|k|^2 for k !=0,
+  d a_g/dt = -|v(g)|^2 a_g
+       - i P_{v(g)} sum_{h l = g}(a_h dot v(l)) a_l.
+The g=1 coefficient stays zero: the spatial average of div(u tensor u)
+vanishes. Thus the Fourier and prime-labelled periodic dynamics are
+conjugate. The finite-prime hierarchy is
+  G_1 subset G_2 subset ... subset Q_{>0}^times
+  union_n G_n = Q_{>0}^times = direct_sum_{p prime} Z .
+All of this follows from unique factorization. It does not involve the prime
+number theorem, RH, or a conjecture on prime gaps. Changing the distinct
+prime generators only relabels the system. The analogous Fréchet space
+isomorphisms involving R^n, even when established, do not conjugate the PDE
+without separate operator and nonlinear dynamics transfer.
+
+2. STANDARD LOCAL ANALYTICAL INTERFACE
+
+Use the Leray-projected equation
+  u_t = Delta u - P div(u tensor u).
+On H^s, s=n+2, the usual local theory supplies a unique continuous H^s
+mild solution on a maximal interval, smooth at positive times, with the
+continuation alternative: a finite maximal endpoint forces the H^s norm
+to be unbounded. Here and below smoothness includes time derivatives on
+positive-time compact subintervals; smooth data give smoothness at time 0.
+
+For clarity, the interface follows from the H^s product estimate in section 3:
+||P div(f tensor g)||_(s-1) <= B_n ||f||_s ||g||_s,
+and the heat bound H^(s-1) -> H^s of size C(1+t^(-1/2)). The Duhamel map
+is a contraction on a short ball of C([0,h],H^s) because its integral
+factor is O(h+sqrt(h)); h may be chosen using only an H^s radius. It gives
+local continuous dependence and a lifespan bounded below on bounded
+H^s sets. Repeating the construction proves continuation and uniqueness.
+Positive-time smoothing follows by restarting away from zero and using the
+heat bound H^(r-1) -> H^(r+alpha) of size C(1+t^(-(1+alpha)/2))
+for 0<alpha<1, with the same algebra estimate for r>n/2. Iterate on
+successively shorter positive-time windows to obtain arbitrary spatial
+regularity, and then use the equation for temporal regularity. For smooth
+data, persistence at t=0 follows by the higher-norm local estimates and
+uniqueness. Equivalently one can use standard Sobolev NSE local theory
+as this interface. The norm estimates below may be integrated from
+positive times and extended to time zero by H^s continuity.
+
+A regularity theorem for all smooth data implies global H^s regularity
+of every H^(s+1) datum: use local existence, choose a positive time before
+the local endpoint, and apply the smooth-data theorem to the smoothed datum.
+Conversely all smooth data belong to H^(s+1), so exhausting these balls and
+horizons recovers the smooth-data theorem. For viscosity nu>0, the
+correspondence u_nu(t,x)=nu*u_1(nu*t,x) transports all data and all times.
+A constant spatial mean can be removed by Galilean translation. No
+space-domain transfer is used.
+
+3. NAM14 — EXPLICIT RATIONAL STABILITY CERTIFICATE
+
+Let s=n+2 and
+  B = 2^s (1+2*3^n),  W_k=(1+|k|^2).
+For scalar, vector, and tensor-valued Fourier convolution with Euclidean
+or Frobenius pointwise norms, the weight inequality
+  <j+l>^s <= 2^(s-1)(<j>^s+<l>^s)
+and Young's convolution inequality give the H^s algebra estimate with
+constant 2^s (sum_k W_k^(-s))^(1/2).
+For nonzero k, group by j=||k||_infinity>=1. The j-shell has at most
+(2j+1)^n<=3^n j^n points and W_k^(-s)<=j^(-2s). Since
+sum_{j>=1} j^(n-2s) <= 2 by integral comparison,
+  sum_k W_k^(-s) <= 1+2*3^n .
+Hence the chosen integer B is a conservative valid bound:
+  ||f tensor g||_s <= B ||f||_s ||g||_s .
+The contraction of P_k and |k|<=<k> also imply
+  ||P div F||_(s-1) <= ||F||_s .
+
+Let U(t,x) be a finite Fourier sum with coefficients in Q(i)[t],
+no zero mode, exact Hermitian symmetry and exact solenoidality.
+Set R_U=U_t-Delta U+P div(U tensor U). For a specified horizon m,
+suppose the bounds ||U||_s<=M and ||R_U||_(s-1)<=delta are verified
+throughout [0,m], with M a positive integer and delta>0 rational.
+
+For the exact H^s solution u from datum a, let w=u-U, y=||w||_s^2.
+Then
+  w_t=Delta w - P div(U tensor w+w tensor U+w tensor w) - R_U.
+The mean-free dissipation is
+  ||grad w||_s^2=sum_{k!=0}|k|^2 W_k^s |w_k|^2
+                 >= (1/2)||w||_(s+1)^2 .
+The H^s dual pairing is bounded by the product of H^(s+1)
+and H^(s-1) norms. Put A=||w||_(s+1) and
+  D=B(2M+sqrt(y))*sqrt(y)+delta.
+It follows that
+  y' <= -A^2+2 A D <= D^2 .
+On y<=1, use (b+d)^2<=2b^2+2d^2 to obtain
+  y' <= 2 B^2(2M+1)^2 y + 2 delta^2
+      <= L y + 4 delta^2,
+  L=4 B^2(2M+1)^2 .
+Therefore, on the bootstrap interval,
+  y(t) <= exp(Lt)(y(0)+4 t delta^2).
+For 0<epsilon<=1 dyadic, the following entirely rational strict inequality
+implies y(t)<1 on [0,m] whenever ||a-U(0)||_s<=epsilon:
+  4^(m L) (epsilon^2 + 4 m delta^2) < 1 .                  (C)
+Indeed exp(Lt)<=4^(mL); strictness closes the first-exit bootstrap.
+If the maximal lifespan ended at or before m, the bound
+||u||_s<=M+1 before that endpoint would contradict continuation.
+Thus the solution exists beyond m. This argument also treats the case
+where the datum lies on the boundary of the closed epsilon ball.
+No numerical computation or asymptotic inequality with unspecified
+constants is needed by the verifier.
+
+4. NAM14 CONTINUED — EXPLICIT FINITE RATIONAL NET
+
+Fix n,m, epsilon=2^(-r) for a nonnegative integer r. Construct
+  J=ceil(4m/epsilon), Q=(2J+1)^n, W=1+n J^2,
+  D=ceil(8 n Q W^(s+1)/epsilon).
+Use all nonzero k in the cube ||k||_infinity<=J. For one lexicographically
+chosen representative from each pair {k,-k}, enumerate real and imaginary
+parts of every coordinate on the lattice (1/D)Z with numerator bounded
+in absolute value by mD+1. Assign the conjugate values to -k, project the
+vector at each k by P_k, and set the zero coefficient to zero. Retain
+exactly those resulting Fourier polynomials b satisfying
+  sum_k W_k^(s+1)|b_k|^2 <= m^2 .
+Call the resulting finite deterministic list E(n,m,r); repetitions may
+be left in the list. Its membership tests and its enumeration are exact
+rational computations with explicit finite bounds.
+
+To prove coverage, take any a in K(n,m), truncate to the cube and multiply
+by 1-epsilon/(4m). The discarded H^s tail is at most
+m/sqrt(1+J^2)<=epsilon/4. Contraction costs at most epsilon/4 in H^s
+and leaves H^(s+1) norm at most m-epsilon/4. Round real and imaginary
+components of the contracted truncation to the nearest listed grid values,
+with errors at most 1/D; its coefficients have modulus at most m, so the
+grid range suffices. Apply the rational Leray projection modewise.
+The squared H^(s+1) rounding error is at most
+  2n Q W^(s+1)/D^2 <= epsilon^2/16 .
+The projection is a contraction and fixes the original divergence-free
+truncation. Hermitian symmetry is preserved. Thus the rounded b is
+retained by the H^(s+1) filter. Since the H^s error is no greater than
+the H^(s+1) rounding error,
+  ||a-b||_s <= 3epsilon/4 < epsilon.
+This establishes the net property, including the radius constraint on
+every net center. Finite-dimensional rationality is not assumed to
+approximate a noncompact H^s ball; the extra derivative is essential.
+
+5. NAM15 — THE EXACT VERIFIER V
+
+Specify a standard primitive-recursive finite-list and integer encoding,
+for example iterated Cantor pairing with a length field, zigzag signed
+integer encoding, and rational pairs (signed numerator, positive
+denominator). Reject malformed encodings. Lists can be decoded with loops
+bounded by the encoded integer; no unbounded search occurs inside V.
+For n<2 or m<1 return 0.
+
+The certificate c comprises r,M,delta and one finite Fourier-polynomial
+U_b for each entry b of the deterministic list E(n,m,r), with positive
+integer subdivision counts for the two norm bounds. The integer M and
+positive rational delta are common to the entire list. Each Fourier
+polynomial is encoded by a finite list of distinct signed integer
+frequency vectors and finite rational complex coefficient lists for its
+n vector components.
+
+V accepts iff all the following finite checks succeed:
+ (1) r>=0, M>=1, delta>0, epsilon=2^(-r), and inequality (C).
+ (2) Exactly one entry per net-list center, in the deterministic order.
+ (3) U_b has no zero mode, satisfies coefficientwise reality and
+     divergence-free constraints, and U_b(0)=b exactly.
+ (4) Compute R_U from finite convolution, rational Leray projection,
+     Fourier differentiation and time polynomial differentiation.
+     Include the full sum-frequency support of the nonlinearity;
+     do not discard modes outside the support of U_b.
+ (5) Check ||U_b||_s^2 <= M^2 and ||R_U||_(s-1)^2 <= delta^2
+     for the entire time interval as follows.
+     For each squared norm polynomial F(t), subdivide [0,m] into H equal
+     subintervals using the supplied positive integer H. At the left
+     endpoint a_i, expand F(a_i+h)=sum_{j=0}^d b_j h^j. Verify
+       b_0 + sum_{j=1}^d |b_j| (m/H)^j <= claimed squared bound
+     on each subinterval. All operations use rational arithmetic.
+     The expansion is exact; it proves an upper bound since 0<=h<=m/H.
+
+This elementary polynomial interval test is sound. If the true supremum
+is strictly below the claimed bound, some sufficiently large H passes:
+on the compact interval the finitely many shifted polynomial coefficients
+are bounded uniformly, and the nonconstant upper remainder tends to zero
+uniformly as H tends to infinity.
+
+The loop bounds in E and V are given by primitive recursive integer
+expressions in their inputs. Rational addition, multiplication, comparison,
+polynomial differentiation, finite convolution, finite projections,
+bounded enumeration and exponentiation are primitive recursive after
+encoding. There is no exact real-number oracle or PDE-solution oracle.
+The verifier therefore is primitive recursive (though completely
+impractical at large n,m,r). Its mathematical specification is explicit;
+a software implementation and machine-checked proof have not been run.
+
+6. SOUNDNESS AND COMPLETENESS OF ONE EXHAUSTION LEVEL (NAM19)
+
+Soundness: if V(n,m,c)=1, every a in K(n,m) lies within epsilon of some
+net center b. The corresponding U_b starts exactly at b. Section 3
+therefore gives an exact strong solution extending beyond m. Hence R(n,m).
+
+Completeness: assume R(n,m). K(n,m) is compact in H^s: finite Fourier
+truncations have compact bounded coefficient sets and a uniform H^s tail
+bound tending to zero. The radius-m H^(s+1) condition is closed in H^s
+by the finite partial sums of its norm. Local continuous dependence and
+continuation imply that the strong flow on [0,m] is continuous in the
+initial datum at each a in K(n,m), with values in C([0,m],H^s).
+For example, cover the fixed exact solution by finitely many local
+existence windows with a common bounded norm radius, and iterate the
+local stability estimate. Thus
+  M0 = sup_{a in K(n,m), 0<=t<=m} ||u_a(t)||_s
+is finite. Choose a positive integer M>M0+2. Then choose a dyadic epsilon
+and positive rational delta so small that (C) holds. This choice is
+existential, not an algorithm for finding M0 from n,m.
+
+Construct E(n,m,r) for that epsilon. Each b in E is a smooth polynomial
+datum and belongs to K(n,m). Its exact solution on [0,m] is smooth.
+Truncate the exact solution to sufficiently many Fourier modes (including
+all modes of b). Spatial Fourier truncation approximates uniformly in
+H^(s+1), and the differentiated truncation approximates uniformly in
+H^(s-1) on [0,m]. The finite time-dependent coefficients of this
+truncation can be approximated in C^1 by Q(i)-polynomials with their
+constant values at t=0 fixed exactly to b. To see the fixed-value
+construction, approximate each time derivative uniformly by a rational
+polynomial (ordinary Weierstrass approximation followed by coefficient
+rounding), integrate it and add the exact initial coefficient. Project
+coefficients by the rational P_k and take conjugate pairs to preserve
+the constraints. Consequently the approximate solution can be made
+arbitrarily close in C_t H^(s+1) and C^1_t H^(s-1).
+The linear residual converges in C_t H^(s-1); the product inequality and
+H^s convergence yield convergence of the nonlinear term in the same
+space. Since the exact residual is zero, choose U_b so that
+  sup ||U_b||_s < M,  sup ||R_(U_b)||_(s-1) < delta.
+The strict margins permit the interval tests in section 5 to pass after
+some finite subdivisions. There are finitely many centers, so collect
+the finitely many witnesses into c. This proves V(n,m,c)=1 for some c.
+
+Thus R(n,m) iff exists c V(n,m,c)=1. Both directions use ordinary
+classical mathematics and standard PDE local theory, no global
+regularity premise except in the completeness direction of the iff.
+Exhaustion of initial norms and finite horizons gives
+  R(n) iff forall m>=1 exists c V(n,m,c)=1.
+The argument is uniform in n. It is an on-paper ZFC derivation of an
+arithmetical representative; no formal ZFC or Lean encoding of the
+analytical lemmas is claimed to have been checked.
+
+7. NAM11/16/20 — TOTALITY, PURE PRIME FORM, FIRST DEFECT
+
+Define P_n(m) by enumerating c=0,1,2,... and returning the first accepted
+certificate. Every test terminates. The partial recursive function P_n
+is total on positive integers iff R(n).
+
+For a prime p, let idx(p) count the primes <=p. This count is computable
+by bounded trial division, and prime enumeration is primitive recursive
+using elementary Euclidean bounds. For p,q prime put
+  Vprime(n,p,q)=V(n,idx(p),idx(q)-1).
+The offset indexes c=0 as the first prime and exhausts all natural
+certificate numbers. The pure prime formulation is
+  R(n)     iff forall prime p exists prime q, Vprime(n,p,q)=1;
+  not R(n) iff exists prime p forall prime q, Vprime(n,p,q)=0.
+The prime indexing is representational, not an additional arithmetic
+estimate. No relation to prime distribution follows from this recoding.
+
+Since K(n,m) subset K(n,m+1) and m<=m+1,
+  R(n,m+1) implies R(n,m).
+Equivalently existence of a certificate at level m+1 implies existence
+at level m. This is an implication of existence, not an assertion that
+the identical certificate bytes pass at both levels.
+Failure levels form an upper set. Define
+  m_*(n)=least m>=1 with no valid c, or infinity if none.
+Then
+  R(n) iff m_*(n)=infinity.
+If finite, the first defective prime is p_(m_*(n)).
+The failure of a fixed level means there is an actual datum in K(n,m)
+whose strong maximal time is at most m (by local existence/continuation
+and the classical negation of the universal property). It does not
+give an explicit computable singular datum or certify one by finite
+rejection of candidate codes.
+
+Embedding lower-dimensional periodic flows by inactive coordinates and
+zero extra velocity components gives R(n+1) => R(n), by smooth uniqueness.
+Thus the first singular dimension d_* is defined as least n>=2 with
+not R(n), or infinity if none. The 2D smooth unforced theorem gives
+d_*>2. The all-finite-dimensional regularity statement still has a Pi^0_2
+upper classification by pairing (n,m). No higher-dimensional singularity
+is asserted.
+
+8. NAM13/17/18/21 — ARITHMETIC ABSOLUTENESS AND MODEL SEPARATION
+
+Let T be ZFC and let Phi_n denote the arithmetical sentence in (B),
+using a numeralwise correct standard arithmetical representation of V.
+The previous sections yield T |- R(n) <=> Phi_n on paper. This does
+not determine Phi_n's truth or provability.
+
+8.1. Arithmetic absoluteness (NAM13).
+If two models of T have isomorphic natural-number structures, including
+the arithmetic operations, they agree on every first-order arithmetic
+sentence, hence on R(n). In particular all omega-standard models agree.
+Forcing extensions that preserve the natural-number structure cannot
+change R(n). Nonstandard arithmetic models may agree on every individual
+standard finite computation while disagreeing on unbounded quantifiers.
+No claim of disagreement is made merely from different sets of reals.
+
+8.2. First-defect separation (NAM17/NAM20).
+If Phi_n is true in standard arithmetic, then for every standard m there
+is a genuine finite witness c. T proves each individual standard instance
+exists c V(n,m,c)=1 by verifying such a computation. A model of
+T+not R(n), if one exists, must have an internally first bad level
+m_* nonstandard. Every standard exhaustion level passes in that model.
+If Phi_n is false in standard arithmetic, let m0 be its standard first
+bad level. No standard c works there. Any model of T+R(n) must assert
+a witness at m0; all such witnesses are nonstandard. In both cases the
+corresponding prime index is nonstandard where the index is nonstandard.
+The word "prime" here refers to internal arithmetic primality; its
+nonstandard members are not extra standard positive integers.
+
+8.3. Omega-consistency exclusion (NAM18).
+At most one of T+R(n) and T+not R(n) is omega-consistent.
+Proof: if Phi_n is standard-true, T proves every standard instance
+exists c V(n,m,c)=1, whereas T+not R(n) asserts existence of an m for
+which that instance fails. This is omega-inconsistency. If Phi_n is
+standard-false, select a standard m0 with no witness. Each standard
+numeral c is individually rejected by T, whereas T+R(n) proves
+exists c V(n,m0,c)=1. Again omega-inconsistency. Standard truth is used
+only in a metatheoretic case split; neither actual case is claimed.
+A stronger asymmetry in the second case is failure of Sigma^0_1
+soundness of T+R(n), since it proves that false existential computation
+sentence. In the first case, T+not R(n) asserts a false Sigma^0_2
+sentence; failure of Sigma^0_1 soundness does not follow from this
+argument. Ordinary syntactic consistency is much weaker than
+omega-consistency, so the exclusion does not refute independence.
+
+8.4. Proof-theoretic boundary (NAM21).
+If R(n) is true but independent of T, every standard level has a finite
+certificate and a T-proof of its individual success, yet T cannot prove
+the universal totality of P_n. In particular no T-provably total
+certificate-producing procedure can have T-provable uniform correctness.
+The latter condition is essential: the theorem does not show that the
+actual certificate-size function dominates every T-provably total
+recursive function.
+If R(n) is false but independent of T, then at its standard first bad
+level m0 the true Pi^0_1 sentence forall c V(n,m0,c)=0 is unprovable in T:
+otherwise T proves not R(n). Each individual standard rejection remains
+provable. These are conditional consequences of independence, not proofs
+of independence.
+
+9. NAM01–NAM08 — MULTIVERSE OF ANALYTICAL ADMISSIONS
+
+Let A_plus and A_minus be particular formalized analytical admissions.
+The following elementary non-amalgamation theorem is unconditional as
+an implication:
+  if T |- A_plus => R(n) and T |- A_minus => not R(n), then
+  T+A_plus+A_minus is inconsistent.
+If in addition both individual extensions are consistent, R(n) is
+independent of T: a T-proof of R(n) contradicts consistency of the
+negative extension, and a T-proof of not R(n) contradicts consistency
+of the positive extension. Conversely independence of R(n) gives
+ordinary consistency of T+R(n) and T+not R(n); it need not give
+consistency of stronger analytical admissions.
+
+GGH universal admission, Shannon finite-information closure, QFA/WFA,
+SCB/SSCB and IND are candidate members of this spectrum. Only exact
+proved implications to the SAME solution class and quantifiers justify
+polarity. No individual consistency of those stronger admissions is
+claimed here. SCB lower bounds must be threshold-localized and persist
+along a common fixed datum with justified cutoff transfer; finite
+Galerkin ODEs themselves cannot blow up at finite time because of
+their L^2 energy bound. IND already assumes a singular terminal
+solution in its currently selected formulation. Full-measure GGH/MMSM
+may coexist with a nonempty null exceptional set, so is not automatically
+a positive universal-regularity admission.
+
+10. INDEX AND EVIDENCE BOUNDARY
+
+NAM01 Common foundation                         definitions/standard PDE
+NAM02 Axiomatic spectrum                         definitions
+NAM03 Regularity universes                      conditional candidates
+NAM04 Obstruction universes                     conditional candidates
+NAM05 Non-amalgamation                          exact logical implication
+NAM06 Arithmetic absoluteness                   consequence of (B)
+NAM07 Relative consistency of opposing worlds   OPEN
+NAM08 ZFC independence of R(n)                  OPEN
+NAM09 EMPORER periodic arithmetic foundation    exact Fourier relabelling
+NAM10 Prime arithmetic compression              master theorem (B)
+NAM11 Computational totality                    derived
+NAM12 Prime-dimensional hierarchy               derived periodic embedding
+NAM13 Arithmetic multiverse rigidity            derived
+NAM14 Effective prime certificate               explicit rational verifier
+NAM15 Certificate completeness                  proof, sections 5–6
+NAM16 Pure prime regularity equivalence          derived
+NAM17 Prime multiverse separation               conditional model consequences
+NAM18 Omega-consistency separation              derived metatheorem
+NAM19 Arithmetic exhaustion theorem             master B-Tier derivation
+NAM20 First arithmetic defect                   derived
+NAM21 Proof-theoretic asymmetry                 conditional on independence
+
+Strict mathematical scope: periodic smooth-data unforced NSE. Euclidean
+dynamical equivalence is NOT obtained here. The frozen MMSM pointwise-versus-
+measure-one boundary is preserved. Standard Sobolev local theory, effective
+rational polynomial approximation and classical coding are the interfaces
+for later formalization. Novelty relative to all prior literature has not
+been established. No claim is made that the Pi^0_2 representation is optimal.
+
+Source publication status: prepared B-Tier text only.
+Provider reference observed in project CI_WORKFLOW.md:
+randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78.
+Provider and patch note NOTE-0051 read without adopting/changing a pin.
+No worker assignment, no compiler submission, no Lean/Lake/kernel run,
+no explicit hashing, no CI polling, no final certification, no database
+admission, no published theorem-binary. No project-goal change.
