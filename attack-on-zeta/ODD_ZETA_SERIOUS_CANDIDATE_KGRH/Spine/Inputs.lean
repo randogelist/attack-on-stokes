@@ -29,6 +29,16 @@ def progressionPrimeWeight (L n : ℕ) : ℝ :=
     ArithmeticFunction.vonMangoldt.residueClass (1 : ZMod L) n
   else 0
 
+
+/-- The progression prime weights are nonnegative. -/
+theorem progressionPrimeWeight_nonneg (L n : ℕ) :
+    0 ≤ progressionPrimeWeight L n := by
+  by_cases hn : n.Prime
+  · simp [progressionPrimeWeight, hn,
+      ArithmeticFunction.vonMangoldt.residueClass,
+      ArithmeticFunction.vonMangoldt_nonneg]
+  · simp [progressionPrimeWeight, hn]
+
 /-- Real prime Dirichlet term, with the zero index explicitly removed. -/
 def primeTerm (L n : ℕ) (sigma : ℝ) : ℝ :=
   if n = 0 then 0 else
@@ -68,6 +78,18 @@ def logDerivative {k L : ℕ} (H : StrongKGRHSlice k L) (s : ℂ) : ℂ :=
 def KGRHStrongCofinal : Prop :=
   ∀ k : ℕ, 1 ≤ k → ∀ J : ℕ, 2 ≤ J →
     ∃ j : ℕ, J ≤ j ∧ Nonempty (StrongKGRHSlice k j.factorial)
+
+
+/-- The weakest strong-KGRH cofinal input needed for zeta(7), namely k=3. -/
+def KGRHStrongCofinalSeven : Prop :=
+  ∀ J : ℕ, 2 ≤ J →
+    ∃ j : ℕ, J ≤ j ∧ Nonempty (StrongKGRHSlice 3 j.factorial)
+
+/-- The global KGRH cofinal admission supplies the k=3 slice. -/
+theorem KGRHStrongCofinal.toSeven
+    (h : KGRHStrongCofinal) : KGRHStrongCofinalSeven := by
+  intro J hJ
+  exact h 3 (by norm_num) J hJ
 
 /-- Every KINGS phase has unit modulus. -/
 theorem kingsPhase_norm (k n : ℕ) : ‖kingsPhase k n‖ = 1 := by
