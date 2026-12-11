@@ -176,6 +176,10 @@ counterexamples. None of the results here disproves strong KGRH for
 the actual ζ(7) phase. These are B-Tier deductions without a native
 Lean verification.
 
+For the unconditional transcendence implication of an offending sequence,
+the weaker Ridout threshold, and the certified finite digit test, see
+ZETA7_PRIME_POWER_TRANSCENDENCE_B-TIER.txt (MZ-25).
+
 Sources
   MONTGOMERY_ODD_ZETA_IDENTITIES_B-TIER.txt, MZ-10 through MZ-12.
   attack-on-zeta-odd/Zeta7Spine/ZETA7_ANALYTICAL_AX_WX_CX_BX_B_TIER.txt, §§15–16.

@@ -34,6 +34,7 @@ MZ-21    BX         Weight-seven Farey exclusion through 10^5017, with exact rep
 MZ-22    BX         Exact quadratic decay of the original weight-seven Gram determinant
 MZ-23    BX         Primitive denominator growth rules out this weight-seven smallness criterion
 MZ-24    BX         Strong KGRH obstruction from good prime-power approximations at weight seven
+MZ-25    BX         Prime-power transcendence criterion and certified base-5 digit check
 
 1. The same zeta value in three coordinates (MZ-01)
 
@@ -981,6 +982,28 @@ Abel residue but unbounded D_L(1+u;α) as u decreases to zero on every
 fixed progression. The boundary test can therefore distinguish strong
 KGRH from mere irrationality. The chosen value still requires an
 individual estimate. See ZETA7_KGRH_OBSTRUCTION_B-TIER.txt.
+
+18. Arithmetic meaning of the prime-power obstruction (MZ-25)
+
+For some fixed delta>0, infinitely many positive distances
+ ||5^m zeta(7)|| < 5^(−delta m)
+would prove transcendence by Ridout’s theorem for powers of one prime
+and elementary rational separation. This implication is unconditional.
+In particular an exponent above 18 on infinitely many reduced
+power-of-five approximants would already prove transcendence, even
+without the GRH input needed to obstruct strong KGRH in MZ-24.
+The occurrence of either approximation condition at zeta(7) is open.
+
+In the forward direction, cofinal six-power strong KGRH and Dirichlet
+GRH imply that, for every fixed base b coprime to 6 and every fixed
+digit shift r>=1, the mismatch count through N has liminf after
+division by log N at least 1/log 18. The key extension uses reduced
+denominators dividing (b^r−1)b^m. A separate exact arithmetic check
+of the first 14,000 fractional base-5 digits gives ||5^m zeta(7)||
+>=5^(−8) for all 1<=m<=13992.
+
+Derivations and hypotheses: ZETA7_PRIME_POWER_TRANSCENDENCE_B-TIER.txt
+Finite replay: zeta7_base5_prefix.py
 
 Evidence and register scope
 The GP and Euler identities have their own repository source records.

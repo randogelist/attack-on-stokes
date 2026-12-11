@@ -1,0 +1,144 @@
+ZETA(7). TRANSCENDENCE AND DIGIT CONSEQUENCES OF THE PRIME-POWER TEST
+B-Tier | attack-on-stokes/main | 11 December 2026
+
+Write ξ=ζ(7) and ||y||=min_{a in Z}|y−a|. In all approximation tests
+below the error is strictly positive. A terminating radix expansion
+can have exact zero errors indefinitely; those are excluded.
+
+1. An unconditional transcendence implication
+
+For every real x and every fixed δ>0, the following condition suffices
+for transcendence:
+                 0<||5^m x||<5^(−δ m) for infinitely many m.       (1)
+Equivalently, for some positive exponent margin there are infinitely
+many reduced a/q, q=5^h, satisfying 0<|x−a/q|<q^(−1−δ).
+Indeed, divide the nearest integer to 5^m x by 5^m and reduce. Each
+denominator q divides 5^m, so reduction preserves the required upper
+bound. The errors tend to zero through positive values; there must be
+infinitely many distinct reduced fractions of unbounded denominator.
+Conversely a sufficiently good reduced approximant has numerator equal
+to the nearest integer at its denominator. Using a slightly smaller δ
+makes the strict and non-strict upper-bound conventions equivalent.
+
+For rational x=A/B and a/q different from x, separation gives
+|x−a/q|>=1/(Bq), excluding these approximations. For algebraic
+irrational x, apply Ridout's p-adic Roth theorem with the prime set
+{5}. For reduced a/5^h the p-adic factor |a|_5 |5^h|_5 equals 1/q.
+The inequality |x−a/q|<q^(−1−δ) would therefore give
+ |a|_5 |q|_5 |x−a/q| < q^(−2−δ)
+infinitely often, contrary to Ridout. No RH, GRH or KGRH is needed.
+
+This is a fixed-denominator-base use of an established theorem. It
+does not say that ζ(7) satisfies (1). In particular, if the MZ-24
+obstruction 0<|ξ−a/q|≤q^(−18−η) occurs infinitely often for some
+η>0 on the reduced powers of 5, then ξ is transcendental
+unconditionally. Under the Dirichlet GRH specified in MZ-24 this same
+sequence also obstructs each of the strong six-power KGRH slices.
+Failure of analytic continuation by some other mechanism gives no
+such sequence. Approximants of exponent strictly between 1 and 18
+can already prove transcendence without reaching the MZ-24 obstruction.
+
+An equivalent digit test uses the ordinary base-5 fractional expansion
+with the terminating convention if applicable. When ||5^m x||>0,
+let R_m count the maximal following run of zeros or fours (zero if
+the next digit is neither). If the run is finite then
+  5^(−R_m−1) <= ||5^m x|| <= 5^(−R_m).
+This follows by inspecting the next digit after the run. Consequently
+a positive limsup of R_m/m over such m, equivalently arbitrarily late
+finite runs after position m of length at least δ m for one fixed
+δ>0, proves transcendence. Long runs of fixed length do not meet (1).
+
+2. Arithmetic consequences if strong KGRH holds
+
+For a fixed strong slice L=6^t, assume Dirichlet GRH for primitive
+characters whose conductors divide L·5^h, h≥2. MZ-24 yields only
+finitely many positive errors ≤q^(−18−η) for any η>0 on q=5^h.
+Therefore for every ε>0 there are only finitely many m with
+0<||5^m ξ||<5^(−(17+ε)m). The reduction argument in §1 applies.
+With this RH input a strong slice bounds limsup R_m/m by 17 if the
+expansion is nonterminating. Neither equality nor optimality is proved.
+
+There is also a fixed-period consequence involving every digit, not
+just the two extremal digits. Here assume strong continuation at an
+unbounded set of six-power levels and the standing Dirichlet GRH for
+the comparison conductors below. The cofinal assumption implies ξ is
+irrational by MZ-12. For any b>=2 coprime to 6 and any fixed r>=1
+let d_i be the i-th fractional base-b digit of ξ and put
+             C_r(N)=#{1<=i<=N : d_i differs from d_(i+r)}.
+Then
+             liminf C_r(N)/log N >= 1/log(18).                    (2)
+In particular the number of digit changes is at least logarithmic
+in every such base. The log in (2) is natural. The base and period
+are held fixed as N grows.
+
+To prove this, choose one strong L=6^t with t large enough to absorb
+the entire 2- and 3-parts of B=b^r−1. For every reduced denominator
+q dividing B b^m, the rational phase at a/q on the progression p=1
+mod L has residue ρ with |ρ| comparable to q^(−1/2), uniformly in
+m and the reduced numerator. Indeed, the 2,3 components of q are
+bounded and the local phase there equals 1. Every remaining prime
+divides the fixed integer bB. At exponent one its complete unit sum
+is nonzero by the cyclotomic argument of MZ-12, giving a positive
+minimum over the finitely many primitive frequencies. At higher
+exponents ν, the magnitude of the normalized local sum equals
+sqrt(ell^ν)/φ(ell^ν) by MZ-12, since ell does not divide 9·8.
+CRT multiplies the local magnitudes. Only a fixed finite set of
+primes is involved, so the resulting lower and upper constants are
+independent of m and q.
+
+Use Dirichlet GRH for primitive conductors dividing lcm(L,q) for
+these q. The proof of MZ-24 applies without changing the exponents:
+the bounded fixed-L periodic weight has character coefficient
+absolute sum O_L(sqrt(q)) by Parseval. The rational main term ρx
+and the GRH error O_L(sqrt(qx)log²(2Lqx)) give the same comparison
+rectangle, with c q^(−1/2)≤|ρ|≤C q^(−1/2). Thus for every η>0
+only finitely many such reduced fractions have 0<|ξ−a/q|≤q^(−18−η).
+
+Enumerate the mismatches d_n≠d_(n+r) at n_1<n_2<... . There are
+infinitely many, since an eventually periodic digit expansion is
+rational. After position n_j repeat the next r digits indefinitely.
+The resulting rational agrees with ξ through position n_(j+1)+r−1:
+each intervening position i in (n_j,n_(j+1)) satisfies d_i=d_(i+r).
+Its reduced denominator divides B b^(n_j), and its nonzero error is
+at most b^(−n_(j+1)−r+1). Along any infinite subsequence the
+denominators are unbounded as the errors go to zero at an irrational
+target. If n_(j+1)/n_j exceeded 18+ε infinitely often this would
+violate the preceding bound, taking any η strictly between 0 and ε.
+It follows that limsup n_(j+1)/n_j≤18. For each ε>0 the mismatch
+indices grow at most by a factor 18+ε eventually. Comparing N between
+successive indices and letting ε decrease proves (2). This argument
+does not assert positive density, digit frequencies, or normality.
+
+3. Exact finite check at the specified value
+
+The existing 34,000-term Euler enclosure [l,u] gives the same integer
+floor for 5^14000·l and 5^14000·u. Extracting this integer in base 5
+therefore certifies all of the first 14,000 fractional digits of ζ(7).
+There are 11,247 changes among the 13,999 adjacent pairs. The two
+longest constant runs have length seven: digit 4 at positions
+1940–1946 and digit 3 at 2391–2397 (1-based, inclusive). The longest
+zero run has length six at positions 10781–10786. Hence for all
+1<=m<=13992 the next eight digits are neither eight zeros nor eight
+fours, giving the unconditional finite estimate
+                         ||5^m ζ(7)|| >= 5^(−8).
+This finite estimate has no asymptotic implication by itself.
+Replay: zeta7_base5_prefix.py (uses zeta7_finite_witness_replay.py).
+
+Register
+ AX   Ridout's theorem, the MZ-12 local sums and MZ-24 obstruction.
+ BX   Conditional implications (1) at ξ and (2) under the stated
+      hypotheses; exact 14,000-digit check. No Lean check is claimed.
+ CX   Dirichlet GRH and cofinal strong KGRH only on the forward route
+      in §2. The transcendence implication and finite check use no CX.
+ WX   The same-height compactness input for strong KGRH at the actual
+      weight-seven phase remains open. The digit criterion is an
+      alternative sufficient condition; its occurrence is also unknown.
+      It is not a second premise in the analytic route.
+
+D. Ridout, The p-adic generalization of the Thue–Siegel–Roth theorem,
+Mathematika 5 (1958), 40–48. https://doi.org/10.1112/S0025579300001339
+Project proofs: MONTGOMERY_ODD_ZETA_IDENTITIES_B-TIER.txt, MZ-12 and
+MZ-24; ZETA7_KGRH_OBSTRUCTION_B-TIER.txt, §2.
+
+Scope of count: the selected cyclotomic RH to strong KGRH route.
+Remaining WX endpoints: 1
