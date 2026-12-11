@@ -1,6 +1,6 @@
 STRONG KGRH FROM EXISTING RH-TYPE ADMISSIONS
 B-TIER RESEARCH DOSSIER
-Version: 1.9
+Version: 2.0
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
@@ -1487,3 +1487,131 @@ Activation policy:
   it to the standing input package or remove WX-01B until the
   user explicitly selects this conjectural admission.
 
+10.11. FINAL CX PACKAGE FOR THE SELECTED GDMRH ROUTE
+
+The user-selected route is the direct Gauss-Directional
+Montgomery RH admission. For clarity, separate the assumptions
+needed by the final conditional theorem from auxiliary project
+inputs and from the still-open derivation of GDMRH itself.
+
+10.11.1. Planned load-bearing CX package
+
+For the current AHVR-based proof architecture, the planned
+conditional theorem is:
+
+  CX-RH01:
+    AX_UNIVERSAL_DEDEKIND_RH.
+
+  CX-AHVR01:
+    FULL_AHVR, with its exact fixed-primitive-character
+    CharacterWitness / RawCharacterEstimate scope.
+
+  CX-AHVRPNT01:
+    AHVRPNT_UNCONDITIONAL, with its exact fixed-character,
+    fixed-test prime/zero reconstruction scope.
+
+  CX-GDMRH-ALL:
+    for every k>=1 and L>=2, CX-GDMRH(k,L), namely the
+    selected Gauss-directional local L2 bound of §10.10.
+
+The intended implication is
+
+  CX-RH01
+    + CX-AHVR01
+    + CX-AHVRPNT01
+    + CX-GDMRH-ALL
+      ==> KGRH_STRONG_ALL.
+
+For a single fixed slice (k,L), replace CX-GDMRH-ALL by
+CX-GDMRH(k,L). No uniformity over different k,L is required
+by the fixed-slice theorem.
+
+10.11.2. Which CX are still conjectural / unproved
+
+The following are not established theorems in this dossier:
+
+  STILL-CX-01  Universal Dedekind RH (CX-RH01).
+  STILL-CX-02  FULL_AHVR (CX-AHVR01).
+  STILL-CX-03  AHVRPNT_UNCONDITIONAL (CX-AHVRPNT01).
+  STILL-CX-04  GDMRH(k,L), for every required pair (k,L).
+
+The first three are existing standing project admissions.
+The fourth is the newly selected RH-strengthening and is the
+only new CX introduced by this route.
+
+GDMRH is not claimed to follow from the first three. Its
+uniformity in the selected Gauss direction is precisely the
+missing cross-character correlation input.
+
+10.11.3. Auxiliary CX that are not additional requirements
+for the direct GDMRH closure theorem
+
+  CX-QQRH01:
+    ALL-SLOPE QQRH / ordinary RH. It is redundant as a
+    zero-location assumption once CX-RH01 is admitted, since
+    CX-RH01 includes K=Q. Its separate QQRH formulation may
+    remain useful for cross-branch identities.
+
+  CX-RR01:
+    HVR_POSITIVE_RESOLVENT / RR-HERGLOTZ. It is useful for
+    deriving or interpreting GDMRH through the OZI/HVR route,
+    but is not a separate premise in the direct implication
+    once GDMRH itself is admitted.
+
+  CX-GP01:
+    GP / UPSF positive Gram and analysis identities. It is
+    likewise auxiliary for attempting to derive GDMRH from
+    the OZI second-order receiver. It is not a separate
+    premise in the direct GDMRH closure theorem.
+
+  Artin-Schreier / Weil:
+    established theorem input, not a CX.
+
+  UNIFORM_ADDITIVE_TWIST_RH:
+    optional stronger alternative to GDMRH, not an additional
+    requirement. BX-05 gives
+      UNIFORM_ADDITIVE_TWIST_RH -> GDMRH(k,L).
+
+10.11.4. Two different completion meanings
+
+A. Conditional Strong KGRH completion:
+   Admit CX-RH01, CX-AHVR01, CX-AHVRPNT01 and CX-GDMRH-ALL.
+   Then WX-01B is bypassed by direct admission of its exact
+   selected local-L2 conclusion, and the conditional
+   Strong-KGRH theorem follows from BX-04/BX-05.
+
+B. Derivation of GDMRH from the existing RH/OZI machinery:
+   Do NOT assume CX-GDMRH. Prove it from CX-RH01,
+   CX-AHVR01, CX-AHVRPNT01 and the auxiliary RR/GP/UPSF
+   architecture. This is the stronger research objective.
+   WX-01B remains open for this objective until the frozen
+   OZI H_2 source identification and its critical receiver
+   bound are actually derived.
+
+Thus accepting GDMRH as a CX closes the conditional theorem,
+not the derivation of GDMRH itself. Do not describe the latter
+as proved merely because the former is available as an axiom.
+
+10.11.5. Final planned CX registry
+
+  REQUIRED for direct conditional KGRH_STRONG_ALL:
+    CX-RH01
+    CX-AHVR01
+    CX-AHVRPNT01
+    CX-GDMRH-ALL
+
+  AUXILIARY / NOT REQUIRED IN THE MINIMAL DIRECT PACKAGE:
+    CX-QQRH01
+    CX-RR01
+    CX-GP01
+
+  OPTIONAL STRONGER SUBSTITUTE:
+    UNIFORM_ADDITIVE_TWIST_RH in place of CX-GDMRH-ALL.
+
+  ESTABLISHED THEOREM INPUT:
+    Artin-Schreier / Weil finite-field bound.
+
+No CX is promoted to an unconditional theorem by this register.
+The selected GDMRH route is a conditional closure plan. The
+independent derivation of GDMRH from the existing admissions
+remains open unless separately closed on paper.
