@@ -1,0 +1,969 @@
+TSB_NSE | THERMODYNAMIC SPECTRAL BUDGET
+B-Tier mathematical dossier | Revision 01 | 2026-12-11
+Branch: main
+Scope: unforced, mean-zero, smooth incompressible NSE on the unit T^3.
+Classification: CONJECTURAL ROOT + DERIVED ANALYTICAL EQUIVALENCES.
+Evidence: on-paper derivation; classical analytic inputs explicitly listed.
+Lean/Lake/kernel: NOT_RUN. Native worker: NOT_ASSIGNED.
+No certification, database admission, or compiled publication is asserted.
+
+Repository context:
+  attack-on-stokes / main; inspected README.md, PROJECT_GOAL.txt, AGENTS.md,
+  CI_WORKFLOW.md, ci/workflow.json, endpoints/GGH_ENDPOINT.txt,
+  A_TIER/GGH_DENSITY_EHRENFEST_IDENTITIES.md,
+  A_TIER/NSE_SMALLNESS_DECOMPOSITION_IDENTITIES.md,
+  endpoints/QUANTUM_EXCLUSION.json.
+  Related source snapshot: c16ab651157431e7a679aa84aacc9f4b4aa8f006.
+  Workflow authority: randogelist/workflows-paradise.
+  Exact observed revision: 286f544daf68c3dbb0aba5f3493f105d92157d78.
+  Provider main resolved to that revision; NOTE-0051 read.
+  Observation is not adoption of a consumer pin or compiler registration.
+  No change to MMSM_ALL_DIMENSIONS_BOTH_DOMAINS, GGH, IND, OZI or SCB.
+  This is a separate B-Tier research folder, not a new native root import.
+
+======================================================================
+0. FROZEN RESEARCH STATEMENT AND CLAIM BOUNDARY
+======================================================================
+
+TSB is the proposed Thermodynamic Spectral Budget:
+
+For every a in C-infinity_(sigma,0)(T^3), every nu>0 and every beta>0,
+there exists C=C(a,nu,beta)>=0 finite, independent of Galerkin cutoff N
+and time t, such that for every nonzero initial projection,
+
+  d/dt D_(beta,N)(p_N(t))
+      <= C * nu/H_(0,N) * ||grad u_N(t)||_2^2.                 (TSB)
+
+The zero initial projection is treated separately as the zero solution.
+All entropy zero terms and endpoint derivatives have the precise meanings
+given below. In particular no positive lower bound on every p_k is assumed.
+
+The root is a conjectural law, not an axiom of thermodynamics already
+known for NSE. The principal reviewed mathematical result of this dossier:
+
+  TSB(a,nu,beta)
+    <=> uniform critical Galerkin action
+    <=> global smooth periodic NSE regularity of a.
+
+The converse is important: global regularity controls the absolute entropy
+production rate by the dissipation rate, using a uniform H^3 bound and a
+logarithmic multiplier estimate. Thus TSB is an exact alternative endpoint
+of the smooth-data regularity problem, not an independently established
+physical principle.
+
+Proof status: on paper using standard local strong existence, H^1
+continuation, Sobolev embeddings and the explicit estimates below.
+No claim of literature novelty or native Lean elaboration is made.
+NSE_T3 here means this precisely scoped periodic smooth-data problem.
+Do not equate it with a differently scoped project symbol NSE_B without
+checking its domain, solution class, and quantifiers.
+
+======================================================================
+1. NOTATION, NORMALIZATION, AND INDEPENDENT ANALYTICAL INPUTS
+======================================================================
+
+TSB01 | CANONICAL_GALERKIN_SETUP | DEF / EXACT
+
+Let T^3=R^3/Z^3 with volume-one Lebesgue measure. Let
+
+  X = C-infinity_(sigma,0)(T^3;R^3)
+  A = -P Delta,  L = A^(1/2),  B(u,v) = P((u dot grad)v).
+
+P is the orthogonal Leray projection. Work on the mean-zero solenoidal
+space; A acts as -Delta there. The nonzero wave number k in Z^3 has
+
+  kappa_k = 2*pi*|k|,  A e_k = kappa_k^2 e_k.
+
+Use the real Hilbert pairing or the real part of its complex Fourier
+representation. Sum over the complete lattice (including +/- k); there is
+no independent complex-mode counting convention hidden in the constants.
+Define homogeneous norms
+
+  ||u||_s^2 = sum_(k != 0) kappa_k^(2s) |u_hat(k)|^2.
+
+The spectral cutoff set K_N={k in Z^3:0<|k|<=N}, N positive integer,
+is nested, symmetric and exhausts the nonzero lattice. P_N is the
+orthogonal solenoidal projection supported in K_N, commuting with A.
+The canonical Galerkin equation is
+
+  u_N' + nu A u_N + P_N B(u_N,u_N) = 0,
+  u_N(0) = P_N a.
+
+Finite-dimensional polynomial ODE theory, the energy identity and
+finite-dimensional norm equivalence give unique global smooth u_N.
+This is not a statement of infinite-dimensional global regularity.
+
+For a fixed nonzero a, put
+
+  H_0 = (1/2)||a||_0^2,
+  H_(0,N) = (1/2)||P_N a||_0^2.
+
+Restrict entropy formulae to N with H_(0,N)>0. Such N form a nonempty
+final segment of the positive integers. If N_a is its least element,
+h_a=H_(0,N_a)>0, and h_a<=H_(0,N)<=H_0. Smaller cutoffs give u_N=0.
+For a=0 all physical actions vanish and TSB is declared true.
+
+Independent classical analytic inputs used:
+  AN01: local existence, uniqueness and smooth persistence for unforced
+        periodic NSE from smooth solenoidal data; bounded H^1 on a
+        finite preterminal interval supplies continuation.
+  AN02: Sobolev embeddings H^(1/2)->L^3, H^1->L^6 and the periodic
+        derivative versions on mean-zero fields, plus interpolation.
+  AN03: smooth Fourier convergence on compact regular intervals.
+        The Galerkin stability passage needed here is proved in TSB12.
+
+For clarity, AN01 is classical strong-solution theory, not universal
+global existence or a project-native certification assumption. One standard
+reference is Robinson, Rodrigo, Sadowski, The Three-Dimensional Navier-Stokes
+Equations, Cambridge University Press (2016), Chapters 6, 9, 10.
+Chapter 6 DOI: https://doi.org/10.1017/CBO9781139095143.009
+Periodic critical-space robustness reference:
+  Marin-Rubio, Robinson, Sadowski, J. Math. Anal. Appl. 400 (2013), 76-85,
+  https://doi.org/10.1016/j.jmaa.2012.10.064 .
+These are references for the classical analytic inputs, not a source claim
+that TSB or the proposed GGH thermodynamic law has previously been proved.
+
+======================================================================
+2. EXACT ENERGY LEDGER AND FINITE-CUTOFF ENTROPY
+======================================================================
+
+TSB02 | MODAL_ENERGY_LEDGER | EXACT
+
+Define for k in K_N
+
+  h_k(t) = (1/2)|u_hat_N(t,k)|^2,
+  d_k(t) = nu*kappa_k^2 * integral_0^t |u_hat_N(s,k)|^2 ds,
+  p_k(t) = (h_k(t)+d_k(t))/H_(0,N).
+
+The physical energy H_N(t)=sum h_k obeys
+
+  H_N' = -nu ||u_N||_1^2,
+  H_N(t)+nu*integral_0^t||u_N||_1^2 ds = H_(0,N).
+
+Proof: pair the Galerkin equation with u_N; B has zero energy pairing
+by incompressibility and periodic integration by parts.
+Consequently p_k>=0 and sum_K_N p_k=1 at every time. The ledger records
+energy still in a mode plus cumulative energy dissipated there. It is
+not the instantaneous kinetic-energy distribution alone.
+
+TSB03 | EXACT_MODAL_TRANSFER | EXACT
+
+Let b_k = (P_N B(u_N,u_N))_hat(k) and
+
+  Pi_k(t) = -Re(conj(u_hat_N(k)) dot b_k).
+
+Then h_k' = Pi_k - nu*kappa_k^2|u_hat_N(k)|^2, so
+
+  p_k'=Pi_k/H_(0,N),  sum_K_N Pi_k=0.
+
+Viscous dissipation cancels in the ledger derivative; nonlinear transfer
+alone changes its allocation. The physical heat production remains in
+the positive d_k terms. This is a conservative probability ledger,
+not a thermodynamic heat bath.
+
+TSB04 | GIBBS_REFERENCE_AND_ENTROPY | EXACT
+
+For beta>0 define
+
+  Z_(beta,N)=sum_(k in K_N) exp(-beta*kappa_k),
+  q_(beta,N,k)=exp(-beta*kappa_k)/Z_(beta,N),
+  S_N(p)=-sum p_k log p_k,
+  D_(beta,N)(p)=sum p_k log(p_k/q_(beta,N,k)),
+  U_N(p)=sum kappa_k p_k.
+
+Use 0 log 0 = 0 and 0 log(0/q)=0 for q>0.
+Natural logarithms are used; entropy is measured in nats. Jensen's
+inequality, or x log x >= x-1, gives D_(beta,N)>=0.
+
+The infinite partition sum Z_beta over k!=0 is finite: the lattice
+annulus with n<=|k|<n+1 contains O((n+1)^2) points, and the exponential
+weight dominates this polynomial count. In particular, uniformly in N,
+
+  exp(-beta*kappa_min) <= Z_(beta,N) <= Z_beta,
+  kappa_min=2*pi.
+
+The lower bound merely uses one nonzero lowest mode; no assumption
+on the support of a is needed.
+
+Exact Gibbs identity:
+
+  D_(beta,N)(p) = beta U_N(p) - S_N(p) + log Z_(beta,N).
+
+TSB05 | ENTROPY_DERIVATIVE_WITH_ZEROS | EXACT
+
+The ledger p_k is C^infinity on finite time intervals. If p_k(t)=0,
+then u_hat_N(t,k)=0 and Pi_k(t)=0. Thus p_k'(t)=0.
+Taylor's theorem gives p_k(t+h)=O(h^2) at such a point (one-sided at t=0).
+Since x log x=O(x^(3/4)) as x approaches 0, p_k log p_k has derivative
+zero there. Moreover, locally |p_k'|<=C sqrt(p_k), by the modal transfer
+formula and the bound |u_hat_N(k)|<=sqrt(2H_(0,N)*p_k).
+Therefore p_k' log p_k tends to zero at a zero of p_k.
+This proves D_(beta,N)(p_N(t)) is C^1, with a right derivative at t=0.
+
+Set u_hat_N(k) log p_k=0 at p_k=0, and Pi_k log p_k=0 there.
+Using sum Pi_k=0, the exact entropy-production formula is
+
+  H_(0,N) * D_(beta,N)'(t)
+    = sum_(k in K_N) Pi_k(t) (log p_k(t)+beta*kappa_k).       (2.1)
+
+Equivalently it is sum Pi_k log(p_k/q_k), with the same zero convention.
+No logarithm is evaluated at zero in the implementation.
+For fixed N the formula is an actual pointwise identity.
+The frozen TSB can thus use a pointwise inequality for every t>=0
+(right derivative at 0), or equivalently its integrated interval form.
+An auxiliary smoothing p^eps=(1-eps)p+eps q is not needed for this proof;
+if used in formalization, pass eps->0 for each fixed N before asserting
+a uniform inequality. A bound for the unregularized derivative is not
+silently assumed to hold for every regularization.
+
+TSB06 | CRITICAL_MOMENT_IDENTITY | EXACT
+
+The Gibbs energy observable U_N equals the critical energy plus dissipation:
+
+  H_(0,N) U_N(t)
+   = (1/2)||u_N(t)||_(1/2)^2
+     + nu integral_0^t ||u_N(s)||_(3/2)^2 ds.               (2.2)
+
+Proof: multiply each ledger entry by kappa_k and sum.
+The accumulated critical action is nonnegative, so a uniform bound on
+U_N controls both critical energy at the current time and total
+critical dissipation. This identity is the core attachment to GGH.
+
+======================================================================
+3. FREE-ENERGY COERCIVITY: DIMENSION-FREE IN THE CUTOFF
+======================================================================
+
+TSB07 | GIBBS_COERCIVE_BOUNDS | EXACT
+
+Apply D_(beta/2,N)>=0 to get
+
+  S_N(p) <= (beta/2) U_N(p) + log Z_(beta/2,N).
+
+Combine this with S_N>=0 and the Gibbs identity:
+
+  (beta/2) U_N + log(Z_(beta,N)/Z_(beta/2,N))
+    <= D_(beta,N)
+    <= beta U_N + log Z_(beta,N).                          (3.1)
+
+Let
+
+  L_beta=log Z_(beta/2)+beta*kappa_min >= 0.
+
+Then log(Z_(beta/2,N)/Z_(beta,N))<=L_beta. Therefore
+
+  U_N(t) <= (2/beta)(D_(beta,N)(t)+L_beta).
+
+This controls the high-frequency first moment uniformly in N. The entropy
+alone does not provide such a bound. The Gibbs energy weight is essential.
+
+TSB08 | INITIAL_ENTROPY_UNIFORMITY | EXACT
+
+For nonzero initial projections,
+
+  U_N(0)=||P_N a||_(1/2)^2/(2H_(0,N))
+        <= ||a||_(1/2)^2/(2h_a).
+
+By (3.1), D_(beta,N)(0) is uniformly bounded in N. For example choose
+
+  K_init=(beta/(2h_a))*||a||_(1/2)^2+max(0,log Z_beta).
+
+No lower bound on individual modal powers is necessary.
+All constants are per datum, not uniform over X.
+
+TSB09 | TSB_INTEGRATED_BUDGET | BRIDGE (TSB assumed)
+
+Freeze the statement
+
+  TSB_(a,nu,beta):
+    exists C>=0 finite, forall N with H_(0,N)>0, forall t>=0,
+    D_(beta,N)'(t) <= C*(nu/H_(0,N))*||u_N(t)||_1^2.
+
+Integrate, use TSB02, and obtain
+
+  D_(beta,N)(t) <= D_(beta,N)(0)
+       + C*(H_(0,N)-H_N(t))/H_(0,N)
+       <= K_init+C.
+
+In fact for 0<=s<=t,
+
+  D_(beta,N)(t)-D_(beta,N)(s)
+    <= C*(H_N(s)-H_N(t))/H_(0,N).
+
+The latter is an equivalent interval formulation because D and H_N
+are differentiable and the right derivative at 0 exists.
+
+Combining TSB07 and TSB06 yields
+
+  sup_(N,t) ||u_N(t)||_(1/2)^2
+      <= (4H_0/beta)(K_init+C+L_beta),
+
+  sup_N integral_0^infty ||u_N(t)||_(3/2)^2 dt
+      <= (2H_0/(nu*beta))(K_init+C+L_beta).                 (3.2)
+
+These inequalities have no missing cutoff dependence.
+They also hold with sup only over t in a finite certificate horizon,
+provided the TSB assumption is restricted to that horizon.
+
+TSB10 | FREE_ENERGY_ACTION_EQUIVALENCE | EXACT / LIMIT
+
+Introduce the following predicates for one datum and viscosity:
+
+  ACT(a,nu): sup_N integral_0^infty ||u_N||_(3/2)^2 dt < infinity;
+  FREE(a,nu,beta): sup_(N,t) D_(beta,N)(t) < infinity;
+  MOM(a,nu): sup_(N,t) U_N(t) < infinity.
+
+By TSB06 and TSB07, FREE <=> MOM, and MOM => ACT.
+For completeness, ACT => uniform critical instantaneous energy without
+assuming smallness. Use the critical pairing estimate
+
+  (1/2) X_c' + nu Y_c <= C0 sqrt(X_c)*Y_c,
+  X_c=||u_N||_(1/2)^2, Y_c=||u_N||_(3/2)^2.
+
+It follows that d/dt sqrt(1+X_c) <= C0 Y_c.
+Indeed the dissipative term is nonpositive when moved to the right,
+and sqrt(X_c)/sqrt(1+X_c)<=1. Thus
+
+  sqrt(1+X_c(t)) <= sqrt(1+||a||_(1/2)^2)
+                   + C0 integral_0^t Y_c(s) ds.
+
+The pairing estimate is proved in TSB11. Therefore ACT implies MOM,
+using the lower bound h_a on the nonzero H_(0,N).
+
+Conclusion: FREE(a,nu,beta) <=> MOM(a,nu) <=> ACT(a,nu), for every
+fixed beta>0. All zero-projection cutoffs contribute zero to ACT.
+
+======================================================================
+4. ANALYTICAL CONTINUATION AND THE REVERSE DIRECTION
+======================================================================
+
+TSB11 | CRITICAL_AND_H1_PAIRINGS | CLASSICAL ESTIMATES
+
+Let b=P_N B(u,u). Sobolev embeddings and duality give
+
+  ||b||_(-1/2) <= C_B ||u||_1^2.                           (4.1)
+
+Proof: for a mean-zero H^(1/2) test v, use Holder with exponents
+6, 2, 3 on u, grad u, P_N P v. The projections contract the Sobolev
+norm and the projected test embeds into L^3. This avoids any assumption
+of L^p boundedness of the sharp Fourier cutoff.
+
+Pair with L u and interpolate ||u||_1^2<=||u||_(1/2)||u||_(3/2).
+This gives
+
+  |<b,L u>| <= C_B ||u||_(1/2)||u||_(3/2)^2,
+
+the critical estimate in TSB10.
+
+For the H^1 energy, pair the equation with A u and use
+
+  |<b,A u>| <= ||u||_6 ||grad u||_3 ||A u||_2
+             <= C ||u||_1 ||u||_(3/2)||u||_2Sob,
+
+where ||u||_2Sob denotes the H^2 homogeneous norm, not the L^2 norm.
+Young's inequality yields, with X_1=||u||_1^2,
+
+  X_1' + nu ||u||_2Sob^2 <= (C/nu)||u||_(3/2)^2 X_1.      (4.2)
+
+The same estimates hold on a smooth exact PDE solution by dropping P_N.
+Interpolation between H^1 and H^2 also gives the familiar local estimate
+X_1' <= C nu^(-3) X_1^3; this is consistent with the classical positive
+restart time depending only on the H^1 norm and viscosity.
+
+TSB12 | PRETERMINAL_GALERKIN_CONVERGENCE_H3 | LIMIT
+
+Let u be the actual smooth maximal solution with initial datum a.
+Fix any compact regular interval [0,S], S<T_max (or any finite S if
+T_max=infinity). Put v_N=P_N u and w_N=u_N-v_N.
+Then w_N(0)=0 and
+
+  w_N'+nu A w_N =
+    -P_N[B(w_N,v_N)+B(v_N,w_N)+B(w_N,w_N)] + r_N,
+
+  r_N=P_N(B(u,u)-B(v_N,v_N)).
+
+The H^3 algebra and Fourier convergence on the compact smooth interval
+give sup_[0,S]||v_N||_3<=M_S and sup_[0,S]||r_N||_2Sob ->0.
+The bilinear product bound H^3 x H^3 -> H^2 follows from the Sobolev
+algebra property and one derivative. Pair the equation at H^3, allocating
+one derivative to w_N and use Young:
+
+  d/dt ||w_N||_3^2 + nu||w_N||_4^2
+    <= C_nu[(M_S^2+||w_N||_3^2)||w_N||_3^2+||r_N||_2Sob^2].
+
+First bootstrap ||w_N||_3^2<=1, then Gronwall with zero initial error.
+The right-hand forcing tends uniformly to zero, so the bootstrap closes
+for all sufficiently large N and
+
+  sup_(0<=t<=S)||u_N(t)-u(t)||_3 ->0.
+
+This is a fixed, already regular interval argument. It does not exchange
+the Galerkin limit with a possible singular terminal time.
+
+TSB13 | UNIFORM_CRITICAL_ACTION_TO_GLOBAL | BRIDGE / LIMIT
+
+Assume ACT(a,nu). On every [0,S] with S<T_max, TSB12 transfers the
+uniform integral bound to the exact solution:
+
+  integral_0^S ||u(t)||_(3/2)^2 dt <= sup_N integral_0^infty ... .
+
+By monotone convergence, the integral over the full maximal interval
+is finite. If T_max<infinity, apply (4.2) and Gronwall:
+
+  sup_(t<T_max) ||u(t)||_1^2
+      <= ||a||_1^2 exp((C/nu)*ACT_budget) < infinity.
+
+The H^1 continuation theorem AN01 then contradicts maximality.
+Thus T_max=infinity, with the original exact datum and viscosity.
+No change to the equation, radial scaling or additional force occurs.
+
+The argument applies also to a finite horizon S if ACT is replaced by
+sup_N integral_0^S ||u_N||_(3/2)^2 < infinity. It excludes T_max<=S,
+including a singularity exactly at S. Local continuation supplies a
+smooth solution on an open interval beyond the closed horizon.
+
+TSB14 | SMALL_CRITICAL_NORM_CONTROLS_H3 | EXACT ESTIMATE
+
+This is a higher-order estimate needed for the converse, not a new
+global regularity assumption.
+
+For solenoidal finite-mode u,
+
+  |<L^3 B(u,u),L^3 u>|
+     <= ||L^3(u tensor u)||_0 * ||u||_4
+     <= C3 ||u||_(1/2) ||u||_4^2.                         (4.3)
+
+The first inequality uses divergence form and self-adjoint projections.
+To verify the second, the norm ||L^3 F||_0 is equivalent to the sum of
+L^2 norms of third derivatives of F. Leibniz terms have derivative
+orders (0,3) or (1,2), or the swapped pairs.
+
+  (0,3): use ||u||_3Leb * ||D^3u||_6Leb
+          <= C ||u||_(1/2)||u||_4.
+
+  (1,2): use ||Du||_3Leb * ||D^2u||_6Leb
+          <= C ||u||_(3/2)||u||_3.
+          Interpolate both factors between H^(1/2) and H^4.
+          The exponents of the H^4 norm are 2/7 and 5/7, summing to one.
+          This bounds the product by C ||u||_(1/2)||u||_4.
+
+Here the Leb suffix denotes Lebesgue norms, the other indices Sobolev
+orders. The constants are fixed by the torus and independent of N.
+Consequently
+
+  (1/2) d/dt ||u_N||_3^2
+       + nu||u_N||_4^2 <= C3||u_N||_(1/2)||u_N||_4^2.
+
+Choose delta_nu>0 with max(C_B,C3)*delta_nu<=nu/2.
+If ||u_N(t0)||_(1/2)<delta_nu, the critical first-exit estimate of
+TSB11 preserves that strict inequality for all t>=t0; the H^3 norm
+is then nonincreasing. Identical estimates apply to an exact smooth
+trajectory on its regular interval.
+
+TSB15 | GLOBAL_REGULARITY_TO_UNIFORM_H3 | LIMIT
+
+Assume the datum has a global smooth exact solution at viscosity nu.
+By the kinetic-energy identity and the mean-zero Poincare estimate,
+
+  integral_0^infty ||u||_1^2 dt <= H_0/nu,
+  ||u||_(1/2)^2 <= kappa_min^(-1)||u||_1^2.
+
+There exists a finite t0 with ||u(t0)||_(1/2)<delta_nu/2.
+By TSB12, for all sufficiently large N,
+||u_N(t0)||_(1/2)<delta_nu and ||u_N(t0)||_3 is bounded uniformly.
+On [0,t0] the same Galerkin convergence supplies a uniform H^3 bound.
+On [t0,infinity) TSB14 preserves the bound.
+
+The finitely many smaller cutoffs obey
+||u_N(t)||_3 <= (2*pi*N)^3 ||a||_0 for all t by the energy identity.
+Taking the maximum over that finite set yields
+
+  M_3(a,nu) := sup_(N,t>=0)||u_N(t)||_3 < infinity.         (4.4)
+
+This proof uses no assumed uniformity in N at infinite time. It
+constructs uniformity by a finite regular interval followed by a
+common critical-smallness regime. At a finite already regular horizon
+the bound follows directly from TSB12 and the finite exceptional ranks.
+
+In addition, the same small-data absorption at t0 on the actual
+solution proves its critical norm decays exponentially and
+integral_0^infty ||u||_(3/2)^2 dt<infinity.
+For Galerkin approximations, (4.4) and Fourier interpolation also give
+ACT directly: ||u_N||_(3/2)^2 <= C ||u_N||_3 ||u_N||_0, but that
+particular estimate is not needed. Use instead the uniform small-data
+tail critical energy inequality and the compact interval bounds.
+
+TSB16 | LOGARITHMIC_SPECTRAL_MULTIPLIER | EXACT ESTIMATE
+
+This is the key additional estimate for the TSB converse.
+For the ledger and nonzero initial projection, set
+
+  g_hat(k)=u_hat_N(k) log p_k, with zero at p_k=0.
+
+As p_k>=|u_hat_N(k)|^2/(2H_(0,N)) and p_k<=1, put
+y=|u_hat_N(k)|/sqrt(2H_(0,N)) in [0,1]. For y>0,
+
+  |u_hat_N(k) log p_k|
+    <= 2 sqrt(2H_(0,N)) y |log y|
+    <= (4/e)(2H_(0,N))^(1/4) |u_hat_N(k)|^(1/2).
+
+The last step uses sup_(0<y<=1) y^(1/2)|log y|=2/e.
+The bound extends at y=0 by the zero convention. Thus
+
+  ||g||_(1/2)^2
+    <= C H_(0,N)^(1/2) sum_(k != 0) kappa_k |u_hat_N(k)|
+    <= C H_(0,N)^(1/2) (sum_(k != 0) kappa_k^(-4))^(1/2)
+                         ||u_N||_3.
+
+The lattice sum converges in dimension three. Consequently,
+
+  ||g||_(1/2) <= C_log H_(0,N)^(1/4) ||u_N||_3^(1/2).      (4.5)
+
+No lower bound on the nonzero p_k is used. Extremely small modal
+probabilities are compatible with this estimate because the nonlinear
+transfer pairs their logarithm with the velocity coefficient itself.
+The factor H_(0,N) can be bounded above by H_0.
+
+TSB17 | ENTROPY_PRODUCTION_ESTIMATE | EXACT
+
+Define the Fourier multiplier field
+
+  v_hat(k)=(log p_k+beta*kappa_k) u_hat_N(k).
+
+It is real in physical space because p_-k=p_k. The entropy identity
+(2.1) is precisely -Re<b,v> divided by H_(0,N) (the constant log Z
+cancels). Pair H^(-1/2) with H^(1/2), use (4.1) and (4.5):
+
+  H_(0,N) |D_(beta,N)'(t)|
+     <= C_B ||u_N||_1^2
+          [ beta||u_N||_(3/2)
+            + C_log H_(0,N)^(1/4)||u_N||_3^(1/2) ].        (4.6)
+
+The estimate holds also at zero modal probabilities by TSB05.
+It controls both signs of spectral free-energy production.
+
+This is a quantitative unconditional inequality in terms of actual
+higher Sobolev norms, not yet a uniform TSB law for arbitrary data.
+
+TSB18 | GLOBAL_REGULARITY_TO_TSB | BRIDGE
+
+Assume global smoothness for the fixed a,nu. By TSB15, M_3<infinity.
+Use ||u_N||_(3/2)<=kappa_min^(-3/2)||u_N||_3 in (4.6). Then
+
+  |D_(beta,N)'(t)|
+    <= C_w * nu/H_(0,N) * ||u_N||_1^2,
+
+  C_w=(C_B/nu)[ beta*kappa_min^(-3/2)*M_3
+                    + C_log H_0^(1/4)*sqrt(M_3) ] < infinity.
+
+Thus global regularity implies even ABS_TSB, the two-sided absolute
+derivative version of the original TSB. This converse is valid for
+every fixed beta>0 and the same prescribed viscosity.
+
+The per-datum M_3 is a consequence of already known global regularity.
+There is no unconditional estimate of M_3 for arbitrary a in this
+dossier.
+
+======================================================================
+5. MASTER EQUIVALENCE AND FINITE HORIZON CERTIFICATES
+======================================================================
+
+TSB19 | TSB_NSE_MASTER_EQUIVALENCE | B-TIER EQUIV
+
+For each a in X, nu>0 and beta>0, using the classical analytic inputs
+AN01-AN03 and the canonical Galerkin system, the following are equivalent:
+
+  (i)    T_max^nu(a)=infinity (global smooth unforced NSE);
+  (ii)   ACT(a,nu);
+  (iii)  MOM(a,nu);
+  (iv)   FREE(a,nu,beta);
+  (v)    TSB(a,nu,beta);
+  (vi)   ABS_TSB(a,nu,beta);
+  (vii)  sup_(N,t)||u_N(t)||_3<infinity.
+
+Directed proof index:
+  (v) -> (iv) and (ii): TSB09.
+  (ii) <-> (iii) <-> (iv): TSB10.
+  (ii) -> (i): TSB13.
+  (i) -> (vii): TSB15.
+  (vii) -> (vi): TSB17 and its bound using M_3.
+  (vi) -> (v): immediate.
+The case a=0 is the zero solution convention.
+
+In particular, universal TSB at a single beta>0 (with arbitrary datum,
+fixed nu>0) is equivalent to the universal periodic smooth regularity
+assertion at that viscosity. Global regularity implies TSB for all beta.
+Quantifying over nu gives the all-positive-viscosity T^3 statement.
+Do not infer that either side is proved by establishing the equivalence.
+
+The reverse implication TSB18 is stronger than the previously stated
+sufficiency-only architecture. It requires the H^3 Galerkin bound and
+the explicit logarithmic estimate, not the second law of thermodynamics.
+
+TSB20 | FINITE_HORIZON_TSB_CERTIFICATE | B-TIER EQUIV
+
+For a fixed finite S>0, define ACT_S, FREE_S, TSB_S, ABS_TSB_S and M3_S
+by restricting all time quantities to 0<=t<=S. Then
+
+  T_max^nu(a)>S
+    <=> ACT_S finite
+    <=> FREE_S finite
+    <=> TSB_S
+    <=> ABS_TSB_S
+    <=> M3_S finite.
+
+Proof: use TSB09, TSB10, TSB13 with S; the reverse direction on a
+regular closed interval uses TSB12 and TSB17. Strict inequality in the
+maximal lifespan condition is intentional: finite action through S
+provides continuation past S.
+
+This is a finite-dimensional-in-space, continuum-in-time certificate
+interface. It is not a finite numerical check until a validated bound
+over every relevant cutoff and time is supplied.
+
+TSB21 | OPTIMAL_THERMODYNAMIC_WITNESS | DEF / EQUIV
+
+For H_(0,N)>0 and t>=0, define the nonnegative ratio
+
+  R_(a,nu,beta;N)(t)
+    = H_(0,N)*[D_(beta,N)'(t)]_+ /
+                       (nu ||u_N(t)||_1^2).
+
+A finite-dimensional solution from a nonzero projection cannot attain
+zero at a finite time: uniqueness of the ODE backwards on the finite
+segment would give a zero initial projection. Hence the denominator is
+positive. Set R=0 for zero projections.
+
+Define
+
+  C_TSB(a,nu,beta;S)=sup_(N,0<=t<=S) R_(a,nu,beta;N)(t);
+  C_TSB(a,nu,beta)=sup_S C_TSB(a,nu,beta;S).
+
+These are extended nonnegative numbers. The optimal TSB constant equals
+the displayed supremum, and
+
+  C_TSB(a,nu,beta;S)<infinity <=> T_max^nu(a)>S,
+  C_TSB(a,nu,beta)<infinity   <=> T_max^nu(a)=infinity.
+
+The witness is explicit in the modal energy ledger; it does not depend
+on a chosen unknown singular or regular infinite-dimensional trajectory.
+Existence of a finite value is the substantive open theorem.
+
+TSB22 | INTEGRATED_VARIATION_AND_WEAKER_LAW | EQUIV
+
+Define
+
+  V^+_beta= sup_N integral_0^infty [D_(beta,N)'(t)]_+ dt,
+  V^abs_beta= sup_N integral_0^infty |D_(beta,N)'(t)| dt.
+
+Finite V^+ implies FREE by TSB08, and ABS_TSB implies
+V^abs<=C_w using the energy budget. Consequently
+
+  V^+_beta<infinity <=> V^abs_beta<infinity <=> TSB
+                    <=> global smoothness.
+
+Thus one can work with an integrated positive entropy-production law
+instead of the pointwise TSB bound if analytically easier.
+The equivalence is a result for the actual canonical family; a generic
+probability curve with bounded variation need not have the same pointwise
+derivative bound. The project still records the original TSB as the root.
+
+======================================================================
+6. GGH DILATION, SPECTRAL RESOLVENT, AND FINITENESS
+======================================================================
+
+TSB23 | FIXED_DATUM_DILATED_ACTION | EXACT
+
+For lambda>0 and the same datum and viscosity, let
+
+  F_(nu,lambda,N)(a)
+    = integral_0^infty ||A^(3/4)(I+lambda L)^(-1/2)u_N(t)||_0^2 dt
+    = sum_(k in K_N) kappa_k^3/(1+lambda*kappa_k)
+                           * integral_0^infty |u_hat_N(t,k)|^2 dt.
+
+Since kappa^3/(1+lambda*kappa)<=kappa^2/lambda,
+
+  sup_N F_(nu,lambda,N)(a) <= H_0/(nu*lambda).
+
+For fixed M>0 define the auxiliary, intrinsic budget sections
+
+  S_(nu,lambda)^[M] =
+    {a in X: sup_N F_(nu,lambda,N)(a)<=M}.
+
+Then for 0<lambda<lambda' the sections are nested in increasing order,
+and their union over lambda>0 equals all X. For strictness, choose a
+single real mean-zero shear eigenmode a with convection zero and
+A a=kappa^2 a. For every N containing the mode,
+
+  F_(nu,lambda,N)(a)=||a||_(1/2)^2/(2nu(1+lambda*kappa)).
+
+The remaining N give zero. Adjust the amplitude so that the action
+at lambda' is at most M but the action at lambda exceeds M.
+This establishes strict inclusion for every distinct pair of positive
+parameters. This is dilation of the finiteness operator only.
+
+Monotone convergence and commutation of suprema give
+
+  sup_(lambda>0,N) F_(nu,lambda,N)(a)=sup_N integral_0^infty
+                                             ||u_N||_(3/2)^2 dt,
+
+  union_(M>0) intersection_(lambda>0) S_(nu,lambda)^[M]
+       = REGULAR_T3(nu).
+
+By contrast, intersection_(lambda>0) union_(M>0) S_(nu,lambda)^[M]=X.
+Exchanging these quantifiers is the actual closure difficulty.
+A positive lambda regularizes the observable, not the physical velocity.
+
+TSB24 | POSITIVE_RESOLVENT_GEOMETRY | EXACT
+
+For the actual smooth maximal solution, define the finite positive
+dissipation measure
+
+  m_a = sum_(k != 0) kappa_k^2
+           * (integral_0^Tmax |u_hat(t,k)|^2dt) delta_(kappa_k).
+
+The energy bound gives m_a(total)<=H_0/nu. Similarly m_(a,N) is
+defined for each global Galerkin path. Define either resolvent action
+
+  F_lambda = integral kappa/(1+lambda*kappa) dm,
+  G(lambda)=lambda F_lambda.
+
+Then for lambda,eta>0,
+
+  G'(lambda)=integral kappa/(1+lambda*kappa)^2 dm,
+  [G(lambda)-G(eta)]/(lambda-eta)
+       = integral kappa/[(1+lambda*kappa)(1+eta*kappa)] dm.
+
+The kernel including diagonal values is a Gram kernel in L^2(m).
+Every finite Loewner matrix is positive semidefinite.
+By monotone convergence G'(0+)=integral kappa dm, possibly infinite.
+This is unconditional arithmetic-free positivity of the spectral dilation
+operator, not the conjectural IND inequality in physical remaining time.
+Finite mass does not imply a finite first moment.
+
+TSB25 | TSB_TO_INTRINSIC_GGH_CLOSURE | BRIDGE
+
+Combine TSB09 and TSB23:
+
+  TSB(a,nu,beta) => sup_(lambda,N) F_(nu,lambda,N)(a)<infinity
+                 => a in REGULAR_T3(nu).
+
+For every prescribed M>0 the relaxed sections exhaust X; the undilated
+action criterion is the union of their intersections as above.
+
+The intrinsic physical continuation theorem does not automatically supply
+native GGH exact readout witnesses. In the repository's structural terms,
+GGH representation completeness on already regular data, exact soundness,
+and selected compatible global realization are separate interfaces.
+Do not identify m_a, G(lambda) or this diagonal spectral operator with the
+native GGH graph/certificate operator without a proved calibration.
+
+======================================================================
+7. PROPOSED PHYSICAL LAW VERSUS ESTABLISHED THERMODYNAMICS
+======================================================================
+
+TSB26 | FINITE_ENTROPY_NOT_SUFFICIENT | COUNTERMODEL
+
+The abstract spectrum with kappa_j=2^j and p_j=2^(-j), j>=1, has
+
+  sum p_j=1,   S(p)=2 log 2<infinity,
+  sum kappa_j p_j=infinity.
+
+These frequency levels can be placed on distinct periodic Fourier modes
+up to a fixed factor 2*pi; one can split the mass symmetrically across
++/- modes. This is a probability-measure countermodel, not a solution of
+NSE. It shows that total energy accounting and finite Shannon entropy
+alone cannot yield critical spectral finiteness.
+
+The physical energy identity gives a finite integral of viscous
+dissipation. It does not establish a bound on the entropy-production
+rate of the normalized accumulated spectral ledger. The spectral Gibbs
+distribution is a constructed reference distribution, not the measured
+temperature or equilibrium distribution of a fluid.
+
+The actual additional law TSB asks for
+
+  sum Pi_k (log p_k + beta*kappa_k) <= C nu ||u_N||_1^2,
+
+uniformly in rank and time. The common nonlinear triad conservation
+sum Pi_k=0 cancels constants, not the varying logarithmic or frequency
+weights. In particular one cannot infer TSB from the sign of total
+viscous entropy production or from maximum entropy alone.
+
+The derivative estimate TSB17 isolates exactly what is missing:
+a rank-uniform control of this weighted cubic transfer for arbitrary
+smooth input, not a new entropy identity.
+
+TSB27 | BASIC EXACT ADMISSION CHECKS | EXACT
+
+(a) Zero initial datum: u_N=0 for every N, no nonzero normalization needed.
+    By definition TSB holds trivially; ACT=0.
+(b) One transverse shear eigenmode, or a suitable shear heat evolution:
+    B(u_N,u_N)=0, every modal Pi_k=0, and the ledger p is constant.
+    Hence D'=0 and the optimal TSB witness is zero despite nonzero
+    viscous dissipation. The critical action is explicit.
+(c) Any fixed cutoff N: all-time H^3 is bounded by the energy identity
+    and finite-dimensional norm equivalence; (4.6) yields a finite
+    cutoff-dependent constant. It does not supply a uniform C across N.
+(d) Critical-small data: TSB14 with initial critical norm small controls
+    every H^3 cutoff uniformly from time zero. TSB17 gives an actual
+    TSB proof on this admitted class. This is consistent with the
+    known small-data global regularity theorem, not an extension to all data.
+
+TSB28 | OZI_AND_IND_INTERFACE | SCOPE
+
+The intrinsic GGH resolvent has exact positive Loewner geometry at all
+positive dilation parameters (TSB24). OZI can generate arithmetic
+quadratures of finite Fourier expressions or probability coordinates,
+but such representation does not control the sign of Pi_k or establish
+the rate bound. The frozen IND is a conjectural singular physical-time
+compression admission, not this unconditional spectral resolvent.
+No OZI->TSB, IND->TSB, or SCB->TSB implication is asserted.
+
+======================================================================
+8. OPTIONAL FIXED-LAW RECEIVER FOR THE EXISTING MMSM GOAL
+======================================================================
+
+TSB29 | MEASURABLE_FINITE_HORIZON_ACTION | EXACT
+
+For finite N and S, a -> u_N on [0,S] is continuous in the finite
+projection of the initial datum by ODE continuous dependence. Energy
+bounds prevent finite-time ODE escape. Hence
+
+  A_N,S(a)=integral_0^S||u_N(t)||_(3/2)^2dt
+
+is continuous in the smooth topology. Supremum over countable N yields
+a measurable extended action A_S(a)=sup_N A_N,S(a).
+
+For the ratio witness TSB21, on H_(0,N)>0 the weighted logarithm products
+are continuous even at modal zeros by TSB16, and the denominator stays
+positive. Define zero on H_(0,N)=0. This gives a Borel function of a
+for each fixed t. Since for fixed a the ratio is continuous in t on
+finite intervals, the supremum can be taken over rational times and
+the endpoint of the interval. Thus C_TSB(a,nu,beta;S) is Borel.
+
+TSB30 | FIXED_LAW_ACTION_EXHAUSTION | RECEIVER
+
+Let P be any prescribed probability measure on the actual measured
+smooth T^3 solenoidal core, fixed before nu, horizon and certificate
+budget vary. Assume the measured-core to native-core identification.
+For each fixed nu, the finite-horizon equivalence gives
+
+  P(REGULAR_T3(nu))
+    = lim_(n->infinity) lim_(M->infinity)
+          P({a: C_TSB(a,nu,beta;n)<=M})
+    = lim_(n->infinity) lim_(M->infinity)
+          P({a: A_n(a)<=M}).
+
+Here n ranges over positive integers, M can range over positive integers,
+and the order of the decreasing horizon intersection and increasing
+budget union is preserved. These are measure continuity identities.
+
+To conclude probability one requires the additional fixed-law tightness
+estimate: for every n and epsilon>0 some finite M has certificate
+failure probability at most epsilon, under this SAME prescribed law.
+
+Universal TSB would give all-data physical regularity in this one T^3
+cell, hence full physical mass for that law. For selected global GGH
+admission and the existing MMSM capstone, one still needs:
+  - native exact-readout soundness and measurable selected event;
+  - identification of this action domain with the registered native
+    action profile if a different profile is used;
+  - the regular-to-selected representation gap is null;
+  - separate provider packets for the other dimensions and domains.
+A T^3 pointwise result does not by itself prove the frozen all-cell goal.
+No Gaussian law was selected, changed or verified in this dossier.
+
+======================================================================
+9. ROOT / BRIDGE INDEX AND NATIVE FORMALIZATION PLAN
+======================================================================
+
+ID       Endpoint                                      B-Tier classification
+TSB01    CANONICAL_GALERKIN_SETUP                       definitions + exact
+TSB02    MODAL_ENERGY_LEDGER                             exact
+TSB03    EXACT_MODAL_TRANSFER                            exact
+TSB04    GIBBS_REFERENCE_AND_ENTROPY                     exact
+TSB05    ENTROPY_DERIVATIVE_WITH_ZEROS                    exact
+TSB06    CRITICAL_MOMENT_IDENTITY                        exact
+TSB07    GIBBS_COERCIVE_BOUNDS                           exact
+TSB08    INITIAL_ENTROPY_UNIFORMITY                      exact
+TSB09    TSB_INTEGRATED_BUDGET                            conditional bridge
+TSB10    FREE_ENERGY_ACTION_EQUIVALENCE                  exact + estimates
+TSB11    CRITICAL_AND_H1_PAIRINGS                        classical estimates
+TSB12    PRETERMINAL_GALERKIN_CONVERGENCE_H3              limit derivation
+TSB13    UNIFORM_CRITICAL_ACTION_TO_GLOBAL                continuation bridge
+TSB14    SMALL_CRITICAL_NORM_CONTROLS_H3                  exact estimate
+TSB15    GLOBAL_REGULARITY_TO_UNIFORM_H3                  limit derivation
+TSB16    LOGARITHMIC_SPECTRAL_MULTIPLIER                  exact estimate
+TSB17    ENTROPY_PRODUCTION_ESTIMATE                     exact estimate
+TSB18    GLOBAL_REGULARITY_TO_TSB                        reverse bridge
+TSB19    TSB_NSE_MASTER_EQUIVALENCE                      combined equivalence
+TSB20    FINITE_HORIZON_TSB_CERTIFICATE                   finite-window equiv
+TSB21    OPTIMAL_THERMODYNAMIC_WITNESS                    definition + equiv
+TSB22    INTEGRATED_VARIATION_AND_WEAKER_LAW              combined equivalence
+TSB23    FIXED_DATUM_DILATED_ACTION                       exact + monotone limit
+TSB24    POSITIVE_RESOLVENT_GEOMETRY                      exact
+TSB25    TSB_TO_INTRINSIC_GGH_CLOSURE                     conditional receiver
+TSB26    FINITE_ENTROPY_NOT_SUFFICIENT                    abstract countermodel
+TSB27    BASIC_EXACT_ADMISSION_CHECKS                     explicit subclasses
+TSB28    OZI_AND_IND_INTERFACE                           scope register
+TSB29    MEASURABLE_FINITE_HORIZON_ACTION                 exact measurability
+TSB30    FIXED_LAW_ACTION_EXHAUSTION                     conditional receiver
+
+ROOT     Universal Thermodynamic Spectral Budget TSB   OPEN
+ROOT     Universal periodic smooth NSE at fixed nu     OPEN
+OPEN     A cutoff-independent, arbitrary-data bound on (2.1)
+         in units of nu||u_N||_1^2                     OPEN
+OPEN     Fixed-law certificate tightness for MMSM cell   OPEN
+OPEN     Native GGH exact calibration/selected gap       OPEN
+
+Suggested future native module separation (names are proposed, no files
+or declarations have been generated):
+  Core: finite ledger, entropy conventions and Gibbs inequalities.
+  ModalTransfer: exact Fourier and projected PDE identities.
+  CriticalBudget: finite action and derivative estimates.
+  Continuation: native local theory, Galerkin comparison, small-data tail.
+  Equivalence: per-datum and finite-horizon TSB receivers.
+  DilatedAction: monotone limits, resolvent positivity, intrinsic sections.
+  MeasurableReceiver: measurable witnesses and fixed-law bridges.
+
+Dependency order:
+  TSB01 -> TSB02,03 -> TSB04,05,06 -> TSB07,08
+  TSB09 + TSB11,12,13 -> TSB sufficient for global NSE.
+  TSB11,12,14,15,16,17 -> TSB18 reverse.
+  Both directions -> TSB19,20,21,22.
+  TSB19 + TSB23,24 -> TSB25.
+  TSB20,21 + measurability -> TSB29,30.
+
+Three suggested proof-work microgoals for a later explicit assignment:
+  M1: prove finite ledger and entropy coercivity with zero conventions.
+  M2: prove physical Sobolev and logarithmic multiplier estimates.
+  M3: connect the continuation and converse interfaces with exact domains.
+Ordinary analytic theorem binders must remain visible. If native PDE
+providers are unresolved, use a conditional receiver, not an unconditional
+certification label. No Lean execution is authorized by this text.
+
+======================================================================
+10. FINAL MATHEMATICAL ASSESSMENT
+======================================================================
+
+The proposed thermodynamic admission law can be made a precise standalone
+conjecture. Its physical content is not simply entropy increase. It is a
+uniform bound on the weighted nonlinear production of spectral free energy
+relative to finite total viscous dissipation.
+
+The new on-paper result is an equivalence with global smooth periodic
+regularity, including the reverse direction through higher Sobolev control.
+It makes TSB a useful analytical interface, but does not reduce the
+unresolved global regularity question to an already known physical law.
+
+GGH dilation exhausts the smooth-data space for each fixed positive budget
+without altering the datum or viscosity. The undilated limit is exactly
+the physical critical action. It is the uniformity of the budget as
+lambda decreases to zero, not the existence of relaxed finite sections,
+that must still be established.
+
+All dependencies remain scoped to unforced periodic three-dimensional NSE.
+Nothing here certifies a whole-space transfer, forced singular seed, SCB,
+IND, OZI, universal native GGH admission, or the all-domain MMSM goal.
+
+END OF B-TIER DOSSIER
