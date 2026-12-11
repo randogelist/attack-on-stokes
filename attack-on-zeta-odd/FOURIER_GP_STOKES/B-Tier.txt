@@ -1311,6 +1311,125 @@ EVIDENCE BOUNDARY:
 
 ======================================================================
 
+11F. MODULAR RANK SWEEP FOR THE PERTURBED FAMILY
+======================================================================
+
+We now have exact finite-field full-rank certificates for seven odd
+values of r, using the same 21-type perturbation family.
+
+FIXED MODULUS:
+  p0 = 1009, which is prime.
+
+WHY REDUCTION IS VALID:
+  At n=1, h0=152 and the pole range is k=49,...,103.
+  The local principal-part expansions use only:
+    - factorials 45! and (150-2 eta)!, with 2<=150-2eta<=54;
+    - nonzero integer differences i-k with |i-k|<=54;
+    - integer binomial coefficients.
+  Therefore every denominator in the coefficient matrix is a product
+  of integers whose prime factors are at most 54. In particular every
+  denominator is a unit modulo 1009.
+
+  Hence a nonzero determinant modulo 1009 proves that the corresponding
+  rational coefficient matrix has nonzero determinant over Q.
+
+EXACT COEFFICIENT COMPUTATION:
+  For each direction multiset V, let
+
+    R_(V,1)(t)
+      = (152+2t)
+        * [ ((t+1)...(t+45))((t+107)...(t+151))/(45!)^2 ]^r
+        * product_(eta in V) [
+            (150-2eta)! /
+            product_(i=eta+1)^(151-eta)(t+i)
+          ].
+
+  For k=49,...,103, define a_(i,k) by
+
+    epsilon^(5r+1) R_(V,1)(-k+epsilon)
+      = sum_(j>=0) b_j epsilon^j,
+    a_(i,k)=b_(5r+1-i).
+
+  Then the row entry is the exact GP coefficient
+
+    A_(V,s,1)
+      = binom(s-1,r-1) sum_(k=49)^103 a_(s-r+1,k),
+
+  for s in S_r={r+2,r+4,...,6r-1}.
+
+PATTERN ENUMERATION:
+  Use the 21 ordered types
+
+    (48,49),(48,51),(48,52),(48,54),
+    (50,55),(50,57),(50,58),(50,59),
+    (53,61),(53,62),(53,63),(53,64),
+    (56,65),(56,66),(56,67),(56,68),
+    (60,69),(60,70),(60,71),(60,72),(60,73).
+
+  Enumerate all multiplicity vectors with total <=d recursively in
+  this type order, with the last type varying fastest. Index 0 is the
+  unmodified base vector. For a pattern (p,a,m), replace m copies of
+  p by a.
+
+CERTIFICATES:
+  The selected row indices, number of columns M_r=(5r-1)/2, and
+  determinants modulo 1009 are:
+
+    r    d    candidate count    M_r    det mod 1009
+    3    1          22             7         922
+    5    1          22            12         157
+    7    2         253            17         289
+    9    2         253            22         982
+    11   2         253            27         349
+    13   3        2024            32         354
+
+  Selected candidate indices:
+
+    r=3:
+      0,1,2,3,4,5,6
+
+    r=5:
+      0,1,2,3,4,5,6,7,8,9,10,11
+
+    r=7:
+      0,1,2,3,4,5,6,7,9,10,11,14,15,16,20,21,22
+
+    r=9:
+      0,1,2,3,4,5,6,7,9,10,11,14,15,16,20,21,22,
+      27,28,29,35,36
+
+    r=11:
+      0,1,2,3,4,5,6,7,9,10,11,14,15,16,20,21,22,
+      27,28,29,35,36,45,55,66,78,91
+
+    r=13:
+      0,1,2,3,4,5,6,7,8,9,10,11,12,16,17,19,20,21,
+      22,30,31,34,35,36,37,50,51,55,56,57,77,84
+
+Every displayed determinant is nonzero modulo 1009. Thus the
+perturbed coefficient matrix has full rational row rank for these
+six r-values at n=1.
+
+The earlier r=3 certificate in Section 11E uses a different seven-row
+selection and determinant 737 modulo 1009. Both are valid independent
+finite certificates.
+
+REPRODUCIBILITY:
+  attack-on-zeta-odd/FOURIER_GP_STOKES/rank_certificate.py
+
+  The script constructs the local power-series coefficients in F_1009,
+  forms the selected matrices, and asserts the six determinant values.
+  It uses exact integer modular arithmetic, not floating-point
+  approximations.
+
+EVIDENCE LIMIT:
+  These computations establish six finite rank instances, not the
+  uniform statement for all odd r. They do not prove a general
+  determinant formula, a cofactor-height estimate, a uniform saddle
+  bound, or target-specific prime-local nonvanishing after elimination.
+
+======================================================================
+
 ======================================================================
 
 ======================================================================
@@ -1364,6 +1483,10 @@ AX12 SUBLINEAR_MULTIPLICITY_PHASE_AND_ARITHMETIC_BUDGET
   Exact 21-type multiplicity-pattern count, Params.Valid preservation,
   phase perturbation O(d), and denominator exponent bound
   C2'_modified <= 214.8r+116.2d-3 for d<=r-1.
+
+AX13 FINITE_PERTURBED_COEFFICIENT_RANK_CERTIFICATES
+  Exact rational full-rank certificates modulo 1009 for r=3,5,7,9,11,13
+  at n=1, with reproducible local-expansion arithmetic.
 
 WX — WORK ENDPOINTS
 -------------------
@@ -1475,6 +1598,12 @@ BX11 R3_TARGET_ISOLATION_MODULAR_CERTIFICATE
   modulo 1009. Denominators are 1009-units, so the rational determinant
   is nonzero. Paper-complete finite certificate; Lean verification pending.
   This is not the uniform rank theorem WX07.
+
+BX12 PERTURBED_RANK_SWEEP_MOD_1009
+  Exact finite full-rank certificates for r=3,5,7,9,11,13 at n=1,
+  with determinants 922,157,289,982,349,354 modulo 1009 respectively.
+  Reproducible script: rank_certificate.py. Lean verification pending.
+  This finite sweep is not a uniform rank theorem.
 
 BX STATUS:
   Paper derivation complete; Lean source and exact dependency closure
@@ -1653,14 +1782,15 @@ AX:
   fibres, gcd/Jordan Gram factorisation, GP Hankel representation,
   GP-Loewner trace/essential shift, higher-order filter identities,
   prime-local congruence, and exact single-entry Zudilin phase
-  perturbation plus the sublinear multiplicity phase/arithmetic
-  identities form the A-Tierable structural spine.
+  perturbation, sublinear multiplicity phase/arithmetic identities,
+  and finite perturbed-rank certificates form the A-Tierable spine.
 
 BX:
   The exact finite and operator identities listed in Section 12 are
   paper-complete formalization candidates. BX10 has an upstream Lean
   source; its comparator6r result and the current Lean 4.33.0 project
-  port are not verified in this batch. BX11 is a new finite modular
+  port are not verified in this batch. BX11 and BX12 are finite
+  modular-rank formalization candidates awaiting Lean verification. BX11 is a new finite modular
   determinant certificate awaiting Lean formalization.
 
 WX:
