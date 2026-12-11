@@ -23,24 +23,30 @@ SOURCE STATUS:
   specialization takes only KGRHStrongCofinalSeven. The derivative
   identity and positive prime-series convergence are internalized from
   Mathlib; no external BX10 provider binder remains.
+  The target now defines the exact Mathlib odd-zeta carrier in Spine/Core.lean
+  and no longer imports the mixed-HVR OddZetaConditional receiver.
   The alternate mixed-HVR Lean source remains separate.
 EVIDENCE:
-  Latest KGRH source edit: 01713fd5feae37fabebb6feb5b07086ed8ceab91.
-  Repository main HEAD observed during A-Tier preparation:
-  d448446b31beaa01c05121eaad6d1d6bacd2518d.
+  Latest corrected KGRH source commit:
+  b35ce641b915d450b770892dc0e207ad7b1535cd.
+  Repository main HEAD at corrected source publication:
+  b35ce641b915d450b770892dc0e207ad7b1535cd.
   Source has been statically read back only; no Lean/Lake/kernel
   execution or native result is claimed.
   Alternate HVR request odd-zeta-serious-f242c1dc-e07-r1 remains bound
   to source commit f242c1dcf337d1a5a6624fd1a0045392bb1d1db7 and
   leaner-e-07; it does not authorize the KGRH target.
-  KGRH native request kgrh-odd-zeta-20261211-01:
+  Corrected KGRH native request kgrh-odd-zeta-20261211-02:
     SUBMITTED to randogelist/test/main at scheduler commit
-    c5db8ee154e17281c84a770636d000ae34daa1ba;
-    source commit 83f9ef01e683c9102ecb40c004b9cc9459c5f098;
+    bb02d792d24ef8d33889746dae418a162dd6478b;
+    source commit b35ce641b915d450b770892dc0e207ad7b1535cd;
     package attack-on-zeta;
     target +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts;
     worker leaner-e-01.
-  QUEUED/RUNNING/FINISHED are UNKNOWN; no polling performed.
+  Previous request kgrh-odd-zeta-20261211-01 remains bound to the
+  pre-isolation source commit 83f9ef01e683c9102ecb40c004b9cc9459c5f098;
+  its later states are UNKNOWN and it is superseded as source candidate.
+  QUEUED/RUNNING/FINISHED for request 02 are UNKNOWN; no polling performed.
   No native work pass, final certification, database admission, or
   publication is claimed for either route.
 PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS remains unchanged.
