@@ -1,0 +1,438 @@
+NSE_AXIOMATIC_MULTIVERSE
+B-TIER SUPPLEMENT 05 — UNIFORM FORCE REMOVAL AND CRITICAL RESPONSE RADIUS
+2026-12-11 | main | on-paper derivation; not Lean-certified
+
+MASTER TARGET: NAM50 — CRITICAL_FORCE_RESPONSE_EQUIVALENCE
+
+For normalized periodic 3D H^1 mild NSE, let H_m be the compact set
+of heat responses from ||a||_H2<=m and ||P f||_Linf([0,m];H1)<=m.
+Let B_m be the closed subset whose actual forced strong solutions
+do not survive through m. Put
+  g(h)=||h-S(.)h(0)||_C([0,m];H1),
+  gamma_m=inf {g(h): h in B_m}, inf empty = +infinity.
+Then gamma_m is attained whenever B_m is nonempty, its strict
+rational lower cut is uniformly c.e., and
+  R_T <=> forall m>=1, gamma_m>0,
+  R_F <=> forall m>=1, gamma_m=+infinity.                 (A)
+Here R_T is unrestricted unforced periodic H^1 mild regularity
+(equivalent to smooth-data regularity in 3D), and R_F is normalized
+forced periodic H^1 mild regularity. Neither truth is established.
+This is a deterministic B-Tier supplement, not a change to the
+frozen MMSM_ALL_DIMENSIONS_BOTH_DOMAINS goal.
+
+Dependencies: Supplement 04, B-Tier_FORCED_PERIODIC_COMPRESSION.txt,
+commit ecc0069cbc2b6bcf661ece85b368d4ff214be364, sections 1–5;
+Supplement 03, B-Tier_EUCLIDEAN_COMPACT_CORE.txt,
+commit 2056003c47c251a974ba60074102eef066f93005.
+The existing low-oracle construction and exact rational interval
+verification are used only at their on-paper scope. No compiled
+evidence is inferred.
+
+External quantitative input for the unrestricted Euclidean extension:
+T. Tao, A quantitative formulation of the global regularity problem
+for the periodic Navier-Stokes equation, Dynamics of PDE 4 (2007),
+293–302, https://arxiv.org/abs/0710.1604, Theorem 1.4.
+T. Tao, Localisation and compactness properties of the Navier-Stokes
+global regularity problem, Analysis & PDE 6 (2013), 25–107,
+https://arxiv.org/abs/1108.1165, Theorem 1.20(vi) and Section 14.
+See the author's discussion of periodic compactness versus
+whole-space concentration compactness:
+https://terrytao.wordpress.com/2011/08/04/localisation-and-compactness-properties-of-the-navier-stokes-global-regularity-problem/
+These are qualitative/quantitative equivalences, not regularity proofs.
+
+1. NAM47 — UNIFORM FORCE REMOVAL ON A COMPACT INITIAL SET
+
+Fix T>0, viscosity 1 and either T^3 or R^3. Use the usual normalized
+Leray pressure convention; write S(t)=exp(t Delta) and
+  z_f(t)=integral_0^t S(t-r)P f(r)dr,
+  eta_T(f)=||z_f||_C([0,T];H1).
+Forces f are in L^infinity([0,T];H1), extended by zero afterward.
+They need not share a common forcing bound unless explicitly stated.
+Let T_*(a,f) denote the maximal strong H^1 mild lifespan for that
+extended force. Survival through T means T_*>T. Existence in
+C([0,T];H1) implies extension past T by the local theory and the
+bounded extended force.
+
+The standard 3D H^1 bilinear estimate gives, for either fixed domain
+and intervals I=[b,b+l] of length l<=1,
+  ||integral_b^. S(.-r)P div(u tensor v)dr||_C(I;H1)
+     <= C l^(1/4) ||u||_C(I;H1)||v||_C(I;H1).
+On the normalized torus take C=1200 as in NAM43. In R^3 one can
+use any larger rational constant obtained by the Fourier convolution
+bound: the convolution of (1+|xi|^2)^(-1) with itself is at most
+C_0/(1+|xi|), by splitting into neighborhoods of 0 and xi,
+the remaining ball of radius 2|xi|, and the exterior tail.
+For |xi|<=1 the integral is bounded by a fixed constant
+(Cauchy-Schwarz, with each factor in L^2); for |xi|>1 the two
+neighborhoods each contribute O(|xi|^-1), the intervening region
+has volume O(|xi|^3) and integrand O(|xi|^-4), and the far
+tail integrates |y|^-4. All constants are elementary. Weighted
+Cauchy-Schwarz then bounds H^1 times H^1 into H^(1/2);
+the heat map from H^(-1/2) to H^1 contributes lag^(-3/4).
+This yields the same mild estimate as the periodic one.
+The choice of fixed Fourier normalization changes only C.
+
+Let U be an exact unforced trajectory on [0,T], with
+||U||_C H1<=M, integer M>=1. For the forced solution with the
+same initial datum, U has global mild defect -z_f. Choose an
+integer N such that l=T/N<=min(1,[2C(2M+1)]^(-4)).
+If delta=eta_T(f), the defect on a restarted interval has norm
+<=2delta, since its local expression is
+  z_f(t)-S(t-b)z_f(b).
+As long as ||u-U||<=1, the mild comparison gives
+  E_(j+1)<=2E_j+4delta, E_0=0.
+The slightly larger bound 5*2^N delta controls all intervals.
+Hence
+  eta_T(f)<(5*2^N)^(-1)                                  (1)
+implies survival through T and ||u-U||_C H1<1.
+The strict inequality closes the first-exit bootstrap, and local
+continuation rules out a finite endpoint at or before T.
+The same reasoning permits a global mild defect, or a perturbation
+of the entire heat response rather than an actual force.
+The forcing norm may be very large individually: only the heat
+response occurs in this comparison. The force class still supplies
+the usual local existence/continuation theorem.
+
+Now let K be any compact set of real solenoidal H^1 initial data.
+If every unforced datum in K survives through T, continuous
+dependence gives a common finite M on [0,T] by compactness:
+each regular trajectory has a neighborhood with bounded norms,
+and finitely many neighborhoods cover K. The above stability
+radius is then uniform over K. Conversely any such uniform
+radius covers the zero force. Therefore
+  (forall a in K, T_*(a,0)>T)
+    <=> exists epsilon>0 forall a in K forall admissible f,
+          eta_T(f)<epsilon => T_*(a,f)>T.                 (2)
+
+Negating and choosing epsilon=2^(-j) gives the exact dual:
+  (exists a in K, T_*(a,0)<=T)
+    <=> exists sequence (a_j,f_j) with a_j in K,
+          eta_T(f_j)->0 and T_*(a_j,f_j)<=T.              (3)
+For the easy direction take the same bad datum and zero force.
+For the other direction either use (2), or extract a strongly
+convergent initial subsequence and compare with its unforced
+trajectory if regular. A stronger sequential observation:
+if a_j->a strongly in H^1, eta_T(f_j)->0 and every pair fails,
+then T_*(a,0)<=T. The global heat-response difference is at
+most ||a_j-a||_H1+eta_T(f_j), so comparison to the exact
+unforced trajectory of a proves the assertion.
+
+For the compact localized Euclidean exhaustion K(n,m) of NAM35,
+the same reasoning works in H^s for s=n+2 and all n>=3, with
+force in L^infinity H^s and eta defined in C H^s. Use the
+H^s algebra estimate and heat derivative factor lag^(-1/2);
+the integrated bilinear estimate has factor O(l^(1/2)).
+In 3D the H^1 version also applies to the compact set K(3,m)
+because it is compact in H^s and thus H^1, and unforced H^1
+regularity on a finite window implies high-Sobolev persistence
+for initial data already in H^s (standard positive-time smoothing
+and local uniqueness). The force-removal conclusion concerns
+the unforced equation, regardless of high-norm regularity of
+the approximating forced trajectories.
+
+2. NAM48 — UNRESTRICTED 3D FIXED-BUDGET ROBUSTNESS
+
+On R^3 the entire H^1 ball is not compact. Nevertheless if
+global unforced H^1 regularity R_E holds, Tao's qualitative/
+quantitative equivalence gives, for every m>=1, a uniform
+finite H^1 trajectory bound M(m) on [0,m] for all data with
+||a||_1<=m. If the quantitative statement is formulated on
+smooth segments, extend it to mild H^1 solutions by the
+standard positive-time smoothing and continuous dependence,
+with slack in the norm/time budgets. The periodic version
+follows from the analogous 2007 theorem or standard compactness
+after a positive-time restart. Thus (1) gives a positive uniform
+response radius even for the noncompact H^1 ball, conditional
+on the corresponding full global regularity statement.
+
+Write R_Omega for global unforced H^1 regularity in either
+three-dimensional domain. Then
+  R_Omega <=>
+    forall m exists epsilon>0 forall ||a||_1<=m forall f,
+       eta_m(f)<epsilon => T_*(a,f)>m.                    (4)
+The reverse direction follows by zero force and exhaustion.
+The exact dual is
+  not R_Omega <=>
+    exists m and sequence (a_j,f_j) with
+      ||a_j||_1<=m, eta_m(f_j)->0, T_*(a_j,f_j)<=m.       (5)
+This implication uses Tao's global qualitative/quantitative
+equivalence in the forward robustness direction; it does not
+assert that regularity for just one arbitrary noncompact norm
+ball gives a uniform bound without an additional argument.
+
+This separates a real force-removal route from absolute smallness
+without bounded budgets. In particular a candidate localized
+construction may use a_j of bounded H^1 but with diverging
+spatial moments. Formula (5) certifies an unrestricted
+unforced obstruction, not automatically a W_3 obstruction.
+The latter requires a_j lying in a fixed K(3,m0), or another
+strongly precompact class with limit known to be in W_3.
+
+3. NAM49 — WEAK-NULL AND OSCILLATORY FORCE EXCLUSION ON T^3
+
+Fix T and B. On the periodic torus the operator
+  f -> z_f
+maps the weak-star compact L^infinity([0,T];H^1) ball of radius B
+to a compact subset of C([0,T];H^1), by NAM42 with zero initial
+datum (replace the integer horizon by T or extend to a larger
+integer interval). If f_j tends weak-star to zero in this ball,
+every convergent subsequence of responses has limit zero:
+test each Fourier coefficient at a fixed t against its
+integrable heat kernel. Compactness then gives eta_T(f_j)->0.
+The assertion also holds for projected forces P f_j, and one
+can assume only that their projected weak-star limit is zero.
+
+Quantitatively, if P_J P f=0 at almost every time, the high
+frequency estimate yields
+  eta_T(f)<=B/J^2.
+If P_J P f has mean zero on each cell of a rational time
+partition of mesh Delta, the averaging estimate of NAM42 gives
+  eta_T(f)<=(B/J^2)+(6TB J^2+2B)Delta.
+Both bounds are uniform over all forces with the indicated
+constraints. The coefficient 6 arises from |k|^2<=3J^2
+on the Fourier cube and the bound 2B on a difference from
+the cell average. Complete cells cancel, and the possible
+partial cell contributes at most 2B Delta. The cell-average
+hypothesis here is exact; it is not asserted for an arbitrary
+oscillatory force without proving its cancellations.
+
+Consequently, a sequence of singular forced periodic solutions
+with uniformly bounded initial H^1 norm, uniformly bounded
+forcing H^1 norm, bounded singular times and weak-star null
+projected forces implies not R_T, by (5) and extension of all
+forces to one common finite horizon. For fixed compact initial
+sets the corresponding localized implication follows directly
+from (3). Equivalently, conditional on R_T, sufficiently
+high-frequency forcing of bounded size is harmless at any
+fixed initial norm/time budget; the stability radius determines
+how high the frequencies must be. This does not claim uniform
+regularity for arbitrary nonoscillatory forces.
+
+On R^3 weak convergence alone is insufficient to imply strong
+heat-response convergence. Spatial translations of one nonzero
+force can converge weakly to zero while the response norm
+stays constant, since the heat operator commutes with translations.
+One must verify a strong response estimate or an appropriate
+spatial tightness condition. No Galilean removal of force is
+asserted: a large background velocity changes the initial norm
+budget and pressure normalization matters.
+
+4. NAM50 — CRITICAL FORCE-RESPONSE RADIUS
+
+Return to the periodic compact response space H_m of NAM42.
+Its elements h(t)=S(t)a+z_f(t) have ||a||_2<=m and
+||f||_Linf H1<=m, with real solenoidal data and f projected.
+Let O_m consist of those responses admitting a strong solution
+through m, and let B_m=H_m minus O_m.
+By NAM43–44, O_m is relatively effectively open in H_m;
+B_m is relatively effectively closed and compact.
+The mild solution depends only on h. Thus this definition is
+independent of a choice of representative for the force.
+In fact a=h(0) and the projected f=h_t-Delta h as a distribution
+are uniquely determined, with f identified almost everywhere.
+
+Define
+  g_m(h)=||h-S(.)h(0)||_C([0,m];H1).
+It is nonnegative, bounded by m^2 on H_m, and 2-Lipschitz:
+  |g_m(h)-g_m(k)|<=||h-k||_C H1+||h(0)-k(0)||_H1
+                      <=2||h-k||_C H1 .
+Moreover g_m(h)=0 exactly when the projected force is zero
+almost everywhere, since the zero heat response has zero
+distributional derivative minus Laplacian. This characterization
+includes arbitrary gradient forces through the projection.
+
+Set
+  gamma_m=inf_{h in B_m} g_m(h),  inf empty=+infinity,
+  d_m=min(1,gamma_m).
+If B_m is nonempty, compactness and continuity attain the
+infimum in [0,m^2]. Thus
+  gamma_m=0 iff B_m contains an unforced response;
+  gamma_m=+infinity iff B_m is empty;
+  0<gamma_m<+infinity iff all unforced H^2 data in the
+    level survive, but some admissible forced datum fails.
+All implications are exact, with no assertion that the third
+case actually occurs for NSE.
+
+The radii gamma_m and d_m are nonincreasing in m. Indeed a
+bad response at m can be extended to m+1 by extending its
+force by zero. Its initial and forcing budgets still qualify,
+failure persists, and the added response for t>=m is
+S(t-m)z_f(m), whose norm is at most the earlier supremum.
+Therefore the g value is unchanged by extension. Taking
+infima gives monotonicity, including the empty-set convention.
+
+The unforced periodic H^1 regularity statement is equivalent
+to all unforced H^2 exhaustion levels surviving, by local
+smoothing and uniqueness. The forced global H^1 problem is
+equivalent to all the forced levels surviving, as in NAM41.
+Hence the two equivalences (A) in the master statement follow.
+The positive threshold is an unforced closure condition;
+an infinite threshold is the stronger forced closure condition.
+
+5. NAM51 — EFFECTIVE LOWER CUT OF THE CRITICAL RADIUS
+
+For every nonnegative rational q,
+  gamma_m>q iff H_m = O_m union {h in H_m:g_m(h)>q}.       (6)
+If B_m is empty this holds trivially. If B_m is nonempty,
+the implication from cover to strict inequality uses attainment:
+all values on B_m exceed q, and the minimum is attained.
+The converse follows directly from the definition.
+
+The strict inequality g_m(h)>q is effectively open. On the
+finite rational response centers of NAM42 the value of g_m
+is computable to any prescribed tolerance, by finite Fourier
+time-cell exponential norm enclosures. The 2-Lipschitz bound
+provides an effective extension to arbitrary response names.
+Regular balls forming O_m are effectively enumerated by NAM44.
+
+Here is a finite-cover semidecision for the right side of (6).
+Enumerate finer finite nets E_j in H_m with known coverage
+radius r_j=2^(-j), and enumerate more certified regular balls.
+For each center h_i in a candidate net, try to certify either
+  dist(h_i,b)+r_j<r_b for some enumerated regular ball B(b,r_b),
+or
+  g_m(h_i)-2r_j>q.
+Use rational upper distance and lower g enclosures, accepting
+only verified strict inequalities. Every calculation terminates
+for a chosen precision; dovetail over nets, enumeration stages
+and precisions. Acceptance requires a successful test for every
+center of one finite net. It proves the whole cover by the
+triangle inequality and the Lipschitz bound.
+
+If the cover holds, compactness gives finite regular balls
+together with the g>q open set covering H_m. The continuous
+maximum of their finitely many positive interior margins
+has positive minimum on H_m. For sufficiently fine nets and
+enclosures all tests then succeed. More explicitly, use
+r_b-dist(h,b) for each regular ball and (g_m(h)-q)/2
+for the other open set; their maximum is continuous and
+strictly positive on the compact space. Thus the semidecision
+is complete. If B_m contains an h with g_m(h)<=q, soundness
+prevents acceptance. No unbounded universal verification
+is hidden in a single finite accepting trace.
+
+Let L(m,q,c) be the primitive recursive predicate validating
+a finite accepting computation of this procedure, with the
+rational q encoded by a numerator and positive denominator.
+Then
+  gamma_m>q iff exists c L(m,q,c)=1.                      (7)
+Thus gamma_m is uniformly lower semicomputable as an extended
+real, and d_m is a uniformly lower semicomputable real in [0,1].
+The latter can be approximated monotonically from below using
+the rational lower-cut enumeration. A 0' oracle can compute
+d_m by rational bisection; this is an upper bound and does not
+give ordinary computability of the critical value.
+
+In particular
+  R_T iff forall m exists c L(m,0,c)=1.
+For the forced statement, gamma_m is either infinite or <=m^2,
+so
+  R_F iff forall m exists c L(m,m^2,c)=1.
+Both statements have Pi^0_2 upper representatives with the SAME
+verifier, evaluated at two different threshold parameters.
+This is not a new improvement in their minimal hierarchy
+complexity over NAM19 or NAM41; it unifies the two predicates.
+Prime indexing of m and c gives the corresponding prime
+arithmetic form without any prime-distribution conjecture.
+
+6. NAM52 — CRITICAL AMPLITUDE BOUNDARY
+
+Suppose at one level m all unforced data survive but some
+forced response fails. Then 0<gamma_m<=m^2 and the compact
+bad set contains a minimizer h_*=S(.)a_*+z_(f_*).
+Its normalized force amplitude cannot be reduced while retaining
+failure on the same initial datum and horizon. For 0<=lambda<1,
+  h_lambda=S(.)a_*+lambda z_(f_*) in H_m,
+  g_m(h_lambda)=lambda gamma_m<gamma_m.
+Therefore h_lambda is regular through m; h_* is not.
+This proves the existence of an exact critical force-amplitude
+endpoint under the stated premise. No assertion is made for
+lambda>1, for times beyond m, or about a pointwise SCB inequality
+at h_*.
+
+The minimizing response need not be computable in the fixed
+low oracle, because gamma_m need not be computable there.
+For a rational q with gamma_m<=q and B_m nonempty, the set
+B_m intersect {g_m<=q} is nonempty effectively closed in
+the compact response space. The same bad-tree construction
+as NAM44, with additional tests rejecting only verified
+g_m>q and sufficient net-error margins, yields a low response
+name from the universal binary DNC oracle A, under the promise
+of nonemptiness. This supplies low witnesses with an assigned
+rational response budget, not necessarily an exact minimizer.
+It does not decide gamma_m<=q or construct a singular solution
+without its premise.
+
+7. NAM53 — EXACT LOCALIZATION SEAM AND MULTIVERSE
+
+Let R_W(3) be the Euclidean unforced first-moment class of
+NAM35. The open implication NAM40 is
+  not R_E => not R_W(3).
+By the compact exhaustion and (3), it would suffice to derive
+from not R_E a sequence of forced incomplete solutions with:
+  one fixed initial compact set K(3,m0);
+  one fixed finite singularity horizon T;
+  eta_T(f_j)->0.
+Alternatively require strongly convergent initial data with
+limit in W_3 and the same vanishing response and horizon.
+These are exact sufficient conditions, not established
+consequences of Tao's spatial cutoff or the scaling in NAM45.
+
+The latter scaling does not satisfy the budget conditions.
+For f_lambda=lambda^3 f(lambda^2 t,lambda x) on R^3,
+its H^1 forcing norm decreases with lambda, but the horizon
+grows as lambda^(-2), the initial L^2 norm grows as
+lambda^(-1/2), and the heat response itself scales as the
+velocity:
+  z_(f_lambda)(t,x)=lambda z_f(lambda^2 t,lambda x).
+Thus its L^2 response norm on the correspondingly enlarged
+horizon grows as lambda^(-1/2) if z_f is nonzero.
+The absolute forcing amplitude is not the correct smallness
+condition. One cannot infer force removal from that scaling.
+Similarly a translation to infinity does not in general
+shrink the global response norm on R^3.
+
+The periodic-to-Euclidean and Euclidean-to-periodic unforced
+bridges still require a construction with the matching geometry,
+pressure and budgets. The radius theorem gives a precise
+receiving endpoint for such a construction; it does not supply
+it. A common forcing response that stays positive on all
+unforced regularity levels but is finite on a forced failure
+level would represent the logically distinct third possibility:
+  R_T and not R_F.
+The other allowable truth assignments, given R_F=>R_T, are
+R_T and R_F, or not R_T and not R_F. Their consistency in
+ZFC and actual truth are unresolved; the impossible assignment
+R_F and not R_T is excluded by restriction. The threshold
+classification is arithmetic and therefore absolute between
+models with the same natural-number structure. No forcing
+extension of ZFC or particular model construction has been
+performed. No SCB/IND axiom is proved, and no fixed-law MMSM
+coverage or selected-GGH null-gap claim follows.
+
+ENDPOINT REGISTER
+NAM47 UNIFORM_FORCE_REMOVAL                  compact-set iff
+NAM48 FIXED_BUDGET_H1_ROBUSTNESS              global iff, Tao input
+NAM49 WEAK_NULL_OSCILLATORY_FORCE_EXCLUSION   periodic compact response
+NAM50 CRITICAL_FORCE_RESPONSE_EQUIVALENCE     master exact on-paper iff
+NAM51 EFFECTIVE_CRITICAL_RADIUS_LOWER_CUT     primitive recursive traces
+NAM52 CRITICAL_AMPLITUDE_BOUNDARY             conditional minimizing pair
+NAM53 LOCALIZATION_SEAM_AND_MULTIVERSE       exact receiver; bridge open
+OPEN  NAM40 unforced localization-of-failure
+OPEN  unforced two-way domain transfer
+OPEN  R_T => R_F with normalized pressure
+OPEN  relative consistency / ZFC independence
+
+EVIDENCE AND WORKFLOW
+Prepared B-Tier on-paper source, supplement only. Standard local H^1
+theory, compact heat response, explicit mild stability and Tao's
+qualitative/quantitative theorems are the mathematical interfaces.
+No novelty or optimality claim. No accepting verifier was executed,
+no actual singularity, critical pair or consistency model constructed.
+No Lean or Lake execution or kernel checking.
+Existing private main publication only. Provider reference
+286f544daf68c3dbb0aba5f3493f105d92157d78 and active NOTE-0051 read.
+No provider-pin adoption, project-goal change, worker assignment,
+compile submission, assistant local Lean/Lake/kernel run, explicit
+hashing, polling, final certification, database admission or binary
+publication.
