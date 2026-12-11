@@ -49,7 +49,7 @@ EVIDENCE:
     worker leaner-e-02.
   Request 04 QUEUED/RUNNING/FINISHED and its diagnostics are UNKNOWN.
   Request 04 is bound to bf2da61 and does not include latest source
-  8756ed32. Do not duplicate until request 04 reaches a matching terminal
+  a3939345. Do not duplicate until request 04 reaches a matching terminal
   result; no CI/GitHub polling has been performed.
   No native work pass, kernel audit, final certification, database
   admission, or publication is claimed.
@@ -3826,7 +3826,7 @@ The same edit explicitly imports:
 Request 04 remains immutably bound to:
   bf2da61a41076c78385be01feb063366f3c4015c
 
-It does not compile or verify source 8756ed32. Its later state remains
+It does not compile or verify source a3939345. Its later state remains
 UNKNOWN; no CI/GitHub polling was performed. No duplicate is submitted
 until request 04 has a matching terminal result.
 
