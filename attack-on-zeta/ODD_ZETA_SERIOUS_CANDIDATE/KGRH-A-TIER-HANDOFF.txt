@@ -253,4 +253,86 @@ leaner-e-07 for the alternate mixed-HVR source only. It does not
 authorize or evidence this KGRH target. The KGRH target has its own exact
 immutable request 05; no state is inferred from the alternate request.
 
+
+MERGED ZETA(7) GDMRH LAX ROUTE — TARGET RE-SCOPE
+------------------------------------------------
+
+The active mathematical target is ZETA7_IRRATIONALITY, not the
+universal all-odd theorem. The existing declaration
+ZETA7_KGRH_CONDITIONAL_PUBLIC is the downstream arithmetic receiver;
+it assumes KGRHStrongCofinalSeven directly.
+
+The merged upstream paper chain is:
+
+  LAX-RH01:
+    Universal Dedekind RH for every number field.
+
+  LAX-GDMRH-7-COFINAL:
+    for every J>=2, there exists j>=J with GDMRH(3,j!).
+
+  CX-AHVR01:
+    FULL_AHVR, fixed primitive-character witness/readout scope.
+
+  CX-AHVRPNT01:
+    AHVRPNT_UNCONDITIONAL, fixed-character/fixed-test
+    prime-zero reconstruction scope.
+
+For each selected factorial modulus L=j!, the analytic transfer
+gives StrongKGRHSlice(3,L). Cofinalization supplies exactly
+KGRHStrongCofinalSeven. The existing arithmetic receiver then proves
+
+  Irrational(riemannZeta 7).
+
+The global LAX-GDMRH-ALL is stronger than needed. The zeta(7)
+target only requires the cofinal factorial k=3 restriction.
+
+PLANNED MERGED PUBLIC DECLARATION — NOT YET IN LEAN SOURCE
+----------------------------------------------------------
+
+Conceptual assumption interface:
+
+  LAX_RH01
+  LAX_GDMRH_7_COFINAL
+  CX_AHVR01
+  CX_AHVRPNT01
+
+Conceptual theorem:
+
+  ZETA7_GDMRH_CONDITIONAL_PUBLIC :
+    LAX_RH01 ->
+    LAX_GDMRH_7_COFINAL ->
+    CX_AHVR01 ->
+    CX_AHVRPNT01 ->
+    Irrational(oddZeta 3).
+
+The exact formal definitions/imports for the four upstream
+assumptions and the GDMRH-to-StrongKGRH transfer are not yet
+encoded in this Lean package. The current Lean source still has
+
+  ZETA7_KGRH_CONDITIONAL_PUBLIC
+    (CX03_7 : KGRHStrongCofinalSeven) :
+    Irrational(oddZeta 3).
+
+Required next source work:
+  1. Import or define the exact LAX-RH01, LAX-GDMRH and AHVR
+     interfaces without introducing target-equivalent axioms.
+  2. Formalize the centered Gauss-directional L2 -> local
+     boundedness -> Montel/limit identification transfer.
+  3. Prove the factorial-cofinal specialization
+     LAX-GDMRH-7-COFINAL -> KGRHStrongCofinalSeven.
+  4. Add ZETA7_GDMRH_CONDITIONAL_PUBLIC as the top-level theorem.
+  5. Preserve ZETA7_KGRH_CONDITIONAL_PUBLIC as a downstream
+     regression receiver and keep the all-odd theorem separate.
+
+Evidence boundary:
+  This merged upstream chain is B-Tier closed on paper under the
+  named LAX/CX assumptions. Its upstream Lean wrapper is not yet
+  source-prepared, compiled, or kernel-audited. Existing request 05
+  remains bound only to its immutable older source commit and does
+  not cover this merged wrapper.
+
+The separate objective of deriving GDMRH from Universal Dedekind
+RH and the other AHVR/OZI inputs remains WX-01B. It is not a
+remaining WX for the selected conditional zeta(7) theorem.
+
 END
