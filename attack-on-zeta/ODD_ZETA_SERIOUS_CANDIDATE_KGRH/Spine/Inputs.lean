@@ -1,7 +1,9 @@
+import ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.Core
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 import Mathlib.NumberTheory.LSeries.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+import Mathlib.Topology.Algebra.Monoid
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -9,14 +11,11 @@ import Mathlib.Tactic.Push
 import Mathlib.Tactic.Ring
 import Lean.Elab.Tactic.NormCast
 import Lean.Elab.Tactic.Omega
-import OddZetaConditional
 
 set_option autoImplicit false
 noncomputable section
 
 namespace AttackOnZetaSeriousCandidateKGRH
-
-open AttackOnZeta
 
 /-- The adjacent-degree KINGS polynomial. -/
 def kingsPolynomial (k n : ℕ) : ℕ :=
@@ -26,7 +25,7 @@ def kingsPolynomial (k n : ℕ) : ℕ :=
 def kingsPhase (k n : ℕ) : ℂ :=
   Complex.exp
     (2 * (Real.pi : ℂ) * Complex.I *
-      (AttackOnZeta.oddZeta k : ℂ) * (kingsPolynomial k n : ℂ))
+      (oddZeta k : ℂ) * (kingsPolynomial k n : ℂ))
 
 /-- The Euler coefficient: the KINGS phase on primes in the class 1 mod L. -/
 def kingsEulerCoeff (k L n : ℕ) : ℂ :=
