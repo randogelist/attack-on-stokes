@@ -103,11 +103,11 @@ Section 2.4 proves the converse from Rhin/Vinogradov prime-polynomial
 A strong zero-free continuation hypothesis for the twisted KINGS
 product implies the weak endpoint and is therefore sufficient.
 
-The unresolved mathematical task is to derive the weak twisted
-cancellation uniformly over the factorial-modulus family from a
-specified RH/GRH/AHVR/GP package. Ordinary RH or Dirichlet GRH is
-not asserted to imply that twisted cancellation without a new
-transfer theorem.
+The weak cofinal cancellation criterion is target-equivalent by
+Section 2.4. The remaining nontrivial closure problem is to derive a
+strictly stronger sufficient phase-rigidity statement, such as the
+cofinal zero-free continuation hypothesis, from an explicitly permitted
+RH/GRH/AHVR/QQRH package. No such transfer is currently asserted.
 
 ======================================================================
 1. EXACT DEFINITIONS
@@ -802,13 +802,13 @@ Any such implication must be supplied as a separate exact theorem
 with its actual phase and uniformity hypotheses.
 
 ======================================================================
-10. SINGLE OPEN ANALYTIC BRIDGE
+10. STRONG ANALYTIC INPUT FRONTIER
 ======================================================================
 
-The main theorem is already a complete conditional implication.
-Its unresolved input is isolated as:
+The weak cofinal endpoint is target-equivalent by Section 2.4; it is
+not an independent conjectural input. Record it as a criterion:
 
-KINGS_TWISTED_FACTORIAL_ABELIAN_CANCELLATION:
+TARGET_EQUIVALENT_WEAK_COFINAL_CRITERION:
 
     for every k >= 1 and every J >= 2, there exists j >= J such that
       lim_{sigma downarrow 1}
@@ -874,7 +874,7 @@ Suggested lemma interfaces:
        KGRH_STRONG(k,L) -> KGRH_WEAK(k,L).
 
   5. factorial_modulus_rationality_contradiction:
-       KGRH_WEAK(k,j!) for every j >= 2
+       forall J >= 2, exists j >= J, KGRH_WEAK(k,j!)
        -> Irrational(zeta_k).
 
   6. gp_frame_bound:
@@ -931,7 +931,8 @@ CLOSED ON PAPER:
   * rationality collapses the twisted phase on the selected progression;
   * PNT-AP gives the exact normalized residue 1;
   * KGRH_WEAK gives residue 0;
-  * the contradiction proves the conditional universal theorem;
+  * the cofinal contradiction proves the conditional universal theorem;
+  * Rhin/Vinogradov equidistribution gives the reverse implication;
   * KGRH_STRONG implies KGRH_WEAK;
   * the cofinal odd-zeta jump telescoping identity;
   * Ball-Rivoal implies infinite rational rank of the jump classes;
@@ -944,8 +945,8 @@ OPEN:
   * deriving the stronger KGRH_STRONG zero-free continuation on a
     cofinal factorial family from an explicitly permitted RH/GRH/AHVR/QQRH
     package, or finding another independent phase-rigidity input;
-  * completing the Lean verification of the Rhin/Vinogradov reverse
-    implication, which shows that the weak cofinal criterion is target-equivalent;
+  * Lean-verifying the Rhin/Vinogradov reverse implication and its
+    weighted Abelian transfer;
   * identifying the resulting GP receiver with the existing
     OZI_UPSF_MASTER_ISOMETRY second-order block, if that integration
     is pursued;
