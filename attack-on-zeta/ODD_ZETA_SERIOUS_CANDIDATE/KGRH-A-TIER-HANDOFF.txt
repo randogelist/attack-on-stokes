@@ -15,8 +15,9 @@ PLANNED PACKAGE: OddZetaSeriousCandidateKGRH
 TOOLCHAIN: leanprover/lean4:v4.33.0
 PLANNED TARGET MODULE:
   +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts
-PLANNED PUBLIC DECLARATION:
-  AttackOnZetaSeriousCandidateKGRH.ODD_ZETA_SERIOUS_CANDIDATE
+PLANNED PUBLIC DECLARATIONS:
+  AttackOnZetaSeriousCandidateKGRH.ODD_ZETA_SERIOUS_CANDIDATE_PUBLIC
+  AttackOnZetaSeriousCandidateKGRH.ZETA7_KGRH_CONDITIONAL_PUBLIC
 
 EXACT THEOREM
 -------------
@@ -143,9 +144,10 @@ The zeta(7)-only declaration uses the weaker exact assumption
 KGRHStrongCofinalSeven, not the global all-k KGRH package. The global
 KGRHStrongCofinal implies this slice by specialization at k=3.
 The source imports Mathlib.NumberTheory.LSeries.PrimesInAP and reuses
-its existing prime-progression nonsummability theorem. The public theorem
-has explicit arguments CX03 and BX10Family. The default Lake target is
-unchanged.
+its existing prime-progression nonsummability theorem. Both public
+receivers expose CX03 and BX10 provider arguments; the zeta(7)-only
+receiver uses KGRHStrongCofinalSeven and BX10SevenFamily. The default
+Lake target is unchanged.
 
 The existing mixed-HVR source under ODD_ZETA_SERIOUS_CANDIDATE/ is
 preserved as an alternate proof route. It is not to be overwritten or
@@ -155,7 +157,7 @@ EVIDENCE / WORKER BINDING
 -------------------------
 
   KGRH-specific Lean source: PREPARED; static readback only.
-  Latest source commit: 47ebc7e5f97be2339a111793a165b4a297c5224e.
+  Latest source commit: 751f6e07f6d1a93f94f9e58bf77c6fc933410ac6.
   Added zeta(7)-only theorem with the minimal k=3 KGRH slice.
   Current zeta(7) public arguments:
     KGRHStrongCofinalSeven and BX10SevenFamily.
