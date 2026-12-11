@@ -1,0 +1,704 @@
+NSE_AXIOMATIC_MULTIVERSE
+B-TIER SUPPLEMENT 06 — EFFECTIVE GLOBAL BASIN AND FIXED-LAW ARITHMETIC
+2026-12-11 | main | on-paper derivation; not Lean-certified
+
+MASTER THEOREM: NAM57 — ALL_VISCOSITY_ARITHMETIC_COMPRESSION
+
+Fix, before viscosity and all other budgets, a uniformly computable family
+of Borel probability laws mu_(d,Omega) on the registered data spaces
+  X_(d,T)=C^infty_(sigma,0)(T^d;R^d),
+  X_(d,R)=Schwartz_sigma(R^d;R^d),
+for every finite integer d>=2 and Omega in {T^d,R^d}.
+The required computability is that of their H^(d+2) pushforwards, uniformly
+in the integer dimension and domain tag. See section 6 for an explicit
+candidate family of centered full-support Gaussian laws.
+
+For the ordinary unforced maximal Sobolev strong solution class there
+is a single primitive recursive predicate V_QE(N,c) such that
+
+  [forall d>=2, Omega, real nu>0,
+       mu_(d,Omega)(Reg_(d,Omega,nu))=1]
+       <=> forall N>=1 exists c, V_QE(N,c)=1.                 (MASTER)
+
+Here Reg is global physical strong regularity of the initial datum,
+not the selected GGH image. No separate law is chosen as nu varies.
+The all-real-viscosity quantifier is eliminated by compact interval
+covers, not by testing rational viscosities alone.
+In particular the physical all-cell zero-defect proposition has a
+Pi^0_2 representative for such a fixed effective law family.
+This is an equivalence theorem, not a proof of its left or right side.
+
+The prescribed selected-GGH MMSM goal remains unchanged. Its native
+solution-class identification, soundness, measurability and selected
+representation-gap obligations are not inferred from source publication.
+No replacement of an existing prescribed law has been authorized.
+
+SOURCE AND INTERFACE RECORD
+
+NSE_AXIOMATIC_MULTIVERSE/B-Tier.txt
+  @ 1d365e74379371d055d598c2668b8a2435a979d3: periodic rational verifier
+NSE_AXIOMATIC_MULTIVERSE/B-Tier_LOW_BASIS.txt
+  @ 220fb699464c267497e09e409504b81726db0742: open regularity domains
+NSE_AXIOMATIC_MULTIVERSE/B-Tier_EUCLIDEAN_QUANTITATIVE.txt
+  @ 84bc9e40cd25e693b189827b30455eb09866399c: rational projected box
+    trial space, effective residual norm enclosures
+NSE_AXIOMATIC_MULTIVERSE/B-Tier_EUCLIDEAN_COMPACT_CORE.txt
+  @ 2056003c47c251a974ba60074102eef066f93005: Euclidean certified balls
+NSE_AXIOMATIC_MULTIVERSE/B-Tier_FORCED_PERIODIC_COMPRESSION.txt
+  @ ecc0069cbc2b6bcf661ece85b368d4ff214be364: H1 mild stability
+NSE_AXIOMATIC_MULTIVERSE/B-Tier_FORCE_REMOVAL_RADIUS.txt
+  @ 7b9f4d7a44bbf6bdb49a0a7a759eb9c254fcdd13: H1 perturbation estimate
+
+Project interfaces: PROJECT_GOAL.txt and docs/QUANTUM_EXCLUSION.md.
+The latter separates physical zero defect from the selected GGH null
+gap and previously leaves effective certificate mass generation open.
+This supplement supplies an on-paper computational route to the physical
+mass equivalence for uniformly computable fixed laws; it does not prove
+that the finite masses converge to one.
+
+0. DOMAIN SCOPE AND LITERATURE CHECK
+
+Use the normalized 2*pi-periodic torus or Euclidean space, usual Leray
+pressure normalization, viscosity nu>0, real solenoidal data and
+mean-zero periodic fields. Use s=d+2 and the ordinary inhomogeneous
+Sobolev H^s maximal mild solution, smooth for positive time. For initial
+data in X this is the usual smooth finite-Sobolev trajectory class;
+Schwartz is an initial-data condition, not a requirement that every
+later time slice be Schwartz. The native identification with a
+particular project Lean trajectory type is still an explicit interface.
+
+Tao, Localisation and compactness properties of the Navier-Stokes
+global regularity problem, Analysis & PDE 6 (2013), 25–107,
+https://arxiv.org/abs/1108.1165, Theorem 1.20(iii),(iv),(vi),
+gives the forced Schwartz/H1 localization relation and the 3D
+unforced H1 qualitative/quantitative equivalences. The forced
+Schwartz result is not an unforced localization-of-failure theorem.
+The original NAM40 and unforced two-way domain transfer remain open.
+This supplement takes a direct per-domain measure route instead.
+
+Computable measure reference: M. Hoyrup and C. Rojas, Computability
+of probability measures and Martin-Lof randomness over metric
+spaces, Information and Computation 207 (2009), 830–847,
+https://doi.org/10.1016/j.ic.2008.12.009, arXiv:0709.0907.
+We use the standard valuation characterization: a computable
+probability law on a computable metric space has uniformly lower
+semicomputable masses of effectively open sets. In particular
+one can semidecide that the mass of a finite union of basic balls
+strictly exceeds a rational number.
+
+1. NAM54 — FINITE GLOBAL REGULARITY CERTIFICATE IN 3D
+
+This section and section 2 concern d=3 only. Work on H^1_sigma,
+mean-free on the torus. All estimates are in a fixed compatible
+Sobolev normalization. The standard Sobolev and interpolation
+inequalities yield a finite constant C_Omega>0 such that
+  |<P div(u tensor u), Delta u>|
+   <= C_Omega sqrt(||u||_2 ||grad u||_2) ||Delta u||_2^2.
+Indeed use Holder with L^3, L^6, L^2, interpolate u in L^3
+between L^2 and L^6, and use the homogeneous Sobolev estimates
+||u||_6 <= C||grad u||_2,
+||grad u||_6 <= C'||Delta u||_2.
+On the torus the mean-free condition gives the homogeneous versions;
+on R^3 use the usual homogeneous Sobolev inequality. These classical
+constants may be replaced by fixed positive rational upper bounds.
+The existence of a verifier needs only a fixed such bound, not an
+optimal constant. If using a different Fourier norm normalization,
+increase the bound accordingly.
+
+Define
+  A(t)=||u(t)||_2, G(t)=||grad u(t)||_2,
+  kappa=nu^2/(4 C_Omega^2).
+Energy identity: A(t)^2+2nu integral_0^t G(r)^2 dr=A(0)^2.
+Enstrophy:
+  (1/2)(G^2)' + [nu-C_Omega sqrt(A G)]||Delta u||_2^2 <=0.
+If A(t0)G(t0)<kappa, then as long as A G<=kappa the dissipation
+coefficient is >=nu/2. Both A and G are nonincreasing there.
+Continuity and the strict initial margin exclude a first crossing.
+The H1 continuation alternative gives global existence from t0.
+The estimate can be integrated first on positive-time smooth
+windows and extended by H1 continuity to t0=0 if needed.
+
+If a maximal solution does not enter the strict small region before
+time t, then A(0)>0 and G(r)>=kappa/A(0) for 0<=r<=t. Energy gives
+  t <= A(0)^4/(2nu kappa^2)
+     = 8 C_Omega^4 A(0)^4/nu^5.
+The zero datum is globally regular separately.
+A finite-lifespan solution cannot ever enter the small region,
+so its maximal time obeys the same upper bound. A global solution
+must enter the strict region at some finite time, and may choose
+a positive rational time there by continuity. Thus:
+  global regularity of a
+   <=> existence of a regular finite segment whose terminal A G
+       is strictly less than kappa.
+The conclusion is about the first maximal strong lifespan, not
+every possible weak solution after a singular time. It is not
+a sharp numerical lifespan constant or a proof of blowup.
+
+2. NAM55 — EFFECTIVE OPEN GLOBAL BASIN IN BOTH 3D DOMAINS
+
+We detail the finite verifier rather than assuming computability of
+arbitrary exact trajectories. Normalize viscosity to 1; for any
+fixed computable positive viscosity use the exact scaling
+  u_(nu,a)(t)=nu u_(1,a/nu)(nu t)
+and the computable map a -> a/nu. The following construction
+works with the fixed rational constants for unit viscosity.
+
+Use the finite rational Fourier polynomial trials on T^3, and the
+finite projected rational Fourier box trials on R^3 of Supplement 02.
+These trial spaces are dense in every finite Sobolev H^r in the
+corresponding real solenoidal subspace; each trial belongs to all
+unweighted Sobolev norms. Let U(t) be a time polynomial with trial
+coefficients on a rational horizon h>0. Put b=U(0) and
+  R_U=U_t-Delta U+P div(U tensor U).
+Choose M positive integer, delta>0 rational, radius r>0 rational,
+and dyadic 0<eta<=1. Require the computably verifiable strict bounds
+  sup_[0,h]||U||_H1 < M,
+  sup_[0,h]||R_U||_H1 < delta,
+  (||U(h)||_2+eta)(||grad U(h)||_2+eta) < kappa.             (2.1)
+The squared norm and residual enclosures from the parent papers
+give semidecision of all these strict inequalities, including
+the Euclidean residual at frequencies near zero. Time polynomial
+coefficients have finite frequency support before convolution,
+and the full sum-frequency support is included afterward.
+
+For a in B_H1(b,r), the global mild defect of U relative to the
+unforced heat response S(.)a is
+  S(.)(b-a)+integral_0^. S(.-tau) R_U(tau) d tau.
+Its C H1 norm is <=r+h delta. Let C be the rational H1 mild
+bilinear constant of NAM43/NAM47, increasing it as needed:
+on intervals of length l<=1 the bilinear norm is bounded by
+C l^(1/4) times the two C H1 norms. Choose N so that
+h/N<=min(1,[2 C(2M+1)]^(-4)), and verify
+  5*2^N (r+h delta) < eta.                                  (2.2)
+The subdivision/bootstrap of NAM43, applied to this global
+defect, gives existence through h and error <eta in C H1.
+Then both actual terminal factors A(h),G(h) are bounded by
+the corresponding expressions in (2.1). NAM54 proves global
+continuation. Thus the ball is sound for the entire future.
+
+For completeness let a have a global H1 solution. Choose rational
+h>0 at which the strict small-data margin holds. By local H1
+continuous dependence iterated through h, all data in some
+H1 neighborhood of a have trajectories through h with a
+common H1 bound and a common positive terminal smallness
+margin. Choose M above this bound with slack and eta>0 small
+enough for (2.1) to retain a strict margin for these trajectories.
+Choose N from M,h and then r,delta small enough for (2.2).
+Choose a smooth rational trial datum b within r/2 of a in
+that neighborhood. The solution from b persists in every
+higher Sobolev order on the compact window [0,h], by standard
+H1 strong uniqueness, smoothing and persistence in the 3D
+local theory. Approximate this smooth trajectory in
+C_t H^3 and C^1_t H^1 by time-polynomial trajectories in the
+trial space starting exactly at b, or by higher Sobolev
+approximations as in Supplement 02. Exact starting value is
+obtained by integrating a polynomial approximation to the
+time derivative and adding b. The residual tends to zero
+in C H1 by the high-Sobolev algebra bound, and the strict
+H1 and terminal margins survive sufficiently accurate
+approximation. One may decrease eta in advance and choose
+an approximation with a strict terminal margin allowing
+the eta slack. All tests are eventually accepted and
+the ball contains a. Choosing M and r before b prevents
+circular dependence on the high Sobolev norm of b.
+
+Dovetail finite candidates, residual enclosures and strict
+norm tests. Their accepted balls cover exactly Reg_infinity
+in the ambient H1 space. This is a uniform effectively open
+basin for normalized viscosity in either 3D domain, even
+without any compactness of the entire Euclidean H1 ball.
+Its complement is effectively closed. In particular
+membership of a computable H1 name in the regular basin
+is semidecidable (search a certificate ball and semidecide
+the strict distance inequality). Nontermination is not
+a finite witness of singularity. For an arbitrary real datum
+this is effective openness relative to its supplied name.
+This does not make the universal H1 sentence Pi^0_2;
+the noncompact universal coverage problem persists.
+
+3. NAM58 — PAPER-LEVEL ALL-DIMENSIONAL ACTION IDENTIFICATION
+
+For every d>=2 use s=d+2 and the ordinary maximal H^s strong
+solution for a in X. For integer h>=1 define the extended action
+  A_h(a)=nu^(-3) integral_0^min(h,T_*(a))
+                 ||u_a(t)||_dotH^((d-1)/2)^4 dt .
+At a finite terminal time the integral is improper, not assigned
+infinity by convention. The following proves the analytical
+continuation criterion in the stated Sobolev solution class.
+
+Homogeneous Sobolev embedding on R^d or on the mean-zero torus
+gives
+  ||u||_L^(2d) <= C ||u||_dotH^((d-1)/2).
+The exponent is strictly below d/2; there is no endpoint
+infinite-exponent embedding. Let Y=||u||_H^s^2,
+D=||grad u||_H^s, and U=||u||_L^(2d).
+The standard Sobolev product (fractional Leibniz) estimate
+with Holder exponents 2d and 2d/(d-1) gives
+  ||u tensor u||_H^s <= C_s U ||u||_W^(s,2d/(d-1))
+                     <= C'_s U ||u||_H^(s+1/2).
+For integer s one may use the ordinary derivative Leibniz
+rule and Gagliardo-Nirenberg interpolation to obtain the
+same product estimate; the Sobolev embedding here is the
+usual finite-exponent H^(1/2) embedding applied to derivatives.
+Interpolation and the inhomogeneous identity
+||u||_H^(s+1)^2=Y+D^2 give
+  ||u||_H^(s+1/2) <= Y^(1/4)(Y+D^2)^(1/4)
+                   <= sqrt(Y)+Y^(1/4)sqrt(D).
+Testing the projected NSE at order s, moving the divergence
+onto the test field, yields
+  (1/2)Y' + nu D^2
+       <= C U [sqrt(Y)D + Y^(1/4)D^(3/2)].
+Young's inequality with powers 2,2 and 4/3,4, respectively,
+absorbs at most nu D^2/2 on the right, and gives
+  Y' <= C_(s,nu) (U^2+U^4) Y.
+These estimates apply to preterminal smooth solutions, and
+H^s continuity allows integration from the initial trace.
+
+If T_*<=h and A_h<infinity, U is in L^4 on [0,T_*),
+hence U^2+U^4 is integrable on this finite interval.
+Gronwall bounds Y uniformly up to the endpoint, contradicting
+the H^s continuation alternative. Conversely if T_*>h,
+the H^s trajectory is bounded on [0,h], and since
+(d-1)/2<=s its homogeneous action integral is finite.
+Therefore, in this specified class,
+  A_h(a)<infinity <=> T_*(a)>h.                             (QE-PDE)
+It follows that the QE regularity domain defined by finite
+action at all integer horizons is exactly global strong
+regularity. This is a standard Serrin-type continuation
+derivation on paper, not a native Lean implementation, a
+claim that every possible weak solution is unique, or a
+proof of finiteness for arbitrary data. No total infinite-
+time action criterion in higher dimensions is assumed.
+
+4. NAM56 — FIXED-LAW ARITHMETIC MASS EXHAUSTION
+
+For every d>=2, Omega and h>=1, let O_h be the unit-viscosity
+open subset of the ambient real solenoidal H^s space in which
+the strong lifespan is >h. This is effectively open,
+uniformly in the integer cell and h, by the parent
+rational stability construction:
+  T^d: Supplement 01, section 1;
+  R^d: Supplement 03, section 4.
+The latter effective-open assertion on the entire H^s space
+uses local stability and smooth rational box trial data,
+not the restriction to W_d. The first-moment assumption
+is needed for compactness of certain data sets, not for
+effective openness. The 2D Euclidean argument here uses
+no Hardy inequality: the Fourier trial space excludes a
+small origin neighborhood before approximation, and only
+unweighted norm estimates are used.
+
+For precision, in either domain the high-Sobolev stability
+lemma certifies a rational ball around a rational trial
+initial value by a bound on the approximate trajectory,
+its residual, and a strict error bootstrap. Completeness
+uses a bounded neighborhood of a regular trajectory through
+h, chooses the radius from its common H^s bound, then chooses
+a sufficiently close smooth rational datum and a sufficiently
+accurate approximation. No compactness of the whole data
+space is used. For Euclidean trials, finite computation
+traces certify strict inequalities with computable real
+coefficients. The open ball enumeration is a uniform
+algorithm. These constructions assume standard local
+Sobolev theory and the effective rational norm calculations
+in the parent supplements.
+
+Let mu be the pushforward of the prescribed fixed law on
+X into H^s (with mass one on the given data class). The
+embedding of X is continuous. Assume this pushforward is
+a computable probability measure in a computable presentation
+of the Hilbert space, with the indicated rational dense
+trial centers. The condition holds for the candidate in
+section 6. Do not infer it from mere full support or
+Gaussianity of an unspecified law.
+
+For fixed computable positive nu define
+  O_(h,nu)={a : a/nu in O_h}.
+The unit-time horizon h corresponds to physical time h/nu.
+Its use simplifies all-viscosity quantification; intersections
+over h still give exactly global regularity for any fixed nu.
+The map a -> a/nu is computable at a fixed computable nu.
+The resulting open set has a uniformly enumerable family of
+certified rational balls U_(h,nu,j).
+
+By continuity of measure from below and computable measure theory,
+  mu(O_(h,nu))>q
+    <=> some finite union of the U_(h,nu,j) has mass >q
+    <=> the finite mass lower-bound search accepts.
+The final strict test is semidecidable, and uses the fixed law
+algorithm, not a decision procedure for the PDE.
+For q=1-2^(-k), k>=1, this gives
+  mu(Reg_nu)=1
+   <=> forall h,k>=1 exists c, V_mu(d,Omega,nu,h,k,c)=1.
+For a fixed code of a computable viscosity and a fixed law
+algorithm, V_mu checks a finite accepting computation trace;
+such verification is primitive recursive. If an algorithm
+for a viscosity is supplied by its index, its promised
+computability and positivity must be retained. No claim is
+made of a primitive recursive evaluation of arbitrary real nu.
+
+The equality is exact for the physical measure-one assertion.
+No assumption of Gaussian eigen-coordinate independence is
+required for this abstract implication. If the law is the
+specified Gaussian, its computability can be proved by the
+explicit construction in section 6.
+
+5. NAM57 — ELIMINATION OF THE ALL-REAL VISCOSITY QUANTIFIER
+
+We give a single arithmetic verifier for the full viscosity
+range, keeping the very same law mu for every section.
+Define
+  G_h={(a,nu): nu>0 and a/nu in O_h}.
+This set is effectively open in H^s x (0,infinity).
+An explicit rectangle enumeration avoids any reliance on an
+oracle for nu. For a certified ball B(b,r) in O_h, take a
+rational initial ball B(a0,rho) and an open rational interval
+J=(l,u) with 0<l<u, midpoint nu0. Certify the strict inequality
+  ||a0/nu0-b|| + rho/l
+     + ||a0|| max(|1/l-1/nu0|,|1/u-1/nu0|) < r.            (5.1)
+Then B(a0,rho) x J is contained in G_h by the triangle
+inequality. All norms are computable for the trial centers;
+the strict test is semidecidable by rational enclosures.
+The family of these rectangles covers G_h: at any point in
+G_h the target ball has a positive margin, and small enough
+rational rectangles retain it. Center density and continuity
+provide such a rectangle. All computations are uniform in
+d,Omega,h.
+
+For fixed rational q in [0,1), enumerate rational viscosity
+intervals J carrying a finite union U of certified initial
+balls with
+  U x J subset G_h,   mu(U)>q.                              (5.2)
+To construct the enumeration, dovetail finite collections of
+certified rectangles, intersect their viscosity intervals,
+and semidecide the mass of their initial-ball union.
+One may restrict to subintervals with rational endpoints.
+If such J is emitted, every nu in J has section mass >q.
+Conversely if mu((G_h)_nu)>q, the rectangles containing nu
+cover that section; a finite union of their initial balls
+already has mass >q. The finite interval intersection
+is open and contains nu, and the mass test eventually
+passes. Consequently these emitted intervals cover exactly
+  {nu>0: mu((G_h)_nu)>q}.
+The section-mass function is lower semicomputable as a
+function of real nu in the effective-open-set sense.
+
+Now set I_m=[1/m,m], m>=1, and q_k=1-2^(-k).
+For d,Omega,h,m,k, search until finitely many emitted J
+cover all of I_m. This is a decidable finite rational
+interval-cover test, checking endpoints as well as gaps;
+the degenerate interval I_1={1} causes no difficulty.
+If every nu in I_m has section mass >q_k, compactness
+gives such a finite subcover, and the search terminates.
+Conversely acceptance establishes the bound for every
+real nu in the interval.
+
+Encode the tuple (d,Omega,h,m,k) by a positive integer N.
+Fix the uniform law algorithm once. Define V_QE(N,c)=1
+iff c is a valid finite accepting computation trace of the
+above search for that tuple (invalid tuples may be assigned
+an immediate trivial success). Standard finite machine
+configuration coding makes trace checking primitive recursive.
+The choice of a particular tuple encoding is immaterial.
+
+If the left side of MASTER holds, every section at every
+horizon has mass one, so all searches accept. Conversely
+if every tuple has an accepted trace, fix arbitrary d,Omega,
+real nu>0 and h. Some I_m contains nu; all k then give
+section mass >1-2^(-k), hence mass one. Countable
+intersection over h gives mu(Reg_nu)=1. This proves MASTER.
+There is no uniform effective search-time bound in N;
+its existence would be an additional quantitative result.
+
+Important: the statement has the order
+  forall nu, mu(Reg_nu)=1,
+not
+  mu({a: forall nu, a in Reg_nu})=1.
+The finite mass witness U is permitted to vary across the
+finitely many viscosity intervals. The law never varies.
+Testing rational viscosities only would not justify the
+all-real statement: an effectively open section-mass
+superlevel set may omit a nonrational viscosity.
+No change to the original quantifier order is made.
+
+6. NAM59 — EXPLICIT EFFECTIVE FIXED GAUSSIAN CANDIDATE
+
+This constructs one possible family satisfying the computable
+law premise of MASTER. It is a candidate for the project's
+law-construction interface, not an adoption or replacement
+of any law the operator has already prescribed.
+
+Choose uniformly in d,Omega a countable dense sequence (v_j)
+in the exact smooth Frechet data space X, with rational
+finite descriptions and effective upper bounds on all
+its defining seminorms and H^s norm.
+
+For T^d, enumerate all real mean-zero solenoidal finite
+Fourier polynomials with rational complex coefficients,
+enforcing symmetry and rational Leray projection. Fourier
+truncation and rational rounding prove density in the
+smooth topology. Derivative supremum norms and Sobolev
+norm bounds are effective from the finite coefficients.
+
+For R^d, avoid applying the singular Leray multiplier to
+an arbitrary Schwartz basis and incorrectly claiming the
+result remains Schwartz. Instead enumerate fields
+  v_i=sum_j partial_(x_j) A_ij,
+  A_ij=-A_ji,
+where every independent real tensor component is a rational
+finite linear combination of Hermite polynomials times
+exp(-|x|^2/2). Such fields are real solenoidal Schwartz
+fields with effective seminorm bounds. They are dense
+in Schwartz_sigma, as follows.
+
+For any real solenoidal Schwartz a, put g=hat a, so
+xi dot g(xi)=0 and g(-xi)=conj(g(xi)).
+Construct a Schwartz antisymmetric tensor B_ij with
+g_i=sum_j xi_j B_ij. Near zero use the smooth formula
+  B_ij^0(xi)=integral_0^1 t[
+          partial_j g_i(t xi)-partial_i g_j(t xi)]dt.
+Indeed differentiating xi dot g(xi)=0 gives, for t>0,
+sum_j xi_j partial_i g_j(t xi)=-g_i(t xi)/t.
+Thus contraction of the integrand with xi_j equals
+the derivative of t g_i(t xi), and integration gives g_i.
+Away from zero use
+  B_ij^1=(xi_j g_i-xi_i g_j)/|xi|^2.
+It is Schwartz after multiplication by a cutoff vanishing
+near zero, and its contraction also gives g_i.
+Glue using one real even smooth cutoff equal to one near
+zero and compactly supported. The resulting antisymmetric
+B is Schwartz, with B(-xi)=-conj(B(xi)).
+Set hat A_ij=-i B_ij. It has the Fourier reality symmetry
+and satisfies g_i=i sum_j xi_j hat A_ij. Hence the inverse
+Fourier transform A is a real Schwartz antisymmetric tensor
+with a_i=sum_j partial_j A_ij. Approximate A in the
+Schwartz topology by real finite Hermite expansions and
+round their finitely many coefficients rationally.
+The standard Hermite expansion theorem gives density in
+the Schwartz topology; equivalently the powers of the
+harmonic oscillator control its seminorms.
+Differentiation is continuous in that topology, proving
+the claimed solenoidal density.
+
+Use an increasing enumeration of seminorms p_k on X,
+including all required derivative supremum norms on the
+torus and all weighted derivative supremum norms on R^d.
+Choose an effective positive integer B_j>=1 dominating
+||v_j||_H^s and p_k(v_j) for k<=j. The upper bounds are
+elementary for these explicit functions: polynomial
+coefficients give derivative bounds; on R^d each monomial
+times a Gaussian has an explicitly bounded supremum and
+integrable Gaussian tails, so weighted derivative and
+Sobolev norm bounds can be enclosed by rationals.
+The construction is uniform in the integer dimension.
+Let
+  sigma_j=2^(-j)/(1+B_j),
+  a=sum_(j>=1) sigma_j Z_j v_j,
+where Z_j are independent standard real normal variables.
+
+For each fixed p_k,
+  sum_j E[ sigma_j |Z_j| p_k(v_j)] < infinity:
+the tail j>=k is bounded by sum 2^(-j) since E|Z_j|<=1,
+and the finitely many earlier terms are finite.
+Thus the series converges absolutely in every seminorm
+almost surely. Countably intersect these probability-one
+events; completeness of X gives a random element of X.
+The partial sums are measurable and the limit defines a
+Borel probability measure. Every continuous real linear
+functional of a is a convergent centered Gaussian series
+with finite variance (its coefficient sequence is absolutely
+summable, hence square summable). Therefore the law is
+centered Gaussian in the Frechet sense. The H^s second
+moment is finite and its covariance is trace class.
+
+Full support: given x in X and a neighborhood determined by
+finitely many seminorm bounds, density permits a finite
+linear combination of the v_j within a strict margin of x.
+Take N sufficiently large to include that combination and
+to ensure the expected tail seminorm sum is small in each
+of these finitely many seminorms. By Markov's inequality
+the tail lies within the remaining margin with positive
+probability. The finite Gaussian coordinates have positive
+joint density, so a neighborhood of the finitely many
+specified coefficients (with later coefficients near zero)
+has positive probability. Independence of head and tail
+makes the intersection positive. Thus every nonempty open
+neighborhood in X has positive law mass. The construction
+does not depend on nu, horizon, residual budget, or data
+selected by the PDE.
+
+Computability of the H^s pushforward can be checked directly.
+Let a_N be the finite partial sum. Uniformly
+  E||a-a_N||_H^s <= sum_(j>N) 2^(-j)=2^(-N).
+The finite coefficient vectors v_j are computable H^s
+points by rational Fourier enclosures, or Gaussian-polynomial
+integrals on R^d. For any finite union U of basic H^s balls,
+enumerate rational eta>0 and N. Use a finite-dimensional
+Gaussian box integration to certify a lower bound L for
+the probability that a_N lies inside U with an eta margin.
+For example subdivide bounded rational boxes in R^N,
+use the Lipschitz bound of the finite linear map and
+computable distances to certify each whole box is inside
+one ball with margin eta, and sum lower rational bounds
+on Gaussian probabilities of disjoint boxes. Unbounded
+normal coordinates can be exhausted by larger boxes.
+Gaussian probabilities of bounded rational boxes are
+computable by elementary integration of the normal density.
+Subtract the rational tail error 2^(-N)/eta using Markov.
+Every resulting bound max(0,L-2^(-N)/eta) is sound.
+
+Completeness of lower bounds: for any q<mu(U) choose
+eta small so the union of balls shrunk by 3eta still
+has mass strictly greater than q with slack. Then choose N
+large so the probability of ||a-a_N||>=eta is smaller than
+the slack. The event that a lies in the shrunk union
+and the tail is <eta puts a_N in a union with margin
+>eta. Finite disjoint rational boxes inside its inverse
+image approximate that open preimage's Gaussian probability
+from below. Sufficiently fine certified boxes and integration
+precision thus produce a lower bound exceeding q, even
+after the additional tail subtraction. Dovetailing supplies
+the uniform mass semidecision used in section 5.
+This is the standard effective-open mass representation of
+a computable probability law, with total mass one.
+It is not a finite numerical proof of full regularity mass.
+
+7. NAM60 — RANDOMNESS AND THE COMMON-CONULL DISTINCTION
+
+For each computable nu and fixed effective law, the physical
+regularity domain is an effective G_delta in H^s. In 3D it
+is even effectively open in H1 by NAM55. With the law
+regarded as its Sobolev pushforward, one obtains
+  mu(Reg_nu)=1
+   <=> every mu-Martin-Lof random Sobolev datum is in Reg_nu.
+Here Reg is the ambient strong lifespan event, and the law
+is supported on the prescribed smooth data class in the
+measure-theoretic sense. No assumption that every random
+point of an arbitrary measure has a particular smooth
+name is required for the equivalence on the ambient space.
+
+Proof: if each effective open O_(h,nu) has mass one,
+its effectively closed complement is effectively null.
+Explicitly enumerate smaller basic open balls whose closed
+balls are contained in O_(h,nu). Their union covers O_(h,nu).
+Search for a finite collection of these smaller balls
+whose mass exceeds 1-2^(-k), using the computable law.
+The complement of the finite union of their closed balls
+is effectively open, contains the bad set, and has mass
+<2^(-k). The search terminates under the full-mass premise,
+giving a Martin-Lof test for that horizon. Every random
+point avoids that closed bad set. Repeat for each integer
+h, using the uniform enumeration or just each fixed
+horizon test. Conversely the random points have full
+measure; if all are regular, the regular event has
+full measure. This is a conditional classification, not
+a proof of the full-mass premise.
+If positive singular mass exists, some Martin-Lof random
+datum is singular; if singular mass is zero, no such random
+datum belongs to the singular set. A nonempty null set
+of singular data is still possible logically.
+
+There is also a distinct, stronger all-viscosity statement
+  mu({a: forall real nu>0, a in Reg_nu})=1.
+For each compact I_m and horizon h, define
+  C_(h,m)={a: {a} x I_m subset G_h}.
+This set is effectively open: enumerate an initial ball B
+together with finitely many certified rectangles whose
+viscosity intervals cover I_m and whose initial balls
+all contain B with strict margin. Every a in C_(h,m)
+has such a ball, by the finite subcover of its viscosity
+fiber and the intersection of finitely many initial
+neighborhoods. All containment tests can be replaced
+by the strict distance-plus-radius rational enclosures.
+Thus the common-conull assertion also has a Pi^0_2
+upper classification by finite mass certificates for
+each C_(h,m). It is a DIFFERENT verifier and a stronger
+quantifier order, not a consequence of MASTER alone.
+For instance on [1,2] with uniform law and parameter
+nu in [1,2], the open relation a!=nu has full measure
+at each nu but no point satisfying it for every nu.
+This general counterexample is not an NSE example.
+
+8. NAM61 — MMSM RECEIVER AND MULTIVERSE CONSEQUENCES
+
+For the selected physical class, section 3 gives the on-paper
+QE-PDE action/regularity equivalence. Therefore MASTER is
+an arithmetic representative of the all-cell physical
+QUANTUM_EXCLUSION zero-defect goal for a fixed computable
+family of laws. It supplies the complete effective
+finite-coverage interface missing in the abstract measure
+exhaustion; it does NOT establish any required mass limit.
+
+For each cell let A_infty be the project's selected GGH
+trace image and assume its native measurability and soundness:
+  A_infty subset Reg_nu.
+Then
+  mu(A_infty)=1
+    <=> [mu(Reg_nu)=1 and mu(Reg_nu minus A_infty)=0].
+This is the exact existing MMSM bridge. The second conjunct
+is the selected representation-gap condition. Consequently
+the new arithmetic verifier addresses the first conjunct.
+The second is not automatically computably presented,
+not automatically null, and no arithmetic classification
+of the full selected-GGH MMSM statement is claimed.
+A proof of native identification and null representation
+gap in every cell, together with full mass certificates,
+would close the frozen MMSM coverage route.
+
+Under full support in X, a nonempty relative open set has
+positive mass. Hence zero defect implies every bad set has
+empty interior in X. In 3D the global bad set is relatively
+closed, so it is nowhere dense; in all dimensions it is
+a countable union of relatively closed null nowhere dense
+finite-horizon bad sets. A robust SCB obstruction producing
+a nonempty open neighborhood of singular data in this
+topology would contradict QE zero defect for a full-support
+law. Ordinary SCB/IND existence of a singular trajectory
+alone would not, because one singular datum may have zero
+law mass. No robustness of the selected SCB or IND is
+established in this paper.
+
+The physical measure-one Pi^0_2 statement for a fixed
+effective law family is arithmetic and therefore absolute
+between models sharing the same arithmetic structure.
+NAM18's two-sided omega-consistency exclusion applies to
+this sentence and its negation, independently of whether
+universal pointwise NSE is independent. A pointwise
+regularity universe necessarily satisfies physical QE
+for the corresponding solution class, but a QE universe
+could in principle have a nonempty null singular set.
+Thus logical polarity for the physical QE statement is
+different from polarity for the universal NSE sentence.
+Neither independence, actual opposing consistent models,
+nor actual singularities have been constructed.
+
+ENDPOINT REGISTER
+NAM54 GLOBAL_FINITE_CERTIFICATE                 3D enstrophy entry
+NAM55 GLOBAL_REGULARITY_BASIN                   3D effective openness
+NAM56 QUANTUM_EXCLUSION_ARITHMETIC_COMPRESSION   fixed effective law
+NAM57 ALL_VISCOSITY_ARITHMETIC_COMPRESSION       master Pi^0_2 theorem
+NAM58 QE_NATIVE_ACTION_EQUIVALENCE               paper Sobolev class
+NAM59 EFFECTIVE_FIXED_GAUSSIAN                  explicit candidate law
+NAM60 RANDOMNESS_AND_COMMON_CONULL              distinct quantifier orders
+NAM61 MMSM_RECEIVER_AND_MULTIVERSE               physical/selected gap
+
+OPEN actual zero physical defect under the prescribed law
+OPEN native solution-class identification and compiled interfaces
+OPEN null selected GGH representation gap in every cell
+OPEN unforced Euclidean localization and two-way domain transfer
+OPEN ZFC relative consistency and independence
+
+EVIDENCE AND WORKFLOW
+Prepared B-Tier on-paper source. Standard local Sobolev theory,
+Serrin-type product estimates, Hermite approximation, and computable
+probability measure theory are the mathematical interfaces.
+No novelty or optimality claim. No accepting verifier was executed,
+no actual singularity, regularity proof for all data, zero-defect
+proof, or independence proof obtained. The Gaussian construction is
+a candidate satisfying the law interface; no prescribed law change.
+No Lean/Lake/kernel run, final certification, database admission
+or theorem-binary publication. Frozen project goal unchanged.
+Existing private main publication only. Observed provider
+randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78;
+patch notes re-read, active NOTE-0051 retained. No provider-pin adoption,
+worker assignment, compiler submission, explicit hashing or polling.
