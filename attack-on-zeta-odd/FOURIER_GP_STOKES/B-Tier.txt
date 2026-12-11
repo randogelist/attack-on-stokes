@@ -1763,6 +1763,117 @@ of zeta(s0), one must still establish:
 
 ======================================================================
 
+11I. CONFLUENT-HERMITE FORM OF THE MONOMIAL RANK MAP
+======================================================================
+
+This is an exact reformulation of Cmat_r that exposes the remaining
+uniform rank problem as independence of weighted Hermite-jet functionals.
+
+Center the spectral variable at
+
+  z=t+76,
+  Rtilde_r(z)=R_(r,1)(z-76).
+
+The base rational function satisfies
+
+  Rtilde_r(-z)=-Rtilde_r(z).
+
+Its poles are at z=a for integers -27<=a<=27. Write the Laurent
+expansion at each pole as
+
+  Rtilde_r(a+epsilon)
+    = sum_(h=1)^(m_a) b_(h,a) epsilon^(-h) + O(1).
+
+For a polynomial P in x, expand
+
+  P((a+epsilon)^2)
+    = sum_(ell>=0) J_(ell,a)(P) epsilon^ell,
+
+where
+
+  J_(ell,a)(P)
+    = (1/ell!) * (d/dz)^ell P(z^2) evaluated at z=a.
+
+The coefficient of epsilon^(-i) in the principal part of
+Rtilde_r(z)P(z^2) at z=a is exactly
+
+  sum_(h=i)^(m_a) b_(h,a) J_(h-i,a)(P).
+
+Therefore the unscaled coefficient functional is
+
+  C_(r,i)(P)
+    = sum_(a=-27)^27
+        sum_(h=i)^(m_a) b_(h,a) J_(h-i,a)(P).
+
+For GP-relevant odd i, reflection gives equal contributions from
+a and -a. Hence
+
+  C_(r,i)(P)
+    = 2 sum_(a=1)^27
+        sum_(h=i)^(m_a) b_(h,a) J_(h-i,a)(P)
+      + sum_(h=i)^(m_0) b_(h,0) J_(h-i,0)(P).
+
+The actual zeta coefficient is
+
+  (C_r P)_s
+    = binom(s-1,r-1) C_(r,s-r+1)(P).
+
+For P(x)=x^j,
+
+  J_(ell,a)(x^j)
+    = binom(2j,ell) a^(2j-ell),
+
+with the convention that the term is zero when ell>2j. At a=0,
+the only nonzero jet is ell=2j, where the value is 1.
+
+This reproduces exactly the monomial coefficient matrix computed by
+polynomial_rank_certificate.py.
+
+HERMITE INTERPRETATION:
+
+For each nonzero pole node a, the functionals J_(ell,a) are triangular
+linear combinations of the ordinary derivatives
+
+  P(a^2), P'(a^2), ..., P^(ell)(a^2),
+
+with nonzero leading coefficient (2a)^ell. Thus the coefficient
+functionals are explicit rational linear combinations of Hermite jets
+at the 28 nodes
+
+  0,1^2,2^2,...,27^2.
+
+The uniform rank problem is now:
+
+  prove that the M_r functionals
+    C_(r,3), C_(r,5), ..., C_(r,5r)
+  are linearly independent on Q[x]_{<=M_r-1}.
+
+The available jet space is much larger than M_r, but the weights
+b_(h,a) are coupled because they arise from the single rational
+function Rtilde_r. Mere jet-counting is not sufficient.
+
+POSSIBLE PROOF ROUTES:
+
+  1. Show that the coefficient array b_(h,a) is sign-regular or
+     totally positive after a suitable diagonal sign change. Then
+     the Hermite evaluation matrix may yield a nonzero minor.
+
+  2. Use the exact pole-order staircase m_a to select a triangular
+     family of Hermite jets, and prove that the corresponding
+     principal-part coefficient minor is nonzero.
+
+  3. Reduce the weighted jet matrix modulo a prime p_r chosen to
+     make its leading pole coefficients triangular. A single fixed
+     prime 10007 works for the finite range r<=47, but no uniform
+     prime-local argument is currently known.
+
+STATUS:
+  Hermite-jet representation: PROVED_ON_PAPER.
+  Exact reflection reduction: PROVED_ON_PAPER.
+  Uniform independence of the weighted jet functionals: OPEN.
+
+======================================================================
+
 ======================================================================
 
 ======================================================================
@@ -1835,6 +1946,10 @@ AX16 DEGREE_COMPLETE_PERTURBATION_BUDGET
   Exact validity bound d<=r-1 and denominator exponent
   C2'_modified <= 214.8r+115.2d-3 for the 26-direction family.
   The phase perturbation is O(d) on fixed compact path regions.
+
+AX17 CONFLUENT_HERMITE_COEFFICIENT_MAP
+  Exact representation of the monomial rank functionals as weighted
+  Hermite jets at the squared centered pole nodes 0,1,...,27.
 
 WX — WORK ENDPOINTS
 -------------------
@@ -1970,6 +2085,10 @@ BX15 DEGREE_COMPLETE_MULTIPLIER_BASIS_LIFT
   the monomial coefficient map to actual admissible pole-direction
   perturbation rows, conditional on det(Cmat_r)!=0. Lean verification
   pending.
+
+BX16 CONFLUENT_HERMITE_COEFFICIENT_IDENTITY
+  Paper-complete local Laurent/Hermite-jet identity and reflection
+  reduction for Cmat_r. Lean verification pending.
 
 BX STATUS:
   Paper derivation complete; Lean source and exact dependency closure
@@ -2148,14 +2267,15 @@ AX:
   fibres, gcd/Jordan Gram factorisation, GP Hankel representation,
   GP-Loewner trace/essential shift, higher-order filter identities,
   prime-local congruence, exact pole multipliers, degree-complete
-  perturbation construction, and finite modular rank data form the
-  A-Tierable structural spine.
+  perturbation construction, finite modular rank data, and the
+  confluent-Hermite coefficient representation form the A-Tierable
+  structural spine.
 
 BX:
   The exact finite and operator identities listed in Section 12 are
   paper-complete formalization candidates. BX10 has an upstream Lean
   source; its comparator6r result and the current Lean 4.33.0 project
-  port are not verified in this batch. BX11-BX15 await Lean verification.
+  port are not verified in this batch. BX11-BX16 await Lean verification.
 
 WX:
   The current single-filter saddle has an inadequate candidate exponent
