@@ -645,3 +645,12 @@ models and the GP endpoint in one Hilbert space with common commuting
 multiplication operators. Derivative/gamma raw KINGS channels are two
 readouts of one target/seed vector. The common integer dual-row adapter
 and arithmetic reduced-Wronskian identification remain open.
+
+## Gross Arithmetic Breakthrough (GAB)
+
+The [GAB B-Tier dossier](GROSS_ARITHMETIC_BREAKTHROUGH/README.md) is at
+v37. It now cross-infers the GP-Stokes coefficient-functional
+independence theorem and an eventual nonzero GP coefficient Wronskian
+into the common GP/SOLOBOLO carrier. The arithmetic row adapter,
+target contraction, and identification with the SOLOBOLO reduced
+Wronskian remain open.
