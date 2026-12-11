@@ -1807,6 +1807,86 @@ STATUS:
 
 ======================================================================
 
+11L. ALL-FIVE-POLE-BLOCK MULTIPLIER SPAN
+======================================================================
+
+The 48-block-only multiplier family is not the largest polynomial
+family available from the same base direction vector.
+
+For any original pole direction p in {48,50,53,56,60}, replacing one
+copy of p by a destination a with p<a<=74 multiplies R by
+
+  Q_(p,a)(t)
+    = ((150-2a)!/(150-2p)!)
+      * product_(j=p+1)^a
+          ((t+76)^2-(76-j)^2).
+
+In x=(t+76)^2 this has degree a-p, with nonzero rational leading
+coefficient.
+
+For a fixed source p, the available positive degrees are exactly
+1,...,74-p. There are r copies of each of the five source directions.
+The five blocks therefore supply r copies of each degree in the ranges
+
+  1,...,26;  1,...,24;  1,...,21;  1,...,18;  1,...,14.
+
+Products span every degree from zero through
+
+  r(26+24+21+18+14)=103r.
+
+Indeed, each source block realizes every degree in [0,r(74-p)],
+and the sum of these five integer intervals is [0,103r].
+Nonzero leading coefficients and distinct total degrees give a
+triangular basis of Q[x]_(<=103r).
+
+A zero block of direction eta has centered zero factor
+
+  product_(j=76-eta)^75 (x-j^2).
+
+Replacing eta=45 by eta'>45 multiplies R by
+
+  Z_(eta,eta')(x)=product_(j=76-eta')^(75-eta)(x-j^2),
+
+of degree eta'-eta. The validity constraint eta'<=48 allows degrees
+1,2,3. There are r zero blocks, and at least one must remain 45 to
+preserve etaOne=45. Hence these changes add at most 3(r-1) degree.
+
+The combined pole- and zero-block family is degree-complete through
+
+  106r-3.
+
+COMPARISON WITH THE CRUDE HERMITE BOUND:
+
+Section 11J gives the sufficient degree bound
+
+  J_r-1=(221r-109)/2.
+
+The expanded family still falls short by
+
+  (221r-109)/2 - (106r-3) = (9r-103)/2.
+
+Thus this expansion does not close the rank budget. It reduces the
+gap but leaves a linear deficit.
+
+IMPORTANT EVIDENCE BOUNDARY:
+  The multiplier identities and degree spans are exact.
+  The old denominator exponent estimate for the restricted family
+  does not automatically transfer to this enlarged family. The
+  modified mhat_j and phi0 profile, as well as the complex saddle
+  margin, must be recomputed before this can be used in the final
+  irrationality budget.
+
+STATUS:
+  All-five-pole-block multiplier identity: PROVED_ON_PAPER.
+  Pole-block degree span through 103r: PROVED_ON_PAPER.
+  Zero-block multiplier identity: PROVED_ON_PAPER.
+  Combined degree span through 106r-3: PROVED_ON_PAPER.
+  New denominator exponent: OPEN.
+  Enlarged-family saddle margin: OPEN.
+  Low-degree weighted-Hermite rank: OPEN.
+
+======================================================================
+
 12. CANONICAL AX / WX / CX / BX REGISTER
 ======================================================================
 
@@ -1879,6 +1959,11 @@ AX17 CONFLUENT_HERMITE_COEFFICIENT_MAP
 AX18 SQUARED_SPECTRUM_RATIONAL_FACTORISATION
   Exact identity Rtilde_r(z)=z H_r(z^2), explicit 28-node pole
   multiplicities, and exact paired-pole coefficient transform.
+
+AX19 ALL-FIVE-BLOCK_MULTIPLIER_SPAN
+  Exact multiplier identities from all five repeated pole blocks and
+  the zero blocks, giving degree-complete polynomial span through
+  106r-3.
 
 AX18 SHARP_MODIFIED_PHI0_DENOMINATOR_BOUND
   Exact pointwise loss at most one per replaced pole block and exact
