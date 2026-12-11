@@ -1,0 +1,491 @@
+NSE_AXIOMATIC_MULTIVERSE
+B-TIER SUPPLEMENT 03 — EUCLIDEAN COMPACT CORE AND LOW-ORACLE REDUCTION
+2026-12-11 | main | on-paper derivation; not Lean-certified
+
+MASTER TARGET: NAM35 — EUCLIDEAN_LOCALIZED_ARITHMETIC_EXHAUSTION
+For every finite n>=3, put s=n+2 and define the real solenoidal class
+  W_n = {a in H^(s+1)(R^n): x_j a in H^s, j=1,...,n}.
+Let R_W(n) mean that every datum in W_n has an infinite maximal
+H^s strong lifespan for the unforced, unit-viscosity equation.
+There is a single primitive recursive predicate V_W such that
+  R_W(n) <=> forall m>=1 exists c, V_W(n,m,c)=1.             (A)
+Moreover one fixed low binary oracle A, the same as in NAM26,
+suffices to name a smooth datum in W_n with finite maximal lifespan
+whenever R_W(n) is false. Thus R_W(n) is equivalent to regularity
+of its smooth A-computable Sobolev core. This is a Pi^0_2 upper
+classification for the localized class, NOT an unrestricted
+whole-space H^1 classification. The case n=2 already has classical
+global regularity. No new proof of global regularity is asserted.
+
+Dependencies (source publication, not compiled evidence):
+  B-Tier.txt @ 1d365e74379371d055d598c2668b8a2435a979d3
+  B-Tier_LOW_BASIS.txt @ 220fb699464c267497e09e409504b81726db0742
+  B-Tier_EUCLIDEAN_QUANTITATIVE.txt
+    @ 84bc9e40cd25e693b189827b30455eb09866399c
+Use the latter's normalized Fourier transform, H^r product bound,
+rational projected box-step trial space D, computable norm/residual
+enclosures and strict polynomial-in-time trajectory verification.
+Use the first supplement's standard low binary DNC oracle A.
+The frozen MMSM_ALL_DIMENSIONS_BOTH_DOMAINS goal is unchanged.
+
+0. SCOPE AND THE COMPACTNESS OBSTRUCTION
+
+A bounded unweighted higher Sobolev ball on R^n is not compact
+in H^s, as translated copies of a fixed compactly supported
+nonzero solenoidal field demonstrate. Adding one spatial moment
+removes this specific obstruction and gives an effective compact
+exhaustion. W_n contains all solenoidal Schwartz data; it is a
+proper restriction of H^(s+1)_sigma. No claim is made that every
+singularity of the full unweighted class has a representative in W_n.
+
+All norms and regularity propositions refer to strong solutions
+in the normalized inhomogeneous Sobolev scale. Smoothness of
+the positive-time datum means membership in H^r for every integer r,
+not preservation of Schwartz decay. Nonlocal pressure prevents
+assuming the latter. For n=3, local H^1 uniqueness identifies
+these solutions with the H^1 mild class on their common lifespan.
+
+1. NAM33/34 — EFFECTIVE HERMITE COMPACT EXHAUSTION
+
+Write w(xi)=(1+|xi|^2)^(s/2). Multiplication of the Fourier transform
+by w is an isometry J_s from H^s onto L^2(R^n) under the normalized
+Fourier convention of Supplement 02. Let h_alpha be the real
+orthonormal Hermite basis of L^2(R^n), alpha in N_0^n. It satisfies
+  (-Delta_xi+|xi|^2) h_alpha = (2|alpha|+n) h_alpha,
+  h_alpha(-xi)=(-1)^|alpha| h_alpha(xi).
+Use the real Hilbert basis e_alpha=i^|alpha| h_alpha for functions
+g with Fourier reality symmetry g(-xi)=conj(g(xi)).
+Indeed this symmetry forces the ordinary Hermite coefficient
+to be real for even |alpha| and purely imaginary for odd |alpha|,
+and multiplication by the displayed phase gives a real coefficient.
+Use n copies for vector fields.
+
+For real coefficient arrays z=(z_alpha) define
+  E(z)^2=sum_alpha (1+|alpha|)|z_alpha|^2,
+  C_m={z:E(z)<=m}.
+The harmonic oscillator quadratic form identity gives
+  ||grad g||_2^2+|||xi|g||_2^2
+       =sum_alpha(2|alpha|+n)|z_alpha|^2,
+  g=sum_alpha z_alpha e_alpha .
+Its form domain is the intersection H^1(R^n) and {|xi|g in L^2}.
+This follows from the spectral form identity on finite Hermite sums
+and closure of the oscillator form (or standard Hermite theory).
+Thus E is equivalent to the norm consisting of these two terms and
+the L^2 term.
+
+Let P(xi)=I-xi xi^T/|xi|^2 off zero, with arbitrary value at zero,
+the solenoidal orthogonal projection. Define
+  L(z)=J_s^(-1)(P g),  K(n,m)=L(C_m).
+The map L is a contraction from coefficient ell^2 to H^s.
+The coefficient ellipsoid C_m is compact in ell^2, because its
+finite-dimensional truncations have uniform tail bound
+  sum_(|alpha|>J)|z_alpha|^2 <= m^2/(J+2).
+It is closed by the finite partial sums of E^2. Hence K is compact.
+
+For n>=3, Hardy's inequality
+  ||g/|xi|||_2 <= 2/(n-2) ||grad g||_2
+and the bound |grad P(xi)|<=C_n/|xi| imply
+  ||grad(Pg)||_2 <= (1+C'_n)||grad g||_2,
+  |||xi| Pg||_2 <= |||xi|g||_2.
+The derivative assertion holds weakly, by first approximating away
+from the origin; for n>=3 smooth compactly supported functions
+away from the origin are dense in H^1, as follows from a small
+cutoff and Hardy's bound (or the zero H^1 capacity of a point).
+Thus Pg belongs to the oscillator form domain.
+
+For any a in H^s, the identities
+  J_s a = w hat a,
+  grad(w hat a)=w grad(hat a)+(grad log w) w hat a
+and boundedness of grad log w show that
+  J_s a in oscillator form domain
+    <=> a in H^(s+1) and x_j a in H^s for each j.
+Here grad(hat a) corresponds to multiplication by x in physical
+space, and the equivalence is in the distributional sense.
+Consequently K(n,m) is contained in W_n. Conversely, for a in W_n,
+J_s a has an oscillator form expansion with finite E, is solenoidal,
+and hence is unchanged by P. Its coefficients give a preimage in
+C_m for some integer m. Therefore
+  W_n = union_(m>=1) K(n,m).                                (1)
+The use of the projected ellipsoid rather than an unspecified
+intersection with the solenoidal subspace is important: it gives
+explicit inside net centers. The first-moment Hardy argument
+here is for n>=3; do not extend it to n=2 by using a false
+two-dimensional Hardy inequality.
+
+A canonical prime label for the nonnegative multi-index is
+  alpha -> prod_(j=1)^n p_j^(alpha_j).
+It indexes the Hermite basis by the monoid generated by the first
+n primes. This is an effective Euclidean coordinate junction,
+not an assertion that Hermite multiplication is lattice convolution
+or that its dynamics are conjugate to the periodic PDE.
+
+2. EXPLICIT FINITE NETS WITH COMPUTABLE CENTERS
+
+Fix m>=1 and epsilon=2^(-r)<=1. Choose integer J>=64m^2/epsilon^2.
+Let N=n times the number of multi-indices |alpha|<=J, counting
+all real scalar coordinates. Choose integer D>=32N(J+1)/epsilon.
+Enumerate all finite arrays supported on |alpha|<=J with each
+coordinate an integer multiple of 1/D and numerator of modulus
+at most mD+1. Retain the arrays satisfying the exact rational test
+  sum_(|alpha|<=J)(1+|alpha|)|z_alpha|^2 <= m^2 .
+The resulting deterministic finite list is F(n,m,r).
+
+Given any z in C_m, truncate to |alpha|<=J and multiply by
+1-epsilon/(16m). The discarded ell^2 tail is <=epsilon/8;
+contraction costs <=epsilon/16 in ell^2 and leaves E<=m-epsilon/16.
+Round each real coordinate to the indicated grid. The E-norm
+rounding error is at most sqrt(N(J+1))/D<=epsilon/32.
+Thus the rounded array stays in the ellipsoid, and its ell^2
+distance from z is at most 7epsilon/32<epsilon/4.
+It follows that {L(b):b in F(n,m,r)} is an epsilon/4-net
+of K(n,m), with every center inside K(n,m).
+
+Each center L(b) is an effectively given H^s point, uniformly
+in its finite rational coefficients. Hermite functions are
+explicit polynomials times exp(-|xi|^2/2), with computable
+normalizing constants and effective Gaussian tails. On bounded
+frequency boxes one can approximate them uniformly by rational
+steps. The factor w^(-1) is computable with explicit derivative
+bounds on compact sets. Exclude a sufficiently small origin
+cube before applying the rational projection P, and bound the
+discarded L^2 error from the explicit bounded Gaussian-polynomial
+integrand. Approximate the retained function in the trial space D
+of Supplement 02, applying P and Fourier reality symmetry
+to the rounded step functions. The L^2 norm of the error after
+multiplication by w is bounded by the known tail and subdivision
+errors. This gives arbitrarily accurate D approximations in H^s.
+In particular distances from L(b) to D elements are computable
+reals. No exact equality test for a computable real is required.
+
+A finite Hermite center also belongs to every unweighted H^r:
+P is a bounded multiplier and the finite Hermite sum has Gaussian
+frequency decay. This remains true even though P is singular at
+the frequency origin.
+
+3. NAM35 — LOCALIZED REGULARITY CERTIFICATE
+
+Let R(n,m) mean every datum in K(n,m) has a maximal H^s strong
+lifespan strictly greater than m. Standard local H^s existence,
+uniqueness, stability and continuation hold on R^n for s=n+2.
+For a rational horizon h>0 the construction below also applies
+with h in place of m and the same initial K(n,m).
+
+Use the rational trial trajectories U and computable residual
+norm bounds from Supplement 02. Put
+  B=2^s(2^n+2*4^n),
+  L_R=2+2 B^2(2R+1)^2,
+where R>=1 is an integer upper bound for the trajectory H^s norm.
+The inhomogeneous Euclidean error estimate there, now allowing
+a nonzero initial error, gives on y=||u-U||_s^2<=1
+  y' <= L_R y+2 delta^2
+if ||U||_s<R and ||residual(U)||_(s-1)<delta.
+Thus
+  4^ceil(L_R h)(epsilon^2+2h delta^2)<1                    (2)
+certifies existence beyond h for every exact datum at H^s
+distance <=epsilon from U(0). The proof is the first-exit
+bootstrap and local continuation, with ||u||_s<=R+1.
+For an output precision eta<=1 replace the right side by eta^2
+and obtain ||u(h)-U(h)||_s<eta.
+
+A candidate for the entire compact K consists of epsilon=2^(-r),
+integer R>=1, positive rational delta, and one trial trajectory
+per element b in F(n,m,r), in deterministic order.
+Check (2) exactly. For each b require the following strict bounds:
+  ||U_b(0)-L(b)||_s < epsilon/2;
+  sup_[0,h]||U_b||_s < R;
+  sup_[0,h]||residual(U_b)||_(s-1) < delta.
+They are semidecidable by computable rational interval enclosures:
+the first uses the effective Hermite center approximation and
+the latter two use the polynomial residual verifier of Supplement 02.
+Dovetail finite candidates with precision levels until all
+strict bounds are verified for one candidate. A successful
+finite trace is the certificate. Encode the fixed machine's
+accepting computation traces with a primitive recursive checking
+predicate V_W(n,m,h,c), where the rational h has an integer
+encoding. With h=m write V_W(n,m,c). Invalid input returns 0.
+
+Soundness: each a in K is within epsilon/4 of some L(b). The
+initial strict distance to U_b(0) is <3epsilon/4, so (2)
+certifies strong existence beyond h.
+
+Completeness: assume every a in K has lifespan >h. Compactness
+and local H^s continuous dependence, iterated along each exact
+solution, give a common H^s bound M_0 over all a in K on [0,h].
+Choose R>M_0+2 and then small epsilon,delta for (2).
+Every finite net center is smooth in all unweighted Sobolev
+norms and lies in K. Its exact trajectory is smooth on [0,h]
+by persistence and continuation. The density and time-polynomial
+approximation argument of Supplement 02 supplies arbitrarily
+accurate trajectories in C_t H^(s+1) and C^1_t H^(s-1).
+Their initial distances can be made <epsilon/2 and all residual
+and norm inequalities strictly true. Hence they pass some finite
+precision tests. The finite net supplies one common certificate.
+Note that the approximation space D does not itself need to
+preserve the spatial moment; certificate soundness concerns the
+actual data in K.
+
+Therefore for every n>=3 and m>=1,
+  R(n,m) <=> exists c, V_W(n,m,c)=1.
+Using (1), exhaust both initial datum and horizon to obtain (A).
+The same construction works for any positive rational viscosity
+with corresponding constants; for the all-data class statement
+arbitrary positive viscosity is removed by scaling u(t)=nu*u_1(nu*t),
+which preserves membership in W_n. The normalized verifier is
+at viscosity 1. This is an on-paper effective verifier, not a
+claim that a machine implementation has been executed.
+
+4. NAM36 — EFFECTIVE BAD-DATA TREE ON THE COEFFICIENT ELLIPSOID
+
+For a fixed rational h>0, the strong regularity domain
+  R_h={a in H^s_sigma: T_*(a)>h}
+is the union of an effectively enumerable family of certified
+open H^s balls centered at D elements. Use (2) and the residual
+bounds for the corresponding U. Completeness follows exactly as
+in Supplement 01: around a regular datum use a common local
+trajectory H^s bound, then approximate by a sufficiently close
+smooth D datum before constructing its rational approximate
+trajectory. Strict stability margins ensure acceptance.
+
+For fixed n,m,h pull back the bad set along L:
+  F_bad={z in C_m: L(z) not in R_h}.
+This is closed in the compact C_m, and its complement has a
+computable open-ball enumeration after composition with L.
+For an explicit low-basis reduction use finite nets F_j of C_m
+from section 2 with epsilon_j=2^(-j). They are rational finite
+arrays with ell^2 covering radius <=epsilon_j/4.
+
+Enumerate the certified H^s balls by a deterministic dovetail
+algorithm, counting computation stages; at each finite stage
+only finitely many balls have been emitted. For a finite
+sequence of choices b_j in F_j, require:
+  (i) ||b_i-b_j||_ell2 <= epsilon_i+epsilon_j for i<j;
+ (ii) at level j, for every certified ball B(d,r) emitted
+      by stage j, compute a rational upper approximation
+      U_j(b_j,d) to ||L(b_j)-d||_s with error <=epsilon_j,
+      and reject if U_j(b_j,d)<r-epsilon_j.
+The first check is exact by rational squaring. For the second,
+compute the upper approximations with the known H^s approximation
+algorithm of section 2 and error bounds; compare rationals only.
+This avoids undecidable comparison of exact computable-real distances.
+All checks are finite and terminate.
+
+The resulting computable, computably bounded prefix tree is
+encoded into a binary tree by fixed-width blocks for the finite
+net indices, allowing partial final blocks. Every path completes
+each block in finite depth. Every infinite path determines
+a Cauchy sequence of coefficient arrays with limit z in C_m
+and ||b_j-z||<=epsilon_j. If L(z) belonged to a certified ball,
+eventually the positive distance margin to the ball boundary
+would exceed 3epsilon_j and its enumeration stage would be passed.
+The upper approximation would then force rejection. Thus the
+limit is bad. Conversely for every bad z select net arrays
+within epsilon_j/4. Their distances meet (i), and L(z) lies
+outside every certified ball, so none of the upper-bound
+rejections in (ii) can occur. This supplies a path.
+Consequently the tree is infinite iff F_bad is nonempty.
+
+By the universal low DNC oracle construction in Supplement 01,
+the same fixed low oracle A, independent of n,m,h, computes
+a path uniformly in the tree index under the promise of
+infinitude. The resulting limit L(z) has an A-computable H^s
+name, obtained from its rational net approximations and the
+computable map L. It lies in K(n,m) and has T_*(a)<=h.
+The oracle does not decide which trees are infinite.
+
+5. NAM37 — PROPAGATION OF ONE SPATIAL MOMENT
+
+The bad datum obtained above need not yet be smooth. We prove
+that a positive-time restart stays in W_n while becoming smooth.
+Let S(t)=exp(t Delta), and let D_P=P div on tensor fields.
+For a real regular H^s solution on a compact preterminal
+interval, write w_j=x_j u. The commutator symbols give
+  [x_j,S(t)] = multiplier i partial_(xi_j) exp(-t|xi|^2),
+  [x_j,S(t)D_P] =
+       multiplier i partial_(xi_j)(exp(-t|xi|^2) M(xi)),
+where M(xi) is the degree-one tensor-to-vector symbol of P div.
+Off zero M is smooth, homogeneous of degree one and has
+bounded first derivatives; extending by zero at the origin
+makes it globally Lipschitz. Its distributional first
+derivatives are bounded. Hence for 0<t<=1
+  ||[x_j,S(t)]||_(H^s->H^s) <= C sqrt(t),
+  ||S(t)D_P||_(H^s->H^s) <= C t^(-1/2),
+  ||[x_j,S(t)D_P]||_(H^s->H^s) <= C_n .
+The last bound uses t |xi|^2 exp(-t|xi|^2)<=1 and the bound
+on partial M. These estimates are independent of spatial tails.
+
+The differentiated mild equation on a local window is
+  w_j(t)=S(t)(x_j a)+[x_j,S(t)]a
+     - integral_0^t S(t-r) D_P(w_j(r) tensor u(r)) dr
+     - integral_0^t [x_j,S(t-r)D_P](u(r) tensor u(r)) dr.
+Here x_j(u tensor u)=(x_j u) tensor u, not twice that term.
+Use the H^s algebra bound. On a window where ||u||_s<=M,
+with length l<=1, the supremum of the weighted norm obeys
+  sup||w_j||_s <= ||x_j a||_s+C sqrt(l) M
+             + C_n l M^2 + C_n B M sqrt(l) sup||w_j||_s.
+Choose l so small that the final coefficient is <=1/2.
+This controls the weighted norm by the starting moment and
+the unweighted trajectory bound.
+
+For justification of the weighted equation without presupposing
+the moment, use the standard mild Picard construction in
+Y={f in H^s: x_j f in H^s for all j}, with its graph norm.
+Multiplication by x is closed, so Y is complete. The displayed
+commutator estimates show the heat map preserves Y and the
+Duhamel bilinear map has bounded Y norm on short intervals,
+with small factor O(sqrt(l)+l). This provides local existence
+and uniqueness in Y, agreeing with the unweighted solution
+by H^s uniqueness. On a compact unweighted regular window
+the displayed moment bound can be iterated with a step length
+depending only on its bounded H^s norm M; at a possible finite
+weighted endpoint the bound and the weighted local lifespan
+criterion contradict maximality. Thus the moment persists
+throughout every preterminal compact interval. These arguments
+require only finite first moments, not Schwartz persistence.
+
+For initial a in K(n,m) this implies x_j u(t) in H^s on every
+such interval, and positive-time parabolic smoothing gives
+u(t) in H^r for every integer r. In particular every positive
+preterminal restart belongs to W_n and is smooth.
+
+6. NAM38 — UNIVERSAL LOW-ORACLE LOCALIZED EUCLIDEAN REDUCTION
+
+For each n,m search for a uniform local rational horizon
+0<tau<=min(1,m/2) and a successful compact-cover certificate
+from section 3 for K(n,m) at tau. Dovetail dyadic tau and
+finite accepting traces. All initial data have a common local
+H^s existence interval by their bounded H^s norms, so
+completeness ensures termination, even if global regularity
+is false. The successful certificate gives a common H^s
+trajectory bound R+1 on [0,tau].
+
+An H^s name of a in K computes u_a(tau) in H^s relative to
+the name: enumerate the certified approximate trajectories
+with (2) strengthened to eta^2, and dovetail the open test
+||a-U(0)||_s<epsilon. Local stability and approximation as in
+section 4 guarantee a successful candidate for any desired eta.
+Output U(tau), a finite rational projected-box polynomial
+in the sense of D, with ||u(tau)-U(tau)||_s<eta.
+
+There are effective higher-norm bounds at tau, by the heat
+multiplier estimate used in Supplement 01, which also holds
+on R^n. For r>=s, use
+  B_r=2^ceil(r)(2^n+2*4^n),
+  ||S(t)||_(H^q -> H^(q+beta))<=3 t^(-beta/2)
+for 0<t<=1 and beta=1/2 or 3/2. Define
+  r_j=s+j/2, t_j=tau(1-2^(-j)),
+  l_j=tau*2^(-j-1), M_0=R+1,
+  M_(j+1)=1+ceil(3 M_j/l_j+12 B_(r_j) M_j^2).
+Restarting the mild equation at t_j yields a uniform H^(r_j)
+bound M_j on [t_j,tau], by integrating the t^(-3/4)
+smoothing factor and using the product estimate. This proves
+effective arbitrary higher Sobolev bounds at tau.
+
+Given a target integer r>s and precision eta, choose j with
+r_j>=r+1 and a rational cube cutoff J with
+M_j/sqrt(1+J^2)<eta/2. The high-frequency H^r tail outside
+the cube ||xi||_infinity<=J is bounded by eta/2.
+Approximate u(tau) in H^s to precision less than
+eta/[2*(1+nJ^2)^(r-s)] and truncate the D approximation
+to that rational cube. The H^r/H^s weight ratio on the cube
+is at most (1+nJ^2)^((r-s)/2). The truncated D approximation
+therefore has H^r error <eta. For r<=s use the H^s algorithm.
+This is one oracle algorithm producing a smooth Sobolev name
+in all integer H^r norms, relative to the original H^s name.
+It does not provide computability in the Schwartz topology
+or in a weighted moment norm.
+
+If R_W(n) fails, some K(n,m) contains a datum with T_*(a)<=m.
+Use section 4 with h=m to obtain one with an A-computable
+H^s name. Its local certified tau is strictly preterminal.
+Let b=u_a(tau). By section 5 b is smooth and in W_n;
+by autonomy, uniqueness and maximality,
+  T_*(b)=T_*(a)-tau <= m-tau < infinity.
+By the preceding effective smoothing b has an A-computable
+smooth Sobolev name. Thus, writing R_(W,A)(n) for regularity
+on the smooth W_n data with such names,
+  R_W(n) <=> R_(W,A)(n) <=> R_(W,0')(n).                   (B)
+The second equivalence follows from A<=_T0' and the class
+inclusions. The same A works for every finite n>=3 and for
+the periodic smooth core in NAM26. No oracle bits, failed
+tree, or singular datum have actually been produced.
+
+7. NAM39 — EXACT DOMAIN AND MULTIVERSE CLASSIFICATION
+
+For n=3 distinguish the following global regularity statements,
+all in the strong/mild finite-energy Sobolev interpretation:
+  R_H1(R^3)  =>  R_W(3)  =>  R_S(R^3),
+where R_S denotes the initial Schwartz-data statement in this
+solution class. The reverse directions are not supplied.
+In particular a false R_W yields a false R_H1, but does not
+by itself produce a Schwartz singular datum. If one proves
+that failure of the unrestricted H^1 problem implies failure
+in W_3, the first arrow becomes an equivalence and transfers
+the Pi^0_2 and low-oracle representatives to the unrestricted
+problem. This exact localization-of-failure implication is
+an identified remaining bridge, not an available axiom.
+
+Current upper classifications:
+  periodic smooth data, every finite n>=2 : Pi^0_2, NAM19;
+  Euclidean W_n, every finite n>=3         : Pi^0_2, NAM35;
+  Euclidean H^1 mild, n=3                : Pi^0_3, NAM30
+     (using Tao's qualitative/quantitative theorem).
+The localized Euclidean result needs no Tao qualitative/
+quantitative equivalence, only local theory and compactness.
+No exact lower bounds on logical complexity or arithmetic
+hierarchy completeness are asserted.
+
+The periodic and W_n arithmetic representatives agree across
+models with the same natural-number structure. The NAM18
+omega-consistency separation applies to each of their Pi^0_2
+representatives. The unrestricted Euclidean H^1 statement is
+also arithmetic by NAM30, but its currently established
+Pi^0_3 representative does not immediately supply the same
+two-sided omega-consistency argument. No pair of opposite
+consistent universes or proof of independence is supplied.
+
+The two compact arithmetic encodings do not establish any
+dynamical periodic/Euclidean equivalence. In particular the
+Hermite projection is a coordinate representation in H^s,
+not an operator intertwiner with periodic lattice convection.
+Every consequence here is deterministic pointwise regularity,
+not the fixed-law MMSM coverage or the selected-GGH null-gap
+theorem. SCB and IND retain their separate analytical premises.
+
+References and standard interfaces:
+  Harmonic oscillator Hermite spectral/form decomposition;
+  classical Hardy inequality in n>=3;
+  standard H^s mild NSE local existence and continuation;
+  Jockusch-Soare Low Basis Theorem, via Supplement 01.
+  Peter Topalov, Spatial decay/asymptotics in the Navier-Stokes
+  equation, arXiv:2410.11796, gives related weighted-space
+  well-posedness and asymptotic results. The first-moment proof
+  above uses the explicit mild commutator directly.
+  T. Tao, Localisation and compactness properties of the
+  Navier-Stokes global regularity problem, arXiv:1108.1165,
+  Theorem 1.20, gives specific regularity implications;
+  no unforced two-way domain transfer is assumed.
+
+ENDPOINT REGISTER
+NAM33 EUCLIDEAN_COMPACT_CORE                   exact class definition
+NAM34 EMPORER_HERMITE_JUNCTION                effective compact encoding
+NAM35 EUCLIDEAN_LOCALIZED_ARITHMETIC_EXHAUSTION on-paper master theorem
+NAM36 EFFECTIVE_EUCLIDEAN_BAD_TREE             on-paper construction
+NAM37 FIRST_SPATIAL_MOMENT_PROPAGATION         on-paper local lemma
+NAM38 UNIVERSAL_LOW_ORACLE_EUCLIDEAN_CORE      on-paper equivalence
+NAM39 DOMAIN_ARITHMETIC_SCOPE                  derived implications
+OPEN  H1 failure -> W_3 failure               localization bridge
+OPEN  W_3 failure -> Schwartz-data failure    separate class bridge
+OPEN  periodic <-> Euclidean unforced transfer
+OPEN  relative consistency / ZFC independence
+
+EVIDENCE AND WORKFLOW
+This is a reviewed on-paper B-Tier candidate with explicit local
+analytical and computability interfaces. It has not been
+formalized in Lean or checked by a kernel. No novelty or
+unconditional solution of NSE is claimed.
+Publication on existing private main, supplement only.
+Provider reference 286f544daf68c3dbb0aba5f3493f105d92157d78;
+patch notes re-read, active NOTE-0051 retained. No pin adoption,
+project-goal change, worker assignment, compile submission,
+local Lean/Lake/kernel run, explicit hashing, polling, final
+certification, database admission or theorem-binary publication.
