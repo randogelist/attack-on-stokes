@@ -1,6 +1,6 @@
 STRONG KGRH FROM EXISTING RH-TYPE ADMISSIONS
 B-TIER RESEARCH DOSSIER
-Version: 1.0
+Version: 1.1
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
@@ -269,6 +269,33 @@ tends to zero by the Weil estimate.
 
 The exact missing step is local boundedness of the selected
 mixed character combination as q_j grows.
+
+For precision, define the rational-phase prime logarithmic derivative
+
+  D_(k,L;q,a)(s)
+    = phi(L) sum_(p prime, p==1 mod L)
+        (log p)e_q(a Q_k(p))p^(-s),
+
+initially on Re(s)>1, and its principal-pole subtraction
+
+  H_(k,L;q,a)(s)
+    = D_(k,L;q,a)(s)-r_(k,q)(a)/(s-1).
+
+The principal residue r_(k,q)(a) is exactly the principal
+multiplicative Fourier coefficient. Under the fixed-modulus
+Dirichlet-GRH input, H_(k,L;q,a) is holomorphic on Omega after
+the finite prime-power / imprimitive corrections are included.
+The Weil estimate gives r_(k,q)(a)->0.
+
+The selected moving-conductor compactness condition is
+
+  CT(k,L):
+    there is one sequence q_j,a_j as above such that, for every
+    compact C subset Omega,
+      sup_j sup_(s in C)|H_(k,L;q_j,a_j)(s)| < infinity.
+
+The centered zero-resolvent formulation below is the corresponding
+AHVR/RR/GP representation of this same CT endpoint.
 
 ======================================================================
 4. EXACT DIRECTIONAL ZERO-RESOLVENT FORMULATION
