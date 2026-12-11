@@ -6,13 +6,16 @@ STATUS
 KGRH-specific Lean source candidate corrected, isolated and statically read back.
 The KGRH package defines its own actual Mathlib odd-zeta carrier in
 Spine/Core.lean and does not import the mixed-HVR OddZetaConditional receiver.
-Requests 03 and 04 both reached FINISHED with exit_code=1 and exposed
-source errors that have been repaired. Latest static import audit added
-explicit Complex tsum, complex continuity and finite-sum continuity imports. Latest source commit:
-48c340b2f6f271d20799eff69025a06c334383f7.
-Current immutable request kgrh-odd-zeta-20261211-05 was published to
+Requests 03, 04 and 05 all reached FINISHED with exit_code=1 and exposed
+source-level issues that have been repaired. Request 05's exact error was
+the mismatch between a combined prime/residue indicator and the nested
+prime-restricted residueClass coefficient. The source now uses one
+canonical conjunction representation and an explicit term-level
+summability conversion. Latest source commit:
+136baae581ca8438eff66368a11fa92b8ff5bd9c.
+Current immutable request kgrh-odd-zeta-20261211-06 was published to
 randogelist/test/main; publication state is SUBMITTED only.
-Request 05 later states are UNKNOWN; no polling performed.
+Request 06 later states are UNKNOWN; no polling performed.
 Classification: downstream KGRH-cofinal arithmetic receiver; its
 paper implication is A-Tierability ready. The BX10 logarithmic-derivative
 bridge is proved internally in LogDerivative.lean from Mathlib's LSeries
@@ -190,68 +193,76 @@ relabelled as the CX03 proof.
 EVIDENCE / WORKER BINDING
 -------------------------
 
-  KGRH-specific Lean source: repaired against native diagnostics and statically audited.
-  Latest source commit: 48c340b2f6f271d20799eff69025a06c334383f7.
-  Inputs.lean explicitly imports Mathlib.Analysis.Complex.Basic for the
-  Complex real-part/continuity APIs used by LogDerivative.lean.
+  KGRH-specific Lean source: repaired against request-bound native diagnostics.
+  Latest source commit: 136baae581ca8438eff66368a11fa92b8ff5bd9c.
   Source layout is isolated from the mixed-HVR OddZetaConditional module.
   The actual odd-zeta carrier is defined in Spine/Core.lean.
   The derivative identity is internalized in Spine/LogDerivative.lean.
+  Static import audit explicitly declares Complex tsum, complex continuity
+  and finite-sum continuity APIs in the modules that use them.
 
   Request 03:
     kgrh-odd-zeta-20261211-03
     source commit 232ca645101d9b81b4d2208529c16698089b0cef
     worker leaner-e-02
     FINISHED, exit_code=1, phase=build.
-    This first failure contained four source issues in Inputs.lean:
-    residue positivity, LSeriesSummable unfolding, the redundant zero
-    branch in primeTerm, and missing Tendsto scope. Those were repaired
-    in source commit bf2da61a41076c78385be01feb063366f3c4015c.
+    Four source issues in Inputs.lean: residue positivity,
+    LSeriesSummable unfolding, redundant zero-index branch, and missing
+    Tendsto scope. Repaired in bf2da61a41076c78385be01feb063366f3c4015c.
 
   Request 04:
     kgrh-odd-zeta-20261211-04
     source commit bf2da61a41076c78385be01feb063366f3c4015c
     worker leaner-e-02
     FINISHED, exit_code=1, phase=build.
-    Exact request-bound diagnostics supplied by the user:
-      run 48830844737, attempt 1;
-      compiler error at Inputs.lean:140.
-    The second indicator proof built
-      prime.indicator (residueClass.indicator (LSeries.term Λ))
-    but the target was the L-series term of
-      if prime then residueClass else 0.
-    Lean reported the resulting Summable-function type mismatch.
-    Repaired by applying hbase.indicator once to the combined set
-      {n | n.Prime ∧ (n : ZMod L) = 1}
-    so the summand matches the actual prime-and-residue coefficient.
-    The correction is committed in ee7be6e6befd59bc4ca6541cf86320e82a162eb3.
+    Run 48830844737, attempt 1; compiler error at Inputs.lean:140.
+    Nested prime/residue indicators did not match the LSeries term of
+    the prime-restricted residueClass coefficient. Repaired initially
+    with one indicator on {n | n.Prime ∧ (n : ZMod L)=1} in ee7be6e6.
 
-  Additional static correction retained:
-    PhaseCollapse.lean uses
-      (Complex.ofReal_log (Nat.cast_nonneg n)).symm
-    because Mathlib states (Real.log n : ℂ) = Complex.log n.
-    This was source-checked directly against the pinned Mathlib source.
-
-  Current immutable native request:
+  Request 05:
     kgrh-odd-zeta-20261211-05
-    scheduler commit 154dda4bc247c9b4aba222616cbe0c0664d4ce5f
-    source repository randogelist/attack-on-stokes
     source commit ee7be6e6befd59bc4ca6541cf86320e82a162eb3
+    worker leaner-e-02
+    FINISHED, exit_code=1, phase=build.
+    Run 48833977369, attempt 1; exact request-bound diagnostics supplied
+    by the user. The cache-probe stage reported an out-of-date target
+    and exit 3; under the pinned controller contract this is a stale or
+    missing cache target, not a theorem failure. Lake proceeded to the
+    native build. The actual Lean error was at Inputs.lean:139:
+      actual: Summable (combined prime/residue indicator (LSeries.term Λ))
+      expected: Summable (LSeries.term (if prime then residueClass else 0)).
+    The support expressions were extensionally equivalent but not
+    definitionally aligned after simplification.
+    CORRECTION: canonicalized progressionPrimeWeight itself as
+      if n.Prime ∧ (n : ZMod L)=1 then vonMangoldt n else 0.
+    The summability proof now explicitly unfolds LSeriesSummable,
+    applies the combined indicator, and proves the term equality by
+    cases on the conjunction and n=0. Added
+    progressionPrimeWeight_eq_prime_residueClass to bridge this canonical
+    representation back to Mathlib's exact coefficient for reusing
+    not_summable_residueClass_prime_div.
+    Source correction: 136baae581ca8438eff66368a11fa92b8ff5bd9c.
+
+  Request 06:
+    kgrh-odd-zeta-20261211-06
+    scheduler commit 3c1b091922f222c69b30c9e258f371e0a58ef53c
+    source repository randogelist/attack-on-stokes
+    source commit 136baae581ca8438eff66368a11fa92b8ff5bd9c
     package attack-on-zeta
     target +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts
     worker leaner-e-02
     publication state SUBMITTED only.
-    QUEUED/RUNNING/FINISHED and diagnostics for request 05: UNKNOWN.
-    No polling performed. Request 05 is the first request bound to the
-    combined-indicator repair.
+    QUEUED/RUNNING/FINISHED and diagnostics for request 06: UNKNOWN.
+    No polling performed. Request 06 is the first request bound to the
+    canonical conjunction-weight and explicit term-conversion repair.
 
   Runner:
     leaner-e-02 systemd service active/running was confirmed by user.
-    Its journal confirmed Connected to GitHub, Listening for Jobs and
-    pickup of request 03. Runner startup is no longer the blocker.
+    Its journal confirmed Connected to GitHub and Listening for Jobs.
+    Runner startup is no longer the blocker.
 
-  Native compilation of source ee7be6e6: pending request 05.
-  Latest source 48c340b2: not yet covered by a native request.
+  Native compilation of source 136baae: pending request 06.
   Kernel axiom audit: pending.
   Conditional-formal-closure: not issued.
   Final certification: NOT CLAIMED.
