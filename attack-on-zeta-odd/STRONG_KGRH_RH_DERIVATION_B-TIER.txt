@@ -1301,9 +1301,29 @@ Important boundary:
   This constructs a candidate map J_eta^dyad into an abstract
   ell2 shell space. It does NOT identify that space with the
   frozen OZI Ramanujan H_2, nor does it identify its shell
-  coordinates with W_(X,H) or R_(X,H,T). The recovered OZI
-  source dossier explicitly leaves those frozen maps unspecified.
-  No such formulas are invented here.
+  coordinates with W_(X,H) or R_(X,H,T).
+
+The recovered frozen OZI second-order shell model is
+
+  U_S(n)=sum_(q in S) mu(q)c_q(n)/phi(q),
+  W_(S,H)(n)=sum_(h=1)^H U_S(n+h),
+  Y_H(n)=sum_(h=1)^H (Lambda(n+h)-1),
+  F_L(n)=L/phi(L)1_(gcd(n,L)=1)-1
+        =sum_(q|L,q>1)mu(q)c_q(n)/phi(q).
+
+However, the OZI source record explicitly says that the formulas
+for S_X, W_(X,H), and R_(X,H,T), and the prime-to-Ramanujan
+coefficient map, are not recovered. It does not identify the
+NEG/FDSP2 phase dispersion with W_(S,H), Y_H, or the actual
+second-order receiver. No such formulas are invented here.
+
+Conductor firewall:
+  The sequence q_j is chosen prime with q_j not dividing L.
+  Then primes p==1 mod L are not forced to have p==1 mod q_j;
+  the CRT/PNT-AP fibre remains distributed over the q_j unit
+  residues. If q_j divided L, the progression would collapse
+  to the identity residue modulo q_j and the Gauss-vector
+  construction would degenerate.
 
 10.8.5. BX-05 and the remaining WX
 
