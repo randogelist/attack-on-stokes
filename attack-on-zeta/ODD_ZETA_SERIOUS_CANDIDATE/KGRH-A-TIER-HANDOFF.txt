@@ -179,14 +179,17 @@ EVIDENCE / WORKER BINDING
 -------------------------
 
   KGRH-specific Lean source: CORRECTED; static readback only.
-  Latest exact KGRH source commit: 232ca645101d9b81b4d2208529c16698089b0cef.
-  Repository main HEAD observed after source repair: 861178f6229142592ea92fac49b2098aa0ede3f4.
+  Latest exact KGRH source commit: 3bd25fb4c48d9b9e26b67db3b620c433dd8b1477.
+  Repository main HEAD at this source correction: 3bd25fb4c48d9b9e26b67db3b620c433dd8b1477.
   The KGRH route imports Core.lean, not the mixed-HVR OddZetaConditional module.
   Direct imports now include the prime-progression theorem, L-series derivative,
   real-power continuity, finite-sum continuity, totient and factorial arithmetic.
   The divergence threshold now uses the non-strict atTop characterization;
   the prime-series indicator transfer unfolds LSeries.term_def explicitly;
   the right-neighborhood module opens Set, Filter and Topology.
+  Static audit corrected the orientation of Complex.ofReal_log in
+  PhaseCollapse.lean: Complex.ofReal_log directly rewrites Complex.log
+  of a nonnegative real as the cast of Real.log; the previous .symm was wrong.
   Added the zeta(7)-only theorem with the minimal k=3 KGRH slice.
   Current zeta(7) public argument:
     KGRHStrongCofinalSeven only.
@@ -197,7 +200,7 @@ EVIDENCE / WORKER BINDING
     production runtime = NOT_IMPLEMENTED_OR_VERIFIED;
     actual_registered_workers = null;
     direct_remote_assistant_connected = false.
-  Current corrected compile request: kgrh-odd-zeta-20261211-03.
+  Current compile request: kgrh-odd-zeta-20261211-03 (immutable, pinned to the preceding source).
   Scheduler repository commit: 84de33fb697a2cb6bf841e539774b6165a49037f.
   Exact binding:
     source repository: randogelist/attack-on-stokes
@@ -213,6 +216,12 @@ EVIDENCE / WORKER BINDING
   Request 01 remains bound to the pre-isolation source commit
   83f9ef01e683c9102ecb40c004b9cc9459c5f098; later states UNKNOWN.
   QUEUED/RUNNING/FINISHED for request 03: UNKNOWN; no polling performed.
+  IMPORTANT: request 03 is pinned to source commit
+  232ca645101d9b81b4d2208529c16698089b0cef, which contains the reversed
+  Complex.ofReal_log proof. The corrected source commit 3bd25fb4 is not
+  covered by request 03. Do not treat request 03 as verification of the
+  corrected source. A new immutable request must wait until request 03
+  has a matching terminal result; do not dispatch duplicate work meanwhile.
   Native compilation/kernel audit: no result observed.
   Final certification: NOT CLAIMED.
 
