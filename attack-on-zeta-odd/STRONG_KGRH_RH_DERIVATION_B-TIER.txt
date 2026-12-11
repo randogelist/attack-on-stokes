@@ -1060,6 +1060,8 @@ CharacterWitness, Poisson/zero-resolvent readout, and prime-power
 reconstruction. Universal Dedekind RH supplies the zero-location
 needed for holomorphy on Omega. The finitely many imprimitive
 Euler factors are holomorphic and zero-free for Re(s)>0.
+For nonprincipal characters, use the classical Dirichlet
+nonvanishing theorem L(1,chi)!=0 at the boundary point s=1.
 
 Since Xhat_m is finite for fixed m, these scalar continuations
 assemble entrywise into one matrix-valued holomorphic continuation
@@ -1154,7 +1156,7 @@ WX-01B  OZI_CRITICAL_MELLIN_BOUNDARY_RECEIVER
 
 Then
 
-  AX_UNIVERSAL_DEDEKIND_RH + BX-04 + WX-01B
+  CX-RH01 + CX-AHVR01 + CX-AHVRPNT01 + BX-04 + WX-01B
     ==> KGRH_STRONG(k,L).
 
 No new conjectural input is introduced.
