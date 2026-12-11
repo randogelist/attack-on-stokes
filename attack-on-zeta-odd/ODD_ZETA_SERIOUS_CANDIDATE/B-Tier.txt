@@ -3591,9 +3591,10 @@ Paper-closed components:
   AX-06 Square-root prime discrepancy -> Strong KGRH.
   AX-07 Uniform centered archimedean/imprimitive corrections.
 
-The original WX-01 has now been decomposed into two auditable
-sub-endpoints:
-  WX-01A AHVRPNT_MATRIX_HERGLotz_LIFT;
+The original WX-01 has been refined. The common prime-side
+AHVR matrix Mellin realization is now paper-closed as BX-04:
+  BX-04 COMMON_AHVR_MATRIX_MELLIN_REALIZATION.
+The sole remaining research endpoint is:
   WX-01B OZI_CRITICAL_MELLIN_BOUNDARY_RECEIVER.
 
 For rational approximants a_j/q_j -> zeta(2k+1), the exact
@@ -3622,14 +3623,18 @@ The fixed-field phase-conditioned moment route is an alternative
 formulation; its PC-RH-MOMENT input is not currently derived from
 the existing admissions.
 
-The new finite-Fourier matrix-measure construction in Section 36
-gives a uniform Gauss-direction total-variation bound and a
-uniform cross-Stieltjes transform bound for a positive
-prime-power matrix measure. It does not yet bound the
-negative fractional Mellin continuation at the critical boundary.
+The common matrix Mellin construction in Section 36 reuses
+the KH05 positive matrix measure with von Mangoldt weights.
+It constructs one prime-side Hilbert space, an exact
+Gauss/trivial cross-channel, its positive Stieltjes transform,
+and the entrywise AHVR continuation of its fractional Mellin
+matrix. The zero-side matrix is not asserted positive.
+This closes WX-01A as BX-04. It still gives no uniform
+critical-half-plane bound for the centered fractional Mellin
+functional.
 
 A-Tierability for full RH-derived Strong KGRH:
-  NOT READY — WX-01A and WX-01B remain active.
+  NOT READY — WX-01B remains active.
 
 The direct one-CX theorem
   KGRHStrongCofinalSeven -> Irrational(zeta(7))
@@ -3647,7 +3652,7 @@ or evidence promotion is claimed for this new target.
 
 Detailed derivation:
   attack-on-zeta-odd/STRONG_KGRH_RH_DERIVATION_B-TIER.txt,
-  Version 1.3, Sections 10.1--10.7.
+  Version 1.5, Sections 10.1--10.7.
 
 The exact finite Fourier vector is
   b_(q,a)(chi)=phi(q)^(-1)
@@ -3710,6 +3715,31 @@ The finite additive/multiplicative Fourier transform is now
 paper-closed: the OZI divisor-shell coordinates (d,b), d|q,
 map by the generalized Gauss matrix to the exact multiplicative
 Gauss vector b_(q,a), with the Parseval normalization preserved.
+The common AHVR matrix Mellin realization is now BX-04.
+For m=qL, use the full character group of (Z/mZ)^* and the
+positive matrix measure
+  M_m^Lambda=sum_n Lambda(n)n^(-3)u_nu_n^*delta_(n^(-2)).
+Its common Hilbert-space factorization is
+  M_m^Lambda(E)=B^*1_E(T)B,
+with H=ell2(N), T e_n=n^(-2)e_n, and
+  B e_chi=(sqrt(Lambda(n))*n^(-3/2)*conjugate(chi(n)))_n.
+The progression-polynomial Gauss vector g and trivial vector e_0
+give the exact cross-measure nu=g^*M_m^Lambda e_0, with
+  ||nu||_TV<=phi(L)C_Lambda
+uniformly in q. Its fractional Mellin transform is the matrix
+cross-channel g^*F_m(s)e_0 on Re(s)>1, where
+  F_m(s)_(chi,psi)=-L'/L(s,chi*conjugate(psi)).
+Universal Dedekind RH and the existing AHVR/AHVRPNT scalar
+readouts continue these finitely many entries to Omega after
+subtracting the principal pole matrix I/(s-1). The selected
+cross-channel has residue beta_1=r_(k,q)(a). Prime-power and
+omitted-q corrections are holomorphic and locally controlled.
+
+CORRECTION: positivity belongs to M_m^Lambda and its Stieltjes
+transform. The entrywise AHVR continuation F_m(s) is not
+asserted to remain a positive matrix on Omega, and no positive
+matrix-valued zero-counting measure is inferred.
+
 The exact remaining source map must place the cross-measure's
 Ramanujan shell coordinates into H_2 and prove that the critical
 receiver R W is its centered fractional Mellin transform.
@@ -3720,11 +3750,13 @@ already recorded in Section 35.
 No such source map, boundary estimate, Lean verification,
 native worker result or evidence promotion is claimed.
 
+Closed as BX:
+  BX-04 COMMON_AHVR_MATRIX_MELLIN_REALIZATION.
+
 Active WX for the RH-derived Strong KGRH target:
-  WX-01A AHVRPNT_MATRIX_HERGLotz_LIFT;
   WX-01B OZI_CRITICAL_MELLIN_BOUNDARY_RECEIVER.
 
-Remaining WX endpoints: 2
+Remaining WX endpoints: 1
 
 ======================================================================
 
