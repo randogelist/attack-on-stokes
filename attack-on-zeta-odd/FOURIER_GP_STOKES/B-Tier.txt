@@ -1040,843 +1040,217 @@ zero new native-complete targets in that batch, and no final certification.
 The existing interval theorem is a supporting multi-zeta result, not an
 individual irrationality theorem.
 
-11D. WX07 REPAIR: SUBLINEAR MULTIPLICITY PERTURBATIONS
+11D. WX07 REPAIR: FULL POLYNOMIAL MULTIPLIER FAMILY
 ======================================================================
 
-The five +1 perturbations in Section 11C are too few. Use a fixed
-collection of 21 distinct destination directions instead.
+A repeated pole block has no occurrence labels: changing any one of
+the r copies of direction 48 produces the same rational function.
+The distinct perturbations must therefore be indexed by destination
+directions, not by labelled copies.
 
-SOURCE BLOCKS AND DESTINATIONS:
+Use only the 48-block and replace m_a copies of 48 by a, where
 
-  48 -> {49,51,52,54}                  (4 destinations)
-  50 -> {55,57,58,59}                  (4 destinations)
-  53 -> {61,62,63,64}                  (4 destinations)
-  56 -> {65,66,67,68}                  (4 destinations)
-  60 -> {69,70,71,72,73}               (5 destinations)
+  a in {49,50,...,74},
+  m_a >= 0,
+  d = sum_(a=49)^74 m_a <= r.
 
-All 21 destinations are pairwise distinct and are disjoint from
-{48,50,53,56,60,74}. Every destination a satisfies p<a<=73<75,
-so 2a<150. The minimum pole direction remains 48 provided fewer
-than r copies of 48 are changed.
+The exceptional direction 74 may acquire additional multiplicity.
+The resulting multiset uniquely determines the 26-tuple (m_a).
 
-For each allowed pair (p,a), let m_(p,a) be a nonnegative integer.
-Replace m_(p,a) copies of p by a. Let
+EXACT MULTIPLIER:
 
-  d = sum_(p,a) m_(p,a).
+For n=1, h0=152. The pole block of direction p contributes
 
-Restrict d<=r-1. The modified pole list is sorted before it is supplied
-to Params. Since the destinations are disjoint from the original
-directions, the final multiset uniquely determines every m_(p,a).
+  (150-2p)! / product_(j=p+1)^(151-p)(t+j).
 
-NUMBER OF DISTINCT CANDIDATES:
+Replacing one p=48 by a gives the exact ratio
 
-The number of 21-tuples of nonnegative integers with total at most d is
+  Q_a(t)
+    = ((150-2a)!/54!)
+      * product_(j=49)^a (t+j)(t+152-j)
 
-  N_21(d) = binom(d+21,21).
+    = ((150-2a)!/54!)
+      * product_(j=49)^a ((t+76)^2-(76-j)^2).
 
-For the odd-zeta coefficient support
+Set x=(t+76)^2. Then Q_a is a polynomial in x of degree a-48,
+with nonzero rational leading coefficient. In particular the 26
+available multiplier degrees are exactly 1,2,...,26.
 
-  S_r = {r+2,r+4,...,6r-1},
-  M_r = |S_r| = (5r-1)/2,
+For a multiplicity vector m,
 
-choose d_r to be the least d such that
+  R_(r,m,1)(t)
+    = R_(r,0,1)(t) * product_(a=49)^74 Q_a(t)^(m_a).
 
-  binom(d+21,21) >= (5r-1)/2.
+The Params.Valid sum condition remains satisfied. The base margin is
+126r+2, and each replacement increases its left side by 2(a-48).
+Since a-48<=26, the total increase is at most 52d<=52r, which is
+strictly smaller than the available margin. The minimum pole direction
+remains 48 because d<=r leaves at least one 48-block.
 
-For r>=3, d_r<=r-1. Moreover,
+POLYNOMIAL SPANNING THEOREM:
 
-  d_r = O(r^(1/21)) = o(r).
+Let q_j(x)=Q_(48+j)(x), 1<=j<=26, and ignore their nonzero scalar
+leading coefficients when considering their Q-span.
 
-Thus the candidate count is at least the number of nuisance coefficients
-while the number of changed pole blocks is sublinear in r.
+Each q_j has degree j. For every integer m with 1<=m<=26d, write
+m=j_1+...+j_l with 1<=j_t<=26 and l<=d. Then
 
-VALIDITY OF THE MODIFIED PARAMETER VECTOR:
+  q_(j_1)...q_(j_l)
 
-The zero blocks remain 45^r and eta0 remains 150. Since d<=r-1,
-at least one 48 remains, so etaMin=48 and etaOne=45 remain valid.
-All pole directions are between 48 and 74, so 2*eta<150.
+has degree m and nonzero leading coefficient.
 
-The original sum condition has margin
+Together with 1, we therefore have one polynomial of every degree
+0,1,...,26d. These polynomials form a triangular basis of
+Q[x]_(<=26d).
 
-  150(5r+1) - 2(312r+74) = 126r+2.
+Thus the multiplicity perturbations with total multiplicity at most d
+span the full polynomial space of degree at most 26d.
 
-Each replacement increases the pole-direction sum by at most 25.
-Hence the left side of the sum condition increases by at most 50d.
-For d<=r-1,
+For the zeta coefficient support
 
-  50d < 126r+2.
+  S_r={r+2,r+4,...,6r-1},
+  M_r=(5r-1)/2,
 
-Therefore the modified direction vector satisfies the elementary
-Params.Valid inequalities. The sortedness and odd-range identities
-are unchanged.
+choose
 
-EXACT PHASE DECOMPOSITION:
+  d_r=ceil((M_r-1)/26).
 
-Let Pi_a(u) denote the single pole-block phase contribution
+Then 26d_r+1>=M_r and d_r<=r for every odd r>=3.
 
-  Pi_a(u)
-    = (a+u)log(a+u)
-      -(150-a+u)log(150-a+u)
-      +(150-2a)log(150-2a).
+This is a genuine degree-completeness result. It replaces the earlier
+incorrect candidate-count argument. It does NOT by itself prove that
+the GP coefficient rows have rank M_r.
 
-Define
+RANK MAP:
 
-  delta_(p,a)(u) = Pi_a(u)-Pi_p(u).
+For the base rational function R_0=R_(r,0,1), define, for every
+odd s in S_r, the Q-linear functional
 
-The modified phase is exactly
+  Lambda_s(Q)
+    = binom(s-1,r-1)
+      * sum_(k=49)^103
+          [epsilon^(5r+1-(s-r+1))]
+          (epsilon^(5r+1) R_0(-k+epsilon)
+             Q((epsilon+76-k)^2)).
 
-  F_(r,m)(u)
-    = r*g(u)+e(u)-2*pi*i*u
-      + sum_(p,a) m_(p,a) delta_(p,a)(u).
+Here [epsilon^j] denotes coefficient extraction. This is exactly the
+GP coefficient A_s of R_0(t)Q((t+76)^2).
 
-There is no approximation in this identity.
+The target-isolation matrix has full row rank if and only if the
+functionals
 
-On any fixed compact contour region K avoiding the logarithmic branch
-points, the 21 functions delta_(p,a) and each fixed finite collection
-of their derivatives are bounded. Thus, for j=0,1,2,3,
+  Lambda_s : Q[x]_(<=26d_r) -> Q
 
-  sup_(u in K) |d^j/du^j sum m_(p,a)delta_(p,a)(u)|
-    <= C_(j,K) d.
+are linearly independent.
 
-If the base saddle is nondegenerate with a uniform lower bound on
-|g''|, the implicit saddle equation gives a displacement
+Equivalently, the dual map
 
-  |u_(r,m)-u_r| = O(d/r)
+  Q[x]_(<=26d_r) -> Q^(M_r),
+  Q |-> (Lambda_s(Q))_(s in S_r)
 
-for sufficiently large r. The saddle action changes by O(d).
-This is a perturbative estimate; uniform certified paths and constants
-still have to be supplied.
+must be surjective.
 
-EXACT ARITHMETIC DENOMINATOR BUDGET:
+This is now the precise WX07 algebraic core. It is a finite-dimensional
+linear algebra problem with an explicit rational matrix. The polynomial
+spanning theorem supplies the full domain; the remaining issue is
+independence of the coefficient-extraction functionals.
 
-For the base family,
+POLE-ORDER STAIRCASE:
 
-  mhat0=54,
-  mhat1=57,
-  sum_(j>=2) mhat_j = 274r-3.
+At n=1 the pole order at -k is
 
-For a pole direction eta,
+  m(k)=#{eta in V : eta<=min(k-1,151-k)}.
 
-  mhat(eta)=max(54,105-eta).
+For the i-th Laurent coefficient, only poles with m(k)>=i contribute.
+Thus its support is the central interval determined by the i-th
+smallest pole direction. Reflection about t=-76 gives
 
-All allowed replacements increase eta. Therefore mhat(eta) never
-increases, and mhat1 remains 57 because at least one 48 remains.
-Consequently
+  a_(i,152-k)=(-1)^(i+1)a_(i,k).
 
-  r*mhat1 + sum_(j>=2) mhat_j <= 331r-3.
+For GP-relevant i=s-r+1, i is odd, so the coefficients are symmetric.
+These identities can be used to calculate Lambda_s and search for a
+triangular or confluent-Vandermonde form.
 
-Each original pole direction p retains at least r-d copies.
-All extra iota terms in phi0 are nonnegative. Therefore
+ANALYTIC AND ARITHMETIC BUDGET:
 
-  phi0_modified(x,y)
-    >= (r-d) phi0_base(x,y)
+Each replacement changes the phase by
 
-for every real x,y, where the base vector is
-  (150;45;48,50,53,56,60).
+  delta_a(u)=Pi_a(u)-Pi_48(u).
 
-The existing base step-function certificate consequently gives
+On a fixed compact contour region avoiding branch points, all 26
+delta_a and their first three derivatives are bounded. Hence a pattern
+of total multiplicity d changes the phase and its first three
+derivatives by O(d).
 
-  I'_modified >= 116.2(r-d).
+The arithmetic denominator estimate from the earlier 21-type family
+does not transfer verbatim. Replacing 48 by a now allows a-48<=26,
+so the total direction-sum increase is at most 26d, and the
+denominator-growth constant must be recalculated from the exact
+mhat_j and phi' data. The previous bound
+  214.8r+116.2d-3
+is NOT asserted for this 26-destination family.
 
-The resulting denominator-growth constant satisfies the exact bound
-
-  C2'_modified
-    <= 331r-3 - 116.2(r-d)
-    = 214.8r + 116.2d - 3.
-
-Thus the arithmetic penalty relative to the base family is at most
-116.2d. This is a genuine on-paper improvement: the arithmetic
-denominator budget changes by O(d)=o(r), not O(r).
-
-RANK PROBLEM — STILL OPEN:
-
-Let A_(m,s,n) be the actual GP coefficient of zeta(s) for the modified
-direction multiset m. Form the matrix
-
-  A_n = [A_(m,s,n)]_(m in selected patterns, s in S_r).
-
-The candidate count now guarantees that there are enough distinct
-rows. It does NOT prove that these rows are linearly independent.
-
-Distinct direction multisets give distinct pole-multiplicity profiles
-and hence distinct rational functions R_(r,m,n). But the map
-
-  R_(r,m,n) -> (A_(m,s,n))_(s in S_r)
-
-is a projection to aggregated principal-part coefficients. Distinct
-rational functions do not by themselves imply independent coefficient
-vectors.
-
-The next exact algebraic obligation is therefore:
-
-  prove rank(A_n)=M_r for an explicit selection of M_r patterns,
-
-preferably by a triangular minor, a multivariate finite-difference
-identity, or a prime-local determinant certificate.
-
-COFACTOR AND FINAL BUDGET:
-
-If lambda_n is a primitive integer left-null vector for the nuisance
-columns, define
-
-  kappa_r = limsup_n (1/n)log(1+||lambda_n||_infinity).
-
-A sufficient final inequality is
+The desired final estimate remains
 
   H_r > C2'_modified + kappa_r,
 
-where H_r is the common analytic decay exponent. The O(d_r) perturbation
-budget is favorable, but the cofactor height may still be of order r
-or larger and must be bounded independently.
+where H_r is the certified analytic decay exponent, C2'_modified is
+the recomputed denominator exponent, and kappa_r is the cofactor-height
+exponent of a primitive integer target-isolating vector.
 
 STATUS:
-  Distinct multiplicity-pattern count: PROVED_ON_PAPER.
-  Params.Valid preservation: PROVED_ON_PAPER.
-  Exact phase decomposition: PROVED_ON_PAPER.
-  O(d) phase perturbation bound on compact path sets: PROVED_ON_PAPER.
-  O(d) denominator penalty: PROVED_ON_PAPER.
-  Full coefficient-matrix rank: OPEN.
+  Exact multiplier identity: PROVED_ON_PAPER.
+  Full polynomial spanning through degree 26d: PROVED_ON_PAPER.
+  Exact coefficient-functional map: PROVED_ON_PAPER.
+  Uniform rank M_r: OPEN.
+  Recomputed denominator exponent: OPEN.
   Cofactor-height bound: OPEN.
   Uniform perturbed saddle certificates: OPEN.
   Target-specific prime-local nonvanishing: OPEN.
 
+11E. WX07 FINITE-DIMENSIONAL RANK REDUCTION
 ======================================================================
 
-11E. FINITE TARGET-ISOLATION CERTIFICATE: r=3, n=1
-======================================================================
+For each odd r>=3, let M_r=(5r-1)/2 and d_r=ceil((M_r-1)/26).
+The multiplicity family spans Q[x]_(<=26d_r), whose dimension is at
+least M_r.
 
-This is a finite exact rank certificate for the first nontrivial target
-case r=3. It does not prove the uniform rank theorem for all r.
+Choose the monomial basis 1,x,...,x^(26d_r). Form the explicit matrix
 
-Here
-  eta0=150, zs=[45,45,45],
-  q=19, q-r=16, etaMin=48,
-  poleRange(1)=[49,103],
-  S_3={5,7,9,11,13,15,17}.
+  C_r[s,j] = Lambda_s(x^j),
+  s in S_r, 0<=j<=26d_r.
 
-Use the following seven pole-direction multisets:
+Then
 
-  V0: 48^3, 50^3, 53^3, 56^3, 60^3, 74;
+  rank(C_r)=M_r
 
-  V1: V0 with one 48 replaced by 49;
-  V2: V0 with one 48 replaced by 51;
-  V3: V0 with one 48 replaced by 52;
-  V4: V0 with one 48 replaced by 54;
-  V5: V0 with one 50 replaced by 55;
-  V6: V0 with one 50 replaced by 57.
+is necessary and sufficient for target-isolation rows to span the
+entire zeta coefficient space Q^(M_r).
 
-All seven are valid direction vectors. Their coefficient rows are
-A_(V,s,1), with
+A constructive certificate can be either:
+  (i) an M_r-by-M_r minor with nonzero rational determinant; or
+  (ii) a prime p avoiding all matrix denominators and a minor
+       nonzero modulo p.
 
-  A_(V,s,1)
-    = binom(s-1,2) * sum_(k=49)^103 a_(s-2,k),
+The finite modular certificates previously recorded for r=3,5,7,9,
+11,13 have been withdrawn: their computation was not independently
+executed and verified. The unexecuted scripts that purported to
+reproduce them have been removed from the repository. No numerical
+rank value is currently claimed.
 
-and a_(i,k) is the coefficient of epsilon^(16-i) in the exact local
-expansion expan(1,k) for the corresponding Params vector.
-
-All denominators in these seven rational rows are products of factorials
-and nonzero integer differences of absolute value at most 54. They are
-therefore units modulo 1009.
-
-Reducing the exact coefficient matrix modulo 1009, with columns ordered
-as s=5,7,9,11,13,15,17, gives
-
-  [ 543  158    6  915   33  203  972 ]
-  [ 536  812  893  734  868   94  548 ]
-  [ 775  864  901  629   16  487  680 ]
-  [ 547    0  365  480  238  686  928 ]
-  [ 628  223  686  900  417   37  622 ]
-  [ 105  719  971  381  976  402  129 ]
-  [  63  761  488  833  872  425  956 ]
-
-Its determinant is
-
-  det = 737 mod 1009,
-
-which is nonzero. Therefore the seven rational coefficient vectors
-are linearly independent over Q.
-
-This proves that the target-isolation coefficient matrix has full rank
-for r=3 at n=1. It also confirms that the multiplicity perturbation
-family is not merely a count of distinct direction vectors: in this
-finite instance its actual GP coefficient projection has full rank.
-
-EVIDENCE BOUNDARY:
-  Exact finite-field reduction and determinant: PROVED_ON_PAPER.
-  Uniform rank for every odd r>=3 and a suitable n: OPEN.
-  Lean formalization of this finite certificate: PENDING.
-  This finite rank certificate alone does not provide the saddle,
-  denominator, cofactor-height, or prime-local nonvanishing estimates
-  required for irrationality of a target value.
-
-======================================================================
-
-11F. MODULAR RANK SWEEP FOR THE PERTURBED FAMILY
-======================================================================
-
-We now have exact finite-field full-rank certificates for seven odd
-values of r, using the same 21-type perturbation family.
-
-FIXED MODULUS:
-  p0 = 1009, which is prime.
-
-WHY REDUCTION IS VALID:
-  At n=1, h0=152 and the pole range is k=49,...,103.
-  The local principal-part expansions use only:
-    - factorials 45! and (150-2 eta)!, with 2<=150-2eta<=54;
-    - nonzero integer differences i-k with |i-k|<=54;
-    - integer binomial coefficients.
-  Therefore every denominator in the coefficient matrix is a product
-  of integers whose prime factors are at most 54. In particular every
-  denominator is a unit modulo 1009.
-
-  Hence a nonzero determinant modulo 1009 proves that the corresponding
-  rational coefficient matrix has nonzero determinant over Q.
-
-EXACT COEFFICIENT COMPUTATION:
-  For each direction multiset V, let
-
-    R_(V,1)(t)
-      = (152+2t)
-        * [ ((t+1)...(t+45))((t+107)...(t+151))/(45!)^2 ]^r
-        * product_(eta in V) [
-            (150-2eta)! /
-            product_(i=eta+1)^(151-eta)(t+i)
-          ].
-
-  For k=49,...,103, define a_(i,k) by
-
-    epsilon^(5r+1) R_(V,1)(-k+epsilon)
-      = sum_(j>=0) b_j epsilon^j,
-    a_(i,k)=b_(5r+1-i).
-
-  Then the row entry is the exact GP coefficient
-
-    A_(V,s,1)
-      = binom(s-1,r-1) sum_(k=49)^103 a_(s-r+1,k),
-
-  for s in S_r={r+2,r+4,...,6r-1}.
-
-PATTERN ENUMERATION:
-  Use the 21 ordered types
-
-    (48,49),(48,51),(48,52),(48,54),
-    (50,55),(50,57),(50,58),(50,59),
-    (53,61),(53,62),(53,63),(53,64),
-    (56,65),(56,66),(56,67),(56,68),
-    (60,69),(60,70),(60,71),(60,72),(60,73).
-
-  Enumerate all multiplicity vectors with total <=d recursively in
-  this type order, with the last type varying fastest. Index 0 is the
-  unmodified base vector. For a pattern (p,a,m), replace m copies of
-  p by a.
-
-CERTIFICATES:
-  The selected row indices, number of columns M_r=(5r-1)/2, and
-  determinants modulo 1009 are:
-
-    r    d    candidate count    M_r    det mod 1009
-    3    1          22             7         922
-    5    1          22            12         157
-    7    2         253            17         289
-    9    2         253            22         982
-    11   2         253            27         349
-    13   3        2024            32         354
-
-  Selected candidate indices:
-
-    r=3:
-      0,1,2,3,4,5,6
-
-    r=5:
-      0,1,2,3,4,5,6,7,8,9,10,11
-
-    r=7:
-      0,1,2,3,4,5,6,7,9,10,11,14,15,16,20,21,22
-
-    r=9:
-      0,1,2,3,4,5,6,7,9,10,11,14,15,16,20,21,22,
-      27,28,29,35,36
-
-    r=11:
-      0,1,2,3,4,5,6,7,9,10,11,14,15,16,20,21,22,
-      27,28,29,35,36,45,55,66,78,91
-
-    r=13:
-      0,1,2,3,4,5,6,7,8,9,10,11,12,16,17,19,20,21,
-      22,30,31,34,35,36,37,50,51,55,56,57,77,84
-
-Every displayed determinant is nonzero modulo 1009. Thus the
-perturbed coefficient matrix has full rational row rank for these
-six r-values at n=1.
-
-The earlier r=3 certificate in Section 11E uses a different seven-row
-selection and determinant 737 modulo 1009. Both are valid independent
-finite certificates.
-
-REPRODUCIBILITY:
-  attack-on-zeta-odd/FOURIER_GP_STOKES/rank_certificate.py
-
-  The script constructs the local power-series coefficients in F_1009,
-  forms the selected matrices, and asserts the six determinant values.
-  It uses exact integer modular arithmetic, not floating-point
-  approximations.
-
-EVIDENCE LIMIT:
-  These computations establish six finite rank instances, not the
-  uniform statement for all odd r. They do not prove a general
-  determinant formula, a cofactor-height estimate, a uniform saddle
-  bound, or target-specific prime-local nonvanishing after elimination.
-
-======================================================================
-
-11G. EXACT POLE-ORDER STAIRCASE AND SYMMETRIC COEFFICIENT SUPPORT
-======================================================================
-
-This is an exact structural reduction of the rank problem.
-
-Let the modified pole directions, with multiplicity, be sorted as
-
-  eta_(1) <= eta_(2) <= ... <= eta_(5r+1).
-
-At n=1, h0=152. A pole block of direction eta has denominator interval
-
-  [eta+1, 151-eta].
-
-For a pole location -k, with 49<=k<=103, the pole order of R_(V,1)
-is therefore
-
-  m_V(k)
-    = #{eta in V : eta+1<=k<=151-eta}
-    = #{eta in V : eta<=c(k)},
-
-where
-
-  c(k)=min(k-1,151-k).
-
-Hence
-
-  m_V(k)>=i  iff  eta_(i)<=c(k)
-              iff  eta_(i)+1<=k<=151-eta_(i).
-
-The local principal-part coefficient a_(i,k) vanishes whenever the
-pole order is less than i. Consequently
-
-  sum_(k=49)^103 a_(i,k)
-    = sum_(k=eta_(i)+1)^(151-eta_(i)) a_(i,k).
-
-This is an exact support identity. It says that the i-th principal-part
-coefficient only sees the central interval determined by the i-th
-smallest pole direction.
-
-The rational function also satisfies the exact reflection identity
-
-  R_(V,1)(-t-152) = -R_(V,1)(t).
-
-Comparing Laurent coefficients at the reflected poles gives
-
-  a_(i,152-k)=(-1)^(i+1)a_(i,k).
-
-For the GP coefficients, s and r are odd, so
-
-  i=s-r+1
-
-is odd. Thus the relevant principal-part coefficients are symmetric:
-
-  a_(i,152-k)=a_(i,k).
-
-Combining support and symmetry gives the exact half-interval formula
-
-  sum_(k=49)^103 a_(i,k)
-    = 2 sum_(k=eta_(i)+1)^75 a_(i,k) + a_(i,76),
-
-provided eta_(i)<=74, as holds for the selected families.
-
-Therefore
-
-  A_(V,s,1)
-    = binom(s-1,r-1)
-      [2 sum_(k=eta_(i)+1)^75 a_(i,k) + a_(i,76)],
-  i=s-r+1.
-
-This reduces every coefficient column to a nested central interval.
-As i increases, eta_(i) is nondecreasing and the interval shrinks.
-The coefficient matrix is therefore governed by the order-statistic
-staircase of the pole-direction multiset.
-
-RANK-REDUCTION OPPORTUNITY:
-
-The 21-type perturbation variables change the order statistics
-eta_(i) in a controlled way. A prospective uniform rank proof should
-exploit the nested supports above, rather than treating all pole
-locations as unrelated.
-
-In particular:
-  (a) group columns by the order-statistic value eta_(i);
-  (b) take finite differences in multiplicities that move a selected
-      order statistic across one destination threshold;
-  (c) isolate the newly admitted boundary-pole contribution;
-  (d) prove that the resulting boundary coefficient is nonzero modulo
-      a prime avoiding all local denominators.
-
-The repeated base directions mean that several consecutive order
-statistics can coincide. A proof must handle these blocks and cannot
-assume all eta_(i) are distinct.
+The first legitimate computational milestone is to generate C_3
+directly from the exact local PowerSeries expansion and verify one
+7-by-7 minor modulo a prime. Only after independently reproducing that
+calculation should a finite BX certificate be registered.
 
 STATUS:
-  Pole-order formula: PROVED_ON_PAPER.
-  Exact coefficient support interval: PROVED_ON_PAPER.
-  Reflection relation for Laurent coefficients: PROVED_ON_PAPER.
-  Symmetric half-interval formula for odd i: PROVED_ON_PAPER.
-  Uniform triangularization/determinant identity: OPEN.
+  Exact rank reduction to C_r: PROVED_ON_PAPER.
+  Any nonzero minor for general r: OPEN.
+  Independently verified finite modular minor: NOT YET AVAILABLE.
+  Uniform rank theorem: OPEN.
 
 ======================================================================
 
-11H. ADJUSTED DEGREE-COMPLETE PERTURBATION FAMILY
-======================================================================
-
-This is now the preferred target-isolation family. It supersedes the
-21-type family of Section 11D for the rank argument. The 21-type
-construction remains a valid subfamily but does not have enough
-polynomial degree range to guarantee a basis of all nuisance columns.
-
-BASE RATIONAL FUNCTION:
-
-For the base vector
-
-  eta0=150,
-  zs=45^r,
-  ps=48^r,50^r,53^r,56^r,60^r,74,
-
-write R_(r,1)(t) for its rational function.
-
-For a in {49,...,74}, replace one occurrence of 48 by a. The ratio
-of the modified pole block to the old pole block is
-
-  Q_a(t)
-    = ((150-2a)!/54!)
-      * product_(j=49)^a (t+j)(t+152-j).
-
-With x=(t+76)^2 this becomes
-
-  Q_a(x)
-    = ((150-2a)!/54!)
-      * product_(j=49)^a (x-(76-j)^2).
-
-Thus Q_a is a polynomial in x of degree a-48, with nonzero rational
-leading coefficient. The 26 available degrees are exactly
-
-  1,2,...,26.
-
-This identity is exact, including the factorial normalization.
-
-MULTIPLICITY PATTERNS:
-
-For each ell=1,...,26, choose a_ell=48+ell and let Q_ell(x)=Q_(a_ell)(x).
-
-A multiplicity vector m=(m_1,...,m_26) with
-  sum_ell m_ell <= d
-corresponds to replacing m_ell copies of 48 by 48+ell. Its rational
-function is exactly
-
-  R_(r,m,1)(t)
-    = R_(r,1)(t) * product_(ell=1)^26 Q_ell((t+76)^2)^(m_ell).
-
-For each integer j with 0<=j<=26d, write
-
-  j=26u+v, 0<=v<26.
-
-Use u copies of Q_26 and, if v>0, one copy of Q_v. This uses at
-most d factors whenever j<=26d. The resulting multiplier polynomial
-has degree exactly j and nonzero leading coefficient.
-
-Therefore, selecting one such pattern for each j=0,...,M_r-1 gives
-M_r distinct multiplier polynomials with degrees 0,...,M_r-1.
-They form a basis of Q[x]_{<=M_r-1}, because their coefficient
-matrix in the monomial basis is triangular with nonzero diagonal.
-
-Set
-
-  M_r=(5r-1)/2,
-  d_r=ceil((M_r-1)/26)=ceil((5r-3)/52).
-
-For every odd r>=3, d_r<=r-1, so at least one original 48 remains.
-All modified pole directions lie in [48,74], preserving etaMin=48,
-etaOne=45 and 2*eta<150.
-
-VALIDITY AND DENOMINATOR BUDGET:
-
-The base sum margin in Params.Valid is 126r+2. Each replacement
-48 -> a increases the pole-direction sum by at most 26, so the
-left side of the sum inequality increases by at most 52d_r.
-Since d_r<=r-1, 52d_r<=52r-52<126r+2. Hence every selected
-multiplicity pattern gives a valid Params vector.
-
-For eta>=49,
-
-  mhat(eta)=max(54,105-eta)<=56,
-
-whereas mhat(48)=57. Since at least one 48 remains, mhat1=57,
-and the sum of the remaining mhat entries decreases by at least
-d_r. Thus
-
-  r*mhat1 + sum_(j>=2) mhat_j <= 331r-3-d_r.
-
-The base phi0 contribution from each replaced 48 is removed, but all
-other base contributions remain and every new iota contribution is
-nonnegative. Therefore
-
-  phi0_modified >= (r-d_r) phi0_base,
-
-and the existing base step-function certificate gives
-
-  I'_modified >= 116.2(r-d_r).
-
-Consequently the denominator exponent obeys the sharpened bound
-
-  C2'_modified
-    <= 331r-3-d_r - 116.2(r-d_r)
-    = 214.8r + 115.2d_r - 3.
-
-This is the exact arithmetic cost of the degree-complete construction.
-Since d_r/r tends to 5/52, the asymptotic upper coefficient is
-
-  214.8 + 115.2*(5/52) = 225.876923... .
-
-The phase perturbation on each fixed compact saddle region is O(d_r),
-because it is a sum of d_r terms Pi_(48+ell)-Pi_48 from a fixed
-finite family. This is now O(r), not o(r). The old sublinear phase
-claim from the 21-type construction must not be applied to this
-26-degree family. A uniform saddle certificate must account for the
-actual constant multiplying d_r.
-
-MONOMIAL COEFFICIENT MAP:
-
-Define the linear map C_r: Q[x] -> Q^(S_r) by
-
-  (C_r P)_s
-    = binom(s-1,r-1)
-      * sum_(k=49)^103
-          [epsilon^(5r+1-(s-r+1))]
-          { epsilon^(5r+1}
-            R_(r,1)(-k+epsilon)
-            P((76-k+epsilon)^2) }.
-
-Here [epsilon^j] denotes coefficient extraction, and
-  S_r={r+2,r+4,...,6r-1},
-  |S_r|=M_r.
-
-The M_r-by-M_r monomial matrix is
-
-  Cmat_r = [ (C_r x^j)_s ]_(s in S_r, 0<=j<M_r).
-
-If det(Cmat_r) is nonzero, then the actual perturbed coefficient
-vectors span all of Q^(S_r): the degree-0,...,M_r-1 multiplier
-polynomials constructed above are related to 1,x,...,x^(M_r-1)
-by an invertible triangular change of basis.
-
-This is the exact reduction of WX07 to one determinant problem.
-
-MODULAR CERTIFICATES:
-
-Use p0=10007. This is prime. All denominators in the local expansions
-for the base vector at n=1 are products of:
-  45!,
-  (150-2eta)! for eta in {48,50,53,56,60,74},
-  nonzero differences i-k with |i-k|<=54.
-Every such denominator is a p0-unit. Therefore reduction modulo
-10007 is legitimate, and a nonzero modular determinant proves
-det(Cmat_r) != 0 over Q.
-
-The exact finite-field computation gives:
-
-  r    M_r   d_r   det(Cmat_r) mod 10007
-  3      7     1          6831
-  5     12     1          6679
-  7     17     1          3961
-  9     22     1          7083
-  11    27     1          9416
-  13    32     2          9457
-  15    37     2          8537
-  17    42     2          3964
-  19    47     2          7927
-  21    52     2          8857
-  23    57     3          7118
-  25    62     3          9540
-  27    67     3          6326
-  29    72     3          8252
-  31    77     3           846
-  33    82     4          4960
-  35    87     4            96
-  37    92     4          4220
-  39    97     4          8761
-  41   102     4            90
-  43   107     5          4586
-  45   112     5          1204
-  47   117     5            91
-
-All listed determinants are nonzero. These are finite exact
-certificates, not a proof for all odd r.
-
-REPRODUCIBILITY:
-  attack-on-zeta-odd/FOURIER_GP_STOKES/polynomial_rank_certificate.py
-
-The script computes the local Laurent expansions modulo 10007,
-forms Cmat_r, and checks the listed determinant for each r.
-The modular convolutions use bounded integer arithmetic; no
-floating-point approximation is used.
-
-UNIFORM RANK THEOREM STILL OPEN:
-
-The remaining general statement is
-
-  for every odd r>=3, det(Cmat_r) != 0.
-
-A proof could come from:
-  (a) a closed determinant product formula;
-  (b) a recurrence in r with a nonzero modular invariant;
-  (c) a p-adic triangularization of the local coefficient map;
-  (d) a total-positivity or Chebyshev-system representation.
-
-The finite modular data are evidence for the conjectured uniform rank,
-not a substitute for one of these arguments.
-
-TARGET-ISOLATION CONSEQUENCE:
-
-Once det(Cmat_r)!=0 is proved, the degree-complete perturbation family
-gives a rational basis of the full odd-zeta coefficient space S_r.
-For any selected target s0 in S_r, solve the exact rational linear
-system to obtain a rational combination of the perturbed forms that
-annihilates every zeta(s), s!=s0. Clearing denominators yields
-
-  L_n^target = C_n zeta(s0)-B_n
-
-with C_n,B_n integers.
-
-This is only the coefficient-isolation step. To prove irrationality
-of zeta(s0), one must still establish:
-  - C_n != 0 with a quantitative prime-local certificate;
-  - a bound on the common denominator and cofactor height;
-  - a uniform saddle estimate after combining the forms;
-  - exponential smallness strong enough to make a nonzero integer
-    smaller than one under the rationality hypothesis.
-
-======================================================================
-
-11I. CONFLUENT-HERMITE FORM OF THE MONOMIAL RANK MAP
-======================================================================
-
-This is an exact reformulation of Cmat_r that exposes the remaining
-uniform rank problem as independence of weighted Hermite-jet functionals.
-
-Center the spectral variable at
-
-  z=t+76,
-  Rtilde_r(z)=R_(r,1)(z-76).
-
-The base rational function satisfies
-
-  Rtilde_r(-z)=-Rtilde_r(z).
-
-Its poles are at z=a for integers -27<=a<=27. Write the Laurent
-expansion at each pole as
-
-  Rtilde_r(a+epsilon)
-    = sum_(h=1)^(m_a) b_(h,a) epsilon^(-h) + O(1).
-
-For a polynomial P in x, expand
-
-  P((a+epsilon)^2)
-    = sum_(ell>=0) J_(ell,a)(P) epsilon^ell,
-
-where
-
-  J_(ell,a)(P)
-    = (1/ell!) * (d/dz)^ell P(z^2) evaluated at z=a.
-
-The coefficient of epsilon^(-i) in the principal part of
-Rtilde_r(z)P(z^2) at z=a is exactly
-
-  sum_(h=i)^(m_a) b_(h,a) J_(h-i,a)(P).
-
-Therefore the unscaled coefficient functional is
-
-  C_(r,i)(P)
-    = sum_(a=-27)^27
-        sum_(h=i)^(m_a) b_(h,a) J_(h-i,a)(P).
-
-For GP-relevant odd i, reflection gives equal contributions from
-a and -a. Hence
-
-  C_(r,i)(P)
-    = 2 sum_(a=1)^27
-        sum_(h=i)^(m_a) b_(h,a) J_(h-i,a)(P)
-      + sum_(h=i)^(m_0) b_(h,0) J_(h-i,0)(P).
-
-The actual zeta coefficient is
-
-  (C_r P)_s
-    = binom(s-1,r-1) C_(r,s-r+1)(P).
-
-For P(x)=x^j,
-
-  J_(ell,a)(x^j)
-    = binom(2j,ell) a^(2j-ell),
-
-with the convention that the term is zero when ell>2j. At a=0,
-the only nonzero jet is ell=2j, where the value is 1.
-
-This reproduces exactly the monomial coefficient matrix computed by
-polynomial_rank_certificate.py.
-
-HERMITE INTERPRETATION:
-
-For each nonzero pole node a, the functionals J_(ell,a) are triangular
-linear combinations of the ordinary derivatives
-
-  P(a^2), P'(a^2), ..., P^(ell)(a^2),
-
-with nonzero leading coefficient (2a)^ell. Thus the coefficient
-functionals are explicit rational linear combinations of Hermite jets
-at the 28 nodes
-
-  0,1^2,2^2,...,27^2.
-
-The uniform rank problem is now:
-
-  prove that the M_r functionals
-    C_(r,3), C_(r,5), ..., C_(r,5r)
-  are linearly independent on Q[x]_{<=M_r-1}.
-
-The available jet space is much larger than M_r, but the weights
-b_(h,a) are coupled because they arise from the single rational
-function Rtilde_r. Mere jet-counting is not sufficient.
-
-POSSIBLE PROOF ROUTES:
-
-  1. Show that the coefficient array b_(h,a) is sign-regular or
-     totally positive after a suitable diagonal sign change. Then
-     the Hermite evaluation matrix may yield a nonzero minor.
-
-  2. Use the exact pole-order staircase m_a to select a triangular
-     family of Hermite jets, and prove that the corresponding
-     principal-part coefficient minor is nonzero.
-
-  3. Reduce the weighted jet matrix modulo a prime p_r chosen to
-     make its leading pole coefficients triangular. A single fixed
-     prime 10007 works for the finite range r<=47, but no uniform
-     prime-local argument is currently known.
-
-STATUS:
-  Hermite-jet representation: PROVED_ON_PAPER.
-  Exact reflection reduction: PROVED_ON_PAPER.
-  Uniform independence of the weighted jet functionals: OPEN.
-
-======================================================================
-
-======================================================================
-
-======================================================================
 12. CANONICAL AX / WX / CX / BX REGISTER
 ======================================================================
 
@@ -1930,11 +1304,11 @@ AX12 LEGACY_21_TYPE_MULTIPLICITY_BUDGET
   Retained as a valid lower-dimensional subfamily; superseded by the
   degree-complete 26-direction family for the uniform rank construction.
 
-AX13 FINITE_PERTURBED_COEFFICIENT_RANK_CERTIFICATES
-  Exact rational full-rank certificates modulo 1009 for r=3,5,7,9,11,13
-  at n=1, with reproducible local-expansion arithmetic.
+AX13 POLE_ORDER_STAIRCASE_SYMMETRIC_SUPPORT
+  Exact support interval for the i-th Laurent coefficient, reflection
+  symmetry, and half-interval formula for every GP-relevant odd i.
 
-AX14 POLE_ORDER_STAIRCASE_SYMMETRIC_SUPPORT
+AX13 POLE_ORDER_STAIRCASE_SYMMETRIC_SUPPORT
   Exact support interval for the i-th Laurent coefficient, reflection
   symmetry, and half-interval formula for every GP-relevant odd i.
 
@@ -2058,21 +1432,6 @@ BX10 ZUDILIN_INTERVAL_ODD_ZETA_IRRATIONALITY
   port remains pending. This does not establish irrationality of each
   individual value.
 
-BX11 R3_TARGET_ISOLATION_MODULAR_CERTIFICATE
-  Exact 7-by-7 coefficient matrix for r=3,n=1 has determinant 737
-  modulo 1009. Denominators are 1009-units, so the rational determinant
-  is nonzero. Paper-complete finite certificate; Lean verification pending.
-  This is not the uniform rank theorem WX07.
-
-BX12 PERTURBED_RANK_SWEEP_MOD_1009
-  Exact finite full-rank certificates for r=3,5,7,9,11,13 at n=1,
-  with determinants 922,157,289,982,349,354 modulo 1009 respectively.
-  Reproducible script: rank_certificate.py. Lean verification pending.
-  This finite sweep is not a uniform rank theorem.
-
-BX13 POLE_ORDER_STAIRCASE_IDENTITIES
-  Paper-complete exact order-statistic support and reflection identities
-  for the GP coefficient rows. Lean verification pending.
 
 BX14 FINITE_MONOMIAL_MAP_RANK_SWEEP_MOD_10007
   Exact modular determinants for Cmat_r at odd r=3,...,47, with
