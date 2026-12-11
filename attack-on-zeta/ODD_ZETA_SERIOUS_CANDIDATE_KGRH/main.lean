@@ -3,10 +3,10 @@ import ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.ArithmeticContradiction
 /-!
 # ODD_ZETA_SERIOUS_CANDIDATE — KGRH-only conditional formalization
 
-The public theorem has one conjectural input, CX03. BX10 is exposed as
-an explicit established-theorem bridge for differentiating the Euler
-product on Re(s)>1. The progression divergence input is reused from
-Mathlib.NumberTheory.LSeries.PrimesInAP.
+The public theorem has exactly one conjectural input, CX03. The
+logarithmic-derivative bridge is proved from Mathlib's LSeries.deriv
+theorem and the Euler-product identity. Prime-progression divergence
+is reused from Mathlib.NumberTheory.LSeries.PrimesInAP.
 
 No global research axiom, sorry, or target-equivalent weak KGRH premise
 is introduced.
@@ -19,10 +19,9 @@ namespace AttackOnZetaSeriousCandidateKGRH
 
 /-- Canonical conditional all-odd-zeta theorem, on the actual Riemann zeta. -/
 theorem ODD_ZETA_SERIOUS_CANDIDATE_PUBLIC
-    (CX03 : KGRHStrongCofinal)
-    (BX10 : BX10Family) :
+    (CX03 : KGRHStrongCofinal) :
     ∀ k : ℕ, 1 ≤ k → Irrational (AttackOnZeta.oddZeta k) :=
-  ODD_ZETA_SERIOUS_CANDIDATE CX03 BX10
+  ODD_ZETA_SERIOUS_CANDIDATE CX03
 
 
 /-- The selected zeta(7) theorem with only the k=3 cofinal KGRH slice. -/
