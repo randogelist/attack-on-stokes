@@ -2390,18 +2390,16 @@ is also distinct. Their exact intertwining with G_P remains open.
 24.6. Source-level construction target for WX01
 ----------------------------------------------------------------------
 
-Construct a common Hilbert space H_P and a coherent resolvent map
+Construct a project-native HVR/GP realization of the already
+defined circle Gram G_P, with a coherent resolvent map
 
   Z_P : C^(phi(2^P)) -> H_P
 
-such that
+whose Gram is exactly G_P=Z_P^*Z_P, and prove the Gauss-direction
+estimate
 
-  G_P = Z_P^* Z_P
-
-for the actual circle-resolvent Gram above, and the Gauss-vector
-quadratic form obeys
-
-  ||Z_P g_P||^2 = g_P^* G_P g_P = exp(o(P)).
+  log(1+||Z_P g_P||^2)
+    = log(1+g_P^* G_P g_P) = o(P).
 
 The construction must be compatible as P increases through the
 nested tower
