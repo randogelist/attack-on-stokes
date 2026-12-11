@@ -1430,6 +1430,108 @@ EVIDENCE LIMIT:
 
 ======================================================================
 
+11G. EXACT POLE-ORDER STAIRCASE AND SYMMETRIC COEFFICIENT SUPPORT
+======================================================================
+
+This is an exact structural reduction of the rank problem.
+
+Let the modified pole directions, with multiplicity, be sorted as
+
+  eta_(1) <= eta_(2) <= ... <= eta_(5r+1).
+
+At n=1, h0=152. A pole block of direction eta has denominator interval
+
+  [eta+1, 151-eta].
+
+For a pole location -k, with 49<=k<=103, the pole order of R_(V,1)
+is therefore
+
+  m_V(k)
+    = #{eta in V : eta+1<=k<=151-eta}
+    = #{eta in V : eta<=c(k)},
+
+where
+
+  c(k)=min(k-1,151-k).
+
+Hence
+
+  m_V(k)>=i  iff  eta_(i)<=c(k)
+              iff  eta_(i)+1<=k<=151-eta_(i).
+
+The local principal-part coefficient a_(i,k) vanishes whenever the
+pole order is less than i. Consequently
+
+  sum_(k=49)^103 a_(i,k)
+    = sum_(k=eta_(i)+1)^(151-eta_(i)) a_(i,k).
+
+This is an exact support identity. It says that the i-th principal-part
+coefficient only sees the central interval determined by the i-th
+smallest pole direction.
+
+The rational function also satisfies the exact reflection identity
+
+  R_(V,1)(-t-152) = -R_(V,1)(t).
+
+Comparing Laurent coefficients at the reflected poles gives
+
+  a_(i,152-k)=(-1)^(i+1)a_(i,k).
+
+For the GP coefficients, s and r are odd, so
+
+  i=s-r+1
+
+is odd. Thus the relevant principal-part coefficients are symmetric:
+
+  a_(i,152-k)=a_(i,k).
+
+Combining support and symmetry gives the exact half-interval formula
+
+  sum_(k=49)^103 a_(i,k)
+    = 2 sum_(k=eta_(i)+1)^75 a_(i,k) + a_(i,76),
+
+provided eta_(i)<=74, as holds for the selected families.
+
+Therefore
+
+  A_(V,s,1)
+    = binom(s-1,r-1)
+      [2 sum_(k=eta_(i)+1)^75 a_(i,k) + a_(i,76)],
+  i=s-r+1.
+
+This reduces every coefficient column to a nested central interval.
+As i increases, eta_(i) is nondecreasing and the interval shrinks.
+The coefficient matrix is therefore governed by the order-statistic
+staircase of the pole-direction multiset.
+
+RANK-REDUCTION OPPORTUNITY:
+
+The 21-type perturbation variables change the order statistics
+eta_(i) in a controlled way. A prospective uniform rank proof should
+exploit the nested supports above, rather than treating all pole
+locations as unrelated.
+
+In particular:
+  (a) group columns by the order-statistic value eta_(i);
+  (b) take finite differences in multiplicities that move a selected
+      order statistic across one destination threshold;
+  (c) isolate the newly admitted boundary-pole contribution;
+  (d) prove that the resulting boundary coefficient is nonzero modulo
+      a prime avoiding all local denominators.
+
+The repeated base directions mean that several consecutive order
+statistics can coincide. A proof must handle these blocks and cannot
+assume all eta_(i) are distinct.
+
+STATUS:
+  Pole-order formula: PROVED_ON_PAPER.
+  Exact coefficient support interval: PROVED_ON_PAPER.
+  Reflection relation for Laurent coefficients: PROVED_ON_PAPER.
+  Symmetric half-interval formula for odd i: PROVED_ON_PAPER.
+  Uniform triangularization/determinant identity: OPEN.
+
+======================================================================
+
 ======================================================================
 
 ======================================================================
@@ -1487,6 +1589,10 @@ AX12 SUBLINEAR_MULTIPLICITY_PHASE_AND_ARITHMETIC_BUDGET
 AX13 FINITE_PERTURBED_COEFFICIENT_RANK_CERTIFICATES
   Exact rational full-rank certificates modulo 1009 for r=3,5,7,9,11,13
   at n=1, with reproducible local-expansion arithmetic.
+
+AX14 POLE_ORDER_STAIRCASE_SYMMETRIC_SUPPORT
+  Exact support interval for the i-th Laurent coefficient, reflection
+  symmetry, and half-interval formula for every GP-relevant odd i.
 
 WX — WORK ENDPOINTS
 -------------------
@@ -1604,6 +1710,10 @@ BX12 PERTURBED_RANK_SWEEP_MOD_1009
   with determinants 922,157,289,982,349,354 modulo 1009 respectively.
   Reproducible script: rank_certificate.py. Lean verification pending.
   This finite sweep is not a uniform rank theorem.
+
+BX13 POLE_ORDER_STAIRCASE_IDENTITIES
+  Paper-complete exact order-statistic support and reflection identities
+  for the GP coefficient rows. Lean verification pending.
 
 BX STATUS:
   Paper derivation complete; Lean source and exact dependency closure
@@ -1781,17 +1891,16 @@ AX:
   The torus Stokes spectral encoding, cyclic odd-zeta moments, prime
   fibres, gcd/Jordan Gram factorisation, GP Hankel representation,
   GP-Loewner trace/essential shift, higher-order filter identities,
-  prime-local congruence, and exact single-entry Zudilin phase
-  perturbation, sublinear multiplicity phase/arithmetic identities,
-  and finite perturbed-rank certificates form the A-Tierable spine.
+  prime-local congruence, sublinear multiplicity phase/arithmetic
+  identities, finite perturbed-rank certificates, and pole-order
+  staircase identities form the A-Tierable structural spine.
 
 BX:
   The exact finite and operator identities listed in Section 12 are
   paper-complete formalization candidates. BX10 has an upstream Lean
   source; its comparator6r result and the current Lean 4.33.0 project
-  port are not verified in this batch. BX11 and BX12 are finite
-  modular-rank formalization candidates awaiting Lean verification. BX11 is a new finite modular
-  determinant certificate awaiting Lean formalization.
+  port are not verified in this batch. BX11, BX12 and BX13 await
+  Lean verification.
 
 WX:
   The current single-filter saddle has an inadequate candidate exponent
