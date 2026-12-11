@@ -3774,6 +3774,21 @@ which belongs to ell2(N_0) under a uniform
 O(t^(5/4-eta)) tail bound. This is a candidate log-shell map,
 not yet the frozen OZI H_2 map.
 
+The recovered frozen OZI shell model is
+  U_S(n)=sum_(q in S)mu(q)c_q(n)/phi(q),
+  W_(S,H)(n)=sum_(h=1)^H U_S(n+h),
+  Y_H(n)=sum_(h=1)^H(Lambda(n+h)-1),
+  F_L(n)=L/phi(L)1_(gcd(n,L)=1)-1.
+The actual S_X, W_(X,H), R_(X,H,T) formulas and the
+prime-to-Ramanujan coefficient map are not recovered. The
+fixed-window OZI decorrelation BX-OS18-AD controls a shifted
+Lambda(p+h) receiver; it is not the centered KGRH discrepancy
+A_(q,a,L)(X)-r_(k,q)(a)X. The intertwiner remains open.
+
+The conductor condition q_j not dividing L is essential:
+if q_j divided L, p==1 mod L would force p==1 mod q_j and
+collapse the rational Gauss residue fibre.
+
 The exact remaining source map must place this centered tail
 sequence into the frozen Ramanujan shell coordinates and prove
 that the critical receiver R W controls it uniformly. A uniform
