@@ -117,7 +117,7 @@ theorem primeSeries_summable
         (fun n : ℕ => (progressionPrimeWeight L n : ℂ)) ≤ 1 := by
     refine LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable ?_
     intro y hy
-    have hbase := ArithmeticFunction.vonMangoldt.LSeriesSummable_vonMangoldt
+    have hbase := ArithmeticFunction.LSeriesSummable_vonMangoldt
       (show 1 < (y : ℂ).re by simpa using hy)
     have hres := hbase.indicator
       {n : ℕ | (n : ZMod L) = 1}
