@@ -23,34 +23,31 @@ SOURCE STATUS:
   specialization takes only KGRHStrongCofinalSeven. The derivative
   identity and positive prime-series convergence are internalized from
   Mathlib; no external BX10 provider binder remains.
-  The target now defines the exact Mathlib odd-zeta carrier in Spine/Core.lean
-  and no longer imports the mixed-HVR OddZetaConditional receiver.
+  The target defines the actual Mathlib odd-zeta carrier in Spine/Core.lean
+  and is independent of the mixed-HVR OddZetaConditional receiver.
   The alternate mixed-HVR Lean source remains separate.
 EVIDENCE:
   Latest corrected KGRH source commit:
-  3bd25fb4c48d9b9e26b67db3b620c433dd8b1477.
-  Repository main HEAD at this source correction:
-  3bd25fb4c48d9b9e26b67db3b620c433dd8b1477.
-  Source has been statically read back only; no Lean/Lake/kernel
-  execution or native result is claimed.
-  Alternate HVR request odd-zeta-serious-f242c1dc-e07-r1 remains bound
-  to source commit f242c1dcf337d1a5a6624fd1a0045392bb1d1db7 and
-  leaner-e-07; it does not authorize the KGRH target.
-  Current corrected KGRH native request kgrh-odd-zeta-20261211-03:
+  bf2da61a41076c78385be01feb063366f3c4015c.
+  Request 03, source 232ca645101d9b81b4d2208529c16698089b0cef,
+  worker leaner-e-02, was observed FINISHED with exit_code=1 in phase
+  build. User-supplied request-bound diagnostics identify four Lean
+  errors in Inputs.lean:
+    * progressionPrimeWeight_nonneg: indicator positivity proof;
+    * LSeriesSummable wrapper not unfolded after indicator summability;
+    * redundant zero-index branch mismatched the real L-series summand;
+    * Tendsto missing from imports/scope.
+  The source corrections are committed in bf2da61a41076c78385be01feb063366f3c4015c.
+  Corrected request 04:
     SUBMITTED to randogelist/test/main at scheduler commit
-    84de33fb697a2cb6bf841e539774b6165a49037f;
-    source commit 232ca645101d9b81b4d2208529c16698089b0cef;
+    b12970b2f5c85ab586e9561e0aad4cd2c8480a99;
+    source commit bf2da61a41076c78385be01feb063366f3c4015c;
     package attack-on-zeta;
     target +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts;
     worker leaner-e-02.
-  Request 02 is bound to source commit b35ce641b915d450b770892dc0e207ad7b1535cd
-  and worker leaner-e-01; its later states remain UNKNOWN and it is
-  superseded as the current source candidate by request 03.
-  Request 01 is bound to pre-isolation source commit
-  83f9ef01e683c9102ecb40c004b9cc9459c5f098; later states UNKNOWN.
-  QUEUED/RUNNING/FINISHED for request 03 are UNKNOWN; no polling performed.
-  No native work pass, final certification, database admission, or
-  publication is claimed for either route.
+  Request 04 QUEUED/RUNNING/FINISHED and its diagnostics are UNKNOWN.
+  No native work pass, kernel audit, final certification, database
+  admission, or publication is claimed.
 PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS remains unchanged.
 
 0A. AX / WX / CX / BX CLASSIFICATION
