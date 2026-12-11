@@ -3,9 +3,11 @@ ODD_ZETA_SERIOUS_CANDIDATE — KGRH-ONLY CONDITIONAL A-TIER HANDOFF
 
 STATUS
 ------
-A-Tierability ready on paper for the selected direct conditional route.
-No KGRH-specific Lean source has yet been prepared or compiled.
+KGRH-specific Lean source candidate prepared and committed.
+Source statically read back; no Lean/Lake/kernel execution has occurred.
 No native request is registered for this route.
+Classification: SOFT conditional formalization candidate with CX03 and
+the explicit BX10 theorem-provider family. BX10 is not a conjecture.
 
 WORKING BRANCH: main
 PACKAGE ROOT: attack-on-zeta
@@ -59,55 +61,50 @@ certified project theorem); it must not be hidden as an extra CX.
 ARITHMETIC CONTRADICTION — DIVERGENCE ROUTE
 --------------------------------------------
 
-Assume for contradiction that z_k=ζ(2k+1)=r is rational, with
-denominator q=r.den. Choose j >= max(q,2) from CX03 and set L=j!.
-Then q|L.
+Assume z_k=ζ(2k+1)=r is rational, with denominator q=r.den.
+Choose j >= max(q,2) from CX03 and set L=j!. Then q|L.
 
 For every prime p=1 mod L,
 
   q | (p-1) | p^(3k-1)(p-1) = Q_k(p),
 
-so
+so the KINGS phase equals one.
 
-  exp(2*pi*i*z_k*Q_k(p)) = 1.
-
-The differentiated Euler-product identity BX10 therefore identifies
-the logarithmic derivative on the real axis with
+BX10 identifies the logarithmic derivative for real sigma>1 with
 
   D_(k,L)(sigma)
     = phi(L) * sum_(p prime, p=1 mod L)
-        (log p) p^(-sigma),                 sigma>1.
+        (log p) p^(-sigma).
 
 Strong KGRH makes D holomorphic at s=1, hence bounded for real sigma
 sufficiently close to one.
 
-But the existing Mathlib theorem
+Mathlib's existing theorem
   ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div
-proves that
+proves that the exponent-one prime series
   sum_(p prime, p=1 mod L) (log p)/p
-is not summable. Equivalently, its finite partial sums are unbounded.
-For each fixed finite cutoff, the corresponding sigma-sum is
-continuous at sigma=1. The bound on D therefore transfers to a
-uniform bound on every exponent-one finite partial sum. Contradiction.
+is not summable. Its finite partial sums are unbounded. For each fixed
+finite cutoff, the corresponding sigma-sum is continuous at sigma=1.
+The bound on D therefore transfers to a uniform bound on every
+exponent-one finite partial sum. Contradiction.
 
-This uses no PNT-AP asymptotic and no uniform estimate in L.
+No PNT-AP asymptotic or uniformity in L is required.
 
 DEPENDENCY CLASSIFICATION
 -------------------------
 
   CX03:
-    KGRH_STRONG_COFINAL. The sole conjectural input.
+    KGRH_STRONG_COFINAL. Sole conjectural input.
 
-  Existing certified Mathlib theorem:
+  Existing certified Mathlib input:
     ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div.
-    It supplies divergence of the prime logarithmic harmonic series
-    in every invertible residue class. No PNT-AP premise is required.
+    It supplies the prime-progression divergence theorem.
 
   BX10:
     KGRH_LOG_DERIVATIVE_PRIME_SERIES_IDENTITY.
-    Differentiate the Euler product on Re(s)>1 and identify the
-    logarithmic derivative with the twisted prime Dirichlet series.
-    This is an established analytic identity to formalize, not a CX.
+    Explicit theorem-provider family for the differentiated Euler
+    product and real/complex series interfaces.
+
 
   BX01:
     Factorial-modulus rational-denominator contradiction.
@@ -119,16 +116,29 @@ DEPENDENCY CLASSIFICATION
     the separate 2RH -> KGRH bridge;
     RR/Herglotz, OZI, Ball-Rivoal, or the mixed-HVR packet.
 
-PLANNED SOURCE LAYOUT
----------------------
+SOURCE LAYOUT
+-------------
 
   ODD_ZETA_SERIOUS_CANDIDATE_KGRH/
     main.lean
     Spine/
       Inputs.lean
-      KGRHLogDerivative.lean
       PhaseCollapse.lean
       ArithmeticContradiction.lean
+
+Lake registration:
+  attack-on-zeta/lakefile.toml
+  library: OddZetaSeriousCandidateKGRH
+  exact module target:
+    +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts
+
+Public theorem:
+  AttackOnZetaSeriousCandidateKGRH.ODD_ZETA_SERIOUS_CANDIDATE_PUBLIC
+
+The source imports Mathlib.NumberTheory.LSeries.PrimesInAP and reuses
+its existing prime-progression nonsummability theorem. The public theorem
+has explicit arguments CX03 and BX10Family. The default Lake target is
+unchanged.
 
 The existing mixed-HVR source under ODD_ZETA_SERIOUS_CANDIDATE/ is
 preserved as an alternate proof route. It is not to be overwritten or
@@ -137,7 +147,7 @@ relabelled as the CX03 proof.
 EVIDENCE / WORKER BINDING
 -------------------------
 
-  KGRH-specific Lean source: NOT YET PREPARED.
+  KGRH-specific Lean source: PREPARED; static readback only.
   KGRH-specific compile request: NONE.
   Worker assignment for this new target: NONE.
   Native compilation/kernel audit: NOT RUN.
