@@ -6,8 +6,10 @@ STATUS
 KGRH-specific Lean source candidate prepared and committed.
 Source statically read back; no Lean/Lake/kernel execution has occurred.
 No native request is registered for this route.
-Classification: SOFT conditional formalization candidate with CX03 and
-the explicit BX10 theorem-provider family. BX10 is not a conjecture.
+Classification: one-CX conditional source candidate. The BX10
+logarithmic-derivative bridge is now proved internally in LogDerivative.lean
+from Mathlib's LSeries derivative theorem. No external BX10 provider
+argument remains in the public theorem types.
 
 WORKING BRANCH: main
 PACKAGE ROOT: attack-on-zeta
@@ -50,14 +52,16 @@ near s=1.
 The Lean development should preserve this dependency explicitly:
 
   CX03 strong KGRH
-      -> differentiated Euler-product identity from Mathlib LSeries.deriv and local analytic log-derivative regularity
+      -> BX10 differentiated Euler-product identity (proved in LogDerivative.lean)
+      -> local analytic log-derivative regularity
       -> BX01 rational-denominator contradiction
       -> universal odd-zeta irrationality.
 
-The analytic log-derivative agreement with the actual twisted prime
-Dirichlet series is part of BX10's exact interface. It must be proved
-from the Euler product on Re(s)>1 (or imported from a matching
-certified project theorem); it must not be hidden as an extra CX.
+BX10 is now internalized: the KINGS coefficient sequence is bounded,
+Mathlib gives its L-series derivative and logarithm-weighted summability,
+and the chain rule for the exponential identifies -K'/K with the
+actual twisted prime logarithmic-derivative series on Re(s)>1.
+The proof is source-prepared but not yet compiler-verified.
 
 ARITHMETIC CONTRADICTION — DIVERGENCE ROUTE
 --------------------------------------------
@@ -103,22 +107,13 @@ DEPENDENCY CLASSIFICATION
 
   BX10:
     KGRH_LOG_DERIVATIVE_PRIME_SERIES_IDENTITY.
-    Explicit theorem-provider family for real-series summability and
-    the differentiated Euler-product identity.
-
-    Direct Mathlib route identified:
-      Mathlib.NumberTheory.LSeries.Convergence:
-        LSeries.abscissaOfAbsConv_le_one_of_isBigO_one;
-      Mathlib.NumberTheory.LSeries.Deriv:
-        LSeries_deriv;
-        LSeriesSummable_logMul_of_lt_re.
-
-    The KINGS coefficient sequence is bounded by 1, hence its
-    abscissa of absolute convergence is at most 1. The standard
-    L-series derivative formula and the chain rule for exp give
-    -K'/K as the prime logarithmic-derivative series on Re(s)>1.
-    The remaining Lean step is to internalize this derivation and
-    remove BX10Family/BX10SevenFamily from the public theorem types.
+    Internal theorem in Spine/LogDerivative.lean. It uses
+      LSeries.abscissaOfAbsConv_le_of_le_const;
+      LSeries_hasDerivAt;
+      LSeriesSummable_logMul_of_lt_re.
+    The coefficient bound gives abscissa <= 1; the L-series
+    derivative and exponential chain rule prove the exact identity.
+    BX10 is no longer an external theorem-provider argument.
 
 
   BX01:
@@ -158,10 +153,9 @@ The zeta(7)-only declaration uses the weaker exact assumption
 KGRHStrongCofinalSeven, not the global all-k KGRH package. The global
 KGRHStrongCofinal implies this slice by specialization at k=3.
 The source imports Mathlib.NumberTheory.LSeries.PrimesInAP and reuses
-its existing prime-progression nonsummability theorem. Both public
-receivers expose CX03 and BX10 provider arguments; the zeta(7)-only
-receiver uses KGRHStrongCofinalSeven and BX10SevenFamily. The default
-Lake target is unchanged.
+its existing prime-progression nonsummability theorem. The public
+receivers now expose only CX03 (or its k=3 slice). The default Lake
+target is unchanged.
 
 The existing mixed-HVR source under ODD_ZETA_SERIOUS_CANDIDATE/ is
 preserved as an alternate proof route. It is not to be overwritten or
@@ -171,14 +165,12 @@ EVIDENCE / WORKER BINDING
 -------------------------
 
   KGRH-specific Lean source: PREPARED; static readback only.
-  Latest source commit: 751f6e07f6d1a93f94f9e58bf77c6fc933410ac6.
-  Added zeta(7)-only theorem with the minimal k=3 KGRH slice.
-  Current zeta(7) public arguments:
-    KGRHStrongCofinalSeven and BX10SevenFamily.
-  BX10SevenFamily remains an explicit theorem-provider obligation,
-  not a conjecture. The exact Mathlib LSeries derivative route is
-  identified in the dependency section; its proof must be internalized
-  before the receiver becomes a one-CX public theorem.
+  Latest source commit: ed07fa5e5819b745e624c627024d3e1696fb5efa.
+  Added the zeta(7)-only theorem with the minimal k=3 KGRH slice.
+  Current zeta(7) public argument:
+    KGRHStrongCofinalSeven only.
+  BX10 is proved internally in LogDerivative.lean; no BX10 binder
+  remains in the public theorem.
   KGRH-specific compile request: NONE.
   Worker assignment for this new target: NONE.
   Native compilation/kernel audit: NOT RUN.
