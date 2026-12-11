@@ -19,6 +19,8 @@ noncomputable section
 
 namespace AttackOnZetaSeriousCandidateKGRH
 
+open Filter
+
 /-- The adjacent-degree KINGS polynomial. -/
 def kingsPolynomial (k n : ℕ) : ℕ :=
   n ^ (3 * k - 1) * (n - 1)
