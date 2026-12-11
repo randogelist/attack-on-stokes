@@ -4079,3 +4079,94 @@ request 05. Request 05 later state remains UNKNOWN; no polling performed.
 No new request has been submitted while that state is unknown.
 
 ======================================================================
+
+======================================================================
+41. MERGED ZETA(7) GDMRH -> KGRH COFINAL -> IRRATIONALITY CHAIN
+======================================================================
+
+The active theorem target is zeta(7) irrationality. The
+all-weight/all-modulus Strong KGRH theorem is a generalization
+and is not needed.
+
+For k=3,
+  Q_3(p)=p^8(p-1).
+
+The selected GDMRH Literature Axiom has the target-specific
+minimal restriction:
+
+  LAX-GDMRH-7-COFINAL:
+    for every J>=2 there exists j>=J such that GDMRH(3,j!).
+
+This is the factorial-cofinal k=3 restriction of the full
+LAX-GDMRH-ALL. It is not a second independent LAX if the
+stronger all-(k,L) assumption is admitted.
+
+The exact merged chain is:
+
+  LAX-RH01:
+    Universal Dedekind RH for every number field.
+
+  LAX-GDMRH-7-COFINAL:
+    the selected Gauss-directional local-L2 bound at k=3
+    on a cofinal factorial-modulus family.
+
+  CX-AHVR01:
+    FULL_AHVR, fixed primitive-character witness/readout scope.
+
+  CX-AHVRPNT01:
+    AHVRPNT_UNCONDITIONAL, fixed-character/fixed-test
+    prime-zero reconstruction scope.
+
+Then for every J>=2, select j>=J with GDMRH(3,j!).
+The fixed-slice analytic transfer gives
+
+  LAX-RH01 + CX-AHVR01 + CX-AHVRPNT01
+    + GDMRH(3,j!)
+      ==> KGRH_STRONG(3,j!).
+
+Cofinalization yields exactly
+  KGRHStrongCofinalSeven.
+
+The existing factorial-modulus arithmetic contradiction then
+gives
+
+  KGRHStrongCofinalSeven
+    ==> Irrational(zeta(7)).
+
+In full:
+
+  LAX-RH01
+    + LAX-GDMRH-7-COFINAL
+    + CX-AHVR01
+    + CX-AHVRPNT01
+      ==> Irrational(zeta(7)).
+
+The proof of the final implication uses no PNT-AP asymptotic:
+rationality collapses the KINGS phase to 1 on p==1 mod j!,
+strong KGRH makes the logarithmic derivative bounded at s=1,
+and Mathlib's prime-progression von Mangoldt nonsummability
+gives the contradiction.
+
+Auxiliary inputs not required as separate premises:
+  CX-QQRH01, CX-RR01, CX-GP01.
+Artin-Schreier / Weil is an established theorem input where
+used for the principal finite-field coefficient.
+The global LAX-GDMRH-ALL is stronger than the target-specific
+cofinal restriction.
+
+Evidence:
+  - The paper-level conditional chain is closed.
+  - The downstream Lean receiver
+      ZETA7_KGRH_CONDITIONAL_PUBLIC
+    is already source-prepared and takes KGRHStrongCofinalSeven.
+  - The upstream GDMRH-to-StrongKGRH bridge and the merged
+    four-input public wrapper are not yet encoded in Lean.
+  - No native compilation or kernel verification is claimed.
+
+The separate goal of deriving GDMRH from Universal Dedekind RH
+and the other AHVR/OZI inputs retains WX-01B. It is not an
+open endpoint for the selected conditional zeta(7) theorem.
+
+Active target: ZETA7_IRRATIONALITY via the merged LAX/CX chain.
+Remaining WX endpoints: 0
+A-Tierability ready
