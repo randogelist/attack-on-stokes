@@ -834,6 +834,23 @@ WX-01A  AHVRPNT_MATRIX_HERGLotz_LIFT
   archimedean and prime-power corrections. The result must
   preserve the uniform Gauss-direction mass bound as q varies.
 
+  CORRECTION / non-implication:
+    Do not define the proposed positive matrix zero measure merely
+    by putting the scalar zero-counting measures of
+    L(s,chi_i conjugate(chi_j)) into its (i,j) entries and assuming
+    the resulting matrix is positive. Each scalar measure is
+    positive, but the matrix of quotient-character measures is
+    not known to be positive semidefinite. The existing AHVR
+    CharacterWitnesses are separate characterwise realizations;
+    their direct sum gives no cross-character inner products and
+    incurs the sqrt(phi(q)) loss.
+
+    The required object is a genuinely common AHVR realization
+    whose cross-channel is identified with the prime-side matrix
+    measure in 10.3. The positive prime-side moment measure is
+    already constructed; its identification with a positive
+    matrix-valued zero-resolvent is the open content of WX-01A.
+
 WX-01B  OZI_CRITICAL_MELLIN_BOUNDARY_RECEIVER
 
   Construct the exact source-space map J_(q,a,L) into the frozen
