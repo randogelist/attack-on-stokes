@@ -216,3 +216,14 @@ Lean source prepared, no compilation, no kernel audit, no A-Tier,
 no final certification, no database admission, no binary publication.
 The exact HVR admission remains open, as does unconditional zeta(7)
 irrationality. No provider pin, parent goal or CI workflow changed.
+
+8. AX / WX / CX / BX CLASSIFICATION
+
+The extensive ζ(7) analytical input classification is recorded in
+[ZETA7_ANALYTICAL_AX_WX_CX_BX_B_TIER.txt](Zeta7Spine/ZETA7_ANALYTICAL_AX_WX_CX_BX_B_TIER.txt).
+It separates A-Tierable exact inputs (AX), open but targeted work (WX),
+explicit conjectural admissions (CX), and exact Lean source endpoints awaiting
+native verification (BX). The mixed HVR circle route, B11 primitive-content
+route, uniform rational-seed route, and GP/quaternionic support route are
+kept distinct. No unconditional ζ(7) irrationality or native proof status
+is promoted by this classification.
