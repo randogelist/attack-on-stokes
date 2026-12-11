@@ -68,3 +68,15 @@ globs = [
   "Architect.Output",
   "Architect.Tactic",
 ]
+
+
+# ODD_ZETA_SERIOUS_CANDIDATE: explicit conditional HVR/GP/AHVR receiver.
+# Opt-in target; existing defaultTargets remain unchanged.
+[[lean_lib]]
+name = "OddZetaSeriousCandidate"
+roots = ["ODD_ZETA_SERIOUS_CANDIDATE.main"]
+globs = [
+  "ODD_ZETA_SERIOUS_CANDIDATE.main",
+  "ODD_ZETA_SERIOUS_CANDIDATE.Spine.Inputs",
+  "ODD_ZETA_SERIOUS_CANDIDATE.Spine.ConditionalReceiver",
+]
