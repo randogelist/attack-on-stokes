@@ -2877,3 +2877,194 @@ sign convention that may be silently changed.
     or the target-equivalent Fourier receiver limit.
 
 ======================================================================
+
+
+======================================================================
+26. ROYAL PHASE DEFECT -> DYADIC GAUSS-VECTOR HVR TARGET
+======================================================================
+
+This is the relevant new cross-inference for the active WX01 in
+Sections 24-25. It is distinct from the prime-pair Fourier criterion
+in Sections 19-21.
+
+26.1 Characterwise Royal defect
+
+Assume Dirichlet GRH for the primitive characters of exact conductor
+2^P. For each such character chi, write its nontrivial zero ordinates
+as gamma_{chi,r}, with multiplicities m_{chi,r}, and put
+
+  rho_{chi,r}=1/2+i*gamma_{chi,r}
+             = |rho_{chi,r}|*exp(i*theta_{chi,r}).
+
+Define the characterwise finite-cutoff Royal defect
+
+  D_{chi,sigma}(y,T)
+    := sum_{0<gamma_{chi,r}<=T}
+         (m_{chi,r}/|rho_{chi,r}|)
+         |exp(i*(gamma_{chi,r}*y-theta_{chi,r}))+sigma|^2.
+
+The exact MP12 expansion applies characterwise after inserting the
+appropriate character explicit formula and its conductor/parity
+normalization. Those normalizing terms must be recorded; the zeta
+formula cannot simply be copied with no character correction.
+
+Let X_P be the primitive characters on which the unit Gauss vector
+g_P is supported. Define
+
+  D^G_{P,sigma}(y,T)
+    := sum_{chi in X_P} |g_{P,chi}|^2 D_{chi,sigma}(y,T).
+
+This is the Gauss-weighted Royal phase defect. It uses the actual
+unit vector from the exact finite Fourier decomposition, with
+sum_chi |g_{P,chi}|^2=1.
+
+26.2 Gauss-weighted transfer inequality
+
+For arbitrary complex coefficients b_{chi,r}, Cauchy-Schwarz gives
+
+  | sum_{chi in X_P} g_{P,chi}
+       sum_{0<gamma_{chi,r}<=T}
+         m_{chi,r} b_{chi,r}
+         (exp(i*gamma_{chi,r}*y)
+           + sigma*exp(i*theta_{chi,r})) |^2
+
+  <=
+  [ sum_{chi,r}
+       m_{chi,r}|b_{chi,r}|^2|rho_{chi,r}| ]
+  * D^G_{P,sigma}(y,T).
+
+Proof:
+  Factor each summand into
+    sqrt(m_{chi,r}|rho_{chi,r}|)*b_{chi,r}
+  and
+    sqrt(m_{chi,r}/|rho_{chi,r}|)
+      *g_{P,chi}*
+      (exp(i*(gamma_{chi,r}y-theta_{chi,r}))+sigma),
+  absorbing the unit factor exp(i*theta) into the phase. The squared
+  second factor sums to D^G. This is an exact inequality.
+
+This is the family/Gauss-vector version of (12.6). It avoids the
+naive sum of individual character bounds, but it does not yet bound
+the first factor or the Gauss-weighted defect.
+
+26.3 Sufficient mixed Royal budget for the HVR endpoint
+
+A source-faithful explicit-formula representation of the circle
+receiver would have to provide coefficients b_{chi,r}(s) and a
+remainder E_{P,T}(s) such that, on |s-1|=1/4,
+
+  Z_P(g_P)(s)
+    = S_{P,T}(s) + E_{P,T}(s),
+
+where S_{P,T} is the zero-phase sum in 26.2 with the actual
+logarithmic-derivative kernel b_{chi,r}(s).
+
+A sufficient quantitative package is:
+
+  (i) the integrated coefficient energy
+        B_P(T)
+          := integral_circle
+               sum_{chi,r}
+                 m_{chi,r}|b_{chi,r}(s)|^2|rho_{chi,r}|
+               |ds|/(2*pi)
+      has log(1+B_P(T_P))=o(P);
+
+  (ii) the Gauss-weighted defect has a compatible integrated bound
+        integral_circle D^G_{P,sigma}(y(s),T_P)
+               |ds|/(2*pi) = exp(o(P));
+
+  (iii) the high-zero and conductor-normalization remainder obeys
+        integral_circle |E_{P,T_P}(s)|^2 |ds|/(2*pi)=exp(o(P));
+
+  (iv) the representation is exact for the additive resolvent
+       R_P(s)=sum_chi g_{P,chi}(-L'/L(s,chi))+U_P(s),
+       with U_P uniformly bounded as in Section 24.
+
+By 26.2 and Cauchy-Schwarz in the circle variable, these conditions
+give
+
+  log(1+||Z_P(g_P)||_2^2)=o(P),
+
+which is exactly the BX conditional receiver target in Section 24.5.
+The resulting scalar circle norm can then be read by the one-packet
+HVR receiver of Section 24.3.
+
+This is a sufficient criterion, not a proof that the four conditions
+hold.
+
+26.4 MP05/MP06/MP07 family upgrade
+
+The original Royal/Montgomery package MP05-MP07 concerns synchronized
+zero cutoffs, high-frequency remainder control, and the sharp
+two-sided PNT extremal law in its stated scalar setting. To use it
+for WX01, each item needs a Gauss-vector family version:
+
+  MP05-G:
+    one synchronized cutoff T_P, or a controlled weighted cutoff
+    family, for all chi in X_P with nonzero Gauss coefficient;
+
+  MP06-G:
+    high-frequency cancellation in the Gauss-weighted L2 receiver,
+    not merely a separate remainder estimate for each chi;
+
+  MP07-G:
+    a Montgomery-type extremal law for the Gauss-weighted combination
+    of the character explicit formulas, with constants uniform along
+    the nested 2-power conductor tower.
+
+The scalar MP05/MP06/MP07 statements do not automatically imply
+MP05-G/MP06-G/MP07-G. In particular, summing characterwise
+remainders can reintroduce a factor sqrt(phi(2^P)) or phi(2^P).
+The Gauss weighting must be retained inside the common spectral
+estimate from the start.
+
+26.5 King zero-divisor preservation adapter
+
+The previously developed King deformation has the form
+
+  E_{chi,c}(s)
+    = -L'(s,chi)/L(s,chi)
+      + sum_{j>=1} a_j
+          [-L'(s+2j+2,chi)/L(s+2j+2,chi)].
+
+Where the shifted correction is holomorphic on Re(s)>1/2, it
+preserves the zero/pole obstruction of the original L(s,chi) in
+that half-plane. This can preserve the zero ordinates and their
+multiplicities used by the characterwise Royal defect.
+
+It does NOT by itself supply:
+  * the Gauss-vector cross-character Gram matrix;
+  * the additive Fourier coefficient exp(2*pi*i*n/2^P);
+  * the required common spectral cutoff;
+  * the subexponential bound on g_P^*G_P g_P.
+
+Thus the King deformation is a zero-divisor carrier, not the missing
+Gauss-direction estimate.
+
+26.6 Updated WX01 diagnosis
+
+The most direct Royal route to the active dyadic WX01 is now:
+
+  Dirichlet GRH (explicit CX)
+    -> characterwise explicit-formula zero expansions
+    -> Gauss-weighted Royal defect D^G
+    -> generalized transfer inequality (26.2)
+    -> common circle/HVR receiver bound
+    -> log(1+g_P^*G_Pg_P)=o(P)
+    -> universal odd-zeta irrationality (conditional receiver).
+
+The exact algebraic transfer inequality is complete on paper.
+The family zero-defect estimate, common cutoff, and high-frequency
+remainder remain open. No source-level construction of the
+Gauss-weighted Royal defect from the existing AHVRPNT/HVR objects
+has yet been established.
+
+Classification:
+  BX18  GAUSS_WEIGHTED_ROYAL_TRANSFER_INEQUALITY
+        Exact Cauchy-Schwarz inequality (26.2); awaiting Lean verification.
+
+  WX01  remains the coherent cross-character HVR/GP packet construction.
+        The Royal route now gives a sharply specified sufficient
+        subproblem, not a closure.
+
+======================================================================
