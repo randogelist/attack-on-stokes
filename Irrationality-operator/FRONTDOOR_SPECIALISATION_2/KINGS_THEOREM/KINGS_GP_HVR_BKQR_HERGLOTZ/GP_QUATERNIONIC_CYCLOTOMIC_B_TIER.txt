@@ -1,0 +1,1305 @@
+GP_QUATERNIONIC_CYCLOTOMIC_BRIDGE
+B-TIER RESEARCH DOSSIER
+Version: 1.0
+Date: 2026-12-11
+Repository: randogelist/attack-on-stokes
+Branch: main
+Inspected repository baseline: d0088caccbd981790e3f0d23761b7d794cc5fd89
+Observed workflow provider: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+Provider pin adoption: unchanged
+Classification: B-Tier analytical construction and cross-branch derivation
+Native evidence: none claimed for this dossier
+Project goal: unchanged
+
+PRIMARY TARGET
+  GP_CYCLOTOMIC_THREE_CHANNEL_RECONSTRUCTION
+
+COMPANION TARGETS
+  GP_THREE_ENDPOINT_STRICT_GRAM
+  GP_QUATERNIONIC_CAYLEY_RICCATI_FLOW
+  GP_DYADIC_ODD_ZETA_RECONSTRUCTION
+  GP_KINGS_CHARACTER_FIBRE_ADAPTER
+  CYCLOTOMIC_PRIME_IDEAL_HEAT_GENERATOR
+
+SCOPE
+This dossier cross-infers the existing GP, HVR, BKQR, Herglotz, FDSP_2,
+KINGS, OZI, universal Dedekind-RH, and prime-heat/NSE branches.
+
+The exact GP identities below are unconditional. The Dedekind-RH consequences
+are conditional on the explicitly named universal Dedekind-RH admission.
+The KGRH transfer for the additive KINGS prime twists remains a separate
+conditional/open obligation. The universal odd-zeta irrationality statement
+remains open.
+
+No new axiom is introduced. No existing AX input is silently promoted.
+No Lean, Lake, kernel audit, hashing, compilation, worker registration,
+submission, CI polling, final certification, database admission, or binary
+publication is claimed or performed for this dossier.
+
+
+0. EXECUTIVE SUMMARY
+
+The GP integral
+
+  g(u) = 2 integral_0^infinity exp(-u t) sech(t) dt
+
+has a positive-measure realization. Its even derivatives at three parameter
+values encode three arithmetic channels:
+
+  u = 0:
+    L(2k+1, chi_{-4});
+
+  u = 1/2:
+    L(2k+1, chi_{-8}) - L(2k+1, chi_8);
+
+  u = 1:
+    (1 - 4^(-k)) zeta(2k+1).
+
+The three nontrivial quadratic characters are precisely the characters of
+the three quadratic subfields of
+
+  K = Q(zeta_8) = Q(i, sqrt(2)).
+
+The Dedekind factorization is
+
+  zeta_K(s)
+    = zeta(s) L(s, chi_{-4}) L(s, chi_8) L(s, chi_{-8}).
+
+The GP endpoints give L(s, chi_{-4}), the difference
+L(s, chi_{-8}) - L(s, chi_8), and zeta(s). Since chi_{-8} has parity
+matching odd s, its odd special values are explicitly expressible through
+generalized Bernoulli numbers and the functional equation. Thus the
+remaining L(s, chi_8) factor can be recovered. The GP system therefore
+reconstructs zeta_K(2k+1) exactly.
+
+The parameter states u=0, 1/2, 1 also generate a strictly positive
+three-endpoint Gram matrix. Its normalized Cayley transform yields a
+finite-dimensional orthogonal quaternionic complex structure.
+
+The same field K has four Frobenius fibres modulo 8. Character orthogonality
+isolates the completely split primes p = 1 mod 8, exactly the progression
+used by the KINGS L=8 prime twist. This creates a precise interface between
+the GP character channels, the KINGS prime-twist branch, and a split-prime
+version of OZI.
+
+A prime-ideal von Mangoldt heat operator gives a further positive operator
+on solenoidal Fourier spaces. Its energy estimate is an energy-level
+inequality only; it is not a three-dimensional regularity theorem.
+
+The central open arithmetic issue is not the representation of the odd-zeta
+values. Those representations are exact. The unresolved issue is to transfer
+the resulting positive and quaternionic geometry into rational denominator
+control, nonvanishing arithmetic determinants, or the prime-orbit decorrelation
+needed for universal odd-zeta irrationality.
+
+
+1. THE POSITIVE GP MEASURE AND COMMON SPECTRAL STATE
+
+Define
+
+  g(u) = 2 integral_0^infinity exp(-u t) sech(t) dt,
+  u >= 0.
+
+Its closed form is
+
+  g(u) = psi((u+3)/4) - psi((u+1)/4),
+
+where psi is the digamma function.
+
+Define the positive measure
+
+  d nu_0(t) = 2 sech(t) dt
+
+on (0,infinity), and let
+
+  H_GP = L^2((0,infinity), d nu_0(t)).
+
+Let A be multiplication by t:
+
+  (A f)(t) = t f(t).
+
+The operator A is positive and self-adjoint on its natural domain.
+Let v_0(t)=1 and define the semigroup state
+
+  v_u = exp(-u A/2) v_0.
+
+Then
+
+  g(u) = ||v_u||^2,
+
+and for every integer m >= 0,
+
+  (-1)^m g^(m)(u) = <A^m v_u, v_u>.
+
+Put
+
+  B = A^2.
+
+For every k >= 0,
+
+  g^(2k)(u) = <B^k v_u, v_u>
+            = integral_0^infinity t^(2k) d nu_u(t),
+
+where
+
+  d nu_u(t) = 2 exp(-u t) sech(t) dt.
+
+Thus the GP parameter u changes the cyclic state, not the underlying
+positive self-adjoint operator.
+
+The endpoint relation is
+
+  d nu_1(t) = exp(-t) d nu_0(t),
+
+and the midpoint relation is
+
+  d nu_(1/2)(t) = exp(-t/2) d nu_0(t).
+
+This is the common spectral origin of the three arithmetic channels.
+
+
+2. THE THREE EXACT GP ARITHMETIC CHANNELS
+
+Let k >= 1 and s=2k+1.
+
+Define
+
+  E_k = g^(2k)(0),
+  M_k = g^(2k)(1/2),
+  Z_k = g^(2k)(1).
+
+2.1 Euler / chi_{-4} endpoint
+
+Using
+
+  2 sech(t) = 4 sum_(n>=0) (-1)^n exp(-(2n+1)t),
+
+termwise integration gives
+
+  E_k = 4 (2k)! beta(2k+1),
+
+where
+
+  beta(s) = L(s, chi_{-4}).
+
+For odd s=2k+1, the classical beta-value formula gives
+
+  E_k = |E_{2k}| pi^(2k+1) / 4^k,
+
+where E_{2k} is the Euler number under the convention in which
+|E_{2k}| is positive.
+
+Therefore
+
+  L(2k+1, chi_{-4}) = E_k / (4 (2k)!).
+
+2.2 Odd-zeta / eta endpoint
+
+Since
+
+  2 exp(-t) sech(t) = 4/(exp(2t)+1)
+                    = 4 sum_(n>=1) (-1)^(n-1) exp(-2nt),
+
+we obtain
+
+  Z_k
+    = 4 (2k)! sum_(n>=1) (-1)^(n-1)/(2n)^(2k+1)
+    = 2^(1-2k) (2k)! eta(2k+1).
+
+Using
+
+  eta(s) = (1 - 2^(1-s)) zeta(s),
+
+we get
+
+  BOX:
+  Z_k = 2^(1-2k) (2k)! (1 - 4^(-k)) zeta(2k+1).
+
+Equivalently,
+
+  zeta(2k+1)
+    = 2^(2k-1) Z_k / ((2k)! (1 - 4^(-k))).
+
+The k=0 endpoint is also meaningful:
+
+  g(1) = 2 eta(1) = 2 log(2).
+
+2.3 Midpoint / conductor-8 character endpoint
+
+At u=1/2,
+
+  d nu_(1/2)(t)
+    = 4 exp(t/2)/(exp(2t)+1) dt
+    = 4 sum_(n>=1) (-1)^(n-1) exp(-(2n-1/2)t) dt.
+
+Thus
+
+  M_k
+    = 4 (2k)! sum_(n>=1) (-1)^(n-1)/(2n-1/2)^(2k+1).
+
+Since
+
+  (2n - 1/2)^(-s) = 2^s (4n-1)^(-s),
+
+and the terms 4n-1 alternate between residue classes 3 and 7 mod 8,
+
+  sum_(n>=1) (-1)^(n-1)/(4n-1)^s
+    = 1/2 (L(s, chi_{-8}) - L(s, chi_8)).
+
+Therefore
+
+  BOX:
+  M_k
+    = 4^(k+1) (2k)!
+      (L(2k+1, chi_{-8}) - L(2k+1, chi_8)).
+
+This is an exact identity for every k >= 1. The k=0 identity is also
+valid with the convergent character-value interpretation at s=1.
+
+Important scope correction:
+The midpoint GP channel gives the DIFFERENCE of the chi_{-8} and chi_8
+L-values. It does not separately give both factors. The chi_{-8} value
+at odd positive integers is parity-matched and can be evaluated through
+the generalized Bernoulli formula and the functional equation. The
+chi_8 value is then recovered by subtraction.
+
+
+3. CYCLOTOMIC FIELD RECONSTRUCTION
+
+Let
+
+  K = Q(zeta_8) = Q(i, sqrt(2)).
+
+Its Galois group is
+
+  Gal(K/Q) ~= C_2 x C_2.
+
+Its three quadratic subfields and their primitive quadratic characters are
+
+  Q(i)       discriminant -4, character chi_{-4};
+  Q(sqrt(2)) discriminant  8, character chi_8;
+  Q(sqrt(-2)) discriminant -8, character chi_{-8}.
+
+The Dedekind zeta factorization is
+
+  BOX:
+  zeta_K(s)
+    = zeta(s)
+      L(s, chi_{-4})
+      L(s, chi_8)
+      L(s, chi_{-8}).
+
+For s=2k+1 define
+
+  L_-4 = E_k / (4 (2k)!),
+  Delta_8 = M_k / (4^(k+1) (2k)!),
+  L_-8 = L(2k+1, chi_{-8}).
+
+Then
+
+  L_8 = L_-8 - Delta_8,
+
+and
+
+  zeta = 2^(2k-1) Z_k / ((2k)! (1-4^(-k))).
+
+Consequently,
+
+  BOX:
+  zeta_K(2k+1)
+    =
+    [2^(2k-1) Z_k / ((2k)! (1-4^(-k)))]
+    [E_k / (4 (2k)!)]
+    L_-8
+    [L_-8 - M_k/(4^(k+1)(2k)!)].
+
+This is the primary exact theorem target:
+
+  GP_CYCLOTOMIC_THREE_CHANNEL_RECONSTRUCTION:
+  for every k >= 1, the three GP endpoint derivatives E_k, M_k, Z_k,
+  together with the explicit parity-matched value L(2k+1,chi_{-8}),
+  reconstruct zeta_K(2k+1) by the displayed identity.
+
+The formula is unconditional. No RH, GRH, KGRH, or odd-zeta
+irrationality hypothesis is used.
+
+The reconstruction is not an irrationality theorem. It is an exact
+change of arithmetic coordinates.
+
+3.1 Parity distinction
+
+At s=2k+1:
+
+  chi_{-4}(-1) = -1;
+  chi_{-8}(-1) = -1;
+  chi_8(-1)   = +1.
+
+Thus chi_{-4} and chi_{-8} have parity matching s, while chi_8
+does not. The first two special values are algebraic multiples of
+pi^s, with the exact algebraic factor determined by generalized
+Bernoulli numbers and the functional equation. The chi_8 factor is
+the genuinely different odd-s character value in this decomposition.
+
+The GP midpoint is valuable precisely because it exposes the difference
+containing this parity-mismatched factor.
+
+
+4. FROBENIUS FIBRES MODULO 8
+
+For every odd prime p, the three character values are:
+
+  p mod 8 | chi_{-4}(p) | chi_8(p) | chi_{-8}(p)
+  --------+------------+---------+------------
+      1   |     +1     |   +1    |    +1
+      3   |     -1     |   -1    |    +1
+      5   |     +1     |   -1    |    -1
+      7   |     -1     |   +1    |    -1
+
+The character orthogonality identity is
+
+  BOX:
+  4 1_(p = 1 mod 8)
+    = 1 + chi_{-4}(p) + chi_8(p) + chi_{-8}(p).
+
+These four sign vectors are the four characters of C_2 x C_2.
+
+For K=Q(zeta_8):
+
+  p = 1 mod 8:
+    p splits completely into four degree-one prime ideals;
+
+  p = 3, 5, or 7 mod 8:
+    p has Frobenius order two and splits into two degree-two prime ideals;
+
+  p = 2:
+    p is totally ramified.
+
+This is the exact Frobenius interpretation of the three GP character
+channels. The GP endpoint identities are archimedean moment identities;
+the character table describes the finite-prime splitting data of the
+same field.
+
+
+5. KINGS L=8: EXACT SPLIT-PRIME INTERFACE
+
+Retain the canonical KINGS polynomial
+
+  Q_k(p) = p^(3k-1)(p-1).
+
+The KINGS prime-twist coordinate is
+
+  D_(k,L)(s)
+    = phi(L) sum_(p prime, p=1 mod L)
+        (log p) p^(-s)
+        exp(2 pi i Q_k(p) zeta(2k+1)),
+
+and
+
+  Z_(k,L)(s)
+    = exp(
+        phi(L) sum_(p prime, p=1 mod L)
+          p^(-s) exp(2 pi i Q_k(p) zeta(2k+1))
+      ).
+
+At L=8, phi(8)=4, so
+
+  D_(k,8)(s)
+    = 4 sum_(p=1 mod 8)
+        (log p) p^(-s)
+        exp(2 pi i Q_k(p) zeta(2k+1)).
+
+Using the character identity,
+
+  D_(k,8)(s)
+    =
+    sum_(p odd)
+      (log p) p^(-s)
+      exp(2 pi i Q_k(p) zeta(2k+1))
+      [1 + chi_{-4}(p) + chi_8(p) + chi_{-8}(p)].
+
+Thus the exact prime progression in the KINGS L=8 branch is the
+completely split Frobenius fibre of Q(zeta_8).
+
+This is the principal GP-to-KINGS cross-inference:
+
+  GP endpoint characters
+    -> quadratic character table of Q(zeta_8)
+    -> completely split prime fibre p=1 mod 8
+    -> KINGS D_(k,8) and Z_(k,8).
+
+The character decomposition does not remove the additive phase
+exp(2 pi i Q_k(p) zeta(2k+1)). It only identifies the arithmetic
+prime fibre and its character resolution.
+
+5.1 KGRH boundary
+
+The project's KGRH is the selected strong zero-free continuation
+condition for the KINGS prime-twist object, with the canonical
+holomorphic zero-free region Re(s)>1/2.
+
+KGRH for D_(k,8) is not a consequence of the ordinary Dedekind
+factorization or of zero-location for the untwisted Dirichlet L-factors.
+The additive phase is additional analytic content.
+
+The standing universal Dedekind-RH admission may be used for the
+untwisted factors, with its exact scope stated. It must not be used to
+silently promote the additive KINGS twist to KGRH.
+
+
+6. OZI: SPLIT-PRIME QUATERNIONIC ORBIT
+
+For fixed k,h >= 1 define
+
+  O_(k,h)^(8)(X)
+    = 1/pi(X;8,1)
+      sum_(p<=X, p prime, p=1 mod 8)
+        exp(2 pi i h p^k zeta(2k+1)).
+
+The split-prime OZI endpoint is
+
+  lim_(X->infinity)
+    sum_(k,h>=1) 2^(-(k+h)) |O_(k,h)^(8)(X)|^2 = 0.
+
+This is an exact criterion for universal odd-zeta irrationality,
+using prime polynomial equidistribution in the fixed progression 1 mod 8.
+
+If zeta(2k_0+1)=a/q in lowest terms, choose h=q. Then
+
+  exp(2 pi i h p^k0 zeta(2k0+1)) = 1
+
+for every prime p, so the corresponding summand is bounded below
+by the fixed positive weight 2^(-(k0+q)). The full limit cannot be zero.
+
+Conversely, if every zeta(2k+1) is irrational, prime polynomial
+equidistribution in the progression p=1 mod 8 gives
+
+  O_(k,h)^(8)(X) -> 0
+
+for each fixed k,h. Since every squared average is at most one and
+the weights are summable, dominated convergence gives the full
+weighted limit.
+
+Therefore
+
+  BOX:
+  split-prime OZI
+    iff
+  for every k >= 1, zeta(2k+1) is irrational.
+
+This is a criterion, not a proof of the limit.
+
+6.1 Quaternionic formulation
+
+Let bold-k be a quaternionic unit and put
+
+  U_k = exp(2 pi bold-k zeta(2k+1)).
+
+Then the prime orbit is U_k^(p^k), and its h-th Fourier coefficient
+is exactly O_(k,h)^(8)(X). The quaternionic norm of the average equals
+the complex modulus of the corresponding Fourier average because all
+rotations lie in the commutative slice C_bold-k.
+
+The GP quaternionic Cayley lift and the prime-orbit quaternionic lift
+have different roles:
+
+  GP Cayley:
+    encodes the positive spectral/Cauchy transform;
+
+  prime orbit:
+    tests rational resonance of an individual odd-zeta value.
+
+They share the same arithmetic coefficient but are not the same
+operator or the same measure.
+
+
+7. INDIVIDUAL PHASE-HANKEL RATIONALITY TEST
+
+For a real number alpha put
+
+  U_alpha = exp(2 pi i alpha),
+
+and define
+
+  H_m^phase(alpha)
+    = (U_alpha^((r+s)^2))_(0<=r,s<m).
+
+Factor
+
+  U_alpha^((r+s)^2)
+    = U_alpha^(r^2) U_alpha^(s^2) (U_alpha^(2r))^s.
+
+The determinant is a Vandermonde determinant:
+
+  BOX:
+  det H_m^phase(alpha)
+    = U_alpha^(2 sum_(r=0)^(m-1) r^2)
+      product_(0<=r<s<m) (U_alpha^(2s)-U_alpha^(2r)).
+
+Consequently,
+
+  alpha irrational
+    iff det H_m^phase(alpha) != 0 for every m >= 1.
+
+If alpha is rational, the powers U_alpha^(2r) are periodic and a
+sufficiently large matrix has repeated rows. If alpha is irrational,
+these powers are pairwise distinct and every finite Vandermonde
+determinant is nonzero.
+
+For alpha=zeta(2k+1), this gives an individual-value rationality
+criterion. It does not establish nonvanishing for zeta coefficients.
+
+The corresponding prime-orbit Gram matrix is
+
+  G_(k,m)(X)_(r,s)
+    = 1/pi(X;8,1)
+      sum_(p<=X, p=1 mod 8)
+        exp(2 pi i (s-r) p^2 zeta(2k+1)).
+
+It is positive semidefinite as an analysis-operator Gram matrix.
+If zeta(2k+1) is irrational, prime polynomial equidistribution gives
+
+  G_(k,m)(X) -> I_m.
+
+If zeta(2k+1)=a/q, its orbit is contained in a finite set of roots
+of unity and the limiting Gram rank is at most the order of
+exp(4 pi i a/q), hence finite.
+
+This gives an individual-value version of the OZI isometry criterion.
+
+
+8. GP QUATERNIONIC CAUCHY / HERGLOTZ LIFT
+
+For Im(w)>0 define
+
+  H_u(w) = integral_0^infinity (w-t)^(-1) d nu_u(t).
+
+Since nu_u is positive,
+
+  Im H_u(w) < 0.
+
+Put
+
+  F_u(w) = -H_u(w).
+
+Then F_u maps the upper half-plane into itself.
+
+The standard scalar Cayley coordinate in the quaternionic slice is
+
+  c_u(w) = (F_u(w)-bold-k)(F_u(w)+bold-k)^(-1).
+
+It satisfies
+
+  |c_u(w)| < 1,
+
+and
+
+  1-|c_u(w)|^2
+    = 4 Im(F_u(w)) / |F_u(w)+bold-k|^2.
+
+The inverse readout is
+
+  F_u(w) = bold-k (1+c_u(w))(1-c_u(w))^(-1).
+
+Write c_u=a_u+bold-k b_u and define
+
+  q_u(w)
+    = a_u(w) bold-i
+      + b_u(w) bold-j
+      + sqrt(1-|c_u(w)|^2) bold-k.
+
+Then
+
+  q_u(w)^2 = -1,
+  |q_u(w)| = 1.
+
+This is a geometric lift of the scalar Schur function to the
+imaginary quaternionic unit sphere. The quaternionic lift is not
+claimed to be holomorphic as a quaternion-valued function; the
+complex-slice Cayley coordinate is holomorphic.
+
+8.1 Exact Riccati flow in the GP parameter
+
+Differentiate the Cauchy transform:
+
+  partial_u H_u(w)
+    = - integral t/(w-t) d nu_u(t)
+    = -w H_u(w) + g(u).
+
+Thus
+
+  partial_u F_u(w) = -w F_u(w) - g(u).
+
+For the equivalent disk coordinate
+
+  C_u(w) = (1+bold-k F_u(w))(1-bold-k F_u(w))^(-1),
+
+we have C_u=-c_u and
+
+  F_u(w) = bold-k (1-C_u(w))(1+C_u(w))^(-1).
+
+Direct differentiation yields
+
+  BOX:
+  2 partial_u C_u
+    = -w(C_u^2-I)
+      -bold-k g(u)(C_u+I)^2.
+
+This is the exact quaternionic-slice Riccati equation for the GP
+endpoint flow. It uses no RH assumption.
+
+The two Cayley conventions c and C differ by a sign. They must not
+be interchanged without changing the inverse formula.
+
+
+9. THE DYADIC GP RECONSTRUCTION OF THE ODD-ZETA GENERATING FUNCTION
+
+Define
+
+  M_1(w) = integral_0^infinity cosh(wt) d nu_1(t).
+
+Then
+
+  M_1(w) = [g(1-w)+g(1+w)]/2.
+
+Let
+
+  F_odd(z) = sum_(k>=1) zeta(2k+1) z^k.
+
+Using the exact u=1 endpoint moments gives
+
+  M_1(2 sqrt(z))
+    = g(1) + 2 [F_odd(z)-F_odd(z/4)].
+
+Therefore
+
+  BOX:
+  F_odd(z)-F_odd(z/4)
+    = 1/2 [M_1(2 sqrt(z))-g(1)].
+
+For |z|<1, iteration gives
+
+  F_odd(z)
+    = 1/2 sum_(r>=0)
+        [M_1(2^(1-r) sqrt(z))-g(1)].
+
+The series converges locally uniformly in the unit disk.
+
+This is an exact dyadic reconstruction of the entire odd-zeta
+generating function from the u=1 GP endpoint.
+
+The rationality information is preserved coefficientwise because
+
+  (1-4^(-k)) zeta(2k+1)
+
+is a nonzero rational multiple of zeta(2k+1).
+
+This is a useful front-end for FDSP_2 coefficient extraction.
+However, the dyadic inverse (I-D_4)^(-1)=sum_(r>=0)D_4^r is an
+analytic dilation identity, not an arithmetic denominator theorem.
+Composing it with an FDSP_2 filter still requires explicit control
+of coefficient height, denominator growth, tail amplification,
+and nonvanishing.
+
+
+10. THREE-ENDPOINT GRAM GEOMETRY
+
+For u,v in {0,1/2,1} and r,s >= 0 define
+
+  K_(r,s)(u,v)
+    = <B^r v_u, B^s v_v>
+    = g^(2r+2s)((u+v)/2).
+
+For N>=1, index rows and columns by pairs (u,r), with
+u in {0,1/2,1} and 0<=r<N. Define
+
+  G_N[(u,r),(v,s)]
+    = g^(2(r+s))((u+v)/2).
+
+This is the Gram matrix of the 3N vectors
+
+  B^r v_0,
+  B^r v_(1/2),
+  B^r v_1,
+  0<=r<N.
+
+It is strictly positive definite.
+
+Proof:
+A linear dependence would imply
+
+  P_0(t^2) + exp(-t/4) P_(1/2)(t^2)
+             + exp(-t/2) P_1(t^2) = 0
+
+for almost every t>0, hence for all t>0 by analyticity.
+
+As t tends to infinity, the polynomial P_0(t^2) must tend to zero,
+so P_0=0. Multiplying the remaining identity by exp(t/4) gives
+P_(1/2)=0 by the same argument. Then P_1=0.
+
+Thus the 3N vectors are linearly independent and
+
+  det G_N > 0.
+
+The two-endpoint principal block also gives the strict Schur complement
+
+  H_N^(1) - C_N^* (H_N^(0))^(-1) C_N > 0,
+
+where H_N^(u) is the diagonal endpoint block and C_N is the
+cross-endpoint block.
+
+10.1 Finite-dimensional quaternionic complex structure
+
+Let
+
+  D_N = diag(H_N^(0), H_N^(1/2), H_N^(1)),
+
+and normalize
+
+  Gtilde_N = D_N^(-1/2) G_N D_N^(-1/2).
+
+Then Gtilde_N is real symmetric positive definite and has identity
+diagonal blocks.
+
+Set
+
+  C_N = (Gtilde_N-I)(Gtilde_N+I)^(-1).
+
+Since every eigenvalue lambda of Gtilde_N is positive,
+
+  |(lambda-1)/(lambda+1)| < 1.
+
+Thus C_N is a real self-adjoint strict contraction.
+
+Let L_i and L_j denote left multiplication by quaternionic units i,j.
+Define
+
+  J_N = C_N L_i + (I-C_N^2)^(1/2) L_j.
+
+Because C_N is real and commutes with L_i,L_j, and because
+L_i L_j + L_j L_i = 0,
+
+  J_N^2 = -I,
+  J_N^* = -J_N.
+
+This is an exact finite-dimensional orthogonal complex structure
+attached to the normalized three-endpoint GP Gram geometry.
+
+It records endpoint correlations and their positive defect. It does
+not by itself produce an irrationality theorem.
+
+
+11. RELATION TO THE EXISTING KINGS GP/HVR/BKQR/HERGLOTZ MEASURE
+
+The existing KINGS GP/HVR construction uses a second, discrete
+positive-measure model.
+
+For an admissible code c, let
+
+  t_n = n^(-2),
+  W_c(n) = w_c(t_n),
+  p_c(n) = W_c(n)n^(-3),
+
+where the existing FDSP_2 weights satisfy 1<=W_c(n)<=2.
+
+Define
+
+  mu_c = sum_(n>=1) p_c(n) delta_(t_n).
+
+For the trivial character and r>=0,
+
+  m_r = integral t^r d mu_c(t)
+      = sum_n W_c(n)n^(-2r-3)
+      = L_(chi_0,r+1)(c).
+
+On ell^2(N), define
+
+  T e_n = t_n e_n,
+  D e_n = p_c(n)e_n.
+
+Then T is a positive compact contraction, D is positive trace class,
+and
+
+  Tr(D T^r) = m_r.
+
+The BKQR difference moments are
+
+  B(r,s)
+    = sum_(j=0)^s (-1)^j binom(s,j) m_(r+j)
+    = integral t^r(1-t)^s d mu_c(t) >= 0.
+
+The Herglotz transform is
+
+  F_c(z) = integral (t-z)^(-1) d mu_c(t),
+
+with positive imaginary part on the upper half-plane.
+
+The existing spectral-arithmetic duality dossier proves the exact
+moment, trace, BKQR difference, Herglotz, finite-cutoff, and support-rank
+identities for this discrete model.
+
+11.1 Do not conflate the two GP measures
+
+There are now two positive-measure realizations:
+
+  A. Sech endpoint measure:
+       d nu_u(t) = 2 exp(-u t) sech(t) dt;
+       its even moments give Euler, conductor-8 character differences,
+       and eta/odd-zeta values.
+
+  B. KINGS/FDSP_2 discrete measure:
+       mu_c = sum_n W_c(n)n^(-3) delta_(n^(-2));
+       its moments give deformed Dirichlet L-values and the exact
+       GP/HVR/BKQR/Herglotz representation.
+
+They are not the same measure and are not asserted to be related by
+a measure-preserving map.
+
+Their exact common structure is:
+  positive moment functional;
+  positive self-adjoint multiplication operator;
+  Gram/Hankel positivity;
+  Stieltjes/Herglotz transform;
+  Cayley contractivity;
+  finite moment reconstruction.
+
+The coefficientwise GP identity gives an arithmetic bridge for the
+trivial zeta coordinate. A direct intertwiner between the continuous
+sech measure and the discrete KINGS measure, preserving the relevant
+character coordinates and finite-cutoff arithmetic, remains open.
+
+11.2 Character-resolved matrix measure
+
+For a finite list of primitive characters chi_0,...,chi_l containing
+the trivial character, put
+
+  u_n = (chi_0(n),...,chi_l(n))^T,
+
+and
+
+  M_c = sum_n p_c(n) u_n u_n^* delta_(t_n).
+
+This is a positive semidefinite matrix-valued measure. Its moments are
+
+  A_r = sum_n p_c(n)t_n^r u_n u_n^*.
+
+The (i,0) entry is the corresponding deformed Dirichlet L-coordinate.
+The matrix resolvent has positive semidefinite imaginary part.
+
+The scalar quaternionic Cayley lift applies directly to the positive
+trivial-character channel. For nontrivial character blocks, retain the
+matrix-valued Schur/Herglotz structure. A noncommuting matrix-valued
+Cayley transform must not be lifted by pretending its real and
+imaginary parts commute; use an operator-valued contraction or a
+standard unitary dilation instead.
+
+This distinction preserves positivity without falsely assigning a
+scalar quaternionic phase to a noncommuting matrix.
+
+
+12. UNIVERSAL DEDEKIND RH AND THE KGRH TRANSFER BOUNDARY
+
+The field K=Q(zeta_8) is abelian over Q. Its Dedekind zeta factorization
+is a product of the four Dirichlet factors listed in Section 3.
+
+Under the explicit admission
+
+  AX_UNIVERSAL_DEDEKIND_RH:
+    every nontrivial zero of zeta_F(s), for every number field F,
+    lies on Re(s)=1/2,
+
+the K factor zeta_K has no nontrivial zero off the critical line.
+Because the nonprincipal Dirichlet L-factors are entire and the
+factorization is a product, an off-line nontrivial zero of any one
+factor would be an off-line zero of zeta_K. Thus the corresponding
+Dirichlet GRH zero-location statements follow conditionally.
+
+This implication is a consequence of the named universal Dedekind-RH
+admission. It is not an unconditional theorem established by this
+dossier.
+
+The admission does not imply the KINGS additive-twist KGRH condition
+for D_(k,8). The latter includes the phase exp(2 pi i Q_k(p) zeta)
+and needs a separate continuation and zero-free transfer.
+
+No Artin holomorphy issue is needed for the three nontrivial characters
+here: they are explicit Dirichlet characters and their L-functions
+are the standard Dirichlet L-functions. Do not generalize this
+observation to arbitrary nonabelian Artin factors.
+
+
+13. CYCLOTOMIC DEDekIND IDEAL MOMENT OPERATOR
+
+Let I_K be the nonzero integral ideals of K and define
+
+  H_K = ell^2(I_K).
+
+Set
+
+  T_K e_a = (N a)^(-2) e_a,
+  v_K(a) = (N a)^(-3/2).
+
+Then T_K is positive and trace class because
+
+  Tr(T_K) = sum_a (N a)^(-2) = zeta_K(2) < infinity.
+
+Also v_K is in H_K because
+
+  ||v_K||^2 = sum_a (N a)^(-3) = zeta_K(3) < infinity.
+
+For every k>=1,
+
+  BOX:
+  <T_K^(k-1) v_K, v_K> = zeta_K(2k+1).
+
+The associated positive measure is
+
+  mu_K
+    = sum_(a in I_K) (N a)^(-3)
+        delta_((N a)^(-2)).
+
+Its moments are zeta_K(2k+1).
+
+Thus the same Dedekind zeta coefficients have a canonical ideal-space
+spectral realization, independent of the GP sech measure.
+
+The corresponding generating function
+
+  G_K(z) = integral (1-z t)^(-1) d mu_K(t)
+
+has positive real part for |z|<1. Its scalar Cayley transform is
+contractive and has the usual quaternionic unit-sphere lift.
+
+This gives three related but distinct spectral models:
+  GP sech endpoint measure;
+  KINGS/FDSP_2 discrete Dirichlet measure;
+  Dedekind ideal measure.
+
+The coefficient identities link them, but no equality of measures
+is asserted.
+
+
+14. PRIME-IDEAL VON MANGOLDT HEAT OPERATOR
+
+Let X be R^N or T^N, and put A_X=-Delta on the solenoidal
+mean-free L^2 space.
+
+For sigma>1 define
+
+  P_(K,sigma,X)
+    = - zeta_K'/zeta_K (sigma I + A_X).
+
+Its Dirichlet expansion is
+
+  BOX:
+  P_(K,sigma,X)
+    = sum_(n>=2) Lambda_K(n)n^(-sigma)
+        exp((log n) Delta).
+
+The coefficients are nonnegative.
+
+For K=Q(zeta_8),
+
+  Lambda_K(n) =
+    4 log(p), if n=p^r and p=1 mod 8;
+    4 log(p), if n=p^(2r) and p=3,5,7 mod 8;
+    log(2),   if n=2^r;
+    0,        otherwise.
+
+For all n,
+
+  0 <= Lambda_K(n) <= 4 Lambda(n).
+
+This is the prime-ideal heat-scale operator. Its heat times are
+logarithms of prime-ideal norms, and its coefficient classes encode
+the Frobenius splitting fibres modulo 8.
+
+The operator is positive and self-adjoint for real sigma>1.
+Its Fourier symbol is
+
+  ell_(K,sigma)(xi)
+    = -zeta_K'/zeta_K(sigma+|xi|^2) >= 0.
+
+The smoothing correction is trace class on the torus. On R^N it
+is a translation-invariant smoothing operator, not globally
+trace class on infinite-volume L^2.
+
+
+15. THE NSE ENERGY-LEVEL CROSS-INFERENCE
+
+For a smooth divergence-free solution of unforced NSE,
+
+  partial_t u + P_Leray(u dot grad u) + nu A_X u = 0,
+
+write
+
+  B(u,u)=P_Leray(u dot grad u).
+
+Define the prime-ideal weighted energy
+
+  E_(K,sigma)(u)
+    = 1/2 <(I+P_(K,sigma,X))u,u>.
+
+The exact identity is
+
+  d/dt E_(K,sigma)(u)
+    + nu <(I+P_(K,sigma,X)) A_X u,u>
+    = - <B(u,u),P_(K,sigma,X)u>.
+
+The constant multiplier part cancels by the ordinary NSE energy
+identity. The remaining nonlinear term is the prime-ideal heat flux.
+
+On R^3 let G_t be the heat kernel. Since
+
+  ||G_t||_(L^(6/5)) = c_3 t^(-1/4),
+
+the convolution kernel K_(K,sigma) of P satisfies
+
+  ||K_(K,sigma)||_(6/5)
+    <= 4 c_3 S_sigma,
+
+where
+
+  S_sigma
+    = sum_(n>=2) Lambda(n)n^(-sigma)(log n)^(-1/4).
+
+For divergence-free u in H^1(R^3), Young and Gagliardo-Nirenberg give
+
+  |<B(u,u),P_(K,sigma)u>|
+    <= 4 C_GN c_3 S_sigma
+       ||u||_2 ||grad u||_2^2.
+
+Since S_sigma tends to zero as sigma tends to infinity, for every
+finite-energy datum one can choose sigma sufficiently large that
+
+  4 C_GN c_3 S_sigma ||u_0||_2 <= nu/2.
+
+Using the ordinary kinetic-energy bound for smooth unforced solutions
+then gives
+
+  d/dt E_(K,sigma)(u)
+    + (nu/2)||grad u||_2^2 <= 0.
+
+This is an unconditional energy-level estimate for smooth solutions
+once sigma is chosen. It is not a global regularity theorem, does not
+control the critical higher-order norms, and does not resolve the
+three-dimensional NSE problem.
+
+The same prime-ideal multiplier construction works on the torus.
+The torus spectral gap can provide an alternative absorption route.
+Neither construction promotes the GP arithmetic identities to an
+NSE regularity result.
+
+
+16. EXACT RESULT / CONDITIONAL RESULT / OPEN OBLIGATION REGISTER
+
+EXACT UNCONDITIONAL IDENTITIES
+
+  GP positive measure and semigroup state representation.
+  Euler endpoint formula for chi_{-4}.
+  Midpoint conductor-8 character-difference formula.
+  Odd-zeta/eta endpoint formula.
+  Dedekind factorization for Q(zeta_8).
+  GP reconstruction of zeta_K(2k+1).
+  Frobenius character table modulo 8.
+  Character orthogonality for the p=1 mod 8 fibre.
+  Three-endpoint GP Gram strict positivity.
+  Finite-dimensional normalized quaternionic complex structure.
+  GP scalar Cauchy/Herglotz and Cayley lift.
+  GP quaternionic Riccati equation.
+  Dyadic odd-zeta generating-function reconstruction.
+  Dedekind ideal moment operator.
+  Prime-ideal von Mangoldt heat expansion for sigma>1.
+  Prime-ideal energy-level estimate under the stated smooth-solution
+  and finite-energy hypotheses.
+
+EXACT CRITERIA, NOT PROOFS OF THE ENDPOINT
+
+  Rationality of zeta(2k+1) iff the normalized GP endpoint slope
+  is rational.
+  Rationality of alpha iff the phase-Hankel determinant eventually
+  vanishes.
+  Universal odd-zeta irrationality iff the weighted split-prime OZI
+  limit vanishes.
+
+CONDITIONAL CONSEQUENCES
+
+  Universal Dedekind-RH admission implies the corresponding GRH
+  zero-location statements for the four Dirichlet factors of
+  zeta_(Q(zeta_8)).
+  Any use of KGRH for D_(k,8) remains an explicit stronger
+  KINGS admission and is not inferred from Dedekind RH.
+
+OPEN ANALYTICAL / ARITHMETIC TRANSFERS
+
+  A direct measure intertwiner between the continuous GP sech measure
+  and the discrete KINGS/FDSP_2 measure.
+  A quantitative conditioning theory for the three-endpoint Gram
+  matrices as N grows.
+  A character-resolved quaternionic/operator-valued lift compatible
+  with the full matrix-valued KINGS measure.
+  A denominator-controlled FDSP_2 filter after dyadic GP inversion.
+  A nonvanishing arithmetic determinant that isolates an individual
+  odd-zeta coefficient.
+  A transfer from signed Hankel nonvanishing to split-prime OZI
+  decorrelation.
+  The holomorphic zero-free continuation required by KGRH for the
+  additive KINGS prime twist.
+  Any improvement to the unconditional known count of irrational
+  odd-zeta values.
+  Universal odd-zeta irrationality.
+
+OPEN NSE TRANSFERS
+
+  A non-perturbative use of the prime-ideal commutator beyond the
+  large-sigma energy absorption.
+  A critical-scale estimate that controls higher Sobolev norms.
+  A Euclidean low-frequency mechanism independent of merely taking
+  sigma large.
+  Any global regularity consequence.
+
+No item in the open lists is promoted by the exact representation
+identities.
+
+
+17. PROPOSED FORMALIZATION AND REUSE ORDER
+
+The paper derivation should be formalized in small independent layers.
+
+Layer A: GP endpoint calculus
+  Define g and nu_u.
+  Prove the Laplace expansion and all three endpoint formulas.
+  Prove the digamma representation only if needed by the chosen
+  Mathlib dependency surface.
+
+Layer B: cyclotomic arithmetic
+  Define the three primitive quadratic characters modulo 8.
+  Prove the character table and the orthogonality indicator.
+  Prove the Dedekind factorization in the chosen Dirichlet-L package
+  or retain it as an explicit named analytic interface until supplied.
+  Prove the GP reconstruction identity.
+
+Layer C: positive Gram / quaternionic geometry
+  Define the finite three-endpoint Gram matrix.
+  Prove strict positivity through exponential-polynomial independence.
+  Normalize the Gram matrix and prove the Cayley contraction.
+  Define the real-matrix quaternionic complex structure and prove
+  J^2=-I and J^*=-J.
+
+Layer D: GP Cauchy and Riccati flow
+  Prove the Cauchy-transform sign.
+  Differentiate under the integral with a dominated-convergence
+  bound on compact subsets.
+  Derive the Riccati identity with the fixed Cayley convention.
+  Keep c and C as separate names because they differ by a sign.
+
+Layer E: KINGS character adapter
+  Reuse the existing FDSP_2 character definitions.
+  Use the existing positive matrix-valued measure for finite character
+  lists; do not claim scalar positivity for nontrivial characters.
+  Add the conductor-8 Frobenius selector.
+  Keep additive KGRH as a separate explicit input.
+
+Layer F: OZI / prime heat
+  State the split-prime OZI criterion.
+  Prove its rational obstruction and irrational equidistribution
+  directions using the fixed-progression prime polynomial theorem.
+  Define Lambda_K and prove its coefficient bound.
+  Keep the NSE energy estimate in a separate analysis module.
+
+No Lean/Lake/kernel execution is part of this B-Tier dossier. The
+formalization plan is not a compiler request and does not assign a worker.
+
+
+18. PROJECT INTEGRATION AND CROSS-REFERENCES
+
+This file is an additive companion to the existing KINGS GP/HVR/BKQR/
+Herglotz dossier. It does not replace or rewrite KH01-KH12.
+
+Relevant existing project material:
+
+  ../B-Tier.md
+    KINGS GP/HVR/BKQR/Herglotz representation theorem, KH01-KH07.
+
+  ../SPECTRAL_ARITHMETIC_DUALITY.md
+    KH08-KH12, coefficient recovery, support rank, finite BKQR/Herglotz
+    reconstruction, arithmetic specializations.
+
+  ../../B-Tier.txt
+    KINGS_THEOREM KX01-KX07 index and exact parent target.
+
+  ../../README.md
+    KINGS theorem scope, source status, and existing work receipt.
+
+  ../../../../Links/Li_02_GP_HVR/B-Tier.txt
+    GP/HVR companion identity package.
+
+  ../../../../../../attack-on-zeta-odd/B-Tier.txt
+    Existing zeta(7) conditional AHVRPNT/GP/HVR circle. Its mixed
+    HVR readout remains an explicit open input.
+
+  ../../../../../../sieg-und-heil/GP_HVR_RIB.json
+    Existing GP-HVR moment-rib classification; prepared/unverified.
+
+  ../../../../../../attack-on-zeta/calibration/ZETA3_AHVR_HVR_GP_ARITHMETIC_CROSS_INFERENCE.md
+    Existing AHVR/HVR/GP arithmetic cross-inference and its denominator
+    and lattice-content obstruction.
+
+  ../../../../../../CI_WORKFLOW.md
+  ../../../../../../ci/workflow.json
+    Current native E work-check contract. No work was submitted here.
+
+The new dossier is additive. It does not change:
+  the frozen KINGS theorem;
+  KX01-KX07;
+  the existing GP/HVR/BKQR/Herglotz endpoints;
+  the existing KGRH definition;
+  the odd-zeta universal target;
+  the attack-on-stokes project goal;
+  the provider pin;
+  any native worker assignment or evidence state.
+
+
+19. FINAL B-TIER ASSESSMENT
+
+The strongest exact new bridge is
+
+  GP three endpoint moments
+    -> three quadratic-character coordinates
+    -> Q(zeta_8) Dedekind factorization
+    -> conductor-8 Frobenius fibres
+    -> KINGS L=8 split-prime twist.
+
+The quaternionic lift supplies two complementary structures:
+
+  (i) scalar Herglotz/Cayley geometry for the positive GP measure;
+  (ii) a finite-dimensional orthogonal complex structure for the
+       normalized three-endpoint Gram matrix.
+
+The first structure encodes the complete positive spectral transform.
+The second records the cross-endpoint correlations and their strict
+positive defect.
+
+The GP dyadic identity gives a rationality-preserving coefficient
+transfer to the odd-zeta generating function. The KINGS discrete
+measure supplies the separate exact GP/HVR/BKQR/Herglotz representation
+of deformed Dirichlet L-coordinates. The conductor-8 character table
+identifies the exact prime progression in KINGS L=8.
+
+The prime-ideal heat operator is a third, independent realization of
+the Dedekind zeta logarithmic derivative. It gives a positive heat-scale
+operator and an NSE energy-level estimate, but no regularity closure.
+
+The architecture is mathematically coherent and has several exact
+unconditional middle edges. Its main missing theorem is arithmetic:
+a denominator-controlled, nonvanishing filter that converts the
+positive/quaternionic GP geometry into individual irrationality or
+split-prime OZI decorrelation.
+
+Accordingly the classification remains:
+
+  B-TIER ANALYTICAL CONSTRUCTION;
+  exact identities separated from conditional RH/KGRH inputs;
+  arithmetic universal endpoint OPEN;
+  no A-Tier or proof-evidence promotion.
+
+END OF DOSSIER.
