@@ -1,6 +1,6 @@
 STRONG KGRH FROM EXISTING RH-TYPE ADMISSIONS
 B-TIER RESEARCH DOSSIER
-Version: 2.2
+Version: 2.3
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
@@ -1665,5 +1665,179 @@ Separate secondary target: derive LAX-GDMRH from LAX-RH01 and
 the other AHVR/OZI inputs. WX-01B remains active for that
 stronger derivation target.
 
+Remaining WX endpoints: 0
+A-Tierability ready
+
+10.12. ACTIVE TARGET SPECIALIZATION — MERGED ZETA(7) CHAIN
+
+The main target is ZETA7_IRRATIONALITY, not the universal
+all-weight theorem KGRH_STRONG_ALL. The all-weight package in
+§10.11 is a stronger generalization. The exact minimal
+specialization needed for zeta(7) is recorded here.
+
+10.12.1. Target-specific Literature Axiom
+
+For k=3, Q_3(x)=x^8(x-1). For each fixed L>=2,
+LAX-GDMRH(3,L) is the local Gauss-directional L2 bound of
+§10.10 with the exact KINGS progression and all centered
+principal/imprimitive/prime-power corrections.
+
+Only a cofinal factorial family is needed. Define the
+target-specific restriction
+
+  LAX-GDMRH-7-COFINAL:
+    for every J>=2, there exists j>=J such that
+      GDMRH(3,j!).
+
+This is the cofinal factorial-modulus restriction of the
+selected GDMRH Literature Axiom. It is not a second independent
+axiom when the stronger LAX-GDMRH-ALL is admitted.
+
+The exact admissible sequence inside each GDMRH(3,L) slice is
+a sequence of primes q_n tending to infinity, q_n>max(L,9),
+q_n not dividing L, with a_n the nearest nonzero residue to
+q_n*zeta(7). The selected centered resolvent is the one fixed
+in §10.10/§10.6A, including the exact progression projection
+and correction terms.
+
+10.12.2. Fixed-slice transfer
+
+For each selected factorial modulus L=j!, the existing
+matrix Mellin/AHVR transfer gives
+
+  LAX-RH01
+    + CX-AHVR01
+    + CX-AHVRPNT01
+    + GDMRH(3,L)
+      ==> KGRH_STRONG(3,L).
+
+The local L2 estimate in GDMRH gives local boundedness on
+compact subsets of Omega by the subharmonic mean-value
+inequality. Montel gives a locally uniform subsequential
+limit. On Re(s)>1, the rational phases converge termwise to
+the exact zeta(7) KINGS phase by dominated convergence.
+The centered AHVR correction identity identifies that limit
+with the actual KINGS logarithmic derivative. Hence the
+logarithmic derivative extends holomorphically to Omega;
+integration and exponentiation give the zero-free KINGS
+continuation.
+
+10.12.3. Cofinalization
+
+Since LAX-GDMRH-7-COFINAL supplies such a factorial modulus
+above every J, the fixed-slice transfer yields
+
+  for every J>=2, there exists j>=J such that
+    StrongKGRHSlice(3,j!).
+
+This is exactly KGRH_STRONG_COFINAL_3, i.e.
+KGRHStrongCofinalSeven in the prepared Lean interface.
+
+No all-k assumption and no all-modulus assumption is needed.
+The global LAX-GDMRH-ALL implies this restricted input, but
+is strictly stronger than the zeta(7)-specific requirement.
+
+10.12.4. Final arithmetic receiver
+
+Assume for contradiction that
+
+  zeta(7)=a/q,  gcd(a,q)=1, q>=1.
+
+Choose J=max(q,2). Cofinality gives j>=J with
+L=j! and StrongKGRHSlice(3,L). Then q|L. For every prime
+p==1 mod L,
+
+  q | p-1 | p^8(p-1)=Q_3(p),
+
+so
+
+  exp(2*pi*i*(a/q)Q_3(p))=1.
+
+On the real axis sigma>1 the KINGS logarithmic derivative is
+therefore the positive series
+
+  D_(3,L)(sigma)
+    =phi(L)sum_(p prime,p==1 mod L)(log p)p^(-sigma).
+
+Strong KGRH makes K_(3,L) holomorphic and zero-free at s=1.
+Thus D=-K'/K is bounded on a real interval to the right of 1.
+For every finite prime cutoff X, positivity and then
+sigma downarrow 1 give
+
+  phi(L)sum_(p<=X,p==1 mod L)(log p)/p <= C,
+
+with C independent of X. This contradicts the existing
+nonsummability theorem
+
+  ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div
+
+for the unit residue class 1 mod L.
+
+Therefore
+
+  zeta(7) notin Q.
+
+This last implication is already represented by the prepared
+Lean receiver
+  zeta7_irrational_of_KGRHStrongCofinalSeven.
+
+10.12.5. Exact minimal assumption package
+
+REQUIRED LITERATURE AXIOMS:
+  LAX-RH01:
+    Universal Dedekind RH for every number field.
+
+  LAX-GDMRH-7-COFINAL:
+    for every J>=2 there exists j>=J with GDMRH(3,j!).
+
+REQUIRED PROJECT CX:
+  CX-AHVR01:
+    FULL_AHVR, fixed primitive-character witness/readout scope.
+
+  CX-AHVRPNT01:
+    AHVRPNT_UNCONDITIONAL, fixed-character/fixed-test
+    prime-zero reconstruction scope.
+
+ESTABLISHED THEOREM INPUT:
+  Artin-Schreier / Weil where used for the principal
+  finite-field Gauss coefficient.
+
+AUXILIARY, NOT ADDITIONAL PREMISES IN THIS DIRECT ROUTE:
+  CX-QQRH01, CX-RR01, CX-GP01.
+  The stronger all-(k,L) LAX-GDMRH-ALL is optional; it
+  implies LAX-GDMRH-7-COFINAL.
+
+The merged target theorem is exactly
+
+  LAX-RH01
+    + LAX-GDMRH-7-COFINAL
+    + CX-AHVR01
+    + CX-AHVRPNT01
+      ==> Irrational(zeta(7)).
+
+No universal odd-zeta conclusion is claimed.
+
+10.12.6. Evidence and A-Tier boundary
+
+Paper-level chain:
+  GDMRH LAX slice -> Strong KGRH factorial cofinality
+  -> existing rational-denominator contradiction
+  -> Irrational(zeta(7)).
+
+The downstream KGRH Lean receiver is source-prepared, but it
+currently accepts KGRHStrongCofinalSeven directly. The upstream
+GDMRH-to-StrongKGRH transfer and its four-input wrapper have
+not yet been encoded in Lean. Therefore:
+  - mathematical B-Tier chain: closed under the stated LAX/CX;
+  - A-Tierability: ready for the merged conditional theorem;
+  - native Lean compilation/kernel verification: pending;
+  - no conditional-formal-closure signal is issued.
+
+The separate objective of deriving LAX-GDMRH from
+LAX-RH01 and the other AHVR/OZI inputs retains WX-01B.
+That secondary objective is not an open endpoint for the
+selected conditional zeta(7) theorem.
+
+Active target: ZETA7_IRRATIONALITY via the merged LAX/CX chain.
 Remaining WX endpoints: 0
 A-Tierability ready
