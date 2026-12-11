@@ -94,6 +94,27 @@ def KGRHStrongCofinal : Prop :=
 def BX10Family : Prop :=
   ∀ k L : ℕ, ∀ H : StrongKGRHSlice k L, KGRHLogDerivativeBridge H
 
+/-- The minimal strong-KGRH cofinal hypothesis needed for zeta(7), namely k=3. -/
+def KGRHStrongCofinalSeven : Prop :=
+  ∀ J : ℕ, 2 ≤ J →
+    ∃ j : ℕ, J ≤ j ∧ Nonempty (StrongKGRHSlice 3 j.factorial)
+
+/-- The minimal differentiated-Euler-product provider family needed for zeta(7). -/
+def BX10SevenFamily : Prop :=
+  ∀ L : ℕ, ∀ H : StrongKGRHSlice 3 L, KGRHLogDerivativeBridge H
+
+/-- The universal KGRH admission supplies its zeta(7) slice. -/
+theorem KGRHStrongCofinal.toSeven
+    (h : KGRHStrongCofinal) : KGRHStrongCofinalSeven := by
+  intro J hJ
+  exact h 3 (by norm_num) J hJ
+
+/-- The universal BX10 provider supplies the zeta(7) slice. -/
+theorem BX10Family.toSeven
+    (h : BX10Family) : BX10SevenFamily := by
+  intro L H
+  exact h 3 L H
+
 /-- The prime progression weight is nonnegative. -/
 theorem progressionPrimeWeight_nonneg (L n : ℕ) :
     0 ≤ progressionPrimeWeight L n := by
