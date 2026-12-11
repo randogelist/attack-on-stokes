@@ -15,7 +15,7 @@ CI contract observed:
 Date: 2026-12-11
 
 TIER: B-Tier, on-paper conditional derivation; selected route is A-Tierable.
-CLASSIFICATION: AX / WX / CX / BX; canonical index in Section 0A and Section 15.
+CLASSIFICATION: LAX / AX / WX / CX / BX; canonical index in Section 0A and Section 15.
 SOURCE STATUS:
   The canonical CX03/KGRH-only Lean candidate is encoded under
   attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE_KGRH/.
@@ -26,6 +26,10 @@ SOURCE STATUS:
   The target defines the actual Mathlib odd-zeta carrier in Spine/Core.lean
   and is independent of the mixed-HVR OddZetaConditional receiver.
   The alternate mixed-HVR Lean source remains separate.
+  The active zeta(7) paper chain now merges LAX-RH01,
+  LAX-GDMRH-7-COFINAL, CX-AHVR01 and CX-AHVRPNT01 to derive
+  KGRHStrongCofinalSeven and then irrationality of zeta(7).
+  The upstream GDMRH-to-StrongKGRH Lean wrapper is not yet encoded.
 EVIDENCE:
   Latest corrected KGRH source commit:
   a39393455beb2ba38c4009444bacb6c09a3206bb.
@@ -67,10 +71,16 @@ EVIDENCE:
   certification, database admission, or publication is claimed.
 PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS remains unchanged.
 
-0A. AX / WX / CX / BX CLASSIFICATION
+0A. LAX / AX / WX / CX / BX CLASSIFICATION
 ======================================================================
 
 CATEGORY CONTRACT
+
+  LAX = Literature Axiom: an explicitly admitted literature-level
+        RH-type assumption. Universal Dedekind RH and the selected
+        Gauss-Directional Montgomery RH are LAX inputs in this project.
+        LAX remains an assumption, not an unconditional theorem. Its
+        precise bibliographic provenance is tracked separately.
 
   AX = A-Tierable within this project.
        A project-local input, carrier, or proof interface with an exact
@@ -82,9 +92,10 @@ CATEGORY CONTRACT
        but with a credible project route and a reasonable expectation of
        closure. A WX item is not yet a complete proof.
 
-  CX = explicitly permitted conjectural input, such as RH or GRH.
-       It may be assumed only as a named, visible theorem hypothesis.
-       It must not be silently promoted to an unconditional result.
+  CX = explicitly permitted project-conjectural input, such as FULL_AHVR
+       or AHVRPNT_UNCONDITIONAL. It may be assumed only as a named, visible
+       theorem hypothesis. It must not be silently promoted to an
+       unconditional result.
 
   BX = a mathematically complete on-paper endpoint awaiting Lean
        verification. BX is stronger than WX: the intended mathematical
@@ -92,8 +103,13 @@ CATEGORY CONTRACT
        alignment, and native verification. If a genuine mathematical gap
        is found during formalization, demote that item to WX.
 
+  LAX and CX are both explicit assumptions, but are different project
+  assumption classes. Do not relabel a LAX as CX or as an AX theorem.
+
 No RX category is used in this dossier. Established literature theorems
-that still await Lean verification are classified BX, not CX.
+that still await Lean verification are classified BX, not CX. A LAX is
+not an established theorem merely because its project label is
+"Literature Axiom".
 
 CLASSIFICATION WARNING
 
