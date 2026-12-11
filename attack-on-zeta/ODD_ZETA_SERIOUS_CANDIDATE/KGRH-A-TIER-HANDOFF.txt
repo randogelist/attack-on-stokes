@@ -354,4 +354,106 @@ The separate objective of deriving GDMRH from Universal Dedekind
 RH and the other AHVR/OZI inputs remains WX-01B. It is not a
 remaining WX for the selected conditional zeta(7) theorem.
 
+
+A-TIER PREFLIGHT — GDMRH MERGED ZETA(7) TARGET
+------------------------------------------------
+
+Active target:
+  ZETA7_GDMRH_CONDITIONAL_PUBLIC
+
+Planned public assumption package:
+  LAX-RH01
+  LAX-GDMRH-7-COFINAL
+  CX-AHVR01
+  CX-AHVRPNT01
+
+Downstream receiver retained:
+  ZETA7_KGRH_CONDITIONAL_PUBLIC
+  (takes KGRHStrongCofinalSeven directly).
+
+Preflight branch:
+  randogelist/attack-on-stokes main
+  observed head: f56498519f416e7e461d56354318c69f0ae12fa0
+  this handoff update is documentation only.
+
+Pinned workflow provider:
+  randogelist/workflows-paradise
+  commit 286f544daf68c3dbb0aba5f3493f105d92157d78
+  CURRENT_STATE.json blob:
+    60726193045188fdad261b1d1afa06be8a2f413a
+  state:
+    lean_host = WSL_LEANER_PENDING_AUTHORIZATION
+    runtime implementation = PENDING_WSL_IMPLEMENTATION
+    deployment = NOT_VERIFIED
+    admission_enabled = false
+    actual_registered_workers = null
+    direct remote assistant endpoint = unavailable
+    netcup dispatch = false
+    GitHub-hosted Lean = forbidden.
+
+Scheduler workflow readback:
+  randogelist/test/main/CI_WORKFLOW.md
+  blob 1405076875f00f02a2cff22c7c058a843a5c484f
+  CI contract:
+  randogelist/test/main/ci/workflow.json
+  blob 6f3aea43b4c8f5bf4d86821d00b7ffe12ac32722
+
+The only scoped ZETA7 migration pilot is worker leaner-e-07.
+Its allowed package is zeta7-migration-bundle and its allowed targets
+are +SelfContainedZeta7:leanArts and the three named
+Zeta7Spine.SeriesIsolation modules. The new merged GDMRH theorem
+target is outside that authorization. The workflow explicitly records
+no direct authenticated assistant endpoint and no polling.
+
+Formal dependency audit:
+  attack-on-zeta/lakefile.toml blob
+    e8846792b1a8012d6b5d69c50d99f0f054f4f86a
+  currently requires NativeMathlib433, IrrationalityOperator and
+  LanglandsAssembly. It does not yet include the TheEndOfRH
+  literal Dedekind-family source or a compiled full-AHVR donor package.
+
+  The exact LAX-RH01 declaration exists in The_end_of_rh as
+  ALL_FIELD_DEDEKIND_RH / RE_DEDEKIND_RH, but that package is not
+  currently a dependency of attack-on-zeta. The full
+  ArithmeticHilbertVectorResolvent signature is present in the
+  A-Tierable-Axioms text register; its donor proof package is not
+  wired into this Lake target.
+
+  Mathlib's Complex.LocallyUniformLimit proves that locally uniform
+  limits of holomorphic functions are holomorphic, but the pinned
+  Mathlib source does not supply Montel compactness. The related
+  IndependentAnchoredHolomorphicLimit and
+  UniversalArtinEulerSeedNormality files are source-prepared /
+  uncompiled and use different vertical-Cauchy or normal-subsequence
+  interfaces; they do not prove the selected GDMRH local-L2
+  normal-family transfer.
+
+A-Tier obstruction:
+  1. No authenticated native E-worker endpoint is available to this
+     assistant, and the provider runtime is not installed/verified.
+  2. Worker 07's migration authorization excludes this theorem target.
+  3. The current Lake package does not yet contain the exact
+     LAX-RH01/FULL_AHVR source dependencies.
+  4. The L2-to-Montel transfer must be formalized without a hidden
+     axiom or a target-equivalent Strong-KGRH premise.
+
+No new Lean target folder, main.lean, Spine module, compiler request,
+worker assignment, build, kernel audit, or publication was created
+or claimed. No local Lean/Lake/kernel execution was attempted.
+No CI/GitHub polling was performed.
+
+Required recovery before resuming A-Tier:
+  - install/authorize and verify the authenticated private native
+    E-worker endpoint for the exact ZETA7_GDMRH_CONDITIONAL target;
+  - authorize an ordinary native worker for this exact target (the
+    zeta7 migration pilot does not cover it);
+  - add/read back the exact RH and AHVR dependency packages;
+  - prepare the L2-to-local-uniform/Montel proof as an ordinary
+    theorem, then register the merged four-input top-level target.
+
+Current evidence:
+  B-Tier merged conditional chain remains closed on paper.
+  A-Tier execution is BLOCKED at preflight.
+  No conditional-formal-closure signal is issued.
+
 END
