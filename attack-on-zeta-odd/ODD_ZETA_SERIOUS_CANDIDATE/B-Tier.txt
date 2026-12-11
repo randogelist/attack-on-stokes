@@ -3658,7 +3658,7 @@ or evidence promotion is claimed for this new target.
 
 Detailed derivation:
   attack-on-zeta-odd/STRONG_KGRH_RH_DERIVATION_B-TIER.txt,
-  Version 1.6, Sections 10.1--10.7.
+  Version 1.7, Sections 10.1--10.9.
 
 The exact finite Fourier vector is
   b_(q,a)(chi)=phi(q)^(-1)
@@ -3746,18 +3746,46 @@ transform. The entrywise AHVR continuation F_m(s) is not
 asserted to remain a positive matrix on Omega, and no positive
 matrix-valued zero-counting measure is inferred.
 
-The exact remaining source map must place the cross-measure's
-Ramanujan shell coordinates into H_2 and prove that the critical
-receiver R W is its centered fractional Mellin transform.
-A uniform bound on that receiver in the unit Gauss direction
-would imply CT(k,L), and then Strong KGRH by the RH transfer
-already recorded in Section 35.
+The principal pole is removed at the measure level by
+  nu^0_(q,a,L)=nu_(q,a,L)-(r_(k,q)(a)/2)dt,
+since integral_0^1 t^((s-3)/2)dt=2/(s-1). The centered
+Mellin transform is exactly
+  integral t^((s-3)/2)dnu^0
+    =g^*(F_m(s)-I/(s-1))e_0.
+
+A paper-closed tail criterion now records the critical exponent.
+If the selected full von Mangoldt partial sums satisfy, uniformly
+in q_j,a_j,
+  A_j(X)-r_j X=O_epsilon(X^(1/2+epsilon)),
+then partial summation gives
+  |nu^0_j([0,t])|=O_epsilon(t^(5/4-epsilon/2)).
+For every compact U subset Re(s)>1/2, Stieltjes integration
+by parts then gives a uniform bound for the centered Mellin
+transform on U. The exponent 5/4 is the threshold because
+Re((3-s)/2)<5/4 exactly on Re(s)>1/2.
+
+This implication is BX-05:
+  CENTERED_MELLIN_TAIL_5_OVER_4_CRITERION.
+
+A dyadic candidate shell vector is
+  c_j^(eta)=2^((5/2-3eta)j)
+      nu^0((2^(-2(j+1)),2^(-2j)]),
+which belongs to ell2(N_0) under a uniform
+O(t^(5/4-eta)) tail bound. This is a candidate log-shell map,
+not yet the frozen OZI H_2 map.
+
+The exact remaining source map must place this centered tail
+sequence into the frozen Ramanujan shell coordinates and prove
+that the critical receiver R W controls it uniformly. A uniform
+bound on that receiver in the unit Gauss direction would imply
+CT(k,L), and then Strong KGRH by the RH transfer in Section 35.
 
 No such source map, boundary estimate, Lean verification,
 native worker result or evidence promotion is claimed.
 
 Closed as BX:
-  BX-04 COMMON_AHVR_MATRIX_MELLIN_REALIZATION.
+  BX-04 COMMON_AHVR_MATRIX_MELLIN_REALIZATION;
+  BX-05 CENTERED_MELLIN_TAIL_5_OVER_4_CRITERION.
 
 Active WX for the RH-derived Strong KGRH target:
   WX-01B OZI_CRITICAL_MELLIN_BOUNDARY_RECEIVER.
