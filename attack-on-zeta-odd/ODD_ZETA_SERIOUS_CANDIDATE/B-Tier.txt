@@ -3646,6 +3646,27 @@ This closes WX-01A as BX-04. It still gives no uniform
 critical-half-plane bound for the centered fractional Mellin
 functional.
 
+A proposed, not-yet-activated conjectural input is now indexed:
+
+  CX-GDMRH(k,L) — GAUSS_DIRECTIONAL_MONTGOMERY_RH.
+
+It supplements Universal Dedekind RH by asserting the uniform
+local L2 bound for the selected Gauss-weighted centered
+cross-character zero-resolvent. It is the exact directional
+Montgomery-type mean-square condition needed for CT(k,L).
+If explicitly adopted, it closes the Strong KGRH analytic
+endpoint conditionally. It is NOT claimed to follow from
+ordinary RH, individual Lindelof bounds, or classical
+Montgomery pair correlation for zeta alone.
+
+A stronger arithmetic alternative is the uniform
+square-root discrepancy for the selected rational additive
+twists; BX-05 converts it to the centered 5/4 tail bound.
+
+Activation is deliberately withheld: the candidate is not
+silently included among standing CX inputs, and WX-01B remains
+active until the user selects it.
+
 A-Tierability for full RH-derived Strong KGRH:
   NOT READY — WX-01B remains active.
 
@@ -3665,7 +3686,7 @@ or evidence promotion is claimed for this new target.
 
 Detailed derivation:
   attack-on-zeta-odd/STRONG_KGRH_RH_DERIVATION_B-TIER.txt,
-  Version 1.8, Sections 10.1--10.9.
+  Version 1.9, Sections 10.1--10.10B.
 
 The exact finite Fourier vector is
   b_(q,a)(chi)=phi(q)^(-1)
