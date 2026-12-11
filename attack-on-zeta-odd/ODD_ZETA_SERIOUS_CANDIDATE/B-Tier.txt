@@ -3507,3 +3507,34 @@ The older normalized-residue proof remains a valid on-paper route,
 but it is no longer the preferred Lean route.
 
 ======================================================================
+
+
+34.3. BX10 ELIMINATED AS AN EXTERNAL PREMISE
+
+Further formalization reduction:
+Mathlib's existing LSeries derivative theorem
+
+  LSeries_hasDerivAt
+
+applied to the bounded Euler coefficient
+  f_(k,L)(n) = 1_{n prime, n=1 mod L} exp(2*pi*i*z_k*Q_k(n))
+
+gives the differentiated Euler-product identity directly on Re(s)>1.
+The coefficient has norm at most one, so its absolute-convergence
+abscissa is at most one. The derivative theorem therefore applies on
+the entire required half-plane Re(s)>1.
+
+For the positive real prime series, the existing
+LSeriesSummable_vonMangoldt theorem, followed by residue-class and
+prime indicators, gives summability for every sigma>1. This supplies
+the finite-sum comparison used in the divergence contradiction.
+
+Consequently the KGRH-only public Lean theorem no longer needs an
+external BX10Family parameter. Its only explicit conjectural input is
+CX03. The derivative identity and real-series convergence are proved
+inside the target from existing Mathlib theorems.
+
+Evidence status: source prepared and statically read back; no Lean/Lake
+or kernel execution is claimed. Native verification remains pending.
+
+======================================================================
