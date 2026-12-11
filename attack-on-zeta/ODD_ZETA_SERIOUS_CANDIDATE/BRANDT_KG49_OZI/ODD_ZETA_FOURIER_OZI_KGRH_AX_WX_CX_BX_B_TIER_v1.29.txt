@@ -12378,3 +12378,95 @@ Status:
 
 END SECTION 57 — BRANDT / KG49 / KGRH / OZI
 ======================================================================
+======================================================================
+60. MINIMAL PHASE CHART — KG49 INVERSE KINGS INTO BRANDT
+======================================================================
+
+60.0 CORRECTION / SIMPLIFICATION
+--------------------------------
+
+The adjacent-degree phase frame is valid but uses more coordinates
+than necessary. The minimal two-coordinate frame is
+
+    v_P(p)=(chi_P(p),1)^T,
+    v_j(p)=(chi_j(p),1)^T.
+
+Then
+
+    det[v_P(p),v_j(p)]=chi_P(p)-chi_j(p),
+
+and the Brandt Gram identity is
+
+    det Gram(Jv_P,Jv_j)
+      =det(J*J)|exp(2*pi*iQ_j(p)Z_k)-1|^2.
+
+The constant second coordinate is the common anchor. This is
+the minimal rank-two realization of KG50 in the finite Brandt
+module.
+
+----------------------------------------------------------------------
+60.1 KG49 PHASE JET TO BRANDT GRAM
+----------------------------------------------------------------------
+
+If the prime-resolved PLUS phase exponent is polynomial in the
+KINGS code variables with known bidegree, KG49 reconstructs its
+zero-code value by integer finite-difference powers. If the
+zero-code exponent is Q_j(p)P, multiplication by the inverse
+seed phase yields exp(2*pi*iQ_j(p)Z_k).
+
+Applying the fixed Brandt embedding J gives
+
+    ------------------------------------------------------------
+    BX-OS18-AY:
+      det Gram(Jv_P,Jv_j)
+        =det(J*J)|exp(2*pi*iQ_j(p)Z_k)-1|^2.
+    ------------------------------------------------------------
+
+This is conditional on actual polynomiality, common p,L
+indexing, and common normalization. It does not assert that
+the analytic PLUS receiver is already constructed.
+
+----------------------------------------------------------------------
+60.2 HEIGHT / DENOMINATOR LEDGER
+----------------------------------------------------------------------
+
+Track separately:
+
+    q_n^tot:
+        denominator and normalization clearing factor;
+
+    H_n^phase:
+        total absolute integer phase exponent;
+
+    H_n^prime:
+        height of Q_j(p_n);
+
+    C_n^analytic:
+        conductor and explicit-formula cost.
+
+The qualitative irrationality contradiction requires
+
+    q_n^tot 4^(-n)->0.
+
+The analytic KGRH estimate must additionally absorb the phase
+height and conductor cost. Do not conflate denominator cost
+with coefficient height.
+
+----------------------------------------------------------------------
+60.3 AGGREGATION ORDER
+----------------------------------------------------------------------
+
+The valid order is:
+    1. construct code-sampled phase characters for each p,L;
+    2. apply the multiplicative inverse-KINGS product;
+    3. multiply by conjugate(chi_j(p)) pointwise;
+    4. form (chi_P,1) and (chi_j,1);
+    5. apply J and take the exterior-square Gram;
+    6. assemble the prime-indexed direct sum;
+    7. only then aggregate over p.
+
+KG53 forbids replacing this by a quotient of already-aggregated
+Dirichlet series or logarithmic derivatives.
+
+END SECTION 60 — MINIMAL KG49 / BRANDT PHASE FRAME
+======================================================================
