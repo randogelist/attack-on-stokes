@@ -51,10 +51,19 @@ Scope distinction:
     That weaker modulus scope is not the full KGRH_STRONG_ALL target.
 
 Evidence labels:
+  LAX = Literature Axiom: an explicitly admitted literature-level
+        RH-type assumption; it is not an unconditional theorem.
+  CX = a conjectural or project-admitted input, stated exactly.
+       LAX is a distinguished CX subclass.
   AX = paper-closed theorem/identity within the admitted input scope.
-  CX = an existing named conjectural/RH-type admission, stated exactly.
   WX = the remaining research endpoint.
   BX = paper-closed formal endpoint awaiting native Lean verification.
+
+For this target:
+  LAX-RH01 = AX_UNIVERSAL_DEDEKIND_RH.
+  LAX-GDMRH-ALL = GAUSS_DIRECTIONAL_MONTGOMERY_RH for every
+                  required (k,L).
+Legacy identifiers CX-RH01 and CX-GDMRH-ALL remain aliases.
 
 No Lean compilation, worker assignment, kernel verification, final
 certification, database admission or publication is claimed here.
@@ -63,7 +72,7 @@ certification, database admission or publication is claimed here.
 1. EXISTING INPUT REGISTER AND EXACT SCOPE
 ======================================================================
 
-CX-RH01  AX_UNIVERSAL_DEDEKIND_RH
+LAX-RH01 (legacy CX-RH01)  AX_UNIVERSAL_DEDEKIND_RH
 
   For every number field K, every nontrivial zero of zeta_K(s)
   lies on Re(s)=1/2.
@@ -1408,9 +1417,9 @@ where primitive inducing characters, imprimitive Euler factors,
 archimedean terms, prime-power terms and the principal pole are
 handled with the exact normalizations fixed in §§4 and 10.6A.
 
-The proposed CX is:
+The selected Literature Axiom is:
 
-  CX-GDMRH(k,L):
+  LAX-GDMRH(k,L) (legacy alias CX-GDMRH(k,L)):
     For every relatively compact open U subset Omega,
 
       sup_j integral_U |R_j(s)|^2 dA(s)
@@ -1420,8 +1429,8 @@ The equivalent full centered KINGS expression may be used, with
 the uniformly controlled corrections from §10.6A.4 included.
 
 Interpretation:
-  - CX-RH01 places every constituent Dirichlet zero on Re(s)=1/2.
-  - CX-GDMRH adds the missing uniform cross-character correlation
+  - LAX-RH01 places every constituent Dirichlet zero on Re(s)=1/2.
+  - LAX-GDMRH adds the missing uniform cross-character correlation
     estimate in the one selected Gauss direction.
   - It is a Montgomery-type pair-correlation/mean-square
     strengthening, not merely another zero-location assertion.
@@ -1431,17 +1440,17 @@ Interpretation:
     uniformity over different k,L is required.
 
 Exact role:
-  CX-GDMRH(k,L) is precisely the local L2 form of CT(k,L).
+  LAX-GDMRH(k,L) is precisely the local L2 form of CT(k,L).
   The subharmonic mean-value inequality upgrades it to local
   boundedness on compact subsets of Omega. Together with the
   centered correction identity and the existing AHVR transfer,
 
-    CX-RH01 + CX-AHVR01 + CX-AHVRPNT01
-      + CX-GDMRH(k,L)
+    LAX-RH01 + CX-AHVR01 + CX-AHVRPNT01
+      + LAX-GDMRH(k,L)
         ==> CT(k,L)
         ==> KGRH_STRONG(k,L).
 
-For every k,L, the corresponding family of CX-GDMRH(k,L)
+For every k,L, the corresponding family of LAX-GDMRH(k,L)
 admissions yields KGRH_STRONG_ALL conditionally.
 
 Important distinction:
@@ -1478,7 +1487,7 @@ claimed to follow from ordinary GRH.
 
 The following inputs alone do not close WX-01B:
 
-  1. Universal Dedekind RH / GRH: zero location only.
+  1. LAX-RH01 (Universal Dedekind RH) / GRH: zero location only.
   2. Individual Lindelof bounds for each L(s,chi): they do not
      control the selected Gauss-weighted cross-character sum.
   3. Classical Montgomery pair correlation for zeta alone:
@@ -1495,7 +1504,8 @@ Selection / activation status:
   The user classifies GDMRH as a Literature Axiom, alongside
   Universal Dedekind RH. Its canonical label is LAX-GDMRH-ALL;
   CX-GDMRH-ALL is retained as a compatibility alias in older
-  endpoint references.
+  endpoint references. This is the selected assumption package,
+  not a theorem derived in this dossier.
 
   For the direct conditional Strong-KGRH theorem, admitting
   LAX-GDMRH-ALL bypasses WX-01B.
@@ -1638,7 +1648,17 @@ merely because the former is admitted.
     Artin-Schreier / Weil finite-field bound.
 
 No Literature Axiom or CX is promoted to an unconditional
-theorem by this register. The selected GDMRH route is a
-conditional closure plan. The independent derivation of GDMRH
-from the other admissions remains open unless separately closed
-on paper.
+theorem by this register.
+
+Active target: direct conditional KGRH_STRONG_ALL under
+LAX-RH01 + LAX-GDMRH-ALL + CX-AHVR01 + CX-AHVRPNT01.
+For this conditional target, WX-01B is bypassed by the selected
+LAX-GDMRH input. The paper-level implication is A-Tierability
+ready; native Lean formalization and verification remain pending.
+
+Separate secondary target: derive LAX-GDMRH from LAX-RH01 and
+the other AHVR/OZI inputs. WX-01B remains active for that
+stronger derivation target.
+
+Remaining WX endpoints: 0
+A-Tierability ready
