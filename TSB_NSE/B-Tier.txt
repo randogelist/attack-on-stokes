@@ -1,5 +1,5 @@
 TSB_NSE | THERMODYNAMIC SPECTRAL BUDGET
-B-Tier mathematical dossier | Revision 02 | 2026-12-11
+B-Tier mathematical dossier | Revision 03 | 2026-12-11
 Branch: main
 Scope: unforced, mean-zero, smooth incompressible NSE on the unit T^3.
 Classification: CONJECTURAL ROOT + DERIVED ANALYTICAL EQUIVALENCES.
@@ -1582,5 +1582,486 @@ and dissipation-wavenumber regularity criteria have related themes.
 The root TSB, universal regularity, and fixed-law MMSM closure are OPEN.
 No Lean/Lake/kernel execution, provider-pin change, worker assignment,
 new branch or project-goal change has taken place.
+
+======================================================================
+16. REVISION 03: SPECTRAL PARTICIPATION AND SIGNED ENTROPY
+======================================================================
+
+Revision basis: b906dd7df4c578a05f2ae5c30599c30335d862ef.
+Retain TSB01-TSB45, the frozen TSB conjecture, the original datum,
+viscosity, equation, and canonical Galerkin system. This addendum
+separates Fourier population, signed transfer efficiency, and the
+phase law of an actual evolving probability ensemble. These are
+different mathematical objects. The new phase averaging estimates
+are unconditional finite Fourier algebra; their application to an
+actual unforced ensemble requires a separate hypothesis.
+Project goal MMSM_ALL_DIMENSIONS_BOTH_DOMAINS remains unchanged.
+Provider patch notes reread, NOTE-0051 remains applicable. No pin change.
+All results below are on-paper, not native Lean verification.
+
+TSB46 | RENYI_EFFECTIVE_SPECTRAL_POPULATION | EXACT
+
+Use the adaptive dyadic radius R_N from TSB40. At a fixed time define
+
+  X=||u_N||_(1/2)^2, Y=||u_N||_(3/2)^2,
+  D=||u_N||_1^2,
+  D_lo=sum_(0<kappa_k<=R_N) kappa_k^2 |u_hat_N(k)|^2,
+  S_lo=sum_(0<kappa_k<=R_N) kappa_k |u_hat_N(k)|.
+
+Define n_eff=S_lo^2/D_lo if D_lo>0, and n_eff=0 otherwise.
+If D_lo>0, the low-band probability distribution
+
+  q_k^lo=kappa_k^2 |u_hat_N(k)|^2/D_lo
+
+has Renyi entropy of order 1/2
+
+  H_half(q^lo)=2 log(sum_(kappa<=R_N) sqrt(q_k^lo)).
+
+Consequently
+
+  n_eff=exp(H_half(q^lo)),  S_lo=sqrt(D_lo*n_eff).           (16.1)
+
+At zero D_lo use the count-zero convention rather than an entropy
+of an undefined probability. The full symmetric Fourier lattice
+is used, in the same normalization as TSB01.
+Cauchy-Schwarz gives 1<=n_eff<=number of nonzero low-band modes
+when D_lo>0. Lattice counting gives n_eff<=C R_N^3 on the active
+set. If R_N=1, there are no low modes, and n_eff=S_lo=D_lo=0.
+This is a Fourier population, not a count of physical-space eddies.
+It is an instantaneous Renyi entropy of gradient allocation, not
+the cumulative Shannon entropy in TSB04. No identification of
+these two entropies is assumed.
+
+TSB47 | SIGNED_PARTICIPATION_OSGOOD_EQUIVALENCE | B-TIER EQUIV
+
+Let w=P_(kappa>R_N)u_N, P_hi=P_c(w), P_lo=P_c(u_N)-P_hi,
+with the notation of TSB31 and TSB41. Define forward-transfer
+efficiency and effective signed population by
+
+  chi=[P_lo]_+/(C_tri*X*S_lo) if X*S_lo>0, otherwise chi=0,
+  n_forward=chi^2*n_eff.
+
+Here C_tri is one fixed constant in (14.2), enlarged if needed.
+That inequality gives 0<=chi<=1, including the zero convention.
+Thus n_forward>=0 and n_forward<=n_eff. It measures the positive
+net low-involving critical transfer, not all nonlinear work.
+Equivalently, if X*D_lo>0,
+
+  n_forward=[P_lo]_+^2/(C_tri^2*X^2*D_lo),
+
+and it is zero otherwise. The phase-dependent multiplier chi
+contains sign, polarization, amplitude and phase cancellations;
+it is not a pure phase observable.
+
+The high-band absorption at R_N gives the pointwise estimate
+
+  X'+nu*Y <= 2[P_lo]_+
+           = 2 C_tri X sqrt(D_lo*n_forward).              (16.2)
+
+No derivative of the adaptive radius is involved.
+
+Fix a continuous nondecreasing omega:[1,infinity)->(0,infinity)
+with integral_1^infinity dz/(z*omega(z))=infinity.
+Set Z=1+X/nu^2, and for each N define
+
+  B_forward,N^omega(S)
+    = integral_0^S n_forward(t)/omega(Z(t))^2 dt,
+
+where S may be infinity. Let B_forward^omega(S) be the supremum
+over N. All integrands are Borel with the stated zero conventions:
+the adaptive radius is measurable and the finite-dimensional
+expressions are continuous on each fixed-radius cell.
+
+Put J(z)=integral_1^z dv/(v*omega(v)). From (16.2),
+
+  d/dt J(Z(t))
+    <= 2 C_tri sqrt(D_lo*n_forward)/omega(Z).
+
+Cauchy-Schwarz and the energy budget give, on any [0,S],
+
+  integral_0^S sqrt(D_lo*n_forward)/omega(Z) dt
+    <= sqrt(H_0/nu)*sqrt(B_forward,N^omega(S)).            (16.3)
+
+In particular, for a uniform finite B budget,
+
+  J(Z(t)) <= J(1+||a||_(1/2)^2/nu^2)
+                 + 2 C_tri sqrt(H_0 B/nu),  t<=S.
+
+Since J is increasing and unbounded, this supplies a uniform
+Z_max. Then
+  integral_0^S sqrt(D_lo*n_forward)dt
+       <= omega(Z_max)*sqrt(H_0 B/nu).
+
+An integrating factor in (16.2) yields
+
+  sup_N integral_0^S Y(t)dt
+    <= ||a||_(1/2)^2/nu *
+       exp(2 C_tri omega(Z_max)*sqrt(H_0 B/nu)).           (16.4)
+
+This gives ACT_S and native continuation by TSB13.
+
+Conversely, a globally smooth solution gives a cutoff-uniform
+H^3 bound M_3 by TSB15. Thus R_N<=R_* finite uniformly and
+n_forward<=n_eff<=C R_*^3. Off {R_N>1}, n_forward=0.
+The active-time bound of TSB43 gives
+  sup_N |{R_N>1}| <= H_0/(nu*delta_nu^2).
+Consequently B_forward^omega(infinity) is finite.
+For a closed finite regular interval the same converse follows
+from the finite-horizon H^3 bound.
+
+Exact per-datum classification:
+
+  T_max^nu(a)>S
+      <=> B_forward^omega(S)<infinity (finite S),
+
+  T_max^nu(a)=infinity
+      <=> B_forward^omega(infinity)<infinity
+      <=> TSB(a,nu,beta) for any fixed beta>0.
+
+The corresponding unsigned population budget with n_eff in place
+of n_forward is also sufficient, and is finite under global
+regularity. The signed version allows large populations if their
+forward work cancels. The theorem does not prove a universal
+finite budget. At a=0 all quantities vanish.
+
+TSB48 | SCALE_CLOCK_RENYI_ADMISSION | B-TIER EQUIV
+
+Introduce the finite active clock
+
+  d tau_N(t)=R_N(t)*1_(R_N(t)>1)dt.
+
+By TSB43, tau_N(infinity)<=B_scale=2 H_0/(nu delta_nu^2).
+On the active set define
+
+  V_N(t)=n_forward(t)/(R_N(t)*omega(Z(t))^2).
+
+Set V_N=0 off the active set. Then
+
+  B_forward,N^omega(S)=integral_0^S V_N(t)d tau_N(t).
+
+Thus TSB is equivalent to a uniform finite first moment of V_N
+under the finite scale clocks. The pointwise law V_N<=C is
+sufficient, and conversely holds for already global data by the
+uniform M_3 estimate. This law can be weakened to any uniform
+integrated bound, as in TSB47. It is not necessary to control
+the entire pointwise strain by an absolute constant.
+
+If chi>0 and D_lo>0, the pointwise law is the logarithmic inequality
+
+  H_half(q^lo)+2 log chi
+        <= log R_N+2 log omega(Z)+log C.
+
+This is a thermodynamic population/forward-transfer condition.
+The case chi=0 is automatically admitted. No log is taken at zero.
+For omega(z)=1+log z it permits a logarithmically enlarged
+population or, alternatively, stronger signed cancellation.
+
+The old strain-per-scale law TSB44 and this population law are
+alternative sufficient estimates, not pointwise logical
+equivalences. Their all-time finiteness formulations are
+equivalent via native regularity. The finite clock is already
+proved; bounded or integrable V_N remains an open provider.
+
+TSB49 | FOURIER_DIMENSION_BOUNDARY_AND_STATIC_OBSTRUCTION | EXACT
+
+If n_eff<=C R_N^d on the active set, it suffices to have
+
+  chi<=C' R_N^((1-d)/2)*omega(Z).
+
+In particular, linear population requires no extra decay of
+chi, whereas a full-dimensional population of order R_N^3
+requires chi of order R_N^(-1)*omega(Z) in this pointwise
+sufficient law. This is a Fourier-mode participation exponent.
+Do not identify it with a physical-space intermittency dimension.
+
+The energy bounds alone cannot force linear Fourier population.
+For a large dyadic R choose the symmetric lattice shell
+  J_R={k: 3R/4<=kappa_k<=R}.
+Its cardinality m_R is comparable to R^3 by elementary lattice
+volume estimates. Take a unit real polarization v_k perpendicular
+to k with v_-k=v_k, and set u_hat(k)=c_R v_k on J_R, zero outside,
+where c_R=2 delta_nu/(sum_(k in J_R) kappa_k)^(1/2).
+These are real smooth solenoidal fields in a large enough cutoff.
+
+Then
+  X=4 delta_nu^2,
+  R_ad=R (the preceding dyadic high-band norm is 2 delta_nu),
+  H comparable to delta_nu^2/R,
+  D_lo comparable to delta_nu^2 R,
+  S_lo comparable to delta_nu R^2,
+  n_eff comparable to R^3.
+
+A fixed lowest-band transverse mode may be added with its amplitude
+adjusted so that kinetic energy is a prescribed positive H_* for
+all sufficiently large R. Its support is below R/2; it does not
+change R_ad, and all critical norms remain bounded uniformly.
+The orders for D_lo, S_lo and n_eff are unchanged. Thus even a
+fixed kinetic-energy value and a uniform bound on the critical
+norm cannot imply a rank-uniform instantaneous unsigned bound
+n_eff <= C R_ad*omega(Z)^2 from those quantities alone.
+
+These fields are static admissible snapshots, not a single
+trajectory from a fixed datum or a violation of TSB. Their signed
+transfer efficiency has not been lower-bounded; the construction
+specifically explains the need for cancellation or an additional
+occupation estimate.
+
+For related literature on adaptive low modes and dissipation
+wavenumbers (different definitions and criteria), see Cheskidov
+and Shvydkoy, A unified approach to regularity problems for the
+3D Navier-Stokes and Euler equations: the use of Kolmogorov's
+dissipation range, https://arxiv.org/abs/1102.1944.
+No novelty or superiority claim is made for the present
+Fourier-participation criterion.
+
+======================================================================
+17. PHASE AVERAGING AND THE FIXED-LAW RECEIVER
+======================================================================
+
+TSB50 | HAAR_PHASE_TRIAD_VARIANCE | EXACT FINITE FOURIER ALGEBRA
+
+Fix a real, solenoidal finite-mode field u. Choose one representative
+from every conjugate pair {k,-k} in K_N and take independent Haar
+angles theta_k on those representatives; theta_-k=-theta_k.
+The action U_theta multiplies the full vector u_hat(k) by
+exp(i theta_k). It preserves reality, incompressibility, all
+modal powers, the polarization orbit, X, D_lo, S_lo, n_eff and R_ad.
+Zero modes cause no difficulty; the phase action on them is trivial.
+
+Use the symmetrized closed-triad expansion (14.1) restricted to
+triads with at least one frequency <=R_ad.
+Its phase character for (a,b,c) is
+  exp(i(theta_a+theta_b+theta_c)).
+A collinear triad has zero multiplier because the advecting
+polarization is perpendicular to its own frequency. Any closed
+nonzero triad with repeated conjugate-pair representative is
+collinear or contains a zero frequency, so the surviving terms
+use three distinct phase coordinates. Their characters are
+nonconstant, and their Haar mean is zero.
+
+Group terms by their character. The signed representative list
+identifies the unordered triple, hence at most six ordered
+permutations can produce one such character. The opposite triple
+gives the conjugate character. Taking the real part does not
+increase the L^2 phase norm. Parseval and finite Cauchy-Schwarz
+therefore bound the phase variance by a universal constant times
+
+  sum_(a+b+c=0, min kappa<=R_ad)
+       kappa_min^2 |u_hat(min_mode)|^2
+       * kappa_mid |u_hat(mid_mode)|^2
+       * kappa_max |u_hat(max_mode)|^2.
+
+Here the multiplier estimate is exactly TSB41; ties may be
+overcounted by the three possible choices for the smallest mode.
+For fixed smallest ell, the sum of the last two factors over
+b+c=-ell is at most X^2, since it is one nonnegative convolution
+entry and both full sequences sum to X. Summing the first factor
+over ell in the low band gives D_lo.
+
+Thus the exact mean and cutoff-independent variance bound are
+
+  integral_theta P_lo(U_theta u) dtheta = 0,
+  integral_theta |P_lo(U_theta u)|^2 dtheta
+                  <= C_var D_lo X^2.                    (17.1)
+
+For X D_lo>0, divide the second bound by C_tri^2 X^2 D_lo.
+If X D_lo=0 the signed population is zero by convention.
+Consequently
+
+  integral_theta n_forward(U_theta u) dtheta
+        <= K_var * 1_(R_ad>1),                           (17.2)
+
+where K_var=C_var/C_tri^2 is a universal finite constant.
+This establishes bounded effective positive-transfer population
+under Haar phase averaging, without reducing the actual Fourier
+population. This is an algebraic phase-ensemble theorem for
+each fixed field, independent of global regularity, OZI and
+the existence of any hypothetical singular seed.
+
+TSB51 | OZI_REALIZATION_OF_PHASE_AVERAGES | CONDITIONAL EXACT
+
+For the finitely many conjugate-pair representatives of K_N,
+assign distinct OZI coordinates C_j(p) and phases
+theta_j(p)=2*pi*C_j(p). Under OZI the finite coordinate array is
+joint Haar-equidistributed along primes: approximate C_j(p) by
+p^j zeta(2j+1) mod 1 using the Euler-product remainder and
+apply polynomial equidistribution to every nonzero integer
+character, whose leading coefficient is irrational.
+Thus the Haar averages (17.1) and (17.2) may equivalently be
+computed as normalized prime limits for a fixed u,N.
+The integrands are continuous in phases: the radius, critical
+energy and low-band denominator are constant on the orbit;
+when the denominator is zero the integrand is identically zero.
+
+The phase torus here preserves the same quadratic spectral
+data as the FDSN phase action. Applying arbitrary phases to a
+physical trajectory generally introduces a residual force.
+The arithmetic average neither asserts that u_N itself has
+random independent phases, nor establishes that any deformed
+trajectory solves the original unforced NSE.
+OZI is optional for (17.1) and (17.2); elementary Haar
+integration already proves the variance estimate.
+
+TSB52 | FINITE_MEAN_PHASE_POPULATION_PROVIDER | CONDITIONAL RECEIVER
+
+Let P be a prescribed probability law on X, fixed before
+viscosity, horizon, or budget. Assume the canonical Galerkin
+solutions are formed from the actual projected random datum,
+with E_P H_0<infinity. No new law is selected by this result.
+
+An explicit sufficient statistical hypothesis, for fixed nu>0,
+is that there exists K<infinity independent of N,t such that
+
+  E_P n_forward(u_N(t;a))
+    <= K E_P [integral_theta n_forward(U_theta u_N(t;a)) dtheta]
+                   for all N,t.                         (17.3)
+
+For example, conditional domination of the actual phase law by
+K times Haar measure, after conditioning on the phase-orbit
+invariants, implies (17.3). Only the displayed single-observable
+inequality is needed. It can be further weakened to an integrated
+bound E_P B_forward,N^1(infinity)<=K_* uniform in N.
+
+Neither initial Haar phases, Gaussian initial data, OZI, nor
+FDSN by itself establishes (17.3) along the nonlinear evolution.
+It is a new proposed phase-mixing provider, not a consequence
+of the algebraic averaging theorem.
+
+By (17.2), (17.3), Tonelli and TSB43,
+
+  sup_N E_P B_forward,N^1(infinity)
+      <= K K_var E_P H_0/(nu*delta_nu^2) < infinity.       (17.4)
+
+Here the superscript 1 denotes omega identically 1.
+The active-time bound uses R_N>=2 on the active set; it is
+valid for every datum and cutoff. All terms are nonnegative,
+so no exchange of conditional, infinite-time or Galerkin
+limits is required to prove (17.4).
+
+TSB53 | PHASE_MIXING_TO_PHYSICAL_PROBABILITY_ONE | RECEIVER
+
+Assume (17.4), or directly the same uniform expectation bound
+on B_forward,N^1. Define
+  A_N(a)=integral_0^infinity Y_N(t;a)dt,
+  X0(a)=||a||_(1/2)^2.
+
+Equation (16.4) for a single cutoff and omega=1 gives
+
+  A_N(a)<= X0(a)/nu *
+      exp(2 C_tri sqrt(H_0(a) B_forward,N^1(a)/nu)).       (17.5)
+
+This produces uniform tightness of A_N under P without requiring
+an exponential moment. Given epsilon>0, choose L finite with
+P(H_0+X0>L)<epsilon/2 (these quantities are finite on X).
+Markov's inequality and (17.4) give L' finite with
+sup_N P(B_forward,N^1>L')<epsilon/2.
+On the complement of both events, (17.5) gives A_N bounded by
+the deterministic budget (L/nu) exp(2 C_tri sqrt(L L'/nu)).
+Therefore
+  lim_(M->infinity) sup_N P(A_N>M)=0.
+
+For an actual datum with finite maximal lifespan T, preterminal
+Galerkin convergence and the H^1 continuation estimate imply
+  liminf_(N->infinity) A_N(a)=infinity.
+Indeed the actual integral of Y over [0,T) is infinite; any
+finite lower target is exceeded on some compact [0,S], S<T,
+and thus eventually exceeded by A_N.
+The event of finite lifespan is measurable by TSB20,29 and the
+countable finite-horizon characterization.
+
+For each M>0 that event lies inside the eventual exceedance
+event liminf_N {A_N>M}. Fatou for its indicator then gives
+
+  P(T_max^nu<infinity)<=liminf_N P(A_N>M)
+                       <=sup_N P(A_N>M).
+
+Sending M to infinity proves physical regularity with probability
+one under the original prescribed law. This argument requires
+uniform tightness of the INDIVIDUAL cutoff actions, not a
+uniform expectation of their supremum. It avoids an unjustified
+exchange of supremum and expectation. All estimates are also
+available with a fixed finite horizon and the corresponding
+finite-horizon statistical provider.
+
+This is a conditional T^3 physical zero-defect route. To connect
+it to the frozen all-cell MMSM target still requires the exact
+native measured-core identification, selected GGH soundness,
+measurability, a null regular-to-selected representation gap,
+and separate providers in other dimensions/domains.
+The exceptional null set may depend on viscosity. No common
+null event across all real viscosities is claimed.
+Hypothesis (17.3) is open and is not supplied by the preceding
+Haar calculation.
+
+TSB54 | HIGH_SCALE_CONCENTRATION_NECESSITY | EXACT CONSEQUENCE
+
+Suppose a fixed datum is not globally regular. By TSB47, for
+every prescribed admissible omega,
+
+  sup_N integral V_N d tau_N = infinity.
+
+For every fixed finite scale K, the portion with R_N<=K is
+uniformly finite: n_forward<=C K^3, omega>=omega(1)>0,
+and active time is uniformly bounded by TSB43.
+For every fixed M>=0 the portion with V_N<=M is uniformly
+bounded by M*B_scale. It follows that for each fixed K,M,
+
+  sup_N integral_(R_N>K, V_N>M) V_N d tau_N = infinity.
+
+This is a necessary spectral concentration signature of a
+hypothetical counterexample: its positive weighted population
+must escape to arbitrarily high adaptive scales and arbitrarily
+large normalized transfer values, even though the total
+scale-clock mass is finite. It does not show existence of such
+data. It gives a precise target for a fixed-law tightness or
+uniform-integrability estimate.
+
+======================================================================
+18. REVISION 03 INDEX AND STATUS
+======================================================================
+
+ID       Endpoint                                      Classification
+TSB46    RENYI_EFFECTIVE_SPECTRAL_POPULATION             exact
+TSB47    SIGNED_PARTICIPATION_OSGOOD_EQUIVALENCE         B-Tier equiv
+TSB48    SCALE_CLOCK_RENYI_ADMISSION                    B-Tier equiv
+TSB49    FOURIER_DIMENSION_BOUNDARY_AND_STATIC_OBSTRUCTION exact
+TSB50    HAAR_PHASE_TRIAD_VARIANCE                      unconditional algebra
+TSB51    OZI_REALIZATION_OF_PHASE_AVERAGES                conditional exact
+TSB52    FINITE_MEAN_PHASE_POPULATION_PROVIDER           conditional receiver
+TSB53    PHASE_MIXING_TO_PHYSICAL_PROBABILITY_ONE        conditional receiver
+TSB54    HIGH_SCALE_CONCENTRATION_NECESSITY              exact consequence
+
+Principal new construction:
+  TSB41,43 -> TSB46,47,48 -> TSB13,18,19.
+  TSB41 + Haar characters -> TSB50.
+  TSB50 + open actual phase law (17.3) -> TSB52,53.
+  Optional OZI -> arithmetic representation of TSB50 only.
+
+Two research routes remain distinct:
+  POINTWISE: establish uniform signed-population finiteness
+      B_forward^omega(infinity) for every fixed datum.
+  FIXED-LAW: establish tightness of the individual normalized
+      population budgets for the actual canonical family, e.g.
+      via (17.3) or (17.4) under the unchanged prescribed law.
+
+The second route does not need universal pointwise closure, and
+its physical probability-one conclusion does not identify the
+selected native GGH trace image without the separate interfaces.
+
+Suggested later B-Tier to native microgoals:
+  M1: prove the finite phase character grouping, six-permutation
+      multiplicity and signed-population variance estimate.
+  M2: prove the adaptive clock and Osgood/Cauchy-Schwarz receiver
+      including zero conventions and the actual continuation adapter.
+  M3: prove the measurable tightness-to-zero-defect receiver,
+      retaining the statistical provider as a separate hypothesis.
+
+The Haar variance theorem is a credible standalone formalization
+candidate. The actual phase-mixing estimate and the all-data
+population bound remain open. No implication from ordinary physical
+entropy, OZI, or FDSN to unforced global smoothness has been closed.
+No literature novelty claim. No new files besides this dossier,
+no native worker assignment, no compilation, no evidence promotion,
+no branch change and no change of the frozen project goal.
 
 END OF B-TIER DOSSIER
