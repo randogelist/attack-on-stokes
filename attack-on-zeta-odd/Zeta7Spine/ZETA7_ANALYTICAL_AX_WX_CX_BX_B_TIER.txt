@@ -1,0 +1,890 @@
+ZETA7_ANALYTICAL_AX_WX_CX_BX_CLASSIFICATION
+B-TIER INPUT AND ENDPOINT DOSSIER
+Version: 1.0
+Date: 2026-12-11
+Repository: randogelist/attack-on-stokes
+Branch: main
+Inspected project head: 90376f90f6ddbda642118f9cfcd82c89647502d7
+Observed workflow provider: randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+Provider pin adoption: unchanged
+Scope: zeta(7) analytic closure, GP/quaternionic support, mixed HVR circle,
+       primitive-content route, and formal receiver inventory.
+Parent PROJECT_GOAL: unchanged.
+Evidence class: B-Tier source/research classification.
+No Lean/Lake/kernel execution, worker assignment, CI polling, hashing,
+final certification, database admission, or proof-evidence promotion
+was performed for this dossier.
+
+PRIMARY TARGET
+
+  ZETA7_IRRATIONALITY:
+    Irrational((riemannZeta (7 : Complex)).re)
+
+CANONICAL EXISTING ENDPOINTS
+
+  ZetaOdd.HVR_GP_AHVRPNT_ZETA7_IRRATIONALITY
+    (paper-level mixed-circle conditional theorem in attack-on-zeta-odd/B-Tier.txt)
+
+  Zeta7Spine.RecoveryClosureBridge.zeta7_irrational_of_constructed_moment_recovery
+    (stronger actual-moment conditional Lean receiver, source prepared)
+
+  Zeta7Spine.ZetaSevenBridge.zeta7_irrational_of_cofinal_square_budgets
+    (cofinal square-budget Lean receiver, source prepared)
+
+
+0. CLASSIFICATION CONTRACT
+
+The four labels are project workflow classifications. They are not four
+different logical kinds of theorem and must not be conflated.
+
+AX — A-TIERABLE WITHIN THE PROJECT
+  Exact mathematical input, identity, estimate, or already available
+  project theorem whose derivation is sufficiently specified to be
+  assembled as an A-Tier input. AX does not mean "axiom", does not mean
+  Lean-verified, and does not by itself close zeta(7). If an AX lemma is
+  conditional on GRH, the GRH assumption is separately listed under CX.
+
+WX — WORK INPUT / EXPECTED CLOSURE
+  A specific missing analytic or arithmetic theorem with an identified
+  target, interface, and plausible derivation route. It still needs
+  mathematical work. WX is not an allowed axiom and cannot be silently
+  assumed in a strict proof.
+
+CX — CONJECTURAL INPUT EXPLICITLY ADMITTED
+  A conjectural hypothesis that may be used only when named explicitly
+  in a conditional theorem. Examples include Dirichlet GRH, universal
+  Dedekind RH, KGRH, and the project's named RE_ZETA7 research assumptions.
+  Using CX makes the resulting closure conditional. CX is not a theorem
+  proved by this dossier.
+
+BX — FORMAL ENDPOINT AWAITING LEAN VERIFICATION
+  An exact theorem endpoint with a fixed statement and a proof body or
+  formal receiver already present in the repository source, but without
+  matching native Lean verification evidence. BX is stronger than WX in
+  theorem readiness: it has reached an exact formal endpoint, rather than
+  remaining an informal missing lemma. BX may still have explicit WX or CX
+  hypotheses. BX is not a native work pass, final certification, database
+  admission, or published binary.
+
+Important:
+  AX is a mathematical readiness class.
+  WX is an open work obligation.
+  CX is an explicit conditional assumption.
+  BX is a source-level formal endpoint with verification pending.
+
+A conditional theorem can have AX proof components, CX hypotheses, WX
+providers still to be proved, and a BX Lean receiver. These labels attach
+to different layers; they do not automatically promote one another.
+
+
+1. EXACT CLOSURE ARCHITECTURE
+
+There are three principal ζ(7) closure routes and one supporting
+quaternionic route.
+
+ROUTE H — MIXED HVR CIRCLE
+
+  rational determinant approximants
+    -> rational phase alpha_m
+    -> regularized prime-power resolvent R_m
+    -> GRH continuation to the energy disk
+    -> rationality forces an exponentially small inner disk maximum
+    -> three-circle inequality forces exponential outer circle energy
+    -> exact mixed HVR packet readout plus subexponential packet growth
+    -> contradiction.
+
+Minimal conditional package:
+
+  CX_DIRICHLET_GRH_ALL_MODULI
+  +
+  exact same-packet HVR circle readout
+  +
+  cofinal subexponential variation bound
+
+  ==> Irrational(zeta(7)).
+
+The exact HVR readout and growth are WX if the project intends to prove
+them, or CX only if the user explicitly admits them as conjectural inputs.
+
+ROUTE C — CANONICAL PRIMITIVE-CONTENT RECOVERY (B11)
+
+  actual affine-moment determinant
+    -> canonical primitive integer polynomial
+    -> exact large/small denominator split
+    -> arbitrary-slack analytic decay
+    -> actual cofinal normalized small-denominator recovery
+    -> strict quadratic polynomial decay
+    -> integer-polynomial lattice contradiction.
+
+The exact receiver is already source-prepared. Its unresolved input is
+the cofinal arithmetic content recovery, organized in the RE-01--RE-04
+research package. This route does not require GRH or AHVRPNT according
+to the existing RE-ZETA7 paper assembly; its moving-prime transport uses
+the unconditional Brun--Titchmarsh inequality once the stated profile
+hypotheses are supplied.
+
+ROUTE S — UNIFORM RATIONAL-SEED CERTIFICATES
+
+  exact rational seed A_(2M,M)^(7)
+    -> strict positive rational width U_(2M,M)^(7)
+    -> exact integer gcd test D W <= g
+    -> for every denominator budget D, find a successful M
+    -> irrationality.
+
+The finite test and bounded denominator examples exist. The cofinal
+denominator supply is open.
+
+ROUTE G — GP / QUATERNIONIC SPECTRAL SUPPORT
+
+  GP u=1 positive measure
+    -> weighted spectral moment realization of the uniform Euler errors
+    -> positive Hankel/Gram geometry
+    -> Herglotz/Stieltjes function
+    -> quaternionic Cayley lift
+    -> possible HVR/Brandt intertwining.
+
+The spectral identities and positivity are exact. The prime-resolvent or
+Brandt intertwiner is not yet established. Route G is a support/transfer
+route, not a stand-alone irrationality proof.
+
+
+2. AX — A-TIERABLE INPUTS
+
+AX-01. ACTUAL RATIONAL HANKEL ROOT AND SHARP ERROR
+
+Let
+
+  H_j = sum_(r=1)^j r^(-7), H_0=0,
+  D_n(X) = det[X-H_(i+j)]_(0<=i,j<=n),
+  r_n = -D_n(0)/D_n'(0).
+
+The moment determinant construction gives r_n in Q and
+
+  0 < zeta(7)-r_n
+    = min_(deg P<=n, P(1)=1) integral_0^1 |P(t)|^2 d mu_7(t),
+
+where
+
+  d mu_7(t) = (-log t)^6/[720(1-t)] dt.
+
+The two-sided Jacobi-Christoffel estimate is
+
+  120/[(n+1)(n+2)...(n+6)]^2
+    <= zeta(7)-r_n
+    <= 120/[(n-1)(n)...(n+4)]^2,   n>=2,
+
+and
+
+  n^12 (zeta(7)-r_n) -> 120.
+
+This is an exact rational approximation family and supplies the
+exponent 12 used in Route H.
+
+Measure distinction:
+  d mu_7(t) above is the harmonic-tail measure whose moments are
+  zeta(7)-H_j. It is not identical to the GP weighted endpoint measure
+  in AX-03. Both are positive moment models, but their moment sequences
+  and variables differ.
+
+Source:
+  attack-on-zeta-odd/B-Tier.txt, Section 1;
+  Zeta7Spine/RECIPROCAL_SEVENTH_CHRISTOFFEL_CROSS.md.
+
+AX-02. UNIFORM EULER RATIONAL SEEDS AND FINITE INTEGER GATE
+
+For integer r>=2, define
+
+  a_r = 1-2^(1-r),
+  y(s) = (1-exp(-s))/2,
+
+  L_J^(r) = a_r^(-1) sum_(n=0)^(J-1) 2^(-n-1)
+               sum_(h=0)^n (-1)^h binom(n,h)(h+1)^(-r),
+
+  E_J^(r) = zeta(r)-L_J^(r).
+
+The positive integral is
+
+  E_J^(r)
+    = [Gamma(r)a_r]^(-1)
+      integral_0^infinity s^(r-1)y(s)^J/(exp(s)+1) ds.
+
+For even M>=2 the corrected rational seed A_(J,M)^(r) and positive
+rational width U_(J,M)^(r) satisfy the exact strict enclosure
+
+  0 < zeta(r)-A_(J,M)^(r) < U_(J,M)^(r).
+
+For the near-one weight-seven family J=2M,
+
+  U_(2M,M)^(7) <= 2/27^M.
+
+If A=p/q in lowest terms, the finite denominator test
+
+  D q U <= 1
+
+excludes all rational representations with denominator <=D.
+
+The exact integer implementation uses
+
+  H=(2^(r-1)-1)2^J lcm(1,...,J+M+1)^r,
+  n=H A in Z,
+  W=H U in Z_{>0},
+  g=gcd(|n|,H),
+
+and the test is
+
+  D W <= g.
+
+A convenient sufficient condition for the near-one weight-seven family is
+
+  2 D den(A_(2M,M)^(7)) <= 27^M.
+
+Finite example:
+  J=0, M=2:
+  A_(0,2)^(7)=127/126,
+  17*126*U_(0,2)^(7)=2176/2187<1.
+
+This excludes rational denominators <=17. It is not a cofinal
+denominator supply and does not prove irrationality.
+
+Source:
+  Zeta7Spine/UNIFORM_ZETA_RATIONAL_SEEDS.md.
+
+AX-03. EXACT GP u=1 SPECTRAL MODEL OF THE UNIFORM EULER ERRORS
+
+Let
+
+  g(u)=2 integral_0^infinity exp(-u t) sech(t) dt,
+  d nu_1(t)=4/(exp(2t)+1) dt,
+  H_GP=L^2((0,infinity),d nu_1),
+  (A f)(t)=t f(t),
+  Y=(I-exp(-2A))/2,
+  v_7(t)=sqrt(128/2835) t^3.
+
+Then
+
+  ||v_7||^2 = zeta(7),
+
+and for every J>=0,
+
+  <Y^J v_7,v_7> = E_J^(7) = zeta(7)-L_J^(7).
+
+This follows by s=2t and the exact identity
+
+  1/[Gamma(7)(1-2^(-6))] = 4/2835.
+
+Thus the GP u=1 endpoint, after sixth-order weighting and the
+bounded spectral map Y, realizes the same uniform Euler remainder
+moments used by the rational-seed route.
+
+The GP measure is a continuous sech/Fermi measure. The separate
+harmonic-tail measure in AX-01 is not being identified with it.
+The exact equality is at the level of the uniform Euler remainder
+moments E_J^(7).
+
+The weighted GP endpoint also gives a positive Gram kernel. With
+d omega_7(t)=256 t^6 sech(t)dt/2835 and
+f_u(t)=exp(-u t/2),
+
+  <f_u,f_v>_(L^2(omega_7))
+    = (128/2835) g^(6)((u+v)/2).
+
+The states u=0,1/2,1 are linearly independent, so the 3x3
+three-endpoint Gram matrix is strictly positive definite.
+
+Source:
+  GP derivation in the current research conversation;
+  Zeta7Spine/UNIFORM_ZETA_MOMENT_FAMILY.md;
+  Zeta7Spine/THREE_MEASURES_AND_WEIGHT_RAISING.md.
+
+AX-04. QUATERNIONIC CAYLEY / HERGLOTZ IDENTITIES
+
+For Im(w)>0 define
+
+  H_u(w)=integral_0^infinity (w-t)^(-1) d nu_u(t),
+  d nu_u(t)=2 exp(-u t) sech(t)dt,
+  F_u(w)=-H_u(w).
+
+Then Im(F_u(w))>0. In the complex quaternionic slice C_k define
+
+  C_u(w)=(1+k F_u(w))(1-k F_u(w))^(-1).
+
+It satisfies
+
+  |C_u(w)|<1,
+  1-|C_u(w)|^2
+    =4 Im(F_u(w))/|1-k F_u(w)|^2.
+
+Writing C_u=a_u+k b_u, the lift
+
+  q_u(w)=a_u i+b_u j+sqrt(1-|C_u(w)|^2) k
+
+satisfies q_u(w)^2=-1 and |q_u(w)|=1. The scalar C_u is the
+holomorphic Schur coordinate; q_u is a geometric quaternionic lift,
+not a quaternion-valued holomorphic function.
+
+The GP parameter flow satisfies
+
+  partial_u H_u(w)=-w H_u(w)+g(u),
+  partial_u F_u(w)=-w F_u(w)-g(u),
+
+and for this exact Cayley convention,
+
+  2 partial_u C_u
+    = -w(C_u^2-1)-k g(u)(C_u+1)^2.
+
+These are exact analytic identities. They encode the GP spectral
+transform; they do not imply irrationality.
+
+AX-05. RATIONALITY-TO-INNER-DISK ESTIMATE
+
+Use
+
+  n_m=2^m,
+  h_m=floor(sqrt(m))!,
+  alpha_m=h_m r_(n_m)=a_m/q_m in lowest terms,
+  c_m=mu(q_m)/phi(q_m),
+
+and the regularized prime-power resolvent
+
+  R_m(s)=sum_(ell>=1) Lambda(ell)e(alpha_m ell)ell^(-s)
+         -c_m/(s-1).
+
+If zeta(7) is rational, then for all sufficiently large m,
+  h_m zeta(7) is an integer,
+  delta_m=alpha_m-h_m zeta(7) is a nonzero rational,
+  |delta_m|=2^(-12m+o(m)),
+  q_m >= |delta_m|^(-1),
+  |c_m| <= sqrt(2/q_m)=2^(-6m+o(m)).
+
+For F_m(s)=(s-1)(R_m(s)+zeta'(s)/zeta(s)), with its removable
+value at s=1, and c=17/16, the rationality hypothesis gives
+
+  max_(|s-c|<=1/32)|F_m(s)|
+    <= C_eta |delta_m|^eta + |c_m|
+    <= 2^(-12 eta m+o(m))
+
+for 0<eta<1/32.
+
+This is an unconditional implication under the rationality hypothesis.
+The continuation and zero-free region needed to use the circle argument
+are separately conditional on CX-01.
+
+Source:
+  attack-on-zeta-odd/B-Tier.txt, Section 3.
+
+AX-06. THREE-CIRCLE QUANTITATIVE CONTRAPOSITIVE
+
+Let
+
+  E_m=(1/(2pi)) integral_0^(2pi)
+      |R_m(1+(1/4)exp(i theta))|^2 d theta.
+
+Under Dirichlet GRH, the same R_m has the required holomorphic
+continuation in the disk. Hardy/Cauchy bounds the outer disk maximum
+by C(1+sqrt(E_m)). Hadamard three-circle, together with F_m(1)=-1,
+then gives
+
+  zeta(7) rational
+    ==> liminf_m log(1+E_m)/m >= (3/4)log(2).
+
+Consequently,
+
+  Dirichlet GRH
+  + liminf_m log(1+E_m)/m=0
+  ==> Irrational(zeta(7)).
+
+The circle energy must belong to the exact same mixed resolvent R_m
+used in the rationality-to-inner-decay argument. Bounds on individual
+characters or an unrelated HVR packet do not suffice.
+
+Source:
+  attack-on-zeta-odd/B-Tier.txt, Sections 2--5.
+
+AX-07. CHARACTERWISE AHVRPNT DECOMPOSITION
+
+The rational determinant increments d_j=r_j-r_(j-1) give
+
+  A_chi(s)=sum_(j>=1)d_j chi(j)j^(-s).
+
+The sharp determinant tail gives the stated holomorphic multiplier
+and lower bound in the project B-Tier derivation. Finite Fourier
+expansion on (Z/q_m Z)^* expresses R_m as a sum of characterwise
+regularized logarithmic derivatives plus the explicit imprimitive
+Euler correction U_m.
+
+This is an exact algebraic decomposition on Re(s)>1. Under
+Dirichlet GRH, the characterwise factors continue to the required
+energy disk. The correction U_m is separately holomorphic on Re(s)>0.
+
+The decomposition is AX. The GRH continuation is conditional on CX-01.
+The mixed quadratic energy is not bounded merely by positivity of the
+character Gram matrix.
+
+Source:
+  attack-on-zeta-odd/B-Tier.txt, Section 2.
+
+AX-08. ACTUAL CONTENT LOWER BOUNDS AND MOVING-PRIME TRANSPORT
+
+The current determinant-content work proves a genuine positive
+quadratic-scale content saving, including the unit-square local basis
+bound and its aggregate K^2 lower bound. It also proves a moving-prime
+Abel/BV transport estimate under the explicitly stated profile
+domination, q_K=K^(o(1)), and endpoint-BV hypotheses.
+
+These are exact intermediate theorems. They do not prove the
+K^2 log log K-scale recovery required to pay the full raw filter cost.
+They do not prove the actual moving-prime content defect tends to zero.
+
+Sources:
+  Zeta7Spine/FILTER_CONTENT_UNIT_SQUARE.md;
+  Zeta7Spine/MOVING_PRIME_LOCAL_BASIS_AND_CONTENT.md;
+  Zeta7Spine/AHVRPNT_WITNESS_SPECIALIZATION.md.
+
+AX-09. FINITE INTEGER-POLYNOMIAL LATTICE AND SCALAR MARGIN
+
+The project has exact integer-polynomial lattice lemmas:
+a nonzero integer polynomial of degree <=k evaluated at a rational
+a/b has a positive integer lower bound after multiplication by b^k.
+The scalar cofinal margin theorem converts the exact B11 normalized
+content readout into a strict logarithmic saving when its cofinal
+defect is bounded by the stated threshold.
+
+These are exact reusable project results. Their actual zeta-seven
+application still requires the corresponding cofinal arithmetic data.
+
+Sources:
+  Zeta7Spine/PolynomialLattice.lean;
+  Zeta7Spine/PolynomialBridge.lean;
+  Zeta7Spine/RecoveryRateBudget.lean;
+  Zeta7Spine/CofinalLogMargin.lean.
+
+
+3. WX — OPEN WORK INPUTS WITH CONCRETE CLOSURE ROUTES
+
+WX-01. EXACT MIXED HVR PACKET CELL READOUT
+
+Construct or identify one HVR packet F(m,j) in the normalized circle
+L^2 space such that, for the exact q_m and R_m of Route H,
+
+  F(m,0) = R_m restricted to Gamma,
+  Gamma={s: |s-1|=1/4}.
+
+The packet must be the same packet used for the growth estimate.
+A historical packet with an unrelated readout is not compatible.
+
+Closure target:
+  V_m=sum_(j=0)^m ||F(m,j)||,
+  liminf_m log(1+V_m)/m=0.
+
+Then E_m<=V_m^2 and the rationality-forced lower growth in AX-06
+is contradicted.
+
+Current status:
+  The exact mixed-circle theorem is present on paper in
+  attack-on-zeta-odd/B-Tier.txt. No exact compatible historical
+  packet cell has been identified in the inspected source tree.
+  This is the primary WX target for the GRH route.
+
+WX-02. SUBEXPONENTIAL MIXED-PACKET VARIATION
+
+Prove the growth bound for the exact packet of WX-01, not for
+separate character coordinates. The relevant norm is the sum of
+cell norms V_m or a stronger norm that directly dominates sqrt(E_m).
+
+A sufficient statement is
+
+  liminf_m log(1+V_m)/m=0.
+
+A stronger and simpler sufficient statement is V_m=exp(o(m)).
+The exact same-index readout is mandatory.
+
+WX-03. ACTUAL PRIMITIVE DENOMINATOR / CONTENT RECOVERY
+
+For the retained affine-moment determinant, the exact B11 interface
+requires
+
+  log L_small(K)/K^2
+    = a_K log(q_K)(1-eta_K)+e_K,
+
+  a_K <= 333/400+epsilon,
+  e_K <= epsilon eventually,
+
+and one common cofinal set on which
+
+  0 <= log(q_K)(1-eta_K) <= w
+  for a rational w < 25493/59940.
+
+The equality
+
+  (333/400)(25493/59940)=25493/72000
+
+is the exact threshold balance with the analytic allowance
+25493/72000.
+
+The existing local basis theorem gives a positive O(K^2) saving.
+The raw filter cost is of order K^2 log log K, and the moving-prime
+raw cost has its own K^2 log q_K scale. The required near-total
+primitive-content recovery is not proved.
+
+WX-04. UNIFORM RATIONAL-SEED COFINALITY
+
+The exact integer seed test is D W <= g. Prove that for every D>=1
+there is an even M>=2 in the near-one family J=2M such that
+
+  D W_(2M,M) <= g_(2M,M).
+
+A sufficient condition is
+
+  2D den(A_(2M,M)^(7)) <= 27^M.
+
+The current paper certificate excludes denominators <=17 at the
+finite example J=0,M=2. It does not provide the required cofinal
+supply. This route would be unconditional if WX-04 were proved.
+
+WX-05. FULL HARMONIC-PENCIL / MOVING-PRIME COMPATIBILITY
+
+For the RE content route, prove that local weighted Bernoulli Smith
+bounds transfer to the coefficients of the actual full determinant,
+including pole collisions, Vandermonde factors, harmonic diagonal,
+exceptional von Staudt--Clausen classes, change-of-basis valuations,
+and primitive normalization.
+
+The moving-prime profile must dominate the actual coefficient costs
+pointwise and must feed the same aggregate denominator readout.
+A small principal mean or an upper bound on the raw leading
+coefficient is not enough.
+
+WX-06. GP7 BRANDT ENDPOINT INTERTWINER (ALTERNATIVE ROUTE)
+
+The GP weighted endpoint has a strictly positive three-state Gram
+defect. Construct a target-independent map from its transverse
+innovation direction into the existing Brandt transverse space and
+prove a cofinal nonzero coefficient in the actual prime synthesis.
+
+The required statement must be independent of zeta(7) irrationality.
+A map defined by reading the unknown phase or assuming the desired
+nonvanishing would be circular.
+
+This is a research alternative, not a prerequisite for Routes H, C,
+or S.
+
+
+4. CX — EXPLICIT CONJECTURAL / CONDITIONAL INPUTS
+
+CX-01. DIRICHLET GRH FOR ALL REQUIRED MODULI
+
+Exact scope:
+  Every Dirichlet L-function for every character modulo each q_m
+  has the GRH zero-location property needed to ensure the regularized
+  character resolvents are holomorphic in Re(s)>1/2.
+
+Role:
+  Supplies the continuation/zero-free input for Route H and the
+  three-circle outer energy bound.
+
+The project's stronger standing admission
+
+  AX_UNIVERSAL_DEDEKIND_RH
+
+may be used as a sufficient stronger input, because it supplies the
+corresponding zero-location for the abelian Dirichlet factors through
+cyclotomic Dedekind factorizations. If used, state that it is the
+explicit universal Dedekind-RH admission. Do not silently use it.
+
+CX-01 does not supply the HVR packet readout or subexponential growth.
+
+CX-02. MIXED HVR SUBEXPONENTIAL ADMISSION (OPTIONAL CONDITIONAL USE)
+
+If WX-01 and WX-02 are not proved, one may explicitly admit the
+combined statement:
+
+  there exists one packet F(m,j) with
+    F(m,0)=R_m|_Gamma
+  and
+    liminf log(1+sum_j ||F(m,j)||)/m=0.
+
+Together with CX-01, this gives the conditional Route H theorem.
+If the project aims for unconditional closure, CX-02 must be proved
+and must not remain an admitted hypothesis.
+
+CX-03. RE_ZETA7 WEIGHTED KUMMER-SMITH PACKAGE
+
+The existing strong conditional closure note names four research
+assumptions:
+
+  RE-01 RE_ZETA7_WEIGHTED_KUMMER_SMITH:
+    dimension-uniform finite-difference/Smith certificates for the
+    actual degree-six weighted Bernoulli sequence on admissible
+    p-adic progressions, including exceptional classes;
+
+  RE-02 RE_ZETA7_FULL_PENCIL_SMITH_TRANSFER:
+    transfer those local Smith bounds to the coefficients of the
+    actual full harmonic-pencil determinant, including all collision,
+    Vandermonde, harmonic and normalization costs;
+
+  RE-03 RE_ZETA7_COFINAL_AGGREGATE_RECOVERY:
+    construct the exact q_K, eta_K, a_K, e_K and one common cofinal
+    set satisfying the B11 normalized readout and strict defect bound;
+
+  RE-04 RE_ZETA7_MOVING_PROFILE_COMPATIBILITY:
+    construct the actual pointwise moving-prime profile and prove
+    that its contribution is included in the same canonical
+    denominator readout and cofinal defect.
+
+If RE-01 through RE-04 are explicitly admitted, the existing
+RE-ZETA7 paper assembly plus the B11 receiver yields irrationality.
+This route does not use GRH/AHVRPNT according to that assembly;
+the moving-prime transport uses unconditional Brun--Titchmarsh
+under the stated profile hypotheses.
+
+These are conjectural research inputs, not established theorems.
+They do not state irrationality or assume the final polynomial
+contraction, but they are substantial.
+
+CX-04. KGRH FOR THE KINGS L=8 ADDITIVE TWIST (OPTIONAL CROSS-BRANCH)
+
+The KINGS L=8 twist has an additive phase involving zeta(7) and the
+completely split prime fibre p=1 mod 8. KGRH is an optional stronger
+analytic admission for that twisted object. It is not needed for the
+mixed HVR Route H and does not follow merely from Dedekind RH for
+Q(zeta_8).
+
+Do not add CX-04 to the minimal ζ(7) closure package unless the
+KINGS route is actually used.
+
+
+5. BX — EXACT LEAN ENDPOINTS AWAITING VERIFICATION
+
+BX-01. POLYNOMIAL LATTICE / QUADRATIC DECAY RECEIVER
+
+Source:
+  Zeta7Spine/PolynomialBridge.lean
+
+Endpoint:
+  Zeta7Spine.PolynomialBridge.irrational_of_cofinal_quadratic_decay
+
+This theorem proves irrationality of a real x from a cofinal family
+of positive integer-polynomial values of degree <=k with quadratic
+exponential decay. It is a generic exact receiver, not a construction
+of the zeta-seven polynomial family.
+
+BX-02. SQUARE-BUDGET ZETA-SEVEN RECEIVER
+
+Source:
+  Zeta7Spine/SquareBudgetBridge.lean
+  Zeta7Spine/ZetaSevenBridge.lean
+
+Endpoint:
+  Zeta7Spine.ZetaSevenBridge.zeta7_irrational_of_cofinal_square_budgets
+
+The actual target is Mathlib's real part of riemannZeta(7).
+The theorem still takes Q, f, L, positivity, evaluation factorization,
+eventual analytic decay and cofinal integer square budgets as explicit
+inputs. The inputs are not constructed by the receiver.
+
+BX-03. CONSTRUCTED MOMENT / NORMALIZED COFINAL RECEIVER
+
+Source:
+  Zeta7Spine/NormalizedCofinalBridge.lean
+
+Endpoint:
+  Zeta7Spine.NormalizedCofinalBridge.zeta7_irrational_of_constructed_moment_budgets
+
+This constructs the normalized affine-moment determinant and its
+canonically cleared integer polynomial from the finite moment/pole
+data. It still requires actual raw positivity, the exact canonical
+large/small denominator split, the eventual analytic estimate, and
+cofinal square budgets.
+
+BX-04. STRONGER B11 ACTUAL-MOMENT RECOVERY RECEIVER
+
+Source:
+  Zeta7Spine/RecoveryClosureBridge.lean
+
+Endpoint:
+  Zeta7Spine.RecoveryClosureBridge.zeta7_irrational_of_constructed_moment_recovery
+
+This is the strongest existing source-level ζ(7) receiver in the
+inspected spine. It constructs the canonical integer moment polynomial
+and uses the exact normalized cofinal recovery interface, rather than
+the older fixed-loss square-budget route.
+
+Its remaining mathematical providers are explicit:
+  actual moment/pole family;
+  raw positivity and analytic factor bound;
+  exact canonical denominator split;
+  exact q/eta/a/e readout;
+  common cofinal defect <= w < 25493/59940.
+
+The source was published/read back at the revision recorded in
+Zeta7Spine/ADMISSION.md and dual-submitted to workers 01/02.
+The recorded execution and result states are UNKNOWN. This is not a
+Lean pass or a proof certificate.
+
+BX-05. RATIONAL-SEED MOMENT RECEIVER
+
+Source:
+  Zeta7Spine/RationalSeedBridge.lean
+
+Endpoint:
+  Zeta7Spine.RationalSeedBridge.zeta7_seed_ne_of_numerator_nonpos
+
+This excludes a specified rational seed when a nonzero coefficient
+vector and a nonpositive integer certificate numerator are supplied,
+together with the exact analytic moment realization and integrability
+hypotheses. It is a finite seed-exclusion endpoint, not universal
+irrationality by itself.
+
+BX-06. FINITE ACTUAL-MOMENT CERTIFICATE
+
+Source:
+  Zeta7Spine/ActualMomentCertificate.lean
+
+Endpoints include:
+  poleTwoSeedValue_eq;
+  poleTwoSeedNumerator_eq;
+  poleTwoSeedNumerator_neg.
+
+The exact pole-two seed has value -5/12 and integer numerator -5.
+This is a finite algebraic certificate. Its analytic interpretation
+is separate and it does not prove irrationality of zeta(7).
+
+BX evidence boundary:
+  Source declarations/proof bodies exist. The current
+  Zeta7Spine/Admissions.json records 12 edges, 11 bridges, 23 modules,
+  and 24 immutable requests. Native execution/results are UNKNOWN;
+  final certification, database admission, and irrationality are
+  NOT_ESTABLISHED. A historical native work pass for a distinct Euler
+  variational target/source revision does not certify these new
+  endpoints or the zeta-seven irrationality theorem.
+
+The paper-level HVR capstone named
+  ZetaOdd.HVR_GP_AHVRPNT_ZETA7_IRRATIONALITY
+is not classified as BX here: the inspected B-Tier theorem is a
+paper-level conditional assembly, and no matching current Lean
+source endpoint was identified in the inspected tree. Its exact
+packet readout remains WX-01/WX-02.
+
+
+6. CLOSURE SUFFICIENCY MATRIX
+
+Route H — conditional mixed HVR:
+
+  AX-01 + AX-04 + AX-05 + AX-06 + AX-07
+  + CX-01
+  + WX-01 + WX-02
+  ==> Irrational(zeta(7)).
+
+If CX-02 is explicitly admitted in place of proving WX-01/WX-02,
+the result is conditional on CX-01 and CX-02.
+
+Route C — strong conditional primitive-content recovery:
+
+  AX-08 + AX-09
+  + CX-03 (RE-01 through RE-04)
+  + BX-04 receiver
+  ==> Irrational(zeta(7)).
+
+The RE package is the explicit research-assumption bundle. It is not
+silently included in AX.
+
+Route S — unconditional uniform rational seeds:
+
+  AX-02 + BX-05 finite seed receiver
+  + WX-04 cofinal integer certificate supply
+  ==> Irrational(zeta(7)).
+
+No GRH is required if WX-04 is proved.
+
+Route G — GP/Brandt:
+
+  AX-03 + AX-04 + three-endpoint positive Gram
+  + WX-06 independent prime-to-GP/Brandt intertwiner
+  ==> Irrational(zeta(7)).
+
+The intertwiner and cofinal nonvanishing must be proved independently;
+they cannot be defined using the desired irrationality conclusion.
+
+
+7. PRIORITY ORDER
+
+Priority 1:
+  Close WX-01/WX-02 for the mixed HVR route:
+  identify the exact packet, exact cell readout, and subexponential
+  variation estimate for the same R_m.
+
+Priority 2:
+  Continue WX-04 in parallel:
+  prove the cofinal D W <= g integer certificate for the uniform
+  rational seeds. This is the cleanest unconditional denominator route.
+
+Priority 3:
+  Continue WX-03 / CX-03:
+  recover the actual primitive denominator cost at the exact B11
+  scale and discharge RE-01 through RE-04 if pursuing the no-GRH
+  strong conditional route.
+
+Priority 4:
+  Use the GP quaternionic endpoint innovation to search for WX-06,
+  but do not treat positive Gram defect as prime-phase nonvanishing.
+
+Priority 5:
+  Only after the mathematical interfaces are fixed, request explicit
+  native E-worker assignment for the exact BX target/package. This
+  dossier itself does not authorize Lean execution.
+
+
+8. NON-CLOSURE WARNINGS
+
+The following statements are insufficient on their own:
+
+  strict positivity of a GP/Hankel Gram matrix;
+  uniqueness of the GP positive measure by Carleman;
+  injectivity of the quaternionic Cayley encoding;
+  finite denominator exclusion such as D=17;
+  the existing O(K^2) positive content saving;
+  an upper bound for raw leading-coefficient cost without primitive
+    coefficient-content recovery;
+  AHVRPNT characterwise estimates without the exact mixed quadratic
+    HVR readout;
+  Dirichlet GRH without the HVR growth estimate;
+  universal Dedekind RH without the additive KINGS transfer;
+  KGRH for L=8 without a proved coefficient/prime-phase connection;
+  the OZI limit itself, since it is equivalent to the target;
+  a Brandt transverse vector whose nonvanishing is assumed rather
+    than derived independently.
+
+The external finite-window result that at least one of
+zeta(7), zeta(9), ..., zeta(21) is irrational does not identify
+zeta(7) individually and is not a closure input for this target.
+Reference: https://github.com/telaviv/zeta-irrationality
+
+
+9. PROJECT AND EVIDENCE BOUNDARY
+
+The parent PROJECT_GOAL.txt remains unchanged. This dossier only
+classifies the ζ(7) subproject.
+
+The observed workflow provider is pinned in the consumer contract at
+the exact revision stated in the header. The provider observation and
+CI workflow were read; no provider pin was changed or adopted.
+
+The project CI contract restricts new Lean/Lake/kernel work to an
+explicitly assigned native WSL-Leaner E worker. No local Lean/Lake
+execution, kernel audit, GitHub Actions state polling, Netcup route,
+fallback, or compile request is part of this dossier.
+
+Prepared source is not proof verification. A source publication,
+SUBMITTED request, native work pass, final certification, database
+admission, and authorized publication are distinct evidence states.
+
+Final classification:
+  AX: exact A-Tierable mathematical inputs identified;
+  WX: concrete open closure work listed;
+  CX: conjectural inputs explicitly isolated;
+  BX: strongest current Lean source endpoints, awaiting matching
+      native verification and still carrying their stated hypotheses.
+
+No unconditional irrationality of zeta(7) is claimed.
+
+END OF DOSSIER.
