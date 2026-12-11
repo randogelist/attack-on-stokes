@@ -1,0 +1,398 @@
+NSE_AXIOMATIC_MULTIVERSE
+B-TIER SUPPLEMENT 01 — LOW-BASIS AND EFFECTIVE SINGULARITY REDUCTION
+2026-12-11 | main | on-paper derivation; not Lean-certified
+
+MASTER TARGET: NAM26 — UNIVERSAL_LOW_ORACLE_REGULARITY_EQUIVALENCE
+For one fixed low binary oracle A independent of dimension and NSE,
+and every finite n>=2, the following are equivalent:
+  R(n): every smooth mean-free solenoidal periodic datum is globally regular;
+  R_A(n): every such datum having an A-computable smooth Fourier name
+          is globally regular.
+Moreover, given a finite failed exhaustion level (n,m), an A-oracle
+procedure produces a smooth singular datum with maximal lifetime <=m.
+It does not decide whether such a failed level exists. No singularity,
+independence, or MMSM closure is asserted.
+
+Source dependency:
+NSE_AXIOMATIC_MULTIVERSE/B-Tier.txt,
+commit 1d365e74379371d055d598c2668b8a2435a979d3,
+sections 2–6: Sobolev local theory, rational stability certificates,
+explicit finite nets, effective verifier, exhaustion equivalence.
+Project receiver:
+A_TIER/NSE_QFB_COMPUTABILITY_IDENTITIES.md, section 11,
+BTierLeanTreeMirror/QUANTUM_EXCLUSION/BoundedTuringComplexity.lean,
+NSE_BOUNDED_TURING_COMPLEXITY_DIMENSIONAL.
+The existing generic receiver explicitly leaves native low-name
+realization and same-horizon extraction open. This supplement supplies
+a periodic on-paper construction for the ordinary strong-solution
+lifespan property, not a compiled instantiation of that receiver or an
+action-criterion identification.
+
+0. DEFINITIONS
+
+Use the normalized (R/2*pi Z)^n torus, unit viscosity, s=n+2,
+the real mean-free solenoidal H^s space X_n, and
+  K(n,m)={a in X_n: ||a||_(s+1)<=m}.
+Let T_*(a)>0 be the maximal H^s strong lifespan, allowing infinity.
+Define
+  R_h={a in X_n: T_*(a)>h},
+  F(n,m)=K(n,m) minus R_m.
+A name for a in H^s is a sequence of rational Fourier polynomials
+with H^s error <=2^(-j) at index j. A smooth Fourier name is one
+algorithm that on input (r,j), r,j nonnegative integers, gives a
+rational Fourier polynomial with H^r error <=2^(-j).
+Computability relative to an oracle refers to these specified names.
+An oracle A is low if A' is Turing equivalent to 0'; hence A<=_T0'.
+A low oracle is not necessarily computable and is not the halting
+oracle itself. A name computable from a low oracle has low Turing
+degree by monotonicity of the jump and 0'<=_T name'.
+
+1. NAM22 — EFFECTIVE_SINGULARITY_LOCUS
+
+For any positive rational horizon h, modify the preceding rational
+certificate from integer m to h. Given a rational Fourier-polynomial
+trajectory U with initial b=U(0), integer M>=1 and positive rational
+residual bound delta, set
+  B=2^s(1+2*3^n), L=4B^2(2M+1)^2 .
+The previous estimates give, for any dyadic 0<epsilon<=1,
+  4^ceil(Lh) (epsilon^2+4h delta^2)<1                       (1)
+as a sufficient condition for strong existence beyond h for all a
+with ||a-b||_s<=epsilon, provided the norm and residual inequalities
+hold on [0,h]. These inequalities are verified by the exact rational
+interval-polynomial tests of the parent derivation. The same proof
+works for rational h; replace the integer exponent by its ceiling.
+The bootstrap also bounds the trajectory by M+1.
+
+Enumerate every finite rational candidate and retain its open ball
+B_s(b,epsilon) exactly when (1) and the residual, norm, Hermitian and
+solenoidal tests pass. This enumeration is effective, uniform in n,h.
+The ball validity predicate is primitive recursive on finite encodings.
+No oracle, global theorem, or arbitrary real comparison occurs.
+
+Claim:
+  R_h = union of all these certified open balls.             (2)
+
+Soundness follows directly from stability and continuation.
+
+For completeness, fix a in R_h. By local continuous dependence
+iterated on the compact time interval [0,h], an H^s neighborhood of
+a has strong solutions extending beyond h and a common trajectory
+H^s bound M0. Choose integer M>M0+2. Choose epsilon dyadic and delta
+rational positive sufficiently small for (1). Choose a smooth
+rational Fourier polynomial b in that neighborhood with
+||a-b||_s<epsilon/2. Such b are dense: truncate, round, enforce
+Hermitian symmetry and apply the rational Leray projection modewise.
+The solution from b is smooth on [0,h], and its H^s norm is <=M0.
+The approximation argument of the parent derivation gives a finite
+rational Fourier-polynomial U starting exactly at b, uniformly
+close in C_t H^(s+1) and C^1_t H^(s-1), with norm strictly below M
+and residual strictly below delta. Sufficiently fine interval
+subdivisions verify the strict bounds. Thus a lies in an enumerated
+ball. Choosing M before epsilon and b is important; without the
+common local trajectory bound the error radius argument would be
+circular.
+
+Equation (2) proves effective openness of the strong regularity
+domain on H^s, not merely on K(n,m). In particular F(n,m) is
+co-c.e. closed relative to the effectively compact K(n,m).
+
+2. NAM23 — THE COMPUTABLY BOUNDED BAD-NAME TREE
+
+For j>=1 let epsilon_j=2^(-j), and let E_j=E(n,m,j) be the explicit
+finite rational Fourier net in K(n,m) from the parent derivation.
+Its every center belongs to K(n,m), the coverage radius is at most
+3 epsilon_j/4, and the list and its length are computable in n,m,j.
+Each E_j is nonempty because it covers zero.
+
+Use a computable sequence of ALL possible finite candidate codes
+for horizon h=m, accepting or rejecting each by the ball verifier.
+For a finite sequence of chosen net centers (b_1,...,b_J), impose:
+
+  (i) b_j is an entry of E_j;
+ (ii) ||b_i-b_j||_s <= epsilon_i+epsilon_j for i<j<=J;
+(iii) for each j<=J and each valid ball B_s(d,r) whose code is <=j,
+      ||b_j-d||_s >= max(0,r-epsilon_j).
+
+All comparisons are rational after squaring nonnegative distances
+and radii. All loops are finite, so this is a computable, prefix-closed,
+computably bounded tree. Encode each center index at position j by
+a fixed block of at least one bit and sufficient width for |E_j|;
+allow arbitrary unfinished last blocks, and test the constraints at
+every complete block. Invalid complete blocks are rejected. This
+gives a computable binary tree T(n,m), uniformly in n,m. Infinite
+binary paths complete every block because the block lengths are finite.
+
+Soundness of a path:
+Condition (ii) gives a Cauchy sequence with limit a in H^s,
+and ||a-b_j||_s<=epsilon_j. Since K(n,m) is H^s-closed, a is in K.
+If a belonged to a certified ball of radius r centered at d, take
+j at least its code and so large that 2 epsilon_j <
+r-||a-d||_s. Then ||b_j-d||_s<r-epsilon_j, contradicting (iii).
+Thus a is in F(n,m).
+
+Completeness:
+For any a in F(n,m), choose b_j in E_j at distance <=epsilon_j
+from a. The triangle inequality gives (ii); because a lies in no
+valid ball, the reverse triangle inequality gives (iii).
+This defines a path. Thus
+  F(n,m) nonempty <=> [T(n,m)] nonempty
+                  <=> T(n,m) has a node at every depth.      (3)
+The last step is finite-branching compactness (Konig's lemma).
+
+In particular, the complement is expressible as an existential
+finite-depth extinction test. This is an independent arithmetical
+readout of the parent certificate equivalence, not an algorithm
+deciding the truth of its universal quantifier.
+
+Apply the classical Low Basis Theorem (Jockusch and Soare, 1972):
+every nonempty Pi^0_1 subclass of binary Cantor space has a low
+member. If F(n,m) is nonempty, a low path through T(n,m) yields
+a low H^s name of a bad datum. This is an existence theorem, not
+an assertion of a computable singular datum or actual singularity.
+
+Reference:
+D. Diamondstone, D. Dzhafarov, R. I. Soare, Pi^0_1 Classes, Peano
+Arithmetic, Randomness, and Computable Domination, Notre Dame Journal
+of Formal Logic 51 (2010), 127–159, Theorem 3.8 (Low Basis Theorem),
+https://doi.org/10.1215/00294527-2010-009 .
+See also Theorem 3.9 (Second Low Basis Theorem).
+The specific PDE tree construction in this supplement is independent
+of a claim that the standard basis theorem is novel.
+
+3. NAM24 — UNIVERSAL_LOW_ORACLE
+
+A stronger uniform conclusion is possible. Fix a standard enumeration
+phi_e of partial recursive numerical functions. The binary DNC class
+  D={A in {0,1}^N: for every e, if phi_e(e) converges to a bit,
+                    A(e) differs from phi_e(e)}
+is nonempty and effectively closed. Nonemptiness follows by assigning
+the opposite bit whenever the diagonal converges to a bit; otherwise
+assign either bit. Effectiveness follows from bounded-stage simulation.
+By Low Basis choose ONE A in D of low degree. The choice is independent
+of dimension, horizon and NSE.
+
+We give the reduction explicitly, rather than assuming an oracle
+which decides infinitude of arbitrary trees. Given an index for any
+infinite computable binary tree T and a node sigma with infinite
+subtree, the two immediate subtrees T_(sigma0), T_(sigma1) cannot
+both be finite. Finiteness of either subtree is semidecidable:
+search successive depths until a whole finite level is empty.
+By the s-m-n theorem obtain an index e for a program that ignores
+its input and dovetails the two finiteness tests, outputting the bit
+of the first subtree found finite. If neither is finite, it diverges.
+By binary DNC, A(e) cannot be a finite side if the other side is
+infinite. If both are infinite either bit works. Extend sigma by
+A(e). Iterating from the root constructs an A-computable infinite
+path. This algorithm is uniform in the tree index under the promise
+that the tree is infinite. On a finite tree it does not produce
+a valid path and must not be used as evidence of infinitude.
+
+Consequently the SAME low oracle A supplies an H^s name of a bad
+datum in every nonempty F(n,m), uniformly in the promised pair n,m.
+The oracle does not decide which F(n,m) are nonempty; no reduction
+of the full halting problem to A follows. Indeed A is low and so
+cannot compute 0'. No such actual oracle bits were generated.
+
+4. NAM25 — EFFECTIVE POSITIVE-TIME SMOOTHING
+
+An H^s low name alone is not yet a smooth low name. The following
+construction supplies that missing interface.
+
+For fixed n,m, a uniform positive rational h<=min(1,m/2) and
+finite rational certificate covering K(n,m) through h can be found
+by dovetailing the parent verifier with rational horizons. For
+example, enumerate h=2^(-j)<=min(1,m/2) and all candidate codes.
+Uniform local H^s existence on the bounded initial ball guarantees
+some h; compactness and the parent completeness proof guarantee a
+certificate. Hence the search terminates for every n,m without
+assuming global regularity. The chosen certificate supplies an
+integer H^s trajectory bound M_0 on [0,h], increasing its M by 1
+as necessary. The pair (h,M_0) is computable in n,m, no oracle
+needed. Efficiency is not asserted.
+
+Given any H^s name of a in K(n,m), u_a(h) is computable in H^s
+relative to that name. To see this explicitly, for target dyadic
+eta<=1 enumerate the rational balls and trajectories with
+  4^ceil(Lh)(epsilon^2+4h delta^2)<eta^2.
+Dovetail these candidates with the semidecidable test
+||a-U(0)||_s<epsilon, using the supplied H^s name. The same local
+completeness argument as section 1 works with arbitrarily small
+eta and sufficiently small epsilon,delta; it supplies an accepted
+candidate containing a. Stability then gives
+  ||u_a(h)-U(h)||_s<eta.
+U(h) is a rational Fourier polynomial since h is rational.
+This is a terminating relative algorithm under the known local
+existence. No exact equality test on a real input is required.
+
+We next derive an effective bound on every higher Sobolev norm at h.
+For r>=s, let
+  B_r=2^ceil(r)(1+2*3^n)
+be a rational upper bound for the H^r product constant, by the
+same weighted convolution estimate as in the parent text.
+For 0<t<=1 and beta in {1/2,3/2}, the Fourier heat multiplier gives
+  ||exp(t Delta)||_(H^q -> H^(q+beta)) <= 3 t^(-beta/2).
+Indeed with z=1+|k|^2 the multiplier equals
+z^(beta/2) exp(-t(z-1)); exp(t)<=3, and
+sup_{y>=0} y^(beta/2) exp(-y)<=1 for these beta.
+This estimate holds for every q and for vector fields.
+
+Set r_j=s+j/2, tau_j=h(1-2^(-j)), and
+ell_j=tau_(j+1)-tau_j=h*2^(-j-1).
+Suppose ||u(t)||_(r_j)<=M_j on [tau_j,h].
+The restarted mild equation, the algebra estimate and the
+H^(r_j-1) -> H^(r_j+1/2) heat bound imply for
+tau_(j+1)<=t<=h
+  ||u(t)||_(r_j+1/2)
+  <= 3 ell_j^(-1/4) M_j
+       + 3 B_(r_j) M_j^2 integral_0^(t-tau_j) z^(-3/4) dz
+  <= 3 M_j/ell_j + 12 B_(r_j) M_j^2 .
+Here ell_j<=1 and the integration interval has length <=1.
+Thus the recursive rational bound
+  M_(j+1)=1+ceil(3 M_j/ell_j+12 B_(r_j) M_j^2)
+is valid. This is the ordinary parabolic smoothing proof with
+explicit norm bounds, using the mild equation on successive
+positive-time windows. In particular every H^r norm at h has a
+computable upper bound.
+
+For integer r>s, choose j with r_j>=r+1. The Fourier tail obeys
+  ||(I-P_J)u(h)||_r <= M_j/sqrt(1+J^2).
+Choose J to make this <=eta/2. Approximate u(h) in H^s as above
+with precision at most eta/[2*(1+nJ^2)^(r-s)] and truncate the
+approximation to the cube ||k||_infinity<=J. On those finite modes
+the H^r/H^s norm ratio is at most (1+nJ^2)^((r-s)/2).
+The total H^r error is <=eta. For r<=s use the H^s name directly.
+These operations are uniform in r and eta. Hence u(h) has a smooth
+Fourier name computable from the original H^s name.
+
+If a in F(n,m), then h<T_*(a)<=m by the covering certificate.
+Put b=u_a(h). Smoothness, mean-freeness and solenoidality hold.
+Autonomy, uniqueness and maximality give
+  T_*(b)=T_*(a)-h<=m-h<m.
+Proof: restarting the old solution gives at least that lifespan;
+a longer solution from b would glue to the old one and contradict
+its maximality. Thus b is a smooth singular datum with the same
+upper horizon bound and a smooth name computable from the same
+low oracle. It need not lie in the same initial Sobolev norm ball
+K(n,m); no such claim is made. Viscosity other than 1 is transported
+by the exact classical scaling for the regularity statements.
+Computability of names at arbitrary noncomputable real viscosity
+requires relative access to that viscosity; the fixed low oracle
+statement is for the normalized unit-viscosity dynamics, and also
+for computable positive viscosity via computable scaling.
+
+5. NAM26 — UNIVERSAL_LOW_ORACLE_REGULARITY_EQUIVALENCE
+
+Let A be the single low binary DNC oracle chosen in section 3.
+For every finite n>=2, the following implications hold:
+
+  R(n) => R_A(n)                  restriction;
+  not R(n)
+    => exists m F(n,m) nonempty   parent exhaustion theorem;
+    => A-computable H^s bad name  sections 2–3;
+    => A-computable smooth bad name, lifetime <=m  section 4;
+    => not R_A(n).
+
+Therefore
+  forall finite n>=2, R(n) <=> R_A(n).
+The same equivalence holds for the larger class of smooth names
+computable in 0', because A<=_T0'. It also holds for the class of
+all low smooth names. The actual statement is stronger than
+allowing a different oracle for every dimension or horizon:
+one fixed low oracle works for the entire periodic hierarchy.
+
+In particular a proof of universal regularity on this low core
+would close unrestricted periodic smooth-data regularity. This
+does NOT produce such a proof, a countable effective listing
+of all total A-oracle smooth names, or an algorithm deciding
+which names are regular. Arbitrary programs may not be valid
+total smooth names; that condition remains part of the class.
+
+6. NAM27 — PRIME-TREE / ORACLE JUNCTION
+
+Every finite Fourier net center, code and tree node has a
+natural-number encoding. Prime indexing or the finite-prime
+coordinate relabelling of EMPORER changes no predicate or
+computability degree. Under the parent verifier:
+  F(n,m)=empty
+    <=> exists c V(n,m,c)=1
+    <=> exists depth d, level_d(T(n,m))=empty.
+  F(n,m) nonempty
+    <=> forall c V(n,m,c)=0
+    <=> forall depth d, level_d(T(n,m)) nonempty.
+
+A 0' oracle can decide emptiness of a specified exhaustion level,
+and a 0'' oracle suffices to decide the universal dimension-n
+sentence. These are upper bounds, not hardness or completeness
+claims. The fixed low DNC oracle supplies a path on nonempty
+bad trees under the promise of nonemptiness; it need not decide
+the emptiness question. This separates deciding the existence
+of a singularity from the complexity of its possible witness.
+
+The logical multiverse can therefore be described by whether
+these specific computable finite-branching trees eventually die
+at every exhaustion level or whether one has an infinite path.
+Models sharing the same arithmetic structure agree on that
+arithmetical property. No pair of opposing omega-standard ZFC
+universes is produced by choosing different paths, and no
+consistency or independence result follows from Low Basis.
+
+7. DOMAIN AND PROJECT BOUNDARIES
+
+The periodic argument uses effective compactness of a higher
+Sobolev ball. On R^n, translations of one nonzero compactly
+supported smooth solenoidal field yield a bounded H^(s+1)
+sequence with no H^s convergent subsequence. With disjoint
+supports and integer s their H^s inner products vanish (use
+the derivative expansion of the integer Sobolev norm), so the
+distances are constant positive. Thus the same ball is not
+compact, even though its members have a uniform derivative bound.
+A Euclidean construction must supply additional tightness,
+effective compact sectors covering the exact datum class, or a
+separate verified localization/transfer argument. A weighted
+Sobolev compact sector need not yield Schwartz bad data after
+positive-time smoothing, due to the nonlocal pressure. We do
+not assert the Euclidean smooth-class equivalence from this
+periodic construction.
+
+Reference on domain distinctions:
+T. Tao, Localisation and compactness properties of the
+Navier-Stokes global regularity problem, Analysis & PDE 6 (2013),
+25–107, https://arxiv.org/abs/1108.1165 .
+Its domain implications have specific forcing and data-class
+hypotheses; do not identify a Fréchet space isomorphism with an
+unconditional two-way transfer of the unforced equations.
+
+The project frozen goal is MMSM_ALL_DIMENSIONS_BOTH_DOMAINS,
+a selected sound fixed-law full-measure statement, not universal
+pointwise R(n). The present low-core reduction is deterministic.
+It neither establishes a fixed-law probability estimate nor
+excludes nonempty null exceptional sets. SCB and IND remain
+conditional obstruction mechanisms, and a low singular witness
+does not by itself satisfy their stronger specific inequalities.
+Linking the ordinary lifespan result to the native Fourierman
+action criterion requires the exact project interface.
+
+8. ENDPOINT REGISTER AND EVIDENCE
+
+NAM22 EFFECTIVE_SINGULARITY_LOCUS                 on-paper exact
+NAM23 LOW_BASIS_SINGULARITY                       on-paper exact implication
+NAM24 UNIVERSAL_LOW_ORACLE                       on-paper construction
+NAM25 EFFECTIVE_POSITIVE_TIME_SMOOTHING           on-paper exact implication
+NAM26 UNIVERSAL_LOW_ORACLE_REGULARITY_EQUIVALENCE master B-Tier theorem
+NAM27 PRIME_TREE_ORACLE_JUNCTION                  derived upper bounds
+
+Inputs: parent rational periodic certificate derivation, standard
+Sobolev local existence/uniqueness/continuation, elementary effective
+coding, classical Low Basis and s-m-n theorems. No extra regularity
+or singularity axiom. Literature priority not established.
+No implementation or formal kernel check of this proof has run.
+No actual low path, singularity, relative consistency of opposite
+axioms, or ZFC independence is established.
+
+Prepared source publication on existing private main only.
+Read project goal and provider policy in the current continuation,
+including observed provider 286f544daf68c3dbb0aba5f3493f105d92157d78
+and active NOTE-0051. No provider-pin adoption, project-goal change,
+worker assignment, compiler request, local Lean/Lake/kernel run,
+explicit hashing, CI polling, certification, database admission,
+or published theorem-binary.
