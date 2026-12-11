@@ -948,30 +948,23 @@ SINGLE-ENTRY PERTURBATIONS:
 There are five repeated pole blocks, each of length r:
   48^r, 50^r, 53^r, 56^r, 60^r.
 
-For any one occurrence of p in these blocks, replace that occurrence
-by p+1. The ordering constraints remain valid for
-  p in {48,50,53,56,60}.
+For any one occurrence of p, replacing it by p+1 changes the phase by
 
-The phase changes by one bounded term:
+  delta_p(u) = Pi_(p+1)(u) - Pi_p(u),
 
-  F_d^(a)(u)
-    = r g(u) + e(u) + delta_a(u) - 2 pi i u,
+so the perturbed phase is
 
-  delta_a(u) = Pi_(p+1)(u) - Pi_p(u),
+  F_d^(p)(u) = r g(u) + e(u) + delta_p(u) - 2 pi i u.
 
-where Pi_p is the single-pole-block phase contribution in the
-UPSTREAM_BLUEPRINT. The leading r*g term is unchanged.
+This identity is exact. However, the r occurrences within one repeated
+block are indistinguishable in the product defining R_n. Changing any
+one of them gives the same direction multiset and the same rational
+function. Thus there are only FIVE distinct +1 variants, not 5r.
+The previous 5r candidate count is withdrawn.
 
-This is an exact algebraic phase decomposition. If the base saddle is
-nondegenerate, the perturbed saddle is expected to move by O(1/r);
-the resulting saddle exponent and denominator exponent should change
-only by O(1). Uniform path certificates for all perturbations are NOT
-yet proved.
-
-There are 5r candidate one-entry perturbations. Since
-  |S_r|=(5r-1)/2,
-there are numerically enough candidates to select |S_r| forms, but
-this count alone proves no rank statement.
+The leading r*g term is unchanged. The phase identity is retained as
+the elementary building block for the multiplicity perturbations in
+Section 11D.
 
 TARGET CHOICE:
 
@@ -1047,6 +1040,208 @@ zero new native-complete targets in that batch, and no final certification.
 The existing interval theorem is a supporting multi-zeta result, not an
 individual irrationality theorem.
 
+11D. WX07 REPAIR: SUBLINEAR MULTIPLICITY PERTURBATIONS
+======================================================================
+
+The five +1 perturbations in Section 11C are too few. Use a fixed
+collection of 21 distinct destination directions instead.
+
+SOURCE BLOCKS AND DESTINATIONS:
+
+  48 -> {49,51,52,54}                  (4 destinations)
+  50 -> {55,57,58,59}                  (4 destinations)
+  53 -> {61,62,63,64}                  (4 destinations)
+  56 -> {65,66,67,68}                  (4 destinations)
+  60 -> {69,70,71,72,73}               (5 destinations)
+
+All 21 destinations are pairwise distinct and are disjoint from
+{48,50,53,56,60,74}. Every destination a satisfies p<a<=73<75,
+so 2a<150. The minimum pole direction remains 48 provided fewer
+than r copies of 48 are changed.
+
+For each allowed pair (p,a), let m_(p,a) be a nonnegative integer.
+Replace m_(p,a) copies of p by a. Let
+
+  d = sum_(p,a) m_(p,a).
+
+Restrict d<=r-1. The modified pole list is sorted before it is supplied
+to Params. Since the destinations are disjoint from the original
+directions, the final multiset uniquely determines every m_(p,a).
+
+NUMBER OF DISTINCT CANDIDATES:
+
+The number of 21-tuples of nonnegative integers with total at most d is
+
+  N_21(d) = binom(d+21,21).
+
+For the odd-zeta coefficient support
+
+  S_r = {r+2,r+4,...,6r-1},
+  M_r = |S_r| = (5r-1)/2,
+
+choose d_r to be the least d such that
+
+  binom(d+21,21) >= (5r-1)/2.
+
+For r>=3, d_r<=r-1. Moreover,
+
+  d_r = O(r^(1/21)) = o(r).
+
+Thus the candidate count is at least the number of nuisance coefficients
+while the number of changed pole blocks is sublinear in r.
+
+VALIDITY OF THE MODIFIED PARAMETER VECTOR:
+
+The zero blocks remain 45^r and eta0 remains 150. Since d<=r-1,
+at least one 48 remains, so etaMin=48 and etaOne=45 remain valid.
+All pole directions are between 48 and 74, so 2*eta<150.
+
+The original sum condition has margin
+
+  150(5r+1) - 2(312r+74) = 126r+2.
+
+Each replacement increases the pole-direction sum by at most 25.
+Hence the left side of the sum condition increases by at most 50d.
+For d<=r-1,
+
+  50d < 126r+2.
+
+Therefore the modified direction vector satisfies the elementary
+Params.Valid inequalities. The sortedness and odd-range identities
+are unchanged.
+
+EXACT PHASE DECOMPOSITION:
+
+Let Pi_a(u) denote the single pole-block phase contribution
+
+  Pi_a(u)
+    = (a+u)log(a+u)
+      -(150-a+u)log(150-a+u)
+      +(150-2a)log(150-2a).
+
+Define
+
+  delta_(p,a)(u) = Pi_a(u)-Pi_p(u).
+
+The modified phase is exactly
+
+  F_(r,m)(u)
+    = r*g(u)+e(u)-2*pi*i*u
+      + sum_(p,a) m_(p,a) delta_(p,a)(u).
+
+There is no approximation in this identity.
+
+On any fixed compact contour region K avoiding the logarithmic branch
+points, the 21 functions delta_(p,a) and each fixed finite collection
+of their derivatives are bounded. Thus, for j=0,1,2,3,
+
+  sup_(u in K) |d^j/du^j sum m_(p,a)delta_(p,a)(u)|
+    <= C_(j,K) d.
+
+If the base saddle is nondegenerate with a uniform lower bound on
+|g''|, the implicit saddle equation gives a displacement
+
+  |u_(r,m)-u_r| = O(d/r)
+
+for sufficiently large r. The saddle action changes by O(d).
+This is a perturbative estimate; uniform certified paths and constants
+still have to be supplied.
+
+EXACT ARITHMETIC DENOMINATOR BUDGET:
+
+For the base family,
+
+  mhat0=54,
+  mhat1=57,
+  sum_(j>=2) mhat_j = 274r-3.
+
+For a pole direction eta,
+
+  mhat(eta)=max(54,105-eta).
+
+All allowed replacements increase eta. Therefore mhat(eta) never
+increases, and mhat1 remains 57 because at least one 48 remains.
+Consequently
+
+  r*mhat1 + sum_(j>=2) mhat_j <= 331r-3.
+
+Each original pole direction p retains at least r-d copies.
+All extra iota terms in phi0 are nonnegative. Therefore
+
+  phi0_modified(x,y)
+    >= (r-d) phi0_base(x,y)
+
+for every real x,y, where the base vector is
+  (150;45;48,50,53,56,60).
+
+The existing base step-function certificate consequently gives
+
+  I'_modified >= 116.2(r-d).
+
+The resulting denominator-growth constant satisfies the exact bound
+
+  C2'_modified
+    <= 331r-3 - 116.2(r-d)
+    = 214.8r + 116.2d - 3.
+
+Thus the arithmetic penalty relative to the base family is at most
+116.2d. This is a genuine on-paper improvement: the arithmetic
+denominator budget changes by O(d)=o(r), not O(r).
+
+RANK PROBLEM — STILL OPEN:
+
+Let A_(m,s,n) be the actual GP coefficient of zeta(s) for the modified
+direction multiset m. Form the matrix
+
+  A_n = [A_(m,s,n)]_(m in selected patterns, s in S_r).
+
+The candidate count now guarantees that there are enough distinct
+rows. It does NOT prove that these rows are linearly independent.
+
+Distinct direction multisets give distinct pole-multiplicity profiles
+and hence distinct rational functions R_(r,m,n). But the map
+
+  R_(r,m,n) -> (A_(m,s,n))_(s in S_r)
+
+is a projection to aggregated principal-part coefficients. Distinct
+rational functions do not by themselves imply independent coefficient
+vectors.
+
+The next exact algebraic obligation is therefore:
+
+  prove rank(A_n)=M_r for an explicit selection of M_r patterns,
+
+preferably by a triangular minor, a multivariate finite-difference
+identity, or a prime-local determinant certificate.
+
+COFACTOR AND FINAL BUDGET:
+
+If lambda_n is a primitive integer left-null vector for the nuisance
+columns, define
+
+  kappa_r = limsup_n (1/n)log(1+||lambda_n||_infinity).
+
+A sufficient final inequality is
+
+  H_r > C2'_modified + kappa_r,
+
+where H_r is the common analytic decay exponent. The O(d_r) perturbation
+budget is favorable, but the cofactor height may still be of order r
+or larger and must be bounded independently.
+
+STATUS:
+  Distinct multiplicity-pattern count: PROVED_ON_PAPER.
+  Params.Valid preservation: PROVED_ON_PAPER.
+  Exact phase decomposition: PROVED_ON_PAPER.
+  O(d) phase perturbation bound on compact path sets: PROVED_ON_PAPER.
+  O(d) denominator penalty: PROVED_ON_PAPER.
+  Full coefficient-matrix rank: OPEN.
+  Cofactor-height bound: OPEN.
+  Uniform perturbed saddle certificates: OPEN.
+  Target-specific prime-local nonvanishing: OPEN.
+
+======================================================================
+
 ======================================================================
 
 ======================================================================
@@ -1091,9 +1286,15 @@ AX10 RODRIGUES_BETA_FILTER_IDENTITY
   representation of the GP quadratic form.
 
 AX11 ZUDILIN_SINGLE_ENTRY_PHASE_PERTURBATION
-  Exact phase decomposition for changing one occurrence p to p+1 in
-  a repeated pole block: the leading r*g term is preserved and only
-  the bounded single-block phase changes.
+  Exact phase decomposition for changing a pole direction p to a
+  destination a: the leading r*g term is preserved and the single-block
+  phase changes by Pi_a-Pi_p. Occurrence labels within an identical
+  repeated block do not create distinct candidates.
+
+AX12 SUBLINEAR_MULTIPLICITY_PHASE_AND_ARITHMETIC_BUDGET
+  Exact 21-type multiplicity-pattern count, Params.Valid preservation,
+  phase perturbation O(d), and denominator exponent bound
+  C2'_modified <= 214.8r+116.2d-3 for d<=r-1.
 
 WX — WORK ENDPOINTS
 -------------------
@@ -1128,10 +1329,12 @@ WX06 UNIVERSAL_ODD_ZETA_IRRATIONALITY
   for every k.
 
 WX07 GP_SADDLE_TARGET_ISOLATION_MATRIX
-  Build a full-rank family of single-entry perturbations of the existing
-  Zudilin direction vector, eliminate all nuisance odd-zeta coefficients
+  Build a full-rank family from the 21-type sublinear multiplicity
+  perturbations of Section 11D, eliminate nuisance odd-zeta coefficients
   by an integer cofactor/Smith vector, and retain enough saddle margin
-  after the cofactor height cost.
+  after the cofactor-height cost. The previous 5r count of labelled
+  +1 perturbations was invalid because occurrences in a repeated block
+  give identical rational functions.
 
 CX — EXPLICIT CONJECTURAL INPUTS
 --------------------------------
@@ -1386,9 +1589,10 @@ BX:
 WX:
   The current single-filter saddle has an inadequate candidate exponent
   for k>=2; leading-saddle cancellation or a different family is needed.
-  The preferred route is WX07: target isolation from a perturbed
-  multi-zeta Zudilin family, with rank, cofactor-height, and p-adic
-  nonvanishing obligations. The GP/Jordan Smith intertwiner and
+  The preferred route is WX07: target isolation from the 21-type
+  sublinear multiplicity family. Its candidate count, validity and
+  O(d) arithmetic/phase budgets are closed on paper; full coefficient
+  rank, cofactor height and p-adic nonvanishing remain open. The GP/Jordan Smith intertwiner and
   Hilbert-compatible R/T transfer remain additional open obligations.
 
 CX:
