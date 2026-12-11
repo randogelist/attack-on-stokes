@@ -49,10 +49,11 @@ EVIDENCE:
     match the LSeries term of the combined prime-and-residue coefficient.
     Repaired with one indicator on {n | n.Prime ∧ (n : ZMod L)=1}.
   Latest corrected KGRH source commit:
-    b8c418bf956302127cf7dba887662624becaa7ce.
+    48c340b2f6f271d20799eff69025a06c334383f7.
   A further static import audit added Mathlib.Analysis.Complex.Basic for
   Complex.ofReal_tsum and Mathlib.Topology.Algebra.Module.Basic for
-  continuous_finsetSum. Request 05 remains pinned to ee7be6e6 and does
+  continuous_finsetSum, and Mathlib.Analysis.Complex.Basic in Inputs.lean
+  for the Complex continuity APIs used by LogDerivative. Request 05 remains pinned to ee7be6e6 and does
   not cover this later import-only source update.
   Current request 05:
     SUBMITTED to randogelist/test/main at scheduler commit
@@ -4030,7 +4031,7 @@ The exact Mathlib module exposing this finite-sum continuity API is:
 It is now explicitly imported in the arithmetic receiver.
 
 Latest static source commit:
-  b8c418bf956302127cf7dba887662624becaa7ce.
+  48c340b2f6f271d20799eff69025a06c334383f7.
 
 Request 05 remains immutably bound to:
   ee7be6e6befd59bc4ca6541cf86320e82a162eb3.
@@ -4041,5 +4042,29 @@ is submitted while request 05 has an unknown execution state.
 
 This is import hygiene/source preparation only, not a native compile
 or kernel verification result.
+
+======================================================================
+
+
+======================================================================
+40. STATIC IMPORT AUDIT — LOG-DERIVATIVE COMPLEX CONTINUITY
+======================================================================
+
+Inputs.lean also explicitly imports:
+  Mathlib.Analysis.Complex.Basic
+
+This makes the Complex continuous-real-part / continuous-ofReal APIs
+used by LogDerivative.lean explicit in that module's import closure,
+rather than relying on unrelated transitive imports.
+
+Latest source commit:
+  48c340b2f6f271d20799eff69025a06c334383f7.
+
+Request 05 remains bound to:
+  ee7be6e6befd59bc4ca6541cf86320e82a162eb3.
+
+The import-only changes in commits after ee7be6e6 are not covered by
+request 05. Request 05 later state remains UNKNOWN; no polling performed.
+No new request has been submitted while that state is unknown.
 
 ======================================================================
