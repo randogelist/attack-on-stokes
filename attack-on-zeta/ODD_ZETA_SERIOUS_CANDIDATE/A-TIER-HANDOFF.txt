@@ -1,0 +1,107 @@
+ODD_ZETA_SERIOUS_CANDIDATE — CONDITIONAL A-TIER HANDOFF
+=========================================================
+
+WORKING BRANCH: main
+PACKAGE ROOT: attack-on-zeta
+PACKAGE: OddZetaSeriousCandidate
+TOOLCHAIN: leanprover/lean4:v4.33.0
+TARGET MODULE: +ODD_ZETA_SERIOUS_CANDIDATE.main:leanArts
+PUBLIC DECLARATION:
+  AttackOnZetaSeriousCandidate.ODD_ZETA_SERIOUS_CANDIDATE
+
+SOURCE LAYOUT
+-------------
+
+  ODD_ZETA_SERIOUS_CANDIDATE/
+    main.lean
+    Spine/
+      Inputs.lean
+      ConditionalReceiver.lean
+
+The opt-in library is registered in attack-on-zeta/lakefile.toml.
+The existing package defaultTargets remain unchanged.
+
+EXACT CONDITIONAL ENDPOINT
+--------------------------
+
+  forall k : Nat, 1 <= k ->
+    Irrational (AttackOnZeta.oddZeta k)
+
+where oddZeta k is the actual real part of Mathlib's
+riemannZeta ((2*k+1 : Nat) : Complex).
+
+EXPLICIT INPUT CLASSIFICATION
+------------------------------
+
+  CX01:
+    PoissonLelong.PrimitiveDirichletGRH
+    and _root_.RiemannHypothesis.
+
+  CX02:
+    LanglandsAssembly.AHVRPNTSharpCutoff.AHVRPNT_UNCONDITIONAL.
+
+  AX03:
+    For every k >= 1, an explicit AttackOnZeta.PhaseData k.
+    This is a project-local determinant/rounding construction candidate;
+    no global axiom is installed.
+
+  CX04:
+    CircleRealization provider, explicitly parameterized by CX01 and CX02.
+
+  BX30:
+    JensenInput for the selected PhaseData/CircleRealization pair.
+    This is the quantitative Jensen lower-bound endpoint and remains
+    a theorem-provider obligation, not a hidden axiom.
+
+  CX05:
+    Nonempty HVRMixedPacket for each selected CircleRealization.
+
+The structure ConditionalInputs exposes AX03, CX04, BX30 and CX05
+as fields. CX01 and CX02 are separate theorem arguments. The proof
+does not import OddZetaConditional.SoftAxioms and introduces no
+global axiom declarations.
+
+PROOF SPINE
+-----------
+
+  CX01 + CX02
+      -> CX04 circle realization provider
+  AX03 + CX04
+      -> actual circle receiver
+  BX30 + CX05
+      -> AttackOnZeta.HVR_GP_AHVRPNT_ODD_ZETA_IRRATIONALITY
+      -> universal odd-zeta irrationality.
+
+This is the existing per-weight mixed-HVR receiver route. It is not
+the newer single universal dyadic Gauss-vector packet route in
+B-Tier Sections 24 and 30. It provides a separate conditional route
+to the same arithmetic conclusion.
+
+NOT ASSUMED
+-----------
+
+  * no odd-zeta irrationality statement;
+  * no KGRH or KGRH-W;
+  * no OZI weak-Montgomery endpoint;
+  * no universal Dedekind RH;
+  * no Ball-Rivoal conclusion for individual odd weights;
+  * no implication from ordinary RH/GRH to the twisted KINGS series.
+
+EVIDENCE STATUS
+---------------
+
+  Source prepared and statically read back.
+  Lean compilation: NOT RUN.
+  Native E worker assignment: NOT YET RECORDED.
+  Kernel check: UNKNOWN.
+  Work pass: UNKNOWN.
+  Final certification: NOT CLAIMED.
+  Conditional-formal-closure signal: NOT YET AUTHORIZED.
+
+A native E work check must compile the exact target module, audit its
+transitive axioms, and return a FINISHED result bound to this exact
+source revision, worker and pinned environment. The #print axioms
+command in main.lean is an audit request, not evidence that the audit
+has already run.
+
+END
