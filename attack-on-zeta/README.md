@@ -654,3 +654,11 @@ independence theorem and an eventual nonzero GP coefficient Wronskian
 into the common GP/SOLOBOLO carrier. The arithmetic row adapter,
 target contraction, and identification with the SOLOBOLO reduced
 Wronskian remain open.
+
+## Gross Arithmetic Breakthrough (GAB)
+
+The [GAB B-Tier dossier](GROSS_ARITHMETIC_BREAKTHROUGH/README.md) is at
+v38. It now contains a GP-derived common Plucker row state with an
+eventually nonzero reduced Wronskian. The monomial construction does
+not contract to the odd-zeta target; a target-isolating polynomial
+sequence and denominator/height control remain open.
