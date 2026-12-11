@@ -2875,8 +2875,8 @@ sign convention that may be silently changed.
   BX28  ROYAL_MP12_PHASE_DEFECT_EXPANSION
 
     Exact finite-cutoff identity under RH, with the explicit formula
-    definitions in 22.1 and the Cauchy-Schwarz transfer inequality
-    (12.6) in 22.2.
+    definitions in 29.1 and the Cauchy-Schwarz transfer inequality
+    (12.6) in 29.2.
 
     Status: on-paper identity; Lean verification outstanding.
     RH remains an explicit CX input for this formulation.
@@ -2976,7 +2976,7 @@ remainder E_{P,T}(s) such that, on |s-1|=1/4,
   Z_P(g_P)(s)
     = S_{P,T}(s) + E_{P,T}(s),
 
-where S_{P,T} is the zero-phase sum in 26.2 with the actual
+where S_{P,T} is the zero-phase sum in 30.2 with the actual
 logarithmic-derivative kernel b_{chi,r}(s).
 
 A sufficient quantitative package is:
@@ -3000,7 +3000,7 @@ A sufficient quantitative package is:
        R_P(s)=sum_chi g_{P,chi}(-L'/L(s,chi))+U_P(s),
        with U_P uniformly bounded as in Section 24.
 
-By 26.2 and Cauchy-Schwarz in the circle variable, these conditions
+By 30.2 and Cauchy-Schwarz in the circle variable, these conditions
 give
 
   log(1+||Z_P(g_P)||_2^2)=o(P),
@@ -3081,7 +3081,7 @@ has yet been established.
 
 Classification:
   BX29  GAUSS_WEIGHTED_ROYAL_TRANSFER_INEQUALITY
-        Exact Cauchy-Schwarz inequality (26.2); awaiting Lean verification.
+        Exact Cauchy-Schwarz inequality (30.2); awaiting Lean verification.
 
   WX01  remains the coherent cross-character HVR/GP packet construction.
         The Royal route now gives a sharply specified sufficient
