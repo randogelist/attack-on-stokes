@@ -6,8 +6,6 @@ noncomputable section
 
 namespace AttackOnZetaSeriousCandidateKGRH
 
-open AttackOnZeta
-
 /-- Continuity of each fixed finite prime sum at the exponent-one boundary. -/
 theorem primeTerm_continuous (L n : ℕ) :
     Continuous (fun sigma : ℝ => primeTerm L n sigma) := by
@@ -88,7 +86,7 @@ nonsummability theorem for the prime-restricted von-Mangoldt series.
 theorem rational_value_contradicts_strong_slice
     {k L : ℕ} (H : StrongKGRHSlice k L)
     (r : ℚ)
-    (hr : AttackOnZeta.oddZeta k = (r : ℝ))
+    (hr : oddZeta k = (r : ℝ))
     (hqL : r.den ∣ L) : False := by
   let C : ℝ := ‖logDerivative H 1‖ + 1
   have hphi : 0 < (L.totient : ℝ) := by
@@ -182,7 +180,7 @@ slice; the logarithmic-derivative bridge is proved internally.
 -/ 
 theorem zeta7_irrational_of_KGRHStrongCofinalSeven
     (CX03 : KGRHStrongCofinalSeven) :
-    Irrational (AttackOnZeta.oddZeta 3) := by
+    Irrational (oddZeta 3) := by
   by_contra hnot
   obtain ⟨r, hr⟩ := exists_rat_of_not_irrational hnot
   let J := max 2 r.den
@@ -203,7 +201,7 @@ Mathlib.NumberTheory.LSeries.PrimesInAP.
 -/
 theorem ODD_ZETA_SERIOUS_CANDIDATE
     (CX03 : KGRHStrongCofinal) :
-    ∀ k : ℕ, 1 ≤ k → Irrational (AttackOnZeta.oddZeta k) := by
+    ∀ k : ℕ, 1 ≤ k → Irrational (oddZeta k) := by
   intro k hk
   by_contra hnot
   obtain ⟨r, hr⟩ := exists_rat_of_not_irrational hnot
