@@ -1,0 +1,85 @@
+ODD ZETA — BRANDT / KG49 / KG50 / OZI HANDOUT
+Date: 11 December 2026
+Repository target: attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE/BRANDT_KG49_OZI
+
+MAIN EXACT IDENTITY
+-------------------
+
+For k<j, put P=Z_k+Z_j and Q_j(p)=p^(3j-1)(p-1).
+
+    chi_P(p)=exp(2*pi*iQ_j(p)P),
+    chi_j(p)=exp(2*pi*iQ_j(p)Z_j).
+
+KG50 gives
+
+    chi_P(p) conjugate(chi_j(p))
+      =exp(2*pi*iQ_j(p)Z_k).
+
+The Hecke-generated Gross pair has columns g_+=a+w and g_-=a-w,
+where a is the eigenline projection of delta_6256 and w is the
+transverse projection of delta_3309-delta_2297.
+
+For the fixed embedding J:C^2->H_B,
+
+    det(J*J)=4||a||^2||w||^2>0.
+
+With v_P=(chi_P,1) and v_j=(chi_j,1),
+
+    det Gram(Jv_P,Jv_j)
+      =det(J*J)|exp(2*pi*iQ_j(p)Z_k)-1|^2.
+
+Thus the target phase defect is exactly a Brandt exterior-square
+Gram.
+
+OZI SECOND-ORDER ENERGY
+-----------------------
+
+For normalized prime weights,
+
+    Delta=sum_p w_p|exp(2*pi*iQ_j(p)Z_k)-1|^2
+          =2(1-Re m),
+
+and
+
+    Delta=(1-|m|^2)+|1-m|^2 >=1-|m|^2.
+
+The prime-resolved exterior-square receiver satisfies
+
+    ||B^(2)||^2=det(J*J)Delta.
+
+This is an exact candidate for OZI H_2. Its frozen OZI source
+identification remains open.
+
+KG49 INVERSE KINGS
+------------------
+
+If the phase exponent is polynomial in KINGS code variables,
+KG49 reconstructs the zero-code phase by integer powers of the
+sampled phase characters. No fractional roots are needed.
+The same prime, conductor, weight and normalization must be
+preserved at every code point.
+
+DENOMINATOR CORRECTION
+----------------------
+
+For ell_n=A_n-Q_k(p_n)Z_k with q_n clearing A_n and Q_k(p_n),
+the correct phase is scaled by q_n. Under the finite gap and
+q_n4^(-n)->0,
+
+    (7/8)q_n4^(-n)
+      <|phase difference|
+      <(25*pi/16)q_n4^(-n).
+
+The integer contradiction is then exact.
+
+OPEN
+----
+
+GP10: unbounded successful matched-anchor depths.
+KG52: actual PLUS-side phase provider.
+KG53-AGG: prime-resolved analytic transfer.
+KG55: actual code-phase polynomiality and cost ledger.
+OS07: exact OZI H_2 source identification.
+
+No unconditional universal odd-zeta irrationality theorem,
+native Lean pass, or final certification is claimed.
