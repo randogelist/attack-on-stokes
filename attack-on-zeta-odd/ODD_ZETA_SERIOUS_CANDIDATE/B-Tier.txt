@@ -1,0 +1,808 @@
+ODD_ZETA_SERIOUS_CANDIDATE
+B-TIER CONDITIONAL THEOREM DOSSIER
+======================================================================
+
+CANONICAL NAME: ODD_ZETA_SERIOUS_CANDIDATE
+NAME STATUS: FROZEN
+Repository: randogelist/attack-on-stokes
+Branch: main
+Research source inspected: 645563796ba3c62e2c700c6c10a765e178e062bd
+Workflow authority observed:
+  randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+CI contract observed:
+  randogelist/test/main/CI_WORKFLOW.md
+Date: 2026-12-11
+
+TIER: B-Tier, on-paper conditional derivation.
+SOURCE STATUS: prepared text; no Lean source or compilation is claimed.
+EVIDENCE: no worker assignment, no compile request, no native work pass,
+          no final certification, no database admission, no publication.
+PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS remains unchanged.
+
+This is a new conditional route. It does NOT rename, replace, or alter
+the existing canonical conjecture CONJECTURE_ZETA_ODD, the existing
+attack-on-zeta-odd/B-Tier.txt (the zeta(7) soft master), or the separate
+FRONTDOOR KINGS_THEOREM package.
+
+The acronym KGRH below is explicitly scoped to the twisted KINGS prime
+product defined in this dossier. It is NOT silently identified with
+classical Dirichlet GRH, Dedekind RH, or the existing FRONTDOOR
+KINGS_THEOREM.
+
+======================================================================
+0. EXECUTIVE STATEMENT
+======================================================================
+
+The core arithmetic mechanism is exact:
+
+  If zeta(2k+1) = a/q in lowest terms and q divides L, then the
+  KINGS phase is identically 1 on primes p == 1 (mod L).
+
+For L = j!, every positive denominator q divides some L. On that
+progression, the twisted logarithmic derivative therefore has the
+ordinary prime-number-theorem pole with normalized residue 1.
+
+The weak KINGS endpoint requires that this pole be absent. The two
+limits contradict one another.
+
+The GP Mellin receiver gives an equivalent positive mean-square
+formulation of the weak endpoint. The cofinal odd-zeta jumps give
+canonical positive weights for aggregating the countable family.
+
+The resulting conditional theorem is:
+
+  (for every k >= 1 and every j >= 2, the weak KINGS endpoint holds
+   at modulus j!)
+  =>
+  (for every k >= 1, zeta(2k+1) is irrational).
+
+A strong zero-free continuation hypothesis for the twisted KINGS
+product implies the weak endpoint and is therefore sufficient.
+
+The unresolved mathematical task is to derive the weak twisted
+cancellation uniformly over the factorial-modulus family from a
+specified RH/GRH/AHVR/GP package. Ordinary RH or Dirichlet GRH is
+not asserted to imply that twisted cancellation without a new
+transfer theorem.
+
+======================================================================
+1. EXACT DEFINITIONS
+======================================================================
+
+For k >= 1 write
+
+  z_k := zeta(2k+1),
+  Q_k(n) := n^(3k-1) (n-1),
+  e(t) := exp(2*pi*i*t),
+  P_L := {p prime : p == 1 (mod L)}.
+
+Here L >= 2 is fixed whenever a one-variable analytic limit is taken.
+The totient is phi(L).
+
+For Re(s) > 1 define the twisted KINGS prime product
+
+  K_{k,L}(s)
+    := exp( phi(L) * sum_{p in P_L} e(z_k Q_k(p)) p^(-s) ).
+
+Its logarithmic derivative is
+
+  D_{k,L}(s)
+    := phi(L) * sum_{p in P_L}
+         (log p) e(z_k Q_k(p)) p^(-s)
+     = - K'_{k,L}(s) / K_{k,L}(s).
+
+Both identities hold by absolute, locally uniform convergence on
+Re(s) > 1.
+
+Define the strong twisted KGRH input:
+
+  KGRH_STRONG(k,L):
+    K_{k,L} has a holomorphic, zero-free continuation to Re(s) > 1/2.
+
+Define the weak Abelian endpoint:
+
+  KGRH_WEAK(k,L):
+    lim_{sigma downarrow 1}
+      (sigma-1) D_{k,L}(sigma) = 0.
+
+The limit is along real sigma > 1.
+
+The strong input implies the weak endpoint. Indeed, if K has a
+holomorphic zero-free continuation to a neighborhood of s=1, then
+-K'/K is holomorphic there and is bounded on a smaller neighborhood.
+Multiplication by sigma-1 forces the limit to zero.
+
+The weak endpoint is the minimal KINGS input used by the arithmetic
+contradiction below. No zero-free continuation away from s=1 is
+needed for that contradiction.
+
+======================================================================
+2. MAIN THEOREM: FACTORIAL-MODULUS ODD-ZETA EXCLUSION
+======================================================================
+
+THEOREM ODD_ZETA_SERIOUS_CANDIDATE.
+
+Assume
+
+  for every k >= 1 and every j >= 2:
+      KGRH_WEAK(k, j!).
+
+Then
+
+  for every k >= 1:
+      zeta(2k+1) is irrational.
+
+Equivalently, the stronger family
+
+  for every k >= 1 and every j >= 2:
+      KGRH_STRONG(k, j!)
+
+is sufficient.
+
+The modulus family j! is cofinal under divisibility:
+for every integer q >= 1, there exists j >= 2 with q | j!.
+No fixed finite set of moduli has this property.
+
+----------------------------------------------------------------------
+2.1. Abelian prime number theorem in a fixed progression
+----------------------------------------------------------------------
+
+For each fixed L >= 2, the prime number theorem in arithmetic
+progressions gives
+
+  theta(x; L, 1)
+    := sum_{p <= x, p == 1 (mod L)} log p
+     ~ x / phi(L).
+
+Partial summation (equivalently, the Abelian theorem for this
+Chebyshev sum) gives
+
+  lim_{sigma downarrow 1}
+    (sigma-1) sum_{p in P_L} (log p) p^(-sigma)
+  = 1 / phi(L).                                      (PNT-AP)
+
+This use of the prime number theorem in arithmetic progressions is
+unconditional for each fixed L. RH is not required for (PNT-AP).
+
+----------------------------------------------------------------------
+2.2. Rationality collapses the KINGS phase
+----------------------------------------------------------------------
+
+Fix k >= 1 and suppose, for contradiction, that
+
+  z_k = a/q
+
+with integers a, q, q >= 1, and gcd(a,q)=1.
+
+Choose j >= max(2,q) and set L=j!. Then q | L.
+
+For every p in P_L,
+
+  p == 1 (mod L)
+  => L | (p-1)
+  => q | (p-1)
+  => q | p^(3k-1)(p-1)
+  => q | Q_k(p).
+
+Consequently,
+
+  e(z_k Q_k(p))
+    = exp(2*pi*i*a Q_k(p)/q)
+    = 1
+
+for every p in P_L.
+
+The twisted logarithmic derivative becomes exactly
+
+  D_{k,L}(sigma)
+    = phi(L) sum_{p in P_L} (log p) p^(-sigma).
+
+Applying (PNT-AP),
+
+  lim_{sigma downarrow 1}
+    (sigma-1) D_{k,L}(sigma)
+  = phi(L) * (1/phi(L))
+  = 1.                                                (RAT)
+
+But KGRH_WEAK(k,L) says that the same limit is zero. This is a
+contradiction.
+
+Therefore z_k is irrational. Since k was arbitrary, the universal
+conclusion follows.
+
+----------------------------------------------------------------------
+2.3. What is and is not used
+----------------------------------------------------------------------
+
+Used:
+  * q | j! for a sufficiently large j;
+  * the exact divisibility Q_k(p) = p^(3k-1)(p-1);
+  * the fixed-modulus prime number theorem in arithmetic progressions;
+  * KGRH_WEAK at the selected factorial modulus.
+
+Not used:
+  * RH;
+  * Dirichlet GRH;
+  * a uniform PNT-AP estimate as L varies;
+  * the GP receiver;
+  * Ball-Rivoal;
+  * an irrationality assumption;
+  * any finite numerical experiment.
+
+The proof is non-circular: rationality itself forces the phase to
+become 1 on a progression, while the assumed weak KINGS endpoint
+forbids the resulting nonzero Abelian residue.
+
+======================================================================
+3. GP MELLIN REALIZATION
+======================================================================
+
+Define the positive measure
+
+  dnu(x) = dx / ( sqrt(x) * (exp(2*sqrt(x)) + 1) ),
+  x > 0.
+
+Its Mellin transform is
+
+  M(z) := integral_0^infinity x^z dnu(x)
+        = 2^(-2z) Gamma(2z+1) eta(2z+1),
+
+for Re(z) > -1/2, where eta is the Dirichlet eta function.
+
+For k >= 1,
+
+  m_k := M(k)
+       = (2k)! (2^(2k)-1) / 2^(4k) * zeta(2k+1).
+
+Thus the normalized measure
+
+  dmu_k(x) := x^k dnu(x) / m_k
+
+is a probability measure.
+
+Its logarithmic characteristic function is
+
+  Phi_k(tau)
+    := integral_0^infinity x^(i*tau) dmu_k(x)
+     = M(k+i*tau) / M(k).
+
+Explicitly,
+
+  Phi_k(tau)
+    = 2^(-2*i*tau)
+      Gamma(2k+1+2*i*tau) / Gamma(2k+1)
+      * eta(2k+1+2*i*tau) / eta(2k+1).
+
+For the KINGS frequencies define
+
+  v_{k,p}(x) := x^(2*pi*i*z_k*Q_k(p)).
+
+Then
+
+  integral v_{k,p}(x) conjugate(v_{k,q}(x)) dmu_k(x)
+    = Phi_k(2*pi*z_k*(Q_k(p)-Q_k(q))).
+
+This is a positive-definite prime-indexed Gram kernel by construction.
+
+======================================================================
+4. GP PRIME-FRAME BOUND AND RECEIVER FINITENESS
+======================================================================
+
+This section records the explicit estimate needed to make the GP
+mean-square receiver a genuine equivalent formulation of KGRH_WEAK.
+
+Set
+
+  g_k := Q_k(3)-Q_k(2)
+       = 2*3^(3k-1) - 2^(3k-1).
+
+The map n -> Q_k(n) is strictly increasing for n >= 2. Hence for
+distinct primes p,q,
+
+  |Q_k(p)-Q_k(q)| >= g_k.
+
+Also g_k >= 14k for k >= 1.
+
+For b > 0 define
+
+  B_k(b)
+    := 1/(1-2^(-2k))
+       * sqrt( pi*b / sinh(pi*b) )
+       * (b+2k)^(2k) / (2k)!.
+
+The eta-series bound and the gamma recurrence give
+
+  |Phi_k(tau)| <= B_k(2*|tau|).
+
+For b >= 4*pi*g_k,
+
+  d/db log B_k(b)
+    = 1/(2b) - (pi/2)coth(pi*b) + 2k/(b+2k)
+    < 0,
+
+because b >= 56*pi*k. Thus B_k is decreasing on the range used
+below.
+
+For each fixed p, the positive differences Q_k(q)-Q_k(p) and the
+negative differences Q_k(p)-Q_k(q) are each distinct as q varies.
+The off-diagonal row sum is therefore bounded by
+
+  R_k := 2 * sum_{n >= g_k} B_k(4*pi*n).
+
+This bound is strictly less than 1. One explicit verification is:
+
+  1/(1-2^(-2k)) <= 4/3;
+  sinh(pi*b) >= exp(pi*b)/4 on the range b >= 4*pi*g_k;
+  (2k)! >= (2k/e)^(2k).
+
+Writing t=n/k >= 14 gives
+
+  2*log(e*(2*pi*t+1)) <= pi^2*t,
+
+and consequently
+
+  B_k(4*pi*n) <= (16*pi/3) sqrt(n) exp(-pi^2*n).
+
+It follows that
+
+  R_k <= (32*pi/3) * sum_{n >= 14} sqrt(n) exp(-pi^2*n) < 1.
+
+Schur's test now gives the prime-frame inequality. For every finitely
+supported coefficient family (c_p),
+
+  (1-R_k) sum_p |c_p|^2
+    <= integral |sum_p c_p v_{k,p}(x)|^2 dmu_k(x)
+    <= (1+R_k) sum_p |c_p|^2.                         (FRAME)
+
+The constants are independent of L.
+
+For real sigma >= 1 define
+
+  F_{k,L}(sigma,x)
+    := phi(L) * sum_{p in P_L}
+         (log p) p^(-sigma)
+         exp(2*pi*i*z_k*Q_k(p)*log(x)),
+
+and
+
+  G_{k,L}(sigma)
+    := integral_0^infinity
+         |F_{k,L}(sigma,x)|^2 dmu_k(x).
+
+At x=e,
+
+  F_{k,L}(sigma,e) = D_{k,L}(sigma).
+
+By (FRAME),
+
+  (1-R_k) phi(L)^2
+    * sum_{p in P_L} (log p)^2 p^(-2*sigma)
+  <= G_{k,L}(sigma)
+  <=
+  (1+R_k) phi(L)^2
+    * sum_{p in P_L} (log p)^2 p^(-2*sigma).
+
+Since sum_p (log p)^2/p^2 converges, the coefficient vectors
+converge in l^2 as sigma downarrow 1. The frame bounds imply
+
+  G_{k,L}(sigma) -> G_{k,L}(1) in (0,infinity).
+
+This establishes the receiver regularity needed below.
+
+======================================================================
+5. GKMTC: GP FORM OF THE WEAK KINGS ENDPOINT
+======================================================================
+
+Define
+
+  GKMTC(k,L):
+    lim_{sigma downarrow 1}
+      (sigma-1)^2 |D_{k,L}(sigma)|^2 / G_{k,L}(sigma) = 0.
+
+Because
+
+  G_{k,L}(sigma) -> G_{k,L}(1) in (0,infinity),
+
+we have the exact equivalence
+
+  GKMTC(k,L) <=> KGRH_WEAK(k,L).
+
+Indeed, the GKMTC quotient is
+  |(sigma-1)D_{k,L}(sigma)|^2 / G_{k,L}(sigma),
+and its denominator tends to a strictly positive finite limit.
+
+Also,
+
+  KGRH_STRONG(k,L)
+    => KGRH_WEAK(k,L)
+    <=> GKMTC(k,L).
+
+Therefore the main theorem can equivalently be stated with the
+factorial family of GKMTC inputs:
+
+  (for every k >= 1 and j >= 2, GKMTC(k,j!))
+  =>
+  (for every k >= 1, zeta(2k+1) is irrational).
+
+This is the GP receiver form of the same conditional theorem, not
+an additional independent assumption.
+
+======================================================================
+6. THE (1+i) PHASE-DISPERSION COMPANION
+======================================================================
+
+The same Mellin transform separates the scalar phase lift from the
+spectral phase lift.
+
+For m_k=M(k)>0,
+
+  m_k^(1+i) = m_k * exp(i*log(m_k)),
+
+whereas
+
+  M(k+i*k) = integral x^(k+i*k) dnu(x).
+
+Define
+
+  Disp_k := M(k+i*k) / m_k^(1+i).
+
+Then
+
+  Disp_k = exp(-i*log(m_k)) * Phi_k(k).
+
+Its exact magnitude is
+
+  |Disp_k|
+    = |Gamma(2k+1+2k*i) * eta(2k+1+2k*i)|
+      / ((2k)! * eta(2k+1)).
+
+Stirling's formula and eta(s)=1+O(4^(-k)) on this sequence give
+
+  |Disp_k|
+    = 2^(1/4)
+      * exp(-(pi/2-log(2))*k)
+      * (1+O(1/k)).
+
+This is an unconditional Mellin phase-dispersion asymptotic.
+
+It is not itself an irrationality proof. Its role is to provide a
+spectral phase coordinate for the GP receiver whose positive moment
+normalization is an explicit multiple of zeta(2k+1).
+
+======================================================================
+7. COFINAL ODD-ZETA JUMPS
+======================================================================
+
+Set
+
+  Z_k := zeta(2k+1),
+  J_k := Z_k-Z_(k+1)
+       = zeta(2k+1)-zeta(2k+3).
+
+Since zeta(s) is strictly decreasing for real s>1 and tends to 1,
+
+  J_k > 0,
+  J_k -> 0,
+  sum_{k=1}^infinity J_k = zeta(3)-1.
+
+Normalize:
+
+  omega_k := J_k/(zeta(3)-1).
+
+Then
+
+  omega_k > 0,
+  sum_{k=1}^infinity omega_k = 1.
+
+The Ball-Rivoal theorem gives
+
+  dim_Q span{1, zeta(3), zeta(5), ..., zeta(2N+1)}
+    >= (1+o(1))*log(N)/(1+log(2)).
+
+Consequently the classes [Z_k] in R/Q span an infinite-dimensional
+Q-vector space. Since
+
+  [Z_n] = [Z_1] - sum_{r=1}^{n-1} [J_r],
+
+the classes [J_k] also span an infinite-dimensional space.
+
+Therefore:
+  * infinitely many adjacent jumps J_k are irrational;
+  * a cofinal subsequence of the jump classes can be chosen
+    Q-linearly independent.
+
+More strongly, choose increasing indices r_0<r_1<... such that
+[Z_(r_l)] are Q-linearly independent in R/Q. Then the block jumps
+
+  B_l := Z_(r_l)-Z_(r_(l+1))
+
+are positive and Q-linearly independent modulo Q. They telescope:
+
+  sum_{l=0}^infinity B_l = Z_(r_0)-1.
+
+If r_(l+1)-r_l -> infinity, then
+
+  B_l ~ 2^(-(2*r_l+1)).
+
+These rank statements are literature-derived from Ball-Rivoal plus
+the exact telescoping identity. They do not prove GKMTC or KGRH_WEAK.
+
+======================================================================
+8. DOUBLE-COFINAL GP/KINGS TRACE
+======================================================================
+
+For j >= 2 put
+
+  L_j := j!,
+  lambda_j := 2^(1-j).
+
+Then lambda_j > 0 and sum_{j=2}^infinity lambda_j = 1.
+
+For sigma > 1 define
+
+  R_{k,j}(sigma)
+    := (sigma-1)^2 |D_{k,L_j}(sigma)|^2
+       / G_{k,L_j}(sigma),
+
+and
+
+  Theta_{k,j}(sigma)
+    := R_{k,j}(sigma)/(1+R_{k,j}(sigma)).
+
+Thus 0 <= Theta_{k,j}(sigma) < 1, and
+
+  Theta_{k,j}(sigma) -> 0
+    <=> GKMTC(k,L_j).
+
+Define the positive double-cofinal trace
+
+  C_DOUBLE(sigma)
+    := sum_{k=1}^infinity sum_{j=2}^infinity
+         omega_k lambda_j Theta_{k,j}(sigma).
+
+The weights are strictly positive and have total mass one.
+
+By dominated convergence and positivity,
+
+  lim_{sigma downarrow 1} C_DOUBLE(sigma)=0
+
+if and only if
+
+  for every k >= 1 and every j >= 2:
+      GKMTC(k,j!).
+
+The reverse implication is immediate termwise from positivity:
+each fixed positive weight times Theta is bounded by C_DOUBLE.
+The forward implication is dominated convergence, since Theta is
+bounded by 1 and the weights sum to 1.
+
+Combining Sections 5 and 2 gives
+
+  C_DOUBLE(sigma) -> 0
+    =>
+  all factorial-modulus KGRH_WEAK endpoints
+    =>
+  all odd zeta values are irrational.
+
+This is the canonical one-scalar packaging of the two cofinal
+directions:
+  * k: odd-zeta jump direction;
+  * j: denominator-detecting factorial-modulus direction.
+
+The double trace is equivalent to the full countable family of
+GKMTC endpoints. It is not a weaker substitute and does not by
+itself make the analytic cancellation easier.
+
+======================================================================
+9. RH / GRH / KGRH INPUT AUDIT
+======================================================================
+
+The arithmetic contradiction needs only the fixed-modulus PNT-AP
+limit, which is unconditional. Thus RH is not a required input for
+the denominator-detection proof.
+
+Classical Dirichlet GRH can supply sharper error estimates for
+primes in arithmetic progressions. It does not automatically control
+the additional nonlinear phase
+
+  exp(2*pi*i*zeta(2k+1)*Q_k(p)).
+
+That phase is not a fixed Dirichlet character modulo L. A separate
+analytic transfer theorem is needed to derive KGRH_WEAK or GKMTC
+from classical RH/GRH data.
+
+The strong KGRH_STRONG input in this dossier is a zero-free
+continuation statement for the particular twisted KINGS product
+K_{k,L}. It is stronger than the weak endpoint and sufficient for
+the theorem, but it is not the standard Dirichlet generalized RH.
+
+Current project cross-reference:
+  langlands-assembly/DIRICHLET_GRH_IDENTITY_MAP.md
+
+That map explicitly records the RH-to-Dirichlet-GRH frontier as
+open; it does not supply an inhabitant of that frontier. The current
+odd-zeta AHVR register records a conditional AHVR -> textbook
+Dirichlet GRH route, but does not identify that classical GRH with
+the twisted KINGS continuation defined here.
+
+Accordingly, this dossier makes NONE of the following unsupported
+inferences:
+
+  RH => Dirichlet GRH;
+  Dirichlet GRH => KGRH_STRONG;
+  Dirichlet GRH => KGRH_WEAK;
+  AHVR => KGRH_WEAK;
+  QQRH => KGRH_WEAK.
+
+Any such implication must be supplied as a separate exact theorem
+with its actual phase and uniformity hypotheses.
+
+======================================================================
+10. SINGLE OPEN ANALYTIC BRIDGE
+======================================================================
+
+The main theorem is already a complete conditional implication.
+Its unresolved input is isolated as:
+
+  KINGS_TWISTED_FACTORIAL_ABELIAN_CANCELLATION:
+
+    for every k >= 1 and j >= 2,
+      lim_{sigma downarrow 1}
+        (sigma-1) D_{k,j!}(sigma) = 0.
+
+Equivalent GP form:
+
+  for every k >= 1 and j >= 2,
+      GKMTC(k,j!).
+
+A stronger sufficient target is:
+
+  KINGS_TWISTED_FACTORIAL_ZERO_FREE_CONTINUATION:
+
+    for every k >= 1 and j >= 2,
+      K_{k,j!} continues holomorphically and without zeros
+      to Re(s)>1/2.
+
+The actual research question is whether the existing AHVR/QQRH/GP
+machinery can derive the weak factorial family, perhaps through a
+uniform phase-correlation or Mellin trace theorem. It is not enough
+to prove ordinary PNT-AP, which is already available.
+
+======================================================================
+11. FORMALIZATION AND DEPENDENCY INTERFACES
+======================================================================
+
+One exact theorem target:
+
+  ODD_ZETA_SERIOUS_CANDIDATE
+
+Minimal mathematical input:
+
+  KGRH_WEAK_FACTORIAL:
+    forall k >= 1, forall j >= 2,
+      KGRH_WEAK(k, Nat.factorial j).
+
+Conclusion:
+
+  forall k >= 1, Irrational(zeta(2*k+1)).
+
+Suggested lemma interfaces:
+
+  1. factorial_divisibility:
+       forall q >= 1, exists j >= 2, q | Nat.factorial j.
+
+  2. rational_phase_collapse:
+       zeta_k = a/q and q | L and p == 1 (mod L)
+       -> exp(2*pi*i*zeta_k*Q_k(p)) = 1.
+
+  3. pnt_ap_abelian_limit:
+       fixed L >= 2
+       -> Tendsto ((sigma-1) *
+            sum_{p == 1 mod L} log(p)/p^sigma)
+          (sigma downarrow 1) (1/phi(L)).
+
+  4. kgrh_strong_to_weak:
+       KGRH_STRONG(k,L) -> KGRH_WEAK(k,L).
+
+  5. factorial_modulus_rationality_contradiction:
+       KGRH_WEAK(k,j!) for every j >= 2
+       -> Irrational(zeta_k).
+
+  6. gp_frame_bound:
+       the prime-indexed Mellin Gram operator obeys (FRAME).
+
+  7. gkmtc_iff_weak:
+       GKMTC(k,L) <-> KGRH_WEAK(k,L).
+
+  8. double_cofinal_trace_iff_family:
+       C_DOUBLE(sigma) -> 0
+       <-> forall k,j GKMTC(k,j!).
+
+Only interfaces 1-5 are needed for the core conditional theorem.
+Interfaces 6-8 give the GP and cofinal trace realization.
+
+No Lean declaration, package dependency, or native verification is
+claimed to have been created by this TXT.
+
+======================================================================
+12. PROJECT INTEGRATION / NON-CONFLICTS
+======================================================================
+
+Existing sources preserved unchanged:
+
+  attack-on-zeta-odd/B-Tier.txt
+    Existing zeta(7) soft master.
+
+  attack-on-zeta-odd/A-Tierable-Axioms.txt
+    Existing zeta(7) AHVRPNT/GP/HVR conditional route and evidence
+    boundaries.
+
+  attack-on-zeta/CONJECTURE_ZETA_ODD.md
+    Existing frozen uniform adjacent rational-root admission.
+
+  attack-on-zeta/calibration/ODD_ZETA_EQUIVALENCE_CHAIN.md
+    Existing equivalent forms of that frozen admission.
+
+  langlands-assembly/DIRICHLET_GRH_IDENTITY_MAP.md
+    Existing Dirichlet-GRH identity map and open RH-to-GRH frontier.
+
+  Irrationality-operator/FRONTDOOR_SPECIALISATION_2/KINGS_THEOREM/
+    Existing FRONTDOOR KINGS theorem; distinct target.
+
+This package adds no global axiom and changes no existing conjecture
+definition. It is a separate conditional route whose exact external
+input is visible.
+
+======================================================================
+13. STATUS AND TIER DECISION
+======================================================================
+
+CLOSED ON PAPER:
+  * factorial divisibility detects every rational denominator;
+  * rationality collapses the twisted phase on the selected progression;
+  * PNT-AP gives the exact normalized residue 1;
+  * KGRH_WEAK gives residue 0;
+  * the contradiction proves the conditional universal theorem;
+  * KGRH_STRONG implies KGRH_WEAK;
+  * the cofinal odd-zeta jump telescoping identity;
+  * Ball-Rivoal implies infinite rational rank of the jump classes;
+  * the GP Mellin transform and characteristic-function identities;
+  * the stated prime-frame majorant and positive receiver bounds;
+  * GKMTC is equivalent to KGRH_WEAK;
+  * the double-cofinal trace is equivalent to the full GKMTC family.
+
+OPEN:
+  * deriving KGRH_WEAK for every factorial modulus from a stated
+    classical RH/GRH/AHVR/QQRH package;
+  * identifying the resulting GP receiver with the existing
+    OZI_UPSF_MASTER_ISOMETRY second-order block, if that integration
+    is pursued;
+  * any stronger holomorphic zero-free continuation route from
+    classical GRH.
+
+TIER:
+  B-Tier conditional theorem dossier.
+  The conditional implication is prederived; the analytic input
+  derivation remains open.
+  No unconditional odd-zeta irrationality theorem is claimed.
+  No A-Tierable signal is asserted until the missing input route is
+  reduced to an exact reviewed theorem or an explicitly accepted
+  external hypothesis.
+
+======================================================================
+14. CANONICAL NAME FREEZE
+======================================================================
+
+The canonical name is:
+
+  ODD_ZETA_SERIOUS_CANDIDATE
+
+This name denotes exactly the factorial-modulus KINGS/GP conditional
+route and its universal odd-zeta irrationality conclusion as stated
+in Section 2.
+
+The name is frozen. Do not silently rename it, merge it into
+CONJECTURE_ZETA_ODD, or use it for the separate FRONTDOOR
+KINGS_THEOREM.
+
+END OF DOSSIER
