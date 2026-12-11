@@ -1,6 +1,5 @@
 ODD ZETA — BRANDT / KG49 / KG50 / OZI HANDOUT
 Date: 11 December 2026
-Repository target: attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE/BRANDT_KG49_OZI
 
 MAIN EXACT IDENTITY
 -------------------
@@ -15,10 +14,7 @@ KG50 gives
     chi_P(p) conjugate(chi_j(p))
       =exp(2*pi*iQ_j(p)Z_k).
 
-The Hecke-generated Gross pair has columns g_+=a+w and g_-=a-w,
-where a is the eigenline projection of delta_6256 and w is the
-transverse projection of delta_3309-delta_2297.
-
+The Hecke-generated Gross pair has columns g_+=a+w and g_-=a-w.
 For the fixed embedding J:C^2->H_B,
 
     det(J*J)=4||a||^2||w||^2>0.
@@ -63,8 +59,8 @@ DENOMINATOR CORRECTION
 ----------------------
 
 For ell_n=A_n-Q_k(p_n)Z_k with q_n clearing A_n and Q_k(p_n),
-the correct phase is scaled by q_n. Under the finite gap and
-q_n4^(-n)->0,
+the q_n-scaled phase difference satisfies, under the finite gap
+and q_n4^(-n)->0,
 
     (7/8)q_n4^(-n)
       <|phase difference|
