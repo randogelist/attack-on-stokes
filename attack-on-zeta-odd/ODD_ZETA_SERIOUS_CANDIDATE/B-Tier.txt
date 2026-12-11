@@ -1090,6 +1090,20 @@ WX03  KINGS_NEG_FDSP2_PHASE_PACKET_LOCALIZATION
     The frozen OZI_UPSF_MASTER_ISOMETRY is not redefined. Its schematic
     graded form does not by itself establish this localization.
 
+WX04  ROYAL_ZERO_TO_KINGS_PRIME_PAIR_INTERTWINER
+
+  Goal:
+    Identify the Royal/Montgomery zero-phase defect with the
+    KINGS prime-pair dispersion receiver, preserving actual zero
+    ordinates, phases, normalized weights, cutoffs, and the complementary
+    defect orientation.
+
+  Boundary:
+    The direct MP12 phase-collapse orientation gives the opposite
+    endpoint under the naive identification. This optional polynomial-
+    phase branch is not a prerequisite for the dyadic Gauss-vector
+    WX01 route in Section 30.
+
 CX — EXPLICITLY PERMITTED CONJECTURAL INPUTS
 --------------------------------------------
 
@@ -2462,6 +2476,12 @@ STILL WX03:
   Construct the exact KINGS NEG/FDSP2 phase-packet embedding into the
   frozen OZI_UPSF master analysis operator.
 
+STILL WX04 (optional cross-branch endpoint):
+  Construct the Royal zero-phase to KINGS prime-pair intertwiner.
+  Its direct collapse orientation is opposite to the irrationality
+  Fourier endpoint; it is not required for the dyadic Gauss-vector
+  receiver.
+
 The single universal dyadic packet is now the preferred target for
 WX01. Its conditional implication is BX. No packet construction,
 Lean verification, or unconditional odd-zeta irrationality theorem
@@ -2471,7 +2491,7 @@ is claimed.
 
 
 ======================================================================
-19. WX01 — FOURIER RECEIVER REDUCTION AND THE EXACT OBSTRUCTION
+26. WX01 — FOURIER RECEIVER REDUCTION AND THE EXACT OBSTRUCTION
 ======================================================================
 
 Fix k,j,L with L >= 2. Let
@@ -2620,7 +2640,7 @@ all k,j,L, it is equivalent to the target and must be classified
 as target-equivalent, not as an independent RH-style CX axiom.
 
 ======================================================================
-20. WX01 RESEARCH DECISION
+27. WX01 RESEARCH DECISION
 ======================================================================
 
 The following routes have been distinguished:
@@ -2652,7 +2672,7 @@ label this edge BX until that estimate is proved from independent
 inputs or supplied as a clearly named stronger conjectural admission.
 
 ======================================================================
-21. NEW BX REGISTER ADDITIONS
+28. NEW BX REGISTER ADDITIONS
 ======================================================================
 
 BX16  FULL_FOURIER_PHASE_RECEIVER_IFF_ODD_ZETA_IRRATIONALITY
@@ -2679,7 +2699,7 @@ BX16  FULL_FOURIER_PHASE_RECEIVER_IFF_ODD_ZETA_IRRATIONALITY
 
 
 ======================================================================
-22. ROYAL / MONTGOMERY PHASE-DEFECT CROSS-INFERENCE
+29. ROYAL / MONTGOMERY PHASE-DEFECT CROSS-INFERENCE
 ======================================================================
 
 This section distinguishes three different objects that have previously
@@ -2880,7 +2900,7 @@ sign convention that may be silently changed.
 
 
 ======================================================================
-26. ROYAL PHASE DEFECT -> DYADIC GAUSS-VECTOR HVR TARGET
+30. ROYAL PHASE DEFECT -> DYADIC GAUSS-VECTOR HVR TARGET
 ======================================================================
 
 This is the relevant new cross-inference for the active WX01 in
