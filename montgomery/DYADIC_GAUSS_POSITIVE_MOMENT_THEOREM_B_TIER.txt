@@ -1,5 +1,5 @@
 DYADIC_GAUSS_POSITIVE_MOMENT_THEOREM B-TIER DERIVATION DOSSIER Version
-1.0 | 2026-12-11 Project: montgomery / attack-on-stokes Mathematical
+1.1 | 2026-12-11 Project: montgomery / attack-on-stokes Mathematical
 target: DYADIC_GAUSS_POSITIVE_MOMENT_THEOREM Primary source
 architecture: FDSP_2 / KINGS_THEOREM / KH01-KH05 Status: on-paper
 derivation; Lean verification pending.
@@ -503,7 +503,6 @@ v_n(0)=1, v_n(P)=1_(n odd)e(n/2^P).
 Define the finite positive matrix-valued Borel measure on [0,1]
 
 dM_c^S(t) :=sum_(n>=1)p_c(n)v_nv_n^*delta_(t_n)(t).
-
 Every atom is positive semidefinite.
 
 Its total trace mass is
@@ -1066,3 +1065,759 @@ The deformation coefficient is not a new project definition:
   a_(b,c)(j)
     := (c.val j : Real)/(denom b (j+1) : Real)
      = Frontdoor.variableTerm b c.val j.
+The index j+1 in the denominator and the shift j+1 in
+`dirichletLValue` are both essential and are preserved.
+
+16.3. Exact source for the positive coefficient majorant
+
+The actual parent module is:
+
+  Irrationality-operator/Frontdoor/VariableTailEdge.lean
+
+It provides:
+
+  Frontdoor.variableTerm
+  Frontdoor.variableTerm_nonneg
+  Frontdoor.variableTerm_le_inv_denom
+  Frontdoor.variable_series_summable
+  Frontdoor.denom_shift_ge_two_pow
+  Frontdoor.variableTerm_shift_le_geometric
+  Frontdoor.variableTail_bounds.
+
+The exact declaration
+
+  variableTerm_le_inv_denom
+
+states, for admissible c,
+
+  variableTerm b c n <= 1/(denom b n : Real).
+
+The exact declaration
+
+  variable_series_summable
+
+states
+
+  Summable (variableTerm b c).
+
+Historical native work pass for the exact current source text:
+
+  source commit:
+    1854b7c35367dd3f26e6e0489b4c6628c4c739ca
+
+  request:
+    frontdoor-edge-variabletail-20261206-r1-e09
+
+  target:
+    +Frontdoor.VariableTailEdge:leanArts
+
+  worker:
+    leaner-e-09
+
+  run:
+    47695217420
+
+  exit:
+    0
+
+The current `VariableTailEdge.lean` blob is identical to the
+source file at that work-pass commit. This is a source-bound
+work pass, not final certification.
+
+16.4. Derive the stronger denominator lower bound
+
+The existing source gives
+
+  denom b (n+1)=ratio b n * denom b n,
+
+and, for b>=2,
+
+  2<=ratio b n.
+
+Also
+
+  denom b 0=b^3+1>=2.
+
+Induction therefore gives the sharper estimate
+
+  BOX:
+  2^(n+1)<=denom b n.
+
+This strengthening is elementary and does not change the
+existing FRONTDOOR definitions.
+
+Combining it with `variableTerm_le_inv_denom` gives
+
+  0<=a_(b,c)(j)
+     <=1/denom b j
+     <=2^(-(j+1)).
+
+Consequently
+
+  sum_(j>=0)a_(b,c)(j)<=1.
+
+16.5. Exact W_c and its bounds
+
+Define
+
+  W_c(n)
+    :=1+sum_(j>=0)a_(b,c)(j)n^(-2(j+1)).
+
+For n>=1,
+
+  0<=n^(-2(j+1))<=1.
+
+All coefficients a_(b,c)(j) are nonnegative and have total
+sum at most one. Hence the defining series converges
+absolutely and
+
+  BOX:
+  1<=W_c(n)<=2.
+
+This definition uses the exact zero-based FDSP2 digit
+`c.val j`, not a reindexed or altered FRONTDOOR code.
+
+======================================================================
+17. INNER DIRICHLET L-SERIES — PINNED MATHLIB API
+======================================================================
+
+17.1. Exact pinned declarations
+
+The pinned Mathlib foundation contains:
+
+  Mathlib.NumberTheory.DirichletCharacter.Orthogonality
+    DirichletCharacter.fintype
+    DirichletCharacter.sum_char_inv_mul_char_eq
+
+  Mathlib.NumberTheory.DirichletCharacter.Bounds
+    DirichletCharacter.unit_norm_eq_one
+    DirichletCharacter.norm_le_one
+
+  Mathlib.NumberTheory.LSeries.Basic
+    LSeries.term
+    LSeries.term_zero
+    LSeries.term_of_ne_zero
+    LSeries.LSeries
+    LSeries.LSeriesSummable
+
+  Mathlib.NumberTheory.LSeries.Dirichlet
+    DirichletCharacter.LSeriesSummable_of_one_lt_re
+
+  Mathlib.Analysis.Fourier.ZMod
+    ZMod.stdAddChar
+    ZMod.𝓕
+    DirichletCharacter.fourierTransform_eq_gaussSum_mulShift
+    DirichletCharacter.IsPrimitive.fourierTransform_eq_inv_mul_gaussSum
+
+These are in the pinned MMSMFoundation source tree:
+
+  LeanCutout/NativeMathlib/MMSMFoundation/Mathlib/
+
+The 4.34rc2 copy is not required.
+
+17.2. Inner series identity
+
+Fix a DirichletLIndex i, let k=i.weight>=1, and put
+
+  s=2k+1>=3.
+
+For every j>=0, the complex argument of the inner L-value
+is the natural real integer
+
+  s+2(j+1)>1.
+
+The pinned theorem
+
+  DirichletCharacter.LSeriesSummable_of_one_lt_re
+
+therefore supplies absolute convergence of every inner
+Dirichlet L-series.
+
+The exact term definition is zero at n=0 and is
+
+  chi(n)/n^(s+2j+2)
+
+for n>=1.
+
+The pinned theorem
+
+  DirichletCharacter.norm_le_one
+
+gives |chi(n)|<=1 for every n, including nonunits.
+
+17.3. Double absolute convergence
+
+Let a_j=a_(b,c)(j). Then
+
+  sum_j a_j<=1.
+
+For every n>=1,
+
+  0<=n^(-2(j+1))<=1.
+
+Thus
+
+  sum_j sum_(n>=1)
+    a_j |chi(n)| n^(-(s+2j+2))
+
+  <=sum_j a_j sum_(n>=1)n^(-(s+2))
+
+  =zeta(s+2)sum_j a_j
+
+  <=zeta(s+2)<infinity.
+
+The base L-series is absolutely convergent because s>1.
+
+This justifies the Tonelli/Fubini interchange of the two
+absolutely convergent series.
+
+17.4. Exact FDSP2 Dirichlet representation
+
+Using the actual `dirichletLSeries` definition,
+
+  L_(chi,k)(c)
+    =L(chi,s)
+       +sum_(j>=0)a_j L(chi,s+2j+2).
+
+Expand each inner L-series and interchange the absolutely
+convergent double sum:
+
+  L_(chi,k)(c)
+    =sum_(n>=1)chi(n)n^(-s)
+       [1+sum_(j>=0)a_j n^(-2(j+1))].
+
+Therefore
+
+  BOX:
+  L_(chi,k)(c)
+    =sum_(n>=1)chi(n)W_c(n)n^(-(2k+1)).
+
+This is the exact KH01 identity using the current project
+definitions. It does not require the AX04 theorem as a
+hypothesis; it follows directly from the coefficient
+majorant and the inner Dirichlet-series convergence.
+
+The existing AX04 direct provider is nevertheless available
+as a reusable source theorem, as recorded below.
+
+======================================================================
+18. DYADIC GAUSS VECTOR — FINITE FOURIER API
+======================================================================
+
+18.1. Finite character type
+
+For q=2^P, P>=3, the pinned Mathlib instance
+
+  DirichletCharacter.fintype
+
+makes `DirichletCharacter Complex q` a finite type.
+
+The primitive block is the finite subtype
+
+  X_P
+    :={chi : DirichletCharacter Complex q // chi.IsPrimitive}.
+
+The source definition is
+
+  DirichletCharacter.IsPrimitive chi
+    := chi.conductor=q.
+
+The trivial character modulo one is the reference coordinate.
+
+18.2. Use the standard additive character
+
+Use the pinned
+
+  ZMod.stdAddChar
+
+as the exact finite additive phase. Define
+
+  e_q(u):=stdAddChar (u : ZMod q).
+
+This is the project-compatible finite version of exp(2*pi*i*u/q).
+
+Define for every character modulo q
+
+  g_(P,chi)
+    :=(phi(q):Complex)^(-1)
+       *sum_(u : (ZMod q)^unit)
+          e_q(u.val)*chi(u^(-1).val).
+
+On units, chi(u^(-1)) is the inverse/conjugate character
+value. This convention is chosen to match the pinned
+`sum_char_inv_mul_char_eq` theorem directly.
+
+18.3. Exact finite Fourier inversion
+
+For n>=1,
+
+  sum_(chi mod q)g_(P,chi)chi(n)
+    =(phi(q):Complex)^(-1)
+      *sum_(u unit)e_q(u)
+         *sum_(chi mod q)chi(u^(-1)*n).
+
+The pinned orthogonality theorem says
+
+  sum_(chi mod q)chi(u^(-1)*n)
+    = if u=n mod q then phi(q) else 0,
+
+because u is a unit.
+
+If n is odd, it is a unit modulo q and exactly one u
+contributes. If n is even, it is not a unit and no u
+contributes.
+
+Therefore
+
+  BOX:
+  sum_(chi mod q)g_(P,chi)chi(n)
+    = e_q(n) if n is odd,
+      0      if n is even.
+
+18.4. Unit norm by multiplicative Parseval
+
+The vector g_P has norm one. This can be proved directly
+from the same finite character orthogonality, without
+invoking the primitive Gauss-sum magnitude theorem.
+
+Expand
+
+  sum_chi |g_(P,chi)|^2
+
+as a double sum over units u,v. The inner character sum is
+zero unless u=v and equals phi(q) when u=v. Since |e_q(u)|=1,
+
+  BOX:
+  sum_(chi mod q)|g_(P,chi)|^2=1.
+
+18.5. Imprimitive coefficients vanish
+
+If chi modulo 2^P is imprimitive, its conductor is a proper
+divisor of 2^P, hence divides 2^(P-1). It therefore factors
+through the reduction modulo 2^(P-1).
+
+The two odd lifts u and u+2^(P-1) have the same image
+modulo 2^(P-1), so
+
+  chi((u+2^(P-1))^(-1))
+    =chi(u^(-1)).
+
+But
+
+  e_q(u+2^(P-1))=-e_q(u).
+
+Pairing the two lifts in the definition of g gives
+
+  g_(P,chi)=0
+
+for every imprimitive chi.
+
+Thus the full character Fourier identity restricts exactly
+to the primitive block X_P, and
+
+  sum_(chi in X_P)|g_(P,chi)|^2=1.
+
+Important simplification:
+  The master theorem only needs the unit-norm identity.
+  Individual flatness |g_(P,chi)|=|X_P|^(-1/2) is optional.
+  It can be derived separately from the primitive Gauss-sum
+  magnitude theorem, but is not a dependency of the
+  positive-moment identity.
+
+======================================================================
+19. SOURCE-ALIGNED MASTER IDENTITY
+======================================================================
+
+With the exact source definitions and the finite Fourier
+identity established above, the rest of the derivation is
+unchanged.
+
+For a finite set S of dyadic levels, form the tagged finite
+character coordinate space
+
+  I_S={chi_0} disjoint_union (disjoint_union_(P in S)X_P).
+
+For n>=1 define
+
+  u_n=(chi(n))_(chi in I_S),
+
+  t_n=n^(-2),
+  p_c(n)=W_c(n)n^(-3),
+
+  A_r(c;S)=sum_n p_c(n)t_n^r u_nu_n^*.
+
+Because 1<=W_c(n)<=2,
+
+  sum_n p_c(n)<=2zeta(3),
+
+so every A_r is a finite positive semidefinite matrix.
+
+For each P in S let h_P have coordinates conjugate(g_(P,chi))
+on X_P and zero elsewhere; let h_0 be the trivial-character
+coordinate vector.
+
+Then
+
+  h_P^*u_n=e_q(n) if n is odd, and 0 if n is even,
+
+  h_0^*u_n=1.
+
+The compression vectors are orthonormal because their
+character-coordinate supports are disjoint and ||g_P||=1.
+
+For every r>=0,
+
+  h_P^*A_r(c;S)h_Q
+    =sum_(n odd)W_c(n)n^(-(2r+3))
+       e(n(2^(-P)-2^(-Q))).
+
+In particular, at r=k-1,
+
+  BOX:
+  sum_(chi in X_P)g_(P,chi)L_(chi,k)(c)
+    =h_P^*A_(k-1)(c;S)h_0
+    =sum_(n odd)W_c(n)n^(-(2k+1))e(n/2^P).
+
+This is the exact source-aligned
+DYADIC_GAUSS_POSITIVE_MOMENT_THEOREM.
+
+The matrix measure, Herglotz and GP factorizations follow
+from the same positive rank-one sum and are unchanged.
+
+======================================================================
+20. AX04 / AX03 SOURCE PROVIDER REUSE
+======================================================================
+
+20.1. AX03 inner L-value bound
+
+The current AX03 B-Tier evidence records an unconditional
+native work pass for
+
+  NumberTheory.FrontdoorSpecialisation2.AX_DIRICHLET_SHIFT_LEADING_COEFFICIENT_native.
+
+Exact source:
+  ee64c01a0bf9ac670536b5c695eab8ed5453ac14
+
+Worker:
+  leaner-e-03
+
+Run:
+  48156716307
+
+Exit:
+  0
+
+The theorem `ax03_value_uniform_bound` is in the current
+`DirichletShiftExpansion_uncompiled.lean`, whose blob is
+identical to the inspected work-pass source.
+
+20.2. AX04 direct provider
+
+The exact AX04 proposition is
+
+  AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY
+
+with fields:
+  uniform_bound;
+  normSummable;
+  summable.
+
+The direct provider is
+
+  ax04_worker03_native
+
+in
+
+  AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY/
+    Worker03DirectHandoff_uncompiled.lean.
+
+Historical native work pass:
+  source commit cc4a6059a8ee4075e375ac00e0696645bc24b0f9
+  request fdsp2-ax04-direct-cc4a6059-e03
+  worker leaner-e-03
+  run 48158180508
+  exit 0
+
+The current Worker03 source blob is identical to the
+work-pass source. Its direct dependencies
+ParentDigitSummability_uncompiled.lean and
+DirichletShiftExpansion_uncompiled.lean are also identical
+to their source-bound versions.
+
+The reported axioms are the ordinary Lean axioms:
+  propext, Classical.choice, Quot.sound.
+
+This is a historical native work pass, not final
+certification, database admission, or publication.
+
+20.3. Role in the present theorem
+
+AX04 may be imported as a reusable source theorem for the
+outer FDSP2 deformation summability.
+
+It is not a conjectural input. The direct double-series
+argument in Section 17 also independently proves the
+specific absolute convergence needed by the master identity.
+
+Thus the master theorem need not wait for a new AX04 proof
+or add an AX04 premise.
+
+======================================================================
+21. UPDATED AX / WX / CX / BX REGISTER======================================================================
+
+AX:
+  AX01 DYADIC_GAUSS_POSITIVE_MOMENT_THEOREM.
+  AX02 DYADIC_GAUSS_MATRIX_HERGlOTZ.
+  AX03 DYADIC_GAUSS_GP_FACTORISATION.
+  AX04 ODD_ZETA_DYADIC_BOUNDARY_RECOVERY.
+
+WX:
+  NONE.
+
+CX:
+  NONE required for the structural theorem.
+
+BX:
+  BX01 FDSP2 exact deformation representation.
+  BX02 finite dyadic character orthogonality.
+  BX03 normalized Gauss-vector unit norm.
+  BX04 positive finite matrix moment carrier.
+  BX05 isometric Gauss compression.
+  BX06 exact cross-conductor kernel.
+  BX07 KINGS scalar master identity.
+  BX08 positive-definite kernel theorem.
+  BX09 finite positive matrix-valued measure.
+  BX10 matrix-valued Herglotz resolvent.
+  BX11 Hilbert-Schmidt / GP factorization.
+  BX12 undeformed odd-zeta boundary recovery.
+  BX13 conditional Royal Court contraction corollary.
+  BX14 FDSP2 source/API alignment and native provider reuse.
+
+BX14 closes the only original WX. It is an on-paper source
+integration result, not a new Lean work pass for the master
+theorem.
+
+======================================================================
+22. FORMALIZATION ENTRYPOINT AND DEPENDENCY PLAN
+======================================================================
+
+Exact existing imports:
+
+  FRONTDOOR_SPECIALISATION_2.Endpoint_uncompiled
+  FRONTDOOR_SPECIALISATION_2.AX_FRONTDOOR_DIRICHLET_ABSOLUTE_SUMMABILITY.Worker03DirectHandoff_uncompiled
+  Mathlib.NumberTheory.DirichletCharacter.Orthogonality
+  Mathlib.Analysis.Fourier.ZMod
+
+The project lakefile already has an opt-in
+`FrontdoorSpecialisation2` library containing the FDSP2
+endpoint and AX04 folders, and an opt-in `KingsTheorem`
+library. The new theorem should be added as a new opt-in
+library/module without changing the existing default target.
+
+Suggested modules:
+
+  DYADIC_GAUSS_POSITIVE_MOMENT_THEOREM/
+    main.lean
+    Spine/
+      FDSP2Source.lean
+      DyadicCharacters.lean
+      GaussVector.lean
+      GaussFourier.lean
+      PositiveMoments.lean
+      Compression.lean
+      CrossConductorKernel.lean
+      MatrixMeasure.lean
+      MatrixHerglotz.lean
+      GPFactorization.lean
+      OddZetaBoundary.lean
+
+The exact dependency order is:
+
+  FDSP2 source declarations
+    -> coefficient majorant W_c
+    -> inner Dirichlet L-series expansion
+    -> finite character orthogonality
+    -> Gauss vector and unit norm
+    -> positive matrix moments
+    -> finite compression
+    -> KINGS scalar identity
+    -> matrix-valued measure / Herglotz / GP
+    -> optional W_base=1 odd-zeta boundary corollary.
+
+The Royal Court corollary stays in a separate optional module
+until the exact index scope of the existing Royal Court
+theorem is verified.
+
+No source edits, branch edits, Lakefile edits, compiler
+assignment, worker submission, or Lean execution were made
+during this audit.
+
+======================================================================
+23. FINAL WX DISPOSITION
+======================================================================
+
+The original WX01 was:
+
+  verify exact Lean names, coercions, admissible-code
+  hypotheses, and character-extension conventions in the
+  pinned FDSP_2 source before formal imports are selected.
+
+This is now completed on paper:
+  - exact FDSP2 declarations inspected;
+  - exact zero-based digit and j+1 denominator shift aligned;
+  - existing summability and denominator majorants identified;
+  - exact Mathlib 4.33 character orthogonality API identified;
+  - exact finite character Fintype API identified;
+  - exact standard additive character / Fourier API identified;
+  - exact AX03 and AX04 source-bound work-pass providers identified;
+  - current source blobs compared against their historical
+    work-pass sources where reused.
+
+Therefore:
+
+  WX01 -> BX14.
+
+The structural theorem has no remaining WX endpoint and no
+conjectural input. It is A-Tierable within the project.
+
+This does not mean the master theorem has been compiled or
+kernel-verified. A-Tier preparation is ready; A-Tier execution
+must follow the authorized native E-worker route.
+
+END OF WX SOURCE/API CLOSURE
+
+
+======================================================================
+24. INDEX-LIFT DETAIL AND ZETA-INDEPENDENCE CLARIFICATION
+======================================================================
+
+24.1. Finite primitive block versus the project wrapper
+
+The project wrapper
+
+  PrimitiveDirichletCharacter
+
+is Countable because its modulus varies.
+
+For a fixed q=2^P, do not attempt to obtain a Fintype
+instance on the whole wrapper. Instead use the finite subtype
+
+  X_P
+    :={chi : DirichletCharacter Complex q // chi.IsPrimitive}.
+
+The pinned `DirichletCharacter.fintype` instance makes the
+ambient character type finite, and the primitive subtype
+inherits finiteness.
+
+For each chi in X_P, define its project wrapper by
+
+  primitiveWrap(P,chi)
+    := {
+         modulus := q,
+         modulus_pos := Nat.two_pow_pos P,
+         character := chi.val,
+         isPrimitive := chi.property
+       }.
+
+Then for k>=1 define the exact project index
+
+  index(P,k,chi)
+    := {
+         primitive := primitiveWrap(P,chi),
+         weight := k,
+         weight_pos := k
+       }.
+
+The project `dirichletLSeries` at this index is exactly
+the mathematical L_(chi,k)(c) used in the theorem.
+
+The reference coordinate is the trivial character modulo
+one, using the existing primitive-level-one lemma.
+
+This separates:
+  - finite Fourier/linear algebra over a fixed modulus;
+  - the project wrapper that retains modulus and primitive
+    evidence for the FDSP2 endpoint.
+
+24.2. Why no individual Gauss-sum magnitude theorem is needed
+
+The core master identity needs only
+
+  sum_chi |g_(P,chi)|^2=1.
+
+This follows directly from finite character orthogonality,
+as proved in Section 18.4.
+
+It is unnecessary to prove the stronger coordinatewise
+flatness
+
+  |g_(P,chi)|=|X_P|^(-1/2)
+
+for the structural theorem.
+
+That stronger statement follows from the classical primitive
+Gauss-sum magnitude theorem and can be added as a separate
+lemma if the root-number interpretation is needed for the
+independent HVR project.
+
+Thus the minimal A-Tier proof depends only on:
+  - finite character orthogonality;
+  - the additive character on ZMod(2^P);
+  - the elementary q versus q/2 pairing for imprimitive
+    coefficients.
+
+This is a strict simplification of the formalization route.
+
+24.3. Meaning of the occurrence of zeta(3)
+
+The trace bound may be written as
+
+  Tr A_0(c;S)
+    <=2(|I_S|)sum_(n>=1)n^(-3).
+
+The shorthand `zeta(3)` denotes only this convergent
+p-series constant.
+
+No arithmetic property of zeta(3), no irrationality,
+no transcendence, no zero-location theorem, and no
+special-value identity is used.
+
+If complete notational separation is preferred, define
+
+  C_3:=sum_(n>=1)n^(-3)<infinity
+
+and write all trace bounds using C_3.
+
+The odd-zeta boundary recovery in Section 10 is a separate
+corollary. It is not a premise of the structural theorem.
+
+24.4. Final theorem binders
+
+The source-exact main theorem should be stated with:
+
+  b : Nat,
+  hb : 2 <= b,
+  sigma : Real,
+  hs : 0 < sigma,
+  ht : sigma < 1,
+  c : FrontdoorCode b sigma,
+  k : Nat,
+  hk : 1 <= k,
+  S : Finset Nat,
+  hS : forall P in S, 3 <= P,
+  P in S.
+
+The finite matrix carrier is then defined over the tagged
+finite index set consisting of:
+  - the primitive character block X_P for each P in S;
+  - the trivial conductor-one reference coordinate.
+
+The master theorem's exact project-facing output is:
+
+  K_(P,k)(c)
+    =h_P^* A_(k-1)(c;S) h_0
+    =sum_(n odd) W_c(n)n^(-(2k+1)) stdAddChar(n mod 2^P).
+
+No zeta arithmetic hypothesis appears among its binders.
+
+END OF INDEX-LIFT / INDEPENDENCE CLARIFICATION
