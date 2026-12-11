@@ -1,0 +1,529 @@
+STRONG KGRH FROM EXISTING RH-TYPE ADMISSIONS
+B-TIER RESEARCH DOSSIER
+Version: 1.0
+Date: 2026-12-11
+Repository: randogelist/attack-on-stokes
+Branch: main
+Observed branch head before this file: 524bded2fa3bf8125cfe1d8b9e8c87ace14955f3
+
+======================================================================
+0. TARGET AND EVIDENCE CONTRACT
+======================================================================
+
+Primary target:
+
+  KGRH_STRONG_ALL:
+    for every k>=1 and every L>=2, the KINGS prime Euler function
+    has a holomorphic zero-free continuation to Omega={s:Re(s)>1/2}.
+
+Frozen definitions:
+
+  z_k = zeta(2k+1),
+  Q_k(x)=x^(3k-1)(x-1),
+
+  F_(k,L)(s)
+    = phi(L) sum_(p prime, p==1 mod L)
+        exp(2*pi*i*z_k*Q_k(p))*p^(-s),
+
+  K_(k,L)(s)=exp(F_(k,L)(s)),
+
+  D_(k,L)(s)
+    = phi(L) sum_(p prime, p==1 mod L)
+        (log p) exp(2*pi*i*z_k*Q_k(p))*p^(-s)
+    = -K'_(k,L)(s)/K_(k,L)(s),
+
+initially on Re(s)>1.
+
+Strong KGRH means that K_(k,L) has a holomorphic, zero-free
+continuation to Omega. Since Omega is simply connected, this is
+equivalent to holomorphic continuation of D_(k,L) to Omega:
+integrate -D, choose the constant at a base point s0>1, and
+exponentiate.
+
+The present task is NOT to assume KGRH, KGRH-W, odd-zeta
+irrationality, or any target-equivalent endpoint.
+
+Scope distinction:
+  - Full target: every k,L.
+  - Zeta(7) specialization: k=3.
+  - For irrationality of one z_k, strong KGRH on an unbounded
+    factorial family j! (or the k=3 thin family 6^t) is sufficient.
+    That weaker modulus scope is not the full KGRH_STRONG_ALL target.
+
+Evidence labels:
+  AX = paper-closed theorem/identity within the admitted input scope.
+  CX = an existing named conjectural/RH-type admission, stated exactly.
+  WX = the remaining research endpoint.
+  BX = paper-closed formal endpoint awaiting native Lean verification.
+
+No Lean compilation, worker assignment, kernel verification, final
+certification, database admission or publication is claimed here.
+
+======================================================================
+1. EXISTING INPUT REGISTER AND EXACT SCOPE
+======================================================================
+
+CX-RH01  AX_UNIVERSAL_DEDEKIND_RH
+
+  For every number field K, every nontrivial zero of zeta_K(s)
+  lies on Re(s)=1/2.
+
+  Exact role:
+    Supplies Dedekind RH for each fixed cyclotomic field
+    Q(zeta_L), and by cyclotomic factorization supplies primitive
+    Dirichlet GRH for each fixed modulus.
+
+  Does NOT itself give a bound uniform in a growing family of
+  characters, conductors, or a selected additive Fourier vector.
+
+CX-AHVR01  FULL_AHVR
+
+  The full characterwise AHVR package supplies the individual
+  CharacterWitness / RawCharacterEstimate outputs at each fixed
+  primitive Dirichlet character.
+
+  Exact limitation:
+    The constants in RawCharacterEstimate may depend on the
+    character. No common bound for a growing Gauss-weighted
+    family is part of the current signature.
+
+CX-AHVRPNT01  AHVRPNT_UNCONDITIONAL
+
+  The premise-free sharp prime-statistic / zero-statistic
+  reconstruction is available for each fixed primitive character
+  and each fixed compactly supported test.
+
+  Exact limitation:
+    This is pointwise in the character and in the test. The
+    current statement does not give uniformity for a sequence
+    of conductors q_j, a changing test family, or the selected
+    polynomial Gauss direction b_j.
+
+CX-QQRH01  ALL-SLOPE QQRH
+
+  The registered all-slope QQRH package is equivalent to ordinary
+  Riemann RH in its stated profile.
+
+  Exact limitation:
+    It is a zero-location statement for the ordinary zeta profile.
+    It does not identify the mixed KINGS additive phase or provide
+    a cross-character Gram bound.
+
+CX-RR01  HVR_POSITIVE_RESOLVENT / RR-HERGLOTZ
+
+  The existing positive-resolvent and Herglotz representations
+  may be used with their exact characterwise data.
+
+  Exact limitation:
+    Positivity and a separate resolvent representation for each
+    character do not by themselves create a common cross-character
+    Hilbert space or bound the selected Gauss-vector quadratic form.
+
+CX-GP01  GP / UPSF POSITIVE GRAM INPUTS
+
+  The project has positive Gram, Parseval, and analysis-operator
+  identities, including the frozen OZI_UPSF_MASTER_ISOMETRY.
+
+  Exact limitation:
+    The OZI_UPSF master analysis operator has not been identified
+    with the actual KINGS character-resolvent Gram or its
+    second-order prime-pair block. Positivity alone gives a
+    nonnegative quadratic form, not the uniform upper bound needed
+    below.
+
+THEOREM INPUT T-FW  ARTIN-SCHREIER / WEIL
+
+  The finite-field additive-character Weil bound is an established
+  theorem input. For q prime, q>3k, q not dividing L, and a not
+  zero mod q, it gives the principal multiplicative Fourier
+  coefficient
+
+    r_(k,q)(a)
+      = (q-1)^(-1) sum_(u in F_q^*) e_q(a Q_k(u))
+      = O_k(q^(-1/2)).
+
+  This controls the principal coordinate. It does not control
+  the full nonprincipal Gauss-vector direction.
+
+======================================================================
+2. PAPER-CLOSED TRANSFER SPINE
+======================================================================
+
+AX-01  UNIVERSAL DEDEKIND RH -> PRIMITIVE DIRICHLET GRH
+
+  For each fixed modulus M, factor zeta_(Q(zeta_M))(s) into
+  primitive Dirichlet L-functions and zero-free imprimitive
+  Euler factors. The admitted Dedekind RH therefore places every
+  nontrivial primitive Dirichlet zero on Re(s)=1/2.
+
+  The constants in any explicit formula may depend on the fixed
+  conductor unless a separate uniform estimate is proved.
+
+AX-02  KRONECKER PRIME-PHASE REALIZATION
+
+  For any prescribed phases omega_p in the unit circle, the
+  logarithms of distinct primes are Q-linearly independent:
+  an integer relation sum n_p log p=0 would imply
+  product p^(n_p)=1, contrary to unique factorization.
+
+  Therefore a sequence tau_j -> infinity can be selected with
+    p^(-i tau_j) -> omega_p
+  for every fixed prime p, by finite-dimensional Kronecker
+  approximation followed by a diagonal construction.
+
+  This supplies phase matching only. It does not supply local
+  boundedness of the translated Dedekind zeta functions.
+
+AX-03  CYCLOTOMIC EULER-FACTOR LIMIT
+
+  Fix k,L and K_L=Q(zeta_L). Along a phase-matching sequence,
+  the Euler products of zeta_(K_L)(s+i tau_j) converge locally
+  uniformly on Re(s)>1 to
+
+    H_(k,L)(s) B_(k,L)(s),
+
+  where H is the KINGS split-prime Helson product and B is the
+  product of nonsplit and ramified corrections.
+
+  The nonsplit factors have residue degree at least two, so their
+  logarithms converge normally on Re(s)>1/2. The ramified
+  correction is finite. Thus B is holomorphic and zero-free on
+  Omega.
+
+AX-04  DEDekIND RH + VERTICAL COMPACTNESS -> STRONG KGRH
+
+  Add the single condition that the same phase-matching sequence
+  is locally bounded on every compact subset of Omega:
+
+    limsup_j sup_(s in C) |zeta_(K_L)(s+i tau_j)| < infinity
+    for every compact C subset Omega.
+
+  Montel gives a locally uniform holomorphic limit. Dedekind RH
+  makes every translate zero-free on Omega away from its moving
+  pole; Hurwitz makes the nonzero limit zero-free. Division by B
+  gives a holomorphic zero-free continuation of H. The
+  logarithmic-derivative identity and integration then give
+  KGRH_STRONG(k,L).
+
+  Status: on-paper conditional implication; Lean verification
+  remains pending.
+
+AX-05  STRONG KGRH <-> HOLOMORPHIC LOG-DERIVATIVE
+
+  If D_(k,L) is holomorphic on simply connected Omega, integrate
+  -D and exponentiate. Conversely, a holomorphic zero-free K
+  gives D=-K'/K holomorphic.
+
+AX-06  PRIME-DISCREPANCY SUFFICIENT CRITERION
+
+  Put
+    S_(k,L)(X)
+      = phi(L) sum_(p<=X, p==1 mod L)
+          (log p)e(z_k Q_k(p)).
+
+  If for every epsilon>0,
+    S_(k,L)(X)=O_(k,L,epsilon)(X^(1/2+epsilon)),
+  then partial summation gives locally uniform convergence of
+  D_(k,L) on Omega, hence Strong KGRH.
+
+  This is sufficient, not claimed necessary.
+
+======================================================================
+3. SELECTED RH-DERIVATION ROUTE: MOVING RATIONAL CONDUCTORS
+======================================================================
+
+This is the preferred route for deriving Strong KGRH from the
+existing AHVRPNT / QQRH / GP / RR machinery.
+
+Fix k,L. Choose primes q_j -> infinity, q_j>3k, q_j not dividing L,
+and nonzero residues a_j with a_j/q_j -> z_k.
+
+For q=q_j and a=a_j, expand the polynomial additive phase on
+F_q^* in multiplicative characters:
+
+  e_q(a Q_k(u))
+    = sum_(psi mod q) b_(a,psi) psi(u),
+
+  b_(a,psi)
+    = (q-1)^(-1) sum_(u in F_q^*)
+         e_q(a Q_k(u)) conjugate(psi(u)).
+
+Parseval gives
+  sum_psi |b_(a,psi)|^2=1,
+and Cauchy-Schwarz gives
+  sum_psi |b_(a,psi)| <= sqrt(q-1).
+
+The principal coefficient satisfies the Artin-Schreier/Weil
+bound r_(k,q)(a)=O_k(q^(-1/2)).
+
+Insert the progression projector
+  phi(L) 1_(n==1 mod L)=sum_(eta mod L) eta(n)
+on units. The rational-phase logarithmic derivative is therefore
+a finite linear combination of the Dirichlet logarithmic
+derivatives for eta*psi, plus the explicitly controlled
+prime-power and principal terms.
+
+Under universal Dedekind RH, every fixed character factor has
+the required zero location on Omega. The principal coefficient
+tends to zero by the Weil estimate.
+
+The exact missing step is local boundedness of the selected
+mixed character combination as q_j grows.
+
+======================================================================
+4. EXACT DIRECTIONAL ZERO-RESOLVENT FORMULATION
+======================================================================
+
+For each primitive character chi, let its nontrivial zeros be rho,
+and define the centered resolvent
+
+  R_chi(s)
+    = sum_rho [1/(s-rho)-1/(2-rho)],  s in Omega.
+
+The centered sum is locally absolutely convergent away from zeros.
+Under Dedekind RH, all these zeros lie on Re(s)=1/2.
+
+For q_j,a_j define
+
+  R_(k,L,q_j,a_j)(s)
+    = sum_(eta mod L) sum_(psi mod q_j)
+        b_(a_j,psi) R_(eta psi)(s),
+
+with primitive inducing characters and imprimitive Euler
+corrections treated exactly.
+
+The centered completed-L-function identity gives
+
+  H_(q_j)(s)-H_(q_j)(2)
+    = -R_(k,L,q_j,a_j)(s)
+      + G_arch,j(s)+G_imp,j(s)+G_principal,j(s).
+
+The archimedean correction is uniformly bounded by exact
+even/odd parity projection. The imprimitive correction is
+uniformly bounded by Fourier inversion at prime powers.
+The principal correction is uniformly bounded by the Weil
+estimate. These corrections are paper-closed in the existing
+2RH/KGRH dossier.
+
+Thus the only nontrivial varying-conductor term is the selected
+centered zero-resolvent itself.
+
+Define the directional Gram
+
+  G_j(U)_(psi,lambda)
+    = integral_U conjugate(R_psi(s)) R_lambda(s) dA(s),
+
+where R_psi is the sum over eta mod L. Then
+
+  integral_U |R_(k,L,q_j,a_j)(s)|^2 dA(s)
+    = b_j^* G_j(U) b_j.
+
+The exact sufficient endpoint is:
+
+  CT(k,L):
+    there exists one admissible sequence q_j,a_j with
+    q_j -> infinity and a_j/q_j -> z_k such that, for every
+    relatively compact open U subset Omega,
+
+      sup_j b_j^* G_j(U) b_j < infinity.
+
+Equivalently, the selected projected centered zero-resolvent
+has a uniform local L2 bound on every relatively compact U.
+
+Under the centered correction identity, subharmonicity and
+normal-family transfer, CT(k,L) gives local boundedness of the
+rational-phase logarithmic derivatives, identifies their limit
+with the actual z_k prime Dirichlet series on Re(s)>1, and
+therefore gives KGRH_STRONG(k,L).
+
+For every k,L, CT(k,L) would yield KGRH_STRONG_ALL.
+
+The bound may depend on k,L,U and on the selected sequence.
+It must not depend on j. No uniformity across different k,L
+is required for this fixed-slice transfer.
+
+======================================================================
+5. WHY THE EXISTING INPUTS DO NOT YET CLOSE CT(k,L)
+======================================================================
+
+5.1 FULL_AHVR
+
+The existing RawCharacterEstimate is characterwise. Its constants
+L_chi,C_chi may depend on chi. Summing over the q_j characters
+with the Gauss coefficients incurs the known sqrt(q_j) loss if
+only separate estimates are used.
+
+5.2 AHVRPNT_UNCONDITIONAL
+
+The premise-free reconstruction is for each fixed primitive
+character and each fixed compactly supported test. It gives no
+uniform estimate for the changing family eta*psi, no common
+cross-character Gram, and no selected-direction bound.
+
+Pointwise convergence for every fixed character is not uniform
+convergence for a sequence of growing conductors.
+
+5.3 QQRH
+
+The registered all-slope QQRH package is an ordinary Riemann-zeta
+zero-location package. It does not identify the selected nonlinear
+additive phase or bound b_j^*G_j(U)b_j.
+
+5.4 HVR / RR
+
+The characterwise positive-resolvent representations do not
+supply a common cross-character Hilbert space. A direct sum of
+unrelated CharacterWitness spaces gives separate column bounds,
+not the mixed scalar resolvent.
+
+5.5 GP / UPSF
+
+Positive semidefiniteness gives b_j^*G_j(U)b_j >= 0. It does not
+give the required uniform upper bound. An abstract Gram isometry
+does not identify the actual character-resolvent Gram.
+
+5.6 OZI_UPSF_MASTER_ISOMETRY
+
+The frozen master isometry is a candidate source for the required
+second-order receiver. The exact KINGS-to-OZI source-space
+intertwiner and the GP/UPSF Gram identification are not yet
+proved. No such identification is assumed here.
+
+Conclusion:
+  The existing RH-type admissions close the zero-location and
+  characterwise analytic parts. They do not currently close the
+  selected mixed Gauss-vector energy.
+
+======================================================================
+6. ALTERNATIVE RH ROUTE: FIXED-FIELD VERTICAL MOMENT
+======================================================================
+
+A second sufficient route is:
+
+  Universal Dedekind RH
+    + KINGS_VERTICAL_COMPACTNESS(k,L)
+    -> KGRH_STRONG(k,L).
+
+The phase matching part of KINGS_VERTICAL_COMPACTNESS is AX-02
+and is unconditional. The missing part is local boundedness on
+the same phase-matching sequence.
+
+A sufficient additional estimate is a phase-conditioned vertical
+second moment for zeta_(K_L)(s+i t) on the shrinking phase-return
+windows. The existing WX04 dossier records the exact condition
+PC-RH-MOMENT(k,L) and proves:
+
+  PC-RH-MOMENT -> KINGS_VERTICAL_COMPACTNESS
+  Dedekind RH + KINGS_VERTICAL_COMPACTNESS -> Strong KGRH.
+
+However, PC-RH-MOMENT is an additional RH-strengthening, not a
+consequence of the current zero-location RH statements. The
+existing AHVRPNT/QQRH/GP interfaces have not supplied its
+uniformity in the number of prescribed prime phases.
+
+This is not the selected route for the present task. It remains
+a useful alternative formulation of the same missing mixed
+phase uniformity.
+
+======================================================================
+7. IMPORTANT NON-IMPLICATIONS AND CORRECTIONS
+======================================================================
+
+CORRECTION 1:
+  Do not identify ordinary RH, universal Dedekind RH, or
+  Dirichlet GRH with KGRH_STRONG. The additive polynomial phase
+  is not a fixed Dirichlet character.
+
+CORRECTION 2:
+  Do not promote the polynomial Gauss-Parseval average over
+  additive residues to the selected numerator a_j. A sparse
+  exceptional set can contain the entire chosen approximation
+  sequence.
+
+CORRECTION 3:
+  Do not use KGRH_WEAK_COFINAL as a new independent CX.
+  The existing B-Tier proof identifies it with odd-zeta
+  irrationality. It is target-equivalent for the arithmetic
+  conclusion and is weaker than Strong KGRH.
+
+CORRECTION 4:
+  Do not claim that a finite denominator exclusion, Ball-Rivoal
+  cofinal irrationality, generic metric Strong KGRH, or the
+  positive-measure cofinal-jump code set proves Strong KGRH at
+  the exact odd-zeta coefficient.
+
+CORRECTION 5:
+  The direct zeta(7) theorem under KGRHStrongCofinalSeven is a
+  conditional consequence of Strong KGRH. It is not evidence
+  that Strong KGRH has been derived from RH.
+
+======================================================================
+8. AX / CX / WX / BX REGISTER
+======================================================================
+
+AX:
+  AX-01 Universal Dedekind RH -> fixed-modulus primitive Dirichlet GRH.
+  AX-02 Kronecker realization of all prescribed prime phases.
+  AX-03 Cyclotomic Euler-factor limit and zero-free correction.
+  AX-04 Dedekind RH + vertical compactness -> Strong KGRH.
+  AX-05 Strong KGRH iff holomorphic logarithmic derivative.
+  AX-06 Square-root prime-discrepancy bound -> Strong KGRH.
+  AX-07 Centered archimedean / imprimitive / principal corrections
+        are uniformly controlled in the moving-conductor route.
+
+CX:
+  CX-RH01 Universal Dedekind RH.
+  CX-AHVR01 FULL_AHVR, with its exact characterwise scope.
+  CX-AHVRPNT01 AHVRPNT_UNCONDITIONAL, with its fixed-character,
+                fixed-test scope.
+  CX-QQRH01 All-slope QQRH / ordinary RH equivalence.
+  CX-RR01 Existing positive-resolvent/Herglotz representations.
+  CX-GP01 Existing GP/UPSF positive Gram and analysis identities.
+  Artin-Schreier / Weil is a theorem input, not a conjectural CX.
+
+WX:
+  WX-01 KGRH_RH_MIXED_DIRECTIONAL_COMPACTNESS.
+
+  Exact goal:
+    Derive CT(k,L) for every fixed k>=1,L>=2 from the existing
+    AHVRPNT / FULL_AHVR / QQRH / RR / GP / UPSF inputs and
+    Universal Dedekind RH, without assuming KGRH, KGRH-W,
+    odd-zeta irrationality, or a target-equivalent condition.
+
+  Closure criterion:
+    A common cross-character Gram construction with the exact
+    Gauss-vector readout and a bound
+      sup_j b_j^*G_j(U)b_j <= C_(k,L,U)
+    for every relatively compact U subset Omega;
+    or a direct proof of the equivalent selected local-boundedness
+    / prime-discrepancy endpoint.
+
+BX:
+  BX-01 Centered zero-resolvent identity and uniform correction
+        decomposition, paper-closed; Lean verification pending.
+  BX-02 CT(k,L) -> Strong KGRH(k,L), paper-closed conditionally;
+        Lean verification pending.
+  BX-03 Prime-discrepancy criterion -> Strong KGRH, paper-closed;
+        Lean verification pending.
+
+======================================================================
+9. A-TIER READINESS
+======================================================================
+
+A-Tierability status for the full RH-derived Strong KGRH target:
+  NOT READY.
+
+Reason:
+  WX-01 remains active. The missing endpoint is a mathematical
+  uniformity theorem, not a Lean syntax or library issue.
+
+A-Tier may be started for the conditional transfer theorem
+  Universal Dedekind RH + CT(k,L) -> Strong KGRH(k,L)
+once the exact source interfaces are fixed. That would formalize
+the conditional implication, not derive CT from the existing
+admissions.
+
+No KGRH RH-derivation Lean target is created or claimed in this
+B-Tier batch. No native worker is assigned.
+
+Remaining WX endpoints: 1
