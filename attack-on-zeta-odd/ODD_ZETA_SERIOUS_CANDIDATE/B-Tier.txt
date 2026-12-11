@@ -2515,7 +2515,7 @@ sum_{h>=1} lambda_h=1, and define the full phase receiver
 
 Since |c|<=1, this series converges and 0<=F<=1.
 
-19.1 Rational resonance
+26.1 Rational resonance
 
 If alpha_k=a/q in lowest terms and q divides L, then q divides
 Q_j(p) for every p in P_L(X). Hence
@@ -2536,7 +2536,7 @@ A finite truncation h<=H does NOT detect all rational denominators:
 it only detects q<=H through the exact h=q resonance. The infinite
 summable family, or a modulus cofinal under divisibility, is essential.
 
-19.2 Irrational decorrelation
+26.2 Irrational decorrelation
 
 If alpha_k is irrational, then for every fixed h>=1 the polynomial
 
@@ -2571,7 +2571,7 @@ Thus the full Fourier receiver is a positive, exact OZI formulation
 of individual odd-zeta irrationality. It is not an independent
 consequence of RH, AHVRPNT, or QQRH.
 
-19.3 Relation to the KINGS logarithmic derivative
+26.3 Relation to the KINGS logarithmic derivative
 
 The h=1 coefficient is the normalized unweighted phase sum. Its
 weighted prime analogue is
@@ -2592,7 +2592,7 @@ with j=k for the canonical KINGS polynomial.
 This is BX13. The Fourier receiver gives a family of such
 decorrelation tests, but it does not manufacture their cancellation.
 
-19.4 AHVRPNT compatibility audit
+26.4 AHVRPNT compatibility audit
 
 The inspected AHVRPNT source supplies:
   * raw estimates for primitive Dirichlet characters;
@@ -2624,7 +2624,7 @@ mixed additive estimate, with its exact dependence on:
 Without these dependencies, dominated convergence over h and
 cofinality over j cannot be justified.
 
-19.5 Consequence for the WX classification
+26.5 Consequence for the WX classification
 
 The Fourier receiver is now an exact target-equivalent formulation.
 Its proof from irrationality is a literature theorem; its converse
@@ -2675,7 +2675,7 @@ inputs or supplied as a clearly named stronger conjectural admission.
 28. NEW BX REGISTER ADDITIONS
 ======================================================================
 
-BX16  FULL_FOURIER_PHASE_RECEIVER_IFF_ODD_ZETA_IRRATIONALITY
+BX27  FULL_FOURIER_PHASE_RECEIVER_IFF_ODD_ZETA_IRRATIONALITY
 
   Complete on-paper endpoint:
     For fixed k,j,L, the full positive summable Fourier receiver
@@ -2720,7 +2720,7 @@ been called "Royal" in project discussion. They must not be conflated.
       Chebyshev error. This is the relevant spectral phase-defect
       identity for the present comparison.
 
-22.1 Exact MP12 identity
+29.1 Exact MP12 identity
 
 Assume RH and enumerate positive zero ordinates gamma with multiplicity
 m_gamma. Put
@@ -2757,7 +2757,7 @@ and using F=F_T+R_T.
 The identity is an explicit-formula phase-defect decomposition.
 It is not a prime-polynomial additive-twist formula.
 
-22.2 Transfer inequality (12.6)
+29.2 Transfer inequality (12.6)
 
 For any complex coefficients b_gamma,
 
@@ -2776,7 +2776,7 @@ spectral receivers by the square root of the Royal phase defect.
 It does not itself make D_sigma small; that requires the separate
 MP05/MP06/MP07 hypotheses.
 
-22.3 MP05 / MP06 / MP07 status
+29.3 MP05 / MP06 / MP07 status
 
 The prior Royal/Montgomery phase-collapse package has the following
 intended structure:
@@ -2798,7 +2798,7 @@ The intended implication MP05+MP06+MP07 is weighted low-zero phase
 collapse. It is not a pointwise phase statement and it is not an
 already established KINGS additive-twist estimate.
 
-22.4 Exact prime-pair defect identity
+29.4 Exact prime-pair defect identity
 
 For the present KINGS receiver, put
 
@@ -2823,7 +2823,7 @@ For positive weights lambda_h summing to one,
 Thus the normalized prime-pair dispersion is exactly the complement
 of the Fourier receiver.
 
-22.5 Candidate Royal-to-prime spectral identification
+29.5 Candidate Royal-to-prime spectral identification
 
 The normalized Royal defect has weights
 
@@ -2870,9 +2870,9 @@ endpoint, or prove an additional anti-collapse/spectral-complement
 identity. This is a substantive mathematical obligation, not a
 sign convention that may be silently changed.
 
-22.6 Classification consequence
+29.6 Classification consequence
 
-  BX17  ROYAL_MP12_PHASE_DEFECT_EXPANSION
+  BX28  ROYAL_MP12_PHASE_DEFECT_EXPANSION
 
     Exact finite-cutoff identity under RH, with the explicit formula
     definitions in 22.1 and the Cauchy-Schwarz transfer inequality
@@ -2907,7 +2907,7 @@ This is the relevant new cross-inference for the active WX01 in
 Sections 24-25. It is distinct from the prime-pair Fourier criterion
 in Sections 19-21.
 
-26.1 Characterwise Royal defect
+30.1 Characterwise Royal defect
 
 Assume Dirichlet GRH for the primitive characters of exact conductor
 2^P. For each such character chi, write its nontrivial zero ordinates
@@ -2938,7 +2938,7 @@ This is the Gauss-weighted Royal phase defect. It uses the actual
 unit vector from the exact finite Fourier decomposition, with
 sum_chi |g_{P,chi}|^2=1.
 
-26.2 Gauss-weighted transfer inequality
+30.2 Gauss-weighted transfer inequality
 
 For arbitrary complex coefficients b_{chi,r}, Cauchy-Schwarz gives
 
@@ -2967,7 +2967,7 @@ This is the family/Gauss-vector version of (12.6). It avoids the
 naive sum of individual character bounds, but it does not yet bound
 the first factor or the Gauss-weighted defect.
 
-26.3 Sufficient mixed Royal budget for the HVR endpoint
+30.3 Sufficient mixed Royal budget for the HVR endpoint
 
 A source-faithful explicit-formula representation of the circle
 receiver would have to provide coefficients b_{chi,r}(s) and a
@@ -3012,7 +3012,7 @@ HVR receiver of Section 24.3.
 This is a sufficient criterion, not a proof that the four conditions
 hold.
 
-26.4 MP05/MP06/MP07 family upgrade
+30.4 MP05/MP06/MP07 family upgrade
 
 The original Royal/Montgomery package MP05-MP07 concerns synchronized
 zero cutoffs, high-frequency remainder control, and the sharp
@@ -3038,7 +3038,7 @@ remainders can reintroduce a factor sqrt(phi(2^P)) or phi(2^P).
 The Gauss weighting must be retained inside the common spectral
 estimate from the start.
 
-26.5 King zero-divisor preservation adapter
+30.5 King zero-divisor preservation adapter
 
 The previously developed King deformation has the form
 
@@ -3061,7 +3061,7 @@ It does NOT by itself supply:
 Thus the King deformation is a zero-divisor carrier, not the missing
 Gauss-direction estimate.
 
-26.6 Updated WX01 diagnosis
+30.6 Updated WX01 diagnosis
 
 The most direct Royal route to the active dyadic WX01 is now:
 
@@ -3080,7 +3080,7 @@ Gauss-weighted Royal defect from the existing AHVRPNT/HVR objects
 has yet been established.
 
 Classification:
-  BX18  GAUSS_WEIGHTED_ROYAL_TRANSFER_INEQUALITY
+  BX29  GAUSS_WEIGHTED_ROYAL_TRANSFER_INEQUALITY
         Exact Cauchy-Schwarz inequality (26.2); awaiting Lean verification.
 
   WX01  remains the coherent cross-character HVR/GP packet construction.
