@@ -40,19 +40,26 @@ EVIDENCE:
   The four request-03 source corrections are committed in bf2da61a41076c78385be01feb063366f3c4015c.
   A further PhaseCollapse identity correction and explicit imports are
   committed in a39393455beb2ba38c4009444bacb6c09a3206bb.
-  Corrected request 04:
-    SUBMITTED to randogelist/test/main at scheduler commit
-    b12970b2f5c85ab586e9561e0aad4cd2c8480a99;
+  Request 04:
+    kgrh-odd-zeta-20261211-04;
     source commit bf2da61a41076c78385be01feb063366f3c4015c;
+    worker leaner-e-02;
+    FINISHED, exit_code=1, phase=build.
+    Exact error: Inputs.lean:140, nested prime/residue indicators did not
+    match the LSeries term of the combined prime-and-residue coefficient.
+    Repaired with one indicator on {n | n.Prime ∧ (n : ZMod L)=1}.
+  Latest corrected KGRH source commit:
+    ee7be6e6befd59bc4ca6541cf86320e82a162eb3.
+  Current request 05:
+    SUBMITTED to randogelist/test/main at scheduler commit
+    154dda4bc247c9b4aba222616cbe0c0664d4ce5f;
+    source commit ee7be6e6befd59bc4ca6541cf86320e82a162eb3;
     package attack-on-zeta;
     target +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts;
     worker leaner-e-02.
-  Request 04 QUEUED/RUNNING/FINISHED and its diagnostics are UNKNOWN.
-  Request 04 is bound to bf2da61 and does not include latest source
-  a3939345. Do not duplicate until request 04 reaches a matching terminal
-  result; no CI/GitHub polling has been performed.
-  No native work pass, kernel audit, final certification, database
-  admission, or publication is claimed.
+  Request 05 QUEUED/RUNNING/FINISHED and diagnostics are UNKNOWN.
+  No polling performed. No native work pass, kernel audit, final
+  certification, database admission, or publication is claimed.
 PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS remains unchanged.
 
 0A. AX / WX / CX / BX CLASSIFICATION
