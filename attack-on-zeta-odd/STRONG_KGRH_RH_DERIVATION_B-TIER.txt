@@ -1,6 +1,6 @@
 STRONG KGRH FROM EXISTING RH-TYPE ADMISSIONS
 B-TIER RESEARCH DOSSIER
-Version: 1.5
+Version: 1.6
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
