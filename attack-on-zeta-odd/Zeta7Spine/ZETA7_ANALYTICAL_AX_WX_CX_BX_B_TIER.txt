@@ -1,6 +1,6 @@
 ZETA7_ANALYTICAL_AX_WX_CX_BX_CLASSIFICATION
 B-TIER INPUT AND ENDPOINT DOSSIER
-Version: 1.4
+Version: 1.5
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
@@ -466,6 +466,60 @@ Sources:
   Zeta7Spine/CofinalLogMargin.lean.
 
 
+AX-10. SIX-POWER COFINAL RESIDUE OBSTRUCTION (MZ-12)
+
+For k=3, Q_3(x)=x^8(x-1), d=9 and
+  B=rad(d(d-1))=rad(72)=6.
+If z=a/q is rational in lowest terms, the normalized Abel residue
+of the KINGS logarithmic derivative on the progression p=1 mod 6^t
+factors into local complete sums at the prime powers dividing q.
+For t sufficiently large relative to v_2(q) and v_3(q), the local
+factors at 2 and 3 are identically 1. At every prime ell not dividing
+6, the local complete sum is nonzero: the level-one case follows
+from the cyclotomic-polynomial argument, and higher prime-power
+levels from the unique nondegenerate p-adic critical point and
+quadratic Gauss sum.
+
+Consequently, for rational z, the normalized residue is nonzero
+for every sufficiently large t. Strong KGRH at L=6^t forces the
+same logarithmic derivative to be holomorphic at s=1 and hence
+forces residue zero. Therefore strong KGRH on any unbounded set
+of exponents t is sufficient to exclude rational zeta(7).
+
+This is the MZ-12 arithmetic reduction. It uses fixed-modulus PNT-AP
+only after L is fixed; no uniformity in L is required.
+
+Source:
+  attack-on-zeta/calibration/MONTGOMERY_ODD_ZETA_IDENTITIES_B-TIER.txt,
+  Section 11 (MZ-12).
+
+AX-11. DEDekIND RH + KINGS VERTICAL COMPACTNESS TRANSFER
+
+For fixed k,L, let F_L=Q(mu_L) and Omega={Re(s)>1/2}.
+Under Dedekind RH for F_L, the translated functions
+  zeta_(F_L)(s+i tau_j)
+are zero-free on Omega away from their moving pole. If one
+phase-matching sequence tau_j -> infinity is locally bounded on
+every compact subset of Omega, Montel gives a locally uniform
+holomorphic limit. The cyclotomic Euler-factor decomposition
+identifies its limit on Re(s)>1 with the KINGS split-prime product
+times a holomorphic zero-free correction. Hurwitz transfers
+zero-freeness, and the logarithmic-derivative identity gives
+KGRH_STRONG(k,L).
+
+The phase-matching part is unconditional by Kronecker and unique
+factorization. The additional content is local boundedness on the
+same phase-matching sequence.
+
+This is an exact on-paper conditional transfer, not a claim that
+Dedekind RH alone supplies vertical compactness.
+
+Source:
+  MONTGOMERY_ODD_ZETA_IDENTITIES_B-TIER.txt, MZ-11;
+  ODD_ZETA_SERIOUS_CANDIDATE_WX04_KINGS_VERTICAL_COMPACTNESS.txt,
+  Sections 1--5.
+
+
 3. WX — OPEN WORK INPUTS WITH CONCRETE CLOSURE ROUTES
 
 BX-08. EXACT MIXED-CHARACTER PACKET READOUT (CLOSED ON PAPER)
@@ -597,7 +651,30 @@ WX-09. TWO-SHELL SAME-MINOR RATE COMPARISON
   branch uses the ordinary PNT alone. The comparison must have
   a certified sign; merely defining both rates does not imply it.
 
-Active WX registry (v1.4)
+WX-10. ZETA7 KINGS PHASE-CONDITIONED MOMENT DERIVATION
+  (RH-TO-KGRH ALTERNATIVE ROUTE)
+
+For an unbounded set T of exponents t, derive one of the explicit
+phase-conditioned moment inputs CX-09R or CX-09P in Section 15,
+for k=3 and L=6^t, from the admitted universal Dedekind RH and the
+available AHVRPNT / QQRH / GP / UPSF / RR interfaces.
+
+The bound must be uniform in the phase-window level n for each fixed
+t and compact set. It may depend on t and the compact set. The phase
+windows become increasingly restrictive as n grows, so ordinary
+unconditioned mean-square estimates cannot be divided by their
+densities without a separate uniform estimate.
+
+The broader all-weight vertical version is tracked as WX04 in
+ODD_ZETA_SERIOUS_CANDIDATE_WX04_KINGS_VERTICAL_COMPACTNESS.txt.
+This local endpoint is its zeta(7), 6-power-conductor specialization.
+It is not the same norm as WX-02's mixed HVR circle energy, although
+both expose a missing mixed additive-phase uniformity.
+
+This endpoint is bypassed if KGRH_STRONG_COFINAL is admitted directly.
+
+
+Active WX registry (v1.4, before the §15 KINGS addendum)
   WX-02, WX-03, WX-05, WX-06, WX-09.
   Five active parent endpoints across alternative approaches, one on
   Route P. WX-02A and WX-02B in §10 refine the same parent WX-02.
@@ -727,6 +804,30 @@ CX-05. OPTIONAL EQUALITY INPUTS FOR TWO-SHELL ROUTE P
     reduced to the smaller Littlewood scale specified in MZ-04.
     A strict two-shell comparison with positive leading margin uses
     ordinary PNT and does not require RH or the Montgomery law.
+
+CX-09. PHASE-CONDITIONED KINGS / RR MOMENT
+       (OPTIONAL RH-TO-KGRH INPUT)
+
+For an unbounded set T of exponents t, and each fixed L=6^t,
+admit either one of the two sufficient formulations in Section 15:
+
+  CX-09R:
+    a phase-conditioned local second-moment bound for the negative
+    part of the centered Dedekind zero-resolvent (RR) field;
+
+  CX-09P:
+    a phase-conditioned local area second-moment bound for the
+    translated cyclotomic Dedekind zeta function itself.
+
+Either input, together with the admitted Dedekind RH for the
+cyclotomic fields Q(mu_(6^t)), supplies KINGS vertical compactness
+and hence KGRH_STRONG(3,6^t). Neither is implied by zero-location
+RH alone. The constants may depend on t and the compact set, but
+must be uniform in the number of prescribed prime phases.
+
+The existing project AHVRPNT / QQRH / GP / UPSF inputs are proposed
+providers, not automatic proofs of CX-09. See WX-10 and Section 15.
+
 
 5. BX — EXACT LEAN ENDPOINTS AWAITING VERIFICATION
 
@@ -1750,3 +1851,249 @@ alternate assumptions, not proofs and not reclassifications of WX.
 
   Active parents: WX-02, WX-03, WX-05, WX-06, WX-09.
   Remaining WX endpoints: 5
+
+15. RH-BASED KINGS BRIDGE AND ZETA7 COFINAL MODULUS REDUCTION
+
+15.1. Separate the already-admitted KGRH route from the RH-derived route
+
+The cross-branch dossier
+  attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE/KGRH-A-TIER-HANDOFF.txt
+records the direct one-input conditional route. Its CX03 is
+
+  for every J>=2 there exists j>=J such that
+    K_(3,j!)(s) has a holomorphic zero-free continuation
+    to Re(s)>1/2.
+
+This alone implies Irrational(zeta(7)) by the fixed-modulus
+PNT-AP contradiction in MZ-10. The handoff records this route as
+A-Tierability ready on paper; KGRH-specific Lean source has not yet
+been prepared or compiled.
+
+If the standing KGRH admission already includes this strong
+factorial-cofinal scope, the zeta-seven conclusion is conditionally
+closed on paper without deriving KGRH from universal Dedekind RH.
+The local CX-04 in this dossier is only the fixed L=8 slice and
+must not be mistaken for this cofinal assumption.
+
+15.2. The smaller arithmetic family L=6^t
+
+MZ-12 gives a separate sufficient modulus family for the single
+weight k=3. Since
+  Q_3(x)=x^8(x-1), d=9, rad(d(d-1))=6,
+the rational-denominator local factors show:
+
+  zeta(7)=a/q in lowest terms
+    ==> normalized Abel residue of D_(3,6^t)(s) at s=1
+        is nonzero for every sufficiently large t.
+
+On the other hand,
+  KGRH_STRONG(3,6^t)
+    ==> D_(3,6^t) is holomorphic at s=1
+    ==> its normalized Abel residue is zero.
+
+Therefore the exact arithmetic implication is
+
+  KGRH_STRONG(3,6^t) for t in any unbounded T subset N
+    ==> Irrational(zeta(7)).
+
+This is a distinct alternative to factorial-cofinal KGRH. The two
+modulus families are not identified here, and factorial-cofinal
+KGRH is not silently converted into KGRH on 6^t. If the standing
+KGRH admission covers every (k,L), it of course supplies both.
+
+15.3. Fixed-field RH transfer on the 6-power family
+
+For t in T put
+  F_t=Q(mu_(6^t)),  Omega={s: Re(s)>1/2},
+and
+  omega_p=exp(2*pi*i*zeta(7)Q_3(p)).
+
+KINGS_VERTICAL_COMPACTNESS(3,6^t) means that there is one sequence
+tau_n -> infinity such that
+
+  p^(-i tau_n) -> omega_p for every prime p,
+
+and, for every compact C subset Omega,
+
+  limsup_n sup_(s in C)
+    |zeta_(F_t)(s+i tau_n)| < infinity.
+
+The phase convergence is automatic: for every finite prime set,
+the flow tau -> (exp(-i tau log p)) is dense in the corresponding
+torus by rational independence of the logarithms of distinct primes.
+A diagonal choice gives one sequence matching all prime phases.
+The independent requirement is local boundedness on this same
+phase-matching sequence.
+
+Under Dedekind RH for F_t, the translated functions are zero-free
+on Omega away from their moving pole. The split/nonsplit cyclotomic
+Euler-factor decomposition, Montel normal-family convergence and
+Hurwitz's theorem then give KGRH_STRONG(3,6^t).
+
+Thus universal Dedekind RH supplies the zero-location half of the
+transfer, but not the local-boundedness half.
+
+15.4. CX-09R: phase-conditioned RR deficit moment
+
+Let p_1<p_2<... be the primes and, for n>=1 and Y>0, define
+
+  W_n(Y) :=
+    {tau in [Y,2Y] :
+      max_(i<=n)|exp(-i tau log p_i)-omega_(p_i)| < 2^(-n)}.
+
+For each fixed n, W_n(Y) has positive limiting relative measure
+as Y tends to infinity, by Kronecker equidistribution.
+
+Under Dedekind RH, write the nontrivial zeros of zeta_(F_t) as
+1/2+i gamma and define, for a>0,
+
+  P_(t,tau)(a,y)
+    := sum_gamma a/[a^2+(tau+y-gamma)^2],
+
+  R_(t,tau)(a,y)
+    := P_(t,tau)(a,y)-P_(t,tau)(3/2,0).
+
+For U relatively compact in Omega, put
+
+  E_(t,U)(tau)
+    := integral_U
+       ( R_(t,tau)(Re(s)-1/2, Im(s))_- )^2 dA(s),
+
+where x_- = max(0,-x).
+
+CX-09R is the phase-conditioned one-sided energy bound:
+for every t in an unbounded set T and every such U, there is a
+constant C_(t,U)<infinity such that
+
+  sup_(n>=1) limsup_(Y->infinity)
+    [1/measure(W_n(Y))]
+    integral_(W_n(Y)) E_(t,U)(tau) d tau
+      <= C_(t,U).
+
+The constant may depend on the fixed conductor exponent t and U,
+but not on n.
+
+The centered RR identity identifies R_(t,tau) with the real part
+of the centered logarithmic derivative
+  zeta'_(F_t)/zeta_(F_t)(s+i tau)
+    - zeta'_(F_t)/zeta_(F_t)(2+i tau)
+up to a term tending to zero locally uniformly. A bounded negative-part
+energy gives a local lower bound by subharmonicity; the anchor at s=2,
+Harnack's inequality and Borel-Caratheodory then give local bounds
+for the centered analytic logarithmic derivative. Integration from
+the anchor gives local boundedness of the translated Dedekind zeta.
+
+For each fixed conductor, Markov's inequality and a diagonal
+union-bound selection over a compact exhaustion produce one
+phase-matching sequence with bounded one-sided energy on every
+compact. Therefore
+
+  CX-09R + Dedekind RH(F_t)
+    ==> KINGS_VERTICAL_COMPACTNESS(3,6^t)
+    ==> KGRH_STRONG(3,6^t).
+
+The one-sided RR criterion and its phase-conditioned selection
+argument are derived on paper in
+2RH_KGRH_KINGS_CLOSURE_B_TIER_EXTENSIVE.txt, Sections 22--23.
+
+15.5. CX-09P: direct cyclotomic-zeta moment alternative
+
+A second sufficient formulation is the direct phase-conditioned
+area moment. Let
+  C_r={s: 1/2+1/r <= Re(s) <= r, |Im(s)| <= r}.
+For every t in an unbounded T and every r>=2, require a finite
+M_(t,r) such that
+
+  sup_(n>=r) limsup_(Y->infinity)
+    [1/measure(W_n(Y))]
+    integral_(W_n(Y))
+      integral_(C_(r+1))
+        |zeta_(F_t)(w+i tau)|^2 dA(w) d tau
+      <= M_(t,r).
+
+Subharmonicity bounds the compact supremum on C_r by the area
+integral on C_(r+1). Markov's inequality and the same diagonal
+union-bound selection then produce KINGS vertical compactness.
+This is the PC-RH-MOMENT formulation in
+ODD_ZETA_SERIOUS_CANDIDATE_WX04_KINGS_VERTICAL_COMPACTNESS.txt,
+Sections 6 and 13.
+
+CX-09R and CX-09P are alternative sufficient moment admissions.
+No equivalence between them is asserted. Neither follows from
+Dedekind RH alone in the inspected derivations.
+
+15.6. What the existing RH-based project inputs do and do not supply
+
+  AX_UNIVERSAL_DEDEKIND_RH:
+    supplies Dedekind RH for every F_t and hence zero-freeness
+    of the translated functions on Omega.
+
+  AHVRPNT_UNCONDITIONAL:
+    through the exact AHVRPNT-only lift, supplies primitive
+    Dirichlet GRH and therefore the required cyclotomic
+    zero-location input. It does not supply CX-09.
+
+  Artin-Schreier / Weil:
+    is an established theorem input used by the moving-rational-
+    conductor and polynomial Gauss-Parseval routes. It is not
+    needed for the fixed-field vertical transfer in §15.3--15.5.
+
+  QQRH, GP, UPSF and RR:
+    provide zero-location, positive-resolvent, Gram and receiver
+    structures. The remaining requirement is a phase-conditioned
+    bound uniform in n on the same return windows W_n(Y).
+    Individual character estimates, unconditioned mean squares,
+    positive Gram matrices, and L2 bounds over a phase-code set
+    do not automatically control this selected phase direction.
+
+The cross-branch missing edge is recorded as
+  AHVRPNT_MIXED_ADDITIVE_PHASE_BUDGET
+in attack-on-zeta-odd/A-Tierable-Axioms.txt.
+The broader all-weight vertical version is WX04 in
+ODD_ZETA_SERIOUS_CANDIDATE_WX04_KINGS_VERTICAL_COMPACTNESS.txt.
+The polynomial Gauss-Parseval average over additive residues is
+a genuine conditional mean-square theorem, but a sparse exceptional
+set can still contain the particular rational-approximation sequence
+to zeta(7). The selected-direction step remains separate.
+
+15.7. Conditional closure matrix and status
+
+  Direct standing KGRH route:
+    KGRH_STRONG_COFINAL (factorial moduli, k=3)
+      ==> Irrational(zeta(7)).
+    One conjectural input; separate KGRH A-Tier handoff ready on paper.
+
+  RH-derived KINGS route:
+    AX_UNIVERSAL_DEDEKIND_RH + CX-09R
+      ==> KGRH_STRONG(3,6^t) on an unbounded set
+      ==> Irrational(zeta(7)).
+
+    Alternatively:
+    AX_UNIVERSAL_DEDEKIND_RH + CX-09P
+      ==> the same conclusion.
+
+  Existing mixed-HVR route:
+    AX_UNIVERSAL_DEDEKIND_RH + CX-06 + CX-07
+      ==> Irrational(zeta(7)).
+
+  Primitive-content route:
+    RE-01 + RE-02 + RE-03 + RE-04
+      ==> Irrational(zeta(7)).
+
+The RH-derived route has one additional phase-conditioned moment
+admission, not zero. Universal Dedekind RH, AHVRPNT, QQRH, GP or
+RR alone have not been shown to imply that admission.
+
+WX-10 is active only for deriving CX-09 from the existing project
+analytic machinery. It is bypassed when the direct KGRH_STRONG_COFINAL
+input is admitted. It is a separate cross-route obligation and does
+not close or reclassify WX-02, WX-03, WX-05, WX-06 or WX-09.
+
+Updated active parents:
+  WX-02, WX-03, WX-05, WX-06, WX-09, WX-10.
+Remaining WX endpoints: 6
+
+No Lean execution, native worker assignment, kernel verification,
+final certification, database admission, or publication status is
+claimed by this addendum.
+
