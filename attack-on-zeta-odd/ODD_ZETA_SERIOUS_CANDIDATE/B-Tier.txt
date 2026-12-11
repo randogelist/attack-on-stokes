@@ -3706,6 +3706,10 @@ The NEG normalization
 must be preserved. An OZI embedding using the NEG phase with
 g_k cannot silently be identified with the unscaled KINGS phase.
 
+The finite additive/multiplicative Fourier transform is now
+paper-closed: the OZI divisor-shell coordinates (d,b), d|q,
+map by the generalized Gauss matrix to the exact multiplicative
+Gauss vector b_(q,a), with the Parseval normalization preserved.
 The exact remaining source map must place the cross-measure's
 Ramanujan shell coordinates into H_2 and prove that the critical
 receiver R W is its centered fractional Mellin transform.
