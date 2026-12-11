@@ -3848,3 +3848,51 @@ until request 04 has a matching terminal result.
 This is a source-level correction, not a compilation result.
 
 ======================================================================
+
+
+======================================================================
+38. REQUEST 04 NATIVE ERROR AND COMBINED-INDICATOR REPAIR
+======================================================================
+
+Request:
+  kgrh-odd-zeta-20261211-04
+  source bf2da61a41076c78385be01feb063366f3c4015c
+  worker leaner-e-02
+  run 48830844737, attempt 1
+  terminal result FINISHED, exit_code=1, phase build.
+
+Exact Lean error:
+  Inputs.lean:140
+  The proof used successive indicators:
+    prime.indicator (residueClass.indicator (LSeries.term Λ)).
+  The target was:
+    LSeries.term (fun n => if n.Prime then residueClass 1 n else 0).
+  After simplification, Lean reported a mismatch between the nested
+  indicator summand and the LSeries term of the prime-restricted
+  residue-class coefficient.
+
+Correction:
+  Replace the two-stage indicator with one indicator on the conjunction:
+    {n : ℕ | n.Prime ∧ (n : ZMod L) = 1}.
+
+  This matches the exact support of progressionPrimeWeight and avoids
+  the non-definitional nested-indicator arrangement.
+
+Corrected source:
+  ee7be6e6befd59bc4ca6541cf86320e82a162eb3.
+
+New immutable request:
+  kgrh-odd-zeta-20261211-05
+  scheduler commit 154dda4bc247c9b4aba222616cbe0c0664d4ce5f
+  source ee7be6e6befd59bc4ca6541cf86320e82a162eb3
+  package attack-on-zeta
+  target +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts
+  worker leaner-e-02
+  state SUBMITTED only; later states UNKNOWN.
+  No polling performed.
+
+This corrects the second request-bound Lean source error. It is not a
+native pass or kernel verification. The remaining modules still require
+the new target build.
+
+======================================================================
