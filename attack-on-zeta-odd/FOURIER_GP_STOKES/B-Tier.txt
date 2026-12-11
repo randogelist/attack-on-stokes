@@ -1225,9 +1225,12 @@ for a prime p that divides none of the rational entry denominators.
 A nonzero M_r-by-M_r minor modulo p proves full row rank over Q.
 
 IMPORTANT CORRECTION:
-  The dimension-only choice d_dim=ceil((M_r-1)/26) is not always enough.
-  In the exact coefficient map, the first M_r monomial columns can be
-  rank deficient. For r=17 and r=19, the rank at d_dim=2 is M_r-1.
+  The dimension-only choice d_dim=ceil((M_r-1)/26) is not by itself
+  a rank certificate. For r=17 and r=19, the reduction modulo 1009
+  has rank M_r-1 at d_dim=2. This only shows that this particular
+  modular reduction does not certify full rank at that budget; it
+  does not prove rational rank deficiency. Larger budgets d=5 and
+  d=10 respectively give nonzero full-rank minors modulo 1009.
   Thus polynomial spanning alone does not give target isolation.
 
 EXACT MODULAR COMPUTATION:
