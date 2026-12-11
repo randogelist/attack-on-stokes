@@ -671,3 +671,11 @@ states in this thread. The MMSM project goal and provider pins are unchanged.
 ## AX / WX / CX / BX closure classification
 
 See [ZETA7_ANALYTICAL_AX_WX_CX_BX_B_TIER.txt](ZETA7_ANALYTICAL_AX_WX_CX_BX_B_TIER.txt) for the full input classification. It records the exact mixed-HVR circle threshold, the B11 primitive-content interface, the uniform rational-seed denominator gate, the GP/quaternionic spectral support, the explicit GRH/RE conjectural inputs, and the current BX Lean receivers. The existing 24 source requests retain their recorded UNKNOWN native execution/result states; this classification does not alter them.
+
+## WX-02 mixed HVR refinement
+
+The AX/WX/CX/BX dossier now contains the optimized three-circle threshold,
+the exact mixed character Gram identity, and the precise flat-character
+second-moment target. BX-07 is a complete on-paper geometric obstruction
+awaiting Lean verification. WX-02 remains open and is coupled to WX-03;
+individual-character GRH bounds alone are quantitatively insufficient.
