@@ -6,7 +6,7 @@ CANONICAL DOSSIER: ODD_ZETA_FOURIER_GP_STOKES
 TARGET: FOURIER_GP_STOKES_CONDITIONAL_ODD_ZETA_IRRATIONALITY
 Repository: randogelist/attack-on-stokes
 Branch: main
-Observed source head: d5824d87da560edb439802d0d639330ac2646483
+Observed source head at refresh: 286849d7e4ac306749bcab8fd77ee67ed3ac7a3c
 Observed workflow authority revision:
   randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
 Scheduler/CI contract:
@@ -807,6 +807,248 @@ CURRENT WX01 STATUS:
 
 ======================================================================
 
+11B. WX01 SADDLE AUDIT AND FOURIER-LAPLACE CORRECTION
+======================================================================
+
+CORRECTION TO THE SHIFTED FOURIER-LAPLACE DENSITY:
+
+From
+
+  F(-1/2+it) = integral_0^1 x^(-1/2+it) Phi(x) dx,
+
+the substitution x=exp(-u) gives
+
+  F(-1/2+it)
+    = integral_0^infinity h(u) exp(-itu) du,
+
+  h(u) = exp(-u/2) Phi(exp(-u)).
+
+There is NO factor exp(-Nu) in h. Any earlier expression with
+exp(-(N+1/2)u) is incorrect for this Mellin line.
+
+With r=2k-1 and the Fourier transform convention
+  hat f(xi)=integral_R f(t) exp(-i xi t) dt,
+one has
+
+  integral_R tanh^(r)(pi t) exp(-i xi t) dt
+    = (-1)^(k-1) xi^(2k-1)/sinh(xi/2),  xi>0.
+
+Combining this with the shifted cotangent formula gives
+
+  L_(k,N,q)
+    = 1/(2(2k-1)!)
+      * integral_0^infinity integral_0^infinity
+          h(u)h(v)(u+v)^(2k-1)/sinh((u+v)/2) du dv.
+
+This is an exact signed quadratic form. The kernel is positive pointwise,
+but h changes sign, so positivity of the kernel does not imply positivity
+of L.
+
+SINGLE-FILTER SADDLE RATE:
+
+Take q prime, N=floor(q/k), rho=q-kN. For fixed k and q>k,
+1<=rho<=k-1, so rho is bounded as N tends to infinity.
+
+On the shifted contour and for y in the lower-right saddle sector,
+
+  (1/N) log F(-1/2+iNy) -> f_k(y),
+
+where the analytic branch is
+
+  f_k(y)
+    = k log k
+      + k integral_0^1 log(x-i y) dx
+      - integral_0^k log(x+i y) dx.
+
+The differentiated hyperbolic tangent has large-positive-real-part
+decay exp(-2 pi N y), not exp(-pi N y). Thus the candidate saddle action is
+
+  S_k(y) = 2 f_k(y) - 2 pi y.
+
+The saddle equation is f'_k(y)=pi, with
+
+  f'_k(y)
+    = -i k log(1+i/y) - i log(1-i k/y).
+
+On the branch continued from y>0, exponentiation gives the algebraic
+necessary equation
+
+  (1+i/y)^k (1-i k/y) = -1.
+
+Numerical candidate roots in the accessible strip -1<Im(y)<0 are:
+
+  k=2: y ~= 0.365018 - 0.737843 i
+  k=3: y ~= 0.624743 - 0.805616 i
+  k=4: y ~= 0.860395 - 0.879856 i
+  k=5: y ~= 1.086213 - 0.956510 i
+
+The corresponding candidate real saddle actions, divided by q~kN, are:
+
+  k     Re(S_k(y_*))/k       required threshold -(2k+1)
+  2          -2.2453                    -5
+  3          -1.3508                    -7
+  4          -0.7097                    -9
+  5          -0.2158                   -11
+
+These are exploratory saddle calculations, not a proved asymptotic
+formula for L. They agree in scale with the available finite numerical
+diagnostics for k=2,3.
+
+CONSEQUENCE:
+  The present one-filter family does not have a plausible one-dominant-
+  saddle route to the required exponent for k>=2. A proof of the desired
+  bound would need an additional exact cancellation of the leading
+  saddle contribution, or a materially different coefficient family.
+  A more careful absolute-value estimate around the same saddle cannot
+  repair the exponent gap.
+
+For k>=6, the corresponding numerical saddle root lies below Im(y)=-1,
+outside the first removable-pole strip of this contour deformation.
+No saddle-dominance claim is made there.
+
+======================================================================
+
+11C. WX07 CROSS-INFERENCE: PERTURBED ZUDILIN FAMILY AND TARGET ISOLATION
+======================================================================
+
+This is the preferred replacement route for the failed single-filter
+saddle attempt.
+
+EXISTING MULTI-ZETA SADDLE FAMILY:
+
+The project port-base source records the direction family
+
+  eta^(r) = (150; 45^r; 48^r, 50^r, 53^r, 56^r, 60^r, 74),
+
+with q=6r+1 for odd r>=3. Its linear form has the shape
+
+  L_(a,n) = sum_(s in S_r) A_(a,s,n) zeta(s) - A_(a,0,n),
+
+  S_r = {r+2, r+4, ..., 6r-1}.
+
+Thus
+
+  |S_r| = (5r-1)/2.
+
+The existing higher-derivative theorem proves that at least one value
+in S_r is irrational. It does NOT prove that every value in S_r is
+irrational.
+
+The source phase decomposition is
+
+  F_d(u) = r g(u) + e(u) - 2 pi i u,
+
+with g and e explicit and independent of r. The source blueprint records
+a positive analytic-versus-denominator margin for this family; in
+particular its reported r=3 margin exceeds 80. The exact numerical
+certificates and arithmetic constants remain tied to their source files.
+
+SINGLE-ENTRY PERTURBATIONS:
+
+There are five repeated pole blocks, each of length r:
+  48^r, 50^r, 53^r, 56^r, 60^r.
+
+For any one occurrence of p in these blocks, replace that occurrence
+by p+1. The ordering constraints remain valid for
+  p in {48,50,53,56,60}.
+
+The phase changes by one bounded term:
+
+  F_d^(a)(u)
+    = r g(u) + e(u) + delta_a(u) - 2 pi i u,
+
+  delta_a(u) = Pi_(p+1)(u) - Pi_p(u),
+
+where Pi_p is the single-pole-block phase contribution in the
+UPSTREAM_BLUEPRINT. The leading r*g term is unchanged.
+
+This is an exact algebraic phase decomposition. If the base saddle is
+nondegenerate, the perturbed saddle is expected to move by O(1/r);
+the resulting saddle exponent and denominator exponent should change
+only by O(1). Uniform path certificates for all perturbations are NOT
+yet proved.
+
+There are 5r candidate one-entry perturbations. Since
+  |S_r|=(5r-1)/2,
+there are numerically enough candidates to select |S_r| forms, but
+this count alone proves no rank statement.
+
+TARGET CHOICE:
+
+For a fixed target s0=2k+1, choose
+
+  r=s0-2=2k-1.
+
+Then s0=r+2 is the first element of S_r. All other elements of S_r
+are nuisance zeta values.
+
+Let A^(r,n) be the matrix whose rows are the coefficient vectors
+(A_(a,s,n)) for a selected set of |S_r| base/perturbed direction
+vectors and whose columns are s in S_r.
+
+If det A^(r,n) != 0, the cofactor vector lambda_n for the nuisance
+columns satisfies
+
+  sum_a lambda_(a,n) A_(a,s,n) = 0,  s in S_r, s != s0,
+
+and
+
+  C_n := sum_a lambda_(a,n) A_(a,s0,n) != 0.
+
+The combined linear form is then exactly
+
+  L_n^target = C_n zeta(s0) - B_n,
+
+with B_n rational. This is the required target isolation; it does not
+assume rationality of any nuisance zeta value.
+
+ARITHMETIC / SADDLE BUDGET:
+
+Let Delta_n be a common denominator for all selected forms, and let
+
+  H_r = common analytic decay exponent,
+  C_r = limsup (1/n) log Delta_n,
+  kappa_r = limsup (1/n) log(1+||lambda_n||_infinity).
+
+A sufficient smallness condition is
+
+  H_r > C_r + kappa_r.
+
+The integer combination must additionally have a prime-local
+nonvanishing certificate for its target coefficient C_n. The existing
+single-form congruence does not automatically transfer through the
+cofactor combination.
+
+WX07 therefore has four precise obligations:
+
+  (a) prove a full-rank minor for the perturbed coefficient matrix;
+  (b) bound the primitive integer cofactor vector lambda_n;
+  (c) retain a positive saddle/denominator margin uniformly for the
+      selected perturbations;
+  (d) prove prime-local nonvanishing after target isolation.
+
+The Smith/Hasse layer is relevant to (a), (b), and (d). The analytic
+perturbation of F_d is relevant to (c).
+
+SOURCE AND EVIDENCE AUDIT:
+
+  port-base/README.md
+  port-base/provenance/UPSTREAM_BLUEPRINT.md
+  port-base/provenance/UPSTREAM_README.md
+  port-base/OddZeta/Family/Phase.lean
+  port-base/OddZeta/Analytic/Saddle2.lean
+  port-base/PORT_NATIVE_BATCH_12.json
+
+The upstream source is identified as
+  CoolRmal/odd-zeta-irrationality@4a9a71ccbd1d7ef229bf149e56f3f8d6c53416eb,
+with Lean 4.35.0-rc3 and its recorded Mathlib pin. The project port uses
+Lean 4.33.0. The current port batch records Saddle2 as queued/unknown,
+zero new native-complete targets in that batch, and no final certification.
+The existing interval theorem is a supporting multi-zeta result, not an
+individual irrationality theorem.
+
+======================================================================
+
 ======================================================================
 12. CANONICAL AX / WX / CX / BX REGISTER
 ======================================================================
@@ -848,6 +1090,11 @@ AX10 RODRIGUES_BETA_FILTER_IDENTITY
   Exact Euler-operator Rodrigues formula and beta-quotient derivative
   representation of the GP quadratic form.
 
+AX11 ZUDILIN_SINGLE_ENTRY_PHASE_PERTURBATION
+  Exact phase decomposition for changing one occurrence p to p+1 in
+  a repeated pole block: the leading r*g term is preserved and only
+  the bounded single-block phase changes.
+
 WX — WORK ENDPOINTS
 -------------------
 
@@ -874,8 +1121,14 @@ WX05 GP_HASSE_JET_COMPATIBILITY
   transform into the Jordan-filtered moment coordinates.
 
 WX06 UNIVERSAL_ODD_ZETA_IRRATIONALITY
-  The final target remains open until WX01 or another independent
-  arithmetic exclusion route is proved for every k.
+  The final target remains open until a target-isolation route is proved
+  for every k.
+
+WX07 GP_SADDLE_TARGET_ISOLATION_MATRIX
+  Build a full-rank family of single-entry perturbations of the existing
+  Zudilin direction vector, eliminate all nuisance odd-zeta coefficients
+  by an integer cofactor/Smith vector, and retain enough saddle margin
+  after the cofactor height cost.
 
 CX — EXPLICIT CONJECTURAL INPUTS
 --------------------------------
@@ -933,6 +1186,12 @@ BX09 RODRIGUES_BETA_DERIVATIVE_REDUCTION
   Paper-complete formalization candidate for the Euler-operator
   Rodrigues identity and beta-quotient derivative-sum identity.
   This is a formalization target, not a Lean pass.
+
+BX10 ZUDILIN_INTERVAL_ODD_ZETA_IRRATIONALITY
+  Supporting theorem: for every odd r>=3, at least one odd s in
+  [r+2,6r-1] has irrational zeta(s). The paper/source derivation is
+  complete; the current Lean 4.33.0 project port remains pending.
+  This does not establish irrationality of each individual value.
 
 BX STATUS:
   Paper derivation complete; Lean source and exact dependency closure
@@ -1067,8 +1326,8 @@ Project repository:
 Observed project branch:
   main
 
-Observed project source head:
-  d5824d87da560edb439802d0d639330ac2646483
+Observed project source head at refresh:
+  286849d7e4ac306749bcab8fd77ee67ed3ac7a3c
 
 Observed provider authority revision:
   randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
@@ -1114,9 +1373,12 @@ BX:
   paper-complete formalization candidates. None is claimed Lean-verified.
 
 WX:
-  The decisive open problem is the exponential higher-order Mellin tail
-  estimate. The GP/Jordan Smith intertwiner and Hilbert-compatible
-  R/T transfer are additional open obligations.
+  The current single-filter saddle has an inadequate candidate exponent
+  for k>=2; leading-saddle cancellation or a different family is needed.
+  The preferred route is WX07: target isolation from a perturbed
+  multi-zeta Zudilin family, with rank, cofactor-height, and p-adic
+  nonvanishing obligations. The GP/Jordan Smith intertwiner and
+  Hilbert-compatible R/T transfer remain additional open obligations.
 
 CX:
   Strong KGRH continuation and RH/GRH may be admitted only as explicit,
