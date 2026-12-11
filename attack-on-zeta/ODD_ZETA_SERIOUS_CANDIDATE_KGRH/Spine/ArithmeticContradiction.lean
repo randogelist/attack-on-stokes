@@ -100,7 +100,9 @@ theorem rational_value_contradicts_strong_slice
           (∑ n ∈ Finset.range N, primeTerm L n sigma) ≤ C := by
     filter_upwards [hnormBound, self_mem_nhdsWithin] with sigma hnorm hsigma
     have hsigma' : 1 < sigma := hsigma
-    have hbridge := strongKGRH_logDerivativeAgreement H hsigma'
+    have hbridge :=
+      strongKGRH_logDerivativeAgreement (H := H) (s := (sigma : ℂ))
+        (by simpa using hsigma')
     have hcollapse :=
       kingsPrimeSeries_eq_real_of_rat H.modulus_ge_two r hr hqL sigma
     have hreal :
