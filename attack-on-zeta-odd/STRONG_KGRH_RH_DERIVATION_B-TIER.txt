@@ -1,6 +1,6 @@
 STRONG KGRH FROM EXISTING RH-TYPE ADMISSIONS
 B-TIER RESEARCH DOSSIER
-Version: 1.3
+Version: 1.4
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
@@ -824,6 +824,89 @@ unit Gauss direction, then the required CT(k,L) follows.
 The OZI identity alone does not assert this embedding or the
 boundary estimate.
 
+
+10.5A. EXACT ADDITIVE-TO-MULTIPLICATIVE GAUSS INTERTWINER
+
+Extend f_(q,a) by zero from G_q to all of Z/qZ and define
+its additive Fourier coefficients
+
+  fhat_(q,a)(b)
+    =q^(-1)sum_(u mod q) f_(q,a)(u)e_q(-bu).
+
+Additive Parseval gives
+
+  sum_(b mod q)|fhat_(q,a)(b)|^2=phi(q)/q.
+
+For every multiplicative character chi modulo q,
+
+  b_(q,a)(chi)
+    =phi(q)^(-1)sum_(b mod q)
+       fhat_(q,a)(b) tau(conjugate(chi),b),
+
+where
+
+  tau(conjugate(chi),b)
+    =sum_(u in G_q)e_q(bu)conjugate(chi(u)).
+
+This follows by substituting the additive Fourier inversion
+formula into the multiplicative Fourier coefficient. It is an
+exact finite identity, including imprimitive characters and
+nonunit additive frequencies.
+
+Combining additive and multiplicative Parseval,
+
+  sum_chi|b_(q,a)(chi)|^2
+    =(q/phi(q))sum_b|fhat_(q,a)(b)|^2
+    =1.
+
+Thus the additive Fourier coefficient vector and the
+multiplicative Gauss vector are related by an exact scaled
+unitary transform. There is no sqrt(phi(q)) loss in this
+finite-dimensional change of coordinates.
+
+Every nonzero additive frequency b mod q has a unique reduced
+denominator d=q/gcd(b,q), with b/gcd(b,q) in (Z/dZ)^*.
+Hence the complete additive frequency family is exactly the
+union of divisor shells
+
+  d|q,  b' in (Z/dZ)^*,
+
+together with the constant shell d=1. If q|M_X=(X+1)!,
+all these shells occur among the OZI Fourier coordinates.
+
+For the centered prime phase signal, put
+
+  Rtilde_X(d,b')
+    =N^(-1/2)sum_(p<=X,p==1 mod L)
+       (chi_p-m_X)e_d(-b'p).
+
+Then the exact finite Fourier contraction is
+
+  N^(-1/2)sum_(p<=X,p==1 mod L)
+       (chi_p-m_X)conjugate(f_(q,a)(p))
+    =sum_(b mod q)conjugate(fhat_(q,a)(b))
+       Rtilde_X(q,b),
+
+with the divisor-shell interpretation above. In the user's
+normalization R_X(d,b')=(M_X N)^(-1/2) times the same sum,
+the right side is sqrt(M_X) times the corresponding shell
+contraction.
+
+For prime q, the constant additive shell is the principal
+multiplicative coefficient
+
+  r_(k,q)(a)=phi(q)^(-1)sum_(u in G_q)e_q(aQ_k(u)),
+
+which is O_k(q^(-1/2)) by the finite-field Weil bound when
+q>3k and a not zero mod q. For composite q, the nonunit
+frequencies are not discarded: they are retained in their
+proper divisor shells.
+
+This closes the finite-dimensional source-coordinate change:
+OZI additive Fourier shells <-> the exact AHVRPNT multiplicative
+Gauss vector. It does NOT yet construct the map from those
+shells into the OZI second-order critical receiver H_2.
+
 10.6. Two explicit WX sub-endpoints
 
 WX-01A  AHVRPNT_MATRIX_HERGLotz_LIFT
@@ -854,10 +937,13 @@ WX-01A  AHVRPNT_MATRIX_HERGLotz_LIFT
 
 WX-01B  OZI_CRITICAL_MELLIN_BOUNDARY_RECEIVER
 
-  Construct the exact source-space map J_(q,a,L) into the frozen
-  second-order Ramanujan shell space H_2 and prove that the
-  critical receiver W^*R^*RW controls the centered fractional
-  Mellin functional uniformly on compact subsets of Omega.
+  Use the finite additive/multiplicative Gauss intertwiner in
+  §10.5A to map the OZI divisor-shell coordinates into the
+  multiplicative Gauss vector. Then construct the remaining
+  exact source-space map J_(q,a,L) into the frozen second-order
+  Ramanujan shell space H_2 and prove that the critical receiver
+  W^*R^*RW controls the centered fractional Mellin functional
+  uniformly on compact subsets of Omega.
 
   The required bound is directional; a full operator-norm
   estimate is unnecessary.
@@ -878,6 +964,7 @@ New paper-closed AX:
   AX-09 UNIFORM_CROSS_STIELTJES_BOUND_FROM_POSITIVE_MATRIX_MEASURE.
   AX-10 VON_MANGOLDT_FRACTIONAL_MELLIN_IDENTITY.
   AX-11 KINGS_NEG_FDSP2_PHASE_AND_OZI_PARSEVAL_IDENTITIES.
+  AX-12 ADDITIVE_MULTIPLICATIVE_GAUSS_INTERTWINER.
 
 Active WX:
   WX-01A AHVRPNT_MATRIX_HERGLotz_LIFT.
