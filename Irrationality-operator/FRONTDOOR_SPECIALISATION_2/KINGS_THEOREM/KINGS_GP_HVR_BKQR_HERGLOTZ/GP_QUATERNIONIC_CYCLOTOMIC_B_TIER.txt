@@ -1312,4 +1312,181 @@ Accordingly the classification remains:
   arithmetic universal endpoint OPEN;
   no A-Tier or proof-evidence promotion.
 
+
+
+20. SOLENOIDAL OPERATOR-VALUED GP LIFT
+
+The preceding GP sech measure and the odd-zeta discrete moment measure
+are distinct positive measures. Their common coefficient sequence permits
+a separate operator-valued realization on the solenoidal Fourier spaces.
+
+Define
+
+  mu_odd = sum_(n>=1) n^(-3) delta_(n^(-2)).
+
+For every k>=1,
+
+  integral_0^1 t^(k-1) d mu_odd(t)
+    = sum_(n>=1) n^(-3-2(k-1))
+    = zeta(2k+1).
+
+Let X be R^N or T^N and put
+
+  A_X = -Delta,
+  E_X = exp(-A_X) = exp(Delta).
+
+On the solenoidal mean-free L^2 space, E_X is a positive self-adjoint
+contraction. It is the Fourier multiplier
+
+  exp(-|xi|^2) on R^N,
+  exp(-|m|^2) on T^N.
+
+For 0<=r<1 define the operator-valued Stieltjes function
+
+  G_X(r)
+    = integral_0^1 (I-r t E_X)^(-1) d mu_odd(t).
+
+The norm-convergent expansion is
+
+  BOX:
+  G_X(r)
+    = sum_(k>=1) zeta(2k+1) r^(k-1) E_X^(k-1)
+    = sum_(n>=1) n^(-3)
+        (I - r n^(-2) E_X)^(-1).
+
+For real 0<=r<1,
+
+  zeta(3) I <= G_X(r) <= zeta(3)/(1-r) I.
+
+Thus G_X(r) is positive, self-adjoint and boundedly invertible.
+
+This is the direct operator-valued odd-zeta generating function on
+the solenoidal phase space. It is obtained from the GP u=1 endpoint
+by the exact dyadic reconstruction in Section 9 and the rational
+coefficient normalization in Section 2.
+
+20.1 Quaternionic complex structure on the solenoidal space
+
+Put
+
+  C_X(r) = (I-G_X(r))(I+G_X(r))^(-1),
+  D_X(r) = 2 G_X(r)^(1/2)(I+G_X(r))^(-1).
+
+Functional calculus gives
+
+  C_X(r)^2 + D_X(r)^2 = I,
+  C_X(r)^* = C_X(r),
+  D_X(r)^* = D_X(r),
+
+and
+
+  ||C_X(r)|| < 1.
+
+Let L_i denote left multiplication by the quaternionic unit i.
+On the doubled quaternionified solenoidal Hilbert space define
+
+  J_(zeta,X)(r)
+    =
+    [ C_X(r)L_i       -D_X(r) ]
+    [ D_X(r)          -C_X(r)L_i ].
+
+The entries C_X and D_X commute because they are functions of
+the same positive self-adjoint operator G_X(r). Direct block
+multiplication gives
+
+  BOX:
+  J_(zeta,X)(r)^2 = -I,
+  J_(zeta,X)(r)^* = -J_(zeta,X)(r).
+
+Thus the odd-zeta generating function determines an orthogonal
+complex structure on a doubled solenoidal Hilbert space.
+
+The construction preserves divergence-free and mean-zero conditions
+because E_X is a scalar radial Fourier multiplier and commutes with
+the Leray projection.
+
+20.2 Smooth Fréchet realization
+
+The Fourier symbol of G_X(r) is
+
+  g_(X,r)(xi)
+    = sum_(j>=0) zeta(2j+3) r^j exp(-j|xi|^2).
+
+Its high-frequency limit is zeta(3). The correction
+
+  G_X(r)-zeta(3)I
+
+has a Gaussian-decaying Fourier symbol, beginning with
+zeta(5) r exp(-|xi|^2). Its derivatives also decay rapidly.
+
+Consequently, the correction is infinitely smoothing.
+
+On T^N it is trace class and belongs to every Schatten class.
+On R^N it is a translation-invariant smoothing operator, but it
+is not globally trace class on infinite-volume L^2.
+
+The scalar functional calculus defining C_X and D_X has the same
+constant high-frequency limit plus an infinitely smoothing
+correction. Therefore J_(zeta,X)(r) acts continuously on the
+corresponding smooth solenoidal Fréchet realizations:
+
+  C^infinity_(sigma,0)(T^N; H),
+  S_(sigma,0)(R^N; H),
+
+where H denotes the quaternionic coefficient space.
+
+This is the direct realization of the initial
+zeta -> C^infinity_(sigma,0)(R^N or T^N)
+proposal. It is an operator representation, not a regularity theorem
+for NSE.
+
+20.3 Relation to the GP continuous endpoint measure
+
+The GP u=1 continuous measure has moments
+
+  g^(2k)(1)
+    = 2^(1-2k)(2k)!(1-4^(-k)) zeta(2k+1).
+
+The discrete measure mu_odd has moments
+
+  integral t^(k-1) d mu_odd = zeta(2k+1).
+
+Thus the two moment sequences differ by an explicit nonzero
+factorial/dyadic normalization. The coefficient relation is exact.
+A measure-preserving map between the continuous GP measure and
+mu_odd is neither asserted nor required for the operator-valued
+Fourier multiplier above.
+
+20.4 Rational-point coordinate of the GP endpoint
+
+Let
+
+  e_k = 4^k E_k / pi^(2k+1) = |EulerNumber_(2k)|,
+  y_k = 2^(2k-1) Z_k / (2k)! = (1-4^(-k))zeta(2k+1),
+
+and
+
+  rho_k = y_k/e_k.
+
+Since e_k is a nonzero integer and 1-4^(-k) is a nonzero rational,
+
+  rho_k is rational
+    iff zeta(2k+1) is rational.
+
+The stereographic point
+
+  q_k
+    = ((1-rho_k^2)/(1+rho_k^2)) i
+      + (2 rho_k/(1+rho_k^2)) j
+
+lies on the unit circle in the imaginary i,j plane. Its two coordinates
+are rational exactly when rho_k is rational. Conversely, for a point
+with rational coordinates other than (-1,0), the inverse slope
+rho = y/(1+x) is rational.
+
+This is an exact rational-point encoding of each odd-zeta value.
+It is not an irrationality proof: the required exclusion of rational
+points remains the arithmetic problem.
+
+
 END OF DOSSIER.
