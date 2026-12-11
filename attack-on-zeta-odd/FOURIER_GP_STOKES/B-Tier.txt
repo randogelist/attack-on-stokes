@@ -1516,6 +1516,143 @@ STATUS:
 
 
 
+11K. ONE-VARIABLE SQUARED-SPECTRUM REDUCTION
+======================================================================
+
+Set z=t+76 and x=z^2. For the base direction vector
+
+  eta0=150,
+  zero blocks: 45 repeated r times,
+  pole blocks: 48^r,50^r,53^r,56^r,60^r,74,
+
+the shifted rational function is odd:
+
+  Rtilde_r(-z)=-Rtilde_r(z).
+
+Each pole block of direction eta contributes the denominator
+
+  z * product_(a=1)^(75-eta) (z^2-a^2).
+
+The zero blocks contribute
+
+  product_(j=31)^75 (z^2-j^2)/(45!)^2
+
+per zero block, and the leading factor h0+2t becomes 2z.
+
+Define the pole multiplicities
+
+  m_1 = 5r+1,
+  m_a = 5r,       2<=a<=15,
+  m_a = 4r,       16<=a<=19,
+  m_a = 3r,       20<=a<=22,
+  m_a = 2r,       23<=a<=25,
+  m_a = r,        26<=a<=27.
+
+These count the pole blocks whose interval contains the centered pole
+pair ±a. The denominator at z=0 has order 5r+1; the leading factor
+2z cancels one order.
+
+Put
+
+  C_r = product_(eta in {48,50,53,56,60})
+          ((150-2eta)!)^r
+        * (150-148)! / (45!)^(2r).
+
+Then the exact factorization is
+
+  Rtilde_r(z)=z H_r(z^2),
+
+where
+
+  H_r(x)
+    = 2 C_r
+      * product_(j=31)^75 (x-j^2)^r
+      / [ x^((5r+1)/2)
+          * product_(a=1)^27 (x-a^2)^(m_a) ].
+
+Since r is odd, (5r+1)/2 is an integer.
+
+Thus H_r has 28 pole nodes:
+  0,1^2,2^2,...,27^2,
+and 45 zero nodes:
+  31^2,32^2,...,75^2,
+each with multiplicity r.
+
+LOCAL COEFFICIENT TRANSFORM:
+
+Let a>=1 be a pole node and write
+
+  H_r(x)P(x)
+    = sum_(m=1)^(m_a) c_(m,a)(P)(x-a^2)^(-m) + O(1).
+
+At z=a+epsilon,
+
+  Rtilde_r(z)P(z^2)
+    = (a+epsilon)
+      * sum_m c_(m,a)(P)
+        epsilon^(-m)(2a+epsilon)^(-m) + O(1).
+
+Therefore the coefficient of epsilon^(-i) is
+
+  sum_(m=i)^(m_a) c_(m,a)(P)
+    * [epsilon^(m-i)] (a+epsilon)/(2a+epsilon)^m.
+
+For odd i, the coefficient at z=-a is equal to the coefficient
+at z=+a. Their sum is twice the positive-node contribution.
+
+At zero, if
+
+  H_r(x)P(x)=sum_(m>=1)c_(m,0)(P)x^(-m)+O(1),
+
+then the coefficient of z^(-i) in zH_r(z^2)P(z^2), for odd i,
+is c_((i+1)/2,0)(P).
+
+Consequently the exact coefficient functional is
+
+  Lambda_i(P)
+    = c_((i+1)/2,0)(P)
+      + 2 sum_(a=1)^27
+          sum_(m=i)^(m_a)
+            c_(m,a)(P)
+            * [epsilon^(m-i)]
+                (a+epsilon)/(2a+epsilon)^m,
+
+for odd i.
+
+The actual GP coefficient is
+
+  A_s(P)=binom(s-1,r-1)Lambda_(s-r+1)(P).
+
+The binomial prefactor is nonzero and does not affect row rank.
+
+NEW RANK QUESTION:
+
+  Are Lambda_3,Lambda_5,...,Lambda_(5r) linearly independent on
+  Q[x]_(<=M_r-1), where M_r=(5r-1)/2?
+
+This is a one-variable weighted confluent-Hermite problem on the
+squared nodes 0,1^2,...,27^2. It removes the paired-pole bookkeeping
+and makes the pole-order staircase explicit.
+
+Potential routes:
+  1. Sign-regularity of the partial-fraction coefficients of H_r.
+  2. A confluent Cauchy determinant for the 28 squared nodes.
+  3. A residue identity expressing Lambda_i as moments of a signed
+     discrete distribution, followed by a Chebyshev-system argument.
+  4. A prime-local triangular minor using the ordered multiplicities
+     m_a.
+
+No sign-regularity, total positivity, or determinant formula is
+currently asserted.
+
+STATUS:
+  Exact odd rational factorization: PROVED_ON_PAPER.
+  Exact pole multiplicity profile: PROVED_ON_PAPER.
+  Paired-pole to squared-node coefficient transform: PROVED_ON_PAPER.
+  Uniform weighted-Hermite independence: OPEN.
+
+======================================================================
+
 11J. EXPONENTIAL-POLYNOMIAL INDEPENDENCE OF THE COEFFICIENT FUNCTIONALS
 ======================================================================
 
@@ -1739,6 +1876,10 @@ AX17 CONFLUENT_HERMITE_COEFFICIENT_MAP
   Exact representation of the monomial rank functionals as weighted
   Hermite jets at the squared centered pole nodes 0,1,...,27.
 
+AX18 SQUARED_SPECTRUM_RATIONAL_FACTORISATION
+  Exact identity Rtilde_r(z)=z H_r(z^2), explicit 28-node pole
+  multiplicities, and exact paired-pole coefficient transform.
+
 AX18 SHARP_MODIFIED_PHI0_DENOMINATOR_BOUND
   Exact pointwise loss at most one per replaced pole block and exact
   total interval weight 1133/21, yielding
@@ -1878,6 +2019,10 @@ BX15 DEGREE_COMPLETE_MULTIPLIER_BASIS_LIFT
 BX16 CONFLUENT_HERMITE_COEFFICIENT_IDENTITY
   Paper-complete local Laurent/Hermite-jet identity and reflection
   reduction for Cmat_r. Lean verification pending.
+
+BX17 SQUARED_SPECTRUM_COEFFICIENT_TRANSFORM
+  Paper-complete reduction of paired z-poles to 28 squared nodes and
+  explicit local coefficient weights. Lean verification pending.
 
 BX17 SHARP_PHI0_WEIGHTED_SUM_BOUND
   Exact modified step-function construction and total interval-weight
