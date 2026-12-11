@@ -137,7 +137,8 @@ theorem rational_value_contradicts_strong_slice
         (nhdsWithin 1 (Ioi 1))
         (𝓝 ((L.totient : ℝ) *
           ∑ n ∈ Finset.range N, primeTerm L n 1)) :=
-    hfiniteContinuous N |>.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
+    ((hfiniteContinuous N).continuousAt (1 : ℝ)).tendsto.mono_left
+      nhdsWithin_le_nhds
 
   have hpartialBound (N : ℕ) :
       (∑ n ∈ Finset.range N,
