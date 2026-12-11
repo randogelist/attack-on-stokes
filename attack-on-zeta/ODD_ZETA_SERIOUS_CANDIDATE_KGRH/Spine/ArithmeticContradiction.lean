@@ -169,6 +169,28 @@ theorem rational_value_contradicts_strong_slice
   linarith
 
 /--
+The zeta(7)-only specialization. It uses only the k=3 cofinal KGRH slice
+and the corresponding k=3 BX10 provider family, rather than the stronger
+all-weight packages.
+-/ 
+theorem zeta7_irrational_of_KGRHStrongCofinalSeven
+    (CX03 : KGRHStrongCofinalSeven)
+    (BX10 : BX10SevenFamily) :
+    Irrational (AttackOnZeta.oddZeta 3) := by
+  by_contra hnot
+  obtain ⟨r, hr⟩ := exists_rat_of_not_irrational hnot
+  let J := max 2 r.den
+  have hJ : 2 ≤ J := le_max_left 2 r.den
+  obtain ⟨j, hj, Hne⟩ := CX03 J hJ
+  obtain ⟨H⟩ := Hne
+  have hden_le : r.den ≤ j :=
+    le_trans (le_max_right 2 r.den) hj
+  have hden : r.den ∣ j.factorial :=
+    Nat.dvd_factorial r.den_pos hden_le
+  exact rational_value_contradicts_strong_slice H
+    (BX10 j.factorial H) r hr hden
+
+/--
 The canonical conditional all-odd theorem. CX03 is the only conjectural
 input. BX10 is an explicit established-theorem bridge to be formalized from
 the Euler product; the prime-progression divergence theorem is reused from
