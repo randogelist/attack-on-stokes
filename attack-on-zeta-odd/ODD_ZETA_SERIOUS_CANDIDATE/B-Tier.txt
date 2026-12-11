@@ -33,7 +33,14 @@ EVIDENCE:
   Alternate HVR request odd-zeta-serious-f242c1dc-e07-r1 remains bound
   to source commit f242c1dcf337d1a5a6624fd1a0045392bb1d1db7 and
   leaner-e-07; it does not authorize the KGRH target.
-  KGRH native request: NONE; worker assignment: NONE.
+  KGRH native request kgrh-odd-zeta-20261211-01:
+    SUBMITTED to randogelist/test/main at scheduler commit
+    c5db8ee154e17281c84a770636d000ae34daa1ba;
+    source commit 83f9ef01e683c9102ecb40c004b9cc9459c5f098;
+    package attack-on-zeta;
+    target +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts;
+    worker leaner-e-01.
+  QUEUED/RUNNING/FINISHED are UNKNOWN; no polling performed.
   No native work pass, final certification, database admission, or
   publication is claimed for either route.
 PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS remains unchanged.
