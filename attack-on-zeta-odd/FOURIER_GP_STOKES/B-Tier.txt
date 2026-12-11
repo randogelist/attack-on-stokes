@@ -1395,6 +1395,87 @@ proof. The following remain WX obligations:
 
 ======================================================================
 
+11G. GENERAL-n POLE MULTIPLIER AND RANK REQUIREMENT
+======================================================================
+
+The multiplier identity of Section 11D was written at n=1. It extends
+exactly to every positive integer n.
+
+For a pole direction p, the corresponding pole-block factor is
+
+  P_(p,n)(t)
+    = ((150-2p)n)! /
+      product_(j=pn+1)^((150-p)n+1) (t+j).
+
+Replacing one copy of p=48 by a=48+ell gives
+
+  P_(48+ell,n)(t)/P_(48,n)(t)
+    = ((54-2ell)n)!/(54n)!
+      * product_(j=48n+1)^(102n+1)(t+j)
+        / product_(j=(48+ell)n+1)^((102-ell)n+1)(t+j).
+
+The removed factors pair around h0/2=75n+1. Thus, with
+
+  x=(t+75n+1)^2,
+
+the ratio is the polynomial
+
+  Q_(ell,n)(x)
+    = ((54-2ell)n)!/(54n)!
+      * product_(j=1)^(ell*n)
+          (x-(27n+1-j)^2).
+
+It has degree ell*n and nonzero rational leading coefficient.
+
+A multiplicity pattern m=(m_1,...,m_26) with sum m_ell<=d
+therefore multiplies the base rational function by
+
+  product_(ell=1)^26 Q_(ell,n)(x)^(m_ell),
+
+of degree n*sum ell*m_ell.
+
+For each integer j=0,...,26d, choose a composition
+  j=ell_1+...+ell_t, 1<=ell_i<=26, t<=d.
+The resulting multiplier has degree n*j and nonzero leading
+coefficient. Hence the admissible perturbations span
+
+  span_Q{1,x^n,x^(2n),...,x^(26dn)}.
+
+Define the general-n coefficient map
+
+  (C_(r,n)P)_s
+    = binom(s-1,r-1)
+      * sum_(k=48n+1)^(102n+1)
+          [epsilon^(5r+1-(s-r+1))]
+          {epsilon^(5r+1}
+           R_(r,0,n)(-k+epsilon)
+           P((75n+1-k+epsilon)^2)},
+
+for s in S_r. The relevant M_r-by-(26d+1) matrix has columns
+P(x)=x^(n*j), 0<=j<=26d.
+
+The target-isolation requirement for the irrationality sequence is
+not merely rank(C_(r,1))=M_r. For each fixed odd r, one needs
+
+  rank(C_(r,n))=M_r
+
+for an unbounded sequence of n (preferably all sufficiently large n),
+with a quantitative bound on the corresponding rational cofactor
+vectors.
+
+The modular sweep in Section 11E proves rank only at n=1 for the
+listed finite r-values. It does not imply rank for any n>1. A separate
+general-n rank theorem or prime-local certificate is still required.
+
+STATUS:
+  General-n pole multiplier identity: PROVED_ON_PAPER.
+  General-n coefficient map: PROVED_ON_PAPER.
+  Rank at n=1 for r=3,...,47: VERIFIED BY EXACT COMPUTATION.
+  Rank for unbounded n: OPEN.
+  Cofactor-height control as n tends to infinity: OPEN.
+
+======================================================================
+
 ======================================================================
 
 12. CANONICAL AX / WX / CX / BX REGISTER
@@ -1475,6 +1556,10 @@ AX19 FINITE_MONOMIAL_MAP_RANK_SWEEP
   Exact modular full-row-rank certificates for C_r at n=1 and odd
   r=3,...,47, using the first M_r monomial columns modulo 10007.
 
+AX20 GENERAL_N_POLE_MULTIPLIER_IDENTITY
+  Exact multiplier formula Q_(ell,n) and degree-n*ell polynomial
+  span for all positive integers n.
+
 WX — WORK ENDPOINTS
 -------------------
 
@@ -1508,13 +1593,15 @@ WX06 UNIVERSAL_ODD_ZETA_IRRATIONALITY
   for every k.
 
 WX07 GP_SADDLE_TARGET_ISOLATION_MATRIX
-  Prove rank(C_r)=M_r for every odd r>=3, using the degree-complete
-  26-direction perturbation family. Exact modular full-row-rank
-  certificates are verified for odd r=3,...,47. The sharp denominator
-  exponent is 214.8r-3+(1112/21)d, and the leading saddle budget leaves
-  a candidate margin above 5.9r. Uniform rank, the g''' interval
-  certificate, perturbed complex saddles, off-sigma contour gap,
-  cofactor height, and target prime-local nonvanishing remain open.
+  Prove rank(C_(r,n))=M_r for every odd r>=3 along an unbounded sequence
+  of n, using the degree-complete 26-direction perturbation family.
+  Exact modular full-row-rank certificates at n=1 are verified for
+  odd r=3,...,47, but do not transfer automatically to n->infinity.
+  The sharp denominator exponent is 214.8r-3+(1112/21)d, and the
+  leading saddle budget leaves a candidate margin above 5.9r.
+  General-n rank, the g''' interval certificate, perturbed complex
+  saddles, off-sigma contour gap, cofactor height, and target
+  prime-local nonvanishing remain open.
 
 CX — EXPLICIT CONJECTURAL INPUTS
 --------------------------------
@@ -1601,7 +1688,11 @@ BX18 FINITE_MONOMIAL_MAP_RANK_SWEEP_MOD_10007
   Exact finite full-row-rank certificates for odd r=3,...,47 at n=1,
   with the listed determinants and reproducible script
   polynomial_rank_certificate.py. Lean verification pending; no
-  uniform rank theorem is claimed. This does not
+  uniform rank theorem is claimed.
+
+BX19 GENERAL_N_POLE_MULTIPLIER_IDENTITY
+  Paper-complete exact block-ratio and polynomial-degree identity for
+  every n>=1. Lean verification pending. This does not
   establish independence of the weighted jet functionals.
 
 BX STATUS:
@@ -1789,7 +1880,7 @@ BX:
   The exact finite and operator identities listed in Section 12 are
   paper-complete formalization candidates. BX10 has an upstream Lean
   source; its comparator6r result and the current Lean 4.33.0 project
-  port are not verified in this batch. BX15-BX18 await Lean
+  port are not verified in this batch. BX15-BX19 await Lean
   verification.
 
 WX:
