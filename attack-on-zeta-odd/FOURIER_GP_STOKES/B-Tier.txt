@@ -1,0 +1,916 @@
+ODD_ZETA_FOURIER_GP_STOKES
+B-TIER DOSSIER: FOURIER / STOKES / GP / PRIME-LOCAL ARITHMETIC
+======================================================================
+
+CANONICAL DOSSIER: ODD_ZETA_FOURIER_GP_STOKES
+TARGET: FOURIER_GP_STOKES_CONDITIONAL_ODD_ZETA_IRRATIONALITY
+Repository: randogelist/attack-on-stokes
+Branch: main
+Observed source head: d5824d87da560edb439802d0d639330ac2646483
+Observed workflow authority revision:
+  randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+Scheduler/CI contract:
+  randogelist/test/main/CI_WORKFLOW.md
+Date: 2026-12-11
+
+SCOPE:
+  Odd-zeta arithmetic branch only.
+  This dossier does not change the frozen parent project goal
+  MMSM_ALL_DIMENSIONS_BOTH_DOMAINS.
+  It does not replace attack-on-zeta-odd/ODD_ZETA_SERIOUS_CANDIDATE/B-Tier.txt.
+  It does not merge the KGRH, AHVRPNT/HVR, OZI, or Montgomery branches
+  without an explicit intertwining theorem.
+
+EVIDENCE:
+  Paper derivations are classified individually below.
+  No Lean source for this new dossier is claimed.
+  No Lean compilation, worker assignment, compile request, native work pass,
+  final certification, database admission, or binary publication is claimed.
+  The observed provider revision is not a new provider-pin adoption.
+
+======================================================================
+0. AX / WX / CX / BX CLASSIFICATION CONTRACT
+======================================================================
+
+AX = A-Tierable within this project.
+     An exact project-local carrier, identity, theorem interface, or closed
+     conditional implication with a credible route to an A-Tier package.
+     AX is a project-readiness classification. It is not proof certification
+     and does not mean that every input is unconditional.
+
+WX = Work endpoint.
+     Further mathematical or structural work is still required, but a
+     credible route to closure has been identified. WX is not a complete
+     proof. A WX endpoint must state its missing lemma or estimate.
+
+CX = Conjectural input explicitly permitted as a named hypothesis.
+     Examples include RH or Dirichlet GRH. A CX assumption must remain
+     visible in every theorem that consumes it. It may support a conditional
+     result only; it is never silently promoted to an unconditional theorem.
+
+BX = On-paper-complete endpoint awaiting Lean verification.
+     BX is stronger than WX: the mathematical derivation is complete on
+     paper; the remaining task is formalization, dependency alignment and
+     native Lean verification. If formalization exposes a genuine proof gap,
+     demote the endpoint to WX. BX does not mean Lean has passed.
+
+Evidence states:
+  PROVED_ON_PAPER
+  LEAN_SOURCE_PREPARED
+  LEAN_PENDING
+  LEAN_VERIFIED
+
+Do not infer LEAN_VERIFIED from a prepared source file, a static inspection,
+a successful dependency build, a cache hit, or an unrelated target pass.
+
+A single item may be AX and BX when it is both A-Tierable in project scope
+and mathematically complete on paper but awaits Lean. CX is an assumption
+class, not an evidence state.
+
+======================================================================
+1. EXACT TARGET AND MAIN CONDITIONAL THEOREM
+======================================================================
+
+For each integer k >= 1, put s = 2k+1 and z_s = zeta(s).
+
+The unconditional target remains:
+
+  ODD_ZETA:
+    forall k >= 1, Irrational(zeta(2k+1)).
+
+This dossier does NOT prove that target.
+
+Its main closed conditional theorem is:
+
+  FOURIER_GP_STOKES_CONDITIONAL_ODD_ZETA_IRRATIONALITY:
+
+  Fix k >= 1 and s = 2k+1. Suppose there are primes q_r tending to infinity
+  and integers N_r >= 1 such that, for every r,
+
+    q_r > k N_r,
+    q_r > N_r+1,
+    q_r > s+1,
+
+  and the higher-order GP linear forms L_{k,N_r,q_r}, defined in Section 9,
+  satisfy
+
+    limsup_{r -> infinity}
+      (1/q_r) log |L_{k,N_r,q_r}| < -s,
+
+  with log(0) interpreted as -infinity.
+
+  Then zeta(s) is irrational.
+
+If the same hypothesis is supplied for every k >= 1, the universal
+odd-zeta irrationality target follows.
+
+The conditional implication is proved on paper by:
+  (i) exact integer denominator clearing;
+  (ii) a nonzero prime-local congruence;
+  (iii) log lcm(1,...,q) ~ q from the prime number theorem;
+  (iv) an integer of absolute value strictly less than one.
+
+The unresolved part is the exponential estimate for L_{k,N,q}, not the
+modular nonvanishing step.
+
+======================================================================
+2. TORUS SHEAR CARRIER AND STOKES SPECTRUM
+======================================================================
+
+Let N >= 2 and work on the flat torus T^N. In the L2 solenoidal,
+mean-zero completion of C-infinity_sigma,0(T^N), define
+
+  W_n(x) = normalized e_2 sin(n x_1),  n >= 1.
+
+Each W_n is smooth, divergence-free and mean-zero. The closed span
+
+  H_sh = closure(span{W_n : n >= 1})
+
+is the shear Hilbert subspace.
+
+For every finite or convergent shear sum u = e_2 f(x_1),
+
+  (u . grad)u = 0.
+
+Thus the shear branch is invariant under the unforced NSE evolution and
+the nonlinear term vanishes on it. This is a special invariant branch;
+it does not imply a statement about arbitrary NSE data.
+
+Let S = -P Delta be the Stokes operator. Then
+
+  S W_n = n^2 W_n.
+
+Set
+
+  A = S^(-1/2),     T = S^(-1).
+
+Thus
+
+  A W_n = n^(-1) W_n,
+  T W_n = n^(-2) W_n.
+
+For Re(s) > 1,
+
+  Tr_Hsh(A^s)
+    = sum_{n >= 1} n^(-s)
+    = zeta(s).
+
+Equivalently,
+
+  ZETA_STOKES_SPECTRAL_TRACE:
+    zeta(s) = Tr_Hsh(S^(-s/2)),  Re(s)>1.
+
+The trace is on the Hilbert completion H_sh, not on the Fréchet space
+C-infinity_sigma,0 itself.
+
+======================================================================
+3. ONE CYCLIC VECTOR ENCODES THE ODD-ZETA TOWER
+======================================================================
+
+Define
+
+  w = sum_{n >= 1} n^(-3/2) W_n.
+
+Then w belongs to H_sh because
+
+  ||w||^2 = sum n^(-3) = zeta(3).
+
+For every integer j >= 0,
+
+  <T^j w, w>
+    = sum_{n >= 1} n^(-2j-3)
+    = zeta(2j+3).
+
+Hence
+
+  FOURIER_CYCLIC_ODD_ZETA_MOMENTS:
+    zeta(2j+3) = <T^j w,w>,  j >= 0.
+
+The vector w need not be smooth. Its finite truncations
+
+  w_L = sum_{n=1}^L n^(-3/2) W_n
+
+are smooth divergence-free Fourier polynomials, and
+
+  <T^j w_L,w_L> = sum_{n=1}^L n^(-2j-3).
+
+The tail satisfies
+
+  0 < zeta(2j+3) - <T^j w_L,w_L>
+    < L^(-2j-2)/(2j+2).
+
+For epsilon > 0, define the smooth Poisson regularization
+
+  w_epsilon = exp(-epsilon S^(1/2)) w
+             = sum_{n >= 1} exp(-epsilon n)n^(-3/2)W_n.
+
+Then w_epsilon is smooth and
+
+  <T^j w_epsilon,w_epsilon>
+    = sum_{n >= 1} exp(-2 epsilon n)n^(-2j-3)
+    -> zeta(2j+3).
+
+Uniformly for j >= 0,
+
+  0 <= zeta(2j+3)-<T^j w_epsilon,w_epsilon>
+     <= 2 epsilon zeta(2).
+
+This is a smooth approximation statement, not a smooth representative of
+the limiting vector w.
+
+======================================================================
+4. PRIME DILATIONS AND PRIME FIBRES
+======================================================================
+
+For a >= 1 define the isometric Fourier dilation
+
+  D_a W_n = W_(a n).
+
+For a prime p, let
+
+  P_p = D_p D_p^*.
+
+Then P_p projects onto the frequencies divisible by p.
+
+For each prime p define
+
+  R_p = P_p product_{q prime, q<p}(I-P_q).
+
+Let Pi_1 project onto W_1. The projections Pi_1 and R_p are mutually
+orthogonal and
+
+  I = Pi_1 + sum_{p prime} R_p
+
+in the strong operator topology.
+
+Put w_p = R_p w. For s = 2j+3,
+
+  zeta(s) = 1 + sum_p <T^j w_p,w_p>.
+
+The prime-fibre contribution is exactly
+
+  <T^j w_p,w_p>
+    = zeta(s) p^(-s) product_{q prime, q<p}(1-q^(-s)).
+
+Equivalently, it is the Dirichlet series over integers whose smallest
+prime divisor is p.
+
+For P >= 2, the residual projection
+
+  Q_P = product_{p prime, p<=P}(I-P_p)
+
+selects the unit frequency and integers with no prime divisor <= P.
+Its moment is
+
+  <T^j Q_P w,Q_P w>
+    = product_{p>P}(1-p^(-s))^(-1).
+
+For fixed s>1,
+
+  product_{p>P}(1-p^(-s))^(-1)-1
+    ~ P^(1-s)/((s-1)log P).
+
+This gives a second, prime-indexed convergence mechanism in addition to
+ordinary Fourier truncation.
+
+======================================================================
+5. DILATION GRAM KERNEL AND JORDAN TOTIENT SMITH FACTORISATION
+======================================================================
+
+For a >= 1 put
+
+  Z_a = a^(3/2) D_a w.
+
+For i >= 0 and a,b >= 1, direct overlap of Fourier frequencies gives
+
+  <T^i Z_a,Z_b>
+    = zeta(2i+3) gcd(a,b)^(2i+3)/(ab)^(2i).
+
+After multiplying by (ab)^(2i), define
+
+  K_s(a,b) = zeta(s) gcd(a,b)^s,  s=2i+3.
+
+This is a positive semidefinite Gram kernel.
+
+Let J_s(n) be the Jordan totient:
+
+  J_s(n) = n^s product_{p|n}(1-p^(-s)).
+
+The divisor identity
+
+  gcd(a,b)^s = sum_{d|a, d|b} J_s(d)
+
+gives, for 1 <= a,b <= M,
+
+  G_M^(s) = E_M diag(J_s(1),...,J_s(M)) E_M^T,
+
+where E_(a,d)=1 if d divides a and 0 otherwise.
+
+E_M is unitriangular and unimodular. Therefore the Smith normal form
+of G_M^(s) equals the Smith normal form of the diagonal Jordan matrix.
+
+Möbius inversion of the dilation vectors gives an orthogonal family with
+
+  <Y_tilde_m,Y_tilde_n>
+    = 0, m != n,
+  <Y_tilde_n,Y_tilde_n>
+    = zeta(s) J_s(n).
+
+This is an exact Fourier-dilation/Jordan identity.
+
+IMPORTANT LIMITATION:
+  This Smith form is the Smith form of the gcd/Jordan dilation lattice.
+  It is NOT automatically the Smith form of the GP Apéry coefficient
+  lattice. An integer intertwiner or a controlled local comparison is
+  still required. No equivalence between those two lattices is asserted.
+
+======================================================================
+6. GP HANKEL MOMENTS AND LEGENDRE FILTER
+======================================================================
+
+The GP odd-zeta Hankel matrix is
+
+  H_ij = zeta(2i+2j+3)
+       = <T^i w,T^j w>.
+
+It is a Gram matrix and hence positive semidefinite. Its finite truncations
+are rational Gram matrices with explicit Vandermonde determinant formulae.
+
+The Apéry-Legendre coefficients are
+
+  c_(N,j) = (-1)^j binom(N,j) binom(N+j,j),  0<=j<=N.
+
+Their generating polynomial is
+
+  sum_{j=0}^N c_(N,j)x^j = P_N(1-2x),
+
+where P_N is the Legendre polynomial.
+
+Functional calculus gives
+
+  P_(2N)(I-2T) W_n
+    = P_(2N)(1-2/n^2) W_n.
+
+For n=1 the eigenvalue is 1. For each fixed n>=2 it tends to zero.
+Since |P_m(x)|<=1 on [-1,1], dominated convergence gives
+
+  P_(2N)(I-2T) -> Pi_1
+
+strongly on H_sh.
+
+The same filter after prime dilation,
+
+  P_p P_(2N)(I-2p^2 T),
+
+converges strongly to the projection onto W_p.
+
+The exact strong limits are established. Any quantitative rate used in
+an irrationality estimate must be separately stated and proved; no
+unrecorded O(1/N) estimate is allowed to replace that obligation.
+
+======================================================================
+7. GP LOEWNER KERNEL AS A RATIONAL-ENTRY OPERATOR SHIFT
+======================================================================
+
+For integer s>=3 define the GP kernel matrix on l2(N_0):
+
+  M_s(i,j)
+    = 1/(s-2)! *
+      integral_0^1 integral_0^1
+        x^i y^j (-log(xy))^(s-2)/(1-xy) dx dy.
+
+Its entries are
+
+  M_s(i,i) = (s-1) zeta(s,i+1),
+
+and for i<j,
+
+  M_s(i,j)
+    = (H_j^(s-1)-H_i^(s-1))/(j-i),
+
+where H_i^(r)=sum_{n=1}^i n^(-r), H_0^(r)=0.
+The matrix is symmetric.
+
+For integer s, define
+
+  R_s = M_s - (s-1)zeta(s) I.
+
+Every matrix entry of R_s is rational:
+
+  R_s(i,i) = -(s-1)H_i^(s),
+  R_s(i,j) = M_s(i,j), i != j.
+
+A rank-one decomposition is
+
+  M_s = sum_{m>=0} sum_{r=0}^{s-2}
+          u_(m,r) tensor u_(m,s-2-r),
+
+  u_(m,r)(i) = (i+m+1)^(-r-1).
+
+The trace-norm sum converges for s>2. Thus M_s is trace-class and
+
+  Tr(M_s) = (s-1)zeta(s-1).
+
+Since M_s is compact,
+
+  sigma_ess(R_s) = {-(s-1)zeta(s)}.
+
+Therefore the same GP operator has two readouts:
+
+  Tr(M_(2k+1)) = 2k zeta(2k),
+  -the unique essential spectral point of R_(2k+1)
+      = 2k zeta(2k+1).
+
+This is an exact spectral identity, not an irrationality proof.
+A rational-entry infinite operator can have an irrational essential
+spectral point. No contradiction follows from rational entries alone.
+
+The GP Hankel matrix in Section 6 and the GP kernel M_s in this section
+are different matrices. Positivity of the Hankel Gram matrix must not be
+transferred to M_s without a separate proof.
+
+======================================================================
+8. APERY QUADRATIC FORM AND INTEGER DENOMINATOR CLEARING
+======================================================================
+
+For a finite integer vector c=(c_0,...,c_N), define
+
+  A(c) = sum_{j=0}^N c_j^2,
+  L_s(c) = c^T M_s c.
+
+Then
+
+  L_s(c) = (s-1)A(c)zeta(s)-B_s(c),
+
+where B_s(c) is rational.
+
+For c_j=c_(N,j) from Section 6, this is the standard Apéry-Legendre
+coefficient vector. For the higher-order vector in Section 9, the same
+quadratic form is used with a different integer coefficient vector.
+
+For q prime define
+
+  Delta_q = lcm(1,2,...,q).
+
+For vectors supported on indices 0,...,q, the denominators of the
+harmonic entries divide Delta_q^s. Hence
+
+  Delta_q^s B_s(c) is an integer.
+
+This denominator-clearing statement is finite arithmetic. It does not
+by itself prove that the resulting integer is nonzero or small.
+
+======================================================================
+9. HIGHER-ORDER HERMITE-MELLIN FILTER
+======================================================================
+
+Fix k>=1, s=2k+1, N>=1, and a prime q satisfying
+
+  q > kN,
+  q > N+1.
+
+Put rho=q-kN > 0 and define
+
+  F_(k,N,q)(z)
+    = (-1)^q q!/(N!)^k *
+      [ product_{m=0}^{N-1}(z-m)^k * (z-N)^rho ]
+      / [ product_{j=0}^{q}(z+j+1) ].
+
+Its partial fraction expansion is
+
+  F_(k,N,q)(z)
+    = sum_{j=0}^q c_(k,N,q,j)/(z+j+1),
+
+where
+
+  c_(k,N,q,j)
+    = (-1)^j binom(q,j)
+      binom(N+j,N)^k (N+j+1)^rho.
+
+All coefficients are integers.
+
+The Mellin representation is
+
+  F_(k,N,q)(z)
+    = integral_0^1 x^z Phi_(k,N,q)(x) dx,
+
+  Phi_(k,N,q)(x) = sum_{j=0}^q c_(k,N,q,j)x^j.
+
+The filter has zeros of multiplicity k at every integer m with
+0<=m<N:
+
+  F^(a)_(k,N,q)(m)=0, 0<=a<k.
+
+Set c_j=c_(k,N,q,j), A_(k,N,q)=sum c_j^2, and
+
+  L_(k,N,q) = c^T M_(2k+1) c.
+
+Then
+
+  L_(k,N,q)
+    = 2k A_(k,N,q) zeta(2k+1) - B_(k,N,q),
+
+with B_(k,N,q) rational and Delta_q^(2k+1)B_(k,N,q) integral.
+
+The exact Mellin derivative identity is
+
+  L_(k,N,q)
+    = -1/(2k-1)! *
+      sum_{m=N}^infinity
+        (F_(k,N,q)^2)^(2k-1)(m).
+
+The terms m=0,...,N-1 vanish because F^2 has zeros of multiplicity
+2k there. The derivative series converges for each fixed k,N,q.
+
+This identity is the analytic starting point for the higher-order tail
+estimate. It is not itself an estimate of the tail.
+
+======================================================================
+10. PRIME-LOCAL MODULAR NONVANISHING
+======================================================================
+
+For q prime with q>max(kN,N+1,2k+2), the endpoint coefficients satisfy
+
+  c_(k,N,q,0) = (N+1)^rho,
+  c_(k,N,q,q) = -binom(N+q,N)^k (N+q+1)^rho,
+
+and
+
+  c_(k,N,q,q) = -c_(k,N,q,0) mod q.
+
+Write s=2k+1 and B=B_(k,N,q). In Delta_q^s B, all terms vanish
+modulo q except:
+  (i) the diagonal harmonic contribution at index q;
+  (ii) the off-diagonal contribution from indices (0,q).
+
+Consequently,
+
+  Delta_q^s B
+    = (s+1)c_(k,N,q,0)^2 (Delta_q/q)^s mod q.
+
+Since q>N+1 and q>s+1, the right side is nonzero modulo q.
+Also v_q(Delta_q)=1.
+
+Thus the prime-local nonvanishing statement is exact.
+
+RATIONALITY CONTRADICTION:
+  Suppose zeta(s)=a/b in lowest terms. For every prime q>b,
+  b divides Delta_q. Therefore
+
+    I_q = Delta_q^s L_(k,N,q)
+
+  is an integer. The displayed congruence shows I_q is nonzero modulo q,
+  hence I_q != 0.
+
+  By the prime number theorem,
+
+    log Delta_q = psi(q) ~ q.
+
+  Therefore any sequence satisfying
+
+    limsup (1/q) log |L_(k,N,q)| < -s
+
+  has Delta_q^s |L_(k,N,q)| -> 0.
+
+  This would make I_q a nonzero integer of absolute value <1, a
+  contradiction.
+
+The modular nonvanishing is proved on paper. The exponential smallness
+is not proved.
+
+======================================================================
+11. THE SINGLE CRITICAL WX ANALYTIC OBLIGATION
+======================================================================
+
+WX01: HIGHER_ORDER_MELLIN_TAIL_EXPONENTIAL_BOUND
+
+For every fixed k>=1, find primes q_r -> infinity and integers N_r
+with q_r>max(kN_r,N_r+1,2k+2) such that
+
+  limsup_r (1/q_r) log |L_(k,N_r,q_r)| < -(2k+1).
+
+A natural optimization regime to investigate is
+
+  q_r/(kN_r) -> 1 from above.
+
+The two candidate analytic methods are:
+
+  A. Gamma-ratio saddle analysis:
+     express F_(k,N,q) using gamma ratios, locate the dominant saddle,
+     estimate the (2k-1)-st derivative of F^2, and retain cancellation
+     across the tail sum.
+
+  B. Cotangent contour deformation:
+     represent the integer derivative sum by a contour integral with a
+     cotangent kernel, then deform the contour to exploit the prescribed
+     multiplicity-k zeros.
+
+Taking absolute values term by term may destroy the cancellation required
+for the exponential threshold. The contour route should therefore be
+tested before committing to a termwise majorant.
+
+No estimate at the required exponent is currently established.
+No claim of universal odd-zeta irrationality is made.
+
+======================================================================
+12. CANONICAL AX / WX / CX / BX REGISTER
+======================================================================
+
+AX — A-TIERABLE WITHIN THIS PROJECT
+-----------------------------------
+
+AX01 ZETA_STOKES_SPECTRAL_TRACE
+  Exact trace representation on the torus shear Hilbert space.
+  Scope: Re(s)>1.
+
+AX02 FOURIER_CYCLIC_ODD_ZETA_MOMENTS
+  One L2 vector generates every zeta(2j+3) as a T-moment.
+
+AX03 PRIME_FIBRE_DECOMPOSITION
+  Exact orthogonal decomposition by smallest prime divisor.
+
+AX04 FOURIER_GCD_JORDAN_GRAM
+  Exact dilation Gram kernel and Jordan divisor factorisation.
+
+AX05 GP_HANKEL_STOKES_GRAM
+  GP odd-zeta Hankel matrix is the Gram matrix of T^j w.
+
+AX06 GP_LOEWNER_TRACE_ESSENTIAL_SHIFT
+  Trace-class identity and rational-entry essential spectral shift.
+
+AX07 HIGHER_ORDER_MELLIN_FILTER_IDENTITY
+  Exact integer coefficient construction, prescribed zero multiplicity,
+  and derivative-tail identity.
+
+AX08 PRIME_LOCAL_GP_NONVANISHING
+  Exact modular nonvanishing for the higher-order coefficient vector.
+
+AX09 CONDITIONAL_IRRATIONALITY_FROM_TAIL_BOUND
+  Closed on-paper implication from the explicit exponential estimate to
+  Irrational(zeta(2k+1)). The estimate is not included in AX09.
+
+WX — WORK ENDPOINTS
+-------------------
+
+WX01 HIGHER_ORDER_MELLIN_TAIL_EXPONENTIAL_BOUND
+  The decisive missing estimate in Section 11.
+
+WX02 APERY_JORDAN_SMITH_INTERTWINER
+  Construct an explicit integer transformation, or controlled local
+  comparison, between the GP Apéry coefficient lattice and the
+  Fourier-Jordan divisor lattice. Their separate Smith forms do not
+  imply equivalence.
+
+WX03 HIGHER_SMITH_LAYER_RECOVERY
+  Recover the missing higher p-adic Smith/Hasse layers of the GP
+  coefficient lattice, with exact denominator and valuation control.
+
+WX04 R_T_HILBERT_SPECTRAL_INTERTWINING
+  Establish a unitary map between the relevant Hilbert completions on
+  T^N and R^N that intertwines the selected spectral operator and
+  transports the cyclic vector and prime-dilation structure.
+
+WX05 GP_HASSE_JET_COMPATIBILITY
+  Identify whether the existing GP beta-jet/cumulant coefficients
+  transform into the Jordan-filtered moment coordinates.
+
+WX06 UNIVERSAL_ODD_ZETA_IRRATIONALITY
+  The final target remains open until WX01 or another independent
+  arithmetic exclusion route is proved for every k.
+
+CX — EXPLICIT CONJECTURAL INPUTS
+--------------------------------
+
+CX01 KGRH_STRONG_COFINAL
+  The separate ODD_ZETA_SERIOUS_CANDIDATE route permits the named
+  strong zero-free continuation of its twisted KINGS product on an
+  unbounded cofinal factorial-modulus family.
+  This is a conditional sufficient input, not a theorem derived here.
+
+CX02 RH_OR_DIRICHLET_GRH
+  These may be used as explicit hypotheses in a separate resolvent or
+  zero-free route. No implication from RH/GRH to WX01 is asserted.
+
+CX RULE:
+  Every CX assumption remains an explicit theorem argument.
+  A conditional conclusion under CX is not an unconditional result.
+  Do not call a target-equivalent criterion an independent conjecture.
+
+BX — PAPER-COMPLETE, LEAN-VERIFICATION PENDING
+----------------------------------------------
+
+BX01 FINITE_FOURIER_MOMENT_AND_TAIL
+  Finite truncation identity and explicit tail estimate.
+
+BX02 PRIME_FIBRE_AND_EULER_FACTOR_IDENTITIES
+  Finite projection identities and their exact limiting decomposition.
+
+BX03 GCD_JORDAN_UNIMODULAR_FACTORISATION
+  E diag(J_s) E^T factorisation and Smith reduction.
+
+BX04 GP_LOEWNER_ENTRY_AND_TRACE_IDENTITIES
+  Integral entries, rank-one trace-class decomposition, trace formula,
+  and essential-spectrum shift.
+
+BX05 HIGHER_ORDER_FILTER_PARTIAL_FRACTIONS
+  Integer coefficient formula, Mellin representation, and zero
+  multiplicities.
+
+BX06 PRIME_LOCAL_MODULAR_CONGRUENCE
+  Exact denominator clearing and nonzero residue modulo q.
+
+BX07 CONDITIONAL_IRRATIONALITY_CONTRADICTION
+  Formalize the integer/nonzero/smallness contradiction with the
+  prime-number-theorem asymptotic for Delta_q.
+
+BX08 KGRH_WEAK_COFINAL_TARGET_EQUIVALENCE
+  Separate existing route: the weak cofinal criterion is target-equivalent
+  on paper using the stated Rhin/Vinogradov prime-polynomial
+  equidistribution transfer. It is not an independent CX assumption.
+  Lean verification of the reverse implication and weighted Abelian
+  transfer remains pending in the sibling dossier.
+
+BX STATUS:
+  Paper derivation complete; Lean source and exact dependency closure
+  still need preparation; no Lean verification is claimed.
+
+======================================================================
+13. LEAN DECLARATION INTERFACES
+======================================================================
+
+The following are proposed interfaces, not existing Lean declarations.
+
+namespace ZetaFourierStokes
+
+  theorem zeta_stokes_spectral_trace
+    (hs : 1 < s) :
+    spectralTrace shearStokesInverse s = riemannZeta s
+
+  theorem cyclic_odd_zeta_moment
+    (j : Nat) :
+    inner (T^j w) w = riemannZeta (2*j+3)
+
+  theorem prime_fibre_decomposition
+    (j : Nat) :
+    riemannZeta (2*j+3)
+      = 1 + sumPrime (primeFibreMoment j)
+
+  theorem gcd_jordan_factorisation
+    (s : Nat) :
+    gcdGram s = divisorIncidence * jordanDiagonal s
+                * divisorIncidence.transpose
+
+  theorem higher_order_filter_coefficients
+    (k N q : Nat) (hq : q.Prime) (hKN : k*N < q) :
+    partialFractionIdentity (higherOrderFilter k N q)
+
+  theorem higher_order_filter_zero_multiplicity
+    (k N q : Nat) (hq : q.Prime) (hKN : k*N < q) :
+    prescribedMellinZeros (higherOrderFilter k N q)
+
+  theorem prime_local_nonvanishing
+    (k N q : Nat) (hq : q.Prime)
+    (h1 : k*N < q) (h2 : N+1 < q) (h3 : 2*k+2 < q) :
+    primeLocalResidueNonzero k N q
+
+  theorem irrational_of_higher_order_tail
+    (k : Nat) (hk : 0 < k)
+    (hTail : HigherOrderMellinTailBound k) :
+    Irrational (riemannZeta (2*k+1))
+
+end ZetaFourierStokes
+
+The names and types above are design interfaces only. They must be
+adapted to actual Mathlib declarations and the existing package imports.
+No axiom, sorry, or sorryAx may be used to fill the analytic tail bound.
+
+======================================================================
+14. R^N <-> T^N TRANSFER
+======================================================================
+
+The torus construction is exact.
+
+A Fréchet-space isomorphism
+
+  C-infinity_sigma,0(T^N) ~= Schwartz_sigma(R^N)
+
+does not automatically preserve the L2 inner product, Stokes spectrum,
+trace, or prime-dilation operators.
+
+The required transfer is a Hilbert-compatible unitary
+
+  U : H_R -> H_T
+
+with explicit intertwining
+
+  T_R = U^(-1) T_T U,
+  w_R = U^(-1) w_T,
+  D_(a,R) = U^(-1) D_(a,T) U.
+
+Only after such a theorem may the cyclic moments, Gram matrices, and
+prime-fibre identities be transported to R^N.
+
+Until then, the R^N operator is an auxiliary conjugated operator, not
+automatically the inverse of the ordinary Euclidean Stokes operator.
+
+Classification: WX04.
+
+======================================================================
+15. RELATION TO EXISTING ODD-ZETA ROUTES
+======================================================================
+
+The following remain separate and must not be silently identified:
+
+  1. ODD_ZETA_SERIOUS_CANDIDATE:
+     KINGS twisted-prime route, weak cofinal criterion, strong
+     zero-free CX input, and Rhin/Vinogradov reverse implication.
+
+  2. Existing zeta(7) AHVRPNT/HVR/GP route:
+     its exact mixed-circle admission remains an explicit open input.
+
+  3. SOLOBOLO / Pearson / GP routes:
+     their coefficient and density statements require their own exact
+     endpoint maps into the present Fourier/Jordan coordinates.
+
+  4. OZI_UPSF_MASTER_ISOMETRY:
+     no identification with the present GP-Loewner or Stokes-Gram
+     operator is claimed until the relevant second-order block
+     intertwiner is proved.
+
+The current dossier contributes a common spectral carrier and explicit
+prime-local arithmetic. It does not automatically close any of these
+separate routes.
+
+======================================================================
+16. DEPENDENCY AND EVIDENCE BOUNDARY
+======================================================================
+
+Project repository:
+  randogelist/attack-on-stokes
+
+Observed project branch:
+  main
+
+Observed project source head:
+  d5824d87da560edb439802d0d639330ac2646483
+
+Observed provider authority revision:
+  randogelist/workflows-paradise@286f544daf68c3dbb0aba5f3493f105d92157d78
+
+Scheduler:
+  randogelist/test, branch main
+
+The provider revision above is observed context, not a new consumer-pin
+adoption. No provider pin, branch goal, or CI workflow has been changed.
+
+Before any Lean batch:
+  - inspect the actual attack-on-zeta-odd package and dependency lock;
+  - choose one exact theorem target and compatible imports;
+  - separate finite algebraic BX declarations from analytic WX obligations;
+  - prepare the exact source on the authorized project branch;
+  - obtain explicit assignment to a native E-backed Leaner worker;
+  - submit only through the authorized native WSL-Leaner workflow.
+
+Execution restrictions:
+  - no assistant-local Lean, Lake, or kernel audit;
+  - no GitHub-hosted Lean compilation;
+  - no Netcup execution or fallback;
+  - no CI/GitHub state polling;
+  - no provider-pin change;
+  - no claim of Lean verification without a matching native result.
+
+A prepared theorem is not a Lean pass.
+A native work pass is not final certification.
+Final certification, database admission, and publication remain separate.
+
+======================================================================
+17. FINAL STATUS
+======================================================================
+
+AX:
+  The torus Stokes spectral encoding, cyclic odd-zeta moments, prime
+  fibres, gcd/Jordan Gram factorisation, GP Hankel representation,
+  GP-Loewner trace/essential shift, higher-order filter identities,
+  and prime-local congruence form the A-Tierable structural spine.
+
+BX:
+  The exact finite and operator identities listed in Section 12 are
+  paper-complete formalization candidates. None is claimed Lean-verified.
+
+WX:
+  The decisive open problem is the exponential higher-order Mellin tail
+  estimate. The GP/Jordan Smith intertwiner and Hilbert-compatible
+  R/T transfer are additional open obligations.
+
+CX:
+  Strong KGRH continuation and RH/GRH may be admitted only as explicit,
+  separately named conditional hypotheses. They are not claimed to
+  imply the higher-order Mellin tail estimate.
+
+UNCONDITIONAL UNIVERSAL ODD-ZETA IRRATIONALITY:
+  OPEN.
+
+No theorem has been promoted beyond its recorded evidence.
+
+END OF DOSSIER
+======================================================================
