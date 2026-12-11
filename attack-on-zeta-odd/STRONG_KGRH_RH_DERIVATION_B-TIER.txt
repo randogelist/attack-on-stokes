@@ -1,6 +1,6 @@
 STRONG KGRH FROM EXISTING RH-TYPE ADMISSIONS
 B-TIER RESEARCH DOSSIER
-Version: 2.1
+Version: 2.2
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
@@ -1379,14 +1379,19 @@ its AHVR entrywise analytic continuation and its exact Gauss/trivial
 cross-channel are paper-closed conditionally. Positivity is not
 claimed for the zero-side matrix after analytic continuation.
 
-A-Tierability for full RH-derived Strong KGRH remains NOT READY.
-The direct one-CX factorial-KGRH irrationality theorem remains
-separate and is not used as an input here.
+Historical status before the GDMRH Literature-Axiom selection:
+  the separate objective of deriving GDMRH from the other
+  RH/AHVR/OZI inputs had one active endpoint, WX-01B.
+For the now-selected direct conditional KGRH target, LAX-GDMRH
+is an admitted input and bypasses WX-01B.
+
+The direct conditional target is A-Tierability ready on paper.
+Native Lean formalization, compilation and kernel verification
+remain pending. The separate derivation of GDMRH itself remains
+a distinct research target with one open WX.
 
 No Lean execution, worker assignment, kernel verification,
 final certification, database admission or publication is claimed.
-
-Remaining WX endpoints: 1
 
 10.10. SELECTED LAX — GAUSS_DIRECTIONAL_MONTGOMERY_RH
 
@@ -1478,7 +1483,7 @@ with the exact progression selector and q_j-coprimality
 restriction.
 
 By BX-05 this gives the centered 5/4 tail estimate and hence
-CX-GDMRH(k,L). This is an RH-strength square-root cancellation
+LAX-GDMRH(k,L). This is an RH-strength square-root cancellation
 statement for the selected rational polynomial additive twists.
 It is stronger than the direct local L2 admission and is not
 claimed to follow from ordinary GRH.
