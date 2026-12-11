@@ -220,3 +220,7 @@ interface construction and must preserve the separate AHVR obligations.
 ## GP quaternionic cyclotomic companion
 
 The extensive B-Tier cross-inference is recorded in [GP_QUATERNIONIC_CYCLOTOMIC_B_TIER.txt](GP_QUATERNIONIC_CYCLOTOMIC_B_TIER.txt). It connects the three sech-GP endpoint channels to the quadratic characters of Q(zeta_8), the Dedekind zeta factorization, the KINGS L=8 split-prime fibre, the split-prime OZI criterion, and the prime-ideal heat operator. It keeps the continuous sech-GP measure distinct from the existing discrete FDSP_2/KINGS measure, and separates exact identities from the conditional Dedekind-RH consequence and open KGRH/arithmetic transfers. Source-only B-Tier; no native verification or evidence promotion is claimed.
+
+## Strong KGRH centered Mellin tail bridge
+
+The cross-branch derivation is recorded in [STRONG_KGRH_CENTERED_MELLIN_TAIL_BRIDGE_B-TIER.txt](STRONG_KGRH_CENTERED_MELLIN_TAIL_BRIDGE_B-TIER.txt). It connects the von Mangoldt positive matrix measure, its centered 5/4 Mellin-tail criterion, and the existing OZI second-order mixed phase/von-Mangoldt receiver. It explicitly preserves the open identification with the frozen Ramanujan H_2 receiver; no automatic equivalence is claimed. Source-only B-Tier; no native verification or evidence promotion is claimed.
