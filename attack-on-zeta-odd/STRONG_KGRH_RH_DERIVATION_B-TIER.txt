@@ -399,9 +399,14 @@ additive phase or bound b_j^*G_j(U)b_j.
 5.4 HVR / RR
 
 The characterwise positive-resolvent representations do not
-supply a common cross-character Hilbert space. A direct sum of
-unrelated CharacterWitness spaces gives separate column bounds,
-not the mixed scalar resolvent.
+themselves supply a common cross-character zero-occurrence
+Hilbert space. BX-04 constructs a different, common prime-side
+GNS space from the positive von Mangoldt matrix measure; AHVR
+then supplies the entrywise zero-resolvent continuation of its
+fractional Mellin matrix. This is enough for the exact mixed
+cross-channel identity, but not for a uniform critical-half-plane
+bound. A direct sum of unrelated CharacterWitness spaces still
+gives only separate column bounds.
 
 5.5 GP / UPSF
 
@@ -509,21 +514,14 @@ CX:
   Artin-Schreier / Weil is a theorem input, not a conjectural CX.
 
 WX:
-  WX-01 KGRH_RH_MIXED_DIRECTIONAL_COMPACTNESS.
+  WX-01B OZI_CRITICAL_MELLIN_BOUNDARY_RECEIVER.
 
   Exact goal:
-    Derive CT(k,L) for every fixed k>=1,L>=2 from the existing
-    AHVRPNT / FULL_AHVR / QQRH / RR / GP / UPSF inputs and
-    Universal Dedekind RH, without assuming KGRH, KGRH-W,
-    odd-zeta irrationality, or a target-equivalent condition.
-
-  Closure criterion:
-    A common cross-character Gram construction with the exact
-    Gauss-vector readout and a bound
-      sup_j b_j^*G_j(U)b_j <= C_(k,L,U)
-    for every relatively compact U subset Omega;
-    or a direct proof of the equivalent selected local-boundedness
-    / prime-discrepancy endpoint.
+    Starting from BX-04, prove the selected centered fractional
+    Mellin cross-channel is uniformly locally L2 on every compact
+    U subset Omega, with the exact OZI second-order source map.
+    This is the only remaining mathematical endpoint for the
+    moving-rational-conductor RH route.
 
 BX:
   BX-01 Centered zero-resolvent identity and uniform correction
@@ -564,9 +562,10 @@ Historical WX count at v1.0: 1; the current §10.7 register has one active WX.
 10. GAUSS-VECTOR MATRIX MEASURE AND OZI CRITICAL-RECEIVER ROUTE
 ======================================================================
 
-This section develops a common-space construction from the exact
+This section develops the common-space construction from the exact
 finite Fourier identity and the existing FDSP2 / Herglotz architecture.
-It sharpens WX-01 but does not yet close it.
+Sections 10.6A--10.7 close the common AHVR matrix Mellin realization
+as BX-04. The critical OZI boundary receiver remains WX-01B.
 
 10.1. Exact finite Fourier vector for the polynomial phase
 
@@ -1055,11 +1054,13 @@ The same fractional Mellin transform is
 
 For each pair (chi,psi), the quotient chi conjugate(psi)
 induces a primitive Dirichlet character of conductor dividing m.
-The existing FULL_AHVR / AHVRPNT inputs supply its scalar
-CharacterWitness, Poisson/zero-resolvent readout, and prime-power
-reconstruction. Universal Dedekind RH supplies the zero-location
-needed for holomorphy on Omega. The finitely many imprimitive
-Euler factors are holomorphic and zero-free for Re(s)>0.
+FULL_AHVR supplies the CharacterWitness and Poisson/
+zero-resolvent readout for each primitive inducer. AHVRPNT supplies
+the corresponding prime-power/zero-statistic reconstruction.
+Universal Dedekind RH supplies zero-location and hence holomorphy
+of each arithmetic log derivative on Omega after its principal
+pole is removed. The finitely many imprimitive Euler factors are
+holomorphic and zero-free for Re(s)>0.
 For nonprincipal characters, use the classical Dirichlet
 nonvanishing theorem L(1,chi)!=0 at the boundary point s=1.
 
