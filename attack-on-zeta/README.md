@@ -627,3 +627,12 @@ identities, and seventh-power LCM adapters. The full repeated-polynomial
 integral bound, lower contraction, and weighted moment recurrence are paper
 results here. No new native work pass or cofinal arithmetic supply is claimed.
 
+## Gross Arithmetic Breakthrough (GAB)
+
+The [GAB B-Tier dossier](GROSS_ARITHMETIC_BREAKTHROUGH/README.md) develops
+the quaternionic Gross–Brandt, FDSP2, PLUS/NEG KINGS, and SOLOBOLO
+connections to odd-zeta irrationality. The current v35 priority route is
+one cofinal seed, two derivative/gamma selectors, and a reduced adjacent
+Wronskian. Its common-state synchrony and Wronskian provider remain open;
+the dossier does not claim an odd-zeta irrationality theorem or Lean
+verification.
