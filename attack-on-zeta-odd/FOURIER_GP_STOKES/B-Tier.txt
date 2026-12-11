@@ -1308,10 +1308,6 @@ AX13 POLE_ORDER_STAIRCASE_SYMMETRIC_SUPPORT
   Exact support interval for the i-th Laurent coefficient, reflection
   symmetry, and half-interval formula for every GP-relevant odd i.
 
-AX13 POLE_ORDER_STAIRCASE_SYMMETRIC_SUPPORT
-  Exact support interval for the i-th Laurent coefficient, reflection
-  symmetry, and half-interval formula for every GP-relevant odd i.
-
 AX15 DEGREE_COMPLETE_POLE_MULTIPLIER_IDENTITY
   Exact polynomial multiplier formula for replacing 48 by a in
   {49,...,74}; products give one multiplier of every degree up to 26d.
@@ -1359,13 +1355,11 @@ WX06 UNIVERSAL_ODD_ZETA_IRRATIONALITY
 
 WX07 GP_SADDLE_TARGET_ISOLATION_MATRIX
   Prove det(Cmat_r)!=0 for every odd r>=3, using the degree-complete
-  26-direction perturbation family of Section 11H. Finite modular
-  determinants are verified for odd r=3,...,47. Then control the
-  rational cofactor height, target prime-local nonvanishing, and the
-  O(d_r) saddle perturbation cost. The 21-type sublinear family is
-  superseded for rank generation; the original 5r labelled +1 count
-  remains invalid. The general rank proof is the remaining algebraic
-  core of target isolation.
+  26-direction perturbation family of Section 11D. The monomial map
+  is explicitly defined, but no finite determinant computation has
+  been independently executed and verified. Then control the rational
+  cofactor height, target prime-local nonvanishing, recomputed
+  denominator exponent, and O(d_r) saddle perturbation cost.
 
 CX — EXPLICIT CONJECTURAL INPUTS
 --------------------------------
@@ -1433,21 +1427,16 @@ BX10 ZUDILIN_INTERVAL_ODD_ZETA_IRRATIONALITY
   individual value.
 
 
-BX14 FINITE_MONOMIAL_MAP_RANK_SWEEP_MOD_10007
-  Exact modular determinants for Cmat_r at odd r=3,...,47, with
-  reproducible script polynomial_rank_certificate.py. The corresponding
-  rational matrices are full rank for these finite r. Lean verification
-  pending; no uniform rank theorem is claimed.
-
 BX15 DEGREE_COMPLETE_MULTIPLIER_BASIS_LIFT
-  Exact triangular change-of-basis argument transferring full rank of
-  the monomial coefficient map to actual admissible pole-direction
-  perturbation rows, conditional on det(Cmat_r)!=0. Lean verification
-  pending.
+  Exact triangular change-of-basis argument showing that admissible
+  multiplicity perturbations span the monomial multiplier space.
+  It transfers full rank of Cmat_r to actual perturbation rows,
+  conditional on det(Cmat_r)!=0. Lean verification pending.
 
 BX16 CONFLUENT_HERMITE_COEFFICIENT_IDENTITY
   Paper-complete local Laurent/Hermite-jet identity and reflection
-  reduction for Cmat_r. Lean verification pending.
+  reduction for Cmat_r. Lean verification pending. This does not
+  establish independence of the weighted jet functionals.
 
 BX STATUS:
   Paper derivation complete; Lean source and exact dependency closure
@@ -1626,25 +1615,26 @@ AX:
   fibres, gcd/Jordan Gram factorisation, GP Hankel representation,
   GP-Loewner trace/essential shift, higher-order filter identities,
   prime-local congruence, exact pole multipliers, degree-complete
-  perturbation construction, finite modular rank data, and the
-  confluent-Hermite coefficient representation form the A-Tierable
-  structural spine.
+  perturbation construction, and the confluent-Hermite coefficient
+  representation form the A-Tierable structural spine.
 
 BX:
   The exact finite and operator identities listed in Section 12 are
   paper-complete formalization candidates. BX10 has an upstream Lean
   source; its comparator6r result and the current Lean 4.33.0 project
-  port are not verified in this batch. BX11-BX16 await Lean verification.
+  port are not verified in this batch. BX11, BX12, BX13, BX15 and BX16
+  await Lean verification. No finite modular-rank BX is currently
+  admitted.
 
 WX:
   The current single-filter saddle has an inadequate candidate exponent
   for k>=2; leading-saddle cancellation or a different family is needed.
   The preferred route is WX07: target isolation through the
   degree-complete 26-direction polynomial multiplier family. The
-  multiplier basis and O(d_r) denominator/phase budgets are derived;
-  the monomial-map determinant is verified modulo 10007 for odd
-  r=3,...,47. Uniform rank, cofactor height, target p-adic nonvanishing,
-  and uniform saddle control remain open. The GP/Jordan Smith
+  multiplier basis is proved on paper; the coefficient-functional
+  determinant remains uncomputed/unproved in general. Cofactor height,
+  target p-adic nonvanishing, recomputed denominator exponent, and
+  uniform saddle control remain open. The GP/Jordan Smith
   intertwiner and Hilbert-compatible R/T transfer remain additional
   open obligations.
 
