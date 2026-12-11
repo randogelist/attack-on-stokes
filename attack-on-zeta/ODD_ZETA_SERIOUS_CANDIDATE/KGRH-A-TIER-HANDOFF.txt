@@ -50,7 +50,7 @@ near s=1.
 The Lean development should preserve this dependency explicitly:
 
   CX03 strong KGRH
-      -> BX10 differentiated Euler-product identity and local analytic log-derivative regularity
+      -> differentiated Euler-product identity from Mathlib LSeries.deriv and local analytic log-derivative regularity
       -> BX01 rational-denominator contradiction
       -> universal odd-zeta irrationality.
 
@@ -139,6 +139,7 @@ SOURCE LAYOUT
     Spine/
       Inputs.lean
       PhaseCollapse.lean
+      LogDerivative.lean
       ArithmeticContradiction.lean
 
 Lake registration:
