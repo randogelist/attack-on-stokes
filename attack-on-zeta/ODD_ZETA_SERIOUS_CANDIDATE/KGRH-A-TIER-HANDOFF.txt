@@ -223,7 +223,7 @@ EVIDENCE / WORKER BINDING
     worker leaner-e-02
     publication state SUBMITTED only.
     QUEUED/RUNNING/FINISHED and diagnostics for request 04: UNKNOWN.
-    Request 04 does NOT cover the latest source commit 8756ed32.
+    Request 04 does NOT cover the latest source commit a3939345.
     Do not submit a duplicate until request 04 has a matching terminal
     result; no CI/GitHub polling has been performed.
 
@@ -233,7 +233,7 @@ EVIDENCE / WORKER BINDING
   blocker.
 
   Native compilation of source bf2da61: request 04 state UNKNOWN.
-  Native compilation of latest source 8756ed32: not yet requested.
+  Native compilation of latest source a3939345: not yet requested.
   Kernel axiom audit: pending.
   Conditional-formal-closure: not issued.
   Final certification: NOT CLAIMED.
