@@ -1315,7 +1315,7 @@ This is the actual quadratic form. It must not be replaced by the
 trace of T^*T or by the unweighted sum of all individual character
 norms.
 
-11.2 CX-05: FLAT-CHARACTER MIXED HVR ENERGY CONJECTURE
+11.2 CX-06: FLAT-CHARACTER MIXED HVR ENERGY CONJECTURE
 
 For every epsilon>0 there exists C_epsilon such that for every
 sufficiently large q and every a coprime to q, the exact mixed
@@ -1339,7 +1339,7 @@ The uniform-in-a,q formulation is deliberately stronger than the
 single sequence required for zeta(7). It prevents the conjecture
 from being tailored to the unknown irrationality conclusion.
 
-11.3 CX-06: NEAR-MINIMAL PRIMITIVE DENOMINATOR COMPRESSION
+11.3 CX-07: NEAR-MINIMAL PRIMITIVE DENOMINATOR COMPRESSION
 
 For the existing determinant approximants r_(2^m), put
 
@@ -1367,7 +1367,7 @@ rational determinant sequence. It is not a bound for an arbitrary
 clearing denominator. It requires the reduced denominator q_m,
 after all common content has been removed.
 
-11.4 CX-07: OPTIONAL DIRECT COUPLED ENERGY-DENOMINATOR FORM
+11.4 CX-08: OPTIONAL DIRECT COUPLED ENERGY-DENOMINATOR FORM
 
 A single weaker-to-state but more directly targeted alternative is
 to admit, for the actual sequence,
@@ -1376,13 +1376,13 @@ to admit, for the actual sequence,
       < 1/(2x_*).
 
 This is exactly the subcritical mixed-energy estimate needed by the
-optimized three-circle obstruction. It can replace CX-05 and CX-06
+optimized three-circle obstruction. It can replace CX-06 and CX-07
 as one combined conjectural input, but it hides the two separate
 mechanisms (flat-character cancellation and primitive denominator
 compression).
 
 CX-07 must be treated as a direct analytic conjecture, not as a
-theorem derived from GRH. CX-05 + CX-06 are preferable when the
+theorem derived from GRH. CX-06 + CX-07 are preferable when the
 project wants the arithmetic and analytic mechanisms separately
 auditable.
 
@@ -1393,9 +1393,9 @@ Let x_*>1 solve log(x_*)=1+1/x_*. Assume:
   (i) CX-01: Dirichlet GRH for all characters modulo q_m, supplying
       the required holomorphic continuation of the exact R_m;
 
-  (ii) CX-05: E_m <= q_m^(1/8+o(1));
+  (ii) CX-06: E_m <= q_m^(1/8+o(1));
 
-  (iii) CX-06: log q_m <= kappa log(1/|delta_m|)+o(log(1/|delta_m|))
+  (iii) CX-07: log q_m <= kappa log(1/|delta_m|)+o(log(1/|delta_m|))
         for some kappa<4/x_*.
 
 Then
@@ -1414,12 +1414,12 @@ three-circle rationality obstruction
 Therefore
 
   BOX:
-  CX-01 AND CX-05 AND CX-06
+  CX-01 AND CX-06 AND CX-07
     ==> Irrational(zeta(7)).
 
 Alternatively,
 
-  CX-01 AND CX-07
+  CX-01 AND CX-08
     ==> Irrational(zeta(7)).
 
 These are explicit conditional theorems. Neither CX-05 nor CX-06
@@ -1453,9 +1453,9 @@ CX-06 is therefore a real arithmetic compression assumption.
   WX-03 remains the research task of proving primitive denominator
   compression.
 
-  CX-05 and CX-06 are optional explicit conjectural admissions that
+  CX-06 and CX-07 are optional explicit conjectural admissions that
   jointly replace those two work obligations in a conditional proof.
-  CX-07 is a one-line combined alternative.
+  CX-08 is a one-line combined alternative.
 
   CX-01 remains the Dirichlet GRH input. The project's stronger
   AX_UNIVERSAL_DEDEKIND_RH admission can supply its zero-location
@@ -1465,6 +1465,7 @@ CX-06 is therefore a real arithmetic compression assumption.
   BX-08 is the exact mixed-character packet readout.
   Neither is promoted to native Lean verification by these conjectures.
 
-The active WX count is unchanged: WX-02 through WX-06 remain five
-open research endpoints. CX-05/CX-06/CX-07 are alternate assumptions,
-not proofs and not reclassifications of the WX tasks.
+The active WX registry in the current dossier is WX-02, WX-03, WX-05,
+WX-06, WX-07, WX-08 and WX-09: seven active parent endpoints.
+WX-04 is retired as a refuted proposal. CX-06/CX-07/CX-08 are
+alternate assumptions, not proofs and not reclassifications of WX.
