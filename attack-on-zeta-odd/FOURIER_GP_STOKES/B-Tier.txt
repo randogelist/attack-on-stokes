@@ -1514,6 +1514,162 @@ STATUS:
 
 ======================================================================
 
+
+
+11J. EXPONENTIAL-POLYNOMIAL INDEPENDENCE OF THE COEFFICIENT FUNCTIONALS
+======================================================================
+
+This is an exact infinite-dimensional independence theorem. It does
+not by itself give the low-degree bound needed for the saddle budget.
+
+Let z=t+76 and
+
+  Rtilde_r(z)=R_(r,0,1)(z-76).
+
+Its poles are at a=-27,...,27. Let m_a be the pole order at a, and
+write
+
+  Rtilde_r(a+epsilon)
+    = sum_(h=1)^(m_a) b_(h,a) epsilon^(-h) + O(1).
+
+For odd i in {3,5,...,5r}, define
+
+  Lambda_i(P)
+    = sum_(a=-27)^27 sum_(h=i)^(m_a)
+        b_(h,a) [epsilon^(h-i)] P((a+epsilon)^2).
+
+This is the same GP coefficient functional as in Sections 11D-11I,
+up to the nonzero factor binom(s-1,r-1), with i=s-r+1.
+
+For lambda in C, define the exponential polynomial
+
+  E_i(lambda)=Lambda_i(exp(lambda*x)).
+
+Since
+
+  exp(lambda*(a+epsilon)^2)
+    = exp(lambda*a^2)
+      * exp(2*a*lambda*epsilon+lambda*epsilon^2),
+
+we have
+
+  [epsilon^ell] exp(lambda*(a+epsilon)^2)
+    = exp(lambda*a^2) J_(ell,a)(lambda),
+
+where
+
+  J_(ell,a)(lambda)
+    = sum_(v=0)^floor(ell/2)
+        (2*a)^(ell-2v) lambda^(ell-v)
+        / ((ell-2v)! v!).
+
+Thus
+
+  E_i(lambda)
+    = sum_(a=-27)^27 exp(lambda*a^2) P_(i,a)(lambda),
+
+with
+
+  P_(i,a)(lambda)
+    = sum_(h=i)^(m_a) b_(h,a) J_(h-i,a)(lambda).
+
+Group the equal exponents a^2. For a>=1, the pair a,-a contributes
+a single exponential exp(lambda*a^2). Because i is odd and
+
+  b_(h,-a)=(-1)^(h+1)b_(h,a),
+
+the leading terms of the two paired polynomials add rather than cancel.
+The coefficient of lambda^(m_a-i) in the paired polynomial is
+
+  2*b_(m_a,a)*(2a)^(m_a-i)/(m_a-i)!,
+
+which is nonzero: the numerator of Rtilde_r does not vanish at any
+pole a in {1,...,27}.
+
+In particular, at a=1 the pole order is
+
+  m_1=5r+1.
+
+Therefore the exp(lambda) component of E_i has polynomial degree
+exactly 5r+1-i, with nonzero leading coefficient.
+
+As i ranges over 3,5,...,5r, these degrees are pairwise distinct.
+Hence the polynomials multiplying exp(lambda) are linearly independent.
+
+Exponential polynomials with distinct real exponents
+0^2,1^2,...,27^2 are linearly independent over C[lambda]. It follows
+that the functions
+
+  {E_i(lambda) : i=3,5,...,5r, i odd}
+
+are linearly independent.
+
+Consequently the coefficient functionals
+
+  {Lambda_i : i=3,5,...,5r, i odd}
+
+are linearly independent on the full polynomial ring Q[x]. Indeed,
+a linear relation on all polynomials would also annihilate
+exp(lambda*x), by the finite-jet formula above, and hence would give
+a forbidden relation among the exponential polynomials E_i.
+
+FINITE-DEGREE CONSEQUENCE:
+
+Since there are only M_r=(5r-1)/2 functionals, their independence on
+Q[x] implies that some finite set of monomials already gives full
+row rank. Thus for every fixed odd r there exists a finite integer
+D_r such that
+
+  rank [Lambda_i(x^j)]_(i,j), 0<=j<=D_r = M_r.
+
+This proves eventual finite-degree rank for each fixed r, but it does
+not give a useful uniform estimate on D_r.
+
+A crude explicit bound follows from Hermite interpolation. The pole
+orders are
+
+  m_0=5r,
+  m_1=5r+1,
+  m_2=...=m_15=5r,
+  m_16=...=m_19=4r,
+  m_20=...=m_22=3r,
+  m_23=...=m_25=2r,
+  m_26=m_27=r.
+
+At node x=0 only even epsilon-jets occur, giving M_r independent
+jet coordinates. At each positive node a^2, jets of orders
+0,...,m_a-3 suffice for all the functionals. The total number of
+these Hermite coordinates is
+
+  J_r
+    = M_r + sum_(a=1)^27 (m_a-2)
+    = (221r-107)/2.
+
+Hermite interpolation at the 28 distinct nodes
+0,1^2,...,27^2 shows that every such jet vector is realized by a
+polynomial of degree at most J_r-1. Therefore the coefficient map
+has full row rank on Q[x]_(<=J_r-1).
+
+This is a rigorous but crude bound. Since
+
+  J_r-1=(221r-109)/2 > 26r
+
+for all sufficiently large r, it does not fit within the current
+48-block-only multiplier budget d<=r.
+
+The useful remaining problem is to select only M_r Hermite jet
+coordinates whose weighted coefficient matrix is nonsingular, with
+total interpolation degree at most 26d and d/r small enough to
+preserve the saddle-denominator margin.
+
+STATUS:
+  Infinite-polynomial independence: PROVED_ON_PAPER.
+  Explicit crude Hermite degree bound J_r-1: PROVED_ON_PAPER.
+  Low-degree rank with d/r<=5/52+o(1): OPEN.
+  This theorem does not prove universal odd-zeta irrationality.
+
+======================================================================
+
 12. CANONICAL AX / WX / CX / BX REGISTER
 ======================================================================
 
@@ -1597,6 +1753,11 @@ AX20 GENERAL_N_POLE_MULTIPLIER_IDENTITY
   Exact multiplier formula Q_(ell,n) and degree-n*ell polynomial
   span for all positive integers n.
 
+AX21 INFINITE_POLYNOMIAL_COEFFICIENT_INDEPENDENCE
+  Exact exponential-polynomial proof that the GP coefficient functionals
+  are linearly independent on the full polynomial ring, with a crude
+  finite Hermite interpolation degree bound J_r-1=(221r-109)/2.
+
 WX — WORK ENDPOINTS
 -------------------
 
@@ -1634,7 +1795,9 @@ WX07 GP_SADDLE_TARGET_ISOLATION_MATRIX
   of n, using the degree-complete 26-direction perturbation family.
   Exact modular full-row-rank certificates at n=1 are available for
   r=3,...,19 with the budgets in Section 11E. The dimension-only
-  budget is not always sufficient; a uniform low-cost rank budget
+  budget is not always certified by the current prime reduction. Infinite
+  polynomial independence is now proved, but the coarse Hermite degree
+  bound exceeds 26r. A uniform low-cost rank budget
   d_rank(r)/r<=5/52+o(1) remains open. The sharp denominator exponent is
   214.8r-3+(1112/21)d. General-n rank, the g''' interval certificate,
   perturbed complex saddles, off-sigma contour gap, cofactor height,
@@ -1731,6 +1894,12 @@ BX19 GENERAL_N_POLE_MULTIPLIER_IDENTITY
   Paper-complete exact block-ratio and polynomial-degree identity for
   every n>=1. Lean verification pending. This does not
   establish independence of the weighted jet functionals.
+
+BX20 EXPONENTIAL_POLYNOMIAL_FUNCTIONAL_INDEPENDENCE
+  Paper-complete independence proof for the finite family of GP
+  coefficient functionals on Q[x], using distinct exponential rates
+  and the top pole at a=1. Includes the explicit coarse Hermite degree
+  bound. Lean verification pending.
 
 BX STATUS:
   Paper derivation complete; Lean source and exact dependency closure
@@ -1911,13 +2080,14 @@ AX:
   prime-local congruence, exact pole multipliers, degree-complete
   perturbation construction, confluent-Hermite coefficient
   representation, sharp denominator comparison, and finite modular
-  rank certificates for odd r=3,...,19 form the A-Tierable spine.
+  rank certificates for odd r=3,...,19, together with infinite
+  polynomial coefficient independence, form the A-Tierable spine.
 
 BX:
   The exact finite and operator identities listed in Section 12 are
   paper-complete formalization candidates. BX10 has an upstream Lean
   source; its comparator6r result and the current Lean 4.33.0 project
-  port are not verified in this batch. BX15-BX19 await Lean
+  port are not verified in this batch. BX15-BX20 await Lean
   verification.
 
 WX:
