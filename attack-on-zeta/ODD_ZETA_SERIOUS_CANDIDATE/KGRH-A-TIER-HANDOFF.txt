@@ -179,9 +179,10 @@ EVIDENCE / WORKER BINDING
 -------------------------
 
   KGRH-specific Lean source: repaired after request-03 diagnostics and statically audited further.
-  Latest source commit: 8756ed321828d97f0aea9ee0e0290863d24b9f99.
+  Latest source commit: a39393455beb2ba38c4009444bacb6c09a3206bb.
   This commit restores the required symmetry in Complex.ofReal_log and
-  declares the rational-phase imports explicitly.
+  explicitly imports Trigonometric.Basic, Data.Complex.Basic and
+  Data.Rat.Cast.Lemmas for the rational-phase calculation.
   Source layout is isolated from the mixed-HVR OddZetaConditional module.
   The actual odd-zeta carrier is defined in Spine/Core.lean.
   The derivative identity is internalized in Spine/LogDerivative.lean.
