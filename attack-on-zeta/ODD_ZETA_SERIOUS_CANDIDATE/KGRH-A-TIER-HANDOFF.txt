@@ -132,9 +132,15 @@ Lake registration:
   exact module target:
     +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts
 
-Public theorem:
+Public theorems:
   AttackOnZetaSeriousCandidateKGRH.ODD_ZETA_SERIOUS_CANDIDATE_PUBLIC
+    (all odd weights; global cofinal KGRH plus global BX10 provider);
+  AttackOnZetaSeriousCandidateKGRH.ZETA7_KGRH_CONDITIONAL_PUBLIC
+    (zeta(7) only; k=3 cofinal KGRH slice plus k=3 BX10 provider).
 
+The zeta(7)-only declaration uses the weaker exact assumption
+KGRHStrongCofinalSeven, not the global all-k KGRH package. The global
+KGRHStrongCofinal implies this slice by specialization at k=3.
 The source imports Mathlib.NumberTheory.LSeries.PrimesInAP and reuses
 its existing prime-progression nonsummability theorem. The public theorem
 has explicit arguments CX03 and BX10Family. The default Lake target is
@@ -148,6 +154,13 @@ EVIDENCE / WORKER BINDING
 -------------------------
 
   KGRH-specific Lean source: PREPARED; static readback only.
+  Latest source commit: be48abb4aee6d814033c0af5de56a43a462d66bf.
+  Added zeta(7)-only theorem with the minimal k=3 KGRH slice.
+  Current zeta(7) public arguments:
+    KGRHStrongCofinalSeven and BX10SevenFamily.
+  BX10SevenFamily remains an explicit theorem-provider obligation,
+  not a conjecture; it must be proved from the Euler-product identity
+  before the receiver becomes a one-CX theorem.
   KGRH-specific compile request: NONE.
   Worker assignment for this new target: NONE.
   Native compilation/kernel audit: NOT RUN.
