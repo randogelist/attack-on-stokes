@@ -3658,7 +3658,7 @@ or evidence promotion is claimed for this new target.
 
 Detailed derivation:
   attack-on-zeta-odd/STRONG_KGRH_RH_DERIVATION_B-TIER.txt,
-  Version 1.7, Sections 10.1--10.9.
+  Version 1.8, Sections 10.1--10.9.
 
 The exact finite Fourier vector is
   b_(q,a)(chi)=phi(q)^(-1)
