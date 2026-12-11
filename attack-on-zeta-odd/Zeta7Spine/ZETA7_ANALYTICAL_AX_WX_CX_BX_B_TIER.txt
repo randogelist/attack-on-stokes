@@ -2228,64 +2228,50 @@ and the corresponding
 
 The global all-weight theorem remains available separately.
 
-16.5. Remaining formal obligation — BX10
+16.5. BX10 INTERNALIZED IN THE KGRH LEAN SPINE
 
-The current Lean source makes the differentiated Euler-product bridge
-explicit as the structure KGRHLogDerivativeBridge. Its fields are:
+The source now proves the differentiated Euler-product bridge internally
+in
 
-  realSummable;
-  derivativeAgreement.
+  attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE_KGRH/Spine/LogDerivative.lean.
 
-The unused complexSummable provider field has been removed. The complex
-Dirichlet-series convergence needed for termwise differentiation belongs
-inside the proof of derivativeAgreement, not in the public interface.
+The proof defines the bounded coefficient sequence c_(k,L), establishes
 
-The public receivers currently take BX10Family (or BX10SevenFamily)
-as an explicit theorem-provider argument. This is not a second
-conjectural input, but it is not yet internally proved in the source.
+  abscissaOfAbsConv(c_(k,L)) <= 1,
 
-The exact formal route is now identified in the pinned Mathlib source.
-Write c_(k,L)(n) for the coefficient which is the KINGS phase on primes
-p==1 mod L and zero otherwise. Then |c_(k,L)(n)|<=1, so
+and applies Mathlib's standard results:
 
-  abscissaOfAbsConv(c_(k,L)) <= 1
-
-by
-  Mathlib.NumberTheory.LSeries.Convergence:
-    LSeries.abscissaOfAbsConv_le_one_of_isBigO_one.
-
-For Re(s)>1, Mathlib.NumberTheory.LSeries.Deriv supplies
-
-  deriv(LSeries(c_(k,L)))(s)
-    = -LSeries(logMul(c_(k,L)))(s)
-
-through
-  LSeries_deriv
-and supplies summability of the logarithm-weighted series through
+  LSeries.abscissaOfAbsConv_le_of_le_const;
+  LSeries_hasDerivAt;
   LSeriesSummable_logMul_of_lt_re.
 
-The KGRH Euler-product identity is
-  K_(k,L)(s)=exp(phi(L)*LSeries(c_(k,L))(s)).
-The chain rule therefore gives
+For Re(s)>1, the Euler-product identity
+  K_(k,L)(s)=exp(phi(L)*LSeries(c_(k,L),s))
+and the L-series derivative formula give
+
   -K'_(k,L)(s)/K_(k,L)(s)
-    = phi(L)*LSeries(logMul(c_(k,L)))(s).
+    = phi(L)*LSeries(logMul(c_(k,L)),s),
 
-Finally, logMul(c_(k,L)) is exactly the prime logarithmic coefficient:
-von Mangoldt at a prime is log p, and the coefficient vanishes off
-the progression. On the real axis, the complex-power term agrees with
-p^(-sigma). The norm of the same logarithm-weighted L-series supplies
-the real prime-series summability used by the finite-partial-sum bound.
+which is exactly the KINGS prime logarithmic-derivative series.
+The real prime-series summability used in the finite-partial-sum
+comparison is supplied by primeSeries_summable in Inputs.lean.
 
-Thus BX10 has a direct standard-library derivation; it is not a new
-analytic conjecture or a remaining research obstruction. The Lean
-candidate still exposes BX10Family as a provider argument, so the
-remaining work is to internalize this derivation in the Spine and
-remove that binder. No compilation is claimed.
+ArithmeticContradiction.lean now imports LogDerivative.lean and
+uses strongKGRH_logDerivativeAgreement directly. No BX10Family or
+BX10SevenFamily binder remains in the public theorem types.
 
-Until BX10 is constructed or imported from a matching certified
-theorem, the current public declaration is a SOFT conditional
-receiver with an explicit theorem-provider argument, not yet a
-one-CX public theorem.
+The public zeta(7) declaration is now:
+
+  ZETA7_KGRH_CONDITIONAL_PUBLIC
+    (CX03_7 : KGRHStrongCofinalSeven) :
+    Irrational(AttackOnZeta.oddZeta 3).
+
+The only conjectural input is the k=3 cofinal strong-KGRH slice.
+The all-odd public theorem separately takes the global all-k CX03.
+
+BX10 is therefore closed on paper and prepared in source. Its
+kernel-verified status remains UNKNOWN until the exact Lake target
+has a matching FINISHED native E-worker result and axiom audit.
 
 16.6. Evidence boundary
 
@@ -2294,7 +2280,11 @@ No Lean/Lake execution, native worker assignment, compiler request,
 kernel audit, final certification, database admission or publication
 has been performed for this KGRH target.
 
-Active WX parents remain:
+The direct KGRH subtarget has no remaining paper WX endpoint and is
+A-Tierability ready on paper. A-Tier execution and kernel verification
+have not occurred.
+
+The broader analytical dossier still has these active WX parents:
   WX-02, WX-03, WX-05, WX-06, WX-09, WX-10.
 
 The direct KGRH route bypasses these research endpoints for the
