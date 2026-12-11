@@ -110,3 +110,16 @@ command in main.lean is an audit request, not evidence that the audit
 has already run.
 
 END
+
+
+ROUTE SCOPE NOTICE (2026-12-11)
+-------------------------------
+
+This file is the ALTERNATE mixed-HVR conditional route only. It is not
+the selected CX03/KGRH-only formalization of the frozen theorem.
+Its existing request remains bound to source commit
+f242c1dcf337d1a5a6624fd1a0045392bb1d1db7 and worker leaner-e-07.
+
+The selected direct route is documented separately in
+KGRH-A-TIER-HANDOFF.txt. Do not treat this HVR source or its request as
+a compilation attempt for the KGRH-only route.
