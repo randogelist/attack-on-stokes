@@ -1,4 +1,5 @@
 import ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.PhaseCollapse
+import ODD_ZETA_SERIOUS_CANDIDATE_KGRH.Spine.LogDerivative
 
 set_option autoImplicit false
 noncomputable section
@@ -86,7 +87,6 @@ nonsummability theorem for the prime-restricted von-Mangoldt series.
 -/
 theorem rational_value_contradicts_strong_slice
     {k L : ℕ} (H : StrongKGRHSlice k L)
-    (B : KGRHLogDerivativeBridge H)
     (r : ℚ)
     (hr : AttackOnZeta.oddZeta k = (r : ℝ))
     (hqL : r.den ∣ L) : False := by
@@ -100,7 +100,7 @@ theorem rational_value_contradicts_strong_slice
           (∑ n ∈ Finset.range N, primeTerm L n sigma) ≤ C := by
     filter_upwards [hnormBound, self_mem_nhdsWithin] with sigma hnorm hsigma
     have hsigma' : 1 < sigma := hsigma
-    have hbridge := B.derivativeAgreement sigma hsigma'
+    have hbridge := strongKGRH_logDerivativeAgreement H hsigma'
     have hcollapse :=
       kingsPrimeSeries_eq_real_of_rat H.modulus_ge_two r hr hqL sigma
     have hreal :
@@ -111,7 +111,7 @@ theorem rational_value_contradicts_strong_slice
     have hsum :
         (∑ n ∈ Finset.range N, primeTerm L n sigma) ≤
           primeSeries L sigma :=
-      (B.realSummable sigma hsigma').sum_le_tsum
+      (primeSeries_summable L H.modulus_ge_two sigma hsigma').sum_le_tsum
         (Finset.range N) (fun n _ => primeTerm_nonneg L n sigma)
     calc
       (L.totient : ℝ) *
@@ -178,8 +178,7 @@ and the corresponding k=3 BX10 provider family, rather than the stronger
 all-weight packages.
 -/ 
 theorem zeta7_irrational_of_KGRHStrongCofinalSeven
-    (CX03 : KGRHStrongCofinalSeven)
-    (BX10 : BX10SevenFamily) :
+    (CX03 : KGRHStrongCofinalSeven) :
     Irrational (AttackOnZeta.oddZeta 3) := by
   by_contra hnot
   obtain ⟨r, hr⟩ := exists_rat_of_not_irrational hnot
@@ -191,18 +190,16 @@ theorem zeta7_irrational_of_KGRHStrongCofinalSeven
     le_trans (le_max_right 2 r.den) hj
   have hden : r.den ∣ j.factorial :=
     Nat.dvd_factorial r.den_pos hden_le
-  exact rational_value_contradicts_strong_slice H
-    (BX10 j.factorial H) r hr hden
+  exact rational_value_contradicts_strong_slice H r hr hden
 
 /--
 The canonical conditional all-odd theorem. CX03 is the only conjectural
-input. BX10 is an explicit established-theorem bridge to be formalized from
-the Euler product; the prime-progression divergence theorem is reused from
+input. The logarithmic-derivative bridge is proved from Mathlib's LSeries
+derivative theorem; prime-progression divergence is reused from
 Mathlib.NumberTheory.LSeries.PrimesInAP.
 -/
 theorem ODD_ZETA_SERIOUS_CANDIDATE
-    (CX03 : KGRHStrongCofinal)
-    (BX10 : BX10Family) :
+    (CX03 : KGRHStrongCofinal) :
     ∀ k : ℕ, 1 ≤ k → Irrational (AttackOnZeta.oddZeta k) := by
   intro k hk
   by_contra hnot
@@ -215,8 +212,7 @@ theorem ODD_ZETA_SERIOUS_CANDIDATE
     le_trans (le_max_right 2 r.den) hj
   have hden : r.den ∣ j.factorial :=
     Nat.dvd_factorial r.den_pos hden_le
-  exact rational_value_contradicts_strong_slice H (BX10 k j.factorial H)
-    r hr hden
+  exact rational_value_contradicts_strong_slice H r hr hden
 
 #print axioms ODD_ZETA_SERIOUS_CANDIDATE
 
