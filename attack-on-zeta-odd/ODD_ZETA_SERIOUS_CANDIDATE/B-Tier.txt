@@ -1027,26 +1027,31 @@ AX02  AHVRPNT_CHARACTERWISE_ADAPTER
 WX — MORE WORK, CREDIBLE PROJECT ROUTE
 --------------------------------------
 
-WX01  AHVR_QQRH_GP_TO_PHASE_GRAM_NONCOLLAPSE
+WX01  AHVR_QQRH_GP_TO_ALL_ODD_MIXED_HVR_PACKET
 
   Goal:
-    Derive an independent quantitative lower bound for the normalized
-    KINGS phase-Gram determinant, strong enough to force
-      |S_{k,L,j}(X)| / pi_L(X) -> 0
-    on a cofinal factorial family, or to imply the strong KGRH continuation.
+    Construct, for every odd r>=3, one scalar HVR packet F_r(d,j) whose
+    zeroth-cell readout at prime d=P is the normalized circle norm of
+    the rational additive-phase resolvent R_(r,P), and whose row
+    variation is subexponential in d. An alternative is a direct mixed
+    prime budget B_(r,P) with
+      liminf_(P prime -> infinity) log(1+B_(r,P))/P < (log 2)/2.
 
-  Required arithmetic phase:
-    exp(2*pi*i*zeta(2k+1)*Q_j(p)),
-    Q_j(p)=p^(3j-1)(p-1).
+  Why this is now sharply isolated:
+    BX16-BX20 prove that either such packet readout or such a direct
+    budget implies irrationality of every odd zeta value. The packet
+    itself must therefore be constructed from the existing AHVRPNT,
+    QQRH, GP and HVR source structures without using odd-zeta
+    irrationality or the target-equivalent weak KGRH criterion.
 
-  Why WX:
-    AHVRPNT supplies characterwise prime estimates and Mellin
-    continuation; QQRH/HVR supplies positive resolvent structure; GP
-    supplies the positive Mellin Gram carrier. The missing theorem is
-    their mixed additive-phase estimate. The existing project register
-    explicitly warns that characterwise estimates alone do not provide
-    this mixed bound. No target-equivalent irrationality statement may
-    be used as an input.
+  Exact obstruction to naive reuse:
+    The historical AutomorphicHVRPacketCellReadout is datumwise. Its
+    subexponential constant may depend on the fixed datum D. The
+    present rational phase has a changing denominator q_(r,P); simply
+    substituting D=D_P gives no uniform growth in P. Moreover, the
+    existing finitePrimeLaguerre cell is not yet identified with the
+    mixed additive-phase resolvent. A single fixed-datum packet or an
+    exact direct-sum/operator-valued lift is required.
 
 WX02  GP_UPSF_SECOND_ORDER_GRAM_MATCH
 
@@ -1250,6 +1255,78 @@ BX10  KGRH_STRONG_TO_WEAK
   Formalization status:
     Awaiting Lean verification.
 
+
+
+BX16  UNIFORM_ODD_WEIGHT_EULER_RATIONAL_SEED
+-------------------------------------------
+
+  Complete on-paper construction:
+    For every odd r>=3, the rational L_P^(r) from the uniform zeta
+    moment family satisfies 0<zeta(r)-L_P^(r)<2^(1-P).
+    For prime P, multiplication by h_P=(floor sqrt(P))! gives a
+    rational phase whose reduced denominator contains P^r and whose
+    principal Ramanujan coefficient is exactly zero.
+
+  Formalization status:
+    Awaiting Lean verification. No source declaration or native pass
+    is claimed.
+
+BX17  ALL_ODD_MIXED_BUDGET_RATIONAL_OBSTRUCTION
+----------------------------------------------
+
+  Complete on-paper implication:
+    A rational zeta(r) forces
+      liminf_(P prime) log(1+B_(r,P))/P >= (log 2)/2
+    for every budget satisfying the uniform square-root bound in
+    Section 20.
+
+  Formalization status:
+    Awaiting Lean verification, including the p-adic denominator
+    valuation and the real-X PNT lower bound.
+
+BX18  ALL_ODD_DIRICHLET_GRH_CIRCLE_REALIZATION
+----------------------------------------------
+
+  Complete on-paper endpoint:
+    The rational additive phase has vanishing principal-character
+    coefficient because its denominator contains P^r. Finite
+    character Fourier expansion plus Dirichlet GRH gives a holomorphic
+    circle resolvent on Re(s)>1/2. A mixed prime budget gives the
+    explicit Mellin-to-circle norm bound sqrt(E)<=205B.
+
+  Formalization status:
+    Awaiting Lean verification of the finite Fourier identity,
+    imprimitive Euler correction, analytic continuation, and
+    Mellin partial summation.
+
+BX19  ALL_ODD_JENSEN_CIRCLE_RATIONALITY_OBSTRUCTION
+--------------------------------------------------
+
+  Complete on-paper endpoint:
+    Under Dirichlet GRH, rationality of zeta(r) forces
+      liminf_(P prime) log(1+E_(r,P))/P >= (2/25)log(2)
+    for the uniform Euler-seed circle energy.
+
+  Formalization status:
+    Awaiting Lean verification of the inner disk estimate,
+    three-circle inequality, Hardy point-evaluation bound, and
+    uniform compact zeta logarithmic-derivative bound.
+
+BX20  ALL_ODD_HVR_PACKET_TO_IRRATIONALITY
+-----------------------------------------
+
+  Complete on-paper implication:
+    For every odd r>=3, Dirichlet GRH plus a scalar HVR packet
+    satisfying the exact zeroth-cell norm readout and subexponential
+    row variation implies Irrational(zeta(r)).
+
+  Formalization status:
+    Awaiting Lean verification. The packet existence/readout/growth
+    is an explicit input to the receiver and is not supplied by
+    the historical packet theorem for unrelated finitePrimeLaguerre
+    cells.
+
+
 ======================================================================
 16. DEPENDENCY AND CLAIM POLICY
 ======================================================================
@@ -1267,10 +1344,15 @@ TARGET-EQUIVALENT CRITERION:
 
 OPTIONAL PROJECT ROUTE:
 
-  CX01/CX02
-    -> WX01 analytic phase transfer
-    -> CX03 or another independent sufficient phase-rigidity input
-    -> core conditional route.
+  CX01 Dirichlet GRH
+    + WX01 all-odd mixed HVR packet construction
+    -> BX18/BX19/BX20
+    -> universal odd-zeta irrationality.
+
+  Alternative direct route:
+    WX01 subcritical mixed-prime budget
+    -> BX17
+    -> universal odd-zeta irrationality.
 
 OPTIONAL STRUCTURAL INTEGRATION:
 
@@ -1283,6 +1365,8 @@ The following statements are forbidden unless a matching proof is added:
   * RH => KGRH_STRONG;
   * Dirichlet GRH => KGRH_WEAK without the prime-phase transfer;
   * AHVR/QQRH => KGRH_WEAK without an exact theorem;
+  * AHVRPNT individual character estimates => the all-odd mixed packet
+    without an exact cross-character and cross-modulus readout;
   * Ball-Rivoal => individual irrationality of every odd zeta value;
   * GP phase-dispersion => odd-zeta irrationality;
   * source preparation => Lean verification;
@@ -1496,9 +1580,10 @@ PROMOTED TO BX:
 
 STILL WX:
   WX01:
-    Derive the independent phase-Gram noncollapse estimate from
-    AHVR/QQRH/GP or another project-native source, without assuming
-    odd-zeta irrationality or the target-equivalent weak KGRH condition.
+    Construct the all-odd mixed HVR packet with exact zeroth-cell
+    readout and subexponential row variation, or derive the direct
+    subcritical mixed-prime budget. BX16-BX20 close the receiver
+    conditional on this input; the source-space construction remains open.
 
   WX02:
     Prove exact Gram-kernel equality or an admissible asymptotic
@@ -1511,10 +1596,391 @@ STILL WX:
     source-space coordinates, progression projections, and weights.
 
 The previous generic cofinal-factorial reduction is no longer an
-independent WX. Its exact mathematical content is BX11. Producing the
-analytic estimates on an unbounded factorial family remains WX01.
+independent WX. Its exact mathematical content is BX11. The all-odd
+mixed HVR packet construction is the remaining analytic bridge for
+this route; the rationality obstruction and conditional receiver are BX.
 
 No endpoint in this batch has a Lean declaration, native work pass,
 final certification, database admission, or publication claim.
+
+======================================================================
+
+
+======================================================================
+19. UNIFORM ALL-ODD-WEIGHT RATIONAL SEED
+======================================================================
+
+This section generalizes the rational-phase obstruction without using
+the zeta(7)-specific Hankel determinant approximants.
+
+For every integer r >= 3, put
+
+  a_r := 1 - 2^(1-r),
+
+  L_J^(r)
+    := (1/a_r) * sum_{n=0}^{J-1} 2^(-n-1)
+         * sum_{h=0}^n (-1)^h binom(n,h) (h+1)^(-r),
+
+  E_J^(r) := zeta(r) - L_J^(r).
+
+The uniform zeta moment family in
+attack-on-zeta-odd/Zeta7Spine/UNIFORM_ZETA_MOMENT_FAMILY.md proves
+
+  0 < E_J^(r) < 2^(1-J)
+
+for every integer r >= 2 and J >= 0. Each L_J^(r) is rational.
+
+Now let P run through sufficiently large primes and define
+
+  h_P := (floor(sqrt(P)))!,
+  alpha_(r,P) := h_P * L_P^(r) = A_(r,P)/q_(r,P)
+
+in lowest terms. Put
+
+  c_(r,P) := mu(q_(r,P))/phi(q_(r,P)).
+
+The next denominator statement is exact.
+
+LEMMA 19.1 — LARGE PRIME POWER IN THE RATIONAL SEED DENOMINATOR
+
+For every fixed integer r >= 3 and every prime
+
+  P > max(h_P, 2^(r-1)-1),
+
+one has
+
+  v_P(alpha_(r,P)) = -r.
+
+Consequently
+
+  P^r | q_(r,P),
+  mu(q_(r,P)) = 0,
+  c_(r,P) = 0.
+
+Proof:
+In the finite sum defining L_P^(r), the term h+1=P can occur only
+when n=P-1 and h=P-1. Its contribution is exactly 2^(-P)P^(-r).
+Every other denominator h+1 is strictly smaller than P and hence is
+a P-adic unit. Thus
+
+  a_r L_P^(r) = 2^(-P)P^(-r) + U,
+  U in Z_(P).
+
+The number a_r=(2^(r-1)-1)/2^(r-1) is a P-adic unit under the
+displayed size condition. Therefore v_P(L_P^(r))=-r.
+Since P>h_P, multiplication by h_P does not change this valuation.
+The reduced denominator contains P^r, so it is not squarefree and
+its Mobius value is zero. QED.
+
+Also,
+
+  log h_P = O(sqrt(P) log(P+2)) = o(P).
+
+For every fixed positive integer B, one has B | h_P for all
+sufficiently large primes P.
+
+======================================================================
+20. ALL-ODD MIXED PRIME-BUDGET RATIONALITY OBSTRUCTION
+======================================================================
+
+For each r>=3 and prime P define the centered additive prime-power sum
+
+  S_(r,P)(X)
+    := sum_{n<=X} Lambda(n) exp(2*pi*i*alpha_(r,P)*n),
+
+  M_(r,P)(X)
+    := S_(r,P)(X) - c_(r,P) X.
+
+By Lemma 19.1, c_(r,P)=0 for all sufficiently large P.
+
+A mixed budget is a nonnegative number B_(r,P) satisfying
+
+  |M_(r,P)(X)|
+    <= B_(r,P) sqrt(X) (1+log X)^2
+    for every real X>=1.
+
+THEOREM 20.1 — RATIONALITY FORCES A CRITICAL EXPONENTIAL BUDGET
+
+Fix r>=3. If zeta(r)=A/B is rational in lowest terms, then for every
+sufficiently large prime P,
+
+  B_(r,P) >= (1/2) * sqrt(X_(r,P))
+                    / (1+log X_(r,P))^2,
+
+where
+
+  X_(r,P) := 1/(12*h_P*E_P^(r))
+           = 1/(12*|alpha_(r,P)-h_P*zeta(r)|).
+
+In particular,
+
+  liminf_(P->infinity, P prime)
+    log(1+B_(r,P))/P >= (log 2)/2.                 (20.1)
+
+Proof:
+Assume zeta(r)=A/B. Since B divides h_P eventually,
+h_P*zeta(r) is an integer. The approximation error is strictly
+positive and
+
+  delta_(r,P)
+    := alpha_(r,P)-h_P*zeta(r)
+     = -h_P*E_P^(r) < 0,
+
+  |delta_(r,P)| < h_P*2^(1-P).
+
+For every integer n<=X_(r,P),
+
+  |delta_(r,P)*n| <= 1/12,
+
+so
+
+  Re exp(2*pi*i*alpha_(r,P)*n)
+    = cos(2*pi*delta_(r,P)*n)
+    >= cos(pi/6) = sqrt(3)/2.
+
+The prime number theorem for the von Mangoldt function gives
+psi(X)=sum_{n<=X}Lambda(n)~X. Since c_(r,P)=0, for all sufficiently
+large P,
+
+  |M_(r,P)(X_(r,P))|
+    >= Re M_(r,P)(X_(r,P))
+    >= X_(r,P)/2.
+
+The mixed budget gives the stated lower bound for B_(r,P).
+
+Finally,
+
+  X_(r,P) > X0_P := 2^(P-1)/(12*h_P).
+
+The function sqrt(X)/(1+log X)^2 is increasing for X>exp(3).
+Thus the same lower bound holds with X0_P in place of X_(r,P).
+Using log h_P=o(P),
+
+  log X0_P = P*log(2) - o(P),
+
+and
+
+  log(1+log X0_P)=O(log P).
+
+Taking logarithms and dividing by P proves (20.1). QED.
+
+COROLLARY 20.2 — SUBCRITICAL MIXED BUDGET IMPLIES IRRATIONALITY
+
+For fixed r>=3, if there exists a mixed budget with
+
+  liminf_(P->infinity, P prime)
+    log(1+B_(r,P))/P < (log 2)/2,
+
+then zeta(r) is irrational.
+
+In particular, any subexponential mixed budget
+
+  log(1+B_(r,P)) = o(P)
+
+is sufficient.
+
+The direct budget route uses the ordinary prime number theorem and
+the uniform rational seed. It does not require RH, Dirichlet GRH,
+Ball-Rivoal, or an irrationality hypothesis.
+
+======================================================================
+21. DIRICHLET-GRH CIRCLE REALIZATION FOR THE SAME PHASES
+======================================================================
+
+For fixed r>=3 and prime P, write alpha_(r,P)=a/q in lowest terms
+and define, initially for Re(s)>1,
+
+  R_(r,P)(s)
+    := sum_{n>=1} Lambda(n) exp(2*pi*i*a*n/q) n^(-s).
+
+For (n,q)=1, finite Fourier inversion on the unit group gives
+
+  exp(2*pi*i*a*n/q)
+    = sum_(chi mod q) g_(a,q)(chi) chi(n),
+
+where
+
+  g_(a,q)(chi)
+    := (1/phi(q)) *
+       sum_(u mod q, gcd(u,q)=1)
+         exp(2*pi*i*a*u/q) conjugate(chi(u)).
+
+The principal coefficient is the Ramanujan sum
+
+  g_(a,q)(chi_0) = mu(q)/phi(q) = c_(r,P) = 0.
+
+The terms with gcd(n,q)>1 and Lambda(n) nonzero are exactly prime
+powers of primes dividing q. Hence
+
+  R_(r,P)(s)
+    = sum_(chi mod q) g_(a,q)(chi) * (-L'(s,chi)/L(s,chi))
+      + U_(r,P)(s),
+
+where
+
+  U_(r,P)(s)
+    := sum_(p|q) sum_(j>=1)
+         (log p) exp(2*pi*i*a*p^j/q) p^(-j*s).
+
+The correction U_(r,P) is normally convergent and holomorphic on
+Re(s)>0. The principal-character pole is absent because its
+coefficient is zero. Under Dirichlet GRH, all remaining logarithmic
+derivatives are holomorphic on Re(s)>1/2. Thus R_(r,P) has a
+holomorphic continuation to Re(s)>1/2.
+
+Define its normalized circle energy
+
+  E_(r,P)
+    := (1/(2*pi)) integral_0^(2*pi)
+         |R_(r,P)(1+(1/4)exp(i*theta))|^2 dtheta.
+
+If the mixed budget from Section 20 holds, Abelian partial summation
+gives
+
+  R_(r,P)(s)
+    = s * integral_1^infinity
+          M_(r,P)(X) X^(-s-1) dX
+    for Re(s)>1,
+
+and the budget extends the integral holomorphically to Re(s)>1/2.
+
+On the circle Re(s)>=3/4 and |s|<=5/4. Since
+
+  integral_1^infinity X^(-5/4)(1+log X)^2 dX = 164,
+
+one obtains the explicit bound
+
+  sqrt(E_(r,P)) <= 205 B_(r,P).                    (21.1)
+
+Thus a subexponential mixed budget also gives a cofinal
+subexponential circle norm. This is the Mellin bridge between the
+direct prime-budget and HVR-circle formulations.
+
+======================================================================
+22. ALL-ODD JENSEN / HVR PACKET RECEIVER
+======================================================================
+
+Assume Dirichlet GRH, so the functions R_(r,P) from Section 21 are
+holomorphic on the closed disk |s-1|<=1/4. Define
+
+  F_(r,P)(s)
+    := (s-1) * (R_(r,P)(s) + zeta'(s)/zeta(s)),
+
+with the removable value F_(r,P)(1)=-1.
+
+Let rho_0=1/25, c_0=1+2*rho_0, and let M_(r,P)(rho)
+denote the maximum of |F_(r,P)| on the closed disk centered at c_0
+of radius rho.
+
+If zeta(r) is rational, Section 19 gives
+
+  delta_(r,P) = alpha_(r,P)-h_P*zeta(r)
+              = -h_P*E_P^(r),
+
+and |delta_(r,P)| <= h_P*2^(1-P).
+
+For every eta with 0<eta<rho_0, the elementary estimate
+
+  |exp(2*pi*i*t)-1| <= C_eta |t|^eta
+
+and absolute convergence of
+sum Lambda(n)n^(-1-rho_0+eta) give
+
+  M_(r,P)(rho_0)
+    <= C_(r,eta) * |delta_(r,P)|^eta
+    <= exp(-aP)
+
+eventually, for every 0<a<eta*log(2).
+
+Hadamard three-circle on radii rho_0, 2*rho_0, 4*rho_0 gives
+
+  M_(r,P)(2*rho_0)^2
+    <= M_(r,P)(rho_0) M_(r,P)(4*rho_0).
+
+The point s=1 lies on the middle circle and F_(r,P)(1)=-1.
+Therefore
+
+  M_(r,P)(4*rho_0) >= exp(aP).
+
+The outer disk is contained in |s-1|<=6/25, strictly inside the
+energy circle of radius 1/4. Hardy point evaluation gives
+
+  sup_(|s-1|<=6/25) |R_(r,P)(s)|
+    <= (25/7) sqrt(E_(r,P)).
+
+The pole-removed function (s-1)zeta'(s)/zeta(s) is bounded on this
+fixed disk under Dirichlet GRH. Consequently
+
+  M_(r,P)(4*rho_0)
+    <= C_r * (1+sqrt(E_(r,P))),
+
+with C_r independent of P. Hence rationality forces
+
+  liminf_(P->infinity, P prime)
+    log(1+E_(r,P))/P >= (2/25)*log(2).              (22.1)
+
+Now let F_r : N x N -> C be a scalar HVR packet and put
+
+  V_r(P) := sum_{j=0}^P |F_r(P,j)|.
+
+Suppose the exact zeroth-cell readout is
+
+  |F_r(P,0)| = sqrt(E_(r,P))
+
+for every sufficiently large prime P, and the packet has
+subexponential row variation:
+
+  for every epsilon>0, there is C_epsilon>0 such that
+    V_r(d) <= C_epsilon * exp(epsilon*d)
+  for every d>=0.
+
+Then sqrt(E_(r,P))<=V_r(P), so E_(r,P) is subexponential along
+the primes. This contradicts (22.1). Therefore:
+
+THEOREM 22.1 — ALL-ODD HVR PACKET RECEIVER
+
+For every fixed odd r>=3, Dirichlet GRH plus one scalar HVR packet
+with the exact mixed-circle zeroth-cell readout and subexponential
+row variation implies
+
+  zeta(r) is irrational.
+
+The proof is uniform in the odd weight at the level of the rational
+seed and the geometric constants. Packet constants may depend on r.
+The theorem does not assert that the required packet is already
+supplied by the historical HVR tower.
+
+======================================================================
+23. UPDATED WX / BX FRONTIER AFTER WORK BATCH 2
+======================================================================
+
+PROMOTED TO BX:
+  * uniform all-odd rational Euler seeds and the square-divisible
+    phase denominators (Section 19);
+  * the critical mixed-budget lower growth under rationality
+    (Theorem 20.1);
+  * subcritical mixed-budget irrationality receiver (Corollary 20.2);
+  * Dirichlet-GRH continuation and Mellin-to-circle transfer
+    (Section 21);
+  * all-odd Jensen/HVR packet conditional receiver (Theorem 22.1).
+
+STILL WX01:
+  Construct the exact all-odd mixed HVR packet from the existing
+  AHVRPNT/QQRH/GP/HVR architecture, or derive the subcritical
+  mixed-prime budget directly. The datumwise historical packet theorem
+  cannot be diagonalized over changing conductors without a uniform
+  cross-datum identity.
+
+STILL WX02:
+  Identify the GP prime-frame Gram kernel with the actual OZI_UPSF
+  second-order receiver kernel.
+
+STILL WX03:
+  Construct the exact KINGS NEG/FDSP2 phase-packet embedding into the
+  frozen OZI_UPSF master analysis operator.
+
+The mathematical consequence of a compatible packet is now BX.
+The construction of that packet from existing project sources is not
+promoted. No irrationality conclusion is unconditional.
 
 ======================================================================
