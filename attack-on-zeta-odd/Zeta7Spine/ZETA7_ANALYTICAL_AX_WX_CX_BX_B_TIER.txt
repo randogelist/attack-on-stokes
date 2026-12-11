@@ -1,6 +1,6 @@
 ZETA7_ANALYTICAL_AX_WX_CX_BX_CLASSIFICATION
 B-TIER INPUT AND ENDPOINT DOSSIER
-Version: 1.6
+Version: 1.7
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
@@ -1866,8 +1866,9 @@ records the direct one-input conditional route. Its CX03 is
 
 This alone implies Irrational(zeta(7)) by the fixed-modulus
 PNT-AP contradiction in MZ-10. The handoff records this route as
-A-Tierability ready on paper; KGRH-specific Lean source has not yet
-been prepared or compiled.
+A-Tierability ready on paper. The KGRH-specific Lean source tree and
+opt-in Lake target are now prepared and read back; native compilation
+and kernel verification have not been performed.
 
 If the standing KGRH admission already includes this strong
 factorial-cofinal scope, the zeta-seven conclusion is conditionally
