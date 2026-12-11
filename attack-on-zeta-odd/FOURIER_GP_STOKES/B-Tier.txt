@@ -290,39 +290,57 @@ After multiplying by (ab)^(2i), define
 
   K_s(a,b) = zeta(s) gcd(a,b)^s,  s=2i+3.
 
-This is a positive semidefinite Gram kernel.
+This is a positive semidefinite Gram kernel. More explicitly, define
+
+  Y_(a,i) = a^(2i) T^(i/2) Z_a.
+
+Then
+
+  <Y_(a,i),Y_(b,i)> = K_s(a,b).
 
 Let J_s(n) be the Jordan totient:
 
   J_s(n) = n^s product_{p|n}(1-p^(-s)).
 
+Define the integer gcd-power matrix
+
+  Gtilde_M^(s) = [gcd(a,b)^s]_(1<=a,b<=M).
+
 The divisor identity
 
   gcd(a,b)^s = sum_{d|a, d|b} J_s(d)
 
-gives, for 1 <= a,b <= M,
+gives the exact factorisation
 
-  G_M^(s) = E_M diag(J_s(1),...,J_s(M)) E_M^T,
+  Gtilde_M^(s)
+    = E_M diag(J_s(1),...,J_s(M)) E_M^T,
 
 where E_(a,d)=1 if d divides a and 0 otherwise.
 
 E_M is unitriangular and unimodular. Therefore the Smith normal form
-of G_M^(s) equals the Smith normal form of the diagonal Jordan matrix.
+of the INTEGER matrix Gtilde_M^(s) equals the Smith normal form of the
+diagonal Jordan matrix.
 
-Möbius inversion of the dilation vectors gives an orthogonal family with
+The Gram matrix K_M^(s) is zeta(s) times Gtilde_M^(s). The Smith claim
+above applies to Gtilde_M^(s), not automatically to K_M^(s).
 
-  <Y_tilde_m,Y_tilde_n>
-    = 0, m != n,
-  <Y_tilde_n,Y_tilde_n>
-    = zeta(s) J_s(n).
+For fixed i, define the Mobius-transformed vectors
+
+  Ytilde_(n,i) = sum_{d|n} mu(n/d) Y_(d,i).
+
+Then
+
+  <Ytilde_(m,i),Ytilde_(n,i)> = 0, m != n,
+  ||Ytilde_(n,i)||^2 = zeta(s) J_s(n).
 
 This is an exact Fourier-dilation/Jordan identity.
 
 IMPORTANT LIMITATION:
-  This Smith form is the Smith form of the gcd/Jordan dilation lattice.
-  It is NOT automatically the Smith form of the GP Apéry coefficient
-  lattice. An integer intertwiner or a controlled local comparison is
-  still required. No equivalence between those two lattices is asserted.
+  This Smith form is the Smith form of the integer gcd/Jordan dilation
+  lattice. It is NOT automatically the Smith form of the GP Apéry
+  coefficient lattice. An integer intertwiner or a controlled local
+  comparison is still required. No equivalence between those two
+  lattices is asserted.
 
 ======================================================================
 6. GP HANKEL MOMENTS AND LEGENDRE FILTER
@@ -333,8 +351,16 @@ The GP odd-zeta Hankel matrix is
   H_ij = zeta(2i+2j+3)
        = <T^i w,T^j w>.
 
-It is a Gram matrix and hence positive semidefinite. Its finite truncations
-are rational Gram matrices with explicit Vandermonde determinant formulae.
+It is a Gram matrix and hence positive semidefinite. For the finite vector
+w_L, its r-by-r leading Gram determinant is
+
+  det[<T^i w_L,T^j w_L>]_(0<=i,j<r)
+    = sum_(1<=n_1<...<n_r<=L)
+        (product_a n_a^(-3))
+        (product_(a<b) (n_a^(-2)-n_b^(-2))^2).
+
+It is strictly positive when L>=r. The finite entries and determinant
+are rational.
 
 The Apéry-Legendre coefficients are
 
@@ -755,10 +781,10 @@ namespace ZetaFourierStokes
     riemannZeta (2*j+3)
       = 1 + sumPrime (primeFibreMoment j)
 
-  theorem gcd_jordan_factorisation
+  theorem gcd_power_jordan_factorisation
     (s : Nat) :
-    gcdGram s = divisorIncidence * jordanDiagonal s
-                * divisorIncidence.transpose
+    gcdPowerMatrix s = divisorIncidence * jordanDiagonal s
+                       * divisorIncidence.transpose
 
   theorem higher_order_filter_coefficients
     (k N q : Nat) (hq : q.Prime) (hKN : k*N < q) :
