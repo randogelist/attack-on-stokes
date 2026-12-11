@@ -1,0 +1,733 @@
+ODD ZETA — SIEVED ARITHMETIC RESULTS
+====================================
+Date: 11 December 2026
+Repository: randogelist/attack-on-stokes
+Branch: main
+Parent: attack-on-zeta/ODD_ZETA_SERIOUS_CANDIDATE/BRANDT_KG49_OZI
+
+PURPOSE
+-------
+
+This file extracts the arithmetic and finite-algebraic results from
+the consolidated Brandt / KG49 / KG50 / KGRH / OZI B-Tier dossier.
+
+It separates:
+  A. exact identities and finite certificates;
+  B. arithmetic contradiction criteria with explicit hypotheses;
+  C. analytic or conjectural providers still needed to activate them.
+
+It is not a proof of universal odd-zeta irrationality, and it makes
+no transcendence claim.
+
+======================================================================
+1. NOTATION AND STATUS CONTRACT
+======================================================================
+
+For k>=1, write
+
+    Z_k = zeta(2k+1).
+
+For k<j, put
+
+    P = Z_k+Z_j,
+    Q_j(p)=p^(3j-1)(p-1).
+
+The KGRH/PLUS/seed phases are
+
+    chi_P(p)=exp(2*pi*i Q_j(p)P),
+    chi_j(p)=exp(2*pi*i Q_j(p)Z_j).
+
+For the GP/KINGS adjacent-degree construction use
+
+    Q_k(p)=p^(3k-1)(p-1).
+
+Status labels:
+    AX — exact arithmetic/algebraic result usable as a project
+         input once its stated finite hypotheses are instantiated;
+    BX — paper-closed endpoint awaiting native Lean verification;
+    WX — a genuine construction or cofinality obligation remains;
+    CX — explicitly conjectural input, never silently assumed.
+
+All modular and lattice calculations below are distinct from the
+analytic existence of infinitely many useful prime samples.
+
+======================================================================
+2. FINITE CONDUCTOR-49 MODULAR CERTIFICATE
+======================================================================
+
+The recorded BSD_HVR Appendix E data contain:
+    - 126 conductor-49 Gross-point labels;
+    - a map from those labels to vertices of the 9770-dimensional
+      Brandt class set;
+    - a normalized common Hecke eigenvector w in F_7^9770;
+    - w(0)=1;
+    - the first conductor-49 Gross-point row contains the distinct
+      vertices x=3309 and y=2297;
+    - the second row contains z=6256, with w(6256)=1 mod 7.
+
+The two selected packet vectors are
+
+    g_0=delta_3309,
+    g_1=delta_2297.
+
+Restrict the three columns (w,g_0,g_1) to coordinates
+(0,3309,2297). The matrix is
+
+       [ 1       0  0 ]
+       [ w(3309) 1  0 ]
+       [ w(2297) 0  1 ].
+
+Therefore
+
+    ------------------------------------------------------------
+    det M = 1 mod 7,
+    rank_F7[w,delta_3309,delta_2297]=3.
+    ------------------------------------------------------------
+
+The values w(3309) and w(2297) are irrelevant to this determinant.
+
+This is the exact finite rank-three certificate recorded in the
+B-Tier closure. It uses only:
+    (i) the two distinct nonzero vertex indices;
+    (ii) the normalized coordinate w(0)=1.
+
+The separate coordinate w(6256)=1 mod 7 supplies the nonzero
+eigenline anchor used in the Hecke-projected pair below.
+
+SOURCE / EXECUTION QUALIFICATION:
+    The vertex assignments and normalized modular coordinate are
+    read from the existing BSD_HVR Appendix E source record.
+    The determinant is evaluated symbolically as 1 mod 7.
+    No new Brandt reconstruction, hash computation, or script
+    execution is claimed in this publication.
+
+======================================================================
+3. MODULAR RANK IMPLIES RATIONAL INDEPENDENCE AND REAL GRAM POSITIVITY
+======================================================================
+
+Let Lambda be a finite-rank free Z-lattice with a positive-definite
+real inner product that is integer-valued on Lambda.
+
+If e,g_0,g_1 in Lambda have linearly independent reductions
+modulo a prime ell, then they are linearly independent over Q.
+
+Reason:
+    a rational dependence can be cleared to a primitive integer
+    relation; at least one coefficient remains nonzero modulo ell,
+    contradicting modular independence.
+
+Thus
+
+    det Gram(e,g_0,g_1) is a positive integer,
+
+and consequently
+
+    det Gram(e,g_0,g_1)>=1.
+
+Let P_(e^perp) be orthogonal projection away from the line Re.
+The Schur-complement identity gives
+
+    ------------------------------------------------------------
+    det Gram(P_(e^perp)g_0,P_(e^perp)g_1)
+       = det Gram(e,g_0,g_1)/||e||^2
+       >= 1/||e||^2.
+    ------------------------------------------------------------
+
+This is the precise modular-to-real argument:
+    modular rank
+      -> Q-linear independence
+      -> positive real Gram determinant
+      -> positive integer Gram determinant
+      -> quantitative projected Gram lower bound.
+
+No positivity is inferred directly from a nonzero F_7 entry.
+
+BRANDT SPECIALIZATION:
+
+The weighted Brandt lattice is
+
+    Lambda_B=Z^9770,
+
+with inner product
+
+    <f,g>_W=sum_x w_x f(x)g(x),
+    w_x in {4,12}.
+
+The characteristic-zero common Hecke eigenline is one-dimensional.
+The integer Hecke matrices, integer eigenvalues, characteristic-zero
+common eigenline, and rank-9769 modular certificate imply that its
+rational kernel is one-dimensional. Choose an integral eigenline
+representative phi and normalize its reduction so that
+
+    phi mod 7 = w,
+    phi(0)=1 mod 7,
+    phi(6256)=1 mod 7.
+
+In particular, phi(0) and phi(6256) are nonzero integers.
+
+For e_x=delta_x/sqrt(w_x), e_y=delta_y/sqrt(w_y), one has
+
+    d_G
+      =det Gram_W(P_(phi^perp)e_x,P_(phi^perp)e_y)
+      =sum_(z notin {x,y}) w_z phi(z)^2/||phi||_W^2.
+
+Since 0 is outside {3309,2297}, w_0>=4 and |phi(0)|>=1,
+
+    ------------------------------------------------------------
+    d_G >= 4/||phi||_W^2 > 0.
+    ------------------------------------------------------------
+
+For h=delta_3309-delta_2297, the integral Gram lemma also gives
+
+    ------------------------------------------------------------
+    ||P_(phi^perp)h||_W^2 >= 1/||phi||_W^2.
+    ------------------------------------------------------------
+
+These are exact symbolic lower bounds. A numerical evaluation of
+||phi||_W^2 is not required for qualitative positivity.
+
+ENDPOINTS:
+    BX-OS18-AO — MODULAR_PACKET_RANK_TO_REAL_BRANDT_GRAM_GAP.
+    BX-OS18-AP — GROSS_POINT_PACKET_PROJECTED_GRAM_INTEGRAL_LOWER_BOUND.
+    BX-OS18-AQ — CONDUCTOR49_GROSS_POINT_EXACT_RANK_THREE_CERTIFICATE.
+
+CORRECTION:
+    The earlier Section 46 finite-search status is superseded by the
+    exact minor in Section 49. The finite rank-three certificate is
+    closed on paper; no new script execution is claimed.
+
+======================================================================
+4. HECKE-POLYNOMIAL PROJECTOR AND THE ANCHORED GROSS PAIR
+======================================================================
+
+Let R_B be the finite Brandt residual operator and
+
+    G_B=R_B^*R_B,
+    ker(G_B)=E=C phi_E.
+
+Since G_B is finite-dimensional, self-adjoint and rational, its
+minimal polynomial has the form
+
+    m_G(t)=t q_G(t),  q_G(0)!=0.
+
+Define
+
+    P_E=q_G(G_B)/q_G(0),
+    P_perp=I-P_E.
+
+Then P_E is the exact orthogonal projection onto E, and P_perp
+projects onto E^perp. Both are rational polynomials in G_B, hence
+belong to the rational algebra generated by the declared Hecke
+correspondences.
+
+Use the recorded Gross vertices
+
+    x=3309, y=2297, z=6256,
+
+and define
+
+    a=P_E delta_z,
+    h=delta_x-delta_y,
+    v=P_perp h,
+    g_+=a+v,
+    g_-=a-v.
+
+Since phi(6256) is a nonzero integer, a!=0. The modular rank-three
+certificate shows h is not in E, so v!=0. Therefore
+
+    g_++g_-=2a=c phi_E, c!=0,
+
+and
+
+    R_Bg_+=R_Bv=R_Bh,
+    R_Bg_-=-R_Bv=-R_Bh.
+
+Thus
+
+    ------------------------------------------------------------
+    g_++g_-=c phi_E,
+    R_Bg_+=-R_Bg_-!=0.
+    ------------------------------------------------------------
+
+This is a target-independent, finite Hecke-generated anchored
+anti-symmetric pair.
+
+Let J:C^2->H_B have columns g_+,g_-. Put
+
+    A=||a||_W^2,
+    B=||v||_W^2.
+
+Because a and v are orthogonal,
+
+    J^*J=[[A+B,A-B],[A-B,A+B]],
+
+so
+
+    det(J^*J)=4AB>0.
+
+More quantitatively, w_6256>=4 and |phi(6256)|>=1 give
+
+    A=||P_E delta_6256||_W^2
+      >=16/||phi||_W^2.
+
+The integral projected-Gram bound gives
+
+    B=||P_perp(delta_3309-delta_2297)||_W^2
+      >=1/||phi||_W^2.
+
+Hence
+
+    ------------------------------------------------------------
+    det(J^*J)>=64/||phi||_W^4>0.
+    ------------------------------------------------------------
+
+The common denominator of q_G and the exact allowed Hecke-span
+convention remain part of the CAR03 bookkeeping. They do not
+affect the nonzero algebraic pair, but must be recorded before
+a source-lattice transfer is claimed.
+
+ENDPOINT:
+    BX-OS18-AU — HECKE_PROJECTED_GROSS_POINT_ANTISYMMETRIC_PAIR.
+
+======================================================================
+5. EXACT PLUS/SEED QUOTIENT — KG50
+======================================================================
+
+For P=Z_k+Z_j,
+
+    chi_P(p)=exp(2*pi*i Q_j(p)P),
+    chi_j(p)=exp(2*pi*i Q_j(p)Z_j).
+
+Pointwise,
+
+    ------------------------------------------------------------
+    chi_P(p) conjugate(chi_j(p))
+       =exp(2*pi*i Q_j(p)Z_k).
+    ------------------------------------------------------------
+
+This is an exact character identity for each prime p.
+
+It is formed before prime aggregation. It is not a quotient of
+aggregated Dirichlet series or logarithmic derivatives.
+
+The minimal two-coordinate frame is
+
+    v_P(p)=(chi_P(p),1)^T,
+    v_j(p)=(chi_j(p),1)^T.
+
+Then
+
+    det[v_P(p),v_j(p)]=chi_P(p)-chi_j(p),
+
+and
+
+    |det[v_P(p),v_j(p)]|^2
+       =|exp(2*pi*iQ_j(p)Z_k)-1|^2.
+
+This identity uses no RH, KGRH, PNT, or irrationality assumption.
+
+======================================================================
+6. INVERSE-KINGS FINITE-DIFFERENCE RECONSTRUCTION — KG49
+======================================================================
+
+Suppose theta(x,y) is a polynomial of bidegree at most (r_+,r_-).
+
+For s=1,...,r_++1 and t=1,...,r_-+1, define
+
+    w_s^+=(-1)^(s-1) binom(r_++1,s),
+    w_t^-=(-1)^(t-1) binom(r_-+1,t).
+
+Finite-difference interpolation gives the exact identity
+
+    ------------------------------------------------------------
+    theta(0,0)
+      =sum_(s=1)^(r_++1) sum_(t=1)^(r_-+1)
+           w_s^+ w_t^- theta(s,t).
+    ------------------------------------------------------------
+
+Exponentiating,
+
+    ------------------------------------------------------------
+    exp(2*pi*i theta(0,0))
+      =product_(s,t)
+          exp(2*pi*i theta(s,t))^(w_s^+w_t^-).
+    ------------------------------------------------------------
+
+All powers are integers. No logarithm branch and no fractional
+character root is introduced.
+
+The total absolute exponent weight is
+
+    sum_(s,t)|w_s^+w_t^-|
+      =(2^(r_++1)-1)(2^(r_-+1)-1).
+
+If the zero-code phase exponent is Q_j(p)P, this reconstructs
+chi_P(p) from code-sampled phase characters. Multiplication by
+the inverse seed phase then reconstructs exp(2*pi*iQ_j(p)Z_k).
+
+CONDITIONS FOR USING THIS IDENTITY:
+    - actual polynomiality and the bidegree bound;
+    - the same prime p at every code point;
+    - the same conductor L;
+    - the same prime weight and normalization;
+    - the zero-code exponent is exactly Q_j(p)P;
+    - the seed phase is available at the same p,L.
+
+The finite-difference identity is unconditional algebra. The
+existence of a KGRH/OZI receiver satisfying these conditions is
+not established by the identity.
+
+ENDPOINT:
+    BX-OS18-AY — INVERSE_KINGS_PHASE_JET_TO_BRANDT_GRAM
+    (conditional algebraic composition; provider hypotheses explicit).
+
+======================================================================
+7. EXACT BRANDT PHASE-PAIR GRAM AND OZI VARIANCE
+======================================================================
+
+For any injective linear map J:C^2->H_B and v,w in C^2,
+
+    det Gram(Jv,Jw)=det(J^*J)|det[v,w]|^2.
+
+Apply this to the fixed Gross/Brandt embedding and the KG50 frame:
+
+    ------------------------------------------------------------
+    det Gram(Jv_P(p),Jv_j(p))
+       =det(J^*J)|exp(2*pi*iQ_j(p)Z_k)-1|^2.
+    ------------------------------------------------------------
+
+This is the exact pointwise Brandt exterior-square identity.
+
+For a finite prime sample with normalized weights w_p>=0,
+sum_p w_p=1, put
+
+    gamma_p=exp(2*pi*iQ_j(p)Z_k),
+    m=sum_p w_p gamma_p,
+
+    Delta=sum_p w_p |gamma_p-1|^2,
+    Gamma=1-|m|^2.
+
+Then exactly
+
+    ------------------------------------------------------------
+    Delta=2(1-Re m)
+         =Gamma+|1-m|^2
+         >=Gamma.
+    ------------------------------------------------------------
+
+The prime-resolved exterior-square vector
+
+    B^(2)=(sqrt(w_p) Jv_P(p) wedge Jv_j(p))_p
+
+satisfies
+
+    ------------------------------------------------------------
+    ||B^(2)||^2=det(J^*J) Delta
+                >=det(J^*J) Gamma.
+    ------------------------------------------------------------
+
+This is an exact finite-sample identity and a candidate realization
+of the OZI second-order energy.
+
+It is NOT yet the frozen OZI H_2 source theorem. The exact source
+inclusion, frequency, conductor, prime weights and normalization
+remain OS07 / KG53-AGG obligations.
+
+======================================================================
+8. MATCHED-ANCHOR DENOMINATOR ARITHMETIC
+======================================================================
+
+Suppose a successful GP/KINGS matched-anchor certificate gives
+
+    ell_n=A_n-Q_k(p_n)Z_k,
+
+with the two-sided finite estimate
+
+    (7/32)4^(-n)<|ell_n|<(25/32)4^(-n).
+
+The general case permits rational A_n. Let q_n be a positive
+integer clearing A_n and Q_k(p_n), so
+
+    q_n A_n in Z,
+    q_n Q_k(p_n) in Z.
+
+Assume the denominator-cost condition
+
+    q_n 4^(-n)->0
+
+along an unbounded sequence of successful depths.
+
+The q_n-scaled adjacent-degree phases have quotient
+
+    exp(2*pi*i q_n Q_k(p_n)Z_k)
+       =exp(-2*pi*i q_n ell_n).
+
+For sufficiently large n, |q_n ell_n|<=1/2. The elementary sine
+bounds yield
+
+    ------------------------------------------------------------
+    (7/8)q_n4^(-n)
+       < |exp(-2*pi*i q_n ell_n)-1|
+       < (25*pi/16)q_n4^(-n).
+    ------------------------------------------------------------
+
+Now suppose Z_k=a/b in lowest terms. Then
+
+    b q_n ell_n
+       =b q_n A_n-a q_n Q_k(p_n)
+
+is an integer. It is nonzero because ell_n!=0, and its absolute
+value tends to zero because q_n4^(-n)->0. This is impossible.
+
+Therefore the exact arithmetic criterion is:
+
+    ------------------------------------------------------------
+    GP07 two-sided gap
+      + unbounded successful depths
+      + q_n4^(-n)->0
+      => Z_k is irrational.
+    ------------------------------------------------------------
+
+The finite gap and the denominator contradiction are arithmetic.
+The existence of unbounded successful depths is the separate
+cofinality obligation GP10 (WX). The integer-coefficient case is
+the special case q_n=1.
+
+ENDPOINTS:
+    BX-OS18-AV — GP_KINGS_MATCHED_ANCHOR_TO_BRANDT_RESIDUAL_GAP
+      (conditional on GP07 and its coefficient ledger);
+    BX-OS18-AX — DENOMINATOR_CLEARED_MATCHED_ANCHOR_PHASE_BRANDT_TRANSFER
+      (conditional on GP07 and q_n4^(-n)->0).
+
+======================================================================
+9. FACTORIAL-CONDUCTOR DIVISIBILITY COLLAPSE
+======================================================================
+
+Let L_n=n!. If
+
+    Z_k=a/q
+
+in lowest terms and n>=q, then q|L_n.
+
+For every prime p congruent to 1 modulo L_n,
+
+    q | (p-1) | Q_j(p),
+
+so
+
+    ------------------------------------------------------------
+    exp(2*pi*iQ_j(p)Z_k)=1.
+    ------------------------------------------------------------
+
+Therefore, for every nonempty finite prime sample on that
+progression,
+
+    Gamma_(k,j,L_n,X)=0,
+    Delta_(k,j,L_n,X)=0,
+    B_(k,j,L_n,X)^(2)=0.
+
+This is a purely arithmetic pointwise collapse. It requires no
+PNT and no KGRH.
+
+Its use in an irrationality proof requires a separate positive
+phase-Gram or residual lower bound on an unbounded factorial
+conductor family. Such a provider is not supplied by divisibility
+alone.
+
+======================================================================
+10. CONDITIONAL QUOTIENT-MODE KGRH CONTRADICTION
+======================================================================
+
+For fixed k<j and L=n!, define initially for Re(s)>1
+
+    Z_(k,j,L)^quot(s)
+      =exp( phi(L) *
+          sum_(p prime, p=1 mod L)
+             p^(-s) exp(2*pi*iQ_j(p)Z_k) ).
+
+Admit the explicitly scoped conjectural input
+
+    CX-KGRH-QUOTIENT-MODE(k,j):
+
+      for every n>=1, Z_(k,j,n!)^quot(s) has a holomorphic
+      zero-free continuation to Re(s)>1/2.
+
+If Z_k=a/q is rational, choose n>=q. The phase is then one
+throughout p=1 mod n!, and the exponent reduces to
+
+    phi(n!) sum_(p=1 mod n!) p^(-s).
+
+For this fixed modulus, PNT in arithmetic progressions gives,
+as real s decreases to 1,
+
+    sum_(p=1 mod n!) p^(-s)
+      ~ (1/phi(n!)) log(1/(s-1)).
+
+Hence
+
+    Z_(k,j,n!)^quot(s)->+infinity
+
+as s decreases to 1. This contradicts holomorphy at s=1.
+
+Therefore
+
+    ------------------------------------------------------------
+    CX-KGRH-QUOTIENT-MODE(k,j)
+       => zeta(2k+1) is irrational.
+    ------------------------------------------------------------
+
+Classification:
+    - the pointwise quotient and rational-conductor collapse are
+      exact arithmetic;
+    - the PNT-AP divergence is an established analytic theorem;
+    - the zero-free continuation is the explicit CX assumption.
+
+This CX is stronger than separate zero-free assertions for
+chi_P and chi_j. It is not silently inferred from ordinary
+seed KGRH, universal Dedekind RH, or separate PLUS/seed KGRH.
+
+Endpoint:
+    BX-OS18-AR — QUOTIENT_MODE_KGRH_IMPLIES_ODD_ZETA_IRRATIONALITY
+    (paper-closed conditional implication; Lean pending).
+
+======================================================================
+11. RANK-TWO DETERMINANT-LINE / CAR ARITHMETIC
+======================================================================
+
+For an actual 2x2 integer coefficient map A, the induced action
+on the determinant line is multiplication by det(A).
+
+If A is integral unimodular,
+
+    det(A)=+/-1,
+
+so the rank-two lattice determinant line and Smith index are
+preserved exactly.
+
+For a general rational or integral map, record
+
+    kappa=det(A)
+
+and every denominator-clearing factor. In declared rank-two
+coordinates,
+
+    det Gram(Ax,Ay)=|kappa|^2 det Gram(x,y).
+
+The lattice determinant factor, metric operator norm, and
+conductor-localization factor are distinct quantities and must
+not be conflated.
+
+Smith invariance alone does not prove positivity of a real Gram
+determinant. The real/complex inner-product compatibility must
+be proved separately.
+
+The generic rank-two identity is paper-closed; the actual CAR03
+spectralization map and its exact denominator ledger remain WX.
+
+======================================================================
+12. ARITHMETIC ENDPOINT INDEX
+======================================================================
+
+EXACT / AX-TIERABLE ALGEBRA:
+    KG49 — inverse finite-difference character reconstruction,
+            under the explicit polynomiality and common-indexing
+            hypotheses.
+    KG50 — pointwise PLUS/seed quotient identity.
+    Modular rank -> Q-linear independence.
+    Integral positive Gram -> integer determinant lower bound.
+    Schur-complement projected Gram formula.
+    Hecke minimal-polynomial spectral projector.
+    Rank-two exterior-square determinant identity.
+    Factorial-conductor phase collapse under rationality.
+    Denominator-cleared nonzero-integer contradiction.
+
+PAPER-CLOSED BX — LEAN PENDING:
+    BX-OS18-AO — modular rank to real Brandt Gram gap.
+    BX-OS18-AP — Gross-point projected Gram formula.
+    BX-OS18-AQ — exact conductor-49 rank-three minor.
+    BX-OS18-AU — Hecke-projected anchored anti-symmetric pair.
+    BX-OS18-AV — matched-anchor phase gap to Brandt residual gap.
+    BX-OS18-AW — KG50 phase-pair Brandt Gram identity.
+    BX-OS18-AX — denominator-cleared matched-anchor phase transfer.
+    BX-OS18-AY — inverse-KINGS phase jet to Brandt Gram.
+    BX-OS18-AR — quotient-mode KGRH conditional irrationality
+                  implication.
+
+OPEN WX — NOT ARITHMETICALLY CLOSED:
+    GP10:
+      unbounded successful matched-anchor depths for each fixed k;
+    GPQ11:
+      actual target-independent uniformly bounded
+      phase-to-Brandt intertwiner;
+    CAR03:
+      actual rank-two determinant-line / denominator transfer;
+    KG52:
+      actual PLUS-side phase provider at the seed frequency;
+    KG53-AGG:
+      prime-resolved analytic aggregation transfer;
+    KG55.1-.5:
+      actual code polynomiality, common indexing, analytic
+      transfer, exponent-height and denominator-cost bounds;
+    OS07:
+      exact identification with the frozen OZI H_2 source.
+
+EXPLICIT CX:
+    CX-KGRH-QUOTIENT-MODE(k,j):
+      holomorphic zero-free continuation of the exact quotient
+      Euler exponential for every factorial progression modulus;
+    CX-KGRH-PLUS-SEED-PAIR-TRANSVERSALITY(k,j):
+      positive cofinal lower bound for the prime-resolved
+      PLUS/seed exterior-square phase energy.
+
+The second CX is target-strength: rationality forces the relevant
+phase Gram to vanish at all sufficiently large factorial moduli.
+Neither CX is inferred from ordinary seed KGRH or universal
+Dedekind RH.
+
+======================================================================
+13. WHAT THESE RESULTS DO NOT ESTABLISH
+======================================================================
+
+They do not establish:
+    - unconditional irrationality of every zeta(2k+1);
+    - transcendence of any zeta(2k+1);
+    - unbounded successful GP/KINGS matched-anchor depths;
+    - the actual GPQ11 prime-phase to Brandt intertwiner;
+    - the exact CAR03 source-lattice transfer;
+    - the analytic KG52/KG53 phase provider;
+    - the frozen OZI H_2 source identification;
+    - any native Lean verification or final certification.
+
+The finite Brandt certificate and exact arithmetic identities
+are genuine paper-level results. The global irrationality theorem
+still requires one of the explicitly listed cofinal analytic
+providers or the separate admitted KGRH route.
+
+======================================================================
+14. SOURCE MAP
+======================================================================
+
+This arithmetic extraction is based on the consolidated B-Tier
+dossier sections:
+
+    Section 43 — GP / CAR / Royal / KGRH / OZI rank-two bridge;
+    Section 46 — modular packet rank to real Gram theorem;
+    Section 49 — exact conductor-49 rank-three certificate;
+    Section 50 — conditional quotient-mode KGRH contradiction;
+    Section 54 — Hecke-projected Gross pair and matched anchor;
+    Section 57 — KG50 phase-pair Gram, KG49 inverse KINGS,
+                 denominator-cleared transfer and OZI energy;
+    Section 60 — minimal phase frame and height/denominator ledger.
+
+The older Section 46 GPQ13 search status is superseded by the
+exact Section 49 certificate. The later exact certificate is
+the controlling status.
+
+EVIDENCE:
+    B-Tier paper derivation / exact source-value readback.
+    Native Lean passes for this arithmetic extraction: 0.
+    Final certification: NOT CLAIMED.
+    A-Tierability ready: NO.
+
+Remaining WX endpoints: 9
+======================================================================
