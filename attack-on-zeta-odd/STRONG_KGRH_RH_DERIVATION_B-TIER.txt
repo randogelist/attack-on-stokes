@@ -1,10 +1,10 @@
 STRONG KGRH FROM EXISTING RH-TYPE ADMISSIONS
 B-TIER RESEARCH DOSSIER
-Version: 1.4
+Version: 1.5
 Date: 2026-12-11
 Repository: randogelist/attack-on-stokes
 Branch: main
-Observed branch head before this file: 524bded2fa3bf8125cfe1d8b9e8c87ace14955f3
+Observed branch head before this update: 93db894410ed3e9eac00d4af3b0d4ef19adc1c3b
 
 ======================================================================
 0. TARGET AND EVIDENCE CONTRACT
@@ -532,6 +532,9 @@ BX:
         Lean verification pending.
   BX-03 Prime-discrepancy criterion -> Strong KGRH, paper-closed;
         Lean verification pending.
+  BX-04 COMMON_AHVR_MATRIX_MELLIN_REALIZATION, paper-closed
+        conditionally on CX-RH01/CX-AHVR01/CX-AHVRPNT01;
+        native Lean verification pending.
 
 ======================================================================
 9. A-TIER READINESS
@@ -540,10 +543,11 @@ BX:
 A-Tierability status for the full RH-derived Strong KGRH target:
   NOT READY.
 
-At the time of this initial register, the single mixed-direction
-obligation was called WX-01. Section 10.6--10.7 supersedes that
-single label with WX-01A and WX-01B. The missing work remains
-mathematical, not a Lean syntax or library issue.
+At the time of the initial register, the mixed-direction
+obligation was called WX-01. Sections 10.6A--10.7 now close its
+common matrix Mellin/AHVR realization as BX-04 and retain only
+WX-01B, the critical OZI boundary receiver. The remaining work
+is mathematical, not a Lean syntax or library issue.
 
 A-Tier may be started for the conditional transfer theorem
   Universal Dedekind RH + CT(k,L) -> Strong KGRH(k,L)
@@ -554,7 +558,7 @@ admissions.
 No KGRH RH-derivation Lean target is created or claimed in this
 B-Tier batch. No native worker is assigned.
 
-Historical WX count at v1.0: 1; superseded by the current §10.7 register.
+Historical WX count at v1.0: 1; the current §10.7 register has one active WX.
 
 ======================================================================
 10. GAUSS-VECTOR MATRIX MEASURE AND OZI CRITICAL-RECEIVER ROUTE
@@ -908,55 +912,252 @@ OZI additive Fourier shells <-> the exact AHVRPNT multiplicative
 Gauss vector. It does NOT yet construct the map from those
 shells into the OZI second-order critical receiver H_2.
 
-10.6. Two explicit WX sub-endpoints
+10.6A. COMMON AHVR MATRIX MELLIN REALIZATION — BX-04
 
-WX-01A  AHVRPNT_MATRIX_HERGLotz_LIFT
+Fix k>=1, L>=2, and a prime q>max(L,3k) with q not dividing L.
+Put m=qL and G_m=(Z/mZ)^*. Let Xhat_m be the full character
+group modulo m. Define on G_m
 
-  Assemble the quotient-character AHVRPNT reconstructions into
-  one common positive matrix-valued zero-resolvent. Prove that
-  its Gauss/trivial cross-channel is the same cross-measure
-  constructed in 10.3, including principal, imprimitive,
-  archimedean and prime-power corrections. The result must
-  preserve the uniform Gauss-direction mass bound as q varies.
+  f_(q,a,L)(u)
+    =phi(L) 1_(u==1 mod L) exp(2*pi*i*a*Q_k(u)/q),
 
-  CORRECTION / non-implication:
-    Do not define the proposed positive matrix zero measure merely
-    by putting the scalar zero-counting measures of
-    L(s,chi_i conjugate(chi_j)) into its (i,j) entries and assuming
-    the resulting matrix is positive. Each scalar measure is
-    positive, but the matrix of quotient-character measures is
-    not known to be positive semidefinite. The existing AHVR
-    CharacterWitnesses are separate characterwise realizations;
-    their direct sum gives no cross-character inner products and
-    incurs the sqrt(phi(q)) loss.
+and its multiplicative Fourier coefficients
 
-    The required object is a genuinely common AHVR realization
-    whose cross-channel is identified with the prime-side matrix
-    measure in 10.3. The positive prime-side moment measure is
-    already constructed; its identification with a positive
-    matrix-valued zero-resolvent is the open content of WX-01A.
+  beta_chi
+    =phi(m)^(-1) sum_(u in G_m)
+       f_(q,a,L)(u) conjugate(chi(u)).
+
+Then
+
+  f_(q,a,L)(u)=sum_(chi in Xhat_m) beta_chi chi(u),
+  sum_chi |beta_chi|^2=phi(L).
+
+Put g=conjugate(beta), and let e_0 be the trivial-character
+coordinate. Thus
+
+  g^*u_n=f_(q,a,L)(n),  u_n=(chi(n))_(chi in Xhat_m),
+
+and the principal coefficient is
+
+  beta_1
+    =phi(q)^(-1)sum_(u in G_q) exp(2*pi*i*a*Q_k(u)/q)
+    =r_(k,q)(a)=O_k(q^(-1/2))
+
+by the finite-field Weil bound.
+
+10.6A.1. One common Hilbert space and positive matrix measure
+
+Let
+
+  H_m=ell2(N),
+  T e_n=n^(-2)e_n,
+  B e_chi
+    =(sqrt(Lambda(n))*n^(-3/2)*conjugate(chi(n)))_(n>=1).
+
+Since
+
+  C_Lambda=sum_(n>=2)Lambda(n)n^(-3)<infinity,
+
+B is Hilbert-Schmidt for each fixed m. Define the positive
+operator-valued measure
+
+  M_m^Lambda(E)=B^* 1_E(T) B.
+
+Equivalently,
+
+  M_m^Lambda
+    =sum_(n>=1)Lambda(n)n^(-3)u_nu_n^*delta_(n^(-2)).
+
+This is the same KH05 matrix-measure construction, now with
+von Mangoldt weights. It is a single common Hilbert-space
+realization; it is not a direct sum of unrelated CharacterWitness
+spaces.
+
+Its matrix Stieltjes transform
+
+  G_m(z)=B^*(T-zI)^(-1)B
+
+has positive semidefinite imaginary part for Im(z)>0. Its
+moments are
+
+  B^*T^rB
+    =[
+       sum_n Lambda(n)chi(n)conjugate(psi(n))n^(-(2r+3))
+      ]_(chi,psi).
+
+The Gauss/trivial cross-measure is
+
+  nu_(q,a,L)=g^*M_m^Lambda e_0.
+
+For every finite Borel partition (E_j), positivity and
+Cauchy-Schwarz give
+
+  sum_j |g^*M_m^Lambda(E_j)e_0|
+    <=sqrt((g^*M_m^Lambda([0,1])g)
+            (e_0^*M_m^Lambda([0,1])e_0))
+    <=phi(L) C_Lambda.
+
+Therefore
+
+  ||nu_(q,a,L)||_TV<=phi(L)C_Lambda,
+
+uniformly in q and a for fixed L. This is a genuine cross-channel
+bound, not an estimate obtained by summing separate character
+bounds.
+
+10.6A.2. Exact matrix Mellin identity
+
+For Re(s)>1 define B_s=T^((s-3)/4)B, columnwise. Each column
+is in H_m because
+
+  ||B_s e_chi||^2
+    =sum_n Lambda(n)|chi(n)|^2 n^(-Re(s))<infinity.
+
+The finite matrix
+
+  F_m(s)=B_(conjugate(s))^* B_s
+        =B^*T^((s-3)/2)B
+
+has entries
+
+  F_m(s)_(chi,psi)
+    =sum_(n>=1,(n,m)=1)
+       Lambda(n)chi(n)conjugate(psi(n))n^(-s)
+    =-L'/L(s,chi conjugate(psi)).
+
+The equality is the ordinary logarithmic-derivative Euler
+identity on Re(s)>1, with each character regarded as an
+imprimitive character modulo m.
+
+Its selected cross-channel is exactly
+
+  g^*F_m(s)e_0
+    =sum_(n>=1,(n,m)=1)
+       Lambda(n)f_(q,a,L)(n)n^(-s).
+
+Thus the common Hilbert-space representation reproduces the
+rational additive phase and the progression selector simultaneously.
+For Re(s)>=1+delta, Cauchy-Schwarz in H_m gives
+
+  |g^*F_m(s)e_0|
+    <=phi(L)sum_n Lambda(n)n^(-Re(s))
+    <=phi(L)sum_n Lambda(n)n^(-(1+delta)),
+
+uniformly in q and a. This is a common-space bound on the
+absolute-convergence half-plane only.
+
+The same fractional Mellin transform is
+
+  integral_0^1 t^((s-3)/2)dnu_(q,a,L)(t)
+    =g^*F_m(s)e_0.
+
+10.6A.3. AHVR entrywise continuation and the matrix pole
+
+For each pair (chi,psi), the quotient chi conjugate(psi)
+induces a primitive Dirichlet character of conductor dividing m.
+The existing FULL_AHVR / AHVRPNT inputs supply its scalar
+CharacterWitness, Poisson/zero-resolvent readout, and prime-power
+reconstruction. Universal Dedekind RH supplies the zero-location
+needed for holomorphy on Omega. The finitely many imprimitive
+Euler factors are holomorphic and zero-free for Re(s)>0.
+
+Since Xhat_m is finite for fixed m, these scalar continuations
+assemble entrywise into one matrix-valued holomorphic continuation
+of F_m(s)-I/(s-1) to Omega. The residue matrix is I because
+chi conjugate(psi) is principal exactly when chi=psi.
+
+The selected cross-channel therefore has principal residue
+
+  g^*I e_0=conjugate(g_0)=beta_1=r_(k,q)(a).
+
+This is exactly the principal coefficient already identified by
+the finite Fourier expansion and Weil bound.
+
+CORRECTION — positivity is on the prime side, not automatically
+on the zero side. The matrix M_m^Lambda and its Stieltjes transform
+G_m are positive/Herglotz. The entrywise AHVR continuation F_m(s)
+is a matrix of zero-resolvent readouts, but it is NOT asserted to
+remain positive semidefinite on Omega, nor is the matrix of
+quotient-character zero-counting measures asserted positive.
+This avoids the invalid step of assembling positive scalar zero
+measures into an automatically positive matrix.
+
+10.6A.4. Prime-only KINGS correction
+
+The matrix Mellin series includes all von Mangoldt prime powers
+n=p^r with n==1 mod L and p not equal to q. The KINGS target
+contains only primes p==1 mod L. Their difference is
+
+  P_(q,a,L)(s)
+    =phi(L)sum_(p prime,p!=q)
+       sum_(r>=2, p^r==1 mod L)
+         (log p)exp(2*pi*i*a*Q_k(p^r)/q)p^(-rs).
+
+This is holomorphic and locally uniformly bounded on Re(s)>1/2,
+uniformly in q,a, since
+
+  |P_(q,a,L)(s)|
+    <=phi(L)sum_p sum_(r>=2)(log p)p^(-r*Re(s)).
+
+The omitted prime p=q contributes only when q==1 mod L:
+
+  E_(q,a,L)(s)
+    =1_(q==1 mod L)phi(L)(log q)
+       exp(2*pi*i*a*Q_k(q)/q)q^(-s),
+
+which tends to zero locally uniformly on Omega as q tends to
+infinity through primes. Consequently the centered KINGS
+logarithmic derivative is exactly the selected matrix cross
+channel, minus P_(q,a,L), plus E_(q,a,L), and minus its
+principal pole beta_1/(s-1).
+
+The correction terms are source-explicit and uniformly harmless
+on compact subsets of Omega. No uniform bound for the centered
+cross channel itself on 1/2<Re(s)<=1 is obtained here.
+
+10.6A.5. Closure status
+
+This closes the common prime-side Hilbert space, the positive
+matrix measure, the exact fractional Mellin matrix, the AHVR
+entrywise zero-resolvent continuation, the selected Gauss/trivial
+cross-channel, its principal residue, and the prime-only correction.
+
+It does NOT construct a positive matrix-valued zero measure.
+It does NOT provide the critical-half-plane uniform bound.
+It does NOT close Strong KGRH.
+
+BX-04  COMMON_AHVR_MATRIX_MELLIN_REALIZATION:
+  paper-closed conditionally on CX-RH01, CX-AHVR01 and
+  CX-AHVRPNT01; native Lean verification pending.
+
+10.7. Remaining WX endpoint
 
 WX-01B  OZI_CRITICAL_MELLIN_BOUNDARY_RECEIVER
 
-  Use the finite additive/multiplicative Gauss intertwiner in
-  §10.5A to map the OZI divisor-shell coordinates into the
-  multiplicative Gauss vector. Then construct the remaining
-  exact source-space map J_(q,a,L) into the frozen second-order
-  Ramanujan shell space H_2 and prove that the critical receiver
-  W^*R^*RW controls the centered fractional Mellin functional
-  uniformly on compact subsets of Omega.
+  Starting from the now-closed common matrix Mellin realization,
+  construct the exact source-space map J_(q,a,L) into the frozen
+  second-order Ramanujan shell space H_2 and prove that the
+  critical receiver W^*R^*RW controls the centered fractional
+  Mellin functional uniformly on compact subsets of Omega.
 
-  The required bound is directional; a full operator-norm
-  estimate is unnecessary.
+  Equivalently, prove for every relatively compact U subset Omega
 
-Together WX-01A and WX-01B imply CT(k,L), and therefore
+    sup_j integral_U
+      |g_j^*(F_(m_j)(s)-I/(s-1))e_0
+         -P_(q_j,a_j,L)(s)+E_(q_j,a_j,L)(s)|^2 dA(s)
+      <infinity,
 
-  AX_UNIVERSAL_DEDEKIND_RH + WX-01A + WX-01B
+  with the exact KINGS phase normalization and all local
+  corrections retained. A full operator-norm estimate is
+  unnecessary; only the selected Gauss/trivial direction is
+  required.
+
+Then
+
+  AX_UNIVERSAL_DEDEKIND_RH + BX-04 + WX-01B
     ==> KGRH_STRONG(k,L).
 
-No new conjectural input is introduced. Neither WX sub-endpoint
-is claimed closed by the finite Fourier or positive-measure
-identities alone.
+No new conjectural input is introduced.
 
 10.7. Revised endpoint register
 
@@ -967,13 +1168,16 @@ New paper-closed AX:
   AX-11 KINGS_NEG_FDSP2_PHASE_AND_OZI_PARSEVAL_IDENTITIES.
   AX-12 ADDITIVE_MULTIPLICATIVE_GAUSS_INTERTWINER.
 
+Closed as BX:
+  BX-04 COMMON_AHVR_MATRIX_MELLIN_REALIZATION.
+
 Active WX:
-  WX-01A AHVRPNT_MATRIX_HERGLotz_LIFT.
   WX-01B OZI_CRITICAL_MELLIN_BOUNDARY_RECEIVER.
 
-The former single WX-01 is split into these two separately
-auditable mathematical obligations. The total active WX count
-is now 2.
+The common prime-side matrix measure, its Hilbert-space realization,
+its AHVR entrywise analytic continuation and its exact Gauss/trivial
+cross-channel are paper-closed conditionally. Positivity is not
+claimed for the zero-side matrix after analytic continuation.
 
 A-Tierability for full RH-derived Strong KGRH remains NOT READY.
 The direct one-CX factorial-KGRH irrationality theorem remains
@@ -982,4 +1186,4 @@ separate and is not used as an input here.
 No Lean execution, worker assignment, kernel verification,
 final certification, database admission or publication is claimed.
 
-Remaining WX endpoints: 2
+Remaining WX endpoints: 1
