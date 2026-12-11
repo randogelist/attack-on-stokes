@@ -13,11 +13,18 @@ CI contract observed:
   randogelist/test/main/CI_WORKFLOW.md
 Date: 2026-12-11
 
-TIER: B-Tier, on-paper conditional derivation.
+TIER: B-Tier, on-paper conditional derivation; selected route is A-Tierable.
 CLASSIFICATION: AX / WX / CX / BX; canonical index in Section 0A and Section 15.
-SOURCE STATUS: prepared text; no Lean source or compilation is claimed.
-EVIDENCE: no worker assignment, no compile request, no native work pass,
-          no final certification, no database admission, no publication.
+SOURCE STATUS:
+  An alternate mixed-HVR Lean source exists under attack-on-zeta/.
+  The canonical CX03/KGRH-only route has not yet been encoded in Lean.
+EVIDENCE:
+  Alternate HVR request odd-zeta-serious-f242c1dc-e07-r1 is recorded
+  against source commit f242c1dcf337d1a5a6624fd1a0045392bb1d1db7,
+  assigned to leaner-e-07; observed state SUBMITTED only.
+  QUEUED/RUNNING/FINISHED and kernel audit are UNKNOWN.
+  No native work pass, final certification, database admission, or
+  publication is claimed for either route.
 PROJECT GOAL: MMSM_ALL_DIMENSIONS_BOTH_DOMAINS remains unchanged.
 
 0A. AX / WX / CX / BX CLASSIFICATION
@@ -1026,8 +1033,17 @@ AX02  AHVRPNT_CHARACTERWISE_ADAPTER
     Characterwise estimates do not by themselves control the nonlinear
     polynomial KINGS phase.
 
-WX — MORE WORK, CREDIBLE PROJECT ROUTE
---------------------------------------
+OPTIONAL WX — NON-BLOCKING CROSS-BRANCH WORK
+--------------------------------------------
+
+SCOPE CORRECTION:
+The frozen theorem is exactly the factorial-modulus KINGS/GP implication
+in Section 2. Its selected conditional dependency chain is
+CX03 -> BX10 -> BX01. WX01-WX04 are separate dyadic-HVR, GP/UPSF,
+FDSP2, and Royal integration branches; none is a prerequisite of that
+chain. They remain open and are retained below, but are non-blocking and
+are not counted as active WX endpoints for the frozen theorem.
+
 
 WX01  AHVR_QQRH_GP_DYADIC_GAUSS_HVR_TOWER
 
@@ -2074,17 +2090,17 @@ PROMOTED TO BX:
     (Section 21);
   * all-odd Jensen/HVR packet conditional receiver (Theorem 22.1).
 
-STILL WX01:
+OPTIONAL WX01 (non-blocking for the frozen theorem):
   Construct the coherent cross-character HVR/GP packet on the full
   2-power cyclotomic tower, with the exact scalar Gauss-vector readout
   and subexponential row variation. The separate CharacterWitness
   structures and their individual bounds are insufficient.
 
-STILL WX02:
+OPTIONAL WX02 (non-blocking for the frozen theorem):
   Identify the GP prime-frame Gram kernel with the actual OZI_UPSF
   second-order receiver kernel.
 
-STILL WX03:
+OPTIONAL WX03 (non-blocking for the frozen theorem):
   Construct the exact KINGS NEG/FDSP2 phase-packet embedding into the
   frozen OZI_UPSF master analysis operator.
 
@@ -2443,7 +2459,7 @@ Candidate source routes:
     coordinates identify the Gauss-direction Gram.
 
 No such common-space identity has yet been recovered from the current
-project sources. This is the exact remaining WX01 edge.
+project sources. This is the exact remaining optional WX01 edge.
 
 ======================================================================
 
@@ -2462,21 +2478,21 @@ PROMOTED TO BX:
   * exact Gauss-direction Gram compression and the sqrt(phi(2^P))
     loss from individual characterwise bounds.
 
-STILL WX01:
+OPTIONAL WX01 (non-blocking for the frozen theorem):
   Construct the coherent cross-character HVR/GP packet on the full
   2-power cyclotomic tower, with the exact scalar Gauss-vector readout
   and subexponential row variation. The separate CharacterWitness
   structures and their individual bounds are insufficient.
 
-STILL WX02:
+OPTIONAL WX02 (non-blocking for the frozen theorem):
   Identify the GP prime-frame Gram kernel with the actual OZI_UPSF
   second-order receiver kernel.
 
-STILL WX03:
+OPTIONAL WX03 (non-blocking for the frozen theorem):
   Construct the exact KINGS NEG/FDSP2 phase-packet embedding into the
   frozen OZI_UPSF master analysis operator.
 
-STILL WX04 (optional cross-branch endpoint):
+OPTIONAL WX04 (non-blocking for the frozen theorem) (optional cross-branch endpoint):
   Construct the Royal zero-phase to KINGS prime-pair intertwiner.
   Its direct collapse orientation is opposite to the irrationality
   Fourier endpoint; it is not required for the dyadic Gauss-vector
@@ -2891,7 +2907,7 @@ sign convention that may be silently changed.
     Status: open. The direct phase-collapse orientation gives the
     opposite endpoint and therefore does not close WX01.
 
-  WX01 remains open:
+  Optional WX01 remains open as a separate branch:
     an independent derivation of maximal prime-pair phase dispersion
     from allowed project inputs, without assuming odd-zeta irrationality
     or the target-equivalent Fourier receiver limit.
@@ -3091,7 +3107,7 @@ Classification:
 
 
 ======================================================================
-31. CONDITIONAL A-TIER FORMALIZATION — EXISTING MIXED-HVR RECEIVER
+31. ALTERNATE CONDITIONAL A-TIER FORMALIZATION — MIXED-HVR RECEIVER
 ======================================================================
 
 A separate conditional formalization target has been prepared under
@@ -3198,5 +3214,195 @@ The conditional A-Tier source candidate has been submitted for a native
 work check. It becomes a conditional-formal-closure only after a FINISHED
 worker result and kernel audit are received for the exact target, source
 revision, explicit CX inputs, and pinned environment.
+
+======================================================================
+
+
+======================================================================
+32. CROSS-BRANCH UPDATE — MONTGOMERY MZ-11 / MZ-12
+======================================================================
+
+Source inspected:
+  attack-on-zeta/calibration/MONTGOMERY_ODD_ZETA_IDENTITIES_B-TIER.txt
+  source commit e4fd1b9cadf2d06b30bfb7440b23ca931783d866.
+
+32.1. Scope
+
+MZ-11 and MZ-12 add upstream ways to study the strong KGRH input and
+a thinner conductor family for the arithmetic exclusion. They do not
+alter the frozen theorem, its CX03 definition, or the direct proof in
+Sections 2 and 16.
+
+The active direct theorem continues to use only:
+
+  CX03 KGRH_STRONG_COFINAL
+    -> BX10 KGRH_STRONG_TO_WEAK
+    -> BX01 FACTORIAL_MODULUS_ODD_ZETA_EXCLUSION.
+
+No 2RH-to-KGRH implication is silently assumed here.
+
+32.2. MZ-11 — three sufficient upstream routes to strong KGRH
+
+A. Cyclotomic RH plus KINGS_VERTICAL_COMPACTNESS
+
+For fixed k,L, let F_L = Q(mu_L) and omega_p = e(z_k Q_k(p)).
+The additional input asks for one sequence t_n -> infinity such that
+
+  p^(-i t_n) -> omega_p for every prime p,
+
+and, for every compact C in Re(s)>1/2,
+
+  limsup_n sup_{s in C} |zeta_{F_L}(s+i t_n)| < infinity.
+
+Kronecker simultaneous approximation supplies the phase limits,
+after a diagonal selection over the countable primes. The joint local
+boundedness along that selected sequence is the unresolved part.
+
+Universal Dedekind RH supplies zero-freeness of the translated
+Dedekind zeta functions on compact subsets of Re(s)>1/2. The Euler
+product comparison gives a holomorphic zero-free correction B(s);
+Montel and Hurwitz then transfer the limit to K_(k,L)(s)B(s), and
+division by B gives strong KGRH.
+
+Classification:
+  * Universal Dedekind RH is an explicit CX on the separate 2RH route.
+  * KINGS_VERTICAL_COMPACTNESS is an additional target-specific CX.
+  * The implication is not RH alone and is not used by the direct CX03
+    theorem.
+
+B. Moving rational conductors
+
+Choose primes q_n -> infinity and nonzero residues a_n with
+a_n/q_n -> z_k. The finite-field Weil estimate gives the principal
+coefficient r_(q_n,a_n) = O_k(q_n^(-1/2)). Cyclotomic Dirichlet GRH
+makes the principal-subtracted functions holomorphic on Re(s)>1/2.
+A further compactness input CT(k,L), uniform on compact subsets for
+the actual centered functions, permits Montel convergence to the
+target logarithmic derivative and hence a zero-free K continuation.
+
+The missing input is the conductor-uniform compactness/directional
+bound. Individual characterwise estimates and positivity alone do
+not supply it.
+
+C. Actual prime-phase mean-square input
+
+Put
+  S(x;alpha) =
+    phi(L) * sum_{p<=x, p=1 mod L} (log p) e(alpha Q_k(p)).
+
+The sufficient arithmetic input
+  integral_1^infinity |S(x;z_k)|^2 x^(-2-delta) dx < infinity
+for every delta>0 gives holomorphic continuation of D_(k,L) to
+Re(s)>1/2 by Abel summation and Cauchy-Schwarz. The pointwise bound
+S(x;z_k)=O_(k,L,epsilon)(x^(1/2+epsilon)) implies this mean-square
+condition. Orthogonality proves the mean-square condition for
+Lebesgue-a.e. alpha, but does not select alpha=z_k.
+
+Classification:
+  * The target-specific compactness/mean-square conditions remain
+    conjectural alternatives for deriving CX03.
+  * None is part of the selected direct conditional theorem.
+  * The 2RH route remains separate: Artin-Schreier/Weil RH is
+    established, Universal Dedekind RH is the admitted RH input, and
+    the conductor-uniform GP/RR directional-energy bridge remains open.
+
+32.3. MZ-12 — thin conductor tower
+
+For each k>=1 set
+  d = 3k,
+  Q(x) = x^(d-1)(x-1),
+  B_k = rad(d(d-1)).
+
+For rational z=a/q in lowest terms, fixed-modulus PNT-AP gives the
+normalized real-axis residue of D_(k,L)(s;z) as the average of
+e(a Q(v)/q) over reduced residue classes v modulo lcm(q,L) satisfying
+v=1 mod L.
+
+Take L=B_k^t for arbitrarily large t. For every prime ell|B_k, choose
+t >= v_ell(q), so the local phase is 1. Also take B_k^t>q; this
+eventually holds and ensures no prime divisor of q can itself lie in
+the progression p=1 mod L. For ell not dividing B_k, ell is odd and
+the local factor is the normalized complete unit sum modulo ell^h,
+where ell^h exactly divides q.
+
+The local sums are nonzero:
+
+  * h=1: a vanishing sum of ell-th roots of unity would force the
+    associated integer polynomial to be divisible by Phi_ell.
+    Its value at 1 is ell-1, which is not divisible by ell.
+
+  * h>=2: Q'(x)=x^(d-2)(d*x-(d-1)) has the unique critical unit
+    r=(d-1)/d modulo ell^h, and Q''(r)=d*r^(d-2) is an ell-adic unit.
+    For h=2m, stationary-phase orthogonality leaves ell^m times a
+    unit phase. For h=2m+1, it leaves ell^m times a unit phase and
+    a nonzero quadratic Gauss sum.
+
+CRT therefore makes the full normalized residue nonzero for every
+sufficiently high level in the tower, even when q has prime factors
+outside B_k. A local holomorphic continuation of the logarithmic
+derivative at s=1 would force that residue to be zero. Thus local
+KINGS regularity, and a fortiori strong KGRH, on an unbounded
+B_k^t tower excludes rational z_k.
+
+For k=3, d=9 and B_3=rad(72)=6. Hence an unbounded family of
+strong-KGRH (or local log-derivative regularity) slices L=6^t
+suffices for zeta(7) irrationality.
+
+This is an alternative thin-family input, not a consequence of the
+factorial-family CX03 and not a replacement for the frozen definition.
+For universal odd zeta it gives the alternative family
+B_k^t separately for each k.
+
+Proposed classification:
+  CX03T  KGRH_STRONG_THIN_TOWER
+    For every k>=1, strong KGRH holds on an unbounded set of levels
+    L=B_k^t.
+
+  BX31  THIN_TOWER_RATIONAL_RESIDUE_NONVANISHING
+    The CRT/local Gauss-sum calculation above, together with fixed
+    modulus PNT-AP, proves that rational z_k gives a nonzero residue
+    on every sufficiently high tower level.
+
+  Status: on-paper derivation; Lean verification outstanding.
+  CX03T is an alternative sufficient input; it is not used in the
+  selected CX03 factorial route.
+
+======================================================================
+33. A-TIER ROUTE SELECTION AND EVIDENCE BOUNDARY
+======================================================================
+
+Selected theorem:
+  forall k>=1, Irrational(zeta(2k+1)).
+
+Selected explicit conjectural input:
+  CX03 KGRH_STRONG_COFINAL only.
+
+Selected proof chain:
+  CX03 -> BX10 -> BX01 -> universal odd-zeta irrationality.
+
+Classical fixed-modulus PNT-AP is the established analytic theorem
+behind BX03, not an additional conjectural input. No uniformity in L
+is used. The direct proof does not use CX01 classical RH, CX02
+AHVR/QQRH, Universal Dedekind RH, 2RH, RR/Herglotz, OZI, or
+Ball-Rivoal.
+
+The existing A-TIER-HANDOFF.txt and its request are an ALTERNATE
+mixed-HVR route with CX01/CX02/CX04/CX05 and BX30. They do not
+formalize CX03 and must not be used as evidence for the selected
+KGRH-only theorem. The existing request remains bound to its exact
+source commit and has observed state SUBMITTED only.
+
+A separate KGRH-specific Lean module is required. Its formal interface
+should expose the analytic logarithmic-derivative continuation supplied
+by strong KGRH, the exact phase-collapse identity, and the fixed-modulus
+PNT-AP Abelian residue. The public theorem must keep CX03 explicit;
+no global axiom, sorry, or hidden target-equivalent weak criterion is
+permitted.
+
+A-Tierability status:
+  READY for the selected CX03 conditional theorem.
+  This is not A-Tier verification and not a Lean work pass.
+  The KGRH-specific source and a matching native request are not yet
+  present. The old HVR request is a separate pending candidate.
 
 ======================================================================
