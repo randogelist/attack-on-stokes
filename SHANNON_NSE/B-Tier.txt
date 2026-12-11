@@ -1,6 +1,6 @@
 SHANNON_NSE | EXTENSIVE B-TIER DERIVATION
 ===============================================================================
-Version: 1.2.0
+Version: 1.3.0
 Date: 2026-12-11
 Branch: main
 Scope: unforced incompressible NSE on T^3, positive viscosity, smooth mean-zero
@@ -80,6 +80,20 @@ SN52  LOGARITHMIC_RANK_OBSTRUCTION                         ANALYTIC
 SN53  SUBLOGARITHMIC_INFORMATION_ADMISSION_EQUIVALENCE      EQUIV
 SN54  SINGLE_LIMIT_FIXED_LAW_SHANNON_CLASSIFIER             EQUIV
 SN55  REFINED_MASTER_INFORMATION_COST_OF_OBSTRUCTION       EQUIV
+SN56  EXACT_UPPER_BAND_SHANNON_INFORMATION                  EXACT
+SN57  EXACT_ANNULAR_NONLINEAR_RESIDUAL_LOCALIZATION          ANALYTIC
+SN58  CAUSAL_WEIGHTED_EDGE_CERTIFICATE                      RECEIVER
+SN59  TWO_SCALAR_SPECTRAL_EDGE_ADMISSION_EQUIVALENCE          EQUIV
+SN60  WEIGHTED_HIGHER_ENSTROPHY_AND_IMPROVED_RANK_BARRIER     ANALYTIC
+SN61  COMMON_H2_BUDGET_AND_WHOLE_TIME_FORWARD_COMPARISON     ANALYTIC
+SN62  REVERSE_COMPARISON_FROM_THE_REGULAR_CONTINUUM           ANALYTIC
+SN63  LOGARITHMIC_STABILITY_RADIUS_OF_THE_REGULAR_DOMAIN      ANALYTIC
+SN64  GGH_SHANNON_COMPACTIFIED_ADMISSION_GAUGE                EXACT
+SN65  UNIFORM_LIPSCHITZ_FINITE_RANK_INFORMATION_GAUGES         LIMIT
+SN66  UNIFORM_POLYNOMIAL_GAUGE_APPROXIMATION_ON_H2_BALLS       LIMIT
+SN67  FINITE_RANK_POSITIVITY_TEST_AND_ADMISSION_EXHAUSTION     EQUIV
+SN68  FIXED_LAW_SMOOTH_SINGLE_LIMIT_RECEIVER                  EQUIV
+SN69  REFINED_MASTER_COMPACTIFIED_INFORMATION_CLOSURE         EQUIV
 
 Dependency spine:
   SN01 -> SN02 -> SN03 -> SN04 -> SN05
@@ -103,6 +117,11 @@ Dependency spine:
   SN15 + SN47 -> SN49; SN48 + SN49 -> SN50 -> SN51.
   SN39 + SN51 -> SN52 -> SN53; SN31 + SN53 -> SN54.
   SN46 + SN51 + SN53 -> SN55.
+  SN05 + SN47 -> SN56 -> SN57 -> SN58 -> SN59.
+  SN49 + SN58 -> SN60 -> SN61; SN47 + SN49 -> SN62.
+  SN47 + SN18 -> SN63 -> SN64; SN39 + SN63 -> SN65.
+  SN61 + SN62 -> SN66; SN60 + SN39 -> SN67.
+  SN31 + SN66 -> SN68; SN55 + SN59 + SN60 + SN64 + SN67 -> SN69.
 
 Earlier discussion correspondence:
   GPE13-GPE17: SN09-SN12 (fixed-datum finiteness dilation).
@@ -1866,6 +1885,527 @@ Review / implementation boundary:
   No Lean/Lake/kernel run, explicit hashing, numerical validation,
   compiler submission, status polling, provider-pin adoption, or
   project-goal change has taken place.
+
+
+===============================================================================
+XII. REVISION 1.3: SPECTRAL-EDGE INFORMATION AND COMPACTIFIED CLOSURE
+===============================================================================
+
+SN56. EXACT_UPPER_BAND_SHANNON_INFORMATION
+-------------------------------------------------------------------------------
+Preserve SN01-SN55, including the physical datum, viscosity, equation,
+Galerkin cutoff and deterministic observation horizon T_*. For v=u_N on
+[0,T], write l=P_(|k|<=N/2)v and h=P_(N/2<|k|<=N)v. Define
+  Z_N(t)=(1/nu) integral_0^t ||v||_(3/2)^2 ds,
+  L_N(t)=(1/nu) integral_0^t ||h||_(3/2)^2 ds.
+For a!=0, the contribution to H_2(W|K) from the upper band is
+  s_(N,edge)(t)=sum_(N/2<|k|<=N) ell_k p_(N,t)(k),
+  L_N(t)=(kappa_0 H0/nu^2) s_(N,edge)(t).
+This is a probability-weighted contribution, not the entropy conditional
+on the upper-band event alone. Both cumulative information histories
+are nonnegative and nondecreasing in time, with 0<=L_N<=Z_N.
+All zero-data information is zero. No monotonicity in rank is assumed.
+
+SN57. EXACT_ANNULAR_NONLINEAR_RESIDUAL_LOCALIZATION
+-------------------------------------------------------------------------------
+The Fourier product support identity gives
+  (I-P_N)B(l,l)=0,
+  r_N=(I-P_N)B(v,v)=(I-P_N)[B(v,h)+B(h,l)].                (37)
+Indeed two frequency vectors of radius <=N/2 have sum of radius <=N.
+Differentiation and Leray projection preserve Fourier support.
+By Holder and Sobolev,
+  ||B(v,h)||_L2 <= ||v||_L6 ||grad h||_L3
+                 <= C||v||_1||h||_(3/2).
+For the other term, annular support permits the endpoint estimate
+  ||h||_Linfty <= [sum_(N/2<|k|<=N) kappa_k^(-3)]^(1/2)
+                  ||h||_(3/2).
+The sum is at most 216/kappa_0^3: there are at most
+(2N+1)^3<=27N^3 modes, each of weight at most (kappa_0 N/2)^(-3).
+This is an annular Cauchy-Schwarz bound, NOT a global embedding of
+H^(3/2) into L^infinity. Consequently
+  ||B(h,l)||_L2 <= C||h||_(3/2)||v||_1.
+For a fixed domain constant C_A>0 the full residual obeys
+  ||r_N(t)||_L2^2 <= C_A^2 ||v(t)||_1^2 ||h(t)||_(3/2)^2.   (38)
+The upper annulus of the exact Shannon information therefore measures
+the only retained modes capable of participating in cutoff leakage.
+It is not claimed that every edge interaction causes leakage.
+
+SN58. CAUSAL_WEIGHTED_EDGE_CERTIFICATE
+-------------------------------------------------------------------------------
+Retain the constants C_E,C_S,b_1=nu/(4C_S) from SN47 and set b=b_1^2/4.
+Let X(t)=||u(t)-v(t)||_1^2, D(t)=||A(u(t)-v(t))||_L2^2,
+d_N^2=||(I-P_N)a||_1^2, A_s=||a||_s^2.
+On the bootstrap region sqrt(X)<=b_1, equation (17) of SN47 gives
+  X' + (nu/2)D <= C_E Z_N' X + (2/nu)||r_N||_L2^2.
+Multiplying by the integrating factor exp(-C_E Z_N(t)) yields
+  e^(-C_E Z_N(t)) X(t)
+   + (nu/2) integral_0^t e^(-C_E Z_N(s)) D(s)ds
+    <= d_N^2 + (2/nu) integral_0^t e^(-C_E Z_N(s))
+                                        ||r_N(s)||_L2^2 ds.
+By (38) and SN15, ||v(s)||_1^2<=A_1 exp(C_1 Z_N(s)).
+Multiplication by exp(C_E Z_N(t)) and monotonicity of Z_N give
+  X(t)+(nu/2) integral_0^t D(s)ds <= U_N(t),               (39)
+where
+  U_N(T)=exp(C_E Z_N(T)) [
+    d_N^2+2 C_A^2 A_1 integral_0^T
+                exp((C_1-C_E)Z_N(s)) dL_N(s)].             (40)
+The Stieltjes integral means integration against the nonnegative
+density L_N'=||h||_(3/2)^2/nu. The right side is nondecreasing in T
+even when C_1<C_E, because the bracket is an increasing integral.
+
+If U_N(T)<b and T>=T_*(a), continuity excludes a first exit from
+sqrt(X)<=b_1. The H^1 bound prevents an actual finite maximal time
+at or before T, by SN15. SN37 then excludes a later finite maximal
+time. This proves global regularity. If U_N(infty)<b, the same
+argument works directly on all preterminal times and (39) gives
+a global error-action bound once continuation is established.
+No temporal endpoint approximation of a singular trajectory is used.
+
+The estimate is causally weighted: the information produced at time s
+is amplified by exp(C_E[Z_N(T)-Z_N(s)]), not by earlier stability cost.
+One can also keep the exact enstrophy ||v(s)||_1^2 in the integral,
+rather than its exponential bound. Both variants are sufficient tests.
+
+SN59. TWO_SCALAR_SPECTRAL_EDGE_ADMISSION_EQUIVALENCE
+-------------------------------------------------------------------------------
+Let C_0=max(C_E,C_1). The bound
+  U_N(T)<=V_N(T)
+  V_N(T)=exp(C_0 Z_N(T))[d_N^2+2 C_A^2 A_1 L_N(T)]          (41)
+follows from 0<=Z_N(s)<=Z_N(T). Thus V_N(T)<b is a certificate
+using only the total and edge Shannon information, an initial H^1
+norm and tail bound, and the known viscosity/constants.
+No independent full nonlinear residual measurement or H^2 initial
+norm is needed for sufficiency.
+
+On the regular branch, SN17 and SN39 imply bounded Z_N(T_*)
+and uniform integral of ||v||_2^2. The spectral inequality
+  ||h||_(3/2)^2 <= (kappa_0 N/2)^(-1)||v||_2^2
+shows that L_N(T_*)=O_a,nu(N^(-1)). Also d_N^2->0.
+Therefore V_N(T_*)->0 and U_N(T_*)->0. Combining with SN58:
+  T_max(a)=infty
+    iff exists N: V_N(T_*)<b
+    iff exists N: U_N(T_*)<b
+    iff liminf_N V_N(T_*)=0
+    iff liminf_N U_N(T_*)=0.
+On the regular branch both strict tests hold at all sufficiently
+large ranks. The zero datum satisfies every test.
+
+For singular nonzero a, (41) must fail at every rank. In particular
+  d_N^2+2 C_A^2 A_1 L_N(T_*) >= b exp(-C_0 Z_N(T_*)).
+For example, if along a cofinal sequence Z_N(T_*)<=D+theta log N
+with theta>=0, smoothness of a gives superalgebraic decay of d_N^2.
+Along that sequence, for all sufficiently large N,
+  L_N(T_*) >= [b exp(-C_0 D)/(4 C_A^2 A_1)] N^(-C_0 theta).
+This is a necessary edge-information cost under a logarithmic
+upper bound on total information, not an unconditional lower bound
+of that power on the edge alone.
+
+The universal assertion of one successful V_N test per datum is
+AX_GGH_SHANNON_SPECTRAL_EDGE, equivalent to SN29 and not an additional
+independent axiom. Neither (40) nor (41) is claimed uniformly numerically
+better than the directly measured residual test SN48.
+
+SN60. WEIGHTED_HIGHER_ENSTROPHY_AND_IMPROVED_RANK_BARRIER
+-------------------------------------------------------------------------------
+The SN49 H^2 inequality (20) gives the weighted action bound
+  integral_0^T exp(-C_2 Z_N(s)) ||v(s)||_3^2 ds <= A_2/nu.   (42)
+Since h has |k|>N/2,
+  ||h||_(3/2)^2 <= (kappa_0 N/2)^(-3)||v||_3^2.
+Insert this into the causal integral (40):
+  integral_0^T exp((C_1-C_E) Z_N) dL_N
+    <= (kappa_0 N/2)^(-3) (A_2/nu^2)
+       exp([C_1+C_2-C_E]_+ Z_N(T)).                         (43)
+Here [x]_+=max(x,0). This uses the weighted action bound rather
+than multiplying independently obtained unweighted exponentials.
+
+The smooth initial projection error also satisfies
+  d_N^2 <= (kappa_0 N)^(-3) A_(5/2).
+Set
+  C_sharp=max(C_E,C_1+C_2),
+  K_2(a,nu)=[A_(5/2)+16 C_A^2 A_1 A_2/nu^2]/kappa_0^3.
+The exact consequence of (40)-(43) is
+  U_N(T)<= K_2(a,nu) N^(-3) exp(C_sharp Z_N(T)).             (44)
+The same estimate holds at T=infty by monotone convergence,
+since all fixed-rank actions are finite.
+
+At T=T_*, the strict inequality
+  K_2 N^(-3) exp(C_sharp Z_N(T_*)) < b                       (45)
+is sufficient by SN58 and eventually true for every regular datum.
+For any singular datum, K_2>0 and (45) fails at every rank, so
+  Z_N(T_*) >= [3 log N+log(b/K_2)]_+ / C_sharp,
+  liminf_(N->infty) Z_N(T_*)/log N >= 3/C_sharp.              (46)
+This strictly improves SN52's 2/(C_E+C_1+C_2) with the SAME constants.
+The improvement factor is (3/2)(C_E+C_1+C_2)/C_sharp in (3/2,3].
+The annular support improves the rank power from two to three
+at the price of an H^(5/2) initial norm; weighted integration
+replaces a sum of exponent constants by their indicated maximum.
+No numerical values or optimality of the constants are asserted.
+
+Consequently for any theta in (0,3/C_sharp],
+  T_max(a)=infty iff liminf_N Z_N(T_*)/log N < theta.
+The equality case of the upper threshold is not an admission.
+SN54's single-limit classifier also works with any fixed
+0<theta<3/C_sharp, retaining the same law and normalization.
+The universal sublogarithmic admission remains open.
+
+===============================================================================
+XIII. GLOBAL INFORMATION GEOMETRY AND UNIFORM GAUGE APPROXIMATION
+===============================================================================
+
+SN61. COMMON_H2_BUDGET_AND_WHOLE_TIME_FORWARD_COMPARISON
+-------------------------------------------------------------------------------
+Define the extended dimensionless action
+  Z(a)=F(a)/nu in [0,infty], Q(a)=sqrt(Z(a)).
+The notation Q(a) here is an action radius, not the spectral tail Q(R)
+of SN07. Write Z_N=F_(N,infty)(a)/nu and Q_N=sqrt(Z_N).
+SN39 proves Z_N->Z(a) in the extended nonnegative reals.
+On the regular branch these actions are the norms of the actual
+critical spacetime trajectories. On the singular branch Z(a)=infty.
+
+For the next estimates only an H^2 initial norm bound is needed.
+In (40) use d_N^2<=(kappa_0 N)^(-2) A_2 instead of the sharper
+H^(5/2) bound in SN60. Since N>=1,
+  U_N(infty)<= K_f(a,nu) N^(-2) exp(C_sharp Z_N),
+  K_f = A_2/kappa_0^2+16 C_A^2 A_1 A_2/(nu^2 kappa_0^3).   (47)
+
+Whenever the right side is strictly below b, SN58 gives global
+regularity and a comparison with the same full Galerkin trajectory:
+  integral_0^infty ||A(u-v)||_L2^2 <= (2/nu)
+             K_f N^(-2) exp(C_sharp Z_N).
+By the reverse triangle inequality of the critical spacetime norm
+and kappa^3<=kappa_0^(-1) kappa^4,
+  |Q(a)-Q_N| <= sqrt(2 K_f/kappa_0)/(nu N)
+                                  exp(C_sharp Z_N/2).      (48)
+This estimate is valid when the smallness test on the right of (47)
+holds. It controls the total action of the same physical datum,
+not the action of a modified initial condition.
+
+SN62. REVERSE_COMPARISON_FROM_THE_REGULAR_CONTINUUM
+-------------------------------------------------------------------------------
+Assume now that a is regular; write u for its global smooth trajectory,
+v=P_Nu, h=(I-P_N)u and e=u_N-v. The projected equation of v has residual
+  r'_N=P_N[B(v,v)-B(u,u)], e(0)=0.
+The mixed error identity (17) remains valid for e in the projected
+space, since the projections are orthogonal and commute with A.
+Its reference stability coefficient can use ||u||_(3/2)^2 instead
+of ||v||_(3/2)^2 because projection is contractive.
+
+We require a tail estimate for h with no annular restriction.
+Using B(u,u)-B(v,v)=B(u,h)+B(h,v), Sobolev embedding H^2 into L^infty
+and H^1 into L^6 gives a domain constant C_R>0 such that
+  ||r'_N||_L2 <= C_R ||u||_1 ||h||_2.
+Indeed ||B(u,h)||_L2<=||u||_L6||grad h||_L3
+<=C||u||_1||h||_2, and
+||B(h,v)||_L2<=||h||_Linfty||grad v||_L2<=C||h||_2||u||_1.
+There is no use of global endpoint H^(3/2)->L^infinity.
+Also
+  ||h||_2^2 <= (kappa_0 N)^(-2)||u||_3^2.
+The m=1,2 differentiated energy estimates SN15/SN49 hold equally
+for the actual smooth u; projections were not essential to them.
+Let Z(t)=F_[0,t](a)/nu. Thus
+  ||u||_1^2<=A_1 exp(C_1 Z(t)),
+  integral_0^infty exp(-C_2 Z(t))||u||_3^2 dt<=A_2/nu.
+Repeating the integrating-factor argument of SN58, now using Z(t)
+and e(0)=0, shows that the full error budget is at most
+  K_r(a,nu) N^(-2) exp(C_sharp Z(a)),
+  K_r=2 C_R^2 A_1 A_2/(nu^2 kappa_0^2).                    (49)
+When this is strictly less than b, the bootstrap closes globally
+and
+  integral_0^infty ||Ae||_L2^2
+       <= (2/nu) K_r N^(-2) exp(C_sharp Z(a)).
+The continuum projection tail itself obeys
+  integral_0^infty ||h||_(3/2)^2
+    <= (kappa_0 N)^(-3) (A_2/nu) exp(C_2 Z(a)).
+Since u_N-u=e-h, triangle inequalities give
+  |Q_N-Q(a)| <=
+    sqrt(2K_r/kappa_0)/(nu N) exp(C_sharp Z(a)/2)
+    + sqrt(A_2)/(nu (kappa_0 N)^(3/2)) exp(C_2 Z(a)/2).     (50)
+The second term is bounded by the same N^(-1) exponential scale
+as the first, since N>=1 and C_sharp>=C_2. This is the reverse
+small-action comparison, conditional only on the already regular
+datum and the explicit test in (49).
+
+Together (47)-(50) provide estimates in whichever direction the
+reference action is smaller. Forward comparison is a sufficient
+regularity certificate; reverse comparison does not assume
+regularity of any unknown datum.
+
+SN63. LOGARITHMIC_STABILITY_RADIUS_OF_THE_REGULAR_DOMAIN
+-------------------------------------------------------------------------------
+For any regular a and another smooth solenoidal mean-zero datum bdata,
+compare their actual trajectories before the latter's maximal time.
+Use u(a) as reference in SN47, with residual zero and initial error
+d=||bdata-a||_1. Define r_0=b_1/2. If
+  d < r_0 exp(-C_E Z(a)/2),                                 (51)
+the weighted estimate gives
+  ||u(bdata)-u(a)||_1^2 + (nu/2) integral_0^t
+                      ||A(u(bdata)-u(a))||_L2^2
+       <= d^2 exp(C_E Z(a))
+for all preterminal t. The bootstrap closes and the reference is
+global with bounded H^1 norm by SN15, so bdata is also regular.
+The same inequality gives
+  |Q(bdata)-Q(a)|
+       <= sqrt(2/kappa_0)/nu * exp(C_E Z(a)/2) d.            (52)
+
+Define the singular set S_nu = {a in X:T_max(a)<infty} and distance
+delta(a)=inf_(bdata in S_nu)||a-bdata||_1, with inf empty=infty.
+Then for regular a,
+  delta(a)>=r_0 exp(-C_E Z(a)/2).
+For finite positive delta this means
+  Z(a)>=(2/C_E)[log(r_0/delta(a))]_+.
+This recovers a quantitative information barrier at the accessible
+regularity frontier, directly in the ordinary H^1 data metric.
+It is a lower bound for action near an actual missing datum, not
+an existence statement for the missing datum.
+
+SN64. GGH_SHANNON_COMPACTIFIED_ADMISSION_GAUGE
+-------------------------------------------------------------------------------
+For gamma>0 define the dimensionless gauge on the whole smooth core
+  chi_gamma(a)=exp(-gamma Z(a)), with exp(-infty)=0.
+This is based on the normalized critical action Z=F/nu. For nonzero
+a, Z=(kappa_0 H0/nu^2) S(a); it is not raw Shannon entropy with
+its datum-dependent normalization suppressed.
+Then
+  0<=chi_gamma<=1,
+  chi_gamma(a)>0 iff T_max(a)=infty.
+The zero datum has chi_gamma=1.
+
+Equation (52) makes Q and chi_gamma continuous in H^1 on the regular
+domain. At any singular point bdata, (51) implies for regular a
+  chi_gamma(a)<= (||a-bdata||_1/r_0)^(2gamma/C_E).            (53)
+Thus the gauge is continuous at singular points as well.
+If gamma>C_E/2, its first derivative at a singular datum is zero
+in the following precise sense:
+  |chi_gamma(bdata+h)-chi_gamma(bdata)|/||h||_1 -> 0
+as nonzero smooth increments h tend to zero in H^1.
+This is first-order flatness in the smooth core with the H^1 norm.
+No all-orders smoothness or extension to a completed rough-data
+space is claimed here.
+
+In fact for gamma>C_E/2 the gauge is globally Lipschitz in H^1.
+At each regular a, (52) and differentiation of q->exp(-gamma q^2)
+show that its local absolute slope is at most
+  (2gamma sqrt(2/kappa_0)/nu)
+          Q(a) exp(-(gamma-C_E/2)Q(a)^2).
+At a singular a the local slope is zero by (53).
+The supremum of q exp(-c q^2) over q>=0 is 1/sqrt(2 e c), for c>0.
+Hence a common slope bound is
+  L_gamma = (2gamma sqrt(2/kappa_0)/nu)
+             /sqrt(2 e (gamma-C_E/2)).                      (54)
+For completeness, restrict the continuous gauge to a line segment
+in X. Its local two-sided absolute slope in the segment parameter
+is <=L_gamma times the segment length. A continuous scalar function
+with such a slope bound is Lipschitz: subtract the linear function
+with slope equal to the bound plus epsilon; a maximum at any
+noninitial point contradicts the local estimate from the left.
+Apply also to the negative function and let epsilon down to zero.
+Thus
+  |chi_gamma(a)-chi_gamma(bdata)|<=L_gamma||a-bdata||_1.
+This argument includes segments crossing any number of singular
+or regular components. It does not assume the regular set is convex.
+
+SN65. UNIFORM_LIPSCHITZ_FINITE_RANK_INFORMATION_GAUGES
+-------------------------------------------------------------------------------
+Define the finite-rank observable
+  chi_(gamma,N)(a)=exp(-gamma Z_N(a)),
+  Z_N(a)=F_(N,infty)(a)/nu.
+Every such gauge is strictly positive by the finite-dimensional energy
+law, including when P_N a=0. It depends only on P_N a.
+The comparison proof of (51)-(52) works between two trajectories
+at the SAME Galerkin rank, with zero residual and initial mismatch
+||P_N(a-bdata)||_1<=||a-bdata||_1. Both trajectories already exist
+globally. Using the full action of the first as reference gives
+the same local slope bound for every N.
+Consequently
+  Lip_H1(chi_(gamma,N)) <= L_gamma   for gamma>C_E/2,
+uniformly in N.
+SN39 gives pointwise convergence to chi_gamma for every smooth datum,
+including convergence to zero in the singular branch.
+The uniform Lipschitz estimate implies uniform convergence on
+every H^1-compact subset of X: for a given accuracy choose a finite
+H^1 net, use pointwise convergence on that net and the uniform
+Lipschitz estimates for the approximants and their limit.
+No compactness of the entire infinite-dimensional H^1 ball is assumed.
+
+SN66. UNIFORM_POLYNOMIAL_GAUGE_APPROXIMATION_ON_H2_BALLS
+-------------------------------------------------------------------------------
+A stronger result follows from the two directed comparison estimates.
+It is uniform on bounded smooth H^2 balls, without assuming that
+all data in those balls are regular.
+
+Fix R>0, nu>0, gamma>0. Put
+  B_R={a in X:||a||_2<=R}.
+Poincare bounds A_1<=R^2/kappa_0^2, A_2<=R^2 on B_R.
+Choose K_R>0 dominating K_f(a,nu), K_r(a,nu) there, e.g.
+  K_R=max[
+    R^2/kappa_0^2+16 C_A^2 R^4/(nu^2 kappa_0^5),
+    2 C_R^2 R^4/(nu^2 kappa_0^4)].
+In this formula C_R is the domain product constant from SN62,
+not the ball radius. Write
+  D_R=[sqrt(2K_R/kappa_0)+R/kappa_0^(3/2)]/nu.
+Both depend only on fixed norms/parameters, not on rank or datum
+within the ball.
+
+Choose 0<theta<2/C_sharp. For all sufficiently large N
+(independent of a in B_R),
+  K_R N^(-2+C_sharp theta)<b.
+Consider three exhaustive cases.
+
+Case A: Z_N(a)<=theta log N.
+Then (47) passes its strict test, so a is regular and (48) gives
+  |Q_N-Q(a)|<=D_R N^(-1+C_sharp theta/2).
+
+Case B: Z(a)<=theta log N.
+Then Z(a) is finite, a is regular by SN18, and (49) passes its
+strict test. Equation (50) gives the same bound on |Q_N-Q(a)|.
+
+Case C: both Z_N and Z(a) exceed theta log N.
+The latter may be infinite. Both gauges lie in [0,N^(-gamma theta)],
+so their absolute difference is at most N^(-gamma theta).
+
+In Cases A and B the function exp(-gamma q^2), q>=0, has absolute
+derivative <=sqrt(2gamma/e). Hence
+  sup_(a in B_R) |chi_(gamma,N)(a)-chi_gamma(a)|
+    <= max(1,sqrt(2gamma/e) D_R)
+          N^(-min(1-C_sharp theta/2,gamma theta))            (55)
+for all sufficiently large N. If desired, increase the prefactor
+to handle the finitely many smaller ranks using the bound 0<=chi<=1.
+
+Balancing the two exponents by
+  theta=1/(gamma+C_sharp/2)
+gives the explicit positive convergence order
+  p_gamma=gamma/(gamma+C_sharp/2)=2gamma/(2gamma+C_sharp).
+Therefore
+  sup_(a in B_R)|exp(-gamma Z_N(a))-exp(-gamma Z(a))|
+       <= C_(R,nu,gamma) N^(-p_gamma).                      (56)
+This holds for every gamma>0, including those below the Lipschitz
+threshold of SN64. For every p<1 with p>0, a sufficiently large
+gamma gives p_gamma>p. Constants depend on gamma and R, and the
+observable changes with gamma. No rate of one for a fixed gamma,
+uniform rate for the raw action, or lower positive bound for chi
+follows.
+
+This is an unconditional estimate for the compactified observable,
+using the classical analytic inputs of SN15-SN17 and SN47/SN49.
+The singular case is explicitly included through the large-action
+case, rather than excluded by assumption. In particular uniform
+convergence of positive finite-rank gauges does NOT establish
+strict positivity of their limit.
+
+SN67. FINITE_RANK_POSITIVITY_TEST_AND_EXACT_ADMISSION_EXHAUSTION
+-------------------------------------------------------------------------------
+SN60 and the all-time inequality (44) also express the constructive
+certificate directly through the gauge. For nonzero a, let K_2 as
+there and gamma>0. Then
+  chi_(gamma,N)(a) > (K_2(a,nu)/b)^(gamma/C_sharp)
+                             N^(-3gamma/C_sharp)            (57)
+implies global regularity: it is exactly the sufficient all-time
+test K_2 N^(-3) exp(C_sharp Z_N)<b.
+A regular datum satisfies (57) eventually because its gauge converges
+to a positive value. A singular datum fails it at every rank.
+For a=0 the right side is zero and every rank passes.
+
+Let C_N be the event defined by (57). The regular domain is exactly
+  REGULAR_nu=union_(N>=1) C_N.
+These C_N are open in the smooth topology: K_2 is continuous there,
+and finite-rank action depends continuously on the projected data
+by the finite-rank comparison estimate, or finite ODE continuity
+and exponential energy decay on bounded sets. They need not be
+nested. The finite unions union_(N<=m) C_N give a monotone genuine
+certificate exhaustion. This is an exact finite witness formulation
+of admission, not a proof of universal coverage.
+
+For gamma>C_E/2, the positive gauge also gives an H^1-open regular
+domain, consistent with SN63. Inequality (56) by itself is not a
+finite positivity certificate at a datum unless a rigorous positive
+lower margin is demonstrated, e.g. by (57) or by a calibrated error
+bound in (56) smaller than the observed finite gauge.
+
+SN68. FIXED_LAW_SMOOTH_SINGLE_LIMIT_RECEIVER
+-------------------------------------------------------------------------------
+Let mu be one fixed Borel probability law on X, as in SN31.
+All gauges are measurable by finite-dimensional action measurability
+and the pointwise limit. For each fixed R, (56) and 0<=chi<=1 give
+  integral_X |chi_(gamma,N)-chi_gamma| dmu
+    <= C_(R,nu,gamma) N^(-p_gamma)+mu(X\B_R).                (58)
+Because every datum in X has finite H^2 norm, mu(X\B_R)->0 as
+R->infty. No Gaussian moment or support property beyond the
+specified smooth-core law is needed for convergence. A quantitative
+global expectation rate requires a law-specific norm tail estimate.
+
+Fix 0<eta<p_gamma. The following bounded smooth functions of the
+finite-rank gauge give an exact SINGLE-LIMIT physical classifier:
+  mu(REGULAR_nu)
+    = lim_(N->infty) integral_X
+                      [1-exp(-N^eta chi_(gamma,N)(a))] dmu,
+  mu(S_nu)
+    = lim_(N->infty) integral_X
+                         exp(-N^eta chi_(gamma,N)(a)) dmu.   (59)
+For a regular datum the finite-rank gauge approaches a strictly
+positive number, so N^eta chi_(gamma,N)->infty.
+For a singular datum choose any R with a in B_R; (56) gives
+chi_(gamma,N)<=C_R' N^(-p_gamma) and hence N^eta chi_(gamma,N)->0.
+Both integrands are in [0,1]; dominated convergence proves (59).
+This works along any cofinal rank sequence and avoids threshold
+atoms, nested cutoff limits, and integrability of the raw entropy.
+
+This is a receiver for the physical zero-defect input of the T^3
+QUANTUM_EXCLUSION cell only. The claim that the second limit
+vanishes under the registered law remains open. The selected GGH
+representation gap and all other dimension/domain cells remain
+separate. No inference to MMSM from measurability or smoothness
+of the gauge alone is valid.
+
+SN69. REFINED_MASTER_COMPACTIFIED_INFORMATION_CLOSURE
+-------------------------------------------------------------------------------
+Preserve the exact primary theorem name:
+  GGH_SHANNON_FINITE_INFORMATION_CLOSURE.
+The preceding SN34, SN46 and SN55 equivalences remain unchanged.
+Additional equivalent per-datum forms now include:
+  - one finite-rank spectral-edge test (40) or (41);
+  - one improved rank-information test (45);
+  - liminf Z_N(T_*)/log N < 3/C_sharp;
+  - positive compactified Shannon gauge chi_gamma(a);
+  - one genuine finite-rank gauge positivity certificate (57).
+The exact universal axiom can equivalently be written
+  AX_GGH_SHANNON_POSITIVE_GAUGE(nu):
+    forall a in X, chi_gamma(a)>0.
+It is independent of the chosen gamma>0 as a finiteness assertion,
+and is equivalent to SN29 and NSE_B^T3(nu), not a new independent axiom.
+
+New unconditional structure:
+  - upper-band conditional Shannon information controls the entire
+    Galerkin residual through a rank-independent triad-support estimate;
+  - the causal weighted error integral improves the rank threshold;
+  - the regularity frontier admits a quantitative logarithmic
+    information barrier;
+  - compactified Shannon information is globally H^1-Lipschitz for
+    gamma>C_E/2 and first-order flat at actual missing data;
+  - the finite-rank compactified observables converge at an explicit
+    polynomial rate uniformly on each bounded smooth H^2 ball;
+  - smooth one-limit probability receivers are available in one cell.
+
+Remaining universal analytical provider:
+  prove strict positivity of the compactified gauge at every datum,
+  or establish one of its equivalent finite entropy certificates
+  for every datum. It is not enough that each finite-rank gauge
+  is positive, nor that uniform polynomial approximation holds.
+  The energy and spectral positivity laws do not supply a lower
+  bound at infinite resolution.
+
+Formalization/review boundary:
+  SN56-SN69 are on-paper derivations on the unit T^3 smooth core,
+  using the same local strong solution and continuation interfaces as
+  the earlier revision. The explicit estimates keep all calibrated
+  Sobolev constants symbolic. SN60 uses H^(5/2) initial data norms;
+  SN61-SN68 use bounded H^2 balls of SMOOTH data, not a completed
+  H^2-domain theorem. No native representation gap is discharged.
+  The compactified observable is information-theoretic, not a physical
+  thermodynamic entropy. No universal NSE closure or all-cell MMSM
+  result is asserted.
+  No Lean/Lake/kernel run, numerical validation, worker submission,
+  status polling, explicit hashing, provider-pin adoption, or change
+  of frozen project goal is made.
 
 END OF B-TIER DOSSIER
 ===============================================================================
