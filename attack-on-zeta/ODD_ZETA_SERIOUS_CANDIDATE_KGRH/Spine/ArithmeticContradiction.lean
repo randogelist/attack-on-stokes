@@ -102,7 +102,7 @@ theorem rational_value_contradicts_strong_slice
     have hsigma' : 1 < sigma := hsigma
     have hbridge := B.derivativeAgreement sigma hsigma'
     have hcollapse :=
-      kingsPrimeSeries_eq_real_of_rat H B r hr hqL sigma hsigma'
+      kingsPrimeSeries_eq_real_of_rat r hr hqL sigma
     have hreal :
         (logDerivative H (sigma : ℂ)).re =
           (L.totient : ℝ) * primeSeries L sigma := by
