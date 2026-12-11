@@ -1,6 +1,6 @@
 SHANNON_NSE | EXTENSIVE B-TIER DERIVATION
 ===============================================================================
-Version: 1.1.0
+Version: 1.2.0
 Date: 2026-12-11
 Branch: main
 Scope: unforced incompressible NSE on T^3, positive viscosity, smooth mean-zero
@@ -71,6 +71,15 @@ SN43  EXISTENCE_OF_ONE_FINITE_CERTIFICATE_IFF_REGULARITY  EQUIV
 SN44  CONSTRUCTIVE_WITNESS_SEMANTICS_AND_NEW_AXIOM_FORM  AX / OPEN
 SN45  ONE_HORIZON_FIXED_LAW_TIGHTNESS                   EQUIV
 SN46  REFINED_MASTER_SHANNON_FINITE_INFORMATION_CLOSURE  EQUIV
+SN47  H1_ERROR_ESTIMATE_WITH_LINEAR_CRITICAL_ACTION       ANALYTIC
+SN48  LINEAR_INFORMATION_RESIDUAL_CERTIFICATE              RECEIVER
+SN49  HIGHER_ENSTROPHY_FROM_ONE_CRITICAL_INFORMATION_ACTION ANALYTIC
+SN50  RESIDUAL_COMPRESSION_BY_INFORMATION_AND_RANK          ANALYTIC
+SN51  SHANNON_ONLY_FINITE_RANK_CERTIFICATE                  EQUIV
+SN52  LOGARITHMIC_RANK_OBSTRUCTION                         ANALYTIC
+SN53  SUBLOGARITHMIC_INFORMATION_ADMISSION_EQUIVALENCE      EQUIV
+SN54  SINGLE_LIMIT_FIXED_LAW_SHANNON_CLASSIFIER             EQUIV
+SN55  REFINED_MASTER_INFORMATION_COST_OF_OBSTRUCTION       EQUIV
 
 Dependency spine:
   SN01 -> SN02 -> SN03 -> SN04 -> SN05
@@ -90,6 +99,10 @@ Dependency spine:
   SN15 + SN05 -> SN40.
   SN37 + SN41 -> SN42; SN16 + SN42 -> SN43 -> SN44.
   SN31 + SN39 -> SN45; SN34 + SN39 + SN43 -> SN46.
+  SN15 + SN37 + SN41 -> SN47 -> SN48.
+  SN15 + SN47 -> SN49; SN48 + SN49 -> SN50 -> SN51.
+  SN39 + SN51 -> SN52 -> SN53; SN31 + SN53 -> SN54.
+  SN46 + SN51 + SN53 -> SN55.
 
 Earlier discussion correspondence:
   GPE13-GPE17: SN09-SN12 (fixed-datum finiteness dilation).
@@ -1442,6 +1455,417 @@ Revision 1.1 review boundary:
   existence of a finite observer witness.
   No Lean/Lake/kernel run or compiler submission, evidence promotion,
   explicit hashing, workflow pin change, or project goal change occurred.
+
+
+===============================================================================
+XI. REVISION 1.2: LINEAR INFORMATION STABILITY AND LOGARITHMIC RANK BARRIER
+===============================================================================
+
+SN47. H1_ERROR_ESTIMATE_WITH_LINEAR_CRITICAL_ACTION
+-------------------------------------------------------------------------------
+This revision sharpens the finite observer certificate of SN41-SN44.
+The earlier critical H^(1/2) error certificate used an exponential in
+(A_c+C_B F_N)^2 F_N. A different, H^1-based certificate has an exponential
+linear in F_N. It trades a stronger initial and residual norm for a
+simpler information dependence; it does not claim uniform dominance of
+the original certificate for arbitrary approximate paths.
+
+Keep the exact norm/domain conventions of SN01, the local restart
+dependency SN15, and the finite observation horizon T_*=T_*(a) of SN37.
+Take any T>=T_* and reference v=u_N on [0,T], with the full unprojected
+residual r_N=(I-P_N)B(v,v). On the preterminal smooth interval for u,
+let w=u-v. Then
+  w' + nu Aw + B(v,w)+B(w,v)+B(w,w) = -r_N.
+Write
+  Z(t)=||w(t)||_1^2, D(t)=||Aw(t)||_L2^2,
+  f(t)=||v(t)||_(3/2)^2.
+Use the H^1 energy identity. All mixed inner products below are real
+L^2 pairings; the Leray projection drops out against solenoidal Aw.
+
+The B(v,w) term benefits from its divergence-free transport structure.
+With A=-Delta on the solenoidal subspace, periodic integration by parts:
+  <B(v,w),Aw>
+     = sum_(i,j,l) integral (partial_i v_j)
+                            (partial_j w_l)(partial_i w_l) dx.
+The term with v_j partial_j partial_i w_l cancels because div v=0.
+Holder, Sobolev, and interpolation give
+  |<B(v,w),Aw>|
+     <= C ||grad v||_L3 ||grad w||_L3^2
+     <= C ||v||_(3/2) ||w||_1 ||Aw||_L2.
+Here ||grad w||_L3^2 <= C||w||_1 ||Aw||_L2.
+
+The B(w,v) term satisfies
+  |<B(w,v),Aw>|
+     <= ||w||_L6 ||grad v||_L3 ||Aw||_L2
+     <= C ||v||_(3/2) ||w||_1 ||Aw||_L2.
+Fix C_X>0 large enough for the sum of these two estimates:
+  |<B(v,w)+B(w,v),Aw>| <= C_X sqrt(f Z D).
+
+For the self interaction use the critical absorption estimate of SN17:
+  |<B(w,w),Aw>| <= C_S ||w||_1 D.
+C_S>0 absorbs the Poincare factor kappa_0^(-1/2) in SN17.
+This is valid for real smooth solenoidal mean-zero w.
+The residual contributes at most ||r_N||_L2 sqrt(D).
+
+Put b_1=nu/(4 C_S)>0. On the bootstrap region sqrt(Z)<=b_1,
+the self term costs at most (nu/4)D. Young's inequality applied to each
+of the mixed and forcing terms gives
+  C_X sqrt(f Z D) <= (nu/4)D + (C_X^2/nu) f Z,
+  ||r_N||_L2 sqrt(D) <= (nu/4)D + nu^(-1)||r_N||_L2^2.
+Thus
+  Z' + (nu/2)D
+      <= (C_E/nu) f Z + (2/nu)||r_N||_L2^2,                 (17)
+  C_E=2 C_X^2.
+The exponential coefficient is linear in the exact critical action:
+  integral_0^T f(t)dt = F_(N,T).
+No L^infinity embedding at the H^(3/2) endpoint is used in this argument.
+The only endpoint spatial estimate involving v is grad v in L^3.
+
+SN48. LINEAR_INFORMATION_RESIDUAL_CERTIFICATE
+-------------------------------------------------------------------------------
+Define
+  d_(1,N)^2 = ||(I-P_N)a||_1^2,
+  R_(0,N)(T) = integral_0^T ||(I-P_N) B(u_N,u_N)||_L2^2 dt,
+  E_(1,N)(a,T) =
+    [d_(1,N)^2+(2/nu)R_(0,N)(T)] exp[(C_E/nu)F_(N,T)].    (18)
+The sufficient test is
+  E_(1,N)(a,T)<b_1^2/4,   T>=T_*(a).                         (19)
+
+Indeed at t=0 the test puts sqrt(Z) below b_1/2. Gronwall in (17)
+gives Z(t)<=E_(1,N) before the possible first bootstrap exit, so continuity
+excludes that exit. The actual solution u=v+w consequently has a
+uniform H^1 norm on [0,min(T,T_max)), because the fixed finite-rank
+reference has bounded H^1 norm on [0,T]. If T_max<=T this contradicts
+the ordinary H^1 restart criterion. Therefore T_max>T>=T_*.
+By SN37 a finite maximal lifetime cannot occur at or after T_*;
+hence the datum is global.
+
+This proof does not need to estimate the exact terminal value of w
+or a reference smallness threshold beyond the deterministic physical
+horizon. For a general approximate reference, (17)-(19) still work
+if its actual initial mismatch and full residual on [0,T] are used,
+and if T>=T_*(a); the horizon is determined by the true datum.
+
+For nonzero a, the exponent is exactly
+  (C_E/nu)F_(N,T)
+     = C_E kappa_0 H0/nu^2 * H_2(W_(a,N,T)|K_(a,N,T)).
+Compared with SN42, the exponent no longer includes
+(A_c+C_B F_N)^2. The cost is measuring the error in H^1 and forcing
+in L^2 rather than H^(1/2) and H^(-1/2).
+
+SN49. HIGHER_ENSTROPHY_FROM_ONE_CRITICAL_INFORMATION_ACTION
+-------------------------------------------------------------------------------
+The next step removes independent evaluation of R_(0,N).
+The key estimate is a second-derivative energy bound controlled by
+the SAME critical action, rather than a new higher-order action premise.
+
+For v=u_N define
+  X_m(t)=||v(t)||_m^2,  Y_m(t)=||v(t)||_(m+1)^2, m=1,2.
+SN15 gives
+  X_1' + nu Y_1 <= (C_1/nu) f X_1,  f=||v||_(3/2)^2.
+For m=2 use the exact derivative representation
+  X_2=sum_(i,j)||partial_i partial_j v||_L2^2 = ||Av||_L2^2.
+The corresponding diffusion term is
+  Y_2=sum_(i,j)||grad partial_i partial_j v||_L2^2
+      = ||v||_3^2.
+These identities follow by Parseval; i,j are ordered coordinate indices.
+
+In the differentiated transport term,
+  partial_i partial_j [(v dot grad)v]
+   = (v dot grad)partial_i partial_j v
+     +(partial_i v dot grad)partial_j v
+     +(partial_j v dot grad)partial_i v
+     +(partial_i partial_j v dot grad)v.
+The first term cancels in the energy pairing with
+partial_i partial_j v because div v=0. The remaining terms have
+one first and two second derivatives of v in their integral.
+The Galerkin projection and Leray projection commute with these
+derivatives and can be dropped against the solenoidal projected test.
+
+Thus, summing over the finitely many indices,
+  |nonlinear term| <= C ||grad v||_L3 ||D^2 v||_L3^2
+                  <= C ||v||_(3/2) ||v||_2 ||v||_3.
+Here D^2 v is the array of all ordered second derivatives, and
+  ||D^2 v||_L3^2 <= C ||v||_2 ||v||_3
+follows by L^2/L^6 interpolation and mean-zero Sobolev.
+Young's inequality yields a fixed domain constant C_2>0:
+  X_2' + nu Y_2 <= (C_2/nu) f X_2.                         (20)
+There is no rank-dependent Bernstein constant in (20).
+
+Let A_m=||a||_m^2, m=1,2, and F_N=F_(N,T).
+Apply the integrating factor exp[-(C_m/nu) integral_0^t f].
+Since P_N is contractive in H^m, X_m(0)<=A_m.
+Integrating the weighted inequality gives simultaneously
+  sup_[0,T] X_m <= A_m exp[(C_m/nu)F_N],
+  integral_0^T Y_m dt <= (A_m/nu) exp[(C_m/nu)F_N],
+  m=1,2.                                                     (21)
+The second estimate follows by the lower bound on the integrating factor,
+not by an extra multiplication by the possibly large F_N.
+Here C_m denotes C_1 or C_2 according to derivative order; it is
+distinct from the earlier SN41 symbol C_m=216 C_B^4 for the critical
+difference estimate. In this revision write C_1,C_2 explicitly to avoid
+conflating these constants.
+
+This is an a priori finite-Galerkin estimate, unconditional for each N.
+Uniformity of its right hand side across N still depends on the
+information/action. It is not a universal bound independent of rank.
+
+SN50. RESIDUAL_COMPRESSION_BY_INFORMATION_AND_RANK
+-------------------------------------------------------------------------------
+Fix C_P>0 with the periodic product estimate
+  ||B(v,v)||_1 <= C_P ||v||_2^2.                             (22)
+For clarity, this follows directly from differentiating v dot grad v:
+  ||grad(v dot grad v)||_L2
+    <= C[||grad v||_L4^2 + ||v||_Linfty ||D^2 v||_L2]
+    <= C_P ||v||_2^2.
+Use H^2 -> L^infty, H^1 -> L^6 and interpolation for grad v in L^4,
+with Poincare absorbing lower derivatives on the mean-zero torus.
+The Leray projection is contractive in the homogeneous H^1 norm.
+The expression B(v,v) is mean zero by divergence-free periodic integration.
+
+On the spectral tail |k|>N, kappa_k>kappa_0 N. Therefore
+  ||(I-P_N)B(v,v)||_L2^2
+     <= (kappa_0 N)^(-2) ||B(v,v)||_1^2.
+By (22) and (21),
+  R_(0,N)(T)
+     <= C_P^2/(kappa_0 N)^2 integral_0^T ||v||_2^4 dt
+     <= C_P^2/(kappa_0 N)^2
+            [sup_[0,T] ||v||_2^2] [integral_0^T ||v||_2^2 dt]
+     <= C_P^2 A_1 A_2/(nu (kappa_0 N)^2)
+            exp[((C_1+C_2)/nu)F_N].                         (23)
+The initial H^1 projection mismatch obeys
+  d_(1,N)^2 <= A_2/(kappa_0 N)^2.                            (24)
+
+Combine (18), (23), and (24). Set
+  C_* = C_E+C_1+C_2 > 0,
+  K(a,nu) = (A_2/kappa_0^2)(1+2 C_P^2 A_1/nu^2).
+All these quantities are independent of N,T. For a!=0, K>0.
+Then
+  E_(1,N)(a,T)
+     <= K(a,nu) N^(-2) exp[(C_*/nu) F_(N,T)].              (25)
+The inequality uses F_N>=0 and C_1,C_2>0 to bound both terms
+with the same exponential. Zero data are immediate.
+
+Equation (25) is the new nonlinear information-compression estimate.
+It bounds the full NSE residual certificate by the Shannon information
+of a single Galerkin trajectory, its rank and two initial Sobolev norms.
+Independent numerical evaluation of the nonlinear residual is no longer
+required for this particular sufficient test. This may be more conservative
+than a direct residual test; it is not claimed to dominate that test.
+
+SN51. SHANNON_ONLY_FINITE_RANK_CERTIFICATE
+-------------------------------------------------------------------------------
+Introduce the dimensionless critical-action variable
+  Z_N(a) = F_(N,T_*)/nu
+         = (kappa_0 H0/nu^2) s_N(a),  a!=0,
+  s_N(a)=H_2(W_(a,N,T_*)|K_(a,N,T_*)).
+For zero data set Z_N=0. The symbol Z_N here denotes normalized
+trajectory action, not the instantaneous error energy Z(t) in SN47.
+Use logarithms base e in the stability exponent; s_N is in bits.
+
+The Shannon-only certificate is
+  K(a,nu) N^(-2) exp[C_* Z_N(a)] < b_1^2/4.                (26)
+It implies (19) by (25), hence exact regularity.
+
+For a!=0 it is equivalently the strict finite information margin
+  C_* (kappa_0 H0/nu^2) s_N(a)
+     < 2 log N + log[b_1^2/(4 K(a,nu))].                    (27)
+This formulation compares a single observed conditional Shannon entropy
+to the spectral rank's logarithmic information allowance.
+A negative right hand side simply makes that rank unsuitable; it is
+not evidence of singularity.
+
+Necessity for existence of such a rank:
+If the datum is regular, SN39 gives bounded F_(N,T_*), so the left
+hand side of (26), before comparison to the threshold, tends to zero
+as N goes to infinity. Hence (26) holds eventually.
+Zero data satisfy (26) with K=0.
+
+Consequently
+  T_max(a)=infinity
+    iff exists N>=1 satisfying (26)
+    iff exists N0 forall N>=N0, (26) holds.                 (28)
+
+The observer needs only:
+  - a rigorous initial H^1 and H^2 norm bound;
+  - the calibrated positive viscosity and domain constants;
+  - an upper bound on the conditional Shannon information of the
+    exact canonical Galerkin solution at one rank on [0,T_*].
+No additional unprojected residual measurement is needed, since it is
+analytically dominated by (25). For validated computation, rigorous
+upper bounds for all positive quantities and conservative lower bounds
+for the threshold must be used. An approximate ODE output with no
+error enclosure is not a certified entropy observation.
+
+SN52. LOGARITHMIC_RANK_OBSTRUCTION
+-------------------------------------------------------------------------------
+Suppose T_max(a)<infty. Then a!=0 and (26) fails at EVERY rank.
+Since K>0, taking logarithms yields the exact necessary lower bound
+  Z_N(a) >= (1/C_*) [2 log N + log(b_1^2/(4K(a,nu)))]_+,
+  all N>=1.                                                  (29)
+For zero or negative logarithmic bracket, nonnegativity supplies
+the positive-part inequality. In particular,
+  liminf_(N->infty) Z_N(a)/log N >= 2/C_*.                  (30)
+In terms of bits this becomes
+  liminf_(N->infty) s_N(a)/log N
+        >= 2 nu^2/(C_* kappa_0 H0) > 0.                    (31)
+
+This is a quantitative refinement of SN39: a finite-time singularity
+cannot merely cause arbitrarily slow divergence of the information as
+Galerkin resolution increases. It must pay at least a logarithmic rank
+cost at the deterministic observation horizon. The constant follows
+from the H^1 stability and H^2 energy estimates, not solely from the
+abstract probability or Löwner representation.
+
+Distinguish two independent parameters:
+  SN40: entropy divergence as physical time approaches T_max;
+  SN52: entropy divergence as Galerkin rank tends to infinity at T_*.
+They are separate lower bounds. No time/rank exchange or equality of
+their rates is asserted.
+
+SN53. SUBLOGARITHMIC_INFORMATION_ADMISSION_EQUIVALENCE
+-------------------------------------------------------------------------------
+For regular a, Z_N is bounded by SN39, hence Z_N/log N -> 0.
+For singular a, (30) gives a strictly positive lower limit.
+Thus, for N>=2 and any fixed theta satisfying 0<theta<2/C_*,
+  T_max(a)=infinity
+    iff liminf_N Z_N/log N < theta
+    iff liminf_N Z_N/log N = 0
+    iff lim_N Z_N/log N = 0.                               (32)
+
+In fact the first strict comparison can use the full threshold
+2/C_*, because a singular datum has liminf at least that threshold.
+No conclusion is claimed from a non-strict upper bound at equality.
+
+Equivalently, for a!=0,
+  T_max(a)=infinity
+    iff liminf_N s_N(a)/log N
+           < 2 nu^2/(C_* kappa_0 H0).
+The stronger-looking bounded-entropy hypothesis is no longer necessary
+as a starting estimate: a sublogarithmic bound along one cofinal
+sequence suffices, and the PDE then implies actual uniform boundedness.
+This does not say that a regular datum's true entropy sequence can be
+unbounded but sublogarithmic; SN39 excludes such a third branch.
+It says that a weaker proved upper estimate can already certify regularity.
+
+The axiom normal form becomes
+  AX_GGH_SHANNON_SUBLOGARITHMIC(nu):
+    forall a in X,
+      liminf_(N->infty) [F_(N,T_*(a))/(nu log N)] = 0.
+This is equivalent to AX_GGH_SHANNON_ADMISSION(nu) and NSE_B^T3(nu).
+It is a new presentation of the same open universal problem.
+
+An explicit sufficient analytical target, for example, is
+  for each a there exist a cofinal sequence N_j, and constants
+  D_a<infty and theta_a<2/C_*, with
+       F_(N_j,T_*)/nu <= D_a + theta_a log N_j
+  at every selected rank.
+This weakens the form of the needed bound relative to uniform action,
+without establishing the bound from the NSE dynamics.
+
+SN54. SINGLE_LIMIT_FIXED_LAW_SHANNON_CLASSIFIER
+-------------------------------------------------------------------------------
+Return to a fixed Borel probability law mu on the smooth data core as
+in SN31. The measurable Z_N(a) and datum-dependent T_*(a) use no
+rank-dependent change of law. Fix one constant theta with 0<theta<2/C_*.
+Let
+  A_N(theta)={a : Z_N(a) < theta log N}, N>=2.
+The threshold comparison is made in normalized action, so theta does
+not need to depend on a or H0. For a!=0 the test is precisely
+  s_N(a) < theta nu^2/(kappa_0 H0) log N.
+Use the Z_N=0 convention at the zero datum.
+
+For every regular a, the indicator of A_N(theta) is eventually one,
+because Z_N/log N ->0.
+For every singular a, the indicator is eventually zero by (30).
+Therefore
+  1_(A_N(theta))(a) -> 1_(REGULAR_nu)(a)
+pointwise on the smooth core. Dominated convergence proves
+  mu(REGULAR_nu) = lim_(N->infty) mu(A_N(theta)),           (33)
+  mu(nonregular) = lim_(N->infty) mu(X \ A_N(theta)).       (34)
+
+The same holds along ANY cofinal rank sequence. This avoids the nested
+budget/rank limits and the possible threshold-atom issue in SN45 by
+using the strict positive logarithmic gap. The limit is a single
+rank limit at the already calibrated finite time horizon.
+The sets A_N(theta) need not be nested and membership at one finite
+rank does not necessarily certify regularity; (26) is the strict
+finite-rank certificate with the datum-dependent additive margin.
+
+There is also a monotone genuine certificate exhaustion. Put
+  C_N={a: K(a,nu) N^(-2) exp(C_* Z_N(a))<b_1^2/4},
+  U_m=union_(1<=N<=m) C_N.
+Then C_N subset REGULAR_nu by SN51, U_m increases, and
+  union_m U_m = REGULAR_nu
+by the necessity in (28). Thus
+  mu(REGULAR_nu)=sup_m mu(U_m)=lim_N mu(C_N).               (35)
+The last equality uses eventual certificate validity on the regular
+branch, and permanent failure on the singular branch, not monotonicity
+of C_N.
+
+For the prescribed fixed Gaussian law, either (33) or (35) may serve
+as a physical zero-defect receiver in the T^3 cell. The probability
+estimate mu(A_N(theta))->1, or equivalently mu(U_m)->1, is still open.
+No law-specific estimate or selected GGH representation-gap closure
+has been supplied.
+
+SN55. REFINED_MASTER: INFORMATION_COST_OF_THE_NONLINEAR_OBSTRUCTION
+-------------------------------------------------------------------------------
+Keep the primary name GGH_SHANNON_FINITE_INFORMATION_CLOSURE. The
+original exact Shannon-action identity (SN05) and SN34/SN46 remain.
+At fixed a,nu the additional exact equivalences are
+  T_max(a)=infinity
+   iff exists N: K(a,nu) N^(-2) exp[C_* Z_N(a)] < b_1^2/4
+   iff eventually all N satisfy this inequality
+   iff liminf_N Z_N(a)/log N = 0
+   iff liminf_N Z_N(a)/log N < 2/C_*.
+
+The principal refined closure target is therefore
+  forall a in X:
+    liminf_N H_2(W_(a,N,T_*)|K_(a,N,T_*))/log N = 0.        (36)
+The zero datum is handled by the existing zero convention.
+For all nonzero data the equivalent normalized-action form has a
+common, strictly positive logarithmic obstruction threshold.
+
+The new derivation spine is
+  exact conditional Shannon information (SN05)
+    -> H^1 error control linear in information (SN47-SN48)
+    -> H^2 enstrophy controlled by the same information (SN49)
+    -> residual bounded by rank and information (SN50)
+    -> one Shannon-only finite observer witness (SN51)
+    -> logarithmic rank barrier for singularity (SN52)
+    -> sublogarithmic closure equivalence (SN53)
+    -> fixed-law one-limit classifier (SN54).
+
+Principal advantage:
+  Previously the observer needed to control the full nonlinear residual
+  independently and an exponential with cubic-in-action growth.
+  Now the observer may supply only a certified finite entropy bound at
+  one rank, with all residual contributions bounded analytically and an
+  exponential linear in that entropy. The initial data enter via fixed
+  Sobolev norms, viscosity and the deterministic observation horizon.
+
+This is an actual analytical estimate, not merely a new entropy definition.
+It leaves one open universal inequality: exclude logarithmic or faster
+information growth in the rank at the deterministic horizon.
+The estimate is compatible with singular data and does not exclude them.
+
+Review / implementation boundary:
+  C_X,C_S,C_1,C_2,C_P must be rigorously calibrated in the exact periodic
+  norm conventions before any numerical use. Their existence follows
+  from the explicitly stated standard Sobolev, interpolation, Holder,
+  projection and Young estimates. No best constants or numerical values
+  are asserted. The derivative-energy argument in SN49 is specific to
+  m=2; no unjustified extension of its constant to arbitrary derivative
+  orders is made. The fixed-law statements assume the same prescribed
+  smooth-core law and Borel identification as SN31.
+  These on-paper B-Tier derivations retain the native local existence,
+  uniqueness, restart and approximation dependencies of SN15-SN17.
+  No native selected GGH identification, broader domain transfer,
+  all-cell MMSM closure, or universal admission has been established.
+  No Lean/Lake/kernel run, explicit hashing, numerical validation,
+  compiler submission, status polling, provider-pin adoption, or
+  project-goal change has taken place.
 
 END OF B-TIER DOSSIER
 ===============================================================================
