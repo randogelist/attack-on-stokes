@@ -1111,15 +1111,17 @@ For the zeta coefficient support
   S_r={r+2,r+4,...,6r-1},
   M_r=(5r-1)/2,
 
-choose
+define the dimension-only lower budget
 
-  d_r=ceil((M_r-1)/26).
+  d_dim(r)=ceil((M_r-1)/26).
 
-Then 26d_r+1>=M_r and d_r<=r-1 for every odd r>=3.
+Then 26*d_dim(r)+1>=M_r and d_dim(r)<=r-1 for every odd r>=3.
 
-This is a genuine degree-completeness result. It replaces the earlier
-incorrect candidate-count argument. It does NOT by itself prove that
-the GP coefficient rows have rank M_r.
+This is only a dimension threshold, not a sufficient rank budget.
+The coefficient functionals may annihilate a nontrivial subspace of
+the low-degree polynomial space. Section 11E gives finite examples
+where d_dim(r) is insufficient. The actual rank budget d_rank(r)
+must be determined from the coefficient map.
 
 RANK MAP:
 
@@ -1205,75 +1207,92 @@ STATUS:
   Uniform perturbed saddle certificates: OPEN.
   Target-specific prime-local nonvanishing: OPEN.
 
-11E. WX07 FINITE-DIMENSIONAL RANK REDUCTION
+11E. WX07 FINITE-DIMENSIONAL RANK REDUCTION AND MODULAR CERTIFICATES
 ======================================================================
 
-For each odd r>=3, let M_r=(5r-1)/2 and d_r=ceil((M_r-1)/26).
-The multiplicity family spans Q[x]_(<=26d_r), whose dimension is at
-least M_r.
+For odd r>=3 put M_r=(5r-1)/2. For a chosen multiplicity budget d,
+the admissible perturbations span the polynomial space of degree at
+most 26d. Define
 
-Choose the monomial basis 1,x,...,x^(26d_r). Form the explicit matrix
+  C_(r,1)[s,j] = Lambda_s(x^j),
+  s in S_r, 0<=j<=26d.
 
-  C_r[s,j] = Lambda_s(x^j),
-  s in S_r, 0<=j<=26d_r.
+The required condition is
 
-Then
+  rank_Fp(C_(r,1)) = M_r
 
-  rank(C_r)=M_r
+for a prime p that divides none of the rational entry denominators.
+A nonzero M_r-by-M_r minor modulo p proves full row rank over Q.
 
-is necessary and sufficient for target-isolation rows to span the
-entire zeta coefficient space Q^(M_r).
+IMPORTANT CORRECTION:
+  The dimension-only choice d_dim=ceil((M_r-1)/26) is not always enough.
+  In the exact coefficient map, the first M_r monomial columns can be
+  rank deficient. For r=17 and r=19, the rank at d_dim=2 is M_r-1.
+  Thus polynomial spanning alone does not give target isolation.
 
-A constructive certificate can be either:
-  (i) an M_r-by-M_r minor with nonzero rational determinant; or
-  (ii) a prime p avoiding all matrix denominators and a minor
-       nonzero modulo p.
+EXACT MODULAR COMPUTATION:
 
-FINITE EXACT MODULAR SWEEP:
+The local coefficients are computed from the exact product formula
+for R_(r,0,1), using truncated power series over F_1009. For every
+pole k=49,...,103, the expansion is
 
-For the first M_r monomial columns j=0,...,M_r-1, exact modular
-coefficient extraction modulo p0=10007 gives:
+  epsilon^(5r+1) R_(r,0,1)(-k+epsilon).
 
-  r    M_r   d_r   det(C_r[0:M_r,0:M_r]) mod 10007
-  3      7     1          6831
-  5     12     1          6679
-  7     17     1          3961
-  9     22     1          7083
-  11    27     1          9416
-  13    32     2          9457
-  15    37     2          8537
-  17    42     2          3964
-  19    47     2          7927
-  21    52     2          8857
-  23    57     3          7118
-  25    62     3          9540
-  27    67     3          6326
-  29    72     3          8252
-  31    77     3           846
-  33    82     4          4960
-  35    87     4            96
-  37    92     4          4220
-  39    97     4          8761
-  41   102     4            90
-  43   107     5          4586
-  45   112     5          1204
-  47   117     5            91
+For the monomial multiplier x^j, x=(t+76)^2, the entry is
 
-All listed determinants are nonzero. Since every denominator in the
-local expansion has prime factors at most 54, reduction modulo 10007
-is legitimate. Each listed rational monomial matrix is therefore
-invertible, and the full coefficient map has row rank M_r for these
-finite r-values.
+  C_(r,1)[s,j]
+    = binom(s-1,r-1)
+      * sum_(k=49)^103
+          [epsilon^(5r+1-(s-r+1))]
+          {epsilon^(5r+1) R_(r,0,1)(-k+epsilon)
+           (76-k+epsilon)^(2j)}.
 
-The computation is reproduced by
-  polynomial_rank_certificate.py
-using integer modular power-series arithmetic and Gaussian elimination.
-The finite sweep is not a uniform rank theorem.
+The only rational denominators in these expansions divide products
+of 45!, the block factorials (150-2eta)! for eta in
+{48,50,53,56,60,74}, and nonzero differences of integers of absolute
+value at most 102. All are units modulo 1009. Therefore a nonzero
+minor modulo 1009 is a valid rational full-rank certificate.
+
+The following exact certificates were computed. The pivot columns are
+the columns of the displayed square minor, numbered from j=0.
+
+  r    M_r   d   max degree   pivot columns                         det mod 1009
+  3      7   1       26       0,...,6                                  554
+  5     12   1       26       0,...,11                                 624
+  7     17   1       26       0,...,16                                 515
+  9     22   1       26       0,...,21                                 890
+  11    27   1       26       0,...,26                                 537
+  13    32   2       52       0,...,31                                 995
+  15    37   2       52       0,...,36                                 350
+  17    42   5      130       0,...,40,105                             166
+  19    47  10      260       0,...,45,236                             806
+
+All displayed determinants are nonzero modulo 1009. These prove
+full rational row rank for the nine stated finite cases at n=1.
+
+The finite script is
+
+  attack-on-zeta-odd/FOURIER_GP_STOKES/monomial_rank_mod1009.py
+
+It uses exact modular integer arithmetic. The modular convolution
+accumulator is bounded below 3e8, so the NumPy int64 operations used
+for convolution are exact, not floating-point approximations.
+
+The larger budgets for r=17 and r=19 are material. Their ratios are
+5/17 and 10/19, respectively, and do not satisfy the small asymptotic
+budget d/r<=5/52 used in the candidate saddle-margin calculation of
+Section 11F.
 
 STATUS:
-  Exact rank reduction to C_r: PROVED_ON_PAPER.
-  Finite modular rank for odd r=3,...,47: VERIFIED BY EXACT COMPUTATION.
-  Uniform rank theorem for every odd r>=3: OPEN.
+  Exact coefficient matrix formula: PROVED_ON_PAPER.
+  Exact modular rank certificates for r=3,...,19 as listed: VERIFIED
+    BY EXACT COMPUTATION.
+  Lean verification of these finite certificates: PENDING.
+  Uniform rank for every odd r: OPEN.
+  A rank budget d_rank(r)=5r/52+o(r): OPEN.
+  General-n rank along an unbounded sequence: OPEN.
+
+======================================================================
 
 11F. SHARP MODIFIED-PHI0 DENOMINATOR BOUND
 ======================================================================
@@ -1329,16 +1348,26 @@ Combining gives
     <= 331r-3-d -116.2r +(1133/21)d
     = 214.8r-3 +(1112/21)d.
 
-For d=d_r=ceil((5r-3)/52),
+For the dimension-only budget d_dim=ceil((5r-3)/52), the bound gives
 
   limsup C2'_modified/r
     <= 214.8 +(1112/21)*(5/52)
     = 300152/1365
     < 219.892.
 
-This supersedes the earlier crude denominator estimate in Section 11D.
-It is an exact on-paper bound using the existing 1211-interval base
-certificate; it does not require a new phi partition.
+This is a conditional budget calculation: it applies to the target
+isolation route only if the rank can be achieved with
+d_rank(r)<=d_dim(r)+o(r), equivalently d_rank(r)/r<=5/52+o(1).
+The finite rank certificates in Section 11E require larger ratios for
+r=17 and r=19. Thus the 5.9r candidate margin is not yet a uniform
+consequence of the rank construction.
+
+The pointwise denominator inequality itself,
+
+  C2'_modified <= 214.8r-3+(1112/21)d,
+
+is exact on paper for every d<=r-1 and uses the existing 1211-interval
+base certificate; it does not require a new phi partition.
 
 SADDLE MARGIN CHECK:
 
@@ -1380,9 +1409,12 @@ Strong concavity gives
     < -225.80.
 
 The bounded e(u)-2*pi*i*u term changes the full saddle action by O(1)
-after the perturbed saddle is constructed. Comparing the leading
-analytic exponent -225.80r+O(1) with the denominator exponent
-219.892r+O(1) leaves a candidate margin greater than 5.9r.
+after the perturbed saddle is constructed. If d_rank(r)/r<=5/52+o(1), comparing the leading analytic exponent
+-225.80r+O(1) with the denominator exponent 219.892r+O(1) leaves a
+candidate margin greater than 5.9r. For the presently certified finite
+budgets d=5 at r=17 and d=10 at r=19, this comparison does not leave
+a positive margin. A uniform low-cost rank construction is therefore
+part of WX07, not a completed consequence.
 
 This is a budget calculation, not yet a full complex steepest-descent
 proof. The following remain WX obligations:
@@ -1463,9 +1495,10 @@ for an unbounded sequence of n (preferably all sufficiently large n),
 with a quantitative bound on the corresponding rational cofactor
 vectors.
 
-The modular sweep in Section 11E proves rank only at n=1 for the
-listed finite r-values. It does not imply rank for any n>1. A separate
-general-n rank theorem or prime-local certificate is still required.
+Section 11E proves rank at n=1 only for the nine finite r-values listed,
+with the stated (not always dimension-minimal) budgets. It does not
+imply rank for any n>1. A separate general-n rank theorem or prime-local
+certificate is still required.
 
 STATUS:
   General-n pole multiplier identity: PROVED_ON_PAPER.
@@ -1552,9 +1585,10 @@ AX18 SHARP_MODIFIED_PHI0_DENOMINATOR_BOUND
   total interval weight 1133/21, yielding
   C2'_modified <= 214.8r-3+(1112/21)d.
 
-AX19 FINITE_MONOMIAL_MAP_RANK_SWEEP
-  Exact modular full-row-rank certificates for C_r at n=1 and odd
-  r=3,...,47, using the first M_r monomial columns modulo 10007.
+AX19 FINITE_MONOMIAL_MAP_RANK_CERTIFICATES
+  Exact modular full-row-rank certificates modulo 1009 at n=1 for
+  r=3,5,7,9,11,13,15,17,19, using the degree budgets and pivot columns
+  listed in Section 11E. Lean verification pending.
 
 AX20 GENERAL_N_POLE_MULTIPLIER_IDENTITY
   Exact multiplier formula Q_(ell,n) and degree-n*ell polynomial
@@ -1595,13 +1629,13 @@ WX06 UNIVERSAL_ODD_ZETA_IRRATIONALITY
 WX07 GP_SADDLE_TARGET_ISOLATION_MATRIX
   Prove rank(C_(r,n))=M_r for every odd r>=3 along an unbounded sequence
   of n, using the degree-complete 26-direction perturbation family.
-  Exact modular full-row-rank certificates at n=1 are verified for
-  odd r=3,...,47, but do not transfer automatically to n->infinity.
-  The sharp denominator exponent is 214.8r-3+(1112/21)d, and the
-  leading saddle budget leaves a candidate margin above 5.9r.
-  General-n rank, the g''' interval certificate, perturbed complex
-  saddles, off-sigma contour gap, cofactor height, and target
-  prime-local nonvanishing remain open.
+  Exact modular full-row-rank certificates at n=1 are available for
+  r=3,...,19 with the budgets in Section 11E. The dimension-only
+  budget is not always sufficient; a uniform low-cost rank budget
+  d_rank(r)/r<=5/52+o(1) remains open. The sharp denominator exponent is
+  214.8r-3+(1112/21)d. General-n rank, the g''' interval certificate,
+  perturbed complex saddles, off-sigma contour gap, cofactor height,
+  and target prime-local nonvanishing remain open.
 
 CX — EXPLICIT CONJECTURAL INPUTS
 --------------------------------
@@ -1684,11 +1718,11 @@ BX17 SHARP_PHI0_WEIGHTED_SUM_BOUND
   computation for the degree-complete pole perturbations. Lean
   verification pending.
 
-BX18 FINITE_MONOMIAL_MAP_RANK_SWEEP_MOD_10007
-  Exact finite full-row-rank certificates for odd r=3,...,47 at n=1,
-  with the listed determinants and reproducible script
-  polynomial_rank_certificate.py. Lean verification pending; no
-  uniform rank theorem is claimed.
+BX18 FINITE_MONOMIAL_MAP_RANK_CERTIFICATES_MOD_1009
+  Exact finite full-row-rank certificates at n=1 for odd r=3,...,19
+  with the degree budgets, pivot columns and determinants listed in
+  Section 11E. Reproducible script: monomial_rank_mod1009.py.
+  Lean verification pending; no uniform rank theorem is claimed.
 
 BX19 GENERAL_N_POLE_MULTIPLIER_IDENTITY
   Paper-complete exact block-ratio and polynomial-degree identity for
@@ -1874,7 +1908,7 @@ AX:
   prime-local congruence, exact pole multipliers, degree-complete
   perturbation construction, confluent-Hermite coefficient
   representation, sharp denominator comparison, and finite modular
-  rank certificates for odd r=3,...,47 form the A-Tierable spine.
+  rank certificates for odd r=3,...,19 form the A-Tierable spine.
 
 BX:
   The exact finite and operator identities listed in Section 12 are
