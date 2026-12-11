@@ -91,8 +91,13 @@ EVIDENCE STATUS
 ---------------
 
   Source prepared and statically read back.
-  Lean compilation: NOT RUN.
-  Native E worker assignment: NOT YET RECORDED.
+  Lean compilation: NOT YET OBSERVED.
+  Native work request: odd-zeta-serious-f242c1dc-e07-r1.
+  Assigned worker: leaner-e-07.
+  Exact source commit: f242c1dcf337d1a5a6624fd1a0045392bb1d1db7.
+  Request publication commit: 096d1912aead486c27a54ecb673ab4f2a3a4349f.
+  Observed state: SUBMITTED (publication acknowledgement only).
+  QUEUED/RUNNING/FINISHED: UNKNOWN; no polling performed.
   Kernel check: UNKNOWN.
   Work pass: UNKNOWN.
   Final certification: NOT CLAIMED.
