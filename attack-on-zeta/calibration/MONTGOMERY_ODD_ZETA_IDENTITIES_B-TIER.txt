@@ -22,6 +22,10 @@ MZ-09    BX         Quarter-grid residual-denominator interval (conditional on i
 MZ-10    BX         Cofinal strong KGRH excludes every odd-zeta denominator (CX03)
 MZ-11    BX         Three sufficient inputs for strong KGRH; target uniformity open
 MZ-12    BX         Thin conductor family for the irrationality consequence
+MZ-13    BX         Uniform fourth-coefficient contour bound for the actual minors
+MZ-14    BX         Full outside-band valuation bound and weighted pole contributions
+MZ-15    BX         Fixed quadratic prime mean with nonzero residue at every rational
+MZ-16    BX         All odd values exclude rational denominators through 10^120
 
 1. The same zeta value in three coordinates (MZ-01)
 
@@ -125,12 +129,10 @@ At G_new=0, ordinary ζ-RH means that all nontrivial zeros of the Riemann zeta f
 
 on M^{3/2}(log log log M)^2 along this subsequence. Other contour and arithmetic errors of little-o of that scale suffice. The full two-sided sharp Montgomery PNT hypothesis employed by the earlier note already supplies both RH and the required positive sequence. If all the other errors can instead be bounded by o(M^{3/2} log log log M), then classical Littlewood Ω₊ for ψ(x)−x supplies a positive excursion (also for θ) at that smaller scale, and ordinary ζ-RH suffices for the two smooth/integrated errors. The deficit with G_new<0 still has order M².
 
-The three open entries in the ζ(7) analytical register ask for
-WX-07, a certified contour rate for the selected two-shell minors;
-WX-08, the lower valuation contribution outside the reserved band,
-with all primes and local errors accounted for; and WX-09, a single
-choice of minors and parameters for which the strict comparison holds,
-or the equality comparison holds with the required errors. A positive
+Section 12 supplies the contour rate and outside-band valuations for
+these actual minors (MZ-13 and MZ-14). WX-09 remains the comparison
+for which the strict inequality must hold, or equality with controlled
+secondary terms of the required sign. A positive
 margin for a different endpoint tuple does not give a lower bound here.
 Davidson’s four-value result uses h=k=4 and 15 endpoints. Its margin
 does not transfer to the h=4,k=1 nine-endpoint singleton by specializing
@@ -620,6 +622,232 @@ For ζ(7), k=3 and d=9, giving B=rad(72)=6. Strong KGRH proved or
 assumed for the ζ(7) slices L=6^t on an unbounded set of t therefore
 suffices for ζ(7) irrationality. This does not produce strong KGRH at
 moduli outside that family and is not a proof of the required estimates.
+
+12. Bounds for the same two-shell minors (MZ-13, MZ-14)
+
+All notation refers to the nine endpoints in §§1–3. Set M=100n, A=M/2,
+rho=39/40, m=floor(rho M), r=m-2, a=3/2, b=39/20. Take any r-by-r
+minor of (F_4(E_i E_j)) indexed by subsets of {0,...,m}. Davidson's
+Theorem 2.10 supplies at least one nonzero such minor at the actual ζ(7).
+The two estimates below hold for every choice, so use the same nonzero
+minor in both. The prime-number theorem enters only on taking the leading
+arithmetic rate. No RH or KGRH input enters either estimate.
+
+MZ-13 (BX). A one-circle contour bound, formerly WX-07.
+Put I=integral_0^(1/2) log(1-x²) dx and c=-(39/10)+(log 100)/10. Then
+
+  log |Δ| <= U M² + O(M log M),
+  U = rho(c-4I) + rho²(3-2 log(2rho)) = -1.59493938600028... .
+
+Use the positively oriented circle |u|=1/4 at the origin to extract
+[u^4] from the sum over integers l>M of w(l+u) E_i((l+u)²) E_j((l+u)²).
+The estimates below imply uniform absolute convergence on the closed
+disk. The contour and the bound apply at both parities of n.
+
+Write x=l+u. Each numerator factor with 0<=t<=M satisfies
+|x²-t²| <= l²(1+O(1/l)), since l>M. There are O(M) such factors in
+R(x)^5 and the two basis polynomials together. The aggregate correction
+is exp(O(1)). The basis factors contribute at most 2 each in addition
+to their products and (2i)! and (2j)! denominators; E_0=1. In the
+denominator, |l+u+t| >= (l+t)(1-1/(4(l-A))) for -A<=t<=A. Therefore
+
+  |D_A(l+u)| >= exp(-O(1)) l^(M+1) product_(t=1)^A(1-(t/M)²).
+
+The log of the product is MI+O(1) by a Riemann sum on [0,1/2].
+Stirling gives log C=(39/10)M log M+cM+O(log M) for the C of §2.
+For B_i=M^(2i)/(2i)! the resulting integrand before coefficient
+extraction has absolute value at most
+
+  exp((c-4I)M+O(log M)) B_i B_j l^(-3) (M/l)^((39/10)M-2i-2j).
+
+The exponent of M/l is nonnegative. Cauchy's bound contributes 4^4,
+and the l^(-3) sum converges. Taking row and column factors B_i,B_j
+out of the determinant and applying the Leibniz bound costs log(r!)
+=O(M log M). Each selected set omits exactly three indices; removing
+their logarithms costs O(M) by Stirling uniformly for 0<=i<=m. Finally,
+
+  sum_(i=0)^m log B_i
+    = M² integral_0^rho 2x(1-log(2x)) dx + O(M log M).
+
+The integrand extends continuously at zero and has integrable absolute
+derivative, so the Riemann sum error has the claimed size. This proves
+the stated U, uniformly in the minor. The error is also smaller than
+the M^(3/2) secondary scales considered in §3.
+
+MZ-14 (BX). All prime valuations outside (aM,bM], formerly WX-08.
+Temporarily suppose ζ(7)=u/Q in lowest terms, Q>=1 fixed. Define
+d=lcm(1,...,2m). The actual entries have the uniform clearing law
+
+  Q d^8 F_4(E_i E_j) is an integer for all 0<=i,j<=m.                 (1)
+
+Here 2m>=aM. To prove (1), first replace R(x)/(n!)² by
+(-1)^n binom(M-x,n)binom(M+x,n). For i>=1,
+E_i(x²)=binom(x+i,2i)+binom(x+i-1,2i), as follows by factoring both
+falling products. For an integer t, the z^v coefficient of
+binom(t±z,j) belongs to d^(-v) Z for 0<=j<=2m: apply Vandermonde and
+
+  binom(z,s)=(-1)^(s-1)(z/s) product_(l=1)^(s-1)(1-z/l)  (s>=1).
+
+Generalized binomial coefficients at negative integers are integral.
+The coefficient property is closed under products and replacing z by
+-z. For each pole t, -A<=t<=A, M! z/D_A(t+z) has the same property.
+Its constant is a signed binom(M,A+t), and after factoring this out its
+Taylor expansion is a product of (1+z/(t+j))^(-1) over j unequal to
+-t, with 1<=|t+j|<=M. Taking the fourth power, multiplying by 2(t+z),
+the fifth power of the normalized R, and the two E factors gives the
+Taylor expansion of z^4 w(t+z) E_i((t+z)²) E_j((t+z)²). Thus the
+Laurent coefficient c_(ell,t) at pole order ell satisfies
+d^(4-ell)c_(ell,t) in Z for 1<=ell<=4, including at the origin.
+
+In Davidson (2.18), each harmonic term in C_4 is an integer multiplier
+times c_(ell,t) H_(M-t)^(ell+4). The harmonic factor is cleared by
+d^(ell+4) since M-t<=aM<=2m. The coefficient B_3 is a sum of the
+c_(3,t), and (2.18) reads F_4=C_4+15 B_3 ζ(7). This proves (1).
+
+Consequently v_p(Δ)>=-r(8 v_p(d)+v_p(Q)) by the determinant expansion.
+For p>bM the entries are p-integral for all sufficiently large n, since
+2m<=bM and Q is fixed. For p<=aM use v_p(d)=floor(log_p(2m)).
+Chebyshev's bound gives sum_(p^j<=2m,j>=2) log p=O(sqrt(M)):
+the terms j>=3 total O(M^(1/3) log M), and the square terms O(sqrt M).
+Keeping the remaining band entirely for MZ-03 yields the uniform result
+
+  sum_(p outside (aM,bM]) v_p(Δ) log p
+     >= -8r theta(aM) - O(M^(3/2)) - r log Q
+     = -(117/10) M² + o_Q(M²) as a lower bound.                     (2)
+
+The interval (aM,bM] occurs nowhere in this lower bound. Combining it
+with the MZ-03 cost and the rational product formula yields the leading
+lower rate L=-117/10-81/800=-9441/800=-11.80125 for the same Δ.
+The margin L-U=-10.2063106139997... is negative. At this contour,
+WX-09 requires an outside rate greater than U+81/800=-1.493689386...,
+or an equality with controlled, correctly signed secondary terms.
+For these particular witnesses, no secondary term of smaller order
+than M² can repair the deficit. The negative margin only concerns
+these two bounds. For example, (2) retains a sharp cutoff theta(aM),
+so the smooth-background positive-sign tie calculation of §3 cannot
+be applied to (2) without including its own boundary term.
+
+A sharper estimate for M<p<=bM. The normalized weight
+has a zero of multiplicity five at each integer 99n<l<=100n, so their fourth
+Taylor coefficients vanish. In (2.18) the sum can start at 99n+1.
+Replace the harmonic cutoff M-t by 99n-t. Put c_*=149/100. At p>M
+all the Laurent coefficients of w alone are p-integral: the differences
+between its poles are <=M and its factorial denominator only uses n!.
+For sufficiently large n, Q is a p-adic unit.
+
+First multiply row i and column j by (2i)! and (2j)!, respectively,
+to obtain integer input polynomials P_i and P_j. A harmful pole t,
+one for which a harmonic term has a multiple of p, must satisfy
+-A<=t<=99n-p. Their number is N_p=max(0,149n-p+1). At each such t
+let J_(t,u)(i)=[z^u]P_i((t+z)²) for 0<=u<=3. These jets are integers.
+The (u,v) coefficient of the local bilinear form has valuation at least
+-(8-u-v): in the expansion of c_(ell,t) one has ell<=4-u-v and the
+harmonic term costs at most ell+4 powers of p. All harmonic indices
+are <p². The other contributions, including 15 B_3 ζ(7), are p-integral.
+
+Consequently the cleared matrix is an integral matrix plus a sum of
+local forms J_t^T D C_t D J_t, with integral p-local C_t and
+D=diag(p^-4,p^-3,p^-2,p^-1). Stack the jet maps and the identity map;
+this also covers the integral matrix with weight 1. In Cauchy–Binet,
+each chosen row and column of a middle minor occurs once. The top r
+local weights among N_p copies of (4,3,2,1) and arbitrary zeros sum to
+sum_(j=1)^4 min(r,jN_p). This costs at most twice that sum in p-adic
+exponent. For M<p<=bM the cost of undoing the two factorial scalings
+is at most 2 max(0,m-ceil(p/2)+1)=bM-p+O(1). Uniformly for these p,
+
+  v_p(Δ) >= p-bM - 2 sum_(j=1)^4 min(r,jN_p) - O(1).
+
+Above aM the local sum vanishes, giving exactly the reserved MZ-03
+estimate. Apply (1) only at p<=M. Integrating the piecewise-linear
+prime costs by ordinary PNT, with T=49/100, gives the combined lower
+rate
+
+  L_* = -8rho -(b-1)²/2 - 2 sum_(j=1)^4 integral_0^T min(rho,jy) dy
+      = -1652481/160000 = -10.32800625.
+
+For j=1 the integral is T²/2, and for j=2,3,4 it is
+rho T-rho²/(2j). The corresponding outside-band rate is
+L_*+81/800=-1636281/160000=-10.22675625. The gap L_*-U is
+-8.7330668639997... . This sharpens (2) with the same minors and
+still leaves WX-09 open. All displayed decimals are evaluations of
+the preceding exact expressions. For instance the signs can be checked
+with log x=2 sum_(j>=0) y^(2j+1)/(2j+1), y=(x-1)/(x+1); after J
+terms the absolute tail is at most 2|y|^(2J+1)/((2J+1)(1-y²)).
+Using J=1000 for x=100,3/2,1/2,2rho gives -1.595<U<-1.594.
+
+Source: M. Davidson, arXiv:2612.06858v1, §§2.5–2.6. The contour sum,
+Pearson expansion (2.18) and the rank theorem are used as stated there.
+The estimates (1), (2) and U above are derived for this project's tuple.
+https://arxiv.org/html/2612.06858v1#S2.SS5
+
+13. Two tests across all odd weights (MZ-15, MZ-16)
+
+MZ-15 (BX). A weighted quadratic prime mean that sees every denominator.
+Set e(x)=exp(2πix), w(p)=1+2 times the indicator of p=1 (mod 4), and
+
+  T_X(alpha)=sum_(p<=X) w(p)e(alpha(p-1)²) / sum_(p<=X) w(p).
+
+The limit exists for every real alpha. It is zero at each irrational
+alpha; at every reduced a/q its modulus is at least 1/q. This auxiliary
+probe uses the same polynomial and fixed weights for all odd arguments.
+The canonical Q_k and the strong KGRH family in §10 keep their definitions.
+
+For irrational alpha, expand the mod-4 indicator into four additive
+characters. Each polynomial in the resulting prime sums still has
+irrational leading coefficient, so Vinogradov's prime equidistribution
+theorem applies. For rational alpha, PNT in the fixed reduced classes
+modulo lcm(4,q) and CRT factor the limit into local means with primitive
+local frequencies u. In the odd factors the distribution is uniform on
+units. For an odd prime ell exactly dividing q at exponent h=1, use the
+full quadratic Gauss sum minus e(u/ell), since the excluded input x=0
+has (x-1)²=1. Its normalized magnitude is at least 1/(sqrt(ell)+1).
+At h>=2 the nonunits contribute zero before subtraction: translation
+of x by ell^(h-1) in that class gives cancellation since 2(x-1) is a
+unit. The factor therefore has modulus ell^(h/2)/phi(ell^h). In either
+case it is at least ell^(-h).
+
+At 2 the weight gives equal mixture of the conditional laws on all odd
+classes and on classes 1 modulo 4: those classes have respective prime
+densities 1 and 1/2 among odd primes, and the overall normalization is 2.
+Write S_j=2^(-j) sum_(t mod 2^j)e(ut²/2^j) for odd u and take S_j=1
+for j<=0. At h=v_2(q) the local factor is (S_(h-2)+S_(h-4))/2.
+Direct computation gives S_1=0, S_2=(1+i^u)/2, S_3=e(u/8)/2.
+For j>=4 the odd terms cancel by translation by 2^(j-2), giving
+S_j=S_(j-2)/2. Hence the factor equals 1 for h<=2, 1/2 for h=3,
+(1+S_2)/2 for h=4, and S_3/2 for h=5. For h>=6 it is 3S_(h-4)/4.
+Its magnitude is at least 2^(-h/2) in each case. Multiplying the
+bounds proves the assertion, including q=1. Classical sources for the
+irrational-coefficient prime theorem include Rhin as cited in
+https://arxiv.org/pdf/1503.04960.
+
+This gives T_X(ζ(3))->0 by Apéry, and vanishing for infinitely many
+odd weights by Ball–Rivoal. It reduces the individual ζ(7) target
+to liminf_X |T_X(ζ(7))|=0. That pointwise cancellation is equivalent
+to the desired irrationality. The reduction supplies no independent
+estimate at ζ(7) and makes no use of a conjecture.
+
+MZ-16 (BX). Uniform finite denominator exclusion at the actual values.
+For every odd integer s>=3 and every reduced a/q with 1<=q<=10^120,
+
+  ζ(s) != a/q.
+
+For s>=399 use 0<ζ(s)-1<=2^(-s)(1+2/(s-1))<10^(-120). For odd
+3<=s<=397 the companion exact arithmetic file constructs a rational
+interval [l_s,u_s] from 900 Euler-transformed eta terms. The omitted
+eta-tail is in [0,2^(-900)]; the proof via the gamma integral and the
+signed floor errors is in its docstring. For each of the 198 intervals
+it checks fractions a/b<l_s<u_s<c/d with bc-ad=1 and b+d>10^120.
+A reduced fraction in their open interval has denominator at least b+d.
+The computation uses integer and rational operations and passed for all
+198 weights, including 7. A single finite budget leaves all larger
+denominators to be handled. The certificate is independent of MZ-15:
+  attack-on-zeta/calibration/odd_zeta_denominator_certificate.py
+
+B-Tier status. MZ-13 and MZ-14 discharge the estimate-producing parents
+of the two-shell route. WX-09 carries the sign comparison. MZ-15 and
+MZ-16 add an exact universal criterion and an achieved finite budget.
+The target-specific construction of strong KGRH in MZ-11 remains open.
+None of these on-paper results has undergone a Lean kernel check here.
 
 Evidence and register scope
 The GP and Euler identities have their own repository source records.
