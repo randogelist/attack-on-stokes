@@ -1,0 +1,143 @@
+ODD_ZETA_SERIOUS_CANDIDATE — KGRH-ONLY CONDITIONAL A-TIER HANDOFF
+=====================================================================
+
+STATUS
+------
+A-Tierability ready on paper for the selected direct conditional route.
+No KGRH-specific Lean source has yet been prepared or compiled.
+No native request is registered for this route.
+
+WORKING BRANCH: main
+PACKAGE ROOT: attack-on-zeta
+PLANNED PACKAGE: OddZetaSeriousCandidateKGRH
+TOOLCHAIN: leanprover/lean4:v4.33.0
+PLANNED TARGET MODULE:
+  +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts
+PLANNED PUBLIC DECLARATION:
+  AttackOnZetaSeriousCandidateKGRH.ODD_ZETA_SERIOUS_CANDIDATE
+
+EXACT THEOREM
+-------------
+
+  forall k : Nat, 1 <= k ->
+    Irrational (AttackOnZeta.oddZeta k)
+
+where oddZeta k is the actual real part of Mathlib's
+riemannZeta ((2*k+1 : Nat) : Complex).
+
+EXPLICIT CONJECTURAL INPUT — CX03 ONLY
+--------------------------------------
+
+KGRH_STRONG_COFINAL:
+
+  For every k >= 1 and every J >= 2, there exists j >= J such that
+  K_(k,j!) has a holomorphic zero-free continuation to Re(s)>1/2.
+
+This is the frozen strong KGRH input. It is not replaced by the weak
+cofinal criterion, which is target-equivalent on paper.
+
+FORMAL INTERFACE
+----------------
+
+The proof only needs the local regularity at s=1 of the logarithmic
+derivative D_(k,L)=-K'_(k,L)/K_(k,L). Strong KGRH supplies this because
+K is holomorphic and zero-free on Re(s)>1/2, so -K'/K is holomorphic
+near s=1.
+
+The Lean development should preserve this dependency explicitly:
+
+  CX03 strong KGRH
+      -> BX10 local holomorphic/log-derivative regularity at s=1
+      -> BX01 rational-denominator contradiction
+      -> universal odd-zeta irrationality.
+
+The analytic log-derivative agreement with the actual twisted prime
+Dirichlet series is part of BX10's exact interface. It must be proved
+from the Euler product on Re(s)>1 (or imported from a matching
+certified project theorem); it must not be hidden as an extra CX.
+
+ARITHMETIC CONTRADICTION
+------------------------
+
+Assume for contradiction that z_k=ζ(2k+1)=a/q in lowest terms.
+Choose j >= max(q,2) from CX03 and set L=j!. Then q|L.
+
+For every prime p=1 mod L,
+
+  q | (p-1) | p^(3k-1)(p-1) = Q_k(p),
+
+so
+
+  exp(2*pi*i*z_k*Q_k(p)) = 1.
+
+The twisted logarithmic derivative on the real axis therefore equals
+the untwisted prime sum on the progression p=1 mod L. The fixed-modulus
+prime number theorem in arithmetic progressions gives
+
+  lim_(sigma downarrow 1)
+    (sigma-1) D_(k,L)(sigma) = 1.
+
+On the other hand, BX10 gives a holomorphic continuation of D_(k,L)
+at s=1, hence it is bounded there and
+
+  lim_(sigma downarrow 1)
+    (sigma-1) D_(k,L)(sigma) = 0.
+
+Contradiction. The modulus L is fixed after j is selected; no uniform
+PNT-AP estimate in L is used.
+
+DEPENDENCY CLASSIFICATION
+-------------------------
+
+  CX03:
+    KGRH_STRONG_COFINAL. The sole conjectural input.
+
+  BX03:
+    PNT_AP_ABELIAN_RESIDUE for each fixed L. This is the classical
+    fixed-modulus PNT-AP consequence, not a conjecture. Its Lean
+    theorem-provider or certified import must be identified.
+
+  BX10:
+    Strong KGRH -> local analytic logarithmic-derivative continuation
+    and zero Abelian residue at s=1.
+
+  BX01:
+    Factorial-modulus rational-denominator contradiction.
+
+  Not used:
+    CX01 classical RH / Dirichlet GRH;
+    CX02 AHVR / QQRH;
+    Universal Dedekind RH;
+    the separate 2RH -> KGRH bridge;
+    RR/Herglotz, OZI, Ball-Rivoal, or the mixed-HVR packet.
+
+PLANNED SOURCE LAYOUT
+---------------------
+
+  ODD_ZETA_SERIOUS_CANDIDATE_KGRH/
+    main.lean
+    Spine/
+      Inputs.lean
+      KGRHLogDerivative.lean
+      PhaseCollapse.lean
+      ArithmeticContradiction.lean
+
+The existing mixed-HVR source under ODD_ZETA_SERIOUS_CANDIDATE/ is
+preserved as an alternate proof route. It is not to be overwritten or
+relabelled as the CX03 proof.
+
+EVIDENCE / WORKER BINDING
+-------------------------
+
+  KGRH-specific Lean source: NOT YET PREPARED.
+  KGRH-specific compile request: NONE.
+  Worker assignment for this new target: NONE.
+  Native compilation/kernel audit: NOT RUN.
+  Final certification: NOT CLAIMED.
+
+The old request odd-zeta-serious-f242c1dc-e07-r1 is assigned to
+leaner-e-07 for the alternate mixed-HVR source only. It does not
+authorize or evidence this new KGRH target. A separate exact assignment
+and request are required before remote compilation.
+
+END
