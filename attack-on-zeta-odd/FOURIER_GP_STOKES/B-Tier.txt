@@ -638,6 +638,185 @@ tested before committing to a termwise majorant.
 No estimate at the required exponent is currently established.
 No claim of universal odd-zeta irrationality is made.
 
+11A. WX01 REFINEMENT: RODRIGUES–BETA SADDLE REDUCTION
+======================================================================
+
+This subsection is an exact on-paper reduction of WX01. It does not
+supply the missing exponential estimate.
+
+Let theta = x d/dx. For Re(z)>-1, integration by parts gives
+
+  integral_0^1 x^z (theta+m+1)f(x) dx
+    = -(z-m) integral_0^1 x^z f(x) dx,
+
+provided the boundary terms vanish. They do vanish at each stage
+when the operator is applied to (1-x)^q: before the final
+first-order operation, the remaining polynomial still vanishes at
+x=1; at x=0, x^(z+1) supplies the boundary vanishing.
+
+Consequently the coefficient polynomial has the exact Rodrigues form
+
+  Phi_(k,N,q)(x)
+    = 1/(N!)^k
+      * product_(m=0)^(N-1)(theta+m+1)^k
+      * (theta+N+1)^rho
+      * (1-x)^q.
+
+This reproduces the integer coefficients in Section 9.
+
+Set
+
+  Theta = xy * partial_(xy),
+  K_s(xy) = (-log(xy))^(2k-1) /
+            ((2k-1)!(1-xy)).
+
+The formal adjoint of theta+m+1 in L2((0,1),dx) is m-theta.
+Moving the two Rodrigues operators from Phi(x) and Phi(y) onto the
+kernel gives
+
+  L_(k,N,q)
+    = 1/(N!)^(2k)
+      * integral_0^1 integral_0^1
+          (1-x)^q (1-y)^q
+          * product_(m=0)^(N-1)(m-Theta)^(2k)
+          * (N-Theta)^(2rho)
+          * K_s(xy) dx dy.
+
+For u=-log(xy), Theta=-partial_u. The differential polynomial is
+
+  Q(partial_u)
+    = product_(m=0)^(N-1)(partial_u+m)^(2k)
+      * (partial_u+N)^(2rho),
+
+acting on u^(2k-1)/((2k-1)!(1-exp(-u))).
+
+Define
+
+  P_(k,N,q)(z)
+    = product_(m=0)^(N-1)(z-m)^(2k) (z-N)^(2rho),
+
+  B(z+1,q+1)
+    = Gamma(z+1)Gamma(q+1)/Gamma(z+q+2),
+
+  G_(k,N,q)(z)
+    = P_(k,N,q)(z) B(z+1,q+1)^2/(N!)^(2k).
+
+Expanding 1/(1-exp(-u)) as sum_(n>=0) exp(-nu), and applying the
+Leibniz rule to the derivatives of B(n+1,q+1)^2, gives the exact
+identity
+
+  L_(k,N,q)
+    = -1/(2k-1)!
+      * sum_(n=0)^infinity G_(k,N,q)^(2k-1)(n).
+
+Equivalently,
+
+  G_(k,N,q)(z)
+    = Gamma(z+1)^(2k+2) Gamma(q+1)^2 (z-N)^(2rho)
+      / [Gamma(N+1)^(2k)
+         Gamma(z-N+1)^(2k) Gamma(z+q+2)^2],
+
+and, as a rational function,
+
+  G_(k,N,q)(z)
+    = (q!)^2/(N!)^(2k)
+      * product_(m=0)^(N-1)(z-m)^(2k)
+      * (z-N)^(2rho)
+      / product_(j=1)^(q+1)(z+j)^2.
+
+Thus G has double poles at -1,...,-q-1, zeros of multiplicity
+2k at 0,...,N-1, a zero of multiplicity 2rho at N, and decay
+G(z)=O(z^(-2)) at infinity.
+
+SADDLE SCALE:
+For q=kN+O_k(1) and fixed x>1, Stirling's formula gives
+
+  (1/N) log G_(k,N,q)(xN) -> f_k(x),
+
+where
+
+  f_k(x)
+    = 2[(k+1)x log x
+        - k(x-1)log(x-1)
+        - (x+k)log(x+k)
+        + k log k].
+
+Also
+
+  f_k(1) = 2[k log k-(k+1)log(k+1)],
+
+  f_k'(x)
+    = 2 log( x^(k+1) / ((x-1)^k(x+k)) ) > 0,
+
+and
+
+  lim_(x->infinity) f_k(x) = 2k log k.
+
+For k=1 this limiting exponent is zero. For k>=2 it is positive.
+Thus, for k>=2, G(xN) eventually grows exponentially in N for
+fixed sufficiently large x, even though G(z) decays like z^(-2)
+when z tends to infinity with N fixed. The derivative sum in the
+exact identity therefore contains large terms with substantial
+cancellation. Termwise absolute estimates cannot establish WX01.
+
+COTANGENT CONTOUR FORM:
+Let r=2k-1 and x0=N-1/2. Residue summation for
+G^(r)(z) against pi*cot(pi*z), followed by r integrations by parts,
+gives
+
+  L_(k,N,q)
+    = (-1)^(k+1)/(2(2k-1)!)
+      * integral_R
+          [d^(2k-1)/dt^(2k-1) tanh(pi*t)]
+          * G_(k,N,q)(N-1/2+i*t)^2? 
+          dt.
+
+Correction: G is already the square Mellin/beta quotient in this
+section. In the contour formula the integrand is G itself, not G^2:
+
+  L_(k,N,q)
+    = (-1)^(k+1)/(2(2k-1)!)
+      * integral_R
+          [d^(2k-1)/dt^(2k-1) tanh(pi*t)]
+          * G_(k,N,q)(N-1/2+i*t) dt.
+
+The derivative of tanh has poles of order 2k at
+t=i(m+1/2). For m=0,...,N-1, the corresponding spectral point
+N-m-1 is a zero of G of order 2k, so these poles are removable.
+The first uncancelled upper pole corresponds to z=-1, at height
+N+1/2. The contour may therefore be shifted within this strip,
+with all horizontal decay conditions checked for the fixed shift.
+
+WX01 must exploit this cancellation and the complex growth of G.
+The pole distance N+1/2 alone is not an exponential bound.
+
+EXPLORATORY NUMERICAL DIAGNOSTIC (NOT A PROOF):
+  For the prime-indexed filter of Section 9, finite high-precision
+  evaluations give approximately
+
+    k=2, q=37, N=18:
+      log|L_(k,N,q)|/q about -2.30,
+      required strict threshold: less than -5;
+
+    k=3, q=47, N=15:
+      log|L_(k,N,q)|/q about -1.33,
+      required strict threshold: less than -7.
+
+  These finite samples do not establish an asymptotic rate. They
+  warn against promoting the present filter on the basis of its
+  finite-size decay.
+
+CURRENT WX01 STATUS:
+  Exact Rodrigues identity: PROVED_ON_PAPER.
+  Exact beta derivative-sum identity: PROVED_ON_PAPER.
+  Explicit saddle exponent: PROVED_ON_PAPER.
+  Cotangent pole cancellation: PROVED_ON_PAPER.
+  Uniform complex-contour remainder bound: OPEN.
+  Required limsup exponent below -(2k+1): OPEN.
+  Universal odd-zeta irrationality: OPEN.
+
+======================================================================
+
 ======================================================================
 12. CANONICAL AX / WX / CX / BX REGISTER
 ======================================================================
@@ -674,6 +853,10 @@ AX08 PRIME_LOCAL_GP_NONVANISHING
 AX09 CONDITIONAL_IRRATIONALITY_FROM_TAIL_BOUND
   Closed on-paper implication from the explicit exponential estimate to
   Irrational(zeta(2k+1)). The estimate is not included in AX09.
+
+AX10 RODRIGUES_BETA_FILTER_IDENTITY
+  Exact Euler-operator Rodrigues formula and beta-quotient derivative
+  representation of the GP quadratic form.
 
 WX — WORK ENDPOINTS
 -------------------
@@ -756,6 +939,11 @@ BX08 KGRH_WEAK_COFINAL_TARGET_EQUIVALENCE
   Lean verification of the reverse implication and weighted Abelian
   transfer remains pending in the sibling dossier.
 
+BX09 RODRIGUES_BETA_DERIVATIVE_REDUCTION
+  Paper-complete formalization candidate for the Euler-operator
+  Rodrigues identity and beta-quotient derivative-sum identity.
+  This is a formalization target, not a Lean pass.
+
 BX STATUS:
   Paper derivation complete; Lean source and exact dependency closure
   still need preparation; no Lean verification is claimed.
@@ -793,6 +981,18 @@ namespace ZetaFourierStokes
   theorem higher_order_filter_zero_multiplicity
     (k N q : Nat) (hq : q.Prime) (hKN : k*N < q) :
     prescribedMellinZeros (higherOrderFilter k N q)
+
+  theorem higher_order_filter_rodrigues
+    (k N q : Nat) (hKN : k*N <= q) :
+    mellinPolynomial (higherOrderFilter k N q)
+      = eulerRodriguesPolynomial k N q
+
+  theorem gp_beta_derivative_sum
+    (k N q : Nat) (hk : 0 < k) :
+    gpLinearForm k N q
+      = -(1 / (2*k-1)!) *
+        tsum (fun n => iteratedDeriv (2*k-1)
+          (betaFilterSquare k N q) n)
 
   theorem prime_local_nonvanishing
     (k N q : Nat) (hq : q.Prime)
