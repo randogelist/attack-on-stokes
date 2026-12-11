@@ -667,3 +667,7 @@ The marker !=! records this paper bridge's construction and exact source
 publication/readback only. No Lean request or result is added or promoted;
 the existing twenty-four requests retain their execution/result UNKNOWN
 states in this thread. The MMSM project goal and provider pins are unchanged.
+
+## AX / WX / CX / BX closure classification
+
+See [ZETA7_ANALYTICAL_AX_WX_CX_BX_B_TIER.txt](ZETA7_ANALYTICAL_AX_WX_CX_BX_B_TIER.txt) for the full input classification. It records the exact mixed-HVR circle threshold, the B11 primitive-content interface, the uniform rational-seed denominator gate, the GP/quaternionic spectral support, the explicit GRH/RE conjectural inputs, and the current BX Lean receivers. The existing 24 source requests retain their recorded UNKNOWN native execution/result states; this classification does not alter them.
