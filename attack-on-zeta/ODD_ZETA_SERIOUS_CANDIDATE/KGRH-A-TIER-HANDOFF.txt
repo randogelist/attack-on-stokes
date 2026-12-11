@@ -175,7 +175,7 @@ EVIDENCE / WORKER BINDING
 -------------------------
 
   KGRH-specific Lean source: PREPARED; static readback only.
-  Latest KGRH source edit: 977318abb1ffa0e3984a92254a878caa74d3e1f3.
+  Latest KGRH source edit: 01713fd5feae37fabebb6feb5b07086ed8ceab91.
   Repository main HEAD observed during final status readback: 31d457bd34719f7783de0118cfb997eef5c1ecf7.
   Added the zeta(7)-only theorem with the minimal k=3 KGRH slice.
   Current zeta(7) public argument:
