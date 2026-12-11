@@ -1812,10 +1812,12 @@ AX11 ZUDILIN_SINGLE_ENTRY_PHASE_PERTURBATION
   phase changes by Pi_a-Pi_p. Occurrence labels within an identical
   repeated block do not create distinct candidates.
 
-AX12 SUBLINEAR_MULTIPLICITY_PHASE_AND_ARITHMETIC_BUDGET
+AX12 LEGACY_21_TYPE_MULTIPLICITY_BUDGET
   Exact 21-type multiplicity-pattern count, Params.Valid preservation,
   phase perturbation O(d), and denominator exponent bound
   C2'_modified <= 214.8r+116.2d-3 for d<=r-1.
+  Retained as a valid lower-dimensional subfamily; superseded by the
+  degree-complete 26-direction family for the uniform rank construction.
 
 AX13 FINITE_PERTURBED_COEFFICIENT_RANK_CERTIFICATES
   Exact rational full-rank certificates modulo 1009 for r=3,5,7,9,11,13
