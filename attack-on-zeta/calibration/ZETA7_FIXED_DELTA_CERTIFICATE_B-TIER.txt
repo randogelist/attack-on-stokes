@@ -1,0 +1,148 @@
+ZETA(7). A CERTIFICATE AT A PRESCRIBED POSITIVE MARGIN
+B-Tier | attack-on-stokes/main | 11 December 2026
+
+Fix a real δ>0 before the height h varies. Write ξ=ζ(7) and
+  ρ_h=min_{a in Z, 5 does not divide a} |5^h ξ−a|,   0<=ρ_h<=1.
+A hit means 0<ρ_h<5^(−δh). Equivalently, a reduced a/5^h attains
+positive error below (5^h)^(−1−δ), except that an exact match makes
+ρ_h zero; in that case no different numerator at that height can
+meet the threshold. In particular the following implications use
+no RH, GRH or KGRH.
+
+Register
+ AX   MZ-25 / Ridout: cofinally many hits at one fixed δ>0 imply
+      transcendence. MZ-24 uses δ>17 to obstruct the specified strong
+      KGRH slices under Dirichlet GRH for their comparison moduli.
+ BX   Elementary one-height certificate, exact integer remainder
+      criterion, and the analytic radius criterion below.
+ WX   Prove cofinality for ξ at a fixed positive margin, or obtain a
+      corresponding target-specific analytic bound. This is the leaf
+      for the transcendence certificate; the separate KGRH compactness
+      register concerns a different implication.
+ No claim of native Lean verification.
+
+For the existence of some positive margin sufficient for transcendence,
+it suffices to consider positive rational δ: any real margin with
+infinitely many hits also gives infinitely many hits at every smaller
+positive rational margin. The same δ is used along the entire sequence.
+
+1. One analytically certified hit at a prescribed margin
+
+Take δ=1/2 before testing. With S=1+2^(−7)+3^(−7)+4^(−7), decreasing
+integral comparison gives S<ξ<S+1/(6·4^6). Rational arithmetic gives
+  1/32 < 1481567/35831808 = 125 S−126
+       < 125 ξ−126
+       < 1663817/35831808 = 125(S+1/(6·4^6))−126 < 1/16 .
+Since 125<16², this proves 0<125ξ−126<125^(−1/2); 5 does not divide
+126. This is a reduced hit at h=3 without using the digit scan.
+
+MZ-25 gives ρ_h>=||5^h ξ||>=5^(−9) for 1<=h<=1,000,000. For ANY
+δ>0 a finite search within that window can thus stop before 9/δ.
+For δ=1/2 it suffices to check h=1,...,17. The unique hit through
+a million is h=3. More generally, if
+  δ_* = −log(125ξ−126)/(3 log 5) = 0.64853499459587... ,
+then the sole hit in this window for 1/2<=δ<δ_* is still 126/125;
+there are none in this window at δ>=δ_* (the threshold is strict).
+This statement uses the uniqueness of the maximum in MZ-25.
+
+2. A cofinal arithmetic certificate using only integers
+
+The proved Borwein–Bradley series for ζ(7), as used in the MZ-25
+binary-split replay, gives an explicit rational A_N=P_N/Q_N, Q_N>0,
+with |ξ−A_N|<20/4^N. More explicitly,
+ A_N=(5/2) sum_(n=1)^N [ (−1)^(n−1)/(n³ binom(2n,n)) ]
+                          ·[ n^(−4)+5 sum_(j<n)j^(−4) ].
+Indeed sum j^(−4)<=4/3 and binom(2n,n)>=4^n/(2n+1), giving the
+stated absolute tail. No reduction of P_N/Q_N is required.
+
+Define the nonnegative integer
+ M(h,N)=min_{j=1,...,4} dist(5^h P_N−j Q_N, 5 Q_N Z).
+Here dist(u,mZ)=min(r,m−r), where r is the least nonnegative
+residue of u modulo m. Including the four residues j discards all
+nonreduced numerators, both for lower and upper approximants.
+The distance from a point to a set is 1-Lipschitz. Consequently
+  |ρ_h−M(h,N)/Q_N| <= 20·5^h/4^N.                               (1)
+
+For a rational margin δ=p/q>0 a sufficient upper test is exactly
+  5^(ph) [4^N M(h,N)+20·5^h Q_N]^q < [4^N Q_N]^q.              (2)
+If 4^N M(h,N)>20·5^h Q_N as well, the hit is certified strictly
+positive at the indicated h. These tests contain no unknown ζ value.
+Unbounded h passing (2) alone suffice: equality ρ_h=0 is possible
+at at most one reduced power-of-five denominator. Conversely, if
+there are cofinally many strict positive hits, each such h admits
+some N large enough to pass both inequalities, by (1). Thus (2)
+with N free is an exact cofinal criterion for the prescribed δ.
+
+One can also eliminate the free precision index for a sufficient
+test. Choose N(h)=ceil(3(1+δ)h/2)+4. Then
+  20·5^h/4^N <= (5/64)(5/8)^((1+δ)h)·5^(−δh) < 5^(−δh)/8.
+It suffices to prove, on an unbounded sequence of h, the single
+centered-remainder inequality
+  M(h,N(h))/Q_(N(h)) <= (1/2)5^(−δh).                          (3)
+For rational δ, after raising to the q-th power this uses only
+integers. Conversely, true hits at any fixed stronger margin δ+η
+on unbounded h force (3) eventually on those heights. At the exact
+margin use (2) to avoid a lost constant. The existence of the
+sequence for ξ remains open; (3) specifies an arithmetic estimate
+that would settle it.
+
+The companion zeta7_delta_witness.py tests any supplied h and positive
+rational δ. With --fixed-remainder it tests (3) and separately checks
+positivity. For h=3, δ=1/2, (3) passes at N=11 and the strict positive
+distance is certified. The default method uses the independent Euler
+enclosure from zeta7_finite_witness_replay.py to decide a hit or miss
+when its specified precision budget suffices. For example, h=303,
+δ=1/100 passes the Euler test, although (3) with N=464 is too strict
+for that witness. Failure of (3) alone does not imply a miss.
+
+3. A single analytic function for all margins
+
+Let e(y)=exp(2πiy) and Φ_5(T)=1+T+T²+T³+T⁴. Put
+  C_h=|Φ_5(e(5^(h−1)ξ))|,     B_ξ(z)=sum_{h>=1 : C_h>0} z^h/C_h .
+Write R for its Taylor radius, allowing R=0. One possible exact
+primitive root produces a single omitted term; it cannot affect R.
+The polynomial isolates the primitive denominator: under a carry
+to a multiple of five the argument is near 1, where Φ_5(1)=5.
+
+For y=5^(h−1)ξ, the nearest primitive fifth root is ρ_h/5 turns
+away. The distance in turns to each other primitive root is at
+least 1/10. The chord-length bound 4||u||<=|e(u)−1|<=2π||u||
+and the factorization of Φ_5 consequently give
+  (4/5)(2 sin(π/10))³ ρ_h <= C_h <= (16π/5)ρ_h .
+In particular
+  −log_5 R = limsup_{h->∞, ρ_h>0} (−log_5 ρ_h)/h.               (4)
+This follows from Cauchy–Hadamard, including the infinite limsup.
+For a fixed δ>0, R<5^(−δ) certifies infinitely many strict δ-hits;
+R>5^(−δ) certifies that only finitely many occur. The leading radius
+test can be inconclusive at equality. To prove transcendence it
+already suffices to establish R<1; choose any positive δ below
+−log_5 R and apply Ridout. No bound R<1 is established here for ξ.
+
+4. Why average estimates and finite scans do not certify cofinality
+
+Over a variable real x modulo 1, the hit set at h is a union of
+intervals about the 4·5^(h−1) primitive fractions at level h.
+Once 5^(−δh)<=1/2, the intervals have disjoint interiors, each
+of length 2·5^(−(1+δ)h). Their total length is (8/5)5^(−δh).
+The lengths are summable for every fixed δ>0. The first
+Borel–Cantelli lemma gives finitely many hits at Lebesgue-almost
+every x, without independence. Ordinary averaging cannot select
+ζ(7) for this exceptional behavior.
+
+There is also a deterministic spacing test. If h<k are positive
+hits, the reduced fractions at these heights differ by at least
+5^(−k). Comparing their two errors gives
+  1 < 5^(k−(1+δ)h)+5^(−δk).
+Any infinite sequence of hits must therefore have
+liminf h_(j+1)/h_j >= 1+δ. Taking a fresh, smaller δ at each
+height changes this statement and cannot invoke Ridout.
+
+Sources
+  MONTGOMERY_ODD_ZETA_IDENTITIES_B-TIER.txt, MZ-24 and MZ-25.
+  ZETA7_PRIME_POWER_TRANSCENDENCE_B-TIER.txt, sections 1 and 4.
+  Almkvist–Granville, https://doi.org/10.1080/10586458.1999.10504398
+  Ridout, https://doi.org/10.1112/S0025579300001339
+
+Active target: an infinite certificate for the actual weight-seven
+phase at a fixed positive margin.
+Remaining WX endpoints: 1

@@ -184,6 +184,11 @@ fixed margin. The test requires no RH, GRH or KGRH.
 Source for the digit identity: G. Almkvist and A. Granville, Experimental
 Mathematics 8 (1999), 197–203. https://doi.org/10.1080/10586458.1999.10504398
 
+For the prescribed-margin analytic certificate, including the four-term
+proof at δ=1/2, an integer remainder criterion equivalent to cofinal
+strict hits, and the cyclotomic radius criterion for all margins,
+see ZETA7_FIXED_DELTA_CERTIFICATE_B-TIER.txt (MZ-26).
+
 Register
  AX   Ridout's theorem, the MZ-12 local sums and MZ-24 obstruction.
  BX   Conditional implications (1) at ξ and (2) under the stated

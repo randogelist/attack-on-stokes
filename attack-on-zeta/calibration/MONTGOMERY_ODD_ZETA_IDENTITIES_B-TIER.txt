@@ -35,6 +35,7 @@ MZ-22    BX         Exact quadratic decay of the original weight-seven Gram dete
 MZ-23    BX         Primitive denominator growth rules out this weight-seven smallness criterion
 MZ-24    BX         Strong KGRH obstruction from good prime-power approximations at weight seven
 MZ-25    BX         Prime-power transcendence criterion and certified base-5 digit check
+MZ-26    BX         Fixed-margin integer and analytic certificates for weight seven
 
 1. The same zeta value in three coordinates (MZ-01)
 
@@ -1010,6 +1011,29 @@ hit in this finite range. Section 4 of the MZ-25 dossier gives the
 exact counts at weaker Ridout margins and the scope of the result.
 Replays: zeta7_base5_binary_split.cpp and zeta7_prime_power_scan.py;
 zeta7_base5_prefix.py supplies the earlier Euler check.
+
+19. A fixed-margin certificate for the actual ζ(7) phase (MZ-26)
+
+For each reduced denominator 5^h let ρ_h=min_{5 does not divide a}
+|5^h ζ(7)−a|. At δ=1/2, h=3 has an elementary four-term proof of
+0<125ζ(7)−126<125^(−1/2). It is the only hit at this margin in MZ-25's
+million-denominator window.
+
+For arbitrary positive rational δ=p/q use the rational partial sums
+P_N/Q_N of the weight-seven Borwein–Bradley series and its 20/4^N tail.
+The certified distance to the four nonzero residue classes mod 5Q_N
+gives an integer test equivalent, with variable precision, to cofinal
+strict δ-hits. A single predetermined N(h) also gives a sufficient
+test. The missing arithmetic estimate is its recurrence on unbounded h.
+
+Let C_h=|Φ_5(exp(2πi 5^(h−1)ζ(7)))|. The Taylor radius R of
+Σ_{h:C_h>0} z^h/C_h satisfies −log_5 R=limsup(−log_5 ρ_h)/h,
+with any isolated zero discarded. Thus R<5^(−δ) certifies infinitely
+many hits at δ; R<1 suffices for transcendence. No such radius bound
+has been proved here for ζ(7). These deductions require no RH input.
+
+Dossier: ZETA7_FIXED_DELTA_CERTIFICATE_B-TIER.txt
+Finite witness replay for a chosen margin and height: zeta7_delta_witness.py.
 
 Evidence and register scope
 The GP and Euler identities have their own repository source records.
