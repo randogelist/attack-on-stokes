@@ -1,5 +1,5 @@
 TSB_NSE | THERMODYNAMIC SPECTRAL BUDGET
-B-Tier mathematical dossier | Revision 01 | 2026-12-11
+B-Tier mathematical dossier | Revision 02 | 2026-12-11
 Branch: main
 Scope: unforced, mean-zero, smooth incompressible NSE on the unit T^3.
 Classification: CONJECTURAL ROOT + DERIVED ANALYTICAL EQUIVALENCES.
@@ -965,5 +965,622 @@ that must still be established.
 All dependencies remain scoped to unforced periodic three-dimensional NSE.
 Nothing here certifies a whole-space transfer, forced singular seed, SCB,
 IND, OZI, universal native GGH admission, or the all-domain MMSM goal.
+
+======================================================================
+11. REVISION 02: TEMPERATURE CANCELLATION AND NONLINEAR ADMISSION
+======================================================================
+
+Revision basis: edea25fa47c1cea2ada6d2b6d4f8715efeb865b7.
+All TSB01-TSB30 endpoints and the frozen TSB statement are retained.
+The interrupted preceding update was not committed. This revision
+consolidates TSB31-TSB39 and the new adaptive-scale results TSB40-TSB45.
+The alternative laws below are derived equivalences under AN01-AN03,
+not replacements of the frozen conjecture or native GGH.
+Scope remains the fixed, unforced, mean-zero, smooth T^3 equation.
+Provider patch notes checked again; no pin adoption or execution.
+
+TSB31 | TWO_TEMPERATURE_CRITICAL_WORK_IDENTITY | EXACT / EQUIV
+
+For distinct fixed beta_1,beta_2>0 the same ledger satisfies
+
+  D_(beta_2,N)-D_(beta_1,N)
+      =(beta_2-beta_1)*U_N+log Z_(beta_2,N)-log Z_(beta_1,N).
+
+Consequently,
+
+  (D_(beta_2,N)'-D_(beta_1,N)')/(beta_2-beta_1)=U_N'.
+
+Define P_c(u)=-<L u,P_N B(u,u)> using the real Hilbert pairing.
+The modal transfer formula and critical moment identity give
+
+  H_(0,N)*U_N'=sum_k kappa_k Pi_k=P_c(u_N),                 (11.1)
+  (1/2) d/dt ||u_N||_(1/2)^2 + nu||u_N||_(3/2)^2=P_c(u_N).
+
+The temperature derivatives at fixed p_N are also exact:
+
+  partial_beta D_(beta,N)=U_N-E_(q_beta,N)[kappa],
+  partial_beta^2 D_(beta,N)=Var_(q_beta,N)(kappa)>=0,
+  partial_t partial_beta D_(beta,N)=P_c/H_(0,N).
+
+Two-temperature subtraction recovers signed nonlinear critical work.
+One-sided bounds on two derivatives cannot be subtracted as if the lower
+bound on one derivative were known. The identity gives no sign bound.
+
+The temperature-free law
+
+  CW(a,nu): exists C<infinity, forall N,t,
+                  P_c(u_N(t))<=C*nu*||u_N(t)||_1^2         (11.2)
+
+is equivalent to TSB. By (11.1) and the kinetic energy budget, CW
+bounds U_N, hence ACT by TSB10 and regularity by TSB13.
+Conversely TSB15 and TSB11 give a uniform H^3 bound under global
+regularity and |P_c|<=C_B||u_N||_1^2||u_N||_(3/2).
+Thus even the absolute version of (11.2) holds for a global datum.
+
+TSB32 | LOGARITHMIC_ENTROPY_ENVELOPE | EXACT
+
+For 0<theta<=1, lattice annulus counting yields
+
+  Z_(theta,N)<=Z_theta<=C_Z theta^(-3)
+
+with fixed C_Z>=1. Sum the annulus count O((n+1)^2) against
+exp(-2*pi*theta*n) and compare with its elementary integral.
+
+For any probability p on K_N, put U=sum kappa_k p_k.
+Gibbs entropy at theta=1/(1+U) gives
+
+  S_N(p)<=theta*U+log Z_(theta,N)
+         <=1+log C_Z+3 log(1+U).                          (11.3)
+
+Together with S_N>=0 and the uniform fixed-beta bounds on Z,
+
+  D_(beta,N)(p)=beta U+O_beta(log(2+U)),                   (11.4)
+
+uniformly over p and N. Along any sequence with U->infinity,
+D_(beta,N)/U->beta. The exponent 3 is the lattice density-of-states
+exponent, not an isotropy assumption. Information entropy cannot
+compensate at leading order for divergence of critical spectral energy.
+This does not bound that energy. The same proof applies to the full
+lattice at each regular time.
+
+TSB33 | OSGOOD_THERMODYNAMIC_ADMISSION | B-TIER EQUIV
+
+For nonzero initial projection put b_N=(H_(0,N)-H_N)/H_(0,N).
+Then b_N(0)=0, 0<=b_N<=1 and b_N'=nu||u_N||_1^2/H_(0,N).
+Fix a continuous nondecreasing Omega:[0,infinity)->(0,infinity)
+satisfying integral_1^infinity dr/Omega(r)=infinity.
+
+The alternative law is
+
+  OTSB_Omega(a,nu,beta):
+    exists C>=0 finite, forall N,t with H_(0,N)>0,
+    D_(beta,N)'<=C*b_N'*Omega(D_(beta,N)).
+
+Define J_Omega(x)=integral_0^x dr/Omega(r). The chain rule gives
+
+  J_Omega(D_(beta,N)(t))<=J_Omega(K_init)+C*b_N(t)
+                       <=J_Omega(K_init)+C.
+
+Since J_Omega tends to infinity, set
+K_Omega=J_Omega^(-1)(J_Omega(K_init)+C). Then
+
+  sup_(N,t)D_(beta,N)<=K_Omega,
+  ACT_budget<=2H_0/(nu*beta)*(K_Omega+L_beta).              (11.5)
+
+Conversely TSB implies this law after dividing its constant by
+Omega(0)>0. Hence for each such fixed Omega and beta,
+
+  OTSB_Omega <=> TSB <=> ACT <=> global smooth periodic NSE.
+
+Examples:
+  Omega(x)=1+x, J=log(1+x).
+  Omega(x)=(1+x)(1+log(1+x)), J=log(1+log(1+x)).
+For the latter K_Omega=exp(exp(J(K_init)+C)-1)-1.
+The second example admits superlinear production but excludes escape
+during a finite dissipation clock.
+
+Replacing the derivative law by P_c<=C*nu||u_N||_1^2*Omega(U_N)
+gives the temperature-free Osgood law, by (11.1), with identical
+comparison and converse from CW. None of these laws is proved
+for arbitrary smooth data.
+
+TSB34 | SHARP_OSGOOD_BOUNDARY_AND_RECOVERY_ACTION | EXACT / COUNTERMODEL
+
+The pointwise law can be weakened to
+
+  sup_N integral_0^infinity
+          [D_(beta,N)'(t)]_+/Omega(D_(beta,N)(t)) dt<infinity.
+
+This bounds J_Omega(D) by integration. Conversely TSB bounds the
+integral by C/Omega(0), using b_N<=1. Thus this condition is equivalent
+to TSB for the actual canonical family. Finite-horizon variants
+characterize T_max>S.
+
+Sharpness of the scalar comparison argument: if
+J_infty=integral_(D0)^infinity dr/Omega(r)<infinity, define
+d(s) by integral_(D0)^d(s) dr/Omega(r)=J_infty*s for 0<=s<1.
+Then d'=J_infty*Omega(d), but d(s)->infinity as s->1.
+For example Omega(x)=(1+x)^(1+epsilon), epsilon>0, permits escape.
+This is a scalar countermodel, not an NSE energy ledger.
+
+On a hypothetical singular maximal solution the cumulative critical
+action diverges at T by the continuation criterion. Equation (2.2)
+on the full lattice implies U(t)->infinity, hence D_beta(t)->infinity
+by (11.4). A valid uniform Galerkin Osgood law would contradict this.
+
+======================================================================
+12. SHARPER LOGARITHMIC MULTIPLIERS AND HIGH-BAND INTERMITTENCY
+======================================================================
+
+TSB35 | SUBCRITICAL_LOGARITHMIC_MULTIPLIER_REFINEMENT | EXACT ESTIMATE
+
+Fix s>1/2 and choose alpha in (0,1) with alpha>4/(2*s+3).
+As in TSB16, y=|u_hat(k)|/sqrt(2H_(0,N)) in [0,1], p_k>=y^2.
+The inequality sup_(0<y<=1)y^(1-alpha)|log y|=1/(e*(1-alpha))
+gives
+
+  |u_hat(k) log p_k|
+    <= [2/(e*(1-alpha))]*(2H_(0,N))^((1-alpha)/2)
+                                  *|u_hat(k)|^alpha.
+
+For g_hat=u_hat log p_k with zero convention, Holder gives
+
+  sum kappa_k |u_hat(k)|^(2alpha)
+    <= ||u_N||_s^(2alpha)
+       * (sum kappa_k^((1-2*s*alpha)/(1-alpha)))^(1-alpha).
+
+The exponent is strictly below -3, so the lattice sum converges.
+Consequently,
+
+  ||g||_(1/2)<=C_(s,alpha)H_(0,N)^((1-alpha)/2)
+                                       ||u_N||_s^alpha.   (12.1)
+
+For s=1 and alpha=9/10, the entropy derivative obeys
+
+  H_(0,N)|S_N'|<=C H_(0,N)^(1/20)||u_N||_1^(29/10),
+
+  H_(0,N)|D_(beta,N)'|
+    <=C_B||u_N||_1^2
+          [beta||u_N||_(3/2)+C H_(0,N)^(1/20)||u_N||_1^(9/10)].
+
+For s=3/2 and alpha=3/4 the alternative bound is
+
+  ||g||_(1/2)<=C H_(0,N)^(1/8)||u_N||_(3/2)^(3/4).
+
+Thus a uniform H^(3/2) bound suffices directly for the absolute
+derivative law. These estimates sharpen the logarithmic correction,
+not the missing arbitrary-data critical-work bound.
+
+TSB36 | FIXED_LOW_BAND_TOTAL_WORK_BOUND | EXACT ESTIMATE
+
+Fix a physical frequency radius R>0 independently of N,t. Write
+v=P_(kappa<=R)u_N, w=P_(kappa>R)u_N. Set
+
+  X=||u_N||_(1/2)^2, Y=||u_N||_(3/2)^2,
+  h=||w||_(1/2), Y_hi=||w||_(3/2)^2,
+  T(x,y,z)=-<P_N B(x,y),Lz>,
+  P_hi=T(w,w,w), P_low=P_c-P_hi.
+
+Expand in v+w. The seven terms in P_low contain a low-band factor.
+Because Lz lies in V_N, orthogonal projections may be dropped in
+the spatial pairing. The finite-lattice Cauchy-Schwarz estimate gives
+
+  ||v||_infty<=C(1+R)^(3/2)||u_N||_0,
+  ||grad v||_infty+||Lv||_infty
+                     <=C(1+R)^(3/2)||u_N||_1.
+
+If the low factor is the advector put v in L^infty, with one derivative
+on each of the other factors in L^2. If the low factor is advected,
+put grad v in L^infty; if tested, put Lv in L^infty. The two other
+factors then use L^2 and the remaining derivative as appropriate.
+Every term is bounded by C(1+R)^(3/2)||u_N||_0||u_N||_1^2.
+Thus for a constant C_R<=C(1+R)^(3/2),
+
+  |P_low|<=C_R sqrt(2H_0)||u_N||_1^2,
+  sup_N integral_0^infinity |P_low|dt
+       <=L_R:=C_R sqrt(2H_0)*H_0/nu<infinity.             (12.2)
+
+The fixed low-band lifetime budget is unconditional.
+By TSB11, |P_hi|<=C_B h Y_hi. This decomposition counts all triads
+with at least one low factor, not only the energy flux crossing R.
+
+TSB37 | INTERMITTENT_CRITICAL_ADMISSION | B-TIER EQUIV
+
+Fix delta=nu/(2*C_B)>0 (increase C_B if necessary).
+Put Bad_(N,R)={t:h(t)>delta} and
+
+  I_R(a,nu)=sup_N integral_(Bad_(N,R)) Y_hi(t)dt.
+
+The ordinary energy inequality gives
+
+  integral_0^infinity h^2 dt<=H_0/(nu R),
+  |Bad_(N,R)|<=H_0/(nu delta^2 R),                        (12.3)
+
+where the latter is Lebesgue measure. Absorb the high-band work on
+the complement of Bad. Then
+
+  (1/2)X'+(nu/2)Y<=|P_low|+C_B h Y_hi*1_Bad.              (12.4)
+
+If I_R<infinity for one fixed R, divide by sqrt(1+X), use h<=sqrt X,
+and integrate to get sqrt(1+X(t))<=K_R, where
+
+  K_R=sqrt(1+||a||_(1/2)^2)+L_R+C_B I_R.
+
+Integrate (12.4) again:
+
+  ACT_budget<=(2/nu)[(1/2)||a||_(1/2)^2+L_R+C_B K_R I_R].
+
+This implies global smoothness and TSB. Conversely global smoothness
+gives M_3=sup_(N,t)||u_N||_3<infinity by TSB15, hence
+h^2<=R^(-5)M_3^2. For all sufficiently large finite R the bad-time
+set is empty uniformly in N,t. Since I_R decreases with R,
+
+  TSB <=> exists R>0: I_R<infinity
+      <=> lim_(R->infinity)I_R=0 <=> global smoothness.
+
+In a singular case I_R=infinity for every fixed R, although
+(12.3) bounds the Lebesgue measure of the bad sets. This identifies
+a possible concentration of critical dissipation on short intervals.
+
+TSB38 | EXCESS_HIGH_BAND_WORK_ADMISSION | B-TIER EQUIV
+
+Use the signed excess
+
+  E_R=sup_N integral_0^infinity
+                  [P_hi-(nu/2)Y_hi]_+ dt.
+
+The excess vanishes outside Bad_(N,R). The critical identity yields
+
+  (1/2)X'+(nu/2)Y<=|P_low|+[P_hi-(nu/2)Y_hi]_+.
+
+Therefore, if E_R<infinity for one fixed R,
+
+  ACT_budget<=(2/nu)[(1/2)||a||_(1/2)^2+L_R+E_R].
+
+Conversely global smoothness gives E_R=0 for all sufficiently large R,
+as above. Thus TSB <=> exists R:E_R<infinity.
+No monotonicity in R is asserted for E_R. This localizes the missing
+signed estimate without proving it. All finite-horizon variants of
+TSB36-TSB38 follow with time restricted to [0,S], using TSB20.
+
+======================================================================
+13. ENTROPY COMPACTNESS AND ESCAPED CRITICAL MOMENT
+======================================================================
+
+TSB39 | UNIFORM_ENTROPY_TAIL_AND_DEFECT_IDENTITY | EXACT / LIMIT
+
+For probabilities on the full nonzero lattice with U=sum kappa_k p_k<=K,
+write m_R=sum_(kappa>R)p_k<=K/R. Apply the Gibbs bound at theta=1/R
+to the conditional tail distribution p_k/m_R when m_R>0:
+
+  -sum_(kappa>R)p_k log p_k
+       <=K/R+m_R log Z_(1/R)-m_R log m_R.
+
+The expression is zero for a zero tail. For R sufficiently large,
+m_R<=K/R<=1/e, and (11.3) and partition counting give a uniform
+O_K((1+log R)/R) entropy-tail bound. Therefore coordinatewise convergence
+p_j->p under uniformly bounded first moments preserves total mass
+and Shannon entropy; Fatou gives U(p)<=liminf_j U(p_j).
+
+If U(p_j)->U_*<infinity, then with the fixed full-lattice Gibbs law,
+
+  lim_j D_beta(p_j)-D_beta(p)=beta*(U_*-U(p))>=0.           (13.1)
+
+For increasing cutoff supports the same holds with their truncated
+Gibbs laws, since their partition functions converge to Z_beta.
+The entire possible free-energy defect is an escaped critical first
+moment, not an entropy defect.
+
+Abstract example: choose a fixed frequency k0 and distinct frequencies
+k_j with kappa_(k_j)=R_j->infinity. Set
+p_j=(1-R_j^(-1))*delta_k0+R_j^(-1)*delta_kj.
+Then p_j tends in total variation to delta_k0, S(p_j)->0, yet
+U(p_j)->kappa_k0+1. Replacing R_j^(-1) by R_j^(-1/2) gives divergence
+of U despite entropy convergence. These are probability countermodels,
+not claims about NSE trajectories.
+
+======================================================================
+14. ADAPTIVE CRITICAL ADMISSION SCALE AND SIGNED WORK
+======================================================================
+
+TSB40 | ADAPTIVE_CRITICAL_ADMISSION_SCALE | DEF / EXACT
+
+Let physical frequencies kappa_k=2*pi*|k| as in TSB01, and
+delta_nu=nu/(2*C_B)>0 as above. For each canonical Galerkin path put
+
+  R_N(t)=min{2^j : j>=0 integer,
+                      ||P_(kappa>2^j)u_N(t)||_(1/2)<=delta_nu}.
+
+Existence follows because u_N has finite Fourier support.
+The scale is Borel measurable: every candidate tail norm is continuous
+in time, and the dyadic set of candidates is countable. The reference
+radius 1 is below kappa_min=2*pi, so when R_N=1 there are no active
+low-band Fourier modes. Define
+
+  S_(N,R)(t)=sum_(0<kappa_k<=R) kappa_k |u_hat_N(t,k)|,
+  S_N^ad(t)=S_(N,R_N(t))(t),
+  A_N^scale(t)=R_N(t)*1_(R_N(t)>1).
+
+All these quantities are measured on the unchanged physical trajectory.
+No differentiation of R_N or cutoff trajectory is needed; R_N may
+jump. This is an auxiliary intrinsic GGH scale, not a new native
+certificate definition.
+
+TSB41 | LOWEST_FREQUENCY_TRIAD_CANCELLATION | EXACT ESTIMATE
+
+For real solenoidal finite-mode u, let xi_k=2*pi*k,
+kappa_k=|xi_k|. Use the Fourier reality condition and the closed
+triad a+b+c=0 in the real spatial pairing. Then the critical work is
+
+  P_c(u)=-Re sum_(a+b+c=0)
+       i*(u_hat(a) dot xi_b)*(u_hat(b) dot u_hat(c))*kappa_c.
+
+The dot in this closed-triad formula is bilinear (no complex
+conjugation); taking the real part accounts for the real pairing.
+All modes are nonzero and in K_N. Incompressibility gives
+u_hat(a) dot xi_c=-u_hat(a) dot xi_b. Interchanging b and c gives
+
+  P_c(u)=-(1/2) Re sum_(a+b+c=0)
+    i*(u_hat(a) dot xi_b)*(u_hat(b) dot u_hat(c))
+                                      *(kappa_c-kappa_b). (14.1)
+
+The same identity holds for any restriction on triads invariant
+under swapping b,c, including the all-high restriction and its
+complement. The Leray/Galerkin projections are removed in the pairing
+with Lu, which lies in their range.
+
+The absolute multiplier in (14.1) is bounded by
+
+  min(kappa_b,kappa_c)*|kappa_c-kappa_b|.
+
+Let kappa_min, kappa_mid, kappa_max denote the sorted magnitudes
+of the three triad frequencies in THIS expression. If a is a smallest
+mode, |kappa_c-kappa_b|<=kappa_a by a+b+c=0. The coefficient is then
+at most kappa_a*sqrt(kappa_b*kappa_c). If b is smallest, it is at
+most kappa_b*kappa_c, and kappa_c<=kappa_a+kappa_b<=2*kappa_a.
+This gives a bound sqrt(2)*kappa_b*sqrt(kappa_a*kappa_c).
+The case c smallest is symmetric. Thus in every case the coefficient
+is at most sqrt(2)*kappa_min*sqrt(kappa_mid*kappa_max).
+
+For P_c(u)-P_c(P_(kappa>R)u), retain triads with at least one
+frequency <=R. Assign a smallest mode as the low factor (ties may
+be assigned arbitrarily or overcounted by the three choices).
+For fixed low mode ell, apply Cauchy-Schwarz to the convolution
+
+  sum_(b+c=-ell) sqrt(kappa_b)|u_hat(b)|
+                              *sqrt(kappa_c)|u_hat(c)|
+      <= sum_k kappa_k|u_hat(k)|^2=X.
+
+Consequently, with a universal fixed C_tri independent of N,R,t,
+
+  |P_c(u)-P_c(P_(kappa>R)u)|
+     <=C_tri [sum_(0<kappa_k<=R)kappa_k|u_hat(k)|] X.        (14.2)
+
+This estimate retains the gain from the smallest frequency in the
+signed convection coefficient. The elementary low-band bound TSB36
+remains useful for an integrated estimate with the kinetic-energy
+budget alone. Equation (14.2) instead yields a multiplicative
+critical-energy estimate at a dynamically chosen scale.
+
+TSB42 | ADAPTIVE_SPECTRAL_STRAIN_ADMISSION | B-TIER EQUIV
+
+Choose R=R_N(t). The high-band critical norm is <=delta_nu, hence
+TSB11 gives |P_c(w)|<=C_B delta_nu Y_hi<=(nu/2)Y.
+Combining with (14.2) and the actual critical identity yields
+
+  X_N'(t)+nu Y_N(t)<=2 C_tri S_N^ad(t) X_N(t),             (14.3)
+
+where X_N=||u_N||_(1/2)^2 and Y_N=||u_N||_(3/2)^2.
+This is valid at every time regardless of discontinuities of R_N.
+No time derivative of w or of a cutoff projection is taken.
+
+Define
+
+  L_ad(a,nu)=sup_N integral_0^infinity S_N^ad(t) dt.
+
+If L_ad<infinity, multiply (14.3) by
+exp(-2 C_tri integral_0^t S_N^ad).
+Integration and positivity give, separately,
+
+  sup_(N,t) X_N(t)<=||a||_(1/2)^2 exp(2 C_tri L_ad),
+  ACT_budget<=||a||_(1/2)^2 exp(2 C_tri L_ad)/nu.           (14.4)
+
+Thus TSB13 supplies global smoothness. Conversely assume global
+smoothness. TSB15 gives uniform M_3, so for a sufficiently large
+fixed dyadic R_* all tails obey R_*^(-5)M_3^2<=delta_nu^2.
+Minimality gives R_N(t)<=R_* for every N,t.
+On this fixed band, S_N^ad<=C_(R_*)||u_N||_0 by finite-lattice
+Cauchy-Schwarz. The mean-zero kinetic energy identity yields
+
+  ||u_N(t)||_0<=||a||_0 exp(-nu*(2*pi)^2*t).
+
+Its integral is uniformly finite. Thus L_ad<infinity.
+
+Exact result:
+
+  TSB(a,nu,beta) <=> L_ad(a,nu)<infinity
+                 <=> global smoothness at the same viscosity.
+
+For a finite horizon S, restrict the integral to [0,S].
+The same proof and the finite-window version of M_3 characterize
+T_max>S. The forward implication does not require the global
+H^3 estimate; that estimate is only used for the converse.
+
+TSB43 | UNCONDITIONAL_ADAPTIVE_SCALE_OCCUPATION_BUDGET | EXACT
+
+If R_N(t)=2^j>1, minimality implies that the high-band norm at the
+preceding radius R_N/2 exceeds delta_nu. On those high modes,
+kappa_k>R_N/2, so
+
+  ||u_N||_1^2 >= (R_N/2)||P_(kappa>R_N/2)u_N||_(1/2)^2
+               > (R_N/2)*delta_nu^2.
+
+Therefore pointwise, including R_N=1 where the left side vanishes,
+
+  A_N^scale(t)<=2*delta_nu^(-2)*||u_N(t)||_1^2.
+
+The ordinary energy identity now gives the global uniform bound
+
+  sup_N integral_0^infinity A_N^scale(t)dt
+        <=B_scale:=2H_0/(nu*delta_nu^2)<infinity.          (14.5)
+
+This is stronger than the separate Lebesgue-measure bounds for bad
+sets. In particular for every R>=1 the measure of {R_N>R} is at most
+B_scale/R, and the entire positive dyadic occupation budget satisfies
+
+  sum_(j>=1) 2^j |{t:R_N(t)=2^j}| <=B_scale.
+
+There is no uniform bound on the largest attained R_N(t) in (14.5),
+nor on the critical action concentrated when that scale is large.
+The inactive baseline R_N=1 is deliberately excluded: integrating
+the baseline over an infinite time horizon would give infinity even
+for the zero solution.
+
+For the actual maximal smooth solution, a dyadic radius exists at
+every regular time by smoothness, and the same proof yields (14.5)
+on its maximal interval. The Galerkin version is the uniform
+continuation receiver. No compactness at a hypothetical singular
+terminal time is used.
+
+TSB44 | LOGARITHMIC_STRAIN_PER_SCALE_LAW | B-TIER EQUIV
+
+Define the dimensionless Z_N=1+X_N/nu^2>=1.
+The refined law is
+
+  SPS_log(a,nu):
+    exists C_a,nu>=0 finite, forall N,t,
+    S_N^ad(t)<=C_a,nu A_N^scale(t)*(1+log Z_N(t)).          (14.6)
+
+This requests a bound only on strain per unit active frequency.
+Both sides vanish when R_N=1. It is weaker in its allowed growth than
+a uniform bound on S_N^ad/A_N^scale, and its coefficient is independent
+of Galerkin cutoff and time.
+
+By (14.3),
+  (log Z_N)'<=2 C_tri S_N^ad
+            <=2 C_tri C_a,nu A_N^scale*(1+log Z_N).
+
+Indeed X_N/(nu^2+X_N)<=1. Use (14.5) and the scalar integrating factor:
+
+  1+log Z_N(t)
+      <=(1+log Z_N(0))*exp(2 C_tri C_a,nu B_scale).
+
+Thus Z_N is uniformly bounded. Substitution in (14.6) yields finite
+L_ad, hence global smoothness by TSB42. Conversely global smoothness
+gives uniform M_3 and
+  S_N^ad<=sum_k kappa_k|u_hat_N(k)|
+         <=(sum_k kappa_k^(-4))^(1/2)||u_N||_3.
+The lattice sum converges. On the active set A_N^scale>=2, so a
+finite constant in (14.6) follows; off the active set S_N^ad=0.
+
+Consequently SPS_log <=> TSB <=> global smoothness.
+The proposed law (14.6) remains open for arbitrary smooth input.
+It is not a consequence of (14.5) alone.
+
+TSB45 | GENERAL_SCALE_CLOCK_OSGOOD_RECEIVER | B-TIER EQUIV
+
+The previous law is a special case of the following family.
+Fix a positive continuous nondecreasing omega:[1,infinity)->(0,infinity)
+with
+
+  integral_1^infinity dz/(z*omega(z))=infinity.
+
+Define the integrated normalized low-band strain action
+
+  W_omega(a,nu)
+     =sup_N integral_0^infinity S_N^ad(t)/omega(Z_N(t))dt.
+
+If W_omega<infinity, then by (14.3),
+
+  d/dt [integral_1^Z_N(t) dz/(z*omega(z))]
+       <=2 C_tri S_N^ad(t)/omega(Z_N(t)).
+
+The divergent integral at infinity supplies a uniform bound on Z_N.
+Monotonicity of omega then gives L_ad<=omega(sup Z_N)*W_omega.
+Thus W_omega<infinity implies TSB by TSB42.
+Conversely global smoothness gives L_ad<infinity, hence
+W_omega<=L_ad/omega(1)<infinity.
+
+In particular the pointwise law
+
+  S_N^ad<=C A_N^scale*omega(Z_N)
+
+supplies W_omega<=C B_scale by (14.5). Conversely for global smooth
+data the M_3 estimate in TSB44 supplies this law for any such omega.
+For omega(z)=1+log z one recovers (14.6).
+The finite-window versions hold with integrals restricted to [0,S].
+
+The remaining task has a precise formulation:
+prove an admissible Osgood growth bound for the actual LOW-band
+Fourier strain per active frequency, or prove W_omega finite directly.
+The physical energy budget already supplies the integrable scale
+clock; the missing estimate couples strain to it.
+
+For comparison, elementary Cauchy-Schwarz only gives
+
+  S_N^ad<=C (1+R_N)^(3/2)||u_N||_1
+  S_N^ad<=C (1+R_N)^2 sqrt(X_N)
+
+on the active set. Neither estimate implies the Osgood law using
+(14.5) alone. For example arbitrary positive scalar functions R(t)
+and S(t) can have integrable R but nonintegrable S, without any
+violation of a bound S<=R^2. This observation is a comparison
+obstruction, not a constructed NSE solution or proof of independence.
+
+======================================================================
+15. REVISION 02 INDEX AND NEXT OPEN PROVIDER
+======================================================================
+
+ID       Endpoint                                      Classification
+TSB31    TWO_TEMPERATURE_CRITICAL_WORK_IDENTITY          exact + equiv
+TSB32    LOGARITHMIC_ENTROPY_ENVELOPE                    exact
+TSB33    OSGOOD_THERMODYNAMIC_ADMISSION                  B-Tier equiv
+TSB34    SHARP_OSGOOD_BOUNDARY_AND_RECOVERY_ACTION       exact + countermodel
+TSB35    SUBCRITICAL_LOGARITHMIC_MULTIPLIER_REFINEMENT    exact estimate
+TSB36    FIXED_LOW_BAND_TOTAL_WORK_BOUND                 unconditional
+TSB37    INTERMITTENT_CRITICAL_ADMISSION                 B-Tier equiv
+TSB38    EXCESS_HIGH_BAND_WORK_ADMISSION                  B-Tier equiv
+TSB39    UNIFORM_ENTROPY_TAIL_AND_DEFECT_IDENTITY         exact + limit
+TSB40    ADAPTIVE_CRITICAL_ADMISSION_SCALE               definition + existence
+TSB41    LOWEST_FREQUENCY_TRIAD_CANCELLATION              exact estimate
+TSB42    ADAPTIVE_SPECTRAL_STRAIN_ADMISSION              B-Tier equiv
+TSB43    UNCONDITIONAL_ADAPTIVE_SCALE_OCCUPATION_BUDGET   unconditional
+TSB44    LOGARITHMIC_STRAIN_PER_SCALE_LAW                B-Tier equiv
+TSB45    GENERAL_SCALE_CLOCK_OSGOOD_RECEIVER             B-Tier equiv
+
+Principal dependency chain:
+  TSB01,02,11 -> TSB40,41,43.
+  TSB40,41 + critical absorption -> TSB42.
+  TSB42,43 -> TSB44 and TSB45.
+  TSB15 -> converses.
+  TSB42 -> TSB13 -> actual physical regularity -> TSB18.
+  Native GGH calibration and selected-readout gap remain separate.
+
+Proposed next provider:
+  TSB_ADAPTIVE_SCALE_OSGOOD_PROVIDER:
+    for each a in X and nu>0, prove W_omega(a,nu)<infinity
+    for one prescribed allowed omega (e.g. 1+log z), or establish
+    the sufficient pointwise strain-per-scale inequality of TSB44.
+
+This is a concrete analytical localization: the clock is controlled
+unconditionally, and high-band work can be absorbed at every time.
+No proof of the remaining strain bound is claimed. The equivalence
+does not by itself establish the provider or universal NSE.
+
+Priority for later native work (explicit worker assignment required):
+  M1: prove the lowest-frequency closed-triad symmetrization and
+      cutoff-uniform convolution estimate.
+  M2: prove adaptive radius measurability and occupation budget.
+  M3: prove the finite-window Osgood receiver and actual native
+      continuation adapters without importing the desired closure.
+
+The principal new A-Tierability candidates are the conditional
+adaptive-strain receiver and the unconditional scale occupation
+budget, subject to resolving exact native definitions and analytic
+dependency interfaces. Literature novelty is not asserted; low-mode
+and dissipation-wavenumber regularity criteria have related themes.
+The root TSB, universal regularity, and fixed-law MMSM closure are OPEN.
+No Lean/Lake/kernel execution, provider-pin change, worker assignment,
+new branch or project-goal change has taken place.
 
 END OF B-TIER DOSSIER
