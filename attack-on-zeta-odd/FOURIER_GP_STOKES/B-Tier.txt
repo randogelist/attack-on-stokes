@@ -768,16 +768,6 @@ gives
     = (-1)^(k+1)/(2(2k-1)!)
       * integral_R
           [d^(2k-1)/dt^(2k-1) tanh(pi*t)]
-          * G_(k,N,q)(N-1/2+i*t)^2? 
-          dt.
-
-Correction: G is already the square Mellin/beta quotient in this
-section. In the contour formula the integrand is G itself, not G^2:
-
-  L_(k,N,q)
-    = (-1)^(k+1)/(2(2k-1)!)
-      * integral_R
-          [d^(2k-1)/dt^(2k-1) tanh(pi*t)]
           * G_(k,N,q)(N-1/2+i*t) dt.
 
 The derivative of tanh has poles of order 2k at
