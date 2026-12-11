@@ -5,8 +5,6 @@ noncomputable section
 
 namespace AttackOnZetaSeriousCandidateKGRH
 
-open AttackOnZeta
-
 /--
 A rational additive phase is one whenever its reduced denominator divides
 the integer frequency.
@@ -30,7 +28,7 @@ theorem complex_exp_rat_phase_eq_one
 /-- Rationality makes the KINGS phase exactly one on denominator multiples. -/
 theorem kingsPhase_eq_one_of_rat
     (k n : ℕ) (r : ℚ)
-    (hr : AttackOnZeta.oddZeta k = (r : ℝ))
+    (hr : oddZeta k = (r : ℝ))
     (hq : r.den ∣ kingsPolynomial k n) :
     kingsPhase k n = 1 := by
   unfold kingsPhase
@@ -44,7 +42,7 @@ the progression 1 mod L has trivial KINGS phase.
 -/
 theorem phase_one_on_progression
     (k L n : ℕ) (hL : 2 ≤ L) (r : ℚ)
-    (hr : AttackOnZeta.oddZeta k = (r : ℝ))
+    (hr : oddZeta k = (r : ℝ))
     (hqL : r.den ∣ L)
     (hclass : (n : ZMod L) = 1) :
     kingsPhase k n = 1 := by
@@ -63,7 +61,7 @@ prime series on the real axis.
 -/
 theorem kingsPrimeSeries_eq_real_of_rat
     {k L : ℕ} (hL : 2 ≤ L) (r : ℚ)
-    (hr : AttackOnZeta.oddZeta k = (r : ℝ))
+    (hr : oddZeta k = (r : ℝ))
     (hqL : r.den ∣ L)
     (sigma : ℝ) :
     kingsPrimeSeries k L (sigma : ℂ) =
