@@ -47,7 +47,7 @@ near s=1.
 The Lean development should preserve this dependency explicitly:
 
   CX03 strong KGRH
-      -> BX10 local holomorphic/log-derivative regularity at s=1
+      -> BX10 differentiated Euler-product identity and local analytic log-derivative regularity
       -> BX01 rational-denominator contradiction
       -> universal odd-zeta irrationality.
 
@@ -56,11 +56,12 @@ Dirichlet series is part of BX10's exact interface. It must be proved
 from the Euler product on Re(s)>1 (or imported from a matching
 certified project theorem); it must not be hidden as an extra CX.
 
-ARITHMETIC CONTRADICTION
-------------------------
+ARITHMETIC CONTRADICTION — DIVERGENCE ROUTE
+--------------------------------------------
 
-Assume for contradiction that z_k=ζ(2k+1)=a/q in lowest terms.
-Choose j >= max(q,2) from CX03 and set L=j!. Then q|L.
+Assume for contradiction that z_k=ζ(2k+1)=r is rational, with
+denominator q=r.den. Choose j >= max(q,2) from CX03 and set L=j!.
+Then q|L.
 
 For every prime p=1 mod L,
 
@@ -70,21 +71,26 @@ so
 
   exp(2*pi*i*z_k*Q_k(p)) = 1.
 
-The twisted logarithmic derivative on the real axis therefore equals
-the untwisted prime sum on the progression p=1 mod L. The fixed-modulus
-prime number theorem in arithmetic progressions gives
+The differentiated Euler-product identity BX10 therefore identifies
+the logarithmic derivative on the real axis with
 
-  lim_(sigma downarrow 1)
-    (sigma-1) D_(k,L)(sigma) = 1.
+  D_(k,L)(sigma)
+    = phi(L) * sum_(p prime, p=1 mod L)
+        (log p) p^(-sigma),                 sigma>1.
 
-On the other hand, BX10 gives a holomorphic continuation of D_(k,L)
-at s=1, hence it is bounded there and
+Strong KGRH makes D holomorphic at s=1, hence bounded for real sigma
+sufficiently close to one.
 
-  lim_(sigma downarrow 1)
-    (sigma-1) D_(k,L)(sigma) = 0.
+But the existing Mathlib theorem
+  ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div
+proves that
+  sum_(p prime, p=1 mod L) (log p)/p
+is not summable. Equivalently, its finite partial sums are unbounded.
+For each fixed finite cutoff, the corresponding sigma-sum is
+continuous at sigma=1. The bound on D therefore transfers to a
+uniform bound on every exponent-one finite partial sum. Contradiction.
 
-Contradiction. The modulus L is fixed after j is selected; no uniform
-PNT-AP estimate in L is used.
+This uses no PNT-AP asymptotic and no uniform estimate in L.
 
 DEPENDENCY CLASSIFICATION
 -------------------------
@@ -92,14 +98,16 @@ DEPENDENCY CLASSIFICATION
   CX03:
     KGRH_STRONG_COFINAL. The sole conjectural input.
 
-  BX03:
-    PNT_AP_ABELIAN_RESIDUE for each fixed L. This is the classical
-    fixed-modulus PNT-AP consequence, not a conjecture. Its Lean
-    theorem-provider or certified import must be identified.
+  Existing certified Mathlib theorem:
+    ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div.
+    It supplies divergence of the prime logarithmic harmonic series
+    in every invertible residue class. No PNT-AP premise is required.
 
   BX10:
-    Strong KGRH -> local analytic logarithmic-derivative continuation
-    and zero Abelian residue at s=1.
+    KGRH_LOG_DERIVATIVE_PRIME_SERIES_IDENTITY.
+    Differentiate the Euler product on Re(s)>1 and identify the
+    logarithmic derivative with the twisted prime Dirichlet series.
+    This is an established analytic identity to formalize, not a CX.
 
   BX01:
     Factorial-modulus rational-denominator contradiction.
