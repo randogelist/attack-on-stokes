@@ -28,7 +28,7 @@ SOURCE STATUS:
   The alternate mixed-HVR Lean source remains separate.
 EVIDENCE:
   Latest corrected KGRH source commit:
-  8756ed321828d97f0aea9ee0e0290863d24b9f99.
+  a39393455beb2ba38c4009444bacb6c09a3206bb.
   Request 03, source 232ca645101d9b81b4d2208529c16698089b0cef,
   worker leaner-e-02, was observed FINISHED with exit_code=1 in phase
   build. User-supplied request-bound diagnostics identify four Lean
@@ -39,7 +39,7 @@ EVIDENCE:
     * Tendsto missing from imports/scope.
   The four request-03 source corrections are committed in bf2da61a41076c78385be01feb063366f3c4015c.
   A further PhaseCollapse identity correction and explicit imports are
-  committed in 8756ed321828d97f0aea9ee0e0290863d24b9f99.
+  committed in a39393455beb2ba38c4009444bacb6c09a3206bb.
   Corrected request 04:
     SUBMITTED to randogelist/test/main at scheduler commit
     b12970b2f5c85ab586e9561e0aad4cd2c8480a99;
@@ -3816,10 +3816,11 @@ The previous source correction had removed .symm. That was incorrect.
 The current source restores .symm.
 
 Latest source correction:
-  8756ed321828d97f0aea9ee0e0290863d24b9f99.
+  a39393455beb2ba38c4009444bacb6c09a3206bb.
 
 The same edit explicitly imports:
   Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+  Mathlib.Data.Complex.Basic
   Mathlib.Data.Rat.Cast.Lemmas
 
 Request 04 remains immutably bound to:
