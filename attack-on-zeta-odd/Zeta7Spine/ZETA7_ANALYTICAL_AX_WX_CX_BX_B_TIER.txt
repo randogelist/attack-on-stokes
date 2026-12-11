@@ -2231,11 +2231,14 @@ The global all-weight theorem remains available separately.
 16.5. Remaining formal obligation — BX10
 
 The current Lean source makes the differentiated Euler-product bridge
-explicit as the structure KGRHLogDerivativeBridge. Its fields include:
+explicit as the structure KGRHLogDerivativeBridge. Its fields are:
 
   realSummable;
-  complexSummable;
   derivativeAgreement.
+
+The unused complexSummable provider field has been removed. The complex
+Dirichlet-series convergence needed for termwise differentiation belongs
+inside the proof of derivativeAgreement, not in the public interface.
 
 The public receivers currently take BX10Family (or BX10SevenFamily)
 as an explicit theorem-provider argument. This is not a second
