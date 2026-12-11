@@ -2438,11 +2438,15 @@ project sources. This is the exact remaining WX01 edge.
 ======================================================================
 
 PROMOTED TO BX:
-  * exact dyadic unit Gauss-vector Parseval identity;
-  * vanishing principal-character coordinate for q=2^P;
-  * exact additive-character / Dirichlet-character decomposition;
-  * dyadic rationality obstruction and mixed-budget threshold;
-  * universal dyadic Jensen/HVR conditional receiver.
+  * exact dyadic unit Gauss-vector Parseval identity and flat support
+    on primitive characters of conductor 2^P;
+  * vanishing principal-character coordinate and exact additive/
+    Dirichlet-character decomposition;
+  * unconditional lower bound ruling out a subexponential direct
+    dyadic prime partial-sum budget;
+  * universal dyadic Jensen/HVR conditional receiver;
+  * exact Gauss-direction Gram compression and the sqrt(phi(2^P))
+    loss from individual characterwise bounds.
 
 STILL WX01:
   Construct the coherent cross-character HVR/GP packet on the full
