@@ -3,9 +3,11 @@ ODD_ZETA_SERIOUS_CANDIDATE — KGRH-ONLY CONDITIONAL A-TIER HANDOFF
 
 STATUS
 ------
-KGRH-specific Lean source candidate prepared and statically read back.
-Immutable native request kgrh-odd-zeta-20261211-01 was published to
-randogelist/test/main; publication state is SUBMITTED only.
+KGRH-specific Lean source candidate corrected, isolated and statically read back.
+The KGRH package now defines its own actual Mathlib odd-zeta carrier in
+Spine/Core.lean and no longer imports the mixed-HVR OddZetaConditional
+receiver. The corrected immutable request kgrh-odd-zeta-20261211-02
+was published to randogelist/test/main; publication state is SUBMITTED only.
 No Lean/Lake/kernel result has been observed.
 Classification: one-CX conditional source candidate; A-Tierability ready
 on paper. The BX10 logarithmic-derivative bridge is proved internally
@@ -35,10 +37,10 @@ EXACT THEOREM
 -------------
 
   forall k : Nat, 1 <= k ->
-    Irrational (AttackOnZeta.oddZeta k)
+    Irrational (AttackOnZetaSeriousCandidateKGRH.oddZeta k)
 
-where oddZeta k is the actual real part of Mathlib's
-riemannZeta ((2*k+1 : Nat) : Complex).
+where oddZeta is defined in Spine/Core.lean by the exact expression
+  (riemannZeta ((2*k+1 : Nat) : Complex)).re.
 
 EXPLICIT CONJECTURAL INPUT — CX03 ONLY
 --------------------------------------
@@ -142,6 +144,7 @@ SOURCE LAYOUT
   ODD_ZETA_SERIOUS_CANDIDATE_KGRH/
     main.lean
     Spine/
+      Core.lean
       Inputs.lean
       PhaseCollapse.lean
       LogDerivative.lean
@@ -175,9 +178,12 @@ relabelled as the CX03 proof.
 EVIDENCE / WORKER BINDING
 -------------------------
 
-  KGRH-specific Lean source: PREPARED; static readback only.
-  Latest KGRH source edit: 01713fd5feae37fabebb6feb5b07086ed8ceab91.
-  Repository main HEAD observed during final status readback: 31d457bd34719f7783de0118cfb997eef5c1ecf7.
+  KGRH-specific Lean source: CORRECTED; static readback only.
+  Latest exact source commit: b35ce641b915d450b770892dc0e207ad7b1535cd.
+  Repository main HEAD at corrected source publication: b35ce641b915d450b770892dc0e207ad7b1535cd.
+  The KGRH route imports Core.lean, not the mixed-HVR OddZetaConditional module.
+  Direct imports now include the prime-progression theorem, L-series derivative,
+  real-power continuity, finite-sum continuity, totient and factorial arithmetic.
   Added the zeta(7)-only theorem with the minimal k=3 KGRH slice.
   Current zeta(7) public argument:
     KGRHStrongCofinalSeven only.
@@ -188,17 +194,19 @@ EVIDENCE / WORKER BINDING
     production runtime = NOT_IMPLEMENTED_OR_VERIFIED;
     actual_registered_workers = null;
     direct_remote_assistant_connected = false.
-  No authenticated KGRH worker assignment or request exists.
-  KGRH-specific compile request: kgrh-odd-zeta-20261211-01.
-  Scheduler repository commit: c5db8ee154e17281c84a770636d000ae34daa1ba.
+  KGRH-specific corrected compile request: kgrh-odd-zeta-20261211-02.
+  Scheduler repository commit: bb02d792d24ef8d33889746dae418a162dd6478b.
   Exact binding:
     source repository: randogelist/attack-on-stokes
-    source commit: 83f9ef01e683c9102ecb40c004b9cc9459c5f098
+    source commit: b35ce641b915d450b770892dc0e207ad7b1535cd
     package: attack-on-zeta
     target: +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts
     worker: leaner-e-01
   State: SUBMITTED (publication acknowledgement).
-  QUEUED/RUNNING/FINISHED: UNKNOWN; no polling performed.
+  Previous request kgrh-odd-zeta-20261211-01 is bound to the pre-isolation
+  source commit 83f9ef01e683c9102ecb40c004b9cc9459c5f098; its later states
+  remain UNKNOWN and it is superseded as the current source candidate.
+  QUEUED/RUNNING/FINISHED for request 02: UNKNOWN; no polling performed.
   Native compilation/kernel audit: no result observed.
   Final certification: NOT CLAIMED.
 
