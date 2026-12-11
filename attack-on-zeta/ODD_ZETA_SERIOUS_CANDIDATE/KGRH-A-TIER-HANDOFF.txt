@@ -16,6 +16,14 @@ WORKING BRANCH: main
 PACKAGE ROOT: attack-on-zeta
 PLANNED PACKAGE: OddZetaSeriousCandidateKGRH
 TOOLCHAIN: leanprover/lean4:v4.33.0
+FOUNDATION:
+  NativeMathlib433 (path dependency, fixed toolchain, restoreAllArtifacts);
+  Mathlib source pin db584cd6d46c92f209a44c0f1c829460d327499d;
+  source pins for LeanSearchClient, Qq, aesop, batteries, importGraph,
+  plausible, proofwidgets are recorded in SOURCE_PINS.json.
+CACHE:
+  Compatible compiled import/cache availability on E: UNKNOWN;
+  no worker cache readback has been performed.
 PLANNED TARGET MODULE:
   +ODD_ZETA_SERIOUS_CANDIDATE_KGRH.main:leanArts
 PLANNED PUBLIC DECLARATIONS:
@@ -167,8 +175,8 @@ EVIDENCE / WORKER BINDING
 -------------------------
 
   KGRH-specific Lean source: PREPARED; static readback only.
-  Latest KGRH source edit: 722fdd24c40083ae9ce4b498b343b701f244ca65.
-  Repository main HEAD observed during this A-Tier attempt: d448446b31beaa01c05121eaad6d1d6bacd2518d.
+  Latest KGRH source edit: 977318abb1ffa0e3984a92254a878caa74d3e1f3.
+  Repository main HEAD observed during final status readback: 31d457bd34719f7783de0118cfb997eef5c1ecf7.
   Added the zeta(7)-only theorem with the minimal k=3 KGRH slice.
   Current zeta(7) public argument:
     KGRHStrongCofinalSeven only.
