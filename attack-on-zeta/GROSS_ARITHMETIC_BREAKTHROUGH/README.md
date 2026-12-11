@@ -1,46 +1,38 @@
 # GROSS_ARITHMETIC_BREAKTHROUGH (GAB)
 
-**Version:** 35  
+**Version:** 36  
 **Status:** B-Tier research dossier  
 **Date:** 11 December 2026  
 **Branch:** `main`
 
 ## Current preferred route
 
-The v35 priority correction is the **one-seed / two-selector / reduced-Wronskian route**.
+The preferred direct route remains **one cofinal seed / two selector flavours / reduced Wronskian**.
 
-For each target (k), the admitted cofinal frontier supplies one later occupied seed (j>k). The derivative and gamma raw channels give distinct selector parameters. If both channels evaluate the same synchronized SOLOBOLO state, two-selector interpolation yields
+Version 36 adds an explicit common spectral carrier for GP and SOLOBOLO:
 
-[
-T_{\rho,n}=R_n+(\rho-1)Q_n,
-\qquad
-Q_n=\Delta_n\zeta(2k+1)+Y_n,
-\qquad
-R_n=X_n+Y_n.
-]
+- One Hilbert space (L^2((0,1),dx/(1-x))).
+- One positive contraction (S=M_x) and one commuting degree operator (D=M_{-log x}).
+- An exact realization of every shifted-Hurwitz SOLOBOLO Gram.
+- A unitary transport of the GP positive measure into the same Hilbert space.
+- A cyclic GP endpoint, so SOLOBOLO vectors are limits of rational polynomial filters of the GP state.
+- Derivative and gamma KINGS selectors as two readouts of one target/seed vector.
+- A strictly nonzero spectral cross-Wronskian.
 
-Contraction of two distinct selector returns gives (Q_n\to0) and (R_n\to0); integrality then forces (R_n=0) eventually. The remaining arithmetic transversality target is
+## What is closed and what remains open
 
-[
-V_n=\Delta_nY_{n+1}-\Delta_{n+1}Y_n\ne0
-]
+The common carrier and raw selector synchrony are now paper-derived BX endpoints (`BX-83`–`BX-88`). This does **not** yet construct the common integer-normalized SOLOBOLO dual rows or identify the spectral Wronskian with the arithmetic reduced Wronskian.
 
-infinitely often.
+The active coefficient-level work is:
 
-## Active construction obligations
+- **WX-31A:** rational polynomial cyclic approximation with denominator/height control.
+- **WX-31B:** common-carrier integer dual-row realization.
+- **WX-32:** arithmetic-to-spectral reduced-Wronskian identification.
+- **WX-33–WX-35:** alternative Dodgson, modular, and prime-log Wronskian providers.
 
-- **WX-31:** common SOLOBOLO state synchrony for derivative/gamma channels.
-- **WX-32:** identify the reduced coefficients with a common Pascal–Beta/Hankel recurrence.
-- **WX-33:** Dodgson factorization of the reduced Wronskian.
-- **WX-34:** modular reduced-Wronskian certificate.
-- **WX-35:** prime-log or supercubic reduced-slope escape.
+The Pearson signed Hankel determinant remains separate from the canonical positive SOLOBOLO Gram. No RH input, universal odd-zeta irrationality theorem, Lean pass, or A-Tier certification is claimed.
 
-These are alternative Wronskian providers after the common-state and contraction interfaces are established. The dossier also preserves the RH-only KGRH/energy route and the adaptive cofinal two-hit route as alternatives/fallbacks.
+## Dossiers
 
-## Classification and evidence boundary
-
-The dossier retains the AX/WX/CX/BX distinction. In particular, the arithmetic cofinal frontier is an admitted input; it is not reconstructed here. The direct one-seed route is RH-free conditional on its explicit construction inputs. No universal odd-zeta irrationality theorem, Lean verification, worker pass, or A-Tier certification is claimed.
-
-## Full dossier
-
-[Open the complete v35 B-Tier TXT](GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v35_20261211.txt)
+- [Complete v36 B-Tier dossier](GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v36_COMMON_GP_SOLOBOLO_CARRIER_20261211.txt)
+- [Historical v35 one-seed/two-selector dossier](GROSS_ARITHMETIC_BREAKTHROUGH_B_TIER_v35_20261211.txt)
