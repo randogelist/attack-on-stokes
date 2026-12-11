@@ -540,9 +540,10 @@ BX:
 A-Tierability status for the full RH-derived Strong KGRH target:
   NOT READY.
 
-Reason:
-  WX-01 remains active. The missing endpoint is a mathematical
-  uniformity theorem, not a Lean syntax or library issue.
+At the time of this initial register, the single mixed-direction
+obligation was called WX-01. Section 10.6--10.7 supersedes that
+single label with WX-01A and WX-01B. The missing work remains
+mathematical, not a Lean syntax or library issue.
 
 A-Tier may be started for the conditional transfer theorem
   Universal Dedekind RH + CT(k,L) -> Strong KGRH(k,L)
@@ -553,7 +554,7 @@ admissions.
 No KGRH RH-derivation Lean target is created or claimed in this
 B-Tier batch. No native worker is assigned.
 
-Remaining WX endpoints: 1
+Historical WX count at v1.0: 1; superseded by the current §10.7 register.
 
 ======================================================================
 10. GAUSS-VECTOR MATRIX MEASURE AND OZI CRITICAL-RECEIVER ROUTE
@@ -893,3 +894,4 @@ separate and is not used as an input here.
 No Lean execution, worker assignment, kernel verification,
 final certification, database admission or publication is claimed.
 
+Remaining WX endpoints: 2
