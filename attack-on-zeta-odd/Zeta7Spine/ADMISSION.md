@@ -690,9 +690,9 @@ verification. The subcritical mixed Gram estimate remains WX-02.
 
 ## Extended CX package for mixed HVR closure
 
-Sections 11.1--11.7 of the AX/WX/CX/BX dossier define CX-05
-(flat-character mixed HVR energy), CX-06 (primitive denominator
-compression), and CX-07 (combined subcritical estimate). The exact
+Sections 11.1--11.7 of the AX/WX/CX/BX dossier define CX-06
+(flat-character mixed HVR energy), CX-07 (primitive denominator
+compression), and CX-08 (combined subcritical estimate). The exact
 conditional implication is stated with CX-01 Dirichlet GRH. These
 are explicit optional admissions, not proved estimates; WX-02 and
 WX-03 remain open.
