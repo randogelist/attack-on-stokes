@@ -163,7 +163,7 @@ theorem rational_value_contradicts_strong_slice
     L H.modulus_ge_two
   have hlarge :
       ∀ᶠ N : ℕ in atTop,
-        C / (L.totient : ℝ) + 1 <
+        C / (L.totient : ℝ) + 1 ≤
           ∑ n ∈ Finset.range N,
             progressionPrimeWeight L n / (n : ℝ) :=
     (tendsto_atTop.1 hdiv) (C / (L.totient : ℝ) + 1)
