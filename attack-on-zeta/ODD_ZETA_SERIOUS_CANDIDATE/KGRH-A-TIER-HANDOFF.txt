@@ -102,8 +102,9 @@ DEPENDENCY CLASSIFICATION
 
   BX10:
     KGRH_LOG_DERIVATIVE_PRIME_SERIES_IDENTITY.
-    Explicit theorem-provider family for the differentiated Euler
-    product and real/complex series interfaces.
+    Explicit theorem-provider family for real-series summability and
+    the differentiated Euler-product identity. Complex-series
+    convergence is to be established inside that analytic proof.
 
 
   BX01:
@@ -154,7 +155,7 @@ EVIDENCE / WORKER BINDING
 -------------------------
 
   KGRH-specific Lean source: PREPARED; static readback only.
-  Latest source commit: be48abb4aee6d814033c0af5de56a43a462d66bf.
+  Latest source commit: 47ebc7e5f97be2339a111793a165b4a297c5224e.
   Added zeta(7)-only theorem with the minimal k=3 KGRH slice.
   Current zeta(7) public arguments:
     KGRHStrongCofinalSeven and BX10SevenFamily.
