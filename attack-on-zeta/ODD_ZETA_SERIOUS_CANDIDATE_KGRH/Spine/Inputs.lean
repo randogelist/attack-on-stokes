@@ -19,6 +19,10 @@ def kingsPhase (k n : ℕ) : ℂ :=
     (2 * (Real.pi : ℂ) * Complex.I *
       (AttackOnZeta.oddZeta k : ℂ) * (kingsPolynomial k n : ℂ))
 
+/-- The Euler coefficient: the KINGS phase on primes in the class 1 mod L. -/
+def kingsEulerCoeff (k L n : ℕ) : ℂ :=
+  if n.Prime ∧ (n : ZMod L) = 1 then kingsPhase k n else 0
+
 /-- The prime von-Mangoldt weight in the residue class 1 modulo L. -/
 def progressionPrimeWeight (L n : ℕ) : ℝ :=
   if n.Prime then
@@ -30,30 +34,22 @@ def primeTerm (L n : ℕ) (sigma : ℝ) : ℝ :=
   if n = 0 then 0 else
     progressionPrimeWeight L n / (n : ℝ) ^ sigma
 
-/-- Complex twisted prime Dirichlet term on the real axis. -/
-def kingsPrimeTerm (k L n : ℕ) (sigma : ℝ) : ℂ :=
-  if n = 0 then 0 else
-    (progressionPrimeWeight L n : ℂ) * kingsPhase k n /
-      (((n : ℝ) ^ sigma : ℝ) : ℂ)
-
 /-- The untwisted positive prime Dirichlet series on the progression. -/
 def primeSeries (L : ℕ) (sigma : ℝ) : ℝ :=
   ∑' n : ℕ, primeTerm L n sigma
 
-/-- The KINGS-twisted prime logarithmic derivative series on the real axis. -/
-def kingsPrimeSeries (k L : ℕ) (sigma : ℝ) : ℂ :=
-  ∑' n : ℕ, kingsPrimeTerm k L n sigma
+/-- The logarithmic coefficient of the KINGS Euler series. -/
+def kingsPrimeCoeff (k L n : ℕ) : ℂ :=
+  LSeries.logMul (kingsEulerCoeff k L) n
 
-/-- The prime Euler-product term, without the logarithmic derivative. -/
-def kingsEulerTerm (k L n : ℕ) (s : ℂ) : ℂ :=
-  if n.Prime ∧ (n : ZMod L) = 1 then
-    kingsPhase k n / (n : ℂ) ^ s
-  else 0
+/-- The KINGS logarithmic-derivative series, as a genuine Mathlib L-series. -/
+def kingsPrimeSeries (k L : ℕ) (s : ℂ) : ℂ :=
+  LSeries (kingsPrimeCoeff k L) s
 
 /--
 A strong KGRH slice is an analytic, zero-free continuation of the actual
 KINGS prime product. The Euler-product identity fixes the object being
-continued; it is not an extra conjecture.
+continued.
 -/
 structure StrongKGRHSlice (k L : ℕ) where
   modulus_ge_two : 2 ≤ L
@@ -62,64 +58,56 @@ structure StrongKGRHSlice (k L : ℕ) where
   zeroFree : ∀ s : ℂ, (1 / 2 : ℝ) < s.re → K s ≠ 0
   eulerProduct : ∀ s : ℂ, 1 < s.re →
     K s = Complex.exp
-      ((L.totient : ℂ) * ∑' n : ℕ, kingsEulerTerm k L n s)
+      ((L.totient : ℂ) * LSeries (kingsEulerCoeff k L) s)
 
 /-- The logarithmic derivative of the continued KINGS product. -/
 def logDerivative {k L : ℕ} (H : StrongKGRHSlice k L) (s : ℂ) : ℂ :=
   -(deriv H.K s) / H.K s
-
-/--
-BX10: differentiated Euler-product bridge.
-
-The summability and derivative identity are ordinary consequences of the
-Euler product on Re(s)>1. They are explicit theorem-provider obligations,
-not conjectural inputs.
--/
-structure KGRHLogDerivativeBridge {k L : ℕ}
-    (H : StrongKGRHSlice k L) : Prop where
-  realSummable : ∀ sigma : ℝ, 1 < sigma →
-    Summable (fun n : ℕ => primeTerm L n sigma)
-  derivativeAgreement : ∀ sigma : ℝ, 1 < sigma →
-    logDerivative H (sigma : ℂ) =
-      (L.totient : ℂ) * kingsPrimeSeries k L sigma
 
 /-- CX03: strong KGRH on an unbounded cofinal factorial family. -/
 def KGRHStrongCofinal : Prop :=
   ∀ k : ℕ, 1 ≤ k → ∀ J : ℕ, 2 ≤ J →
     ∃ j : ℕ, J ≤ j ∧ Nonempty (StrongKGRHSlice k j.factorial)
 
-/-- The family of BX10 theorem providers for all selected KGRH slices. -/
-def BX10Family : Prop :=
-  ∀ k L : ℕ, ∀ H : StrongKGRHSlice k L, KGRHLogDerivativeBridge H
+/-- Every KINGS phase has unit modulus. -/
+theorem kingsPhase_norm (k n : ℕ) : ‖kingsPhase k n‖ = 1 := by
+  unfold kingsPhase
+  rw [Complex.norm_exp]
+  simp [Complex.mul_re]
 
-/-- The minimal strong-KGRH cofinal hypothesis needed for zeta(7), namely k=3. -/
-def KGRHStrongCofinalSeven : Prop :=
-  ∀ J : ℕ, 2 ≤ J →
-    ∃ j : ℕ, J ≤ j ∧ Nonempty (StrongKGRHSlice 3 j.factorial)
+/-- The Euler coefficients are bounded by one, hence have abscissa at most one. -/
+theorem kingsEulerCoeff_abscissa_le_one (k L : ℕ) :
+    LSeries.abscissaOfAbsConv (kingsEulerCoeff k L) ≤ 1 := by
+  apply LSeries.abscissaOfAbsConv_le_of_le_const
+  refine ⟨1, ?_⟩
+  intro n hn
+  by_cases h : n.Prime ∧ (n : ZMod L) = 1
+  · simp [kingsEulerCoeff, h, kingsPhase_norm]
+  · simp [kingsEulerCoeff, h]
 
-/-- The minimal differentiated-Euler-product provider family needed for zeta(7). -/
-def BX10SevenFamily : Prop :=
-  ∀ L : ℕ, ∀ H : StrongKGRHSlice 3 L, KGRHLogDerivativeBridge H
-
-/-- The universal KGRH admission supplies its zeta(7) slice. -/
-theorem KGRHStrongCofinal.toSeven
-    (h : KGRHStrongCofinal) : KGRHStrongCofinalSeven := by
-  intro J hJ
-  exact h 3 (by norm_num) J hJ
-
-/-- The universal BX10 provider supplies the zeta(7) slice. -/
-theorem BX10Family.toSeven
-    (h : BX10Family) : BX10SevenFamily := by
-  intro L H
-  exact h 3 L H
-
-/-- The prime progression weight is nonnegative. -/
-theorem progressionPrimeWeight_nonneg (L n : ℕ) :
-    0 ≤ progressionPrimeWeight L n := by
-  unfold progressionPrimeWeight
-  split_ifs with hp
-  · exact ArithmeticFunction.vonMangoldt.residueClass_nonneg (1 : ZMod L) n
-  · exact le_rfl
+/-- The real prime progression Dirichlet series converges for sigma>1. -/
+theorem primeSeries_summable
+    (L : ℕ) (hL : 2 ≤ L) (sigma : ℝ) (hsigma : 1 < sigma) :
+    Summable (fun n : ℕ => primeTerm L n sigma) := by
+  letI : NeZero L := ⟨by omega⟩
+  have habsc :
+      LSeries.abscissaOfAbsConv
+        (fun n : ℕ => (progressionPrimeWeight L n : ℂ)) ≤ 1 := by
+    refine LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable ?_
+    intro y hy
+    have hbase := LSeriesSummable_vonMangoldt
+      (show 1 < (y : ℂ).re by simpa using hy)
+    have hres := hbase.indicator
+      {n : ℕ | (n : ZMod L) = 1}
+    have hprime := hres.indicator {n : ℕ | n.Prime}
+    simpa [progressionPrimeWeight,
+      ArithmeticFunction.vonMangoldt.residueClass] using hprime
+  have habsc' :
+      LSeries.abscissaOfAbsConv
+        (fun n : ℕ => (progressionPrimeWeight L n : ℂ)) < sigma :=
+    habsc.trans_lt (by exact_mod_cast hsigma)
+  simpa [primeTerm, progressionPrimeWeight] using
+    (LSeries.summable_real_of_abscissaOfAbsConv_lt habsc')
 
 /-- The exponent-one prime progression series is not summable.
 
