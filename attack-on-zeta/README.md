@@ -627,38 +627,12 @@ identities, and seventh-power LCM adapters. The full repeated-polynomial
 integral bound, lower contraction, and weighted moment recurrence are paper
 results here. No new native work pass or cofinal arithmetic supply is claimed.
 
-## Gross Arithmetic Breakthrough (GAB)
-
-The [GAB B-Tier dossier](GROSS_ARITHMETIC_BREAKTHROUGH/README.md) develops
-the quaternionic Gross–Brandt, FDSP2, PLUS/NEG KINGS, and SOLOBOLO
-connections to odd-zeta irrationality. The current v35 priority route is
-one cofinal seed, two derivative/gamma selectors, and a reduced adjacent
-Wronskian. Its common-state synchrony and Wronskian provider remain open;
-the dossier does not claim an odd-zeta irrationality theorem or Lean
-verification.
 
 ## Gross Arithmetic Breakthrough (GAB)
 
-The [GAB B-Tier dossier](GROSS_ARITHMETIC_BREAKTHROUGH/README.md) is at
-v36. The new common GP/SOLOBOLO carrier places the shifted-Hurwitz moment
-models and the GP endpoint in one Hilbert space with common commuting
-multiplication operators. Derivative/gamma raw KINGS channels are two
-readouts of one target/seed vector. The common integer dual-row adapter
-and arithmetic reduced-Wronskian identification remain open.
-
-## Gross Arithmetic Breakthrough (GAB)
-
-The [GAB B-Tier dossier](GROSS_ARITHMETIC_BREAKTHROUGH/README.md) is at
-v37. It now cross-infers the GP-Stokes coefficient-functional
-independence theorem and an eventual nonzero GP coefficient Wronskian
-into the common GP/SOLOBOLO carrier. The arithmetic row adapter,
-target contraction, and identification with the SOLOBOLO reduced
-Wronskian remain open.
-
-## Gross Arithmetic Breakthrough (GAB)
-
-The [GAB B-Tier dossier](GROSS_ARITHMETIC_BREAKTHROUGH/README.md) is at
-v38. It now contains a GP-derived common Plucker row state with an
-eventually nonzero reduced Wronskian. The monomial construction does
-not contract to the odd-zeta target; a target-isolating polynomial
-sequence and denominator/height control remain open.
+The current [GAB v40 B-Tier dossier](GROSS_ARITHMETIC_BREAKTHROUGH/README.md)
+adds the Apéry \(\zeta(3)\) base case: an exact contracting integer
+Plücker state, nonzero adjacent reduced Wronskian, cubic LCM denominator
+control, and a fixed-degree GP-Stokes row realization. This is the
+established Apéry construction expressed in GAB coordinates; it does not
+claim universal odd-zeta irrationality or Lean verification.
