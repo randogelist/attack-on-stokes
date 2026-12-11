@@ -1029,31 +1029,36 @@ AX02  AHVRPNT_CHARACTERWISE_ADAPTER
 WX — MORE WORK, CREDIBLE PROJECT ROUTE
 --------------------------------------
 
-WX01  AHVR_QQRH_GP_TO_ALL_ODD_MIXED_HVR_PACKET
+WX01  AHVR_QQRH_GP_DYADIC_GAUSS_HVR_TOWER
 
   Goal:
-    Construct, for every odd r>=3, one scalar HVR packet F_r(d,j) whose
-    zeroth-cell readout at prime d=P is the normalized circle norm of
-    the rational additive-phase resolvent R_(r,P), and whose row
-    variation is subexponential in d. An alternative is a direct mixed
-    prime budget B_(r,P) with
-      liminf_(P prime -> infinity) log(1+B_(r,P))/P < (log 2)/2.
+    Construct one scalar HVR packet F(P,j) for the dyadic additive
+    prime resolvents R_P(s)=sum_n Lambda(n)e(n/2^P)n^(-s), with exact
+    zeroth-cell readout |F(P,0)|=sqrt(E_P) and subexponential row
+    variation in P. The same packet works for every odd zeta weight.
+    An alternative is a direct dyadic mixed-prime budget B_P with
+      liminf_(P prime -> infinity) log(1+B_P)/P < (log 2)/2.
 
-  Why this is now sharply isolated:
-    BX16-BX20 prove that either such packet readout or such a direct
-    budget implies irrationality of every odd zeta value. The packet
-    itself must therefore be constructed from the existing AHVRPNT,
-    QQRH, GP and HVR source structures without using odd-zeta
-    irrationality or the target-equivalent weak KGRH criterion.
+  Why this is the preferred reduction:
+    Section 24 gives an exact rationality obstruction using only
+    h_P=(floor sqrt(P))! and the fixed phase 2^(-P). No weight-dependent
+    determinant approximant or changing numerator is required.
+    BX21-BX24 prove the conditional receiver.
+
+  Required project construction:
+    Use the nested cyclotomic tower Q(zeta_(2^P)), its complete
+    Dirichlet character family, and the unit Gauss vector g_P to
+    construct a coherent HVR/GP second-order packet. Its mixed
+    resolvent cell must be the actual scalar additive twist, not
+    merely the direct-sum norm of the separate character responses.
 
   Exact obstruction to naive reuse:
-    The historical AutomorphicHVRPacketCellReadout is datumwise. Its
-    subexponential constant may depend on the fixed datum D. The
-    present rational phase has a changing denominator q_(r,P); simply
-    substituting D=D_P gives no uniform growth in P. Moreover, the
-    existing finitePrimeLaguerre cell is not yet identified with the
-    mixed additive-phase resolvent. A single fixed-datum packet or an
-    exact direct-sum/operator-valued lift is required.
+    AHVR supplies a separate CharacterWitness for each primitive
+    character, with no common cross-character Gram operator. The
+    historical HVR packet is datumwise, and its finitePrimeLaguerre
+    cell is not identified with this dyadic additive resolvent. The
+    exact missing edge is a uniform Gauss-vector cross-character
+    readout along the entire 2-power conductor tower.
 
 WX02  GP_UPSF_SECOND_ORDER_GRAM_MATCH
 
@@ -1329,6 +1334,62 @@ BX20  ALL_ODD_HVR_PACKET_TO_IRRATIONALITY
     cells.
 
 
+
+
+BX21  DYADIC_GAUSS_VECTOR_PARSEVAL_AND_PRINCIPAL_CANCELLATION
+-------------------------------------------------------------
+
+  Complete exact identities:
+    For q=2^P, the additive character e(n/q) has a finite Fourier
+    expansion over Dirichlet characters with coefficient vector g_P
+    satisfying ||g_P||_2=1. Its principal coordinate is
+    mu(q)/phi(q)=0.
+
+  Formalization status:
+    Awaiting Lean verification of finite-group Fourier inversion and
+    Parseval on the unit group modulo 2^P.
+
+BX22  DYADIC_PHASE_RATIONALITY_OBSTRUCTION
+------------------------------------------
+
+  Complete on-paper implication:
+    If any odd zeta value is rational, then the dyadic additive phase
+    e(n/2^P) is near-principal on n<=2^P/12 for all sufficiently large
+    P, forcing the critical mixed-budget lower growth
+      liminf log(1+B_P)/P >= (log 2)/2.
+
+  Formalization status:
+    Awaiting Lean verification. Uses factorial denominator clearing
+    and the ordinary von Mangoldt PNT.
+
+BX23  DYADIC_DIRICHLET_GRH_CIRCLE_AND_JENSEN_RECEIVER
+----------------------------------------------------
+
+  Complete on-paper endpoint:
+    Dirichlet GRH gives holomorphic continuation of the dyadic
+    additive resolvent because its principal character coefficient
+    vanishes. Rationality of any odd zeta value forces
+      liminf log(1+E_P)/P >= (2/25)log(2).
+
+  Formalization status:
+    Awaiting Lean verification of the character expansion,
+    analytic correction, and three-circle/Hardy estimates.
+
+BX24  UNIVERSAL_DYADIC_HVR_PACKET_RECEIVER
+------------------------------------------
+
+  Complete on-paper implication:
+    One scalar HVR packet with zeroth-cell norm readout
+      |F(P,0)|=sqrt(E_P)
+    and subexponential row variation, together with Dirichlet GRH,
+    implies irrationality of every odd zeta value.
+
+  Formalization status:
+    Awaiting Lean verification. The universal dyadic packet and its
+    cross-character HVR construction remain WX01, not an existing
+    certified HVR source theorem.
+
+
 ======================================================================
 16. DEPENDENCY AND CLAIM POLICY
 ======================================================================
@@ -1367,8 +1428,8 @@ The following statements are forbidden unless a matching proof is added:
   * RH => KGRH_STRONG;
   * Dirichlet GRH => KGRH_WEAK without the prime-phase transfer;
   * AHVR/QQRH => KGRH_WEAK without an exact theorem;
-  * AHVRPNT individual character estimates => the all-odd mixed packet
-    without an exact cross-character and cross-modulus readout;
+  * AHVRPNT individual character estimates => the dyadic Gauss-vector
+    packet without an exact cross-character Gram readout;
   * Ball-Rivoal => individual irrationality of every odd zeta value;
   * GP phase-dispersion => odd-zeta irrationality;
   * source preparation => Lean verification;
@@ -1582,10 +1643,11 @@ PROMOTED TO BX:
 
 STILL WX:
   WX01:
-    Construct the all-odd mixed HVR packet with exact zeroth-cell
-    readout and subexponential row variation, or derive the direct
-    subcritical mixed-prime budget. BX16-BX20 close the receiver
-    conditional on this input; the source-space construction remains open.
+    Construct the universal dyadic Gauss-vector HVR packet with exact
+    zeroth-cell readout and subexponential row variation, or derive
+    the direct dyadic subcritical mixed-prime budget. BX21-BX24 close
+    the receiver conditional on this input; the tower construction
+    remains open.
 
   WX02:
     Prove exact Gram-kernel equality or an admissible asymptotic
@@ -1967,11 +2029,10 @@ PROMOTED TO BX:
   * all-odd Jensen/HVR packet conditional receiver (Theorem 22.1).
 
 STILL WX01:
-  Construct the exact all-odd mixed HVR packet from the existing
-  AHVRPNT/QQRH/GP/HVR architecture, or derive the subcritical
-  mixed-prime budget directly. The datumwise historical packet theorem
-  cannot be diagonalized over changing conductors without a uniform
-  cross-datum identity.
+  Construct the coherent cross-character HVR/GP packet on the full
+  2-power cyclotomic tower, with the exact scalar Gauss-vector readout
+  and subexponential row variation. The separate CharacterWitness
+  structures and their individual bounds are insufficient.
 
 STILL WX02:
   Identify the GP prime-frame Gram kernel with the actual OZI_UPSF
@@ -1984,5 +2045,272 @@ STILL WX03:
 The mathematical consequence of a compatible packet is now BX.
 The construction of that packet from existing project sources is not
 promoted. No irrationality conclusion is unconditional.
+
+======================================================================
+
+
+======================================================================
+24. DYADIC GAUSS-VECTOR REDUCTION — ONE PACKET FOR ALL ODD WEIGHTS
+======================================================================
+
+The weight-dependent rational seeds of Sections 19-22 admit a simpler
+universal replacement.
+
+For every prime P>=2 put
+
+  q_P := 2^P,
+  alpha_P := 1/q_P,
+  c_P := mu(q_P)/phi(q_P) = 0,
+
+and define
+
+  R_P(s)
+    := sum_{n>=1} Lambda(n) exp(2*pi*i*n/q_P) n^(-s),
+
+initially for Re(s)>1, with circle energy
+
+  E_P
+    := (1/(2*pi)) integral_0^(2*pi)
+         |R_P(1+(1/4)exp(i*theta))|^2 dtheta.
+
+The sequence R_P and E_P is independent of the odd-zeta weight.
+
+----------------------------------------------------------------------
+24.1. Universal rationality obstruction
+----------------------------------------------------------------------
+
+Let
+
+  h_P := (floor(sqrt(P)))!.
+
+For every fixed integer B>=1, B divides h_P for all sufficiently large
+primes P.
+
+Suppose, for contradiction, that some odd zeta value is rational:
+
+  zeta(r)=A/B,  r>=3 odd.
+
+For all sufficiently large P, h_P*zeta(r) is an integer. Therefore,
+for every n,
+
+  exp(2*pi*i*n/q_P)
+    = exp(2*pi*i*(h_P*zeta(r)+1/q_P)*n).
+
+For n<=X_P:=q_P/12,
+
+  Re exp(2*pi*i*n/q_P) >= sqrt(3)/2.
+
+Since psi(X)=sum_{n<=X}Lambda(n)~X, one obtains
+
+  Re sum_{n<=X_P} Lambda(n) exp(2*pi*i*n/q_P)
+    >= X_P/2
+
+for all sufficiently large P. The principal coefficient is zero
+because mu(2^P)=0.
+
+Consequently, any dyadic mixed budget
+
+  |sum_{n<=X} Lambda(n) exp(2*pi*i*n/2^P)|
+    <= B_P sqrt(X)(1+log X)^2
+    for every X>=1
+
+must satisfy
+
+  B_P >= (1/2)*sqrt(2^P/12)/(1+log(2^P/12))^2.
+
+Hence
+
+  liminf_(P->infinity, P prime) log(1+B_P)/P
+    >= (log 2)/2.                                  (24.1)
+
+Thus any subexponential dyadic mixed-prime budget proves
+
+  forall odd r>=3, zeta(r) is irrational.
+
+This implication is unconditional apart from the stated budget; it uses
+only the ordinary prime number theorem for the lower bound.
+
+----------------------------------------------------------------------
+24.2. Exact unit Gauss vector and character resolution
+----------------------------------------------------------------------
+
+Let U_P=(Z/2^P Z)^times and let chi range over all Dirichlet characters
+modulo 2^P. Define
+
+  g_(P,chi)
+    := (1/phi(2^P)) *
+       sum_{u in U_P}
+         exp(2*pi*i*u/2^P) conjugate(chi(u)).
+
+Finite-group Parseval gives the exact unit-vector identity
+
+  sum_{chi mod 2^P} |g_(P,chi)|^2 = 1.             (24.2)
+
+The principal coordinate is
+
+  g_(P,chi_0)
+    = (1/phi(2^P)) *
+       sum_{u in U_P} exp(2*pi*i*u/2^P)
+    = mu(2^P)/phi(2^P)
+    = 0.                                            (24.3)
+
+For odd n, Fourier inversion gives
+
+  exp(2*pi*i*n/2^P)
+    = sum_{chi mod 2^P} g_(P,chi) chi(n).
+
+Since Lambda(n) is nonzero on even integers only for powers of 2,
+the exact additive resolvent is
+
+  R_P(s)
+    = sum_{chi mod 2^P} g_(P,chi)
+          * (-L'(s,chi)/L(s,chi))
+      + U_P(s),
+
+where the explicit nonunit correction is
+
+  U_P(s)
+    := sum_{j>=1}
+         (log 2) exp(2*pi*i*2^j/2^P) 2^(-j*s).
+
+The series U_P is normally convergent and holomorphic on Re(s)>0.
+The principal-character pole is absent by (24.3). Under Dirichlet
+GRH, every remaining logarithmic derivative is holomorphic on
+Re(s)>1/2. Thus R_P has a holomorphic continuation there.
+
+The vector g_P is the canonical unit Gauss direction in the complete
+character space of the 2-power cyclotomic level.
+
+----------------------------------------------------------------------
+24.3. Universal dyadic Jensen / HVR receiver
+----------------------------------------------------------------------
+
+Assume Dirichlet GRH. Define
+
+  F_P(s)
+    := (s-1) * (R_P(s)+zeta'(s)/zeta(s)),
+
+with removable value F_P(1)=-1.
+
+If zeta(r)=A/B is rational for any odd r>=3, then for all large P,
+h_P*zeta(r) is an integer and
+
+  exp(2*pi*i*n/2^P)
+    = exp(2*pi*i*(h_P*zeta(r)+2^(-P))*n).
+
+On the inner disk centered at 1+2/25 with radius 1/25,
+Re(s)>=1+1/25, and hence
+
+  R_P(s)+zeta'(s)/zeta(s)
+    = sum_n Lambda(n)
+        (exp(2*pi*i*n/2^P)-1)n^(-s).
+
+For every eta<1/25,
+
+  |exp(2*pi*i*t)-1| <= C_eta |t|^eta,
+
+so the inner maximum obeys
+
+  M_P(1/25) <= C_eta * 2^(-eta*P).
+
+Hadamard three-circle, the value F_P(1)=-1, and the outer Hardy
+point-evaluation bound on |s-1|<=6/25 give
+
+  liminf_(P->infinity, P prime)
+    log(1+E_P)/P >= (2/25)*log(2).                 (24.4)
+
+Now suppose there is one scalar HVR packet
+
+  F : N x N -> C
+
+with row variation
+
+  V(P) := sum_{j=0}^P |F(P,j)|,
+
+exact zeroth-cell readout
+
+  |F(P,0)| = sqrt(E_P),
+
+and subexponential growth
+
+  for every epsilon>0, there is C_epsilon>0 such that
+    V(d) <= C_epsilon exp(epsilon*d)
+  for every d>=0.
+
+Then sqrt(E_P)<=V(P), so E_P is subexponential along the primes.
+This contradicts (24.4). Therefore the single dyadic packet implies
+
+  forall odd r>=3, Irrational(zeta(r)).
+
+This is stronger and cleaner than a separate packet for each odd
+weight: the analytic packet is universal and independent of r.
+
+----------------------------------------------------------------------
+24.4. The exact AHVR/GP/HVR construction problem
+----------------------------------------------------------------------
+
+The existing AHVR source supplies, for each primitive character chi,
+a separate CharacterWitness(chi, iota_chi, gamma_chi). It supplies
+the individual Poisson identity and the character resolvent, but it
+does not identify the different iota_chi spaces or their cross-Gram
+operators.
+
+The unit Gauss vector g_P has l2 norm one, but the additive twist is
+the linear matrix coefficient
+
+  sum_chi g_(P,chi) * (-L'/L(s,chi)),
+
+not the direct-sum norm of the individual character responses.
+
+From individual estimates |R_chi|<=A_P, Cauchy-Schwarz gives only
+
+  |sum_chi g_(P,chi) R_chi|
+    <= sqrt(phi(2^P)) * A_P
+    = 2^((P-1)/2) * A_P.
+
+This loss is exactly at the exponential scale of the rationality
+obstruction. The current characterwise AHVRPNT estimates also have
+character-dependent constants. They do not prove the required
+subexponential dyadic packet.
+
+The missing object is a coherent cross-character Gram/HVR realization
+on the nested 2-power conductor tower, with g_P as the selected unit
+direction and a source-faithful zeroth-cell readout of R_P. The
+conductor-8 GP three-channel construction is the first finite-level
+model; the all-level dyadic tower and its uniform packet growth remain
+the research task.
+
+This is the preferred WX01 construction target. It does not assume
+odd-zeta irrationality, KGRH-W, or the target-equivalent OZI limit.
+
+======================================================================
+25. UPDATED WX / BX FRONTIER AFTER WORK BATCH 3
+======================================================================
+
+PROMOTED TO BX:
+  * exact dyadic unit Gauss-vector Parseval identity;
+  * vanishing principal-character coordinate for q=2^P;
+  * exact additive-character / Dirichlet-character decomposition;
+  * dyadic rationality obstruction and mixed-budget threshold;
+  * universal dyadic Jensen/HVR conditional receiver.
+
+STILL WX01:
+  Construct the coherent cross-character HVR/GP packet on the full
+  2-power cyclotomic tower, with the exact scalar Gauss-vector readout
+  and subexponential row variation. The separate CharacterWitness
+  structures and their individual bounds are insufficient.
+
+STILL WX02:
+  Identify the GP prime-frame Gram kernel with the actual OZI_UPSF
+  second-order receiver kernel.
+
+STILL WX03:
+  Construct the exact KINGS NEG/FDSP2 phase-packet embedding into the
+  frozen OZI_UPSF master analysis operator.
+
+The single universal dyadic packet is now the preferred target for
+WX01. Its conditional implication is BX. No packet construction,
+Lean verification, or unconditional odd-zeta irrationality theorem
+is claimed.
 
 ======================================================================
