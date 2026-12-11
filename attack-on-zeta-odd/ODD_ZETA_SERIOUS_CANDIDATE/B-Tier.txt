@@ -942,10 +942,10 @@ CLOSED ON PAPER:
   * the double-cofinal trace is equivalent to the full GKMTC family.
 
 OPEN:
-  * constructing the all-odd mixed HVR packet with exact zeroth-cell
-    readout and subexponential row variation from the existing
+  * constructing the universal dyadic Gauss-vector HVR packet with
+    exact zeroth-cell readout and subexponential row variation from the
     AHVRPNT/QQRH/GP/HVR architecture, or deriving the subcritical
-    mixed-prime budget of Section 20;
+    dyadic mixed-prime budget of Section 24;
   * deriving the stronger KGRH_STRONG zero-free continuation on a
     cofinal factorial family from an explicitly permitted RH/GRH/AHVR/QQRH
     package, or finding another independent phase-rigidity input;
