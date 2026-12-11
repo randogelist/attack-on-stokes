@@ -679,3 +679,11 @@ the exact mixed character Gram identity, and the precise flat-character
 second-moment target. BX-07 is a complete on-paper geometric obstruction
 awaiting Lean verification. WX-02 remains open and is coupled to WX-03;
 individual-character GRH bounds alone are quantitatively insufficient.
+
+## Mixed-character packet readout
+
+The exact direct-sum packet built from the Dirichlet-character resolvents
+and the imprimitive correction has an explicit synthesis map recovering
+the same mixed prime resolvent. Parseval gives the coefficient norm
+identity. This algebraic readout is classified BX-08, awaiting Lean
+verification. The subcritical mixed Gram estimate remains WX-02.
